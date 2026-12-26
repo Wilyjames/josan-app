@@ -60,6 +60,7 @@ Alba hatte irgendwas gesagt, ist Alba morgen noch dabei bei mir im Auto
 Alba kommt nicht, such mir wen und setz den gleich rein
 Alba macht jetzt Elternzeit wer übernimmt die Kolonne
 Alba soll nicht mehr als Fahrerin vom Bus 5 drinstehen.
+Alba sollte mit mir die Absperrung machen, ich stehe aber alleine hier
 Alla hopp, ich fahr jetzt die Leit hääm.
 Alla, wann gibt's dann die neie Arweitsklamotte?
 Alle Baken abgebaut und verladen, Bericht folgt.
@@ -79,6 +80,7 @@ Alles klar, mach ich.
 Alles verladen, Hänger angekuppelt, wir fahren jetzt heim.
 Allet klar, alle draußen, Feierabend.
 Allmächd, ham die in Nämberch a teures Parkhaus!
+Also die Truppe steht vollständig am Gleis
 Also irgendwer hat in Musterstadt eine Warnleuchte mitgehen lassen, die ich hatte
 Alte Schienen werden vom Schrotthändler abgeholt.
 Alter Schwede, bei die Mieten haut's dir aus de Socken.
@@ -90,6 +92,7 @@ Am Elfte Elfte han ich frei, dat es jo wohl klar.
 Am Freidaach is frieh Schluss, weil die Sperrung erscht sunndaachs kummt.
 Am Freitag nur Lager aufräumen.
 Am Gbf steht kein Posten mehr und es kommt auch keiner, setz den Haken auf erledigt für das Ganze
+Am Gleis in Musterstadt reicht das Absperrzeug hinten und vorne nicht
 Am Kombi 4 hängt die Seitenverkleidung halb runter, Steinschlag oder sowas.
 Am Mondaach baue mer im gesperrte Gleis die neie Schwelle ei.
 Am Montag kommt der Prüfer für die Kettensägen.
@@ -98,6 +101,7 @@ Am Sonnabend is Sperrpause, de Plan hangt in'n Container.
 Am Sunntig gang i go wandere, sofern s nid schiffet.
 Am Telefon: Herr Yilmaz sagt Kind krank, kommt nicht
 Am terminat de curățat șanțul, totul bine, mergem acasă.
+An Cleo: Daumen hoch
 An der Kante gestoßen, blauer Fleck, nix Wildes
 An die Geschäftsführung
 An welchem Gleis arbeiten wir morgen?
@@ -204,6 +208,7 @@ Bei uns im Pausencontainer keine Steckdose tut's
 Bei uns in der Pension ist die Dusche kaputt.
 Bei uns op dr Arbeid wör dat fröher nit passeet, sät dr ahle Schmitz.
 Beim Bus 6 sieht es aus als hätten wir zwei kaputte Spiegel, ist aber nur einer
+Beim Bus fümpf is die Stoßstange verbeult, trach det als Schaden ein.
 Beim Enno seim Antrag muasst nochhakn, da rührt si nix
 Beim Erste-Hilfe-Kurs hab ich an der Puppe die stabile Seitenlage geübt.
 Beim Helm mit dem Riss war nichts mehr zu machen, ab in den Container damit
@@ -302,6 +307,7 @@ Brauche neue Sicherheitsschuhe, die alten drücken
 Brauche neuen Helm, meiner hat einen Riss.
 Brauchen Splitt gegen Glätte vor der Werkstatt, ist noch Sommer aber egal
 Brauchen zwei Ersatzakkus für die Funkgeräte
+Brauchen zwei Leute mehr
 Brille beim Optiker, heute Kontaktlinsen
 Brille kaputt, muss kurz zum Optiker vor der Schicht.
 Brr, mir friert de Arsch ab, de Heizung will net
@@ -353,6 +359,7 @@ Chum, mir go nach dr Arbet no eis go trinke.
 Cleo saß am Montag drei Stunden fest, weil die Oberleitung runter war, das war höhere Gewalt, vermerk das
 Cleo soll ab sofort mit dem fahren, was Dario bisher hatte, und umgekehrt
 Cleo soll am Dienstag nicht allein an der Strecke stehen, da gehört ein zweiter Mann hin.
+Cleo will mir das Gerät aufs Konto buchen, ich hab es aber nie angefasst, also Nein
 Cleos Leistungsnachweis kam gerade über WhatsApp, und der von Dario ebenfalls.
 Corona Test positiv, bleibe zuhause bis Montag
 Cuttermesser und Klebeband bitte nachkaufen
@@ -361,6 +368,7 @@ D Fasnet fallt uf d Spätschicht, das git Diskussione.
 D Leitere isch usgmuschteret, mir bstelle e neui.
 D Zulag für d Nachtschicht chunnt mit em nöchschte Lohn.
 D'Batterie vom Signalhorn is im Ladegerät, morgen früh is' voll.
+Da Bruno geht uns ab, koana woaß, wo er is
 Da Chef sagt, ma sollt de Kirch im Dorf lassn mit de Überstunden.
 Da Damm is vom Gutachter angschaut wordn, passt alls.
 Da Dokta hod gsogt Meniskus, i foi a Zeitl aus
@@ -457,6 +465,7 @@ Dat Water för'n Tee kaakt al, kumm rin.
 Dat Werkzeug hammer alles wieder im Container, fehlt nix.
 Dat brennt ja nich an, wi köönt dat ok morgen beschnacken.
 Dat is en Schietwetter, ik bruuk niege Gummistebel
+De Alba hat's Fieba erwischt, die is heut nich da, wa
 De Alba kriecht e Punkt in de Bewertung, weil se super abgesperrt hat
 De Azubi lernt grad, wie mer Schiene mit em Messschieber prüft.
 De Bagger is nu weg vun't Gleis un steiht op'n Hoff
@@ -467,6 +476,7 @@ De Chef het gseit, mir sölle nid grad de Tüfel a d Wand mole.
 De Chran wird erscht im Ougschte ufgstellt.
 De Container för den Müll is vull, bestell een nie'en.
 De Dieselgenerator brummt zu laut, kinne mer en leisere bstelle?
+De Funkn is weg, i hob überall gschaut
 De Fähr na Föhr föhrt bi Storm nich, ik mutt mien Urlaub schuven.
 De Föhn macht mer Chopfweh, i nimm e Tablette und gang früeh is Bett.
 De Gleisbuu in Pinnebarg is afnahmen, allens kloor.
@@ -556,6 +566,7 @@ Der Drucker ist abgestürzt
 Der Drucker spuckt Sicherungsplan nur halb aus.
 Der Elektriker hat den Baustromverteiler abgenommen
 Der Elektriker schaut sich morgen die Lademöglichkeit für Funkgeräte an.
+Der Enno rief eben ganz aufgeregt an, sein Schlüssel dreht sich im Kleinwagen 8 nicht und nichts passiert, erfass eine Panne
 Der Fahrer kommt nicht
 Der Fahrplan für den Ersatzverkehr hängt im Büro.
 Der Film gestern Abend, wo Brücke explodiert, hast du gesehen?
@@ -599,6 +610,9 @@ Der Lack an der Draisine blättert ab wir streichen sie im Winter
 Der Leistungsnachweis für Testdorf ist noch nicht unterschrieben
 Der Lieferant hat die falschen Westen geschickt, gelb statt orange.
 Der Lieferant schickt jetzt Warnhosen, sowas haben wir bisher nirgends stehen
+Der Lieferwagen mit unserem Absperrzeug war nie hier in Testdorf
+Der Linus hat den falschen für sein Werkzeug und Arvid auch, andersrum passt es
+Der Linus hat mir grad die Handlampe in die Hand gedrückt, ich übernehm die
 Der Linus pennt ab jetzt oben und der Joris unten, vorher war es genau verkehrt
 Der Lärm vom Nachbarbüro bringt mich zur Weißglut
 Der Löscher hängt jetzt neben der Tür, wie gewünscht
@@ -648,6 +662,7 @@ Der Weichenantrieb ist laut Werkstatt nächste Woche lieferbar.
 Der Wetterbericht meldet für Montag strahlenden Sonnenschein.
 Der Wetterbericht sagt Sturm, vielleicht fällt der Außeneinsatz aus
 Der Zaun am Lagergleis hat ein Loch, bei Gelegenheit flicken, Gleis ist stillgelegt.
+Der Zeiger steht auf Reserve und ich kann den Diesel nicht vorstrecken, schickt mir was
 Der Zug meiner Tochter kommt um fünf, ich mache etwas früher Schluss.
 Der Zug nach Cottbus fährt um zwölf nach fünf, den nehm ick.
 Der Zug nach Hause fiel aus, ich hab bei Timo gepennt.
@@ -673,6 +688,7 @@ Des Tor isch zua ond koiner do.
 Des Weinfescht in Neustadt wor de Hammer.
 Des Wetter is fier die Katz.
 Des Zimmer hot koi WLAN
+Des am Schwarze Brett han i glesa
 Des brennt ma scho lang auf da Seel: wann krieg i endlich neie Stiefel?
 Des is doch net zu fasse, schon widder de Plan geännert.
 Des is ja zum Hoarausreißn mit dem Drucker im Büro.
@@ -724,6 +740,7 @@ Die Fahrleitungsmasten auf der Insel kriegen nächstes Jahr neuen Anstrich.
 Die Feuerlöscher im Bus haben neue Prüfplakette bekommen.
 Die Firma spendiert dieses Jahr neue Winterjacken.
 Die Frühschicht ist da, wir gehen.
+Die Funke jeb ick wieder ab
 Die Fußbodenheizung in der neuen Unterkunft ist super
 Die Gasflasche vom Grill ist leer, wer holt neue bis Samstag?
 Die Gasflaschenlieferung kommt Mittwoch zwischen acht und zwölf
@@ -744,6 +761,7 @@ Die Heizung im Aufenthaltscontainer geht nicht, saukalt hier.
 Die Heizung im Büro gluckert nur und wird nicht warm
 Die Heizung im Hotelzimmer ist kaputt, ich hab an der Rezeption Bescheid gesagt.
 Die Heizung in der Unterkunft ist ausgefallen.
+Die Hinweise sollen wieder kommen, aber erst später
 Die Hupe aus dem Set ist defekt, ich hab sie aussortiert und eine andere eingepackt.
 Die Jacke hat ein Loch vom Schweißen letzte Woche, ersetzen bitte
 Die Jungs steigen gerade in den Bus, für heute ist auf der Baustelle keiner mehr
@@ -814,6 +832,7 @@ Die Schranka in meim Heimatdorf werdet jetzt modernisiert.
 Die Schranke am Firmenparkplatz hängt schief
 Die Schranke am Firmenparkplatz klemmt, ich komm nicht rein.
 Die Schranke am Übergang Kerkrather Weg wird bald erneuert, stand inne Zeitung.
+Die Schranke unten an der Straße ist zu, rechnet mit mir erst in einer Viertelstunde
 Die Schulung für Ladekran war gut, Zertifikat kommt per Post
 Die Schulung für Sicherungsaufsicht läuft drei Tage.
 Die Schulung zur Motorsääch mach ich im Herbscht.
@@ -857,6 +876,7 @@ Die Unterschriftenliste zur Unterweisung fehlt noch von drei Leuten.
 Die Unterweisung Gefahren durch Oberleitung steht im Kalender
 Die Vermesser brauchen für Donnerstag einen Posten, geht das?
 Die Versicherung zahlt für das kaputte Handy vom Frühjahr
+Die Vorarbeiter sollen wissen dass ich zwischen den Jahren nur übers Handy erreichbar bin
 Die Waage sagt nach den Feiertagen Notfall
 Die Warnhörner liegen im Regal links, Ersatzkartuschen darunter.
 Die Warnung bei Alba stimmt, das ist ein und dieselbe Quittung, der zweite zählt nicht
@@ -871,6 +891,7 @@ Die Weichenheizung wird nächsten Monat gewartet.
 Die Weste von Alba hängt wieder im Spind im Lager, Alba hat sie nicht mehr
 Die Wettervorhersage sagt Sturm, sollen wir den Termin am Gleis verschieben?
 Die Windschutzscheibe hat einen Steinschlag, Werkstatt anrufen
+Die Zahl oben an dem kleinen Klingelzeichen soll auf null
 Die Zeitumstellung macht mich fertig
 Die Zufahrt zur Baustelle ist wegen Straßenarbeiten dicht, Umweg über Hollerbach.
 Die Zulaach fer Nachtschichte stimmt uff meim Zettel nit.
@@ -927,6 +948,7 @@ Dr Azubi frogt, was a Lichtraumprofil isch.
 Dr Bagger chunnt per Tieflader am Mänti.
 Dr Bagger kommt erscht am Mittwoch noch Musterstadt
 Dr Bericht über de Begehung liecht uffm Schreibtisch.
+Dr Enno hot a Schutzbrill kriegt, trag's ei
 Dr Kolleg em Stellwerk hot ogrufa wega de Urlaubsvertretung.
 Dr Kran vom letschta Johr war viel besser wie der heutige.
 Dr Kunde will a Unterschrift uff em Zettel, i mach des.
@@ -949,9 +971,12 @@ Du machen Lager heute, ich Baustelle.
 Du, bevor was passiert, an der Baustelle ist der Bauzaun auf der Gleisseite umgeweht worden und liegt im Weg
 Du, der Arvid steht ohne da, gib ihm einfach was, was grad rumsteht
 Du, der Enno kommt mit seinem Wagen nicht klar, gib ihm mal einen anderen
+Du, der Linus hat mir gerade ganz zerknirscht erzählt, dass sein Beleg beim Aussteigen in den Gleisschotter gefallen ist, nimm das als Verlust auf
 Du, der Nachweis von Probeheim brennt, setz den ganz nach oben.
 Du, für den 4. reicht die Mannschaft hinten und vorne nicht, frag mehr Leute an.
+Du, ich hatte eben das Gespräch mit Alba wegen der Kinderbetreuung, wir gehen runter auf 28 Stunden in der Woche, pflegst du das ein?
 Du, ich stand fast trocken auf der Autobahn und hab einfach getankt, ohne zu fragen
+Du, wir können in Testdorf nicht anfangen, weil unser zweiter Posten nicht angetreten ist und sich auch nicht gemeldet hat
 Du, wir sind hier zu dünn, schickt noch einen Mann raus
 Durch null lässt sich nicht teilen.
 Dusche kein warmes Wasser.
@@ -1307,10 +1332,15 @@ Hallo Chef ich Morgen nix komme, Zahnarzt
 Hallo Wily, hier draußen in Probeheim sind uns die Warnleuchten ausgegangen, ich hätte gern zwölf Stück bis Montag, gib das bitte weiter
 Hallo Wily, ich sitz gerade im Bus 6 Richtung Übungstal und wir stehen seit Ewigkeiten, melde bitte fünfzig Minuten Verzug für unsere Fahrt
 Hallo, der Sverre stand gerade neben mir und wundert sich, warum Sverre keine Einladung zur App hat, schick die bitte raus
+Hallo, der Verkehr war schlimm, aber ich hab es geschafft und stehe jetzt am Güterbahnhof in Musterstadt bereit
+Hallo, es ist mir unangenehm, aber wegen der Geschenke ist es gerade eng, könnte ich vielleicht zweihundert Euro Vorschuss bekommen
 Hallo, ich neu hier, wo bekomme ich Schuhe und Helm?
+Hallo, ich schlafe heute bei meiner Freundin gleich neben dem Bahnhof, deshalb fahre ich morgen früh nicht mit den anderen mit
 Hallo, ich wollte Bescheid geben, hier in Beispielhausen parkt ein fremder Lieferwagen genau in unserer Absperrfläche und der Fahrer ist nirgends
+Hallo, kurze Meldung aus Modellingen, obwohl die Bahn Verspätung hatte sind inzwischen sämtliche Leute von meinem Trupp eingetroffen
 Hallo, nur dass ihr nicht wartet, auf der Landstraße liegt ein Baum quer und ich werde ungefähr fünfundzwanzig Minuten nach Beginn da sein
 Hallo, tut mir leid dass ich so früh störe, aber ich habe die ganze Nacht gehustet und Schüttelfrost, ich falle heute aus
+Hallo, wir sind gerade in der Wohnung Modell angekommen und der Kühlschrank ist komplett ausgefallen, unser Essen wird schlecht, kann sich jemand kümmern
 Ham mir noch genuch Sicherungsstifte im Lager?
 Ham se die Sperrung nu genehmigt oder wat?
 Ham wa noch Westen in Jröße L?
@@ -1560,6 +1590,7 @@ Ich haben Stunden 9, nicht 7.
 Ich han de Freck un bliev em Bett.
 Ich heute Papier von Arzt schicken.
 Ich heute fertig früher, Kunde schicken nach Hause.
+Ich häng grad in der Luft wegen Mittwoch, trag mich mal als fraglich ein
 Ich häng mich rein, damit das Angebot heute noch rausgeht
 Ich häng mit Bronchitis uffm Sofa rum.
 Ich hätte gern Infos zu eurer Ausbildung als Sicherungsposten.
@@ -1694,6 +1725,7 @@ Im Schwarzwald git s e nette Pension mit Kirschtorte.
 Im Seminar ham die uns erklärt, wat bei Stromunfällen zu tun is.
 Im Terminkalender klafft noch ein Loch im März
 Im Tunnel am Samschdaach, de Poschte wo noch offe is, den streich.
+Im Tunnel ist eine Lampe in den Schacht gefallen, da kommt keiner mehr ran.
 Im Unfallbericht vom letzten Jahr fehlt noch die Unterschrift vom Polier
 Im Unfallbericht von damals steht das falsche Datum
 Im Urlaub fohr i mitm Nachtzug nach Venedig.
@@ -1705,6 +1737,8 @@ Im gesperrten Gleis wurden heute 40 Schwellen getauscht.
 Immer ich am Wochenende, das ist nicht fair.
 Impftermin am Mittwochnachmittag, bin ab 15 Uhr weg.
 Impfung gestern, Arm tut weh, komm aber
+In Bahnhof Muster stand heute einer ohne Weste im Gleis
+In Cleos Tankung hat sich ein Fehler eingeschlichen, es war Super und nicht Diesel
 In Kantine heute gab es Suppe mit Messer und Gabel, lustig, kein Löffel.
 In Probeheim stand heute kein Posten, obwohl einer hingehört, halt das fest
 In de Schulung ham se jesacht, Sicherheitsabstand zum Fahrdraht anderthalb Meter.
@@ -1713,6 +1747,7 @@ In der Kantine gabs heute Höllenfeuer Chili
 In der Unterweisung ging es um Verhalten bei Gewitter.
 In'n Bericht vun't letzte Johr steiht, dat en Schaap op de Streck weer.
 Inhalt Verbandbuch bitte nachtragen, kleiner Kratzer von letzter Woche, längst verheilt
+Ins Tagebuach: de Absperrung steht seit Mittog
 Internet tot, Router neu starten hat nix gebracht
 Inventur im Lager machen wir Freitagnachmittag.
 Irgendwas ist mit der Fahrt schiefgegangen
@@ -1738,6 +1773,7 @@ Ist die Fahrleitung für Freitag zur Abschaltung angemeldet?
 Ist die Nachtschicht Donnerstag sicher oder noch offen?
 Ist die Schranke am Hof jetzt repariert?
 Ist die Sperrpause am Samstag bestätigt?
+Ja zum Tausch, aber zu dem vom Kollegen
 Jacke nass, haben trockene Jacke?
 Jahresplan für den Urlaub bis Ende Januar abgeben, richtig?
 Jak się nazywa hotel w Lindenfurt, ich komme Sonntag Abend.
@@ -2001,6 +2037,7 @@ Letzte Woche Übung Brandfall, lief prima
 Letzten Sommer ist der Kalle umgekippt, weißt noch, seitdem trinkt er brav
 Letztes Jahr ist in Beispielhausen mal ein Baum aufs Gleis gefallen
 Letztes Jahr ist uns mal fast der Kaffee ausgegangen, das war das größte Drama.
+Leute Auto Gbf sagen, wir stoppen Tanken
 Lichtmast ist reserviert für die Nachtschicht am 9.
 Lieferant sagt, er kommt erst Donnerstag.
 Lieferant schickt falsche Schrauben, ganze Palette geht zurück.
@@ -2122,6 +2159,7 @@ Mein Urlaubsantrag ist noch nicht genehmigt.
 Mein Urlaubsschein liegt seit drei Wochen beim Büro, wat dauert da so lange?
 Mein Vater muss zur Dialyse, ich fahr ihn, komme später
 Mein Visum läuft im Mai ab, wer hilft mit Papiere?
+Mein Wecker hat nicht geklingelt, vor acht bin ich nicht am Gleis
 Mein Zelt ist beim Zelten weggeflogen, das war ein Wochenende
 Mein Zug hat Verspätung, ich bin zehn Minuten später da
 Mein Zug hat Verspätung, ich komme eine halbe Stunde später
@@ -2144,6 +2182,8 @@ Meine Warnweste ist dreckig und zerrissen.
 Meine Zahnfüllung ist raus, tut nicht weh, ruf mal den Zahnarzt an
 Meine Zeit falsch, ich arbeiten 10 Stunde nicht 8.
 Meld an alle Fahrer Sturmwarnung für morgen, und häng dran, sie sollen langsam fahren
+Melde, dass ich 30 Minuten später komme, und sag Linus, er soll ohne mich anfangen
+Meldungen wieder durchlassen
 Mer han kei Kaffeefilter mieh.
 Mer hawwe die Warnanlag abgebaut un uffgelade, Feierowend
 Mer könne die Messprotokolle aach per Mail schicke.
@@ -2153,6 +2193,7 @@ Merk dir das Wort Blub für Irgendwas
 Messer für Brotzeit vergessen, leihst du mir morgen eins?
 Messer und Gabeln für die Weihnachtsfeier fehlen noch
 Messer von Mähmaschine nix scharf bitte neu
+Mi hot's dawischt, i bin krank bis Montog
 Mia Master
 Mia brauchan no zwoa Leit für Freitog.
 Mia brauchan no zwoa Warnwestn fürn Falk
@@ -2192,6 +2233,7 @@ Mir hän morge Betriebsausflug, bringet gute Schuh mit
 Mir hänn Feierabend un de Bagger steht sicher newer de Strooß
 Mir isch s Attest in d Wäsch komma, i hol a neis
 Mir ist auf der Autobahn ein Stein in die Windschutzscheibe geflogen, jetzt ist ein Sprung drin
+Mir ist das Funkgerät vom Bahnsteig ins Gleisbett gefallen und wir haben es nicht wiedergefunden
 Mir ist ein Stein vom Herzen gefallen, Urlaub genehmigt
 Mir machet jetzt Vesper, nochher gohts weiter.
 Mir platzt der Kopf vom ganzen Papierkram
@@ -2251,6 +2293,7 @@ Muss ich für Nachtschicht extra Weste mit Reflektor mitbringen?
 Muss ich zur Besprechung mit oder reicht die Aufsicht?
 Muss man für die Sperrung auch die Feuerwehr informieren?
 Muss noch den Erste Hilfe Kurs auffrischen.
+Musterstadt Gbf: die Absperrung endet fünf Meter zu früh, da kann jeder ins Gleis laufen
 Mutter im Pflegeheim, ich muss freitags früher weg
 Mâine lucrăm noaptea, trebuie lampă frontală, unde sunt?
 Mücke im Büro, Alarmstufe rot
@@ -2473,6 +2516,7 @@ S Werkzeig isch älles eigladde.
 S isch saukalt, i zieh no en Pulli a
 S rechnet ohne Ende hier draußen.
 S-Bahn ausgefallen, nehme die nächste.
+Saach dä Dispo, mer sin jlich durch
 Sach ma, hasse noch 'nen Kuli übrig?
 Sach ma, hat eener mein Ladekabel jesehn?
 Sach ma, wo is eigentlich det Verlängerungskabel für die Lampen?
@@ -2481,6 +2525,7 @@ Sag dem Kollegen, dass ich gleich komme
 Sag dem Sascha, er soll seine Sachen aus dem Bus holen.
 Sag mal, gibt es Zulage wenn man bei Hochwasser Bereitschaft hat?
 Sag mol, gibt s des Johr a Weihnachtsfeier?
+Sagen Alba, ich Essen für sie haben
 Sakra Schulung is um achte oder um neine
 Sammelt jemand die Stundenzettel ein?
 Samochód in Werkstatt ich fahre mit Kollege
@@ -2493,6 +2538,7 @@ Schalte den Dunkelmodus aus
 Schalte den Dunkelmodus ein
 Schaltkasten Schlüssel nachmachen lassen, wo geht das
 Schaltkasten ist abgeschlossen und beschriftet, fertig
+Schau amoi ob ma des mit unsere Leit hinkriagn
 Scheibe vom Bus hat nen Steinschlag
 Scheibenwischer kaputt, bitte neue bestellen.
 Scheinwerfer Glühbirne durch.
@@ -3000,6 +3046,7 @@ Wir haben zu wenig Spinde für die Neuen.
 Wir ham jewettet, wer die meisten Schrauben pro Stunde schafft.
 Wir hatten Streit wegen der Pausen, bitte mal reden.
 Wir messen morgen die Neigung der Masten, Routine
+Wir sind alle hier
 Wir sind fast durch mit'm Kabelziehen, morgen noch zwee Stunden.
 Wir sind fast fertig, noch zwanzig Minuten
 Wir sind fertig mit Zaun bauen, Feierabend jetzt, alles sicher.
@@ -3062,6 +3109,7 @@ Wos kost a neie Stirnlampn, und zahlt des d'Firma?
 Wos kost a neis Ladegerät fürs Funk?
 Wurde am Knie operiert, Reha bis Ende Februar
 Wurde jemand von uns mit dem Dienstwagen beim Rasen erwischt?
+Z Testdorf hod da Schrankenwärter koan Funk ghabt, erfass des
 Zahl groß, warum?
 Zahnarzt um halb vier, ich geh früher
 Zahnfleisch entzündet, Antibiotika, arbeite normal
@@ -3082,6 +3130,7 @@ Zimmer nur bis Freitag gebucht, wir bleiben aber bis Montag.
 Zimmer riecht nach Rauch kann ich ein anderes haben
 Zoll war heute auf der Baustelle und hat Papiere angeschaut.
 Zora Fremd
+Zu Übungstal: mia ham sofort an Posten dazua gstellt, halt des fest
 Zucker ist gut eingestellt, der Doktor war zufrieden
 Zufahrt ist zugeparkt, wir kommen mit dem Bus nicht durch.
 Zug Ticket wer bezahle
@@ -3104,6 +3153,7 @@ Zum Jubiläum bekommt jeder eine Tasse mit Lokomotive drauf.
 Zum Schreien, der Vermesser hat sein Stativ im Auto vergessen
 Zur Info: Der Baum am Lagerplatz wird gefällt, hat nichts mit der Strecke zu tun.
 Zwei Hemmschuhe fehlen im Bestand, bitte nachbestellen.
+Zwei Kollegen noch kommen bitte
 Zwei Lampen sind noch bei mir im Kofferraum.
 Zwei Leute fehlen heute.
 Zwei Mann krank, brauche Ersatz bis 14 Uhr.
@@ -3159,6 +3209,7 @@ alba will ihren urlaub um einen tag verschieben, passt
 ali il commence à quelle heure demain
 ali yarın kaçta başlıyor
 alla, bis morje
+alle Kollegen hier, gut
 alle auf einmal verschieben oder muss ich das einzeln machen
 alle aufgaben von linus zeigen
 alle benachrichtigungen als gelesen markieren
@@ -3187,6 +3238,7 @@ am 2. januar hab ich zeit
 am 28. geht bei mir nix
 am 3. januar frei bitte
 am auto leuchtet die motorlampe
+am bahnsteig ist es glatt da muss gestreut werden
 am ceva nerezolvat aici
 am donnerstag kommt der prüfer vom arbeitsschutz welche ordner will der sehn
 am ersten januar müssen die neuen mindestlöhne drin sein is das schon gepflegt
@@ -3207,6 +3259,7 @@ am sonntag hat der sturm zuhause mein garten haus zerlegt
 am wievielten is eigentlich weihnachtsfeier und muss man da was mitbringen
 am wochenende hätte ich zeit, samstag
 an achta sperrn, bremsn hi
+an alle Vorarbeiter: Frostwarnung
 an alle fahrer: bitte fahrtenbuch führen
 an alle von der nachtschicht: treffpunkt tor 3
 an der tankstelle ham die unsere karte nich genommen hab bar gezahlt
@@ -3288,6 +3341,7 @@ aufgabe verschieben auf mittwoch
 auftrag dupliziert sich immer wenn ich speichere
 auftrag grünbrücke erledigt, fotos folgen
 aus dem fehler lernen: nie ohne zweiten sipo, als lektion speichern
+aus hang be stätigen
 aus versehen zugesagt
 austritt zum fünfzehnten was muss der alles zurückgeben
 auto batterie platt am lagerplatz, jemand starthilfe?
@@ -3319,6 +3373,7 @@ bahn hat uns weggeschickt
 bahn hat verspätung, bin 20 min später da
 bahn streikt
 bahncard abglaufen, neue beantragt
+bahnsteig voll schnee wer räumt
 bahnübergang bei uns im dorf wird neu gemacht, gibts da aufträge für uns?
 bahnübergang zu 10 min drauf
 bahnübergang zu wir kommen später
@@ -3343,6 +3398,7 @@ bautagebuch gleis 2 fertig
 bautagebuch wetter sonnig 12 grad
 bautagebuch: 8 uhr beginn, 12 uhr fertig
 bauzaun vom wind umgeweht
+be nach richtigungen ein schalten
 bedank dich bei enno für gestern
 bedarf bahnhof muster 2 mann freitag nacht
 bedarf für gleis beispiel: drei helfer am donnerstag
@@ -3867,11 +3923,13 @@ de Schien is getauscht un abgenomme alles bassd
 de Schoh sünd to lütt kann ik se tuuschen
 de Strom im Wohnwage geht net, kei Kaffee heut
 de Warnaanlaach is abgebaut un liegt im Laacher
+de Warnleuchtn is wech, i find s nimma
 de Zug nach Beispielhausen hod Verspätung oder
 de app is so lahm heit
 de bagger is sauber un steht uffm hof
 de bauleiter will die namensliste
 de enno is heit frieher heem gange um zwei
+de fahrt vom bruno is durch schreib s ei
 de janze Kolonn es do, keiner fählt
 de karre springt net an, batterie wahrscheinlich
 de la cât lucrez mâine dimineață
@@ -3879,8 +3937,10 @@ de lohn is noch net do, kannsch emol gucke
 de lohnkoschte laafe uns devu was kenne mer do mache
 de parkplatz an de baustell is voll wo soll isch mich hiestelle
 de plan stimmt hinne un vorne net
+de schicht is durch trog s ei
 de sperrung geht vun tein bet twee, seggt de Buerleiter
 de stopfmaschin duad nimma, hydraulik lafft aus
+de tour vom enno is vorbei trog s ei
 de unde pot să-mi cumpăr bocanci
 de zuschlag fer de samschdag war doch frieher heecher oder
 dem Bus sei reife sin glatt, der muss in die werkstatt
@@ -4008,6 +4068,7 @@ der tüv für den anhänger is im februar fällig erinner mich zwei wochen vorhe
 der unimog hat tüv nächste woche wer fährt ihn hin
 der urlaub von alba geht von mir aus klar
 der vergessene Tag kommt wieder hinein, und nur er
+der weg zum gleis ist vereist
 der wetter bericht sagt sturm für donners tag sollen wir das gerüst trotzdem auf bauen oder warten
 der zaun am lager platz ist repariert
 der zaun in testdorf ist umgefallen, wer kümmert sich
@@ -4042,14 +4103,18 @@ die Hilfe zeigt keinem Profil einen Satz, der abgelehnt wird
 die Hupe von der Rotte muss nächste Woche zur Prüfung
 die Lamp es kapott, ich bruch en neue
 die Leiter hat die Prüfplakette bis März
+die Leuchte ist mir in den Kanalschacht gefallen, da kommt keiner mehr ran
 die Pflaster send aus im Bus
 die Pfosten fürn Zaun fehlen noch
 die S-Bahn steht seit einer Viertelstunde auf freier Strecke
+die Sache, die ick machen sollte, is durch
 die Schiene wird nächste Woche ausgewechselt wer ist dabei
 die Schulung Oberleitung ist morgen um acht
 die Sperrung im Gleis sperrt keinen Kunden, der Kunde ohne Geld schon
 die Tour nohm Tunnel köste komplett kippe
 die Wache
+die Warnleuchte die Enno mir hinhält blinkt nicht mal, die kann er behalten
+die Warnweschte nemm isch net, die is total versifft
 die Wischer im Kleinwagen 7 schmieren nur noch, man sieht nix
 die ablösung ist noch nicht da
 die abweichung in beispielhausen ist schwer
@@ -4089,6 +4154,7 @@ die erinnerung morgen brauch ich nicht mehr
 die erste hilfe tasche ist auf gefüllt worden
 die fahrer sind noch nicht da
 die fahrt steht schon, nur alba fehlt noch drauf
+die fahrt von arvid ist durch trag sie ein
 die farbe an der warnweste wird immer blasser
 die folie liegt auf dem lager
 die funk geräte sind alle geladen und im koffer
@@ -4164,6 +4230,7 @@ die zeiten vom montag kannst du freigeben
 die zeiterfassung und der lohn liegen elf stunden auseinander such mal wo
 die zweite
 dienstag abgelehnt bitte
+dienstag is nich drin
 dienstplan jan is da, guckt mal
 diese aufgabe nehme ich nicht an
 diese woche wollen wir 80 schwellen schaffen, setz das als ziel
@@ -4401,6 +4468,7 @@ frohes neues schon mal an alle im büro
 früher hab ich mir mal den Finger geschnitten da war ich beim alten Betrieb
 frühstück gibts erst ab sieben wir müssen um vier los was nun
 fuel money approved
+fuhre von linus ist erledigt bitte eintragen
 fundsache: ein handschuh und ne mütze im bauwagen
 funk ist tot
 funkgerät akku hält nicht mehr
@@ -4417,6 +4485,7 @@ färb mir alle nachtschichten blau ein
 fühle mich krank
 führerschein von mir wie lange gültig
 führerschein wann ablaufen
+fünf von fünf am Gleis, wir können anfangen
 für die aufgabe hab ich keine leute, lehne ab
 für gleis beispiel brauch ich am freitag 2 sipo mehr, bitte als bedarf
 für montag brauch ich in gleis beispiel noch 4 helfer
@@ -4455,6 +4524,7 @@ geht das
 geht die app grad nicht
 geht klar für morgen
 geht montag nicht aber dienstag
+geht sich des mit unseren Leuten aus
 gehörschutz ist kaputt brauch neuen
 geiht mien Schien noch oder is de aflopen
 geld für hotel ausgelegt 80 euro
@@ -4526,7 +4596,10 @@ gibts tankbelege ohne kennzeichen dann schick mir die
 gibts was neues
 gibts was neues für mich
 gitter kaputt 3 stück
+glatt am zugang zur baustelle
 glatteis am bahnsteig
+glatteis auf dem parkplatz bitte streuen
+glatteis vor der unterkunft
 gleis 3 ist gesperrt
 gleis drei gesperrt
 gleis drei is fertig sag das der einsatzleitung
@@ -4825,6 +4898,7 @@ hüüt is dat bannig koolt
 i am late
 i am sick
 i bin krank
+i bin krank, mi hats verwischt
 i bin scho do
 i brauch a neie hosn de oide is am knia hi
 i brauch neie schua de oidn san durch
@@ -4841,6 +4915,7 @@ i hob Kopfweh i geh heit a bissl eher hoam
 i hob Schnupfn i bleib dahoam
 i hob gestan mein Meißl liegn lassn bei da Weichn vier
 i hob heit acht Stund gschweißt trag des ei
+i hob koa Funkgerät kriagt, des Rottenwarnzeig fehlt ganz
 i hob koa ahnung wia ma do an neia benutzer olegt
 i hol di morga om halb sechse ab
 i hätt gern amoi an termin mit da chefin weng meim lohn
@@ -4953,6 +5028,7 @@ ich krank
 ich krank heute nix kommen
 ich krank, Kopf und Bauch weh
 ich krieg den anhang nich auf da steht format unbekannt
+ich kumme jet späder, de Bahn hätt Verspätung
 ich kumme jet später, die Bahn hät widder Verspätung
 ich lach mich tot
 ich lach mich tot, der uwe hat sein vesper im zug liegen lasen
@@ -4988,10 +5064,13 @@ ich steh am treffpunkt keiner da
 ich steh auf dem Schlauch wie buche ich meine Stunden
 ich steh ohne weste da
 ich steh vor der baustelle tor ist zu
+ich steh vor der gesperrten Brücke und muss den ganzen Umweg fahren, vor acht wird das nichts
 ich steige in hannover um und bin gegen neun da
 ich such den lieferschein vom september der lag doch irgendwo unter dokumente
+ich verspäte mich, gib durch um wie viel, der Zug ist weg und ich weiß den nächsten noch nicht
 ich versteh nur Bahnhof
 ich war dord, mit dr miede das gläärd sich, dr cleo bleibt
+ich weiß noch nit, ob dat morje klappt
 ich will bruno in meinem team haben
 ich will den wochenbericht abgeben: gleis 2 fertig
 ich will eine abweichung melden, leiter ohne prüfsiegel
@@ -5007,6 +5086,7 @@ ich wollte nur sagen dass alles ruhig war in der nacht schicht
 ich wurde unterbrochen und weiß nicht mehr weiter, worüber hatten wir eben geredet
 ich würd gern an fasching frei machen unbezahlt wär mir egal
 ich zu spät heute
+ick bin anjekommen, stehe am Gleis
 ick brauch hier noch nen Posten, aber dalli
 ick brauch neue Handschuhe die alten sind durch
 ick brauch neue batterien fürs signalhorn, lager is leer
@@ -5135,6 +5215,7 @@ isch dess abgsagt odr isch dess bloß a gerücht
 isch find die einfahrt net
 isch geb die Warnleucht zurick, die blinkt net
 isch hab de beleg verlorn, so e mischt
+isch hab moi Schutzzeich gekriggt, alles do
 isch hann hück noch jar nix jejesse wat steht hück meddach em kalender
 isch hon mei Stunne noch net eigetraache
 isch mei Urlaub durch
@@ -5402,9 +5483,11 @@ klo ist voll
 klodeckel kaputt
 knieschoner bitte
 kolega morgen Kran ja oder nein
+kolege felt
 kolleg hat sich die schiene aufn fuß fallen lassen, krankenwagen is unterwegs
 kollege fallen runter von wagen, fuß kaputt, schnell bitte
 kollege fehlt
+kollege fehlt jo ris
 kollege hat keinen helm auf
 kollege ohne weste
 kollege redet schlecht mit mir
@@ -5445,6 +5528,7 @@ krank vom 28. dezember bis 3. januar
 krank, mit einem Tag davor
 krankengeld oder lohnfortzahlung was is da der unterschied
 krankenkasse gewechselt zur aok
+krankenschien senden
 krankmeldung max geht noch bis sonntag
 krankmeldung schick ich morgen
 krankmeldung von max verlängern bis 22.12.
@@ -5454,6 +5538,7 @@ krieg ich jetzt mein vorschuss oder nicht
 krieg ich nen vorschuss bin grad bissl knapp
 kriege ich fahrgeld wenn ich mit dem eigenen auto komm weil der bus voll war
 kriegen wir das hin mit nur einem sakra
+kriegen wir des mit unsere Leit hi
 kriegen wir für die aufgabe noch bis zum 23.12. zeit
 kto dzisiaj kieruje
 kto dzisiaj robi ze mną
@@ -5774,6 +5859,7 @@ mein zeugnis is auf arabisch muss ich das übersetzen lassen
 mein zug hat 40 minuten verspätung
 mein zug hatte eine stunde verspätung ich bin jetzt erst im hotel
 meine Schuh sin durch brauch neue
+meine Truppe is komplett anjetreten, wa
 meine adresse ist jetzt musterweg 3, 12345 musterstadt
 meine frau fragt ob ich über ostern da bin kann ich das schon irgendwo sehn
 meine frau hat urlaub nächste woche
@@ -5807,6 +5893,7 @@ meine warnweste is mir zu klein geworden weihnachten halt gibts die auch in xxl
 meine weste ist verdreckt brauche neue
 meine zeit von gestern stimmt net war länger
 meiste Kilometer Fahrzeug
+meld mich vor Ort und frag wo der Sicherungsposten stehen soll
 melde abweichung in gleis beispiel: funk ausgefallen
 melde bedarf 4 leute für bahnhof muster nächste woche
 meldung an den auftraggeber: verzögerung wegen regen
@@ -5872,6 +5959,7 @@ mir ist der kragen geplatzt gestern beim streit mit enno hab mich schon entschul
 mir ist die brille in den gully gefallen ich brauche eine neue arbeits schutz brille
 mir ist kotzübel, ich bleib heute daheim
 mir ist schlecht, geh heim
+mir ist schwindlig
 mir liegt hier ein brief von der krankenkasse vor wegen alba wo leg ich den ab
 mir liegt schwer im magen dass ich dem alba noch zwanzig euro schulde erinner mich freitag
 mir mache jetz fäierowend
@@ -6127,6 +6215,7 @@ ofise sözleşmemi sor
 ohje ich hab grad allen geschrieben statt nur dem falk kann man das zurückholen
 ohne einen dritten mann geht das nicht
 ohrstöpsel sind alle
+oiner von ons fehlt
 ok für montag
 ol geerdet 22:14 alles gut
 oma gestorben beerdigung donnerstag
@@ -6221,6 +6310,7 @@ quittung verlegt
 quittung verloren
 radio im bus spielt nur noch schlager rette mich
 ramadan steht an kann ich lieber nachts arbeiten
+rampe ist rutschig wegen eis
 rauchmelder im büro piept, batterie fast leer, ersatz is im schrank
 rechne mal aus was ich bei zwölf nächten rauskrieg
 rechne mir aus was fünf leute drei tage mit hotel kosten
@@ -6311,12 +6401,15 @@ saptamana care vine lucrez
 saukalt heit, bringt an tee mit
 scan bahnhof muster zuordnen
 scan gehört zu bahnhof muster
+schaden kasten wagen eins anhänger kupplung verbogen
 schaff die aufgabe nicht bis morgen, erst montag
 schaffen wir das mit 3 leuten, beispielhausen nächste woche
 schalke hat schon wieder verloren ich könnt heulen
 schalt mal den ton aus der nervt meine frau
+schau mal ob wir das mit unseren Leuten hinkriegen
 schaufel ist kaputt gegangen
 schaug amoi ob de rechnung ausm november scho zoit is
+schaug nach ob des mit de Leit ausgeht
 scheibe vom auto kaputt
 scheibenwischer kaputt
 schein kommt per post
@@ -6627,12 +6720,16 @@ treffpunkt is falsch da is keiner
 treffpunkt morgen in musterstadt um 6 am bahnhof
 treffpunkt morgen testdorf 6:30 am tor 2, allen sagen
 treffpunkt wo ist
+treppe am bahnhof glatt kein streugut da
+trog de stund ei
+trog mei fahrt ei
 trägt man das orange auch im hochsommer komplett
 tu peux voir avec le bureau pour mes congés
 ubersetzen an piet gleis gesperrt
 udo is net da
 udo kommt später
 um ein Haar hätte ich die Frühschicht verschlafen
+um vier in der Früh angefangen, um eins war Schluss, Pause eine halbe Stunde
 umgezogen neue adresse folgt
 und bei den andern beiden
 und dann
@@ -6728,6 +6825,7 @@ verleg die aufgabe auf den 22.12.
 verlängere meinen urlaub um 2 tage
 verlängerung krankschreibung bis 8. januar
 vermerk bei max gestern eine halbe stunde länger
+vermerk oberleitung is aus
 verschlafen, bin in ner halben stunde da
 versicherung vom sprinter wird teurer lohnt sich ein wechsel
 versicherung will ein foto vom hagelschaden am anhänger
@@ -6962,6 +7060,7 @@ wen kann ich anrufen wenn problem
 wen kann ich anrufen wer ist mein chef
 wenn ich am dritten schon wieder anfang verfallen dann die resttage vom alten jahr
 wenn ich nichts mache, passiert dann was
+wenn mir was passiert ruft jetzt bitte meinen Bruder an und nicht mehr meine Ex
 wenn silvester auf donnerstag fällt hab ich dann freitag auch frei
 wer arbeiten mit mir morgen
 wer arbeitet morgen mit mir
@@ -7427,6 +7526,7 @@ zählt die fahrt zur baustelle als arbeitszeit
 Ölstand niedrig, hab einen Liter nachgekippt.
 Ölwanne fürs Aggregat fehlt in der Liste
 Ölwechsel beim Bagger ist fällig
+Über die Bake, die Joris bei sich hatte, ist ein Laster gerollt
 Übergabe an Frühschicht erledigt.
 Übergabeprotokoll vom Fahrzeug fehlt noch.
 Übung Evakuierung ist nächsten Mittwoch um zehn
@@ -7435,6 +7535,7 @@ zählt die fahrt zur baustelle als arbeitszeit
 à quelle heure on part demain
 ähm nimm den dritten vor schlag und setz die leute ein
 ähm, gib an die Fahrer raus, Schneeketten gehören ins Auto
+ähm, nach dem Hochladen der Tankliste hängen noch Namen in der Luft, räum das auf
 îmi lipsește un raport de lucru
 în fiecare seară spune-mi unde lucrez mâine
 întreabă biroul despre contractul meu
