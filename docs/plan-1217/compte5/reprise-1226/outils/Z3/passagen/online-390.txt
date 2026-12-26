@@ -1,0 +1,226 @@
+[bank] droits de production (2026-11-22) : 1932 lignes, 339 droits
+[bank] carte : 2313 clés (+—)
+
+master · 390 · 81 s
+   1  da ja   sache ohne Namen   tag ohne Tag   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ohne Namen   tag ohne Tag   zurueck ja
+   6  da ja   sache ohne Namen   tag ohne Tag   zurueck ja
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [Falsch verstanden? | 2 Sachen gelernt. Ansehen | Fragen]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da ja   sache ja   tag ·   zurueck ja
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  da NEIN   sache ·   tag ·   zurueck ·
+
+chefin · 390 · 76 s
+   1  da ja   sache ja   tag ohne Tag   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ja   tag ja   zurueck ja
+   6  da ja   sache ja   tag NEIN   zurueck ja
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [Falsch verstanden? | 2 Sachen gelernt. Ansehen | Fragen]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da ja   sache ja   tag ·   zurueck ja
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  da NEIN   sache ·   tag ·   zurueck ·
+
+teamleiter · 390 · 59 s
+   1  da NEIN   sache ·   tag ·   zurueck ·   in Smart liegt nichts mit „Im Zwilling ansehen“
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  nicht erreicht
+   5  nicht erreicht
+   6  nicht erreicht
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [Wer arbeitet öffnen | Falsch verstanden? | 2 Sachen gelernt. Ansehen]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da ja   sache ja   tag ·   zurueck ja
+  11  nicht erreicht
+  12  da NEIN   sache ·   tag ·   zurueck ·
+
+einsatzleiter · 390 · 79 s
+   1  da ja   sache ja   tag ja   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ja   tag ja   zurueck ja
+   6  da ja   sache ja   tag NEIN   zurueck ja
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [Wer arbeitet öffnen | Falsch verstanden? | 2 Sachen gelernt. Ansehen]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da ja   sache ja   tag ·   zurueck ja
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  da NEIN   sache ·   tag ·   zurueck ·
+
+statistiker · 390 · 68 s
+   1  da ja   sache ja   tag ohne Tag   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ja   tag ja   zurueck ja
+   6  da ja   sache ja   tag NEIN   zurueck ja
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [☆ | Wer arbeitet öffnen | Falsch verstanden?]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da –   sache ·   tag ·   zurueck ·   kein Chat mit einem Mitarbeiter sichtbar
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  nicht erreicht
+
+kraftstoff · 390 · 81 s
+   1  da ja   sache ja   tag ohne Tag   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ja   tag ohne Tag   zurueck ja
+   6  da ja   sache ja   tag ohne Tag   zurueck ja
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [☆ | Wer arbeitet öffnen | Falsch verstanden?]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da –   sache ·   tag ·   zurueck ·   kein Chat mit einem Mitarbeiter sichtbar
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  nicht erreicht
+
+fuhrpark · 390 · 91 s
+   1  da ja   sache ja   tag ohne Tag   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ja   tag ja   zurueck ja
+   6  da ja   sache ja   tag NEIN   zurueck NEIN
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [Wer arbeitet öffnen | Falsch verstanden? | 2 Sachen gelernt. Ansehen]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da ja   sache ja   tag ·   zurueck ja
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  da NEIN   sache ·   tag ·   zurueck ·
+
+verwaltung · 390 · 88 s
+   1  da ja   sache ja   tag ja   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ja   tag ja   zurueck ja
+   6  da ja   sache ja   tag NEIN   zurueck ja
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [Wer arbeitet öffnen | Falsch verstanden? | 2 Sachen gelernt. Ansehen]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da ja   sache ja   tag ·   zurueck ja
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  da NEIN   sache ·   tag ·   zurueck ·
+
+lohn · 390 · 65 s
+   1  da ja   sache ja   tag ohne Tag   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ja   tag ohne Tag   zurueck ja
+   6  da ja   sache ja   tag ohne Tag   zurueck NEIN
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [☆ | Wer arbeitet öffnen | Falsch verstanden?]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da –   sache ·   tag ·   zurueck ·   kein Chat mit einem Mitarbeiter sichtbar
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  nicht erreicht
+
+material · 390 · 71 s
+   1  da ja   sache ja   tag ohne Tag   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ja   tag ja   zurueck ja
+   6  da ja   sache ja   tag NEIN   zurueck ja
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [☆ | Wer arbeitet öffnen | Falsch verstanden?]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da –   sache ·   tag ·   zurueck ·   kein Chat mit einem Mitarbeiter sichtbar
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  nicht erreicht
+
+lnb · 390 · 70 s
+   1  da ja   sache ja   tag ohne Tag   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ja   tag ja   zurueck ja
+   6  da ja   sache ja   tag NEIN   zurueck ja
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [Wer arbeitet an einem bestimmten Tag (Musterstadt Gbf, am 22.12.2026)? | Falsch verstanden? | 2 Sachen gelernt. Ansehen]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da –   sache ·   tag ·   zurueck ·   kein Chat mit einem Mitarbeiter sichtbar
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  nicht erreicht
+
+projektmanager · 390 · 74 s
+   1  da ja   sache ohne Namen   tag ohne Tag   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck ja
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ohne Namen   tag ohne Tag   zurueck ja
+   6  da ja   sache ohne Namen   tag ohne Tag   zurueck ja
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [☆ | Wer arbeitet öffnen | Falsch verstanden?]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da ja   sache ja   tag ·   zurueck ja
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  da NEIN   sache ·   tag ·   zurueck ·
+
+unterkunft · 390 · 67 s
+   1  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ohne Namen   tag ohne Tag   zurueck ja
+   6  da ja   sache ohne Namen   tag ohne Tag   zurueck ja
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [Aus dem Plan öffnen | Wer arbeitet an einem bestimmten Tag (Musterstadt Gbf, am 22.12.2026)? | Falsch verstanden?]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da ja   sache ja   tag ·   zurueck ja
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  da NEIN   sache ·   tag ·   zurueck ·
+
+fahrgemeinschaft · 390 · 58 s
+   1  da NEIN   sache ·   tag ·   zurueck ·   in Smart liegt nichts mit „Im Zwilling ansehen“
+   2  da ja   sache NEIN   tag NEIN   zurueck ja
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  nicht erreicht
+   5  nicht erreicht
+   6  nicht erreicht
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [Aus dem Plan öffnen | Wer arbeitet an einem bestimmten Tag (Musterstadt Gbf, am 22.12.2026)? | Falsch verstanden?]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da ja   sache ja   tag ·   zurueck ja
+  11  nicht erreicht
+  12  da NEIN   sache ·   tag ·   zurueck ·
+
+qm · 390 · 70 s
+   1  da ja   sache ohne Namen   tag ohne Tag   zurueck NEIN
+   2  da ja   sache NEIN   tag NEIN   zurueck NEIN
+   3  da NEIN   sache ·   tag ·   zurueck ·
+   4  da NEIN   sache ·   tag ·   zurueck ·
+   5  da ja   sache ohne Namen   tag ohne Tag   zurueck ja
+   6  da ja   sache ohne Namen   tag ohne Tag   zurueck ja
+   7  da NEIN   sache ·   tag ·   zurueck ·   eine gewöhnliche Antwort hat keinen Knopf in die Stadt   [☆ | Wer arbeitet öffnen | Falsch verstanden?]
+   8  da nur der Reiter daneben   sache NEIN   tag ·   zurueck ·
+   9  da NEIN   sache ·   tag ·   zurueck ·
+  10  da ja   sache ja   tag ·   zurueck ja
+  11  da NEIN   sache ·   tag ·   zurueck ·
+  12  da NEIN   sache ·   tag ·   zurueck ·
+
+mitarbeiter · 390 · 15 s
+   1  da –   sache ·   tag ·   zurueck ·   kein Reiter „Smart“
+   2  da –   sache ·   tag ·   zurueck ·
+   3  nicht erreicht
+   4  nicht erreicht
+   5  nicht erreicht
+   6  nicht erreicht
+   7  da –   sache ·   tag ·   zurueck ·
+   8  nicht erreicht
+   9  nicht erreicht
+  10  da –   sache ·   tag ·   zurueck ·
+  11  nicht erreicht
+  12  nicht erreicht
