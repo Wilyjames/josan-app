@@ -61,7 +61,7 @@ async function wortLesen(o) {
   const zeilen = [["Wort", wort || "fehlt"], ["Bedeutung", name || "fehlt"]];
   if (wort && name && !art) return { halt: `„${name}“ kenne ich nicht als Baustelle, Person, Kunde, Funktion oder Ort. Nur dafür lerne ich Spitznamen.`, zeilen };
   if (!wort || !name || !art) return { halt: "Wily braucht das Wort und was es bedeutet. Zum Beispiel: Merk dir das Wort „Musti“ für die Baustelle Musterstadt Gbf.", zeilen };
-  const { rechtOderStandard } = await import("../../../lib/rechteSpeicher.js"); if (!rechtOderStandard("woerterbuch.write", o.kontext && o.kontext.drole, ["master"])) return { halt: "Nur die Administration schreibt im Wörterbuch.", zeilen };   // dasselbe Recht wie in der Datenbank : sonst kam die Absage erst nach dem « Ja »
+  const { rechtOderStandard } = await import("../../../lib/rechteSpeicher.js"); if (!rechtOderStandard("woerterbuch.write", o.kontext && o.kontext.drole, ["master"])) return { halt: "Das Wörterbuch pflegt der Administrator. Sag: Weise dem Administrator eine Aufgabe zu.", zeilen };   // dasselbe Recht wie in der Datenbank : sonst kam die Absage erst nach dem « Ja »
   const W = await import("../../../lib/smart/woerterbuch.js");
   return { zeilen: [...zeilen, ["Art", W.BEDEUTUNG_ART_TEXT[art] || art]], schritt: { porte: SELBST_TUER.WORT, args: { wort, bedeutung: { art, name }, rolle: o.kontext.drole, von: txt(o.kontext.person && o.kontext.person.name) || o.kontext.drole }, text: "Das Wort im Wörterbuch der Firma vorschlagen und annehmen" } };
 }

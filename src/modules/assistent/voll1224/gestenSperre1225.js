@@ -25,6 +25,6 @@ const SPERRE = {
   fz_ganz: /\b(?:schaden|spiegel|kratzer)\b.*\b(?:kann|noch|offen)\b/iu,
 };
 /** ZWILLING-SMART-1 25.12 : Wilys eigene Sätze mit festem Kopf. Was hinter dem Doppelpunkt steht, ist Text : « Setz das Wochenziel: alle Tankkarten da » ist keine Tankkarte. */
-const KOPF = [[/^Setz\sdas\sWochenziel(?:\sfür\s[^:]{3,40})?:\s/u, /^(?:ziel|zp_)/u], [/^Schreib\szur\sAufgabe(?![\p{L}])[^:]{0,60}:\s/u, /^aufgabe_wort$/u], [/^Weise\s[^:]{3,40}\seine\sAufgabe\szu:\s/u, /^aufgabe$/u], [/^Leg\smir\seine\sAufgabe\san:\s/u, /^aufgabe-mir$/u], [/^Schreib\sin\sdie\sGruppe(?![\p{L}])[^:]{0,90}:\s/u, /^chatgruppe_schreiben$/u]];
+const KOPF = [[/^Setz\sdas\sWochenziel(?:\sfür\s[^:]{3,40})?:\s/u, /^(?:ziel|zp_)/u], [/^Schreib\szur\sAufgabe(?![\p{L}])[^:]{0,60}:\s/u, /^aufgabe_wort$/u], [/^Weise\s[^:]{3,40}\seine\sAufgabe\szu:\s/u, /^aufgabe$/u], [/^Leg\smir\seine\sAufgabe\san:\s/u, /^aufgabe-mir$/u], [/^Lehn\sdie\sAufgabe\s[^:]{2,60}\sab(?:$|:\s|[.!]$)/u, /^ablehnen$/u], [/^Schreib\sin\sdie\sGruppe(?![\p{L}])[^:]{0,90}:\s/u, /^chatgruppe_schreiben$/u]];
 /** Darf dieser Geste den Satz nehmen ? */
 export const gehoertIhm = (id, satz) => !(SPERRE[id] && SPERRE[id].test(satz)) && KOPF.every(([kopf, wer]) => !kopf.test(satz) || wer.test(id));
