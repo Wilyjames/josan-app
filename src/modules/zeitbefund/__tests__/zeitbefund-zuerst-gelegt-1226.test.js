@@ -7,7 +7,7 @@ vi.mock("../../../lib/storage.js", async (o) => ({ ...(await o()), ausstehendeSc
 vi.mock("../repository.js", () => ({ zeitbefundRepository: { melden: (...a) => h.melden(...a) } }));
 vi.mock("../../notifications/repository.js", () => ({ notificationsRepository: { sende: (...a) => h.sende(...a) } }));
 import { eKey } from "../adapter.js";
-import { ZEITBEFUND_WARTET, zeitbefundeHier, zeitbefundeNachholen, zeitbefundZuerstLegen } from "../zeitbefundWarten1226.js";
+import { ZEITBEFUND_WARTET, zeitbefundeHier, zeitbefundeNachholen, zeitbefundReiheLegen, zeitbefundZuerstLegen } from "../zeitbefundWarten1226.js";
 const A = { sid: "s1", tag: "2026-12-23", person: { name: "Probe Paul" }, ort: { weekTag: "21.12-27.12.26", bi: 0, d: 2, pi: 1 }, status: "abwesend", heute: "2026-12-23" }, K = eKey("21.12-27.12.26", 0, 2, 1), AM = "2026-12-23T08:00:00.000Z";
 const alt = () => localStorage.setItem(ZEITBEFUND_WARTET + "A", JSON.stringify([{ id: "x", am: AM, befehl: "melden", args: A }]));
 beforeEach(() => { const m = new Map(); vi.stubGlobal("localStorage", { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), key: (i) => [...m.keys()][i], get length() { return m.size; } });
@@ -34,5 +34,12 @@ describe("Sakra meldet sein Team : zuerst auf dem Gerät", () => {
   });
   it("Schlüssel aus, oder ein anderes Konto : nichts gelegt, nichts geschickt", async () => {
     alt(); h.konto = "B"; await zeitbefundeNachholen(); expect(h.melden).not.toHaveBeenCalled(); h.an = "aus"; h.konto = "C"; await zeitbefundZuerstLegen("melden", A, async () => { expect(zeitbefundeHier()).toEqual([]); });
+  });
+  it("eine Reihe (« Alle anwesend ») : alle liegen vor der ersten, sie gehen der Reihe nach ; Überspringen und Abbruch wie bisher", async () => {
+    const B = (pi) => ({ ...A, ort: { ...A.ort, pi } }), reihe = [B(1), B(2), B(3)]; let los; const erste = new Promise((r) => { los = r; }), folge = [];
+    const lauf = zeitbefundReiheLegen("qualifizieren", reihe, async (a) => { folge.push(a.ort.pi); if (a.ort.pi === 1) await erste; }); expect(zeitbefundeHier()).toHaveLength(3); await Promise.resolve(); await new Promise((r) => setTimeout(r)); expect(folge).toEqual([1]); los();
+    expect((await lauf).gelegt).toEqual(reihe); expect(folge).toEqual([1, 2, 3]); expect(zeitbefundeHier()).toEqual([]);
+    const s = await zeitbefundReiheLegen("qualifizieren", reihe, async (a) => { if (a.ort.pi === 2) throw new Error("inzwischen"); }, (e) => e.message === "inzwischen"); expect(s.fehler).toBe(null); expect(s.gelegt.map((a) => a.ort.pi)).toEqual([1, 3]);
+    const n = await zeitbefundReiheLegen("qualifizieren", reihe, async (a) => { if (a.ort.pi === 2) throw new Error("Monat zu"); }); expect(n.fehler.message).toBe("Monat zu"); expect(n.gelegt.map((a) => a.ort.pi)).toEqual([1]); expect(zeitbefundeHier()).toEqual([]);
   });
 });

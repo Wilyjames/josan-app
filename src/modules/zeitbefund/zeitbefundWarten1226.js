@@ -10,11 +10,11 @@ import { nichtWarten } from "../antraege/statusVorlegen1226.js";
 import { eKey } from "./adapter.js";
 import { tagDeutsch } from "./zeitTag.js";
 
-export const ZEITBEFUND_WARTET = "josan:zeitbefund:warten:", ZIEL = { melden: "state:anwesen", qualifizieren: "state:anwesen", istSetzen: "state:ist" };
+export const ZEITBEFUND_WARTET = "josan:zeitbefund:warten:", ZIEL = { melden: "state:anwesen", qualifizieren: "state:anwesen", istSetzen: "state:ist", durchfuehrungSetzen: "state:durchfuehrung" };   // durchfuehrungSetzen : das Büro (Zeiterfassung) ; die Tür kennt « schon so gesetzt » und « inzwischen anders » selbst
 const ortSchluessel = (o) => (o && o.weekTag != null && o.bi != null && o.d != null && o.pi != null ? eKey(o.weekTag, o.bi, o.d, o.pi) : "");
 async function eines(uid, e) {
   const key = ZIEL[e.befehl], { args } = e; if (!key) return true;
-  if (ausstehendeSchreibungen().some((x) => !x.wartetAufBestaetigung && /state:(anwesen|ist|zeitbefunde)$/.test(String(x.key)))) return false;   // er kann schon in der Schlange liegen : sie zuerst
+  if (ausstehendeSchreibungen().some((x) => !x.wartetAufBestaetigung && /state:(anwesen|ist|durchfuehrung|zeitbefunde)$/.test(String(x.key)))) return false;   // er kann schon in der Schlange liegen : sie zuerst
   const alle = (await sGet(key, {})) || {}, da = alle[ortSchluessel(args.ort)], um = da && (da.ts || da.am); if (!frischGelesen(key)) return false;
   if (um && new Date(um) > new Date(e.am)) return true;
   const { zeitbefundRepository } = await import("./repository.js");
@@ -31,4 +31,12 @@ export const zeitbefundeHier = L.hier, zeitbefundeNachholen = L.nachholen;
 export function zeitbefundZuerstLegen(befehl, args, tun) {
   const uid = !DEMO && args && nichtWarten() ? kontoHier() : null, ort = uid && ortSchluessel(args.ort); if (!ort) return tun();
   return L.legen(uid, { id: `${ZIEL[befehl]}|${ort}`, am: new Date().toISOString(), befehl, args }, () => tun());
+}
+/** « Alle anwesend », « nachgetragen » : JEDE Zeile liegt, bevor die erste geht ; dann eine nach der anderen durch dieselbe Tür, wie bisher. `beiFehler(e, args)` → true : diese Zeile überspringen.
+ *  Bricht die Reihe ab, warten die übrigen nicht im Verborgenen weiter : das Nein steht am Schirm, und was gesetzt ist, sagt `gelegt`. */
+export async function zeitbefundReiheLegen(befehl, reihe, tun, beiFehler = () => false) {
+  const gelegt = []; let vorher = Promise.resolve(), halt = null;
+  const alle = reihe.map((args) => { const dran = vorher; const p = zeitbefundZuerstLegen(befehl, args, async () => { await dran; if (halt) throw halt; const r = await tun(args); gelegt.push(args); return r; });
+    vorher = p.catch((e) => { if (e !== halt && !beiFehler(e, args)) halt = e; }); return p.catch(() => null); });
+  await Promise.all(alle); await vorher; return { gelegt, fehler: halt };
 }
