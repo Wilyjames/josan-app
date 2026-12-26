@@ -1,6 +1,8 @@
 // Les chiffres de l'app, recomptés dans leur source au même instant que la page (contrat 1223, ligne 38). Pas de script d'origine : c'est l'épreuve.
 // Livre ZAHLEN = { gelesen, werte, plan } ; `pruefung/zahlen.js#vergleichen` le met en face de D1, D2 et de la Lage de la page.
 import { standOhneAbwesende } from '../../../../lib/abwesendGedeckt1224.js'
+import { nachweiseFuerPlan } from '../../../einsatzsteuerung/besterPlan/nachweise1226.js'
+import { mitTuevLuecke } from '../faelle/tuevLuecke.js'
 import { magasin } from '../schluessel.js'
 import { schichtenAus, zahlenApp, lageGegenPlan, geldAus } from '../pruefung/zahlen.js'
 
@@ -25,7 +27,8 @@ export const teil = {
       if (L0.wahr && L0.wahr.durch) durch = durchAus(L0.wahr.durch, await import('../../../durchfuehrung/logic.js')); else nicht.push('Durchführung')
       if (L0.lnState) { const { lnStand } = await import('../../../planspiel1215/lesen/innen/modell1222/lnStand.js'); belegt = (b, t) => BELEGT.has(lnStand(L0.lnState[`${woche.tag}|${b}|${t}`])) } else nicht.push('Leistungsnachweise')
     }
-    const jetzt = Math.floor(K.jetzt / 60000), r = IX.rechnen(EI.eingangAusApp({ jetzt: K.jetzt }), [], { umfang: 'alle', anzahl: 1 })
+    const jetzt = Math.floor(K.jetzt / 60000), stand = typeof K.AS.appStand === 'function' ? await nachweiseFuerPlan(mitTuevLuecke(K.AS.appStand(), K.jetzt), { jetzt: K.jetzt, montag: K.montag }) : undefined,   // dieselbe Grundlage wie eingang.js : sonst prüft die Probe eine andere Rechnung
+      r = IX.rechnen(EI.eingangAusApp({ ...(stand ? { stand } : {}), jetzt: K.jetzt }), [], { umfang: 'alle', anzahl: 1 })
     if (!r.gelesen) nicht.push('Lage')
     const vergangenOffen = r.gelesen ? r.woche.filter((s) => s.segment.bis <= jetzt).reduce((n, s) => n + s.minutenOffen, 0) : null
     const postenOffen = r.gelesen ? new Set(r.woche.filter((s) => (s.gruende || s.offen || []).some((g) => g && g.code === 'POSTEN_OFFEN')).map((s) => String(s.schichtId).split('|').slice(1).join('-'))) : null

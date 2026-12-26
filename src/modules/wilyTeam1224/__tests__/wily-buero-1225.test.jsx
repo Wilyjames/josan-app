@@ -99,3 +99,10 @@ describe("la table de travail, les liens et le fil gardé (CSS-BUERO)", () => {
     expect(zu).toContain('data-wtm="start"'); expect(zu).not.toContain('id="leiste"'); expect(auf).toContain('data-wtm="gespraech"'); expect(auf).toContain('id="leiste"');
   });
 });
+
+it("die Zeile in der Liste folgt der letzten Antwort : wer sie zeigt, erfährt jeden Eintrag (26.12.2026)", async () => {
+  const G = await import("../../../lib/assistent/gedaechtnis.js"), m = new Map(), sp = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); }, removeItem: (k) => { m.delete(k); } };
+  let n = 0; const ab = G.verlaufAbo(() => { n++; }), vor = G.verlaufStand();
+  G.verlaufMerken(sp, G.verlaufEintrag({ text: "Was wartet?", saetze: [{ text: "Autopilot: 8 Aufträge warten auf ein Ja." }] })); expect([n, G.verlaufStand() - vor]).toEqual([1, 1]);
+  G.verlaufLeeren(sp); expect(n).toBe(2); ab(); G.verlaufLeeren(sp); expect(n).toBe(2);
+});

@@ -6,6 +6,8 @@
 //  Une question de plus = une ligne dans FRAGEN, et le test la prend tout seul.
 // ============================================================
 import { gefahrZahl } from './gefahr.js'
+import { wertAntwort, istWert } from './werte1226.js'
+import { leitstandAn } from '../direkt/leitstandSchalter.js'
 
 const L = (x) => (Array.isArray(x) ? x : [])
 const komma = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE')
@@ -46,7 +48,13 @@ const bestaetigt = (sh) => (sh.wo && sh.wo.bestaetigt !== undefined ? sh.wo.best
 //  n'est que dans une pièce : un absent encore planifié est chez « Einteilung ». Compter la pièce disait 2 absents pour 3, 9 logés pour 7, 2 articles pour 3. Les lecteurs de l'app
 //  (lib/assistent/wissen/fragen) y répondent avec le nombre de l'écran.
 //  Et, le même jour (INFO-STANDARD) : posten, scheine, antraege, tankanfragen, tankbelege, qm. Les lecteurs disent aussi depuis quand, jusqu'à quand et la suite ; la ville n'en donnait que les noms.
+/** Vier Instrumente der Stadt (werte1226.js, zwilling:leitstand_1226) : ohne den Schalter liest niemand diese Sätze hier. */
+const wert = (id, wann, beispiel) => ({ [id]: { an: leitstandAn, wann, beispiel, haus: null, lies: (b) => wertAntwort(id, b) } })
 export const FRAGEN = Object.freeze({
+  ...wert('motor_fristen', /^(welche|wie viele) fristen (laufen|enden|sind|gibt es|haben wir|stehen)( heute| jetzt| bald| gerade| diese woche| in den nachsten (7|sieben) tagen)*( ab| fallig| an| offen)?$|^was (ist|wird|lauft) (heute|diese woche|bald|jetzt|in den nachsten (7|sieben) tagen)( noch)?( alles)? (fallig|ab)$/, 'Welche Fristen laufen heute ab?'),
+  ...wert('motor_mehrkosten', /^(wie hoch sind|wie viel sind|was sind) (die|unsere) mehrkosten( diese woche| fur den plan| fur diese woche| des plans)?$|^(was kostet|wie viel kostet|wie teuer ist) (uns )?(der|dieser|unser) (beste|bessere|empfohlene) plan( diese woche| zusatzlich| mehr| extra)*$|^was kostet (uns )?die empfehlung$/, 'Wie hoch sind die Mehrkosten?'),
+  ...wert('motor_erfahrung', /^(wer|wie viele( personen| leute| mitarbeiter)?) (sagt|sagen) (oft|haufig|ofter|oefter|standig|meistens) ab$|^(wer|wie viele( personen| leute)?) (antwortet|antworten) (oft |immer |meistens )?(spat|zu spat)$/, 'Wer sagt oft ab?'),
+  ...wert('motor_autopilot', /^(was|wie viel|wie viele auftrage|welche auftrage) (wartet|warten|liegt|liegen)( noch| gerade| jetzt)* (beim|im|vom) autopilot(en)?( noch| gerade)*( auf (ein|mein|dein|unser) ja| auf (eine )?freigabe)?$|^(was|wie viele auftrage) (will|wollen|braucht|brauchen) (der autopilot )?(ein|mein) ja( vom autopiloten)?$/, 'Was wartet beim Autopiloten auf ein Ja?'),
   // le calcul de la tuile « In Gefahr » de la ville (gefahr.js), plus la phrase de la maison Wochenplan : elle ne compte pas les cas (135 pour 157,5)
   stunden_gefahr: { wann: /^(wie viele stunden sind|welche schichten sind|was ist|wie viele schichten sind)( in)?( dieser?)? ?(woche)? ?(in gefahr|gefahrdet)( diese woche)?$/, beispiel: 'Wie viele Stunden sind diese Woche in Gefahr?', haus: 'wochenplan', lies: gefahrZahl },
   /* Z0 24.12 : « warten auf die Geschäftsführung » répondait 5 ici (toute la pièce, buts compris) et 46 au Teamleiter (Recht 8) : une seule liste, celle du serveur (koo-f4). Ici la pièce, par son nom. */
@@ -82,8 +90,9 @@ const kennt = (f, t) => { const da = worteVon(f); return t.trim().split(' ').eve
 /** `flach` : la phrase déjà aplatie (frage.js). → id de FRAGEN ou null. */
 export function zahlFrage(flach) {
   const roh = String(flach || ''); if (!roh) return null
-  const suche = (t) => { for (const [id, f] of Object.entries(FRAGEN)) if (f.wann.test(t) && (!f.muss || f.muss.test(t)) && (!f.nicht || !f.nicht.test(t))) return id; return null }
-  const ohne = ` ${roh} `.replace(TAG, '').replace(/\s+/g, ' ').trim(), id = ENGER.test(` ${roh} `) ? null : suche(roh)
+  const suche = (t) => { for (const [id, f] of Object.entries(FRAGEN)) if ((!f.an || f.an()) && f.wann.test(t) && (!f.muss || f.muss.test(t)) && (!f.nicht || !f.nicht.test(t))) return id; return null }
+  const ohne = ` ${roh} `.replace(TAG, '').replace(/\s+/g, ' ').trim(), motor = suche(roh); if (istWert(motor)) return motor   // ganze Sätze : „auf ein Ja“ nennt keinen Ort
+  const id = ENGER.test(` ${roh} `) ? null : motor
   if (id && kennt(FRAGEN[id], roh)) return id
   if (ohne === roh || ENGER.test(` ${ohne} `)) return null
   const j = suche(ohne); return j && FRAGEN[j].jeTag && kennt(FRAGEN[j], ohne) ? j : null
@@ -99,6 +108,6 @@ export function zahlAntwort(id, bloecke, { max = 6, zeit = null } = {}) {
   const f = FRAGEN[id]; if (!f || (zeit && !f.jeTag)) return null
   let r = f.lies(bloecke)
   if (zeit && r.zahl != null) { const O = L(bloecke.D1 && bloecke.D1.o), h = (bloecke.kern || {}).heute, T = r.dinge.map((i) => tagVonDing(O[i], h)); if (T.includes('')) return null; const d = r.dinge.filter((_, i) => T[i] >= zeit.von && T[i] <= zeit.bis); r = { ...r, dinge: d, zahl: d.length, satz: `${zeit.wort}: ${d.length ? f.satzVon(d.length) : f.jeTag}` } }
-  const haus = r.haus || f.haus; if (r.zahl == null) return { zahl: null, grund: r.grund, haus, raum: f.raum || null }
-  return { zahl: r.zahl, satz: r.satz, ...(r.fehlt ? { fehlt: r.fehlt } : {}), ...(r.fall ? { fall: r.fall } : {}), ...(r.karten ? { karten: r.karten, regel: r.regel } : {}), haus, raum: r.zimmer || f.raum || null, dinge: L(r.dinge).slice(0, max).map((i) => { const o = L(bloecke.D1 && bloecke.D1.o)[i] || {}; return { n: o.n || '', k: o.k || o.u || '' } }).filter((x) => x.n), mehr: Math.max(0, L(r.dinge).length - max) }
+  const haus = r.haus || f.haus, motor = r.motor == null ? {} : { motor: r.motor }; if (r.zahl == null) return { zahl: null, grund: r.grund, haus, raum: f.raum || null, ...motor }
+  return { zahl: r.zahl, satz: r.satz, ...motor, ...(r.zusatz ? { zusatz: r.zusatz, luecken: r.luecken } : {}), ...(r.fehlt ? { fehlt: r.fehlt } : {}), ...(r.fall ? { fall: r.fall } : {}), ...(r.karten ? { karten: r.karten, regel: r.regel } : {}), haus, raum: r.zimmer || f.raum || null, dinge: L(r.dinge).slice(0, max).map((i) => { const o = L(bloecke.D1 && bloecke.D1.o)[i] || {}; return { n: o.n || '', k: o.k || o.u || '' } }).filter((x) => x.n), mehr: Math.max(0, L(r.dinge).length - max) }
 }
