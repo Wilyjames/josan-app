@@ -2,7 +2,7 @@
 // das Bett wechseln, einen Aufenthalt stornieren. Jede Tür ist die des Bildschirms (aendern, statusSetzen, belegungAendern, aufenthaltEntfernen, freigeben) ; nichts geht ohne « Ja ».
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 import { txt, klein, nein, stand, nachrichten, tagLesen, TAGWORT, orteImSatz, RUECKNAHME } from "../handelnBueroHilfe.js";
-import { antwortBauen } from "./rechnen.js"; import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm, UK_TUER } from "./haus-unterkunft.js"; import { A5_TUER, A5_INNEN, A5_HAUS_GESTEN, neuesEnde } from "./haus-a5.js";
+import { antwortBauen } from "./rechnen.js"; import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm, hausSonst, UK_TUER } from "./haus-unterkunft.js"; import { wagenIm } from "./haus-a5c.js"; import { A5_TUER, A5_INNEN, A5_HAUS_GESTEN, neuesEnde } from "./haus-a5.js";
 
 const { lebend, gleich, bildFg, KEINE_FRAGE, leute, fahrtText, autoWort, autos, UK_NICHT, FG_NICHT, GRUND, UK, FG, AUTO, tagVon } = A5_INNEN; const LEBT = ["Bestätigt", "Problem", "Änderung erforderlich"];
 export const A5B_TUER = Object.freeze({ ANGABEN: "fahrtAngabenSetzen", BETT: "unterkunftBettSetzen", STORNO: "unterkunftAufenthaltStornieren", VERTRAG_BIS: "unterkunftVertragBis", VERTRAG_ENDE: "unterkunftVertragBeenden" });
@@ -26,7 +26,9 @@ async function einAuto(o, ohne = []) {
   if (orte.length && !A.gesagt && !personen.length) { const heute = berlinTag(o.jetzt), n = A.W.fgs.filter((f) => f && !f.deletedAt && LEBT.includes(f.status || "Bestätigt") && tagVon(f) >= heute && hin(f)).map(tagVon).sort()[0]; if (n) { A.tag = n; A.l = A.W.fgs.filter((f) => f && !f.deletedAt && LEBT.includes(f.status || "Bestätigt") && tagVon(f) === n); } }
   const { tag } = A, l = A.l.filter(hin), zeilen = [["Tag", anzeigeTag(tag)], ...(orte.length ? [["Baustelle", orte.join(", ")]] : [])];
   if (!l.length) return { zeilen, halt: `Am ${anzeigeTag(tag)} steht keine bestätigte Fahrgemeinschaft${orte.length ? ` nach ${orte.join(", ")}` : ""}. Das geht: Stell die Autos für diesen Tag zusammen.` };
-  const drin = personen.length ? l.filter((f) => personen.some((p) => leute(f).some((x) => gleich(x, p)))) : l;
+  const wagen = wagenIm(o.satz, (A.W.fuhr || {}).fahrzeuge || []), imAuto = wagen.length ? l.filter((f) => wagen.some((v) => v.id === f.fahrzeugId)) : [];   // A4 26.12 : « die Abfahrt im Bus 5 » meint nur dieses Auto
+  if (wagen.length && !imAuto.length && !personen.length) return { zeilen, halt: `${txt(wagen[0].bezeichnung || wagen[0].name) || "Dieses Auto"} steht am ${anzeigeTag(tag)} bei keiner bestätigten Fahrgemeinschaft. Es fahren: ${kurz(l.map((f) => txt((f.fahrer || {}).name) || "Fahrer offen"))}.` };
+  const drin = personen.length ? l.filter((f) => personen.some((p) => leute(f).some((x) => gleich(x, p)))) : imAuto.length ? imAuto : l;
   if (!drin.length) return { zeilen, halt: `${personen.map((p) => p.name).join(", ")}: am ${anzeigeTag(tag)} in keiner bestätigten Fahrgemeinschaft. Es fahren: ${kurz(l.map((f) => txt((f.fahrer || {}).name) || "Fahrer offen"))}.` };
   if (drin.length > 1) return { zeilen, halt: `Welches Auto? Am ${anzeigeTag(tag)} fahren: ${kurz(drin.map((f) => txt((f.fahrer || {}).name) || "Fahrer offen"))}. Nenn bitte den Fahrer.` };
   return { f: drin[0], tag, zeilen: [...zeilen, ["Auto", autoWort(drin[0])]], personen };
@@ -102,7 +104,7 @@ const VERTRAG_KEY = "state:unterkunft_vertraege"; const VT_NICHT = "Die Verträg
 const vertraegeLesen = async () => { const x = await stand(VERTRAG_KEY, { vertraege: [] }); return x && !x.gefallen ? (Array.isArray(x.vertraege) ? x.vertraege : []) : null; };
 const laeuft = (v) => v && !v.beendet && !/^(?:beendet|storniert)$/iu.test(txt(v.status));
 async function vertragVon(o, bsp) {
-  const [q, V] = await Promise.all([o.lesen.unterkuenfte(), vertraegeLesen()]); if (!q) return { halt: UK_NICHT }; if (!V) return { halt: VT_NICHT }; const h = hausIm(o.satz, q);
+  const [q, V] = await Promise.all([o.lesen.unterkuenfte(), vertraegeLesen()]); if (!q) return { halt: UK_NICHT }; if (!V) return { halt: VT_NICHT }; const h0 = hausIm(o.satz, q), h = h0.haus || h0.viele ? h0 : hausSonst(o, q);
   if (h.viele) return { halt: "Mehrere Unterkünfte passen. Nenn bitte den ganzen Namen.", zeilen: [["Passen", kurz(h.viele.map((u) => txt(u.name)))]] }; if (!h.haus) return { halt: `Welche Unterkunft? ${bsp}`, zeilen: lebend(q).length ? [["Deine Unterkünfte", kurz(lebend(q).map((u) => txt(u.name)))]] : [] };
   const l = V.filter((v) => v && v.unterkunftId === h.haus.id && laeuft(v)).sort((a, b) => txt(b.von).localeCompare(txt(a.von))); const zeilen = [["Unterkunft", txt(h.haus.name)]];
   if (!l.length) { const u = h.haus, bis = txt(u.vertragsEnde).slice(0, 10), von = txt(u.vertragsBeginn).slice(0, 10);   // kein eigener Vertrag : das Ende steht auf der Karte der Unterkunft, dort wird es geändert

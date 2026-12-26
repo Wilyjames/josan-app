@@ -2,7 +2,7 @@
 // Eine Zeile je Auftrag : seine Karte, was getan wird, womit, und welche Werte sie braucht. {wer} muss gesagt sein ; [, {wann}] kommt dazu, wenn es gesagt ist.
 // Der Füller liest die Werte aus jeder Wendung (werteImSatz1225.js) und sagt den Auftrag so, wie die Karte ihn liest. Was fehlt, fragt die Karte. Neu ist ein Auftrag mit EINER Zeile, nie mit einer Liste von Sätzen. PUR : hier wird nichts geschrieben.
 import { gebrochen } from "../fest1225.js"; import { frageMitten } from "../../../lib/assistent/frageMitten1225.js";
-import { txt, klein, orteIm, alsMuster } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { MA_TAFEL, TEAMLEITER_TAFEL, dazuMa } from "./auftragTafelMa1225.js"; import { mundart } from "./maMundart1225.js"; import { hausTafel, dazuHaus, hausProfil, kurzGefragt } from "./auftragTafelHaus1225.js"; import { hausDeutsch } from "./hausDeutsch1225.js"; import { stammBitte } from "./auftragTafelStamm1225.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js";
+import { txt, klein, orteIm, alsMuster } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { MA_TAFEL, TEAMLEITER_TAFEL, dazuMa } from "./auftragTafelMa1225.js"; import { mundart } from "./maMundart1225.js"; import { hausTafel, dazuHaus, hausProfil, kurzGefragt } from "./auftragTafelHaus1225.js"; import { hausDeutsch } from "./hausDeutsch1225.js"; import { hausFrei } from "./hausFrei1226.js"; import { nichtsVerloren } from "./nichtsVerloren1226.js"; import { stammBitte } from "./auftragTafelStamm1225.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js";
 
 const W = (l) => new RegExp(`(?:^|[^\\p{L}])(?:${l})(?!\\p{L})`, "iu");
 /** Was getan wird. */
@@ -160,7 +160,20 @@ const KANN_ICH = /^(?:kann|könnte|darf)\s+(?:ich|einer|jemand|das|mich)\b|^(?:h
 /** Der Auftrag dieses Satzes, so gesagt, wie seine Karte ihn liest : { id, satz, w } ; `null` : keine Zeile passt ganz. */
 /** « … ist ja oder nein », « arbeit oder frei », « … oder wie », « auch wenn ich … » : gefragt, nicht aufgetragen (S1 25.12, Mitarbeiter). */
 const NUR_GEFRAGT = /(?:^|\s)(?:ja oder nein|oder frei|oder nicht|oder wie|oder was)\s*[?.!]*$|(?:^|\s)(?:wird|werden|zählt|zählen)\s.*\sauch wenn\s/iu;
-export function tafelSatz(roh, { welt = null, jetzt = new Date(), kontext = null, vorher = null } = {}) {
+/** A4 26.12 : « der Mietvertrag, bis wann können wir da noch kündigen », « wer hat den letzten Mangel aufgeschrieben » : das fragt, auch ohne Fragezeichen und mitten im Satz. */
+const FRAGT_NACH = /^(?:hammer|hamma|ham\s+wir|haben\s+wir|ist|is|sind|wurden?)\s.*\s(?:schon|bereits|scho|eigentlich)\s+(?:überwiesen|bezahlt|gezahlt|raus|abgegangen)\s*[?.!]*$|^(?:können|könnten|kann|könnt)\s+(?:wir|ich|man|mer)\s.*(?:loswerden|los\s+werden|abstoßen)\s*[?.!]*$|(?:bis\s+wann|ab\s+wann|wie\s+lange)\s+(?:könn|kann|müss|muss|darf|dürf)\p{L}*\s+(?:wir|ich|man|der|die|das|da)(?!\p{L})|(?:^|\s)wer\s+hat\s(?:.*\s)?(?:letzte[nrs]?|zuletzt)\s.*(?:aufgeschrieben|gemeldet|eingetragen|erfasst|gemacht)\s*[?.!]*$/iu;
+/** A4 26.12 : die Karte stimmt, und der Satz nennt auch alles, was gesagt wurde (nichtsVerloren1226.js). */
+export function tafelSatz(roh, o = {}) {
+  const r = tafelRoh(roh, o), drole = o.kontext && o.kontext.drole; if (!r || o.vorher || !(hausProfil(drole) || (["chefin", "master"].includes(drole) && /^(?:uk|fg)_/u.test(r.id)))) return r;
+  const satz = nichtsVerloren(r.id, r.satz, roh, { welt: o.welt, jetzt: o.jetzt || new Date() }); return satz === r.satz ? r : { ...r, satz };
+}
+function tafelRoh(roh, o = {}) {
+  if (FRAGT_NACH.test(String(roh || ""))) return null;
+  const alt = tafelZeile(roh, o), drole = o.kontext && o.kontext.drole; if (o.vorher || !(hausProfil(drole) || (!alt && ["chefin", "master"].includes(drole)))) return alt;
+  const f = hausFrei(roh, { welt: o.welt, jetzt: o.jetzt || new Date(), drole }); return !f || (alt && alt.id.split("|").some((id) => gleicheKarte(id, f.id))) ? alt : { id: f.id, satz: f.satz, w: werteImSatz(f.satz, { welt: o.welt, jetzt: o.jetzt || new Date() }) };   // A4 26.12 : frei gesagt, als Frage, mit « mo » oder nur dem Nachnamen (hausFrei1226.js) ; hat die Tafel dieselbe Karte, gilt ihr Satz
+}
+const VERWANDT = [["fg_spaet", "fg_verspaetung"], ["pj_daten", "pj_feld", "po_laufzeit"], ["uk_buchen", "uk_einzug"], ["auftrag_projekt", "pj_baustelle"]], gleicheKarte = (a, b) => a === b || VERWANDT.some((l) => l.includes(a) && l.includes(b));
+function tafelZeile(roh, { welt = null, jetzt = new Date(), kontext = null, vorher = null } = {}) {
   if (NUR_GEFRAGT.test(String(roh || ""))) return null;
   const drole = kontext && kontext.drole, M = !drole && kontext && welt && welt.ma; if (!drole && !M) return null;
   if (M) welt = { ...welt, data: { ...(welt.data || {}), weeks: (welt.data && welt.data.weeks) || M.weeks || [], stammdaten: { ...((welt.data && welt.data.stammdaten) || {}), mitarbeiter: Array.isArray(M.stamm) ? M.stamm : [] } } };

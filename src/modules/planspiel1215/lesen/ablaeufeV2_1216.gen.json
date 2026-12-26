@@ -1355,7 +1355,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.planAnAlleSenden",
-     "geste": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150",
+     "geste": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:151",
      "schirm": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:73",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -1366,13 +1366,13 @@
        "art": "nachricht",
        "typ": "Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/planSenden.js:907"
+       "beleg": "src/modules/einsatzsteuerung/planSenden.js:914"
       },
       {
        "art": "cloche",
        "typ": "cloche schicht_zuweisung « N Schichten, bitte bestätigen » (un avis par maId, zuweisungAvise planStille.js:68), en lot",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/planSenden.js:963"
+       "beleg": "src/modules/einsatzsteuerung/planSenden.js:970"
       },
       {
        "art": "cloche",
@@ -3410,7 +3410,7 @@
        "art": "nachricht",
        "typ": "Plan-Nachricht par Mitarbeiter (setMsgs)",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/planSenden.js:907"
+       "beleg": "src/modules/einsatzsteuerung/planSenden.js:914"
       },
       {
        "art": "notification",
@@ -8085,7 +8085,7 @@
      ],
      "gesteId": "befehle.kostenZuordnen",
      "geste": "src/lib/befehle.metier.js:273",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:446",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:447",
      "rechtZeile": "src/lib/befehle.metier.js:276",
      "ausloeser": {
       "art": "klick"
@@ -38071,8 +38071,8 @@
       "master"
      ],
      "gesteId": "statistik.kostenZuordnen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:446",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:653",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:447",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:654",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38102,8 +38102,8 @@
       "master"
      ],
      "gesteId": "statistik.alleVorschlaegeAnnehmen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:460",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:601",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:461",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:602",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38134,8 +38134,8 @@
       "master"
      ],
      "gesteId": "statistik.zuordnungenEntscheiden",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:570",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:596",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:571",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:597",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38177,8 +38177,8 @@
       "master"
      ],
      "gesteId": "statistik.zuordnungenZuruecksetzen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:534",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:635",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:535",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:636",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38246,8 +38246,8 @@
       "master"
      ],
      "gesteId": "statistik.eigeneKostenSpeichern",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1531",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1490",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1532",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1491",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38277,8 +38277,8 @@
       "master"
      ],
      "gesteId": "statistik.eigeneKostenLoeschen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1567",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1784",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1568",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1785",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38308,8 +38308,8 @@
       "master"
      ],
      "gesteId": "statistik.eigeneKostenWiederherstellen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1580",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1799",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1581",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1800",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38372,8 +38372,8 @@
       "master"
      ],
      "gesteId": "statistik.rechnungZeitraumUebernehmen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:790",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:741",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:791",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:742",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38403,8 +38403,8 @@
       "master"
      ],
      "gesteId": "statistik.rechnungZeitraumZuruecksetzen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:834",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:898",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:835",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:899",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38446,8 +38446,8 @@
       "master"
      ],
      "gesteId": "statistik.rechnungZeitraumSetzen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:790",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:741",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:791",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:742",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38505,7 +38505,7 @@
      ],
      "gesteId": "statistik.datevEinstellungenSetzen",
      "geste": "src/modules/statistik/components/DatevEinstellungen.jsx:40",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1265",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1266",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -44644,7 +44644,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "arbeitsunfall.unfallNachholen",
-     "geste": "src/modules/arbeitsunfall/repository.js:87",
+     "geste": "src/modules/arbeitsunfall/repository.js:108",
      "schirm": "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:47",
      "rechtZeile": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:162",
      "ausloeser": {
@@ -51851,7 +51851,7 @@
      "gesteId": "q3.vorschlaegeNachziehen",
      "geste": "src/modules/zwillingRegler/q3/nachziehen.js:23",
      "schirm": "src/modules/zwillingRegler/q3/Mitgezogen.jsx:55",
-     "rechtZeile": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+     "rechtZeile": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -51886,6 +51886,35 @@
       "art": "klick"
      },
      "quelle": "D6"
+    }
+   ]
+  },
+  {
+   "id": "bestaetigung_roh",
+   "name": "Roh",
+   "profil": "einsatzleiter",
+   "ausloeser": "Ein Geste im Schirm ZusagenNachziehen.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Roh: Zusagen Folgen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Roh: Zusagen Folgen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "gesteId": "scan.src/modules/bestaetigung/zusagenUmzug1226.js:40",
+     "geste": "src/modules/bestaetigung/zusagenUmzug1226.js:40",
+     "schirm": "src/modules/einsatzsteuerung/components/ZusagenNachziehen.jsx:38",
+     "bereich": "bestaetigung",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1101",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
     }
    ]
   },
