@@ -1,0 +1,10 @@
+src/__tests__/c2-regles-ecran-app-1219/regles-ecran-app-1219.test.js
+src/__tests__/josan-handeln-1223/smart1-sinn-1225.test.js
+src/__tests__/mobil-b/hinweis-chromium.test.js
+src/__tests__/r355-css-kommentare-build.test.js
+src/__tests__/rev-stammdaten-1111/adressen-panel-browser.test.js
+src/__tests__/wily-saetze-1225/alle-von-1226.test.js
+src/__tests__/wily-saetze-1225/gespraech-1226.test.js
+src/__tests__/wily-saetze-1225/jedes-profil-1225.test.js
+src/lib/__tests__/umgebung-ein-build-zwei-welten.test.js
+src/modules/unterkunft/__tests__/stille-sicht-1224.test.js

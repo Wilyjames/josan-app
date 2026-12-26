@@ -1,6 +1,18 @@
 # JUMEAU-1
 
-## 0. ÉTAT LE PLUS RÉCENT (26.12., 15:30), il passe avant tout ce qui suit
+## 0. ÉTAT LE PLUS RÉCENT (26.12., 18:55), il passe avant tout ce qui suit
+| | Branche | Tête poussée |
+|---|---|---|
+| Page (déjà reprise par LOTS-VILLE, page finale `30a833949b7`) | `c4/jumeau1-ruhe-1224` | `80c2c50668ae10410060ba92df817e2176740d40` |
+| App : l'arrêt pendant le film | `c4/jumeau1-loesen-1224` | `62cd8e5095cb70264e3351eba40115fcecd281ba` |
+
+- **Fait** : tous les noms des maisons restent avec le Leitstand (`test-65` vert clé allumée). `offeneWochen` rend la main : plus long arrêt 1 483 → 283 ms.
+- **Mesuré sur l'ancienne app** (un passage Jetzt chacun) : film et Leitstand éteints 167 ms, film seul 217 ms, les deux 767 ms. Le long arrêt vient avec la clé du Leitstand. En production, le même calcul part quand on règle une Rechnung manquante ; pas mesuré.
+- **Film sur le 68** (af7aa2909ed + 62cd8e5095c) : tourne sans la page du Leitstand, 217 et 150 ms, 57 images/s, regardé à 390 et 1440.
+- **En cours** : (1) tiers 2/3 de la suite sur `32ee7fc057b`, par tranches de 120 fichiers. `vitest list --shard` ignore le découpage : la part se calcule par sha1 du chemin. (2) Les trois écarts de SMART-2 dans la page : corrigés dans l'arbre, `test-97-leitstand-plan` 9/9 à 390 et 1440, essais voisins en cours, pas encore poussés.
+- **Reste** : pauses de 200 à 283 ms sur téléphone lent ; un appui fait pendant le changement de page de la ville est-il perdu ; ville moins encombrée ; vrai téléphone jamais essayé.
+
+## 0a. État de 15:30 (dépassé)
 | | Branche | Tête poussée |
 |---|---|---|
 | Page réunie du Leitstand | `c4/jumeau1-ruhe-1224` | `bd774fcae30872326f7b1b7afcf5546d532b7eaa` |

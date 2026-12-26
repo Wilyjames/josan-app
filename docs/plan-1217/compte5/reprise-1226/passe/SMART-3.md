@@ -232,3 +232,6 @@ Texte entier des 48 messages de COORD : [`SMART-3-INSTRUCTIONS.md`](SMART-3-INST
 ## État du 26.12.2026, vers 17:45
 - Les quatre applications sont réunies : app `8a920386c0be2b92f0e4040e6544c32ffc78b250`, page `b824e5fd8c34ed4ae2f2345414c6f991600549f2`. Détail : `../VIER-APPS-TABELLE-1226.md` §6. Grande série en cours dessus.
 - Piège : une construction tuée faute de mémoire laisse l'ancienne app dans le dossier du banc, et on mesure du vieux. Lire le code de sortie avant de croire une image.
+
+## État du 26.12.2026, vers 19:20
+- Sha à poser : app `9ffa54b2eea9b24e671103a555b9e471fc65907b`, page `6578dbc9007659252e7d2e20fd61df72356a7111`. Preuves : `../VIER-APPS-TABELLE-1226.md` §7 et §8. Morceaux 13, 16 et 17 de la série en cours.

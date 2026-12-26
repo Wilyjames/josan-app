@@ -208,5 +208,12 @@ Cette liste vient d'une recherche dans ma conversation, pas d'une relecture comp
 - Clés à garder éteintes : smart:kette_klar_1226, smart:vorschau_1226, smart:radar_1226, qm:nk_massnahme_fehlt_1226, echtzeit:eigenes_echo_1226. Une migration : 20261226011400. COORD relance « Listen neu » (LIENS, ANKER).
 - **Leitstand** : 92bd5aee907 sur `c4/css-buero-leitstand-1226`, posé sur la réunion de JUMEAU-3 (cdd851edec). Plus de `:has` à moi. Essais 95 verts à 390 et 1440. Piège : `.ls-da` doit être retiré avant `w0()`, sinon « Engpass » se cache au téléphone.
 - **Anträge, Dokumente, Finanzen** : `c4/css-buero-schirme-1226`, c7aae1bf2. Anträge et gemeinsam verts ; verwaltung, App.jsx, images : à faire. Images d'avant prises.
-- **Attendu** : Vorschau réparée de K7. Jugé et répondu : SMART-1 lot-5d73090.
+
 - **Machine** : passe à 2 ouvriers = aucun autre vitest à côté (mémoire épuisée deux fois). Outils : `outils/CSS-BUERO/schirm.mjs` (images d'un écran quelconque).
+
+## État du 26.12., 19:55 (remplace celui de 16:20)
+- **Lage réunie, verte** : `c4/css-buero-lage-1226` @ 5cc1976375a31562194ddc5d77d1bed165e9131e, sur 67d. Ligne dans « À poser ». Reste à COORD : migration 20261226011400, `smart:vorschau_1226` en TEST, « Listen neu ».
+- **Boîtes de la Lage au téléphone** : `c4/css-buero-lage-kasten-1226` @ 9673dcf2024b013ae283a8cf8da2d75382021d7a, à part. N'entre qu'avec le oui du Chef (interdit 7). Série large jouée, un seul rouge à moi (n301), réparé.
+- **Écrans (Anträge, Dokumente, Finanzen, Unterkunft, Material, Fuhrpark, Rechnungen)** : `c4/css-buero-schirme-1226`, série large en cours. Emojis remplacés par les icônes dessinées (`zeichen()` dans `gemeinsam/SecIkone.jsx`) ; les essais qui citaient l'emoji mot pour mot sont adaptés.
+- Partie 5, point 2 (« Würde die Schicht übernehmen ») : fait dans le lot des écrans.
+- Rouge de la production 67d seule, pas de moi : ukn-bedarf ⑧.

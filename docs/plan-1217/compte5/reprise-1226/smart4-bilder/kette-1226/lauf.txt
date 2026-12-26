@@ -1,0 +1,38 @@
+OK   Verwaltung, Lage : der Schein, der vor der Schicht abläuft, steht da
+OK   Wily fordert an, nach dem Ja : eine Glocke für ihn · SAKRA-Schein (Übung) — Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen.
+OK   sein Telefon : die Karte nennt den Schein, einmal · Dokument angefordert SAKRA-Schein (Übung) — Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen. · von der VerwaltungHochladen: SAKRA-Schein (Übung)
+OK   gespeichert, mit Datei · {"id":"n76a5wk","maId":"enno-sandmark","name":"Sakra Schein 2027","fname":"schein.pdf","typId":"nw-sakra","ablauf":"2027-12-31","fileId":"s12c61j"}
+OK   die Verwaltung bekommt eine Glocke · Enno Sandmark — bitte in der Personalakte übernehmen und kontrollieren
+OK   statt der roten Karte : hochgeladen, die Verwaltung prüft es · SAKRA-Schein (Übung): hochgeladen. Die Verwaltung prüft es, du musst nichts mehr tun.
+OK   Verwaltung : der hochgeladene Nachweis steht oben auf der Seite, ohne die Akte zu suchen
+OK   Verwaltung : « Eingereichte Nachweise » ist da · 📥 Eingereichte Nachweise (1) Enno Sandmark: Sakra Schein 2027 📅 31.12.2027 übernehmen
+OK   übernommen unter dem angefragten Typ, noch nicht geprüft · SAKRA-Schein (Übung)
+OK   die Anfrage ist zu
+OK   Lage : der Schein läuft nicht mehr vor der Schicht ab
+TOUT OK
+----
+OK   Verwaltung, Lage : der Schein, der vor der Schicht abläuft, steht da
+OK   Wily fordert an, nach dem Ja : eine Glocke für ihn · SAKRA-Schein (Übung) — Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen.
+OK   sein Telefon : die Karte nennt den Schein, einmal · Dokument angefordert SAKRA-Schein (Übung) — Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen. · von der VerwaltungHochladen: SAKRA-Schein (Übung)
+OK   der Knopf setzt den Namen ein und öffnet die Datei
+OK   gespeichert, mit Datei · {"id":"6r5pdt1","maId":"enno-sandmark","name":"SAKRA-Schein (Übung)","fname":"schein.pdf","typId":"nw-sakra","ablauf":"2027-12-31","fileId":"hmmo4i8"}
+OK   die Verwaltung bekommt eine Glocke · Enno Sandmark — bitte in der Personalakte übernehmen und kontrollieren
+OK   statt der roten Karte : hochgeladen, die Verwaltung prüft es · SAKRA-Schein (Übung): hochgeladen. Die Verwaltung prüft es, du musst nichts mehr tun.
+OK   Verwaltung : der hochgeladene Nachweis steht oben auf der Seite, ohne die Akte zu suchen
+OK   Verwaltung : « Eingereichte Nachweise » ist da · 📥 Eingereichte Nachweise (1) Enno Sandmark: SAKRA-Schein (Übung) 📅 31.12.2027 übernehmen
+OK   übernommen unter dem angefragten Typ, noch nicht geprüft · SAKRA-Schein (Übung)
+OK   die Anfrage ist zu
+OK   Lage : der Schein läuft nicht mehr vor der Schicht ab
+TOUT OK
+----
+OK   Verwaltung, Lage : der Schein, der vor der Schicht abläuft, steht da
+OK   Wily fordert an, nach dem Ja : eine Glocke für ihn · SAKRA-Schein (Übung) — Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen.
+OK   sein Telefon : die Karte nennt den Schein, einmal · Dokument angefordert SAKRA-Schein (Übung) — Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen. · von der Verwaltung
+OK   gespeichert, mit Datei · {"id":"uufxzx1","maId":"enno-sandmark","name":"Sakra Schein 2027","fname":"schein.pdf","ablauf":"2027-12-31","fileId":"h8dmqtf"}
+OK   die Verwaltung bekommt eine Glocke · Enno Sandmark — bitte in der Personalakte übernehmen und kontrollieren
+OK   Verwaltung : « Eingereichte Nachweise » ist da · 📥 Eingereichte Nachweise (2) Aufsicht-Schein (Übung) 📅 02.09.2027 übernehmen Sakra Schein 2027 📅 31.12.2027 übernehmen
+ROT  übernommen unter dem angefragten Typ, noch nicht geprüft · Sakra Schein 2027
+ROT  die Anfrage ist zu
+ROT  Lage : der Schein läuft nicht mehr vor der Schicht ab
+3 ROT
+----

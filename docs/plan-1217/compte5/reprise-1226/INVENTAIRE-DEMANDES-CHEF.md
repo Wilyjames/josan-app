@@ -23,7 +23,7 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 | ✅ | Nom et couleur sur chaque bâtiment | 80, 81 | train 41 |
 | 🟡 | Un bouton pour régler chaque problème depuis le jumeau (Tankbeleg, LN, tous les profils et Abteilungen) | 78, 79 | En ligne pour beaucoup de cas (`zwilling:loest_alles_1224`). Manque : « Heute nicht da » et « Team: Abwesend » (cfb3016b38f). **Train Leitstand, SMART-3** |
 | 🟡 | Ville et options moins encombrées, premium | 15, 120, 121, 123 | Vue calme en ligne (`zwilling:ruhe_1224`). Manque : la carte de la partie D. **Train Leitstand, JUMEAU-1** |
-| 🟡 | Toutes les fautes du Zwilling réparées, à 100 % | 122, 155, 156 | 6323843515f et dd00a3f7001 **en ligne avec le 68, 17:53**. Nachweise non lus : dit par chaque plan, **en ligne avec le 67d, 18:27**. Manque : absences pas encore chargées, Wily peut proposer quelqu'un en Urlaub (**67e**, S5) ; ce que la série du Leitstand trouvera : train Leitstand |
+| 🟡 | Toutes les fautes du Zwilling réparées, à 100 % | 122, 155, 156 | 6323843515f et dd00a3f7001 **en ligne avec le 68, 17:53**. Nachweise non lus : dit par chaque plan, **en ligne avec le 67d, 18:27**. Personne en Urlaub proposée par Wily quand les absences ne sont pas encore lues : réparé, **en ligne avec le 67e, 19:05**. Manque : ce que la série du Leitstand trouvera : train Leitstand |
 | ✅ | La nuit calculée sur le serveur, prête le matin | 82, 136 | en ligne |
 
 ## Smart
@@ -135,7 +135,7 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 | 🟡 | Neuf moteurs précis et calibrés | SMART-3 contrôle | 68 en ligne ; reste le contrôle |
 | 🟡 | Un bouton pour chaque problème | SMART-3 | dès que vert |
 | 🟡 | Ville moins encombrée | JUMEAU-1 (partie D) | 69 |
-| 🟡 | Fautes du Zwilling | LOTS-RESTES | 68 en ligne ; reste le 67e |
+| 🟡 | Fautes du Zwilling | LOTS-RESTES | 68, 67d et 67e en ligne ; reste le train Leitstand |
 | 🟡 | Smart et Wily dans le Zwilling, concepts à 100 % | SMART-1 (`CONCEPTS-100-1225.md`) | dès que vert |
 | ✅ | « Vorschlag » visible dans la ville | LOTS-VILLE | 68, en ligne 17:53 |
 | 🟡 | « Nicht gelesen » : lire vraiment | K7 (`fehler:lese_tuer_1226`) ; SMART-2 | 67 en ligne, clé allumée |
@@ -162,6 +162,9 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 **68 EN PRODUCTION 26.12. 17:53** (af7aa2909ed, `index-7YT2tXC5.js`, démarrage vu à 1440 et 390 ; 254 écrans, 0 faute ; Wily 12 578 verts, 0 rouge ; dix bancs de la ville sur dix) : la ville. Fonctions zwilling-ersatz et zwilling-nacht redéployées à 17:54. Leitstand et film éteints.
 
 **67d EN PRODUCTION 26.12. 18:27** (1eda2fa4430, posé 78b417bed54, `index-DCT9k_vO.js`, démarrage vu à 1440 et 390 ; 254 écrans, 0 faute ; gardes 1 785 fichiers, 22 587 verts, les rouges restants sont anciens) : Nachweise non lus dits dans les trois plans, Monatsabschluss du Teamleiter revenu, « Bruno fällt aus » dans un chat, règle réunie de Wily. Aucune fonction, aucune migration, aucune clé.
+**67e EN PRODUCTION 26.12. 19:05** (eaa1b415bbd, posé c24589f6e2d au test, `index-BVaU2BPf.js`, démarrage vu à 1440, 390 et 360, 0 erreur ; 254 écrans, 0 faute) : Wily attend les absences et les qualifications avant de proposer un plan, sinon il dit ce qui manque ; 0/6 personnes en Urlaub avec la réparation, 6/6 sans. La phrase est relue dans les fichiers servis en ligne. Aucune fonction, aucune migration, aucune clé. **6c86c109ddb n'est pas dans ce train** : à prouver d'abord (69).
+**LAGE EN PRODUCTION 26.12. 19:45** (5cc1976375a, posé e44f5a407e2, `index-DzeVwxbn.js`, démarrage vu à 1440, 390 et 360, 0 erreur ; 254 écrans, 0 faute ; migration 20261226011400 posée 19:35) : Lage réunie, Kompass, Radar, Ketten. Clés éteintes en production ; `smart:vorschau_1226` allumée au TEST.
+**FAUTE DU CHEF 26.12. 19:12, au STAGING** : Zwilling → « Ausführen » → « Ja » (rappel Leistungsnachweise aux Sakra) → toute l'app plante, le Zwilling se ferme ; staging très lent. Mesuré : ville ouverte = 30 à 90 appels par 5 s sans fin (film allumé ou éteint, donc production aussi exposée). ❌ pas réparé : JUMEAU-1 (relectures), LOTS-VILLE (échanges de la ville), JUMEAU-3 (preuve du geste).
 
 67 = Wily et Lage ; 67b = accident « kleinen Unfall », Umsatz d'un client, ligne TÜV (S5 040599862e0) ; 68 = la ville ; 69 = poste de pilotage.
 
