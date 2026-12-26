@@ -5,8 +5,8 @@ Banc avec `karte-66.tsv`. Pas un vrai téléphone. Réparations : `c4/ma-telefon
 | Profil | Largeurs | Écrans et feuilles photographiés | Erreurs de page | Page plus large que l'écran |
 |---|---|---|---|---|
 | Mitarbeiter | 390 et 360, clair et sombre | 128 et plus de 160 | 0 | aucune |
-| Einsatzleitung | 390 et 360 | 95 et 77 | 0 | aucune |
-| Teamleiter | **390 seulement** | 100 | 0 | aucune |
+| Einsatzleitung | 390 et 360 | 106 et 77 | 0 | aucune |
+| Teamleiter | 390 et 360 | 100 et 113 | 0 | aucune |
 
 Tout a été mesuré par programme (texte coupé, bouton trop petit, dépassement). À l'œil : les pages principales et les feuilles, pas chaque image une par une. Pages longues : photographiées jusqu'à 4200 px.
 
@@ -33,5 +33,6 @@ Tout a été mesuré par programme (texte coupé, bouton trop petit, dépassemen
 | Fuhrpark, TÜV & Wartung | XX-UE 101 : « TÜV abgelaufen », et « verfügbar » dans la liste dessous | fenêtre Fuhrpark |
 | Fuhrpark | « 2 Fahrer brauchen eine Entscheidung » sur une page, « 3 Fahrer » sur l'autre, le même jour | fenêtre Fuhrpark ; peut-être une lecture pas finie, pas vérifié |
 | Zwilling-Steuerung | « Projektmana-ger » coupé sans trait | petit, pas fait |
+| Tagesbericht à 360 | « HH:MM » coupé dans les deux champs d'heure | petit, pas fait |
 
-Reste : Teamleiter à 360. Outils : `outils/MA-TELEFON/` (rundgang.mjs, buero.mjs, ausw2.py, doppel2.py).
+Outils : `outils/MA-TELEFON/` (rundgang.mjs, buero.mjs, ausw2.py, doppel2.py).
