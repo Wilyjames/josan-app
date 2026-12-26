@@ -93,6 +93,10 @@ describe("der Schirm", () => {
   it("die Zeit in Worten", () => { const z = (t) => zeitText(zeitLesen(t, jetzt), "2026-12-16", "am Wochenende"); expect(["heute", "am Donnerstag", "nächste Woche", "im Dezember", "am Wochenende", "Wer arbeitet?"].map(z)).toEqual(["heute", "am 17.12.2026", "in KW 52", "im Dezember 2026", "am Wochenende", ""]); });
 });
 
+describe("« wer … , obwohl er … » (A1, 26.12.)", () => {
+  it("« er » ist der Gefragte, nie die Person von eben", () => { const eine = nach("Wer fehlt morgen?", sagt("Max Muster fehlt.")); for (const q of ["wer ist diese woche nicht gekommen obwohl er im plan stand", "Wer hat gearbeitet, obwohl er krank war?"]) expect(folgeLesen(q, eine, O), q).toBeNull(); });
+});
+
 describe("« auf der Baustelle » ohne Baustelle davor (MA-1)", () => {
   it("rien n'a été nommé : la question reste entière ; une Baustelle nommée : elle est reprise", () => {
     const ohne = nach("Wo ist der Leistungsnachweis?", sagt("2 Dokumente passen."));

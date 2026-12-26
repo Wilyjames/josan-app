@@ -47,7 +47,7 @@ export const MEHR_STATISTIK = {
   "plan-f27": {
     titel: "Ausfälle und Stornierungen", quelle: "Wochenplan (Status der Schicht)", ansicht: "plan", braucht: ["plan"],
     leser(x) {
-      const z = zeitraum(x.f, "monat"), wo = x.f.baustelle ? ` für ${x.f.baustelle}` : ""; if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: PLAN });
+      const z = zeitraum(x.f, "monat"), wo = x.f.baustelle ? ` für ${x.f.baustelle}` : ""; if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür gibt es ${z.bis < x.heute ? "" : "noch "}keinen Wochenplan.`, [], { ziel: PLAN });
       const l = schichtenIn(x, z, { alle: true }).filter((e) => istOrt(x, e.baustelle)), st = l.filter((e) => istStorniert(e.status)), au = l.filter((e) => /^Ausfall/.test(statusWirkung(e.status).label)), je = new Map();
       for (const e of [...au, ...st]) { const k = `${e.iso}|${txt(e.baustelle)}|${istStorniert(e.status) ? "storniert" : statusWirkung(e.status).label.replace("Ausfall · ", "Ausfall, ")}`; je.set(k, (je.get(k) || 0) + 1); }
       if (!je.size) return satz(`${z.wort}${wo}: Keine Schicht ist ausgefallen oder storniert.`, [], { ziel: PLAN });

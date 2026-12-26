@@ -29,6 +29,7 @@ describe("wer kein Konto hat, liest nichts", () => {
   it("« Die Person bekommt eine Nachricht » gilt nur mit Konto", async () => {
     const k = { entwurf: { zeilen: [["Person", "Alba Testmann"]] }, pruefungen: [{ art: "offen", stand: "offen", text: "Die Person bekommt eine Nachricht." }], auftrag: { schritte: [{ porte: "x", args: {}, text: "Genehmigen" }] } };
     expect((await nurMitKonto(k, { welt, konto: konto(["a1"]) })).pruefungen.at(-1).text).toMatch(/Kein aktives Konto.*Alba Testmann/); expect(await nurMitKonto(k, { welt, konto: konto([]) })).toBe(k);
+    const mit = { ...k, entwurf: { zeilen: [["Person", "Alba Testmann"], ["Gleichzeitig abwesend", LEUTE.map((m) => m.name).filter((n) => n !== "Alba Testmann").join(" · ")]] } }; expect(await nurMitKonto(mit, { welt, konto: async (ids) => ids.filter((i) => i !== "a1") }), "wer nur auch weg ist, wird nicht angerufen").toBe(mit);
     expect(await ohneKontoSatz(["Niemand Bekannt"], welt, konto(["a1"]))).toBe("");
   });
 });
