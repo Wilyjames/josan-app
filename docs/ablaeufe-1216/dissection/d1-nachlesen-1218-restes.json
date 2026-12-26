@@ -278,12 +278,17 @@
    ]
   },
   "src/modules/koordination/repository.js": {
-   "lignes": 2263,
+   "lignes": 2264,
    "tranches": [
     [
      2258,
      2263,
      "Changement depuis le registre, relu le 25.12 (diff entier) : mitRueckweg et zurueckstellen (corps dans rueckweg1224.js) ; une tâche bloquée sonne aussi chez qui l'a donnée, et la cloche se retire quand elle repart ; la cloche « gelöscht » va à un profil, plus à un nom."
+    ],
+    [
+     2264,
+     2264,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : 26.12 (JUMEAU-2, smart:kette_klar_1226) : quand une tâche passe à « erledigt » ou « blockiert », ketteRueckmeldung(t, todos) dit, pour une tâche née d'une chaîne, à quel profil va la cloche (kr.an) et sa note (kr.notiz) ; sinon null et aufgabePoseur(t) comme avant. Pour une tâche de chaîne bloquée, la cloche part aussi sans zwilling:dossier_1225. L'écriture de la tâche elle-même ne change pas."
     ]
    ]
   },

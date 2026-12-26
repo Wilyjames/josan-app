@@ -50,6 +50,8 @@ describe("Zeitleiste jetzt → 24 Std. → 7 Tage", () => {
       const h = [-3, 0, 5, 20, 26, 50, 100, 150, 166].map((n) => ({ von: j + n * 60, bis: j + n * 60 + 480, was: "x" })), z = zeitleiste({ jetzt: j, gefahr: h, fristen: [{ tag: "2020-01-01", was: "alt" }], jeTag: true });
       expect(z.punkte.reduce((n, p) => n + p.n, 0)).toBe(z.schichten + z.fristen); expect(z.schichten).toBe(9); expect(z.punkte[0].fristen).toBe(1);
       const m = zlTage(j); expect(m.map((q) => q.x)).toEqual([0, 1, 2, 3, 4, 5, 6, 7].map((d) => d / 7)); expect(new Set(m.map((q) => q.tag)).size).toBe(8); expect(m[0].t).toBe("Heute");
+      const letzter = zeitleiste({ jetzt: j, gefahr: [{ von: um(m[7].tag, "22:00"), was: "x" }], jeTag: true }); expect(letzter.punkte.map((p) => p.t)).toEqual([m[7].tag]);
+      for (const p of z.punkte) { const w = p.l.map((q) => q.art); expect(w).toEqual([...w].sort((a, b) => (a === b ? 0 : a === "schicht" ? -1 : 1))); }
       for (const p of z.punkte) expect(m.find((q) => q.x === p.x).tag).toBe(p.t); expect(z.marken).toEqual(m);
     }
   });

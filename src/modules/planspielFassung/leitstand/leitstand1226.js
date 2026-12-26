@@ -37,7 +37,7 @@ export function beginnWort(um, jetzt) {
  * @param o.teil       true : ein Teil der Daten fehlt (Fälle, Unterkunft …). Dann heißt jede Zahl „mindestens“.
  * @param o.gefahr     [{ von, bis, min }] die Schichten in Gefahr ab jetzt, dieselbe Liste wie überall (KLAR.gefahr)
  * @param o.wartet     [{ von, bis, min }] besetzt, die Zusage fehlt noch
- * @param o.eigene     { n, was, frist } nur für ein Profil, das nicht leitet : was es selbst entscheiden kann. undefined : das Profil leitet.
+ * @param o.eigene     { n, was, frist, liste } nur für ein Profil, das nicht leitet : was es selbst entscheiden kann. undefined : das Profil leitet.
  * @param o.betrieb    false : dieses Profil sieht den Betrieb nicht (Mitarbeiter). Dann steht darüber auch kein Satz.
  * @param o.naechster  { was, um } der nächste Punkt, wenn nichts in Gefahr ist
  * @param o.ueberfaellig { n, was } was im Betrieb überfällig ist, die erste Sache mit Namen: Dann heißt es nicht „Alles läuft“
@@ -52,7 +52,9 @@ export function lageSatz({ gelesen = true, teil = false, gefahr = [], wartet = [
   if (eigene) {
     const f0 = eigene.frist && !/^keine /.test(eigene.frist) && !(/überfällig/.test(eigene.was || "") && /überfällig/.test(eigene.frist)) ? eigene.frist : "", betrieb = !zeigtBetrieb ? "" : n ? `Im Betrieb ${n === 1 ? "ist" : "sind"} ${teil ? "mindestens " : ""}${mehrzahl(n, "Schicht", "Schichten")} in Gefahr.` : teil ? "" : "Im Betrieb ist keine Schicht in Gefahr.";
     if (eigene.n > 0) return { ton: n && zeigtBetrieb ? "rot" : "gelb", kopf: eigene.n === 1 ? "1 Entscheidung wartet auf dich" : `${eigene.n.toLocaleString("de-DE")} Entscheidungen warten auf dich`, folge: [eigene.was ? satzEnde(`Zuerst: ${eigene.was}${f0 ? `, ${f0}` : ""}`) : "", betrieb].filter(Boolean).join(" "), ...gemein };
-    return { ton: teil ? "frage" : "gut", kopf: teil ? "Für dich ist nichts gemeldet" : "Bei dir ist nichts zu entscheiden", folge: betrieb || (teil ? "Ein Teil der Daten ist nicht gelesen." : "Wartet etwas auf dich, steht es hier."), ...gemein };
+    // Sein Profil hat eine eigene Liste (QM, Unterkunft): Dann heißt es nicht „Kein Fall“, sondern was im Betrieb gilt, und wo seine Sachen stehen
+    if (eigene.liste && zeigtBetrieb && !teil) return { ton: n ? "rot" : "gut", kopf: n ? rot : "Keine Schicht ist in Gefahr", folge: "Was bei dir ansteht, steht in deiner Liste.", ...gemein };
+    return { ton: teil ? "frage" : "gut", kopf: teil ? "Für dich ist nichts gemeldet" : "Kein Fall wartet auf dich", folge: betrieb || (teil ? "Ein Teil der Daten ist nicht gelesen." : "Wartet etwas auf dich, steht es hier."), ...gemein };
   }
   if (n) {
     const anfang = laufen === n ? (n === 1 ? `Sie läuft schon, noch bis ${uhrWort(g[0].bis)} Uhr.` : "Sie laufen alle schon.") : laufen ? `${laufen} ${laufen === 1 ? "läuft" : "laufen"} schon. Die nächste beginnt ${beginnWort(erste.von, jetzt)}` : `${n === 1 ? "Sie" : "Die erste"} beginnt ${beginnWort(erste.von, jetzt)}`;

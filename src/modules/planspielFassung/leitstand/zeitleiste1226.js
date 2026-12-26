@@ -47,12 +47,12 @@ export function zlWann(p, jetzt) {
  * @returns { punkte: [{ x, n, schichten, fristen, laeuft, l, titel }], marken, schichten, fristen, tag: { schichten, fristen }, naechste, satz, dazu, ton, kurz: { satz, dazu } | null }
  */
 export function zeitleiste({ jetzt, gefahr = [], fristen = [], gelesen = true, fristenGelesen = true, rechnet = false, abstand = 0.05, knick = ZL_KNICK, jeTag = false }) {
-  const ende = jetzt + ZL_ENDE;
+  const ende = jeTag ? berlinMinuten(plusTage(berlinTeile(jetzt).tag, 8), "00:00") : jetzt + ZL_ENDE;   // je Tag gezeichnet : auch der letzte Tag gilt ganz, sonst fehlte sein Abend
   const s = L(gefahr).filter((q) => da(q.von) && q.von < ende && (!da(q.bis) || q.bis > jetzt)).map((q) => ({ ...q, art: "schicht", x: zlPlatz(q.von, jetzt, knick), t: q.von > jetzt + ZL_TAG ? berlinTeile(q.von).tag : "" }));
   const f = L(fristen).filter((q) => /^\d{4}-\d\d-\d\d$/.test(q.tag || "")).map((q) => ({ ...q, art: "frist", x: tagPlatz(q.tag, jetzt, knick), t: berlinMinuten(q.tag, "00:00") > jetzt + ZL_TAG ? q.tag : "" })).filter((q) => q.x != null);
   const alle = [...s, ...f].map((q) => ({ ...q, wann: zlWann(q, jetzt) })).sort((a, b) => a.x - b.x || (a.art === b.art ? 0 : a.art === "schicht" ? -1 : 1) || !!b.mein - !!a.mein || (a.von || 0) - (b.von || 0));
   const punkte = [], tage = jeTag ? zlTage(jetzt) : null, tagVon = (q) => { const h = berlinTeile(jetzt).tag, t = q.art === "schicht" ? berlinTeile(q.von).tag : q.tag; return t < h ? h : t; };
-  if (tage) for (const m of tage) { const l = alle.filter((q) => tagVon(q) === m.tag); if (l.length) punkte.push({ x: m.x, t: m.tag, l }); }
+  if (tage) for (const m of tage) { const l = alle.filter((q) => tagVon(q) === m.tag).sort((a, b) => (a.art === b.art ? 0 : a.art === "schicht" ? -1 : 1) || (a.von || 0) - (b.von || 0)); if (l.length) punkte.push({ x: m.x, t: m.tag, l }); }
   if (!tage) for (const q of alle) { const p = punkte[punkte.length - 1]; const x = q.t ? tagPlatz(q.t, jetzt, knick, jetzt + ZL_TAG) : q.x; if (p && (p.t ? p.t === q.t : x - p.x < abstand - 1e-9)) { p.l.push(q); p.t = q.t; } else punkte.push({ x, t: q.t, l: [q] }); }
   for (const p of punkte) {
     p.n = p.l.length; p.schichten = p.l.filter((q) => q.art === "schicht").length; p.fristen = p.n - p.schichten; p.laeuft = p.l.filter((q) => q.art === "schicht" && q.von <= jetzt).length; p.mein = p.l.some((q) => q.mein);
