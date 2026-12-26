@@ -43,7 +43,8 @@ export function ergebnisText(q, letzte, planZurueck = 0) {
     return GEHEIM.test(`${letzte.titel || ""} ${kurz}`) ? { geheim: true } : { text: q.sagt || `Erledigt: „${zitat}“` }; }   // `sagt` : was die Person gewählt hat, in ihren Worten
   if (letzte.art !== "antwort" || !letzte.text || /\?$/u.test(letzte.text)) return null; 
   const alle = (Array.isArray(letzte.weitere) ? letzte.weitere : []).map((x) => String(x).replace(WO_STEHT, "")).filter((x) => x && !NUR_WILY.test(x) && !letzte.text.includes(x) && !(/, [^,]+$/u.test(x) && /\d{2}:\d{2}/u.test(x) && letzte.text.includes(x.replace(/, [^,]+$/u, "")))); if ([letzte.text, ...alle].some((x) => UNGELESEN.test(x))) return null; if (GEHEIM.test([letzte.text, ...alle, kurz].join(" "))) return { geheim: true };
-  const fremd = fremde(q), kopf = q.mitarbeiter ? ohneFahrer(letzte.text, q.mitarbeiter, q.personen) : letzte.text; if (fremd(kopf)) return { fremd: true };
+  // « Ende um 15:00 Uhr (Enno, Alba) » : die Uhrzeit geht hinaus, die Namen nicht
+  const fremd = fremde(q), kopf = (q.mitarbeiter ? ohneFahrer(letzte.text, q.mitarbeiter, q.personen) : letzte.text).replace(/ \(([^()]*)\)/gu, (g, in_) => (fremd(in_) && !/\d/u.test(in_) ? "" : g)); if (fremd(kopf)) return { fremd: true };
   const w = alle.filter((x) => !fremd(x)); if (alle.length && !w.length) return { fremd: true };
   const zeigt = w.slice(0, w.length === ZEILEN + 1 ? w.length : ZEILEN), rest = w.length - zeigt.length;
   const text = [kopf, ...zeigt].map((x) => (q.mitarbeiter ? duStattName(x, q.mitarbeiter) : x)).concat( rest ? [`… und ${rest} weitere Zeilen`] : []).join("\n"), mein = q.ich ? ichStattDu(text) : text; return mein ? { text: mein } : null;   // `ich` : unter dem eigenen Namen, also « ich », nicht Wilys « du »
