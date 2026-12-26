@@ -22,6 +22,7 @@
 //  Le vrai résultat (qui est inscrit où) arrive dans la ville par le direct, jamais par ce message.
 //  Une page pleine (pas dans l'app) pose { am: ms, geste: le même objet } sous ABLAGE dans sessionStorage, puis ouvre ZIEL ; l'app le prend une fois.
 // ============================================================
+import { alsGetan } from "../vorschlagWort.js";
 export const KANAL = "josan-planspiel", VERSION = 1, ABLAGE = "josan-planspiel-geste", AN_MARKE = "josan-planspiel-geste-an", ZIEL = "/?ort=%2Fmein_zwilling", ALT_NACH_MS = 10 * 60000;
 export const PROFILE = Object.freeze(["einsatzleiter", "teamleiter", "projektmanager", "fuhrpark", "fahrgemeinschaft", "material", "lnb", "verwaltung", "qm", "unterkunft", "kraftstoff", "statistiker", "chefin"]);   // jamais la paie
 const MAX = 60, MAX_OFFEN = 300, NOETIG = ["unterkunft", "fuhrpark", "fahrgemeinschaft"], TAG = /^\d{4}-\d{2}-\d{2}$/;
@@ -85,5 +86,5 @@ export function wegFuerVerlauf(wahl) {
   const namen = [...new Set([...wahl.schichten.flatMap((s) => [...s.personen.map((p) => p.name), ...(s.fahrzeug ? [s.fahrzeug.fahrer] : [])]), ...wahl.faelltAus.map((x) => x.name)])].filter((n) => n.length > 2).sort((a, b) => b.length - a.length);
   const rein = (t) => namen.reduce((s, n) => s.split(n).join("die Person"), t);
   const g = wahl.grund, k = g.indexOf(":"), kopf = k < 0 ? g : ganzeSaetze(g.slice(0, k));
-  return { titel: rein(wahl.titel), grund: rein(kopf), ...(wahl.fall ? { nur: rein(wahl.weg || "") } : null) };
+  return { titel: rein(alsGetan(wahl.titel)), grund: rein(kopf), ...(wahl.fall ? { nur: rein(alsGetan(wahl.weg)) } : null) };
 }

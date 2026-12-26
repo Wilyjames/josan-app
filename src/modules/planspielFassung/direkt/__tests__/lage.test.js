@@ -122,6 +122,6 @@ describe('planspielFassung · direkt · Ordnung und Zahlen der Fälle', () => {
   it('die Zeile und die Lage nennen dieselbe Zeit', async () => { const r = await (await lageWelt()).rechne(); for (const f of r.faelle) if (f.lage.vorSchicht) expect(f.fristIso, f.sorte).toBe(f.lage.bisUm); expect(r.faelle.some((f) => f.sorte === 'Antrag offen' && f.lage.vorSchicht)).toBe(true) })
   it('ein Fahrzeug, das schon beim Team ist, kommt nicht dazu; ein neues wird genannt, mit dem, was noch zu klären ist', () => {
     const o = (fahrzeug) => ordnenFaelle([{ sorte: 'Kein passendes Fahrzeug', optionen: [{ rang: 1, gerettet: 8, sicher: 0, schritte: [{ text: 'X', fahrzeug }] }] }], { da: new Map() })[0].optionen[0].titel
-    expect(o({ name: 'XX 1', neu: false, text: 'bleibt' })).toBe('Neu einteilen'); expect(o({ name: 'XX 9', neu: true, text: 'Fahrzeug neu zuordnen, noch zu bestätigen: Fahrer offen' })).toBe('XX 9 kommt dazu (noch zu klären: Fahrer offen)')
+    expect(o({ name: 'XX 1', neu: false, text: 'bleibt' })).toBe('Neu einteilen'); expect(o({ name: 'XX 9', neu: true, text: 'Fahrzeug neu zuordnen, noch zu bestätigen: Fahrer offen' })).toBe('XX 9 käme dazu (noch zu klären: Fahrer offen)')
   })
 })
