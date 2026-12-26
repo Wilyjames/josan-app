@@ -82,7 +82,7 @@ export const JE_REGEL = Object.freeze({
   ln_fehlt: LN, beleg_fehlt: BELEG, kraftstoff_offen: TANK, material_rueckgabe_ueberfaellig: RUECKGABE,
   nachweis_laeuft_ab: NACHWEIS, ma_nicht_planbar: NACHWEIS, pflicht_vor_einsatz: NACHWEIS,
   monat_nicht_abschliessbar: IST,
-  nk_frist_ueberschritten: MASSNAHME, nk_bewertung_offen: MASSNAHME,
+  nk_frist_ueberschritten: MASSNAHME, nk_bewertung_offen: MASSNAHME, nk_massnahme_fehlt: MASSNAHME,
   unterkunft_fehlt: schreib(["unterkunft"], ["unterkunft"], (e) => `Für deinen Einsatz${ort(e) ? ` in ${ort(e)}` : ""}${am(e)} ist noch kein Bett gebucht. Brauchst du eins?`),
   fuehrerschein_laeuft_ab: schreib(["fzfuehrerschein"], ["fuhrpark"], () => "Dein Führerschein läuft ab oder ist abgelaufen. Bitte melde dich beim Fuhrpark."),
   fahrt_nach_planaenderung: { sicht: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], satz: (e, j) => (ort(e) && tagVon(e) && bald(e, j) ? A("Besatzung informieren", `Informiere die Besatzung für ${ort(e)}${am(e)}: Der Plan hat sich geändert, deine Fahrt wird geprüft.`) : null) },

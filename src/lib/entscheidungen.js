@@ -1680,6 +1680,10 @@ export const SCHALTER_REGELN = Object.freeze([
   // P84 (T41) · QCM E4 (Inhaber, 30.10.2026) : la liste de travail du QM pour les écarts neufs (Audit 24-5).
   // Derrière read_from["qm:nk_bewertung_offen"] = "an" (docs/schalter/qm-nk-bewertung-offen.md) ; AUS = la file d'avant.
   { regel: "nk_bewertung_offen", herkunft: "lücke", schalter: NK_BEWERTUNG_OFFEN_SCHALTER, abschluss: "Die Abweichung ist bewertet.", quellen: ["nkBewertungOffen"], schwere: "orange", ic: "🆕", impakt: "sicherheit", schicht: "befund", ziel: "abweichungen", besitzer: "qm", text: "Neue Abweichung — bewerten", ursache: "Eine Abweichung ist erfasst und noch nicht bewertet ; ohne Bewertung beginnen weder Sofortmaßnahme noch Ursachenanalyse." },
+  // RADAR 26.12 (Z4) : évaluée sans mesure, mesure sans Frist, correction sans effet (docs/schalter/qm-nk-massnahme-fehlt-1226.md) ; AUS = la file d'avant.
+  { regel: "nk_massnahme_fehlt", herkunft: "lücke", schalter: "qm:nk_massnahme_fehlt_1226", abschluss: "Eine Maßnahme mit Frist und verantwortlicher Person ist festgelegt.", quellen: ["nkMassnahmeFehlt"], schwere: "orange", ic: "🧰", impakt: "sicherheit", schicht: "befund", ziel: "abweichungen", besitzer: "qm",
+    text: "Abweichung ohne Maßnahme", ursache: "Die Abweichung ist bewertet, aber niemand hat eine Maßnahme dagegen festgelegt.",
+    textJeStand: { frist: { text: "Maßnahme ohne Frist", ursache: "Eine Maßnahme zu dieser Abweichung hat keine Frist; niemand merkt, wenn sie liegen bleibt." }, wirkung: { text: "Korrektur ohne Wirkung — neue Maßnahme festlegen", ursache: "Die Prüfung hat ergeben, dass die Korrektur nicht gewirkt hat, und es gibt keine neue Maßnahme." } } },
 ]);
 
 /** Les règles actives : la table d'avant, plus celles dont l'interrupteur est

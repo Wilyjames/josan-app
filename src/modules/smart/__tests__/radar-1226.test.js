@@ -14,6 +14,7 @@ import { teileAusApp } from "../../zwillingNeu/kern/teile.js";
 import { VORWARNUNG } from "../../zwillingNeu/kern/worte.js";
 import { erledigtHier, zustandBeobachten, zustandMischen, zustandSetzen, zustandTorSetzen, _zustandZuruecksetzen } from "../../zwillingZustand/zustand.js";
 import { nachMelden } from "../../zwillingZustand/laden.js";
+import { nkMassnahmeLuecke, nkQuellen } from "../../../lib/audit/nichtkonformitaeten.js";
 import { _katalogVergessen } from "../../zwillingNeu/kern/katalogMerk.js";
 
 const LIVE = "echtzeit:tabellen_1226", JETZT = Date.parse("2026-12-26T09:00:00Z");
@@ -49,6 +50,7 @@ describe("die Folge sagt die Wahrheit", () => {
     KARTE.an = new Set([RADAR_NEU]);
     const folge = (frist) => eins(liste([f("bg_anzeige_frist:u1", { frist })], "chefin"), "bg_anzeige_frist").folge;
     expect(folge("2026-12-24")).toBe("Die gesetzliche Frist von drei Tagen ist vorbei."); expect(folge("2026-12-26")).toBe("Die gesetzliche Frist von drei Tagen läuft ab."); expect(folge("2026-12-27")).toBe("Die gesetzliche Frist von drei Tagen läuft ab.");
+    expect(eins(liste([f("nachweis_laeuft_ab:a", { frist: "2026-12-20" })], "chefin"), "nachweis_laeuft_ab").folge).toMatch(/^Der Nachweis ist ungültig/); expect(eins(liste([f("nachweis_laeuft_ab:a", { frist: "2026-12-30" })], "chefin"), "nachweis_laeuft_ab").folge).toMatch(/^Ab dann/);
     expect(folgeVon("nk_bewertung_offen", "2026-12-01", "2026-12-26", "x")).toBe("x");
   });
   it("am Schirm : Frist, Folge und Knopf ; AUS nur der Titel", () => {
@@ -61,6 +63,25 @@ describe("die Folge sagt die Wahrheit", () => {
 describe("wer klingelt, dessen Regel liest neu", () => {
   it("arbeitsunfaelle : auch die Lesung der Regel « Unfallanzeige », nicht nur die Verwaltung", async () => {
     const { zieleDerTabelle } = await import("../../../data/tabellenZiele1226.js"); expect(zieleDerTabelle("arbeitsunfaelle")).toContainEqual(["n3", "verbandbuch"]); expect(zieleDerTabelle("psa_ausgaben")).toEqual([["verwaltung"]]);
+  });
+});
+
+describe("Abweichungen, die niemand einforderte (qm:nk_massnahme_fehlt_1226)", () => {
+  const am = "2026-12-20T08:00:00Z", spaeter = "2026-12-22T08:00:00Z", bew = { bewertung: { am, von: "Bank" } }, ma = (x) => ({ id: "m1", art: "korrektur", text: "Zaun", ...x });
+  const NK = { ohne: bew, frist: { ...bew, massnahmen: [ma({})] }, wirkung: { ...bew, massnahmen: [ma({ frist: "2026-12-21", gemeldetAm: am })], wirksamkeit: { wirksam: false, am: spaeter } },
+    neu: {}, laeuft: { ...bew, massnahmen: [ma({ frist: "2026-12-31" })] }, zurueck: { ...bew, massnahmen: [ma({ frist: "2026-12-31", zurueckgezogenAm: am })] }, wartet: { ...bew, massnahmen: [ma({ frist: "2026-12-21", gemeldetAm: am })] },
+    gut: { ...bew, massnahmen: [ma({ frist: "2026-12-21", gemeldetAm: am })], wirksamkeit: { wirksam: true, am: spaeter } }, neueMassnahme: { ...bew, massnahmen: [ma({ frist: "2026-12-21", gemeldetAm: am }), { ...ma({ frist: "2026-12-31" }), id: "m2" }], wirksamkeit: { wirksam: false, am: spaeter } }, zu: { ...bew, abschluss: { am } } };
+  it("genau die drei Lücken, mit ihrem Grund ; nichts, was läuft, wartet, wirkt oder zu ist", () => {
+    expect(Object.fromEntries(Object.entries(NK).map(([k, n]) => [k, nkMassnahmeLuecke({ id: k, ...n })]).filter(([, v]) => v))).toEqual({ ohne: "keine", frist: "frist", wirkung: "wirkung", zurueck: "keine" });
+  });
+  it("AN liefert die Quelle, nicht gelesen bleibt nicht gelesen ; AUS die Schlüssel von gestern", () => {
+    const alle = Object.entries(NK).map(([id, n]) => ({ id, titel: id, ...n }));
+    KARTE.an = new Set(["qm:nk_massnahme_fehlt_1226"]); expect(nkQuellen(alle, { jetzt: "2026-12-26T09:00:00Z" }).nkMassnahmeFehlt.map((x) => [x.id, x.stand])).toEqual([["ohne", "keine"], ["frist", "frist"], ["wirkung", "wirkung"], ["zurueck", "keine"]]);
+    expect(nkQuellen(null)).toHaveProperty("nkMassnahmeFehlt", undefined); KARTE.an = new Set(); expect(nkQuellen(alle)).not.toHaveProperty("nkMassnahmeFehlt");
+  });
+  it("jeder Grund hat seine Worte, seinen Knopf und steht im Radar", () => {
+    KARTE.an = new Set([RADAR_NEU]); const was = (stand) => { const e = eins(liste([f("nk_massnahme_fehlt:n1", { stand })]), "nk_massnahme_fehlt"); expect(dimensionVon(e)).toBe(DIMENSION.RADAR); expect(e.geste).toBeTruthy(); return [e.was, e.folge]; };
+    expect(was("keine")).toEqual(["Zu einer Abweichung fehlt eine Maßnahme", "Der Mangel bleibt bestehen."]); expect(was("frist")).toEqual(["Eine Maßnahme zu einem Mangel hat keine Frist", "Niemand merkt, wenn sie liegen bleibt."]); expect(was("wirkung")[0]).toBe("Eine Korrektur hat nicht gewirkt, eine neue Maßnahme fehlt");
   });
 });
 

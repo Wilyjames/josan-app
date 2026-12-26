@@ -53,6 +53,7 @@ const R = Object.freeze({
 
   nk_bewertung_offen: [3, "Bewertung fehlt", "Ohne Bewertung beginnt keine Maßnahme.", null, "Abweichung bewerten"],
   nk_wirksamkeit_offen: [3, "Wirksamkeit prüfen", "Ob die Maßnahme geholfen hat, bleibt offen.", null, "Wirksamkeit prüfen"],
+  nk_massnahme_fehlt: [3, "Maßnahme fehlt", "Der Mangel bleibt bestehen.", null, "Maßnahme festlegen"],
   nk_frist_ueberschritten: [3, "Maßnahme überfällig", "Der Mangel bleibt bestehen.", null, "Maßnahme nachfassen"],
 
   ln_ruecklauf_zu_pruefen: [5, "Leistungsnachweis zu prüfen", "Freigabe und Rechnung warten.", null, "Leistungsnachweis prüfen"],

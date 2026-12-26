@@ -1206,7 +1206,7 @@ export default function GfCockpit(p) { if (entscheidungenNeuAn(p.view)) return <
     // vingt lignes plus haut.
     lohnAbrechnungUngesehen, lohnStunden,   // S5 24.12 : seulement les heures de la ligne du mois ; la règle, elle, vient du serveur
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
-    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined,   // QCM E4
+    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined, nkMassnahmeFehlt: nkOffen ? nkOffen.massnahmeFehlt : undefined,   // QCM E4
   }), stand), [stand, zahlen.welt, lnPostfach, ko.laedt, ko.todos, ko.entscheidungen, lohnAbrechnungUngesehen, lohnStunden, nkOffen]);
   if (ko.laedt) return <CockpitSkelett />;
 

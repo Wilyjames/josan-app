@@ -8,6 +8,7 @@ import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import
 
 const SATZ = Object.freeze({
   nk_bewertung_offen: "Eine Abweichung ist noch nicht bewertet",
+  nk_massnahme_fehlt: "Zu einer Abweichung fehlt eine Maßnahme",
   nk_frist_ueberschritten: "Eine Maßnahme zu einer Abweichung ist überfällig",
   nk_wirksamkeit_offen: "Ob eine Maßnahme gewirkt hat, ist noch nicht geprüft",
 });

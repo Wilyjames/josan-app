@@ -109,7 +109,7 @@ function Radar({ d, liste, oeffnen, jetzt }) {
   const gruppen = useMemo(() => lageStart({ eintraege: d.eintraege, vorn: d.eintraege }, jetzt), [d.eintraege, jetzt]), fehlt = radarFehlt(liste);
   return (<>
     {gruppen.map((g) => <Dringend key={g.k} g={g} erste={null} oeffnen={oeffnen} jetzt={jetzt} />)}
-    {!d.eintraege.length && !fehlt.length && d.zahl !== null ? <p className="zn-satz">{tt(leerSatz("Eine Prüfung würde heute nichts finden, was hier offen ist."))}</p> : null}
+    {!d.eintraege.length && !fehlt.length && d.zahl !== null ? <p className="zn-satz">{tt(leerSatz("Bei dir ist nichts offen, was eine Prüfung finden würde."))}</p> : null}
     {fehlt.length ? <p className="zn-satz" data-anker="lage.radar.ungelesen">{tt("Nicht gelesen")}: {fehlt.map((x) => tt(x)).join(", ")}</p> : null}
   </>);
 }
