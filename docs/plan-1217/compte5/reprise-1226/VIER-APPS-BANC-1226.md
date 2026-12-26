@@ -6,12 +6,12 @@
 
 | # | Passage | À l'écran, en ligne | Le tableau |
 |---|---|---|---|
-| 1 | Smart → Zwilling | Marche : le bon problème, le bon lieu ou la bonne personne, et la date quand Smart en montre une. Vu chez 12 profils. Teamleiter et Fahrgemeinschaft : rien à ouvrir dans Smart ce jour-là. | juste |
-| 2 | Smart → Wily | Ouvre Wily sur l'onglet laissé la dernière fois (souvent Smart lui-même), sans la chose ni la date. Le retour perd la hauteur de la Lage. | juste |
+| 1 | Smart → Zwilling | Marche : le bon problème, le bon lieu ou la bonne personne, et la date quand Smart en montre une. Vu chez 13 profils. Teamleiter et Fahrgemeinschaft : rien à ouvrir dans Smart ce jour-là. | juste |
+| 2 | Smart → Wily | Ouvre Wily sur l'onglet laissé la dernière fois (souvent Smart lui-même), sans la chose ni la date. Le retour perd la hauteur de la Lage chez 12 profils sur 15. | juste |
 | 3 | Smart → Team | N'existe pas (15 profils) | juste |
 | 4 | Zwilling → Smart | Seulement « Zurück zu Smart » d'un Dossier : même écran, même hauteur, à 1440 et à 390 | juste |
 | 5 | Zwilling → Wily | Ouvre sur la bonne chose, **mais Wily contredit le Dossier**, voir §2 | trop optimiste |
-| 6 | Zwilling → Team | Ouvre le bon chat, avec le nom. La date manque dans 6 profils sur 7 où le Dossier en a une. | juste |
+| 6 | Zwilling → Team | Ouvre le bon chat, avec le nom. La date du Dossier manque presque toujours dans le chat (7 profils ; vue une seule fois, chez l'Einsatzleitung, pour des Nachweise). | juste |
 | 7 | Wily → Zwilling | Une réponse ordinaire (« Wer arbeitet am 22.12. in Musterstadt Gbf? ») n'a **aucun** bouton vers la ville, chez 15 profils. Le chemin par le Dossier de la fenêtre Wily n'est pas joué. | trop optimiste |
 | 8 | Wily → Smart | L'onglet à côté, rien de plus | juste |
 | 9 | Wily → Team | N'existe pas depuis une réponse | juste |
@@ -19,7 +19,7 @@
 | 11 | Team → Zwilling | Seulement dans la ville et à 1440. À 390 le bouton n'est pas là. **Il ferme le Dossier** chez 5 profils (Kraftstoff, Fuhrpark, Lohn, Material, LN). | trop optimiste |
 | 12 | Team → Smart | N'existe pas | juste |
 
-Aucun profil n'a pu ouvrir une application que son menu ne lui donne pas par ces boutons. L'app du Mitarbeiter (9 et 10) n'est pas jouée ici.
+Pas contrôlé ici : qu'aucun bouton ne mène à une application que le profil n'a pas. L'app du Mitarbeiter (9 et 10) n'est pas jouée ici.
 
 ## 2. Les fautes trouvées, en ligne aujourd'hui
 
