@@ -4,7 +4,7 @@ import { weiterSatz, sacheZu, textVon, teamKarte, dingeFuer } from "../../module
 import { xRuf } from "../../lib/assistent/trainiert/marken1225.js"; import { xAntwort } from "../../modules/assistent/voll1224/xKlassen1226.js";
 const W = { data: { weeks: [{ blocks: [{ titles: ["Bahnhof Muster"], days: [{ kunde: "Muster AG" }] }] }], stammdaten: { mitarbeiter: [{ id: "m1", name: "Enno Probe" }, { id: "m2", name: "Alba Test" }], kunden: ["Muster AG"] } }, fragen: { fuhrpark: { wert: { fahrzeuge: [{ id: "f1", name: "Bus 6", kennzeichen: "MU-ST 6" }] } } } };
 const antwort = (stand, text = "Enno Probe arbeitet am Montag in Bahnhof Muster.") => ({ id: "a1", text: "wo ist enno", e: { frageStand: stand }, f: { art: "antwort", saetze: [{ text, kopf: true }] } });
-const ENNO = { person: "Enno Probe", zeit: { genannt: "tag", tag: "2026-12-28" } }, s = (satz, faden = [antwort(ENNO)], drole = "chefin") => weiterSatz(satz, { faden, welt: W, drole });
+const ENNO = { person: "Enno Probe", zeit: { genannt: "tag", tag: "2026-12-28" } }, s = (satz, faden = [antwort(ENNO)], drole = "chefin") => weiterSatz(satz, { faden, welt: W, drole, heute: "2026-12-26" });
 
 describe("Öffnen", () => {
   it("die Sache der letzten Antwort, mit ihrem Tag", () => { for (const [satz, app] of [["zeig mir das im Zwilling", "zwilling"], ["öffne das in Smart", "smart"]]) expect(s(satz)).toEqual({ auf: { app, sache: { art: "person", id: "mitarbeiter:m1", name: "Enno Probe", tag: "2026-12-28" } } }); });
@@ -17,6 +17,8 @@ describe("Ins Team schreiben : eine Karte, nichts geht allein hinaus", () => {
   it("an die Baustelle, mit dem Tag ; ein Fahrzeug an den Fuhrpark", () => {
     expect(s("schreib das ins Team", [antwort({ baustelle: "Bahnhof Muster", zeit: { genannt: "tag", tag: "2026-12-28" } }, "Zwei Leute.")]).karte).toBe("⇢g:team Sag allen in Bahnhof Muster am 28.12.2026 Bescheid: Zwei Leute.");
     expect(teamKarte({ art: "fahrzeug", id: "fahrzeug:f1", name: "Bus 6" }, "Bus 6 fährt Enno.")).toBe("⇢g:fragen Frag den Fuhrpark: Bus 6 fährt Enno."); });
+  it("der Montag einer laufenden Woche ist vorbei : die Karte nimmt den nächsten Einsatz", () => { expect(s("schreib das ins Team", [antwort({ baustelle: "Bahnhof Muster", zeit: { genannt: "woche", woche: { montag: "2026-12-21" } } }, "Zwei Leute.")]).karte).toBe("⇢g:team Sag allen in Bahnhof Muster Bescheid: Zwei Leute."); });
+  it("jeder Satz endet mit einem Punkt ; die Quelle bleibt bei Wily", () => { expect(textVon({ f: { art: "antwort", saetze: [{ text: "Bahnhof Muster" }, { text: "Zwei Leute." }, { text: "Gerechnet aus dem Wochenplan." }] } })).toBe("Bahnhof Muster. Zwei Leute."); });
   it("kein Text oder niemand, an den es geht : Wily fragt", () => { expect(s("schreib das ins Team", []).f.saetze[0].text).toBe("Was soll ins Team?"); expect(s("schreib das ins Team", [{ ...antwort({}), text: "wie spät ist es" }]).f.saetze[0].text).toBe("An wen soll das gehen?"); });
   it("eine Antwort, die noch gelesen wird, und ein Nein sind kein Text", () => { expect(textVon(antwort({}, "Fahrzeuge: wird gelesen …"))).toBe(""); expect(textVon({ f: { art: "refus", saetze: [{ text: "Das habe ich nicht gemacht." }] } })).toBe(""); });
   it("App der Mitarbeiter : an die Disposition ; Smart und Zwilling gibt es dort nicht", () => { expect(s("schreib das ins Team", [antwort({}, "Morgen 06:00.")], "").karte).toBe("⇢g:ma_nachricht Schreib der Disposition: Morgen 06:00."); expect(s("zeig mir das im Zwilling", [antwort(ENNO)], "")).toBe(null); });
