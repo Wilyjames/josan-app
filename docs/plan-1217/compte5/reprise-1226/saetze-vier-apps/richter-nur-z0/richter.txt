@@ -1,0 +1,120 @@
+zwilling:oeffnen:das|zeig mir das mal im zwilling
+zwilling:oeffnen:das|mach das im Zwilling auf
+zwilling:oeffnen:das|kann ich das auch in der stadt sehen
+zwilling:oeffnen:das|und wo liegt das jetzt, spring mal rüber in den zwilling damit
+zwilling:oeffnen:das|Könntest du mir bitte genau diesen Vorgang einmal im digitalen Zwilling anzeigen?
+zwilling:oeffnen:das|ab in zwilling damit
+zwilling:oeffnen:das|des schau ma uns im zwilling o
+zwilling:oeffnen:das|die baustelle von eben bitte im zwilling
+zwilling:oeffnen:das|weiter im zwilling mit der sache
+zwilling:oeffnen:das|den würd ich gern im zwilling anschauen
+smart:oeffnen:das|mach das in smart weiter
+smart:oeffnen:das|öffne das bitte in Smart
+smart:oeffnen:das|ich will das in smart fertig machen
+smart:oeffnen:das|bring mich mit dem ding zu smart
+smart:oeffnen:das|Ich würde die Angelegenheit gerne in Smart weiterbearbeiten, wenn das möglich ist
+smart:oeffnen:das|smart auf, genau die aufgabe
+smart:oeffnen:das|zeich ma dat in smart
+smart:oeffnen:das|diese aufgabe ich will sehen in smart
+smart:oeffnen:das|ok und jetzt das gleiche nochmal in smart anzeigen
+smart:oeffnen:das|geh damit rüber nach smart
+team:oeffnen:das|öffne den chat dazu in team
+team:oeffnen:das|zeig mir das in Team
+team:oeffnen:das|gibts dazu was in team, mach mal auf
+team:oeffnen:das|ich möcht darüber in team weiterreden bring mich hin
+team:oeffnen:das|spring in team zu dem thema
+team:oeffnen:das|Bitte öffnen Sie die Unterhaltung zu diesem Einsatz in Team.
+team:oeffnen:das|mach team auf bei der schicht von grad eben
+team:oeffnen:das|chat von diese baustelle aufmachen in team bitte
+team:oeffnen:das|wechsel mal zu team aber bleib bei dem fall
+team:oeffnen:das|hier weiter in team
+zwilling:oeffnen:name|zeig mir Enno im zwilling
+zwilling:oeffnen:name|wo ist die Baustelle Testdorf in der stadt, mach mal zwilling auf
+zwilling:oeffnen:name|zwilling auf musterstadt bitte
+zwilling:oeffnen:name|öffne den Zwilling beim Bus MU-AB 123
+zwilling:oeffnen:name|Ich hätte gerne den Kunden Gleisbau Nordlicht im Zwilling gesehen, danke dir
+zwilling:oeffnen:name|flieg im zwilling mal zu alba hin
+zwilling:oeffnen:name|nachtschicht Beispielhausen im zwilling aufmachen
+zwilling:oeffnen:name|ich will gucken Bruno in Zwilling
+zwilling:oeffnen:name|geh in die stadt zum haus vom kunden Schienenwerk Ahorn
+zwilling:oeffnen:name|den sprinter 7 im zwilling zeigen
+smart:oeffnen:name|mach in smart mal den Bruno auf
+smart:oeffnen:name|öffne die Frühschicht Testdorf in smart
+smart:oeffnen:name|smart bitte mit baustelle Musterstadt Hbf
+smart:oeffnen:name|Zeigst du mir bitte die Aufgaben zu Frau Alba Lindental in Smart?
+smart:oeffnen:name|was steht bei kunde Gleisbau Nordlicht an, bring mich in smart dahin
+smart:oeffnen:name|in smart zum transporter 4 springen
+smart:oeffnen:name|smart aufmachen für Tarek bitte schnell
+smart:oeffnen:name|i mecht d schicht am samstag in Beispielhausen im smart seha
+smart:oeffnen:name|ruf mir Enno Falkenrath in smart auf
+team:oeffnen:name|öffne in team den chat mit Alba
+team:oeffnen:name|zeig mir die gruppe Baustelle Musterstadt in team
+team:oeffnen:name|team auf bei Bruno
+team:oeffnen:name|bring mich zum teamchat von testdorf nacht
+team:oeffnen:name|ich brauch den verlauf mit Jorin in Team, machst du den mal auf
+team:oeffnen:name|Team öffnen Chat Kunde Schienenwerk Ahorn
+team:oeffnen:name|chat mit Milena in team wo ist, bitte aufmachen
+team:oeffnen:name|Wären Sie so nett, mir in Team die Unterhaltung zum Fahrzeug MU-XY 88 zu öffnen
+zwilling:oeffnen:nichts|zwilling öffnen
+zwilling:oeffnen:nichts|mach mal die stadt auf
+zwilling:oeffnen:nichts|ich will in den zwilling
+zwilling:oeffnen:nichts|Bitte einmal den digitalen Zwilling starten
+zwilling:oeffnen:nichts|geh ma zum zwilling
+smart:oeffnen:nichts|öffne smart
+smart:oeffnen:nichts|bring mich zu smart
+smart:oeffnen:nichts|kannste smart mal starten
+smart:oeffnen:nichts|smart app aufmachen bitte
+smart:oeffnen:nichts|ich muss in smart rein
+team:oeffnen:nichts|mach team auf
+team:oeffnen:nichts|wechsel zu Team
+team:oeffnen:nichts|ich möchte bitte in die Team App
+team:oeffnen:nichts|zeig mir mal die chats in team
+team:oeffnen:nichts|team starten
+team:schreiben:das|schreib das ins team
+team:schreiben:das|stell das bitte in team rein
+team:schreiben:das|poste die info von eben mal in Team
+team:schreiben:das|das müssen alle wissen, hau das in team
+team:schreiben:das|Könntest du diese Zusammenfassung bitte in Team veröffentlichen?
+team:schreiben:das|bitte du schicken das in Team
+team:schreiben:das|teil das mal in team mit den andern
+team:schreiben:das|kannst des ins team neischreibn
+-|was hat der zwilling heute nacht gemacht
+-|warum hat der Zwilling die Schicht umgeplant
+-|wie viele leute sind in meinem team
+-|mein team ist heute nur zu dritt
+-|ich steh in der stadt im stau komm später
+-|mein smartphone ist kaputt
+-|schreib Enno dass ich zehn minuten später komme
+-|wer ist morgen bei mir im team
+-|hat der zwilling recht mit den stunden
+-|wo kann ich in der stadt parken in Musterstadt
+-|hab neues smartphone nummer bleibt gleich
+-|das team in testdorf braucht noch warnwesten
+-|Alba hat einen zwillingsbruder, der fängt auch bei uns an
+-|was ist eigentlich dieser zwilling
+-|sag Bruno das team trifft sich um fünf am tor
+-|smarte idee, machen wir so
+-|wieviel kostet uns der zwilling im monat
+-|kann der zwilling auch rechnungen schreiben
+-|die stadt hat die sperrung noch nicht genehmigt
+-|welches team hat gestern nacht in Beispielhausen gearbeitet
+-|Ist in Smart heute noch etwas offen oder bin ich fertig?
+-|seit wann gibt es smart
+-|smart geht bei mir nicht, immer fehler
+-|das hab ich schon in team geschrieben
+-|der chef war gestern im zwilling und fand es gut
+-|Können Sie mir erklären, wofür Smart gedacht ist?
+-|bitte schreib an Milena: team ist komplett, wir fangen an
+-|unser team hat hunger wann ist pause
+-|hotel in der stadt oder lieber draußen am gleis
+-|ich will nicht in den zwilling sag es mir einfach hier
+-|team ist schon da aber kein sakra
+-|wir brauchen noch einen mann fürs team am freitag
+-|der smart von Jorin steht falsch geparkt vorm büro
+-|hat der Zwilling gemerkt dass Tarek krank ist
+-|teamleiter für die nachtschicht ist wer
+-|stadtwerke musterstadt haben angerufen wegen angebot
+-|gibts den zwilling auch auf türkisch
+-|wer hat das in smart abgehakt
+-|darf ich mein team selber einteilen
+-|schick Alba ne nachricht dass das smartphone im bus liegt
