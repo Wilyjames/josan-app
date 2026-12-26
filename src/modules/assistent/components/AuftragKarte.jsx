@@ -9,8 +9,8 @@
 //  Après le oui, il montre le compte rendu étape par étape, mot pour mot ; et
 //  quand quelque chose se défait, l'aperçu du retour et son propre oui.
 // ============================================================
-import { tt as ttRoh } from "../../../i18n.js"; import { klareKarte, leichteKarte } from "../../../lib/assistent/leicht1224.js";
-import { VERLAUF } from "../handelnBueroHilfe.js"; import { fehltWort } from "../../../lib/assistent/auftragAusSatz.js";
+import { useState } from "react"; import { tt as ttRoh } from "../../../i18n.js"; import { klareKarte, leichteKarte } from "../../../lib/assistent/leicht1224.js";
+import { GLEICH_WAHL, VERLAUF } from "../handelnBueroHilfe.js"; import { fehltWort } from "../../../lib/assistent/auftragAusSatz.js";
 import { rueckgaengigPlan, SCHRITT_STAND, gefallenerSchritt } from "../../../lib/assistent/auftragLauf.js"; import { kontoHandelnAn } from "../handelnKonto.js";
 
 const leichtTt = (s) => leichteKarte(ttRoh(s));; const klarTt = (s) => klareKarte(ttRoh(s));   // MA-TELEFON 25.12 : `klar`, tout Mitarbeiter : la première carte dit les mêmes mots que les suivantes ; MA-1 24.12 : `leicht`, für jemanden, der wenig Deutsch kann
@@ -70,11 +70,16 @@ function pruefungZahl(p, tt = ttRoh) {
 const ANGABE = /\?|\bWily braucht\b|\bZum Beispiel:|\bNenn (?:bitte|eine?n?|die|den|das)\b|\bEs fehl(?:t|en)\b|^Empfänger unbekannt|\bbitte (?:nur|den ganzen|die ganze)\b/u;
 const NICHTS = /^(?:Es gibt keine?\s[^.]*\boffen|Es liegt kein\s|Keine?\s[^.]*\b(?:wartet|ist (?:gerade )?(?:offen|überfällig))\b|Ab heute steht kein unbekannter|In dieser Woche wartet keine|Niemand hat [^.]*\boffene|Im Plan steht kein Auftrag, der noch ohne Projekt|Alle vergangenen Wochen sind schon)/u;
 const nichtsDa = (b) => kontoHandelnAn() && !!b.blockiert && (b.pruefungen || []).some((p) => p && !p.laeuft && NICHTS.test(p.text || ""));
+/** SMART-1 26.12 : nach dem Ja steht auf der Karte, was wirklich hinausging (der Name des Fotos), nicht « wählst du gleich aus ». */
+const zeilenJetzt = (l, stand, lauf) => { if (stand === "offen") return l; const echt = Object.assign({}, ...((lauf && lauf.bericht) || []).map((b) => (b && b.ergebnis && b.ergebnis.zeilen) || {})); return l.map(([k, w]) => [k, echt[k] || w]).filter(([, w]) => w !== GLEICH_WAHL); };
+/** CSS-BUERO 26.12 : geht es so nicht, gibt es nichts abzulehnen ; fehlt nur eine Angabe, bleibt « Nein ». */
+const ohneNein = (b) => kontoHandelnAn() && !!b.blockiert && !(b.wahl || []).length && !(b.pruefungen || []).some((p) => p && (p.laeuft || ANGABE.test(p.text || "")));
 const nurAngabe = (l) => (l || []).length > 0 && l.every((f) => ["person", "zeit", "ort", "verb", "wache_text"].includes(f));
 
 export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stand = "offen", busy = false,
   onJa = null, onNein = null, onWahl = null, onZurueck = null, gegen = null, onGegen = null, leicht = false, klar = false }) {
-  const tt = leicht ? leichtTt : klar ? klarTt : ttRoh;
+  const tt = leicht ? leichtTt : klar ? klarTt : ttRoh, [gedrueckt, setGedrueckt] = useState(false);   // A1 26.12 : nach dem « Ja » sagt die Karte sofort, dass sie arbeitet ; « ausgeführt » erst, wenn geschrieben ist
+  const ja = () => { setGedrueckt(true); Promise.resolve(onJa()).then(() => setGedrueckt(false), () => setGedrueckt(false)); };
   if (!befehl) return null;
   const a = befehl.auftrag;
   const retour = lauf && lauf.ok !== undefined ? rueckgaengigPlan(lauf) : [];
@@ -94,7 +99,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
             <div data-anker="assistent.befehl.entwurf" data-art={befehl.entwurf ? befehl.entwurf.art : ""}>
               <p className="jab-sub">{tt(stand !== "offen" && kontoHandelnAn() ? "Dein Auftrag" : befehl.blockiert && kontoHandelnAn() && (befehl.pruefungen || []).some((p) => p && p.laeuft) ? "Entwurf — wird geprüft" : befehl.blockiert && (befehl.pruefungen || []).some((p) => p && p.fertig) ? "Schon erledigt, nichts mehr zu tun" : nichtsDa(befehl) ? "Gerade nichts zu tun" : befehl.blockiert && kontoHandelnAn() && (befehl.pruefungen || []).some((p) => p && !p.laeuft && ANGABE.test(p.text || "")) ? "Es fehlt noch etwas" : befehl.blockiert ? "Entwurf — so nicht möglich" : "Entwurf — wartet auf dein Ja")}</p>
               {befehl.entwurf && befehl.entwurf.zeilen.length ? (
-                <dl>{befehl.entwurf.zeilen.map(([k, w], i) => <div key={`${i}:${k}`} style={kontoHandelnAn() ? SPALTEN : undefined}><dt>{tt(k)}</dt><dd>{leicht && /^(?:An|Kommt an)$/u.test(k) && /Disposition|Verwaltung|Einsatzleitung|Geschäftsführung|Büro/u.test(String(w)) ? "das Büro" : w}</dd></div>)}</dl>
+                <dl>{zeilenJetzt(befehl.entwurf.zeilen, stand, lauf).map(([k, w], i) => <div key={`${i}:${k}`} style={kontoHandelnAn() ? SPALTEN : undefined}><dt>{tt(k)}</dt><dd>{leicht && /^(?:An|Kommt an)$/u.test(k) && /Disposition|Verwaltung|Einsatzleitung|Geschäftsführung|Büro/u.test(String(w)) ? "das Büro" : w}</dd></div>)}</dl>
               ) : null}
               <ul data-anker="assistent.befehl.pruefungen">
                 {(befehl.pruefungen || []).filter((p) => stand === "offen" || !/erst nach deinem Ja/.test(p.text)).map((p, i) => <li key={`${i}:${p.art}`} data-pruefung={p.art} data-stand={p.stand}>{tt(stand === "offen" && (befehl.wahl || []).length ? String(p.text || "").replace(/\s*Zum Beispiel:.*$/su, "") : p.text)}{pruefungZahl(p, tt)}</li>)}
@@ -113,13 +118,14 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
           {stand === "offen" && !(befehl.blockiert && (befehl.pruefungen || []).some((p) => p && p.fertig)) ? (
             <div className="ja-gesten">
               {typeof onJa === "function" && !befehl.blockiert
-                ? <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.befehl.ja" disabled={busy} onClick={onJa}>{tt("Ja, ausführen")}</button>
+                ? <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.befehl.ja" disabled={busy} onClick={ja}>{tt("Ja, ausführen")}</button>
                 : null}
-              {typeof onNein === "function"
+              {typeof onNein === "function" && !ohneNein(befehl)
                 ? <button type="button" className="ja-btn" data-anker="assistent.befehl.nein" disabled={busy} onClick={onNein}>{tt("Nein")}</button>
                 : null}
             </div>
           ) : null}
+          {stand === "offen" && busy && gedrueckt ? <p className="ja-hinweis" role="status" data-anker="assistent.befehl.arbeitet">{tt("Wily führt es gerade aus …")}</p> : null}
           {stand === "nein" ? <p className="ja-stumm" data-anker="assistent.befehl.verworfen">{tt("Nicht ausgeführt: du hast Nein gesagt.")}</p> : null}
         </>
       )}
