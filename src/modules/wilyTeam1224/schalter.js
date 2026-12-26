@@ -37,6 +37,6 @@ export function wilyAllesAn() {
   try { return schalterAn(WILY_ALLES_SCHALTER) === true; } catch { return false; }
 }
 /** Ce que l'écran « Wily » reçoit et que les autres endroits (Team, son tiroir, la ville) n'avaient pas : la liste du jour du menu et ce qui est aufgeschoben. Sans elles, « Heute » était vide et une Entscheidung « nicht gelesen ». Clé éteinte : rien. */
-export const wilyWelt = (fileWelt, aufschuebe) => (wilyAllesAn() ? { fileWelt, aufschuebe } : {});
+export const wilyBueroWelt = (fileWelt, aufschuebe) => (wilyAllesAn() ? { fileWelt, aufschuebe } : {});
 /** Banc seulement : true / false force la clé, null rend la main à la carte. */
 export function wilyAllesSetzen(an) { forciertAlles = an == null ? null : !!an; }
