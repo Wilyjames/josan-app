@@ -1,8 +1,8 @@
 // JOSAN HANDELN 12 (24.12.2026) — « Trag die fehlenden Stundensätze ein. » : Josan nomme qui n'a pas de taux ; avec une personne, un montant et une date,
 // la version datée passe par la porte de l'écran « Stundenlöhne » (lohnRepository.konditionenSetzen), qui refuse un mois clos.
-import { txt, maVon, sdVon, nein, stand, tagLesen, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { gruppeIm, jeder } from "./alleJe1226.js"; import { txt, maVon, sdVon, nein, stand, tagLesen, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { eine, euro, betragIm, monatWort, monatText, tagVoll, tagWort, kurz, wer } from "./geldHilfe.js";
-import { berlinTag } from "../../../lib/dates.js";
+import { berlinTag } from "../../../lib/dates.js"; import { alleLesen, fuerAlle, fuerAlleOhne } from "./satzAlle1226.js";
 
 export const LOHN_TUER = Object.freeze({ SATZ: "stundensatzSetzen" });
 const BSP = "Zum Beispiel: Trag bei Max Muster 17,50 € Stundensatz ein ab Januar";
@@ -39,9 +39,12 @@ const lage = async (q, maId, ab) => {
   return { s, v, spaeter, stempel: fingerabdruck(s, v) };
 };
 
+/** « Setz Max und Erika auf 15 Euro ab Januar » (S1 26.12, alleJe1226.js) ; « alle » liest satzAlle1226.js. */
+const satzMehrere = jeder((o) => satzLesen(o), { lesen: { saetze: () => saetze() }, je: /^(?:Bisher an diesem Tag|Neuer Stundensatz)$/u, leer: [[/gilt an diesem Tag schon/u, "Hat diesen Betrag schon"]] }), satzJe = (o) => { const g = o.fest || o.nur ? null : gruppeIm(o.satz, o.welt); return g && g.leute && !g.einer ? satzMehrere(o) : satzLesen(o); };
 async function satzLesen(o) {
   const { darfLohnsaetzePflegen } = await import("../../../lib/lohnsaetze.js"); if (!darfLohnsaetzePflegen(o.kontext.drole)) return { halt: "Stundensätze trägt nur ein, wer die Löhne pflegt. Dein Profil darf das nicht." };
   const q = await (o.lesen.saetze ? o.lesen.saetze() : saetze()); if (!q) return { halt: NICHT }; const heute = berlinTag(o.jetzt);
+  if (!o.fest && (fuerAlleOhne(o.satz) || (fuerAlle(o.satz) && betragIm(o.satz)))) return alleLesen(o, q, { heute, ab: abTag(o.satz, o.jetzt), lage, monatZu, tuer: LOHN_TUER.SATZ });   // S1 26.12 : « für alle ohne Stundensatz 15 €, außer Hanno » (satzAlle1226.js)
   const p = o.fest ? { person: { maId: o.fest.maId, name: o.fest.name } } : eine(o.satz, o); if (p.halt) return p; let wert = o.fest ? o.fest.wert : betragIm(o.satz); const ab = o.fest ? o.fest.ab : abTag(o.satz, o.jetzt);   // fest : Person, Betrag und Beginn sind gewählt, nicht gesagt (Zwilling, u-lohn-schritte-tueren.js)
   if (!p.person) {
     const { stundensatzAm } = await import("../../lohn/stundensatz.js"); const da = maVon(o.welt).filter((m) => m && txt(m.name) && !m.deletedAt); const ohne = da.filter((m) => stundensatzAm(q.sd, m.id, "std", heute, q.k).satz == null); const fix = ohne.filter((m) => (q.buero[m.id] || {}).modus === "fix"); const l = ohne.filter((m) => !fix.includes(m)).map((m) => txt(m.name));
@@ -61,7 +64,7 @@ async function satzLesen(o) {
 }
 
 export const LOHN_GESTEN = Object.freeze([
-  { id: "stundensatz", titel: "Stundensatz eintragen", auftrag: "aufgabe-zuweisen", ansichten: ["loehne"], recht: ["lohn"], re: RE, passt: (s) => LOHNWORT.test(s) || (/^(?:bitte\s+)?trage?\s+(?:bei|für)\s/iu.test(s) && /\bab\s/iu.test(s)), lesen: satzLesen },
+  { id: "stundensatz", titel: "Stundensatz eintragen", auftrag: "aufgabe-zuweisen", ansichten: ["loehne"], recht: ["lohn"], re: RE, passt: (s) => LOHNWORT.test(s) || (/^(?:bitte\s+)?trage?\s+(?:bei|für)\s/iu.test(s) && /\bab\s/iu.test(s)), lesen: satzJe },
 ]);
 
 const repo = async () => (await import("../../lohn/repository.js")).lohnRepository;

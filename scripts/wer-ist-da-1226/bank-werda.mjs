@@ -1,0 +1,58 @@
+// Z3 · 26.12.2026 — « WER IST DA ? » : ein « Nicht verfügbar » ändert die Vorschläge in Wily, Smart, Zwilling, Ersatzsuche und Planungs-Assistent, auch auf dem zweiten Gerät ; « Rückgängig » stellt alles wieder her.
+// node scripts/wer-ist-da-1226/bank-werda.mjs --karte <CLES.tsv> --dist <build> [--bilder ordner] [--aus datei.json] [--frist 40] [--probe]
+// Erfundene Welt, nichts geht hinaus. Fünf Geräte derselben Rolle : A drückt, die anderen vier stehen offen und werden NICHT neu geladen.
+// Das Signal ist echt : realtime.send, app_state_signal und die Publikation der Basis entscheiden, was ein Gerät hört. Meldet die Migration nichts, bleibt das zweite Gerät alt, und das Banc sagt es.
+// --probe : ohne die Migration legt es Tabelle und Türen nach VERFUEGBARKEIT-FORM-1226.md hin (nur im Speicher), um das Banc selbst zu prüfen. Netz weg, Telefon aus : scripts/netz-1226/netz.mjs --gesten werda.
+import fs from "node:fs"; import path from "node:path";
+const arg = (n, d = null) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, hat = (n) => process.argv.includes("--" + n), FRIST = +arg("frist", 40) * 1000, BILDER = arg("bilder"), AUS = arg("aus");
+const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), { prodRechtePosen } = await import("../c2-rollen16/prod-rechte.mjs"), { probeTabelle, briefkasten } = await import("./basis.mjs");
+const SCHLUESSEL = "plan:verfuegbarkeit_woche_1226", geraete = [], post = { tun: null }, pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const b = await bankStarten({ karte: path.resolve(arg("karte")), dist: path.resolve(arg("dist")), bauen: false, ohne: [SCHLUESSEL], welt: async (db) => String(await prodRechtePosen(db)), nachSchreiben: async () => post.tun && post.tun() });
+post.tun = await briefkasten(b.db, geraete);
+let tuer = (await b.db.query("select to_regprocedure('public.verfuegbarkeit_woche_setzen(jsonb)') is not null as da")).rows[0].da; console.log(`Migration von Z4 : ${tuer ? "da" : hat("probe") ? "fehlt, Probe-Tabelle" : "FEHLT"}`);
+if (!tuer && hat("probe")) { await probeTabelle(b.db); tuer = true; }
+const stamm = await (async () => { const v = (await b.db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value; return (typeof v === "string" ? JSON.parse(v) : v).mitarbeiter; })(), NAMEN = stamm.map((m) => m.name), in_ = (t) => NAMEN.filter((n) => String(t).includes(n)).sort(), id = (n) => stamm.find((m) => m.name === n).id;
+const WOCHEN = [];   // diese und die nächste Woche, vom Tag des Laufs
+{ const h = new Date(), mo = new Date(h); mo.setDate(h.getDate() - ((h.getDay() + 6) % 7)); const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, nae = new Date(mo); nae.setDate(mo.getDate() + 7); WOCHEN[0] = iso(mo); WOCHEN[1] = iso(nae); }
+const TAG = `${WOCHEN[1].slice(8)}.${WOCHEN[1].slice(5, 7)}.`, kw = (() => { const d = new Date(WOCHEN[0] + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 3); return `kw${Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7)}-${d.getUTCFullYear()}`; })();
+
+const auf = async (name) => { const s = await b.sitzung({ drole: "einsatzleiter", breite: 1440, planspiel: false, ruhig: 250 }); s.name = name; geraete.push(s); return s; };
+const rpc = async (s, tuerName, koerper) => { const r = await s.page.evaluate(async ([t, k]) => { const z = JSON.parse(localStorage.getItem("sb-bank-auth-token")), a = await fetch(`https://bank.supabase.co/rest/v1/rpc/${t}`, { method: "POST", headers: { "content-type": "application/json", apikey: "bank", authorization: "Bearer " + z.access_token }, body: JSON.stringify(k) }); return { status: a.status, text: await a.text() }; }, [tuerName, koerper]); if (r.status >= 400) throw new Error(`${tuerName} ${r.status} ${r.text.slice(0, 200)}`); return r.text ? JSON.parse(r.text) : null; };
+const haupt = (s) => s.page.evaluate(() => (document.querySelector("main") || document.body).innerText);
+const stadt = async (s, tun) => { for (const bis = Date.now() + 45000; Date.now() < bis; await pause(400)) for (const f of s.page.frames()) try { if (/\/stadt/.test(f.url()) && await f.evaluate(() => window.FERTIG === 1)) return await tun(f); } catch (e) { if (!/detach|destroy|navig|closed|Timeout/i.test(e.message)) throw e; } return null; };
+
+/** Je Fläche : hin (einmal), lesen → wen sie vorschlägt. `zahl` : sie nennt nur eine Zahl. */
+const flaechen = {
+  "Wily": { hin: (s) => s.geh("/assistent"), lesen: async (s) => { const t = `Wer ist am ${TAG} frei?`, e = s.page.locator('[data-anker="assistent.eingabe"]:visible').first(); await e.fill(t); await e.press("Enter"); let a = ""; for (let i = 0; i < 40; i++) { await pause(300); const m = await haupt(s), j = m.lastIndexOf(t); a = j < 0 ? "" : m.slice(j + t.length); if (a.length > 80 && !/denkt nach|liest nach/.test(a)) { await pause(900); const n = await haupt(s); a = n.slice(n.lastIndexOf(t) + t.length); break; } } s.antwort = a; const frei = a.search(/\bFrei\b/), rest = frei < 0 ? a : a.slice(frei); s.frei = rest.split(/Nicht verfügbar|Nicht da|Nicht frei|Im Einsatz|Eingeplant|Abwesend|Fragen\n|Wily denkt mit/)[0]; return in_(s.frei); } },
+  "Ersatzsuche": { hin: async (s) => { await s.geh("/antr"); await pause(3000); await s.page.getByRole("button", { name: /^Ansehen/ }).locator("visible=true").first().click({ timeout: 8000 }); await pause(1500); }, lesen: async (s) => [...new Set(((await haupt(s)).match(/[^\n.:]*(könnte|könnten)[^\n.:]*(einspringen|mitfahren)[^\n.:]*/g) || []).flatMap((z) => in_(z.split(/ bei | für /)[0])))].sort() },
+  "Smart": { zahl: true, hin: async (s) => { await s.geh("/assistent"); await s.page.locator('[data-anker="assistent.reiter-smart"]:visible').first().click(); await pause(2500); await s.page.locator("main button:visible").filter({ hasText: /Falls morgen/ }).first().click({ timeout: 8000 }); await pause(1500); }, lesen: async (s) => { const t = await haupt(s), i = t.indexOf("Fällt aus:"); return i < 0 ? ["(kein Ersatzplan sichtbar)"] : (t.slice(i).split("Die Tage danach")[0].match(/\d+ Person\w* könnte\w* einspringen/g) || []); } },
+  "Planungs-Assistent": { zahl: true, hin: async (s) => { await s.geh(`/plan/${kw}/kasten-5`); await pause(3000); }, lesen: async (s) => { const m = (await haupt(s)).match(/Assistent: (\d+)/); return m && +m[1] ? [`${m[1]} Personen`] : []; } },
+  "Zwilling": { hin: async (s) => { await s.geh("/antr"); await pause(2500); await s.page.getByRole("button", { name: /^Im Zwilling öffnen$/ }).locator("visible=true").first().click({ timeout: 8000 }); await pause(4000); }, lesen: async (s) => (await stadt(s, async (f) => { const r = f.getByText("Empfehlung", { exact: true }).locator("visible=true").first(); await r.click({ timeout: 4000 }); await pause(700); return in_((((await f.evaluate(() => [...document.querySelectorAll("#tafelR, #dossier, aside")].filter((e) => e.getClientRects().length).map((e) => e.innerText).join("\n"))).match(/[^\n]*springt[^\n]*/g)) || []).join("\n")); })) || ["(Stadt nicht da)"] },
+};
+const G = {}, lesen = async (n) => { try { return await flaechen[n].lesen(G[n]); } catch (e) { return [`(${String(e.message).split("\n")[0].slice(0, 90)})`]; } }, bild = async (n, was) => { if (BILDER) await G[n].bild(path.join(BILDER, `${n}-${was}.jpg`)).catch(() => {}); };
+const oeffnen = async (was) => { const aus = {}; for (const n of Object.keys(flaechen)) { G[n] = await auf(n); try { await flaechen[n].hin(G[n]); } catch (e) { G[n].halt = String(e.message).split("\n")[0].slice(0, 140); } } for (const n of Object.keys(flaechen)) { await pause(500); aus[n] = await lesen(n); await bild(n, was); if (G[n].halt) console.log(`  HALT ${n} ${G[n].halt}`); } return aus; };
+// ⓪ Schlüssel aus, dann an mit einer Woche, die nie geöffnet wurde : dieselben Vorschläge, dieselben Zahlen (Wort des Chefs, 17:23 : die Liste der Mitarbeiter gilt)
+const heute = await oeffnen("0-schluessel-aus"); await Promise.all(geraete.splice(0).map((s) => s.zu())); await b.kartePosen([SCHLUESSEL], []);
+const A = await auf("A"), ref = await oeffnen("0-woche-leer"); let rot = 0; console.log("\n0-woche-nie-geoeffnet : wie heute"); for (const n of Object.keys(flaechen)) { const g = JSON.stringify(heute[n]) === JSON.stringify(ref[n]) && !ref[n].some((x) => x[0] === "("); if (!g) rot++; console.log(`  ${g ? "gut" : "ROT"}  ${n.padEnd(19)} ${ref[n].join(", ") || "niemand"}${g ? "" : "   heute : " + (heute[n].join(", ") || "niemand")}`); }
+const ergebnis = { heute, ref, schritte: {} };
+if (!tuer) { console.log("\nOhne die Migration ist hier Schluss : nur der Stand vorher."); await b.zu(); process.exit(2); }
+
+const gleich = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+/** Alle Flächen zugleich beobachten, ohne neu zu laden, bis `gut` stimmt oder die Frist um ist. */
+const warten = async (was, gut) => { const t0 = Date.now(), aus = ergebnis.schritte[was] = {}; await Promise.all(Object.keys(flaechen).map(async (n) => { let l; do { l = await lesen(n); const g = gut(n, l); if (g === null) { aus[n] = { gut: true, ohne: true, sieht: l }; break; } if (l.every((x) => x[0] !== "(") && g) { aus[n] = { gut: true, s: +((Date.now() - t0) / 1000).toFixed(1), sieht: l }; break; } await pause(700); } while (Date.now() - t0 < FRIST); aus[n] ||= { gut: false, sieht: l }; await bild(n, was); }));
+  console.log(`\n${was}`); for (const n of Object.keys(flaechen)) { const r = aus[n]; if (!r.gut) rot++; console.log(`  ${r.ohne ? " · " : r.gut ? "gut" : "ROT"}  ${n.padEnd(19)} ${r.ohne ? "nennt hier keine Namen, zählt bei « niemand da »" : r.gut ? `${r.s} s` : `nach ${FRIST / 1000} s`}   ${r.sieht.join(", ") || "niemand"}`); } };
+const zeilen = (namen, stand) => namen.flatMap((n) => WOCHEN.map((woche) => ({ ma_id: id(n), woche, stand, tage: null, grund: null }))), setzen = (z) => rpc(A, "verfuegbarkeit_woche_setzen", { p_zeilen: z });
+
+// ① zwei Personen, die heute vorgeschlagen werden ; wer sie nicht nennt, muss seine Zahl ändern
+const opfer = [...new Set([ref["Zwilling"][0], ref["Ersatzsuche"][0], ref["Wily"][0]].filter((n) => NAMEN.includes(n)))]; console.log(`\nNicht verfügbar : ${opfer.join(", ")}`);
+const a1 = await setzen(zeilen(opfer, "nicht")); await warten("1-nicht-verfuegbar", (n, l) => (n === "Smart" ? null : flaechen[n].zahl ? !gleich(l, ref[n]) : !l.some((x) => opfer.includes(x))));
+await setzen(a1.vorher); await warten("2-rueckgaengig", (n, l) => gleich(l, ref[n]));
+// ② niemand ist da : niemand darf vorgeschlagen werden, nirgends
+const a2 = await setzen(zeilen(NAMEN, "nicht")); await warten("3-niemand-da", (n, l) => !l.length);
+await setzen(a2.vorher); await warten("4-rueckgaengig", (n, l) => gleich(l, ref[n]));
+// ③ ein « Verfügbar » allein nimmt niemandem den Platz : wer kein Wort hat, wird weiter vorgeschlagen
+if (ref["Wily"].length) { const a3 = await setzen(zeilen([ref["Wily"].at(-1)], "da")); await warten("5-eine-ja-die-anderen-ohne-wort", (n, l) => gleich([...l].sort(), [...ref[n]].sort())); await setzen(a3.vorher); }
+// ④ nichts bleibt liegen
+const rest = (await b.db.query("select count(*)::int n from public.verfuegbarkeit_woche")).rows[0].n; if (rest) rot++; console.log(`\n${rest ? "ROT" : "gut"}  Zeilen nach allem Zurücknehmen : ${rest}`);
+const pannen = [...new Set(geraete.flatMap((s) => s.konsole.filter((x) => /pageerror/.test(x))))].slice(0, 4); if (pannen.length) { rot++; console.log("Pannen : " + pannen.join(" | ")); }
+if (AUS) fs.writeFileSync(path.resolve(AUS), JSON.stringify(ergebnis, null, 1)); console.log(`\n${rot ? "ROT" : "GRÜN"} : ${rot} rote`); await b.zu(); process.exit(rot ? 1 : 0);

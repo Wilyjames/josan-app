@@ -13,6 +13,7 @@
 //   ⑧ le retour : on quitte un onglet, la plateforme se démonte, on revient, l'onglet est encore là ; une nouvelle ouverture de l'app
 //      commence sur « Start » ;
 //   ⑨ l'heure de `ctx` avance avec l'horloge : « Start » reste ouvert des heures.
+//   ⑩ une phrase écrite pendant l'attente arrive dans le vrai champ, une question envoyée part une fois.
 //  Monde : s8-welt (inventé). Rendu par renderToStaticMarkup, sans navigateur. Le cadre vu dans la vraie app : le banc commun
 //  (scripts/planspiel-abnahme-1222/bank.mjs), hors de ce fichier.
 // ============================================================
@@ -245,6 +246,23 @@ describe("⑧ on part, on revient", () => {
   it("une nouvelle ouverture de l'app commence sur « Start »", async () => {
     const a = montage(await frisch()); a.kopf().setReiter("smart"); a.zu();
     expect(montage(await frisch()).reiter()).toBe("start");
+  });
+});
+
+describe("⑩ ce qui est écrit pendant l'attente (teile/Warten.jsx) arrive dans le vrai champ", () => {
+  const mit = async (vorfeld, extra = {}) => { vi.resetModules(); const m = montage((await import("../Plattform.jsx")).default, { vorfeld: { text: "", gesendet: false, fokus: false, ...vorfeld }, ...extra }), aus = { reiter: m.reiter(), start: m.wily().startText, frage: m.wily().startFrage }; m.zu(); return aus; };
+  it("une phrase commencée reste dans le champ, sur « Start », et ne part pas", async () => { expect(await mit({ text: "Wer fehlt mor" })).toEqual({ reiter: "start", start: "Wer fehlt mor", frage: null }); });
+  it("une question envoyée part une fois, dans l'Unterhaltung ; le champ est vide", async () => { const x = await mit({ text: "  Wer fehlt morgen? ", gesendet: true }); expect(x).toMatchObject({ reiter: "gespraech", start: "", frage: { text: "Wer fehlt morgen?" } }); });
+  it("rien d'écrit, ou envoyé vide : l'écran d'hier ; une question de l'hôte passe avant une phrase commencée", async () => {
+    expect((await mit({})).frage).toBe(null); expect(await mit({ text: "  ", gesendet: true })).toMatchObject({ reiter: "start", frage: null });
+    expect(await mit({ text: "Wer fehlt mor" }, { startText: "Was fehlt heute?" })).toMatchObject({ reiter: "gespraech", start: "Was fehlt heute?" });
+  });
+  it("le curseur suit la personne ; il ne la ramène pas si elle est déjà ailleurs", async () => {
+    const feld = { value: "Wer fehlt mor", focus: vi.fn(), setSelectionRange: vi.fn() }, body = {}, seite = (wo) => vi.stubGlobal("document", { body, activeElement: wo, getElementById: (id) => (id === "assistent-eingabe" ? feld : null), documentElement: {}, addEventListener() {}, removeEventListener() {} });
+    try {
+      seite(body); await mit({ text: "Wer fehlt mor", fokus: true }); expect(feld.focus).toHaveBeenCalledTimes(1); expect(feld.setSelectionRange).toHaveBeenCalledWith(13, 13);
+      await mit({ text: "Wer fehlt mor" }); seite({}); await mit({ text: "Wer fehlt mor", fokus: true }); expect(feld.focus).toHaveBeenCalledTimes(1);
+    } finally { vi.unstubAllGlobals(); }
   });
 });
 

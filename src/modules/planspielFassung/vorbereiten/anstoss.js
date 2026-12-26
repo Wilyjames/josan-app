@@ -6,6 +6,7 @@
 import { schalterAn } from "../../../data/backendFlag.js";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { leerlaufNach } from "../../../lib/leerlauf.js";
+import { nachDerLage, wilyWartet } from "../../../lib/nachDerLage.js";
 import { leitungAbwarten } from "../../../data/leseSammler.js";
 import { stadtBereitAn, josanAbwarten, AUFFRISCHEN_MS } from "../josan/bereit.js";
 
@@ -67,7 +68,7 @@ export async function vorbereiten(o = ausDerApp) {
 }
 /** Aus der Hülle der App. Rückgabe: abbrechen. */
 export function vorbereitenPlanen({ frueh = stadtBereitAn, los = vorbereiten, ruhe = leerlaufNach, dok = typeof document === "undefined" ? null : document } = {}) {
-  let ab = null, weg = false, dran = false; const hin = () => { if (!weg && dok && dok.visibilityState === "visible") { dok.removeEventListener("visibilitychange", hin); los().catch(() => {}); } };
+  let ab = null, weg = false, dran = false; const hin = () => { if (!weg && dok && dok.visibilityState === "visible") { dok.removeEventListener("visibilitychange", hin); const geh = () => { if (!weg) los().catch(() => {}); }; if (wilyWartet()) nachDerLage(geh); else geh(); } };   // 26.12 (A5) : erst die Seite, die der Mensch sieht
   const ruht = () => { if (weg || dran || !dok) return; dran = true; dok.addEventListener("visibilitychange", hin); hin(); };
   ab = ruhe(ruht, { verzoegerung: ANLAUF_MS });
   // die Karte der Schlüssel ist beim ersten Bild noch nicht gelesen: darum erst hier gefragt

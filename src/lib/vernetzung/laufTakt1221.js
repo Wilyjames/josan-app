@@ -14,6 +14,7 @@
 // ============================================================
 import { taktDarf, sicherNichtBuero } from "./bueroTor1222.js";   // fix:auftrag_nur_buero_1222 (AUS : toujours true)
 import { rechteGeladen } from "../rechteSpeicher.js";
+import { wilySteht } from "../nachDerLage.js";
 
 export const TAKT_SCHALTER = "planspiel:ablaeufe_takt_1221";
 export const TAKT_MS = 5 * 60 * 1000;
@@ -64,6 +65,7 @@ function passage({ laden, jetzt, ruhe, bereit, seit }) {
       const f = await faellige();
       const wecken = () => { import("./puenktlich1224.js").then((m) => m.puenktlichWecken(async () => { await faellige(); wecken(); })).catch(() => {}); }; wecken();   // T5 lot 6d : à l'heure dite, pas au passage suivant (aucun geste `puenktlich` : rien)
       const rest = ruhe - (Date.now() - seit); if (rest > 0) await schlafen(rest);
+      await wilySteht();   // 26.12 (A5) : la recherche demande 3 Mo de code ; à 400 kbit/s ils passaient devant la première page. Les ordres échus, eux, sont déjà partis
       const r = await lauf.vernetzungLauf();
       if ((r && r.neu) || f.gelesen > f.ausgefuehrt + (f.fakt_weg || 0)) await faellige();   // rien de neuf, rien resté : pas de seconde lecture ; retenu parce que son fait manque : la réponse serait la même
       return r;

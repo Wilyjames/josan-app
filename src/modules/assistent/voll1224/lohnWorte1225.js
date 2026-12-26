@@ -1,5 +1,5 @@
 // JOSAN · DIE WORTE DES LOHNS, WIE SIE GESAGT WERDEN (A6, 25.12.2026) — Füllwörter, Mundart, Tippfehler, Zahlen und Uhrzeiten in Worten : danach steht der Satz in der Schreibweise, die lohnSaetze1225.js liest. PUR.
-const w = (l) => new RegExp(`(^|[^\\p{L}])(?:${l})(?![\\p{L}])`, "giu");
+import { kannPassen, satzAnfang } from "../../../lib/assistent/anfang1226.js"; import { anlauf } from "../../../lib/assistent/anlauf1226.js"; const w = (l) => new RegExp(`(^|[^\\p{L}])(?:${l})(?![\\p{L}])`, "giu");
 /** [ gesagt, geschrieben ] : ganze Wörter. */
 const MUNDART = [
   ["jestan|jestern|jester|geschtern|geschdern|geschdan|gesten|gestrn|gestan|gestren|gescht", "gestern"], ["hück|heit|haid|hoit|heut", "heute"], ["vorjestern|vorgeschtern", "vorgestern"], ["montach|montog|mondaach|mondach|moandog|mäntig", "montag"], ["dinsdaach|dienstach|dienschtag|dienstog|dienschdag|dinstag", "dienstag"], ["mittwoach|mittwuch|midwoch", "mittwoch"], ["donnerschdag|donnerschtag|donnerstach|dunnerstag", "donnerstag"], ["freitach|friedag|fridaach|freidog", "freitag"],
@@ -41,6 +41,7 @@ export function lohnDeutsch(satz, vornamen = []) {
   const N = new Set(vornamen.map((x) => x.toLowerCase())); s = s.replace(/\p{L}{4,}(?:['’](?=\s|$))?/gu, (x) => { const k = x.toLowerCase().replace(/['’]$/u, ""); if (N.has(k)) return x.replace(/['’]$/u, ""); const o = k.replace(/(?:en|n|s|ns)$/u, ""); return [...N].find((n) => n === o || (k === `${n}n`) || k === `${n}s`) ? x.slice(0, [...N].find((n) => n === o || k === `${n}n` || k === `${n}s`).length) : x; });
   s = s.replace(/(^|\s)(\d{1,2}\.\d{1,2})(?=\s|$|,|:\s)(?!\s*(?:uhr|euro|€|stunden?|std|h)(?!\p{L}))/giu, "$1$2.");
   s = s.replace(/(^|[^\p{L}])(\p{L}*(?:ue|oe|ae)\p{L}*)/gu, (g, v, x) => (N.has(x.toLowerCase()) || /^(?:neue\p{L}*|dauer\p{L}*|bauer\p{L}*|steuer\p{L}*|teuer\p{L}*|israel|genaue\p{L}*|abgebaue\p{L}*|quell\p{L}*|abenteuer|treue\p{L}*|blaue\p{L}*|que\p{L}*|\p{L}*que\p{L}*|\p{L}*eue\p{L}*|\p{L}*aue\p{L}*)$/iu.test(x) ? g : `${v}${umlaut(x)}`));
-  for (const [r, zu] of MUNDART) s = s.replace(r, `$1${zu}`); s = tippen(s); s = zahlen(s);
+  { let g = satzAnfang(s); for (const [r, zu] of MUNDART) if (kannPassen(r, g)) { const n = s.replace(r, `$1${zu}`); if (n !== s) { s = n; g = satzAnfang(s); } } } s = tippen(s); s = zahlen(s);
   return s.replace(/(\s)(?:ma|mal|bitte|amol|emol|halt|einfach|jetzt|gleich|auch\s+gleich|leider|noch)(?=\s)/giu, "").replace(/(\d)\s*(?:–|—)\s*(?=\d)/gu, "$1-").replace(/\s+/gu, " ").trim();
 }
+anlauf([MUNDART]);   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)

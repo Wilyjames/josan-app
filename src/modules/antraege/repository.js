@@ -5,7 +5,7 @@
 //  début de Schicht comme composante PÜNKTLICHKEIT (module notation) —
 //  dépendance à sens unique antraege → notation (pas de cycle).
 // ============================================================
-import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
+import { sGet, sSet, DEMO, seriellesRepository, gesteHoechstens } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
 import { torWache } from "../../lib/torwache.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -502,7 +502,7 @@ const kv = {
   },
 
   /** Côté Dispo : traiter (genehmigt/abgelehnt + documentation). */
-  async antragBearbeiten({ id, status, notiz, bearbeitetVon, darfEntscheiden = true, einweisungBestaetigt = false }) {
+  async antragBearbeiten({ id, status, notiz, bearbeitetVon, darfEntscheiden = true, einweisungBestaetigt = false, abzugMonat = null }) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
@@ -589,9 +589,11 @@ const kv = {
     // l'échéance déplace la barrière elle-même, et le Mitarbeiter est coupé un
     // mois plus tôt ou plus tard que la date que la notification lui a
     // annoncée. Une échéance déjà fixée est un fait : elle ne se rejoue pas.
-    if (a.typ === "vorschuss" && status === "genehmigt" && (!neu.abzugFaellig || neueFaelligkeitNoetig(a))) {   // lohn:vorschuss_neue_faelligkeit_1223 : repris puis accordé de nouveau = une nouvelle échéance
+    if (a.typ === "vorschuss" && status === "genehmigt" && (!neu.abzugFaellig || neueFaelligkeitNoetig(a) || (/^\d{4}-\d{2}$/.test(abzugMonat || "") && `${abzugMonat}-15` > neu.abzugFaellig))) {   // lohn:vorschuss_neue_faelligkeit_1223 : repris puis accordé de nouveau = une nouvelle échéance
       neu.entschiedenAm = jetztIso;
       neu.abzugFaellig = abzugFaelligkeit(jetztIso);
+      // S1 26.12 : wer genehmigt, kann einen SPÄTEREN Lohnmonat nennen (« Abzug im Februar »), nie einen früheren.
+      if (/^\d{4}-\d{2}$/.test(abzugMonat || "") && `${abzugMonat}-15` > neu.abzugFaellig) neu.abzugFaellig = `${abzugMonat}-15`;
     }
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) }); if (status === "genehmigt" || status === "abgelehnt") await zieheGlockenZurueck(antragGlockenIds(id));   // P065-G1 (11.11.2026) : la décision est prise — la cloche « Neuer …-Antrag » n'a plus d'objet (§11.1, comme tauschUmsetzen)
     await spure({ aktion: "antrag_" + status, akteur: bearbeitetVon || null,
@@ -1563,17 +1565,17 @@ const kv = {
   // ---------- Check-ins ----------
   /** MA « ich bin vor Ort » : am = maintenant (jamais antidaté, comme le
    *  serveur) ; l'écart au début planifié alimente la note (Pünktlichkeit). */
-  async checkinBuchen({ zuweisungRef, mitarbeiterId, startIso, baustelle, mitarbeiterName = "" }) {
+  async checkinBuchen({ zuweisungRef, mitarbeiterId, startIso, baustelle, mitarbeiterName = "", am: gedrueckt = null }) {
     // n°245 — un check-in écrit une PRÉSENCE, et la présence est « die
     // Grundlage der LN-Prüfung » (n°95) : elle entre dans la chaîne qui finit
     // en euros. Sa seule serrure ne peut pas être une condition d'affichage.
-    const torFehler = await schichtTorFehler(zuweisungRef);
+    const torFehler = await gesteHoechstens(schichtTorFehler(zuweisungRef), null);
     if (torFehler) throw new Error(torFehler);
     // 04.11.2026 · AUD-D07-G2-009 — UN HOMME EN CONGÉ NE POINTE PAS. Mesuré :
     // un Urlaub genehmigt et freigegeben, et le « vor Ort » s'écrivait quand
     // même (présence = base du LN). La porte relit les absences accordées ;
     // le doute ne refuse jamais (lecture ratée → on laisse passer).
-    const abwFehler = await checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId, mitarbeiterName);
+    const abwFehler = await gesteHoechstens(checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId, mitarbeiterName), null);   // Z3 26.12 : réseau muet, on n'attend pas ces deux lectures ; l'app fermée derrière elles, le « vor Ort » n'était nulle part
     if (abwFehler) throw new Error(abwFehler);
     const S = norm(await sGet(SONSTIGE_KEY, null));
     // « Le check-in n'est pas idempotent, et la note double avec lui » —
@@ -1593,7 +1595,7 @@ const kv = {
     const schon = zuweisungRef
       ? S.checkins.find((c) => c.zuweisungRef === zuweisungRef) : null;
     if (schon) return schon;
-    const am = jetzt();                                    // horodaté serveur-like
+    const spaeter = Date.now() - new Date(gedrueckt || NaN).getTime(), am = spaeter > 0 && spaeter < 3 * 86400000 ? gedrueckt : jetzt();   // horodaté serveur-like ; Z3 26.12 : gardé sur le téléphone, il garde l'heure de l'appui (checkinWarten1226.js)
     const p = startIso ? puenktlichkeit(am, startIso) : { minuten: 0, stufe: "unbekannt" };   // H1 (11.11.2026) : sans heure de début planifiée, rien n'est mesuré — ni « pünktlich », ni proposition de note
     const neu = {
       id: uid(), zuweisungRef: zuweisungRef || null, mitarbeiterId: mitarbeiterId || null,

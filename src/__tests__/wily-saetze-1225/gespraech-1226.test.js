@@ -152,3 +152,8 @@ describe("die Sache, von der die Rede ist", () => {
     [[K("Weise der Materialwirtschaft eine Aufgabe zu: Uns fehlt ein Rottenwarngerät, bis 26.12.2026")], "bis Montag brauch ich das", "Weise der Materialwirtschaft eine Aufgabe zu: Uns fehlt ein Rottenwarngerät, bis Montag"],
   ]) it(`${faden.at(-1).text} → ${q}`, () => { const r = so(faden, q); if (typeof soll === "string") expect(r).toBe(soll); else expect(r).toMatch(soll); });
 });
+describe("« gab es » und « gibt es » meinen niemanden (A1 26.12)", () => {
+  const A1 = [{ text: "Wie viele Abweichungen nennen Alba Testmann", e: { frageStand: { id: "qm-f20" } }, f: { saetze: [{ text: "2026: Keine Abweichung nennt Alba Testmann.", kopf: true }] } }], so = (q) => (gespraech(q, { faden: A1, welt, kontext: { drole: "chefin" }, jetzt, woerter: { ...woerter, personen: ["Alba Testmann"] }, kennt: () => true, folgt: () => false }) || {}).satz || null;
+  it.each(["wie viele abweichungen gab es dieses jahr", "wie viele betten gibt es noch frei"])("%s", (q) => expect(so(q) || "").not.toContain("Alba"));
+  it("ein echtes Fürwort bleibt der Mensch", () => expect(so("wann hat er heute schicht")).toContain("Alba Testmann"));
+});

@@ -1,7 +1,7 @@
 // WILY · KEINE ANGABE GEHT VERLOREN (MA-1, 25.12.2026) — was ein Tag mit seiner Woche meint, steht als Datum da, bevor eine Karte liest. PUR.
 //  « freitag nächste woche », « übernächste woche dienstag », « freitag in einer woche », « montag bis mittwoch nächster woche », « letzte woche montag », « kw 2 dienstag » : jede Karte las das bisher anders, oft als ganze Woche.
 //  Nur wo Tag und Woche zusammen gesagt sind. « nächsten Freitag », « nächste Woche » allein, « auf nächste Woche » (kopieren, verlegen) bleiben, wie sie sind.
-import { euroGesagt } from "../../../lib/format.js";
+import { merk } from "../../../lib/assistent/lauf1226.js"; import { euroGesagt } from "../../../lib/format.js"; import { wert } from "../../../lib/assistent/betragGesprochen1225.js";
 import { alsMuster } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js";
 
 const TAGE = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], KURZ = { mo: 0, di: 1, mi: 2, do: 3, fr: 4, sa: 5, so: 6 };
@@ -37,7 +37,8 @@ function dauerAus(s, jetzt) {
   return s.replace(m ? AB_N : N_AB, (_, v) => `${v}vom ${de(von)} bis ${de(berlinTagPlus(von, n - 1))}`);
 }
 /** Der Satz mit ausgeschriebenen Tagen ; ohne Tag samt Woche derselbe Satz. Nach einem Doppelpunkt steht ein Text, der bleibt. */
-export function tageAusschreiben(satz, jetzt = new Date()) {
+export function tageAusschreiben(...a) { return merk("tageAusschreiben", a, () => tageAusschreibenEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function tageAusschreibenEinmal(satz, jetzt = new Date()) {
   const s = String(satz == null ? "" : satz), i = s.search(/:\s/u), kopf = i > 0 ? s.slice(0, i) : s, rest = i > 0 ? s.slice(i) : ""; if (!/woch|(?:^|\s)kw\s*\d|einschl|inkl|übern|viertel|tage?(?!\p{L})/iu.test(kopf)) return s;
   let k = kopf.replace(new RegExp(`(^|\\s)bis\\s+(?:einschließlich|einschliesslich|einschl\\.?|inklusive|inkl\\.?)\\s+`, "giu"), "$1bis ");
   k = k.replace(UEBER, (g, v, t, ab, ganz) => { const h = berlinTag(jetzt), da = (nr(t) - ((new Date(`${h}T12:00:00Z`).getUTCDay() + 6) % 7) + 7) % 7; return `${v}${mitWort(`${ganz.slice(0, ab)}${v}`, de(berlinTagPlus(h, (da || 7) + 7)))}`; });   // « übernächsten Dienstag » war der nächste
@@ -63,6 +64,12 @@ export function grundKommtMit(roh, neu) {
 const UHRWORT = "(?:halb\\s+)?(?:\\d{1,2}(?:[:.]\\d{2})?|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)", SPANNE = new RegExp(`(?:^|\\s)(?:von\\s+)?(${UHRWORT})(?:\\s*uhr)?\\s*(?:bis|-|–)\\s*(${UHRWORT})(\\s*uhr)?(?![\\p{L}\\d.])`, "iu"), EIN_UHR = new RegExp(`(?:^|\\s)(um|ab|bis|gegen|auf)\\s+(${UHRWORT})(?:\\s*uhr)?(?![\\p{L}\\d.])`, "iu");
 const uhrZeit = (w) => { const h = /^halb\s/iu.test(w), r = w.replace(/^halb\s+/iu, "").toLowerCase(), m = /^(\d{1,2})(?:[:.](\d{2}))?$/u.exec(r), n = m ? Number(m[1]) : zahl(r); if (n < 0 || n > 24) return null; const v = h ? (n + 23) % 24 : n % 24; return `${String(v).padStart(2, "0")}:${h ? "30" : (m && m[2]) || "00"}`; };
 const PLAN = /^((?:Plane|Setz|Versetze|Verschieb)\s+(\p{Lu}[\p{L}-]+(?:\s\p{Lu}[\p{L}-]+)+)\s+am\s+(\d{2}\.\d{2}\.\d{4})\s+(?:nach|in)\s+[^:.]+?)(\s+ein)?[.!]?$/u, HAUS = "(?:haus|pension|wohnung|hotel|unterkunft|gasthof)\\s+[\\p{L}\\d-]+", TAGE_DE = /(\d{2})\.(\d{2})\.(\d{4})/u;
+const HUNDERT = (x) => { const m = /^(ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)?hundert$/iu.exec(x); return m ? (["ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"].indexOf((m[1] || "ein").toLowerCase()) + 1) * 100 : null; };
+/** Z0 26.12 : « heute 14 bis 22 Uhr gearbeitet, Beispielhausen » meldete die Zeit still auf die Schicht in Musterstadt ; der Ort bleibt im Satz, die Karte vergleicht ihn (ma.js#istLesen) */
+export function istOrt(roh, n) { let m;
+  // « könnts ihr mir fünfhundert vorstrecken, des Auto is hi » : das Geld ist die Bitte, das Auto der Grund. Vorher ging ein Schaden an den Fuhrpark.
+  if (/^Am Auto ist ein Schaden/u.test(n) && /(?:^|\s)(?:vorschuss|vorstreck\p{L}*|vorschie(?:ß|ss)\p{L}*|leih\p{L}*\s+(?:ihr\s+|du\s+)?(?:mir|ma)|vorab\s.*(?:geld|euro))(?!\p{L})/iu.test(roh)) { const w = String(roh).split(/[\s,.!?]+/u).map((x) => (/^\d+$/u.test(x) ? Number(x) : HUNDERT(x) || wert(x))).find((x) => x >= 20); return `Ich brauche einen Vorschuss${w ? ` von ${w} Euro` : ""}`; }
+  if (/^Melde meine Ist-Zeiten\s/u.test(n) && !/\sin\s\p{Lu}/u.test(n) && (m = /(?:,\s*(?:in\s+|auf\s+)?|\s(?:in|auf|bei)\s+(?:der\s+[Bb]austelle\s+)?)(\p{Lu}[\p{L}-]{3,}(?:\s+(?:Gbf|Hbf|Bf|BÜ|Tunnel|Strecke))?)[.!\s]*$/u.exec(String(roh || "").replace(/\s+(?:gearbeitet|geschafft|gemacht)[.!\s]*$/iu, ""))) && !/^(?:Uhr|Pause|Stunden|Danke|Bitte|Heute|Gestern|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag|Urlaub|Krank|Baustelle|Arbeit|Feierabend)/u.test(m[1])) return `${n}, in ${m[1]}`; return n; }
 /**
  *  Ein Leser hat aus `roh` den Satz `neu` gemacht und dabei etwas verloren oder verdreht (MA-1, 25.12, an 120 Sätzen fremder Hand). → der Satz mit der Angabe, `neu`, oder { frage, mehr } wenn man fragen muss.
  *  Uhrzeit im Plan · « 1,20 mehr die Stunde » · umziehen von A nach B · « um zwei Nächte verlängern, bis 30.12. » · « streich ihn beim Arvid ausm Auto » · Uhrzeit und Arbeit in der Werkstatt.

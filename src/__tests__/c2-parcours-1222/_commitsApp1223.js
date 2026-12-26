@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "0950c8fdafbea948d2ec3f7076eb0b074b4ade73",   // K7 (26.12) : « nicht gelesen » statt « noch nichts eingegangen » in Baustellen & Kunden, eine Stelle, liste fermée ZUG25_APP
   "83b0a02d3725dcdd17f8a7ba0c84c9e7ce6c170b",   // ZWILLING-SMART-2 (26.12, lot 71) : le même, sous le nom wilyBueroWelt
   "6271fab7790f49f233936fabef1283c578a7267a",   // ZWILLING-SMART-2 (26.12, lot 71) : Wily dans Team, son tiroir et la ville reçoit la liste du jour (team:wily_alles_1226, AUS), deux endroits, liste fermée ALLES_APP
   "489e23bb6e156f68dd6041fd40b73d59a2a851e9",   // MAQUETTE (25.12.2026) : « Frag Wily » dans le Team du bureau (team:wily_buero_1225, AUS), deux endroits, liste fermée BUERO_APP

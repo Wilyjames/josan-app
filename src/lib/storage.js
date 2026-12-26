@@ -2595,12 +2595,12 @@ function mitLeseFrist(lauf,key){
   let p;
   try{p=typeof lauf==="function"?lauf(ab?ab.signal:undefined):lauf;}catch(e){p=Promise.reject(e);}
   return Promise.race([
-    Promise.resolve(p).then((w)=>{aus();if(Date.now()-seit>=20)netzStummBis=0;return w;},(e)=>{aus();throw e;}),
+    Promise.resolve(p).then((w)=>{aus();if(netzHatGesprochen(seit))netzStummBis=0;return w;},(e)=>{aus();throw e;}),
     new Promise((_,ablehnen)=>{const ms=leseFristMs(key);const vorbei=()=>{
       if(ms<SCHREIB_FRIST_MS)netzStummBis=Date.now()+NETZ_STUMM_MS;const e=new Error(LESE_FRIST_TEXT+": "+key);e.status=408;e.frist=true;
       if(ab)try{ab.abort(e);}catch{/* rien à couper */}
       ablehnen(e);
-    };const zu=wachFrist(vorbei,ms),weg=ms<SCHREIB_FRIST_MS?beimGehen(vorbei):null;uhr=()=>{zu();if(weg)weg();};}),
+    };const zu=wachFrist(vorbei,ms),weg=ms<SCHREIB_FRIST_MS||(gesten.size&&!gesten.has(key))?beimGehen(vorbei):null;uhr=()=>{zu();if(weg)weg();};}),
   ]);
 }
 
@@ -3854,3 +3854,9 @@ export async function gesteHoechstens(p,sonst){
   if(!nichtWartenAn())return p;const f=gesteFrist(SCHREIB_FRIST_MS);Promise.resolve(p).catch(()=>{});
   try{return await Promise.race([p,f.p.then(()=>sonst)]);}finally{f.aus();}
 }
+// Z3 · 26.12.2026 — WER HAT GEANTWORTET, DAS NETZ ODER DAS GERÄT ? Mesuré : « Nicht durchgeführt » dans un tunnel, app fermée après 4 s, perdu une fois sur trois. Le silence était
+// constaté (2,5 s) ; la liste suivante venait de l'appareil, mais en 25 ms sur une machine occupée, et passait pour une réponse du réseau : la lecture d'après, sans copie,
+// attendait de nouveau 30 s et ne cédait même pas au départ de la personne. Ici : seule une vraie réponse (netzAntwort1226.js, posée par supabase.js) lève le silence ;
+// sans ce témoin (doublures, hôte ancien), la règle des 20 ms.
+import { letzteNetzAntwort } from "./netzAntwort1226.js";
+function netzHatGesprochen(seit){const t=letzteNetzAntwort();return t==null?Date.now()-seit>=20:t>=seit;}

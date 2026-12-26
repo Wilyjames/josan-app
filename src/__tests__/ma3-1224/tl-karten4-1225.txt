@@ -16,7 +16,7 @@ g:aufgabe|warnwesten xl nachbestellen
 g:aufgabe|kann ich morgen den kombi 4 haben
 g:uk_buchen|zimmer für zwei mann in testdorf ab montag
 nachricht-senden|treffpunkt morgen in musterstadt um 6 am bahnhof
-nachricht-senden|gib die aufgabe zaun an linus weiter
+g:aufgabe_weiter|gib die aufgabe zaun an linus weiter
 g:aufgabe_stand|die aufgabe mit dem zaun ist erledigt
 nachricht-senden|kannst du den jungs in probeheim sagen dass montag erst um 8 losgeht
 nachricht-senden|kannst du den jungs in probeheim stecken dass morgen erst um 8 losgeht

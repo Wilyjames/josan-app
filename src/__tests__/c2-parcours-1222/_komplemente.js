@@ -1153,6 +1153,8 @@ const ZUG25_APP = Object.freeze([
   // S2 (26.12, Zug 67b) : « Monat » öffnet den Monat, den Wily gerade genannt hat ; ohne ihn wie bisher
   ["monateMitDaten.includes(wilyMonat(\"monat\"))?wilyMonat(\"monat\"):", ""],
   ["abwesenheitWuenschen, wilyMonat", "abwesenheitWuenschen"],
+  // K7 (26.12) : Baustellen & Kunden sagt « nicht gelesen », wenn die Liste der Rechnungen gefallen ist, statt « noch nichts eingegangen »
+  ["tt(nichtAllesGeladen(\"state:rechnreg\")?\"nicht gelesen\":\"noch nichts eingegangen\")", "tt(\"noch nichts eingegangen\")"],
   // Zug 47 (25.12) : derselbe Wily in seiner Schublade und hinter der Stadt (fc620e482df, zwilling:wily_antwortet_1225, AUS) : <AssistentFrage> steht als `wily()` vor dem Rahmen, der Rahmen selbst ist Wort für Wort geblieben
   [" import { wilyStadtAn } from \"../modules/planspielFassung/josanStadt/wilyBruecke.js\";", ""],
   ["WilyStadt=faul(()=>import(\"../modules/planspielFassung/josanStadt/WilyStadt.jsx\")),", ""],

@@ -1,6 +1,6 @@
 // WILY · DAS WORT DES FUHRPARKS, DER TANKSTELLE UND DES LAGERS, GLATT GESCHRIEBEN (Z1, 25.12.2026). Kölsch, Schwäbisch, Bairisch, Berlinerisch, Tippfehler, fehlende Umlaute, « ähm » : alles wird zum Wort, das die Leser kennen.
 // Nur zum Lesen : der Satz der Person bleibt auf dem Schirm, wie sie ihn schrieb. Namen bleiben, wie sie sind. PUR.
-import { nah } from "./wortNah1225.js";
+import { ersetzeAlle } from "../../../lib/assistent/anfang1226.js"; import { anlauf } from "../../../lib/assistent/anlauf1226.js"; import { nah } from "./wortNah1225.js";
 const W = (l) => new RegExp(`(^|[^\\p{L}\\d])(?:${l})(?![\\p{L}\\d])`, "giu");
 const ERST = [
   ["ä+h+m?|ö+h+m?|e+hm|hm+|ne\\s*(?=$|[.!])|na|gell|gelle|woll|wa(?=\\s*[.!]?$)|hör\\s+mal|ja\\s+hallo|also|tja|ups", ""], ["du(?=\\s*,)", ""],
@@ -17,9 +17,10 @@ const stamm = (w) => w.replace(/(?:en|er|es|em|et|st|e|n|t|s)$/u, "");
 const einWort = (w) => { const k = w.toLowerCase(); if (k.length < 5 || MENGE.has(k) || HEIL.has(k)) return w; if (!KENNT.has(k)) { if (KENNT.size > 4000) KENNT.clear(); KENNT.set(k, FACH.some((x) => k.startsWith(x) && k.length - x.length < 4) ? "" : FACH.find((x) => x[0] === k[0] && stamm(x) !== stamm(k) && nah(k, x, x.length > 9 ? 2 : x.length > 5 ? 1 : k.length === x.length && [...k].sort().join("") === [...x].sort().join("") ? 1 : 0)) || ""); } return KENNT.get(k) || w; };
 /** Der ganze Satz ; `namen` : Vor- und Nachnamen, Baustellen, die niemand anfasst. */
 export function glatt(q, namen = null) {
-  let s = String(q || "").replace(/[‚‘’`´]/gu, "'").replace(/\b(\p{Lu}\p{L}*s)'(?=\s)/gu, "$1").replace(/(^|\s)d'(?=\p{L})/giu, "$1die ").replace(/(\p{L})'n(?=\s)/gu, "$1 ihn").replace(/(^|\s)'s(?=\s)/gu, "$1das").replace(/(^|\s)s'(?=\p{Lu})/gu, "$1das ").replace(/(^|\s)n'(?=\s)/gu, "$1ein"); s = s.replace(/(^|\s)[Dd]a(?=\s+\p{Lu}\p{L}+)/gu, "$1der").replace(/(^|\s)[Ee]m(?=\s+\p{Lu}\p{L}+)/gu, "$1dem"); for (const r of JE) s = s.replace(r, "$1ge"); for (let i = 0; i < 2; i++) for (const [r, z] of ERST) s = s.replace(r, z); for (const [r, z] of FEST) s = s.replace(r, z); s = s.replace(/(^|\s)vom(?=\s+(\p{L}+))/gu, (m, a, w) => (namen && namen.has(w.toLowerCase()) ? `${a}von` : m));
+  let s = String(q || "").replace(/[‚‘’`´]/gu, "'").replace(/\b(\p{Lu}\p{L}*s)'(?=\s)/gu, "$1").replace(/(^|\s)d'(?=\p{L})/giu, "$1die ").replace(/(\p{L})'n(?=\s)/gu, "$1 ihn").replace(/(^|\s)'s(?=\s)/gu, "$1das").replace(/(^|\s)s'(?=\p{Lu})/gu, "$1das ").replace(/(^|\s)n'(?=\s)/gu, "$1ein"); s = s.replace(/(^|\s)[Dd]a(?=\s+\p{Lu}\p{L}+)/gu, "$1der").replace(/(^|\s)[Ee]m(?=\s+\p{Lu}\p{L}+)/gu, "$1dem"); for (const r of JE) s = s.replace(r, "$1ge"); for (let i = 0; i < 2; i++) s = ersetzeAlle(ERST, s); s = ersetzeAlle(FEST, s); s = s.replace(/(^|\s)vom(?=\s+(\p{L}+))/gu, (m, a, w) => (namen && namen.has(w.toLowerCase()) ? `${a}von` : m));
   s = s.replace(/(^|[^\p{L}])g'(?=\p{L})/gu, "$1ge"); s = s.replace(/[\p{L}]{5,}/gu, (w) => (namen && namen.has(w.toLowerCase()) ? w : einWort(w)));
   return s.replace(/\s+([,.!:])/gu, "$1").replace(/([,.:!])(?:\s*,)+/gu, "$1").replace(/^[\s,.;:–-]+/u, "").replace(/\s+/gu, " ").trim();
 }
 /** Namen und Orte dieser Welt, klein, Wort für Wort. */
 export const eigennamen = (leute, orte) => new Set([...leute, ...orte].flatMap((x) => String(x || "").toLowerCase().split(/[^\p{L}]+/u)).filter((x) => x.length > 2).flatMap((x) => [x, `${x}s`]));
+anlauf([ERST, FEST, JE]);   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)

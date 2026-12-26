@@ -1,5 +1,5 @@
 // 25.12.2026 — FONCTIONS-2 (josan:ohr_server_1225) : mit Netz hört Wily auf unserem Server zu (Edge Function wily-hoeren → Cloudflare Workers AI) ;
-// ohne Netz, nach 3 s oder bei einem Fehler hört das Gerät wie bisher. Der Ton geht nur hinaus, wenn die Person es auf diesem Gerät erlaubt hat.
+// ohne Netz, zu spät (OHR_WARTET_MS) oder bei einem Fehler hört das Gerät wie bisher. Der Ton geht nur hinaus, wenn die Person es auf diesem Gerät erlaubt hat.
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { erlaubt, erlauben } from "../../lib/stimme/erlaubnis1225.js";
 import { SMART_SCHALTER, smartSchalterAn } from "../smart/schalter.js";
@@ -7,7 +7,9 @@ import { flussAn } from "../../lib/stimme/gespraech1225.js";
 import { befehl, mitKomma } from "../../lib/stimme/hausSprache.js";
 
 export const OHR_SERVER_SCHALTER = "josan:ohr_server_1225", OHR_SERVER_KEY = "josan:assistent:ohr_server", OHR_SERVER_NEIN = "josan:assistent:ohr_server_nein";
-export const OHR_FUNKTION = "wily-hoeren", OHR_WARTET_MS = 3000, OHR_ALLEIN_MS = 6000, HIER_ZUERST_MS = 400, OHR_MAX_S = 30, OHR_TAKT = 16000;
+//  Gemessen am echten Server (TEST, 26.12.2026, 40 Anfragen) : Antwort nach 1,0 bis 6,5 s, in Frankfurt im Mittel etwa 2,3 s. Mit 3 s ging jeder dritte Satz verloren, und nach zweien schwieg der Server eine Minute. Nur wer unsicher gehört wurde, wartet so lange.
+//  Allein (der Motor des Geräts ist noch nicht da) etwas länger als die Grenze der Funktion selbst (8 s).
+export const OHR_FUNKTION = "wily-hoeren", OHR_WARTET_MS = 7000, OHR_ALLEIN_MS = 8500, HIER_ZUERST_MS = 400, OHR_MAX_S = 30, OHR_TAKT = 16000;
 /** So lange steht der gehörte Satz im Feld, bevor er abgeht ; wer hineintippt, hält ihn an. */
 export const OHR_LESEN_MS = 1200;
 
@@ -17,9 +19,12 @@ export const ohrServerAn = () => schalterAn(OHR_SERVER_SCHALTER) && !smartSchalt
 export const ohrFrageOffen = (speicher) => ohrServerAn() && erlaubt(speicher, OHR_SERVER_KEY) !== true && erlaubt(speicher, OHR_SERVER_NEIN) !== true;
 export function ohrEntscheiden(speicher, ja) { erlauben(speicher, OHR_SERVER_NEIN, !ja); return erlauben(speicher, OHR_SERVER_KEY, ja); }
 
-let ausBis = 0, inFolge = 0;
+let ausBis = 0, inFolge = 0, voll = false;
 /** Nur für Bänke. */
-export const ohrZuruecksetzen = () => { ausBis = 0; inFolge = 0; ganz = false; };
+export const ohrZuruecksetzen = () => { ausBis = 0; inFolge = 0; ganz = false; voll = false; };
+/** Das Kontingent des Servers ist leer (429) : bis er wieder darf, hört nur das Gerät, und der Schirm sagt es. */
+export const ohrVoll = () => voll && Date.now() < ausBis;
+export const OHR_VOLL_SATZ = "Wily hört gerade nur auf diesem Gerät zu. Sprich bitte langsam und deutlich.";
 /** Darf und kann diese Aufnahme zum Server ? */
 export function ohrBereit(speicher, w = typeof window === "undefined" ? null : window) {
   return ohrServerAn() && erlaubt(speicher, OHR_SERVER_KEY) === true && Date.now() >= ausBis && !(w && w.navigator && w.navigator.onLine === false);
@@ -71,12 +76,12 @@ export async function ohrHoeren({ ton: alles, aufruf = standardAufruf, frist = O
   } catch { r = { error: { status: 0 } }; } finally { clearTimeout(uhr); }
   if (signal && signal.aborted) return null;   // das Gerät war sich sicher : keine Panne
   if (r && !r.error && r.data && typeof r.data.text === "string") {
-    inFolge = 0; const text = r.data.text.trim(), g = leier(text) ? -9 : typeof r.data.guete === "number" ? r.data.guete : null; zuletzt = { text, guete: g };
+    inFolge = 0; voll = false; const text = r.data.text.trim(), g = leier(text) ? -9 : typeof r.data.guete === "number" ? r.data.guete : null; zuletzt = { text, guete: g };
     return g !== null && g < GERATEN ? "" : text;   // geraten : aus Rauschen wurde « Ich bin krank » ; das hat niemand gesagt
   }
   const status = (r && r.error && (r.error.status || (r.error.context && r.error.context.status))) || 0;
   //  Nicht eingerichtet, kein Recht, Kontingent leer : zehn Minuten nicht mehr fragen. Zweimal hintereinander zu langsam : eine Minute.
-  inFolge += 1; if ([401, 403, 404, 429, 503].includes(status)) ausBis = Date.now() + 600_000; else if (inFolge >= 2) ausBis = Date.now() + 60_000;
+  voll = status === 429; inFolge += 1; if ([401, 403, 404, 429, 503].includes(status)) ausBis = Date.now() + 600_000; else if (inFolge >= 2) ausBis = Date.now() + 60_000;
   return null;
 }
 
@@ -117,11 +122,26 @@ export async function fernBereit(namen = null, geraet = null) {
   if (!gebaut.fern || gebaut.schluessel !== schluessel || gebaut.worte !== worte) { const haus = ohrHaus(namen); gebaut = { schluessel, worte, haus, fern: fernBauen(haus, namen || {}, worte ? (x) => worte.has(x) : null) }; }
   return gebaut;
 }
+export const OHR_LESER_SCHALTER = "josan:ohr_leser_1226", ohrLeserAn = () => schalterAn(OHR_LESER_SCHALTER) === true;
+/** Der Leser von Wily hilft dem Ohr (lib/stimme/anfangWort1226.js) ; null : aus, oder er ist nicht da. */
+async function leserHier(namen) {
+  if (!ohrLeserAn()) return null; const [w, { trainiertLaden }] = await Promise.all([import("../../lib/stimme/anfangWort1226.js"), import("./trainiert1225.js")]), m = await trainiertLaden(); if (!m || typeof m.klassen !== "function") return null;
+  return { ...w, liest: (s) => m.klassen(s, { drole: namen ? "buero" : null })[0] || null, gleich: m.gleich };
+}
+/** Ein Name des Plans, nur ähnlich gehört (lib/stimme/namenNah1226.js) : Wily fragt mit dem richtigen Namen. Alles bleibt auf dem Gerät. */
+async function nameHier(u, { T, unsicher, namen }) {
+  if (!ohrLeserAn() || !namen || !(namen.personen || []).length) return u; const [w, { klein }] = await Promise.all([import("../../lib/stimme/namenNah1226.js"), import("../../lib/stimme/fernSatz1225.js")]);
+  gebaut.namen ||= w.namenModell(gebaut.haus, gebaut.worte); return w.namenFragen(u, { text: T, klein: klein(T), modell: gebaut.namen, unsicher });
+}
 /** Der Text des Servers, HIER gerichtet : mit den Namen und Sätzen, die dieses Gerät schon kennt, und mit dem, was es selbst gehört hat (`v`). → { text, mehr }, { schlecht } (beide Ohren hörten Verschiedenes, keines einen Satz) oder null. */
 export async function fernRichten({ t, v = null, namen = null, geraet = null }) {
   const [{ fern, haus }, { textAufbereiten, ordreRichten }, { kernSchreiben }] = await Promise.all([fernBereit(namen, geraet), import("./stimmeGeraet.js"), import("../../lib/stimme/kernSatz1226.js")]);
-  const T = einmal(t), sag = (x) => kernSchreiben(mitKomma(ordreRichten(textAufbereiten(befehl(haus.liste.zurueck(x)))))), u = fern.zusammen(T, v), unsicher = u.unsicher || (!!u.server && zuletzt.guete !== null && zuletzt.guete < UNSICHER && zuletzt.text === String(t).trim());
-  if (u.art === "gut") return { text: u.vomGeraet ? v.text : u.server ? ordreRichten(T) : sag(u.text), mehr: { server: true, ...(unsicher ? { unsicher: true } : {}), ...(u.server && !flussAn() ? {} : { sofort: true }) } };
+  const T = einmal(t), sag = (x) => kernSchreiben(mitKomma(ordreRichten(textAufbereiten(befehl(haus.liste.zurueck(x)))))), u0 = fern.zusammen(T, v), unsicher = u0.unsicher || (!!u0.server && zuletzt.guete !== null && zuletzt.guete < UNSICHER && zuletzt.text === String(t).trim());
+  const u = await nameHier(u0, { T, unsicher, namen }).catch(() => u0);
+  const l = (unsicher && !u.vomGeraet) || u.art === "frage" ? await leserHier(namen).catch(() => null) : null;
+  const hier = (x) => (l && unsicher && !u.vomGeraet && l.anfangRichten(x, { ...l, kennt: gebaut.worte ? (y) => gebaut.worte.has(y) : null })) || x;   // « Von kommt mein Lohn » → « Wann kommt mein Lohn »
+  if (u.art === "gut") return { text: hier(u.vomGeraet ? v.text : u.server ? ordreRichten(T) : sag(u.text)), mehr: { server: true, ...(unsicher ? { unsicher: true } : {}), ...(u.server && !flussAn() ? {} : { sofort: true }) } };
+  if (u.art === "frage" && l && l.ohneFrage(T, { ...l, auswahl: u.meinst, hier: v && v.text, namen: [...((namen && namen.personen) || []), ...((namen && namen.baustellen) || [])] })) return { text: ordreRichten(T), mehr: { server: true, unsicher: true } };   // sehr sicher verstanden : keine Rückfrage ; der Satz steht im Feld, bevor er abgeht
   if (u.art === "frage") { const l = u.meinst.map((x) => (x === T ? T : sag(x))); return { text: l[0], mehr: { gleich: { meinst: l, gehoert: u.gehoert === true, schlecht: u.schlecht === true } } }; }
   return u.art === "schlecht" ? { schlecht: true } : null;
 }

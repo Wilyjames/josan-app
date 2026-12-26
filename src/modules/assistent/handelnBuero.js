@@ -6,6 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
+import { kannPassen, satzAnfang } from "../../lib/assistent/anfang1226.js"; import { anlauf } from "../../lib/assistent/anlauf1226.js"; import { merk } from "../../lib/assistent/lauf1226.js";
 import { bleibtSatz } from "../../lib/assistent/widerruf1224/ma.js"; import { fest } from "./fest1225.js"; import { angabeFehlt, angabeText } from "./voll1224/fehltAngabe1225.js"; import { zweiteChance } from "./voll1224/zweiteChance1225.js"; import { glattDann } from "./voll1224/ganzesWort1225.js";
 import { FESTE_KARTEN, festeFormen } from "./voll1224/fuhrWortKarten1225.js"; import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
 import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
@@ -306,7 +307,8 @@ function direktBefehl(id0, gesagt, { welt, kontext, jetzt }) {
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 /** S5 25.12 : der Satz des Katalogs an der Stelle des gesagten (« Einbehaltung für Alba vorschlagen » → « Schlag eine Einbehaltung vor »), mit der Person und dem Tag, die gesagt sind. */
 export function katalogBefehl(satz, roh, o = {}) { const id = (s) => ((bueroBefehl(s, o) || {}).buero || {}).id || null; return bueroBefehl(werteKommenMit(werteKlar(roh, o), satz, { ...o, karte: id }), o); }
-export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
+export function bueroBefehl(...a) { return merk("bueroBefehl", a, () => bueroBefehlEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function bueroBefehlEinmal(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   const direkt = kontoHandelnAn() && kontext ? DIREKT.exec(String(roh || "")) : null; if (direkt) return direktBefehl(direkt[1], direkt[2], { welt, kontext, jetzt });
   if (!kontoHandelnAn() || !kontext || /^\s*⇢/u.test(String(roh || ""))) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
   const d = satzAufDeutsch(roh, { namen: maVon(welt).map((m) => m && m.name), orte: orteIm(welt) });   // fr, en, tr, pl, ro : la même phrase en allemand, puis les mêmes règles
@@ -325,7 +327,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
     return { titel, fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(orteImSatz(satz, welt).length ? [["Baustelle", orteImSatz(satz, welt).join(", ")]] : []), ...(was === "Tag kopieren" && (satz.match(/\d{2}\.\d{2}\.\d{4}/gu) || []).length > 1 ? [["Von", satz.match(/\d{2}\.\d{2}\.\d{4}/gu)[0]], ["Auf", satz.match(/\d{2}\.\d{2}\.\d{4}/gu).slice(1).join(", ")]] : []), ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
       auftrag: { id: "oeffnen", titel, stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz: planSatzFuer(satz, w), weekTag: w ? w.tag : null, ...(ja ? { ja: true } : {}) }, text: t }], vorschau: [t, VERLAUF] } };
   }
-  const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || fest(`karte:${x.id}`, x.passt, false)(satz, welt, kontext)) && gehoertIhm(x.id, satz)); if (!g) return null;
+  const vorn = satzAnfang(satz), g = GESTEN.find((x) => kannPassen(x.re, vorn) && x.re.test(satz) && (!x.passt || fest(`karte:${x.id}`, x.passt, false)(satz, welt, kontext)) && gehoertIhm(x.id, satz)); if (!g) return null;
   return gestenKarte(g, { satz, unklar: d && d.unklar[0], roh, welt, kontext, menue });
 }
 /** Die Karte einer Geste : wer darf, was fehlt, noch nichts gelesen. */
@@ -365,7 +367,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   if (nurVorbereitet) return { ...befehl, blockiert: !befehl.auftrag || b.fremd, entwurf, pruefungen, ...(r.weiter ? { antwort: r.weiter } : {}) };
   if (r.weiter) return { ...befehl, blockiert: true, entwurf, pruefungen, antwort: r.weiter };
   const schritte = r.schritte || (r.schritt ? [r.schritt] : []);
-  if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen }; { const text = bleibtSatz(schritte, r.offen); if (text) pruefungen.push({ art: "offen", stand: "offen", text }); }
+  if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen, ...((r.wahl || []).length ? { wahl: r.wahl } : {}) }; { const text = bleibtSatz(schritte, r.offen); if (text) pruefungen.push({ art: "offen", stand: "offen", text }); }
   return nurMitKonto({ ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } }, { welt, ...(lesen && lesen.konto ? { konto: lesen.konto } : {}) });   // 25.12. : wer kein Konto hat, liest nichts
 }
 const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE, ...HAUS_LESEN, ...PROJEKT_LESEN, ...GELD_LESEN, ...MA_LESEN, ...RESSOURCEN_LESEN,
@@ -460,3 +462,4 @@ export function mitBueroTueren(tueren) {
     },
   };
 }
+anlauf([GESTEN]);   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)

@@ -24,7 +24,7 @@ function amTag(w, jetzt) {
 function tagImMonat(n, jetzt) { const h = berlinTag(jetzt); let [j, m] = h.split("-").map(Number); if (n < Number(h.slice(8))) { m += 1; if (m > 12) { m = 1; j += 1; } } return `${j}-${String(m).padStart(2, "0")}-${String(n).padStart(2, "0")}`; }
 const zahlw = (w) => ZAHLWORT[KLEIN(w)] || wert(w);
 /** « siebenundzwanzigsten » → 27 ; sonst null. */
-const ORDNUNG = (w) => { const k = KLEIN(w), e = { ersten: 1, zweiten: 2, dritten: 3, siebten: 7, achten: 8 }[k]; if (e) return e; const n = zahlw(k.replace(/(?:s?ten)$/u, "")); return n && n < 32 ? n : null; };
+const ORDNUNG = (w) => { const k = KLEIN(w), e = { ersten: 1, zweiten: 2, dritten: 3, sechsten: 6, siebten: 7, achten: 8 }[k]; if (e) return e; const n = zahlw(k.replace(/(?:s?ten)$/u, "")); return n && n < 32 ? n : null; };
 /** « dass wir ab neun Uhr nicht arbeiten konnten bis halb elf » → « Wir konnten ab neun Uhr nicht arbeiten bis halb elf ». */
 function hauptsatz(t) {
   const ohne = t.replace(/^(?:dass|das)\s+/iu, ""), V = /\s+(hab|habe|haben|hat|hatte|hatten|bin|ist|sind|war|waren|kann|können|konnte|konnten|muss|müssen|musste|mussten|wird|werden|wurde|wurden|soll|sollen)$/iu, orte = [ohne.length]; if (ohne === t) return gross(t);
@@ -61,6 +61,18 @@ function meins(s0, namen, jetzt) {
   //  Fünfte fremde Liste, 26.12 : « kann der Hanno meine Schicht am Montag nehmen, ich würd dafür seine am Mittwoch machen, nee warte, Dienstag »
   if ((m = new RegExp(`^(?:kann|könnte|würde)\\s+(?:der\\s+|die\\s+)?(\\p{L}+)\\s+(?:meine\\s+(?:schicht\\s+)?(?:am\\s+)?(${TAG})|(?:am\\s+)?(${TAG})\\s+meine\\s+schicht)\\s+(?:nehmen|machen|übernehmen)[\\s,]*(.*)$`, "iu").exec(s)) && !/^(?:jemand|einer|wer|man|ich)$/iu.test(m[1])) { const dafuer = [...m[4].matchAll(new RegExp(`(?:^|[\\s,])(${TAG})(?!\\p{L})`, "giu"))].at(-1); return `Ich möchte die Schicht am ${anzeigeTag(amTag(m[2] || m[3], jetzt))} mit ${wer(m[1], namen) || gross(m[1])} tauschen${dafuer && /\b(?:dafür|seine|ihre)\b/iu.test(m[4]) ? `, weil ich dafür die Schicht am ${anzeigeTag(amTag(dafuer[1], jetzt))} übernehme` : ""}`; }
   if ((m = new RegExp(`^wer\\s+(?:nimmt|kann)\\s+mich\\s+(?:am\\s+)?(${TAG})\\s+(?:mit\\s+)?(?:nach|zur?|bis)\\s+(\\p{Lu}\\p{L}+)(?=[\\s,?]|$)`, "iu").exec(s))) return `Mit wem fahre ich am ${anzeigeTag(amTag(m[1], jetzt))} nach ${m[2]}?`;
+  //  Sechste fremde Liste, 26.12 : « meine Frau fragt wegen Silvester, wann fang ich da an und wie lang geht das »
+  if ((m = FEST.exec(s)) && /\b(?:wann|wie\s+lang\p{L}*)\s+(?:fang\p{L}*|muss|arbeit\p{L}*|hab\p{L}*|geht|bin)\b/iu.test(s) && !/\burlaub\b/iu.test(s)) { const F1 = { silvester: "31.12.", neujahr: "1.1.", heiligabend: "24.12." }[KLEIN(m[3]).replace(/heilig\s+abend/u, "heiligabend")]; return `Wann arbeite ich am ${anzeigeTag(amTag(F1, jetzt))}?`; }
+  //  « schreib dem Enno er soll meine Thermoskanne mitnehmen die steht noch im Bus »
+  if ((m = /^(?:schreib|sag)\p{L}*\s+(?:mal\s+|bitte\s+)*(?:dem\s+|der\s+)?(\p{L}+)(?:\s+\p{Lu}[\p{L}-]+)?,?\s+(?:dass\s+)?(?:er|sie)\s+soll\s+(.{6,})$/iu.exec(s)) && wer(m[1], namen) && !/\bund\s+(?:der|die|sag|schreib)\b/iu.test(m[2])) return `Schreib ${wer(m[1], namen)}: Bitte ${m[2].replace(/\s+(die|der|das)\s+(steht|liegt|hängt|ist)\s/iu, ", $1 $2 ").replace(/(^|\s)(sein|ihr)(e[nmrs]?)?(?=\s)/giu, (g, v, w, e) => `${v}dein${e || ""}`)}`;
+  //  « gestern …, schick ihm mal frohe Weihnachten von mir »
+  if ((m = /[,\s](?:schick|sag|schreib|wünsch)\p{L}*\s+(?:ihm|ihr)\s+(?:mal\s+|bitte\s+|noch\s+)*(frohe?\s+(?:weihnachten|ostern)|(?:guten\s+rutsch|gute\s+besserung|alles\s+gute(?:\s+zum\s+geburtstag)?|schöne\s+grüße|liebe\s+grüße|frohes\s+neues))(?:\s+von\s+mir)?$/iu.exec(s))) { const l = [...new Set(s.split(/[^\p{L}-]+/u).filter((w) => w.length > 2).map((w) => wer(w, namen)).filter(Boolean))]; if (l.length === 1) return `Schreib ${l[0]}: ${gross(m[1]).replace(/\b(weihnachten|ostern|rutsch|besserung|gute|geburtstag|grüße|neues)$/iu, (w) => gross(w)).replace(/^Alles gute/u, "Alles Gute")}`; }
+  //  « … richtet das mal aus an die, die das gebucht haben »
+  if (/\b(?:richte\p{L}*|gebt?|gib)\s+(?:das|des)\s+(?:mal\s+|bitte\s+)*(?:aus|weiter)\b/iu.test(s) && !/:\s/u.test(s) && !/\b(?:krank|verletzt|unfall)\b/iu.test(s)) return `Schreib der Disposition: ${gross(s)}`;
+  //  « kannst du dem Büro sagen dass ich eine neue Bankverbindung hab, und ach ja, die Abrechnung fehlt mir auch noch » : beides
+  if ((m = /^(?:kannst\s+du\s+|könnt\p{L}*\s+(?:ihr|du)\s+)?(?:sag\p{L}*\s+)?(?:bitte\s+|mal\s+)*(?:dem\s+büro|der\s+dispo\p{L}*)\s+(?:bitte\s+|mal\s+)*(?:(?:sagen|schreiben|ausrichten|bescheid\s+geben)\s*,?\s*)?(dass\s+ich\s+[^,]{4,}?)\s*,\s*und\s+(?:ach\s+ja[\s,]+|noch\s+was[\s,]+|außerdem\s+)?(.{8,})$/iu.exec(s))) return `Schreib der Disposition: ${hauptsatz(m[1])}. ${gross(m[2])}`;
+  //  Hose und Schuhe : zwei Dinge auf einem Zettel
+  if (/\b(?:hose|jacke|weste|handschuh\p{L}*|helm)\b/iu.test(s) && /\b(?:schuhe?n?|stiefel\p{L}*)\b/iu.test(s) && /\b(?:durch|kaputt|zerrissen|undicht|hin|lassen\s+wasser|offen)\b/iu.test(s) && !/\?$|^(?:wo|wann|wer|hab\s+ich)\b/iu.test(s)) return `Mein Anliegen: ${gross(s)}`;
   //  « vergiss das mit dem Urlaub am Freitag, oder nee, doch Freitag, aber der achte Januar » : es gilt das letzte Datum
   if (/^(?:vergiss|streich|lass)\b.*\burlaub\b/iu.test(s) && (m = new RegExp(`\\b(?:nee?|nein|halt|doch|quatsch)\\b.*\\b(?:aber|sondern|lieber)\\s+(?:(?:am|der|den|dem)\\s+)?(\\p{L}+te|\\d{1,2}\\.)n?\\s+(${MONATE.join("|")})(?!\\p{L})`, "iu").exec(s))) { const n = /^\d/u.test(m[1]) ? Number(m[1].slice(0, -1)) : ORDNUNG(`${m[1]}n`); if (n) return `Ich möchte Urlaub am ${anzeigeTag(amTag(`${n}.${MONATE.indexOf(KLEIN(m[2])) + 1}.`, jetzt))}`; }
   //  « wir ham hier keine Batterien mehr …, vllt 10 Batterien und 3 Rollen »
@@ -239,6 +251,11 @@ function leiter(s, { namen, jetzt }) {
   if ((m = new RegExp(`^(?:tausch|wechsel)\\p{L}*\\s+(?:mal\\s+)?(?:den\\s+|die\\s+)?(\\p{L}+)\\s+(?:und|mit|gegen)\\s+(?:den\\s+|die\\s+|dem\\s+|der\\s+)?(\\p{L}+)\\s+(?:am\\s+)?(${TAG})(?!\\p{L})`, "iu").exec(s)) && (wer(m[1], namen) || wer(m[2], namen))) return an("der Einsatzleitung", s, null);
   //  « setz den Enno morgen für Bruno ein, Nachtschicht Testdorf, ach ne halt, Arvid, … » : es gilt der zweite Name
   if ((m = /^((?:setz|plan|teil|nimm)\p{L}*)\s+(?:mal\s+)?(?:den\s+|die\s+)?(\p{L}+)\s+(.*?\bfür\s+.*?)[\s,]+(?:(?:ach|äh|nee?|nein|halt|warte|quatsch|doch|lieber|besser)[\s,]+)+(?:den\s+|die\s+)?(\p{Lu}\p{L}+)(?=[\s,]|$)/iu.exec(s)) && wer(m[2], namen) && (wer(m[4], namen) || /^\p{Lu}/u.test(m[4]))) return an("der Einsatzleitung", `${m[1]} ${wer(m[4], namen) || m[4]} ${ohneNachname(m[3], wer(m[2], namen))}, nicht ${wer(m[2], namen)}`, null);
+  //  Sechste fremde Liste, 26.12 : « jetzt mal durchzählen, wer müsste heute Abend alles hier in Testdorf stehen »
+  if ((m = /\bwer\s+(?:müsste|sollte|muss|soll)\s+(.*?)\b(?:in|auf)\s+(\p{Lu}\p{L}+)\s+(?:stehen|sein|arbeiten|antreten)$/iu.exec(s.replace(/\?$/u, "")))) { const d = new RegExp(`(?:^|\\s)(${TAG})(?!\\p{L})`, "iu").exec(m[1]); return `Wer arbeitet ${d && KLEIN(d[1]) !== "heute" ? `am ${anzeigeTag(amTag(d[1], jetzt))}` : "heute"} in ${m[2]}?`; }
+  if (/\b(?:zufahrt|zugang|einfahrt|baustraße|tor)\b.{0,40}\b(?:dicht|zu|zugestellt|zugeparkt|blockiert|versperrt|gesperrt)\b/iu.test(s) && /\b(?:wir|material|bagger|bus|auto|lkw)\b/iu.test(s) && !/\?$|:\s|^(?:wer|wo|wann|ist|warum)\b/iu.test(s)) return an("der Einsatzleitung", s, null);
+  //  « kann ich dem Bruno nächste Woche Mittwoch freigeben oder steh ich dann blank da » : erst sehen, wer da ist
+  if ((m = new RegExp(`^kann\\s+ich\\s+(?:dem\\s+|der\\s+|den\\s+)?(\\p{L}+)(?:\\s+\\p{Lu}[\\p{L}-]+)?\\s+(?:.*\\s)?(${TAG})\\s+(?:frei\\s?geben|frei\\s+lassen|entbehren|gehen\\s+lassen)(?!\\p{L})(.*)$`, "iu").exec(s)) && wer(m[1], namen)) { const N = wer(m[1], namen), T = anzeigeTag(amTag(m[2], jetzt)); return { kopf: `${N} am ${T}: Schau zuerst, wer an dem Tag da ist.`, mehr: ["Den freien Tag entscheidet das Büro."], frage: "Was brauchst du?", chips: [chip(`Wer arbeitet am ${T}?`), chip("Büro fragen", an("der Einsatzleitung", `Kann ${N} am ${T} frei haben? Reichen dann die Leute?`, null))] }; }
   //  « trag für uns alle heute sieben bis 15:30 ein, …, nur Bruno ist schon um zwölf heim » : die Stunden trägt jeder selbst ein
   if (/^(?:bitte\s+)?trag\p{L}*\s+(?:.{0,30}?\s)?für\s+(?:uns(?:\s+alle)?|alle|mein\s+team|meine\s+(?:leute|jungs|truppe))(?=\s)/iu.test(s) && /\b(?:von\s+)?(?:\d{1,2}(?::\d{2})?|\p{L}+)\s+bis\s+(?:halb\s+)?(?:\d{1,2}|\p{L}+)/iu.test(s) && /\bein\b/iu.test(s) && !/\b(?:urlaub|krank|frei)\b/iu.test(s)) return KLEIN(s) === "trag für uns alle die stunden von heute ein" ? null : "Trag für uns alle die Stunden von heute ein";
   //  « noch zwei Paar Handschuhe für fünf Mann, bestell mal zehn, und der Dario braucht einen neuen Helm » : beides auf einen Zettel
@@ -258,6 +275,8 @@ function leiter(s, { namen, jetzt }) {
   }
   return null;
 }
+/** « bis sechs, quatsch, bis halb sieben » : das Erste ist zurückgenommen. */
+const NEIN_DOCH = "[,\\s]+(?:(?:ach|äh|ähm|oh|ne|nee|nein|nö|halt|moment|warte?|quatsch|falsch|sorry|doch|besser|lieber|sondern|mein(?:e|te)?|ich)[,\\s]+)+(?:bis\\s+)?(?:zum\\s+)?";
 /** Was der Satz nebenbei sagt und keine Karte tragen muss : der Ort des Staus, der Ort der Hochzeit, die alte Größe, « bis zum Ersten » vor dem Vorschuss, woher das Papier kommt. Die Wache der Karten (kartenWache.js) sucht es sonst vergeblich. */
 export function nebensache(roh, titel = "") {
   let s = String(roh || ""); const T = KLEIN(titel);
@@ -265,6 +284,9 @@ export function nebensache(roh, titel = "") {
   if (/verspätung/u.test(T)) s = s.replace(/[\s,]+(?:und\s+)?(?:ich\s+)?(?:bin|wär\p{L}*|war)\s+eigentlich\s+(?:um|ab)\s+(?:halb\s+)?[\p{L}\d:]+\s+(?:in|auf)\s+(?:der\s+|dem\s+)?\p{L}+\s+(?:dran|eingeteilt|dabei)(?=[\s,]|$)/iu, "");
   if (/urlaub/u.test(T)) s = s.replace(/(\b(?:heiratet|heiraten|hochzeit|taufe|feier\p{L}*|geburtstag|zieht\s+um|umzug)\b)\s+in\s+\p{L}+/iu, "$1").replace(/\b(?:mein\p{L}*|unser\p{L}*)\s+(?:schwester|bruder|cousine?|tochter|sohn|kumpel|freund(?:in)?|mutter|vater|opa|oma)\s+(?=heiratet|hat\b|feiert|zieht)/iu, "");
   if (/anliegen/u.test(T) && /größer|kleiner/iu.test(s)) s = s.replace(/\b(?:hab\p{L}*|trag\p{L}*|größe)\s+\d{2}\b(?=.*\b(?:größer|kleiner)\b)/iu, "");
+  if (/urlaub/u.test(T)) s = s.replace(new RegExp(`\\bbis\\s+(?:zum\\s+)?\\S+(?:\\s+(?:${MONATE.join("|")}))?\\s+(?:würd|möcht|will|hätt|bräucht|brauch)\\p{L}*\\s+ich\\s+(?:gern\\p{L}*\\s+)?(?:weg|frei|urlaub)${NEIN_DOCH}`, "iu"), "bis ");
+  if (/urlaub|ist-zeit/u.test(T)) s = s.replace(new RegExp(`\\bbis\\s+(?:zum\\s+)?(?:halb\\s+)?(?:\\p{L}+|\\d{1,2}(?::\\d{2})?\\.?)(\\s+(?:${MONATE.join("|")}|uhr))?${NEIN_DOCH}((?:halb\\s+)?(?:\\p{L}+|\\d{1,2}(?::\\d{2})?\\.?))`, "iu"), (g, mo, neu) => `bis ${neu}${/uhr|^$/iu.test((mo || "").trim()) ? "" : mo}`);
+  if (/vorschuss/u.test(T)) s = s.replace(/[\s,]+(?:das\s+)?(?:wär\p{L}*|ist)\s+(?:echt\s+|sehr\s+|mir\s+|voll\s+)*(?:wichtig|dringend|gut|super|schön)\s+(?:vor|bis)\s+(?:zum\s+)?\p{L}+$/iu, "");
   if (/vorschuss/u.test(T)) s = s.replace(/\b(?:und\s+)?bis\s+(?:zum\s+)?(?:ersten|monatsanfang|monatsende|nächsten\s+(?:ersten|lohn))\b(?:\s+ist\s+(?:es\s+)?noch\s+lang)?/iu, "");
   //  MA-3b 26.12 : « von achte bis um sechse », « in der ersten Februarwoche », « zwanzig Hinweise », « der Mannschaft » : die Karte trägt es, nur mit anderen Worten
   if (/ist-zeit/u.test(T)) s = s.replace(/\b(von|bis|um)\s+(?:um\s+)?(eins|zwei|drei|vier|fünf|sechs|sieb(?:en)?|acht|neun|zehn|elf|zwölf)e(?!\p{L})/giu, (g, a, z) => `${a} ${/^sieb/iu.test(z) ? "sieben" : z}`);
@@ -278,6 +300,22 @@ export function nebensache(roh, titel = "") {
 const GRUND = /\b(?:weil|wegen)\s+(?:der|die|das|dem|den|ich|wir|es)?\s*.{4,}$/iu;
 /** Neue Zeiten mit einem Grund : die Karte trägt den Grund nicht, Wily sagt es. */
 const zeitMit = (satz, s) => { const g = GRUND.exec(s); return g ? { kopf: `${gross(satz.replace(/^Melde meine Ist-Zeiten /u, ""))}, habe ich verstanden.`, mehr: ["Der Grund steht nicht auf der Karte. Du kannst ihn dem Büro schreiben."], frage: "Was soll ich tun?", chips: [chip("Zeit melden", satz), chip("Grund dem Büro schreiben", `Schreib der Disposition: ${gross(s)}`)] } : satz; };
+/** Was das Gegenteil bedeuten würde (vierte fremde Liste, 26.12.) : der Versprecher bei einem Zeitraum, « ohne Enno », « die Bank bleibt », der Schein nach dem Arzt, « nicht aufgetaucht ». */
+function gegenteil(s, { drole, namen, jetzt }) {
+  let m; const k = KLEIN(s), monat = `(?:\\s+(?:${MONATE.join("|")}))?`;
+  if (!drole && /\b(?:urlaub|frei|weg)\b/u.test(k) && (m = new RegExp(`\\bvo[mn]\\s+(\\p{L}+ten|\\d{1,2}\\.)(${monat})\\s+bis\\s+(?:zum\\s+)?(?:\\p{L}+ten|\\d{1,2}\\.)(${monat})(?:\\s+(?:würd|möcht|will|hätt|bräucht|brauch)\\p{L}*\\s+ich\\s+(?:gern\\p{L}*\\s+)?(?:weg|frei|urlaub))?${NEIN_DOCH}(\\p{L}+ten|\\d{1,2}\\.?)(${monat})(?:\\s+(?:bitte|reicht|langt|reicht\\s+auch))?$`, "iu").exec(s))) {
+    const n = (w) => (/^\d/u.test(w) ? parseInt(w, 10) : ORDNUNG(w)), mo = (w) => MONATE.indexOf(KLEIN(w).trim()) + 1, a = n(m[1]), b = n(m[4]), mb = mo(m[5]) || mo(m[3]) || mo(m[2]), ma = mo(m[2]) || mb, z = (x) => String(x).padStart(2, "0"); if (a && b && ma) return `Ich möchte Urlaub vom ${z(a)}.${z(ma)}. bis ${z(b)}.${z(mb)}.`; }
+  const H = `(?:halb\\s+)?${STD}`;
+  if (!drole && (m = new RegExp(`(?:^|\\s)(heute|gestern)\\s(?:.*\\s)?bis\\s+${H}(?:\\s+uhr)?${NEIN_DOCH}(halb\\s+)?${STD}(?:\\s+uhr)?(?=\\s|$)`, "iu").exec(s)) && /\b(?:trag|gearbeitet|draußen|gemacht|da|geschafft|notier\p{L}*|schreib)\b/u.test(k) && !new RegExp(`(?:^|\\s)${STD}\\s+(?:uhr\\s+)?bis\\s`, "iu").test(s)) {
+    const [h, min] = uhr(m[4]).split(":").map(Number), v = m[3] ? h * 60 - 30 : h * 60 + (min || 0), abend = v < 12 * 60 && !/\b(?:früh|morgens|nachts|nacht)\b/u.test(k) ? v + 720 : v; return `Ich habe ${KLEIN(m[1])} bis ${Math.floor(abend / 60)}:${String(abend % 60).padStart(2, "0")} Uhr gearbeitet`; }
+  if (!drole && /\b(?:umgezogen|umzug|neue\s+(?:adresse|anschrift))\b/u.test(k) && /\b(?:bank|konto|iban)\p{L}*\s+(?:\p{L}+\s+){0,3}(?:gleich|bleibt|selbe|dieselbe|alt|nicht)\b/u.test(k)) return `Mein Anliegen: ${gross(s)}`;
+  if (!drole && /\b(?:arzt|krank\p{L}*|attest)(?!\p{L})/u.test(k) && /\b(?:schein|krankenschein|krankschreibung|attest|au)\b/u.test(k) && /\b(?:wo|wohin|wie)\b.*\b(?:schick\p{L}*|hin|abgeben|hochladen|lad\p{L}*|rein)(?!\p{L})/u.test(k) && s.length > 45 && !/^(?:ist|is|hat|kam|habt|war)\s/u.test(k)) { const b = new RegExp(`\\bbis\\s+(?:zum\\s+)?(${TAG})(?!\\p{L})`, "iu").exec(s); const v = /\bseit\s+gestern\b/u.test(k) ? `vom ${anzeigeTag(berlinTag(new Date(+jetzt - 864e5)))} ` : ""; return b ? `Mein Krankenschein gilt ${v}bis ${anzeigeTag(amTag(b[1], jetzt))}` : "Hier ist mein Krankenschein"; };
+  if (drole === "teamleiter") {
+    if ((m = /^(\p{L}+)\s+(?:ist|is)\s+(?:(heute|gestern)\s+)?(?:einfach\s+|gar\s+)?(?:nicht|nich|net)\s+(?:aufgetaucht|erschienen|gekommen)(?=[\s,])/iu.exec(s)) && wer(m[1], namen) && !/\bwer\s+(?:kann|könnt\p{L}*|springt|kommt)\s/u.test(k)) return `${wer(m[1], namen)} ist ${KLEIN(m[2] || "heute")} nicht gekommen`;
+    if (/^(?:plan\p{L}*|teil\p{L}*|setz\p{L}*)\s/u.test(k) && (m = /(?:^|\s)(?:ohne|außer|bloß\s+nicht|nur\s+nicht|aber\s+nicht)\s+(?:den\s+|die\s+|dem\s+)?(\p{L}+)$/iu.exec(s)) && wer(m[1], namen)) { const d = new RegExp(`(?:^|\\s)(${TAG})(?!\\p{L})`, "iu").exec(s); return `Weise der Einsatzleitung eine Aufgabe zu: ${gross(s)}, bis ${anzeigeTag(d ? amTag(d[1], jetzt) : berlinTag(jetzt))}`; }
+  }
+  return null;
+}
 /** Die App ergänzt « Cleo » zu « Cleo Musterfeld », bevor der Satz hier ankommt : gelesen wird auch mit dem Vornamen allein, solange ihn nur einer trägt. */
 export function ganzeSache(roh, o = {}) {
   const a = ganzeSacheEins(roh, o); if (a) return a;
@@ -292,5 +330,8 @@ function ganzeSacheEins(roh, { drole = null, namen = [], jetzt = new Date() } = 
   if (!drole) { const m = /^(?:sag|schreib)\p{L}*\s+(?:dem\s+|der\s+)?(\p{Lu}\p{Ll}+)[,:]?\s+(?:dass\s+)?(.{4,}?)[,\s]+und\s+frag\p{L}*\s+(?:ihn|sie),?\s+ob\s+(?:er|sie)\s+(?:(.{3,}?)\s+)?(ist|hat|kommt|kann)$/iu.exec(s0); if (m && wer(m[1], namen)) return `Schreib ${m[1]}: ${gross(m[2])}. ${{ ist: "Bist", hat: "Hast", kommt: "Kommst", kann: "Kannst" }[KLEIN(m[4])]} du${m[3] ? ` ${m[3]}` : ""}?`; }
   if (!drole) { const m = /^(?:sag|schreib)\p{L}*\s+(?:dem\s+|der\s+)?(\p{Lu}\p{Ll}+)\s*[,:]\s*((?:ich|wir)\s.{3,})$/u.exec(s0.replace(/^\p{Lu}/u, KLEIN)); if (m && wer(m[1], namen) && !ZWEITER.test(s0)) return `Schreib ${m[1]}: ${gross(m[2])}`; }   // « sag Enno, ich bin krank » : das erfährt Enno
   const s = s0; if (s.length < 8 || s.length > 260 || (ZWEITER.test(s) && !/(?:bericht|tagebuch)\b.*\bschreib\s+(?:da\s+|mal\s+|bitte\s+)*rein\b/iu.test(s))) return null;
+  //  « sag dem Dario er braucht morgen nicht kommen. ach ne lass, erst muss ich mit dem Büro reden » : nichts geht raus
+  if (/^(?:sag|schreib|schick|meld|frag)\p{L}*\s/iu.test(s) && /[\s,.!]+(?:ach\s+|äh\s+)*(?:nee?|nein|halt|quatsch|doch\s+nicht)[\s,]+(?:lass|lassen|vergiss|stopp?)(?:\s+(?:das|es|mal|gut\s+sein|stecken))*(?=[\s,.]|$)(?!.*\b(?:schreib|sag|schick)\p{L}*\s+(?:lieber|statt\p{L}*))/iu.test(s)) return { kopf: "Gut, ich schicke nichts.", mehr: [], frage: /\bbüro\b/iu.test(s) ? "Soll ich zuerst das Büro fragen?" : null, chips: /\bbüro\b/iu.test(s) ? [chip("Büro schreiben", drole ? "Schick der Einsatzleitung eine Nachricht" : "Schreib der Disposition")] : [] };
+  const g = gegenteil(s, { drole, namen, jetzt }); if (g) return g;
   return drole ? beide(s, { drole }) || (drole === "teamleiter" ? leiter(s, { namen, jetzt }) : null) : meins(s, namen, jetzt) || beide(s, { drole });
 }

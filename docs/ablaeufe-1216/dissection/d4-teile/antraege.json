@@ -1670,8 +1670,8 @@
     "src/modules/arbeitsunfall/repository.js:65",
     "src/modules/arbeitsunfall/repository.js:23",
     "src/modules/arbeitsunfall/repository.js:78",
-    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:66",
-    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:126",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:67",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:127",
     "src/modules/arbeitsunfall/foto.js:26"
    ],
    "ecrit": [
@@ -1714,9 +1714,9 @@
    "id": "arbeitsunfall.unfallNachholen",
    "titre_de": "Wartende Unfallmeldungen nachsenden",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:108",
-    "src/modules/arbeitsunfall/repository.js:109",
-    "src/modules/arbeitsunfall/repository.js:108",
+    "src/modules/arbeitsunfall/repository.js:111",
+    "src/modules/arbeitsunfall/repository.js:112",
+    "src/modules/arbeitsunfall/repository.js:111",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:47"
    ],
    "ecrit": [
@@ -1748,7 +1748,7 @@
    "id": "arbeitsunfall.krankVerknuepfen",
    "titre_de": "Krankmeldung mit Unfallmeldung verknüpfen",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:98",
+    "src/modules/arbeitsunfall/repository.js:101",
     "src/modules/ma-einreichen/MaC2Antrag.jsx:90"
    ],
    "ecrit": [
@@ -1771,7 +1771,7 @@
    "id": "arbeitsunfall.verbandbuchBearbeiten",
    "titre_de": "Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige)",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:102",
+    "src/modules/arbeitsunfall/repository.js:105",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:17",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:59",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:62",
@@ -2979,7 +2979,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:134)",
+      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:135)",
       "schwelle": "écart > 10 min entre les deux horodatages du même pointage",
       "sichtbar": "cloche checkin_korrigiert au MA, Verlauf",
       "zurueck": "nouvelle correction (même porte)"
@@ -3088,7 +3088,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:91)",
+      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:94)",
       "schwelle": "une seule déclaration des 3 derniers jours",
       "sichtbar": "case pré-cochée sur la Krankmeldung",
       "zurueck": "fehlt (pas de déliaison)"
@@ -3521,9 +3521,9 @@
     "src/modules/arbeitsunfall/warteschlange.js:38",
     "src/modules/arbeitsunfall/warteschlange.js:46",
     "src/modules/arbeitsunfall/warteschlange.js:48",
-    "src/modules/arbeitsunfall/warteschlange.js:58",
-    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:98",
-    "src/modules/arbeitsunfall/repository.js:89"
+    "src/modules/arbeitsunfall/warteschlange.js:59",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:99",
+    "src/modules/arbeitsunfall/repository.js:92"
    ],
    "raison": "brouillon local hors ligne (localStorage, clé par uid) : mise en file, retrait après envoi, marque d'erreur, « Verwerfen » par le MA"
   }
@@ -3545,7 +3545,7 @@
   },
   {
    "appels": [
-    "src/modules/antraege/checkinStatus.js:123",
+    "src/modules/antraege/checkinStatus.js:124",
     "src/modules/antraege/hooks.js:23"
    ],
    "raison": "lectures : RPC ma_status_lesen ; requête de la corbeille (papierkorb)"
@@ -3615,11 +3615,11 @@
  ],
  "manques": [
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:98",
+   "ort": "src/modules/arbeitsunfall/repository.js:101",
    "raison": "krankVerknuepfen → rpc() helper : écriture RPC non détectée par le grep (appel via rpc(name, args))"
   },
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:102",
+   "ort": "src/modules/arbeitsunfall/repository.js:105",
    "raison": "bearbeiten → RPC verbandbuch_bearbeiten : écriture non détectée"
   },
   {

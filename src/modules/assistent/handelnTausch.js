@@ -35,6 +35,12 @@ export async function tauschLesen(befehl, { welt = null, richter = richten } = {
   const r = tauschPlaetze({ weeks, args, stammdaten: data.stammdaten });
   if (!r.ok) return fertig([p("verweigert", r.refus.text)]);
   const week = weeks[r.wi]; const wohin = [[r.a.name, r.pb], [r.b.name, r.pa]].map(([n, x]) => [n, `${x.baustelle} (${txt(x.z.funktion) || "ohne Funktion"})`]);
+  const plaetze = [[r.a.name, r.pa, r.pb], [r.b.name, r.pb, r.pa]], gleich = (x, y) => txt(x).toLowerCase() === txt(y).toLowerCase(), ziel = args.ziel || {};
+  if (plaetze.some(([n, , neu]) => ziel[n] && !gleich(neu.baustelle, ziel[n]))) {   // Z0 26.12 : wer wohin soll, ist gesagt ; der Tausch täte etwas anderes. Beide Wege stehen als Knopf da.
+    const tag = anzeigeTag(args.iso), geht = plaetze.filter(([n, jetzt]) => ziel[n] && !gleich(jetzt.baustelle, ziel[n])), vor = (n) => txt(n).split(/\s+/u)[0];
+    const b = fertig([p("verweigert", `Beim Tausch geht ${r.a.name} nach ${r.pb.baustelle} und ${r.b.name} nach ${r.pa.baustelle}. Gesagt hast du: ${plaetze.filter(([n]) => ziel[n]).map(([n]) => `${n} nach ${ziel[n]}`).join(", ")}. Was soll ich tun?`)], wohin);
+    return { ...b, wahl: [...(geht.length ? [{ text: geht.map(([n]) => `${vor(n)} nach ${ziel[n]}`).join(", "), frage: geht.map(([n]) => `Versetze ${n} am ${tag} nach ${ziel[n]}`).join(". Dann ").replace(/\. Dann V/gu, ". Dann v") }] : []), { text: `Nur tauschen: ${vor(r.a.name)} nach ${r.pb.baustelle}`, frage: `Tausche ${r.a.name} und ${r.b.name} am ${tag}` }] };
+  }
   const [e, S, { zuBestaetigen }] = await Promise.all([
     richter({ week, weeks, args: { ...args, personen: [r.a.name, r.b.name] }, d: r.tag, ctxFuer: welt.ctxFuer, stammdaten: data.stammdaten }).catch(() => null), import("../planenSmart/planung/saetze.js"), import("../../lib/planung/wochenVorschlag.js")]);
   if (!e || !e.seiten) return fertig([p("verweigert", !e ? TAUSCH_NICHT_GELESEN : e.fehlt ? `${e.fehlt} ist an diesem Tag nicht eingeplant.` : `${e.mehrere} hat an diesem Tag mehrere Schichten. Bitte im Plan von Hand tauschen.`)], wohin);

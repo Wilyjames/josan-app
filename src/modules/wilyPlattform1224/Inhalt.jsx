@@ -11,6 +11,7 @@
 import { useEffect } from "react";
 import { faul } from "../../components/FaulerBildschirm.jsx";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
+import { wilySteht } from "../../lib/nachDerLage.js";
 import Start from "./Start.jsx";
 
 const SPAETER = { smart: faul(() => import("./SmartReiter.jsx")), auftraege: faul(() => import("./AuftraegeReiter.jsx")) }, TEIL = { start: Start, ...SPAETER };
@@ -18,7 +19,7 @@ const SPAETER = { smart: faul(() => import("./SmartReiter.jsx")), auftraege: fau
 const vorladen = () => { for (const F of Object.values(SPAETER)) F.vorladen().catch(() => {}); };
 
 export default function Inhalt(ctx) {
-  useEffect(() => imLeerlauf(vorladen, 4000), []);
+  useEffect(() => { let halt = null, lebt = true; wilySteht().then(() => { if (lebt) halt = imLeerlauf(vorladen, 4000); }); return () => { lebt = false; if (halt) halt(); }; }, []);   // leurs morceaux tirent geteilt-spaet : après le catalogue de Wily, jamais devant (A5, 26.12.)
   const Teil = Object.hasOwn(TEIL, ctx.reiter) ? TEIL[ctx.reiter] : null;
   return Teil ? <Teil {...ctx} /> : null;
 }

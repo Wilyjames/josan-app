@@ -30,6 +30,7 @@ const tagIso = (v) => String(v || "").slice(0, 10), titel = (q) => String(q.name
 export function abgelaufenAm(ma, eigene, typIds, qualis, iso) {
   const zu = (l, art, ende) => { const da = new Set(l.filter((x) => !ende(x) || ende(x) >= iso).map(art)); return l.some((x) => ende(x) && ende(x) < iso && !da.has(art(x))); };
   if (zu(eigene.filter((d) => typIds.has(d.typId)), (d) => d.typId, (d) => tagIso(d.ablaufAm))) return true;
+  if (!qualis) return false;   // Register nicht gelesen : kein Hinweis « abgelaufen » daraus, das Dossier oben gilt
   const id = String(ma.id || ""), name = slug(ma.name);
   return qualisGelesen(qualis) && zu(qualis.filter((q) => q && ((id && q.maId === id) || (name && q.maId === name))), titel, (q) => tagIso(q.ablauf));
 }

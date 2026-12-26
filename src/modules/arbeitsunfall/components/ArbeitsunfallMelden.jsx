@@ -13,7 +13,7 @@ import { frage } from "../../../lib/frage.js"; import MeineUnfaelle from "./Mein
 import { unfallFehler, jetztLokal, GESENDET_TEXT, AU_HINWEIS, WARTET_UNFALL_TEXT, WARTET_PANNE_TEXT, WARTET_LISTE_TEXT, FOTO_SPAETER_TEXT, wannText } from "../logic.js";
 import { prepFile } from "../../../lib/files.js";
 import { unfallFotoAn } from "../fotoSchalter.js";
-import { unfallFotoAblegen } from "../foto.js"; import { baustellenHeute } from "../baustelleHeute1223.js";
+import { neueFotoId, unfallFotoAblegen } from "../foto.js"; import { baustellenHeute } from "../baustelleHeute1223.js";
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
 const KAMERA = "M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9Zm3 13a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Zm0-2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z";
@@ -51,7 +51,7 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
     if (laeuft.current) return;
     const fe = unfallFehler(f, jetzt());
     if (fe) return setFehler(fe);
-    laeuft.current = true; setBusy(true); setFehler(null);
+    laeuft.current = true; setBusy(true); setFehler(null); let zurueck = null;
     try {
       // FAUTE-ARBEITSUNFALL-01 (audit 12.11, repli décidé par M1) : PAS DE PHOTO tant que le serveur ne la
       // garde pas derrière lesen.verbandbuch (migration 20261113432250). Un file:* du magasin commun que
@@ -61,12 +61,13 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
       //  AUS : `unfallFotoAn()` est faux, aucun sélecteur n a pu poser `foto`, et `fotoDatei` vaut null —
       //  la ligne du 12.11 à l identique. AN : le binaire part au magasin AVANT l envoi (il n entre jamais
       //  dans la file, n°416) ; sans réseau la déclaration part sans photo et l écran le DIT.
-      const fo = unfallFotoAn() ? await unfallFotoAblegen(foto) : { fotoDatei: null, fotoSpaeter: false };
-      setFotoSpaeter(fo.fotoSpaeter);
+      const fotoId = foto ? neueFotoId() : null; if (foto) zurueck = await arbeitsunfallRepository.vorlegen({ ...f, id: idRef.current, fotoDatei: fotoId });   // Z3 26.12 : une photo est longue à envoyer, l'accident n'attend pas derrière elle ; il la nomme déjà : l'app fermée ici, la photo arrivait seule, sans déclaration (et donc hors du Verbandbuch)
+      const fo = unfallFotoAn() ? await unfallFotoAblegen(foto, { id: fotoId }) : { fotoDatei: null, fotoSpaeter: false };
+      zurueck = null; setFotoSpaeter(fo.fotoSpaeter);
       const r = await arbeitsunfallRepository.meldenOderWarten({ ...f, id: idRef.current, fotoDatei: fo.fotoDatei });
       setFertig(r);
       toast && toast(tt(r && r.wartet ? (r.serverPanne ? WARTET_PANNE_TEXT : WARTET_UNFALL_TEXT) : GESENDET_TEXT) + (fo.fotoSpaeter ? " " + tt(FOTO_SPAETER_TEXT) : ""), (r && r.wartet) || fo.fotoSpaeter ? "warn" : undefined);
-    } catch (e) {
+    } catch (e) { if (zurueck) zurueck();
       setFehler({ feld: "", text: klartextBreit((e && e.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen.")) });
     } finally { laeuft.current = false; setBusy(false); }
   };

@@ -8,6 +8,7 @@
 //  Un mot qui n'est compris ni comme temps, ni comme personne, ni comme chantier n'est PAS avalé : il sort dans `unklar`. Sinon
 //  « demande les heures à Cema » (nom fléchi, inconnu) écrirait à tout le monde.
 // ============================================================
+import { merk } from "./lauf1226.js";
 import { mitGrenze } from "../wortGrenze.js";
 const EIGEN = Object.freeze({ "ß": "s", "ł": "l", "Ł": "l", "ı": "i", "İ": "i", "ø": "o", "đ": "d", "’": "'", "ʼ": "'" });
 /** Même longueur que l'entrée : une place trouvée dans le texte plié est la même dans le texte dit. */
@@ -167,7 +168,8 @@ const abteilungNehmen = (b) => { for (const [de, q] of ABTEILUNG) if (b.nimm(q))
  *  @returns `null` : allemand, ou aucun de ces ordres. Sinon `{ satz, sprache, unklar: [mots] }`.
  *  @param o.namen personnes de l'app ; o.orte chantiers du plan
  */
-export function satzAufDeutsch(roh, { namen = [], orte = [] } = {}) {
+export function satzAufDeutsch(...a) { return merk("satzAufDeutsch", a, () => satzAufDeutschEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function satzAufDeutschEinmal(roh, { namen = [], orte = [] } = {}) {
   const s = txt(roh); if (s.length < 6 || s.length > 600) return null;
   for (const [sprache, L] of Object.entries(S)) { const r = lesen(s, L, namen, orte, sprache); if (r) return { satz: txt(r.satz).replace(/ ([:,])/g, "$1"), sprache, unklar: r.unklar || [] }; }
   return null;

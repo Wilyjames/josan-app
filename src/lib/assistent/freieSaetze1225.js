@@ -4,7 +4,7 @@
 //  Eine Zeile ist eine Frage : jede Gruppe muss im Satz stehen, egal wo ; steht ein Wort aus « nie » darin, gilt die Zeile nicht. Kein ganzer Satz steht hier.
 //  Ein neues Wort für dieselbe Sache kommt in die Gruppe, nicht in eine neue Zeile.
 // ============================================================
-import { merk } from "./lauf1226.js";   // Z2 26.12
+import { ersetzeAlle, kannPassen, satzAnfang } from "./anfang1226.js"; import { anlauf } from "./anlauf1226.js"; import { merk } from "./lauf1226.js";   // Z2 26.12
 import { normalisieren } from "./lesehilfe.js";
 import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js"; import { ALLTAG_ZEILEN, BUERO } from "./freieSaetzeAlltag1225.js"; import { LEITUNG_ZEILEN } from "./freieSaetzeLeitung1225.js"; import { MODUL_ZEILEN } from "./regeln/index.js";
 
@@ -76,7 +76,8 @@ const ZEILEN = [
   ["pers-f18", ["befristet\\w*|unbefristet\\w*", "wer|wie viele|wieviele"], `vertrage?|arbeitsvertrag\\w*|${PERSON}`, { satz: "⇢pers-f18 Welche Verträge sind befristet", nur: ["verwaltung", "chefin", "master"], vor: true }],
   ["sys-f8", ["rechten|rechte|berechtigung\\w*|zugriffsrechte\\w*", "gedreht|geandert|verstellt|geschraubt|angepasst|gefummelt", "wer|was|wann"], "", { satz: "⇢sys-f8 Wer hat Rechte geändert", nur: ["chefin", "master"], vor: true }],
   ["fg-f21", ["gleiche\\w*|selbe\\w*|dasselbe|denselben", "auto|wagen|fahrzeug|bus|kombi", "doppelt|zwei|zweimal|mehrere|eingeteilt|eingeplant"], `${PERSON}|zimmer|bett`, { satz: "⇢fg-f21 Sind Autos doppelt eingeteilt", vor: true }],
-  ["wi-f31", ["gebracht|eingebracht|reingebracht|umgesetzt", `${KUNDE}|infrago|fwd|fsg`], "stunden", { statt: [/^.*$/u, (g) => `Umsatz ${g.replace(/\s+und\s.*$/iu, "")}`], nur: ["chefin", "master", "statistiker"], vor: true }],
+  ["wi-f31", ["gebracht|eingebracht|reingebracht|umgesetzt", `${KUNDE}|infrago|fwd|fsg`], "stunden", { statt: [/^.*$/u, (g) => `Umsatz ${g.replace(/\s+und\s.*$/iu, "")}`], nur: ["chefin", "master", "statistiker", "qm"], vor: true }],
+  ["wi-f35", ["umsatz\\w*|erlos\\w*", `${KUNDE}|infrago|fwd|fsg`, `${MONATSWORT}|diesen monat|dieser monat|letzten monat|letzter monat|vorigen monat`], `stunden|vergleich\\w*|gegen|prozent|anteil|baustelle\\w*|${ORT}|${PERSON}`, { nur: ["chefin", "master", "statistiker", "qm"], vor: true }],   // S2 26.12 : der Monat ist gesagt, also die Zahl dieses Monats, nicht « nenne einen Monat »
   ["wi-f1", ["marge|deckungsbeitrag|rohertrag", "brauch\\w*|will|mocht\\w*|gib|zeig|sag|nenn|wie hoch|was ist"], "mindest\\w*|setz|ander|projekt\\w*", { frage: true }],
   ["pro-f20", ["marge|deckungsbeitrag|gewinn", "projekt", "brauch\\w*|will|mocht\\w*|gib|zeig|sag|nenn"], "mindest\\w*|setz|ander", { frage: true }],
   ["pro-f3", ["stunden", "projekt|p \\d+", MONATSWORT], `${PERSON}|geplant|uberstunden`, { vor: true, nur: ["lnb", "chefin", "master", "projektmanager", "statistiker", "teamleiter", "einsatzleiter"] }],
@@ -246,7 +247,7 @@ function re(q0) { const q = q0.replace(/[äöüß]/gu, (c) => ({ ä: "a", ö: "o
 /** Das Büro mischt englische Wörter hinein (« staffing gaps », « overdue invoices kunde drei »). Nur in einem Satz, der sonst deutsch ist ; ein ganzer englischer Satz geht seinen eigenen Weg. */
 const DENGLISCH = Object.entries({ "staffing gaps?": "offene Posten", "open positions?": "offene Posten", "double[- ]booked": "doppelt eingeplant", "overdue": "überfällige", "invoices": "Rechnungen", "invoice": "Rechnung", "billed|invoiced": "abgerechnet", "orders": "Aufträge", "changed": "geändert", "booked": "eingeplant", "incidents?": "Unfall", "reports?": "Bericht", "rental": "Miete", "deadline": "Frist", "shifts": "Schichten", "shift": "Schicht", "schedule": "Plan", "staff": "Leute", "pending": "offen", "approved": "genehmigt", "missing": "fehlt", "expenses": "Spesen", "revenue": "Umsatz", "overtime": "Überstunden", "quotes?": "Angebot", "supplier": "Lieferant", "delivered": "geliefert", "headcount": "Zahl der Mitarbeiter", "sick": "krank", "available": "frei", "clients?": "Kunde", "gaps?": "Lücken" }).map(([w, d]) => [new RegExp(`\\b(?:${w})\\b`, "giu"), d]);
 const DEUTSCH = /(?:^|\s)(?:der|die|das|den|dem|ist|sind|hat|haben|wer|was|wann|wo|wie|welche\w*|noch|nicht|von|vom|bei|am|im|für|und|gibt|schon|kunde|diese|nächste|letzte)(?=\s|[,.?!]|$)/iu, ENGLISCH = /(?:^|\s)(?:the|who|what|which|when|where|is|are|has|have|does|how|for|of)(?=\s)/iu;
-const denglisch = (t) => (DEUTSCH.test(t) && !ENGLISCH.test(t) ? DENGLISCH.reduce((x, [r, d]) => x.replace(r, d), t) : t);
+const denglisch = (t) => (DEUTSCH.test(t) && !ENGLISCH.test(t) ? ersetzeAlle(DENGLISCH, t) : t);
 /** « Es tut mir leid, dass ich so spät noch frage, aber … », « Morgen Wily, … » : Höflichkeit und Gruß sind keine Zeit und kein Auftrag. */
 const HOEFLICH = [/^\s*(?:guten\s+)?(?:morgen|moin|morjen|abend|tag|servus|hallo|hey)[,!]?\s+(?:wily|josan)\b[,!:.]*\s+(?=\S+\s+\S)/iu, /^\s*(?:es tut mir leid|tut mir leid|entschuldig\p{L}*|verzeih\p{L}*|sorry|pardon)(?=[\s,])[^?]*?,\s*(?:aber\s+)?(?=(?:wer|was|wann|wo|wie|welche\p{L}*|ist|sind|hat|haben|gibt|kann|können|darf|muss|bis|ab|warum)\s)/iu, /^\s*(?:mir ist (?:gerade )?entfallen|ich (?:bin|bin mir) (?:gerade )?nicht sicher|der kunde möchte es genau wissen|ich weiß es nicht mehr)\s*,\s*(?=\S+\s+\S)/iu];
 const TAUSCH = [[/(^|\s)(kombi|bus|kastenwagen|kleinwagen|transporter|sprinter|pritsche)\s+(?:\d{1,3}|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)[\s,]+(?:äh+m?[\s,]+)?(?:nein|nee|ne|quatsch|äh+m?)[\s,]+(?:(?:der|den|dem)\s+)?(\d{1,3}|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)(?![\p{L}\d.:]|\s*(?:uhr|euro|€|km|liter|stunden|tage))/giu, "$1$2 $3"], [/^.*?\b(?:von|in|für|bei)\s+(\S+(?:\s\S+)?)\s+und\s+vergleich\p{L}*\s+(?:sie|das|die|ihn|es)\s+(?:dann\s+|danach\s+)?mit\s+(?=\S)/iu, "Vergleiche $1 mit "], [/\bwär(?:e|en)?\b(?=.*\b(?:frei|verfügbar)\b)/giu, "ist"], [/\b(?:des|dit|dat|det|dös)\s+(jahr|monat|woche)\b/giu, (g, w) => `${/woche/iu.test(w) ? "diese" : /monat/iu.test(w) ? "diesen" : "dieses"} ${w}`], [/\b(?:seinen|ihren|den)\s+letzten\s+freien\s+tag\b/giu, "zuletzt frei"], [/\b(quartal)\b(.*)\b((?:zum|dem|mit dem|gegen das)\s+(?:ersten|zweiten|dritten|vierten))(?!\s+quartal)(?=$|[\s?.!,])/giu, "$1$2$3 Quartal"], [/\b(?:dieses|das) jahr mehr als (?:fünf ?und ?zwanzig|25)\b/giu, "dieses Jahr mehr Umsatz als 2025"], [/\bzwischen (?:de[nr]?|die|da) jahr(?:e[nr]?)?(?![\p{L}])/giu, "zwischen den Jahren"], [/\bzwischen den tagen\b/giu, "zwischen den Jahren"], [/\btop (zwei|drei|vier|fünf|zehn)\b/giu, (_, z) => `top ${{ zwei: 2, drei: 3, vier: 4, "fünf": 5, zehn: 10 }[z.toLowerCase()]}`], [/\btop (\d+) kunde\b/giu, "top $1 Kunden"]];
@@ -266,7 +267,7 @@ function projektKlar(t, woerter) {
   return t;
 }
 export const geglaettet = (text, woerter = null) => merk("glatt", [text, woerter], () => projektKlar(geglaettetOrt(text, woerter), woerter));
-const geglaettetOrt = (text, woerter = null) => ortKlar(TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(jahrDazu(text), woerter))))), woerter);
+const geglaettetOrt = (text, woerter = null) => ortKlar(ersetzeAlle(TAUSCH, denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(jahrDazu(text), woerter))))), woerter);
 
 const teile = (l) => new Set((l || []).flatMap((n) => flach(n).trim().split(" ")).filter((w) => w.length > 2 && !/^\d+$/.test(w)));
 /** « von übungsblick zur baustelle » : das eigene Wort eines Hauses reicht ; ein Wort, das auch Person, Baustelle oder Kunde ist, nicht. */
@@ -280,11 +281,11 @@ function zeichen(text, woerter) {
   if (/\?/.test(String(text))) f += "? "; if (wen.length) f += `${PERSON} `; if (da.size > 1 && wen.length > 1) f += "PERSON2 "; if (kunde) f += `${KUNDE} `; if (haus || hausTeil(w, f)) f += `${HAUS} `; if ([...teile(w.baustellen)].some((x) => x.length > 4 && !/^(?:bahnhof|strecke|tunnel|gleis|brucke|baustelle)$/.test(x) && f.includes(` ${x} `))) f += `${ORT} `;
   return f;
 }
-const passt = (z, f) => z.muss.every((r) => r.test(f)) && !(z.nie && z.nie.test(f));
+const passt = (z, f, g) => z.muss.every((r) => kannPassen(r, g) && r.test(f)) && !(z.nie && kannPassen(z.nie, g) && z.nie.test(f));
 /** → « ⇢Frage Satz » oder null. */
 export function freieFrage(text, woerter = null, drole = null, nurVor = false) {
   const t = String(text == null ? "" : text).trim(); if (!drole || t.length < 6 || t.length > 260 || t.startsWith("⇢")) return null;
-  const f = zeichen(t, woerter), z = ZEILEN.find((x) => (!nurVor || x.vor) && (!x.nur || x.nur.includes(drole)) && passt(x, f)); if (!z) return null;
+  const f = zeichen(t, woerter), g = satzAnfang(f), z = ZEILEN.find((x) => (!nurVor || x.vor) && (!x.nur || x.nur.includes(drole)) && passt(x, f, g)); if (!z) return null;
   if (z.satz) return z.satz;
   return `⇢${z.id} ${z.dazu ? `${z.dazu} ` : ""}${z.statt ? t.replace(z.statt[0], z.statt[1]).replace(/\s+/g, " ").trim() : t}`;
 }
@@ -295,7 +296,7 @@ export const rohVon = (t) => ROH.get(t) || t;
 export function eigeneFrage(text, woerter = null, drole = null) {
   const t = String(text == null ? "" : text).trim(); if (!drole || t.length < 6 || t.length > 260 || t.startsWith("⇢")) return null;
   if (BEFIEHLT.test(t) && !DOCH_FRAGE.test(t)) return null;   // « Tausch das Auto der Fahrt … gegen den Kombi 4 » ist ein Auftrag, auch mit allen Wörtern einer Frage
-  const l = EIGENE.filter((x) => !x.nur || x.nur.includes(drole)), f = l.length ? zeichen(t, woerter) : "", z = l.find((x) => passt(x, f)); if (!z) return null;
+  const l = EIGENE.filter((x) => !x.nur || x.nur.includes(drole)), f = l.length ? zeichen(t, woerter) : "", g = satzAnfang(f), z = l.find((x) => passt(x, f, g)); if (!z) return null;
   const kern = z.statt ? t.replace(z.statt[0], z.statt[1]) : t, e = `⇢${z.id} ${z.vorn ? `${z.vorn} ` : ""}${kern.replace(/[?!.\s]*$/u, "").replace(/\s+/g, " ")}${z.rest ? ` ${z.rest}` : ""}`; if (ROH.size > 60) ROH.clear(); ROH.set(e, kern); return e;
 }
 /** Diese Sätze klingen für den Leser der Aufträge wie einer (« bestellung … gekommen oder nicht » bestellte nach) : sie fragen nur. Ohne die Namen gelesen : jedes Wort darf der Name sein. */
@@ -314,3 +315,4 @@ const ORD_NACKT = new RegExp(`(,\\s*)(${ORD_KURZ.join("|")})[rn]?\\s+(?=(?:${MON
 const tagWorte = (t0) => { const t = String(t0).replace(ORD_NACKT, (g, v, o) => `${v}am ${ORD_KURZ.indexOf(o.toLowerCase()) + 1}. `).replace(ORD_LOSE, (g, v, an, o1, w, o2) => `${v}${an ? "am" : w} ${ORD_KURZ.indexOf((o1 || o2).toLowerCase()) + 1}. `); return tagWorteStreng(t); };   // A5 25.12 : « ab vierte januar », « an erste januar »
 const tagWorteStreng = (t) => (new RegExp(`\\b(?:am|vom|zum|den)\\s+(?:${ORDNUNG.join("|")})\\s+(?:${MONATE})(?![\\p{L}])`, "iu").test(t) ? t.replace(new RegExp(`\\b(am|vom|zum|den)\\s+(${ORDNUNG.join("|")})(?![\\p{L}])(?!\\s+(?!(?:${MONATE})(?![\\p{L}]))\\p{Lu})`, "giu"), (g, v, w) => `${v} ${ORDNUNG.indexOf(w.toLowerCase()) + 1}.`) : t);
 export const verbessert = (text) => BESSER.reduce((t, r) => t.replace(r, (g, a, mitte, b) => `${/^\d{1,2}\.$/u.test(b) && /\p{L}/u.test(a) ? `${b} ${a.replace(/^\d{1,2}\.\s?/u, "")}` : b}${mitte}`), tagWorte(String(text == null ? "" : text))).replace(/,?\s*\bnicht\s+(?:der|die|das|den)\s+(?:von|vom|am)\s+[^,]{2,20},\s*sondern\s+(?:der|die|das|den)\s+(?=von|vom|am)/giu, " ");
+anlauf([ZEILEN, HOEFLICH, TAUSCH, BESSER, DENGLISCH]);   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)
