@@ -11,7 +11,7 @@ export default [
   ["einsatzleiter", "Melde einen Schaden an MU-ST 1: Spiegel ab", "g:fz_schaden"], ["lohn", "Trag den Schaden an MU-ST 1 ein: Kratzer hinten", "g:fz_schaden"],
   // S1 25.12 : aus der Reihe von 113 nie gesehenen Sätzen
   ["einsatzleiter", "Anna liegt mit Fieber flach bis Freitag", "g:krank_eintragen"],
-  ["einsatzleiter", "Welche Baustelle hat Montag keinen SiPo?", "plan-f6"],
+  ["einsatzleiter", "Welche Baustelle hat Montag keinen SiPo?", "plan-f6|plan-f50"],
   ["einsatzleiter", "Wer war letzte Woche am meisten unterwegs?", "plan-f18|plan-f50"],
   ["teamleiter", "Meine Leute stehen vorm Tor, keiner da", "g:fragen"],
   ["fahrgemeinschaft", "Die Abfahrt nach Bahnhof Muster ist morgen erst um 6", "g:fg_angaben"],

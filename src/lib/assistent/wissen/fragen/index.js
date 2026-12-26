@@ -169,7 +169,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   if (!ma && f && !f.person && !f.offen && !(Lx && Lx.ohnePerson) && EIGENES.test(flach(roh)) && MIT_PERSON.has(f.id === "pers-f6" ? "pers-f33" : f.id)) {   // S1 25.12 : « mein Urlaub » aus dem Büro meint den, der fragt, nie die Liste aller
     const ich = txt(kontext && kontext.person && kontext.person.name), n = ich && woerter.personen.find((p) => flach(p) === flach(ich)); if (n) { f.person = n; f.unbekannt = null; if (f.id === "pers-f6") f.id = "pers-f33"; } else if (ich && woerter.personen.length) return personAntwort("Zu deinem Konto finde ich keine Personalakte. Deshalb kann ich dir deine eigenen Daten nicht zeigen. Frag die Verwaltung.");
   }
-  if (!ma && f && f.id !== "koo-f7" && !(Lx && Lx.ohnePerson) && !f.person && !f.offen && FUERWORT.test(roh)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
+  if (!ma && f && f.id !== "koo-f7" && !(Lx && Lx.ohnePerson) && !f.person && !f.offen && FUERWORT.test(roh) && !/^\s*(?:und\s+)?wer\b.+\b(?:u|und)\s+(?:was|wann|wo|wie\w*|warum|womit)\b.+\b(?:er|sie)\b/i.test(roh)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
     const alt = vorher || welt.fragenVorher; if (alt && alt.person) { f.person = alt.person; f.unbekannt = null; } else if (!alt || !["fahrzeug", "artikel", "kunde", "baustelle", "haus"].some((k) => alt[k])) return personAntwort("Wen meinst du? Schreib bitte den Namen.");
   }
   if (!f || !LESER[f.id]) return null;

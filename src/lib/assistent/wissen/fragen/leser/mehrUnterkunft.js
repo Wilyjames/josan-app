@@ -78,6 +78,11 @@ export const MEHR_UNTERKUNFT = {
       const l = H.filter((u) => unterkunftStatus(u, liste(x.q.unterkunft.zuordnungen), mittag(tag)) !== "Beendet").map((u) => ({ u, k: monatsKostenAm(u, x.q.unterkunft.vertraege, mittag(tag)), p: +u.plaetze || 0 })).filter((e) => e.k > 0), bett = (e) => e.k / tage / e.p, mit = l.filter((e) => e.p), summe = mit.reduce((s, e) => s + e.k, 0), betten = mit.reduce((s, e) => s + e.p, 0);
       if (!l.length) return satz(`${monatWort(mk)}: Es sind keine Kosten eingetragen.`, [], { ziel: UK });
       const zeile = (e) => `${txt(e.u.name)}: ${euro(e.k / tage)} je Nacht für das Haus${e.p ? `, ${euro(bett(e))} je Bett` : ""}`;
+      const spitze = /teuerst|billigst|günstigst|guenstigst/.exec(txt(x.f.roh || x.f.text).toLowerCase());
+      if (spitze && mit.length > 1) {   // Z0 k40 : das teuerste Bett ist nicht das teuerste Haus
+        const teuer = spitze[0] === "teuerst", monat = (e) => Math.round((e.k / e.p) * 100) / 100, r = [...mit].sort((a, b) => (teuer ? monat(b) - monat(a) : monat(a) - monat(b))), vorn = r.filter((e) => monat(e) === monat(r[0])), wie = teuer ? "Am teuersten" : "Am günstigsten";
+        return satz(vorn.length === r.length ? `Alle ${r.length} Unterkünfte kosten je Bett gleich viel: ${euro(monat(r[0]))} im Monat.` : `${wie} je Bett: ${vorn.map((e) => txt(e.u.name)).join(" und ")} mit ${euro(monat(r[0]))} im Monat.`, r.map((e) => ({ text: `${txt(e.u.name)}: ${euro(monat(e))} je Bett im Monat, ${euro(bett(e))} je Nacht`, ziel: UK })), { ziel: UK, max: 20, grenze: "Gerechnet: Kosten im Monat geteilt durch alle Betten, auch die leeren." });
+      }
       return satz(l.length === 1 ? `${zeile(l[0])}.` : betten ? `${monatWort(mk)}: im Schnitt ${euro(summe / tage / betten)} je Bett und Nacht.` : `${monatWort(mk)}: ${euro(l.reduce((s, e) => s + e.k, 0) / tage)} je Nacht für alle Häuser.`, l.length === 1 ? [] : [...l].sort((a, b) => b.k - a.k).map((e) => ({ text: zeile(e), ziel: UK })), { ziel: UK, max: 20, grenze: `Gerechnet: Kosten im Monat geteilt durch ${tage} Nächte und alle Betten, auch die leeren.` });
     },
   },
