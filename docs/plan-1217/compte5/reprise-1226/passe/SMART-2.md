@@ -193,3 +193,8 @@ Reçues par COORD, sauf les dernières. Les phrases entre « » sont telles qu'e
 - Un clone `--filter=blob:none` : un essai qui lance `git blame` ou `git log` sur App.jsx télécharge tout l'historique (8 Go). `c2-regles-ecran-app-1219` ne se joue donc pas ici.
 - Wily lit la ville de deux façons : par le moteur de la ville s'il est prêt (nombre entier), sinon seul. Le serveur n'ouvre « alles lesen » qu'au moteur : ne pas copier son en-tête dans la lecture de Wily.
 - Au banc, `faketime` met tout (ville comprise) au mercredi ; l'horloge de Playwright seule n'atteint pas le moteur de la ville.
+
+## État du 26.12., 18:00
+**Fait et poussé** : `f29db6718a05a9d5edc29ba1203eef341c0e5693` (`c4/smart-2-instrumente-1226`), ligne « À poser » écrite. Fristen, Mehrkosten, Erfahrung et Autopilot : ville = Wily chez les 15 profils. La ville dit 12, comme Wily. `direkt/teile/zahlen.js` calcule maintenant avec les Nachweise.
+**Comment** : `josan/werte1226.js` prend les faits comme la page, `instrumente1226.js` donne la phrase. L'essai fait tourner le code servi par la page à côté : si la page change KOSTEN, ANFAHRT ou VORAUSK, il devient rouge, et il faut suivre dans `werte1226.js`.
+**Reste** : formulaires « Check-in korrigieren » et « Schulung » (il faut un message dans le Postfach du banc) ; effet net et priorité par profil du Leitstand ; Dimension « Zwilling » ; « Zusagen nachziehen » au catalogue ; « Ziel → Plan » ; Autopilot 0 puis 8 au tout début du banc, cause pas cherchée.

@@ -26,3 +26,27 @@ App construite sur `c4/zug67-stand-1355` @ 5066799f4a2, clés de production du 2
 - Une vraie clôture n'a pas été touchée : tout s'est passé dans le banc.
 
 Outils : `compte5/reprise-1226/outils/Z4/lohn/` (`jw3`, `mf3`, `pf3`, `nach`, `stat`, `pruef.py`).
+
+## Suite : ce qui change au 1er janvier 2027 (branche `c4/z4-minijob-2027-1226`)
+
+Monde d'essai : un Minijob à 40 heures et 16 € (640 €). Trois passages entiers, fermeture du mois comprise : écran, PDF, Excel, CSV et DATEV, aucun écart.
+
+| Mois | Clé `lohn:minijob_grenze_2027_1226` | Minijob payé | Reste, sur le compte AZK | Somme Brutto / Auszahlung |
+|---|---|---|---|---|
+| Janvier 2027 | allumée | 632,96 | 7,04 | 18.583,46 / 19.639,46 |
+| Janvier 2027 | éteinte | 602,88 | 37,12 | 18.553,38 / 19.609,38 |
+| Décembre 2026 | allumée | 600,00, comme avant | 0 | 18.189,38 / 19.245,38 |
+
+Le compte AZK se tient en centièmes d'heure : le montant payé reste donc quelques centimes sous 633 €, jamais au-dessus. Une limite de décembre dépassée (603 €) est couverte par un essai de calcul, pas par le monde entier.
+
+| Nombre | 2026 | Dès le 01.01.2027 | Source | Où le changer |
+|---|---|---|---|---|
+| Minijob, par mois | 603 € | 633 € | Minijob-Zentrale (par la recherche : la page elle-même répondait 503 le 26.12.) ; se calcule aussi : 14,60 × 130 / 3 | Lohn (automatisch) › Einstellungen › « Minijob-Grenze (je Monat) » |
+| Mindestlohn, par heure | 13,90 € | 14,60 € | § 1 MiLoV5, gesetze-im-internet.de | même écran, « Gesetzlicher Mindestlohn (je Stunde) » |
+
+- **Le Mindestlohn ne se réglait pas** (« Anbindung folgt »). Avec la clé `lohn:mindestlohn_hinweis_1226`, il se règle avec une date, et le taux trop bas le dit dans « Stundenlöhne », un mois avant. Il ne change aucun salaire.
+- **« Speichern » restait gris** quand on calculait la Vorschau avant de cocher la case. Réparé, sans clé.
+- **Congés reportés** : la phrase dit que l'Übertrag reste, sauf avertissement avant le 01.04. Les nombres sont les mêmes (24 + 24 = 48 jours dans l'essai).
+- Si quelqu'un a déjà mis à la main une Minijob-Grenze, elle passe devant et reste valable en janvier : à regarder avant la paie.
+
+Images : `compte5/reprise-1226/bilder-Z4/`. Outils : `outils/Z4/lohn/` (`ml.mjs`, `mj.sh`, `pruef-mj.py`).

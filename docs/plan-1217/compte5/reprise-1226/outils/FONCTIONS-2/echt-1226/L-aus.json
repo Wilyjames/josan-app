@@ -1,0 +1,428 @@
+[
+ {
+  "id": "ta00",
+  "datei": "ta006.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin krank bis. Montate.",
+  "bulle": "Ich bin krank bis. Montate.",
+  "antwort": "Krank melden Noch nicht gesendet. Drück auf „Ja“. Antrag Krankmeldung Zeitraum 26.12.2026 Deine Schichten in dieser Zeit keine geplant Die Krankmeldung vom Arzt reichst du unter Anträge nach. Nach deinem „Ja“: Die Krankmeldung senden; das Büro bekommt sofort Bescheid Ja Nein",
+  "rufe": 0,
+  "ms": 3201,
+  "nachSprechen": 31
+ },
+ {
+  "id": "tb01",
+  "datei": "tb013.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Dem Büro schreiben",
+   "Ja, stimmt",
+   "Nein, noch einmal",
+   "Was ist heute meine Schicht?"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:57 Falls du damit etwas melden oder ändern wolltest: Es ist noch nichts geändert. Ich habe gehört: „Willen muss ich heute arbeiten“ Stimmt das? Dem Büro schreiben Ja, stimmt Nein, noch einmal Oder meinst du Was ist heute meine Schicht?",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "tp00",
+  "datei": "tp006.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Krank melden Noch nicht gesendet. Drück auf „Ja“. Antrag Krankmeldung Zeitraum 26.12.2026 Deine Schichten in dieser Zeit keine geplant Die Krankmeldung vom Arzt reichst du unter Anträge nach. Nach deinem „Ja“: Die Krankmeldung senden; das Büro bekommt sofort Bescheid Ja Nein",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "tp01",
+  "datei": "tp013.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Dem Büro schreiben",
+   "Ja, stimmt",
+   "Nein, noch einmal",
+   "Was ist heute meine Schicht?"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:57 Falls du damit etwas melden oder ändern wolltest: Es ist noch nichts geändert. Ich habe gehört: „Wir lernen muss ich heute arbeiten“ Stimmt das? Dem Büro schreiben Ja, stimmt Nein, noch einmal Oder meinst du Was ist heute meine Schicht?",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "tq00",
+  "datei": "tq000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:57 Zu Wim kann ich dir nichts sagen. Ich antworte dir nur zu dir selbst.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "tq00",
+  "datei": "tq007.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Dem Büro schreiben",
+   "Ja, stimmt",
+   "Nein, noch einmal",
+   "Was ist heute meine Schicht?"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:57 Falls du damit etwas melden oder ändern wolltest: Es ist noch nichts geändert. Ich habe gehört: „Von ist meine Nächster Schicht“ Stimmt das? Dem Büro schreiben Ja, stimmt Nein, noch einmal Oder meinst du Was ist heute meine Schicht?",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "tq01",
+  "datei": "tq016.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:57 Morgen hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Musterstadt Gbf, Sakra",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xa00",
+  "datei": "xa000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:57 Deine nächste Schicht ist am Montag, 28.12.2026, 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Dienstag, 29.12.2026: 07:00–15:00, Musterstadt Gbf, Sakra Mittwoch, 30.12.2026: 07:00–15:00, Musterstadt Gbf, Sakra",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xa00",
+  "datei": "xa005.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:58 Deine Lohnabrechnung ist noch nicht da. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xa01",
+  "datei": "xa013.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich hatte einen Unfall",
+   "Nein, wie gehört: „Ich hatte einen kleinen Unfall.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:58 Ich habe dich nicht gut verstanden. Meinst du …? Ich hatte einen Unfall Nein, wie gehört: „Ich hatte einen kleinen Unfall.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xa01",
+  "datei": "xa014.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Das Auto hat einen Schaden",
+   "Nein, wie gehört: „Das Auto hat eine Bele.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:58 Ich habe dich nicht gut verstanden. Meinst du …? Das Auto hat einen Schaden Nein, wie gehört: „Das Auto hat eine Bele.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xb00",
+  "datei": "xb009.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:58 Heute hast du keine Schicht.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xb01",
+  "datei": "xb013.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich hatte einen Unfall",
+   "Nein, wie gehört: „Ich hatte einen kleinen Unfall.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:58 Ich habe dich nicht gut verstanden. Meinst du …? Ich hatte einen Unfall Nein, wie gehört: „Ich hatte einen kleinen Unfall.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xb01",
+  "datei": "xb014.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Das Auto hat einen Schaden",
+   "Nein, wie gehört: „Das Auto hat eine Bolle.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:58 Ich habe dich nicht gut verstanden. Meinst du …? Das Auto hat einen Schaden Nein, wie gehört: „Das Auto hat eine Bolle.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xb01",
+  "datei": "xb016.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:58 Morgen hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Musterstadt Gbf, Sakra Oder meinst du Welches Auto habe ich?",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xp00",
+  "datei": "xp009.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich möchte meine Stunden heute eintragen",
+   "In meinen Stunden fehlt der heute"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:58 Meinst du „Ich möchte meine Stunden heute eintragen“ oder „In meinen Stunden fehlt der heute“? Ich möchte meine Stunden heute eintragen In meinen Stunden fehlt der heute",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xp01",
+  "datei": "xp013.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich hatte einen Unfall",
+   "Nein, wie gehört: „Ich hatte einen kleinen Unfall.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:59 Ich habe dich nicht gut verstanden. Meinst du …? Ich hatte einen Unfall Nein, wie gehört: „Ich hatte einen kleinen Unfall.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xp01",
+  "datei": "xp014.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Das Auto hat einen Schaden",
+   "Nein, wie gehört: „Das Auto hat eine Bolle.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:59 Ich habe dich nicht gut verstanden. Meinst du …? Das Auto hat einen Schaden Nein, wie gehört: „Das Auto hat eine Bolle.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xq01",
+  "datei": "xq013.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich hatte einen Unfall",
+   "Nein, wie gehört: „Ich hatte einen kleinen Unfall.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:59 Ich habe dich nicht gut verstanden. Meinst du …? Ich hatte einen Unfall Nein, wie gehört: „Ich hatte einen kleinen Unfall.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xq01",
+  "datei": "xq014.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Das Auto hat einen Schaden",
+   "Nein, wie gehört: „Das Auto hat eine Bölle.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:59 Ich habe dich nicht gut verstanden. Meinst du …? Das Auto hat einen Schaden Nein, wie gehört: „Das Auto hat eine Bölle.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xk01",
+  "datei": "xk013.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich hatte einen Unfall",
+   "Nein, wie gehört: „Ich hatte einen kleinen Unfall.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:59 Ich habe dich nicht gut verstanden. Meinst du …? Ich hatte einen Unfall Nein, wie gehört: „Ich hatte einen kleinen Unfall.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xk01",
+  "datei": "xk014.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Das Auto hat einen Schaden",
+   "Nein, wie gehört: „Das Auto hat eine Bühle.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:59 Ich habe dich nicht gut verstanden. Meinst du …? Das Auto hat einen Schaden Nein, wie gehört: „Das Auto hat eine Bühle.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "da00",
+  "datei": "da008.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:59 Im November 2026 hast du 165,5 Stunden. 21 geleistete Schichten",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "da01",
+  "datei": "da012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich komme zu spät",
+   "Nein, wie gehört: „Ich komme seit Minuten zu spät.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 16:59 Ich habe dich nicht gut verstanden. Meinst du …? Ich komme zu spät Nein, wie gehört: „Ich komme seit Minuten zu spät.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "db01",
+  "datei": "db012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich komme zu spät",
+   "Nein, wie gehört: „Ich komme zehn Minuten zu spät.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:00 Ich habe dich nicht gut verstanden. Meinst du …? Ich komme zu spät Nein, wie gehört: „Ich komme zehn Minuten zu spät.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "dp01",
+  "datei": "dp012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich komme zu spät",
+   "Nein, wie gehört: „Ich komme zu einem Minuten zu spät.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:00 Ich habe dich nicht gut verstanden. Meinst du …? Ich komme zu spät Nein, wie gehört: „Ich komme zu einem Minuten zu spät.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "dq01",
+  "datei": "dq012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich komme zu spät",
+   "Nein, wie gehört: „Ich komme zu einem Minuten zu spät.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:00 Ich habe dich nicht gut verstanden. Meinst du …? Ich komme zu spät Nein, wie gehört: „Ich komme zu einem Minuten zu spät.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "dk00",
+  "datei": "dk003.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:00 Wie viel Urlaub du hast, ist noch nicht eingetragen. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "dk01",
+  "datei": "dk011.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ja, stimmt",
+   "Nein, noch einmal"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:00 Ich habe gehört: „Von werde ich morgen abgeholt“ Stimmt das? Ja, stimmt Nein, noch einmal",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "dk01",
+  "datei": "dk012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich komme zu spät",
+   "Nein, wie gehört: „Ich komme sen Minuten zu spät.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:00 Ich habe dich nicht gut verstanden. Meinst du …? Ich komme zu spät Nein, wie gehört: „Ich komme sen Minuten zu spät.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ }
+]
