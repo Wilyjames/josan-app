@@ -38,6 +38,7 @@ const BETRAG_OHNE = /(^|\s)(\d{1,5},\d{2})(?![\d.,:])(?!\s*(?:%|uhr|std|stunden?
 
 /** A5 25.12.2026 : « Jan von der Probe » machte aus « wo ist der Bus » « wo ist ⟦P1⟧ Bus » : diese Wörter stehen in jedem Satz und nennen niemanden. */
 const NAMENS_WORT = /^(?:der|die|das|den|dem|des|von|vom|van|zum|zur|und|auf|aus|ter|ten|del|dos)$/iu;
+const EINFACH = /^[\t\n\r -\u017E⟦⟧„“”‚‘’–—…€]*$/u;
 /**
  *  La phrase, sans ce qui est à la maison.
  *  @param text    la phrase de l'utilisateur
@@ -79,9 +80,13 @@ export function pseudonymisieren(text, woerter = null) {
   dazu(w.kunden, "K", false);
   // Le plus long d'abord : « Musterstadt Hbf » avant « Musterstadt ».
   namen.sort((a, b) => b.s.length - a.s.length);
+  // Z2 26.12 (Tempo) : je Satz wurden 600 Suchmuster gebaut, fast alle ohne Treffer. Steht das erste Wort des Namens nicht im Satz, kann das Muster nicht treffen.
+  //  Nur bei Buchstaben, deren Klein- und Großform eins zu eins gehören ; sonst (« ſ », Griechisch, Kyrillisch) sucht das Muster wie bisher : ein Name geht nie durch, weil schneller gesucht wurde.
+  const klar = EINFACH.test(t); let klein = t.toLowerCase();
   for (const { s, art } of namen) {
+    if (klar && EINFACH.test(s) && !klein.includes(s.toLowerCase().split(/\s+/)[0])) continue;
     const re = new RegExp(`(^|[^\\p{L}\\d⟦])(${ersetzbar(s)})(?=$|[^\\p{L}\\d])`, "giu");
-    t = t.replace(re, (_m, vor, hit) => vor + jetonFuer(art, hit));
+    t = t.replace(re, (_m, vor, hit) => vor + jetonFuer(art, hit)); klein = t.toLowerCase();
   }
   return { text: t, karte };
 }
