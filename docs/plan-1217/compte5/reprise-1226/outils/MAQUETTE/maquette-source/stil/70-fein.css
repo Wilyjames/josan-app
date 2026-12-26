@@ -1,0 +1,72 @@
+/* Plattform Smart + Wily — das Gespräch, feine Fassung (Chef, 24.12.: « zu viele Bilder, ich will etwas Feines »).
+   Kein Bild. Eine Spalte, viel Luft, feine Linien. Wilys Satz in der Schrift der App (Chef : « il faut la changer cette police »). Gold nur für das Ja und das Senden. */
+.wp{--f-gold:#D3BE86;--f-rosa:var(--wp-eilt)}
+.wp[data-thema="dunkel"]{--f-gold:#7F6D42}
+.wp .wp-f{flex:1 0 auto;display:flex;flex-direction:column;width:min(792px,calc(100% - 48px));margin:30px auto 0}
+.wp .wp-f-ich{align-self:flex-end;max-width:min(520px,84%);padding:11px 19px;border-radius:21px;background:color-mix(in srgb,var(--wp-tinte) 6.5%,transparent);font-size:16px;line-height:1.45;letter-spacing:-.012em}
+.wp .wp-f-antwort{margin:30px 0 40px}
+.wp .wp-f-satz{font-size:28px;font-weight:600;line-height:1.24;letter-spacing:-.034em;text-wrap:balance}
+.wp .wp-f-zeilen{margin-top:24px;border-top:1px solid var(--wp-linie)}
+.wp .wp-f-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;min-height:72px;border-bottom:1px solid var(--wp-linie)}
+.wp .wp-f-zeile > div{display:grid;gap:3px;min-width:0}
+.wp .wp-f-zeile b{font-size:16px;font-weight:600;letter-spacing:-.018em}
+.wp .wp-f-zeile div span{color:var(--wp-neben);font-size:14px;line-height:1.4}
+.wp .wp-f-zeile em{color:var(--f-rosa);font-size:14.5px;font-style:normal;font-weight:600;letter-spacing:-.012em}
+.wp .wp-f-tat{min-height:36px;padding:0 16px;border:1px solid var(--linie-stark);border-radius:10px;font-size:13.5px;font-weight:550;transition:background .18s,border-color .18s}
+.wp .wp-f-tat:hover{background:var(--wp-flaeche);border-color:var(--f-gold)}
+.wp .wp-f-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;margin-top:12px;color:var(--wp-blass);font-size:13px}
+.wp .wp-f-links{display:flex;align-items:center;gap:4px;margin-right:-8px}
+.wp .wp-f-links button:not(.wp-f-ic){min-height:34px;padding:0 9px;border-radius:8px;color:var(--wp-neben);font-size:13px;font-weight:550}
+.wp .wp-f-links button:hover,.wp .wp-f-ic:hover{color:var(--wp-tinte);background:color-mix(in srgb,var(--wp-tinte) 5%,transparent)}
+.wp .wp-f-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;color:var(--wp-neben)}
+
+/* das Ja : eine weiße Fläche, eine feine Goldlinie, ein goldener Knopf */
+.wp .wp-f-ja{margin:26px 0 8px;padding:28px 32px 28px;border:1px solid var(--f-gold);border-radius:20px;background:var(--wp-flaeche)}
+.wp .wp-f-ueber{color:var(--wp-gold);font-size:13.5px;font-weight:600;letter-spacing:-.005em}
+.wp .wp-f-ja h2{margin-top:9px;font-size:22px;font-weight:600;line-height:1.28;letter-spacing:-.029em;text-wrap:balance}
+.wp .wp-f-ja dl{margin:20px 0 0}
+.wp .wp-f-ja dl div{display:grid;grid-template-columns:136px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--wp-linie);font-size:15px;line-height:1.45}
+.wp .wp-f-ja dt{color:var(--wp-neben)}
+.wp .wp-f-ja dd{margin:0;font-weight:500;letter-spacing:-.012em}
+.wp .wp-f-taten{display:flex;align-items:center;gap:6px;margin-top:16px}
+.wp .wp-f-gold{min-height:44px;margin-right:6px;padding:0 24px;border-radius:12px;background:var(--wp-akzent);color:var(--wp-auf-akzent);font-size:15px;font-weight:620;letter-spacing:-.012em;transition:filter .18s}
+.wp .wp-f-gold:hover{filter:brightness(1.05)}
+.wp .wp-f-still{min-height:44px;padding:0 14px;border-radius:12px;color:var(--wp-neben);font-size:14.5px;font-weight:550}
+.wp .wp-f-still:hover{background:color-mix(in srgb,var(--wp-tinte) 5%,transparent);color:var(--wp-tinte)}
+.wp .wp-f-fertig{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin:26px 0 8px;padding:18px 14px 18px 0;border-block:1px solid var(--wp-linie)}
+.wp .wp-f-haken{display:grid;place-items:center;width:32px;height:32px;border:1px solid color-mix(in srgb,var(--wp-gut) 40%,transparent);border-radius:50%;color:var(--wp-gut)}
+.wp .wp-f-fertig div{display:grid;gap:3px}
+.wp .wp-f-fertig b{font-size:16px;font-weight:600;letter-spacing:-.018em}
+.wp .wp-f-fertig div span{color:var(--wp-neben);font-size:14px}
+
+.wp .wp-f-unten{flex:none;width:min(792px,calc(100% - 48px));margin:26px auto 30px}
+.wp .wp-f-weiter{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 14px 2px}
+.wp .wp-f-weiter a{display:inline-flex;align-items:center;min-height:30px;color:var(--wp-neben);font-size:14px;font-weight:520;letter-spacing:-.008em}
+.wp .wp-f-weiter a:hover{color:var(--wp-tinte)}
+.wp .wp-f-feld{display:flex;align-items:center;gap:6px;min-height:60px;padding:0 9px 0 22px;border:1px solid var(--linie-stark);border-radius:20px;background:var(--wp-flaeche)}
+.wp .wp-f-feld:focus-within{border-color:var(--wp-akzent);box-shadow:0 0 0 3px color-mix(in srgb,var(--wp-akzent) 22%,transparent)}
+.wp .wp-f-feld textarea{flex:1;min-width:0;height:26px;padding:0;border:0;outline:0;background:none;resize:none;font-size:16.5px;line-height:26px}
+.wp .wp-f-feld textarea::placeholder{color:var(--wp-blass);opacity:1}
+.wp .wp-f-feld .wp-f-mikro{width:42px;height:42px}
+.wp .wp-f-feld .wp-senden{flex:none;width:42px;height:42px;border:0;background:var(--wp-akzent);box-shadow:none}
+
+@media (max-width:900px){
+  .wp .wp-f{width:auto;margin:16px 18px 0}
+  .wp .wp-f-antwort{margin:24px 0 30px}
+  .wp .wp-f-satz{font-size:24px;line-height:1.26}
+  .wp .wp-f-zeilen{margin-top:18px}
+  .wp .wp-f-zeile{gap:14px;min-height:76px;padding:11px 0}
+  .wp .wp-f-tat{min-height:44px;padding:0 14px}
+  .wp .wp-f-links button:not(.wp-f-ic),.wp .wp-f-ic{min-height:44px;height:44px}
+  .wp .wp-f-links{margin-left:-9px}
+  .wp .wp-f-ja{margin:22px -4px 6px;padding:22px 20px 18px}
+  .wp .wp-f-ja h2{font-size:20px}
+  .wp .wp-f-ja dl div{grid-template-columns:1fr;gap:1px;padding:11px 0}
+  .wp .wp-f-ja dt{font-size:13.5px}
+  .wp .wp-f-taten{flex-wrap:wrap}
+  .wp .wp-f-gold{flex:1 1 100%;min-height:48px;margin:0 0 4px}
+  .wp .wp-f-still{flex:1}
+  .wp .wp-f-unten{position:sticky;bottom:0;z-index:8;width:auto;margin:8px 0 0;padding:14px 14px;background:linear-gradient(180deg,transparent,var(--wp-grund) 24%)}
+  .wp .wp-f-weiter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 8px;padding:0 18px}
+  .wp .wp-f-weiter a{flex:none;min-height:44px}
+}

@@ -1,0 +1,5 @@
+ROH vor jeder Reparatur (Stand 1334214c8f, 1440): 34 richtig, 9 halb, 17 falsch, davon 2 unsinnige Karten (a45, a54)
+falsch: a02 a08 a09 a10 a13 a17 a18 a31 a33 a34 a37 a41 a43 a45 a46 a47 a54
+halb: a12 a15 a16 a19 a26 a39 a51 a53 a60
+richtig, aber Recht verneint (Recht der App, nicht Hören): a38 a52 a56 a58 a59
+KORREKTUR (noch vor jeder Reparatur; die Bank zeigte bei geteilten Fragen nur die zweite Hälfte): a08 und a33 sind halb, nicht falsch. ROH ENDGÜLTIG: 34 richtig, 11 halb, 15 falsch.

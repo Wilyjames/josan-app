@@ -1,0 +1,8 @@
+import { buendelRufe, buendelWege } from "/tmp/claude-0/s/687327223214/scratchpad/w15/src/lib/oeffnungVorab.js";
+import { spawn } from "node:child_process"; import fs from "node:fs";
+const R = buendelRufe(Date.parse("2026-12-24T12:00:00Z")), W = buendelWege(R), D = process.env.DB || "zug8";
+// une connexion chaude par chemin : trois passages, le dernier compte
+const lauf = (l) => new Promise((ok) => { const f = `/tmp/claude-0/s/687327223214/scratchpad/pg/weg-${Math.random().toString(36).slice(2)}.sql`, s = `select octet_length(public.oeffnung_buendel_lesen('${JSON.stringify(l)}'::jsonb)::text);\n`;
+  fs.writeFileSync(f, `select id from profiles where drole='chefin' limit 1 \\gset\nselect set_config('request.jwt.claims',json_build_object('sub',:'id','role','authenticated')::text,false) \\g /dev/null\nset role authenticated;\n${s}${s}select pg_sleep_until(date_trunc('second', clock_timestamp()) + interval '2 second');\n\\timing on\n${s}`);
+  let o = ""; const p = spawn("psql", ["-h", "127.0.0.1", "-p", "5499", "-U", "postgres", "-d", D, "-X", "-q", "-At", "-f", f]); p.stdout.on("data", (x) => (o += x)); p.stderr.on("data", (x) => (o += x)); p.on("close", () => { fs.unlinkSync(f); const z = o.trim().split("\n"); ok([+/([\d.]+) ms/.exec(z.at(-1))?.[1], +z.at(-2)]); }); });
+for (let i = 0; i < 3; i++) { const [e] = await Promise.all([lauf(R)]); const d = await Promise.all(W.map(lauf)); console.log("une demande", e[0], "ms", Math.round(e[1] / 1024) + "K", "| trois en parallèle", d.map((x) => x[0] + " ms " + Math.round(x[1] / 1024) + "K").join(" · "), "→ attente", Math.max(...d.map((x) => x[0]))); }

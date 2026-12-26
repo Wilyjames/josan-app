@@ -1,0 +1,486 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T18:18:59Z"
+ },
+ "title": "Maquette Smart et Wily",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "buero",
+   "name": "Büro"
+  },
+  {
+   "id": "telefon",
+   "name": "Telefon"
+  },
+  {
+   "id": "dunkel",
+   "name": "Dunkel"
+  }
+ ],
+ "boards": {
+  "Start.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Start · neu",
+   "page": "buero",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Gespraech.dc.html": {
+   "x": 0,
+   "y": 1350,
+   "w": 1440,
+   "h": 1150,
+   "title": "Gespräch mit Wily · neu",
+   "page": "buero",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Heute.dc.html": {
+   "x": 1520,
+   "y": 1350,
+   "w": 1440,
+   "h": 1010,
+   "title": "Heute · neu",
+   "page": "buero",
+   "expand": "fill"
+  },
+  "Auftraege.dc.html": {
+   "x": 3040,
+   "y": 1350,
+   "w": 1440,
+   "h": 1010,
+   "title": "Aufträge · neu",
+   "page": "buero",
+   "expand": "fill"
+  },
+  "Smart.dc.html": {
+   "x": 0,
+   "y": 2950,
+   "w": 1440,
+   "h": 1140,
+   "title": "Smart · neu",
+   "page": "buero",
+   "expand": "fill"
+  },
+  "DreiPlaene.dc.html": {
+   "x": 1520,
+   "y": 2950,
+   "w": 1440,
+   "h": 930,
+   "title": "Ein Ziel, drei Pläne · neu",
+   "page": "buero",
+   "expand": "fill"
+  },
+  "ModulWily.dc.html": {
+   "x": 0,
+   "y": 4540,
+   "w": 1440,
+   "h": 900,
+   "title": "Wily auf dem Wochenplan · neu",
+   "page": "buero",
+   "expand": "fill"
+  },
+  "Start-tel.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Start · Telefon",
+   "page": "telefon",
+   "is_interactive": true
+  },
+  "Gespraech-tel.dc.html": {
+   "x": 0,
+   "y": 1294,
+   "w": 390,
+   "h": 844,
+   "title": "Gespräch mit Wily · Telefon",
+   "page": "telefon",
+   "is_interactive": true
+  },
+  "Heute-tel.dc.html": {
+   "x": 470,
+   "y": 1294,
+   "w": 390,
+   "h": 844,
+   "title": "Heute · Telefon",
+   "page": "telefon"
+  },
+  "Auftraege-tel.dc.html": {
+   "x": 940,
+   "y": 1294,
+   "w": 390,
+   "h": 844,
+   "title": "Aufträge · Telefon",
+   "page": "telefon"
+  },
+  "Smart-tel.dc.html": {
+   "x": 0,
+   "y": 2588,
+   "w": 390,
+   "h": 844,
+   "title": "Smart · Telefon",
+   "page": "telefon"
+  },
+  "DreiPlaene-tel.dc.html": {
+   "x": 470,
+   "y": 2588,
+   "w": 390,
+   "h": 844,
+   "title": "Ein Ziel, drei Pläne · Telefon",
+   "page": "telefon"
+  },
+  "ModulWily-tel.dc.html": {
+   "x": 0,
+   "y": 3882,
+   "w": 390,
+   "h": 844,
+   "title": "Wily auf dem Wochenplan · Telefon",
+   "page": "telefon"
+  },
+  "TeamChats.dc.html": {
+   "x": 0,
+   "y": 5176,
+   "w": 390,
+   "h": 844,
+   "title": "Mitarbeiter · Team mit „Frag Wily“ · neu",
+   "page": "telefon",
+   "is_interactive": true
+  },
+  "TeamWilyStart.dc.html": {
+   "x": 470,
+   "y": 5176,
+   "w": 390,
+   "h": 844,
+   "title": "Mitarbeiter · „Frag Wily“ geöffnet · neu",
+   "page": "telefon",
+   "is_interactive": true
+  },
+  "TeamWily.dc.html": {
+   "x": 940,
+   "y": 5176,
+   "w": 390,
+   "h": 844,
+   "title": "Mitarbeiter · Wily antwortet · neu",
+   "page": "telefon",
+   "is_interactive": true
+  },
+  "TeamWilyJa.dc.html": {
+   "x": 1410,
+   "y": 5176,
+   "w": 390,
+   "h": 844,
+   "title": "Mitarbeiter · Wily fragt nach dem Ja · neu",
+   "page": "telefon",
+   "is_interactive": true
+  },
+  "TeamWilyHoert.dc.html": {
+   "x": 1880,
+   "y": 5176,
+   "w": 390,
+   "h": 844,
+   "title": "Mitarbeiter · Wily hört zu · neu",
+   "page": "telefon",
+   "is_interactive": true
+  },
+  "Start-dunkel.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Start · dunkel",
+   "page": "dunkel",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Start-tel-dunkel.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Start · Telefon · dunkel",
+   "page": "dunkel",
+   "is_interactive": true
+  },
+  "Gespraech-dunkel.dc.html": {
+   "x": 0,
+   "y": 1350,
+   "w": 1440,
+   "h": 1150,
+   "title": "Gespräch mit Wily · dunkel",
+   "page": "dunkel",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Gespraech-tel-dunkel.dc.html": {
+   "x": 1520,
+   "y": 1350,
+   "w": 390,
+   "h": 844,
+   "title": "Gespräch mit Wily · Telefon · dunkel",
+   "page": "dunkel",
+   "is_interactive": true
+  },
+  "Heute-dunkel.dc.html": {
+   "x": 1990,
+   "y": 1350,
+   "w": 1440,
+   "h": 1010,
+   "title": "Heute · dunkel",
+   "page": "dunkel",
+   "expand": "fill"
+  },
+  "Heute-tel-dunkel.dc.html": {
+   "x": 3510,
+   "y": 1350,
+   "w": 390,
+   "h": 844,
+   "title": "Heute · Telefon · dunkel",
+   "page": "dunkel"
+  },
+  "Auftraege-dunkel.dc.html": {
+   "x": 3980,
+   "y": 1350,
+   "w": 1440,
+   "h": 1010,
+   "title": "Aufträge · dunkel",
+   "page": "dunkel",
+   "expand": "fill"
+  },
+  "Auftraege-tel-dunkel.dc.html": {
+   "x": 5500,
+   "y": 1350,
+   "w": 390,
+   "h": 844,
+   "title": "Aufträge · Telefon · dunkel",
+   "page": "dunkel"
+  },
+  "Smart-dunkel.dc.html": {
+   "x": 0,
+   "y": 2950,
+   "w": 1440,
+   "h": 1140,
+   "title": "Smart · dunkel",
+   "page": "dunkel",
+   "expand": "fill"
+  },
+  "Smart-tel-dunkel.dc.html": {
+   "x": 1520,
+   "y": 2950,
+   "w": 390,
+   "h": 844,
+   "title": "Smart · Telefon · dunkel",
+   "page": "dunkel"
+  },
+  "DreiPlaene-dunkel.dc.html": {
+   "x": 1990,
+   "y": 2950,
+   "w": 1440,
+   "h": 930,
+   "title": "Ein Ziel, drei Pläne · dunkel",
+   "page": "dunkel",
+   "expand": "fill"
+  },
+  "DreiPlaene-tel-dunkel.dc.html": {
+   "x": 3510,
+   "y": 2950,
+   "w": 390,
+   "h": 844,
+   "title": "Ein Ziel, drei Pläne · Telefon · dunkel",
+   "page": "dunkel"
+  },
+  "ModulWily-dunkel.dc.html": {
+   "x": 0,
+   "y": 4540,
+   "w": 1440,
+   "h": 900,
+   "title": "Wily auf dem Wochenplan · dunkel",
+   "page": "dunkel",
+   "expand": "fill"
+  },
+  "ModulWily-tel-dunkel.dc.html": {
+   "x": 1520,
+   "y": 4540,
+   "w": 390,
+   "h": 844,
+   "title": "Wily auf dem Wochenplan · Telefon · dunkel",
+   "page": "dunkel"
+  },
+  "TeamChats-dunkel.dc.html": {
+   "x": 0,
+   "y": 5890,
+   "w": 390,
+   "h": 844,
+   "title": "Mitarbeiter · Team mit „Frag Wily“ · dunkel",
+   "page": "dunkel",
+   "is_interactive": true
+  },
+  "TeamWilyStart-dunkel.dc.html": {
+   "x": 470,
+   "y": 5890,
+   "w": 390,
+   "h": 844,
+   "title": "Mitarbeiter · „Frag Wily“ geöffnet · dunkel",
+   "page": "dunkel",
+   "is_interactive": true
+  },
+  "TeamWily-dunkel.dc.html": {
+   "x": 940,
+   "y": 5890,
+   "w": 390,
+   "h": 844,
+   "title": "Mitarbeiter · Wily antwortet · dunkel",
+   "page": "dunkel",
+   "is_interactive": true
+  },
+  "TeamWilyJa-dunkel.dc.html": {
+   "x": 1410,
+   "y": 5890,
+   "w": 390,
+   "h": 844,
+   "title": "Mitarbeiter · Wily fragt nach dem Ja · dunkel",
+   "page": "dunkel",
+   "is_interactive": true
+  },
+  "TeamWilyHoert-dunkel.dc.html": {
+   "x": 1880,
+   "y": 5890,
+   "w": 390,
+   "h": 844,
+   "title": "Mitarbeiter · Wily hört zu · dunkel",
+   "page": "dunkel",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Start.dc.html",
+  "Gespraech.dc.html",
+  "Heute.dc.html",
+  "Auftraege.dc.html",
+  "Smart.dc.html",
+  "DreiPlaene.dc.html",
+  "ModulWily.dc.html",
+  "Start-tel.dc.html",
+  "Gespraech-tel.dc.html",
+  "Heute-tel.dc.html",
+  "Auftraege-tel.dc.html",
+  "Smart-tel.dc.html",
+  "DreiPlaene-tel.dc.html",
+  "ModulWily-tel.dc.html",
+  "TeamChats.dc.html",
+  "TeamWilyStart.dc.html",
+  "TeamWily.dc.html",
+  "TeamWilyJa.dc.html",
+  "TeamWilyHoert.dc.html",
+  "Start-dunkel.dc.html",
+  "Start-tel-dunkel.dc.html",
+  "Gespraech-dunkel.dc.html",
+  "Gespraech-tel-dunkel.dc.html",
+  "Heute-dunkel.dc.html",
+  "Heute-tel-dunkel.dc.html",
+  "Auftraege-dunkel.dc.html",
+  "Auftraege-tel-dunkel.dc.html",
+  "Smart-dunkel.dc.html",
+  "Smart-tel-dunkel.dc.html",
+  "DreiPlaene-dunkel.dc.html",
+  "DreiPlaene-tel-dunkel.dc.html",
+  "ModulWily-dunkel.dc.html",
+  "ModulWily-tel-dunkel.dc.html",
+  "TeamChats-dunkel.dc.html",
+  "TeamWilyStart-dunkel.dc.html",
+  "TeamWily-dunkel.dc.html",
+  "TeamWilyJa-dunkel.dc.html",
+  "TeamWilyHoert-dunkel.dc.html"
+ ],
+ "notes": {
+  "t_buero_wily": {
+   "x": 0,
+   "y": 1020,
+   "text": "Wily",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "buero"
+  },
+  "t_buero_smart": {
+   "x": 0,
+   "y": 2620,
+   "text": "Smart",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "buero"
+  },
+  "t_telefon_wily": {
+   "x": 0,
+   "y": 964,
+   "text": "Wily",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "telefon"
+  },
+  "t_telefon_smart": {
+   "x": 0,
+   "y": 2258,
+   "text": "Smart",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "telefon"
+  },
+  "t_telefon_team": {
+   "x": 0,
+   "y": 4846,
+   "text": "Mitarbeiter · im Reiter Team",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "telefon"
+  },
+  "t_dunkel_start": {
+   "x": 0,
+   "y": -330,
+   "text": "Die Plattform · Start",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "dunkel"
+  },
+  "t_dunkel_wily": {
+   "x": 0,
+   "y": 1020,
+   "text": "Wily",
+   "kind": "title1",
+   "maxW": 5890,
+   "page": "dunkel"
+  },
+  "t_dunkel_smart": {
+   "x": 0,
+   "y": 2620,
+   "text": "Smart",
+   "kind": "title1",
+   "maxW": 3900,
+   "page": "dunkel"
+  },
+  "t_dunkel_module": {
+   "x": 0,
+   "y": 4210,
+   "text": "Wily auf jedem Modul",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "dunkel"
+  },
+  "t_dunkel_team": {
+   "x": 0,
+   "y": 5560,
+   "text": "Mitarbeiter · im Reiter Team",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "dunkel"
+  }
+ },
+ "designSystems": []
+}

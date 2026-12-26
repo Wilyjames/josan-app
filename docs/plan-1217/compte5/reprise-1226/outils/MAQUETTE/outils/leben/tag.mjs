@@ -1,0 +1,5 @@
+import { mitD3, probe } from '/tmp/claude-0/s/752535486673/scratchpad/lebenbau/bau/seite/abnahme/lib.mjs';
+await probe('tag', null, async T => { const { p, js } = T; mitD3.ruhe = true; mitD3.dossier1225 = true; mitD3.zeitfilm1225 = true; await p.reload(); await p.waitForTimeout(3000); await js(()=>FILM.setzen(Math.floor(FILM.jetzt()/1440)*1440+660,{lauf:false}));
+ await js(()=>{document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute">'+[[.62,1.1,1],[.5,1.05,1],[.42,1,.8],[.5,1.15,.7]].map(([e,a,s],i)=>`<filter id="tg${i}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="${s}"/><feComponentTransfer><feFuncR type="gamma" exponent="${e*.94}" amplitude="${a}"/><feFuncG type="gamma" exponent="${e}" amplitude="${a}"/><feFuncB type="gamma" exponent="${e*1.12}" amplitude="${a*.98}"/></feComponentTransfer></filter>`).join('')+'</svg>');});
+ for (const n of [0,1,2,3]) { await js(n=>{document.querySelectorAll('#welt>img').forEach(e=>e.style.setProperty('filter',`url(#tg${n})`,'important'));document.getElementById('kraene').style.display='none'},n); await p.waitForTimeout(900); await T.bild('g'+n); }
+});

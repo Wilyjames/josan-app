@@ -1,0 +1,34 @@
+{
+ "sphere": {
+  "url": "/_blob/d3cae90a5b3fc7f31db7ad29a2ab9f35",
+  "datei": "assets/sphere.webp"
+ },
+ "w-hell": {
+  "url": "/_blob/c4effdc50df6e91ec7a6eb7b444032f7",
+  "datei": "assets/w-hell.svg"
+ },
+ "w-marine": {
+  "url": "/_blob/4295e7f0262ebd557742656ce62bae73",
+  "datei": "assets/w-marine.svg"
+ },
+ "bild-team": {
+  "url": "/_blob/92f3ebc6a11e78b37b551387b348fa3a",
+  "datei": "assets/bild-team.svg"
+ },
+ "bild-kalender": {
+  "url": "/_blob/b0be0bd30b6660fc18e68fdc686c0c1d",
+  "datei": "assets/bild-kalender.svg"
+ },
+ "bild-ordner": {
+  "url": "/_blob/a7c1bfda05750b2457929911b8d52ec4",
+  "datei": "assets/bild-ordner.svg"
+ },
+ "stadt-nacht": {
+  "url": "/_blob/c2d3c873c619d9ec0504f16df72e3785",
+  "datei": "assets/stadt-nacht.webp"
+ },
+ "himmel": {
+  "url": "/_blob/4666374d62e1863f34fc7837bf14aa6c",
+  "datei": "assets/himmel.svg"
+ }
+}

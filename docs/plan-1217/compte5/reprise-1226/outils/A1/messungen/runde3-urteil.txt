@@ -1,0 +1,4 @@
+Runde 3, roh, vor jeder Reparatur, Build a9f8ddf34f, 1440
+richtig 17: c04 c06 c07 c14 c16 c17 c18 c20 c23 c29 c30 c31 c32 c34 c35 c37 c38
+halb 13: c01 c05 c08 c09 c10 c11 c12 c13 c22 c25 c26 c33 c40
+falsch 10: c02 c03 c15 c19 c21 c24 c27 c28 c36 c39

@@ -1,0 +1,34 @@
+d03	chefin	Wer is im Januar alles auf Lehrgang und wie lang fehlen die mir dann	Personen mit Lehrgang im Januar 2027 mit Zeitraum und Tagen, oder klar, dass keiner eingetragen ist.
+d04	chefin	Hatten wir diesen Dezember mehr Kranke als im Dezember davor, kommt mir so vor	Krankheitstage oder Krankheitsfälle Dezember 2026 und Dezember 2025 im Vergleich; fehlende Vorjahresdaten klar benennen.
+d06	chefin	Wer hat denn dieses Jahr noch gar keinen Urlaub genommen, die muss ich ja fast zwingen	Mitarbeiter ohne genommenen Urlaub 2026, oder klar, dass es keine gibt.
+d07	chefin	was hat uns der ganze november an material gekostet also westen lampen und so zeug	Materialkosten November 2026, oder klar, dass Kosten für Material nicht erfasst sind.
+d08	chefin	Welches Projekt frisst uns grad am meisten Leute?	Projekt mit den meisten aktuell eingesetzten Personen oder Schichten, mit Anzahl und Zeitraum.
+d10	chefin	hängen wir zu sehr an einem kunden? was macht der größte denn prozentual aus	Größter Kunde mit seinem prozentualen Anteil am Umsatz und dem betrachteten Zeitraum.
+d11	chefin	Wer verdient bei uns eigentlich am wenigsten, der Mindestlohn geht doch hoch im Januar	Mitarbeiter mit dem niedrigsten Stundenlohn und dessen Höhe; den neuen Mindestlohn nur nennen, wenn er belegt ist.
+d12	chefin	wieviel hat uns der kunde drei dieses jahr schon überwiesen und was steht noch aus	Bezahlte und offene Rechnungssumme von Kunde Drei für 2026.
+d13	chefin	Wer arbeitet bei uns schon am längsten, ich will da mal was zum Jubiläum machen	Mitarbeiter mit dem frühesten Eintrittsdatum und Betriebszugehörigkeit, oder klar, dass Eintrittsdaten fehlen.
+d14	chefin	gibts zu den nachtragssachen auch welche die der kunde abgelehnt hat und mit welcher begründung	Abgelehnte Nachträge mit Projekt, Betrag und Grund, oder klar, dass keine oder kein Grund erfasst sind.
+d15	chefin	Wie viel zahlen wir an Zuschlägen für die Feiertage jetzt, also 25. und 26.?	Feiertagszuschläge für Einsätze am 25. und 26.12.2026 in Summe, mit Hinweis, falls die Zahlen vorläufig sind.
+d16	chefin	Hab gehört der Jaro will aufhören, liegt da was vor?	Hinterlegte Kündigung oder Austrittsdatum von Jaro Erfunden, oder klar, dass nichts dazu erfasst ist.
+d17	einsatzleiter	servus, wer kommt am montag ausm urlaub zruck	Personen, deren Urlaub bis zum 27.12.2026 endet und die ab 28.12.2026 wieder verfügbar sind, oder klar, dass es keine gibt.
+d18	einsatzleiter	Alba hat sich grad krank gemeldet, auf welchen Schichten fehlt die mir jetzt diese und nächste Woche	Alle Einteilungen von Alba Testmann vom 26.12.2026 bis 03.01.2027 mit Baustelle, Uhrzeit und Funktion.
+d19	einsatzleiter	bis wann is der enno krankgeschriebn, und kann i den für die nacht vom 4. auf 5. scho einplanen?	Ende der Krankmeldung von Enno Sandmark und seine Verfügbarkeit in der Nacht 04./05.01.2027.
+d20	einsatzleiter	An welchen Tagen im Januar sind mir zu viele gleichzeitig weg?	Tage im Januar 2027 mit den meisten Abwesenden, mit Anzahl und möglichst Namen.
+d22	einsatzleiter	welche autos stehn morgen eigentlich nur aufm hof rum	Am 27.12.2026 nicht zugeteilte, fahrbereite Fahrzeuge.
+d23	einsatzleiter	Wer von den Leuten in Probeheim hat eigentlich nen Führerschein, irgendeiner muss den Bus ja fahren	In Probeheim Strecke eingeteilte Personen mit Führerschein, oder klar, bei wem die Angabe fehlt.
+d24	einsatzleiter	Tach auch. Wieviele Schichten laufen am Neujahrstag und wann geht die erste los?	Anzahl der Schichten am 01.01.2027 und Beginn der frühesten mit Baustelle, oder klar, dass keine geplant ist.
+d25	projektmanager	Mir fehlt grad der überblick, welche von meinen projekten haben noch gar keinen nachtrag?	Projekte ohne erfassten Nachtrag, oder klar, dass jedes Projekt einen hat.
+d26	projektmanager	Wie viele Schichten sind uns im Dezember wegen Krankheit geplatzt bei Projekt Übung Eins und haben wir die nachbesetzt	Wegen Krankheit ausgefallene Einsätze im Dezember 2026 bei Projekt Übung Eins mit Nachbesetzung, oder klar, dass keine erfasst sind.
+d28	projektmanager	Welche Bestellnummer muss bei Übung Drei auf die Rechnung drauf? der einkauf dort ist da pingelig	Bestell- oder Auftragsnummer des Kunden zu Projekt Übung Drei, oder klar, dass keine hinterlegt ist.
+d29	projektmanager	in musterstadt, haben wir da letzte woche mehr stunden gemacht als geplant?	Geplante und tatsächliche Stunden in Musterstadt Gbf vom 14. bis 20.12.2026 mit Differenz.
+d30	projektmanager	Wer macht eigentlich die Bauleitung bei uns für Testdorf, bin da neu drin im Thema	Intern zuständige Person für die Baustelle Testdorf BÜ, oder klar, dass keine hinterlegt ist.
+d32	teamleiter	kommt die oda am montag wieder oder muss ich ohne sie los	Ob Oda Skizze am 28.12.2026 abwesend oder eingeplant ist; einen Krankheitsgrund nur bei Berechtigung nennen.
+d33	teamleiter	Hab ich meine Krankmeldung von Anfang Dezember eigentlich richtig eingereicht, ist die bei euch angekommen?	Status der eigenen Krankmeldung des Fragenden Anfang Dezember 2026 samt Bescheinigung, oder klar, dass keine vorliegt.
+d34	teamleiter	muss ich selber demnächst irgendnen lehrgang machen oder is bei mir alles gültig	Eigene Nachweise des Fragenden mit Ablaufdatum und eingetragene Lehrgänge.
+d35	teamleiter	Ey wily kurze frage, was stand nochmal in der nachricht vom büro wegen den schlüsseln	Inhalt der passenden Nachricht zu Schlüsseln mit Absender und Datum, oder klar, dass keine zu finden ist.
+d36	verwaltung	Welche AU's laufen diese Woche aus und wer hat noch keine Folgebescheinigung geschickt?	Krankmeldungen mit Ende zwischen 21. und 27.12.2026 und fehlende Folgebescheinigungen; nicht Erfasstes klar benennen.
+d37	verwaltung	Hat der Dario seinen Urlaub für Ostern schon eingetragen oder hat er das nur so gesagt	Urlaubsantrag von Dario Beispiel um Ostern 2027 (26. bis 29.03.) mit Status, oder klar, dass keiner vorliegt.
+d38	verwaltung	von wem fehlt mir noch die bankverbindung oder die steuer id, nich dass der lohn wieder zurückkommt	Mitarbeiter mit fehlender Bankverbindung oder Steuer-ID, oder klar, dass diese Angaben nicht geführt werden.
+d39	verwaltung	Welche von den Unterkünften müssen wir demnächst kündigen oder verlängern?	Unterkünfte mit bald endendem Mietvertrag und Datum, oder klar, dass Vertragsenden nicht hinterlegt sind.
+d40	verwaltung	Der Arvid hat angeblich zwei Paar Sicherheitsschuhe dieses Jahr bekommen, kann das sein und wann war das	Ausgaben von Sicherheitsschuhen an Arvid Brachfeld 2026 mit Anzahl und Datum, oder klar, dass keine erfasst sind.
+c02	chefin	Welcher Kunde lässt uns am längsten aufs Geld warten?	Kunde mit den ältesten bzw. am längsten offenen Rechnungen, mit Betrag und Tagen.

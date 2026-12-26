@@ -1,0 +1,118 @@
+/* Plattform Smart + Wily — die feinen Schirme : Heute, Ein Ziel drei Pläne, die Schublade auf dem Modul.
+   Gleiche Regel wie das Gespräch (70-fein) : kein Bild, feine Linien, überall die Schrift der App, Gold nur für das Ja und das Senden. */
+.wp .wp-f2-link{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0;color:var(--wp-gold);font-size:14px;font-weight:570;letter-spacing:-.01em}
+.wp .wp-f2-link:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.wp .wp-f2-titel{font-size:16px;font-weight:620;letter-spacing:-.024em}
+
+/* Heute */
+.wp .wp-f2{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:0 52px;width:min(1088px,calc(100% - 64px));margin:34px auto 40px}
+.wp .wp-f2-haupt .wp-f-zeile i{margin-right:10px;color:var(--wp-eilt);font-style:normal;font-weight:600}
+.wp .wp-f2-haupt > .wp-f2-link{margin-top:12px}
+.wp .wp-f2-haupt > .wp-f2-titel{margin-top:34px}
+.wp .wp-f2-eng{margin-top:12px}
+.wp .wp-f2-eng .wp-f-zeile{min-height:62px}
+.wp .wp-f2-eng strong{min-width:44px;text-align:right;font-size:21px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.wp .wp-f2-eng a.wp-f-zeile:hover b{color:var(--wp-gold)}
+.wp .wp-f2-neben{padding:8px 0 0 40px;border-left:1px solid var(--wp-linie)}
+.wp .wp-f2-abend{margin-top:11px;font-size:18.5px;font-weight:600;line-height:1.36;letter-spacing:-.026em;text-wrap:pretty}
+.wp .wp-f2-neben dl{margin:20px 0 10px;border-top:1px solid var(--wp-linie)}
+.wp .wp-f2-neben dl div{display:flex;align-items:center;justify-content:space-between;min-height:46px;border-bottom:1px solid var(--wp-linie);font-size:14.5px}
+.wp .wp-f2-neben dt{color:var(--wp-neben)}
+.wp .wp-f2-neben dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.wp .wp-f2-neben section + section{margin-top:42px}
+.wp .wp-f2-neben header{display:flex;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:8px}
+.wp .wp-f2-auftrag{display:grid;gap:3px;padding:14px 0;border-top:1px solid var(--wp-linie)}
+.wp .wp-f2-auftrag b{font-size:14.5px;font-weight:600;letter-spacing:-.016em}
+.wp .wp-f2-auftrag span{color:var(--wp-neben);font-size:13px;line-height:1.4}
+
+/* Ein Ziel, drei Pläne */
+.wp .wp-f3{flex:none;width:min(1088px,calc(100% - 64px));margin:22px auto 34px}
+.wp .wp-f3-kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.wp .wp-f3-kopf > div .wp-f2-link{color:var(--wp-neben)}
+.wp .wp-f3-kopf .wp-f-satz{margin-top:2px}
+.wp .wp-f3-kopf p{display:grid;grid-template-columns:auto auto;gap:2px 18px;align-items:center;color:var(--wp-neben);font-size:13px}
+.wp .wp-f3-kopf p b{grid-column:1;color:var(--wp-tinte);font-size:15px;font-weight:600;letter-spacing:-.016em}
+.wp .wp-f3-kopf p .wp-f-tat{grid-area:1/2/3/3;color:var(--wp-tinte)}
+.wp .wp-f3-plaene{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:30px}
+.wp .wp-f3-plan{display:flex;flex-direction:column;padding:24px 28px 28px;border:1px solid transparent}
+.wp .wp-f3-rat{border-color:var(--f-gold);border-radius:20px;background:var(--wp-flaeche)}
+.wp .wp-f3-ueber{min-height:20px;color:var(--wp-gold);font-size:13.5px;font-weight:600}
+.wp .wp-f3-plan h2{display:flex;align-items:baseline;gap:13px;margin-top:12px;font-size:20px;font-weight:620;letter-spacing:-.03em}
+.wp .wp-f3-plan h2 b{font-size:26px;font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--wp-gold)}
+.wp .wp-f3-satz{margin-top:5px;color:var(--wp-neben);font-size:14px;line-height:1.45}
+.wp .wp-f3-zahl{display:flex;align-items:baseline;gap:9px;margin:22px 0 14px;color:var(--wp-neben);font-size:14px}
+.wp .wp-f3-zahl b{color:var(--wp-tinte);font-size:34px;font-weight:600;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.wp .wp-f3-plan dl{margin:0 0 24px}
+.wp .wp-f3-plan dl div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;border-top:1px solid var(--wp-linie);font-size:14.5px}
+.wp .wp-f3-plan dt{color:var(--wp-neben)}
+.wp .wp-f3-plan dd{margin:0;font-weight:550;letter-spacing:-.012em;text-align:right}
+.wp .wp-f3-plan dd.gut{color:var(--wp-gut);font-weight:620}
+.wp .wp-f3-plan > button{width:100%;min-height:46px;margin:auto 0 0;border-radius:12px;font-size:14.5px;justify-content:center;text-align:center}
+.wp .wp-f3-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;margin-top:22px;padding-top:12px;border-top:1px solid var(--wp-linie);color:var(--wp-neben);font-size:13.5px;line-height:1.5}
+
+/* Wily auf dem Modul */
+.wp .wp-f4 .wp-f4-an{background:none}
+.wp .wp-f4 .wp-mo-zeile p b.neu{border-color:var(--f-gold);background:var(--wp-creme);color:var(--wp-gold);font-weight:620}
+.wp .wp-f4-lade{border-radius:22px;box-shadow:0 24px 60px -34px #0b162659}
+.wp .wp-f4-kopf{flex:none;display:flex;align-items:center;gap:12px;min-height:68px;padding:0 14px 0 18px;border-bottom:1px solid var(--wp-linie)}
+.wp .wp-f4-kopf img{width:34px;height:34px;display:block}
+.wp .wp-f4-kopf div{display:grid;gap:1px}
+.wp .wp-f4-kopf b{font-size:16.5px;font-weight:640;letter-spacing:-.03em}
+.wp .wp-f4-kopf span{color:var(--wp-neben);font-size:13px}
+.wp .wp-f4-kopf .wp-f-ic{margin-left:auto;width:40px;height:40px}
+.wp .wp-f4 .wp-f4-ja{margin:2px 0 0;padding:20px 20px 16px;border-radius:18px}
+.wp .wp-f4 .wp-f4-ja h2{font-size:20px}
+.wp .wp-f4 .wp-f4-ja dl{margin-top:16px}
+.wp .wp-f4 .wp-f4-ja dl div{grid-template-columns:auto minmax(0,1fr);font-size:14.5px;padding:11px 0}
+.wp .wp-f4 .wp-f4-ja dt{color:var(--wp-tinte);font-weight:600;letter-spacing:-.014em}
+.wp .wp-f4 .wp-f4-ja dd{color:var(--wp-neben);font-weight:450;text-align:right}
+.wp .wp-f4 .wp-f-taten{margin-top:8px}
+.wp .wp-f4 .wp-mo-inhalt h3{margin:24px 2px 0}
+.wp .wp-f4 .wp-f-zeilen{margin-top:10px}
+.wp .wp-f4 .wp-f-zeile{gap:12px;min-height:66px}
+.wp .wp-f4 .wp-f-zeile b{font-size:14.5px}
+.wp .wp-f4 .wp-f-zeile div span{font-size:13px}
+.wp .wp-f4-unten{flex:none;padding:12px 14px 14px}
+.wp .wp-f4-unten .wp-f-feld{min-height:56px;padding-left:18px}
+
+@media (max-width:900px){
+  .wp .wp-f2{grid-template-columns:1fr;width:auto;margin:20px 18px 26px}
+  .wp .wp-f2-haupt .wp-f-zeile{align-items:center}
+  .wp .wp-f2-haupt .wp-f-zeilen:not(.wp-f2-eng) .wp-f-zeile{grid-template-columns:1fr;gap:11px;padding:15px 0}
+  .wp .wp-f2-haupt .wp-f-tat{justify-self:start}
+  .wp .wp-f2-haupt .wp-f-zeile i{display:block;margin:0}
+  .wp .wp-f2-neben{margin-top:38px;padding:26px 0 0;border-left:0;border-top:1px solid var(--wp-linie)}
+  .wp .wp-f2-link{min-height:44px}
+  .wp .wp-f3{width:auto;margin:10px 14px 26px}
+  .wp .wp-f3-kopf{display:block;padding:0 4px}
+  .wp .wp-f3-kopf p{margin-top:16px;grid-template-columns:minmax(0,1fr) auto}
+  .wp .wp-f3-plaene{grid-template-columns:1fr;margin-top:22px}
+  .wp .wp-f3-plan{padding:20px 20px 22px}
+  .wp .wp-f3-plan:not(.wp-f3-rat){padding-inline:4px}
+  .wp .wp-f3-plan:not(.wp-f3-rat) .wp-f3-ueber{display:none}
+  .wp .wp-f3-plan.wp-f3-rat{order:-1;margin-bottom:10px}
+  .wp .wp-f3-plan:last-child{border-top-color:var(--wp-linie)}
+  .wp .wp-f3-plan > button{min-height:48px}
+  .wp .wp-f3-fuss{margin-inline:4px}
+  .wp .wp-f4-lade{border-radius:26px 26px 0 0}
+  .wp .wp-f4 .wp-f4-ja{margin:0;padding:18px 18px 12px}
+  .wp .wp-f4 .wp-f4-ja dl div{grid-template-columns:auto minmax(0,1fr);gap:12px}
+}
+
+/* Aufträge */
+.wp .wp-f5-zeile{grid-template-columns:minmax(0,1fr) auto 112px;gap:22px}
+.wp .wp-f5-zeile > em{font-weight:550;font-size:14px;color:var(--wp-neben)}
+.wp .wp-f5-zeile > em.gut{color:var(--wp-gut)}
+.wp .wp-f5-zeile > em.rot{color:var(--wp-eilt)}
+.wp .wp-f5-zeile > em.gold{color:var(--wp-gold)}
+.wp .wp-f5-zeile > button{justify-self:end}
+.wp .wp-f5-offen{min-height:80px}
+.wp .wp-f5-offen .wp-f-gold{display:grid;place-items:center;min-height:40px;margin:0;padding:0 18px;border-radius:11px;font-size:14px}
+.wp .wp-f2-haupt .wp-f5-liste{margin-top:12px}
+.wp .wp-f2-haupt > .wp-f-zeilen + .wp-f2-titel{margin-top:40px}
+@media (max-width:900px){
+  .wp .wp-f2-haupt .wp-f-zeilen:not(.wp-f2-eng) .wp-f5-zeile{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 14px}
+  .wp .wp-f5-zeile > div{grid-column:1/-1}
+  .wp .wp-f5-zeile > i{display:none}
+  .wp .wp-f5-zeile > button,.wp .wp-f5-offen .wp-f-gold{justify-self:end!important;min-height:44px}
+}

@@ -1,0 +1,103 @@
+/* Plattform Smart + Wily — das Gespräch: Frage, Antwort in Zeilen, Entscheidung (Nachtkarte), daneben derselbe Ort im Zwilling. */
+
+.wp .wp-g{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 344px;align-items:start;gap:24px;margin:6px 24px 0}
+.wp .wp-g-lauf{display:flex;flex-direction:column;gap:18px;min-width:0}
+.wp .wp-g-ich{align-self:flex-end;max-width:min(560px,86%);padding:12px 18px;border-radius:20px 20px 6px 20px;background:linear-gradient(160deg,#22334d,#17233a);color:#f7f3e8;font-size:16px;line-height:1.45;letter-spacing:-.012em;box-shadow:0 10px 24px -16px #0b162680}
+.wp[data-thema="dunkel"] .wp-g-ich{background:linear-gradient(160deg,#2b3d5a,#223149)}
+
+/* die Antwort: ein Satz, dann Zeilen */
+.wp .wp-g-antwort{position:relative;border:1px solid var(--wp-linie);border-radius:24px;background:var(--wp-flaeche);box-shadow:0 1px 2px #1b25380a,0 18px 40px -26px #1b253840;overflow:hidden;isolation:isolate}
+.wp .wp-g-antwort::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 52% 70% at 0% 0%,color-mix(in srgb,var(--wp-creme) 74%,transparent),transparent 72%)}
+.wp .wp-g-kopf{display:flex;align-items:center;gap:14px;padding:22px 24px 16px}
+.wp .wp-g-kopf img{flex:none;width:42px;height:42px;display:block;filter:drop-shadow(0 4px 8px #0b16263d)}
+.wp .wp-g-kopf h2{font-family:var(--wp-serif);font-size:29px;font-weight:400;line-height:1.16;letter-spacing:-.022em;text-wrap:balance}
+.wp .wp-g-zeilen{margin:0 24px;border-top:1px solid var(--wp-linie)}
+.wp .wp-g-zeile{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:66px;border-bottom:1px solid var(--wp-linie)}
+.wp .wp-g-zeichen{display:grid;place-items:center;color:var(--wp-gold)}
+.wp .wp-g-zeile > div{display:grid;gap:2px;min-width:0}
+.wp .wp-g-zeile b{font-size:15.5px;font-weight:600;letter-spacing:-.018em}
+.wp .wp-g-zeile div span{color:var(--wp-neben);font-size:13.5px;line-height:1.4}
+.wp .wp-g-marke{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:9px;font-style:normal;font-size:13px;font-weight:600}
+.wp .wp-g-marke-eilt{background:var(--wp-eilt-flaeche);color:var(--wp-eilt)}
+.wp .wp-g-tat{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 16px;border:1px solid var(--linie-stark);border-radius:11px;background:var(--wp-flaeche);font-size:13.5px;font-weight:560;transition:background .18s,border-color .18s}
+.wp .wp-g-tat:hover{background:var(--wp-creme);border-color:var(--wp-linie-gold)}
+.wp .wp-g-fuss{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px 12px 24px;color:var(--wp-blass);font-size:12.5px}
+.wp .wp-g-fuss-taten{display:flex;align-items:center;gap:2px}
+
+/* die Entscheidung: die einzige Nachtkarte im Gespräch */
+.wp .wp-g-ja{position:relative;border-radius:24px;padding:24px 28px 26px;background:var(--wp-nacht);color:#f7f3e8;overflow:hidden;isolation:isolate;box-shadow:0 30px 54px -32px #0b162673}
+.wp .wp-g-ja-bild{position:absolute;inset:0;z-index:-1;background:linear-gradient(98deg,#071120fa 0%,#071120e6 46%,#071120a3 100%),url(@@stadt-nacht@@) 70% 60%/cover no-repeat}
+.wp .wp-g-ja-kopf{display:flex;align-items:center;gap:10px;color:#ecd391;font-size:13px;font-weight:600;letter-spacing:-.005em}
+.wp .wp-g-ja-kopf i{width:8px;height:8px;border-radius:50%;background:#f1d48a;box-shadow:0 0 0 4px #f1d48a2b,0 0 14px #f1d48a80}
+.wp .wp-g-ja h2{margin-top:12px;max-width:24em;font-size:23px;font-weight:560;line-height:1.24;letter-spacing:-.03em;text-wrap:balance}
+.wp .wp-g-weg{position:relative;display:grid;gap:14px;margin:20px 0 0}
+.wp .wp-g-weg li{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;padding-left:28px;font-size:14.5px;line-height:1.4}
+.wp .wp-g-weg li::before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;background:#f1d48a;box-shadow:0 0 0 3px #f1d48a2b}
+.wp .wp-g-weg li::after{content:"";position:absolute;left:7px;top:15px;bottom:-20px;width:1.5px;background:#e4c77c80}
+.wp .wp-g-weg li:last-child::after{content:none}
+.wp .wp-g-weg b{font-weight:600}
+.wp .wp-g-weg span{color:#c3cddb}
+.wp .wp-g-ja-taten{display:flex;align-items:center;gap:10px;margin-top:24px}
+.wp .wp-g-ja .wp-sb-glas{height:46px;padding:0 22px;border-radius:14px;font-size:14.5px}
+.wp .wp-g-ja .wp-sb-glas b{font-weight:560}
+.wp .wp-g-aendern{min-height:44px;padding:0 14px;border-radius:12px;color:#c3cddb;font-size:14px;font-weight:550}
+.wp .wp-g-aendern:hover{background:#ffffff14;color:#f7f3e8}
+
+.wp .wp-g-fertig{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px 16px 20px;border:1px solid color-mix(in srgb,var(--wp-gut) 26%,var(--wp-linie));border-radius:20px;background:color-mix(in srgb,var(--wp-gut-flaeche) 62%,var(--wp-flaeche))}
+.wp .wp-g-haken{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--wp-gut);color:var(--st-voll-tx)}
+.wp .wp-g-fertig div{display:grid;gap:2px}
+.wp .wp-g-fertig b{font-size:16px;font-weight:600;letter-spacing:-.018em}
+.wp .wp-g-fertig div span{color:var(--wp-neben);font-size:13.5px}
+
+/* derselbe Ort im Zwilling */
+.wp .wp-g-stadt{position:relative;align-self:stretch;display:flex;flex-direction:column;min-height:432px;border-radius:24px;background:var(--wp-nacht);color:#f7f3e8;overflow:hidden;isolation:isolate;box-shadow:0 28px 50px -32px #0b162666}
+.wp .wp-g-stadt-bild{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#071120a6 0%,#0711201f 26%,#07112033 52%,#071120fa 84%),url(@@stadt-nacht@@) 80% 50%/auto 128% no-repeat}
+.wp .wp-g-stadt-kopf{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 0 20px;color:#ead9a8;font-size:11px;font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+.wp .wp-g-stadt .wp-glas{width:40px;height:40px;padding:0;justify-content:center}
+.wp .wp-g-ort{position:absolute;left:50%;top:42%;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%)}
+.wp .wp-g-ort b{padding:7px 12px;border:1px solid #fff2ba;border-radius:11px;background:linear-gradient(180deg,#f7e3aa,#e3c476);color:#2a2216;font-size:13px;font-weight:620;letter-spacing:-.01em;box-shadow:0 10px 24px #02080fa6;white-space:nowrap}
+.wp .wp-g-ort i{width:11px;height:11px;margin-top:10px;border:2px solid #fffae5;border-radius:50%;background:#fcb632;box-shadow:0 0 0 6px #fbc75840,0 0 30px 6px #ffae0073}
+.wp .wp-g-stadt-fuss{margin-top:auto;padding:0 20px 20px}
+.wp .wp-g-stadt-fuss small{color:#b9c7d8;font-size:12.5px}
+.wp .wp-g-besetzt{display:flex;align-items:center;gap:7px;margin-top:8px}
+.wp .wp-g-besetzt i{width:26px;height:8px;border-radius:4px;border:1.5px solid transparent;background:#b9c7d8}
+.wp .wp-g-besetzt i.frei{background:none;border:1.5px dashed #ff9a86}
+.wp .wp-g-besetzt i.neu{background:#f1d48a;box-shadow:0 0 14px #f1d48a80}
+.wp .wp-g-besetzt b{margin-left:5px;font-size:15.5px;font-weight:600;letter-spacing:-.018em}
+.wp .wp-g-stadt-fuss p{margin-top:8px;color:#c3cddb;font-size:13.5px}
+
+.wp .wp-frage-schmal :is(.wp-mikro,.wp-senden){flex:none}
+
+/* unten: weiterfragen */
+.wp .wp-g-unten{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:0 24px;margin:20px 24px 26px}
+.wp .wp-g-unten > *{grid-column:1}
+.wp .wp-g-weiter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.wp .wp-g-weiter a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--wp-linie);border-radius:18px;background:var(--wp-flaeche);font-size:13.5px;font-weight:520;transition:background .18s,border-color .18s}
+.wp .wp-g-weiter a:hover{background:var(--wp-creme);border-color:var(--wp-linie-gold)}
+
+@media (max-width:900px){
+  .wp .wp-g{grid-template-columns:1fr;gap:14px;margin:6px 12px 0}
+  .wp .wp-g-lauf{gap:14px}
+  .wp .wp-g-stadt{min-height:236px;border-radius:22px;order:2}
+  .wp .wp-g-stadt-bild{background-size:auto,auto 300%}
+  .wp .wp-g-ort{top:34%}
+  .wp .wp-g-kopf{align-items:flex-start;padding:18px 16px 14px;gap:12px}
+  .wp .wp-g-kopf img{width:36px;height:36px}
+  .wp .wp-g-kopf h2{font-size:25px}
+  .wp .wp-g-zeilen{margin:0 16px}
+  .wp .wp-g-zeile{grid-template-columns:24px minmax(0,1fr) auto;min-height:72px;gap:10px;padding:10px 0}
+  .wp .wp-g-tat{min-height:44px;padding:0 13px}
+  .wp .wp-g-fuss{padding:8px 8px 10px 16px}
+  .wp .wp-g-ja{padding:20px 18px 18px;border-radius:22px}
+  .wp .wp-g-ja h2{font-size:21px}
+  .wp .wp-g-weg li{grid-template-columns:1fr;gap:1px;padding-left:26px}
+  .wp .wp-g-ja-taten{flex-wrap:wrap;margin-top:20px}
+  .wp .wp-g-ja .wp-sb-ja{flex:1 1 100%}
+  .wp .wp-g-ja .wp-sb-glas{flex:1 1 0;width:auto}
+  .wp .wp-g-aendern{flex:1 1 0;min-height:46px}
+  .wp .wp-g-fertig{grid-template-columns:auto minmax(0,1fr)}
+  .wp .wp-g-fertig .wp-g-tat{grid-column:1/-1;justify-content:center}
+  .wp .wp-g-unten{position:sticky;bottom:0;z-index:8;grid-template-columns:1fr;margin:6px 0 0;padding:12px;background:linear-gradient(180deg,transparent,var(--wp-grund) 26%)}
+  .wp .wp-g-weiter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}
+  .wp .wp-g-weiter a{flex:none;min-height:44px;border-radius:22px;font-size:14.5px}
+}

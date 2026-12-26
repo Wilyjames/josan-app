@@ -1,0 +1,12 @@
+create or replace function pg_temp.z(q text, n int default 9) returns text language plpgsql as $$ declare t timestamptz; m numeric[]:='{}'; begin for i in 1..n loop t:=clock_timestamp(); execute q; m:=m||(extract(epoch from clock_timestamp()-t)*1000)::numeric; end loop; return round((select percentile_cont(0.5) within group(order by v) from unnest(m[2:]) v)::numeric,2)::text; end $$;
+set work_mem='32MB';
+\pset format unaligned
+\pset tuples_only on
+select k, 'rang', pg_temp.z(format($q$select coalesce(jsonb_object_agg(t.v, t.n), '{}'::jsonb), count(*) = count(distinct t.v) from public.kv_zeilen_form f, jsonb_array_elements_text(f.form->'o'->'') with ordinality t(v,n) where f.schluessel=%L$q$,k)),
+'lignes triées', pg_temp.z(format($q$select count(*) from (select z0.eintrag_id, z0.daten from public.kv_zeilen z0, (select jsonb_object_agg(t.v,t.n) r from public.kv_zeilen_form f, jsonb_array_elements_text(f.form->'o'->'') with ordinality t(v,n) where f.schluessel=%1$L) q where z0.schluessel=%1$L order by coalesce((q.r ->> z0.eintrag_id)::bigint, 2147483647), z0.eintrag_id collate "C" offset 0) x$q$,k)),
+'jointure', pg_temp.z(format($q$select count(*) from (select z0.eintrag_id, z0.daten from public.kv_zeilen z0 left join (select t.v,t.n from public.kv_zeilen_form f, jsonb_array_elements_text(f.form->'o'->'') with ordinality t(v,n) where f.schluessel=%1$L offset 0) q on q.v=z0.eintrag_id where z0.schluessel=%1$L order by coalesce(q.n, 2147483647), z0.eintrag_id collate "C" offset 0) x$q$,k)),
+'texte', pg_temp.z(format($q$select count(t) from (select z0.daten::text t from public.kv_zeilen z0 where z0.schluessel=%1$L offset 0) x$q$,k)),
+'texte md5', pg_temp.z(format($q$select count(m) from (select md5(teil||chr(31)||eintrag_id||chr(31)||t) m from (select teil,eintrag_id,z0.daten::text t from public.kv_zeilen z0 where z0.schluessel=%1$L offset 0) x offset 0) y$q$,k)),
+'sommes', pg_temp.z(format($q$select sum(('x' || substr(m, 1, 16))::bit(64)::bigint), sum(('x' || substr(m, 17, 16))::bit(64)::bigint) from (select md5(teil||chr(31)||eintrag_id||chr(31)||t) m from (select teil,eintrag_id,z0.daten::text t from public.kv_zeilen z0 where z0.schluessel=%1$L offset 0) x offset 0) y$q$,k)),
+'agg', pg_temp.z(format($q$select length('['||string_agg(t,', ')||']') from (select z0.daten::text t from public.kv_zeilen z0 where z0.schluessel=%1$L offset 0) x$q$,k))
+from unnest(array['state:msgs','state:dokumente']) k;

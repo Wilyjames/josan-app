@@ -1,0 +1,133 @@
+/* ============================================================
+   31-ma-wily.css — „Frag Wily“ im Team des Mitarbeiters, zweite Fassung (der Chef: die erste war nicht premium).
+   Dieselbe Handschrift wie die Bühne im Büro : Nacht, Kugel, Goldfaden. Überall die Schrift der App, nie kursiv (Chef : « il faut la changer cette police »).
+   ============================================================ */
+.wp.wp-ma{
+  --mw-blatt:#FBF8F1; --mw-karte:#FFFFFF; --mw-tinte:#16243A; --mw-neben:#566173; --mw-blass:#7B8390; --mw-haarfein:#ECE6D9;
+  --mw-gold:#8A6A24; --mw-champ:linear-gradient(100deg,#f8ecc6 0%,#e4c77c 46%,#c39a45 100%);
+  --mw-rand:linear-gradient(135deg,#CDAE62 0%,#EBE2CB 30%,#E9E3D6 55%,#E7D7AE 80%,#C9A44C 100%);
+  --mw-ich:linear-gradient(160deg,#22354F 0%,#13223A 100%); --mw-ich-tx:#F8F4EA;
+  --mw-voll:linear-gradient(180deg,#24374F 0%,#14243B 100%); --mw-voll-tx:#F8F4EA;
+  --mw-goldkn:linear-gradient(180deg,#F0D78F 0%,#D2AC52 100%); --mw-goldkn-tx:#231A07;
+  --mw-schatten:0 1px 2px #1a27380d,0 20px 40px -26px #1a27384d;
+}
+.wp.wp-ma[data-thema="dunkel"]{
+  --mw-blatt:#121923; --mw-karte:#1A232F; --mw-tinte:#EAF0F6; --mw-neben:#B0BAC7; --mw-blass:#8E99A8; --mw-haarfein:#293444;
+  --mw-gold:#DCC38A; --mw-rand:linear-gradient(135deg,#9B8448 0%,#3E485A 30%,#364153 55%,#5E5944 80%,#A88D4E 100%);
+  --mw-ich:linear-gradient(160deg,#33475F 0%,#26384F 100%); --mw-ich-tx:#F4F7FA;
+  --mw-voll:linear-gradient(180deg,#E9D49A 0%,#CDAE68 100%); --mw-voll-tx:#1E1706;
+  --mw-goldkn:linear-gradient(180deg,#EFD690 0%,#CFAA55 100%); --mw-goldkn-tx:#1E1706;
+  --mw-schatten:0 1px 2px #00000040,0 20px 40px -24px #000000a6;
+}
+.wp-ma .wp-mw{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--mw-blatt);color:var(--mw-tinte);isolation:isolate}
+.wp-ma .wp-mw-nachtvoll{background:#071120}
+
+/* die Nacht hinter Kopf und Kugel */
+.wp-ma .wp-mw-nacht{position:absolute;left:0;right:0;top:0;height:470px;z-index:0;overflow:hidden;background:#071120}
+.wp-ma .wp-mw-nachtvoll .wp-mw-nacht{height:auto;bottom:0}
+.wp-ma .wp-mw-stadt{position:absolute;inset:0;background:url(@@stadt-nacht@@) 46% 30%/auto 128% no-repeat;filter:saturate(.9)}
+.wp-ma .wp-mw-dunst{position:absolute;inset:0;background:
+  radial-gradient(ellipse 104% 34% at 50% 71%,#071120f0 0%,#071120c7 46%,#07112000 88%),
+  radial-gradient(ellipse 60% 34% at 50% 43%,#071120b8 0%,#07112070 52%,#07112000 86%),
+  linear-gradient(180deg,#071120eb 0%,#07112085 20%,#07112066 46%,#071120 96%)}
+.wp-ma .wp-mw-nachtvoll .wp-mw-dunst{background:
+  radial-gradient(ellipse 110% 26% at 50% 63%,#071120f0 0%,#071120c2 50%,#07112000 92%),
+  linear-gradient(180deg,#071120eb 0%,#07112094 18%,#0711207a 46%,#071120b8 74%,#071120f5 100%)}
+.wp-ma .wp-mw-faeden{position:absolute;left:-62%;width:224%;max-width:none;top:86px;height:206px;opacity:.9;mix-blend-mode:screen}
+
+/* Kopf auf der Nacht */
+.wp-ma .wp-mw-kopf{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:12px;height:76px;padding:0 14px;color:#F7F3E8}
+.wp-ma .wp-mw-glas{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:#F4EBD2;background:#0d1c31a6;border:1px solid #ffffff24;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.wp-ma .wp-mw-kopf-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:center}
+.wp-ma .wp-mw-kopf-t b{font-size:16.5px;font-weight:650;letter-spacing:-.012em}
+.wp-ma .wp-mw-kopf-t span{font-size:12.5px;color:#CFC29B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Mitte : Kugel und Gruß */
+.wp-ma .wp-mw-mitte{position:relative;z-index:2;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 26px 14px}
+.wp-ma .wp-mw-kugel{position:relative;width:128px;height:128px;flex:none;margin-bottom:20px}
+.wp-ma .wp-mw-kugel img{width:100%;height:100%;display:block;filter:drop-shadow(0 16px 26px #000000a6)}
+.wp-ma .wp-mw-kugel::before{content:"";position:absolute;inset:-78%;border-radius:50%;background:radial-gradient(circle,#f3d88e52 0%,#e4bd6224 32%,transparent 63%);z-index:-1}
+.wp-ma .wp-mw-kugel::after{content:"";position:absolute;inset:-15px;border-radius:50%;border:1px solid #ecd39138;mask:linear-gradient(200deg,#000 8%,transparent 62%);-webkit-mask:linear-gradient(200deg,#000 8%,transparent 62%)}
+.wp-ma .wp-mw-gruss{font-size:33px;font-weight:600;letter-spacing:-.046em;line-height:1.1;color:#F8F4EA}
+.wp-ma .wp-mw-gruss em{font-style:normal;padding-right:.05em;background:var(--mw-champ);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wp-ma .wp-mw-wer{text-wrap:balance;margin-top:11px;font-size:15.5px;line-height:1.45;color:#C6D0DE;max-width:300px}
+
+/* das Blatt mit den Vorschlägen */
+.wp-ma .wp-mw-blatt{position:relative;z-index:3;flex:none;background:var(--mw-blatt);border-radius:30px 30px 0 0;padding:20px 20px 2px;box-shadow:0 -18px 44px -18px #02080f8c}
+.wp-ma .wp-mw-blatt::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;border-radius:30px 30px 0 0;border-top:1.5px solid #D9BE7C;mask:linear-gradient(90deg,transparent 3%,#000 26%,#000 74%,transparent 97%);-webkit-mask:linear-gradient(90deg,transparent 3%,#000 26%,#000 74%,transparent 97%);pointer-events:none}
+.wp-ma .wp-mw-blatt h2{font-size:13px;font-weight:600;color:var(--mw-blass);letter-spacing:-.005em;margin-bottom:4px}
+.wp-ma .wp-mw-bsp{display:flex;align-items:center;gap:14px;min-height:55px;font-size:16.5px;font-weight:550;letter-spacing:-.012em;color:var(--mw-tinte);position:relative}
+.wp-ma .wp-mw-bsp + .wp-mw-bsp::before{content:"";position:absolute;top:0;left:36px;right:0;height:1px;background:var(--mw-haarfein)}
+.wp-ma .wp-mw-bsp > .wp-ic:first-child{color:var(--mw-gold)}
+.wp-ma .wp-mw-bsp > span{flex:1;min-width:0}
+.wp-ma .wp-mw-bsp > .wp-ic:last-child{color:var(--mw-blass);opacity:.75}
+
+/* Feld */
+.wp-ma .wp-mw-feld{position:relative;z-index:4;flex:none;padding:10px 16px 14px;background:var(--mw-blatt)}
+.wp-ma .wp-mw-feld-in{position:relative;display:flex;align-items:center;gap:8px;height:56px;border-radius:28px;padding:0 6px 0 22px;background:var(--mw-karte);box-shadow:0 14px 30px -18px #0b162652,0 2px 6px -2px #0b162614}
+.wp-ma .wp-mw-feld-in::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;background:var(--mw-rand);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.wp-ma .wp-mw-feld-tx{flex:1;min-width:0;font-size:17px;letter-spacing:-.012em;color:var(--mw-blass)}
+.wp-ma .wp-mw-mikro{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--mw-goldkn);color:var(--mw-goldkn-tx);box-shadow:inset 0 1px 0 #ffffff80,0 6px 14px -6px #a8812fa6}
+
+/* ---------- das Gespräch ---------- */
+.wp-ma .wp-mw-band{position:relative;z-index:2;flex:none;height:86px;display:flex;align-items:center;gap:12px;padding:0 14px;color:#F7F3E8;background:#071120;overflow:hidden;isolation:isolate}
+.wp-ma .wp-mw-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071120eb 0%,#071120c7 55%,#071120a3 100%),url(@@stadt-nacht@@) 50% 38%/170% auto no-repeat}
+.wp-ma .wp-mw-band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:linear-gradient(90deg,transparent,#d9b867 30%,#f3e0ab 50%,#d9b867 70%,transparent)}
+.wp-ma .wp-mw-band .wp-mw-kopf-t{text-align:left}
+.wp-ma .wp-mw-band-kugel{flex:none;width:46px;height:46px;position:relative}
+.wp-ma .wp-mw-band-kugel::before{content:"";position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(circle,#f3d88e4d 0%,transparent 62%);z-index:-1}
+.wp-ma .wp-mw-band-kugel img{width:100%;height:100%;display:block}
+.wp-ma .wp-mw-lauf{flex:1 1 auto;min-height:0;overflow:auto;padding:20px 16px 8px;display:flex;flex-direction:column;gap:16px;background:radial-gradient(ellipse 90% 34% at 50% 0%,color-mix(in srgb,#E9CF8D 15%,transparent),transparent 72%),var(--mw-blatt)}
+.wp-ma .wp-mw-ich{align-self:flex-end;max-width:85%;padding:13px 18px;border-radius:24px 24px 7px 24px;background:var(--mw-ich);color:var(--mw-ich-tx);font-size:16.5px;line-height:1.36;letter-spacing:-.01em;box-shadow:0 12px 24px -16px #0b162699}
+.wp-ma .wp-mw-antwort{position:relative;align-self:stretch;padding:20px 20px 18px;border-radius:10px 26px 26px 26px;background:var(--mw-karte);box-shadow:var(--mw-schatten);margin-right:14px}
+.wp-ma .wp-mw-antwort::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--mw-rand);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.wp-ma .wp-mw-satz{text-wrap:balance;font-weight:600;font-size:21px;line-height:1.28;letter-spacing:-.03em;color:var(--mw-tinte)}
+.wp-ma .wp-mw-fakten{margin-top:14px;display:flex;flex-direction:column}
+.wp-ma .wp-mw-fakt{display:grid;grid-template-columns:20px 84px 1fr;align-items:center;gap:12px;min-height:46px;border-top:1px solid var(--mw-haarfein)}
+.wp-ma .wp-mw-fakt .wp-ic{color:var(--mw-gold)}
+.wp-ma .wp-mw-fakt span{font-size:14px;color:var(--mw-blass)}
+.wp-ma .wp-mw-fakt b{font-size:16px;font-weight:600;letter-spacing:-.012em}
+.wp-ma .wp-mw-taten{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-top:12px}
+.wp-ma .wp-mw-kn{height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--mw-tinte);border:1px solid var(--mw-haarfein);background:transparent;width:100%}
+.wp-ma .wp-mw-kn-voll{background:var(--mw-voll);color:var(--mw-voll-tx);border:0;box-shadow:inset 0 1px 0 #ffffff24,0 12px 22px -14px #0b1626b3}
+.wp-ma .wp-mw-quelle{margin-top:13px;font-size:12.5px;color:var(--mw-blass)}
+.wp-ma .wp-mw-weiter{display:flex;gap:8px;overflow:hidden;margin-right:-16px;flex:none}
+.wp-ma .wp-mw-weiter a{flex:none;height:44px;padding:0 16px;border-radius:22px;display:inline-flex;align-items:center;font-size:14.5px;font-weight:550;letter-spacing:-.01em;color:var(--mw-tinte);background:var(--mw-karte);border:1px solid color-mix(in srgb,#C9A44C 34%,var(--mw-haarfein));white-space:nowrap}
+
+/* die Entscheidung : Nacht und Gold */
+.wp-ma .wp-mw-ja{position:relative;align-self:stretch;margin-right:14px;padding:20px;border-radius:10px 26px 26px 26px;background:#0A1628;color:#F7F3E8;overflow:hidden;isolation:isolate;box-shadow:0 26px 46px -26px #0b1626cc}
+.wp-ma .wp-mw-ja::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0a1628e6 0%,#0a1628cc 50%,#0a1628f7 100%),url(@@stadt-nacht@@) 40% 44%/210% auto no-repeat}
+.wp-ma .wp-mw-ja::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;background:linear-gradient(140deg,#F0DCA4 0%,#A88847 28%,#3f4d63 55%,#9b8149 80%,#E8CC85 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.wp-ma .wp-mw-ja-ueber{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#EBD9A6}
+.wp-ma .wp-mw-ja-ueber i{width:7px;height:7px;border-radius:50%;background:#F0D78F;box-shadow:0 0 0 4px #f0d78f2e}
+.wp-ma .wp-mw-ja-text{text-wrap:balance;margin-top:12px;font-weight:600;font-size:20px;line-height:1.32;letter-spacing:-.028em;color:#FBF8EF}
+.wp-ma .wp-mw-ja-an{margin-top:13px;display:flex;align-items:center;gap:9px;font-size:14.5px;color:#C3CDDB}
+.wp-ma .wp-mw-ja-an .wp-ic{color:#EBD9A6}
+.wp-ma .wp-mw-ja-taten{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin-top:18px}
+.wp-ma .wp-mw-ja-kn{height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16.5px;font-weight:650;letter-spacing:-.012em;width:100%}
+.wp-ma .wp-mw-ja-kn-gold{background:linear-gradient(180deg,#F3DC98 0%,#D4AE55 100%);color:#231A07;box-shadow:inset 0 1px 0 #ffffff99,0 14px 26px -14px #d4ae5599}
+.wp-ma .wp-mw-ja-kn-glas{background:#ffffff14;color:#F4F1E8;border:1px solid #ffffff2b;font-weight:600}
+.wp-ma .wp-mw-ja-gut{display:flex;align-items:center;gap:12px;margin-top:18px;min-height:52px;font-size:15.5px;font-weight:550;color:#DDE6F0}
+.wp-ma .wp-mw-ja-gut span.wp-mw-haken{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#231A07;background:linear-gradient(180deg,#F3DC98,#D4AE55)}
+
+/* Wily hört zu */
+.wp-ma .wp-mw-hoert{position:relative;z-index:2;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px;gap:0}
+.wp-ma .wp-mw-ringe{position:relative;width:150px;height:150px;margin-bottom:34px}
+.wp-ma .wp-mw-ringe img{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px #000000a6)}
+.wp-ma .wp-mw-ringe i{position:absolute;border-radius:50%;border:1px solid #ecd391;inset:-18px;opacity:.42}
+.wp-ma .wp-mw-ringe i:nth-of-type(2){inset:-42px;opacity:.22}
+.wp-ma .wp-mw-ringe i:nth-of-type(3){inset:-70px;opacity:.11}
+.wp-ma .wp-mw-ringe::before{content:"";position:absolute;inset:-78%;border-radius:50%;background:radial-gradient(circle,#f3d88e59 0%,#e4bd6226 32%,transparent 63%);z-index:-1}
+.wp-ma .wp-mw-ichhoere{font-size:14px;font-weight:600;color:#EBD9A6}
+.wp-ma .wp-mw-worte{margin-top:12px;font-weight:600;font-size:25px;line-height:1.28;letter-spacing:-.036em;color:#FBF8EF;max-width:310px}
+.wp-ma .wp-mw-worte i{display:inline-block;width:2px;height:.86em;margin-left:5px;vertical-align:-.08em;background:#F0D78F;border-radius:2px}
+.wp-ma .wp-mw-welle{display:flex;align-items:center;justify-content:center;gap:4px;height:54px;margin-top:26px}
+.wp-ma .wp-mw-welle i{width:3px;border-radius:3px;background:linear-gradient(180deg,#F6E6B8,#C99F49)}
+.wp-ma .wp-mw-hoert-taten{position:relative;z-index:2;flex:none;display:grid;grid-template-columns:1fr 1.6fr;gap:10px;padding:0 16px 18px}
+@media (prefers-reduced-motion:no-preference){
+  .wp-ma .wp-mw-kugel,.wp-ma .wp-mw-ringe > img{animation:wpTreiben 6.6s ease-in-out infinite}
+  .wp-ma .wp-mw-ringe i{animation:wpRinge 3.4s ease-out infinite}
+  .wp-ma .wp-mw-ringe i:nth-of-type(2){animation-delay:.35s}
+  .wp-ma .wp-mw-ringe i:nth-of-type(3){animation-delay:.7s}
+}
+@keyframes wpRinge{0%{transform:scale(.94)}50%{transform:scale(1.05)}100%{transform:scale(.94)}}

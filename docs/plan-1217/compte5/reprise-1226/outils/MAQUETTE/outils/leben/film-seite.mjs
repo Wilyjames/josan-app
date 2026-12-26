@@ -1,0 +1,15 @@
+import { mitD3, probe } from '/tmp/claude-0/s/752535486673/scratchpad/lebenbau/bau/seite/abnahme/lib.mjs';
+await probe('leben-film', null, async T => { const { p, js } = T, w = ms => p.waitForTimeout(ms); p.on('console', m => /error|warn/.test(m.type()) && console.log('KONSOLE', m.text().slice(0,300))); p.on('pageerror', e => console.log('FEHLER', e.message));
+  mitD3.ruhe = true; mitD3.dossier1225 = true; mitD3.zeitfilm1225 = true; await p.reload(); await w(3500);
+  console.log(await js(async () => JSON.stringify([LEBENFILM.an, LEBENFILM.laeuft(), await Promise.race([LEBENFILM.mass(), new Promise(f=>setTimeout(()=>f('stumm'),2000))]), FILMSZ.F.size, S.scale]))); await T.bild('jetzt');
+  console.log(await js(() => { const a=performance.now(), R = LEBENFILM.rechner(), n = {}; const b=performance.now(); for (const g of R.BUND) n[g.art + (g.plan ? ':plan' : '')] = (n[g.art + (g.plan ? ':plan' : '')] || 0) + 1; const z={}; FILM.alle.forEach(q=>q.s.forEach(s=>{const k=q.art+':'+s.zustand+':'+s.quelle; z[k]=(z[k]||0)+1;})); return JSON.stringify([b-a, n, z, FILM.von-FILM.jetzt(), FILM.bis-FILM.jetzt()]); }));
+  const nah = (o, z) => js(([o, z]) => { const k0 = S.scale / S.zoom; S.zoom = z / k0; S.px = (1300 - o[0]) * z; S.py = (712 - o[1]) * z; S.zoom /= 1.45; S.px /= 1.45; S.py /= 1.45; act('plus'); }, [o, z]);
+  const m = await js(() => { const viele = z => FILM.alle.filter(q => { const x = FILM.stueck(q, z); return x && x.weg && q.art==='fahrzeug'; }).length, a = []; for (let z = FILM.jetzt(); z < FILM.bis - 60; z += 5) a.push([viele(z), z]); a.sort((x, y) => y[0] - x[0]); FILM.setzen(a[0][1], { tempo: 60, lauf: true }); window.M=a[0][1]; return a[0]; }); console.log(m[0], new Date(m[1]*6e4).toISOString()); await w(900); await T.bild('unterwegs');
+  const bs = await js(() => { const l = FILM.alle.filter(q => q.art === 'person').flatMap(q => q.s.filter(x => x.zustand === 'arbeitet' && x.de > FILM.jetzt())), n = {}; l.forEach(s => { const k = s.ort + '|' + s.de; n[k] = (n[k] || 0) + 1; }); const b = Object.entries(n).sort((x, y) => y[1] - x[1])[0][0].split('|'); window.B0 = +b[1]; const o = O[b[0]]; return [b[0], +b[1], o.x, o.y]; }); console.log(bs);
+  const std = h => js(h => { const d = new Date((M||0) * 6e4); FILM.setzen(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h - 1) / 6e4, { tempo: 1, lauf: true }); }, h);
+  for (const h of [12, 16, 21]) { await std(h); await w(500); await T.bild('uhr' + h); }
+  await js(() => FILM.setzen(B0 + .01, { tempo: 1, lauf: true })); await nah([bs[2], bs[3]], 2); await w(1300); await T.bild('beginn'); await w(3000); await T.bild('nah');
+  await std(12); await w(800); await T.bild('nah12');
+  const v = await js(() => { const t = FILM.jetzt(), l = LEBENFILM.rechner().liste(M + .5, 60, 2, t).filter(z => z.art === 'wagen' && z.stueck.weg)[0]; FILM.setzen(M + .4, { tempo: 60, lauf: true }); return l && [l.x, l.y]; }); if (v) { await nah(v, 2.2); await w(500); await T.bild('wagen'); }
+  console.log(JSON.stringify(await js(() => LEBENFILM.mass())));
+});
