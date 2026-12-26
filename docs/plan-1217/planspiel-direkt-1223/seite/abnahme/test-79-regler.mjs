@@ -30,5 +30,15 @@ await probe('test-79-regler', null, async T => {
   }
   /* zwei zugleich: eine Einstellung allein lösen lässt die andere stehen */
   await auf(6); await js(() => { for (const [q, w] of [['[data-deckel]', '50'], ['[data-geld="bett"]', '55']]) { const e = document.querySelector('#tafelR ' + q); e.value = w; e.dispatchEvent(new Event('change', { bubbles: true })); } }); await ruhig(); const a = await lies(); await js(() => act('rgZur:zd')); await ruhig(); const b = await lies();
-  pruefe('Zwei Einstellungen: Eine lösen lässt die andere stehen', /Höchstens/.test(a.band) && /Bettpreis/.test(a.band) && !/Höchstens/.test(b.band) && /Bettpreis/.test(b.band)); await T.bild('band'); await js(() => act('rgZur:alle'));
+  pruefe('Zwei Einstellungen: Eine lösen lässt die andere stehen', /Höchstens/.test(a.band) && /Bettpreis/.test(a.band) && !/Höchstens/.test(b.band) && /Bettpreis/.test(b.band));
+  /* Am Telefon eine Zeile, die der Finger schiebt: niedrig, „Zurücksetzen“ immer zu sehen, die neue Einstellung kommt von selbst ins Bild und bleibt es nach dem Neumalen */
+  await js(() => { for (const [q, w] of [['[data-deckel]', '50'], ['[data-geld="wechsel"]', '25']]) { const e = document.querySelector('#tafelR ' + q); e.value = w; e.dispatchEvent(new Event('change', { bubbles: true })); } }); await ruhig();
+  pruefe('Mehrkosten über der Grenze stehen in der Warnfarbe', await js(() => { const e = document.querySelector('#tafelR .zp-warn'); return !!e && /mehr als deine Grenze/.test(e.textContent) && getComputedStyle(e).color !== getComputedStyle(document.querySelector('#tafelR .mk-a')).color; }));
+  if (T.klein) {
+    const z0 = () => js(() => { const b = document.querySelector('#tafelR .rg-z'), l = b.querySelector('.anl'), r = l.getBoundingClientRect(), u = b.querySelector('.mini').getBoundingClientRect(); return { hoch: b.offsetHeight, rollt: l.scrollWidth > l.clientWidth + 1, x: l.scrollLeft, fest: u.left >= r.right - 1 && u.right <= innerWidth, da: [...l.children].map(e => { const k = e.getBoundingClientRect(); return [e.textContent, k.left >= r.left - 1 && k.left < r.right - 40]; }) }; });
+    await js(() => { const e = document.querySelector('#tafelR [data-geld="bett"]'); e.value = '57'; e.dispatchEvent(new Event('change', { bubbles: true })); }); await ruhig(); await p.waitForTimeout(700); const z1 = await z0(), n = z1.da.find(x => /57/.test(x[0]));
+    pruefe('Telefon: eine Zeile, höchstens 56 hoch, „Zurücksetzen“ steht fest daneben', z1.hoch <= 56 && z1.rollt && z1.fest, JSON.stringify(z1)); pruefe('Telefon: Die neue Einstellung ist im Bild', !!n && n[1], JSON.stringify(z1.da));
+    await js(() => { document.querySelector('#tafelR .rg-z .anl').scrollLeft = 60; }); await js(() => act('mkAlle')); await p.waitForTimeout(300); const z2 = await z0(); pruefe('Telefon: Nach dem Neumalen steht die Zeile, wo sie stand', Math.abs(z2.x - 60) <= 1, String(z2.x));
+  }
+  await T.bild('band'); await js(() => act('rgZur:alle'));
 });
