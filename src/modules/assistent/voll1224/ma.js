@@ -156,7 +156,9 @@ export const maGeste = (satz, M = null) => geste(lesbar(satz), M);
 export const maKurz = (satz, M = null) => { const s0 = tageGerade(gesprochenGerade(satz)), s = kurzdeutsch(s0) || (geste(s0, M) ? null : anUnbekannt(s0)); return s && klein(s) !== klein(satz) ? s : null; };
 /** « sag dem Ben, er soll das Werkzeug mitbringen » und Ben ist nicht im Team : die Disposition gibt es weiter. */
 const SAG_IHM = /^(?:bitte\s+)?(?:sag|sage|schreib|schreibe)\s+(?:bitte\s+)?(?:(?:dem|der)\s+)?(?!mir\b|uns\b|dem\b|der\b|büro\b|chef\b)\p{L}+,?\s+(?:bitte\s+)?(?:er|sie|dass?)\s+\S/iu;
-vorrangSetzen(maVorrang, maKurz, (s) => (FRAGT_ICH.test(txt(s)) ? null : alsMeldung(s) || maUnbekannt(s)), (s) => (FRAGT_ICH.test(txt(s)) ? null : maAussage(s) || (SAG_IHM.test(txt(s)) ? `Schreib der Disposition: ${txt(s)}` : null)));
+/** Wer einen Unfall erzählt (« Ich hatte einen kleinen Unfall »), bekommt zuerst « Zuerst helfen, 112 », nie nur eine Nachricht. Ein Stau wegen fremder Autos, « kein Unfall » und Papiere sind keine. FONCTIONS-2, 26.12. */
+export const unfallErzaehlt = (s) => /(?:^|[^\p{L}])(?:arbeits|auto|verkehrs|wege?|fahrrad)?-?unfall(?!\p{L})/iu.test(txt(s)) && !/(?:^|[^\p{L}])(?:stau\p{L}*|vollsperrung|umleitung|kein\p{L}*\s+(?:\p{L}+\s+)?\p{L}*unfall|beinahe?|fast|versicherung\p{L}*|bericht|formular|gestern|letzte\p{L}*|vorgestern)(?!\p{L})/iu.test(txt(s));
+vorrangSetzen(maVorrang, maKurz, (s) => (FRAGT_ICH.test(txt(s)) || unfallErzaehlt(s) ? null : alsMeldung(s) || maUnbekannt(s)), (s) => (FRAGT_ICH.test(txt(s)) || unfallErzaehlt(s) ? null : maAussage(s) || (SAG_IHM.test(txt(s)) ? `Schreib der Disposition: ${txt(s)}` : null)));
 /** Le brouillon du Mitarbeiter, ou `null` : une autre phrase. Même forme que ceux du bureau ; toujours « Ja » avant d'écrire. */
 export function maBefehl(roh, { welt = null, id = null } = {}, { STUFE, VERLAUF }) {
   const satz = lesbar(roh), g = id ? MA_GESTEN.find((x) => x.id === id) : geste(satz, welt && welt.ma); if (!g) return null; const platz = `${g.titel}: was passiert, steht auf der Karte`;
