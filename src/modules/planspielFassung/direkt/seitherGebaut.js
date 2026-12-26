@@ -16,3 +16,18 @@ export const SEITHER_GEBAUT = Object.freeze({
 })
 /** Kennung eines Inhalts (« haus:element:ap.ln ») → läuft dieses Teil inzwischen ? */
 export const seitherGebaut = (id, an = schalterAn) => { const k = SEITHER_GEBAUT[String(id || '').replace(/^(?:haus:)?(?:element:)?/u, '')]; try { return !!k && an(k) === true } catch { return false } }
+// SMART-1 · 26.12.2026, auf Wunsch von SMART-3 : wo dieses Teil in der App steht. `view` wie im Menü ; `reiter` und `anker` nur, wo es sie gibt (zuSchirm(view, anker), suche/ziel.js).
+export const SEITHER_ORT = Object.freeze({
+  'ap.ln': { view: 'ln' },
+  'kreuz.ersatz': { view: 'antr' },   // vor « Genehmigen » ; dieselbe Zeile steht auch in Bestätigungen, Wochenplan, Fuhrpark und Material
+  'ww.30': { view: 'plan' },
+  'ww.1303': { view: 'lohnauto' },
+  'ww.33': { view: 'lage' },
+  'ww.1160': { view: 'abwesenheiten' },
+  'ww.1241': { view: 'lohnmonat' },
+  'kette.audit_probe.4': { view: 'postfach', anker: 'akte.audit-meldung-vorbereiten' },   // in der Akte der Baustelle, unter « Audit-Probe »
+  'zeit.quer': { view: 'zwilling_regler', reiter: 'einstellungen', anker: 'zwilling.einstellungen' },   // Wert ändern : die anderen Bahnhöfe stehen unter der Wirkung
+  'verteilung.geldschritte': { view: 'tagesbericht', anker: 'tagesbericht.ablauf.meine' },
+})
+/** → { view, reiter?, anker? } oder null ; nur für ein Teil, das läuft. */
+export const seitherOrt = (id, an = schalterAn) => (seitherGebaut(id, an) ? SEITHER_ORT[String(id).replace(/^(?:haus:)?(?:element:)?/u, '')] || null : null)
