@@ -499,3 +499,5 @@ Restes : AZK (l'app ne calcule pas le solde) ; numéro de l'Aufsicht (pas dans l
 **26.12., 00:35** e3763a0ebc73 : les deux points de SMART-1 réparés (k436, questions sans point d'interrogation), « Ja, fragen » pour les Verträge. SMART-1 prépare la règle commune « Freitag » dit un vendredi, sur le modèle de heuteOderWoche.
 
 **26.12., 02:55** 9227fd364f6d (c4/ma3-smart1-1226) : mon lot et celui de SMART-1 réunis, la règle « Freitag » et les mots coupés par la dictée passent avec mes phrases.
+
+**26.12., 05:50** 608c91ee5b6f (c4/ma3-saetze-1226) : les 60 phrases neuves par profil (Teamleiter, Sakra, Mitarbeiter) sont jouées et réparées, déposées dans wily-examen/SAETZE-MA3-1226.tsv. Reste : « rücken kaputt » juste après « Warum möchtest du tauschen? » peut encore être lu comme la raison ; 37 phrases de MA-3b.

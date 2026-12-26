@@ -10,7 +10,7 @@ josan-wache	ma3	chef vom kunden will morgen um neun mit mir reden mach ne erinne
 g:aufgabe	ma3	gleis drei is fertig sag das der einsatzleitung
 g:aufgabe	ma3	regen seit zehn uhr wir stehen
 g:aufgabe	ma3	der sipo ist nicht gekommen ich kann nicht anfangen
-mat-f12	ma3	wo bleibt der material lkw
+g:fragen	ma3	wo bleibt der material lkw
 g:aufgabe	ma3	ln für heute kann ich noch nicht machen kunde ist weg
 g:aufgabe	ma3	kunde hat unterschrieben ln ist fertig
 g:aufgabe	ma3	kunde will nicht unterschreiben
@@ -43,7 +43,7 @@ g:aufgabe	ma3	tankkarte vom kombi zwei geht nicht
 fg-f1	ma3	wer fährt morgen nach testdorf
 g:aufgabe	ma3	enno soll linus morgen mitnehmen
 g:aufgabe	ma3	im hotel is keine heizung sagen die jungs
-plan-f1	ma3	wochenende arbeiten wer kann
+plan-f2	ma3	wochenende arbeiten wer kann
 g:po_runde	ma3	frag mal in die runde wer samstag kann
 g:po_zusage	ma3	cleo hat samstag zugesagt
 g:aufgabe	ma3	linus hat abgesagt für morgen
@@ -118,7 +118,7 @@ g:ma_nachricht	ma3	ich steh am treffpunkt keiner da
 g:ma_feierabend	ma3	bin fertig für heute
 g:ma_nachricht	ma3	pause vergessen einzutragen
 g:ma_ist	ma3	heute eine stunde länger gemacht
-g:ma_nachricht	ma3	gestern warens zehn stunden nicht acht
+g:ma_ist	ma3	gestern warens zehn stunden nicht acht
 g:ma_zeit_falsch	ma3	meine stunden vom november stimmen net
 ma-f13	ma3	wo is meine lohnabrechnung
 g:ma_anliegen	ma3	geld is noch nicht da
