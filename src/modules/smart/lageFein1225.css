@@ -47,6 +47,14 @@
 .shell .content .lgn:not(#_):not(#_):not(#_) .zn-zeile :is(.zn-knopf, .loes-haupt):not(:where(.zn-blatt *)) { min-width: 9.5rem; justify-content: center; }
 .shell .content .lgn:not(#_):not(#_) .lgn-reihe b, .shell .content .lgn:not(#_):not(#_) .lgn-auftrag b { font-size: var(--jo-14); font-weight: var(--jo-fest); }
 .shell .content .lgn:not(#_):not(#_) :is(.lgn-reihen, .lgn-dims) > li + li { border-top: 1px solid var(--jo-linie); }
+/* « Ersatz jetzt entscheiden » : der Titel führt, und der Knopf, der handelt, ist der volle (Chef, 24.12.) */
+.shell .content .lgn:not(#_):not(#_) .zee { margin: 0; gap: var(--jo-1) var(--jo-2); border-radius: var(--jo-r-karte); }
+.shell .content .lgn:not(#_):not(#_) .zee:not([data-vorschlag]) { border: 0; box-shadow: var(--jo-schatten); }
+.shell .content .lgn:not(#_):not(#_) .zee > .vsm { margin: 0; }
+.shell .content .lgn:not(#_):not(#_) .zee > svg { align-self: flex-start; }
+.shell .content .lgn:not(#_):not(#_) .zee p > b { margin-bottom: .125rem; font-size: var(--jo-17); font-weight: var(--jo-fest); line-height: 1.35; }
+.shell .content .lgn:not(#_):not(#_):not(#_) .zee button.btn-prim { border-color: var(--jo-tat); background: var(--jo-tat); color: var(--jo-auf-tat); }
+.shell .content .lgn:not(#_):not(#_):not(#_) .zee button.btn-prim:hover:not(:disabled) { background: var(--jo-tat-hover); }
 /* « Ketten » neben einer langen Karte : so hoch wie ihr Inhalt, kein leeres weißes Feld darunter */
 .shell .content .lgn:not(#_):not(#_) .start-seite > .lage-ketten { align-self: start; }
 /* eine Liste in einem offenen Block : Zeilen über die ganze Breite, keine Karte in der Karte */

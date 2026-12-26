@@ -20,7 +20,7 @@ import { nachtTeilenAn, andereAn } from "./schalter.js";
 const CSS = `.zes{position:fixed;z-index:60;right:24px;bottom:24px;width:min(30rem,calc(100vw - 32px));max-height:min(70vh,36rem);overflow-y:auto;padding:16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh)}
 @media (min-width:51.25rem){html[data-wpl-lade-seite] .zes{right:27.6875rem;width:min(30rem,calc(100vw - 29.6875rem))}}
 .zes-kopf{display:flex;align-items:flex-start;gap:10px;min-width:0}
-.zes-kopf>svg{flex:none;margin-top:2px;color:var(--akzent-tx)}
+.zes-kopf>svg{flex:none;margin-top:0;color:var(--akzent-tx)}
 .zes h3{flex:1 1 auto;min-width:0;margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
 .zes-satz{margin:8px 0 0;font-size:var(--fs-md);line-height:1.4;color:var(--tx-body);overflow-wrap:anywhere}
 .zes-weg{margin:4px 0 0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-muted)}
