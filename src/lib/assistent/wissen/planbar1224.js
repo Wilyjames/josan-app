@@ -31,7 +31,7 @@ export const fragtPlanbar = (text) => /\b(?:nicht |un)?(?:ein)?planbar\b|\bwarum
 /** « Ist Max planbar? » aussi. Clé éteinte : jamais (l'écran d'hier). */
 /** `drole` null : die App des Mitarbeiters (MA-3, 25.12.). Die freien Sätze sind die des Büros ; bei ihm wurde « Der Sakra ist nicht da » eine Frage und seine Karte verschwand. */
 /** Z1 25.12 : « Schaden eintragen an Kombi 4: Blinker kaputt » ist die feste Form einer Karte (fuhrWortKarten1225.js), nie eine Frage. */
-const FESTE_FORM = /^(?:Panne eintragen für|Schaden eintragen an|Wartung eintragen bei) [^:]{3,60}: \S|^(?:Halt eine Lektion fest|Schreib eine Lektion): \S|^Bußgeld\s[^?]*\s(?:erfassen|eintragen)(?!\p{L})[^?]*$/u;
+const FESTE_FORM = /^(?:Panne eintragen für|Schaden eintragen an|Wartung eintragen bei) [^:]{3,60}: \S|^(?:Halt eine Lektion fest|Schreib eine Lektion): \S|^Bußgeld\s[^?]*\s(?:erfassen|eintragen)(?!\p{L})[^?]*$|^Begründe (?:die Woche )?KW \d{1,2}: \S/u;
 /** A5 25.12 : « Sag Alba: morgen ist frei » ist eine Nachricht. Was nach dem Doppelpunkt steht, ist ihr Text, keine Frage an Wily. */
 export const NACHRICHT = /^\s*(?:bitte\s+)?(?:sag|sage|schreib|schreibe|schick|schicke|informiere?|benachrichtige?|teile?|richte?|frage?)\s+(?!(?:mir|mich|uns)(?![\p{L}]))[^:?]{2,80}:\s*\S/iu;
 /** « ⇢g:<Karte> … » nennt einen Auftrag, « ⇢<Frage> … » eine Frage (S5 25.12 : in der App ging keine Karte des Büros auf, die der trainierte Leser nannte). */

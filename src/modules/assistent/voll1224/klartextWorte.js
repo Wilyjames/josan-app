@@ -61,7 +61,7 @@ export function tageKlar(roh, jetzt, zurueck = false) {
   return s;
 }
 /** « kasten zwoa », « kastenwagen 1 », « bus fünfe », « vom siebna » → « Kastenwagen 2 », « Bus 5 », « Kleinwagen 7 ». */
-export const wagenKlar = (s) => s.replace(/(^|[\s,(])(kasten(?:wagen)?|kleinwag(?:en|n)|bus|kombi)\s+(\d{1,2}|\p{L}{3,7})(?![\p{L}\d])/giu, (alle, v, a, n) => { const z = /^\d+$/u.test(n) ? Number(n) : zahlwort(n) ?? zahlwort(n.replace(/[ea]$/iu, "")); if (!z || z > 60) return alle; const art = /^kasten/iu.test(a) ? "Kastenwagen" : /^klein/iu.test(a) ? "Kleinwagen" : /^bus/iu.test(a) ? "Bus" : "Kombi"; return `${v}${art} ${z}`; });
+export const wagenKlar = (s) => s.replace(/(^|[\s,(])(kasten(?:wagens?)?|kleinwag(?:ens?|n)|bus(?:ses)?|kombis?)\s+(\d{1,2}|\p{L}{3,7})(?![\p{L}\d])/giu, (alle, v, a, n) => { const z = /^\d+$/u.test(n) ? Number(n) : zahlwort(n) ?? zahlwort(n.replace(/[ea]$/iu, "")); if (!z || z > 60) return alle; const art = /^kasten/iu.test(a) ? "Kastenwagen" : /^klein/iu.test(a) ? "Kleinwagen" : /^bus/iu.test(a) ? "Bus" : "Kombi"; return `${v}${art} ${z}`; });
 
 export const mundart = (s) => MUND.reduce((x, [re, z]) => x.replace(re, z), LAUT.reduce((x, [re, z]) => x.replace(re, z), s));
 /** Der ganze Satz in Schriftdeutsch. */

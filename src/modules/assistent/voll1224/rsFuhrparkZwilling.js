@@ -49,7 +49,9 @@ const x1 = (r, b) => r.map((x) => txt(x.wer).replace(`${b.name}: `, "")).join(",
 async function fahrtLesen(o) {
   const { HAUS, FF } = await teile(), s = klein(o.satz), alle = await FF.offeneFahrten(HAUS, wer(o)); if (!alle.length) return { halt: "Bei keiner Fahrgemeinschaft ist gerade ein Fahrzeug-Problem offen." };
   const ort = alle.filter((x) => klein(x.fg.baustelle).split(/[\s,]+/u).some((w) => w.length > 3 && s.includes(w))), l = ort.length ? ort : /nach\s|\bin\s/iu.test(o.satz) ? [] : alle, zl = (x) => [anzeigeTag(x.fg.datum), `${txt(x.fg.baustelle)}, ${txt(x.fg.fahrer && x.fg.fahrer.name) || "Fahrer offen"}`];
-  if (l.length !== 1) return { halt: l.length ? "Welche Fahrt? Nenn bitte die Baustelle." : "Dort ist kein Fahrzeug-Problem offen.", zeilen: alle.slice(0, 8).map(zl) }; const [x] = l, r = await FF.fahrtSchritt({ art: "problem", id: x.p.id }, HAUS, wer(o)); if (typeof r === "string") return { halt: r, zeilen: [zl(x)] };
+  if (l.length !== 1) return { halt: l.length ? "Welche Fahrt? Nenn bitte die Baustelle." : "Dort ist kein Fahrzeug-Problem offen.", zeilen: alle.slice(0, 8).map(zl) }; const [x] = l; let f = null;
+  if (/,\s+den\s+\S/iu.test(o.satz)) { const w = await wagen(o, o.satz.split(/,\s+den\s+/iu).at(-1)); if (w.halt) return { halt: w.halt, zeilen: w.zeilen || [zl(x)] }; f = w.f; }   // Z1 26.12 : das genannte Fahrzeug gilt ; Wily nahm ein anderes und sagte es nicht
+  const r = await FF.fahrtSchritt({ art: "problem", id: x.p.id }, HAUS, wer(o), f ? f.id : ""); if (typeof r === "string") return { halt: f && /nicht mehr frei/u.test(r) ? `${fahrzeugWort(f)} ist für diese Fahrt nicht frei oder hat zu wenig Plätze. Es wird nichts geändert.` : r, zeilen: [zl(x)] };
   return { zeilen: [zl(x), ["Neues Fahrzeug", txt(r.wer).split(": ").at(-1)]], offen: [r.hinweis || "Fahrer und Mitfahrer bekommen Bescheid, das Problem ist geklärt."], schritt: schritt(o, "fahrzeug", "fahrzeug-fahrt-wagen", [{ id: `problem:${x.p.id}` }], r.args.neu.fahrzeugId, "Dieses Fahrzeug für die Fahrt einsetzen") };
 }
 async function tuevLesen(o) {
