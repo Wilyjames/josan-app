@@ -159,9 +159,10 @@ function Dimension({ d, liste, jetzt, lage, gelesen, oeffnen, zurListe, onAssist
   );
 }
 function Dimensionen({ dimensionen, liste, jetzt, lage, gelesen, oeffnen, zurListe, onAssistent }) {
+  const [weit, setWeit] = useState(false);   // eine offene Dimension bekommt am breiten Schirm zwei Spalten (A6, 26.12) ; « toggle » steigt nicht auf, darum beim Hinabgehen
   return (
-    <ZnAbschnitt titel={tt("So denkt Wily mit")} data-anker="lage.dimensionen">
-      <ul className="lgn-dims">{dimensionen.map((d) => <Dimension key={d.id} d={d} liste={liste} jetzt={jetzt} lage={lage} gelesen={gelesen} oeffnen={oeffnen} zurListe={zurListe} onAssistent={onAssistent} />)}</ul>
+    <ZnAbschnitt titel={tt("So denkt Wily mit")} data-anker="lage.dimensionen" data-weit={weit ? "" : undefined}>
+      <ul className="lgn-dims" onToggleCapture={(e) => setWeit(!!e.currentTarget.querySelector("details[open]"))}>{dimensionen.map((d) => <Dimension key={d.id} d={d} liste={liste} jetzt={jetzt} lage={lage} gelesen={gelesen} oeffnen={oeffnen} zurListe={zurListe} onAssistent={onAssistent} />)}</ul>
     </ZnAbschnitt>
   );
 }
