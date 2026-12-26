@@ -5,7 +5,7 @@
 //  Clés zwilling:autopilot_1214 ou autopilot:res_1214 AUS : rien monté, RIEN LU. Lecture tombée, droit refusé, serveur
 //  sans je_bereich : rien à l'écran (l'écran d'aujourd'hui). Un bereich absent de je_bereich se lit 0 (règle d'AUTO).
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../lib/useTabellenRunde.js";
 import { tt } from "../../i18n.js";
 import { autopilotAn } from "../../lib/autopilot/autopilot.js";
 import { ZpStil, ZpKarte, ZpKopf, ZpZahlen, ZpZahl } from "../zwillingRegler/premium/Teile.jsx";
@@ -63,13 +63,13 @@ export function RessourcenKarteAnsicht({ z }) {
 }
 
 export default function RessourcenKarte({ an = autopilotAn("res"), lesen = lesenStandard }) {
-  const [z, setZ] = useState(null);
+  const [z, setZ] = useState(null), runde = useTabellenRunde(/^(netz_motor_|tagesbericht_netz_vorschlaege$)/);   // 26.12 (echtzeit:tabellen_1226)
   useEffect(() => {
     if (!an) { setZ(null); return undefined; }
     let aktiv = true;
     ressourcenKarteLaden({ an, lesen }).then((r) => { if (aktiv) setZ(r); });
     return () => { aktiv = false; };
-  }, [an, lesen]);
+  }, [an, lesen, runde]);
   if (!an) return null;
   return <RessourcenKarteAnsicht z={z} />;
 }

@@ -49,7 +49,7 @@ const re = (q) => new RegExp(q, "iu"), SCHEIN = re(`(?:^|\\s)(?:${ARZT})(?![\\p{
 /** Der Kollege, den der Satz beim Vornamen nennt, auch klein geschrieben ; nie die Person selbst. */
 const kollegeIm = (s, M) => { const l = ((M && M.stamm) || []).filter((m) => m && txt(m.name) && txt(m.id) !== txt(M.maId) && txt(m.name) !== txt(M.name)), w = s.toLowerCase().split(/[^\p{L}]+/u); const da = l.filter((m) => { const v = txt(m.name).toLowerCase().split(/\s+/u)[0]; return v.length > 2 && w.includes(v); }); const vor = new Set(da.map((m) => txt(m.name).split(/\s+/u)[0])); return vor.size === 1 ? { vor: [...vor][0], name: da.length === 1 ? txt(da[0].name) : [...vor][0] } : null; };
 /** Feste Tage mit Namen, wenn es um Arbeit oder frei geht : « Silvester » → « am 31.12. ». */
-const FEST = [["silvester", "31.12."], ["neujahr", "1.1."], ["heiligabend", "24.12."], ["heilig\\s*abend", "24.12."], ["nikolaus", "6.12."]];
+const FEST = [["silvester(?:tag)?", "31.12."], ["neujahr(?:stag)?", "1.1."], ["heiligabend", "24.12."], ["heilig\\s*abend", "24.12."], ["nikolaus", "6.12."]];
 const schichtenAm = (M, iso) => (meineSchichten((M && M.weeks) || [], { name: M && M.name, maId: M && M.maId }) || []).filter((x) => isoDay(x.datum) === iso);
 /** Gebrochen oder mundartlich, mit dem ganzen Inhalt : zuerst das Thema, dann was die Person dazu gesagt hat (Z0, 25.12., zweite Prüfung). Nichts Gesagtes geht still verloren. */
 function maThema(q, { M, jetzt }) {
@@ -95,6 +95,13 @@ function maThema(q, { M, jetzt }) {
   if (!/^wie\s*viele?\s+urlaub\S*\s+hab\S*\s+ich(?:\s+noch)?\W*$/iu.test(s) && hat("\\burlaub\\S*") && hat("(?:\\b|\\B(?=[äöüÄÖÜ]))(?:noch\\s+da|übrig|rest|alles\\s+weg|aufgebraucht|wie\\s*viele?)\\b") && !hat("\\b(?:zurück\\S*|storn\\S*|genehmigt|ab|vom)\\b") && !wer) return { satz: "Wie viele Urlaubstage habe ich noch?" };
   if (hat("\\burlaub\\S*") && hat("\\b(?:angenommen|genehmigt|bestätigt|abgelehnt|durch)\\b") && (frag || hat("^(?:hat|ist|wurde|haben)\\b|\\boder\\b")) && !wer) { const m = re(`(${MON})`).exec(s); return { satz: `Ist mein Urlaub${m ? ` im ${gross(m[1])}` : ""} genehmigt?` }; }
   const zr = /\b(\d{1,2}\.\d{1,2}\.)\s+bis\s+(\d{1,2}\.\d{1,2}\.)/u.exec(s); if (zr && hat("\\burlaub\\S*") && s !== q && !frag && !hat("\\b(?:zurück\\S*|weg|storn\\S*|versch\\S*|statt|nicht|absag\\S*)\\b")) return { satz: `Ich möchte Urlaub vom ${zr[1]} bis ${zr[2]}` };
+  // 26.12 (ZWILLING-SMART-4), so fragt und schreibt eine Kolonne : der Tagesbericht ist ein Bericht der Büro-Konten ; ob andere bestätigt haben, liest dieses Konto nicht
+  if (hat("\\btagesberichte?\\b") && !/^(?:schreib|sag|frag)/iu.test(s)) return { f: { kopf: `Einen Tagesbericht gibt es in deiner App nicht${hat("\\bgestern\\b") ? ", auch nicht für gestern" : t ? `, auch nicht für ${t.replace(/^am\s+/iu, "")}` : ""}.`, mehr: ["Du meldest deine Stunden und gibst den Leistungsnachweis ab."], frage: "Was möchtest du?", chips: [{ text: "Meine Stunden", frage: "Wie viele Stunden habe ich diesen Monat?" }, { text: "Leistungsnachweis", frage: "Wo gebe ich den Leistungsnachweis ab?" }] } };
+  if (/^(?:sind|haben|hat|wer|wie\s*viele)\s/iu.test(s) && hat("\\b(?:bestätigt|zugesagt)\\b") && hat("\\b(?:alle|jeder|team|kolonne|leute|kollegen|wer|wie\\s*viele)\\b") && !hat("\\b(?:schicht\\S*|urlaub\\S*|antrag|anträge|ich)\\b")) return { f: { kopf: "Ob deine Kollegen bestätigt haben, steht nicht in deiner App.", mehr: ["Das sieht das Büro."], ...BUERO(q) } };
+  if (re("^(?:habe?|hab)\\s+ich\\s.*\\b(?:schon\\s+)?(?:was|etwas)\\s+vor\\b").test(s) && t && !hat("\\burlaub\\S*")) return { satz: `Arbeite ich ${t}?` };
+  if (re("^wer\\s+(?:kommt|arbeitet|ist)\\s.*\\b(?:mit|dabei)$").test(s.replace(/[?.!\s]+$/u, "")) && t && hat("\\b(?:denn|alles)\\b") && !hat("\\b(?:auto|bus|fahr\\S*)\\b")) return { satz: `Mit wem arbeite ich ${t}?` };
+  if (re("^hab\\p{L}*\\s+wir\\s.*\\bfrei\\b").test(s) && t && !hat("\\burlaub\\S*")) return { satz: `Arbeite ich ${t}?` };
+  { const b = re("^wir\\s+(?:brauchen|bräuchten)\\s+(?:hier\\s+|bitte\\s+|noch\\s+)*(\\d{1,4}\\s+(?!leute|mann|personen|fahrer|sakras?|sipos?|autos?|zimmer|betten|stunden|minuten|tage)\\p{L}.*)$").exec(q.replace(/[?.!\s]+$/u, "")); if (b) return { satz: `Uns fehlen noch ${b[1]}` }; }
   // Arbeit an einem Tag, der einen Namen hat
   const fest = FEST.find(([w]) => hat(`\\b${w}\\b`)); if (fest && hat("\\b(?:arbeit\\S*|frei|schicht|dienst|eingeteilt|dran)\\b") && !hat("\\b(?:urlaub|zuschl\\S*|geld|möchte|will)\\b")) return { satz: `Was arbeite ich am ${fest[1]}?` };
   // Unterkunft, Treffpunkt

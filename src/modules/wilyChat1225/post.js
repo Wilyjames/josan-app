@@ -6,7 +6,7 @@ export const chatFrageAbo = (f) => { hoerer.add(f); return () => { hoerer.delete
 /** Das Fenster gibt es, und es hat ein Feld ; rend le geste qui dit qu'il n'est plus là. */
 export function chatFensterMelden() { let hier = true; da += 1; return () => { if (!hier) return; hier = false; da -= 1; if (!da) chatFrageWeg(); }; }
 export const chatFensterDa = () => da > 0 && ausChatAn();
-/** @param q { text, von, am, mein, vorher, chat: Name des Chats, senden: async (text) => boolean | null (hier darf man nicht schreiben) } */
+/** @param q { text, von, am, mein, vorher, chat: Name des Chats, senden: async (text) => boolean | null (hier darf man nicht schreiben), warumNicht: ein Satz dafür, an: wer es bekommt (empfaenger.js) } */
 export function chatFrageStellen(q) { if (!chatFensterDa() || !q || !String(q.text || "").trim()) return false; frage = { ...q, um: Date.now(), t: (nr += 1) }; ruf(); return true; }
 export function chatFrageWeg() { if (!frage) return; frage = null; ruf(); }
 
@@ -30,7 +30,7 @@ function fremde(q) {
   return (t) => (String(t).toLowerCase().match(/[\p{L}-]+/gu) || []).some((x) => andere.has(x));
 }
 /** Wily hat etwas nicht lesen können (wissen/vertrag.js nichtGemessen) : das ist keine Antwort für einen Kollegen. */
-const UNGELESEN = /: noch nicht gelesen\.|noch nicht geladen|nicht gemessen|auf diesem Gerät noch nicht|frage gleich noch einmal|^Das habe ich nicht (?:sicher )?verstanden|^Diese Antwort sagt nichts zu|kann ich das nicht sagen|steht nicht in der App|Schwarze Brett steht|ist nicht eingetragen\.$/iu;
+const UNGELESEN = /: noch nicht gelesen\.|noch nicht geladen|nicht gemessen|auf diesem Gerät noch nicht|frage gleich noch einmal|^Das habe ich nicht (?:sicher )?verstanden|^Da bin ich nicht sicher|: nicht freigegeben\.|für dein Profil nicht freigegeben|gibt es in deiner App nicht[,.]|steht nicht in deiner App|^Diese Antwort sagt nichts zu|kann ich das nicht sagen|steht nicht in der App|Schwarze Brett steht|ist nicht eingetragen\.$/iu;
 /** Was Wily nur dir sagt : seine Rückfrage, und was er nicht nennt. Kein Kollege braucht das. */
 const NUR_WILY = /\?$|nenne ich nicht\.?$|^Tippe an|^Fragen zur Unterkunft|^Die Unterkunft teilt/u;
 /**

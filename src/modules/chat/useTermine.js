@@ -4,7 +4,7 @@
 //  toutes les 30 s, quand le fil bouge, et après chaque geste (optimiste puis
 //  la vérité du serveur). Le serveur juge ; un refus revient par onFehler.
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react"; import { useTabellenRuf } from "../../lib/useTabellenRunde.js";
 import { TERMIN_TAKT_MS, termineKarte, zusageAnwenden, termineRepository } from "./termine.js";
 
 // 08.11.2026 · MJ-V3 (C.rel-dt is3x) : sous `nurLesen` (vue empruntée), « meine » et « eigene » viennent
@@ -34,7 +34,7 @@ export function useTermine(konvId, { aus = false, stand = 0, ichName = "", onFeh
     const t0 = setTimeout(holen, 0);
     const t = setInterval(holen, TERMIN_TAKT_MS);
     return () => { clearTimeout(t0); clearInterval(t); };
-  }, [konvId, aus, stand, holen]);
+  }, [konvId, aus, stand, holen]); useTabellenRuf(/^ma_chat_termin/, holen, !!konvId && !aus);
   const von = useCallback((id) => (karte && id ? karte.get(id) || null : null), [karte]);
   const zusagen = useCallback(async (id) => {
     const t = von(id);

@@ -4,7 +4,7 @@
 //    teamleiter voient tout). genehmigen/ablehnen + Dokumentation.
 //    + Protocole des Check-ins (Pünktlichkeit → Note objective).
 // ============================================================
-import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
+import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import { tt } from "../../../i18n.js"; import { namenUngelesen } from "../../verwaltung/nameUngelesen1223.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
 import { dateLabel, berlinZeit } from "../../../lib/dates.js"; import { useTauschAutoUmsetzen } from "../../autopilotPlanung/tauschAuto.js";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)
 import { euro, clean } from "../../../lib/format.js"; import { ohneGrundOk, KEIN_GRUND } from "../ohneGrund.js";
@@ -447,11 +447,11 @@ function CheckinKorrektur({ c, sa, drole, toast }) {
 // (ma_status_lesen : schreiben.plan). Rien sans droit, en démo ou en panne.
 export const STATUS_HEUTE_TAKT_MS = 60000; function StatusHeute({ mitarbeiter, drole }) {   // P015-F5 : rien n'est demandé au serveur sans le droit du plan
   const [liste, setListe] = useState(null);
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^ma_checkin_status$/); useEffect(() => {
     let lebt = true;
     const lies = () => { if (typeof document !== "undefined" && document.hidden) return; statusLesenFuer(drole).then((l) => { if (lebt && l) setListe(l); }, () => {}); }; lies();   // HF11 (17.11.2026) : le statut du téléphone arrive sans recharger l'écran — relu toutes les 60 s et au retour sur l'onglet
     const takt = setInterval(lies, STATUS_HEUTE_TAKT_MS); if (typeof document !== "undefined") document.addEventListener("visibilitychange", lies); return () => { lebt = false; clearInterval(takt); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", lies); };
-  }, [drole]);
+  }, [drole, tabRunde]);
   if (!liste) return null;
   return (
     <section className="sec" data-anker="einsatzleitung-checkin-status">
@@ -626,11 +626,11 @@ export function AltTauschVorschussListe({ liste = [], drole }) {
 /** Le conteneur : une lecture à l'ouverture, rien si elle échoue ou si la liste est vide. */
 function AltTauschVorschuss({ drole }) {
   const [liste, setListe] = useState([]);
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^team_anforderung/); useEffect(() => {
     let lebt = true;
     altTauschVorschussLesen(drole).then((l) => { if (lebt) setListe(l || []); }, () => {});
     return () => { lebt = false; };
-  }, [drole]);
+  }, [drole, tabRunde]);
   return <AltTauschVorschussListe liste={liste} drole={drole} />;
 }
 /** 25.12.2026 (A6) : unter der Rückfrage steht, was der Vorschuss mit der Auszahlung macht ; nur wer den Betrag sieht. */

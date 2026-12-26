@@ -80,6 +80,20 @@ export function pausenHoerer({ stilleS = 1.3 } = {}) {
   };
 }
 
+/** Wie viele Sekunden war es zuletzt nie still, gemessen am Lautesten dieser Aufnahme ? Ab LAERM_S ist es Dauerlärm (Baustelle, Motor) : `pausenHoerer` hört dann das Satzende nicht oder schneidet mitten im Satz ;
+ *  sein « fertig » gilt nur, wenn es eben still war (RUHE_S). */
+export const LAERM_S = 1.5, RUHE_S = 0.6;
+export function laermHoerer() {
+  let summe = 0, n = 0, hoch = 0, seit = 0;
+  return (d, takt) => {
+    for (let i = 0; i < d.length; i++) { summe += d[i] * d[i]; if (++n < takt / 10) continue; const p = Math.sqrt(summe / n); summe = 0; n = 0; hoch = Math.max(hoch, p); seit = p < Math.max(0.008, hoch * 0.12) ? 0 : seit + 0.1; }
+    return seit;
+  };
+}
+/** Im Dauerlärm sagt der Text, wann der Satz zu Ende ist : ab `AB_S` hört der Server zwischendurch mit, und kommt bei `MEHR_S` mehr Ton derselbe Text zurück, ist die Person fertig. */
+export const PROBE = Object.freeze({ AB_S: 3, MEHR_S: 1.2, HOECHSTENS: 6 });
+export const gleicherText = (a, b) => { const k = (x) => String(x || "").toLowerCase().replace(/[^\p{L}\d]+/gu, ""); return !!k(a) && k(a) === k(b); };
+
 /** Whisper sagt einen kurzen Satz manchmal zweimal (« Welche Fahrzeuge sind frei? Welche Fahrzeuge sind frei ») : einmal genügt. */
 export function einmal(t) {
   const s = String(t || "").trim(), m = s.match(/^(.{8,}?[.!?])\s+(.+)$/); if (!m) return s; const k = (x) => x.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim(), a = k(m[1]), b = k(m[2]);

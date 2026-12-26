@@ -14,13 +14,13 @@
 /* 26.12.2026 : dieselbe Karte am Telefon. Vorher : lose Zeile, Knopf daneben, schwarzer Balken darunter. Jetzt : ein Blatt, der Satz, sein Knopf, die Lage. */
 @media screen and (max-width: 640px) {
   .shell .content .jd-band.jd-band-zeile:not(#_):not(#_) { display: flex; flex-direction: column; gap: 0; padding: .75rem 1rem; border: 0; border-radius: 1rem; background: var(--flaeche); box-shadow: 0 1px 2px rgb(20 30 50 / .05); }
-  .shell .content .jd-band-zeile:not(#_) > .jd-kopf { padding: 0 0 .25rem; font-size: .8125rem; color: var(--tx-muted); }
+  .shell .content .jd-band-zeile:not(#_) > .jd-kopf { padding: 0 0 .25rem; font-size: var(--fs-sm); color: var(--tx-muted); }
   .shell .content .jd-band-zeile:not(#_) .jd-loes { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; margin: 0; }
-  .shell .content .jd-band-zeile:not(#_) .jd-zeile-knopf { flex: none; width: 100%; height: auto; max-height: none; padding: .5rem 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: .9375rem; line-height: 1.375rem; }
-  .shell .content .jd-band-zeile:not(#_) .jd-zeile-knopf .jd-zeile-art { font-size: .8125rem; line-height: 1.125rem; }
+  .shell .content .jd-band-zeile:not(#_) .jd-zeile-knopf { flex: none; width: 100%; height: auto; max-height: none; padding: .5rem 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: var(--fs-md); line-height: 1.375rem; }
+  .shell .content .jd-band-zeile:not(#_) .jd-zeile-knopf .jd-zeile-art { font-size: var(--fs-sm); line-height: 1.125rem; }
   .shell .content .jd-band-zeile:not(#_) .jd-zeile-knopf .jd-zeile-text { display: block; overflow: visible; -webkit-line-clamp: none; line-clamp: none; }
   .shell .content .jd-band-zeile:not(#_) .loes, .shell .content .jd-band-zeile:not(#_) .loes-haupt { width: 100%; min-width: 100%; max-width: none; margin: 0; }
   .shell .content .jd-band-zeile:not(#_) .loes-haupt > button:first-child { flex: 1 1 100%; }
-  .shell .content .jd-band-zeile:not(#_) > .jd-anderswo { margin: .75rem 0 0; padding: .75rem 0 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; font-size: .875rem; line-height: 1.25rem; }
+  .shell .content .jd-band-zeile:not(#_) > .jd-anderswo { margin: .75rem 0 0; padding: .75rem 0 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; font-size: var(--fs-md); line-height: 1.25rem; }
   .shell .content .jd-band-zeile:not(#_) > .jd-anderswo > .jd-g { min-height: 2.75rem; border: 1px solid var(--linie); border-radius: .75rem; background: var(--flaeche); color: var(--tinte); font-weight: 600; box-shadow: none; }
 }
