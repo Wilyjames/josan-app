@@ -78,7 +78,7 @@
 /* 26.12 (COORD) : une dimension = deux lignes. En haut signe, titre, nombres ; dessous nom, quelques mots, « Warum? » et « Öffnen » à droite. Les boutons gardent 2.75rem au doigt, sans hauteur en plus. */
 .lgn-dims summary{gap:.625rem;padding-block:.25rem;margin-bottom:-.5rem}
 .lgn-dims summary .linien-icon{flex:none;color:var(--zn-leise)}
-.lgn-dims summary small{flex:none;font-size:var(--fs-md);font-weight:400;color:var(--zn-leise);white-space:nowrap}
+.lgn small[data-zweite]{display:inline;font-size:var(--fs-md);font-weight:400;color:var(--zn-leise);white-space:nowrap}
 .lgn-dim-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:0 .75rem;padding:0 .75rem .5rem 2.5rem;font-size:var(--fs-md);color:var(--zn-leise)}
 .lgn-dim-fuss p{margin:0;flex:1 1 100%;overflow-wrap:break-word}.lgn-dim-fuss .lgn-dim-kurz{flex:1 1 8rem;min-width:0;line-height:1.25rem}
 .lgn-dim-fuss .hk-wrap{display:contents}.lgn-dim-fuss .hk-blatt{order:1;flex:1 1 100%;margin-top:.5rem}

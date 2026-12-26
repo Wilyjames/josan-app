@@ -13,6 +13,7 @@ const simulation = (lage, oeffnen) => { const z = zwillingWocheAn() && lage.dime
 
 /** @param d eine Dimension aus `dimensionenVon` · @param lage `lageFuer` dieses Profils ; ohne sie bleibt nur « Öffnen » · @param gelesen die Liste ist gelesen · @param zurListe öffnet « Bei dir » auf dieser Seite : das Ziel des Kompasses */
 export default function DimensionFuss({ d, lage = null, gelesen = true, oeffnen, zurListe = null }) {
+  if (!d) return null;
   const alt = lage && Array.isArray(lage.dimensionen) ? lage.dimensionen.find((x) => x && x.id === d.id) : null;
   const zweite = zweiteZahl(d, alt), grund = grundVon(d, alt, gelesen), ziel = alt ? alt.ziel : d.schirm, auf = ziel ? () => oeffnen({ view: ziel, anker: null }) : d.id === "kompass" ? zurListe : null;
   const art = alt ? herkunftVon("lage-dimension", { dimension: d.id, lage: herkunftLage(d, lage, gelesen) }) : null;
@@ -22,7 +23,7 @@ export default function DimensionFuss({ d, lage = null, gelesen = true, oeffnen,
       {art ? <Herkunft herkunft={art} titel={tt(d.name)} onSimulation={simulation(lage, oeffnen)} {...(warumErstesAn() && DIM_FILE.includes(d.id) ? { erstes: () => erstesDerDimension(d.id, (zustandStand() || {}).fakten) } : {})} /> : null}
       {auf ? <button type="button" className="lgn-dim-auf" data-anker="lage.dimension.oeffnen" aria-label={`${tt(d.name)}: ${tt("Öffnen")}`} onClick={auf}>{tt("Öffnen")}</button> : null}
       {grund ? <p data-grund="">{tt(grund)}</p> : null}
-      {zweite && zweite.zahl === null && zweite.grund && zweite.grund !== grund ? <p data-grund="">{tt(zweite.wort)}: {tt(zweite.grund)}</p> : null}
+      {zweite && zweite.zahl === null && (!grund || zweite.grund !== grund) ? <p data-grund="">{tt(d.name)}: {tt(zweite.grund || "nicht gemessen")}</p> : null}
     </div>
   );
 }

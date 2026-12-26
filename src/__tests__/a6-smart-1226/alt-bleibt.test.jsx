@@ -24,7 +24,7 @@ const text = (h) => h.replace(/<[^>]*>/g, "").replaceAll("&amp;", "&").replaceAl
 const neu = (p, lage, q) => { const h = renderToStaticMarkup(<LageNeu liste={listeVon(p)} jetzt={Date.parse(JETZT)} auftraege={q.auftraege} lektionen={q.lektionen} lage={lage} oeffnen={() => {}} offen />), aus = {}; for (const st of h.split('<li><details data-dimension="').slice(1)) aus[st.slice(0, st.indexOf('"'))] = st.replace(/<\/summary>[\s\S]*?<\/details>/, "</summary>").split("</ul>")[0]; return aus; };
 /** Alles, auch was erst nach dem Aufklappen da steht. */
 const ganz = (p, lage, q) => text(renderToStaticMarkup(<LageNeu liste={listeVon(p)} jetzt={Date.parse(JETZT)} auftraege={q.auftraege} lektionen={q.lektionen} lage={lage} oeffnen={() => {}} offen />));
-const zahlWort = { zwilling: "Varianten", kette: "Im Betrieb" };
+const zahlWort = { zwilling: ["Variante", "Varianten"], kette: ["im Betrieb", "im Betrieb"] };
 
 describe("der alte Block verschwindet erst, wenn der neue alles zeigt", () => {
   it("die Lage gibt es bei mindestens fünfzehn Profilen", () => { expect(PROFILE.length).toBeGreaterThanOrEqual(15); });
@@ -37,7 +37,7 @@ describe("der alte Block verschwindet erst, wenn der neue alles zeigt", () => {
         expect(li.split('data-anker="herkunft.knopf"').length - 1, wo).toBe(1);
         expect(li.includes('data-anker="lage.dimension.oeffnen"'), wo).toBe(!!d.ziel || d.id === "kompass");
         if (d.zahl === null) { if (!["kompass", "vorschau", "radar"].includes(d.id)) expect(t, wo).toContain(d.grund); }   // diese drei liest die neue Liste selbst (dimensionen.test.jsx)
-        else if (zahlWort[d.id]) expect(t, wo).toContain(`${zahlWort[d.id]}: ${d.zahl}`);
+        else if (zahlWort[d.id]) expect(t, wo).toContain(d.zahl ? `${d.zahl} ${zahlWort[d.id][d.zahl === 1 ? 0 : 1]}` : "0");
       }
     }
   });

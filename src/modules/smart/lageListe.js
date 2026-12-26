@@ -121,6 +121,8 @@ export function horizonteVon(liste, jetzt) {
 }
 /** Le nombre d'une liste de choses, compté comme la phrase du haut. */
 export const sachenZahl = (sachen) => summe(L(sachen));
+/** Die Fälle in diesen Sachen (« 7 × … », « Fehlende Rechnungen: 73 ») ; eine Vorwarnung zur selben Sache zählt nicht doppelt. */
+export const faelleIn = (l) => L(l).reduce((n, x) => n + x.eintraege.reduce((m, e) => m + ((Number(e.anzahl) || 1) - (e.vorab || 0)), 0), 0);
 
 /** S5, 24.12 : un titre replié dit ce qu'il contient (« Zwilling 3 », « Kette 2 » ne disaient rien au téléphone). La phrase dessous reste. */
 export const DIMENSION_TITEL = Object.freeze({ zwilling: "Berechnete Fälle", vorschau: "Fehlt in den nächsten Tagen", assistent: "Deine offenen Aufträge an Wily", erfahrung: "Aus früheren Fehlern", kompass: "Deine ganze Liste", kette: "Laufende Abläufe", radar: "Für die nächste Prüfung" });

@@ -42,7 +42,9 @@ function Zeilen({ zeilen, zahl, oeffnen }) {
 }
 
 // Alle Fächer stehen da, eines ist zu sehen : ein neues Element kostet auf der Lage 220 bis 550 ms (390, Prozessor ÷4 : Stil der ganzen Seite), `hidden` ebenso (die :has-Regeln der App hören darauf), `data-zeigt` 6 bis 30.
-export default function Vorschau({ liste, kommt, jetzt, oeffnen }) {
+/** Ohne Liste oder ohne Zeit gibt es nichts zu ordnen : nichts gezeichnet, kein Absturz. */
+export default function Vorschau(p) { return p.liste && p.jetzt ? <Faecher {...p} /> : null; }
+function Faecher({ liste, kommt, jetzt, oeffnen }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const tag = berlinJetzt(+jetzt).tag, F = useMemo(() => vorschauFaecher(liste, kommt, jetzt), [liste, kommt, tag]), [an, setAn] = useState(HORIZONT.HEUTE), laedt = liste.laedt || [], fehlt = [...new Set([...(liste.nichtGelesen || []), ...((kommt && kommt.nichtGelesen) || [])])].filter((x) => !laedt.includes(x));
   const knopf = ([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? zahlOderStrich(F[id].anzahl) : "–"}</b></button>;

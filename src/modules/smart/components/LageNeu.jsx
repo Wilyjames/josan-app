@@ -15,7 +15,7 @@ import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelese
 import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { useWiederOben } from "../../zwillingNeu/kern/wiederOben.js"; import Geloest from "../../../components/loesen/Geloest.jsx"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageAblaeufe, LageBestand, LageFremd, LageNeuDa } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { auftragTitel } from "../../../lib/assistent/auftraege.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
 import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { stelleHier } from "../../../lib/zwilling/rueckStelle1225.js"; import { loesenVon } from "../../zwillingNeu/kern/loesen1225.js"; import LnStand from "../../zwillingNeu/mein/LnStand1225.jsx";
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
-import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, sachenZahl, stellenVon } from "../lageListe.js";
+import { dimensionenVon, faelleIn, horizonteVon, lageSatz, lageStart, orteText, sachenZahl, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
 import Vorschau from "./Vorschau1226.jsx"; import { useKommt, vorschauOeffnen } from "../useKommt1226.js"; import { vorschauAn, vorschauDimension } from "../vorschau1226.js"; import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import LageAngekuendigt from "./LageAngekuendigt.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
 
@@ -119,15 +119,19 @@ function Reihen({ sachen: liste, von, zahl, oeffnen, leer, profil = null }) {
   </>);
 }
 
+/** Zwei Zahlen gehören zusammen : « 5 · 83 Fälle » (COORD, 26.12) ; ohne zweite Zahl nichts. */
+const Dabei = ({ n, wort = n === 1 ? "Fall" : "Fälle" }) => (n === null || n === undefined ? null : <small data-zweite=""> · {n} {tt(wort)}</small>);
+/** Die Sachen einer Liste und, wenn es mehr sind, ihre Fälle : dieselbe Summe steht in den Zeilen darunter. */
+const Sachen = ({ l }) => { const n = sachenZahl(l), f = faelleIn(l); return <>{zahlOderStrich(n)}{f !== n ? <Dabei n={f} /> : null}</>; };
 function Horizonte({ liste, jetzt, oeffnen }) {
   const h = horizonteVon(liste, jetzt), [an, setAn] = useState(HORIZONT.HEUTE);
   return (
     <ZnAbschnitt titel={tt("Was kommt")} data-anker="lage.horizonte">
       <div className="lgn-reiter" role="tablist">
-        {HORIZONTE.map(([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? zahlOderStrich(sachenZahl(h[id])) : "–"}</b></button>)}
+        {HORIZONTE.map(([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? <Sachen l={h[id]} /> : "–"}</b></button>)}
       </div>
       {liste.gelesen ? <Reihen key={an} sachen={h[an]} von={liste} zahl={sachenZahl(h[an])} oeffnen={oeffnen} leer={leerSatz("Dafür ist nichts offen.")} /> : <p className="zn-satz">{tt("nicht gelesen")}</p>}
-      {h[HORIZONT.OHNE].length ? <details className="lgn-ohne"><summary><b>{tt("Ohne Datum")}</b><span>{sachenZahl(h[HORIZONT.OHNE])}</span></summary><Reihen sachen={h[HORIZONT.OHNE]} von={liste} zahl={sachenZahl(h[HORIZONT.OHNE])} oeffnen={oeffnen} leer="" /></details> : null}
+      {h[HORIZONT.OHNE].length ? <details className="lgn-ohne"><summary><b>{tt("Ohne Datum")}</b><span><Sachen l={h[HORIZONT.OHNE]} /></span></summary><Reihen sachen={h[HORIZONT.OHNE]} von={liste} zahl={sachenZahl(h[HORIZONT.OHNE])} oeffnen={oeffnen} leer="" /></details> : null}
     </ZnAbschnitt>
   );
 }
@@ -145,7 +149,7 @@ function Dimension({ d, liste, lage, gelesen, oeffnen, zurListe, onAssistent }) 
   const leer = d.zahl === 0 && !d.sachen.length, zweite = zweiteZahl(d, lage && Array.isArray(lage.dimensionen) ? lage.dimensionen.find((x) => x && x.id === d.id) : null);
   return (
     <li><details data-dimension={d.id} data-gelesen={d.zahl === null ? "nein" : "ja"}>
-      <summary><LinienIcon name={ZEICHEN[d.id]} size={18} /><b>{tt(d.wort)}</b>{zweite ? <small data-zweite="">{tt(zweite.wort)}: {zweite.zahl === null ? tt("nicht gemessen") : zweite.zahl}</small> : null}<span>{d.zahl === null ? tt("nicht gelesen") : `${zahlOderStrich(d.zahl)}${d.id === "kette" ? ` ${tt("bei dir")}` : ""}`}</span></summary>
+      <summary><LinienIcon name={ZEICHEN[d.id]} size={18} /><b>{tt(d.wort)}</b><span>{d.zahl === null ? tt("nicht gelesen") : `${zahlOderStrich(d.zahl)}${d.id === "kette" ? ` ${tt("bei dir")}` : ""}`}{zweite && (d.zahl || zweite.zahl) ? <Dabei n={zweite.zahl} wort={zweite.wort} /> : null}</span></summary>
       <p className="zn-satz" data-satz="">{tt(d.satz)}{d.zusatz && d.zahl ? ` ${tt(d.zusatz)}` : ""}</p>
       {leer ? <p className="zn-satz" data-leer="">{tt(leerSatz(d.id === "kette" ? "Kein laufender Ablauf wartet auf dich." : "Dafür ist nichts offen."))}</p> : null}
       {d.dazu ? <p className="zn-satz">{tt("Dazu")} {d.dazu} {tt(d.dazu === 1 ? "weiterer Punkt" : "weitere Punkte")}.</p> : null}

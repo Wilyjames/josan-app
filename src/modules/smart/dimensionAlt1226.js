@@ -11,16 +11,16 @@ export const KURZ = Object.freeze({
 export const ZEICHEN = Object.freeze({ zwilling: "box", vorschau: "auge", assistent: "chat", erfahrung: "verlauf", kompass: "ziel", kette: "link", radar: "schild" });
 /** Was die alte Zahl zählt, kurz ; ihr « Warum? » (lib/smart/herkunft.js) nennt die Quelle mit vollem Namen. Der Assistent zählt oben und unten dasselbe. */
 export const ZWEITE = Object.freeze({
-  [DIMENSION.ZWILLING]: "Varianten", [DIMENSION.KETTE]: "Im Betrieb", [DIMENSION.ERFAHRUNG]: "Lektionen",
-  [DIMENSION.KOMPASS]: "Fälle", [DIMENSION.VORSCHAU]: "Fälle", [DIMENSION.RADAR]: "Fälle",
+  [DIMENSION.ZWILLING]: ["Variante", "Varianten"], [DIMENSION.KETTE]: ["im Betrieb", "im Betrieb"], [DIMENSION.ERFAHRUNG]: ["Lektion", "Lektionen"],
+  [DIMENSION.KOMPASS]: ["Fall", "Fälle"], [DIMENSION.VORSCHAU]: ["Fall", "Fälle"], [DIMENSION.RADAR]: ["Fall", "Fälle"],
 });
 /** Eigene Quelle : sie steht immer da, auch gleich groß oder nicht gemessen. Die anderen zählen dieselbe Liste in Fällen statt Zeilen : nur, wenn es etwas anderes ist. */
 const EIGEN = new Set([DIMENSION.ZWILLING, DIMENSION.KETTE]);
 const leer = (n) => n === null || n === undefined;
 
 export function zweiteZahl(d, alt) {
-  const wort = ZWEITE[d.id];
-  if (!alt || !wort) return null;
+  if (!alt || !ZWEITE[d.id]) return null;
+  const wort = ZWEITE[d.id][alt.zahl === 1 ? 0 : 1];
   if (leer(alt.zahl)) return EIGEN.has(d.id) ? { wort, zahl: null, grund: alt.grund || null } : null;
   if (!EIGEN.has(d.id) && leer(d.zahl)) return null;   // « nicht gelesen » oben : die alte 0 darunter wäre eine falsche Entwarnung
   return !EIGEN.has(d.id) && alt.zahl === d.zahl ? null : { wort, zahl: alt.zahl, grund: null };
