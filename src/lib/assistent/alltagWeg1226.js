@@ -14,7 +14,7 @@ const PERSON = (s, o) => (o.personen || []).find((n) => { const T = String(n).to
 const ORT = (s, o) => (o.orte || []).find((n) => { const x = String(n).toLowerCase().split(/\s+/u)[0]; return x.length > 3 && s.replace(/\s/gu, "").includes(x.length > 9 ? x.slice(0, x.length - 2) : x); }) || "";
 
 /** Ein Auftrag mit einer Frage darin (« such mal, wer einspringen kann »), eine Berichtigung (« nicht wer, sondern wo ») : nicht dieser Weg. */
-const NICHT = / (?:such\p{L}*|find(?:e|et)?|erinner\p{L}*|excel|erfass|schreib (?:der|dem|die|den|denen|allen)|schreib \p{L}+ (?:wann|zurück)|frag in|halt den|hau|sondern|moment nicht)(?= )|^ (?:fordere?|mahne?|bestell|buch|lösch|storniere?|genehmige?|verschieb|bestätige?|sperr|schreib|mach|schick|frag|fragen|pack|trag|setz|leg|zieh|gib)(?= )/u;
+const NICHT = / (?:such\p{L}*|(?:muss|müssen|soll|sollen) (?:\p{L}+ )?wissen|anschreiben|informieren|benachrichtigen|find(?:e|et)?|erinner\p{L}*|excel|erfass|schreib (?:der|dem|die|den|denen|allen)|schreib \p{L}+ (?:wann|zurück)|frag in|halt den|hau|sondern|moment nicht)(?= )|^ (?:fordere?|mahne?|bestell|buch|lösch|storniere?|genehmige?|verschieb|bestätige?|sperr|schreib|mach|schick|frag|fragen|pack|trag|setz|leg|zieh|gib)(?= )/u;
 
 /** [Nummer oder (Satz, Welt) → Nummer, was alles im Satz stehen muss, was nicht darin stehen darf] ; das Besondere zuerst. */
 const WEGE = [
