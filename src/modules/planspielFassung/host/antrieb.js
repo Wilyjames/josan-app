@@ -70,8 +70,10 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
     for (const w of (L && L.fehlt) || []) if (!Object.values(AUTOPILOT_BRAUCHT).includes(w) && !ng.some((x) => x.was === w || String(x.grund || '').includes(w))) ng.push({ was: w, grund: 'keine Antwort vom Server' })
     // pour qui cherche la cause (console) : chaque racine une fois, tant qu'elle ne change pas
     const w = [...zustand.values()].filter((e) => e.zustand === 'fehler' || e.zustand === 'gesperrt').map((e) => `${e.name}: ${e.grund}`).join(' | '); if (w !== gesagt) { gesagt = w; if (w) console.warn('[planspiel-fassung] nicht gelesen: ' + w) }
+    // « Wer ist da? » (teile/appstand.js) : le signe ne vaut qu'avec un passage entier ; la première vague porte encore les réponses d'avant
+    const da = s.eil || s.spaet || s.gescheitert || !s.K ? (stand || {}).da : (s.K.werte.get('APPSTAND') || {}).werDa
     // un passage qui n'a rien lu n'a pas d'heure à lui : celle d'avant reste
-    stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, weg: weg() || !!s.gescheitert, lesung: L, ...(s.spaet ? { halb: true } : {}) }
+    stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, weg: weg() || !!s.gescheitert, lesung: L, ...(s.spaet ? { halb: true } : {}), ...(da === undefined ? {} : { da }) }
     const n0 = performance.now(); ruf(gib, stand); messen({ name: 'senden', ms: performance.now() - n0 }, s.eil ? 'psf1:' : 'psf:'); arbeitet(false)
     if (langsam && namen.size) { const n = spaeter([...namen]); namen = new Set(); if (n.length) D.geaendert(n) }   // les Teile lents suivent, une fois
   }

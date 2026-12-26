@@ -12,6 +12,7 @@
 //  PUR (aucun import hors du lot).
 // ============================================================
 import { v2EchteDatenAn } from "./schalter.js";
+import { standWirksam, werDaAbo, werDaNr } from "../../../lib/verfuegbarkeit/wirksam1226.js";   // plan:verfuegbarkeit_woche_1226 : le mot de l'Einsatzleitung sur qui est là
 
 const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "week"];
 let STAND = null;
@@ -65,7 +66,8 @@ export function appStandTeilMelden(t, { an = v2EchteDatenAn, jetzt = uhr } = {})
 }
 /** Les parts seules (S2, 23.12) : pour qui a déjà lu le plan lui-même (planenSmart/planung/laden.js) ; `appStand()` ne change pas. */
 export const appStandTeil = () => TEIL;
-export const appStand = () => {
+export const appStand = () => standWirksam(standRoh());
+const standRoh = () => {
   if (!STAND || !TEIL) return STAND;
   if (!MIT || MIT.plan !== STAND) MIT = { plan: STAND, wert: Object.freeze({ ...STAND, ...TEIL }) };
   return MIT.wert;
@@ -95,7 +97,8 @@ export const appStandSelbst = () => {
   if (!SELBST_MIT || SELBST_MIT.teil !== TEIL) SELBST_MIT = { teil: TEIL, wert: Object.freeze({ weeks: null, week: null, ...SELBST, ...(TEIL || {}), selbst: true }) };
   return SELBST_MIT.wert;
 };
-export const appStandVersion = () => VERSION;
+export const appStandVersion = () => VERSION + werDaNr();
+werDaAbo(() => wecken());   // une ligne change : qui lit l'état recalcule, sans recharger
 /** R3 : { [feld]: minute } — quand le relais a reçu la référence actuelle de chaque champ (même objet tant que rien ne change). */
 export const appStandZeiten = () => ZEITEN;
 export function appStandAbonnieren(f) { HOERER.add(f); return () => HOERER.delete(f); }

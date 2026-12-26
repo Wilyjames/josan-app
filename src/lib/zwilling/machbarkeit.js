@@ -72,6 +72,7 @@
 //  `x || {}` sur une source.
 // ============================================================
 import { isoDay, revDate } from "../dates.js";
+import { wortAm } from "../verfuegbarkeit/wirksam1226.js";
 import { geplanteSchicht, emptyBlock } from "../woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../weekEinsaetzeCache.js";   // Z4 23.12 : la semaine découpée une fois pour tous (copies)
 import { clean, namensSchluessel, gleicherName, arbzgHinweise, splitUhrzeit, euro } from "../format.js";
 import { funktionsCode, funktionsKuerzel } from "../funktionen.js";
@@ -435,7 +436,8 @@ export function machbarkeit({
     }
     return false;
   };
-  const verfAm = (maId, iso) => {
+  const verfAm = (ma, maId, iso) => {
+    const da = wortAm(ma, iso, verf && verf[maId] ? text(verf[maId][iso]) : null); if (da) return da.wort;   // plan:verfuegbarkeit_woche_1226
     if (!verf || typeof verf !== "object") return null;
     const je = verf[maId];
     if (!je || typeof je !== "object") return "";
@@ -466,12 +468,13 @@ export function machbarkeit({
       // 23.12.2026, ordre du Chef : la porte (ligne du dessus) dit seule si une Sperre ferme ; un titre échu, ou absent chez qui exerce la fonction, n'écarte plus
       if (s === "fehlt" && ohneFunktionUndTitel(s, ma, maFunktionen, code)) return { ok: false, grund: AUSNAHME.SCHEIN_FEHLT };
     }
+    const v = verfAm(ma, maId, nacht.iso);
+    if (hier.length && v === "nein" && wortAm(ma, nacht.iso)) return { ok: false, grund: AUSNAHME.NICHT_VERFUEGBAR };   // ordre du Chef, 26.12. : quelqu'un qui n'est pas là ne couvre rien, même écrit au plan
     // Déjà sur CET Auftrag, pour cette fonction : le plan est un fait plus fort
     // qu'une déclaration absente.
     if (hier.length) return { ok: true, sicher: true, schonHier: true };
     if (belegt && belegt.length) return { ok: false, grund: AUSNAHME.ANDERWEITIG_EINGEPLANT, einsaetze: belegt };
     if ((register ? ruheJePerson(ma, code, nacht, false) : ruheVerletzt(ma.name, code, nacht)) === true) return { ok: false, grund: MACHBARKEIT_AUSNAHME.ARBZG_RUHE };
-    const v = verfAm(maId, nacht.iso);
     if (v === "nein") return { ok: false, grund: AUSNAHME.NICHT_VERFUEGBAR };
     if (register && ((alle && alle.length) || ruheJePerson(ma, code, nacht, true) === true)) return { ok: true, sicher: false, grund: ZUORDNUNG_UNKLAR };
     if (v === null) return { ok: true, sicher: false, grund: UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN };
