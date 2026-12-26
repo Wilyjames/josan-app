@@ -1498,3 +1498,653 @@ mat-f22	fonctions-1	Was sind unsere ganzen Geräte in Euro wert?
 mat-f10	fonctions-1	Wie viel Zeug haben wir insgesamt im Bestand?
 mat-f3	fonctions-1	Fehlen der Schicht morgen noch Funkgeräte?
 w:autoausstattung	fonctions-1	In welchem Auto liegt ein Feuerlöscher?
+mat-f10	fonctions-1	Artikelzahl im Lager?
+mat-f10	fonctions-1	Wie groß ist das Sortiment?
+mat-f10	fonctions-1	Inventar, wie viele Posten?
+mat-f10	fonctions-1	Anzahl der Positionen
+mat-f10	fonctions-1	Alles zusammen wie viel?
+mat-f10	fonctions-1	Lagerbestand insgesamt?
+mat-f10	fonctions-1	Wie umfangreich ist unser Bestand?
+mat-f10	fonctions-1	Gesamtmenge Material?
+mat-f10	fonctions-1	Zahl der Stammdaten im Lager?
+mat-f10	fonctions-1	Was führen wir, Stückzahl gesamt?
+mat-f10	fonctions-1	Für den Fragebogen der Versicherung muss ich eintragen, wie viele verschiedene Sachen wir überhaupt vorhalten.
+mat-f10	fonctions-1	Wir wollen Inventur machen, und ich möchte vorher wissen, wie viele Positionen da auf uns zukommen.
+mat-f10	fonctions-1	Der neue Lagerist fragt, womit er rechnen muss, also wie viele Artikel liegen bei uns insgesamt?
+mat-f10	fonctions-1	Letztes Jahr waren es noch unter zweihundert Einträge, wie viele stehen heute in der Liste?
+mat-f10	fonctions-1	Kannst du mir sagen, auf wie viele Teile wir kommen, wenn man alles im Lager zusammenzählt?
+mat-f10	fonctions-1	Ich will das Regal neu planen, wie viele unterschiedliche Dinge müssen da eigentlich rein?
+mat-f10	fonctions-1	Ohne auf Einzelheiten zu schauen, wie viel Material ist bei uns im Haus?
+mat-f10	fonctions-1	Haben wir mehr als dreihundert Artikel angelegt, oder sind es weniger?
+mat-f10	fonctions-1	Beim Umzug in die neue Halle müssten wir alles mitnehmen, um wie viele Artikel geht es da?
+mat-f10	fonctions-1	Wie viele Einträge hat denn unser gesamtes Materialverzeichnis?
+mat-f10	fonctions-1	ähm wieviel artikel ham wir denn im lager
+mat-f10	fonctions-1	sag ma wie groß is unser bestand so insgesamt
+mat-f10	fonctions-1	ja für die inventur wieviele positionen sin das
+mat-f10	fonctions-1	äh alles zusammengezählt was hammer da an stück
+mat-f10	fonctions-1	moment nich von einem von allem wieviel is das
+mat-f10	fonctions-1	du wieviel verschiedene sachen liegen bei uns
+mat-f10	fonctions-1	kurz sin das zweihundert oder dreihundert artikel
+mat-f10	fonctions-1	wie viele teile stehn denn im ganzen verzeichnis
+mat-f10	fonctions-1	äh der gesamte lagerbestand als zahl
+mat-f10	fonctions-1	wieviel zeug hammer überhaupt
+mat-f10	fonctions-1	Wiavui Artikel hamma im Lager?
+mat-f10	fonctions-1	Wie viel Sacha hem mer eigentlich em Lager?
+mat-f10	fonctions-1	Wie vill Deil han mer all zesamme?
+mat-f10	fonctions-1	Wie ville Artikel ham wa'n überhaupt?
+mat-f10	fonctions-1	Wieviel verschiedene Sache hawwe mer dann do?
+mat-f10	fonctions-1	Lager alle Sachen zusammen, wieviel?
+mat-f10	fonctions-1	Wieviel Ardigl hamm'r'n im Lacher?
+mat-f10	fonctions-1	Woveel Saken hebbt wi in't Lager?
+mat-f10	fonctions-1	Wie vill Artikel hämmer im Lager?
+mat-f10	fonctions-1	Material insgesamt Zahl sagen bitte?
+mat-f9	fonctions-1	Wie viele Leitern haben wir?
+mat-f22	fonctions-1	Wie viel ist unser gesamtes Material wert?
+mat-f7	fonctions-1	Bei welchen Artikeln ist zu wenig Bestand?
+mat-f11	fonctions-1	Wie viel Material ist gerade ausgegeben?
+mat-f9	fonctions-1	Wie viele Schutzbrillen liegen noch im Bestand?
+mat-f21	fonctions-1	In welchen Regalen liegt unser Material?
+mat-f15	fonctions-1	Auf welcher Baustelle liegen die meisten Teile?
+mat-f25	fonctions-1	Wie viele Bestellungen laufen noch?
+mat-f24	fonctions-1	Wie viel Zeug liegt bei uns in Probeheim?
+mat-f20	fonctions-1	Wie viele Geräte haben wir vom Verleiher?
+mat-f11	fonctions-1	Was ist draußen?
+mat-f11	fonctions-1	Alles Verliehene?
+mat-f11	fonctions-1	Zurzeit nicht im Regal?
+mat-f11	fonctions-1	Material bei den Leuten?
+mat-f11	fonctions-1	Wer hat gerade was?
+mat-f11	fonctions-1	Aktuelle Ausleihen
+mat-f11	fonctions-1	Was fehlt im Lager, weil unterwegs?
+mat-f11	fonctions-1	Verteiltes Material
+mat-f11	fonctions-1	Laufende Ausgaben im Lager?
+mat-f11	fonctions-1	Unterwegs, welche Geräte?
+mat-f11	fonctions-1	Das halbe Lager ist leer, also welche Sachen sind denn gerade bei den Leuten und auf den Baustellen?
+mat-f11	fonctions-1	Ich mache Inventur und muss alles dazurechnen, was im Moment ausgeliehen ist, zeig mir das mal.
+mat-f11	fonctions-1	Vor Weihnachten möchte ich einen Überblick, wer im Augenblick welche Geräte von uns bei sich hat.
+mat-f11	fonctions-1	Es kommt mir so vor, als hätte jeder etwas zu Hause liegen, was ist derzeit alles ausgegeben?
+mat-f11	fonctions-1	Ohne die Mietsachen, was haben wir gerade an Mitarbeiter herausgegeben und noch nicht zurückbekommen?
+mat-f11	fonctions-1	Mein Vorgänger hat das auf Zetteln geführt, wie sieht die Liste der ausgeliehenen Teile jetzt aus?
+mat-f11	fonctions-1	Wie viele unserer Geräte sind in dieser Minute nicht im Lager, sondern im Einsatz?
+mat-f11	fonctions-1	Bitte alle Sachen, die auf irgendeinen Namen gebucht sind.
+mat-f11	fonctions-1	Mich interessiert nicht, was überfällig ist, sondern einfach alles, was gerade weg ist.
+mat-f11	fonctions-1	Welche Ausrüstung haben Piet, Oda und die anderen zurzeit mitgenommen?
+mat-f11	fonctions-1	ähm was is denn grad alles draußen
+mat-f11	fonctions-1	sag ma wer hat was von uns im moment
+mat-f11	fonctions-1	ja die ausgeliehenen sachen was is das alles
+mat-f11	fonctions-1	äh was liegt grad nich im lager weils einer hat
+mat-f11	fonctions-1	moment nich was heut rausgeht was schon weg is
+mat-f11	fonctions-1	du kannste mir vorlesen was grad ausgegeben is
+mat-f11	fonctions-1	kurz wieviele sachen sin denn unterwegs
+mat-f11	fonctions-1	bei wem is denn grad überall material von uns
+mat-f11	fonctions-1	äh funkgeräte und lampen und so was is davon grad verliehen
+mat-f11	fonctions-1	was hammer alles verteilt an die leute
+mat-f11	fonctions-1	Wos is'n grad ois draußn bei de Leit?
+mat-f11	fonctions-1	Was isch grad älles ausglieha?
+mat-f11	fonctions-1	Wat han de Lück jrad all vun uns?
+mat-f11	fonctions-1	Wat is'n jrade allet verborgt?
+mat-f11	fonctions-1	Was is dann grad all drauße bei de Leit?
+mat-f11	fonctions-1	Welche Sachen jetzt bei Kollegen?
+mat-f11	fonctions-1	Was is'n grade alles ausgeborschd?
+mat-f11	fonctions-1	Wat is opstunns allens utlehnt?
+mat-f11	fonctions-1	Was isch grad alles usglehnt?
+mat-f11	fonctions-1	Material weg jetzt, wer hat was alles?
+mat-f2	fonctions-1	Welche ausgeliehenen Sachen sind schon über der Zeit?
+mat-f1	fonctions-1	Was geben wir heute noch aus?
+mat-f14	fonctions-1	Welches ausgeliehene Gerät ist am längsten weg?
+ma-f21	fonctions-1	Was ist gerade auf mich ausgeliehen?
+mat-f20	fonctions-1	Was haben wir uns im Moment vom Verleih geholt?
+mat-f4	fonctions-1	Wer hat sich den Laser ausgeliehen?
+mat-f24	fonctions-1	Was liegt an Geräten in Übungstal?
+mat-f13	fonctions-1	Was wird heute zurückgegeben?
+mat-f8	fonctions-1	Was ist weg, weil es verloren wurde?
+mat-f15	fonctions-1	Wo sind gerade die meisten Geräte von uns im Einsatz?
+mat-f12	fonctions-1	Laser, wo?
+mat-f12	fonctions-1	Kompressor steht wo?
+mat-f12	fonctions-1	Find ich den Bohrhammer im Lager?
+mat-f12	fonctions-1	Aggregat aktuell wo?
+mat-f12	fonctions-1	Standort Messrad?
+mat-f12	fonctions-1	Prüfkoffer grad wo?
+mat-f12	fonctions-1	Auf welcher Baustelle ist die Säge?
+mat-f12	fonctions-1	Ist die Leiter hier?
+mat-f12	fonctions-1	Horn 3, wo gelandet?
+mat-f12	fonctions-1	Verbleib vom Megafon?
+mat-f12	fonctions-1	Das Aggregat war letzte Woche in Probeheim, und jetzt ruft man mich aus Testdorf an, wo ist es denn nun?
+mat-f12	fonctions-1	Ich drehe hier seit einer halben Stunde Runden und finde den Kompressor nicht, wo müsste der gerade sein?
+mat-f12	fonctions-1	Falls der Laser nicht im Lager ist, auf welcher Baustelle steht er dann?
+mat-f12	fonctions-1	Oda braucht dringend den Prüfkoffer, kannst du mir sagen, wo der sich im Moment befindet?
+mat-f12	fonctions-1	Wir haben ja nur zwei Kabeltrommeln, eine sehe ich, wo ist die andere?
+mat-f12	fonctions-1	Kommt die große Leiter gerade aus Übungstal zurück, oder steht sie noch dort?
+mat-f12	fonctions-1	Nach meiner Liste sollte das Messrad hier sein, ist es aber nicht, wo ist es zuletzt hingekommen?
+mat-f12	fonctions-1	Bevor ich nach Musterstadt fahre, ist die Motorsäge dort oder bei uns?
+mat-f12	fonctions-1	Kannst du das Funkgerät 9 orten, also nachsehen, wohin es gebucht ist?
+mat-f12	fonctions-1	Ich weiß, dass wir so eine Rüttelplatte haben, nur wo steckt sie zurzeit?
+mat-f12	fonctions-1	ähm wo is denn der kompressor grad
+mat-f12	fonctions-1	sag ma das messrad wo steht das
+mat-f12	fonctions-1	ja ich such die leiter is die im lager oder draußen
+mat-f12	fonctions-1	äh das aggregat is das in testdorf oder wo
+mat-f12	fonctions-1	moment nich wer sondern wo is die säge jetz
+mat-f12	fonctions-1	du die kabeltrommel find ich nich wo is die hin
+mat-f12	fonctions-1	kurz der laser is der hier oder auf ner baustelle
+mat-f12	fonctions-1	wo hammer denn die rüttelplatte stehn
+mat-f12	fonctions-1	äh horn sieben wo is das im moment
+mat-f12	fonctions-1	und das zweite megafon wo liegt das jetz grad
+mat-f12	fonctions-1	Wo is'n da Kompressor?
+mat-f12	fonctions-1	Wo isch denn dr Laser grad?
+mat-f12	fonctions-1	Wo es dann et Messrad jrad?
+mat-f12	fonctions-1	Wo is'n die Leiter abjeblieben?
+mat-f12	fonctions-1	Wo is dann des Megafon hiekomme?
+mat-f12	fonctions-1	Maschine große, wo ist jetzt?
+mat-f12	fonctions-1	Wo is'n die Kabldrommel hin?
+mat-f12	fonctions-1	Wo is de Leiter afbleven?
+mat-f12	fonctions-1	Wo isch d'Motorsägi grad?
+mat-f12	fonctions-1	Kompressor suchen, wo stehen?
+mat-f4	fonctions-1	Wer hat die Motorsäge bei sich?
+mat-f21	fonctions-1	An welchem Lagerplatz gehört die Leiter hin?
+mat-f24	fonctions-1	Welche Geräte stehen gerade in Musterstadt?
+mat-f21	fonctions-1	In welcher Regalreihe lagern die Kabeltrommeln?
+mat-f9	fonctions-1	Wie viele Kompressoren haben wir?
+w:autoschluessel	fonctions-1	Wo hängt der Schlüssel vom Kombi 3?
+fz-f6	fonctions-1	Bei wem ist der Kasten 1 gerade?
+mat-f15	fonctions-1	An welchem Einsatzort steht das meiste Gerät von uns?
+mat-f8	fonctions-1	Ist der Prüfkoffer als verloren gemeldet?
+mat-f20	fonctions-1	Ist die Rüttelplatte unsere oder vom Verleih?
+mat-f13	fonctions-1	Kommen heute Kisten zurück?
+mat-f13	fonctions-1	Was kommt heute rein?
+mat-f13	fonctions-1	Heute zurück im Lager?
+mat-f13	fonctions-1	Rückgaben für heute
+mat-f13	fonctions-1	Bringt heute wer was?
+mat-f13	fonctions-1	Einräumen heute, was?
+mat-f13	fonctions-1	Wer gibt heute ab?
+mat-f13	fonctions-1	Heute Abend zurück?
+mat-f13	fonctions-1	Was trudelt noch ein?
+mat-f13	fonctions-1	Rücknahme, was steht an?
+mat-f13	fonctions-1	Ich halte die Rampe bis achtzehn Uhr offen, mit welchen Rückgaben muss ich heute noch rechnen?
+mat-f13	fonctions-1	Die Baustelle in Probeheim endet heute, was bringen die alles mit zurück?
+mat-f13	fonctions-1	Ich bräuchte morgen früh vier Lampen, kommen heute welche herein, die ich dann weitergeben kann?
+mat-f13	fonctions-1	Sag mir, wer heute etwas abgeben soll, damit ich Platz im Regal schaffe.
+mat-f13	fonctions-1	Kommt Arvid heute mit seinen Geräten, oder ist das erst nächste Woche?
+mat-f13	fonctions-1	Was von dem ausgeliehenen Material hat als Rückgabetag das heutige Datum?
+mat-f13	fonctions-1	Bevor ich Feierabend mache, fehlt von den heutigen Rückgaben noch eine?
+mat-f13	fonctions-1	Der Sprinter fährt am Nachmittag wieder auf den Hof, welches Material ist dann heute zurück?
+mat-f13	fonctions-1	Ich muss heute alles prüfen, was wieder ins Lager geht, wie viel wird das werden?
+mat-f13	fonctions-1	Was steht für den heutigen Tag auf der Rückgabeliste?
+mat-f13	fonctions-1	ähm was kommt denn heut zurück ins lager
+mat-f13	fonctions-1	sag ma wer bringt heut was
+mat-f13	fonctions-1	ja die jungs aus testdorf bringen die heut was mit
+mat-f13	fonctions-1	äh rückgabe heute was is das alles
+mat-f13	fonctions-1	moment nich was rausgeht was reinkommt heut
+mat-f13	fonctions-1	du kommt heut noch wer mit material zu mir
+mat-f13	fonctions-1	kurz wieviel teile wern heut abgegeben
+mat-f13	fonctions-1	bis wieviel uhr kommen die sachen heut zurück und welche
+mat-f13	fonctions-1	äh funkgeräte kommen heut welche wieder rein
+mat-f13	fonctions-1	was muss ich heut alles annehmen
+mat-f13	fonctions-1	Wos kimmt'n heit wieda z'ruck?
+mat-f13	fonctions-1	Was kommt heit wieder zrück ens Lager?
+mat-f13	fonctions-1	Wat kütt hück widder eren?
+mat-f13	fonctions-1	Wat kommt'n heute allet wieder rin?
+mat-f13	fonctions-1	Was kimmt dann heit widder enoi?
+mat-f13	fonctions-1	Heute zurück geben, welche Material?
+mat-f13	fonctions-1	Was gommd'n heide widder rein?
+mat-f13	fonctions-1	Wat kummt vundaag torüch?
+mat-f13	fonctions-1	Was chunnt hüt wieder ine?
+mat-f13	fonctions-1	Kollege heute bringen Werkzeug, was?
+mat-f1	fonctions-1	Was wird heute aus dem Lager mitgenommen?
+mat-f2	fonctions-1	Was hätte schon gestern zurückkommen müssen?
+w:lieferung	fonctions-1	Kommt die Lieferung vom Großhandel heute?
+mat-f25	fonctions-1	Welche Ware ist bestellt, aber noch nicht angekommen?
+mat-f23	fonctions-1	Was ist heute schon eingebucht worden?
+fz-f20	fonctions-1	Kommt heute der Sprinter aus der Reparatur zurück?
+ma-f21	fonctions-1	Muss ich heute noch etwas abgeben, was ich ausgeliehen habe?
+mat-f20	fonctions-1	Welches Leihgerät muss zurück zum Vermieter?
+mat-f1	fonctions-1	Was sollen die Leute heute aus dem Lager abholen?
+mat-f2	fonctions-1	Wer hat seine Rückgabe verschlafen?
+mat-f14	fonctions-1	Am längsten weg?
+mat-f14	fonctions-1	Dauerausleihen?
+mat-f14	fonctions-1	Ewig nicht gesehen, was?
+mat-f14	fonctions-1	Fossil unter den Ausleihen?
+mat-f14	fonctions-1	Seit Monaten draußen?
+mat-f14	fonctions-1	Wer hortet?
+mat-f14	fonctions-1	Ladenhüter bei den Leuten?
+mat-f14	fonctions-1	Längster Verbleib draußen?
+mat-f14	fonctions-1	Was ist seit Sommer weg?
+mat-f14	fonctions-1	Rekordhalter beim Ausleihen?
+mat-f14	fonctions-1	Manche Geräte sehe ich nie wieder, welches ist denn schon am allerlängsten unterwegs?
+mat-f14	fonctions-1	Bei Veit liegt bestimmt noch etwas aus dem Frühjahr, und was ist insgesamt die älteste Ausleihe?
+mat-f14	fonctions-1	Sortier die ausgeliehenen Sachen bitte nach dem Datum, das älteste oben.
+mat-f14	fonctions-1	Ich will die Leute mal an ihre vergessenen Teile erinnern, was ist seit über einem halben Jahr nicht mehr hier gewesen?
+mat-f14	fonctions-1	Beim Aufräumen fiel mir auf, dass ein Horn seit März fehlt, ist das der Spitzenreiter?
+mat-f14	fonctions-1	Welche Sache haben wir zuerst herausgegeben und bis heute nicht zurückbekommen?
+mat-f14	fonctions-1	Es gibt sicher etwas, das wir schon gar nicht mehr vermissen, weil es so lange weg ist, was wäre das?
+mat-f14	fonctions-1	Wie viele Tage ist das älteste ausgegebene Stück jetzt schon draußen?
+mat-f14	fonctions-1	Bei welchem Artikel müsste ich langsam fragen, ob es ihn überhaupt noch gibt, so lange ist er verliehen?
+mat-f14	fonctions-1	Nenn mir die drei Geräte mit der längsten Leihdauer.
+mat-f14	fonctions-1	ähm was is denn schon am längsten draußen
+mat-f14	fonctions-1	sag ma was hat einer schon ewig
+mat-f14	fonctions-1	ja was is das älteste was wir verliehen ham
+mat-f14	fonctions-1	äh seit wann is denn das älteste teil weg
+mat-f14	fonctions-1	moment nich überfällig nur am längsten weg
+mat-f14	fonctions-1	du is da was dabei was schon n halbes jahr draußen is
+mat-f14	fonctions-1	kurz welche ausgabe is am ältesten
+mat-f14	fonctions-1	was war denn schon ewig nich mehr im regal
+mat-f14	fonctions-1	äh das is doch schon ausm januar was is noch so alt
+mat-f14	fonctions-1	wer hat was am allerlängsten bei sich
+mat-f14	fonctions-1	Wos is'n scho am längstn draußt?
+mat-f14	fonctions-1	Was isch scho ewig nemme do gwä?
+mat-f14	fonctions-1	Wat es ald et längste fott?
+mat-f14	fonctions-1	Wat is'n schon am längsten weg?
+mat-f14	fonctions-1	Was is dann schun am längste drauß?
+mat-f14	fonctions-1	Welche Sache ganz lange nicht zurück?
+mat-f14	fonctions-1	Was is'n schon am längsdn drausn?
+mat-f14	fonctions-1	Wat is al an'n längsten weg?
+mat-f14	fonctions-1	Was isch scho am längschte dusse?
+mat-f14	fonctions-1	Material weg viele Monate, welche ist?
+mat-f2	fonctions-1	Was ist seit letzter Woche überfällig?
+mat-f11	fonctions-1	Was ist zurzeit alles verliehen?
+mat-f15	fonctions-1	Welche Baustelle hat das meiste Werkzeug?
+fz-f22	fonctions-1	Welcher Wagen steht seit Monaten nur da?
+fz-f11	fonctions-1	Seit wann ist der Kombi 3 bei Oda?
+mat-f20	fonctions-1	Welches Mietgerät haben wir noch?
+mat-f4	fonctions-1	Wer hat das Horn 3?
+mat-f23	fonctions-1	Was wurde als Letztes ausgegeben?
+mat-f8	fonctions-1	Welches Gerät gilt als verschwunden?
+mat-f2	fonctions-1	Welche Rückgaben sind seit Tagen fällig?
+mat-f15	fonctions-1	Meistes Material, welcher Ort?
+mat-f15	fonctions-1	Größtes Zwischenlager draußen?
+mat-f15	fonctions-1	Baustellen nach Gerätemenge
+mat-f15	fonctions-1	Wo ist am meisten verbaut?
+mat-f15	fonctions-1	Materialintensivste Baustelle?
+mat-f15	fonctions-1	Spitzenreiter bei den Geräten?
+mat-f15	fonctions-1	Wo liegt der größte Haufen?
+mat-f15	fonctions-1	Hauptverbraucher unter den Baustellen?
+mat-f15	fonctions-1	Rangliste Material je Einsatzort
+mat-f15	fonctions-1	Welcher Ort schluckt alles?
+mat-f15	fonctions-1	Mir fehlen überall Baken, und ich vermute, sie stehen alle an einem Ort, welche Baustelle hat denn das meiste?
+mat-f15	fonctions-1	Wenn ich irgendwo etwas abziehen muss, dann da, wo am meisten steht, welche wäre das?
+mat-f15	fonctions-1	Verglichen mit Testdorf und Probeheim, wo haben wir gerade mehr Geräte im Einsatz?
+mat-f15	fonctions-1	Kannst du die Baustellen danach ordnen, wie viele Teile von uns dort sind?
+mat-f15	fonctions-1	Für die Diebstahlsicherung will ich wissen, an welchem Einsatzort sich unser Zeug am meisten ballt.
+mat-f15	fonctions-1	Übungstal wirkt auf den Fotos wie ein Lagerplatz, ist das wirklich die Baustelle mit dem größten Bestand?
+mat-f15	fonctions-1	Auf welche Baustelle ist in den letzten Wochen am meisten geliefert worden?
+mat-f15	fonctions-1	An welchem Ort würde ein Einbruch uns beim Material am schlimmsten treffen, von der Menge her?
+mat-f15	fonctions-1	Der Lkw soll nur eine Baustelle abräumen, bei welcher lohnt es sich wegen der Menge am ehesten?
+mat-f15	fonctions-1	Wo hat sich über den Sommer das meiste angesammelt, und wie viele Teile sind es dort?
+mat-f15	fonctions-1	ähm welche baustelle hat denn am meisten material
+mat-f15	fonctions-1	sag ma wo steht das meiste zeug von uns
+mat-f15	fonctions-1	ja is das testdorf oder probeheim wo mehr liegt
+mat-f15	fonctions-1	äh welche baustelle braucht am meisten sachen
+mat-f15	fonctions-1	moment nich was da liegt nur wo am meisten liegt
+mat-f15	fonctions-1	du wo hammer die meisten geräte draußen
+mat-f15	fonctions-1	kurz sortier ma die baustellen nach material
+mat-f15	fonctions-1	an welcher baustelle hängt denn das ganze lager
+mat-f15	fonctions-1	äh wieviel teile hat die größte baustelle und welche is das
+mat-f15	fonctions-1	wo sin die meisten sachen hingegangen
+mat-f15	fonctions-1	Auf wöicha Baustell is am meistn Material?
+mat-f15	fonctions-1	Auf wölcher Baustell isch am meischta Sach?
+mat-f15	fonctions-1	Op welcher Baustell litt et mihtste Zeug?
+mat-f15	fonctions-1	Wo ham wa'n det meiste Zeuch zu stehen?
+mat-f15	fonctions-1	Uff welscher Baustell liegt dann es maaste?
+mat-f15	fonctions-1	Baustelle mit viel viel Material, welche Name?
+mat-f15	fonctions-1	Uff welcher Baustelle is'n das meisde Zeich?
+mat-f15	fonctions-1	Op wecke Bosteed liggt dat meiste?
+mat-f15	fonctions-1	Uf welere Baustell hämmer am meischte Züüg?
+mat-f15	fonctions-1	Meiste Werkzeug wo, welche Baustelle?
+mat-f24	fonctions-1	Was liegt alles auf der Baustelle Probeheim?
+mat-f14	fonctions-1	Was ist am längsten nicht zurückgekommen?
+mat-f3	fonctions-1	Welcher Baustelle fehlt morgen Material?
+mat-f11	fonctions-1	Welche Geräte sind gerade nicht bei uns im Lager?
+mat-f10	fonctions-1	Wie viel Material haben wir insgesamt?
+mat-f12	fonctions-1	Auf welcher Baustelle ist der Kompressor?
+mat-f22	fonctions-1	Wie hoch ist der Lagerwert?
+mat-f3	fonctions-1	Reicht für alle Baustellen am Montag das Material?
+mat-f24	fonctions-1	Was haben wir in Testdorf an Lampen stehen?
+mat-f16	fonctions-1	Was brauchen Aufträge, die noch in keiner Woche stehen?
+mat-f16	fonctions-1	Ungeplante Aufträge, Material?
+mat-f16	fonctions-1	Bedarf der offenen Anfragen?
+mat-f16	fonctions-1	Was brauchen neue Jobs?
+mat-f16	fonctions-1	Noch nicht verplant, was richten?
+mat-f16	fonctions-1	Vorausschau Material?
+mat-f16	fonctions-1	Künftige Aufträge, welche Geräte?
+mat-f16	fonctions-1	Zugesagt, aber ungeplant, was fehlt?
+mat-f16	fonctions-1	Material für später?
+mat-f16	fonctions-1	Was wollen die Anfragen haben?
+mat-f16	fonctions-1	Aufträge ohne Termin, Ausrüstung?
+mat-f16	fonctions-1	Drei Kunden haben zugesagt, aber im Kalender steht noch keiner davon, welche Geräte müsste ich dafür zurückhalten?
+mat-f16	fonctions-1	Bevor ich alles für Januar ausgebe, was wird für Projekte gebraucht, die noch niemand eingeplant hat?
+mat-f16	fonctions-1	Ich möchte rechtzeitig bestellen, also was verlangen die Aufträge, für die es noch keine Schicht gibt?
+mat-f16	fonctions-1	In Musterstadt haben wir den Zuschlag, aber noch keinen Tag, was brauchen wir dort an Ausrüstung?
+mat-f16	fonctions-1	Was kommt beim Material auf uns zu, wenn all die Projekte eingeplant werden, die jetzt noch in der Luft hängen?
+mat-f16	fonctions-1	Reicht unser Bestand auch noch für die Jobs, die erst angefragt und nicht terminiert sind?
+mat-f16	fonctions-1	Schau mal bei den Projekten ohne Woche nach, welches Material dort eingetragen ist.
+mat-f16	fonctions-1	Für die Sachen, die gerade erst hereingekommen sind und noch keinen Platz im Plan haben, was soll ich vorhalten?
+mat-f16	fonctions-1	Tilda hat vier neue Aufträge angelegt und keiner ist verteilt, was wird dort an Geräten verlangt?
+mat-f16	fonctions-1	Welche Hörner und Lampen muss ich reservieren für das, was nach Neujahr noch eingeplant wird?
+mat-f16	fonctions-1	ähm die aufträge die noch nich im plan sin was brauchen die
+mat-f16	fonctions-1	sag ma was kommt da noch an materialbedarf auf uns zu
+mat-f16	fonctions-1	ja die neuen anfragen was wolln die an geräten
+mat-f16	fonctions-1	äh noch nich eingeplant aber zugesagt was brauch ich da
+mat-f16	fonctions-1	moment nich die schicht morgen die jobs ohne termin
+mat-f16	fonctions-1	du für die sachen die noch offen sin was müssen wir da haben
+mat-f16	fonctions-1	kurz was müssen wir für später zurücklegen
+mat-f16	fonctions-1	die projekte ohne woche welches material steht da drin
+mat-f16	fonctions-1	äh wenn die alle noch kommen reicht dann das material
+mat-f16	fonctions-1	was braucht der auftrag wo noch keiner eingeteilt is
+mat-f16	fonctions-1	Wos brauch ma fia de Aufträg, de no ned plant san?
+mat-f16	fonctions-1	Was brauchet die Aufträg, wo no net em Plan standet?
+mat-f16	fonctions-1	Wat bruche mer för de Opdräch ohne Termin?
+mat-f16	fonctions-1	Wat brauchen'n die Jobs, die noch keener einjeplant hat?
+mat-f16	fonctions-1	Was brauche mer dann für die Ufträg, die noch net drin sinn?
+mat-f16	fonctions-1	Neue Arbeit noch nicht Plan, Material was brauchen?
+mat-f16	fonctions-1	Was brauch'n mor'n für die Ufträche, die noch ni geplant sin?
+mat-f16	fonctions-1	Wat bruukt de Opdrääg, de noch nich plaant sünd?
+mat-f16	fonctions-1	Was bruuche die Ufträg, wo no nöd plant sind?
+mat-f16	fonctions-1	Auftrag kommt später, welche Geräte halten?
+mat-f3	fonctions-1	Was fehlt der eingeteilten Schicht am Montag noch?
+mat-f6	fonctions-1	Was haben wir beim vorigen Auftrag dieser Art gebraucht?
+mat-f25	fonctions-1	Welche bestellten Geräte stehen noch aus?
+mat-f7	fonctions-1	Welche Artikel müssten wir auffüllen?
+mat-f1	fonctions-1	Was geben wir heute für die Baustellen raus?
+mat-f9	fonctions-1	Haben wir zwanzig Baken im Bestand?
+mat-f6	fonctions-1	Welche Ausrüstung war beim letzten Einsatz in Musterstadt dabei?
+mat-f3	fonctions-1	Ist für die Schicht in Probeheim alles vorhanden?
+w:lieferung	fonctions-1	An welchem Tag wird das bestellte Material angeliefert?
+mat-f20	fonctions-1	Welche Maschinen haben wir für den Auftrag gemietet?
+mat-f20	fonctions-1	Mietgeräte aktuell?
+mat-f20	fonctions-1	Bagger gemietet bis?
+mat-f20	fonctions-1	Vom Verleih, was?
+mat-f20	fonctions-1	Leihmaschinen bei uns?
+mat-f20	fonctions-1	Was gehört uns nicht?
+mat-f20	fonctions-1	Fremdgeräte im Einsatz?
+mat-f20	fonctions-1	Mietvertrag Rüttelplatte?
+mat-f20	fonctions-1	Laufende Gerätemieten
+mat-f20	fonctions-1	Radlader, geliehen oder eigen?
+mat-f20	fonctions-1	Was muss zum Vermieter zurück?
+mat-f20	fonctions-1	Jeden Monat kommt eine Rechnung vom Verleih, welche Maschinen haben wir von denen eigentlich noch?
+mat-f20	fonctions-1	Der Bagger in Übungstal ist nicht unserer, haben wir dort noch andere gemietete Sachen stehen?
+mat-f20	fonctions-1	Bevor die Feiertage kommen, sollten wir abmelden, was wir nicht brauchen, was ist denn alles angemietet?
+mat-f20	fonctions-1	Bei welchen Geräten zahlen wir Tagesmiete, und bis zu welchem Tag läuft das jeweils?
+mat-f20	fonctions-1	Der Verleiher will wissen, ob wir den Radlader behalten, was haben wir sonst noch von ihm?
+mat-f20	fonctions-1	Ich dachte, die Rüttelplatte wäre gekauft, steht die bei uns als Mietsache drin?
+mat-f20	fonctions-1	Welche Maschinen müssen wir diese Woche an den Vermieter zurückbringen?
+mat-f20	fonctions-1	Zeig mir, was wir uns für die Baustelle in Musterstadt extern besorgt haben.
+mat-f20	fonctions-1	Haben wir zurzeit nur den einen Kompressor geliehen oder stehen da noch mehr fremde Geräte?
+mat-f20	fonctions-1	Von wem haben wir den Stromerzeuger gemietet, und wie lange dürfen wir ihn behalten?
+mat-f20	fonctions-1	ähm was hammer denn grad alles gemietet
+mat-f20	fonctions-1	sag ma der bagger bis wann is der gemietet
+mat-f20	fonctions-1	ja die leihgeräte vom händler welche sin das
+mat-f20	fonctions-1	äh rüttelplatte is die geliehen oder unsre
+mat-f20	fonctions-1	moment nich was wir verliehen ham was wir gemietet ham
+mat-f20	fonctions-1	du der verleih ruft an wegen rückgabe was hammer von denen
+mat-f20	fonctions-1	kurz welche maschinen kosten uns grad miete
+mat-f20	fonctions-1	wann muss der radlader wieder zum verleiher
+mat-f20	fonctions-1	äh stromerzeuger und kompressor sin die gemietet
+mat-f20	fonctions-1	wie viele mietgeräte stehn grad bei uns rum
+mat-f20	fonctions-1	Wos hamma'n grad ois gmiat?
+mat-f20	fonctions-1	Was hem mer grad älles gmietet an Maschina?
+mat-f20	fonctions-1	Wat han mer jrad all jemiet?
+mat-f20	fonctions-1	Wat ham wa'n allet jemietet jrade?
+mat-f20	fonctions-1	Was hawwe mer dann grad all gemiet?
+mat-f20	fonctions-1	Maschine nicht unsere, Miete zahlen, welche?
+mat-f20	fonctions-1	Was hamm'r'n grade alles gemieded an Maschin'?
+mat-f20	fonctions-1	Wat hebbt wi opstunns all pacht un lehnt?
+mat-f20	fonctions-1	Was hämmer grad alles gmietet?
+mat-f20	fonctions-1	Bagger Miete fertig wann, zurück geben?
+w:mietwagen	fonctions-1	Ist der weiße Transporter gemietet und bis wann?
+wi-f17	fonctions-1	Wie viel Miete zahlen wir für die Maschinen?
+mat-f11	fonctions-1	Was haben wir im Moment an die Leute verliehen?
+unt-f9	fonctions-1	Für welche Unterkunft ist die Miete noch offen?
+mat-f2	fonctions-1	Welche Sachen hätten die Leute schon zurückgeben müssen?
+mat-f25	fonctions-1	Welche gekauften Geräte sind noch nicht geliefert?
+mat-f12	fonctions-1	Wo steht der Radlader gerade?
+wi-f17	fonctions-1	Was hat uns der Bagger an Leihgebühr gekostet?
+unt-f13	fonctions-1	Von wem haben wir die Wohnung in Testdorf gemietet?
+mat-f14	fonctions-1	Welches unserer eigenen Geräte ist am längsten verliehen?
+mat-f21	fonctions-1	Regal für Batterien?
+mat-f21	fonctions-1	Lagerplatz Hörner?
+mat-f21	fonctions-1	Helme, welches Fach?
+mat-f21	fonctions-1	Wohin mit den Lampen?
+mat-f21	fonctions-1	Baken, welche Ecke?
+mat-f21	fonctions-1	Fachnummer Handschuhe?
+mat-f21	fonctions-1	Welche Reihe, Kabeltrommeln?
+mat-f21	fonctions-1	Wo räum ich das ein?
+mat-f21	fonctions-1	Stellplatz der Leitern?
+mat-f21	fonctions-1	Schrauben, welche Schublade?
+mat-f21	fonctions-1	Ich bin heute zum ersten Mal im Lager und soll Handschuhe holen, in welches Regal muss ich gehen?
+mat-f21	fonctions-1	Piet hat alles umgeräumt, in welchem Fach sind denn jetzt die Batterien?
+mat-f21	fonctions-1	Die Rückgaben liegen hier auf dem Tisch, wo gehören die Funkgeräte und die Lampen im Lager hin?
+mat-f21	fonctions-1	Steht bei dir, ob die Leitern in der Halle oder im Container gelagert werden?
+mat-f21	fonctions-1	Der Neue fragt ständig nach dem Klebeband, unter welchem Lagerplatz ist es eingetragen?
+mat-f21	fonctions-1	Bevor ich das ganze Regal absuche, in welcher Reihe lagern die Schutzbrillen?
+mat-f21	fonctions-1	Haben die Warnwesten einen festen Platz bei uns, und wenn ja, welchen?
+mat-f21	fonctions-1	Ich stehe vor Regal drei und sehe keine Hörner, ist das die richtige Stelle?
+mat-f21	fonctions-1	Gibt es einen Plan, wo im Lager welches Material untergebracht ist?
+mat-f21	fonctions-1	Auf dem Etikett steht nur eine Nummer, zu welchem Lagerort gehören die Absperrbänder?
+mat-f21	fonctions-1	ähm in welchem regal sin denn die handschuh
+mat-f21	fonctions-1	sag ma wo liegen die batterien im lager
+mat-f21	fonctions-1	ja ich steh hier drin welches fach is für die lampen
+mat-f21	fonctions-1	äh die westen welche reihe war das
+mat-f21	fonctions-1	moment nich welche baustelle hier im lager wo liegen die
+mat-f21	fonctions-1	du der container hinten sin da die leitern drin
+mat-f21	fonctions-1	kurz fach nummer für das klebeband
+mat-f21	fonctions-1	regal vier oder fünf wo sin denn die hörner
+mat-f21	fonctions-1	äh und wo gehört die kabeltrommel hin wenn ich die zurückleg
+mat-f21	fonctions-1	wo find ich hier drin die schutzbrillen
+mat-f21	fonctions-1	In wöichem Regal liegn de Handschuah?
+mat-f21	fonctions-1	En welchem Fach lieget d'Batteria?
+mat-f21	fonctions-1	En wat för nem Regal lije de Lampe?
+mat-f21	fonctions-1	In welchet Fach muss ick'n kieken für de Batterien?
+mat-f21	fonctions-1	In welschem Regal leie dann die Händsching?
+mat-f21	fonctions-1	Lager wo genau liegen Handschuhe, welche Nummer?
+mat-f21	fonctions-1	In welchm Fach liechn'n de Baddrien?
+mat-f21	fonctions-1	In wecket Regal liggt de Handschen?
+mat-f21	fonctions-1	I welem Gstell sind d'Händsche?
+mat-f21	fonctions-1	Regal welche, Lampe finden?
+mat-f12	fonctions-1	Wo befindet sich das Aggregat im Moment?
+mat-f4	fonctions-1	Bei wem ist die Kabeltrommel gelandet?
+mat-f9	fonctions-1	Wie viele Handschuhe liegen noch im Regal?
+mat-f24	fonctions-1	Welche Sachen von uns liegen in Übungstal?
+w:autoschluessel	fonctions-1	In welchem Kasten hängen die Autoschlüssel?
+mat-f12	fonctions-1	Ist der Laser im Lager oder draußen?
+mat-f10	fonctions-1	Wie viele Artikel stehen in unseren Regalen?
+mat-f15	fonctions-1	Wo liegt am meisten Material von uns?
+mat-f23	fonctions-1	Was wurde zuletzt ins Regal zurückgebucht?
+x:lagerplatz	fonctions-1	Leg für die Batterien Fach 12 als neuen Platz fest
+mat-f22	fonctions-1	Lagerwert?
+mat-f22	fonctions-1	Bestand in Euro?
+mat-f22	fonctions-1	Warenwert gesamt?
+mat-f22	fonctions-1	Geld im Regal?
+mat-f22	fonctions-1	Wie viel Kapital steckt drin?
+mat-f22	fonctions-1	Inventurwert zum Jahresende
+mat-f22	fonctions-1	Versicherungssumme Lager?
+mat-f22	fonctions-1	Materialwert, ungefähr?
+mat-f22	fonctions-1	Vermögen im Lager?
+mat-f22	fonctions-1	Alles zusammen wie teuer?
+mat-f22	fonctions-1	Der Steuerberater braucht zum 31. Dezember eine Zahl, was sind unsere Bestände in Euro?
+mat-f22	fonctions-1	Die Versicherung fragt, wie hoch wir den Inhalt der Halle ansetzen, welche Summe soll ich nennen?
+mat-f22	fonctions-1	Wenn uns heute Nacht alles gestohlen wird, was würde es kosten, das zu ersetzen?
+mat-f22	fonctions-1	Ich habe das Gefühl, wir haben viel zu viel Geld in Geräten gebunden, wie viel ist es denn wirklich?
+mat-f22	fonctions-1	Für den Kredit will die Bank wissen, was unser Material wert ist, kannst du das zusammenrechnen?
+mat-f22	fonctions-1	Nimm von jedem Artikel Menge mal Preis und sag mir, was am Ende herauskommt.
+mat-f22	fonctions-1	Liegt der Wert unserer Geräte eher bei zwanzigtausend oder bei hunderttausend Euro?
+mat-f22	fonctions-1	Seit letztem Jahr haben wir viel gekauft, wie hoch ist der Gesamtwert im Lager jetzt?
+mat-f22	fonctions-1	Welchen Betrag muss ich in der Bilanz für die Vorräte eintragen?
+mat-f22	fonctions-1	Falls wir das Lager auflösen, mit welchem Wert stünden die Sachen in den Büchern?
+mat-f22	fonctions-1	ähm was is denn unser lager so wert
+mat-f22	fonctions-1	sag ma wieviel geld liegt da rum im regal
+mat-f22	fonctions-1	ja der steuerberater will den wert vom bestand
+mat-f22	fonctions-1	äh in euro alles zusammen was macht das
+mat-f22	fonctions-1	moment nich die anzahl der wert
+mat-f22	fonctions-1	du is das mehr wie fuffzigtausend was da drin liegt
+mat-f22	fonctions-1	kurz für die versicherung der lagerwert
+mat-f22	fonctions-1	was wärn die ganzen geräte denn wert
+mat-f22	fonctions-1	äh material gesamt wieviel euro sin das
+mat-f22	fonctions-1	was hammer da an werten rumliegen
+mat-f22	fonctions-1	Wos is unsa Lager wert?
+mat-f22	fonctions-1	Was isch onser Lager wert?
+mat-f22	fonctions-1	Wat es uns Lager wäät?
+mat-f22	fonctions-1	Wat is'n unser Lager so wert, wa?
+mat-f22	fonctions-1	Was is dann unser Lager wert?
+mat-f22	fonctions-1	Alle Sachen Lager wieviel Euro wert?
+mat-f22	fonctions-1	Was is'n unser Lacher so werd?
+mat-f22	fonctions-1	Wat is unse Lager weert?
+mat-f22	fonctions-1	Was isch eusi Lagerwar wert?
+mat-f22	fonctions-1	Material alles Preis zusammen, wieviel?
+mat-f10	fonctions-1	Wie viele Artikel liegen insgesamt im Lager?
+fz-f5	fonctions-1	Wie viel kostet uns der Fuhrpark im Monat?
+wi-f17	fonctions-1	Was geben wir für gemietetes Gerät aus?
+mat-f7	fonctions-1	Wo ist der Bestand so niedrig, dass wir kaufen müssen?
+fz-f13	fonctions-1	Wie viel Euro haben die Reparaturen verschlungen?
+mat-f9	fonctions-1	Wie viele Lampen haben wir auf Lager?
+mat-f25	fonctions-1	Was haben wir bestellt und noch nicht bekommen?
+mat-f8	fonctions-1	Welches Gerät ist kaputt und muss ersetzt werden?
+mat-f10	fonctions-1	Wie groß ist unser Materialbestand, in Stück?
+mat-f15	fonctions-1	Welche Baustelle bindet das meiste Material?
+mat-f23	fonctions-1	Letzte Lagerbuchung?
+mat-f23	fonctions-1	Neueste Bewegungen im Lager
+mat-f23	fonctions-1	Gestern was gebucht?
+mat-f23	fonctions-1	Lagerprotokoll, letzte Einträge
+mat-f23	fonctions-1	Letzte Entnahme, von wem?
+mat-f23	fonctions-1	Wer war zuletzt am Regal?
+mat-f23	fonctions-1	Lagerjournal zeigen
+mat-f23	fonctions-1	Was hat sich im Lager getan?
+mat-f23	fonctions-1	Buchungen von heute früh?
+mat-f23	fonctions-1	Letzter Zugang, letzter Abgang?
+mat-f23	fonctions-1	Heute früh stimmte die Zahl bei den Lampen noch, jetzt nicht mehr, was wurde seitdem gebucht?
+mat-f23	fonctions-1	Ich war ein paar Tage nicht da, welche Bewegungen gab es in der Zeit im Lager?
+mat-f23	fonctions-1	Jemand muss sich vertippt haben, zeig mir bitte die letzten Buchungen mit Namen.
+mat-f23	fonctions-1	Habe ich vorhin die zwei Hörner wirklich eingetragen, oder ist das nicht gespeichert worden?
+mat-f23	fonctions-1	Was ist seit gestern Mittag alles hinein- und hinausgegangen?
+mat-f23	fonctions-1	Bevor wir zählen, möchte ich die letzten zehn Vorgänge im Lager sehen.
+mat-f23	fonctions-1	Oda behauptet, sie hätte am Donnerstag etwas zurückgebucht, wo sehe ich die jüngsten Einträge?
+mat-f23	fonctions-1	Bei den Handschuhen steht eine komische Menge, was war dort die letzte Änderung?
+mat-f23	fonctions-1	Wer hat am Wochenende etwas im Lager ein- oder ausgetragen?
+mat-f23	fonctions-1	Lies mir vor, was heute schon alles erfasst wurde, Ausgaben genauso wie Rückgaben.
+mat-f23	fonctions-1	ähm was is denn im lager zuletzt gebucht worden
+mat-f23	fonctions-1	sag ma wer hat da gestern was ausgetragen
+mat-f23	fonctions-1	ja die letzten buchungen les ma vor
+mat-f23	fonctions-1	äh heut morgen hat da wer was eingebucht
+mat-f23	fonctions-1	moment nich was draußen is was gebucht wurde
+mat-f23	fonctions-1	du ich hab grad was eingetragen is das drin
+mat-f23	fonctions-1	kurz die letzten fünf bewegungen im lager
+mat-f23	fonctions-1	was war denn da freitag los im lager an buchungen
+mat-f23	fonctions-1	äh wann is denn das letzte mal was gebucht worden
+mat-f23	fonctions-1	hat der arvid seine sachen schon ausgebucht vorhin
+mat-f23	fonctions-1	Wos is'n im Lager zletzt bucht worn?
+mat-f23	fonctions-1	Was isch em Lager als Letschts eitraga worda?
+mat-f23	fonctions-1	Wat es em Lager zoletz jebuch wode?
+mat-f23	fonctions-1	Wat ham se'n zuletzt im Lager einjetragen?
+mat-f23	fonctions-1	Was is dann im Lager zuletzt gebucht worn?
+mat-f23	fonctions-1	Lager letzte Bewegung, wer gemacht?
+mat-f23	fonctions-1	Was is'n im Lacher zuletzt gebucht wordn?
+mat-f23	fonctions-1	Wat is in't Lager toletzt bookt worrn?
+mat-f23	fonctions-1	Was isch im Lager zletscht buecht worde?
+mat-f23	fonctions-1	Gestern Lager schreiben was, wer war?
+mat-f4	fonctions-1	Wer hat gerade das Messrad ausgeliehen?
+mat-f11	fonctions-1	Was haben die Mitarbeiter derzeit bei sich?
+mat-f13	fonctions-1	Welche Rückgaben stehen heute im Lager an?
+mat-f1	fonctions-1	Was muss heute noch ausgegeben werden?
+w:bestellungwer	fonctions-1	Wer hat die Lampen bestellt?
+mat-f25	fonctions-1	Welche Bestellungen laufen noch?
+mat-f5	fonctions-1	Welche Ausgabe hat der Empfänger nicht anerkannt?
+fz-f23	fonctions-1	Wer hatte gestern den Kasten 1?
+mat-f14	fonctions-1	Welche Ausgabe liegt am weitesten zurück?
+mat-f7	fonctions-1	Bei welchen Artikeln ist der Bestand auf Kante?
+mat-f24	fonctions-1	Testdorf, was steht da?
+mat-f24	fonctions-1	Material in Probeheim?
+mat-f24	fonctions-1	Geräte vor Ort, Übungstal?
+mat-f24	fonctions-1	Was haben wir in Musterstadt?
+mat-f24	fonctions-1	Bestand auf der Baustelle Testdorf?
+mat-f24	fonctions-1	Unser Zeug in Übungstal?
+mat-f24	fonctions-1	Liegt noch was in Probeheim?
+mat-f24	fonctions-1	Baken in Testdorf?
+mat-f24	fonctions-1	Abzuholen in Musterstadt?
+mat-f24	fonctions-1	Inventar Baustelle Probeheim
+mat-f24	fonctions-1	Ich fahre morgen in Testdorf vorbei und könnte etwas mitnehmen, was von uns liegt dort überhaupt?
+mat-f24	fonctions-1	Die Arbeiten in Übungstal sind durch, was müssen wir dort noch alles abbauen und einladen?
+mat-f24	fonctions-1	Der Bauleiter aus Musterstadt will Platz haben und fragt, welche Sachen auf dem Gelände uns gehören.
+mat-f24	fonctions-1	Mir hat keiner eine Liste gegeben, welches Material haben wir nach Probeheim gebracht?
+mat-f24	fonctions-1	In Testdorf wurde eingebrochen, was hatten wir dort alles stehen?
+mat-f24	fonctions-1	Bevor ich noch mehr hinschicke, zeig mir, was in Übungstal schon an Lampen und Baken vorhanden ist.
+mat-f24	fonctions-1	Tilda übernimmt die Baustelle in Musterstadt und möchte wissen, welches Werkzeug sie dort vorfindet.
+mat-f24	fonctions-1	Steht das Aggregat nur zufällig in Probeheim, oder haben wir da noch mehr Geräte?
+mat-f24	fonctions-1	Wie viele Teile von uns sind denn zurzeit am Bahnhof Testdorf?
+mat-f24	fonctions-1	Für die Übergabe an die nächste Kolonne brauche ich alles, was in Übungstal vor Ort ist.
+mat-f24	fonctions-1	ähm was liegt denn da in testdorf alles von uns
+mat-f24	fonctions-1	sag ma in probeheim was hammer da stehn
+mat-f24	fonctions-1	ja ich bin grad in übungstal was gehört denn hier uns
+mat-f24	fonctions-1	äh musterstadt welches material is da noch
+mat-f24	fonctions-1	moment nich wo das meiste is was in testdorf is
+mat-f24	fonctions-1	du soll ich aus probeheim was mitbringen was is da noch
+mat-f24	fonctions-1	kurz lampen in übungstal wieviel sin da
+mat-f24	fonctions-1	die baustelle testdorf was hat die alles gekriegt
+mat-f24	fonctions-1	äh is in musterstadt noch was von uns oder is da alles weg
+mat-f24	fonctions-1	was für geräte stehn denn am bahnhof probeheim
+mat-f24	fonctions-1	Wos liegt'n in Testdorf ois vo uns?
+mat-f24	fonctions-1	Was hem mer z'Übungstal älles standa?
+mat-f24	fonctions-1	Wat han mer en Probeheim all stonn?
+mat-f24	fonctions-1	Wat steht'n in Musterstadt allet von uns rum?
+mat-f24	fonctions-1	Was leiht dann in Testdorf all vun uns?
+mat-f24	fonctions-1	In Probeheim Material von uns, was da?
+mat-f24	fonctions-1	Was lieschd'n in Übungsdal alles rum von uns?
+mat-f24	fonctions-1	Wat hebbt wi in Testdorp to stahn?
+mat-f24	fonctions-1	Was hämmer z'Musterstadt alles stah?
+mat-f24	fonctions-1	Baustelle Testdorf Werkzeug, was alles dort?
+mat-f15	fonctions-1	Auf welcher Baustelle steht am meisten von unserem Material?
+mat-f3	fonctions-1	Was fehlt der Baustelle Testdorf für morgen?
+mat-f21	fonctions-1	Wo im Lager liegen die Sachen für Testdorf?
+mat-f12	fonctions-1	Steht der Kompressor in Probeheim?
+mat-f6	fonctions-1	Was haben wir letztes Mal in Musterstadt gebraucht?
+mat-f11	fonctions-1	Was ist zurzeit alles außer Haus?
+w:bringer	fonctions-1	Wer bringt das Material nach Übungstal?
+mat-f16	fonctions-1	Welche Geräte braucht der Auftrag in Musterstadt, der noch nicht eingeplant ist?
+w:ladung	fonctions-1	Was hat der Kombi 3 nach Testdorf dabei?
+mat-f13	fonctions-1	Was kommt heute aus Probeheim zurück ins Lager?
+mat-f25	fonctions-1	Bestellt, aber nicht da?
+mat-f25	fonctions-1	Laufende Bestellungen?
+mat-f25	fonctions-1	Lieferung noch offen?
+mat-f25	fonctions-1	Was ist geordert?
+mat-f25	fonctions-1	Wartet noch Ware?
+mat-f25	fonctions-1	Helme schon bestellt?
+mat-f25	fonctions-1	Rückstände beim Lieferanten?
+mat-f25	fonctions-1	Noch ausstehende Ware
+mat-f25	fonctions-1	Bestellstatus Batterien?
+mat-f25	fonctions-1	Kommt noch was vom Händler?
+mat-f25	fonctions-1	Der Großhandel hat drei Pakete gebracht, ist damit alles da, oder fehlt von den Bestellungen noch etwas?
+mat-f25	fonctions-1	Bevor ich noch mal Handschuhe ordere, haben wir da nicht schon welche in Auftrag gegeben?
+mat-f25	fonctions-1	Ich mache die Rechnungen fertig und muss wissen, welche Bestellungen noch nicht geliefert sind.
+mat-f25	fonctions-1	Die Lampen wollte Arvid vor drei Wochen bestellen, ist die Bestellung raus und noch offen?
+mat-f25	fonctions-1	Zum Jahresende sollten keine Aufträge an Händler mehr laufen, was ist da noch unerledigt?
+mat-f25	fonctions-1	Von den zehn Funkgeräten sind sechs gekommen, steht der Rest noch auf der Bestellung?
+mat-f25	fonctions-1	Zeig mir alles, was wir gekauft haben und worauf wir noch warten.
+mat-f25	fonctions-1	Hat der Lieferant unsere Batterien schon geschickt, oder steht die Bestellung noch auf offen?
+mat-f25	fonctions-1	Welche Nachbestellungen vom November sind bis heute nicht angekommen?
+mat-f25	fonctions-1	Mir hat keiner gesagt, was unterwegs ist, welche Waren haben wir bei Händlern noch ausstehen?
+mat-f25	fonctions-1	ähm was hammer denn bestellt und is noch nich da
+mat-f25	fonctions-1	sag ma die helme sin die schon bestellt
+mat-f25	fonctions-1	ja welche bestellungen sin noch offen
+mat-f25	fonctions-1	äh der händler sagt alles raus aber was fehlt uns noch
+mat-f25	fonctions-1	moment nich was knapp is was schon bestellt is
+mat-f25	fonctions-1	du ham wir die batterien schon geordert oder nich
+mat-f25	fonctions-1	kurz wieviel bestellungen laufen grad
+mat-f25	fonctions-1	kommt da noch was vom großhandel oder war das alles
+mat-f25	fonctions-1	äh die westen warn doch bestellt sin die noch offen
+mat-f25	fonctions-1	auf was warten wir denn noch vom lieferanten
+mat-f25	fonctions-1	Wos hamma'n bstellt, wos no ned do is?
+mat-f25	fonctions-1	Was hem mer bstellt ond isch no net komma?
+mat-f25	fonctions-1	Wat han mer bestallt un es noch nit jekumme?
+mat-f25	fonctions-1	Wat ham wa'n bestellt und is noch nich da?
+mat-f25	fonctions-1	Was hawwe mer dann bestellt, was noch aussteht?
+mat-f25	fonctions-1	Bestellung gemacht, noch nicht gekommen, welche?
+mat-f25	fonctions-1	Was hamm'r'n bestelld und is noch ni da?
+mat-f25	fonctions-1	Wat hebbt wi bestellt un is noch nich ankamen?
+mat-f25	fonctions-1	Was hämmer bstellt und isch no nöd cho?
+mat-f25	fonctions-1	Händler schickt noch was, welche Bestellung offen?
+w:lieferung	fonctions-1	Wann genau trifft die Bestellung ein?
+w:bestellungwer	fonctions-1	Wer hat die Bestellung der Helme unterschrieben?
+mat-f7	fonctions-1	Was müssten wir bald nachkaufen?
+mat-f13	fonctions-1	Was kommt heute von den Leuten zurück ins Lager?
+mat-f5	fonctions-1	Wer meldet, dass die Ausgabe bei ihm nie ankam?
+mat-f20	fonctions-1	Welche Geräte haben wir vom Verleih geholt?
+w:lieferung	fonctions-1	Hat der Händler einen Tag für die Lampen genannt?
+mat-f16	fonctions-1	Welches Material wird für noch nicht geplante Projekte gebraucht?
+mat-f9	fonctions-1	Wie viele Helme sind jetzt da?
+mat-f1	fonctions-1	Was soll heute zur Baustelle raus?
