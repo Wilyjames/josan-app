@@ -45,6 +45,6 @@ describe("le démarrage du Mitarbeiter ne tire pas le bureau", () => {
   });
   it("la réserve hors ligne du Service Worker : sans le bureau, et elle attend que la page soit ouverte", () => {
     const sw = fs.readFileSync(path.join(dist, "sw.js"), "utf8"), liste = JSON.parse(sw.match(/MA_VORRAT ?= ?(\[[^;]*?\])/)[1]);
-    expect(liste.length).toBeGreaterThan(10); expect(liste.filter((f) => BUERO.test(f))).toEqual([]); expect(Number(sw.match(/VORRAT_VERZUG_MS ?= ?(\d+)/)[1])).toBeGreaterThanOrEqual(8000);
+    expect(liste.length).toBeGreaterThan(10); expect(liste.filter((f) => /\/geteilt-(app-spaet|beginn)-|\/faul-ville-/.test(f) || BUERO.test(f))).toEqual([]); expect(Number(sw.match(/VORRAT_VERZUG_MS ?= ?(\d+)/)[1])).toBeGreaterThanOrEqual(8000);
   });
 });

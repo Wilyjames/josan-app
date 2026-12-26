@@ -196,7 +196,7 @@
 {"id":"nb-f13","art":"frage","titel":"Wer einen Bereich bearbeiten darf","saetze":["Welche Rolle darf den Plan schreiben?"],"felder":[],"profile":["master","chefin","teamleiter","einsatzleiter","verwaltung","qm"],"ansicht":"stamm","quelle":"Rechte der Profile (Schreibrechte)"},
 {"id":"nb-f14","art":"frage","titel":"Welche Daten","saetze":["Welche Daten fehlen?"],"felder":[],"profile":["master","chefin","teamleiter","einsatzleiter","statistiker","kraftstoff","fuhrpark","verwaltung","lohn","material","lnb","projektmanager","unterkunft","fahrgemeinschaft","qm"],"ansicht":"assistent","quelle":"Bereiche der App"},
 {"id":"nb-f16","art":"frage","titel":"Lehren","saetze":["Welche Lehren haben wir gezogen?"],"felder":[],"profile":["master","chefin","qm"],"ansicht":"assistent","quelle":"Lehren aus der Erfahrung"},
-{"id":"nb-f17","art":"frage","titel":"Fertige Projekte","saetze":["Welche Projekte sind fertig?"],"felder":[],"profile":["master","chefin","teamleiter","statistiker","lnb","projektmanager","qm"],"ansicht":"projekte","quelle":"Projekte (Ende des Zeitraums)"},
+{"id":"nb-f17","art":"frage","titel":"Fertige Projekte","saetze":["Welche Projekte sind fertig?"],"felder":["zeit"],"profile":["master","chefin","teamleiter","statistiker","lnb","projektmanager","qm"],"ansicht":"projekte","quelle":"Projekte (Ende des Zeitraums)"},
 {"id":"pers-f1","art":"frage","titel":"Nachweise","saetze":["Welche Nachweise laufen demnächst ab?"],"felder":["person"],"profile":["master","chefin","einsatzleiter","verwaltung","qm"],"ansicht":"dokumente","quelle":"Verwaltung (Nachweise der Mitarbeiter), dazu die selbst eingetragenen"},
 {"id":"pers-f2","art":"frage","titel":"Nicht planbar","saetze":["Wer ist nicht planbar, und warum?"],"felder":["person","zeit"],"profile":["master","chefin","einsatzleiter","verwaltung","qm"],"ansicht":"dokumente","quelle":"Verwaltung (Pflicht-Nachweise je Funktion)"},
 {"id":"pers-f3","art":"frage","titel":"Planbar werden","saetze":["Was fehlt einer Person, um planbar zu sein?"],"felder":["person"],"profile":["master","chefin","verwaltung","qm"],"ansicht":"dokumente","quelle":"Verwaltung (Pflicht-Nachweise je Funktion)"},
@@ -657,6 +657,14 @@
 {"schluessel":"nebenjob","satz":null,"kopf":"Nebentätigkeiten führt die App nicht als eigenes Feld.","statt":"Liegt ein Schreiben in der Akte, steht es bei den Dokumenten der Person."},
 {"schluessel":"betriebsferien","satz":null,"kopf":"Betriebsferien führt die App nicht als eigenen Eintrag.","statt":"Urlaub der einzelnen Personen und Tage ohne Schicht sage ich dir."},
 {"schluessel":"umsatzsteuer","satz":null,"kopf":"Was ans Finanzamt geht, rechnet die App nicht.","statt":"Das macht das Steuerbüro. Umsatz und Kosten sage ich dir."},
+{"schluessel":"endeverschoben","satz":null,"kopf":"Ob ein Ende verschoben wurde, führt die App nicht.","statt":"Das geplante Ende eines Projekts und die letzte Schicht im Plan sage ich dir. Frag mich: „Bis wann geht die Baustelle?“"},
+{"schluessel":"sicherungsplan","satz":null,"kopf":"Ob ein Sicherungsplan freigegeben ist, führt die App nicht.","statt":"Welcher Sicherungsplan und welche Betra am Tag im Wochenplan stehen, sage ich dir."},
+{"schluessel":"einweisung","satz":null,"kopf":"Wer auf einer Baustelle oder an einem Gerät eingewiesen ist, führt die App nicht als Liste.","statt":"Nachweise und Schulungen einer Person stehen in ihren Unterlagen."},
+{"schluessel":"ausruestungort","satz":null,"kopf":"Was man auf eine Baustelle besonders mitnehmen oder anziehen muss, führt die App nicht als Feld.","statt":"Notizen, Treffpunkt und Zeiten sage ich dir, wenn sie eingetragen sind."},
+{"schluessel":"einschraenkung","satz":null,"kopf":"Ob jemand etwas nicht machen darf, zum Beispiel nachts arbeiten, führt die App nicht als eigenes Feld.","statt":"Funktion, Nachweise und gemeldete Verfügbarkeit sage ich dir."},
+{"schluessel":"kmkosten","satz":null,"kopf":"Was ein gefahrener Kilometer kostet, rechnet die App nicht.","statt":"Genehmigtes Tankgeld im Monat und die Kosten der Fahrzeuge sage ich dir."},
+{"schluessel":"alter","satz":null,"kopf":"Alter und Geburtsjahr zeige ich nicht, auch nicht als Zahl.","statt":"Geburtstage mit Tag und Monat sage ich dir, und wer wie lange dabei ist."},
+{"schluessel":"auftragswert","satz":null,"kopf":"Wie viel Geld für ein kommendes Jahr fest beauftragt ist, zählt die App nicht zusammen.","statt":"Die Auftragssumme steht je Projekt bei den Projektdaten. Laufende Projekte und ihr Ende sage ich dir."},
 {"schluessel":"zufriedenheit","satz":null,"kopf":"Zufriedenheit und Stimmung misst die App nicht.","statt":"Reklamationen und offene Anträge sage ich dir."}
 ]
 }
