@@ -6,7 +6,7 @@
   "tor": 227,
   "admin_fest": 142,
   "empfaenger": 107,
-  "kein_recht": 556,
+  "kein_recht": 583,
   "standardliste": 55,
   "zuordnung": 117
  },
@@ -12998,18 +12998,6 @@
    "notiz": "26.12.2026 (Zug 64) · wählt nur Satz, Frage oder Karte von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
   },
   {
-   "sig": "src/modules/assistent/voll1224/auftragTafel1225.js#liste#[\"chefin\", \"master\"].includes(#2",
-   "art": "liste",
-   "ort": "src/modules/assistent/voll1224/auftragTafel1225.js:172",
-   "rollen": [
-    "chefin",
-    "master"
-   ],
-   "einordnung": "kein_recht",
-   "recht": "—",
-   "notiz": "26.12.2026 (Zug 64) · wählt nur Satz, Frage oder Karte von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
-  },
-  {
    "sig": "src/modules/assistent/voll1224/mundGeld1225.js#liste#[\"projektmanager\", \"chefin\", \"master\"].includes(#1",
    "art": "liste",
    "ort": "src/modules/assistent/voll1224/mundGeld1225.js:255",
@@ -13652,6 +13640,319 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/alleVon1226.js#konstante#PLANER = [\"einsatzleiter\", \"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/assistent/alleVon1226.js:4",
+   "rollen": [
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/gespraech1226.js#vergleich#z.drole === \"teamleiter\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/gespraech1226.js:146",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/gespraech1226.js#vergleich#z.drole === \"teamleiter\"#2",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/gespraech1226.js:154",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/gespraech1226.js#vergleich#z.drole === \"teamleiter\"#3",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/gespraech1226.js:156",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/gespraech1226.js#vergleich#z.drole === \"fahrgemeinschaft\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/gespraech1226.js:188",
+   "rollen": [
+    "fahrgemeinschaft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/gespraech1226.js#vergleich#z.drole === \"lnb\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/gespraech1226.js:205",
+   "rollen": [
+    "lnb"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/gespraech1226.js#vergleich#drole === \"teamleiter\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/gespraech1226.js:394",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/gespraechTun1226.js#vergleich#z.drole === \"einsatzleiter\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/gespraechTun1226.js:27",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/gespraechTun1226.js#vergleich#z.drole === \"fuhrpark\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/gespraechTun1226.js:56",
+   "rollen": [
+    "fuhrpark"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/gespraechTun1226.js#vergleich#z.drole === \"unterkunft\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/gespraechTun1226.js:66",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/gespraechTun1226.js#vergleich#z.drole === \"unterkunft\"#2",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/gespraechTun1226.js:72",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/unterwegs.js#liste#[\"chefin\", \"master\"].includes(#1",
+   "art": "liste",
+   "ort": "src/modules/assistent/unterwegs.js:343",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/auftragTafel1225.js#liste#[\"chefin\", \"master\", \"einsatzleiter\"].includes(#1",
+   "art": "liste",
+   "ort": "src/modules/assistent/voll1224/auftragTafel1225.js:173",
+   "rollen": [
+    "chefin",
+    "master",
+    "einsatzleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/diagramm1226.js#konstante#PROFIL = [\"statistiker\", \"chefin\", \"master\", \"lohn\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/assistent/voll1224/diagramm1226.js:8",
+   "rollen": [
+    "statistiker",
+    "chefin",
+    "master",
+    "lohn"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/fragtNur1226.js#vergleich#drole === \"unterkunft\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/voll1224/fragtNur1226.js:9",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/fragtNur1226.js#vergleich#drole === \"material\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/voll1224/fragtNur1226.js:11",
+   "rollen": [
+    "material"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/fragtNur1226.js#vergleich#drole === \"fahrgemeinschaft\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/voll1224/fragtNur1226.js:12",
+   "rollen": [
+    "fahrgemeinschaft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/fragtNur1226.js#vergleich#drole === \"material\"#2",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/voll1224/fragtNur1226.js:18",
+   "rollen": [
+    "material"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/fragtNur1226.js#liste#[\"fuhrpark\", \"kraftstoff\"].includes(#1",
+   "art": "liste",
+   "ort": "src/modules/assistent/voll1224/fragtNur1226.js:16",
+   "rollen": [
+    "fuhrpark",
+    "kraftstoff"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/geraetAb1226.js#vergleich#drole !== \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/voll1224/geraetAb1226.js:18",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/klartextLn1225.js#vergleich#x.drole === \"lnb\"#17",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/voll1224/klartextLn1225.js:84",
+   "rollen": [
+    "lnb"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/klartextLn1225.js#vergleich#x.drole === \"lnb\"#18",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/voll1224/klartextLn1225.js:86",
+   "rollen": [
+    "lnb"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/mundAmt1225.js#liste#[\"fahrgemeinschaft\", \"unterkunft\"].includes(#1",
+   "art": "liste",
+   "ort": "src/modules/assistent/voll1224/mundAmt1225.js:109",
+   "rollen": [
+    "fahrgemeinschaft",
+    "unterkunft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/xKlassen1226.js#liste#[\"projektmanager\", \"verwaltung\", \"chefin\", \"master\"].includes(#1",
+   "art": "liste",
+   "ort": "src/modules/assistent/voll1224/xKlassen1226.js:14",
+   "rollen": [
+    "projektmanager",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/lib/planungNurEl1225.js#verwendung#PLANER.includes(drole)#1",
+   "art": "verwendung",
+   "ort": "src/lib/planungNurEl1225.js:13",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · die Liste gilt nur, wenn eine Bank sie erzwingt (planungNurSetzen) ; in der App entscheidet das Schreibrecht"
+  },
+  {
+   "sig": "src/modules/assistent/alleVon1226.js#verwendung#PLANER.includes(drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/assistent/alleVon1226.js:11",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/diagramm1226.js#verwendung#PROFIL.includes(drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/assistent/voll1224/diagramm1226.js:11",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/planspielFassung/josan/frage.js#verwendung#PROFIL.has(wer)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspielFassung/josan/frage.js:76",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 67) · wählt nur Satz, Frage oder Knopf von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
   }
  ],
  "nachtraege": [
@@ -13894,6 +14195,12 @@
    "basis": "c4/zug67-halb-1148",
    "stellen": 22,
    "grund": "MA-TELEFON : les endroits neufs du train 67, tous le choix d'une phrase ou d'une question de Wily ; « einsatzplaner » sort de erinnerungen_verarbeiten (20261226011100)"
+  },
+  {
+   "am": "2026-12-26",
+   "basis": "c4/zug67-stand-1355",
+   "stellen": 28,
+   "grund": "MA-TELEFON : les endroits neufs du stand de 13:55, tous le choix d'une phrase de Wily"
   }
  ]
 }
