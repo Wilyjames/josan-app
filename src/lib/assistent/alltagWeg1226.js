@@ -20,6 +20,8 @@ const NICHT = / (?:such\p{L}*|(?:muss|müssen|soll|sollen) (?:\p{L}+ )?wissen|an
 const KEINE_QK = /führerschein|fahrzeug|(?:^|\s)(?:autos?|bus|zoll|polizei|bahn)(?=\s)|\p{L}*fahrt|tüv|quittung|beleg|ausweis|zugang|alkohol|lohn|stunden|fehl\p{L}*|(?:^|\s)(?:nicht|kein\p{L}*|ohne|nie)(?=\s)/u;
 /** [Nummer oder (Satz, Welt) → Nummer, was alles im Satz stehen muss, was nicht darin stehen darf] ; das Besondere zuerst. */
 const WEGE = [
+  ["fz-f20", alles(w("kenn ?zeichen|nummern ?schild"), w("\\d{2,}|(?:ein)?hundert.*"), w("welche\\p{L}*|wer|was für")), /schicht|baustell|strafe|blitz/u],   // « das Kennzeichen mit der hundert eins hinten »
+  [(s) => `plan-f50 Wer arbeitet ${(/ (heute|morgen|übermorgen|am \p{L}+tag|am mittwoch)(?= )/u.exec(s) || ["", "heute"])[1]} ${(/ (um \S+(?: uhr)?(?: (?:früh|morgens|vormittags|mittags|nachmittags|abends|nachts))?)(?= )/u.exec(s) || ["", ""])[1]}`.trim(), alles(w("wo"), w("treffe?|find|finde|erwisch\\p{L}*"), w("wen|jemanden?|leute|einen von uns")), /treff ?punkt|kunde|ansprech|arzt/u],   // « wo treff ich um zwei wen an »
   // Was die App nicht führt : der wahre Satz dazu (FUEHRT_NICHT), nie eine Antwort zu etwas anderem
   ["koo-f7 #groessen", (s, o) => PERSON(s, o) && w("(?:schuh|jacken?|hosen?|kleider|konfektions|helm|handschuh)\\s?grö(?:ß|ss|s)en?").test(s), null],
   ["koo-f7 #probezeit", alles(w("probe ?zeit")), /eintragen|verlänger/u],
@@ -105,7 +107,7 @@ const WEGE = [
   ["plan-f46", alles(w("wer"), w("zu spät|verspätet|unpünktlich|verspätung\\p{L}*"), w("war|waren|ist|kommt|kam|gekommen|hat|hatte")), /rechnung|zahl|abgegeben|eingereicht|aufgabe/u],
   [(s, o) => (ORT(s, o) ? "plan-f45" : ""), alles(w("treff ?punkt")), /ändern|änder|verleg|fahrt|abfahrt|fehl|park|und w/u],
   ["fg-f2", alles(w("wer|welche leute"), w("keine|ohne"), w("fahrt|mitfahrt|mitfahrgelegenheit|platz im auto|fahrer")), /gegen|schicht(?=\s)|kost/u],
-  ["wi-f31", (s, o) => o.drole !== "statistiker" /* S2 26.12 : er sieht die Beträge der Rechnungen nicht, wohl aber den Umsatz der Statistik */ && !PERSON(s, o) && !ORT(s, o) && w("umsatz").test(s) && w("wie viel|wie hoch|was|wieviel").test(s) && w("januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|dieses jahr|dies jahr|letztes jahr|heuer|diesen monat|letzten monat|quartal|\\d{4}").test(s), /kunde|hat uns|kost|vergleich|gegen|mehr|besser|baustell|projekt|prozent|anteil|löhne|lohn|kosten|gewinn|je monat|pro monat|monat für monat/u],
+  ["wi-f31", (s, o) => o.drole !== "statistiker" /* S2 26.12 : er sieht die Beträge der Rechnungen nicht, wohl aber den Umsatz der Statistik */ && !PERSON(s, o) && !ORT(s, o) && w("umsatz").test(s) && w("wie viel|wie hoch|was|wieviel").test(s) && w("januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|dieses jahr|dies jahr|letztes jahr|heuer|diesen monat|letzten monat|quartal|\\d{4}").test(s), /kunde|hat uns|kost|vergleich|gegen|mehr|besser|baustell|projekt|prozent|anteil|löhne|lohn|kosten|gewinn|schnitt|durchschnitt\p{L}*|je monat|pro monat|monat für monat/u],
   ["wi-f32", alles(w("welche\\p{L}*|auf welchen|wo"), w("baustellen?"), w("verlust\\p{L}*|im minus|legen .*drauf|drauf ?legen|drauf ?zahlen|rote zahlen|unrentabel|lohnt sich nicht")), /stunden|personal/u],
   ["lohn-f31", (s, o) => PERSON(s, o) && w("stundenlohn|stundensatz|stundenlöhne").test(s) && w("welche[nr]?|wie hoch|was|wie viel").test(s), /fehlt|ohne|ändern|erhöh|kunde/u],
   // Vierter Teil : 108 Fragen aus zwölf Fächern

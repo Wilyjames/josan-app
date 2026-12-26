@@ -18,12 +18,16 @@ const FZ = { view: "fzliste" }, EREIGNIS = { view: "fzereignis" }, STATUS = { ve
 const autos = (x) => liste(x.q.fuhrpark.fahrzeuge).filter(lebt);
 /** « kombi drei und kombi vier », « die hundert fünf » : alle Fahrzeuge, die im Satz stehen (Z0 25.12). */
 export function autosDer(x) {
+  const l = nachNummer(x); if (l.length) return l; const e = autoDer(x); return e ? [e] : [];
+}
+function nachNummer(x) {
   const Z = { eins: 1, zwei: 2, drei: 3, vier: 4, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwolf: 12 }, w = Object.keys(Z).join("|");
   const t = ` ${wortlaut(x)} `.replace(new RegExp(` (?:ein)?hundert ?(?:und ?)?(${w})(?= )`, "g"), (g, k) => ` ${100 + Z[k]}`).replace(new RegExp(` (${w})(?= )`, "g"), (g, k) => ` ${Z[k]}`);
-  const l = autos(x).filter((v) => { const n = /^\S+ \d+/.exec(flachWorte(v.name)), k = flachWorte(v.kennzeichen), nr = (/(\d{2,})$/.exec(k) || [])[1]; return (n && t.includes(` ${n[0]} `)) || (k && t.includes(` ${k} `)) || (nr && new RegExp(` ${nr} (?!euro|liter|km|kilometer|prozent)`).test(t)); });
-  if (l.length) return l; const e = autoDer(x); return e ? [e] : [];
+  return autos(x).filter((v) => { const n = /^\S+ \d+/.exec(flachWorte(v.name)), k = flachWorte(v.kennzeichen), nr = (/(\d{2,})$/.exec(k) || [])[1]; return (n && t.includes(` ${n[0]} `)) || (k && t.includes(` ${k} `)) || (nr && new RegExp(` ${nr} (?!euro|liter|km|kilometer|prozent)`).test(t)); });
 }
-export function autoDer(x) { const t = ` ${wortlaut(x)} `, k = autos(x).find((v) => { const z = flachWorte(v.kennzeichen); return z && t.includes(` ${z} `); }); return k || dingDer(x, autos(x), (v) => v.name || [v.marke, v.modell].filter(Boolean).join(" ")) || autos(x).find((v) => x.f.fahrzeug && [v.kennzeichen, v.name].includes(x.f.fahrzeug)) || null; }
+/** « das Kennzeichen mit der hundert eins hinten » : das eine Fahrzeug, dessen Nummer so endet. */
+const nachSchild = (x) => { const l = / (?:kennzeichen|nummernschild|kennzeichens)(?= )/.test(` ${wortlaut(x)} `) ? nachNummer(x) : []; return l.length === 1 ? l[0] : null; };
+export function autoDer(x) { const t = ` ${wortlaut(x)} `, k = autos(x).find((v) => { const z = flachWorte(v.kennzeichen); return z && t.includes(` ${z} `); }); return k || dingDer(x, autos(x), (v) => v.name || [v.marke, v.modell].filter(Boolean).join(" ")) || autos(x).find((v) => x.f.fahrzeug && [v.kennzeichen, v.name].includes(x.f.fahrzeug)) || nachSchild(x); }
 const fahrerName = (x, v) => (v.mitarbeiterId ? nameVon(x, v.mitarbeiterId) : "");
 function fahrzeug(x) {
   const v = autoDer(x), k = schluessel(x, "fz"); if (!v) return rueckfrage("Welches Fahrzeug meinst du?", autos(x).map(fzName));
