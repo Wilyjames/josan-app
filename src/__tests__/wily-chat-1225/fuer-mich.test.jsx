@@ -6,6 +6,7 @@ import { satzFuerMich } from "../../modules/wilyChat1225/satz.js";
 import { ergebnisText } from "../../modules/wilyChat1225/post.js";
 import { ChatWahl } from "../../modules/wilyChat1225/ChatRueck.jsx";
 import { bleibtSatz } from "../../lib/assistent/widerruf1224/ma.js";
+import { bauSatz } from "../../modules/assistent/voll1224/maBau1225.js";
 import { grundImSatz, textImSatz } from "../../modules/assistent/voll1224/zweiteChance1225.js";
 
 const jetzt = new Date("2026-12-26T09:00:00Z"), f = (text, von = "Disposition") => alsAuftragFuerMich(text, { von, jetzt }), satz = (t, v) => (f(t, v) || {}).satz || null, wahl = (t) => ((f(t) || {}).wahl || []).map((w) => w.satz);
@@ -65,6 +66,7 @@ describe("von der Nachricht bis zur Antwort", () => {
     expect(bleibtSatz([{ porte: "maPanne" }])).toBe("Das lässt sich nicht zurücknehmen."); expect(bleibtSatz([{ porte: "maProblem" }], ["Das lässt sich nicht zurückholen."])).toBe(null);
     for (const porte of ["maUnfall", "maVerfuegbar", "maMaterialFehlt"]) expect(bleibtSatz([{ porte }])).toBe(null); expect(bleibtSatz(undefined)).toBe(null);
   });
+  it("« Wann habe ich nächste Woche frei? » wird nicht zum Feierabend ; « heute » schon", () => { expect(bauSatz("Wann habe ich nächste Woche frei")).toBe(null); expect(bauSatz("Wann habe ich heute frei").satz).toBe("Wie lange muss ich heute arbeiten?"); });
   it("der Punkt im Datum trennt keinen Grund ab", () => {
     expect(grundImSatz("Ich möchte die Schicht am 28.12. mit Alba Testmann tauschen")).toBe(null); expect(textImSatz("Ich tausche am 28.12. mit Alba Testmann")).toBe(null);
     expect(grundImSatz("Storno für Max Muster. Kind hat Fieber")).toEqual({ kopf: "Storno für Max Muster", grund: "Kind hat Fieber" });
