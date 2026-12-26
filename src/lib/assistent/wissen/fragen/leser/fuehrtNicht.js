@@ -1,7 +1,7 @@
 // JOSAN · « Das führt die App nicht » (S1-FRAGEN, 24.12.2026) : koo-f7. Wer nach einer Angabe fragt, für die es kein Feld gibt, bekommt diesen Satz, nie eine Null und nie eine Antwort zu etwas anderem.
 // Jede Zeile ist im Code nachgesehen (kein Feld, keine Tabelle). Kommt das Feld dazu, wird die Zeile gelöscht und die Frage bekommt ihren Leser. PUR.
 import { satz, schichtenIn, tagWort, txt, wochenIn, zahlWort } from "../werkzeug.js"; import { feiertageJahr } from "../../../../feiertagListe.js";
-import { MA_OHNE } from "../../../maFrageNeu1226.js"; import { flachWorte } from "../../../themaWahl1224.js"; import { schalterAn } from "../../../../schalterKarte.js";
+import { MA_OHNE } from "../../../maFrageNeu1226.js"; import { flachWorte } from "../../../themaWahl1224.js"; import { schalterAn } from "../../../../schalterKarte.js"; import { mindestlohnAm, mindestlohnAn } from "../../../../mindestlohn1226.js"; import { euro } from "../../../../format.js";
 import { DROLE_LABEL } from "../../../../profilWort.js";
 import { pauseMinFor } from "../../../../lohn.js";
 import { kontoProfile } from "../../../../lohnKontoProfile.js"; import { VERTRAGSARTEN } from "../../../../vertrag.js";
@@ -224,6 +224,7 @@ const antwort = (x) => {
   const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;
   if (k === "unterkunftfoto" && txt(x.f.haus)) return satz(`${txt(x.f.haus)}: ${e[0]}`, [], { grenze: e[1] });
   if (k === "schulungskosten") return satz(e[0], [], { grenze: e[1], ziel: { view: "schulungen", wort: "Schulungen öffnen" } });   // COORD 26.12 : erst das Geld, dann der Weg zur Liste
+  if (k === "mindestlohn" && mindestlohnAn() && mindestlohnAm(x.heute)) { const j = `${+x.heute.slice(0, 4) + 1}-01-01`, a = mindestlohnAm(x.heute), b = mindestlohnAm(j); return satz(`Der gesetzliche Mindestlohn ist ${euro(a)} je Stunde.${b !== a ? ` Ab 01.01.${j.slice(0, 4)} sind es ${euro(b)}.` : ""}`, [], { grenze: "Der Lohn rechnet mit dem Stundensatz, der je Person und Funktion unter „Stundenlöhne“ eingetragen ist." }); }   // Z4 26.12
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };
 const KALENDER = /#kalendertag (\S+) (\d{4}-\d{2}-\d{2})/u;
