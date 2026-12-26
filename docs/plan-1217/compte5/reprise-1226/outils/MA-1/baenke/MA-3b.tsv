@@ -1,0 +1,138 @@
+ma_team	kurz	Kolonne ist vollzählig	-
+ma_team	rede	Ähm, Joris, Elif und ich, wir sind alle drei da	wer2=Joris Fernbach, Elif Übungsberg
+ma_team	mundart	Mia san vollzählig, passt	-
+ma_team	ohnewort	Keiner fehlt heute Morgen in unserer Schicht	wann=24.12.2026
+ma_team	ohnewort	Unsere Gruppe in Modellingen ist ohne Lücke am Platz	ort=Modellingen Hbf
+ma_team	fehlt	Melde mein Team, ich bin heute bei zweien eingeteilt	fragt=ort
+ma_buch	kurz	Eintrag: Regen ab zehn	text=Regen ab zehn
+ma_buch	kurz	Notier: Leuchten getauscht	text=Leuchten getauscht
+ma_buch	mundart	Schreib ins Bautagebuch, dass mr um sechse agfange hend	text=um sechs angefangen
+ma_buch	wenigdeutsch	Tagebuch, heute viel Schnee	wann=24.12.2026; text=viel Schnee
+ma_ist	kurz	Heute sieben bis sechzehn	wann=24.12.2026; text=07:00-16:00
+ma_ist	mundart	Ick hab von achte bis um sechse malocht	text=08:00-18:00
+ma_ist	tipp	gestern von 05:30 bis 13:00 gearbeit	wann=23.12.2026; text=05:30-13:00
+ma_ist	zwei	Melde meine Zeiten von 7 bis 16 Uhr und sag, dass die Handlampe leer ist	text=07:00-16:00
+ma_ist	fehlt	Ich will meine Arbeitszeit von gestern melden	wann=23.12.2026; fragt=uhrzeit
+ma_krank	wenigdeutsch	Kopf heiß, Doktor, morgen nein	wann=25.12.2026
+ma_krank	fehlt	Krank melden, aber nicht für heute	fragt=wann
+ma_abend_aus	kurz	Keine tägliche Meldung mehr	-
+ma_abend_aus	rede	Du, die Nachricht jeden Abend, die kannst du dir sparen	-
+ma_abend_aus	tipp	tägliche nachrich beenden	-
+ma_abend_aus	tipp	keine nachrit am abend mer	-
+ma_abend_aus	ohnewort	Den Feierabend-Hinweis auf den nächsten Einsatz bestell ich wieder ab	-
+ma_abend_aus	wenigdeutsch	Jeden Tag schreiben stop	-
+ma_abend_aus	fehlt	Die Nachricht brauch ich nicht mehr	fragt=text
+ma_abend	kurz	Abends Einsatzort schicken	-
+ma_abend	tipp	sag mir jedn abend wo ich bin	-
+ma_abend	fehlt	Ich will regelmäßig Bescheid bekommen	fragt=text
+ma_frage	rede	Kannst du im Büro nachhaken, ob ich meine Überstunden auszahlen lassen kann	text=Kann ich Überstunden auszahlen lassen?
+ma_frage	tipp	frage an büro habt ihr meine weste größe	text=Habt ihr meine Westengröße?
+ma_frage	wenigdeutsch	Ich fragen Büro, Arbeit Januar ja?	text=Gibt es im Januar Arbeit?
+ma_vorschuss	kurz	Abschlag beantragen, 150	betrag=150
+ma_vorschuss	kurz	Vorschuss bitte, dringend	-
+ma_vorschuss	rede	Mein Auto muss in die Werkstatt, ich würd gern einen Vorschuss anfragen	text=Autoreparatur
+ma_vorschuss	ohnewort	Ich komm bis zum Monatsende nicht hin, könnt ihr mir schon was vom Gehalt überweisen	-
+ma_vorschuss	wenigdeutsch	Ich Lohn jetzt bisschen brauchen	-
+ma_vorschuss	fehlt	Ich brauch einen Vorschuss, so viel wie letztes Mal	fragt=betrag
+ma_vorschuss	fehlt	Vorschuss anfragen, die Summe sag ich noch	fragt=betrag
+ma_nachricht	kurz	Dispo: Zufahrt ist gesperrt	text=Zufahrt ist gesperrt
+ma_nachricht	kurz	Disponent soll zurückrufen	text=Bitte zurückrufen
+ma_nachricht	rede	Du, gib der Dispo durch, dass wir hier früher fertig werden	text=Wir werden früher fertig
+ma_nachricht	ohnewort	Wer die Schichten einteilt, muss erfahren, dass der Kunde hier bis 18 Uhr verlängern will	text=Kunde will bis 18 Uhr verlängern
+ma_nachricht	ohnewort	Gib der Planung weiter, dass Sverre und ich nur ein Funkgerät haben	wer2=Sverre Morgental; text=Nur ein Funkgerät für zwei
+ma_spaeter	rede	Ähm, morgen schaff ich es erst eine Viertelstunde nach Beginn	wann=25.12.2026; menge=15
+ma_spaeter	tipp	bin 15 minutn zu spät	-
+ma_spaeter	zwei	Ich komm später, ungefähr zehn Minuten, und bring die Akkus mit	menge=10
+ma_leute	kurz	Noch ein SAS nötig	menge=1; text=SAS
+ma_leute	mundart	Mia bräuchtn no oan Postn	menge=1
+ma_leute	tipp	brauchen noch 1 man	-
+ma_leute	ohnewort	Zu dritt kriegen wir das am Mittwoch nicht abgesichert, plant bitte einen Vierten ein	wann=30.12.2026; menge=1
+ma_leute	wenigdeutsch	Zwei Kollegen noch kommen bitte	menge=2
+ma_leute	fehlt	Wir brauchen mehr Leute	fragt=menge
+ma_leute	fehlt	Schickt uns Verstärkung für die nächste Woche	fragt=wann
+ma_tausch	kurz	Schicht tauschen mit Joris	wer2=Joris Fernbach
+ma_tausch	rede	Ich hab am Mittwoch was vor, kann ich mit Piet tauschen?	wann=30.12.2026; wer2=Piet Entwurf
+ma_tausch	mundart	I mecht an Montog mit'm Enno tauschn	wann=28.12.2026; wer2=Enno Sandmark
+ma_tausch	mundart	Ich will ming Schich am Samsdaach met däm Arvid dausche	wann=26.12.2026; wer2=Arvid Brachfeld
+ma_tausch	tipp	tausch mit sver anfragen montag	wer2=Sverre Morgental; wann=28.12.2026
+ma_tausch	ohnewort	Ich such jemanden, der meinen Freitag gegen einen anderen Tag nimmt	wann=25.12.2026
+ma_tausch	wenigdeutsch	Morgen andere Kollege, ich anderes Tag	wann=25.12.2026
+ma_tausch	fehlt	Tausch mit Linus anfragen, die eine Schicht	wer2=Linus Tannreich; fragt=wann
+ma_anliegen	kurz	Bescheinigung für Vermieter nötig	text=Bescheinigung für den Vermieter
+ma_anliegen	ohnewort	Für den Kindergeldantrag muss mir die Firma etwas abstempeln, kümmert euch bitte	text=Nachweis für Kindergeldantrag
+ma_anliegen	ohnewort	Ich würde mich freuen, wenn ich nächstes Jahr öfter in Wohnortnähe eingesetzt werde, legt das als meine Bitte ab	text=öfter Einsätze in Wohnortnähe
+ma_anliegen	ohnewort	Mein Deutsch soll besser werden, gibt es von der Firma einen Kurs? Ich möchte das offiziell einreichen	text=Deutschkurs
+ma_anliegen	wenigdeutsch	Ich Bitte: Deutsch lernen Kurs	text=Deutschkurs
+ma_anliegen	zwei	Sende als Anliegen, dass ich eine Lohnbescheinigung brauche, und sag mir, wie lange das dauert	text=Lohnbescheinigung
+ma_anliegen	zwei	Ich brauch eine Bescheinigung für die Schule, und eine zweite fürs Amt	text=Bescheinigung für die Schule und fürs Amt
+ma_urlaub	kurz	Urlaub am 4. Januar	wann=04.01.2027
+ma_urlaub	kurz	Zwei Wochen Urlaub, März	text=zwei Wochen im März
+ma_urlaub	kurz	Urlaubstag nächsten Montag	wann=28.12.2026
+ma_urlaub	rede	Du, ich hätt gern Urlaub in der ersten Februarwoche	wann=01.02.2027-05.02.2027
+ma_urlaub	rede	Also ich wollt den 31. freinehmen, stell mal den Antrag	wann=31.12.2026
+ma_urlaub	rede	Meine Schwester heiratet, ich brauch vom 14. bis 16. Mai Urlaub	wann=14.05.2027-16.05.2027; text=Hochzeit der Schwester
+ma_urlaub	tipp	will urlaub am 29	wann=29.12.2026
+ma_urlaub	ohnewort	Von meinen Resttagen möchte ich den 30. nehmen	wann=30.12.2026
+ma_urlaub	ohnewort	Über Fasching will ich die Füße hochlegen, rechnet mir das von den Ferientagen ab	text=Fasching
+ma_urlaub	wenigdeutsch	Ich Ferien Januar 25 bis 29	wann=25.01.2027-29.01.2027
+ma_urlaub	fehlt	Ich will Urlaub einreichen	fragt=wann
+ma_material	mundart	Dr Helm isch nie bei mir akomme	text=Helm
+ma_material	tipp	die westen sind nich geliefet	text=Warnwesten
+ma_material	wenigdeutsch	Lampe nicht kommen zu mir	text=Lampe
+ma_material	fehlt	Eins von den Teilen ist nicht bei mir angekommen	fragt=text
+ma_abweichung	kurz	Abweichung, Pause ausgefallen	text=Pause ausgefallen
+ma_abweichung	mundart	Mir hend länger gschafft als wie's im Plan stoht	text=länger als geplant
+ma_abweichung	mundart	Dat lief janz anders wie jeplant, keine Sperrpause	text=keine Sperrpause
+ma_abweichung	tipp	abweichnug melden	-
+ma_abweichung	ohnewort	Wir sollten Gitter stellen, vor Ort wollte man aber nur einen Posten, das stimmt so nicht mit dem Auftrag überein	text=Posten statt Gitter
+ma_abweichung	fehlt	Heute war was nicht wie geplant, melde das	fragt=text
+ma_beleg	kurz	Ich lade Tankquittung hoch	-
+ma_beleg	ohnewort	Für die Abrechnung vom Sprit am Montag reich ich den Nachweis nach	wann=21.12.2026
+ma_beleg	wenigdeutsch	Tanken Papier, hier 30 Euro	betrag=30
+ma_ja	kurz	Einsatz am 31. zusagen	wann=31.12.2026
+ma_ja	rede	Du, die Schicht am Dienstag, die ihr mir geschickt habt, nehm ich	wann=29.12.2026
+ma_ja	rede	Ähm, die Frühschicht morgen, ja, die mach ich	wann=25.12.2026
+ma_ja	mundart	De Montogsschicht passt, i bin dabei	wann=28.12.2026
+ma_verf_nein	mundart	Am Samschtig han i koi Zeit, plan mi net ei	wann=26.12.2026
+ma_verf_nein	wenigdeutsch	Morgen nein, ich nicht frei für Arbeit	wann=25.12.2026
+ma_verf_nein	zwei	Ich kann am 4. Januar nicht, aber am 5. geht wieder	wann=04.01.2027
+ma_verf_nein	fehlt	Da bin ich nicht verfügbar, trag das ein	fragt=wann
+ma_verf_ja	kurz	Montag bin ich frei	wann=28.12.2026
+ma_verf_ja	kurz	Am 26. einsetzbar	wann=26.12.2026
+ma_verf_ja	kurz	Samstags geht bei mir	-
+ma_verf_ja	mundart	Am Samschtig kennt i schaffe, wenn's brennt	wann=26.12.2026
+ma_verf_ja	tipp	verfügbar am 29.12	-
+ma_verf_ja	ohnewort	Nachtschichten nehm ich ab sofort gerne mit, setzt mich auf die Liste der Möglichen	text=Nachtschichten
+ma_auto	kurz	Wagen für morgen, bitte	wann=25.12.2026
+ma_auto	kurz	Fahrzeug anfragen, Dienstag	wann=29.12.2026
+ma_auto	mundart	I bräucht morge a Auto	wann=25.12.2026
+ma_auto	ohnewort	Für die Nachtschicht morgen will ich nicht mit dem Zug anreisen, gebt mir einen Firmenschlüssel samt Fahrzeug	wann=25.12.2026
+ma_auto	wenigdeutsch	Ich Auto brauchen morgen	wann=25.12.2026
+ma_auto	fehlt	Reservier mir wieder den Wagen	fragt=wann
+ma_team_schreiben	kurz	Schreib der Truppe: Pause	text=Pause
+ma_team_schreiben	mundart	Schreib de Kollegn vom Team, i hob an Schlüssel	text=Ich habe den Schlüssel
+ma_team_schreiben	zwei	Schreib meinem Team, dass wir um halb sieben starten, und trag das ins Tagebuch ein	text=Wir starten um 6:30
+ma_team_schreiben	zwei	Sag allen aus der Schicht, der Zaun fehlt, und melde es auch der Dispo	text=Zaun fehlt
+ma_ruhe_aus	rede	Also das Nicht-stören kannst du wieder rausnehmen	-
+ma_ruhe_aus	tipp	meldungen widder an	-
+ma_ruhe_aus	ohnewort	Mein Handy darf ruhig wieder piepen, die Pause ist vorbei	-
+ma_ruhe_aus	ohnewort	Ich krieg gar nix mehr mit, seit ich alles stumm hatte, das soll jetzt aufhören	-
+ma_ruhe_aus	zwei	Schalte die Benachrichtigungen ein und zeig mir, was ich verpasst hab	-
+ma_ruhe	rede	Du, ich leg mich hin, lass bis morgen früh nichts durch	wann=25.12.2026
+ma_ruhe	wenigdeutsch	Bis morgen keine Nachricht für mich	wann=25.12.2026
+ma_gelesen	kurz	Alles als gelesen	-
+ma_gelesen	rede	Du, da stehen zwanzig Hinweise bei mir, setz die alle auf gelesen	-
+ma_gelesen	rede	Ähm, der rote Punkt nervt, markier alles	-
+ma_gelesen	mundart	Tua die Meldunga ois auf glesn setzn	-
+ma_gelesen	tipp	glocke lerren	-
+ma_gelesen	ohnewort	Räum mir den Stapel neuer Hinweise weg, ich will nicht jeden einzeln antippen	-
+ma_gelesen	wenigdeutsch	Rote Zahl weg machen bitte	-
+ma_problem	mundart	Hier liecht dat janze Jitter im Gleisbett, dat is nich juut	text=Gitter im Gleisbett
+ma_problem	wenigdeutsch	Hier Problem, kein Licht Nacht	text=kein Licht
+ma_kollege_fehlt	rede	Also wir warten seit sieben auf den Dario, der kommt einfach nicht	wer2=Dario Beispiel
+ma_kollege_fehlt	rede	Ähm, Cleo ist heute Morgen nicht am Treffpunkt gewesen und auch jetzt nicht hier	wer2=Cleo Musterfeld; wann=24.12.2026
+ma_kollege_fehlt	mundart	Dr Joris isch net do	wer2=Joris Fernbach
+ma_kollege_fehlt	zwei	Melde, dass Joris fehlt, und frag, ob Ersatz kommt	wer2=Joris Fernbach
+ma_kollege	rede	Du, schreib dem Arvid, dass seine Jacke noch im Bus liegt	wer2=Arvid Brachfeld; text=Deine Jacke liegt noch im Bus
+ma_kollege	rede	Ähm, richte Dario aus, die Funke liegt bei mir im Spind	wer2=Dario Beispiel; text=Das Funkgerät liegt in meinem Spind
+ma_kollege	tipp	schreib linus wo bist du	wer2=Linus Tannreich; text=Wo bist du

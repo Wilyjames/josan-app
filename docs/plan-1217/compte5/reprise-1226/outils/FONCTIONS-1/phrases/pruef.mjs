@@ -1,0 +1,6 @@
+import fs from "node:fs"; const S="/tmp/claude-0/s/690000890703/scratchpad"; const kl=JSON.parse(fs.readFileSync(S+"/klassen.json")); const ids=new Set((Array.isArray(kl)?kl:Object.keys(kl)).map((x)=>x.id||x));
+const n=(s)=>s.toLowerCase().normalize("NFC").replace(/[^\p{L}\p{N}]+/gu," ").trim(); const alt=new Map(); for(const f of ["saetze.tsv","s2.tsv"]) for(const z of fs.readFileSync(S+"/"+f,"utf8").split("\n")){const t=z.split("\t"); if(t.length>1) alt.set(n(t.at(-1)),t[0]);}
+const ges=new Map(), out=[], je={}; let dop=0;
+for(const f of process.argv.slice(2)){let c=null; for(const z of fs.readFileSync(`${S}/satz/${f}.txt`,"utf8").split("\n")){ if(!z.trim())continue; if(z[0]==="="){c=z.slice(1);je[c]??={e:0,n:0};if(!ids.has(c))console.log("KLASSE?",c);continue;} let k=c,s=z; if(z[0]==="~"){const i=z.indexOf(" ");k=z.slice(1,i);s=z.slice(i+1);if(!ids.has(k))console.log("KLASSE?",k);if(k===c)console.log("Nachbar gleich",z);je[c].n++;}else je[c].e++;
+ const q=n(s); if(ges.has(q)){console.log("DOPPELT",s,ges.get(q),k);dop++;continue;} if(alt.has(q)){console.log("SCHON DA",s,"|",alt.get(q),"→",k);dop++;continue;} ges.set(q,k); out.push(`${k}\tfonctions-1\t${s}`);}}
+for(const [c,v] of Object.entries(je)) if(v.e!==40||v.n!==10) console.log("ZAHL",c,v); console.log(out.length,"Sätze, weg",dop); fs.writeFileSync(S+"/satz/aus.tsv",out.join("\n")+"\n");
