@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { queryClient } from "../../data/queryClient.js";
 import TeamSakra from "../../modules/maTeamB2/TeamSakra.jsx";
+import { heldOhneEinsatz, heldPlanFehlt, sakraHeuteAuf } from "../../modules/maTeamB1/heldImmer.js";
 import { NUR_MITLESEN, nurFuerAlle, rufMerker, sakraGelesen, sakraSchreiben, sakraTuerGilt, tuerZu } from "../../modules/ln/sakraTuer1226.js";
 
 const ICH = { name: "Enno Sandmark", id: "m1", istSakra: true }, FREI = { da: true, demo: false };
@@ -47,6 +48,10 @@ describe("senden und gelesen", () => {
     expect([r.fuer("Hallo"), r.fuer("Hallo "), r.fuer("Hallo!"), r.fuer("Hallo!", f), r.fuer("Hallo!", f)]).toEqual(["ruf-1", "ruf-1", "ruf-2", "ruf-3", "ruf-3"]);
     r.fertig(); expect(r.fuer("Hallo!", f)).toBe("ruf-4");
   });
+});
+it("« Du bist Sakra auf … » nur, wer es heute ist", () => {
+  expect(sakraHeuteAuf({ titel: "Musterstadt Gbf", ort: "150 SA" })).toBe("Musterstadt Gbf");
+  for (const h of [null, heldOhneEinsatz(null), { ...heldOhneEinsatz(null), ...heldPlanFehlt("") }, { titel: "Musterstadt Gbf", ort: "100 SIPO" }]) expect(sakraHeuteAuf(h)).toBe(null);
 });
 describe("der Bildschirm", () => {
   const A = { name: "Sakra-Kanal", untertitel: "", hinweis: "", nachrichten: [{ id: "a", text: "Guten Morgen", wer: "Büro", erste: true, zeit: "08:00" }] }, wily = () => {};
