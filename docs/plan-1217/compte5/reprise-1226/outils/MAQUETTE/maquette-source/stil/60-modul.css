@@ -1,0 +1,53 @@
+/* Plattform Smart + Wily — Wily auf jedem Modul: die Schublade rechts; das Modul bleibt, was es ist. */
+.wp .wp-mo{position:relative;flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 424px;min-height:0;overflow:hidden}
+.wp .wp-mo-seite{padding:24px 0 0 24px;min-width:0;overflow:hidden}
+.wp .wp-mo-kopf{display:flex;align-items:center;gap:12px;margin:0 22px 18px 0;font-size:14px;color:var(--wp-neben)}
+.wp .wp-mo-kopf b{font-size:21px;font-weight:620;letter-spacing:-.035em;color:var(--wp-tinte)}
+.wp .wp-mo-kopf i{margin-left:auto;padding:10px 18px;border-radius:12px;background:var(--wp-haupt);color:var(--wp-auf-haupt);font-size:13.5px;font-style:normal;font-weight:560}
+.wp .wp-mo-tage,.wp .wp-mo-zeile p{display:grid}
+.wp .wp-mo-tage{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 22px 8px 132px;color:var(--wp-neben);font-size:12.5px;font-weight:550}
+.wp .wp-mo-zeile{display:grid;grid-template-columns:124px repeat(6,minmax(0,1fr));gap:8px;margin-right:22px;padding:10px 0;border-top:1px solid var(--wp-linie)}
+.wp .wp-mo-zeile em{align-self:center;font-size:13.5px;font-style:normal;font-weight:600;letter-spacing:-.018em;line-height:1.3}
+.wp .wp-mo-zeile p{align-content:start;gap:6px;min-height:66px;border-radius:10px}
+.wp .wp-mo-zeile p.an{outline:2px solid #e4c77c;outline-offset:3px;background:color-mix(in srgb,var(--wp-creme) 70%,transparent)}
+.wp .wp-mo-zeile p b{display:block;padding:7px 9px;border:1px solid var(--wp-linie);border-radius:9px;background:var(--wp-flaeche);font-size:12.5px;font-weight:550;letter-spacing:-.012em;white-space:nowrap;overflow:hidden}
+.wp .wp-mo-zeile p b.neu{border-color:var(--wp-akzent);background:var(--wp-gold-knopf);color:var(--wp-auf-akzent);font-weight:640}
+
+.wp .wp-mo-lade{position:relative;display:flex;flex-direction:column;min-height:0;margin:14px 14px 14px 0;border:1px solid var(--wp-linie);border-radius:26px;background:var(--wp-flaeche);box-shadow:0 34px 70px -30px #0b16266b,0 8px 20px -12px #0b162633;overflow:hidden}
+.wp .wp-mo-nacht{position:relative;flex:none;display:flex;align-items:center;gap:13px;padding:15px 15px 15px 18px;color:#f7f3e8;background:var(--wp-nacht);isolation:isolate}
+.wp .wp-mo-nacht::after{content:"";position:absolute;inset:auto 0 0;height:1.5px;background:linear-gradient(90deg,#c9a44c,#f1dca2 46%,#c9a44c66)}
+.wp .wp-mo-nacht-bild{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071120e6,#07112099),url(@@stadt-nacht@@) 40% 34%/cover no-repeat}
+.wp .wp-mo-nacht img{width:46px;height:46px;display:block;filter:drop-shadow(0 0 14px #f1d48a59)}
+.wp .wp-mo-nacht div:not(.wp-mo-nacht-bild){display:grid;gap:1px;min-width:0}
+.wp .wp-mo-nacht b{font-size:18px;font-weight:640;letter-spacing:-.03em}
+.wp .wp-mo-nacht span{color:#d9cda6;font-size:13px}
+.wp .wp-mo-nacht .wp-glas{margin-left:auto;width:42px;height:42px;padding:0;justify-content:center}
+.wp .wp-mo-inhalt{flex:1 1 auto;min-height:0;overflow:hidden;padding:16px 16px 0}
+.wp .wp-mo-vorschlag{position:relative;padding:20px 20px 20px 22px;border-radius:21px;background:var(--wp-nacht);color:#f7f3e8;overflow:hidden;isolation:isolate;box-shadow:0 22px 44px -28px #0b162680}
+.wp .wp-mo-zahl{display:flex;align-items:flex-end;gap:14px;margin-top:16px}
+.wp .wp-mo-zahl b{font-family:var(--wp-serif);font-weight:400;font-size:70px;line-height:.84;letter-spacing:-.045em;margin:-.14em 0 -.08em;padding:.14em .04em .08em 0;background:var(--wp-champagner);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wp .wp-mo-zahl span{font-size:16.5px;font-weight:550;line-height:1.24;letter-spacing:-.02em}
+.wp .wp-mo-vorschlag .wp-g-weg{margin-top:20px}
+.wp .wp-mo-vorschlag .wp-g-weg li{grid-template-columns:1fr;gap:1px}
+.wp .wp-mo-vorschlag .wp-g-ja-taten .wp-sb-ja{flex:1 1 auto;padding:0 16px}
+.wp .wp-mo-vorschlag .wp-sb-glas{height:46px;padding:0 16px;border-radius:14px}
+.wp .wp-mo-inhalt h3{margin:22px 6px 6px;font-size:14px;font-weight:600;color:var(--wp-neben);letter-spacing:-.01em}
+.wp .wp-mo-satz{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:64px;padding:0 6px;border-bottom:1px solid var(--wp-linie)}
+.wp .wp-mo-satz > span:nth-child(2){display:grid;gap:2px}
+.wp .wp-mo-satz b{font-size:14.5px;font-weight:600;letter-spacing:-.016em}
+.wp .wp-mo-satz small{color:var(--wp-neben);font-size:13px}
+.wp .wp-mo-satz em{color:var(--wp-gold);font-size:13.5px;font-style:normal;font-weight:600}
+.wp .wp-mo-unten{flex:none;padding:14px 14px 15px}
+
+@media (max-width:900px){
+  .wp .wp-mo{display:block;height:calc(100vh - 122px)}
+  .wp .wp-mo-vorschlag .wp-sb-glas{flex:none;width:auto}
+  .wp .wp-mo-seite{padding:14px 0 0 14px}
+  .wp .wp-mo-tage,.wp .wp-mo-zeile{width:680px}
+  .wp .wp-mo-kopf i{display:none}
+  .wp .wp-mo::before{content:"";position:absolute;inset:0;z-index:4;background:var(--wp-schleier)}
+  .wp .wp-mo-lade{position:absolute;inset:auto 0 0;z-index:5;margin:0;border-width:0;border-radius:28px 28px 0 0}
+  .wp .wp-mo-inhalt{padding:12px 12px 0}
+  .wp .wp-mo-satz{min-height:60px}
+  .wp .wp-mo-inhalt h3{margin-top:14px}
+}

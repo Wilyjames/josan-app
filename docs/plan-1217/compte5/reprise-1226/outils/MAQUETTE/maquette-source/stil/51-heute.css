@@ -1,0 +1,38 @@
+/* Plattform Smart + Wily — « Heute » : was brennt, je Zeile eine Tat; rechts der Abend und die Daueraufträge. */
+.wp .wp-h{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 344px;align-items:start;gap:16px;margin:8px 24px 28px}
+.wp .wp-h-liste,.wp .wp-h-dauer{border:1px solid var(--wp-linie);border-radius:24px;background:var(--wp-flaeche);box-shadow:0 1px 2px #1b25380a,0 18px 40px -28px #1b253833}
+.wp .wp-h-liste{padding:24px 24px 14px}
+.wp .wp-h-liste header{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.wp .wp-h h2{font-size:19px;font-weight:620;letter-spacing:-.034em}
+.wp .wp-h-liste header span{color:var(--wp-neben);font-size:14px}
+.wp .wp-h-liste .wp-g-zeile{min-height:70px;border-bottom:0;border-top:1px solid var(--wp-linie)}
+.wp .wp-h-rot{margin-right:9px;color:var(--wp-eilt);font-style:normal;font-weight:620}
+.wp .wp-h-voll{border-color:var(--wp-haupt);background:var(--wp-haupt);color:var(--wp-auf-haupt)}
+.wp .wp-h-voll:hover{background:var(--wp-haupt-zeiger);border-color:var(--wp-haupt-zeiger)}
+.wp .wp-h-alle{margin:6px 0 4px -5px}
+.wp .wp-h-liste .wp-h-zwei{margin:18px 0 12px}
+.wp .wp-h-n{font-family:var(--wp-serif);font-weight:400!important;font-size:31px!important;line-height:1;letter-spacing:-.03em;text-align:center;color:var(--wp-gold);font-variant-numeric:lining-nums}
+.wp .wp-h-liste .wp-h-thema{min-height:62px}
+.wp .wp-h-rechts{display:grid;gap:16px}
+.wp .wp-h-abend{position:relative;padding:22px 22px 22px 24px;border-radius:24px;background:var(--wp-nacht);color:#f7f3e8;overflow:hidden;isolation:isolate;box-shadow:0 28px 50px -32px #0b162680}
+.wp .wp-h-abend p{margin-top:14px;font-size:16.5px;line-height:1.42;letter-spacing:-.014em;text-wrap:pretty}
+.wp .wp-h-abend dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;margin:22px 0 20px}
+.wp .wp-h-abend dl div{display:flex;flex-direction:column-reverse;gap:7px}
+.wp .wp-h-abend dt{color:#c3cddb;font-size:13px}
+.wp .wp-h-abend dd{margin:0;font-family:var(--wp-serif);font-size:46px;line-height:.9;letter-spacing:-.035em;font-variant-numeric:lining-nums;padding-right:.04em;background:var(--wp-champagner);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wp .wp-h-abend .wp-sb-glas{width:100%;height:44px;justify-content:center;border-radius:14px}
+.wp .wp-h-dauer{padding:20px 22px 10px}
+.wp .wp-h-dauer header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.wp .wp-h-dauer h2{font-size:17px}
+.wp .wp-h-auftrag{display:grid;gap:3px;padding:14px 0;border-top:1px solid var(--wp-linie)}
+.wp .wp-h-auftrag b{font-size:14.5px;font-weight:600;letter-spacing:-.016em}
+.wp .wp-h-auftrag span{color:var(--wp-neben);font-size:13px}
+@media (max-width:900px){
+  .wp .wp-h{grid-template-columns:1fr;gap:12px;margin:6px 12px 20px}
+  .wp .wp-h-liste{padding:18px 16px 10px;border-radius:22px}
+  .wp .wp-h-liste header{flex-wrap:wrap;gap:2px 12px}
+  .wp .wp-h-liste .wp-g-zeile:not(.wp-h-thema){grid-template-columns:24px minmax(0,1fr);align-items:start;gap:10px;padding:14px 0}
+  .wp .wp-h-liste .wp-g-zeile:not(.wp-h-thema) .wp-g-tat{grid-column:2;justify-self:start}
+  .wp .wp-h-liste .wp-h-thema{grid-template-columns:24px minmax(0,1fr) auto}
+  .wp .wp-h-abend,.wp .wp-h-dauer{border-radius:22px}
+}
