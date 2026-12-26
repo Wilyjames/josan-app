@@ -1,3 +1,4 @@
+import { vorKarten } from "./_kartenVorher1226.js";   // CSS-BUERO 26.12
 import { MA_KNOEPFE_PAARE } from "../../modules/ma-design/__tests__/_ma1-1223-zeilen.js";
 // C4-GARDES (23.12.2026, c4/app-gardes-1223) — LISTE FERMÉE des lignes changées EXPRÈS par les lots de « app entière », dans des fichiers que des
 // bancs d'autres lots comparent ligne à ligne à une version ancienne. [lignes d'aujourd'hui, lignes d'avant (production h96i, 7bed6130f5b)], entières,
@@ -315,7 +316,7 @@ export const GEWOLLT = Object.freeze({
 
 /** Le fichier `pfad` (texte `txt`) sans les lignes voulues de la liste. Un fichier hors de la liste revient tel quel. */
 export function vorGewollt(pfad, txt) {
-  let s = "\n" + txt + "\n";
+  let s = "\n" + vorKarten(txt) + "\n";
   for (const [neu, alt] of GEWOLLT[pfad] || []) {
     const n = "\n" + neu.join("\n") + "\n", x = s.split(n);
     if (x.length !== 2) throw new Error(`NON PROUVÉ : ${pfad} : ligne voulue trouvée ${x.length - 1} fois : ${neu[0].slice(0, 80)}`);

@@ -1,0 +1,41 @@
+/* 26.12.2026 · CSS-BUERO : Runde durch den Lohn. Innere Kästen sind weiß wie die Seite, ohne Balken links ; Zahlen und Einheiten stehen zusammen. */
+.shell .content [class*="rf-lohn"]:not(#_) :is(.ln-panel, .uk-karte) { border: 1px solid var(--linie-weich); border-radius: .75rem; background: var(--flaeche); box-shadow: none; }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel { padding: .75rem 1rem 1rem; }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel .ln-panel-t { font-size: .9375rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tinte); }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel .tbl :is(td, th) { background-color: transparent; }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel .tbl thead th { background-color: var(--flaeche-tief); }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel .tbl :is(td, th):first-child { background-color: var(--flaeche); }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel .tbl thead th:first-child { background-color: var(--flaeche-tief); }
+/* zwanzig gleiche Knöpfe untereinander : ruhig, die Zeile sagt, worum es geht */
+.shell .content .klr-kandidaten:not(#_):not(#_) { gap: 0; }
+.shell .content .klr-kandidaten:not(#_):not(#_) > .klr-kandidat { margin: 0; padding: .375rem 0; border-top: 1px solid var(--linie-weich); align-items: center; }
+.shell .content .klr-kandidaten:not(#_):not(#_) > .klr-kandidat .fns { font-size: .875rem; line-height: 1.25rem; color: var(--tx-body); white-space: normal; }
+.shell .content .klr-kandidaten:not(#_):not(#_) > .klr-kandidat .btn-mini { min-height: 2.25rem; padding: 0 .875rem; border: 1px solid var(--linie); border-radius: .5rem; background: var(--flaeche); color: var(--tinte); font-weight: 600; box-shadow: none; }
+.shell .content .klr-kandidaten:not(#_):not(#_) > .klr-kandidat .btn-mini:hover:not(:disabled) { background: var(--flaeche-tief); }
+.shell .content .klr-kandidaten:not(#_):not(#_) > .btn-ghost { align-self: flex-start; margin-top: .5rem; }
+/* mehrere Stände einer Zahl : je Stand ein Wort Abstand, nie aneinander */
+.shell .content .tbl td > .wchip + .wchip { margin-inline-start: .5rem; }
+/* ein Zustand bricht nicht mitten im Etikett */
+@media screen and (min-width: 641px) {
+  .shell .content [data-anker="lohn.buero-personal"] .tbl td:nth-child(8) { white-space: nowrap; }
+  .shell .content [class*="rf-lohn"] .tbl td:not(:first-child) > :is(.kf-chip, .wchip):only-child { white-space: nowrap; }
+  .shell .content .tbl.loehne :is(td, th):last-child { padding-inline-end: .75rem; }
+}
+/* Stunden, Datum und « Speichern » einer Person stehen in einer Zeile : die Liste ist halb so hoch */
+@media screen and (min-width: 1200px) {
+  .shell .content [data-testid="vws-zeile"] > .kf-lt-akt:not(#_):not(#_) { display: flex; flex-flow: row nowrap; justify-content: flex-start; align-items: center; gap: .75rem; }
+}
+/* « 8 € » und « 8 h » : die Einheit steht neben dem Feld, nicht darunter */
+.shell .content label:has(> [data-anker="lohn.vma.satz"], > [data-anker="lohn.vma.schwelle"]):not(#_) { display: block; }
+.shell .content label:not(#_) > :is(input, .inp)[data-anker^="lohn.vma.s"] { display: inline-block; width: calc(100% - 1.5rem); margin-inline-end: .25rem; }
+/* ein Datum und eine Auswahl stehen ganz da, ohne drei Punkte */
+@media screen and (min-width: 641px) {
+  .shell .content [class*="rf-lohn"] .tbl td > .datum-feld.inp:not(#_) { min-width: 9.25rem; }
+  .shell .content [class*="rf-lohn"] .uk-karte .fgrid:not(#_) { grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); }
+}
+/* der Pfeil am Ende einer Zeile ist lesbar */
+.shell .content .kf-item-z-klick > .kf-spring { color: var(--tx-muted); opacity: 1; }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel + .table-scroll { margin-top: .75rem; }
+@media screen and (min-width: 641px) {
+  .shell .content label:not(#_) > :is(input, .inp)[data-anker^="lohn.vma.s"] { margin-top: .3125rem; }
+}

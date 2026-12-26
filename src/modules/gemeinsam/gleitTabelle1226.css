@@ -1,0 +1,25 @@
+/* 26.12.2026 · CSS-BUERO : lange Tabelle am Telefon (gleitTabelle1226.js). Eine Zeile je Eintrag, der Name bleibt links stehen, der Rest gleitet. */
+.tbl.gleit-tbl, .gleit-tbl > .tbl { width: 100%; }
+@media screen and (max-width: 620px) {
+  .shell .content :is(.table-scroll, .tbl-wrap):not(#_):has(> .tbl.gleit-tbl), .shell .content .table-scroll.gleit-tbl:not(#_) { max-height: none; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; border-radius: .75rem; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) { width: max-content; min-width: 100%; max-width: none; border-collapse: separate; border-spacing: 0; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) > :is(thead, tbody, tfoot) > tr > :is(th, td) { padding: .5rem .75rem; vertical-align: middle; white-space: nowrap; font-size: .875rem; line-height: 1.25rem; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) > thead > tr > th { font-size: .75rem; line-height: 1rem; font-weight: 600; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) > tbody > tr > td { min-height: 2.75rem; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) > :is(thead, tbody, tfoot) > tr > :first-child:not([colspan]) { position: sticky; left: 0; z-index: 1; width: 9.5rem; min-width: 9.5rem; max-width: 9.5rem; padding-inline-start: .75rem; white-space: normal; overflow-wrap: break-word; box-shadow: 1px 0 0 var(--linie-weich); }
+  /* ein langer Satz in einer Zelle bricht um, statt die Zeile endlos zu machen */
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) > tbody > tr > td:has(> :is(small, .muted, p, div)) { white-space: normal; min-width: 9rem; max-width: 16rem; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) td :is(.linkbtn, .edp-del, .icon-btn) { min-width: 2.75rem; min-height: 2.75rem; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) td :is(.inp, select, .datum-feld) { min-width: 7rem; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) > tbody > tr > td[colspan] { white-space: normal; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) > tbody > tr > :first-child { hyphens: auto; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_):not(#_):not(#_) > :is(tbody, tfoot) > tr > :first-child .wchip { text-wrap: balance; }
+  .shell .content :is(.tbl.gleit-schmal, .gleit-schmal > .tbl):not(#_):not(#_) > :is(thead, tbody, tfoot) > tr > :first-child:not([colspan]) { width: 6.25rem; min-width: 6.25rem; max-width: 6.25rem; white-space: nowrap; text-align: start; }
+  /* eine kleine Eingabe in der Zeile bleibt eine Zeile */
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_):not(#_) > tbody > tr > td:has(.kf-lt-akt) { max-width: none; white-space: nowrap; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_):not(#_) td .kf-lt-akt { display: flex; flex-flow: row nowrap; align-items: center; gap: .75rem; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_):not(#_) td .kf-lt-akt > label { display: inline-flex; flex: none; flex-direction: row; align-items: center; gap: .375rem; width: auto; margin: 0; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_):not(#_) td .kf-lt-akt > button { flex: none; width: auto; min-width: max-content; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_):not(#_) td .datum-feld { flex: none; width: 9.75rem; min-width: 9.75rem; }
+  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_):not(#_) td .kf-lt-akt :is(.inp.w-menge) { width: 5rem; min-width: 5rem; }
+}

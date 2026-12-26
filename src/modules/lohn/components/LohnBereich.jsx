@@ -18,7 +18,7 @@
 // ============================================================
 import { leerSatz } from "../../../lib/planUngelesen.js"; import { klickZeile } from "../../gemeinsam/barrierefrei.js"; import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { dateiAusgeben } from "../../../lib/dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
-import { NUR_SUIVI_ROLLEN } from "../rechte.js";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import "../rundeLohn1226.css"; import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { useContext } from "react"; import { geltungFrisch } from "../lohnMonatQuelle.js"; import { nurNachtrag } from "../lohnAusgleich.js"; import { lohnMonatWunsch } from "../monatWunsch1223.js"; import MonatRuhig from "./MonatRuhig1223.jsx"; import { ausgleichPlatz, kategorienPlatz, monatPlatz } from "../lohnGeteilt1223.js"; import { MonatGeteiltKontext, monatGeteiltProps } from "./monatGeteilt.js"; import { lohnSegmentStart, lohnSegmentMerken } from "../lohnSegmentMerken.js";   // P28 (lohn:monat_geteilt) ; P32 (lohn:segment_merken)
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; import { FIX_GROS1, ausgabeGelungen, monatNachbarn, einmal, imFilet } from "../../../lib/fixGros1.js";   /* gros-1 (08.12) : read_from["stamm:fix_gros1_1208"], AUS = comme avant */ // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Proprietaire 09.11.2026)
@@ -1234,7 +1234,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                place — les sondes lisent le même DOM, et le téléphone lit enfin
                les montants entiers au lieu de les faire défiler colonne à colonne. */
             <div className="tbl-wrap ts-karten" ref={personenRef}>
-              <table className="tbl tbl-karten lohn-tbl">
+              <table className={"tbl" + karten(gezeigteZeilen.length) + " lohn-tbl"}>
                 <thead><tr>
                   <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th>
                   <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
@@ -1833,7 +1833,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
           {!verlauf.rows.length && <div className="hint lohn-leer">{tt("Keine Einsätze für diesen Mitarbeiter.")}</div>}
           {!!verlauf.rows.length && (
             <div className="tbl-wrap ts-karten">
-              <table className={"tbl tbl-karten lohn-tbl" + (agVerlauf ? " verlauf-eng" : "")}>
+              <table className={"tbl" + karten(verlauf.rows.length) + " lohn-tbl" + (agVerlauf ? " verlauf-eng" : "")}>
                 <thead><tr>
                   <th>{tt("Zeitraum")}</th><th className="r">{tt("Einsätze")}</th>
                   <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
@@ -1906,7 +1906,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
           {!detail.length && <div className="hint lohn-leer">{tt("In diesem Monat keine Einsätze.")}</div>}
           {!!detail.length && (
             <div className="tbl-wrap ts-karten">
-              <table className="tbl tbl-karten lohn-tbl">
+              <table className={"tbl" + karten(detail.length) + " lohn-tbl"}>
                 <thead><tr>
                   <th>{tt("Datum · Baustelle")}</th><th>{tt("Funktion")}</th>
                   <th className="r">{tt("Uhrzeit · Netto")}</th><th className="r">{tt("Satz")}</th>
