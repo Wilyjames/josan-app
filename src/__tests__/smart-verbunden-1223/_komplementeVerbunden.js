@@ -42,7 +42,7 @@ export const VERBUNDEN_HOTE = Object.freeze({
    ""
   ],
   [
-   "useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,stammdaten:data.stammdaten,antraege,unterweisungen:props.qualis,drole,allow,view,oeffne:oeffneZiel});});   /* S4-VERBUNDEN 23.12 : la porte du volet « Verbunden », rien n est lu */",
+   "useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,stammdaten:data.stammdaten,antraege,unterweisungen:props.qualis,drole,allow,view,oeffne:oeffneZiel,dispoProfiles:props.dispoProfiles,ich:props.account?.email||\"\",frage:(text)=>{setAssistentStart({text:String(text||\"\"),t:Date.now()});return go(\"assistent\")!==false;}});});   /* S4-VERBUNDEN 23.12 : la porte du volet « Verbunden », rien n est lu */",
    ""
   ],
   [
