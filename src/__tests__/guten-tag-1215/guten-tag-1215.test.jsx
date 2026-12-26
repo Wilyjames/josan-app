@@ -118,7 +118,7 @@ describe("③ AN (entlasten AUS) : la Lage d'aujourd'hui + le seul nœud d'accue
     const aus = (await RENDUS["src/modules/ma-design/MaKopfTor.jsx"](path.join(WURZEL, "src/modules/ma-design/MaKopfTor.jsx"))).split("\n");
     await lade(karte("an"));
     const an = (await RENDUS["src/modules/ma-design/MaKopfTor.jsx"](path.join(WURZEL, "src/modules/ma-design/MaKopfTor.jsx"))).split("\n");
-    expect(an[2]).toMatch(/data-anker="ma-kopf-datum"><span class="ef-ma-gruss" data-anker="entlasten\.ma-gruss"><b class="ef-ma-gruss-t">Guten (Morgen|Tag|Abend), <span class="ef-gruss-name">Linus<\/span><\/b><span class="ef-ma-gruss-tag"><span class="ef-ma-sep"> · <\/span>/);   // onglet Plan
+    expect(an[2]).toMatch(/data-anker="ma-kopf-datum"><span class="ef-ma-gruss" data-anker="entlasten\.ma-gruss"><b class="ef-ma-gruss-t">(?:Guten (?:Morgen|Tag|Abend)|Schöne Nacht), <span class="ef-gruss-name">Linus<\/span><\/b><span class="ef-ma-gruss-tag"><span class="ef-ma-sep"> · <\/span>/);   // onglet Plan
     expect(an[3]).toBe(aus[3]);                                                                // Plan en lecture seule : rien
     expect(an[0]).toBe(aus[0]);                                                                // Heute porte déjà son salut
     expect(an[2].replace(/<span class="ef-ma-gruss" data-anker="entlasten\.ma-gruss">.*?<span class="ef-ma-gruss-tag"><span class="ef-ma-sep"> · <\/span>([^<]*)<\/span><\/span>/, "$1")).toBe(aus[2]);

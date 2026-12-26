@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:557"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:560"
    },
    "schritte": [
     {
@@ -11668,7 +11668,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse de Wily portant un geste",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:344"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:346"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1018"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1021"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:772"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:775"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:793"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:796"
    },
    "schritte": [
     {
@@ -30609,7 +30609,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Buchen » — src/modules/unterkunft/components/KautionSchluessel.jsx:53",
-    "beleg": "src/modules/unterkunft/kautionSchluessel.js:176",
+    "beleg": "src/modules/unterkunft/kautionSchluessel.js:192",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -30617,31 +30617,31 @@
      "geste": "unterkunft.kautionBuchen",
      "profil": "unterkunft",
      "ecran": "KautionSchluessel",
-     "beleg": "src/modules/unterkunft/kautionSchluessel.js:176"
+     "beleg": "src/modules/unterkunft/kautionSchluessel.js:192"
     },
     {
      "geste": "unterkunft.schluesselAusgeben",
      "profil": "unterkunft",
      "ecran": "KautionSchluessel",
-     "beleg": "src/modules/unterkunft/kautionSchluessel.js:177"
+     "beleg": "src/modules/unterkunft/kautionSchluessel.js:194"
     },
     {
      "geste": "unterkunft.protokollAnlegen",
      "profil": "unterkunft",
      "ecran": "KautionSchluessel",
-     "beleg": "src/modules/unterkunft/kautionSchluessel.js:179"
+     "beleg": "src/modules/unterkunft/kautionSchluessel.js:196"
     },
     {
      "geste": "unterkunft.schluesselZurueck",
      "profil": "unterkunft",
      "ecran": "KautionSchluessel",
-     "beleg": "src/modules/unterkunft/kautionSchluessel.js:178"
+     "beleg": "src/modules/unterkunft/kautionSchluessel.js:195"
     },
     {
      "geste": "unterkunft.kautionBuchen",
      "profil": "unterkunft",
      "ecran": "KautionSchluessel",
-     "beleg": "src/modules/unterkunft/kautionSchluessel.js:176"
+     "beleg": "src/modules/unterkunft/kautionSchluessel.js:192"
     }
    ],
    "endSignal": {
@@ -31764,6 +31764,7 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/assistent/alltagWeg1226.js",
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",
@@ -33380,6 +33381,7 @@
   {
    "id": "inventur",
    "dateien": [
+    "src/lib/assistent/alltagWeg1226.js",
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",

@@ -33,6 +33,7 @@ import { useLohnMonat } from "../ablaeufe/lohnSicht.js";
 import { qmInfoAn } from "../../audit/qmInfo.js";
 import { stadtVerlangt } from "../../planspielFassung/vorbereiten/stadtDateien.js";
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
+import HinterStadt from "../../planspielFassung/host/hinterStadt.jsx";   // la ville couvre l'écran : il dort derrière elle (clé planspiel:app_ruht_1223)
 
 const Angekuendigt = faul(() => import("./Angekuendigt1225.jsx"), { still: true });   // clé zwilling:angekuendigt_1225 : ce qui part seul, avec « Einspruch » en un appui
 const Live = faul(() => import("../live/Live1225.jsx"), { still: true });   // clé zwilling:live_1225 : ce qui se passe dans l'app, à la seconde
@@ -222,6 +223,6 @@ export function mitZwillingNeu(Alt, { an = zwillingNeuAn, akteur = verlaufAkteur
     const profil = profilVon(akteur);
     if (!BUERO_PROFILE.includes(profil)) return <Alt {...props} />;
     if (props && props.eingebettet) return <><Alt {...props} /><SpiegelEinmal porten={porten} />{angekuendigtAn() && !zwillingEinsAn() /* la Lage neuve la montre en haut : LageAngekuendigt.jsx */ ? <Angekuendigt key={`an-${profil}`} profil={profil} huelle={inLage} /> : null}<GanzUnten hier erstOffen anker="lage.zwilling-karte" titel="Was dein Zwilling getan hat"><MeinZwillingKarteLive key={profil} profil={profil} porten={porten} /></GanzUnten></>;   // Ordre du Chef, 24.12. : « Was bei dir liegt » (Signale, Vertretung) comme avant ; la carte neuve n'est qu'information, sur une ligne dessous
-    return <MeinZwillingLive key={profil} profil={profil} Alt={Alt} props={props} porten={porten} />;
+    return <HinterStadt><MeinZwillingLive key={profil} profil={profil} Alt={Alt} props={props} porten={porten} /></HinterStadt>;
   };
 }
