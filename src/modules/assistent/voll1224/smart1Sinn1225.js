@@ -1,7 +1,7 @@
 // ZWILLING-SMART-1, 25.12.2026 (ordre du Chef : tous les Aufträge, avec toutes leurs phrases) : der zweite Leser für Zwilling, Koordination, Berichte, Chat, Aufgaben und Einstellungen.
 // smart1Saetze1225.js liest die Form eines Satzes. Dieser hier liest den Sinn : erst werden Mundart und Tippfehler Wort für Wort ins Schriftdeutsche gebracht, dann zählen die Begriffe, nicht ihre Reihenfolge.
 // Heraus kommt der Satz, den die Karte schon versteht, oder eine Frage mit Knöpfen. Im Zweifel `null` : dann lesen die anderen weiter. Hier wird nichts geschrieben.
-import { kern, klarGesagt, KLAR_WORTE } from "./smart1Klar1226.js"; import { txt, alsMuster, klein, maVon, orteIm, abteilungIm, tagLesen, TAGWORT } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { WORT as ABT } from "./schickDas.js"; import { ausNebensatz } from "../ausNebensatz1225.js";
+import { kern, klarGesagt, KLAR_WORTE } from "./smart1Klar1226.js"; import { txt, alsMuster, klein, maVon, orteIm, abteilungIm, TAGWORT } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { WORT as ABT } from "./schickDas.js"; import { ausNebensatz } from "../ausNebensatz1225.js";
 
 const gross = (s) => txt(s).replace(/^\p{Ll}/u, (c) => c.toUpperCase());
 // ---- 1. Wort für Wort ins Schriftdeutsche ------------------------------------------------------------------------
