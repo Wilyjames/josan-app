@@ -9,4 +9,6 @@ export function stadtFensterMelden() { let hier = true; da += 1; ruf(); return (
 /** Kann das Fenster gerade aufgehen ? (zwilling:team_1225 zeigt « Auftrag an Wily » nur dann) */
 export const stadtFensterDa = () => da > 0;
 export function stadtFrageStellen(text, gesprochen = false) { const t = String(text || "").trim(); if (!da || !t) return false; frage = { text: t, gesprochen: gesprochen === true, t: (nr += 1) }; ruf(); return true; }
+/** « Zurück zu Wily » (zwilling:vier_apps_1226) : das Fenster geht wieder auf seinem Gespräch auf, gefragt wird nichts. */
+export function stadtFensterAuf() { if (!da) return false; frage = { text: "", gesprochen: false, t: (nr += 1) }; ruf(); return true; }
 export function stadtFrageWeg() { if (!frage) return; frage = null; ruf(); }

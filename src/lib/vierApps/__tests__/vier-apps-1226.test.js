@@ -73,6 +73,14 @@ describe("die Wege", () => {
     await weiterOeffnen("zwilling", BAU, { von: "smart" }, T); expect(weg[0]).toEqual({ stadt: BAU });
     await weiterBereit(T); weg = []; await weiterOeffnen("smart", BAU, { von: "zwilling" }, T); expect(weg).toEqual([{ view: "lage" }]); expect(reiseFuer("smart").sache).toEqual(BAU);
   });
+  it("zurück zu Wily : sein Fenster geht wieder auf, erst wenn sein Bildschirm steht, und fragt nichts", async () => {
+    vi.useFakeTimers(); try {
+      const auf = vi.fn(async () => true), h = { ...T.host(), view: "lage" }, W = { ...T, host: () => h, wilyAuf: auf };
+      await weiterOeffnen("zwilling", BAU, { von: "wily" }, W); expect(reiseFuer("zwilling").von).toMatchObject({ app: "wily", ueber: "lage" }); h.view = "mein_zwilling"; expect(heim("zwilling", W)).toBe(true);
+      await vi.advanceTimersByTimeAsync(1000); expect(auf).not.toHaveBeenCalled(); h.view = "lage"; await vi.advanceTimersByTimeAsync(1000); expect(auf).toHaveBeenCalledTimes(1);
+      await weiterOeffnen("zwilling", BAU, { von: "team" }, W); heim("zwilling", W); await vi.advanceTimersByTimeAsync(1000); expect(auf).toHaveBeenCalledTimes(1);
+    } finally { vi.useRealTimers(); }
+  });
   it("ein Fall aus Team kommt in denselben Chat zurück ; ein fremder Fall und einer aus Smart nicht", () => {
     const dinge = [{ id: "schicht:2026-12-21:0-0", name: "Schicht" }], sache = { ...BAU, ursache: "niemand", dinge }, leg = (app) => reiseLegen({ app: "zwilling", sache, von: { app, pfad: "/showroom", hoehe: 0, eintrag: null } });
     leg("team"); expect(fallHeim({ dinge: [{ id: "x" }] }, null, T)).toBe(false); expect(fallHeim({ dinge }, null, T)).toBe(true); expect(window.location.pathname).toBe("/showroom"); expect(fallHeim({ dinge }, null, T)).toBe(false); leg("smart"); expect(fallHeim({ dinge }, null, T)).toBe(false);

@@ -44,6 +44,7 @@ export const HAUS_TUEREN = {
   },
   async teamFaden(faden) { (await import("../../modules/dispoteam/logic.js")).dispoTeamOeffnen(faden); },
   async wily(frage) { const { stadtFrageStellen } = await import("../../modules/wilyPlattform1224/stadtFrage.js"); return stadtFrageStellen(frage) === true; },
+  async wilyAuf() { return (await import("../../modules/wilyPlattform1224/stadtFrage.js")).stadtFensterAuf(); },
 };
 
 let stadtRegel = null, stadtTuer = null; const stadtDarf = (drole) => { try { return !stadtRegel || stadtRegel(drole) === true; } catch { return false; } };
@@ -56,7 +57,7 @@ export function weiterDarf(app, roh, T = HAUS_TUEREN) {
 }
 
 export async function weiterOeffnen(app, roh, { von = null, el = null, wort = "", vorher = null } = {}, T = HAUS_TUEREN) {
-  await weiterBereit(T); const s = sacheRein(roh); if (!weiterDarf(app, s, T)) return false; const h = T.host(), stelle = von ? stelleJetzt(von, el) : null, geh = (ziel) => h.oeffne(ziel) !== false; if (vorher) vorher();   // erst merken, wo man steht, dann das Blatt zu
+  await weiterBereit(T); const s = sacheRein(roh); if (!weiterDarf(app, s, T)) return false; const h = T.host(), stelle = von ? { ...stelleJetzt(von, el), ...(von === "wily" && h.view !== SICHT.wily ? { ueber: h.view } : {}) } : null, geh = (ziel) => h.oeffne(ziel) !== false; if (vorher) vorher();   // erst merken, wo man steht, dann das Blatt zu
   try {
     if (app === "zwilling") { reiseLegen({ app, sache: s, von: stelle }); if (await T.stadt(s, { view: h.view, reiter: "", filter: {}, scroll: stelle ? stelle.hoehe : 0 }, T.wer())) return true; reiseWeg(); return false; }
     if (app === "wily") {
@@ -72,7 +73,12 @@ export async function weiterOeffnen(app, roh, { von = null, el = null, wort = ""
 /** In Team gewählt, wem geschrieben wird : sein Chat geht auf, die Wahl verschwindet. */
 export async function fadenWaehlen(reise, faden, T = HAUS_TUEREN) { reiseNachtragen(reise.nr, { faden, wahl: null, satz: "", statt: null }); await T.teamFaden(faden); }
 /** « Zurück zu … ». Die Tür der Stadt wird mit ihrer Regel geholt (weiterBereit) : der Weg zurück wartet nicht. */
-export const heim = (app) => zurueckGehen(app, window, (s) => !!stadtTuer && stadtTuer({ sache: s, haus: HAUS[s.art] }));
+export function heim(app, T = HAUS_TUEREN) {
+  const r = reiseFuer(app), ueber = r && r.von && r.von.app === "wily" ? r.von.ueber : ""; if (!zurueckGehen(app, window, (s) => !!stadtTuer && stadtTuer({ sache: s, haus: HAUS[s.art] }))) return false;
+  if (ueber && T.wilyAuf) fensterAuf(ueber, T); return true;
+}
+/** Wilys Fenster lag über einem Bildschirm : erst wenn der wieder steht, geht es auf (vorher ginge es im Wechsel gleich zu). Geht die Person inzwischen anderswohin, bleibt es zu. */
+function fensterAuf(view, T) { const t0 = Date.now(), uhr = setInterval(() => { const h = T.host(); if (Date.now() - t0 > 8000) { clearInterval(uhr); return; } if (!h || h.view !== view) return; clearInterval(uhr); setTimeout(() => { if ((T.host() || {}).view === view) T.wilyAuf().catch((e) => console.warn("[vier-apps] Wily", e && e.message)); }, 250); }, 100); }
 /** Ein Fall (Dossier) reiste mit einer Sache aus Team oder Wily in die Stadt : zurück in denselben Chat, dieselbe Antwort. Aus Smart geht der eigene Rückweg des Dossiers (josan/dossierPost.js). */
 export function fallHeim(d, wer = null, T = HAUS_TUEREN) {
   const r = T.an() ? reiseFuer("zwilling") : null, id = (l) => ((Array.isArray(l) && l[0]) || {}).id; if (!r || !r.von || r.von.app === "smart" || !d || !id(d.dinge) || id(d.dinge) !== id(r.sache.dinge)) return false;

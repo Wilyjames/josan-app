@@ -60,7 +60,7 @@ function Fenster({ sitz, gehen, onZu, onWeicht = onZu, kontext, beifahrer = null
   const fragen = (text) => { setFrage((f) => ({ text, t: (f ? f.t : 0) + 1 })); insGespraech(); };
   // 25.12 (FONCTIONS-2) : la ville n'a pas su répondre ; la question est posée ici, par-dessus elle. Dite, elle reçoit une réponse dite (AssistentFrage, `gesprochen`).
   const vonStadt = stadtFrage ? stadtFrage.t : 0, zuletztStadt = useRef(0);
-  useEffect(() => { if (!vonStadt || zuletztStadt.current === vonStadt) return; zuletztStadt.current = vonStadt; setFrage((f) => ({ text: stadtFrage.text, t: (f ? f.t : 0) + 1, gesprochen: stadtFrage.gesprochen })); insGespraech(); }, [vonStadt, stadtFrage, insGespraech]);
+  useEffect(() => { if (!vonStadt || zuletztStadt.current === vonStadt) return; zuletztStadt.current = vonStadt; if (stadtFrage.text) setFrage((f) => ({ text: stadtFrage.text, t: (f ? f.t : 0) + 1, gesprochen: stadtFrage.gesprochen })); insGespraech(); }, [vonStadt, stadtFrage, insGespraech]);
   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : une nachricht d'un chat, dite comme on la dirait soi-même ; sa réponse peut y retourner, après un Ja (ChatRueck.jsx)
   const vomChat = chatFrage ? chatFrage.t : 0, zuletztChat = useRef(0), [ausChat, setAusChat] = useState(null);
   useEffect(() => {
