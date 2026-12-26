@@ -18,7 +18,7 @@ import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { aktuellerLeser } from "../v2/anschluss/sicht.js";
-import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
+import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneMedizin, ohneNachweise } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
 import { leiseAn, leiseAus } from "./ketteLeise.js"; import { freigabeMitErsatz } from "./freigabeMit.js";
@@ -117,11 +117,13 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
     {onZurueck ? <button type="button" className="btn-ghost" data-geste="folgen-zurueck" onClick={onZurueck}>{tt("Rückgängig")}</button> : null}
   </div>;
   const blatt = auf && amTelefon();
+  const ungeprueft = ohneNachweise({ gelesen: true, nichtGelesen: sicht.nichtGelesen }), nichtGelesen = ohneMedizin(sicht.nichtGelesen);   // planung:plan_ungeprueft_1226 : derselbe Satz wie in « Smart »
   const satz = <div className="zfg-satz" role="status">
     {fall ? <span className="zfg-fall">{tt(fall)}</span> : null}<span className="zfg-zahl">{sicht.zahl}</span>
     <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.personen ? null : sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}{dazu ? ` ${tt(dazu)}` : ""}</b> : tt(sicht.loesung.satz)}</span>
     {sicht.loesung.personen ? <ul className="zfg-je" data-anker="zwilling.folgen.personen">{sicht.loesung.personen.map((p) => <li key={p.name}><b>{p.name}</b>: {tt(p.text)}</li>)}{sicht.loesung.satz ? <li>{tt(sicht.loesung.satz)}</li> : null}</ul> : null}
     {zwei ? <ol className="zfg-zwei" data-anker="zwilling.folgen.zwei">{zwei.map((x) => <li key={x}>{tt(x)}</li>)}</ol> : null}
+    {ungeprueft ? <span className="zfg-was" data-anker="zwilling.folgen.ungeprueft">{tt(ungeprueft)}</span> : null}
   </div>;
   const detail = auf ? <div className="zfg-auf" data-anker="zwilling.folgen.auf">
     {zeilen.length > 0 && <><h4>{tt("Die Lösung, Schritt für Schritt")}</h4><ul>{zeilen.map((z) => (
@@ -132,7 +134,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
       <li key={t.key} data-bedingung={t.key}><span className="zfg-label">{tt(t.label)}</span><span>{tt(t.text)}</span></li>))}</ul></>}
     {sicht.wer.length > 0 && <><h4>{tt("Wer davon erfährt")}</h4>{sicht.wer.map((t, i) => <p key={i}>{tt(t)}</p>)}</>}
     {sicht.kosten ? <><h4>{tt("Kosten")}</h4><p data-anker="zwilling.folgen.kosten">{tt(sicht.kosten)}</p></> : null}
-    {sicht.nichtGelesen.length > 0 && <p className="zfg-leise">{tt("Nicht gelesen")}: {sicht.nichtGelesen.map((x) => tt(x)).join(", ")}. {tt("Die Rechnung gilt ohne sie.")}</p>}
+    {nichtGelesen.length > 0 && <p className="zfg-leise">{tt("Nicht gelesen")}: {nichtGelesen.map((x) => tt(x)).join(", ")}. {tt("Die Rechnung gilt ohne sie.")}</p>}
     <p className="zfg-leise">{tt("Gerechnet, nicht ausgeführt. Du entscheidest.")}</p>
     {tun}
     {mehr ? <div className="zfg-mehr">{mehr}</div> : null}

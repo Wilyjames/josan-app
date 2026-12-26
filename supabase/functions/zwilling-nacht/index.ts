@@ -77,6 +77,20 @@ Deno.serve(async (req: Request) => {
       return data ? data.value : null;
     },
     tuer: async (keys: string[]) => { const { data, error } = await sb.rpc("kv_tabellen_lesen", { p_keys: keys }); return error ? null : data; },
+    standardwerte: async () => {
+      const { data, error } = await sb.from("standardwerte").select("schluessel,wert").eq("aktiv", true);
+      if (error) throw new Error("standardwerte nicht lesbar: " + error.message);
+      return data || [];
+    },
+    praefix: async (p: string) => {   // le cache de la carte (geo:, route:), par pages de mille
+      const aus: Record<string, unknown> = {};
+      for (let ab = 0; ; ab += 1000) {
+        const { data, error } = await sb.from("app_state").select("key,value").like("key", `${p}%`).order("key").range(ab, ab + 999);
+        if (error) throw new Error("app_state nicht lesbar: " + error.message);
+        for (const z of data || []) aus[z.key] = typeof z.value === "string" ? JSON.parse(z.value) : z.value;
+        if (!data || data.length < 1000) return aus;
+      }
+    },
     planWochen: async () => {
       const { data, error } = await sb.from("plan_wochen").select("tag,monday").not("kopf", "is", null).is("deleted_at", null).order("monday", { ascending: true });
       if (error) throw new Error("plan_wochen nicht lesbar: " + error.message);
