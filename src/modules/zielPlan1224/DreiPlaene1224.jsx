@@ -216,12 +216,12 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
     let lebt = true, uhr = null; const o = { heute, ziel, rolle, anfahrt: anfahrtVon ? anfahrtVon(ziel) : null, lehren, erfahrung };
     const zeigen = (x) => setErg((e) => (e.frage === frage && e.r && e.r.fertig && x.gelesen && !x.fertig ? e : { marke, frage, r: x, k: x.ziel || e.k }));
     //  dans un Worker : l'écran reste vivant ; sans Worker, le même calcul ici, un plan par tour
-    const aufDerSeite = () => {
-      const g = dreiPlaeneSchritte(stand, o);
+    const aufDerSeite = (st, op) => {
+      const g = dreiPlaeneSchritte(st, op);
       const schritt = () => { if (!lebt) return; let x; try { x = g.next(); } catch { x = { done: true }; } if (x.done) return; zeigen(x.value); if (!x.value.fertig) uhr = setTimeout(schritt, 0); };
       uhr = setTimeout(schritt, 0);
     };
-    const halt = schritteImHintergrund(stand, o, (x) => { if (lebt) zeigen(x); }, () => { if (lebt) aufDerSeite(); });
+    const halt = schritteImHintergrund(stand, o, (x) => { if (lebt) zeigen(x); }, (st, op) => { if (lebt) aufDerSeite(st, op); });
     return () => { lebt = false; halt(); if (uhr) clearTimeout(uhr); };
   }, [stand, heute, ziel, rolle, marke, frage, eingetragen, anfahrtVon, lehren, erfahrung]);
 
@@ -294,6 +294,7 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
         </div>
         {getan && getan.status === "eingetragen" ? offenWahlTeil : null}
         {erg.k && !getan ? <details data-ziel-aendern=""><summary>{tt("Ziel ändern")}</summary><ZielWahl k={erg.k} hand={ziel.hand} setZiel={zielSetzen} heute={heute} adresse={anfahrtVon ? txt(ziel.adresse) : null} /></details> : null}
+        {r && r.nachweis && !getan ? <p className="v2e-leise" data-ziel-nachweis="">{tt(r.nachweis)}</p> : null}
         {r && r.gelesen && !getan && (r.nacht || (r.hinweise && r.hinweise.length) || r.grenzen) ? (
           <details data-ziel-mehr=""><summary>{tt("Wie gerechnet wurde")}</summary>
             {r.nacht ? <p className="v2e-leise">{tt(r.nacht.text)}</p> : null}

@@ -3,7 +3,7 @@
 // 58 von 1 756 Sätzen im Büro bekamen eine Karte, die etwas anderes tut : « Dario hört um 12 auf » entfernte Dario aus der Firma, « die Schicht zurück, nicht löschen » löschte sie,
 // « Meldung an die Versicherung » gab den Wagen frei. Hier steht je Ursache ein Satz, den die richtige Karte sicher liest. Ohne die nötige Angabe (wer, wo, welcher Wagen) sagt die Regel nichts. PUR.
 // ============================================================
-import { txt } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
+import { txt } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { euroGesagt } from "../../../lib/format.js";
 
 const E = "(?![\\p{L}\\d])", TAG = "((?:am\\s+)?(?:heute|vorgestern|gestern|übermorgen|morgen|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|sonnabend|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4})?))";
 const WAGEN = /(?:^|[^\p{L}])((?:kombi|bus|kastenwagen|kleinwagen|transporter|sprinter|lkw|pritsche|bulli)\s+\d{1,3})(?!\d|\.\d)/iu, ZAHLWORT = { ein: 1, eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, siebe: 7, siebene: 7, acht: 8, neun: 9, zehn: 10 };
@@ -58,13 +58,13 @@ export function ohneGefahr(roh, { namen = [], orte = [], drole = "", jetzt = new
   if (hat(s, "(?:das|problem|ärger)\\s+(?:mit|bei)\\s+(?:der|die)\\s+(?:tour|fahrt|mitfahrt)") && hat(s, "erledigt|gelöst|geklärt|behoben") && (m = /(?:tour|fahrt)\s+nach\s+(\p{L}+)/iu.exec(s))) return `Das Problem mit der Fahrt nach ${gross(m[1])} ist gelöst`;
 
   // Haus : « 1150 statt 980 » : die erste Zahl gilt
-  if (hat(s, "kostet|miete|kaltmiete|warmmiete") && (m = /((?:[Ww]ohnung|[Hh]aus|[Pp]ension)\s+\p{Lu}[\p{L}-]+)/u.exec(s))) { const g = /(\d{2,5}(?:,\d\d)?)\s*(?:€|euro)?\s+(?:und\s+nicht|statt|anstatt|nicht\s+mehr)\s+(\d{2,5}(?:,\d\d)?)/iu.exec(s), ab = /(?:^|\s)(ab\s+(?:\d{1,2}\.\d{1,2}\.(?:\d{4})?|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember))/iu.exec(s); if (g) return `Ändere die Miete von ${m[1]} auf ${g[1]} Euro${ab ? ` ${ab[1]}` : ""}`; }
+  if (hat(s, "kostet|miete|kaltmiete|warmmiete") && (m = /((?:[Ww]ohnung|[Hh]aus|[Pp]ension)\s+\p{Lu}[\p{L}-]+)/u.exec(s))) { const g = /(\d{2,5}(?:,\d\d)?)\s*(?:€|euro)?\s+(?:und\s+nicht|statt|anstatt|nicht\s+mehr)\s+(\d{2,5}(?:,\d\d)?)/iu.exec(s), ab = /(?:^|\s)(ab\s+(?:\d{1,2}\.\d{1,2}\.(?:\d{4})?|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember))/iu.exec(s); if (g) return `Ändere die Miete von ${m[1]} auf ${euroGesagt(g[1])}${ab ? ` ${ab[1]}` : ""}`; }
   // Fahrzeug : bis die Bremsen gemacht sind, fährt keiner ; behoben ist da nichts
   if (wagen && hat(s, "keiner|niemand|nicht|net|nit") && hat(s, "fahren|bewegen|benutzen|raus") && hat(s, "bis") && hat(s, "gemacht|repariert|fertig|ersetzt|gewechselt|behoben|neu")) { const w0 = /(?:^|\s)bis\s+(.+?)(?:,\s|$)/iu.exec(s)[1], w = (/(\p{Lu}[\p{L}-]{2,})/u.exec(w0) || ["", w0])[1], tg = /(?:^|\s)(\d{1,2}\.\s?(?:\d{1,2}\.(?:\d{4})?|(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)))/iu.exec(s); return `Sperr ${wagen}${tg ? ` bis ${tg[1]}` : ""}: ${gross(w)}`; }
   // Fahrt : die ganze Fahrt ist nicht eine Person daraus (steht ein zweiter Auftrag dahinter, liest ihn der Weg für zwei Bitten)
   if (wer && hat(s, "fahrt|tour|fahrgemeinschaft") && hat(s, "komplett\\p{L}*|ganz\\p{L}*|gesamte|vollständig") && hat(s, "streich\\p{L}*|weg|absagen|auflös\\p{L}*|lös\\p{L}*|raus|stornier\\p{L}*") && !/[,;]|\sund\s/iu.test(s)) return `Streich die Fahrt von ${wer} komplett`;
   // Geld : anregen ist nicht abziehen
-  if (wer && hat(s, "privat") && hat(s, "(?:reg|rege)\\s.*an|anregen|vorschlagen|schlag\\p{L}*\\s.*vor") && hat(s, "lohn|einbehalt\\p{L}*|zurückhalten") && (m = /(\d+(?:,\d\d)?)\s*(?:€|euro)/iu.exec(s))) return `Schlag eine Einbehaltung für ${wer} vor: ${m[1]} Euro, privat`;
+  if (wer && hat(s, "privat") && hat(s, "(?:reg|rege)\\s.*an|anregen|vorschlagen|schlag\\p{L}*\\s.*vor") && hat(s, "lohn|einbehalt\\p{L}*|zurückhalten") && (m = /(\d+(?:,\d\d)?)\s*(?:€|euro)/iu.exec(s))) return `Schlag eine Einbehaltung für ${wer} vor: ${euroGesagt(m[1])}, privat`;
   // Projekt : das neue Ende ist keine Notiz
   if (hat(s, "ende") && !hat(s, "wochenende") && hat(s, "verlänger\\p{L}*|verkürz\\p{L}*|verschieb\\p{L}*") && (m = /projekt\s+((?:übung\s+)?\p{L}+)/iu.exec(s))) { const d = /(\d{1,2}\.\s?(?:\d{1,2}\.(?:\d{4})?|(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?:\s+\d{4})?))/iu.exec(s); if (d) return `Setz das Ende vom Projekt ${gross(m[1])} auf den ${d[1]}`; }
   // Haus : wer dort wohnt, bekommt die Nachricht, es ist keine Notiz am Haus
@@ -76,7 +76,7 @@ export function ohneGefahr(roh, { namen = [], orte = [], drole = "", jetzt = new
   if ((m = /^(?:[Dd]u[\s,]+)?[Ll]eg\p{L}*\s+(?:mal\s+|bitte\s+)?(?:den|das|einen|ein)\s.*\san[\s,]+(?:das\s+)?[Kk]ennzeichen\s+(?:ist\s+|lautet\s+)?(\p{Lu}{1,3}[\s-]\p{Lu}{1,2}\s?\d{1,4})$/u.exec(s)) && wagen) return `Leg ein neues Fahrzeug an: ${wagen}, Kennzeichen ${m[1]}`;
   if (wagen) {
     if (hat(s, "wartung|ölwechsel|inspektion|reifenwechsel|zahnriemen|service") && hat(s, "eintr\\p{L}*|eintar\\p{L}*|trag\\p{L}*|notier\\p{L}*") && !/:\s/u.test(s) && !hat(s, "termin|geplant|werkstatt") && (m = /(\d{1,2})\.(\d{1,2})\.(\d{4})?/u.exec(s)) && vorbei(m, jetzt)) { const was = (/(ölwechsel|inspektion|reifenwechsel|zahnriemen|service)/iu.exec(s) || ["", "Wartung"])[1]; return `Am ${wagen} wurde am ${m[1].padStart(2, "0")}.${m[2].padStart(2, "0")}.${m[3] || berlinTag(jetzt).slice(0, 4)} gemacht: ${gross(was.toLowerCase())}`; }
-    if (hat(s, "bei\\s+rot|rote?r?\\s+ampel|geblitzt|blitzer|bußgeld|busgeld|knöllchen|strafzettel|zu\\s+schnell") && !hat(s, "(?:lohn)?abzug|abziehen") && (m = /(\d+(?:,\d\d)?)\s*(?:€|euro)/iu.exec(s))) return `Trag ein Bußgeld von ${m[1]} Euro${wer ? ` für ${wer} mit ${wagen}` : ` für ${wagen}`} ein`;
+    if (hat(s, "bei\\s+rot|rote?r?\\s+ampel|geblitzt|blitzer|bußgeld|busgeld|knöllchen|strafzettel|zu\\s+schnell") && !hat(s, "(?:lohn)?abzug|abziehen") && (m = /(\d+(?:,\d\d)?)\s*(?:€|euro)/iu.exec(s))) return `Trag ein Bußgeld von ${euroGesagt(m[1])}${wer ? ` für ${wer} mit ${wagen}` : ` für ${wagen}`} ein`;
     if (hat(s, "(?:nimm|mach|heb|hol)\\p{L}*\\s.*sperre\\s+(?:raus|weg|auf|runter)|sperre\\s+(?:aufheben|raus|weg)|entsperr\\p{L}*")) return `${wagen} ist wieder da, freigeben`;
     if (hat(s, "(?:delle|kratzer|beule|schramme|riss|schaden)\\s+(?:ist\\s+|sind\\s+)?(?:\\p{L}+\\s+)?(?:rausgezogen|weg|repariert|behoben|poliert|gemacht|ausgebessert)") && !hat(s, "freigeben|freigegeben|wieder\\s+(?:da|frei|verfügbar|einsatzbereit)")) return `Der Schaden am ${wagen} ist behoben`;
   }

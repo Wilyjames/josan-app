@@ -24,3 +24,5 @@ export function bedarfSatz(satz, orte, leute = []) {
   for (const f of FORMEN) { const m = f.exec(x.rest); if (!m) continue; const was = m[1] && m[4] ? null : menge(m[2], m[3]); return was ? `Lege den Bedarf für ${x.ort} an: ${was}${bisWort(m[1] || m[4])}` : null; }
   return null;
 }
+/** Direkt zu Wily gesagt : ohne « noch » und ohne « bis … » behalten die älteren Karten, was sie kennen : ohne Baustelle (« Wir brauchen 5 neue Warnwesten » = PSA bestellen) oder ein einzelnes Stück (« In Musterstadt fehlt 1 Absperrgitter » = Verlust buchen). `b` : der gelesene Bedarf ; ohne ihn, ob der Satz ohne Baustelle zählt. */
+export const bedarfSicher = (satz, b) => { const klar = /(?:^|\s)(?:noch|bis)\s/iu.test(txt(satz)); return b === undefined ? klar : b && (klar || !/ an: 1 /u.test(b)) ? b : null; };

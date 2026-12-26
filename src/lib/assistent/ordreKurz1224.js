@@ -76,7 +76,7 @@ export function ordreKurz(roh, { woerter = null, drole = null, jetzt = new Date(
   const q = String(roh || "").replace(/\s+/g, " ").replace(/^(?:(?:hey\s+)?wily|bitte|mal|also|so)[,\s]+/iu, "").replace(/[\s.!]+$/u, "").replace(/\s+(?:bitte|mal)$/iu, "").replace(/ fur /giu, " für ").trim();
   if (!q || q.split(" ").length > 9 || q.includes(":") && !/\d:\d\d/u.test(q)) return null;
   if (!drole) { for (const [re, bau] of MA) { const m = re.exec(q); if (m) return bau(m); } return null; }
-  const alle = !/^(?:teamleiter|einsatzleiter)$/u.test(drole) && /^(?:sag|schreib|schick)\w*\s+(?:an\s+)?alle[n]?(?:\s+(?:leuten?|mitarbeitern?|kollegen))?\s+(?!(?:in|im|auf|am|bei|von|vom|aus|die|der|den|das|ihre?n?|bescheid|eine?|abrechnung\w*|nachricht|plan|lohn\w*|dass)\b)(\S+\s+.+)$/iu.exec(q);
+  const alle = !/^(?:teamleiter|einsatzleiter)$/u.test(drole) && /^(?:sag|schreib|schick)\w*\s+(?:an\s+)?alle[n]?(?:\s+(?:leuten?|mitarbeitern?|kollegen))?\s+(?!(?:in|im|auf|am|bei|von|vom|aus|die|der|den|das|ihre?n?|bescheid|eine?|abrechnung\w*|nachricht|plan|lohn\w*|dass|teamleiter\w*|bauleiter\w*|fahrer\w*)\b)(\S+\s+.+)$/iu.exec(q);
   const kann = /^wer\s+(?:kann|macht)\s+(?:als\s+)?bahn\s?über\s?gang(?:sposten)?(?:\s+(?:machen|arbeiten))?\??$/iu.exec(q); if (kann) return "Wer kann als Bahnübergangsposten arbeiten?";
   if (alle && !/\?/u.test(q)) return `Schick allen eine Nachricht: ${alle[1][0].toUpperCase()}${alle[1].slice(1)}`;   // « sag alle morgen keine arbeit » : à toute la maison ; chez qui mène une équipe, l'équipe
   if (FRAGE.test(q) || NEIN.test(q)) return null;

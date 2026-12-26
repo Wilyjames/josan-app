@@ -151,3 +151,9 @@ export function oderNeu(liste, f) {
   const da = new Set((((f || {}).vorschlaege) || []).flatMap((v) => [v && v.ersetzen, v && v.frage, v && v.text]).concat((((f || {}).chips) || []).flatMap((v) => [v && v.frage, v && v.text])).filter(Boolean).map((s) => klein(String(s)).replace(/[\s.?!]+$/u, "")));
   return (liste || []).filter((s) => !da.has(klein(String(s)).replace(/[\s.?!]+$/u, "")) && !da.has(klein(sagbar(s)).replace(/[\s.?!]+$/u, "")));
 }
+/** MA-1 26.12 (voll1224/maLeser1226.js) : die besten Lesarten eines Satzes, jede schon durch die Türen geschickt ; leer, solange der Leser lädt. */
+export function lesarten(roh, { drole = null, jetzt = new Date(), woerter = null, lies }) {
+  const t = String(roh || "").trim(); if (!trainiertAn(!drole) || !t || t.startsWith("⇢") || NOTFALL.test(t)) return []; if (!leser || typeof leser.klassen !== "function") { trainiertLaden(); return []; }
+  try { const k = leser.klassen(t, { drole, woerter }); if (!k.length || k[0].id === "nix") return []; return leser.trainiert(t, { drole, jetzt, woerter, klar: schriftdeutsch(t, jetzt), zu: ganzerSatz(t, { drole, jetzt, woerter }) }).filter((x) => x.ruf || nichtsErfunden(x.satz, t, { woerter, jetzt })).map((x) => ({ ...x, ...(!x.ruf && x.verliert && /^ma-f\d+$/u.test(x.id) ? { ruf: `⇢${x.id} ${t}` } : {}) /* « Welcher Sakra ist morgen bei uns? » : das « morgen » geht mit */, erste: x.id === k[0].id, wort: k[0].sicher, vor: k[0].sicher - (k[1] ? k[1].sicher : 0), passt: passt(x, t) })).filter((x) => x.passt !== "nein").map((x) => durch(x, lies)).filter((x) => x.tuer === "ja").map(merke); } catch { return []; }
+}
+export const gleichLesen = (a, b) => (leser && leser.gleich ? leser.gleich(a, b) : a === b);
