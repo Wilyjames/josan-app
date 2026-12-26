@@ -72,7 +72,7 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | Z3 | 1585f780c5511e70b8429182b908ca6526f70404 (dans le 67) | Sakra-Kanal sans réseau : le mot part tout seul plus tard | allumées | rien |
 | MA-3 | 90f642626e59b1c2c4c24c2ce847ac7557c9819a (dans le 67) | « wegen Kran » n'est plus « krank », dangers mieux lus | — | rien |
 | Z1 | 4585b5b9a62e41b529d542db835ca13aaed23b8d (dans le 67) | « Leg ein Dossier an » ouvre le bon Dossier | — | le voir dans l'app |
-| Z0 | 85e8f3a92183b05633ce944c6093ae1127c43d6b (dans le 67) | le lecteur entraîné parle avant la règle | `josan:wily_leser_vorn_1226`, TEST d'abord | son mot : passé Z0 |
+| Z0 | 85e8f3a92183b05633ce944c6093ae1127c43d6b (dans le 67) | le lecteur entraîné parle avant la règle | `josan:wily_leser_vorn_1226`, TEST d'abord | **vert : 16 964, 0 rouge** ; aussi contenu dans MA-1 fb6948d4811, ne pas poser deux fois |
 | MA-1 | fb6948d48119720a56ec5e2d764d45f6d705a3b7 `c4/wily-trainiert-1225` | app Mitarbeiter : réponses directes 619 → 970 sur 1 777 | la même clé | réunion : conflits connus avec LOTS-RESTES (`unterwegs.js`, `AssistentFrage.jsx`) |
 | SMART-1 | 3c10fe54dac0ae9fa967ff1f8be860299ac65456 `c4/zwilling-smart-1-1224` | cartes justes ; répare le rouge « Winterjacke » du 66 | — | **vert, prêt** |
 | S1 | c23698ba533167264329dc9834f9d60b0c2f99bd `c4/s1-gespraech-1226` | Wily suit une conversation ; « die Hälfte der Überstunden » reste la moitié | — | prêt (rouge motor-id-1217 du 66) |
@@ -82,6 +82,8 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | A4 | 6fd15144838b52393146bf61f1c42a8124fdb87a `c4/a4-zug66-1226` | trois classes neuves (Angebot, Diagramm, Gerät abmelden), accident | — | deux tiers de la série ; suite 2396425d6dd `c4/a4-halb-1226` |
 | S5 | 5e1e887674ebfa7869ae2f83193d7390c8179114 `c4/s5-zug65` | 117 fausses cartes connues → 18 | — | grande suite, 10 060 phrases |
 | LOTS-RESTES | 290d35dc3c11de7b8de4fdc622537d5ab27151b8 `c4/restes-65-1226` | registres de lecture propres, réunit MA-3 | — | grande série et construction sur ce sha |
+| SMART-2 | 453e4b6eadbff5cfd01b274fc45558bf30ae4b4b `c4/zwilling-smart-2-1224` | lot 79 : dans Team, toucher « Uhrzeit » couvrait tout l'écran, réparé ; nombres justes dans Smart | — | grande série non rejouée ; se réunit avec LOTS-VILLE 6323843515f sans conflit, 4 conflits contre le 66 seul (passé, partie 7) |
+| CSS-BUERO | ac89f571e5205280e1506f469a1b5dbe75410320 `c4/buero-lage7-1226` | Lage : les sept dimensions comptent pareil partout | — | **conflit avec SMART-1 47f8d2eb0d4 et FONCTIONS-1 c6319528838** (`LageNeu.jsx`, `lageListe.js`) : réunir à la main, règle dans son passé partie 3 ; suite entière non jouée |
 
 ### 5 c. La ville (un seul train, par LOTS-VILLE)
 | Fenêtre | sha | Quoi | Ce qui manque |
@@ -106,6 +108,8 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | Z2 | c0cf4af6af4291ae5e984a3da6cd948a416e6b0d `c4/z2-halb-1226`, f4894e87135a43af76f8de1bc99db4410e51b12b `c4/z2-fragen-halb-1226` | vitesse étape 2 ; questions d'argent | but 300 ms pas atteint ; réunion avec le 66 |
 | Z4 | 631bad5ebd4d75eaa379fb879d012059ae382696 `c4/z4-halb-1226` | Smart, Radar : toutes les affaires avec délai et geste ; clé `smart:radar_1226` | essais, 390, disparition en 7 s au lieu de 3 |
 | K7 | 6a13899bde9 (dans le 67) | clé `fehler:lese_tuer_1226`, TEST d'abord | son passé |
+| CSS-BUERO | f65116c3e51683900073fb9ccf0f72b57ebfbbc9 `c4/css-buero-halb-1226` | style des cinq cartes « Vorschlag » | essais, css-kritisch, deux cartes à voir |
+| Z0 | 632115677291aeb4e1e0d8295481d45740efb05c `c4/z0-halb-1226` | une question parle dès 0,70 : 486 → 552 justes sur 941 | un essai à adapter, 735 questions, grande série |
 
 ### 5 e. Rouges déjà dans le 66 (ce n'est pas ton lot)
 `motor-id-1217` ③ (migration 20261226011200 à donner à LOTS-RESTES) ; `smart1-sechs-1226` « Winterjacke » (réparé par SMART-1 3c10fe54dac et LOTS-RESTES) ; `m3-fix-tranche1-1208` (3) ; `lauf4/leser-anker-uebertragen` ⑪ ; `lauf4/un-trou-de-motif…` ④ ; `start-app-teile-1224/app-teile` ④ ; `modul-band-1213` ; `band-handeln-1213` ; `ukn-bedarf` ⑧ (essai vieux).
@@ -125,7 +129,7 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | 1 | **SMART-2** | dimension Zwilling ; mêmes nombres partout | `eineLage` dans Smart, Team et Wily |
 | 1 | **JUMEAU-1** | film, Leitstand D, base du Leitstand | mesure avec gestes, trois fois |
 | 1 | **JUMEAU-2** | dimension Kette ; Leitstand F (Zeitleiste) | série large de la Kette, puis Zeitleiste |
-| 1 | **CSS-BUERO** | aspect premium, Leitstand et sept dimensions | son passé, partie 5 |
+| 1 | **CSS-BUERO** | aspect premium, Leitstand et sept dimensions | image d'ensemble du Leitstand (ordre du 26.12., pas commencé), puis réunir la Lage |
 | 1 | **A5** | démarrage au réseau faible | finir `c4/a5-halb-1226` |
 | 1 | **SMART-1** | dimension Assistent | passe large sur 47f8d2eb0d4 |
 | 1 | **SMART-4** | Ziel, plans, nachweise | réparation Material/PSA |
