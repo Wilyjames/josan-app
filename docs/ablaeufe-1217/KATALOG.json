@@ -2667,12 +2667,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -2761,12 +2761,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -3077,12 +3077,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -3247,7 +3247,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
@@ -3351,12 +3351,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanSendenZeile — src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:73",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3492,12 +3492,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5505,12 +5505,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan › Plan senden",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -5597,12 +5597,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan › Plan senden",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -7355,7 +7355,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic — Team · Sakra-Kanal (TeamSakra) — src/modules/maTeamB2/TeamSakra.jsx:21",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7363,12 +7363,12 @@
      "geste": "maTeamB2.sakraKanalSenden",
      "profil": "mitarbeiter",
      "ecran": "Team · Sakra-Kanal",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122"
     }
    ],
    "endSignal": {
     "was": "nachricht message au canal Sakra / LN-Management",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -7391,7 +7391,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Gelesen & verstanden » — Team · Schwarzes Brett (TeamBrett) — src/modules/maTeamB2/TeamBrett.jsx:38",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:148",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7399,18 +7399,18 @@
      "geste": "maTeamB2.aushangBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:148"
     },
     {
      "geste": "maTeamB2.aushangBestaetigungZuruecknehmen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:155"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:anschlaegeRepository.lesungZuruecknehmen (aucun signal hors écran)",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:155",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -7431,7 +7431,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "evenement:plan_gesendet · « Plan an alle senden » — Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:139",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7439,12 +7439,12 @@
      "geste": "projekte.planLvGlockeSenden",
      "profil": "einsatzleiter",
      "ecran": "Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:139"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:notificationsRepository.sendeAlle (planGesendetMelden → planLvMelden, src/modules/zwillingRegler/q5t7/planLv.js:119, sous zwilling:q5_t7_1213) (aucun signal hors écran)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:139",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -8113,7 +8113,7 @@
    ],
    "endSignal": {
     "was": "Mitteilung envoyée + Verlauf sakra_angeschrieben",
-    "beleg": "src/modules/ln/hooks.js:888"
+    "beleg": "src/modules/ln/hooks.js:889"
    },
    "weiter": [
     "D2.ln.einreichung"
@@ -8312,7 +8312,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "LN accepté sans RE (needsRe) ou Rechnung du registre non attribuée",
-    "beleg": "src/modules/ln/hooks.js:213"
+    "beleg": "src/modules/ln/hooks.js:214"
    },
    "schritte": [
     {
@@ -8336,7 +8336,7 @@
    ],
    "endSignal": {
     "was": "rechnr + RE au plan + Verlauf re_gesetzt / rechnung_*",
-    "beleg": "src/modules/ln/hooks.js:873"
+    "beleg": "src/modules/ln/hooks.js:874"
    },
    "weiter": [
     "D2.ln.zahlungseingang"
@@ -15978,7 +15978,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1226"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1227"
    },
    "schritte": [
     {
@@ -16017,7 +16017,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "un coût hors des Abteilungen est saisi par le statistiker (écran statkosten)",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1513"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1514"
    },
    "schritte": [
     {
@@ -16209,7 +16209,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "nouvelle position de coût (state:statistik.eigeneKosten, state:verwaltung, state:fuhrpark, Kraftstoff, Material, Unterkunft) qui reçoit un Vorschlag de Baustelle",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:417"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:418"
    },
    "schritte": [
     {
@@ -16264,7 +16264,7 @@
    "weitere_ereignisse": [
     {
      "art": "eingabe",
-     "was": "clic — Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:446 et :499 « Vorschlag annehmen »)",
+     "was": "clic — Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:447 et :499 « Vorschlag annehmen »)",
      "beleg": "src/lib/befehle.metier.js:273",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.befehle.kosten"
@@ -16288,7 +16288,7 @@
    "ereignis": {
     "art": "signal",
     "was": "une facture sortante apparaît au registre (rechnreg) avec un Leistungszeitraum lu automatiquement (Vorschlag)",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:764"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:765"
    },
    "schritte": [
     {
@@ -16306,7 +16306,7 @@
     {
      "geste": "statistik.rechnungZeitraumSetzen",
      "profil": "statistiker",
-     "ecran": "RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:741",
+     "ecran": "RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:742",
      "beleg": null
     }
    ],
@@ -16388,13 +16388,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Statistiker constate des imputations fausses (modèle changé, Baustelle mal choisie) — écran Kosten-Zuordnung",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:636"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:637"
    },
    "schritte": [
     {
      "geste": "statistik.zuordnungenZuruecksetzen",
      "profil": "statistiker",
-     "ecran": "ZuordnungTab src/modules/statistik/components/StatistikBereich.jsx:396",
+     "ecran": "ZuordnungTab src/modules/statistik/components/StatistikBereich.jsx:397",
      "beleg": null
     }
    ],
@@ -23447,7 +23447,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Erfolgreiches „Plan an alle senden“ im Wochenplan (PlanSendenKnopf ruft sendungMelden und planGesendetMelden nach ok === true).",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153"
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154"
    },
    "schritte": [
     {
@@ -26424,13 +26424,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Ein Profil mit Lohnsätzen öffnet die Rentabilität; der Dépôt läuft ohne Geste nach dem Ladefenster.",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:371"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:372"
    },
    "schritte": [
     {
      "geste": "statistik.lohnkostenHinterlegen",
      "profil": "lohn",
-     "ecran": "src/modules/statistik/components/StatistikBereich.jsx:371",
+     "ecran": "src/modules/statistik/components/StatistikBereich.jsx:372",
      "beleg": "src/modules/statistik/lohnkosten.js:188"
     }
    ],
@@ -31764,6 +31764,7 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/assistent/alltagWeg1226.js",
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",
@@ -32707,6 +32708,7 @@
     "src/lib/assistent/gesprochenMehr.js",
     "src/lib/assistent/gesprochenSieben1224.js",
     "src/lib/assistent/regeln/rest.js",
+    "src/lib/assistent/regeln/sprache.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/woerterbuch1224.js",
@@ -33380,6 +33382,7 @@
   {
    "id": "inventur",
    "dateien": [
+    "src/lib/assistent/alltagWeg1226.js",
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",
@@ -33683,6 +33686,7 @@
     "src/lib/assistent/gesprochenMehr.js",
     "src/lib/assistent/gesprochenSieben1224.js",
     "src/lib/assistent/regeln/rest.js",
+    "src/lib/assistent/regeln/sprache.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/woerterbuch1224.js",

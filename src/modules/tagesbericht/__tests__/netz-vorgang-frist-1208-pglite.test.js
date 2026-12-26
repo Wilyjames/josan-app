@@ -24,6 +24,7 @@ import process from "node:process";
 import crypto from "node:crypto";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
+import { spaeter1224 } from "./_spaeter1224.js";
 
 const J = (x) => JSON.stringify(x);
 const M_VE = "20261208020500_netz_vorgang_eindeutig.sql";
@@ -443,6 +444,7 @@ describe("⑥ inverses", () => {
       await H.aus(k);
     }
     for (const m of [M_DF, M_MZ, M_FM, M_VE]) await W.exec(inv(m));
+    await spaeter1224(W);
     const alle = [...KORPUS.VE, ...KORPUS.FM, ...KORPUS.MZP, ...KORPUS.DF];
     expect((await H.eins(KOERPER(alle))).r).toEqual((await HB.eins(KOERPER(alle))).r);
     for (const f of ["netz_vorgang_eindeutig_an()", "netz_frist_mindest_an()", "tagesbericht_mein_profil_schritte_an()", "netz_dossier_vorgaenger_lage()"]) {

@@ -323,7 +323,7 @@ describe("⑥ règles du dépôt", () => {
     // AppZwilling : une seule ligne complétée (l.123, et l'import l.38), aucune ajoutée
     const a = basis(`${VZ}/AppZwilling.jsx`).split("\n"), b = lies(`${VZ}/AppZwilling.jsx`).split("\n");
     expect(b.length).toBe(a.length);
-    expect(b.map((x, i) => (x === a[i] ? null : i + 1)).filter(Boolean)).toEqual([38, 53, 123]);   // 53 : dokumentTypen, un autre lot (24.12)
+    expect(b.map((x, i) => (x === a[i] ? null : i + 1)).filter(Boolean)).toEqual([38, 53, 123, 180]);   // 53 : dokumentTypen, un autre lot (24.12) ; 180 : « lädt » distingué de « leer » dans la Bilanz (0a905987ee5, 25.12)
     expect(b[122].endsWith(a[122].trim() + "   // hotfix:wochenplan_karten_1215 : AN, UNE carte calme (les Ausfälle dessous) ; AUS, la suite d aujourd hui")).toBe(true);
   });
 

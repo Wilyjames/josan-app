@@ -10,6 +10,8 @@ const L = [
   ["lnb", "Ach übrigens, der Dario Beispiel hat mir den Nachweis von gestern für Beispielhausen Bf grad über WhatsApp geschickt, der ist also da", /geschickt von Dario Beispiel$/u],
   ["chefin", "Wer seine Maßnahme schon längst hätte erledigen sollen, kriegt jetzt bitte einen kleinen Schubs von dir, und zwar alle", /überfälligen Maßnahmen$/u],
   ["chefin", "I han geschtern für dr Kaschtawaga 2 neie Scheibawischer kauft, 38 Euro 90, dätsch des bei de Ausgaba nei?", /^Trag Kosten ein: 38,90 Euro für Scheibawischer, Kastenwagen 2, am 23\.12\.2026$/u],
+  ["chefin", "Sag dem Enno, er soll seinen Nachweis von Modellingen nochmal geradeziehen, da fehlt die Pause", /^Verlang eine Korrektur am Leistungsnachweis Modellingen Hbf: Fehlt die Pause$/u],
+  ["lnb", "Also das, was der Enno Sandmark da für Musterstadt Gbf am Dienstag eingereicht hat, nehm ich so nicht an, die Stunden sind viel zu hoch, gib ihm das zurück", /^Gib den Leistungsnachweis Musterstadt Gbf vom 22\.12\.2026 zurück: Die Stunden sind viel zu hoch$/u],
   ["lnb", "In Beispielhausen Bf können unsere Leute heute nicht loslegen, weil das Gleis nicht gesperrt wurde, das soll der Auftraggeber schwarz auf weiß von uns kriegen", /^Bereite eine Meldung an den Auftraggeber für Beispielhausen Bf vor: .*nicht gesperrt wurde$/u],
 ];
 it("jeder Satz kommt mit seinen Angaben an", () => { for (const [d, s, soll] of L) { const r = lies(s, d); expect(r.art, `${s} → ${r.ziel}`).toBe("karte"); expect(r.satz, s).toMatch(soll); } });

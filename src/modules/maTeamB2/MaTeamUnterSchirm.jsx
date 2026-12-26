@@ -13,7 +13,7 @@ import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFI
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
 import { maSakraAnsicht } from "./maSakraAnsicht.js";
 import { useSakraKanal } from "../ln/hooks.js"; import { FADEN_SAKRA, anhangFehlerText, fadenAnhangAblegen, textFuerDatei } from "../chat/teamAnhang1225.js";
-import TeamBrett from "./TeamBrett.jsx";
+import TeamBrett from "./TeamBrett.jsx"; import { NUR_MITLESEN, rufMerker } from "../ln/sakraTuer1226.js";
 import { maBrettAnsicht } from "./maBrettAnsicht.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { frage } from "../../lib/frage.js";
@@ -111,14 +111,15 @@ function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck, 
   const ungelesen = k.bilanz ? k.bilanz.ungelesen : 0;
   const { alsGelesen } = k;
   // Ouvrir le canal le marque lu — c'est une écriture : jamais en viewAs.
-  useEffect(() => { if (!nurLesen && ungelesen > 0) alsGelesen().catch(() => {}); }, [nurLesen, ungelesen, alsGelesen]);
+  const gefragt = useRef(false), [ruf] = useState(rufMerker), nurMitlesen = !!k.nurMitlesen;   // 26.12 (ln:sakra_schreibt_1226) : un appel à l'ouverture dit aussi si ce compte peut écrire ; la clé de l'envoi survit à une panne
+  useEffect(() => { if (!nurLesen && (ungelesen > 0 || (k.tuer && !gefragt.current))) { gefragt.current = true; alsGelesen().catch(() => {}); } }, [nurLesen, ungelesen, alsGelesen, k.tuer]);
   const sendetRef = useRef(false);   // t-mateam revue : verrou synchrone — deux Entrée rapides n'envoient qu'une fois (pas de clé d'idempotence côté canal)
   const onSenden = async (t) => {
     if (nurLesen) { setHinweis(NUR_LESEN_SENDEN); return; }
     try {
       await einmalSenden(sendetRef, async () => {
         setLaeuft(true);
-        try { const d = datei ? await fadenAnhangAblegen(FADEN_SAKRA, datei) : null; await k.senden(t.trim() || (datei ? textFuerDatei(datei) : ""), d ? { dateien: [d] } : {}); setText((jetzt) => brouillonNachSenden(t, jetzt)); setDatei(null); setHinweis(null); }   /* t-mateam PR-ma-c-07 */
+        try { const d = datei ? await fadenAnhangAblegen(FADEN_SAKRA, datei) : null; await k.senden(t.trim() || (datei ? textFuerDatei(datei) : ""), { ...(d ? { dateien: [d] } : {}), ...(k.tuer ? { clientRequestId: ruf.fuer(t, datei) } : {}) }); ruf.fertig(); setText((jetzt) => brouillonNachSenden(t, jetzt)); setDatei(null); setHinweis(null); }   /* t-mateam PR-ma-c-07 */
         finally { setLaeuft(false); }
       });
     } catch (e) { setHinweis((datei && anhangFehlerText(e)) || "Senden fehlgeschlagen. Bitte erneut versuchen."); }
@@ -126,7 +127,7 @@ function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck, 
   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : im Büro das Fenster « Wily », ohne Namen anderer (Sakras lesen mit) ; in der App fragt die Person nur für sich, für alle wird nichts vorgeschlagen
   const fragen = drole ? (chatFensterDa() ? chatFrageStellen : null) : onWily;
   const wily = !fragen || nurLesen ? null : (n) => { const l = ansicht.nachrichten, i = l.indexOf(n); fragen({ text: n.text, von: n.wer || "", am: n.am, vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).filter((x) => x.text).map((x) => ({ text: x.text, von: x.wer || "", am: x.am })), chat: ansicht.name, ...(drole ? { mitarbeiter: "" } : {}), senden: drole ? async (t) => { await k.senden(t); return true; } : null }); };
-  return <TeamSakra onWily={wily} datei={datei} onDatei={setDatei} ansicht={ansicht} text={text} laeuft={laeuft} hinweis={hinweis} nurLesen={nurLesen}
+  return <TeamSakra onWily={wily} datei={datei} onDatei={setDatei} ansicht={ansicht} text={text} laeuft={laeuft} hinweis={nurMitlesen ? null : hinweis} nurLesen={nurLesen} nurMitlesen={nurMitlesen ? NUR_MITLESEN : null}
     onText={setText} onSenden={onSenden} onZurueck={onZurueck} />;
 }
 

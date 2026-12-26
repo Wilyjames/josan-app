@@ -1,7 +1,7 @@
 // S2, 25.12.2026 (zweite Prüfung von Z0, 960 Sätze, 318 daneben) — WAS GEMEINT IST, WENN KEIN BEFEHL VORN STEHT. « bruno fährt kombi 4 ab montag », « bus fünfe is fertig », « elif ab januar 18,75 »,
 // « frist nummer 12 eine woche weiter » : der Satz wird zu dem Auftrag, den ein Geste schon liest. Hier entscheidet und schreibt niemand : Rechte, Prüfungen, Karte und Ja bleiben beim Geste.
 // Eine Regel greift nur, wenn sie ALLES hat (Person, Sache, Wert) ; sonst bleibt der Satz, wie er war (« ok, aber erst ab dienstag » ist keine ganze Genehmigung). Für alle Profile dieselben Regeln. PUR.
-import { euroGesagt } from "../../../lib/format.js";
+import { allesGesagt } from "./nichtsVerloren1226.js"; import { euroGesagt } from "../../../lib/format.js";
 import { MEHR, VORNE, frageKlar } from "./klartextMehr1225.js"; import { MODUL_REGELN } from "../../../lib/assistent/regeln/index.js"; import { txt, klein, maVon, orteIm, orteImSatz, tagLesen, alsMuster } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { schriftdeutsch, zahlen, mundart, tageKlar, zahlwort, wagenKlar } from "./klartextWorte.js"; import { berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js"; import { DREI, postenWorte } from "./klartextDrei1225.js"; import { VIER } from "./klartextVier1225.js"; import { FUENF } from "./klartextFuenf1225.js"; import { LN_KLAR } from "./klartextLn1225.js";
 
 const D = "\\d{2}\\.\\d{2}\\.\\d{4}", WT = "(?:heute|übermorgen|morgen|gestern|vorgestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)", W = "(?:Kastenwagen|Kleinwagen|Kombi|Bus) \\d{1,2}|XX-?UE \\d+|[A-ZÄÖÜ]{1,3}-[A-Z]{1,2} \\d{1,4}", G = "\\d+(?:[.,]\\d+)?";
@@ -126,9 +126,11 @@ export function genauer(roh, { jetzt = new Date() } = {}) {
   return klein(s) === klein(q) ? null : s;
 }
 /** Der Satz als klarer Auftrag, oder `null`. S5 : ein Auftrag in Schriftdeutsch, den eine Karte schon liest, bleibt, wie er ist ; sonst helfen auch VORNE und MEHR (klartextMehr1225.js). */
-export const klartext = (roh, z) => lauf(z && z.ordre && klein(mundart(txt(roh))) === klein(txt(roh)) && z.ordre(txt(roh)) ? [...MODUL_VOR, ...LN_KLAR, ...FUENF, ...DREI, ...VIER, ...R, ...MODUL_REGELN] : [...MODUL_VOR, ...LN_KLAR, ...FUENF, ...VORNE, ...DREI, ...VIER, ...R, ...MEHR, ...MODUL_REGELN], roh, z);
+/** A4 26.12 : welcher Leser den Satz auch schrieb, er nennt alles, was gesagt wurde (nichtsVerloren1226.js). */
+export const klartext = (roh, z) => allesGesagt(klartextRoh(roh, z), roh, z || {});
+const klartextRoh = (roh, z) => lauf(z && z.ordre && klein(mundart(txt(roh))) === klein(txt(roh)) && z.ordre(txt(roh)) ? [...MODUL_VOR, ...LN_KLAR, ...FUENF, ...DREI, ...VIER, ...R, ...MODUL_REGELN] : [...MODUL_VOR, ...LN_KLAR, ...FUENF, ...VORNE, ...DREI, ...VIER, ...R, ...MEHR, ...MODUL_REGELN], roh, z);
 /** Dieselben Regeln für einen Satz, den ein Geste schon nähme : nur die, die ein falsch gelesenes Wort richtigstellen (klartextDrei1225.js, drittes Feld). */
-export const klartextVor = (roh, z) => lauf(DREI_VOR, roh, z);
+export const klartextVor = (roh, z) => allesGesagt(lauf(DREI_VOR, roh, z), roh, z || {});
 const MODUL_VOR = MODUL_REGELN.filter((r) => r[2]), DREI_VOR = [...MODUL_VOR, ...LN_KLAR, ...DREI, ...VIER].filter((r) => r[2]);
 /** « am Donnerstag nächste Woche », « nächste Woche Montag » : der Tag der nächsten Woche, nicht der nächste solche Tag (am Donnerstag gesagt, war es sonst heute). ZWILLING-SMART-4 25.12 */
 const TAGE7 = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], N_W = "(?:in\\s+(?:der\\s+)?|der\\s+)?nächste[nr]?\\s+woche", T7 = `(${TAGE7.join("|")})`;

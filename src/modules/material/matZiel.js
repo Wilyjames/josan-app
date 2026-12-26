@@ -9,7 +9,7 @@
 import { schalterAn } from "../../lib/schalterKarte.js";
 
 export const MAT_ZIEL_SCHALTER = "fuhrpark:glocke_lot3_1205";
-const SEGMENTE = new Set(["miete"]);
+const SEGMENTE = new Set(["miete", "bestand"]);
 
 export function matZielAn() { try { return schalterAn(MAT_ZIEL_SCHALTER) === true; } catch { return false; } }
 
