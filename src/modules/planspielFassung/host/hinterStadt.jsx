@@ -20,12 +20,11 @@ function halten(r, el, oben) {
   return aus;
 }
 
-export function hinterStadt(Inner) {
-  function HinterStadt(props) {
-    const verdeckt = useTeil() === STADT && an(), platz = useRef(null), stand = useRef(null);
-    useEffect(() => teilHoeren(() => { if (teilLesen() !== STADT || !an() || stand.current || !platz.current) return; const el = platz.current.firstElementChild, r = el && rolle(el); stand.current = [r, el, r ? el.getBoundingClientRect().top : 0]; }), []);   // avant que l'écran ne se replie
-    useLayoutEffect(() => { if (verdeckt || !stand.current) return undefined; const [r, el, oben] = stand.current; stand.current = null; return r && el.isConnected ? halten(r, el, oben) : undefined; }, [verdeckt]);
-    return <div ref={platz} style={{ display: "contents" }}><Activity mode={verdeckt ? "hidden" : "visible"}><Inner {...props} /></Activity></div>;
-  }
-  return HinterStadt;
+function Dahinter({ children }) {
+  const verdeckt = useTeil() === STADT, platz = useRef(null), stand = useRef(null);
+  useEffect(() => teilHoeren(() => { if (teilLesen() !== STADT || stand.current || !platz.current) return; const el = platz.current.firstElementChild, r = el && rolle(el); stand.current = [r, el, r ? el.getBoundingClientRect().top : 0]; }), []);   // avant que l'écran ne se replie
+  useLayoutEffect(() => { if (verdeckt || !stand.current) return undefined; const [r, el, oben] = stand.current; stand.current = null; return r && el.isConnected ? halten(r, el, oben) : undefined; }, [verdeckt]);
+  return <div ref={platz} style={{ display: "contents" }}><Activity mode={verdeckt ? "hidden" : "visible"}>{children}</Activity></div>;
 }
+/** Autour de l'écran qui vit derrière la ville (MeinZwillingTor.jsx) */
+export default function HinterStadt({ children }) { return an() ? <Dahinter>{children}</Dahinter> : children; }
