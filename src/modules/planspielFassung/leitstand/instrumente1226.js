@@ -126,3 +126,12 @@ export function eineLage(lage, offen) {
   const ok = Array.isArray(lage.ok) ? lage.ok.filter((s) => !weg.has(s.d)) : Math.max(0, n - rot.length - gelb.length);
   return { ...lage, rot, gelb, ok, n };
 }
+
+/** Was der Rechner offen findet, als Liste für eineLage. Eine Stelle für App und Seite: die Stunden seines Wochenziels und, was er nicht zählen kann, weil weder Person noch Funktion eingetragen ist.
+ *  ziel: seine Antwort auf { art: "ziel", zid: "woche" }; kern: { welt, eo, wk, jetzt }. Nicht gelesen: null, nie eine leere Liste. */
+export function offeneListe(ziel, kern) {
+  if (!ziel || !ziel.gelesen || !Array.isArray(ziel.stunden) || !kern || !kern.welt) return null;
+  const eo = kern.eo || {}, liste = (x) => (Array.isArray(x) ? x : []), nr = (id) => (eo[id] == null ? -1 : eo[id]), W = kern.welt, da = new Set(liste((W.personal || {}).zuteilungen).map((q) => q.engagementId));
+  const ohneFn = liste(W.engagements).filter((e) => String(e.engagementId).startsWith(kern.wk + "|") && !liste(e.posten).length && !da.has(e.engagementId) && e.segment && e.segment.bis > kern.jetzt).map((e) => ({ d: nr(e.engagementId), bn: e.baustelle, von: e.segment.von, bis: e.segment.bis, gr: "niemand eingeteilt, Funktion fehlt" }));
+  return [...ziel.stunden.filter((x) => x.off > 0).map((x) => ({ d: nr(x.id), bn: x.bn, von: x.von, bis: x.bis, gr: x.art === "fahrzeug" ? "Fahrzeug fehlt" : "Person fehlt" })), ...ohneFn].sort((a, b) => a.von - b.von);
+}
