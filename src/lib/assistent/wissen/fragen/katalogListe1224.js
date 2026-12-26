@@ -16,7 +16,7 @@ const LIEST = [["person", /istPerson|leuteDer|f\.person/], ["baustelle", /istOrt
 const beispiel = (s) => themaSatz(s, { P: "Max Muster", F: "Bus 5", B: "Bahnhof Muster", K: "Kunde Muster", J: "Projekt Muster", H: "Haus Muster", M: "Handlampe" });
 /** Themen ohne Satz im Katalog : so fragt man sie. */
 const SO_FRAGT_MAN = {
-  "plan-f50": ["Wann ist das nächste Mal Nachtschicht?", "Wie viele Leute sind nächste Woche nachts draußen?", "An welchem Tag im Januar arbeiten die meisten?", "Wie viele Tage am Stück arbeitet Max Muster?", "Wo fehlen am Wochenende noch Leute?", "Um wie viel Uhr geht es morgen in Musterstadt los?"],
+  "plan-f50": ["Wann ist die nächste Nachtschicht?", "Wie viele Leute sind nächste Woche nachts draußen?", "An welchem Tag im Januar arbeiten die meisten?", "Wie viele Tage am Stück arbeitet Max Muster?", "Wo fehlen am Wochenende noch Leute?", "Um wie viel Uhr geht es morgen los?"],
   "lohn-f23": ["Wie hoch ist der Nachtzuschlag in Prozent?", "Bei wem ist kein Stundensatz eingetragen?", "Wann hat Max Muster zuletzt mehr Geld bekommen?", "Hat noch jemand einen Stundensatz unter 16 Euro?", "Wie viele Tage Verpflegungspauschale je Mann?"],
   "lohn-f24": ["Wer hat mehr als 48 Stunden in der letzten Woche gemacht?", "Passen bei Max Muster die gearbeiteten Stunden zu den geplanten?", "Wer hat an den Stunden von Max Muster etwas geändert?"],
   "lohn-f25": ["Läuft bei Max Muster noch die Lohnfortzahlung oder zahlt schon die Krankenkasse?", "Wie viele Urlaubstage sind bei Max Muster im Dezember bezahlt?"],

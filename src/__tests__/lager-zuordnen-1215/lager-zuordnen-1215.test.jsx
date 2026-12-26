@@ -108,6 +108,7 @@ const SEIT_BEDARF = [
   ["      planNamen: p.planNamen, kandidaten: p.kandidaten, regel: p.regel,", "      planNamen: p.planNamen, kandidaten: p.kandidaten, regel: p.regel, ...(p.abTag ? { abTag: p.abTag } : {}),"],
   ['import { clean } from "../../lib/format.js";', 'import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";'],
   ['import { clean } from "../../lib/format.js";', 'import { clean } from "../../lib/format.js"; import { schalterAn } from "../../lib/schalterKarte.js"; import { berlinDatum, berlinTag } from "../../lib/dates.js";'],   // 24.12 : la même ligne, depuis que l'Abgleich nomme aussi la Baustelle et le jour
+  ['import { clean } from "../../lib/format.js";', 'import { clean } from "../../lib/format.js"; import { schalterAn } from "../../lib/schalterKarte.js"; import { berlinDatum, berlinTag, dayDate } from "../../lib/dates.js";'],   // 25.12 : la même ligne, avec dayDate (le jour du Kasten)
 ];
 const SEIT_ABGLEICH = [
   ["`${tt(\"verfügbar\")} ${mengeMitEinheit(z.verfuegbar, z.einheit)}`", "`${tt(\"reicht\")} · ${tt(\"danach noch\")} ${mengeMitEinheit(z.verfuegbar, z.einheit)}`"],

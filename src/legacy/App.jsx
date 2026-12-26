@@ -256,7 +256,7 @@ import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSet
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
 import { planSchreibenTuer } from "../lib/assistent/planTuer.js"; import { mitArbzgTor, antragTuer, ANTRAG_TUER_ARTEN } from "../modules/assistent/handelnTueren.js"; import { vorgabeFuer } from "../modules/assistent/antragVorgabe.js";   // SMART JA5 v2 (12.11) : aperçu ArbZG avant le oui, juge de T37 (josan.arbzg_tor ET planung:arbzg_streng) ; formulaire Urlaub à oui (josan.handeln) ; AUS = rien ne change
-import { useWoerterbuch, useBilanzWochen, useDossiers } from "../modules/smart/hooks.js";
+import { useWoerterbuch, useBilanzWochen, useDossiers } from "../modules/smart/hooks.js"; import { woerterbuchDarf } from "../modules/smart/woerterbuchRepository.js";
 // 08.10.2026 · Wortlaut 455, lot C — « Was hat Josan verhindert ? » dans la Lage
 // (avec sa photo hebdomadaire), les chaînes et les variantes de la Lage, le
 // tiroir de Josan sur l'écran courant, et le retour d'un ordre de plan
@@ -660,7 +660,7 @@ const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementVie
 // mot pour mot le raisonnement écrit par W7 au pied de `verwaltung/index.js` ;
 // l'export du barrel a donc été retiré au moment du câblage (voir ln/index.js).
 const LnDossier=faul(()=>import("../modules/ln/components/LnDossier.jsx"));
-const MaChatSchichten=faul(()=>import("../modules/chat/components/MaChatSchichten.jsx")); const AlleMitarbeiterKanal=faul(()=>import("../modules/chat/components/AlleMitarbeiterKanal.jsx")); const TeamMaB1=faul(()=>import("../modules/maTeamB1/TeamMaB1.jsx")); import { teamAlt } from "../modules/maTeamB1/teamSchalter.js"; import { wilyFadenAn } from "../modules/wilyTeam1224/schalter.js";   /* 24.12 : « Frag Wily » dans Team (clé team:wily_faden_1224, AUS) */ import { WilyGast } from "../modules/wilyTeam1224/buero/WilyGast.jsx";   /* 25.12 : le même dans le Team du bureau (clé team:wily_buero_1225, AUS) */
+const MaChatSchichten=faul(()=>import("../modules/chat/components/MaChatSchichten.jsx")); const AlleMitarbeiterKanal=faul(()=>import("../modules/chat/components/AlleMitarbeiterKanal.jsx")); const TeamMaB1=faul(()=>import("../modules/maTeamB1/TeamMaB1.jsx")); import { teamAlt } from "../modules/maTeamB1/teamSchalter.js"; import { wilyFadenAn, wilyBueroWelt } from "../modules/wilyTeam1224/schalter.js";   /* 24.12 : « Frag Wily » dans Team (clé team:wily_faden_1224, AUS) */ import { WilyGast } from "../modules/wilyTeam1224/buero/WilyGast.jsx";   /* 25.12 : le même dans le Team du bureau (clé team:wily_buero_1225, AUS) */
 // 04.09.2026, ronde ABC (A ①, S61) — l'autre côté du même fil de chantier.
 const DispoChatFaeden=faul(()=>import("../modules/chat/components/DispoChatFaeden.jsx"));
 // 12.09.2026 — l'écran de réception du courrier des Mitarbeiter (ordre de Proprietaire).
@@ -1346,7 +1346,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     if(!session){setVerlaufAkteur(null);return;}
     // 10.09.2026 · VT10F-G1-003/004 : `drole` est le CODE que les portes jugent
     // (planung.writeWeek, bestaetigung.antwort) ; `rolle` reste l'étiquette du journal.
-    if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter",drole:"mitarbeiter",maId:account?.mitarbeiter_id||(tranche1Fix()?(()=>{const t=((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).filter(m=>m&&gleicherName(m.name,session.name));return t.length===1?t[0].id:"";})():(maByName(data?.stammdaten,session.name)||{}).id)||""});/* R3.3 27.10.2026 Inhaber : la maId de la SESSION (erklaerungAbgeben), jamais celle d un appelant */
+    if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter",drole:"mitarbeiter",maId:account?.mitarbeiter_id||(tranche1Fix()?(()=>{const t=((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).filter(m=>m&&gleicherName(m.name,session.name));return t.length===1?t[0].id:"";})():(maByName(data?.stammdaten,session.name)||{}).id)||"",...(account&&account.role&&account.role!=="mitarbeiter"?{kontoRolle:account.role}:account&&account.role&&!account.mitarbeiter_id?{kontoOhneAkte:true}:{})});/* 26.12.2026 : le compte réel sous la session MA (refusVorab1218.js, MA_KONTO). R3.3 27.10.2026 Inhaber : la maId de la SESSION (erklaerungAbgeben), jamais celle d un appelant */
     else setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||dispoName(account?.email,dispoProfiles,null),
       rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||"",...(akteurMaIdAn()?{maId:account?.mitarbeiter_id||""}:{})});void dossierPutzen(verlaufAkteur());   /* T44 C8 (verdict CTRL 21nn) : le compte de bureau porte sa fiche — même source que la session MA — DERRIÈRE `verlauf:akteur_ma_id`, AUS = l'acteur d'avant */
   },[session,account,dispoProfiles,data?.stammdaten]);
@@ -6005,7 +6005,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
             l'Administrator accepte ou refuse, tous lisent. */}
         {view==="assistent"&&<div data-anker="katalog.tor"><KatalogSchirm profil={drole} onOeffnen={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)} onFrage={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}{view==="assistent"&&(istAdmin(drole)||drole==="chefin")&&(()=>{try{return schalterAn("josan:wily_lernt_1224")===true;}catch{return false;}})()&&<div data-anker="wily-lernt.tor"><WilyLerntSchirm drole={drole} welt={{data}}/></div>}
         {view==="assistent"&&istAdmin(drole)&&<div data-anker="woerterbuch.tor"><WoerterbuchSchirm liste={smartWb.liste}
-          nurLesen={false}
+          nurLesen={!woerterbuchDarf(drole)}
           onAnnehmen={async(id)=>{const r=await smartWb.annehmen({id,rolle:drole,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht angenommen"),"err");}}
           onAblehnen={async(id,grund)=>{const r=await smartWb.ablehnen({id,rolle:drole,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole,grund});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht abgelehnt"),"err");}}/></div>}
         {view==="abweichungen"&&<div data-anker="abweichungen.tor"><NkRegister drole={drole}
@@ -6161,7 +6161,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
           onDossier={(x)=>{setJosanTiroir(false);setSmartDossier(x&&x.id?x.id:null);}}
           onLage={()=>{setJosanTiroir(false);go("lage");}}
           onGanz={()=>{setJosanTiroir(false);go("assistent");}}>{wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}{view==="showroom"&&<WilyGast wily={wily}/>}</div>);
-      const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki={kiUmschreiben} sprache={LANG} meldungen={smartMeldungen.list}
+      const wily=(mehr=null)=>(<AssistentFrage {...mehr} {...wilyBueroWelt(menueWelt,smartAufschuebe)} ki={kiUmschreiben} sprache={LANG} meldungen={smartMeldungen.list}
             kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},akte:eigeneAkte({mitarbeiterId:props.account?.mitarbeiter_id,email:props.account?.email,mitarbeiter:data?.stammdaten?.mitarbeiter||[]}),kontoId:(props.account&&props.account.id)||null,
               schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
             welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null,bewertungEreignisse:notationAssistent.bewertungEreignisse}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,

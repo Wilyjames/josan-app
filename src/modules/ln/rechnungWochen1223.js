@@ -56,6 +56,8 @@ export function registerZuerst(zeilen, rechnreg) {
 }
 /** Pour qui répond sur une Baustelle (Josan) : les Kästen un à un, comme si la ligne « leer » n'existait pas. */
 export const kaestenVon = (liste) => (Array.isArray(liste) ? liste.flatMap((x) => (x && x.alle) || [x]) : liste);
+/** Jede Woche einzeln, auch die in einer Zeile « 6 ältere Wochen » : wer nach einem Monat fragt oder zählt, braucht jede (Z2, 26.12.2026). */
+export const wochenEinzeln = (liste) => { const l = kaestenVon(liste); return Array.isArray(l) ? l.flatMap((x) => (x && Array.isArray(x.wochen) && x.wochen.length ? x.wochen.map((w) => ({ ...x, id: w.id, tag: w.tag, zaehlt: 1, wochen: undefined })) : [x])) : l; };
 
 /** « KW 45 » ou « 12 ältere Wochen » : le début de la phrase d'une ligne, là où l'écran n'a que peu de place. Rien pour une autre phrase. */
 export const wocheKurz = (ursache) => (/^(KW \d+(?=:)|\d+ ältere (?:Wochen|Kästen))/.exec(s(ursache)) || [""])[0];

@@ -258,7 +258,7 @@ const ALLTAG_MA = [...maMehr({ B, Z, ZEIT: WANN_MEHR }),
   B(`mit wem (?:hab|habe|hatte|war|bin) ich${ZEITEN}(?: zusammen)? (?:gearbeitet|dienst|schicht|eingeteilt|eingeplant|unterwegs|da)`, Z("ma-f17", "$1")),   // FONCTIONS-2, 25.12. : le passé garde « mit wem »
   B(`(?:mit wem arbeite(?:te)? ich|wer arbeitet${ZEITEN} mit mir|wer ist${ZEITEN} (?:mit mir )?(?:im|in meinem) team|wer ist mein team)${ZEITEN}(?: zusammen)?`, Z("ma-f17", "$1$2$3")),
   B(`welche[s]? (?:auto|fahrzeug|wagen) (?:habe|fahre|nehme|bekomme) ich${ZEITEN}`, Z("ma-f18", "$1")),
-  B("(?:wann habe ich(?: wieder| das nächste mal| mal| als nächstes)* frei|wann ist mein(?: nächster)? freier tag)", Z("ma-f19")),
+  B("(?:(?:wann|an welchen tagen|welche tage) habe ich(?: wieder| das nächste mal| mal| als nächstes)* frei|wann ist mein(?: nächster)? freier tag)", Z("ma-f19")), B(`(?:wann|an welchen tagen|welche tage) (?:habe|hab|bin) ich${ZEITEN}(?: noch| mal| wieder)* frei${ZEITEN}`, Z("ma-f1", "frei$1$2")),   // 26.12 (ZWILLING-SMART-4) : mit einem Zeitraum die freien Tage darin
   B(`(?:welche adresse hat|wie (?:ist|lautet) die adresse von|wo (?:ist|liegt)) (?:meine|meiner) (?:nächste |nächsten |neue )?baustelle${ZEITEN}`, Z("ma-f20", "$1")),
   B(`(?:wer ist${ZEITEN} (?:mein|der) (?:ansprechpartner|bauleiter)(?: auf (?:der|meiner) baustelle)?|wen rufe ich auf (?:der|meiner) baustelle an)${ZEITEN}`, Z("ma-f20", "$1$2 ansprechpartner")),
 ];
@@ -380,12 +380,13 @@ export function reinerSatz(roh, woerter = null) {
 /** Les règles d'abord ; puis le sujet lu par idées (themaWahl1224.js) quand il est sûr : aucune règle n'a parlé, ou elle n'a fait que recopier la phrase. Un ordre n'est jamais lu ici. */
 export function schriftlich(gesagt0, woerter = null, drole = null) { const s = schriftlichFrei(gesagt0, woerter, drole); return drole ? katalogFest(gesagt0, s, drole) : s; }   // S5 25.12 : der Satz des Katalogs, Wort für Wort, bleibt in seinem Bereich
 function schriftlichFrei(gesagt0, woerter = null, drole = null) {
-  let text = wochenWort(gesagt0);   // « einundfünfzigste Kalenderwoche » → KW 51
+  let text = String(wochenWort(gesagt0) ?? "").replace(/(^|\s)sicherungs\s+(aufsicht|posten)(?!\p{L})/giu, "$1Sicherungs$2");   // « einundfünfzigste Kalenderwoche » → KW 51
   if (/^⇢[a-z]+-f\d+ /.test(String(text || ""))) return text;   // A5 25.12 : schon gelesen ; ein zweites Mal gelesen bekam « ⇢unt-f2 doppelt … » eine andere Frage davor
   text = reinerSatz(text, woerter);
   if (drole) { const e = !KATALOGSATZ().has(` ${flach(text).replace(/[^a-z0-9]+/g, " ").trim()} `.trim()) && eigeneFrage(text, woerter, drole); if (e) return e; }   // A5 25.12 : Fahrt, Unterkunft, Kraftstoff, Lohn (freieSaetzeHaus1225.js)
   if (drole === "lohn") { const l = lohnKurzFrage(text, woerter, drole); if (l) return l; }   // A5 25.12 : der Lohn, nach dem Thema des Satzes ; bei der Geschäftsführung erst nach den genauen Sätzen
   text = zeitWorte(drole ? ohneArtikel(text, woerter) : text, woerter); const roh = text, f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `, opt = { woerter, ma: !drole, drole }, frei = !(BEFEHL.test(f) && !/\?\s*$/.test(roh)) && !auftragAmEnde(roh) && !KATALOGSATZ().has(f.trim());
+  if (drole && /^ (?:welche|was fur) (?:gultigen? )?(?:nachweise?|scheine?|qualifikationen) (?:hat|besitzt) (?!wer |noch |keine?)/.test(f) && !/ (?:nicht|noch keinen?|fehl\w*|ablauf\w*|abgelaufen\w*) /.test(f) && phraseLesen(roh, woerter).arten.has("P")) return `⇢pers-f31 ${roh}`;   // K7 26.12 : die Nachweise dieser Person, nicht nur « ist planbar » (Wily schlägt den Satz selbst vor)
   if (drole && /^ wie viele stunden (?:sind|haben|stehen)(?: wir)?(?: in)? dieser? woche (?:geplant|im plan) $/.test(f)) return `⇢plan-f11 ${roh}`;   // COORD2 : die Stunden der Woche kommen aus dem Wochenplan, nicht vom Zwilling
   const r0 = nachRegeln(text, woerter, drole), r = (drole && nameMitZeit(r0) && mitZeitstueck(roh, (q) => nachRegeln(q, woerter, drole))) || r0;   /* MA-1 25.12 : « sind über die Feiertage alle Schichten besetzt » : das Zeitstück ist kein Name */ const fremd = !!drole && !!(woerter && (woerter.personen || []).length) && (fremderName(r, woerter) || fremderMensch(r, woerter)) && !phraseLesen(roh, woerter).arten.has("J"), vor = frei && !fremd && themaZiel(roh, opt, VORRANG); if (/^⇢plan-f15 〔[^〕]* (?:AG|GmbH|KG|SE|OHG)〕/i.test(r)) return r;
   if (drole && /^⇢lohn-f14\b/.test(r) && /\b(?:(?:die|je|pro|in der)\s+stunde|stundenlohn)\b/iu.test(roh)) return r.replace("⇢lohn-f14", "⇢lohn-f17 satz");   // MA-1 24.12 : « was verdient Max die Stunde » : der Satz, nicht der Monat

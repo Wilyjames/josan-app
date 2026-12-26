@@ -28,6 +28,7 @@
 // ============================================================
 import { lot11Zeilen, LOT11 } from "../../../modules/lohn/__tests__/_a5Lot11.js";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { vorKarten } from "../../../__tests__/c4-gardes-1223/_kartenVorher1226.js";   // CSS-BUERO 26.12 : lange Listen gleiten am Telefon
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -498,7 +499,7 @@ const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").repl
 describe("⑥ garde d'invariance de la paie (condition de la coordination)", () => {
   const nurKlasse = (von, bis, lesen) => {   // la règle : une ligne au plus par fichier, et hors className/commentaire, celle de `von`
     for (const rel of JSX) {
-      const b = git("show", `${von}:${rel}`).split("\n"); const roh = lesen(rel), p = (bis === "pointe" ? heim(rel, roh) : roh).split("\n");
+      const b = git("show", `${von}:${rel}`).split("\n"); const roh = lesen(rel), p = (bis === "pointe" ? heim(rel, vorKarten(roh)) : roh).split("\n");
       expect(p.length, `${rel} (${von} → ${bis}) : même nombre de lignes`).toBe(b.length);
       const anders = p.map((l, i) => (l !== b[i] ? i : -1)).filter((i) => i >= 0);
       expect(anders.length, `${rel} (${von} → ${bis}) : une seule ligne change`).toBeLessThanOrEqual(1);

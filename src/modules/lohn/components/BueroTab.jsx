@@ -7,7 +7,7 @@
 //  Baustelle | Büro | Gesamt — trois colonnes, jamais fusionnées.
 //  Accessible : Lohn, GF, Admin — et Einsatzleitung en LECTURE (Bloc 15).
 // ============================================================
-import { Fragment, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { Fragment, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx"; import { dateiAusgeben } from "../../../lib/dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -674,7 +674,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                devient une carte nommée. `.tbl` et l'ordre des colonnes restent
                intacts — seules la forme et le nom des cellules changent. */
             <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
-              <table className="tbl tbl-karten lohn-tbl"><thead><tr>
+              <table className={"tbl" + karten(eintraege.length) + " lohn-tbl"}><thead><tr>
                 <th>{tt("Datum")}</th><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
                 <th>{tt("Notiz")}</th><th>{tt("Erfasst von")}</th><th>{tt("Validiert")}</th><th className="no-print" />
               </tr></thead><tbody>
@@ -980,7 +980,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 pour une erreur de calcul. */}
             <div className="hint">ℹ {RUNDUNG_HINWEIS}</div>
             <div className="table-scroll ts-karten">
-              <table className="tbl tbl-karten lohn-tbl"><thead><tr>
+              <table className={"tbl" + karten(zeilen.length) + " lohn-tbl"}><thead><tr>
                 <th>{tt("Mitarbeiter")}</th>
                 <th className="r">{tt("Baustelle (h)")}</th><th className="r">{tt("Baustelle (€)")}</th>
                 <th className="r">{tt("Büro (h)")}</th><th className="r">{tt("Büro (€)")}</th>

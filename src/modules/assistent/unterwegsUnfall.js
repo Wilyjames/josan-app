@@ -10,7 +10,7 @@ import { txt } from "./handelnBueroHilfe.js"; import { notfallStufe, notfallLese
 const UNFALL = /\b(?:arbeitsunfall|unfall|verunglückt|verletzt|schwerverletzt|verletzung|blutet|gestürzt|ohnmächtig|bewusstlos|stromschlag|notruf|notarzt|krankenwagen|rettungswagen)\b/iu;
 const SACHE = /\b(?:\p{L}*(?:regeln?|vorschrift(?:en)?|pflicht(?:en)?|gesetz\p{L}*|zeit(?:en)?|frist(?:en)?|pausen?))\b/iu;   // « Die Ruhezeit ist verletzt » n'est pas un blessé
 const KEINER = /\bkein(?:e[nr]?)?\s+(?:\p{L}+\s+)?(?:arbeits)?unfall\b|\b(?:niemand|keiner|nicht|nie)\b.*\bverletzt\b/iu;
-const LISTE = /\bwurden?\s+(?:da\s+|hier\s+|schon\s+)*(?:was|etwas|welche[rsnm]?|einer|einen)\b.*\bgemeldet\b|\b(?:meldungen|bericht)\b|^(?:bitte\s+)?(?:zeig\S*|öffn\S*|such\S*|find\S*|list\S*|gab|gibt|hat|hatte\S*|haben|ist|sind|war\S*|wer|wie|wieviel\S*|wann|wo|warum|welche\S*)\b|\?\s*$|\b(?:statistik|verbandbuch|unfallanzeige|unfallversicherung|berufsgenossenschaft|unfallverhütung|schulung|unterweisung)\b/iu;
+const LISTE = /\bwurden?\s+(?:da\s+|hier\s+|schon\s+)*(?:was|etwas|welche[rsnm]?|einer|einen)\b.*\bgemeldet\b|\b(?:meldungen|bericht)\b|^(?:bitte\s+)?(?:zeig\S*|öffn\S*|such\S*|find\S*|list\S*|gab|gibt|hat|hatte\S*|haben|ist|sind|war\S*|wer|wie|wieviel\S*|wann|wo|warum|welche\S*)\b|\?\s*$|\b(?:statistik|verbandbuch|unfallanzeige|unfallversicherung|berufs\s?genossenschaft|unfallverhütung|schulung|unterweisung)\b|\bschon\s+(?:ein)?mal\b.*\bunfall\b.*\bdabei\s+gewesen\b|\b(?:der|den)\s+letzten?\s+(?:arbeits)?unfall\s+(?:ist|war|wurde|gemeldet)\b/iu;
 const RAT = /^was\b.*\b(?:mach\S*|tun|tue|muss|soll\S*)\b|^wie\s+melde\S*\b/iu;
 const WAGEN = /\b(?:auto|wagen|fahrzeug|bus|transporter|sprinter|lkw|kombi|verkehrsunfall|autounfall)\b/iu;
 

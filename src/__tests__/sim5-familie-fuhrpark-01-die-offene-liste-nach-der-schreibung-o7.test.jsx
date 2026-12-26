@@ -269,7 +269,7 @@ describe("FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste dej
 
     const v = await woerterbuchRepository.vorschlagen({
       wort: "SIM5-O7-Wort", bedeutung: { art: "person", name: "Alice Muster" },
-      von: "Alice Muster", rolle: "chefin" });
+      von: "Alice Muster", rolle: "master" });
     expect(v && v.refus, "la proposition passe la porte des droits").toBeFalsy();
     const id = v.eintrag.id;
 
@@ -279,7 +279,7 @@ describe("FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste dej
     try {
       expect(amSchirm().find((e) => e.id === id).stand, "l etat de depart").not.toBe("angenommen");
 
-      await wb.annehmen({ id, wer: "Alice Muster", rolle: "chefin" });
+      await wb.annehmen({ id, wer: "Alice Muster", rolle: "master" });
       const schirm = amSchirm();   // l instant du repeint
 
       const kalt = await woerterbuchRepository.liste();

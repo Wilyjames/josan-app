@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 589, via une aide : 1351, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 592, via une aide : 1358, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -541,7 +541,9 @@ src/__tests__/w4/w4-rechte-einheit-pglite.test.js
 src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js
 src/__tests__/w4/w4-spiegel-bestaetigungen-material-pglite.test.js
 src/__tests__/w4/w4-spiegel-kaskaden-sentinelle-pglite.test.js
+src/__tests__/wily-lernt-1224/ankommt-sql.test.js
 src/__tests__/wily-lernt-1224/sql.test.js
+src/__tests__/wily-lernt-1224/trainieren-sql-1225.test.js
 src/__tests__/woche-leeren-pglite.test.js
 src/__tests__/wortlaut-532-k14-plan-montag-in-berlin-pglite.test.js
 src/__tests__/wortlaut-532-plan-woche-tabellen-pglite.test.js
@@ -581,6 +583,7 @@ src/modules/notation/__tests__/agenten-phase2-kommunikation-e20-migration-pglite
 src/modules/notifications/__tests__/ma-nicht-stoeren-pglite.test.js
 src/modules/notifications/__tests__/w2-glocke-rueckzug-auch-in-der-tabelle.test.js
 src/modules/planspielFassung/direkt/__tests__/fakten-1223-pglite.test.js
+src/modules/planspielFassung/host/__tests__/ma-gesten-journal-1225-pglite.test.js
 src/modules/projekte/__tests__/m3-lv-db-laden.test.js
 src/modules/signale1216/__tests__/signal-ablauf-1223.test.js
 src/modules/tagesbericht/__tests__/glocke-erneut-pglite.test.js
@@ -776,6 +779,7 @@ src/__tests__/c2-sperre-1223/reihenfolge-pglite.test.js
 src/__tests__/c2-sql-eing-1221/1-eingestellt-real-pglite.test.js
 src/__tests__/c2-sql-eing-1221/2-draehte-ja-pglite.test.js
 src/__tests__/c2-stufe4-1223/abgleich-pglite.test.js
+src/__tests__/c2-stufe4-1223/ablage-pglite.test.js
 src/__tests__/c2-stufe4-1223/abwesenheit-nach-maid-1224-pglite.test.js
 src/__tests__/c2-stufe4-1223/lauf-pglite.test.js
 src/__tests__/c2-stufe4-1223/rappel-pglite.test.js
@@ -1434,6 +1438,7 @@ src/__tests__/t44-mq-profil/p60b-r9-state-buero-pglite.test.js
 src/__tests__/t45/p60b-buero-ma-part-pglite.test.js
 src/__tests__/t45/projektierung-rechte-mesure-pglite.test.js
 src/__tests__/t49-1112/t49-zuruecknehmen-nur-autor-pglite.test.js
+src/__tests__/team-anhang-1225/faden-anhang-pglite.test.js
 src/__tests__/team-chat-t2/t2-fuite-baustelle-faden-pglite.test.js
 src/__tests__/team-chat-t2/t2b-einreichen-bauleitung-pglite.test.js
 src/__tests__/team-chat-t2/t2f-eingaenge-pglite.test.js
@@ -1467,6 +1472,7 @@ src/__tests__/team-serveur-1111/team-serveur-anhang-pglite.test.js
 src/__tests__/team-t2k/anforderungen-fuite-pglite.test.js
 src/__tests__/team-t2k/anforderungen-pglite.test.js
 src/__tests__/team-t2k/zurueckziehen-genau-pglite.test.js
+src/__tests__/team-t2k/zwilling-team-1225-pglite.test.js
 src/__tests__/u-roles-1111/r6-koordination-ein-rollenname-je-entscheid.test.js
 src/__tests__/uebung-1223/absage-einmal-server-pglite.test.js
 src/__tests__/ultra-uploads-1214/uploads-zwilling-pglite.test.js
@@ -1571,6 +1577,7 @@ src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js
 src/__tests__/zwilling-nacht-1224/ersatz-schreibt-pglite.test.js
 src/__tests__/zwilling-nacht-1224/ersatz-server-pglite.test.js
 src/__tests__/zwilling-nacht-1224/frist-minute-pglite.test.js
+src/__tests__/zwilling-nacht-1224/nacht-kette-pglite.test.js
 src/__tests__/zwilling-nacht-1224/nacht-server-pglite.test.js
 src/__tests__/zwilling-nacht-1224/nacht-woche-pglite.test.js
 src/__tests__/zwilling-nacht-1224/teilen-pglite.test.js
@@ -1734,6 +1741,7 @@ src/modules/projekte/__tests__/projektdoku-1214-pglite.test.js
 src/modules/projekte/__tests__/r34-checkliste-abzeichnen-vor-ort-pglite.test.js
 src/modules/projekte/__tests__/r35-akte-anlegen-server-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/c2-ln-ersatz-1223-pglite.test.js
+src/modules/projekte/lnVersand/__tests__/ln-mail-ablage-1226-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/ln-mail-einzeln-1223-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/ln-offenbach-signal-1208-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/ln-versand-vorschau-voll-1212-pglite.test.js
@@ -1892,6 +1900,8 @@ src/modules/verwaltung/__tests__/autopilot-verw-1214-pglite.test.js
 src/modules/verwaltung/__tests__/autopilot-verw-dok-1214-pglite.test.js
 src/modules/verwaltung/__tests__/autopilot-verw-nk-1214-pglite.test.js
 src/modules/zeitbefund/__tests__/d6-ohne-person.test.jsx
+src/modules/zwillingNeu/live/__tests__/live-server-1225-pglite.test.js
+src/modules/zwillingNeu/live/__tests__/live-signal-1225-pglite.test.js
 src/modules/zwillingRegler/__tests__/concept-reste-1213-pglite.test.js
 src/modules/zwillingRegler/__tests__/eine-verteilung-1213-pglite.test.js
 src/modules/zwillingRegler/__tests__/hf1-zeile13-soll-ziele-1213.test.jsx

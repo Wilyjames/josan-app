@@ -6,14 +6,14 @@
 // ============================================================
 import { klartextBreit } from "../../lib/klartextBreit.js"; import { useEffect, useMemo, useRef, useState } from "react";
 // HOTFIX 13.11 : team-b2.css (palette MA + ce qu'elle ne dit pas) est importée par les CONTENEURS (TeamMaB1, harnais __vorschau__) — le Team bureau (KommTeam) monte ce sous-écran sans créer de feuille partagée de plus (MAX_ASSETS 140)
-import TeamGruppe from "./TeamGruppe.jsx";
+import TeamGruppe from "./TeamGruppe.jsx"; import { chatFensterDa, chatFrageStellen } from "../wilyChat1225/post.js";
 import { TeamB2Icon } from "./teamB2Icons.jsx";
 import { useGruppenUmfragen } from "./gruppeUmfragen1226.js"; import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";
 import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFIX 10.11 (Proprietaire : « chez les Mitarbeiter, ça prend toujours l'e-mail ») : noms complets (112400/112500)
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
 import { maSakraAnsicht } from "./maSakraAnsicht.js";
 import { useSakraKanal } from "../ln/hooks.js"; import { FADEN_SAKRA, anhangFehlerText, fadenAnhangAblegen, textFuerDatei } from "../chat/teamAnhang1225.js";
-import TeamBrett from "./TeamBrett.jsx";
+import TeamBrett from "./TeamBrett.jsx"; import { NUR_MITLESEN, rufMerker } from "../ln/sakraTuer1226.js";
 import { maBrettAnsicht } from "./maBrettAnsicht.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { frage } from "../../lib/frage.js";
@@ -99,7 +99,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck, onWily = null })
   );
 }
 
-function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck }) {
+function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck, onWily = null }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
   const drole = (buero && buero.drole) || ""; const name = (drole ? buero.name : me && me.name) || ""; const meId = drole ? "drole:" + drole : (me && me.id) || null;
   const mich = useMemo(() => (drole ? { name, drole } : { name, id: meId, istSakra: true }), [name, meId, drole]);   // HOTFIX 13.11 : `buero` = { name, drole } — le Team du bureau (KommTeam) lit et écrit le canal comme LN-Management ; sans lui, le MA Sakra comme avant
@@ -112,19 +112,23 @@ function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck }
   const ungelesen = k.bilanz ? k.bilanz.ungelesen : 0;
   const { alsGelesen } = k;
   // Ouvrir le canal le marque lu — c'est une écriture : jamais en viewAs.
-  useEffect(() => { if (!nurLesen && ungelesen > 0) alsGelesen().catch(() => {}); }, [nurLesen, ungelesen, alsGelesen]);
+  const gefragt = useRef(false), [ruf] = useState(rufMerker), nurMitlesen = !!k.nurMitlesen;   // 26.12 (ln:sakra_schreibt_1226) : un appel à l'ouverture dit aussi si ce compte peut écrire ; la clé de l'envoi survit à une panne
+  useEffect(() => { if (!nurLesen && (ungelesen > 0 || (k.tuer && !gefragt.current))) { gefragt.current = true; alsGelesen().catch(() => {}); } }, [nurLesen, ungelesen, alsGelesen, k.tuer]);
   const sendetRef = useRef(false);   // t-mateam revue : verrou synchrone — deux Entrée rapides n'envoient qu'une fois (pas de clé d'idempotence côté canal)
   const onSenden = async (t) => {
     if (nurLesen) { setHinweis(NUR_LESEN_SENDEN); return; }
     try {
       await einmalSenden(sendetRef, async () => {
         setLaeuft(true);
-        try { const d = datei ? await fadenAnhangAblegen(FADEN_SAKRA, datei) : null; await k.senden(t.trim() || (datei ? textFuerDatei(datei) : ""), d ? { dateien: [d] } : {}); setText((jetzt) => brouillonNachSenden(t, jetzt)); setDatei(null); setHinweis(null); }   /* t-mateam PR-ma-c-07 */
+        try { const d = datei ? await fadenAnhangAblegen(FADEN_SAKRA, datei) : null; await k.senden(t.trim() || (datei ? textFuerDatei(datei) : ""), { ...(d ? { dateien: [d] } : {}), ...(k.tuer ? { clientRequestId: ruf.fuer(t, datei) } : {}) }); ruf.fertig(); setText((jetzt) => brouillonNachSenden(t, jetzt)); setDatei(null); setHinweis(null); }   /* t-mateam PR-ma-c-07 */
         finally { setLaeuft(false); }
       });
     } catch (e) { setHinweis((datei && anhangFehlerText(e)) || "Senden fehlgeschlagen. Bitte erneut versuchen."); }
   };
-  return <TeamSakra datei={datei} onDatei={setDatei} ansicht={ansicht} text={text} laeuft={laeuft} hinweis={hinweis} nurLesen={nurLesen}
+  // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : im Büro das Fenster « Wily », ohne Namen anderer (Sakras lesen mit) ; in der App fragt die Person nur für sich, für alle wird nichts vorgeschlagen
+  const fragen = drole ? (chatFensterDa() ? chatFrageStellen : null) : onWily;
+  const wily = !fragen || nurLesen ? null : (n) => { const l = ansicht.nachrichten, i = l.indexOf(n); fragen({ text: n.text, von: n.wer || "", am: n.am, vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).filter((x) => x.text).map((x) => ({ text: x.text, von: x.wer || "", am: x.am })), chat: ansicht.name, ...(drole ? { mitarbeiter: "" } : {}), senden: drole ? async (t) => { await k.senden(t); return true; } : null }); };
+  return <TeamSakra onWily={wily} datei={datei} onDatei={setDatei} ansicht={ansicht} text={text} laeuft={laeuft} hinweis={nurMitlesen ? null : hinweis} nurLesen={nurLesen} nurMitlesen={nurMitlesen ? NUR_MITLESEN : null}
     onText={setText} onSenden={onSenden} onZurueck={onZurueck} />;
 }
 
@@ -162,6 +166,6 @@ export default function MaTeamUnterSchirm({ art, id, me = null, buero = null, is
   if (art === "brett") return <BrettSchirm me={me} istSakra={istSakra} nurLesen={nurLesen} jetzt={jetzt} onZurueck={onZurueck} />;
   // viewAs : le canal Sakra ne se lit pas non plus (le hook ne monte jamais) ; le motif à la place.
   if (art === "sakra" && nurLesen) return <NichtInAnsicht onZurueck={onZurueck} titel="Sakra-Kanal" />;
-  if (art === "sakra") return <SakraSchirm me={me} buero={buero} nurLesen={nurLesen} baustelle={baustelle} jetzt={jetzt} onZurueck={onZurueck} />;
+  if (art === "sakra") return <SakraSchirm me={me} buero={buero} nurLesen={nurLesen} baustelle={baustelle} jetzt={jetzt} onZurueck={onZurueck} onWily={onWily} />;
   return null;
 }

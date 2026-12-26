@@ -39,7 +39,7 @@ import { useTeamFuerDich } from "./useTeamFuerDich.js";
 import { gesendetZahl } from "./gesendetGruppen.js";
 import { mitteilungsZeilen } from "./chatsZeilen.js";
 import { useTeamMaChats, useTeamMaHeld } from "./useTeamMaChats.js";
-import { standardFaden, heldMitFuerDich } from "./heldImmer.js";
+import { standardFaden, heldMitFuerDich, sakraHeuteAuf } from "./heldImmer.js";
 import { useTeamPush } from "./teamPush.js";
 import { usePaletteTeam } from "./paletteLaden.js";
 import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
@@ -104,7 +104,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const fadenStart = useRef(startAbteilung && (startAbteilung.konvId || startAbteilung.dispo) ? startAbteilung : null);   // A5 : la cloche « Neue Nachricht » nomme SON fil
   const oeffne = useCallback(async (z) => {
     setFehler("");
-    if (z.art === "alle") return setAnsicht("alle"); if (z.art === "wily") { setWilyFrage(z.frage ? { frage: z.frage, auftrag: z.auftrag || null, ausChat: z.ausChat || null } : null); return setAnsicht("wily"); }
+    if (z.art === "alle") return setAnsicht("alle"); if (z.art === "wily") { setWilyFrage(z.frage || z.ausChat ? { frage: z.frage, auftrag: z.auftrag || null, ausChat: z.ausChat || null } : null); return setAnsicht("wily"); }
     const u = unterSchirmZiel(z, { nurLesen, b2: true });
     if (u && u.gesperrt) { setFehler(tt("In der Ansicht nicht verfügbar")); return; }   // viewAs : le groupe ne s'ouvre pas
     if (u && u.unter) { setUnter(u.unter); return setAnsicht("unter"); }
@@ -213,7 +213,7 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
   const neuEl = neuBlatt && !nurLesen ? <NeuNachrichtBlatt zeilen={zeilen} onClose={() => setNeuBlatt(false)} onWahl={(z) => { setNeuBlatt(false); oeffne(z); }} /> : null;
   // FIX-TEAM 09.11 (A 01:32Z, finesse bureau) : au bureau, Für dich / Gesendet gardent le fil ouvert dans le volet droit
   const filOffen = !!aktiv && (ansicht === "fil" || (breit && (ansicht === "todo" || ansicht === "sent")));
-  const zumChat = () => { const z = wilyFrage && wilyFrage.ausChat; setWilyFrage(null); setAnsicht((z && z.ansicht) || "list"); }, onWily = wilyAn && !nurLesen && ausChatMaAn() ? (q) => { const x = satzFuerMich(q); if (x) oeffne({ art: "wily", frage: x.satz, ausChat: { ...q, ich: true, t: Date.now(), ansicht } }); } : null;   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : Zurück führt in den Chat, aus dem die Frage kam
+  const zumChat = () => { const z = wilyFrage && wilyFrage.ausChat; setWilyFrage(null); setAnsicht((z && z.ansicht) || "list"); }, onWily = wilyAn && !nurLesen && ausChatMaAn() ? (q) => { const x = satzFuerMich(q); if (x) oeffne({ art: "wily", frage: x.satz, ausChat: { ...q, ich: true, t: Date.now(), um: Date.now(), ansicht, wahl: x.wahl || null } }); } : null;   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : Zurück führt in den Chat, aus dem die Frage kam
   const fil = filOffen && !voll ? <TeamFil key={aktiv.konvId} onWily={onWily} aktiv={aktiv} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
     onZurueck={zurueck} onVoll={() => setVoll(true)} onDirekt={oeffneDirekt} vb={vb} /> : filOffen ? <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
     onZurueck={zurueck} onDirekt={oeffneDirekt} onEinreichen={(e) => {
@@ -227,11 +227,11 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
   if (dispo && !breit) return dispo; const wilyEl = wilyAn && ansicht === "wily" ? <WilyFaden key={(wilyFrage && wilyFrage.ausChat && wilyFrage.ausChat.t) || "wily"} wily={wily} name={name} onZurueck={wilyFrage && wilyFrage.ausChat ? zumChat : zurueck} onListe={zurueck} {...wilyFrage} /> : null; if (wilyEl && !breit) return wilyEl;
   // B1-r7 (C.rel-k4 rh9k b) : au bureau le sous-écran de B2 s'ouvre dans le panneau de DROITE, la liste reste à gauche
   const unterEl = ansicht === "unter" && unter ? <MaTeamUnterSchirm art={unter.art} id={unter.id} me={me} istSakra={istSakra(data, name)}
-    baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} onWily={onWily} /> : null;
+    baustelle={sakraHeuteAuf(held)} nurLesen={nurLesen} onZurueck={zurueck} onWily={onWily} /> : null;
   if (unterEl && !breit) return unterEl;
   if (ansicht === "alle") return <AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} palette onZurueck={zurueck} onWily={onWily} />;   // 09.11 Proprietaire : le fil premium de Team
   if (ansicht === "gruppen") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
-  if (ansicht === "sakra") return <MaTeamUnterSchirm art="sakra" me={me} istSakra={istSakra(data, name)} baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;   // 09.11 Proprietaire : le Sakra-Kanal sur la palette (TeamSakra), plus l'ancien écran
+  if (ansicht === "sakra") return <MaTeamUnterSchirm art="sakra" me={me} istSakra={istSakra(data, name)} baustelle={sakraHeuteAuf(held)} nurLesen={nurLesen} onZurueck={zurueck} onWily={onWily} />;   // 09.11 Proprietaire : le Sakra-Kanal sur la palette (TeamSakra), plus l'ancien écran
   if (ansicht === "brett") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   // B1-r3 (C.rel-css M2) : Für dich · Offen | Gesendet sur la palette, chaque bouton a son geste
   // MA-1 24.12 : eine Lesung, die fehlt, ist keine leere Liste — « Gesendet · 0 », « Offen · 0 », « Keine Mitteilungen » nur nach echter Lesung.

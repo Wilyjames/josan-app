@@ -410,7 +410,7 @@ export default [
   ["teamleiter", "Die Maßnahme Absperrung hat 300 Euro gebracht", "g:wirkung"],
   ["lohn", "Setz die Wochenstunden von Alba Testmann auf 30", "g:wochenstunden"],
   ["verwaltung", "Setz die Wochenstunden von Alba Testmann auf 30", "g:wochenstunden"],
-  ["chefin", "Merk dir das Wort: Kuli heißt Kleinwagen 7", "g:wort-merken"],
+  ["master", "Merk dir das Wort: Kuli heißt Kleinwagen 7", "g:wort-merken"],
   ["master", "Merk dir das Wort Musti für Musterstadt Gbf", "g:wort-merken"],
   ["lohn", "Gib die Stunden der KW 52 frei", "g:zeiten-freigeben"],
   ["chefin", "Setz das Wochenziel für den Fuhrpark: alle Schäden gemeldet", "g:ziel"],

@@ -3,6 +3,7 @@
 //  (« … , doppelt gezählt » statt « : doppelt gezählt », « gilt bis Juli 2028 », das eine Auto der Person). Hier wird der Satz EINMAL so geschrieben, wie der Leser ihn kennt, und dieselbe Karte liest ihn neu.
 //  Geschrieben wird nichts : die Karte zeigt den Wert, das « Ja » kommt danach. Hilft es nicht, bleibt die erste Frage stehen.
 // ============================================================
+import { euroGesagt } from "../../../lib/format.js";
 import { txt, maVon, datumZahlen, periodeLesen, tagLesen, TAGWORT } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, isoWeek, anzeigeTag } from "../../../lib/dates.js"; import { glattDann } from "./ganzesWort1225.js"; import { zahlWort } from "../../../lib/assistent/namen1224.js"; import { orteImSatz } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { fahrzeugeImSatz } from "../../../lib/assistent/fahrzeugImSatz.js";
 
 const GRUND = /\bgrund\b|\bwarum\b[^?]*\?/iu, WAGEN = /welches\s+fahrzeug|kennzeichen/iu, KONTAKT = /wer\s+ist\s+der\s+kontakt/iu, HAUS = /in\s+welches\s+haus/iu, WOCHE = /(?:welche|für\s+welche|die)\s+woche\b/iu, TAG = /(?:welche[rmn]?|der|den)\s+tag\b|^(?:ab\s+)?wann\b/iu, GILT = /bis\s+wann/iu;
@@ -17,7 +18,7 @@ export function grundImSatz(satz) {
   const s = ohneEnde(satz); if (/:\s+\S/u.test(s)) return null;
   const mit = /^(.{4,}?)[,;.]?\s+(?:weil|denn|wegen|da(?=\s+(?:er|sie|es|das|die|der|ich|wir)\s)|aus\s+versehen|versehentlich)(?:\s+(.{3,}))?$/iu.exec(s); if (mit) return { kopf: ohneEnde(mit[1]), grund: txt(mit[2]) || "aus Versehen" };
   const h = textImSatz(s); if (h && h.vorn) return /(?:^|\s)(?:ist|sind|war|waren|hat|haben|wird|geht|zu\s+\p{L}+|nicht|kein\p{L}*)(?!\p{L})/iu.test(h.text) && !/\d{1,2}\.\d{1,2}\./u.test(h.text) ? { kopf: s, grund: h.text } : null;   // « der Übungsblick ist zu teuer, mach die Kündigung fertig »
-  const teile = [...s.matchAll(/\s*(?:[,;](?!\d)|\s[-–—]|[.!](?=\s))\s*/gu)].map((m) => [m.index, m.index + m[0].length]);
+  const teile = [...s.matchAll(/\s*(?:[,;](?!\d)|\s[-–—]|[.!](?=\s))\s*/gu)].filter((m) => !(/^\s*\./u.test(m[0]) && /\d$/u.test(s.slice(0, m.index)))).map((m) => [m.index, m.index + m[0].length]);   // 26.12 : der Punkt in « am 28.12. mit Alba » trennt nichts
   for (const [a, b] of teile) { const kopf = ohneEnde(s.slice(0, a)), grund = txt(s.slice(b)); if (kopf.length >= 4 && grund.length >= 4 && !KEIN_GRUND.test(grund)) return { kopf, grund }; }
   // « da war was doppelt » ohne Satzzeichen
   const da = /^(.{6,}?)\s+((?:da|das|es)\s+(?:war|ist|hat|wurde|stimmt)\s.{3,})$/iu.exec(s); return da ? { kopf: ohneEnde(da[1]), grund: txt(da[2]) } : null;
@@ -26,7 +27,7 @@ export function grundImSatz(satz) {
 export function textImSatz(satz) {
   const s = ohneEnde(satz); if (/:\s+\S/u.test(s)) return null;
   const hinten = /^(.{8,}?),\s*((?:erfass|dokumentier|trag|schreib|notier|vermerk|mach|leg|lösch|streich|storn|setz|nimm|sperr|kündig)\p{L}*\s.{3,})$/iu.exec(s); if (hinten && !/^(?:bitte\s+)?(?:korrigier|zieh|lösch|setz|gib|nimm|sperr|storn|mach|trag|schreib|sag|schick)\p{L}*\s/iu.test(s)) return { kopf: hinten[2], text: txt(hinten[1]).replace(/^(?:also|du|ach|äh|hm|hallo|nu|sag\s+mal)[,\s]+/iu, ""), vorn: true };
-  const m = /^(.{4,}?),?\s+da[sß]+\s+(.{4,})$/iu.exec(s) || /^(.{4,}?)\s*[,;]\s*(.{4,})$/u.exec(s) || /^(.{4,}?)\.\s+(.{4,})$/u.exec(s); return m ? { kopf: ohneEnde(m[1]), text: txt(m[2]) } : null;
+  const m = /^(.{4,}?),?\s+da[sß]+\s+(.{4,})$/iu.exec(s) || /^(.{4,}?)\s*[,;]\s*(.{4,})$/u.exec(s) || /^(.{3,}?[^\d\s])\.\s+(.{4,})$/u.exec(s); return m ? { kopf: ohneEnde(m[1]), text: txt(m[2]) } : null;
 }
 /** Eine Woche, gesagt mit ihren Tagen : « vom 14. bis 20. », « am 16.12. ». */
 export function wocheVonTag(satz, jetzt) {
@@ -84,7 +85,7 @@ export async function andersGesagt(id, halt, o) {
   if ((id === "abweichung" || id === "nk-mangel") && /was\s+passiert\s+ist/iu.test(h)) { const [ort] = orteImSatz(s, o.welt), x = textImSatz(s); if (ort && (x || !/^(?:bitte\s+)?(?:erfass|trag|leg|mach|meld|dokumentier|notier|neue)\p{L}*\s/iu.test(s))) aus.push(`Erfass eine Abweichung zu ${ort}: ${x ? x.text : s}`); }
   else if (id === "fz_tausch_zwei") { const p = personenImSatz(s, maVon(o.welt)); if (p.personen.length === 2 && !p.mehrdeutig.length) aus.push(`Tausch die Fahrzeuge von ${p.personen[0].name} und ${p.personen[1].name}`); }
   else if (id === "schulung") { const p = einePerson(o), m = /(?:^|\s)(?:zum|zur|für\s+(?:den|die|das)|im|beim)\s+(\p{Lu}[\p{L}-]{4,}(?:\s+\p{Lu}[\p{L}-]{3,})?)/u.exec(s), z = periodeLesen(datumZahlen(s), o.jetzt); if (p && m && z) aus.push(`Lege eine Schulung für ${p.name} an: ${m[1]}, von ${anzeigeTag(z.von)} bis ${anzeigeTag(z.bis)}`); }
-  else if (id === "nachtrag" && /wofür/iu.test(h)) { const b = /(\d[\d.]*(?:,\d{1,2})?)\s*(?:€|euro)/iu.exec(s), x = textImSatz(s), was = b && ohneEnde((x ? x.text : s).replace(b[0], " ").replace(/^.*?projekt\s+(?:übung\s+)?\p{L}+/iu, " ").replace(/\s+/gu, " ")); if (b && was && was.length >= 4) aus.push(`${ohneEnde(x ? x.kopf : s.split(b[0])[0])}: ${was}, ${b[1]} Euro`); }
+  else if (id === "nachtrag" && /wofür/iu.test(h)) { const b = /(\d[\d.]*(?:,\d{1,2})?)\s*(?:€|euro)/iu.exec(s), x = textImSatz(s), was = b && ohneEnde((x ? x.text : s).replace(b[0], " ").replace(/^.*?projekt\s+(?:übung\s+)?\p{L}+/iu, " ").replace(/\s+/gu, " ")); if (b && was && was.length >= 4) aus.push(`${ohneEnde(x ? x.kopf : s.split(b[0])[0])}: ${was}, ${euroGesagt(b[1])}`); }
   else if (TEXT.test(h)) { const x = textImSatz(s); if (x) aus.push(`${x.kopf}: ${x.text}`); else if (id === "klaerung-neu" && s.split(/\s+/u).length > 6) aus.push(`${s}: ${s}`); }
   if (WOCHE.test(h)) { const kw = wocheVonTag(s, o.jetzt); if (kw) aus.push(`${s} ${kw}`); else if (WOCHE_VORHER.has(id)) aus.push(`${s} letzte Woche`); }
   if (/welche[mnr]?\s+tag|zeitraum|bis\s+wann/iu.test(h)) { const e = endeMonat(s, o.jetzt); if (e) aus.push(s.replace(/(?:(?:zum|bis|für|auf|uff?|op)\s+)?(?:jahres\s?ende(?:\s+(?:20\d\d|\p{L}+\s+und\s+zwanzig))?|ende\s+(?:des\s+)?\p{L}+)/iu, /bis\s+wann/iu.test(h) ? `bis ${e}` : `zum ${e}`)); }

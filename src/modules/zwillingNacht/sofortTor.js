@@ -8,6 +8,7 @@
 // ============================================================
 import { nachtProbeAn } from "./schalter.js";
 import { aktuellerLeser } from "../v2/anschluss/sicht.js";
+import { wilyAllesAn } from "../wilyTeam1224/schalter.js";
 
 const darf = () => aktuellerLeser().darf.plan === true;
 const zeigen = (quelle) => { if (darf()) import("./sofortZeigen.jsx").then((m) => m.sofortZeigen(quelle)).catch((e) => console.warn("[nacht-probe] Ersatzplan nicht gezeigt", e)); };
@@ -17,6 +18,12 @@ export function ausfallSofort(antrag) {
   if (!nachtProbeAn() || !antrag) return false;
   zeigen({ antrag });
   return true;
+}
+
+/** Die Abwesenheit ist zurückgenommen (team:wily_alles_1226) : die Karte, die noch dasteht, geht zu. Keine da : nichts wird geladen. */
+export function ausfallVorbei(antrag, d = globalThis.document) {
+  if (!wilyAllesAn() || !antrag || !d || !d.querySelector("[data-zwilling-ersatzplan]")) return false;
+  import("./sofortZeigen.jsx").then((m) => m.sofortVorbei(antrag)).catch(() => {}); return true;
 }
 
 /** @returns true : la proposition est lancée ; false : clé éteinte ou pas de véhicule. */

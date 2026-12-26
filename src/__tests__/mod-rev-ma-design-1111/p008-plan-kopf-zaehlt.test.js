@@ -39,6 +39,6 @@ describe("revue 11.11 · P008-1 : l'en-tête du Plan compte comme Stunden", () =
       data: { weeks: [week], stammdaten: d.stammdaten }, name: NAME, me: { id: "enno-sandmark", name: NAME }, week, wi: 0, abs: new Map(),
       eins, all, karten: [], total: 0, hinweise: [], onProfil: () => {}, wocheFreigegeben: true,
       best: { neueSeit: () => ({ neue: [] }), statusVon: () => ({ st: "offen" }), faellige: [] } } }));
-    expect(/(\d+) (?:Einsatz|Einsätze) · /.exec(html)[1]).toBe("1");
+    expect(/(\d+)\u00a0(?:Einsatz|Einsätze) · /.exec(html)[1]).toBe("1");
   });
 });

@@ -10,17 +10,22 @@ import { arbeitsunfallRepository } from "../repository.js";
 import { wannText } from "../logic.js";
 
 export const UNFALL_GELESEN = "bearbeitet";
+export const KONTO_TEXT = "Mit diesem Konto kannst du hier keinen Unfall melden. Sag bitte der Verwaltung Bescheid.";
 export const UNFALL_GEMELDET = "gemeldet — wird bearbeitet";
 
-export default function MeineUnfaelle({ lesen = arbeitsunfallRepository.eigene, start = null }) {
+/** « konto » : der Server nimmt von diesem Konto nichts an, vorab bekannt ; sonst nur nicht gelesen. */
+export const fehlerArt = (e) => (e && e.vorab ? "konto" : true);
+export default function MeineUnfaelle({ lesen = arbeitsunfallRepository.eigene, start = null, startFehler = false }) {
   const [liste, setListe] = useState(start);
-  const [fehler, setFehler] = useState(false);
+  const [fehler, setFehler] = useState(startFehler);
   const tabRunde = useTabellenRunde(/^arbeitsunfaelle$/); useEffect(() => {
     if (start) return undefined;
     let weg = false;
-    Promise.resolve().then(lesen).then((l) => { if (!weg) setListe(Array.isArray(l) ? l : []); }, () => { if (!weg) setFehler(true); });
+    Promise.resolve().then(lesen).then((l) => { if (!weg) setListe(Array.isArray(l) ? l : []); }, (e) => { if (!weg) setFehler(fehlerArt(e)); });
     return () => { weg = true; };
   }, [lesen, start, tabRunde]);
+  // 26.12.2026 : ein Büro-Konto in der App des Mitarbeiters. Der Server nimmt von ihm keine Meldung an ; das steht hier, bevor jemand das Blatt ausfüllt.
+  if (fehler === "konto") return <p className="mx-sd-warn sm" data-anker="arbeitsunfall.konto-ohne-meldung">{tt(KONTO_TEXT)}</p>;
   if (fehler) return <p className="mx-info" data-anker="arbeitsunfall.eigene-fehler"><span>{tt("Deine früheren Unfallmeldungen sind gerade nicht lesbar.")}</span></p>;
   if (!liste || !liste.length) return null;
   return (
