@@ -188,7 +188,8 @@ describe("O6 · la porte des vues est légère", () => {
   it("PlanspielVues.jsx n'importe statiquement que faul() (FaulerBildschirm.jsx, déjà dans l'entrée)", async () => {
     const fs = await import("node:fs");
     const src = fs.readFileSync(new URL("../PlanspielVues.jsx", import.meta.url), "utf8");
-    expect([...src.matchAll(/^import .* from "([^"]+)";/gm)].map((m) => m[1])).toEqual(["../../../../components/FaulerBildschirm.jsx"]);
+    expect([...src.matchAll(/^import .* from "([^"]+)";/gm)].map((m) => m[1])).toEqual(["../../../../lib/nachDerLage.js"]);
+    expect(src).toContain('import { faul } from "../../../../components/FaulerBildschirm.jsx";');   // A5 26.12 : nachDerLage.js liegt auch im Einstieg (App.jsx) und importiert nur react
     expect(src).toContain('import("../spaet.js")');
   });
 });

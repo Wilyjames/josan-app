@@ -66,6 +66,7 @@ const monateIm = (s) => { const re = new RegExp(`(?:^|[^\\p{L}])(${MONATE.join("
 
 /** `null` : pas une question d'ici. Sinon { lies } : la réponse, lue au moment où elle est posée. */
 export function kraftFrage(roh, z, { F, gesten }) {
+  if (/(?:pro|je|ein(?:en)?|gefahrene[rn]?)\s+(?:gefahrene[rn]?\s+)?(?:kilometer|km)(?!\p{L})/iu.test(txt(roh)) && !/(?:100|hundert)\s*(?:km|kilometer)/iu.test(txt(roh))) return null;   // Z1 25.12 : der Preis je Kilometer ist nicht die Summe des Monats (fz-f15)
   const s = txt(roh), k = z.kontext; if (!k || !k.drole || SCHLUSS.test(s) || !darfGeld(k) || hat(s, "zweimal|zwei\\s+mal|2\\s?mal|doppelt|mehrmals")) return null;   // zweimal am selben Tag : der Katalog (fuel-f20) zählt je Tag und Auto
   const kf = k.drole === "kraftstoff"; if (!hat(s, `${TANK}|${BELEG}|verbrauch\\p{L}*|säuft|erstatt\\p{L}*|schluckt|benziner`) && !(kf && /(?:100|hundert)\s*(?:km|kilometer)|geld|bezahlt/iu.test(s))) return null;
   const autos = (((z.welt || {}).wissen || {}).r_fuhrpark || {}).fahrzeuge || null, pe = personenImSatz(s.replace(/:\s/u, " "), maVon(z.welt)); const o = { leute: pe.personen, autos: autos ? fahrzeugeImSatz(s, autos) : WAGENWORT.test(s) ? [{}] : [], orte: orteImSatz(s, z.welt) };

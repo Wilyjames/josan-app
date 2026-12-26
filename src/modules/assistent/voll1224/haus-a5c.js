@@ -1,7 +1,7 @@
 // WILY HANDELN 17 (A5, 24.12.2026) — Unterkunft und Fahrgemeinschaft, dritte Reihe : die Aufträge der Karte GESTEN-KARTE-1224.md und des Examens (Z0), die noch keinen Weg hatten.
 // Unterkunft : ein Problem melden oder abhaken, einen Schlüssel ausgeben oder zurücknehmen, eine Miete als bezahlt eintragen, allen Bewohnern schreiben, den Einzug verschieben.
 // Fahrten : eine Fahrt anlegen, den Treffpunkt für alle ab einem Tag, das Auto tauschen, ein Auto sperren, jemanden mitnehmen lassen, eine Verspätung melden. Jede Tür ist die des Bildschirms ; nichts geht ohne « Ja ».
-import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
+import { antwortBauen } from "./rechnen.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
 import { txt, klein, nein, stand, nachrichten, tagLesen, TAGWORT, orteImSatz, rufNeu, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm } from "./haus-unterkunft.js"; import { A5_TUER, A5_INNEN } from "./haus-a5.js"; import { A5B_TUER, uhrIm } from "./haus-a5b.js";
 
@@ -11,9 +11,12 @@ const euro = (n) => `${Number(n).toLocaleString("de-DE", { minimumFractionDigits
 const glatt = (s) => klein(s).replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim();
 const TAGE = new RegExp(`\\b(?:am\\s+|ab\\s+|für\\s+|seit\\s+)?(${TAGWORT})(?=[\\s,;:.!]|$)`, "iu"); const tagIm = (satz, jetzt) => { const m = TAGE.exec(txt(satz)); return m ? tagLesen(m[1], jetzt) : null; };
 /** Das Haus des Satzes ; ohne Namen das einzige, das es gibt. */
+/** A4 25.12 : « Heizung Haus Muster tot », und es gibt nur Haus Übungsblick : das ist ein anderes Haus, Wily fragt. */
+const FREMD = /\b(?:Haus|Pension|Hotel|Wohnung|Gasthof)\s+(\p{Lu}[\p{L}-]{2,})/u, NICHT_NAME = /^(?:heizung|dusche|toilette|klo|wasser|warmwasser|strom|licht|lampe|fenster|tür|schloss|türschloss|herd|ofen|kühlschrank|waschmaschine|schimmel|wasserschaden|internet|wlan|bett|betten|zimmer|rauchmelder|abfluss|rohr|problem|mangel|miete|vertrag|kaution|schlüssel|nummer|nr|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|die|der|das|bitte|für|in|bezahlt)$/iu;
 function einHaus(o, q, bsp) {
   const h = hausIm(o.satz, q), l = lebend(q).filter((u) => txt(u.status) !== "Beendet"); if (h.viele) return { halt: "Mehrere Unterkünfte passen. Nenn bitte den ganzen Namen.", zeilen: [["Passen", kurz(h.viele.map((u) => txt(u.name)))]] };
-  if (h.haus) return { u: h.haus, wort: h.wort }; const art = /\b(pension|hotel|wohnung|gasthof|haus)\b/iu.exec(o.satz), passt = art ? l.filter((u) => klein(u.name).split(/\s+/).includes(klein(art[1]))) : []; if (passt.length === 1) return { u: passt[0], wort: art[1] }; if (l.length === 1) return { u: l[0], wort: "" };
+  if (h.haus) return { u: h.haus, wort: h.wort }; const fremd = FREMD.exec(o.satz); if (fremd && !NICHT_NAME.test(fremd[1])) { const n = txt(fremd[0]); return { zeilen: [], antwort: antwortBauen(`${n} steht nicht bei deinen Unterkünften. Welche meinst du?`, { mehr: ["Es ist noch nichts eingetragen."], chips: l.slice(0, 4).map((u) => ({ text: txt(u.name), frage: txt(o.satz).replace(n, txt(u.name)) })) }) }; }
+  const art = /\b(pension|hotel|wohnung|gasthof|haus)\b/iu.exec(o.satz), passt = art ? l.filter((u) => klein(u.name).split(/\s+/).includes(klein(art[1]))) : []; if (passt.length === 1) return { u: passt[0], wort: art[1] }; if (l.length === 1) return { u: l[0], wort: "" };
   return { halt: `Welche Unterkunft? ${bsp}`, zeilen: [["Deine Unterkünfte", kurz(l.map((u) => txt(u.name)))]] };
 }
 const ohneWort = (s, w) => (txt(w) ? s.split(new RegExp(txt(w).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"), "giu")).join(" ") : s);
@@ -146,8 +149,8 @@ async function mitnehmenLesen(o) {
 }
 async function eingeplantAuf(o, p, tag) { const { weekEinsaetze } = await import("../../../lib/woche.js"), { dayDate } = await import("../../../lib/dates.js"); return o.welt.data.weeks.flatMap((w) => weekEinsaetze(w).filter((e) => { const d = dayDate(w.monday, e.tag); return d && berlinTag(d) === tag && gleich({ name: e.name, maId: e.maId }, p); }).map((e) => txt(e.baustelle))).filter(Boolean); }
 async function verspaetungLesen(o) {
-  const A = await fahrtenIm(o); if (!A) return { halt: FG_NICHT }; if (A.halt) return A; const n = Math.abs(versatzIm(o.satz) || 0), zeilen = [["Tag", anzeigeTag(A.tag)]]; if (!A.l.length) return { zeilen, halt: keineFahrt(A) }; if (A.l.length > 1 && !A.orte.length && !A.wagen.length && !A.personen.length) return { zeilen, halt: welche(A.l) };
-  return nachrichten(A.l.flatMap((f) => leute(f).filter((x) => !gleich(x, f.fahrer || {})).concat(leute(f).length === 1 ? leute(f) : []).map((x) => ({ name: txt(x.name), maId: txt(x.maId), text: `Das Auto von ${fahrer(f)} nach ${txt(f.baustelle)} kommt etwa ${n} Minuten später.` }))), { ...o, zeilen: [...zeilen, ["Auto", kurz(A.l.map(autoWort))]] });
+  const A = await fahrtenIm(o); if (!A) return { halt: FG_NICHT }; if (A.halt) return A; const n = Math.abs(versatzIm(o.satz) || +(/(?:^|\s)(\d{1,3})(?:\s*(?:min\p{L}*\.?|m))?(?=\s*[.!]?$)/iu.exec(txt(o.satz)) || [])[1] || 0), zeilen = [["Tag", anzeigeTag(A.tag)]]; if (!A.l.length) return { zeilen, halt: keineFahrt(A) }; if (A.l.length > 1 && !A.orte.length && !A.wagen.length && !A.personen.length) return { zeilen, halt: welche(A.l) };
+  return nachrichten(A.l.flatMap((f) => leute(f).filter((x) => !gleich(x, f.fahrer || {})).concat(leute(f).length === 1 ? leute(f) : []).map((x) => ({ name: txt(x.name), maId: txt(x.maId), text: `Das Auto von ${fahrer(f)} nach ${txt(f.baustelle)} kommt ${n ? `etwa ${n} Minuten ` : ""}später.` }))), { ...o, zeilen: [...zeilen, ["Auto", kurz(A.l.map(autoWort))]] });
 }
 const BSP_STOPP = "Zum Beispiel: Zwischenstopp bei der Pension Linde auf der Fahrt nach Hanau";
 /** Ein Zwischenstopp hat in der Fahrt kein eigenes Feld : alle im Auto bekommen ihn als Nachricht. */

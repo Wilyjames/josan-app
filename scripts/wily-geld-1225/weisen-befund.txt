@@ -1,0 +1,84 @@
+== qa-befund-aufgabe | statistiker | Zu viele Fahrten
+Leg eine Aufgabe zum Befund „Zu viele Fahrten“ an
+Leg zum Befund Zu viele Fahrten eine Aufgabe an || viele Fahrten
+Mach aus dem Befund Zu viele Fahrten eine Aufgabe || viele Fahrten
+befund viele fahrten aufgabe anlegen || viele Fahrten
+Aufgabe zum Befund viele Fahrten || viele Fahrten
+Erstell eine Aufgabe zum Befund viele Fahrten || viele Fahrten
+Kannst du zum Befund viele Fahrten eine Aufgabe anlegen? || viele Fahrten
+der befund viele fahrten braucht ne aufgabe || viele Fahrten
+Ähm, zum Befund viele Fahrten bitte eine Aufgabe || viele Fahrten
+mach mal ne aufgabe ausm befund viele fahrten || Fahrten
+Für den Befund in Musterstadt Gbf eine Aufgabe anlegen || Musterstadt Gbf
+Leg eine Aufgabe zum Befund an || Befund
+Der Befund viele Fahrten soll eine Aufgabe werden || viele Fahrten
+Beim Befund viele Fahrten eine Aufgabe erstellen || viele Fahrten
+Aufgabe aus dem Befund viele Fahrten machen || viele Fahrten
+befund musterstadt gbf aufgabe draus machen || Musterstadt Gbf
+Bitte eine Aufgabe zum Befund „Hotel zu teuer“ || Hotel zu teuer
+leg a aufgabe zum befund hotel teuer an || Hotel teuer
+Ich brauch eine Aufgabe zum Befund Hotel teuer || Hotel teuer
+Zum Befund Hotel teuer gibt es noch keine Aufgabe, leg sie an || Hotel teuer
+== qa-befund-zu | statistiker | Fahrten
+Schließ den Befund „Zu viele Fahrten“ ab, Ergebnis 1200 Euro || Zu viele Fahrten;1200 €
+Befund viele Fahrten abschließen, Ergebnis 1200 Euro || viele Fahrten;1200 €
+der befund viele fahrten ist behoben, ergebnis 1.200 euro || viele Fahrten;1.200 €
+Der Befund viele Fahrten ist erledigt || viele Fahrten
+befund viele fahrten zu machen, jetzt 1200 euro || viele Fahrten;1200 €
+Mach den Befund viele Fahrten zu || viele Fahrten
+Kannst du den Befund viele Fahrten abschließen? || viele Fahrten
+Schließ den Befund ab || Schließ den Befund ab
+Den Befund viele Fahrten haben wir gelöst, Ergebnis 1200 Euro || viele Fahrten;1200 €
+Ähm, der Befund viele Fahrten, der ist fertig, jetzt 1200 Euro || viele Fahrten;1200 €
+Befund viele Fahrten: 1200 Euro Ergebnis, abschließen || viele Fahrten;1200 €
+Befund viele Fahrten abschließen mit minus 300 Euro || viele Fahrten;-300 €
+schliess den befund viele fahrten ab || viele Fahrten
+Der Befund in Musterstadt Gbf ist behoben, Ergebnis 900 Euro || Musterstadt Gbf;900 €
+befund fahrten is gelöst || Fahrten
+Setz den Befund viele Fahrten auf erledigt || viele Fahrten
+Befund viele Fahrten abgeschlossen || viele Fahrten
+Den Befund viele Fahrten bitte abschließen, neues Ergebnis 1.250,50 Euro || viele Fahrten;1.250,50 €
+Beim Befund viele Fahrten ist das Ergebnis jetzt 1200 Euro || viele Fahrten;1200 €
+Befund Fahrten fertig 1200 Euro || Fahrten;1200 €
+== bf_weg | statistiker | viele Fahrten
+Nimm den Befund „Zu viele Fahrten“ zurück
+Befund viele Fahrten zurücknehmen
+der befund viele fahrten war ein irrtum || viele Fahrten;War ein Irrtum
+Nimm den Befund viele Fahrten zurück: doppelt angelegt || viele Fahrten;Doppelt angelegt
+Zieh den Befund viele Fahrten zurück
+Der Befund viele Fahrten kann weg
+Lösch den Befund viele Fahrten
+Der Befund viele Fahrten war falsch || viele Fahrten;War ein Irrtum
+Kannst du den Befund viele Fahrten zurücknehmen?
+befund viele fahrten zrück
+Ähm, den Befund viele Fahrten, den nimm bitte zurück
+Nimm den Befund in Musterstadt Gbf zurück || Musterstadt Gbf
+Den Befund viele Fahrten bitte zurückziehen
+Befund viele Fahrten raus
+Nimm den Befund viele Fahrten zurück, weil er doppelt ist || viele Fahrten;Doppelt
+befund viele fahrten wegen irrtum weg
+Nimm den Befund zurück || Nimm den Befund zurück
+de befund viele fahrten zurücknehme
+Der Befund viele Fahrten ist falsch, nimm ihn zurück
+Befund viele Fahrten bitte löschen
+== bf_auf | statistiker | viele Fahrten
+Öffne den Befund „Zu viele Fahrten“ wieder
+Befund viele Fahrten wieder öffnen
+Mach den Befund viele Fahrten wieder auf
+der befund viele fahrten ist nicht behoben || viele Fahrten;Nicht behoben
+Der Befund viele Fahrten ist doch noch offen
+Öffne den Befund viele Fahrten wieder: nicht behoben || viele Fahrten;Nicht behoben
+Kannst du den Befund viele Fahrten wieder öffnen?
+befund viele fahrten wieder auf
+Den Befund viele Fahrten wiedereröffnen
+Den Befund in Musterstadt Gbf wieder öffnen || Musterstadt Gbf
+Ähm, den Befund viele Fahrten, den mach wieder auf
+befund viele fahrten wieder offen
+Der Befund viele Fahrten soll wieder auf
+Öffne den Befund viele Fahrten wieder, weil das Ergebnis falsch war || viele Fahrten;Ergebnis falsch
+Der Befund viele Fahrten ist noch nicht erledigt || viele Fahrten;Nicht behoben
+befund viele fahrten bitte wieder aufmachen
+Öffne den Befund wieder || Öffne den Befund wieder
+Der Befund viele Fahrten ist nicht gelöst || viele Fahrten;Nicht behoben
+den befund viele fahrten wieder eröffnen
+Der abgeschlossene Befund viele Fahrten muss wieder geöffnet werden
