@@ -1,0 +1,40 @@
+chefin|frage|wer hat als nächstes geburtstag|Welche Person der Firma hat ab heute, Donnerstag, 24.12.2026, als Nächste Geburtstag, und an welchem Datum?|tag
+chefin|frage|was steht am achten januar alles an|Was ist für Freitag, 08.01.2027, eingetragen: Schichten, Termine, Fristen und Abwesenheiten?|tag
+einsatzleiter|frage|wann sind wir wieder in musterstadt|Wann ist ab heute, Donnerstag, 24.12.2026, die nächste Schicht auf der Baustelle Musterstadt Gbf geplant?|tag
+chefin|frage|An welchem Tag im Dezember waren am wenigsten Leute auf Arbeit?|An welchem Arbeitstag vom 01.12.2026 bis heute, 24.12.2026, haben die wenigsten Leute gearbeitet, und wie viele waren es?|tag
+chefin|frage|wann war gestern der letzte fertig|Um wie viel Uhr endete am Mittwoch, 23.12.2026, die Arbeit der Person, die als Letzte Feierabend hatte, und wer war das?|tag
+einsatzleiter|frage|arvid nächster dienst wann|Wann und auf welcher Baustelle hat Arvid Brachfeld ab heute, Donnerstag, 24.12.2026, seine nächste geplante Schicht?|tag
+chefin|frage|wann kommtn die cleo ausm urlaub zrück|An welchem Datum ist Cleo Musterfeld nach dem Urlaub wieder da?|tag
+chefin|frage|is am 17. irgendwas passiert auf arbeit|Wurden für Donnerstag, 17.12.2026, besondere Vorfälle gemeldet, also Unfälle, Mängel oder Schäden?|tag
+einsatzleiter|frage|am 30. wann is da feierabend in beispielhausen|Um wie viel Uhr endet am Mittwoch, 30.12.2026, die letzte Schicht auf der Baustelle Beispielhausen Bf?|tag
+chefin|frage|Sind diesen Samstag mehr Leute draußen als letzten Samstag?|Sind am Samstag, 26.12.2026, mehr Leute eingeplant, als am Samstag, 19.12.2026, im Einsatz waren, und wie viele jeweils?|tag
+chefin|frage|war heut nicht im büro, hab ich was verpasst|Was ist heute, Donnerstag, 24.12.2026, in der Firma geschehen: Einsätze, Krankmeldungen, Meldungen, neue Anträge und Änderungen?|tag
+chefin|frage|an welche tage joris war krank november|An welchen Tagen war Joris Fernbach vom 01.11.2026 bis 30.11.2026 krankgemeldet?|tag
+einsatzleiter|frage|bruno nächste woche welche tag frei|An welchen Tagen der KW 53 (Montag, 28.12.2026, bis Sonntag, 03.01.2027) ist Bruno Probst-Probe nicht eingeteilt?|tag
+chefin|frage|Wann ist die nächste Schulung?|An welchem Datum findet ab heute, Donnerstag, 24.12.2026, die nächste eingetragene Schulung statt, und für wen?|tag
+chefin|frage|wer hat am 16.12 am längsten gschafft|Welche Person hat am Mittwoch, 16.12.2026, die meisten Stunden gearbeitet, und wie viele waren es?|tag
+chefin|frage|letztes wochende wo warn wir da überal|Auf welchen Baustellen wurde am Samstag, 19.12.2026, und Sonntag, 20.12.2026, gearbeitet?|tag
+chefin|frage|als was is der sandmark eigentlich angestellt|Welche Funktion oder Tätigkeit ist für Enno Sandmark in der Personalakte eingetragen?|person
+chefin|frage|Welche Sprachen spricht Sverre?|Welche Sprachen sind für Sverre Morgental hinterlegt?|person
+einsatzleiter|frage|tannreich welche schulungen hat der schon|Welche Schulungen hat Linus Tannreich bereits absolviert, und wann?|person
+chefin|frage|vertrag vom beispiel dario befristet oder fest|Hat Dario Beispiel einen befristeten oder einen unbefristeten Arbeitsvertrag, und bis wann läuft er, falls er befristet ist?|person
+chefin|frage|was hat die testmann an schutzkleidung gekriegt|Welche Schutzkleidung (PSA) wurde an Alba Testmann ausgegeben, und wann?|person
+einsatzleiter|frage|wer kennt sich im übungstal aus, also wer war schon mal dort|Welche Leute haben schon einmal auf der Baustelle Übungstal Tunnel gearbeitet?|baustelle
+chefin|frage|baustellen ohne verantwortlichen gibts da welche|Für welche Baustellen ist kein Verantwortlicher der Firma eingetragen?|baustelle
+chefin|frage|Welche Baustellen haben wir dieses Jahr abgeschlossen?|Welche Baustellen wurden im Jahr 2026 (01.01.2026 bis heute, 24.12.2026) beendet?|baustelle
+einsatzleiter|frage|probeheim nur nachts oder a tagsüber|Gibt es auf der Baustelle Probeheim Strecke nur Nachtschichten oder auch Tagschichten?|baustelle
+chefin|frage|wo gabs heuer die meisten mängel|Auf welcher Baustelle wurden im Jahr 2026 (01.01.2026 bis heute, 24.12.2026) die meisten Mängel gemeldet, und wie viele?|baustelle
+chefin|frage|modellingen wieviel mann im schnitt am tag|Wie viele Leute haben auf der Baustelle Modellingen Hbf bisher durchschnittlich pro Arbeitstag gearbeitet?|baustelle
+chefin|frage|wieviel geld kriegen wir insgesamt noch rein|Wie hoch ist die Summe aller offenen, noch nicht bezahlten Rechnungen aller Kunden am 24.12.2026?|geld
+chefin|frage|bagger kosten wieviel ein tag|Wie hoch ist der Mietpreis des Mietgeräts Übungs-Bagger pro Tag?|geld
+chefin|frage|Bei welchem Projekt legen wir drauf?|Welche Projekte haben eine negative Marge, also höhere Kosten als Erlöse, und wie hoch ist der Verlust?|geld
+chefin|frage|nachtzuschlag wieviel prozent zahlen wir da|Wie hoch ist der Nachtzuschlag, den die Firma den Leuten zahlt, in Prozent?|geld
+chefin|frage|wer hat bei uns den höchsten stundenlohn|Welche Person der Firma hat den höchsten Stundensatz, und wie hoch ist er?|geld
+chefin|frage|wann kam das letzte geld von fwd|An welchem Datum ging die letzte Zahlung des Kunden Fwd ein, und wie hoch war sie?|geld
+einsatzleiter|frage|wieviel passen in bus 6 rein|Wie viele Sitzplätze hat Bus 6 (XX-UE 105)?|fahrzeug
+einsatzleiter|frage|kombi 4 letzter werkstat besuch|An welchem Datum war Kombi 4 (XX-UE 103) zuletzt in der Werkstatt, und weshalb?|fahrzeug
+chefin|frage|Welches Auto hat die wenigsten Kilometer?|Welches Fahrzeug im Fuhrpark hat den niedrigsten Kilometerstand, und wie hoch ist er?|fahrzeug
+chefin|frage|welche angebote sind noch ohne antwort|Welche abgegebenen Angebote sind noch offen, also vom Kunden weder angenommen noch abgelehnt?|gemischt
+chefin|frage|wer schläft grad alles im haus übungsblick|Welche Leute sind heute, Donnerstag, 24.12.2026, in der Unterkunft Haus Übungsblick untergebracht?|gemischt
+einsatzleiter|frage|ham alle die letzte mitteilung glesen|Haben alle Empfänger die zuletzt verschickte Mitteilung gelesen, und wer noch nicht?|gemischt
+chefin|frage|wer hat dies jahr noch gar kein urlaub genommen|Welche Leute haben im Jahr 2026 (01.01.2026 bis heute, 24.12.2026) noch keinen einzigen Urlaubstag genommen?|gemischt

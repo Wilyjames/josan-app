@@ -1,0 +1,40 @@
+chefin|frage|du sag mal welcher feiertag kommt denn nach neujahr als nächstes wo wir trotzdem arbeiten müssen|An welchem Feiertag nach Neujahr (01.01.2027) sind als Nächstes Schichten geplant?|tag
+chefin|frage|ähm war letzten freitag eigentlich jemand unentschuldigt nicht da also am achtzehnten|Hat am Freitag, 18.12.2026, jemand unentschuldigt gefehlt?|tag
+chefin|frage|wie viele stunden haben wir denn am montag zusammen gemacht und wie viele am dienstag nee am mittwoch mein ich|Wie viele Arbeitsstunden wurden am Montag, 21.12.2026, insgesamt geleistet und wie viele am Mittwoch, 23.12.2026?|tag
+chefin|frage|wann hammer denn das letzte mal eine qualitätskontrolle auf der baustelle gehabt weißt du das datum|An welchem Datum fand die letzte Qualitätskontrolle auf einer Baustelle statt?|tag
+chefin|frage|sag mal in welcher woche im neuen jahr geht es denn wieder richtig los so mit allen baustellen|In welcher Kalenderwoche ab dem 04.01.2027 (KW 1) sind erstmals wieder alle laufenden Baustellen mit Schichten belegt?|tag
+einsatzleiter|frage|wann fängt denn die nachtschicht am sonntag an und äh wann ist da schluss|Um wie viel Uhr beginnt und endet die Nachtschicht am Sonntag, 27.12.2026?|tag
+einsatzleiter|frage|äh wann war heute früh der erste auf der arbeit also um wie viel uhr eingestempelt|Um wie viel Uhr hat am Donnerstag, 24.12.2026, der erste Mitarbeiter eingestempelt?|tag
+einsatzleiter|frage|wie viele schichten haben wir am samstag und wie viele am sonntag also jetzt das wochenende|Wie viele Schichten sind am Samstag, 26.12.2026, und wie viele am Sonntag, 27.12.2026, geplant?|tag
+einsatzleiter|frage|wann ist denn das nächste mal ne nachtschicht in muster stadt|Wann ist nach dem 24.12.2026 die nächste Nachtschicht auf der Baustelle Musterstadt Gbf geplant?|tag
+einsatzleiter|frage|hab ich nächsten donnerstag eigentlich irgendwen doppelt verplant also an silvester tagsüber|Gibt es am Donnerstag, 31.12.2026, tagsüber Doppelbelegungen im Plan?|tag
+chefin|frage|wie viele stunden in der woche stehen denn beim linus tann reich im vertrag|Wie viele Wochenstunden sind im Arbeitsvertrag von Linus Tannreich vereinbart?|person
+chefin|frage|wer hat denn im januar geburtstag von unseren leuten|Welche Mitarbeiter haben im Januar 2027 Geburtstag?|person
+chefin|frage|sag amol wie viel urlaub hat die alba test mann no übrig für des jahr|Wie viele Urlaubstage hat Alba Testmann für 2026 noch übrig?|person
+einsatzleiter|frage|der piet ent wurf hat der überhaupt einen führerschein weißt du das|Hat Piet Entwurf einen gültigen Führerschein?|person
+einsatzleiter|frage|mit wem fährt denn die kleo muster feld am montag mit|In welcher Fahrgemeinschaft fährt Cleo Musterfeld am Montag, 28.12.2026, mit?|person
+einsatzleiter|frage|wer wäre denn am zweiten weihnachtstag noch frei der äh sicherungsaufsicht machen kann|Welche Mitarbeiter mit der Funktion Sicherungsaufsicht (150 SA) sind am Samstag, 26.12.2026, noch frei?|person
+einsatzleiter|frage|welche schuhgröße hat denn der arfid brach feld ich brauch das für die sicherheitsschuhe|Welche Schuhgröße ist für Arvid Brachfeld in den PSA-Daten hinterlegt?|person
+chefin|frage|liegt denn modell ingen noch im budget oder sind wir da schon drüber|Liegt die Baustelle Modellingen Hbf am 24.12.2026 noch im Budget?|baustelle
+chefin|frage|welche baustellen gehören denn alle zu dem projekt übung eins|Welche Baustellen gehören zum Projekt Übung Eins (P-9001)?|baustelle
+chefin|frage|wie lange geht des in bei spiel hausen eigentlich noch bis wann läuft der auftrag|Bis zu welchem Datum läuft der Auftrag für die Baustelle Beispielhausen Bf?|baustelle
+einsatzleiter|frage|wer leitet denn grad die baustelle im tunnel also übungs tal wer ist da der verantwortliche|Wer ist der verantwortliche Leiter auf der Baustelle Übungstal Tunnel?|baustelle
+einsatzleiter|frage|fehlt für probe heim noch ein leistungsnachweis von letzter woche|Fehlt für die Baustelle Probeheim Strecke noch ein Leistungsnachweis aus KW 51 (14.12.–20.12.2026)?|baustelle
+einsatzleiter|frage|was für material steht denn alles noch in test dorf am bahnübergang|Welches Material befindet sich derzeit auf der Baustelle Testdorf BÜ?|baustelle
+einsatzleiter|frage|wie viele leute sind denn gestern in musterstadt gewesen und wie viele hätten es sein sollen|Wie viele Leute waren am Mittwoch, 23.12.2026, auf der Baustelle Musterstadt Gbf anwesend und wie viele waren geplant?|baustelle
+chefin|frage|was ist denn grad die höchste rechnung die noch nicht bezahlt ist und äh von wem|Welche unbezahlte Rechnung hat am 24.12.2026 den höchsten Betrag, und welcher Kunde schuldet sie?|geld
+chefin|frage|was hat uns denn das personal im oktober gekostet so alles zusammen|Wie hoch waren die gesamten Personalkosten im Oktober 2026?|geld
+chefin|frage|hat denn der kunde zwei diesen monat schon was überwiesen|Sind vom 01.12. bis 24.12.2026 Zahlungen von Kunde Zwei eingegangen?|geld
+chefin|frage|haben wir kunde drei schon gemahnt und wenn ja wie oft|Wurde Kunde Drei schon gemahnt, und wie viele Mahnungen gab es?|geld
+chefin|frage|was kriegt der enno sand mark für die nacht an zulage pro stunde mein ich|Wie hoch ist die Nachtzulage pro Stunde für Enno Sandmark?|geld
+chefin|frage|wie viel haben wir im november für sprit ausgegeben nein warte im ganzen herbst also september bis november|Wie hoch waren die Kraftstoffkosten vom 01.09. bis 30.11.2026?|geld
+chefin|frage|wie viel geld haben wir dieses jahr denn durch nachträge noch extra rein geholt|Wie hoch ist die Summe der 2026 genehmigten Nachträge?|geld
+chefin|frage|was war denn dieses jahr der teuerste schaden an einem auto von uns|Welcher Fahrzeugschaden verursachte 2026 die höchsten Kosten?|fahrzeug
+chefin|frage|wie viele kilometer hat der kasten wagen eins jetzt eigentlich drauf|Wie hoch ist der aktuelle Kilometerstand von Kastenwagen 1 (XX-UE 100)?|fahrzeug
+einsatzleiter|frage|wer soll denn am dienstag den kasten wagen zwei fahren|Welcher Fahrer ist am Dienstag, 29.12.2026, für Kastenwagen 2 (XX-UE 101) eingeteilt?|fahrzeug
+einsatzleiter|frage|wann war der klein wagen acht eigentlich das letzte mal in der werkstatt|Wann war Kleinwagen 8 (XX-UE 107) zuletzt in der Werkstatt?|fahrzeug
+chefin|frage|wer von unseren leuten hat denn dieses jahr noch gar keine schulung gemacht|Welche Mitarbeiter haben im Jahr 2026 noch an keiner Schulung teilgenommen?|gemischt
+chefin|frage|wer schläft denn grad alles in der pension probe|Welche Mitarbeiter sind am 24.12.2026 in der Unterkunft Pension Probe untergebracht?|gemischt
+chefin|frage|welche aufgaben sind denn bei mir schon überfällig|Welche der Geschäftsführerin zugewiesenen Aufgaben sind am 24.12.2026 überfällig?|gemischt
+chefin|frage|ähm wer hat mir denn heute noch alles eine nachricht geschickt|Von wem hat die Geschäftsführerin am Donnerstag, 24.12.2026, Nachrichten in der App erhalten?|gemischt
+einsatzleiter|frage|wie viele absperr gitter hat denn muster stadt noch nicht zurück gegeben|Wie viele Absperrgitter wurden von der Baustelle Musterstadt Gbf noch nicht zurückgegeben?|gemischt

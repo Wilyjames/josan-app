@@ -1,0 +1,6 @@
+f='/tmp/claude-0/s/542888767230/scratchpad/x/src/modules/assistent/trainiert1225.js'; t=open(f).read()
+t=t.replace('  let bittet = !istFrage(t); const kurz','  globalThis.__D = []; const D = (x) => globalThis.__D.push(x); let bittet = !istFrage(t); const kurz',1)
+t=t.replace('const erste = k[0].sicher, vorn = ','const erste = k[0].sicher; D(["k", k[0].id, +erste.toFixed(2), "regelSicher", regelSicher, "um", umgeschrieben]); const vorn = ',1)
+t=t.replace('const sehr = vorrangs && erste >= VORRANG.ab;','const sehr = vorrangs && erste >= VORRANG.ab; D(["h", h0]);',1)
+t=t.replace('a = gut[0]; if (sehr','a = gut[0]; D(["a", a && a.id, a && a.tuer, a && a.passt, a && a.verliert, a && verliertFilter(a.satz, t), "l", l.length, l[0] && l[0].ruf, l[0] && passt(l[0], t), l[0] && verlangt(l[0], t), "zwei", zweiFragen(t)]); if (sehr',1)
+open(f,'w').write(t)

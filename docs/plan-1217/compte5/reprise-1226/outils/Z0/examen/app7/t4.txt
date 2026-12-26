@@ -1,0 +1,52 @@
+master|frage|welche rechte hat die elif im moment|Welche Rolle und Rechte hat Elif Übungsberg in der App?|neu71
+master|frage|Wer hat die Krankmeldung von Arvid gelöscht und wann?|Wer hat die Krankmeldung von Arvid Brachfeld gelöscht, und zu welchem Zeitpunkt?|neu72
+master|frage|läuft die sicherung nachts durch oder is die hängen geblieben|Wurde die letzte nächtliche Datensicherung erfolgreich abgeschlossen?|neu73
+master|auftrag|mach nen login für unsern neuen Falk, nur als mitarbeiter|Einen App-Zugang für Falk Demowski mit der Rolle Mitarbeiter anlegen.|neu74
+master|auftrag|Nehmen Sie Dario die Rechte für den Fuhrpark wieder weg.|Dario Beispiel die Rolle Fuhrpark entziehen.|neu75
+master|auftrag|der joris hat a neis handy, schmeiß des alte gerät raus|Das alte Gerät von Joris Fernbach aus seinem Benutzerkonto abmelden.|neu76
+master|frage|Ab wann is de Gesa wieder druff aufm Plan?|Wann ist Gesa Platzhalter nach dem Donnerstag, 24.12.2026, das nächste Mal eingeteilt?|neu163
+master|frage|Wohin muss Cleo am Neujahrstag?|Auf welcher Baustelle ist Cleo Musterfeld am Freitag, 01.01.2027, eingeteilt?|neu168
+master|frage|is grad noch einer draußen oder sin alle daheim|Ist am Donnerstag, 24.12.2026, um 22:30 Uhr noch jemand in einer Schicht, und wer?|neu173
+master|frage|kommt demnächst irgendwo ne frische baustelle dazu|Welche Baustellen beginnen nach dem Donnerstag, 24.12.2026, neu?|neu177
+master|frage|Gibt es Leute, die den Tunnel bisher kein einziges Mal gesehen haben?|Welche Mitarbeiter waren noch nie auf Übungstal Tunnel eingeteilt?|neu182
+master|frage|zeig ma was in der kw zwei so ansteht|Welche Schichten stehen in der KW 2 (11.01. bis 17.01.2027) im Einsatzplan?|neu187
+master|frage|Welche Tage sind bei Elif im Januar noch leer?|An welchen Tagen im Januar 2027 hat Elif Übungsberg keine Schicht?|neu190
+master|frage|Haben wir am Mittwoch eine Baustelle ohne einen einzigen Mann?|Auf welchen Baustellen ist am Mittwoch, 30.12.2026, niemand eingeteilt?|neu195
+master|frage|Mit welcher durchschnittlichen Besetzung lief Musterstadt letzte Woche?|Wie viele Mitarbeiter waren in der KW 51 (14.12. bis 20.12.2026) durchschnittlich pro Tag auf Musterstadt Gbf eingeteilt?|neu201
+master|frage|nachtdienst am sonntag, wen hammer da|Welche Mitarbeiter sind am Sonntag, 27.12.2026, in der Nachtschicht eingeteilt?|neu203
+master|frage|Wer hat dieses Jahr die meisten Schichten in Testdorf gemacht?|Welcher Mitarbeiter war 2026 am häufigsten auf Testdorf BÜ eingeteilt?|neu206
+qm|frage|War der Sturz von Dario neulich meldepflichtig für die BG?|Ist der Arbeitsunfall (Sturz) von Dario Beispiel bei der Berufsgenossenschaft meldepflichtig?|neu50
+qm|frage|wer muss noch zur unterweisung dies jahr|Welche Mitarbeiter haben die Sicherheitsunterweisung für 2026 noch nicht gemacht?|neu51
+qm|frage|auf welcher bst ham wir die meisten mängel|Auf welcher Baustelle wurden 2026 die meisten Mängel erfasst?|neu52
+qm|auftrag|foto vom loch im zaun musterstadt an den mangel hängen den i gestern angelegt hab|Das Foto vom Loch im Zaun an den am Mittwoch, 23.12.2026, angelegten Mangel auf Musterstadt Gbf anhängen.|neu53
+qm|auftrag|Die Frist beim Mangel in Testdorf bitte um drei Tage verlängern, bis Donnerstag.|Die Frist des Mangels auf Testdorf BÜ von Montag, 28.12.2026, auf Donnerstag, 31.12.2026, verlängern.|neu54
+qm|auftrag|beschwerde von kunde eins aufnehmen, posten war am handy, übungstal dienstagnacht|Beschwerde von Kunde Eins erfassen: Sicherungsposten auf Übungstal Tunnel war in der Nacht vom Dienstag, 22.12.2026, am Handy.|neu55
+qm|auftrag|trag beim bruno ein dass er heut unterwiesen is, brandschutz|Bei Bruno Probst-Probe die Unterweisung Brandschutz mit Datum Donnerstag, 24.12.2026, eintragen.|neu56
+qm|auftrag|beschwerde von kunde eins aufnehmen, posten war am handy, übungstal dienstagnacht|-|u15
+qm|auftrag|beschwerde von kunde zwei eintragen: absperrung testdorf stand offen am donnerstag|-|u16
+fuhrpark|frage|Hat Piet nach dem Unfall mit dem Bus 5 schon einen Unfallbericht abgegeben?|Liegt der Unfallbericht von Piet Entwurf zum Unfall mit Bus 5 (XX-UE 104) schon vor?|neu36
+fuhrpark|frage|wann muss kleinwagn acht zum ölwechsl|Wann ist der nächste Ölwechsel bei Kleinwagen 8 (XX-UE 107) fällig?|neu37
+fuhrpark|frage|welches auto steht am meisten nur rum|Welches Fahrzeug wurde 2026 am wenigsten genutzt?|neu38
+fuhrpark|auftrag|Bus sechs geht am siebenten in de Werkstatt, Bremsen, zwee Tage|Werkstatttermin für Bus 6 (XX-UE 105) von Donnerstag, 07.01.2027, bis Freitag, 08.01.2027, eintragen: Bremsen.|neu39
+fuhrpark|auftrag|Bei Kastenwagen 2 fehlt der Verbandskasten, bestell einen neuen.|Für Kastenwagen 2 (XX-UE 101) einen neuen Verbandskasten bestellen.|neu40
+fuhrpark|auftrag|dem joris den kombi vier wegnehmen, kriegt jetzt die cleo|Kombi 4 (XX-UE 103) von Joris Fernbach auf Cleo Musterfeld umschreiben.|neu41
+fuhrpark|auftrag|beule am kastenwagen eins is repariert, vierhundertzehn euro, rechnung hab ich hier|Den Schaden (Beule) an Kastenwagen 1 (XX-UE 100) als repariert eintragen, Kosten 410 Euro.|neu42
+teamleiter|frage|wat is mit elif, liegt die immer noch flach|Ist Elif Übungsberg am Donnerstag, 24.12.2026, noch krankgemeldet?|neu29
+teamleiter|frage|Hab ich morgen einen neuen Mann dabei, der noch eingewiesen werden muss?|Welchem Mitarbeiter im Team fehlt für den Einsatz am Freitag, 25.12.2026, noch die Einweisung auf der Baustelle?|neu30
+teamleiter|frage|wieviel stundn hammer heit alle zam auf der baustell|Wie viele Stunden hat das eigene Team am Donnerstag, 24.12.2026, zusammen erfasst?|neu31
+teamleiter|frage|is mein ln von dienstag durch oder ham die wieder was zu meckern|Ist der vom Teamleiter eingereichte Leistungsnachweis vom Dienstag, 22.12.2026, geprüft und angenommen?|neu32
+teamleiter|auftrag|Pause heute für alle halbe Stunde von eins bis halb zwei, trag ein|Für das ganze Team am Donnerstag, 24.12.2026, eine Pause von 13:00 bis 13:30 Uhr eintragen.|neu33
+teamleiter|auftrag|linus geht früher, neunzehn uhr is schluss gewesen für den|Für Linus Tannreich am Donnerstag, 24.12.2026, das Arbeitsende auf 19:00 Uhr setzen.|neu34
+teamleiter|auftrag|Bitte zwei Mann zusätzlich für Sonntag anfragen, wir schaffen das zu viert nicht.|Bei der Einsatzleitung für Sonntag, 27.12.2026, 2 zusätzliche Mitarbeiter für das eigene Team anfordern.|neu35
+fahrgemeinschaft|frage|Fährt Cleo am Mittwoch, oder ist die noch krankgeschrieben?|Ist Cleo Musterfeld am Mittwoch, 30.12.2026, als Fahrerin eingeteilt, oder ist sie noch krankgemeldet?|neu95
+fahrgemeinschaft|frage|wann muss der bus los damit mir um sechs in modellingen sin|Wann muss die Fahrgemeinschaft nach Modellingen Hbf abfahren, um dort um 06:00 Uhr anzukommen?|neu96
+fahrgemeinschaft|frage|wer hat keinen lappen von de leute am sonntag|Welche am Sonntag, 27.12.2026, eingeteilten Mitarbeiter haben keinen Führerschein?|neu97
+fahrgemeinschaft|auftrag|die zwei autos nach musterstadt am montag zusammenlegen, reicht der bus fünf|Die zwei Fahrgemeinschaften nach Musterstadt Gbf am Montag, 28.12.2026, zu einer Fahrt mit Bus 5 (XX-UE 104) zusammenlegen.|neu98
+fahrgemeinschaft|auftrag|Bitte Gesa am Dienstag unterwegs in Testdorf einsammeln lassen.|Bei der Fahrgemeinschaft am Dienstag, 29.12.2026, für Gesa Platzhalter einen Zustieg in Testdorf eintragen.|neu99
+fahrgemeinschaft|auftrag|schmeiß den linus aus der fahrt morgen, der kommt mitm rad|Linus Tannreich aus der Fahrgemeinschaft am Freitag, 25.12.2026, entfernen, weil er mit dem Rad kommt.|neu100
+material|frage|Wo sind die ganzen Funkgeräte hin?|Auf welchen Baustellen oder bei welchen Mitarbeitern befinden sich die Funkgeräte?|neu83
+material|frage|hat der sverre sei zeug scho abgebn wo er doch gekündigt hat|Hat Sverre Morgental, der gekündigt hat, seine Ausrüstung schon zurückgegeben?|neu84
+material|frage|wieviel ham wir für westen ausgegeben dies jahr|Wie hoch waren die Ausgaben für Warnwesten 2026?|neu85
+material|auftrag|bestell fuffzig paar handschuh größe zehn, beim gleichen wie immer|50 Paar Handschuhe in Größe 10 beim üblichen Lieferanten bestellen.|neu86
+material|auftrag|Alba hat heute einen Helm und eine Regenjacke bekommen, bitte verbuchen.|Ausgabe an Alba Testmann am Donnerstag, 24.12.2026, buchen: 1 Schutzhelm und 1 Regenjacke.|neu87
+material|auftrag|lager gezählt, warnleuchten sinds einundvierzig nich fünfundvierzig|Den Lagerbestand der Warnleuchten nach der Zählung von 45 auf 41 berichtigen.|neu88
