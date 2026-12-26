@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/982755148180/scratchpad; cd $S/wt-zug2; timeout 3000 node_modules/.bin/vitest run --maxWorkers=4 $(cat $S/t63c.txt) > $S/t63c.out 2>&1; grep -E "FAIL|Tests |Test Files" $S/t63c.out | sort -u | cut -c1-240 | head -30; bash $S/listen63ckette.sh zug63c-1226 > $S/listen63c.out 2>&1; grep -v remote $S/listen63c.out | cut -c1-200

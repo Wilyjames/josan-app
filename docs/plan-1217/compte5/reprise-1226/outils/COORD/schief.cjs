@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1900,height:967}});await p.goto(process.argv[2],{waitUntil:'load'});await p.waitForTimeout(6000);
+console.log(await p.evaluate(async()=>{let t='';for(const l of document.querySelectorAll('link[rel=stylesheet],link[as=style]'))try{t+=await(await fetch(l.href)).text()}catch{}for(const s of document.querySelectorAll('style'))t+=s.textContent;
+return JSON.stringify({build:[...document.scripts].map(s=>s.src).find(s=>/index-/.test(s)).slice(-22),n:t.length,verlauf:t.match(/[0-9]+deg, ?#787C85/gi),schicht:(t.match(/app-bg(:has\([^)]*\))?::?after\{/g)||[]).length,kurve:(t.match(/var\(--kurve-/g)||[]).length})}));await b.close()})()

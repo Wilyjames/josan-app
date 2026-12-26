@@ -1,0 +1,8 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const f = process.argv[2], b = await chromium.launch();
+const eins = async (w, h) => { const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto('file://' + f); await p.waitForFunction('window.FERTIG===1', null, { timeout: 120000 });
+  const r = await p.evaluate(async () => { S.ruhig = true; S.spielt = false; const out = [], L = Object.keys(HAUS).filter(h => !/^(ma|bs)\./.test(h)).concat(Object.keys(HAUS).filter(h => /^(ma|bs)\./.test(h)).slice(0, 2)); let ges = 0, gut = 0; const wer = {};
+    for (const h of L) { act('haus:' + h); await new Promise(r => setTimeout(r, 30)); const t = [...document.querySelectorAll('#raumtabs button, #raumtabs [data-do]')]; for (const e of t) { e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const q = e.getBoundingClientRect(); const x = q.left + q.width / 2, y = q.top + q.height / 2; if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) { wer['außerhalb'] = (wer['außerhalb'] || 0) + 1; ges++; continue; } const o = document.elementFromPoint(x, y); ges++; if (o && (o === e || e.contains(o) || o.closest('[data-do]') === e)) gut++; else { const n = o ? o.tagName + '#' + (o.id || (o.closest('[id]') || {}).id) + '.' + (o.getAttribute('class') || '') : 'nichts'; wer[n] = (wer[n] || 0) + 1; } } }
+    return { haeuser: L.length, ges, gut, wer }; });
+  console.log(w + 'x' + h, JSON.stringify(r)); await p.close(); };
+await Promise.all([[1440, 900], [1920, 1080], [1906, 881], [1280, 720], [390, 844]].map(([w, h]) => eins(w, h))); await b.close();
