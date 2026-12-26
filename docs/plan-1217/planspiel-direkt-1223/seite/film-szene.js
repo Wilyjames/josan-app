@@ -35,10 +35,14 @@ const FILMSZ = (() => {
     if (!l.length) return null; if (l[0].offset > 0) l.unshift({ ...l[0], offset: 0 }); if (l[l.length - 1].offset < 1) l.push({ ...l[l.length - 1], offset: 1 }); return l;
   }
   /* ---- Eine Bewegung an die Uhr hängen: alle rechnen vom selben Anker, darum laufen sie auf das Bild genau zusammen ---- */
-  function haengen(f) { const a = f.anim; if (!a) return; const [t0, p0] = FILM.anker, ms = (t0 - f.w) * 60000; if (FILM.lauf) { a.playbackRate = FILM.tempo; a.startTime = p0 - ms / FILM.tempo; } else { a.pause(); a.currentTime = ms; } }
-  function eine(f) { const k = bilder(f.p); if (!k) return; const alt = f.anim; f.anim = f.el.animate(k, { duration: (W1 - W0) * 60000, fill: 'both', easing: 'linear' }); f.w = W0; haengen(f); if (alt) alt.cancel(); }
+  function haengen(f) { const a = f.anim; if (!a) return; if (f.ruht) { f.ruht = false; f.el.classList.remove('fort'); } const [t0, p0] = FILM.anker, ms = (t0 - f.w) * 60000; if (FILM.lauf) { a.playbackRate = FILM.tempo; a.startTime = p0 - ms / FILM.tempo; } else { a.pause(); a.currentTime = ms; } }
+  /* Wer gerade nichts tut, ruht (LOTS-VILLE, 26.12.2026): Rund 90 Figuren wurden bei jedem Bild neu gerechnet, auch wenn sie unsichtbar oder still waren, am Telefon fast ein Drittel der Zeit.
+     rege: die Strecken, in denen sich an der Figur wirklich etwas ändert. Dazwischen steht ihre Bewegung an genau derselben Stelle still und wacht vor der nächsten auf ; zu sehen ist dasselbe. Personen und Fahrzeuge zeichnet leben-film.js: hier ruhen sie ganz. */
+  function rege(k) { const l = [], M = W1 - W0; for (let i = 1; i < k.length; i++) { const a = k[i - 1], b = k[i]; if ((!a.opacity && !b.opacity) || (a.opacity === b.opacity && a.transform === b.transform)) continue; const v = W0 + a.offset * M, z = W0 + b.offset * M, w = l[l.length - 1]; if (w && v <= w[1]) w[1] = z; else l.push([v, z]); } return l; }
+  function ruhen(t) { if (!FILM.lauf) return; const vor = FILM.tempo / 120, malt = document.documentElement.classList.contains('leben'); F.forEach(f => { if (!f.anim || !f.rege) return; const wach = !(malt && /^(person|fahrzeug)$/.test(f.p.art)) && f.rege.some(([a, b]) => a <= t + vor && b >= t); if (wach === !f.ruht) return; if (wach) return haengen(f); f.anim.pause(); f.anim.currentTime = (t - f.w) * 60000; f.ruht = true; if (!((lage1(f.p, t) || {}).o > 0)) f.el.classList.add('fort'); }); }   /* vor: eine halbe Sekunde vorher */
+  function eine(f) { const k = bilder(f.p); if (!k) return; const alt = f.anim; f.anim = f.el.animate(k, { duration: (W1 - W0) * 60000, fill: 'both', easing: 'linear' }); f.w = W0; f.rege = rege(k); haengen(f); if (alt) alt.cancel(); }
   /* Ein weiter Sprung: Jede Figur steht sofort richtig, ihre Bewegung wird danach Bild für Bild wieder angehängt. Bis dahin führt der Takt sie. */
-  function stelleHin(f, t) { if (f.anim) { f.anim.cancel(); f.anim = null; } const q = lage1(f.p, t); f.el.style.transform = q ? `translate(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px)` : ''; f.el.style.opacity = q ? q.o : 0; }
+  function stelleHin(f, t) { f.ruht = false; f.el.classList.remove('fort'); if (f.anim) { f.anim.cancel(); f.anim = null; } const q = lage1(f.p, t); f.el.style.transform = q ? `translate(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px)` : ''; f.el.style.opacity = q ? q.o : 0; }
   function fenster(t) { W0 = Math.floor(t / TAG) * TAG - VOR; W1 = W0 + VOR + TAG + NACH; }
   function springe(t) { fenster(t); reihe = [...F.values()]; reihe.forEach(f => stelleHin(f, t)); }
   /* ---- Figuren: einmal hingestellt, dann nur noch bewegt ---- */
@@ -65,7 +69,7 @@ const FILMSZ = (() => {
     if (FILM.fertig) FILM.live(); if (FILM.glied() !== glied) { glied = FILM.glied(); if (glied >= 0 && FILM.lauf) F.forEach(haengen); }   /* Rückblick: nächstes Stück der Uhr, oder angekommen im Jetzt */
     if (FILM.folgt && Math.abs(FILM.t() - FILM.jetzt()) > .05) FILM.live(); let t = FILM.t(); if (t >= FILM.bis || t <= FILM.von) { if (FILM.lauf) FILM.setzen(t, { lauf: false }); }
     if (reihe.length) { const bis = performance.now() + 3; do eine(reihe.shift()); while (reihe.length && performance.now() < bis); if (FILM.lauf) for (const f of reihe) if (!f.anim) stelleHin(f, t); } else if (Date.now() - RECH > 120000 && !document.hidden) erneuern(); else if (t > W1 - TAG || t < W0 + VOR / 4) { fenster(t); reihe = [...F.values()]; }
-    if (n - letzt > 90) { letzt = n; haltung(t); FILMZ.zeigen(t); FILMGR.zeigen(t); } FILMG.zeigen(t);
+    if (n - letzt > 90) { letzt = n; ruhen(t); haltung(t); FILMZ.zeigen(t); FILMGR.zeigen(t); } FILMG.zeigen(t);
   }
   FILM.hoeren(() => { const t = FILM.t(); if (t > W1 - TAG / 2 || t < W0 + 60) springe(t); else F.forEach(f => (f.anim ? haengen(f) : stelleHin(f, t))); haltung(t); FILMZ.zeigen(t, 1); FILMGR.zeigen(t); FILMG.neu(t); });
   document.addEventListener('visibilitychange', () => { vorher = 0; });
