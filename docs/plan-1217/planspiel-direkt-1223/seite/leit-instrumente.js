@@ -13,7 +13,7 @@ const LEITI = window.LEITI = (() => {
   const offenLesen = () => { if (AN.zahl()) return false; const z = R.ziel('woche'); if (!z || !z.gelesen) return false; const eo = ZUSATZ.kern.eo || {}, l = [...L(z.stunden).filter(x => x.off > 0).map(x => ({ ...x, gr: x.art === 'fahrzeug' ? 'Fahrzeug fehlt' : 'Person fehlt' })), ...STUNDEN.ohneFn().l.map(x => ({ ...x, gr: 'niemand eingeteilt, Funktion fehlt' }))]
       .map(x => { const d = eo[x.id] == null ? -1 : eo[x.id]; return { d, bn: x.bn, von: x.von, bis: x.bis, tag: KERN.tagVon(x.von), std: d >= 0 && OBJ[d] ? OBJ[d].s : 0, gr: x.gr, f: '' }; }), k = l.map(x => x.d).join(); if (OFFEN && OFFEN.k === k) return false; OFFEN = { k, l }; lageAlt = null; return true; };
   let gefAlt = null, gefNeu = null, gefO = null; KLAR.gefMit(g => { if (!OFFEN) return g; if (gefAlt !== g || gefO !== OFFEN) { gefAlt = g; gefO = OFFEN; gefNeu = KERN.eineLage({ rot: g, gelb: [], ok: [], n: g.length }, OFFEN.l).rot; } return gefNeu; });
-  EINELAGE.von = A => { if (!A || !OFFEN) return A; if (lageAlt !== A) { lageAlt = A; lageNeu = KERN.eineLage(A, OFFEN.l); } return lageNeu; };
+  UEBER.eineLage(A => { if (!A || !OFFEN) return A; if (lageAlt !== A) { lageAlt = A; lageNeu = KERN.eineLage(A, OFFEN.l); } return lageNeu; });
 
   /* ---- die Fakten je Motor: [Fakten, Liste je Maß] ---- */
   const FAKT = [
@@ -41,7 +41,7 @@ const LEITI = window.LEITI = (() => {
   /* ---- seit gestern: Zahl und Maß, je Profil auf diesem Gerät. Kein Betrag, kein Name. Nur der echte Stand von heute zählt ---- */
   const KEY = () => 'josan-ps-leitstand-' + S.profil, lies = () => { try { return JSON.parse(localStorage.getItem(KEY()) || 'null'); } catch (e) { return null; } }; let AB = null, abP = '';
   const ablage = () => { if (abP !== S.profil) { abP = S.profil; AB = lies(); } return AB; }, seit = x => (AN.zahl() ? null : KERN.trend(x, KERN.gestern(ablage(), x.art), heute()));
-  const merke = () => { if (AN.zahl() || S.modus > 1 || S.bezug) return; const n = KERN.merken(ablage(), I, heute()); if (JSON.stringify(n) === JSON.stringify(AB)) return; AB = n; try { localStorage.setItem(KEY(), JSON.stringify(n)); } catch (e) { /* ohne Speicher gibt es kein „seit gestern“ */ } };
+  const merke = () => { if (AN.zahl() || S.modus > 1 || S.bezug) return; const n = KERN.merken(ablage(), I, heute()); if (JSON.stringify(n) === JSON.stringify(AB)) return; AB = n; try { localStorage.setItem('josan-ps-leitstand-' + S.profil, JSON.stringify(n)); } catch (e) { /* ohne Speicher gibt es kein „seit gestern“ */ } };
 
   /* ---- das Schild im Band und sein Feld ---- */
   const kurzE = e => e.replace(' mindestens', ' mind.'), pkt = s => `<i class="lipkt" data-stufe="${s}"></i>`;
