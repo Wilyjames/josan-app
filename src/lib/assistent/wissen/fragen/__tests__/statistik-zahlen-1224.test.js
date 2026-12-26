@@ -1,6 +1,6 @@
 // Z2 24.12 (COORD : « dans son droit il doit répondre à tout ce que sa page montre ») : ein Satz über die Zahlen der Statistik, in seine Teile zerlegt (wi-f35). Erfundene Namen und Beträge ; heute ist Mittwoch, 16.12.2026.
 import { describe, it, expect } from "vitest"; import { frag, jede, id, text, mit } from "./hilfe-neu-1224.js"; import { statFrage, statSchluessel, statZeiten } from "../statFrage1224.js"; import { erkennen } from "../erkennen.js";
-import { QUELLEN } from "../../../../../modules/assistent/wissen/fragen-quellen/wirtschaft.js"; import { geldVon, zahlen as QU } from "./welt-wirtschaft.js";
+import { STATISTIK } from "../leser/statistik1224.js"; import { QUELLEN } from "../../../../../modules/assistent/wissen/fragen-quellen/wirtschaft.js"; import { geldVon, zahlen as QU } from "./welt-wirtschaft.js";
 
 const S = "wi-f35", W = { baustellen: ["Bahnhof Muster", "Gleis Beispiel"], kunden: ["Muster AG", "Probe GmbH"], personen: ["Max Muster"] }, spec = (t) => { const f = erkennen(`⇢wi-f35 ${t}`, { woerter: W, jetzt: new Date("2026-12-16T09:00:00Z") }); f.roh = t; return statFrage(f, W); };
 describe("Statistiker : was die Prüfung abgelehnt bekam", () => {
@@ -23,6 +23,12 @@ describe("neue Sätze mit denselben Teilen", () => {
   it("jede Zahl steht für sich : die Zeilen nennen, woraus sie besteht", () => { const t = text(frag("statistiker", "Umsatz Q3 gegen Q2")); expect(t).toContain("3. Quartal 2026: 25.500,00 €"); expect(t).toContain("2. Quartal 2026: 16.500,00 €"); const s = text(frag("statistiker", "was hat uns der sprit seit september gekostet")); expect(s).toContain("September 2026 bis Dezember 2026: 4.400,00 € Kosten für Kraftstoff."); expect(s).toContain("Keiner Baustelle zugeordnet: 880,00 €"); });
 });
 describe("Grenzen", () => {
+  it("S1, 26.12. : Kosten und Umsatz am Tag, geteilt durch die Tage mit Schichten ; eine Baustelle, ein Tag und « im Monat » bleiben, wie sie waren", () => {
+    for (const s of ["Was kosten wir pro Tag?", "Was kostet uns ein Tag im Schnitt?", "Wie viel Umsatz machen wir am Tag?", "Umsatz pro Tag im November"]) { expect(spec(s).schnitt, s).toBe("tag"); const t = text(frag("statistiker", s)); expect(t, s).toMatch(/im Schnitt [\d.,]+ € am Tag, gerechnet über \d+ Tage mit Schichten/u); expect(t).toContain("Tage ohne Schicht zählen nicht mit."); }
+    const s = spec("Was kosten wir pro Tag?"), K = statZeiten(s, "2026-12-16").map((p) => p.key); expect(K.every((k) => /^monat:/u.test(k)), K.join()).toBe(true);
+    const nur = (o) => new Proxy({}, { get: (_, k) => (K.includes(String(k)) ? o[k] : undefined) }), Q = QU(), r = STATISTIK["wi-f35"].leser({ f: { stat: s, text: "", zeit: { heute: "2026-12-16" } }, q: { statistikZahlen: { geld: nur(Q.geld), stunden: nur(Q.stunden) } }, heute: "2026-12-16", drole: "statistiker", sd: {}, menu: [] }); expect(r.kopf).toMatch(/am Tag, gerechnet über/u);   // im Schirm werden nur die Monate gelesen, nie das Jahr
+    expect(spec("was geben wir für unterkünfte aus im monat so").schnitt).toBe("monat"); expect(spec("Umsatz am Tag der Deutschen Einheit")?.schnitt || null).toBe(null); expect(spec("Umsatz im November").schnitt).toBe(null);
+  });
   it("FONCTIONS-1, 25.12. : die Bilanz ohne Zeit ist die des Jahres ; andere Bilanzen und der Preis einer Stunde bleiben bei ihrem Leser", () => {
     for (const t of ["Wie sieht die Bilanz aus?", "Wie ist unsere Bilanz", "Zeig mir die Bilanz"]) { expect(spec(t).massen, t).toEqual(["umsatz", "kosten", "gewinn", "stunden"]); expect(statSchluessel ? spec(t).zeiten[0].key : "").toBe("jahr:2026"); }
     expect(id(frag("chefin", "Wie sieht die Bilanz aus?"))).toBe(S);

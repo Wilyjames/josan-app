@@ -16,7 +16,7 @@ it("gezählt wird jedes Wochenende für sich ; ein Wochenende ohne Plan wird gen
 });
 it("was der Satz meint", () => {
   const o = { welt: weltJetzt(), jetzt: new Date(weltJetzt().jetzt) }, x = (s) => offenSatz(s, o) || {};
-  expect(x("Wem haben wir zu viel gezahlt?").satz).toBe("⇢lohn-f13 ueberzahlt"); expect(x("Wer hat den Bohrhammer zurückgebracht?").satz).toBe("⇢mat-f12 zurueck Bohrhammer"); expect(x("Welches Haus ist am vollsten?").satz).toBe("⇢unt-f19 auslastung vollste"); expect(x("Tausch die Fahrer von Montag").kopf).toBe("Wer soll fahren?"); expect(x("Kann ich die Leute heimschicken?").kopf).toMatch(/^Das entscheidest du\. Heute arbeite/u);
+  expect(x("Wem haben wir zu viel gezahlt?").satz).toBe("⇢lohn-f13 ueberzahlt"); expect(x("Wer hat den Bohrhammer zurückgebracht?").satz).toBe("⇢mat-f12 zurueck 〔Bohrhammer〕"); expect(x("Welches Haus ist am vollsten?").satz).toBe("⇢unt-f19 auslastung vollste"); expect(x("Tausch die Fahrer von Montag").kopf).toBe("Wer soll fahren?"); expect(x("Kann ich die Leute heimschicken?").kopf).toMatch(/^Das entscheidest du\. Heute arbeite/u);
   for (const s of ["Wer hat den Schlüssel zurückgebracht?", "Tausch die Fahrer Max und Anna am Montag", "Schick die Leute nach Hanau", "Welches Haus ist frei?", "Genehmige den Urlaub", "Sag allen: ihr könnt früher gehen"]) expect(offenSatz(s, o), s).toBe(null);
   expect(zweiFragen("Wie viele Überstunden und wie viel Urlaub hat Enno?").map((z) => z.satz)).toEqual(["Wie viele Überstunden hat Enno?", "Wie viel Urlaub hat Enno?"]); expect(zweiFragen("Überstunden und Urlaub von Enno").map((z) => z.satz)).toEqual(["Wie viele Überstunden hat Enno?", "Wie viel Urlaub hat Enno?"]); expect(zweiFragen("Wie viele Stunden und Pausen hat Enno?")).toBe(null);
 });
@@ -25,6 +25,13 @@ it("die Antwort kommt aus den echten Zahlen, ohne Zeichen für die Maschine", ()
 });
 it("wie sich die Überstunden entwickeln : Monat für Monat, nie der Umsatz", () => {
   const T = (s) => { const r = lies(s, "chefin"); return `${r.voll || r.text}`; };
-  for (const s of ["Entwicklung der Überstunden aller Mitarbeiter je Monat", "Wie haben sich die Überstunden entwickelt?", "Überstunden je Monat"]) { expect(T(s), s).toMatch(/Überstunden|über \d+ Stunden je Schicht/u); expect(T(s), s).not.toMatch(/Umsatz|€|⇢/u); expect(T(s), s).toMatch(/Dezember 2026: .*Monat läuft noch|Nur im |keine Schicht im geladenen Plan/u); }
+  for (const s of ["Entwicklung der Überstunden aller Mitarbeiter je Monat", "Wie haben sich die Überstunden entwickelt?", "Überstunden je Monat"]) { expect(T(s), s).toMatch(/Überstunden|über \d+ Stunden je Schicht/u); expect(T(s), s).not.toMatch(/Umsatz|€|⇢/u); expect(T(s), s).toMatch(/Dezember 2026: .*Monat läuft noch|Nur im |keine Schicht im geladenen Plan|keine Schicht länger als \d+ Stunden/u); }
   expect(T("Wie viele Überstunden hatten wir im November?")).not.toMatch(/gestiegen|gesunken/u);
+});
+it("26.12. abends, im Schirm gesehen", () => {
+  const o = { welt: weltJetzt(), jetzt: new Date(weltJetzt().jetzt) };
+  const u = offenSatz("Zieh Enno einen Tag Urlaub ab", o); expect(u.kopf).toBe("Wie meinst du das?"); expect(u.chips.map((c) => c.text)).toEqual(["Urlaubstag eintragen", "Anspruch ändern", "Wie viel ist übrig?"]); expect(offenSatz("Zieh Enno 50 Euro ab", o)).toBe(null);
+  expect(`${offenSatz("Kann ich die Leute heimschicken?", o).kopf}`).not.toMatch(/arbeitet (?:[2-9]|\d\d)/u);
+  const r = lies("Wer hat den Bohrhammer zurückgebracht?", "chefin"); expect(`${r.voll || r.text}`).toContain("Bohrhammer");
+  for (const s of ["Wer hat jedes Wochenende gearbeitet?"]) { const a = lies(s, "chefin"); expect(`${a.voll || a.text}`).not.toContain(".. "); }
 });
