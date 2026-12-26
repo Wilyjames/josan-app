@@ -1,0 +1,13 @@
+.qw26{display:grid;gap:6px;margin-top:8px;max-width:34rem}
+.qw26 p{margin:0}
+.qw26-titel{font-weight:600}
+.qw26-titel span{font-weight:400}
+.qw26 dl{display:grid;gap:4px;margin:0}
+.qw26 dl>div{display:flex;justify-content:space-between;gap:16px}
+.qw26 dt{min-width:0}
+.qw26 dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.qw26 [data-ohne] dd,.qw26-gruende{color:var(--tx-muted)}
+.qw26-warum{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.qw26-gruende{display:grid;gap:6px}
+.shell .qw26 .qw26-gruende[id]{scroll-margin:0 0 120px}
+@media(max-width:600px){.shell .qw26 .qw26-gruende[id]{scroll-margin:0 0 150px}}

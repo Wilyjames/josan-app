@@ -39,7 +39,7 @@
 // ============================================================
 import KundeFrage from "./KundeFrage1224.jsx"; import { KUNDE } from "../naechster1224.js"; import { tt } from "../../../i18n.js"; import { SchrittZurueckziehen } from "./KetteSteuerung.jsx"; import ErsatzWeiter, { GewaehltHier } from "./ErsatzWeiter1223.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { gleicherName } from "../../../lib/format.js";
-import { OHNE_TUER } from "../../../lib/ketten/kette.js";
+import { OHNE_TUER } from "../../../lib/ketten/kette.js"; import { MELDUNG_TUER_WORT, MELDUNG_WIRKUNG_WORT, meldungTuer } from "../../../lib/audit/meldung1226.js";
 // `KETTEN_SCHRITT_ANKER` n'est PAS importé ici, et c'est voulu : le juge du
 // registre des écrans lit les SOURCES et ne sait pas interpoler une constante.
 // L'ancre d'étape se pose donc en LITTÉRAL (`"kette.schritt-" + s.code`), et
@@ -198,7 +198,7 @@ export default function ErsatzVorbereiten({
                     {tt(ns && stand === "zu_genehmigen" && st.freigabe ? "freigegeben, noch nicht ausgeführt" : STAND_WORT[stand] || stand)}
                   </span>
                 </div>
-                <div className="kf-item-g">{wort(WIRKUNG_WORT, s.wirkung)}</div>
+                <div className="kf-item-g">{meldungTuer(s) ? tt(MELDUNG_WIRKUNG_WORT) : wort(WIRKUNG_WORT, s.wirkung)}</div>
                 {/* LA PORTE ET LE DOMAINE : l'autorisation nécessaire, nommée. */}
                 <div className="kf-item-g">
                   {tt(SCHIRM_WORT.tor)}: {wort(TUER_WORT, s.tor)} · {wort(BEREICH_WORT, s.bereich)}
@@ -208,7 +208,7 @@ export default function ErsatzVorbereiten({
                   <div className="kf-item-g">
                     {/* 07.10.2026 · clause 385 — LA PORTE QUI MANQUE SE DIT :
                         traduite et marquée, jamais confondue avec une porte. */}
-                    {tt(SCHIRM_WORT.zielTor)}: {s.zielTor === OHNE_TUER
+                    {tt(SCHIRM_WORT.zielTor)}: {meldungTuer(s) ? tt(MELDUNG_TUER_WORT) : s.zielTor === OHNE_TUER
                       ? <span className="kf-chip orange" data-anker="kette.ohne-tuer" title={tt(OHNE_TUER)}>{tt("außerhalb der App")}</span>
                       : wort(TUER_WORT, s.zielTor)}
                     {/* 02.10.2026 · le NOM du profil, pas son code (« unterkunft »

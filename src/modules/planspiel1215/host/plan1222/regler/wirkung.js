@@ -23,6 +23,7 @@ import { globalSetzen, leererEntwurf } from "../../../../tagesbericht/netzSteuer
 import { werteVon } from "../../../../../lib/zwilling/reglerSimulation.js";
 import { schalterAn } from "../../../../../lib/schalterKarte.js";
 import { profilzielWirktAn } from "../../../../zwillingRegler/eineSeite/sollZieleRein.js";
+import { querAn, querRechnen, querAusZielen } from "./quer1226.js";
 import { vorabRpc, REGEL } from "../../../../../lib/refusVorab1218.js";
 
 export const FRIST_WIRKUNG_SCHALTER = "planspiel:plan_konzept_1222";   // la même que dans 20261222170000
@@ -96,6 +97,7 @@ function soll(r, wert, { quellen, stand }) {
   return gut({ satz: d === 0 ? "Diese Woche ändert sich am Ziel nichts." : `Das Ziel ${d > 0 ? "steigt" : "sinkt"} um ${std(d)}: von ${std(haupt.vorher)} auf ${std(haupt.nachher)}.`,
     saetze: [haupt.fehltNachher > 0 ? `Dann fehlen diese Woche ${std(haupt.fehltNachher)} bis zum Ziel. Heute fehlen ${std(haupt.fehltVorher)}.` : "Diese Woche ist das Ziel dann schon erreicht.", ERST],
     stunden: { vorher: haupt.vorher, nachher: haupt.nachher, differenz: d, einheit: "h", art: "gerechnet", sinn: "ziel", quelle: "Ziel und Wochenplan dieser Woche" },
+    je: ziel === "gesamt" ? je.filter((x) => x !== haupt) : null,
     andere: je.filter((x) => x !== haupt && x.differenz !== 0).map((x) => ({ ort: `g${x.nr}`, art: "gerechnet", stunden: x.differenz, text: `${GLIED[x.nr].name}: ${x.differenz > 0 ? "+" : "−"}${std(x.differenz)}` })) });
 }
 function profilziel(r, wert, { stand }) {
@@ -130,15 +132,23 @@ async function frist(r, wert, { quellen, P }) {
   if ((!a || a.fehler) && !ort) a = await P.rejeu(f.element, w);   // sans la lecture des heures : les cas seuls
   if (!a || a.fehler || a.gemessen === false) return nichts("Die letzten vier Wochen sind gerade nicht lesbar.");
   if (!(a.heute && a.heute.anzahl > 0)) return nichts(ort ? "Auf dieser Baustelle gab es in den letzten vier Wochen keinen solchen Fall." : "In den letzten vier Wochen gab es keinen solchen Fall.");
-  return ausRejeu(a, w, f.einheit, andere, "Fälle der letzten vier Wochen");
+  return ausRejeu(a, w, f.einheit, andere, "Fälle der letzten vier Wochen", f.element);
 }
-function ausRejeu(a, w, einheit, andere, quelle) {
+/** zwilling:quer_wirkung_1226 : ce que la liste compte vraiment (des cas signalés), pour ne pas contredire « Gemessen an … », qui compte ce qui est arrivé. */
+const GEMELDET = Object.freeze({
+  ln_3t: ["gemeldeter fehlender Leistungsnachweis", "gemeldeten fehlenden Leistungsnachweisen", "Gezählt sind nur Leistungsnachweise, die der Zwilling als fehlend gemeldet hat. Nachweise, die von selbst kamen, sind hier nicht dabei."],
+  plan_bestaetigt: ["gemeldete unbestätigte Schicht", "gemeldeten unbestätigten Schichten", "Gezählt sind nur Schichten, die der Zwilling als unbestätigt gemeldet hat."],
+});
+function ausRejeu(a, w, einheit, andere, quelle, element = "") {
   const v = a.heute, n = a.simuliert, d = n.spaet - v.spaet, hv = v.spaet === 0 ? 0 : zahl(v.stunden), hn = n.spaet === 0 ? 0 : zahl(n.stunden), mitH = "stunden" in v && hv != null && hn != null;
   const dh = mitH ? R1(hn - hv) : null, ohne = Math.max(v.ohne_stunden || 0, n.ohne_stunden || 0), gesch = (v.geschaetzt || 0) + (n.geschaetzt || 0) > 0;
-  const saetze = [`Mit ${dauerText(w, einheit).replace(/(tage|Tage)$/, "$1n")} wären in den letzten vier Wochen ${n.spaet} von ${faelle(n.anzahl)} zu spät gewesen. Heute zählen ${v.spaet}.`];
+  const was = querAn() ? GEMELDET[element] : null, mit = `Mit ${dauerText(w, einheit).replace(/(tage|Tage)$/, "$1n")}`;
+  const saetze = was ? [`${mit} wären in den letzten vier Wochen ${n.spaet} von ${n.anzahl} ${was[n.anzahl === 1 ? 0 : 1]} zu spät gewesen, mit der Frist von heute ${v.spaet}.`]
+    : [`${mit} wären in den letzten vier Wochen ${n.spaet} von ${n.anzahl} ${n.anzahl === 1 ? "Fall" : "Fällen"} zu spät gewesen. Heute zählen ${v.spaet}.`];
   if (mitH && dh !== 0) saetze.push(dh > 0 ? "Diese Stunden sind damit nicht gerettet. Du erfährst nur früher davon." : "Diese Stunden fallen dann später auf.");
   if (mitH && ohne) saetze.push(`${faelle(ohne)} ohne Stundenangabe ${ohne === 1 ? "ist" : "sind"} nicht mitgerechnet.`);
   if (!mitH) saetze.push("Wirkung in Stunden: nicht berechenbar.");
+  if (was) saetze.push(was[2]);
   const satz = d === 0 && !dh ? "In den letzten vier Wochen hätte das nichts geändert."
     : dh ? `${gesch ? "Etwa " : ""}${std(dh)} wären ${dh > 0 ? "früher" : "später"} aufgefallen.` : `${faelle(Math.abs(d))} ${Math.abs(d) === 1 ? "wäre" : "wären"} ${d > 0 ? "früher" : "später"} aufgefallen.`;
   return gut({ satz, saetze, andere, faelle: { vorher: { anzahl: v.anzahl, spaet: v.spaet }, nachher: { anzahl: n.anzahl, spaet: n.spaet }, tage: TAGE, quelle },
@@ -181,6 +191,14 @@ function netzWirkung(r, wert, { quellen }) {
 const JE = { soll, profilziel, frist, vertretung, selbst, autonomie, netz: netzWirkung };
 const OHNE = { traeger: "Wer eine Aufgabe bekommt, ändert keine gemessene Stunde.", verteilung: "Wer eine Aufgabe bekommt, ändert keine gemessene Stunde.", ablauf: "Für einen einzelnen Ablauf gibt es noch keine Nachrechnung.", schwelle: "Diese Schwelle passt der Zwilling erst nach neuen Fällen an." };
 
+/** zwilling:quer_wirkung_1226 : { quer } = les autres Bahnhöfe, en heures ; AUS ou effet déjà « nicht berechenbar » : rien (l'aperçu d'hier). */
+function quer(r, w, je, quellen) {
+  if (!w.berechenbar || !querAn()) return {};
+  if (je) return { quer: querAusZielen(je) };
+  const s = sollQuellen(quellen), n = r.art === "frist" ? fristName(r.frist.art, r.frist.element) : null, m = /^soll\.glied\.([2-7])$/.exec(r.id), nr = m ? Number(m[1]) : n && n.glieder.length ? n.glieder[0] : null;
+  return { quer: querRechnen({ nr, differenz: w.stunden ? w.stunden.differenz : null, sinn: w.stunden ? w.stunden.sinn : null, historie: s.historie, montagHeute: s.montagHeute, nurOrt: !!(r.frist && r.frist.portee === "projekt") }) };
+}
+
 /** L'effet de `wert` sur ce réglage. Ne lève jamais ; ce qui ne se calcule pas : berechenbar false, sans aucun chiffre. */
 export async function reglerWirkung(regler, wert, { quellen = {}, stand = null, porten = {}, jetzt = () => new Date() } = {}) {
   const am = jetzt().toISOString();
@@ -190,6 +208,6 @@ export async function reglerWirkung(regler, wert, { quellen = {}, stand = null, 
   if (falsch) return { ...nichts(falsch), gerechnetAm: am };
   if (regler.art === "betriebswert") return { ...nichts(""), berechenbar: true, grund: "", satz: `Gilt ab dem Speichern: ${wert} ${regler.grenzen.einheitText} statt ${regler.heute.text}.`, saetze: ["Andere geöffnete Geräte übernehmen es in höchstens fünf Minuten."], gerechnetAm: am };   // dieselben Sätze wie in « Einstellungen » der App
   if (!JE[regler.art]) return { ...nichts(regler.id.startsWith("schwelle.zahl.") ? "Wie viele Aufgaben danach mehr allein laufen, rechnet die App noch nicht." : OHNE[regler.art] || "Dafür gibt es noch keine Nachrechnung."), gerechnetAm: am };
-  try { return { ...(await JE[regler.art](regler, wert, { quellen, stand, P: { ...WIRKUNG_PORTEN, ...porten } })), gerechnetAm: am }; }
+  try { const { je, ...w } = await JE[regler.art](regler, wert, { quellen, stand, P: { ...WIRKUNG_PORTEN, ...porten } }); return { ...w, ...quer(regler, w, je, quellen), gerechnetAm: am }; }
   catch (e) { console.error(e); return { ...nichts("Die Nachrechnung hat nicht geklappt."), gerechnetAm: am }; }
 }

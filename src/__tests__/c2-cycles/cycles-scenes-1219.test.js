@@ -40,7 +40,6 @@ const schluessel = (szene, t) => `${szene} · ${t.aufruf} → ${t.ziel}`;
 
 // ② cycles connus (membres triés) → propriétaire ; portes attendues (triées). Tout écart = rouge.
 const ZYKLEN_BEKANNT = {
-  // 26.12 (Zug 66) : startLesen1223.js, les lectures d'avance par paquets, entre dans le même anneau ; quatre portes comme avant, « laden » vide.
   // 23.12 (h98, d868b998900) : la lecture groupée du départ entre dans l'anneau data ↔ storage ; aucun appel au chargement (« laden » vide, vérifié ci-dessous).
   // 22.12 (C2-GARDES-RETRAIT-4, q11) : la paie ouverte, le graphe suit lohn/logic, lohn/nachweis, abschluss et ln/management :
   // les trois anciens cycles einsatzsteuerung, abwesenheit/antraege/verwaltung et kraftstoff ne forment plus qu'UN SCC de 12.

@@ -19,7 +19,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import ErsatzKetteHost from "./ErsatzKetteHost.jsx";
+import ErsatzKetteHost from "./ErsatzKetteHost.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { KETTE_NEUER_AUFTRAG } from "../../../lib/ketten/neuerAuftrag.js";
 import { KETTE_AUFNAHME } from "../../../lib/ketten/aufnahme.js";
 import { KETTE_AUDIT_PROBE } from "../../../lib/ketten/auditProbe.js";
@@ -104,7 +104,7 @@ export default function AufgabenKetteBlock({
     <section className="kf-liste" data-anker={`kette.${code}.block`}>
       {!offen
         ? <button type="button" className="btn-ghost" data-anker={`kette.${code}.oeffnen`}
-          onClick={() => setOffen(true)}>⛓️ {tt(t.knopf)}</button>
+          onClick={() => setOffen(true)}><LinienIcon name="link" size={18} /> {tt(t.knopf)}</button>
         : <>
           <KettenLage code={code} lage={lage} />
           <ErsatzKetteHost ketteCode={code} titel={t.titel} oeffnenLabel={t.oeffnen}

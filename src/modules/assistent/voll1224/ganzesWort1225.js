@@ -63,8 +63,10 @@ export function glatt(satz, o) {
   }
   return tageGesagt(aus.join(" ")) + rest;
 }
+/** Was hinter dem Doppelpunkt steht, hat die Person so geschrieben : es bleibt Wort für Wort (« Probe am Tor drei » wurde « Probeheim am Tor drei », und die Aufgabe bekam drei fremde Leute dazu). SMART-1, 26.12. */
+const textBleibt = (vorher, neu) => { const i = vorher.search(/:\s/u), j = neu.search(/:\s/u); return i > 0 && j > 0 ? neu.slice(0, j) + vorher.slice(i) : neu; };
 /** Zuerst die eigenen Wörter der Firma, dann das allgemeine Ohr (gesprochen.js). */
-export function glattDann(satz, o) { const a = glatt(satz, o); let b = a; try { b = txt(schriftlich(a, woerterDerWelt(o.welt), o.kontext && o.kontext.drole)); } catch { /* bleibt a */ } return [...new Set([a, b])].filter((x) => x && x !== txt(satz) && !/^⇢/u.test(x)); }
+export function glattDann(satz, o) { const a = glatt(satz, o); let b = a; try { b = textBleibt(a, txt(schriftlich(a, woerterDerWelt(o.welt), o.kontext && o.kontext.drole))); } catch { /* bleibt a */ } return [...new Set([a, b])].filter((x) => x && x !== txt(satz) && !/^⇢/u.test(x)); }
 const ZEHN_ZWEITEILIG = /(^|[^\p{L}])(drei|vier|fünf|sech|sieb|acht|neun)\s+(zehn(?:t\p{L}{1,2})?)(?!\p{L})/giu, HUNDERT = /(^|[^\p{L}])(ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zwölf|fünfzehn)\s+(hundert)(?!\p{L})/giu, VON_BIS_MUND = /(^|\s)(von\s+)(\p{L}{3,})(\s+bis\s+(?:um\s+)?)(\p{L}{3,})(?!\p{L})/giu;
 /** Z0 26.12 : das Diktat zerlegt die Zahl (« acht und zwanzigster », « fünf zehnten », « sechs hundert »), die Mundart beugt die Uhrzeit (« von achte bis um sechse »). Nur zusammengefügt, sonst bleibt der Satz. */
 export const zahlGanz = (satz) => String(satz == null ? "" : satz).replace(ZAHL_ZWEITEILIG, (_, v, a, b) => `${v}${a}und${b}`).replace(ZEHN_ZWEITEILIG, (_, v, a, b) => `${v}${a}${b}`).replace(HUNDERT, (_, v, a, b) => `${v}${a}${b}`)

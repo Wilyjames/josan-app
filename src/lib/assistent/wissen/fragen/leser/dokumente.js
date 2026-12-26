@@ -8,7 +8,7 @@ import { zeigerBeweisend, zeigerOffen } from "../../../../dokument/register.js";
 import { ABTEILUNGEN, abteilungenFuer } from "../../../../../modules/dokumentation/logic.js";
 import { satz, zahlWort, datum, txt, liste, tagVon, einmal, zeitraum, inZeit, istOrt, rueckfrage, nichtGelesen, wochenIn, wochenJeBaustelle, plusTage } from "../werkzeug.js";
 import { postfachLn } from "../../../../../modules/dateien/logic.js"; import { isoDay } from "../../../../dates.js";
-import { verlaufZeile, istAenderung } from "./planung.js";
+import { verlaufZeile, istAenderung, werVon } from "./planung.js";
 import { abteilungIn } from "./koordination.js";
 import { imBereichVerwaltung } from "../../verlaufVerwaltung1224.js";
 import { gleicherName } from "../../../../format.js"; import { BUERO_PROFILE } from "../../szenario.js";
@@ -115,7 +115,7 @@ export const DOKUMENTE = {
     titel: "Änderungen", quelle: "Verlauf", braucht: ["verlauf"], ansichtFrei: ["verwaltung"],   // Chef 24.12., 18:44, Recht 6 : die Verwaltung sieht die Änderungen IHRES Bereichs und den Verlauf einer Person darin ; nie Lohn, nie Gesundheit (der Filter unten)
     leser(x) {
       const vw = x.drole === "verwaltung", ueber = !vw && !!x.f.person && /^verlauf\b/.test(txt(x.f.text)), ziel = { view: vw ? "dokumente" : "verlauf" }, g = x.f.zeit.genannt, seit = g === "tag" && /\bseit\b/i.test(txt(x.f.roh)) ? { von: x.f.zeit.tag, bis: x.heute, wort: `Seit ${datum(x.f.zeit.tag)}` } : null, z = seit || (g ? zeitraum(x.f) : vw || ueber ? { von: plusTage(x.heute, -30), bis: x.heute, wort: "Letzte 30 Tage" } : { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1), wort: datum(plusTage(x.heute, -1)) }), thema = vw ? VW_THEMA.find(([re]) => re.test(txt(x.f.roh))) : null;
-      const l = liste(x.q.verlauf).filter((e) => istAenderung(e) && inZeit(tagVon(e.ts), z) && (vw ? imBereichVerwaltung(e) && (!x.f.person || gleicherName(txt(e.akteur), x.f.person) || betrifft(x, e, x.f.person)) && (!thema || thema[0].test(`${txt(e.domaene)} ${txt(e.aktion)} ${txt(e.art)}`)) : ueber ? betrifft(x, e, x.f.person) || gleicherName(txt(e.akteur), x.f.person) : !x.f.person || gleicherName(txt(e.akteur), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => e.akteur));
+      const l = liste(x.q.verlauf).filter((e) => istAenderung(e) && inZeit(tagVon(e.ts), z) && (vw ? imBereichVerwaltung(e) && (!x.f.person || gleicherName(werVon(e), x.f.person) || betrifft(x, e, x.f.person)) && (!thema || thema[0].test(`${txt(e.domaene)} ${txt(e.aktion)} ${txt(e.art)}`)) : ueber ? betrifft(x, e, x.f.person) || gleicherName(werVon(e), x.f.person) : !x.f.person || gleicherName(werVon(e), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => werVon(e)));
       if (vw) {
         const zu = `${thema ? `, ${thema[1]}` : ""}${x.f.person ? ` zu ${x.f.person}` : ""}`;
         const grenze = "Nur dein Bereich: Personal, Dokumente, Schulungen, Urlaub, Kosten, PSA, Unterkunft. Lohn und Gesundheit nenne ich hier nicht.";
