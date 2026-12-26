@@ -83,3 +83,16 @@ Limite vue, pas réparée : « Plan verschickt » de Wily ne lit pas la clé « 
 441 branches pas entrées, dont 54 dont le sha n'est nommé nulle part sur le bus ni dans la mesure de 15:20. **Aucune n'est ancienne : les 54 datent d'aujourd'hui.** Aucun lot fini oublié parmi les branches d'avant.
 À surveiller, car dans aucun train en préparation : c4/z2-tempo3-1226 @ e26aceee583 (Z2, dit « pas encore » fini) ; c4/fonctions-2-meintest-1226 @ 73d67499540 (clé éteinte, encore en mesure).
 Les lots encore chez leur fenêtre (A1, A4, A6, MA-3, SMART-3, K7, Z4, CSS-BUERO, SMART-4) sont à redemander à la fermeture du 69.
+
+## Depuis le 67b (état du 26.12., 19:15)
+| Train | sha | État |
+|---|---|---|
+| 68 | af7aa2909ed | en production, 17:53 |
+| 67d (+ 68) | 1eda2fa4430 | en production ; 22 587 verts, aucun rouge dû aux lots |
+| 67e | eaa1b415bbd | en production, 19:05 ; 91 fichiers, 1 047 verts, le seul rouge réparé et vert |
+| 67f | c4/zug67f-1226 @ c4a8bfa9371 = 67e + SMART-4 672b7ffd28d | registres et lecture faits. **Pas construit, liste (230 fichiers) pas jouée.** Attend le nouveau sha de S5 |
+| Leitstand 1/3 | 32ee7fc057b | en cours : 2 800 fichiers joués sur 4 179, puis 9 fichiers lourds et c2-zugang-1219-chromium (« Page crashed »), seuls |
+| 69 réuni | c4/zug69-mit-68-1226 | reste : y porter le 67e, registres, liste, série |
+
+**Ne pas poser S5 6c86c109ddb** (aussi dans 1514f2d5a5d, tête du 69) : `app_state_lesbar('state:antraege')` répond non à l'Einsatzleitung, qui lit par les tables. Plan sans congés possible si la lecture tombe. S5 refait la règle.
+Clé neuve du 67f : `komm:baustellen_wochen_1226`, éteinte.
