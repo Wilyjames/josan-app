@@ -181,8 +181,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
   useEffect(() => { const t = setTimeout(() => setZahlen(true), ALLES_MS); return () => clearTimeout(t); }, []);
   return (
     <Zn data-anker="lage.neu" className="zn lgn">
-      <LageGruss jetzt={zeit} name={name} /><GrussPlatz />
-      <LageAnkunft />
+      <LageGruss jetzt={zeit} name={name} /><LageAnkunft /><GrussPlatz />
       {alt ? alt("oben") : null}
       <ErsatzEilt />
       <Block anker="lage.liegt" knopf="lage.beidir" titel={einfach ? <span data-anker="lage.satz">{einfach}</span> : <><b>{tt("Bei dir")}:</b> {stand}</>} rot={dringend > 0} laedt={nochNicht || !!(l.laedt && l.laedt.length)} auf={auf} setAuf={setAuf}>

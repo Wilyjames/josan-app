@@ -3,7 +3,7 @@
 //    <Ankunft app="team" />      `children(sache)` : ce que l'application sait de cette chose (Smart : « Verbunden »)
 //  Personne n'est arrivé avec une chose : elle ne dessine rien. La croix l'enlève ; après une demi-heure elle s'en va seule.
 // ============================================================
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { tt } from "../../i18n.js";
 import LinienIcon from "../../modules/gemeinsam/LinienIcon.jsx";
 import { fadenWaehlen, HAUS_TUEREN, heim } from "../../lib/vierApps/oeffnen.js";
@@ -14,10 +14,11 @@ import "./vierApps.css";
 
 const SORTE = { person: "Person", schicht: "Schicht", baustelle: "Baustelle", kunde: "Kunde", fahrzeug: "Fahrzeug", nachweis: "Nachweis", beleg: "Beleg", aufgabe: "Aufgabe" };
 export default function Ankunft({ app, children = null, tueren = HAUS_TUEREN }) {
-  const lies = useCallback(() => reiseFuer(app), [app]), r = useSyncExternalStore(reiseAbo, lies, () => null), [nein, setNein] = useState(false);
+  const lies = useCallback(() => reiseFuer(app), [app]), r = useSyncExternalStore(reiseAbo, lies, () => null), [nein, setNein] = useState(false), kasten = useRef(null), nr = r ? r.nr : 0;
+  useEffect(() => { const e = kasten.current; if (!e) return; const k = e.getBoundingClientRect(); if (k.top < 0 || k.top > window.innerHeight * .4) e.scrollIntoView({ block: "start", behavior: "instant" }); }, [nr]);   // wer mit einer Sache kommt, sieht sie zuerst
   if (!tueren.an() || !r || r.fenster) return null; const { sache: s, von } = r;
   return (
-    <section className="va-an no-print" data-anker="vier-apps.ankunft" data-app={app} aria-label={sacheWort(s)}>
+    <section ref={kasten} className="va-an no-print" data-anker="vier-apps.ankunft" data-app={app} aria-label={sacheWort(s)}>
       <div className="va-kopf">
         <p><small>{tt(SORTE[s.art])}</small><b>{sacheWort(s)}</b></p>
         <div className="va-tun">
