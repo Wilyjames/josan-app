@@ -457,4 +457,9 @@ export default [
   ["lohn", "Oktoberlohn auf, muss was korrigieren", "g:lohn-monat-auf"],
   ["lohn", "bürostunden max gestern nur bis 15 uhr, war früher weg", "g:bs_anders"],
   ["lohn", "Max hat gestern erst um halb neun losgelegt und bis fünf geschuftet, so muss es im Tag stehen", "g:ist-aendern"],
+  ["lohn", "also die Klärung vom Max, schick ihm die Frage, ob er mit dem Kastenwagen 2 gefahren ist", "g:klaerung-fragen"],
+  ["lohn", "du, der Max ist im November ins Minus gerutscht, gleich das aus seinem Konto aus", "g:azk-ausgleichen"],
+  ["lohn", "du, der Max stand gestern im Vollstau wegen nem Unfall, mach da nen Sonderfall draus", "g:sonderfall-neu"],
+  ["lohn", "du, der Max kriegt keinen Vorschuss, lehn den ab, der hat noch einen laufen", "g:vorschuss-nein"],
+  ["lohn", "du, auf dem Zeitkonto von Max fehlen drei Stunden vom Oktober, buch die dazu", "g:azk-korrektur"],
 ];

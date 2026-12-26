@@ -1,0 +1,203 @@
+# ZWILLING-SMART-1, 25.12.2026 : zwanzig Arten je Auftrag, Bereich Koordination. Alle Namen erfunden.
+## ziel chefin
+Setz das Wochenziel für den Fuhrpark: alle Schäden gemeldet
+Setze das Wochenziel für die Verwaltung: alle Verträge abgelegt
+Leg ein Ziel an: Alle Schlüssel gezählt bis 31.12.2026
+Leg ein Ziel für den Fuhrpark an: alle Schäden gemeldet
+Gib dem Fuhrpark ein Wochenziel: alle Schäden gemeldet
+Wochenziel für den Fuhrpark: alle Schäden gemeldet
+wochenziel fuhrpark alle schäden gemeldet
+neues Ziel für den Fuhrpark: alle Schäden gemeldet
+Der Fuhrpark bekommt als Wochenziel: alle Schäden gemeldet
+Das Ziel für den Fuhrpark diese Woche: alle Schäden gemeldet
+Ziel dieser Woche für den Fuhrpark: alle Schäden gemeldet
+Erstell ein Ziel für den Fuhrpark: alle Schäden gemeldet
+Mach ein Wochenziel für den Fuhrpark: alle Schäden gemeldet
+Trag für den Fuhrpark ein Wochenziel ein: alle Schäden gemeldet
+Ich will ein Wochenziel für den Fuhrpark setzen: alle Schäden gemeldet
+Kannst du ein Wochenziel für den Fuhrpark setzen: alle Schäden gemeldet?
+setz s Wochaziel für de Fuhrpark: älle Schäda gmeldet
+setz es Wochenziel für de Fuhrpark: all die Schäde gemeldet
+setz das Wochenzil für den Fuhrpark: alle Schäden gemeldet
+Tagesziel für den Fuhrpark: alle Schäden gemeldet
+? Setz ein Wochenziel
+? Setz das Wochenziel für den Fuhrpark
+## ziel_stand chefin
+Das Ziel Alle Schlüssel gezählt ist erreicht
+Das Ziel Alle Schlüssel gezählt ist geschafft
+Das Ziel Alle Schlüssel gezählt haben wir erreicht
+Das Ziel Alle Schlüssel gezählt haben wir geschafft
+Das Ziel Alle Schlüssel gezählt haben wir nicht erreicht
+Das Ziel Alle Schlüssel gezählt ist verfehlt
+Setz das Ziel Alle Schlüssel gezählt auf erreicht
+Setz das Ziel Alle Schlüssel gezählt auf verfehlt
+Meld das Ziel Alle Schlüssel gezählt als erreicht
+Ziel Alle Schlüssel gezählt erreicht
+ziel alle schlüssel gezählt geschafft
+Wir haben das Ziel Alle Schlüssel gezählt erreicht
+Wir haben das Ziel Alle Schlüssel gezählt verfehlt
+Hak das Ziel Alle Schlüssel gezählt ab
+Markier das Ziel Alle Schlüssel gezählt als erreicht
+Gib das Ziel Alle Schlüssel gezählt zurück: zwei fehlen
+Kannst du das Ziel Alle Schlüssel gezählt auf erreicht setzen?
+s Ziel Alle Schlüssel gezählt isch erreicht
+des Ziel Alle Schlissel gezählt hammer gschafft
+Das Zil Alle Schlüssel gezählt ist erreicht
+? Das Ziel ist erreicht
+## massnahme qm
+Leg zur Abweichung in Probeheim eine Maßnahme an: Absperrung prüfen, Enno Sandmark, bis 30.12.2026
+Leg eine Maßnahme zur Abweichung in Probeheim an: Absperrung prüfen, Enno Sandmark, bis 30.12.2026
+Trag eine Maßnahme zur Abweichung in Probeheim ein: Absperrung prüfen, Enno Sandmark, bis Freitag
+Erfass eine Maßnahme für die Abweichung in Probeheim: Absperrung prüfen, Enno Sandmark, bis Freitag
+Neue Maßnahme zur Abweichung in Probeheim: Absperrung prüfen, Enno Sandmark, bis Freitag
+Maßnahme zur Abweichung Probeheim: Absperrung prüfen, Enno Sandmark, bis Freitag
+massnahme abweichung probeheim: absperrung prüfen, enno sandmark, bis freitag
+Erstell eine Maßnahme zur Abweichung in Probeheim: Absperrung prüfen, Enno Sandmark, bis Freitag
+Mach eine Maßnahme zur Abweichung in Probeheim: Absperrung prüfen, Enno Sandmark, bis Freitag
+Schreib zur Abweichung in Probeheim eine Maßnahme: Absperrung prüfen, Enno Sandmark, bis Freitag
+Zur Abweichung in Probeheim brauchen wir eine Maßnahme: Absperrung prüfen, Enno Sandmark, bis Freitag
+Für die Abweichung in Probeheim eine Maßnahme anlegen: Absperrung prüfen, Enno Sandmark, bis Freitag
+Kannst du zur Abweichung in Probeheim eine Maßnahme anlegen: Absperrung prüfen, Enno Sandmark, bis Freitag?
+Ich möchte eine Maßnahme zur Abweichung in Probeheim anlegen: Absperrung prüfen, Enno Sandmark, bis Freitag
+Setz eine Maßnahme zur Abweichung in Probeheim: Absperrung prüfen, Enno Sandmark, bis Freitag
+Füg der Abweichung in Probeheim eine Maßnahme hinzu: Absperrung prüfen, Enno Sandmark, bis Freitag
+leg zur Abweichung in Probeheim a Maßnahm an: Absperrung prüfa, Enno Sandmark, bis Freitag
+leg zur Abweichung in Probeheim e Maßnahm an: Absperrung prüfe, Enno Sandmark, bis Freitag
+leg zur Abweichung in Probeheim eine Masnahme an: Absperrung prüfen, Enno Sandmark, bis Freitag
+Notier eine Maßnahme zur Abweichung in Probeheim: Absperrung prüfen, Enno Sandmark, bis Freitag
+? Leg eine Maßnahme an
+## wirkung chefin
+Die Maßnahme Absperrung hat 300 Euro gebracht
+Die Maßnahme Absperrung brachte 300 Euro
+Die Maßnahme Absperrung hat nichts gebracht
+Der Vorschlag Absperrung hat 300 Euro gebracht
+Die Maßnahme Absperrung hat uns 300 Euro gespart
+Mit der Maßnahme Absperrung haben wir 300 Euro gespart
+Trag bei der Maßnahme Absperrung als Wirkung 300 Euro ein
+Wirkung der Maßnahme Absperrung: 300 Euro
+Wirkung Maßnahme Absperrung 300 Euro
+maßnahme absperrung wirkung 300 euro
+massnahme absperrung hat 300 euro gebracht
+Trag die Wirkung der Maßnahme Absperrung ein: 300 Euro
+Schreib die Wirkung zur Maßnahme Absperrung: 300 Euro
+Setz die Wirkung der Maßnahme Absperrung auf 300 Euro
+Erfass die Wirkung der Maßnahme Absperrung: 300 Euro
+Die Wirkung der Maßnahme Absperrung war 300 Euro
+Kannst du bei der Maßnahme Absperrung 300 Euro Wirkung eintragen?
+d Maßnahme Absperrung hot 300 Euro brocht
+die Maßnahm Absperrung hot 300 Euro gebracht
+Die Masnahme Absperrung hat 300 Euro gebracht
+? Trag die Wirkung einer Maßnahme ein
+## entscheidung_fall chefin
+Vertag die Entscheidung Rechnung fehlt auf den 04.01.2027: Kunde antwortet noch
+Verschieb die Entscheidung Rechnung fehlt auf Montag: Kunde antwortet noch
+Schieb die Entscheidung Rechnung fehlt auf Montag, weil der Kunde noch antwortet
+Lehn die Entscheidung Rechnung fehlt ab: Fall ist doppelt
+Lehne die Entscheidung Rechnung fehlt ab, weil der Fall doppelt ist
+Schließ die Entscheidung Rechnung fehlt: Rechnung ist da
+Schließe die Entscheidung Rechnung fehlt ab: Rechnung ist da
+Die Entscheidung Rechnung fehlt ist erledigt: Rechnung ist da
+Die Entscheidung Rechnung fehlt auf Montag vertagen: Kunde antwortet noch
+Entscheidung Rechnung fehlt vertagen auf Montag: Kunde antwortet noch
+entscheidung rechnung fehlt schließen: rechnung ist da
+Entscheidung Rechnung fehlt ablehnen: Fall ist doppelt
+Hak die Entscheidung Rechnung fehlt ab: Rechnung ist da
+Mach die Entscheidung Rechnung fehlt zu: Rechnung ist da
+Die Entscheidung Rechnung fehlt treffen wir am Montag: Kunde antwortet noch
+Leg die Entscheidung Rechnung fehlt auf Montag: Kunde antwortet noch
+Kannst du die Entscheidung Rechnung fehlt auf Montag vertagen? Der Kunde antwortet noch
+vertag d Entscheidung Rechnung fehlt auf Montag: Kunde antwortet no
+vertach die Entscheidung Rechnung fehlt uff Montag: Kunde antwort noch
+vertag die Entscheidng Rechnung fehlt auf Montag: Kunde antwortet noch
+? Vertag die Entscheidung Rechnung fehlt
+? Schließ die Entscheidung
+## abteilung-erinnern chefin
+Erinnere die Verwaltung an die offenen Nachweise
+Erinner die Verwaltung an die offenen Nachweise
+Erinnere den Fuhrpark an die Winterreifen
+Erinner den Fuhrpark bis Freitag an die Winterreifen
+Erinnere bitte die Verwaltung an die offenen Nachweise
+Erinnerung an die Verwaltung: offene Nachweise
+Schick der Verwaltung eine Erinnerung: offene Nachweise
+Schick dem Fuhrpark eine Erinnerung wegen der Winterreifen
+Die Verwaltung an die offenen Nachweise erinnern
+Verwaltung erinnern: offene Nachweise
+verwaltung an offene nachweise erinnern
+Sag der Verwaltung noch mal, dass die Nachweise offen sind
+Hak bei der Verwaltung nach: offene Nachweise
+Hak bei der Verwaltung wegen der offenen Nachweise nach
+Mahn die Verwaltung an: offene Nachweise
+Kannst du die Verwaltung an die offenen Nachweise erinnern?
+erinner d Verwaltung an die offene Nachweis
+erinner die Verwaltung an die offene Nachweise
+erriner die Verwaltung an die offenen Nachweise
+Erinnere die Verwaltung daran, dass die Nachweise noch offen sind
+? Erinnere die Verwaltung
+## fragen|frage:fz-f1 einsatzleiter
+Frag den Fuhrpark, ob Kombi 3 morgen frei ist
+Frag die Verwaltung: Wo liegt der Vertrag?
+Frage die Verwaltung, wo der Vertrag liegt
+Frag bei der Verwaltung nach, wo der Vertrag liegt
+Frag mal im Fuhrpark, ob Kombi 3 frei ist
+Frage an den Fuhrpark: Ist Kombi 3 morgen frei?
+frage an fuhrpark ist kombi 3 morgen frei
+Stell dem Fuhrpark eine Frage: Ist Kombi 3 morgen frei?
+Ich habe eine Frage an den Fuhrpark: Ist Kombi 3 morgen frei?
+Ich will vom Fuhrpark wissen, ob Kombi 3 morgen frei ist
+Hör beim Fuhrpark nach, ob Kombi 3 morgen frei ist
+Erkundige dich beim Fuhrpark, ob Kombi 3 morgen frei ist
+Klär mit dem Fuhrpark, ob Kombi 3 morgen frei ist
+Schreib dem Fuhrpark: Ist Kombi 3 morgen frei?
+Schick dem Fuhrpark eine Frage: Ist Kombi 3 morgen frei?
+Kannst du den Fuhrpark fragen, ob Kombi 3 morgen frei ist?
+Den Fuhrpark fragen, ob Kombi 3 morgen frei ist
+frog de Fuhrpark, ob Kombi 3 morga frei isch
+frach de Fuhrpark, ob Kombi 3 morje frei is
+Frga den Fuhrpark, ob Kombi 3 morgen frei ist
+? Frag den Fuhrpark
+? Frag eine andere Abteilung
+## qm-nachfassen qm
+Fass beim Urlaubsantrag von Oda Skizze nach
+Fasse beim Urlaubsantrag von Oda Skizze nach
+Hak beim Urlaubsantrag von Oda Skizze nach
+Hake beim Urlaubsantrag von Oda Skizze nach
+Frag beim Urlaubsantrag von Oda Skizze nach
+Frag nach, beim Urlaubsantrag von Oda Skizze
+Beim Urlaubsantrag von Oda Skizze nachfassen
+Beim Urlaubsantrag von Oda Skizze nachhaken
+Urlaubsantrag Oda Skizze nachfassen
+urlaubsantrag oda skizze nachhaken
+Fass wegen dem Urlaubsantrag von Oda Skizze nach
+Hak wegen des Urlaubsantrags von Oda Skizze nach
+Der Urlaubsantrag von Oda Skizze liegt schon lange, fass nach
+Der Urlaubsantrag von Oda Skizze hängt, hak mal nach
+Fass bei der Tankanfrage von Dario Beispiel nach
+Hak bei der Tankanfrage von Dario Beispiel nach
+Tankanfrage von Dario Beispiel nachfassen
+Kannst du beim Urlaubsantrag von Oda Skizze nachfassen?
+hak beim Urlaubsantrag vo dr Oda Skizze nach
+fass beim Urlaupsantrag von Oda Skizze nach
+? Fass bei einem Antrag nach
+## befund-neu chefin
+Leg einen Befund für Musterstadt an: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Leg für Musterstadt einen Befund an: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Erfass einen Befund für Musterstadt: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Trag einen Befund für Musterstadt ein: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Neuer Befund für Musterstadt: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Befund für Musterstadt: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+befund musterstadt: lampen fehlen, material, bis 15.01.2027, nachweis: foto
+Erstell einen Befund für Musterstadt: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Mach einen Befund für Musterstadt: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Schreib einen Befund zu Musterstadt: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Notier einen Befund in Musterstadt: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Ich habe einen Befund in Musterstadt: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Halt einen Befund für Musterstadt fest: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Befund anlegen für Musterstadt: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Einen Befund für Musterstadt anlegen: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Kannst du einen Befund für Musterstadt anlegen: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto?
+leg en Befund für Musterstadt an: Lampa fehlet, Material, bis 15.01.2027, Nachweis: Foto
+leg e Befund für Musterstadt an: Lampe fehle, Material, bis 15.01.2027, Nachweis: Foto
+leg einen Befunt für Musterstadt an: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Nimm einen Befund für Musterstadt auf: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+? Leg einen Befund für Musterstadt an
+? Leg einen Befund an

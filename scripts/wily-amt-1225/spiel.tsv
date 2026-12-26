@@ -1,0 +1,24 @@
+1+	verwaltung	schulugn brandschutz cleo 21.1. anlegen
+2	verwaltung	d Schulung Brandschutz von dr Cleo uff 28. Januar verschieba
+3	verwaltung	Die Schulung Brandschutz von Cleo findet in Kassel statt
+4	verwaltung	Die Schulung Brandschutz von Cleo kostet 240 Euro
+5	verwaltung	Brandschutzschulung Cleo wird Pflicht
+6	verwaltung	cleo brandschutz schulung gultig bis ende 2028
+7	verwaltung	Brandschutzkurs Cleo ist bezahlt
+8+	verwaltung	Schulung Brandschutz Cleo löschen
+9	verwaltung	Schulung Brandschutz Cleo zurückholen
+10+	verwaltung	neuer Dokumenttyp: Kranschein
+11	verwaltung	dokumenttyp Kranschein umbenenen in Kranführerschein
+12	verwaltung	Beim Dokumenttyp Kranschein 60 Tage vor Ablauf warnen
+13	verwaltung	Lösch den Dokumenttyp Kranschein: doppelt angelegt
+14	verwaltung	neuer Artikel: Kniepolster
+15+	verwaltung	Alba hat einen Helm bekommen, trag das ein
+16	verwaltung	Die Ausgabe an Alba war falsch, storniere sie
+17+	qm	mach mol a neia Audit-Mappe: Januar 2027
+18	qm	Die Audit-Mappe Januar 2027 ist doppelt, zieh sie zurück
+19+	qm	Zieh die Audit-Mappe Januar 2027 zurück: doppelt
+20	qm	hol d Audit-Mappe Januar 2027 wieder zrück
+21	material	Leg eine Audit-Mappe an: Audit Januar 2027
+22	fuhrpark	Benenne den Dokumenttyp Kranschein um in Kranführerschein
+23	kraftstoff	Storniere die Ausgabe von Schutzausrüstung an Alba: falsche Person
+24	lohn	Verschieb die Schulung Brandschutz von Cleo auf den 20.01.2027

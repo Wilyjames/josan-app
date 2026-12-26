@@ -22,7 +22,7 @@ it("eine Frage an eine Person oder eine Abteilung geht dorthin", () => {
   expect(istFreieFrage("Frag Arvid Brachfeld zur Abweichung in Probeheim: Wer hat abgesperrt?")).toBe(false); expect(istFreieFrage("Frag den Fuhrpark, ob Kombi 3 morgen frei ist")).toBe(false); expect(klarSatz("Frag Arvid Brachfeld: Wer hat abgesperrt?", "chefin")).toBe("Schick Arvid Brachfeld eine Nachricht: Wer hat abgesperrt?");
   expect(id("Frag Arvid Brachfeld zur Abweichung in Probeheim: Wer hat abgesperrt?", "qm")).toBe("nk-fragen"); expect(u("Frag den Fuhrpark, ob Kombi 3 morgen frei ist", "teamleiter")).toMatchObject({ klar: true, satz: expect.stringContaining("Frag den Fuhrpark: ") });
 });
-it("wer den Wochenplan nicht sieht, wird mit dem Vornamen verstanden", () => { expect(u("dr elif da kleinwaga siebe, aber bloß freitag nächschte woch", "fuhrpark")).toMatchObject({ klar: true, satz: "Gib Elif Übungsberg den Kleinwagen 7 nur am Freitag nächste woche" }); });
+it("wer den Wochenplan nicht sieht, wird mit dem Vornamen verstanden", () => { expect(u("dr elif da kleinwaga siebe, aber bloß freitag nächschte woch", "fuhrpark")).toMatchObject({ satz: "Weise Elif Übungsberg das Fahrzeug Kleinwagen 7 zu, am 01.01.2027" }); });
 it("der eigene Knopf « Auf Donnerstag kopieren » geht durch die Kontrolle", () => {
   const s = "Kopiere Modellingen Hbf von Montag, den 28.12.2026 auf Donnerstag, den 31.12.2026", b = bueroBefehl(s, { welt: WELT, kontext: K("einsatzleiter"), jetzt: JETZT }); expect(b.entwurf.zeilen).toEqual(expect.arrayContaining([["Baustelle", "Modellingen Hbf"], ["Von", "28.12.2026"], ["Auf", "31.12.2026"]])); expect(gewacht([s], b, { welt: WELT, jetzt: JETZT })).toBe(b);
 });

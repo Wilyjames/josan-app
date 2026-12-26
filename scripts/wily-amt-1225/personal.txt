@@ -1,0 +1,295 @@
+# K7, 25.12.2026 : Personal und Konten, 20 Arten je Auftrag. Alle Namen erfunden. « ## Karte[|Karte] Profil » ; « ? » davor : es fehlt etwas, Wily fragt danach.
+## aufnahme verwaltung
+Nimm eine neue Person auf: Tessa Neuling, SiPo ab 04.01.2027
+Neuer Mitarbeiter Tessa Neuling, fängt am 4. Januar an
+Leg Tessa Neuling als neue Mitarbeiterin an
+wir haben eine neue, Tessa Neuling, Sipo, ab vierten Januar
+mir hen en neia, Jonte Frischling, der fangt am 4. Januar o
+trag mal den neuen ein, Jonte Frischling, kommt ab Montag
+stell Jonte Frischling ein ab 04.01.2027
+neuen kollegen anlegen jonte frischling
+ick hab nen Neuen, Jonte Frischling, SiPo, leg den ma an
+Jonte Frischling fängt bei uns an, leg ihn bitte an
+bitte Tessa Neuling neu im Personal erfassen, Eintritt 04.01.2027
+neue Mitarbeterin anlegn: Tessa Neuling, Eintrit 04.01.2027
+Tessa Neuling kommt zu uns als Sicherungsposten zum 4.1.
+Kannst du bitte einen neuen Mitarbeiter anlegen, er heißt Jonte Frischling
+do kommt a Neuer, Jonte Frischling hoaßt er, trag'n ei
+Personal: Neuzugang Tessa Neuling ab 04.01.2027
+Akte anlegen für die neue Tessa Neuling
+? Leg einen neuen Mitarbeiter an
+? wir haben einen neuen
+? neue Person aufnehmen
+## person_entfernen verwaltung
+Entferne den Mitarbeiter Piet Entwurf: hat gekündigt
+Piet Entwurf hat gekündigt, nimm ihn raus
+Piet hört Ende Januar auf
+der Piet hot kindigt, letschder Dag isch dr 31. Januar
+Piet Entwurf verlässt uns zum 31.01.2027
+Austritt Piet Entwurf 31.01.2027
+trag den austritt von piet ein zum 31.1.
+Piet ist nicht mehr bei uns
+Piet Entwurf ist raus aus der Firma
+Lösch den Mitarbeiter Piet Entwurf, er arbeitet nicht mehr hier
+wir haben Piet Entwurf gekündigt zum Monatsende
+dem Piet hamma kündigt, streich ihn aus'm Personal
+Piet Entwurf scheidet am 31.01.2027 aus
+Mitarbeiter Piet Entwurf auf ausgetreten setzen
+setz Piet auf ausgeschieden, letzter Tag 31.01.2027
+Piet Entwurf arbeitt nimmer bei uns
+Nimm Piet Entwurf aus der Personalliste
+Der Piet macht Schluss bei uns, letzter Arbeitstag ist der 31. Januar
+? Entferne einen Mitarbeiter
+? einer hat gekündigt, trag den Austritt ein
+## person_feld verwaltung
+Änder die Telefonnummer von Nico Versuch auf 0151 0000001
+Alba hat eine neue Handynummer, 0151 0000001
+neue Nummer von Alba: 0151 0000001
+die alba hot a neie nummer null eins fünf eins null null null null null null eins
+Trag bei Alba die Handynummer 0151 0000001 ein
+Alba Testmann ist umgezogen, neue Adresse Erfundene Straße 9, 12345 Musterstadt
+Die Adresse von Alba Testmann ist jetzt Erfundene Straße 9, 12345 Musterstadt
+Setz die E-Mail von Alba Testmann auf alba@example.com
+Alba hat ne neue Mailadresse: alba@example.com
+Alba Testmann wohnt jetzt in der Erfundenen Straße 9 in 12345 Musterstadt
+Telefon von Dario stimmt nicht mehr, richtig ist 0151 0000002
+Änder bei Dario die Mobilnummer: 0151 0000002
+Darios Handy hat jetzt die 0151 0000002
+speicher für Dario die Telefonnummer 0151 0000002
+? Die Kleidergröße von Dario ist XL
+? Dario trägt jetzt Schuhgröße 44
+Setz das Eintrittsdatum von Dario Beispiel auf 01.03.2024
+Dario Beispiel ist am 03.05.1990 geboren
+? Änder die Telefonnummer von Alba
+? Alba ist umgezogen
+## person_name verwaltung
+Korrigier den Namen von Piet Entwurf auf Peter Entwurf
+Piet Entwurf heißt jetzt Piet Sandmann
+Alba hat geheiratet und heißt jetzt Alba Sonnenfeld
+Der Name von Piet Entwurf ist falsch geschrieben, richtig ist Piet Entwurff
+Benenne Piet Entwurf um in Peter Entwurf
+Schreib Piet Entwurf richtig: Peter Entwurf
+Änder den Namen Piet Entwurf in Peter Entwurf
+Die Alba Testmann hoißt jetzt Alba Sonnenfeld
+Alba Testmann ändert ihren Nachnamen auf Sonnenfeld
+Nachname von Alba Testmann ist jetzt Sonnenfeld
+Alba Testmann neuer Nachname Sonnenfeld
+statt Piet Entwurf muss es Peter Entwurf heißen
+Name falsch: Piet Entwurf, soll Peter Entwurf sein
+Setz den Vornamen von Piet Entwurf auf Peter
+Alba Testmann soll künftig Alba Sonnenfeld heißen
+piet entwurf wird mit doppel f geschrieben, also Piet Entwurff
+Korrigiere bitte Alba Testmann zu Alba Sonnenfeld
+? Änder den Namen von Alba Testmann
+? Alba hat geheiratet, neuer Name
+? der Name von Piet ist falsch
+## person_pnr lohn
+Trag bei Alba Testmann die Personalnummer 4711 ein
+Alba bekommt die Personalnummer 4711
+Personalnummer von Alba ist 4711
+Setz die Personalnummer von Alba Testmann auf 4711
+Alba hat die 4711 als Personalnummer
+PNR Alba 4711
+die Personalnummer 4711 gehört zu Alba Testmann
+trag personalnumer 4711 für alba ein
+Alba kriagt d Personalnummer 4711
+vergib Personalnummer 4711 an Alba Testmann
+Änder die Personalnummer von Alba auf 4711
+Neue Personalnummer für Alba: 4711
+personalnummer alba vier sieben eins eins
+Alba Testmann, Personalnummer 4711, bitte eintragen
+die Personalnummer bei Alba ist falsch, richtig ist 4711
+bei Alba fehlt die Personalnummer, die ist 4711
+gib der Alba mal die Personalnummer 4711
+speichere 4711 als Personalnummer von Alba Testmann
+? Trag bei Alba die Personalnummer ein
+? Personalnummer 4711 eintragen
+## funktion_aendern verwaltung
+Gib Alba Testmann zusätzlich die Funktion SA
+Alba darf jetzt auch SA machen
+Alba ist jetzt SA
+Trag bei Alba die Funktion SA ein
+Alba hat den SA-Schein gemacht, trag die Funktion ein
+mach Alba zur SA
+Funktion SA für Alba dazu
+d Alba isch jetzt au Sakra
+Alba kann ab jetzt BÜP
+Alba soll auch als BÜP eingesetzt werden können
+nimm Alba die Funktion SA weg
+Alba darf kein SA mehr machen
+Entzieh Alba Testmann die Funktion SA: Schein abgelaufen
+Alba ist kein SA mehr
+Stuf Alba hoch auf SA
+Setz die Funktion von Alba Testmann auf SA
+alba testman funktion sa hinzufügn
+Alba kriegt noch die Funktion Helfer
+? Änder die Funktion von Alba
+? Gib Alba eine weitere Funktion
+## vertragsart verwaltung
+Setz den Vertrag von Alba Testmann auf Teilzeit 80 Std.
+Alba arbeitet ab jetzt Teilzeit
+Alba macht nur noch Teilzeit mit 80 Stunden im Monat
+Stell Alba auf Vollzeit um
+Alba geht auf Minijob
+Alba Testmann ist jetzt Minijobber
+Vertrag von Alba auf Minijob ändern
+Alba wechselt in Vollzeit
+d Alba schafft jetzt bloß no Teilzeit
+Änder die Vertragsart von Alba Testmann auf Vollzeit
+Vertragsart Alba: Teilzeit
+Mach aus Alba eine Vollzeitkraft
+Alba will nur noch halbtags, setz Teilzeit
+Alba Testmann Teilzeit eintragen
+Alba ist ab jetzt fest in Vollzeit
+trag alba als minijob ein
+Alba hat jetzt einen Vollzeitvertrag
+Alba soll als Teilzeitkraft geführt werden
+? Änder die Vertragsart von Alba
+? Alba hat einen neuen Vertrag
+## einladung verwaltung
+Lade Alba Testmann zur App ein
+Alba soll die App bekommen
+Schick Alba die Einladung zur App
+Alba braucht einen Zugang zur App
+Alba hat noch keinen Zugang, lad sie ein
+gib Alba Zugang zur App
+Einladung für Alba verschicken
+Alba einladen
+Mach Alba einen Login für die App
+lad d Alba mol zur App ei
+Alba kommt nicht in die App, weil sie nie eingeladen wurde, lade sie ein
+Schick der Alba den Link zur App
+Alba Testmann App Einladung senden
+Richte für Alba Testmann einen App-Zugang ein
+Alba bitte in die App einladen
+kannste Alba ma für die App einladn
+Alba braucht die App aufs Handy
+Leg für Alba Testmann ein Konto in der App an
+? Lade jemanden zur App ein
+? Einladung zur App schicken
+## konto_passwort chefin
+Gib Sverre Morgental ein neues Passwort
+Sverre hat sein Passwort vergessen
+Setz das Passwort von Sverre zurück
+Sverre kommt nicht mehr rein, Passwort vergessen
+dr Sverre hot sei Passwort vergessa
+Neues Passwort für Sverre bitte
+Passwort Sverre zurücksetzen
+Schick Sverre ein neues Passwort
+Sverre braucht ein neues Kennwort
+Kennwort von Sverre Morgental neu setzen
+Sverre weiß sein Passwort nicht mehr
+Sverre hat sich ausgesperrt, mach ihm ein neues Passwort
+mach dem sverre mal n neues passwort
+Pasword von Sverre zurüksetzen
+Sverre kann sich nicht anmelden, neues Passwort bitte
+Erstell für Sverre Morgental ein neues Kennwort
+Sverre Morgental: Passwort neu
+resette das Passwort von Sverre
+? Setz ein Passwort zurück
+? Jemand hat sein Passwort vergessen
+## konto_sperren chefin
+Sperr den Zugang von Sverre Morgental
+Sverre soll nicht mehr in die App kommen
+Mach den Zugang von Sverre zu
+Sperr Sverre in der App
+Sverre darf sich nicht mehr anmelden
+Entzieh Sverre den Zugang
+Konto von Sverre sperren
+sperr mal dem sverre sein konto
+Deaktiviere das Konto von Sverre Morgental
+Schalt den Zugang von Sverre ab
+Gib den Zugang von Sverre wieder frei
+Entsperr Sverre Morgental
+Mach den Zugang von Sverre wieder auf
+Sverre darf wieder in die App
+Aktivier das Konto von Sverre wieder
+dem Sverre sei Zugang zumacha, sofort
+Sverres Konto entsperren
+Sverre Morgental sofort aussperren aus der App
+? Sperr einen Zugang
+? Konto sperren
+## konto_rolle chefin
+Ändere die Rolle von Sverre Morgental auf Teamleiter
+Mach Sverre zum Teamleiter in der App
+Sverre ist jetzt Teamleiter
+Sverre soll die Rechte vom Teamleiter bekommen
+Gib Sverre die Rolle Teamleiter
+Rolle von Sverre: Teamleiter
+Stuf Sverre zum Teamleiter hoch
+Sverre bekommt die Rolle Verwaltung
+dr Sverre wird Teamleiter
+Sverre wechselt in den Fuhrpark, ändere seine Rolle
+setz sverre auf teamleiter
+Benutzerrolle von Sverre Morgental auf Lohn setzen
+Sverre übernimmt ab heute die Rolle Material
+Trag Sverre als Teamleiter in der App ein
+Sverre soll als Lohn angemeldet sein, ändere die Rolle
+Sverre macht jetzt den Fuhrpark, gib ihm die Rolle
+rolle sverre fuhrpark
+Weise Sverre Morgental die Rolle Teamleiter zu
+? Änder die Rolle von Sverre
+? Rolle ändern
+## konto_loeschen chefin
+Lösch das Konto von Piet Entwurf
+Entfern das Konto von Piet
+Piet soll kein Konto mehr haben
+Konto Piet Entwurf löschen
+Lösch den Zugang von Piet komplett
+Nimm Piet das Konto ganz weg
+Piets Konto kann weg
+lösch em Piet sei Konto
+Das Benutzerkonto von Piet Entwurf löschen
+Piet braucht kein Konto mehr, lösch es
+Schmeiß das Konto von Piet raus
+Entferne den Benutzer Piet Entwurf
+Lösch den App-Zugang von Piet Entwurf
+Den Account von Piet bitte löschen
+Account Piet Entwurf entfernen
+lösche konto piet entwurf entgültig
+Piet Entwurf als Benutzer löschen
+Benutzer Piet löschen
+? Lösch ein Konto
+? Konto löschen
+## schreiben verwaltung
+Bereite eine Arbeitsbescheinigung für Alba Testmann vor
+Alba braucht eine Arbeitsbescheinigung
+Schreib Alba eine Bescheinigung, dass sie bei uns arbeitet
+Mach eine Bescheinigung für das Amt für Alba
+Alba braucht was fürs Amt, eine Arbeitsbescheinigung
+d Alba braucht a Bescheinigung vom Arbeitgeber
+Arbeitgeberbescheinigung Alba Testmann
+Stell Alba eine Arbeitsbescheinigung aus
+Erstelle eine Beschäftigungsbescheinigung für Alba
+Alba will eine Bescheinigung für den Vermieter
+? Schreib eine Abmahnung für Alba vor
+? Bereite ein Arbeitszeugnis für Alba vor
+? Alba bekommt eine Abmahnung, bereite das Schreiben vor
+? Alba braucht ein Zwischenzeugnis
+? Mach ein Zeugnis für Piet fertig
+? Verdienstbescheinigung für Alba bitte
+arbeitsbescheinigng für alba testmann erstelln
+? Kündigungsbestätigung für Piet schreiben
+? Schreib eine Arbeitsbescheinigung
+? Bereite ein Schreiben vor
+## abteilung-erinnern|fragen chefin
+Erinnere die Verwaltung an die offenen Nachweise
+Sag der Verwaltung, sie soll die offenen Nachweise abarbeiten
+Die Verwaltung soll an die Nachweise denken
+Schreib der Verwaltung eine Erinnerung wegen der Nachweise
+Mahn die Verwaltung wegen der offenen Nachweise
+erinner mol d Verwaltung an die Nachweis
+Verwaltung an offene Nachweise erinnern
+Stups die Verwaltung an wegen der Nachweise
+Erinnere den Fuhrpark an die offenen Schäden
+Erinnere Lohn an die offenen Klärungen
+Frag bei der Verwaltung nach, wo die Nachweise bleiben
+Mach der Verwaltung Druck wegen der Nachweise
+Erinner das Material an die offenen Rückgaben
+QM an die offenen Maßnahmen erinnern
+Verwaltung erinnern: Nachweise
+hak bei der Verwaltung wegen der Nachweise nach
+Die Verwaltung hat die Nachweise noch offen, erinnere sie
+erinere die verwaltung an nachweise
+? Erinnere eine Abteilung
+? Erinnere die Verwaltung

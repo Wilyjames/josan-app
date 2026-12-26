@@ -1,5 +1,6 @@
 // JOSAN · Zwanzig weitere Fragen für den FUHRPARK (S1-FRAGEN, 24.12.2026) : Übergaben, Versicherung, Reparaturen, Bußgelder, Sitze, Verbrauch. Die Regeln sind die der Fuhrpark-Bildschirme.
 import { sitzplaetze } from "../../../../../modules/fahrgemeinschaft/sitze.js";
+import { fahrtenbuch } from "../../../../../modules/fuhrpark/fahrzeugAkte.js"; import { preisJeLiter } from "./mehrKraftstoff.js";
 import { wagen, fzName } from "./fuhrpark.js";
 import { leerImFeld, satz, zahlWort, zahl, zeitraum, inZeit, istPerson, nameVon, datum, tagVon, zeitpunkt, txt, liste, lebt, euro, rueckfrage } from "../werkzeug.js";
 
@@ -13,6 +14,12 @@ export const MEHR_FUHRPARK = {
     leser(x) {
       const ziel = { view: "fzprotokoll" }, alle = wagen(x), je = new Map(alle.map((v) => [v.id, v])), v = eins(x, alle), z = x.f.zeit.genannt ? zeitraum(x.f) : null; if (!alle.length) return kein(ziel);
       const am = (p) => txt(p.zeitpunkt || p.ts || p.createdAt), wer = (p) => txt(p.maName) || nameVon(x, p.maId), art = (p) => (p.art === "rueckgabe" ? "zurückgegeben von" : "übernommen von");
+      if (/fahrten\s?buch/iu.test(`${txt(x.f.text)} ${txt(x.f.roh)}`)) {   // Z1 25.12 : das Fahrtenbuch der App sagt, wer das Auto wann hatte ; einzelne Fahrten stehen nicht darin
+        const zz = z || zeitraum(x.f, "monat"), grenze = "Das Fahrtenbuch zeigt, wer ein Fahrzeug von wann bis wann hatte. Einzelne Fahrten mit Ziel und Kilometern führt die App nicht, deshalb kann ich nicht sagen, ob es vollständig ist.";
+        const H = fahrtenbuch(liste(x.q.fuhrpark.protokolle).filter(lebt), { von: zz.von, bis: zz.bis }, x.jetzt ? new Date(x.jetzt).getTime() : Date.now()).filter((h) => je.has(h.fahrzeugId) && istPerson(x, h.maName, h.maId));
+        const hat = (h) => `${txt(h.maName) || nameVon(x, h.maId) || "ohne Namen"}, ${h.von ? `seit ${datum(tagVon(h.von))}` : "Beginn nicht eingetragen"}${h.bis ? `, zurück am ${datum(tagVon(h.bis))}` : ", noch nicht zurück"}`;
+        return satz(`${v ? `${fzName(v)}, ` : ""}${zz.wort}: ${H.length ? `${zahlWort(H.length, "Eintrag", "Einträge")} im Fahrtenbuch` : "Im Fahrtenbuch steht nichts"}.`, H.map((h) => ({ text: `${v ? "" : `${fzName(je.get(h.fahrzeugId))}: `}${hat(h)}`, ziel })), { ziel, max: 12, grenze });
+      }
       const P = liste(x.q.fuhrpark.protokolle).filter((p) => lebt(p) && je.has(p.fahrzeugId) && am(p) && istPerson(x, wer(p), p.maId) && (!z || inZeit(tagVon(am(p)), z))).sort((a, b) => am(b).localeCompare(am(a)));
       const zeile = (p) => `${art(p)} ${wer(p)} am ${zeitpunkt(am(p))}`;
       if (!P.length) return satz(`${v ? `${fzName(v)}: ` : ""}${z ? `${z.wort}: ` : ""}Es ist keine Übergabe eingetragen.`, [], { ziel, grenze: "Gezählt sind die Übergabe-Protokolle im Fuhrpark." });
@@ -52,14 +59,24 @@ export const MEHR_FUHRPARK = {
     },
   },
   "fz-f15": {
-    titel: "Sitze und Verbrauch", quelle: "Fuhrpark (Fahrzeuge)", ansicht: "fzliste", braucht: F,
+    titel: "Sitze und Verbrauch", quelle: "Fuhrpark (Fahrzeuge)", ansicht: "fzliste", braucht: F, gern: ["kraftstoff"],
     leser(x) {
       const ziel = { view: "fzliste" }, alle = wagen(x).filter((v) => x.f.fahrzeug || v.status !== "stillgelegt"), v = eins(x, alle); if (!alle.length) return kein(ziel);
       if (/^(?:⇢\S+\s+)?antrieb/i.test(x.f.text)) return satz("Ob ein Fahrzeug Benzin oder Diesel tankt, steht nicht in der App.", [], { ziel, grenze: "Du kannst es am Fahrzeug als Notiz eintragen lassen." });
-      if (/verbrauch/i.test(x.f.text)) {
+      if (/jekilometer/.test(x.f.text)) {   // Z1 25.12 : gefahrene Kilometer misst die App nicht ; eingetragener Verbrauch mal Preis der Belege ist eine Schätzung und heißt auch so
+        const da = alle.filter((f) => +f.verbrauch > 0), p = preisJeLiter(x), mittel = da.reduce((s, f) => s + +f.verbrauch, 0) / (da.length || 1), je = (f) => `${euro(+f.verbrauch / 100 * p.preis)} je Kilometer`;
+        const nie = "Gefahrene Kilometer misst die App nicht.", fehlt = !da.length ? "Bei keinem Fahrzeug ist ein Verbrauch eingetragen." : p.offen ? "Die Tankbelege sind gerade nicht lesbar." : !p.preis ? "Auf keinem Tankbeleg stehen Liter und Betrag zusammen, deshalb fehlt der Preis je Liter." : "";
+        if (fehlt) return satz(`Was ein Kilometer an Sprit kostet, kann ich nicht rechnen. ${fehlt}`, [], { ziel, grenze: nie });
+        const grenze = `Geschätzt aus dem eingetragenen Verbrauch und ${zahl(p.preis, 2)} € je Liter von ${zahlWort(p.n, "Tankbeleg", "Tankbelegen")}. ${nie}${da.length < alle.length ? ` Bei ${zahlWort(alle.length - da.length, "Fahrzeug", "Fahrzeugen")} fehlt der Verbrauch.` : ""}`;
+        if (v) return satz(`${fzName(v)}: etwa ${je(v)}.`, [], { ziel, grenze });
+        return satz(`Etwa ${euro(mittel / 100 * p.preis)} je Kilometer, im Schnitt über ${zahlWort(da.length, "Fahrzeug", "Fahrzeuge")}.`, [...da].sort((a, b) => b.verbrauch - a.verbrauch).map((f) => ({ text: `${fzName(f)}: ${je(f)}`, ziel })), { ziel, max: 20, grenze });
+      }
+      if (/verbrauch|braucht|brauchen|schluck|frisst|zieht/i.test(x.f.text)) {
         const l = (f) => `${zahl(+f.verbrauch, 1)} Liter auf 100 Kilometer`, da = alle.filter((f) => +f.verbrauch > 0).sort((a, b) => (x.f.wenig ? a.verbrauch - b.verbrauch : b.verbrauch - a.verbrauch)), ohne = alle.length - da.length, grenze = `Das ist der eingetragene Verbrauch, nicht gemessen.${ohne && !v ? ` Bei ${zahlWort(ohne, "Fahrzeug", "Fahrzeugen")} fehlt er.` : ""}`;
         if (v) return satz(da.length ? `${fzName(v)}: ${l(v)}.` : `${fzName(v)}: Es ist kein Verbrauch eingetragen.`, [], { ziel, ...(da.length ? { grenze } : {}) });
         if (!da.length) return leerImFeld("Der Verbrauch ist bei keinem Fahrzeug eingetragen.", ziel);
+        const G = /(über|mehr als|ab|unter|weniger als)\s+(\d+(?:[.,]\d+)?)\s*(?:l\b|liter|auf)/iu.exec(txt(x.f.roh) || txt(x.f.text));   // Z1 25.12 : « mehr als 12 Liter auf 100 » : nur die über der Grenze
+        if (G) { const n = Number(G[2].replace(",", ".")), drunter = /unter|weniger/iu.test(G[1]), hier = da.filter((f) => (drunter ? +f.verbrauch < n : /^ab$/iu.test(G[1]) ? +f.verbrauch >= n : +f.verbrauch > n)), wort = `${drunter ? "weniger als" : /^ab$/iu.test(G[1]) ? "mindestens" : "mehr als"} ${zahl(n, 1)} Liter auf 100 Kilometer`; return satz(hier.length ? `${zahlWort(hier.length, "Fahrzeug braucht", "Fahrzeuge brauchen")} ${wort}.` : `Kein Fahrzeug braucht ${wort}. Am meisten braucht ${fzName(da[0])}, ${l(da[0])}.`, hier.map((f) => ({ text: `${fzName(f)}: ${l(f)}`, ziel })), { ziel, max: 20, grenze }); }
         return satz(`Am ${x.f.wenig ? "wenigsten" : "meisten"} braucht ${fzName(da[0])}, ${l(da[0])}.`, da.slice(1).map((f) => ({ text: `${fzName(f)}: ${l(f)}`, ziel })), { ziel, max: 20, grenze });
       }
       const s = (f) => (+f.sitze > 0 ? `${zahlWort(Math.floor(+f.sitze), "Platz", "Plätze")} für Mitfahrer` : `keine Sitze eingetragen, gerechnet wird mit ${sitzplaetze(f)} Plätzen für Mitfahrer`);
