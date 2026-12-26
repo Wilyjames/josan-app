@@ -393,3 +393,33 @@ Données inventées : `scripts/planspiel-abnahme-1222/welt-vier-1225.mjs` (`welt
 
 À 390, ce qui dépasse à droite est la rangée d'onglets, qui glisse. La page ne dépasse jamais.
 **Pas vu** : Lexoffice avec une ligne en erreur (la base la refuse sans validation d'une personne) ; les autres profils ; les boutons de ces écrans n'ont pas été pressés.
+
+## A4, 26.12. : tout l'inventaire relu contre le train en ligne (ccdc2727b50, source be458bc4b7d)
+
+Méthode : trois apps construites (17.12. de7348af1b2, 22.12. au soir c38833ce6b3, en ligne be458bc4b7d), même monde inventé, Administrateur, à 1440 et 390. Chaque onglet ouvert, chaque bouton, champ, titre et colonne relevé, puis comparé. Aucune écriture dans la vraie base. 564 écrans le 17.12., 668 aujourd'hui, 0 faute.
+
+**Résultat : rien de perdu chez l'Administrateur.** Les commits de réparation cités plus haut sont tous dans be458bc4b7d.
+
+| Ce qui « manquait » dans l'inventaire du 25.12. | Aujourd'hui |
+|---|---|
+| Lage : semaine choisie, étapes, exceptions | là ; « Ersatz einplanen » dit « Ersatz vorschlagen », « Planspiel · Ausnahmen » dit « Digitaler Zwilling · Ausnahmen » |
+| Assistent | la page de Wily (maquette du Chef) ; « Frage an Josan » dit « Frage an Wily » |
+| STEUERUNG et ses quatre boutons (Koordination, Fuhrpark) | là |
+| Mein digitaler Zwilling, Zwilling-Steuerung | la ville remplace l'ancien « Planspiel » (maquettes du Chef) |
+| « Zuerst: … » dans chaque module | là, avec des mots plus clairs (« Fahrzeug fehlt im Wochenplan », « Schichttausch offen ») |
+| Bilanz, Monat : Netto h, Ist h | là, « Netto Std. », « Ist Std. » |
+| Finanzen : Erlös, Einnahmen | là, « Eingegangen je Baustelle », « Eingegangen je Woche » |
+| Lohn : Prüfassistent, Fuhrpark-Abzüge | là, « Prüfassistent · Dezember 2026 », « Abzüge aus Fuhrpark und Material » |
+| Dokumente : Läuft demnächst ab | là, « Abgelaufen oder bald ablaufend » |
+| Postfach : 9 erwartete LN | là, « … Leistungsnachweise von … Baustellen fehlen » |
+| Speicher : les deux boutons | là, « Empfangene Uploads löschen », « App neu laden » |
+| Mein Konto : Reset | là, « Passwort zurücksetzen » |
+| Fuhrpark : Kfz-Kosten, Fahrten, Führerscheine | là ; le titre de Kfz-Kosten dit d'abord ce qui ne va pas, les chiffres sont dessous |
+| Unterkunft : Übersicht, Bedarf, « auszieht heute » | là, « zieht heute aus » |
+| Berichte der Teams : Urlaub, Krank | une seule colonne « abwesend », déjà ainsi le 22.12. |
+
+**Pas une perte, mais à savoir** : au téléphone, les listes de cinq lignes et plus sont un tableau qui glisse (ordre du 26.12., CSS-BUERO 07a0741d1ee). Dans Fuhrpark › Auto ↔ Mitarbeiter, le bouton « Zuordnen » est donc à droite, il faut glisser ; le 17.12. il se voyait dans la fiche.
+
+**À trancher** : dans Lage, le choix de la semaine (« Frühere Woche / Spätere Woche ») était à 626 px du haut le 17.12. (1440). Il est à 1825 px aujourd'hui ; à 390, 788 px alors, 2800 px aujourd'hui. Rien ne manque : les lignes de Wily ajoutées depuis sont au-dessus. Pas changé.
+
+**Limites** : l'outil compte comme visible ce qu'on atteint en glissant de côté. Les profils Fuhrpark, Unterkunft, Kraftstoff et Fahrgemeinschaft suivent ci-dessous ; les autres profils n'ont pas été rejoués aujourd'hui.
