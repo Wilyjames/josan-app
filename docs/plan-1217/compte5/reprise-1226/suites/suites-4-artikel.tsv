@@ -1,0 +1,119 @@
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	wer hat die meisten kilometer gefahren	nichts		Wer hat die meisten kilometer gefahren?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	wann läuft der nächste tüv ab	nichts		Wann läuft der nächste tüv ab?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	was kostet uns der fuhrpark im monat	nichts		Was kostet uns der fuhrpark im monat?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	wer hat den führerschein nicht dabei	nichts		Wer hat den führerschein nicht dabei?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	welche tankbelege fehlen die woche	nichts		Welche tankbelege fehlen die woche?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	wo hängt der schlüsselkasten	nichts		Wo hängt der schlüsselkasten?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	wer macht die übergabe am montag	nichts		Wer macht die übergabe am montag?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	ist das bußgeld schon bezahlt	nichts		Ist das bußgeld schon bezahlt?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	wer hat den teuersten schaden gemacht	nichts		Wer hat den teuersten schaden gemacht?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	wie hoch ist die versicherung für alle	nichts		Wie hoch ist die versicherung für alle?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	wer hat den zuletzt gehabt	bezug_ding	{f}	Wer hat {f} zuletzt gehabt?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	ist der morgen wieder da	bezug_ding	{f}	Ist {f} morgen wieder da?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	was hat der denn	bezug_ding	{f}	Was hat {f}?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	wann holen wir den ab	bezug_ding	{f}	Wann holen wir {f} ab?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	wer soll den holen	bezug_ding	{f}	Wer soll {f} holen?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	kann den jemand anders nehmen	bezug_ding	{f}	Kann jemand anders {f} nehmen?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	was kostet uns der	bezug_ding	{f}	Was kostet uns {f}?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	wie lange steht der da schon	bezug_ding	{f}	Wie lange steht {f} schon in der Werkstatt?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	gib den ab montag dem enno	bezug_ding	{f}	Gib {f} ab Montag Enno
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	hat der noch tüv	bezug_ding	{f}	Hat {f} noch TÜV?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	wer hat die längste schicht	nichts		Wer hat die längste schicht?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	welche schichten sind noch nicht besetzt	nichts		Welche schichten sind noch nicht besetzt?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	wo ist die nächste baustelle ohne treffpunkt	nichts		Wo ist die nächste baustelle ohne treffpunkt?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	wer macht den büp in probeheim	nichts		Wer macht den büp in probeheim?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	wann fängt die nachtschicht in testdorf an	nichts		Wann fängt die nachtschicht in testdorf an?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	ist der plan für nächste woche schon raus	nichts		Ist der plan für nächste woche schon raus?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	wer hat die meisten nächte diesen monat	nichts		Wer hat die meisten nächte diesen monat?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	wie heißt der bauleiter vom kunden drei	nichts		Wie heißt der bauleiter vom kunden drei?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	was steht in der betra	nichts		Was steht in der betra?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	wer hat den kürzesten weg nach modellingen	nichts		Wer hat den kürzesten weg nach modellingen?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	kann der auch dienstag	bezug_person	{p}	Kann {p} auch am Dienstag?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	ruf den mal an	bezug_person	{p}	Ruf {p} an
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	hat die schon zugesagt	bezug_person	{p}	Hat {p} schon zugesagt?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	mit wem fährt der	bezug_person	{p}	Mit wem fährt {p}?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	nimm den da raus	bezug_person	{p}	Nimm {p} am Montag aus Übungstal raus
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	darf die überhaupt nachts	bezug_person	{p}	Darf {p} nachts arbeiten?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	wo wohnt der gerade	bezug_person	{p}	Wo wohnt {p} gerade?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	hat der noch ruhezeit	bezug_person	{p}	Hat {p} genug Ruhezeit?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	schreib der dass es um fünf losgeht	bezug_person	{p}	Schreib {p}: Es geht um 5 Uhr los
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Übungstal?	wer kann für den einspringen	bezug_person	{p}	Wer kann für {p} einspringen?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	wer hat den meisten resturlaub	nichts		Wer hat den meisten resturlaub?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	was kostet die g25 beim arzt	nichts		Was kostet die g25 beim arzt?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	wer hat die unterweisung verpasst	nichts		Wer hat die unterweisung verpasst?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	welche anträge sind die ältesten	nichts		Welche anträge sind die ältesten?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	wer ist der neue in der verwaltung	nichts		Wer ist der neue in der verwaltung?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	ist die liste vollständig	nichts		Ist die liste vollständig?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	wo finde ich den arbeitsvertrag von kira	nichts		Wo finde ich den arbeitsvertrag von kira?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	wer hat das letzte mal erste hilfe gemacht	nichts		Wer hat das letzte mal erste hilfe gemacht?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	wie hoch ist der krankenstand im november	nichts		Wie hoch ist der krankenstand im november?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	weiß die das schon	bezug_person	{p}	Weiß {p} schon, dass der Nachweis abläuft?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	erinner den bitte dran	bezug_person	{p}	Erinnere {p} an den Nachweis
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	bis wann ist der noch planbar	bezug_person	{p}	Bis wann ist {p} noch planbar?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	hat der einen termin	bezug_person	{p}	Hat {p} einen Termin?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	was fehlt der sonst noch	bezug_person	{p}	Was fehlt {p} sonst noch?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	welche nummer hat die	bezug_person	{p}	Welche Telefonnummer hat {p}?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	wann war der das letzte mal beim arzt	bezug_person	{p}	Wann war {p} das letzte Mal beim Arzt?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	meld den zur schulung an	bezug_person	{p}	Melde {p} zur Schulung an
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	ist die nächste woche eingeplant	bezug_person	{p}	Ist {p} nächste Woche eingeplant?
+verwaltung	pers-f1	Welche Nachweise laufen demnächst ab?	hat der auch einen führerschein	bezug_person	{p}	Hat {p} auch einen Führerschein?
+material	mat-f12	Wo ist der Wagenheber?	wer hat die funkgeräte bestellt	nichts		Wer hat die funkgeräte bestellt?
+material	mat-f12	Wo ist der Wagenheber?	wo liegt der kleinste bestand	nichts		Wo liegt der kleinste bestand?
+material	mat-f12	Wo ist der Wagenheber?	was ist das teuerste im lager	nichts		Was ist das teuerste im lager?
+material	mat-f12	Wo ist der Wagenheber?	wann kommt die lieferung mit den baken	nichts		Wann kommt die lieferung mit den baken?
+material	mat-f12	Wo ist der Wagenheber?	wer hat den lieferschein unterschrieben	nichts		Wer hat den lieferschein unterschrieben?
+material	mat-f12	Wo ist der Wagenheber?	ist die bestellung von gestern raus	nichts		Ist die bestellung von gestern raus?
+material	mat-f12	Wo ist der Wagenheber?	welche geräte sind am längsten draußen	nichts		Welche geräte sind am längsten draußen?
+material	mat-f12	Wo ist der Wagenheber?	wer macht die inventur	nichts		Wer macht die inventur?
+material	mat-f12	Wo ist der Wagenheber?	was hat die baustelle in beispielhausen alles bekommen	nichts		Was hat die baustelle in beispielhausen alles bekommen?
+material	mat-f12	Wo ist der Wagenheber?	wo steht das regal mit den helmen	nichts		Wo steht das regal mit den helmen?
+material	mat-f12	Wo ist der Wagenheber?	wer hat den ausgeliehen	bezug_ding	{x}	Wer hat {x} ausgeliehen?
+material	mat-f12	Wo ist der Wagenheber?	wann kommt der zurück	bezug_ding	{x}	Wann kommt {x} zurück?
+material	mat-f12	Wo ist der Wagenheber?	haben wir den nochmal	bezug_ding	{x}	Haben wir {x} nochmal?
+material	mat-f12	Wo ist der Wagenheber?	ist der noch heil	bezug_ding	{x}	Ist {x} noch heil?
+material	mat-f12	Wo ist der Wagenheber?	bring den nach testdorf	bezug_ding	{x}	Bring {x} nach Testdorf
+material	mat-f12	Wo ist der Wagenheber?	was hat der gekostet	bezug_ding	{x}	Was hat {x} gekostet?
+material	mat-f12	Wo ist der Wagenheber?	seit wann ist der da	bezug_ding	{x}	Seit wann ist {x} dort?
+material	mat-f12	Wo ist der Wagenheber?	buch den auf mich	bezug_ding	{x}	Buche {x} auf mich
+material	mat-f12	Wo ist der Wagenheber?	muss der geprüft werden	bezug_ding	{x}	Muss {x} geprüft werden?
+material	mat-f12	Wo ist der Wagenheber?	wer braucht den als nächstes	bezug_ding	{x}	Wer braucht {x} als Nächstes?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	wer ist der beste kunde dieses jahr	nichts		Wer ist der beste kunde dieses jahr?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	wo ist die marge am schlechtesten	nichts		Wo ist die marge am schlechtesten?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	wie hoch sind die lohnkosten im november	nichts		Wie hoch sind die lohnkosten im november?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	was war der stärkste monat	nichts		Was war der stärkste monat?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	welche angebote laufen die woche ab	nichts		Welche angebote laufen die woche ab?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	wann ist das audit	nichts		Wann ist das audit?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	ist das projekt übung drei noch im plan	nichts		Ist das projekt übung drei noch im plan?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	wer hat die reklamation bearbeitet	nichts		Wer hat die reklamation bearbeitet?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	was kostet mich der stillstand am tag	nichts		Was kostet mich der stillstand am tag?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	wie viel macht das letzte quartal aus	nichts		Wie viel macht das letzte quartal aus?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	ist die angemahnt	bezug_ding	{x}	Ist {x} schon angemahnt?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	wer kümmert sich um die	bezug_ding	{x}	Wer kümmert sich um {x}?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	schick die nochmal	bezug_ding	{x}	Schick {x} noch einmal
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	wie hoch ist die	bezug_ding	{x}	Wie hoch ist {x}?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	zu welcher baustelle gehört die	bezug_ding	{x}	Zu welcher Baustelle gehört {x}?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	wann war die fällig	bezug_ding	{x}	Wann war {x} fällig?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	fehlt da bei der noch was	bezug_ding	{x}	Fehlt bei {x} noch etwas?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	zeig mir die	bezug_ding	{x}	Zeig mir {x}
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	hat der kunde die überhaupt bekommen	bezug_ding	{x}	Hat der Kunde {x} bekommen?
+chefin	wi-f14	Welche Rechnung ist am längsten offen?	wer hat die geschrieben	bezug_ding	{x}	Wer hat {x} geschrieben?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wer hat die schlüssel für den container	nichts		Wer hat die schlüssel für den container?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wann kriege ich den lohn	nichts		Wann kriege ich den lohn?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wo ist die nächste tankstelle	nichts		Wo ist die nächste tankstelle?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wer fährt den bus morgen	nichts		Wer fährt den bus morgen?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	was mach ich wenn der sakra nicht kommt	nichts		Was mach ich wenn der sakra nicht kommt?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	ist der urlaub genehmigt	nichts		Ist der urlaub genehmigt?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wie lange geht die schicht am freitag	nichts		Wie lange geht die schicht am freitag?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wer ist der neue kollege	nichts		Wer ist der neue kollege?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wo gebe ich den zettel ab	nichts		Wo gebe ich den zettel ab?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wann läuft das zimmer in der pension aus	nichts		Wann läuft das zimmer in der pension aus?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wo ist das genau	bezug_ort	{o}	Wo ist {o} genau?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wie komm ich da hin	bezug_ort	{o}	Wie komme ich nach {o}?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wer ist da noch	bezug_ort	{o}	Wer ist noch in {o}?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wie lange dauert das von hier	bezug_ort	{o}	Wie lange dauert die Fahrt nach {o}?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	was ist das für eine baustelle	bezug_ort	{o}	Was ist {o} für eine Baustelle?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	war ich da schon mal	bezug_ort	{o}	War ich schon einmal in {o}?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	wer leitet das da	bezug_ort	{o}	Wer leitet {o}?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	gibt es da parkplätze	bezug_ort	{o}	Gibt es in {o} Parkplätze?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	ist das nachts	bezug_ort	{o}	Ist die Schicht in {o} nachts?
+mitarbeiter	ma-f1	Wo arbeite ich morgen?	bin ich da die ganze woche	bezug_ort	{o}	Bin ich die ganze Woche in {o}?

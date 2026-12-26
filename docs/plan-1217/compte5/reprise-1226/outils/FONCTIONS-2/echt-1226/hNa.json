@@ -1,0 +1,506 @@
+{
+"r000": {
+"satz": "Wo arbeitet Enno Sandmark morgen",
+"jetzt": "Für Arbiten, Tieno, Zandmark, Morkin.",
+"lp_jetzt": -0.953894733720104,
+"namen": "Für Arbiten, Tino, Zandmark, Morken.",
+"lp_namen": -0.7646743174968728
+},
+"r001": {
+"satz": "Ist Alba Testmann heute krank",
+"jetzt": "Ich habe einen Schaden.",
+"lp_jetzt": -1.397058424939527,
+"namen": "Ich bin der Bateist, Mann, Hüttik, Rön.",
+"lp_namen": -1.3710475064246794
+},
+"r002": {
+"satz": "Enno Sandmark ist krank bis Freitag",
+"jetzt": "Ich bin jetzt der Marken. Ich bin jetzt der Kranke.",
+"lp_jetzt": -1.6365279303572704,
+"namen": "Ich bin jetzt ein Witz.",
+"lp_namen": -1.7636587463896085
+},
+"r003": {
+"satz": "Wer fährt morgen nach Musterstadt",
+"jetzt": "Für für für ein Mörg in der Nachricht.",
+"lp_jetzt": -1.6879872724814788,
+"namen": "Für für für für Morgend, Nach, Musterstadt.",
+"lp_namen": -1.0975941958094197
+},
+"r004": {
+"satz": "Wie viele Leute sind in Testdorf",
+"jetzt": "Ich bin ein Witz.",
+"lp_jetzt": -1.822202580885707,
+"namen": "Fee Fee Lui Tee Zindin, Testdorf.",
+"lp_namen": -0.7311443093353208
+},
+"r005": {
+"satz": "Schreib Linus Tannreich dass er morgen kommt",
+"jetzt": "Schablinus, Tanrisch, das ist er mirken.",
+"lp_jetzt": -1.1471070365616325,
+"namen": "Schrebelinus Tannreich, das ist ein Morkinkum.",
+"lp_namen": -0.7831150429765733
+},
+"r006": {
+"satz": "Hat Arvid Brachfeld Urlaub im Januar",
+"jetzt": "Ich habe einen Rufi. Ich habe einen Rufi.",
+"lp_jetzt": -1.2957939784902224,
+"namen": "Ich habe einen Rufy, Bachfeld, Lübben, Januar.",
+"lp_namen": -1.3464503407681103
+},
+"r007": {
+"satz": "Plane Joris Fernbach am Montag in Übungstal ein",
+"jetzt": "Ich bin jetzt hier.",
+"lp_jetzt": -1.869605102843262,
+"namen": "Ich bin heute Morgen.",
+"lp_namen": -1.5108793569705428
+},
+"r008": {
+"satz": "Wann hat Sverre Morgental getankt",
+"jetzt": "Ich bin hier.",
+"lp_jetzt": -1.7229155399141027,
+"namen": "Fänhat Fiery, Morgental, Kitt Ent.",
+"lp_namen": -0.9852924122230506
+},
+"r009": {
+"satz": "Zeig mir die Schichten in Beispielhausen",
+"jetzt": "Sekhmerdi, 16.5.5.5.",
+"lp_jetzt": -0.883075205239253,
+"namen": "Sek mir die Schichtin in Beischbeelhausen.",
+"lp_namen": -0.6104020391195628
+},
+"r010": {
+"satz": "Welches Auto hat Bruno Probst",
+"jetzt": "Ich bin heute.",
+"lp_jetzt": -1.7633100821665195,
+"namen": "Ich bin heute.",
+"lp_namen": -1.6882105164101457
+},
+"r011": {
+"satz": "Fehlt jemand in Modellingen",
+"jetzt": "Feelty, Möntin, Moodlinen.",
+"lp_jetzt": -0.8055819892881841,
+"namen": "Felt die Möntin, Modellinen.",
+"lp_namen": -0.831886842960179
+},
+"b000": {
+"satz": "Wo arbeitet Enno Sandmark morgen",
+"jetzt": "Wo arbeitet in Nauernmark morgen?",
+"lp_jetzt": -0.7890969198146438,
+"namen": "Wo arbeitet in Nozenmark morgen?",
+"lp_namen": -0.49436581989025835
+},
+"b001": {
+"satz": "Ist Alba Testmann heute krank",
+"jetzt": "Ich habe einen Testmann.",
+"lp_jetzt": -1.506852777294206,
+"namen": "Ich habe einen Testmann, den Sie, Kante.",
+"lp_namen": -1.7259638227882332
+},
+"b002": {
+"satz": "Enno Sandmark ist krank bis Freitag",
+"jetzt": "Und das ist kein Biss Fertig.",
+"lp_jetzt": -1.3433235493772637,
+"namen": "Enno Sandmark ist kein bis Faitock.",
+"lp_namen": -0.6219225558938941
+},
+"b003": {
+"satz": "Wer fährt morgen nach Musterstadt",
+"jetzt": "Wir fern, Morden, Normuster, Stadt.",
+"lp_jetzt": -1.0967863411114143,
+"namen": "Wir fern, Morden, Normusterstadt.",
+"lp_namen": -0.7968795992530139
+},
+"b004": {
+"satz": "Wie viele Leute sind in Testdorf",
+"jetzt": "Wie viele Leute sind in Testdorf?",
+"lp_jetzt": -0.1872149684350509,
+"namen": "Wie viele Leute sind in Testdorf?",
+"lp_namen": -0.1390953112954687
+},
+"b005": {
+"satz": "Schreib Linus Tannreich dass er morgen kommt",
+"jetzt": "Ich bin jetzt ein Einzelner, das ist morgen kommt.",
+"lp_jetzt": -1.7587274879120702,
+"namen": "Ja, ich bin jetzt ein Teil der Särmorgent.",
+"lp_namen": -1.6392443258512759
+},
+"b006": {
+"satz": "Hat Arvid Brachfeld Urlaub im Januar",
+"jetzt": "Ich bin heute Morgen.",
+"lp_jetzt": -1.0296826146787352,
+"namen": "Arvid Brachfeld, Urlaub in Januar.",
+"lp_namen": -0.20808426181382325
+},
+"b007": {
+"satz": "Plane Joris Fernbach am Montag in Übungstal ein",
+"jetzt": "Ploneiolis, Fernbaram, Montauk, Tinn, Wibunstol, Ein.",
+"lp_jetzt": -0.7057433534458256,
+"namen": "Ploneiolis, Fernbaram, Montauk, Tinn, Übungstal, Ein.",
+"lp_namen": -0.5875986031812169
+},
+"b008": {
+"satz": "Wann hat Sverre Morgental getankt",
+"jetzt": "Vanat, Seulemord, Bündal, Betten.",
+"lp_jetzt": -1.1497643238688695,
+"namen": "Vanat, Seule Mordbündolbetent.",
+"lp_namen": -1.1664503256218788
+},
+"b009": {
+"satz": "Zeig mir die Schichten in Beispielhausen",
+"jetzt": "Segen wir die Schichten in Beispielehausen.",
+"lp_jetzt": -0.6402686847466896,
+"namen": "Seicke mehr Dichtun in Beispielehausen.",
+"lp_namen": -0.9073437291665188
+},
+"b010": {
+"satz": "Welches Auto hat Bruno Probst",
+"jetzt": "Welpes Autoatbunopopst?",
+"lp_jetzt": -0.7704836618383396,
+"namen": "Welpes Auto hat Bruno Probst?",
+"lp_namen": -0.5896683946800134
+},
+"b011": {
+"satz": "Fehlt jemand in Modellingen",
+"jetzt": "Feldjeman, Teen Modellinen.",
+"lp_jetzt": -0.7817803410904156,
+"namen": "Feld Jäman, Tinn, Modellinen.",
+"lp_namen": -0.6409910379579067
+},
+"k000": {
+"satz": "Wo arbeitet Enno Sandmark morgen",
+"jetzt": "Wo arbeitet en ozan Mark Morgan?",
+"lp_jetzt": -0.35854974207220636,
+"namen": "Wo arbeitet en ozan Mark Morgan?",
+"lp_namen": -0.3228197714461846
+},
+"k001": {
+"satz": "Ist Alba Testmann heute krank",
+"jetzt": "Istialba, Testman, Hortekran.",
+"lp_jetzt": -0.7829825445785674,
+"namen": "Ist er aber Testmann heute krank.",
+"lp_namen": -0.695267585175212
+},
+"k002": {
+"satz": "Enno Sandmark ist krank bis Freitag",
+"jetzt": "Ein Ozan, Mark, ist krank. Bis Freitag.",
+"lp_jetzt": -0.5680387345329808,
+"namen": "Enno Sandmark ist krank bis Freitag.",
+"lp_namen": -0.20674760947758444
+},
+"k003": {
+"satz": "Wer fährt morgen nach Musterstadt",
+"jetzt": "Werfet Morbien nach Mustestat?",
+"lp_jetzt": -0.7376109353338488,
+"namen": "Werfet Morbien nach Musterstadt?",
+"lp_namen": -0.6916823898582299
+},
+"k004": {
+"satz": "Wie viele Leute sind in Testdorf",
+"jetzt": "Wie viele Leute sind in Testdorf?",
+"lp_jetzt": -0.34759838835040996,
+"namen": "Wie viele Leute sind in Testdorf?",
+"lp_namen": -0.14444264445486255
+},
+"k005": {
+"satz": "Schreib Linus Tannreich dass er morgen kommt",
+"jetzt": "Ich werde die Nusten anleggen, dass er morgen kommt.",
+"lp_jetzt": -1.0676509555042637,
+"namen": "Schicht, Linus Tannreich, das El Morgen kommt.",
+"lp_namen": -0.31217511192287417
+},
+"k006": {
+"satz": "Hat Arvid Brachfeld Urlaub im Januar",
+"jetzt": "Hatte Arvid Brafet Urlopium, Januar.",
+"lp_jetzt": -0.6379274636443157,
+"namen": "Hatte Arvid Brachfeld, Urlaub im Januar.",
+"lp_namen": -0.2650346445534152
+},
+"k007": {
+"satz": "Plane Joris Fernbach am Montag in Übungstal ein",
+"jetzt": "Planen wir uns für ein paar Montage und ein.",
+"lp_jetzt": -1.4808547457767038,
+"namen": "Planeioris, Fehnbach, Ammann, Takin, Übungstal, Ayn.",
+"lp_namen": -0.5336918750667276
+},
+"k008": {
+"satz": "Wann hat Sverre Morgental getankt",
+"jetzt": "Wann hat'sverem Orgental getankt.",
+"lp_jetzt": -0.8662355136011518,
+"namen": "Wann hat's für Morgental getankt.",
+"lp_namen": -0.6242667382205043
+},
+"k009": {
+"satz": "Zeig mir die Schichten in Beispielhausen",
+"jetzt": "Ich bin heute Morgen.",
+"lp_jetzt": -1.2548358111141873,
+"namen": "Ich bin heute Morgen.",
+"lp_namen": -1.2715831915513272
+},
+"k010": {
+"satz": "Welches Auto hat Bruno Probst",
+"jetzt": "Welches Auto hat Bruno Probst.",
+"lp_jetzt": -0.29816496845566864,
+"namen": "Welches Auto hat Bruno Probst.",
+"lp_namen": -0.21412855715952805
+},
+"k011": {
+"satz": "Fehlt jemand in Modellingen",
+"jetzt": "Feld Diamantin Modellingen.",
+"lp_jetzt": -0.4011293761077488,
+"namen": "Feld Diamantin Modellingen.",
+"lp_namen": -0.35624753866705333
+},
+"a000": {
+"satz": "Wo arbeitet Enno Sandmark morgen",
+"jetzt": "Wir haben heute noch ein Mark Morgen.",
+"lp_jetzt": -1.2739115099151637,
+"namen": "Vorbeiteiten aus Denmark morgen.",
+"lp_namen": -1.0310658276121645
+},
+"a001": {
+"satz": "Ist Alba Testmann heute krank",
+"jetzt": "Ich habe einen Testen.",
+"lp_jetzt": -1.2311012152039413,
+"namen": "Ich stelle, Bote, Sto, Mann, Utu, Kahn.",
+"lp_namen": -1.0860383391021167
+},
+"a002": {
+"satz": "Enno Sandmark ist krank bis Freitag",
+"jetzt": "Und in den ZD-Mark ist der Kampf bis heute.",
+"lp_jetzt": -1.230554095353072,
+"namen": "Enno Zandmark ist der Kampf bis feiert.",
+"lp_namen": -0.8245616716296795
+},
+"a003": {
+"satz": "Wer fährt morgen nach Musterstadt",
+"jetzt": "Werfährt morgen und Musterstadt.",
+"lp_jetzt": -0.7684889095833272,
+"namen": "Werfert Morgen und Musterstadt.",
+"lp_namen": -0.5670894135253906
+},
+"a004": {
+"satz": "Wie viele Leute sind in Testdorf",
+"jetzt": "Wie viele Leute sind in Testdorf.",
+"lp_jetzt": -0.3040320854539452,
+"namen": "Wie viele Leute sind in Testdorf.",
+"lp_namen": -0.24500013903136394
+},
+"a005": {
+"satz": "Schreib Linus Tannreich dass er morgen kommt",
+"jetzt": "Schäupte, Linnustenheit, Dasser, Morgenkamp.",
+"lp_jetzt": -0.7617779379242633,
+"namen": "Schaip, Linus Tannach, Dasser, Morgenkamp.",
+"lp_namen": -0.6269604864118268
+},
+"a006": {
+"satz": "Hat Arvid Brachfeld Urlaub im Januar",
+"jetzt": "A tarvit Barfeld, Urlaub im Januar.",
+"lp_jetzt": -0.447425371760791,
+"namen": "Arvid Brachfeld, Urlaub im Januar.",
+"lp_namen": -0.13296695375401085
+},
+"a007": {
+"satz": "Plane Joris Fernbach am Montag in Übungstal ein",
+"jetzt": "Plone Jois Fernbar am Montek in Ubunstol ein.",
+"lp_jetzt": -0.5624209299966019,
+"namen": "Plone Jois Fernbach am Montag in Ubungstal ein.",
+"lp_namen": -0.5008746416708901
+},
+"a008": {
+"satz": "Wann hat Sverre Morgental getankt",
+"jetzt": "Wann hat sie morgen teilgetangt.",
+"lp_jetzt": -0.5584434037699948,
+"namen": "Wann hat sie morgen teilgetankt?",
+"lp_namen": -0.5867680378171916
+},
+"a009": {
+"satz": "Zeig mir die Schichten in Beispielhausen",
+"jetzt": "Sak, mir die Schichten in Beispielhausen.",
+"lp_jetzt": -0.4775756119277012,
+"namen": "Sek, mir die Schichten in Beispielehausen.",
+"lp_namen": -0.4851067725279591
+},
+"a010": {
+"satz": "Welches Auto hat Bruno Probst",
+"jetzt": "Weldesautowattbunopopst.",
+"lp_jetzt": -0.6577175080590366,
+"namen": "Weldesautowat, Bruno Probst.",
+"lp_namen": -0.5747040635567877
+},
+"a011": {
+"satz": "Fehlt jemand in Modellingen",
+"jetzt": "Feld jemanden, Modellinen.",
+"lp_jetzt": -0.698774114209896,
+"namen": "Feld jemandin Modellinen.",
+"lp_namen": -0.6904457892145597
+},
+"p000": {
+"satz": "Wo arbeitet Enno Sandmark morgen",
+"jetzt": "Wir arbeiten in Sandmark Morgen.",
+"lp_jetzt": -0.4621142881268323,
+"namen": "Wir arbeiten in Sandmark Morgen.",
+"lp_namen": -0.3823348005805749
+},
+"p001": {
+"satz": "Ist Alba Testmann heute krank",
+"jetzt": "Ist, Alba, das ist, Mannhotem, Krank.",
+"lp_jetzt": -0.6553246050149482,
+"namen": "Ist Alba Testmann, Hotem, Krank.",
+"lp_namen": -0.3027728402478954
+},
+"p002": {
+"satz": "Enno Sandmark ist krank bis Freitag",
+"jetzt": "Eine Zandmark ist krank bis Freitag.",
+"lp_jetzt": -0.3237885207653991,
+"namen": "Enne Sandmark ist krank bis Freitag.",
+"lp_namen": -0.23006287314089388
+},
+"p003": {
+"satz": "Wer fährt morgen nach Musterstadt",
+"jetzt": "Vorfert Morden nach Mustestad.",
+"lp_jetzt": -0.4894004600468172,
+"namen": "Vorfert Morden nach Musterstadt.",
+"lp_namen": -0.3978656797486827
+},
+"p004": {
+"satz": "Wie viele Leute sind in Testdorf",
+"jetzt": "Wie viele Leute sind in Testdorf?",
+"lp_jetzt": -0.12693346370234995,
+"namen": "Wie viele Leute sind in Testdorf?",
+"lp_namen": -0.05488412712736732
+},
+"p005": {
+"satz": "Schreib Linus Tannreich dass er morgen kommt",
+"jetzt": "Schreib, Linus, dann reicht das Er morgen kommt.",
+"lp_jetzt": -0.47589077453533524,
+"namen": "Schreib Linus Tannreich, dass er morgen kommt.",
+"lp_namen": -0.1951419221408699
+},
+"p006": {
+"satz": "Hat Arvid Brachfeld Urlaub im Januar",
+"jetzt": "Hattar, Witt, Brachfeld, Urlaub im Januar.",
+"lp_jetzt": -0.19108270667118088,
+"namen": "Hattar, Witt, Brachfeld, Urlaub im Januar.",
+"lp_namen": -0.16463476113201184
+},
+"p007": {
+"satz": "Plane Joris Fernbach am Montag in Übungstal ein",
+"jetzt": "Planen hier ist Fernbach. Am Moment, da kien Ubuntu, Stol. Ein.",
+"lp_jetzt": -1.1527848256593425,
+"namen": "Plane, Joris Fernbach, am Mända, Kien, Ubungstal ein.",
+"lp_namen": -0.4857034301457111
+},
+"p008": {
+"satz": "Wann hat Sverre Morgental getankt",
+"jetzt": "Von hat's ferem urgentol getankt.",
+"lp_jetzt": -0.8241953315639686,
+"namen": "Von hat's faire Morgentol getankt.",
+"lp_namen": -0.534276866980733
+},
+"p009": {
+"satz": "Zeig mir die Schichten in Beispielhausen",
+"jetzt": "Zeig mir die Schichten in Beispielhausen.",
+"lp_jetzt": -0.13964233550294583,
+"namen": "Zeig mir die Schichten in Beispielhausen.",
+"lp_namen": -0.0338328592083618
+},
+"p010": {
+"satz": "Welches Auto hat Bruno Probst",
+"jetzt": "Welches Auto hat prunen und präbst?",
+"lp_jetzt": -0.8511847650602127,
+"namen": "Welches Auto hat Bruno Probst?",
+"lp_namen": -0.08609672115880605
+},
+"p011": {
+"satz": "Fehlt jemand in Modellingen",
+"jetzt": "Fortion, Martin, Medellinen.",
+"lp_jetzt": -0.8296034434501045,
+"namen": "Fortion, Martin, Medellinen.",
+"lp_namen": -0.687667985374037
+},
+"q000": {
+"satz": "Wo arbeitet Enno Sandmark morgen",
+"jetzt": "Wo arbeitet in Sandmark Morgan?",
+"lp_jetzt": -0.41059546483689946,
+"namen": "Wo arbeitet in Sandmark Morgan?",
+"lp_namen": -0.37222555246207045
+},
+"q001": {
+"satz": "Ist Alba Testmann heute krank",
+"jetzt": "Ist Albo test man hot-ekrank.",
+"lp_jetzt": -0.7867534241489065,
+"namen": "Ist Alba Testmann hot-ekrank.",
+"lp_namen": -0.5527822390627853
+},
+"q002": {
+"satz": "Enno Sandmark ist krank bis Freitag",
+"jetzt": "Eno Sandmark ist krank bis Freitag.",
+"lp_jetzt": -0.4483177307909084,
+"namen": "Enno Sandmark ist krank bis Freitag.",
+"lp_namen": -0.10349418866575953
+},
+"q003": {
+"satz": "Wer fährt morgen nach Musterstadt",
+"jetzt": "Wir fährt morgen nach Mustesta.",
+"lp_jetzt": -0.5698720066480886,
+"namen": "Wir fährt morgen nach Musterstadt.",
+"lp_namen": -0.3822828481654333
+},
+"q004": {
+"satz": "Wie viele Leute sind in Testdorf",
+"jetzt": "Wie viele Leute sind in Testdorf?",
+"lp_jetzt": -0.09734526487168349,
+"namen": "Wie viele Leute sind in Testdorf?",
+"lp_namen": -0.01573759865775024
+},
+"q005": {
+"satz": "Schreib Linus Tannreich dass er morgen kommt",
+"jetzt": "Schreib Linus Tanreich, dass er morgen kommt.",
+"lp_jetzt": -0.13508964864933815,
+"namen": "Schreib, Linus Tannreich, dass er morgen kommt.",
+"lp_namen": -0.10178381123067896
+},
+"q006": {
+"satz": "Hat Arvid Brachfeld Urlaub im Januar",
+"jetzt": "Hat Arvid brav. Du hast ihn im Januar.",
+"lp_jetzt": -1.0452900295027172,
+"namen": "Hat Arvid Brachfeld, Urlaub im Januar.",
+"lp_namen": -0.1708304854685881
+},
+"q007": {
+"satz": "Plane Joris Fernbach am Montag in Übungstal ein",
+"jetzt": "Planen, Jowis, Fernbach am Montagino, Wundstall, Ein.",
+"lp_jetzt": -0.5378329737633059,
+"namen": "Planen, Joris Fernbach am Montagino, Wundstall, Ein.",
+"lp_namen": -0.4171546659204461
+},
+"q008": {
+"satz": "Wann hat Sverre Morgental getankt",
+"jetzt": "Wanne hat Sfere morgen total die Tank.",
+"lp_jetzt": -1.0234804579357444,
+"namen": "Wanne hat Sfere Morgental getankt.",
+"lp_namen": -0.5400939471713462
+},
+"q009": {
+"satz": "Zeig mir die Schichten in Beispielhausen",
+"jetzt": "Zeig mir die Schichten in Beispielhausen.",
+"lp_jetzt": -0.04647313025447053,
+"namen": "Zeig mir die Schichten in Beispielhausen.",
+"lp_namen": -0.0251713072044204
+},
+"q010": {
+"satz": "Welches Auto hat Bruno Probst",
+"jetzt": "Welches Auto hat Bruno Probst?",
+"lp_jetzt": -0.04425306817484693,
+"namen": "Welches Auto hat Bruno Probst?",
+"lp_namen": -0.008767291798993307
+},
+"q011": {
+"satz": "Fehlt jemand in Modellingen",
+"jetzt": "Für jemanden, Modell, Lohnabrechnung,",
+"lp_jetzt": -0.7307449325176432,
+"namen": "Für jemanden, Modell, Linne.",
+"lp_namen": -0.5279043048942577
+}
+}
