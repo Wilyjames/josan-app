@@ -313,7 +313,8 @@ var RECHNER = (() => {
   /* Der Ausgangsstand (ohne Annahmen): was die Seite gleich zeigt, zuerst. Jede Antwort kann neue Fragen nennen (Ziele, Ausfälle). */
   /* Läuft die Absicherung in ihrem eigenen Rechner (stand.js), rechnet der eine nur sie (teil 'halt') und der andere alles übrige (teil 'rest'). */
   function* vorabFolge(teil) {
-    if (teil === 'halt') { const v = [...punkteVor(yield { art: 'halt' })]; if (v.length) yield v[0]; yield { pause: 1500 }; for (const q of v.slice(1)) yield q; return; }   /* der erste Ausfall gleich, die übrigen erst, wenn die Seite steht */
+    /* 100 ms Vorsprung für den ersten Rechner: Starten beide zugleich, wartet Machbarkeit am Schreibtisch rund 60 ms länger. Wer Absicherung schon drückt, beendet die Pause sofort (gemessen 26.12.2026) */
+    if (teil === 'halt') { yield { pause: 100 }; const v = [...punkteVor(yield { art: 'halt' })]; if (v.length) yield v[0]; yield { pause: 1500 }; for (const q of v.slice(1)) yield q; return; }   /* der erste Ausfall gleich, die übrigen erst, wenn die Seite steht */
     /* zuerst, was Machbarkeit, Ziel, Empfehlung und Absicherung als erste Antwort zeigen ; die Vergleiche der Fälle (gegen) dauern am längsten und kommen danach */
     const ids = Object.keys(Z.faelle); yield { art: 'woche' }; const z = yield { art: 'ziel', zid: 'woche' }; for (const id of ids) yield { art: 'fall', id }; const h = teil === 'rest' ? null : yield { art: 'halt' }; for (const id of ids) yield { art: 'gegen', id }; yield { art: 'einzeln' }; for (const q of L(z && z.ziele).slice(1)) yield { art: 'ziel', zid: q.id };
     yield* punkteVor(h);
