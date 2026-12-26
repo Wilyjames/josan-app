@@ -75,7 +75,7 @@ import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
 import { dikatErlaubt, dikatErlauben,
   vorlesenVerfuegbar, vorlesen, vorlesenStoppen, vorlesenVorbereiten, wilyStimmeLaden, STIMME_GRUND, diktatGrund, diktatCode, plattformVon } from "../stimme.js";
-import { diktierenWahl, dikatVerfuegbarWahl, aufGeraet, zweitLaden } from "../stimmeGeraet.js"; import { OHR_LESEN_MS, ohrBereit, ohrEntscheiden, ohrFrageOffen } from "../ohrServer.js"; export { diktierenGeraet } from "../stimmeGeraet.js"; export { namenDerWelt, gehoertLesbar } from "../namenDavor.js";   /* auch für das Diktat im Tagesbericht : derselbe Motor, kein eigenes Stück */ // eslint-disable-line react-refresh/only-export-components
+import { diktierenWahl, dikatVerfuegbarWahl, aufGeraet, zweitLaden } from "../stimmeGeraet.js"; import { OHR_LESEN_MS, ohrBereit, ohrEntscheiden, ohrFrageOffen } from "../ohrServer.js"; import { hoertUnsicher } from "../voll1224/stimmtDas1226.js"; export { diktierenGeraet } from "../stimmeGeraet.js"; export { namenDerWelt, gehoertLesbar } from "../namenDavor.js";   /* auch für das Diktat im Tagesbericht : derselbe Motor, kein eigenes Stück */ // eslint-disable-line react-refresh/only-export-components
 
 
 // Clause 458 : une phrase par raison. La voix qui se tait dit laquelle,
@@ -746,7 +746,7 @@ export default function AssistentFrage({
       sprache: ohr, speicher: sp, namen: () => (kontext && kontext.drole ? namenDerWelt(weltJetzt(), kontext.drole) : null),   // josan:stimme_haus_1224 : nur Namen, die dieser Schirm schon zeigt
       onZustand: (z, mehr) => { setLaedt(z === "laedt" ? (mehr && mehr.anteil) || 0 : z === "denkt" ? 0 : null); if (z === "laedt" && mehr && mehr.mb) setLadeMb(mehr.mb);
         if (z === "genauer") { setHoert(false); setGenauer(true); if (mehr && mehr.text) setText(mehr.text); } else if (z === "zweit_fehlt") setZweitFehlt((x) => x || { mb: (mehr && mehr.mb) || 280, anteil: null }); },
-      onText: (t2, endgueltig, mehr) => { setText(t2); if (endgueltig && mehr && mehr.server && !mehr.sofort) { setGenauer(false); nichtGleich(); gleichWeg.current = setTimeout(() => { gleichWeg.current = null; stellen(t2, { gesprochen: kontoHandelnAn() }); }, OHR_LESEN_MS); } else if (endgueltig) { setGenauer(false); stellen(t2, { gesprochen: kontoHandelnAn(), gleich: (mehr && mehr.gleich) || null }); } },
+      onText: (t2, endgueltig, mehr) => { setText(t2); if (endgueltig) hoertUnsicher(mehr && mehr.unsicher ? t2 : null); if (endgueltig && mehr && mehr.server && !mehr.sofort) { setGenauer(false); nichtGleich(); gleichWeg.current = setTimeout(() => { gleichWeg.current = null; stellen(t2, { gesprochen: kontoHandelnAn() }); }, OHR_LESEN_MS); } else if (endgueltig) { setGenauer(false); stellen(t2, { gesprochen: kontoHandelnAn(), gleich: (mehr && mehr.gleich) || null }); } },
       onEnde: (grund) => {
         setHoert(false); setLaedt(null); setGenauer(false); diktat.current = null;
         const motiv = diktatGrund(grund, plattformVon());
@@ -859,7 +859,8 @@ export default function AssistentFrage({
   const lernenRueckgaengig = (familie) => { lernenZuruecksetzen({ profil: lernProfil, familie }).then((r) => { if (r) setLernStand(r); }, () => {}); };
 
   useWirt({ startFrage, onAntwort, faden, stellen, diktatAus, abbrechen: () => { if (diktat.current) (diktat.current.verwerfen || diktat.current.stop)(); setHoert(false); setLaedt(null); setText(""); } });
-  const vorschlag = (eintrag, v) => v.ziel && genauOeffnen(v, tueren && tueren.gehZu) ? undefined : v.ergaenzen ? setText(v.ergaenzen) : stellen(v.frage || v.ersetzen || `${lesartSatz(eintrag)}${v.einsetzen}`, { bekannt: true, ...(v.sofort ? { sofort: v.sofort } : {}) });
+  const vorschlag = (eintrag, v) => { hoertUnsicher(null); return v.mikro ? mikro() : vorschlagGehen(eintrag, v); };
+  const vorschlagGehen = (eintrag, v) => v.ziel && genauOeffnen(v, tueren && tueren.gehZu) ? undefined : v.ergaenzen ? setText(v.ergaenzen) : stellen(v.frage || v.ersetzen || `${lesartSatz(eintrag)}${v.einsetzen}`, { bekannt: true, ...(v.sofort ? { sofort: v.sofort } : {}) });
   const stern = (q) => { const neu = favoritUmschalten(sp, q); if (neu) setFavoriten(neu); };
 
   // Les exemples : ceux de l'hôte, sinon toutes les questions que CE profil
