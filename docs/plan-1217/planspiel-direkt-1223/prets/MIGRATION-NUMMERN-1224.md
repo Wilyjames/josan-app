@@ -237,3 +237,4 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224022700 | zwilling_gespraech_1225 (la conversation d'un problème : une vraie Gruppe du Team ; la solution choisie s'y écrit ; même clé) ; inverse et banc PGlite | JUMEAU-2 |
 | 20261224022400 | live_signal_1225 (une ligne neuve au journal : un signal VIDE sur le thème « verlauf », un par transaction, seulement sous zwilling:live_1225 ; aucune donnée, aucun droit changé) ; inverse et banc PGlite | ZWILLING-SMART-2, c4/zwilling-smart-2-1224 |
 | 20261224023200 | zwilling_nacht_kette_1226 (la nuit au serveur : une tranche gardée appelle la suivante, le tic de la minute reste ; après 017700) ; inverse et banc PGlite | Z1, c4/z1-nacht-takt-1226 |
+| 20261224024000 | tabellen_klingel_1226 (temps réel : le nom de la table changée, jamais une donnée, plus un signal vide à la personne pour sa cloche ; clé echtzeit:tabellen_1226) ; inverse et banc PGlite | Z4, c4/live-alle-profile-1226 |
