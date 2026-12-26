@@ -7,7 +7,7 @@
 //  Lecture seule : rien n'est écrit, les propositions restent lisibles.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
-import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import "../rundeFp1226.css"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { berlinDatum } from "../../../lib/dates.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx"; import { abHeute } from "../../../lib/abHeute1223.js"; import { platzAn } from "../../gemeinsam/platz1223.js"; import { Erklaerung } from "../../gemeinsam/Platz1223.jsx";
 import { fahrzeugBedarf, bedarfWochen, bedarfUebersicht, wochenRueckblick, ortSchluessel, BEDARF_MOTIVE } from "../planBedarf.js";
@@ -115,7 +115,7 @@ export default function FahrzeugBedarf({ kopf = null, fp: fpRoh = null, data = n
               {!liste.length && <div className="hint">{nurOffen ? tt(leerSatz("Kein offener Fahrzeugbedarf in dieser Woche.", QUELLE.fuhrpark)) : tt(leerSatz("Niemand hat in dieser Woche „Auto“ im Wochenplan.", QUELLE.fuhrpark))}</div>}
               {liste.length > 0 && (
                 <div className="table-scroll">
-                  <table className="tbl tbl-karten">
+                  <table className={"tbl" + karten(liste.length)}>
                     <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Baustelle")}</th><th>{tt("Zeitraum")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Führerschein")}</th><th>{tt("Status")}</th><th>{tt("Vorschlag")}</th></tr></thead>
                     <tbody>
                       {liste.map((b) => (

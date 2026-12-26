@@ -6,7 +6,7 @@
 //  Statistiker lisent ce qui s'écrit ici.
 // ============================================================
 import { folgeFuer, folgeTun, folgeWennSchwer } from "../../zwillingFolgen/folge.js";   // JUMEAU-2 25.12 : was die Geste auslöst, und die Lösung
-import { useState, useRef, useEffect } from "react"; import { gleichzeitigAn, istGleichzeitig } from "../../fuhrpark/gleichzeitig.js"; import GleichzeitigFrage from "../../fuhrpark/components/GleichzeitigFrage.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useState, useRef, useEffect } from "react"; import { gleichzeitigAn, istGleichzeitig } from "../../fuhrpark/gleichzeitig.js"; import GleichzeitigFrage from "../../fuhrpark/components/GleichzeitigFrage.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import HausFotos1225 from "./HausFotos1225.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // 24.12 : « Verbunden » sur la carte (josan:zwilling_eins_1223)
 import { tt } from "../../../i18n.js"; import MonatFeld from "../../../components/MonatFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="month" natif
 import { euro, gleicherName } from "../../../lib/format.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
@@ -523,7 +523,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     350 px. Le sejour devient une carte par occupant sous
                     620 px (`.tbl-karten`), chaque cellule nommee par son
                     `data-label` ; au bureau le tableau ne bouge pas. */}
-                <table className="tbl tbl-karten"><thead><tr>
+                <table className={"tbl" + karten(u.belegungen.length)}><thead><tr>
                   <th>{tt("Wer")}</th><th>{tt("Bett")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th className="no-print" />
                 </tr></thead><tbody>
                   {/* ============================================================
@@ -631,7 +631,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   en chiffres tabulaires. Au bureau, le tableau ne bouge pas. */}
               {stand.zeilen.length > 0 &&
                 <div className="table-scroll" style={{ marginTop: 8 }}>
-                  <table className="tbl tbl-karten"><thead><tr>
+                  <table className={"tbl" + karten(stand.zeilen.length, 1, true)}><thead><tr>
                     <th>{tt("Monat")}</th><th className="r">{tt("Soll")}</th><th className="r">{tt("Bezahlt")}</th><th>{tt("Stand")}</th>
                   </tr></thead><tbody>
                     {stand.zeilen.map((z) => (

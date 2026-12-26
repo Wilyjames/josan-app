@@ -27,15 +27,16 @@ export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZuru
   const [reiter, setReiter] = useState(frage || (ausChat && ausChat.wahl) || (buero && buero.weiter) ? "gespraech" : "start");
   const [start, setStart] = useState(() => (frage ? { text: frage, t: "0", entwurfId: auftrag } : null));
   const [begruesst, setBegruesst] = useState(false), [abbruch, setAbbruch] = useState(0), [letzte, setLetzte] = useState(null), wer = (buero && buero.wer) || WER_ICH_BIN;
-  const spricht = useFadenMarken(wurzel), [gewaehlt, setGewaehlt] = useState(null);   // 26.12 : was die Person selbst entscheidet (« Kannst du am Samstag arbeiten? »)
+  const spricht = useFadenMarken(wurzel), [gewaehlt, setGewaehlt] = useState(null), alles = !!(buero && buero.alles);   // 26.12 (team:wily_alles_1226) : au bureau, aussi « Heute », « Verlauf » et « Favoriten »
   useEffect(() => erstDerFinger(wurzel.current), []);
   const alt = useRef(buero && buero.bekannt ? buero.bekannt : null);   // la réponse déjà là quand le chat s'ouvre : elle ne ramène pas de l'accueil à la conversation
   const antwortDa = useCallback((e) => { setLetzte(e || null); if (e && e.id && alt.current === e.id) return; alt.current = e ? e.id : null; setReiter("gespraech"); }, []);
   const fragen = useCallback((text, { entwurfId = null } = {}) => { zahl.current += 1; setReiter("gespraech"); setStart({ text, t: `${Date.now()}-${zahl.current}`, ...(entwurfId ? { entwurfId } : {}) }); }, []);
   const stelle = buero ? buero.stelle : null; useEffect(() => { if (!stelle) return undefined; stelle.current = fragen; return () => { stelle.current = null; }; }, [stelle, fragen]);
-  const vorname = grussVorname(name), beginn = reiter !== "gespraech";
+  const ziehe = buero ? buero.ziehe : null; useEffect(() => { if (!ziehe) return undefined; ziehe.current = setReiter; return () => { ziehe.current = null; }; }, [ziehe]);
+  const vorname = grussVorname(name), beginn = reiter === "start", redet = reiter === "gespraech";
   const lesen = () => {
-    if (!beginn) { const k = letzterLeseKnopf(wurzel.current); if (k) k.click(); return; }
+    if (redet) { const k = letzterLeseKnopf(wurzel.current); if (k) k.click(); return; }
     if (begruesst) { vorlesenStoppen(); setBegruesst(false); return; }
     const aus = () => setBegruesst(false);
     setBegruesst(vorlesen(`${tt("Hallo")}${vorname ? ` ${vorname}` : ""}. ${tt(wer)}`, { sprache: "de", onEnde: aus, onFehler: aus }) === true);
@@ -43,12 +44,12 @@ export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZuru
   // « Das passiert nach deinem Ja » se lit en entier, à la suite ; un toucher le range étape par étape, un autre le remet à la suite.
   const auf = (e) => { const l = e.target.closest && e.target.closest("section.jab .jab-vorschau"); if (l) l.toggleAttribute("data-auf"); };
   return (
-    <div className="mx-chat mx-team-fil wtm" id="wily-faden" data-wtm={beginn ? "start" : "gespraech"} data-anker="ma-team.wily" ref={wurzel} onClick={auf}>
+    <div className="mx-chat mx-team-fil wtm" id="wily-faden" data-wtm={reiter} data-anker="ma-team.wily" ref={wurzel} onClick={auf}>
       {beginn ? <div className="wtm-nacht" aria-hidden="true"><i /></div> : null}
-      <WilyKopf onZurueck={onZurueck} onLesen={vorlesenVerfuegbar() === true ? lesen : null} spricht={beginn ? begruesst : spricht} unter={buero ? buero.unter : null}>{buero ? buero.stadtKnopf(beginn ? null : letzte) : null}</WilyKopf>
+      <WilyKopf onZurueck={onZurueck} onLesen={(beginn || redet) && vorlesenVerfuegbar() === true ? lesen : null} spricht={beginn ? begruesst : spricht} unter={buero ? buero.unter : null}>{buero ? buero.stadtKnopf(redet ? letzte : null) : null}</WilyKopf>
       {ausChat ? <ChatHerkunft q={ausChat} /> : null}{ausChat && ausChat.wahl && !gewaehlt ? <ChatWahl wahl={ausChat.wahl} titel={ausChat.titel} hinweis={ausChat.hinweis} onWahl={(w) => { setGewaehlt(w); fragen(w.satz); }} /> : null}
-      {beginn ? <WilyStart vorname={vorname} onFrage={fragen} wer={wer} fragen={buero ? buero.fragen : undefined}>{buero ? buero.stadt : null}</WilyStart> : null}{!beginn && buero && buero.leiste ? <div className="wtb-leiste">{buero.leiste(() => setReiter("start"))}</div> : null}
-      <Feld {...rest} tueren={buero ? tueren : tuerenImTeam(tueren, onListe)} ganzerFaden klassen={KLASSEN} ohneKopf ohneReiter ohneKi ohneBriefing beispiele={KEINE_BEISPIELE} reiter={reiter} onReiter={setReiter}
+      {beginn ? <WilyStart vorname={vorname} onFrage={fragen} wer={wer} fragen={buero ? buero.fragen : undefined}>{buero ? buero.stadt : null}</WilyStart> : null}{(!beginn || alles) && buero && buero.leiste ? <div className="wtb-leiste">{buero.leiste(() => setReiter("start"), reiter, setReiter)}</div> : null}
+      <Feld {...rest} tueren={buero ? tueren : tuerenImTeam(tueren, onListe)} ganzerFaden klassen={KLASSEN} ohneKopf ohneReiter ohneKi ohneBriefing mitReitern={alles} beispiele={KEINE_BEISPIELE} reiter={reiter} onReiter={setReiter}
         onAntwort={antwortDa} startFrage={start} diktatAus={abbruch} />
       <button type="button" className="wtm-abbruch" data-anker="ma-team.wily.abbrechen" onClick={() => setAbbruch((n) => n + 1)}>{tt("Abbrechen")}</button>
       {ausChat ? <ChatRueck q={gewaehlt ? { ...ausChat, sagt: gewaehlt.chat || "" } : ausChat} letzte={ausChat.wahl && !gewaehlt ? null : letzte} /> : null}

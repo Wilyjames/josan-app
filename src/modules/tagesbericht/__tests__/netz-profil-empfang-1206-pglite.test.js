@@ -20,6 +20,7 @@ import process from "node:process";
 import crypto from "node:crypto";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
+import { SPAETER_1224 } from "./_spaeter1224.js";   // 26.12 : le générateur se compare au corps de sa date
 import { P1_FUNKTIONEN, P1_ZEILEN, mitP1Zeilen } from "./_profil-empfang-zeilen.js";
 import { p1Bloecke, P1_MIGRATION } from "../../../../scripts/profil-lot1-gen.mjs";
 const P2_MIGRATION = "20261207070500_netz_profil_teile.sql";   // M3-P2 (07.12) : lot 2, posé après (hier : —)
@@ -148,7 +149,7 @@ async function geklingelt(db, palier, nr) {
 
 let W; let B; let HW; let aus; let base;
 beforeAll(async () => {
-  [W, B] = await Promise.all([weltAufbauen({ ohne: ["20261223638000_dossier_lohn_einmal_1223.sql", "20261223668000_vertretungsplan_ein_gang_1224.sql", "20261216400100_jumeau_nr_grenze.sql", "20261208023000_netz_dossier_profil_aktuell.sql", P2_MIGRATION, P3_MIGRATION, SP_MIGRATION, ...V3_MIGRATIONEN] }), weltAufbauen({ ohne: ["20261223638000_dossier_lohn_einmal_1223.sql", "20261223668000_vertretungsplan_ein_gang_1224.sql", "20261216400100_jumeau_nr_grenze.sql", "20261208023000_netz_dossier_profil_aktuell.sql", P1_MIGRATION, P2_MIGRATION, P3_MIGRATION, SP_MIGRATION, ...V3_MIGRATIONEN] })]);   // M3-P2 (07.12) : le lot 2 (20261207070500) repose les cinq corps après le lot 1 — hors du monde du lot 1 (hier : sans « ohne ») ; M3-P3 : + le lot 3 (hier : sans P3_MIGRATION)   // lot DP (08.12) : + 20261208023000 (repose deux corps du lot 2 et netz_motor_dossiers, exige les lots 1 et 2) — ajout de liste   // C8 17.12 : monde sans 400100 (ADAPT-JUMEAU-2 réécrit en place les corps que ce banc compare, comme C1 pour a16 / netz-motor-3)
+  [W, B] = await Promise.all([weltAufbauen({ ohne: ["20261223638000_dossier_lohn_einmal_1223.sql", "20261223668000_vertretungsplan_ein_gang_1224.sql", ...SPAETER_1224, "20261216400100_jumeau_nr_grenze.sql", "20261208023000_netz_dossier_profil_aktuell.sql", P2_MIGRATION, P3_MIGRATION, SP_MIGRATION, ...V3_MIGRATIONEN] }), weltAufbauen({ ohne: ["20261223638000_dossier_lohn_einmal_1223.sql", "20261223668000_vertretungsplan_ein_gang_1224.sql", ...SPAETER_1224, "20261216400100_jumeau_nr_grenze.sql", "20261208023000_netz_dossier_profil_aktuell.sql", P1_MIGRATION, P2_MIGRATION, P3_MIGRATION, SP_MIGRATION, ...V3_MIGRATIONEN] })]);   // M3-P2 (07.12) : le lot 2 (20261207070500) repose les cinq corps après le lot 1 — hors du monde du lot 1 (hier : sans « ohne ») ; M3-P3 : + le lot 3 (hier : sans P3_MIGRATION)   // lot DP (08.12) : + 20261208023000 (repose deux corps du lot 2 et netz_motor_dossiers, exige les lots 1 et 2) — ajout de liste   // C8 17.12 : monde sans 400100 (ADAPT-JUMEAU-2 réécrit en place les corps que ce banc compare, comme C1 pour a16 / netz-motor-3)
   await seed(W); await seed(B);
   HW = helfer(W);
 }, 240_000);
