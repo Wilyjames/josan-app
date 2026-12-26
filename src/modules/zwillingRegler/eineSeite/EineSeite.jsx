@@ -14,9 +14,9 @@ import { traegerKonten as traegerNurEigene, traegerWahlGesperrt, TRAEGER_LOHN_HI
 const zahl = (x) => (x == null || !Number.isFinite(Number(x)) ? "–" : String(Math.round(Number(x) * 10) / 10).replace(".", ","));
 
 const CSS = `
-.zes{display:flex;flex-direction:column;gap:var(--tbd-s4);margin-top:var(--tbd-s5);padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);min-width:0}
-.zes h3{margin:0;font-size:var(--tbd-t-lg);font-weight:700;color:var(--tbd-ink)}
-.zes-satz{margin:2px 0 0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-body);max-width:90ch}
+.zes-seite{display:flex;flex-direction:column;gap:var(--tbd-s4);margin-top:var(--tbd-s5);padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);min-width:0}
+.zes-seite h3{margin:0;font-size:var(--tbd-t-lg);font-weight:700;color:var(--tbd-ink)}
+.zes-text{margin:2px 0 0;font-size:var(--tbd-t-sm);line-height:1.5;color:var(--tbd-body);max-width:90ch}
 .zes-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;min-width:0}
 .zes-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-sm);font-weight:600;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
 .zes-chip[aria-pressed=true]{border-color:transparent;background:var(--tbd-ink);color:var(--tbd-card)}
@@ -43,7 +43,7 @@ const CSS = `
 .zes-soll{display:flex;align-items:center;gap:6px}
 .zes-eingabe{width:72px;min-height:36px;box-sizing:border-box;padding:0 10px;border:1px solid var(--tbd-line);border-radius:10px;background:var(--tbd-card);color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-sm);font-variant-numeric:tabular-nums}
 .zes-chip:focus-visible,.zes-knopf:focus-visible,.zes-eingabe:focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}
-@media(max-width:520px){.zes{padding:var(--tbd-s4)}.zes-ziel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.zes-seite{padding:var(--tbd-s4)}.zes-ziel{grid-template-columns:minmax(0,1fr)}}
 `;
 
 /** Props : daten (lecture du Regler), P (portes du Regler), melden(r, texte), neu() (relire), zuTab(k).
@@ -100,11 +100,11 @@ export default function EineSeite({ daten, P, melden = () => {}, neu = async () 
 
   const stufenText = Object.entries(s.stufen).map(([st, n]) => `${tt("Stufe")}\u00a0${st}:\u00a0${n}`).join(" · ");
   return (
-    <section className="zes" data-anker="zwilling.regler.eine-seite" data-profil={s.profil} aria-labelledby="zes-titel">
+    <section className="zes-seite" data-anker="zwilling.regler.eine-seite" data-profil={s.profil} aria-labelledby="zes-titel">
       <style>{CSS}</style>
       <div>
         <h3 id="zes-titel">{tt("Profil einstellen")}</h3>
-        <p className="zes-satz">{tt(darf
+        <p className="zes-text">{tt(darf
           ? "Alles für ein Profil auf dieser Seite: wer es trägt, wer es vertritt, das Soll seiner Ziele und seine Stufen. Gespeichert wird erst mit dem Knopf."
           : `Alles für ein Profil auf dieser Seite. ${nurAnsehen("Einstellen kann nur die Leitung — du siehst den Stand.")}`)}</p>
       </div>

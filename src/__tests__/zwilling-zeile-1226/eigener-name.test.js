@@ -20,3 +20,12 @@ describe("Die Zeile des Zwillings hat einen Besitzer", () => {
     expect(fremd).toEqual([]);
   });
 });
+
+describe("Die Karte « Ersatzplan » (.zes, fest unten rechts) und die Einstellungen auf einer Seite", () => {
+  it("teilen keinen Klassennamen mehr, den beide nackt einstellen", () => {
+    const namen = (f) => new Set([...fs.readFileSync(path.join(SRC, f), "utf8").matchAll(/^\.(zes[\w-]*)(?=[\s{:])|`\.(zes[\w-]*)(?=[\s{:])/gm)].map((m) => m[1] || m[2]));
+    const karte = namen("modules/zwillingNacht/Sofort.jsx"), seite = namen("modules/zwillingRegler/eineSeite/EineSeite.jsx");
+    expect(karte.has("zes")).toBe(true); expect(seite.has("zes-seite")).toBe(true);
+    expect([...seite].filter((n) => karte.has(n))).toEqual([]);
+  });
+});
