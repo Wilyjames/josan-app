@@ -1498,3 +1498,503 @@ pro-f20	Z1	Wie viel vom Budget ist in Übungstal schon weg?
 lohn-f19	Z1	Wie viel Spesen fallen diesen Monat an?
 lohn-f5	Z1	Erklär mir die Zuschläge bei Joris.
 pers-f19	Z1	Wie viele Krankheitstage hatten wir diesen Monat?
+sm-f8	Z1	Meine Aufträge, Ergebnis?
+sm-f8	Z1	Schon ausgeführt?
+sm-f8	Z1	Hat alles geklappt vorhin
+sm-f8	Z1	Auftragsbuch heute
+sm-f8	Z1	Was hast du abgehakt
+sm-f8	Z1	Quittung über heutige Aufträge
+sm-f8	Z1	Ist mein Auftrag durch
+sm-f8	Z1	Durchgeführte Aufträge zeigen
+sm-f8	Z1	Heute von dir erledigt?
+sm-f8	Z1	Was ging schief von meinen Bitten
+sm-f8	Z1	Ich hab dir heute früh fünf Sachen hintereinander diktiert, welche davon hast du wirklich gemacht?
+sm-f8	Z1	Vor der Mittagspause hab ich ein paarmal Ja gedrückt, was ist daraus geworden?
+sm-f8	Z1	Bevor ich etwas doppelt eintrage, will ich sehen, was du für mich heute schon gebucht hast.
+sm-f8	Z1	Mir ist nicht klar, ob die Nachricht an Bruno rausging, was hast du heute für mich ausgeführt?
+sm-f8	Z1	Ich muss meinen Stundenzettel schreiben, welche Handgriffe hast du heute in meinem Auftrag übernommen?
+sm-f8	Z1	Einer der Aufträge kam mit einer Fehlermeldung zurück, welche sind denn heute durchgegangen?
+sm-f8	Z1	Kannst du mir am Ende des Tages auflisten, was du nach meinem Ja alles umgesetzt hast?
+sm-f8	Z1	Ich glaube, ich hab aus Versehen etwas bestätigt, was wurde heute auf meinen Wunsch hin geändert?
+sm-f8	Z1	Von den Eintragungen, um die ich dich heute gebeten habe, fehlt da noch eine?
+sm-f8	Z1	Wenn der Chef fragt, was wir beide heute zusammen geschafft haben, was antworte ich ihm?
+sm-f8	Z1	äh was hast du heute schon für mich gemacht
+sm-f8	Z1	sag ma is das durch was ich dir vorhin gesagt hab
+sm-f8	Z1	du die drei aufträge von heut früh sind die erledigt
+sm-f8	Z1	ja ähm hast du das jetzt eingetragen oder nich
+sm-f8	Z1	also ich hab ja gedrückt und was is dann passiert
+sm-f8	Z1	moment was von meinen sachen is heute fertig geworden
+sm-f8	Z1	hat das geklappt mit dem was ich dir gegeben hab
+sm-f8	Z1	äh zeig ma was du heute alles für mich gebucht hast
+sm-f8	Z1	welche aufträge von mir hast du heute ausgeführt also alle
+sm-f8	Z1	is mein auftrag von neun uhr durchgegangen
+sm-f8	Z1	Wat hest du hüüt för mi al maakt?
+sm-f8	Z1	Wos host heid scho für mi erledigt?
+sm-f8	Z1	Was hosch du heit scho für mi g'macht?
+sm-f8	Z1	Wat häs do hück för mich ald jedon?
+sm-f8	Z1	Wat haste'n heute schon für mir erledigt?
+sm-f8	Z1	Was hoscht dann heit schun fer mich gemacht?
+sm-f8	Z1	Was haste'n heide schon für mich erledigt?
+sm-f8	Z1	Mein Auftrag fertig, ja oder nein?
+sm-f8	Z1	Du hast gemacht was ich sagen heute?
+sm-f8	Z1	Heute welche Auftrag von mir fertig?
+zw-f2	Z1	Was hat der Zwilling heute ohne mein Zutun gemacht?
+zw-f1	Z1	Welche Aufträge stehen noch auf mein Ja?
+koo-f21	Z1	Was ist heute in der ganzen Firma gelaufen?
+dok-f8	Z1	Was habe ich heute alles selbst bearbeitet?
+sm-f3	Z1	Welche Aufträge wiederholst du jede Woche?
+sm-f4	Z1	Was habe ich dich zuletzt gefragt oder gebeten?
+koo-f1	Z1	Was muss ich heute noch selbst machen?
+nb-f6	Z1	Welche Urlaubsanträge habe ich heute genehmigt?
+koo-f20	Z1	Welche Aufgaben hat Bruno noch nicht fertig?
+pro-f15	Z1	Welche Aufträge hat uns die Musterbau erteilt?
+sm-f9	Z1	SIPO, was ist das?
+sm-f9	Z1	Bedeutung von BÜP
+sm-f9	Z1	Sperrpause erklären
+sm-f9	Z1	Wofür steht SAS
+sm-f9	Z1	Abkürzung Betra?
+sm-f9	Z1	Was macht ein Sakra
+sm-f9	Z1	Begriff Rotte, bitte erklären
+sm-f9	Z1	Fachwort nicht verstanden
+sm-f9	Z1	Definition Regelwerk?
+sm-f9	Z1	Was meint ihr mit LN
+sm-f9	Z1	In der Mail vom Kunden steht etwas von einer Betra, kannst du mir das in normalem Deutsch erklären?
+sm-f9	Z1	Ich bin neu im Büro und alle reden von Sakra und SIPO, was ist denn der Unterschied?
+sm-f9	Z1	Meine Tochter hat gefragt, was ein Bahnübergangsposten macht, wie erklär ich ihr das?
+sm-f9	Z1	Auf dem Dienstplan steht hinter meinem Namen ein Kürzel, SAS, was soll das heißen?
+sm-f9	Z1	Bevor ich mich blamiere, sag mir kurz, was man unter einer Sperrpause versteht.
+sm-f9	Z1	Der Bauleiter hat mir ein Wort an den Kopf geworfen, Rottenwarnanlage, was ist das für ein Ding?
+sm-f9	Z1	Beim Formular soll ich eine A-Nummer eintragen, was ist damit überhaupt gemeint?
+sm-f9	Z1	Jeder tut so, als wäre Selbstsicherer ein ganz normales Wort, was bedeutet es denn?
+sm-f9	Z1	Die Kollegen lachen, wenn ich nachfrage, also frag ich dich, was heißt LV?
+sm-f9	Z1	Ich lese gerade den Vertrag und stolpere über den Ausdruck Nachtrag, was ist das genau?
+sm-f9	Z1	äh was is n überhaupt n büp
+sm-f9	Z1	sag ma sakra was heißt das ausgeschrieben
+sm-f9	Z1	du was bedeutet das wort sperrpause
+sm-f9	Z1	ja ähm sipo is das ne person oder n gerät
+sm-f9	Z1	also betra ähm das hab ich noch nie gehört was is das
+sm-f9	Z1	moment da steht s a s was soll das sein
+sm-f9	Z1	erklär ma kurz was ne rotte is
+sm-f9	Z1	äh was heißt n ln eigentlich
+sm-f9	Z1	hier is so n fachwort das versteh ich nich zugführer oder so
+sm-f9	Z1	was war nochmal der unterschied zwischen sipo und büp
+sm-f9	Z1	Wat bedüüt denn Sperrpause?
+sm-f9	Z1	Wos hoaßt'n des, Sakra?
+sm-f9	Z1	Was hoißt denn des, Betra?
+sm-f9	Z1	Wat bedück dat dann, BÜP?
+sm-f9	Z1	Wat is'n det, 'ne Betra?
+sm-f9	Z1	Was is dann des, e Sperrpaus?
+sm-f9	Z1	Was heeßt'n das, SIPO?
+sm-f9	Z1	Sakra ist was, bitte sagen?
+sm-f9	Z1	Dieses Wort Sperrpause, was bedeuten?
+sm-f9	Z1	BÜP was ist, ich nicht kenne?
+sm-f2	Z1	Welche Abkürzungen haben wir dir schon beigebracht?
+plan-f23	Z1	Welcher Sakra hätte am Samstag Zeit?
+pers-f14	Z1	Wie viele BÜP haben wir im Team?
+plan-f20	Z1	Welcher Schicht fehlt der Sakra?
+pro-f13	Z1	Welche Betra ist für Probeheim eingetragen?
+ln-f13	Z1	Wo ist noch keine A-Nummer eingetragen?
+plan-f3	Z1	Wer könnte in Testdorf als SIPO arbeiten?
+ma-f10	Z1	Wie lade ich in der App einen Beleg hoch?
+pro-f14	Z1	Bei welchem LV geht uns bald die Menge aus?
+sm-f7	Z1	Was bedeutet diese hohe Zahl hier und woher kommt sie?
+sm-f10	Z1	Verbindungen von Bruno?
+sm-f10	Z1	Was hängt an Oda
+sm-f10	Z1	Netz um Testdorf
+sm-f10	Z1	Verknüpfungen zu Bus 5
+sm-f10	Z1	Alles rund um Arvid
+sm-f10	Z1	Zusammenhänge Musterstadt zeigen
+sm-f10	Z1	Womit hat Joris zu tun
+sm-f10	Z1	Beziehungen von Ida im System
+sm-f10	Z1	Bezug zu Haus Sonnenhof?
+sm-f10	Z1	Was dranhängt an Probeheim
+sm-f10	Z1	Wenn ich Bruno aus dem System nehme, was reißt dann alles mit ab, also womit ist er verknüpft?
+sm-f10	Z1	Bevor wir die Baustelle Modellingen löschen, will ich sehen, was daran alles gekoppelt ist.
+sm-f10	Z1	Bus 6 wird verkauft, an welchen Personen und Einsätzen hängt der denn noch?
+sm-f10	Z1	Mir schwirrt der Kopf, wer gehört zu welcher Baustelle, zeig mir einmal alle Fäden, die bei Elif zusammenlaufen.
+sm-f10	Z1	Linus war auf drei Baustellen und hatte zwei Autos, kannst du mir das ganze Geflecht um ihn zeigen?
+sm-f10	Z1	Die Pension Waldblick kündigt uns, wen und welche Einsätze betrifft das alles?
+sm-f10	Z1	Ich möchte verstehen, wie Übungstal mit unseren Leuten, Autos und Häusern zusammenhängt.
+sm-f10	Z1	Was hat Enno mit der Baustelle in Beispielhausen zu schaffen, sind die beiden irgendwie verbunden?
+sm-f10	Z1	Der Kunde Musterbau taucht überall auf, womit steht er bei uns in Verbindung?
+sm-f10	Z1	Zeig mir auf einen Blick, wer und was zu Piet gehört, also Fahrzeug, Unterkunft und Schichten.
+sm-f10	Z1	äh was hängt n alles mit dem dario zusammen
+sm-f10	Z1	sag ma bus fünf womit is der verbunden
+sm-f10	Z1	du zeig ma alles was mit testdorf zu tun hat also die verbindungen
+sm-f10	Z1	ja ähm die elif an welchen sachen hängt die dran
+sm-f10	Z1	also wenn der piet weg is was hängt da dran
+sm-f10	Z1	moment das haus sonnenhof mit wem is das verknüpft
+sm-f10	Z1	welche verbindungen hat n der joris so
+sm-f10	Z1	äh kombi drei was hängt an dem alles dran
+sm-f10	Z1	zu der baustelle musterstadt was gehört da alles dazu
+sm-f10	Z1	wer und was is mit der oda verbunden
+sm-f10	Z1	Wat hangt allens an Dario?
+sm-f10	Z1	Wos hängt'n ois am Linus dro?
+sm-f10	Z1	Was hängt älles am Bruno dra?
+sm-f10	Z1	Wat hängk all am Piet dran?
+sm-f10	Z1	Wat hängt'n allet an Bus 5 dran?
+sm-f10	Z1	Was hängt dann all am Joris dro?
+sm-f10	Z1	Was hängt'n alles an der Ida dran?
+sm-f10	Z1	Arvid mit was verbunden, alles zeigen?
+sm-f10	Z1	Testdorf gehört zusammen mit welche Leute und Auto?
+sm-f10	Z1	Enno hat Verbindung zu was?
+sm-f12	Z1	Was ist in Modellingen noch zu erledigen?
+plan-f16	Z1	Mit wem arbeitet Elif auf der Baustelle zusammen?
+koo-f20	Z1	Welche Aufgaben hat Arvid noch offen?
+fz-f23	Z1	Wer hatte gestern den Bus 5?
+unt-f12	Z1	Wer wohnt im Moment im Haus Sonnenhof?
+pro-f10	Z1	Welche Baustellen gehören zum Projekt Musterstrecke?
+pers-f35	Z1	Was fehlt in der Akte von Joris noch?
+plan-f47	Z1	Wie ist die Lage in Beispielhausen?
+plan-f12	Z1	Wie viele Stunden steht Oda im Plan?
+sys-f20	Z1	Unter welcher Rolle läuft Linus?
+sm-f11	Z1	Bald ungültig?
+sm-f11	Z1	Fristen im nächsten Monat
+sm-f11	Z1	Ablaufdaten zeigen
+sm-f11	Z1	Was verfällt demnächst
+sm-f11	Z1	Restlaufzeiten bis Monatsende
+sm-f11	Z1	Kommende Ablauftermine
+sm-f11	Z1	Was muss bald erneuert werden
+sm-f11	Z1	Ende der Gültigkeit, 30 Tage
+sm-f11	Z1	Verlängerungen fällig?
+sm-f11	Z1	Vier Wochen Vorschau Fristen
+sm-f11	Z1	Letztes Jahr haben wir einen TÜV und zwei Scheine verpennt, was kommt diesmal im nächsten Monat auf uns zu?
+sm-f11	Z1	Bevor ich drei Wochen in Urlaub gehe, will ich wissen, was in der Zeit alles seine Gültigkeit verliert.
+sm-f11	Z1	Egal ob Führerschein, Prüfung oder Fahrzeug, zeig mir alles, was in dreißig Tagen nicht mehr gilt.
+sm-f11	Z1	Ich plane die Termine für den nächsten Monat, was müssen wir rechtzeitig erneuern lassen?
+sm-f11	Z1	Der Kunde akzeptiert nur gültige Papiere, was davon geht uns in den kommenden Wochen verloren?
+sm-f11	Z1	Kannst du mir eine Vorwarnliste machen, mit allem, was bis Ende nächsten Monats endet?
+sm-f11	Z1	Mir geht es nicht um einen einzelnen Mitarbeiter, sondern um alles, was demnächst ausläuft.
+sm-f11	Z1	Wie viele Sachen laufen uns in der nächsten Zeit davon, wenn wir jetzt nichts tun?
+sm-f11	Z1	Beim letzten Audit gab es Ärger wegen abgelaufener Papiere, was wäre als Nächstes dran?
+sm-f11	Z1	Ich will nur die nächsten dreißig Tage sehen, nicht das ganze Jahr, was endet da?
+sm-f11	Z1	äh was läuft n im nächsten monat alles ab
+sm-f11	Z1	sag ma gibts was was bald ungültig wird
+sm-f11	Z1	du in dreißig tagen was is da alles fällig zum verlängern
+sm-f11	Z1	ja ähm tüv und scheine und so was läuft da bald ab
+sm-f11	Z1	also bis ende januar was müssen wir erneuern
+sm-f11	Z1	moment die nächsten vier wochen was geht da zu ende
+sm-f11	Z1	was müssen wir demnächst verlängern egal was
+sm-f11	Z1	äh wie viele sachen laufen bald ab
+sm-f11	Z1	läuft da irgendwas ab was ich wissen muss
+sm-f11	Z1	zeig ma alles was in dreißig tagen nich mehr gilt
+sm-f11	Z1	Wat löppt in de nächsten dörtig Daag af?
+sm-f11	Z1	Wos lafft in de nächsten dreißg Dog ob?
+sm-f11	Z1	Was lauft in de nächste dreißig Däg ab?
+sm-f11	Z1	Wat läuf en de nächste drießig Dag av?
+sm-f11	Z1	Wat looft'n in die nächsten dreißig Tage ab?
+sm-f11	Z1	Was laaft dann in de nächschte dreißisch Daach ab?
+sm-f11	Z1	Was läuft'n in den nächsten dreißig Tagen ab, nu?
+sm-f11	Z1	Dreißig Tage, welche Papier nicht mehr gut?
+sm-f11	Z1	Was bald fertig mit Datum?
+sm-f11	Z1	Welche Schein und TÜV nächste Monat Ende?
+pers-f1	Z1	Welche Nachweise unserer Leute laufen demnächst aus?
+fz-f3	Z1	Bei welchem Auto ist der TÜV bald fällig?
+fz-f4	Z1	Wessen Führerschein wird bald ungültig?
+pers-f31	Z1	Welche Bescheinigungen von Linus laufen bald ab?
+unt-f7	Z1	Welche Unterkunft endet in den nächsten Wochen?
+frei-f5	Z1	Welcher Auftrag läuft diesen Monat aus?
+koo-f3	Z1	Welche Fristen haben wir schon gerissen?
+pro-f6	Z1	Welches Projekt ist als Nächstes zu Ende?
+ma-f14	Z1	Läuft bei mir demnächst ein Schein ab?
+pers-f8	Z1	Wann endet die Schulung in Erster Hilfe?
+sm-f12	Z1	Offenes in Testdorf?
+sm-f12	Z1	Modellingen, was fehlt
+sm-f12	Z1	Restpunkte Probeheim
+sm-f12	Z1	Was blockiert Musterstadt
+sm-f12	Z1	Noch zu klären in Übungstal
+sm-f12	Z1	Baustelle Beispielhausen, offene Punkte
+sm-f12	Z1	Haken bei Testdorf?
+sm-f12	Z1	Probeheim schon rund?
+sm-f12	Z1	Musterstadt Mängelliste und Rest
+sm-f12	Z1	Hängt in Modellingen noch was
+sm-f12	Z1	Ich treffe morgen den Kunden von Übungstal, was ist dort von unserer Seite noch nicht erledigt?
+sm-f12	Z1	Bevor wir Probeheim abschließen können, was steht uns da noch im Weg?
+sm-f12	Z1	Der Bauleiter in Testdorf ist sauer, was haben wir dort alles noch offen?
+sm-f12	Z1	Alle anderen Baustellen sind fertig, nur Beispielhausen nicht, was fehlt dort im Einzelnen?
+sm-f12	Z1	Kannst du mir für Musterstadt zusammenfassen, welche Posten, Nachweise und Mängel noch ausstehen?
+sm-f12	Z1	Mir wurde gesagt, Modellingen sei in Ordnung, gibt es da wirklich nichts mehr zu tun?
+sm-f12	Z1	Die Rechnung für Übungstal kann noch nicht raus, woran liegt es auf dieser Baustelle?
+sm-f12	Z1	Ich übergebe die Baustelle Testdorf an einen Kollegen, welche offenen Themen muss er kennen?
+sm-f12	Z1	Was müsste passieren, damit wir hinter Probeheim einen Haken machen können?
+sm-f12	Z1	Für die Besprechung über Beispielhausen brauche ich alles, was dort noch ungeklärt ist.
+sm-f12	Z1	äh was is n in testdorf noch offen
+sm-f12	Z1	sag ma probeheim da fehlt doch noch was oder
+sm-f12	Z1	du die baustelle musterstadt was müssen wir da noch machen
+sm-f12	Z1	ja ähm bei modellingen wie viele sachen sind da noch nich fertig
+sm-f12	Z1	also übungstal ähm was hängt da noch
+sm-f12	Z1	moment für beispielhausen was fehlt n da alles
+sm-f12	Z1	is testdorf jetzt fertig oder is da noch was
+sm-f12	Z1	äh was blockiert denn da in probeheim
+sm-f12	Z1	in musterstadt ham wir da noch offene punkte
+sm-f12	Z1	wegen modellingen was is da noch nich geklärt
+sm-f12	Z1	Wat is in Testdorf noch apen?
+sm-f12	Z1	Wos is in Probeheim no offa?
+sm-f12	Z1	Was isch en Musterstadt no offe?
+sm-f12	Z1	Wat es en Modellingen noch op?
+sm-f12	Z1	Wat is'n in Testdorf noch offen, wa?
+sm-f12	Z1	Was is dann in Übungstal noch offe?
+sm-f12	Z1	Was is'n in Beispielhausen noch offen?
+sm-f12	Z1	Probeheim noch nicht fertig, was fehlt?
+sm-f12	Z1	Baustelle Testdorf welche Sache noch offen?
+sm-f12	Z1	Für Musterstadt was müssen wir noch machen?
+plan-f47	Z1	Wie läuft es in Probeheim?
+sm-f14	Z1	Was ging beim letzten Einsatz in Testdorf daneben?
+qm-f3	Z1	Welche Abweichungen gibt es in Musterstadt?
+dok-f1	Z1	Welche Dokumente fehlen noch für Modellingen?
+ln-f4	Z1	Wo steht der Leistungsnachweis von Übungstal?
+pers-f4	Z1	Welche Unterweisungen brauchen die Leute noch für Beispielhausen?
+sm-f10	Z1	Womit ist die Baustelle Testdorf im System verknüpft?
+kom-f1	Z1	Was gibt es Neues im Chat Musterstadt?
+plan-f14	Z1	Unter welcher Adresse finde ich die Baustelle Modellingen?
+mat-f24	Z1	Welches Material liegt in Probeheim?
+sm-f13	Z1	Zuordnung fehlt wo?
+sm-f13	Z1	Heimatlose Belege
+sm-f13	Z1	Was gehört nirgendwohin
+sm-f13	Z1	Unzugewiesene Einträge
+sm-f13	Z1	Fehlende Verknüpfungen zeigen
+sm-f13	Z1	Eingang ohne Ziel
+sm-f13	Z1	Schwebende Kosten und Scans
+sm-f13	Z1	Noch keinem Ort zugeteilt
+sm-f13	Z1	Verwaiste Dateien und Kosten
+sm-f13	Z1	Wo fehlt die Baustelle?
+sm-f13	Z1	Am Monatsende muss alles auf eine Baustelle gebucht sein, was hängt noch in der Luft?
+sm-f13	Z1	Ich hab einen Stapel Scans eingelesen, welche davon wissen noch nicht, wohin sie gehören?
+sm-f13	Z1	Der Steuerberater hasst Kosten ohne Kostenstelle, haben wir im Moment welche davon?
+sm-f13	Z1	Bevor ich die Auswertung drucke, will ich wissen, was dort fehlt, weil es noch nicht zugeteilt wurde.
+sm-f13	Z1	Manche Rechnungen kommen ohne Hinweis auf den Auftrag, welche liegen noch so herum?
+sm-f13	Z1	Zeig mir auf einmal alle Dateien, Scans und Ausgaben, bei denen niemand gesagt hat, wozu sie gehören.
+sm-f13	Z1	Ich mache heute Ordnung im Eingang, was muss ich alles noch einer Baustelle geben?
+sm-f13	Z1	Wie viele Einträge schwirren gerade ohne festen Platz im System herum?
+sm-f13	Z1	Die Kollegin legt Fotos einfach ab, ohne den Ort anzugeben, welche Sachen sind deshalb noch frei?
+sm-f13	Z1	Irgendwo müssen tausend Euro stecken, die auf keiner Baustelle auftauchen, was ist noch nicht verteilt?
+sm-f13	Z1	äh was is n noch nirgends zugeordnet
+sm-f13	Z1	sag ma liegen da noch sachen ohne baustelle rum
+sm-f13	Z1	du die scans und so welche ham noch keinen platz
+sm-f13	Z1	ja ähm was muss ich noch zuordnen
+sm-f13	Z1	also kosten ohne baustelle gibts da noch welche
+sm-f13	Z1	moment wie viele sachen sind noch keinem zugeteilt
+sm-f13	Z1	was hängt da noch lose rum im system
+sm-f13	Z1	äh welche belege wissen nich wo se hingehören
+sm-f13	Z1	ham wir dateien die zu nix gehören
+sm-f13	Z1	sind da noch einträge wo die baustelle fehlt
+sm-f13	Z1	Wat is noch narms toordent?
+sm-f13	Z1	Wos is no nirgends zuagordnet?
+sm-f13	Z1	Was isch no nirgends zugordnet?
+sm-f13	Z1	Wat es noch nirjens zojeordnet?
+sm-f13	Z1	Wat is'n noch keenem zujeordnet?
+sm-f13	Z1	Was is dann noch nerjends zugeordnet?
+sm-f13	Z1	Was is'n noch nirgends zugeordnet, nu?
+sm-f13	Z1	Papier ohne Baustelle, welche gibt?
+sm-f13	Z1	Welche Sache hat keine Platz noch?
+sm-f13	Z1	Nicht wissen wohin gehört, was alles?
+dok-f6	Z1	Welche Dateien haben noch keinen Ordner?
+ln-f3	Z1	Welche gescannten Leistungsnachweise haben noch keine Baustelle?
+nb-f7	Z1	Welche Tankung passt zu keiner Schicht?
+nb-f14	Z1	Welche Angaben fehlen noch im System?
+fz-f25	Z1	Welches Auto ist keinem Fahrer zugeteilt?
+sys-f5	Z1	Welche Daten passen nicht zueinander?
+dok-f7	Z1	Welche Dateien wurden heute hochgeladen?
+koo-f3	Z1	Welche Aufgaben sind längst überfällig?
+mat-f21	Z1	An welchem Platz im Lager liegt das Material?
+fg-f2	Z1	Wer hat morgen noch keinen Platz im Auto?
+sm-f14	Z1	Pannen beim vorigen Einsatz Testdorf
+sm-f14	Z1	Alte Fehler in Musterstadt
+sm-f14	Z1	Damals Ärger in Modellingen?
+sm-f14	Z1	Lehren aus Probeheim
+sm-f14	Z1	Voriges Mal Übungstal, Probleme?
+sm-f14	Z1	Erfahrungen mit Beispielhausen
+sm-f14	Z1	Was klemmte in Testdorf früher
+sm-f14	Z1	Frühere Mängel Musterstadt
+sm-f14	Z1	Vorgeschichte Probeheim
+sm-f14	Z1	Wiederholungsfehler in Modellingen vermeiden
+sm-f14	Z1	Nächste Woche sind wir wieder in Übungstal, was ist uns dort beim vorigen Einsatz auf die Füße gefallen?
+sm-f14	Z1	Der Teamleiter ist neu und kennt Testdorf nicht, welche Fehler sind dort früher gemacht worden?
+sm-f14	Z1	Ich erinnere mich dunkel an einen Streit mit dem Kunden in Musterstadt, was war damals los?
+sm-f14	Z1	Bevor ich das Team für Probeheim einweise, sag mir, was wir dort schon einmal falsch gemacht haben.
+sm-f14	Z1	Im Frühjahr waren wir in Beispielhausen, da lief doch einiges aus dem Ruder, was genau?
+sm-f14	Z1	Damit uns das Gleiche nicht noch einmal passiert, welche Probleme hatten wir auf der Baustelle Modellingen?
+sm-f14	Z1	Wir bekommen Testdorf ein zweites Mal, was sollten wir gegenüber dem ersten Mal besser machen?
+sm-f14	Z1	Hat der letzte Trupp in Übungstal irgendetwas aufgeschrieben, was nicht gut gelaufen ist?
+sm-f14	Z1	Mein Vorgänger hat Musterstadt betreut und viel geflucht, woran lag das damals?
+sm-f14	Z1	Gab es in Probeheim beim letzten Durchgang Abweichungen, auf die ich diesmal achten sollte?
+sm-f14	Z1	äh was is n letztes mal in testdorf schiefgegangen
+sm-f14	Z1	sag ma in probeheim da war doch was beim letzten mal
+sm-f14	Z1	du wir fahrn wieder nach musterstadt was lief da früher nich
+sm-f14	Z1	ja ähm modellingen was ham wir da falsch gemacht letztes mal
+sm-f14	Z1	also letztes jahr übungstal da gabs doch probleme welche
+sm-f14	Z1	moment beispielhausen war da nich mal ärger wegen irgendwas
+sm-f14	Z1	was sollten wir in testdorf diesmal anders machen
+sm-f14	Z1	äh beim letzten einsatz in musterstadt was war da blöd
+sm-f14	Z1	ham wir aus probeheim was gelernt von damals
+sm-f14	Z1	vor drei monaten in modellingen was ging da daneben
+sm-f14	Z1	Wat is in Testdorf dat letzte Mal scheef gahn?
+sm-f14	Z1	Wos is in Probeheim s'letzte Moi schiafganga?
+sm-f14	Z1	Was isch en Musterstadt s'letscht Mol schiefgange?
+sm-f14	Z1	Wat es en Modellingen et letzte Mol scheiv jejange?
+sm-f14	Z1	Wat is'n in Testdorf det letzte Mal schiefjejangen?
+sm-f14	Z1	Was is dann in Übungstal es letschde Mol schief gange?
+sm-f14	Z1	Was is'n in Beispielhausen letztes Mal schiefgegang?
+sm-f14	Z1	Letzte Mal Testdorf Problem gewesen, welche?
+sm-f14	Z1	Früher in Probeheim was war nicht gut?
+sm-f14	Z1	Musterstadt letztes Mal Fehler, bitte sagen?
+sm-f12	Z1	Was ist in Probeheim jetzt noch zu klären?
+unt-f6	Z1	Was war beim letzten Aufenthalt im Haus Sonnenhof zu beachten?
+nb-f16	Z1	Welche Lehren haben wir insgesamt gezogen?
+qm-f3	Z1	Welche Mängel sind in Testdorf gerade erfasst?
+qm-f6	Z1	Welche Fehler kommen auf ähnlichen Baustellen immer wieder vor?
+mat-f6	Z1	Welches Material haben wir beim letzten ähnlichen Auftrag gebraucht?
+plan-f31	Z1	Welcher Kunde macht uns am meisten Ärger?
+qm-f11	Z1	Welche Maßnahme hat am Ende nichts gebracht?
+plan-f27	Z1	Wie viele Ausfälle gab es letzten Monat?
+qm-f5	Z1	Was würde ein Prüfer in Modellingen beanstanden?
+sm-f15	Z1	Fälle ohne Bewertung
+sm-f15	Z1	Kein Urteil möglich, wo?
+sm-f15	Z1	Ungeklärte Prüffälle
+sm-f15	Z1	Nicht bewertbar, welche
+sm-f15	Z1	Unterkunft ohne Urteil?
+sm-f15	Z1	Offene Beurteilungen
+sm-f15	Z1	Zu wenig Angaben zum Urteilen
+sm-f15	Z1	Wo fehlt die Grundlage
+sm-f15	Z1	Unentscheidbare Fälle
+sm-f15	Z1	Was konntest du nicht einschätzen
+sm-f15	Z1	Die Prüfung der Unterkünfte ist durchgelaufen, aber bei einigen steht kein Ergebnis, welche sind das?
+sm-f15	Z1	Bei einem Teil der Fälle heißt es nur, es fehlen Angaben, welche Angaben fehlen denn da?
+sm-f15	Z1	Ich verstehe, dass man manches nicht beurteilen kann, aber woran liegt es bei diesen Fällen?
+sm-f15	Z1	Damit wir endlich überall ein Urteil haben, was müssen wir bei den unklaren Fällen nachtragen?
+sm-f15	Z1	Sechsundzwanzig Stück konnten nicht bewertet werden, warum denn eigentlich nicht?
+sm-f15	Z1	Der Chef möchte Ja oder Nein hören, bei welchen Unterkunftsfällen geht das gerade nicht?
+sm-f15	Z1	Bevor ich mich auf das Prüfergebnis verlasse, zeig mir die, bei denen gar keine Aussage möglich war.
+sm-f15	Z1	Welche Abteilung muss etwas liefern, damit die Fälle ohne Ergebnis doch noch beurteilt werden können?
+sm-f15	Z1	Manche Häuser sind weder gut noch schlecht eingestuft, sondern einfach offen, welche sind es?
+sm-f15	Z1	Ist die Zahl der Fälle, zu denen das System nichts sagen kann, seit gestern kleiner geworden?
+sm-f15	Z1	äh welche fälle konnte man n nich beurteilen
+sm-f15	Z1	sag ma da steht kein urteil warum
+sm-f15	Z1	du bei den unterkünften welche sind da nich bewertet
+sm-f15	Z1	ja ähm was fehlt denn bei den fällen damit man was sagen kann
+sm-f15	Z1	also zwanzig fälle ohne ergebnis welche sind das
+sm-f15	Z1	moment nich beurteilbar steht da was heißt das für welche
+sm-f15	Z1	wo konntest du nix dazu sagen
+sm-f15	Z1	äh bei wie vielen gehts nich mit dem urteil
+sm-f15	Z1	da sind doch welche ohne bewertung zeig ma
+sm-f15	Z1	warum gibts bei denen kein gut oder schlecht
+sm-f15	Z1	Bi wölke Fäll kann een nix to seggen?
+sm-f15	Z1	Bei welche Fäll ko ma nix sogn?
+sm-f15	Z1	Bei welche Fäll ka mr nix saga?
+sm-f15	Z1	Bei wat för Fäll kann mer nix sage?
+sm-f15	Z1	Bei welche Fälle kann man'n nischt sagen?
+sm-f15	Z1	Bei welle Fäll kann mer dann nix sache?
+sm-f15	Z1	Bei welchen Fällen kann man'n nischt beurteilen?
+sm-f15	Z1	Fall ohne Urteil, wie viele gibt?
+sm-f15	Z1	Kein Ergebnis bei Prüfung, welche Fall?
+sm-f15	Z1	Warum nicht beurteilen, was fehlt da?
+unt-f5	Z1	Welche Vorschläge hat die Unterkunftsprüfung zur Entscheidung vorbereitet?
+sm-f16	Z1	Wie ist die Audit-Probe zuletzt gelaufen?
+qm-f16	Z1	Was fehlt noch, damit wir die Abweichung zumachen können?
+qm-f4	Z1	Bei welcher Maßnahme steht die Wirksamkeitsprüfung noch aus?
+koo-f4	Z1	Welche Fälle muss die Geschäftsführung entscheiden?
+nb-f14	Z1	Welche Daten fehlen uns im System?
+lohn-f12	Z1	Welche Unklarheiten gibt es noch beim Lohn?
+unt-f4	Z1	Was ist billiger, Unterkunft oder tägliche Fahrt nach Testdorf?
+frei-f4	Z1	Welche Abweichung wiegt am schwersten?
+qm-f13	Z1	Was kam beim letzten Audit heraus?
+sm-f16	Z1	Probeaudit, Ergebnis?
+sm-f16	Z1	Audit-Radar Stand
+sm-f16	Z1	Stichprobe ausgewertet?
+sm-f16	Z1	Testaudit bestanden?
+sm-f16	Z1	Letzte Audit-Stichprobe zeigen
+sm-f16	Z1	Radar im QM, wie steht's
+sm-f16	Z1	Hat die Probe geklappt
+sm-f16	Z1	Übungsaudit Auswertung
+sm-f16	Z1	Gezogene Stichproben, Resultat
+sm-f16	Z1	Audit-Trockenlauf gut gelaufen?
+sm-f16	Z1	Das echte Audit ist in drei Wochen, wie haben wir denn beim Üben abgeschnitten?
+sm-f16	Z1	Wir haben neulich Unterlagen stichprobenartig gezogen, was ist dabei herausgekommen?
+sm-f16	Z1	Bevor der externe Prüfer kommt, will ich das Resultat unserer eigenen Testrunde sehen.
+sm-f16	Z1	Die Qualitätsleiterin hat eine Probe gemacht, war sie mit dem Ergebnis zufrieden?
+sm-f16	Z1	Beim vorletzten Mal sind wir durchgefallen, wie war es bei der jüngsten Audit-Probe?
+sm-f16	Z1	Zeig mir bitte, welche Stichproben gezogen wurden und was dabei bemängelt wurde.
+sm-f16	Z1	Mir geht es nicht um das richtige Audit, sondern um den internen Testlauf, wie fiel der aus?
+sm-f16	Z1	Für den Monatsbericht brauche ich zwei Sätze zum Ergebnis der letzten Übungsprüfung.
+sm-f16	Z1	Wo waren die Lücken, als wir den Ernstfall für das Audit durchgespielt haben?
+sm-f16	Z1	Steht unser Audit-Radar im Moment auf Grün oder gab es bei der Probe Beanstandungen?
+sm-f16	Z1	äh die probe fürs audit wie is n die ausgegangen
+sm-f16	Z1	sag ma der radar da beim qm was zeigt der
+sm-f16	Z1	du wir ham doch so n testaudit gemacht wie wars
+sm-f16	Z1	ja ähm die letzte stichprobe was kam da raus
+sm-f16	Z1	also die auditprobe ähm bestanden oder nich
+sm-f16	Z1	moment wann war die letzte probe und wie lief die
+sm-f16	Z1	wie viele punkte warn schlecht bei der auditprobe
+sm-f16	Z1	äh das übungsaudit was hat das ergeben
+sm-f16	Z1	ham wir die probe vom audit geschafft
+sm-f16	Z1	zeig ma den audit radar bitte
+sm-f16	Z1	Wo weer de letzte Audit-Proov?
+sm-f16	Z1	Wia is'n de Audit-Prob ausganga?
+sm-f16	Z1	Wie isch die Audit-Prob g'laufe?
+sm-f16	Z1	Wie wor dann die letzte Audit-Prob?
+sm-f16	Z1	Wie is'n die Audit-Probe jeloofen?
+sm-f16	Z1	Wie war dann die letscht Audit-Prob?
+sm-f16	Z1	Wie war'n die Audit-Probe, nu?
+sm-f16	Z1	Audit Probe gut oder nicht gut?
+sm-f16	Z1	Test für Audit, welche Ergebnis?
+sm-f16	Z1	Letzte Audit nur Übung, wie war?
+qm-f9	Z1	Wann kommt der Auditor das nächste Mal?
+qm-f13	Z1	Was hat das echte Audit im Herbst ergeben?
+qm-f5	Z1	Was würde ein Prüfer in Probeheim bemängeln?
+qm-f7	Z1	Wie weit sind wir mit der DB-Erklärung?
+sm-f15	Z1	Welche Prüffälle haben noch kein Urteil?
+qm-f2	Z1	Welche Maßnahmen sind längst über der Frist?
+qm-f15	Z1	Welche Kontrollen stehen noch aus?
+nb-f16	Z1	Was haben wir aus alten Fehlern gelernt?
+pers-f36	Z1	Welche Schulungen sind als Nächstes geplant?
+qm-f14	Z1	Welche Abweichungen sind neu dazugekommen?
+sm-f17	Z1	Freigaben für mich?
+sm-f17	Z1	Mein Genehmigungsstapel
+sm-f17	Z1	Unterschrift nötig wo?
+sm-f17	Z1	Was darf nur ich absegnen
+sm-f17	Z1	Belege, Urlaub, Stunden freigeben
+sm-f17	Z1	Wo braucht man mein Okay
+sm-f17	Z1	Anträge auf meinem Tisch
+sm-f17	Z1	Zur Genehmigung vorgelegt
+sm-f17	Z1	Muss ich was genehmigen
+sm-f17	Z1	Offene Freigaben bei mir
+sm-f17	Z1	Ich gehe in einer Stunde, und niemand kann ohne mich weiterarbeiten, was muss ich noch genehmigen?
+sm-f17	Z1	Meine Vertretung war sehr vorsichtig und hat alles liegen lassen, was wartet deshalb jetzt auf meine Freigabe?
+sm-f17	Z1	Ob Urlaub, Tankbeleg oder Arbeitszeit, zeig mir gesammelt alles, was ich noch durchwinken muss.
+sm-f17	Z1	Die Leute fragen ständig, ob ihr Antrag durch ist, was liegt denn noch bei mir zur Genehmigung?
+sm-f17	Z1	Bevor der Monat abgeschlossen wird, will ich alle meine Freigaben erledigt haben, welche fehlen?
+sm-f17	Z1	Ich hab gestern zehn Sachen genehmigt, ist seitdem wieder etwas zur Freigabe gekommen?
+sm-f17	Z1	Bei mir blinkt die Glocke, muss ich da irgendetwas genehmigen oder ist es nur eine Info?
+sm-f17	Z1	Wie viele Vorgänge kann nur ich freigeben, und welche sind das im Moment?
+sm-f17	Z1	Am liebsten genehmige ich alles in einem Rutsch, was steht dafür gerade an?
+sm-f17	Z1	Hat mir jemand etwas zum Abzeichnen hingelegt, während ich auf der Baustelle war?
+sm-f17	Z1	äh was muss ich n heute noch genehmigen
+sm-f17	Z1	sag ma liegt bei mir was zum freigeben
+sm-f17	Z1	du die anträge die ich noch absegnen muss welche sind das
+sm-f17	Z1	ja ähm urlaub und belege und so was wartet da auf mich
+sm-f17	Z1	also ich will alles freigeben was da is was hab ich
+sm-f17	Z1	moment fünf sachen soll ich noch genehmigen welche denn
+sm-f17	Z1	muss ich noch was unterschreiben bevor ich geh
+sm-f17	Z1	äh steht bei mir was zur freigabe
+sm-f17	Z1	wo wartet einer dass ich das genehmige
+sm-f17	Z1	hab ich noch offene genehmigungen oder is alles durch
+sm-f17	Z1	Wat mutt ik noch freegeven?
+sm-f17	Z1	Wos muaß i no genehmign?
+sm-f17	Z1	Was muss i no abzeichna?
+sm-f17	Z1	Wat muss ich noch freijevve?
+sm-f17	Z1	Wat muss ick'n noch absegnen?
+sm-f17	Z1	Was muss ich dann noch freigewwe?
+sm-f17	Z1	Was muss'ch 'n noch genehmigen?
+sm-f17	Z1	Ich muss erlauben was heute?
+sm-f17	Z1	Welche Antrag braucht meine Unterschrift?
+sm-f17	Z1	Bei mir liegt was für freigeben?
+zw-f1	Z1	Bei welchen Ideen des Zwillings muss ich Ja sagen?
+koo-f4	Z1	Was muss die Geschäftsführung noch absegnen?
+pers-f33	Z1	Über welche Urlaubsanträge ist noch nicht entschieden?
+fuel-f1	Z1	Welche Tankanfragen warten noch?
+nb-f6	Z1	Was habe ich heute alles genehmigt?
+lohn-f16	Z1	Bei wem ist der Lohn noch nicht freigegeben?
+fuel-f7	Z1	Welche Tankquittungen soll ich mir noch anschauen?
+ln-f7	Z1	Welche Leistungsnachweise warten auf meine Prüfung?
+koo-f1	Z1	Was muss ich heute noch abarbeiten?
+ma-f4	Z1	Was muss ich als Mitarbeiter noch unterschreiben?
