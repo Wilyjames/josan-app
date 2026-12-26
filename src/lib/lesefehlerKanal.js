@@ -84,7 +84,7 @@ export function kanalAnschliessen(client) {
     if (ev.action.type === "success") { gnadeWeg(q.queryHash); loesen(n, q.queryHash); return; }
     if (ev.action.type !== "error") return;
     const e = ev.action.error;
-    if (istAbbruch(e) || istRechteNein(e) || (e && e.laeuftNoch === true) || !online() || !lesefehlerKanalAn()) return;
+    if (istAbbruch(e) || istRechteNein(e) || (e && (e.laeuftNoch === true || e.schonGemeldet === true)) || !online() || !lesefehlerKanalAn()) return;
     if (gnadeAn() && leseFehlerVoruebergehend(e) && !(gefallen.get(n) || new Set()).has(q.queryHash) && (gnade.get(q.queryHash) !== null || netzGeradeZurueck())) {   // null : die Neulesung selbst ist gefallen
       if (gnade.get(q.queryHash) == null) gnade.set(q.queryHash, setTimeout(() => {
         gnade.set(q.queryHash, null);
