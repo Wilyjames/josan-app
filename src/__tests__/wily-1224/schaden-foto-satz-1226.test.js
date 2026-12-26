@@ -1,0 +1,9 @@
+// Z1, 26.12.2026 — « mit Foto » gehört nie in den Text des Schadens ; fehlt der Schaden, fragt Wily danach. Und gesprochene Kilometer mit Lücke.
+import { beforeAll, expect, it } from "vitest"; import * as L from "./_lies1225.js"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";
+beforeAll(async () => { const K = { ...L.KARTE, "josan:wissen_voll_1213": "an", "josan:wily_trainiert_1225": "an" }; schalterLeserSetzen(() => K); _readFromFuerBank(K); await L.laden(); L.firmaSetzen(); }, 60000);
+it.each([["Schaden an Kombi 3: Kratzer an der Tür, ich mach ein Foto", "Kratzer an der Tür"], ["Kombi 3 hat einen Kratzer an der Tür, mit Foto", "Kratzer an der Tür"], ["Der Kombi 3 hat eine Beule hinten, ich schick dir ein Foto dazu", "Eine Beule hinten"], ["Schaden an Kombi 3 melden, Spiegel ab, Foto kommt", "Spiegel ab"], ["Schaden mit Foto eintragen an Kombi 3: Beule hinten", "Beule hinten"]])("%s", (s, t) => {
+  for (const d of ["fuhrpark", "chefin"]) { const r = L.lies(s, d); expect([r.ziel, r.satz], d).toEqual(["g:fz_schaden", `Schaden eintragen an Kombi 3: ${t}, mit Foto`]); }
+});
+it.each(["Schaden an Kombi 3 mit Foto", "Mach ein Foto vom Schaden am Kombi 3", "Foto vom Schaden an Kombi 3"])("%s : was ist kaputt?", (s) => { expect(L.lies(s, "fuhrpark").text).toMatch(/Was ist an Kombi 3 kaputt\?/u); });
+it("eine Frage bleibt eine Frage", () => { expect(L.lies("Ist ein Foto vom Schaden an Kombi 3 da?", "fuhrpark").art).not.toBe("karte"); });
+it.each(["Kombi 3 Kilometerstand fünfundvierzigtausend zweihundert", "Kilometerstand Kombi 3 fünfundvierzig tausend zweihundert", "Kilometerstand Kombi 3 45200"])("%s", (s) => { expect(L.lies(s, "fuhrpark").satz).toBe("Trag bei Kombi 3 den Kilometerstand 45200 ein"); });

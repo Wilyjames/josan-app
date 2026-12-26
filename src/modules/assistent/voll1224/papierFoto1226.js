@@ -32,7 +32,7 @@ export const PAPIER_GESTEN = Object.freeze([
 ]);
 const neueId = () => `papier-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`, KEINS = () => nein("nicht_bestaetigt", "Keine Datei gewählt. Es wurde nichts geändert."), nehmen = async (p) => (await import("./FotoNehmen1225.jsx")).fotoNehmen(p), fuhrRepo = async () => (await import("../../fuhrpark/repository.js")).fuhrparkRepository, datRepo = async () => (await import("../../dateien/repository.js")).dateienRepository;
 /** Erst die Datei, dann die Zeile ; scheitert die Zeile, geht die Datei wieder weg. */
-async function mitDatei(datei, breite, tun) { const F = await import("../../../lib/files.js"), id = neueId(), f = await F.prepFile(datei, breite); await F.saveFile(id, f); try { return await tun(id, txt(f.name || datei.name) || "Papier"); } catch (e) { await F.dateiEntfernen(id).catch(() => {}); throw e; } }
+export async function mitDatei(datei, breite, tun) { const F = await import("../../../lib/files.js"), id = neueId(), f = await F.prepFile(datei, breite); await F.saveFile(id, f); try { return await tun(id, txt(f.name || datei.name) || "Papier"); } catch (e) { await F.dateiEntfernen(id).catch(() => {}); throw e; } }
 export const papierTueren = ({ holen: bild = nehmen } = {}) => ({
   fahrzeugPapier1226: async ({ fahrzeugId, fahrzeug, art, wort, von, ...p } = {}) => {
     const zu = ohneRecht("fuhrpark", p); if (zu) return zu; const l = await bild({ titel: `${wort} für ${fahrzeug}`, text: "Nimm ein Foto auf oder wähl ein Foto oder PDF aus. Es kommt ins Fahrzeugpostfach.", okLabel: "Ablegen", accept: "image/*,application/pdf" }); if (!l) return KEINS(); const R = await fuhrRepo();
