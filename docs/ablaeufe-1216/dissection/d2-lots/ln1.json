@@ -882,12 +882,17 @@
    ]
   },
   "src/modules/ln/rechnungWochen1223.js": {
-   "lignes": 61,
+   "lignes": 63,
    "tranches": [
     [
      1,
      61,
      "Neuf, lu en entier le 23.12 : « Rechnung fehlt » nommé par semaine ; les semaines d'avant la dernière réunies en une ligne par Baustelle, le compte reste celui des semaines (zaehlt) ; pur, aucune lecture, aucune écriture. · Relu 24.12 : Registre des factures lu et vide : dit une fois, en tête. Pur."
+    ],
+    [
+     62,
+     63,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : wochenEinzeln déplie la ligne « ältere Wochen » en semaines une par une, avec leur id et leur jour, pour compter ou chercher un mois ; une entrée sans liste reste telle quelle"
     ]
    ]
   },
@@ -1008,6 +1013,16 @@
      1,
      24,
      "Neuf, lu en entier le 2026-12-25 : lecture seule des têtes de documents (dokumenteListeAbfrage, même clé de cache) pour que menu, cockpits et Aufgaben ne comptent plus manquant un Nachweis rempli dans l'app ; seulement pour les profils dont le menu LN lit déjà ces têtes ; null quand non lu ou en erreur : la liste compte alors comme sans elles"
+    ]
+   ]
+  },
+  "src/modules/ln/sakraTuer1226.js": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "Neuf, lu en entier le 2026-12-26 : Les portes sakra_kanal_schreiben et sakra_kanal_gelesen pour un Sakra de l'app, sous la clé ln:sakra_schreibt_1226 ; rufMerker garde une clé par message, tuerZu distingue un refus d'une panne, sakraZahl dit combien reçoivent"
     ]
    ]
   }
@@ -2504,6 +2519,14 @@
     "src/modules/ln/rueckweg1224.js:162"
    ],
    "raison": "Rückgängig d'un ordre déjà joué dans le domaine ln (Klärung posée ou close, priorité et semaine du Postfach, LN demandé ou « erledigt », phase du dossier, Zeitraum de la Box, Erlös d'une Schicht) : chaque porte ne défait que ce que l'ordre a écrit, refuse si quelqu'un a répondu ou réécrit entre-temps, exige un motif et garde le Verlauf. Lu en entier le 24.12.2026 ; ce sont les retours de gestes déjà inscrits, pas des gestes neufs."
+  },
+  {
+   "id": "ln.tech.sakraTuer1226",
+   "appels": [
+    "src/modules/ln/sakraTuer1226.js:38",
+    "src/modules/ln/sakraTuer1226.js:47"
+   ],
+   "raison": "le message du canal Sakra envoyé depuis l'app Mitarbeiter par les portes du serveur (sakra_kanal_schreiben, sakra_kanal_gelesen), et sa ligne de Verlauf : le même geste que l'envoi du bureau"
   }
  ],
  "lectures": [
