@@ -1,0 +1,62 @@
+### schaden · gutes Netz : {"state:fuhrpark":1,"notifications":2,"event_log":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["Schaden gemeldet · XX-UE 100 · 26.12.26, 07:35","Schaden gemeldet — der Fuhrpark wurde benachrichtigt","Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr."]}
+gut  weg      28 s
+gut  stumm    49 s · pageerror: Failed to fetch
+gut  spaet    72 s · zweites Drücken : gedrückt
+gut  verloren 26 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### nachweis · gutes Netz : {"state:qualis":1,"ma_kv_qualis":1,"app_state_datei_segmente":1,"app_state_datei_segment":1}
+     {"dialog":null,"worte":["Nachweis gespeichert","Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr."]}
+gut  weg      23 s
+gut  stumm    41 s
+gut  spaet    45 s · zweites Drücken : gedrückt
+gut  verloren 21 s
+gut  zu       20 s
+gut  zuspaet  20 s
+gut  zustumm  23 s
+### notfallkontakt · gutes Netz : {"app:stammdaten":1}
+     {"dialog":null,"worte":["Notfallkontakt gespeichert","Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr."]}
+gut  weg      25 s
+gut  stumm    64 s
+gut  spaet    47 s · zweites Drücken : gedrückt
+gut  verloren 21 s
+gut  zu       22 s
+gut  zuspaet  20 s
+gut  zustumm  23 s
+### verfuegbar · gutes Netz : {"state:verf":1}
+     {"dialog":null,"worte":["Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr."]}
+gut  weg      21 s
+gut  stumm    39 s
+gut  spaet    43 s · zweites Drücken : gedrückt
+gut  verloren 19 s
+gut  zu       18 s
+gut  zuspaet  18 s
+gut  zustumm  21 s
+### adresse · gutes Netz : {"app:stammdaten":1}
+     {"dialog":null,"worte":["Startpunkt aktualisiert — Stammdaten angepasst ✓","Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr."]}
+gut  weg      23 s
+gut  stumm    64 s
+gut  spaet    46 s · zweites Drücken : gedrückt
+gut  verloren 21 s
+gut  zu       21 s
+gut  zuspaet  20 s
+gut  zustumm  23 s
+### tankgeld · gutes Netz : {"state:fuelreq":1}
+     {"dialog":null,"worte":["Anfrage gesendet — die Disposition prüft","KA-34 wartet auf die Prüfung. Tippe auf eine Zahl für die Details."]}
+gut  weg      23 s
+gut  stumm    41 s
+gut  spaet    72 s · zweites Drücken : gedrückt
+gut  verloren 21 s
+gut  zu       21 s
+ROT  zuspaet  state:fuelreq 1 → 0
+ROT  zustumm  state:fuelreq 1 → 0
+### matzurueck · gutes Netz : ARRÊT locator.tap: Timeout 5000ms exceeded.
+     {}
+### problem · gutes Netz : {"state:msgs":1,"notifications":1,"chat_kv_nachrichten":1}
+     {"dialog":"","worte":["Problem gemeldet — Einsatzleitung & Cockpit sind informiert"]}
+gut  weg      24 s
+ROT  stumm    notifications 1 → 3
+gut  spaet    52 s · zweites Drücken : ging nicht
+ROT  verloren ARRÊT page.evaluate: Target page, context or browser has been closed

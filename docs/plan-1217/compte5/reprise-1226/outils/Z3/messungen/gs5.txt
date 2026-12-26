@@ -1,0 +1,10 @@
+### sakra · gutes Netz : {"state:sakrakanal":1}
+     {"dialog":null,"worte":[]}
+gut  weg      27 s
+gut  stumm    48 s
+gut  spaet    45 s · zweites Drücken : ging nicht
+gut  verloren 21 s
+gut  zu       20 s
+gut  zuspaet  20 s
+gut  zustumm  23 s
+GRÜN : 0 von 8

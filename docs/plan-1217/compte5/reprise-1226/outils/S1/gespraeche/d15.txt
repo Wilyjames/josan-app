@@ -1,0 +1,40 @@
+einsatzleiter|Wer hat am Donnerstag nichts zu tun? >> hat jemand davon einen Führerschein? >> den nehm ich für Testdorf
+einsatzleiter|Bruno kommt morgen später >> um neun >> sag das der Baustelle
+einsatzleiter|Welche Baustellen laufen nächste Woche? >> welche braucht die meisten Leute? >> wer ist da eingeteilt?
+einsatzleiter|Nimm Falk am Dienstag aus dem Plan >> stopp, nicht Falk, Elif >> [Ja, ausführen] >> und jetzt wieder rein
+einsatzleiter|Arbeitet Hanno am Wochenende? >> und letztes Wochenende? >> dann soll er mal frei haben
+einsatzleiter|Wie viele SAS brauchen wir am Montag? >> haben wir die? >> wer fehlt noch?
+einsatzleiter|Mach mir für Testdorf eine Schicht am 5. Januar >> von 6 bis 14 Uhr >> mit Kira und Oda
+einsatzleiter|Wo ist Sverre gerade? >> bis wann ist er da? >> und danach?
+chefin|Welche Baustelle macht am meisten Probleme? >> was ist da los? >> wer kann das klären?
+chefin|Wie viele Leute sind im Urlaub? >> wann kommen die wieder? >> kommt noch jemand dazu?
+chefin|Was kostet mich Enno im Monat? >> und Linus? >> wer ist teurer?
+chefin|Setz Gesa als Teamleiter ein >> ab nächster Woche >> [Ja, ausführen]
+chefin|Gibt es Beschwerden? >> von wem? >> antworte ihm
+chefin|Wer hat das Projekt Übung Eins angelegt? >> wann war das? >> ändere das Ende auf März
+teamleiter|Haben wir heute genug Leute? >> wer kommt noch? >> ruf ihn an
+teamleiter|Ich brauche 4 Absperrgitter >> für morgen früh >> nach Übungstal
+teamleiter|Wer hat heute Geburtstag? >> und diese Woche? >> schreib ihm was Nettes
+lohn|Wie viele Überstunden hat Joris? >> zahl sie aus >> nein, nur die Hälfte
+lohn|Ist der November fertig? >> was fehlt? >> wer muss das machen?
+lohn|Zieh Bruno 50 Euro ab >> für den Schlüssel >> [Ja, ausführen]
+verwaltung|Wer hat keinen Personalausweis hinterlegt? >> erinner die alle >> bis Ende der Woche
+verwaltung|Wie heißt die Straße von Enno? >> und die Telefonnummer? >> die hat sich geändert, 0151 2223344
+verwaltung|Kündige Romy zum Monatsende >> warte, erst Ende Januar >> doch nicht
+fuhrpark|Wer fährt heute den Bus 5? >> ist der überhaupt da? >> wann war der letzte Service?
+fuhrpark|Gib Oda ein Auto >> irgendeins >> bis Freitag
+fuhrpark|Hat der Kastenwagen 1 Schäden? >> seit wann? >> ist das repariert?
+material|Was liegt noch auf Musterstadt? >> wer hat das geholt? >> das soll zurück
+material|Bestell Handlampen >> zehn >> brauchen wir bis Freitag
+unterkunft|Welche Betten sind nächste Woche frei? >> wo ist es am günstigsten? >> reservier zwei für Kira und Oda
+unterkunft|Ist Arvid noch in der Pension? >> wie lange noch? >> der zieht morgen aus
+fahrgemeinschaft|Wer fährt morgen? >> wie viele Plätze sind frei? >> nimm Kira mit
+lnb|Welche Nachweise soll ich heute prüfen? >> fang mit dem ersten an >> der passt
+lnb|Haben alle von gestern abgegeben? >> wer nicht? >> schreib ihm eine Erinnerung
+qm|Was wurde diese Woche gemeldet? >> ist das schlimm? >> gib das an Enno
+projektmanager|Wie steht Übung Eins? >> sind wir im Plan? >> was ist als Nächstes fällig?
+statistiker|Wie viele Leute waren im Schnitt pro Tag da? >> und im November? >> ist das besser geworden?
+kraftstoff|Wer hat diesen Monat am meisten getankt? >> wie viel Liter? >> ist das normal?
+master|Gib Oda Zugang zur App >> als Teamleiter >> [Ja, ausführen]
+lohn|Hat Alba ihre Abrechnung schon? >> schick sie ihr >> und Cleo auch
+einsatzleiter|Ist morgen alles klar? >> was fehlt denn? >> kümmere dich darum

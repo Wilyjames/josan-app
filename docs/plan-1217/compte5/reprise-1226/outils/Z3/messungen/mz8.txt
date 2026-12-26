@@ -1,0 +1,7 @@
+### matzurueck · gutes Netz : {"state:material":3,"event_log":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["✓ Rückgabe zur Prüfung eingereicht · 10"]}
+ROT  zuspaet  event_log 1 → 0 ; event_log_2026_12 1 → 0
+ROT  zuspaet  event_log 1 → 0 ; event_log_2026_12 1 → 0
+ROT  zustumm  state:material 3 → 0 ; event_log 1 → 0 ; event_log_2026_12 1 → 0
+ROT  zuspaet  event_log 1 → 0 ; event_log_2026_12 1 → 0
+ROT : 4 von 5

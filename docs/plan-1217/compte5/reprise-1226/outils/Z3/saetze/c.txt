@@ -1,0 +1,510 @@
+# pers-f11
+Handy von Enno?
+Piets Nummer?
+Wie erreiche ich Alba?
+Durchwahl Oda bitte
+Telefon Linus
+Mobilnummer Cleo
+Rufnummer von Dario
+Ben anrufen, welche Nummer?
+Joris Kontakt?
+Nummer Arvid, schnell
+Ich stehe vor dem Tor und Enno macht nicht auf, unter welcher Nummer bekomme ich ihn?
+Der Bauleiter möchte Oda direkt sprechen, welche Handynummer darf ich ihm geben?
+Mein altes Telefon ist kaputt und alle Kontakte sind weg, kannst du mir bitte die von Linus noch einmal nennen?
+Piet hat sich nicht gemeldet, ich will es selbst versuchen, was steht bei ihm als Telefon?
+Bevor ich eine Nachricht an die falsche Person schicke: Welche Handynummer gehört zu Cleo?
+Dario ist nicht über die App erreichbar, habe ich irgendwo eine Nummer von ihm?
+Für die Notfallliste brauche ich noch die private Nummer von Alba, falls sie eingetragen ist.
+Könntest du mir sagen, wie ich Joris am schnellsten ans Telefon kriege?
+Auf dem Zettel ist die letzte Ziffer verwischt, wie lautet die vollständige Nummer von Ben?
+Arvid hat eine neue Karte, welche Rufnummer ist jetzt bei ihm hinterlegt?
+äh gib mir ma die nummer vom enno
+ja hallo ähm wie is denn die handynummer von der alba
+du sag ma hast du die nummer vom piet
+also äh telefon linus bitte ich schreib mit
+hör ma unter was erreich ich die cleo
+moment ähm fängt die von joris mit null eins sieben an wie geht die weiter
+ja und vom dario die nummer auch noch
+guck ma eben was bei oda als telefon drinsteht
+äh ich muss den ben anrufen welche nummer
+sach ma arvid sein handy wie war das
+Wia isch d'Nommer vom Piet?
+Wia is'n de Nummer vo da Alba?
+Wat is de Telefoonnummer vun Enno?
+Haste ma die Nummer von Cleo?
+Telefon von Dario geben bitte?
+Ich anrufen Linus, Nummer ist was?
+Was isch d'Nummere vom Ben?
+Wie es dann de Nummer vum Joris?
+Wie is'n die Nummer von der Oda?
+Arvid Handy Zahl wie?
+=> frei-f7 Von welchen Kollegen haben wir keine Handynummer?
+=> pers-f30 In welcher Straße wohnt Piet?
+=> plan-f15 Wen rufe ich auf der Baustelle Probeheim an?
+=> ma-f22 Unter welcher Nummer erreiche ich die Dispo?
+=> pro-f22 Mit wem spreche ich bei Kunde Zwei?
+=> unt-f13 Wer vermietet uns die Wohnung in Testdorf?
+=> sys-f20 Welchen Zugang benutzt Cleo?
+=> pers-f13 Wer im Büro kümmert sich um die Tankbelege?
+=> fuel-f3 Wer hat noch einen Beleg offen?
+=> pers-f15 Wie lange ist Arvid schon dabei?
+# pers-f12
+Ersthelfer?
+Wer kann verbinden?
+Sanitäter unter uns?
+Erste-Hilfe-Kurs, wer?
+Betriebliche Ersthelfer zeigen
+Wer hilft im Notfall?
+EH-Schein bei wem?
+Ersthelfer Baustelle Testdorf?
+Ausgebildete Helfer
+Wer darf Erstversorgung?
+In jeder Schicht muss mindestens einer sein, der bei einem Unfall helfen kann, wer von uns ist dafür ausgebildet?
+Am Aushang steht noch ein Name von jemandem, der längst weg ist, welche Ersthelfer haben wir denn jetzt?
+Falls sich morgen einer schneidet, möchte ich wissen, wer von den Leuten das Verbandszeug bedienen kann.
+Die Berufsgenossenschaft fragt nach der Zahl der Ersthelfer und nach den Namen, was kann ich antworten?
+Bevor ich den Kurs beim Roten Kreuz buche, will ich sehen, wer ihn schon gemacht hat.
+Bei der Kontrolle wurde gefragt, wer auf der Baustelle Erste Hilfe leisten darf, und ich wusste es nicht.
+Gibt es im Nachtteam jemanden mit einem gültigen Erste-Hilfe-Nachweis?
+Wir brauchen für den Aushang drei Personen, die bei Unfällen zuerst gerufen werden, wer kommt infrage?
+Ich weiß, dass Oda den Kurs hat, aber wer hat ihn außerdem noch?
+Kannst du mir alle nennen, die eine Ausbildung als Ersthelfer eingetragen haben?
+äh wer hat denn bei uns erste hilfe
+ja hallo ähm welche leute sind ersthelfer
+du sag ma wenn was passiert wer kann da helfen
+also äh ersthelfer brauch ich zwei namen
+hör ma hat einer von denen den erste hilfe schein
+moment ähm der piet hat den kurs glaub ich und wer noch
+ja und auf der nachtschicht is da n ersthelfer dabei
+guck ma eben wer den ersthelferkurs hat
+äh liste mit ersthelfern bitte
+sach ma wer kann pflaster kleben also richtig mit schein
+Wer hot bei ons Erschte Hilf?
+Wer ko'n bei uns Erste Hilfe?
+Wokeen hett Eerste Hülp lehrt?
+Wer hat'n hier Erste Hilfe jemacht?
+Kollege helfen wenn Unfall, wer hat Papier?
+Wer kann erste Hilfe von Leute?
+Wär het bi üs dr Nothelferkurs?
+Wä hät dann Eetste Hölf jemaat?
+Wer hat'n von uns de Erste Hilfe?
+Blut, Unfall, welche Kollege gelernt dafür?
+=> qm-f10 Gab es diesen Monat einen Unfall?
+=> pers-f14 Wie viele Ersthelfer haben wir?
+=> pers-f36 Wann ist der nächste Erste-Hilfe-Kurs?
+=> pers-f1 Wessen Erste-Hilfe-Schein läuft bald aus?
+=> plan-f3 Wer darf in Musterstadt als Bahnübergangsposten arbeiten?
+=> pers-f38 Haben wir noch Verbandskästen auf Vorrat?
+=> pers-f13 Wer ist bei uns für Arbeitssicherheit zuständig?
+=> plan-f32 Wer kann heute Abend noch aushelfen?
+=> mat-f4 Wer hat den Notfallkoffer?
+=> ma-f22 Wen rufe ich an, wenn auf der Baustelle was passiert?
+# pers-f13
+Wer macht Lohn?
+Ansprechpartner Fuhrpark im Büro?
+Zuständig für Urlaub?
+Wer betreut das Lager?
+Büroaufteilung zeigen
+Wer kümmert sich um Rechnungen?
+Aufgaben im Büro
+Wer macht QM bei uns?
+Verantwortlich für Personal?
+An wen wegen Unterkunft?
+Ich bin neu hier und weiß nicht, wen ich wofür fragen soll, wie sind die Aufgaben im Büro verteilt?
+Mir fehlt ein Zimmer in Beispielhausen, bei welcher Kollegin im Büro bin ich damit richtig?
+Der Kunde möchte wissen, wer bei uns die Rechnungen schreibt, wen darf ich nennen?
+Bevor ich fünf Leute umsonst anrufe: Wer in der Verwaltung bearbeitet die Krankmeldungen?
+Seit dem Umbau der Abteilungen blicke ich nicht mehr durch, wer hat jetzt den Fuhrpark unter sich?
+Wenn mein Lohn nicht stimmt, an welche Person im Büro wende ich mich dann?
+Eine Schutzbrille ist kaputt und ich brauche eine neue, wer im Büro gibt so etwas aus?
+Kannst du mir eine kleine Übersicht machen, wer im Büro welches Thema betreut?
+Die Leistungsnachweise macht doch jemand Bestimmtes, wer war das noch mal?
+Oda ist im Urlaub, und wer erledigt normalerweise die Anträge der Mitarbeiter?
+äh wer macht denn bei euch im büro den lohn
+ja hallo ähm an wen muss ich mich wenden wegen dem auto
+du sag ma wer is für die unterkünfte zuständig
+also äh ich such die person die die tankbelege macht
+hör ma wer kümmert sich um die arbeitskleidung im büro
+moment ähm die frau vom personal wer war das
+ja und für rechnungen wer sitzt da
+guck ma eben wer im büro für was da is
+äh wer entscheidet denn über urlaub bei uns
+sach ma wer macht das qualitätszeug
+Wer isch em Büro fir was do?
+Wer is'n im Büro fia'n Lohn zuaständig?
+Wokeen maakt in't Kontoor de Lohnafreken?
+Wer macht'n bei euch im Büro die Autos?
+Büro, welche Person für Geld?
+Ich haben Problem mit Zimmer, wen fragen in Büro?
+Wär isch im Büro für was zueständig?
+Wä mäht dann em Büro de Rechnunge?
+Wer macht'n im Büro de Urlaubssachen?
+Chef für Auto in Büro wer ist?
+=> koo-f5 Wer im Büro hat zu viel auf dem Tisch?
+=> sys-f3 Was darf ein Disponent alles in der App?
+=> sys-f7 Wer kann die Gehälter einsehen?
+=> qm-f12 Wer muss sich um diese Maßnahme kümmern?
+=> plan-f15 Wer ist mein Kontakt auf der Baustelle Übungstal?
+=> ma-f22 Welche Büronummer wähle ich?
+=> koo-f20 Was hat Alba noch auf ihrer Aufgabenliste?
+=> sys-f4 Wer aus dem Büro ist gerade angemeldet?
+=> nb-f13 Wer darf den Plan ändern?
+=> zw-f5 Bei wem hängt die Sache gerade?
+# pers-f14
+Anzahl Sakras?
+Wie viele Sipos gesamt?
+Büps zählen
+Kranführer, wie viele?
+Zahl der Sicherungsposten
+Wie viele mit Kettensägenschein?
+Aufsichten, Anzahl
+Bestand je Funktion
+Wie viele können BüP?
+Verteilung der Funktionen
+Der Auftrag verlangt vier Aufsichten pro Nacht, haben wir insgesamt überhaupt so viele Leute mit dieser Ausbildung?
+Für das Angebot muss ich angeben, wie viele ausgebildete Sicherungsposten in der Firma sind.
+Ich will wissen, ob wir breiter ausbilden müssen, also wie verteilen sich unsere Leute auf die einzelnen Funktionen?
+Mir reicht eine Zahl, keine Namen, wie viele unserer Mitarbeiter dürfen als Sakra arbeiten?
+Wenn drei Bahnübergangsposten krank sind, wie viele bleiben uns dann im ganzen Betrieb noch?
+Im letzten Jahr hatten sechs Mann die Berechtigung für den Bagger, wie viele sind es heute?
+Welche Funktion haben bei uns die meisten und welche nur ein oder zwei Personen?
+Kannst du mir zu jeder Funktion dazuschreiben, wie viele Personen sie ausüben können?
+Der Kunde fragt nach unserer Stärke bei den Gleisbauern, welche Anzahl steht bei uns drin?
+Bevor wir neue Leute suchen, zähle bitte durch, wie viele Sipos wir schon beschäftigen.
+äh wie viele sakras ham wir eigentlich
+ja hallo ähm die anzahl von den sipos bitte
+du sag ma büps wie viele sind das bei uns
+also äh leute mit sakra ausbildung nur die zahl
+hör ma ham wir mehr wie zehn sipos
+moment ähm wie viele können bagger fahren
+ja und aufsichten ham wir da drei oder vier
+guck ma eben wie viele leute welche funktion ham
+äh wie viele gleisbauer sind bei uns
+sach ma wie viel ham den sipo schein
+Wia viel Sipo hen mir?
+Wia vui Sakra hamma'n?
+Woveel Büps hebbt wi?
+Wie ville Sipos ham wa'n?
+Leute mit Sakra, wie viel Stück?
+Wie viele Kollege können Posten machen?
+Wie vil Sakra hämmer?
+Wie vill Sipos han mer dann?
+Wie viele Büps ham mer'n?
+Zahl von Mann mit Schein für Bagger?
+=> pers-f9 Wie viele Leute sind wir in der Firma?
+=> plan-f3 Wer von uns kann am Dienstag den Sipo in Testdorf machen?
+=> frei-f8 Was für ein Mann fehlt uns am Freitag noch?
+=> pers-f12 Welche Kollegen sind Ersthelfer?
+=> plan-f23 Welcher Sakra hat noch Luft?
+=> plan-f26 Wie viel Prozent der Plätze sind belegt?
+=> fz-f15 Wie viele Leute passen in den Transporter?
+=> mat-f9 Wie viele Warnleuchten haben wir?
+=> fg-f23 Wie viele Wagen fahren morgen nach Probeheim?
+=> plan-f20 Welcher Schicht fehlt die Aufsicht, also der Sakra?
+# pers-f15
+Odas Eintrittsdatum?
+Wie lange ist Piet dabei?
+Einstellung von Cleo wann?
+Betriebszugehörigkeit Enno
+Joris angefangen wann?
+Erster Arbeitstag Ben?
+Dienstjahre Alba?
+Vertragsbeginn Linus
+Wann kam Arvid?
+Dario, seit wann hier?
+Ich möchte Enno zum Jubiläum gratulieren, wie viele Jahre arbeitet er denn schon bei uns?
+Für das Arbeitszeugnis von Cleo brauche ich das genaue Datum, an dem sie bei uns begonnen hat.
+Linus fragt nach einer Prämie für langjährige Mitarbeiter, wie lange gehört er schon dazu?
+Die Probezeit von Joris müsste bald vorbei sein, wann war sein erster Tag?
+Bei der Kündigungsfrist kommt es auf die Dauer an, wann wurde Dario eingestellt?
+Piet behauptet, er sei länger da als Oda, wann hat er denn angefangen?
+Auf dem Formular steht ein Feld für das Eintrittsdatum, was trage ich bei Alba ein?
+Arvid kommt mir vor, als wäre er schon immer hier, seit welchem Jahr ist er angestellt?
+Damit ich den Urlaub anteilig rechnen kann, muss ich wissen, ab wann Ben bei uns war.
+Kannst du nachsehen, wann genau Oda ihren Vertrag bei uns begonnen hat?
+äh seit wann is denn der piet bei uns
+ja hallo ähm wann hat die alba angefangen
+du sag ma der enno wie lang is der schon da
+also äh eintritt linus das datum
+hör ma is der joris schon ein jahr hier oder noch nich
+moment ähm cleo war das zweitausenddreiundzwanzig wo die kam
+ja und der ben seit wann arbeitet der hier
+guck ma eben wann der dario eingestellt worden is
+äh erster tag von arvid wann war das
+sach ma wie lange is oda schon im betrieb
+Seit wann isch dr Enno bei ons?
+Seit wann is'n da Linus bei uns?
+Siet wannehr is Piet bi uns?
+Seit wann is'n Alba hier?
+Cleo arbeiten hier seit welche Jahr?
+Dario kommen in Firma wann erste Mal?
+Sit wenn isch dr Ben bi üs?
+Zick wann es dann dä Joris bei uns?
+Seit wann is'n die Oda bei uns?
+Arvid wie lang schon Kollege?
+=> pers-f10 Welche Leute haben zuletzt bei uns angefangen?
+=> pers-f21 Welche Kollegen sind inzwischen gegangen?
+=> pers-f16 Wann hat Enno Geburtstag?
+=> pers-f18 Hat Joris schon einen Vertrag?
+=> plan-f12 Wie lange arbeitet Piet nächste Woche?
+=> nb-f1 Wer wartet am längsten auf einen Einsatz?
+=> lohn-f31 Was verdient Alba in der Stunde?
+=> pers-f5 Wie viele Tage kann Cleo noch frei nehmen?
+=> plan-f40 Wie viele Stunden hat Linus im Dezember schon geleistet?
+=> fz-f11 Seit wann hat Dario den Transporter?
+# pers-f16
+Geburtstage im Januar?
+Wer wird älter?
+Nächstes Geburtstagskind?
+Runder Geburtstag bald?
+Wem gratulieren?
+Geburtstagsliste
+Hat morgen einer Geburtstag?
+Wer feiert demnächst?
+Geburtstage nächste Woche
+Wer wird fünfzig?
+Ich will nächste Woche einen Kuchen mitbringen, für wen von den Kollegen lohnt sich das?
+Letztes Mal haben wir den Geburtstag von Alba vergessen, und das soll nicht wieder passieren, wer ist als Nächstes dran?
+Für den Aushang in der Küche brauche ich alle, die im nächsten Monat ihren Ehrentag haben.
+Der Chef verschickt gern eine Karte, welche Mitarbeiter haben in den kommenden vierzehn Tagen Geburtstag?
+Wird in diesem Winter jemand sechzig oder hat einen anderen runden Geburtstag?
+Bevor ich eine Runde ausgebe: Wer von uns hat zwischen den Jahren Geburtstag?
+Kannst du mir sagen, wem ich diese Woche die Hand schütteln und alles Gute wünschen sollte?
+Ich sammle Geld für ein Geschenk, wer aus dem Team wird demnächst ein Jahr älter?
+Sag mir bitte Bescheid, wenn am Wochenende einer der Leute Geburtstag hat.
+Im Januar haben bei uns gefühlt alle Geburtstag, wer ist das denn genau?
+äh wer hat denn demnächst geburtstag
+ja hallo ähm hat diese woche einer geburtstag
+du sag ma die geburtstage im januar
+also äh wem muss ich gratulieren bald
+hör ma wird da einer vierzig oder so
+moment ähm am dritten januar da hatte doch wer geburtstag
+ja und wer hat als nächstes
+guck ma eben ob morgen einer geburtstag hat
+äh geburtstagskinder nächsten monat bitte
+sach ma wer schmeißt die nächste runde wegen geburtstag
+Wer hot bald Geburtstag?
+Wer hod'n boid Geburtstog?
+Wokeen hett bald Geburtsdag?
+Wer hat'n bald Jeburtstach?
+Kollege Geburtstag bald, wer ist?
+Welche Leute haben Party Geburtstag nächste Woche?
+Wär het bald Geburtstag?
+Wä hät dann bald Jebootsdaach?
+Wer hat'n demnächst Geburtstach?
+Ich will sagen alles Gute, wer hat Geburtstag?
+=> pers-f15 Wie viele Jahre ist Oda schon im Betrieb?
+=> pers-f10 Wen dürfen wir neu begrüßen?
+=> plan-f8 Wer ist kommende Woche nicht im Haus?
+=> sm-f11 Welche Fristen enden in den nächsten dreißig Tagen?
+=> pers-f1 Welche Scheine werden demnächst ungültig?
+=> qm-f9 Wann haben wir das nächste Audit?
+=> pers-f36 Welche Lehrgänge stehen nächsten Monat an?
+=> pers-f9 Aus wie vielen Personen besteht unser Betrieb?
+=> koo-f21 Was war heute alles los?
+=> pers-f13 Wer organisiert im Büro die Schulungen?
+# pers-f17
+PSA wer hat was?
+Ausgegebene Helme
+Wer bekam Schuhe?
+Weste bei wem?
+Ausgabeliste Schutzkleidung
+Hat Piet einen Gehörschutz?
+Empfänger der Schutzbrillen
+Schutzausrüstung von Alba?
+Quittierte PSA
+Wer trägt Größe 44?
+Beim Ausscheiden muss alles zurückgegeben werden, was haben wir Dario an Schutzausrüstung mitgegeben?
+Auf der Baustelle lief gestern einer ohne Helm herum, hat Enno denn jemals einen bekommen?
+Für den Nachweis bei der Kontrolle brauche ich, welche Schutzsachen an welche Mitarbeiter gegangen sind.
+Oda sagt, sie habe nie Sicherheitsschuhe erhalten, was steht bei uns dazu drin?
+Bevor ich neue Westen verteile, will ich sehen, wer schon eine hat.
+Die alten Helme müssen eingesammelt werden, welche Kollegen haben noch so einen?
+Kannst du mir die Liste geben, was in diesem Jahr an Schutzkleidung ausgehändigt worden ist?
+Mich interessiert nicht der Preis und auch nicht der Vorrat, sondern wer welche Ausrüstung in Händen hat.
+Joris fängt morgen an, wurde ihm seine Schutzausrüstung schon übergeben?
+Wem haben wir im Herbst die warmen Jacken gegeben und in welcher Größe?
+äh wer hat denn alles schon n helm gekriegt
+ja hallo ähm was ham wir dem piet an schutzsachen gegeben
+du sag ma die psa von der cleo was hat die bekommen
+also äh ausgegebene schuhe an wen
+hör ma hat der ben ne warnweste von uns
+moment ähm fünf westen sind raus wer hat die
+ja und gehörschutz wer hat da einen
+guck ma eben was der linus alles an ausrüstung hat
+äh schutzkleidung ausgegeben liste bitte
+sach ma hat der joris schon schuhe gekriegt
+Wer hot älles an Helm kriagt?
+Wer hod'n scho Sicherheitsschuah griagt?
+Wokeen hett al en Helm kregen?
+Wer hat'n von uns 'ne Weste jekriegt?
+Welche Leute haben bekommen Schuhe Sicherheit?
+Arvid hat Helm von Firma oder nicht?
+Wär het scho ä Helm übercho?
+Wä hät dann ald en Weste kräje?
+Wer hat'n schon Schutzsachen gekricht?
+Kleidung für Sicherheit, wer hat bekommen was?
+=> pers-f38 Liegen noch Handschuhe im Regal?
+=> ma-f23 Was habe ich an Schutzkleidung bekommen?
+=> ma-f29 Welche Ausrüstung muss ich morgen anziehen?
+=> pers-f7 Wie viel haben wir für Schutzkleidung bezahlt?
+=> mat-f11 Welches Werkzeug ist gerade draußen?
+=> mat-f4 Wer hat die Bohrmaschine?
+=> pers-f3 Was fehlt Linus, damit er raus darf?
+=> mat-f5 Was wurde bestellt, kam aber nie an?
+=> pers-f35 Was ist in der Akte von Cleo noch lückenhaft?
+=> mat-f8 Welche Geräte sind kaputt?
+# pers-f18
+Vertrag fehlt bei wem?
+Ohne Arbeitsvertrag?
+Verträge nicht unterschrieben
+Wer hat nichts unterzeichnet?
+Lücken bei Arbeitsverträgen
+Fehlende Verträge Personal
+Arbeitsvertrag von Joris da?
+Wer arbeitet ohne Papier?
+Vertragsstand der Leute
+Unterschrift unterm Vertrag offen
+Der Zoll kontrolliert morgen vielleicht, bei welchen Mitarbeitern könnten wir keinen Arbeitsvertrag vorzeigen?
+Drei Leute haben schon angefangen, obwohl noch nichts unterschrieben war, ist das inzwischen erledigt?
+Ich gehe die Personalakten durch und suche die, in denen der Arbeitsvertrag nicht liegt.
+Vor der ersten Lohnabrechnung muss der Vertrag da sein, bei wem ist das noch nicht so?
+Die Verträge wurden verschickt, aber nicht alle kamen zurück, wer hat noch nicht unterschrieben?
+Kannst du nachsehen, welche Beschäftigten bei uns noch keinen schriftlichen Vertrag haben?
+Beim letzten Audit fehlten zwei Verträge, ist das jetzt vollständig oder gibt es noch Lücken?
+Mir geht es nur um die Arbeitsverträge, nicht um die anderen Unterlagen, bei wem fehlen sie?
+Wenn einer kündigen will, brauchen wir seinen Vertrag, haben wir den wirklich von allen?
+Wie viele Leute beschäftigen wir gerade, ohne dass etwas Schriftliches vorliegt, und wer ist das?
+äh wer hat denn noch kein vertrag
+ja hallo ähm bei welchen leuten fehlt der arbeitsvertrag
+du sag ma die verträge sind die alle zurück
+also äh ohne vertrag wer is das
+hör ma hat die alba schon unterschrieben also den arbeitsvertrag und wer noch nich
+moment ähm zwei verträge fehlen noch glaub ich von wem
+ja und der neue hat der schon n vertrag
+guck ma eben bei wem kein vertrag in der akte is
+äh arbeitsverträge die fehlen bitte
+sach ma arbeitet da einer schwarz oder ham alle n vertrag
+Bei wem fehlt dr Vertrag no?
+Wer hod'n no koan Vertrag ned?
+Wokeen hett noch keen Verdrag?
+Wer hat'n noch keen Vertrach?
+Vertrag nicht da von welche Leute?
+Kollege arbeiten, aber nicht unterschreiben Vertrag, wer?
+Wär het no kei Vertrag?
+Wä hät dann noch keine Verdraach?
+Wer hat'n noch keen Vertrag bei uns?
+Papier von Arbeit mit Firma, wer hat nicht?
+=> pers-f35 Welche Dokumente fehlen Piet noch in der Personalakte?
+=> pers-f10 Wen haben wir letzten Monat eingestellt?
+=> lohn-f17 Bei wem ist kein Stundenlohn eingetragen?
+=> dok-f2 Wo finde ich den Mietvertrag von Testdorf?
+=> pers-f22 Wer hat uns noch keinen Krankenschein gegeben?
+=> frei-f7 Bei wem steht kein Telefon drin?
+=> pers-f15 Ab wann gilt der Vertrag von Oda, also seit wann ist sie hier?
+=> pers-f2 Wer ist wegen fehlender Papiere blockiert?
+=> fz-f12 Haben alle Autos eine Versicherung?
+=> pers-f23 Wessen Bild fehlt in der App?
+# pers-f19
+Krankenstand diesen Monat
+Krankheitstage gesamt?
+Wie viele Tage krank insgesamt?
+Fehltage der Belegschaft
+Krankentage Dezember
+Kranktage 2026 bitte
+Summe aller Krankmeldungstage
+Krankheitsquote?
+Wie oft krank im Team?
+Ausgefallene Tage durch Krankheit
+Es fühlt sich so an, als wäre ständig jemand krank, wie viele Tage sind uns dadurch in diesem Jahr verloren gegangen?
+Für die Statistik der Geschäftsführung brauche ich alle Krankheitstage der Firma im letzten Quartal zusammengezählt.
+War der November wirklich so schlimm mit der Grippe, oder täuscht das, wie viele Fehltage hatten wir?
+Bitte keine Namen, mir reicht die Gesamtzahl der Tage, an denen Leute krank waren.
+Ich möchte dieses Jahr mit dem letzten vergleichen, wie viele Krankentage sind es bis jetzt?
+Die Krankenkasse bietet ein Programm an und fragt, wie hoch unser Krankenstand ist, was sage ich?
+Wenn man alle Mitarbeiter zusammennimmt, auf wie viele kranke Tage kommen wir im Schnitt?
+Wie stark hat uns die Erkältungswelle getroffen, also wie viele Arbeitstage fielen wegen Krankheit aus?
+Sag mir bitte, wie viele Tage die gesamte Mannschaft seit Januar krankgeschrieben war.
+Bevor ich über Ersatzleute rede, will ich wissen, wie viele Krankheitstage wir üblicherweise im Monat haben.
+äh wie viele kranktage hatten wir denn diesen monat
+ja hallo ähm der krankenstand wie is der
+du sag ma warn das viele kranke tage im november
+also äh krankheitstage zusammen alle leute
+hör ma wie viel tage sind ausgefallen wegen krank
+moment ähm über hundert tage krank dieses jahr oder weniger
+ja und im letzten quartal wie viele kranke tage
+guck ma eben wie viel krank war insgesamt
+äh fehltage wegen krankheit die summe
+sach ma wie krank sind wir eigentlich als firma
+Wia viel Kranketag hen mr ghet?
+Wia vui Krankheitstog hamma'n ghabt?
+Woveel Krankendaag harrn wi?
+Wie ville Krankentage hatten wa'n?
+Alle Leute krank wie viel Tage zusammen?
+Diese Monat viel krank, wie viele Tag?
+Wie vil Chranktäg hämmer gha?
+Wie vill Krankheitsdäch hatte mer dann?
+Wie viele Krankheitstage hatten mer'n?
+Krank Tage Firma Zahl bitte?
+=> pers-f32 Wie lange war Piet dieses Jahr krank?
+=> wi-f36 Wie hat sich der Krankenstand Monat für Monat entwickelt?
+=> plan-f27 Wie viele Schichten sind bei uns ausgefallen?
+=> pers-f22 Von wem fehlt uns noch das Attest?
+=> ma-f42 Wie viele Tage habe ich dieses Jahr krank gemacht?
+=> pers-f34 Wie viel Urlaub hatte Alba schon?
+=> lohn-f25 Muss bei Enno jetzt schon die Krankenkasse zahlen?
+=> plan-f8 Wer ist nächste Woche krank oder im Urlaub?
+=> qm-f10 Hatten wir Arbeitsunfälle?
+=> plan-f13 Wie viele Schichten waren es letzten Monat?
+# pers-f20
+Unbezahlter Urlaub bei wem?
+Freistellung ohne Lohn?
+Wer pausiert unbezahlt?
+Unbezahlt frei, Liste
+Freigestellt ohne Geld
+Wer bekommt gerade nichts?
+Sonderurlaub ohne Bezahlung
+Unbezahlte Tage Dezember
+Wer ist auf eigene Kosten weg?
+Ohne Entgelt freigestellt
+Beim Lohnlauf darf ich für diese Tage nichts zahlen, also sag mir bitte, wer unbezahlt freigestellt ist.
+Einer hat gefragt, ob er drei Monate ohne Bezahlung aussetzen kann, gibt es bei uns schon solche Fälle?
+Mir geht es nicht um den normalen Urlaub, sondern um die Leute, die in der Zeit kein Geld bekommen.
+Bevor ich die Krankenkasse informiere, muss ich wissen, wer länger als einen Monat unbezahlt frei hat.
+Alba hatte ihren Urlaub schon aufgebraucht und ist trotzdem weg, läuft das bei ihr unbezahlt und bei wem noch?
+Für die Meldung zur Sozialversicherung brauche ich alle mit unbezahlter Freistellung.
+Kannst du mir die Abwesenheiten zeigen, bei denen kein Lohn gezahlt wird?
+Wer von den Kollegen hat sich eine Auszeit genommen, ohne dass wir weiterzahlen?
+Ich sehe viele Abwesende, aber welche davon haben eine Freistellung ohne Entgelt?
+Gibt es in diesem Monat jemanden, dem wir freie Tage nicht vergüten?
+äh wer hat denn grad unbezahlt frei
+ja hallo ähm unbezahlter urlaub wer is das im moment
+du sag ma wer is weg und kriegt kein geld dafür
+also äh freistellung ohne lohn die namen
+hör ma hat da einer unbezahlt genommen
+moment ähm zwei leute sind unbezahlt daheim wer war das
+ja und im januar is da wer unbezahlt weg
+guck ma eben welche tage nich bezahlt werden bei wem
+äh unbezahlte freistellungen bitte alle
+sach ma wer macht grad pause ohne bezahlung
+Wer hot ohbezahlt frei?
+Wer hod'n unbezoid frei?
+Wokeen hett frie ahn Geld?
+Wer hat'n unbezahlt frei jenommen?
+Kollege frei aber kein Geld, wer?
+Welche Leute Urlaub ohne bezahlen?
+Wär het unbezahlt frei?
+Wä hät dann unbezahlt frei?
+Wer hat'n grade unbezahlten Urlaub?
+Nicht arbeiten, nicht Lohn, welche Person?
+=> plan-f2 Wer hat am Mittwoch frei?
+=> pers-f33 Wer wartet auf eine Antwort zu seinem Urlaub?
+=> ma-f19 Wann habe ich das nächste Mal frei?
+=> pers-f5 Wie viele Urlaubstage bleiben Joris?
+=> lohn-f16 Wessen Abrechnung ist noch nicht freigegeben?
+=> plan-f8 Welche Leute sind nächste Woche weg?
+=> lohn-f3 Warum bekommt Ben noch keine Abrechnung?
+=> pers-f21 Wer hat gekündigt?
+=> nb-f1 Wer hat am längsten keine Schicht mehr gehabt?
+=> lohn-f12 Was ist beim Lohn noch zu klären?

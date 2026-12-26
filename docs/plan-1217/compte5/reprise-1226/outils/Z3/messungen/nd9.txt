@@ -1,0 +1,4 @@
+### nichtdurch · gutes Netz : {"state:notation":1,"state:durchfuehrung":1,"notifications":1,"event_log":2,"event_log_2026_12":2}
+     {"dialog":null,"worte":["✓ Nicht durchgeführt","Wily hat hier gerade keinen Vorschlag; in deiner Lage wartet etwas."]}
+ROT  verloren notifications 1 → 0
+ROT : 1 von 2

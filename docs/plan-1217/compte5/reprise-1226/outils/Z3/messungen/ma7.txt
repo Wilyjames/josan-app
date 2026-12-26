@@ -1,0 +1,71 @@
+### vorschuss · gutes Netz : {"state:sonstige_antraege":1,"notifications":3,"event_log":1,"antraege_kv_eintraege":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["✓ Antrag gesendet"]}
+gut  weg      24 s
+gut  stumm    43 s · pageerror: Failed to fetch
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### nachricht · gutes Netz : {"state:msgs":1,"notifications":1,"chat_kv_nachrichten":1}
+     {"dialog":null,"worte":["Gesendet (Allgemein) — die zuständige Stelle sieht es sofort"]}
+gut  weg      23 s
+gut  stumm    65 s
+gut  spaet    46 s · zweites Drücken : ging nicht
+gut  verloren 21 s
+gut  zu       21 s
+gut  zuspaet  20 s
+gut  zustumm  23 s
+### tausch · gutes Netz : {"state:sonstige_antraege":1,"notifications":4,"event_log":1,"antraege_kv_eintraege":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["✓ Antrag gesendet","wartet auf die Zusage des Kollegen"]}
+gut  weg      24 s
+gut  stumm    42 s · pageerror: Failed to fetch
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### panne · gutes Netz : {"state:fuhrpark":1,"notifications":2,"event_log":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["✓ Panne gemeldet — der Fuhrpark wurde benachrichtigt","Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr."]}
+gut  weg      24 s
+gut  stumm    42 s · pageerror: Failed to fetch
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### schaden · gutes Netz : {"state:fuhrpark":1,"notifications":2,"event_log":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["Schaden gemeldet · XX-UE 100 · 26.12.26, 07:08","Schaden gemeldet — der Fuhrpark wurde benachrichtigt","Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr."]}
+gut  weg      28 s
+gut  stumm    53 s · pageerror: Failed to fetch
+gut  spaet    70 s · zweites Drücken : ging nicht
+ROT  verloren notifications 2 → 0 ; event_log 1 → 0 ; event_log_2026_12 1 → 0
+gut  zu       21 s
+ROT  zuspaet  notifications 2 → 0 ; event_log 1 → 0 ; event_log_2026_12 1 → 0
+ROT  zustumm  state:fuhrpark 1 → 0 ; notifications 2 → 0 ; event_log 1 → 0 ; event_log_2026_12 1 → 0
+### fahrzeug · gutes Netz : {"state:fuhrpark":1,"notifications":2,"event_log":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich","Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr."]}
+gut  weg      24 s
+gut  stumm    65 s
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  24 s
+gut  zustumm  24 s
+### aenderung · gutes Netz : {"state:antraege":2,"notifications":1,"antraege_kv_eintraege":1,"app_state_datei_segmente":1,"app_state_datei_segment":1}
+     {"dialog":null,"worte":["Antrag gesendet","Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr."]}
+gut  weg      24 s
+gut  stumm    42 s · pageerror: Failed to fetch
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### nachweis · gutes Netz : {"state:qualis":1,"ma_kv_qualis":1,"app_state_datei_segmente":1,"app_state_datei_segment":1}
+     {"dialog":null,"worte":["Nachweis gespeichert","Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr."]}
+gut  weg      23 s
+gut  stumm    41 s
+gut  spaet    71 s · zweites Drücken : gedrückt
+gut  verloren 21 s
+gut  zu       20 s
+ROT  zuspaet  state:qualis 1 → 0 ; ma_kv_qualis 1 → 0 ; app_state_datei_segmente 1 → 0 ; app_state_datei_segment 1 → 0
