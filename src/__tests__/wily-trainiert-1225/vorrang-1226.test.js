@@ -1,10 +1,14 @@
 // Z0 26.12.2026 (Auftrag von COORD) : der sehr sichere Leser spricht vor der Regel (Schlüssel josan:wily_leser_vorn_1226). Alle Namen und Orte erfunden.
-import { describe, it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { gefaehrlich, taglos, verfehlt, vorrang, VORRANG } from "../../modules/assistent/vorrang1226.js"; import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js";
+import { describe, it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { gefaehrlich, spricht, taglos, verfehlt, vorrang, VORRANG } from "../../modules/assistent/vorrang1226.js"; import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js";
 const L = (id, sicher, art = "auftrag", mehr = {}) => ({ id, sicher, art, ruf: `⇢${id} x`, satz: id, passt: "ja", ...mehr });
 describe("vorrang", () => {
   it("spricht erst ab der Schwelle, und nur gegen eine Lesart der Regel", () => {
-    expect(vorrang(L("plan-f5", 0.91, "frage"), "plan-f1")).toEqual({ satz: "⇢plan-f5 x" }); expect(vorrang(L("plan-f5", 0.89, "frage"), "plan-f1")).toBeNull();
+    expect(vorrang(L("plan-f5", 0.91, "frage"), "plan-f1")).toEqual({ satz: "⇢plan-f5 x" }); expect(vorrang(L("plan-f5", 0.7, "frage"), "plan-f1")).toEqual({ satz: "⇢plan-f5 x" }); expect(vorrang(L("plan-f5", 0.69, "frage"), "plan-f1")).toBeNull(); expect(vorrang(L("g:fz_notiz", 0.89), "plan-f1")).toBeNull(); expect(vorrang(L("g:fz_notiz", 0.9), "plan-f1")).toEqual({ satz: "⇢g:fz_notiz x" });
     for (const h of [null, "offen"]) expect(vorrang(L("plan-f5", 0.99, "frage"), h)).toBeNull(); expect(vorrang(L("plan-f5", 0.99, "frage", { passt: "knopf" }), "plan-f1")).toBeNull(); expect(VORRANG.ab).toBe(0.9);
+  });
+  it("eine Frage spricht ab 0,70 mit Abstand zur zweiten Lesart, eine Karte erst ab 0,90", () => {
+    expect([spricht("plan-f5", 0.7, 0.2), spricht("plan-f5", 0.7, 0.19), spricht("plan-f5", 0.69, 0.5), spricht("plan-f5", 0.9, 0)]).toEqual([true, false, false, true]);
+    for (const id of ["g:fz_notiz", "ma_kollege", "st:person", "auftrag"]) expect([spricht(id, 0.89, 0.8), spricht(id, 0.9, 0.8)], id).toEqual([false, true]);
   });
   it("zwei verschiedene Karten : der Mensch wählt", () => expect(vorrang(L("g:fg_dazu", 0.99), "g:fg_wagen", { karteDa: true, regel: L("g:fg_wagen", 0.05) })).toEqual({ auswahl: ["⇢g:fg_dazu x", "⇢g:fg_wagen x"] }));
   it("eine gefährliche Karte öffnet nie gegen die Regel, eine Frage öffnet keine Karte", () => {
@@ -15,6 +19,7 @@ describe("vorrang", () => {
 });
 it("« Montag zum Gbf » setzt ein, versetzt nicht ; ein Zimmer, das es nicht gibt, ist kein Schaden", () => {
   for (const s of ["Enno Montag zum Gbf", "Kira am Dienstag nach Modellingen"]) expect(verfehlt("g:pl_versetze", s, true), s).toBe(true); for (const s of ["Enno Montag vom Gbf zum Hbf", "Schieb Enno Montag zum Gbf", "Enno Montag doch zum Gbf"]) expect(verfehlt("g:pl_versetze", s, true), s).toBe(false); expect(verfehlt("g:pl_versetze", "Enno Montag zum Gbf", false)).toBe(false);
+  expect(verfehlt("g:motiv_eintragen", "Wetter Dienstag Testdorf")).toBe(true); expect(verfehlt("g:motiv_eintragen", "schlechtwetter am dienstag in testdorf")).toBe(false); expect(verfehlt("plan-f8", "sag mir jeden tag wer urlab hat")).toBe(true); expect(verfehlt("plan-f8", "sag mir wer jeden tag da ist")).toBe(false); expect(verfehlt("ln-f11", "Wie vui LN san fia de Woch vom 7. Dezember nausganga?")).toBe(true); expect(verfehlt("ln-f11", "zeig alle LN vom Dezember")).toBe(false);
   expect(verfehlt("ma_unterkunft", "hotel sagt keine buchung")).toBe(true); expect(verfehlt("ma_unterkunft", "im hotel geht die heizung nicht")).toBe(false);
 });
 describe.each([["aus", false], ["an", true]])("die ganze Antwort, Schlüssel %s", (_, an) => {
