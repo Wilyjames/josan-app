@@ -5,7 +5,7 @@ const ORTP = { einsatzleiter: 'einsatzleitung', projektmanager: 'projektmanager'
 export function titelVon(o) {
   if (/\(in \d+ Schichten\)/.test(o.titel)) return o.titel   // le moteur le dit déjà lui-même
   const mit = (o.schritte || []).filter((x) => x.fahrzeugId), F = new Set(mit.map((x) => x.fahrzeugId)).size, n = mit.length
-  return F ? o.titel.replace(/\d+ Fahrzeuge? wechsel[nt]/, () => (F === 1 ? '1 Fahrzeug wechselt' : F + ' Fahrzeuge wechseln') + (n > F ? ' (in ' + n + ' Schichten)' : '')) : o.titel
+  return F ? o.titel.replace(/\d+ Fahrzeuge? (?:wechsel[nt]|würden? wechseln)/, () => (F === 1 ? '1 Fahrzeug würde wechseln' : F + ' Fahrzeuge würden wechseln') + (n > F ? ' (in ' + n + ' Schichten)' : '')) : o.titel
 }
 /** Une personne réelle prise en exemple « fällt aus » ; elle n’est jamais dite malade (le nom de l’événement « Krankmeldung » reste). */
 const neutral = (t) => String(t || '').replace(/meldet sich krank/g, 'fällt aus').replace(/^krank$/, 'Ausfall')

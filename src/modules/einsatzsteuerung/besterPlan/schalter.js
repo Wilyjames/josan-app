@@ -28,3 +28,5 @@ export const PLAN_UNGEPRUEFT = "planung:plan_ungeprueft_1226";
 let forciertUngeprueft = null;
 export function planUngeprueftAn() { if (forciertUngeprueft !== null) return forciertUngeprueft; try { return schalterAn(PLAN_UNGEPRUEFT) === true; } catch { return false; } }
 export function planUngeprueftSetzen(an) { forciertUngeprueft = an == null ? null : !!an; }
+/** Was ein Gerät von der Nacht behält (zwillingNacht/merken.js), gilt nur für dieselbe Rechnung : mit diesem Schlüssel ein eigenes Fach. */
+export const merkWer = (wer) => (planUngeprueftAn() ? `${wer}|nachweise` : wer);
