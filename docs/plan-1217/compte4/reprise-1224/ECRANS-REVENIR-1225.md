@@ -428,4 +428,17 @@ Méthode : trois apps construites (17.12. de7348af1b2, 22.12. au soir c38833ce6b
 - « Matrix füllen » (Wochenplan) et « Noch aktuell » (Unterkunft) chez Fahrgemeinschaft : ce profil n'a pas le droit d'écrire là, le geste était refusé. Aucun droit n'a changé (75d1e1b860a pour le premier).
 - « Krank (bestätigt) » dans Abwesenheiten chez Fahrgemeinschaft : une seule liste « Abwesend (Grund für dein Profil nicht sichtbar) ».
 
+**Profils Mitarbeiter, Teamleiter, Einsatzleitung, QM, Material, LNB : 22.12. contre le train 67 (5066799f4a2, avec le lot Wily 4178fd75968)** : 1 329 écrans du 22.12. et 1 711 de la nouvelle version ouverts, 0 faute. Rien de perdu. Ce qui ne se voit plus, et pourquoi :
+- Teamleiter, Lohn, refait avec ses trois droits de lecture (lohn.select, lohnsatz.select, lohn.saetze_lesen ; ils manquaient au banc, relevé du 22.11.) : les montants se lisent. Freigabe, Büro-Erfassung, Klärung anlegen, Hochladen : écriture, « LECTURE SEULE » (Chef, 14.11.). PDF, Excel, CSV, DATEV : « Export nur für die Lohnbuchhaltung », dit à l'écran.
+- **Vraie perte, Teamleiter, Lohn-Monat** : « Was den Abschluss aufhält » et les points ouverts du mois avec leurs boutons. Depuis le 24.12. (0a905987ee5) il ne restait qu'une phrase. Remis : c4/a4-abschluss-1226.
+- QM, « Ziel anlegen » : même raison, l'enregistrement était déjà refusé (e7885ad131e).
+- QM et Einsatzleitung, « Dossier schließen » : le bouton gris laisse la place à la demande à qui a le droit (SchliessenLassen.jsx).
+- Material, « Ausgabe · Rückgabe » : était un bouton à part, c'est un onglet, avec le nombre.
+- Mitarbeiter : dix mots plus clairs, demandés le 25.12. (n° 90) ; liste dans NOMS-BOUTONS-A4-1226.md.
+- Stammdaten au téléphone : sections repliées, noté comme ordre du Chef du 24.12. ; « Alle öffnen » ouvre tout.
+
+**Lohn, Verwaltung, Projektmanager, Statistiker** : mêmes essais, 0 faute, rien de perdu. À savoir :
+- Finanzen et Défizit, carte « … Baustellen laut Prognose im Minus » : elle était en haut chez Statistiker, elle est en bas, comme chez les autres profils (cartes du Zwilling en bas, `css:neu_unten_1221`).
+- Rentabilität : la marque « Rot » dit « Rot · vorläufig » tant qu'un coût manque ; « Ergebnis » dit « Ergebnis mit Plan », « Prognose » dit « Prognose bis Projektende ».
+
 **Limites** : l'outil compte comme visible ce qu'on atteint en glissant de côté. Les autres profils n'ont pas été rejoués aujourd'hui.

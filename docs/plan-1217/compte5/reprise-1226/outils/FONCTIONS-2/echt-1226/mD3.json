@@ -1,0 +1,170 @@
+{
+"m000": {
+"satz": "Wann beginnt meine Pause heute",
+"jetzt": "Wenn ich mich nicht mehr so schade, dann bin ich hier.",
+"lp_jetzt": -1.6696502162282667,
+"namen": "Wenn ich mich nicht mehr so mache, dann bin ich hier.",
+"lp_namen": -1.5281060785119736
+},
+"m001": {
+"satz": "Wo schlafe ich nächste Woche",
+"jetzt": "Ich habe eine Schleifung.",
+"lp_jetzt": -1.4814864875558253,
+"namen": "Voslaf ish nashthavoha.",
+"lp_namen": -1.0394199785763194
+},
+"m002": {
+"satz": "Wer fährt morgen das Auto",
+"jetzt": "Für Fert Morven das Auto.",
+"lp_jetzt": -1.060274035414068,
+"namen": "Für Fert Morbendastwa.",
+"lp_namen": -1.2313185754144427
+},
+"m003": {
+"satz": "Wie viel Urlaub habe ich dieses Jahr",
+"jetzt": "Ich bin in der Hülle, die Schaden sind.",
+"lp_jetzt": -1.709839574040128,
+"namen": "Er ist in der Leber.",
+"lp_namen": -1.3485497927869012
+},
+"m004": {
+"satz": "Wann bekomme ich mein Gehalt",
+"jetzt": "Ich bin ich.",
+"lp_jetzt": -1.2980624671086811,
+"namen": "Fänbikum, Ich mein Fahelt.",
+"lp_namen": -0.9814157820031822
+},
+"m005": {
+"satz": "Wo ist die Baustelle morgen",
+"jetzt": "Fürsdibasch, Tillamorgen.",
+"lp_jetzt": -0.9622933399870477,
+"namen": "Fürsd, die Bachtel, Morgann.",
+"lp_namen": -0.8475563177016954
+},
+"m006": {
+"satz": "Mit wem bin ich am Montag eingeteilt",
+"jetzt": "Mitfim bin Nisham, Montaken, Kathalt.",
+"lp_jetzt": -0.70065835288028,
+"namen": "Mitfim bin Nisham, Monta, Ken, Kattalt.",
+"lp_namen": -0.7886562912934018
+},
+"m007": {
+"satz": "Welche Schulung brauche ich noch",
+"jetzt": "Das ist ein Schaden.",
+"lp_jetzt": -1.085334872366763,
+"namen": "Fels, Schulen, Barsch, Nuh.",
+"lp_namen": -0.972768463780911
+},
+"m008": {
+"satz": "Wie viele Stunden hatte ich im November",
+"jetzt": "Fee Feeleishtandan, Hatta Išim, November.",
+"lp_jetzt": -0.9690795506661338,
+"namen": "Fee Feele, Stenden, Hatta Išim, November.",
+"lp_namen": -0.9762371891082413
+},
+"m009": {
+"satz": "Habe ich morgen eine Schicht",
+"jetzt": "Ich habe ich mir, wenn ich eine Schicht habe.",
+"lp_jetzt": -1.268171157356007,
+"namen": "Ich habe ich mir, wenn ich eine Schicht habe.",
+"lp_namen": -1.203078422217168
+},
+"m010": {
+"satz": "Muss ich am Sonntag arbeiten",
+"jetzt": "Massehshamzantakirbeten.",
+"lp_jetzt": -0.7234470927007565,
+"namen": "Masse Shemzantak, Erbeten.",
+"lp_namen": -0.7615994673910772
+},
+"m011": {
+"satz": "Wann werde ich morgen abgeholt",
+"jetzt": "Wenn die Schmerzen, dann wird die Schmerzen.",
+"lp_jetzt": -1.4353592385406857,
+"namen": "Wenn Ferdes Morgf, dann abgeholt.",
+"lp_namen": -1.1500583252154526
+},
+"m012": {
+"satz": "Ich komme zehn Minuten zu spät",
+"jetzt": "Ich komme zu sehen, Minuten, Sushbat.",
+"lp_jetzt": -0.9018141033889056,
+"namen": "Ich komme zu sehen, Minuten zu schweb.",
+"lp_namen": -1.294286424639856
+},
+"m013": {
+"satz": "Für morgen brauche ich neue Handschuhe",
+"jetzt": "Für morgen brauche ich nur die Hand zu.",
+"lp_jetzt": -1.2339745330612828,
+"namen": "Für morgen brauche ich noch ein Händchen.",
+"lp_namen": -0.9680836530367763
+},
+"m014": {
+"satz": "Wir sind mit der Arbeit fertig",
+"jetzt": "Viel sind mit der Verbeidt, Fertig.",
+"lp_jetzt": -0.9386075722163605,
+"namen": "Viel sind mit der Vorbeid Fertig.",
+"lp_namen": -0.860246145982356
+},
+"m015": {
+"satz": "Von wem bekomme ich den Schlüssel",
+"jetzt": "Von Wem bekomme ich den Schlüssel?",
+"lp_jetzt": -0.25592598903145697,
+"namen": "Von Wem bekomme ich den Schlüssel?",
+"lp_namen": -0.24474475598084086
+},
+"m016": {
+"satz": "Wer ist heute krank",
+"jetzt": "Feel ist hot, krank.",
+"lp_jetzt": -1.2990908024644015,
+"namen": "Feel ist hot, Kran.",
+"lp_namen": -1.3125980803334123
+},
+"m017": {
+"satz": "Wie viele Leute sind morgen auf der Baustelle",
+"jetzt": "Ich bin ein Fiel.",
+"lp_jetzt": -1.9868761069657188,
+"namen": "Ich bin heute Morgen.",
+"lp_namen": -1.589759469652939
+},
+"m018": {
+"satz": "Welche Fahrzeuge sind heute frei",
+"jetzt": "Das ist die Schiffen.",
+"lp_jetzt": -1.8643294469455771,
+"namen": "Felschefarsu, Gizint, Hotefra.",
+"lp_namen": -1.0311158340646847
+},
+"m019": {
+"satz": "Wann muss das Auto in die Werkstatt",
+"jetzt": "Das ist ein Schaden.",
+"lp_jetzt": -1.485502931379967,
+"namen": "Fän muss das Saut, Tann die Fertstadt.",
+"lp_namen": -1.1405431584878991
+},
+"m020": {
+"satz": "Wo fehlt morgen noch Personal",
+"jetzt": "Ich habe einen Schaden.",
+"lp_jetzt": -1.3264982847002789,
+"namen": "Ich habe das Wort.",
+"lp_namen": -1.8207890476553494
+},
+"m021": {
+"satz": "Welche Rechnungen sind offen",
+"jetzt": "Falschie, Räschman, Nenzin, Tofan.",
+"lp_jetzt": -0.9706148186480618,
+"namen": "Falschie Räschmanen, Zin Tuffan.",
+"lp_namen": -0.956751637629417
+},
+"m022": {
+"satz": "Wer hat am Wochenende Schicht",
+"jetzt": "Faire hat am Wohan de Schicht.",
+"lp_jetzt": -1.0033823912623452,
+"namen": "Faire hat am wuchenne de Schicht.",
+"lp_namen": -0.9438010481430367
+},
+"m023": {
+"satz": "Wie viel haben wir im November getankt",
+"jetzt": "Ich bin Führung, Nufanberkettent.",
+"lp_jetzt": -1.2548376121421687,
+"namen": "Fie fielhaab, fie rim, nufan, barqa, tent.",
+"lp_namen": -1.0311970423663384
+}
+}

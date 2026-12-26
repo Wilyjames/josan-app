@@ -202,3 +202,15 @@ Aucun. Je n'ai rien programmé et plus aucun de mes programmes ne tourne.
 - La suite fait 14 903 fichiers. Avec un `--shard=i/16`, on ne voit rien avancer ; jouer par listes.
 - La mémoire de la machine a manqué une fois avec la suite et un autre essai en même temps.
 - La mesure de la partie C comptait aussi les phrases que l'app comprend déjà. Toujours comparer à ce que l'app répond.
+
+## 17. État le 26.12., 17:15
+| Lot | sha | État |
+|---|---|---|
+| Accident, 112 d'abord | e011abb450c4fdbe825845858b2f075d5ad0fb86 (`c4/fonctions-2-unfall-1226`) | vert, donné à LOTS-RESTES pour le 67b |
+| Micro | 2a09f5a25a2d7553c3021d6b1fc5259ca6730d3a | vert (1 545 voisins), donné à S5 |
+| Accent, `josan:ohr_leser_1226` éteinte | tête de `c4/fonctions-2-ohr-leser-1226` (contient les deux autres) | vert, joué dans l'app, donné à S5 |
+| Page de la ville | 06a3ba1655863bcfbb05bcf2dc4e5cf1a639f616 | chez LOTS-VILLE |
+
+**À décider par COORD et le Chef** : donner les noms du plan au serveur comme aide (partie G).
+**Reste** : régler sur les vraies phrases du Chef ; `nova-3` un jour où le TEST a des demandes libres.
+**Piège** : `c4/fonctions-2-meintest-1226` est remplacée, ne pas la prendre.

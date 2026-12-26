@@ -5,6 +5,14 @@
 **Clés :** `PROD-CLES-1226-1105.tsv`, liste du 26.12., 11:05.
 **Méthode :** j'ai suivi tous les fichiers que l'app ouvre depuis `src/main.jsx`. « Ouvert » veut dire : le code y mène. Je n'ai pas refait d'images.
 
+## Mise à jour du 26.12., 18:15 : comparé au train 68 (af7aa2909ed, en ligne)
+Même calcul, refait sur le 66 et sur le 68.
+
+- **66 → 68 :** 40 fichiers de plus, 38 ouverts par l'app, **2 fermés** : `planspielFassung/leitstand/leitstand1226.js` et `instrumente1226.js`. Ce ne sont pas des oublis : la page de la ville les reçoit par son noyau (`direkt/kern/eingang.js`), que ce calcul ne suit pas. Clé `zwilling:leitstand_1226`, absente de la liste des clés de production. Aucun fichier ouvert avant ne s'est fermé, aucun écran neuf sans porte.
+- **La seule fonction sans écran, `datencenter/antworten.js`, en a un** avec le lot 0396d884752 (à poser) : « Woher weißt du das? » sous la réponse des LN qui manquent. Vérifié par le calcul : le fichier est ouvert dans la branche.
+- Avec les quatre applications (c4/ma3-ablauf-1226) : `instrumente1226.js` s'ouvre aussi par la Lage ; `zeitleiste1226.js` arrive, par le même noyau de la ville.
+- Reste sans confirmation : `wilyPlattform1224/SmartKarte` (S1). Les verdicts des 204 fichiers du 25.12. ne sont pas rejugés un par un.
+
 ## Résultat
 - Sur les 220 fichiers du 25.12., **16 sont maintenant ouverts par l'app** et 204 ne le sont toujours pas.
 - Sur les 204 : ce sont des portes de module, des outils, des essais, ou des fonctions remplacées, sauf **une seule fonction sans écran à elle** : `datencenter/antworten.js` (voir plus bas).

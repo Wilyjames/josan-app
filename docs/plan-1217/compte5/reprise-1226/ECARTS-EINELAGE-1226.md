@@ -41,4 +41,30 @@ Dans ce monde, la Tafel contenait déjà les 9 Schichten que le calculateur trou
 
 Première question posée avant que la ville soit chargée : Fuhrparkleitung et Projektmanager ont reçu « Mindestens 142,5 Std., 8 Schichten ». C'est une question de temps, pas de profil : tout profil sans la maison « Einsatzleitung » peut le voir. La question suivante a donné 12.
 
-Pas encore comparés : les autres nombres (Fristen, Kosten, Erfahrung, Autopilot), le profil Mitarbeiter, et la page réunie avec `{ sonntag }`.
+## Fristen, Mehrkosten, Erfahrung, Autopilot (26.12., troisième mesure, page réunie dans l'app, tête `6d1fdaa1ca9` de LOTS-VILLE)
+La ville, les 15 profils, écran 1440 : les mêmes neuf nombres partout. Wily, avant la réparation, ne répondait à aucune des quatre questions.
+
+| Instrument | La ville | Wily avant | Wily après | Profils |
+|---|---|---|---|---|
+| Machbarkeit (in Gefahr) | 12 Schichten | 12 | 12 | 15 sur 15 |
+| Fristen, aujourd'hui | 8, et 13 déjà passées | 2 tâches en retard, ou rien | 8, et 13 passées | 15 sur 15 |
+| Fristen, 7 jours | 13 | 2 tâches en retard | 13 | 15 sur 15 |
+| Mehrkosten | 85 € au minimum, 8 Entfernungen manquent | l'état du Zwilling (« 6 von 6 Teilen ») | 85 € au minimum, et la même raison | 15 sur 15 |
+| « Was kostet der beste Plan? » | 85 € au minimum | le plan, sans prix, avec « Kastenwagen 2 » ajouté à la phrase | 85 € au minimum | 15 sur 15 |
+| Erfahrung | 2 personnes, dont 1 dans le plan | des Scheine expirés | 2, dont 1 dans le plan, sans nom | 15 sur 15 |
+| Autopilot | 8 Aufträge | des absences | 8 | 15 sur 15 |
+
+- La Schicht du lundi suivant n'est plus comptée dans la ville : 12, comme Wily.
+- Une seule règle de calcul : l'essai `werte-1226.test.js` fait tourner le code servi par la page (KOSTEN, ANFAHRT, VORAUSK) à côté de celui de Wily, sur des mondes inventés, avec des prix et des distances qui manquent.
+- Quand une lecture manque, Wily dit « nicht gelesen », jamais 0. Un profil sans droit aux montants reçoit des kilomètres.
+- Au tout début d'un banc neuf, l'Autopilot est à 0 puis passe à 8 : la ville et Wily lisent le même champ, à deux moments. Cause pas cherchée plus loin.
+
+## Team et app du Mitarbeiter
+| Où | Constat | Suite |
+|---|---|---|
+| Team, liste des chats, « Frag Wily » | gardait une réponse d'avant (Fristen 8 alors que la dernière disait Autopilot 8) | réparé : la ligne suit la dernière réponse |
+| Team, cartes de Smart | 66,1 Std. et +106,5 Std. chez les 15 | d'accord avec la ville (66 Std., 9 Schichten) |
+| Mitarbeiter, Plan et Heute | 5 Schichten, 37:30 Std., mêmes collègues que le plan du bureau | d'accord |
+| Mitarbeiter, Stunden | en haut 128:00 avec le minimum de 8 h ; total 465:00 et barres sans, sans le dire | réparé : « dazu 8-h-Minimum » au total et aux barres. Aucun nombre n'a changé |
+
+Un seul compte Mitarbeiter existe dans le banc. Pas comparés : les instruments Wirkung, Ziel et Absicherung chez Wily (aucune question ne les demande en nombre), et le téléphone à 390 pour les quatre nouvelles réponses.

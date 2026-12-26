@@ -321,3 +321,12 @@ Sortie de secours sans Leitstand, pas essayée et sans la fin du 67 : `95aacd489
 `ce4c3c802306ab856145490825f56d9116697ae2`, donné à COORD. orte, tafel-finger, test-62 et test-93 n'ont rougi que sous charge ; verts seuls trois fois sur trois (les deux bancs aussi avec deux files). Une moitié de vitest avait perdu des processus par manque de mémoire : rejouée entière.
 **Train d'après** : app `55eb08226631f9f3a380f335038fb6b440672e81` (`c4/stadt-naechster-1226`), page `e0827a2772a0a7be45e2a65ab95d552b7672a07d` (`c4/seite-kontrolle-pm-1224`). Pas essayé. Manque : les noms des bâtiments (JUMEAU-1), puis série à 1440 (moi), 390 (JUMEAU-2), film trois passages (JUMEAU-1), nombres pour 15 profils (SMART-2).
 Pour ajouter un lot : fusionner sans commettre dans l'arbre de l'app et celui de la page, puis `outils/LOTS-VILLE/vereinen.sh "<titre>"`.
+
+
+## Partie 17 : 26.12., 16:35 à 17:45 — le 68 final est vert, le train du Leitstand est réuni et gelé
+
+**Train 68 : `af7aa2909ed2127fc053256899c6e25675ffd3a6` (c4/zug68-mit-67b-1226), VERT, donné à COORD à 17:45.** Il contient le 67b, le 67c, la réparation des trois plans (S5), la carte « Ketten » (`faul` au lieu de `lazy` nu) et les listes 331219de796. Preuves : construction ; `ziel-nachweise-1226.mjs` Chefin et Einsatzleitung, 1440 et 390 ; dix bancs à 0 ; Wily 12 578, 0 rouge ; code voisin 4 844 ; démarrage, Team, Smart 1 584 verts et 5 rouges de listes, réparés dans 2fb70a3f31b (pour le 69). Série `outils/LOTS-VILLE/end68.sh`.
+- live-stadt et tafel-finger n'étaient rouges que sous charge. live-stadt note maintenant l'heure du film dans la ville, toutes les 20 ms ; limite inchangée.
+- Dans un journal vitest « dot », ne pas chercher la lettre x : les avertissements en contiennent. Lire les totaux.
+
+**Train du Leitstand (gelé, rien n'entre sauf un vrai rouge) : page `30a833949b79bfb95c6a211906605f115c442d87` (c4/seite-kontrolle-pm-1224), app `32ee7fc057b53cc99be95c6d3a9749fb45bc4ce4` (c4/stadt-naechster-1226).** Contient le 68 final, SMART-2, SMART-4, MA-TELEFON, JUMEAU-1, 2 et 3. En cours : série de la page à 1440 (`outils/LOTS-VILLE/leit2.sh`) ; 390 et 360 chez JUMEAU-2 ; film chez JUMEAU-1 ; vitest en trois : LOTS-RESTES 1/3, JUMEAU-1 2/3, LOTS-VILLE 3/3. Ensuite : dix bancs, images à 1440, 390 et 360 pour le Chef. « in Gefahr » peut baisser aussi clé éteinte (ohne Sperre kein Blockieren) : voulu par COORD.
