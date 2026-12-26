@@ -45,8 +45,8 @@ function stundenUmbuchen({ P, O, T }, q, drole) {
   return { kopf: `Stunden von ${P[0]} kann ich nicht auf eine andere Baustelle buchen`, mehr: ["An den Stunden ist nichts geändert."], frage: "Was soll ich tun?", chips: [...(drole === "lohn" ? [] : [chip("Lohnbuchhaltung bitten", `Schreib der Lohnbuchhaltung: Bitte Stunden von ${P[0]}${T.length ? ` vom ${anzeigeTag(T[0])}` : ""} auf ${O[0]} umbuchen. Gesagt war: ${roh1(q)}`)]), aufgabe(roh1(q))] };
 }
 /** « in der ersten Januarwoche » → die KW : die n-te Woche, die im Monat mit einem Montag beginnt. */
-function monatsWoche(q, o) {
-  const m = new RegExp(`(?:in\\s+)?(?:der\\s+|die\\s+)?(erste|zweite|dritte|vierte|letzte)[nr]?\\s+(${MON.join("|")})\\s?-?woche(?!\\p{L})`, "iu").exec(q); if (!m) return null; const mo = MON.indexOf(m[2].toLowerCase()) + 1, heute = berlinTag(o.jetzt || new Date()), j = +heute.slice(0, 4) + (mo < +heute.slice(5, 7) ? 1 : 0), k = `${j}-${String(mo).padStart(2, "0")}`, l = [];
+export function monatsWoche(q, o) {
+  const m = new RegExp(`(?:(?:in|für)\\s+)?(?:der\\s+|die\\s+)?(erste|zweite|dritte|vierte|letzte)[nr]?\\s+(${MON.join("|")})\\s?-?woche(?!\\p{L})`, "iu").exec(q); if (!m) return null; const mo = MON.indexOf(m[2].toLowerCase()) + 1, heute = berlinTag(o.jetzt || new Date()), j = +heute.slice(0, 4) + (mo < +heute.slice(5, 7) ? 1 : 0), k = `${j}-${String(mo).padStart(2, "0")}`, l = [];
   for (let i = 1; i < 32; i += 1) { const d = new Date(Date.UTC(j, mo - 1, i, 12)); if (d.getUTCMonth() === mo - 1 && d.getUTCDay() === 1) l.push(d); } const w = /letzte/iu.test(m[1]) ? l.at(-1) : l[["erste", "zweite", "dritte", "vierte"].indexOf(m[1].toLowerCase())]; if (!w || !k) return null; return q.replace(m[0], `in KW ${isoWeek(w)}`).replace(/\s+/gu, " ");
 }
 /** Was die App nicht führt : gesagt, mit dem, was geht. */
