@@ -1,0 +1,1 @@
+import { appBauen } from "/tmp/claude-0/s/419036702540/scratchpad/w58/scripts/planspiel-abnahme-1222/bank.mjs"; console.log(appBauen({ dist: "/tmp/claude-0/s/419036702540/scratchpad/dist58", neu: true }));

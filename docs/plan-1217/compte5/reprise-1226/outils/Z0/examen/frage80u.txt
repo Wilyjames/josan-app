@@ -1,0 +1,40 @@
+chefin|frage|Wer arbeitet morgen, und auf welcher Baustelle?|Welche Mitarbeiter sind am Freitag, 25.12.2026 eingeteilt, und auf welcher Baustelle jeweils?|tag
+einsatzleiter|frage|wer is mo frei|Welche Mitarbeiter sind am Montag, 28.12.2026 nicht eingeteilt und nicht abwesend, also verfügbar?|tag
+einsatzleiter|frage|Wann geht es am Montag auf den Baustellen los?|Um wie viel Uhr beginnen die Schichten am Montag, 28.12.2026 auf den einzelnen Baustellen?|tag
+chefin|frage|wieviel leute ham wir heut draussen ghabt|Wie viele Mitarbeiter haben am Donnerstag, 24.12.2026 gearbeitet?|tag
+einsatzleiter|frage|Wo fehlen mir nächste Woche noch Leute?|Welche Schichten in der KW 53 (28.12.2026 bis 03.01.2027) sind noch nicht voll besetzt, und wie viele Leute fehlen jeweils?|tag
+chefin|frage|wer hat an silvester schicht|Welche Mitarbeiter sind am Donnerstag, 31.12.2026 (Silvester) eingeteilt, und auf welcher Baustelle?|tag
+einsatzleiter|frage|di nacht wer is da alles drin|Welche Mitarbeiter sind in der Nachtschicht von Dienstag, 29.12.2026 auf Mittwoch, 30.12.2026 eingeteilt?|tag
+chefin|frage|Wer ist heute krank gemeldet?|Welche Mitarbeiter sind am Donnerstag, 24.12.2026 krankgemeldet?|tag
+einsatzleiter|frage|wer hat sich heut ned eingstempelt obwohl er schicht ghabt hat|Welche Mitarbeiter waren am Donnerstag, 24.12.2026 eingeteilt, haben sich aber nicht zur Arbeit angemeldet?|tag
+chefin|frage|Wie viele Stunden haben wir letzte Woche insgesamt gearbeitet?|Wie viele Arbeitsstunden haben alle Mitarbeiter zusammen in der KW 51 (14.12. bis 20.12.2026) geleistet?|tag
+chefin|frage|Wie viele Urlaubstage hat Alba noch übrig?|Wie viele Resturlaubstage hat Alba Testmann am Donnerstag, 24.12.2026 für das Jahr 2026 noch?|person
+einsatzleiter|frage|piet wo is der nächste woch|Auf welchen Baustellen und an welchen Tagen ist Piet Entwurf in der KW 53 (28.12.2026 bis 03.01.2027) eingeteilt?|person
+chefin|frage|bruno std dez bis jetz|Wie viele Stunden hat Bruno Probst-Probe vom 01.12.2026 bis zum 24.12.2026 gearbeitet?|person
+einsatzleiter|frage|Wie lautet die Handynummer von Linus?|Welche Telefonnummer ist für Linus Tannreich hinterlegt?|person
+chefin|frage|sverre bis wann krank|Bis zu welchem Datum ist Sverre Morgental krankgemeldet?|person
+chefin|frage|Wie viele Überstunden hat Elif auf dem Konto?|Wie viele Überstunden hat Elif Übungsberg am Donnerstag, 24.12.2026 auf dem Arbeitszeitkonto?|person
+einsatzleiter|frage|wem läuft im jan der schein ab|Bei welchen Mitarbeitern läuft im Januar 2027 (01.01. bis 31.01.2027) eine Qualifikation oder ein Nachweis ab?|person
+einsatzleiter|frage|Wer steht am Dienstag in Musterstadt auf der Baustelle?|Welche Mitarbeiter sind am Dienstag, 29.12.2026 auf der Baustelle Musterstadt Gbf eingeteilt?|baustelle
+chefin|frage|bis wann geht modellingen noch|Wie lautet das geplante Enddatum der Baustelle Modellingen Hbf?|baustelle
+einsatzleiter|frage|Wie ist die genaue Adresse von der Baustelle in Probeheim?|Welche Adresse oder welcher Treffpunkt ist für die Baustelle Probeheim Strecke hinterlegt?|baustelle
+chefin|frage|Welche Baustellen laufen zurzeit?|Welche Baustellen sind am Donnerstag, 24.12.2026 aktiv?|baustelle
+einsatzleiter|frage|testdorf ansprechparter vom kunde wer is des + nr|Wer ist der Ansprechpartner des Kunden für die Baustelle Testdorf BÜ, und wie lautet seine Telefonnummer?|baustelle
+chefin|frage|Welche Baustellen fangen im Januar neu an?|Welche Baustellen beginnen im Januar 2027 (01.01. bis 31.01.2027), und an welchem Datum?|baustelle
+einsatzleiter|frage|beispielhausen offne mängel??|Welche Mängel sind auf der Baustelle Beispielhausen Bf am Donnerstag, 24.12.2026 noch offen?|baustelle
+chefin|frage|Welche Rechnungen sind noch nicht bezahlt?|Welche Rechnungen sind am Donnerstag, 24.12.2026 noch offen, und wie hoch sind die Beträge?|geld
+chefin|frage|wer is mit zahlen im verzug|Welche Kunden haben am Donnerstag, 24.12.2026 überfällige Rechnungen, und über welche Beträge?|geld
+chefin|frage|umsatz dez bisher|Wie hoch ist der Umsatz vom 01.12.2026 bis zum 24.12.2026?|geld
+chefin|frage|Wie viel schuldet uns die FSG im Moment?|Wie hoch ist die Summe der offenen Rechnungen des Kunden FSG am Donnerstag, 24.12.2026?|geld
+chefin|frage|was muss noch in rechnung gstellt werden von nov|Welche Leistungen aus dem November 2026 (01.11. bis 30.11.2026) sind bis zum 24.12.2026 noch nicht abgerechnet?|geld
+chefin|frage|Hat InfraGo die letzte Rechnung schon bezahlt?|Ist die letzte an den Kunden InfraGo gestellte Rechnung am Donnerstag, 24.12.2026 bezahlt, und wann ging das Geld ein?|geld
+chefin|frage|löhne nov gesamt wieviel warn das|Wie hoch waren die Löhne aller Mitarbeiter zusammen im November 2026 (01.11. bis 30.11.2026)?|geld
+einsatzleiter|frage|Wer hat gerade den Bus 6?|Welcher Mitarbeiter nutzt Bus 6 (XX-UE 105) am Donnerstag, 24.12.2026?|fahrzeug
+chefin|frage|welche autos sin grad kaputt|Welche Fahrzeuge sind am Donnerstag, 24.12.2026 defekt oder in der Werkstatt?|fahrzeug
+einsatzleiter|frage|kombi 3 mo noch frei?|Ist Kombi 3 (XX-UE 102) am Montag, 28.12.2026 noch keiner Fahrt und keinem Mitarbeiter zugeteilt?|fahrzeug
+chefin|frage|Bei welchen Fahrzeugen ist demnächst der TÜV fällig?|Bei welchen Fahrzeugen läuft die Hauptuntersuchung (TÜV) nach dem 24.12.2026 als Nächstes ab, und an welchem Datum?|fahrzeug
+chefin|frage|Welche Urlaubsanträge muss ich noch entscheiden?|Welche Urlaubsanträge sind am Donnerstag, 24.12.2026 noch offen, von wem und für welchen Zeitraum?|gemischt
+einsatzleiter|frage|haus übungsblick wer pennt da grad|Welche Mitarbeiter wohnen am Donnerstag, 24.12.2026 in der Unterkunft Haus Übungsblick?|gemischt
+chefin|frage|wer hat alles urlaub im jan|Welche Mitarbeiter haben im Januar 2027 (01.01. bis 31.01.2027) genehmigten Urlaub, und an welchen Tagen?|gemischt
+einsatzleiter|frage|Welche Aufgaben sind bei mir noch offen?|Welche Aufgaben des fragenden Einsatzleiters sind am Donnerstag, 24.12.2026 noch nicht erledigt?|gemischt
+chefin|frage|wieviel betten sin noch frei u wo|Wie viele Betten sind am Donnerstag, 24.12.2026 in den Unterkünften frei, und in welchen?|gemischt

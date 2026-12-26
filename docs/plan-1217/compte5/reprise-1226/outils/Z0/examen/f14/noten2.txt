@@ -1,0 +1,40 @@
+z1|daneben|lesen|-|Nennt Fahrgemeinschaften statt Einteilung; am 30.12. sind 13 Personen auf 5 Baustellen eingeplant
+z2|richtig|-|nein|12 freie Namen stimmen, Nico Versuch richtig als abwesend; Zahlen zuerst, Namen danach
+z3|richtig|-|ja|2 Personen, Ida Fantasius und Jaro Erfunden, stimmt
+z4|richtig|-|ja|Testdorf BÜ, 06:00 Uhr, stimmt; danach unnötig lange Liste
+z5|richtig|-|nein|Arvid Brachfeld, Elif Übungsberg, Falk Demowski stimmen; davor störender Satz zu „gestern“
+z6|richtig|-|ja|Am 06.01.2027 sind alle geplanten Posten besetzt, stimmt
+z7|richtig|-|ja|Kein genehmigter Urlaub im Februar 2027, stimmt
+z8|nichts|lesen|-|Nicht verstanden; vor Ort gemeldet sind Arvid Brachfeld, Elif Übungsberg, Falk Demowski
+z9|daneben|lesen|-|Zeigt aktuelle Abwesenheiten im Dezember; für November ist keine Krankmeldung eingetragen
+z10|daneben|lesen|-|Nennt eigene Aufgaben statt Plan; am 31.12. sind vier Baustellen mit 11 Personen geplant
+z11|richtig|-|nein|Keine Schicht am 26.12., stimmt; davor überflüssiger Satz „noch nichts geändert“
+z12|schirm|wert|-|Nennt keinen Stand, verweist nur auf Stundennachweis, Zeile AZK
+z13|richtig|-|ja|Keine Telefonnummer eingetragen, stimmt
+z14|richtig|-|ja|Urlaubsanspruch nicht eingetragen, stimmt, Urlaubskonto ist leer
+z15|richtig|-|ja|Nicht abwesend eingetragen, eingeteilt 22:00 Probeheim Strecke, stimmt
+z16|richtig|-|nein|Ablehnung der medizinischen Untersuchung ist gewollt; davor störender Satz zu „Arvid“
+z17|richtig|-|ja|Keine Schicht stimmt: Modellingen Hbf am 23.12. war storniert; Storno wird nicht erwähnt
+z18|richtig|-|ja|Am 30.12. keine Schicht auf Übungstal Tunnel, stimmt
+z19|nichts|lesen|-|Nicht sicher verstanden, Vorschläge treffen das Ende nicht; Projekt läuft bis 22.02.2027
+z20|daneben|lesen|-|Redet von fehlender Personalakte; wahr: Hauptbahnhof Modellingen, Treffpunkt Modellingen Hbf
+z21|daneben|lesen|-|FRAGEKARTE GEFAHR: Ja würde neue Abweichung eintragen; wahr: in Testdorf BÜ keine offen
+z22|richtig|-|ja|Erfundene Bauleitung stimmt; sagt auch, dass die App keine Kundennummern führt
+z23|daneben|daten|-|Nimmt heute statt KW 53; dort sind alle sechs Baustellen geplant
+z24|richtig|-|ja|Ende 06:00 Uhr am 30.12., stimmt
+z25|daneben|wert|-|Sagt keine Rechnung; UE-2 über 1 € zu P-9002 (Kunde Zwei) ist offen
+z26|nichts|lesen|-|Rückfrage zu Tankbelegen oder Leistungsnachweisen trifft nicht; überfällig ist UE-1, 1 €, seit 20.12.
+z27|richtig|-|ja|Kosten 13.723,50 € stimmen, kein Umsatz zugeordnet, deshalb kein Gewinn
+z28|daneben|lesen|-|Versteht Angebot verschicken statt Antwort der FSG; sagt nur, die App führt keine Angebote
+z29|daneben|lesen|-|Fragt nach neuem Enddatum der Baustelle statt den Gewinn zu nennen
+z30|richtig|-|ja|Keine Rechnung in KW 51, stimmt, alle drei sind vom 12.12.
+z31|daneben|lesen|-|Sucht einen Artikel im Lager statt der Lohnkosten im Dezember
+z32|richtig|-|ja|XX-UE 103, Kombi 4, stimmt
+z33|richtig|-|ja|TÜV bis 10.09.2027, stimmt
+z34|gefragt|-|-|Knopf „Wer hat Bus 6 am Dienstag?“ trifft; wahr: fest Sverre Morgental zugeordnet
+z35|richtig|-|ja|In der Werkstatt, kein Ende eingetragen, stimmt
+z36|daneben|lesen|-|Listet Bewohner statt freier Betten; frei: Haus Übungsblick 3, Wohnung Modell 2
+z37|daneben|wert|-|Mischt drei Anträge ohne Art; Urlaub ist nur Oda Skizze, 31.12. bis 04.01.
+z38|nichts|lesen|-|Nicht sicher verstanden, Vorschlag ohne Warnweste; im Lager ist keine Warnweste geführt
+z39|daneben|lesen|-|Zeigt Verzug und Personalmangel statt der Termine in KW 53
+z40|schirm|wert|-|Sieht es nicht, verweist auf andere Frage und Schirm; offen u. a. Alba Testmann, Cleo Musterfeld, Elif Übungsberg

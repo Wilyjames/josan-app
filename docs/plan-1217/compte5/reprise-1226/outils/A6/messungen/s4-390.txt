@@ -1,0 +1,81 @@
+== 390 lohn frisch
+  Berechnete Fälle 0 → Das lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird. ¦ Dafür ist nichts offen. ¦ Wochenplan öffnen
+  Fehlt in den nächsten Tagen nicht gelesen → Was in den nächsten Tagen fehlen wird, bevor es fehlt. ¦ Monatsabschluss: noch nicht geprüft ¦ Monat öffnen
+  Deine offenen Aufträge an Wily 0 → Wily versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja. ¦ Dafür ist nichts offen. ¦ Wily fragen
+  Aus früheren Fehlern 0 → Was beim letzten Mal schiefging, kommt bei der Planung wieder hoch. ¦ Dafür ist nichts offen. ¦ Baustellen-Postfach öffnen
+  Deine ganze Liste 5 → Der Teil der Arbeit, den dein Profil lösen kann — mit Verantwortlichem, Frist und Abschlussbedingung. ¦ Fehlende Tankbelege: 2 · › ¦ Tankanfragen: 2 · › ¦ Eine Abwesenheit ist nicht geklärt · › ¦ Offene Zusagen: 2 · › ¦ Nachweise des Ersatzes prüfen (Führerschein, Schulungen) · Krankmeldung oder Absage: Ersatz und Folgen · ›
+  Laufende Abläufe 1 → Ein Ja löst die ganze Folge aus: Ersatz, Information, Dokumente, Unterkunft, Fahrt. ¦ Nachweise des Ersatzes prüfen (Führerschein, Schulungen) · Krankmeldung oder Absage: Ersatz und Folgen · ›
+  Für die nächste Prüfung 0 → Was ein Prüfer morgen finden würde — und ob eine Maßnahme wirklich gewirkt hat. ¦ Dafür ist nichts offen. ¦ Abweichungen & Maßnahmen öffnen
+  ALT DA: 0  ZIEL Monatsabschluss zum geplanten DatumDas ist noch nicht geprüft. · Hebel: Ist-Zeit „Freigeben“ · Monat schließennoch ohne Zahl | Monatsabschluss zum geplanten DatumDas ist noch nicht geprüft. · Hebel: Ist-Zeit „Freigeben“ · Monat schließen | Keine Ist-Zeit am Wochenende ohne FreigabeFrist: bis Wochenende · Hebel: Ist-Zeit „Freigeben“erreicht | Keine Ist-Zeit am Wochenende ohne FreigabeFrist: bis Wochenende · Hebel: Ist-Zeit „Freigeben“
+KNOPF true
+  PRÜFASSISTENT im Bild [
+  314,
+  844,
+  'PRÜFASSISTENT · Dezember 2026 ⚠ 132 schwere Punkte offen Assistent Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“): 132 Kein Stundensatz hinterlegt 24 Schichten sind nicht bestätigt 15 Ist-Zeiten sind nicht entschieden 2 Tankbelege fehlen 45 Leistungsnachwei'
+]
+/lohnauto
+/lage
+== 390 lohn nach dem Monat
+  Berechnete Fälle 0 → Das lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird. ¦ Dafür ist nichts offen. ¦ Wochenplan öffnen
+  Fehlt in den nächsten Tagen 1 → Was in den nächsten Tagen fehlen wird, bevor es fehlt. ¦ Der Monat lässt sich noch nicht abschließen · ›
+  Deine offenen Aufträge an Wily 0 → Wily versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja. ¦ Dafür ist nichts offen. ¦ Wily fragen
+  Aus früheren Fehlern 0 → Was beim letzten Mal schiefging, kommt bei der Planung wieder hoch. ¦ Dafür ist nichts offen. ¦ Baustellen-Postfach öffnen
+  Deine ganze Liste 6 → Der Teil der Arbeit, den dein Profil lösen kann — mit Verantwortlichem, Frist und Abschlussbedingung. ¦ Fehlende Tankbelege: 2 · › ¦ Tankanfragen: 2 · › ¦ Der Monat lässt sich noch nicht abschließen · › ¦ Eine Abwesenheit ist nicht geklärt · › ¦ Offene Zusagen: 2 · › ¦ Alle zeigen (6)
+  Laufende Abläufe 1 → Ein Ja löst die ganze Folge aus: Ersatz, Information, Dokumente, Unterkunft, Fahrt. ¦ Nachweise des Ersatzes prüfen (Führerschein, Schulungen) · Krankmeldung oder Absage: Ersatz und Folgen · ›
+  Für die nächste Prüfung 0 → Was ein Prüfer morgen finden würde — und ob eine Maßnahme wirklich gewirkt hat. ¦ Dafür ist nichts offen. ¦ Abweichungen & Maßnahmen öffnen
+  ALT DA: 0  ZIEL Monatsabschluss zum geplanten DatumHebel: Ist-Zeit „Freigeben“ · Monat schließen1 Fall | Monatsabschluss zum geplanten DatumHebel: Ist-Zeit „Freigeben“ · Monat schließen | Keine Ist-Zeit am Wochenende ohne FreigabeFrist: bis Wochenende · Hebel: Ist-Zeit „Freigeben“erreicht | Keine Ist-Zeit am Wochenende ohne FreigabeFrist: bis Wochenende · Hebel: Ist-Zeit „Freigeben“
+  LEER zwilling Wochenplan öffnen => /plan/kw52-2026
+  LEER erfahrung Baustellen-Postfach öffnen => /postfach
+  LEER kette null => /lage
+  LEER radar Abweichungen & Maßnahmen öffnen => /abweichungen
+KOMPASS 6 gleiche: 0
+    Fehlende Tankbelege: 2 · ›
+    Tankanfragen: 2 · ›
+    Der Monat lässt sich noch nicht abschließen · ›
+    Eine Abwesenheit ist nicht geklärt · ›
+    Offene Zusagen: 2 · ›
+    Nachweise des Ersatzes prüfen (Führerschein, Schulungen) · Krankmeldung oder Absage: Ersatz und Folgen · ›
+  KLICK Monat | Der Monat lässt sich noch nicht abschließen› => /lohnauto ☰ Lohn (automatisch) 1 ‹ Lohn & Gehalt ☆ 🔗 Lohn & Gehalt Lohn (automatisch) Lohn-Monat Lohnabrechnungen Stundenlöhne Zwilling · Lohn Nur der Fortschritt: was die Freigabe blockiert. Keine Rechnung, kein Lohnbetrag. Punkt wartet 1 dringend Zuerst: Dezember 2026: 132 schwere Punkte verhindern den Abschluss Was hier ansteht (1) Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro 📥 Postfach Abzüge Klärung Konditionen Einstellungen AZK-Einstellungen PRÜFASSISTENT · Dezember 2026 ⚠ 132 schwere Punkte offen Assistent Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“): 132 Kein Stundensatz hinterlegt 24 Schichten sind nicht bestätigt 15 Ist-Zeiten sind nicht entschieden 2 Tankbelege fehlen 45 Leistungsnachweise fehlen oder sind nicht angenommen 7 Schichten sind ohne Feststellung der Durchführung Vorschau Monatsende: 31.12.2026. Noch zu klären, sonst lässt sich d
+== 390 chefin frisch
+  Berechnete Fälle 0 → Das lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird. ¦ Dafür ist nichts offen. ¦ Projekte & Nachträge öffnen
+  Fehlt in den nächsten Tagen 61 → Was in den nächsten Tagen fehlen wird, bevor es fehlt. ¦ 2 Nachweise laufen ab · Probeheim Strecke, Musterstadt Gbf · › ¦ Der Führerschein eines Fahrers ist am Schichttag nicht gültig · Joris Fernbach · › ¦ 54 Nachweise fehlen, 8 für heute · Übungstal Tunnel und 5 weitere Baustellen · › ¦ Ein Nachweis ist abgelaufen, eine Schicht ist geplant · Probeheim Strecke · Mo 28.12.2026 · › ¦ Der TÜV eines Fahrzeugs ist abgelaufen · XX-UE 101 · › ¦ Alle zeigen (7)
+  Deine offenen Aufträge an Wily 0 → Wily versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja. ¦ Dafür ist nichts offen. ¦ Wily fragen
+  Aus früheren Fehlern 0 → Was beim letzten Mal schiefging, kommt bei der Planung wieder hoch. ¦ Dafür ist nichts offen. ¦ Projekte & Nachträge öffnen
+  Deine ganze Liste 108 → Der Teil der Arbeit, den dein Profil lösen kann — mit Verantwortlichem, Frist und Abschlussbedingung. ¦ 2 Nachweise laufen ab · Probeheim Strecke, Musterstadt Gbf · › ¦ Der Führerschein eines Fahrers ist am Schichttag nicht gültig · Joris Fernbach · › ¦ Einer Person fehlt ein gültiger Nachweis · › ¦ Bestätigte Schichten ohne Leistungsnachweis: 7 · Beispielhausen Bf und 2 weitere Baustellen · › ¦ 54 Nachweise fehlen, 8 für heute · Übungstal Tunnel und 5 weitere Baustellen · › ¦ Alle zeigen (24)
+  Laufende Abläufe 0 → Ein Ja löst die ganze Folge aus: Ersatz, Information, Dokumente, Unterkunft, Fahrt. ¦ Dafür ist nichts offen. ¦ Abwesenheiten öffnen
+  Für die nächste Prüfung 1 → Was ein Prüfer morgen finden würde — und ob eine Maßnahme wirklich gewirkt hat. ¦ Eine Abweichung ist noch nicht bewertet · Absperrung unvollständig (Übung) · ›
+  ALT DA: 0  ZIEL 
+  LEER zwilling Projekte & Nachträge öffnen => /projekte
+  LEER erfahrung Projekte & Nachträge öffnen => /projekte
+  LEER kette Abwesenheiten öffnen => /abwesenheiten
+  LEER radar null => /lage
+KOMPASS 24 gleiche: 0
+    2 Nachweise laufen ab · Probeheim Strecke, Musterstadt Gbf · ›
+    Der Führerschein eines Fahrers ist am Schichttag nicht gültig · Joris Fernbach · ›
+    Einer Person fehlt ein gültiger Nachweis · ›
+    Bestätigte Schichten ohne Leistungsnachweis: 7 · Beispielhausen Bf und 2 weitere Baustellen · ›
+    54 Nachweise fehlen, 8 für heute · Übungstal Tunnel und 5 weitere Baustellen · ›
+    Ein Nachweis ist abgelaufen, eine Schicht ist geplant · Probeheim Strecke · Mo 28.12.2026 · ›
+    Für einen Einsatz fehlt ein passendes Fahrzeug · Beispielhausen Bf · Mo 28.12.2026 · ›
+    Der TÜV eines Fahrzeugs ist abgelaufen · XX-UE 101 · ›
+    Der TÜV eines Fahrzeugs läuft bald ab · XX-UE 102 · ›
+    Eine Abweichung ist noch nicht bewertet · Absperrung unvollständig (Übung) · ›
+    Fehlende Rechnungen: 73 · Modellingen Hbf und 5 weitere Baustellen · ›
+    Eine Rechnung ist nicht bezahlt · Musterstadt Gbf · ›
+    Fehlende Tankbelege: 2 · ›
+    Tankanfragen: 2 · ›
+    Leistungsnachweise zu prüfen: 4 · Beispielhausen Bf, Modellingen Hbf · ›
+    Das bestellte Budget ist fast verbraucht · Projekt Übung Zwei · Los P-9002 · ›
+    Stunden ohne LV-Position: 4 · Projekt Übung Eins und 2 weitere · ›
+    Ein Schichttausch wartet auf deine Entscheidung · Fr 25.12.2026 · ›
+    Eine Abwesenheit ist nicht geklärt · ›
+    3 Artikel fast aufgebraucht · Rottenwarngerät (Übung) und 2 weitere Artikel · ›
+    Offene Zusagen: 2 · ›
+    Fehlende Rechte: 5 · p-rolle-teamleiter und 3 weitere Personen · ›
+    Fast alles ist abgerufen · Projekt Übung Zwei, Los P-9002 · ›
+    Ein Nachweis läuft vor einer geplanten Schicht ab · Musterstadt Gbf · Di 05.01.2027 · ›
+  KLICK Nachweise fehlen | 54 Nachweise fehlen, 8 für heuteÜbungstal Tunnel und 5 weitere Baustellen› => /dokumente ☰ Dokumente & Befähigungen 12 ‹ Personal ☆ 🔗 Personal Dokumente & Befähigungen Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen Zwilling · Pflichten · Nachweise Nachweise gegen den künftigen Plan geprüft, bevor sie ablaufen. Prognose: 2 Nachweise laufen vor 12 geplanten Schichten ab · ab 28.12. Punkte warten 59 dringend Stunden im Spiel 120 Std. für 58 von 59 Punkten Zuerst: Nachweis fehlt für einen Einsatz Was hier ansteht (59) Was wäre wenn? Zwilling · Nachweise 12 Schichten hängen an Nachweisen, die bis dahin nicht gelten Jeder Nachweis gegen den Tag seiner Schicht und deren Funktion — dieselbe Prüfung wie bei der Einplanung. Falk Demowski öffnen 12 Schichten gefährdet 2 Personen betroffen 0 Kontrolle offen Mo 28.12. 8 Schichten Falk Demowski · SiPo-Schein (Übung) abgelaufen seit 21.12.2026 — Schicht Mo 28.12. Warum? Di 05.01. 4 Schichten Bruno Probst-Probe ·
+  KLICK abgerufen | Fast alles ist abgerufenProjekt Übung Zwei, Los P-9002› => /projekte ☰ Projekte & Nachträge 12 ‹ Projekte ☆ 🔗 Projekte Projekte & Nachträge Baustellen-Register Preiskatalog LN-Versand (E-Mail) Dokumentation Zwilling · Projekte LV-Hülle bis zum Ende der Baustelle vorhergesagt; Nachtrag rechtzeitig; Funktion außerhalb des LV schon beim Planen. Prognose: kein LV-Budget läuft vor Projektende aus Punkte warten 5 wichtig Stunden im Spiel 0 Std. keine Schicht hängt daran Zuerst: Leistungsverzeichnis fast aufgebraucht — Nachtrag prüfen Was hier ansteht (5) Was wäre wenn? Zwilling · Projekte 3 Projekte reichen mit der LV-Hülle nicht bis zum Ende LV-Hülle bis zum Ende der Baustelle vorhergesagt (gemessene Stunden, hochgerechnet), Nachtrag rechtzeitig, Funktionen außerhalb des LV schon beim Planen (nächste 4 Wochen). Projekt Übung Eins öffnen 3 Hülle reicht nicht · 3 von 3 gemessen 3 Nachtrag vorbereiten · 3 von 3 gemessen 4 Funktionen außerhalb LV (je Projekt) · 3
+  KLICK Budget | Das bestellte Budget ist fast verbrauchtProjekt Übung Zwei · Los P-9002› => /projekte ☰ Projekte & Nachträge 12 ‹ Projekte ☆ 🔗 Projekte Projekte & Nachträge Baustellen-Register Preiskatalog LN-Versand (E-Mail) Dokumentation Zwilling · Projekte LV-Hülle bis zum Ende der Baustelle vorhergesagt; Nachtrag rechtzeitig; Funktion außerhalb des LV schon beim Planen. Prognose: kein LV-Budget läuft vor Projektende aus Punkte warten 5 wichtig Stunden im Spiel 0 Std. keine Schicht hängt daran Zuerst: Leistungsverzeichnis fast aufgebraucht — Nachtrag prüfen Was hier ansteht (5) Was wäre wenn? Zwilling · Projekte 3 Projekte reichen mit der LV-Hülle nicht bis zum Ende LV-Hülle bis zum Ende der Baustelle vorhergesagt (gemessene Stunden, hochgerechnet), Nachtrag rechtzeitig, Funktionen außerhalb des LV schon beim Planen (nächste 4 Wochen). Projekt Übung Eins öffnen 3 Hülle reicht nicht · 3 von 3 gemessen 3 Nachtrag vorbereiten · 3 von 3 gemessen 4 Funktionen außerhalb LV (je Projekt) · 3
+  KLICK Geleistete Stunden | null => /lage ☰ Lage 12 ‹ Cockpit ☆ 🔗 Cockpit Lage Wily Entscheidungen Guten Tag, P-Rolle-Chefin Schön, dass du da bist. Weiterhin einen guten Tag. Samstag, 26.12.2026 KW 52 1 Schein von 1 Person ist am 21.12. abgelaufen. Dazu endet 1 Schein am 04.01. 2 von ihnen stehen in den nächsten 7 Tagen im Plan. Ein neuer Schein liegt noch nicht vor. Schon gefragt: 2 von 2 Personen. Dokumente öffnen Wer und welcher Schein (2) Kette der Stunde Jede beauftragte Stunde bis in die Bilanz Bis jetzt zählen nur beendete Schichten: 420 Std. beauftragt, 360 Std. bestätigt. Ganze Woche: 450 Std. beauftragt, 390 Std. bestätigt. 1 2 3 4 5 6 7 Engpass: 3. Bestätigt · 51,6 Std. unter dem Soll von „Bestätigt“ 1. Beauftragt 420 Std. 2. Geplant 405 Std. 3. Bestätigt 360 Std. 4. Durchgeführt 337,5 Std. 5. Nachgewiesen 202,5 Std. 6. Freigegeben 217,5 Std. 7. Bilanz ohne LV-Stunden Bilanz: Kein Auftrag dieser Woche hat Stunden im
+  KLICK Schritt nicht | null => /lage ☰ Lage 12 ‹ Cockpit ☆ 🔗 Cockpit Lage Wily Entscheidungen Guten Tag, P-Rolle-Chefin Schön, dass du da bist. Weiterhin einen guten Tag. Samstag, 26.12.2026 KW 52 1 Schein von 1 Person ist am 21.12. abgelaufen. Dazu endet 1 Schein am 04.01. 2 von ihnen stehen in den nächsten 7 Tagen im Plan. Ein neuer Schein liegt noch nicht vor. Schon gefragt: 2 von 2 Personen. Dokumente öffnen Wer und welcher Schein (2) Kette der Stunde Jede beauftragte Stunde bis in die Bilanz Bis jetzt zählen nur beendete Schichten: 420 Std. beauftragt, 360 Std. bestätigt. Ganze Woche: 450 Std. beauftragt, 390 Std. bestätigt. 1 2 3 4 5 6 7 Engpass: 3. Bestätigt · 51,6 Std. unter dem Soll von „Bestätigt“ 1. Beauftragt 420 Std. 2. Geplant 405 Std. 3. Bestätigt 360 Std. 4. Durchgeführt 337,5 Std. 5. Nachgewiesen 202,5 Std. 6. Freigegeben 217,5 Std. 7. Bilanz ohne LV-Stunden Bilanz: Kein Auftrag dieser Woche hat Stunden im

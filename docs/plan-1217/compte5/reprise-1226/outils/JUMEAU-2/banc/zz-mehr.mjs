@@ -1,0 +1,2 @@
+import { probe, mitD3 } from './lib.mjs';
+await probe('zz-mehr', process.argv[2], async T => { delete mitD3.ruhe; const lies = () => T.js(() => [document.documentElement.className, document.getElementById('rechts').innerHTML.replace(/<svg.*?<\/svg>/gs, '').slice(0, 900), !!document.getElementById('ruheMehr')]); mitD3.ruhe = true; await T.p.reload(); for (let i = 0; i < 6; i++) { await T.p.waitForTimeout(700); console.log(i, JSON.stringify(await lies())); } await T.js(() => kopf()); console.log('kopf', JSON.stringify(await lies())); });

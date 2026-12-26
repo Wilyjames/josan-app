@@ -1,0 +1,53 @@
+chefin|frage|is der joris eigentlich noch krank oder schafft der wieder|Ist Joris Fernbach am Donnerstag, 24.12.2026, noch krankgemeldet?|neu1
+chefin|frage|Hat bei uns seit Oktober jemand von sich aus gekündigt?|Welche Mitarbeiter haben seit dem 01.10.2026 selbst gekündigt?|neu2
+chefin|frage|wie viel geld is grad draußen, alle offenen rechnungen auf einen haufen|Wie hoch ist die Summe aller offenen Rechnungen am Donnerstag, 24.12.2026?|neu3
+chefin|frage|Mit welchem Kunden machen wir den größten Umsatz?|Welcher Kunde hat 2026 den höchsten Umsatz gebracht?|neu4
+chefin|auftrag|die gesa kriegt nen unbefristeten ab ersten februar, sag der verwaltung die solln den vertrag schreiben|Aufgabe an die Verwaltung: für Gesa Platzhalter einen unbefristeten Arbeitsvertrag ab Montag, 01.02.2027, vorbereiten.|neu5
+chefin|auftrag|Den Urlaub vom Falk im Januar lehne ich ab, da brauchen wir jeden Mann.|Den Urlaubsantrag von Falk Demowski für Januar 2027 ablehnen, Begründung: hoher Personalbedarf.|neu6
+chefin|auftrag|dem arvid sein vorschuss is ok von mir aus, aber nur die hälfte, zwohundert|Den Vorschussantrag von Arvid Brachfeld mit 200 Euro statt 400 Euro genehmigen.|neu7
+chefin|frage|Wann geht die Spätschicht im Tunnel morgen los?|Um wie viel Uhr beginnt am Freitag, 25.12.2026, die Spätschicht auf Übungstal Tunnel?|neu162
+chefin|frage|wann hat denn der falk das letzte mal für uns draußen gestanden|Wann war Falk Demowski zuletzt zu einer Schicht eingeteilt?|neu165
+chefin|frage|wo treibt sich der bruno heut rum|Auf welcher Baustelle ist Bruno Probst-Probe am Donnerstag, 24.12.2026, eingeteilt?|neu169
+chefin|frage|wieviel mann ham mer silvester am laafe|Wie viele Mitarbeiter sind am Donnerstag, 31.12.2026, eingeteilt?|neu170
+chefin|frage|Welche unserer Leute stehen in diesem Augenblick am Gleis?|Welche Mitarbeiter arbeiten am Donnerstag, 24.12.2026, um 22:30 Uhr?|neu172
+chefin|frage|welcher tag nächste woche is am vollsten mit leut|An welchem Tag der KW 53 (28.12.2026 bis 03.01.2027) sind die meisten Mitarbeiter eingeteilt?|neu175
+chefin|frage|Wo legen wir in der ersten Januarwoche erstmals los?|Auf welchen Baustellen beginnt die Arbeit in der KW 1 (04.01. bis 10.01.2027) neu?|neu178
+chefin|frage|Bis zu welchem Tag ist Testdorf verplant?|Bis zu welchem Datum ist die Baustelle Testdorf BÜ im Einsatzplan?|neu180
+chefin|frage|Stehen Linus und Joris nächste Woche irgendwann auf derselben Baustelle?|An welchen Tagen der KW 53 (28.12.2026 bis 03.01.2027) sind Linus Tannreich und Joris Fernbach auf derselben Baustelle eingeteilt?|neu184
+chefin|frage|falk oder gesa, wer hat im dezember mehr gschafft|Wer hat im Dezember 2026 mehr Stunden, Falk Demowski oder Gesa Platzhalter?|neu185
+chefin|frage|Wie schaut der Plan zwischen den Jahren aus?|Welche Schichten stehen in der KW 53 (28.12.2026 bis 03.01.2027) im Einsatzplan?|neu188
+chefin|frage|Hat Alba zwischen Weihnachten und Neujahr mal einen Tag Ruhe, und wann?|An welchen Tagen von Sonntag, 27.12.2026, bis Donnerstag, 31.12.2026, hat Alba Testmann keine Schicht?|neu191
+chefin|frage|Wessen Dienst beginnt am zweiten Feiertag am frühesten?|Welcher Mitarbeiter hat am Samstag, 26.12.2026, den frühesten Schichtbeginn?|neu193
+chefin|frage|An welchen Januartagen ist Dario im Dienst?|An welchen Tagen im Januar 2027 ist Dario Beispiel eingeteilt?|neu197
+chefin|frage|Wie lange arbeitet Cleo ab Montag ohne freien Tag durch?|Wie viele Tage in Folge ist Cleo Musterfeld ab Montag, 28.12.2026, eingeteilt?|neu199
+chefin|frage|so übern daumen, wieviel leut ham mer am tag draußen im dezember|Wie viele Mitarbeiter waren im Dezember 2026 durchschnittlich pro Tag eingeteilt?|neu200
+chefin|frage|Wen trifft es über Neujahr mit der Nachtschicht?|Welche Mitarbeiter sind in der Nacht von Donnerstag, 31.12.2026, auf Freitag, 01.01.2027, in der Nachtschicht eingeteilt?|neu204
+chefin|frage|seit wann hocken mir eigentlich scho in probeheim|Seit welchem Datum arbeiten wir auf der Baustelle Probeheim Strecke?|neu207
+lnb|frage|wer hat den ln beispielhausen vom mittwoch unterschrieben|Wer hat den Leistungsnachweis Beispielhausen Bf vom Mittwoch, 23.12.2026, unterschrieben?|neu64
+lnb|frage|Wie viele Stunden stehen auf den Nachweisen für InfraGo im Dezember?|Wie viele Stunden umfassen die Leistungsnachweise für InfraGo im Dezember 2026?|neu65
+lnb|frage|steht der piet auf dem ln vom montag drauf obwohl der krank war|Ist Piet Entwurf im Leistungsnachweis vom Montag, 21.12.2026, aufgeführt, obwohl er krankgemeldet war?|neu66
+lnb|auftrag|die ln von musterstadt kw 51 sin geprüft, alle grün machen|Alle Leistungsnachweise Musterstadt Gbf der KW 51 (14.12. bis 20.12.2026) als geprüft markieren.|neu67
+lnb|auftrag|Erinnern Sie Kunde Drei an die fehlende Unterschrift auf dem Nachweis vom 17. Dezember.|Kunde Drei an die fehlende Unterschrift auf dem Leistungsnachweis vom Donnerstag, 17.12.2026, erinnern.|neu68
+lnb|auftrag|auf dem ln testdorf von sonntag fehlt der joris, nachtschicht acht stund, schreib den dazu|Im Leistungsnachweis Testdorf BÜ vom Sonntag, 20.12.2026, Joris Fernbach mit 8 Stunden Nachtschicht ergänzen.|neu69
+lnb|auftrag|gib die nachweise probeheim november rüber an die rechnung|Die Leistungsnachweise Probeheim Strecke vom November 2026 zur Abrechnung weitergeben.|neu70
+lnb|auftrag|sperr den kunden zwei, der zahlt nicht|-|u21
+projektmanager|frage|wie weit sind mir mit projekt zwei, prozentual|Wie hoch ist der Fertigstellungsgrad von Projekt Übung Zwei (P-9002) in Prozent?|neu43
+projektmanager|frage|Welche Aufträge haben noch keinen Bauleiter als Ansprechpartner?|Bei welchen Aufträgen fehlt der Ansprechpartner des Kunden (Bauleiter)?|neu44
+projektmanager|frage|hat der kunde den nachtrag bei projekt eins schon angenommen|Ist der Nachtrag zu Projekt Übung Eins (P-9001) vom Kunden schon angenommen?|neu45
+projektmanager|auftrag|häng den A-9005 an projekt drei dran, der is falsch zugeordnet|Den Auftrag A-9005 dem Projekt Übung Drei (P-9003) zuordnen.|neu46
+projektmanager|auftrag|Setzen Sie Auftrag A-9003 auf pausiert, der Kunde hat noch keine Sperrpause.|Den Auftrag A-9003 auf pausiert setzen, Grund: Der Kunde hat noch keine Sperrpause.|neu47
+projektmanager|auftrag|besprechung mit infrago am fünften januar um zehn, trag mir dat in kalender|Termin am Dienstag, 05.01.2027, um 10:00 Uhr anlegen: Besprechung mit InfraGo.|neu48
+projektmanager|auftrag|mach mol e angebot für fwd, achthundert stunde sipo ab märz|Ein Angebot für Fwd über 800 Stunden Sicherungsposten (100 SI) ab Montag, 01.03.2027, anlegen.|neu49
+lohn|frage|wie viel krankentage hat der dario in dem jahr schon voll wegen de sechs wochen|Wie viele Krankheitstage hat Dario Beispiel 2026, und ist die Grenze von sechs Wochen Lohnfortzahlung erreicht?|neu22
+lohn|frage|Zahlen wir Cleo noch Lohnfortzahlung oder ist schon die Krankenkasse dran?|Bekommt Cleo Musterfeld wegen Krankheit noch Lohnfortzahlung, oder zahlt bereits die Krankenkasse?|neu23
+lohn|frage|wer kriegt für heilig abend feiertagszuschlag alles|Welche Mitarbeiter bekommen für Donnerstag, 24.12.2026, einen Feiertagszuschlag?|neu24
+lohn|frage|Ist der Novemberlohn bei allen raus?|Ist der Lohn für November 2026 an alle Mitarbeiter ausgezahlt?|neu25
+lohn|auftrag|buch der alba die vier stund minus vom konto, des war a fehler, also gutschreibn|Alba Testmann 4 Stunden auf dem Arbeitszeitkonto gutschreiben, Grund: fehlerhafter Abzug.|neu26
+lohn|auftrag|Fahrgeld Elif Dezember, einhundertvierzig Kilometer, bitte mit abrechnen|Für Elif Übungsberg Fahrgeld über 140 km in der Lohnabrechnung Dezember 2026 berücksichtigen.|neu27
+lohn|auftrag|Schicken Sie Gesa ihre Abrechnung von September noch einmal zu.|Die Lohnabrechnung September 2026 erneut an Gesa Platzhalter senden.|neu28
+kraftstoff|frage|wer tankt bei uns immer so teuer|Welcher Fahrer hat 2026 den höchsten durchschnittlichen Literpreis getankt?|neu77
+kraftstoff|frage|Wie viele Liter sind letzte Woche in den Bus 5 gegangen?|Wie viele Liter wurden in der KW 51 (14.12. bis 20.12.2026) in Bus 5 (XX-UE 104) getankt?|neu78
+kraftstoff|frage|jibts tankungen wo keen kilometerstand dabei is|Bei welchen Tankungen fehlt der Kilometerstand?|neu79
+kraftstoff|auftrag|kleinwagen sieben gestern dreißig liter super, vierundfuffzig euro, buch ein|Tankung für Kleinwagen 7 (XX-UE 106) vom Mittwoch, 23.12.2026, erfassen: 30 Liter Super, 54 Euro.|neu80
+kraftstoff|auftrag|Bitte für Bus 6 eine zweite Tankkarte beantragen.|Eine zweite Tankkarte für Bus 6 (XX-UE 105) beantragen.|neu81
+kraftstoff|auftrag|km stand bei der tankung von cleo is quatsch, richtig is vierundachtzigtausend zwohundert|Den Kilometerstand bei der letzten Tankung von Cleo Musterfeld auf 84.200 km berichtigen.|neu82

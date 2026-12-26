@@ -1,0 +1,81 @@
+{
+ "Team · Nachricht an alle": {
+  "mitarbeiter": 751
+ },
+ "Team · neue Gruppe": {
+  "einsatzleiter": 803,
+  "mitarbeiter": 858
+ },
+ "Team · Nachricht in der Gruppe": {
+  "einsatzleiter": 404,
+  "mitarbeiter": 654
+ },
+ "Team · Umfrage in der Gruppe": {
+  "einsatzleiter": 436,
+  "mitarbeiter": 682
+ },
+ "Team · Stimme vom Telefon": {
+  "einsatzleiter": 423,
+  "mitarbeiter": 1
+ },
+ "Team · Gruppe umbenannt": {
+  "einsatzleiter": 1010,
+  "mitarbeiter": 1010
+ },
+ "Team · Nachricht zurückgezogen": {
+  "einsatzleiter": 417,
+  "mitarbeiter": 692
+ },
+ "Team · Nachricht im Büro-Chat": {
+  "einsatzleiter": 449
+ },
+ "Team · Anfrage an die Person": {
+  "mitarbeiter": 692
+ },
+ "Team · Antwort der Person": {
+  "einsatzleiter": 503,
+  "mitarbeiter": 778
+ },
+ "Zwilling · Stufe gestellt (Steuerung)": {
+  "einsatzleiter": 214,
+  "chefin": 667
+ },
+ "Relais · Frage an eine Abteilung": {
+  "einsatzleiter": 734
+ },
+ "Relais · Antwort zurück": {
+  "chefin": 482
+ },
+ "Durchführung · Status der Person": {
+  "einsatzleiter": 290,
+  "chefin": 315
+ },
+ "Personal · PSA ausgegeben": {
+  "chefin": 385,
+  "verwaltung": 652
+ },
+ "Lohn · Arbeitsunfall im Verbandbuch": {
+  "chefin": 382,
+  "lohn": 564
+ },
+ "Protokoll · Bautagebuch der Baustelle": {
+  "einsatzleiter": 476,
+  "chefin": 661
+ },
+ "Tagesbericht · ein Tag geschrieben": {
+  "master": 655
+ },
+ "Lohn · Auszahlung bestätigt (Entscheidungen)": {
+  "master": 726
+ },
+ "Lohn · Auszahlung bestätigt (Mein Zwilling)": {
+  "lohn": 1137
+ },
+ "Kraftstoff · Beleg wechselt den Stand": {
+  "chefin": 360,
+  "kraftstoff": 540
+ },
+ "Tagesbericht · Ablauf geändert": {
+  "chefin": 301
+ }
+}

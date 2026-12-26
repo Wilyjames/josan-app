@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/783197278975/scratchpad/w
+for d in "src/__tests__/wily-1224 src/__tests__/wily-saetze-1225 src/__tests__/wily-geld-1225" "src/__tests__/ma2-sprache-1224 src/__tests__/josan-handeln-1223 src/__tests__/smart-assistent-1223" "src/lib/assistent src/modules/assistent src/__tests__/ma3-1224"; do echo "== $d"; timeout 3600 npx vitest run $d 2>&1 | grep -aE "FAIL|×|Tests  |Test Files|AssertionError|out of memory" | cut -c1-260 | sort | uniq -c | head -40; done

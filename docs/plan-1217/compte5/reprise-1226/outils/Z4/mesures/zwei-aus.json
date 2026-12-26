@@ -1,0 +1,80 @@
+{
+ "Team · Nachricht an alle": {
+  "mitarbeiter": null
+ },
+ "Team · neue Gruppe": {
+  "einsatzleiter": null,
+  "mitarbeiter": null
+ },
+ "Team · Nachricht in der Gruppe": {
+  "einsatzleiter": null,
+  "mitarbeiter": null
+ },
+ "Team · Umfrage in der Gruppe": {
+  "einsatzleiter": null,
+  "mitarbeiter": null
+ },
+ "Team · Stimme vom Telefon": {
+  "fehler": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Ja klar').last()\u001b[22m\n"
+ },
+ "Team · Gruppe umbenannt": {
+  "einsatzleiter": null,
+  "mitarbeiter": null
+ },
+ "Team · Nachricht zurückgezogen": {
+  "einsatzleiter": 2,
+  "mitarbeiter": 1
+ },
+ "Team · Nachricht im Büro-Chat": {
+  "einsatzleiter": 997
+ },
+ "Team · Anfrage an die Person": {
+  "mitarbeiter": null
+ },
+ "Team · Antwort der Person": {
+  "einsatzleiter": null,
+  "mitarbeiter": 1
+ },
+ "Zwilling · Stufe gestellt (Steuerung)": {
+  "chefin": 629,
+  "einsatzleiter": 1306
+ },
+ "Relais · Frage an eine Abteilung": {
+  "einsatzleiter": null
+ },
+ "Relais · Antwort zurück": {
+  "chefin": null
+ },
+ "Durchführung · Status der Person": {
+  "einsatzleiter": null,
+  "chefin": null
+ },
+ "Personal · PSA ausgegeben": {
+  "verwaltung": null,
+  "chefin": null
+ },
+ "Lohn · Arbeitsunfall im Verbandbuch": {
+  "lohn": null,
+  "chefin": null
+ },
+ "Protokoll · Bautagebuch der Baustelle": {
+  "einsatzleiter": null,
+  "chefin": null
+ },
+ "Tagesbericht · ein Tag geschrieben": {
+  "master": null
+ },
+ "Lohn · Auszahlung bestätigt (Entscheidungen)": {
+  "master": null
+ },
+ "Lohn · Auszahlung bestätigt (Mein Zwilling)": {
+  "lohn": null
+ },
+ "Kraftstoff · Beleg wechselt den Stand": {
+  "chefin": 1110,
+  "kraftstoff": null
+ },
+ "Tagesbericht · Ablauf geändert": {
+  "chefin": 494
+ }
+}

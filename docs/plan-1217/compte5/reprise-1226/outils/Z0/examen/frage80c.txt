@@ -1,0 +1,40 @@
+einsatzleiter|frage|wann is der nächste tag wo gar keiner schafft|Welches ist ab morgen, Freitag, 25.12.2026, der nächste Tag, an dem niemand eingeteilt ist?|tag
+chefin|frage|An welchem Tag in KW 2 haben wir am meisten Leute draußen?|An welchem Tag der KW 2 (Montag, 11.01.2027, bis Sonntag, 17.01.2027) sind die meisten Leute eingeplant, und wie viele?|tag
+chefin|frage|wer musste heut an heiligabend ran|Welche Leute haben heute, Donnerstag, 24.12.2026, gearbeitet?|tag
+einsatzleiter|frage|dienstag 5.1. um wieviel uhr gehts los in musterstadt|Um wie viel Uhr beginnt die Schicht am Dienstag, 05.01.2027, auf der Baustelle Musterstadt Gbf?|tag
+chefin|frage|stunden letzte woche alle zusammen|Wie viele Arbeitsstunden haben alle Leute zusammen in KW 51 (Montag, 14.12.2026, bis Sonntag, 20.12.2026) geleistet?|tag
+chefin|frage|sonntag den 3.1. alle daheim oder muss einer schaffen|Ist am Sonntag, 03.01.2027, jemand zur Arbeit eingeteilt, und wenn ja, wer?|tag
+einsatzleiter|frage|hab ich am 7.1. überhaupt nen SAS dabei|Ist am Donnerstag, 07.01.2027, mindestens eine Person in der Funktion 300 SAS eingeteilt, und wer?|tag
+chefin|frage|morgen feiertag jemand arbeiten oder nix|Ist am Freitag, 25.12.2026 (1. Weihnachtstag), jemand zur Arbeit eingeteilt, und wenn ja, wer?|tag
+chefin|frage|Welche Baustellen sind am 11. Januar besetzt?|Auf welchen Baustellen sind am Montag, 11.01.2027, Leute eingeplant?|tag
+einsatzleiter|frage|is vorgestern einer nich gekommen|War am Dienstag, 22.12.2026, jemand eingeteilt, der nicht zur Arbeit erschienen ist, und wer?|tag
+chefin|frage|morgental hat der nen fürerschein|Hat Sverre Morgental einen gültigen Führerschein in seiner Personalakte?|person
+chefin|frage|Wann hat Bruno Geburtstag?|An welchem Datum hat Bruno Probst-Probe Geburtstag?|person
+einsatzleiter|frage|schuhgröße fernbach|Welche Schuhgröße ist bei Joris Fernbach für die Schutzkleidung (PSA) eingetragen?|person
+chefin|frage|wo war dario diesen monat überall|Auf welchen Baustellen hat Dario Beispiel vom 01.12.2026 bis heute, 24.12.2026, gearbeitet?|person
+chefin|frage|Wie viele Tage war Linus dieses Jahr krank?|Wie viele Krankheitstage hat Linus Tannreich im Jahr 2026 (01.01.2026 bis heute, 24.12.2026)?|person
+einsatzleiter|frage|is die alba an silvester scho verplant|Ist Alba Testmann am Donnerstag, 31.12.2026, bereits eingeteilt, und wenn ja, wo?|person
+chefin|frage|arvid überstunde wieviel hat jetzt|Wie viele Überstunden hat Arvid Brachfeld heute, 24.12.2026, auf dem Arbeitszeitkonto (AZK)?|person
+chefin|frage|welche baustelle hat im dezember die meisten stunden gefressen|Auf welcher Baustelle wurden vom 01.12.2026 bis heute, 24.12.2026, die meisten Arbeitsstunden geleistet, und wie viele?|baustelle
+einsatzleiter|frage|wer macht montag die aufsicht in modellingen|Wer ist am Montag, 28.12.2026, auf der Baustelle Modellingen Hbf als Sicherungsaufsicht (150 SA) eingeteilt?|baustelle
+chefin|frage|Wann haben wir im Übungstal angefangen?|An welchem Datum hat die Baustelle Übungstal Tunnel begonnen?|baustelle
+chefin|frage|beispielhausen sind da genug stunden übrig oder schon drüber|Wie viele der geplanten Soll-Stunden der Baustelle Beispielhausen Bf sind verbraucht, und sind noch Stunden übrig oder ist das Soll überschritten?|baustelle
+chefin|frage|liegt in probeheim noch zeug von uns rum|Welches Material aus unserem Lager befindet sich zurzeit auf der Baustelle Probeheim Strecke?|baustelle
+einsatzleiter|frage|testdorf letzte kontrolle wann war die|An welchem Datum fand die letzte Qualitätskontrolle auf der Baustelle Testdorf BÜ statt?|baustelle
+chefin|frage|wieviel baustelle wir haben jetzt aktiv|Wie viele Baustellen sind heute, Donnerstag, 24.12.2026, aktiv?|baustelle
+chefin|frage|Welcher Kunde bringt uns dieses Jahr am meisten ein?|Mit welchem Kunden wurde im Jahr 2026 (01.01.2026 bis heute, 24.12.2026) der höchste Umsatz gemacht, und wie hoch ist er?|geld
+chefin|frage|lohnkosten november|Wie hoch waren die gesamten Lohnkosten im November 2026 (01.11.2026 bis 30.11.2026)?|geld
+chefin|frage|was hat uns der sprit im oktober gekostet|Wie hoch waren die Kraftstoffkosten aller Fahrzeuge im Oktober 2026 (01.10.2026 bis 31.10.2026)?|geld
+chefin|frage|is an fwd scho a mahnung raus|Wurde an den Kunden Fwd schon eine Mahnung verschickt, und wenn ja, wann und für welche Rechnung?|geld
+chefin|frage|hat elif noch vorschuss offen|Hat Elif Übungsberg einen Vorschuss erhalten, der noch nicht verrechnet ist, und wie hoch ist er?|geld
+chefin|frage|Haben wir mehr Umsatz als letztes Jahr?|Ist der Umsatz des Jahres 2026 (01.01.2026 bis heute, 24.12.2026) höher als im gleichen Zeitraum 2025 (01.01.2025 bis 24.12.2025), und wie groß ist der Unterschied?|geld
+chefin|frage|was is fertig aber noch keine rechnung geschriben|Welche fertigen Leistungen, also geprüfte Leistungsnachweise, sind noch nicht in Rechnung gestellt, und welchen Betrag haben sie?|geld
+chefin|frage|bus 6 wieviel km drauf|Welchen Kilometerstand hat Bus 6 (XX-UE 105)?|fahrzeug
+einsatzleiter|frage|welches auto steht am montag noch rum|Welche Fahrzeuge sind am Montag, 28.12.2026, noch frei, also keiner Person und keinem Einsatz zugeteilt und nicht in der Werkstatt?|fahrzeug
+chefin|frage|Welches Kennzeichen hat der Kastenwagen 1?|Welches Kennzeichen hat der Kastenwagen 1?|fahrzeug
+chefin|frage|kleinwagen 7 wer hat da zuletzt getankt|Wer hat den Kleinwagen 7 (XX-UE 106) zuletzt betankt, und an welchem Datum?|fahrzeug
+chefin|frage|wartet noch ein urlaubsantrag auf mich|Welche Urlaubsanträge sind noch nicht entschieden und warten auf die Freigabe der Geschäftsführung?|gemischt
+chefin|frage|wo pennt der entwurf grade|In welcher Unterkunft ist Piet Entwurf heute, 24.12.2026, untergebracht?|gemischt
+einsatzleiter|frage|Sind die LN von letzter Woche alle unterschrieben?|Sind alle Leistungsnachweise der KW 51 (Montag, 14.12.2026, bis Sonntag, 20.12.2026) unterschrieben, und welche fehlen noch?|gemischt
+chefin|frage|bagger wie lang noch gemietet|Bis zu welchem Datum ist das Mietgerät Übungs-Bagger gemietet?|gemischt
+chefin|frage|cleo sipo ausweis bis wann gut|Bis zu welchem Datum ist der SiPo-Ausweis von Cleo Musterfeld gültig?|gemischt

@@ -1,0 +1,218 @@
+[lohn] sag mal was kriegt der enno diesen monat raus
+   plan-f50 Ja, Enno Sandmark ist eingeteilt. Dezember 2026: 10 Tage, 07.12.2026 bis 18.12.2026, Musterstadt Gbf. · Montag, 07.12.2026: Musterstadt Gbf, 06:00–14:00, 150 SA · Dienstag, 08.12.2026: Musterstadt Gbf, 06:00–14:00, 150 SA · Mittwoch, 09.12.2026: Musterstadt Gbf, 06:00–14:00, 150 SA · Donnerstag, 10.12.2026: Musterstadt Gbf, 06:00–14:00, 150 SA · Freitag, 11.12.2026: Musterstadt Gbf, 06:00–14:00, 150 SA · Montag, 14.12.2026: Musterstadt Gbf, 06:00–14:00, 150 SA · Dienstag, 15.12.2026: Musterstadt Gbf, 06:00–14:00, 150 SA · Mittwoch, 16.12.2026: Musterstadt Gbf, 06:00–14:00, 150 SA · Donnerstag, 17.12.2026: Musterstadt Gbf, 06:00–14:00, 150 SA · Freitag, 18.12.2026: Musterstadt Gbf, 06:00–14:0
+[lohn] ähm hat der sverre im november überstunden gemacht
+   lohn-f14 November 2026: Sverre Morgental hat keine bezahlten Überstunden. · Das Stundenkonto ist eine andere Zahl. Frag mich: Was steht auf dem Stundenkonto?
+[lohn] welche leute haben noch keinen stundensatz drin
+   lohn-f17 November 2026: Bei 1 Person fehlt der Stundensatz, 2 Schichten zählen mit 0 €. · Linus Tannreich: 2 Schichten · Diese Schichten zählen mit 0 €, die Auszahlung ist zu niedrig. · Wenn niemand etwas tut · Den Stundensatz eintragen. · Nächster Schritt
+[lohn] wer hat diese woche nachts gearbeitet
+   plan-f50 KW 51 bis heute, 16.12.2026 in der Nachtschicht: 3 Personen, Joris Fernbach, Bruno Probst-Probe und Linus Tannreich, Übungstal Tunnel und Testdorf BÜ. · Montag, 14.12.2026: Joris Fernbach, Übungstal Tunnel, 21:00–05:00, 150 SA · Montag, 14.12.2026: Bruno Probst-Probe, Übungstal Tunnel, 21:00–05:00, 100 SI · Montag, 14.12.2026: Linus Tannreich, Testdorf BÜ, 22:00–06:00, 100 SI · Dienstag, 15.12.2026: Joris Fernbach, Übungstal Tunnel, 21:00–05:00, 150 SA · Dienstag, 15.12.2026: Bruno Probst-Probe, Übungstal Tunnel, 21:00–05:00, 100 SI · Dienstag, 15.12.2026: Linus Tannreich, Testdorf BÜ, 22:00–06:00, 100 SI · Mittwoch, 16.12.2026: Joris Fernbach, Übungstal Tunnel, 21:00–05:00, 150 SA · Mittwoc
+[lohn] sind alle stunden vom dezember schon bestätigt
+   lohn-f4 Dezember 2026: 27 Ist-Zeiten fehlen von 6 Personen, 1 ist noch nicht entschieden. · Arvid Brachfeld: Montag, 07.12.2026, Modellingen Hbf · Sverre Morgental: Montag, 07.12.2026, Modellingen Hbf · Joris Fernbach: Montag, 07.12.2026, Übungstal Tunnel · Arvid Brachfeld: Dienstag, 08.12.2026, Modellingen Hbf · Sverre Morgental: Dienstag, 08.12.2026, Modellingen Hbf · Joris Fernbach: Dienstag, 08.12.2026, Übungstal Tunnel · Arvid Brachfeld: Mittwoch, 09.12.2026, Modellingen Hbf · Sverre Morgental: Mittwoch, 09.12.2026, Modellingen Hbf · Joris Fernbach: Mittwoch, 09.12.2026, Übungstal Tunnel · Enno Sandmark: Donnerstag, 10.12.2026, Musterstadt Gbf · Arvid Brachfeld: Donnerstag, 10.12.2026, Modellin
+[lohn] kann ich den november zumachen
+   g:monat-abschluss Monat abschließen
+[lohn] wer hat einen vorschuss gekriegt und noch nicht zurückgezahlt
+   lohn-f15 1 Vorschuss ist noch abzuziehen, zusammen 777,00 €. · Linus Tannreich, 777,00 € offen, fällig seit 15.12.2026 · Der Vorschuss wird sonst nicht verrechnet. · Wenn niemand etwas tut · Den Abzug in Lohnabzüge eintragen. · Nächster Schritt
+[lohn] was haben wir im november an zuschlägen bezahlt
+   lohn-f21 November 2026: 100,00 € Zuschläge für 1 Person. · Enno Sandmark: 100,00 € · 2 Schichten haben keinen Stundensatz, dort fehlt auch der Zuschlag.
+[lohn] gibts abzüge beim linus
+   lohn-f14 Linus Tannreich, November 2026: mindestens 1.200,00 €. · Grundlohn: 1.200,00 € · Gearbeitet: 90 h in 12 Schichten · 2 Schichten haben keinen Stundensatz: Der Betrag ist zu niedrig · Lohn ist noch nicht freigegeben · Vor Steuern und Sozialabgaben.
+[lohn] wem hab ich den lohn schon freigegeben
+   lohn-f16 November 2026: Bei 1 von 2 Personen ist der Lohn noch nicht freigegeben. · Linus Tannreich · Hat sich der Betrag nach der Freigabe geändert, zählt sie nicht mehr. Das Büro wird getrennt abgerechnet und steht hier nicht. · Diese Personen fehlen in der DATEV-Datei. · Wenn niemand etwas tut · Prüfen und den Lohn freigeben. · Nächster Schritt
+[lohn] wie viel verpflegungsgeld kriegt der arvid
+   lohn-f19 Arvid Brachfeld hat für November 2026 keine Abrechnung bei den Baustellen. · Spesen heißen im Lohn-Monat „Verpflegung“. Andere Auslagen stehen nicht dabei.
+[lohn] wieviele minijobber haben wir und wer hat zu viel stunden
+   plan-f40 Dezember 2026: Am meisten Arvid Brachfeld, 97,5 Stunden. · Arvid Brachfeld: 97,5 Stunden · Sverre Morgental: 90 Stunden · Enno Sandmark: 75 Stunden · Joris Fernbach: 67,5 Stunden · Linus Tannreich: 37,5 Stunden · Bruno Probst-Probe: 30 Stunden · Cleo Musterfeld: 22,5 Stunden · Alba Testmann: 15 Stunden · Dario Beispiel: 15 Stunden · Aus dem Wochenplan, ohne Pausen, geplante Schichten zählen mit. Gesehen ist der geladene Plan, ab 07.12.2026.
+[lohn] was kostet uns eine nachtschicht mehr wie eine tagschicht
+   koo-f7 Was eine einzelne Schicht oder Stunde kostet, sage ich nicht. · Sätze je Stunde nenne ich nie. Kosten und Marge gibt es je Baustelle, wenn du sie sehen darfst.
+[verwaltung] hat jemand morgen urlaub
+   plan-f8 Donnerstag, 17.12.2026: Niemand ist abwesend gemeldet. · Den Grund einer Abwesenheit nenne ich nicht.
+[verwaltung] welche urlaubsanträge liegen noch rum
+   pers-f33 Kein Urlaubsantrag wartet auf eine Entscheidung.
+[verwaltung] wer war dieses jahr am meisten krank
+   pers-f32 2026, bis heute: Es gibt keine Krankmeldung. · Gezählt sind Kalendertage aus den Krankmeldungen in der App, bis heute. Den Grund nenne ich nicht.
+[verwaltung] hat der piet einen führerschein
+   pers-f12 „Führerschein“ ist in der Verwaltung nicht als Nachweis angelegt. Deshalb kann ich nicht sagen, ob von Piet Entwurf etwas da ist. · Eintragen kann es, wer diesen Bereich bearbeiten darf.
+[verwaltung] wie lange ist der arvid schon bei uns
+   pers-f15 Arvid Brachfeld: Es ist kein Eintritt eingetragen.
+[verwaltung] wer hat noch nie urlaub genommen dieses jahr
+   pers-f34 2 Personen haben 2026 zusammen 44 Tage Urlaub genommen. · Linus Tannreich: 24 Tage · Enno Sandmark: 20 Tage · Bei 9 Personen fehlt der Anspruch, sie sind nicht mitgezählt.
+[verwaltung] wer hat keine telefonnummer drin
+   pers-f11 Von welcher Person?
+[verwaltung] welche dokumente sind abgelaufen
+   pers-f1 1 Nachweis ist schon abgelaufen, 2 laufen in den nächsten 30 Tagen ab. · Linus Tannreich: Sipo-Schein, bis 01.12.2026 (seit 15 Tagen abgelaufen) · Enno Sandmark: Sipo-Schein, bis 20.12.2026 (noch 4 Tage) · Alba Testmann: Kettensägen-Schein, bis 28.12.2026 (noch 12 Tage) · Ohne Gesundheits-Nachweise. · Ist der Nachweis abgelaufen, darf die Person diese Arbeit nicht machen. · Wenn niemand etwas tut · Termin machen und den neuen Nachweis hochladen. · Nächster Schritt
+[verwaltung] ist von der alba ein vertrag da
+   pers-f30 Alba Testmann, Vertrag: Teilzeit.
+[verwaltung] wer hat seine unterweisung noch nicht gemacht
+   pers-f37 11 Personen haben für 2026 keine Unterweisung eingetragen. · Enno Sandmark · Linus Tannreich: zuletzt 01.12.2025 · Alba Testmann · Arvid Brachfeld · Sverre Morgental · Joris Fernbach · Bruno Probst-Probe · Cleo Musterfeld · Dario Beispiel · Elif Übungsberg · Piet Entwurf · Gezählt sind die Einträge „Unterweisung“ bei Schulungen und Dokumenten.
+[verwaltung] wie viele neue haben wir dieses jahr eingestellt
+   pers-f10 Wer neu ist, kann ich nicht sagen: Bei niemandem ist der Eintritt eingetragen. · Eintragen kann es, wer diesen Bereich bearbeiten darf.
+[verwaltung] wer hat gekündigt
+   pers-f21 Seit Januar 2025: Es ist kein Austritt eingetragen. · Den Grund führt die App nicht. Eine Kündigung ohne eingetragenen Austritt sehe ich nicht.
+[verwaltung] wer kann alles sakra machen
+   pers-f14 150 SA: 4 Personen haben diese Funktion. · Arvid Brachfeld · Elif Übungsberg · Enno Sandmark · Joris Fernbach · So eingetragen in den Stammdaten. Ob der Nachweis gilt, steht bei den Dokumenten.
+[verwaltung] welche anfragen sind heute reingekommen
+   ? Das habe ich nicht sicher verstanden. Meinst du: | Welche Anträge sind offen heute?
+[fuhrpark] steht der bus sechs noch in der werkstatt
+   wissen:frage_person „Bus 6“ gibt es im Fuhrpark nicht. Meinst du eines davon? · Bus 5
+[fuhrpark] wer ist zuletzt mit dem kastenwagen zwei gefahren
+   wissen:frage_person „Kastenwagen 2“ gibt es im Fuhrpark nicht. Meinst du eines davon? · Kastenwagen 1
+[fuhrpark] wie viel kilometer hat der kombi vier drauf
+   wissen:frage_person „Kombi 4“ gibt es im Fuhrpark nicht. Meinst du eines davon? · Kombi 3
+[fuhrpark] was haben die reparaturen dieses jahr gekostet
+   fz-f13 Im Jahr 2026: 200,00 € für Reparaturen, bei 2 Einträgen. · XX-UE 100 (Kastenwagen 1): 120,00 €, Wartung, 02.12.2026 · XX-UE 100 (Kastenwagen 1): 80,00 €, Panne, 10.11.2026 · Bei 1 Eintrag ist noch kein Betrag eingetragen. Gezählt sind Reparatur, Panne, Unfall und Wartung.
+[fuhrpark] hat der joris nen gültigen lappen
+   fz-f4 Joris Fernbach: Es ist kein Führerschein eingetragen.
+[fuhrpark] wem kann ich morgen ein auto geben
+   fz-f1 Donnerstag, 17.12.2026: XX-UE 106 (Kleinwagen 7) ist frei, die anderen 3 nicht. · XX-UE 100 (Kastenwagen 1): bei Enno Sandmark · XX-UE 104 (Bus 5): Werkstatt · XX-UE 102 (Kombi 3): ohne TÜV-Termin
+[fuhrpark] welches auto ist am ältesten
+   koo-f7 Baujahr und Erstzulassung führt die App nicht. · Das älteste Fahrzeug kann ich deshalb nicht nennen. Die Kilometer kenne ich aus den Übergabe-Protokollen.
+[fuhrpark] braucht irgendein wagen ölwechsel
+   wissen:fuhrpark_fahrzeuge 4 Fahrzeuge im Fuhrpark (2 verfügbar, 1 unterwegs, 1 Werkstatt). · XX-UE 100 · Kastenwagen 1 — unterwegs — Enno Sandmark · XX-UE 106 · Kleinwagen 7 — verfügbar — niemand zugeordnet · XX-UE 104 · Bus 5 — Werkstatt — niemand zugeordnet · XX-UE 102 · Kombi 3 — verfügbar — Linus Tannreich
+[fuhrpark] sind morgen genug autos da
+   fz-f1 Donnerstag, 17.12.2026: XX-UE 106 (Kleinwagen 7) ist frei, die anderen 3 nicht. · XX-UE 100 (Kastenwagen 1): bei Enno Sandmark · XX-UE 104 (Bus 5): Werkstatt · XX-UE 102 (Kombi 3): ohne TÜV-Termin
+[fuhrpark] gibts noch strafzettel offen
+   fz-f14 Im Jahr 2026: Es ist kein Bußgeld eingetragen.
+[fuhrpark] wer hat den unfall mit dem kombi gehabt
+   fz-f21 XX-UE 102 (Kombi 3), 2026: Es ist kein Schaden eingetragen. · Der Fahrer kommt aus der Zuordnung am Tag des Schadens. Wer schuld war, sagt das nicht.
+[fuhrpark] wo steht der bus fünf grad
+   fz-f8 XX-UE 104 (Bus 5): Status „Werkstatt“, niemandem zugeordnet. · Wo ein Fahrzeug steht, misst die App nicht.
+[kraftstoff] hat der falk seinen beleg abgegeben
+   fuel-f10 KW 51 (14.12.2026 bis 20.12.2026): Kein Tankbeleg ist eingegangen. · Bei 2 Belegen steht kein Tag, sie sind nicht mitgezählt.
+[kraftstoff] wer hat diese woche getankt
+   fuel-f20 KW 51 (14.12.2026 bis 20.12.2026), bis heute: 2 Personen haben getankt, zusammen für 55,00 €. · Linus Tannreich: 30,00 € · Alba Testmann: 25,00 € · Gezählt ist der genehmigte Betrag der Tankanfragen.
+[kraftstoff] wie viel geld ist noch nicht ausgezahlt
+   nichts nicht_erkannt: Diese Frage kenne ich nicht.
+[kraftstoff] welche anfrage muss ich noch freigeben
+   fuel-f1 1 Tankanfrage wartet auf eine Entscheidung. · Enno Sandmark: Musterstadt Gbf, 16.12.2026, eingereicht am 16.12.2026, wartet seit heute · Beträge nenne ich hier nicht. · Die Person wartet auf das Geld für ihre Fahrt. · Wenn niemand etwas tut · Freigeben oder ablehnen. · Nächster Schritt
+[kraftstoff] was kostet der liter grad
+   fuel-f8 Dezember 2026: Die Liter sind nicht eingetragen. · Bei 3 Anfragen steht keine Menge. Die Menge kommt vom Tankbeleg. Das ist keine Null.
+[kraftstoff] hat jemand mehr getankt wie er durfte
+   fuel-f6 Linus Tannreich hat am meisten getankt: 30,00 € in 1 Tankung. · Alba Testmann: 25,00 €, 1 Tankung · Enno Sandmark: 20,00 €, 1 Tankung · Gezählt sind genehmigte Tankanfragen. Liegt ein Beleg vor, zählt der Betrag vom Beleg.
+[kraftstoff] für welche baustelle geht am meisten sprit drauf
+   fuel-f4 Dezember 2026: Am meisten Kraftstoff kostet Musterstadt Gbf mit 75,00 €. · Musterstadt Gbf: 75,00 € (2 Anfragen) · Testdorf BÜ: 30,00 € (1 Anfrage) · Gezählt sind genehmigte Tankanfragen von Schichten im geladenen Plan.
+[kraftstoff] wer schuldet uns noch geld vom tanken
+   fuel-f3 1 Person schuldet einen Beleg, 1 Person einen Betrag. Bei 1 Person ist eine Rückzahlung zu prüfen. · Linus Tannreich: Tankbeleg (Testdorf BÜ, 14.12.2026) · Alba Testmann: Rückzahlung zu prüfen, nicht zur Schicht erschienen / aus dem Plan entfernt (Musterstadt Gbf, 15.12.2026) · Enno Sandmark: Differenz zwischen Auszahlung und Beleg (Musterstadt Gbf, 07.12.2026) · Beträge und Konten einer Person zeige ich hier nicht. Sie stehen im Modul Kraftstoff.
+[kraftstoff] wie viel hat der arvid dieses jahr vertankt
+   fuel-f8 Arvid Brachfeld, 2026: Es gibt keine genehmigte Tankanfrage.
+[material] ist alles für montag fertig gepackt
+   plan-f28 Montag, 21.12.2026: Nein, noch nicht alles. 3 Schichten mit fehlenden Angaben. · Montag, 21.12.2026, Musterstadt Gbf: Ansprechpartner, Material (oder „Kein Material nötig“), Fahrzeug (oder „Ohne Fahrzeug“) · Montag, 21.12.2026, Modellingen Hbf: Ansprechpartner, Material (oder „Kein Material nötig“), Fahrzeug (oder „Ohne Fahrzeug“) · Montag, 21.12.2026, Probeheim Strecke: Ansprechpartner, Material (oder „Kein Material nötig“), Fahrzeug (oder „Ohne Fahrzeug“) · Geprüft: 4 Schichten auf 3 Baustellen. Fahrzeuge und Unterkunft prüfe ich hier nicht.
+[material] was braucht probeheim noch an material
+   ? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Wie steht es um Probeheim Strecke? | Wo ist der Treffpunkt in Probeheim Strecke?
+[material] wer hat die handlampe
+   mat-f12 Einen Artikel „handlampe“ gibt es im Lager nicht. · Angelegt sind 3 andere Artikel. Zum Anlegen sag: Leg den Artikel handlampe an.
+[material] wie viel absperrgitter sind draußen
+   mat-f12 Einen Artikel „absperrgitter“ gibt es im Lager nicht. Meinst du einen davon? · Absperrbake · Absperrband
+[material] was ist noch nicht zurückgekommen
+   mat-f11 3 Positionen sind noch nicht zurück, 1 davon ist überfällig. · Absperrbake, Altbau Fertig: 2 Stück, überfällig · Absperrbake, Musterstadt Gbf: 4 Stück · GSM-R 7, Testdorf BÜ: 1 Stück
+[material] was kostet uns der bauzaun
+   mat-f12 Welchen Artikel meinst du? · Absperrbake · GSM-R 7 · Absperrband
+[material] welche sachen sind kaputt
+   mat-f8 Kein Artikel ist als defekt gebucht, kein Verlust ist eingetragen. · Termine für die Prüfung von Geräten stehen nicht in der App.
+[material] was haben wir diesen monat eingekauft
+   plan-f50 Dezember 2026 bis heute, 16.12.2026: 38 Schichten mit 8 Personen auf 5 Baustellen, Montag, 07.12.2026 bis Mittwoch, 16.12.2026. · Montag, 07.12.2026: 4 Personen, Musterstadt Gbf, Modellingen Hbf und Übungstal Tunnel · Dienstag, 08.12.2026: 4 Personen, Musterstadt Gbf, Modellingen Hbf und Übungstal Tunnel · Mittwoch, 09.12.2026: 4 Personen, Musterstadt Gbf, Modellingen Hbf und Übungstal Tunnel · Donnerstag, 10.12.2026: 3 Personen, Musterstadt Gbf und Modellingen Hbf · Freitag, 11.12.2026: 3 Personen, Musterstadt Gbf und Modellingen Hbf · Montag, 14.12.2026: 6 Personen, Musterstadt Gbf, Modellingen Hbf, Übungstal Tunnel und Testdorf BÜ · Dienstag, 15.12.2026: 6 Personen, Musterstadt Gbf, Model
+[material] hat der enno alles zurückgegeben
+   mat-f4 Enno Sandmark hat 1 Position Material. · Enno Sandmark: 4 Stück Absperrbake, Musterstadt Gbf
+[material] wie viel ist unser lager wert
+   mat-f22 Was das Lager wert ist, kann ich nicht sagen: Bei keinem Artikel mit Bestand ist ein Preis eingetragen. · Der Preis steht am Artikel. Trägt ihn jemand ein, rechne ich Bestand mal Preis.
+[material] was hat die alba ausgeliehen
+   mat-f4 Alba Testmann hat 1 Position Material. · Alba Testmann: 2 Stück Absperrbake, Altbau Fertig
+[qm] welche baustelle macht die meisten probleme
+   plan-f31 02.12.2026 bis 30.12.2026: Musterstadt Gbf und Testdorf BÜ haben die meisten Probleme, je 2. · Musterstadt Gbf: 1 Posten ohne Person, 12 Schichten mit fehlenden Angaben, 1 offene Abweichung · Testdorf BÜ: 5 Schichten mit fehlenden Angaben, 2 offene Abweichungen · Beispielhausen Bf: 1 Posten ohne Person, 3 Schichten mit fehlenden Angaben · Modellingen Hbf: 13 Schichten mit fehlenden Angaben · Übungstal Tunnel: 7 Schichten mit fehlenden Angaben · Probeheim Strecke: 2 Schichten mit fehlenden Angaben · Leistungsnachweise und Rechnungen zähle ich hier nicht mit: frag mich „Welche Leistungsnachweise fehlen?“ oder „Welche Rechnungen sind offen?“
+[qm] hat testdorf noch offene mängel
+   qm-f3 2 Abweichungen sind offen auf Testdorf BÜ, 1 abgeschlossen. · Absperrung fehlt: Maßnahmen festgelegt, Schwere hoch, erfasst am 10.12.2026, Maßnahme überfällig · Protokoll unvollständig: Erfasst, noch nicht bewertet, erfasst am 10.12.2026
+[qm] wer ist an der absperrung schuld
+   qm-f12 1 Maßnahme ist offen, verteilt auf 1 Person. · Linus Tannreich: Muster-Maßnahme, zu „Absperrung fehlt“ (Testdorf BÜ), Frist 12.12.2026, überfällig
+[qm] gab es diese woche einen beinahe unfall
+   qm-f20 Beinaheunfälle haben in der App keine eigene Liste. KW 51 (14.12.2026 bis 20.12.2026): In den Abweichungen steht keiner mit diesem Wort. · Einen Beinaheunfall hältst du als Abweichung fest.
+[qm] sind die schutzwesten von allen in ordnung
+   ? Das habe ich nicht sicher verstanden. Meinst du: | Wie geht es dem System?
+[qm] welche kontrollen stehen diese woche an
+   koo-f7 Eine Liste der Kontrollen führt die App nicht. · Was aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“
+[qm] wer von den leuten hat keinen gültigen sipo schein
+   pers-f1 SiPo: 1 Schein ist abgelaufen, 1 Schein läuft in den nächsten 30 Tagen ab. · Linus Tannreich: Sipo-Schein, bis 01.12.2026 (seit 15 Tagen abgelaufen) · Enno Sandmark: Sipo-Schein, bis 20.12.2026 (noch 4 Tage) · Ohne Gesundheits-Nachweise. · Ist der Nachweis abgelaufen, darf die Person diese Arbeit nicht machen. · Wenn niemand etwas tut · Termin machen und den neuen Nachweis hochladen. · Nächster Schritt
+[qm] was hat sich der kunde beschwert
+   qm-f8 Es ist keine Reklamation offen. · Gezählt ist, was im Register als Reklamation eines Auftraggebers eingetragen ist.
+[qm] wann war die letzte kontrolle in musterstadt
+   koo-f7 Eine Liste der Kontrollen führt die App nicht. · Was aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“
+[qm] sind wir mit den maßnahmen im plan
+   abweichungen offen · 16.12.2026 · offen: 3 · Absperrung fehlt · massnahmen · Testdorf BÜ · 10.12.2026 · hoch · Absperrung fehlt · korrektur_gemeldet · Musterstadt Gbf · 20.11.2026 · mittel · Protokoll unvollständig · erfasst · Testdorf BÜ · 10.12.2026 · nachStand: 3 · massnahmen · fakten: 1 · Absperrung fehlt · massnahmen · Testdorf BÜ · 10.12.2026 · hoch · korrektur_gemeldet · fakten: 1 · Absperrung fehlt · korrektur_gemeldet · Musterstadt Gbf · 20.11.2026 · mittel · erfasst · fakten: 1 · Protokoll unvollständig · erfasst · Testdorf BÜ · 10.12.2026 · ueberfaellig: 1 ·  · Absperrung fehlt · Linus Tannreich · 12.12.2026 · Testdorf BÜ · wirksamkeitOffen: 1 ·  · Absperrung fehlt · Musterstadt Gbf · gesten: 
+[statistiker] wie viel umsatz haben wir pro mitarbeiter
+   wi-f8 Alle Baustellen, 2026 zusammen: 18.000,00 € Umsatz. · Musterstadt Gbf: 10.000,00 € (Rechnungen gestellt) · Testdorf BÜ: 8.000,00 € (Rechnungen gestellt) · Nenne eine Woche oder einen Monat, dann rechne ich nur diese Zeit.
+[statistiker] welche baustelle läuft am schlechtesten
+   pro-f5 Es laufen 2 Ketten, 2 warten auf jemanden. · Baustellenende, Testdorf BÜ: Rückläufe der Leistungsnachweise abschließen, wartet auf Teamleiter seit 14.12.2026 · Neuer Auftrag, Beispielhausen Bf: Baustelle im Wochenplan anlegen, wartet auf Geschäftsführung seit 15.12.2026
+[statistiker] wie viele stunden macht jeder im schnitt
+   plan-f50 01.12.2026 bis heute: im Schnitt 35,6 Stunden am Tag, an 8 Tagen mit Schichten. · Gerechnet aus dem Wochenplan.
+[statistiker] was geben wir im monat für sprit aus
+   wi-f35 2026: 8.400,00 € Kosten für Kraftstoff. · Musterstadt Gbf: 6.240,00 € · Testdorf BÜ: 480,00 € · Keiner Baustelle zugeordnet: 1.680,00 € · Die geplanten Schichten zählen in den Kosten schon mit. Das ist der Betrag der Statistik: bezahltes Tankgeld, das einer Baustelle zugeordnet ist, und eine Schätzung für Fahrten, zu denen nichts bezahlt ist. Der Schirm Kraftstoff nennt das genehmigte Tankgeld, das ist ein anderer Betrag.
+[statistiker] wie hoch ist unser krankenstand
+   pers-f19 kein_recht: „Krankheitstage“ gehört nicht zu deinem Bereich. Sehen können es: Verwaltung oder Geschäftsführung.
+[statistiker] wie war das dritte quartal
+   wi-f31 Umsatz siehst du mit deinem Profil nicht vollständig. · Beträge der Rechnungen zeigt dein Profil nicht.
+[statistiker] machen wir mehr nachtschichten als letztes jahr
+   plan-f50 2025: Dafür gibt es noch keinen Wochenplan.
+[statistiker] wie viel prozent sind nachtstunden
+   wi-f35 Dezember 2026 bis heute: 20 % der Stunden sind Nachtstunden, 20 h von 100 h. · Wie in der Statistik: Nachtstunden liegen zwischen 23 und 6 Uhr, Samstag und Sonntag zählen als Wochenende.
+[projektmanager] liegt übung zwei noch im budget
+   pro-f20 Projekt Übung Zwei (P-2): Es ist kein Budget eingetragen. Bekannte Kosten bis jetzt, ohne die Arbeitskosten: 1.500,00 €. Sie stehen in der Statistik unter Rentabilität, nicht am Projekt. · Eintragen kann es, wer diesen Bereich bearbeiten darf.
+[projektmanager] wie viel ist bei übung eins schon abgerechnet
+   pro-f20 Projekt Übung Eins (P-1): Berechnet sind 0,00 €, davon bezahlt 0,00 €. Bekannte Kosten: 0,00 €. · Löhne und Kosten ohne Betrag können fehlen. Das Ergebnis ist deshalb noch nicht sicher.
+[projektmanager] welches projekt endet als nächstes
+   pro-f6 Als Nächstes endet Projekt Übung Eins am 31.12.2026, in 15 Tagen. · Projekt Übung Eins endet am 31.12.2026, in 15 Tagen · Projekt Übung Zwei endet am 08.01.2027, in 23 Tagen · Projekt Übung Drei endet am 12.01.2027, in 27 Tagen
+[projektmanager] wer arbeitet alles an projekt übung eins
+   pro-f12 Projekt Übung Eins, KW 51 (14.12.2026 bis 20.12.2026): 2 Personen sind eingeplant. · Enno Sandmark: 5 Schichten · Linus Tannreich: 5 Schichten
+[projektmanager] was hat der kunde zwei noch nicht bezahlt
+   wi-f30 kein_recht: „Rechnungen und Zahlungen“ gehört nicht zu deinem Bereich. Sehen können es: Statistiker oder Geschäftsführung.
+[projektmanager] fehlt uns bei übung zwei noch was
+   pro-f2 Für Projekt Übung Zwei sind noch 4 Punkte offen. · Übungstal Tunnel: Unterkunft: keine gebucht, falls ihr eine braucht · Beispielhausen Bf: 100 SI: Verfügbarkeit noch bestätigen (Alba Testmann) · Beispielhausen Bf: 150 SA: Verfügbarkeit noch bestätigen (Elif Übungsberg) · Beispielhausen Bf: Unterkunft: keine gebucht, falls ihr eine braucht · Geprüft sind die Tage und Funktionen aus dem Wochenplan ab heute. Jede Baustelle ist für sich geprüft. Wily prüft nur. Annehmen entscheidet ein Mensch, der Wochenplan bleibt unverändert.
+[projektmanager] welcher nachtrag wartet auf den kunden
+   pro-f4 2 Nachträge sind fällig, 3 sind insgesamt offen. · Mehr Stunden (Projekt Übung Eins): Erfasst seit 26 Tagen · Mehr Material (Projekt Übung Eins): Vom Kunden genehmigt, seit 15 Tagen nicht abgerechnet · Neuer Zeitraum (Projekt Übung Zwei): Eingereicht · Fällig heißt: 14 Tage ohne Bewegung, oder 7 Tage nach dem Ja des Kunden ohne Rechnung. · Nicht eingereichte Mehrarbeit wird nicht bezahlt. · Wenn niemand etwas tut · Den Nachtrag beim Kunden einreichen. · Nächster Schritt
+[projektmanager] wie viele schichten hat übung drei noch
+   frei-f5 Projekt Übung Drei: beginnt am 11.01.2027, noch 13 Schichten im Plan. · Projekt Übung Drei: 120 h geleistet, ein Soll ist nicht eingetragen. Davon sind 120 h vor dem Beginn am 11.01.2027 geleistet, seit dem Beginn sind es 0 h. · Kunde: Kunde Drei · Baustellen: Modellingen Hbf, Probeheim Strecke · Eingeplant: Arvid Brachfeld, Sverre Morgental, Joris Fernbach · Mittwoch, 16.12.2026: Arvid Brachfeld, Modellingen Hbf, 07:00–15:00 · Mittwoch, 16.12.2026: Sverre Morgental, Modellingen Hbf, 07:00–15:00 · Donnerstag, 17.12.2026: Arvid Brachfeld, Modellingen Hbf, 07:00–15:00 · Donnerstag, 17.12.2026: Sverre Morgental, Modellingen Hbf, 07:00–15:00 · Freitag, 18.12.2026: Arvid Brachfeld, Modellingen Hb
+[lnb] ist der nachweis von beispielhausen schon beim kunden
+   ln-f4 Beispielhausen Bf, KW 51 (14.12.2026 bis 20.12.2026): Der Leistungsnachweis fehlt noch (3 Tage). · Mittwoch, 16.12.2026: kommt noch, die Schicht ist nicht fertig · Donnerstag, 17.12.2026: kommt noch, die Schicht ist nicht fertig · Freitag, 18.12.2026: kommt noch, die Schicht ist nicht fertig
+[lnb] welche nachweise sind zurückgekommen
+   ln-f2 Im geladenen Plan: 1 Leistungsnachweis ist abgelehnt und noch nicht ersetzt. · Musterstadt Gbf, Dienstag, 08.12.2026: Unterschrift fehlt: Unterschrift vom Kunden (2-mal abgelehnt) · Der Kunde bezahlt diese Stunden erst mit einem richtigen Nachweis. · Wenn niemand etwas tut · Den Grund beheben und neu einreichen. · Nächster Schritt
+[lnb] für welche tage fehlt der nachweis in testdorf
+   ln-f1 KW 51 (14.12.2026 bis 20.12.2026) für Testdorf BÜ, Leistungsnachweise: 5 sind offen, 1 davon fehlt, 1 zu prüfen, 3 kommen noch. · Testdorf BÜ, Dienstag, 15.12.2026, kein Verantwortlicher im Plan · Ohne Leistungsnachweis lassen sich diese Stunden nicht abrechnen. · Wenn niemand etwas tut · Bei der zuständigen Person anfordern, mit Unterschrift des Kunden. · Nächster Schritt
+[lnb] was muss ich heute alles noch prüfen
+   koo-f1 Heute ist keine Aufgabe für dich fällig.
+[lnb] hat kunde zwei schon alles unterschrieben
+   ln-f4 Kunde Zwei, KW 51 (14.12.2026 bis 20.12.2026): Der Leistungsnachweis fehlt noch (7 Tage). · Montag, 14.12.2026, Übungstal Tunnel: fehlt noch · Dienstag, 15.12.2026, Übungstal Tunnel: fehlt noch · Mittwoch, 16.12.2026, Beispielhausen Bf: kommt noch, die Schicht ist nicht fertig · Mittwoch, 16.12.2026, Übungstal Tunnel: kommt noch, die Schicht ist nicht fertig · Donnerstag, 17.12.2026, Beispielhausen Bf: kommt noch, die Schicht ist nicht fertig · Donnerstag, 17.12.2026, Übungstal Tunnel: kommt noch, die Schicht ist nicht fertig · Freitag, 18.12.2026, Beispielhausen Bf: kommt noch, die Schicht ist nicht fertig
+[lnb] welche scans kann ich nicht zuordnen
+   ln-f3 1 Scan ist noch keiner Baustelle oder keinem Zeitraum sicher zugeordnet. · Papier-LN vom 15.12.2026, eingegangen 15.12.2026, 10:00 Uhr: Scan ohne Zuordnung · Der Nachweis zählt für keine Baustelle und fehlt bei der Rechnung. · Wenn niemand etwas tut · Jeden Scan seiner Baustelle zuordnen. · Nächster Schritt
+[unterkunft] wer wohnt im haus übungsblick
+   unt-f20 Haus Übungsblick, Heute: Enno Sandmark. · Enno Sandmark: 07.12.2026 bis 18.12.2026, B1
+[unterkunft] wie viele betten haben wir insgesamt
+   unt-f21 Wir haben 11 Betten in 3 Unterkünften. Heute sind 1 belegt. · Haus Übungsblick: 4 Betten, 1 belegt · Pension Probe: 1 Bett, 0 belegt · Wohnung Modell: 6 Betten, 0 belegt
+[unterkunft] hat der linus ein bett
+   unt-f3 Linus Tannreich ist am 16.12.2026 in keiner Unterkunft eingetragen.
+[unterkunft] welche miete muss ich noch zahlen
+   unt-f9 2 Mieten sind offen, zusammen 1.600,00 €. · Haus Übungsblick, November 2026: 600,00 €, zum Teil bezahlt · Haus Übungsblick, Dezember 2026: 1.000,00 €, überfällig seit 05.12.2026 · So weit Zahlungen in der App eingetragen sind. · Der Vermieter kann mahnen oder kündigen. · Wenn niemand etwas tut · Zahlung prüfen und eintragen. · Nächster Schritt
+[unterkunft] wann läuft der vertrag vom haus übungsblick aus
+   unt-f20 Haus Übungsblick: Ein Ende des Vertrags ist nicht eingetragen. Eine Kündigungsfrist ist nicht eingetragen. · Beginn: nicht eingetragen · Vermieter: nicht eingetragen · Den letzten Tag für die Kündigung kann ich deshalb nicht nennen. Er steht im Mietvertrag.
+[unterkunft] steht irgendwo eine wohnung leer
+   g:uk_vertrag_ende Mietvertrag beenden
+[unterkunft] was zahlen wir im monat für alle wohnungen
+   unt-f10 Dezember 2026: 1.000,00 € für 1 Unterkunft. · Haus Übungsblick: 1.000,00 € · Miete laut Vertrag oder Karte der Unterkunft, für den ganzen Monat. Bei 1 Unterkunft ist kein Betrag eingetragen.
+[teamleiter] was ist heute auf meiner baustelle los
+   plan-f50 Mittwoch, 16.12.2026: 8 Schichten mit 8 Personen auf Musterstadt Gbf, Modellingen Hbf, Beispielhausen Bf, Übungstal Tunnel und Testdorf BÜ. · Enno Sandmark, Musterstadt Gbf, 06:00–14:00, 150 SA · Arvid Brachfeld, Modellingen Hbf, 07:00–15:00, 150 SA · Sverre Morgental, Modellingen Hbf, 07:00–15:00, 100 SI · Cleo Musterfeld, Beispielhausen Bf, 08:00–16:00, 325 BÜP · Dario Beispiel, Beispielhausen Bf, 08:00–16:00, 100 SI · Joris Fernbach, Übungstal Tunnel, 21:00–05:00, 150 SA · Bruno Probst-Probe, Übungstal Tunnel, 21:00–05:00, 100 SI · Linus Tannreich, Testdorf BÜ, 22:00–06:00, 100 SI · Gerechnet aus dem Wochenplan.
+[teamleiter] wer fehlt heute
+   plan-f8 Mittwoch, 16.12.2026: 1 Person ist im ganzen Betrieb abwesend. · Alba Testmann: 16.12.2026 · Den Grund einer Abwesenheit nenne ich nicht.
+[teamleiter] hab ich noch einen nachweis offen
+   ? Das habe ich nicht sicher verstanden. Meintest du: | Was ist heute meins? | Welche Posten sind in einer Kalenderwoche offen?
+[teamleiter] wie wird morgen das wetter in testdorf
+   unterwegs Das Wetter steht nicht in der App. Hier ist die Vorhersage.
+[teamleiter] welches material ist in testdorf
+   mat-f24 Testdorf BÜ: 1 Stück GSM-R 7. · GSM-R 7: 1 Stück · Gezählt sind Ausgaben aus dem Lager, Rückgaben abgezogen. Mietmaterial steht unter Miete.
+[fahrgemeinschaft] wer fährt am montag alles mit dem enno
+   fg-f1 Montag, 21.12.2026: Es ist keine Fahrt eingetragen für Enno Sandmark.
+[fahrgemeinschaft] wann fährt der linus am montag los
+   fg-f1 Montag, 21.12.2026: Es ist keine Fahrt eingetragen für Linus Tannreich.
+[fahrgemeinschaft] ist im auto vom enno noch platz
+   fg-f5 Nur für Enno Sandmark kann ich das nicht sagen. Für alle: Donnerstag, 17.12.2026: 2 Plätze sind noch frei, in 1 Auto. · Enno Sandmark nach Musterstadt Gbf: 2 Plätze frei
+[fahrgemeinschaft] wer hat am montag keine mitfahrgelegenheit
+   fg-f2 Montag, 21.12.2026: 4 Personen haben noch keinen Platz im Auto. · Alba Testmann: Musterstadt Gbf, dorthin ist keine Fahrt eingetragen · Arvid Brachfeld: Modellingen Hbf, dorthin ist keine Fahrt eingetragen · Sverre Morgental: Modellingen Hbf, dorthin ist keine Fahrt eingetragen · Joris Fernbach: Probeheim Strecke, dorthin ist keine Fahrt eingetragen · Wer selbst fährt und das nicht eingetragen hat, steht hier auch. · Ohne Fahrt kommt die Person vielleicht nicht zur Baustelle. · Wenn niemand etwas tut · Eine Mitfahrt oder ein Fahrzeug eintragen. · Nächster Schritt
+[fahrgemeinschaft] wo treffen die sich am montag
+   fg-f1 Montag, 21.12.2026: Es ist keine Fahrt eingetragen.
+[einsatzleiter] wie viel plätz sin da noch im auto in Probeheim Strecke am 21.12.2026?
+   fg-f5 Montag, 21.12.2026: Es ist keine Fahrt eingetragen.

@@ -1,0 +1,40 @@
+einsatzleiter|frage|sag mal wer steht denn morgen früh alles auf der liste und äh wo müssen die hin|Welche Mitarbeiter sind am Freitagmorgen, 25.12.2026 eingeteilt, und auf welchen Baustellen?|tag
+chefin|frage|wie viel leut sind denn am montag nein am dienstag bei uns im einsatz so insgesamt|Wie viele Mitarbeiter sind am Dienstag, 29.12.2026 insgesamt eingeteilt?|tag
+einsatzleiter|frage|ähm wer fehlt mir denn am montag also krank oder urlaub oder was weiß ich|Welche Mitarbeiter sind am Montag, 28.12.2026 abwesend, und aus welchem Grund (Krankheit, Urlaub oder anderes)?|tag
+chefin|frage|ist heut eigentlich jemand nicht erschienen der hätt kommen sollen|Welche Mitarbeiter waren am Donnerstag, 24.12.2026 eingeteilt und sind nicht zur Schicht erschienen?|tag
+chefin|frage|was steht denn nächste woche alles an an schichten gib mir mal so an überblick|Welche Schichten sind in der KW 53 (28.12.2026 bis 03.01.2027) geplant, mit Baustelle, Uhrzeit und eingeteilten Mitarbeitern?|tag
+einsatzleiter|frage|ich bräucht am mittwoch noch zwei leute äh wer hätt denn da zeit|Welche Mitarbeiter sind am Mittwoch, 30.12.2026 nicht eingeteilt und weder krank noch im Urlaub?|tag
+chefin|frage|wer hat denn zwischen den jahren alles frei genommen also bis neujahr mein ich|Welche Mitarbeiter haben vom Sonntag, 27.12.2026 bis Freitag, 01.01.2027 Urlaub, und an welchen Tagen?|tag
+einsatzleiter|frage|am samstag nacht nee am sonntag nacht hab ich da genug leut oder fehlt noch wer|Ist die Nachtschicht von Sonntag, 27.12.2026 auf Montag, 28.12.2026 vollständig besetzt, oder wie viele Leute fehlen noch?|tag
+einsatzleiter|frage|wann hört denn die schicht am dienstag auf in modell ingen am hauptbahnhof|Um wie viel Uhr endet die Schicht am Dienstag, 29.12.2026 auf der Baustelle Modellingen Hbf?|tag
+chefin|frage|wie viele stunden haben wir denn die woche alle zusammen gmacht bis heut|Wie viele Arbeitsstunden haben alle Mitarbeiter zusammen in der KW 52 (ab 21.12.2026, bis heute, 24.12.2026) geleistet?|tag
+chefin|frage|äh die alba test mann wann hat denn die das nächste mal urlaub|Wann beginnt und endet der nächste genehmigte Urlaub von Alba Testmann nach Donnerstag, 24.12.2026?|person
+einsatzleiter|frage|wo muss denn der piet ent wurf am montag hin und wann fängt der an|Auf welcher Baustelle ist Piet Entwurf am Montag, 28.12.2026 eingeteilt, und um wie viel Uhr beginnt seine Schicht?|person
+chefin|frage|der arvid nein der enno sand mark wie viel überstunden hat denn der mittlerweile|Wie viele Überstunden hat Enno Sandmark am Donnerstag, 24.12.2026 auf dem Arbeitszeitkonto?|person
+einsatzleiter|frage|darf der linus tann reich eigentlich als sicherungs aufsicht arbeiten oder hat der den schein nicht|Hat Linus Tannreich am Donnerstag, 24.12.2026 eine gültige Qualifikation als Sicherungsaufsicht (150 SA)?|person
+chefin|frage|ähm der arvid brach feld wie lang geht denn dem sein vertrag noch|Bis zu welchem Datum läuft der Arbeitsvertrag von Arvid Brachfeld, oder ist er unbefristet?|person
+chefin|frage|wie oft war denn der sverre morgen tal dieses jahr krank wie viel tag sind das zusammen|Wie oft war Sverre Morgental im Jahr 2026 bis zum 24.12.2026 krankgemeldet, und wie viele Krankheitstage sind das insgesamt?|person
+einsatzleiter|frage|is der bruno probst probe morgen im dienst oder hat der frei|Ist Bruno Probst-Probe am Freitag, 25.12.2026 eingeteilt, und wenn ja, auf welcher Baustelle?|person
+einsatzleiter|frage|in muster stadt am güter bahnhof wie viele leut brauch ich denn da am montag|Wie viele Leute werden am Montag, 28.12.2026 auf der Baustelle Musterstadt Gbf benötigt?|baustelle
+chefin|frage|wer ist denn in test dorf am bahnübergang der verantwortliche von uns|Welcher Einsatzleiter ist für die Baustelle Testdorf BÜ als Verantwortlicher eingetragen?|baustelle
+einsatzleiter|frage|äh was war denn heut in beispiel hausen los gabs da was besonderes|Welche Vorkommnisse wurden am Donnerstag, 24.12.2026 auf der Baustelle Beispielhausen Bf gemeldet?|baustelle
+chefin|frage|welche baustellen sind denn jetz bald fertig ich sag mal bis ende januar|Welche Baustellen haben ein geplantes Enddatum zwischen Donnerstag, 24.12.2026 und Sonntag, 31.01.2027?|baustelle
+einsatzleiter|frage|wer war denn gestern alles im tunnel äh in übungs tal|Welche Mitarbeiter haben am Mittwoch, 23.12.2026 auf der Baustelle Übungstal Tunnel gearbeitet?|baustelle
+chefin|frage|für wen machen wir denn die strecke da in probe heim wer ist da der kunde|Für welchen Kunden läuft die Baustelle Probeheim Strecke?|baustelle
+einsatzleiter|frage|in modell ingen welche papiere fehlen mir denn da noch für die baustelle|Welche Unterlagen fehlen am Donnerstag, 24.12.2026 noch für die Baustelle Modellingen Hbf?|baustelle
+chefin|frage|wie viel geld steht denn jetzt noch aus also alles zusammen was die kunden uns schulden|Wie hoch ist die Summe aller offenen Rechnungen am Donnerstag, 24.12.2026?|geld
+chefin|frage|ist denn die woche irgendwas an geld reingekommen und äh von wem|Welche Zahlungen sind in der KW 52 (ab 21.12.2026, bis heute, 24.12.2026) eingegangen, von welchen Kunden, und wie hoch waren sie?|geld
+chefin|frage|die f s g nein die infra go was haben wir der im november berechnet|Welcher Betrag wurde dem Kunden InfraGo im November 2026 (01.11. bis 30.11.2026) in Rechnung gestellt?|geld
+chefin|frage|wem müssen wir denn mal a mahnung schicken weil der einfach ned zahlt|Welche Kunden haben am Donnerstag, 24.12.2026 überfällige Rechnungen, für die noch keine Mahnung verschickt wurde, und über welche Beträge?|geld
+chefin|frage|was müssen wir denn selber noch zahlen ich mein die rechnungen die bei uns liegen|Welche Eingangsrechnungen von Lieferanten sind am Donnerstag, 24.12.2026 noch nicht bezahlt, und wie hoch sind sie?|geld
+chefin|frage|ähm sind die löhne für november eigentlich alle raus oder hängt da noch einer|Wurden die Löhne für November 2026 bis Donnerstag, 24.12.2026 an alle Mitarbeiter ausgezahlt, und bei wem fehlt die Zahlung noch?|geld
+chefin|frage|was zahlen wir denn im monat so für die unterkünfte also jetzt im dezember|Wie hoch sind die Kosten für alle Unterkünfte im Dezember 2026 (01.12. bis 31.12.2026)?|geld
+einsatzleiter|frage|wer fährt denn am montag den bus fünf äh quatsch den bus sechs|Welcher Mitarbeiter ist am Montag, 28.12.2026 als Fahrer von Bus 6 (XX-UE 105) eingeteilt?|fahrzeug
+chefin|frage|der kombi drei ist der jetz wieder ganz oder steht der immer noch in der werkstatt|Ist Kombi 3 (XX-UE 102) am Donnerstag, 24.12.2026 wieder einsatzbereit oder noch in der Werkstatt?|fahrzeug
+einsatzleiter|frage|wo steht denn der kasten wagen eins grad ich find den ned|Wo steht Kastenwagen 1 (XX-UE 100) am Donnerstag, 24.12.2026?|fahrzeug
+chefin|frage|bei welchen autos ist denn jetzt bald der tüv dran sagen wir mal bis ende februar|Bei welchen Fahrzeugen ist zwischen Donnerstag, 24.12.2026 und Sonntag, 28.02.2027 die Hauptuntersuchung (TÜV) fällig, und wann genau?|fahrzeug
+einsatzleiter|frage|wer wohnt denn grad alles in der pension probe|Welche Mitarbeiter wohnen am Donnerstag, 24.12.2026 in der Unterkunft Pension Probe?|gemischt
+chefin|frage|gibts was neues was ich wissen muss also heut krankmeldungen oder anfragen oder sowas|Welche neuen Krankmeldungen, Anfragen und Meldungen sind am Donnerstag, 24.12.2026 eingegangen?|gemischt
+einsatzleiter|frage|ähm welche werkzeuge und geräte sind denn grad kaputt da war doch was|Welche Geräte und Werkzeuge sind am Donnerstag, 24.12.2026 als defekt gemeldet?|gemischt
+chefin|frage|wer hat denn meine letzte nachricht äh die an alle wer hat die noch ned gelesen|Welche Mitarbeiter haben die letzte Nachricht der Geschäftsführerin an alle bis Donnerstag, 24.12.2026 noch nicht gelesen?|gemischt
+chefin|frage|wie viele leute haben wir denn eigentlich grad angestellt so alles in allem|Wie viele Mitarbeiter sind am Donnerstag, 24.12.2026 in der Firma beschäftigt?|gemischt

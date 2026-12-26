@@ -1,0 +1,338 @@
+{
+"a000": {
+"satz": "Mir geht es heute nicht gut",
+"heute": "Mir geht es heute nicht gut.",
+"lp_heute": -0.294529691917528,
+"v5": "Mir geht es so, nicht gut.",
+"lp_v5": -0.514546168121505
+},
+"a001": {
+"satz": "Ich bleibe heute zu Hause, ich habe Grippe",
+"heute": "Iblebeute soze, iobbegipe.",
+"lp_heute": -0.726382217319298,
+"v5": "Ich bleibe unter Sose und obgebe.",
+"lp_v5": -0.8165545647909287
+},
+"a002": {
+"satz": "Ich war gerade tanken",
+"heute": "Il vor Gott den Köln.",
+"lp_heute": -0.8939153939536428,
+"v5": "Il vor Gott den Tankön.",
+"lp_v5": -0.9231119846808852
+},
+"a003": {
+"satz": "Ich habe die Quittung vom Tanken",
+"heute": "I ob die Quitren vom Tanken.",
+"lp_heute": -0.7282734733851334,
+"v5": "Ich habe die Kuitren vom Tanken.",
+"lp_v5": -0.6125898867299597
+},
+"a004": {
+"satz": "Der Transporter hat eine Panne",
+"heute": "Der Transporteur Athene Panne.",
+"lp_heute": -0.5169880803898044,
+"v5": "Der Transporteur Athene Panne.",
+"lp_v5": -0.5556438932517631
+},
+"a005": {
+"satz": "Bei uns ist ein Spiegel abgebrochen",
+"heute": "Bei, wo es ein Steinspiegel abgeboren.",
+"lp_heute": -0.6575350287957237,
+"v5": "Beide, wo es ein Steinspiegel abgeboren.",
+"lp_v5": -0.6586353519688549
+},
+"a006": {
+"satz": "Ich verspäte mich eine halbe Stunde",
+"heute": "Ich färschpette mich eine halbe Stunde.",
+"lp_heute": -0.3771091930401672,
+"v5": "Ich verspäte mich eine halbe Stunde.",
+"lp_v5": -0.29637799668381454
+},
+"a007": {
+"satz": "Mein Zug hat Verspätung",
+"heute": "Mein Sokret für Späthun.",
+"lp_heute": -0.7629119767325925,
+"v5": "Mein Sokret für Späthun.",
+"lp_v5": -0.8283936335627893
+},
+"a008": {
+"satz": "Wann fängt meine Schicht morgen an",
+"heute": "Wann fängt meine Schicht morgen an.",
+"lp_heute": -0.643869334455704,
+"v5": "Wann fängt meine Schicht morgen an.",
+"lp_v5": -0.5978485249164838
+},
+"a009": {
+"satz": "Mit wem arbeite ich morgen",
+"heute": "Mit wem arbeite im Morgen.",
+"lp_heute": -0.4050223025710486,
+"v5": "Mit wem arbeite im Morgen.",
+"lp_v5": -0.4462609711642656
+},
+"a010": {
+"satz": "Ich will im Januar zwei Wochen frei",
+"heute": "Ich will ihm ja noch zwei, voranfäi.",
+"lp_heute": -1.0783161439788709,
+"v5": "Ich will ihn mir nur zwei, vor ein paar.",
+"lp_v5": -1.102106604900568
+},
+"a011": {
+"satz": "Ist mein Urlaub schon genehmigt",
+"heute": "Ist ma in urlaub schon gen imidde.",
+"lp_heute": -0.529864261008833,
+"v5": "Ist ma in urlaub schon genie mit.",
+"lp_v5": -0.6291837183447124
+},
+"a012": {
+"satz": "Uns gehen die Schrauben aus",
+"heute": "Und gehen die Schaube naus.",
+"lp_heute": -0.6670268255197719,
+"v5": "Und gehen die Schadenhaus.",
+"lp_v5": -0.2941315023876132
+},
+"a013": {
+"satz": "Wir brauchen neue Kabelbinder",
+"heute": "Wir bauen noch Kabelbinder.",
+"lp_heute": -0.7200741094455871,
+"v5": "Wir bauen noch Kabelbinder.",
+"lp_v5": -0.7524760941960118
+},
+"a014": {
+"satz": "Die Bohrmaschine geht nicht mehr",
+"heute": "Die Bordmaschine geht nicht mehr.",
+"lp_heute": -0.20594446500223693,
+"v5": "Die Bordmaschine geht nicht mehr.",
+"lp_v5": -0.19067536425586057
+},
+"a015": {
+"satz": "Mir ist etwas auf den Fuß gefallen",
+"heute": "Mir ist etwas auf den Fuske Fallen.",
+"lp_heute": -0.24473718822333135,
+"v5": "Mir ist etwas auf den Fuske Fallen.",
+"lp_v5": -0.31236641439046603
+},
+"a016": {
+"satz": "Ich brauche eine neue Arbeitshose",
+"heute": "Il bau reinen er arbeiseu.",
+"lp_heute": -1.116059731137035,
+"v5": "Ich brauche einen Neuer Arbeisuse.",
+"lp_v5": -0.7601884297374778
+},
+"a017": {
+"satz": "Kann ich etwas Geld im Voraus bekommen",
+"heute": "Kann ich etwas Geld im Fausbekommen?",
+"lp_heute": -0.6380351352583401,
+"v5": "Ich kann nicht etwas Geld im Vosbekommen.",
+"lp_v5": -0.8022418130459782
+},
+"a018": {
+"satz": "Wie viele Stunden habe ich diesen Monat",
+"heute": "Wie viele Stunden über die 10 Monate?",
+"lp_heute": -0.5374520144007424,
+"v5": "Wie viele Stunden über die 10 Monate?",
+"lp_v5": -0.5705737878590172
+},
+"a019": {
+"satz": "Wir sind für heute fertig",
+"heute": "Wir sind für heute fertig.",
+"lp_heute": -0.4651666312048438,
+"v5": "Wir sind für die Fertig.",
+"lp_v5": -0.5629800225674811
+},
+"a020": {
+"satz": "Ich möchte mit dem Büro sprechen",
+"heute": "Ich möchte mich dem Bioschpäten.",
+"lp_heute": -0.6970035539087928,
+"v5": "Ich möchte mich dem Bioschpäten.",
+"lp_v5": -0.5999701187787886
+},
+"a021": {
+"satz": "Wo treffen wir uns morgen früh",
+"heute": "Votepenwirums morgen für.",
+"lp_heute": -0.914785985209865,
+"v5": "Votephund Virums morgen für.",
+"lp_v5": -0.9597039700196565
+},
+"a022": {
+"satz": "Ich habe meine Pause vergessen einzutragen",
+"heute": "I obemeyne pausseufergessen ein Soutogen.",
+"lp_heute": -0.9253145558621354,
+"v5": "Ich habe meine Pause vergessen.",
+"lp_v5": -0.41362236446277467
+},
+"a023": {
+"satz": "In meinem Zimmer geht die Heizung nicht",
+"heute": "In meinem Zimmer geht diese Sonnenigt.",
+"lp_heute": -0.6097994939602946,
+"v5": "In meinem Zimmer geht diese Sonnenigt.",
+"lp_v5": -0.5099267023370703
+},
+"w000": {
+"satz": "Mir geht es heute nicht gut",
+"heute": "Mir tijetis, Hutin, Istukuk,",
+"lp_heute": -0.8766994412107312,
+"v5": "Mir fieti, ist, hütti, nishtu, gug.",
+"lp_v5": -0.9207894409117227
+},
+"w001": {
+"satz": "Ich bleibe heute zu Hause, ich habe Grippe",
+"heute": "Ich bleiby, wo, tisuh, hau, zi, ich, ja, bikriby.",
+"lp_heute": -0.8320424940151372,
+"v5": "Ich bleibe heute so Hause ich habe, Kribbe.",
+"lp_v5": -0.8064236412391184
+},
+"w002": {
+"satz": "Ich war gerade tanken",
+"heute": "Ich falk gerade, Tankin.",
+"lp_heute": -0.7742111420641643,
+"v5": "Ich fahrt. Ich rade. Tankin.",
+"lp_v5": -0.9019859394584433
+},
+"w003": {
+"satz": "Ich habe die Quittung vom Tanken",
+"heute": "Ich habe die Füten von Tanken.",
+"lp_heute": -0.7192337106836502,
+"v5": "Ich habe die Füten von Tanken.",
+"lp_v5": -0.726784041751918
+},
+"w004": {
+"satz": "Der Transporter hat eine Panne",
+"heute": "Der Transporte, der Hattin, Bani.",
+"lp_heute": -0.9409286160440062,
+"v5": "Der Transporte, der Hattin, Bani.",
+"lp_v5": -1.0870373885418068
+},
+"w005": {
+"satz": "Bei uns ist ein Spiegel abgebrochen",
+"heute": "Bei uns ist es, wenn ich mich nicht, wie ich mich nicht,",
+"lp_heute": -1.9305212192862062,
+"v5": "Ich habe einen Schaden.",
+"lp_v5": -1.7662500834711068
+},
+"w006": {
+"satz": "Ich verspäte mich eine halbe Stunde",
+"heute": "Ich fischbeet, ich mich in die Hälfte, Stunde.",
+"lp_heute": -1.1023924473660347,
+"v5": "Ich verspricht mich nicht mehr.",
+"lp_v5": -1.3723267673184258
+},
+"w007": {
+"satz": "Mein Zug hat Verspätung",
+"heute": "Men Sokhet Fischbeetun.",
+"lp_heute": -0.9700130278930984,
+"v5": "Ich bin so ein Fischbeet.",
+"lp_v5": -1.4731206133158017
+},
+"w008": {
+"satz": "Wann fängt meine Schicht morgen an",
+"heute": "Fünfintamainie, Schicht, Morkin, Inn.",
+"lp_heute": -0.8705791421774985,
+"v5": "Ich bin heute Morgen.",
+"lp_v5": -1.2042409952560307
+},
+"w009": {
+"satz": "Mit wem arbeite ich morgen",
+"heute": "Mitäfiemur, Beytisch, Murkid.",
+"lp_heute": -0.9997694884486522,
+"v5": "Mitäfiemur, Beytisch, Murkid.",
+"lp_v5": -1.0024456206468433
+},
+"w010": {
+"satz": "Ich will im Januar zwei Wochen frei",
+"heute": "Ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin, ich bin,",
+"lp_heute": -0.2184133578172208,
+"v5": "Ich bin im, Januar, Sfai, Fuch, Infra.",
+"lp_v5": -0.7551042628059088
+},
+"w011": {
+"satz": "Ist mein Urlaub schon genehmigt",
+"heute": "Ist ja mein, Urlaub, schon, keine,",
+"lp_heute": -1.0847525474975666,
+"v5": "Ich bin ein Wurruf, schon, keine Mischte.",
+"lp_v5": -1.4142598115984923
+},
+"w012": {
+"satz": "Uns gehen die Schrauben aus",
+"heute": "Und das ist ein Schraub, Aus.",
+"lp_heute": -1.5045020516262702,
+"v5": "Ich bin jetzt ein Schraub.",
+"lp_v5": -1.2648362524619203
+},
+"w013": {
+"satz": "Wir brauchen neue Kabelbinder",
+"heute": "Für Drowin, Nui, Kabel, Bandit.",
+"lp_heute": -0.7213387627722915,
+"v5": "Für Drowin und Kabelbindet.",
+"lp_v5": -1.0160569681828637
+},
+"w014": {
+"satz": "Die Bohrmaschine geht nicht mehr",
+"heute": "Die Bullmachini, Kietunisch, Emir,",
+"lp_heute": -0.9404618605037466,
+"v5": "von Bormaschini, Kietunisch, Emir,",
+"lp_v5": -1.0515206327932194
+},
+"w015": {
+"satz": "Mir ist etwas auf den Fuß gefallen",
+"heute": "Mehr wirst du, was auf die, was ich will in.",
+"lp_heute": -1.5484972215501345,
+"v5": "Mehr wirst du was auf Dien. Fürs Kiefeln.",
+"lp_v5": -1.0785126128243268
+},
+"w016": {
+"satz": "Ich brauche eine neue Arbeitshose",
+"heute": "Ich war auch hier, Nuh, ja, bis heute.",
+"lp_heute": -1.3517022554368385,
+"v5": "Ich brauche einen Null. Ich habe eine Schmerz.",
+"lp_v5": -1.1636669931249035
+},
+"w017": {
+"satz": "Kann ich etwas Geld im Voraus bekommen",
+"heute": "Kanische, Faske, Lting, Furaus, Bikum.",
+"lp_heute": -1.3513693660419652,
+"v5": "Ich bin jetzt für die Schlechte. Ich bin jetzt für die Schlechte.",
+"lp_v5": -1.3909239233974349
+},
+"w018": {
+"satz": "Wie viele Stunden habe ich diesen Monat",
+"heute": "Fie Fili, Schicht, Dinhab, Echid, Ezin, Mönnet,",
+"lp_heute": -1.1085596767947627,
+"v5": "Ich bin heute Morgen.",
+"lp_v5": -1.4152362165865802
+},
+"w019": {
+"satz": "Wir sind für heute fertig",
+"heute": "Für sinde für heute, für kisch.",
+"lp_heute": -0.6441646875236036,
+"v5": "Für sinde für heute für Kisch.",
+"lp_v5": -0.8401199800482623
+},
+"w020": {
+"satz": "Ich möchte mit dem Büro sprechen",
+"heute": "Ich bin Mischke, mit Niembeiru, Schwery, Schwery, Schwery, Schwery, Schwery, Schwery, Schwery, Schwery, Schwery, Schwery, Schwery, Schwery",
+"lp_heute": -0.6265610951919436,
+"v5": "Ich bin nicht die 20.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.",
+"lp_v5": -0.2953364694172864
+},
+"w021": {
+"satz": "Wo treffen wir uns morgen früh",
+"heute": "Furtriffin, Fius, Morken, Fri.",
+"lp_heute": -0.8282493981002367,
+"v5": "Fötreffen, Fieus, Morken, Fieus.",
+"lp_v5": -0.8762194563581278
+},
+"w022": {
+"satz": "Ich habe meine Pause vergessen einzutragen",
+"heute": "Ich habe meine Bowsie, für die Kissen in Sotrak.",
+"lp_heute": -0.9869895758907167,
+"v5": "Ich habe meine Böse. Verkissen in Sotrak.",
+"lp_v5": -0.8807286523348543
+},
+"w023": {
+"satz": "In meinem Zimmer geht die Heizung nicht",
+"heute": "Wenn mein im Siemerkeid die Heißun nicht,",
+"lp_heute": -1.182470252394652,
+"v5": "Ich meine, Sie machen die Häusern nicht.",
+"lp_v5": -1.0511099225690872
+}
+}

@@ -1,0 +1,13 @@
+const R = process.env.WURZEL; const { bankStarten } = await import(R + "/scripts/planspiel-abnahme-1222/bank.mjs"), { weltUrsachen } = await import(R + "/scripts/zwilling-loest-1224/welt-ursachen.mjs");
+const S = "/tmp/claude-0/s/419036702540/scratchpad", K = '[data-geste="planspiel-reiter-planspiel"]', bank = await bankStarten({ karte: S + "/karte-prod.tsv", dist: process.env.DIST, bauen: false, welt: weltUrsachen(), an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224", "zwilling:dossier_1225"] });
+for (const drole of ["unterkunft", "einsatzleiter"]) {
+  const s = await bank.sitzung({ drole, breite: 1440, planspiel: false, skala: 1 }), p = s.page; await s.geh("/mein_zwilling"); await p.waitForSelector(K, { timeout: 90000, state: "attached" }); await s.ruhig(8000); await p.evaluate((k) => document.querySelector(k).click(), K);
+  const stadt = async () => { for (let i = 0; i < 400; i++) { for (const x of p.frames()) if (/\/stadt(\.html)?$/.test(new URL(x.url(), bank.APP).pathname)) { try { if (await x.evaluate(() => window.FERTIG === 1 && window.frameElement.className === "")) return x; } catch {} } await p.waitForTimeout(400); } throw new Error("Stadt"); };
+  await stadt(); await s.ruhig(15000);  
+  const holen = async (g, arg) => { for (let i = 0; ; i++) try { return await (await stadt()).evaluate(g, arg); } catch (e) { if (!/detached|destroyed|navigat|closed|context/i.test(e.message) || i === 7) throw e; } };
+  const liste = await holen(() => Object.keys(HAUS).filter((h) => !/^(ma|bs)\./.test(h)).flatMap((h) => { try { return STAU.haus(h).u.map((q) => [h, q.kl, q.u]); } catch { return []; } }).slice(0, 60)), r = [];
+  for (const q of liste) r.push(await holen(async ([h, kl, u]) => { const warte = (ms) => new Promise((r) => setTimeout(r, ms)), F = document.getElementById("fenster"); if (F.open) F.close(); const t0 = performance.now(), folge = []; act(`zahl:u:${h}:${kl}.${u}`);
+    while (performance.now() - t0 < 1500) { const x = [...F.querySelectorAll('[data-do^="loesung"]')].map((b) => b.dataset.do.split(":").pop()).filter((v, i, a) => a.indexOf(v) === i).join(","); if (!folge.length ? x : folge.at(-1)[1] !== x) folge.push([Math.round(performance.now() - t0), x]); await warte(12); } F.close(); return [h + "/" + u, folge]; }, q));
+  const w = r.filter((x) => x[1].length > 1), t = r.filter((x) => x[1].length).map((x) => x[1][0][0]).sort((a, b) => a - b); console.log(drole, "Fenster", r.length, "wechselt", w.length, "erste Knöpfe ms Mitte/max", t[t.length >> 1], t.at(-1)); for (const x of w.slice(0, 6)) console.log("  ", x[0], JSON.stringify(x[1]).slice(0, 300)); await s.zu();
+}
+await bank.zu(); process.exit(0);

@@ -1,0 +1,17 @@
+import fs from "node:fs"; const { WURZEL, KARTE, OUT } = process.env; fs.mkdirSync(OUT, { recursive: true });
+const { bankStarten } = await import(WURZEL + "/scripts/planspiel-abnahme-1222/bank.mjs"), { weltFaelle } = await import(WURZEL + "/scripts/planspiel-abnahme-1222/welt-faelle.mjs"); let DB;
+const { unpackWeek } = await import(WURZEL + "/src/lib/woche.js");
+const bank = await bankStarten({ karte: KARTE, welt: weltFaelle({}), an: ["zwilling:folgen_vor_geste_1224", "zwilling:loest_alles_1224", "zwilling:dossier_1225", "planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223"], weltFertig: async (db) => { DB = db; } });
+const plan = async () => { const r = (await DB.query("select value from app_state where key='plan:week:21.12-27.12.26'")).rows[0].value, w = unpackWeek(typeof r === "string" ? JSON.parse(r) : r); return JSON.stringify(w.blocks.map((b, i) => [i, b.titles[5], b.pers.map((z) => [z.perDay[5].gemeldet, z.perDay[5].abgerechnet].filter(Boolean).join(">") || "-")]).filter((x) => x[1])); };
+for (const [breite, dunkel] of JSON.parse(process.env.LAEUFE || "[[390,false],[1440,true]]")) {
+  const s = await bank.sitzung({ drole: process.env.WER || "einsatzleiter", breite, planspiel: false, uhr: new Date(), skala: 2 }), p = s.page, sag = (...a) => console.log("»", breite, ...a), n = `${breite}${dunkel ? "-dunkel" : ""}`;
+  try { await s.geh("/plan"); await s.ruhig(15000); if (dunkel) await p.evaluate(() => { document.documentElement.dataset.theme = "dark"; }); await p.waitForTimeout(3000);
+    if (!await p.locator('[data-anker="planung.zutun"]:visible').count()) { const k = p.locator("button:visible, summary:visible").filter({ hasText: /Planungsassistent|Zu tun/ }); sag("KÖPFE", (await k.allInnerTexts()).join("|").slice(0, 200)); for (const i of [0, 1]) if (!await p.locator('[data-anker="planung.zutun"]:visible').count() && await k.nth(i).count()) { await k.nth(i).click(); await p.waitForTimeout(1500); } }
+    const tage = p.locator('[data-anker="planung.zutun-tag"] .pa2-tag-kopf'); sag("TAGE", (await tage.allInnerTexts()).join(" | ").replace(/\s+/g, " "));
+    const sa = tage.filter({ hasText: /Sa/ }).first(); await sa.click(); await p.waitForTimeout(12000); const h = p.locator('[data-anker="zwilling.hier"][data-ursache="person"]'); sag("HIER", await h.count(), await plan()); if (!await h.count()) { await p.screenshot({ path: `${OUT}/${n}-leer.png` }); await s.zu(); continue; }
+    sag("TEXT", (await h.first().innerText()).replace(/\s+/g, " ")); await h.first().evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(700); await p.screenshot({ path: `${OUT}/${n}-1.png` });
+    await h.first().locator("button.loes-ja").first().click(); await p.waitForTimeout(15000); sag("DANACH", (await h.count()) ? (await h.first().innerText()).replace(/\s+/g, " ") : "WEG", "| TAGE", (await tage.allInnerTexts()).join(" | ").replace(/\s+/g, " "), await plan()); await p.screenshot({ path: `${OUT}/${n}-2.png` });
+    const z = h.first().getByText("Rückgängig").first(); if (await z.count()) { await z.click(); await p.waitForTimeout(12000); sag("ZURÜCK", (await h.first().innerText()).replace(/\s+/g, " "), "| TAGE", (await tage.allInnerTexts()).join(" | ").replace(/\s+/g, " "), await plan()); }
+  } catch (e) { sag("ABBRUCH", String(e).slice(0, 400)); await p.screenshot({ path: `${OUT}/${n}-abbruch.png` }); } await s.zu();
+}
+await bank.zu(); process.exit(0);

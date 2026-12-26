@@ -1,0 +1,37 @@
+{
+ "qm": {
+  "live": {
+   "planung": 377,
+   "einsatzsteuerung": 2006,
+   "bestaetigung": 1918,
+   "durchfuehrung": 2011,
+   "lohn": 2003,
+   "zeitbefund": 1977,
+   "ln": 1970,
+   "notation": 2019,
+   "statistik": 2022,
+   "stammdaten": 1997,
+   "verwaltung": 1965,
+   "fuhrpark": 1985,
+   "kraftstoff": 1993,
+   "material": 1980,
+   "unterkunft": 2042,
+   "fahrgemeinschaft": 1983,
+   "projekte": 1987,
+   "antraege": 1978,
+   "koordination": 2027,
+   "chat": 1981,
+   "dateien": 1996,
+   "system": 2020,
+   "dispoteam": 1960
+  },
+  "glocke": 720,
+  "zuviel": [],
+  "recht": "alles",
+  "http": [
+   "403 POST /rest/v1/rpc/lohn_auszahlungen_lesen {\"code\":\"42501\",\"message\":\"Dafür fehlt das Recht\",\"details\":null,\"hint\":null}",
+   "403 POST /rest/v1/rpc/material_lohnabzug_liste {\"code\":\"42501\",\"message\":\"Kein Recht auf die Lohnabzüge des Materials\",\"details\":null,\"hint\":null}"
+  ],
+  "konsole": []
+ }
+}

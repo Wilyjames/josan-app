@@ -1,0 +1,5 @@
+import { probe } from './lib.mjs';
+await probe('zz-bild-' + process.env.WIE, process.argv[2], async T => { await T.rechnet(); await T.tu('profil:gf');
+ const r = await T.js(() => { const d = OBJ.findIndex(o => o.a === 'uhr' && /ohne Unterkunft/.test(o.n)); return HAUS['ort.zeit'].r.findIndex(r => r[3].includes(d)); });
+ await T.tu('haus:ort.zeit', 1200); await T.js(r => { S.raum = r; malen({ alles: true, oben: true }); }, r); await T.p.waitForTimeout(900); for (let k = 0; k < 3; k++) { await T.js(() => { const b = [...document.querySelectorAll('#tafelR button, #tafelR summary')].find(x => /weitere Ursachen/.test(x.textContent)); if (b) b.click(); }); await T.p.waitForTimeout(500); }
+ await T.js(() => { const e = [...document.querySelectorAll('#tafelR button, #tafelR [data-do]')].find(x => /Personen ohne Unterkunft/.test(x.textContent)); console.log(e && e.outerHTML.slice(0, 200)); if (e) e.click(); }); await T.p.waitForTimeout(1000); console.log((await T.js(() => (document.getElementById('fenster').open ? 'F ' + document.getElementById('fenster').innerText : document.getElementById('tafelR').innerText))).slice(0, 900)); await T.bild('karte'); });

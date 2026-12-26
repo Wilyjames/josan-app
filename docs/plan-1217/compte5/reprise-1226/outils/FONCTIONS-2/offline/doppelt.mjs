@@ -1,0 +1,2 @@
+import fs from "node:fs"; import { ohrHaus } from "./hs.mjs"; const L = ohrHaus({ personen: ["Enno Sandmark", "Falk Demowski"], baustellen: ["Testdorf", "Musterstadt"] }), D = new Set(L.saetze); const k = (s) => s.toLowerCase().replace(/[^a-zäöüß ]+/g, " ").replace(/\s+/g, " ").trim();
+const s = fs.readFileSync("s60.txt", "utf8").split("\n").filter(Boolean); console.log("wörtlich in der Liste", s.filter((x) => D.has(k(x))).length, "von", s.length);

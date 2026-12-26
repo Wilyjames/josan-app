@@ -1,0 +1,36 @@
+besatzung	tipp	sag der besazung von arvid das der zaun offen is	wer=Arvid Brachfeld; text=Zaun ist offen
+wirkung	rede	Also die zusätzliche Leuchte in Modellingen hat nix geändert, halt das als Ergebnis fest.	ort=Modellingen Hbf; text=nichts geändert
+fz_notiz	wenigdeutsch	Auto Kombi 3 schreiben: Licht hinten komisch	wagen=Kombi 3; text=Licht hinten komisch
+ma_anliegen	ma3	ich steh ohne weste da
+ln-f1	z2	Von wem fehlt mir noch ein Nachweis für letzte Woche?
+ma_ist	neu140	Trag bitte ein: heute 14 bis 22 Uhr gearbeitet, Beispielhausen.		mitarbeiter
+bs_anders	rede	äh, Piet, Büro, letzten Freitag, mach da neun bis vierzehn draus	wer=Piet Entwurf; wann=18.12.2026; text=09:00-14:00
+nk-sofort	mundart	In Modellingen hammer die Leit glei runter vom Gleis gschickt, trog des ei	ort=Modellingen Hbf; text=Leute vom Gleis geschickt
+ma_material_verlust	ohnewort	Mir ist das Funkgerät vom Bahnsteig ins Gleisbett gefallen und wir haben es nicht wiedergefunden	text=Funkgerät
+ma_anliegen	ma3	brauch neue batterien für die lampe
+ma_problem	ma3	werkzeug wurde geklaut
+einbehaltung	ohnewort	Die Tankquittung von Joris über 80 Euro war privat, reg an, dass wir das vom Lohn zurückhalten	wer=Joris Fernbach; betrag=80; text=private Tankquittung
+rr_beleg_weg	kurz	Doppelten Bon Alba verwerfen	wer=Alba Testmann
+ohne:Ersatz suchen	mundart	Da Linus fällt am Mändig aus, i brauch an Ersatz, such oin	wer=Linus Tannreich; wann=28.12.2026
+kt-abbrechen	zwei	Brich die Kette Probeheim ab und bereite dafür die von Testdorf vor	ort=Probeheim Strecke
+sm-f5	kurz	wer ist dran	ding=Einsatzleitung
+ma-f24	wenigdeutsch	was noch offen für ich	ding=PSA & Kleidung, Fahrgemeinschaft
+ma_nachricht	ma3	heute war alles ruhig
+ma_nachricht	ma3	sperrpause ist kürzer bis vier statt fünf
+ma_urlaub	ma3	will urlaub vom 2. bis 13. februar
+ma_urlaub	ma3	frei vom 5. bis 9. april bitte
+ln-f8	mundart	Wie vui LN san fia de Woch vom 7. Dezember nausganga?	zahl=2
+psa_bestellen	kurz	10 Helme nachbestellen	text=Helm; menge=10
+dauerauftrag-anlegen	tipp	sag mir jeden tag wer urlab hat	text=täglich Urlaub
+wetter	kurz	Wetter Dienstag Testdorf	wann=29.12.2026; ort=Testdorf BÜ
+ist-aendern	kurz	Bruno Montag 6-15 Uhr	wer=Bruno Probst-Probe; wann=21.12.2026; text=06:00-15:00
+dokument	mundart	Vom Enno braucha ma no den Führerschein, frog an o	wer=Enno Sandmark; text=Führerschein
+nachricht-senden	mundart	Schick dem Arvid ma, er soll den Schlüssel mitbringen	wer=Arvid Brachfeld; text=Schlüssel mitbringen
+ma_ist	mundart	Ick hab von achte bis um sechse malocht	text=08:00-18:00
+regel-note	rede	Du, beim fehlenden Tankbeleg sind sechs Punkte Abzug zu hart, mach drei.	text=Tankbeleg fehlt; menge=-3
+plan-a4	diktat	fülle die offenen posten der ka we drei und fünfzig	wann=28.12.2026-03.01.2027
+nachtrag	diktat	er fasse einen nach trag für projekt übung eins nacht stunden zwölf stunden sechs hundert euro	text=Projekt Übung Eins: Nachtstunden; menge=12; betrag=600
+sonderfall-neu	diktat	sonder fall für joris am zwei und zwanzigsten zwölften sturm	wer=Joris Fernbach; wann=22.12.2026; text=Sturm
+motiv_eintragen	diktat	schlecht wetter für joris am acht und zwanzigsten zwölften	wer=Joris Fernbach; wann=28.12.2026; text=Schlechtwetter
+ma_urlaub	diktat	ur laub be antragen vom elften bis fünf zehnten januar	wann=11.01.2027-15.01.2027
+ma_ja	diktat	schicht be stätigen acht und zwanzigster zwölfter	wann=28.12.2026
