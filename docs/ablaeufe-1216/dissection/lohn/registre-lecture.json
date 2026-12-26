@@ -2678,7 +2678,7 @@
    ]
   },
   "src/modules/lohn/lohnMonatQuelle.js": {
-   "lignes": 206,
+   "lignes": 222,
    "tranches": [
     [
      1,
@@ -2699,6 +2699,11 @@
      202,
      206,
      "Changement depuis le registre, relu le 25.12 (diff entier) : useAbwesendQuellen lit Anträge, Freigaben et Abschlüsse sous lohn:abwesend_sofort_1224 ; tant qu'une lecture manque ou tombe, la carte reste telle quelle."
+    ],
+    [
+     207,
+     222,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : useDurchfuehrungStand écoute les constats et les Zusagen et ne compte que si leur contenu a changé ; le mois ouvert se recalcule alors avec le nouvel état au lieu de garder celui d'avant"
     ]
    ]
   },
@@ -5763,12 +5768,17 @@
    ]
   },
   "src/modules/lohn/vertragAbDatum.js": {
-   "lignes": 72,
+   "lignes": 78,
    "tranches": [
     [
      1,
      72,
      "Schalter lohn:vertrag_ab_datum_1223 (AUS): Wechsel der Vertragsart mit gültig ab; Feiertag nach dem Vertrag des Tages, Minijob-Grenze nur wenn am Ersten schon geringfügig. Rein."
+    ],
+    [
+     73,
+     78,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : vertragImMonat rend le contrat du mois comme le Nachweis : celui de la fin du mois, avec le Soll partagé en cas de changement ; un mois mal écrit rend le contrat d'aujourd'hui"
     ]
    ]
   },
