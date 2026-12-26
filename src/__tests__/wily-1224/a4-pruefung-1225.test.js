@@ -24,7 +24,7 @@ const FAELLE = [
   [P, "neues projekt für fwd, nenn es projekt übung vier, start 1. februar", /Projekt Übung Vier/u, /Übung 4/u],
   [P, "Lehn den Nachtrag bei P-9003 ab, viel zu billig kalkuliert.", /P-9003 ablehnen/u, /Erfasse/u],
   [P, "Ich hab grad den Kontoauszug vor mir, 500 Euro für N-004 sind da", /N-004 ist bezahlt: 500 Euro/u],
-  [P, "Die Sperrpause ging drei Stunden länger, das stellen wir zusätzlich in Rechnung, erfass es", /^Erfasse einen Nachtrag/u, /Sperr den Kunden/u],
+  [P, "Die Sperrpause ging drei Stunden länger, das stellen wir zusätzlich in Rechnung, erfass es", /^(?:Erfasse|Lege) einen Nachtrag/u, /Sperr den Kunden/u],
   // Wer sich verbessert, meint das Zweite ; was « statt » und « nicht » nennt, ist nicht gemeint
   [P, "Das Budget vom Projekt, äh, Übungstal auf 50000, nein 55000", /auf 55\.000 Euro/u],
   [P, "Der Nachtrag, äh, N-006, nein 007, ist bezahlt", /N-007 ist bezahlt/u, /N-006/u],

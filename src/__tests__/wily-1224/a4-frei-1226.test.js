@@ -1,0 +1,56 @@
+// A4, 26.12.2026 — Des ordres dits comme des questions, avec « mo », « di » ou un nom de famille seul : le CONTENU de la carte compte. Et une vraie question reste une question. Tout est inventé.
+import { it, expect, vi, describe } from "vitest";
+import * as A from "./a4-welt-1225.js";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+const KARTE = { "josan:zwilling_eins_1223": "an", "josan:wissen_voll_1213": "an", "smart.staffelstab_lage": "ein" };
+vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
+const { unterwegs } = await import("../../modules/assistent/unterwegs.js"), { bueroBefehl } = await import("../../modules/assistent/handelnBuero.js"), { hausFrei } = await import("../../modules/assistent/voll1224/hausFrei1226.js"), { zweiBitten } = await import("../../modules/assistent/voll1224/zweiAuftraege1225.js");
+const { gewacht } = await import("../../modules/assistent/voll1224/kartenWache.js"), { mitRest } = await import("../../modules/assistent/restGesagt1225.js");
+const F = "fahrgemeinschaft", U = "unterkunft", P = "projektmanager";
+schalterLeserSetzen(() => KARTE);
+describe("der Auftrag kommt mit seinem Inhalt an", () => {
+  it.each([
+    [U, "Kann Sverres Zimmer noch zwei Nächte dazubekommen?", /Unterkunft von Sverre Morgental um 2 Nächte/u],
+    [U, "brachfeld zieht später ein, 5.1.", /Einzug von Arvid Brachfeld .*05\.01\.2027/u],
+    [U, "tannreich ab di neuer bewohner muster", /für Linus Tannreich ab 29\.12\.2026/u],
+    [U, "Ich seh Odas Buchung endet morgen, Oda braucht das Bett aber noch bis Donnerstag", /Oda Leerstein bis 31\.12\.2026/u],
+    [U, "Wir brauchen das Haus in Testdorf bis zum Projektende, zieh den Mietvertrag entsprechend raus", /^Verlängere den Vertrag/u, /Kündige/u],
+    [U, "mir hent a neis Haus, Haus Übung, fünf Betta, trag des ei", /Haus Übung an: 5 Betten/u],
+    [U, "äh an alle in der Pension, nein in der Wohnung, dass der Vermieter vorbeischaut", /Der Vermieter schaut vorbei/u],
+    [F, "Dürfte Herr Brachfelds Fahrgemeinschaft morgen den Kombi 4 bekommen?", /Fahrt von Arvid Brachfeld am 26\.12\.2026 bekommt den Kombi 4/u],
+    [F, "wer fährt mit wem mo: max mit arvid nach testdorf", /nach Testdorf BÜ am 28\.12\.2026 an, Fahrer Max Muster/u],
+    [F, "Die Montagsfahrt ist längst gefahren, warum steht die noch offen? Ändere das!", /am 21\.12\.2026 ist gefahren/u],
+    [F, "Wir rollen erst um halb acht statt um sieben", /um 30 Minuten später/u],
+    [F, "Piet bei Ida, nein, bei Linus mitnehmen", /Setz Piet Entwurf ins Auto von Linus Tannreich/u, /Ida/u],
+    [F, "Treffpunkt isch jetzt beim Bäcker, net am Lager, mach des nom.", /Bäcker/u, /Lager/u],
+    [F, "damit wir nicht im stau stehen, setz die abfahrt auf viertel vor fünf", /Abfahrt auf 04:45/u, /Verspätung/u],
+    [P, "Der Kostenrahmen für Hanau Süd steigt auf 120 Mille", /120\.?000 Euro/u],
+    [P, "Modellingen nicht Ende März, Ende April", /Modellingen Hbf bis 30\.04\.2027/u, /März|31\.03/u],
+    [P, "Kunde Sechs erfassen", /Kunden (?:Kunde )?Sechs an/u],
+    [P, "Mach beim Probeheim no zwoihundert Stund druff.", /plus 200/u],
+  ])("%s : %s", (d, q, soll, nie) => { const s = A.satzVon(q, d, { bueroBefehl, unterwegs }); expect(s).toMatch(soll); if (nie) expect(s).not.toMatch(nie); });
+});
+it("erst der Grund, dann der Auftrag : eine einzige Karte", () => {
+  for (const [d, q] of [[F, "Arvid hat kein Auto, häng ihn an Ennos Fahrt"], [U, "mit Vermieter gesprochen, Pension weiter bis April"], [P, "Die Baustelle Hanau ist fertig, schließ sie ab zum 31."]]) expect(zweiBitten(q, { welt: A.welt, jetzt: A.JETZT, kontext: { drole: d }, ordre: (s) => !!bueroBefehl(s, { welt: A.welt, jetzt: A.JETZT, kontext: { drole: d } }) }), q).toBe(null);
+});
+it("ein unbekannter Name vor « mit » : der Mitfahrer wird nicht zum Fahrer", () => {
+  const r = hausFrei("wer fährt mit wem mo: zenobia mit arvid nach testdorf", { welt: A.welt, jetzt: A.JETZT, drole: F }); expect(r.satz).toMatch(/28\.12\.2026/u); expect(r.satz).not.toMatch(/Fahrer/u);
+  expect(hausFrei("wer fährt mit wem mo: arvid mit oda nach testdorf", { welt: A.welt, jetzt: A.JETZT, drole: F }).satz).toMatch(/Fahrer Arvid/u);
+});
+it("« Wir rollen erst … » ist keine Materialrolle, « nicht Ende März, Ende April » verwirft den März", () => {
+  const o = { welt: A.welt, jetzt: A.JETZT, kontext: { drole: F } }, k = (titel, ...zeilen) => ({ titel, auftrag: { id: "besatzung-aendern", schritte: [{ args: {} }] }, buero: { id: "fg_versatz", satz: titel }, entwurf: { zeilen } });
+  const a = k("Abfahrt verschieben", ["Fahrten", "alle"], ["Abfahrt", "07:00 Uhr wird 07:30 Uhr"]); expect(gewacht(["Wir rollen erst um halb acht statt um sieben"], a, o)).toBe(a);
+  const b = k("Projekt ändern", ["Baustelle", "Testdorf BÜ"], ["Neues Ende", "30.04.2027"]); expect(gewacht(["Testdorf nicht Ende März, Ende April", "Verlängere die Baustelle Testdorf BÜ bis 30.04.2027"], b, o)).toBe(b);
+  expect(gewacht(["Testdorf Ende März"], b, o)).not.toBe(b);
+});
+it("« häng ihn an Ennos Fahrt » ist kein Anhang, « häng das Foto an die Fahrt » schon", () => {
+  const b = () => ({ titel: "Mitfahrer dazunehmen", entwurf: { art: "x", zeilen: [["Fahrt", "Enno"]] }, pruefungen: [] }), voll = (q) => JSON.stringify(mitRest(b(), q));
+  expect(voll("Arvid hat kein Auto, häng ihn an Ennos Fahrt")).not.toMatch(/Noch nicht/u); expect(voll("nimm Arvid mit und häng das Foto an die Fahrt")).toMatch(/Noch nicht/u);
+});
+it("ein Mangel vor dem Auftrag bleibt eine eigene Meldung", () => {
+  expect(zweiBitten("Im Haus Muster ist die Heizung kaputt, pack Sverre ab sofort in die Pension Probe", { welt: A.welt, jetzt: A.JETZT, kontext: { drole: U }, ordre: () => true })).toHaveLength(2);
+});
+it("eine echte Frage bekommt keinen Auftrag", () => {
+  for (const [d, q] of [[U, "Ist Arvid weiterhin in der Pension oder schon abgereist?"], [U, "Wer wohnt im Haus Muster?"], [U, "Wie lange bleibt Oda noch?"], [U, "Wer zieht am Montag ein?"], [U, "Wo sind noch Betten frei?"], [U, "Wann endet der Vertrag für das Haus Muster?"], [F, "Wer fährt morgen mit wem?"], [F, "Wer fährt nicht mit?"], [F, "Welcher Kombi ist morgen frei?"], [F, "Wann fährt Oda los?"], [F, "Wo ist der Treffpunkt für Hanau?"], [F, "Kommt der Bus später?"], [P, "Hat der Kunde den Nachtrag schon genehmigt?"], [P, "Bis wann läuft Testdorf?"], [P, "Wie hoch ist das Budget von Hanau?"], [P, "Welcher Nachtrag ist noch offen?"], [P, "Wie viele Stunden sind in Hanau noch übrig?"]])
+    expect(hausFrei(q, { welt: A.welt, jetzt: A.JETZT, drole: d }), q).toBe(null);
+});
