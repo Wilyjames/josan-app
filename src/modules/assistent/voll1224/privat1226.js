@@ -23,6 +23,8 @@ export const fraglich = (q) => GANZ.test(q) && !BEFEHL.test(q) && !ERNST.test(q)
 const KARTE = /^(?:Schreib der Disposition|Problem auf der Baustelle|In der Unterkunft gibt es ein Problem|Mein Anliegen|Am Auto ist ein Schaden): (.+)$/u;
 /** Ein Tier ist das Subjekt (« Der Vogel sitzt auf dem Dach ») : kein Mensch in Gefahr. */
 const TIER = /^(?:der|die|das|ein\p{L}*|unser\p{L}*)\s+(?:hund|katze|kater|vogel|vögel|pferd|kuh|kühe)(?!\p{L})/iu;
+/** Eine Karte mit genau diesem Text : niemand hat den Satz verstanden, er ginge wie gesagt an das Büro. */
+export const alsKarte = (q, r) => { const m = r && r.satz ? KARTE.exec(r.satz) : null; return !!m && kahl(m[1]) === kahl(q); };
 /** `r` : was die anderen Leser aus dem Satz gemacht haben. → { kopf, chips } statt einer Karte, oder null : es bleibt, wie es ist. */
 export function privatAntwort(q, r) {
   const m = r && r.satz ? KARTE.exec(r.satz) : null, eigen = !!m && kahl(m[1]) === kahl(q), geraten = !!(r && r.f && ((TIER.test(q) ? /^(?:Ist dort gerade jemand in Gefahr|Geht sofort)/u : /^Ist dort gerade jemand in Gefahr/u).test(String(r.f.kopf || (((r.f.saetze || [])[0]) || {}).text || "")) || /^Meinst du „/u.test(String((((r.f.saetze || [])[0]) || {}).text || "")))), knopf = [{ text: "Dem Büro schreiben", frage: `Schreib der Disposition: ${satz1(q)}` }];
