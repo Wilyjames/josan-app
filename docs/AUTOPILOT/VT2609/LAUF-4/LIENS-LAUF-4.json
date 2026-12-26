@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-12-26T02:53:47.148Z",
+  "erzeugtAm": "2026-12-26T04:17:43.943Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -17078,8 +17078,8 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 3672,
-    "triggers": 689,
+    "fonctions": 3677,
+    "triggers": 690,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
    "regles": [
@@ -57087,7 +57087,7 @@
     {"modul":"lohn","fonction":"LOHN_KONFIG_Q.queryFn","datei":"src/modules/lohn/hooks.js","zeile":18,"profile":[],"weg":"aufruf","via":["lohnRepository.konfig"]},
     {"modul":"lohn","fonction":"kv.konfig","datei":"src/modules/lohn/repository.js","zeile":105,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},
     {"modul":"statistik","fonction":"lohnQuellenLesen","datei":"src/modules/statistik/lohnPforte.js","zeile":53,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["lohnRepository.konfig"]},
-    {"modul":"statistik","fonction":"lohnkostenMonat","datei":"src/modules/statistik/lohnServer1224.js","zeile":68,"profile":[],"weg":"aufruf","via":["lohnRepository.konfig","src/modules/statistik/lohnPforte.js#lohnQuellenLesen"]},
+    {"modul":"statistik","fonction":"lohnkostenMonat","datei":"src/modules/statistik/lohnServer1224.js","zeile":72,"profile":[],"weg":"aufruf","via":["lohnRepository.konfig","src/modules/statistik/lohnPforte.js#lohnQuellenLesen"]},
     {"modul":"statistik","fonction":"ZEIT_TUEREN","datei":"src/modules/statistik/zeitraumLesen1224.js","zeile":19,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["lohnRepository.konfig","src/modules/statistik/lohnPforte.js#lohnQuellenLesen"]},
     {"modul":"statistik","fonction":"zeitraeumeLesen","datei":"src/modules/statistik/zeitraumLesen1224.js","zeile":44,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["lohnRepository.konfig","src/modules/statistik/lohnPforte.js#lohnQuellenLesen","src/modules/statistik/zeitraumLesen1224.js#ZEIT_TUEREN"]},
     {"modul":"assistent","fonction":"QUELLEN.wirtschaftKosten","datei":"src/modules/assistent/wissen/fragen-quellen/wirtschaft.js","zeile":57,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["lohnkostenRepository.liste","src/modules/statistik/baustellenKosten1222.js#KOSTEN_TUEREN"],"als":"KOSTEN_TUEREN.statistik"},
