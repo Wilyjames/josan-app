@@ -7,7 +7,7 @@ await probe('test-01', process.argv[2], async (T) => {
   T.pruefe('Vorher: Der Fall hat gerechnete Vorschläge', v.n > 0, v.n + ' Wege'); await T.zeig('#tafelR'); await T.bild('vorher-fall');
   const p = await T.js(() => +document.querySelector('#tafelR input[data-an^="ab:"]').dataset.an.split(':')[1]);
   const vorPlan = await T.js((p) => { const w = R.hole({ art: 'woche' }, R.AN0); return w && w.gelesen && w.opt[0] ? w.opt[0].wahl.filter(s => s.bes.some(q => q.p === p)).length : -1; }, p);
-  await T.klick('#tafelR input[data-an^="ab:"]'); await T.rechnet();
+  await T.klick('#tafelR input[data-an^="ab:"]'); await T.rechnet(); await T.warte("!/Die Möglichkeiten werden gerechnet/.test(document.querySelector('#tafelR').innerText)"); /* gelesen wird, was auf dem Schirm steht */
   const n = await T.js((p) => { const l = opts(); return { an: AN.zahl(), ab: !!AN.ab[p], n: l.length, drin: l.filter(o => o.x.p.includes(p)).length, a: l[0] ? [l[0].n, l[0].std] : null, band: !!document.querySelector('#tafelR .anband'), weg: document.querySelector('#tafelR').innerText.includes('fällt weg') }; }, p);
   T.pruefe('Die Annahme gilt (1 Annahme)', n.an === 1 && n.ab); T.pruefe('Kein neu gerechneter Vorschlag enthält die Person', n.drin === 0, n.n + ' Wege neu gerechnet');
   T.pruefe('Das Band der Annahmen steht in der Tafel', n.band); T.pruefe('Der alte Weg ist als weggefallen genannt', n.weg); await T.zeig('#tafelR'); await T.bild('nach-absage-fall');

@@ -3,6 +3,8 @@
 import { probe } from './lib.mjs';
 await probe('test-58-kurz', process.argv[2], async T => {
   const { js, pruefe, w } = T; await js(() => { S.spielt = false; S.ruhig = true; });
+  /* erst messen, wenn die Ausfälle gerechnet sind: Die Einstellungen zeigen bis dahin bei „Unterkünfte“ „wird gerade gelesen …“, und zwischen zwei Bildern schienen Wörter verloren */
+  await js(async () => { for (let i = 0; i < 600 && !R.halt(); i++) await new Promise(f => setTimeout(f, 50)); });
   const r = await js(async () => {
     const ruh = ms => new Promise(f => setTimeout(f, ms)), f = document.getElementById('fenster'), t = document.getElementById('tafelR'), o = { n: 0, fehlt: [], punkt: [], klein: [], breit: [], leer: [], tun: [], hoch: [], gr: 0 };
     /* jedes Wort zählt, die Reihenfolge nicht ; was die Gruppe selbst dazuschreibt (Zahl rechts, „8 weitere“), zählt nicht mit */
