@@ -1,0 +1,231 @@
+einsatzleiter	plan-f25	Wie viele Leute sind am Mittwoch in Probeheim?	wer genau?	bezug_thema	wer genau	Wer genau arbeitet am Mittwoch in Probeheim?
+einsatzleiter	plan-f1	Wer genau arbeitet am Mittwoch in Probeheim?	und wann fangen die an?	bezug_person	die	Wann fangen die Leute am Mittwoch in Probeheim an?
+unterkunft	unt-f12	Wer schläft in der Pension Probe?	bis wann?	bezug_person	bis wann	Bis wann schläft {p} in der Pension Probe?
+unterkunft	unt-f20	Bis wann schläft {p} in der Pension Probe?	verlänger das um eine Woche	bezug_person	das	Verlängere den Aufenthalt von {p} in der Pension Probe um eine Woche
+lohn	plan-f40	Wie viele Stunden hat Alba im Dezember?	und Cleo?	andere_person	Cleo	Wie viele Stunden hat Cleo im Dezember?
+lohn	plan-f40	Wie viele Stunden hat Cleo im Dezember?	und im November?	anderer_tag	November	Wie viele Stunden hatte Cleo im November?
+lohn	plan-f40	Wie viele Stunden hatte Cleo im November?	wer von beiden hat mehr?	bezug_person	beiden	Wer hatte im November mehr Stunden, Alba oder Cleo?
+verwaltung	pers-f15	Wann hat Alba Geburtstag?	und Bruno?	andere_person	Bruno	Wann hat Bruno Geburtstag?
+verwaltung	pers-f15	Wann hat Bruno Geburtstag?	wie alt wird er?	bezug_person	er	Wie alt wird Bruno?
+material	mat-f3	Was fehlt im Lager?	bestell davon 20	bezug_ding	davon	Bestell 20 Stück von {x}
+material	g:psa_bestellen	Bestell 20 Stück von {x}	nein, 30	wert	30	Bestell 30 Stück von {x}
+chefin	wi-f10	Welche Rechnungen sind offen?	die älteste?	bezug_ding	die älteste	Welche offene Rechnung ist die älteste?
+chefin	wi-f14	Welche offene Rechnung ist die älteste?	wer kümmert sich darum?	bezug_ding	darum	Wer kümmert sich um die älteste offene Rechnung?
+teamleiter	material-anfragen	Uns fehlen zwei Absperrgitter	nein, drei	wert	3	Uns fehlen drei Absperrgitter
+teamleiter	material-anfragen	Uns fehlen drei Absperrgitter	bis morgen	wert	bis morgen	Uns fehlen bis morgen drei Absperrgitter
+projektmanager	pro-f11	Wie läuft Projekt Übung Eins?	und Übung Zwei?	anderes_ding	Übung Zwei	Wie läuft Projekt Übung Zwei?
+projektmanager	pro-f20	Wie läuft Projekt Übung Zwei?	wer leitet das?	bezug_ding	das	Wer leitet Projekt Übung Zwei?
+projektmanager	w:projektleiter	Wer leitet Projekt Übung Zwei?	wie lange läuft es noch?	bezug_ding	es	Wie lange läuft Projekt Übung Zwei noch?
+einsatzleiter	plan-f6	Welche Schichten sind am Montag noch offen?	und am Tag danach?	anderer_tag	Dienstag	Welche Schichten sind am Dienstag noch offen?
+einsatzleiter	plan-f6	Welche Schichten sind am Dienstag noch offen?	wer könnte das machen?	bezug_ding	das	Wer könnte die offenen Schichten am Dienstag übernehmen?
+material	mat-f9	Wie viele Handlampen haben wir?	reicht das für nächste Woche?	bezug_ding	das	Reichen die Handlampen für nächste Woche?
+material	plan-f29	Reichen die Handlampen für nächste Woche?	dann bestell noch 10	bezug_ding	noch 10	Bestell 10 Handlampen
+chefin	wi-f34	Was haben wir im November verdient?	und davor?	anderer_tag	Oktober	Was haben wir im Oktober verdient?
+chefin	wi-f34	Was haben wir im Oktober verdient?	welcher Monat war besser?	bezug_thema	welcher Monat	Welcher Monat war besser, Oktober oder November?
+chefin	g:gruppe_schreiben	Schreib allen: Morgen ist Betriebsversammlung	um 15 Uhr	wert	15 Uhr	Schreib allen: Morgen um 15 Uhr ist Betriebsversammlung
+chefin	g:gruppe_schreiben	Schreib allen: Morgen um 15 Uhr ist Betriebsversammlung	nein, 16 Uhr	wert	16 Uhr	Schreib allen: Morgen um 16 Uhr ist Betriebsversammlung
+chefin	g:gruppe_schreiben	Schreib allen: Morgen um 16 Uhr ist Betriebsversammlung	doch nicht	abbrechen		Schreib niemandem, brich den Auftrag ab
+fahrgemeinschaft	fg-f1	Wann holt Enno die Leute am Montag ab?	das ist zu früh, mach 6 Uhr	wert	6 Uhr	Setz die Abholung durch Enno am Montag auf 6 Uhr
+teamleiter	material-anfragen	Wir brauchen noch Handschuhe	zehn Paar	wert	10 Paar	Wir brauchen noch 10 Paar Handschuhe
+teamleiter	g:psa_bestellen	Wir brauchen noch 10 Paar Handschuhe	am besten bis Montag	wert	bis Montag	Wir brauchen bis Montag noch 10 Paar Handschuhe
+verwaltung	g:krank_eintragen	Meld Kira ab morgen krank	bis wann ist egal, sagen wir Freitag	wert	bis Freitag	Meld Kira ab morgen bis Freitag krank
+qm	qm-f20	Wie viele Abweichungen gab es dieses Jahr?	und in Testdorf?	nur	Testdorf	Wie viele Abweichungen gab es dieses Jahr in Testdorf?
+qm	qm-f20	Wie viele Abweichungen gab es dieses Jahr in Testdorf?	welche war die schlimmste?	bezug_ding	welche	Welche Abweichung dieses Jahr in Testdorf war die schlimmste?
+chefin	nachricht-senden	Schreib Sverre dass er mich anrufen soll	heute noch	wert	heute	Schreib Sverre dass er mich heute noch anrufen soll
+chefin	nachricht-senden	Schreib Sverre dass er mich heute noch anrufen soll	und Enno genauso	gleiche_aktion_person	Enno	Schreib Enno dass er mich heute noch anrufen soll
+unterkunft	pers-f18	Welche Verträge enden im Januar?	was kostet das im Monat?	bezug_ding	das	Was kostet {h} im Monat?
+unterkunft	unt-f10	Was kostet {h} im Monat?	kündige das	bezug_ding	das	Kündige {h}
+verwaltung	pers-f16	Wer hat bald Geburtstag?	wann?	bezug_person	wann	Wann hat {p} Geburtstag?
+verwaltung	pers-f15	Wann hat {p} Geburtstag?	erinner mich dran	bezug_person	dran	Erinner mich an den Geburtstag von {p}
+teamleiter	plan-f8	Mir fehlt morgen einer	am besten ein SI	wert	SI	Mir fehlt morgen ein SI
+teamleiter	leute-anfragen	Mir fehlt morgen ein SI	für Übungstal	wert	Übungstal	Mir fehlt morgen ein SI in Übungstal
+fahrgemeinschaft	fz-f6	Wer hat kein Auto für Montag?	wer könnte die mitnehmen?	bezug_person	die	Wer könnte {pp} am Montag mitnehmen?
+fahrgemeinschaft	fg-f1	Wer könnte {pp} am Montag mitnehmen?	teil das bitte ein	bezug_person	das	Setz {pp} am Montag bei {p1} ins Auto
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	wann kommt das wieder?	bezug_ding	das	Wann kommt {f} aus der Werkstatt?
+fuhrpark	fz-f20	Wann kommt {f} aus der Werkstatt?	wer hatte es vorher?	bezug_ding	es	Wer hatte {f} vor der Werkstatt?
+projektmanager	pro-f21	Welches Projekt ist über dem Soll?	um wie viel?	bezug_ding	wie viel	Um wie viele Stunden liegt Projekt {x} über dem Soll?
+projektmanager	pro-f3	Um wie viele Stunden liegt Projekt {x} über dem Soll?	und Projekt Übung Drei?	anderes_ding	Übung Drei	Um wie viele Stunden liegt Projekt Übung Drei über dem Soll?
+einsatzleiter	plan-f18	Wer hat diese Woche die wenigsten Schichten?	den kannst du am Freitag noch einplanen	bezug_person	den	Plan {p} am Freitag ein
+einsatzleiter	g:po_ein	Plan {p} am Freitag ein	in Modellingen	wert	Modellingen	Plan {p} am Freitag in Modellingen ein
+material	g:ausgabe_geben	Gib Enno 4 Warnleuchten mit	für Musterstadt	wert	Musterstadt	Gib Enno 4 Warnleuchten für Musterstadt mit
+material	g:ausgabe_geben	Gib Enno 4 Warnleuchten für Musterstadt mit	ach, gib ihm lieber 6	wert	6	Gib Enno 6 Warnleuchten für Musterstadt mit
+master	sys-f7	Wer darf Löhne sehen?	und wer darf sie ändern?	bezug_thema	sie	Wer darf Löhne ändern?
+master	nb-f13	Wer darf Löhne ändern?	nimm dem Statistiker das weg	bezug_ding	das	Nimm dem Statistiker das Recht, Löhne zu ändern
+chefin	pers-f5	Wie viel Urlaub hat Enno noch?	reicht das für zwei Wochen?	bezug_ding	das	Reicht der Resturlaub von Enno für zwei Wochen?
+chefin	pers-f34	Reicht der Resturlaub von Enno für zwei Wochen?	trag ihm die ab dem 11. Januar ein	bezug_person	ihm, die	Trag Enno ab dem 11. Januar zwei Wochen Urlaub ein
+unterkunft	unt-f8	Wer zieht als nächstes aus?	wann?	bezug_person	wann	Wann zieht {p} aus?
+unterkunft	unt-f8	Wann zieht {p} aus?	dann ist das Bett frei für Gesa, buch das ab dem Tag	bezug_person	das Bett, dem Tag	Buch das Bett von {p} ab dem Auszug für Gesa
+lohn	fz-f5	Was kostet uns Enno im Monat?	und Arvid?	andere_person	Arvid	Was kostet uns Arvid im Monat?
+lohn	fz-f5	Was kostet uns Arvid im Monat?	wer ist teurer?	bezug_thema	wer	Wer kostet mehr im Monat, Enno oder Arvid?
+verwaltung	g:krank_eintragen	Trag Mila für die nächsten drei Tage krank ein	nein, vier	wert	4 Tage	Trag Mila für die nächsten vier Tage krank ein
+verwaltung	g:krank_eintragen	Trag Mila für die nächsten vier Tage krank ein	doch nicht	abbrechen		Mach die letzte Änderung rückgängig: Krankmeldung von Mila
+qm	g:abweichung	Erfasse eine Abweichung: Absperrung umgefallen	in Musterstadt	wert	Musterstadt	Erfasse eine Abweichung in Musterstadt: Absperrung umgefallen
+qm	g:abweichung	Erfasse eine Abweichung in Musterstadt: Absperrung umgefallen	Schwere hoch	wert	Schwere hoch	Erfasse eine Abweichung in Musterstadt mit Schwere hoch: Absperrung umgefallen
+lohn	g:stundensatz	Setz bei Hanno 14,80 die Stunde	gilt ab sofort	wert	ab heute	Setz bei Hanno ab heute 14,80 die Stunde
+lohn	g:stundensatz	Setz bei Hanno ab heute 14,80 die Stunde	war falsch	abbrechen		Mach die letzte Änderung rückgängig: Stundensatz von Hanno
+fuhrpark	g:fz_ganz	Bus 5 ist kaputt	der Motor	wert	Motor	Bus 5 ist kaputt, es ist der Motor
+fuhrpark	g:fz_kaputt	Bus 5 ist kaputt, es ist der Motor	wann ist er wieder da?	bezug_ding	er	Wann ist Bus 5 wieder da?
+master	sys-f20	Hat Mila einen Zugang?	welche Rolle hat sie?	bezug_person	sie	Welche Rolle hat Mila?
+master	pers-f30	Welche Rolle hat Mila?	sperr sie bis Montag	bezug_person	sie	Sperr den Zugang von Mila bis Montag
+einsatzleiter	g:krank_eintragen	Bruno ist ab Montag krank	bis Mittwoch	wert	bis Mittwoch	Bruno ist von Montag bis Mittwoch krank
+einsatzleiter	g:krank_eintragen	Bruno ist von Montag bis Mittwoch krank	wer springt ein?	bezug_thema	wer	Wer springt von Montag bis Mittwoch für Bruno ein?
+einsatzleiter	fz-f6	Wer springt von Montag bis Mittwoch für Bruno ein?	nimm Gesa	bezug_thema	Gesa	Setz Gesa von Montag bis Mittwoch für Bruno ein
+unterkunft	unt-f12	Wer wohnt in der Pension Probe?	bis wann bleiben die?	bezug_person	die	Bis wann bleiben die Bewohner der Pension Probe?
+unterkunft	unt-f7	Bis wann bleiben die Bewohner der Pension Probe?	verlänger das bis Ende Januar	bezug_ding	das	Verlängere den Aufenthalt in der Pension Probe bis Ende Januar
+chefin	pro-f7	Wer ist unser größter Kunde?	wie viel Umsatz ist das?	bezug_ding	das	Wie viel Umsatz machen wir mit {k}?
+chefin	wi-f13	Wie viel Umsatz machen wir mit {k}?	und der zweitgrößte?	bezug_thema	der zweitgrößte	Wie viel Umsatz machen wir mit unserem zweitgrößten Kunden?
+verwaltung	pers-f1	Bei wem läuft zuerst ein Schein ab?	schreib ihm dass er ihn verlängern muss	bezug_person	ihm, ihn	Schreib {p}, dass der Schein verlängert werden muss
+qm	sm-f12	Was ist noch offen?	welche davon ist am ältesten?	bezug_ding	davon	Welcher offene Punkt ist am ältesten?
+qm	qm-f14	Welcher offene Punkt ist am ältesten?	wer kümmert sich darum?	bezug_ding	darum	Wer kümmert sich um den ältesten offenen Punkt?
+chefin	plan-f8	Wer ist heute krank?	seit wann schon?	bezug_person	seit wann	Seit wann ist {p} krank?
+chefin	pers-f32	Seit wann ist {p} krank?	wie oft war der dieses Jahr krank?	bezug_person	der	Wie oft war {p} dieses Jahr krank?
+fuhrpark	fz-f3	Welche Autos müssen bald zum TÜV?	welches zuerst?	bezug_ding	welches	Welches Auto muss zuerst zum TÜV?
+fuhrpark	fz-f3	Welches Auto muss zuerst zum TÜV?	mach für das einen Termin am 7. Januar	bezug_ding	das	Mach für {f} einen TÜV-Termin am 7. Januar
+master	sys-f20	Welche Konten sind gesperrt?	warum?	warum		Warum sind die Konten gesperrt?
+master	pers-f2	Warum sind die Konten gesperrt?	entsperr das von Oda	bezug_ding	das von Oda	Entsperr das Konto von Oda
+einsatzleiter	g:po_kann_nicht	Arvid will am Freitag nicht nachts arbeiten	wer könnte tauschen?	bezug_thema	wer	Wer könnte am Freitag die Nachtschicht mit Arvid tauschen?
+einsatzleiter	g:po_tausch	Wer könnte am Freitag die Nachtschicht mit Arvid tauschen?	frag den ersten	bezug_person	den ersten	Frag {p1}, ob ein Tausch der Nachtschicht am Freitag mit Arvid geht
+unterkunft	unt-f2	Ist in der Wohnung Modell noch was frei?	wer wohnt da?	bezug_ding	da	Wer wohnt in der Wohnung Modell?
+unterkunft	unt-f12	Wer wohnt in der Wohnung Modell?	setz Hanno mit rein	bezug_ding	mit rein	Bring Hanno in der Wohnung Modell unter
+teamleiter	g:praesenz	Ida ist heute nicht gekommen	sie geht auch nicht ans Telefon	wert	nicht erreichbar	Ida ist heute nicht gekommen und geht nicht ans Telefon
+teamleiter	plan-f22	Ida ist heute nicht gekommen und geht nicht ans Telefon	gib das weiter	bezug_thema	das	Schreib der Einsatzleitung, dass Ida heute nicht gekommen und nicht erreichbar ist
+verwaltung	pers-f15	Ist Piet noch bei uns?	seit wann ist er da?	bezug_person	er	Seit wann ist Piet bei uns?
+verwaltung	pers-f15	Seit wann ist Piet bei uns?	wann läuft sein Vertrag aus?	bezug_person	sein	Wann läuft der Vertrag von Piet aus?
+qm	g:abweichung	In Testdorf fehlt ein Schild	mach da eine Abweichung draus	bezug_ding	da	Erfasse eine Abweichung in Testdorf: Schild fehlt
+qm	g:abweichung	Erfasse eine Abweichung in Testdorf: Schild fehlt	Frist eine Woche	wert	Frist eine Woche	Erfasse eine Abweichung in Testdorf mit Frist eine Woche: Schild fehlt
+chefin	lohn-f20	Haben alle ihren Lohn bekommen?	wer nicht?	bezug_thema	wer nicht	Wer hat seinen Lohn noch nicht bekommen?
+chefin	lohn-f16	Wer hat seinen Lohn noch nicht bekommen?	kümmer dich drum	bezug_person	drum	Leg für den fehlenden Lohn von {p} eine Aufgabe an
+fuhrpark	g:fz_kaputt	Kombi 4 hat einen Platten	hinten links	wert	hinten links	Kombi 4 hat hinten links einen Platten
+master	sys-f4	Wer war zuletzt online?	wann genau?	bezug_person	wann	Wann genau war {p} zuletzt online?
+master	plan-f53	Wann genau war {p} zuletzt online?	welche Rolle hat der?	bezug_person	der	Welche Rolle hat {p}?
+einsatzleiter	lohn-f24	Hat Cleo zu viele Stunden?	wie viele denn?	bezug_thema	wie viele	Wie viele Stunden hat Cleo?
+einsatzleiter	plan-f40	Wie viele Stunden hat Cleo?	dann gib ihr Freitag frei	bezug_person	ihr	Gib Cleo am Freitag frei
+unterkunft	unt-f8	Wann zieht Elif aus?	verlänger bis Ende Januar	bezug_ding	bis Ende Januar	Verlängere den Aufenthalt von Elif bis Ende Januar
+teamleiter	plan-f54	Wo muss ich am Dienstag hin?	wann muss ich da sein?	bezug_ort	da	Wann muss ich am Dienstag auf der Baustelle sein?
+teamleiter	nb-f2	Wann muss ich am Dienstag auf der Baustelle sein?	wen nehme ich mit?	bezug_thema	wen	Wen nehme ich am Dienstag zur Baustelle mit?
+verwaltung	g:aufnahme	Neuer Mitarbeiter Bernd Neuling	geboren am 12.03.1990	wert	geboren 12.03.1990	Leg den neuen Mitarbeiter Bernd Neuling an, geboren am 12.03.1990
+verwaltung	g:aufnahme	Leg den neuen Mitarbeiter Bernd Neuling an, geboren am 12.03.1990	fängt am 1. Februar an	wert	ab 1. Februar	Leg den neuen Mitarbeiter Bernd Neuling ab 1. Februar an, geboren am 12.03.1990
+qm	qm-f1	Welche Abweichungen sind überfällig?	wer ist verantwortlich?	bezug_thema	wer	Wer ist für die überfälligen Abweichungen verantwortlich?
+qm	qm-f12	Wer ist für die überfälligen Abweichungen verantwortlich?	erinner den	bezug_person	den	Erinnere {p} an die überfällige Abweichung
+lohn	lohn-f20	Hat Alba ihre Abrechnung schon?	schick sie ihr	bezug_person	sie, ihr	Schick Alba die Abrechnung
+lohn	g:lohnabrechnung-da	Schick Alba die Abrechnung	und Cleo auch	gleiche_aktion_person	Cleo	Schick Cleo die Abrechnung
+fuhrpark	g:fahrzeug	Gib Oda ein Auto	irgendeins	wert	egal welches	Gib Oda irgendein freies Auto
+fuhrpark	g:fz_frei	Gib Oda irgendein freies Auto	bis Freitag	wert	bis Freitag	Gib Oda bis Freitag irgendein freies Auto
+master	g:einladung	Gib Oda Zugang zur App	als Teamleiter	wert	Teamleiter	Gib Oda als Teamleiter Zugang zur App
+einsatzleiter	plan-f17	Arbeitet Hanno am Wochenende?	und letztes Wochenende?	anderer_tag	letztes Wochenende	Hat Hanno letztes Wochenende gearbeitet?
+einsatzleiter	lohn-f22	Hat Hanno letztes Wochenende gearbeitet?	dann soll er mal frei haben	bezug_person	er	Gib Hanno am Wochenende frei
+unterkunft	unt-f2	Welche Betten sind nächste Woche frei?	wo ist es am günstigsten?	bezug_thema	wo	In welcher Unterkunft sind nächste Woche die günstigsten freien Betten?
+unterkunft	unt-f2	In welcher Unterkunft sind nächste Woche die günstigsten freien Betten?	reservier zwei für Kira und Oda	bezug_ding	zwei	Buch nächste Woche in {h} zwei Betten für Kira und Oda
+chefin	plan-f8	Wie viele Leute sind im Urlaub?	wann kommen die wieder?	bezug_person	die	Wann kommen {pp} aus dem Urlaub zurück?
+chefin	plan-f8	Wann kommen {pp} aus dem Urlaub zurück?	kommt noch jemand dazu?	bezug_thema	dazu	Wer geht noch in Urlaub?
+verwaltung	pers-f23	Wer hat keinen Personalausweis hinterlegt?	erinner die alle	bezug_person	die alle	Erinnere {pp} an den fehlenden Personalausweis
+verwaltung	g:dokument	Erinnere {pp} an den fehlenden Personalausweis	bis Ende der Woche	wert	bis Ende der Woche	Erinnere {pp} an den fehlenden Personalausweis mit Frist Ende der Woche
+qm	qm-f14	Was wurde diese Woche gemeldet?	ist das schlimm?	bezug_ding	das	Wie schwer ist die Meldung von dieser Woche?
+qm	zw-f6	Wie schwer ist die Meldung von dieser Woche?	gib das an Enno	bezug_ding	das	Gib die Meldung von dieser Woche als Aufgabe an Enno
+einsatzleiter	plan-f40	Wie viele Stunden hat Alba diese Woche?	und nächste?	anderer_tag	nächste Woche	Wie viele Stunden hat Alba nächste Woche?
+einsatzleiter	plan-f12	Wie viele Stunden hat Alba nächste Woche?	das ist zu viel, nimm sie Freitag raus	bezug_person	sie	Nimm Alba nächste Woche am Freitag aus dem Plan
+material	mat-f9	Wie viele Absperrgitter haben wir im Lager?	reicht das für Montag?	bezug_ding	das	Reichen die Absperrgitter im Lager für Montag?
+material	mat-f9	Reichen die Absperrgitter im Lager für Montag?	bestell sonst nach	bezug_ding	nach	Bestell die Absperrgitter nach, die für Montag fehlen
+master	sys-f6	Wie viele Konten gibt es?	wie viele davon sind aktiv?	bezug_ding	davon	Wie viele Konten sind aktiv?
+master	sys-f6	Wie viele Konten sind aktiv?	lösch die alten	bezug_ding	die alten	Lösch die nicht mehr aktiven Konten
+chefin	sm-f10	Gib mir eine Übersicht über Testdorf	wer leitet das?	bezug_ort	das	Wer leitet die Baustelle Testdorf?
+chefin	plan-f15	Wer leitet die Baustelle Testdorf?	wann ist da Schluss?	bezug_ort	da	Bis wann läuft die Baustelle Testdorf?
+projektmanager	pro-f14	Welches Projekt läuft am schlechtesten?	warum?	warum		Warum läuft Projekt {x} am schlechtesten?
+projektmanager	pro-f20	Warum läuft Projekt {x} am schlechtesten?	wer ist der Kunde?	bezug_ding	der Kunde	Wer ist der Kunde von Projekt {x}?
+lohn	g:ist-frei	Bestätige die Stunden von Joris	alle vom Dezember	wert	Dezember	Bestätige alle Stunden von Joris vom Dezember
+verwaltung	g:uk_umzug	Lasse zieht um	neue Adresse ist Musterweg 12 in Frankfurt	wert	Musterweg 12 in Frankfurt	Ändere die Adresse von Lasse auf Musterweg 12 in Frankfurt
+verwaltung	g:person_feld	Ändere die Adresse von Lasse auf Musterweg 12 in Frankfurt	ab Februar	wert	ab Februar	Ändere die Adresse von Lasse ab Februar auf Musterweg 12 in Frankfurt
+material	plan-f29	Reichen die Handlampen für nächste Woche?	Wer hat noch Material von uns?	nichts		Wer hat noch Material von uns?
+verwaltung	pers-f16	Wer hat bald Geburtstag?	Welche Telefonnummer hat Dario Beispiel?	nichts		Welche Telefonnummer hat Dario Beispiel?
+material	plan-f29	Reichen die Handlampen für nächste Woche?	was hat dario fürn stundenlohn	nichts		was hat dario fürn stundenlohn
+lohn	g:lohnabrechnung-da	Schick Alba die Abrechnung	bei wem hab ich gar kein stundensatz drin	nichts		bei wem hab ich gar kein stundensatz drin
+einsatzleiter	plan-f25	Wie viele Leute sind am Mittwoch in Probeheim?	Welche Schichten haben keine Uhrzeit?	nichts		Welche Schichten haben keine Uhrzeit?
+projektmanager	pro-f20	Warum läuft Projekt {x} am schlechtesten?	Wann endet Projekt Übung Eins?	nichts		Wann endet Projekt Übung Eins?
+verwaltung	g:aufnahme	Leg den neuen Mitarbeiter Bernd Neuling an, geboren am 12.03.1990	piet fragt was von seinem urlaub übrig ist	nichts		piet fragt was von seinem urlaub übrig ist
+lohn	g:stundensatz	Setz bei Hanno 14,80 die Stunde	Wer hat am Sonntag gearbeitet?	nichts		Wer hat am Sonntag gearbeitet?
+qm	qm-f20	Wie viele Abweichungen gab es dieses Jahr in Testdorf?	wie lang brauch ma im schnitt bis a mangel behoben is	nichts		wie lang brauch ma im schnitt bis a mangel behoben is
+unterkunft	unt-f2	Welche Betten sind nächste Woche frei?	welche papier fehlt bei linus für arbeit	nichts		welche papier fehlt bei linus für arbeit
+verwaltung	g:krank_eintragen	Meld Kira ab morgen krank	Wie viel Urlaub hat Alba Testmann genommen?	nichts		Wie viel Urlaub hat Alba Testmann genommen?
+unterkunft	unt-f7	Bis wann bleiben die Bewohner der Pension Probe?	bis wann muss ich haus übungsblick kündigen	nichts		bis wann muss ich haus übungsblick kündigen
+material	g:psa_bestellen	Bestell 20 Stück von {x}	ham wir genug baken für modellingen am montag, brauch 40	nichts		ham wir genug baken für modellingen am montag, brauch 40
+chefin	wi-f14	Welche offene Rechnung ist die älteste?	Welche Freigaben warten auf mich? Liste aller offenen Entscheidungen.	nichts		Welche Freigaben warten auf mich? Liste aller offenen Entscheidungen.
+qm	g:abweichung	Erfasse eine Abweichung in Musterstadt: Absperrung umgefallen	hat irgendwer morgen dienst ohne gültigen sipo ausweis, ned dass was passiert	nichts		hat irgendwer morgen dienst ohne gültigen sipo ausweis, ned dass was passiert
+verwaltung	g:aufnahme	Leg den neuen Mitarbeiter Bernd Neuling an, geboren am 12.03.1990	Welche Schichten hat Alba nächste Woche?	nichts		Welche Schichten hat Alba nächste Woche?
+master	sys-f4	Wer war zuletzt online?	Welche Tankbelege hat noch niemand zugeordnet?	nichts		Welche Tankbelege hat noch niemand zugeordnet?
+einsatzleiter	plan-f1	Wer genau arbeitet am Mittwoch in Probeheim?	Wer hat morgen noch nicht zugesagt?	nichts		Wer hat morgen noch nicht zugesagt?
+projektmanager	pro-f11	Wie läuft Projekt Übung Eins?	was liegt bei mir zur freigabe	nichts		was liegt bei mir zur freigabe
+master	sys-f4	Wer war zuletzt online?	passwort vom bruno wann zuletzt geändert	nichts		passwort vom bruno wann zuletzt geändert
+qm	qm-f20	Wie viele Abweichungen gab es dieses Jahr?	welche leute ham noch nie ne schulung gehabt bei uns	nichts		welche leute ham noch nie ne schulung gehabt bei uns
+fuhrpark	fz-f20	Wann kommt {f} aus der Werkstatt?	PSA-Bedarf für Piet Entwurf anlegen: Sicherheitsstiefel Größe 43.	nichts		PSA-Bedarf für Piet Entwurf anlegen: Sicherheitsstiefel Größe 43.
+lohn	g:lohnabrechnung-da	Schick Alba die Abrechnung	Welchen Stundenlohn hat Enno Sandmark?	nichts		Welchen Stundenlohn hat Enno Sandmark?
+unterkunft	unt-f7	Bis wann bleiben die Bewohner der Pension Probe?	Bis wann kann ich Haus Übungsblick kostenlos stornieren?	nichts		Bis wann kann ich Haus Übungsblick kostenlos stornieren?
+chefin	plan-f8	Wer ist heute krank?	Wer war am Samstag in Testdorf BÜ?	nichts		Wer war am Samstag in Testdorf BÜ?
+qm	qm-f20	Wie viele Abweichungen gab es dieses Jahr?	Welche Maßnahme ist zu spät dran?	nichts		Welche Maßnahme ist zu spät dran?
+projektmanager	pro-f20	Warum läuft Projekt {x} am schlechtesten?	Wie viele Schichten hat Übung Zwei noch?	nichts		Wie viele Schichten hat Übung Zwei noch?
+einsatzleiter	plan-f25	Wie viele Leute sind am Mittwoch in Probeheim?	i bin vom gerüst gfalln	nichts		i bin vom gerüst gfalln
+unterkunft	unt-f7	Bis wann bleiben die Bewohner der Pension Probe?	Wer zieht am Freitag aus?	nichts		Wer zieht am Freitag aus?
+unterkunft	unt-f10	Was kostet {h} im Monat?	Sind alle für morgen untergebracht?	nichts		Sind alle für morgen untergebracht?
+material	g:psa_bestellen	Bestell 20 Stück von {x}	Welche Baustelle hat am meisten Material?	nichts		Welche Baustelle hat am meisten Material?
+lohn	plan-f40	Wie viele Stunden hatte Cleo im November?	Wann hat Sverre zuletzt mehr Geld bekommen?	nichts		Wann hat Sverre zuletzt mehr Geld bekommen?
+einsatzleiter	g:krank_eintragen	Bruno ist von Montag bis Mittwoch krank	Wer war gestern in Testdorf?	nichts		Wer war gestern in Testdorf?
+fuhrpark	g:fz_kaputt	Kombi 4 hat einen Platten	Liste aller Schadensmeldungen vom 01.11. bis 30.11.2026.	nichts		Liste aller Schadensmeldungen vom 01.11. bis 30.11.2026.
+qm	g:abweichung	Erfasse eine Abweichung in Testdorf: Schild fehlt	arbeitet grade jemand ohne gültigen sipo ausweis	nichts		arbeitet grade jemand ohne gültigen sipo ausweis
+fahrgemeinschaft	fg-f1	Wer könnte {pp} am Montag mitnehmen?	Wer hat noch keinen Platz?	nichts		Wer hat noch keinen Platz?
+unterkunft	unt-f12	Wer wohnt in der Wohnung Modell?	Wie viele Leute schlafen heute in Haus Übungsblick?	nichts		Wie viele Leute schlafen heute in Haus Übungsblick?
+teamleiter	plan-f54	Wo muss ich am Dienstag hin?	Welche Schicht ist am Freitag noch offen?	nichts		Welche Schicht ist am Freitag noch offen?
+material	mat-f9	Reichen die Absperrgitter im Lager für Montag?	Welche Schicht braucht Material am Freitag?	nichts		Welche Schicht braucht Material am Freitag?
+verwaltung	g:uk_umzug	Lasse zieht um	Wie viele Mitarbeiter sprechen Polnisch?	nichts		Wie viele Mitarbeiter sprechen Polnisch?
+master	sys-f7	Wer darf Löhne sehen?	Welche Wochen kann ich archivieren?	nichts		Welche Wochen kann ich archivieren?
+material	mat-f9	Reichen die Absperrgitter im Lager für Montag?	muss ich irgendwas freigeben an bestellungen	nichts		muss ich irgendwas freigeben an bestellungen
+material	g:ausgabe_geben	Gib Enno 4 Warnleuchten für Musterstadt mit	Auf wie vielen Baustellen liegt Material?	nichts		Auf wie vielen Baustellen liegt Material?
+chefin	nachricht-senden	Schreib Sverre dass er mich heute noch anrufen soll	Welche Leistungsnachweise fehlen vom letzten Monat?	nichts		Welche Leistungsnachweise fehlen vom letzten Monat?
+master	g:einladung	Gib Oda Zugang zur App	Wo ist Bus 5 (XX-UE 104)? (aktueller Standort oder Status, z. B. Werkstatt)	nichts		Wo ist Bus 5 (XX-UE 104)? (aktueller Standort oder Status, z. B. Werkstatt)
+teamleiter	g:praesenz	Ida ist heute nicht gekommen	Welche Einsätze sind ohne LN?	nichts		Welche Einsätze sind ohne LN?
+lohn	plan-f40	Wie viele Stunden hat Alba im Dezember?	Wer hat mehr als 200 Stunden?	nichts		Wer hat mehr als 200 Stunden?
+verwaltung	g:person_feld	Ändere die Adresse von Lasse auf Musterweg 12 in Frankfurt	Welche Dokumente fehlen bei Falk?	nichts		Welche Dokumente fehlen bei Falk?
+einsatzleiter	plan-f6	Welche Schichten sind am Dienstag noch offen?	Auf welchen Baustellen wird heute Nacht gearbeitet?	nichts		Auf welchen Baustellen wird heute Nacht gearbeitet?
+fuhrpark	g:fz_ganz	Bus 5 ist kaputt	welcher waga frisst am meischta geld des johr	nichts		welcher waga frisst am meischta geld des johr
+einsatzleiter	plan-f12	Wie viele Stunden hat Alba nächste Woche?	Welches Fahrzeug mit mindestens fünf Sitzplätzen ist am Montag, 28.12.2026, frei?	nichts		Welches Fahrzeug mit mindestens fünf Sitzplätzen ist am Montag, 28.12.2026, frei?
+master	sys-f6	Wie viele Konten gibt es?	Lege eine Aufgabe für Bruno Probst-Probe an: Belege suchen.	nichts		Lege eine Aufgabe für Bruno Probst-Probe an: Belege suchen.
+teamleiter	plan-f8	Mir fehlt morgen einer	Bei welcher Baustelle muss ich nachfassen?	nichts		Bei welcher Baustelle muss ich nachfassen?
+unterkunft	unt-f7	Bis wann bleiben die Bewohner der Pension Probe?	Wer wohnt in Haus Übungsblick?	nichts		Wer wohnt in Haus Übungsblick?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	Melde einen Schaden an Bus 6: Spiegel abgebrochen	nichts		Melde einen Schaden an Bus 6: Spiegel abgebrochen
+einsatzleiter	plan-f18	Wer hat diese Woche die wenigsten Schichten?	Wer kann morgen in Beispielhausen einspringen?	nichts		Wer kann morgen in Beispielhausen einspringen?
+einsatzleiter	plan-f1	Wer genau arbeitet am Mittwoch in Probeheim?	Haben wir genug Rottenwarngeräte für zwei Baustellen gleichzeitig?	nichts		Haben wir genug Rottenwarngeräte für zwei Baustellen gleichzeitig?
+teamleiter	material-anfragen	Wir brauchen noch Handschuhe	kollege hat sich verbrannt am motor	nichts		kollege hat sich verbrannt am motor
+einsatzleiter	fz-f6	Wer springt von Montag bis Mittwoch für Bruno ein?	Wer ist am Donnerstag frei?	nichts		Wer ist am Donnerstag frei?
+qm	qm-f14	Was wurde diese Woche gemeldet?	Welche Unfälle hatten wir dieses Jahr?	nichts		Welche Unfälle hatten wir dieses Jahr?
+lohn	plan-f40	Wie viele Stunden hat Cleo im Dezember?	azk bruno minus 16 weil ausgezahlt	nichts		azk bruno minus 16 weil ausgezahlt
+master	g:einladung	Gib Oda Zugang zur App	wer is nächste woche noch nirgends drin	nichts		wer is nächste woche noch nirgends drin
+master	pers-f30	Welche Rolle hat Mila?	Melde Alba Testmann ab heute (Donnerstag, 24.12.2026) krank.	nichts		Melde Alba Testmann ab heute (Donnerstag, 24.12.2026) krank.
+chefin	lohn-f20	Haben alle ihren Lohn bekommen?	Wie oft war Dario dieses Jahr krank?	nichts		Wie oft war Dario dieses Jahr krank?
+qm	qm-f12	Wer ist für die überfälligen Abweichungen verantwortlich?	hat wer länger als 10 stunden gearbeitet im dezember	nichts		hat wer länger als 10 stunden gearbeitet im dezember
+teamleiter	plan-f54	Wo muss ich am Dienstag hin?	Welche Mitarbeiter haben Rumänisch als Sprache hinterlegt?	nichts		Welche Mitarbeiter haben Rumänisch als Sprache hinterlegt?
+verwaltung	pers-f16	Wer hat bald Geburtstag?	hat elif ihre warnjacke schon gekriegt	nichts		hat elif ihre warnjacke schon gekriegt
+verwaltung	pers-f15	Seit wann ist Piet bei uns?	Wer ist ohne Vertretung abwesend?	nichts		Wer ist ohne Vertretung abwesend?
+chefin	plan-f15	Wer leitet die Baustelle Testdorf?	Welche eigenen Kosten sind eingetragen?	nichts		Welche eigenen Kosten sind eingetragen?
+verwaltung	g:aufnahme	Neuer Mitarbeiter Bernd Neuling	Wer hat keinen Ausweis abgegeben?	nichts		Wer hat keinen Ausweis abgegeben?
+verwaltung	g:aufnahme	Neuer Mitarbeiter Bernd Neuling	Welche PSA-Ausgabe ist ohne Unterschrift?	nichts		Welche PSA-Ausgabe ist ohne Unterschrift?
+fahrgemeinschaft	fz-f6	Wer hat kein Auto für Montag?	wer kann denn noch fahren am samstag	nichts		wer kann denn noch fahren am samstag
+material	plan-f29	Reichen die Handlampen für nächste Woche?	was kost ne absperrbake neu	nichts		was kost ne absperrbake neu
+master	plan-f53	Wann genau war {p} zuletzt online?	Welche Daten sind doppelt oder widersprüchlich?	nichts		Welche Daten sind doppelt oder widersprüchlich?
+qm	sm-f12	Was ist noch offen?	Auf welcher Baustelle war seit mehr als vier Wochen keine Kontrolle?	nichts		Auf welcher Baustelle war seit mehr als vier Wochen keine Kontrolle?
+material	mat-f3	Was fehlt im Lager?	Welche Artikel gehören zur Kategorie Absperrung?	nichts		Welche Artikel gehören zur Kategorie Absperrung?
+material	mat-f9	Wie viele Absperrgitter haben wir im Lager?	Gesamtwert des Lagerbestands in Euro zum Jahresende 31.12.2026.	nichts		Gesamtwert des Lagerbestands in Euro zum Jahresende 31.12.2026.
+teamleiter	material-anfragen	Uns fehlen drei Absperrgitter	dr kolleg isch vo dr loiter gfalla	nichts		dr kolleg isch vo dr loiter gfalla
+fuhrpark	g:fz_frei	Gib Oda irgendein freies Auto	wer hat dies jahr am meisten schäden gebaut	nichts		wer hat dies jahr am meisten schäden gebaut
+chefin	lohn-f20	Haben alle ihren Lohn bekommen?	welche baustelle frisst grad am meisten geld	nichts		welche baustelle frisst grad am meisten geld
+teamleiter	g:praesenz	Ida ist heute nicht gekommen	Wann hatte Cleo Musterfeld zuletzt frei?	nichts		Wann hatte Cleo Musterfeld zuletzt frei?
+teamleiter	g:praesenz	Ida ist heute nicht gekommen	Wie lange arbeitet Cleo Musterfeld heute?	nichts		Wie lange arbeitet Cleo Musterfeld heute?
+projektmanager	pro-f3	Um wie viele Stunden liegt Projekt {x} über dem Soll?	krankenstand december, wie viele leute out	nichts		krankenstand december, wie viele leute out
+einsatzleiter	plan-f6	Welche Schichten sind am Montag noch offen?	Wer arbeitet morgen früh (Frühschicht am Freitag, 25.12.2026)?	nichts		Wer arbeitet morgen früh (Frühschicht am Freitag, 25.12.2026)?
+teamleiter	leute-anfragen	Mir fehlt morgen ein SI	Welches Material brauchen wir morgen?	nichts		Welches Material brauchen wir morgen?
+chefin	g:gruppe_schreiben	Schreib allen: Morgen ist Betriebsversammlung	Wie viele Aufgaben sind in Bearbeitung?	nichts		Wie viele Aufgaben sind in Bearbeitung?
+unterkunft	unt-f2	Welche Betten sind nächste Woche frei?	Wie viel sparen wir mit Unterkunft statt Fahrt?	nichts		Wie viel sparen wir mit Unterkunft statt Fahrt?
+verwaltung	g:uk_umzug	Lasse zieht um	Welche Krankmeldung hat noch kein Attest?	nichts		Welche Krankmeldung hat noch kein Attest?
+unterkunft	unt-f12	Wer wohnt in der Pension Probe?	wann war zuletzt putzen in haus übungsblick	nichts		wann war zuletzt putzen in haus übungsblick
+einsatzleiter	plan-f25	Wie viele Leute sind am Mittwoch in Probeheim?	Wie viele Sakras brauchen wir am Montag?	nichts		Wie viele Sakras brauchen wir am Montag?
+projektmanager	w:projektleiter	Wer leitet Projekt Übung Zwei?	Wie viel Budget ist bei Projekt Übung Eins noch übrig?	nichts		Wie viel Budget ist bei Projekt Übung Eins noch übrig?
+verwaltung	g:aufnahme	Neuer Mitarbeiter Bernd Neuling	wer hat nächste woche frei oder ist krank	nichts		wer hat nächste woche frei oder ist krank
+material	g:ausgabe_geben	Gib Enno 4 Warnleuchten mit	Wie viel Geld haben wir 2026 für Material ausgegeben?	nichts		Wie viel Geld haben wir 2026 für Material ausgegeben?
+einsatzleiter	plan-f40	Wie viele Stunden hat Alba diese Woche?	Cleo Musterfeld am Montag, 28.12.2026, in Testdorf BÜ durch Linus Tannreich ersetzen.	nichts		Cleo Musterfeld am Montag, 28.12.2026, in Testdorf BÜ durch Linus Tannreich ersetzen.

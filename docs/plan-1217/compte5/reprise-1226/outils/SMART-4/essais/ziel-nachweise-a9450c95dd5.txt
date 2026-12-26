@@ -1,0 +1,84 @@
+== 1440 chefin
+     chefin · aucune pièce échue · ordinaire : Ida Fantasius (plans ABC) · médicale : Kira Vorlage (plans ABC)
+--- clé éteinte, les deux pièces échues
+OK   page : Ida Fantasius (schein) n'est dans aucun plan à l'écran · écran nulle part · calcul nulle part · noms lus A:6 B:3 C:6
+OK   page : Kira Vorlage (medizin) n'est dans aucun plan à l'écran · écran nulle part · calcul nulle part · noms lus A:6 B:3 C:6
+OK   page : aucune phrase
+     Wily · (aucune phrase) · ordinaire nulle part · médicale nulle part
+     Chefin chez Wily, clé éteinte : dehors si les dossiers sont déjà chargés, placée sinon (constat, pas une attente)
+OK   Wily : aucune phrase
+--- clé ALLUMÉE, les deux pièces échues
+OK   page : Ida Fantasius (schein) n'est dans aucun plan à l'écran · écran nulle part · calcul nulle part · noms lus A:6 B:3 C:6
+OK   page : Kira Vorlage (medizin) n'est dans aucun plan à l'écran · écran nulle part · calcul nulle part · noms lus A:6 B:3 C:6
+OK   page : la phrase est là, sans nom · Nachweise geprüft: 3 Personen sind deshalb an mindestens einem Tag nicht eingeplant.
+     Wily · Nachweise geprüft 3 Personen sind deshalb an mindestens einem Tag nicht eingeplant. · ordinaire nulle part · médicale nulle part
+OK   Wily : pièce ordinaire échue, pas placée
+OK   Wily : pièce médicale échue, pas placée, ou dit « nicht geprüft »
+OK   Wily : la phrase est là, aucun des deux noms
+TOUT OK
+exit 0
+== 390 chefin
+     chefin · aucune pièce échue · ordinaire : Ida Fantasius (plans ABC) · médicale : Kira Vorlage (plans ABC)
+--- clé éteinte, les deux pièces échues
+OK   page : Ida Fantasius (schein) n'est dans aucun plan à l'écran · écran nulle part · calcul nulle part · noms lus A:6 B:3 C:6
+OK   page : Kira Vorlage (medizin) n'est dans aucun plan à l'écran · écran nulle part · calcul nulle part · noms lus A:6 B:3 C:6
+OK   page : aucune phrase
+     Wily · (aucune phrase) · ordinaire nulle part · médicale nulle part
+     Chefin chez Wily, clé éteinte : dehors si les dossiers sont déjà chargés, placée sinon (constat, pas une attente)
+OK   Wily : aucune phrase
+--- clé ALLUMÉE, les deux pièces échues
+OK   page : Ida Fantasius (schein) n'est dans aucun plan à l'écran · écran nulle part · calcul nulle part · noms lus A:6 B:3 C:6
+OK   page : Kira Vorlage (medizin) n'est dans aucun plan à l'écran · écran nulle part · calcul nulle part · noms lus A:6 B:3 C:6
+OK   page : la phrase est là, sans nom · Nachweise geprüft: 3 Personen sind deshalb an mindestens einem Tag nicht eingeplant.
+     Wily · Nachweise geprüft 3 Personen sind deshalb an mindestens einem Tag nicht eingeplant. · ordinaire nulle part · médicale nulle part
+OK   Wily : pièce ordinaire échue, pas placée
+OK   Wily : pièce médicale échue, pas placée, ou dit « nicht geprüft »
+OK   Wily : la phrase est là, aucun des deux noms
+TOUT OK
+exit 0
+== 1440 einsatzleiter
+     einsatzleiter · aucune pièce échue · ordinaire : Ida Fantasius (plans ABC) · médicale : Jaro Erfunden (plans ABC)
+--- clé éteinte, les deux pièces échues
+OK   einsatzleiter · Wily aus : Rückgängig, plus personne dans la semaine
+     Wily · (aucune phrase) · ordinaire ABC · médicale ABC
+OK   Wily : pièce ordinaire échue, placée quand même (le défaut)
+OK   Wily : pièce médicale échue, placée quand même (le défaut)
+OK   Wily : aucune phrase
+OK   base après le Ja (Plan A) : pièce ordinaire écrite dans la semaine · 6 personnes écrites
+--- clé ALLUMÉE, les deux pièces échues
+OK   einsatzleiter · Wily an : Rückgängig, plus personne dans la semaine
+     Wily · Nachweise geprüft 3 Personen sind deshalb an mindestens einem Tag nicht eingeplant. · ordinaire nulle part · médicale nulle part
+OK   Wily : pièce ordinaire échue, pas placée
+OK   Wily : pièce médicale échue, pas placée, ou dit « nicht geprüft »
+OK   Wily : la phrase est là, aucun des deux noms
+OK   base après le Ja (Plan A) : pièce ordinaire pas écrite dans la semaine · 6 personnes écrites
+TOUT OK
+exit 0
+== 390 einsatzleiter
+     einsatzleiter · aucune pièce échue · ordinaire : Ida Fantasius (plans ABC) · médicale : Jaro Erfunden (plans ABC)
+--- clé éteinte, les deux pièces échues
+OK   einsatzleiter · Wily aus : Rückgängig, plus personne dans la semaine
+     Wily · (aucune phrase) · ordinaire ABC · médicale ABC
+OK   Wily : pièce ordinaire échue, placée quand même (le défaut)
+OK   Wily : pièce médicale échue, placée quand même (le défaut)
+OK   Wily : aucune phrase
+OK   base après le Ja (Plan A) : pièce ordinaire écrite dans la semaine · 6 personnes écrites
+--- clé ALLUMÉE, les deux pièces échues
+OK   einsatzleiter · Wily an : Rückgängig, plus personne dans la semaine
+     Wily · Nachweise geprüft 3 Personen sind deshalb an mindestens einem Tag nicht eingeplant. · ordinaire nulle part · médicale nulle part
+OK   Wily : pièce ordinaire échue, pas placée
+OK   Wily : pièce médicale échue, pas placée, ou dit « nicht geprüft »
+OK   Wily : la phrase est là, aucun des deux noms
+OK   base après le Ja (Plan A) : pièce ordinaire pas écrite dans la semaine · 6 personnes écrites
+TOUT OK
+exit 0
+== 1440 fuhrpark
+OK   clé éteinte : « Das macht die Einsatzleitung », aucun plan calculé
+OK   clé allumée : « Das macht die Einsatzleitung », aucun plan calculé
+TOUT OK
+exit 0
+== 390 fuhrpark
+OK   clé éteinte : « Das macht die Einsatzleitung », aucun plan calculé
+OK   clé allumée : « Das macht die Einsatzleitung », aucun plan calculé
+TOUT OK
+exit 0
