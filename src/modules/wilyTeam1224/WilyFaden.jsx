@@ -17,17 +17,17 @@ import { useFadenMarken, letzterLeseKnopf } from "./useFadenMarken.js";
 import { tuerenImTeam, erstDerFinger } from "./tueren.js";
 import "./stil/grund.css"; import "./stil/gemeinsam.css"; import "./stil/zeichen.css"; import "./stil/start.css"; import "./stil/feld.css"; import "./stil/antwort.css"; import "./stil/ja.css"; import "./stil/hoert.css";
 
-const rueck = () => import("../wilyChat1225/ChatRueck.jsx"), ChatRueck = faul(rueck, { still: true }), ChatHerkunft = faul(() => rueck().then((m) => ({ default: m.ChatHerkunft })), { still: true });   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : « Wily damit beauftragen » aus einem Chat
+const rueck = () => import("../wilyChat1225/ChatRueck.jsx"), ChatRueck = faul(rueck, { still: true }), ChatHerkunft = faul(() => rueck().then((m) => ({ default: m.ChatHerkunft })), { still: true }), ChatWahl = faul(() => rueck().then((m) => ({ default: m.ChatWahl })), { still: true });   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : « Wily damit beauftragen » aus einem Chat
 const KEINE_BEISPIELE = ["-"];   // les exemples sont à l'accueil : au-dessus du champ, rien ; le champ garde « Frag mich etwas … »
 const KLASSEN = { faden: "mx-msgs", eingabe: "mx-comp mx-wa-comp" };   // celles des fils de Team : tastaturRand.js et ma-shell.css les cherchent
 
 export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZurueck, frage = null, auftrag = null, buero = null, ausChat = null }) {
   const { Feld, tueren, ...rest } = wily;
   const wurzel = useRef(null), zahl = useRef(0);
-  const [reiter, setReiter] = useState(frage || (buero && buero.weiter) ? "gespraech" : "start");
+  const [reiter, setReiter] = useState(frage || (ausChat && ausChat.wahl) || (buero && buero.weiter) ? "gespraech" : "start");
   const [start, setStart] = useState(() => (frage ? { text: frage, t: "0", entwurfId: auftrag } : null));
   const [begruesst, setBegruesst] = useState(false), [abbruch, setAbbruch] = useState(0), [letzte, setLetzte] = useState(null), wer = (buero && buero.wer) || WER_ICH_BIN;
-  const spricht = useFadenMarken(wurzel);
+  const spricht = useFadenMarken(wurzel), [gewaehlt, setGewaehlt] = useState(null);   // 26.12 : was die Person selbst entscheidet (« Kannst du am Samstag arbeiten? »)
   useEffect(() => erstDerFinger(wurzel.current), []);
   const alt = useRef(buero && buero.bekannt ? buero.bekannt : null);   // la réponse déjà là quand le chat s'ouvre : elle ne ramène pas de l'accueil à la conversation
   const antwortDa = useCallback((e) => { setLetzte(e || null); if (e && e.id && alt.current === e.id) return; alt.current = e ? e.id : null; setReiter("gespraech"); }, []);
@@ -46,12 +46,12 @@ export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZuru
     <div className="mx-chat mx-team-fil wtm" id="wily-faden" data-wtm={beginn ? "start" : "gespraech"} data-anker="ma-team.wily" ref={wurzel} onClick={auf}>
       {beginn ? <div className="wtm-nacht" aria-hidden="true"><i /></div> : null}
       <WilyKopf onZurueck={onZurueck} onLesen={vorlesenVerfuegbar() === true ? lesen : null} spricht={beginn ? begruesst : spricht} unter={buero ? buero.unter : null}>{buero ? buero.stadtKnopf(beginn ? null : letzte) : null}</WilyKopf>
-      {ausChat ? <ChatHerkunft q={ausChat} /> : null}
+      {ausChat ? <ChatHerkunft q={ausChat} /> : null}{ausChat && ausChat.wahl && !gewaehlt ? <ChatWahl wahl={ausChat.wahl} onWahl={(w) => { setGewaehlt(w); fragen(w.satz); }} /> : null}
       {beginn ? <WilyStart vorname={vorname} onFrage={fragen} wer={wer} fragen={buero ? buero.fragen : undefined}>{buero ? buero.stadt : null}</WilyStart> : null}{!beginn && buero && buero.leiste ? <div className="wtb-leiste">{buero.leiste(() => setReiter("start"))}</div> : null}
       <Feld {...rest} tueren={buero ? tueren : tuerenImTeam(tueren, onListe)} ganzerFaden klassen={KLASSEN} ohneKopf ohneReiter ohneKi ohneBriefing beispiele={KEINE_BEISPIELE} reiter={reiter} onReiter={setReiter}
         onAntwort={antwortDa} startFrage={start} diktatAus={abbruch} />
       <button type="button" className="wtm-abbruch" data-anker="ma-team.wily.abbrechen" onClick={() => setAbbruch((n) => n + 1)}>{tt("Abbrechen")}</button>
-      {ausChat ? <ChatRueck q={ausChat} letzte={letzte} /> : null}
+      {ausChat ? <ChatRueck q={gewaehlt ? { ...ausChat, sagt: gewaehlt.chat || "" } : ausChat} letzte={ausChat.wahl && !gewaehlt ? null : letzte} /> : null}
     </div>
   );
 }

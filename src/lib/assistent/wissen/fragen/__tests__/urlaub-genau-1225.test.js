@@ -35,3 +35,8 @@ it("ein Name in zwei Stücken, nur neben dem anderen Teil desselben Namens", () 
 it("« nächste wo » ist die nächste Woche, « wo » bleibt sonst die Frage nach dem Ort", () => {
   expect(gehoertRichten("wer hat nächste wo urlaub")).toMatch(/nächste Woche urlaub/i); expect(gehoertRichten("die nächste, wo ist sie")).toBe("die nächste, wo ist sie");
 });
+it("Überschneidungen beim Urlaub, und wer im Büro da ist", () => {
+  const zwei = [URLAUB, a({ id: "b", typ: "urlaub", name: "Beispiel Ben", maId: "m2", von: "2027-01-14", bis: "2027-01-20" })], t = sag("⇢plan-f8 Urlaub überschneidet sich im Januar", zwei); expect(t).toMatch(/1 Überschneidung/); expect(t).toMatch(/Max Muster und Beispiel Ben: 14\.01\.2027 bis 15\.01\.2027/);
+  expect(sag("⇢plan-f8 Urlaub überschneidet sich im Januar", [URLAUB, { ...KRANK, von: "2027-01-12", bis: "2027-01-13", name: "Beispiel Ben", maId: "m2" }])).toMatch(/Kein Urlaub überschneidet sich/);
+  const b = sag("⇢pers-f13 Büro anwesend am 28.12.2026", [a({ id: "p", typ: "urlaub", name: "Muster Planerin", von: "2026-12-28", bis: "2026-12-29" })]); expect(b).toMatch(/Muster Planerin: abwesend/); expect(b).toMatch(/nicht abwesend gemeldet/); expect(b).toMatch(/Beispiel Lohn/);
+});

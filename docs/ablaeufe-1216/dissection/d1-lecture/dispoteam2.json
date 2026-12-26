@@ -166,7 +166,7 @@
   },
   "manques": [],
   "bugs": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:950 — weiterSenden passe alleKanalText(t) (null au-delà de 2000 signes) et l.938 gruppenText(t) (« » au-delà de la borne) sans contrôle : le transfert d'un texte long échoue au serveur et n'est compté que comme « Nicht an alle Chats weitergeleitet (n/m) », sans raison.",
+    "src/modules/dispoteam/komm/KommTeam.jsx:948 — weiterSenden (anZiel) passe alleKanalText(t) (null au-delà de 2000 signes) et l.949 gruppenText(t) (« » au-delà de la borne) sans contrôle : le transfert d'un texte long échoue au serveur et n'est compté que comme « Nicht an alle Chats weitergeleitet (n/m) », sans raison.",
     "src/modules/dispoteam/komm/KommTeam.jsx:1270 — weiterZiele n'exclut « Alle Mitarbeiter » pour le compte de test (alleTk) que sous fixGros3An ; sous AUS le compte de test peut cocher Alle, le serveur refuse (42501) et l'échec est muet (contrairement à la saisie, verrouillée l.718).",
     "src/modules/dispoteam/komm/b4Termine.js:21 — sous tagesbericht:dialog, les Termine du fil à deux sont lus deux fois (b4TermineLesen via dmFaden et KommTeam.jsx:666 via tFaden) ; le résultat fusionné dans `termine` n'est rendu que dans la branche Ganzes Team, où dmFaden est toujours null : lecture RPC inutile.",
     "src/modules/dispoteam/komm/kommRubriken.js:167 — fristTag compte le jour sur l'heure de l'appareil alors que faelligAus (kommAnsicht.js:316) fixe l'échéance sur le jour de Berlin : un poste hors fuseau de Berlin peut afficher « Heute »/« Morgen » décalés ; idem erinnerungAb (kommAnsicht.js:355) qui compare l'heure de Berlin en fuseau local.",

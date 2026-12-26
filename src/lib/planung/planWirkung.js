@@ -52,12 +52,15 @@ const pfadKey = (p) => p.join("\u0001");
 /** Même valeur ? Comparée par son CONTENU : dans le brouillon de wocheAendern un objet se lit par un proxy, et la semaine
  *  relue du magasin après l'écriture omet les champs vides (`maId: ""`). Vide = "", null ou absent. */
 const leer = (v) => v === "" || v == null;
+// 25.12 (ZWILLING-SMART-4) : la porte pose sur chaque jour touché « qui, quand » (`stand`). Ce cachet n'est pas une saisie : compté comme une différence,
+// « ↶ Rückgängig » d'une Baustelle qu'on vient de créer ne retirait rien, sans le dire. Toute autre différence garde la ligne, comme avant.
+const cachet = (v) => leer(v) || (istObjekt(v) && typeof v.am === "string" && Object.keys(v).every((k) => k === "am" || k === "von"));
 function gleich(a, b, tiefe = 0) {
   if (a === b || (leer(a) && leer(b))) return true;
   if (!istObjekt(a) || !istObjekt(b) || tiefe > 8) return false;
   const k = new Set([...Object.keys(a), ...Object.keys(b)]);
   k.delete("length");
-  for (const x of k) if (!gleich(a[x], b[x], tiefe + 1)) return false;
+  for (const x of k) if (!(x === "stand" && cachet(a[x]) && cachet(b[x])) && !gleich(a[x], b[x], tiefe + 1)) return false;
   return true;
 }
 
@@ -96,6 +99,7 @@ function melden() {
   if (typeof queueMicrotask === "function") queueMicrotask(los); else Promise.resolve().then(los);
 }
 export const planWirkungJetzt = () => stand;
+let zurueckUm = 0; /** Wann zuletzt « ↶ Rückgängig » gedrückt wurde (ms, 0 : noch nie) : wer danach « Erledigt » sagen will, sieht nach. */ export const planZurueckUm = () => zurueckUm;
 export function planWirkungAbonnieren(f) { hoerer.add(f); return () => { hoerer.delete(f); }; }
 export function planWirkungSchliessen() { if (stand) { stand = null; melden(); } }
 /** L'écran d'une adresse : « /plan/kw52-2026 » → « plan ». */
@@ -159,7 +163,7 @@ export function nochAktuell(s, wocheJetzt) {
 export function planWirkungRueckgaengig(s = stand) {
   if (!s || s.rueckgaengig || typeof s.zurueck !== "function") return false;
   const werte = s.aenderungen.map((a) => ({ pfad: a.pfad, alt: a.alt, neu: a.neu }));
-  rueckErwartet = { tag: s.tag };
+  rueckErwartet = { tag: s.tag }; zurueckUm = Date.now();
   s.zurueck(s.tag, (m) => {
     const entfernen = [];
     for (const a of werte) {
@@ -192,5 +196,5 @@ function bandMontieren() {
 }
 
 /** Pour les bancs : remet le module à zéro. */
-export function _planWirkungZuruecksetzen() { stand = null; zaehler = 0; rueckErwartet = null; hoerer.clear(); montiert = null; }
+export function _planWirkungZuruecksetzen() { stand = null; zurueckUm = 0; zaehler = 0; rueckErwartet = null; hoerer.clear(); montiert = null; }
 export const _planWirkungMontiert = () => montiert;

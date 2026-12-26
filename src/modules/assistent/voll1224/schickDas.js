@@ -35,12 +35,12 @@ const WOCHE = "(diese|nächste|kommende|letzte|vorige)", ALLTAG = [
   [new RegExp(`^(?:was|wie\\s?viel)\\s+kostet\\s+(?:uns\\s+)?(?:die|${WOCHE})\\s+woche$`, "iu"), (m) => `Was haben wir ${(m[1] || "diese").toLowerCase()} Woche ausgegeben?`],
   [/^(?:was\s+kosten\s+wir|(?:welche|wie\s+viele?)\s+kosten\s+(?:hatten|haben)\s+wir|was\s+kostet\s+uns)\s+(?:in\s+)?(diesen|diesem|letzten|letztem|vorigen)\s+monat$/iu, (m) => `Was haben wir ${/^dies/iu.test(m[1]) ? "diesen" : "letzten"} Monat ausgegeben?`],
   [new RegExp(`^was\\s+(?:ist|lief|ging|war)\\s+(?:in\\s+)?(?:der\\s+)?${WOCHE}[rn]?\\s+woche\\s+(?:alles\\s+)?(?:schief(?:gelaufen|gegangen)?|schlecht(?:\\s+gelaufen)?|nicht\\s+gut(?:\\s+gelaufen)?)$|^welche\\s+probleme\\s+(?:gab|gibt)\\s+es\\s+${WOCHE}\\s+woche$`, "iu"), (m) => `Welche Baustelle hatte ${(m[1] || m[2]).toLowerCase()} Woche die meisten Probleme?`],
-  [/^wer\s+(?:darf|kann)\s+als\s+(\S+(?:\s\S+)?)\s+(?:arbeiten|eingesetzt\s+werden|eingeplant\s+werden)$/iu, (m) => `Wie viele ${m[1]} haben wir?`],
+  [/^wer\s+(?:darf|kann)\s+als\s+(\S+(?:\s\S+)?)\s+(?:arbeiten|eingesetzt\s+werden|eingeplant\s+werden)$/iu, (m) => `⇢pers-f14 Wie viele ${m[1]} haben wir?`],
   [/^wer\s+(?:kommt|ist|kam|war)\s+(?:heute\s+)?(?:zu\s+spät|verspätet|unpünktlich)(?:\s+heute|\s+gekommen)?$/iu, () => "Wer hat sich heute vor Ort gemeldet?"],
   [/^ist\s+(?:mein|unser|das)\s+team\s+(heute|morgen)?\s*(?:vollständig|komplett|voll|besetzt)$/iu, (m) => `Sind ${(m[1] || "heute").toLowerCase()} noch Posten offen?`],
   [/^wer\s+(?:ist|arbeitet)\s+(heute|morgen)\s+in\s+meinem\s+team$|^wer\s+(?:ist|arbeitet)\s+in\s+meinem\s+team\s+(heute|morgen)$/iu, (m) => `Wer arbeitet ${(m[1] || m[2]).toLowerCase()}?`],
   [/^welche\s+baustellen\s+(?:laufen|sind)\s+(?:gerade|heute|jetzt|aktuell|diese\s+woche)(?:\s+aktiv|\s+offen)?$/iu, () => "Wie viele Baustellen haben wir?"],
-  [/^wie\s+weit\s+(?:ist|sind\s+wir\s+(?:auf|mit|in|bei))\s+(?!(?:(?:den|unseren|allen)\s+)?(?:\p{L}*ziele?n?|leistungsnachweisen?|lns|rechnungen|aufgaben)\b|es\b|er\b|sie\b|der\s+weg\b)(?:(?:die\s+baustelle|das\s+projekt)\s+)?((?:(?!\bvon\b|\bentfernt\b|\bweg\b|\bnach\b|\bbis\b).)+)$/iu, (m) => `Wann endet ${m[1]}?`],
+  [/^wie\s+weit\s+(?:ist|sind\s+wir\s+(?:auf|mit|in|bei))\s+(?!(?:(?:den|unseren|allen)\s+)?(?:\p{L}*ziele?n?|leistungsnachweisen?|lns|rechnungen|aufgaben)\b|es\b|er\b|sie\b|der\s+weg\b)(?:(?:die\s+baustelle|das\s+projekt)\s+)?((?:(?!\bvon\b|\bentfernt\b|\bweg\b|\bnach\b|\bbis\b).)+)$/iu, (m) => (/projekt|übung/iu.test(m[0]) ? `Wann endet ${m[1]}?` : `Wie steht es um ${m[1]}?`)],
 ];
 export function kurzSatz(q) {
   const kahl = txt(q).replace(/[\s?.!]+$/u, ""), e = EIN.exec(kahl); if (e) return { satz: `Plane ${e[1]} ein` }; for (const [re, zu] of ALLTAG) { const m = re.exec(kahl); if (m) return { satz: zu(m) }; } const bf = besetztFrage(kahl); if (bf) return { satz: bf };

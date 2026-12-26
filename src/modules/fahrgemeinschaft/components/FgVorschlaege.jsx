@@ -295,7 +295,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   l'on compare une proposition à l'autre d'un coup d'œil.
                   ============================================================ */}
               <div className="uk-fakten">
-                <span>👤 {tt("Fahrer")}: <b>{v.fahrer.name}</b>
+                <span>👤 {tt("Fahrer")}: <b>{(v.fahrer && v.fahrer.name) || tt("ohne Fahrer")}</b>
                   {v.fahrzeugArt === "privat" ? " 🚙 " + tt("Privatauto") : v.kennzeichen ? ` 🚐 ${v.kennzeichen}` : ""}</span>
                 <span>🪑 {v.plaetze} {tt("Plätze")}</span>
                 {v.unterkunftName && <span>🏠 {tt("Start")}: {v.unterkunftName}</span>}
@@ -450,7 +450,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                 {f.status === "Änderung erforderlich" && f.bestaetigungAufgehobenGrund &&
                   <div className="warnrow">↩ {tt("Bestätigung zurückgenommen")}: {f.bestaetigungAufgehobenGrund}</div>}
                 <div className="uk-fakten">
-                  <span>👤 {tt("Fahrer")}: <b>{f.fahrer.name}</b>{f.kennzeichen ? ` · 🚐 ${f.kennzeichen}` : ""}</span>
+                  <span>👤 {tt("Fahrer")}: <b>{(f.fahrer && f.fahrer.name) || tt("ohne Fahrer")}</b>{f.kennzeichen ? ` · 🚐 ${f.kennzeichen}` : ""}</span>
                   {f.treffpunkt && (() => { const t = treffpunktTeile(f.treffpunkt); return (
                     <span className="tp-zeile">📍 {tt("Treffpunkt")}: {t.text}
                       {t.url && <a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}

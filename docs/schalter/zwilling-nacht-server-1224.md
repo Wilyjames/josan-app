@@ -22,6 +22,13 @@ Le résultat ne se garde que si `zwilling:nacht_probe_1224` et `zwilling:nacht_t
 - Mesuré au banc (monde inventé, paquet déployé, PGlite) : sept jours, 94 pannes, 18 appels (90 minutes disponibles), 0,33 s par appel en moyenne, 0,75 s au plus ; base : 133 requêtes, 0,45 s en tout ; plan identique avant et après.
 - Preuve au projet de test : `prets/SMART3-NACHT-WOCHE-TEST-1225.sql`.
 
+## Une tranche appelle la suivante (26.12.2026, migration 20261224023200, Z1)
+- Avant : un appel par minute, 90 au plus par nuit. Une panne coûte plus cher quand le plan grandit, et il y a plus de pannes. Au banc (monde inventé, un processus neuf par appel), tranches par jour, celle de lecture comprise : 48 pannes = 3, 70 = 7, 96 = 11, 143 = 29, 191 = 69. Sept jours tenaient jusqu'à environ 105 pannes par jour.
+- Un jour sans plan n'a que la tranche de lecture : 1.
+- Maintenant : une tranche gardée appelle la suivante tout de suite, dans la même fenêtre, une à la fois, toujours 0,7 s de calcul. Le tic de la minute commence la nuit et la reprend si un appel est tombé.
+- La fonction de bord ne change pas : rien à redéployer. Retour : l'inverse de 20261224023200 rend l'appel par minute.
+- Preuve en plein jour au projet de test : le même `prets/SMART3-NACHT-WOCHE-TEST-1225.sql` ; la suite prend l'heure jugée par le tic.
+
 ## Données
 - L'état lu porte des noms. Il reste dans une table fermée à tous, sans la paie, et il est effacé dès que le calcul est fini ou tombé.
 - Les Zusagen ne sont pas lues : elles changent des phrases, pas le plan gardé.
@@ -35,4 +42,4 @@ Le résultat ne se garde que si `zwilling:nacht_probe_1224` et `zwilling:nacht_t
 ## Standardwerte
 Aucune valeur à régler.
 
-Bancs : `src/__tests__/zwilling-nacht-1224/nacht-server-pglite.test.js`, `nacht-woche-pglite.test.js`
+Bancs : `src/__tests__/zwilling-nacht-1224/nacht-server-pglite.test.js`, `nacht-woche-pglite.test.js`, `nacht-kette-pglite.test.js`

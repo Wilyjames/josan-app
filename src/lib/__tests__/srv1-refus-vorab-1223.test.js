@@ -16,7 +16,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 const rpc = vi.fn();
 vi.mock("../../supabase.js", () => ({ supabase: { rpc: (...a) => rpc(...a) } }));
 
-import { _refusVorabSetzen, REGEL } from "../refusVorab1218.js";
+import { setVerlaufAkteur, verlaufAkteur } from "../verlauf.js"; import { _refusVorabSetzen, REGEL } from "../refusVorab1218.js";
 import { arbeitsunfallRepository } from "../../modules/arbeitsunfall/repository.js";
 import { tagesberichtRepository, vertretungRepository } from "../../modules/tagesbericht/repository.js";
 import { umfragenRepository } from "../../modules/chat/umfragen.js";
@@ -32,7 +32,7 @@ const als = (drole, o = {}) => welt({ akteur: () => ({ drole, email: `${drole}@e
 const ergebnis = async (f) => { try { return { ok: await f() }; } catch (e) { return { code: e.code }; } };
 const rufe = () => rpc.mock.calls.map((c) => c[0]);
 
-afterEach(() => { _refusVorabSetzen(null); rpc.mockReset(); });
+afterEach(() => { setVerlaufAkteur(null); _refusVorabSetzen(null); rpc.mockReset(); });
 
 describe("① les règles sont celles du serveur", () => {
   it("Verbandbuch, eigene Unfälle, Vertretungsplan, Journal", () => {
@@ -53,6 +53,17 @@ const FAELLE = [
   ["vernetzung_ereignis_melden", "mitarbeiter", "teamleiter", () => EREIGNIS_JOURNAL({ p_art: "x" })],
 ];
 describe("② qui n'a pas le droit ne demande pas, qui l'a demande", () => {
+  it("26.12. : un compte du bureau dans l'app du Mitarbeiter ne demande pas SES Unfälle ni l'état du chat ; un Mitarbeiter sans fiche non plus ; un vrai Mitarbeiter, oui", async () => {
+    const maApp = (mehr) => { setVerlaufAkteur({ drole: "mitarbeiter", rolle: "mitarbeiter", name: "Erfunden", maId: "m1", ...mehr }); return als("mitarbeiter", { akteur: verlaufAkteur }); };   // par la vraie porte de la session
+    const lesen = () => arbeitsunfallRepository.eigene();
+    rpc.mockResolvedValue({ data: [], error: null });
+    for (const mehr of [{ kontoRolle: "disposition" }, { kontoOhneAkte: true }]) { _refusVorabSetzen(maApp(mehr)); expect((await ergebnis(lesen)).code).toBe("42501"); }
+    _refusVorabSetzen(maApp({ kontoRolle: "disposition" })); await ergebnis(() => umfragenRepository.lesen("k1"));
+    expect(rufe()).toEqual([]);
+    _refusVorabSetzen(maApp({})); await lesen(); expect(rufe()).toEqual(["arbeitsunfaelle_eigene"]);
+    const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
+    expect(app).toContain('account.role!=="mitarbeiter"?{kontoRolle:account.role}'); expect(app).toContain("!account.mitarbeiter_id?{kontoOhneAkte:true}");
+  });
   for (const [name, ohne, mit, lesen] of FAELLE) {
     it(name, async () => {
       rpc.mockResolvedValue(REFUS);

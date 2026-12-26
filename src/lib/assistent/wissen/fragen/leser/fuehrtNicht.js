@@ -16,6 +16,12 @@ const pfaendungSatz = (x) => (schalterAn("lohn:pfaendung_1224") !== true ? null 
 /** Schlüssel → [der Satz, was es stattdessen gibt]. */
 export const FUEHRT_NICHT = Object.freeze({
   pfaendung: ["Pfändungen einer Person führt die App nicht.", "In den Lohn-Einstellungen steht nur die Pfändungsfreigrenze."],
+  eingangsrechnung: ["Rechnungen, die wir selbst bezahlen müssen, führt die App nicht.", "Sie stehen in Lexoffice. Hier siehst du nur die Rechnungen an unsere Kunden."],
+  zahlungsziel: ["Ein eigenes Zahlungsziel je Kunde führt die App nicht.", "Bei jeder Rechnung steht, wann sie fällig ist. Frag mich: „Welche Rechnungen sind noch offen?“"],
+  arbeitserlaubnis: ["Eine Arbeitserlaubnis oder einen Aufenthaltstitel führt die App nicht als eigenes Feld.", "Ist ein Dokument dazu abgelegt, steht es in der Personalakte unter Dokumente."],
+  appnutzung: ["Wer die App noch nie geöffnet hat, führe ich nicht als Liste.", "Wer eine Schicht noch nicht bestätigt hat, sage ich dir."],
+  fahrzeugkauf: ["Wann ein Fahrzeug gekauft wurde, führt die App nicht.", "Kennzeichen, TÜV, Versicherung und Kilometer sage ich dir."],
+  versicherungsbeitrag: ["Was eine Versicherung für ein Fahrzeug kostet, führt die App nicht als eigenes Feld.", "Welche Fahrzeuge versichert sind und bis wann, sage ich dir."],
   bank: ["Bankverbindungen führt die App nicht.", "Sie stehen beim Steuerbüro oder bei der Bank."],
   abgabe: ["Einen Abgabetermin für den Lohn führt die App nicht.", "Was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"],
   lohnlauf: ["Einen festen Termin für den Lohnlauf oder für den Abschluss führt die App nicht.", "Ab wann ein Monat geschlossen werden kann und was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"],
@@ -181,6 +187,14 @@ export const FUEHRT_NICHT = Object.freeze({
   nebenjob: ["Nebentätigkeiten führt die App nicht als eigenes Feld.", "Liegt ein Schreiben in der Akte, steht es bei den Dokumenten der Person."],
   betriebsferien: ["Betriebsferien führt die App nicht als eigenen Eintrag.", "Urlaub der einzelnen Personen und Tage ohne Schicht sage ich dir."],
   umsatzsteuer: ["Was ans Finanzamt geht, rechnet die App nicht.", "Das macht das Steuerbüro. Umsatz und Kosten sage ich dir."],
+  endeverschoben: ["Ob ein Ende verschoben wurde, führt die App nicht.", "Das geplante Ende eines Projekts und die letzte Schicht im Plan sage ich dir. Frag mich: „Bis wann geht die Baustelle?“"],
+  sicherungsplan: ["Ob ein Sicherungsplan freigegeben ist, führt die App nicht.", "Welcher Sicherungsplan und welche Betra am Tag im Wochenplan stehen, sage ich dir."],
+  einweisung: ["Wer auf einer Baustelle oder an einem Gerät eingewiesen ist, führt die App nicht als Liste.", "Nachweise und Schulungen einer Person stehen in ihren Unterlagen."],
+  ausruestungort: ["Was man auf eine Baustelle besonders mitnehmen oder anziehen muss, führt die App nicht als Feld.", "Notizen, Treffpunkt und Zeiten sage ich dir, wenn sie eingetragen sind."],
+  einschraenkung: ["Ob jemand etwas nicht machen darf, zum Beispiel nachts arbeiten, führt die App nicht als eigenes Feld.", "Funktion, Nachweise und gemeldete Verfügbarkeit sage ich dir."],
+  kmkosten: ["Was ein gefahrener Kilometer kostet, rechnet die App nicht.", "Genehmigtes Tankgeld im Monat und die Kosten der Fahrzeuge sage ich dir."],
+  alter: ["Alter und Geburtsjahr zeige ich nicht, auch nicht als Zahl.", "Geburtstage mit Tag und Monat sage ich dir, und wer wie lange dabei ist."],
+  auftragswert: ["Wie viel Geld für ein kommendes Jahr fest beauftragt ist, zählt die App nicht zusammen.", "Die Auftragssumme steht je Projekt bei den Projektdaten. Laufende Projekte und ihr Ende sage ich dir."],
   zufriedenheit: ["Zufriedenheit und Stimmung misst die App nicht.", "Reklamationen und offene Anträge sage ich dir."],
 });
 /** S5 25.12 : der trainierte Leser schickt den gesagten Satz (« ⇢ma-f90 mit welcher Frist kann ich kündigen ») : dann sagt das Wort, worum es geht. */

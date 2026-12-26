@@ -39,7 +39,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { sGet } from "../../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
 import { tt } from "../../../i18n.js"; import MindestGrundFeld from "./MindestGrundFeld.jsx"; import { mindestGrundFehler, mindestGrundPflicht, mindestStammdatenLesen, MINDEST_SD_QK } from "../../lohn/mindestGrund.js"; import { useAndereMinutenBezahlt } from "../../lohn/tagBezahlt1224.js"; import { lohnZeitIds, lohnZeitWunsch } from "../../lohn/monatWunsch1223.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
-import { clean, euro } from "../../../lib/format.js"; import { istDurchfuehrungHinweis } from "../istDurchfuehrung.js";
+import { clean, euro } from "../../../lib/format.js"; import { istDurchfuehrungHinweis } from "../istDurchfuehrung.js"; import { abgesagtSatz, mitAbsageFrage } from "../../durchfuehrung/absageTor1226.js";
 import { frage } from "../../../lib/frage.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 2c : champ d'heure maison chez la Sakra
 // 30.09.2026 : le jour d'un Kasten se lit « 30.09.2026 » (berlinDatum, comme au
@@ -401,10 +401,10 @@ export default function Zeiterfassung({
   });
 
   const durchfuehrungSetzen = (z, status, grundId) => mitLauf(async () => { const mzv = monatZuIn(abschlussQ.data, z && z.tag) ? monatZuVorab(z.tag) : ""; if (mzv) { sage(mzv, "err"); return; }   /* T44 (c) w4il : ui:monat_zu_klartext_1119 (AUS) — pas de motif pour un geste que le serveur refuse */ const spaet = await spaeterGrund(z); if (!spaet.ok) return;
-    const r = await zeitbefundRepository.durchfuehrungSetzen({ sid: z.sid, tag: z.tag,
+    const r = await mitAbsageFrage(`${z.person.name} · ${z.baustelle || "—"}`, (mit) => zeitbefundRepository.durchfuehrungSetzen({ ...mit, sid: z.sid, tag: z.tag,
       person: z.person, ort: z.ort, schichtDatum: z.tag, status, grundId,
       akteur, rolle: drole, baustelle: z.baustelle, maId: z.person.maId,
-      kanal: regel.kanal, erwartet: (z.durchfuehrung && z.durchfuehrung.status) || "offen", ...(spaet.grund ? { notiz: spaet.grund } : {}) });   // REV-ZB-19
+      kanal: regel.kanal, erwartet: (z.durchfuehrung && z.durchfuehrung.status) || "offen", ...(spaet.grund ? { notiz: spaet.grund } : {}) })); if (r && r.nein) return;   // REV-ZB-19
     const km = r && r.eintrag && r.eintrag.krankmeldung; if (km && !km.angelegt) sage(tt(KRANKMELDUNG_NICHT_ANGELEGT), "err"); else if (km && km.benachrichtigt === false) sage(tt(KRANK_DF_GLOCKE_NICHT_GESENDET), "warn"); else sage(tt("Gespeichert."));   // P051-F3 : la Krankmeldung manquée se DIT
   });
 
@@ -625,8 +625,8 @@ export default function Zeiterfassung({
     if (!await bestaetige(tt("Kasten als durchgeführt befunden"),
       tt("Jede noch offene Zeile dieses Kastens wird als durchgeführt befundet."),
       auftraege, uebersprungen, tt("Befunden"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return;
-    const verpasst = []; for (const a of auftraege) { try { await zeitbefundRepository.durchfuehrungSetzen(spaet.grund ? { ...a, notiz: spaet.grund } : a); } catch (e) { if (e && e.message === tt(DURCHFUEHRUNG_INZWISCHEN)) { verpasst.push(a.person.name); continue; } throw e; } }   // REV-ZB-19 : une ligne constatée par un autre depuis l'écran reste telle quelle
-    sage(`${tt("Befundet")}: ${auftraege.length - verpasst.length}` + (verpasst.length ? ` · ${tt("inzwischen von jemand anderem gesetzt, nicht geändert")}: ${verpasst.join(", ")}` : ""), verpasst.length ? "err" : undefined);
+    const verpasst = [], abgesagt = []; for (const a of auftraege) { try { await zeitbefundRepository.durchfuehrungSetzen(spaet.grund ? { ...a, notiz: spaet.grund } : a); } catch (e) { if (e && e.message === tt(DURCHFUEHRUNG_INZWISCHEN)) { verpasst.push(a.person.name); continue; } if (e && e.absage) { abgesagt.push(a.person); continue; } throw e; } }   // REV-ZB-19 : une ligne constatée par un autre depuis l'écran reste telle quelle
+    sage(`${tt("Befundet")}: ${auftraege.length - verpasst.length - abgesagt.length}` + (verpasst.length ? ` · ${tt("inzwischen von jemand anderem gesetzt, nicht geändert")}: ${verpasst.join(", ")}` : "") + (abgesagt.length ? ` · ${abgesagtSatz(abgesagt)}` : ""), verpasst.length || abgesagt.length ? "err" : undefined);
   });
 
   const abwesenheitEintragen = () => mitLauf(async () => {

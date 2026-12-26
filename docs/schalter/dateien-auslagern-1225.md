@@ -24,3 +24,9 @@
 **Rückweg** : `kv_dateien_lauf_starten('zurueck', …, 50)`, à répéter jusqu'à `dateien = 0` ; marche clé éteinte, chaque pièce est remise à l'octet près, empreinte vérifiée. Ensuite les deux fichiers `_inverse.sql` de `supabase/rollback/`.
 
 **Banc** : `src/__tests__/w4/dateien-lauf-1225-pglite.test.js`, `src/__tests__/w4/dateien-auslagern-1225-pglite.test.js`.
+
+## Versand (26.12.)
+`ln-mail` und `lexoffice-tankbeleg` lesen ihre Datei über `_shared/anlage.js` : Verweis → Bucket, Prüfsumme geprüft.
+Antwortet der Bucket nicht, wartet der Versand und versucht es weiter ; anderer Inhalt geht nie hinaus.
+**Beide Funktionen neu ausrollen, bevor Dateien ausgelagert werden.**
+Bank : `ln-mail-ablage-1226-pglite.test.js`, `lexoffice-ablage-1226/edge-ablage-1226.test.js`.

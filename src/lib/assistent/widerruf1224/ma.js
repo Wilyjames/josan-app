@@ -1,4 +1,7 @@
 // JOSAN HANDELN 12 — porte de l'aller → { porte du retour, phrase } : les ordres du Mitarbeiter. Pur, lu par auftragLauf.js. Un Tankbeleg envoyé ne se reprend pas : la carte le dit avant le « Ja ».
+/** 26.12 (ZWILLING-SMART-4) : was hinausgeht und bleibt. Die Karte sagt es vor dem « Ja » ; eine Unfallmeldung nicht : niemand soll davor zögern. */
+const BLEIBT = new Set(["maMitfahrtNein", "maMitfahrtProblem", "maBelegVerloren", "maNotfallTankung", "maUebergabeAntwort", "maMaterialZurueck", "maMaterialVerlust", "maScheinSenden", "maZeitMeldung", "maPanne", "maAutoAnfrage", "maUnterkunftProblem", "maKollegeSchreiben", "maTeamSchreiben", "maProblem"]);
+export const bleibtSatz = (schritte, gesagt = []) => ((schritte || []).some((x) => x && BLEIBT.has(x.porte)) && !(gesagt || []).some((t) => /nicht zurück/u.test(String(t))) ? "Das lässt sich nicht zurücknehmen." : null);
 export const MA_WIDERRUF = Object.freeze({
   maSchichtBestaetigen: { porte: "maSchichtUnsicher", text: "Deine Zusage zurücknehmen: die Schicht steht dann auf „unsicher“" },
   maSchichtNochUnsicher: { porte: "maSchichtBestaetigen", text: "Diese Schicht jetzt bestätigen" },

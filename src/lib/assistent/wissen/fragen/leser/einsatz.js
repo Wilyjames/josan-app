@@ -10,7 +10,7 @@ import { darfSchreiben, schreibRechteAktuell } from "../../../../roles.js";
 import { checkinRef } from "../../../../../modules/antraege/logic.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { teile } from "../erkennen.js"; import { leuteDer } from "./abfrage1224.js";
-import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, beruehrt, istOrt, istPerson, tagWort, uhr, txt, liste, lebt, einmal, aktive, rueckfrage, nichtGelesen, einTag, plusTage } from "../werkzeug.js"; import { istNachtEinsatz } from "./planung.js";
+import { satz, datum, zahlWort, zeitraum, wochenIn, schichtenIn, beruehrt, istOrt, istPerson, tagWort, uhr, txt, liste, lebt, einmal, aktive, rueckfrage, nichtGelesen, einTag, plusTage } from "../werkzeug.js"; import { istNachtEinsatz } from "./planung.js";
 
 const PLAN = { view: "plan" };
 const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von)), ortWort = (x) => (x.f.baustelle ? ` auf ${x.f.baustelle}` : "");
@@ -99,14 +99,15 @@ export const EINSATZ = {
     },
   },
   "plan-f24": {   // « Plan senden » garde pour chaque personne la copie de ce qu'elle a reçu (planKopie.js)
-    titel: "Plan verschickt", quelle: "Wochenplan (was mit „Plan senden“ verschickt wurde)", ansicht: "plan", braucht: ["plan"],
+    titel: "Plan verschickt", quelle: "Wochenplan (was mit „Plan senden“ verschickt wurde)", ansicht: "plan", braucht: ["plan"], gern: ["planWa"],
     leser(x) {
       const z = abHeute(x, zeitraum(x.f)), leer = ohneWoche(x, z); if (leer) return leer;
-      const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)).sort(nachTag).map((e) => { const b = e.week.blocks[e.block], k = namensSchluessel(e.name), c = kopieVon((b.days || [])[e.tag], k); return { e, da: !!c, alt: !!c && !inhaltGleich(c.i, personInhalt(b, e.tag, k)) }; });
+      const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)).sort(nachTag).map((e) => { const b = e.week.blocks[e.block], k = namensSchluessel(e.name), c = kopieVon((b.days || [])[e.tag], k), wa = txt((x.q.planWa || {})[`${txt(e.week.tag)}_${k}`]); return { e, wa, da: !!c || !!wa, alt: !!c && !inhaltGleich(c.i, personInhalt(b, e.tag, k)) }; });
       if (!l.length) return satz(`${z.wort}${ortWort(x)}: Es ist keine Schicht geplant.`, [], { ziel: PLAN });
+      /* Z0 k9 : der Versand per WhatsApp steht je Woche und Name (« state:wa »), nicht am Tag */ const waWer = einmal(l.filter((y) => y.wa).map((y) => y.e.name)), waTage = einmal(l.map((y) => y.wa.slice(0, 10)).filter((d) => /^\d{4}-\d\d-\d\d$/.test(d))).sort(), waWort = waWer.length ? `Per WhatsApp ging er an ${zahlWort(waWer.length, "Person", "Personen")}${waTage.length === 1 ? ` am ${datum(waTage[0])}` : waTage.length ? `, zuletzt am ${datum(waTage[waTage.length - 1])}` : ""}.` : "";
       const fehlt = l.filter((y) => !y.da), alt = l.filter((y) => y.alt), zeile = (y, w) => ({ text: `${y.e.name}: ${tagWort(y.e.iso)}, ${txt(y.e.baustelle)}, ${w}`, ziel: PLAN });
       if (fehlt.length === l.length) return satz(`${z.wort}${ortWort(x)}: Für keine der ${zahlWort(l.length, "Schicht", "Schichten")} ist ein Versand eingetragen.`, [], { ziel: PLAN, grenze: "Verschickt wird im Wochenplan mit « Plan senden »." });
-      return satz(`${z.wort}${ortWort(x)}: ${!fehlt.length && !alt.length ? `Der Plan ist verschickt, alle ${l.length} Schichten` : `${l.length - fehlt.length} von ${zahlWort(l.length, "Schicht", "Schichten")} verschickt${alt.length ? `, ${alt.length} seitdem geändert` : ""}`}.`, [...fehlt.map((y) => zeile(y, "noch nicht verschickt")), ...alt.map((y) => zeile(y, "nach dem Versand geändert"))], { ziel: PLAN, max: 20 });
+      return satz(`${z.wort}${ortWort(x)}: ${!fehlt.length && !alt.length ? `Der Plan ist verschickt, alle ${l.length} Schichten` : `${l.length - fehlt.length} von ${zahlWort(l.length, "Schicht", "Schichten")} verschickt${alt.length ? `, ${alt.length} seitdem geändert` : ""}`}.`, [...fehlt.map((y) => zeile(y, "noch nicht verschickt")), ...alt.map((y) => zeile(y, "nach dem Versand geändert"))], { ziel: PLAN, max: 20, ...(waWort ? { grenze: waWort } : {}) });
     },
   },
 };

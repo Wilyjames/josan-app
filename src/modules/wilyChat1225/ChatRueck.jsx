@@ -1,14 +1,18 @@
 // « Wily damit beauftragen » im Fenster « Wily » (ZWILLING-SMART-4, 25.12.2026) : oben, aus welchem Chat der Satz kommt ; ist etwas da, die Frage « In den Chat schreiben? ». Nichts geht ohne ein Ja hinaus, der Text lässt sich ändern.
 import "./chatRueck.css";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react"; import { planWirkungAbonnieren, planZurueckUm } from "../../lib/planung/planWirkung.js";
 import { tt } from "../../i18n.js";
 import { ergebnisText } from "./post.js";
 
 export function ChatHerkunft({ q, dazu = [] }) {
   return <p className="wch-her" data-anker="wily-chat.herkunft"><b>{tt("Aus dem Chat")} „{q.chat}“</b><span>{q.von ? `${q.von}: ` : ""}„{q.text}“</span>{dazu.length ? <small>{tt("Aus dem Verlauf ergänzt")}: {dazu.join(", ")}</small> : null}</p>;
 }
+/** 26.12 : das entscheidet die Person, nicht Wily. Eine Taste ist noch kein Auftrag : die Karte fragt danach noch einmal. */
+export function ChatWahl({ wahl, onWahl }) {
+  return <section className="wch-wahl" data-anker="wily-chat.wahl" aria-label={tt("Was möchtest du sagen?")}><b>{tt("Was möchtest du sagen?")}</b><div className="wch-akt">{wahl.map((w) => <button key={w.satz} type="button" className="btn-ghost" onClick={() => onWahl(w)}>{w.text}</button>)}</div></section>;
+}
 export default function ChatRueck({ q, letzte }) {
-  const e = ergebnisText(q, letzte), marke = e && e.text ? `${letzte.id}|${e.text}` : "", [zustand, setZustand] = useState({ marke: "", text: "", stand: "" }), z = zustand.marke === marke ? zustand : { marke, text: (e && e.text) || "", stand: "" };
+  const zurueck = useSyncExternalStore(planWirkungAbonnieren, planZurueckUm, () => 0), e = ergebnisText(q, letzte, zurueck), marke = e && e.text ? `${letzte.id}|${e.text}` : "", [zustand, setZustand] = useState({ marke: "", text: "", stand: "" }), z = zustand.marke === marke ? zustand : { marke, text: (e && e.text) || "", stand: "" };
   if (!e) return null;
   if (e.geheim) return <p className="wch-rueck wch-still" data-anker="wily-chat.geheim">{tt("Lohn, Gesundheit und Personalsachen schreibt Wily nicht in einen Chat.")}</p>;
   if (e.fremd) return <p className="wch-rueck wch-still" data-anker="wily-chat.fremd">{tt("Die Antwort nennt andere Personen. In den Chat eines Mitarbeiters schreibt Wily sie nicht.")}</p>;
