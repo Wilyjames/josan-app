@@ -153,3 +153,11 @@ Joué dans l'app construite (monde inventé, clés de la production + `smart:vor
 L'ancien bloc reste affiché jusqu'à la comparaison de CSS-BUERO à l'écran.
 Les nombres de cas viennent d'un passage où les profils se suivent : la mémoire partagée fait varier le total (Einsatzleitung seule : 18 cas).
 Après la dernière réunion, rejoué seulement : chefin, verwaltung, unterkunft à 1440 ; chefin, einsatzleiter à 390. Pas mesuré : l'app en ligne, un vrai téléphone ; à 390, les autres profils que chefin, verwaltung, einsatzleiter.
+
+#### Retouches demandées par CSS-BUERO — b60a07f4e58
+| Chefin, « Heute » | f4b31c890f9 | maintenant |
+|---|---|---|
+| Lignes « Rechnung(en) fehlt/fehlen » | 3 | 1 (« Fehlende Rechnungen: 73 », chantiers nommés) |
+| Lignes de texte par ligne, à 390 | jusqu'à 4 | 3 au plus (contrôlé : chefin, « Heute », un groupe ouvert) |
+| « Ohne Datum » | texte gris | bloc `.lgn-ohne`, « 23 · 26 Fälle », flèche |
+Cas de l'ancien bloc absents du nouveau : 0 (chefin, einsatzleiter, verwaltung, qm, lnb, teamleiter, fuhrpark, material, lohn, unterkunft). Wily prend le même titre et le même nombre (lu dans le code, pas demandé à l'écran). Pas vu : thème sombre.
