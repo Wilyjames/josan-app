@@ -166,3 +166,7 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 | LOTS-RESTES | Arbeitsunfall du bureau (20261226010000) |
 - ~03:25 : le Chef dit NON : `notifications:purge_gelesen_1216` et `verlauf:personendaten_ohne_wert_1223` restent éteintes. Refusées, ne plus redemander.
 - 03:19 : **train 61 en production** (7b6abcc3464, tête 51f14caea47) : Unterkunft au réseau faible 55 → 13 s, Lage plus calme. Test : 254 écrans, 0 faute.
+- 03:33 : 20261224023200 (la nuit enchaînée, Z1) posée test + production ; test : sept jours en 12 s.
+- 03:50 : **train 62 en contrôle** (c4/zug62-stand-0350) : S5 e18c2a09b3c, A5 da3c973382e, Z1 1697de59558, A6 e4df92b94a9, FONCTIONS-1 9792717f52a, MAQUETTE dea47103023, MA-TELEFON 6b6d8e868e7. Fonctions à reposer avec lui : lohnkosten-rechnen, zwilling-nacht, zwilling-ersatz, ks-schaetz-waechter, ln-mail, lexoffice-tankbeleg. Puis clé `lohn:vertrag_anteilig_1223` (A6 : rien ne bouge avant janvier 2027).
+- 20261226010200 (K7) : lue, attend le « oui » du Chef ; aucune pièce ne sort de la base en production avant.
+- Lecteur neuf 27d948a492a (c4/coord-leser-1226) : 77,0 → 81,2 % en premier ; attend le jugement de Z0.
