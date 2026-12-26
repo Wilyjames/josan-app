@@ -2886,6 +2886,7 @@ function nachholTakt(offen) {
 }
 /** Z3 26.12 : eine vorgemerkte Glocke geht beim Nachspielen durch dieselbe Tür wie beim Tippen (Empfänger, Regeln). Fällt das Netz wieder, bleibt SIE liegen, nicht eine Kopie. */
 async function vorabNachspielen(liste) {
+  for (const n of liste) if (n && n.id) fehlversuche.delete(String(n.id));   // das Nachspielen hat seinen eigenen Takt (2, 6, 18 … s, und « online ») ; die Sendepause des Tippens hielt sie nach der Rückkehr des Netzes noch 30 bis 60 s fest (gemessen)
   try { await ohneVorab.sendeAlle.call(_notificationsRepositoryRoh, liste.map((n) => ({ ...n, [VORGEMERKT]: true }))); return { data: null, error: null }; }
   catch (e) { return { error: { message: String((e && e.message) || e), ...(e && (e.pausiert || e.vorlaeufig) ? { status: 503 } : {}) } }; }
 }

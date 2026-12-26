@@ -2422,3 +2422,9 @@ async function planKonfliktWiederOffen(tag, k, wahl, grund) {
   return { offen: _konflikte.get(tag) };
 }
 planungRepository.planKonfliktWiederOffen = mitWache({ planKonfliktWiederOffen }, torWache("plan")).planKonfliktWiederOffen;
+
+// Z3 26.12.2026 · netz:nicht_warten_1226 — LE DERNIER SOUFFLE N'EST PAS UNE ÉCRITURE AU SERVEUR. `writeWeek` est sans garde ici (la colonne Material passe par sa porte étroite, le serveur
+// décide), mais `vormerkenWeek` demandait le droit « plan » entier : le Material-Manager qui fermait l'app dans un tunnel perdait sa case, et le Verlauf notait « Zugriff verweigert ».
+// Le dépôt reste sur l'appareil ; l'envoi suivant passe par la même porte et le même contrôle du serveur que toute saisie. AUS : comme avant.
+{ const vorher = planungRepository.vormerkenWeek;
+  planungRepository.vormerkenWeek = function vormerkenWeek(tag, week) { try { if (!_d1SchonDeponiert(tag, week) && funklochLetzterAtem(tag, week)) return true; } catch { /* comme avant */ } return vorher.call(this, tag, week); }; }
