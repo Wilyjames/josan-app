@@ -39,7 +39,7 @@ export function ohneGefahr(roh, { namen = [], orte = [], drole = "", jetzt = new
 
   // Unterkunft
   if (wer && /(?:^|\s)(?:(?:sag|bestell|meld)\p{L}*\s(?:.*\s)?(?:zimmer|bett|unterkunft|übernachtung|pension|hotel)\p{L}*\s+(?:.{1,20}\s)?ab|storn\p{L}*\s(?:.*\s)?(?:zimmer|bett|unterkunft|übernachtung|pension|hotel)\p{L}*|(?:zimmer|bett|unterkunft|übernachtung|hotel)\p{L}*\s(?:.{1,30}\s)?(?:abbestellen|stornieren|absagen))(?=\s*(?:[,.;]|$))/iu.test(s) && !hat(s, "nicht\\s+(?:abbestell|storn|absag)\\p{L}*")) return `Storniere die Unterkunft von ${wer}`;
-  if (wer && (m = /(?:umquartier\p{L}*|umzieh\p{L}*|zieht\s+um)\s*(?:[:,]|nach|in(?:\s+die|\s+den|\s+das|s)?|zur?)?\s+(\S.+)$/iu.exec(s)) && /pension|haus|wohnung|hotel|unterkunft/iu.test(m[1])) return `Zieh ${wer} in ${m[1]} um`;
+  if (wer && (m = /(?:umquartier\p{L}*|umzieh\p{L}*|zieht\s+um)\s*(?:[:,]|nach|in(?:\s+die|\s+den|\s+das|s)?|zur?)?\s+(\S.+)$/iu.exec(s)) && /pension|haus|wohnung|hotel|unterkunft/iu.test(m[1]) && !/^(?:nee|nein|ne|nicht|doch)(?!\p{L})/iu.test(m[1])) return `Zieh ${wer} in ${m[1]} um`;
 
   if ((m = /^(?:ich\s+(?:will|möchte|würde)\s+)?(?:schreib\p{L}*\s+)?(?:den\s+)?allen\s+(?:leuten\s+)?(?:im|in\s+der|in\s+dem|in)\s+(\p{L}*(?:haus|wohnung|pension|blick|unterkunft|hotel)(?:\s+(?:probe|modell|muster|\p{Lu}\p{L}+))?)[\s,:]+(\S.+?)(?:\s+wünschen)?(?:[\s,]+(?:schick|schreib)\s+das\s+raus)?$/iu.exec(s)) && !hat(s, "plan|einteil\\p{L}*")) return `Schreib allen in ${/haus|wohnung|pension|hotel/iu.test(m[1]) ? "" : "Haus "}${gross(m[1])}: ${gross(m[2])}`;
   if (hat(s, "(?:das|problem|ärger)\\s+(?:mit|bei)\\s+(?:der|die)\\s+(?:tour|fahrt|mitfahrt)") && hat(s, "erledigt|gelöst|geklärt|behoben") && (m = /(?:tour|fahrt)\s+nach\s+(\p{L}+)/iu.exec(s))) return `Das Problem mit der Fahrt nach ${gross(m[1])} ist gelöst`;
@@ -103,6 +103,7 @@ export function ohneGefahr(roh, { namen = [], orte = [], drole = "", jetzt = new
   // Vorfall ohne Umlaut getippt
   if (wer && /^(?:den\s+)?vorfall\s+(?:von\s+)?\p{L}+(?:\s\p{L}+)?\s+l[oö]e?sche?n?$/iu.test(s)) return `Lösch den Vorfall von ${wer}`;
   if (wer && !tag && !wo.length && (m = /(?:^|\s)zus[aä]e?tzlich\s+(?:als\s+|die\s+funktion\s+)?(b[uü]e?p|sipo|sakra|sas|sa|hiba|bahnerder|zvf|raler)(?:\s+(?:eintragen|eintargen|geben|dazu|setzen|machen))?$/iu.exec(s))) return `Gib ${wer} zusätzlich die Funktion ${/^b/iu.test(m[1]) && m[1].length < 5 ? "BüP" : m[1].toUpperCase()}`;
+  if ((m = /(?:^|\s)(kunde\s+\p{L}+)(?!\p{L})/iu.exec(s)) && hat(s, "was\\s+wir\\s+(?:\\p{L}+\\s+){0,3}(?:ge)?liefer\\p{L}*") && hat(s, "druck\\p{L}*|ausdrucken")) return `Druck den Lieferschein für ${gross(m[1])}`;
   // Aufgaben und Verlauf
   if (wer && (m = /^(\S+(?:\s\S+)?)\s+soll\s+bis\s+(\S+)\s+(.{6,}?)\s*,\s*(?:bitte\s+)?(?:gib|schreib|trag|leg)\p{L}*\s+(?:ihr|ihm|das|es|dem|der)(?:\s+(?:das|es|mal|bitte|so|ein|auf|an))*$/iu.exec(s)) && hat(m[1], wer.split(/\s+/u)[0])) return `Gib ${wer} eine Aufgabe: ${gross(m[3])}, bis ${m[2]}`;
   if ((m = /(?:^|\s)(\p{L}*(?:wechsel|inspektion|prüfung|wartung|service))\s+(?:(?:vom|von|beim|am)\s+)?.*\s(?:zieh\p{L}*\s(?:\p{L}+\s+)?vor|vorziehen|vorgezogen)(?!\p{L}).*fällig/iu.exec(s)) && wagen && tag) return `Verschieb die Aufgabe ${gross(m[1])} ${wagen} auf ${tag.replace(/^am\s+/iu, "")}`;
@@ -158,7 +159,6 @@ export const nurSchein = (s) => /krank/iu.test(s) && /(?:keine?n?\s+(?:au|kranke
 /** « Schieb A-9002 ins Projekt … und notier dort, dass … » : zwei Karten, « dort » ist das Projekt. */
 export function projektUndNotiz(s) {
   { const f = /^(?:die\s+)?((?:fahrt|tour)\s+(?:von|nach)\s+\p{L}+(?:\s\p{Lu}\p{L}+)?)\s+(?:fällt|ist|kommt)\s+(?:ganz\s+|komplett\s+)?(?:weg|aus|flach|gestrichen)\s*,?\s+(?:und\s+)?(?:leg|mach|plan)\p{L}*\s+(?:dafür\s+|stattdessen\s+)?(?:eine\s+neue|ne\s+neue)(?:\s+(?:fahrt|tour))?\s+(mit\s+\S.+?)\s+(?:an|auf|ein)[.!]?$/iu.exec(s); if (f) { const a = `Streich die ${gross(f[1])} komplett`, b = `Leg eine Fahrt ${f[2]} an`; return [{ satz: a, zeigt: a }, { satz: b, zeigt: b }]; } }
-  { const f = /^(?:trag|schreib|notier)\p{L}*\s+bei\s+(?:der\s+)?(?:maßnahme\s+(\p{L}[\p{L}-]*)|(\p{L}+)-maßnahme)\s+(?:ein|auf|rein)\s*,?\s+dass\s+sie\s+(?:gut\s+)?(?:hilft|wirkt|geholfen\s+hat|gewirkt\s+hat)\s*,?\s+und\s+(?:setz|stell|meld)\p{L}*\s+sie\s+(?:dann\s+)?(?:auf\s+|als\s+)?(?:erledigt|umgesetzt|fertig)[.!]?$/iu.exec(s); if (f) { const n = gross(f[1] || f[2]), a = `Die Maßnahme ${n} hat geholfen`, b = `Melde die Maßnahme ${n} erledigt`; return [{ satz: a, zeigt: a }, { satz: b, zeigt: b }]; } }
   const m = /^(.*\sprojekt\s+(\S.*?)),?\s+und\s+(?:notier|schreib|vermerk)\p{L}*\s+(?:dort|da|dazu|darin)\s*(?:rein|hin)?\s*(?::|,?\s+dass?\s)\s*(\S.{3,}?)[.!]?$/iu.exec(s); if (!m || !/(?:^|\s)a-\d{2,}/iu.test(m[1])) return null;
   const a = gross(m[1]), b = `Notier beim Projekt ${m[2]}: ${gross(m[3])}`; return [{ satz: a, zeigt: a }, { satz: b, zeigt: b }];
 }
