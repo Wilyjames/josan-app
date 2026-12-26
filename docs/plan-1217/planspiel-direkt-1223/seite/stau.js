@@ -100,7 +100,7 @@ const STAU = (() => {
     ['beleg', (o, t) => /Tankbeleg fehlt|[Kk]ein (Tankb|B)eleg nachgereicht/.test(t)],   // vor „pruefen“: „kein Beleg nachgereicht“ wartet auf keine Prüfung, der Beleg fehlt (COORD2, 23.12.: 19 Fälle)
     ['pruefen', (o, t) => /[Nn]och nicht geprüft|Prüfung (fehlt|unklar|durch)|[Ww]arte(n|t)? auf (die )?Prüfung|Rücklauf liegt vor|Zu klären|nachgereicht|Auffälligkeit|Erhalten, Prüfung|Freigeben geht nicht|Nachweis ist eingegangen|Zahlung prüfen/.test(t)],
     ['ja', (o, t) => o.a === 'brief' || /nicht entschieden|Anfrage wartet auf|auf die Entscheidung|die Antwort fehlt/.test(t)],
-    ['bett', (o, t) => /Unterkunft ist noch nicht gefunden|ohne Unterkunft|kein Haus und kein Bett dafür|ist kein Bett/.test(t)],
+    ['bett', (o, t) => /Unterkunft ist noch nicht gefunden|ohne Unterkunft|kein Haus und kein Bett dafür|ist kein Bett|[Kk]ein Bett (eingetragen|am )/.test(t)],
     ['aufenthalt', (o, t) => /Aufenthalt zu bestätigen/.test(t)],
     ['fahrt', (o, t) => /Mitfahrt ist nicht eingetragen|Personen? ohne Fahrt/.test(t)],
     ['abwesend', (o, t) => /Abwesenheit .*nicht geklärt|Abwesenheit ungeklärt/.test(t)],
@@ -132,10 +132,12 @@ const STAU = (() => {
     ['nachweis', (o, t) => /Nachweis|[Aa]bgelaufen|Führerschein|Pflicht|planbar/.test(t)],
   ];
   const MEM = new Map();
+  /* Eine Uhr ist nicht immer ein Ablauf: Eine Frist aus einem Haus („Tankbeleg fehlt“, „3 Personen ohne Unterkunft“) hat keinen Schritt, ihren Grund trägt sie unter dem Namen. Sie gehört zu ihrer eigenen Ursache (Probe 57 ; JUMEAU-2, 26.12.) */
+  const istFrist = o => o.a === 'uhr' && o.ab == null && !/Schritt \d+ von \d+|Frist abgelaufen/.test(`${o.u || ''} ${o.k || ''} ${o.g || ''}`);
   /** Klasse und Ursache einer Sache ; null: Sie ist in Ordnung, ruht, ist eine Probe oder nur ein Eintrag im Verzeichnis */
   function von(d) {
     const o = OBJ[d]; if (!o || (o.z !== 'x' && o.z !== 'w') || o.si != null || o.prc) return null; if (MEM.has(d)) return MEM.get(d); let u;
-    if (istMeldung(o)) u = o.z === 'x' ? 'spaet' : tageVon(o) > TAGE_ALT ? 'alt' : 'offen'; else { const t = `${o.g || ''} ¦ ${o.k || ''} ¦ ${o.n || ''}`; u = (REGEL.find(q => q[1](o, t)) || ['anders'])[0]; }
+    if (istMeldung(o)) u = o.z === 'x' ? 'spaet' : tageVon(o) > TAGE_ALT ? 'alt' : 'offen'; else { const f = istFrist(o) ? { ...o, a: 'frist', g: o.g || o.u } : o, t = `${f.g || ''} ¦ ${f.k || ''} ¦ ${f.n || ''}`; u = (REGEL.find(q => q[1](f, t)) || ['anders'])[0]; }
     /* Eine Baustelle, deren Schichten alle vorbei sind, braucht niemanden mehr: Offen ist, was an den Schichten selbst offen ist (JUMEAU-2, 25.12.2026) */
     if (o.a === 'bau' && /^(person|absage)$/.test(u)) { const s = L(o.l).filter(x => Number.isInteger(x) && x !== d && OBJ[x] && OBJ[x].a !== 'bau').map(von).filter(Boolean).map(q => q.u); if (s.length && !s.includes(u) && s.includes('durch')) u = 'durch'; }
     const q = { u, kl: U[u][3] || (o.z === 'x' ? 'steht' : 'wartet') }; MEM.set(d, q); return q;
