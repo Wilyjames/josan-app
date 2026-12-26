@@ -62,7 +62,16 @@ describe("Kosten einer Baustelle in einem Monat", () => {
     const t = g("Was hat uns Gleis Beispiel im November gekostet?"); expect(t).toContain("wi-f15: Gleis Beispiel, November 2026: 900,00 € Kosten.\nKraftstoff (tatsächlich ausgezahlt): 900,00 €"); expect(t).toContain("Löhne sind hier nicht dabei."); expect(t).toContain("1 Kostenposition aus dieser Zeit gehört noch zu keiner Baustelle.");
     expect(g("Was hat uns Bahnhof Muster im Dezember gekostet?")).toContain("Bahnhof Muster, Dezember 2026: Es sind keine Kosten zugeordnet.");
   });
-  it("Preise je Funktion sagt Wily nie", () => { for (const t of ["Was zahlt uns Kunde Eins für einen Sipo?", "Was kostet ein Sakra bei Kunde Zwei?"]) { expect(g(t)).toContain("koo-f7: Preise je Funktion sage ich nicht."); expect(g(t)).not.toContain("€"); } });
+  // COORD 26.12 (Interdit 1 des Chefs : keine erfundene Vorsicht) : wer « Projekte » sieht, bekommt den Preis aus dem Preiskatalog ; wer ihn nicht sieht, die Absage wie bisher.
+  const mitKatalog = () => { const w = mitR(), v = { projekteLv: { lv: { reg: [], zuordnung: {}, nachtraege: [] }, kataloge: { "Kunde Eins": { 100: 38.5, 150: 44 }, "Kunde Zwei": { 100: 40 } }, darf: true } }; return { ...w, fragen: new Proxy(w.fragen, { get: (f, k) => (v[k] ? { ...f[k], wert: v[k] } : f[k]) }) }; };
+  it.each(["chefin", "master", "projektmanager", "statistiker", "lnb"])("Preise je Funktion : %s sieht den Preiskatalog und bekommt die Zahl", (d) => {
+    expect(g("Was zahlt uns Kunde Eins für einen Sipo?", mitKatalog(), d)).toContain("pro-f23: Kunde Eins: 100 SI kostet 38,50 € je Stunde.");
+    expect(g("Was kostet ein Sakra bei Kunde Zwei?", mitKatalog(), d)).toContain("pro-f23: Kunde Zwei: Für 150 SA ist im Preiskatalog kein Preis eingetragen.");
+  });
+  it.each(["verwaltung", "kraftstoff", "lohn"])("Preise je Funktion : %s sieht ihn nicht, die Absage bleibt", (d) => { for (const t of ["Was zahlt uns Kunde Eins für einen Sipo?", "Was kostet ein Sakra bei Kunde Zwei?"]) { const a = g(t, mitKatalog(), d); expect(a).toContain("koo-f7: Preise je Funktion sage ich nicht."); expect(a).not.toContain("€"); } });
+  it("ein Kunde ohne Funktion : alle Preise ; eine Funktion ohne Kunde : alle Kunden", () => {
+    const a = g("⇢koo-f7 kundenpreis Welche Preise hat Kunde Eins?", mitKatalog()), b = g("⇢koo-f7 #kundenpreis Welcher Stundensatz gilt für Sipo?", mitKatalog()); expect(a).toContain("Kunde Eins: 2 Preise je Stunde."); expect(a).toContain("150 SA: 44,00 €"); expect(b).toContain("2 Kunden haben einen Preis je Stunde."); expect(b).toContain("Kunde Zwei: 40,00 €");
+  });
 });
 
 const projekte = (f, darf = true) => { const w = welt(), P = structuredClone(w.fragen.projekteListe.wert); f(P); const v = { projekteListe: P, projekteLv: { lv: { reg: [], zuordnung: {}, nachtraege: [] }, darf } }; return { ...w, fragen: new Proxy(w.fragen, { get: (t, k) => (v[k] ? { ...t[k], wert: v[k] } : t[k]) }) }; };

@@ -124,6 +124,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("pro-f14", "projekte", "Welches LV wird knapp?", "projekte"),
   E("pro-f15", "projekte", "Welche Aufträge haben wir von einem Kunden?", "projekte"),
   E("pro-f16", "projekte", "Welche Nachträge hat der Kunde genehmigt?", "projekte"),
+  E("pro-f23", "projekte", "Welche Preise hat der Kunde?", "projekte"),
   E("qm-f14", "qualitaet", "Welche Abweichungen sind neu?", "abweichungen"),
   E("qm-f12", "qualitaet", "Wer ist für welche Maßnahme verantwortlich?", "abweichungen"),
   E("qm-f13", "qualitaet", "Was hat ein Audit ergeben?", "abweichungen"),

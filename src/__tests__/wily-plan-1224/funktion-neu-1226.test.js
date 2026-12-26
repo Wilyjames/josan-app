@@ -1,0 +1,20 @@
+// A1 26.12.2026 : eine eigene Funktion, wie in den Stammdaten. Erfundene Angaben.
+import { beforeEach, describe, expect, it, vi } from "vitest";
+const MEM = vi.hoisted(() => ({ sd: null, weeks: [] }));
+vi.mock("../../modules/assistent/voll1224/personalAkte.js", async (o) => ({ ...(await o()), stammAendern: async (p, darf, tun) => { if (!darf(null)) return { ok: false, code: "recht" }; const neu = tun(MEM.sd); if (neu.refus || neu.ok === false) return neu; MEM.sd = neu; return { ok: true }; } }));
+vi.mock("../../data/repositories/planung.js", async (o) => ({ ...(await o()), planungRepository: { listWeeks: async () => MEM.weeks }, wochenLesen: async (l) => l }));
+vi.mock("../../lib/verlauf.js", async (o) => ({ ...(await o()), logEreignis: async () => {} }));
+const { funktionIm, FUNKTION_FORM, FUNKTIONNEU_GESTEN, funktionNeuTueren } = await import("../../modules/assistent/voll1224/funktionNeu1226.js"), { setEigeneFunktionen, funktionsLabel } = await import("../../lib/funktionen.js");
+const karte = (satz, drole = "chefin") => FUNKTIONNEU_GESTEN[0].lesen({ satz, jetzt: new Date("2026-12-26T08:00:00Z"), welt: { data: { stammdaten: MEM.sd } }, kontext: { drole }, lesen: {} });
+beforeEach(() => { MEM.sd = { mitarbeiter: [], funktionen: [] }; MEM.weeks = []; setEigeneFunktionen([]); });
+describe("eine neue Funktion", () => {
+  it("wie sie gesagt wird", () => { expect(funktionIm("neue funktion anlegen, 210, bauhelfer")).toEqual({ code: "210", kuerzel: "BAUHELFE", name: "Bauhelfer" }); expect(funktionIm("Leg eine neue Funktion an: 450, FLAPO, Flaggenposten")).toEqual({ code: "450", kuerzel: "FLAPO", name: "Flaggenposten" }); expect("Leg eine neue Funktion an: 450, FLAPO, Flaggenposten").toMatch(FUNKTION_FORM); });
+  it("der Code aus der Prüfung ist schon vergeben : es sagt, wofür, und bietet freie an", async () => { const r = await karte("neue funktion anlegen, 200, bauhelfer"); expect(r.halt).toContain("200 HELFER, Helfer (früher Arbeiter)"); expect(r.schritt).toBeUndefined(); expect(r.weiter.vorschlaege[0].frage).toBe("Leg eine neue Funktion an: 450, BAUHELFE, Bauhelfer"); });
+  it("Ja legt sie an, Rückgängig nimmt sie weg", async () => {
+    const r = await karte("Leg eine neue Funktion an: 450, FLAPO, Flaggenposten"), t = funktionNeuTueren(); expect(r.halt).toBeUndefined(); expect(MEM.sd.funktionen).toEqual([]); expect((await t.funktionNeu1226(r.schritt.args)).ok).toBe(true); expect(MEM.sd.funktionen).toEqual([{ code: "450", kuerzel: "FLAPO", name: "Flaggenposten" }]); expect(funktionsLabel("450")).toBe("450 FLAPO");
+    expect((await t.funktionNeu1226(r.schritt.args)).ok).toBeFalsy(); expect((await t.funktionNeu1226Zurueck(r.schritt.args)).ok).toBe(true); expect(MEM.sd.funktionen).toEqual([]);
+  });
+  it("ist jemand damit geplant, bleibt sie", async () => { const r = await karte("Leg eine neue Funktion an: 450, FLAPO, Flaggenposten"), t = funktionNeuTueren(); await t.funktionNeu1226(r.schritt.args); MEM.weeks = [{ blocks: [{ pers: [{ fn: "450 FLAPO", funktion: "450 FLAPO", perDay: [{ fn: "450 FLAPO", funktion: "450 FLAPO", on: true }] }] }] }]; const z = await t.funktionNeu1226Zurueck(r.schritt.args); expect(z.ok, JSON.stringify(z)).toBeFalsy(); expect(MEM.sd.funktionen).toHaveLength(1); });
+  it("was fehlt, wird gefragt ; ohne Recht geht nichts", async () => { expect((await karte("Leg eine neue Funktion an")).halt).toContain("Wie heißt"); expect((await karte("neue funktion anlegen flaggenposten")).halt).toContain("Welchen Code"); expect((await karte("Leg eine neue Funktion an: 450, FLAPO, Flaggenposten", "lohn")).halt).toContain("darf das nicht"); expect((await karte("Leg eine neue Funktion an: 45, FLAPO, Flaggenposten")).halt).toContain("genau drei Ziffern"); });
+  it("« neue Funktion für Linus: SI » meint die Funktion einer Person", () => { const g = FUNKTIONNEU_GESTEN[0], da = (s) => g.re.test(s) && g.passt(s); expect(da("neue Funktion für Linus: SI")).toBe(false); expect(da("Leg eine neue Funktion an: 450, FLAPO, Flaggenposten")).toBe(true); });
+});
