@@ -7,6 +7,9 @@ import { sGet } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { nachweisSchluessel, nachweisTypId, Q_DOK_PRAEFIX } from "../../lib/befaehigungen.js";
 import { verwaltungRepository, VERWALTUNG_KEY } from "./repository.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { typBeimUebernehmen } from "./nachweisZurAnfrage1226.js";
+import { ANFORDERUNG_TYP } from "./anforderungSammeln.js";
 
 /** Son type (celui du même nom, sinon un type à son nom, sans obligation ni
  *  fonction), une pièce « noch nicht kontrolliert » avec son échéance et son
@@ -19,6 +22,7 @@ export async function nachweisUebernehmen(q) {
   const S = (await sGet(VERWALTUNG_KEY, null)) || {};
   const typen = Array.isArray(S.dokumentTypen) ? S.dokumentTypen : [];
   let typ = typen.find((t) => t && !t.deletedAt && nachweisSchluessel(t.name) === nachweisSchluessel(name));
+  if (!typ) typ = await typBeimUebernehmen(q, typen, () => notificationsRepository.meldungenVomTyp([ANFORDERUNG_TYP]));   // 26.12 : « Sakra Schein 2027 » gehört zur offenen Anfrage « SAKRA-Schein »
   if (!typ) {
     // r29b, 11.11.2026 — le type porte un identifiant FIXE : s'il est au Papierkorb, le recréer à côté
     // laissait l'entrée du Papierkorb sans issue (ni « wiederherstellen », ni « endgültig löschen »).

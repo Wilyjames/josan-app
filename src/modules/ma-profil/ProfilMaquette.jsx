@@ -59,7 +59,7 @@ import { meineFgMeldungen } from "../fahrgemeinschaft/meineMeldungen.js";
 import { meineMeldungenProfilAn } from "./meineMeldungenSchalter.js"; import { NICHTS_GEAENDERT_TEXT, pushGrundText, meldungTag } from "./profilTexte1223.js";   // MA-3 (23.12)
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
-import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx"; import { nachweisFolgenGemerkt, nachweisFolgeText, nachweisFolgenAn } from "./nachweisFolgen.js"; import { absageWeiterAn, eigeneAbsageWeiterText, kollegenAbsageWeiterText } from "../fahrgemeinschaft/absageWeiter.js";   // J2 13.12 (tableau C l. 101)
+import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx"; import { kartenStand, kartenText, typAmEintrag } from "../verwaltung/nachweisZurAnfrage1226.js"; import { nachweisFolgenGemerkt, nachweisFolgeText, nachweisFolgenAn } from "./nachweisFolgen.js"; import { absageWeiterAn, eigeneAbsageWeiterText, kollegenAbsageWeiterText } from "../fahrgemeinschaft/absageWeiter.js";   // J2 13.12 (tableau C l. 101)
 import MeineAngaben from "./MeineAngaben.jsx"; import { BUERO_SPALTEN } from "./spalten.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
 import { PROFIL_STIL } from "./profilStil.js"; import { auditFix1208An } from "../fuhrpark/auditFix1208.js";   /* AUDIT 08.12 (C1, C2, G15, G16) : clé fuhrpark:audit_fix_1208 */ import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden, { MeineAbzuege } from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
 import { NOTFALL_SICHT_TEXT } from "../verwaltung/notfallkontakt.js";   // VW-04 · K09.19
@@ -288,7 +288,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       let fileId, fname, ohneDatei = false;
       // TERRAIN documents (ba-04, 12.11) : sans réseau la ligne part SANS le fichier (n°416, règle K1-OFFLINE) — nachweisStand.js ②
       if (qf) { const pf = await prepFile(qf, 1400); const id = uid(); const a = await anhangOderOhneNetz(id, pf); if (a.gespeichert) { fileId = id; fname = pf.name; } else ohneDatei = true; }
-      const qid = uid(); const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: qid, maId: me.id, name: n, ablauf: qd || "", fileId, fname, ...(ohneDatei ? { dateiNachreichen: true } : {}) })), "state:qualis");   // M9 L5 (30.11) : l'id du Nachweis est gardé pour la cloche de la Verwaltung (C40 étape 2)
+      const qid = uid(); const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: qid, maId: me.id, name: n, ablauf: qd || "", fileId, fname, ...typAmEintrag(n, glocken, me.id, verwMa && verwMa.verw && verwMa.verw.dokumentTypen), ...(ohneDatei ? { dateiNachreichen: true } : {}) })), "state:qualis");   // M9 L5 (30.11) : l'id du Nachweis est gardé pour la cloche de la Verwaltung (C40 étape 2)
       if (!r.ok) { if (fileId) dateiEntfernen(fileId).catch(() => {}); return; }
       nachweisEingangMelden({ nachweisId: qid, ma: me, senden: (m) => notificationsRepository.sende(m) }); setQn(""); setQd(""); setQf(null); toast(ohneDatei ? tt(NACHWEIS_OHNE_NETZ_TEXT) : r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"), ohneDatei ? "warn" : undefined);   // M9 L5 (30.11) · C40 : « Nachweis eingereicht » → dispo:verwaltung, sous verwaltung:nachweis_eingang_glocke_1130 (AUS = rien ; hier : aucune cloche)
     } catch (err) { toast(tt(fehlerKlartext(err)), "err"); } finally { qLaeuft.current = false; }
@@ -569,14 +569,14 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     <section className="mx-card mx-pfs" id="pf-nachw" key="nachw">
       <Kopf n="nachweis" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)" sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt." />
       <div className="mx-pfs-b">
-        {angefordert.map((n) => <div className="mx-sd-warn" key={n.id} data-anker="ma-profil-dokument-angefordert">
+        {angefordert.map((n) => [n, kartenStand(n, { maId: me.id, typen: verwMa && verwMa.verw && verwMa.verw.dokumentTypen, qualis: meineQ })]).map(([n, ks]) => ks.alles ? <div className="mx-none" key={n.id} data-anker="ma-profil.nachweis-liegt-vor">{ks.da.map((t) => t.name).join(", ")}: {tt("hochgeladen. Die Verwaltung prüft es, du musst nichts mehr tun.")}</div> : <div className="mx-sd-warn" key={n.id} data-anker="ma-profil-dokument-angefordert">
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
             <path d="M12 9.5v4M12 17h.01" />
           </svg>
           <span>
             <b>{tt("Dokument angefordert")}</b>
-            {(n.typName ? n.typName + " — " : "") + (n.text || "") + " · von der Verwaltung"}
+            {kartenText(n) + " · von der Verwaltung"}{!nurLesen && ks.offen.map((t) => <button type="button" key={t.id} className="mx-mini" data-anker="ma-profil.nachweis-zur-anfrage" onClick={() => { setQn(t.name); klar("nwN"); if (refDatei.current) refDatei.current.click(); }}>{tt("Hochladen")}: {t.name}</button>)}{ks.da.length > 0 && !ks.alles && <small className="mx-prof-sm">{tt("Schon hochgeladen")}: {ks.da.map((t) => t.name).join(", ")}</small>}
           </span>
         </div>)}
         {meineQ === null ? (leseFehlerFuer(["state:qualis"]) ? <NichtGeladen was="nachweise" quelle="state:qualis" /> : <div className="mx-none">{tt("Deine Nachweise werden geladen …")}</div>) : meineQ.length ? lange(meineQ.map((q) => {
