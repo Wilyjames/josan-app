@@ -128,3 +128,41 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - Z0 passage 12 : 55 sur 80 questions de direction, sans IA (69 %).
 - 02:36–02:45 : le Chef redemande la relecture clés / migrations / fonctions (base : train 60). **0 migration oubliée, 0 clé finie éteinte, 55 clés éteintes avec leur raison.** Une fonction en retard trouvée par `--pruefen` : `zwilling-nacht` (rechner.gen.js), refaite, posée au test (un jour rejoué, bon) et en production 02:43. **À partir de maintenant, avant chaque pose : les quatre `*-buendel-1224.mjs --pruefen`.** Base des trains : c4/zug60 046d50f81a29.
 - Train suivant : JUMEAU-1 app 5c1a8bcd231 (dedans), page c5f7725390b par LOTS-VILLE ; A5 (Unterkunft lente) ; LOTS-RESTES ; SMART-4 ; S5 réunit le reste.
+
+## 26.12., 03:12–03:25 · le Chef : « oui » aux fichiers ; « Synchronise toi avec tes fenetres et donne leur le prochain schritt »
+- Fichiers : 20261224016800, 017100 et `dateien-auslagern` posées test + production. Test : 88 pièces identiques, aller, retour, aller. Production : relues, **pas encore sorties** (K7 prouve chaque lecteur, FONCTIONS-1 les mails et Lexoffice au banc).
+- `lohn:vertrag_anteilig_1223` : oui si rien ne dérange → A6 le prouve. `notifications:purge_gelesen_1216` et `verlauf:personendaten_ohne_wert_1223` : dérangent (effacent ou enlèvent), restent éteintes tant que le Chef ne redit pas oui. `speicher:platz_1225` : marche déjà sans clé.
+- **Base de tous : c4/zug61-stand-0250. S5 seul réunit le 62 ; LOTS-VILLE seul réunit la page.**
+
+| fenêtre | prochain pas |
+|---|---|
+| S5 | réunion du 62 | 
+| LOTS-VILLE | page réunie (03:25), « Live vollständig » faux |
+| JUMEAU-1 | derniers arrêts du film, trois mesures au test |
+| JUMEAU-2 | essais rouges anciens de la page |
+| JUMEAU-3 | Machbarkeit sous 200 ms, puis le régleur |
+| K7 | lecteurs de fichiers et renvoi |
+| FONCTIONS-1 | ln-mail et Lexoffice : la pièce par le stockage (banc) |
+| FONCTIONS-2 | accents, bruit |
+| A1 | sa réunion avec S5, grande passe |
+| A4 | mesure sur la tête de S5 |
+| A5 | 3,1 Mo du démarrage |
+| A6 | lohn:vertrag_anteilig, preuve |
+| MA-1 | l'hésitation du lecteur, chargement au téléphone lent |
+| MA-3 | phrases Teamleiter, Sakra, Mitarbeiter |
+| MA-TELEFON | app Mitarbeiter 390 et 360 |
+| S1 | conversations suivies |
+| S2 | argent : Wily = l'écran |
+| SMART-1 | 25 cartes fausses |
+| SMART-2 | Team sait tout ce que Smart et Wily savent |
+| SMART-3 | vitesse au clic |
+| SMART-4 | Sakra-Kanal, 30 phrases Mitarbeiter |
+| Z0 | tête pour S5, passage 13, jugement des poids |
+| Z1 | tranches de la nuit, lecture 07:40 |
+| Z2 | Sperrpause |
+| Z3 | réseau coupé ou lent |
+| Z4 | temps réel, tous profils |
+| CSS-BUERO | ronde de photos |
+| LOTS-RESTES | Arbeitsunfall du bureau (20261226010000) |
+- ~03:25 : le Chef dit NON : `notifications:purge_gelesen_1216` et `verlauf:personendaten_ohne_wert_1223` restent éteintes. Refusées, ne plus redemander.
+- 03:19 : **train 61 en production** (7b6abcc3464, tête 51f14caea47) : Unterkunft au réseau faible 55 → 13 s, Lage plus calme. Test : 254 écrans, 0 faute.
