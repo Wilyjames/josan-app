@@ -4,7 +4,7 @@
 //  Rien n'est écrit : le geste « Übernehmen » ouvre la feuille de l'app, qui demande « Ja ». Clé planung:bester_plan_vor_senden_1224.
 //  Branché par la porte du Zwilling dans Josan (planspielFassung/josan/kopf.js) : chargé à la première question, jamais avant.
 // ============================================================
-import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, montagHeute, heuteBerlin } from "./sicht.js";
+import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, ohneNachweise, montagHeute, heuteBerlin } from "./sicht.js";
 import { schichtenOhneFunktion } from "../../../lib/planung/wochenVorschlag.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 import { berlinTagPlus, isoWeek } from "../../../lib/dates.js";
@@ -44,7 +44,7 @@ export function besterPlanAntwortAus(R, { text = "", ruf = `josan-bester-plan-${
   if (woche && !w) return fertig([kopf(`Für die KW ${woche.kw} gibt es noch keinen Wochenplan.`)], [ZUM_PLAN]);
   const sicht = besterPlanSicht(R.V, { name: namenAus(R.stand), fahrzeug: fahrzeugeAus(R.stand), titelVon: R.titelVon, ...(w ? { wochenTag: w.tag, kommend: true } : {}) });
   const ohne = ohneFunktionAus(R.stand, jetzt, woche && woche.montag), ohneSaetze = ohne ? [{ text: ohne.satz, block: "bester_plan_funktion" }, ...ohne.zeilen.map((z) => ({ text: z, block: "bester_plan_funktion" }))] : [];
-  const nur = !woche && andereWoche(text) ? [{ text: "Ich rechne den besten Plan nur für diese Woche.", grenze: true }] : [];
+  const ungeprueft = ohneNachweise(R.V), nur = [...(ungeprueft ? [{ text: ungeprueft, grenze: true }] : []), ...(!woche && andereWoche(text) ? [{ text: "Ich rechne den besten Plan nur für diese Woche.", grenze: true }] : [])];
   if (ohne && (!sicht || sicht.art === "bester")) return fertig([kopf(`Funktion fehlt: ${ohne.zahl === 1 ? "1 Schicht" : `${ohne.zahl} Schichten`} ohne Person und ohne Funktion.`), ...ohneSaetze, ...nur], [FUNKTION]);   // jamais « der beste » à côté d'un trou que le moteur ne voit pas
   if (!sicht) return fertig([kopf(`Für ${fuer} habe ich keinen besseren Plan gefunden.`), ...nur], [ZUM]);
   if (sicht.art === "bester") return fertig([kopf(`Der Plan ${der} ist schon der beste, den ich finde.`), ...nur], [ZUM]);
