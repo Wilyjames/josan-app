@@ -49,7 +49,7 @@ export function umfragenKarte(zeilen) {
   for (const z of Array.isArray(zeilen) ? zeilen : []) {
     if (!z || !z.id || !Array.isArray(z.optionen)) continue;
     const stimmen = z.optionen.map((_, i) => Number((z.stimmen || [])[i]) || 0);
-    m.set(z.id, { id: z.id, frage: z.frage || "", optionen: z.optionen.slice(), mehrfach: !!z.mehrfach, vonName: z.von_name || "",
+    m.set(z.id, { id: z.id, frage: z.frage || "", optionen: z.optionen.slice(), mehrfach: !!z.mehrfach, vonName: z.von_name || "", am: z.am || null,
       eigene: !!z.eigene, geschlossen: !!z.geschlossen, stimmen, meine: Array.isArray(z.meine) ? z.meine.map(Number) : [],
       waehler: Number(z.waehler) || 0, namen: z.optionen.map((_, i) => (Array.isArray(z.namen) && Array.isArray(z.namen[i]) ? z.namen[i] : [])) });
   }

@@ -10,7 +10,7 @@
 //  (42501 sinon), 55000 si la clé serveur est AUS. Lu à l'ouverture seulement. Classes du module (aucune CSS neuve) ;
 //  ids longs coupables (<wbr>) : rien ne déborde à 320 px. Aucun nom de personne : titres des modèles et ids.
 // ============================================================
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
@@ -66,7 +66,7 @@ export default function NetzSchutzEinstufung({ modelle = [], repo = einstufungRe
     try { r = await repo.lesen(); } catch { r = { fehler: EINSTUFUNG_TEXT.gelesen_nicht, code: null }; }
     if (istFehler(r)) { setFehler(tt(steuerungFehler(r).text)); return; }
     setFehler(null); setDaten(r);
-  }, [repo]);
+  }, [repo]); useTabellenRuf(/^netz_schutz_klassen$/, laden, !!daten);
   // M9 (02.12) netz-cockpit-1202 r2 (L5) : « Alles prüfen » rouvre, sans remontage — état ajusté au rendu (hier : sans)
   const [oeffnenAlt, setOeffnenAlt] = useState(oeffnen);
   if (oeffnen !== oeffnenAlt) { setOeffnenAlt(oeffnen); if (oeffnen) setOffen(true); }

@@ -25,6 +25,8 @@ const SELBST_KOMPLEMENTE = Object.freeze([
   [' import { ueberwachungDazu } from "./ueberwachung/V2Ueberwachung.jsx";', ""],
   [' import { vergleichDazu } from "./selbst/KatalogVergleich.jsx"; import { echtesRpc } from "./selbst/SelbstFaelle.jsx";', ""],   // 20.12 (C3, concept:v2_kataloge_vergleich_1220) : relais de la comparaison, même ligne, aucune ligne ajoutée
   ...RECHTE_SELBST,
+  // 26.12 (Z4, echtzeit:tabellen_1226 ; AUS : runde bleibt 0) : une Stufe ou un ordre changés ailleurs relisent la page, mêmes lignes
+  [' import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";', ""], [" const runde = useTabellenRunde(/^(zwilling_(selbststaendigkeit|auftraege)$|netz_motor_|tagesbericht_netz_vorschlaege$)/);   // 26.12 (echtzeit:tabellen_1226)", ""], ["  }, [P, runde]);", "  }, [P]);"],
 ]);
 const amBasis = (p) => vorher(lies(p), SELBST_KOMPLEMENTE, p);
 const karte = (k) => schalterLeserSetzen(() => k);

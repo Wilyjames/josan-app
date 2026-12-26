@@ -4,7 +4,7 @@
 //  Monté en tête de Regler › Selbstständigkeit et de « Profil einstellen » (EineSeite), sous zwilling:autopilot_1214 seulement.
 //  Charte : jetons de l'app, échelle --fs-*, rem (1px seulement pour les traits), aucune liste déroulante, aucun champ date.
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { ZpStil } from "../premium/Teile.jsx";
 import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_TEXT as T0, selbstBereiche, selbstText, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz as katalogSatzHeute } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js"; const katalogSatz = (v, a) => (chiffresReglerAn() ? katalogSatzKlar : katalogSatzHeute)(v, a); import { nurAnsehen, planspielRechteAn } from "../../../lib/planspielRecht1223.js";   // hotfix:chiffres_regler_1215 : « N Aktionen im Katalog » (AUS : la phrase d'aujourd'hui)
@@ -89,13 +89,14 @@ export default function SelbstWahl({ porten = null, start = null, nurLesen = fal
   const [bWahl, setBWahl] = useState({});
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState(null); const [heuteA, setHeuteA] = useState(heuteStart);   // hotfix:lesbar_1215 (K12) : la trace du jour ; undefined = pas encore lue
+  const rundeN = useTabellenRunde(/^zwilling_selbststaendigkeit$/), rundeH = useTabellenRunde(/^(netz_motor_|tagesbericht_netz_vorschlaege$|zwilling_auftraege$)/);   // 26.12 (echtzeit:tabellen_1226)
   const holen = useCallback(async () => { const r = await P.lesen(); setD(r); return r; }, [P]);
   useEffect(() => {
     if (!an || start) return undefined;
     let lebt = true;
     Promise.resolve(P.lesen()).then((r) => { if (lebt) setD(r); }, () => { if (lebt) setD({ fehler: true, code: "" }); });
     return () => { lebt = false; };
-  }, [an, start, P]); useEffect(() => { if (!an || !lesbarAn() || heuteStart !== undefined || typeof P.heute !== "function") return undefined; let lebt = true; Promise.resolve(P.heute()).then((r) => { if (lebt) setHeuteA(r); }, () => { if (lebt) setHeuteA(null); }); return () => { lebt = false; }; }, [an, heuteStart, P]);
+  }, [an, start, P, rundeN]); useEffect(() => { if (!an || !lesbarAn() || heuteStart !== undefined || typeof P.heute !== "function") return undefined; let lebt = true; Promise.resolve(P.heute()).then((r) => { if (lebt) setHeuteA(r); }, () => { if (lebt) setHeuteA(null); }); return () => { lebt = false; }; }, [an, heuteStart, P, rundeH]);
   if (!an || !d || d.fehler) return null;   // AUS, pas encore lu, ou refus (55000) : rien — la page d'hier
   const darf = d.darf === true && !nurLesen;
   const gewaehlt = wahl == null ? d.global : wahl;

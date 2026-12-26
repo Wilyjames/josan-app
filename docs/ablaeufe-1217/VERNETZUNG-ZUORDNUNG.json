@@ -32022,7 +32022,7 @@
    "quelle": "D5",
    "id": "D5.S.selbst.lohnStufe1",
    "was": "Selbstständigkeit: Lohn immer Stufe 1 (im Client nur als Text, kein Bereich lohn wählbar).",
-   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:138",
+   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:139",
    "art": "stufe",
    "standard": 1,
    "paie": true,
