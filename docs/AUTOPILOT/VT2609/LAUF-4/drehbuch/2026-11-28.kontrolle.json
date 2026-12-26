@@ -40534,9 +40534,9 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "lohn",
-     "anker": "lohn",
-     "ort": "Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
+     "schirm": "lohnauto",
+     "anker": "lohnauto",
+     "ort": "Lohn (automatisch) › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
     }
    ],
    "kontrollen": [
@@ -40566,17 +40566,17 @@
    },
    "text": "Geschäftsführung tente zusagenUmzug.antwortenZuruecksetzen sans motif : refus (« Rückgängig » d'une Zusage nachgetragen dans le Lohn-Monat : la réponse d'avant revient, ou rien s'il n'y en avait pas (state:conf2))",
    "rezept": {
-    "schirm": "lohn",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
+    "schirm": "lohnauto",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
    }
   },
   {
-   "id": "2026-11-28|lohn|falscher-akteur|zusagenUmzug.antwortenZuruecksetzen#kontrolle",
+   "id": "2026-11-28|qm|falscher-akteur|zusagenUmzug.antwortenZuruecksetzen#kontrolle",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T21:17",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zusagenUmzug.antwortenZuruecksetzen (src/modules/bestaetigung/zusagenUmzug1226.js:24)",
@@ -40604,15 +40604,15 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lohn",
-     "schirm": "lohn",
-     "anker": "lohn",
-     "ort": "Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
+     "profil": "qm",
+     "schirm": "lohnauto",
+     "anker": "lohnauto",
+     "ort": "Lohn (automatisch) › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
     }
    ],
    "kontrollen": [
@@ -40626,7 +40626,7 @@
      "zeile": "src/modules/bestaetigung/zusagenUmzug1226.js:55",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "sieht": true,
      "bereich": "bestaetigung"
@@ -40642,10 +40642,10 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Lohnbuchhaltung (sans le droit) tente zusagenUmzug.antwortenZuruecksetzen : refus, l'action est visible et refusée",
+   "text": "Qualitätsmanagement (sans le droit) tente zusagenUmzug.antwortenZuruecksetzen : refus, l'action est visible et refusée",
    "rezept": {
-    "schirm": "lohn",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
+    "schirm": "lohnauto",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
    },
    "nach": [
     "2026-11-26|gf|passage|zusagenUmzug.antwortenZuruecksetzen#kontrolle"
@@ -40653,7 +40653,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "lohn"
+      "profil": "qm"
      }
     }
    }
@@ -40703,15 +40703,15 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "lohn",
-     "anker": "lohn",
-     "ort": "Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
+     "schirm": "lohnauto",
+     "anker": "lohnauto",
+     "ort": "Lohn (automatisch) › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "lohn",
-     "anker": "lohn",
-     "ort": "Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
+     "schirm": "lohnauto",
+     "anker": "lohnauto",
+     "ort": "Lohn (automatisch) › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
     }
    ],
    "kontrollen": [
@@ -40746,8 +40746,8 @@
    },
    "text": "Einsatzleitung, second onglet ouvert avant le passage, écrit zusagenUmzug.antwortenZuruecksetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
-    "schirm": "lohn",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
+    "schirm": "lohnauto",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
    },
    "nach": [
     "2026-11-26|gf|passage|zusagenUmzug.antwortenZuruecksetzen#kontrolle"

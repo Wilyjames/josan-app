@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js"; import { LIVE_SPUR, liveSp
 import { umgebungVonHost } from "./lib/umgebung.js"; import { HOSTS_PRODUKTION } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
-import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js"; import { frischeFetch as frischeKern, frischEreignis, istLeseRpc } from "./lib/frische.js"; import { antwortSpurFetch } from "./lib/antwortSpur.js"; /* 24.12 : la trace des écritures sans réponse enveloppe la fraîcheur */ function frischeFetch(f) { return antwortSpurFetch(frischeKern(f)); } import { startFristFetch } from "./lib/startFrist1225.js"; import { sitzungLesen, sitzungVomGeraet } from "./lib/sitzungGeraet1225.js"; import { teilenFetch } from "./lib/startTeilen1223.js";   // LOT FRAÎCHEUR 11.11 (lesen:frische_15s, AUS)
+import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js"; import { frischeFetch as frischeKern, frischEreignis, istLeseRpc } from "./lib/frische.js"; import { antwortSpurFetch } from "./lib/antwortSpur.js"; /* 24.12 : la trace des écritures sans réponse enveloppe la fraîcheur */ function frischeFetch(f) { return antwortSpurFetch(frischeKern(f)); } import { startFristFetch } from "./lib/startFrist1225.js"; import { sitzungLesen, sitzungVomGeraet } from "./lib/sitzungGeraet1225.js"; import { teilenFetch } from "./lib/startTeilen1223.js";   // LOT FRAÎCHEUR 11.11 (lesen:frische_15s, AUS) import { eigenesEcho } from "./lib/eigenesEcho1226.js";
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
 import { sitzungsSchluessel, sitzungMagazinLeeren, sitzungsSpeicher } from "./lib/sitzungsmagazin.js"; import { sitzungErneuernFetch, sitzungHaengtAn } from "./lib/sitzungErneuern.js"; import { bilanzUnsicher } from "./lib/chatBilanzUnsicher.js"; import { vieleNurNeues, leihenBauen, leiheNachholen } from "./lib/nurNeues1224.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen, tuerGelesen, tuerNehmen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e)); const tuerKeys = (l) => tabellenSchluessel(l, leseModus);   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
@@ -88,7 +88,7 @@ if (typeof window !== "undefined")
 let versionSpalteDa = null;   // null = pas encore su, true/false = constaté
 // Wortlaut 531 : le canal temps réel unique et ses abonnés (voir `subscribe`).
 let echtzeitKanal = null;
-const echtzeitHoerer = new Set(); const echtzeitZuletzt = new Map();   // PERF-0311 ② : l'heure du dernier changement annoncé par clé (stillSeit, fin du fichier)
+let eigenesEchoLauf = null; function echtzeitMelden(change) { if (change.key) echtzeitZuletzt.set(change.key, Date.now()); try { frischEreignis(change.key ? { key: change.key } : null); } catch { /* LOT FRAÎCHEUR : la tête gardée de cette clé est oubliée */ } for (const h of [...echtzeitHoerer]) { try { h(change); } catch { /* un abonné ne doit jamais interrompre le canal temps réel */ } } } const echtzeitHoerer = new Set(); const echtzeitZuletzt = new Map();   // PERF-0311 ② : l'heure du dernier changement annoncé par clé (stillSeit, fin du fichier)
 
 const OHNE_SPALTE = (e) =>
   !!e && /column .*version.* does not exist|42703/i.test(e.message || e.code || "");
@@ -511,7 +511,7 @@ const SUPABASE_SPEICHER = {
   subscribe(onChange) {
     if (typeof onChange !== "function") return () => {};
     echtzeitHoerer.add(onChange);
-    if (!echtzeitKanal) {
+    if (!echtzeitKanal) { if (!eigenesEchoLauf) eigenesEchoLauf = eigenesEcho((key) => echtzeitMelden({ key, eventType: "UPDATE", eigen: true }));
       echtzeitKanal = supabase
         .channel("app_state_rt")
         .on(
@@ -523,9 +523,9 @@ const SUPABASE_SPEICHER = {
                 || (payload && payload.old && payload.old.key) || null,
               eventType: payload && payload.eventType,
             };
-            if (change.key) echtzeitZuletzt.set(change.key, Date.now()); try { frischEreignis(change.key ? { key: change.key } : null); } catch { /* LOT FRAÎCHEUR : la tête gardée de cette clé est oubliée */ } for (const h of [...echtzeitHoerer]) {
-              try { h(change); } catch { /* un abonné ne doit jamais interrompre le canal temps réel */ }
-            }
+            if (change.key && eigenesEchoLauf) eigenesEchoLauf.da(change.key);
+            echtzeitMelden(change);   // A6 26.12 : dasselbe Signal gibt sich die App selbst, wenn der Server nach einer eigenen Schreibung schweigt (lib/eigenesEcho1226.js)
+
           }
         )
         .subscribe(kanalStatusLeser("app_state_rt"));
@@ -533,7 +533,7 @@ const SUPABASE_SPEICHER = {
     return () => {
       if (!echtzeitHoerer.delete(onChange) || echtzeitHoerer.size || !echtzeitKanal) return;
       const kanal = echtzeitKanal;
-      echtzeitKanal = null;
+      echtzeitKanal = null; if (eigenesEchoLauf) { eigenesEchoLauf.stop(); eigenesEchoLauf = null; }
       // Le `CLOSED` qui suit vient de NOUS : il est attendu, il ne s'annonce pas.
       kanalAbsichtlichSchliessen("app_state_rt");
       supabase.removeChannel(kanal);
