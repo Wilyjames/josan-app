@@ -3,6 +3,8 @@
    Regeln: Jede Zahl öffnet genau die Liste, die sie zählt (ansicht() baut beides aus derselben Liste). Was fehlt, heißt „nicht gelesen“ mit Grund, nie 0. Gerechnet wird nur aus dem, was die Seite schon hat.
    S.ueb = 1: Überblick, 0: der einzelne Fall. S.uebw: nur Fälle, bei denen dieses Profil dran ist. */
 S.ueb = 1; S.uebw = ''; S.ueba = 0;
+/* Leitstand: Was der Rechner offen findet, zählt mit (leit-instrumente.js, KERN.eineLage). Ohne den Schalter bleibt es null. */
+const EINELAGE = { von: null };
 const UEBER = (() => {
   const L = x => (Array.isArray(x) ? x : []), J = () => ZUSATZ.kern.jetzt, HEUTE = () => ZUSATZ.kern.heute, tsd = n => n.toLocaleString('de-DE'), hs = v => komma(v) + ' Std.', r1 = v => Math.round(v * 10) / 10, summe = (l, k = 'std') => r1(l.reduce((n, x) => n + (x[k] || 0), 0)), gross = t => t.charAt(0).toUpperCase() + t.slice(1);
   const titel = f => KLAR.fkt(KLAR.titel(f)), einmal = fn => { let w, da = false; return () => (da ? w : ((da = true), (w = fn()))); };
@@ -11,7 +13,7 @@ const UEBER = (() => {
     if (UNGELESEN.has('kern')) return null; const g = KLAR.gefahr(), rot = new Set(g.map(s => s.d).filter(d => d >= 0)), e = new Map(L(ZUSATZ.kern.welt.engagements).map(x => [x.engagementId, x])), gelb = [], ok = [];
     for (const [id, d] of Object.entries(ZUSATZ.kern.eo || {})) { const x = e.get(id), o = OBJ[d]; if (!x || !o || o.a !== 'schicht' || rot.has(d) || x.segment.bis <= J()) continue; const s = { d, bn: o.n, std: o.s, von: x.segment.von, bis: x.segment.bis, tag: KERN.tagVon(x.segment.von) }, z = L(o.w).find(q => q[0] === 'Bestätigt'); (z && z[2] === 'ok' ? ok : gelb).push(s); }
     const nach = (a, b) => a.von - b.von || (a.bn < b.bn ? -1 : 1); return { rot: g, gelb: gelb.sort(nach), ok: ok.sort(nach), n: g.length + gelb.length + ok.length };
-  }), lage = () => { const A = lage0(); return A && !A.n && REST.wird ? null : A; };   /* beim Öffnen ist 0 von 0 keine Zahl, die jemand gezählt hat: „wird gelesen“ */
+  }), lage = () => { const A = lage0(); return A && !A.n && REST.wird ? null : EINELAGE.von ? EINELAGE.von(A) : A; };   /* beim Öffnen ist 0 von 0 keine Zahl, die jemand gezählt hat: „wird gelesen“ */
   /* Wer arbeitet jetzt laut Plan, und wo */
   /* Wer an einem Tag abwesend ist, steht oft noch im Plan: in „Einteilung“ statt in „Abwesend“. Die App schreibt die Tage an jede Person ; hier zählen alle (JUMEAU-1, 24.12.: dieselbe Zahl wie „Heute im Einsatz“ und die Anträge). */
   const abwTage = einmal(() => { const m = new Map(); if (HAUS.mitarbeiter) for (const r of HAUS.mitarbeiter.r) if (!r[9]) for (const d of r[3]) { const t = L(OBJ[d].b).map(y => y[0]).find(x => /^Abwesend am/.test(x)); if (t) m.set(OBJ[d].n, { d, t }); } return m; }), abwAm = (n, iso) => { const q = abwTage().get(n); return q && q.t.includes(iso.split('-').reverse().join('.')) ? q.d : null; };

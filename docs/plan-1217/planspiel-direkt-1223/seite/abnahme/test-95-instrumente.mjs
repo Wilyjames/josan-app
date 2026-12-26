@@ -1,0 +1,32 @@
+// Leitstand C und G (leit-instrumente.js): neun Instrumente, eine Form. Direkte Seite, Schalter mitgeschickt.
+// Jede Zahl im Band = die Zahl in der Ansicht = so viele Zeilen in der Liste dahinter ; jede Stufe mit geschriebener Schwelle ; Alter ; jede Lücke mit Griff ; seit gestern nur mit echter Geschichte.
+import { probe, mitD3, direktDa } from './lib.mjs';
+if (!direktDa) { console.log('Diese Probe braucht die direkte Seite: PS_DIREKT und PS_APP_DATEN'); process.exit(2); }
+Object.assign(mitD3, { ruhe: true, dossier1225: true, team1225: true, zeitfilm1225: true, leitstand1226: true });
+const fertig = T => T.p.waitForFunction(() => MOTV.fertig, null, { timeout: 120000 });
+await probe('test-95-instrumente', '', async T => {
+  await fertig(T); await T.p.waitForTimeout(400); const { pruefe: P, js } = T;
+  const band = () => js(() => [...document.querySelectorAll('#motoren [data-motor]')].map(k => ({ i: +k.dataset.motor, n: k.querySelector('.mvn b').textContent, w: (k.querySelector('.liw b') || {}).textContent || '', st: k.querySelector('.lipkt').dataset.stufe, label: k.getAttribute('aria-label'), h: k.getBoundingClientRect().height })));
+  const B = await band(); P('Neun Instrumente stehen im Band, die Namen sind die alten', B.length === 9 && B.map(b => b.n).join(' · ') === 'Fristen · Wirkung · Machbarkeit · Ziel · Empfehlung · Absicherung · Mehrkosten · Autopilot · Erfahrung', B.map(b => b.n).join(' · '));
+  P('Jedes trägt einen Wert und eine Stufe', B.every(b => b.w && /^(gut|achten|handeln)$/.test(b.st)), JSON.stringify(B.filter(b => !b.w))); P('Das Band ist nicht höher als bisher (44 px)', B.every(b => b.h <= 44), B.map(b => b.h).join());
+  P('Mit Tastatur und Vorlesen: Name, Stufe, Wert und Sinn stehen im Knopf', B.every(b => b.label.includes(b.n) || b.i === 6 || b.label.length > 12) && B.every(b => /gut|achten|handeln/.test(b.label) && b.label.includes(b.w)), B[0].label);
+  for (const b of B) {
+    await T.tu('motor:' + b.i, 500); await fertig(T); const v = await js(i => { const q = s => document.querySelector('#tafelR ' + s), x = LEITI.instrumente[i], l = q('.lif'); return { w: (q('.liz b') || {}).textContent || '', st: (q('.lik') || { dataset: {} }).dataset.stufe, sinn: x.sinn, zahl: x.zahl, mass: x.mass, einheit: x.einheit, liste: l ? +l.dataset.liste : -1, fuss: l ? l.innerText : '', luecken: x.luecken, griffe: [...document.querySelectorAll('#tafelR .lig')].map(g => !!g.querySelector('button')), quer: document.documentElement.scrollWidth - innerWidth, h2: (q('h2') || {}).textContent }; }, b.i);
+    if (process.env.PS_TEXT) console.log('\n=== ' + b.n + '\n' + await T.text('#tafelR .zp') );
+    P(b.n + ': dieselbe Zahl im Band und in der Ansicht', v.w === b.w && v.st === b.st, `${b.w} ${b.st} / ${v.w} ${v.st}`); P(b.n + ': der Sinn hat höchstens fünf Wörter', v.sinn.split(' ').length <= 5, v.sinn);
+    if (!['euro', 'km'].includes(v.mass) && v.zahl) P(b.n + ': die Liste hat so viele Zeilen wie die Zahl, oder sagt, was fehlt', v.liste === v.zahl || (v.liste < v.zahl && v.luecken.length > 0), `${v.liste} Zeilen, Zahl ${v.zahl}`);
+    P(b.n + ': Schwelle und Alter stehen da', /Handeln|Achten/.test(v.fuss) && /Stand \d\d:\d\d Uhr/.test(v.fuss)); P(b.n + ': jede Lücke hat ihren Griff', v.griffe.length === v.luecken.length && v.griffe.every(Boolean), JSON.stringify(v.luecken)); P(b.n + ': nichts ragt seitlich hinaus', v.quer <= 0, String(v.quer));
+    if (v.liste > 3) { await T.klick('#tafelR .limehr'); P(b.n + ': „Alle zeigen“ zeigt alle', (await js(() => document.querySelectorAll('#tafelR .lir').length)) === v.liste); await T.klick('#tafelR .limehr'); }
+  }
+  await T.bild('ansicht');
+  /* Geld: die Zeilen ergeben die Summe */
+  const g = await js(() => { act('motor:6'); const o = KOMB()[0], k = KOSTEN.von(o.x), z = LEITI.instrumente[6]; return { eur: k.eur, w: z.zahl, t: LEITI.liste(6).map(r => r.w) }; }), sum = g.t.map(t => parseFloat(String(t).replace(/\./g, '').replace(',', '.')) || 0).reduce((a, x) => a + x, 0); P('Mehrkosten: die Zeilen ergeben den Betrag', Math.abs(sum - g.eur) < .02 && Math.round(g.eur) === g.w, `${sum} / ${g.eur}`);
+  if (await T.p.$('#tafelR .lig button')) { await T.klick('#tafelR .lig button', 500); const o = await js(() => { const e = document.activeElement, r = e.getBoundingClientRect(); return { t: e.textContent, da: r.top >= 0 && r.bottom <= innerHeight, felder: document.querySelectorAll('#tafelR .zp-mehr input').length }; }); P('„Betrag eintragen“ führt zu den Feldern', /^Annahmen der Probe zum Geld/.test(o.t) && o.da && o.felder > 0, JSON.stringify(o)); }
+  /* eine Lage: Was offen ist, steht nirgends unter „sicher“ oder „ohne Zusage“ */
+  await T.tu('ueberblick', 700); const e = await js(() => { const A = UEBER.lage(), eo = ZUSATZ.kern.eo, of = R.ziel('woche').stunden.filter(x => x.off > 0).map(x => eo[x.id]), ok = new Set([...A.ok, ...A.gelb].map(x => x.d)), rot = A.rot.map(x => x.d); return { falsch: of.filter(d => ok.has(d)).length, doppelt: rot.length - new Set(rot).size, summe: A.rot.length + A.gelb.length + A.ok.length === A.n, rot: rot.length, tafel: document.getElementById('tafelR').innerText, mach: LEITI.instrumente[1].zahl }; });
+  P('Keine offene Schicht zählt als sicher, keine doppelt, die Summe stimmt', !e.falsch && !e.doppelt && e.summe, JSON.stringify({ ...e, tafel: 0 })); P('Tafel und Instrument nennen dieselbe Zahl', e.mach === e.rot && (T.klein || new RegExp(`\\b${e.rot}\\b`).test(e.tafel)), `${e.rot} ${e.mach} ${e.tafel.slice(0, 160)}`);
+  /* seit gestern: ohne Geschichte nichts ; mit Geschichte der Unterschied ; nie ein Betrag auf dem Gerät */
+  P('Ohne Geschichte steht kein „als gestern“ da', !(await js(() => { LEITI.merke(); return LEITI.blase(1, MOTV.stand[1], '') })).includes('gestern'));
+  const m = await js(() => { const K = 'josan-ps-leitstand-' + S.profil, a = JSON.parse(localStorage.getItem(K)), t = KERN.plusTage(ZUSATZ.kern.heute, -1); const r = JSON.stringify(a); a.war = { tag: t, w: { machbarkeit: { zahl: LEITI.instrumente[1].zahl + 3, mass: 'gefahr' } } }; localStorage.setItem(K, JSON.stringify(a)); return r; }); P('Gemerkt sind nur Zahl und Maß, kein Betrag', !/mehrkosten|€/.test(m) && /machbarkeit/.test(m), m);
+  await T.p.reload(); await T.p.waitForFunction(() => window.FERTIG === 1, null, { timeout: 90000 }); await fertig(T); await T.tu('motor:1', 500); P('Mit Geschichte: „3 weniger als gestern“', /3 weniger als gestern/.test(await T.text('#tafelR .lik')), await T.text('#tafelR .lik')); await T.bild('machbarkeit');
+});

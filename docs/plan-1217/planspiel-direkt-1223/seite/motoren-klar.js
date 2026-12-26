@@ -2,6 +2,7 @@
    Auftrag des Chefs, 25.12.2026, 12:45: Wer von der Baustelle kommt, versteht den Bildschirm in fünf Sekunden. Oben die Frage, darunter die Antwort in einem Satz, dann eine Sache mit EINEM vollen Knopf.
    Alles, was die Ansicht vorher zeigte, steht unverändert unter „Mehr“. Nichts wird hier gerechnet: STUNDEN.gefahr, KOMB, R.halt, VORAUSK, KOSTEN, GED, AUTO, WISSEN. Nichts wird hier geschrieben:
    Der volle Knopf ist der der Sache selbst (LOESEN.zone, mit „Rückgängig“), oder der Vorschlag geht an die App (INAPP) und wartet dort auf ein Ja. Schalter: zwilling:dossier_1225 (DOS.an). */
+let LEITKLAR = null;   /* Leitstand (leit-instrumente.js): was das Instrument schon sagt, steht nicht zweimal */
 const MKLAR = (() => {
   if (!DOS.an) return { an: false, offen: () => false };
   const L = x => (Array.isArray(x) ? x : []), rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;'), JZ = () => ZUSATZ.kern.jetzt, sch = n => zahl(n, 'Schicht', 'Schichten'), DE = n => n.toLocaleString('de-DE'), gross = t => t && t[0].toUpperCase() + t.slice(1);
@@ -33,7 +34,7 @@ const MKLAR = (() => {
   const woche = () => { const w = R.eil({ art: 'woche' }); if (w && w.gelesen) R.eil({ art: 'ziel', zid: 'woche' }); return w; };
   const M = { 1: () => {
       const w = woche(), z = ZIELE(); if (!w || !z) return LESEN; if (!w.gelesen) return OHNE(w); const n = ZIELP.offenVon(z[0]), G = STUNDEN.gefahr() || {}, r = rot();
-      if (n) return { a: `Nein. ${sch(n)} ${n === 1 ? 'ist' : 'sind'} noch nicht gesichert.`, s: rotT(zuerst(r)), h: heute(wie(zuerst(r))) }; if (r.length) return { a: `Fast. ${sch(r.length)} ${r.length === 1 ? 'braucht' : 'brauchen'} noch etwas.`, s: rotT(zuerst(r)), h: heute(wie(zuerst(r))) };
+      if (LEIT.an && r.length) return { a: 'Nein, so noch nicht. Zuerst:', s: rotT(zuerst(r)) }; if (n) return { a: `Nein. ${sch(n)} ${n === 1 ? 'ist' : 'sind'} noch nicht gesichert.`, s: rotT(zuerst(r)), h: heute(wie(zuerst(r))) }; if (r.length) return { a: `Fast. ${sch(r.length)} ${r.length === 1 ? 'braucht' : 'brauchen'} noch etwas.`, s: rotT(zuerst(r)), h: heute(wie(zuerst(r))) };
       if (!w.lage.d.n) return { a: 'Diese Woche steht keine Schicht im Plan.' };
       return { a: `Ja. ${w.lage.d.n === 1 ? 'Die Schicht ist' : `Alle ${DE(w.lage.d.n)} Schichten sind`} gesichert.`, n: G.gelb ? `Bei ${sch(G.gelb)} fehlt noch eine Zusage.` : '', h: heute(() => false) };
     }, 2: h => {
@@ -73,8 +74,8 @@ const MKLAR = (() => {
   function bild(i, h) {
     let q; try { q = M[i](h); } catch (e) { console.warn('[motoren-klar]', i, e); return h; }
     const e = h.lastIndexOf('<div class="tun'), innen = e < 0 ? h : h.slice(0, e), tun = e < 0 ? '' : h.slice(e).replace(/^<div class="[^"]*"/, '<div class="zp-alt"').replace(/class="haupt"/g, 'class="neben"'), fall = (/<p class="mvfall">[\s\S]*?<\/p>/.exec(h) || [''])[0], zur = i === 2 ? kn('folgenZu', 'Zurück', 'back', 'neben') : i === 8 ? kn('autoZu', 'Zurück', 'back', 'neben') : kn('modus:0', 'Zurück', 'back', 'neben');
-    if (i === 7 && !q.fast && q.zahlen) q.a = `Von ${DE(q.zahlen.n)} Antworten waren ${DE(q.zahlen.ab)} Absagen.`; const l = L(q.l), zeig = ist('mkalle') ? l : l.slice(0, 3);
-    return `<section class="zp mk" data-mk="${i}"${q.wartet ? ' data-wartet' : ''}><div class="zp-kopf"><span class="zp-name">${MOTN[i][0]}</span></div><h2>${FRAGE[i]}</h2><p class="mk-a"${q.wartet ? ' role="status"' : ''}>${q.a}</p>${fall}${q.j || ''}${l.length ? `<ol class="zp-l">${zeig.map((x, j) => `<li><i>${j + 1}</i><span>${x.t}${x.x ? `<small>${x.x}</small>` : ''}</span></li>`).join('')}${l.length > zeig.length ? `<li class="zp-w"><button type="button" class="mini" data-do="mkAlle">${zahl(l.length - zeig.length, 'weiteren Schritt', 'weitere Schritte')} zeigen${ico('next')}</button></li>` : ''}</ol>` : ''}${q.s || ''}${q.n ? `<p class="zp-neben${q.w ? ' zp-warn' : ''}">${q.n}</p>` : ''}${q.h || ''}${S.ms ? `<p class="zp-sagt" role="status">${rein(S.ms)}</p>` : ''}`
+    if (LEITKLAR && !q.wartet) q = LEITKLAR(i, q); if (i === 7 && !q.fast && q.zahlen) q.a = `Von ${DE(q.zahlen.n)} Antworten waren ${DE(q.zahlen.ab)} Absagen.`; const l = L(q.l), zeig = ist('mkalle') ? l : l.slice(0, 3);
+    return `<section class="zp mk" data-mk="${i}"${q.wartet ? ' data-wartet' : ''}><div class="zp-kopf"><span class="zp-name">${MOTN[i][0]}</span></div><h2>${FRAGE[i]}</h2>${q.a ? `<p class="mk-a"${q.wartet ? ' role="status"' : ''}>${q.a}</p>` : ''}${fall}${q.j || ''}${l.length ? `<ol class="zp-l">${zeig.map((x, j) => `<li><i>${j + 1}</i><span>${x.t}${x.x ? `<small>${x.x}</small>` : ''}</span></li>`).join('')}${l.length > zeig.length ? `<li class="zp-w"><button type="button" class="mini" data-do="mkAlle">${zahl(l.length - zeig.length, 'weiteren Schritt', 'weitere Schritte')} zeigen${ico('next')}</button></li>` : ''}</ol>` : ''}${q.s || ''}${q.n ? `<p class="zp-neben${q.w ? ' zp-warn' : ''}">${q.n}</p>` : ''}${q.h || ''}${S.ms ? `<p class="zp-sagt" role="status">${rein(S.ms)}</p>` : ''}`
       + `<details class="zp-mehr" data-dt="mkmehr" ${ist('mkmehr') ? 'open' : ''}><summary><span>Mehr</span>${ico('next')}</summary><div class="zp-innen">${innen.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, '<h3$1>$2</h3>').replace(fall || '\u0000', '')}${tun}</div></details></section><div class="tun simend zp-fuss">${q.k || ''}${zur}</div>`;
   }
   const huelle = f => (...a) => { const h = f(...a), i = offen(); return i > 0 && M[i] ? bild(i, h) : h; };
@@ -89,6 +90,6 @@ const MKLAR = (() => {
   /* Den Ersatz, bevor jemand ausfällt: eine Aufgabe an den Dienst, der ihn besorgen kann */
   ACT.mkErsatz = () => { const x = schlimm(); if (!x) return; const K = ZUSATZ.kern, o = new Set(x.o), l = L(K.welt.engagements).filter(e => o.has(K.eo[e.engagementId]) && e.segment.bis > JZ()), wo = x.bn.slice(0, 3).join(', '), n = NAMEN(x).replace(/^die /, '');
     INAPP.senden({ kanal: 'josan-planspiel', v: 1, art: 'uebernehmen', ruf: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), titel: 'Ersatz vorbereiten', kurz: true, ...(l.length ? { frist: Math.max(JZ() + 1, Math.min(...l.map(e => e.segment.von))) } : {}), grund: '', stand: new Date(JZ() * 60000).toISOString(), schichten: [], faelltAus: [], offen: [{ profil: DIENST(x), name: 'Ersatz', z: 'f', titel: `Ersatz vorbereiten: ${n}`, text: `Fällt ${n} aus, ${x.n === 1 ? 'steht 1 Schicht' : `stehen ${x.n} Schichten`} still${wo ? `: ${wo}` : ''}. Bitte einen Ersatz fragen und festhalten.`, ids: l.map(e => e.engagementId) }] }, '', hoert); };
-  return { an: true, offen: () => { const i = offen(); return i > 0 && !!M[i]; }, sagt: i => M[i](''), FRAGE };
+  return { an: true, zielV, offen: () => { const i = offen(); return i > 0 && !!M[i]; }, sagt: i => M[i](''), FRAGE };
 })();
 window.MKLAR = MKLAR;

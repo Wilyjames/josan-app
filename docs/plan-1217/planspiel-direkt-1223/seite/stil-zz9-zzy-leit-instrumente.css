@@ -1,0 +1,29 @@
+/* ==== Leitstand, C und G: neun Instrumente, eine Form (leit-instrumente.js). Alles nur unter html.leit. Das Band behält seine Höhe: Name oben, Wert darunter. ==== */
+html.leit #rahmen>#motoren button[data-motor]{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+html.leit #rahmen>#motoren [data-motor] .mvn{gap:6px;height:16px}
+html.leit #rahmen>#motoren [data-motor] .mvn b{font-size:12px;line-height:16px;color:var(--txt2)}
+html.leit #rahmen>#motoren [data-motor] .liw{display:block;font-size:12px;line-height:18px;color:var(--txt3);white-space:nowrap;font-variant-numeric:tabular-nums}
+html.leit #rahmen>#motoren [data-motor] .liw b{font-size:14.5px;font-weight:600;color:var(--txt);letter-spacing:-.1px}
+html.leit #rahmen>#motoren [data-motor] .liw em{font-style:normal;color:var(--txt3)}html.leit .liw .ico{width:13px;height:13px;vertical-align:-2px}
+/* Die Stufe steht als Form und als Farbe: voll = handeln, Ring = achten, klein = gut, blass = kein Wert */
+.lipkt{flex:none;display:inline-block;box-sizing:border-box;width:7px;height:7px;border-radius:50%;background:var(--txt3);opacity:.5}
+.lipkt[data-stufe=handeln]{width:8px;height:8px;background:var(--rot);opacity:1}.lipkt[data-stufe=achten]{width:8px;height:8px;border:2px solid var(--gelb);background:none;opacity:1}.lipkt[data-stufe=gut]{width:5px;height:5px;margin:0 1px;background:var(--mint);opacity:1}
+/* das Feld beim Zeigen */
+html.leit #mvblase .lib{color:var(--txt);font-size:14px;line-height:20px}html.leit #mvblase .lib b{font-weight:600}html.leit #mvblase .lib2{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0}
+html.leit #mvblase #mvbs{margin-top:var(--a2);color:var(--txt3)}html.leit #mvblase .lil{color:var(--gelb)}
+.list{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:500;color:var(--txt2)}.list[data-stufe=handeln]{color:var(--rot)}.list[data-stufe=achten]{color:var(--gelb)}.list[data-stufe=gut]{color:var(--mint)}
+.litr{display:inline-flex;gap:4px;font-size:13px;line-height:18px;color:var(--txt3)}.litr i{font-style:normal}.litr[data-besser="1"]{color:var(--mint)}.litr[data-besser="0"]{color:var(--rot)}
+/* oben in der Ansicht */
+#tafelR .lik{margin:14px 0 0}#tafelR .lik p{margin:0}
+#tafelR .liz{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;color:var(--txt2);font-size:16px;line-height:24px}#tafelR .liz b{font-size:36px;line-height:42px;font-weight:600;letter-spacing:-.8px;color:var(--txt);font-variant-numeric:tabular-nums}#tafelR .liz .list{margin-left:auto;align-self:center}
+#tafelR .lis{font-size:15px;line-height:22px;color:var(--txt)}#tafelR .lis small{display:block;font-size:13px;line-height:19px;color:var(--txt2)}#tafelR .lik .litr{margin-top:4px}
+/* unten: die genaue Liste, was fehlt, die Schwelle, das Alter */
+#tafelR .lif{margin-top:20px}#tafelR .lif h3{margin:14px 0 2px;font-size:13px;line-height:18px;font-weight:500;color:var(--txt3)}#tafelR .lif h3:first-child{margin-top:0}
+.lir{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;min-height:44px;padding:9px 0;border:0;border-top:1px solid var(--haar);background:none;color:var(--txt);font:inherit;font-size:14.5px;line-height:20px;text-align:left}button.lir{cursor:pointer}
+.lif h3+.lir{border-top:0}.lir>span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.lir small{display:block;font-size:13px;line-height:18px;color:var(--txt3)}.lir>b{flex:none;font-weight:500;font-variant-numeric:tabular-nums}.lir .ico{flex:none;width:16px;height:16px;color:var(--txt3)}
+.limehr{min-height:44px;width:100%;padding:0;border:0;border-top:1px solid var(--haar);background:none;color:var(--txt2);font:inherit;font-size:14px;font-weight:500;text-align:left;cursor:pointer}
+.lig{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:14.5px;line-height:20px;color:var(--gelb)}.lig .mini{flex:none}
+#tafelR .lisw{margin:10px 0 0;font-size:12.5px;line-height:18px;color:var(--txt3)}#tafelR .lisw b{font-weight:500;color:var(--txt2)}#tafelR .lisw+.lisw{margin-top:4px}
+@media(min-width:951px){html.leit.dos.ruhe #motoren .mvgr>button[data-motor]{padding:0 10px}}
+@media(min-width:951px) and (max-width:1300px){html.leit #rahmen>#motoren [data-motor] .liw span{display:none}}
+@media(max-width:950px){html.leit #rahmen>#motoren button[data-motor]{padding:0 11px;align-items:flex-start}}
