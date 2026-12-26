@@ -1,0 +1,9 @@
+const { WURZEL, KARTE, OUT } = process.env; import fs from "node:fs"; fs.mkdirSync(OUT, { recursive: true });
+const { bankStarten } = await import(WURZEL + "/scripts/planspiel-abnahme-1222/bank.mjs"), { weltFaelle } = await import(WURZEL + "/scripts/planspiel-abnahme-1222/welt-faelle.mjs");
+const AN = ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224", "josan:wily_plattform_1224", "josan:wily_startseite_1224", "zwilling:ziel_drei_plaene_1224", "zwilling:dossier_1225", "josan:loesung_knopf_1224", "josan:zwilling_eins_1223"];
+try { const bank = await bankStarten({ karte: KARTE, zusatz: `\nwindow.__k = { S: () => import("./modules/wilyPlattform1224/daten/smartDossier.js") };\n`, welt: weltFaelle({}), an: AN });
+  for (const drole of (process.env.DROLEN || "einsatzleiter,chefin,kraftstoff,lnb").split(",")) { const s = await bank.sitzung({ drole, breite: 1500, planspiel: false, uhr: new Date(), skala: 1 }), p = s.page; try {
+    await s.geh("/assistent"); await s.ruhig(12000, 2000).catch(() => {}); await p.waitForTimeout(2000); await p.locator('[data-anker="assistent.reiter-smart"]').first().click(); await p.waitForTimeout(9000);
+    console.log("SMART", drole, JSON.stringify(await p.evaluate(() => { const W = document.querySelector('[data-anker="wily.smart"]'); return W ? W.innerText.slice(0, 1800) : "leer"; }))); await p.screenshot({ path: `${OUT}/${drole}-smart.png` });
+    await p.locator('[data-anker="assistent.reiter-heute"]').first().click(); await p.waitForTimeout(5000); console.log("HEUTE", drole, JSON.stringify((await p.locator(".content").first().innerText()).slice(0, 3500))); await p.screenshot({ path: `${OUT}/${drole}-heute.png` });
+  } catch (e) { console.log("FEHLER", drole, String(e).slice(0, 300)); } await s.zu(); } await bank.zu(); } catch (e) { console.log("ABBRUCH", String(e.stack || e).slice(0, 1500)); } process.exit(0);
