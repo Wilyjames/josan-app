@@ -9,7 +9,7 @@ import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
-import { namenAus, fahrzeugeAus, heuteBerlin } from "../einsatzsteuerung/besterPlan/sicht.js";
+import { tutWort, namenAus, fahrzeugeAus, heuteBerlin } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { merkLesen } from "./merken.js";
 import { panneAusAbwesenheit, panneAusFahrzeug, panneAusHaus, gemerktFuer, sofortSicht, sofortGeste, bettAufgabe, mitWeg, direktWeg } from "./sofort.js";
 import { eiltEinsetzen, eiltZuruecknehmen } from "./eiltTun.js";
@@ -54,7 +54,7 @@ export function SofortBild({ sicht, onNehmen, onSpaeter, onUnterkunft = null, on
       {k ? <>
         <ul>{k.zeilen.map((z) => (
           <li key={z.id}><span className="zes-wann">{[z.tag, z.zeit].filter(Boolean).join(" · ")}</span><span>{z.ort}</span>
-            <span><span className="zes-wer">{z.wer}</span> {z.tut.map((x) => tt(x)).join(" · ")}</span></li>))}</ul>
+            <span><span className="zes-wer">{z.wer}</span> {z.tut.map((x) => tt(tutWort(x))).join(" · ")}</span></li>))}</ul>
         {k.klaeren.length > 0 ? <><h4>{tt("Noch zu klären")}</h4>{k.klaeren.map((x, i) => <p className="zes-klaeren" key={i}>{tt(x.text)}</p>)}</> : null}
       </> : null}
       {sicht.betten ? <ul data-anker="zwilling.ersatzplan-betten">{sicht.betten.map((b) => (

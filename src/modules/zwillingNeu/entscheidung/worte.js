@@ -61,12 +61,12 @@ export function fristWort(iso, { heute, vorbei }) {
   return `bis ${tagName(m[1], heute)}${m[2] ? `, ${m[2]} Uhr` : ""}`;
 }
 const ohneKlammer = (n) => txt(n).replace(/ \([^)]*\)$/, "");
-/** Le titre d'un Weg : qui vient et quel véhicule roule. `auto` : le problème est un véhicule, il passe donc en premier. `fahrzeuge` : [{ name, fahrer }]. */
+/** Le titre d'un Weg : qui viendrait et quel véhicule roulerait (un Vorschlag, le Chef 26.12). `auto` : le problème est un véhicule, il passe donc en premier. `fahrzeuge` : [{ name, fahrer }]. */
 export function wegTitel(titel, personen, fahrzeuge, auto = false) {
   const da = personen.map((p) => p.name).filter(Boolean), t = fkt(titel), fz = fahrzeuge.filter((f) => f && f.name);
   if (t && !/^\d+ (Person|Fahrzeug|Bett)|^(Neu einteilen|Nacharbeiten)$/.test(t)) return t;
-  const wer = da.length ? `${da.length > 2 ? `${da.slice(0, 2).join(", ")} und ${da.length - 2} weitere` : und(da)} ${da.length === 1 ? "springt ein" : "springen ein"}` : "";
-  const wagen = fz.length === 1 ? (auto ? `${ohneKlammer(fz[0].name)} nehmen${fz[0].fahrer ? `, ${fz[0].fahrer} fährt` : ""}` : `${ohneKlammer(fz[0].name)} kommt dazu`) : fz.length ? (auto ? `${fz.length} andere Fahrzeuge nehmen` : `${fz.length} Fahrzeuge kommen dazu`) : "";
+  const wer = da.length ? `${da.length > 2 ? `${da.slice(0, 2).join(", ")} und ${da.length - 2} weitere` : und(da)} ${da.length === 1 ? "könnte einspringen" : "könnten einspringen"}` : "";
+  const wagen = fz.length === 1 ? (auto ? `${ohneKlammer(fz[0].name)} nehmen${fz[0].fahrer ? `, ${fz[0].fahrer} fährt` : ""}` : `${ohneKlammer(fz[0].name)} käme dazu`) : fz.length ? (auto ? `${fz.length} andere Fahrzeuge nehmen` : `${fz.length} Fahrzeuge kämen dazu`) : "";
   return (auto ? [wagen, wer] : [wer, wagen]).filter(Boolean).join(", ") || t || "Neu einteilen";
 }
 /** Ce qui se perd si rien n'est fait : « 22,5 Std., morgen ». Le Fall compte la Schicht entière, comme ses Wege (faelle_a.js). Sans jours connus : "", jamais un nombre d'heures seul. */
