@@ -1,3 +1,6 @@
+/* Eine neue Lesung baut sich hinter der sichtbaren Stadt auf und teilt sich mit ihr einen Faden (buehne-direkt.js). MAL.wartet: Vor der Übernahme der Ansicht sieht niemand diese Seite, also zeichnet malen() dort nichts, und lage() und zeitleiste() messen nichts – gezeichnet wird einmal, mit der richtigen Ansicht.
+   MAL.teile: Beim Übernehmen legt malen() seine Arbeit in kleinen Schritten hinein, statt alles in einem Zug zu tun ; zwischen zwei Schritten kommt die sichtbare Stadt dran. */
+const MAL = { wartet: typeof BUEHNE !== 'undefined' && !!BUEHNE && !!BUEHNE.erste && !BUEHNE.erste(window), teile: null };
 const $ = id => document.getElementById(id), C = { mint: '#61ebc5', rot: '#ff8974', gelb: '#ffcf80', blau: '#83baff', lila: '#c7a6ff', soft: '#a0b6c8', grau: '#a0b6c8', ink: '#eef7ff' };
 const TC = { ok: C.mint, w: C.gelb, x: C.rot, s: C.soft, b: C.blau, v: C.lila }, TW = { ok: 'in Ordnung', w: 'wartet', x: 'blockiert', s: 'ruht', b: 'Probe' };
 const MODI = [['Jetzt', 'live', C.mint], ['Verlauf', 'past', C.blau], ['Simulation', 'sim', C.lila], ['Vorschau', 'future', C.gelb]];
