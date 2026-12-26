@@ -214,6 +214,9 @@
 .wpl[data-wpl="gespraech"]:not(#_) .ja-vst-edit>.ja-chip{flex:none;min-height:var(--tap,2.75rem);margin:0;padding:0 .875rem;border:0;border-radius:.625rem;background:var(--akzent);box-shadow:none;color:var(--akzent-tinte);font-weight:600}
 /* le bouton « Falsch verstanden? » et sa carte « Was hast du gemeint? » (josan:wily_trainieren_1225) : la même carte que celle de « Ja », deux onglets sur une ligne, un bouton d'or */
 .wpl[data-wpl="gespraech"]:not(#_) .ja-falsch{margin:0 0 -1.25rem;padding:0;line-height:1.45}
+/* 26.12. : les anciennes réponses sont coupées à leur bord (content-visibility, wissen/fragen.css) ; la marge négative coupait le mot en deux. Le même écart vient de la réponse suivante. */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-wechsel:not(:last-child)>.ja-falsch{margin-bottom:0}
+.wpl[data-wpl="gespraech"]:not(#_):not(#_):not(#_) .ja-faden>.ja-wechsel:has(>.ja-falsch)+.ja-wechsel{margin-top:-1.25rem}
 .wpl[data-wpl="gespraech"]:not(#_) .wlt-tafel{gap:.75rem;margin:.75rem -.25rem 0;padding:.5rem 1.125rem 1.125rem;border:1px solid var(--linie);border-radius:1.25rem;background:var(--flaeche);color:var(--tinte)}
 .wpl[data-wpl="gespraech"]:not(#_) .wlt-tafel>.wlt-reiter{flex-wrap:nowrap;gap:.75rem}
 .wpl[data-wpl="gespraech"]:not(#_) .wlt-reiter>button{flex:1 1 auto;min-width:0;min-height:var(--tap,2.75rem);padding:0;font-size:var(--fs-md);letter-spacing:-.01em;white-space:nowrap}
