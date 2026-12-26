@@ -13,7 +13,7 @@ export function paare(neu, alt, diff) {
   const N = neu.split("\n"), A = alt.split("\n"), out = []; let t = neu;
   for (const m of diff.matchAll(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm)) {
     const [as, an, ns, nn] = [Number(m[1]), m[2] === undefined ? 1 : Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])];
-    const ni = nn ? ns - 1 : ns, ai = an ? as - 1 : as, vorN = A.slice(0, ai).join("\n") + (ai ? "\n" : "");   // links steht schon der alte Text (die früheren Stellen sind ersetzt)
+    const ni = nn ? ns - 1 : ns, ai = an ? as - 1 : as, vorN = A.slice(0, ai).join("\n") + (ai ? "\n" : "");   // à gauche, les paires d'avant sont déjà défaites : c'est le texte de VORHER
     const n = N.slice(ni, ni + nn).map((z) => z + "\n").join(""), a = A.slice(ai, ai + an).map((z) => z + "\n").join("");
     let p = 0; while (p < n.length && p < a.length && n[p] === a[p]) p++; let s = 0; while (s < n.length - p && s < a.length - p && n[n.length - 1 - s] === a[a.length - 1 - s]) s++;
     const links = vorN + n.slice(0, p), nk = n.slice(p, n.length - s), ak = a.slice(p, a.length - s), rechts = n.slice(n.length - s) + N.slice(ni + nn).join("\n"); let l = 0, r = 0;

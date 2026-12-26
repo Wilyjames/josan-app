@@ -10,6 +10,8 @@
 /* « Ersatzplan für … » (zwillingNacht/Sofort.jsx) se posait sur le bouton « Fragen » : elle prend la colonne de la table de travail, ou se tient au-dessus du champ */
 html[data-wily-team="breit"] .zes{right:1.25rem;bottom:1.25rem;width:23.5rem}
 html[data-wily-team="schmal"] .zes{bottom:7.5rem;max-height:min(52vh,30rem)}
+/* … und solange sie steht, rollt das Gespräch weiter hoch : « Ja, rückgängig machen » lag sonst darunter, ohne Weg dorthin (--zes-hoch misst Sofort.jsx) */
+html[data-wily-team="schmal"]:has(.zes) .wtb #wily-faden .ja-faden:not(#_){padding-bottom:calc(var(--zes-hoch,0px) + 1rem)}
 /* l'étoile à côté de la question : ce que « Favoriten » montre */
 .wtb #wily-faden .ja-frage{display:flex;align-items:center;gap:.25rem}
 .wtb #wily-faden .ja-frage .ja-ic{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;margin:-.5rem -.75rem -.5rem 0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:inherit;opacity:.8;cursor:pointer}

@@ -3,7 +3,7 @@
 //  « Reichen die Leute am Samstag in Modellingen? » bekam die Belegung von heute. Nennt der Satz einen Tag, eine Person, eine Baustelle oder ein Auto, und kommt es in der Antwort nicht vor,
 //  sagt Wily das zuerst, in einem Satz. Die Antwort bleibt darunter stehen. Hier wird nichts gelesen und nichts geschrieben. PUR.
 // ============================================================
-import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { werteImSatz } from "./werteImSatz1225.js"; import { genannte } from "./kartenWache.js"; import { wege } from "./kartenDeckung1225.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { verbessert } from "./werteKlar1225.js"; import { fremdesWort, sprichtDavon, nichtsDazu } from "./fremdWort1225.js"; import { woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
+import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { werteImSatz } from "./werteImSatz1225.js"; import { genannte } from "./kartenWache.js"; import { wege } from "./kartenDeckung1225.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { verbessert } from "./werteKlar1225.js"; import { fremdesWort, sprichtDavon, nichtsDazu } from "./fremdWort1225.js"; import { woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { schriftdeutsch } from "./klartextWorte.js";
 
 const WT = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"], isoDe = (t) => t.split(".").reverse().join("-"), deIso = (i) => i.split("-").reverse().join(".");
 const MONATE = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember".split("|");
@@ -55,7 +55,7 @@ const HAUS_WORT = /^(?:haus|pension|hotel|wohnung|ferienhaus|gasthof|monteurzimm
 const RATLOS = /^(?:Das habe ich nicht (?:sicher |ganz )?verstanden|Diese Frage kenne ich nicht|Dazu habe ich in der App nichts gefunden)/u;
 function nichtsBekannt(f, satz, a, o) {
   if (!(o.kontext && o.kontext.drole) || !FRAGEWORT.test(satz) || txt(satz).length > 220 || !["antwort", "praezisierung", "refus", undefined].includes(f.art)) return null; const ratlos = RATLOS.test(a); if (!ratlos && EHRLICH.test(a)) return null;
-  let w = ""; try { const W = woerterDerWelt(o.welt) || {}; w = fremdesWort(satz, Object.values(W).flatMap((l) => (Array.isArray(l) ? l : [])).map((x) => (typeof x === "string" ? x : txt(x && x.name)))); } catch { return null; } if (!w || (!ratlos && sprichtDavon([a, f.titel].filter(Boolean).join(" "), w))) return null;
+  let w = ""; try { const W = woerterDerWelt(o.welt) || {}; w = fremdesWort(satz, Object.values(W).flatMap((l) => (Array.isArray(l) ? l : [])).map((x) => (typeof x === "string" ? x : txt(x && x.name))), schriftdeutsch(satz, o.jetzt || new Date())); } catch { return null; } if (!w || (!ratlos && sprichtDavon([a, f.titel].filter(Boolean).join(" "), w))) return null;
   const rest = f.saetze.filter((s) => !(ratlos && s && s.kopf)); return { ...f, saetze: [{ text: nichtsDazu(w), kopf: true }, ...(ratlos ? rest : [{ text: "Das Nächste, was ich dazu habe:" }, ...rest.map((s) => (s && s.kopf ? { ...s, kopf: undefined } : s))])] };
 }
 /** Die Antwort, wenn sie trägt, was gesagt ist ; sonst dieselbe Antwort, und davor der Satz, der es zugibt. Was noch lädt, was fragt und was schon ehrlich ist, bleibt. */
