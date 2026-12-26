@@ -7,6 +7,7 @@ Pour COORD (entraînement) et MA-1 (la fonction qui compose la phrase). Tout est
 | `suites-1.tsv` | 276 | d1, d3, d7 : 197 suites annotées à la main, 79 lignes `nichts` écrites à la main | oui |
 | `suites-2.tsv` | 510 | d11 à d16 : 363 suites annotées à la main, 147 lignes neuves pour les types maigres | oui |
 | `suites-3.tsv` | 217 | lignes neuves : chaque type a maintenant au moins 40 lignes | oui |
+| `suites-4-artikel.tsv` | 119 | FONCTIONS-1 : « der, die, das, den » article (« wer hat den … », `nichts`) ou vrai pronom (« wer fährt den? »), moitié-moitié ; une seule personne a écrit et annoté | oui |
 | `suites-1-rien-connues.tsv`, `suites-2-rien-connues.tsv` | 120 + 138 | `nichts` par tirage dans `outils/S1/einzelsaetze/alle7.txt` | non, décision de COORD |
 | `gardees-NE-PAS-ENTRAINER/gardees.tsv` | 231 | le cinquième gardé à part : 137 suites annotées, 94 `nichts` tirées | **jamais, seulement mesurer** |
 
