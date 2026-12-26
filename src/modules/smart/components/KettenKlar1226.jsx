@@ -73,6 +73,7 @@ const alt = (x, y) => (x.seit || "~").localeCompare(y.seit || "~");
 export default function KettenKlar({ ketten: k, drole = null, name = "", oeffnen = null }) {
   // une ligne sur laquelle on agit reste à sa place, même quand la chaîne a déjà avancé : sinon le résultat et « Rückgängig » partiraient avec elle
   const [fest, setFest] = useState([]), halten = (w) => setFest((l) => (l.some((x) => schluessel(x) === schluessel(w)) ? l : [...l, w])), los = (w) => setFest((l) => l.filter((x) => schluessel(x) !== schluessel(w)));
+  if (!k) return <p className="sx-leer" data-anker="lage.ketten.ungelesen">{tt("Die Ketten sind nicht gelesen.")}</p>;   // rien reçu : ni chute, ni faux 0
   const mir = [...fest, ...k.wartetAufDich.filter((w) => !fest.some((x) => schluessel(x) === schluessel(w)))].sort(alt), andere = [...k.andere].filter((x) => !x.ungelesen).sort(alt), je = (l) => new Set(l.map((x) => x.ketteId)).size;
   return (
     <section className="lage-ketten sx-karte" data-anker="lage.ketten" aria-labelledby="lage-ketten-t">
