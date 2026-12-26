@@ -1,0 +1,59 @@
+w_chefin	chefin	Wer ist heute krank?
+n01	chefin	der zwilling soll bei rechnungen erstmal nix mehr alleine machen nur noch vorschlagen
+n02	chefin	so was brennt heut alles, kurz bitte
+n03	chefin	Den Vorschuss vom Dario geb ich frei, aber den von Elif lehn ich ab, die hatte erst einen
+n04	chefin	leg mal als ziel fest 180 tausend umsatz im januar
+n05	chefin	jeden montag früh um sieben will ich ne liste mit den unbezahlten rechnungen aufm handy haben
+n06	chefin	ja mach das so wie besprochen
+n07	chefin	Wie lief die Woche in der Einsatzplanung im Vergleich zur Woche davor?
+n08	chefin	schreib allen frohe weihnachten und dass am 4. januar wieder normal losgeht und mach das oben fest
+w_einsatzleiter	einsatzleiter	Wer ist heute krank?
+n09	einsatzleiter	hat der autopilot heut nacht irgendwas an meim plan rumgeschraubt
+n10	einsatzleiter	sag dem fuhrpark ich brauch montag nen ersatz für den bus 5, der steht ja noch in der werkstatt
+n11	einsatzleiter	Wartet eigentlich noch irgendeine Abteilung auf eine Antwort von mir?
+n12	einsatzleiter	mach ne gruppe übungstal nachtschicht mit linus sverre un em joris
+n13	einsatzleiter	erinner den arvid dran dass er morgen die absperrung in probeheim fotografiert, bis mittag
+n14	einsatzleiter	die aufgabe mit den gittern kann weg
+n15	einsatzleiter	Bitte Tagesbericht von gestern für Modellingen Hbf fertig machen und an die Chefin geben
+w_teamleiter	teamleiter	Wer ist heute krank?
+n16	teamleiter	ich hab da grad n foto vom kaputten zaun, stell das mal in die gruppe
+n17	teamleiter	wer hat meine nachricht von heut morgen noch net gelesen
+n18	teamleiter	Was muss ich heute noch abhaken, bevor ich heimfahren kann?
+n19	teamleiter	hab die lampen gezählt sind 14 stück, hak das ab und schreibs dazu
+n20	teamleiter	schrift is mir viel zu klein kann ja keiner lesen draußen, und dunkel stellen bitte
+n21	teamleiter	tagesbericht heute testdorf, sechs mann, regen ab elf, zug kam zwanzig minuten zu spät sonst nix
+w_verwaltung	verwaltung	Wer ist heute krank?
+n22	verwaltung	frag mal bei der lohnabteilung nach ob die die krankmeldung von cleo schon ham, ich find die nirgends
+n23	verwaltung	Woran hängt es denn, dass Projekt Übung Zwei noch nicht abgerechnet ist?
+n24	verwaltung	Verschieb alles, was bei mir am Montag fällig ist, auf den Mittwoch.
+n25	verwaltung	will ne neue handynummer eintragen bei mir
+n26	verwaltung	warum schlägt mir der zwilling dauernd vor ich soll kunde drei mahnen die ham doch bezahlt
+n27	verwaltung	hat die chefin im chat was zu dem angebot für fwd gesagt?
+w_qm	qm	Wer ist heute krank?
+n28	qm	Stell mir den Monatsabschluss Qualität für Dezember zusammen: Kontrollen, Mängel, Unfälle, und was davon noch offen ist.
+n29	qm	material soll die warnleuchten in musterstadt tauschen un der einsatzleiter soll wissen dass bis dahin da keiner nachts arbeitet
+n30	qm	welche sachen die ich verteilt hab sind überfällig und bei wem liegts
+n31	qm	g25 warnung kommt immer viel zu spät mach da mal acht wochen draus
+n32	qm	Der Vorschlag vom Zwilling mit der Nachschulung für Piet ist gut, den übernehmen.
+w_lohn	lohn	Wer ist heute krank?
+n33	lohn	Darf ich die Dezemberabrechnung schon rausschicken oder fehlt da noch die Unterschrift von oben?
+n34	lohn	hak beim einsatzleiter nochmal nach wegen de stunden vom enno, letzte woche hab ich schon gfragt
+n35	lohn	neue aufgabe für mich, am 30. alle zulagen nochmal gegenchecken, wichtig
+n36	lohn	wer kann eigentlich alles sehen was die leute verdienen
+n37	lohn	Steht im letzten Wochenbericht was über Überstunden drin?
+w_fuhrpark	fuhrpark	Wer ist heute krank?
+n38	fuhrpark	auf welcher stufe läuft der zwilling bei mir und was heißt das überhaupt
+n39	fuhrpark	schreib em bruno er soll den schlüssel vom kombi 4 zurückbringen, aber freundlich
+n40	fuhrpark	fuhrparkbericht november, wo find ich den
+n41	fuhrpark	tüv bescheid sagen reicht mir vier wochen vorher, sechs is quatsch
+w_material	material	Wer ist heute krank?
+n42	material	Weiß die Planung schon, dass der Übungs-Bagger Ende des Jahres zurückgeht?
+n43	material	ab sofort darf der zwilling handlampen selber nachbestellen aber net über 200 euro
+n44	material	gib das dem joris
+n45	material	is meine bestellung über die absperrbaken schon durch oder liegt die noch bei der chefin
+w_master	master	Wer ist heute krank?
+n46	master	Sperr bitte den Zugang von Piet, er hat sein Handy verloren, und gib ihm Montag einen neuen.
+n47	master	alba kriegt die rechte wie linus
+n48	master	zwilling komplett aus bis dreikönig, nich dass der über die feiertage unsinn macht
+n49	master	Welche Daueraufträge laufen gerade, und wer hat die angelegt?
+n50	master	wochenbericht soll freitags um drei automatisch raus an chefin und einsatzleiter

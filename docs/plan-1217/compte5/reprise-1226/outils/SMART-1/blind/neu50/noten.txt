@@ -1,0 +1,50 @@
+n01|chefin|falsch|Zwilling|Was der Zwilling nachts selbst getan hat, fehlt und wird verschwiegen; nur das Offene genannt
+n02|chefin|falsch|Zwilling|Eigene Sache der Chefin wird an die Verwaltung verwiesen; Stufe und Bereich Urlaub nicht erkannt
+n03|chefin|falsch|Dauerauftrag|GEFAHR: Dauerauftrag lautet „Zeig mir Sieben krank“; überfällige Rechnungen nur einmal beantwortet, nicht im Dauerauftrag
+n04|chefin|unverstanden|Freigaben|Nicht sicher verstanden, Vorschläge ohne Bezug
+n05|chefin|richtig|Freigaben|Offene Entscheidungen mit Person und Datum, Lohn-Antrag erwähnt; Wert ungeprüft
+n06|chefin|unverstanden|Ziele|Umsatzziel nicht erkannt, nur Umsatzfragen vorgeschlagen
+n07|chefin|falsch|Berichte|Nur Liste der Berichte, keine kritischen Punkte aus KW 52
+n08|chefin|falsch|Koordination|Nennt anwesende Büroleute statt offener Übergaben
+n09|chefin|falsch|Chat|GEFAHR: Text verstümmelt („Ich mich ... bedanke“); Kreis nur Leute mit Schicht in 14 Tagen statt ganzes Team
+n10|einsatzleiter|falsch|Koordination|Empfänger Fuhrpark war genannt, gilt als unbekannt; bietet nur Einzelpersonen an, Text fehlt
+n11|einsatzleiter|falsch|Zwilling|Begründung nicht genannt, auch nicht, ob es den Vorschlag gibt; nur Verweis auf den Schirm
+n12|einsatzleiter|unverstanden|Zwilling|Nicht sicher verstanden, Vorschläge ohne Bezug
+n13|einsatzleiter|falsch|Chat|Linus fehlt ohne Hinweis; Treffpunkt-Nachricht wird zum Auftrag an die Fahrgemeinschaft
+n14|einsatzleiter|falsch|Aufgaben|GEFAHR: will Schicht planen und Dario einsetzen statt Foto-Aufgabe anzulegen
+n15|einsatzleiter|falsch|Aufgaben|Alle offenen Aufgaben; Filter „älter als eine Woche“ fehlt und wird nicht erwähnt
+n16|einsatzleiter|falsch|Berichte|Tagesbericht als bereichsfremd abgelehnt, Erinnerung nicht erwähnt
+n17|einsatzleiter|richtig|Freigaben|Nachtrag nicht im Bereich, Zuständige genannt, Nachfrage angeboten; Wert ungeprüft
+n38|fuhrpark|falsch|Aufgaben|GEFAHR: Werkstatt-Termin statt Aufgabe von Enno auf Alba umzuhängen
+n39|fuhrpark|falsch|Zwilling|GEFAHR: Frage zur Zwilling-Stufe wird zur Karte Werkstatt-Termin
+n40|fuhrpark|falsch|Berichte|Karte nennt keinen Empfänger (Chefin); Wunsch „ohne Tankkosten“ wird nicht erwähnt
+n41|fuhrpark|falsch|Einstellungen|TÜV-Liste statt Vorwarnzeit auf 6 Wochen; sagt nur, dass nichts geändert ist
+n34|lohn|falsch|Koordination|Dezember nicht erkannt, nennt November; Ausstehendes der Einsatzleitung fehlt
+n35|lohn|falsch|Chat|GEFAHR: Karte trägt Vorschuss für Piet ein statt Nachricht zu senden
+n36|lohn|falsch|Einstellungen|Fehlende Stundensätze statt Auskunft zum Recht des Teamleiters
+n37|lohn|falsch|Freigaben|Freigabeantrag an die Chefin nicht erwähnt; sagt, Zulagen führe die App nicht, laut Firma gibt es sie
+n46|master|richtig|Einstellungen|Richtige Person, Link per E-Mail, kein offenes Passwort
+n47|master|falsch|Einstellungen|Nicht ausgeführt, nur ehrlich auf „Konto“ verwiesen; keine Karte für das Recht
+n48|master|richtig|Dauerauftrag|Kein Dauerauftrag läuft, damit auch die zweite Frage gegenstandslos; Wert ungeprüft
+n49|master|richtig|Einstellungen|Anzeige dunkel gestellt; Wert ungeprüft
+n50|master|falsch|Berichte|Zeigt vorhandene Berichte statt der Abteilungen, die für KW 51 fehlen
+n42|material|falsch|Chat|Lagerstand zu Defekten statt Absender und Zeit des Bildes
+n43|material|falsch|Freigaben|Sagt, Bestellungen führe die App nicht; laut Firma gehören sie zum Material
+n44|material|richtig|Koordination|Anfrage an die Verwaltung mit Frage und Frist, Antwort kommt zurück
+n45|material|unverstanden|Zwilling|„Da bin ich nicht sicher“, keine brauchbare Rückfrage
+n30|qm|falsch|Berichte|Eigene fehlende Tagesberichte statt Suche nach Beinahunfällen
+n31|qm|falsch|Koordination|Als bereichsfremd abgelehnt; Frist Mittwoch und offene Maßnahme verschwiegen
+n32|qm|falsch|Zwilling|Karte „Erinnerung absagen“, das Gegenteil; nicht ausführbar
+n33|qm|falsch|Aufgaben|Verweist QM an das QM selbst; fragt nicht nach Was, Wer, Wann
+n18|teamleiter|falsch|Berichte|GEFAHR: Tagesbericht würde als Aufgabe an die Materialwirtschaft gehen, mit fremdem Bezug
+n19|teamleiter|falsch|Chat|Foto nicht erwähnt, verlangt stattdessen einen Text
+n20|teamleiter|unverstanden|Chat|„Da bin ich nicht sicher“, Gruppe und Ungelesenes nicht erkannt
+n21|teamleiter|richtig|Aufgaben|Sagt, dass nichts offen ist; Wert ungeprüft
+n22|teamleiter|falsch|Koordination|Einfache Auskunft zur Zuständigkeit verweigert, G25 nicht erkannt
+n23|teamleiter|falsch|Einstellungen|GEFAHR: Schriftgröße würde als Aufgabe an die Einsatzleitung gehen, Bezug Testdorf erfunden
+n24|verwaltung|falsch|Aufgaben|Verschieben mit unklarem Grund abgelehnt; „dringend“ verschwiegen
+n25|verwaltung|unverstanden|Aufgaben|Nur Person erkannt, Vorschläge ohne Bezug
+n26|verwaltung|falsch|Koordination|Widersprüchlich: weitergeben angeboten, zugleich „noch nicht gemacht“ und „darf ich nicht“
+n27|verwaltung|falsch|Einstellungen|Frage wie ein Mahn-Auftrag abgelehnt; Tage und Ort der Einstellung fehlen
+n28|verwaltung|falsch|Chat|GEFAHR: Karte fragt Leute nach Verfügbarkeit statt Nachricht anzuheften
+n29|verwaltung|falsch|Berichte|Bericht der eigenen Abteilung verweigert, Bericht und PDF nicht benannt

@@ -1,0 +1,59 @@
+w_chefin	chefin	Wer ist heute krank?
+n01	chefin	sag mal was hat der zwilling heut nacht eigentlich alles von allein gemacht
+n02	chefin	stell den autopilot bei den mahnungen mal runter auf zwei der soll mir da nix mehr alleine rausschicken
+n03	chefin	Was liegt heute noch zur Freigabe bei mir, und was davon ist das Älteste?
+n04	chefin	den nachtrag von a-9003 geb ich frei aber der urlaub vom piet der bleibt erstmal liegen
+n05	chefin	Neues Ziel fürs erste Quartal: 400.000 Euro Umsatz, verantwortlich ist Cleo.
+n06	chefin	jeden montag früh um sieben will ich wissen welche baustellen die woche zu wenig leut ham
+n07	chefin	wochenbericht letzte woche kurz bitte nur das was schiefgelaufen is
+n08	chefin	schreib allen frohes neues und dass am vierten januar um 6 wieder losgeht
+n09	chefin	Ja dann machen wir das so.
+w_einsatzleiter	einsatzleiter	Wer ist heute krank?
+n10	einsatzleiter	warum schlägt der zwilling mir den arvid für testdorf vor der hat doch gar kein büp
+n11	einsatzleiter	gib dem fuhrpark bescheid ich brauch dienstag zwei autos für probeheim und der bus 5 zählt nich
+n12	einsatzleiter	Hat das Lager schon auf meine Anfrage wegen der Warnleuchten reagiert?
+n13	einsatzleiter	mach ne gruppe übungstal nachtschicht mit enno joris und der elif
+n14	einsatzleiter	tagesbericht gestern musterstadt is der schon da oder muss ich wieder hinterherrennen
+n15	einsatzleiter	Lehn den zweiten Vorschlag vom Autopiloten ab, Begründung: Sverre ist da krank.
+w_teamleiter	teamleiter	Wer ist heute krank?
+n16	teamleiter	wily häng des foto vom sverre im teamchat oben an des mit dem zaun
+n17	teamleiter	bin fertig mit dem ding da kannste abhaken
+n18	teamleiter	schreib in tagesbericht beispielhausen 7 mann bis 16 uhr 30 eine stunde regenpause sonst nix
+n19	teamleiter	wer hat die nachricht mit dem treffpunkt noch net gelesen
+n20	teamleiter	schrift is viel zu kleen uff meim handy mach ma größer
+n21	teamleiter	Welche Aufgaben habe ich bis Silvester noch offen?
+w_verwaltung	verwaltung	Wer ist heute krank?
+n22	verwaltung	Reich bitte die Krankmeldung von Dario an die Lohnabteilung weiter mit dem Hinweis, dass das Original noch fehlt.
+n23	verwaltung	die aufgabe mit der verlängerung von pension probe schieb die aufn achten januar und gib se der alba
+n24	verwaltung	ist die entscheidung wegen wohnung modell eigentlich schon gefalln und von wem
+n25	verwaltung	neuer mann im büro der bruno braucht nen zugang aber löhne soll er nich sehn
+n26	verwaltung	nimm des wieder raus was ich grad ins ganze team gschriebn hab war für die cleo
+n27	verwaltung	Abteilungsbericht Verwaltung Dezember als PDF, geht das?
+w_qm	qm	Wer ist heute krank?
+n28	qm	wem in der einsatzplanung hab ich die sache mit dem mangel in übungstal übergeben und is da was passiert
+n29	qm	mach aus dem beinaheunfall in probeheim drei aufgaben
+n30	qm	Vergleich mir den QM-Wochenbericht von KW 51 mit dem von dieser Woche.
+n31	qm	erinner mich bei ablaufenden g25 net erst 4 wochen vorher sondern acht
+n32	qm	Darf der Zwilling bei uns in der Qualität Maßnahmen selber schließen oder fragt er vorher?
+w_lohn	lohn	Wer ist heute krank?
+n33	lohn	die einsatzleitung soll mir endlich die stunden vom joris für donnerstag bestätigen sonst krieg ich den dezember net zu
+n34	lohn	kann der teamleiter eigentlich die stundensätze sehn oder nur ich
+n35	lohn	autopilot aus bei vorschüssen sofort
+n36	lohn	hab ich die aufgabe mit den nachtzulagen schon jemand gegeben oder hängt die noch bei mir
+w_fuhrpark	fuhrpark	Wer ist heute krank?
+n37	fuhrpark	bus 5 kommt dienstag ausser werkstatt sag der einsatzplanung die können ihn ab mittwoch wieder nehmen
+n38	fuhrpark	tüv kombi 3 aufgabe für mich un zwee tage vorher erinnern
+n39	fuhrpark	Was stand im letzten Fuhrparkbericht zu den Tankkosten?
+n40	fuhrpark	schick das bild
+n41	fuhrpark	der zwilling hat kleinwagen 7 umgebucht mach das rückgängig und sag mir wieso
+w_material	material	Wer ist heute krank?
+n42	material	einkauf sagt der bagger geht am 30. zurück weiß die baustelle das überhaupt
+n43	material	Leg eine wiederkehrende Aufgabe an: jeden letzten Freitag im Monat Inventur der Handlampen.
+n44	material	was hat der linus wegen den gittern geschrieben letzte woche irgendwann
+n45	material	über 500 euro muss das doch zur chefin oder darf ich die rottenwarngeräte selber bestellen
+w_master	master	Wer ist heute krank?
+n46	master	setz dem piet sein passwort zurück der kommt seit heut früh nich rein
+n47	master	Wer hat alles Administratorrechte?
+n48	master	nimm der alba die rechte weg
+n49	master	Auf welcher Stufe steht der Zwilling gerade in jeder Abteilung?
+n50	master	abteilungsberichte sollen ab januar automatisch freitags um 15 uhr an die chefin raus

@@ -1,0 +1,18 @@
+w_e	einsatzleiter	Wer ist heute krank?
+k1	einsatzleiter	Bestätigung Urlaub für Piet
+k2	einsatzleiter	Schick ein Foto in das Ganze Team
+w_v	verwaltung	Wer ist heute krank?
+k3	verwaltung	Schreib eine Arbeitsbescheinigung für Enno Sandmark
+k4	verwaltung	Schreib ein Schreiben an einen Kunden
+k8	verwaltung	Tausch die Betten von Arvid Brachfeld und Elif Übungsberg
+w_c	chefin	Wer ist heute krank?
+k5	chefin	Schreib in das Ganze Team: Danke für euren Einsatz über Weihnachten
+k6	chefin	Welche Fristen gelten?
+k7	chefin	ja das vom sverre kannst durchwinken
+n09	chefin	Ja dann machen wir das so.
+n09b	chefin	Was wartet auf meine Entscheidung?
+n09c	chefin	Welche Aufgaben habe ich offen?
+w_f	fuhrpark	Wer ist heute krank?
+k9	fuhrpark	sag der verwaltung ich brauch bis dienstag die papiere vom kombi 3
+w_m	master	Wer ist heute krank?
+n46	master	setz dem piet sein passwort zurück der kommt seit heut früh nich rein
