@@ -4,6 +4,7 @@
 **Retour / Rückweg** : clé absente ou autre valeur → les mêmes plans qu'avant, mot pour mot. Aucune migration, aucune écriture.
 
 - **Le défaut** (trouvé par ZWILLING-SMART-2) : une personne dont un Nachweis exigé est échu était placée quand même, aussi pour la Chefin. Sans titre au registre, sa fonction venait du plan lu, et son dossier n'était jamais consulté.
+- **Ohne Sperre kein Blockieren** (ordre du Chef, 23.12.) : seule une Sperre activée écarte (case « sperrt » pour la fonction, ou « Pflicht » ; interrupteur général compris). Un papier échu sans Sperre laisse la personne possible, et le plan l'écrit : « Nachweis abgelaufen » à côté du nom, « 1 Person mit abgelaufenem Nachweis, keine Sperre » dans la carte et chez Wily. Un titre échu au registre (`state:qualis`, jamais de Sperre) n'écarte plus ; sans la clé il écartait encore.
 - **AN** : le verdict de la maison (`maPlanbar`, avec ses réglages) et la liste du serveur (`plan.sperre_serveur`) ferment la personne pour les jours et les fonctions concernés. Échu au milieu de la semaine : elle reste possible jusque-là. Aucune règle neuve.
 - **Qui ne lit pas la part médicale** : le oui / non du serveur, s'il a le droit de le demander (même porte que « Der beste Plan »). Sinon cette part reste dehors, et l'écran dit « Medizinische Nachweise sind nicht geprüft. »
 - **Ce qui est dit** : une phrase sous les plans et dans la réponse de Wily, avec un nombre. Ni nom, ni pièce, ni motif. Pièces pas lues : « Ohne Nachweise gerechnet … », personne n'est écarté.
