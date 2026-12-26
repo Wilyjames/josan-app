@@ -11,7 +11,7 @@ const GANZ = new RegExp(`^(?:(?:und|aber|ja|also|von\\s+mir\\s+aus)\\s+)?(?:(?:$
 export function quittung(roh) {
   const s = String(roh == null ? "" : roh).trim(); if (!s || s.length > 120 || /[?:„“"»«]/u.test(s)) return null; const k = s.replace(/[.,;!–…-]+/gu, " ").replace(/\s+/gu, " ").trim(); if (!GANZ.test(k)) return null;
   const nurDank = /^(?:(?:vielen|herzlichen|besten)\s+)?dank/iu.test(k) && !MIT_PLAN.test(k) && !/klar|gut|passt/iu.test(k);
-  return nurDank ? antwortForm({ kopf: "Gern." }) : antwortForm({ kopf: MIT_PLAN.test(k) ? "Alles klar, der Plan passt." : "Alles klar.", mehr: ["Ich habe nichts geändert."] });
+  return { ...(nurDank ? antwortForm({ kopf: "Gern." }) : antwortForm({ kopf: MIT_PLAN.test(k) ? "Alles klar, der Plan passt." : "Alles klar.", mehr: ["Ich habe nichts geändert."] })), quittung: true };   // kein Knopf « als Entwurf öffnen » darunter
 }
 /** Davor steht etwas, das auf ein Wort wartet : eine offene Karte, eine Rückfrage, ein angebotener Schritt. Dann heißt « ok » dort « ja », nicht hier. */
 export const wartetAufWort = (x) => !!x && (!!x.denkt || (!!x.befehl && x.stand === "offen") || (!!x.f && (x.f.art === "praezisierung" || !!x.f.loesen || (x.f.saetze || []).some((s) => /\?\s*$/u.test(String((s && s.text) || ""))))));
