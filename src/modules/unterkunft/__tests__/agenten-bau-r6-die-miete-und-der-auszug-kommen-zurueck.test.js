@@ -137,8 +137,8 @@ describe("R6 · ③ l'écran RENDU : le droit décide, la lecture ne change pas"
     // les quatre écritures de l'audit
     expect(mitRecht, "le × du loyer est offert au rôle qui écrit").toMatch(/edp-del/);
     expect(ohneRecht, "…et retiré à celui qui ne peut pas écrire").not.toMatch(/edp-del/);
-    expect(mitRecht).toMatch(/zieht heute aus/);
-    expect(ohneRecht).not.toMatch(/zieht heute aus/);
+    expect(mitRecht).toMatch(/auszieht heute/);
+    expect(ohneRecht).not.toMatch(/auszieht heute/);
     expect(mitRecht, "les dates sont des champs pour qui écrit").toMatch(/type="date"/);
     expect(ohneRecht, "…et du texte pour qui ne fait que lire").not.toMatch(/type="date"/);
     // LA LECTURE NE CHANGE PAS (commentaire de tête de l'écran, l.130-156)

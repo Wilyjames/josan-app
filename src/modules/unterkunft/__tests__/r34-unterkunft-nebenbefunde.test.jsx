@@ -29,7 +29,7 @@ describe("R34 · ① un séjour à venir se retire, il n'a pas eu d'Auszug", () 
     const zukunft = karte([{ id: "b1", name: "Andrei Popescu", von: "2099-11-02", bis: "2099-11-06" }]);
     expect(zukunft).toContain('data-anker="unterkunft.haeuser.karte.aufenthalt-entfernen"');
     expect(zukunft).not.toContain("Auszug zurücknehmen");
-    expect(zukunft).not.toContain("zieht heute aus");
+    expect(zukunft).not.toContain("auszieht heute");
     const offenZukunft = karte([{ id: "b1", name: "Andrei Popescu", von: "2099-11-02", bis: "" }]);
     expect(offenZukunft).toContain("Aufenthalt entfernen");
     const begonnen = karte([{ id: "b1", name: "Andrei Popescu", von: "2026-01-02", bis: "2026-01-06" }]);
