@@ -28,6 +28,7 @@ function leute(s) {
   return null;
 }
 
+const SACHE_ZURUECK = /rückgabe\s+(?:(?:vom|von|der|des|dem|den)\s+)*(?!war\s|ist\s|rück|falsch|stimmt)\p{L}{4,}|^\p{L}{4,}:\s+rückgabe/iu;
 /** Das Büro. w : { P, O, drole, projekte } */
 const BUERO = [
   // Preise eines Kunden : der Name muss mit (vorher blieb nur « Welche Preise hat der Kunde? » übrig)
