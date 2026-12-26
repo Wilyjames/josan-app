@@ -31,10 +31,19 @@ describe("Durchführung : was jetzt zählt", () => {
     expect(lage({ statusVon: () => ({ st: "abgelehnt" }) }).faelle.find((f) => f.id === "abgelehnt").warum).toBe("Absage ohne eingetragenen Grund");
   });
   it("trotz Krankmeldung : ist nur eine der Schichten zugesagt, sagt die Zeile die Folge für den Lohn trotzdem, mit ihren Stunden", () => {
-    const folge = (...un) => durchfuehrungLage({ liste: un.map((u, i) => z("Dario Beispiel", i, { unbestaetigt: u })), abwesend: () => ({ typ: "krank" }) }).faelle[0].folge;
+    const frei = { st: "ok", von: "07:00", bis: "15:00" };   // JUMEAU-2 26.12 : ohne Feststellung UND ohne freigegebene Ist-Zeit zahlt der Lohn die Schicht (ab 01.10.) nicht
+    const folge = (...un) => durchfuehrungLage({ istVon: () => frei, liste: un.map((u, i) => z("Dario Beispiel", i, { unbestaetigt: u })), abwesend: () => ({ typ: "krank" }) }).faelle[0].folge;
     expect(folge(false, true)).toBe("Bei 1 von 2 rechnet der Lohn Krank und Schicht für denselben Tag (8 Std.), der Monat lässt sich nicht abschließen");
     expect(folge(false, false)).toBe("Der Lohn rechnet Krank und Schicht für denselben Tag (16 Std.), der Monat lässt sich nicht abschließen");
     expect(folge(true, true)).toBe("Die Schicht bleibt ohne Feststellung");
+  });
+  it("JUMEAU-2 26.12 — die Folge ist die des Lohns : ohne Feststellung und ohne freigegebene Ist-Zeit kein Lohn", () => {
+    const rest = (istVon, x = {}) => durchfuehrungLage({ istVon, liste: [z("Alba Testmann", 0, x), z("Bruno Probe", 1, x)] }).faelle[0].folge, ok = { st: "ok", von: "07:00", bis: "15:00" };
+    expect(rest(() => null)).toBe("16 Std. bleiben ohne Lohn, bis sie festgestellt oder die Ist-Zeit freigegeben ist");
+    expect(rest((e) => (e.name === "Bruno Probe" ? ok : null))).toBe("8 Std. von 16 Std. bleiben ohne Lohn, bis sie festgestellt oder die Ist-Zeit freigegeben ist");
+    expect(rest(() => ok)).toBe("16 Std. zählen in den Lohn, auch wenn jemand gefehlt hat");
+    expect(rest(() => ({ ...ok, st: "gemeldet" }))).toContain("ohne Lohn");
+    expect(rest(() => null, { datum: new Date(2026, 8, 21) })).toBe("16 Std. zählen in den Lohn, auch wenn jemand gefehlt hat");
   });
   it("was gerade läuft, steht zuerst ; wer eingetragen ist, fehlt nicht", () => {
     const g = [{ bi: 3, tag: 2, baustelle: "Testdorf BÜ", personen: [{ name: "Alba Testmann", geplant: { von: "07:00", bis: "15:00" }, anwesend: "anwesend" }, { name: "Bruno Probe", geplant: { von: "07:00", bis: "15:00" } }] }];
