@@ -71,11 +71,11 @@ export async function eiltLesen(schon, { jetzt = Date.now(), teile = teileEcht }
 }
 /** Le remplaçant, s'il n'y en a qu'un : le bouton le nomme. */
 export const einName = (eilt, name) => { const n = [...new Set(L(eilt).map((x) => txt(name(x.ctx.ersatzMaId))))]; return n.length === 1 ? n[0] : ""; };
-/** Qui vient à la place, où et quand : « Hanno Scheinbar springt ein · Musterstadt Gbf, 07–15 Uhr » ; à plusieurs jours, le jour est dit aussi. Personne inconnue : pas de ligne. */
+/** Qui vient à la place, où et quand : « Hanno Scheinbar könnte einspringen · Musterstadt Gbf, 07–15 Uhr » ; à plusieurs jours, le jour est dit aussi. Personne inconnue : pas de ligne. */
 export function ersatzZeilen(eilt, weeks, name) {
   const l = L(eilt), tage = new Set(l.map((x) => `${x.ctx.weekTag}|${x.ctx.tag}`)).size;
   return l.map(({ ctx: c }) => { const s = schichtWoUndWann(L(weeks).find((w) => w && w.tag === c.weekTag), c), wer = txt(name(c.ersatzMaId)); if (!wer) return "";
-    const wo = [tage > 1 ? s.tag : "", s.ort, s.zeit].filter(Boolean).join(", "); return `${wer} springt ein${wo ? ` · ${wo}` : ""}`; }).filter(Boolean);
+    const wo = [tage > 1 ? s.tag : "", s.ort, s.zeit].filter(Boolean).join(", "); return `${wer} könnte einspringen${wo ? ` · ${wo}` : ""}`; }).filter(Boolean);
 }
 
 /** « Nicht einsetzen » : l'Einspruch sur chaque ordre annoncé, par la porte commune. → true : tous retirés. */

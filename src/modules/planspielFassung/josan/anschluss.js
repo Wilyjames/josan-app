@@ -55,7 +55,7 @@ export function josanAnschliessen({ rahmen, fenster = window, oeffnen = assisten
   /** FONCTIONS-2 25.12 : was die Stadt nicht weiß, fragt das Fenster « Wily » über ihr ; der Fall reist mit. false : kein Fenster da, der Weg von vorher. */
   const ueber = (text, d) => { if (einsAn()) fallLegen(fallAus(d)); if (ueberStadt(text, d.gesprochen === true) !== true) return false; durch(8000); return true; };
   const hoeren = (e) => {
-    if (e.origin === fenster.location.origin && e.data && (e.data.art === ZIEL_DA || e.data.art === "gezeigt")) { if (einsAn() || (zielSehen() || {}).dossier) zielHoeren(e); return; }   // un dossier part avec sa propre clé (zwilling:dossier_1225), sans attendre celle du « seul Josan »
+    if (e.origin === fenster.location.origin && e.data && (e.data.art === ZIEL_DA || e.data.art === "gezeigt")) { if (einsAn() || (zielSehen() || {}).dossier || (zielSehen() || {}).sache) zielHoeren(e); return; }   // un dossier part avec sa propre clé (zwilling:dossier_1225), sans attendre celle du « seul Josan »
     if (e.origin === fenster.location.origin && e.data && e.data.kanal === "josan-planspiel" && e.data.art === DOSSIER_ZURUECK) { const r = rahmen(); if (r && e.source === r && dossierAn()) import("../../../lib/zwilling/loesen/ausfuehren.js").then((m) => m.werJetzt(), () => null).then((w) => dossierHeim(e.data.dossier, fenster, w)); return; }
     if (e.origin !== fenster.location.origin || !e.data || e.data.art !== JOSAN_FRAGE) return;
     const seite = rahmen(); if (!seite || e.source !== seite) return;

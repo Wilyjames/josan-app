@@ -32,4 +32,16 @@ describe("lageQuelle", () => {
       auf(); weg(); const zu = liste.mock.calls.length; await new Promise((r) => setTimeout(r, 40)); expect(liste.mock.calls.length).toBe(zu);
     } finally { globalThis.window = fenster; }
   });
+  it("steht schon eine Liste da: erst rechnen, dann in einem eigenen Zug ansagen ; was dazwischen erledigt wird, gilt", async () => {
+    const auf = []; let ids = ["a"]; const p = { wer: "k|lnb3", laden: async () => ({ teile: [] }), ruhe: () => () => {}, lauf: () => ({ start: async () => {}, geaendert() {}, halt() {} }) }, folge = [], liste = () => { folge.push("rechnet"); setTimeout(() => folge.push("Bild"), 0); return L(ids); };
+    const fenster = globalThis.window; globalThis.window = { addEventListener: (n, f) => { auf.push(f); }, removeEventListener() {} };
+    try {
+      const q = lageQuelle("lnb", { porten: async () => p, speicher: () => null, takt: 1e6, liste, sammeln: 5 }); q.stand(); const weg = q.abonnieren(() => folge.push("sagt")); await new Promise((r) => setTimeout(r, 40));
+      folge.length = 0; ids = ["b"]; auf.forEach((f) => f()); await new Promise((r) => setTimeout(r, 40)); expect(folge).toEqual(["rechnet", "Bild", "sagt"]); expect(q.stand().eintraege.map((e) => e.id)).toEqual(["b"]);
+      /* zwischen Rechnen und Ansagen erledigt jemand etwas: die alte Rechnung sagt nichts mehr an */
+      ids = ["c"]; folge.length = 0; auf.forEach((f) => f()); await vi.waitFor(() => expect(folge).toContain("rechnet"), { interval: 1 }).catch(() => { throw new Error("nicht gerechnet: " + folge.join()); });
+      ids = []; q.neu(); await new Promise((r) => setTimeout(r, 30)); expect(q.stand().eintraege).toEqual([]);
+      weg();
+    } finally { globalThis.window = fenster; }
+  });
 });

@@ -8,6 +8,7 @@ import { tt } from '../../../i18n.js'
 import { ichVon } from '../direkt/ich.js'
 import { josanAnschliessen } from '../josan/anschluss.js'
 import { dossierHeim } from '../josan/dossierPost.js'
+import { weiterAnschliessen } from '../josan/weiterAnschluss.js'
 import { josanStadtAnschliessen } from '../josanStadt/anschluss.js'
 import { stadtStimmeAnschliessen } from '../stadtStimme/anschluss.js'
 import StadtOhrErlaubnis from '../stadtStimme/Erlaubnis.jsx'
@@ -69,12 +70,13 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
     const josanHierAb = josanStadtAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow, stand: () => X.stand(), profil, k: ichVon(profil).k })   // la question reçoit sa réponse dans la ville ; ce qu'elle ne sait pas va à l'assistant
     const stimmeAb = stadtStimmeAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow, profil, fragen: (ok) => { const f = (ja) => { setOhrFrage(null); ok(ja) }; setOhrFrage(() => f); return () => f(null) } })   // FONCTIONS-2 25.12 : Wily hört und spricht in der Stadt (clé zwilling:stadt_stimme_1225)
     const gestenAb = gestenAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // ein Handgriff der Stadt öffnet seinen Bildschirm
+    const weiterAb = weiterAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // SMART-3 26.12 : dieselbe Sache weiter in Smart, Team oder Wily (clé zwilling:vier_apps_1226 ; éteinte : aucun chemin)
     const rechteAb = rechteAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow, profil })   // RECHTE.planspiel, aussi quand l'Administrator le change
     const gelerntAb = gelerntAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // ZWILLING-SMART-4 24.12 : « n Sachen gelernt. · Ansehen » de la page ouvre Wily (clé zwilling:ein_gedaechtnis_1224 ; éteinte : ok false)
     gelerntFuerStadt({ profil }).then((g) => { if (B.current !== X) return; gelerntRef.current = g; X.gelerntNeu() }, () => {})   // K7 24.12 : arrivé après la ville, il la rejoint ; la réponse d'un profil quitté ne compte pas
     window.addEventListener('message', X.nachricht); window.addEventListener('online', X.netzWieder); X.los()
     const h = document.documentElement, alt = h.style.overflow; h.style.overflow = 'hidden'
-    return () => { window.removeEventListener('message', X.nachricht); window.removeEventListener('online', X.netzWieder); josanAb(); josanHierAb(); stimmeAb(); gestenAb(); rechteAb(); gelerntAb(); gelerntRef.current = null; X.stop(); h.style.overflow = alt }
+    return () => { window.removeEventListener('message', X.nachricht); window.removeEventListener('online', X.netzWieder); josanAb(); josanHierAb(); stimmeAb(); gestenAb(); weiterAb(); rechteAb(); gelerntAb(); gelerntRef.current = null; X.stop(); h.style.overflow = alt }
   }, [profil, konto, porten])
   useEffect(() => (b.phase === 'seite' && porten.ruhe && porten.ruhe() ? ruheHalten() : undefined), [b.phase, porten])   // die Stadt deckt alles: die App dahinter zeichnet sich nicht neu
   const rahmen = (el) => { ref.current = el; if (el && B.current) B.current.rahmenSetzen(el) }   // la page parle avant la fin de son chargement

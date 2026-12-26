@@ -39,3 +39,5 @@ html[data-wily-team="schmal"]:has(.zes) .wtb #wily-faden .ja-faden:not(#_){paddi
 .wtb #wily-faden>.ja>.ja-liste .ja-zeile-t{font-size:var(--wtm-16);font-weight:550}
 .wtb #wily-faden .jah .zn-zeile-text>small:not(#_)>b{margin-inline-end:.25rem}
 .wtb #wily-faden .jah .loes-haupt:not(#_){margin:0;padding:0}
+/* « Das entscheidet: … » am Telefon : eine eigene Zeile unter dem Text, links wie er (sonst 9,75rem breit, rechtsbündig, mitten in der Zeile) */
+@media (max-width:40rem){.wtb #wily-faden .jah .zn-zeile>.zn-entscheidet:not(#_){flex:1 1 100%;max-width:none;padding:0;font-size:var(--wtm-14);line-height:1.4;text-align:start}}

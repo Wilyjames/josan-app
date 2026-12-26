@@ -9,7 +9,7 @@ async function sichtbar(page) {
   for (const f of page.frames()) {
     if (!(await f.evaluate(() => window.FERTIG === 1).catch(() => false))) continue;
     let ok = true, z = 0;
-    for (let k = f; k.parentFrame() && ok; k = k.parentFrame()) { const e = await k.frameElement().catch(() => null); const w = e && (await e.evaluate((x) => { let o = 1; for (let n = x; n; n = n.parentElement) { const c = getComputedStyle(n); if (c.visibility === "hidden" || c.display === "none") return null; o *= +c.opacity; } const r = x.getBoundingClientRect(); return r.width > 50 && r.height > 50 && r.right > 0 && r.left < innerWidth && o > 0.5 ? (+getComputedStyle(x).zIndex || 0) + 1 : null; }).catch(() => null)); if (w == null) ok = false; else z = z * 100 + w; }
+    for (let k = f; k.parentFrame() && ok; k = k.parentFrame()) { const e = await k.frameElement().catch(() => null); const w = e && (await e.evaluate((x) => { if (x.className === "geht") return null; /* le cadre qui s'en va laisse déjà passer le doigt (pointer-events:none) : un clic donné là se perdrait */ let o = 1; for (let n = x; n; n = n.parentElement) { const c = getComputedStyle(n); if (c.visibility === "hidden" || c.display === "none") return null; o *= +c.opacity; } const r = x.getBoundingClientRect(); return r.width > 50 && r.height > 50 && r.right > 0 && r.left < innerWidth && o > 0.5 ? (+getComputedStyle(x).zIndex || 0) + 1 : null; }).catch(() => null)); if (w == null) ok = false; else z = z * 100 + w; }
     if (ok) gut.push([z, f]);
   }
   return gut.length ? gut.sort((a, b) => b[0] - a[0])[0][1] : null;

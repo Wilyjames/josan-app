@@ -1,0 +1,23 @@
+/* 26.12.2026 · VIER APPS (SMART-3) : « Weiter in » unter einer Sache und die Zeile der Ankunft. Nur Klassen « va » ; die Farben sind die der App (--tinte, --flaeche, --tx-muted), hell wie dunkel. */
+.va { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; }
+.va-wort { font-size: 12.5px; line-height: 18px; font-weight: 500; color: var(--tx-muted); }
+button.va-knopf.va-knopf { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; width: auto; max-width: 100%; min-height: 36px; margin: 0; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--tinte) 16%, transparent); border-radius: 8px; background: none; box-shadow: none; color: var(--tinte); font: inherit; font-size: 13.5px; line-height: 20px; font-weight: 600; letter-spacing: 0; text-transform: none; text-align: left; cursor: pointer; transition: background-color .15s, border-color .15s; }
+button.va-knopf.va-knopf:hover { background: color-mix(in srgb, var(--tinte) 5%, transparent); border-color: color-mix(in srgb, var(--tinte) 28%, transparent); }
+button:is(.va-knopf, .va-zu):focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; }
+button.va-knopf[aria-busy="true"] { opacity: .62; cursor: progress; }
+.va-knopf svg { flex: none; opacity: .72; }
+.va-nein, .va-satz { flex: 1 0 100%; margin: 0; font-size: 12.5px; line-height: 18px; color: var(--tx-muted); }
+.va-nein { color: var(--st-gefahr); }
+.va-satz { flex: 1 1 14rem; font-size: 14px; line-height: 20px; }
+.va-an { margin: 0 0 16px; padding: 16px; border: 1px solid color-mix(in srgb, var(--tinte) 12%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--tinte) 3%, transparent); }
+.va-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.va-kopf p { min-width: 0; margin: 0; }
+.va-kopf small { display: block; font-size: 12.5px; line-height: 18px; font-weight: 500; color: var(--tx-muted); }
+.va-kopf b { display: block; font-size: 17px; line-height: 24px; font-weight: 600; color: var(--tinte); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.va-tun { display: flex; flex: none; align-items: center; gap: 4px; }
+button.va-zu.va-zu { display: inline-grid; place-items: center; width: 36px; height: 36px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 8px; background: none; box-shadow: none; color: var(--tx-muted); cursor: pointer; }
+button.va-zu.va-zu:hover { background: color-mix(in srgb, var(--tinte) 6%, transparent); color: var(--tinte); }
+.va-wahl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.va-an > .vbe { margin-top: 12px; }
+@media (pointer: coarse), (max-width: 640px) { button.va-knopf.va-knopf { min-height: 44px; } button.va-zu.va-zu { width: 44px; height: 44px; } }
+@media (max-width: 640px) { .va-kopf { flex-wrap: wrap; } .va-kopf p { flex: 1 1 100%; } .va-tun { flex: 1 1 100%; justify-content: space-between; } .va-an { padding: 12px; } }

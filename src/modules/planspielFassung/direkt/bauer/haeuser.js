@@ -6,7 +6,7 @@ import { bauMit } from '../teile/glocke.js'
 export const teil = {
   name: 'haeuser', braucht: ['BAU', 'EINZEL', 'STAMM'], gern: ['GLOCKE', 'SAKRA', 'BSALT', 'LEIT', 'ANSCHLUSS', 'PLUS', 'ABSAGEMSG', 'CHECKIN'], liefert: ['D1', 'KENN', 'DINGE'], tabellen: [],
   async rechne(K) {
-    const [{ haeuserForm }, { verdecktLesen }] = await Promise.all([import('../form/haeuser.js'), import('../rechteHaus.js')]), da = (n) => (K.werte.has(n) ? K.werte.get(n) : null)
-    return haeuserForm({ BAU: bauMit(K), EINZEL: K.EINZEL, STAMM: K.STAMM, SAKRA: da('SAKRA'), sakraFehlt: K.gehalten && K.gehalten.get('SAKRA'), sakraSeit: K.gehalten && K.gehalten.has('SAKRA') ? K.zeiten.get('SAKRA') : null, BSALT: da('BSALT'), LEIT: da('LEIT'), ANSCHLUSS: da('ANSCHLUSS'), PLUS: da('PLUS'), heute: K.heute, uhr: K.uhr, absagen: (da('ABSAGEMSG') || {}).meldungen || null, checkin: (da('CHECKIN') || {}).da || null, verdeckt: await verdecktLesen(K.wer ?? K.profil) })
+    const [{ haeuserForm }, { verdecktLesen }, { seitherGebaut }] = await Promise.all([import('../form/haeuser.js'), import('../rechteHaus.js'), import('../seitherGebaut.js')]), da = (n) => (K.werte.has(n) ? K.werte.get(n) : null)
+    return haeuserForm({ seither: seitherGebaut, BAU: bauMit(K), EINZEL: K.EINZEL, STAMM: K.STAMM, SAKRA: da('SAKRA'), sakraFehlt: K.gehalten && K.gehalten.get('SAKRA'), sakraSeit: K.gehalten && K.gehalten.has('SAKRA') ? K.zeiten.get('SAKRA') : null, BSALT: da('BSALT'), LEIT: da('LEIT'), ANSCHLUSS: da('ANSCHLUSS'), PLUS: da('PLUS'), heute: K.heute, uhr: K.uhr, absagen: (da('ABSAGEMSG') || {}).meldungen || null, checkin: (da('CHECKIN') || {}).da || null, verdeckt: await verdecktLesen(K.wer ?? K.profil) })
   },
 }

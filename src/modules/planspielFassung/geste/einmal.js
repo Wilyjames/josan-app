@@ -8,6 +8,7 @@
 //  Au Verlauf : un hachage du Fall et le titre du Weg sans nom de personne (vertrag.js#wegFuerVerlauf), jamais celui du Fall : il peut nommer un
 //  document qu'un autre profil n'a pas à lire. « gleich » : le hachage du Weg, pour dire à l'autre si c'est le même que le sien. Le serveur pose lui-même qui et quand.
 // ============================================================
+import { alsGetan } from "../vorschlagWort.js";
 export const BEGONNEN = "uebernahme_begonnen", FERTIG = "uebernahme_fertig", ABLAUF_MS = 5 * 60000, WARTE_MS = 12000;
 const txt = (x) => String(x ?? "").trim(), n1 = (n) => (n === 1 ? "1 Schritt" : `${n} Schritten`);
 export const STUMM = "Der Server sagt gerade nicht, ob jemand anderes diesen Fall übernimmt. Es wurde nichts geändert. Bitte noch einmal versuchen.";
@@ -52,7 +53,7 @@ const frist = (p) => { let t; return Promise.race([p, new Promise((_, nein) => {
  * lage() → sperre | null ; nehmen() → "" (à moi) ou la phrase ; fertig(erg) → ce qui est fait ; weiter() → la personne a vu, elle regarde le reste.
  */
 export function einmalNeu({ fall, stand = "", weg = "", wegRoh = "", wer = () => ({}), tuer = echteTuer, jetzt = () => Date.now(), warten = (ms) => new Promise((r) => { setTimeout(r, ms); }) }) {
-  const k = kennungVon(fall), ref = `uebernahme:${k}`, gleich = txt(wegRoh) ? kennungVon(wegRoh) : "", marke = `${jetzt().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+  const k = kennungVon(fall), ref = `uebernahme:${k}`, gleich = txt(wegRoh) ? kennungVon(alsGetan(wegRoh)) : "", marke = `${jetzt().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
   let basis = Date.parse(stand), meins = 0, letzte = null, sperre = null, bisher = null, T;
   if (!Number.isFinite(basis)) basis = jetzt();
   const tor = async () => (T === undefined ? (T = await tuer()) : T);

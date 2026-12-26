@@ -798,6 +798,7 @@ export function verweisOeffnen(ziel) {
  *  (« gruppe:dispo ») ouvre le fil Team, un groupe Team (« g:<id> ») son fil, « alle » le fil Alle,
  *  une adresse la conversation à deux (« dm:<email> »). Avant : tout partait en « dm:… ». */
 export function dtZielFaden(a) {
+  if (/^(?:ma|bs):./i.test(String(a || "").trim())) return String(a).trim();   // SMART-3 26.12 : der Chat einer Person oder einer Baustelle, mit seiner Kennung wie sie ist (Groß und Klein zählt)
   const z = em(a);
   if (!z) return null;
   if (z === "gruppe:dispo" || z === "team") return "team";
@@ -812,7 +813,7 @@ export const dtZielAnfrage = (a) => { const z = em(a); return z.startsWith("anf:
 /** Das Fenster öffnen — von überall (Leiste, Glocke). Die Kopfleiste hört zu. */
 export const OEFFNEN_EREIGNIS = "dispoteam:oeffnen";
 let dtAusstehend = null; export function dtAusstehendNehmen() { const e = dtAusstehend; dtAusstehend = null; return e; }   /* 09.11 Proprietaire : la cible attend l'écran Team (KommTeam la prend au montage) */ export function dispoTeamOeffnen(email = "") {
-  dtAusstehend = em(email) || null; try {
+  dtAusstehend = (/^(?:ma|bs):./i.test(String(email || "").trim()) ? String(email).trim() : em(email)) || null; try {
     if (typeof window !== "undefined" && typeof CustomEvent === "function")
       window.dispatchEvent(new CustomEvent(OEFFNEN_EREIGNIS, { detail: { email: em(email) } }));
   } catch { /* ohne Fenster kein Ereignis */ }

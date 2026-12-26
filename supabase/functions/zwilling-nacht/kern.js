@@ -7,7 +7,7 @@
 //  Clé zwilling:nacht_server_1224 éteinte : seule la carte des clés est lue.
 // ============================================================
 import { probenVon, einePanne } from "../../../src/modules/zwillingNacht/probe.js";
-import { kurz } from "../../../src/modules/zwillingNacht/merken.js";
+import { kurz, planMarke } from "../../../src/modules/zwillingNacht/merken.js";
 import { merkNeu } from "../../../src/modules/planspiel1215/host/plan1222/simkern/index.js";
 import { eingangAusApp } from "../../../src/modules/planspiel1215/host/plan1222/simkern/eingang.js";
 import { mitTuevLuecke } from "../../../src/modules/planspielFassung/direkt/faelle/tuevLuecke.js";
@@ -26,14 +26,14 @@ const karteNorm = (k) => (k && typeof k === "object" && !Array.isArray(k) ? k : 
 const vorbereiten = (karte) => { schalterLeserSetzen(() => karte); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche }); };
 
 /** L'entrée de l'app (rechnen.js, eingangHolen), sans le catalogue des Abläufe : le calcul des pannes ne le lit pas (570 Ko). */
-export const eingangBauen = (stand, jetzt) => eingangAusApp({ stand: mitTuevLuecke(stand, jetzt), katalog: null, jetzt });
+export const eingangBauen = ({ preise = null, ...stand }, jetzt) => eingangAusApp({ stand: mitTuevLuecke(stand, jetzt), katalog: null, jetzt, preise });
 
 /** Les pannes à partir de `ab`, tant qu'il reste du temps ; au moins une. → { teile: [{ i, art, id, zustand, plan, verlust }], bis } ; sans nom, sans geste. */
 export function scheibeRechnen(EIN, proben, tag, ab, { uhr = () => performance.now(), ms = SCHEIBE_MS } = {}) {
   const t0 = uhr(), merk = merkNeu(), teile = []; let i = ab;
   for (; i < proben.length && (i === ab || uhr() - t0 < ms); i += 1) {
     const { art, id } = proben[i], e = einePanne(EIN, { art, id }, tag, merk);
-    teile.push({ i, art, id: kurz(id), ...(e.plan ? { zustand: e.plan.zustand, plan: kurz(e.plan.abdruck), verlust: e.plan.minutenVerlust } : { zustand: null }) });
+    teile.push({ i, art, id: kurz(id), ...(e.plan ? { zustand: e.plan.zustand, plan: planMarke(e.plan), verlust: e.plan.minutenVerlust } : { zustand: null }) });
   }
   return { teile, bis: i };
 }

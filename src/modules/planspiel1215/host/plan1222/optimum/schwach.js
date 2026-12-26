@@ -4,7 +4,7 @@
 //  des heures sont perdues. Ce que le plan ne tient déjà pas aujourd'hui n'est pas compté : ce n'est pas la faute de ce point.
 //
 //  schwachstellen(welt, { jetzt, bis, max = 400, …opt de P1 }) → ERGEBNIS
-//  schwachstellenLauf(welt, opt)  → générateur : rend { fertig, von } après chaque point (l'écran peut respirer), puis ERGEBNIS
+//  schwachstellenLauf(welt, opt)  → générateur : rend { fertig, von, punkte (jusqu’ici) } après chaque point (l'écran peut respirer), puis ERGEBNIS
 //  ERGEBNIS = { schreibt: false, geprueft, vollstaendig (false : `max` atteint ou une recherche interrompue), nichtGelesen,
 //    punkte: [{ art: "person"|"fahrzeug"|"haus", id, schichten, minutenBetroffen, minutenVerloren, minutenBedingt, einzelpunkt, knapp,
 //               baustellen: [nom], engagementIds, funktionen, grund, text }],     les fragiles seulement, la perte la plus lourde d'abord
@@ -26,7 +26,7 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
   const da = new Set(E.map((e) => e.engagementId)), zut = liste(welt.personal && welt.personal.zuteilungen).filter((z) => z && da.has(z.engagementId));
   const P = { ...rest, jetzt, nebenwirkungen: false };
   // ce qui ne tient déjà pas, avant toute panne
-  const heute = E.length ? besteKombination(welt, {}, { ...P, umfang: E.map((e) => e.engagementId), anzahl: 1 }) : null;
+  const heute = E.length ? besteKombination(welt, {}, { ...P, umfang: E.map((e) => e.engagementId), nurBetroffen: true }) : null;
   const schonOffen = new Set(heute ? heute.betroffen.map((b) => b.engagementId) : []);
   const team = new Set(zut.map((z) => z.ressourceId));
   // la règle de la maison, à la minute : une Schicht qui tourne déjà finit normalement (les heures faites ne se perdent pas) ;
@@ -43,7 +43,7 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
   const punkte = [], jeOrt = [], nichtGelesen = new Set(); let vollstaendig = proben.length <= max, fertig = 0;
   const von = Math.min(max, proben.length);
   for (const x of proben.slice(0, max)) {
-    const K = besteKombination(welt, x.stoerung, { ...P, umfang: "betroffen", anzahl: 1 });
+    const K = besteKombination(welt, x.stoerung, { ...P, umfang: "betroffen", anzahl: 1, kurz: true });
     fertig += 1;
     if (!K.suche.vollstaendig) vollstaendig = false;
     for (const q of K.nichtGelesen) nichtGelesen.add(q);
@@ -66,7 +66,7 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
           grund: g[0] || null, text: `${WORT[x.art]}, ${verloren ? `gehen ${stundenText(verloren)} in ${n} ${n === 1 ? "Schicht" : "Schichten"} verloren` : `${n === 1 ? "ist 1 Schicht" : `sind ${n} Schichten`} nur mit offener Bestätigung zu halten`}.` });
       }
     }
-    yield { fertig, von };
+    yield { fertig, von, punkte };
   }
   // chaque chantier : ses heures à lui (la pire panne), pas la perte entière d'une personne qui manque aussi ailleurs
   const ortVon = new Map(punkte.map((p, i) => [p, jeOrt[i]]));

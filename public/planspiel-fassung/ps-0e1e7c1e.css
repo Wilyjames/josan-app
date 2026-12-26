@@ -2822,7 +2822,7 @@ html,body{overscroll-behavior:none}
 #rahmen #zband .zb1 .zchip>span:not(.dz1){grid-column:2;grid-row:2}#rahmen #zband .zb1 .zchip:has(.zoff):before{content:none}#rahmen #zband .zb1 .zoff{grid-column:1;grid-row:1;width:8px;height:8px}
 #zband i:is(.lw,.kw){font-style:normal}
 /* Keine Verbindung: Es steht in jeder Ansicht in Worten da, mit der Uhrzeit ; der Knopf der Tour gibt dafür sein Wort her */
-header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header:is([data-hat~=aus],#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #rahmen #zband.d-aus .zb1 .zchip>span:not(.dz1){white-space:normal;text-align:left}
 #rahmen#rahmen #zband.d-aus:has(.dng){position:relative}#rahmen #zband.d-aus:has(.dng) .zb1 .zchip{transform:translateY(-8px)}
 #rahmen #zband.d-aus>.dng{position:absolute;left:0;top:50%;width:max-content;min-width:0;min-height:22px;padding:0 6px 0 21px;border:0;background:none}#rahmen #zband.d-aus>.dng .ico{display:none}#rahmen #zband.d-aus>.dng span{display:block;font-size:12px;line-height:15px}
@@ -2930,7 +2930,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #fenster#fenster{max-width:640px;margin-inline:auto;overscroll-behavior:contain;scrollbar-width:none}
 #rahmen>#ebenen#ebenen{z-index:40;max-width:640px;margin-inline:auto;overscroll-behavior:contain}
 /* Der dunkle Grund fängt den Tipp daneben: Er schließt nur, er öffnet nichts dahinter */
-#rahmen:has(>#ebenen:not([hidden])):after{content:"";position:fixed;inset:0;z-index:39;background:#040b13b8}
+#rahmen:is([data-hat~=ebenen],#ebenen:not([hidden])):after{content:"";position:fixed;inset:0;z-index:39;background:#040b13b8}
 /* Die kurze Meldung liegt über dem Kopf: So verdeckt sie weder die Stadt noch die erste Zeile der großen Tafel */
 #rahmen>#toast,#rahmen.voll>#toast{position:fixed;top:4px;bottom:auto;left:50%;z-index:45;min-height:44px;padding:6px var(--a3);max-width:calc(100vw - 16px)}#rahmen>#toast button{min-height:44px}
 }
@@ -2960,7 +2960,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 @media(prefers-reduced-motion:reduce){#rahmen #seite,#fenster[open],#rahmen>#ebenen{transition:none;animation:none}}
 .ruhig #seite{transition:none!important}
 /* ganz schmal: Ohne Verbindung geht der Satz vor, die Tour steht weiter in „Ebenen“ */
-@media(max-width:380px){header:has(#zband.d-aus) #rechts .tour:not(.an){display:none}}
+@media(max-width:380px){header:is([data-hat~=aus],#zband.d-aus) #rechts .tour:not(.an){display:none}}
 
 /* 23.12. (CSS-BUERO): am niedrigen Telefon nimmt die Zeile „Einsatzleitung, Wochenplan“ der Zeichnung zu viel Höhe */
 @media(max-width:950px) and (max-height:760px){#rahmen #innenKopf:has(.haustabs)+#schnitt{margin-top:-12px}}
@@ -3171,7 +3171,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 .alarmk .paar{margin-top:var(--a3)}
 @media (max-width:950px){#alarmb{top:100px}}
 /* Ein offener Unfall geht vor: Die Einladung zum Rundgang verdeckt ihn nicht (Handy) */
-body:has(#alarmb) #rgEin{display:none}
+body:is([data-hat~=alarm],#alarmb) #rgEin{display:none}
 /* „Wer trägt was?“ (bereiche.js) */
 #fenster .aufl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;min-height:48px;margin:0;padding:8px 0 10px;border:0;background:none;color:var(--txt);text-align:left;cursor:pointer}
 .aufl b,.aufl small{display:block}.aufl b{font-size:14px;line-height:20px;font-weight:500}.aufl small{font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}.aufl strong{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -3331,10 +3331,10 @@ html.ruhe #rahmen>#motoren button>:is(.mvz,.mvt){display:none}
 #mvblase[hidden]{display:none}
 #mvblase p{margin:0}#mvblase .mvbw{display:flex;align-items:center;gap:7px}#mvblase .mvbw b{font-weight:600;color:var(--txt)}#mvblase .mvbw .pkt{flex:none;background:var(--t);color:var(--t)}#mvblase .mvbe{color:var(--txt);margin-bottom:var(--a2)}#mvblase .mvbe:first-letter{text-transform:uppercase}
 /* CSS-BUERO, 24.12. : solange das Feld offen ist, steht die Meldung oben darunter. */
-@media(min-width:641px){html.ruhe #toast{transition:translate .16s ease-out}html.ruhe #rahmen:has(>#mvblase:not([hidden])) #toast{translate:0 120px}}
+@media(min-width:641px){html.ruhe #toast{transition:translate .16s ease-out}html.ruhe #rahmen:is([data-hat~=blase],#mvblase:not([hidden])) #toast{translate:0 120px}}
 /* 2 · Die Namen auf der Stadt : Jedes Gebäude trägt seinen Namen, in seiner Farbe (Ordre du Chef, 24.12., 23:16). Das Aussehen : stil-zz9-zz-schilder.css. */
 /* 3 · Eine Zahl, ein Platz : in « Jetzt » stehen die drei Werte rechts in der Tafel, links oben ruhen sie. Die Legende wohnt in « Ebenen ». */
-html.ruhe #rahmen:has(#modi [data-do="modus:0"].an) #werte{display:none}
+html.ruhe #rahmen:is([data-hat~=m0],#modi [data-do="modus:0"].an) #werte{display:none}
 html.ruhe #legL{display:none}
 /* Die Blase unten : Sie nennt im Verlauf und in der Wiedergabe den Eintrag, bei dem die Zeit gerade steht. Sonst sagt die Tafel rechts dasselbe, und Neues steht an der Glocke. */
 html.ruhe #rahmen:not([data-modus="1"]):not([data-modus="live"]) #meldung{display:none}
@@ -3365,7 +3365,7 @@ html.ruhe #zband .dwas{display:none}
 html.ruhe #rahmen:not(.voll) #zeit{left:var(--a4);right:var(--a4);bottom:var(--a2);padding:var(--a1) var(--a2);border-color:transparent;background:linear-gradient(#06101a00,#06101acc 55%);box-shadow:none;backdrop-filter:none}
 html.ruhe #rahmen:not(.voll) #zeit #los{width:36px;height:36px}
 html.ruhe #rahmen:not(.voll) #zeit .uhr b{font-size:15px;line-height:22px}
-html.ruhe #rahmen:not(:has(#modi [data-do="modus:1"].an)) #zeit:not(:hover):not(:focus-within) .marken button:not(.an){opacity:0}
+html.ruhe #rahmen:not(:is([data-hat~=m1],#modi [data-do="modus:1"].an)) #zeit:not(:hover):not(:focus-within) .marken button:not(.an){opacity:0}
 html.ruhe #zeit .marken button{transition:opacity var(--ruhig)}
 /* 6 · Die Tafel rechts : ein Satz, der Balken, der dringendste Fall mit seinem Grund, dann zwei Fälle auf je einer Zeile. Der Rest liegt hinter « Alle Fälle » (ruhe.js setzt data-ruhe-liste="alle" auf body). */
 html.ruhe #tafelR .uebkopf .uebeins{display:none}
@@ -3586,7 +3586,7 @@ button.do-ding{cursor:pointer}.do-posten .weg{opacity:.7}
 .do-lage{display:grid;gap:var(--a1,4px);font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-lage b{color:var(--txt,#eef4f9);font-weight:600}.do-gut{display:flex;align-items:center;gap:var(--a2,8px)}.do-gut .ico{flex:none;color:var(--mint,#61ebc5)}
 .do-best{font-size:14px;line-height:20px;color:var(--txt,#eef4f9)}
 /* Was die App nachreicht, tritt an seinen Platz: ohne Antwort kein leerer Abstand */
-[data-re]{display:contents}.do-loes:has(.loes.fertig) .do-best{display:none}
+[data-re]{display:contents}.do-loes:has(.loes.fertig) :is(.do-best,.vs-noch){display:none}
 #seite #dossier .do-aus{margin-top:var(--a2,8px)}
 .do-leer{font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}
 .do-wily button{display:flex;align-items:center;gap:var(--a3,12px);width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:var(--r2,12px);background:#ffffff0a;color:var(--txt2,#a9bccb);font:inherit;font-size:14px;line-height:20px;text-align:left;cursor:pointer}.do-wily b{color:var(--txt,#eef4f9)}
@@ -3648,8 +3648,8 @@ html.dos #mvblase p.mvbn{font-size:14px;line-height:20px;font-weight:500;color:v
 #wandel button:hover{color:var(--txt)}
 #wandel button[aria-pressed=true]{background:var(--p3);color:var(--txt)}
 #wandel p{margin:0;padding-right:var(--a3);font-size:12.5px;line-height:18px;color:var(--txt2)}
-#rahmen:has(#modi [data-do="modus:2"].an) #wandel{top:104px}
-#rahmen.voll #wandel{top:calc(var(--kopf) + 12px)}#rahmen.voll:has(#modi [data-do="modus:2"].an) #wandel{top:calc(var(--kopf) + 92px)}
+#rahmen:is([data-hat~=m2],#modi [data-do="modus:2"].an) #wandel{top:104px}
+#rahmen.voll #wandel{top:calc(var(--kopf) + 12px)}#rahmen.voll:is([data-hat~=m2],#modi [data-do="modus:2"].an) #wandel{top:calc(var(--kopf) + 92px)}
 .drin #wandel{z-index:6;left:50%;transform:translateX(-50%);max-width:calc(100% - 420px)}@media(max-width:950px){#rahmen .drin #wandel,#rahmen.drin #wandel,.drin #wandel{display:none}}
 @media(max-width:950px){#rahmen #wandel{left:8px;right:8px;top:calc(var(--ob,0px) + 58px);width:max-content;max-width:calc(100% - 16px)}#wandel button{height:44px}}
 /* 4 · Nichts bewegt sich ohne Ereignis. Nach einer Wahl: zuerst der Ort (180 ms), dann die Wege, zuletzt das Ergebnis. Danach steht alles. */
@@ -3660,12 +3660,14 @@ html.dos #boden.neu>g[transform]{animation:dosauf .18s ease-out both}
 @media(prefers-reduced-motion:reduce){html.dos #boden.neu>g[transform],html.dos .zieht{animation:none}#wandel button{transition:none}}
 html.dos .steht #boden.neu>g[transform]{animation:none}
 /* „Neue Daten sind da“ und „n Änderungen“ stehen unter der Taste, nie auf ihr */
-@media(min-width:951px){html.dos #rahmen:not(.voll):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){left:76px;top:calc(100% + var(--mvb,0px) + 80px)}html.dos #rahmen:not(.voll):has(#modi [data-do="modus:2"].an):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){top:calc(100% + var(--mvb,0px) + 164px)}}
+@media(min-width:951px){html.dos #rahmen:not(.voll):is([data-hat~=wandel],#wandel:not([hidden])) #zband :is(.dda,.dwas){left:76px;top:calc(100% + var(--mvb,0px) + 80px)}html.dos #rahmen:not(.voll):is([data-hat~=m2],#modi [data-do="modus:2"].an):is([data-hat~=wandel],#wandel:not([hidden])) #zband :is(.dda,.dwas){top:calc(100% + var(--mvb,0px) + 164px)}}
 /* Am Telefon steht im Dossier nichts über der Taste: Sie rückt unter die Leiste und lässt die Schilder der Stadt frei (LOTS-VILLE, 25.12.2026) */
-@media(max-width:760px){html.ruhe #rahmen.dostel:not(.drin):not(.voll):not(:has(#modi [data-do="modus:2"].an)) #wandel{top:calc(var(--ob,0px) + 4px);padding:0}}
+@media(max-width:760px){html.ruhe #rahmen.dostel:not(.drin):not(.voll):not(:is([data-hat~=m2],#modi [data-do="modus:2"].an)) #wandel{top:calc(var(--ob,0px) + 4px);padding:0}}
 /* Ohne „ruhe“ stehen in „Jetzt“ oben links die drei Zahlen und die Farben darunter: Die Taste steht dann unter ihnen, nie darauf (Z4, 25.12.2026) */
-@media(min-width:951px){html:not(.ruhe) #rahmen:not(.drin):not(.voll):has(#modi [data-do="modus:0"].an) #wandel{top:124px}html:not(.ruhe) #rahmen:not(.drin).voll:has(#modi [data-do="modus:0"].an) #wandel{top:calc(var(--kopf) + 116px)}html.dos:not(.ruhe) #rahmen:not(.voll):has(#modi [data-do="modus:0"].an):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){top:calc(100% + var(--mvb,0px) + 184px)}}
-@media(max-width:950px){html:not(.ruhe) #rahmen:not(.drin):has(#modi [data-do="modus:0"].an) #wandel{top:calc(var(--ob,0px) + 104px)}}
+@media(min-width:951px){html:not(.ruhe) #rahmen:not(.drin):not(.voll):is([data-hat~=m0],#modi [data-do="modus:0"].an) #wandel{top:124px}html:not(.ruhe) #rahmen:not(.drin).voll:is([data-hat~=m0],#modi [data-do="modus:0"].an) #wandel{top:calc(var(--kopf) + 116px)}html.dos:not(.ruhe) #rahmen:not(.voll):is([data-hat~=m0],#modi [data-do="modus:0"].an):is([data-hat~=wandel],#wandel:not([hidden])) #zband :is(.dda,.dwas){top:calc(100% + var(--mvb,0px) + 184px)}}
+/* auch in der Simulation steht „Jetzt | Danach“ unter den Farben (legL), nicht darauf (CSS-BUERO, 26.12.2026) */
+@media(min-width:951px){html:not(.ruhe) #rahmen:not(.drin):not(.voll):is([data-hat~=m2],#modi [data-do="modus:2"].an) #wandel{top:124px}html.dos:not(.ruhe) #rahmen:not(.voll):is([data-hat~=m2],#modi [data-do="modus:2"].an):is([data-hat~=wandel],#wandel:not([hidden])) #zband :is(.dda,.dwas){top:calc(100% + var(--mvb,0px) + 184px)}}
+@media(max-width:950px){html:not(.ruhe) #rahmen:not(.drin):is([data-hat~=m0],#modi [data-do="modus:0"].an) #wandel{top:calc(var(--ob,0px) + 104px)}}
 /* Am Telefon ist die Taste auch im Raum da, solange das Dossier offen ist: ein Tippen führt hinaus auf die Karte, das Dossier bleibt */
 @media(max-width:950px){#rahmen .drin #wandel:not([hidden]),#rahmen.drin #wandel:not([hidden]),.drin #wandel:not([hidden]){display:flex;left:8px;right:auto;transform:none;top:calc(var(--ob,0px) + 94px);padding:0}.drin #wandel p{display:none}#wandel{gap:var(--a2)}#rahmen #wandel button{padding:0 11px}#rahmen #wandel p{padding-right:var(--a2);font-size:12px;line-height:16px;text-wrap:balance}}
 /* JUMEAU-1 · 25.12.2026 · REGLER-100-1225.md Nr. 4: „Einstellungen“ nach Themen (einst-themen.js ; zwilling:dossier_1225). Name links, Wert rechts, darunter klein der Standard und was er betrifft. */
@@ -3834,7 +3836,7 @@ html.dos #fenster .lz{border:0;box-shadow:none}
 .loes.fertig:has(.loes-m){grid-template-columns:8px minmax(0,1fr);align-items:start}.loes.fertig:has(.loes-m)>i{margin-top:6px}.loes.fertig:has(.loes-m)>.loes-weg{grid-column:2;justify-self:start;margin-top:var(--a2,8px)}
 }
 /* „Zurück zu …“ und „Ganze Stadt“ stehen mit Abstand nebeneinander ; ohne Netz ist auch der Punkt am Stand im Haus gelb (JUMEAU-3, 25.12.2026) */
-.teil>.mini+.mini{margin-inline-start:16px}body:has(#zband.d-aus){--standf:#ffcf80}
+.teil>.mini+.mini{margin-inline-start:16px}body:is([data-hat~=aus],#zband.d-aus){--standf:#ffcf80}
 /* Am Telefon steht „Rückgängig“ rechts neben dem Satz wie „Abbrechen“: darunter verdeckte ihn „Nächster Raum“ */
 @media(max-width:740px){.loes.fertig:has(.loes-m){grid-template-columns:8px minmax(0,1fr) auto}.loes.fertig:has(.loes-m)>.loes-weg{grid-column:3;grid-row:1;align-self:center}}
 /* Nachgelesen und noch offen: kein grüner Punkt (A4, 25.12.2026). „Vergessen“ ist ein leiser Verweis (SMART-3) */
@@ -4006,7 +4008,7 @@ html.dos #tafelR.modi .vtag{border-color:transparent;background:var(--jo-hauch);
 #teamw circle{fill:#ffc861}
 @media (prefers-reduced-motion:no-preference){#teamw .teamw-l{stroke-dasharray:100;animation:teamw .7s ease-out both}@keyframes teamw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}}
 /* Die Namen bleiben über dem Strich lesbar */
-#szene:has(#teamw) #welt2{z-index:1}#szene:has(#teamw) #schilder{z-index:2}
+#szene:is([data-hat~=teamw],#teamw) #welt2{z-index:1}#szene:is([data-hat~=teamw],#teamw) #schilder{z-index:2}
 /* Die kleine Karte am Gebäude, „Danach“ und das Schild am Brief (team-brief.js) */
 #filmk.briefk{z-index:20;width:min(330px,calc(100% - 24px));max-height:calc(100% - 24px);padding:16px}
 @media(max-width:950px){#filmk.briefk{width:calc(100% - 24px)}}
@@ -4023,7 +4025,7 @@ button.bk-z{cursor:pointer}button.bk-z:hover b{text-decoration:underline}
 .bk-w b{display:block;font-size:14px;line-height:20px;font-weight:600}.bk-w small{font-size:12.5px;line-height:17px;color:#b9cbd8}
 .ffk[data-z=unterwegs]~.bk-w{display:block}
 /* Solange ein Brief unterwegs ist, liegt er mit seinem Schild über den Namen */
-html.film #szene:has(.ff[data-id^="team:"]>[data-z=unterwegs]) #welt2.filmt{z-index:4}
+html.film #szene:is([data-hat~=teamweg],.ff[data-id^="team:"]>[data-z=unterwegs]) #welt2.filmt{z-index:4}
 .ff:is(.ff-nachricht,.ff-anforderung,.ff-aufgabe) .ffk[data-z=unterwegs]{transform:scale(calc(var(--fs,1)*2.7))}
 #filmk .bk-h:hover{filter:brightness(1.07)}#filmk :is(.bk-h,.bk-z):focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* JUMEAU-1 · 25.12.2026 · ULTRA-PREMIUM-1225.md ④ (zwilling:dossier_1225): jedes Fenster mit einer Liste. Vier Größen (28, 17, 14, 12), Abstand statt Linien, ein voller Knopf, alles andere leise. Nur mit .zf (c7-zahlen.js), sonst ändert sich nichts. */
@@ -4084,6 +4086,11 @@ html.dos #fenster#fenster>.zwege{position:sticky;bottom:calc(-1*max(16px,env(saf
 html.dos #fenster .zf .zz small{white-space:normal}
 html.dos #fenster:has(>.zf) .fkopf h2{white-space:normal;text-wrap:balance}   /* was nicht passt, bricht um, es wird nie abgeschnitten */
 }
+/* ==== Das Schild „Vorschlag“ (vorschlag-schild.js): vor dem Ja, über jedem Vorschlag ==== */
+.vs-noch{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 12px;font-size:13px;line-height:18px;color:var(--txt2)}
+:is(#seite,#fenster) .vs-noch.vs-noch>b{flex:none;padding:3px 10px;border-radius:99px;background:#ecd391;color:#101d31;font-weight:650}
+#tafelR .zp-innen>.vs-noch{margin:var(--a4) var(--rand) 0}
+#seite .vor .vs-klein{color:var(--txt2)}
 /* ==== Die acht anderen Motoren (motoren-klar.js): dieselbe Form wie „Vom Ziel zum Plan“ (stil-zz9-zz-ziel.css). Nur, was dazukommt. ==== */
 #tafelR .zp.mk .mk-a{margin:10px 0 0;color:var(--txt);font-size:16.5px;line-height:24px;font-weight:500;overflow-wrap:anywhere}
 .mk .mvfall{margin:12px 0 0}
@@ -4096,11 +4103,23 @@ html.dos #fenster:has(>.zf) .fkopf h2{white-space:normal;text-wrap:balance}   /*
 @media(max-width:950px){#tafelR .zp.mk .mk-a{font-size:16px;line-height:23px}.mk-s{margin-top:14px;padding:12px 14px 14px}}
 /* Telefon: unten steht zuerst der volle Knopf, „Zurück“ ganz darunter (MA-TELEFON, 25.12.2026) */
 @media(max-width:950px){#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;position:sticky;bottom:0;z-index:7;order:99;flex:none;margin:14px 0 0;padding:10px var(--rand) 10px;background:var(--p1)}
-#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt)>*{position:static;order:0;width:100%;margin:0;box-shadow:none}}
+/* Mit Namen, nie mit „>*“: Ein :has mit „*“ am Ende lässt den Browser bei jeder Änderung die ganze Seite neu rechnen (Probe 92) */
+#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt)>:is(button,a,p){position:static;order:0;width:100%;margin:0;box-shadow:none}}
 /* Über dem Fuß läuft die Schrift weich aus: Es geht darunter weiter (CSS-BUERO, 26.12.2026). Am Ende bleibt darunter Platz, dort ist nichts blass */
 #tafelR .zp.mk{padding-bottom:28px}
 #rahmen #seite #tafelR#tafelR .tun.zp-fuss>:is(.haupt,.neben:first-child)::before{content:"";position:absolute;left:-1px;right:-1px;bottom:calc(100% + 1px);height:32px;background:linear-gradient(transparent,var(--p1));pointer-events:none}
 @media(max-width:950px){#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt)>.haupt::before{display:none}#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt)::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(transparent,var(--p1));pointer-events:none}}
+/* ==== Was in einem Motor eingestellt ist (regler-zurueck.js): gleich unter der Antwort, ein Druck nimmt es zurück ==== */
+#tafelR .rg-z{margin:14px 0 0;padding:4px 0 10px;border-block:1px solid var(--haar)}
+#tafelR .rg-k{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--txt3)}
+#tafelR .rg-z .anl{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}#tafelR .rg-z .anx{max-width:100%;text-align:left}
+@media(max-width:950px){#tafelR .rg-z :is(.anx,.mini){min-height:44px}
+/* am Telefon eine Zeile: die Einstellungen schiebt der Finger, „Zurücksetzen“ steht fest rechts, ein Strich darunter */
+#tafelR .rg-z{display:flex;align-items:center;gap:4px;padding:0 0 6px;border-block-start:0}#tafelR .rg-k{order:2;flex:none}
+#tafelR .rg-k>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#tafelR .rg-z .anl{order:1;position:relative;flex:1;min-width:0;flex-wrap:nowrap;margin:0;padding-right:24px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;--l:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - 24px),transparent)}
+#tafelR .rg-z .anl[data-links]{--l:24px}#tafelR .rg-z .anl::-webkit-scrollbar{display:none}#tafelR .rg-z .anx{flex:none;max-width:none;white-space:nowrap}}
+#tafelR .zp-neben.zp-warn{color:var(--gelb)}
 /* ==== Vom Ziel zum Plan (ziel-plan.js): drei Bilder, eins nach dem anderen. Nur Maße und Farben des Hauses. ==== */
 .zp{padding:20px var(--rand) var(--a4);display:block}
 .zp-kopf{min-height:28px;display:flex;align-items:center;color:var(--txt3);font-size:12.5px;line-height:18px}

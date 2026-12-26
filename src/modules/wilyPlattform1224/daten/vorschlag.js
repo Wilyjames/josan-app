@@ -8,6 +8,7 @@
 import { tt } from "../../../i18n.js";
 import { nachtProbeAn } from "../../zwillingNacht/schalter.js";
 import { merkLesen, morgenVon } from "../../zwillingNacht/merken.js";
+import { merkWer } from "../../einsatzsteuerung/besterPlan/schalter.js";
 import { siehtPlan, werVonAkteur } from "./smartStand.js";
 
 const SMART = Object.freeze({ art: "reiter", id: "smart" });
@@ -16,7 +17,7 @@ const SMART = Object.freeze({ art: "reiter", id: "smart" });
 export function nachtMerk(jetzt = Date.now(), { an = nachtProbeAn, darf = siehtPlan, wer = werVonAkteur, lager = undefined } = {}) {
   try {
     if (!an() || !darf()) return null;
-    const m = merkLesen(wer(), morgenVon(jetzt), lager);
+    const m = merkLesen(merkWer(wer()), morgenVon(jetzt), lager);
     return m && m.satz ? { um: Number.isFinite(m.um) ? m.um : null, bereit: (Array.isArray(m.plaene) ? m.plaene : []).filter((p) => p && p.zustand === "bereit").length } : null;
   } catch { return null; }
 }

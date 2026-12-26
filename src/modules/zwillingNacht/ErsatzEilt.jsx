@@ -7,7 +7,7 @@ import { useState, useSyncExternalStore } from "react";
 import VorschlagMarke from "../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag, NICHT_EINGETRAGEN } from "../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { eiltStand, eiltAbonnieren, eiltGetan, eiltGetanAbonnieren, eiltGetanMelden } from "./eilt.js";
-import { eiltEinsetzen, eiltZuruecknehmen } from "./eiltTun.js";
+import { eiltEinsetzen, eiltZuruecknehmen } from "./eiltTun.js"; import { alsGetan } from "../planspielFassung/vorschlagWort.js";
 
 const CSS = `.zee{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:12px 0 0;padding:12px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0}
 .zee>svg{flex:none;color:var(--zn-rot)}
@@ -29,7 +29,7 @@ export function ErsatzEiltBild({ liste, onPlan, onTun = null, onZurueck = null, 
   return (<><style>{CSS}</style>{fertig.map(({ x: x0, statt, fehler }) => ({ x: { ...x0, ...statt }, fehler })).map(({ x, fehler }) => (
     <section key={x.key} className="zee no-print" data-stand="getan" data-anker="lage.ersatz-eilt-getan" aria-label={tt("Ersatz eingesetzt")}>
       <LinienIcon name="check" size={20} />
-      <p role="status"><b>{tt("Ersatz eingesetzt")}: {x.wer}</b>{(x.ersatz || []).map((z) => <span key={z} className="zee-wer">{tt(z)}</span>)}
+      <p role="status"><b>{tt("Ersatz eingesetzt")}: {x.wer}</b>{(x.ersatz || []).map((z) => <span key={z} className="zee-wer">{tt(alsGetan(z))}</span>)}
         {tt("Noch weiß es niemand: Bitte im Wochenplan „Plan senden“.")}{fehler ? <span className="zee-fehl" role="alert">{tt(fehler)}</span> : null}</p>
       <div className="zee-tun">
         <button type="button" className="btn-prim" data-geste="ersatz-eilt-senden" onClick={onSenden}>{tt("Zum Wochenplan")}</button>

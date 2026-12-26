@@ -34,10 +34,12 @@ export async function eingangHolen({ jetzt = Date.now(), ohne = null, weeks = nu
     import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js"), import("./sofort.js")]);
   if (!AS.appStand() && !Array.isArray(weeks)) { try { await (await import("../v2/anschluss/wocheSelbst1221.js")).wocheSelbstAnstossen({ sofort: true }); } catch (e) { console.warn("[nacht-probe] Wochenplan nicht gelesen", e); } }   // 25.12 : « Start » s'ouvre avant le Wochenplan
   try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[nacht-probe] Zusatz nicht gelesen", e); }
-  const da = (await WS.standMitWoche()) || AS.appStand(), roh = da && Array.isArray(weeks) ? { ...da, weeks } : da;   // `weeks` : le plan de la coque, plus frais que l'état commun juste après un geste (lot 6f)
-  if (!roh || !Array.isArray(roh.weeks)) return null;
+  const da = (await WS.standMitWoche()) || AS.appStand(), gelesen = da && Array.isArray(weeks) ? { ...da, weeks } : da;   // `weeks` : le plan de la coque, plus frais que l'état commun juste après un geste (lot 6f)
+  if (!gelesen || !Array.isArray(gelesen.weeks)) return null;
+  const roh = await (await import("../einsatzsteuerung/besterPlan/nachweise1226.js")).nachweiseFuerPlan(gelesen, { jetzt });   // dieselben Nachweise wie « Bester Plan » (planung:plan_ungeprueft_1226)
+  const preise = await (await import("../planspielFassung/direkt/kosten/preiseLesen.js")).preiseLesen(roh.weeks);
   // `ohne` : une panne de personne dont l'absence est déjà dans l'état → l'entrée d'avant cette absence (sofort.js, standOhne) ; sans relire le serveur
-  const aus = (panne) => { const stand = panne ? SO.standOhne(roh, panne) : roh; return { EIN: EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), stand }; };
+  const aus = (panne) => { const stand = panne ? SO.standOhne(roh, panne) : roh; return { EIN: EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt, preise }), stand }; };
   return { ...aus(ohne), ohne: (panne) => aus(panne) };
 }
 

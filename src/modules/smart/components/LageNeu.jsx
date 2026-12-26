@@ -5,7 +5,7 @@
 //   3. un seul bloc fermé « Mehr zur Lage » : la situation en une phrase et une ligne par cause (INFO-STANDARD), chez les autres, le jour, les sujets, ce qui vient, les dimensions, les ordres à Josan, ce qui n'est pas lu, et le reste de l'ancienne Lage.
 //  RENDU PUR : rien n'est lu ni écrit ici. Josan n'est pas en haut (ordre 556). « nicht gelesen », jamais un faux 0.
 // ============================================================
-import GrussPlatz from "./GrussPlatz.jsx";
+import GrussPlatz from "./GrussPlatz.jsx"; import LageAnkunft from "./LageAnkunft.jsx"; import Weiter from "../../../components/vierApps/Weiter.jsx";   // SMART-3 26.12 : vier Anwendungen, eine (zwilling:vier_apps_1226)
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import LageGruss from "./LageGruss.jsx";
@@ -52,7 +52,7 @@ function Ursache({ u, erste, oeffnen, jetzt }) {
           : stellen.length > GLEICH ? <ZnKnopf aria-expanded={alle} onClick={() => setAlle((x) => !x)}>{alle ? tt("Weniger zeigen") : [tt("Alle"), stellen.length, tt(reihenWort(stellen.map((x) => x.e))), tt("zeigen")].filter(Boolean).join(" ")}</ZnKnopf> : null}
         <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger dazu" : "Mehr dazu")}: ${titel}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger dazu" : "Mehr dazu")}</button>
       </div>
-      {mehr ? <><InfoAntworten id={id} punkt={punkt} oeffnen={oeffnen} ohne={["folge"]} />{loesen ? <div className="lgn-tun"><ImZwilling loesen={loesen} titel={titel} ort={ort} /></div> : null}</> : null}
+      {mehr ? <><InfoAntworten id={id} punkt={punkt} oeffnen={oeffnen} ohne={["folge"]} />{loesen ? <div className="lgn-tun"><ImZwilling loesen={loesen} titel={titel} ort={ort} /></div> : null}{loesen && n === 1 ? <Weiter von="smart" loesen={loesen} ort={e.wo || ""} ohne={["zwilling"]} /> : null}</> : null}
     </li>
   );
 }
@@ -182,6 +182,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
   return (
     <Zn data-anker="lage.neu" className="zn lgn">
       <LageGruss jetzt={zeit} name={name} /><GrussPlatz />
+      <LageAnkunft />
       {alt ? alt("oben") : null}
       <ErsatzEilt />
       <Block anker="lage.liegt" knopf="lage.beidir" titel={einfach ? <span data-anker="lage.satz">{einfach}</span> : <><b>{tt("Bei dir")}:</b> {stand}</>} rot={dringend > 0} laedt={nochNicht || !!(l.laedt && l.laedt.length)} auf={auf} setAuf={setAuf}>

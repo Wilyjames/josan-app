@@ -21,7 +21,7 @@ export function verbundenHostSetzen(neu) {
   if (neu && !stilDa && zwillingEinsAn()) { stilDa = true; verbundenEinsStil(); }   // la feuille au démarrage : posée à l'ouverture, elle remettrait tout l'écran en style (1 s à CPU ×4)
   const alt = host;
   const gleich = !!alt && !!neu && TEILE.every((k) => alt[k] === neu[k]);
-  if (gleich) { alt.oeffne = neu.oeffne; alt.view = neu.view; return; }
+  if (gleich) { alt.oeffne = neu.oeffne; alt.view = neu.view; alt.frage = neu.frage; alt.dispoProfiles = neu.dispoProfiles; alt.ich = neu.ich; return; }
   host = neu ? { ...neu } : null;
   hoerer.forEach((f) => { try { f(); } catch (e) { console.warn("[verbunden] host", e); } });
 }
