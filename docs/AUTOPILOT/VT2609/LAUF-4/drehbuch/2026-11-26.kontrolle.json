@@ -2059,7 +2059,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:596"
+      "clefQuelle": "src/modules/antraege/repository.js:598"
      },
      {
       "was": "état final",
@@ -2098,7 +2098,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:596"
+      "clefQuelle": "src/modules/antraege/repository.js:598"
      },
      "endzustand": "le Vorschuss reste genehmigt par la Geschäftsführung (une décision, une échéance) ; la décision contraire du second onglet, rejouée sur l'état frais, est refusée par antragUebergangFehler (genehmigt vers abgelehnt n'existe pas)"
     }
@@ -2669,7 +2669,7 @@
      "filter": {
       "key": "eq.state:sonstige_antraege"
      },
-     "quelle": "src/modules/antraege/repository.js:1603"
+     "quelle": "src/modules/antraege/repository.js:1605"
     }
    },
    "erwartet": {
@@ -2762,7 +2762,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:1603"
+      "clefQuelle": "src/modules/antraege/repository.js:1605"
      },
      {
       "was": "état final",
@@ -2799,7 +2799,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:1603"
+      "clefQuelle": "src/modules/antraege/repository.js:1605"
      },
      "endzustand": "les deux pointages (M01 et M14) sont dans checkins, rien n'est perdu : le second, rejoué sur l'état frais, s'ajoute après le premier"
     }
@@ -39305,7 +39305,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1281 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1280 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -39390,7 +39390,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1281 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1280 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
@@ -39507,7 +39507,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1281 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1280 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
@@ -39660,7 +39660,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -39743,7 +39743,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"
@@ -39858,7 +39858,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"
@@ -40019,7 +40019,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1237 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    }
   },
   {
@@ -40101,7 +40101,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1237 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle"
@@ -40215,7 +40215,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1237 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle"
@@ -40296,7 +40296,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1237 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -40439,7 +40439,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1237 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|ohne-grund|zeitbefundRepository.qualifizieren#kontrolle"
@@ -40522,7 +40522,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1237 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
@@ -40634,7 +40634,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1237 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
@@ -44260,7 +44260,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:1261"
+      "clefQuelle": "src/modules/antraege/repository.js:1263"
      },
      {
       "was": "état final",
@@ -44297,7 +44297,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:1261"
+      "clefQuelle": "src/modules/antraege/repository.js:1263"
      },
      "endzustand": "l'Antrag est à la corbeille une seule fois (une deletedAt, un loeschGrund, celui du premier onglet) ; la seconde, rejouée sur l'état frais, trouve la pièce déjà partie et rend schon: true"
     }
@@ -44579,7 +44579,7 @@
      "filter": {
       "key": "eq.state:sonstige_antraege"
      },
-     "quelle": "src/modules/antraege/repository.js:1706"
+     "quelle": "src/modules/antraege/repository.js:1708"
     }
    },
    "erwartet": {
@@ -44669,7 +44669,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:1706"
+      "clefQuelle": "src/modules/antraege/repository.js:1708"
      },
      {
       "was": "état final",
@@ -44706,7 +44706,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:1706"
+      "clefQuelle": "src/modules/antraege/repository.js:1708"
      },
      "endzustand": "le pointage porte les deux corrections dans korrekturen (la première n'est pas perdue), am vaut la seconde heure ; la seconde est rejouée sur l'état frais et la note suit la dernière"
     }
@@ -45085,7 +45085,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:993"
+      "clefQuelle": "src/modules/antraege/repository.js:995"
      },
      {
       "was": "état final",
@@ -45124,7 +45124,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:993"
+      "clefQuelle": "src/modules/antraege/repository.js:995"
      },
      "endzustand": "l'Antrag est repassé en pruefung une seule fois (ruecknahmeVon gf, son motif) ; la seconde, rejouée sur l'état frais, voit une décision qui n'est plus genehmigt"
     }
@@ -66693,7 +66693,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1301 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "kontrollParameter": {
     "RÜCKWEG": {
@@ -66860,7 +66860,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1064 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
@@ -67219,7 +67219,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:1350"
+      "clefQuelle": "src/modules/antraege/repository.js:1352"
      },
      {
       "was": "état final",
@@ -67258,7 +67258,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:1350"
+      "clefQuelle": "src/modules/antraege/repository.js:1352"
      },
      "endzustand": "l'Antrag est revenu une seule fois (wiederhergestelltVon gf, son motif) ; la seconde, rejouée sur l'état frais, voit la pièce déjà hors de la corbeille"
     }
@@ -75769,7 +75769,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1281 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1280 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
@@ -75856,7 +75856,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"

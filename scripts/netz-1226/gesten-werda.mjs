@@ -2,7 +2,7 @@
 // Die Spur : Zeilen der Person, Zeilen aller anderen, Einträge im Verlauf. Ein zweiter Eintrag heißt : zweimal geschrieben.
 export const drole = "einsatzleiter", person = null;
 const NAME = "Gesa Platzhalter"; let vorher = 0, id = null;
-const verlauf = async (b) => (await b.db.query("select count(*)::int n from public.event_log where tabelle = 'verfuegbarkeit_woche' or quelle_key like 'verfuegbarkeit%' or aktion ilike '%verf_gbar%'")).rows[0].n;
+const verlauf = async (b) => (await b.db.query("select count(*)::int n from public.event_log where aktion like 'verfuegbarkeit_woche%'")).rows[0].n;
 const leer = async (b) => { const v = (await b.db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value; id = (typeof v === "string" ? JSON.parse(v) : v).mitarbeiter.find((m) => m.name === NAME).id; await b.db.query("reset role").catch(() => {}); await b.db.query("delete from public.verfuegbarkeit_woche"); vorher = await verlauf(b); };
 const spur = async (h) => { const n = {}; for (const z of (await h.b.db.query("select ma_id, stand from public.verfuegbarkeit_woche")).rows) { const k = z.ma_id === id ? "zeile:" + z.stand : "andere"; n[k] = (n[k] || 0) + 1; } const v = await verlauf(h.b) - vorher; if (v) n.verlauf = v; return n; };
 const blatt = async (h) => { await h.geh("/plan"); await h.warte(1500); await h.p().getByRole("button", { name: /Wer ist da\?/ }).locator("visible=true").first().click({ timeout: 8000 }); const z = h.p().locator(`[data-anker="verfuegbarkeit.blatt"] [data-ma="${id}"]`); await z.waitFor({ timeout: 10000 }); await z.scrollIntoViewIfNeeded(); return z; };

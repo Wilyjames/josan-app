@@ -56,3 +56,11 @@ Mesuré dans l'app construite, voix artificielles, serveur simulé avec le même
 | 60 questions du bureau, texte du serveur | 40 justes | 39 justes |
 
 Les phrases neuves ne sont donc pas mieux comprises, seulement moins mal transmises. Accent arabe fort (voix « w ») : 3 sur 24, encore faible. Pas prouvé : une vraie voix, le vrai Cloudflare.
+
+**26.12. au soir, même clé : le bruit et les phrases vides.** Aucune migration.
+
+- **Fin de phrase dans le bruit** (app) : le serveur écrit la même phrase un peu autrement à chaque écoute. Avant, il fallait deux textes identiques ; presque pareils suffisent, ou un texte qui ne s'allonge plus. 48 phrases, deux voix : allemand dans un bruit aussi fort que la voix 2,7 → 2,1 demandes ; accent polonais 4,0 → 2,9 et 3,9 → 3,1, attente après la phrase 5,5 → 3,9 s et 5,6 → 4,2 s. Phrases sans fin nette : 3 → 1.
+- **Phrases vides** (fonction `wily-hoeren`, version « 2026-12-26.2 », **à reposer**) : sur 140 phrases avec accent et un nom, 32 revenaient vides. Ni la durée, ni le niveau, ni un début coupé : le modèle recopiait une phrase de l'aide (« Ich bin heute Morgen »). Il réécoute alors une fois sans l'aide : 17 des 32 ont un texte, et avec `josan:ohr_leser_1226` 12 donnent la bonne réponse ou le bon bouton, 3 une mauvaise lecture. Le texte reste marqué peu sûr. Bruit seul : 18 sons, aucun ne devient une phrase. Coût : une écoute de plus, seulement pour ces phrases, seulement si la première a pris moins de 3,5 s.
+- **Nettoyer le son avant l'envoi** (filtre des graves, réduction de bruit) : essayé sur 74 sons, aucun gain, pas construit.
+
+Mesuré hors serveur avec le même modèle et des voix fabriquées. Pas prouvé : le vrai serveur, une vraie voix.

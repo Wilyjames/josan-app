@@ -1058,12 +1058,17 @@
    ]
   },
   "src/modules/lohn/bueroExportVermerk.js": {
-   "lignes": 45,
+   "lignes": 52,
    "tranches": [
     [
      1,
      45,
      "Schalter buero:datev_vermerk_monat und lohn:buero_satz_ein_ort (backendFlag); bueroExportVermerk baut den Vermerk aus dem Buero-Abschluss, bueroExportOffenBestaetigt fragt vor dem DATEV-Export eines offenen Buero-Monats (frage-Dialog, menschliche Bestaetigung); schreibt nichts."
+    ],
+    [
+     46,
+     52,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Lignes 46 à 52, neuves : bueroMonatZahl compte pour un mois du Büro les heures (saisies et absence payée) et les personnes qui ont un montant ou des heures. Lecture seule, pour la question posée avant l'Abschluss ; aucun montant rendu, aucun calcul de paie changé."
     ]
    ]
   },

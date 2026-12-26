@@ -1456,7 +1456,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:748"
+      "clefQuelle": "src/modules/antraege/repository.js:750"
      },
      {
       "was": "état final",
@@ -1495,7 +1495,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:748"
+      "clefQuelle": "src/modules/antraege/repository.js:750"
      },
      "endzustand": "un seul échange au plan, statut umgesetzt, umgesetztVon einsatzleiter ; la seconde, rejouée sur l'état frais, voit un Tausch déjà umgesetzt"
     }
@@ -1880,7 +1880,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:905"
+      "clefQuelle": "src/modules/antraege/repository.js:907"
      },
      {
       "was": "état final",
@@ -1919,7 +1919,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:905"
+      "clefQuelle": "src/modules/antraege/repository.js:907"
      },
      "endzustand": "une seule ligne d'Abzug de 300 € (mois 2026-12), statut abgezogen, abgezogenVon Lohnbuchhaltung ; la seconde, rejouée sur l'état frais, voit un Vorschuss qui n'est plus genehmigt"
     }
@@ -20731,7 +20731,7 @@
      "filter": {
       "key": "eq.state:sonstige_antraege"
      },
-     "quelle": "src/modules/antraege/repository.js:1603"
+     "quelle": "src/modules/antraege/repository.js:1605"
     }
    },
    "erwartet": {
@@ -20820,7 +20820,7 @@
      "filter": {
       "key": "eq.state:sonstige_antraege"
      },
-     "quelle": "src/modules/antraege/repository.js:1706"
+     "quelle": "src/modules/antraege/repository.js:1708"
     }
    },
    "erwartet": {
@@ -21228,7 +21228,7 @@
      "filter": {
       "key": "eq.state:sonstige_antraege"
      },
-     "quelle": "src/modules/antraege/repository.js:1758"
+     "quelle": "src/modules/antraege/repository.js:1760"
     }
    },
    "erwartet": {
@@ -35041,7 +35041,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:1209"
+      "clefQuelle": "src/modules/antraege/repository.js:1211"
      },
      {
       "was": "état final",
@@ -35080,7 +35080,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:1209"
+      "clefQuelle": "src/modules/antraege/repository.js:1211"
      },
      "endzustand": "l'Abzug est repris une seule fois : abzuege vide, une ligne dans abzugStornos (montant, mois, Lohnbuchhaltung, motif), statut genehmigt, abzugFaellig reporté au 15 du mois suivant ; la seconde, rejouée sur l'état frais, ne trouve plus la ligne"
     }
@@ -35368,7 +35368,7 @@
      "filter": {
       "key": "eq.state:sonstige_antraege"
      },
-     "quelle": "src/modules/antraege/repository.js:1758"
+     "quelle": "src/modules/antraege/repository.js:1760"
     }
    },
    "erwartet": {
@@ -35458,7 +35458,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:1758"
+      "clefQuelle": "src/modules/antraege/repository.js:1760"
      },
      {
       "was": "état final",
@@ -35497,7 +35497,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:1758"
+      "clefQuelle": "src/modules/antraege/repository.js:1760"
      },
      "endzustand": "l'échange est repris une seule fois, l'Antrag reste en pruefung"
     }
@@ -38541,7 +38541,7 @@
     "anker": [
      "assistent.befehl.ja"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:123 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
@@ -38714,7 +38714,7 @@
     "anker": [
      "assistent.befehl.ja"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:123 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",
@@ -38796,7 +38796,7 @@
     "anker": [
      "assistent.befehl.ja"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:123 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
@@ -38901,7 +38901,7 @@
     "anker": [
      "assistent.befehl.ja"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:123 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",

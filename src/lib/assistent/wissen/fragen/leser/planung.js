@@ -1,6 +1,6 @@
 // JOSAN · Fragen des Katalogs : PLANUNG (plan-f4 … plan-f10). Les calculs sont ceux du Wochenplan (woche.js, wochePruefen.js, schichtVollstaendig.js, arbzg.js).
 // plan-f1 à plan-f3, un jour : la famille « tageslage » du Faktenraum répond (cartes, fonctions, disponibilités) ; ici, seulement la semaine, le mois et la Baustelle dits.
-import { ruheVerstoesse } from "../../../../woche.js";
+import { neinSatz, sagtNein } from "../../../werDaFrei1226.js"; import { ruheVerstoesse } from "../../../../woche.js";
 import { sollLueckenDerWoche } from "../../../../../modules/einsatzsteuerung/sollZuTun.js";
 import { wocheLuecken, lueckeKurz } from "../../../../schichtVollstaendig.js";
 import { istNachtEinsatz } from "../../../../planung/planLeser1225.js";
@@ -77,8 +77,8 @@ export const PLANUNG = {
       const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
       const drin = new Set(schichtenIn(x, z).map((e) => namensSchluessel(e.name)));
       const weg = new Set(x.q.antraege.filter((a) => lebt(a) && (a.typ === "urlaub" ? txt(a.status) === "genehmigt" : ["krank", "abwesend"].includes(a.typ) && ["genehmigt", "eingereicht", "in_pruefung"].includes(txt(a.status))) && beruehrt(a.von, a.bis, z)).map((a) => namensSchluessel(a.name)));
-      const frei = aktive(x).filter((m) => !istBuero(m) && !drin.has(namensSchluessel(m.name)) && !weg.has(namensSchluessel(m.name))).map((m) => txt(m.name)).sort((a, b) => a.localeCompare(b));
-      return satz(frei.length ? `${z.wort}: ${zahlWort(frei.length, "Person hat", "Personen haben")} keine Schicht und keine Abwesenheit.` : `${z.wort}: Niemand ist die ganze Zeit frei.`, frei.map((n) => ({ text: n, ziel: PLAN })), { ziel: PLAN, max: 20 });
+      const moeglich = aktive(x).filter((m) => !istBuero(m) && !drin.has(namensSchluessel(m.name)) && !weg.has(namensSchluessel(m.name))), nein = moeglich.filter((m) => sagtNein(m, z.von, z.bis)), frei = moeglich.filter((m) => !nein.includes(m)).map((m) => txt(m.name)).sort((a, b) => a.localeCompare(b));
+      return satz(frei.length ? `${z.wort}: ${zahlWort(frei.length, "Person hat", "Personen haben")} keine Schicht und keine Abwesenheit.` : `${z.wort}: Niemand ist die ganze Zeit frei.`, frei.map((n) => ({ text: n, ziel: PLAN })), { ziel: PLAN, max: 20, ...(nein.length ? { grenze: neinSatz(nein) } : {}) });
     },
   },
   "plan-f3": { titel: "Wer kann", quelle: "Wochenplan, Funktionen, Verfügbarkeit", braucht: ["plan"], familie: true, nurWenn: () => false, leser: () => null },

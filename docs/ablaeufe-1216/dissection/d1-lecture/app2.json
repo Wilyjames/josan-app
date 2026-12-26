@@ -524,7 +524,7 @@
   },
   {
    "ort": "src/legacy/App.jsx:5571",
-   "ecrit": "repository:notificationsRepository.sendeAlle / raeumeAuf (src/modules/unterkunft/components/UnterkunftWaechter.jsx:209-297)",
+   "ecrit": "repository:notificationsRepository.sendeAlle / raeumeAuf (src/modules/unterkunft/components/UnterkunftWaechter.jsx:210-299)",
    "ecran": "Sentinelle Unterkunft-Prüfung montée dans l'en-tête de la coque Dispo",
    "bouton": null,
    "profil": "unterkunft",

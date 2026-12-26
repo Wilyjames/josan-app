@@ -6842,7 +6842,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.kastenAusSatzAnlegen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:329",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:330",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -6896,7 +6896,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.vorschlagUebernehmen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:249",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:250",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -6919,7 +6919,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.vorschlagZuruecknehmen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:255",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:256",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -7729,7 +7729,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.strategieWaehlen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:775",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:776",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/legacy/App.jsx:11346",
      "ausloeser": {
@@ -7791,7 +7791,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.relaisSchicken",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/legacy/App.jsx:11349",
      "ausloeser": {
@@ -7802,7 +7802,7 @@
        "art": "cloche",
        "typ": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354"
+       "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355"
       }
      ],
      "quelle": "D1"
@@ -20431,7 +20431,7 @@
      "gesteId": "notation.puenktlichkeitStornieren",
      "geste": "src/modules/notation/hooks.js:55",
      "schirm": "src/legacy/App.jsx:9693",
-     "rechtZeile": "src/modules/antraege/repository.js:1663",
+     "rechtZeile": "src/modules/antraege/repository.js:1665",
      "ausloeser": {
       "art": "folge",
       "von": "antraege.checkinKorrigieren"
@@ -20447,7 +20447,7 @@
        "art": "cloche",
        "typ": "checkin_korrigiert au Mitarbeiter (posée par antraege)",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1737"
+       "beleg": "src/modules/antraege/repository.js:1739"
       }
      ],
      "quelle": "D2",
@@ -40455,8 +40455,8 @@
       "master"
      ],
      "gesteId": "chat.dispoAlsGelesen",
-     "geste": "src/modules/chat/components/DispoChatFaeden.jsx:353",
-     "schirm": "src/modules/chat/components/DispoChatFaeden.jsx:351",
+     "geste": "src/modules/chat/components/DispoChatFaeden.jsx:354",
+     "schirm": "src/modules/chat/components/DispoChatFaeden.jsx:352",
      "rechtZeile": "src/modules/chat/logic.js:421",
      "ausloeser": {
       "art": "ereignis"
@@ -40488,8 +40488,8 @@
       "master"
      ],
      "gesteId": "chat.dispoSenden",
-     "geste": "src/modules/chat/components/DispoChatFaeden.jsx:363",
-     "schirm": "src/modules/chat/components/DispoChatFaeden.jsx:279",
+     "geste": "src/modules/chat/components/DispoChatFaeden.jsx:364",
+     "schirm": "src/modules/chat/components/DispoChatFaeden.jsx:280",
      "rechtZeile": "src/modules/chat/logic.js:421",
      "ausloeser": {
       "art": "klick"
@@ -40544,7 +40544,7 @@
       "master"
      ],
      "gesteId": "chat.abteilungAntworten",
-     "geste": "src/modules/chat/components/DispoChatFaeden.jsx:363",
+     "geste": "src/modules/chat/components/DispoChatFaeden.jsx:364",
      "schirm": "src/modules/chat/components/DispoPosteingang.jsx:80",
      "rechtZeile": "src/modules/chat/logic.js:724",
      "ausloeser": {
@@ -41112,7 +41112,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "zeitbefund.praesenzMelden",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:362",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:363",
      "schirm": "src/modules/ma/MaPlan.jsx:380",
      "rechtZeile": "src/modules/zeitbefund/logic.js:187",
      "ausloeser": {
@@ -41124,13 +41124,13 @@
        "art": "glocke",
        "typ": "zeitbefund_gemeldet → dispo:einsatzleiter (seulement abwesend)",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:405"
+       "beleg": "src/modules/zeitbefund/repository.js:406"
       },
       {
        "art": "verlauf",
        "typ": "zeitbefund_gemeldet",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:393"
+       "beleg": "src/modules/zeitbefund/repository.js:394"
       }
      ],
      "quelle": "D4"
@@ -41146,7 +41146,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "zeitbefund.istSakraMelden",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:380",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:381",
      "schirm": "src/modules/ma/MaPlan.jsx:380",
      "rechtZeile": "src/modules/zeitbefund/maRecht.js:77",
      "ausloeser": {
@@ -41157,13 +41157,13 @@
        "art": "verlauf",
        "typ": "zeitbefund_ist_gesetzt (details.mitarbeiter)",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:523"
+       "beleg": "src/modules/zeitbefund/repository.js:525"
       },
       {
        "art": "glocke",
        "typ": "ist_abweichung — für ma ausgeschlossen (!ma): eine « offene » Ist des Sakra klingelt vom Tor aus nicht",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:533",
+       "beleg": "src/modules/zeitbefund/repository.js:535",
        "soll": true
       }
      ],
@@ -41199,7 +41199,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.praesenzQualifizieren",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:366",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:367",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41210,7 +41210,7 @@
        "art": "verlauf",
        "typ": "zeitbefund_qualifiziert",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:461"
+       "beleg": "src/modules/zeitbefund/repository.js:463"
       },
       {
        "art": "glocke",
@@ -41239,7 +41239,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.kastenAlleAnwesend",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:562",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:563",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41250,7 +41250,7 @@
        "art": "verlauf",
        "typ": "zeitbefund_qualifiziert par ligne",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:461"
+       "beleg": "src/modules/zeitbefund/repository.js:463"
       }
      ],
      "quelle": "D4"
@@ -41273,7 +41273,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.ruecknahmeQualifizierung",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:696",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:695",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41284,7 +41284,7 @@
        "art": "verlauf",
        "typ": "zeitbefund_qualifizierung_zurueck",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:1277"
+       "beleg": "src/modules/zeitbefund/repository.js:1279"
       }
      ],
      "quelle": "D4"
@@ -41327,7 +41327,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.istSetzen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:374",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:375",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41338,19 +41338,19 @@
        "art": "glocke",
        "typ": "ist_abweichung → dispo:einsatzleiter (st offen)",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:535"
+       "beleg": "src/modules/zeitbefund/repository.js:537"
       },
       {
        "art": "glocke",
        "typ": "ist_nach_abrechnung → dispo:lohn (schon abgerechnet)",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:549"
+       "beleg": "src/modules/zeitbefund/repository.js:551"
       },
       {
        "art": "verlauf",
        "typ": "zeitbefund_ist_gesetzt",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:523"
+       "beleg": "src/modules/zeitbefund/repository.js:525"
       },
       {
        "art": "glocke",
@@ -41389,7 +41389,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.kastenNachPlan",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:606",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:605",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41400,7 +41400,7 @@
        "art": "verlauf",
        "typ": "zeitbefund_nach_plan",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:1232"
+       "beleg": "src/modules/zeitbefund/repository.js:1234"
       }
      ],
      "quelle": "D4"
@@ -41423,7 +41423,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.ruecknahmeNachPlan",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:691",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:690",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41434,7 +41434,7 @@
        "art": "verlauf",
        "typ": "zeitbefund_nach_plan_zurueck",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:1373"
+       "beleg": "src/modules/zeitbefund/repository.js:1375"
       }
      ],
      "quelle": "D4"
@@ -41444,7 +41444,7 @@
     "d4_zeitbefund_ist_freigabe"
    ],
    "weiterOffen": [
-    "Lohn: Glocke ist_nach_abrechnung an dispo:lohn, wenn das Feld schon abgerechnet ist (src/modules/zeitbefund/repository.js:549)"
+    "Lohn: Glocke ist_nach_abrechnung an dispo:lohn, wenn das Feld schon abgerechnet ist (src/modules/zeitbefund/repository.js:551)"
    ],
    "teile": [
     [
@@ -41476,7 +41476,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.durchfuehrungSetzen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:404",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:405",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41487,7 +41487,7 @@
        "art": "verlauf",
        "typ": "zeitbefund_durchfuehrung",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:684"
+       "beleg": "src/modules/zeitbefund/repository.js:686"
       }
      ],
      "quelle": "D4"
@@ -41509,7 +41509,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.kastenDurchgefuehrt",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:619",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:618",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41520,7 +41520,7 @@
        "art": "verlauf",
        "typ": "zeitbefund_durchfuehrung par ligne",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:684"
+       "beleg": "src/modules/zeitbefund/repository.js:686"
       }
      ],
      "quelle": "D4"
@@ -41564,7 +41564,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.abwesenheitEintragen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:650",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:649",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41575,7 +41575,7 @@
        "art": "verlauf",
        "typ": "zeitbefund_abwesenheit",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:632"
+       "beleg": "src/modules/zeitbefund/repository.js:634"
       }
      ],
      "quelle": "D4"
@@ -41598,7 +41598,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.ruecknahmeAbwesenheit",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:700",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:699",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41609,7 +41609,7 @@
        "art": "verlauf",
        "typ": "zeitbefund_abwesenheit_zurueck",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:1320"
+       "beleg": "src/modules/zeitbefund/repository.js:1322"
       }
      ],
      "quelle": "D4"
@@ -41647,7 +41647,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.korrigieren",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:424",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:425",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41658,13 +41658,13 @@
        "art": "verlauf",
        "typ": "zeitbefund_korrigiert(_nach_abschluss)",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:737"
+       "beleg": "src/modules/zeitbefund/repository.js:739"
       },
       {
        "art": "glocke",
        "typ": "keine Glocke an die GESEHEN_ROLLEN (chefin, teamleiter, master), die gesehen setzen müssen",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:737",
+       "beleg": "src/modules/zeitbefund/repository.js:739",
        "soll": true
       }
      ],
@@ -41725,8 +41725,8 @@
       "master"
      ],
      "gesteId": "zeitbefund.korrekturGesehen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:498",
-     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1590",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:499",
+     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1589",
      "rechtZeile": "src/modules/zeitbefund/logic.js:259",
      "ausloeser": {
       "art": "klick"
@@ -41736,14 +41736,14 @@
        "art": "verlauf",
        "typ": "zeitbefund_korrektur_gesehen",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:798"
+       "beleg": "src/modules/zeitbefund/repository.js:800"
       }
      ],
      "quelle": "D4"
     }
    ],
    "weiterOffen": [
-    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:781), non bloquante"
+    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:780), non bloquante"
    ]
   },
   {
@@ -41763,8 +41763,8 @@
      ],
      "profil": "chefin",
      "gesteId": "zeitbefund.abrechnungNachtragen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:456",
-     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1673",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:457",
+     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1672",
      "rechtZeile": "src/modules/zeitbefund/abrechnung.js:146",
      "ausloeser": {
       "art": "klick"
@@ -41774,13 +41774,13 @@
        "art": "glocke",
        "typ": "zeitbefund_nachtrag → trois regards",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:1147"
+       "beleg": "src/modules/zeitbefund/repository.js:1149"
       },
       {
        "art": "verlauf",
        "typ": "zeitbefund_nachtrag",
        "an": [],
-       "beleg": "src/modules/zeitbefund/repository.js:1130"
+       "beleg": "src/modules/zeitbefund/repository.js:1132"
       }
      ],
      "quelle": "D4"
@@ -44009,7 +44009,7 @@
      "gesteId": "antraege.antragStellen",
      "geste": "src/modules/antraege/repository.js:415",
      "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:468",
-     "rechtZeile": "src/modules/antraege/repository.js:1845",
+     "rechtZeile": "src/modules/antraege/repository.js:1847",
      "ausloeser": {
       "art": "klick"
      },
@@ -44046,9 +44046,9 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschZurueckziehen",
-     "geste": "src/modules/antraege/repository.js:1085",
+     "geste": "src/modules/antraege/repository.js:1087",
      "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:557",
-     "rechtZeile": "src/modules/antraege/repository.js:1845",
+     "rechtZeile": "src/modules/antraege/repository.js:1847",
      "ausloeser": {
       "art": "klick"
      },
@@ -44057,7 +44057,7 @@
        "art": "verlauf",
        "typ": "antrag_entfallen (tausch_zurueckgezogen)",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1087"
+       "beleg": "src/modules/antraege/repository.js:1089"
       },
       {
        "art": "glocke",
@@ -44069,7 +44069,7 @@
        "art": "glocke",
        "typ": "tausch_zurueckgezogen au collègue",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1093"
+       "beleg": "src/modules/antraege/repository.js:1095"
       }
      ],
      "quelle": "D4"
@@ -44099,7 +44099,7 @@
      "gesteId": "antraege.tauschKollegeAntwort",
      "geste": "src/modules/antraege/repository.js:479",
      "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:482",
-     "rechtZeile": "src/modules/antraege/repository.js:1845",
+     "rechtZeile": "src/modules/antraege/repository.js:1847",
      "ausloeser": {
       "art": "klick"
      },
@@ -44152,7 +44152,7 @@
       "master"
      ],
      "gesteId": "antraege.tauschEntscheiden",
-     "geste": "src/modules/antraege/repository.js:596",
+     "geste": "src/modules/antraege/repository.js:598",
      "schirm": "src/legacy/App.jsx:5832",
      "rechtZeile": "src/modules/antraege/logic.js:325",
      "ausloeser": {
@@ -44164,25 +44164,25 @@
        "art": "verlauf",
        "typ": "antrag_<status>",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:597"
+       "beleg": "src/modules/antraege/repository.js:599"
       },
       {
        "art": "glocke",
        "typ": "antrag_entschieden au MA",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:604"
+       "beleg": "src/modules/antraege/repository.js:606"
       },
       {
        "art": "glocke",
        "typ": "antrag_rueckfrage au MA",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:615"
+       "beleg": "src/modules/antraege/repository.js:617"
       },
       {
        "art": "glocke",
        "typ": "tausch_umsetzen « jetzt im Plan eintragen » an die Entscheidenden",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:634"
+       "beleg": "src/modules/antraege/repository.js:636"
       }
      ],
      "quelle": "D4"
@@ -44203,7 +44203,7 @@
       "master"
      ],
      "gesteId": "antraege.tauschUmsetzen",
-     "geste": "src/modules/antraege/repository.js:731",
+     "geste": "src/modules/antraege/repository.js:733",
      "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:305",
      "rechtZeile": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:305",
      "ausloeser": {
@@ -44215,13 +44215,13 @@
        "art": "verlauf",
        "typ": "tausch_umgesetzt",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:749"
+       "beleg": "src/modules/antraege/repository.js:751"
       },
       {
        "art": "glocke",
        "typ": "tausch_umgesetzt aux deux Mitarbeiter",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:754"
+       "beleg": "src/modules/antraege/repository.js:756"
       }
      ],
      "quelle": "D4"
@@ -44257,9 +44257,9 @@
       "master"
      ],
      "gesteId": "antraege.genehmigungZuruecknehmen",
-     "geste": "src/modules/antraege/repository.js:993",
+     "geste": "src/modules/antraege/repository.js:995",
      "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:244",
-     "rechtZeile": "src/modules/antraege/repository.js:975",
+     "rechtZeile": "src/modules/antraege/repository.js:977",
      "ausloeser": {
       "art": "klick"
      },
@@ -44268,13 +44268,13 @@
        "art": "glocke",
        "typ": "antrag_entschieden « wird erneut geprüft » au MA",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1008"
+       "beleg": "src/modules/antraege/repository.js:1010"
       },
       {
        "art": "glocke",
        "typ": "cloches Lohn et « im Plan eintragen » retirées",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1000"
+       "beleg": "src/modules/antraege/repository.js:1002"
       }
      ],
      "quelle": "D4"
@@ -44295,9 +44295,9 @@
       "master"
      ],
      "gesteId": "antraege.tauschKollegeAntwortZuruecknehmen",
-     "geste": "src/modules/antraege/repository.js:1417",
+     "geste": "src/modules/antraege/repository.js:1419",
      "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:277",
-     "rechtZeile": "src/modules/antraege/repository.js:1383",
+     "rechtZeile": "src/modules/antraege/repository.js:1385",
      "ausloeser": {
       "art": "klick"
      },
@@ -44306,13 +44306,13 @@
        "art": "glocke",
        "typ": "tausch_kollege au demandeur",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1432"
+       "beleg": "src/modules/antraege/repository.js:1434"
       },
       {
        "art": "glocke",
        "typ": "tausch_anfrage de nouveau au collègue",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1438"
+       "beleg": "src/modules/antraege/repository.js:1440"
       }
      ],
      "quelle": "D4"
@@ -44333,9 +44333,9 @@
       "master"
      ],
      "gesteId": "antraege.tauschDispoZurueckziehen",
-     "geste": "src/modules/antraege/repository.js:1085",
+     "geste": "src/modules/antraege/repository.js:1087",
      "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:256",
-     "rechtZeile": "src/modules/antraege/repository.js:1070",
+     "rechtZeile": "src/modules/antraege/repository.js:1072",
      "ausloeser": {
       "art": "klick"
      },
@@ -44350,7 +44350,7 @@
        "art": "glocke",
        "typ": "tausch_zurueckgezogen au collègue",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1093"
+       "beleg": "src/modules/antraege/repository.js:1095"
       }
      ],
      "quelle": "D4"
@@ -44372,9 +44372,9 @@
       "master"
      ],
      "gesteId": "antraege.antragWiederherstellen",
-     "geste": "src/modules/antraege/repository.js:1350",
+     "geste": "src/modules/antraege/repository.js:1352",
      "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:546",
-     "rechtZeile": "src/modules/antraege/repository.js:1311",
+     "rechtZeile": "src/modules/antraege/repository.js:1313",
      "ausloeser": {
       "art": "klick"
      },
@@ -44383,7 +44383,7 @@
        "art": "glocke",
        "typ": "antrag_wiederhergestellt au MA",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1356"
+       "beleg": "src/modules/antraege/repository.js:1358"
       }
      ],
      "quelle": "D4"
@@ -44426,7 +44426,7 @@
      "gesteId": "antraege.antraegeEntfallen",
      "geste": "src/modules/antraege/repository.js:230",
      "schirm": "src/legacy/App.jsx:9387",
-     "rechtZeile": "src/modules/antraege/repository.js:1846",
+     "rechtZeile": "src/modules/antraege/repository.js:1848",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -44491,9 +44491,9 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "antraege.checkinBuchen",
-     "geste": "src/modules/antraege/repository.js:1603",
+     "geste": "src/modules/antraege/repository.js:1605",
      "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:460",
-     "rechtZeile": "src/modules/antraege/repository.js:1845",
+     "rechtZeile": "src/modules/antraege/repository.js:1847",
      "ausloeser": {
       "art": "klick"
      },
@@ -44502,7 +44502,7 @@
        "art": "verlauf",
        "typ": "checkin_gebucht",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1612"
+       "beleg": "src/modules/antraege/repository.js:1614"
       }
      ],
      "quelle": "D4"
@@ -44567,9 +44567,9 @@
       "master"
      ],
      "gesteId": "antraege.checkinKorrigieren",
-     "geste": "src/modules/antraege/repository.js:1706",
+     "geste": "src/modules/antraege/repository.js:1708",
      "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:587",
-     "rechtZeile": "src/modules/antraege/repository.js:1663",
+     "rechtZeile": "src/modules/antraege/repository.js:1665",
      "ausloeser": {
       "art": "klick"
      },
@@ -44578,13 +44578,13 @@
        "art": "verlauf",
        "typ": "checkin_korrigiert",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1729"
+       "beleg": "src/modules/antraege/repository.js:1731"
       },
       {
        "art": "glocke",
        "typ": "checkin_korrigiert au MA",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1736"
+       "beleg": "src/modules/antraege/repository.js:1738"
       }
      ],
      "quelle": "D4"
@@ -44966,13 +44966,13 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk:<id> (ou nk-ergaenzt l.578) aux quatre destinataires",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:604"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:617"
       },
       {
        "art": "verlauf",
        "typ": "nichtkonformitaet_erfasst / nichtkonformitaet_ergaenzt (l.574)",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:599"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:612"
       }
      ],
      "quelle": "D4"
@@ -45013,19 +45013,19 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk:<id>:<rolle> à teamleiter/chefin/qm/einsatzleiter (sauf l'auteur)",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:604"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:617"
       },
       {
        "art": "glocke",
        "typ": "nichtkonformitaet_qm_neu (clé qm:nk_eigene_glocke)",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:609"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:622"
       },
       {
        "art": "verlauf",
        "typ": "nichtkonformitaet_erfasst",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:599"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:612"
       }
      ],
      "quelle": "D4"
@@ -45057,13 +45057,13 @@
        "art": "verlauf",
        "typ": "spur de bewerten (aendern)",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1095"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1108"
       },
       {
        "art": "glocke",
        "typ": "keine Glocke an die Einsatzleitung, wenn eine Abweichung als « wesentlich » eingestuft wird: die erwartete Maßnahme wird nicht angekündigt",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:616",
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:629",
        "soll": true
       }
      ],
@@ -45096,7 +45096,7 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-ursache:<id>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:680"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:693"
       }
      ],
      "quelle": "D4"
@@ -45128,7 +45128,7 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-erklaerung:<eid> an ma:<maId>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:939"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:952"
       }
      ],
      "quelle": "D4"
@@ -45160,7 +45160,7 @@
        "art": "glocke",
        "typ": "retrait de la cloche nk-erklaerung:<eid>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:972"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:985"
       }
      ],
      "quelle": "D4"
@@ -45212,13 +45212,13 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-sofort:<id>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:650"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:663"
       },
       {
        "art": "verlauf",
        "typ": "spur sofortmassnahme",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1095"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1108"
       }
      ],
      "quelle": "D4"
@@ -45252,7 +45252,7 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-massnahme:<id>:<mid>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:732"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:745"
       }
      ],
      "quelle": "D4"
@@ -45285,7 +45285,7 @@
        "art": "verlauf",
        "typ": "spur massnahmeZurueckziehen",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1095"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1108"
       }
      ],
      "quelle": "D4"
@@ -45318,7 +45318,7 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-korrektur:<id>:<mid>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:836"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:849"
       }
      ],
      "quelle": "D4"
@@ -45367,7 +45367,7 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-wirksam:<id>:<am>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:885"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:898"
       }
      ],
      "quelle": "D4"
@@ -45410,13 +45410,13 @@
        "art": "glocke",
        "typ": "nk-abschluss-ma:<NK> au signaleur (nkAbschlussMaNach, clé audit:nk_abschluss_ma)",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1014"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1027"
       },
       {
        "art": "glocke",
        "typ": "keine Glocke an QM, der geprüft hat: der Abschluss wird ihm nicht gemeldet",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1031",
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1044",
        "soll": true
       }
      ],
@@ -45448,13 +45448,13 @@
        "art": "verlauf",
        "typ": "nichtkonformitaet_wiedereroeffnet",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1061"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1074"
       },
       {
        "art": "glocke",
        "typ": "keine Glocke an QM oder Einsatzleitung: die wieder geöffnete Akte wartet auf eine neue Prüfung, ohne dass jemand benachrichtigt wird",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1059",
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1072",
        "soll": true
       }
      ],
@@ -45484,7 +45484,7 @@
      "gesteId": "audit.nkErklaerungAbgeben",
      "geste": "src/modules/audit/components/MaNkErklaerungen.jsx:88",
      "schirm": "src/legacy/App.jsx:20042",
-     "rechtZeile": "src/lib/audit/nichtkonformitaeten.js:1136",
+     "rechtZeile": "src/lib/audit/nichtkonformitaeten.js:1149",
      "ausloeser": {
       "art": "klick"
      },
@@ -45493,13 +45493,13 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-erklaerung-antwort:<eid>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1001"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1014"
       },
       {
        "art": "glocke",
        "typ": "retrait « Deine Erklärung ist gefragt » sous qm:erklaerung_glocke_faellt_1121",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:983"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:996"
       }
      ],
      "quelle": "D4"
@@ -45745,13 +45745,13 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk:<id> (saisie d'origine audit)",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:604"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:617"
       },
       {
        "art": "glocke",
        "typ": "nk-massnahme:<id>:<mid>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:732"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:745"
       }
      ],
      "quelle": "D4"
@@ -45782,7 +45782,7 @@
        "art": "glocke",
        "typ": "nk-korrektur:<id>:<mid>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:836"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:849"
       }
      ],
      "quelle": "D4"
@@ -45814,7 +45814,7 @@
        "art": "glocke",
        "typ": "nk-wirksam:<id>:<am>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:885"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:898"
       }
      ],
      "quelle": "D4"
@@ -46260,7 +46260,7 @@
      ],
      "gesteId": "smart.kiSetzen",
      "geste": "src/modules/smart/components/KiSchalter.jsx:31",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:901",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:902",
      "rechtZeile": "src/lib/rechteKatalog.js:119",
      "ausloeser": {
       "art": "klick"
@@ -46300,7 +46300,7 @@
      ],
      "gesteId": "smart.relaisStellen",
      "geste": "src/modules/smart/relaisRepository.js:42",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:807",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:808",
      "rechtZeile": "supabase/migrations/20261112420300_smart_relais.sql:77",
      "ausloeser": {
       "art": "ereignis"
@@ -46500,7 +46500,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.entwurfVorbereiten",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:601",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:602",
      "schirm": "src/legacy/App.jsx:5969",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46543,8 +46543,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.befehlAblehnen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:671",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:124",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:672",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:126",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46578,8 +46578,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:663",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:121",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:664",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:123",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46621,8 +46621,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragZuruecknehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:676",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:144",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:677",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:146",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46673,7 +46673,7 @@
      ],
      "gesteId": "assistent.szenarioSpeichern",
      "geste": "src/modules/assistent/vollHandelnTueren.js:77",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:820",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:821",
      "rechtZeile": "src/modules/assistent/vollHandelnTueren.js:98",
      "ausloeser": {
       "art": "klick"
@@ -46718,8 +46718,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.relaisSenden",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:807",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:807",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:808",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:808",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46729,7 +46729,7 @@
        "art": "glocke",
        "typ": "meldung du relais (porte sende)",
        "an": [],
-       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:803"
+       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:804"
       },
       {
        "art": "verlauf",
@@ -46778,8 +46778,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.gesteAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:824",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:824",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:825",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:825",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46838,8 +46838,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAnnehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:839",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:839",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:840",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:840",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46873,8 +46873,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragVerwerfen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:853",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:853",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:854",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:854",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46924,8 +46924,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragAnlegen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:708",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:708",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:709",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:709",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46958,8 +46958,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragStand",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:718",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:718",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:719",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:719",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46992,8 +46992,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragGetan",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:655",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:655",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:656",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:656",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "folge",
@@ -47092,8 +47092,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.rueckmeldungGeben",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:867",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:867",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:868",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:868",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
@@ -47127,8 +47127,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.lernenZuruecksetzen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:870",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:870",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:871",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:871",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
@@ -53411,14 +53411,14 @@
   {
    "gesteId": "unterkunft.leerstandBedarfMelden",
    "titel": "Leerstand / Unterkunft-Bedarf melden",
-   "geste": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:232",
+   "geste": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:234",
    "ablauf": "unterkunft_ablauf_waechter",
    "quelle": "D3"
   },
   {
    "gesteId": "unterkunft.freigabeMelden",
    "titel": "Unterkunft freigegeben (Hinweis an den Mitarbeiter)",
-   "geste": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:286",
+   "geste": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:288",
    "ablauf": "unterkunft_ablauf_waechter",
    "quelle": "D3"
   },

@@ -13,7 +13,8 @@ describe("der Betrag, wie er gesagt wird", () => {
 });
 describe("vom freien Satz zur Karte", () => {
   it("der Satz aus der Prüfung", () => { const s = preisSatz("stundensatz für nen posten bei kunde eins ab januar achtunddreißig fuffzig", "Kunde Eins"); expect(s).toBe("Trag beim Kunden Eins für 100 SI den Preis 38,5 € je Stunde ein ab januar"); expect(s).toMatch(PREIS_FORM); });
-  it.each(["wie hoch ist der stundensatz bei kunde eins", "stundenlohn bei kunde eins erhöhen", "rechnung an kunde eins über 38 euro", "der nachtrag bei kunde eins hat den falschen preis"])("keine Preiskarte : %s", (s) => expect(preisSatz(s, "Kunde Eins")).toBe(null));
+  it("sagt der Kunde den Betrag, ist es einer", () => expect(preisSatz("kunde eins will für 100 SI den preis 39 euro", "Kunde Eins")).toMatch(PREIS_FORM));
+  it.each(["wie hoch ist der stundensatz bei kunde eins", "stundenlohn bei kunde eins erhöhen", "rechnung an kunde eins über 38 euro", "der nachtrag bei kunde eins hat den falschen preis", "Kunde Eins will einen Preis für vier Leute im Februar", "kunde eins fragt nach einem preis für zwei posten", "top drei baustellen nach umsatz bei kunde eins", "drei leute im einsatz bei kunde eins"])("keine Preiskarte : %s", (s) => expect(preisSatz(s, "Kunde Eins")).toBe(null));
 });
 describe("die Karte", () => {
   it("zeigt alt und neu, und ändert nichts", async () => { const r = await lesen("Trag beim Kunden Eins für 100 SI den Preis 38,50 € je Stunde ein"); expect(r.halt).toBeUndefined(); expect(r.zeilen).toEqual([["Kunde", "Kunde Eins"], ["Funktion", "100 SI"], ["Bisher", "36,00 €"], ["Preis je Stunde", "38,50 €"]]); expect(MEM.ruf).toEqual([]); });

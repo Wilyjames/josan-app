@@ -795,6 +795,10 @@ const A5_ERST = Object.freeze([
   Object.freeze(['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}']),
 ]);
 /** MA-3, réunion du 23.12 : lignes changées sur la tête « app entière » (lib/planUngelesen.js, infoSatz.js), mot pour mot ; retirées AVANT toutes les autres. */
+/** A6 (26.12.2026) : la nouvelle Lage reçoit `lage`, pour montrer tout ce que « Die sieben Dimensionen » montrait ; se retire avant la ligne entière de la Lage. */
+const A6_LAGE_ALT = [["<LageNeu liste={lageL} lage={lageDaten()} jetzt=", "<LageNeu liste={lageL} jetzt="],
+  // … und liest ab dem 25. den Monat selbst (lohn/monatVorschau1226.js)
+  ['import { useMonatVorschau } from "../modules/lohn/monatVorschau1226.js"; ', ""], ['useMonatVorschau({an:lageNeu&&aufLage&&drole==="lohn",profil:drole,setzen:setLohnVorschau});', ""]];
 const MA3_SUITE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     Object.freeze([", leerSatz, zahlOderStrich, oderLuecke", ""]),
@@ -959,7 +963,8 @@ export const SPERRE_1223 = Object.freeze({
     Object.freeze(["{(()=>{const nm=nmw?nachweisMarke(exp,tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,nmw,clean(pd.zweitfunktion),nachtEnde(bi,d)).gruende):null;return nm?<span className={\"wchip \"+nm.klasse} data-anker={nm.gesperrt?\"plan-nachweis-gesperrt\":\"plan-nachweis-erinnerung\"} title={nm.titel}>{tt(nm.wort)}</span>:null;})()/* 23.12 (ordre du Chef) : rouge seulement si une Sperre activée ferme CETTE fonction ce jour-là */}", "{exp.length>0&&<span className=\"wchip red\" title={exp.join(\", \")}>⚠ {tt(\"Zert. abgelaufen\")}</span>}"]),
   ]),
   "src/modules/zwillingRegler/verhalten/AppZwilling.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""]),
-    Object.freeze([", fotos: Array.isArray(bw.wochen) ? bw.wochen.length : null, verlaufLaedt: !!z && !vq.isSuccess && !vq.isError }", " }"])]),   // N6 (0a905987ee5, 24.12.2026) : la Bilanz distingue lu et vide, en route, tombé
+    Object.freeze([", fotos: Array.isArray(bw.wochen) ? bw.wochen.length : null, verlaufLaedt: !!z && !vq.isSuccess && !vq.isError }", " }"]),
+    /* JUMEAU-2 (26.12.2026, plan:verfuegbarkeit_woche_1226) : le manque vrai dans la carte Abdeckung */ Object.freeze(["import { mitMangel } from \"./mangelSicht1226.js\"; import { werDaAbo, werDaNr } from \"../../../lib/verfuegbarkeit/wirksam1226.js\"; ", ""]), Object.freeze(["const mitM = (f) => (d) => mitMangel(f(d), d), KURZ_M = mitM((d) => abdeckungKurz(d)), VOLL_M = mitM((d) => abdeckungVoll(d)), BEFUND_M = mitM(abdeckungBefund); /* plan:verfuegbarkeit_woche_1226 : le manque vrai par-dessus */ ", ""]), Object.freeze(["  const daTakt = useSyncExternalStore(werDaAbo, werDaNr, werDaNr); /* « Wer ist da? » : une ligne change, la carte recompte */ ", "  "]), Object.freeze(["(void medTakt, void daTakt, abdeckung", "(void medTakt, abdeckung"]), Object.freeze(["medTakt, daTakt, vwOk]", "medTakt, vwOk]"]), Object.freeze(["? KURZ_M : chiffresEinsatzAn() ? VOLL_M : BEFUND_M}", "? abdeckungKurz : chiffresEinsatzAn() ? abdeckungVoll : abdeckungBefund}"])]),   // N6 (0a905987ee5, 24.12.2026) : la Bilanz distingue lu et vide, en route, tombé
   "src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""])]),
 });
 
@@ -1336,9 +1341,21 @@ function ohneKopfWoche(pfad, quelle) {
 const REUNION_1226_APP = Object.freeze([[" import { woerterbuchDarf } from \"../modules/smart/woerterbuchRepository.js\";", ""],
   [",...(account&&account.role&&account.role!==\"mitarbeiter\"?{kontoRolle:account.role}:account&&account.role&&!account.mitarbeiter_id?{kontoOhneAkte:true}:{})});/* 26.12.2026 : le compte réel sous la session MA (refusVorab1218.js, MA_KONTO).", "});/*"],
   ["!woerterbuchDarf(drole)", "false"]]);
+/** Z4 (26.12, clé smart:radar_1226) : « Öffnen » du Compliance-Radar ouvre le dossier de la Baustelle (smart/lageAkte.js, chargé au clic) ; `akteVon` ne vient que clé allumée. */
+const Z4_RADAR_APP = Object.freeze([["onGehZu={(z)=>z.akteVon?import(\"../modules/smart/lageAkte.js\").then((m)=>m.akteTuer(z,data&&data.weeks)||lageGeh(z),()=>lageGeh(z)):lageGeh(z)}", "onGehZu={lageGeh}"]]);
+/** SMART-1 (26.12, 80a48280ab9) : la Lage, la bande et l'app du Mitarbeiter lisent les ordres de CETTE personne, chacun une fois (lib/assistent/auftraege.js#auftraegeMein). [aujourd'hui, avant, nombre d'endroits] : tous, ou aucun (révision d'avant). */
+const AUFTRAEGE_MEIN_APP = Object.freeze([[" auftraegeMein as smartAuftraegeMein,", "", 1],
+  ["smartAuftraegeMein(smartAuftraegeLesen(smartSpeicher()),akteurPerson(verlaufAkteur()))", "smartAuftraegeLesen(smartSpeicher())", 3],
+  ["smartAuftraegeMein(smartAuftraegeLesen(smartSpeicher()),name)", "smartAuftraegeLesen(smartSpeicher())", 3]]);
+function ohneAuftraegeMein(quelle) {
+  const n = AUFTRAEGE_MEIN_APP.map(([neu]) => quelle.split(neu).length - 1); if (n.every((x) => x === 0)) return quelle;
+  if (n.some((x, i) => x !== AUFTRAEGE_MEIN_APP[i][2])) throw new Error(`NON PROUVÉ : App.jsx : complément « Aufträge dieser Person » trouvé ${n.join(", ")} fois`);
+  return AUFTRAEGE_MEIN_APP.reduce((t, [neu, alt]) => t.split(neu).join(alt), quelle);
+}
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   // 26.12 (MA-TELEFON) : ohne lesbare Zeit steht keine Zeit, nie « Invalid Date »
   if (pfad === "src/modules/chat/components/DispoChatFaeden.jsx") quelle = quelle.replace(' import { zeitOderLeer } from "../../../lib/zeitOderLeer.js";', "").replace('return zeitOderLeer(ts, (d) => d.toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" }));', 'return new Date(ts).toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" });');
+  if (pfad === "src/legacy/App.jsx") quelle = ohneAuftraegeMein(Z4_RADAR_APP.reduce((t, [neu, alt]) => t.split(neu).join(alt), quelle));   // le plus récent d'abord
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of REUNION_1226_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // das jüngste zuerst
   quelle = ohneKopfWoche(pfad, quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt, n] of EIGENE_AKTE_APP) if (quelle.split(neu).length - 1 === n) quelle = quelle.split(neu).join(alt);   // das jüngste zuerst
@@ -1360,7 +1377,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément Z5 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     quelle = quelle.replace(neu, () => alt);
   }
-  const ma3 = (MA3_SUITE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
+  const ma3 = [...(pfad === "src/legacy/App.jsx" ? A6_LAGE_ALT : []), ...(MA3_SUITE[pfad] || [])].reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
   // A1 (de152eec4da) a posé son appel À L'INTÉRIEUR d'une ligne de la porte des automates : sa paire se retire avant elle (liste A1_APP)
   const [vorausNeu, vorausAlt] = A1_APP.find((p) => p[0].startsWith("VorausNachholen({weeks:")), voraus = pfad === "src/legacy/App.jsx" ? ma3.split(vorausNeu) : [ma3];
   if (voraus.length > 2) throw new Error(`NON PROUVÉ : ${pfad} : useVorausNachholen trouvé ${voraus.length - 1} fois`);

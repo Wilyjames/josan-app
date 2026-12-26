@@ -68,11 +68,12 @@ describe("NUIT 21.11 · n°237 (a) — `erwartet` dans durchfuehrungSetzen", () 
       const t = readFileSync(f, "utf8");
       for (const a of aufrufe(t)) gefunden.push([f.slice(RACINE.length), a]);
     }
-    expect(gefunden.map(([f]) => f).sort(), "les deux appels de la Zeiterfassung, et eux seuls").toEqual([
-      "src/modules/zeitbefund/components/Zeiterfassung.jsx", "src/modules/zeitbefund/components/Zeiterfassung.jsx"]);
-    const [direkt, kasten] = gefunden.map(([, a]) => a).sort((x, y) => x.length - y.length).reverse();
+    expect(gefunden.map(([f]) => f).sort(), "l'appel du Kasten, et lui seul").toEqual(["src/modules/zeitbefund/components/Zeiterfassung.jsx"]);
+    // Z3 26.12 : la ligne passe par `tuer` (rangée sur l'appareil d'abord), le Kasten par `zeitbefundReiheLegen` ; la porte reçoit les mêmes arguments
+    const z = readFileSync(join(RACINE, "src/modules/zeitbefund/components/Zeiterfassung.jsx"), "utf8"), i = z.indexOf('tuer("durchfuehrungSetzen", {'), j = z.indexOf('zeitbefundReiheLegen("durchfuehrungSetzen",');
+    expect(i).toBeGreaterThan(0); expect(j).toBeGreaterThan(0); const direkt = z.slice(i, i + 700), kasten = z.slice(j, j + 300);
     expect(direkt, "la ligne : erwartet = le statut que la ligne montre").toMatch(/erwartet:\s*\(z\.durchfuehrung && z\.durchfuehrung\.status\) \|\| "offen"/);
-    expect(kasten, "le Kasten : les ordres de kastenDurchfuehrungAuftrag").toMatch(/durchfuehrungSetzen\(spaet\.grund \? \{ \.\.\.a, notiz: spaet\.grund \} : a\)/);
+    expect(kasten, "le Kasten : les ordres de kastenDurchfuehrungAuftrag").toMatch(/spaet\.grund \? auftraege\.map\(\(a\) => \(\{ \.\.\.a, notiz: spaet\.grund \}\)\) : auftraege, \(a, x\) => zeitbefundRepository\.durchfuehrungSetzen\(\{ \.\.\.a, \.\.\.x \}\)/);
     // La voie dynamique d'App.jsx (`zeitbefundRepository[a.befehl]`) ne porte que les ordres d'anwesenAuftrag.
     const einb = readFileSync(join(RACINE, "src/modules/zeitbefund/einbindung.js"), "utf8");
     expect([...einb.matchAll(/befehl:\s*"([^"]+)"/g)].map((m) => m[1]).sort()).toEqual(["istSetzen", "melden", "qualifizieren"]);

@@ -2,7 +2,7 @@
 
 Relevé dans le CODE, lu ligne par ligne (registre `lohn/registre-lecture.json`, contrôle `scripts/lecture/registre-pruefen.mjs`). Rassemblé par `lohn/zusammenfuehren.mjs`. Exception de la Geschäftsführung : la paie est LUE, aucune ligne de code n'est modifiée.
 
-Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 56285 lignes.
+Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 56292 lignes.
 
 ## Zählung
 
@@ -596,7 +596,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 56285 lignes.
 
 ### `DL.lohn.mindestGrundPflicht` — Lohnmanager-Abrechnung unter dem 8-h-Minimum nur mit Grund
 
-- Ereignis (app_eingabe): Der Lohnmanager setzt oder trägt eine Abrechnung (Decompte) unter 8 h für einen Baustellentag nach. — `src/modules/zeitbefund/repository.js:840`
+- Ereignis (app_eingabe): Der Lohnmanager setzt oder trägt eine Abrechnung (Decompte) unter 8 h für einen Baustellentag nach. — `src/modules/zeitbefund/repository.js:842`
 - Erkennung heute: src/modules/lohn/mindestGrund.js:37 mindestGrundPflicht
 - Signal: keines (Refus als Fehler) (`—`) · Endsignal: keines (`—`)
 - weiter: — · von: —
@@ -798,9 +798,9 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 56285 lignes.
 
 ### `DL.lohn.vorschussAbziehen` — Genehmigten Vorschuss beim Gehalt am 15. abziehen (ganz/teilweise) bzw. Abzug zurücknehmen
 
-- Ereignis (signal): Vorschuss wurde genehmigt (Glocke vorschuss_genehmigt an Lohn); Fälligkeit am 15. (abzugStand: offen/überfällig). — `src/modules/antraege/repository.js:659`
+- Ereignis (signal): Vorschuss wurde genehmigt (Glocke vorschuss_genehmigt an Lohn); Fälligkeit am 15. (abzugStand: offen/überfällig). — `src/modules/antraege/repository.js:661`
 - Erkennung heute: abzugStand src/modules/lohn/components/LohnabzuegeTab.jsx:246 (nur Anzeige, Chip überfällig) — fehlt: Keine Frist-Erinnerung am 15.; anschließen: Cron am 15. (system) für genehmigte, nicht abgezogene Vorschüsse.
-- Signal: vorschuss_genehmigt (Glocke, außerhalb des Lots) (`src/modules/antraege/repository.js:659`) · Endsignal: Toast „Vom Lohn abgezogen“ (`src/modules/lohn/components/LohnabzuegeTab.jsx:415`)
+- Signal: vorschuss_genehmigt (Glocke, außerhalb des Lots) (`src/modules/antraege/repository.js:661`) · Endsignal: Toast „Vom Lohn abgezogen“ (`src/modules/lohn/components/LohnabzuegeTab.jsx:415`)
 - weiter: DL.lohn.lohnmonatAbrechnen · von: DL.lohn.vorschussEntscheiden
 - weiter (Soll): DL.lohn.monatAbschluss — Überfällige Vorschüsse als Blocker melden. ; DL.lohn.lohnRechnen — Der Abzug (Lohnart 2000) ändert die Auszahlung; abzugSperreVon (abzugSperre.js:21) sperrt Export/Abschluss solange die Abzüge nicht geladen sind.
 - Verkettung der Stufe: keine (`—`) · Altkatalog: vorschuss
@@ -817,7 +817,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 56285 lignes.
 
 - Ereignis (db_schreiben): Statuswechsel eines Vorschusses in state:sonstige_antraege (beantragt -> genehmigt/abgelehnt, genehmigt -> abgezogen). — `supabase/migrations/20261027040785_vorschuss_entscheiden_recht.sql:75`
 - Erkennung heute: Garde app_state_vorschuss_garde supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:25 (nur Rechte, kein Signal) — fehlt: Server-Signal 'vorschuss_beantragt' fuer den Zwilling fehlt; heute nur Client-Glocke nach Entscheidung.
-- Signal: vorschuss_genehmigt (Client-Glocke) (`src/modules/antraege/repository.js:659`) · Endsignal: keins (Server) (`—`)
+- Signal: vorschuss_genehmigt (Client-Glocke) (`src/modules/antraege/repository.js:661`) · Endsignal: keins (Server) (`—`)
 - weiter: DL.lohn.vorschussAbziehen · von: —
 - weiter (Soll): DL.lohn.monatAbschluss — Abgezogene Vorschuesse des Monats als Pruefpunkt der Abschlusspruefung melden. ; D4.antraege.vorschuss — Server-Signal beim Beantragen, damit der Zwilling Stufe 1 (Lohn informieren) ausloesen kann.
 - Verkettung der Stufe: keine (`—`) · Altkatalog: vorschuss
@@ -1009,7 +1009,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 56285 lignes.
 | # | Geste | Profil | Regler | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|---|---|
 | 1 | `zeitbefund.melden`<br><sub>Meldung des Sakra fuer einen Kollegen · src/modules/zeitbefund/repository.js:357</sub> | mitarbeiter<br><sub>supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:103</sub> | keiner / keine<br><sub>supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:81</sub><br>Schutz S.zeitbefund.fremd | Regler ohne Wirkung: kein Zwilling meldet den Versuch<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag<br><sub>—</sub> | Regler ohne Wirkung: kein Ja-Pfad<br><sub>—</sub> | Regler ohne Wirkung: nicht vorgesehen<br><sub>—</sub> | Regler ohne Wirkung: nicht verfuegbar<br><sub>—</sub> |
-| 2 | `zeitbefund.istSetzen`<br><sub>Ist-Zeit eines Kollegen durch den Sakra eintragen · src/modules/zeitbefund/repository.js:484</sub> | mitarbeiter<br><sub>supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:60</sub> | keiner / keine<br><sub>supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:81</sub><br>Schutz S.zeitbefund.fremd | Regler ohne Wirkung: kein Zwilling<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag<br><sub>—</sub> | Regler ohne Wirkung: kein Ja-Pfad<br><sub>—</sub> | Regler ohne Wirkung: nicht vorgesehen<br><sub>—</sub> | Regler ohne Wirkung: nicht verfuegbar<br><sub>—</sub> |
+| 2 | `zeitbefund.istSetzen`<br><sub>Ist-Zeit eines Kollegen durch den Sakra eintragen · src/modules/zeitbefund/repository.js:486</sub> | mitarbeiter<br><sub>supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:60</sub> | keiner / keine<br><sub>supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:81</sub><br>Schutz S.zeitbefund.fremd | Regler ohne Wirkung: kein Zwilling<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag<br><sub>—</sub> | Regler ohne Wirkung: kein Ja-Pfad<br><sub>—</sub> | Regler ohne Wirkung: nicht vorgesehen<br><sub>—</sub> | Regler ohne Wirkung: nicht verfuegbar<br><sub>—</sub> |
 
 ## Regler ohne Wirkung
 
@@ -1169,7 +1169,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 56285 lignes.
 | neueinstellung | ersetzt<br><sub>B2 : la paie ne porte que le pas Lohn du modèle (DL.netz.lohnSchrittZuteilen) ; le modèle se tranche en D4 (ersetzt).</sub> | DL.netz.lohnSchrittZuteilen | `supabase/migrations/20261207070500_netz_profil_teile.sql:520` |
 | projekt_controlling | ersetzt<br><sub>B2 : la paie ne porte que le pas Lohn du modèle (DL.netz.lohnSchrittZuteilen) ; le modèle se tranche en D4/D2 (ersetzt).</sub> | DL.netz.lohnSchrittZuteilen | `supabase/migrations/20261207070500_netz_profil_teile.sql:520` |
 | urlaub_antrag | ersetzt<br><sub>B2 : la paie ne porte que le pas Lohn du modèle (DL.netz.lohnSchrittZuteilen) ; le modèle se tranche en D4 (ersetzt).</sub> | DL.netz.lohnSchrittZuteilen | `supabase/migrations/20261207070500_netz_profil_teile.sql:520` |
-| vorschuss | ersetzt<br><sub>B2 TRANCHÉ : NICHT veraltet. Le lot 01 jugeait « veraltet » avec la preuve src/modules/antraege/lohnAuditFix1208.js:21 — or cette ligne est vorschussZielMonat, une fonction VIVANTE qui calcule le mois de la retenue : la preuve réfute le verdict. Le code porte les trois pas du modèle : décider (supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85 ; cloche src/modules/antraege/repository.js:657), couper (src/modules/lohn/components/LohnabzuegeTab.jsx:367), retenir dans le mois (src/modules/lohn/logic.js:838) ; le modèle vit aussi tel quel dans le Netz (supabase/migrations/20261207070500_netz_profil_teile.sql:104 → DL.netz.vorschuss). Verdict : ersetzt (DL.lohn.vorschussEntscheiden → DL.lohn.vorschussAbziehen → DL.lohn.lohnmonatAbrechnen).</sub> | DL.lohn.vorschussAbziehen | `src/modules/antraege/lohnAuditFix1208.js:21` `src/modules/lohn/components/LohnabzuegeTab.jsx:367` `src/modules/lohn/logic.js:838` `src/modules/lohn/pruefassistent.js:384` `supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85` `supabase/migrations/20261207070500_netz_profil_teile.sql:104` |
+| vorschuss | ersetzt<br><sub>B2 TRANCHÉ : NICHT veraltet. Le lot 01 jugeait « veraltet » avec la preuve src/modules/antraege/lohnAuditFix1208.js:21 — or cette ligne est vorschussZielMonat, une fonction VIVANTE qui calcule le mois de la retenue : la preuve réfute le verdict. Le code porte les trois pas du modèle : décider (supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85 ; cloche src/modules/antraege/repository.js:659), couper (src/modules/lohn/components/LohnabzuegeTab.jsx:367), retenir dans le mois (src/modules/lohn/logic.js:838) ; le modèle vit aussi tel quel dans le Netz (supabase/migrations/20261207070500_netz_profil_teile.sql:104 → DL.netz.vorschuss). Verdict : ersetzt (DL.lohn.vorschussEntscheiden → DL.lohn.vorschussAbziehen → DL.lohn.lohnmonatAbrechnen).</sub> | DL.lohn.vorschussAbziehen | `src/modules/antraege/lohnAuditFix1208.js:21` `src/modules/lohn/components/LohnabzuegeTab.jsx:367` `src/modules/lohn/logic.js:838` `src/modules/lohn/pruefassistent.js:384` `supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85` `supabase/migrations/20261207070500_netz_profil_teile.sql:104` |
 
 Nicht berührt durch diesen Perimeter (andere Dissektionen): abwesenheit_ersatz, altfall_klaerung, arbeitsunfall, audit_probe, auslagen, ausschreibung_angebot, baustellenende, eingangsrechnung, einsatz_zur_rechnung, fahrgemeinschaft_ausfall, fahrzeug, fahrzeug_nehmen, fahrzeug_rueckgabe, fahrzeug_schaden, fuehrerschein_kontrolle, jahresabschluss, ln_anforderung, material_qr, material_verlust, materialbestellung, mietmaterial, mitarbeitergespraech, nachtrag, nachweis_ablauf, neue_baustelle, nichtkonformitaet, problem_baustelle, projekt_wochenstatus, prozess_verbesserung, qm_jahresbewertung, qualitaet_baustelle, rechnung_verfolgung, schicht_tausch, sicherungsplan, steuer_finanzamt, storno_ausgangsrechnung, strafzettel, tank_beleg_fehlt, tank_kontrolle, tankbeleg, unterkunft, unterkunft_auszug, unterkunft_einzug, unterkunft_problem, unterweisung_schulung, ust_bwa, wochenplan_bestaetigung
 
@@ -1310,7 +1310,7 @@ Nicht berührt durch diesen Perimeter (andere Dissektionen): abwesenheit_ersatz,
 - Lot 6: reprise_lohn_buero_pruefen ist fuer authenticated ausfuehrbar ohne Rechtepruefung (20261008100000_w477_fuenf_reprisen_folgen_dem_depot.sql:914): Zeilenzahlen der Lohntabellen sind fuer jeden Angemeldeten sichtbar.
 - Lot 6: baustelle_tabellen_loeschen loescht abhaengige Zeilen mit NO-ACTION-Schluessel (laut Kommentar u. a. lohn_klaerungsfaelle.schicht_id) ohne Meldung an das Lohnbuero (20261029165400_r34_kaskade_vorschau_name_glocke.sql:161).
 - Lot 6: Bei aktivem Schalter verlauf:lohn_verdeckt waeren Lohn-Verlaufseintraege eines Zwillings fuer TL/QM/EL unsichtbar (20261112431350_m2_verlauf_lohn_verdeckt.sql:84); Stufe-1-Meldungen muessten die Glocke nutzen.
-- Lot 6: Ausfuehrung Stufe 1 ist nur dort belegt, wo dieser Lot selbst eine Spur schreibt; Client-Glocken (z. B. src/modules/antraege/repository.js:659) gehoeren zu anderen Lots.
+- Lot 6: Ausfuehrung Stufe 1 ist nur dort belegt, wo dieser Lot selbst eine Spur schreibt; Client-Glocken (z. B. src/modules/antraege/repository.js:661) gehoeren zu anderen Lots.
 - Lot 7: Profil 'chefin' fuer Leitung-Gesten (tagesbericht_ablauf_konto = 'leitung'): die Abbildung leitung -> chefin ist im Los nicht belegt (Funktion ausserhalb).
 - Lot 7: Mehrere Garden (supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:123, supabase/migrations/20261118160000_lohn_monat_zu_antraege.sql:95, supabase/migrations/20261113433315_p49_lohneinstellungen.sql:112) lassen Schreibungen ohne JWT oder als service_role durch: ein Zwilling, der als system schreibt, waere nicht durch die Monatssperre gebunden.
 - Lot 7: supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql: Kopf spricht von fuenf Garden, gegraftet werden vier; lohn_zb_fremd_garde ist nicht dabei (betrifft nur MA-Sitzungen, daher vermutlich unschaedlich).

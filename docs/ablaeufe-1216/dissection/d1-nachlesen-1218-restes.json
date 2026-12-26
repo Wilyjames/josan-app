@@ -213,12 +213,17 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx": {
-   "lignes": 848,
+   "lignes": 849,
    "tranches": [
     [
      847,
      848,
      "Changement depuis le registre, relu le 25.12 (diff entier) : la même personne sur deux Baustellen à la même heure devient un point à régler (zweiOrtePunkte) avec ses suites (FolgenZweiOrte) ; clé éteinte : rien."
+    ],
+    [
+     849,
+     849,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Lignes 22, 161, 162 et 174 : une proposition ouverte (pas encore prise) se recalcule quand une réponse « Wer ist da? » change, sans vider l'écran entre-temps. Ce qui est déjà pris reste et se reprend ; rien n'est écrit dans le plan tout seul."
     ]
    ]
   },
@@ -275,6 +280,11 @@
   "src/modules/koordination/repository.js": {
    "lignes": 2264,
    "tranches": [
+    [
+     2264,
+     2264,
+     "26.12 : import de ketteRueckmeldung (lib/ketten/ketteGlocken1226.js) ; la cloche d une tâche de chaîne va au profil qui a ouvert la chaîne ; clé smart:kette_klar_1226, AUS : null, la cloche d hier"
+    ],
     [
      2258,
      2263,
@@ -638,7 +648,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx": {
-   "lignes": 179,
+   "lignes": 180,
    "tranches": [
     [
      176,
@@ -649,6 +659,11 @@
      178,
      179,
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : La carte porte la marque Vorschlag et ses gestes sont dits comme propositions ; le nombre se lit « mehr möglich » ; la phrase ungeprueft dit les Nachweise que le calcul n'a pas pu vérifier"
+    ],
+    [
+     180,
+     180,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Lignes 22, 148, 149, 156 et 161 : le résultat garde le signe « Wer ist da? » avec lequel il a été calculé ; une réponse change, l'ancienne proposition disparaît et se recalcule. Rien d'écrit, rien n'est pris tout seul."
     ]
    ]
   },
@@ -768,12 +783,17 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/rechnen.worker.js": {
-   "lignes": 25,
+   "lignes": 26,
    "tranches": [
     [
      24,
      25,
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Le worker reçoit urteile, pose les réponses médicales du serveur et le juge maPlanbarVerdeckt ; aucune demande ne part du worker lui-même · Raccourci, relu le 2026-12-26 (diff entier) : 26.12 (SMART-2) : der Worker ruft nachweiseImWorker(EIN.stand), statt urteile aus der Nachricht zu lesen ; der Rest ist gleich."
+    ],
+    [
+     26,
+     26,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Lignes 14, 19 et 21 : le calcul en arrière-plan reçoit aussi le mot de l'Einsatzleitung (werDa) avec la carte des clés, pour trouver les mêmes personnes que l'écran. Calcul pur, rien d'écrit."
     ]
    ]
   },
@@ -979,6 +999,36 @@
      35,
      35,
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : 26.12 (Z3) : ausfuehren ruft vor der ersten Schreibung statusVorlegen({ ref, status: vorort }), der Status liegt damit zuerst auf dem Telefon ; scheitert der Check-in, nimmt zurueck() ihn wieder weg."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/bsWochen1226.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Neuf, lu en entier le 2026-12-26 : Lu en entier (30 lignes). Clé komm:baustellen_wochen_1226 éteinte : seulement les fils de la semaine ouverte, comme avant. Allumée : en plus les fils non archivés des semaines qui touchent aujourd'hui à aujourd'hui + 7 jours, et ceux que la cloche nomme dans toute semaine chargée, avec leur KW ; bsZeilen ne montre un fil d'une autre semaine que s'il a un message ou des non-lus. Fonctions pures, aucun droit neuf, rien d'écrit."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/usePersonenLage1224.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     24,
+     25,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Lignes 6 et 20, neuves : le mot de l'Einsatzleitung (« Wer ist da? ») est lu une fois ici pour tous les calculs, sous plan:verfuegbarkeit_woche_1226 ; clé éteinte, aucune demande au serveur. Lecture seule, le reste du fichier inchangé."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/logic.js": {
+   "lignes": 5480,
+   "tranches": [
+    [
+     5473,
+     5480,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Lignes 52, 525, 526 et 565 à 572 : darfEingeplantWerden prend d'abord le mot de l'Einsatzleitung (wortAm), sinon la disponibilité dite par la personne, comme avant. vonHand, neuve : à la main, « nicht verfügbar » seul ne bloque plus, il devient un avertissement ; les autres raisons bloquent toujours, un verdict inconnu passe tel quel ; clé éteinte, rien ne change."
     ]
    ]
   }

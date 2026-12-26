@@ -198,7 +198,7 @@
       "signaux": [
         {"type": "notification", "ou": null, "quoi": "Weder Antragsteller noch Übernehmer erhalten durch diese Geste eine Glocke « Tausch im Plan eingetragen » (das Modul antraege nimmt nur die Glocke einsatzleiter zurück)", "devrait": true}
       ],
-      "doutes": "Appelé par antraege.tauschUmsetzen (src/modules/antraege/repository.js:679) qui marque ensuite l'Antrag « umgesetzt » ; aussi en automatique par useTauschAutoUmsetzen (SonstigeAntraegeBereich.jsx:99). Mois clos : zentralerMonatsStopp l.5054 refuse. Retour arrière du plan si la Bestätigung échoue (planZurueck)."
+      "doutes": "Appelé par antraege.tauschUmsetzen (src/modules/antraege/repository.js:681) qui marque ensuite l'Antrag « umgesetzt » ; aussi en automatique par useTauschAutoUmsetzen (SonstigeAntraegeBereich.jsx:99). Mois clos : zentralerMonatsStopp l.5054 refuse. Retour arrière du plan si la Bestätigung échoue (planZurueck)."
     },
     {
       "id": "app.passwortAendern",
@@ -415,7 +415,7 @@
       "ecrit": [
         {"art": "repository", "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"}
       ],
-      "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:121",
+      "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:123",
       "bouton": "Ja, ausführen",
       "declencheur": "clic",
       "suivants": ["app.assistentPlanZuruecknehmen", "bestdurch.schichtBestaetigen"],
@@ -435,7 +435,7 @@
       "ecrit": [
         {"art": "repository", "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"}
       ],
-      "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:144",
+      "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:146",
       "bouton": "Ja, rückgängig machen",
       "declencheur": "clic",
       "suivants": [],

@@ -51,7 +51,7 @@ import { siehtLohnJePerson, ansichtenVon } from "../../../lib/roles.js"; const K
 import { AUSFALL_GRUENDE, DURCH_STATUS, durchMeta } from "../../durchfuehrung/logic.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
 import { zeitbefundAus } from "../adapter.js"; import { fichenStand } from "../../../lib/fichenBekannt1224.js";
-import { zeitbefundRepository } from "../repository.js";
+import { zeitbefundRepository } from "../repository.js"; import { zeitbefundReiheLegen, zeitbefundZuerstLegen } from "../zeitbefundWarten1226.js";
 import { KORREKTUR_KATEGORIEN, PRAESENZ_STATUS, ZEITBEFUND_QK,
   praesenzMeta, korrekturKategorieLabel, korrekturKategorieAus, KORREKTUR_KATEGORIE_UNBEKANNT, IST_DAUER_NULL, BEFUND_IN_DER_ZUKUNFT } from "../logic.js";
 import {
@@ -357,13 +357,14 @@ export default function Zeiterfassung({
   //  le Sakra MELDE (sa propre équipe, le jour même, sans qualifier), les
   //  autres QUALIFIENT (motif obligatoire pour une absence).
   // ------------------------------------------------------------
+  const tuer = (befehl, args) => zeitbefundZuerstLegen(befehl, args, (x) => zeitbefundRepository[befehl]({ ...args, ...x }));   // Z3 26.12 (netz:nicht_warten_1226) : der Druck liegt auf dem Gerät, bevor etwas gelesen wird
   const praesenzSetzen = (z, status, grund) => mitLauf(async () => {
     if (sicht === "sakra") {
-      await zeitbefundRepository.melden({ sid: z.sid, tag: z.tag, person: z.person,
+      await tuer("melden", { sid: z.sid, tag: z.tag, person: z.person,
         ort: z.ort, status, melderTeam: eigenesTeam, schichtTeam: z.baustelle,
         heute: heuteIso, melder: akteur, rolle: drole });
     } else { const spaet = status === "abwesend" ? { ok: true, grund: "" } : await spaeterGrund(z); if (!spaet.ok) return;   // mois clos : le motif d'une absence EST son motif ; tout autre choix le demande
-      await zeitbefundRepository.qualifizieren({ sid: z.sid, tag: z.tag, person: z.person,
+      await tuer("qualifizieren", { sid: z.sid, tag: z.tag, person: z.person,
         ort: z.ort, status, grund: spaet.grund || grund, akteur, rolle: drole, kanal: regel.kanal, erwartet: z.praesenz.status || "offen" });   // REV-ZB-19
       merkeRuecknahme({ art: "qualifizierung", zeilen: [z],
         label: tt("Präsenz") + " · " + z.person.name });
@@ -377,7 +378,7 @@ export default function Zeiterfassung({
     const pauseE = zfMineursAn() ? z.pauseEingabe : undefined;
     const p = pauseE === undefined ? (z.ist ? z.ist.pause : null)
       : (String(pauseE).trim() === "" ? null : (Number.isInteger(+pauseE) && +pauseE >= 0 ? +pauseE : (z.ist ? z.ist.pause : null)));
-    await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
+    await tuer("istSetzen", { sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, von, bis, pause: p,
       abgleich: abgleichBeimSpeichern(z.ist, von, bis, z.plan),   // ZF-04 : le plan dit s'il y a quelque chose à trancher
       planNetto: z.plan ? z.plan.netto : null,
@@ -392,7 +393,7 @@ export default function Zeiterfassung({
   // est fermé, et il dit pourquoi.
   const istFreigeben = (z) => mitLauf(async () => {
     if (!z.ist || !z.ist.von || !z.ist.bis) return; const spaet = await spaeterGrund(z); if (!spaet.ok) return;
-    const erg = await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
+    const erg = await tuer("istSetzen", { sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, von: z.ist.von, bis: z.ist.bis, pause: z.ist.pause ?? null,
       abgleich: IST_MARKE_OK, erwartet: { von: z.ist.von, bis: z.ist.bis, pause: z.ist.pause ?? null },   // PR-dispo-c-12 : libérer les heures VUES, jamais l'ancienne heure sur une correction arrivée entre-temps
       planNetto: z.plan ? z.plan.netto : null,
@@ -401,7 +402,7 @@ export default function Zeiterfassung({
   });
 
   const durchfuehrungSetzen = (z, status, grundId) => mitLauf(async () => { const mzv = monatZuIn(abschlussQ.data, z && z.tag) ? monatZuVorab(z.tag) : ""; if (mzv) { sage(mzv, "err"); return; }   /* T44 (c) w4il : ui:monat_zu_klartext_1119 (AUS) — pas de motif pour un geste que le serveur refuse */ const spaet = await spaeterGrund(z); if (!spaet.ok) return;
-    const r = await mitAbsageFrage(`${z.person.name} · ${z.baustelle || "—"}`, (mit) => zeitbefundRepository.durchfuehrungSetzen({ ...mit, sid: z.sid, tag: z.tag,
+    const r = await mitAbsageFrage(`${z.person.name} · ${z.baustelle || "—"}`, (mit) => tuer("durchfuehrungSetzen", { ...mit, sid: z.sid, tag: z.tag,
       person: z.person, ort: z.ort, schichtDatum: z.tag, status, grundId,
       akteur, rolle: drole, baustelle: z.baustelle, maId: z.person.maId,
       kanal: regel.kanal, erwartet: (z.durchfuehrung && z.durchfuehrung.status) || "offen", ...(spaet.grund ? { notiz: spaet.grund } : {}) })); if (r && r.nein) return;   // REV-ZB-19
@@ -574,12 +575,10 @@ export default function Zeiterfassung({
     // bien qualifiees, et la pile ne les connaissait pas — plus aucun moyen
     // d'annuler depuis l'ecran. On note donc ce qui est VRAIMENT passe, et on
     // le pose a la pile dans tous les cas.
-    const gelegt = []; const verpasst = [];   // REV-ZB-19 : les lignes qualifiées par un autre depuis l'écran
+    let gelegt = []; const verpasst = [];   // REV-ZB-19 : les lignes qualifiées par un autre depuis l'écran
     try {
-      for (const a of auftraege) { try {
-        await zeitbefundRepository.qualifizieren(a);
-        gelegt.push(a); } catch (e) { if (e && e.message === tt(PRAESENZ_INZWISCHEN)) { verpasst.push(a.person.name); continue; } throw e; }
-      }
+      const r = await zeitbefundReiheLegen("qualifizieren", auftraege, (a, x) => zeitbefundRepository.qualifizieren({ ...a, ...x }), (e, a) => { if (!e || e.message !== tt(PRAESENZ_INZWISCHEN)) return false; verpasst.push(a.person.name); return true; });
+      gelegt = r.gelegt; if (r.fehler) throw r.fehler;
     } finally {
       // Ce qui part à la pile, ce sont les ORDRES PASSÉS — pas les lignes de
       // l'écran. Les sautées n'y entrent donc jamais, et une annulation ne
@@ -625,7 +624,7 @@ export default function Zeiterfassung({
     if (!await bestaetige(tt("Kasten als durchgeführt befunden"),
       tt("Jede noch offene Zeile dieses Kastens wird als durchgeführt befundet."),
       auftraege, uebersprungen, tt("Befunden"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return;
-    const verpasst = [], abgesagt = []; for (const a of auftraege) { try { await zeitbefundRepository.durchfuehrungSetzen(spaet.grund ? { ...a, notiz: spaet.grund } : a); } catch (e) { if (e && e.message === tt(DURCHFUEHRUNG_INZWISCHEN)) { verpasst.push(a.person.name); continue; } if (e && e.absage) { abgesagt.push(a.person); continue; } throw e; } }   // REV-ZB-19 : une ligne constatée par un autre depuis l'écran reste telle quelle
+    const verpasst = [], abgesagt = [], r = await zeitbefundReiheLegen("durchfuehrungSetzen", spaet.grund ? auftraege.map((a) => ({ ...a, notiz: spaet.grund })) : auftraege, (a, x) => zeitbefundRepository.durchfuehrungSetzen({ ...a, ...x }), (e, a) => { if (e && e.message === tt(DURCHFUEHRUNG_INZWISCHEN)) { verpasst.push(a.person.name); return true; } if (e && e.absage) { abgesagt.push(a.person); return true; } return false; }); if (r.fehler) throw r.fehler;   // REV-ZB-19 : une ligne constatée par un autre depuis l'écran reste telle quelle
     sage(`${tt("Befundet")}: ${auftraege.length - verpasst.length - abgesagt.length}` + (verpasst.length ? ` · ${tt("inzwischen von jemand anderem gesetzt, nicht geändert")}: ${verpasst.join(", ")}` : "") + (abgesagt.length ? ` · ${abgesagtSatz(abgesagt)}` : ""), verpasst.length || abgesagt.length ? "err" : undefined);
   });
 

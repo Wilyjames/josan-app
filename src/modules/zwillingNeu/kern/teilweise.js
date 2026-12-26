@@ -3,7 +3,7 @@
 // n'étaient ni le vrai nombre, ni un minimum. Il ne mesure plus et ne publie plus ; il lit le nombre complet qu'un autre a mesuré, sans « mindestens ». Personne n'a
 // mesuré : « nicht gelesen », jamais un 0 ni un chargement sans fin. Aucun droit n'est élargi : le serveur choisit les faits qu'il donne. PUR.
 import { ansichtenVon } from "../../../lib/roles.js";
-import { fuerAlle } from "./nachweisName.js"; import { regelFuer } from "../../zwillingZustand/werKann1224.js";
+import { fuerAlle } from "./nachweisName.js"; import { LOHN_ABSCHLUSS_AB_TAG } from "../../../lib/vorschau/abschlussTag.js"; import { berlinJetzt } from "./zeit.js"; import { regelFuer } from "../../zwillingZustand/werKann1224.js";
 
 /** Wie zwillingZustand/zustand.js#GESCHUETZT : solche Fakten gibt der Katalog nie weiter (der Test vergleicht). */
 export const SCHUTZ = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen", "lohn_pruefung", "krankmeldung"]);
@@ -28,10 +28,14 @@ export function ohneErsatzzahl(fakten, messung) {
  * @param messung  { gemessen: [regel], fakten: [{ id, regel }] } de ce navigateur ; null : rien encore
  * @returns { fakten, ungelesen: [regel] } — `ungelesen` : ni ce profil ne la mesure, ni un autre ne l'a fait savoir ; une règle qui n'est pas pour lui n'y est pas
  */
-export function eigeneSicht(profil, roh, messung, { alleWochen = false } = {}) {
+export function eigeneSicht(profil, roh, messung, { alleWochen = false, jetzt = new Date() } = {}) {
   const fakten = ohneErsatzzahl(roh, messung);
-  return { fakten, ungelesen: fremdGemessen(profil, alleWochen).filter((r) => regelFuer(profil, r) && !fakten.some((f) => f && f.regel === r)) };
+  return { fakten, ungelesen: [...fremdGemessen(profil, alleWochen).filter((r) => regelFuer(profil, r)), ...monatUngeprueft(profil, messung, jetzt)].filter((r) => !fakten.some((f) => f && f.regel === r)) };
 }
+/** A6 26.12 : la clôture du mois n'est contrôlée que par l'écran « Lohn (automatisch) ». Tant qu'il n'a pas été ouvert, la Lohnbuchhaltung lisait « 0 » dès le 25, comme si le mois pouvait se fermer.
+ *  Avant le 25 la règle n'a rien à dire (lib/vorschau/lohn.js) ; rien de mesuré du tout : on lit encore. */
+export const MONAT_REGEL = "monat_nicht_abschliessbar";
+export const monatUngeprueft = (profil, messung, jetzt = new Date()) => (profil === "lohn" && messung && messung.gemessen.length && +berlinJetzt(+jetzt).tag.slice(8, 10) >= LOHN_ABSCHLUSS_AB_TAG && !messung.gemessen.includes(MONAT_REGEL) ? [MONAT_REGEL] : []);
 
 /**
  * WAS DIESES GERÄT GEMESSEN HAT, STEHT SOFORT IN DER LISTE (23.12.2026). Es geht an den Server und kommt von dort zurück ; das waren zwei Wege nacheinander, in denen die
@@ -40,10 +44,10 @@ export function eigeneSicht(profil, roh, messung, { alleWochen = false } = {}) {
  * selbst nicht gefunden hat (von einem anderen Platz, oder erledigt), und ein eigener Fakt, den nur der Katalog diesem Profil gibt, solange er es noch nie
  * gesehen hat (katalogMerk.js). null : nichts zu mischen.
  */
-export function mitEigenen(profil, stand, messung, { alleWochen = false, katalog = () => undefined } = {}) {
+export function mitEigenen(profil, stand, messung, { alleWochen = false, katalog = () => undefined, kannte = () => false } = {}) {
   if (!stand || !stand.ich.includes(profil) || !messung || !messung.gemessen.length) return null;
   const fremd = fremdGemessen(profil, alleWochen), gemessen = new Set(messung.gemessen.filter((r) => !fremd.includes(r))), da = new Map(stand.fakten.filter((f) => f && f.id).map((f) => [String(f.id).toLowerCase(), f])), mein = new Set(), neu = new Map();
-  let gewiss = true;
+  let gewiss = true; const erledigt = new Set();
   for (const roh of messung.fakten) {
     if (!gemessen.has(roh.regel)) continue;
     const id = `kompass:${roh.id}`, alt = da.get(id); mein.add(id);
@@ -54,7 +58,7 @@ export function mitEigenen(profil, stand, messung, { alleWochen = false, katalog
     const f = fuerAlle(roh); neu.set(id, { ...(alt || {}), ...f, id, quelle: "kompass", daten: f.daten, katalog_id: f.katalog_id || (alt && alt.katalog_id) || null });
   }
   // die Ersatzzahl fällt ohnehin weg (ohneErsatzzahl) : sie macht nichts ungewiss
-  for (const f of ohneErsatzzahl(stand.fakten, messung)) if (f && f.quelle === "kompass" && gemessen.has(f.herkunft || f.regel) && !mein.has(String(f.id).toLowerCase())) gewiss = false;
-  const fakten = stand.fakten.map((f) => { const id = f && String(f.id).toLowerCase(), n = neu.get(id); if (n) neu.delete(id); return n || f; });
+  for (const f of ohneErsatzzahl(stand.fakten, messung)) if (f && f.quelle === "kompass" && gemessen.has(f.herkunft || f.regel) && !mein.has(String(f.id).toLowerCase())) { const id = String(f.id).toLowerCase(); if (kannte(id.replace(/^kompass:/, ""))) erledigt.add(id); else gewiss = false; }   // selbst gesehen und jetzt weg : erledigt, nicht ungewiss (RADAR 26.12)
+  const fakten = stand.fakten.filter((f) => !f || !erledigt.has(String(f.id).toLowerCase())).map((f) => { const id = f && String(f.id).toLowerCase(), n = neu.get(id); if (n) neu.delete(id); return n || f; });
   return { stand: { ...stand, fakten: [...fakten, ...neu.values()] }, gewiss };
 }

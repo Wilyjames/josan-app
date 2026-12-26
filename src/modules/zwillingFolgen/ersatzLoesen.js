@@ -18,6 +18,7 @@ import { schalterAn } from "../../lib/schalterKarte.js";
 import { fristAus, momentVon } from "../../lib/zwilling/dossierLoesungen1225.js";
 import { ohneFunktionLeser } from "../../lib/zwilling/dossierMachbarkeit1225.js";
 import { funktionsCode } from "../../lib/funktionen.js";
+import { werDaZeichen } from "../../lib/verfuegbarkeit/nummer1226.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => (x == null ? "" : String(x)).trim(), klein = (x) => txt(x).toLowerCase().replace(/\s+/g, " ");
 const montag = (iso) => berlinTagPlus(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
@@ -120,7 +121,7 @@ export const ersatzVergessen = () => { WISSEN.clear(); frischVergessen(); _folge
  * @returns {{ je: { [ding.id]: { wege: [{ kennung, namen, folgen, rest, g }], grund? } } } | null}   null : le plan n'est pas lu
  */
 export async function ersatzWege(dinge, { standVon = null, jetzt = Date.now(), absagen = null, anzahl = 3, darf = null, fahrten = null, mehrere = dossierAn() } = {}) {
-  const l = L(dinge), k = (mehrere ? "3" : "") + JSON.stringify(l.map((d) => [d.id, d.tag || "", d.name || "", d.zeit || "", ...(d.grund ? [d.grund] : []), ...(d.fehlt ? [`fehlt:${d.fehlt}`] : [])]).sort()) /* `grund` : der Kasten nennt dort seine offenen Stellen, eine mehr ist eine neue Rechnung */, da = WISSEN.get(k); if (!standVon && da && Date.now() - da.am < MERK_MS) return da.p;
+  const l = L(dinge), k = (mehrere ? "3" : "") + (werDaZeichen() ? `wd${werDaZeichen()}` : "") + JSON.stringify(l.map((d) => [d.id, d.tag || "", d.name || "", d.zeit || "", ...(d.grund ? [d.grund] : []), ...(d.fehlt ? [`fehlt:${d.fehlt}`] : [])]).sort()) /* `grund` : der Kasten nennt dort seine offenen Stellen, eine mehr ist eine neue Rechnung */, da = WISSEN.get(k); if (!standVon && da && Date.now() - da.am < MERK_MS) return da.p;
   const p = wegeJetzt(l, { standVon, jetzt, absagen, anzahl, darf, fahrten, mehrere }); if (!standVon) { WISSEN.set(k, { am: Date.now(), p }); p.then((x) => { if (!x) WISSEN.delete(k); }, () => WISSEN.delete(k)); } return p;
 }
 /** (code, iso) → (personne) → « ohne » | « sperre » | "" ; illisible : null, le moteur décide seul comme hier. */

@@ -35,7 +35,7 @@ describe("R3.3 F4 der Sakra meldet ohne allgemeines Schreibrecht", () => {
     }
     // und die Präsenz der Sakra-Sicht geht über melden (Team + Tag geprüft)
     const p = SRC.slice(SRC.indexOf("const praesenzSetzen ="), SRC.indexOf("const istSetzen ="));
-    expect(p).toMatch(/if \(sicht === "sakra"\) \{\s*await zeitbefundRepository\.melden\(/);
+    expect(p).toMatch(/if \(sicht === "sakra"\) \{\s*await tuer\("melden", \{/);
   });
 
   it("die Tür nimmt die Meldung des Mitarbeiters für sein Team am selben Tag an", async () => {

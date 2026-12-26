@@ -283,7 +283,7 @@
    },
    "signal": {
     "name": "vorschuss_genehmigt (Client-Glocke)",
-    "beleg": "src/modules/antraege/repository.js:659"
+    "beleg": "src/modules/antraege/repository.js:661"
    },
    "schritte": [
     {
@@ -1874,6 +1874,6 @@
   "reprise_lohn_buero_pruefen ist fuer authenticated ausfuehrbar ohne Rechtepruefung (20261008100000_w477_fuenf_reprisen_folgen_dem_depot.sql:914): Zeilenzahlen der Lohntabellen sind fuer jeden Angemeldeten sichtbar.",
   "baustelle_tabellen_loeschen loescht abhaengige Zeilen mit NO-ACTION-Schluessel (laut Kommentar u. a. lohn_klaerungsfaelle.schicht_id) ohne Meldung an das Lohnbuero (20261029165400_r34_kaskade_vorschau_name_glocke.sql:161).",
   "Bei aktivem Schalter verlauf:lohn_verdeckt waeren Lohn-Verlaufseintraege eines Zwillings fuer TL/QM/EL unsichtbar (20261112431350_m2_verlauf_lohn_verdeckt.sql:84); Stufe-1-Meldungen muessten die Glocke nutzen.",
-  "Ausfuehrung Stufe 1 ist nur dort belegt, wo dieser Lot selbst eine Spur schreibt; Client-Glocken (z. B. src/modules/antraege/repository.js:659) gehoeren zu anderen Lots."
+  "Ausfuehrung Stufe 1 ist nur dort belegt, wo dieser Lot selbst eine Spur schreibt; Client-Glocken (z. B. src/modules/antraege/repository.js:661) gehoeren zu anderen Lots."
  ]
 }

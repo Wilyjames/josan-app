@@ -1,7 +1,7 @@
 // S5, 25.12.2026 — ACHT FRAGEN, DIE WILY NOCH DANEBEN VERSTAND : das Auto, die Anwesenheit und die Abwesenden MEINES Teams, wer montags und freitags fehlt,
 // wer den letzten Leistungsnachweis geändert hat, doppelte Leistungsnachweise, die Positionen im LV. genau1225.js legt sie vor die Leser ; Recht und Quellen bleiben deren.
 // « Mein Team » ist dasselbe wie auf der Seite « Fahrzeuge meines Teams » (fuhrpark/teamDerWoche.js) : wer in der Woche auf denselben Baustellen steht wie ich. PUR.
-import { satz, zahlWort, zeitraum, wochenIn, beruehrt, einTag, plusTage, tagWort, tagVon, datum, zeitpunkt, txt, liste, lebt, einmal, spitze, schichtenIn, uhr, offenePostenMit } from "../werkzeug.js";
+import { verfMit } from "../../../werDaFrei1226.js"; import { satz, zahlWort, zeitraum, wochenIn, beruehrt, einTag, plusTage, tagWort, tagVon, datum, zeitpunkt, txt, liste, lebt, einmal, spitze, schichtenIn, uhr, offenePostenMit } from "../werkzeug.js";
 import { gleicherName } from "../../../../format.js";
 import { teamDerWoche } from "../../../../../modules/fuhrpark/teamDerWoche.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
@@ -15,7 +15,7 @@ const ich = (x) => { const a = (x.kontext && x.kontext.akte) || x.person || {}; 
 export const teamAm = (x, iso) => teamDerWoche({ weeks: x.weeks, ich: ich(x), jetzt: new Date(`${iso}T12:00:00`) });
 /** Wer selbst nicht im Plan steht, hat dort kein Team : gesagt, und dann die Antwort für alle. */
 const ohneTeam = (x, a) => (a && a.kopf ? { ...a, kopf: `${x.kontext && x.kontext.akte ? "Du stehst in dieser Woche nicht im Plan oder allein, darum gibt es dort kein Team von dir." : "Dein Konto ist mit keiner Mitarbeiter-Akte verbunden, darum kenne ich dein Team nicht. Die Verwaltung kann das eintragen."} Für alle: ${a.kopf}` } : a);
-const fehltAm = (x, z) => { const A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: x.q.maVerfuegbar || {}, mitarbeiter: x.leute, heute: `${z.von}T12:00:00` }); const fest = [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z));
+const fehltAm = (x, z) => { const A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: verfMit(x.q.maVerfuegbar, x.leute, z.von, z.bis), mitarbeiter: x.leute, heute: `${z.von}T12:00:00` }); const fest = [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z));
   return [...fest, ...x.q.antraege.filter((a) => lebt(a) && ["urlaub", "krank", "abwesend"].includes(a.typ) && ["beantragt", "eingereicht", "offen", "in_pruefung"].includes(txt(a.status)) && beruehrt(a.von, a.bis, z) && !fest.some((f) => derselbe({ id: a.maId || a.mitarbeiterId, name: a.name }, f.name, f.maId))).map((a) => ({ name: a.name, maId: a.maId || a.mitarbeiterId, von: a.von, bis: a.bis, offen: true, urlaub: a.typ === "urlaub" }))]; };
 
 function teamDa(x, L) {

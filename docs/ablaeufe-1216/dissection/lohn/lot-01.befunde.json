@@ -1150,7 +1150,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnbuchhaltung bucht den Abzug eines genehmigten Vorschusses.",
-    "beleg": "src/modules/antraege/repository.js:845"
+    "beleg": "src/modules/antraege/repository.js:847"
    },
    "erkennung": {
     "heute": "vorschussZielMonat src/modules/antraege/lohnAuditFix1208.js:21",

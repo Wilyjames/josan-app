@@ -13,6 +13,7 @@ import { hfAbdeckungAn } from "../../../../lib/hotfixAbdeckung1214.js";
 import { medizinAbonnieren, medizinStand } from "../../../verwaltung/medizinUrteil.js";
 import { useNachDemZeichnen } from "../../../../lib/nachDemZeichnen.js";
 import { dayDate, isoDay } from "../../../../lib/dates.js";
+import { werDaAbo, werDaNr } from "../../../../lib/verfuegbarkeit/wirksam1226.js";
 import { deckungAusAbdeckung } from "./modell.js";
 import { libellDazu } from "./LibellZeile.jsx";
 
@@ -30,11 +31,12 @@ export function PlanMitAbdeckung(p) {
   const hfAb = hfAbdeckungAn();
   const medTakt = useSyncExternalStore(hfAb ? medizinAbonnieren : keinAbo, hfAb ? medizinStand : nullTakt, hfAb ? medizinStand : nullTakt);
   const vwOk = !hfAb || !(vw && (vw.laedt || vw.lesefehler));
-  const quelle = useMemo(() => (void medTakt, vorgegeben ? null : () => abdeckung4Wochen(bedarfsprognose({
+  const daTakt = useSyncExternalStore(werDaAbo, werDaNr, werDaNr);   // « Wer ist da? » : une ligne change, la carte recompte
+  const quelle = useMemo(() => (void medTakt, void daTakt, vorgegeben ? null : () => abdeckung4Wochen(bedarfsprognose({
     weeks: Array.isArray(weeks) ? weeks : null, sd: sd || null, verf: verf || null, antraege: Array.isArray(antraege) ? antraege : null,
     schulungen: vwOk && vw && Array.isArray(vw.schulungen) ? vw.schulungen : null, maDokumente: vwOk && vw && Array.isArray(vw.maDokumente) ? vw.maDokumente : null,
     dokumentTypen: vwOk && vw && Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : null, qualis: Array.isArray(qualis) ? qualis : null, projekte: null, jetzt: new Date(), maFunktionen: (vw && vw.maFunktionen) || null,
-  }))), [vorgegeben, weeks, sd, verf, antraege, qualis, vw, medTakt, vwOk]);
+  }))), [vorgegeben, weeks, sd, verf, antraege, qualis, vw, medTakt, daTakt, vwOk]);
   const spaeter = useNachDemZeichnen(quelle);
   const abdeckung = vorgegeben ? p.abdeckung : spaeter;
   const d = deckungAusAbdeckung(abdeckung);

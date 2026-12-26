@@ -17,7 +17,7 @@ const planBild = (t) => (t.wert ? { ...t.wert.karte, um: uhrVon(t.um) }
 export function smartBild(teile = {}, { jetzt = Date.now() } = {}) {
   const { plan, nacht, entscheidungen, bericht } = teile || {}, laedt = [plan, nacht, entscheidungen, bericht].some((t) => t && t.stand === "laedt"), oben = plan ? planBild(plan) : null;
   const karten = [
-    nacht && (nacht.wert ? nachtKarte(nacht.wert.probe) : nacht.stand === "laedt" ? rechnetKarte("nacht") : nichtGelesenKarte("nacht", "Wochenplan")),
+    nacht && (nacht.wert ? nachtKarte(nacht.wert.probe, nacht.wert.mangel) : nacht.stand === "laedt" ? rechnetKarte("nacht") : nichtGelesenKarte("nacht", "Wochenplan")),
     entscheidungen && (entscheidungen.stand === "laedt" ? null : entscheidungKarte(entscheidungen.wert)),
     bericht && bericht.wert ? berichtKarte(bericht.wert.sicht, { fristen: bericht.wert.fristen, jetzt }) : null,
   ].filter(Boolean);
