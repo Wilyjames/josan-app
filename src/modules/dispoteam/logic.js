@@ -803,7 +803,7 @@ export function dtZielFaden(a) {
   if (!z) return null;
   if (z === "gruppe:dispo" || z === "team") return "team";
   if (z === "alle" || z === "sakra-kanal") return z;   // HOTFIX 21.11 : « sakra-kanal » = FIX.sakra (kommAnsicht.js) — le lien LN « Im Team öffnen » ouvre le fil Sakra
-  if (z.startsWith("g:") && z.length > 2) return z;
+  if ((z.startsWith("g:") && z.length > 2) || (z.startsWith("dm:") && z.length > 3)) return z;   // MA-1 26.12 : « dm:<adresse> » ist schon der Faden (zielZuFaden), nicht « dm:dm:… »
   if (z.startsWith("anf:") && z.length > 4) return z;   // 24.12 : la réponse à « Kannst du einspringen? » ouvre sa carte (panneau Anforderungen)
   return "dm:" + z;
 }

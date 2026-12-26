@@ -1,0 +1,26 @@
+// ============================================================
+//  VIER APPS · TEAM (MA-1, 26.12.2026 ; clé zwilling:vier_apps_1226, éteinte : rien ne change). Ce qui est pur : weiterTeam.js.
+//    <TeamAnkunft faden={cur} />                 mit welcher Sache man in Team ankommt, « Zurück zu … », und « In die Nachricht »
+//    <WeiterNachricht m={m} data={…} />          unter einer Nachricht : die Sache, von der sie spricht, in Smart, Wily und Zwilling
+// ============================================================
+import { tt } from "../../../i18n.js";
+import Ankunft from "../../../components/vierApps/Ankunft.jsx";
+import Weiter from "../../../components/vierApps/Weiter.jsx";
+import { reiseNachtragen } from "../../../lib/vierApps/reise.js";
+import { sacheWort } from "../../../lib/vierApps/sache.js";
+import { vierAppsAn } from "../../../lib/vierApps/schalter.js";
+import { sachenVon, stelleZeile } from "./weiterTeam.js";
+import { useReise } from "./weiterTeamHaken.js";
+import "./weiterTeam.css";
+
+export function TeamAnkunft({ faden = "", schreibt = false }) {
+  const r = useReise(); if (!r) return null;
+  return <div className="km-ankunft no-print" data-eintrag={stelleZeile(faden)}><Ankunft app="team">{() => (schreibt && !r.faden ? <div className="va-wahl"><button type="button" className="va-knopf" data-geste="weiter-in-nachricht" onClick={() => reiseNachtragen(r.nr, { faden, gelegt: false, satz: "", statt: null, wahl: null })}>{tt("In die Nachricht")}</button></div> : null)}</Ankunft></div>;
+}
+
+export function WeiterNachricht({ m, data = null, vorher = null }) {
+  if (!vierAppsAn()) return null; const l = sachenVon(m, { data });
+  return l.map((s) => <div key={`${s.art} ${s.id} ${s.name}`} className="km-weiter"><b>{sacheWort(s)}</b><Weiter von="team" sache={s} vorher={vorher} /></div>);
+}
+/** Die Person oder die Baustelle, deren Chat offen ist. */
+export function WeiterChat({ sache, faden }) { return vierAppsAn() && sache && sache.name ? <div className="km-weiter-chat" data-eintrag={stelleZeile(faden)}><Weiter von="team" sache={sache} /></div> : null; }

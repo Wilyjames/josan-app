@@ -1,0 +1,13 @@
+/* 26.12.2026 · VIER APPS in Team (MA-1). Die Knöpfe selbst : components/vierApps/vierApps.css. */
+.km-ankunft{position:relative}
+.km-ankunft+#komm-maquette.teamapp{margin-top:12px}
+html[data-komm-voll] .km-ankunft{padding:12px 16px}
+html[data-komm-voll] .km-ankunft+#komm-maquette.teamapp{margin-top:0}
+.km-ankunft .va-an{margin:0}
+#komm-maquette.teamapp .km-weiter{margin:6px 0 0;padding:10px 14px 8px;border-top:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
+#komm-maquette.teamapp .km-weiter:has(>b:only-child){display:none}
+#komm-maquette.teamapp .km-weiter>b{display:block;font-size:13.5px;line-height:20px;font-weight:600;color:var(--tinte);overflow-wrap:anywhere}
+#komm-maquette.teamapp .km-weiter .va{margin-top:6px}
+#komm-maquette.teamapp .km-weiter .va-wort{flex:1 0 100%}
+#komm-maquette.teamapp .bub>.km-weiter{margin:8px 0 0;padding:8px 0 2px}
+#komm-maquette.teamapp .km-weiter-chat .va{margin:0;padding:8px 16px;border-bottom:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
