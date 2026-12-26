@@ -66,3 +66,8 @@ export const wagenKlar = (s) => s.replace(/(^|[\s,(])(kasten(?:wagen)?|kleinwag(
 export const mundart = (s) => MUND.reduce((x, [re, z]) => x.replace(re, z), LAUT.reduce((x, [re, z]) => x.replace(re, z), s));
 /** Der ganze Satz in Schriftdeutsch. */
 export function schriftdeutsch(roh, jetzt, zurueck = false) { const s = wagenKlar(mundart(String(roh || "").replace(/\s+/gu, " ").trim())); return zahlen(tageKlar(s, jetzt, zurueck)).replace(/(\d) (?:euro|€) (\d\d)(?!\d)/giu, "$1,$2 Euro").replace(/\s+/gu, " "); }
+/** Straße, Nummer und Ort, auch klein geschrieben und mit der Nummer als Wort : « übungsgasse neun in testdorf, änders bitte » → « Übungsgasse 9, Testdorf » (Z0 26.12). */
+export function adresseIm(roh) {
+  const m = /(?:^|[^\p{L}])((?:\p{L}+(?:straße|strasse|str\.?|weg|allee|platz|gasse|ring|damm|ufer|hof)|(?!(?:auf|in|die|der|zur|neue|jetzt)\s)\p{L}{3,}\s+(?:straße|strasse|str\.?|weg|allee|platz|gasse|ring|damm|ufer|hof))\s+\d+(?:\s?[a-z](?!\p{L}))?)(?:(?:\s+in\s+|\s*,\s*(?:in\s+)?)(?!(?:änder|bitte|trag|das|ab|jetzt|rechnung|sti?mmt)\p{L}*)((?:\d{5}\s+)?\p{L}{3,}))?/iu.exec(zahlen(String(roh == null ? "" : roh)));
+  const gross = (x) => x.replace(/(^|\s)(\p{Ll})/gu, (_, v, b) => `${v}${b.toUpperCase()}`); return m ? `${gross(m[1].replace(/\s+\d.*$/u, ""))} ${/\d.*$/u.exec(m[1])[0]}${m[2] ? `, ${gross(m[2])}` : ""}` : "";
+}

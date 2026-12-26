@@ -23,7 +23,9 @@ const amEnde = (x) => { const W = String(x.f.roh || x.f.text || "").toLowerCase(
 /** « signalhörner, wie viele sind draußen » : auch ein Wort, das kein Artikel ist, wird gesagt, sonst fragt Wily nach etwas ganz anderem (Z1 25.12). */
 const NIE_ARTIKEL = /^(?:davon|noch|schon|grad|gerade|denn|jetzt|aktuell|stück|artikel|sachen|teile|positionen|material|geräte?|leute|personen|baustellen|wochen|tage|von|sind|haben|die|der|das|es)$/iu;
 const vieleWort = (x) => { const r = txt(x.f.roh); const m = /wie\s*viele?\s+(\p{L}{4,}(?:\s+\p{L}{4,})?)\s+(?:sind|sin|san|haben|ham|hat|liegen)(?!\p{L})/iu.exec(r) || /(?:^|\s)(\p{L}{4,}),?\s+wie\s*viele?(?!\p{L})/iu.exec(r); return m && !m[1].split(/\s+/u).some((w) => NIE_ARTIKEL.test(w)) ? m[1] : ""; };
-export const gesagt = (x) => txt((/〔([^〕]*)〕/.exec(x.f.text) || [])[1]) || txt(x.f.artikel) || amEnde(x) || vieleWort(x);
+/** « die ganzen Funkgeräte hin » : der Artikel ist « Funkgeräte » (Z0 26.12). */
+const nurDing = (w) => txt(w).replace(/^(?:(?:die|der|das|den|unsere?[nrs]?|ganzen?|vielen?|restlichen?|neuen?|alten?|anderen?|übrigen?)\s+)+/iu, "").replace(/\s+(?:hin|hingekommen|geblieben|abgeblieben|gerade|grad|jetzt|denn|eigentlich|alle)$/iu, "") || txt(w);
+export const gesagt = (x) => nurDing(txt((/〔([^〕]*)〕/.exec(x.f.text) || [])[1]) || txt(x.f.artikel) || amEnde(x) || vieleWort(x));
 /** Was draußen ist, mit dem Tag der ältesten offenen Ausgabe und dem Ende der Baustelle im Plan. */
 const draussen = (x) => offeneRueckgaben(inventar(x), liste(x.q.material.bewegungen), x.weeks, x.jetzt, liste(x.q.material.rueckgaben)).filter((r) => r.menge > 0 && istOrt(x, r.baustelle === "—" ? "" : r.baustelle));
 const wo = (r) => (r.baustelle && r.baustelle !== "—" ? r.baustelle : "ohne Baustelle"), einheit = (x, r) => txt((inventar(x).find((a) => a.id === r.artikelId) || {}).einheit);
