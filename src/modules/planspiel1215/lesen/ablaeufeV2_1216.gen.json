@@ -52919,64 +52919,6 @@
       "art": "klick"
      },
      "quelle": "scanner"
-    },
-    {
-     "nr": 3,
-     "titel": "Files: Lauf",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Files: Lauf"
-      }
-     ],
-     "profil": "verwaltung",
-     "auch": [
-      "teamleiter",
-      "einsatzleiter",
-      "lnb",
-      "kraftstoff",
-      "fuhrpark",
-      "lohn"
-     ],
-     "gesteId": "scan.src/lib/files.js:442",
-     "geste": "src/lib/files.js:442",
-     "schirm": "src/modules/dispoteam/components/DispoTeamPanel.jsx:463",
-     "bereich": "dateien",
-     "recht": "chemin du fichier",
-     "rechtZeile": "src/lib/roles.js:1338",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    },
-    {
-     "nr": 4,
-     "titel": "Files: Lauf",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Files: Lauf"
-      }
-     ],
-     "profil": "verwaltung",
-     "auch": [
-      "teamleiter",
-      "einsatzleiter",
-      "lnb",
-      "kraftstoff",
-      "fuhrpark",
-      "lohn"
-     ],
-     "gesteId": "scan.src/lib/files.js:532",
-     "geste": "src/lib/files.js:532",
-     "schirm": "src/modules/dispoteam/components/DispoTeamPanel.jsx:463",
-     "bereich": "dateien",
-     "recht": "chemin du fichier",
-     "rechtZeile": "src/lib/roles.js:1338",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
     }
    ]
   },
