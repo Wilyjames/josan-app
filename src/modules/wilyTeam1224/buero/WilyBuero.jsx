@@ -16,12 +16,14 @@ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { ctxBauen } from "../../wilyPlattform1224/ctx.js";
 import { stadtTuer } from "../../wilyPlattform1224/stadtTuer.js";
 import WilyFaden from "../WilyFaden.jsx";
+import { wilyAllesAn } from "../schalter.js";
 import Werkbank, { Links } from "./Werkbank.jsx";
 import { bueroFragen } from "./fragen.js";
 import { halterFuer } from "./gespraech.js";
+import Leiste from "./Leiste.jsx";
 import { endroitsFuer, linksFuer } from "./metier.js";
 import { zielDer } from "./ziel.js";
-import "./buero.css";
+import "./buero.css"; import "./alles.css";
 
 export const WER_BUERO = "Ich bin Wily. Frag mich, oder sag mir, was ich tun soll.";
 const BREIT_REM = 60;
@@ -53,13 +55,14 @@ function useBreit(ref) {
 export default function WilyBuero({ wily, onZurueck }) {
   const { type: Feld, props } = wily, kontext = props.kontext || {}, drole = kontext.drole || null, name = (kontext.person && kontext.person.name) || "";
   const [nein, setNein] = useState(false), ctx = ctxBauen({ props }), jetzt = useRef(ctx); jetzt.current = ctx;
-  const ort = useRef(null), breit = useBreit(ort), stelle = useRef(null), halter = halterFuer(kontext.kontoId || drole), [vorher] = useState(() => halter.faden().filter((x) => !x.briefing && !x.beginnt));
+  const ort = useRef(null), breit = useBreit(ort), stelle = useRef(null), ziehe = useRef(null), [alles] = useState(wilyAllesAn), halter = halterFuer(kontext.kontoId || drole), [vorher] = useState(() => halter.faden().filter((x) => !x.briefing && !x.beginnt));
   const zeigen = useCallback((ziel) => setNein(!stadtTuer(jetzt.current, ziel)), []);
   const geh = useCallback((ziel) => { if (ziel) { zeigen(ziel); return; } teilSetzen(UEBERBLICK); const t = jetzt.current.tueren; if (t && t.gehZu) t.gehZu({ view: "mein_zwilling" }); }, [zeigen]);
-  const links = linksFuer(drole), bank = breit === null ? null : <Werkbank props={props} stelle={stelle} halter={halter} links={links} geh={geh} />;
+  useEffect(() => { const w = document.documentElement; if (!alles || breit === null) return undefined; w.setAttribute("data-wily-team", breit ? "breit" : "schmal"); return () => w.removeAttribute("data-wily-team"); }, [alles, breit]);   // die Karte « Ersatzplan für … » (zwillingNacht/Sofort.jsx) weicht dem Feld aus : alles.css
+  const links = linksFuer(drole), bank = breit === null ? null : <Werkbank props={props} stelle={stelle} ziehe={alles ? ziehe : null} halter={halter} links={links} geh={geh} />;
   const buero = {
-    unter: berufFuer(drole), wer: WER_BUERO, fragen: bueroFragen(drole), stadt: breit ? null : bank, stelle, weiter: vorher.length > 0, bekannt: vorher.length ? vorher[vorher.length - 1].id : null,
-    leiste: (start) => <><button type="button" className="wtb-ort" data-anker="team.wily.start" onClick={start}><LinienIcon name="stern" size={16} />{tt(breit ? "Beispiele" : "Übersicht")}</button>{breit ? null : <Links l={links.slice(0, 1)} geh={geh} />}</>,
+    unter: berufFuer(drole), wer: WER_BUERO, fragen: bueroFragen(drole), stadt: breit ? null : bank, stelle, alles, ziehe, weiter: vorher.length > 0, bekannt: vorher.length ? vorher[vorher.length - 1].id : null,
+    leiste: (start, reiter, wechsle) => alles ? <Leiste reiter={reiter} wechsle={wechsle} breit={breit} /> : <><button type="button" className="wtb-ort" data-anker="team.wily.start" onClick={start}><LinienIcon name="stern" size={16} />{tt(breit ? "Beispiele" : "Übersicht")}</button>{breit ? null : <Links l={links.slice(0, 1)} geh={geh} />}</>,
     stadtKnopf: (antwort) => <button type="button" className="wtm-glas wtb-knopf" data-anker="team.wily.zwilling" title={tt("Im Digitalen Zwilling zeigen")} aria-label={tt("Im Digitalen Zwilling zeigen")} onClick={() => zeigen(zielDer(antwort))}><Stadt /><span>{tt("Im Digitalen Zwilling zeigen")}</span></button>,
   };
   return (
