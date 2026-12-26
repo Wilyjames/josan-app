@@ -84,3 +84,7 @@ describe("die Aufgabe", () => {
     expect(schickDas("Schick das an den Fuhrpark", [{ f }], k, g).satz).toMatch(/^Frag die /u); expect(dasWeiter({ saetze: [] })).toBe(null);
   });
 });
+it("Z1 26.12 : ein Bedarf hängt an seinem Artikel, nie nur am selben Ort", async () => {
+  const { sacheAus } = await import("../aufgabeSache1225.js"), { dienstVon } = await import("../../../lib/zwilling/loesen/vertrag.js"), d = { id: "nichterhalten:s#m2", name: "Arvid Brachfeld", grund: "Schutzhelm ist nicht bereit" }, z = [{ ursache: "material", dinge: [d], text: "Material für eine Schicht ist nicht bereit Musterstadt Gbf Schutzhelm" }], an = dienstVon("material", [d]);
+  expect(sacheAus("Bedarf für Musterstadt Gbf: 20 Absperrgitter", an, z)).toEqual([]); expect(sacheAus("Bedarf für Musterstadt Gbf: 2 Schutzhelme", an, z)).toHaveLength(1);
+});

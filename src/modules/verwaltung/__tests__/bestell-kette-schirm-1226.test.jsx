@@ -6,4 +6,4 @@ it("drei Schritte in ihrer Reihenfolge, nur was eingetragen ist, ist erledigt", 
   expect(da(v)).toBe("111"); expect(v).toMatch(/15\.12\.2026/u); expect(v).toMatch(/psa\.papier-rechnung/u); expect(v).toMatch(/psa\.papier-dazu-lieferschein/u); expect(v).not.toMatch(/psa\.papier-dazu-rechnung/u);
 });
 it("wer nur liest, sieht den Stand und das Papier, aber keinen Knopf zum Ändern", () => { const v = zeig({ ...B, papiere: [{ art: "lieferschein", dateiId: "d1", am: "2026-12-16T09:00:00.000Z" }] }); expect(v).toMatch(/psa\.papier-lieferschein/u); expect(v).not.toMatch(/papier-dazu|psa\.bestellt"|✕|type="file"/u); });
-it("am Telefon ist jeder Knopf groß genug für den Finger", () => { const c = readFileSync(new URL("../components/bestellKette1226.css", import.meta.url), "utf8"); expect(c).toMatch(/max-width: 620px[\s\S]*\.bk-s button \{ min-height: 44px; min-width: 44px; \}/u); });
+it("am Telefon ist jeder Knopf groß genug für den Finger", () => { const c = readFileSync(new URL("../components/bestellKette1226.css", import.meta.url), "utf8"); expect(c).toMatch(/max-width: 620px[\s\S]*\.bkette-s button \{ min-height: 44px; min-width: 44px; \}/u); });

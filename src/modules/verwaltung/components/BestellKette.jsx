@@ -6,13 +6,13 @@ export default function BestellKette({ b, darf = false, onOeffnen, onDazu, onWeg
   const kommt = async (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || !art) return; setLaeuft(art); try { await onDazu(b, art, f); } finally { setLaeuft(""); } };
   const weg = async (p) => { const a = await frage({ titel: tt("Papier entfernen: Grund ist Pflicht"), text: [tt(PAPIER_NAME[p.art]), name].filter(Boolean).join(" · "), gefahr: true, eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Entfernen") }); if (a && a.ok && String(a.text || "").trim()) await onWeg(b, p, String(a.text).trim()); };
   return (
-    <ol className="bk" data-anker="psa.bestellkette" aria-label={tt("Stand der Bestellung")}>
+    <ol className="bkette" data-anker="psa.bestellkette" aria-label={tt("Stand der Bestellung")}>
       {bestellKette(b).map((s) => (
-        <li key={s.id} className={"bk-s" + (s.da ? " da" : "")} data-schritt={s.id} data-da={s.da ? "1" : "0"}>
-          <span className="bk-p" aria-hidden="true">{s.da ? "✓" : ""}</span>
-          <span className="bk-t"><b>{tt(s.name)}</b>{s.text && <small>{tt(s.text)}</small>}</span>
+        <li key={s.id} className={"bkette-s" + (s.da ? " da" : "")} data-schritt={s.id} data-da={s.da ? "1" : "0"}>
+          <span className="bkette-p" aria-hidden="true">{s.da ? "✓" : ""}</span>
+          <span className="bkette-t"><b>{tt(s.name)}</b>{s.text && <small>{tt(s.text)}</small>}</span>
           {s.papiere.map((p) => (
-            <span key={p.dateiId} className="bk-d no-print">
+            <span key={p.dateiId} className="bkette-d no-print">
               <button type="button" className="btn-ghost sm" onClick={() => onOeffnen(p)} data-anker={"psa.papier-" + p.art}>📎 {tt(PAPIER_NAME[p.art])}</button>
               {darf && <button type="button" className="linkbtn" aria-label={`${tt(PAPIER_NAME[p.art])} ${tt("Entfernen")}`} onClick={() => weg(p)}>✕</button>}
             </span>))}
