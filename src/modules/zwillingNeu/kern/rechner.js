@@ -26,7 +26,7 @@ import { HAEUSER, TAKT } from "./umfang.js";
 const klar = (x) => { try { return structuredClone(x); } catch { return JSON.parse(JSON.stringify(x)); } };
 
 /** Ce que tout calcul de l'app demande dans le Worker : clés, personne, prêt, droits, sonnettes. */
-function einrichten({ profil, karte, akteur, geliehen, gelesen = null, vorrat, senden }) {
+export function einrichten({ profil, karte, akteur, geliehen, gelesen = null, vorrat, senden }) {
   const leihe = (l) => leihen(l, { client: queryClient, speicher: localStorage }), schicken = (x) => { try { senden(x); } catch { senden(klar(x)); } };
   // le profil de la session, comme la racine de l'app (useRechteStand) : sans lui, ce que le serveur a retiré du dossier passerait pour « en ordre »
   // K7 : die kleinen Lesungen desselben Augenblicks gehen zusammen hinaus (buendel.js) ; aufgehoben wird hier nichts, das tut nur das Lesefenster unten

@@ -53,6 +53,9 @@ function meins(s0, namen, jetzt) {
   if (/^(?:schreib|sag|schick|frag|weise|problem|mein\s+anliegen|unfall|melde|erinnere)[^:]{0,60}:\s/iu.test(s0)) return null;   // eine fertige Bitte bleibt
   const s = s0.replace(/^(\p{L}+\s+(?:(?:mal|bitte|dem|der|den|an)\s+){0,3})(\p{Ll}{3,})(?=\s)/u, (g, a, n) => (wer(n, namen) ? `${a}${gross(n)}` : g));
   let m; if ((m = new RegExp(`^(?:bitte\\s+)?(?:schreib|sag|schick)\\p{L}*\\s+${FUELL}*(?:(?:dem|der|den|an)\\s+)*(\\p{Lu}\\p{Ll}+(?:\\s+(?!Bescheid)\\p{Lu}[\\p{L}-]+)?)(?:\\s+[Bb]escheid)?\\s*,?\\s+${FUELL}*(dass\\s+(?:ich|wir|es|der|die|das)\\s+.{3,})$`, "u").exec(s.replace(/^\p{Lu}/u, KLEIN))) && !ABT.test(m[1]) && wer(m[1], namen) && !/\sund\s/iu.test(m[2])) return `Schreib ${m[1]}: ${hauptsatz(/^dass\s+(?:ich|wir)\s/u.test(m[2]) ? m[2].replace(/\bsein(e[nmrs]?)\b/gu, "dein$1") : m[2])}`;
+  if (/\b(?:baustelle|schicht|einsatz|sperrung)\b/iu.test(s) && /\b(?:abgesagt|ausgefallen|gestrichen|abgeblasen)\b/iu.test(s) && /\bwas\s+(?:mach|tu|soll|muss|jetzt|nun)/iu.test(s)) return `Schreib der Disposition: ${gross(s.replace(/\?+$/u, ""))}?`;   // « die Baustelle morgen ist abgesagt, was mach ich »
+  //  MA-3b 26.12 : « bestätige schich am 28 » (ohne Punkt nahm die Karte den nächsten Dienst)
+  if ((m = /^((?:bestätig\p{L}*|schicht\s+bestätigen)\b.*?)\s+am\s+(\d{1,2})\.?$/iu.exec(s)) && +m[2] > 0 && +m[2] < 32) return `Bestätige meine Schicht am ${anzeigeTag(tagImMonat(+m[2], jetzt))}`;
   //  « gestern sieben bis drei eingetragen, war aber bis halb fünf da » : die zweite Zeit gilt
   if ((m = /\b(?:eingetragen|gemeldet|gestempelt|aufgeschrieben)\b[\s,]*(?:ich\s+)?(?:war|waren|ging|hab\p{L}*|bin)\s+(?:es\s+|ich\s+|wir\s+)?aber\s+bis\s+((?:viertel\s+|halb\s+|dreiviertel\s+)?(?:vor\s+|nach\s+)?(?:\d{1,2}(?:[:.]\d{2})?|\p{L}+))(?=\s|$)/iu.exec(s)) && !/\bpause\b/iu.test(s)) { const u = uhrAus(` um ${m[1]} `), H = u ? Number(u.split(":")[0]) : 0; if (u) return zeitMit(`Melde meine Ist-Zeiten ${/\bvorgestern\b/iu.test(s) ? "vorgestern" : /\bgestern\b/iu.test(s) ? "gestern" : "heute"} bis ${String(H < 9 && !/\bnacht/iu.test(s) ? H + 12 : H).padStart(2, "0")}:${u.split(":")[1] || "00"} Uhr`, s); }
   //  Unterschreiben : was nicht stimmt, klärt das Büro ; wenn ein anderer nicht unterschreibt, erfährt es das Büro
@@ -211,6 +214,8 @@ function leiter(s, { namen, jetzt }) {
   if ((m = /^(?:die\s+)?aufgabe\s+(?:(?:mit|zu|für|wegen)\s+(?:de[nmr]\s+)?)?([^„“"]{3,40}?)\s+(?:hat\s+sich\s+erledigt|ist\s+(?:erledigt|fertig|durch))(?:[,\s]+(?:die\s+)?(?:kann|darf)\s+(?:jetzt\s+)?(?:weg|raus|zu))?$/iu.exec(s))) return `Markier die Aufgabe „${gross(m[1].replace(/(e[lr])n$/iu, "$1"))}“ als erledigt`;
   //  « meine Karre springt nicht an, steht im Hof noch was für morgen früh »
   if (/\b(?:karre|auto|wagen|bus|kombi|kiste)\s+(?:springt\s+nicht\s+an|ist\s+kaputt|streikt|tut\s+nicht|fährt\s+nicht)\b/iu.test(s) && /\b(?:steht|gibt\s+es|gibts|habt\s+ihr|haben\s+wir|ist)\b.*\b(?:noch\s+)?(?:was|eins|einer|etwas|ein\s+anderes|ein\s+auto|ersatz\p{L}*)\b/iu.test(s)) return an("dem Fuhrpark", s, null);
+  //  « krieg ich heute früher frei » : das entscheidet die Einsatzleitung
+  if (/^(?:krieg|bekomm|kann|darf|könnt|dürft)\p{L}*\s+ich\s.*\b(?:früher|eher|zeitiger)\s+(?:frei|gehen|weg|heim|nach\s+hause|los|raus|schluss|feierabend)(?!\p{L})/iu.test(s)) return an("der Einsatzleitung", s.replace(/\?+$/u, ""), null);
   //  Ein Ersatzauto holt der Fuhrpark, ein Zimmer die Unterkunft
   if (!/^(?:wo|wer|wann|wie|was|welche\p{L}*|gibt|haben|ist|hat)\b|\?$/iu.test(s) && !/:\s|\b(?:keiner|niemand)\s+mehr\b|\b(?:ist|steht)\s+(?:schon\s+)?(?:da|bereit)\b/iu.test(s)) {
     if (/\b(?:ersatz|leih|miet)(?:auto|wagen|bus|fahrzeug|kombi|sprinter)\b/iu.test(s) && /\b(?:brauch\p{L}*|kaputt|steht|defekt|liegen\p{L}*|streikt|benötig\p{L}*|her)\b/iu.test(s)) return an("dem Fuhrpark", s, null);
@@ -218,23 +223,52 @@ function leiter(s, { namen, jetzt }) {
   }
   return null;
 }
+/** « bis sechs, quatsch, bis halb sieben » : das Erste ist zurückgenommen. */
+const NEIN_DOCH = "[,\\s]+(?:(?:ach|äh|ähm|oh|ne|nee|nein|nö|halt|moment|warte|quatsch|falsch|sorry|doch|besser|lieber|sondern|mein(?:e|te)?|ich)[,\\s]+)+(?:bis\\s+)?(?:zum\\s+)?";
 /** Was der Satz nebenbei sagt und keine Karte tragen muss : der Ort des Staus, der Ort der Hochzeit, die alte Größe, « bis zum Ersten » vor dem Vorschuss, woher das Papier kommt. Die Wache der Karten (kartenWache.js) sucht es sonst vergeblich. */
 export function nebensache(roh, titel = "") {
   let s = String(roh || ""); const T = KLEIN(titel);
   if (/verspätung/u.test(T)) s = s.replace(/(\bstau)\s+(?:(?:kurz|direkt|noch)\s+)*(?:vor|bei|in|hinter|nach|auf|an)\s+(?:der\s+|dem\s+)?\p{L}+/iu, "$1");
   if (/urlaub/u.test(T)) s = s.replace(/(\b(?:heiratet|heiraten|hochzeit|taufe|feier\p{L}*|geburtstag|zieht\s+um|umzug)\b)\s+in\s+\p{L}+/iu, "$1").replace(/\b(?:mein\p{L}*|unser\p{L}*)\s+(?:schwester|bruder|cousine?|tochter|sohn|kumpel|freund(?:in)?|mutter|vater|opa|oma)\s+(?=heiratet|hat\b|feiert|zieht)/iu, "");
   if (/anliegen/u.test(T) && /größer|kleiner/iu.test(s)) s = s.replace(/\b(?:hab\p{L}*|trag\p{L}*|größe)\s+\d{2}\b(?=.*\b(?:größer|kleiner)\b)/iu, "");
+  if (/urlaub|ist-zeit/u.test(T)) s = s.replace(new RegExp(`\\bbis\\s+(?:zum\\s+)?(?:halb\\s+)?(?:\\p{L}+|\\d{1,2}(?::\\d{2})?\\.?)(\\s+(?:${MONATE.join("|")}|uhr))?${NEIN_DOCH}((?:halb\\s+)?(?:\\p{L}+|\\d{1,2}(?::\\d{2})?\\.?))`, "iu"), (g, mo, neu) => `bis ${neu}${/uhr|^$/iu.test((mo || "").trim()) ? "" : mo}`);
   if (/vorschuss/u.test(T)) s = s.replace(/\b(?:und\s+)?bis\s+(?:zum\s+)?(?:ersten|monatsanfang|monatsende|nächsten\s+(?:ersten|lohn))\b(?:\s+ist\s+(?:es\s+)?noch\s+lang)?/iu, "");
+  //  MA-3b 26.12 : « von achte bis um sechse », « in der ersten Februarwoche », « zwanzig Hinweise », « der Mannschaft » : die Karte trägt es, nur mit anderen Worten
+  if (/ist-zeit/u.test(T)) s = s.replace(/\b(von|bis|um)\s+(?:um\s+)?(eins|zwei|drei|vier|fünf|sechs|sieb(?:en)?|acht|neun|zehn|elf|zwölf)e(?!\p{L})/giu, (g, a, z) => `${a} ${/^sieb/iu.test(z) ? "sieben" : z}`);
+  if (/urlaub/u.test(T)) s = s.replace(new RegExp(`\\bin\\s+der\\s+(?:ersten|zweiten|dritten|vierten|letzten)\\s+(?:${MONATE.join("|")})-?woche\\b`, "iu"), "");
+  if (/glocke leeren/u.test(T)) s = s.replace(/(?:^|\s)(?:\d{1,3}|\p{L}*(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwanzig|dreißig|ßig|zig|hundert))\s+(?=(?:hinweise?|meldungen|benachrichtigungen|nachrichten|neue|ungelesene)(?!\p{L}))/giu, " ").replace(/\bleuchtet\b/iu, "");
+  if (/nicht stören/u.test(T)) s = s.replace(/\bheute?\s+nacht\b/iu, "");
+  if (/an dein team/u.test(T) && !/\bund\s+(?:sag|meld|schreib|frag)/iu.test(s)) s = s.replace(/\b(?:an\s+)?(?:der\s+|die\s+)?(?:ganzen?\s+)?(?:mannschaft|truppe)\b/iu, "meinem Team").replace(/\b(?:an\s+)?allen?\s+(?:kollegen\s+(?:im\s+)?team|(?:(?:kollegen|leuten?|jungs)\s+)?(?:aus|in|von|im|vom)\s+(?:der\s+|meiner\s+|unserer\s+)?(?:schicht|trupp|truppe|kolonne|team))\b/iu, "meinem Team");
   if (/das machst du selbst/u.test(T)) s = s.replace(/\bbetriebsarzt\p{L}*/iu, "");
   s = s.replace(/\s+/gu, " ").trim(); return s || String(roh || "");
 }
 const GRUND = /\b(?:weil|wegen)\s+(?:der|die|das|dem|den|ich|wir|es)?\s*.{4,}$/iu;
 /** Neue Zeiten mit einem Grund : die Karte trägt den Grund nicht, Wily sagt es. */
 const zeitMit = (satz, s) => { const g = GRUND.exec(s); return g ? { kopf: `${gross(satz.replace(/^Melde meine Ist-Zeiten /u, ""))}, habe ich verstanden.`, mehr: ["Der Grund steht nicht auf der Karte. Du kannst ihn dem Büro schreiben."], frage: "Was soll ich tun?", chips: [chip("Zeit melden", satz), chip("Grund dem Büro schreiben", `Schreib der Disposition: ${gross(s)}`)] } : satz; };
+/** Was das Gegenteil bedeuten würde (vierte fremde Liste, 26.12.) : der Versprecher bei einem Zeitraum, « ohne Enno », « die Bank bleibt », der Schein nach dem Arzt, « nicht aufgetaucht ». */
+function gegenteil(s, { drole, namen, jetzt }) {
+  let m; const k = KLEIN(s), monat = `(?:\\s+(?:${MONATE.join("|")}))?`;
+  if (!drole && /\b(?:urlaub|frei)\b/u.test(k) && (m = new RegExp(`\\bvo[mn]\\s+(\\p{L}+ten|\\d{1,2}\\.)(${monat})\\s+bis\\s+(?:zum\\s+)?(?:\\p{L}+ten|\\d{1,2}\\.)(${monat})${NEIN_DOCH}(\\p{L}+ten|\\d{1,2}\\.?)(${monat})(?:\\s+bitte)?$`, "iu").exec(s))) {
+    const n = (w) => (/^\d/u.test(w) ? parseInt(w, 10) : ORDNUNG(w)), mo = (w) => MONATE.indexOf(KLEIN(w).trim()) + 1, a = n(m[1]), b = n(m[4]), mb = mo(m[5]) || mo(m[3]) || mo(m[2]), ma = mo(m[2]) || mb, z = (x) => String(x).padStart(2, "0"); if (a && b && ma) return `Ich möchte Urlaub vom ${z(a)}.${z(ma)}. bis ${z(b)}.${z(mb)}.`; }
+  const H = `(?:halb\\s+)?${STD}`;
+  if (!drole && (m = new RegExp(`(?:^|\\s)(heute|gestern)\\s(?:.*\\s)?bis\\s+${H}(?:\\s+uhr)?${NEIN_DOCH}(halb\\s+)?${STD}(?:\\s+uhr)?(?=\\s|$)`, "iu").exec(s)) && /\b(?:trag|gearbeitet|draußen|gemacht|da|geschafft|notier\p{L}*|schreib)\b/u.test(k) && !new RegExp(`(?:^|\\s)${STD}\\s+(?:uhr\\s+)?bis\\s`, "iu").test(s)) {
+    const [h, min] = uhr(m[4]).split(":").map(Number), v = m[3] ? h * 60 - 30 : h * 60 + (min || 0), abend = v < 12 * 60 && !/\b(?:früh|morgens|nachts|nacht)\b/u.test(k) ? v + 720 : v; return `Ich habe ${KLEIN(m[1])} bis ${Math.floor(abend / 60)}:${String(abend % 60).padStart(2, "0")} Uhr gearbeitet`; }
+  if (!drole && /\b(?:umgezogen|umzug|neue\s+(?:adresse|anschrift))\b/u.test(k) && /\b(?:bank|konto|iban)\p{L}*\s+(?:\p{L}+\s+){0,3}(?:gleich|bleibt|selbe|dieselbe|alt|nicht)\b/u.test(k)) return `Mein Anliegen: ${gross(s)}`;
+  if (!drole && /\b(?:arzt|krank\p{L}*|attest)(?!\p{L})/u.test(k) && /\b(?:schein|krankenschein|krankschreibung|attest|au)\b/u.test(k) && /\b(?:wo|wohin|wie)\b.*\b(?:schick\p{L}*|hin|abgeben|hochladen|lad\p{L}*|rein)(?!\p{L})/u.test(k) && s.length > 45 && !/^(?:ist|is|hat|kam|habt|war)\s/u.test(k)) { const b = new RegExp(`\\bbis\\s+(?:zum\\s+)?(${TAG})(?!\\p{L})`, "iu").exec(s); const v = /\bseit\s+gestern\b/u.test(k) ? `vom ${anzeigeTag(berlinTag(new Date(+jetzt - 864e5)))} ` : ""; return b ? `Mein Krankenschein gilt ${v}bis ${anzeigeTag(amTag(b[1], jetzt))}` : "Hier ist mein Krankenschein"; };
+  if (drole === "teamleiter") {
+    if ((m = /^(\p{L}+)\s+(?:ist|is)\s+(?:(heute|gestern)\s+)?(?:einfach\s+|gar\s+)?(?:nicht|nich|net)\s+(?:aufgetaucht|erschienen|gekommen)(?=[\s,])/iu.exec(s)) && wer(m[1], namen)) return `${wer(m[1], namen)} ist ${KLEIN(m[2] || "heute")} nicht gekommen`;
+    if (/^(?:plan\p{L}*|teil\p{L}*|setz\p{L}*)\s/u.test(k) && (m = /(?:^|\s)(?:ohne|außer|bloß\s+nicht|nur\s+nicht|aber\s+nicht)\s+(?:den\s+|die\s+|dem\s+)?(\p{L}+)$/iu.exec(s)) && wer(m[1], namen)) { const d = new RegExp(`(?:^|\\s)(${TAG})(?!\\p{L})`, "iu").exec(s); return `Weise der Einsatzleitung eine Aufgabe zu: ${gross(s)}, bis ${anzeigeTag(d ? amTag(d[1], jetzt) : berlinTag(jetzt))}`; }
+  }
+  return null;
+}
 export function ganzeSache(roh, { drole = null, namen = [], jetzt = new Date() } = {}) {
   const s0 = String(roh || "").replace(/\s+/gu, " ").trim().replace(/[.!]+$/u, "");
   //  « … und sag meinen Leuten noch nichts davon » : das ist keine Nachricht
   { const m = /^(.{8,}?)[,\s]+(?:und|aber)\s+(?:bitte\s+)?(?:sag|erzähl|verrat|schreib)\p{L}*\s+(?:.{2,30}?\s+)?(?:noch\s+(?:nichts|nix)(?:\s+davon)?|(?:nichts|nix)\s+davon)$/iu.exec(s0); if (m) return m[1].replace(/^((?:schick|sag|schreib|meld|gib)\p{L}*\s+(?:dem|der|den)\s+\p{L}+)\s+(?:bescheid\s+)?das(?=\s)/iu, "$1, dass"); }
+  //  MA-3b 26.12 : « sag Enno, ich bin am Tor, und frag ihn, ob er schon drin ist » : eine Nachricht mit beidem
+  if (!drole) { const m = /^(?:sag|schreib)\p{L}*\s+(?:dem\s+|der\s+)?(\p{Lu}\p{Ll}+)[,:]?\s+(?:dass\s+)?(.{4,}?)[,\s]+und\s+frag\p{L}*\s+(?:ihn|sie),?\s+ob\s+(?:er|sie)\s+(?:(.{3,}?)\s+)?(ist|hat|kommt|kann)$/iu.exec(s0); if (m && wer(m[1], namen)) return `Schreib ${m[1]}: ${gross(m[2])}. ${{ ist: "Bist", hat: "Hast", kommt: "Kommst", kann: "Kannst" }[KLEIN(m[4])]} du${m[3] ? ` ${m[3]}` : ""}?`; }
+  if (!drole) { const m = /^(?:sag|schreib)\p{L}*\s+(?:dem\s+|der\s+)?(\p{Lu}\p{Ll}+)\s*[,:]\s*((?:ich|wir)\s.{3,})$/u.exec(s0.replace(/^\p{Lu}/u, KLEIN)); if (m && wer(m[1], namen) && !ZWEITER.test(s0)) return `Schreib ${m[1]}: ${gross(m[2])}`; }   // « sag Enno, ich bin krank » : das erfährt Enno
   const s = s0; if (s.length < 8 || s.length > 260 || (ZWEITER.test(s) && !/(?:bericht|tagebuch)\b.*\bschreib\s+(?:da\s+|mal\s+|bitte\s+)*rein\b/iu.test(s))) return null;
+  const g = gegenteil(s, { drole, namen, jetzt }); if (g) return g;
   return drole ? beide(s, { drole }) || (drole === "teamleiter" ? leiter(s, { namen, jetzt }) : null) : meins(s, namen, jetzt) || beide(s, { drole });
 }

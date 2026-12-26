@@ -5,7 +5,7 @@
 //   · un lieu ou un nom abrégé devient le mot entier seulement si un seul mot de la maison commence ainsi : jamais deviné ;
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
-import { merk } from "./lauf1226.js";   // Z2 26.12
+import { kannPassen, satzAnfang } from "./anfang1226.js"; import { anlauf } from "./anlauf1226.js"; import { merk } from "./lauf1226.js";   // Z2 26.12
 import { wochenWort } from "./wochenWort1225.js";
 import { mitZeitstueck, nameMitZeit } from "./wissen/fragen/zeitStueck1225.js";
 import { katalogFest } from "./katalogWort1225.js"; import { freieFrage, eigeneFrage, geglaettet } from "./freieSaetze1225.js"; import { satzKern } from "./satzKern1225.js"; import { lohnKurzFrage } from "./gesprochenLohnKurz1224.js"; import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
@@ -422,7 +422,7 @@ export function nachRegeln(text, woerter = null, drole = null) {
   { const n = nebenFrage(text, woerter, drole); if (n && n.startsWith("⇢")) FEST = true; if (n) return n.startsWith("⇢") || n === text ? n : nachRegeln(n, woerter, drole); }   // S1 24.12 : die Sätze, die eine Antwort neben der Frage bekamen
   if (istSieben(drole)) { text = siebenWorte(text, woerter); const s7 = siebenFrage(text, woerter, drole, true); if (s7.startsWith("⇢")) return s7; }   // MA-2 : die kurzen und die vertippten Wörter der sieben Profile zuerst
   const roh = String(text == null ? "" : text), f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `;
-  if (drole) { const k = roh.replace(/[?!.\s]*$/, "").trim(), r = FREMDE.find(([re, , nur]) => (!nur || nur.includes(drole)) && re.test(k)); if (r) return k.replace(r[0], r[1]).replace(/\s+/g, " ").trim(); }
+  if (drole) { const k = roh.replace(/[?!.\s]*$/, "").trim(), ak = satzAnfang(k), r = FREMDE.find(([re, , nur]) => (!nur || nur.includes(drole)) && kannPassen(re, ak) && re.test(k)); if (r) return k.replace(r[0], r[1]).replace(/\s+/g, " ").trim(); }
   if (!(DEUTSCH.test(f) || KURZ.test(f)) || FREMD.test(f)) return siebenFrage(roh, woerter, drole);
   const orte = (woerter && woerter.baustellen) || [], leute = (woerter && woerter.personen) || [];
   let vor = "";
@@ -438,7 +438,8 @@ export function nachRegeln(text, woerter = null, drole = null) {
   satz = satz.replace(/\bwie viel (?=(?:stunden|leute|schichten|personen|autos|fahrzeuge|rechnungen|baustellen|mitarbeiter|kollegen)\b)/i, "wie viele ");
   if (drole) satz = satz.replace(/^\s*ich bin [^.!?]{2,60}[.!]\s+(?=\S)/i, "").replace(/^\s*und (?=(?:was|wie viel|wie hoch|wann|wo|warum|welche[rsn]?) \S+ \S)/i, "");   // qui le dit ne change aucun droit : le profil vient de la connexion
   satz = satz.replace(/\b(der|den|dem|das) (\d{2,4})er(?=\s|$|[?!.,])/giu, "$1 $2");   // « der 103er » : das Auto mit der 103 im Kennzeichen
-  const ende = /[?!.\s]*$/.exec(satz)[0], kern = satz.slice(0, satz.length - ende.length);
-  for (const [re, neu, nur, stelle] of drole ? [...MEHR, ...TELEFON, ...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || (typeof stelle === "function" ? stelle(re.exec(kern).slice(1).find((g) => g) || "", { orte, leute, ist: istLeute }) : istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute)))) { FEST = true; const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); if (/^⇢zw-f[14]\b/.test(f) && istSieben(drole) && zwillingDazu(kern)) { const s = siebenFrage(satz, woerter, drole); if (EIGENE_LISTE.test(s)) return s; } return f.startsWith("⇢") ? (GESTERN.test(kern) && WOCHENTAG.test(f) ? `${f} war` : f) : `${f}?`; }
+  const ende = /[?!.\s]*$/.exec(satz)[0], kern = satz.slice(0, satz.length - ende.length), vorn = satzAnfang(kern);   // Z2 26.12 : eine Regel, die anders beginnt, wird nicht geprüft (anfang1226.js)
+  for (const [re, neu, nur, stelle] of drole ? [...MEHR, ...TELEFON, ...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && kannPassen(re, vorn) && re.test(kern) && (!stelle || (typeof stelle === "function" ? stelle(re.exec(kern).slice(1).find((g) => g) || "", { orte, leute, ist: istLeute }) : istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute)))) { FEST = true; const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); if (/^⇢zw-f[14]\b/.test(f) && istSieben(drole) && zwillingDazu(kern)) { const s = siebenFrage(satz, woerter, drole); if (EIGENE_LISTE.test(s)) return s; } return f.startsWith("⇢") ? (GESTERN.test(kern) && WOCHENTAG.test(f) ? `${f} war` : f) : `${f}?`; }
   return siebenFrage(satz, woerter, drole);   // was keine Regel davor kennt
 }
+anlauf([WENDUNGEN]); anlauf([ALLTAG, TELEFON, MEHR, FREMDE, BUERO], "buero"); anlauf(ALLTAG_MA, "ma");   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)

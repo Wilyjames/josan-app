@@ -34,7 +34,7 @@ describe("ohrHoeren", () => {
   });
 });
 describe("der echte Server (gemessen auf TEST, 26.12.2026)", () => {
-  it("eine Antwort nach 5 Sekunden zählt noch ; allein wartet das Gerät länger als die Funktion selbst", () => { expect(OHR_WARTET_MS).toBeGreaterThanOrEqual(5500); expect(OHR_ALLEIN_MS).toBeGreaterThan(8000); });
+  it("eine Antwort nach 6,5 Sekunden zählt noch ; allein wartet das Gerät länger als die Funktion selbst", () => { expect(OHR_WARTET_MS).toBeGreaterThan(6500); expect(OHR_ALLEIN_MS).toBeGreaterThan(8000); });
   it("Kontingent leer : der Schirm darf es sagen, bis der Server wieder gefragt wird ; eine andere Panne ist kein leeres Kontingent", async () => {
     expect(ohrVoll()).toBe(false); await ohrHoeren({ ton: ton(), aufruf: async () => ({ error: { context: { status: 503 } } }) }); expect(ohrVoll()).toBe(false); ohrZuruecksetzen();
     await ohrHoeren({ ton: ton(), aufruf: async () => ({ error: { context: { status: 429 } } }) }); expect(ohrVoll()).toBe(true); expect(OHR_VOLL_SATZ).toMatch(/auf diesem Gerät/); ohrZuruecksetzen(); expect(ohrVoll()).toBe(false);

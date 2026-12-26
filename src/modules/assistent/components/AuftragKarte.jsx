@@ -27,12 +27,14 @@ const offenKopf = (l) => { const g = gefallenerSchritt(l && l.bericht); return (
 const GANZ = { maxHeight: "none", overflow: "visible", paddingBottom: 0, WebkitMaskImage: "none", maskImage: "none" };
 /** S2 (23.12) : un long mot à gauche (« Beispielhausen Bf, 14.12. bis 18.12. ») prenait toute la largeur du téléphone, le nom s'écrivait lettre par lettre. */
 const SPALTEN = { gridTemplateColumns: "min(37%, 12rem) minmax(0, 1fr)" };
+/** S1 26.12 : ein Zurück für 22 Personen zeigte 22-mal dieselbe Zeile ; gleiche Zeilen mit gleichem Ergebnis stehen einmal da, mit der Zahl. */
+const gleiche = (l) => [...l.reduce((m, b) => { const k = JSON.stringify([b.text, b.stand, (b.refus || {}).text || "", (b.ergebnis || {}).hinweis || ""]), x = m.get(k); return m.set(k, x ? { ...x, n: x.n + 1 } : { b, n: 1 }); }, new Map()).values()];
 function Bericht({ bericht, anker, tt = ttRoh }) {
   return (
     <ol className="jab-bericht" data-anker={anker} style={kontoHandelnAn() ? GANZ : undefined}>
-      {bericht.map((b, i) => (
+      {gleiche(bericht).map(({ b, n }, i) => (
         <li key={i} className={"jab-schritt jab-" + b.stand}>
-          <span>{tt(b.text)}</span>
+          <span>{tt(b.text)}{n > 1 ? ` (${n}×)` : ""}</span>
           <b className="jab-stand">{tt(STAND_WORT[b.stand] || b.stand)}</b>
           {b.refus && b.refus.text ? <span className="jab-grund">{tt(b.refus.text)}</span> : null}
           {b.ergebnis && typeof b.ergebnis === "object" && b.ergebnis.hinweis ? <span className="jab-grund">{b.ergebnis.hinweis}</span> : null}
@@ -139,7 +141,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
       {lauf && widerrufbar && stand === "lauf" ? (
         <div className="jab-zurueck" data-anker="assistent.befehl.zurueck-vorschau">
           <p className="jab-sub">{tt("Rückgängig machen hieße:")}</p>
-          <ol className="jab-vorschau">{retour.map((r, i) => <li key={i}>{tt(r.text)}</li>)}</ol>
+          <ol className="jab-vorschau">{[...retour.reduce((m, r) => m.set(r.text, (m.get(r.text) || 0) + 1), new Map())].map(([text, n]) => <li key={text}>{tt(text)}{n > 1 ? ` (${n}×)` : ""}</li>)}</ol>
           {typeof onZurueck === "function"
             ? <button type="button" className="ja-btn" data-anker="assistent.befehl.zurueck" disabled={busy} onClick={onZurueck}>{tt("Ja, rückgängig machen")}</button>
             : null}

@@ -1,5 +1,7 @@
 // S2 25.12.2026 : ein Wort, das Wily nirgends kennt, bekommt « finde ich in der App nichts » ; ein bekanntes Wort, ein Name, ein Tippfehler oder ein Verb nie.
 import { describe, expect, it } from "vitest"; import { fremdesWort, nichtsDazu, sprichtDavon } from "../../modules/assistent/voll1224/fremdWort1225.js"; import { antwortGewacht } from "../../modules/assistent/voll1224/antwortTraegt1225.js";
+import { fragenTuerLaden } from "../../lib/assistent/wissen/fragen/tuer.js";
+await fragenTuerLaden();   // A5 26.12 : der Wortschatz kommt mit dem Katalog, wie in der App kurz nach dem Feld
 const N = ["Musterstadt Gbf", "Modellingen Hbf", "Enno Sandmark", "Haus Übungsblick", "Absperrgitter (Übung)", "Kleinwagen 7"];
 describe("das Wort, das Wily nirgends kennt", () => {
   it.each([["Ist das Briefmarkenalbum vom Kleinwagen 7 für Dezember vollständig?", "Briefmarkenalbum"], ["zweitschlüsel kombi 4 wo is der", ""], ["putzdienst haus übungsblick nä woche wer", "putzdienst"], ["Gibt es dort eine Wünschelrute?", "Wünschelrute"]])("%s", (s, w) => expect(fremdesWort(s, N)).toBe(w));

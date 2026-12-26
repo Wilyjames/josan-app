@@ -8,8 +8,6 @@ const R = (s) => new RegExp(s.replace(/ /gu, "\\s+"), "iu");
 const gross = (s) => { const t = txt(s); return t ? t[0].toUpperCase() + t.slice(1) : t; };
 const ohnePunkt = (s) => txt(s).replace(/[\s.!]+$/u, "");
 /** Das Büro fordert Material : die Aufgabe geht an die Materialwirtschaft (das Formular des Antrags lebt in der App der Mitarbeiter). */
-const MATERIAL = (was, ort = "") => `Weise der Materialwirtschaft eine Aufgabe zu: ${gross(was)} ${ort ? `für ${ort} ` : ""}bereitstellen, bis heute`;
-const ortWort = (s) => (/(?:^|\s)in\s+(\p{Lu}\p{L}{3,})/u.exec(s) || [])[1] || "";
 const FUNKTION = { bup: "BÜP", "büp": "BÜP", sas: "SAS", sa: "SA", si: "SI", sipo: "SiPo", hiba: "HiBa" };
 const ABT = [[/^fuhrpa/iu, "den Fuhrpark"], [/^(?:material|lager|einkauf)/iu, "das Material"], [/^verwaltung/iu, "die Verwaltung"], [/^lohn/iu, "die Lohnbuchhaltung"], [/^qm/iu, "das QM"], [/^einsatzleitung/iu, "die Einsatzleitung"]];
 const abt = (w) => (ABT.find(([re]) => re.test(w)) || [])[1];
@@ -17,6 +15,7 @@ const abt = (w) => (ABT.find(([re]) => re.test(w)) || [])[1];
 const MONAT = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember", ENDE = { januar: "31.", februar: "28.", märz: "31.", april: "30.", mai: "31.", juni: "30.", juli: "31.", august: "31.", september: "30.", oktober: "31.", november: "30.", dezember: "31." };
 /** « 11. bis 22. Januar » : der erste Tag bekommt den Monat des zweiten. */
 const mitMonat = (d) => ((m) => (m ? m[1].replace(/^\s?/u, /^\s?\d/u.test(m[1]) ? "" : " ").replace(/^(\d{1,2}\.)(?:\d{2,4})$/u, "$1") : ""))(/^\d{1,2}\.(.+)$/u.exec(d));
+const ZAHLEN = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"], ZAHLWORT = ZAHLEN.slice(1).join("|"), zahl = (x) => (/^\d+$/u.test(x) ? Number(x) : ZAHLEN.indexOf(x.toLowerCase()));
 /** Die Zeilen des Büros : (Satz, Werte) → der Auftrag, oder nichts. */
 const BUERO = [
   // « Modellingen Montag: Kommando zurück, alle sollen antreten »
@@ -52,9 +51,6 @@ const BUERO = [
   (s) => { const m = R(`^(.{4,60}?) ziehen wir vor,? .*?(${TAG}) fällig`).exec(s); return m ? `Verschieb die Aufgabe ${m[1]} auf ${m[2]}` : null; },
   (s) => { const m = R("schwarz auf weiß").test(s) && /liefer/iu.test(s) && /(Kunde\s+\p{L}+)/u.exec(s); return m || (R("schwarz auf weiß").test(s) && R("was wir .*liefern").test(s)) ? `Druck den Lieferschein${m ? ` für ${m[1]}` : ""}` : null; },
   // Material für die Baustelle
-  (s) => { const m = R("^wir brauchen (?:dringend |unbedingt )?(.{3,40}?),? (?:bitte )?frag (?:die|das|den|sie) an[.!]*$").exec(s); return m && !/leute|personal|mann|kräfte|helfer|sipo|büp/iu.test(m[1]) ? MATERIAL(m[1]) : null; },
-  (s, w) => { const m = R("^sag (?:im|dem|bitte im) lager,? .*?(?:braucht|brauchen) (?:noch )?(.{3,60})$").exec(s); return m ? MATERIAL(ohnePunkt(m[1]), w.O || ortWort(s)) : null; },
-  (s, w) => { const m = R("^uns (?:fehlen|fehlt) (?:hier )?(?:(?:in|am|im|auf) (?:der |dem )?\\p{L}+ )?(.{3,40}?),? (?:bitte )?frag (?:die|das|den|sie|welche) an[.!]*$").exec(s); return m && !/leute|personal|mann|kräfte|helfer|sipo|büp/iu.test(m[1]) ? MATERIAL(m[1], w.O || ortWort(s)) : null; },
   // mehr Leute
   (s) => { const m = R(`^frag (?:bitte )?(?:für |am )?(${TAG}) (?:zusätzliche|mehr|noch) (?:leute|personal|kräfte) an`).exec(s); return m ? `Mehr Personal anfragen, ${m[1]}` : null; },
   // raus aus dem Plan
@@ -69,6 +65,12 @@ const BUERO = [
   (s) => { const m = R("^((?:pension|wohnung|haus|unterkunft) [^:,]{2,30}?):? (?:die )?mieten? (?:noch )?prüfen[.!]*$").exec(s); return m ? `Die Mietzahlung ${/^haus/iu.test(m[1]) ? "vom" : "der"} ${gross(m[1])} ist in Klärung` : null; },
   (s, w) => { const m = w.P && R("^(?:schik|shick|schcik|schikc|schick|scheib|schrieb)e? \\p{L}+: (.{4,})$").exec(s); return m ? `Schreib ${w.P}: ${gross(m[1])}` : null; },
   (s, w) => { const m = w.O && R(`^verl[äa]nger\\p{L}* (?:d.?|die )\\s?frisch?t (?:z.?|zu |von |für )\\s?\\p{L}+ (?:bis|auf) (?:zum |ende |endi )?(.{3,20}?)[.!]*$`).exec(s), e = m && /\send[ei]\s/iu.test(s) && ENDE[m[1].toLowerCase()]; return m && e ? `Verlängere die Frist der Abweichung in ${w.O} bis ${e} ${gross(m[1])}` : null; },
+  // die Anschrift der Unterkunft : « leite die weiter » verlängert nichts
+  (s, w) => (w.P && !/\?/u.test(s) && !R("verlänger\\p{L}*").test(s) && R("(?:straße|adresse|anschrift) (?:von|zu) (?:seiner|ihrer) (?:wohnung|unterkunft|pension)").test(s) && R("(?:schick|send|leit|gib|geb|reich)\\p{L}*(?!\\p{L})").test(s) ? `Schick ${w.P} die Adresse der Unterkunft` : null),
+  (s) => { const m = R(`^nachtrag (?:nr\\.? ?)?(\\d{1,3}|${ZAHLWORT}) stunden (?:neu|jetzt|auf) (\\d{1,4}|${ZAHLWORT})[.!]*$`).exec(s); return m ? `Setz beim Nachtrag N-${String(zahl(m[1])).padStart(3, "0")} die Stunden auf ${zahl(m[2])}` : null; },
+  // zur Genehmigung vorlegen ist nicht genehmigen
+  (s) => { const m = R("reparatur").test(s) && !/\?/u.test(s) && R("(?:anmeld|vorleg|einreich|meld)\\p{L}*").test(s) && R("(?:muss|müssen|soll) (?:noch )?(?:wer|jemand|einer|die chefin|der chef) (?:noch )?(?:genehmigen|freigeben|absegnen)").test(s) && R("(?:^|\\s)((?:kleinwagen|kastenwagen|kombi|bus|transporter|sprinter) \\d{1,3})(?!\\d)").exec(s); return m ? `Leg die Reparatur am ${gross(m[1])} zur Genehmigung vor` : null; },
+  (s) => { const m = !/\?/u.test(s) && R(`^(?:bitte )?(?:tausch|wechsel)\\p{L}* bei (?:der|einer) (?:fahrgemeinschaft|fahrt|tour) (?:den wagen|das auto|das fahrzeug) aus`).test(s); return m ? `Gib der Fahrt ${(R("(?:^|\\s)(heute|morgen|übermorgen)(?!\\p{L})").exec(s) || [])[1] || ""} ein anderes Fahrzeug`.replace(/ {2}/u, " ") : null; },
   // die Leute im Haus
   (s) => { const m = !/notiz|vermerk|notier|\sab[.!]*$/iu.test(s) && R("^(?:schreib|sag)\\p{L}* (?:de |den |an )?(?:burschn |leuten |bewohnern |männern |jungs )?(?:(?:vo|von|in) )?(?:da |der |dem )?((?:wohnung|pension) \\p{L}+)[:,]? (?:dass? )?(.{4,})$").exec(s); return m ? `Schreib den Bewohnern von ${gross(m[1])}: ${gross(ohnePunkt(m[2]))}` : null; },
 ];

@@ -5,6 +5,7 @@
 //   · tagKommtMit : ein Leser hat den Satz neu geschrieben und den einen gesagten Tag vergessen oder « heute » daraus gemacht : der Tag kommt wieder hinein.
 //  Nie wird ein Tag erfunden : ohne Tag im Satz, mit zwei Tagen oder mit einem Zeitraum bleibt alles, wie es ist.
 // ============================================================
+import { merk } from "../../../lib/assistent/lauf1226.js";
 import { waehlt } from "./waehlt1226.js"; import { nummerKlar } from "./selbstKorrektur.js";   // Z1 26.12 : « Kombi 3, nee 4 » bekam die Karte für Kombi 3
 import { euroGesagt } from "../../../lib/format.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { tagAusgesprochen } from "../../../lib/assistent/tagesFrage1225.js"; import { txt, alsMuster, namensWorte, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz, orteIm } from "../handelnBueroHilfe.js"; import { zahlwort } from "./klartextWorte.js"; import { tag as planTag } from "./planWorte.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { genannte } from "./kartenWache.js"; import { tageAusschreiben } from "./angaben1225.js";
 
@@ -89,7 +90,8 @@ const KORR_ART = new RegExp(`((?:kunden?|kombi|bus|kastenwagen|kleinwagen|kasten
 export const verbessert = (s) => s.replace(KORR_ART, (_, a, _n, b) => `${a} ${b}`).replace(KORR_NUR, (_, a, b) => `${a} ${b}`).replace(KORR_ORD, (_, a, b) => `${a || ""}${b}`).replace(KORR_ORD2, (_, a, b) => `${a}${b}`);
 /** « in der ersten Januarwoche », « erste Woche im Januar » : die KW 1. « nächste wo » : nächste Woche. */
 const KW1 = /(^|\s)(?:(?:in|für)\s+)?(?:(?:der|die)\s+)?ersten?\s+(?:januar\s?woche|woche\s+(?:im|vom)\s+januar)(?!\p{L})/giu;
-export function werteKlar(roh, { jetzt = new Date(), welt = null, datum = true } = {}) {   // datum: false in der App des Mitarbeiters : seine Leser kennen « am 30. », nicht « am 30.12.2026 » (Z0 25.12)
+export function werteKlar(...a) { return merk("werteKlar", a, () => werteKlarEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function werteKlarEinmal(roh, { jetzt = new Date(), welt = null, datum = true } = {}) {   // datum: false in der App des Mitarbeiters : seine Leser kennen « am 30. », nicht « am 30.12.2026 » (Z0 25.12)
   const q = txt(roh); { const f = /^(⇢\S+\s+)(.+)$/u.exec(q); if (f) return f[1] + werteKlar(f[2], { jetzt, welt, datum }); }   // die Frage hinter ihrer Marke wird genauso geklärt
   if (!q || q.length > 400 || q.startsWith("⇢") || /^(?:https?:|\+?\d[\d\s/]+$)/iu.test(q)) return q; const heute = berlinTag(jetzt); let [s, rest] = kopfRest(q); s = ganzeWoerter(nummerKlar(s), welt);
   s = s.replace(/(^|\s)(?:am\s+)?(erste[nr]?|zweite[nr]?|1\.|2\.)\s+(?:weihnachts)?(?:feier)?tag(?=\s|[?!.,]|$)(?:\s+(?:also\s+)?(?:morgen|übermorgen|heute)(?=\s|[?!.,]|$))?/giu, (g, v, n) => (/feiertag|weihnacht/iu.test(g) ? `${v}am ${/^(?:e|1)/iu.test(n) ? 25 : 26}.12.${+heute.slice(0, 4) - (heute.slice(5, 7) < "03" ? 1 : 0)}` : g));   // Z0 26.12 : « am zweiten Feiertag » wurde der 2. Januar

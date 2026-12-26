@@ -26,20 +26,26 @@ const FERTIG = Object.entries(BEGRIFFE).map(([id, roh]) => [id, roh.split(/\s+/)
   return { genau, kern };
 }).filter((x) => x.kern.length)]);
 const trifftWort = (wort, stamm, genau, streng) => wort === stamm || (!genau && ((stamm.length >= 3 && wort.startsWith(stamm)) || (!streng && stamm.length >= 7 && fastGleich(wort, stamm)) || (!streng && stamm.length >= 6 && wort.indexOf(stamm) >= 3)));   // « Korrekturmassnahme » : la fin d'un mot composé compte aussi
-function folge(worte, { genau, kern }, streng) {
-  for (let i = 0; i + kern.length <= worte.length; i++) {
-    if (kern.every((k, j) => (j === kern.length - 1 ? trifftWort(worte[i + j], k, genau, streng) : worte[i + j] === k))) return kern.join("").length;
-  }
-  return 0;
-}
 /** Deux mots qui trompent : « qu'est-ce qui » n'est pas « qui », et « Ist » (les heures réelles, avec sa majuscule) n'est pas le verbe « ist ». */
 const klar = (t) => String(t == null ? "" : t).replace(/qu['’ ]est[- ]ce qu(?=i\b|e\b|['’ ](?!un))/gi, "quoi ").replace(/\bquoi (i|e)\b/g, "quoi")
   .replace(/(\S\s+)Ist(?=\b)(?![- ]?[Zz]eit)/g, "$1Istzeit");
 /** Les idées d'une phrase : Map idée → poids (la longueur du mot trouvé). */
 export function ideen(worte, { streng = false } = {}) {
-  const m = new Map();
-  for (const [id, formen] of FERTIG) { let best = 0; for (const f of formen) best = Math.max(best, folge(worte, f, streng)); if (best) m.set(id, best); }
-  return m;
+  const best = new Array(FERTIG.length).fill(0), nimm = (k, n) => { if (n > best[k]) best[k] = n; };
+  for (let i = 0; i < worte.length; i++) {
+    for (const [k, n] of einzeln(worte[i], streng)) nimm(k, n);
+    if (i + 1 < worte.length) for (const [k, f, n] of MEHR.get(worte[i]) || []) if (n > best[k] && i + f.kern.length <= worte.length && f.kern.every((x, j) => (j === f.kern.length - 1 ? trifftWort(worte[i + j], x, f.genau, streng) : worte[i + j] === x))) nimm(k, n);
+  }
+  const m = new Map(); FERTIG.forEach(([id], k) => { if (best[k]) m.set(id, best[k]); }); return m;
+}
+// Z2 26.12 (Tempo) : dieselben Wörter kommen je Satz und im ganzen Katalog hunderte Male vorbei. Welche Ideen EIN Wort trifft, hängt nur vom Wort ab : einmal gerechnet, dann gemerkt (voll : geleert). Formen aus mehreren Wörtern liegen unter ihrem ersten Wort, das genau stimmen muss.
+const EINE = FERTIG.flatMap(([, formen], k) => formen.filter((f) => f.kern.length === 1).map((f) => [k, f.kern[0], f.genau])), MEHR = new Map();
+FERTIG.forEach(([, formen], k) => { for (const f of formen) if (f.kern.length > 1) { const l = MEHR.get(f.kern[0]) || []; l.push([k, f, f.kern.join("").length]); MEHR.set(f.kern[0], l); } });
+const EINZELN = [new Map(), new Map()];
+function einzeln(wort, streng) {
+  const m = EINZELN[streng ? 1 : 0]; let e = m.get(wort); if (e) return e;
+  const je = new Map(); for (const [k, stamm, genau] of EINE) if (stamm.length > (je.get(k) || 0) && trifftWort(wort, stamm, genau, streng)) je.set(k, stamm.length);
+  e = [...je]; if (m.size >= 5000) m.clear(); m.set(wort, e); return e;
 }
 const REGELN = Object.entries(MUSTER).flatMap(([id, zeilen]) => zeilen.map((z) => {
   const w = z.split(/\s+/).filter(Boolean);
@@ -288,7 +294,9 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
     const nurCase = f.person || f.baustelle || f.kunde || f.fahrzeug || f.auftrag || zeit.genannt || f.offen;
     // Trois mots avec un sujet à eux (« Wer fährt morgen? ») sont une nouvelle question, pas la suite de la précédente.
     const eigen = !!idee && [...ideen(alleWorte)].some((i) => !LEER.has(i));
-    if (!marke && vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || (alleWorte.length <= 3 && !eigen)) && (!idee || rest.length <= 4) && !(f.fahrzeug && !f.person && vorher.person && !vorher.fahrzeug)) {   // S2 25.12 : « was ist mit dem Kombi 3 » nach « Urlaub von Enno » ist etwas Neues
+    // « Kopfzahl Modellingen Montag? » nach « wo ist Piet am Dienstag » : ein Wort, das Wily nicht kennt, ist eine eigene Sache, nicht die alte Frage mit anderem Ort (Z0 26.12, in der gebauten App gesehen).
+    const fremd = rest.some((w) => w.length > 4 && !ZEIT_TEIL.has(w) && !/^(?:nochmal|bitte|genau|jetzt|gerade|dann|danach|davor|denn|auch|baustelle|strecke|person|kollegen?|kollegin|herrn?|sonst|lieber|sondern|doch|statt|meine?|meinte|wieder)$/.test(w) && !zeitLesen(w, jetzt).genannt && !ideen([w]).size);
+    if (!marke && vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || (alleWorte.length <= 3 && !eigen && !fremd)) && (!idee || rest.length <= 4) && !(f.fahrzeug && !f.person && vorher.person && !vorher.fahrzeug)) {   // S2 25.12 : « was ist mit dem Kombi 3 » nach « Urlaub von Enno » ist etwas Neues
       const alt = vorher; idee = { id: alt.id };
       for (const k of ["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag"]) if (!f[k] && alt[k]) f[k] = alt[k];
       if (!zeit.genannt && alt.zeit) f.zeit = { ...alt.zeit, heute: zeit.heute };

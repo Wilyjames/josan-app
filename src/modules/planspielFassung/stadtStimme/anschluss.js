@@ -4,7 +4,7 @@ import { harmlos } from "../host/harmlos.js";
 import { verbundenHost } from "../../smart/verbundenHost.js";
 import { planspielRechte } from "../rechte/planspielRechte.js";
 import { OHR, OHR_STAND, MUND_STAND, MARKE, botschaft, grundWort, wahlAus } from "./vertrag.js";
-import { stadtStimmeAn, stadtOhrDa } from "./schalter.js";
+import { stadtStimmeAn, stadtOhrDa, stadtNurServer } from "./schalter.js";
 
 /** Der Motor wohnt bei Wily (Teil « AssistentFrage », wie beim Tagesbericht) ; er kommt erst beim ersten Griff zum Mikrofon. */
 const OHR_WERK = () => Promise.all([import("../../assistent/components/AssistentFrage.jsx"), import("../../assistent/ohrServer.js"), import("../../assistent/stimme.js"), import("../../smart/speicher.js")]).then(([m, o, s, l]) => {
@@ -40,7 +40,7 @@ export function stadtStimmeAnschliessen({ rahmen, profil, fenster = window, an =
       if (l.aus || !gefragt) return ende("ende");
       l.d = w.hoeren({
         sprache: "de", darf: true, speicher: w.speicher || null, w: fenster, namen: () => namen(w.namenDerWelt),
-        onZustand: (z, mehr) => { if (z === "laedt") sag({ stand: "laedt", anteil: Math.max(0, Number((mehr || {}).anteil) || 0) }); else if (z === "hoert") sag({ stand: "hoert" }); else if (z === "denkt" || z === "genauer") sag({ stand: "denkt", ...((mehr || {}).text ? { text: mehr.text } : {}), ...(w.voll && w.voll() ? { hinweis: w.voll() } : {}) }); },
+        onZustand: (z, mehr) => { if (z === "laedt") sag({ stand: "laedt", anteil: Math.max(0, Number((mehr || {}).anteil) || 0) }); else if (z === "hoert") sag({ stand: "hoert" }); else if (z === "denkt" || z === "genauer") sag({ stand: "denkt", ...((mehr || {}).text ? { text: mehr.text } : {}), ...(w.voll && w.voll() && !stadtNurServer(fenster) ? { hinweis: w.voll() } : {}) }); },
         onText: (t, endgueltig, mehr) => { const g = (x) => (w.lesbar ? w.lesbar(x) : x), wahl = endgueltig ? wahlAus(t, (mehr || {}).gleich) : null; sag({ stand: endgueltig ? "text" : "teil", text: endgueltig ? g(t) : t, ...(wahl ? { wahl: [...new Set(wahl.map(g))] } : {}) }); },
         onEnde: ende,
       });

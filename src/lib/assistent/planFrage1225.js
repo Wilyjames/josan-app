@@ -5,7 +5,7 @@
 //  Die Regel, die sie sicher macht : JEDES Wort muss verstanden sein. Bleibt ein Wort übrig (« Umsatz », « Urlaub », « eingestempelt »), ist es nicht diese Frage : null, und der Weg von gestern gilt.
 //  PUR : liest nichts, rechnet nichts. Die Antwort steht in wissen/fragen/leser/planFrage1225.js.
 // ============================================================
-import { berlinTag, berlinTagPlus } from "../dates.js"; import { ohneGerede } from "./tagesFrage1225.js";
+import { ersetzeAlle } from "./anfang1226.js"; import { anlauf } from "./anlauf1226.js"; import { berlinTag, berlinTagPlus } from "../dates.js"; import { ohneGerede } from "./tagesFrage1225.js";
 
 const WT = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
 const plus = berlinTagPlus, zwei = (n) => String(n).padStart(2, "0"), gross = (w) => w[0].toUpperCase() + w.slice(1), de = (iso) => iso.split("-").reverse().join("."), wt = (iso) => (new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7, montag = (iso) => plus(iso, -wt(iso));
@@ -153,7 +153,7 @@ const IDEE = (s, re) => re.test(` ${s} `);
 const planFrageSpanne = (l, R, o) => { const z = { art: "spanne", von: l[0].von, bis: l.at(-1).bis, wort: `${de(l[0].von)} bis ${de(l.at(-1).bis)}` }, m = { zeiten: [z] }; if (o.fehltW) return o.basis.person || o.wer ? null : R("fehlt", { ...m, je: o.welchTag || o.wann ? "tag" : o.wo || o.baust ? "ort" : "" }); if (o.basis.person) return o.arbeit ? R("tage", m) : null; return o.wer && o.arbeit ? R("wer", m) : o.wieViele && o.arbeit ? R("anzahl", m) : null; };
 function lesen(satz, { orte = [], personen = [], jetzt = new Date() } = {}, L = null) {   // L : die zweite Lesung (locker) ; sie merkt sich in L.basis, was sie verstanden hat
   let s = ohneGerede(String(satz || "").trim()); if (!s || s.length > 220 || s.startsWith("⇢") || /["„“»«]|:\s/u.test(s)) return null;
-  s = ` ${s.toLowerCase().replace(/[?!;]+/gu, " ").replace(/,(?!\d)/gu, " , ").replace(/(\p{L})\.(?=\s|$)/gu, "$1 ").replace(/\s+/gu, " ").trim()} `; for (const [re, z] of GANZ) s = s.replace(re, z); s = kurzeTage(s);
+  s = ` ${s.toLowerCase().replace(/[?!;]+/gu, " ").replace(/,(?!\d)/gu, " , ").replace(/(\p{L})\.(?=\s|$)/gu, "$1 ").replace(/\s+/gu, " ").trim()} `; s = ersetzeAlle(GANZ, s); s = kurzeTage(s);
   s = ` ${s.split(/\s+/u).filter(Boolean).map((x) => (LEER.has(x) || KEIN_NAME.test(x) || NACHT.test(x) || ARBEIT.test(x) || LEUTE.test(x) || WTM.test(x) || personen.some((p) => klang(p).includes(klang(x))) ? x : tippen(x))).join(" ")} `;
   const roh0 = s.split(/\s+/u).filter(Boolean), O = orteFinden(roh0, orte), P = personenFinden(O.w, personen); if (!P || O.orte.length > 2 || P.personen.length > 2 || O.orte.length + P.personen.length > 3) return null; { const w0 = P.w.join(" "), k = (z) => new RegExp(`${z} (?:\\S+ ){0,2}(?:äh|ähm|nein|nee|ne|quatsch|sorry|ich mein\\S*|mein ich) (?:\\S+ ){0,4}${z}`, "u").test(w0); if (O.orte.length === 2 && k("§o")) O.orte = [O.orte[1]]; if (P.personen.length === 2 && k("§p")) P.personen = [P.personen[1]]; }
   const zweiOrte = O.orte.length === 2, zweiLeute = P.personen.length === 2; s = ` ${P.w.map((x) => (x === "§o" ? "ºo" : x === "§p" ? "ºp" : x)).join(" ")} `;   // die Namen zuerst : « Morgen thal » ist nicht morgen
@@ -323,7 +323,7 @@ const fremdesWort = (x) => x.length > 4 && !HARMLOS.has(x) && !/^\d/u.test(x);
 export function istFrageForm(satz) { const s = ` ${String(satz || "").toLowerCase().replace(/[.,;!?]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `; return !BEFIEHLT.test(s) && !(HOEFLICH.test(s) && !WISSEN.test(s)) && (FRAGT.test(` ${satz} `) || VERB_VORN.test(s) || HOEFLICH.test(s)); }
 /** « und am Samstag? », « und Elif? » : nur Zeit, Person oder Baustelle, sonst nichts. « elif jackengröse? » ist keine Fortsetzung. */
 export function nurWerte(satz, { orte = [], personen = [], jetzt = new Date() } = {}) {
-  let s = ` ${String(satz || "").toLowerCase().replace(/[?!.,;]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `; for (const [re, z] of GANZ) s = s.replace(re, z); s = kurzeTage(s);
+  let s = ` ${String(satz || "").toLowerCase().replace(/[?!.,;]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `; s = ersetzeAlle(GANZ, s); s = kurzeTage(s);
   const O = orteFinden(s.split(/\s+/u).filter(Boolean), orte), P = personenFinden(O.w, personen); if (!P) return false; const Z = zeitenIm(` ${P.w.map((x) => (x === "§o" || x === "§p" ? "ºx" : x)).join(" ")} `, berlinTag(jetzt));
   return Z.rest.replace(/[^\p{L}\d§º]+/gu, " ").split(/\s+/u).filter(Boolean).every((x) => /^[§º]/u.test(x) || LEER.has(x) || [NACHT, TAGS, FRUEH, SPAET].some((re) => re.test(x)));
 }
@@ -382,7 +382,7 @@ export function planRechnung(id, satz, o = {}, L0 = null) {
 }
 const ZEIT_GENANNT = /\s(?:am(?! (?:stück|schd|stick|meisten|aller|häuf|öft|frü|gleis|längst|wenigst|bau|ende))|im(?! (?:schnitt|durchschnitt|mittel|moment|dienst|einsatz|plan|januar\?))|kw|nächste[nrs]?|letzte[nrs]?|vorige[nrs]?|kommende[nrs]?|woche|monat|jahr|gestern|morgen|übermorgen|vorgestern|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|\d{1,2}\.)(?=\s)/u;
 
-export const normal = (s) => { let x = s; for (const [re, z] of GANZ) x = x.replace(re, z); return x; };
+export const normal = (s) => { let x = s; x = ersetzeAlle(GANZ, x); return x; };
 const LEUT_W = / (?:leut\p{L}*|leit|leid|lüüd|mann|männer|personal\p{L}*|kolleg\p{L}*|mitarbeiter\p{L}*|ma|personen|namen|besetzung|sipos?|sakras?|erder|büps?|helfer|posten) /u, WER_W = / (?:wer|wea|wen|wem|welche[rnsm]?|kolleg\p{L}*|namen|von wem|gibt'?s) /u;
 /** Dritte Stufe : nicht jedes Wort ist verstanden, aber ein Stichwort nennt die Rechnung, und Person, Baustelle oder Zeit passen dazu. Die Reihenfolge zählt : das Besondere zuerst. */
 function stichwort(s, L) {
@@ -427,3 +427,4 @@ export function tagGerade(satz, o = {}) {
   const Z = b.zeiten.filter((z, i, l) => l.findIndex((y) => y.von === z.von && y.bis === z.bis) === i); if (Z.length !== 1 || Z[0].art !== "tag" || Z[0].rand || !(L.wer || L.wo || L.baust || L.keiner && L.arbeit)) return null; const tag = de(Z[0].von);
   return (L.wo || L.baust) && !L.wer ? `Auf welchen Baustellen arbeiten wir am ${tag}?` : `Wer arbeitet am ${tag}?`;
 }
+anlauf([ZEITEN, GANZ, FUNKTION, FEST]);   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)

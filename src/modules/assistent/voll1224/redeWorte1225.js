@@ -1,5 +1,6 @@
 // WILY · GEHÖRTES UND SCHNELL GETIPPTES (A1, 25.12.2026) — für planReden1225.js : « d'Elif muass am Deanstog », « gbf montg spätschicht », « testdrof verlängrn ». PUR.
 // Erst eine Liste ganzer Wörter (Mundart), dann ein Tippfehler : ein Wort, das hier niemand kennt, wird das EINE bekannte Wort, das höchstens einen (ab acht Buchstaben zwei) Fehler entfernt ist. Zwei gleich nahe Wörter : es bleibt, wie es ist.
+import { merk } from "../../../lib/assistent/lauf1226.js";
 import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { planWochen } from "./planOrdres.js";
 
 const liste = (s) => new Map(s.trim().split(/\s*;\s*/u).filter(Boolean).flatMap((z) => { const [a, b] = z.split("="); return a.trim().split(/\s+/u).map((w) => [w, b.trim()]); }));
@@ -22,7 +23,8 @@ function eigene(welt) {
   for (const w of planWochen({ welt }) || []) for (const b of w.blocks || []) for (const x of b.titles || []) for (const y of klein(txt(x)).split(/[\s,/-]+/u)) if (y.length > 2) n.add(y); for (const x of Object.keys(((((welt || {}).data || {}).stammdaten || {}).baustellenAdr) || {})) for (const y of klein(x).split(/[\s,/-]+/u)) if (y.length > 2) n.add(y);
   return n;
 }
-export function zugehoert(roh, welt) {
+export function zugehoert(...a) { return merk("zugehoert", a, () => zugehoertEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function zugehoertEinmal(roh, welt) {
   const E = eigene(welt), bekannt = (w) => E.has(w) || VOKAB.has(w) || LASS.has(w) || (w.length > 3 && /(?:s|er|n)$/u.test(w) && E.has(w.replace(/(?:s|er|n)$/u, "")));
   return txt(roh).replace(/([.,!?;:])(?=\p{L})/gu, "$1 ").replace(/(^|\s)(?:d|z|s)['’](?=\p{L})/giu, (g, v) => (/z/iu.test(g) ? `${v}in ` : `${v}die `)).replace(/(^|\s)s['’](?=\s)/giu, "$1sie").replace(/[\p{L}][\p{L}'’-]*/gu, (o) => {
     const w = klein(o); if (MUND.has(w) && !E.has(w)) return MUND.get(w); if (w.length < 4 || /[-'’]/u.test(w) || bekannt(w)) return o;

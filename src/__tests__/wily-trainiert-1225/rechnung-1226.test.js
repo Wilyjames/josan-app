@@ -4,6 +4,8 @@ const K = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()
 import * as leser from "../../lib/assistent/trainiert/leser1225.js"; import { planFrage } from "../../lib/assistent/planFrage1225.js"; import { planFrageAus } from "../../lib/assistent/wissen/fragen/leser/planFrage1225.js";
 import { maAnWen, tagDerWoche } from "../../modules/assistent/voll1224/maAnWen1226.js"; import { qmOrdre } from "../../modules/assistent/voll1224/qmOrdre1225.js"; import { passt } from "../../modules/assistent/trainiertWache1225.js";
 import { fremdesWort } from "../../modules/assistent/voll1224/fremdWort1225.js"; import { schriftdeutsch } from "../../modules/assistent/voll1224/klartextWorte.js";
+import { fragenTuerLaden } from "../../lib/assistent/wissen/fragen/tuer.js";
+await fragenTuerLaden();   // A5 26.12 : der Wortschatz kommt mit dem Katalog, wie in der App kurz nach dem Feld
 const { gegenprobe, leserSetzen } = await import("../../modules/assistent/trainiert1225.js");
 const W = { personen: ["Dario Beispiel", "Piet Entwurf"], baustellen: ["Modellingen Hbf", "Testdorf BÜ"], kunden: [] }, jetzt = new Date("2026-12-24T09:00:00+01:00"), namen = ["Linus Tannreich", "Bruno Probst", "Bruno Muster", "Piet Entwurf"];
 beforeEach(() => { K["josan:wily_trainiert_1225"] = "an"; });

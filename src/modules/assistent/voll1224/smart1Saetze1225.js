@@ -1,7 +1,7 @@
 // ZWILLING-SMART-1, 25.12.2026 (ordre du Chef : « toutes les phrases, il doit pouvoir le faire ») — AUFGABEN, ZWILLING, KOORDINATION, BERICHTE, NACHRICHTEN UND EINSTELLUNGEN, WIE MAN SIE SAGT.
 // Die Karten gibt es alle schon ; sie lasen nur ihren einen Satz. Hier steht, in welcher Wendung derselbe Auftrag noch gesagt wird : das DING (Aufgabe, Lektion, Kette …) und was damit GETAN wird, in beliebiger Folge. Heraus kommt der Satz, den die Karte liest.
 // Regeln : nur Wörter dieser sieben Bereiche ; was nach dem Doppelpunkt steht, bleibt, wie es gesagt ist ; fehlt etwas, fragt die Karte oder diese Datei, mit Knöpfen ; im Zweifel `null`, dann liest, wer bisher las. PUR : nichts wird geschrieben.
-import { allesGesagt } from "./nichtsVerloren1226.js"; import { euroGesagt } from "../../../lib/format.js";
+import { ersetzeAlle } from "../../../lib/assistent/anfang1226.js"; import { anlauf } from "../../../lib/assistent/anlauf1226.js"; import { allesGesagt } from "./nichtsVerloren1226.js"; import { euroGesagt } from "../../../lib/format.js";
 import { txt, alsMuster, klein, maVon, orteIm, abteilungIm, tagLesen, datumZahlen, TAGWORT, ABTEILUNG } from "../handelnBueroHilfe.js"; import { WORT as WORT_VOLL } from "./schickDas.js"; import { schriftdeutsch } from "./klartextWorte.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
 import { korbOrdre } from "./korb1224.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 
@@ -22,7 +22,7 @@ function berichtigt(wort) {
   const k = klein(wort).replace(/ss(?=nahm)/u, "ß"); if (k.length < 4 || NIE_FEHLER.has(k)) return wort; if (DA.has(k)) return k === klein(wort) ? wort : k; if (RICHTIG.some((r) => k.startsWith(r) && /^(?:e|n|en|s|es|er|t|st)$/u.test(k.slice(r.length)))) return wort;
   const l = RICHTIG.map((r) => [r, abstand(k, r, 2)]).filter(([r, n]) => n <= (Math.min(r.length, k.length) >= 9 ? 2 : 1) && r[0] === k[0]).sort((a, b) => a[1] - b[1]); return !l.length || (l[1] && l[1][1] === l[0][1] && l[1][0].slice(0, 5) !== l[0][0].slice(0, 5)) ? wort : l[0][0];
 }
-const klar = (s, jetzt) => KLEINE.reduce((x, [re, z]) => x.replace(re, z), schriftdeutsch(s.replace(/(?:(?:den|der)\s+)?(erste|zweite|dritte)[nr]?\s+plan(?!\p{L})/giu, (_, w) => `Planqq${{ erste: "a", zweite: "b", dritte: "c" }[klein(w)]}`).replace(/(plan|variante)\s+([abc])(?!\p{L})/giu, "$1qq$2"), jetzt)).replace(/(plan|variante)qq/giu, "$1 ").replace(/^merk\s+dir\s+(?:es|s|des)\s+(?=wort)/iu, "merk dir das ").replace(/\p{L}+/gu, berichtigt).replace(/\s+/gu, " ").trim();
+const klar = (s, jetzt) => ersetzeAlle(KLEINE, schriftdeutsch(s.replace(/(?:(?:den|der)\s+)?(erste|zweite|dritte)[nr]?\s+plan(?!\p{L})/giu, (_, w) => `Planqq${{ erste: "a", zweite: "b", dritte: "c" }[klein(w)]}`).replace(/(plan|variante)\s+([abc])(?!\p{L})/giu, "$1qq$2"), jetzt)).replace(/(plan|variante)qq/giu, "$1 ").replace(/^merk\s+dir\s+(?:es|s|des)\s+(?=wort)/iu, "merk dir das ").replace(/\p{L}+/gu, berichtigt).replace(/\s+/gu, " ").trim();
 /** « Kannst du bitte … ? », « Ich will … », « Bitte … » : der Kern. */
 const HOEFLICH = /^(?:(?:kannst|könntest|würdest|magst)\s+du\s+(?:(?:mir|bitte|mal|dir)\s+)*|ich\s+(?:will|möchte|würde\s+gerne?)\s+(?:(?:bitte|mal)\s+)*|bitte\s+|und\s+jetzt\s+)/iu;
 
@@ -337,3 +337,4 @@ export function smart1Folge(roh, davor, { jetzt = new Date() } = {}) {
   if (!f.aufgabe) { const n = f.neu(fuer, f.m[1]); return n ? { satz: n } : null; }
   if (!abt && !tag) return null; const titelAlt = tag ? `${f.m[1].replace(/,?\s+bis\s+[\d.]+$/u, "")}, bis ${tag.de}` : f.m[1]; return { satz: f.neu(wer, titelAlt) };
 }
+anlauf([KLEINE, WOERTER, FORM]);   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)

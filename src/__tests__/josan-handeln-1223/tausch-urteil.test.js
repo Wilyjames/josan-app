@@ -51,3 +51,10 @@ it("les Schichten d'une personne : une Schicht storniert n'est pas à couvrir", 
   expect(schichten(o, "Max Muster", "2026-12-28", "2026-12-28")).toHaveLength(1); w[0].blocks[0].days[0].status = "Storniert";
   expect(schichten(o, "Max Muster", "2026-12-28", "2026-12-28")).toEqual([]); expect(schichten(o, null, "2026-12-28", "2026-12-28")).toHaveLength(2);
 });
+it("gesagt ist, wer wohin soll : passt der Tausch nicht dazu, wird nichts getauscht (Z0 26.12)", async () => {
+  const lies = (t) => tauschLesen(empfaengerBefehl(auftragAusSatz(t, { tueren: { planSchreiben: () => {} }, woerter: { personen: SD.mitarbeiter.map((m) => m.name), baustellen: ["Hanau", "Kandel"], kunden: [], funktionen: [] } }), t, { welt, jetzt }), { welt, richter: async () => ({ seiten: [seite("Erika Beispiel", true), seite("Max Muster", true)] }) });
+  expect(await lies("Tausche Max und Erika am 28.12.2026, max kandel, erika hanau")).toMatchObject({ blockiert: false });
+  const b = await lies("Tausche Max und Erika am 28.12.2026, max hanau, erika kandel"); expect(b.blockiert).toBe(true); expect(texte(b)).toBe("Beim Tausch geht Max Muster nach Kandel und Erika Beispiel nach Hanau. Gesagt hast du: Max Muster nach Hanau, Erika Beispiel nach Kandel. Was soll ich tun?"); expect(b.wahl).toEqual([{ text: "Nur tauschen: Max nach Kandel", frage: "Tausche Max Muster und Erika Beispiel am 28.12.2026" }]);   // beide stehen schon da, wo sie sollen
+  const e = eins(); e.gruppe.args.ziel = { "Max Muster": "Mainz", "Erika Beispiel": "Hanau" }; const c = await tauschLesen(e, { welt, richter: async () => ({ seiten: [] }) });
+  expect(c.wahl[0]).toEqual({ text: "Max nach Mainz, Erika nach Hanau", frage: "Versetze Max Muster am 28.12.2026 nach Mainz. Dann versetze Erika Beispiel am 28.12.2026 nach Hanau" });
+});

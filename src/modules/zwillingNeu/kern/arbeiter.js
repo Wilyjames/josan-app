@@ -6,7 +6,7 @@ import { ohneErneuern } from "../../planspielFassung/direkt/arbeiter/zugang.js";
 export const ANLAUF_MS = 15000;
 const fabrik = () => new Worker(new URL("../../planspielFassung/direkt/arbeiter/motor.worker.js", import.meta.url), { type: "module" });
 
-export function arbeiterNeu({ profil, sitzung, aufSitzung = () => () => {}, karte = () => ({}), akteur = () => null, leihe = () => null, vorrat = () => null, rechte = () => null, gelesen = () => null, huelle = null, neu = fabrik }) {
+export function arbeiterNeu({ profil, sitzung, aufSitzung = () => () => {}, karte = () => ({}), akteur = () => null, leihe = () => null, vorrat = () => null, rechte = () => null, gelesen = () => null, huelle = null, nur = "liste", neu = fabrik }) {   // nur : was der Worker rechnet (motor.worker.js) ; « josan » = Wilys Lesung der Stadt (josan/lesungHinten.js)
   let W = null, ab = null, frist = null, karteText = "", hoerer = null, tabellen = null, da = null, sagen, neben = new Set();
   const bereit = new Promise((ok) => { sagen = ok; });
   const schick = (x) => { if (W) W.postMessage(x); }, geliehen = () => { try { return leihe(); } catch (e) { console.error(e); return null; } };
@@ -37,7 +37,7 @@ export function arbeiterNeu({ profil, sitzung, aufSitzung = () => () => {}, kart
     let s = null; try { s = await sitzung(); } catch { /* il redemande lui-même */ }
     if (!W) return;
     const g = geliehen(), r = g ? rechteNeu() : null;
-    schick({ art: "start", nur: "liste", profil, sitzung: ohneErneuern(s), karte: karteNeu() || {}, akteur: akteur(), geliehen: r ? { ...g, rechte: r } : g, vorrat: eben(), gelesen: schonGelesen(), huelle });
+    schick({ art: "start", nur, profil, sitzung: ohneErneuern(s), karte: karteNeu() || {}, akteur: akteur(), geliehen: r ? { ...g, rechte: r } : g, vorrat: eben(), gelesen: schonGelesen(), huelle });
     ab = aufSitzung((n) => schick({ art: "sitzung", sitzung: ohneErneuern(n) }));
   })();
   return { bereit, weg, /** le même Worker pour un calcul de plus (entscheidung/arbeiter.js) : ses messages portent un numéro à eux. */ nebenan: { schicken(x) { auffrischen(); schick(x); }, hoeren(f) { neben.add(f); return () => neben.delete(f); } },

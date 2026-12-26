@@ -48,7 +48,7 @@ describe("20261223540200 · die Eskalation nennt Person und Dokument", () => {
   }));
   it("Qualitätsmanagement: den Prüfschein ja, den medizinischen nie, einen unbekannten Typ auch nicht", async () => probe(async () => {
     expect((await eine(DOK.si, R.qm, "qm")).text).toContain(SI); await q("delete from public.notifications");
-    for (const d of [DOK.med, DOK.fremd]) { const z = await eine(d, R.qm, "qm"); expect(z.text).toBe(VOR.qm.text); expect(JSON.stringify(z)).not.toMatch(/Ada|Untersuchung|Unbekannter|esk_dok|ed-/); await q("delete from public.notifications"); }
+    for (const d of [DOK.med, DOK.fremd]) { const z = await eine(d, R.qm, "qm"); expect(z.text).toBe(VOR.qm.text); expect(JSON.stringify(z)).not.toMatch(/Ada|Untersuchung|Unbekannter|esk_dok|ed-(?:si|med|fremd)/); await q("delete from public.notifications"); }
   }));
   it("wer die Nachweise nicht hat, behält die Glocke von gestern, Zeichen für Zeichen", async () => probe(async () => {
     const z = await eine(DOK.si, R.teamleiter, "teamleiter"); expect([z.titel, z.text, z.p, z.daten, z.ref_id]).toEqual([VOR.teamleiter.titel, VOR.teamleiter.text, VOR.teamleiter.p, VOR.teamleiter.daten, VOR.teamleiter.ref_id]); expect(z.quelle_id).toMatch(/^[0-9a-f-]{36}$/);

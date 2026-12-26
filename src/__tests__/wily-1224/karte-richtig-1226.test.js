@@ -8,7 +8,7 @@ it("das Büro : die Redensart wird der Auftrag ihrer Karte", () => {
   expect(k("Einmal Strg+Z für die Planung, bitte.")).toBe("Mach die letzte Änderung rückgängig");
   expect(k("Kannste mir sagen, ob es Silvester am Gbf stürmt?")).toBe("Wetter Silvester am Gbf?");
   expect(k("Ennos Fahrt streichen komplett")).toBe("Lös die Fahrt von Enno auf");
-  expect(k("Wir brauchen dringend Absperrgitter, frag die an.")).toBe("Weise der Materialwirtschaft eine Aufgabe zu: Absperrgitter bereitstellen, bis heute");
+  expect(k("Wir brauchen dringend Absperrgitter, frag die an.")).toBe(null);   // COORD 26.12 : Wily fragt, wie viele, und setzt keinen Tag (sachenFrage1226.js)
   expect(k("Das speichern für Projekt Eins, später gucken")).toBe("Speichere die Variante für Projekt Eins");
 });
 it("die App des Mitarbeiters", () => {
@@ -45,6 +45,14 @@ it("Zug 69 : was nach dem Zug 65 verloren ging, und jedes Mal das Gegenteil", ()
   expect(m("Ich lass meine Schicht, wie sie ist, lehn die Anfrage von Elif ab")).toBe("Ich lehne den Tausch mit Elif ab"); expect(m("Sitzplatz wieder freigeben")).toBe("Ich fahre nicht mit");
   for (const s of ["Ich sage die Schicht am 30.12. ab", "Ich nehme die Anfrage von Elif an", "Sitzplatz im Bus behalten"]) expect(m(s), s).toBe(null);
 });
-it("« Fordere vier Helme an » : hier keine Regel mehr, Z1 fragt nach der Baustelle und legt den Bedarf an (ressourcen-rest-1226)", () => {
-  for (const s of ["Fordere vier Helme an", "Fordere vier Helfer an", "Fordere drei Nachweise an"]) expect(k(s, "einsatzleiter"), s).toBe(null);
+it("« Fordere vier Helme an » : Wily fragt ; Leute und Nachweise nicht", () => {
+  expect(k("Fordere vier Helme an", "einsatzleiter")).toBe(null);   // COORD 26.12 : kein erfundener Tag ; Wily fragt nach der Baustelle (sachenFrage1226.js)
+  for (const s of ["Fordere vier Helfer an", "Fordere drei Nachweise an"]) expect(k(s, "einsatzleiter"), s).toBe(null); expect(k("Fordere vier Helme an", "material")).toBe(null);
+});
+it("Anschrift, Nachtrag, Reparatur, Fahrt : nie die Karte daneben", () => {
+  const welt = { data: { weeks: [], stammdaten: { mitarbeiter: [{ id: "m1", name: "Joris Fernbach" }] } } }, b = (s) => karteRichtig(s, { drole: "einsatzleiter", welt });
+  expect(b("Joris braucht fürs Navi die Straße von seiner Wohnung, leite die weiter")).toBe("Schick Joris Fernbach die Adresse der Unterkunft"); expect(b("Verlängere die Wohnung von Joris um eine Woche")).toBe(null);
+  expect(b("Nachtrag eins Stunden neu zwölf")).toBe("Setz beim Nachtrag N-001 die Stunden auf 12"); expect(b("Neuer Nachtrag, zwölf Stunden")).toBe(null);
+  expect(b("Kannst du für den Kleinwagen 8 die Reparatur anmelden, die muss noch wer genehmigen")).toBe("Leg die Reparatur am Kleinwagen 8 zur Genehmigung vor"); expect(b("Reparatur Kleinwagen 8 genehmigen")).toBe(null);
+  expect(b("Tausch bei der Fahrgemeinschaft den Wagen aus, die morgen früh losfährt, welche Strecke sag ich gleich")).toBe("Gib der Fahrt morgen ein anderes Fahrzeug"); expect(b("Pass die Fahrten dem Plan an")).toBe(null);
 });

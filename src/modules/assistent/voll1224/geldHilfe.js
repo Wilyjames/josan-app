@@ -7,6 +7,7 @@ import { anzeigeTag } from "../../../lib/dates.js";
 export const teilen = (satz) => { const i = txt(satz).search(/:\s/u); return i > 0 ? { kopf: txt(satz).slice(0, i), text: txt(txt(satz).slice(i + 1)) } : { kopf: txt(satz), text: "" }; };
 /** Une personne de l'app, au plus ; un nom inconnu après « von / bei / für » ou un homonyme arrête. */
 export function eine(satz, o, { muss = null } = {}) {
+  if (o.nur && o.nur.person) return { person: o.nur.person };   // S1 26.12 : ein Auftrag über alle liest jede Person einzeln (alleJe1226.js)
   const { personen, mehrdeutig } = personenImSatz(satz, maVon(o.welt));
   if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
   if (personen.length > 1) return { halt: "Bitte nur eine Person nennen." };

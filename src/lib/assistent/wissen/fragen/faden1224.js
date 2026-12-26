@@ -12,7 +12,7 @@ import { erkennen, flach, teile, zeitLesen, VORBEI } from "./erkennen.js";
 import { mitName } from "./personFrage.js"; import { schriftlich } from "../../gesprochen.js";
 import { datum, tagWort, monatWort, zeitraum } from "./werkzeug.js";
 import { berlinTag, berlinTagPlus } from "../../../dates.js"; import { nachfrageLesen } from "./relance1224.js";
-import { ganz } from "../../wortgrenze.js";   // ohne Rückblick-Schreibweise: ältere iPhones
+import { woherFrage } from "./leser/lnWoher1226.js"; import { ganz } from "../../wortgrenze.js";   // ohne Rückblick-Schreibweise: ältere iPhones
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 const L = (l) => (Array.isArray(l) ? l : []);
@@ -30,6 +30,7 @@ const NEIN = /^(?:(?:nein|nee|nö|ne|halt|stopp|quatsch|falsch|sorry|entschuldig
 const MEINTE = /^(?:ich\s+)?(?:meinte?|meine|wollte|(?:hab|habe)(?=\s.*gemeint))(?:\s+(?:doch|eigentlich|natürlich|aber|den|die))*\s+(.+?)(?:\s+gemeint)?$|^gemeint\s+(?:ist|war|waren|sind)\s+(.+)$|^(?:sondern|lieber|stattdessen|doch)\s+(.+)$/iu;
 const SONDERN = /^nicht\s+.+?[, ]+sondern\s+(.+)$/iu;
 const WARUM = /^(?:warum|wieso|weshalb)(?:\s+(?:das|denn|denn das|nicht|ist das so|ist das denn so|(?:steht|seh\S*|kommt) (?:ich )?(?:das|dies\S*|es)(?: (?:da|hier|dort|so))?|so(?:\s+(?:viele?|wenige?|hoch|niedrig|teuer|spät|früh|lange))?))?$|^(?:woher|wie) (?:weißt du das|kommt das|hast du das|kommst du darauf|kommst du drauf|kommt das zustande)(?: denn)?$/iu;
+const WOHER = /^(?:(?:woher|wie)\s+(?:weißt|weisst)\s+du\s+das|wie\s+(?:hast\s+du\s+das\s+geprüft|kommst\s+du\s+dr?auf)|(?:was|welche\s+\p{L}+)\s+hast\s+du\s+(?:dafür\s+|dazu\s+)?(?:geprüft|gelesen|angeschaut)|bist\s+du\s+(?:dir\s+)?(?:da\s+)?sicher|stimmt\s+das)(?:\s+(?:denn|eigentlich|so\s+genau|wirklich))?$/iu;
 // « Mach das » seul est un OUI (unterwegs.js#JA : la proposition que Wily vient de faire), pas « ouvre-le » ; « Mach das auf » ouvre toujours (T1, 24.12.2026)
 const ZEIG = /^(?:bitte\s+)?(?:zeig|zeige|öffne)\s+(?:mir\s+|uns\s+)?(?:das|es|den|die|ihn|sie|dies)(?:\s+(?:mal|bitte|auf|an|doch|genauer))*$|^(?:bitte\s+)?mach\s+(?:mir\s+|uns\s+)?(?:das|es|den|die|ihn|sie|dies)(?:\s+(?:mal|bitte|doch))*\s+auf$|^(?:zeig|zeigs|zeig's)(?:\s+(?:mir|uns))?(?:\s+(?:mal|bitte))*$|^(?:das|es)\s+(?:zeigen|öffnen)$/iu;
 const SCHICK = /^(?:kannst du\s+)?(?:schick|schicke|schreib|schreibe|sende|send|sag|sage|leite|teil|teile)\s+(.+)$/iu, SCHICKEN = /^(?:kannst du|bitte)\s+(.+?)\s+(?:schicken|schreiben|senden|sagen|mitteilen|weiterleiten)$/iu;
@@ -135,6 +136,7 @@ export function folgeLesen(roh, G, o = {}) {
   if (G && !leer && G.stand && WARUM_ANDERS.test(k) && ["lohn-f14", "lohn-f13"].includes(G.stand.id) && G.stand.person) return { satz: `Warum hat sich der Lohn von ${G.stand.person} geändert?` };
   if (G && !leer && G.stand && G.stand.id === "lohn-f16" && !G.stand.person && WER_NICHT.test(k)) { const wann = zeitText(G.stand.zeit, heute, G.zeitWort); return { satz: /nicht/iu.test(k) ? `Wessen Lohn ist${wann ? ` ${wann}` : ""} noch nicht freigegeben?` : `Wer ist${wann ? ` ${wann}` : ""} freigegeben?` }; }
   if (G && !leer && !o.auftragOffen && G.stand && G.stand.id === "lohn-f16" && !G.stand.person && /^(?:dann\s+)?gib\s+(?:sie|die|alle|diese)(?:\s+(?:alle|bitte|jetzt|löhne))*\s+frei$/iu.test(k)) { const wann = zeitText(G.stand.zeit, heute, G.zeitWort); return { satz: `Gib alle Löhne${wann ? ` ${wann}` : ""} frei` }; }   // « Gib sie alle frei » nach der Liste der Freigaben
+  if (G && !leer && G.stand && G.stand.id === "ln-f1" && G.stand.baustelle && WOHER.test(k)) return { satz: woherFrage(G.stand) };   // MA-3 26.12 : die Belege, nicht nur der Name der Quelle
   if (WARUM.test(k)) return !G || (z && z.drole === null && /^Gut, ich (?:mache|frage) n/u.test(G.kopf || "")) ? (z && z.drole === null ? null : nichts) : leer ? nochNicht() : fehlt || { f: warumAntwort(G, heute) };
   if (ZEIG.test(k)) return !G ? nichts : leer ? nochNicht() : G.geste ? { geste: G.geste } : { f: F("Dazu gibt es keine eigene Seite zum Öffnen.", { mehr: ["Alles, was ich dazu gelesen habe, steht in der Antwort."] }) };
   if (G && !leer && !G.rueck && !o.auftragOffen) { const nf = nachfrageLesen(k, G); if (nf) return nf; }   // « Von wem? », « Seit wann? », « Und welche noch? » (relance1224.js)

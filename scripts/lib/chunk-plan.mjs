@@ -185,7 +185,9 @@ export const FRAGE_WURZEL = "/src/modules/assistent/components/AssistentFrage.js
  *  geteilt-app-spaet, geteilt-beginn et geteilt-buero (≈ 4 Mo gz) sur le téléphone d'un salarié qui ouvre « Frag Wily ». Son morceau, fermé, vient après l'assistant. */
 export const FRAGEN_WURZEL = "/src/lib/assistent/wissen/fragen/index.js";
 /** Ce que Wily lit de lui-même à l'ouverture et à la première question, chez tout le monde : ses sources, et les étapes de la personne (quellen-zwilling.js) ; seules, elles tiraient geteilt-spaet et geteilt-mz. */
-export const FRAGEN_LESER = ["/src/modules/assistent/wissen/fragen-quellen/index.js", "/src/modules/tagesbericht/repository.js"];
+export const FRAGEN_LESER = ["/src/modules/assistent/wissen/fragen-quellen/index.js", "/src/modules/tagesbericht/repository.js",
+  // 26.12.2026 (A5) : de même au bureau, à l'instant où le champ paraît (useWissenQuellen, trainiertLaden) : 60 Ko lus, 4 Mo gz chargés, et le catalogue arrivait derrière eux (400 kbit/s : réponse 71 s après le champ).
+  "/src/modules/zwillingRegler/laden.js", "/src/modules/zwillingRegler/etape7/stand.js", "/src/modules/zwillingRegler/etape6/kontrolle.js", "/src/modules/zwillingRegler/quelle/sollGemeinsam1222.js", "/src/lib/assistent/trainiert/leser1225.js"];
 /** 26.12.2026 (A5) : un écran chargé à la demande, hors de l'assistant, qui ne lit que quelques petites pièces de sa fermeture (moins de LESEN_HOECHSTENS octets de source) : ces pièces vont dans geteilt-lesen,
  *  sinon l'écran fait descendre l'assistant entier (Lohn : 27 Ko lus, 2,1 Mo gz chargés). */
 export const LESEN_HOECHSTENS = 100 * 1024, NUR_ASSISTENT = /\/src\/(modules\/(assistent|wily\w*)|lib\/(assistent|ki|stimme))\//;
