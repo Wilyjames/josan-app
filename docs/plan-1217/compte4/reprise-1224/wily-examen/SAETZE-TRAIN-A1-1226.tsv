@@ -564,7 +564,6 @@ plan-f17	a1	muss die Elif am Samstag arbeiten oder nicht
 pers-f2	a1	wen darf ich gar nicht einplanen
 plan-f6	a1	wo fehlt am Freitag noch jemand
 pers-f14	a1	wie viele Sakras haben wir überhaupt
-pers-f12	a1	wer hat den Sakra-Schein
 plan-f23	a1	ist am Montag noch ein Sakra zu haben
 plan-f20	a1	wo fehlt noch der Sakra
 plan-f32	a1	wer springt in Probeheim ein, wenn einer krank wird
@@ -1103,7 +1102,6 @@ fz-f1	a1	ist der Kombi am Montag frei
 unt-f2	a1	ist die Pension im Januar frei
 plan-f12	a1	wie viele Stunden hat die Gesa in der Woche vom 11. Januar
 plan-f30	a1	wer macht zu viel
-lohn-f14	a1	wer hat die höchste Abrechnung
 fuel-f6	a1	wer tankt am meisten
 lohn-f24	a1	wer hat letzte Woche mehr als erlaubt gearbeitet
 nb-f1	a1	wer wurde am längsten nicht eingeteilt
@@ -1130,3 +1128,873 @@ plan-f6	a1	welche Aufsicht fehlt noch im Plan am Donnerstag
 frei-f8	a1	fehlt am Montag ein Büp
 plan-f7	a1	welche Schicht ist nicht fertig eingegeben
 w:satzfunktion	a1	was verdient ein Sakra in der Stunde
+plan-f21	a1	doppelt eingeteilt?
+plan-f21	a1	wer steht zweimal drin
+plan-f21	a1	Doppelbelegung Dienstag
+plan-f21	a1	zwei Schichten an einem Tag, wer
+plan-f21	a1	Überschneidungen im Plan
+plan-f21	a1	wen hab ich doppelt
+plan-f21	a1	gleiche Person zwei Orte
+plan-f21	a1	Dopplungen KW 2
+plan-f21	a1	wer müsste sich zerteilen
+plan-f21	a1	zweimal am selben Tag dran
+plan-f21	a1	Kann ja nicht sein, dass einer gleichzeitig in Testdorf und in Hanau ist, wen betrifft das
+plan-f21	a1	Ich hab gestern viel hin und her geschoben, hab ich dabei jemanden zweimal eingetragen
+plan-f21	a1	Bevor ich den Plan verschicke, gibt es Leute mit zwei Einsätzen am gleichen Tag
+plan-f21	a1	Der Enno sagt, er soll am Freitag früh und abends raus, wen hat es noch so erwischt
+plan-f21	a1	Beim Kopieren der Woche ist was schiefgegangen, wer taucht jetzt an einem Tag doppelt auf
+plan-f21	a1	Schau mal nach Kollisionen, wer ist auf zwei Baustellen gleichzeitig verplant
+plan-f21	a1	Einer kann nicht zwei Dienste an einem Tag machen, bei wem steht das aber so
+plan-f21	a1	Am Neujahrstag sind wir knapp, hab ich da aus Versehen einen zweimal genommen
+plan-f21	a1	Welche Namen kommen am Mittwoch mehr als einmal im Plan vor
+plan-f21	a1	Tag und Nacht am selben Datum, bei welchen Leuten ist das der Fall
+plan-f21	a1	äh ist jemand doppelt drin im plan
+plan-f21	a1	sag mal hab ich wen zweimal eingeteilt
+plan-f21	a1	ähm wer hat zwei schichten an einem tag
+plan-f21	a1	ja am samstag ist da einer doppelt
+plan-f21	a1	also nächste woche doppelte einträge gibts da welche
+plan-f21	a1	wer ist an zwei orten gleichzeitig
+plan-f21	a1	hallo steht der piet zweimal am donnerstag
+plan-f21	a1	äh wer muss zweimal raus an einem tag
+plan-f21	a1	gibts personen mit zwei einsätzen am gleichen tag
+plan-f21	a1	wen hab ich da doppelt gemoppelt
+plan-f21	a1	wer steht'n do zwamol drin
+plan-f21	a1	wea is doppelt eideilt
+plan-f21	a1	wer isch zweimol igteilt am gliche Tag
+plan-f21	a1	hab isch do äner doppelt im Plan
+plan-f21	a1	wer hot'n zwaa Schichte am selwe Daach
+plan-f21	a1	wen ham wa'n da zweemal
+plan-f21	a1	wer steht dann do zweimol op eemol
+plan-f21	a1	Eine Person zwei Schicht ein Tag, wer
+plan-f21	a1	Mann doppelt im Plan welche
+plan-f21	a1	is do aaner uff zwaa Baustelle gleichzeitisch
+plan-f22	a1	Anwesenheit heute
+plan-f22	a1	Vor-Ort-Meldungen
+plan-f22	a1	hat sich Enno gemeldet
+plan-f22	a1	Ankunft Testdorf bestätigt?
+plan-f22	a1	wer fehlt vor Ort
+plan-f22	a1	alle eingetroffen?
+plan-f22	a1	Check-in heute früh
+plan-f22	a1	steht die Mannschaft schon am Gleis
+plan-f22	a1	Es ist jetzt halb acht, wer hat sich auf der Baustelle noch nicht gemeldet
+plan-f22	a1	Der Kunde ruft an und sagt, da wäre keiner, wer von uns hat denn schon seine Ankunft gemeldet
+plan-f22	a1	Ich will nur sicher sein, dass alle gut angekommen sind, wer hat das bestätigt
+plan-f22	a1	Die Straßen sind glatt heute, sind die Leute in Übungstal schon eingetroffen
+plan-f22	a1	Um sechs ging es los, von wem hab ich noch keine Meldung, dass er vor Ort ist
+plan-f22	a1	Hat der Falk sich heute Morgen angemeldet oder muss ich ihn anrufen
+plan-f22	a1	Wie viele von den acht Leuten haben schon gedrückt, dass sie da sind
+plan-f22	a1	Für die Nachtschicht: wer hat gemeldet, dass er auf der Baustelle steht
+plan-f22	a1	Bevor ich das Gleis freigebe, sind alle Posten vor Ort gemeldet
+plan-f22	a1	Die Cleo hat Probleme mit dem Handy, steht sie trotzdem als angekommen drin
+plan-f22	a1	äh wer hat sich denn schon gemeldet heute
+plan-f22	a1	sag mal sind alle da auf der baustelle
+plan-f22	a1	ähm ist der piet schon vor ort
+plan-f22	a1	ja wer ist noch nicht angekommen
+plan-f22	a1	also in probeheim sind da alle eingetroffen
+plan-f22	a1	wer hat heute früh auf vor ort gedrückt
+plan-f22	a1	hallo hat sich der hanno schon angemeldet
+plan-f22	a1	äh wer fehlt denn noch von der frühschicht vor ort
+plan-f22	a1	wie viele sind schon auf der baustelle
+plan-f22	a1	hat jeder gemeldet dass er da ist
+plan-f22	a1	sin'n schunn all do uff de Baustell
+plan-f22	a1	is da Linus scho okemma
+plan-f22	a1	wer isch no nit acho hüt
+plan-f22	a1	wer hot sisch heit frih noch net gemeld
+plan-f22	a1	is de Bruno schunn vor Ort
+plan-f22	a1	sind'n de Jungs schon anjekommen
+plan-f22	a1	wer is noch nit op d'r Baustell
+plan-f22	a1	Alle Leute da auf Baustelle heute
+plan-f22	a1	Kollege schon gekommen Testdorf
+plan-f22	a1	hot sisch die Kira schunn aagemeld heit
+plan-f23	a1	Sakra frei morgen?
+plan-f23	a1	freie Aufsicht am Freitag
+plan-f23	a1	welcher Büp hätte Zeit
+plan-f23	a1	SAS verfügbar Montag
+plan-f23	a1	noch ein Sakra übrig
+plan-f23	a1	wer von den Sakras kann Samstag
+plan-f23	a1	SA ohne Einsatz am Dienstag
+plan-f23	a1	Sicherungsposten frei Donnerstag, welche
+plan-f23	a1	unverplanter Sakra KW 2
+plan-f23	a1	Aufsicht zur Verfügung heute Nacht
+plan-f23	a1	Der Kunde will für Mittwoch noch eine Aufsicht dazu, welche von unseren SAS ist da nicht eingeteilt
+plan-f23	a1	Ich hab nur drei Sakras, ist von denen am 5. Januar einer zu haben
+plan-f23	a1	Falls der Arvid ausfällt, welcher Sakra steht am Montag nicht im Plan
+plan-f23	a1	Nur Leute mit Büp interessieren mich, wer davon hat am Samstag keine Schicht
+plan-f23	a1	Kriegen wir für die Zusatzschicht am Freitag überhaupt noch eine freie Sicherungsaufsicht
+plan-f23	a1	Such mir unter den Sakras einen, der am Sonntag noch nichts hat
+plan-f23	a1	Posten hab ich genug, aber welche Aufsicht hat am 8. Januar noch Luft
+plan-f23	a1	Die Nacht auf Dienstag ist offen, welcher SAS wäre da noch nicht verplant
+plan-f23	a1	Gibt es am Neujahrstag wenigstens einen Bahnübergangsposten, der frei ist
+plan-f23	a1	Wie viele von unseren Sicherungsaufsichten sind nächsten Donnerstag nicht im Einsatz
+plan-f23	a1	äh ist morgen noch ein sakra frei
+plan-f23	a1	sag mal welche aufsicht hat am montag nichts
+plan-f23	a1	ähm ein büp für samstag ist da einer frei
+plan-f23	a1	ja welche sas sind am mittwoch nicht eingeteilt
+plan-f23	a1	also von den sakras wer hat heute keine schicht
+plan-f23	a1	haben wir am freitag noch eine freie sa
+plan-f23	a1	hallo ich brauch einen freien sakra für den neunten
+plan-f23	a1	äh posten mit schein wer ist da dienstag übrig
+plan-f23	a1	welcher sakra sitzt am donnerstag daheim
+plan-f23	a1	gibts noch einen büp ohne einsatz am sonntag
+plan-f23	a1	hammer morsche noch en Sakra frei
+plan-f23	a1	ham ma am Mondog no an freien Sakra
+plan-f23	a1	hemmer no e freii Ufsicht am Fritig
+plan-f23	a1	welcher Sakra hot'n am Samschdaach nix
+plan-f23	a1	is am Mittwoch noch e SA zu hawwe
+plan-f23	a1	ham wa'n noch nen Büp frei morjen
+plan-f23	a1	hat noch ne Aufsicht Zeit am Donnerstag
+plan-f23	a1	Sakra ohne Arbeit Montag welche
+plan-f23	a1	Aufsicht frei Freitag Name
+plan-f23	a1	welche SAS hot dann am Sunndaach Luft
+plan-f24	a1	Plan schon raus?
+plan-f24	a1	wurde der Plan verschickt
+plan-f24	a1	Wochenplan gesendet
+plan-f24	a1	haben die Leute den Plan
+plan-f24	a1	KW 2 veröffentlicht?
+plan-f24	a1	Plan freigegeben oder nicht
+plan-f24	a1	ist die Einteilung rausgegangen
+plan-f24	a1	wann ging der Plan raus
+plan-f24	a1	haben alle den neuen Plan gekriegt
+plan-f24	a1	Plan noch intern?
+plan-f24	a1	Die Jungs fragen mich nach nächster Woche, hab ich denen den Plan schon geschickt
+plan-f24	a1	Ich weiß nicht mehr, ob ich am Donnerstag auf Senden gedrückt habe, ist die KW 2 draußen
+plan-f24	a1	Es hat sich noch keiner beschwert, vielleicht hat ihn auch keiner bekommen, ist der Plan raus
+plan-f24	a1	Bevor ich noch was ändere: sehen die Mitarbeiter den Plan für Januar schon
+plan-f24	a1	Meine Kollegin wollte das machen, hat sie den Wochenplan an alle verteilt
+plan-f24	a1	Der Enno sagt, bei ihm steht nächste Woche nichts, haben wir das schon veröffentlicht
+plan-f24	a1	Laut Absprache muss er bis Freitag bei den Leuten sein, ist das passiert
+plan-f24	a1	Können die Leute auf ihrem Handy schon die erste Januarwoche sehen
+plan-f24	a1	Ist die Woche nach Neujahr noch ein Entwurf oder haben sie die schon
+plan-f24	a1	Hat das mit dem Verschicken gestern geklappt, haben alle ihre Schichten
+plan-f24	a1	äh ist der plan schon raus
+plan-f24	a1	sag mal hab ich den plan schon geschickt
+plan-f24	a1	ähm haben die leute die einteilung für nächste woche
+plan-f24	a1	ja wurde kw eins schon verschickt
+plan-f24	a1	also der plan ist der schon bei den leuten
+plan-f24	a1	wissen die schon ihre schichten für januar
+plan-f24	a1	hallo ist der wochenplan veröffentlicht
+plan-f24	a1	äh sehen die mitarbeiter den plan schon
+plan-f24	a1	hat jeder seinen plan bekommen
+plan-f24	a1	ging das gestern raus mit dem plan
+plan-f24	a1	is'n de Plan schunn drauß
+plan-f24	a1	is da Plan scho nausgschickt
+plan-f24	a1	isch de Plan scho dusse
+plan-f24	a1	hawwe die Leit de Plan schunn
+plan-f24	a1	hot'n jeder sein Plan kriggt
+plan-f24	a1	is'n der Plan schon raus jejangen
+plan-f24	a1	han die Lück de Plan ald
+plan-f24	a1	Plan schicken schon gemacht oder nicht
+plan-f24	a1	Leute haben Plan für Woche ja
+plan-f24	a1	hommer de Plan fer nächst Woch schunn verschickt
+plan-f25	a1	größte Baustelle nächste Woche
+plan-f25	a1	wo stehen die meisten Leute
+plan-f25	a1	stärkste Besetzung
+plan-f25	a1	Personal je Baustelle
+plan-f25	a1	kleinste Truppe wo
+plan-f25	a1	Leute pro Baustelle KW 1
+plan-f25	a1	wo ist am meisten los
+plan-f25	a1	Mannstärke Testdorf gegen Hanau
+plan-f25	a1	wie verteilt sich das Personal
+plan-f25	a1	wo sind nur zwei Mann
+plan-f25	a1	Ich will wissen, wo wir am meisten Personal binden, welche Baustelle ist das
+plan-f25	a1	Für die Essensbestellung: an welchem Ort sind am Montag die meisten von uns
+plan-f25	a1	Der Chef fährt morgen raus und will möglichst viele treffen, wo steht die größte Mannschaft
+plan-f25	a1	Verglichen miteinander, welche Baustelle braucht gerade am meisten Leute
+plan-f25	a1	Wenn ich irgendwo zwei abziehen muss, wo sind denn viele auf einem Haufen
+plan-f25	a1	Wie viele Leute stehen nächste Woche auf jeder einzelnen Baustelle
+plan-f25	a1	Zeig mir die Baustellen sortiert nach der Zahl der Leute
+plan-f25	a1	In welchem Ort haben wir im Januar die kleinste Besetzung
+plan-f25	a1	Wie viel Mann hat Übungstal und wie viel Probeheim
+plan-f25	a1	Auf welcher Stelle arbeiten zwischen den Jahren die meisten
+plan-f25	a1	äh wo sind denn die meisten leute
+plan-f25	a1	sag mal welche baustelle ist am größten
+plan-f25	a1	ähm wo haben wir am wenigsten leute stehen
+plan-f25	a1	ja wie viele leute sind auf welcher baustelle
+plan-f25	a1	also wo steht die größte mannschaft
+plan-f25	a1	welche baustelle frisst das meiste personal
+plan-f25	a1	hallo wie ist die verteilung auf die baustellen
+plan-f25	a1	äh nächste woche wo ist da am meisten besetzt
+plan-f25	a1	wo arbeiten morgen die meisten von uns
+plan-f25	a1	wie viele mann je baustelle bitte
+plan-f25	a1	wo sin'n die meiste Leit
+plan-f25	a1	wo san de meistn vo uns
+plan-f25	a1	wo isch die gröscht Truppe
+plan-f25	a1	uff welcher Baustell steh'n die meiste
+plan-f25	a1	wo hammer'n am wenischste Leit
+plan-f25	a1	wo is'n die jrößte Truppe von uns
+plan-f25	a1	wo sin de mihtste Lück
+plan-f25	a1	Welche Baustelle viele Leute, welche wenig
+plan-f25	a1	Baustelle mit meiste Mann nächste Woche
+plan-f25	a1	wo steh'n dann all die Leit rum
+plan-f26	a1	Besetzung in Prozent
+plan-f26	a1	wie voll ist der Plan
+plan-f26	a1	Quote KW 1
+plan-f26	a1	Anteil besetzter Posten
+plan-f26	a1	wie weit sind wir mit der Einteilung
+plan-f26	a1	Besetzungsgrad Januar
+plan-f26	a1	haben wir die Hälfte schon
+plan-f26	a1	Füllstand Wochenplan
+plan-f26	a1	sind wir über 90 Prozent
+plan-f26	a1	Prozent offen nächste Woche
+plan-f26	a1	Für den Bericht an die Geschäftsführung: welcher Anteil der Posten ist nächste Woche besetzt
+plan-f26	a1	Letzte Woche waren wir bei fast hundert, wo stehen wir jetzt prozentual
+plan-f26	a1	Ich brauch keine Namen, nur eine Zahl, wie viel Prozent der Plätze sind vergeben
+plan-f26	a1	Wenn man die offenen gegen alle rechnet, was ergibt das für eine Quote in KW 2
+plan-f26	a1	Sind wir mit dem Plan eher bei der Hälfte oder schon fast durch
+plan-f26	a1	Der Kunde will eine Zusage über 95 Prozent, wie hoch ist unsere Besetzung im Januar
+plan-f26	a1	Wie hat sich der Besetzungsgrad entwickelt, wie viel Prozent sind es diese Woche
+plan-f26	a1	Über alle Baustellen gerechnet, zu welchem Teil ist nächste Woche schon jemand eingetragen
+plan-f26	a1	In Testdorf fehlt noch einiges, wie viel Prozent haben wir dort
+plan-f26	a1	Die Ampel steht auf gelb, wie viel Prozent der Posten haben denn einen Namen
+plan-f26	a1	äh wie viel prozent haben wir besetzt
+plan-f26	a1	sag mal wie voll ist der plan schon
+plan-f26	a1	ähm die quote für nächste woche bitte
+plan-f26	a1	ja wie viel prozent sind noch offen
+plan-f26	a1	also besetzungsgrad kw zwei
+plan-f26	a1	wie weit bin ich mit dem plan in prozent
+plan-f26	a1	hallo wie hoch ist die besetzung im januar
+plan-f26	a1	äh sind wir bei hundert prozent
+plan-f26	a1	anteil der vergebenen posten wie hoch
+plan-f26	a1	welcher prozentsatz ist schon verteilt
+plan-f26	a1	wieviel Prozent hammer dann besetzt
+plan-f26	a1	wia vui Prozent san scho eideilt
+plan-f26	a1	wie viel Prozent hemmer scho bsetzt
+plan-f26	a1	wie voll is'n de Plan in Prozent
+plan-f26	a1	wieviel Prozent fehle'n noch
+plan-f26	a1	wie ville Prozent han mer voll
+plan-f26	a1	wieviel Prozent ham wa'n schon weg
+plan-f26	a1	Plan voll wie viel Prozent
+plan-f26	a1	Prozent Posten besetzt sagen bitte
+plan-f26	a1	sin mer schunn bei neunzisch Prozent
+plan-f27	a1	Ausfälle Dezember
+plan-f27	a1	wie viele Schichten geplatzt
+plan-f27	a1	Stornos letzte Woche
+plan-f27	a1	abgesagte Einsätze, Anzahl
+plan-f27	a1	wurde was gestrichen
+plan-f27	a1	Zahl der Absagen im Herbst
+plan-f27	a1	ausgefallene Schichten Testdorf
+plan-f27	a1	Kunde hat storniert, wie oft
+plan-f27	a1	wie viel ist flachgefallen
+plan-f27	a1	weggefallene Dienste KW 51
+plan-f27	a1	Ich will dem Kunden die abgesagten Einsätze berechnen, welche wurden im Dezember storniert
+plan-f27	a1	Wegen dem Schnee ist doch einiges ins Wasser gefallen, wie viele Schichten waren das
+plan-f27	a1	Uns fehlt Umsatz, wie viele Einsätze sind im November nicht gelaufen
+plan-f27	a1	Der Kunde in Hanau sagt ständig kurzfristig ab, wie viele Schichten sind dort schon ausgefallen
+plan-f27	a1	Verglichen mit dem Sommer, wie viele Ausfälle hatten wir im letzten Quartal
+plan-f27	a1	Welche geplanten Schichten haben am Ende gar nicht stattgefunden
+plan-f27	a1	Ich mach die Statistik fertig, wie oft mussten wir dieses Jahr einen Einsatz streichen
+plan-f27	a1	Am 23. sollte doch was sein in Modellingen, ist das ausgefallen
+plan-f27	a1	Zwischen Montag und heute, wie viele Dienste wurden abgeblasen
+plan-f27	a1	Hatten wir im Oktober auch schon so viele Stornierungen
+plan-f27	a1	äh wie viele ausfälle hatten wir denn
+plan-f27	a1	sag mal wie viele schichten wurden abgesagt
+plan-f27	a1	ähm im november was ist da ausgefallen
+plan-f27	a1	ja wie oft hat der kunde storniert
+plan-f27	a1	also ausfälle diese woche gabs welche
+plan-f27	a1	welche einsätze sind geplatzt
+plan-f27	a1	hallo die stornierungen vom dezember bitte
+plan-f27	a1	äh ist gestern was ausgefallen
+plan-f27	a1	wie viele dienste sind nicht zustande gekommen
+plan-f27	a1	was wurde alles gestrichen letzten monat
+plan-f27	a1	wieviel Schichte sin'n ausgfalle
+plan-f27	a1	wia vui is'n ausgfoin im Dezember
+plan-f27	a1	wie viel Schichte sind usgfalle
+plan-f27	a1	wie oft hot de Kunde abgsaacht
+plan-f27	a1	wat is'n alles ausjefallen letzte Woche
+plan-f27	a1	is geschtern ebbes ausgfalle
+plan-f27	a1	wievill Schichte sin usjefalle
+plan-f27	a1	Schicht nicht gemacht weil abgesagt, wie viele
+plan-f27	a1	Kunde absagen wie viel mal
+plan-f27	a1	was is'n alles geplatzt den Monat
+plan-f28	a1	alles bereit für Montag?
+plan-f28	a1	Woche startklar
+plan-f28	a1	können wir loslegen
+plan-f28	a1	steht die KW 2
+plan-f28	a1	fehlt noch irgendwas für nächste Woche
+plan-f28	a1	Check für die Woche
+plan-f28	a1	sind wir vorbereitet
+plan-f28	a1	alles im Lot mit KW 1
+plan-f28	a1	Generalprobe nächste Woche
+plan-f28	a1	grünes Licht für Montag
+plan-f28	a1	Ich geh jetzt ins Wochenende, kann ich beruhigt sein, dass für Montag alles steht
+plan-f28	a1	Einmal komplett durchgeschaut: Leute, Material, Autos, passt für diese Woche alles
+plan-f28	a1	Bevor der Stress losgeht, haben wir für die erste Januarwoche an alles gedacht
+plan-f28	a1	Der Chef fragt gleich in der Runde, ob die Woche steht, was sag ich ihm
+plan-f28	a1	Ich hab ein komisches Gefühl bei nächster Woche, ist da wirklich alles fertig
+plan-f28	a1	Mal ehrlich, sind wir für Montag gerüstet oder hakt es noch wo
+plan-f28	a1	Vor der Übergabe an die Kollegin: ist die Woche rund oder bleibt was liegen
+plan-f28	a1	Was müsste noch passieren, damit nächste Woche alles bereit ist
+plan-f28	a1	Kann die Woche so starten, wie sie jetzt aussieht
+plan-f28	a1	Haben alle Schichten dieser Woche, was sie brauchen
+plan-f28	a1	äh ist für nächste woche alles fertig
+plan-f28	a1	sag mal sind wir bereit für montag
+plan-f28	a1	ähm steht die woche so
+plan-f28	a1	ja passt alles für kw eins
+plan-f28	a1	also ist alles vorbereitet
+plan-f28	a1	kann ich feierabend machen oder fehlt noch was für morgen
+plan-f28	a1	hallo ist die woche komplett
+plan-f28	a1	äh fehlt was für die nächste woche
+plan-f28	a1	haben wir an alles gedacht für januar
+plan-f28	a1	läuft alles für diese woche
+plan-f28	a1	is'n alles parat fer nächst Woch
+plan-f28	a1	is ois beinand fia Mondog
+plan-f28	a1	isch alles zwäg für nächschti Wuche
+plan-f28	a1	hammer alles fer Mondaach
+plan-f28	a1	basst alles fer die Woch odder net
+plan-f28	a1	ham wa alles für nächste Woche
+plan-f28	a1	is alles klor för nächste Woch
+plan-f28	a1	Woche alles gut, alles da
+plan-f28	a1	Nächste Woche fertig alles ja nein
+plan-f28	a1	kann's am Mondaach losgehe odder klemmt's
+plan-f29	a1	reicht das Personal
+plan-f29	a1	genug Leute KW 2
+plan-f29	a1	kriegen wir das gestemmt
+plan-f29	a1	Personal knapp im Januar?
+plan-f29	a1	schaffen wir den Februar mit unseren Leuten
+plan-f29	a1	Leute zu viel oder zu wenig
+plan-f29	a1	Mannschaft groß genug
+plan-f29	a1	muss ich Leihkräfte holen
+plan-f29	a1	Engpass nächste Woche
+plan-f29	a1	Zwei sind krank und einer im Urlaub, kommen wir nächste Woche trotzdem hin mit der Mannschaft
+plan-f29	a1	Der Kunde will im Januar aufstocken, geben das unsere Leute überhaupt her
+plan-f29	a1	Bevor ich eine Anzeige schalte: haben wir für das Frühjahr zu wenig Personal
+plan-f29	a1	Rechne mal durch, ob uns für die erste Januarwoche Köpfe fehlen
+plan-f29	a1	Ich hab das Gefühl, wir laufen auf Kante, haben wir noch Reserven beim Personal
+plan-f29	a1	Wenn alle Aufträge kommen, reicht unsere Truppe dann im März
+plan-f29	a1	Kommen wir um die Leihfirma rum oder brauchen wir nächste Woche welche von außen
+plan-f29	a1	Sind wir im Februar eher überbesetzt oder unterbesetzt
+plan-f29	a1	Letztes Jahr war der Januar eng, wie sieht es diesmal mit dem Personal aus
+plan-f29	a1	Wie viele Leute bräuchten wir nächste Woche und wie viele haben wir
+plan-f29	a1	äh haben wir genug leute für januar
+plan-f29	a1	sag mal reichen unsere leute nächste woche
+plan-f29	a1	ähm fehlt uns personal im februar
+plan-f29	a1	ja kommen wir hin mit den leuten
+plan-f29	a1	also muss ich noch wen einstellen für das frühjahr
+plan-f29	a1	haben wir genug mann für kw drei
+plan-f29	a1	hallo wie knapp ist es nächste woche mit dem personal
+plan-f29	a1	äh brauchen wir leiharbeiter im januar
+plan-f29	a1	sind wir genug für die ganzen aufträge
+plan-f29	a1	geht das auf mit unseren leuten
+plan-f29	a1	hammer genunk Leit nächst Woch
+plan-f29	a1	ham ma gnua Leid fian Januar
+plan-f29	a1	hemmer gnueg Lüt für d Wuche
+plan-f29	a1	lange'n die Leit fer Februar
+plan-f29	a1	komme mer hi mit unsre Leit
+plan-f29	a1	ham wa jenug Leute für Januar
+plan-f29	a1	han mer jenoch Lück
+plan-f29	a1	Leute genug für Arbeit nächste Woche
+plan-f29	a1	Brauchen mehr Leute oder passt
+plan-f29	a1	langt's dann mit de Mannschaft im Jannewar
+plan-f30	a1	zu viele Stunden diese Woche
+plan-f30	a1	wer schuftet zu viel
+plan-f30	a1	Überlastung KW 1
+plan-f30	a1	wer braucht Entlastung
+plan-f30	a1	wer ist über 48
+plan-f30	a1	Arbeitszeit überschritten bei wem
+plan-f30	a1	wer hat keinen Tag Pause
+plan-f30	a1	sieben Tage am Stück, wer
+plan-f30	a1	wer geht auf dem Zahnfleisch
+plan-f30	a1	Mir ist aufgefallen, dass ein paar jeden Tag raus müssen, wer arbeitet diese Woche mehr als gut ist
+plan-f30	a1	Die Arbeitsschutzbeauftragte fragt, bei wem wir über den erlaubten Wochenstunden liegen
+plan-f30	a1	Nicht dass uns jemand umkippt, wen haben wir gerade zu stark eingespannt
+plan-f30	a1	Wer von den Leuten hat seit über einer Woche keinen freien Tag gehabt
+plan-f30	a1	Ich muss jemand rausnehmen, wer hat nächste Woche deutlich zu viel auf dem Zettel
+plan-f30	a1	Laut Gesetz ist bei 48 Schluss, wer käme mit dem jetzigen Plan darüber
+plan-f30	a1	Bei wem muss ich aufpassen, dass er nicht zu viele Schichten hintereinander macht
+plan-f30	a1	Der Betriebsrat hat sich beschwert, wen haben wir im Dezember zu viel arbeiten lassen
+plan-f30	a1	Einige springen immer ein und kommen nie zur Ruhe, wer ist gerade am Limit
+plan-f30	a1	Wessen Woche ist zu voll geworden, seit der Falk krank ist
+plan-f30	a1	äh wer arbeitet denn zu viel
+plan-f30	a1	sag mal wer ist gerade überlastet
+plan-f30	a1	ähm wer hat zu viele stunden nächste woche
+plan-f30	a1	ja wer kommt über achtundvierzig stunden
+plan-f30	a1	also wer hat zu viele tage hintereinander
+plan-f30	a1	wen muss ich mal entlasten
+plan-f30	a1	hallo wer ist am limit
+plan-f30	a1	äh bei wem wird es zu viel diese woche
+plan-f30	a1	wer hatte schon lange kein frei mehr
+plan-f30	a1	wer schafft über die erlaubten stunden
+plan-f30	a1	wer schafft'n zu viel diss Woch
+plan-f30	a1	wea arbat zvui
+plan-f30	a1	wer schafft z'viel die Wuche
+plan-f30	a1	wer hot'n gar kaan freie Daach mehr
+plan-f30	a1	wer is'n iwwerlaschdet
+plan-f30	a1	wer ackert'n zu viel bei uns
+plan-f30	a1	wer arbeid zo vill
+plan-f30	a1	Wer zu viel arbeiten diese Woche
+plan-f30	a1	Mann immer Schicht nie frei, wer
+plan-f30	a1	wer is'n fix un ferdisch vor lauter Schichte
+fg-f21	a1	in welchem Auto sitzen zu viele Leute
+nb-f9	a1	welche Belege hab ich zweimal
+sys-f21	a1	haben wir Mitarbeiter doppelt angelegt
+w:bettdoppelt	a1	sind zwei Leute im selben Bett gebucht
+plan-f30	a1	wer arbeitet zehn Tage hintereinander
+plan-f5	a1	wer kommt nach der Spätschicht zu früh wieder dran
+plan-f13	a1	wie viele Schichten sind am Samstag
+plan-f1	a1	wer hat am Freitag Frühschicht und wer Spätschicht
+sys-f5	a1	wo widersprechen sich die Daten
+fz-f6	a1	wer hat am Dienstag welchen Wagen
+plan-f46	a1	wer hat sich heute verspätet
+plan-f1	a1	wer soll heute in Hanau sein
+plan-f4	a1	wer hat für heute Nacht noch nicht zugesagt
+sys-f4	a1	wer hat sich heute in der App angemeldet
+plan-f8	a1	wer kommt heute nicht, weil krank
+mat-f13	a1	was kommt heute an Geräten zurück
+fg-f7	a1	welche Fahrt findet nicht statt
+lohn-f4	a1	von wem fehlt die Zeit von gestern
+ln-f8	a1	welche Nachweise sind schon beim Kunden angekommen
+plan-f3	a1	wer könnte in Übungstal Aufsicht machen
+plan-f2	a1	wer hat am Donnerstag überhaupt keine Schicht
+plan-f20	a1	wo läuft am Montag eine Schicht ohne Aufsicht
+plan-f17	a1	ist der Arvid am Montag zu haben
+plan-f32	a1	welche Aufsicht könnte heute Nacht einspringen
+pers-f14	a1	wie viele SAS stehen in den Stammdaten
+plan-f6	a1	wo ist die Stelle vom Sakra noch frei
+fz-f1	a1	welcher Bus ist am Mittwoch noch frei
+lohn-f23	a1	was kriegt ein Sakra an Zuschlag nachts
+ln-f8	a1	sind die Nachweise von letzter Woche schon raus
+kom-f3	a1	haben alle die Planänderung gelesen
+w:glocke	a1	welche Meldungen gingen an die Leute raus
+lohn-f20	a1	haben alle ihre Lohnabrechnung gekriegt
+plan-f4	a1	haben alle ihre Schicht angenommen
+plan-f28	a1	ist der Plan fertig für Montag
+w:maillauf	a1	ging die Mail an den Kunden raus
+plan-f10	a1	was wurde nach dem Verschicken noch geändert
+pro-f8	a1	ist das Angebot für Neustadt schon draußen
+sys-f3	a1	dürfen die Teamleiter den Plan sehen
+mat-f15	a1	auf welcher Baustelle liegt am meisten Material
+qm-f20	a1	wo hatten wir die meisten Mängel
+nb-f10	a1	bei welcher Baustelle fehlen die meisten Nachweise
+plan-f31	a1	welche Baustelle macht uns am meisten Kummer
+plan-f11	a1	an wie vielen Orten arbeiten wir nächste Woche
+plan-f44	a1	an welchen Orten sind wir heute
+plan-f1	a1	wer ist alles in Probeheim am Dienstag
+pro-f12	a1	wie viele Leute stecken im Projekt Übung Drei
+unt-f21	a1	wie voll sind unsere Unterkünfte
+pro-f20	a1	wie viel Prozent vom Auftrag Hanau sind verbraucht
+w:meilenstein	a1	zu wie viel Prozent ist die Baustelle fertig
+w:quote	a1	wie ist unsere Quote im Schnitt
+plan-f6	a1	welche Posten hab ich noch nicht vergeben
+wi-f36	a1	wie viel Prozent waren im Dezember krank
+plan-f28	a1	sind wir mit der Planung für Montag durch
+wi-f1	a1	wie viel Prozent Marge haben wir in Testdorf
+unt-f19	a1	wie war die Belegung im Herbst
+pers-f19	a1	wie oft hat Krankheit uns im Dezember getroffen
+fg-f7	a1	welche Fahrten sind gestrichen
+fuel-f9	a1	wie viele Tankanfragen haben wir abgelehnt
+ln-f6	a1	welcher Kunde schickt uns die Nachweise am häufigsten zurück
+fz-f8	a1	welche Wagen fallen gerade aus
+plan-f10	a1	welche Schicht wurde gestern rausgenommen
+qm-f10	a1	hatten wir dieses Jahr einen Unfall auf der Baustelle
+plan-f7	a1	bei welchen Einsätzen ist was nicht eingetragen
+koo-f3	a1	was hätte längst fertig sein müssen
+koo-f1	a1	was muss ich heute alles erledigen
+sys-f1	a1	läuft die App rund
+mat-f3	a1	haben wir für Montag genug Lampen für die Schicht
+sm-f12	a1	was hängt bei Übungstal noch
+lohn-f2	a1	können wir den Dezember abschließen
+plan-f47	a1	wie läuft es in Neustadt
+sm-f17	a1	was liegt zur Freigabe bei mir
+pro-f1	a1	schaffen wir den neuen Auftrag aus Hanau noch
+plan-f6	a1	wo hab ich am Samstag zu wenig Leute
+pers-f10	a1	wer kommt im Januar neu dazu
+pro-f1	a1	können wir im März noch was annehmen
+unt-f22	a1	haben alle in Neustadt ein Bett
+plan-f2	a1	wen hab ich in KW 2 noch übrig
+fz-f1	a1	haben wir am Montag genug Autos frei
+plan-f26	a1	wie hoch ist die Besetzung im Februar
+w:bewerbung	a1	haben sich Leute auf die Stelle gemeldet
+plan-f18	a1	wer hat den vollsten Monat
+lohn-f8	a1	wer schiebt die meisten Überstunden vor sich her
+koo-f5	a1	wer hat zu viele Aufgaben auf dem Tisch
+plan-f5	a1	wer hat zu wenig Schlaf zwischen zwei Diensten
+lohn-f24	a1	wer hat letzte Woche über fünfzig Stunden gemacht
+pers-f32	a1	wer ist auffallend oft krank
+plan-f9	a1	macht der Dario zu viele Nächte
+fg-f8	a1	wer muss immer fahren
+plan-f12	a1	ist die Kira mit vierzig Stunden verplant
+w:bewertung	a1	wer ist bei uns der Beste
+plan-f31	a1	Sorgenkind Baustelle
+plan-f31	a1	wo knallt es ständig
+plan-f31	a1	schwierigster Kunde
+plan-f31	a1	größte Problembaustelle
+plan-f31	a1	wo hakt es am meisten
+plan-f31	a1	Dauerbaustelle mit Problemen
+plan-f31	a1	wo läuft es immer schief
+plan-f31	a1	welcher Ort nervt
+plan-f31	a1	Rangliste der Problemstellen
+plan-f31	a1	Ich hab nur Zeit für einen Besuch, bei welcher Baustelle ist es am nötigsten
+plan-f31	a1	Jede Woche ruft wieder einer an und beschwert sich, von welchem Kunden kommt am meisten
+plan-f31	a1	Für das Jahresgespräch will ich wissen, bei welchem Auftraggeber am häufigsten was schiefging
+plan-f31	a1	Mal ausfallen, mal verspätet, mal ohne Nachweis, wo häuft sich das alles
+plan-f31	a1	Wenn ich einen Kunden abgeben müsste, welcher macht uns die meisten Scherereien
+plan-f31	a1	Der Chef fragt, welche Baustelle uns die meisten Nerven gekostet hat
+plan-f31	a1	Auf welcher Stelle fehlen dauernd Leute und gibt es dauernd Ausfälle
+plan-f31	a1	Wo muss ich nächstes Jahr genauer hinschauen, welche Baustelle lief am schlechtesten
+plan-f31	a1	Zwischen Testdorf und Hanau, wo hatten wir mehr Schwierigkeiten
+plan-f31	a1	Es gibt gute und schlechte Baustellen, zeig mir mal die schlechten zuerst
+plan-f31	a1	äh welche baustelle macht am meisten probleme
+plan-f31	a1	sag mal bei welchem kunden gibts den meisten ärger
+plan-f31	a1	ähm wo geht denn dauernd was schief
+plan-f31	a1	ja welcher kunde ist der schwierigste
+plan-f31	a1	also wo haben wir die meisten schwierigkeiten
+plan-f31	a1	welche baustelle macht uns kopfweh
+plan-f31	a1	hallo wo klemmt es denn am häufigsten
+plan-f31	a1	äh auf welcher baustelle ist immer was
+plan-f31	a1	welcher auftraggeber meckert am meisten
+plan-f31	a1	wo hatten wir dieses jahr die meisten probleme
+plan-f31	a1	wo hammer'n de meiste Ärscher
+plan-f31	a1	wo gibt's'n am meisten Zoff
+plan-f31	a1	bei wem hom ma de meistn Probleme
+plan-f31	a1	wo hemmer am meischte Ärger
+plan-f31	a1	welcher Kunde macht'n am meiste Theater
+plan-f31	a1	uff welcher Baustell is'n immer was
+plan-f31	a1	wo ham wa'n den jrößten Stress
+plan-f31	a1	wo han mer dat mihtste Theater
+plan-f31	a1	Welche Baustelle immer Problem
+plan-f31	a1	Kunde viel Problem machen, welche
+plan-f32	a1	Reserve morgen früh
+plan-f32	a1	Notnagel gesucht
+plan-f32	a1	brauch schnell einen Ersatzmann
+plan-f32	a1	wer hilft morgen aus
+plan-f32	a1	kurzfristig jemand verfügbar?
+plan-f32	a1	Springer heute Nacht
+plan-f32	a1	wer könnte übernehmen
+plan-f32	a1	Der Enno hat sich gerade krankgemeldet, wer könnte morgen früh für ihn auf die Baustelle
+plan-f32	a1	Es ist schon spät und mir fehlt einer für morgen, wen ruf ich da am besten an
+plan-f32	a1	Falls morgen einer nicht kommt, auf wen kann ich dann zurückgreifen
+plan-f32	a1	Der Kunde will für morgen zwei Mann mehr, wer wäre so kurzfristig zu haben
+plan-f32	a1	Mir ist einer abgesprungen, die Schicht fängt um sechs an, wer kann rein
+plan-f32	a1	Gibt es wen in der Nähe von Testdorf, der morgen aushelfen kann
+plan-f32	a1	Die Nachtschicht heute wackelt, wer steht notfalls bereit
+plan-f32	a1	Wer hat morgen frei und wäre für einen spontanen Einsatz geeignet
+plan-f32	a1	Ich brauch bis in einer Stunde einen Namen, wer kann für die Cleo ran
+plan-f32	a1	Wen kann ich bitten, morgen den Posten vom Falk zu machen
+plan-f32	a1	äh wer kann denn morgen einspringen
+plan-f32	a1	sag mal hast du einen ersatz für den piet
+plan-f32	a1	ähm mir ist einer ausgefallen wen nehm ich
+plan-f32	a1	ja wer kann morgen früh aushelfen
+plan-f32	a1	also ich brauch morgen dringend einen mann mehr
+plan-f32	a1	wen kann ich heute nacht noch anrufen als ersatz
+plan-f32	a1	hallo wer springt für den arvid ein
+plan-f32	a1	äh gibts eine reserve für morgen
+plan-f32	a1	morgen fehlt mir einer wer kann da hin
+plan-f32	a1	wer wäre schnell da wenn einer ausfällt
+plan-f32	a1	wer kann'n morsche eispringe
+plan-f32	a1	wer kunnt morng aushelfa
+plan-f32	a1	wer chönnt morn iispringe
+plan-f32	a1	wen kann isch'n morsche noch schicke
+plan-f32	a1	wer hot'n morsche Zeit fer en Kranke
+plan-f32	a1	wer kann'n morjen für'n Enno ran
+plan-f32	a1	wä kann morje für dä Kranke jonn
+plan-f32	a1	Einer krank, wer kommt morgen dafür
+plan-f32	a1	Brauche Mann morgen schnell, wer kann
+plan-f32	a1	wer hilft'n aus wann morsche aaner fehlt
+plan-f40	a1	Stunden von Enno diesen Monat
+plan-f40	a1	wie viel hat Cleo gearbeitet
+plan-f40	a1	Falk Dezember Stundenzahl
+plan-f40	a1	Arvid bisher geleistet
+plan-f40	a1	Kiras Arbeitszeit im Dezember
+plan-f40	a1	Stundenstand Dario
+plan-f40	a1	was hat der Hanno an Stunden
+plan-f40	a1	Linus, wie viele Stunden
+plan-f40	a1	geleistete Zeit Bruno
+plan-f40	a1	Monatsstunden Piet
+plan-f40	a1	Der Enno ruft gleich an und will wissen, auf wie viele Stunden er im Dezember schon kommt
+plan-f40	a1	Bevor ich der Kira noch eine Schicht gebe, wie viel hat sie diesen Monat schon geschafft
+plan-f40	a1	Beim Falk muss ich auf die Grenze achten, wo steht er mit seinen Stunden im Dezember
+plan-f40	a1	Mich interessiert nur, was wirklich gelaufen ist: wie lange war der Dario diesen Monat im Dienst
+plan-f40	a1	Die Cleo meint, sie hätte schon hundert Stunden voll, stimmt das für den Monat
+plan-f40	a1	Zähl mal zusammen, was der Bruno seit dem Ersten gearbeitet hat
+plan-f40	a1	Kannst du mir vom Hanno sagen, wie viel im Dezember zusammengekommen ist
+plan-f40	a1	Der Linus war oft krank, wie viele Stunden sind bei ihm trotzdem im Monat angefallen
+plan-f40	a1	Für das Gespräch mit dem Arvid brauch ich seine geleisteten Stunden vom laufenden Monat
+plan-f40	a1	Wie viel Zeit hat der Piet im Dezember auf der Baustelle verbracht
+plan-f40	a1	äh wie viele stunden hat der enno diesen monat
+plan-f40	a1	sag mal was hat die kira im dezember gearbeitet
+plan-f40	a1	ähm der falk wie viel stunden hat der schon
+plan-f40	a1	ja stunden vom dario bitte für den monat
+plan-f40	a1	also wie lang hat der bruno bis jetzt gearbeitet
+plan-f40	a1	ist die cleo schon über hundertzwanzig stunden diesen monat
+plan-f40	a1	hallo ich brauch die stundenzahl vom hanno
+plan-f40	a1	äh piet stunden dezember
+plan-f40	a1	wie viel hat der arvid diesen monat schon runter
+plan-f40	a1	auf wie viele stunden kommt der linus bisher
+plan-f40	a1	wieviel Stunne hot'n de Enno den Monat
+plan-f40	a1	wia vui Stund hot da Falk im Dezember
+plan-f40	a1	wie viel Stunde het d Kira dä Monet
+plan-f40	a1	was hot'n de Dario schunn gschafft an Stunne
+plan-f40	a1	wieviel hot de Bruno gschafft im Dezember
+plan-f40	a1	wie viele Stunden hat'n der Piet schon jemacht
+plan-f40	a1	wievill Stund hät dä Linus dä Mond
+plan-f40	a1	Hanno wie viel Stunden arbeiten diese Monat
+plan-f40	a1	Cleo Stunden Monat sagen bitte
+plan-f40	a1	wie lang hot'n die Kira den Monat geackert
+plan-f43	a1	Ruhezeit Enno eingehalten?
+plan-f43	a1	elf Stunden Pause bei Falk
+plan-f43	a1	Cleo genug Schlaf dazwischen
+plan-f43	a1	Dario ausgeruht am Mittwoch
+plan-f43	a1	Kira Abstand zwischen den Schichten
+plan-f43	a1	Pause zwischen zwei Diensten, Bruno
+plan-f43	a1	Hanno zu kurz daheim?
+plan-f43	a1	passt die Ruhe beim Piet
+plan-f43	a1	Arvid nach der Nacht wieder dran
+plan-f43	a1	Linus, reicht der Abstand
+plan-f43	a1	Der Enno kommt um zehn abends heim, darf er dann am nächsten Tag um sechs schon wieder raus
+plan-f43	a1	Bei der Kira hab ich die Schicht verschoben, hat sie jetzt noch ihre elf Stunden frei dazwischen
+plan-f43	a1	Der Falk fährt immer weit nach Hause, bleibt ihm bis zum nächsten Dienst genug Erholung
+plan-f43	a1	Ich will keinen Ärger mit dem Amt, stimmt beim Dario der Abstand zwischen Spät und Früh
+plan-f43	a1	Nach der Nachtschicht vom Bruno am Montag, wann darf er frühestens wieder anfangen
+plan-f43	a1	Die Cleo hat zwei Schichten dicht hintereinander, ist da die vorgeschriebene Pause drin
+plan-f43	a1	Wenn der Piet bis Mitternacht macht, kommt er dann vor Dienstagfrüh genug zur Ruhe
+plan-f43	a1	Kontrollier beim Hanno mal, ob zwischen Donnerstag und Freitag genug Zeit liegt
+plan-f43	a1	Hat der Arvid diese Woche nach jeder Schicht lange genug Pause
+plan-f43	a1	Der Linus beschwert sich, er kommt nicht zum Schlafen, liegt zwischen seinen Diensten zu wenig
+plan-f43	a1	äh hat der enno genug ruhezeit
+plan-f43	a1	sag mal sind beim falk die elf stunden drin
+plan-f43	a1	ähm reicht die pause bei der cleo bis morgen
+plan-f43	a1	ja passt die ruhezeit vom dario
+plan-f43	a1	also der bruno hat der genug frei zwischen den schichten
+plan-f43	a1	darf der piet morgen früh schon wieder arbeiten
+plan-f43	a1	hallo ist der hanno ausgeruht genug für morgen
+plan-f43	a1	äh kira ruhezeit nächste woche in ordnung
+plan-f43	a1	kommt der arvid zwischen den schichten zum schlafen
+plan-f43	a1	hält der linus die elf stunden ein
+plan-f43	a1	hot'n de Enno genunk Ruh dezwische
+plan-f43	a1	hot da Falk gnua Ruah zwischn de Schichtn
+plan-f43	a1	het d Cleo gnueg Pause derzwüsche
+plan-f43	a1	langt'n die Ruhezeit beim Dario
+plan-f43	a1	kriggt'n de Bruno aach sei elf Stunne Paus
+plan-f43	a1	hat'n der Piet jenug Schlaf bis morjen
+plan-f43	a1	hät dä Hanno jenoch Rauh
+plan-f43	a1	Kira genug Pause Schicht zu Schicht
+plan-f43	a1	Arvid schlafen genug zwischen Arbeit ja
+plan-f43	a1	basst's mit de elf Stunne beim Linus
+plan-f44	a1	heutige Baustellen
+plan-f44	a1	wo sind wir gerade
+plan-f44	a1	Orte heute Nacht
+plan-f44	a1	welche Stellen laufen heute
+plan-f44	a1	heute unterwegs wo
+plan-f44	a1	wo ist heute Betrieb
+plan-f44	a1	aktive Baustellen am zweiten Feiertag
+plan-f44	a1	Standorte für heute
+plan-f44	a1	Ich fahr gleich los und will ein paar Leute besuchen, an welchen Orten sind wir denn heute
+plan-f44	a1	Heute ist Feiertag, auf welchen Baustellen wird trotzdem geschafft
+plan-f44	a1	Der Kunde fragt nach dem Stand, wo haben wir denn heute überhaupt Leute draußen
+plan-f44	a1	Nur die Orte, keine Namen: wo laufen heute Schichten
+plan-f44	a1	Bei dem Wetter mach ich mir Gedanken, welche Baustellen sind heute in Betrieb
+plan-f44	a1	Für den Lagebericht heute Mittag brauch ich alle Stellen, an denen gearbeitet wird
+plan-f44	a1	In welchen Städten stehen unsere Leute heute auf dem Gleis
+plan-f44	a1	Ist heute nur in Testdorf was los oder auch woanders
+plan-f44	a1	Wo fängt heute Abend noch eine Schicht an
+plan-f44	a1	Zähl mir die Baustellen auf, die heute besetzt sind
+plan-f44	a1	äh wo sind wir heute überall
+plan-f44	a1	sag mal welche baustellen laufen heute
+plan-f44	a1	ähm wo wird denn heute geschafft
+plan-f44	a1	ja an welchen orten sind wir heute im einsatz
+plan-f44	a1	also heute wo haben wir da leute
+plan-f44	a1	auf wie vielen baustellen arbeiten wir heute
+plan-f44	a1	hallo wo sind unsere trupps heute
+plan-f44	a1	äh heute nacht welche orte sind das
+plan-f44	a1	wo ist heute was los
+plan-f44	a1	welche stellen sind heute besetzt
+plan-f44	a1	wo schaffe mer'n heit
+plan-f44	a1	wo samma'n heit überoi
+plan-f44	a1	wo schaffe mir hüt
+plan-f44	a1	uff welche Baustelle is'n heit was los
+plan-f44	a1	wo sin'n unser Leit heit iwwerall
+plan-f44	a1	wo sind wa'n heute überall
+plan-f44	a1	wo simmer dann hück
+plan-f44	a1	Heute Arbeit welche Baustelle
+plan-f44	a1	Heute wo arbeiten unsere Leute
+plan-f44	a1	wo is'n heit Betrieb bei uns
+plan-f45	a1	Treffpunkt Testdorf
+plan-f45	a1	wo treffen wir uns in Hanau
+plan-f45	a1	Sammelpunkt Übungstal
+plan-f45	a1	wohin müssen die Leute in Probeheim
+plan-f45	a1	Anlaufstelle Neustadt
+plan-f45	a1	wo geht es los in Modellingen
+plan-f45	a1	Einfahrt zur Baustelle Testdorf
+plan-f45	a1	Adresse fürs Treffen in Hanau
+plan-f45	a1	wo stehen wir morgens in Übungstal
+plan-f45	a1	Startort Probeheim
+plan-f45	a1	Ein neuer Kollege findet nicht hin, wo genau sammeln sich die Leute in Testdorf
+plan-f45	a1	Der Enno fährt direkt von zu Hause, wo soll er sich in Hanau einfinden
+plan-f45	a1	Bei der Baustelle in Neustadt gibt es drei Tore, an welchem kommen wir zusammen
+plan-f45	a1	Ich muss es den Leuten noch schicken, wo ist der Sammelplatz für Übungstal
+plan-f45	a1	In Probeheim war das letztes Mal am Bahnhof, ist der Treffpunkt noch derselbe
+plan-f45	a1	Wohin soll ich den Bus schicken, damit er die Leute in Modellingen trifft
+plan-f45	a1	Vor der Schicht ist doch die Einweisung, an welcher Stelle findet die in Testdorf statt
+plan-f45	a1	Die Cleo steht in Hanau und sieht niemand, wo sind denn die anderen verabredet
+plan-f45	a1	Welchen Ort haben wir für das Zusammenkommen in Übungstal eingetragen
+plan-f45	a1	Steht für Neustadt überhaupt drin, wo man sich vor der Schicht trifft
+plan-f45	a1	äh wo ist denn der treffpunkt in testdorf
+plan-f45	a1	sag mal wo müssen die in hanau hin
+plan-f45	a1	ähm wo treffen sich die leute in probeheim
+plan-f45	a1	ja der sammelpunkt für übungstal wo ist der
+plan-f45	a1	also in neustadt wo stehen wir da früh
+plan-f45	a1	wo soll ich in modellingen hinkommen
+plan-f45	a1	hallo treffpunkt hanau bitte
+plan-f45	a1	äh wo kommen wir in testdorf zusammen
+plan-f45	a1	an welchem tor treffen wir uns in übungstal
+plan-f45	a1	wo gehts los in probeheim für die frühschicht
+plan-f45	a1	wo treffe mer uns'n in Testdorf
+plan-f45	a1	wo treff ma uns in Übungstal
+plan-f45	a1	wo träffe mer üs z Neustadt
+plan-f45	a1	wo muss'n isch hi in Hanau
+plan-f45	a1	wo is'n de Treffpunkt in Probeheim
+plan-f45	a1	wo treffen wa uns'n in Modellingen
+plan-f45	a1	wo treffe mer uns dann en Testdorf
+plan-f45	a1	Wo treffen Leute Hanau
+plan-f45	a1	Übungstal Treffpunkt wo bitte
+plan-f45	a1	wo soll'n mer uns hiestelle in Neustadt
+plan-f46	a1	wer war unpünktlich
+plan-f46	a1	wer hat verschlafen
+plan-f46	a1	Zuspätkommer KW 52
+plan-f46	a1	wer kam nach Schichtbeginn
+plan-f46	a1	Unpünktlichkeit letzte Tage
+plan-f46	a1	wer tauchte zu spät auf
+plan-f46	a1	nicht rechtzeitig da, wer
+plan-f46	a1	verspätete Leute seit Montag
+plan-f46	a1	wer hat sich verspätet gemeldet
+plan-f46	a1	Der Bauleiter sagt, am Dienstag stand das Gleis still, weil einer fehlte, wer kam da nicht pünktlich
+plan-f46	a1	Ich will mal ein ernstes Wort reden, wer hat es diese Woche nicht zur rechten Zeit geschafft
+plan-f46	a1	Die Schicht fängt um sechs an und nicht um halb sieben, bei wem hat das nicht geklappt
+plan-f46	a1	Beim Schichtbeginn waren nie alle da, wer hat sich diese Woche Zeit gelassen
+plan-f46	a1	War der Enno diese Woche immer pünktlich oder ist er mal später gekommen
+plan-f46	a1	Wie oft ist diese Woche jemand nach der vereinbarten Zeit erschienen
+plan-f46	a1	Bei dem Glatteis kamen bestimmt welche später, wer war das in den letzten Tagen
+plan-f46	a1	Wie viele Minuten waren die Leute diese Woche zu spät dran
+plan-f46	a1	Seit Montag, wer hat sich erst nach Beginn der Schicht vor Ort gemeldet
+plan-f46	a1	Ich trage die Verspätungen ein, welche Namen gab es denn diese Woche
+plan-f46	a1	äh wer kam denn zu spät diese woche
+plan-f46	a1	sag mal wer war nicht pünktlich
+plan-f46	a1	ähm ist jemand zu spät gekommen seit montag
+plan-f46	a1	ja wer hat verschlafen diese woche
+plan-f46	a1	also verspätungen gabs da welche die woche
+plan-f46	a1	wer kam erst um sieben statt um sechs
+plan-f46	a1	hallo der falk war der diese woche zu spät
+plan-f46	a1	äh wer kommt immer auf den letzten drücker oder später
+plan-f46	a1	hat sich einer verspätet in den letzten tagen
+plan-f46	a1	waren alle pünktlich diese woche
+plan-f46	a1	wer is'n zu spät kumme die Woch
+plan-f46	a1	wea is z'spaat kemma de Woch
+plan-f46	a1	wer isch z spot cho die Wuche
+plan-f46	a1	wer hot'n verschloofe die Woch
+plan-f46	a1	wer kam'n zu spät diese Woche von euch
+plan-f46	a1	wer war'n net pinktlisch
+plan-f46	a1	wä kom dann zo spät
+plan-f46	a1	Wer kommen zu spät diese Woche
+plan-f46	a1	Mann nicht pünktlich diese Woche welche
+plan-f46	a1	wer is'n erscht nooch Schichtbeginn uffgetaucht
+plan-f47	a1	wie läuft Testdorf
+plan-f47	a1	Stand Baustelle Hanau
+plan-f47	a1	alles gut in Übungstal
+plan-f47	a1	Lage in Probeheim
+plan-f47	a1	was macht Neustadt
+plan-f47	a1	Modellingen, alles im Griff?
+plan-f47	a1	wie steht es um Hanau
+plan-f47	a1	Neues aus Testdorf
+plan-f47	a1	Überblick Übungstal
+plan-f47	a1	Probleme in Probeheim?
+plan-f47	a1	Ich war zwei Wochen weg, erzähl mal, wie es auf der Baustelle in Testdorf aussieht
+plan-f47	a1	Gleich telefonier ich mit dem Kunden aus Hanau, was muss ich über die Baustelle wissen
+plan-f47	a1	Von Übungstal hab ich lange nichts gehört, ist dort alles in Ordnung
+plan-f47	a1	Der Enno wirkt genervt, wie sieht es denn bei ihm in Probeheim auf der Baustelle aus
+plan-f47	a1	Gib mir kurz die Lage zu Neustadt, bevor ich in die Besprechung gehe
+plan-f47	a1	Kommen die in Modellingen zurecht oder gibt es Schwierigkeiten
+plan-f47	a1	Fass mir zusammen, was gerade auf der Baustelle in Hanau los ist
+plan-f47	a1	Am Anfang war Testdorf ein Chaos, hat sich das inzwischen beruhigt
+plan-f47	a1	Muss ich mir um die Baustelle in Übungstal Sorgen machen
+plan-f47	a1	Was gibt es Neues von unserer Stelle in Probeheim
+plan-f47	a1	äh wie läuft es denn in testdorf
+plan-f47	a1	sag mal was ist in hanau los
+plan-f47	a1	ähm übungstal wie siehts da aus
+plan-f47	a1	ja und in probeheim ist da alles gut
+plan-f47	a1	also wie stehts mit der baustelle neustadt
+plan-f47	a1	gibts was neues aus modellingen
+plan-f47	a1	hallo wie ist die lage in hanau
+plan-f47	a1	äh erzähl mal von testdorf
+plan-f47	a1	klappt alles in übungstal
+plan-f47	a1	brennt es irgendwo in neustadt
+plan-f47	a1	wie laaft's'n in Testdorf
+plan-f47	a1	wia schaugt's'n aus in Übungstal
+plan-f47	a1	wie lauft's z Neustadt
+plan-f47	a1	was is'n los in Hanau
+plan-f47	a1	is'n alles gut in Probeheim uff de Baustell
+plan-f47	a1	wie sieht's'n aus in Modellingen
+plan-f47	a1	wie es et dann en Testdorf
+plan-f47	a1	Baustelle Hanau gut oder Problem
+plan-f47	a1	Übungstal alles ok sagen
+plan-f47	a1	laaft's rund in Neustadt odder net
+plan-f27	a1	auf welcher Baustelle sind im Dezember Schichten geplatzt
+qm-f20	a1	wo treten die meisten Mängel auf
+plan-f25	a1	welche Baustelle hat die größte Truppe
+ln-f6	a1	welcher Kunde lehnt unsere Nachweise ab
+sys-f5	a1	wo stimmen die Daten nicht
+pro-f7	a1	welcher Kunde bringt uns am meisten Aufträge
+plan-f2	a1	wer hat morgen keine Schicht
+plan-f17	a1	ist der Bruno am Mittwoch noch frei
+plan-f8	a1	wer ist heute ausgefallen
+plan-f23	a1	welcher Sakra hat morgen nichts vor
+plan-f3	a1	wer darf überhaupt als Bahnübergangsposten arbeiten
+fz-f1	a1	welches Auto ist morgen als Ersatz da
+plan-f6	a1	welche Schicht ist morgen noch offen
+plan-f4	a1	wer hat für morgen schon zugesagt
+plan-f12	a1	wie viele Stunden ist der Enno nächste Woche eingeplant
+w:azk	a1	stimmt das Arbeitszeitkonto vom Falk
+plan-f9	a1	wie viele Nächte hat der Bruno gemacht
+lohn-f4	a1	hat der Piet seine Zeiten schon eingetragen
+pers-f5	a1	wie viele Urlaubstage hat der Hanno noch
+plan-f1	a1	wann muss der Arvid am Montag ran
+plan-f5	a1	bei wem ist die Ruhezeit verletzt
+plan-f30	a1	wer hat zu viele Schichten hintereinander
+plan-f21	a1	hat jemand Früh und Nacht am gleichen Tag
+plan-f17	a1	kann der Enno am Freitag arbeiten
+pers-f5	a1	hat die Cleo noch Resturlaub
+plan-f5	a1	wer liegt unter elf Stunden Pause
+unt-f3	a1	wo schläft der Bruno in Hanau
+plan-f12	a1	hat die Kira nächste Woche volle vierzig Stunden
+plan-f11	a1	wie viele Baustellen haben wir nächste Woche
+plan-f1	a1	wer arbeitet heute in Testdorf
+plan-f22	a1	haben sich heute alle vor Ort gemeldet
+plan-f13	a1	wie viele Schichten laufen heute
+plan-f25	a1	wo sind nächste Woche die meisten eingesetzt
+plan-f8	a1	wer fehlt heute wegen Krankheit
+unt-f11	a1	welche Adresse hat das Hotel in Hanau
+plan-f1	a1	wann beginnt die Schicht in Probeheim
+pers-f11	a1	welche Telefonnummer hat der Enno
+plan-f15	a1	wer ist der Ansprechpartner in Neustadt
+fg-f1	a1	wer fährt mit wem nach Modellingen
+plan-f22	a1	wer steht heute noch nicht vor Ort
+wi-f10	a1	welche Rechnung ist überfällig
+ln-f1	a1	welche Nachweise fehlen seit letzter Woche
+pers-f32	a1	wer war dieses Jahr oft krank
+plan-f28	a1	läuft nächste Woche alles
+plan-f31	a1	welche Baustelle ist unser Sorgenkind
+pro-f20	a1	wie viele Stunden sind in Hanau noch übrig
+wi-f1	a1	verdienen wir an der Baustelle Testdorf was
+plan-f1	a1	wer ist diese Woche in Übungstal eingeteilt
+sys-f1	a1	läuft alles im System
+plan-f6	a1	ist in Neustadt noch ein Posten offen
+plan-f26	a1	wie viel Prozent sind in Modellingen besetzt
+mat-f2	a1	was ist aus Hanau noch nicht zurück
+unt-f12	a1	wer schläft gerade in unseren Häusern
+fg-f20	a1	wo fehlt bei der Fahrt der Treffpunkt
+frei-f2	a1	welche Baustelle hat noch keinen Sammelpunkt eingetragen
+plan-f14	a1	welche Anschrift hat die Baustelle Neustadt
+ma-f2	a1	wo muss ich morgen hin zum Treffpunkt
+w:lnspaet	a1	wie viele Nachweise kamen verspätet rein
+fz-f3	a1	bei welchem Auto läuft bald der TÜV ab
+ma-f5	a1	wie viele Stunden hab ich selbst diesen Monat
+lohn-f11	a1	von wem fehlt der Stundennachweis
+w:vertretung	a1	wer macht die Arbeit vom Falk, solange er Urlaub hat
+w:mahnung	a1	wen haben wir schon gemahnt
+qm-f8	a1	worüber hat sich ein Kunde beschwert
+frei-f4	a1	was ist die schlimmste Abweichung
+pro-f11	a1	wie steht es um unsere Projekte insgesamt
+qm-f3	a1	welche Abweichungen gibt es in Testdorf
+sm-f14	a1	was ging in Probeheim letztes Mal daneben
+fg-f23	a1	wie viele Autos sind morgen nach Hanau unterwegs
+ln-f4	a1	wie weit ist der Nachweis von Testdorf
+kom-f1	a1	was steht seit gestern im Chat von Übungstal

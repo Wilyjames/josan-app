@@ -1,0 +1,301 @@
+fz-f1	fz-f25	autos ohne fahrer am sa
+fz-f1	fz-f25	Welche Wagen haben am Montag noch keinen Fahrer
+fz-f1	-	Montag, 21.12.2026: 1 Fahrzeug ist frei
+fz-f1	-	MU-ST 2 (Caddy) ist frei
+fz-f1	-	1 Fahrzeug ist frei
+fz-f1	-	2 Plätze sind noch frei, in 1 Auto
+fz-f1	fz-f22	Welches Auto wird nicht benutzt?
+fz-f1	-	Es ist gerade kein Fahrzeug frei
+fz-f1	-	Gib den Bus frei
+fz-f1	-	hanno kann das auto dienstag nicht fahren
+fz-f1	-	kann keinen mitnehmen, auto voll
+fz-f1	-	Wochenende (19.12.2026 und 20.12.2026): 1 Fahrzeug ist frei.
+fz-f1	-	ma-f18, ma-f19 : sein Auto, sein nächster freier Tag
+fz-f1	-	ist morgen der kombi frei dann nimm den für musterstadt
+fz-f2	-	Bitte einreichen: Protokoll
+fz-f2	frei-f9	Wann ist die nächste Übergabe?
+fz-f2	-	Protokolle und Kosten
+fz-f3	-	Denk an den TÜV
+fz-f3	-	③ chaque motif du helper a son mot a l ecran
+fz-f3	-	fz-f3: TÜV mit Frist und je Fahrzeug
+fz-f3	-	TÜV-Termine der nächsten 10 Tage
+fz-f3	-	TÜV. Kannst du das bitte erledigen?
+fz-f3	-	Fuhrpark: 2 Fahrzeuge mit TÜV fällig
+fz-f3	-	TÜV und Fahrer nur für das genannte Fahrzeug
+fz-f3	-	MU-ST 3 (Vito): Der TÜV ist am 01.12.2026 abgelaufen
+fz-f3	-	Was bedeutet TÜV?
+fz-f3	-	Der TÜV ist abgelaufen
+fz-f3	-	TÜV läuft ab: 2
+fz-f3	-	B-AB 123: Der TÜV läuft am 02.01.2027 ab
+fz-f3	-	Schon jetzt: B-AB 123: Der TÜV läuft am 02.01.2027 ab
+fz-f3	-	QQ-AM 4097: der TÜV ist abgelaufen
+fz-f3	-	bus hat tüv im januar
+fz-f4	-	Führerschein gültig bis
+fz-f4	-	darf die Person nicht fahren
+fz-f4	-	Führerschein: gültig bis 31.01.2030.
+fz-f4	-	Führerschein bitte zeigen
+fz-f4	-	Für dich ist kein Führerschein hinterlegt.
+fz-f4	-	1 Person hat einen abgelaufenen Führerschein.
+fz-f4	-	fz-f4: Führerscheine, fehlend ist nicht gültig
+fz-f4	-	wer fahren darf : der Führerschein, nicht die Fahrten von morgen
+fz-f4	-	Führerschein: gültig bis
+fz-f4	-	Der Führerschein ist abgelaufen.
+fz-f4	-	hab neuen führerschein
+fz-f4	-	habe neuen führerschein
+fz-f5	-	fz-f5: Kosten im Monat
+fz-f5	-	Fahrzeugkosten : mit Tag, an die Panne desselben Tages, doppelt wird gesagt, und zurück
+fz-f6	fz-f20	wo steht der kleinwagen 7 und wer hat den
+fz-f6	fz-f23	Wer hatte gestern das Auto MU-ST 1
+fz-f6	w:autoschluessel	hat Rosa den Schlüssel vom Kombi 3
+fz-f6	fg-f2	Wer hat kein Auto
+fz-f6	fz-f22	Welches Auto wird kaum benutzt
+fz-f6	fz-f1	Welches Auto kann ich morgen nehmen?
+fz-f6	-	1 Person springt ein, 1 Fahrzeug wechselt.
+fz-f6	-	Max kriegt ein Auto
+fz-f6	-	mit Kombi 4
+fz-f6	-	caddy an anna musterfrau ab montag
+fz-f6	ma-f18	welche auto für mich
+fz-f6	-	Nicht frei: MU-ST 1 (Sprinter), bei Anna Musterfrau
+fz-f6	fz-f8	Wo steht das Auto MU-ST 1?
+fz-f6	fz-f23	Wer hatte gestern das Auto MU-ST 1?
+fz-f6	-	dok-f3: gestern, und von wem
+fz-f6	-	1 Person hat noch keinen Platz im Auto
+fz-f6	-	Bus 6 fährt mit Max Muster.
+fz-f6	-	Welche Wege fährt Bus 5?
+fz-f6	-	Ein besserer Plan für diese Woche: 22,5 Std. mehr besetzt, 1 Person springt ein, 1 Fahrzeug wechselt.
+fz-f6	-	Fahrzeug der ausgefallenen Person übergeben
+fz-f6	-	Wer hat das Fahrzeug gelöscht?
+fz-f6	-	Treffpunkt einer Baustelle, Bestätigung, zwei Autos für eine Person
+fz-f6	-	2 Personen springen ein, 1 Fahrzeug wechselt
+fz-f6	-	wer fährt mich morgen, mein auto ist in der werkstatt
+fz-f6	-	hab kein auto ab montag
+fz-f6	-	Max Muster das Fahrzeug B-AB 123 zuweisen
+fz-f6	-	Wily braucht den Zeitraum. Zum Beispiel: Weise Max Muster das Fahrzeug XX-UE 103 zu, von Montag bis Freitag
+fz-f6	fg-f2	Wer hat kein Auto?
+fz-f6	fz-f1	Kann Max Muster am Montag den Kleinwagen 8 haben?
+fz-f6	fz-f8	wo steht'n der Bus
+fz-f6	fz-f8	wo steht der Bus
+fz-f6	-	ein Auto ist keine Person
+fz-f6	-	Du hast das Auto MU-ST 1.
+fz-f6	-	mein bus fährt nicht kann mich jemand aus dem team mitnehmen
+fz-f6	fz-f25	Ich bin nicht sicher, haben wir einen fahrer für den Bus 6 am Montag, oder doch erst Dienstag
+fz-f6	fz-f25	Haben wir für den Kasten 1 am Dienstag schon jemanden am Steuer?
+fz-f6	fz-f23	jetz isch dr Bus 5 en dr Werkstatt, wer war do am Mondag drin eiteilt
+fz-f7	fz-f21	wer hat die beule in den crafter gefahrn
+fz-f7	-	Neue Baustelle, Baustelle Banc: „Auto zuteilen“ war fällig am 21.12.2026. Wann geht es weiter, und was fehlt?
+fz-f7	fz-f10	Welche Reparaturen stehen an?
+fz-f7	ma-f10	Wie melde ich einen Schaden am Auto?
+fz-f7	-	auto kaput steht straße was machen
+fz-f7	ma-f18	wat fürn auto ham wa heute
+fz-f7	-	Panne am 22.12.
+fz-f7	-	hatte einen kleinen unfall mit dem auto keiner verletzt
+fz-f7	-	habe das auto beschädigt
+fz-f7	-	Wir schauen es uns an.
+fz-f8	-	Wie viele Autos haben wir
+fz-f8	-	Was passiert, wenn der Sprinter kaputt ist?
+fz-f8	-	Welche Fahrzeuge haben wir?
+fz-f8	-	Wo ein Fahrzeug steht, misst die App nicht.
+fz-f8	-	MU-ST 1 (Sprinter): Wartung am 08.01.2027
+fz-f8	-	Wo fehlt noch ein Fahrzeug?
+fz-f8	-	wo warten kollege morgen früh auto
+fz-f8	fz-f1	Haben wir ein Fahrzeug für morgen?
+fz-f8	-	Panne und Werkstatt
+fz-f8	-	Wie viele Autos haben wir?
+fz-f8	-	in der Werkstatt
+fz-f8	-	einen Werkstatt-Termin für B-AB 123 am 12.01.2027 um 8 Uhr anlegen
+fz-f8	-	welche fahrzeuge sind
+fz-f8	-	kombi 3 machen komisch geräusch bremse, bitte melden werkstatt
+fz-f8	-	wo is nächste tank stelle wo die karte get für bus sex
+fz-f8	-	Auto in der Werkstatt
+fz-f9	-	fz-f9 : der Kilometerstand eines Fahrzeugs, aus dem letzten gültigen Protokoll
+fz-f9	-	Die meisten Kilometer hat MU-ST 1
+fz-f9	-	Bei 2 Fahrzeugen ist kein Kilometerstand eingetragen.
+fz-f9	-	die Kilometer seines Autos, nur aus seinem eigenen Protokoll
+fz-f10	-	nach dem Termin
+fz-f10	-	1 Termin ist eingetragen, der nächste: Wartung am 08.01.2027: Inspektion
+fz-f12	-	Versicherung nur von
+fz-f12	-	Versicherung + bezahlt im Ledger
+fz-f12	-	Versicherung + Beitrag bis Januar
+fz-f12	-	Versicherung: Im Papierkorb liegt nichts.
+fz-f13	-	Reparaturen, und was niemand benutzt
+fz-f14	-	Es ist kein Bußgeld eingetragen
+fz-f14	-	Bußgeld : Fahrzeug, Tag und Betrag, kein Name
+fz-f15	-	In welchem Auto sitze ich?
+fz-f15	-	MU-ST 1 (Sprinter), 11,5 Liter auf 100 Kilometer
+fz-f15	-	MU-ST 2 (Caddy): 4 Plätze für Mitfahrer
+fz-f15	-	5 Plätzen im Auto und 9 im Bus
+fz-f15	-	Kastenwagen 1 braucht 9,5 Liter auf 100 Kilometer.
+fz-f15	-	Kastenwagen 2 braucht 8,8 Liter auf 100 Kilometer.
+fz-f15	-	Am meisten braucht Kastenwagen 2: 8,8 Liter
+fz-f15	fuel-f8	Liter Kasten 1 im November
+fz-f20	-	Welches Kennzeichen hat es?
+fz-f20	-	Wenn das Fahrzeug XX-YZ 12 kaputt geht?
+fz-f20	fz-f3	kombi 4 tüv, läuft der bald ab? will den für januar einteilen
+fz-f20	fz-f3	wie lang hat der bus 5 noch tüv, ich will den im februar nehmen
+fz-f20	fz-f3	TÜV Kasten 1 bis wann?
+fz-f20	fz-f3	is der kombi 3 im januar noch durchn tüv gedeckt
+fz-f20	fz-f3	bevor ich dich frag ob der los kann, wann is beim kleinwagen 7 die plakette fällig
+fz-f21	fz-f20	was is beim kleinwagen 8 noch kaputt
+fz-f21	-	Wer war beim Unfall in Modellingen dabei?
+fz-f21	-	Wer hat die Handlampe kaputt gemacht?
+fz-f21	fz-f20	Die Werkstatt ruft gleich an, wat war beim Bus 5 nochma kaputt?
+fz-f21	fz-f20	Was ist am Bus 5 kaputt?
+fz-f21	-	Schaden auf der Baustelle
+fz-f21	-	QQ-AN 1594: Schaden bei der Rückgabe
+fz-f22	fz-f1	Welche Fahrzeuge stehen am Freitag rum?
+fz-f22	fz-f1	Welches Auto steht heute rum?
+fz-f23	fz-f20	Mir ist entfallen, wer den Kleinwagen 8 gerade hat, könnten sie das bitte nachsehen
+fz-f23	fz-f20	Würden Sie mir sagen, bei wem der Kombi 3 im Moment ist?
+fz-f23	fz-f20	wer hat bus 5 gerade
+fz-f23	fz-f20	Mir fehlt der Kasten 1, wer ist denn damit unterwegs?
+fz-f23	fz-f20	Entschuldigung, wer hat derzeit den Schlüssel zum Kleinwagen 7 und fährt ihn?
+fz-f25	-	dass er nicht um der fahrer
+fz-f25	-	Fahrzeug und Fahrer
+fz-f25	-	Mindestens: Fahrzeug und Fahrer nicht gelesen. Es kann mehr sein.
+mat-f1	mat-f23	was wurde gestern abgeholt
+mat-f1	mat-f23	Was wurde gestern ausgegeben
+mat-f1	-	mit dem Recht geht sie hinaus, auch beim Alles-Lesen
+mat-f1	-	⏳ Auf diesem Gerät gespeichert. Die Meldung geht hinaus, sobald Netz da ist.
+mat-f1	-	ist enno raus morgen
+mat-f1	ma-f17	Wer ist heute mit mir im Team?
+mat-f1	-	Bereite die Ausgabe vor: 2 Helm für Max Muster in Hanau morgen
+mat-f1	-	der stopfhammer hat grad den geist aufgegeben
+mat-f1	ma-f18	welche auto wir nehmen heute
+mat-f1	-	Angekündigt: Wily setzt den Ersatz heute um 22:30 Uhr ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.
+mat-f2	-	Keine Baustelle mit Material endet. Schon überfällig: 1
+mat-f2	-	ma-f21 : sein Material, das Überfällige zuerst
+mat-f3	mat-f7	Was fehlt im Lager
+mat-f3	mat-f7	Was fehlt im Lager?
+mat-f3	-	Material Muster-Signal: nicht genug frei
+mat-f3	-	Material doch nicht da
+mat-f3	-	ein Auftrag der Lohnbuchhaltung mit Grund wird nicht als fehlendes Werkzeug gelesen
+mat-f3	-	Auf diesem Gerät ist nicht genug Platz frei.
+mat-f3	-	Im Lager bereit
+mat-f4	-	was hat dario fürn stundenlohn
+mat-f4	-	mat-f4: wer ein Gerät hat
+mat-f4	-	GSM-R 7: Beispiel Ben hat es.
+mat-f4	mat-f11	Wer hat welches Material draußen?
+mat-f4	-	wo ein Gerät ist, bleibt eine Frage ans Lager
+mat-f4	-	Wer hat das Schreibrecht für Material?
+mat-f4	-	lampe 12 geht nicht an
+mat-f4	mat-f24	Welches Material ist auf Nirgendwo Nord?
+mat-f4	mat-f24	Welches Material ist auf Bahnhof Muster?
+mat-f5	-	mat-f5: nicht erhalten
+mat-f5	-	die Dispo entscheidet NICHT, solange der Kollege nicht angenommen hat
+mat-f5	-	Lieferung und Bestellung : was offen ist, und dass der Tag fehlt
+mat-f5	-	Problem mit der Fahrt: Der bus ist nicht gekommen
+mat-f5	-	jai pas recu ma fiche de paye doctobre
+mat-f5	-	eine andere Frage kam : nichts bewegt sich mehr
+mat-f5	-	Wer hat sein Geld noch nicht bekommen?
+mat-f6	-	mat-f6: der letzte vergleichbare Auftrag
+mat-f7	-	Heute im ganzen Lager: 1 Artikel liegt unter dem Mindestbestand.
+mat-f7	-	Kasse zu knapp diesen Monat — bitte im Oktober erneut fragen
+mat-f7	-	Bestand und Mindestbestand : die alte Zahl kommt zurück
+mat-f7	-	knapp : die Position beim Namen
+mat-f7	-	Bei Muster-Projekt wird es knapp bis zum 31.12.2026.
+mat-f7	-	Mindestbestand darf nicht negativ sein
+mat-f7	-	Dieses Gerät hat zu wenig Speicher für die Stimme.
+mat-f8	w:geraetepruefung	Welche Geräte müssen geprüft werden
+mat-f8	-	Kein Artikel ist als defekt gebucht
+mat-f8	w:geraetepruefung	Welche Geräte müssen geprüft werden?
+mat-f8	-	GSM-R 7 verloren gegangen, bitte vermerken
+mat-f8	-	Wer hat seinen Beleg verloren?
+mat-f8	-	flex kaputt, kommt rauch raus und stinken
+mat-f8	-	kombi 3 hat öl verloren
+mat-f8	-	eine Sache ist kein Kollege, ein Schwindel kein verlorenes Material
+mat-f8	-	mat-f8: defekt und verloren
+mat-f8	-	Welche Funktion ist kaputt?
+mat-f9	mat-f25	is die bestellung mit den warnleuchten schon da
+mat-f9	ma-f21	hab ich noch was auf meinen namen vom lager
+mat-f9	mat-f3	Haben wir alles Material für morgen?
+mat-f9	-	muss ich warnleuchte mitbringen oder is schon da
+mat-f9	-	handschuhe sind durch
+mat-f12	mat-f9	Wie viele Warnwesten haben wir noch
+mat-f12	-	wieviel kostet ein funkgerät
+mat-f12	mat-f2	Welche Geräte sind überfällig?
+mat-f12	-	⇢mat-f12 wo sind die ganzen baken hin
+mat-f12	-	die gitter sind nicht da
+mat-f12	mat-f15	Kosch mr saga, wo mir em Dezember am meischta Gitter naduan hend?
+mat-f12	mat-f15	Auf welcher Baustelle sind die meisten Absperrgitter?
+mat-f12	-	Was kostet die Warnweste?
+mat-f12	mat-f9	hamwa noch absperrband
+mat-f12	-	Bitte abholen: Funkgerät DP4400
+mat-f12	-	funkgerät akku hält nicht mehr
+mat-f12	-	die lampen, die kaputt sind, nachbestellen
+mat-f13	mat-f20	rückgabe bagger was kostets wenn wir ihn ne woche länger behalten
+mat-f13	-	zurück : der letzte Tag der Baustelle, mit der Grenze
+mat-f13	-	Bitte erledigen: Rückgabe
+mat-f13	fz-f20	Wann kommt der Bus zurück?
+mat-f13	-	Bei Fuhrpark: Wann kommt der Bus zurück?
+mat-f13	-	dass er morgen kommt.
+mat-f13	-	er kommt morgen
+mat-f13	-	Wer kommt im Mai
+mat-f13	-	Material kommt Freitag
+mat-f13	-	zurück bis Fr., 13.11.
+mat-f13	-	tun und zurücknehmen
+mat-f13	-	Zaun: 300,00 €, zurück am 30.11.2026
+mat-f13	-	Rückgabe nicht gefunden
+mat-f13	-	Was genau soll zurückkommen.
+mat-f13	-	Gib das Material zurück
+mat-f16	-	Welche Projekte sind noch nicht im Wochenplan
+mat-f16	-	Im Plan steht kein Material
+mat-f16	-	2 Projekte stehen noch nicht im Wochenplan. Material ist bei keinem eingetragen
+mat-f16	-	Welche Projekte sind noch nicht im Wochenplan?
+mat-f16	-	1 Projekt steht noch nicht im Wochenplan. Das eingetragene Material ist im Lager.
+mat-f16	-	Grundlage: Wochenplan, nicht der Auftrag
+mat-f16	-	1 Auftrag steht im Wochenplan
+mat-f20	-	Wenn der Bagger ausfällt, was dann?
+mat-f20	mat-f2	Welches Gerät ist zu spät zurück?
+mat-f20	mat-f12	wo isch denn der übungs-bagger grad
+mat-f20	-	Miete im Monat
+mat-f20	-	Die Spracherkennung läuft nur auf diesem Gerät.
+mat-f20	x:miete-geraet	Verlängere die Miete vom Übungs-Bagger bis zum 15. Januar.
+mat-f20	-	Storniere die Miete vom Bagger
+mat-f20	-	Den Bagger zurück
+mat-f20	-	der schlüssel liegt unter dem bagger
+mat-f20	-	Das Mietmaterial kostet im November 2026 300,00 €.
+mat-f20	-	Es ist kein Mietmaterial eingetragen.
+mat-f20	-	bagger läuft wieder, war nur die sicherung
+mat-f20	-	bagger verliert öl wie sau, hab ihn abgestellt
+mat-f20	x:miete-geraet	Verlängere die Miete vom Bagger bis Freitag
+mat-f20	-	bagger fährt zu nah am gleis
+mat-f20	w:mietwagen	Welche Fahrzeuge sind gemietet?
+mat-f20	w:mietwagen	Wann muss der Mietwagen zurück?
+mat-f20	-	wann es zurück muss
+mat-f20	-	Die Spracherkennung läuft nur auf diesem Gerät. Es wird kein Ton gespeichert oder gesendet.
+mat-f21	-	wo hier klo bitte
+mat-f21	-	Bei dir liegen 5 Sachen. Keine davon ist dringend.
+mat-f21	-	Bei dir liegen 3 Sachen. Alle sind dringend.
+mat-f21	-	Bei dir liegen 2 Sachen. Alle sind dringend.
+mat-f21	-	Wo steckt ⟦P1⟧ grad
+mat-f21	-	Wo ist ⟦B1⟧ heute
+mat-f21	-	wo isn hier das nächste klo
+mat-f21	-	wo muss i morgn hi
+mat-f21	-	hier keine klo, wo können gehen
+mat-f22	-	Wie viel Geld haben wir 2026 für Material ausgegeben
+mat-f22	-	Wie viel Geld haben wir 2026 für Material ausgegeben?
+mat-f23	mat-f1	Was wird morgen im Lager abgeholt?
+mat-f23	-	sind keine Kosten gebucht
+mat-f23	-	Der Bagger ist abgeholt
+mat-f23	-	Es ist keine Rückgabe gebucht.
+mat-f23	-	1 Rückgabe ist gebucht.
+mat-f23	-	Es ist nichts gebucht
+mat-f24	-	Wie liegt Bahnhof Muster im Plan?
+mat-f24	mat-f3	Reichen die Warnbaken für Bahnhof Muster?
+mat-f24	-	Liegt Bahnhof Muster im Plan?
+mat-f24	-	baum liegt auf dem gleis
+mat-f24	-	werkzeug liegt noch auf dem gleis
+mat-f25	w:lieferung	Wann trifft die bestellte Ware ein?
+mat-f25	w:lieferung	Wann kommt denn die Lieferung mit die Hörner?
+mat-f25	w:lieferung	Neue Helme wann kommen
+mat-f25	w:lieferung	wan komt die liferung
+mat-f25	w:lieferung	wann kommt die lieferung
+mat-f25	-	was haben wir für material ausgegeben
+mat-f25	-	Im Jahr 2026: 340,00 € geliefert, 100,00 € noch offen.
+mat-f25	-	Arbeitskleidung : die offenen Bestellungen, und was die App nicht weiß
+mat-f25	-	1 Bestellung für Kleidung
+mat-f25	-	Bestellung : je Sache eine Zeile, mit Stand offen, und wieder weg
+mat-f25	-	Bestellungen für Material führt die App nicht.
+mat-f25	w:lieferung	wann kommt die Lieferung
+mat-f25	w:lieferung	Liefertermin Absperrleine?
+mat-f25	w:lieferung	Wann soll die Lieferung mit den neuen Westen ankommen?
