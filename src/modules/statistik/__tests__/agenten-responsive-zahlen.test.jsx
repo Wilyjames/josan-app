@@ -49,13 +49,14 @@
 //      gardent leur cadre.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { vorKarten } from "../../../__tests__/c4-gardes-1223/_kartenVorher1226.js";   // CSS-BUERO 26.12 : lange Listen gleiten am Telefon
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SRC = join(HERE, "..", "..", "..");
-const lire = (p) => readFileSync(join(SRC, p), "utf8").replace(/\r\n/g, "\n");
+const lire = (p) => vorKarten(readFileSync(join(SRC, p), "utf8").replace(/\r\n/g, "\n"));
 // Pour juger la STRUCTURE (quel cadre enveloppe quelle table), les commentaires
 // — la maison en ecrit de longs, et c'est bien — ne comptent pas : ils
 // eloignent le cadre de sa table sans rien changer au rendu.
