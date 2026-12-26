@@ -39,6 +39,17 @@ describe("nachDerLage", () => {
     lageZeigt(); await lauf(10); expect(await a).toBe("Fälle"); expect(los).toEqual(["lage", "Fälle", "spät"]); expect([steht, wilyWartet()]).toEqual([true, false]);
     expect(await ladenNachWily(f("danach"))).toBe("danach");
   });
+  it("sein Tor meldet sich schon beim ersten Zeichnen (neu geladen steht die App, bevor die Schlüssel gelesen sind) ; mit einer mitgebrachten Frage nicht", async () => {
+    const { WilyTor, WILY_PLATTFORM_SCHALTER } = await import("../../modules/wilyPlattform1224/index.js"), { schalterLeserSetzen } = await import("../../lib/schalterKarte.js"), Feld = () => <p>Feld</p>;
+    schalterLeserSetzen(() => ({ [WILY_PLATTFORM_SCHALTER]: "an" }));
+    try { bild(<WilyTor Feld={Feld} startText="Wer fehlt morgen?" />); expect(wilyWartet()).toBe(false); expect(bild(<WilyTor Feld={Feld} />)).toContain("wily-vorfeld"); expect(wilyWartet()).toBe(true); } finally { schalterLeserSetzen(null); }
+  });
+  it("hinter « Start » von Wily hängen : was unter ihm steht, die Stimme, die Suche der Abläufe, die Stadt im Voraus, das Fenster « Wily »", () => {
+    const lies = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
+    expect(lies("modules/assistent/lernt1224/WilyLerntSchirm.jsx")).toContain('faul(() => wilySteht().then(() => import("./WilyTrainieren1225.jsx")))'); expect(lies("lib/maSchlank.js")).toContain('wilySteht().then(() => import("./stimme/bereitHalten1225.js"))');
+    expect(lies("lib/vernetzung/laufTakt1221.js")).toContain("await wilySteht();"); expect(lies("modules/planspielFassung/vorbereiten/anstoss.js")).toContain("if (wilyWartet()) nachDerLage(geh); else geh();"); expect(lies("modules/smart/components/JosanTiroir.jsx")).toContain("if (lageKommt()) nachDerLage(holen); else holen();");
+    for (const p of ["modules/smart/lageQuelle.js", "modules/zwillingNeu/kern/useListe.js"]) expect(lies(p)).toContain("ladenNachWily(() => import(");
+  });
   it("abbestellt : läuft nicht", async () => { const f = vi.fn(); nachDerLage(f)(); lageZeigt(); await lauf(10); expect(f).not.toHaveBeenCalled(); });
   it("ein Stück : leer bis zur Lage ; auf einem anderen Schirm sofort", () => {
     const st = (p) => bild(<NachDerLage {...p}><b>da</b></NachDerLage>);

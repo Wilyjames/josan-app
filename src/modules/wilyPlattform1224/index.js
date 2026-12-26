@@ -45,6 +45,7 @@ function WilyAn({ Feld, ...props }) {
     link = false; if (!nurKurz) return undefined;
     const uhr = setTimeout(() => bleibt(false), KURZ); return () => clearTimeout(uhr);
   }, [nurKurz]);
+  useState(() => { if (!da && !nurKurz) wilyKommt(); });   // dès le premier dessin, avant les effets de l'app : au rechargement elle est montée avant que wilyStartVorab ait lu les clés, et ce qui « attend Wily » partait devant lui (0,7 Mo, 6 s à 400 kbit/s)
   const vorfeld = useRef(null); if (!vorfeld.current) vorfeld.current = { text: "", gesendet: false, fokus: false };   // ce que la personne écrit pendant que Wily arrive (Warten.jsx) ; parti avec cet écran, jamais gardé
   useEffect(() => { if (da || nurKurz) return undefined; let lebt = true; bereiten(Feld).then(() => { if (lebt) sag(true); }); return () => { lebt = false; }; }, [da, nurKurz, Feld]);
   useEffect(() => {   // le vrai champ est à l'écran, pas seulement le cadre : la feuille entière (371 Ko) arrive encore entre les deux. Un champ qui ne vient pas (écran tombé) ne retient rien longtemps

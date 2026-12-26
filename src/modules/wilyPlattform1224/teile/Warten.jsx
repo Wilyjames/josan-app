@@ -42,7 +42,7 @@ const FORM = `
 @container wpl-warten (min-width:48.13rem) and (max-width:61rem){.wpl-warten-blick>i{min-height:12.09375rem}}
 @container wpl-warten (min-width:42rem) and (max-width:48.125rem){.wpl-warten-blick>i{min-height:14.1875rem}}
 @media (max-width:40rem){
-.wpl-warten-feld{width:calc(100% - 1rem);min-height:9.3125rem;margin-top:-2.875rem;padding:.84375rem .65625rem .65625rem 1.03125rem;border-radius:1.375rem}
+.wpl-warten-feld{width:calc(100% - 1rem);min-height:8.234375rem;margin-top:-2.875rem;padding:.84375rem .65625rem .65625rem 1.03125rem;border-radius:1.375rem}
 .wpl-warten-blick{gap:.625rem;margin-top:4.625rem}
 .wpl-warten-blick>i{min-height:10.3125rem;border-radius:1.125rem}
 }`;
