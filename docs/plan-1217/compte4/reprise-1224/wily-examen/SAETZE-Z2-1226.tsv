@@ -1,0 +1,140 @@
+g:kunde_notiz	z2	notier bei Kunde Zwei: hat heute angerufen, will im Februar zwei Posten mehr
+g:kunde_notiz	z2	schreib beim Kunden Eins rein: Rechnung nur mit Bestellnummer
+g:kunde_notiz	z2	Notiz bei InfraGo: Herr Muster ist bis Ende Januar im Urlaub
+g:kunde_notiz	z2	mach ne Notiz beim Kunde Drei, die wollen nur per Mail erreicht werden
+g:kunde_notiz	z2	vermerk beim Kunden Fwd, dass die Nachweise immer Dienstag da sein müssen
+g:kunde_notiz	z2	trag bei Kunde Eins als Bemerkung ein: neue Adresse kommt noch
+g:kunde_notiz	z2	halt mal fest bei Kunde Zwei: Preisgespräch im März
+g:kunde_notiz	z2	Gesprächsnotiz Kunde Eins: neuer Einsatz ab Kalenderwoche fünf geplant
+g:kunde_notiz	z2	schreib bei FSG dazu, die brauchen zwei Ausfertigungen
+g:kunde_notiz	z2	beim Kunden Drei notieren: Ansprechpartnerin ist jetzt Frau Mustermann
+g:kunde_notiz	z2	notier ma bei kunde zwee, der chef ruft nächste woche zurück
+g:kunde_notiz	z2	schreibst beim Kunden Eins nei, dass er erst im März wieder baut
+g:kunde_notiz	z2	Telefonnotiz für Kunde Zwei: Reklamation ist vom Tisch
+g:kunde_notiz	z2	merk dir beim Kunden Fwd: Anmeldung immer drei Tage vorher
+g:kunde_notiz	z2	bitte Vermerk bei Kunde Drei, Einfahrt nur über Tor zwei
+g:kunde_notiz	z2	leg beim Kunden InfraGo ne Notiz an: Schlüssel gibts beim Fahrdienstleiter
+g:kunde_notiz	z2	kunde eins notiz: zahlt in raten, bitte nicht mahnen
+g:kunde_notiz	z2	ergänz beim Kunden Zwei: Sprache der Nachweise ist Deutsch
+g:kunde_notiz	z2	Lösch die Notiz beim Kunden Drei
+g:kunde_notiz	z2	nimm die alte Bemerkung beim Kunde Eins raus, stimmt nicht mehr
+pro-f22	z2	Was steht beim Kunden Zwei in der Notiz?
+pro-f22	z2	hat Kunde Eins ne Bemerkung drin
+pro-f22	z2	zeig mir die Notizen zu InfraGo
+pro-f22	z2	was hamma beim Kunden Drei notiert
+pro-f22	z2	gibts zu Fwd irgendeinen Vermerk
+pro-f22	z2	welche Notiz steht bei FSG
+pro-f22	z2	lies mir die Bemerkung vom Kunden Eins vor
+pro-f22	z2	was war nochmal mit Kunde Zwei, da stand doch was
+pro-f22	z2	steht bei Kunde Drei was drin was ich wissen muss
+pro-f22	z2	Notiz Kunde Eins anzeigen
+pro-f22	z2	wat steht bei kunde zwee in de bemerkung
+pro-f22	z2	haben wir uns bei InfraGo was aufgeschrieben
+pro-f22	z2	ist beim Kunden Fwd ein Hinweis hinterlegt
+pro-f22	z2	Bemerkung zu Kunde Drei bitte
+pro-f22	z2	was hat die Verwaltung bei Kunde Eins notiert
+pro-f22	z2	zeig ma was mir beim Kunden Zwei aufgschriebn ham
+pro-f22	z2	Kundennotiz FSG
+pro-f22	z2	gibt es Besonderheiten bei Kunde Drei, die jemand notiert hat
+pro-f22	z2	was steht im Kundenblatt von InfraGo als Bemerkung
+pro-f22	z2	hod da Kunde Eins an Vermerk
+wi-f30	z2	Was ging heute an Rechnungen raus und was kam rein?
+wi-f30	z2	welche Zahlungen sind heute eingegangen
+wi-f30	z2	kam diese Woche Geld rein
+wi-f30	z2	was isch heut an Rechnunga naus ganga
+wi-f30	z2	hat heute jemand bezahlt
+wi-f30	z2	Rechnungen und Zahlungen von gestern bitte
+wi-f30	z2	zeig mir den Zahlungseingang der letzten Woche
+wi-f30	z2	wat is heute an kohle rinjekommen
+wi-f30	z2	sind diesen Monat schon Zahlungen da
+wi-f30	z2	wie viele Rechnungen haben wir im Dezember geschrieben und was wurde bezahlt
+wi-f30	z2	ist die Rechnung an FSG schon raus
+wi-f30	z2	haben wir Kunde Eins schon die Rechnung gestellt
+wi-f30	z2	welche Rechnung ging zuletzt an InfraGo
+wi-f30	z2	was ist gestern an Geld eingegangen
+wi-f30	z2	was wurde heit gschriebn und was is reikemma
+wi-f30	z2	Zahlungseingänge November
+wi-f30	z2	letzte Rechnung an Kunde Zwei, wann war die
+wi-f30	z2	wieviel haben die Kunden diese Woche gezahlt
+wi-f30	z2	Rechnung Fwd raus oder noch nicht
+wi-f30	z2	gib mir mal die Eingänge von heute, also Geld
+wi-f36	z2	Wie lange braucht InfraGo im Schnitt, bis das Geld da ist?
+wi-f36	z2	wie schnell zahlt Kunde Eins normalerweise
+wi-f36	z2	nach wie vielen Tagen zahlt FSG
+wi-f36	z2	wer lässt uns am längsten auf die Zahlung warten
+wi-f36	z2	Zahlungsdauer je Kunde
+wi-f36	z2	wie lang brauchn die von Fwd zum zahln
+wi-f36	z2	wat dauert dit bei kunde zwee bis die bezahlen
+wi-f36	z2	zahlt InfraGo pünktlich oder schleppend
+wi-f36	z2	durchschnittliche Zahlungsdauer in diesem Jahr
+wi-f36	z2	welcher Kunde zahlt am schnellsten
+wi-f36	z2	bis wann überweist Kunde Drei meistens
+wi-f36	z2	wie viele Tage liegen zwischen Rechnung und Zahlung
+wi-f36	z2	hat sich die Zahlungsdauer gegenüber dem Vorjahr verbessert
+wi-f36	z2	Was kostet uns der Kastenwagen eins im Monat
+wi-f36	z2	wat kost der bus zwee pro monat
+wi-f36	z2	Kosten Kombi 3 je Monat dieses Jahr
+wi-f36	z2	welches Auto war dieses Jahr am teuersten
+wi-f36	z2	Zahlungsmoral von Kunde Eins
+wi-f36	z2	wie lang wart mer bei InfraGo aufs Geld
+wi-f36	z2	Dauer bis zur Zahlung bei FSG im Schnitt
+wi-f35	z2	Welche Kunden hatten dieses Jahr keinen Auftrag?
+wi-f35	z2	bei wem haben wir 2026 gar nichts mehr gemacht
+wi-f35	z2	für wen ham wa dit jahr nüscht jemacht
+wi-f35	z2	welcher Kunde war letztes Jahr ohne Einsatz
+wi-f35	z2	Kunden ohne Auftrag seit Januar
+wi-f35	z2	bei welche Kunda hemmer des Johr nix gschafft
+wi-f35	z2	Stunden je Funktion im vierten Quartal
+wi-f35	z2	mach die Auswertung getrennt nach SIPO, SA und BÜP
+wi-f35	z2	wie hoch war der Nachtanteil im 4. Quartal
+wi-f35	z2	Kosten nach Art für Q4
+wi-f35	z2	vergleich mir Musterstadt mit Probeheim
+wi-f35	z2	stell Kunde Eins und Kunde Zwei nebeneinander, Umsatz und Stunden
+wi-f35	z2	wie viele Stunden hatten die Bahnübergangsposten im November
+wi-f35	z2	im Schnitt wie viele Stunden pro Mann im Dezember
+wi-f35	z2	top drei Baustellen nach Umsatz im dritten Quartal
+wi-f35	z2	sortier die Baustellen nach Stunden, zuerst die größte
+wi-f35	z2	wat ham wa im herbst an jewinn jemacht
+wi-f35	z2	Umsatz Dezember gegen Dezember letztes Jahr
+wi-f35	z2	Kreisdiagramm Kosten nach Art dieses Jahr
+wi-f35	z2	wieviel Prozent der Schichten waren nachts, letztes Quartal
+ln-f4	z2	Fehlen auf Nachweisen dieser Woche irgendwo die Pausen?
+ln-f4	z2	welche Funktion steht auf dem LN von Cleo gestern
+ln-f4	z2	wie viele Stunden stehen auf dem Nachweis vom Linus vom Dienstag
+ln-f4	z2	letzte LN-Nummer für FSG bitte
+ln-f4	z2	wer hat an dem LN von Modellingen was geändert
+ln-f4	z2	gibts für Testdorf zweimal den selben LN
+ln-f4	z2	hod da Bruno auf sein Zettel a Pause drin
+ln-f4	z2	Nummer vom letzten Leistungsnachweis Musterstadt
+ln-f4	z2	wat steht uffm ln von enno, hundert oder hundertfuffzig
+ln-f4	z2	auf welchen LN fehlt die Pause in KW 51
+ln-f4	z2	wer war zuletzt am Leistungsnachweis Probeheim dran
+ln-f4	z2	steht bei Alba am Montag 7,5 oder 8 auf dem Nachweis
+ln-f4	z2	welche Uhrzeiten stehen auf Falks LN vom Freitag
+ln-f4	z2	sind Leistungsnachweise doppelt da
+ln-f4	z2	zeig mir was bei Joris am 15.12. auf dem Zettel steht
+ln-f4	z2	LN ohne Pause im Dezember
+ln-f4	z2	bei wem is keine Pause auf dem Zettel obwohl acht Stunden
+ln-f4	z2	neueste Nummer Leistungsnachweis InfraGo
+ln-f4	z2	hat jemand den Nachweis Testdorf verändert
+ln-f4	z2	wie viel Stunden hat der LN von Elif gestern
+g:ln_sammel	z2	Alle Leistungsnachweise von Musterstadt in eine PDF
+g:ln_sammel	z2	mach mir ein Dokument aus den LN der KW 51
+g:ln_sammel	z2	ich brauch die Nachweise Probeheim Dezember als eine Datei
+g:ln_sammel	z2	lad alle LN von Kunde Eins runter
+g:ln_sammel	z2	pack die Leistungsnachweise Testdorf zusammen in ein PDF
+g:ln_sammel	z2	druck mir die LN der letzten Woche in einem Rutsch
+g:ln_sammel	z2	Sammel-PDF Leistungsnachweise InfraGo November
+g:ln_sammel	z2	gib ma olle Zettel vo Modellingen in oana Datei
+g:ln_sammel	z2	alle Zettel von KW 50 als pdf
+g:ln_sammel	z2	die Nachweise vom 15.12. zusammen herunterladen
+g:ln_sammel	z2	wat ham wa an ln von übungstal, mach eene datei draus
+g:ln_sammel	z2	LN Beispielhausen alle zusammen speichern
+g:ln_sammel	z2	hol mir die Leistungsnachweise für die Rechnung in ein PDF
+g:ln_sammel	z2	kannst du die LN von Kunde Zwei bündeln
+g:ln_sammel	z2	eine PDF mit allen Nachweisen der Baustelle Probeheim
+g:ln_sammel	z2	ln kw 52 musterstadt komplett runterladen
+g:ln_sammel	z2	Leistungsnachweise Dezember Fwd in einem Dokument
+g:ln_sammel	z2	mach aus de Zettel vo dr Woch oi Datei
+g:ln_sammel	z2	sammel mir die Nachweise von Testdorf ein und mach ein PDF
+g:ln_sammel	z2	Alle Nachweise der Woche 49 herunterladen
