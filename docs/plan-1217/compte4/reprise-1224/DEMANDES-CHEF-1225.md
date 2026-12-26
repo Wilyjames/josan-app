@@ -165,3 +165,4 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 | CSS-BUERO | ronde de photos |
 | LOTS-RESTES | Arbeitsunfall du bureau (20261226010000) |
 - ~03:25 : le Chef dit NON : `notifications:purge_gelesen_1216` et `verlauf:personendaten_ohne_wert_1223` restent éteintes. Refusées, ne plus redemander.
+- 03:19 : **train 61 en production** (7b6abcc3464, tête 51f14caea47) : Unterkunft au réseau faible 55 → 13 s, Lage plus calme. Test : 254 écrans, 0 faute.
