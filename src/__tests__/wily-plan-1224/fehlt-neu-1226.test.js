@@ -36,6 +36,11 @@ it("ein Mangel im Haus : das Haus und der Mangel, ohne die Bitte zu melden ; die
   for (const [q, soll] of [["Heizung in Pension kalt, Leute frieren, mach Meldung und sag wer kommt reparieren", "Melde ein Problem in der Pension: Heizung kalt, Leute frieren"], ["heizung kaputt in haus übungsblick, mach mal meldung", "Melde ein Problem im Haus Übungsblick: Heizung kaputt"], ["Kein Warmwasser in der Wohnung Modell, bitte Meldung machen", "Melde ein Problem in der Wohnung Modell: Kein Warmwasser"], ["Meldung machen: toilette in der pension probe verstopft", "Melde ein Problem in der Pension Probe: Toilette verstopft"]]) expect(zu(q, "teamleiter")).toBe(soll);
   expect(zu("Heizung kaputt, mach Meldung", "teamleiter")).toBe(null);
 });
+it("eine Frage öffnet nie die Krankmeldung ; « meine Entscheidung » meint die Anträge der anderen", () => {
+  for (const q of ["linus bis wann krank", "linus krank bis wann", "linus wie lange noch krankgeschrieben"]) expect(zu(q, "chefin"), q).toBe("Bis wann ist Linus Tannreich krank?"); expect(zu("linus krank seit wann", "chefin")).toBe("Ist Linus Tannreich krank?"); expect(zu("linus krank ja oder nein", "chefin")).toBe("Ist Linus Tannreich krank?");
+  for (const q of ["Linus ist bis Freitag krank", "linus ist krank", "Trag Linus als krank ein"]) expect(zu(q, "chefin"), q).toBe(null);
+  for (const q of ["Welche Urlaubsanträge warten noch auf meine Entscheidung?", "Wie viele Urlaubsanträge liegen noch bei mir?", "welche urlaubsanträge muss ich noch genehmigen"]) expect(zu(q, "chefin"), q).toBe("Welche Urlaubsanträge sind noch offen?"); expect(zu("Wann ist mein Urlaub?", "chefin")).toBe(null);
+});
 it("ohne Büroprofil und bei fremden Sätzen : nichts ; zusammengehörende Fragen bleiben ganz", () => {
   expect(zu("sperrpause eintragen testdorf", null)).toBe(null); for (const q of ["Trag für Enno am Dienstag Urlaub ein", "Nimm Enno am Dienstag aus dem Plan", "Verschieb die Schicht in Testdorf vom Dienstag auf Mittwoch", "Schick der Gruppe eine Nachricht", "Wer ist morgen in Testdorf da?"]) expect(zu(q), q).toBe(null);
   expect(bleibtGanz("wer kommt uns ablösen heute abend und wann der ist da")).toBe(true); expect(bleibtGanz("Nimm Falk raus und setz Alba ein")).toBe(false);

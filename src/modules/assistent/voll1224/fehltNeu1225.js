@@ -63,7 +63,11 @@ function gibtEsNicht({ P, O, t }, q) {
 /** Fragen : der Satz, den ein Leser schon beantwortet. */
 function fragen({ P, O, T, t }, o, drole) {
   const kurz = t.trim().replace(/[.!?]+$/u, ""), am = T.length === 1 ? ` am ${anzeigeTag(T[0])}` : "";
+  //  « Welche Urlaubsanträge warten auf meine Entscheidung » : die Anträge der anderen, nicht der eigene Urlaub (Z0 26.12)
+  if (!P.length && !O.length && /(?:urlaubs|urlaub\s?)antr[aä]g/u.test(kurz) && /(?:auf\s+(?:meine\s+entscheidung|mich|mein\s+(?:ja|okay|ok))|bei\s+mir|(?:muss|soll)\s+ich\s.*(?:genehmigen|entscheiden|freigeben|prüfen))/u.test(kurz) && !/mein(?:e[nm]?)?\s+(?:eigen\S*\s+)?urlaub/u.test(kurz)) return "Welche Urlaubsanträge sind noch offen?";
   if (P.length === 1 && !/ersatz|genehmig(?!t)|trag\s/u.test(kurz)) { const [n] = P;
+    //  « Sverre bis wann krank », « Piet noch krank ja oder nein » : gefragt, nie eine Krankmeldung (Z0 26.12)
+    if (!T.length && !O.length && /(?:krank|weg|nicht\s+da)/u.test(kurz) && /(?:wann|wie\s*lang|ja\s+oder\s+nein|noch\s+krank)/u.test(kurz) && kurz.replace(/[,]/gu, " ").split(/\s+/u).every((w) => /^(?:§p1|der|die|ist|war|denn|noch|eigentlich|so|genau|krank(?:geschrieben|gemeldet)?|weg|nicht|da|bis|seit|ab|wann|wie|lang|lange|ja|oder|nein|schon)$/u.test(w))) return /^(?:bis\s+wann|wie\s+lange?)\s+ist\s/u.test(kurz) ? null : /(?:bis\s+wann|wie\s*lang)/u.test(kurz) ? `Bis wann ist ${n} ${/krank/u.test(kurz) ? "krank" : "abwesend"}?` : `Ist ${n} krank?`;
     if (/^(?:ab\s+)?wann\s+(?:fängt|fangt|beginnt|geht|startet)\s.*(?:urlaub|ferien)/u.test(kurz) || /^(?:von\s+)?wann\s+bis\s+wann\s.*urlaub/u.test(kurz)) return `Wann hat ${n} Urlaub?`;
     if (/^wie\s*lang\S*\s+(?:ist|bleibt|fehlt)\s+(?:der|die|er|sie|§p1)?\s*(?:noch\s+)?(?:weg|nicht\s+da|im\s+urlaub|fort)(?:\s+von\s+§p1)?$/u.test(kurz)) return `Bis wann ist ${n} abwesend?`; if (/^wie\s*lang\S*\s+(?:ist|bleibt|fehlt)\s+(?:denn\s+)?(?:der\s+|die\s+)?§p1\s+(?:denn\s+)?(?:noch\s+)?(?:im\s+urlaub|weg|nicht\s+da)$/u.test(kurz)) return `Bis wann ist ${n} abwesend?`;
     if (/^(?:ab\s+)?wann\s+hat\s+(?:denn\s+)?(?:der\s+|die\s+)?§p1\s+(?:denn\s+)?(?:wieder\s+|das\s+nächste\s+mal\s+)?urlaub$/u.test(kurz) && /denn|^ab/u.test(kurz)) return `Wann hat ${n} Urlaub?`;
