@@ -1,0 +1,13 @@
+// ============================================================
+// MA-1 26.12.2026 : EIN EINZIGES WORT MACHT NOCH KEINE MELDUNG (App des Mitarbeiters). PUR.
+// « den Faden verloren », « ich find den Sammelplatz nich » bekamen « Das meldest du der Materialwirtschaft », « brauch ich etwas für die Augen, oder reicht das Übliche » bekam « Gut. Dann melde ich nichts ».
+// ============================================================
+import { istFrage } from "../trainiertWache1225.js";
+const w = (t) => new RegExp(`(?:^|[^\\p{L}])(?:${t})(?!\\p{L})`, "iu");
+/** Was fehlt oder verloren ist, liegt in keinem Lager. */
+const ANDERES = w("faden|überblick|orientierung|sammelplatz|treffpunkt|knopf|button|menü|antwort\\p{L}*|rechnung\\p{L}*|quittung\\p{L}*|parkschein\\p{L}*|zettel\\p{L}*|beleg\\p{L}*|kontakte?|nummer|stunden|tage|waschmaschine|geduld|wette|(?:die|eine|der|a|de)\\s+(?:richtige\\s+)?(?:stelle|seite|baustell\\p{L}*|einstellung)");
+/** « oder fehlt was », « was fehlt noch von mir » : eine Frage nach sich selbst, kein Ding. */
+const FEHLT_WAS = w("fehlt\\s+(?:noch\\s+|mir\\s+|da\\s+)*(?:was|etwas|irgendwas|irgendetwas)|was\\s+fehlt");
+export const keinMaterialSatz = (q) => ANDERES.test(q) || (FEHLT_WAS.test(q) && istFrage(q));
+/** « nichts zu melden » sagt man kurz ; eine Frage, ein langer Satz oder « nicht gefunden » ist es nicht. */
+export const nichtNichts = (q) => istFrage(q) || w("(?:nicht|nich|net|ned|nit)\\s+(?:gefunden|gfunden)|find\\p{L}*").test(q) || (q.split(/\s+/u).length > 9 && !w("(?:nichts|nix|nüscht|nischt|nüt)\\s+(?:\\S+\\s+){0,2}(?:meld\\p{L}*|passiert|los|vorgefallen)|alles\\s+(?:gut|ok|okay|klar|ruhig|bestens|in\\s+ordnung)").test(q));
