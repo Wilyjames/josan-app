@@ -8,7 +8,7 @@ import { ansichtenVon, DROLE_LABEL, SCHREIB_BEREICHE, schreibRollen } from "../.
 import { ANSICHT_LABEL } from "../../../../rechteKatalog.js";
 import { bereichName } from "../../../../../modules/verlauf/bereiche.js";
 import { satz, zahlWort, datum, txt, liste, tagVon, einmal, zeitpunkt, zaehlen, zeitraum, inZeit, nameVon, nichtGelesen } from "../werkzeug.js";
-import { seitWann, istAenderung } from "./planung.js";
+import { seitWann, istAenderung, werVon } from "./planung.js";
 import { abteilungIn } from "./koordination.js";
 
 const DIAG = { view: "diagnose" };
@@ -41,7 +41,7 @@ export const SYSTEM = {
   "sys-f2": {
     titel: "Änderungen im System", quelle: "Verlauf (alle Bereiche)", braucht: ["verlauf"],
     leser(x) {
-      const z = seitWann(x), l = liste(x.q.verlauf).filter((e) => istAenderung(e) && tagVon(e.ts) >= z), ziel = { view: "verlauf" }, wer = einmal(l.map((e) => e.akteur)).length;
+      const z = seitWann(x), l = liste(x.q.verlauf).filter((e) => istAenderung(e) && tagVon(e.ts) >= z), ziel = { view: "verlauf" }, wer = einmal(l.map(werVon)).length;
       if (!l.length) return satz(`Seit ${datum(z)} steht keine Änderung im Verlauf.`, [], { ziel });
       return satz(`Seit ${datum(z)}: ${zahlWort(l.length, "Änderung", "Änderungen")}${wer ? ` von ${zahlWort(wer, "Person", "Personen")}` : ""}.`, zaehlen(l, (e) => bereichName(e.domaene)).map(([b, n]) => ({ text: `${b}: ${zahlWort(n, "Änderung", "Änderungen")}`, ziel })), { ziel, grenze: "Änderungen am Lohn sind nicht mitgezählt." });
     },

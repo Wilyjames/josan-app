@@ -4,12 +4,12 @@ import { ansichtenVon, DROLE_LABEL } from "../../../../roles.js";
 import { ANSICHT_LABEL } from "../../../../rechteKatalog.js";
 import { bereichName } from "../../../../../modules/verlauf/bereiche.js";
 import { aktionLabel } from "../../../../../modules/verlauf/aktionen.js";
-import { seitWann } from "./planung.js";
+import { seitWann, werVon } from "./planung.js";
 import { satz, zahlWort, txt, liste, einmal, zaehlen, zeitpunkt, nameVon, datum, nichtGelesen } from "../werkzeug.js";
 
 const STAMM = { view: "stamm" }, VERLAUF = { view: "verlauf" };
 const wort = (p) => (p.role === "mitarbeiter" ? "Mitarbeiter" : DROLE_LABEL[txt(p.drole)] || "ohne gültiges Profil");
-const wer = (e) => txt(e.akteur).replace(/@.*$/, "");   // nie eine Adresse
+const wer = werVon;   // ein Name, nie eine Adresse
 const name = (x, p) => txt(p.name) || (txt(p.mitarbeiter_id) ? nameVon(x, p.mitarbeiter_id) : "") || "Konto ohne Namen";
 
 /** « Wer darf Führerscheine sehen? » : jeder Bereich des Menüs mit seinem Namen, nicht nur die sechs häufigen. */
@@ -43,7 +43,7 @@ export const MEHR_SYSTEM = {
     leser(x) {
       const l = liste(x.q.verlauf).filter((e) => /recht|(?:^|_)rolle|freigabe_geaendert/.test(txt(e.aktion))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), grenze = `Gelesen: der Verlauf seit ${datum(seitWann(x))}.`;
       if (!l.length) return satz("Im Verlauf steht keine Änderung an den Rechten.", [], { ziel: VERLAUF, grenze });
-      return satz(`${zahlWort(l.length, "Änderung", "Änderungen")} an den Rechten, die letzte ${zeitpunkt(l[0].ts)}${txt(l[0].akteur) ? ` von ${wer(l[0])}` : ""}.`, l.map((e) => ({ text: `${zeitpunkt(e.ts)}, ${aktionLabel(e.aktion) || bereichName(e.domaene)}${txt(e.akteur) ? `, ${wer(e)}` : ""}`, ziel: VERLAUF })), { ziel: VERLAUF, grenze });
+      return satz(`${zahlWort(l.length, "Änderung", "Änderungen")} an den Rechten, die letzte ${zeitpunkt(l[0].ts)}${wer(l[0]) ? ` von ${wer(l[0])}` : ""}.`, l.map((e) => ({ text: `${zeitpunkt(e.ts)}, ${aktionLabel(e.aktion) || bereichName(e.domaene)}${wer(e) ? `, ${wer(e)}` : ""}`, ziel: VERLAUF })), { ziel: VERLAUF, grenze });
     },
   },
 };

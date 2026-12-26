@@ -7,7 +7,7 @@ import { istNachtEinsatz } from "../../../../planung/planLeser1225.js";
 import { dayDate, isoDay, isoWeek } from "../../../../dates.js";
 import { namensSchluessel, gleicherName } from "../../../../format.js";
 import { istBuero } from "../../../../einsatzbereich.js";
-import { funktionsLabel } from "../../../../funktionen.js";
+import { funktionsLabel } from "../../../../funktionen.js"; import { personName } from "../../../../roles.js";
 import { wochenStatus } from "../../../../../modules/bestaetigung/logic.js"; import { geltendeAntworten } from "../../../../planung/absageImPlan1223.js"; import { nichtAntretenPruefer, personenLage } from "../../../../../modules/abwesenheit/trittAn1224.js";
 import { aktionLabel } from "../../../../../modules/verlauf/aktionen.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
@@ -286,7 +286,9 @@ export const seitWann = (x) => (x.f.zeit.genannt === "spanne" ? x.f.zeit.spanne.
 const lesbar = (ref) => (/^[\w-]+(?::[\w-]+)+$|^[a-z]{1,4}-[a-z0-9-]*\d[a-z0-9-]*$|^[0-9a-f-]{16,}$/i.test(ref) && !/^KW ?\d|^A-\d/i.test(ref) ? "" : ref);
 /** Eine verschickte Mitteilung oder Erinnerung ist keine Änderung. */
 export const istAenderung = (e) => !/^notifications?_gesendet$|erinner/.test(txt(e.aktion));
-export const verlaufZeile = (e) => [zeitpunkt(e.ts), aktionLabel(e.aktion) || txt(e.aktion), lesbar(txt(e.ref)), txt(typeof e.akteur === "string" ? e.akteur : (e.akteur || {}).name).replace(/^\S+@\S+$/, "Konto ohne Namen")].filter(Boolean).join(", ");
+/** Wer es war : ein Name, nie die Adresse der Anmeldung (Chef 06.11. ; CSS-BUERO 26.12. : « 3 Änderungen von p-rolle-chefin@… »). */
+export const werVon = (e) => { const a = txt(typeof e.akteur === "string" ? e.akteur : (e.akteur || {}).name || (e.akteur || {}).email); return a.includes("@") ? personName(a, null) : a; };
+export const verlaufZeile = (e) => [zeitpunkt(e.ts), aktionLabel(e.aktion) || txt(e.aktion), lesbar(txt(e.ref)), werVon(e)].filter(Boolean).join(", ");
 function naechsteWoche(x) {
   const montag = plusTage(x.f.zeit.woche.montag, 7), d = new Date(`${montag}T12:00:00`);
   return { woche: { ...x.f.zeit.woche, montag, sonntag: plusTage(montag, 6), kw: kwVon(d) }, genannt: "woche" };
