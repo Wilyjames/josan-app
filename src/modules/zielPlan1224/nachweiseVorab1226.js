@@ -10,6 +10,11 @@ import { medizinSchluessel, mittagAm } from "./nachweise1226.js";
 
 const L = (v) => (Array.isArray(v) ? v : null);
 
+/** Le registre (state:qualis), quand la page ne l'a pas encore : relu une fois. Lecture tombée : null, et le plan écrit « Nachweise nicht gelesen ». */
+async function registerLesen() {
+  try { const S = await import("../../lib/storage.js"), v = await S.sGet("state:qualis", null); return qualisAusLesung(v, S.frischGelesen("state:qualis")); } catch { return null; }
+}
+
 /** Les réponses du serveur → les clés fermées (personne, jour, fonction), et s'il en manque une. PUR (M : verwaltung/medizinUrteil.js). */
 export function medizinFelder(M, stand, montag) {
   const typen = stand.dokumentTypen.filter(M.serverTyp), sd = stand.sd || null, zu = []; let fehlt = false;
@@ -24,11 +29,6 @@ export function medizinFelder(M, stand, montag) {
     }
   }
   return { zu, fehlt };
-}
-
-/** Le registre (state:qualis), quand la page ne l'a pas encore : relu une fois. Lecture tombée : null, et le plan écrit « Nachweise nicht gelesen ». */
-async function registerLesen() {
-  try { const S = await import("../../lib/storage.js"), v = await S.sGet("state:qualis", null); return qualisAusLesung(v, S.frischGelesen("state:qualis")); } catch { return null; }
 }
 
 /** Avant le calcul : l'état avec les pièces que ce profil reçoit. → { stand, nachweise: { ungeprueft: [Quelle], medizin: [clé fermée] } } */
