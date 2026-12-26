@@ -1,0 +1,19 @@
+REGEL urlaub_oeffnen <- g:antrag_wieder_pruefen | Cleos Absage für die Februarwoche war voreilig, die Sache ist wieder in der Schwebe. | Nimm die Entscheidung 
+REGEL antrag_entscheiden <- g:vorschuss-nein | Dem Dario sein Vorschuss lehnsch ab, des hatte mer erscht. | Lehne den Vorschuss von Dario Beispiel ab
+REGEL team <- nachricht-senden | Alle, die im Übungstal stehen, sollen lesen: Ausweise nicht vergessen. | Sag allen in Übungstal Tunnel: Ausweise nicht verges
+REGEL pl_versetze <- g:po_ein | Versetz Alba, Tunnel, Dienstag | Versetze Alba Testmann am 29.12.2026 nach Übungstal Tunnel
+REGEL pl_versetze <- g:po_ein | Cleo arbeitet am 2.1. woanders, nämlich in Beispielhausen. | Plane Cleo Musterfeld am 02.01.2027 in Beispielhausen Bf ein
+REGEL pl_versetze <- g:po_ein | Versetz Bruno nach Testdorf. | Versetz Bruno nach Testdorf
+REGEL pl_schicht <- g:po_posten | Tu in Modellingen am Mittwoch noch ne Nachtschicht rein, woll. | Lege für Modellingen Hbf am 30.12.2026 eine Nachtschicht an
+REGEL ohne:Nach der Verfügbarkeit fragen <- verfuegbarkeit-fragen | Frog dr Dario, ob r am Mentig schaffa kaa. | Frag Dario Beispiel nach der Verfügbarkeit am
+REGEL ohne:Nach der Verfügbarkeit fragen <- verfuegbarkeit-fragen | Hätte Sverre am 6.1. Luft für eine Schicht? Klopf an. | Frag Sverre Morgental nach der Ve
+REGEL plan-a10 <- g:kopie-da | Also diese Woche, die kannste komplett auf die nächste draufsetzen. | Kopiere die Woche KW 52 nach KW 53
+REGEL pj_notiz <- g:kundentermin | zu ubung zwei: termin am 12.1. mit kunde | Bereite den Kundentermin am 12.1. vor
+REGEL fg_neu <- g:fg_fahrer | Fahrt Tunnel: Fahrer Piet | Mach Piet Entwurf zum Fahrer
+REGEL fg_versatz <- g:po_zeit | Tunnel Montag erst 6:30 | Übungstal Tunnel am 28.12.2026 ab 06:30 Uhr
+REGEL uk_auszug <- g:pl_raus | Linus heute raus, eintragen | Nimm Linus Tannreich am 24.12.2026 aus dem Plan
+REGEL variante <- g:pj_notiz | Das speichern für Projekt Eins, später gucken | Notier beim Projekt Eins: Später gucken
+REGEL gruppe_schreiben <- g:gr_fahrer | Trommel die Fahrer zusammen: Tanken vor der Rückgabe. | Schreib allen Fahrern: Tanken vor der Rückgabe
+LESER abteilung-erinnern <- g:fragen | Ähm, Einkauf, die Warnwesten, ping die Abteilung bitte an. | 
+REGEL frist-das <- g:frist | leg das aufn 5.1. | Verschieb die Aufgabe auf 05.01.2027
+REGEL mm_korr <- g:ausgabe | Cleo bekam zwei Helme | Bereite die Ausgabe vor: 2 Helm für Cleo Musterfeld

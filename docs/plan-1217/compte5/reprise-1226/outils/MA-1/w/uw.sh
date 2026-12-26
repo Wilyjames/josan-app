@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/181550115543/scratchpad; cd ${B:-$S/e}; rm -f $S/uw.txt; cp $S/w/uw.test.js src/__tests__/wily-1224/zzu.test.js; SS="$1" D=$2 npx vitest run src/__tests__/wily-1224/zzu.test.js 2>&1 | grep "FAIL\|rror"; rm src/__tests__/wily-1224/zzu.test.js; cat $S/uw.txt

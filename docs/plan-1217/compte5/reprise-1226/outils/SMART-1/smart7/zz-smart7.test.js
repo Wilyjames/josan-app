@@ -1,0 +1,16 @@
+// Messung : jede Taste « Wily: … » von Smart, durch die ganzen Türen der App (lies), je Profil.
+import { it, beforeAll } from "vitest"; import fs from "node:fs"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { lies, laden, firmaSetzen, weltJetzt, jetzt, KARTE, karteFertig } from "./_lies1225.js";
+import { auftragFuer, auftragFuerZeile, JE_REGEL } from "../../modules/smart/profil/auftrag.js"; import { PROFIL_FICHE } from "../../modules/smart/profil/fiche.js"; import { tatVon } from "../../modules/smart/josanTat.js"; import { ENTSCHEIDUNG_REGELN, regelVon } from "../../lib/entscheidungen.js"; import { bueroBefehl } from "../../modules/assistent/handelnBuero.js";
+const K = { ...KARTE, "josan:wissen_voll_1213": "an" }; beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); }, 60000);
+const ENDE = [[/ auf $/u, "29.12.2026"], [/ am $/u, "05.01.2027 um 9 Uhr"], [/Kennzeichen $/u, "XX-UE 104"], [/Abteilung $/u, "Verwaltung"], [/ein: $/u, "Mehraufwand Kabel"], [/an: $/u, "Absperrung prüfen, bis 05.01.2027"], [/zu: $/u, "Testdorf BÜ"]];
+it("misst", async () => {
+  const P = Object.keys(PROFIL_FICHE).filter((p) => p !== "mitarbeiter"), aus = [], ohne = [], gesehen = new Map();
+  const regeln = [...new Set([...Object.keys(JE_REGEL), ...ENTSCHEIDUNG_REGELN.map((r) => r.regel)])];
+  const formen = (regel) => [["eine", { regel, anzahl: 1, person: "Enno Sandmark", wo: "Testdorf BÜ", tag: "2026-12-28", dokument: "Personalausweis", was: "TÜV XX-UE 104" }], ["mehr", { regel, anzahl: 3, wo: "Testdorf BÜ", tag: "2026-12-28", was: "TÜV XX-UE 104" }], ["leer", { regel, anzahl: 1, was: "Sache" }]];
+  const pruef = async (p, wo, a) => { let s = a.satz; if (a.ergaenzen) { const e = ENDE.find(([r]) => r.test(s)); s += e ? e[1] : ""; } const k = `${p}|${s}`; let r = gesehen.get(k); if (!r) { const d = bueroBefehl(s, { welt: weltJetzt(), kontext: { drole: p, person: { name: "Muster Büro" } }, jetzt }), v = lies(s, p, process.env.TASTE7 && !a.ergaenzen ? 3 : 0), f = v.art === "karte" ? await karteFertig(v, s) : null; r = [d ? `g:${(d.buero || {}).id || d.titel}` : "-", v.ziel, v.art, v.satz || v.text || "", f && f.wache ? "WACHE" : "", (f && f.halt) || "", v.b && v.b.buero && v.b.buero.fremd ? "FREMD" : ""]; gesehen.set(k, r); } aus.push([p, ...wo, a.wort, s, ...r].map((x) => String(x).replace(/[\t\n]/g, " ")).join("\t")); };
+  for (const p of P) for (const regel of regeln) for (const [form, e] of formen(regel)) for (const meins of [true, false]) {
+    const x = { ...e, meins, ...(meins ? {} : { bei: (regelVon(regel) || {}).besitzer }) }, t = tatVon(x, p), a = auftragFuer(p, x, { jetzt }); if (a) await pruef(p, [regel, form, meins ? "meins" : "fremd"], a); else if (!t) ohne.push([p, regel, form, meins ? "meins" : "fremd"].join("\t"));
+  }
+  for (const p of P) for (const z of [...PROFIL_FICHE[p].morgen, ...PROFIL_FICHE[p].abend]) { const a = auftragFuerZeile(p, { ...z, art: "offen" }, { jetzt }); if (a) await pruef(p, [`zeile:${z.id}`, "-", "-"], a); }
+  const X = "/tmp/claude-0/s/830301831333/scratchpad/s7/"; fs.writeFileSync(X + (process.env.AUS7 || "vor") + ".tsv", aus.join("\n")); fs.writeFileSync(X + (process.env.AUS7 || "vor") + "-ohne.tsv", ohne.join("\n"));
+}, 1500000);

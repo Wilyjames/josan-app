@@ -1,0 +1,216 @@
+[chefin] was ist heut das wichtigste
+   koo-f3 2 Aufgaben sind überfällig. · Fahrzeug abmelden: Muster Fuhrpark, Fuhrpark, seit 10.12.2026 · Angebot freigeben: Geschäftsführung, seit 14.12.2026 · 1 offene Aufgabe hat keine Frist und kann nicht überfällig sein. · Andere warten darauf. · Wenn niemand etwas tut · Erledigen oder an jemanden geben, der es heute schafft. · Nächster Schritt
+[chefin] wer hat den höchsten krankenstand
+   pers-f19 Dezember 2026, bis heute: Kein Krankheitstag. · Gezählt sind Kalendertage aus genehmigten Krankmeldungen, ohne Namen.
+[chefin] wie viele rechnungen haben wir im dezember geschrieben
+   wi-f30 Dezember 2026: Es ist keine Rechnung geschrieben. · Aus dem Rechnungsausgang in der App. Wily schickt nichts an Lexoffice.
+[chefin] wem gehört das projekt übung zwei
+   mat-f12 Welchen Artikel meinst du? · Absperrbake · GSM-R 7 · Absperrband
+[chefin] was verdienen wir an musterstadt
+   wi-f1 Musterstadt Gbf macht 4.000,00 € Plus, 40 % vom Erlös. · Erlös: 10.000,00 € (Rechnungen gestellt) · Kosten: 6.000,00 € · Gerechnet über 2026.
+[chefin] was kostet mich die testdorf baustelle am tag
+   wi-f35 Testdorf BÜ, 2026: 8.400,00 € Kosten. · Die geplanten Schichten zählen in den Kosten schon mit.
+[chefin] wie viele leute brauchen wir nächste woche
+   plan-f50 KW 52 (21.12.2026 bis 27.12.2026): 9 Plätze sind geplant, 9 besetzt, es fehlt niemand (4 Personen an 3 Tagen). · Montag, 21.12.2026: 4 geplant, 4 besetzt, Alba Testmann, Joris Fernbach, Arvid Brachfeld und Sverre Morgental · Dienstag, 22.12.2026: 4 geplant, 4 besetzt, Alba Testmann, Joris Fernbach, Arvid Brachfeld und Sverre Morgental · Mittwoch, 23.12.2026: 1 geplant, 1 besetzt, Arvid Brachfeld · Gerechnet aus dem Wochenplan.
+[chefin] wer hat gestern gefehlt
+   plan-f8 Dienstag, 15.12.2026: Niemand ist abwesend gemeldet. · Den Grund einer Abwesenheit nenne ich nicht.
+[chefin] ist die woche schon voll geplant
+   ? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Wie viel Prozent der Posten sind besetzt?
+[chefin] hat der kunde eins schon gezahlt
+   wi-f14 Kunde Eins: 2 Rechnungen sind noch nicht bezahlt, 1 davon überfällig. · Rechnung R-1 – Musterstadt Gbf: überfällig seit 10 Tagen · Rechnung R-2 – Testdorf BÜ: fällig am 30.12.2026 · Beträge stehen im Rechnungsausgang.
+[chefin] wie viele schichten haben wir dieses jahr gemacht
+   plan-f50 2026 bis heute, 16.12.2026: 38 Schichten. · Montag, 07.12.2026: Enno Sandmark, Musterstadt Gbf, 06:00–14:00, 150 SA · Montag, 07.12.2026: Arvid Brachfeld, Modellingen Hbf, 07:00–15:00, 150 SA · Montag, 07.12.2026: Sverre Morgental, Modellingen Hbf, 07:00–15:00, 100 SI · Montag, 07.12.2026: Joris Fernbach, Übungstal Tunnel, 21:00–05:00, 150 SA · Dienstag, 08.12.2026: Enno Sandmark, Musterstadt Gbf, 06:00–14:00, 150 SA · Dienstag, 08.12.2026: Arvid Brachfeld, Modellingen Hbf, 07:00–15:00, 150 SA · Dienstag, 08.12.2026: Sverre Morgental, Modellingen Hbf, 07:00–15:00, 100 SI · Dienstag, 08.12.2026: Joris Fernbach, Übungstal Tunnel, 21:00–05:00, 150 SA · Mittwoch, 09.12.2026: Enno Sandmark, Muste
+[chefin] was steht in den nächsten tagen an
+   plan-f50 Die nächsten 7 Tage, 17.12.2026 bis 23.12.2026: 22 Schichten mit 9 Personen auf 6 Baustellen, Donnerstag, 17.12.2026 bis Mittwoch, 23.12.2026. 2 Plätze sind noch frei. · Donnerstag, 17.12.2026: 8 Personen, Musterstadt Gbf, Modellingen Hbf, Beispielhausen Bf, Übungstal Tunnel und 1 weitere · Freitag, 18.12.2026: 5 Personen, Musterstadt Gbf, Modellingen Hbf, Beispielhausen Bf und Testdorf BÜ · Montag, 21.12.2026: 4 Personen, Musterstadt Gbf, Probeheim Strecke und Modellingen Hbf · Dienstag, 22.12.2026: 4 Personen, Musterstadt Gbf, Probeheim Strecke und Modellingen Hbf · Mittwoch, 23.12.2026: 1 Person, Modellingen Hbf · Gerechnet aus dem Wochenplan.
+[chefin] wo hakt es gerade
+   plan-f31 02.12.2026 bis 30.12.2026: Musterstadt Gbf und Testdorf BÜ haben die meisten Probleme, je 2. · Musterstadt Gbf: 1 Posten ohne Person, 12 Schichten mit fehlenden Angaben, 1 offene Abweichung · Testdorf BÜ: 5 Schichten mit fehlenden Angaben, 2 offene Abweichungen · Beispielhausen Bf: 1 Posten ohne Person, 3 Schichten mit fehlenden Angaben · Modellingen Hbf: 13 Schichten mit fehlenden Angaben · Übungstal Tunnel: 7 Schichten mit fehlenden Angaben · Probeheim Strecke: 2 Schichten mit fehlenden Angaben · Leistungsnachweise und Rechnungen zähle ich hier nicht mit: frag mich „Welche Leistungsnachweise fehlen?“ oder „Welche Rechnungen sind offen?“
+[chefin] wie lange reicht die arbeit noch
+   koo-f3 2 Aufgaben sind überfällig. · Fahrzeug abmelden: Muster Fuhrpark, Fuhrpark, seit 10.12.2026 · Angebot freigeben: Geschäftsführung, seit 14.12.2026 · 1 offene Aufgabe hat keine Frist und kann nicht überfällig sein. · Andere warten darauf. · Wenn niemand etwas tut · Erledigen oder an jemanden geben, der es heute schafft. · Nächster Schritt
+[chefin] wer ist mein bester mitarbeiter
+   koo-f7 Menschen bewerte ich nicht. · Wer wie viele Stunden arbeitet, kann ich dir sagen. Ein Urteil über eine Person gibt Wily nicht ab.
+[chefin] was hat uns der enno im november gekostet
+   lohn-f30 Enno Sandmark, November 2026: Brutto 1.900,00 €, Auszahlung 1.750,00 €. · Grundlohn: 1.800,00 € · Zuschläge: 100,00 € · Abzüge: 150,00 € · 18 Schichten, 135,0 Stunden · Vor Steuern und Sozialabgaben. Sozialabgaben des Betriebs rechnet das Steuerbüro.
+[chefin] wo sparen wir am meisten
+   wi-f3 Dezember 2026 kostet 1.000,00 € weniger als November 2026: 200,00 € gegen 1.200,00 €. · Kraftstoff (tatsächlich ausgezahlt): Dezember 2026 200,00 €, November 2026 900,00 €, 700,00 € weniger · Material: Dezember 2026 0,00 €, November 2026 300,00 €, 300,00 € weniger · Löhne sind hier nicht dabei. Dezember 2026 ist noch nicht vorbei.
+[master] wer ist gerade online
+   sys-f4 Wer die App gerade offen hat, sehe ich nicht. Mittwoch, 16.12.2026: 2 Personen haben sich angemeldet. · Muster Chefin (Geschäftsführung): 16.12.2026, 07:30 Uhr · Enno Sandmark (Mitarbeiter): 16.12.2026, 06:00 Uhr · Wer angemeldet geblieben ist und die App nur geöffnet hat, steht hier nicht.
+[master] wer darf rechnungen sehen
+   unterwegs Rechnungen sehen: Geschäftsführung, Teamleiter, Statistiker, Qualitätsmanagement und der Administrator.
+[master] welche profile gibt es
+   pers-f23 10 Personen haben noch kein Profilfoto, 1 von 11 haben eins. · Alba Testmann · Arvid Brachfeld · Bruno Probst-Probe · Cleo Musterfeld · Dario Beispiel · Elif Übungsberg · Joris Fernbach · Linus Tannreich · Piet Entwurf · Sverre Morgental · Sein Foto setzt jeder selbst in seinem Profil.
+[master] wer hat zuletzt was geändert
+   dok-f20 Seit gestern: 2 Änderungen. Zuletzt 15.12.2026, 14:05 Uhr, Schicht gelöscht, KW51, Muster Planerin. · 15.12.2026, 14:05 Uhr, Schicht gelöscht, KW51, Muster Planerin · 15.12.2026, 10:00 Uhr, Fahrzeug geändert, XX-UE 100, Muster Fuhrpark · Der Verlauf nennt Person, Zeit und Aktion. Alte und neue Werte stehen nicht immer darin.
+[master] läuft alles
+   sys-f1 Das System läuft, es gibt Hinweise. · Fehler auf diesem Gerät: 0, Warnungen: 2, zuletzt 16.12.2026, 08:00 Uhr · 1 Speicherung wartet noch auf den Server · Echtzeit-Verbindung: verbunden · Server, letzte 7 Tage: 4 gemeldete Fehler · Fehler anderer Geräte sehe ich nur über den Zähler des Servers.
+[master] wie viele nutzer haben wir
+   sys-f6 4 Konten sind aktiv. · Mitarbeiter: 2 · Geschäftsführung: 1 · ohne gültiges Profil: 1
+[master] welche rechte hat der einsatzleiter
+   sys-f3 Einsatzleitung sieht 36 Bereiche und schreibt in 27. · Schreibt in: Einsatztabelle, Material, Bestätigungen (stellvertretend), Durchführung, Zeiterfassung, Einsatz-Freigabe zurücknehmen, Unterkunft, Fahrgemeinschaften, Dateien & Postfach, Schwarzes Brett (Aushänge), Dokumentation (erstellen & senden), Anträge (Urlaub, Tausch, Vorschuss), Abwesenheiten, Nachrichten & Abteilungs-Postfach, Chat-Gruppen (anlegen, umbenennen, Mitglieder), Sakra-Kanal, Aufgaben & Berichte, Bewertungen & Schuldfrage, Checkliste abzeichnen, Akte anlegen, Dokumente in der App senden, Nichtkonformität melden, Maßnahmen zu Nichtkonformitäten erfassen & melden, Entscheidungs-Dossiers, Handlungsketten, Benachrichtigungen
+[master] wer hat sich noch nie angemeldet
+   sys-f20 Alle aktiven Konten haben sich seit dem 17.09.2026 angemeldet. · Wer angemeldet bleibt und die App nur öffnet, meldet sich nicht neu an. So ein Konto kann trotzdem benutzt sein.
+[einsatzleiter] wer kann morgen noch arbeiten
+   plan-f2 17.12.2026 · frei · geplant: 8 · Enno Sandmark · 150 SA · Musterstadt Gbf · 06:00 · 14:00 · Linus Tannreich · 100 SI · Testdorf BÜ · 22:00 · 06:00 · Arvid Brachfeld · 150 SA · Modellingen Hbf · 07:00 · 15:00 · Sverre Morgental · 100 SI · Modellingen Hbf · 07:00 · 15:00 · Joris Fernbach · 150 SA · Übungstal Tunnel · 21:00 · 05:00 · Bruno Probst-Probe · 100 SI · Übungstal Tunnel · 21:00 · 05:00 · Cleo Musterfeld · 325 BÜP · Beispielhausen Bf · 08:00 · 16:00 · Dario Beispiel · 100 SI · Beispielhausen Bf · 08:00 · 16:00 · frei: 3 · Alba Testmann · Elif Übungsberg · Piet Entwurf · abwesend: keine · zeiten: 5 · 06:00-14:00 · 22:00-06:00 · 07:00-15:00 · 21:00-05:00 · 08:00-16:00 · personen: 3 · Alb
+[einsatzleiter] wen hab ich für montag vergessen
+   ? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Was ist am Montag meins? | Wer hat keinen Platz im Auto am Montag?
+[einsatzleiter] ist jemand doppelt eingeplant
+   plan-f50 Nein. Ab heute bis 27.12.2026: Niemand hat zwei Schichten am selben Tag. · Gerechnet aus dem Wochenplan.
+[einsatzleiter] wer hat morgen noch nicht zugesagt
+   plan-f4 Donnerstag, 17.12.2026: alle 8 geplanten Schichten sind bestätigt. · Ohne Zusage ist nicht sicher, dass die Person kommt. · Wenn niemand etwas tut · Erinnern oder anrufen. Kommt keine Antwort, Ersatz suchen. · Nächster Schritt
+[einsatzleiter] hat der arvid genug pause zwischen den schichten
+   plan-f50 Ja, Arvid Brachfeld hat 16 Stunden Ruhe vor der Schicht am Donnerstag, 17.12.2026, 07:00 Uhr. Elf Stunden sind nötig. · Davor: Mittwoch, 16.12.2026, Modellingen Hbf, 07:00–15:00 · Dann: Donnerstag, 17.12.2026, Modellingen Hbf, 07:00–15:00 · Gerechnet aus dem Wochenplan.
+[einsatzleiter] wer macht am 23. nachtschicht
+   plan-f50 Mittwoch, 23.12.2026: Es ist keine Nachtschicht geplant. · Gerechnet aus dem Wochenplan.
+[einsatzleiter] wie viele sipos fehlen mir nächste woche
+   plan-f50 KW 52 (21.12.2026 bis 27.12.2026): Es fehlt niemand als 100 SI. Alle geplanten Plätze sind besetzt. · Gerechnet aus dem Wochenplan.
+[einsatzleiter] wann war der dario das letzte mal in testdorf
+   plan-f50 Dario Beispiel hatte auf Testdorf BÜ noch keine Schicht. Der Plan beginnt am 07.12.2026. · Gerechnet aus dem Wochenplan.
+[einsatzleiter] wer war schon mal in übungstal
+   nb-f4 2 Personen haben schon auf Übungstal Tunnel gearbeitet. · Bruno Probst-Probe: 3 Tage, zuletzt am 16.12.2026 · Joris Fernbach: 6 Tage, zuletzt am 16.12.2026 · Gesehen ist der geladene Plan, ab 07.12.2026. Was davor war, sehe ich hier nicht.
+[einsatzleiter] welche baustelle hat morgen keinen teamleiter
+   ? Das habe ich nicht sicher verstanden. Meinst du: | Welche Rechte hat eine Rolle morgen?
+[einsatzleiter] wer hat am 24. frei
+   plan-f2 24.12.2026 · frei · geplant: keine · frei: 11 · Enno Sandmark · Linus Tannreich · Alba Testmann · Arvid Brachfeld · Sverre Morgental · Joris Fernbach · Bruno Probst-Probe · Cleo Musterfeld · Dario Beispiel · Elif Übungsberg · Piet Entwurf · abwesend: keine · zeiten: keine · personen: 11 · Enno Sandmark · funktionen: 1 · 150 SA · vermutet: keine · abgelaufen: keine · Linus Tannreich · funktionen: 1 · 100 SI · vermutet: keine · abgelaufen: keine · Alba Testmann · funktionen: 1 · 100 SI · vermutet: keine · abgelaufen: keine · Arvid Brachfeld · funktionen: 1 · 150 SA · vermutet: keine · abgelaufen: keine · Sverre Morgental · funktionen: 1 · 100 SI · vermutet: keine · abgelaufen: keine · Joris Fe
+[einsatzleiter] wer wohnt am nächsten an musterstadt
+   koo-f7 Wer in der Nähe einer Person wohnt, sage ich nicht. · Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor.
+[einsatzleiter] wann hört die schicht in modellingen auf
+   plan-f50 Auf Modellingen Hbf ist die letzte Schicht im Plan am Mittwoch, 23.12.2026, 07:00–15:00. · Zuletzt gearbeitet: Mittwoch, 16.12.2026, 2 Personen · Gerechnet aus dem Wochenplan. Er reicht bis 27.12.2026.
+[einsatzleiter] wer hat sich heute krank gemeldet
+   plan-f8 Mittwoch, 16.12.2026: Niemand ist krank gemeldet. · 1 Person ist im Urlaub oder nicht verfügbar. Den Text einer Meldung und eine Diagnose nenne ich nicht.
+[einsatzleiter] brauchen wir für montag noch ein auto
+   fg-f9 Montag, 21.12.2026: Bei jeder Baustelle passen alle in ein Auto. · Modellingen Hbf: 2 Personen, passt in ein Auto · Musterstadt Gbf: 1 Person, passt in ein Auto · Probeheim Strecke: 1 Person, passt in ein Auto · Gerechnet mit 5 Plätzen im Auto und 9 im Bus, mit Fahrer. Wo die Personen einsteigen, ist nicht geprüft.
+[einsatzleiter] wie viele tage am stück arbeitet der sverre schon
+   plan-f50 Sverre Morgental: 3 Tage am Stück, Montag, 14.12.2026 bis Mittwoch, 16.12.2026. · Montag, 14.12.2026: Modellingen Hbf, 07:00–15:00, 100 SI · Dienstag, 15.12.2026: Modellingen Hbf, 07:00–15:00, 100 SI · Mittwoch, 16.12.2026: Modellingen Hbf, 07:00–15:00, 100 SI · Gerechnet aus dem Wochenplan.
+[teamleiter] wann fangen wir morgen an
+   unterwegs Morgen beginnt die Arbeit je nach Baustelle. · Musterstadt Gbf: 06:00 Uhr, 1 Person. · Modellingen Hbf: 07:00 Uhr, 2 Personen. · Beispielhausen Bf: 08:00 Uhr, 2 Personen. · Übungstal Tunnel: 21:00 Uhr, 2 Personen. · Testdorf BÜ: 22:00 Uhr, 1 Person.
+[teamleiter] wer ist morgen in testdorf dabei
+   plan-f50 Donnerstag, 17.12.2026 auf Testdorf BÜ: 1 Person, Linus Tannreich. · Linus Tannreich, 22:00–06:00, 100 SI · Gerechnet aus dem Wochenplan.
+[teamleiter] hat der kunde schon unterschrieben
+   ln-f4 KW 51 (14.12.2026 bis 20.12.2026): Welche Baustelle meinst du? · Testdorf BÜ · Modellingen Hbf · Musterstadt Gbf · Übungstal Tunnel · Beispielhausen Bf
+[teamleiter] wo ist der treffpunkt morgen
+   plan-f45 Welche Baustelle meinst du? · Musterstadt Gbf · Testdorf BÜ · Modellingen Hbf · Übungstal Tunnel · Beispielhausen Bf · Probeheim Strecke
+[teamleiter] hab ich heute jemand der erste hilfe kann
+   pers-f12 kein_recht: „Wer hat diesen Nachweis“ gehört nicht zu deinem Bereich. Sehen können es: Verwaltung oder Einsatzleitung.
+[teamleiter] wen ruf ich an wenn was passiert
+   pers-f30 Diese Angabe kenne ich nicht.
+[teamleiter] was muss ich heute noch machen
+   koo-f20 Mittwoch, 16.12.2026: Keine Aufgabe von dir ist fällig. · Termine außerhalb der Aufgaben führt die App nicht.
+[verwaltung] wie viele urlaubstage hat der enno noch
+   pers-f5 Enno Sandmark hat noch 4 Tage Urlaub.
+[verwaltung] wann hat die elif geburtstag
+   pers-f15 Elif Übungsberg: Es ist kein Geburtstag eingetragen. · Sag zum Beispiel: Trag bei Elif Übungsberg den Geburtstag 01.02.1990 ein.
+[verwaltung] wer hat bald jubiläum
+   pers-f15 Jubiläen kann ich nicht nennen: Bei niemandem ist der Eintritt eingetragen. · Eintragen kann es, wer diesen Bereich bearbeiten darf.
+[verwaltung] wer braucht eine neue schulung
+   pers-f8 1 Unterweisung oder Schulung muss erneuert werden, sie ist schon abgelaufen. · Linus Tannreich: Unterweisung Gleis, abgelaufen am 01.12.2026 · Gezählt ist, was ein Ablaufdatum hat.
+[verwaltung] hat jeder seine warnweste unterschrieben
+   pers-f17 3 Ausgaben von Schutzausrüstung, bei 1 fehlt die Unterschrift. · Enno Sandmark: 1 × Helm, 10.12.2026, noch nicht unterschrieben · Enno Sandmark: 2 × Warnweste, 02.12.2026 · Alba Testmann: 1 × Helm, 05.11.2026
+[verwaltung] von wem fehlt noch die krankmeldung
+   pers-f22 Es fehlt keine Bescheinigung vom Arzt.
+[verwaltung] wie viele leute sind heute im urlaub
+   plan-f8 Mittwoch, 16.12.2026: 1 Person ist im ganzen Betrieb abwesend. · Alba Testmann: 16.12.2026 · Den Grund einer Abwesenheit nenne ich nicht.
+[verwaltung] welche verträge laufen aus
+   pers-f18 In der Verwaltung liegt noch kein Arbeitsvertrag, deshalb kenne ich kein Vertragsende. · Eintragen kann es, wer diesen Bereich bearbeiten darf.
+[verwaltung] wer ist seit wann krank
+   plan-f8 Mittwoch, 16.12.2026: Niemand ist krank gemeldet. · 1 Person ist im Urlaub oder nicht verfügbar. Den Text einer Meldung und eine Diagnose nenne ich nicht.
+[lohn] wie viel nachtzuschlag kriegt der joris
+   lohn-f21 November 2026: Joris Fernbach hat keine Zuschläge. · Baustellen, ohne das Büro.
+[lohn] stimmt der lohn vom linus
+   lohn-f3 Linus Tannreich, Dezember 2026: 7 Punkte sind noch offen. · Schicht nicht bestätigt: Montag, 14.12.2026, Testdorf BÜ · Schicht nicht bestätigt: Dienstag, 15.12.2026, Testdorf BÜ · Schicht nicht bestätigt: Mittwoch, 16.12.2026, Testdorf BÜ · Schicht nicht bestätigt: Donnerstag, 17.12.2026, Testdorf BÜ · Schicht nicht bestätigt: Freitag, 18.12.2026, Testdorf BÜ · Es fehlt: Sipo-Schein (abgelaufen 01.12.2026) · Es fehlt: ein weiterer Nachweis · Beträge prüft nur der Prüfassistent im Lohn-Monat.
+[lohn] was hat sich seit letzten monat geändert
+   dok-f20 kein_recht: „Wer was geändert hat“ gehört nicht zu deinem Bereich. Sehen können es: Geschäftsführung oder Teamleiter.
+[lohn] wer hat am wochenende gearbeitet
+   plan-f50 Wochenende 12.12.2026 und 13.12.2026: Es ist keine Schicht geplant. · Gerechnet aus dem Wochenplan.
+[lohn] wie viele stunden hat der arvid im november
+   plan-f50 November 2026: Dafür gibt es noch keinen Wochenplan.
+[lohn] wer bekommt diesen monat am meisten
+   lohn-f14 November 2026: die höchste Auszahlung hat Enno Sandmark, 1.750,00 €. · 1 Person zählt hier nicht mit, der Stundensatz fehlt. Vor Steuern und Sozialabgaben. Das Büro wird getrennt abgerechnet und steht hier nicht.
+[lohn] was fehlt noch für den abschluss
+   lohn-f2 Dezember 2026: 4 Punkte halten den Abschluss auf. · 60 Schichten sind im ganzen Monat nicht bestätigt · 1 Ist-Zeit ist nicht entschieden · 41 Leistungsnachweise fehlen oder sind nicht angenommen · 1 Lohn-Klärung ist offen · Der Monat läuft noch, der Abschluss geht ab 01.01.2027. · Ob Stundensätze fehlen, ist hier nicht geprüft. Beträge prüft nur der Prüfassistent im Lohn-Monat. Tankbelege und Kosten-Vorschläge zähle ich hier nicht mit.
+[lohn] hat der enno minusstunden
+   koo-f7 Den Stand eines Stundenkontos lese ich hier nicht vor. · Er steht im Stundennachweis der Person, in der Zeile „AZK“, unter Lohn-Monat. Geplante Stunden und Stunden über 8 am Tag sage ich dir.
+[fuhrpark] wann muss der kombi drei zum tüv
+   fz-f3 XX-UE 102 (Kombi 3): Es ist kein TÜV-Termin eingetragen.
+[fuhrpark] wer hat das meiste an schaden gemacht
+   fz-f21 2026, bis heute: 2 Schäden. Am meisten bei ohne Fahrer (2). · 10.11.2026: XX-UE 100 (Kastenwagen 1),  · 10.12.2026: XX-UE 104 (Bus 5),  · Der Fahrer kommt aus der Zuordnung am Tag des Schadens. Wer schuld war, sagt das nicht.
+[fuhrpark] welche protokolle fehlen noch
+   fz-f2 Bei 1 Fahrzeug fehlt das Übergabe-Protokoll. · XX-UE 102 (Kombi 3): bei Linus Tannreich, ohne Protokoll · Bei einem Schaden ist nicht klar, wer das Fahrzeug hatte. · Wenn niemand etwas tut · Die Übergabe mit dem Fahrer nachholen. · Nächster Schritt
+[fuhrpark] was kostet uns der kastenwagen eins im monat
+   wi-f36 Betrieb in Zahlen: nicht gelesen. · Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand.
+[fuhrpark] ist der bus fünf versichert
+   fz-f12 „5“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.
+[fuhrpark] wer hat den schlüssel vom kombi drei
+   fz-f6 KW 51 (14.12.2026 bis 20.12.2026): XX-UE 102 (Kombi 3) fährt mit Linus Tannreich.
+[fuhrpark] wie viele leute passen in den bus fünf
+   fz-f15 XX-UE 104 (Bus 5): keine Sitze eingetragen, gerechnet wird mit 8 Plätzen für Mitfahrer. · Der Fahrer ist nicht mitgezählt.
+[kraftstoff] wie viel sprit hat der kastenwagen eins verbraucht
+   fuel-f20 XX-UE 100 (Kastenwagen 1): Dezember 2026: Es ist kein Tanken eingetragen. · Gezählt ist der genehmigte Betrag der Tankanfragen.
+[kraftstoff] was haben wir letzten monat getankt
+   fuel-f20 November 2026: Es ist kein Tanken eingetragen. · Gezählt ist der genehmigte Betrag der Tankanfragen.
+[kraftstoff] ist der beleg vom linus da
+   fuel-f10 Linus Tannreich: KW 51 (14.12.2026 bis 20.12.2026): Kein Tankbeleg ist eingegangen.
+[kraftstoff] welche anfragen hab ich abgelehnt
+   fuel-f9 Keine Tankanfrage ist abgelehnt.
+[material] wie viele absperrbaken haben wir noch
+   mat-f12 Absperrbake: 14 Stück im Lager, 6 Stück draußen. · Im Lager: 14 Stück · Musterstadt Gbf: 4 Stück bei Enno Sandmark · Altbau Fertig: 2 Stück bei Alba Testmann
+[material] was muss ich nachbestellen
+   mat-f7 Heute im ganzen Lager: 1 Artikel liegt unter dem Mindestbestand. · GSM-R 7: 0 von mindestens 2, 2 Stück fehlen zum Mindestbestand · Geprüft: 2 Artikel mit eingetragenem Mindestbestand. · Bei der nächsten Ausgabe reicht es vielleicht nicht. · Wenn niemand etwas tut · Nachbestellen oder Rückgaben holen. · Nächster Schritt
+[material] wer hat das gsm r
+   mat-f12 GSM-R 7: nichts im Lager, 1 Stück draußen. · Testdorf BÜ: 1 Stück bei Linus Tannreich
+[material] was geht morgen raus
+   mat-f1 Donnerstag, 17.12.2026: 1 Position ist geplant, noch keine Ausgabe gebucht. · Geplant: Absperrband, 8 Rollen, Testdorf BÜ (Ausgabe geplant)
+[material] was liegt am längsten draußen
+   mat-f14 1 Position ist seit mehr als zwei Wochen draußen. · Absperrbake, Altbau Fertig: 2 Stück, seit 02.11.2026 · Absperrbake, Musterstadt Gbf: 4 Stück, seit 14.12.2026 · GSM-R 7, Testdorf BÜ: 1 Stück, seit 16.12.2026 · Gezählt ab der ältesten Ausgabe, die noch nicht zurück ist.
+[qm] wann ist das nächste audit
+   qm-f9 Den Termin für das nächste Audit kennt die App nicht. · Ob die Nachweise bereit sind, kann ich prüfen. Frag mich: „Sind wir bereit für das Audit?“
+[qm] welche maßnahme ist über der zeit
+   abweichungen offen · 16.12.2026 · offen: 3 · Absperrung fehlt · massnahmen · Testdorf BÜ · 10.12.2026 · hoch · Absperrung fehlt · korrektur_gemeldet · Musterstadt Gbf · 20.11.2026 · mittel · Protokoll unvollständig · erfasst · Testdorf BÜ · 10.12.2026 · nachStand: 3 · massnahmen · fakten: 1 · Absperrung fehlt · massnahmen · Testdorf BÜ · 10.12.2026 · hoch · korrektur_gemeldet · fakten: 1 · Absperrung fehlt · korrektur_gemeldet · Musterstadt Gbf · 20.11.2026 · mittel · erfasst · fakten: 1 · Protokoll unvollständig · erfasst · Testdorf BÜ · 10.12.2026 · ueberfaellig: 1 ·  · Absperrung fehlt · Linus Tannreich · 12.12.2026 · Testdorf BÜ · wirksamkeitOffen: 1 ·  · Absperrung fehlt · Musterstadt Gbf · gesten: 
+[qm] wie viele mängel sind schon zu
+   qm-f1 3 Abweichungen sind offen, 1 davon mit hoher Schwere. · Absperrung fehlt: Testdorf BÜ, Maßnahmen festgelegt, Schwere hoch, erfasst am 10.12.2026, eine Maßnahme ist über der Frist · Absperrung fehlt: Musterstadt Gbf, Korrektur gemeldet, Schwere mittel, erfasst am 20.11.2026, die Wirksamkeit ist noch nicht geprüft · Protokoll unvollständig: Testdorf BÜ, Erfasst, noch nicht bewertet, erfasst am 10.12.2026, die Ursache ist noch nicht eingetragen · Derselbe Fehler kann wieder passieren. · Wenn niemand etwas tut · Bewerten und eine Maßnahme mit Frist festlegen. · Nächster Schritt
+[qm] was kommt immer wieder vor
+   qm-f6 Letzte 90 Tage: 1 Punkt wiederholt sich. · Abweichung „Absperrung fehlt“: 2 Mal (Testdorf BÜ, Musterstadt Gbf) · Lehre: Leistungsnachweis am selben Tag abgeben · Verglichen sind alle Baustellen.
+[qm] wer hat die unterweisung nicht
+   pers-f37 11 Personen haben für 2026 keine Unterweisung eingetragen. · Enno Sandmark · Linus Tannreich: zuletzt 01.12.2025 · Alba Testmann · Arvid Brachfeld · Sverre Morgental · Joris Fernbach · Bruno Probst-Probe · Cleo Musterfeld · Dario Beispiel · Elif Übungsberg · Piet Entwurf · Gezählt sind die Einträge „Unterweisung“ bei Schulungen und Dokumenten.
+[statistiker] wie viel gewinn haben wir dieses jahr
+   wi-f35 2026: 28.800,00 € Gewinn. · Musterstadt Gbf: 31.200,00 € · Testdorf BÜ: 2.400,00 € Minus · Die geplanten Schichten zählen in den Kosten schon mit.
+[statistiker] was war der stärkste monat
+   frei-f1 Dezember 2026: 60 Schichten. · Montag, 07.12.2026: Enno Sandmark, Musterstadt Gbf, 06:00–14:00 · Montag, 07.12.2026: Arvid Brachfeld, Modellingen Hbf, 07:00–15:00 · Montag, 07.12.2026: Sverre Morgental, Modellingen Hbf, 07:00–15:00 · Montag, 07.12.2026: Joris Fernbach, Übungstal Tunnel, 21:00–05:00 · Dienstag, 08.12.2026: Enno Sandmark, Musterstadt Gbf, 06:00–14:00 · Dienstag, 08.12.2026: Arvid Brachfeld, Modellingen Hbf, 07:00–15:00 · Dienstag, 08.12.2026: Sverre Morgental, Modellingen Hbf, 07:00–15:00 · Dienstag, 08.12.2026: Joris Fernbach, Übungstal Tunnel, 21:00–05:00 · Mittwoch, 09.12.2026: Enno Sandmark, Musterstadt Gbf, 06:00–14:00 · Mittwoch, 09.12.2026: Arvid Brachfeld, Modellingen 
+[statistiker] wie viele stunden hatten wir im november
+   plan-f50 November 2026: Dafür gibt es noch keinen Wochenplan.
+[statistiker] welcher kunde bringt am meisten
+   wi-f13 Am meisten Umsatz macht Kunde Eins mit 18.000,00 €, 2026 zusammen. · Kunde Eins: 18.000,00 € · Wie schnell ein Kunde zahlt, steht im Rechnungsausgang.
+[statistiker] vergleich mal november und oktober
+   vergleich stunden · zeitraum · November 2026 · plan_ungelesen · planung/wochenLots.stundenJePerson · Oktober 2026 · plan_ungelesen · planung/wochenLots.stundenJePerson · vorbehalt: keine · fehlendeSeiten: 2 · November 2026 · plan_ungelesen · planung/wochenLots.stundenJePerson · Oktober 2026 · plan_ungelesen · planung/wochenLots.stundenJePerson · gesten: keine
+[projektmanager] wie weit ist projekt übung eins
+   pro-f6 Projekt Übung Eins endet am 31.12.2026, in 15 Tagen.
+[projektmanager] wer ist der ansprechpartner bei übung zwei
+   plan-f15 Von welcher Baustelle oder welchem Kunden? · Musterstadt Gbf · Testdorf BÜ · Modellingen Hbf · Übungstal Tunnel · Beispielhausen Bf · Probeheim Strecke
+[projektmanager] welche projekte laufen gerade
+   frei-f5 1 Projekt mitten in der Laufzeit. · Projekt Übung Eins, Kunde: Kunde Eins, 01.12.2026 bis 31.12.2026, 17 Schichten
+[projektmanager] hat übung eins schon alle unterlagen
+   pers-f3 kein_recht: „Planbar werden“ gehört nicht zu deinem Bereich. Sehen können es: Verwaltung oder Geschäftsführung.
+[projektmanager] wie viele leute braucht übung drei
+   plan-f50 Mittwoch, 16.12.2026: 8 Plätze sind geplant, 8 besetzt, es fehlt niemand. · Mittwoch, 16.12.2026: 8 geplant, 8 besetzt, Enno Sandmark, Arvid Brachfeld, Sverre Morgental, Cleo Musterfeld, Dario Beispiel und 3 weitere · Gerechnet aus dem Wochenplan.
+[lnb] wie viele nachweise haben wir im dezember
+   pers-f31 kein_recht: „Nachweise“ gehört nicht zu deinem Bereich. Sehen können es: Verwaltung oder Einsatzleitung.
+[lnb] wer schickt immer zu spät
+   ln-f10 Im geladenen Plan: Am längsten dauert es bei Enno Sandmark, im Schnitt 1 Tag nach der Schicht. · Enno Sandmark: im Schnitt 1 Tag nach der Schicht, 3 Leistungsnachweise · Gezählt sind nur die Nachweise, die da sind. Was fehlt, sage ich dir mit „Wer schuldet mir noch einen LN?“.
+[lnb] was hat der kunde abgelehnt
+   ln-f2 Im geladenen Plan: 1 Leistungsnachweis ist abgelehnt und noch nicht ersetzt. · Musterstadt Gbf, Dienstag, 08.12.2026: Unterschrift fehlt: Unterschrift vom Kunden (2-mal abgelehnt) · Der Kunde bezahlt diese Stunden erst mit einem richtigen Nachweis. · Wenn niemand etwas tut · Den Grund beheben und neu einreichen. · Nächster Schritt
+[lnb] welche nachweise können auf die rechnung
+   ln-f12 Im geladenen Plan: Keine Woche ist ganz bereit, bei 1 fehlen noch angenommene Leistungsnachweise. · Musterstadt Gbf, Woche ab 07.12.2026: 1 Tag angenommen, 4 Tage sind noch offen · Bereit heißt: angenommen, und die Rechnung ist für den Tag noch nicht abgehakt. Schreiben tut sie ein Mensch.
+[unterkunft] wer zieht diese woche aus
+   unt-f8 KW 51 (14.12.2026 bis 20.12.2026): 1 Person zieht aus. · Enno Sandmark: Auszug 18.12.2026, Haus Übungsblick
+[unterkunft] was kostet uns ein bett pro nacht
+   unt-f17 Haus Übungsblick: 32,26 € je Nacht für das Haus, 8,06 € je Bett. · Gerechnet: Kosten im Monat geteilt durch 31 Nächte und alle Betten, auch die leeren.
+[unterkunft] hat jeder in musterstadt ein bett
+   unt-f22 Musterstadt Gbf, Mittwoch, 16.12.2026: Ja, alle 1 haben ein Bett. · Enno Sandmark: Haus Übungsblick · Nicht jede Person braucht ein Bett. Wer jeden Tag heimfährt, steht hier auch.
+[unterkunft] wem gehört die pension probe
+   unt-f13 Pension Probe: kein Vermieter eingetragen.
+[fahrgemeinschaft] wer fährt morgen wen
+   fg-f1 Donnerstag, 17.12.2026: 1 Fahrt ist eingetragen, sie hat ein Problem. · Enno Sandmark fährt nach Musterstadt Gbf, Abfahrt 05:15 Uhr, von Tor Nord, dabei: Alba Testmann. Problem: Alba Testmann ist nicht mehr eingeplant
+[fahrgemeinschaft] wie viele autos fahren morgen
+   fg-f1 Donnerstag, 17.12.2026: 1 Fahrt ist eingetragen, sie hat ein Problem. · Enno Sandmark fährt nach Musterstadt Gbf, Abfahrt 05:15 Uhr, von Tor Nord, dabei: Alba Testmann. Problem: Alba Testmann ist nicht mehr eingeplant
+[fahrgemeinschaft] fährt morgen jemand allein
+   plan-f1 17.12.2026 · geplant: 8 · Enno Sandmark · 150 SA · Musterstadt Gbf · 06:00 · 14:00 · Linus Tannreich · 100 SI · Testdorf BÜ · 22:00 · 06:00 · Arvid Brachfeld · 150 SA · Modellingen Hbf · 07:00 · 15:00 · Sverre Morgental · 100 SI · Modellingen Hbf · 07:00 · 15:00 · Joris Fernbach · 150 SA · Übungstal Tunnel · 21:00 · 05:00 · Bruno Probst-Probe · 100 SI · Übungstal Tunnel · 21:00 · 05:00 · Cleo Musterfeld · 325 BÜP · Beispielhausen Bf · 08:00 · 16:00 · Dario Beispiel · 100 SI · Beispielhausen Bf · 08:00 · 16:00 · frei: 3 · Alba Testmann · Elif Übungsberg · Piet Entwurf · abwesend: keine · zeiten: 5 · 06:00-14:00 · 22:00-06:00 · 07:00-15:00 · 21:00-05:00 · 08:00-16:00 · personen: 3 · Alba Testm
+[fahrgemeinschaft] wann ist morgen abfahrt
+   fg-f1 Donnerstag, 17.12.2026: 1 Fahrt ist eingetragen, sie hat ein Problem. · Enno Sandmark fährt nach Musterstadt Gbf, Abfahrt 05:15 Uhr, von Tor Nord, dabei: Alba Testmann. Problem: Alba Testmann ist nicht mehr eingeplant

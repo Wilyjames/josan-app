@@ -58,9 +58,11 @@ Ses mots, 26.12., 11:57 : « Oui, toutes les fenêtres doivent donner leur pass�
 ## 4. Jamais
 D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot:geld_1214` ne s'allume jamais ; aucun envoi à Lexoffice ; la sauvegarde reste éteinte ; aucun secret ni vrai nom dans un commit, le bus ou un message ; jamais `--no-verify`, force-push, rebase, pull request.
 
-@@LOTS@@
+## 5. Les lots prêts et commencés
+(La liste triée arrive ici dans la prochaine version. Déjà complet : parties 3 et 4 de chaque D/`passe/<FENETRE>.md`.)
 
-@@FENETRES@@
+## 6. Les fenêtres à ouvrir
+(Le tableau arrive ici dans la prochaine version. Chaque fenêtre a son passé dans D/`passe/`.)
 
 ## 7. Ton rythme
 - Toutes les 20 minutes : lire les messages et le bus, répondre à chaque fenêtre, trancher, donner le prochain pas, prendre les lots verts. Aucune fenêtre sans travail.
