@@ -36,7 +36,7 @@ export function useMaterial() {
     };
     return {
       laedt: q.isLoading, gelesen: q.data !== undefined && !ungelesen, fehler: (!!q.isError && q.data === undefined) || ungelesen, gefallen,   // A4 (23.12) : Lesung gefallen, nur der Grundkatalog da → nicht gelesen · Z1 audit-fix 13.12 : « gelesen » ≠ « leer » (ligne existante, hooks.js est cité par numéro)
-      inventar: ungelesen ? lagerUngelesen(daten.inventar) : daten.inventar || [],
+      inventar: ungelesen || (q.isError && !q.data) ? lagerUngelesen(daten.inventar) : daten.inventar || [],
       bewegungen: daten.bewegungen || [],
       rueckgaben: daten.rueckgaben || [],
       // 30.09.2026 · F1 (update 12) — le quatrième tiroir du MÊME magasin :
