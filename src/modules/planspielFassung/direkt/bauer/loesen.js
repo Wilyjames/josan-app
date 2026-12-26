@@ -3,6 +3,9 @@
 //   Z_loesen = { i: { [Nummer]: Kennung | [Kennungen] }, p: { [Nummer]: [Mitarbeiter-Id] }, a: { [Kennung]: [Kennungen, die diese Zeile zusammenfasst] }, t: { [Nummer]: Tag der Schicht }, s: { Sorte eines Falls: Ursache } }   mehrere: dasselbe Ding liegt in mehreren Häusern oder fasst mehrere zusammen
 import { LOEST_SCHALTER, SORTE_URSACHE } from '../../../../lib/zwilling/loesen/vertrag.js'
 import { schalterAn } from '../../../../lib/schalterKarte.js'
+import { vierAppsAn } from '../../../../lib/vierApps/schalter.js'
+/** Was in den vier Anwendungen dieselbe Sache ist (lib/vierApps/sache.js) */
+const VIER = /^(?:mitarbeiter|schicht|baustelle|fahrzeug|ln|nachweis|dokument|anfrage|beleg|tank|aufgabe|todo):/
 const L = (x) => (Array.isArray(x) ? x : [])
 
 /** Le jour de la Schicht, seulement quand l'objet le dit : son `tag`, son id, ou l'unique jour des Schichten liées. Une Frist n'est pas un jour de Schicht. */
@@ -10,9 +13,10 @@ const TAG = /^\d{4}-\d\d-\d\d$/, vonSchicht = (id) => { const m = /^(?:schicht|l
 const linkIds = (o) => L(o.links).map((l) => (l && typeof l === 'object' ? l.id || l.ziel : l))
 export function tagVon(q) { const l = new Set(q.flatMap((o) => { if (TAG.test(o.tag || '')) return [o.tag]; const t = vonSchicht(o.id); return t ? [t] : linkIds(o).map(vonSchicht).filter(Boolean) })); return l.size === 1 ? [...l][0] : '' }
 
-export function loesenForm(D1, DINGE) {
-  const i = {}, p = {}, a = {}, t = {}
+export function loesenForm(D1, DINGE, vier = false) {
+  const i = {}, p = {}, a = {}, t = {}, v = vier ? {} : null   // v : die Nummern der Sachen, die in Ordnung sind (vier Anwendungen, eine)
   L(D1 && D1.o).forEach((d, nr) => {
+    if (v && d.z !== 'x' && d.z !== 'w') { const l = [...new Set(L(DINGE[nr]).map((x) => x && x.o && x.o.id).filter((x) => x != null).map(String))]; if (l.length === 1 && VIER.test(l[0])) v[nr] = l[0] }
     if (d.z !== 'x' && d.z !== 'w') return   // was in Ordnung ist, braucht keinen Knopf
     const q = L(DINGE[nr]).map((x) => x && x.o).filter((o) => o && o.id != null), ids = [...new Set(q.map((o) => String(o.id)))]; if (!ids.length) return
     i[nr] = ids.length === 1 ? ids[0] : ids
@@ -20,9 +24,9 @@ export function loesenForm(D1, DINGE) {
     const tag = tagVon(q); if (tag) t[nr] = tag
     const leute = [...new Set(q.flatMap((o) => [o.id, ...L(o.links).map((l) => (l && typeof l === 'object' ? l.id : l))]).map((l) => (/^mitarbeiter:(.+)$/.exec(String(l || '')) || [])[1]).filter(Boolean))]; if (leute.length) p[nr] = leute
   })
-  return { i, p, a, t, s: SORTE_URSACHE }
+  return { i, p, a, t, ...(v ? { v } : {}), s: SORTE_URSACHE }
 }
 export const teil = {
   name: 'loesen', braucht: ['D1', 'DINGE'], liefert: ['Z_loesen'], tabellen: [],
-  async rechne(K) { return { Z_loesen: schalterAn(LOEST_SCHALTER) ? loesenForm(K.D1, K.DINGE) : null } },   // clé éteinte : null, « il n'y en a pas » ; un nom absent se dirait « nicht gelesen » en tête de la ville
+  async rechne(K) { return { Z_loesen: schalterAn(LOEST_SCHALTER) ? loesenForm(K.D1, K.DINGE, vierAppsAn()) : null } },   // clé éteinte : null, « il n'y en a pas » ; un nom absent se dirait « nicht gelesen » en tête de la ville
 }

@@ -21,7 +21,7 @@ export function fallZeigen(jetzt = Date.now()) { const f = fallNehmen(jetzt); if
 export function zielRein(z) {
   if (!z || typeof z !== 'object') return null
   if (z.dossier) { const d = dossierAn() ? dossierRein(z.dossier) : null; return d ? { dossier: d } : null }   // le même dossier que Smart et Wily (dossierPost.js)
-  if (z.sache) { const s = sacheRein(z.sache), haus = typeof z.haus === 'string' && /^[a-z0-9._]{1,40}$/i.test(z.haus) ? z.haus : null; return s ? { sache: s, ...(haus ? { haus } : {}) } : null }   // SMART-3 26.12 (zwilling:vier_apps_1226) : dieselbe Sache, derselbe Tag ; eine Seite, die `sache` noch nicht kennt, öffnet ihr Haus
+  if (z.sache) { const s = sacheRein(z.sache), haus = typeof z.haus === 'string' && /^[a-z0-9._]{1,40}$/i.test(z.haus) ? z.haus : null; return s ? { sache: s, ...(haus ? { haus } : {}), ...(['smart', 'team', 'wily'].includes(z.von) ? { von: z.von } : {}) } : null }   // SMART-3 26.12 (zwilling:vier_apps_1226) : dieselbe Sache, derselbe Tag ; eine Seite, die `sache` noch nicht kennt, öffnet ihr Haus
   const f = fallAus({ fall: { id: z.fall } }); if (f) return { fall: f.id, ...(z.zeig === true ? { zeig: true } : {}) }   // zeig (stadtSprechen, T1) : la ville montre aussi la chaîne de ce qui en dépend
   if (z.ausfall && ['person', 'fahrzeug'].includes(z.ausfall.wie) && T(z.ausfall.name, 200)) return { ausfall: { wie: z.ausfall.wie, name: T(z.ausfall.name, 200) } }
   if (z.modus === 'simulation') return { modus: 'simulation' }
