@@ -161,7 +161,7 @@ const MOTV = (() => {
   pSim = huelle(pSim); pFolgen = huelle(pFolgen); pVoraus = huelle(pVoraus); pVerlauf = huelle(pVerlauf); pAuto = huelle(pAuto);
   /* Am Telefon stehen die Reiter einer Ansicht in einer Zeile zum Wischen: Nach jedem Zeichnen ist der gewählte wieder zu sehen. */
   const reiter = () => { if (!DOS.an || innerWidth > 950) return; document.querySelectorAll('#tafelR .fkt').forEach(f => { const b = f.querySelector('.an'); if (b) f.scrollLeft = b.offsetLeft - f.offsetLeft - (f.clientWidth - b.offsetWidth) / 2; }); };
-  { const t0 = tafelR; tafelR = oben => { t0(oben); puls(); reiter(); }; }
+  { const t0 = tafelR; tafelR = oben => { t0(oben); puls(); if (TIPP) requestAnimationFrame(reiter); else reiter(); }; }   /* nach einem Tipp erst kurz vor dem Bild: Dann misst der Browser nur einmal */
   /* jede Antwort des Rechners kann ein Schild ändern, auch wenn sonst alles gleich blieb */
   R.hoerer.push(() => { sig = ''; puls(); });
   /* zu einer Stelle der Ansicht gehen: aufklappen, hinrollen, kurz zeigen */

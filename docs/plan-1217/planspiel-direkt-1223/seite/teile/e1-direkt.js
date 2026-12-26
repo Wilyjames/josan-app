@@ -136,7 +136,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
       + (da ? `<span class="dda">${ico('bell')}<b>Neue Daten sind da</b><button class="zbk" data-do="dneu">Jetzt zeigen</button></span>` : w ? `<button class="dwas" data-do="dwas">${ico('bell')}<span>${w <= NEUMAX ? zahl(w, 'Änderung', 'Änderungen') : 'Neues'} ansehen</span></button>` : '');
     if (b._h !== h) { b.innerHTML = h; b._h = h; } b.className = 'direkt d-' + l.k + (da ? ' dwartet' : '');
     /* Kommt der Knopf „Änderungen ansehen“ oder geht er, rücken die Schilder der Stadt einmal zur Seite: Er verdeckt nichts (schilder in teile/a3-karte.js) */
-    const kw = da ? 'da' : w ? 'was' : ''; if ((b._k || '') !== kw) { b._k = kw; if (window.FERTIG && !S.haus && !$('welt').classList.contains('flug')) lage(); }
+    const kw = da ? 'da' : w ? 'was' : ''; if ((b._k || '') !== kw) { b._k = kw; if (window.FERTIG && !S.haus && !$('welt').classList.contains('flug')) { if (TIPP) karteBald(); else lage(); } }
   };
   ACT.dstand = () => { const l = K.lage(M), z = zustand(); return fenster('Woher kommen die Daten?', `<div class="dzeile d-${l.k}"><i class="dpkt"></i><span><b>${l.k === 'direkt' ? 'Live: mit der App verbunden' : l.k === 'alt' && M.laeuft ? 'Live: Die App liest gerade neu' : l.n}</b><small>${M.quelle === 'direkt' || l.k === 'aus' ? 'Gelesen am ' : 'Zuletzt gelesen am '}${K.tag(M.gelesen)}, ${K.uhr(M.gelesen)} Uhr</small></span></div><p>${l.x}</p>`
     + (K.nach(M.ng).length ? `<h3 class="grp">Wird nachgerechnet</h3><p>Eine Änderung ist gerade angekommen. Diese Teile zeigen noch die Zahlen von vorher, bis sie fertig gerechnet sind:</p><p>${K.nach(M.ng).map(q => q.was).join(' · ')}</p>` : '')
