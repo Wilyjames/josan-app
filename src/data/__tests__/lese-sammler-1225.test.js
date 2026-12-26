@@ -1,6 +1,6 @@
 // LOTS-VILLE · 25.12.2026 (HOTFIX) — der Sammler : weniger Anfragen, dieselben Antworten, keine Lesung verloren.
 import { beforeEach, describe, expect, it } from "vitest";
-import { _leitungFuerBank, leitungAbwarten, leitungSchwach, MAX, sammelAnfrage, sammelFetch, sammelForm, sammelTeil } from "../leseSammler.js";
+import { _leitungFuerBank, eilig, leitungAbwarten, leitungSchwach, MAX, sammelAnfrage, sammelFetch, sammelForm, sammelTeil } from "../leseSammler.js";
 
 const B = "https://x.supabase.co/rest/v1/", K = { headers: { authorization: "Bearer a", apikey: "k" } }, warte = (ms) => new Promise((r) => setTimeout(r, ms));
 const ZEILEN = Object.fromEntries(["state:a", "state:b", "state:c", "app:stammdaten"].map((k, i) => [k, { key: k, value: `"w${i}"`, version: i + 1, updated_at: "2026-12-25T10:00:00Z" }]));
@@ -25,6 +25,13 @@ const get = (f, key, mehr = "", select = "value,version,updated_at", o = K) => f
 
 describe("lese-sammler 1225", () => {
   beforeEach(() => _leitungFuerBank());
+  it("jemand wartet auf sein « Ja » : auch bei schwacher Leitung das kurze Fenster ; danach wieder das lange (A1, 26.12.)", async () => {
+    _leitungFuerBank(Date.now() + 60000); const A = server(), f = sammelFetch(A.f), dauer = async (n) => { const t = performance.now(); for (let i = 0; i < n; i += 1) await get(f, "eq.state:a"); return performance.now() - t; };
+    expect(await dauer(1)).toBeGreaterThan(380); const frei = eilig(); expect(await dauer(6)).toBeLessThan(380); expect(A.l).toHaveLength(7);
+    const vorher = A.l.length; await Promise.all([get(f, "eq.state:a"), get(f, "eq.state:b"), get(f, "eq.state:c")]); expect(A.l.length - vorher).toBe(1);   // gesammelt wird weiter
+    frei(); frei(); expect(await dauer(1)).toBeGreaterThan(380);
+    const wartet = get(f, "eq.state:b"), t = performance.now(), los = eilig(); const [x, y] = await Promise.all([wartet, get(f, "eq.state:c")]); expect(performance.now() - t).toBeLessThan(300); expect([x[0].value, y[0].value]).toEqual(['"w1"', '"w2"']); los();   // eine Lesung im Hintergrund hält das « Ja » nicht auf
+  });
   it("dreißig einzelne Schlüssel, eine Anfrage ; jede Antwort wie allein", async () => {
     const zeilen = Object.fromEntries([...Array(30).keys()].map((i) => [`state:s${i}`, { key: `state:s${i}`, value: `"${i}"`, version: i, updated_at: "z" }])), A = server({ zeilen }), E = server({ zeilen }), f = sammelFetch(A.f);
     const keys = [...Object.keys(zeilen), "state:fehlt"], zusammen = await Promise.all(keys.map((k) => get(f, "eq." + k))), einzeln = await Promise.all(keys.map((k) => get(E.f, "eq." + k)));

@@ -46,7 +46,7 @@ import HeuteReiter from "./HeuteReiter.jsx"; import { useAuftragPost } from "../
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
 import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
 import { mitZustaendig, zustaendigZeile } from "../zustaendig.js";   // JA6 (12.11) : la personne responsable selon la matrice, interrupteur josan.zustaendig (AUS = comme avant)
-import { auftragAusfuehren, rueckgaengigAusfuehren, gefallenerSchritt, laufOffen } from "../../../lib/assistent/auftragLauf.js"; import { vorJaNeuLesen } from "../handelnFrisch.js"; import { pannenUrteil } from "../../../lib/assistent/antwortFehlt.js"; import { ausstehendeSchreibungen } from "../../../lib/storage.js";
+import { auftragAusfuehren, rueckgaengigAusfuehren, gefallenerSchritt, laufOffen } from "../../../lib/assistent/auftragLauf.js"; import { vorJaNeuLesen } from "../handelnFrisch.js"; import { eilig } from "../../../data/leseSammler.js"; import { pannenUrteil } from "../../../lib/assistent/antwortFehlt.js"; import { ausstehendeSchreibungen } from "../../../lib/storage.js";
 // Wortlaut 455, lot F (concept Planungsassistent §9) : « Plane Hanau am Montag … »
 // ouvre le brouillon du Planungsassistent, une seule vérité, deux entrées.
 import { planSatz } from "../../../lib/planung/planSatz.js";
@@ -647,24 +647,24 @@ export default function AssistentFrage({
     if (laeuft || jaRef.current || !x || !x.befehl || !x.befehl.auftrag) return;
     if (x.laeuft) return;   // `fadenHalter` : dieses « Ja » läuft schon auf dem anderen Schirm
     if (x.befehl.blockiert) return;   // SMART JA5 : un contrôle refuse — rien ne part
-    setLaeuft(true); jaRef.current = kontoHandelnAn(); if (fadenHalter) fadenSetzen(x.id, { laeuft: true });
+    setLaeuft(true); jaRef.current = kontoHandelnAn(); const frei = eilig(); if (fadenHalter) fadenSetzen(x.id, { laeuft: true });
     try { const frisch = kontoHandelnAn() ? await vorJaNeuLesen(x.befehl, { welt: weltJetzt(), kontext, tueren, jetzt: jetzt || new Date() }) : null; if (frisch) { fadenSetzen(x.id, frisch.befehl ? { befehl: frisch.befehl, lauf: null, stand: "offen" } : { lauf: { ok: false, refus: frisch.refus, bericht: [], rueckgaengig: [] }, stand: "offen" }); return; } const nein = await nehmen(x, true); const spaeter = nein && nein.code === "server_stumm" && !x.vorbereitung ? await jaBehalten({ id: x.entwurfId || x.laufId, auftrag: x.befehl.auftrag, frage: x.text }) : null; if (spaeter) { fadenSetzen(x.id, { lauf: spaeter, stand: "lauf" }); return; } if (nein) { fadenSetzen(x.id, { lauf: { ok: false, refus: nein, bericht: [], rueckgaengig: [] }, stand: nein.code === "server_stumm" ? "offen" : "lauf" }); return; }
       const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren: mitBueroTueren(mitEmpfaengerTueren(mitKontoTueren(mitVollTueren(tueren)))), speicher: sp, frage: x.text, wahl: kontoHandelnAn(), ausstand }); gemeldet(x, lauf); if (fragen.nachAuftrag) fragen.nachAuftrag();   // Z1 josan:voll_handeln_1213 : + les portes du simulateur commun (AUS : `tueren` lui-même)
       fadenSetzen(x.id, { lauf, stand: "lauf" }); if (lauf && lauf.ok && !x.weiterAlle && kontext && kontext.drole && denktAn()) { const frisch = () => { try { return weltStets.current() || weltJetzt(); } catch { return weltJetzt(); } }; new Promise((r) => setTimeout(r, 1200)).then(() => { const w0 = frisch(), { o, lies } = karteLesen(w0); return folgenLesen(x.befehl, { welt: w0, kontext, jetzt: jetzt || new Date(), lies, waehlen: (b, satz) => fehltKnoepfe(b, satz, { ...o, lies }) }); }).then((weiter) => { if (weiter.length) fadenSetzen(x.id, { weiter }); }, () => {}); }   // S1 25.12 (josan:wily_denkt_weiter_1225) : was als Nächstes kommt
       if (x.entwurfId) entwurfNachLauf(sp, x.entwurfId, lauf);   // AUDIT2-1113 A2-outils-04 : la ligne prend l'état réel du lauf (SMART JA5 : le oui solde la ligne « wartet auf Ja »)
       if (gross) setAuftraege(auftraegeLesen(sp));
       if (x.dauerId) dauerGetan(x.dauerId);
-    } finally { setLaeuft(false); jaRef.current = false; if (fadenHalter) fadenSetzen(x.id, { laeuft: false }); }
+    } finally { frei(); setLaeuft(false); jaRef.current = false; if (fadenHalter) fadenSetzen(x.id, { laeuft: false }); }
   };
   const weiterMachen = async (x, liste) => { const neu = liste.map((w) => { zaehler.current += 1; return { id: `a${zaehler.current}`, text: w.text, befehl: w.befehl, stand: "offen", laufId: laufIdNeu(), zeit: (jetzt || new Date()).toISOString(), ...(liste.length > 1 ? { weiterAlle: true } : {}) }; }); setFaden((l) => [...l.map((y) => (y.id === x.id ? { ...y, weiter: (y.weiter || []).filter((w) => !liste.includes(w)) } : y)), ...neu]); mitwachsen(ende.current); for (const [i, z] of neu.entries()) if (liste[i].alle) await befehlJa(z); };   // Geld und Endgültiges : nur die Karte, ihr eigenes « Ja »
   const befehlNein = (x) => { nehmen(x, false); fadenSetzen(x.id, { stand: "nein" }); if (x.dauerId) dauerGetan(x.dauerId); if (x.entwurfId) { entwurfSchliessen(sp, x.entwurfId, false); if (gross) setAuftraege(auftraegeLesen(sp)); } };   // SMART JA5 : le non écarte la ligne « wartet auf Ja »
   const befehlZurueck = async (x) => {
     if (laeuft || !x || !x.lauf) return;
-    setLaeuft(true);
+    setLaeuft(true); const frei = eilig();
     try {
       const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren: mitBueroTueren(mitKontoTueren(mitVollTueren(tueren))), akteur: akteurJetzt(), wahl: kontoHandelnAn(), ausstand });   // Z1 josan:voll_handeln_1213
       if (fragen.nachAuftrag) fragen.nachAuftrag(); fadenSetzen(x.id, { zurueck, stand: "zurueck" });
-    } finally { setLaeuft(false); }
+    } finally { frei(); setLaeuft(false); }
   };
   // JOSAN HANDELN (S2, 23.12.2026) — le serveur dit d abord si l ordre est encore à prendre (handelnKonto.js) ; AUS : `null`, sans appel.
   const nehmen = (x, ja) => (!kontoHandelnAn() || !x ? Promise.resolve(null) : x.vorbereitung ? dauerKonto().nehmen(x.vorbereitung, ja)
@@ -678,13 +678,13 @@ export default function AssistentFrage({
   const befehlGegen = async (x) => {
     const a = gegenAuftrag(x);
     if (laeuft || jaRef.current || !a || x.gegen) return;
-    setLaeuft(true); jaRef.current = true;
+    setLaeuft(true); jaRef.current = true; const frei = eilig();
     try {
       const nein = await laufNehmen(`${x.entwurfId || x.laufId}:gegen`, a.titel);
       const r = nein ? { ok: false, refus: nein, bericht: [] } : await auftragAusfuehren(a, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text, wahl: kontoHandelnAn(), ausstand });
       if (fragen.nachAuftrag) fragen.nachAuftrag(); fadenSetzen(x.id, nein && nein.code === "server_stumm" ? { gegenRefus: nein } : { gegen: r });
       if (gross) setAuftraege(auftraegeLesen(sp));
-    } finally { setLaeuft(false); jaRef.current = false; }
+    } finally { frei(); setLaeuft(false); jaRef.current = false; }
   };
   // « Mach das rückgängig » : la carte du dernier ordre revient en bas du fil, avec son propre oui.
   const zuletztZurueck = (q) => {
