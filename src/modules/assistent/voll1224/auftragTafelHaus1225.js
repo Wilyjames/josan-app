@@ -1,7 +1,7 @@
 // A4, 25.12.2026 (Ordre du Chef : « Wily doit faire tous les Aufträge ») — DIE TAFEL FÜR UNTERKUNFT UND FAHRGEMEINSCHAFT, gebaut wie auftragTafel1225.js (S5).
 // Eine Zeile je Auftrag : seine Karte, was getan wird, womit, { nie, wenn }, der Satz, den die Karte schon liest. Sie kommt nach allen genauen Regeln und nach der Tafel von S5. PUR : hier wird nichts geschrieben.
 // Fehlt ein Wert, fragt die Karte. Im Zweifel keine Zeile : eine falsche Karte ist schlimmer als eine Frage. Planung bleibt Vorschlag, das « Ja » und das Recht liegen bei der Karte.
-import { txt, klein } from "../handelnBueroHilfe.js"; import { woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { FAHRT_TAFEL, dazuFahrt } from "./auftragTafelFahrt1225.js"; import { bisDatum } from "./bisDatum1225.js"; import { STAMM_TAFEL, dazuStamm, sperrSatz } from "./auftragTafelStamm1225.js"; import { PROJEKT_TAFEL, dazuProjekt, pjDaten, pjWerte, projektProfil } from "./auftragTafelProjekt1225.js";
+import { anlauf } from "../../../lib/assistent/anlauf1226.js"; import { txt, klein } from "../handelnBueroHilfe.js"; import { woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { FAHRT_TAFEL, dazuFahrt } from "./auftragTafelFahrt1225.js"; import { bisDatum } from "./bisDatum1225.js"; import { STAMM_TAFEL, dazuStamm, sperrSatz } from "./auftragTafelStamm1225.js"; import { PROJEKT_TAFEL, dazuProjekt, pjDaten, pjWerte, projektProfil } from "./auftragTafelProjekt1225.js";
 
 export const W = (l) => new RegExp(`(?:^|[^\\p{L}])(?:${l})(?!\\p{L})`, "iu");
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
@@ -130,3 +130,4 @@ const STATT = { uk_daten: "person_feld baustelle_adresse uk_neu person_name", pj
 const reicher = (satz, neu) => (/:\s\S/u.test(neu) && !/:\s\S/u.test(satz)) || (/\bProjekt\s+\p{Lu}/u.test(neu) && !/\bprojekt\s+\p{L}/iu.test(satz)) || (/^Leg eine neue Unterkunft/u.test(neu) && !/^Leg eine neue/u.test(satz));
 /** `alt` leer : eine allgemeine Lesart hat « das ist ein Auftrag » gesagt, ohne Karte. Bei den Profilen dieser Bereiche gilt dann ihre Zeile. */
 export const ersetzt = (neu, alt, { satz = "", karte = "", drole = "" } = {}) => (neu === "fg_angaben" && alt === "fg_spaet" && /^Setz die Abfahrt/u.test(karte)) || !!neu && !(neu === "uk_vertrag_bis" && alt === "uk_verlaengern" && !/vertrag|miet/iu.test(satz)) && (alt ? (STATT[neu] || "").split(" ").includes(alt) || (alt === neu && hausProfil(drole) && reicher(satz, karte)) : STAMM_IDS.has(neu) || ((hausProfil(drole) || (/^(?:chefin|master|einsatzleiter)$/u.test(drole) && /^(?:uk|fg)_/u.test(neu))) && EIGENE.has(neu)));
+anlauf([FAHRT, HAUS, STAMM, PROJEKT], "buero");   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)

@@ -2,8 +2,7 @@
 // Kein Verzeichnis von Sätzen : erst DAS DING (Nachweis, Schulung, Maßnahme, Mangel, Konto …), dann WAS damit geschehen soll (weg, zurück, fertig, neu …), dann die Werte (werteImSatz1225.js).
 // Heraus kommt der Satz, den die Karte schon liest ; Tür, Recht und « Ja » bleiben die der Karte. Fehlt etwas, fragt Wily danach (`weiter` : die Antwort ergänzt den Satz ; `chips` : Knöpfe).
 // Gesundheit : ein Satz über Krankheit, Unfall oder G25 wird hier nie gelesen. Wily trägt die G25 nicht ein. PUR.
-import { rollenSatz, rollenText, rolleWeg } from "./rolleWeg1226.js"; import { paketSatz } from "./gefahr1225.js"; import { euroGesagt } from "../../../lib/format.js";
-import { ab } from "./wortAnfang1225.js"; import { adresseIm } from "./klartextWorte.js"; import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { zahlwort } from "./klartextWorte.js"; import { amtLuecke } from "./amtLuecke1225.js";
+import { rollenSatz, rollenText, rolleWeg } from "./rolleWeg1226.js"; import { paketSatz } from "./gefahr1225.js"; import { euroGesagt } from "../../../lib/format.js"; import { ab } from "./wortAnfang1225.js"; import { adresseIm, zahlwort } from "./klartextWorte.js"; import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { amtLuecke } from "./amtLuecke1225.js"; import { ersetzeAlle } from "../../../lib/assistent/anfang1226.js"; import { anlauf } from "../../../lib/assistent/anlauf1226.js";
 
 const X = (s) => new RegExp(`(?:^|[^\\p{L}])(?:${s})(?!\\p{L})`, "iu"), V = ["verwaltung", "chefin", "master"], C = ["chefin", "master"], Q = ["qm", "chefin", "master", "einsatzleiter", "teamleiter"], N = ["einsatzleiter", "teamleiter", "qm", "chefin", "master"];
 const GESUND = /\b(?:krank\p{L}*|unfall\p{L}*|verletz\p{L}*|attest\p{L}*|schwanger\p{L}*|diagnos\p{L}*|doktor\p{L}*|arzt\p{L}*|beinaheunfall\p{L}*)(?!\p{L})/iu, G25 = /\bg\s?25\b|\btauglichkeit\p{L}*/iu;
@@ -272,7 +271,7 @@ export function datumKlar(q, jetzt = new Date()) {
 /** Der Satz in Schriftdeutsch und seine Werte. */
 export function amtWerte(q0, { welt = null, jetzt = new Date(), drole = null } = {}) {
   const q = datumKlar(q0, jetzt);
-  const namen = new Set([...maVon(welt).flatMap((m) => klein(txt(m && m.name)).split(/[\s-]+/u)), "verfall", "verfalls"]), hoch = (x) => getippt(ortKlar(MUND.reduce((y, [r, z]) => y.replace(r, z), x).replace(/\s+/gu, " ").trim(), welt), namen), dp = /^(\S+\s+\S.*?):\s+(.+)$/u.exec(q), t0 = jahrWort(dp ? `${hoch(dp[1])}: ${dp[2]}` : hoch(q));
+  const namen = new Set([...maVon(welt).flatMap((m) => klein(txt(m && m.name)).split(/[\s-]+/u)), "verfall", "verfalls"]), hoch = (x) => getippt(ortKlar(ersetzeAlle(MUND, x).replace(/\s+/gu, " ").trim(), welt), namen), dp = /^(\S+\s+\S.*?):\s+(.+)$/u.exec(q), t0 = jahrWort(dp ? `${hoch(dp[1])}: ${dp[2]}` : hoch(q));
   const w0 = werteImSatz(t0, { welt, jetzt, zurueck: /vorf(?:all|älle)|bewertung/iu.test(t0) }), s = ohneEnde(w0.s), w = { ...w0, t: s, roh: q, drole, text: nach(s) || (w0.grund && !/^(?:hat|war|kam|ist|der|die|das)\b/iu.test(w0.grund) ? w0.grund : "") };
   return w;
 }
@@ -289,3 +288,4 @@ export function amtSatz(roh, { welt = null, kontext = null, jetzt = new Date() }
 }
 /** Ein ganzer eigener Auftrag, während eine Karte noch etwas fragt. `ordre` kennt das Profil : was es nicht lesen darf, zählt nicht. */
 export const ganzerAmtSatz = (q, { welt = null, ordre = null } = {}) => !!ordre && txt(q).split(/\s+/u).length > 2 && ["chefin", "verwaltung", "qm"].some((drole) => { const s = amtSatz(q, { welt, kontext: { drole } }); return (typeof s === "string" && !!ordre(s)) || !!(s && s.vor && s.kopf && s.luecke); });
+anlauf([MUND, ART, ROLLE, ZWEIFEL]);   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)
