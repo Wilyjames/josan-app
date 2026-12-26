@@ -37809,7 +37809,7 @@
      ],
      "gesteId": "verwaltung.einsatzFreigabeEntscheiden",
      "geste": "src/modules/verwaltung/repository.js:2345",
-     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:231",
+     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:233",
      "rechtZeile": "src/modules/verwaltung/repository.js:263",
      "ausloeser": {
       "art": "klick"
@@ -37853,7 +37853,7 @@
      ],
      "gesteId": "verwaltung.einsatzFreigabeZurueckziehen",
      "geste": "src/modules/verwaltung/repository.js:2421",
-     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:231",
+     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:233",
      "rechtZeile": "src/modules/verwaltung/repository.js:2400",
      "ausloeser": {
       "art": "klick"
@@ -52580,7 +52580,7 @@
      ],
      "gesteId": "scan.src/lib/ketten/repository.js:1088",
      "geste": "src/lib/ketten/repository.js:1088",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:267",
+     "schirm": "src/modules/smart/components/KettenKlar1226.jsx:38",
      "bereich": "kette",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1721",

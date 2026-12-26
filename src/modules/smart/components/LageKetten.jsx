@@ -11,7 +11,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js"; import { leerSatz, nichtAllesGeladen, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js";
 import { anzeigeTag } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
-import { SCHRITT_WORT } from "../../ketten/wortlaut.js";
+import { SCHRITT_WORT } from "../../ketten/wortlaut.js"; import KettenKlar from "./KettenKlar1226.jsx";
 
 const ART_WORT = Object.freeze({
   freigabe: "wartet auf dein Ja",
@@ -25,10 +25,11 @@ const ART_WORT = Object.freeze({
  * @param {Function} [p.onGehZu] ({view, anker}) => void
  * @param {Function} [p.oeffner] () => void : l'endroit où les chaînes en cours se lisent (fallOeffnen1224.js) ; absent : `ziel`
  */
-export default function LageKetten({ ketten, ziel = null, onGehZu = null, oeffner = null }) {
+export default function LageKetten({ ketten, ziel = null, onGehZu = null, oeffner = null, drole = null, name = "" }) {
   // MA-3 23.12 : une liste vide dont la lecture est tombée n'est pas « 0 läuft » : elle n'est pas lue.
   const k = ketten && ketten.gelesen && !ketten.laeuft && !ketten.wartetAufDich.length && nichtAllesGeladen(QUELLE.ketten) ? { ...ketten, gelesen: false } : ketten || null;
   if (!k) return null;
+  if (k.gelesen && Array.isArray(k.andere)) return <KettenKlar ketten={k} drole={drole} name={name} oeffnen={oeffner || (onGehZu && ziel ? () => onGehZu({ view: ziel, anker: null }) : null)} />;   // clé smart:kette_klar_1226
   const oeffnen = oeffner ? oeffner : onGehZu && ziel ? () => onGehZu({ view: ziel, anker: null }) : null;
   return (
     <section className="lage-ketten sx-karte" data-anker="lage.ketten" aria-labelledby="lage-ketten-t">
@@ -42,12 +43,13 @@ export default function LageKetten({ ketten, ziel = null, onGehZu = null, oeffne
             {k.wartetAufDich.map((w) => (
               <li key={w.id} className="sx-tun-li" data-anker="lage.ketten.zeile" data-kette={w.kette} data-schritt={w.schritt} data-art={w.art}>
                 <div className="sx-tun-zeile">
+                  <span className="sx-tun-ic sx-ton-info"><i className="sx-dot" aria-hidden="true" /></span>
                   <span className="sx-tun-text">
                     <b className="sx-tun-verb">{tt(SCHRITT_WORT["kette.schritt." + w.schritt] || w.schritt)}</b>
                     <span className="sx-tun-sub">
                       <span>{[w.name, tt(ART_WORT[w.art] || "wartet auf dich")].filter(Boolean).join(" · ")}</span>
-                      {w.seit ? <span data-anker="lage.ketten.seit"> · {tt("seit")} {anzeigeTag(w.seit)}</span> : null}
-                      {w.ungelesen ? <span data-anker="lage.ketten.ungelesen"> · {tt("Bedingung nicht gelesen")}</span> : null}
+                      {w.seit ? <span data-anker="lage.ketten.seit">{tt("seit")} {anzeigeTag(w.seit)}</span> : null}
+                      {w.ungelesen ? <span data-anker="lage.ketten.ungelesen">{tt("Bedingung nicht gelesen")}</span> : null}
                     </span>
                   </span>
                 </div>

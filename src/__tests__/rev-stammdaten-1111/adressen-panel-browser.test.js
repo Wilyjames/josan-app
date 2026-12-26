@@ -27,7 +27,10 @@ beforeAll(async () => {
     const geo = { name: "geo-attrappe", enforce: "pre",
       resolveId: (id) => (/\/lib\/geo\.js$/.test(id) ? "\0geo" : null),
       load: (id) => (id === "\0geo" ? "export const adressePruefen = (t) => window.__geo(t);" : null) };
-    const out = await build({ configFile: false, logLevel: "silent", root: process.cwd(), plugins: [geo, react()],
+    // 26.12.2026 : lib + iife legt sonst jeden `import()` der ganzen App in EINE Datei (über 11 GB Speicher). Was das Panel selbst später holt (geo.js), bleibt drin ;
+    // draußen bleibt nur, was die Module DARUNTER erst später laden. Alles fest Importierte bleibt echt.
+    const darunter = { name: "darunter-draussen", resolveDynamicImport: (z, von) => (/\/BaustellenAdressenPanel\.jsx$/.test(String(von)) ? null : { id: typeof z === "string" ? z : "darunter", external: true }) };
+    const out = await build({ configFile: false, logLevel: "silent", root: process.cwd(), plugins: [geo, darunter, react()],
       define: { "process.env.NODE_ENV": JSON.stringify("development") },
       build: { write: false, minify: false, lib: { entry: path.resolve(process.cwd(), "src/__tests__/rev-stammdaten-1111/stand/panelBuehne.jsx"), formats: ["iife"], name: "Buehne" } } });
     bundle = (Array.isArray(out) ? out[0] : out).output.find((o) => o.type === "chunk").code;
@@ -52,7 +55,7 @@ async function buehne(start = SD()) {
 const feld = (k) => `input[aria-label="Gleis Nord · ${k}"]`;
 const wert = (k) => page.$eval(feld(k), (e) => e.value);
 const B = () => page.evaluate(() => ({ server: window.__b.server, n: window.__b.schreibungen, toasts: window.__b.toasts }));
-const ohne = () => { if (!browser) { console.warn("[rev-stammdaten] kein Chromium/Bundle — übersprungen: " + grund); return true; } return false; };
+const ohne = () => { if (!browser && PFAD) throw new Error("Bühne nicht gebaut: " + grund); if (!browser) { console.warn("[rev-stammdaten] kein Chromium/Bundle — übersprungen: " + grund); return true; } return false; };
 
 describe("Revue Stammdaten · Baustellen-Adressen im echten Browser", () => {
   it("S3 · neuere Adresse von anderswo : durchtabben schreibt nichts, die Felder zeigen die neue", async () => {

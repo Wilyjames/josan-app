@@ -25,8 +25,8 @@
   "paie": "hors dissection (lohn* non lus) ; ABL garde les titres existants",
   "n_gestes": 242,
   "n_ablaeufe": 111,
-  "n_techniques": 55,
-  "n_lectures": 154,
+  "n_techniques": 56,
+  "n_lectures": 153,
   "decompte_profils": {
    "projektmanager": 37,
    "mitarbeiter": 31,
@@ -792,7 +792,8 @@
    "fichier_ligne": "src/modules/bautagebuch/repository.js:152",
    "appels": [
     "src/modules/bautagebuch/repository.js:152",
-    "src/modules/bautagebuch/repository.js:154"
+    "src/modules/bautagebuch/repository.js:154",
+    "src/modules/bautagebuch/repository.js:203"
    ],
    "autres_lieux": [
     "src/modules/bautagebuch/repository.js:128-128 (localStorage : file vidée, refus → bautagebuch:abgelehnt)"
@@ -25745,6 +25746,14 @@
    "lot": "projektierung3"
   },
   {
+   "id": "tagesbericht.tech.entwurfNachsenden",
+   "appels": [
+    "src/modules/tagesbericht/entwurfSenden.js:8"
+   ],
+   "raison": "Brouillons restés sur l'appareil, envoyés au retour du réseau (netz:nicht_warten_1226) : le même tagSchreiben que l'éditeur, sans geste nouveau de la personne.",
+   "lot": "tagesbericht1"
+  },
+  {
    "id": "tagesbericht.tech.diktatZustimmung",
    "appels": [],
    "raison": "Accord au diktat par appareil (zustimmungSetzen / onlineZustimmungSetzen en stockage local, DiktatKnopf.jsx:177, :272, :277) : préférence d'appareil, aucune valeur métier.",
@@ -26126,13 +26135,6 @@
     "src/modules/projekte/components/AkteAnsicht.jsx:206"
    ],
    "raison": "projekteRepository.liste : lecture des projets pour le rapprochement de l'Akte",
-   "lot": "projekte1"
-  },
-  {
-   "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:221"
-   ],
-   "raison": "nichtkonformitaetenRepository.liste : lecture du registre NK pour l'Audit-Probe",
    "lot": "projekte1"
   },
   {
