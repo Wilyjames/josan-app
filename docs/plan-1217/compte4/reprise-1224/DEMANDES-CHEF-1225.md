@@ -177,3 +177,8 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - Film : Jetzt 55–56 im/s, Wiedergabe 48,5–52,5, arrêts jusqu'à 283 ms : `zwilling:zeitfilm_1225` reste éteinte.
 - 20261226010400 réservée à MA-TELEFON : geldwert_zurueck et ln_zeitraum_setzen, 40001 → PT409.
 - JUMEAU-2 B2 : 0 « durchgeführt » depuis le 24.12., donc 0 malgré un refus ; aucune Durchführung saisie depuis le 30.11.
+- 05:06 : **train 62 EN PRODUCTION** (644a86c35a8). 254 écrans, 0 faute ; démarrage propre bureau et 390. Six fonctions reposées test + production : lohnkosten-rechnen, zwilling-nacht, zwilling-ersatz, ks-schaetz-waechter, ln-mail, lexoffice-tankbeleg (401 sans clé).
+- 05:08 : `lohn:vertrag_anteilig_1223` = « an » test + production (oui du Chef 03:12). Agit à partir de janvier 2027.
+- 05:08 : 20261226010400 (40001 → PT409, deux fonctions) posée test + production. L'app qui lit PT409 : MA-TELEFON 55bf347a302, à réunir au 64/65.
+- **Train 63** : au test maintenant (tête e1918d10de4).
+- lohnkosten-rechnen : quatre 546 en production à minuit, 500 en boucle au test : chez FONCTIONS-1. 20261226010500 réservée.
