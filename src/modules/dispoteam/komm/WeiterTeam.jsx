@@ -3,7 +3,7 @@
 //    <TeamAnkunft faden={cur} />                 mit welcher Sache man in Team ankommt, « Zurück zu … », und « In die Nachricht »
 //    <WeiterNachricht m={m} data={…} />          unter einer Nachricht : die Sache, von der sie spricht, in Smart, Wily und Zwilling
 // ============================================================
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { tt } from "../../../i18n.js";
 import Ankunft from "../../../components/vierApps/Ankunft.jsx";
 import Weiter from "../../../components/vierApps/Weiter.jsx";
@@ -20,8 +20,9 @@ export function TeamAnkunft({ faden = "", schreibt = false }) {
 }
 
 export function WeiterNachricht({ m, data = null, vorher = null }) {
+  const ref = useRef(null); useEffect(() => { if (vorher || !ref.current) return undefined; const u = setTimeout(() => { if (ref.current) ref.current.scrollIntoView({ block: "nearest" }); }, 200); return () => clearTimeout(u); }, [vorher]);   // unter der letzten Nachricht : ganz sichtbar ; das Menü (vorher) setzt sich selbst
   if (!vierAppsAn()) return null; const l = sachenVon(m, { data });
-  return l.map((s) => <div key={`${s.art} ${s.id} ${s.name}`} className="km-weiter"><b>{sacheWort(s)}</b><Weiter von="team" sache={s} vorher={vorher} /></div>);
+  return l.map((s, i) => <div ref={i === l.length - 1 ? ref : undefined} key={`${s.art} ${s.id} ${s.name}`} className="km-weiter"><b>{sacheWort(s)}</b><Weiter von="team" sache={s} vorher={vorher} /></div>);
 }
 /** Die Person oder die Baustelle, deren Chat offen ist. */
-export function WeiterChat({ sache, faden }) { return vierAppsAn() && sache && sache.name ? <div className="km-weiter-chat" data-eintrag={stelleZeile(faden)}><Weiter von="team" sache={sache} /></div> : null; }
+export function WeiterChat({ sache, faden }) { const r = useReise(); return vierAppsAn() && sache && sache.name && !(r && r.sache.name === sache.name) ? <div className="km-weiter-chat" data-eintrag={stelleZeile(faden)}><Weiter von="team" sache={sache} /></div> : null; }

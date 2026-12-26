@@ -5,6 +5,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import { reiseAbo, reiseFuer, reiseNachtragen } from "../../../lib/vierApps/reise.js";
 import { vierAppsAn } from "../../../lib/vierApps/schalter.js";
 import { stelleHier, stelleMerken } from "../../../lib/zwilling/rueckStelle1225.js";
+import { feldHoehe } from "../hooks.js";
 import { entwurfFuer, stelleLesen, stelleZeile } from "./weiterTeam.js";
 
 const lies = () => (vierAppsAn() ? reiseFuer("team") : null);
@@ -17,9 +18,9 @@ export function useRahmenMass(ref, da) {
   }, [ref, da]);
 }
 
-export function useSacheEntwurf(faden, text, setText, darf = true) {
+export function useSacheEntwurf(faden, text, setText, darf = true, feld = null) {
   const r = useReise(), jetzt = useRef(text); useEffect(() => { jetzt.current = text; }, [text]);
-  useEffect(() => { if (!darf || !r || r.gelegt || !r.faden || r.faden !== faden) return; reiseNachtragen(r.nr, { gelegt: true }); const t = entwurfFuer(r.sache, faden); if (t && !String(jetzt.current || "").trim()) setText(t); }, [r, faden, darf, setText]);   // was schon im Feld steht, bleibt
+  useEffect(() => { if (!darf || !r || r.gelegt || !r.faden || r.faden !== faden) return; reiseNachtragen(r.nr, { gelegt: true }); const t = entwurfFuer(r.sache, faden); if (t && !String(jetzt.current || "").trim()) { setText(t); if (feld) setTimeout(() => { if (feld.current) feldHoehe(feld.current, 120); }, 0); } }, [r, faden, darf, setText, feld]);   // was schon im Feld steht, bleibt
 }
 
 /** Beim Aufbau von Team : der Chat, aus dem man wegging, oder null. */
