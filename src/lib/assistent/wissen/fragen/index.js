@@ -167,7 +167,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   if (!ma && f && !f.person && !f.offen && !(Lx && Lx.ohnePerson) && EIGENES.test(flach(roh)) && MIT_PERSON.has(f.id === "pers-f6" ? "pers-f33" : f.id)) {   // S1 25.12 : « mein Urlaub » aus dem Büro meint den, der fragt, nie die Liste aller
     const ich = txt(kontext && kontext.person && kontext.person.name), n = ich && woerter.personen.find((p) => flach(p) === flach(ich)); if (n) { f.person = n; f.unbekannt = null; if (f.id === "pers-f6") f.id = "pers-f33"; } else if (ich && woerter.personen.length) return personAntwort("Zu deinem Konto finde ich keine Personalakte. Deshalb kann ich dir deine eigenen Daten nicht zeigen. Frag die Verwaltung.");
   }
-  if (!ma && f && f.id !== "koo-f7" && !(Lx && Lx.ohnePerson) && !f.person && !f.offen && FUERWORT.test(roh)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
+  if (!ma && f && f.id !== "koo-f7" && !(Lx && Lx.ohnePerson) && !f.person && !f.offen && FUERWORT.test(roh) && !/^\s*(?:und\s+)?wer\b.+\b(?:u|und)\s+(?:was|wann|wo|wie\w*|warum|womit)\b.+\b(?:er|sie)\b/i.test(roh)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
     const alt = vorher || welt.fragenVorher; if (alt && alt.person) { f.person = alt.person; f.unbekannt = null; } else if (!alt || !["fahrzeug", "artikel", "kunde", "baustelle", "haus"].some((k) => alt[k])) return personAntwort("Wen meinst du? Schreib bitte den Namen.");
   }
   if (!f || !LESER[f.id]) return null;
@@ -175,7 +175,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   if (!ma && f.id === "pro-f14" && /\b[ap]-?\s?\d{3,6}\b/i.test(roh) && /\blv\b|position/i.test(roh) && darfFrage("pro-f20", kontext)) f.id = "pro-f20";   // S1 25.12 : die Nummer nennt ein Projekt, nie alle
   if (!ma && geldUmleiten(f) && darfFrage("wi-f34", kontext)) f.id = "wi-f34";   // Z2 24.12 : die Woche, der Monat oder der Vergleich, den der Satz nennt, statt der Zahl über Jahre
   if (!ma && !darfFrage(f.id, kontext) && !/^(?:lohn-|pers-(?!f7\b))/.test(f.id)) {   // S1 24.12 : vor dem Nein ein erlaubtes Thema, das dieselbe Frage beantwortet
-    const t = anders || /^⇢koo-f22\s/u.test(String(text)) ? null : themaWaehlen(roh, { woerter, drole: kontext.drole }), neu = ausweg(f, flach(roh), (id) => darfFrage(id, kontext)) || (t && t.darf && t.id !== f.id && t.alle[0].id !== f.id && (sicher(t) || lose(t)) && !f.person ? t.id : null);
+    const t = anders || /^⇢(?:koo-f22|pers-f15)\s/u.test(String(text)) ? null : themaWaehlen(roh, { woerter, drole: kontext.drole }), neu = ausweg(f, flach(roh), (id) => darfFrage(id, kontext)) || (t && t.darf && t.id !== f.id && t.alle[0].id !== f.id && (sicher(t) || lose(t)) && !f.person ? t.id : null);
     if (neu && !anders) return fragenStellen(`⇢${neu} ${t && t.id === neu && t.text ? `${t.text} ` : ""}${roh}`, kontext, welt0, { vorher, tages, roh, anders: true });
   }
   if (f.id === "ma-f15" && krankAuftrag(text)) return null;

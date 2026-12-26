@@ -144,7 +144,8 @@ export const istFest = (q, { welt, kontext } = {}) => { const s = txt(q); if (!k
 /** « das Auto » und « das Fahrzeug » sind dasselbe : der Satz bleibt, wie er gesagt wurde. */
 const gleich = (s) => klein(s).replace(/(?:^|\s)(?:auto|wagen)(?!\p{L})/gu, " fahrzeug").replace(/wieder ganz/u, "wieder verfügbar").replace(/^(?:der|die|das)\s/u, "").replace(/[.!\s]+/gu, " ").trim();
 /** → { satz } der Karte, { kopf, frage, chips | weiter } eine Rückfrage, oder null. */
-export function fuhrWort(q, { welt, kontext, jetzt } = {}) {
+export function fuhrWort(q, { welt, kontext, jetzt } = {}) { if (/(?:^|\s)(?:ist|is|isch|steht)\s+(?:der|die|das|er|sie|es)(?=\s).*\soder(?=\s)/iu.test(txt(q))) return null;   // « ist der wieder ganz oder steht der noch in der Werkstatt » fragt (Z0 r33)
+ 
   const roh = txt(q); if (!kontext || !DARF.includes(kontext.drole) || !roh || roh.length > 220 || roh.startsWith("⇢") || LAGE.test(roh) || FRAGE.test(roh)) return null; if (/tank(?!deckel)|(?:^|\s)beleg(?:e|s)?(?!\p{L})|spritgeld|lexoffice/iu.test(roh) && !/notiz|vermerk|anmerkung|bemerkung/iu.test(roh)) return null;   // was zum Tanken gehört, liest kraftWort1225.js : « Tankbeleg falsch, Kombi 3 statt Kombi 4 » tauscht kein Auto
   const d = sachen(roh, { welt, jetzt }); d.drole = kontext.drole; if (d.unklar || !d.alle.length) return null;
   for (const r of REGELN) { const e = r(d); if (e) return typeof e !== "string" ? e : { satz: gleich(e) === gleich(roh) ? roh : e }; } return null;

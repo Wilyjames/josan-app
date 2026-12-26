@@ -3,7 +3,7 @@
 //  « Reichen die Leute am Samstag in Modellingen? » bekam die Belegung von heute. Nennt der Satz einen Tag, eine Person, eine Baustelle oder ein Auto, und kommt es in der Antwort nicht vor,
 //  sagt Wily das zuerst, in einem Satz. Die Antwort bleibt darunter stehen. Hier wird nichts gelesen und nichts geschrieben. PUR.
 // ============================================================
-import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { werteImSatz } from "./werteImSatz1225.js"; import { genannte } from "./kartenWache.js"; import { wege } from "./kartenDeckung1225.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
+import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { werteImSatz } from "./werteImSatz1225.js"; import { genannte } from "./kartenWache.js"; import { wege } from "./kartenDeckung1225.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { fremdesWort, sprichtDavon, nichtsDazu } from "./fremdWort1225.js"; import { woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 
 const WT = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"], isoDe = (t) => t.split(".").reverse().join("-"), deIso = (i) => i.split("-").reverse().join(".");
 const MONATE = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember".split("|");
@@ -36,7 +36,7 @@ export function antwortLuecke(satz, antwort, { welt = null, jetzt = new Date(), 
   const Z = zeitenIn(a, heute.slice(0, 4)), fehlt = [];
   for (const t of w.tageListe) {
     if (/\b(?:kleine?|große?)[\s,]+(?:d(?:e?r|ie)\s+)?\p{L}+e?r\s*\??$/iu.test(q)) continue;   // « der Kleine, der Achter » : ein Wagen, kein Tag
-    if (t.iso === heute || /\berste\p{L}*\s+\p{L}*woche|\bbis\s+\p{L}*tag\b/iu.test(q) || /^(?:nicht|statt|bis|seit|ab)/u.test(t.vor)) continue; const wort = WT[new Date(`${t.iso}T12:00:00Z`).getUTCDay()];
+    if (t.iso === heute || /\b(?:erste|zweite)\p{L}*\s+(?:weihnachts)?(?:feiertag|tag)|\berste\p{L}*\s+\p{L}*woche|\bbis\s+\p{L}*tag\b/iu.test(q) || /^(?:nicht|statt|bis|seit|ab)/u.test(t.vor)) continue; const wort = WT[new Date(`${t.iso}T12:00:00Z`).getUTCDay()];
     if (Z.tage.has(t.iso) || (!q.includes(t.wort) && ([...Z.tage].some((x) => x.slice(5) === t.iso.slice(5)) || Z.spannen.some(([x, y]) => x <= `${x.slice(0, 4)}${t.iso.slice(4)}` && `${x.slice(0, 4)}${t.iso.slice(4)}` <= y))) || new RegExp(`(?:^|\\s)(?:(?:${MONATE[+t.iso.slice(5, 7) - 1]}|jahr|in|quartal)\\s+)20\\d\\d\\b|^\\s*20\\d\\d\\s*[:,]`, "u").test(k) || new RegExp(`\\b0?${+t.iso.slice(8)}\\.\\s?${MONATE[+t.iso.slice(5, 7) - 1]}`, "u").test(k) || Z.spannen.some(([x, y]) => x <= t.iso && t.iso <= y) || k.includes(t.wort) || (!/^\d/u.test(t.wort) && WT.includes(t.wort) && k.includes(wort)) || (t.iso === berlinTagPlus(heute, 1) && /\bmorgen\b/u.test(k))) continue; fehlt.push({ art: "tag", wort: /^\d/u.test(t.wort) ? deIso(t.iso).slice(0, 6) : t.wort });
   }
   const M = MONATE.indexOf(klein(w.monat).split(" ")[0]); if (M >= 0 && !w.tageListe.length && !k.includes(MONATE[M]) && ![...Z.tage].some((x) => +x.slice(5, 7) === M + 1) && !Z.spannen.some(([x, y]) => +x.slice(5, 7) <= M + 1 && M + 1 <= +y.slice(5, 7)) && !/quartal|\bjahr/u.test(k)) fehlt.push({ art: "zeit", wort: MONATE[M].replace(/^./u, (c) => c.toUpperCase()) });
@@ -50,9 +50,17 @@ export function antwortLuecke(satz, antwort, { welt = null, jetzt = new Date(), 
   return { art: fehlt[0].art, was: l, text: `Diese Antwort sagt nichts zu ${l.map((x) => `„${x}“`).join(" und ")}.` };
 }
 const HAUS_WORT = /^(?:haus|pension|hotel|wohnung|ferienhaus|gasthof|monteurzimmer)\s+(?:dies\p{L}*|oder|in|jetzt|letzte\p{L}*|nächste\p{L}*|wo|wer|was|bitte)$/iu, NOCH = /(?:Ich (?:schaue|lese|lade)|denkt nach|versteht gerade|wird gelesen|wird geprüft|noch nicht gelesen)/u, GUT = new WeakSet();
+/** S2 25.12 : « Ist das Fahrtenbuch vollständig? » : das Wort kennt Wily nirgends. Dann sagt er das, statt « nicht verstanden » oder einer Antwort zu etwas anderem (fremdWort1225.js). */
+const RATLOS = /^(?:Das habe ich nicht (?:sicher |ganz )?verstanden|Diese Frage kenne ich nicht|Dazu habe ich in der App nichts gefunden)/u;
+function nichtsBekannt(f, satz, a, o) {
+  if (!(o.kontext && o.kontext.drole) || !FRAGEWORT.test(satz) || txt(satz).length > 220 || !["antwort", "praezisierung", "refus", undefined].includes(f.art)) return null; const ratlos = RATLOS.test(a); if (!ratlos && EHRLICH.test(a)) return null;
+  let w = ""; try { const W = woerterDerWelt(o.welt) || {}; w = fremdesWort(satz, Object.values(W).flatMap((l) => (Array.isArray(l) ? l : [])).map((x) => (typeof x === "string" ? x : txt(x && x.name)))); } catch { return null; } if (!w || (!ratlos && sprichtDavon([a, f.titel].filter(Boolean).join(" "), w))) return null;
+  const rest = f.saetze.filter((s) => !(ratlos && s && s.kopf)); return { ...f, saetze: [{ text: nichtsDazu(w), kopf: true }, ...(ratlos ? rest : [{ text: "Das Nächste, was ich dazu habe:" }, ...rest.map((s) => (s && s.kopf ? { ...s, kopf: undefined } : s))])] };
+}
 /** Die Antwort, wenn sie trägt, was gesagt ist ; sonst dieselbe Antwort, und davor der Satz, der es zugibt. Was noch lädt, was fragt und was schon ehrlich ist, bleibt. */
 export function antwortGewacht(f, satz, { verstanden = null, ...o } = {}) {
   if (!f || typeof f !== "object" || GUT.has(f) || f.titel === "Aus dem Plan" /* Z0 25.12 : dieser Leser hat schon jedes Wort verlangt */ || !Array.isArray(f.saetze) || !f.saetze.length || (f.sprache && f.sprache !== "de") || !txt(satz) || f.weiter || f.passt) return f; const a = f.saetze.map((s) => txt(s && s.text)).join(" "); if (NOCH.test(a)) return f;
+  { const n = nichtsBekannt(f, satz, a, o); if (n) { GUT.add(n); return n; } }
   let l = null; try { l = antwortLuecke(satz, [a, f.titel, ...(Array.isArray(f.gesten) ? f.gesten : []).map((g) => g && g.text)].filter(Boolean).join(" "), { ...o, eigen: txt(o.kontext && (o.kontext.person && o.kontext.person.name || o.kontext.person || o.kontext.name)), verstanden: (Array.isArray(verstanden) ? verstanden : []).map((v) => txt(v && (v.wert || v.text))).join(" ") }); } catch { l = null; } if (!l) { GUT.add(f); return f; }
   const W = l.art === "mitteilung" ? wege(satz, { kontext: o.kontext, jetzt: o.jetzt }) : [];
   const neu = { ...f, ...(W.length ? { vorschlaege: [...W, ...(Array.isArray(f.vorschlaege) ? f.vorschlaege : [])].slice(0, 3) } : {}), saetze: [{ text: l.text, kopf: true }, ...f.saetze.map((s) => (s && s.kopf ? { ...s, kopf: undefined } : s))] }; GUT.add(neu); return neu;

@@ -10,14 +10,14 @@ import { artikelStand, materialVerlauf } from '../../material/logic.js'
 import { suchLinks, suchFiche } from '../../unterkunft/entscheidung.js'
 import { v2WerkzeugeSetzen } from '../../v2/anschluss/werkzeugTor.js'
 import { schalterLeserSetzen } from '../../../lib/schalterKarte.js'
-import { vorschlagen } from '../../planspiel1215/host/plan1222/optimum/zwillingModell.js'
+import { vorschlagen, vorschlagenFuer } from '../../planspiel1215/host/plan1222/optimum/zwillingModell.js'
 
 const WERKZEUGE = { fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche }
 self.onmessage = (e) => {
-  const { nr, EIN, karte, werkzeuge } = e.data || {}
+  const { nr, EIN, karte, werkzeuge, montag } = e.data || {}
   try {
     schalterLeserSetzen(() => karte || {})
     v2WerkzeugeSetzen(Object.fromEntries(Object.entries(WERKZEUGE).filter(([n]) => (werkzeuge || []).includes(n))))
-    self.postMessage({ nr, wert: vorschlagen(EIN) })
+    self.postMessage({ nr, wert: montag ? vorschlagenFuer(EIN, montag) : vorschlagen(EIN) })
   } catch (f) { self.postMessage({ nr, fehler: String((f && f.message) || f).slice(0, 200) }) }
 }
