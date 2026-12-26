@@ -9,4 +9,9 @@ describe('planspielFassung · direkt · seitherGebaut', () => {
     expect(seitherGebaut('haus:element:ap.ln', (k) => k === 'vernetzung:ln_anfordern_1225')).toBe(true); expect(seitherGebaut('haus:element:ap.ln', () => false)).toBe(false)
     expect(seitherGebaut('haus:element:kette.audit_probe.4', () => true)).toBe(false); expect(seitherGebaut(null, () => true)).toBe(false); expect(seitherGebaut('haus:element:ap.ln', () => { throw new Error('x') })).toBe(false)
   })
+  it('mit allen Schlüsseln bleiben im Zwilling genau zwei Teile offen : die Wirkung einer Einstellung und die Meldung der Audit-Probe', () => {
+    const orte = ['org.sinne', 'org.haende', 'org.stimme', 'org.gedaechtnis', 'org.sim', 'org.voraus', 'org.vorschlag', 'zw.tuerme', 'rk.stoerung']
+    const offen = Object.entries(fiche.elemente).filter(([id, e]) => orte.includes(e.heim) && e.programmiert === false && !seitherGebaut(id, () => true)).map(([id]) => id).sort()
+    expect(offen).toEqual(['kette.audit_probe.4', 'zeit.quer'])
+  })
 })
