@@ -129,3 +129,14 @@ describe("Wily wartet auf den ganzen Stand", () => {
     expect(leute({ ...STAND, antraege: frei }).has(wer)).toBe(false); expect(leute(STAND).has(wer)).toBe(true);
   }, 60000);
 });
+describe("« Wer ist da? » gilt auch in der Woche, die Wily selbst nachliest", () => {
+  it("die Einsatzleitung hat für KW 49 alle auf « nicht da » gesetzt : niemand aus dem Haus steht in einem Plan", async () => {
+    const { werDaSetzen } = await import("../../../lib/verfuegbarkeit/wirksam1226.js"), da = WEEKS.find((w) => montagVon(w) === "2026-11-30"), nur = { ...STAND, weeks: WEEKS.filter((w) => w !== da), antraege: [], qualis: [] };
+    const text = async () => { const r = await _zielLesenMit(O("Baustelle X, 3 Leute, KW 49"), { stand: nur, laden: async () => ({ ok: true, woche: da }), opt: {} }); return r.halt || r.antwort.saetze.map((x) => JSON.stringify(x)).join(" "); };
+    schalterLeserSetzen(() => ({ "zwilling:ziel_drei_plaene_1224": "an", "plan:verfuegbarkeit_woche_1226": "an" }));
+    try {
+      werDaSetzen(null); expect(await text()).toMatch(/[1-9]\d* eigene Person/u);
+      werDaSetzen({ zeilen: STAND.sd.mitarbeiter.map((m) => ({ ma_id: m.id, woche: "2026-11-30", stand: "nicht", tage: [] })), geprueft: [] }); expect(await text()).not.toMatch(/[1-9]\d* eigene Person/u);
+    } finally { werDaSetzen(null); schalterLeserSetzen(null); }
+  }, 60000);
+});
