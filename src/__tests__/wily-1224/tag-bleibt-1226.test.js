@@ -11,3 +11,7 @@ describe("eine Frage verschiebt keine Aufgabe", () => {
   it.each(["am zwölften januar fangen da alle zur selben zeit an oder is des versetzt", "gestern pause bei wem nich eingetragn"])("%s", (s) => expect(JSON.stringify(lies(s, "einsatzleiter"))).not.toMatch(/Verschieb die Aufgabe/u));
   it.each(["Angebot schreiben schaff ich nicht, auf Montag"])("ein Auftrag bleibt einer : %s", (s) => expect(JSON.stringify(lies(s, "einsatzleiter"))).toMatch(/Verschieb die Aufgabe/u));
 });
+describe("Fragen zum Plan aus der Liste von S2", () => {
+  it.each([["am 28.12. fangen da alle zur selben zeit an", /Beginn um 07:00/u], ["Auf welcher Baustelle passiert seit Tagen gar nichts mehr?", /Auf allen 6 Baustellen ist jemand eingeteilt/u]])("%s", (s, soll) => expect(lies(s, "einsatzleiter").text).toMatch(soll));
+  it("wer den Plan gemacht hat, ist nicht, wer arbeitet", () => { for (const s of ["wer hat den plan für nächste woche gemacht", "plan nächste woch wer hat den eig gmacht"]) expect(lies(s, "einsatzleiter").ziel, s).not.toBe("plan-f50"); });
+});
