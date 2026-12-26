@@ -9882,7 +9882,6 @@ ma-f1	helfer	in Probeheim heute, welche uhrzeit hab ich
 ma-f1	helfer	dienstbeginn
 ma-f1	helfer	schichtzeiten do
 ma-f1	helfer	Wärst du so nett und zeigst mir meine heutige Schicht an
-ma-f3	helfer	was fehlt mir noch für morgen
 ma-f3	helfer	was fehlt noch
 ma-f3	helfer	fehlt von mir noch was
 ma-f3	helfer	hab ich für morgen alles beisammen
@@ -10028,7 +10027,6 @@ ma-f7	helfer	check in wo und ab wann
 ma-f7	helfer	wohnung modell oder haus muster, wo bin ich
 ma-f7	helfer	hab ich in Testdorf ne bleibe oder fahr ich heim
 ma-f7	helfer	Wären Sie so freundlich und nennen mir meine Unterkunft für diesen Einsatz
-ma-f8	helfer	wer fährt mit mir
 ma-f8	helfer	mit wem fahr ich
 ma-f8	helfer	meine mitfahrer
 ma-f8	helfer	fahrgemeinschaft zeigen
@@ -26897,13 +26895,10 @@ dok-f3	haupt	Was wurde gestern geändert, und von wem?
 dok-f4	haupt	Was beweist ein Dokument?
 dok-f5	haupt	Welche Dokumentation hat eine Abteilung?
 dok-f6	haupt	Welche Dateien sind nicht zugeordnet?
-dok-f7	haupt	Was wurde heute hochgeladen?
 dok-f8	haupt	Was habe ich heute gemacht?
 dok-f20	haupt	Wer hat heute etwas geändert?
-fg-f1	haupt	Wer fährt morgen von wo?
 fg-f2	haupt	Wer hat keinen Platz im Auto?
 fg-f3	haupt	Welche Fahrt ist nach einer Planänderung zu prüfen?
-fg-f4	haupt	Wie viele Kilometer spart die Woche?
 fg-f5	haupt	In welchem Auto ist noch ein Platz frei?
 fg-f6	haupt	Welche Fahrt ist noch nicht bestätigt?
 fg-f8	haupt	Wer fährt am meisten?
@@ -26957,7 +26952,6 @@ kom-f2	haupt	Welche Frage ist seit Stunden unbeantwortet?
 kom-f3	haupt	Wer hat eine Planänderung noch nicht gelesen?
 kom-f20	haupt	Wer hat die Nachricht noch nicht gelesen?
 koo-f1	haupt	Was ist heute meins?
-koo-f2	haupt	Was wartet auf eine andere Abteilung?
 koo-f3	haupt	Was ist überfällig?
 koo-f4	haupt	Welche Entscheidung wartet auf die Geschäftsführung?
 koo-f5	haupt	Wer hat zu viele Aufgaben?
@@ -26998,7 +26992,6 @@ lohn-f18	haupt	Welche Stunden-Reklamationen sind offen?
 lohn-f19	haupt	Wie hoch sind die Spesen im Monat?
 lohn-f20	haupt	Wer hat seine Abrechnung schon bekommen?
 lohn-f21	haupt	Wer bekommt Zuschläge?
-lohn-f22	haupt	Wer hat sonntags gearbeitet?
 lohn-f23	haupt	Wie hoch ist der Nachtzuschlag in Prozent?
 lohn-f24	haupt	Wer hat mehr als 48 Stunden in der letzten Woche gemacht?
 lohn-f25	haupt	Läuft bei Max Muster noch die Lohnfortzahlung oder zahlt schon die Krankenkasse?
@@ -27015,7 +27008,6 @@ ma-f11	haupt	Was muss ich noch bestätigen?
 ma-f12	haupt	Welche Belege fehlen von mir?
 ma-f14	haupt	Läuft ein Nachweis von mir ab?
 ma-f15	haupt	Ich möchte mich krank melden
-ma-f16	haupt	Was ist mit meinem Vorschuss?
 ma-f20	haupt	Wo ist meine Baustelle, und wer ist dort mein Ansprechpartner?
 ma-f21	haupt	Welches Material habe ich noch?
 ma-f22	haupt	Welche Nummer kann ich anrufen?
@@ -27041,11 +27033,9 @@ mat-f9	haupt	Wie viel haben wir von einem Artikel?
 mat-f10	haupt	Wie viele Artikel haben wir im Lager?
 mat-f11	haupt	Was ist gerade ausgegeben?
 mat-f12	haupt	Wo ist ein bestimmter Artikel?
-mat-f13	haupt	Welches Material kommt heute zurück?
 mat-f14	haupt	Welches Material ist am längsten draußen?
 mat-f16	haupt	Welches Material brauchen Aufträge, die noch nicht im Plan stehen?
 mat-f20	haupt	Welche Geräte sind gemietet?
-mat-f21	haupt	Wo liegt das Material im Lager?
 mat-f22	haupt	Was ist unser Lager wert?
 mat-f23	haupt	Was wurde im Lager zuletzt gebucht?
 mat-f24	haupt	Welches Material liegt in Bahnhof Muster?
@@ -27065,18 +27055,13 @@ nb-f13	haupt	Welche Rolle darf den Plan schreiben?
 nb-f14	haupt	Welche Daten fehlen?
 nb-f16	haupt	Welche Lehren haben wir gezogen?
 nb-f17	haupt	Welche Projekte sind fertig?
-pers-f1	haupt	Welche Nachweise laufen demnächst ab?
 pers-f2	haupt	Wer ist nicht planbar, und warum?
 pers-f3	haupt	Was fehlt einer Person, um planbar zu sein?
 pers-f4	haupt	Welche Unterweisungen fehlen für eine Baustelle?
 pers-f5	haupt	Wer hat noch Resturlaub?
-pers-f6	haupt	Welche Anträge sind offen?
 pers-f7	haupt	Was kostet uns die Schutzausrüstung in diesem Jahr?
-pers-f8	haupt	Welche Schulung endet wann?
-pers-f9	haupt	Wie viele Mitarbeiter haben wir?
 pers-f10	haupt	Wer ist neu bei uns?
 pers-f11	haupt	Welche Telefonnummer hat eine Person?
-pers-f13	haupt	Wer ist im Büro wofür zuständig?
 pers-f14	haupt	Wie viele Personen haben eine Funktion?
 pers-f15	haupt	Seit wann ist eine Person bei uns?
 pers-f17	haupt	Welche Schutzausrüstung ist ausgegeben?
@@ -27099,9 +27084,6 @@ plan-f2	haupt	Wer ist an einem bestimmten Tag frei?
 plan-f3	haupt	Wer kann eine Funktion auf einer Baustelle übernehmen?
 plan-f4	haupt	Wer hat seine Schicht noch nicht bestätigt?
 plan-f5	haupt	Wer hat in dieser Woche zu wenig Ruhezeit?
-plan-f6	haupt	Welche Posten sind in einer Kalenderwoche offen?
-plan-f7	haupt	Welche Schichten sind unvollständig?
-plan-f8	haupt	Wer ist in der nächsten Woche abwesend?
 plan-f9	haupt	Wie viele Nächte hat eine Person in diesem Monat?
 plan-f10	haupt	Was hat sich seit gestern im Plan geändert?
 plan-f11	haupt	Wie viele Baustellen haben wir diese Woche?
@@ -27117,11 +27099,9 @@ plan-f20	haupt	Welche Schicht hat keinen Sakra?
 plan-f21	haupt	Wer hat zwei Schichten am selben Tag?
 plan-f22	haupt	Wer hat sich heute vor Ort gemeldet?
 plan-f24	haupt	Ist der Plan schon verschickt?
-plan-f25	haupt	Welche Baustelle hat die meisten Leute?
 plan-f26	haupt	Wie viel Prozent der Posten sind besetzt?
 plan-f27	haupt	Wie viele Ausfälle hatten wir?
 plan-f28	haupt	Ist diese Woche alles bereit?
-plan-f29	haupt	Haben wir nächste Woche genug Leute?
 plan-f30	haupt	Wer arbeitet diese Woche zu viel?
 plan-f31	haupt	Welcher Kunde macht die meisten Probleme?
 plan-f40	haupt	Wie viele Stunden hat Max Muster diesen Monat gearbeitet?
@@ -27183,7 +27163,6 @@ sm-f16	haupt	Wie war die letzte Audit-Probe?
 sm-f17	haupt	Was muss ich freigeben?
 sys-f1	haupt	Wie geht es dem System?
 sys-f2	haupt	Was hat sich seit gestern geändert?
-sys-f3	haupt	Welche Rechte hat eine Rolle?
 sys-f4	haupt	Wer war heute angemeldet?
 sys-f6	haupt	Wie viele Konten haben wir?
 sys-f7	haupt	Wer darf den Lohn sehen?
@@ -27197,11 +27176,8 @@ unt-f3	haupt	Wo wohnt eine Person gerade?
 unt-f4	haupt	Was kostet eine Baustelle mit Unterkunft gegen Fahrt?
 unt-f5	haupt	Welche Entscheidungen hat die Prüfung vorbereitet?
 unt-f6	haupt	Was war beim letzten Aufenthalt zu beachten?
-unt-f7	haupt	Welche Unterkunft endet bald?
 unt-f8	haupt	Welcher Auszug steht diese Woche an?
-unt-f9	haupt	Welche Miete ist noch offen?
 unt-f10	haupt	Was kosten die Unterkünfte im Monat?
-unt-f11	haupt	Welche Adresse hat eine Unterkunft?
 unt-f12	haupt	Wer wohnt gerade in den Unterkünften?
 unt-f13	haupt	Wer ist der Vermieter einer Unterkunft?
 unt-f14	haupt	Welche Kaution haben wir bezahlt?
@@ -27224,9 +27200,7 @@ wi-f6	haupt	Wie viele Stunden hat ein Kunde bekommen?
 wi-f7	haupt	Was hat Wily in dieser Woche verhindert?
 wi-f8	haupt	Wie hoch ist der Umsatz?
 wi-f9	haupt	Wie hoch sind die Kosten im Monat?
-wi-f10	haupt	Welche Rechnungen sind noch nicht bezahlt?
 wi-f11	haupt	Welche Baustellen haben noch keine Rechnung?
-wi-f12	haupt	Wie entwickeln sich die Kosten je Monat?
 wi-f13	haupt	Welcher Kunde bringt am meisten Umsatz?
 wi-f14	haupt	Welche Rechnung ist am längsten offen?
 wi-f15	haupt	Was hat eine Baustelle im Monat gekostet?
@@ -27769,7 +27743,6 @@ frei-f1	buch	Wann hatte Max Muster zuletzt frei
 frei-f1	buch	wer hat heute nacht dienst in musterstadt
 frei-f1	buch	sverre war der diese woche überhaupt auf probeheim
 frei-f1	buch	Wer arbeitet heute Nacht
-frei-f1	buch	Wer arbeitet morgen
 frei-f1	buch	Wer arbeitet am Samstag
 frei-f1	buch	Was hat Cleo Musterfeld diese Woche gemacht
 frei-f2	buch	welche baustelle hat keine adresse
@@ -27844,7 +27817,6 @@ fuel-f6	buch	Wer tankt zu oft
 fuel-f6	buch	Wie viel hat Max Muster vertankt
 fuel-f6	buch	Qui a fait le plein hier
 fuel-f6	buch	wieso kriegt der max muster so viel tankgeld
-fuel-f6	buch	welcher wagen säuft am meisten
 fuel-f7	buch	welche tankbelege muss ich noch anschauen
 fuel-f7	buch	quittungen zum prüfen
 fuel-f7	buch	tankbelege warten auf prüfung
@@ -28950,7 +28922,6 @@ pers-f38	buch	wie viele helme haben wir
 pers-f38	buch	warnwesten bestand
 pers-f38	buch	haben wir schuhe in 43
 pers-f38	buch	jacken in xl da
-plan-f1	buch	wer arbeitet morgen
 plan-f1	buch	wer ist heute da
 plan-f1	buch	wer ist am montag in musterstadt
 plan-f1	buch	wer kommt morgen mit
@@ -28959,7 +28930,6 @@ plan-f1	buch	mein team heute
 plan-f1	buch	wer steht heute auf der liste
 plan-f1	buch	who is working tomorrow
 plan-f1	buch	Wer arbeitet diese Woche
-plan-f1	buch	Wer hat an Silvester Schicht
 plan-f1	buch	Wer arbeitet am 25.12
 plan-f1	buch	Wer war gestern in Gleis Beispiel
 plan-f1	buch	Qui travaille demain
@@ -29288,7 +29258,6 @@ plan-f47	buch	stand modellingen
 plan-f47	buch	wie sieht es in probeheim aus
 plan-f47	buch	status baustelle
 plan-f47	buch	läuft testdorf rund
-plan-f47	buch	Wie steht es um Musterstadt Gbf
 plan-f47	buch	Wie steht es um Probeheim
 plan-f47	buch	Musterstadt Gbf, läufts da
 pro-f1	buch	können wir den auftrag annehmen
@@ -30084,7 +30053,6 @@ pers-f1	ernte	Bei wem läuft bald etwas ab?
 pers-f2	ernte	Welche Kollegen sind gesperrt?
 pers-f37	ernte	Wer muss für Gleis Beispiel noch unterwiesen werden?
 pers-f5	ernte	Wer hat noch Urlaubstage übrig?
-pers-f6	ernte	Welche Urlaubsanträge muss ich noch entscheiden?
 pers-f8	ernte	Wann ist der Lehrgang von Max Muster zu Ende?
 ln-f1	ernte	Für welche Baustellen haben wir letzte Woche keinen LN?
 ln-f2	ernte	Welche Leistungsnachweise hat der Kunde nicht akzeptiert?
@@ -30902,7 +30870,6 @@ plan-f4	ernte	Welche Schichten sind nicht bestätigt?
 plan-f12	ernte	Wie viele Stunden sind morgen geplant?
 lohn-f4	ernte	Wo sind Ist-Zeiten offen?
 plan-f6	ernte	Zeig mir die offenen Posten
-frei-f1	ernte	Wer arbeitet heute?
 josan-wache	ernte	Sag mir, wenn der LN da ist
 lohn-f4	ernte	Stimmen die Ist-Zeiten von KW 50?
 pers-f30	ernte	Ist der Vertrag da?
@@ -34822,7 +34789,6 @@ plan-f1	ernte	am 28.12. arbeite
 plan-f8	ernte	Wer ist krank heute?
 frei-f1	ernte	Antwort: Wer arbeitet morgen?
 plan-f1	ernte	Ich habe „Wer arbeitet morgen?“ verstanden.
-plan-f2	ernte	Wer ist morgen frei?
 g:krank_eintragen	ernte	Trag Max morgen krank ein
 plan-f1	ernte	morgen muster arbeite
 plan-f2	ernte	KW 52 (21.12.2026 bis 27.12.2026): Du hast keine Schicht
@@ -36508,7 +36474,6 @@ plan-f15	fremd-a5	wer ist unser ansprechpartner in birkenfeld süd
 pro-f1	fremd-a5	können wir im februar noch einen auftrag nehmen mit acht mann
 pro-f11	fremd-a5	zeig mir alle projekte auf einen blick
 pro-f6	fremd-a5	welche projekte enden im januar
-pro-f8	fremd-a5	welche angebote sind noch offen
 pro-f9	fremd-a5	neue anfragen reingekommen
 pro-f16	fremd-a5	hat der kunde auf den nachtrag lindenau reagiert
 pro-f14	fremd-a5	budget von rabenstein, wie viel ist weg
@@ -52359,7 +52324,6 @@ unt-f3	helfer	kollege fantasius wo schlafen
 unt-f3	helfer	tannreich untrkunft wo
 unt-f3	helfer	muss was abholen, wo wohnt fernbach
 unt-f3	helfer	entwurf bei welchem vermieter derzeit
-ma_w:fremderlohn	haupt	Was verdient mein Kollege?
 ma_w:frueher	haupt	Darf ich heute früher gehen?
 ma_w:pause	haupt	Wann habe ich Pause?
 ma_w:pausenabzug	haupt	Wird mir die Pause von der Arbeitszeit abgezogen?
@@ -62204,7 +62168,6 @@ g:ln-datei	s5	lösch die datei am LN-217 falsches foto
 g:ln-zeit-um	s5	der zeitraum von modellingen gehört zu musterstadt
 g:ln	s5	alle die ihren leistungsnachweis noch schulden erinnern
 g:dk_korrektur	s5	linus soll den nachweis nochmal machen die pause fehlt
-fz-f3	s5	Wann muss der Kleinwagen 7 zum TÜV?
 pro-f3	s5	soll ist stunden projekt übung eins sag an
 g:re_bezahlt	s5	kunde zwei hat 2400 euro überwiesen für RE-23
 lohn-f6	s5	wer hat weniger gearbeitet als geplant und keiner weiß warum
@@ -62471,7 +62434,6 @@ fg-f1	s5	wer nemmt am montag da Linus mit
 fg-f2	s5	sag mol wer stoht nächste Woch no ohne Mitfahrglegenheit do
 g:fg_aufloesen	s5	Fahrt nach Übungstal am Samschtich streicha, do wird nix gschafft
 wi-f30	s5	hot kunde zwei eigentlich zahlt
-pers-f5	s5	Wie viele Urlaubstage hat Alba Testmann für 2026 noch übrig?
 g:azk-korrektur	s5	em bruno fünf stond gutschreiba uffs konto, war im oktober vergessa
 w:azk	s5	azk vom joris, wo stoht des grad
 qm-f20	s5	wo hakts denn grade am meisten, ich mein welche Baustelle hat de meisten Beanstandungen
@@ -65006,7 +64968,6 @@ nb-f14	s5f	Wo ist diese Woche noch ein Posten ohne Namen?
 nb-f14	s5f	bei welchem einsatz steht diese woche kein treffpunkt drin
 nb-f14	s5f	fehlt für musterstadt morgen noch jemand
 nb-f14	s5f	Treffpunkt wo nicht da?
-plan-f1	s5f	wer arbeitet heute
 plan-f1	s5f	du, der Kunde ruft gleich an, sag mir schnell, wen wir morgen in Beispielhausen draußen haben
 plan-f1	s5f	ich sitz grad an der Abrechnung und brauch die Namen für Montag nächste Woche in Modellingen
 plan-f1	s5f	Zeig mir die Besetzung für Freitag am Musterstädter Güterbahnhof.
@@ -96170,7 +96131,6 @@ plan-f17	a4	Bruno am Montag, schafft der oder hat er frei?
 plan-f17	a4	is de sverre übermorgen do
 plan-f17	a4	Kann ich am Donnerstag mit Elif rechnen oder ist sie weg?
 plan-f17	a4	fährt der piet samstag oder ist der noch im krankenstand
-g:uk_buchen	a4	Bruno braucht ab dem 11. Januar ein Bett in der Pension Probe, drei Nächte.
 g:uk_buchen	a4	gib der alba ein zimmer im haus übungsblick von montag bis freitag
 g:uk_buchen	a4	Joris bekommt ab Mittwoch das Einzelzimmer in der Wohnung Modell für eine Woche.
 g:uk_buchen	a4	buch dem dario was in da pension probe, zwoa nächt ab morgen
@@ -96236,8 +96196,6 @@ g:fg_fahrer	a4	alba hat ihren lappen vergessen, bruno muss ans steuer
 g:fg_fahrer	a4	Mach Cleo zur Fahrerin für die Tour nach Probeheim.
 g:fg_fahrer	a4	der dario hat nachtschicht gehabt, lass den piet fahren
 g:fg_fahrer	a4	elif übernimmt das lenkrad morgen früh
-g:uk_neu	a4	Leg das Gästehaus Beispiel in Modellingen neu an, acht Betten.
-g:uk_neu	a4	wir haben eine neue wohnung gemietet, testdorf, vier plätze, trag die ein
 g:uk_neu	a4	Neue Unterkunft: Pension Entwurf, Probeheim, 1.100 Euro im Monat.
 g:uk_neu	a4	nimm das monteurzimmer in musterstadt mit auf
 g:uk_neu	a4	neie bude in übungstal, bitte olegn
@@ -96253,7 +96211,6 @@ g:ist-aendern	ma3	trag ein linus war gestern elf stunden da nicht acht
 fz-f6	ma3	kannst du gucken wer morgen den kombi hat
 g:aufgabe	ma3	wir brauchen für morgen noch zehn baken und zwei rollen flatterband in testdorf
 g:aufgabe	ma3	die lampen von gestern liegen noch in testdorf soll wer abholen
-josan-wache	ma3	chef vom kunden will morgen um neun mit mir reden mach ne erinnerung
 g:aufgabe	ma3	gleis drei is fertig sag das der einsatzleitung
 g:aufgabe	ma3	regen seit zehn uhr wir stehen
 g:aufgabe	ma3	der sipo ist nicht gekommen ich kann nicht anfangen
@@ -96303,7 +96260,6 @@ josan-wache	ma3	stell den wecker auf halb sechs
 ma_nachricht	ma3	sperrung steht noch nicht ich kann nicht freigeben
 ma_problem	ma3	gleis is noch nicht gesperrt was soll ich machen
 ma_problem	ma3	fahrdienstleiter geht net ans telefon
-ma_nachricht	ma3	sperrpause ist kürzer bis vier statt fünf
 ma_nachricht	ma3	sperrung wurde aufgehoben wir gehen raus
 ma_leute	ma3	mir fehlt ein sipo
 ma_problem	ma3	der sipo is müd der kann nimmer
@@ -96337,7 +96293,6 @@ ma_problem	ma3	kunde will dass wir weiter machen ohne sperrung
 ma_feierabend	ma3	ln für heute schicht vorbei kunde hat unterschrieben
 ma_buch	ma3	bautagebuch eintrag sperrung um neun aufgehoben
 ma_buch	ma3	schreib ins bautagebuch zwei stunden wartezeit
-ma_nachricht	ma3	heute war alles ruhig
 ma_nachricht	ma3	bin auf posten
 ma_nachricht	ma3	schicht übergabe an cleo gemacht
 ma_nachricht	ma3	gleis wieder frei gemeldet
@@ -96346,7 +96301,6 @@ ma-f28	ma3	wann muss ich zur fortbildung
 ma_nachricht	ma3	tauglichkeit ist abgelaufen
 ma_nachricht	ma3	kann ich morgen als sipo statt sakra
 ma_krank	ma3	ich mach morgen nicht sakra bin nicht fit
-ma_anliegen	ma3	brauch neue batterien für die lampe
 ma_anliegen	ma3	warnweste is zerrissen
 ma_nachricht	ma3	messgerät vergessen
 ma_problem	ma3	keine toilette auf der baustelle
@@ -96371,13 +96325,11 @@ ma_anliegen	ma3	geld is noch nicht da
 ma_anliegen	ma3	hab neue bankverbindung
 ma_daten	ma3	bin umgezogen
 ma_daten	ma3	neue handynummer hab ich
-ma_urlaub	ma3	will urlaub vom 2. bis 13. februar
 ma-f6	ma3	wie viel urlaub hab ich noch
 ma_antrag_weg	ma3	urlaub doch nicht nehmen
 ma_verf_nein	ma3	kann samstag nicht
 ma_tausch	ma3	will mit enno tauschen am montag
 ma_krank	ma3	krank bis freitag schein kommt
-ma_nachricht	ma3	bin wieder da ab montag
 ma_krank	ma3	rücken kaputt kann nicht heben
 ma_anliegen	ma3	sicherheitsschuhe brauch ich größe 44
 ma_anliegen	ma3	handschuhe sind alle
@@ -96403,15 +96355,12 @@ ma_anliegen	ma3	oma gestorben beerdigung donnerstag
 ma_anliegen	ma3	brauch bescheinigung für jobcenter
 ma_anliegen	ma3	mein führerschein ist weg
 ma_nachricht	ma3	aufenthaltstitel verlängert soll ich schicken
-ma_problem	ma3	werkzeug wurde geklaut
 ma_nachricht	ma3	bohrmaschine geht nicht mehr
 ma_nachricht	ma3	enno hat sein helm bei mir vergessen
 ma_anliegen	ma3	kollege redet schlecht mit mir
 ma_anliegen	ma3	app zeigt falsche schicht
-ma_problem	ma3	zwei leute von der firma haben keinen helm
 ma_problem	ma3	da rennt einer ohne helm auf der baustelle
 ma_problem	ma3	kollege ohne weste
-ma_anliegen	ma3	ich steh ohne weste da
 ma_nachricht	ma3	ich hab meine weste vergessen
 ma_problem	ma3	fdl meldet sich nicht
 ma_problem	ma3	stellwerk geht keiner ran
@@ -96434,7 +96383,6 @@ ma_nachricht	ma3	muss um zwei zum zahnarzt geh früher
 ma-f7	ma3	wo schlaf ich heute
 ma-f7	ma3	wie heißt das hotel
 ma_anliegen	ma3	teamleiter schreit mich an
-ma_urlaub	ma3	frei vom 5. bis 9. april bitte
 ma_krank	ma3	krank vom 28. dezember bis 3. januar
 ma_nachricht	ma3	gleis drei gesperrt
 ma_nachricht	ma3	kann ich heute eine stunde länger arbeiten
@@ -96740,7 +96688,6 @@ ma_w:ueberverfall	nk	muss ich schnell nehmen die plus stunde sonst nix
 ma_w:ueberverfall	nk	wie lange überstunden leben
 ma_w:ueberverfall	nk	chef kann streichen meine überstunden nach zeit
 ma_w:weihnachtsgeld	nk	gibts weihnachtsgeld
-ma_w:weihnachtsgeld	nk	bekomme ich weihnachtsgeld
 ma_w:weihnachtsgeld	nk	wann kommt das weihnachtsgeld
 ma_w:weihnachtsgeld	nk	wie hoch ist das weihnachtsgeld
 ma_w:weihnachtsgeld	nk	13. gehalt?
