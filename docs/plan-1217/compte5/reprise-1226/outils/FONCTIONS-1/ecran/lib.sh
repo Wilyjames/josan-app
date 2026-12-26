@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/690000890703/scratchpad; cd $S; go(){ curl -s -m 60 --data-binary @$S/$1 http://127.0.0.1:4811/ | head -c ${2:-9000}; echo; }; set_(){ curl -s --data-binary "$1;return 1" http://127.0.0.1:4811/ >/dev/null; }; w(){ for i in $(seq 1 ${2:-26}); do sleep 3; r=$(go w7m.js 6000); [ "$(echo $r)" != null ] && break; done; echo "== $1"; echo "$r" | head -c 7000; }
