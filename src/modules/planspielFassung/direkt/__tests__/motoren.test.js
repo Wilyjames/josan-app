@@ -20,7 +20,7 @@ describe('direkt · motoren (1 bis 5)', () => {
     for (const x of [{ wochen: null }, { wochen: [], index: i }, { wochen: [], index: [], gefallen: ['2026-12-28'] }, { wochen: [] }]) expect(weitereWochen({ montag: '2026-12-21', ...x })[0].stand).toMatch(/nicht gelesen/)
   })
   it('zählt verschiedene Fahrzeuge und nennt nie einen Grund für einen Ausfall', async () => {
-    expect(optionsTitel({ titel: '3 Fahrzeuge wechseln', schritte: [{ fahrzeugId: 'a' }, { fahrzeugId: 'a' }, { fahrzeugId: 'a' }] })).toBe('1 Fahrzeug wechselt (in 3 Schichten)'); expect(optionsTitel({ titel: '1 Person springt ein, 1 Fahrzeug wechselt (in 2 Schichten)', schritte: [{ fahrzeugId: 'a' }, { fahrzeugId: 'a' }] })).toBe('1 Person springt ein, 1 Fahrzeug wechselt (in 2 Schichten)'); expect(optionsTitel({ titel: '1 Person springt ein', schritte: [] })).toBe('1 Person springt ein')
+    expect(optionsTitel({ titel: '3 Fahrzeuge wechseln', schritte: [{ fahrzeugId: 'a' }, { fahrzeugId: 'a' }, { fahrzeugId: 'a' }] })).toBe('1 Fahrzeug würde wechseln (in 3 Schichten)'); expect(optionsTitel({ titel: '1 Person springt ein, 1 Fahrzeug wechselt (in 2 Schichten)', schritte: [{ fahrzeugId: 'a' }, { fahrzeugId: 'a' }] })).toBe('1 Person springt ein, 1 Fahrzeug würde wechseln (in 2 Schichten)'); expect(optionsTitel({ titel: '1 Person springt ein', schritte: [] })).toBe('1 Person springt ein')
     const { K } = await spiele([teil]), s = e(K, 'halt').szenarien[0].schritte[0]; expect(s).toMatchObject({ t: 'Ausfall', satz: 'Eine Person fällt aus.', verloren: 1, offen: 0, orte: ['berichte'] }); expect(JSON.stringify(K.MOTTEIL)).not.toMatch(/krank/i)
   })
   it('was nicht gelesen ist, wird gesagt und nie als Null gezeigt', async () => {

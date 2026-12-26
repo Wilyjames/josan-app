@@ -1,7 +1,7 @@
 // WILY · DIE SACHE, VON DER GERADE DIE REDE IST (S1, 26.12.2026) — aufgerufen von gespraech1226.js. PUR.
 // Eine Antwort zählt Dinge auf : Tankanfragen, Leistungsnachweise, Rechnungen, Vorschüsse, Anträge, Aufgaben, Pannen, Abweichungen. Wily merkt sich jede Zeile als Sache, mit Person, Ort, Tag und Nummer.
 // « gib sie frei », « der ist gut », « zeig mir den ältesten », « von wem ist die? », « gib ihm die Hälfte » meinen dann genau sie. Stehen mehrere da, fragt Wily welche. Jeder Auftrag wird eine Karte mit « Ja ».
-import { txt, klein } from "./handelnBueroHilfe.js";
+import { euroGesagt } from "../../lib/format.js"; import { txt, klein } from "./handelnBueroHilfe.js";
 const TAG = /(\d{2}\.\d{2}\.\d{4})/u, tagIn = (t) => (TAG.exec(t) || [])[1] || "", iso = (d) => (d ? d.split(".").reverse().join("-") : "9999"), einer = (l, t) => { const da = (l || []).filter((n) => t.includes(n)); return da.length === 1 ? da[0] : ""; };
 const ART = [
   ["tank", (g, t) => /^fuel-f1$/u.test(g.id) || (/tankanfrage/iu.test(g.kopfVon || g.kopf) && !!t.wer), (t) => t.wer && `die Tankanfrage von ${t.wer}`], ["rechnung", (g, t) => !!t.nr, (t) => `die Rechnung ${t.nr}`],
@@ -27,7 +27,7 @@ export function sache(k, l, { F, welche, z }) {
   // ja oder nein dazu
   const ja = R(`(?:(?:der|die|das|sie|er|es|den|ihn)\\s+)?(?:ist|sind|passt|passen|geht|gehen)?\\s*(?:so\\s+)?(?:gut|okay|ok|in ordnung|klar|richtig|genehmigt|frei|passt|angenommen)|(?:gib|geb)\\p{L}*\\s+${FW}(?:\\s+(?:bitte|mal|beide))*\\s+frei|(?:genehmig|akzeptier|bestätig|erlaub)\\p{L}*\\s+${FW}(?:\\s+(?:bitte|mal|beide))*|nimm\\s+${FW}(?:\\s+(?:bitte|mal))*\\s+an`).test(k), nein = R(`(?:(?:der|die|das|sie|er|es)\\s+)(?:ist|sind|geht|passt|stimmt)\\s+(?:so\\s+)?(?:nicht(?:\\s+(?:gut|okay|ok|in ordnung|richtig))?|falsch|schlecht)|(?:lehn|weis)\\p{L}*\\s+${FW}(?:\\s+(?:bitte|mal))*\\s+(?:ab|zurück)`).test(k), art = S[0].art;
   if ((ja || nein) && S.every((t) => t.art === art) && (ja ? JA : NEIN)[art]) return wahl((t) => (ja ? JA : NEIN)[art](t.name));
-  if ((m = R("(?:gib|zahl|genehmig)\\p{L}*\\s+(?:ihm|ihr|dem|der)\\s+(?:nur\\s+|aber nur\\s+)?(?:die\\s+hälfte|halb so viel|(\\d{1,4})(?:\\s*(?:euro|€))?)").exec(k)) && S.length === 1 && S[0].wer && S[0].betrag && art === "vorschuss") { const b = m[1] ? Number(m[1]) : Number(S[0].betrag.replace(/\./gu, "").replace(",", ".")) / 2; const eur = `${b.toLocaleString("de-DE", { minimumFractionDigits: b % 1 ? 2 : 0 })} Euro`, gib = `Gib ${S[0].wer} ${eur} Vorschuss`, W = [`Antrag ablehnen und ${eur} geben`, `${eur} zusätzlich, der Antrag bleibt offen`]; return welche(`Beantragt sind ${S[0].betrag} €. Wie soll ich ${eur} eintragen?`, W, (n) => (n === W[0] ? `Lehn den Vorschuss von ${S[0].wer} ab. Dann ${gib[0].toLowerCase()}${gib.slice(1)}` : gib)); }
+  if ((m = R("(?:gib|zahl|genehmig)\\p{L}*\\s+(?:ihm|ihr|dem|der)\\s+(?:nur\\s+|aber nur\\s+)?(?:die\\s+hälfte|halb so viel|(\\d{1,4})(?:\\s*(?:euro|€))?)").exec(k)) && S.length === 1 && S[0].wer && S[0].betrag && art === "vorschuss") { const b = m[1] ? Number(m[1]) : Number(S[0].betrag.replace(/\./gu, "").replace(",", ".")) / 2; const eur = `${b.toLocaleString("de-DE", { minimumFractionDigits: b % 1 ? 2 : 0 })} Euro`, gib = `Gib ${S[0].wer} ${eur} Vorschuss`, W = [`Antrag ablehnen und ${eur} geben`, `${eur} zusätzlich, der Antrag bleibt offen`]; return welche(`Beantragt sind ${euroGesagt(S[0].betrag, true)}. Wie soll ich ${eur} eintragen?`, W, (n) => (n === W[0] ? `Lehn den Vorschuss von ${S[0].wer} ab. Dann ${gib[0].toLowerCase()}${gib.slice(1)}` : gib)); }
   return null;
 }
 

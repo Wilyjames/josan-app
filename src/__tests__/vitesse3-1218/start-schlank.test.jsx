@@ -49,7 +49,7 @@ describe("perf:start_schlank_1218", () => {
     const lade2 = vi.fn(() => Promise.resolve());
     kraftstoffLeitstandVorladen(lade2); await Promise.resolve();
     expect(lade2).not.toHaveBeenCalled();
-    vi.advanceTimersByTime(SCHLANK_WARTE_MS + 50);
+    await vi.advanceTimersByTimeAsync(SCHLANK_WARTE_MS + 50);   // 26.12 (A5) : par la file de la première page (nachDerLage.js), un souffle après
     expect(lade2).toHaveBeenCalledTimes(1);
   });
 

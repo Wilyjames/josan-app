@@ -17,6 +17,7 @@
 //  Banc : __tests__/netz-wieder-lesen-1223.test.js
 // ============================================================
 import { schalterAn } from "../data/backendFlag.js";
+import { spaetNachlesen } from "./oeffnungVorab.js"; import { gelesenVersion } from "./storage.js";
 import { kanalZustand } from "./kanalstatus.js"; import { planAusGeraet } from "../data/repositories/planung.js";
 
 export const SCHALTER_NETZ_WIEDER_LESEN = "netz:wieder_lesen_1223";
@@ -58,6 +59,8 @@ export function geraeteKopienNachlesen(relesen, { fenster = typeof window === "u
   let timer = null;
   const los = () => { if (fenster.navigator && fenster.navigator.onLine === false) return; for (const tag of geraet()) relesen({ key: "plan:week:" + tag }); };
   const bald = () => { if (!timer) timer = setTimeout(() => { timer = null; los(); }, RUHE_MS); };
+  // A5 26.12 : das Bündel vom Tor war älter als 10 s (josan:oeffnung_spaet_1226) : was seitdem anders wurde, auf demselben Weg
+  const ab = spaetNachlesen(relesen, { kanalDa: () => (kanalZustand("app_state_rt") || {}).status === "SUBSCRIBED", gleich: (z) => { const g = gelesenVersion(z.key); return !!g && g.v != null && z.version != null && String(g.v) === String(z.version); } });
   fenster.addEventListener("online", bald); const uhr = setInterval(los, GERAET_NOCHMAL_MS);
-  return () => { fenster.removeEventListener("online", bald); clearInterval(uhr); if (timer) clearTimeout(timer); timer = null; };
+  return () => { ab(); fenster.removeEventListener("online", bald); clearInterval(uhr); if (timer) clearTimeout(timer); timer = null; };
 }

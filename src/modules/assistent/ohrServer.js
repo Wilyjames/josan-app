@@ -1,5 +1,5 @@
 // 25.12.2026 — FONCTIONS-2 (josan:ohr_server_1225) : mit Netz hört Wily auf unserem Server zu (Edge Function wily-hoeren → Cloudflare Workers AI) ;
-// ohne Netz, nach 3 s oder bei einem Fehler hört das Gerät wie bisher. Der Ton geht nur hinaus, wenn die Person es auf diesem Gerät erlaubt hat.
+// ohne Netz, zu spät (OHR_WARTET_MS) oder bei einem Fehler hört das Gerät wie bisher. Der Ton geht nur hinaus, wenn die Person es auf diesem Gerät erlaubt hat.
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { erlaubt, erlauben } from "../../lib/stimme/erlaubnis1225.js";
 import { SMART_SCHALTER, smartSchalterAn } from "../smart/schalter.js";
@@ -7,7 +7,9 @@ import { flussAn } from "../../lib/stimme/gespraech1225.js";
 import { befehl, mitKomma } from "../../lib/stimme/hausSprache.js";
 
 export const OHR_SERVER_SCHALTER = "josan:ohr_server_1225", OHR_SERVER_KEY = "josan:assistent:ohr_server", OHR_SERVER_NEIN = "josan:assistent:ohr_server_nein";
-export const OHR_FUNKTION = "wily-hoeren", OHR_WARTET_MS = 3000, OHR_ALLEIN_MS = 6000, HIER_ZUERST_MS = 400, OHR_MAX_S = 30, OHR_TAKT = 16000;
+//  Gemessen am echten Server (TEST, 26.12.2026, 28 Sätze) : Antwort nach 1,4 bis 6,5 s, in Frankfurt im Mittel 2,4 s. Mit 3 s ging jeder dritte Satz verloren, und nach zweien schwieg der Server eine Minute. Nur wer unsicher gehört wurde, wartet so lange.
+//  Allein (der Motor des Geräts ist noch nicht da) etwas länger als die Grenze der Funktion selbst (8 s).
+export const OHR_FUNKTION = "wily-hoeren", OHR_WARTET_MS = 5500, OHR_ALLEIN_MS = 8500, HIER_ZUERST_MS = 400, OHR_MAX_S = 30, OHR_TAKT = 16000;
 /** So lange steht der gehörte Satz im Feld, bevor er abgeht ; wer hineintippt, hält ihn an. */
 export const OHR_LESEN_MS = 1200;
 
@@ -17,9 +19,12 @@ export const ohrServerAn = () => schalterAn(OHR_SERVER_SCHALTER) && !smartSchalt
 export const ohrFrageOffen = (speicher) => ohrServerAn() && erlaubt(speicher, OHR_SERVER_KEY) !== true && erlaubt(speicher, OHR_SERVER_NEIN) !== true;
 export function ohrEntscheiden(speicher, ja) { erlauben(speicher, OHR_SERVER_NEIN, !ja); return erlauben(speicher, OHR_SERVER_KEY, ja); }
 
-let ausBis = 0, inFolge = 0;
+let ausBis = 0, inFolge = 0, voll = false;
 /** Nur für Bänke. */
-export const ohrZuruecksetzen = () => { ausBis = 0; inFolge = 0; ganz = false; };
+export const ohrZuruecksetzen = () => { ausBis = 0; inFolge = 0; ganz = false; voll = false; };
+/** Das Kontingent des Servers ist leer (429) : bis er wieder darf, hört nur das Gerät, und der Schirm sagt es. */
+export const ohrVoll = () => voll && Date.now() < ausBis;
+export const OHR_VOLL_SATZ = "Wily hört gerade nur auf diesem Gerät zu. Sprich bitte langsam und deutlich.";
 /** Darf und kann diese Aufnahme zum Server ? */
 export function ohrBereit(speicher, w = typeof window === "undefined" ? null : window) {
   return ohrServerAn() && erlaubt(speicher, OHR_SERVER_KEY) === true && Date.now() >= ausBis && !(w && w.navigator && w.navigator.onLine === false);
@@ -71,12 +76,12 @@ export async function ohrHoeren({ ton: alles, aufruf = standardAufruf, frist = O
   } catch { r = { error: { status: 0 } }; } finally { clearTimeout(uhr); }
   if (signal && signal.aborted) return null;   // das Gerät war sich sicher : keine Panne
   if (r && !r.error && r.data && typeof r.data.text === "string") {
-    inFolge = 0; const text = r.data.text.trim(), g = leier(text) ? -9 : typeof r.data.guete === "number" ? r.data.guete : null; zuletzt = { text, guete: g };
+    inFolge = 0; voll = false; const text = r.data.text.trim(), g = leier(text) ? -9 : typeof r.data.guete === "number" ? r.data.guete : null; zuletzt = { text, guete: g };
     return g !== null && g < GERATEN ? "" : text;   // geraten : aus Rauschen wurde « Ich bin krank » ; das hat niemand gesagt
   }
   const status = (r && r.error && (r.error.status || (r.error.context && r.error.context.status))) || 0;
   //  Nicht eingerichtet, kein Recht, Kontingent leer : zehn Minuten nicht mehr fragen. Zweimal hintereinander zu langsam : eine Minute.
-  inFolge += 1; if ([401, 403, 404, 429, 503].includes(status)) ausBis = Date.now() + 600_000; else if (inFolge >= 2) ausBis = Date.now() + 60_000;
+  voll = status === 429; inFolge += 1; if ([401, 403, 404, 429, 503].includes(status)) ausBis = Date.now() + 600_000; else if (inFolge >= 2) ausBis = Date.now() + 60_000;
   return null;
 }
 

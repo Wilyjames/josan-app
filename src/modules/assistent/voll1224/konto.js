@@ -1,6 +1,6 @@
 // S2, 24.12.2026 (ordre du Chef : Wily fait TOUS les ordres ; examen de Z0, profil Administrator) — DIE ZUGÄNGE DURCH DEN SATZ : sperren, wieder öffnen, Rolle geben oder nehmen, neues Passwort, Konto löschen.
 // La porte est celle de l'écran « Konto » (lib/adminTuer.js → admin-accounts), avec ses gardes : Administrator seul, jamais son propre compte, le serveur trace. Aucun mot de passe ne passe par Wily : la personne reçoit son lien.
-import { txt, klein, nein, maVon, abteilungIm } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { istAdmin, DROLE_LABEL } from "../../../lib/roles.js";
+import { txt, klein, nein, maVon, abteilungIm } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { rolleNeu, rolleWeg } from "./rolleWeg1226.js"; import { istAdmin, DROLE_LABEL } from "../../../lib/roles.js";
 
 export const KONTO_TUER = Object.freeze({ AKTIV: "kontoSperren", ROLLEN: "kontoRollen", LINK: "kontoPasswortLink", LOESCHEN: "kontoLoeschen" });
 const NUR = "Zugänge verwaltet nur der Administrator.", tuer = () => import("../../../lib/adminTuer.js"), label = (r) => DROLE_LABEL[r] || r;
@@ -20,14 +20,13 @@ async function sperrLesen(o) {
   return { zeilen: [...r.zeilen.filter((z) => z[0] !== "Zugang"), ["Danach", auf ? "offen" : "gesperrt"], ...(g && !new RegExp(klein(name).split(" ")[0], "iu").test(g) ? [["Grund", g]] : [])], offen: [auf ? "Die Person kann sich danach wieder anmelden." : "Die Person kann sich danach nicht mehr anmelden, auch nicht an Geräten, die sie schon benutzt. In der Personalakte und im Plan ändert sich nichts."],
     schritt: { porte: KONTO_TUER.AKTIV, args: { userId: k.id, email: txt(k.email), name, aktiv: auf, profil: o.kontext.drole }, text: auf ? `Den Zugang von ${name} wieder öffnen` : `Den Zugang von ${name} sperren` } };
 }
-const NIMM = /^(?:bitte\s+)?(?:nimm|entzieh|entfern|streich)\S*\b/iu;
 /** Die Rolle im Satz : ihr Name in der App, sonst das Wort der Abteilung. */
 export function rolleIm(satz, name = "") {
   const s = ` ${klein(satz).replace(new RegExp(klein(name).split(" ").filter(Boolean).join("|") || "$^", "gu"), " ")} `, l = Object.entries(DROLE_LABEL).filter(([, n]) => s.includes(klein(n))).sort((a, b) => b[1].length - a[1].length); if (l.length) return l[0][0];
   return /\b(?:chefs?|chefin|geschäftsleitung)\b/u.test(s) ? "chefin" : /\badmin/u.test(s) ? "master" : /\beinsatzleit/u.test(s) ? "einsatzleiter" : /\bteamleit/u.test(s) ? "teamleiter" : /\bprojektleit|\bprojektmanag/u.test(s) ? "projektmanager" : abteilungIm(s);
 }
 async function rolleLesen(o) {
-  const bsp = "Zum Beispiel: Gib Max Muster die Rolle Einsatzleiter. Oder: Nimm Max Muster die Rolle Fuhrpark", r = await kontoVon(o, bsp); if (!r.konto) return r; const { konto: k, name } = r, weg = NIMM.test(o.satz), rolle = rolleIm(o.satz, name), hat = rollenVon(k), dazu = /\b(?:auch|zusätzlich|dazu|noch|weiter)\b/iu.test(o.satz); if (!rolle) return { halt: `Welche Rolle? ${bsp}`, zeilen: r.zeilen };
+  const bsp = "Zum Beispiel: Gib Max Muster die Rolle Einsatzleiter. Oder: Nimm Max Muster die Rolle Fuhrpark", r = await kontoVon(o, bsp); if (!r.konto) return r; const { konto: k, name } = r, neu0 = rolleNeu(o.satz), weg = rolleWeg(o.satz), rolle = (neu0 && rolleIm(neu0, name)) || rolleIm(o.satz, name), hat = rollenVon(k), dazu = /\b(?:auch|zusätzlich|dazu|noch|weiter)\b/iu.test(o.satz); if (!rolle) return { halt: `Welche Rolle? ${bsp}`, zeilen: r.zeilen };
   const neu = weg ? hat.filter((x) => x !== rolle) : hat.includes(rolle) && !dazu ? [rolle] : dazu ? [...new Set([...hat, rolle])] : [rolle]; if (neu.join() === hat.join()) return { halt: weg ? `${name} hat die Rolle ${label(rolle)} nicht.` : `${name} hat diese Rolle schon.`, zeilen: r.zeilen }; if (!neu.length) return { halt: "Eine Rolle muss bleiben. Soll die Person gar nicht mehr hinein, sag: Sperr den Zugang.", zeilen: r.zeilen };
   return { zeilen: [...r.zeilen.filter((z) => !["Rolle", "Zugang"].includes(z[0])), ["Bisher", rollenWort(hat)], ["Danach", rollenWort(neu)]], offen: ["Das gilt ab der nächsten Anmeldung der Person. Verliert sie Rechte, bekommt sie Bescheid.", ...(neu.includes("master") || neu.includes("chefin") ? ["Diese Rolle sieht auch Löhne und Verträge."] : []), ...(hat.length ? [] : ["Zurück auf „Mitarbeiter“ stellst du das Konto nur unter „Konto“."])],
     schritt: { porte: KONTO_TUER.ROLLEN, args: { userId: k.id, email: txt(k.email), name, droles: neu, vorher: hat, profil: o.kontext.drole }, text: `${name}: Rolle ${rollenWort(neu)}` } };

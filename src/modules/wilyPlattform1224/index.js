@@ -9,11 +9,12 @@
 //  `Feld` est donné par l'hôte (son `AssistentFrage` chargé à la demande) : un seul chargement, celui d'hier, partagé avec le
 //  tiroir et le Wochenplan. Ce fichier reste petit — il voyage avec la coque.
 // ============================================================
-import { createElement, useEffect, useState } from "react";
+import { createElement, useEffect, useRef, useState } from "react";
 import { faul } from "../../components/FaulerBildschirm.jsx";
 import LadeWache from "../../components/LadeWache.jsx";
 import { ortAusAdresse } from "../../lib/navigation/adresse.js";
 import { TOR } from "../../lib/oeffnungVorab.js";
+import { lageZeigt, wilyKommt } from "../../lib/nachDerLage.js";
 import { startAnsicht } from "../../lib/roles.js";
 import { aufAkteur } from "../../lib/verlauf.js";
 import Warten from "./teile/Warten.jsx";
@@ -33,7 +34,7 @@ const bereiten = (Feld) => (lichtRufen(), laeuft) || (laeuft = Promise.all([Plat
 /** L'app s'ouvre sur un lien (« Link kopieren » et la ville : `/?ort=…` ; un code QR : `?mat=`, `?fz=`) : « Start », page d'accueil, n'est monté qu'un instant
  *  avant la page demandée — rien ne part pour lui, et sa nuit ne se montre pas. Un chemin seul n'est pas un lien : au démarrage il redevient l'accueil
  *  (lib/startAnsicht.js) ; l'adresse se lit donc au premier dessin, après lui, jamais au chargement de ce fichier. */
-const KURZ = 150;
+const KURZ = 150, FELD_BLICKE = 600;
 const anderswo = (ort) => { try { const q = new URLSearchParams(ort.search || ""), a = ortAusAdresse(ort); return q.has("mat") || q.has("fz") || (!!a && a.view !== "assistent"); } catch { return false; } };
 let link = null;
 
@@ -44,13 +45,23 @@ function WilyAn({ Feld, ...props }) {
     link = false; if (!nurKurz) return undefined;
     const uhr = setTimeout(() => bleibt(false), KURZ); return () => clearTimeout(uhr);
   }, [nurKurz]);
+  useState(() => { if (!da && !nurKurz) wilyKommt(); });   // dès le premier dessin, avant les effets de l'app : au rechargement elle est montée avant que wilyStartVorab ait lu les clés, et ce qui « attend Wily » partait devant lui (0,7 Mo, 6 s à 400 kbit/s)
+  const vorfeld = useRef(null); if (!vorfeld.current) vorfeld.current = { text: "", gesendet: false, fokus: false };   // ce que la personne écrit pendant que Wily arrive (Warten.jsx) ; parti avec cet écran, jamais gardé
   useEffect(() => { if (da || nurKurz) return undefined; let lebt = true; bereiten(Feld).then(() => { if (lebt) sag(true); }); return () => { lebt = false; }; }, [da, nurKurz, Feld]);
+  useEffect(() => {   // le vrai champ est à l'écran, pas seulement le cadre : la feuille entière (371 Ko) arrive encore entre les deux. Un champ qui ne vient pas (écran tombé) ne retient rien longtemps
+    if (!da) return undefined;
+    let uhr = 0, noch = FELD_BLICKE; const sehen = () => { if (document.getElementById("assistent-eingabe") || noch-- <= 0) lageZeigt(); else uhr = setTimeout(sehen, 100); };
+    sehen(); return () => clearTimeout(uhr);
+  }, [da]);
   if (nurKurz) return null;
-  return da ? createElement(Plattform, { Feld, ...props }) : createElement(LadeWache, { kompakt: true }, createElement(Warten));
+  return da ? createElement(Plattform, { Feld, vorfeld: vorfeld.current, ...props }) : createElement(LadeWache, { kompakt: true }, createElement(Warten, { vorfeld: vorfeld.current }));
 }
 
+/** Le reste de l'app attend la première page (lib/nachDerLage.js) : elle est là, ou la personne est partie ailleurs → il part. Sans la plateforme, l'écran d'hier compte dès qu'il est monté. */
 export function WilyTor({ Feld, ...props }) {
-  return wilyPlattformAn() ? createElement(WilyAn, { Feld, ...props }) : createElement(Feld, props);
+  const an = wilyPlattformAn();
+  useEffect(() => { if (!an) lageZeigt(); return lageZeigt; }, [an]);
+  return an ? createElement(WilyAn, { Feld, ...props }) : createElement(Feld, props);
 }
 
 /** « Start » est la première page de l'app (josan:wily_startseite_1224) : le cadre et le champ partent dès que la personne et les clés sont
@@ -64,7 +75,7 @@ export function wilyStartVorab(Feld, { karte = () => import("../../data/backendF
     try {
       await karte();
       if (getan || !wilyStartseiteAn() || startAnsicht(drole) !== "assistent" || alsLink || anderswo(ort())) return false;
-      getan = true; await los(); return true;
+      getan = true; wilyKommt(); await los(); return true;
     } catch { return false; }
   };
   akteur((a) => { pruefen(a && a.drole); });

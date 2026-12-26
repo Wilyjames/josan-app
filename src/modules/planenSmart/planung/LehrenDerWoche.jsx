@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { LEHREN_QK } from "../../../lib/erfahrung/lehren.js";
 import { lehrenRepository } from "../../../lib/erfahrung/repository.js";
-import { darfLehre } from "../../../lib/erfahrung/lehrenEigen1224.js"; import { frage } from "../../../lib/frage.js";
+import { darfLehre } from "../../../lib/erfahrung/lehrenEigen1224.js"; import { frage } from "../../../lib/frage.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { baustellenDerWoche, lektionenFuerLage } from "../../erfahrung/lageQuellen.js";
 import "./planungSmart.css";
 
@@ -22,7 +22,7 @@ export function LehrenDerWoche({ week }) {
   const q = useQuery({ queryKey: [...LEHREN_QK, "lage"], queryFn: () => lehrenRepository.liste(), staleTime: 30000 }, queryClient);
   const daten = q.isError ? null : q.data, l = useMemo(() => lehrenZeilen(lektionenFuerLage(daten, { baustellen: orte })), [daten, orte]);
   const darf = useMemo(() => { const ja = new Set((Array.isArray(daten) ? daten : []).filter((x) => darfLehre(x)).map((x) => x.id)); return (x) => (x.ids || [x.id]).every((id) => ja.has(id)); }, [daten]);
-  const machen = async (f) => { setLaeuft(true); try { await f(); } catch (e) { setStand({ wort: (e && e.message) || "Aktion fehlgeschlagen", fehler: true }); } finally { setLaeuft(false); } };
+  const machen = async (f) => { setLaeuft(true); try { await f(); } catch (e) { setStand({ wort: fehlerKlartext((e && e.message) || "Aktion fehlgeschlagen"), fehler: true }); } finally { setLaeuft(false); } };
   const schliessen = async (x) => {
     const a = await frage({ titel: tt("Lehre schließen — sie erscheint nicht mehr in der Vorbereitung"), okLabel: tt("Schließen"), eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true } }), grund = a && a.ok ? String(a.text || "").trim() : "";
     if (grund) await machen(async () => { const r = await alle(x.ids || [x.id], (id) => lehrenRepository.lehreSchliessen({ id, grund })); setStand({ wort: r.wort || "Lehre geschlossen", fehler: !!r.wort, ids: r.gut }); });

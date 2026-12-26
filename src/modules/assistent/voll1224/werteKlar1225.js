@@ -5,7 +5,7 @@
 //   · tagKommtMit : ein Leser hat den Satz neu geschrieben und den einen gesagten Tag vergessen oder « heute » daraus gemacht : der Tag kommt wieder hinein.
 //  Nie wird ein Tag erfunden : ohne Tag im Satz, mit zwei Tagen oder mit einem Zeitraum bleibt alles, wie es ist.
 // ============================================================
-import { nummerKlar } from "./selbstKorrektur.js";   // Z1 26.12 : « Kombi 3, nee 4 » bekam die Karte für Kombi 3
+import { waehlt } from "./waehlt1226.js"; import { nummerKlar } from "./selbstKorrektur.js";   // Z1 26.12 : « Kombi 3, nee 4 » bekam die Karte für Kombi 3
 import { euroGesagt } from "../../../lib/format.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { tagAusgesprochen } from "../../../lib/assistent/tagesFrage1225.js"; import { txt, alsMuster, namensWorte, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz, orteIm } from "../handelnBueroHilfe.js"; import { zahlwort } from "./klartextWorte.js"; import { tag as planTag } from "./planWorte.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { genannte } from "./kartenWache.js"; import { tageAusschreiben } from "./angaben1225.js";
 
 const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
@@ -75,10 +75,11 @@ const EINS = { ein: 1, eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, s
 const ORDNUNG = new RegExp(`(^|\\s)((?:am|ab|bis\\s+zum|zum|vom|seit\\s+dem|für\\s+den|den)\\s+)(?:(${Object.keys(EINS).join("|")})\\s?und\\s?(zwanzigsten|dreißigsten|dreissigsten)|(${Object.keys(ORD).join("|")}))(?=$|[\\s?!.,])(?!\\s+(?!(?:\\p{L}*(?:nuar|bruar|jänner|märz|april|mai|juni|juli|august|tember|tober|vember|zember))(?!\\p{L}))(?:\\p{Lu}|tag|mal|schicht|woche|stock|mann|baustelle|person|quartal|rechnung|mahnung|abschlag))`, "gu");
 /** Zwei Wörter, die zusammen das erste Wort einer Baustelle sind : « probe heim », « muster stadt ». */
 function ortGanz(s, welt) { const erste = new Map(orteIm(welt).map((o) => o.split(/[\s\-/]+/u)[0]).filter((x) => x && x.length >= 7).map((x) => [FLACH(x), x])); if (!erste.size) return s; let t = s; for (const m of s.matchAll(/(?=(?:^|[^\p{L}\d-])(\p{L}{3,})\s+(\p{L}{3,})(?![\p{L}\d]))/gu)) { const o = erste.get(FLACH(m[1] + m[2])); if (o) t = t.replace(`${m[1]} ${m[2]}`, o); } return t; }
+/** A4 26.12 : « von deinen drei Plänen nehmen wir den ersten » wählt einen Vorschlag, keinen Tag ; er wurde der 1. Januar. « für den dritten », « am dritten » bleiben Tage. */
 /** Die getrennten Wörter zusammen, die ausgeschriebene Ordnungszahl als Ziffer. */
 export function ganzeWoerter(s, welt = null) {
   let t = s; for (const [z, re] of GETRENNT) t = t.replace(re, (m, v) => v + z);
-  t = t.replace(FREI_TAG, (m, v, w) => `${v}${w}Freitag`).replace(TAG_UND_MONAT, (m, v, w, e, z, o, mo) => `${v}${w}${o ? ORD[klein(o)] : (/^zw/iu.test(z) ? 20 : 30) + EINS[klein(e)]}.${ORD[klein(mo)]}.`).replace(ORDNUNG, (m, v, w, e, z, o) => `${v}${w}${o ? ORD[o] : (/^zw/u.test(z) ? 20 : 30) + EINS[e]}.`); return welt ? ortGanz(t, welt) : t;
+  t = t.replace(FREI_TAG, (m, v, w) => `${v}${w}Freitag`).replace(TAG_UND_MONAT, (m, v, w, e, z, o, mo) => `${v}${w}${o ? ORD[klein(o)] : (/^zw/iu.test(z) ? 20 : 30) + EINS[klein(e)]}.${ORD[klein(mo)]}.`).replace(ORDNUNG, (m, v, w, e, z, o) => o && /^den\s/iu.test(w) && waehlt(s) ? m : `${v}${w}${o ? ORD[o] : (/^zw/u.test(z) ? 20 : 30) + EINS[e]}.`); return welt ? ortGanz(t, welt) : t;
 }
 const BRIEF = /^(?:bitte\s+)?(?:sag|schreib|schick|teil|informier|richte)\p{L}*(?!\p{L})(?!\s+(?:bei|beim)\s)/iu;   // « Schreib bei Bus 6 die Notiz » ist keine Nachricht
 /** Der Satz mit klarem Tag und klarem Wagen ; derselbe Satz, wenn nichts zu klären ist. */

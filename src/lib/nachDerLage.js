@@ -6,6 +6,7 @@
 //  darauf). Gezeigt = die Zahlen des Leitstands sind da (lageZeigt), oder ihr Kompass ist gelesen (Profile ohne Leitstand). Bleibt
 //  beides aus (Lesung gescheitert) : STEHT_MS nach ihrem Erscheinen, an schwacher Leitung doppelt so lange, wie sie bis dahin gebraucht hat ;
 //  mit festen 9 s kamen die 2,4 MB bei 400 kbit/s doch wieder mitten hinein (gemessen). Kommt die Lage gar nicht, geht es nach HOECHSTENS_MS trotzdem los : verschoben, nie weggelassen. Danach : sofort.
+//  26.12., echte Karte der Produktion : die erste Seite ist « Start » von Wily, nicht die Lage. Sie galt als « andere Adresse » : 5 MB liefen neben Wilys Code (2,4 MB) her, das Feld kam nach 258 s.
 //  Nicht weiter verschieben : fast jeder Schirm des Büros braucht geteilt-spaet. Gemessen (400 kbit/s) mit « erst, wenn der Mensch rollt » : der erste
 //  Tipp auf Unterkunft wartete 48 s statt 34 s.
 // ============================================================
@@ -29,10 +30,18 @@ export function nachDerLage(fn, { zuerst = false } = {}) {
   if (zuerst) reihe.unshift(fn); else reihe.push(fn); if (offen) weiter(); else if (!kappe) kappe = setTimeout(lageZeigt, HOECHSTENS_MS);
   return () => { const i = reihe.indexOf(fn); if (i >= 0) reihe.splice(i, 1); };
 }
-/** Die Seite öffnet auf der Lage (oder auf « / », das im Büro dorthin führt). Auf jeder anderen Adresse gibt es nichts abzuwarten. */
-export const lageKommt = () => { try { return /^\/(lage\/?)?$/.test(location.pathname); } catch { return true; } };
+/** Die Seite öffnet auf dem ersten Schirm des Büros : der Lage oder « Start » von Wily (josan:wily_startseite_1224 ; dort steht gleich /assistent in der Adresse), oder auf « / », das dorthin führt.
+ *  Auf jeder anderen Adresse gibt es nichts abzuwarten. Wilys Tor (wilyPlattform1224/index.js) meldet sich selbst mit lageZeigt, sobald sein Schirm steht oder verlassen wird. */
+export const lageKommt = () => { try { return /^\/((lage|assistent)\/?)?$/.test(location.pathname); } catch { return true; } };
 /** Dasselbe als Versprechen : `await ladenNachDerLage(() => import(…))`. */
-export const ladenNachDerLage = (laden) => new Promise((gut, schlecht) => { nachDerLage(() => Promise.resolve().then(laden).then(gut, schlecht)); });
+export const ladenNachDerLage = (laden, wie) => new Promise((gut, schlecht) => { nachDerLage(() => Promise.resolve().then(laden).then(gut, schlecht), wie); });
+/** Die erste Seite ist « Start » von Wily : sein Tor sagt es, noch bevor die App ihren ersten Schirm zeichnet (wilyStartVorab ; die Adresse sagt es erst danach). */
+let wily = false; export const wilyKommt = () => { wily = true; };
+export const wilyWartet = () => wily && !offen;
+/** Hintergrund, der seine eigene Reihe hat und lange laufen darf : `await wilySteht()`, dann weiter ; niemand in der Reihe hier wartet auf ihn. */
+export const wilySteht = () => (wilyWartet() ? ladenNachDerLage(() => null) : Promise.resolve());
+/** Was die Lage selbst braucht (die berechneten Fälle), « Start » von Wily aber erst, wenn er steht : dann als Erstes. Sonst sofort. */
+export const ladenNachWily = (laden) => (wilyWartet() ? ladenNachDerLage(laden, { zuerst: true }) : laden());
 /** Für einen Schirm : wahr, sobald die Lage steht. `laden` : der Code, der vorher geholt wird (so kommt ein Stück nach dem anderen). */
 export function useNachDerLage(laden = null, an = true, zuerst = false) {
   const [da, setDa] = useState(() => !an || offen);
@@ -44,4 +53,4 @@ export function NachDerLage({ children, laden = null, an = true, zuerst = false 
 /** Für die Lage selbst : `fertig`, sobald ihre Zahlen auf dem Schirm sind. */
 export function useLageSteht(fertig) { useEffect(() => { if (fertig) lageZeigt(); else lageSteht(); }, [fertig]); useEffect(() => () => lageZeigt(), []); }   // ein anderer Schirm ist offen : niemand wartet mehr auf sie
 /** Nur für Bänke. */
-export function _lageVergessen() { offen = false; laeuft = false; reihe.length = 0; clearTimeout(uhr); clearTimeout(kappe); uhr = kappe = 0; }
+export function _lageVergessen() { offen = false; wily = false; laeuft = false; reihe.length = 0; clearTimeout(uhr); clearTimeout(kappe); uhr = kappe = 0; }

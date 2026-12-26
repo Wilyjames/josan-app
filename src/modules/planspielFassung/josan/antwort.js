@@ -39,7 +39,7 @@ const fertig = (saetze, gesten = [], mehr = {}) => ({ sprache: 'de', art: 'antwo
 /** Le nom d'un Weg, comme la page l'écrit (seite/teile/a2-szene.js#titelO) : des personnes et des véhicules différents. */
 export function wegTitel(o) {
   const nf = L(o.wahl).filter((s) => s.fz && s.fz.art !== 'bleibt').length, p = L(o.p).length, f = L(o.f).length
-  return [p ? (p === 1 ? '1 Person springt ein' : p + ' Personen springen ein') : '', f ? (f === 1 ? '1 Fahrzeug wechselt' : f + ' Fahrzeuge wechseln') + (nf > f ? ` (in ${nf} Schichten)` : '') : ''].filter(Boolean).join(', ') || o.titel
+  return [p ? (p === 1 ? '1 Person könnte einspringen' : p + ' Personen könnten einspringen') : '', f ? (f === 1 ? '1 Fahrzeug würde wechseln' : f + ' Fahrzeuge würden wechseln') + (nf > f ? ` (in ${nf} Schichten)` : '') : ''].filter(Boolean).join(', ') || o.titel
 }
 /** « für 200 zulässig, noch zu bestätigen: kein Nachweis … » se contredit : la raison seule, jamais « zulässig » (COORD4, 23.12 ; la même règle que wochenVorschlag.js). */
 const ohneUrteil = (t) => String(t || '').replace(/^für [^,;]+ zulässig, noch zu bestätigen: /u, '').replace(/^(für [^,;]+) zulässig, /u, '$1 ').replace(/^zulässig, aber die Schicht/u, 'Die Schicht')

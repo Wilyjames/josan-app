@@ -17,13 +17,13 @@
 //
 // SOUS AUS (défaut) : la ligne d'avant, mot pour mot. Interrupteur `perf:start_nach_laden`
 // (src/lib/imLeerlauf.js, fiche docs/schalter/perf-start-nach-laden.md).
-import { ladenNachDerLage } from "./nachDerLage.js"; import { nachDemStart, perfStartAn } from "./imLeerlauf.js"; import { startSchlankAn, nachDerWelle } from "./startSchlank.jsx";   // VITESSE 3 (perf:start_schlank_1218)
+import { ladenNachDerLage, lageKommt } from "./nachDerLage.js"; import { nachDemStart, perfStartAn } from "./imLeerlauf.js"; import { startSchlankAn, nachDerWelle } from "./startSchlank.jsx";   // VITESSE 3 (perf:start_schlank_1218)
 
 let gestartet = false;
 export function kraftstoffLeitstandVorladen(lade = () => import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx")) {
   if (gestartet) return false;
   gestartet = true;
-  if (!perfStartAn() && startSchlankAn()) { nachDerWelle(() => { Promise.resolve(lade()).catch(() => {}); }); return true; }   // VITESSE 3 : après le démarrage (perf:start_nach_laden AN garde son chemin)
+  if (!perfStartAn() && startSchlankAn()) { nachDerWelle(() => { Promise.resolve(lageKommt() ? ladenNachDerLage(lade) : lade()).catch(() => {}); }); return true; }   // VITESSE 3 : après le démarrage (perf:start_nach_laden AN garde son chemin)
   if (!perfStartAn()) { Promise.resolve().then(lade).catch(() => {}); return true; }   // AUS : mot pour mot comme avant
   nachDemStart(() => { try { ladenNachDerLage(lade).catch(() => {}); } catch { /* un préchargement ne casse jamais l'app */ } });
   return true;

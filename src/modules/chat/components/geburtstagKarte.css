@@ -11,6 +11,7 @@
 .geb-knopf{min-height:44px;padding:0 var(--sp-4);border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:600;
   background:var(--akzent,goldenrod);color:white;box-shadow:0 var(--sp-1) var(--sp-3) calc(var(--sp-1) * -1) color-mix(in srgb,var(--akzent,goldenrod) 70%,transparent)}
 .geb-knopf:hover:not(:disabled){filter:brightness(1.06)}
+.maapp .geb-karte .geb-knopf{padding:0 var(--sp-4)}
 .geb-knopf[data-ok]{background:color-mix(in srgb,var(--st-ok,seagreen) 16%,var(--flaeche,white));color:var(--st-ok,seagreen);box-shadow:none;cursor:default}
 .geb-knopf:disabled:not([data-ok]){opacity:.6;cursor:progress}
 [data-theme=dark] .geb-karte{background:linear-gradient(135deg,color-mix(in srgb,var(--akzent,goldenrod) 22%,var(--flaeche,black)),color-mix(in srgb,hotpink 12%,var(--flaeche,black)) 55%,color-mix(in srgb,mediumpurple 16%,var(--flaeche,black)))}

@@ -1150,6 +1150,8 @@ const EIN_EURO_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // K7 (26.12) : Baustellen & Kunden sagt « nicht gelesen », wenn die Liste der Rechnungen gefallen ist, statt « noch nichts eingegangen »
+  ["tt(nichtAllesGeladen(\"state:rechnreg\")?\"nicht gelesen\":\"noch nichts eingegangen\")", "tt(\"noch nichts eingegangen\")"],
   // Zug 47 (25.12) : derselbe Wily in seiner Schublade und hinter der Stadt (fc620e482df, zwilling:wily_antwortet_1225, AUS) : <AssistentFrage> steht als `wily()` vor dem Rahmen, der Rahmen selbst ist Wort für Wort geblieben
   [" import { wilyStadtAn } from \"../modules/planspielFassung/josanStadt/wilyBruecke.js\";", ""],
   ["WilyStadt=faul(()=>import(\"../modules/planspielFassung/josanStadt/WilyStadt.jsx\")),", ""],

@@ -118,7 +118,7 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
   /** Die Öffnung, auf drei Wegen gleichzeitig : ihre Teile liegen sofort als « unterwegs » bereit, wer einen braucht, wartet mit. */
   async function buendel(u, o, wer) {
     // das Tor hat sie vielleicht schon losgeschickt, während der Code der App noch kam
-    const vor = vorabNehmen(jetzt()), seit = vor ? vor.seit : jetzt(), basis = String(u).slice(0, -BUENDEL.length); let wege = vor && vor.wege;
+    const vor = vorabNehmen(jetzt()), seit = vor && !vor.spaet ? vor.seit : jetzt(), basis = String(u).slice(0, -BUENDEL.length); let wege = vor && vor.wege;
     if (!vor) { let rufe; try { rufe = JSON.parse(o.body).p_rufe; } catch { return echt(u, o); } if (!Array.isArray(rufe)) return echt(u, o);
       wege = buendelWege(rufe).map((l) => ({ rufe: l, p: Promise.resolve(echt(u, { ...o, body: JSON.stringify({ p_rufe: l }) })).then(async (r) => ({ text: await r.text(), status: r.status })) })); }
     for (const w of wege) weg1(w, o, wer, seit, basis);
