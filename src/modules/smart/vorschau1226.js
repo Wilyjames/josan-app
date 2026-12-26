@@ -26,7 +26,7 @@ import { siehtAltAntrag } from "../antraege/logic.js";
 import { berlinJetzt, bisText, tagWort } from "../zwillingNeu/kern/zeit.js";
 import { HORIZONT } from "../../lib/smart/lage.js";
 import { DIMENSION, dimensionVonRegel } from "../../lib/smart/dimensionen.js";
-import { sachenVon, sachenZahl } from "./lageListe.js";
+import { gleicheEinmal, sachenVon, sachenZahl } from "./lageListe.js";
 
 export const VORSCHAU_1226 = "smart:vorschau_1226";
 export function vorschauAn() { try { return schalterAn(VORSCHAU_1226) === true; } catch { return false; } }
@@ -119,22 +119,20 @@ const rot = (e) => e.schwere === "rot" || e.dringend;
 
 /**
  *  Die Fächer der Vorschau : die gemeinsame Liste und was sonst noch kommt, jede Sache einmal.
+ *  EINE SACHE = EINE ZEILE, wie in der Liste ohne den Schalter (« Fehlende Rechnungen: 73 »), auch wenn ihre Fälle verschieden heißen ; gezählt wie der Satz oben (« Bei dir liegen 34 Sachen »).
+ *  Jeder Fall steht in dem Fach seines Tages : 8 Nachweise fehlen heute, 46 diese Woche, und die 46 gehören nicht unter « Heute ». Reicht eine Sache in zwei Fächer, zählt sie in beiden.
  *  Heute : die Reihenfolge der Liste (was am meisten eilt). Danach : Dringendes zuerst, dann der Tag, dann das Gewicht.
- *  Dieselbe Sache am selben Tag mit demselben Knopf (vierzigmal « Nachweis läuft ab ») ist EINE Zeile, die sich aufklappt ; die Zahl zählt jede Sache.
+ *  @returns je Fach { anzahl, mehrfach, zeilen: [{ id, eintraege, n }] }, dieselbe Form wie horizonteVon (lageListe.js)
  */
 export function vorschauFaecher(liste, kommt, jetzt) {
   const heute = berlinJetzt(jetzt).tag, aus = Object.fromEntries(Object.values(HORIZONT).map((h) => [h, []]));
-  // gezählt wie der Satz oben (« Bei dir liegen 34 Sachen ») : eine Sache mit vier Fällen ist eine. Jeder Fall steht in dem Fach seines Tages : 8 Nachweise fehlen heute, 46 diese Woche,
-  // und die 46 gehören nicht unter « Heute ». Reicht eine Sache in zwei Fächer, zählt sie in beiden.
-  const zahl = {}; for (const x of [...sachenVon(liste || {}), ...kommtSachen(kommt)]) { const je = new Map(); for (const e of x.eintraege) { const h = fach(e.tag, heute); je.set(h, [...(je.get(h) || []), e]); }
-    for (const [h, l] of je) { aus[h].push(...l); (zahl[h] ||= []).push(je.size === 1 ? x : { ...x, n: Math.min(x.n, l.length), mehrfach: true }); } }
-  for (const h of [HORIZONT.WOCHE, HORIZONT.MONAT, HORIZONT.SPAETER]) aus[h] = aus[h].map((e, i) => [e, i]).sort(([a, i], [b, j]) => rot(b) - rot(a) || s(a.tag || "9").localeCompare(s(b.tag || "9")) || (b.rang || 0) - (a.rang || 0) || i - j).map(([e]) => e);
-  return Object.fromEntries(Object.entries(aus).map(([h, l]) => [h, { anzahl: sachenZahl(zahl[h]), mehrfach: L(zahl[h]).some((x) => x.mehrfach), zeilen: zusammen(l) }]));
-}
-/** Ab drei gleichen Sachen : eine Zeile mit ihren Gliedern, am Platz der ersten. */
-function zusammen(l) {
-  const g = new Map(); for (const e of l) { const k = e.kommt ? e.id : [e.regel, e.zustand, e.was, e.geste, e.ziel && e.ziel.view, rot(e)].map(s).join("|"); g.set(k, [...(g.get(k) || []), e]); }
-  return [...g.values()].flatMap((x) => (x.length < 3 ? x : [{ ...x[0], id: `gruppe:${x[0].id}`, glieder: x }]));
+  for (const x of [...sachenVon(liste || {}), ...kommtSachen(kommt)]) {
+    const je = new Map(); for (const e of x.eintraege) { const h = fach(e.tag, heute); je.set(h, [...(je.get(h) || []), e]); }
+    for (const [h, l] of je) aus[h].push(je.size === 1 ? x : { ...x, id: l[0].id, eintraege: l, n: Math.min(x.n, l.length), mehrfach: true });
+  }
+  const kopf = (x) => ({ rot: x.eintraege.some(rot), tag: ersterTag(x) || "9", rang: Math.max(...x.eintraege.map((e) => e.rang || 0)) });
+  for (const h of [HORIZONT.WOCHE, HORIZONT.MONAT, HORIZONT.SPAETER]) aus[h] = aus[h].map((x, i) => [x, kopf(x), i]).sort(([, a, i], [, b, j]) => b.rot - a.rot || a.tag.localeCompare(b.tag) || b.rang - a.rang || i - j).map(([x]) => x);
+  return Object.fromEntries(Object.entries(aus).map(([h, l]) => [h, { anzahl: sachenZahl(l), mehrfach: l.some((x) => x.mehrfach), zeilen: gleicheEinmal(l) }]));
 }
 /** « bis Fr 01.01.2027 » : was « Diese Woche » und « Dieser Monat » meinen. */
 export const fensterText = (h, jetzt) => { const heute = berlinJetzt(jetzt).tag, bis = h === HORIZONT.WOCHE ? WOCHE_BIS : h === HORIZONT.MONAT ? MONAT_BIS : null; return bis === null ? "" : `${tagWort(berlinTagPlus(heute, h === HORIZONT.WOCHE ? 1 : WOCHE_BIS + 1))} bis ${tagWort(berlinTagPlus(heute, bis))}`; };

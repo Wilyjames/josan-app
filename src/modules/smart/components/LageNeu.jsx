@@ -17,7 +17,7 @@ import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwill
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dimensionenVon, faelleIn, horizonteVon, lageSatz, lageStart, orteText, radarFehlt, radarNeuAn, sachenZahl, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
-import Vorschau from "./Vorschau1226.jsx"; import { useKommt, vorschauOeffnen } from "../useKommt1226.js"; import { vorschauAn, vorschauDimension } from "../vorschau1226.js"; import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import LageAngekuendigt from "./LageAngekuendigt.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
+import Vorschau from "./Vorschau1226.jsx"; import { sammelTitel, wasMitZahl } from "../sammelTitel1226.js"; import { useKommt, vorschauOeffnen } from "../useKommt1226.js"; import { vorschauAn, vorschauDimension } from "../vorschau1226.js"; import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import LageAngekuendigt from "./LageAngekuendigt.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
 
 const THEMEN = 4, REIHEN = 5, GLEICH = 2;
 const HORIZONTE = [[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"], [HORIZONT.MONAT, "Dieser Monat"]];
@@ -72,16 +72,7 @@ const hierGeste = (x) => (x.ziel && x.ziel.view === "lage" && x.geste === "Zur L
 /** Ce que Josan sait faire de cette chose, quand « Josan macht es » (JosanTat.jsx) n'y a pas déjà sa touche : un second bouton dans sa feuille ; il ouvre Josan, la carte y attend le « Ja ». */
 const mitJosan = (x, profil, onAssistent) => { const a = onAssistent && profil && !x.auch && !tatVon(x, profil) ? auftragFuer(profil, x) : null; return a ? { ...x, auch: [{ geste: `Wily: ${tt(a.wort)}`, tun: () => { auftragLegen(a); onAssistent(); } }] } : x; };
 const inDerLage = (l, onAssistent) => ({ ...l, ...Object.fromEntries(["eintraege", "vorn", "karten", "gruppen", "andere"].map((k) => [k, l[k] && l[k].map((x) => (k === "gruppen" ? hierGeste(x) : mitJosan(hierGeste(x), l.profil, onAssistent)))])) });
-// « 6 Leistungsnachweise … (7) » : le titre porte déjà son nombre, un second à côté se lisait comme une erreur (CSS-BUERO, 26.12)
-const wasMitZahl = (e) => `${tt(e.was)}${e.anzahl > 1 && !e.kommt && !/\d/.test(e.was) ? ` (${e.anzahl})` : ""}`;
 const fest = (x) => (x ? String(tt(x)).replace(/ /g, "\u00a0") : null);   // « Mo 28.12.2026 » reste d'un bloc, la ligne passe avant
-/** Un titre pour plusieurs faits : leur état commun, leur phrase commune, sinon le thème de la liste. */
-function sammelTitel(x, liste) {
-  const e = x.eintraege[0], n = x.eintraege.reduce((z, y) => z + sachen(y), 0), gleich = (f) => x.eintraege.every((y) => f(y) === f(e)), satz = gleich((y) => y.zustand) ? gruppenSatz(e.regel, e.zustand, n) : null;
-  if (satz) return tt(satz);
-  const g = (liste.gruppen || []).find((y) => y.regel === e.regel);
-  return g && !gleich((y) => y.was) ? `${tt(g.thema)}: ${n}` : `${n} × ${tt(e.was)}`;
-}
 /** Une chose en une ligne : toute la ligne est le bouton. */
 /** `profil` : seulement dans le Kompass ; la ligne dit alors qui, jusqu'à quand et quand elle est finie (A6, 26.12). */
 function Reihe({ e, n = 1, titel = null, was = true, oeffnen, profil = null }) {
