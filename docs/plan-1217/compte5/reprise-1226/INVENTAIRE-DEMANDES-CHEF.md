@@ -102,6 +102,36 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 |---|---|---|---|
 | ✅ | Prompt de reprise, passé de toutes les fenêtres, demandes, clés, canal | 205 à 211 | fait ; le nouveau COORD a pris la main à 13:27 |
 
+## Qui fait quoi, et avec quel train (nouveau COORD, 26.12., 14:05)
+Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi également urgemment en production. » Rien n'attend un gros train : chaque lot part dès qu'il est vert.
+
+| | Demande | Fenêtre | Part avec |
+|---|---|---|---|
+| ❌ | Poste de pilotage | JUMEAU-3 réunit A, B, C, E, G ; JUMEAU-1 D ; JUMEAU-2 F ; SMART-2 nombres ; SMART-3 instruments ; CSS-BUERO aspect ; LOTS-VILLE sha final | 69 |
+| ❌ | Animation continue | LOTS-VILLE (bba7a2ce63b), JUMEAU-1 mesure ; COORD clé au TEST, le Chef regarde | 69, clé après son regard |
+| ❌ | Animation : événements réels | JUMEAU-1, LOTS-VILLE | avec le film |
+| ❌ | Sept dimensions | SMART-1 Assistent, FONCTIONS-1 Erfahrung (déjà dans le 67), JUMEAU-2 Kette, A6 Kompass, SMART-2 Zwilling, K7 Vorschau, Z4 Radar ; CSS-BUERO réunit | prêtes : 68 ou 69 ; le reste dès que vert |
+| ❌ | Entraîner Wily, 95 % | FONCTIONS-1 entraîne ; Z0 juge ; S1 et MA-1 suites ; A1 et Z1 examens | dès que meilleur que l'élève en ligne |
+| ❌ | Moteur de Wily | S5 une seule voie ; Z0 lecteur ; Z2 vitesse ; S2 vérité | 67 |
+| 🟡 | Neuf moteurs précis et calibrés | LOTS-VILLE ; SMART-3 contrôle | 68 |
+| 🟡 | Un bouton pour chaque problème | SMART-3 | dès que vert |
+| 🟡 | Ville moins encombrée | JUMEAU-1 (partie D) | 69 |
+| 🟡 | Fautes du Zwilling | LOTS-VILLE dd00a3f7001 | 68 |
+| 🟡 | Smart et Wily dans le Zwilling, concepts à 100 % | SMART-1 (`CONCEPTS-100-1225.md`) | dès que vert |
+| 🟡 | « Vorschlag » visible dans la ville | LOTS-VILLE | 68 |
+| 🟡 | « Nicht gelesen » : lire vraiment | K7 (`fehler:lese_tuer_1226`) ; SMART-2 | 67 |
+| 🟡 | Wily : tous les Aufträge, toutes les questions | A1 (`FEHLT-1225.md`) ; A4 ses modules | 67, puis dès que vert |
+| 🟡 | Micro, conversation fluide | FONCTIONS-2, vrai serveur au TEST | 67 |
+| 🟡 | CSS premium partout | CSS-BUERO | écran par écran |
+| 🟡 | Audit du serveur | Z1 ; K7 et COORD nettoyage 23:30 | ce soir |
+| 🟡 | Réseau faible | A5 ; Z3 réseau coupé | dès que vert |
+| 🟡 | Clés allumées (9 restantes) | COORD, avec le lot de chacune | 67 à 69 |
+| 🟡 | Aucun lot oublié | LOTS-RESTES, recompte après chaque train | 67 |
+| ✅ à relire | Écrans remis | A4 (`ECRANS-REVENIR-1225.md`) contre le 66 | |
+| ✅ à relire | Fonctions sans écran | MA-3 (`CODES-SANS-ECRAN-1225.md`) contre le 66 | |
+
+66b = deux fautes en ligne (accident, rappel TÜV) ; 67 = Wily et Lage ; 68 = la ville ; 69 = poste de pilotage.
+
 ## Ses consignes permanentes (elles ne se terminent pas)
 | Consigne | Messages |
 |---|---|
