@@ -1,0 +1,81 @@
+einsatzleiter	weg	Wer arbeitet am Montag in Testdorf?	zeig mir das im Zwilling	zwilling:oeffnen:das	Testdorf BÜ am Montag, 28.12.2026, im Zwilling öffnen
+einsatzleiter	weg	Wer arbeitet am Montag in Testdorf?	kann man des au in der stadt anschaun	zwilling:oeffnen:das	Testdorf BÜ am Montag, 28.12.2026, im Zwilling öffnen
+einsatzleiter	weg	Wer fehlt am Mittwoch?	un wie sieht dat im zwilling aus	zwilling:oeffnen:das	Den Mittwoch, 30.12.2026, im Zwilling öffnen
+fuhrpark	weg	Wo ist Kombi 3?	mach den mal im zwilling auf	zwilling:oeffnen:das	Kombi 3 im Zwilling öffnen
+unterkunft	weg	Wer schläft im Haus Übungsblick?	spring damit rüber in den Zwilling	zwilling:oeffnen:das	Haus Übungsblick im Zwilling öffnen
+chefin	weg	Welche Rechnungen von Kunde Zwei sind überfällig?	im zwilling nachschauen bitte	zwilling:oeffnen:das	Kunde Zwei im Zwilling öffnen
+qm	weg	Welche Abweichungen sind offen in Probeheim?	ich will das im zwilling sehen	zwilling:oeffnen:das	Probeheim Strecke im Zwilling öffnen
+master	weg	Wie steht es um Projekt Übung Eins?	auf ins digitale abbild damit	zwilling:oeffnen:das	Projekt Übung Eins im Zwilling öffnen
+einsatzleiter	weg		öffne Modellingen im Zwilling	zwilling:oeffnen:name	Modellingen Hbf im Zwilling öffnen
+fuhrpark	weg		wo steht Bus 6 grad, zeig ma im zwilling	zwilling:oeffnen:name	Bus 6 im Zwilling öffnen
+einsatzleiter	weg		Zwilling Übungstal am Freitag	zwilling:oeffnen:name	Übungstal Tunnel am Freitag, 25.12.2026, im Zwilling öffnen
+teamleiter	weg		zeich mir den enno im zwilling	zwilling:oeffnen:name	Enno Sandmark im Zwilling öffnen
+chefin	weg		ich möcht Beispielhausen in der Stadt angucken	zwilling:oeffnen:name	Beispielhausen Bf im Zwilling öffnen
+unterkunft	weg		bring mich im zwilling zur pension probe	zwilling:oeffnen:name	Pension Probe im Zwilling öffnen
+material	weg		wo liegen die absperrgitter, im zwilling zeigen	zwilling:oeffnen:name	Absperrgitter im Zwilling öffnen
+master	weg		mach den zwilling auf	zwilling:oeffnen:nichts	Den Zwilling öffnen
+chefin	weg		ich will in die stadt	zwilling:oeffnen:nichts	Den Zwilling öffnen
+einsatzleiter	weg		zwillig bitte	zwilling:oeffnen:nichts	Den Zwilling öffnen
+einsatzleiter	weg	Wer ist am Dienstag frei?	gib das an smart weiter	smart:oeffnen:das	Den Dienstag, 29.12.2026, in Smart öffnen
+einsatzleiter	weg	Wer kann am Sonntag für Sverre einspringen?	lass des den smart ausrechnen	smart:oeffnen:das	Ersatz für Sverre Morgental am Sonntag, 27.12.2026, in Smart öffnen
+einsatzleiter	weg	Wie viele Leute fehlen in KW 1?	schau dir des in smart genauer an	smart:oeffnen:das	KW 1 in Smart öffnen
+chefin	weg	Lohnt sich die Baustelle Testdorf?	mehr davon in smart	smart:oeffnen:das	Testdorf BÜ in Smart öffnen
+fahrgemeinschaft	weg	Wer fährt am Montag nach Übungstal?	damit nach smart	smart:oeffnen:das	Übungstal Tunnel am Montag, 28.12.2026, in Smart öffnen
+projektmanager	weg	Wie weit ist Projekt Übung Drei?	kannste mir das bei smart aufmachen	smart:oeffnen:das	Projekt Übung Drei in Smart öffnen
+einsatzleiter	weg		zeig Testdorf in Smart	smart:oeffnen:name	Testdorf BÜ in Smart öffnen
+einsatzleiter	weg		smart für nächste woche aufmachen	smart:oeffnen:name	KW 53 in Smart öffnen
+teamleiter	weg		was sagt smart zum linus	smart:oeffnen:name	Linus Tannreich in Smart öffnen
+chefin	weg		geh mit probeheim ins smart	smart:oeffnen:name	Probeheim Strecke in Smart öffnen
+einsatzleiter	weg		den freitag möcht i im smart durchgehn	smart:oeffnen:name	Freitag, 25.12.2026, in Smart öffnen
+einsatzleiter	weg		smart öffnen	smart:oeffnen:nichts	Smart öffnen
+master	weg		bring mich zu smart	smart:oeffnen:nichts	Smart öffnen
+statistiker	weg		wo find ich smart, mach auf	smart:oeffnen:nichts	Smart öffnen
+einsatzleiter	weg	Wer arbeitet am Montag in Testdorf?	schreib das ins Team	team:schreiben:das	Diese Antwort als Nachricht im Team vorbereiten, noch nicht senden
+einsatzleiter	weg	Um wie viel Uhr geht es am Montag in Modellingen los?	stell des mal in die gruppe	team:schreiben:das	Diese Antwort als Nachricht im Team vorbereiten, noch nicht senden
+fuhrpark	weg	Warum steht Bus 5 in der Werkstatt?	gib das im team durch	team:schreiben:das	Diese Antwort als Nachricht im Team vorbereiten, noch nicht senden
+chefin	weg	Wer ist heute krank?	leit das dem Arvid im Team weiter	team:schreiben:das	Diese Antwort als Nachricht an Arvid Brachfeld im Team vorbereiten, noch nicht senden
+qm	weg	Welche Abweichungen sind offen in Probeheim?	dit muss in den chat vom team	team:schreiben:das	Diese Antwort als Nachricht im Team vorbereiten, noch nicht senden
+verwaltung	weg	Welche Unterlagen fehlen bei Elif?	schick ihr das übers Team	team:schreiben:das	Diese Antwort als Nachricht an Elif Übungsberg im Team vorbereiten, noch nicht senden
+material	weg	Wie viele Helme sind noch da?	häng das in die unterhaltung mit bruno	team:schreiben:das	Diese Antwort als Nachricht an Bruno Probst-Probe im Team vorbereiten, noch nicht senden
+teamleiter	weg	Wer aus meinem Team ist morgen da?	mach des im team auf	team:oeffnen:das	Das Team zu dieser Sache öffnen
+einsatzleiter	weg	Wo arbeitet Dario am Montag?	geh mit ihm ins team	team:oeffnen:das	Die Unterhaltung mit Dario Beispiel im Team öffnen
+lohn	weg	Wie viele Stunden hat Bruno im Dezember?	öffne sein gespräch im team	team:oeffnen:das	Die Unterhaltung mit Bruno Probst-Probe im Team öffnen
+fuhrpark	weg	Wer fährt Kombi 4?	zum team chat mit dem	team:oeffnen:das	Die Unterhaltung mit dieser Person im Team öffnen
+einsatzleiter	weg		öffne im Team den Chat mit Cleo	team:oeffnen:name	Die Unterhaltung mit Cleo Musterfeld im Team öffnen
+teamleiter	weg		was hat der joris im team geschrieben, mach auf	team:oeffnen:name	Die Unterhaltung mit Joris Fernbach im Team öffnen
+chefin	weg		team gruppe testdorf aufmachen	team:oeffnen:name	Die Gruppe Testdorf im Team öffnen
+verwaltung	weg		ich will im team zur alba	team:oeffnen:name	Die Unterhaltung mit Alba Testmann im Team öffnen
+master	weg		team öffnen	team:oeffnen:nichts	Team öffnen
+lohn	weg		bring mi ins team nüber	team:oeffnen:nichts	Team öffnen
+qm	weg		zum chat	team:oeffnen:nichts	Team öffnen
+mitarbeiter	weg		mach team auf	team:oeffnen:nichts	Team öffnen
+mitarbeiter	weg		zeig mir meinen chat mit bruno	team:oeffnen:name	Die Unterhaltung mit Bruno Probst-Probe im Team öffnen
+einsatzleiter	nein		wer ist morgen im team von Falk	-	Wer morgen mit Falk arbeitet: eine Frage, kein Öffnen
+einsatzleiter	nein		Setz Linus ins Team Testdorf am Montag	-	Linus Tannreich am Montag, 28.12.2026, in Testdorf BÜ einsetzen
+teamleiter	nein		wie viele leute sind in meinem team	-	Zahl der Leute im eigenen Team
+teamleiter	nein		mein team braucht am freitag noch einen sakra	-	Am Freitag, 25.12.2026, fehlt im Team ein Sakra: Bedarf melden
+chefin	nein		wer war heute im Team am besten	-	Eine Frage über Leute, kein Öffnen
+einsatzleiter	nein		Schreib Enno, dass er morgen um sechs da sein soll	-	Nachricht an Enno Sandmark: morgen um 06:00 Uhr da sein
+einsatzleiter	nein		Schreib allen in Testdorf: Treffpunkt ist das Nordtor	-	Nachricht an alle in Testdorf BÜ: Treffpunkt ist das Nordtor
+verwaltung	nein		hat der Bruno einen Zwillingsbruder bei uns	-	Eine Frage zu einer Person, der Zwilling ist nicht gemeint
+verwaltung	nein		Elif hat Zwillinge bekommen, zwei Tage Sonderurlaub ab Montag	-	Sonderurlaub für Elif Übungsberg ab Montag, 28.12.2026, zwei Tage
+unterkunft	nein		gibts in der stadt noch ein hotel	-	Eine Frage nach einer Unterkunft, die Stadt ist wörtlich gemeint
+fahrgemeinschaft	nein		wer fährt am Montag durch die Stadt	-	Eine Frage nach Fahrten, die Stadt ist wörtlich gemeint
+fuhrpark	nein		haben wir einen Smart im Fuhrpark	-	Eine Frage nach einem Auto der Marke Smart
+fuhrpark	nein		der smart muss zum tüv	-	Ein Auto der Marke Smart muss zum TÜV
+master	nein		warum hat Smart gestern den Bruno vorgeschlagen	-	Den Grund für einen Vorschlag nennen, nicht öffnen
+chefin	nein		wie genau rechnet der Zwilling	-	Erklären, wie der Zwilling rechnet, nicht öffnen
+chefin	nein		was hat der zwilling heute nacht gemacht	-	Sagen, was der Zwilling in der Nacht getan hat
+master	nein		stell den Zwilling auf Vorschlag	-	Die Einstellung des Zwillings ändern
+einsatzleiter	nein		zeig mir den Plan von Montag	-	Den Wochenplan vom Montag, 28.12.2026, zeigen
+einsatzleiter	nein		mach die Schicht am Montag in Modellingen auf	-	Die Schicht am Montag, 28.12.2026, in Modellingen Hbf öffnen
+material	nein		mach das lager in Musterstadt auf	-	Das Lager öffnen, keine der vier Apps
+qm	nein		schreib das ins Bautagebuch: Zaun steht wieder	-	Eintrag im Bautagebuch: Zaun steht wieder
+lnb	nein		schick das dem Kunden	-	Den Leistungsnachweis an den Kunden schicken, nicht ins Team
+teamleiter	nein		heute gute arbeit vom ganzen team	-	Ein Lob, kein Öffnen
+mitarbeiter	nein		wer ist morgen in meinem team	-	Wer morgen mit Enno Sandmark arbeitet
+mitarbeiter	nein		schreib dem büro ich komm später	-	Nachricht an das Büro: Enno Sandmark kommt später
+mitarbeiter	nein		is der smart frei morgen	-	Ist das Auto Smart morgen frei
+lohn	nein		team testdorf stunden dezember	-	Die Stunden der Leute in Testdorf BÜ im Dezember 2026
+statistiker	nein		vergleich team testdorf mit team modellingen	-	Zwei Baustellen vergleichen
+einsatzleiter	nein		lade Tilda ins Team ein	-	Tilda zur App oder ins Team einladen: ein Auftrag, kein Öffnen
