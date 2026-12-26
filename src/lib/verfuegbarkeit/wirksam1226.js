@@ -21,8 +21,9 @@ export function werDaSetzen(x) {
   if (!objekt(x) || !Array.isArray(x.zeilen)) { if (!STAND) return false; STAND = null; return melden(); }
   let zeilen = x.zeilen, geprueft = L(x.geprueft);
   if (STAND && ISO.test(x.von || "") && ISO.test(x.bis || "")) {
-    const drin = (w) => w >= x.von && w <= x.bis, neu = new Set(zeilen.map(ort));   // das letzte « weg » von vorher kommt immer mit: ein zurückgenommenes darf nicht stehen bleiben
-    zeilen = [...STAND.zeilen.filter((z) => !drin(txt(z.woche)) && !neu.has(ort(z)) && !(txt(z.woche) < x.von && z.stand === "weg")), ...zeilen]; geprueft = [...STAND.geprueft.filter((g) => !drin(txt(g && g.woche).slice(0, 10))), ...geprueft];
+    const drin = (w) => w >= x.von && w <= x.bis, neu = new Set(zeilen.map(ort)), letzte = new Map(); for (const z of STAND.zeilen) { const id = txt(z && z.ma_id), w = txt(z && z.woche); if (w < x.von && !(letzte.get(id) > w)) letzte.set(id, w); }
+    // das letzte « weg » von vorher kommt immer mit: ein zurückgenommenes darf nicht stehen bleiben. Steht danach schon etwas Neueres (« wieder da »), hat der Server es nur deshalb nicht geschickt: dann bleibt es (SMART-2)
+    zeilen = [...STAND.zeilen.filter((z) => !drin(txt(z.woche)) && !neu.has(ort(z)) && !(z.stand === "weg" && txt(z.woche) < x.von && letzte.get(txt(z.ma_id)) === txt(z.woche))), ...zeilen]; geprueft = [...STAND.geprueft.filter((g) => !drin(txt(g && g.woche).slice(0, 10))), ...geprueft];
   }
   if (STAND && gleich(STAND.zeilen, zeilen) && gleich(STAND.geprueft, geprueft)) return false;   // dasselbe noch einmal gelesen: niemand rechnet neu
   STAND = { zeilen, geprueft, je: null }; return melden();
