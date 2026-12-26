@@ -31,6 +31,8 @@
   let schweigt = 0; const ersatz = r => { if (auto) return; if (schweigt === 2) return r.api.alterSetzen(); if (!schweigt) { schweigt = 1; setTimeout(() => { schweigt = 2; if (!auto && jetzt) jetzt.api.alterSetzen(); }, 5000); } };
   /* Der Tausch in kurzen Schritten: Ansicht holen, neu hinstellen (jedes Stück der Seite für sich: MAL.teile in teile/c2-malen.js), vergleichen, umschalten. Dazwischen ist der Faden frei.
      Fasst jemand die alte Seite währenddessen an, gilt die geholte Ansicht nicht mehr: Dann beginnt der Tausch später von vorn, und nichts geht verloren. */
+  /* erst ein Bild der sichtbaren Stadt, dann der nächste Schritt ; malt der Browser gerade nicht (Fenster verdeckt), geht es trotzdem weiter */
+  const nachBild = f => { let n = 0; const g = () => { if (!n++) setTimeout(f, 0); }; requestAnimationFrame(g); setTimeout(g, 60); };
   let tauscht = 0;
   function tausche() {
     if (tauscht) return; const a = jetzt, n = neu; let sicht = null, war = null, rest = null;
@@ -40,7 +42,7 @@
     const l = [holen, hin, neues, () => um(a, n, sicht)];
     if (!a) { l.length = 0; hin(); l.splice(0).forEach(f => f()); neues(); return um(a, n, sicht); }
     const marke = window.PSBUEHNE.beruehrt, gilt = () => neu === n && jetzt === a && window.PSBUEHNE.beruehrt === marke && (zwang || !a.api.frei());
-    const geh = () => { if (!gilt()) { tauscht = 0; return schau(); } const f = l.shift(); if (!l.length) tauscht = 0; f(); if (l.length) setTimeout(geh, 0); };
+    const geh = () => { if (!gilt()) { tauscht = 0; return schau(); } const f = l.shift(); if (!l.length) tauscht = 0; f(); if (l.length) nachBild(geh); };
     tauscht = 1; geh();
   }
   function um(a, n, sicht) {
