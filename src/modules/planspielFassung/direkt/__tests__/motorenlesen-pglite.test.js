@@ -15,7 +15,9 @@ const als = async (k, rolle = 'authenticated') => {
 beforeAll(async () => {
   W = await weltAufbauen(); await W.exec(MIG)
   await q(`insert into public.app_config (key, value) values ('read_from', '{"zwilling:regler_1213":"an"}'::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value`)
-  await W.exec(`delete from public.zwilling_fakten;
+  // les réglages que les migrations du 24 et du 25.12 déposent (avec leur trace) ne sont pas ceux de l'essai
+  await W.exec(`set session_replication_role = replica; delete from public.zwilling_regler_verlauf; set session_replication_role = origin;
+    delete from public.zwilling_fakten;
     insert into public.zwilling_auftraege (schluessel, geste, stufe, status, erstellt_am, entschieden_am) select 'b' || i, 'g', 2, case when i <= 3 then 'vorschlag' else 'abgelehnt' end, '2026-12-01T10:00:00Z', case when i > 3 then now() end from generate_series(1, 210) i;
     insert into public.zwilling_regler_verlauf (art, ziel, am) select 'frist', 'z' || i, '2026-12-10T09:00:00Z'::timestamptz + i * interval '1 hour' from generate_series(1, 50) i;
     insert into public.zwilling_kette_woche (montag, glied, stunden) values ('2026-06-01', 1, 10), ('2026-12-14', 1, 20.5);
