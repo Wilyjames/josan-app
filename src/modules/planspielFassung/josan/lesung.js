@@ -23,10 +23,15 @@ export function teileFuer(teile, will = WILL, dazu = DAZU) {
   for (const w of will) { geh(w); const t = von.get(w); if (t) for (const g of dazu[w] || t.gern || []) geh(g) }
   return teile.filter((t) => da.has(t))
 }
+/** Was nur der Motor der Stadt liest (werte1226.js) : Vorschau der Wochen, Fahrtregel der App, ab wann ein Bett nötig ist (km, Minuten). Kein Betrag. */
+function stadtDazu(werte) {
+  const kom = werte.get('Z_kom'), bew = werte.get('Z_bew'), W = (werte.get('Z_betr') || {}).w, std = (k) => { const w = (W || []).find((x) => x[8] && x[8].k === k); return w ? w[8].std : null }
+  return { ...(kom ? { kom } : {}), ...(bew && bew.fahrtRegel ? { fahrt: bew.fahrtRegel } : {}), ...(W ? { bett: { km: std('bettKm'), min: std('bettMin') } } : {}) }
+}
 /** Les blocs d'un passage → ce que les réponses lisent. `was` : les mots de ce qui manque. */
 export function bloeckeAus(werte, { gelesen, nichtGelesen = [], ich, filter }) {
   const b = filter({ d1: werte.get('D1') || null, d2: werte.get('D2') || null, d3: { kern: werte.get('Z_kern') || null, profil: werte.get('Z_profil') || null, ged: werte.get('Z_ged') || null, entschieden: werte.get('ENTSCHIEDEN') || null } }, ich.k)
-  return { D1: b.d1, D2: b.d2, kern: b.d3.kern, ged: b.d3.ged || null, entschieden: b.d3.entschieden || null, liste: (b.d3.profil && b.d3.profil.liste) || [], k: ich.k, gelesen, nichtGelesen, quelle: 'direkt' }
+  return { D1: b.d1, D2: b.d2, kern: b.d3.kern, ged: b.d3.ged || null, entschieden: b.d3.entschieden || null, liste: (b.d3.profil && b.d3.profil.liste) || [], k: ich.k, gelesen, nichtGelesen, quelle: 'direkt', ...stadtDazu(werte) }
 }
 
 /** So lange hat der Motor der Stadt allein ; danach liest Josan selbst mit, und was zuerst da ist, gilt. Der erste ganze Durchgang der Stadt dauert länger als Josans eigene Lesung. */
@@ -65,6 +70,8 @@ const PORTEN = {
     return bloeckeAus(K.werte, { gelesen: K.jetzt, nichtGelesen: N.nichtGelesenListe(r.bericht, meine, new Map()), ich, filter: O.fuerProfil })
   },
 }
+/** Der ganze Stand des Motors der Stadt für dieses Konto, oder null. */
+export const standDerStadt = (profil) => PORTEN.mitgelesen(profil)
 /** Une lecture où il manque des sources ne vaut que quelques secondes : le serveur est peut-être revenu. */
 export const HALB_MS = 5000
 const halb = (b) => !b || !b.D1 || (b.nichtGelesen || []).length > 0 || (leitstandAn() && hausFehlt(b))
