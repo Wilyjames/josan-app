@@ -12923,7 +12923,7 @@
    "id": "koordination.entscheidungUebernehmen",
    "titre_de": "Entscheidung übernehmen (Aufgabe zum Fakt)",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:591",
     "src/modules/koordination/components/GfCockpit.jsx:1240",
     "src/modules/koordination/hooks.js:89",
     "src/modules/koordination/repository.js:397"
@@ -12953,7 +12953,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
+     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:610",
      "quoi": "entscheidung_uebernommen (logEreignis à l'écran)",
      "devrait": false
     },
@@ -12970,8 +12970,8 @@
    "id": "koordination.entscheidungDelegieren",
    "titre_de": "Entscheidung an eine Abteilung delegieren (mit Gesprächsfaden)",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:624",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:591",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:625",
     "src/modules/koordination/components/GfCockpit.jsx:1240",
     "src/modules/koordination/components/GfCockpit.jsx:1241",
     "src/modules/koordination/hooks.js:89",
@@ -13019,7 +13019,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
+     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:610",
      "quoi": "entscheidung_delegiert",
      "devrait": false
     }
@@ -13030,7 +13030,7 @@
    "id": "koordination.entscheidungSchliessen",
    "titre_de": "Fakt mit Grund schließen",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:658",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:659",
     "src/modules/koordination/components/GfCockpit.jsx:1240",
     "src/modules/koordination/hooks.js:131",
     "src/modules/koordination/repository.js:1789"
