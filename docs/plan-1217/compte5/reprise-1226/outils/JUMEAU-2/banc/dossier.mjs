@@ -1,0 +1,12 @@
+import fs from "node:fs";
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs"; import { weltUrsachen } from "/home/user/josan-app/scripts/zwilling-loest-1224/welt-ursachen.mjs";
+const E = process.env, S = "/tmp/claude-0/s/419036702540/scratchpad", OUT = `${S}/dossier-bild`; fs.mkdirSync(OUT, { recursive: true });
+const AN = ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224"]; if (E.AN !== "0") AN.push("zwilling:dossier_1225");
+const bank = await bankStarten({ karte: S + "/karte-prod.tsv", dist: E.DIST, bauen: false, welt: weltUrsachen(), an: AN });
+const s = await bank.sitzung({ drole: E.WER || "chefin", breite: Number(E.BREITE || 1440), planspiel: false, skala: 2 }), p = s.page, T = E.TAG || "x"; p.on("pageerror", (e) => console.log("FEHLER", e.message.slice(0, 200)));
+await s.geh(E.PFAD || "/lage"); await s.ruhig(9000); for (let y = 0; y < 8; y++) { await p.mouse.move(900, 600); await p.mouse.wheel(0, 900); await p.waitForTimeout(700); } await p.waitForTimeout(4000); await p.screenshot({ path: `${OUT}/${T}-lage.png` });
+console.log("url", new URL(p.url()).pathname, "zeilen", await p.locator(".zn-zeile-text").count(), "ursachen", await p.locator(".lgn-ursache").count(), "mehr", await p.locator(".lgn-ursache .zn-mehrdazu").count());
+const z = p.locator(".zn-zeile-text"), n = await z.count(); let da = 0;
+for (let i = 0; i < Math.min(n, 14); i++) { await z.nth(i).click().catch(() => {}); await p.waitForTimeout(700); const k = await p.locator("dialog.zn-blatt [data-dossier]").count(); console.log(i, (await p.locator("dialog.zn-blatt strong").first().textContent().catch(() => "")), k); if (k && !da) { da = 1; await p.waitForTimeout(2500); await p.locator("dialog.zn-blatt").screenshot({ path: `${OUT}/${T}-blatt.png` }); if (E.AUF) { await p.locator("dialog.zn-blatt [data-dossier]").click(); await p.waitForTimeout(3000); console.log("danach", new URL(p.url()).pathname, await p.evaluate(() => sessionStorage.getItem("josan-dossier-1225"))); await s.ruhig(15000); await p.screenshot({ path: `${OUT}/${T}-stadt.png` }); break; } } await p.keyboard.press("Escape"); await p.waitForTimeout(300); }
+const m = p.locator(".lgn-ursache .zn-mehrdazu"); if (await m.count()) { await m.first().click(); await p.waitForTimeout(1200); console.log("lage-mehr", await p.locator(".lgn-ursache [data-dossier]").count()); await p.locator(".lgn-ursache").first().screenshot({ path: `${OUT}/${T}-ursache.png` }); }
+await s.zu(); await bank.zu(); process.exit(0);

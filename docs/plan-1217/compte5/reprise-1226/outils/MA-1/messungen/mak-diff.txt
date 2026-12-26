@@ -1,0 +1,78 @@
+ma_abteilung · Nachricht an den Fuhrpark
+   aus g:ma_nachricht ⇢g:ma_abteilung Nachricht an den Fuhrpark
+   an  g:ma_abteilung 
+ma_abteilung · Ich will, dass sich jemand bei Personal drum kümmert, dass mein Resturlaub falsch ausgerechnet ist
+   aus g:ma_nachricht ⇢g:ma_anliegen Ich will, dass sich jemand bei Personal drum kümmert, dass mein Resturlaub falsch ausgerechnet ist
+   an  g:ma_anliegen 
+ma_schein_da · Ist der Schein angekommen, den von neulich?
+   aus unterwegs Läuft ein Nachweis von mir ab? | Wann ist meine nächste Schulung?
+   an  g:ma_schein_da 
+ma_panne · Beim XX-UE 102 ist die Batterie leer, der gibt keinen Mucks mehr
+   aus g:ma_nachricht ⇢g:ma_panne Beim XX-UE 102 ist die Batterie leer, der gibt keinen Mucks mehr
+   an  g:ma_panne 
+ma_unfall · Arbeit Auge Dreck rein, sehr weh
+   aus unterwegs Es gab einen Unfall | Ich bin krank | ⇢g:ma_unfall Arbeit Auge Dreck rein, sehr weh | ⇢g:ma_krank Arbeit Auge Dreck rein, sehr weh
+   an  ? ⇢g:ma_unfall Arbeit Auge Dreck rein, sehr weh
+ma_unfall · Mir ist was passiert beim Arbeiten
+   aus ma-f1 ⇢g:ma_unfall Mir ist was passiert beim Arbeiten
+   an  ? ⇢g:ma_unfall Mir ist was passiert beim Arbeiten
+ma_tag_fehlt · Ähm, den Mittwoch habt ihr vergessen aufzuschreiben
+   aus unterwegs Wie viele Überstunden habe ich? | Schreib der Disposition: Den Mittwoch habt ihr vergessen aufzuschreiben | ⇢g:ma_tag_fehlt Ähm, den Mittwoch habt ihr
+   an  ? ⇢g:ma_tag_fehlt Ähm, den Mittwoch habt ihr vergessen aufzuschreiben | ⇢g:ma_team_schreiben Ähm, den Mittwoch habt ihr vergessen aufzuschreiben
+ma_tag_fehlt · Am 14. hab ich in Beispielhausen gearbeitet, aber da ist bei mir nur eine leere Zeile
+   aus g:ma_nachricht ⇢g:ma_tag_fehlt Am 14. hab ich in Beispielhausen gearbeitet, aber da ist bei mir nur eine leere Zeile
+   an  g:ma_tag_fehlt 
+ma_tag_fehlt · Den Dienstag nachmelden, und beim Mittwoch stimmt die Uhrzeit auch nicht
+   aus g:ma_nachricht ⇢g:ma_zeit_falsch Den Dienstag nachmelden, und beim Mittwoch stimmt die Uhrzeit auch nicht
+   an  g:ma_zeit_falsch 
+ma_unterkunft · wohnug modell türe schliest nicht
+   aus g:ma_nachricht ⇢g:ma_unterkunft wohnug modell türe schliest nicht
+   an  g:ma_unterkunft 
+ma_tausch_nein · Ich lass meine Schicht, wie sie ist, lehn die Anfrage von Elif ab
+   aus unterwegs Läuft ein Nachweis von mir ab? | Schreib der Disposition: Ich lass meine Schicht, wie sie ist, lehn die Anfrage von Elif ab | ⇢g:ma_tausch_nein Ich la
+   an  g:ma_tausch_nein 
+ma_tausch_nein · Alba soll ihre Spätschicht behalten, ich geb meine nicht dafür her
+   aus g:ma_nachricht ⇢g:ma_tausch_nein Alba soll ihre Spätschicht behalten, ich geb meine nicht dafür her
+   an  ? ⇢g:ma_tausch_nein Alba soll ihre Spätschicht behalten, ich geb meine nicht dafür her
+ma_fahrt_problem · Auto nicht kommen, ich warten
+   aus g:ma_nachricht ⇢g:ma_fahrt_problem Auto nicht kommen, ich warten
+   an  g:ma_fahrt_problem 
+ma_fahrt_nein · Sitzplatz wieder freigeben
+   aus wissen:abwesenheit ⇢g:ma_material_zurueck Sitzplatz wieder freigeben | ⇢g:ma_fahrt_ja Sitzplatz wieder freigeben
+   an  ? ⇢g:ma_material_zurueck Sitzplatz wieder freigeben | ⇢g:ma_fahrt_ja Sitzplatz wieder freigeben
+ma_fahrt_nein · Für die Tour am 29. könnt ihr meinen Platz jemand anderem geben
+   aus unterwegs Das Gerät ist kaputt | Schreib der Disposition: Für die Tour am 29. könnt ihr meinen Platz jemand anderem geben | ⇢g:ma_fahrt_nein Für die Tour am 29.
+   an  ? ⇢g:ma_fahrt_nein Für die Tour am 29. könnt ihr meinen Platz jemand anderem geben
+ma_fahrt_ja · Also die Mitfahrt am Dienstag, die nehm ich
+   aus unterwegs Mit wem fahre ich morgen? | Schreib der Disposition: Die Mitfahrt am Dienstag, die nehm ich | ⇢g:ma_fahrt_ja Also die Mitfahrt am Dienstag, die nehm i
+   an  ? ⇢g:ma_fahrt_ja Also die Mitfahrt am Dienstag, die nehm ich | ⇢g:ma_fahrt_nein Also die Mitfahrt am Dienstag, die nehm ich
+ma_absage · lehne die schich ab
+   aus g:ma_nachricht ⇢g:ma_absage lehne die schich ab
+   an  ? ⇢g:ma_absage lehne die schich ab
+ma_tank_zurueck · tankanfrage zurük
+   aus wissen:kraftstoff_anfragen 
+   an  ? ⇢g:ma_tank_zurueck tankanfrage zurük
+ma_tank_zurueck · Ich hab zwei Tankanfragen offen, zieh eine zurück
+   aus g:ma_nachricht ⇢g:ma_tank_zurueck Ich hab zwei Tankanfragen offen, zieh eine zurück
+   an  g:ma_tank_zurueck 
+ma_uebergabe_nein · Die Lomp nemm i net a, die isch he
+   aus g:ma_nachricht ⇢g:ma_uebergabe_nein Die Lomp nemm i net a, die isch he
+   an  ? ⇢g:ma_uebergabe_nein Die Lomp nemm i net a, die isch he
+ma_material_zurueck · gitter wieder abgegebn 6 stück
+   aus g:ma_nachricht ⇢g:ma_material_zurueck gitter wieder abgegebn 6 stück
+   an  g:ma_material_zurueck 
+ma_material_verlust · Die Akkulampe auf meinen Namen ist mir geklaut worden
+   aus g:ma_nachricht ⇢g:ma_material_verlust Die Akkulampe auf meinen Namen ist mir geklaut worden
+   an  ? ⇢g:ma_material_verlust Die Akkulampe auf meinen Namen ist mir geklaut worden
+ma_vorort · Ich bin dann mal da, an der anderen Stelle
+   aus g:ma_nachricht ⇢g:ma_vorort Ich bin dann mal da, an der anderen Stelle
+   an  g:ma_vorort 
+ma_team · Melde mein Team, ich bin heute bei zweien eingeteilt
+   aus g:ma_team 
+   an  g:ma_team Mit wem arbeite ich?
+ma_krank · Kopf heiß, Doktor, morgen nein
+   aus g:ma_nachricht ⇢g:ma_krank Kopf heiß, Doktor, morgen nein
+   an  ? ⇢g:ma_krank Kopf heiß, Doktor, morgen nein
+ma_anliegen · Ich Bitte: Deutsch lernen Kurs
+   aus g:ma_anliegen 
+   an  g:ma_anliegen Wann ist meine nächste Schulung?

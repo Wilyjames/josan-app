@@ -1,0 +1,2 @@
+X=/tmp/claude-0/s/830301831333/scratchpad; cd /home/user/josan-app/.wt-code
+BANK_TMP=$X/bank3 node scripts/wily-fehlt-1225/spielen.mjs --team --karte ../.wt-bus/docs/plan-1217/compte4/reprise-1224/ma1-outils/cles-heute.tsv --dist $X/bank3/dist --rest --tabellen --ja --an zwilling:ziel_drei_plaene_1224,zwilling:dossier_1225,josan:wily_plattform_1224,team:wily_buero_1225 --breite ${3:-390} --saetze $1 --bilder $2 

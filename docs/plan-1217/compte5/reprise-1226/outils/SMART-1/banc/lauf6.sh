@@ -1,0 +1,3 @@
+X=/tmp/claude-0/s/830301831333/scratchpad; cd /home/user/josan-app/.wt-code; rm -rf $X/bank3/dist $X/bk6; BANK_TMP=$X/bank3 node $X/bau.mjs 2>&1 | tail -1
+bash $X/spiel.sh $X/k6.tsv $X/bk6 > $X/k6.txt 2>&1
+npx vitest run src/__tests__/josan-handeln-1223 src/__tests__/wily-1224 src/__tests__/wily-saetze-1225 src/__tests__/wily-plan-1224 src/__tests__/ma2-sprache-1224 src/__tests__/allein-1225 src/__tests__/ma3-1224 src/__tests__/ma-stimme-1224 src/__tests__/jumeau2-1224 src/__tests__/zwilling-steuerung-1223 src/__tests__/smart-assistent-1223 src/modules/assistent src/modules/dispoteam src/modules/stammdaten src/lib/assistent src/lib/__tests__/stammdaten.test.js > $X/voll11.txt 2>&1; grep -E "FAIL|Tests |Test Files" $X/voll11.txt | sort -u | head

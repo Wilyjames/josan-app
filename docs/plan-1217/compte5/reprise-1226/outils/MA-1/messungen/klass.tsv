@@ -1,0 +1,1777 @@
+ma-f1	Früh oder spät morgen?	ma-f1	0.45	ma_w:abfahrt	0.14	ma_abfahrt	0.11
+ma-f1	Dienst am Mittwoch?	ma-f1	0.81	ma_tausch	0.12	ma_absage	0.03
+ma-f1	Von wann bis wann heute?	ma-f1	0.93	ma_w:pause	0.01	ma_w:psabestellung	0.01
+ma-f1	Muss ich Samstag ran?	ma-f1	0.97	ma-f19	0.03	ma-f3	0.00
+ma-f1	Einteilung kommende Woche	ma-f1	0.92	ma_verf_nein	0.03	ma-a:woche	0.02
+ma-f1	Hab ich Nacht?	ma-f1	0.43	ma_w:zuschlagma	0.31	ma-f7	0.10
+ma-f1	Nächster Einsatz wann?	ma-f19	0.67	ma-f1	0.31	ma-f28	0.02
+ma-f1	Montag dabei?	ma-f17	0.24	ma_ja	0.19	ma_verf_ja	0.12
+ma-f1	Heute Abend Arbeit?	ma-f1	0.84	ma_feierabend	0.04	ma_abend	0.03
+ma-f1	Uhrzeit für morgen	ma_w:pause	0.51	ma-f1	0.18	ma_abfahrt	0.14
+ma-f1	Ich will heute Abend mit den Kindern ins Kino und wollte vorher wissen, wie lange ihr mich da draußen eingeplant habt	ma-f1	0.28	ma_abend	0.13	ma_vorort	0.05
+ma-f1	Meine Frau fragt, ob ich nächste Woche tagsüber zu Hause bin oder ob ihr mich wieder nachts losschickt	ma-f1	0.36	ma-f19	0.16	ma-f5	0.12
+ma-f1	Letzte Woche war ja alles durcheinander, deshalb frag ich lieber nochmal, um wie viel Uhr es am Donnerstag für mich losgeht	ma-f30	0.11	ma-f1	0.11	ma-f42	0.08
+ma-f1	Ich hab den Zettel mit der Einteilung im anderen Auto gelassen, kannst du mir vorlesen, was da für Freitag bei mir steht	ma_aushang	0.51	ma_nachricht	0.21	ma-f18	0.06
+ma-f1	Mein Wecker steht auf vier, aber ich glaub, das ist zu früh, wann muss ich denn wirklich anfangen	ma-f1	0.39	ma_spaeter	0.22	nix	0.10
+ma-f1	Der Dario meint, wir hätten beide am Sonntag was, ich weiß davon nichts, stimmt das bei mir	ma-f92	0.13	ma_tausch_nein	0.09	ma_unsicher	0.07
+ma-f1	Ich würde gern den Handwerker für Dienstag bestellen, muss aber erst wissen, ob ich da überhaupt weg bin	ma_unsicher	0.38	ma_frage	0.20	ma_urlaub	0.04
+ma-f1	Bevor ich mich hinlege, sag mir noch schnell, ob das heute Nacht was wird mit mir und bis wann	ma-f3	0.19	ma-f1	0.12	ma_spaeter	0.12
+ma-f1	Ich war jetzt zwei Wochen weg und hab keine Ahnung mehr, was ihr ab Montag mit mir vorhabt	ma_antrag_weg	0.18	ma_material_verlust	0.15	ma_daten	0.11
+ma-f1	Falls ich zwischen den Feiertagen gebraucht werde, an welchen Tagen und zu welcher Zeit wäre das	ma-f90	0.32	ma_verf_ja	0.30	ma-f19	0.14
+ma-f1	äh ich wollt mal hören was hab ich denn so am dienstag für eine schicht	ma-f1	0.16	ma_w:zuschlagma	0.14	ma-f29	0.11
+ma-f1	ja hallo hier ist der linus ähm wie ist das morgen bei mir früh oder nacht	wetter	0.22	ma-f1	0.21	ma_abfahrt	0.19
+ma-f1	sag mal am achtundzwanzigsten bin ich da eingeteilt oder nich	ma-f1	0.41	ma-f17	0.28	ma-f19	0.16
+ma-f1	äh moment ich steh grad im stau wann fängt das heute an um sechs oder um sieben	ma-f1	0.91	ma_abfahrt	0.02	ma_spaeter	0.01
+ma-f1	und nächste woche äh da hab ich glaub ich nacht oder wie war das	ma-f1	0.67	ma-a:woche	0.07	ma-f19	0.05
+ma-f1	kannst du kurz gucken wie das am wochenende bei mir aussieht mit arbeit	wetter	0.33	ma_unsicher	0.20	ma-f1	0.15
+ma-f1	also ich hör dich schlecht ich brauch nur die uhrzeit für heute abend	ma_abend_aus	0.23	ma_abend	0.11	ma_ruhe	0.10
+ma-f1	ja ähm der letzte tag im jahr muss ich da raus oder	ma-f19	0.25	ma-f13	0.13	nix	0.11
+ma-f1	du ich hab gar kein plan mehr was is am donnerstag bei mir los	ma_verf_nein	0.28	ma_tag_fehlt	0.21	ma-f30	0.16
+ma-f1	wie lang geht das heute noch bis zwei oder bis drei	ma-f90	0.37	ma-f1	0.26	ma-f14	0.07
+ma-f1	Wia schaugt's bei mir am Pfinztag aus mit da Arbat?	ma-f43	0.23	ma_w:zuschlagma	0.17	ma-f5	0.11
+ma-f1	Muaß i am Samstag naus oda ned?	ma_absage	0.51	ma-f29	0.13	ma_urlaub	0.08
+ma-f1	Isch des morge Früh oder Spät bei mir?	ma-f1	0.47	ma-f30	0.26	ma_w:abfahrt	0.06
+ma-f1	Wann geiht dat morgen los för mi?	ma_abfahrt	0.57	ma-f1	0.30	wetter	0.03
+ma-f1	Icke Dienstag ooch wieder ranklotzen oder wat?	ma-f91	0.15	ma-f42	0.15	ma-f19	0.12
+ma-f1	Wat han ich de nächste Woch für Schichte?	ma-f1	0.98	ma-a:woche	0.01	ma-f18	0.00
+ma-f1	Ich morgen arbeiten welche Uhr anfangen?	ma-f1	0.98	ma-f17	0.01	ma_w:pause	0.00
+ma-f1	Nächste Woche ich Nacht oder Tag schaffen?	ma-f1	0.84	ma-a:woche	0.05	ma-f19	0.04
+ma-f1	Wann muss'ch'n am Freidach da sein, früh?	ma-f1	0.39	ma-f19	0.38	ma-f13	0.06
+ma-f1	Woche nach Silvester ich wieder kommen wann?	ma-f19	0.67	ma-f1	0.21	ma_abfahrt	0.03
+ma-f1	Steht für mich am 30. etwas im Kalender?	ma_verf_nein	0.46	ma-f1	0.11	ma-f28	0.08
+ma-f1	Bin ich am Montag im Plan drin?	ma-f1	0.85	ma_ja	0.09	ma_tag_fehlt	0.02
+ma-f1	Wie viele Schichten habe ich nächste Woche?	ma-f1	0.75	ma-f5	0.09	ma-a:woche	0.05
+ma-f1	Welche Tage arbeite ich im Januar?	ma-f19	0.53	ma-f1	0.29	ma-f43	0.11
+ma-f1	Hab ich morgen Tagschicht in Testdorf?	ma-f1	0.83	ma-f29	0.05	ma_ja	0.03
+ma-f1	Ist am zweiten Januar was für mich vorgesehen?	ma-f1	0.82	ma-f43	0.05	ma_x:mitteilungen	0.03
+ma-f1	Was steht übermorgen bei mir an?	ma-f1	0.77	ma-f3	0.13	ma-f24	0.05
+ma-f1	Zeig mir meine Woche	ma-f1	0.85	ma-f5	0.04	ma-f25	0.02
+ma-f1	Arbeite ich über Neujahr?	ma-f43	0.65	ma-f19	0.08	ma_abend	0.05
+ma-f2	Wo abholen?	ma_abfahrt	1.00	ma-f7	0.00	ma-f10	0.00
+ma-f2	Treffen heute wo?	ma-f2	0.94	ma-f1	0.04	ma_abfahrt	0.01
+ma-f2	Welches Tor?	ma-f18	0.75	ma-f2	0.17	ma-f7	0.03
+ma-f2	Wo warten?	ma-f2	0.44	ma-f11	0.23	ma_abfahrt	0.23
+ma-f2	Parkplatz oder Bahnhof?	ma-f2	0.55	ma_abfahrt	0.41	ma_w:maauto	0.01
+ma-f2	Wo steigen wir ein?	ma_abfahrt	0.89	ma-f7	0.07	ma-f2	0.03
+ma-f2	Wohin zum Treffen?	ma-f2	0.99	ma_abfahrt	0.01	ma-f7	0.00
+ma-f2	Wo stehst ihr morgen früh?	ma-f2	0.46	ma-f1	0.22	ma_abfahrt	0.11
+ma-f2	Ort fürs Sammeln?	ma-f2	0.99	ma_abfahrt	0.00	ma-f22	0.00
+ma-f2	Ich bin zum ersten Mal dabei und will nicht wieder an der falschen Ecke stehen, wo kommt ihr denn morgens alle zusammen	ma-f2	0.54	ma_ruhe_aus	0.07	ma-f17	0.05
+ma-f2	Gestern haben wir uns am Tor Nord getroffen, heute steht da keiner, wo sind denn alle hin	ma_team	0.77	ma_kollege_fehlt	0.09	ma_vorort	0.03
+ma-f2	Ich fahr mit der Bahn an und muss wissen, an welcher Stelle ich mich danach zur Truppe stellen soll	ma-f2	0.32	ma-f1	0.12	ma_abfahrt	0.09
+ma-f2	Der Bus ist wohl schon unterwegs, aber keiner hat mir gesagt, wo er mich aufsammelt	ma_fahrt_problem	0.95	ma_w:abfahrt	0.01	ma_abfahrt	0.01
+ma-f2	Es ist stockdunkel hier und ich sehe niemanden mit Weste, an welchem Punkt sollte ich mich denn einfinden	ma_fahrt_problem	0.31	ma_material	0.18	ma_kollege_fehlt	0.07
+ma-f2	Cleo sagt Lager, Bruno sagt Tankstelle, was gilt denn jetzt für morgen früh, wo kommen wir zusammen	ma_abfahrt	0.37	ma-f2	0.14	wetter	0.11
+ma-f2	Ich setz meinen Bruder unterwegs ab und bin dann knapp dran, deshalb brauch ich die genaue Stelle, wo ihr losfahrt	ma_abfahrt	0.14	ma-f10	0.12	ma_fahrt_ja	0.07
+ma-f2	Bevor wir ans Gleis gehen, kommen doch alle erst irgendwo zusammen, wo war das nochmal genau	ma-f2	0.75	ma_ruhe_aus	0.02	ma-f30	0.02
+ma-f2	Ich hab das Navi an, aber keine Adresse, was geb ich ein für die Stelle, an der wir uns sehen	ma-f2	0.77	ma-f10	0.04	ma-f20	0.04
+ma-f2	Wenn ich um fünf da sein soll, dann sag mir bitte auch, vor welchem Eingang	ma_abfahrt	0.45	ma-f1	0.15	ma_spaeter	0.06
+ma-f2	ja äh ich steh hier am bahnhof und keiner da wo treffen wir uns denn	ma-f2	0.72	ma_fahrt_problem	0.20	ma_vorort	0.03
+ma-f2	ähm wo war das nochmal wo wir uns sammeln am tor süd oder	ma-f2	0.79	ma_abfahrt	0.19	ma-f1	0.00
+ma-f2	sag mal wo soll ich mich hinstellen morgen früh dass ihr mich mitnehmt	ma_abend	0.21	ma_abfahrt	0.19	ma_kollege	0.14
+ma-f2	also ich bin jetzt am lager äh ist das richtig für den treff oder nicht	ma_uebergabe_ja	0.34	ma_abfahrt	0.09	ma_abteilung	0.07
+ma-f2	wo gehts denn los morgen von wo aus mein ich	ma_abfahrt	0.59	ma-f1	0.23	ma-f7	0.06
+ma-f2	äh der dario hat gesagt wir treffen uns wie immer wo ist denn wie immer	ma-f2	0.31	ma_abfahrt	0.30	nix	0.13
+ma-f2	hallo ich find den sammelplatz nich wo ist der	ma-f2	0.73	ma-f10	0.10	ma_abfahrt	0.07
+ma-f2	um halb fünf ja schon klar aber wo	ma_fahrt_ja	0.48	ma-f11	0.41	ma_ja	0.03
+ma-f2	kannst du mir sagen wo die anderen auf mich warten	ma-f2	0.55	ma_abfahrt	0.08	nix	0.06
+ma-f2	ich bin zu fuß da ähm welches tor muss ich hin wegen dem treffen	ma_abfahrt	0.27	ma_spaeter	0.12	ma-f2	0.11
+ma-f2	Wo dreffe mer uns morn früeh?	ma-f2	0.75	ma_abfahrt	0.23	ma_w:pause	0.00
+ma-f2	Wo kemma zam in da Friah?	ma-f13	0.66	ma-f27	0.10	ma-f10	0.09
+ma-f2	Wo sull ick mi henstellen, dat ji mi mitnehmt?	ma_abfahrt	0.47	ma-f10	0.20	ma-f2	0.07
+ma-f2	Wo treffe mr uns, am Tor oder wo?	ma-f2	0.99	ma_abfahrt	0.01	ma-f1	0.00
+ma-f2	Icke steh hier wie bestellt, wo is'n der Treff?	ma-f10	0.52	ma-f2	0.19	ma_fahrt_problem	0.12
+ma-f2	Wo Leute alle warten in Morgen?	ma-f2	0.73	ma-f8	0.05	ma_abfahrt	0.05
+ma-f2	Ich kommen wo, Parkplatz oder Tor?	ma-f2	0.94	ma_abfahrt	0.05	ma-f7	0.00
+ma-f2	Wo tun mer uns heut sammeln, sag?	ma-f2	0.98	ma_abfahrt	0.01	ma-f1	0.00
+ma-f2	Wo dreffn mir uns'n morgen frieh?	ma-f2	0.47	ma_abfahrt	0.33	ma_w:pause	0.04
+ma-f2	Punkt für treffen Gruppe, wo sein bitte?	ma-f2	0.99	ma_fahrt_ja	0.00	ma_team_schreiben	0.00
+ma-f2	Von welcher Stelle fahren wir morgen gemeinsam ab?	ma-f2	0.29	ma-f8	0.20	ma_abfahrt	0.17
+ma-f2	Wo steht morgens der Bus, der uns mitnimmt?	ma_abfahrt	0.50	ma_fahrt_problem	0.12	ma-f8	0.08
+ma-f2	Treffen wir uns am Lager oder direkt vor Ort?	ma_abfahrt	0.66	ma-f2	0.33	ma_fahrt_ja	0.00
+ma-f2	An welchem Tor kommt die Mannschaft zusammen?	ma-f2	0.86	ma-f17	0.10	ma_team_schreiben	0.01
+ma-f2	Wo soll ich um sechs stehen?	ma_abfahrt	0.67	ma-f2	0.13	ma-f1	0.09
+ma-f2	Ist der Sammelplatz derselbe wie gestern?	ma-f30	0.67	ma-f2	0.17	nix	0.06
+ma-f2	Wo ist die Stelle, an der sich alle melden?	ma_problem	0.35	ma_team	0.11	ma-f20	0.11
+ma-f2	Treffpunkt für die Nachtschicht?	ma-f2	0.25	ma-f1	0.23	ma-f29	0.12
+ma-f2	Muss ich zum Lager oder werde ich an der Tankstelle eingesammelt?	ma_abfahrt	0.94	ma-f2	0.03	wetter	0.01
+ma-f2	Wo finde ich euch morgen vor der Arbeit?	ma-f1	0.35	ma_w:maauto	0.33	ma-f3	0.06
+ma-f3	Morgen alles klar?	ma-f3	0.95	ma_ja	0.03	ma-f2	0.00
+ma-f3	Bin ich startklar?	ma-f3	0.80	ma-f1	0.09	ma-f5	0.05
+ma-f3	Brauch ich noch was?	ma-f3	0.87	ma-f4	0.07	ma-f21	0.04
+ma-f3	Alles beisammen für morgen?	ma-f3	0.97	ma-f2	0.01	ma-f17	0.00
+ma-f3	Fehlt was von mir?	ma-f3	0.83	ma-f12	0.11	ma-f24	0.03
+ma-f3	Was vergessen für morgen?	ma-f3	0.91	ma-f29	0.01	ma-f1	0.01
+ma-f3	Vorbereitung morgen fertig?	ma-f3	0.74	ma_feierabend	0.18	ma_w:maauto	0.04
+ma-f3	Kann ich so los?	ma_w:frueher	0.97	ma_w:pause	0.03	ma-f2	0.00
+ma-f3	Offene Punkte vor morgen?	ma-f3	0.88	ma-f24	0.11	ma_unsicher	0.00
+ma-f3	Morgen bereit oder nicht?	ma-f3	0.85	ma_w:maauto	0.07	wetter	0.02
+ma-f3	Ich will heute früh schlafen gehen und nicht um vier merken, dass noch irgendwas nicht erledigt ist, hab ich an alles gedacht	ma-f3	0.28	ma-f24	0.14	ma_ruhe_aus	0.09
+ma-f3	Beim letzten Mal durfte ich nicht aufs Gleis, weil ein Papier gefehlt hat, passiert mir das morgen wieder	ma_unfall	0.23	ma_panne	0.11	ma_abweichung	0.11
+ma-f3	Morgen ist mein erster Tag auf der neuen Stelle, kannst du nachsehen, ob von meiner Seite alles erledigt ist	ma-f30	0.12	ma-f26	0.11	ma_unsicher	0.07
+ma-f3	Ich pack grad meinen Rucksack und frag mich, ob ihr vor der Schicht noch irgendwas von mir braucht	ma-f3	0.53	ma_tausch	0.08	ma_anliegen	0.08
+ma-f3	Der Vorarbeiter hat gemeint, bei mir wär noch eine Lücke für morgen, welche soll das sein	ma-f3	0.18	ma_leute	0.13	ma-f4	0.11
+ma-f3	Bevor ich das Handy weglege, guck bitte einmal durch, ob mir für die Schicht morgen etwas im Weg steht	ma-f3	0.45	ma_anliegen	0.07	ma_w:nachrichtma	0.07
+ma-f3	Letztes Mal war die Zusage nicht drin und keiner hat Bescheid gesagt, ist diesmal alles da für morgen	ma-f3	0.19	ma-f11	0.11	ma_absage	0.11
+ma-f3	Ich hab zugesagt, Helm liegt im Auto, Schein ist gültig, hab ich trotzdem noch etwas übersehen	ma_material_verlust	0.14	ma-f11	0.13	ma-f14	0.10
+ma-f3	Falls es morgen an mir hakt, will ich das jetzt wissen und nicht erst am Tor	ma_unsicher	0.55	ma_spaeter	0.17	ma_krank	0.06
+ma-f3	Es ist spät, aber sag mir noch eben, was ich bis zum Dienstbeginn unbedingt erledigen muss	ma_spaeter	0.42	ma-f24	0.24	ma_unsicher	0.10
+ma-f3	äh ich wollt fragen ob ich für morgen alles hab oder ob da noch was fehlt	ma-f3	1.00	ma_unsicher	0.00	ma-f30	0.00
+ma-f3	ja hallo ähm bin ich komplett für morgen	ma_ja	0.53	ma-f3	0.27	ma_feierabend	0.03
+ma-f3	sag mal kann ich morgen so anfangen oder braucht ihr noch was von mir	ma-f3	0.76	ma-f1	0.04	ma-f29	0.03
+ma-f3	also papiere und so äh ist das alles da für morgen früh	ma-f3	0.93	wetter	0.01	ma-f1	0.01
+ma-f3	ich leg mich jetzt hin gibts noch irgendwas vorher	ma-f24	0.76	ma-f3	0.08	ma-f30	0.06
+ma-f3	ähm für die schicht morgen was hab ich da noch nicht gemacht	ma-f3	0.99	ma-f29	0.00	ma-f30	0.00
+ma-f3	guck mal bitte durch bei mir ob das morgen klappt mit allem	ma-f3	0.21	ma_unsicher	0.14	ma_team_schreiben	0.12
+ma-f3	is bei mir noch was rot für morgen oder is alles grün	ma-f3	0.96	ma-f24	0.03	ma-f30	0.01
+ma-f3	ich hab so ein gefühl ich hab was vergessen für morgen was denn	ma-f3	0.63	ma-f29	0.09	ma_x:mitteilungen	0.03
+ma-f3	moment äh muss ich vorher noch was abgeben bevor ich morgen anfang	ma-f3	0.52	ma-f4	0.07	ma-f29	0.05
+ma-f3	Han i für morn alles zamma?	ma-f3	0.91	ma-f12	0.03	ma_gelesen	0.01
+ma-f3	Feit no wos vo mia für morgn?	ma-f3	0.90	ma-f29	0.03	ma-f24	0.01
+ma-f3	Mangelt mi noch wat för morgen?	ma-f3	1.00	ma_x:mitteilungen	0.00	ma-f12	0.00
+ma-f3	Hann isch noch jet ze dunn för morje?	ma_unsicher	0.40	ma-f3	0.25	ma-f6	0.04
+ma-f3	Fehlt bei mir noch wat, bevor't morgen losjeht?	ma-f3	1.00	ma-f11	0.00	ma-f24	0.00
+ma-f3	Ich morgen kommen, alles gut oder Problem?	ma-f3	0.39	ma_gesund	0.29	wetter	0.09
+ma-f3	Was ich noch machen muss vor Schicht morgen?	ma-f3	0.89	ma-f1	0.07	ma-f29	0.03
+ma-f3	Fählt'n bei mir noch was für morschn?	ma-f3	0.98	ma-f24	0.01	ma-f6	0.01
+ma-f3	Isch bi mir alles parat für morge?	ma-f3	0.87	ma-f1	0.07	ma-f2	0.02
+ma-f3	Für morgen ich haben alles oder noch fehlen Papier?	ma-f3	0.99	ma-f12	0.01	ma-f21	0.00
+ma-f3	Darf ich morgen aufs Gleis, oder steht mir noch etwas im Weg?	ma-f3	0.36	ma-f14	0.19	ma_w:frueher	0.11
+ma-f3	Was brauche ich vor der Schicht noch von euch?	ma-f3	0.57	ma-f29	0.13	ma-f21	0.05
+ma-f3	Bin ich für den Einsatz morgen vollständig?	ma-f3	0.98	ma_ja	0.00	ma_feierabend	0.00
+ma-f3	Welche Lücke habe ich noch bis morgen früh?	ma-f3	0.89	ma_x:mitteilungen	0.03	ma-f30	0.01
+ma-f3	Reicht das so für morgen?	wetter	0.48	ma-f3	0.33	ma-f29	0.09
+ma-f3	Steht vor meinem Dienst morgen noch etwas aus?	ma-f3	0.65	ma-f30	0.13	ma-f1	0.13
+ma-f3	Was hält mich morgen vielleicht auf?	ma_unsicher	0.56	ma-f3	0.06	ma-f30	0.06
+ma-f3	Ist bei mir für die Nachtschicht morgen alles geregelt?	ma-f3	0.63	ma-f1	0.23	ma_ja	0.07
+ma-f3	Habe ich für morgen etwas übersehen?	ma-f3	0.42	ma_x:mitteilungen	0.24	ma-f24	0.05
+ma-f3	Was sollte ich heute noch erledigen, damit es morgen läuft?	ma-f3	0.49	ma-f24	0.24	ma-f1	0.09
+ma-f4	Unterschrift nötig?	ma-f4	1.00	ma-f14	0.00	ma-f11	0.00
+ma-f4	Noch was zu signieren?	ma-f4	0.98	ma-f24	0.02	ma-f3	0.00
+ma-f4	Papier zum Unterschreiben?	ma-f4	0.98	ma_x:ln	0.01	ma_w:vertragma	0.00
+ma-f4	Fehlt meine Unterschrift?	ma-f4	0.94	ma_w:pausenabzug	0.01	ma-f12	0.01
+ma-f4	Wo Namen drunter?	ma-f4	0.99	ma-f10	0.00	ma-f22	0.00
+ma-f4	Vertrag schon unterschrieben?	ma_w:vertragma	1.00	ma-f25	0.00	ma-f90	0.00
+ma-f4	Offene Unterschriften?	ma-f4	1.00	ma-f24	0.00	ma-f12	0.00
+ma-f4	Dokument wartet auf mich?	ma-f4	0.64	ma-f24	0.14	ma-f3	0.05
+ma-f4	Muss ich gegenzeichnen?	ma-f4	0.92	ma-f18	0.02	ma-f16	0.01
+ma-f4	Belehrung unterschreiben?	ma-f4	0.70	ma-f10	0.08	ma-f28	0.07
+ma-f4	Mir hat jemand am Telefon gesagt, da läge ein Blatt für mich bereit, auf dem mein Name fehlt, welches ist das	ma-f20	0.13	ma_anliegen	0.09	ma_w:nachrichtma	0.08
+ma-f4	Ich hab gestern mit dem Finger auf dem Handy unterschrieben, weiß aber nicht, ob das alles war oder ob noch etwas übrig ist	ma_unsicher	0.26	ma_material_verlust	0.11	ma-f3	0.06
+ma-f4	Wegen der neuen Betriebsanweisung sollte ich doch irgendwo meinen Namen druntersetzen, liegt die schon bei mir	ma-f4	0.16	ma_nachricht	0.13	ma_aushang	0.09
+ma-f4	Bevor ich in den Urlaub fahre, würde ich gern alles abzeichnen, was ihr von mir haben wollt, was ist das alles	ma-f21	0.20	ma-f6	0.14	ma-f5	0.08
+ma-f4	Die Verwaltung wartet angeblich seit Tagen auf mein Autogramm, worunter denn eigentlich	ma-f26	0.13	nix	0.10	ma-f10	0.06
+ma-f4	Ich hab eine Nachricht gekriegt mit einem Dokument, aber sie ist weg, muss ich da noch unterschreiben	ma-f4	0.28	ma_uebergabe_nein	0.10	ma_nachricht	0.09
+ma-f4	Beim Übergabeprotokoll vom Auto hab ich gezögert, steht meine Unterschrift da noch aus	ma-f4	0.12	ma_zeit_falsch	0.10	ma-f12	0.08
+ma-f4	Wenn irgendwo noch ein Feld leer ist, wo ich signieren soll, dann zeig es mir bitte gleich	ma-f4	0.94	ma-f24	0.01	ma-f7	0.01
+ma-f4	Ich habe kein Papier bekommen, nur eine Mail, was genau soll ich da eigentlich unterzeichnen	ma-f4	0.31	ma_daten	0.11	ma_nachricht	0.07
+ma-f4	Alle anderen haben die Unterweisung schon signiert, wie sieht es bei mir aus, fehlt da noch was	ma-f30	0.36	ma-f3	0.29	ma_team	0.13
+ma-f4	äh sag mal muss ich noch irgendwas unterschreiben bei euch	ma-f4	0.90	ma-f24	0.04	ma-f3	0.02
+ma-f4	ja ähm da war doch was mit einer unterschrift was war das nochmal	ma-f10	0.48	ma-f25	0.11	ma-f4	0.07
+ma-f4	hallo ich hab gehört ihr braucht noch meine unterschrift wo denn	ma-f4	0.68	ma_w:vertragma	0.09	ma-f7	0.06
+ma-f4	kann ich das auf dem handy unterschreiben und was is das überhaupt für ein papier	ma-f10	0.80	ma-f4	0.08	ma_anliegen	0.03
+ma-f4	also ich hab jetzt zwei sachen signiert äh kommt da noch was	ma-f24	0.24	ma_uebergabe_ja	0.18	ma-f4	0.12
+ma-f4	liegt da noch ein zettel für mich zum unterschreiben oder nich	ma-f4	0.76	ma-f25	0.09	ma-f12	0.03
+ma-f4	äh wegen der sicherheitsbelehrung hab ich die schon unterschrieben	ma-f28	0.53	ma_aushang	0.28	ma_psa	0.04
+ma-f4	moment ich hab grad handschuhe an was soll ich denn da abzeichnen	ma-f23	0.33	ma-f4	0.17	ma-f29	0.07
+ma-f4	guck mal ob bei mir noch eine unterschrift fehlt	ma-f4	0.89	ma-f14	0.04	ma-f12	0.01
+ma-f4	ja also mein name muss wo drunter hat der chef gesagt welches blatt	ma-f4	0.81	ma-f20	0.05	ma-f25	0.02
+ma-f4	Was muaß i no ois unterschreim?	ma-f4	0.98	ma-f11	0.01	ma-f3	0.00
+ma-f4	Mueß i no öbbis unterschriibe?	ma-f4	0.89	ma_w:vertragma	0.02	ma-f16	0.01
+ma-f4	Mutt ick noch wat ünnerschrieven?	ma-f4	0.75	ma-f3	0.12	ma-f24	0.04
+ma-f4	Isch bei mir no a Zettel zom Unterschreiba?	ma-f4	0.95	ma-f25	0.02	ma-f12	0.01
+ma-f4	Muss ick noch irjendwo meen Willem druntersetzen?	ma-f4	0.91	ma_w:vertragma	0.02	ma-f24	0.02
+ma-f4	Muss isch noch jet ungerschrieve?	ma-f4	0.60	ma-f14	0.14	ma-f24	0.05
+ma-f4	Ich Papier unterschreiben, welche Papier?	ma-f4	0.97	ma-f25	0.01	ma-f10	0.01
+ma-f4	Wo ich machen Unterschrift noch?	ma-f4	0.96	ma-f10	0.01	ma-f25	0.01
+ma-f4	Muss'ch noch was unterschreim bei eich?	ma-f4	0.96	ma-f24	0.01	ma-f14	0.01
+ma-f4	Chef sagen ich muss schreiben Name, wo ist Dokument?	ma-f4	0.89	ma-f10	0.03	ma-f20	0.02
+ma-f4	Welche Verträge liegen für mich zur Unterschrift?	ma_w:vertragma	0.61	ma-f4	0.31	ma-f10	0.04
+ma-f4	Habe ich die Datenschutzerklärung schon unterzeichnet?	ma-f23	0.22	ma-f4	0.11	ma_aushang	0.09
+ma-f4	Bei welchem Dokument fehlt noch mein Name?	ma-f4	0.92	ma-f14	0.03	ma-f12	0.02
+ma-f4	Gibt es etwas, das ich mit dem Finger unterschreiben soll?	ma-f4	0.83	ma-f10	0.07	ma_w:vertragma	0.02
+ma-f4	Wartet noch ein Protokoll auf meine Unterschrift?	ma-f4	0.90	ma-f25	0.03	ma_w:vertragma	0.02
+ma-f4	Was muss ich bis Freitag alles signiert haben?	ma-f4	0.38	ma-f3	0.26	ma-f24	0.21
+ma-f4	Ist mein Arbeitsvertrag von mir unterschrieben?	ma_w:vertragma	1.00	ma-f25	0.00	ma-f14	0.00
+ma-f4	Zeig mir die Dokumente, die ich noch nicht unterschrieben habe	ma-f4	0.65	ma_w:vertragma	0.10	ma-f25	0.06
+ma-f4	Muss ich die Unterweisung noch gegenzeichnen?	ma-f4	0.72	ma-f28	0.12	ma-f14	0.02
+ma-f4	Welche Papiere brauchen meine Unterschrift?	ma-f4	0.96	ma-f14	0.01	ma-f25	0.01
+ma-f5	Stunden bis jetzt?	ma-f5	0.98	ma_ist	0.01	ma-f1	0.00
+ma-f5	Plus oder minus?	ma-f5	0.40	ma_w:pausenabzug	0.26	ma_x:fremde-daten	0.14
+ma-f5	Kontostand Stunden?	ma-f5	1.00	ma_w:pausenabzug	0.00	ma-f6	0.00
+ma-f5	Schon über Soll?	ma-f5	0.71	ma_w:frueher	0.15	ma_w:abfahrt	0.05
+ma-f5	Stunden im November?	ma-f5	1.00	ma_zeit_falsch	0.00	ma-a:geld	0.00
+ma-f5	Überstunden bei mir?	ma-f5	0.93	ma_ist	0.04	ma_w:pausenabzug	0.01
+ma-f5	Reichen meine Stunden?	ma-f5	0.90	ma_w:pausenabzug	0.04	ma-f6	0.02
+ma-f5	Stunden diese Woche?	ma-f5	0.88	ma-f1	0.11	wetter	0.00
+ma-f5	Ich führ zu Hause ein kleines Heft und will abgleichen, was bei euch für Dezember an Arbeitszeit steht	ma_abweichung	0.10	ma_w:pausenabzug	0.07	ma-f90	0.06
+ma-f5	Gefühlt hab ich diesen Monat nur gearbeitet, aber was kommt da am Ende wirklich zusammen	ma-f5	0.83	ma_zeit_falsch	0.12	ma_ist	0.00
+ma-f5	Mein Vertrag geht über hundertsechzig im Monat, bin ich da schon drüber oder muss ich noch was drauflegen	ma_w:vertragma	0.38	ma-f5	0.25	ma-f14	0.05
+ma-f5	Wenn ich im Januar eine Woche abbummeln will, brauch ich genug auf dem Konto, wie viel liegt denn da	ma-f5	0.45	ma-f6	0.18	ma-f90	0.11
+ma-f5	Letzten Monat fehlte mir ein ganzer Tag, deshalb schau ich jetzt lieber vorher nach, wie viel bei mir gezählt ist	ma-f42	0.36	ma-f5	0.26	ma_zeit_falsch	0.10
+ma-f5	Der Joris kommt auf hundertachtzig, ich will wissen, wo ich im Vergleich dazu stehe	ma_fahrt_ja	0.09	ma-f2	0.08	ma-f92	0.07
+ma-f5	Ich war zwei Tage krank und zwei Tage im Urlaub, was bleibt mir da an geleisteter Zeit für diesen Monat	ma-f90	0.33	ma-f6	0.18	ma-f5	0.09
+ma-f5	Nur mal so aus Neugier, was hab ich im ganzen Jahr an Arbeitszeit angesammelt	ma-f5	0.80	ma-f1	0.02	ma_ist	0.02
+ma-f5	Bei dem ganzen Hin und Her mit den Nachtschichten hab ich den Überblick verloren, was steht auf meinem Zeitkonto	ma-f5	0.89	ma_tag_fehlt	0.03	ma_material_verlust	0.01
+ma-f5	Falls ich im Minus bin, würde ich gern noch eine Schicht machen, deshalb die Frage nach meinem Stand	ma_frage	0.22	ma_tausch	0.09	ma_unsicher	0.06
+ma-f5	äh ich wollt wissen wie viel stunden ich hab diesen monat	ma-f5	0.99	ma_w:vertragma	0.00	ma-f43	0.00
+ma-f5	ja sag mal bin ich im plus äh oder muss ich noch was nacharbeiten	ma-f24	0.66	ma-f5	0.15	ma-f3	0.03
+ma-f5	ähm meine überstunden wo stehen die grad	ma-f5	0.36	ma_zeit_falsch	0.14	ma_ist	0.12
+ma-f5	hallo du kannst du mir die stunden vom letzten monat sagen	ma-f5	0.96	ma_zeit_falsch	0.02	nix	0.00
+ma-f5	also ich hab gerechnet und komm auf hundertvierzig äh was hast du	nix	0.48	ma-f5	0.20	ma_spaeter	0.09
+ma-f5	wie viel hab ich eigentlich gearbeitet seit dem ersten	ma-f5	0.98	ma-f1	0.00	ma-f6	0.00
+ma-f5	die nachtstunden äh wie viel sind das bei mir im dezember	ma-f5	0.94	ma-f1	0.02	ma_w:zuschlagma	0.01
+ma-f5	moment ähm hab ich mein soll schon voll oder nich	ma-f5	0.50	ma-f6	0.14	ma-f16	0.03
+ma-f5	sag ma wie weit bin ich denn mit den stunden	ma-f5	0.93	ma-f10	0.02	ma-f90	0.01
+ma-f5	kannst mal gucken was auf meinem stundenkonto drauf is	ma-f5	0.94	ma-f26	0.01	ma_tag_fehlt	0.01
+ma-f5	Wia vui Stund hob i im Dezember scho?	ma-f5	1.00	ma-f16	0.00	ma_ist	0.00
+ma-f5	Wie viel Stunde han i scho gschafft den Monet?	ma-f5	0.99	ma-f1	0.01	ma_ist	0.00
+ma-f5	Woveel Stünnen heff ick al op'n Tähler?	ma-f5	0.98	ma_ist	0.00	ma_gelesen	0.00
+ma-f5	Wat hann isch an Üvverstunde om Konto?	ma-f5	0.47	nix	0.07	ma_w:pausenabzug	0.06
+ma-f5	Wie ville Stunden hab ick'n diesen Monat uff'm Buckel?	ma-f5	1.00	ma-f90	0.00	ma-f6	0.00
+ma-f5	Stunden von mir diese Monat wie viel?	ma-f5	1.00	ma_w:fremderlohn	0.00	ma-f90	0.00
+ma-f5	Ich genug arbeiten oder fehlen Stunden?	ma-f5	0.55	ma_w:pausenabzug	0.18	ma_zeit_falsch	0.14
+ma-f5	Wieviel Schtundn hab'ch'n schon zusamm?	ma-f5	0.99	ma-f6	0.00	ma-f16	0.00
+ma-f5	Bin i im Plus odr han i Schulda bei dr Zeit?	ma-f5	0.18	ma_gesund	0.17	ma_krank	0.11
+ma-f5	Mein Konto Zeit, wie viel stehen?	ma-f5	0.91	ma-f6	0.04	ma-f1	0.01
+ma-f5	Wie viele Stunden habe ich nachts gearbeitet?	ma-f5	0.88	ma_ist	0.07	ma_zeit_falsch	0.02
+ma-f5	Wie viele Tage habe ich im Dezember gearbeitet?	ma-f5	0.95	ma-f42	0.01	ma-f6	0.01
+ma-f5	Kann ich Überstunden abfeiern, wie viele sind es?	ma-f5	0.90	ma-f90	0.06	ma_urlaub	0.01
+ma-f5	Wie steht mein Arbeitszeitkonto Ende November?	ma-f5	0.99	ma_ist	0.00	ma_w:vertragma	0.00
+ma-f5	Was fehlt mir noch bis zum Monatssoll?	ma-f3	0.83	ma-f5	0.07	ma-f6	0.05
+ma-f5	Wie viele Stunden hatte ich letzte Woche?	ma-f5	0.96	ma-f1	0.01	ma-f42	0.01
+ma-f5	Sind meine Stunden vom 21.12. schon drin?	ma-f5	0.92	ma_zeit_falsch	0.06	ma-f23	0.00
+ma-f5	Wurde mir der Samstag voll angerechnet, wie viele Stunden waren das?	ma-f5	0.45	ma_zeit_falsch	0.33	ma_ist	0.07
+ma-f5	Wie viele Stunden zählen bis heute?	ma-f5	0.95	ma-f90	0.03	ma_ist	0.01
+ma-f5	Meine geleistete Zeit seit Oktober?	ma-f5	0.98	ma_ist	0.01	ma-f42	0.00
+ma-f6	Urlaub übrig?	ma-f6	0.94	ma_urlaub	0.05	ma_antrag_weg	0.00
+ma-f6	Wie viele Tage noch?	ma-f6	0.97	ma-f90	0.02	ma-f19	0.01
+ma-f6	Resttage bei mir?	ma-f6	0.99	ma_w:vertragma	0.00	ma-f26	0.00
+ma-f6	Urlaubsanspruch 2027?	ma-f6	0.91	ma_urlaub	0.06	ma_antrag_weg	0.02
+ma-f6	Noch frei nehmbar?	ma_urlaub	0.76	ma-f6	0.16	ma-f19	0.06
+ma-f6	Verfällt da was?	ma-f14	0.68	ma-f90	0.19	ma_w:maauto	0.03
+ma-f6	Urlaub vom Vorjahr?	ma-f6	0.85	ma_urlaub	0.08	ma_antrag_weg	0.02
+ma-f6	Schon alles genommen?	ma-f5	0.20	ma-f16	0.17	ma_uebergabe_ja	0.15
+ma-f6	Mein Kontingent	ma-f6	0.46	ma-f5	0.36	ma-f18	0.05
+ma-f6	Tage für Sommer?	ma-f6	0.66	ma_urlaub	0.32	ma-f19	0.02
+ma-f6	Wir wollen im Sommer drei Wochen zu den Schwiegereltern, und ich weiß nicht, ob mir dafür genug Tage bleiben	ma_urlaub	0.59	ma_unsicher	0.12	ma_tausch_nein	0.11
+ma-f6	Im Frühjahr war ich schon zehn Tage weg, plus Ostern, wie viel bleibt mir dann noch bis Silvester	ma-f6	0.92	ma-f19	0.03	ma_urlaub	0.02
+ma-f6	Ich will jetzt nichts beantragen, ich möchte nur wissen, wie viele Tage ich theoretisch noch nehmen könnte	ma-f6	0.21	ma_buch	0.07	ma_auto	0.07
+ma-f6	Man hat mir gesagt, dass alte Tage Ende März weg sind, betrifft mich das, und um wie viele geht es	nix	0.43	ma_krank	0.40	ma_gesund	0.04
+ma-f6	Bevor ich die Flüge buche, muss ich sicher sein, dass mein Guthaben für vierzehn Tage reicht	ma-f6	0.29	ma-f90	0.13	ma-f19	0.08
+ma-f6	Als Teilzeitkraft hab ich ja weniger als die anderen, was steht mir denn insgesamt zu	ma-f5	0.26	ma_uebergabe_teil	0.16	ma_w:fremderlohn	0.12
+ma-f6	Ich hab im Mai angefangen, bekomme ich da den vollen Jahresurlaub oder nur einen Teil	ma_urlaub	0.23	ma_vorschuss	0.15	ma-f5	0.07
+ma-f6	Meine Tochter hat Ferien und ich würde gern noch was nehmen, falls ich überhaupt noch was habe	ma-f6	0.41	ma_urlaub	0.12	ma-f21	0.10
+ma-f6	Zwischen Weihnachten und Neujahr war ich krank statt im Urlaub, hab ich die Tage jetzt wieder gut	ma-f19	0.36	ma_gesund	0.19	ma-f42	0.13
+ma-f6	Wenn ich die zwei Brückentage abziehe, die schon genehmigt sind, was bleibt übrig	ma-f90	0.20	ma-f27	0.16	ma-f19	0.13
+ma-f6	äh wie viel urlaub hab ich denn noch dieses jahr	ma-f6	1.00	ma-f19	0.00	ma-f5	0.00
+ma-f6	ja hallo ich wollt mal fragen wegen meinen resttagen	ma_frage	0.29	ma-f26	0.28	ma_antrag_weg	0.05
+ma-f6	sag mal hab ich noch urlaub oder is das alles weg	ma-f6	0.96	ma-f26	0.01	ma-f19	0.01
+ma-f6	ähm im nächsten jahr wie viele tage krieg ich da	ma-f6	0.39	ma-f90	0.33	ma-f19	0.09
+ma-f6	also ich dachte ich hab noch acht äh stimmt das	ma_daten	0.39	ma_zeit_falsch	0.15	ma-f30	0.14
+ma-f6	wie viel hab ich schon genommen und was is noch da	ma-f6	0.55	ma-f5	0.25	ma-f16	0.07
+ma-f6	moment äh verfällt mein urlaub ende dezember	ma-f6	0.42	ma_antrag_weg	0.23	ma_urlaub	0.11
+ma-f6	du ich plan grad den sommer wie viel tage hab ich dafür	ma-f6	0.46	ma-f90	0.21	ma-f43	0.14
+ma-f6	die alten tage vom letzten jahr sind die noch da	ma-f6	0.60	ma-f42	0.10	nix	0.09
+ma-f6	kannst du mir sagen wie viel urlaub mir zusteht	ma-f90	0.50	ma-f6	0.30	ma-f10	0.11
+ma-f6	Wia vui Urlaub hob i no guat?	ma-f6	1.00	ma-f21	0.00	ma-f26	0.00
+ma-f6	Wie viel Däg Urlaub han i no?	ma-f6	1.00	ma-f21	0.00	ma-f42	0.00
+ma-f6	Woveel Daag Urlaub heff ick noch?	ma-f6	0.98	ma-f21	0.01	ma_urlaub	0.00
+ma-f6	Hann isch noch Urlaub övrisch?	ma-f6	0.86	ma_urlaub	0.06	ma-f26	0.02
+ma-f6	Wat hab ick noch an Urlaubstagen zu verballern?	ma-f6	0.96	ma_anliegen	0.01	ma-f19	0.01
+ma-f6	Urlaub noch wie viel Tag für mich?	ma-f6	0.96	ma-f90	0.01	ma-f43	0.01
+ma-f6	Ich diese Jahr noch Urlaub haben oder fertig?	ma-f6	0.95	ma-f19	0.01	ma-f26	0.01
+ma-f6	Wieviel Daache Urlaub hab'ch'n noch?	ma-f6	1.00	ma-f19	0.00	ma-f21	0.00
+ma-f6	Han i no Ferie zguet?	ma-f6	0.86	ma-f19	0.09	ma-f26	0.02
+ma-f6	Nächste Jahr Urlaub Tage von mir, wie viel?	ma-f6	0.93	ma-f42	0.03	ma-f19	0.01
+ma-f6	Reicht mein Urlaub für zwei Wochen im August?	ma_urlaub	0.49	ma-f6	0.49	ma-f19	0.01
+ma-f6	Wie viele Urlaubstage habe ich dieses Jahr schon verbraucht?	ma-f6	0.94	ma-f5	0.02	ma-f42	0.01
+ma-f6	Zählt der 24. Dezember als ganzer Urlaubstag bei mir?	ma_urlaub	0.75	ma-f90	0.09	ma-f6	0.08
+ma-f6	Wie viele freie Tage kann ich noch einreichen?	ma-f6	0.74	ma-f19	0.15	ma_urlaub	0.05
+ma-f6	Bis wann muss ich den alten Urlaub nehmen?	ma-f90	0.94	ma_urlaub	0.02	ma-f6	0.01
+ma-f6	Wie viel Urlaub bringe ich ins neue Jahr mit?	ma-f6	0.85	ma-f43	0.10	ma-f90	0.01
+ma-f6	Wie hoch ist mein Jahresurlaub?	ma-f6	0.58	ma-f43	0.29	ma_w:vertragma	0.03
+ma-f6	Wie viele Tage bleiben nach meinem Urlaub im Januar?	ma-f6	0.84	ma_urlaub	0.07	ma-f26	0.03
+ma-f6	Ist mein Urlaubskonto leer?	ma-f6	0.96	ma-f26	0.02	nix	0.01
+ma-f6	Wie viel Resturlaub steht am Jahresende noch?	ma-f6	0.99	ma-f90	0.00	ma-f19	0.00
+ma-f7	Hotel oder Pension?	ma-f7	0.92	ma_unterkunft	0.07	nix	0.00
+ma-f7	Wo übernachten?	ma-f7	1.00	ma-f2	0.00	ma-f22	0.00
+ma-f7	Adresse vom Haus?	ma-f7	0.90	ma-f20	0.05	ma-f2	0.03
+ma-f7	Welche Unterkunft?	ma-f7	0.99	ma_unterkunft	0.00	ma-f10	0.00
+ma-f7	Schlafen heute wo?	ma-f7	0.99	nix	0.01	ma-f1	0.00
+ma-f7	Bett in Testdorf?	ma-f7	1.00	ma_unterkunft	0.00	wetter	0.00
+ma-f7	Welches Stockwerk?	ma-f1	0.31	ma-f21	0.14	ma-f11	0.08
+ma-f7	Wo ist der Schlüssel fürs Zimmer?	ma_unterkunft	0.55	ma-f7	0.38	ma-f10	0.03
+ma-f7	Unterkunft ab Montag?	ma-f7	0.78	ma_unterkunft	0.19	ma_urlaub	0.01
+ma-f7	Ich komm erst gegen Mitternacht vom Gleis und will dann nicht noch rumsuchen, welches Haus ist es und wo steht es	ma-f7	0.28	ma_unterkunft	0.13	ma_fahrt_problem	0.13
+ma-f7	Letzte Woche war ich in der Pension Probe, aber da ist jetzt wohl ein anderer drin, wohin soll ich diesmal	ma-f13	0.13	ma_kollege_fehlt	0.13	ma_tag_fehlt	0.11
+ma-f7	Meine Mutter will mir ein Paket schicken und braucht die Anschrift, wo ich die Woche über bin	ma_anliegen	0.34	ma_abend	0.23	ma_tausch	0.10
+ma-f7	Zwei Stunden Heimfahrt schaff ich nach der Nacht nicht mehr, habt ihr mir irgendwo ein Bett besorgt	ma-f7	0.34	ma_unterkunft	0.23	ma_w:pausenabzug	0.10
+ma-f7	Das Navi will eine Straße haben, wie lautet die von dem Haus, in dem wir untergebracht sind	ma-f7	0.87	ma-f2	0.05	ma_nachricht	0.02
+ma-f7	Ich steh mit Sack und Pack vor der Tür und keiner macht auf, bin ich hier überhaupt richtig zum Schlafen	ma_fahrt_problem	0.24	ma_unterkunft	0.21	ma_feierabend	0.11
+ma-f7	Elif hat gemeint, wir wären alle im Haus Übungsblick, ich find mich da aber nicht auf der Liste, wo bin ich dann	ma_fahrt_problem	0.20	ma_kollege_fehlt	0.17	ma-f2	0.16
+ma-f7	Ab dem zweiten Januar bin ich ja auf der anderen Stelle, bleib ich im selben Zimmer oder zieh ich um	ma_tausch_nein	0.15	ma_fahrt_ja	0.09	ma_daten	0.08
+ma-f7	Bevor ich den Koffer packe, möchte ich wissen, ob es da Bettwäsche gibt und welches Haus das überhaupt ist	ma-f7	0.45	ma_unterkunft	0.10	ma_w:maauto	0.04
+ma-f7	Muss ich mir selbst was suchen für die Nacht, oder ist da etwas für mich gebucht	ma-f1	0.44	ma-f30	0.08	ma-f26	0.07
+ma-f7	äh wo schlaf ich denn die woche	ma-f7	0.99	ma-f1	0.01	nix	0.00
+ma-f7	ja hallo ich bin jetzt in modellingen wo is denn meine unterkunft	ma-f7	0.95	nix	0.01	ma_vorort	0.01
+ma-f7	sag mal wie heißt das hotel nochmal ähm wo ich bin	ma-f7	0.76	ma-f10	0.21	nix	0.03
+ma-f7	hab ich ein zimmer für mich oder bin ich mit einem zusammen drin	ma-f8	0.51	ma-f7	0.20	ma_fahrt_ja	0.08
+ma-f7	also ich brauch die adresse von der pension äh fürs navi	ma-f7	0.84	ma_anliegen	0.07	ma-f2	0.03
+ma-f7	moment welches zimmer war das nochmal die zwölf oder die einundzwanzig	ma-f7	0.56	ma-f1	0.15	ma-f18	0.05
+ma-f7	wo kann ich mich nach der nachtschicht hinhauen	ma-f1	0.17	ma_verf_nein	0.09	ma_verf_ja	0.09
+ma-f7	äh ab wann kann ich da rein in das zimmer	ma_unterkunft	0.64	ma-f7	0.11	ma-f19	0.07
+ma-f7	is das noch die wohnung von letztem mal oder eine andere	ma-f30	0.64	nix	0.09	ma-f7	0.03
+ma-f7	wer hat denn den schlüssel für das haus äh und wo steht das	ma-f7	0.62	ma-f20	0.15	ma_unterkunft	0.06
+ma-f7	Wo derf i heit Nacht schlaffa?	ma-f7	0.90	ma-f19	0.03	ma-f1	0.03
+ma-f7	Wo ben i denn untrbracht?	ma-f7	0.88	ma-f2	0.08	ma-f22	0.01
+ma-f7	Wo slaap ick vunnacht?	ma-f7	1.00	ma-f2	0.00	ma-f22	0.00
+ma-f7	Wo bin ich dann ungerjebracht?	ma-f92	0.28	ma-f7	0.21	ma-f2	0.05
+ma-f7	In welcher Bude hau ick mir heute hin?	ma-f7	0.89	ma-f1	0.08	ma-f18	0.01
+ma-f7	Wo ich schlafen diese Woche?	ma-f7	0.97	ma-f1	0.02	ma-f5	0.00
+ma-f7	Haus für mich wo, welche Straße?	ma-f7	0.91	ma-f2	0.05	ma-f20	0.02
+ma-f7	Wo penn'ch'n heite?	ma-f7	0.99	ma-f10	0.00	ma-f2	0.00
+ma-f7	Wo han i mis Bett die Wuche?	ma-f7	1.00	nix	0.00	ma_unterkunft	0.00
+ma-f7	Zimmer von mir welche Nummer bitte?	ma-f22	0.82	ma-f18	0.05	ma-f21	0.04
+ma-f7	Wie komme ich vom Bahnhof zu meinem Quartier?	ma-f7	0.92	nix	0.03	ma_unterkunft	0.02
+ma-f7	In welchem Haus habe ich ein Bett?	ma-f7	1.00	ma_unterkunft	0.00	ma_w:pause	0.00
+ma-f7	Bis wann kann ich im Zimmer bleiben?	ma-f7	0.55	ma_unterkunft	0.12	ma-f19	0.08
+ma-f7	Wer schläft mit mir im Zimmer?	ma-f7	0.91	ma-f8	0.06	ma_unterkunft	0.03
+ma-f7	Hat meine Unterkunft eine Küche?	ma_unterkunft	0.45	nix	0.38	ma-f7	0.14
+ma-f7	Wo wohne ich ab dem 4. Januar?	ma-f7	0.99	ma-f19	0.00	ma-f22	0.00
+ma-f7	Unter welcher Adresse erreicht man mich in der Unterkunft?	ma-f7	0.86	ma-f20	0.04	ma-f2	0.04
+ma-f7	Ist für mich in Beispielhausen etwas zum Schlafen gebucht?	ma-f7	0.83	ma_unterkunft	0.10	ma_ist	0.01
+ma-f7	Wie heißt die Pension, in der ich untergebracht bin?	ma-f7	0.98	ma_unterkunft	0.02	ma-f20	0.00
+ma-f7	Wo steht das Haus, in dem wir schlafen?	ma-f7	0.99	ma_unterkunft	0.01	ma_abfahrt	0.00
+ma-f8	Wer sitzt mit drin?	ma-f8	0.96	ma-f17	0.04	ma_abfahrt	0.00
+ma-f8	Bei wem einsteigen?	ma-f8	0.76	ma_abfahrt	0.21	ma-f17	0.02
+ma-f8	Fahre ich alleine?	ma-f8	0.73	ma_fahrt_nein	0.24	ma-f18	0.02
+ma-f8	Wie viele im Auto?	ma-f8	0.75	nix	0.18	ma-f18	0.02
+ma-f8	Mitfahrt am Montag?	ma-f8	0.78	ma_fahrt_ja	0.13	ma_fahrt_nein	0.08
+ma-f8	Fahrgemeinschaft morgen?	ma-f8	0.81	ma_fahrt_ja	0.10	ma_fahrt_nein	0.07
+ma-f8	Mein eigenes Auto ist in der Werkstatt, und ich hoffe, dass mich morgen jemand einsammelt, wer wäre das denn	ma-f8	0.42	ma_abfahrt	0.11	ma_auto	0.10
+ma-f8	Wir sollten doch zu viert los, aber hier stehen nur zwei, wer gehört da noch dazu	ma_leute	0.31	ma_team	0.12	ma_kollege_fehlt	0.09
+ma-f8	Ich soll am Steuer sitzen, weiß aber gar nicht, wen ich unterwegs alles einladen muss	ma_fahrt_problem	0.19	ma_fahrt_nein	0.14	ma-f8	0.13
+ma-f8	Falls mich der Arvid abholt, ruf ich ihn gleich an, ist er das oder jemand anderes	ma_kollege_fehlt	0.35	ma_fahrt_problem	0.22	ma_unfall	0.06
+ma-f8	Bei der letzten Tour hab ich eine Stunde gewartet, deshalb will ich vorher wissen, mit wem ich im Wagen bin	ma-f8	0.22	ma_fahrt_problem	0.19	ma_fahrt_ja	0.17
+ma-f8	Ich hab noch einen Kasten Wasser dabei, passt der rein, also wie viele Leute sind wir auf der Fahrt	ma-f8	0.51	ma_auto	0.14	ma_panne	0.05
+ma-f8	Meine Nachbarin arbeitet ja auch bei euch, sitzen wir am Dienstag zusammen im Bus	ma-f8	0.48	ma-f17	0.19	ma_fahrt_ja	0.11
+ma-f8	Wenn keiner aus meiner Ecke kommt, fahr ich halt selbst, aber sag erst mal, ob jemand eingeteilt ist, der mich holt	ma_fahrt_problem	0.39	ma_fahrt_nein	0.12	ma_abfahrt	0.08
+ma-f8	Den Sverre hab ich nicht erreicht, ist der überhaupt derjenige, der mich morgen mitnimmt	ma-f18	0.21	ma_fahrt_problem	0.11	nix	0.04
+ma-f8	Zurück komm ich wohl nicht mit denselben Leuten, wer ist auf der Heimfahrt bei mir im Auto	ma-f8	0.63	ma_fahrt_nein	0.33	ma_fahrt_problem	0.02
+ma-f8	äh wer nimmt mich denn morgen mit	ma-f8	0.82	ma_abfahrt	0.13	ma_fahrt_ja	0.03
+ma-f8	ja sag mal ähm fahr ich selber oder holt mich wer ab	ma_abfahrt	0.83	ma_fahrt_ja	0.08	ma-f8	0.06
+ma-f8	hallo ich steh hier und wart wer sollte mich denn abholen	ma_abfahrt	0.48	ma_fahrt_problem	0.47	ma_vorort	0.01
+ma-f8	wen muss ich denn morgen alles einsammeln	ma-f8	0.75	ma-f17	0.13	ma-f3	0.04
+ma-f8	also äh sitz ich beim bruno im auto oder beim piet	ma_fahrt_ja	0.56	ma-f8	0.23	ma-f18	0.12
+ma-f8	wer is denn noch bei uns im bus morgen früh	ma-f8	0.89	ma-f17	0.09	ma_abfahrt	0.01
+ma-f8	ähm für die rückfahrt wer fährt da mit	ma-f8	0.91	ma_fahrt_ja	0.03	ma_fahrt_nein	0.03
+ma-f8	moment fahren wir morgen zu dritt oder zu viert	ma-f8	0.68	ma_abfahrt	0.12	ma_fahrt_ja	0.05
+ma-f8	mit wem bin ich im auto am mittwoch	ma-f8	1.00	ma_fahrt_ja	0.00	ma-f17	0.00
+ma-f8	der fahrer von morgen äh wer is das bei mir	ma-f8	0.91	ma-f17	0.05	ma-f20	0.01
+ma-f8	Mit wem fahr i morgn mit?	ma-f8	0.99	ma_fahrt_ja	0.00	ma-f17	0.00
+ma-f8	Wer nimmt mi morn mit?	ma-f8	0.85	ma_abfahrt	0.12	ma-f17	0.02
+ma-f8	Wer nimmt mi morgen mit in't Auto?	ma-f8	0.97	ma_abfahrt	0.02	ma_fahrt_ja	0.01
+ma-f8	Mit wäm fahr isch dann morje?	ma-f8	0.56	ma_fahrt_ja	0.25	nix	0.04
+ma-f8	Wer kutschiert mir'n morjen hin?	ma-f8	0.94	ma_abfahrt	0.03	ma-f17	0.01
+ma-f8	Wer ist mein Fahrer morgen, ich nicht wissen	ma-f8	0.63	ma-f17	0.14	ma-f20	0.07
+ma-f8	Ich Auto mit welche Leute?	ma-f8	0.79	ma-f18	0.13	ma-f17	0.03
+ma-f8	Mit wem fahr'ch'n morschn mit?	ma-f8	0.99	ma-f17	0.01	ma_fahrt_ja	0.00
+ma-f8	Bi wem sitz i im Auto?	ma-f8	0.96	ma_fahrt_ja	0.02	ma_fahrt_nein	0.01
+ma-f8	Wer kommen mich holen Haus?	ma_abfahrt	0.93	ma-f8	0.03	ma-f7	0.02
+ma-f8	Wer fährt den Bus, in dem ich morgen sitze?	ma-f8	0.96	ma_fahrt_ja	0.02	ma_abfahrt	0.01
+ma-f8	Nehme ich morgen jemanden mit?	ma-f8	0.80	ma_fahrt_ja	0.11	ma-f17	0.02
+ma-f8	Wann holt mich mein Fahrer ab?	ma_abfahrt	0.76	ma-f8	0.09	ma_fahrt_problem	0.04
+ma-f8	Wer fährt von Testdorf aus mit mir zurück?	ma-f8	0.92	ma-f17	0.05	ma_fahrt_nein	0.02
+ma-f8	Wer sitzt am Freitag bei mir im Wagen?	ma-f8	1.00	ma_abfahrt	0.00	ma_fahrt_nein	0.00
+ma-f8	Um wie viel Uhr fährt mein Fahrer los?	ma_abfahrt	0.73	ma-f8	0.19	ma_w:abfahrt	0.03
+ma-f8	Ist Linus morgen mein Mitfahrer?	ma-f8	0.99	ma-f17	0.00	ma_fahrt_ja	0.00
+ma-f8	Welche Kollegen fahren in meinem Auto?	ma-f8	0.91	ma-f18	0.05	ma_fahrt_nein	0.01
+ma-f8	Muss ich morgen selbst fahren?	ma-f8	0.35	ma_abfahrt	0.25	ma_fahrt_nein	0.09
+ma-f8	Hat meine Fahrgemeinschaft noch einen Platz frei?	ma-f8	0.58	ma_fahrt_ja	0.31	ma_fahrt_nein	0.06
+ma-f9	Was heißt Sakra?	ma-f9	1.00	nix	0.00	ma-f17	0.00
+ma-f9	Feste Absperrung bedeutet?	ma-f9	0.98	ma_problem	0.01	ma-f28	0.00
+ma-f9	Rottenaufsicht, was macht der?	ma-f9	0.83	ma-f43	0.06	ma-f17	0.03
+ma-f9	Was ist ein Betra?	ma-f9	1.00	nix	0.00	ma-f10	0.00
+ma-f9	Abkürzung ZvF?	ma-f9	0.84	ma_w:pausenabzug	0.05	ma-f92	0.04
+ma-f9	Was meint Lichtraumprofil?	ma-f9	0.63	nix	0.19	ma-f26	0.08
+ma-f9	BüP wofür?	ma-f9	1.00	ma-f10	0.00	ma-f14	0.00
+ma-f9	Gefahrenbereich, was genau?	ma-f9	0.69	ma_w:maauto	0.06	ma-f30	0.04
+ma-f9	Sperrpause ist was?	ma-f9	1.00	ma_problem	0.00	ma_w:pause	0.00
+ma-f9	Und Räumzeit?	nix	0.18	ma-f9	0.15	ma_w:frueher	0.14
+ma-f9	Im Kurs hat der Ausbilder ständig vom Sicherungsplan geredet, und ich hab mich nicht getraut zu fragen, was da eigentlich drinsteht	ma-f9	0.36	ma-f28	0.16	ma_abweichung	0.07
+ma-f9	Auf dem Zettel für heute steht etwas von einer Langsamfahrstelle, muss ich mir darunter etwas Bestimmtes vorstellen	ma_nachricht	0.13	ma_spaeter	0.13	ma-f1	0.12
+ma-f9	Der Sakra hat geschrien, wir sollen aus dem Regellichtraum raus, ich bin gegangen, aber was ist das überhaupt	ma-f9	0.17	ma_aushang	0.10	ma_nachricht	0.06
+ma-f9	Ich lerne gerade für die Prüfung und bring Selbstsicherung und Fremdsicherung durcheinander, wo ist da der Unterschied	ma-f28	0.34	ma-f10	0.20	ma-f9	0.15
+ma-f9	Überall lese ich vier Buchstaben, UvBF heißt das glaube ich, wofür stehen die	ma-f10	0.36	ma_buch	0.26	ma-f9	0.08
+ma-f9	Mein Sohn hat mich gefragt, was ein Sicherungsposten ist, und ich konnte es nicht gut erklären, hilf mir mal	ma-f9	0.41	nix	0.39	ma_anliegen	0.06
+ma-f9	In dem Heft steht, die Annäherungsstrecke wird berechnet, aber was damit gemeint ist, steht da nicht	ma-f9	0.54	ma_problem	0.12	ma-f10	0.07
+ma-f9	Seit zwei Jahren höre ich Rottenwarnanlage und nicke nur, kannst du mir das mal in einfachen Worten sagen	ma_material	0.20	ma_material_verlust	0.16	ma_ruhe_aus	0.12
+ma-f9	Beim Unterschreiben stand da was von G25, ist das eine Untersuchung oder ein Formular	ma-f14	0.91	ma_anliegen	0.05	ma-f25	0.02
+ma-f9	Wenn der Fahrdienstleiter von gesperrtem Gleis spricht, heißt das dann, dass wirklich gar nichts kommt	ma_problem	0.28	ma-f9	0.14	ma_fahrt_problem	0.13
+ma-f9	äh sag mal was is denn ein bahnerder	nix	0.97	ma-f9	0.01	ma-f93	0.00
+ma-f9	ja ähm in der unterweisung war was mit sicherungsfrist was is das	ma-f9	0.69	ma-f28	0.22	ma_aushang	0.03
+ma-f9	hallo was bedeutet das wort profilfreiheit äh ich habs nich verstanden	ma-f9	0.95	ma-f10	0.01	ma_x:mitteilungen	0.00
+ma-f9	was is der unterschied zwischen sipo und sakra	ma-f9	0.90	ma-f17	0.02	ma-f28	0.01
+ma-f9	also äh der chef sagt betra was meint der damit	ma-f9	0.68	ma_anliegen	0.05	ma-f43	0.04
+ma-f9	ähm oberleitung schutzabstand was heißt das genau	ma-f9	0.65	ma_problem	0.12	ma-f10	0.10
+ma-f9	was war das nochmal mit dem zwei klang signal was bedeutet das	ma-f9	0.94	ma-f10	0.04	nix	0.01
+ma-f9	moment äh wofür steht denn sas	ma-f9	0.68	ma-f1	0.10	ma-f23	0.03
+ma-f9	erklär mir mal was ein gleiswechselbetrieb is	ma-f9	0.67	ma-f30	0.25	ma_abweichung	0.05
+ma-f9	das wort hab ich nie gehört nachbargleis äh ist das das daneben	ma-f9	0.80	ma_problem	0.11	ma_aushang	0.01
+ma-f9	Wos hoaßt'n des, Rottenwarnung?	ma-f9	0.96	wetter	0.01	ma_problem	0.01
+ma-f9	Was isch des, a Sicherungsaufsicht?	ma-f9	1.00	ma-f23	0.00	ma_w:steuernrma	0.00
+ma-f9	Wat is dat, en Sperrpaus?	ma-f9	0.97	ma_w:pause	0.03	ma_problem	0.00
+ma-f9	Wat heeßt'n ditte, Absperrposten?	ma-f9	0.86	ma_problem	0.03	ma_anliegen	0.02
+ma-f9	Wat es dann ene Sicherungsplan?	ma-f9	0.64	ma-f29	0.10	ma-f30	0.06
+ma-f9	Diese Wort Lichtraum, was bedeuten?	ma-f9	1.00	ma-f26	0.00	ma_x:mitteilungen	0.00
+ma-f9	Sipo sagen alle, was ist Sipo?	ma-f9	0.13	ma-f14	0.13	ma-f23	0.08
+ma-f9	Was heeßt'n das, Räumungszeit?	ma-f9	0.78	ma-f90	0.03	ma_w:pause	0.03
+ma-f9	Was isch en Warnabstand gnau?	ma-f6	0.24	ma-f9	0.15	ma-f21	0.15
+ma-f9	Ich nicht kennen Wort Gleisfeld, erklären bitte	ma-f9	0.43	ma-f10	0.40	nix	0.02
+ma-f9	Was ist mit Sichtweite in der Unterweisung gemeint?	ma-f9	0.86	ma-f28	0.05	ma-f17	0.01
+ma-f9	Wofür steht die Abkürzung BüP?	ma-f9	0.99	ma_anliegen	0.00	ma_w:pause	0.00
+ma-f9	Was macht ein Bahnübergangsposten eigentlich?	ma-f9	0.38	nix	0.14	ma-f90	0.07
+ma-f9	Was versteht man unter einem Schutzhalt?	ma-f9	0.97	ma-f10	0.01	nix	0.00
+ma-f9	Was bedeutet Ks-Signal?	ma-f9	1.00	ma-f4	0.00	ma-f24	0.00
+ma-f9	Was ist der Unterschied zwischen Sperrung und Sperrpause?	ma-f9	0.75	ma_w:pausenabzug	0.06	ma_problem	0.05
+ma-f9	Was heißt es, wenn eine Betra gilt?	ma-f9	0.96	ma-f90	0.01	ma-f43	0.00
+ma-f9	Was bedeutet das Hornsignal Ro 3?	ma-f9	0.97	nix	0.01	ma-f21	0.00
+ma-f9	Erklär mir den Begriff Eigensicherung	ma-f9	0.99	ma-f10	0.01	ma-f28	0.00
+ma-f9	Was ist ein Rottenwarngerät?	ma-f9	0.98	ma-f29	0.01	ma_material	0.00
+ma-f10	Wie hochladen?	ma-f10	0.85	ma_schein	0.11	ma_x:ln	0.01
+ma-f10	Schrift größer?	ma-f10	0.97	ma_daten	0.01	ma-f4	0.01
+ma-f10	Wo Foto rein?	ma-f10	0.99	ma_w:maauto	0.00	ma_schein_da	0.00
+ma-f10	Wie Sprache wechseln?	ma-f10	0.93	ma_tausch_nein	0.02	nix	0.01
+ma-f10	Knopf nicht gefunden	ma-f10	0.96	ma_kollege_fehlt	0.01	ma_beleg_verloren	0.01
+ma-f10	Wie abmelden hier?	ma_abweichung	0.48	ma-f10	0.31	ma-f90	0.06
+ma-f10	Wo tippe ich?	ma-f2	0.40	ma-f10	0.27	ma-f4	0.19
+ma-f10	Wie funktioniert das?	ma-f10	0.77	wetter	0.21	ma-f93	0.02
+ma-f10	Wie Passwort ändern?	ma-f10	0.95	ma-f2	0.03	ma-f9	0.02
+ma-f10	Hilfe mit App	ma-f10	0.99	ma_schein	0.00	ma_leute	0.00
+ma-f10	Ich hab das neue Handy seit gestern, und jetzt weiß ich nicht mehr, wo ich drücken muss, um einen Kassenbon zu fotografieren	ma_daten	0.23	ma-f10	0.20	ma_beleg	0.12
+ma-f10	Früher hab ich alles auf Papier abgegeben, jetzt soll das übers Telefon gehen, erklär mir mal Schritt für Schritt, wie das mit dem Stundenzettel läuft	ma_frage	0.36	ma-f10	0.29	ma-f5	0.10
+ma-f10	Meine Augen sind nicht mehr die besten, kann man die Buchstaben irgendwo hochstellen	ma_psa_neu	0.72	nix	0.07	ma-f10	0.03
+ma-f10	Mein Kollege hat sein Telefon auf Türkisch, bei mir ist alles deutsch, wo kann ich das umstellen	ma-f10	0.37	ma_daten	0.26	ma_psa_neu	0.07
+ma-f10	Ich würde gern einen Urlaubswunsch eingeben, finde aber die Stelle nicht, wo man das macht	ma-f10	0.95	ma_material_verlust	0.01	nix	0.01
+ma-f10	Die App fragt mich dauernd nach dem Standort, wo stelle ich das ein	ma-f10	0.88	ma_vorort	0.03	ma-f20	0.03
+ma-f10	Ich hab aus Versehen etwas weggewischt, wie krieg ich die Liste von vorhin wieder auf den Schirm	ma_unfall	0.27	ma_material_verlust	0.12	ma_antrag_weg	0.11
+ma-f10	Wenn ich jemandem vom Büro was schreiben möchte, welchen Weg nehme ich da in diesem Programm	ma_anliegen	0.25	ma_w:nachrichtma	0.23	ma_x:mitteilungen	0.10
+ma-f10	Beim Tippen kommen immer Töne, die nerven in der Nacht, wo schalte ich die aus	ma_unterkunft	0.29	ma-f10	0.18	ma_ruhe_aus	0.16
+ma-f10	Ich hab gehört, man kann dir auch einfach was vorsprechen, wie geht das genau	ma-f10	0.43	nix	0.26	ma-f22	0.04
+ma-f10	äh wie mach ich denn hier ein foto vom krankenschein rein	ma-f10	0.57	ma_schein	0.42	ma-f90	0.01
+ma-f10	ja hallo ich find den knopf nich für die spesen wo is der	ma-f10	0.99	ma-f90	0.01	ma-f7	0.00
+ma-f10	sag mal wie kann ich hier was zurücknehmen wenn ich mich vertippt hab	ma-f10	0.55	ma_antrag_weg	0.08	ma-f90	0.05
+ma-f10	ähm wo muss ich draufdrücken wenn ich fertig bin mit der arbeit	ma-f10	0.39	ma_feierabend	0.11	ma_ruhe_aus	0.09
+ma-f10	also ich seh nur einen weißen bildschirm was muss ich machen	ma-f3	0.09	ma-f29	0.07	ma-f9	0.05
+ma-f10	wie kann ich dich denn auf russisch stellen	ma-f10	0.77	nix	0.19	ma-f22	0.01
+ma-f10	moment wo finde ich meine alten nachrichten in der app	ma_w:nachrichtma	0.57	ma-f10	0.36	ma_x:mitteilungen	0.05
+ma-f10	wie geht das mit dem vorlesen kannst du das zeigen	ma-f10	0.82	ma_aushang	0.06	ma_frage	0.03
+ma-f10	ich will meine nummer ändern äh wo mach ich das	ma_daten	0.58	ma-f10	0.28	ma-f22	0.04
+ma-f10	wo kann ich sehen ob mein bild angekommen ist	ma_schein_da	0.69	ma-f13	0.21	ma_w:maauto	0.02
+ma-f10	Wia geht'n des mit dem Hochladen do?	ma-f10	0.90	ma_x:ln	0.04	ma_aufgabe	0.02
+ma-f10	Wo muess i denn do druffdrücke?	ma-f10	0.31	ma-f7	0.24	ma-f1	0.14
+ma-f10	Wo mutt ick denn drücken, wenn ick en Bild schicken will?	ma-f10	0.87	ma-f93	0.04	ma_schein	0.03
+ma-f10	Wie funktioniert dat Dinge he?	ma-f10	0.30	wetter	0.18	ma-f93	0.13
+ma-f10	Wo muss ick'n hier ruffdrücken für Urlaub?	ma-f10	1.00	ma-f90	0.00	ma_anliegen	0.00
+ma-f10	App wie machen andere Sprache?	ma-f10	1.00	nix	0.00	ma-f9	0.00
+ma-f10	Ich nicht finden wo Foto schicken	ma-f10	0.97	ma_material_verlust	0.01	ma_schein_da	0.00
+ma-f10	Wie mach'ch'n das hier größer?	ma-f10	1.00	nix	0.00	ma-f90	0.00
+ma-f10	Wie chan i do es Foto ufelade?	ma-f10	0.92	ma_schein	0.02	ma_beleg	0.01
+ma-f10	Telefon neu, App wie wieder anmelden?	ma-f10	0.76	ma_ruhe_aus	0.17	ma-f22	0.02
+ma-f10	Wo trage ich in der App meine Pause ein?	ma-f10	0.94	ma_w:pause	0.01	ma_w:pausenabzug	0.01
+ma-f10	Wie schicke ich eine Sprachnachricht ans Büro?	ma_anliegen	0.44	ma-f10	0.22	ma_w:nachrichtma	0.15
+ma-f10	Wo kann ich in der App meinen Vorschuss beantragen?	ma_vorschuss	0.41	ma-f16	0.27	ma-f10	0.10
+ma-f10	Wie ändere ich meine Adresse in der App?	ma-f10	0.92	ma_daten	0.05	ma-f7	0.01
+ma-f10	Wie melde ich einen Schaden am Auto über das Handy?	ma-f10	0.53	ma_panne	0.42	ma_abend	0.01
+ma-f10	Wo finde ich in der App den Plan?	ma-f10	0.89	ma_w:maauto	0.06	ma-f1	0.03
+ma-f10	Kann ich die App auch ohne Internet benutzen?	nix	0.23	ma-f10	0.14	ma-f93	0.07
+ma-f10	Wie lade ich meinen neuen Schein hoch?	ma_schein	0.43	nix	0.25	ma-f10	0.08
+ma-f10	Wie bestätige ich hier eine Schicht?	ma_ja	0.52	ma-f10	0.43	ma-f11	0.01
+ma-f10	Wo sehe ich, was ich schon abgeschickt habe?	ma_w:nachrichtma	0.21	ma-f23	0.18	ma_x:mitteilungen	0.09
+ma-f11	Noch was bestätigen?	ma-f11	0.97	ma-f3	0.02	ma-f24	0.01
+ma-f11	Zusage offen?	ma-f11	0.98	ma_unsicher	0.01	ma-f26	0.00
+ma-f11	Wartet ihr auf mein Okay?	ma-f11	0.94	ma-f26	0.04	ma-f27	0.01
+ma-f11	Schicht schon bestätigt?	ma_ja	0.49	ma-f11	0.33	ma-f26	0.11
+ma-f11	Muss ich ja sagen?	ma-f11	0.89	ma-f16	0.02	ma-f26	0.02
+ma-f11	Offene Zusagen?	ma-f11	1.00	ma_unsicher	0.00	ma-f26	0.00
+ma-f11	Rückmeldung nötig?	ma-f11	0.41	ma-f26	0.34	wetter	0.04
+ma-f11	Was soll ich annehmen?	ma-f29	0.28	ma-f1	0.18	ma-f18	0.09
+ma-f11	Bestätigung vergessen?	ma-f11	0.99	ma_anliegen	0.00	ma_aushang	0.00
+ma-f11	Antwort von mir fehlt?	ma_w:nachrichtma	0.65	ma-f26	0.23	ma_schein_da	0.03
+ma-f11	Mich hat jemand angerufen und gesagt, ihr wartet auf eine Rückmeldung von mir, um welche geht es denn da	ma-f26	0.25	ma-f11	0.19	ma_w:nachrichtma	0.11
+ma-f11	Ich dachte, ich hätte alle Einsätze der Woche zugesagt, aber bei einem ist noch ein gelber Punkt, welcher ist das	ma-f11	0.41	ma_ja	0.08	ma-f1	0.06
+ma-f11	Ich will nicht, dass ihr meine Schicht jemand anderem gebt, nur weil ich nicht auf Okay gedrückt hab, fehlt da noch was	ma_kollege_fehlt	0.16	ma-f30	0.09	ma_zeit_falsch	0.09
+ma-f11	Gestern kam ein Haufen Meldungen rein und ich hab sie alle weggedrückt, bei welchen hätte ich zustimmen sollen	ma_gelesen	0.20	ma_panne	0.16	ma_unfall	0.07
+ma-f11	Für Januar hab ich schon Ja gesagt, glaube ich, aber sieh mal nach, ob noch ein Einsatz ohne Antwort dasteht	ma-f11	0.29	ma-f26	0.19	ma_unsicher	0.10
+ma-f11	Der Tausch mit Oda, muss ich dem noch zustimmen, oder ist das durch	ma_tausch_ja	0.49	ma-f26	0.25	ma-f16	0.05
+ma-f11	Ich bin selten am Handy, deshalb sag mir am besten alles auf einmal, was auf ein Ja von mir wartet	nix	0.84	ma_kollege_fehlt	0.03	ma-f92	0.02
+ma-f11	Wenn ich nichts antworte, bin ich dann raus, und wo hab ich noch nicht geantwortet	ma-f92	0.28	ma-f1	0.10	ma_w:nachrichtma	0.08
+ma-f11	Bevor ihr mich nochmal anmahnt, zeig mir lieber selbst, was ich noch nicht angenommen habe	ma-f92	0.20	ma-f21	0.15	ma-f91	0.09
+ma-f11	Bei der Übergabe vom Material hieß es, ich müsste den Empfang noch quittieren, steht das bei mir noch offen	ma_uebergabe_ja	0.80	ma_material	0.05	ma_uebergabe_nein	0.05
+ma-f11	äh muss ich noch was bestätigen für nächste woche	ma-f3	0.49	ma-f11	0.24	ma_ja	0.13
+ma-f11	ja sag mal hab ich die schicht am montag schon zugesagt	ma_ja	0.94	ma-f11	0.03	ma_doch	0.01
+ma-f11	ähm da kam eine nachricht wegen bestätigung welche schicht war das	ma_anliegen	0.33	ma-f26	0.15	ma_w:nachrichtma	0.09
+ma-f11	hallo ich hab auf ja gedrückt is das angekommen oder steht noch was aus	ma_uebergabe_ja	0.34	ma-f27	0.14	ma-f30	0.12
+ma-f11	wo muss ich denn noch zusagen	ma-f11	1.00	ma-f4	0.00	ma-f7	0.00
+ma-f11	also freitag hab ich bestätigt äh und samstag auch schon	ma_ja	0.66	ma-f11	0.11	ma_doch	0.04
+ma-f11	wartet da noch jemand auf eine antwort von mir	ma_w:nachrichtma	0.26	ma-f27	0.22	ma_anliegen	0.08
+ma-f11	moment ähm sind alle meine schichten bestätigt	ma_ja	0.71	ma_psa	0.04	ma_feierabend	0.03
+ma-f11	guck mal ob ich noch irgendwo zustimmen muss	ma-f11	0.81	ma-f4	0.05	ma-f24	0.04
+ma-f11	ich hab da so einen roten kreis was will der von mir soll ich da was annehmen	ma_anliegen	0.23	ma_uebergabe_nein	0.11	ma_schein	0.10
+ma-f11	Muaß i no wo zuasogn?	ma-f11	1.00	ma-f4	0.00	ma-f16	0.00
+ma-f11	Mueß i no was bstätige?	ma-f11	0.94	ma-f30	0.01	ma-f16	0.01
+ma-f11	Mutt ick noch wat bestätigen?	ma-f11	0.85	ma-f3	0.10	ma-f24	0.03
+ma-f11	Muss isch noch jet zosage?	ma-f14	0.13	ma-f11	0.12	ma_unsicher	0.12
+ma-f11	Wo muss ick noch meen Okay jeben?	ma-f11	0.97	ma-f4	0.01	ma-f24	0.01
+ma-f11	Ich noch sagen ja für Arbeit welche Tag?	ma-f11	0.39	ma-f24	0.13	ma-f19	0.12
+ma-f11	Schicht bestätigen fehlt noch bei mir?	ma-f11	0.70	ma-f3	0.23	ma_ja	0.04
+ma-f11	Muss'ch noch irschendwas bestätschn?	ma-f11	0.69	ma-f3	0.22	ma-f24	0.03
+ma-f11	Sötti no öppis bestätige?	ma-f11	0.74	ma_ja	0.07	ma-f14	0.05
+ma-f11	Was warten auf ja von mir?	ma-f24	0.38	ma-f11	0.31	ma-f26	0.14
+ma-f11	Welche Einsätze habe ich noch nicht zugesagt?	ma-f11	0.95	ma-f20	0.00	ma-f19	0.00
+ma-f11	Habe ich den Plan für nächste Woche schon angenommen?	ma_ja	0.44	ma-f1	0.25	ma-f16	0.09
+ma-f11	Muss ich den Empfang vom Schlüssel noch bestätigen?	ma_uebergabe_ja	0.35	ma-f11	0.20	ma-f4	0.08
+ma-f11	Bei welchen Tagen fehlt meine Zusage?	ma-f11	0.95	ma-f12	0.02	ma-f26	0.01
+ma-f11	Gibt es eine Anfrage, auf die ich noch antworten muss?	ma-f11	0.26	ma-f27	0.19	ma-f24	0.18
+ma-f11	Steht meine Schicht am Mittwoch noch auf unbestätigt?	ma-f30	0.35	ma-f11	0.29	ma_unsicher	0.19
+ma-f11	Muss ich die neue Uhrzeit noch bestätigen?	ma-f11	0.39	ma-f30	0.31	ma-f4	0.08
+ma-f11	Welche Lesebestätigung wollt ihr noch von mir?	ma-f11	0.63	ma-f21	0.05	ma-f12	0.05
+ma-f11	Bis wann muss ich die Schicht am 2. Januar zusagen?	ma_absage	0.45	ma_ja	0.20	ma-f1	0.10
+ma-f11	Was wartet noch auf meine Zustimmung?	ma-f11	0.97	ma-f16	0.01	ma-f24	0.01
+ma-f12	Quittung fehlt?	ma-f12	1.00	ma_beleg_verloren	0.00	ma-f3	0.00
+ma-f12	Welcher Bon?	ma-f12	0.99	ma-f18	0.01	ma-f91	0.00
+ma-f12	Tankzettel offen?	ma-f12	0.90	ma_beleg_verloren	0.05	ma_beleg	0.02
+ma-f12	Beleg vergessen?	ma-f12	0.60	ma_beleg_verloren	0.35	ma-f10	0.01
+ma-f12	Noch Bons schuldig?	ma-f12	1.00	ma_x:mitteilungen	0.00	ma_beleg	0.00
+ma-f12	Kassenzettel vom 12.?	ma_beleg	0.57	ma-f12	0.36	ma_beleg_verloren	0.04
+ma-f12	Rechnung vom Hotel fehlt?	ma_unterkunft	0.77	ma_w:pausenabzug	0.09	ma-f13	0.05
+ma-f12	Welche Zettel wollt ihr?	ma-f12	0.62	ma-f25	0.12	ma-f13	0.06
+ma-f12	Offene Quittungen bei mir?	ma-f12	0.98	ma-f24	0.01	ma-f11	0.00
+ma-f12	Ich hab den ganzen Handschuhfachinhalt auf dem Tisch liegen, sag mir bitte, für welche Tage ihr noch einen Zettel braucht	ma-f12	0.19	ma-f4	0.12	ma-f24	0.08
+ma-f12	Die Lohnbuchhaltung hat mir gedroht, mein Geld nicht zu erstatten, solange etwas fehlt, was genau fehlt denn	ma_uebergabe_teil	0.16	ma_abteilung	0.14	ma_w:pausenabzug	0.13
+ma-f12	Ich tank immer an derselben Station und schmeiß die Bons in die Ablage, ist da einer nicht bei euch angekommen	ma-f12	0.30	ma_beleg	0.10	ma_material	0.08
+ma-f12	Letzte Woche hab ich drei Fotos geschickt, zwei waren wohl unscharf, welches muss ich nochmal machen	ma-f92	0.17	ma_x:mitteilungen	0.13	ma-f19	0.12
+ma-f12	Bevor ich den alten Kram wegwerfe, will ich sicher sein, dass ihr von mir keine Quittung mehr braucht	ma_tank_zurueck	0.16	ma_abend_aus	0.13	ma_uebergabe_nein	0.09
+ma-f12	Beim Parken hab ich vier Euro bezahlt, habt ihr dafür schon was von mir, oder steht das noch aus	ma-f27	0.47	ma-f16	0.06	ma_tank_notfall	0.06
+ma-f12	Ich komm mit dem Zählen nicht mehr hinterher, wie viele Tankungen stehen bei mir ohne Nachweis	ma_beleg_verloren	0.30	ma_abend_aus	0.10	ma_w:pausenabzug	0.08
+ma-f12	Die Kollegin schreibt, es fehle etwas vom 16., ich hab da aber gar nicht getankt, oder doch	ma_tag_fehlt	0.38	ma_kollege_fehlt	0.09	ma_uebergabe_teil	0.06
+ma-f12	Falls noch ein Zettel offen ist, hol ich mir an der Tankstelle einen Ersatz, für welchen Tag wäre das	ma-f12	0.32	ma_auto	0.07	ma-f90	0.06
+ma-f12	Mein Chef nervt wegen der Spritabrechnung, bei mir ist doch alles abgegeben, oder nicht	ma-f13	0.15	ma-f12	0.10	ma-f27	0.10
+ma-f12	äh welche belege fehlen denn noch von mir	ma-f12	0.99	ma-f11	0.00	ma-f21	0.00
+ma-f12	ja hallo ihr habt geschrieben wegen einem bon welcher soll das sein	ma-f10	0.11	ma_zeit_falsch	0.08	ma-f11	0.07
+ma-f12	sag mal hab ich alle tankzettel abgegeben	ma-f12	0.79	ma_beleg	0.14	ma_beleg_verloren	0.06
+ma-f12	ähm der bon vom samstag is der angekommen	ma_beleg_verloren	0.47	ma_schein_da	0.40	ma_tag_fehlt	0.03
+ma-f12	also ich hab hier zwei quittungen äh braucht ihr die noch	ma_beleg	0.87	ma-f12	0.06	ma_beleg_verloren	0.01
+ma-f12	wie viele bons stehen bei mir noch offen	ma-f12	0.86	ma-f6	0.05	ma-f24	0.05
+ma-f12	moment ich such grad im auto von welchem tag fehlt der zettel	ma-f12	0.42	ma-f13	0.23	ma_schein_da	0.08
+ma-f12	fehlt noch was von der tankstelle bei mir	ma-f12	0.61	ma-f3	0.26	ma_beleg_verloren	0.06
+ma-f12	die quittung vom baumarkt habt ihr die schon	ma_beleg	0.47	ma_beleg_verloren	0.09	ma-f12	0.06
+ma-f12	ich hab da eine mahnung gekriegt wegen beleg welcher denn	ma-f12	0.20	ma_aushang	0.12	ma_x:fremde-daten	0.07
+ma-f12	Wos fia Zettl feiht'n no vo mia?	ma-f24	0.36	ma-f4	0.24	ma-f91	0.12
+ma-f12	Welche Bon fehlet no von mir?	ma-f12	1.00	ma-f11	0.00	ma-f42	0.00
+ma-f12	Welk Bons fehlt noch vun mi?	ma-f12	1.00	ma-f3	0.00	ma_material	0.00
+ma-f12	Wat för Quittunge fählen noch vun mir?	ma-f12	0.99	ma-f21	0.00	ma-f3	0.00
+ma-f12	Wat'n für Bons fehl'n euch noch von mir?	ma-f12	1.00	ma-f3	0.00	ma-f21	0.00
+ma-f12	Quittung ich geben alle, noch fehlen eine?	ma-f12	0.98	ma-f3	0.01	ma_uebergabe_teil	0.00
+ma-f12	Zettel tanken von mir wo fehlt?	ma-f12	0.93	ma_beleg_verloren	0.06	ma_beleg	0.00
+ma-f12	Welche Belesche fähln'n noch bei mir?	ma-f12	0.74	ma-f21	0.07	ma-f11	0.06
+ma-f12	Fehle no Quittige vo mir?	ma-f12	0.99	ma-f3	0.00	ma-f11	0.00
+ma-f12	Papier von Benzin ich noch bringen?	ma-f12	0.57	ma_beleg	0.16	ma-f21	0.13
+ma-f12	Für welche Tankung habe ich noch keinen Beleg geschickt?	ma-f12	0.87	ma-f27	0.04	ma_beleg_verloren	0.03
+ma-f12	Habt ihr meine Quittung vom 18.12. bekommen?	ma-f12	0.41	ma_beleg	0.13	ma_beleg_verloren	0.11
+ma-f12	Welche Ausgaben von mir haben noch kein Foto?	ma-f12	0.28	ma-f23	0.28	ma-f21	0.15
+ma-f12	Fehlt noch ein Parkschein von mir?	ma-f14	0.70	ma-f3	0.07	ma_schein_da	0.07
+ma-f12	Muss ich für Kombi 4 noch einen Tankbon nachreichen?	ma-f12	0.62	ma_beleg	0.29	ma_tankgeld	0.02
+ma-f12	Welche Belege muss ich bis Monatsende abgeben?	ma-f12	0.67	ma-f90	0.09	ma-f21	0.06
+ma-f12	Ist zu jeder meiner Tankungen ein Bon da?	ma-f12	0.93	ma-f27	0.06	ma_beleg_verloren	0.00
+ma-f12	Was fehlt in meiner Spritabrechnung?	ma-f13	0.80	ma-f12	0.05	ma_x:fremde-daten	0.02
+ma-f12	Gibt es von mir noch Spesen ohne Quittung?	ma-f12	0.95	ma-f90	0.01	ma_beleg_verloren	0.01
+ma-f12	Welche Kassenbons aus dem Dezember stehen noch aus?	ma-f12	0.96	ma-f13	0.02	ma-a:geld	0.01
+ma-f13	Abrechnung drin?	ma-f13	0.99	ma_w:fremderlohn	0.00	ma-f43	0.00
+ma-f13	Lohnzettel November?	ma-f13	0.97	ma-a:geld	0.02	ma-f43	0.00
+ma-f13	Geld schon raus?	ma-f13	0.82	ma-f16	0.10	ma-f27	0.06
+ma-f13	Wann kommt Lohn?	ma-f13	0.88	ma-a:geld	0.10	ma_w:fremderlohn	0.00
+ma-f13	Zettel vom Gehalt?	ma-f13	0.87	ma_w:fremderlohn	0.10	ma_vorschuss	0.02
+ma-f13	Gehaltsnachweis da?	ma-f13	0.99	ma_schein_da	0.00	ma-f25	0.00
+ma-f13	Netto diesen Monat?	ma-f13	0.79	ma-f5	0.07	ma_w:fremderlohn	0.06
+ma-f13	Was wurde überwiesen?	ma-f27	0.38	ma-f13	0.15	ma-f16	0.13
+ma-f13	Verdienst Dezember?	ma_w:fremderlohn	0.61	ma-f13	0.37	ma-f43	0.02
+ma-f13	PDF vom Lohn?	ma-f13	0.92	ma_w:fremderlohn	0.06	ma_vorschuss	0.01
+ma-f13	Die Bank will für den Kredit die letzten drei Abrechnungen sehen, liegen die bei euch schon als Datei	ma-f13	0.97	ma-f5	0.00	ma_vorschuss	0.00
+ma-f13	Am Fünfzehnten buchen sie mir die Miete ab, bis dahin muss mein Verdienst auf dem Konto sein, klappt das	ma-f13	0.66	ma_anliegen	0.03	ma_w:pausenabzug	0.02
+ma-f13	Ich hab mehr gearbeitet als sonst, aber der Betrag auf dem Konto ist kleiner, kann ich die Aufstellung dazu sehen	ma-f5	0.12	ma-f10	0.10	ma_leute	0.06
+ma-f13	Meine Frau macht die Steuer und braucht den Zettel vom Oktober, wo krieg ich den her	ma_w:steuernrma	0.28	ma_schein	0.09	ma_tausch	0.08
+ma-f13	Bei den anderen ist das Geld gestern eingegangen, bei mir noch nicht, ist da was schiefgelaufen	ma-f13	0.24	ma_tag_fehlt	0.15	ma-f30	0.09
+ma-f13	Ich will gar nicht meckern, nur wissen, ob die Zahlen für den letzten Monat fertig sind	ma-f5	0.57	ma-f13	0.12	ma-a:geld	0.05
+ma-f13	Beim Amt soll ich nachweisen, was ich verdiene, habt ihr so ein Papier für mich	ma_anliegen	0.47	ma-f13	0.19	ma_w:vertragma	0.11
+ma-f13	Sind meine Nachtzuschläge vom November mit auf dem Zettel, und kann ich den irgendwo ansehen	ma-f25	0.29	ma-f13	0.17	ma-f5	0.16
+ma-f13	Ich hab die neue Kontonummer erst letzte Woche geschickt, geht mein Lohn schon dorthin	ma-f13	0.32	ma_anliegen	0.18	ma_daten	0.07
+ma-f13	Bevor ich einkaufen gehe, sag mir mal, ob das Gehalt schon angewiesen ist	ma-f13	0.47	ma_vorschuss	0.18	ma-f16	0.13
+ma-f13	äh is mein lohn schon da oder dauert das noch	ma-f13	0.87	ma_w:psabestellung	0.08	ma_schein_da	0.01
+ma-f13	ja ich wollt fragen wegen der abrechnung vom november	ma_frage	0.35	ma-f13	0.24	ma_abteilung	0.15
+ma-f13	wann is denn zahltag bei euch	ma-f13	0.85	ma-f42	0.03	ma-f90	0.03
+ma-f13	ähm ich seh kein geld auf dem konto was is da los	ma-f13	0.20	ma-f27	0.19	ma-a:geld	0.10
+ma-f13	kann ich meinen lohnzettel irgendwo runterladen	ma-f13	0.76	ma_w:vertragma	0.08	ma-f4	0.04
+ma-f13	also wie viel krieg ich diesen monat raus äh ungefähr	ma-f43	0.23	ma-f5	0.15	ma-f13	0.10
+ma-f13	gibts die abrechnung nur im handy oder kommt die auch mit der post	ma-f13	0.73	ma_w:psabestellung	0.04	ma-f10	0.02
+ma-f13	mein lohn vom letzten monat äh stimmt der so	ma-f13	0.41	ma_w:fremderlohn	0.36	ma-f5	0.08
+ma-f13	hallo ich bräucht mal die verdienstbescheinigung	ma_anliegen	0.82	ma-f13	0.09	ma-f22	0.02
+ma-f13	wurde der lohn für dezember schon überwiesen oder nich	ma-a:geld	0.45	ma-f13	0.43	ma-f27	0.04
+ma-f13	Is mei Lohnzettl scho do?	ma-f13	0.99	ma_schein_da	0.01	ma_vorschuss	0.00
+ma-f13	Wann kummt denn mei Geld?	ma-f13	0.91	ma-f16	0.02	ma-f27	0.01
+ma-f13	Is mien Lohn al dor?	ma-f13	0.99	ma_schein_da	0.00	ma-a:geld	0.00
+ma-f13	Es minge Lohn ald do?	ma-f13	0.80	ma_vorschuss	0.10	ma-f16	0.02
+ma-f13	Wo bleibt'n meene Kohle?	ma-f27	0.54	ma-f13	0.32	ma-f16	0.13
+ma-f13	Lohn kommen wann, ich brauchen für Miete?	ma_vorschuss	0.32	ma-f13	0.31	ma_anliegen	0.15
+ma-f13	Papier Lohn November wo sehen?	ma-f13	0.97	ma_w:vertragma	0.01	ma-f25	0.00
+ma-f13	Is'n mei Lohnzettel schon fertsch?	ma-f13	0.98	ma_schein_da	0.00	ma-f43	0.00
+ma-f13	Isch mi Lohn scho uf em Konto?	ma-f13	0.55	ma_vorschuss	0.30	ma-f5	0.08
+ma-f13	Geld auf Konto nix, warum?	ma_w:pausenabzug	0.61	ma-f13	0.09	ma-f27	0.08
+ma-f13	Kann ich meine Abrechnung vom Oktober noch einmal öffnen?	ma-f13	0.89	ma_vorschuss	0.01	ma-f25	0.01
+ma-f13	Wie viel wurde mir für November ausgezahlt?	ma-f5	0.76	ma-f42	0.11	ma-f43	0.04
+ma-f13	Warum ist mein Lohn niedriger als letzten Monat?	ma-f13	0.57	ma_w:fremderlohn	0.14	ma-f16	0.06
+ma-f13	Ist die Dezemberabrechnung schon freigegeben?	ma-f13	0.98	ma-f27	0.01	ma-a:geld	0.01
+ma-f13	An welchem Tag zahlt ihr aus?	ma-f13	0.89	ma-f90	0.02	ma-f1	0.01
+ma-f13	Wo finde ich meine alten Lohnzettel?	ma-f13	0.96	ma-f10	0.01	ma-f25	0.01
+ma-f13	Ist mein Gehalt schon unterwegs?	ma-f13	0.95	ma_schein_da	0.02	ma-f5	0.01
+ma-f13	Kam meine Lohnabrechnung schon per Mail?	ma-f13	0.96	ma_schein_da	0.03	ma_w:psabestellung	0.00
+ma-f13	Was steht auf meiner letzten Abrechnung als Netto?	ma-f13	0.96	ma_w:fremderlohn	0.02	ma-f5	0.01
+ma-f13	Wann wird die Abrechnung für diesen Monat fertig?	ma-f13	0.96	ma-a:geld	0.03	ma-f28	0.00
+ma-f14	Noch gültig?	ma-f14	0.97	ma-f30	0.02	ma-f13	0.00
+ma-f14	Schein abgelaufen?	ma-f14	1.00	ma_anliegen	0.00	ma_schein_da	0.00
+ma-f14	Führerschein bis wann?	ma-f14	0.67	ma-f90	0.31	ma_abfahrt	0.00
+ma-f14	G25 noch gut?	ma-f14	1.00	ma-f3	0.00	ma-f25	0.00
+ma-f14	Ausweis läuft aus?	ma-f14	1.00	ma_frage	0.00	ma-f90	0.00
+ma-f14	Meine Fristen?	ma_w:vertragma	0.38	ma-f13	0.26	ma-f5	0.07
+ma-f14	Erneuern was?	ma-f14	0.89	ma-f91	0.09	ma-f9	0.01
+ma-f14	Befähigung bis wann?	ma-f14	0.59	ma-f19	0.25	ma-f90	0.14
+ma-f14	Ersthelfer noch aktuell?	ma-f14	0.94	ma-f13	0.01	ma-f30	0.01
+ma-f14	Ablaufdatum Sakra?	ma-f14	0.96	ma-f28	0.02	ma-f9	0.01
+ma-f14	Am Tor wollte einer meine Karte sehen und hat gemeint, die wär bald nichts mehr wert, stimmt das	ma_panne	0.15	ma_material_verlust	0.13	nix	0.12
+ma-f14	Bevor ich einen Arzttermin mache, sag mir, wann die Untersuchung überhaupt wieder dran ist	ma-f28	0.38	ma-f14	0.17	ma-f19	0.14
+ma-f14	Ich hab so viele Karten im Portemonnaie, dass ich nicht mehr weiß, welche davon noch zählt	ma-f13	0.21	ma_beleg_verloren	0.15	ma-f12	0.10
+ma-f14	Den Kurs hab ich vor drei Jahren gemacht, muss ich den bald wieder auffrischen	ma-f28	1.00	ma-f14	0.00	ma-f19	0.00
+ma-f14	Letztes Mal habt ihr mich nach Hause geschickt, weil ein Datum überschritten war, droht mir das wieder	ma_ist	0.30	ma-f30	0.15	ma-f92	0.14
+ma-f14	Mein Aufenthaltstitel geht irgendwann im Frühjahr zu Ende, welches Datum habt ihr bei euch stehen	ma-f14	0.35	ma-f13	0.14	ma_w:vertragma	0.12
+ma-f14	Falls bei mir im Januar oder Februar etwas verfällt, möchte ich das jetzt schon wissen	ma-f1	0.17	ma_unsicher	0.13	ma-f5	0.09
+ma-f14	Ich will im März als Sakra arbeiten, ist meine Bescheinigung dann noch in Ordnung	ma_anliegen	0.23	ma_ja	0.22	ma_verf_ja	0.12
+ma-f14	Der Betriebsarzt hat mir ein Papier gegeben, für wie lange ist das gut	ma-f90	0.93	ma_schein	0.02	ma-f14	0.02
+ma-f14	Beim Fahren will ich keinen Ärger, gilt meine Fahrerlaubnis für den Bus noch	ma-f14	0.85	ma_fahrt_problem	0.03	ma_panne	0.02
+ma-f14	äh läuft bei mir irgendwas ab in nächster zeit	ma-f14	0.33	ma-f1	0.18	ma-f19	0.16
+ma-f14	ja sag mal mein sipo schein bis wann geht der	ma-f14	0.93	ma-f90	0.03	ma-f28	0.02
+ma-f14	ähm der erste hilfe kurs is der noch gültig bei mir	ma-f14	0.76	ma-f28	0.20	ma_aushang	0.01
+ma-f14	muss ich dieses jahr noch was verlängern lassen	ma-f6	0.19	ma_w:vertragma	0.17	ma-f14	0.17
+ma-f14	hallo ich such das datum wann meine tauglichkeit endet	ma-f14	0.92	ma-f28	0.04	ma_w:vertragma	0.01
+ma-f14	is meine fahrerkarte noch gut oder schon drüber	ma-f14	0.97	ma_w:abfahrt	0.01	ma_schein_da	0.00
+ma-f14	also alle meine nachweise sind die noch in ordnung	ma-f14	0.47	ma-f25	0.10	ma-f13	0.10
+ma-f14	moment äh welcher schein is der nächste der abläuft	ma-f14	0.44	ma-f28	0.13	ma-f1	0.06
+ma-f14	bei mir steht was von abgelaufen was meint der damit	ma-f14	0.17	ma-f16	0.15	ma-f5	0.12
+ma-f14	wie lang darf ich noch als büp arbeiten mit dem schein	ma-f90	0.66	ma-f14	0.28	ma_gesund	0.02
+ma-f14	Lafft bei mia boid wos aus?	ma-f14	0.68	ma-f24	0.04	ma_w:pausenabzug	0.04
+ma-f14	Isch mei Schei no gültig?	ma-f14	0.98	ma-f13	0.00	ma_schein_da	0.00
+ma-f14	Löppt bi mi bald wat af?	ma-f14	0.79	ma-f19	0.11	ma-f16	0.01
+ma-f14	Läuf bei mir jet av?	ma-f14	0.94	ma-f91	0.01	ma-f30	0.01
+ma-f14	Is meene Pappe noch jültig?	ma-f14	0.95	ma-f13	0.01	ma-f8	0.01
+ma-f14	Mein Karte wann kaputt Datum?	ma-f14	0.54	ma-f13	0.29	ma-f28	0.08
+ma-f14	Schein von mir noch gut bis welche Monat?	ma-f14	0.99	ma-f13	0.00	ma-f5	0.00
+ma-f14	Is mei Nachweis noch güldsch?	ma-f14	0.60	ma-f25	0.24	ma-f13	0.09
+ma-f14	Lauft bi mir öppis ab?	ma-f14	0.99	ma-f13	0.00	ma-f91	0.00
+ma-f14	Papier Arzt noch gültig oder neu machen?	ma-f14	0.95	ma-f90	0.04	ma-f30	0.01
+ma-f14	Welcher meiner Nachweise endet als Nächstes?	ma-f14	0.65	ma-f1	0.10	ma-f25	0.07
+ma-f14	Bis wann gilt meine Sipo-Bescheinigung?	ma-f14	0.94	ma-f90	0.03	ma_frage	0.02
+ma-f14	Muss mein Führerschein bald umgetauscht werden?	ma-f14	0.81	ma-f30	0.05	ma-f28	0.03
+ma-f14	Ist meine Jahresunterweisung noch gültig?	ma-f14	0.85	ma-f28	0.06	ma-f30	0.04
+ma-f14	Welche Scheine von mir sind schon abgelaufen?	ma-f14	0.90	ma-f12	0.04	ma-f23	0.02
+ma-f14	Wann muss ich wieder zur G25?	ma-f14	0.52	ma-f19	0.18	ma-f28	0.16
+ma-f14	Habe ich Bescheinigungen, die im Januar enden?	ma-f14	0.52	ma_frage	0.16	ma-f90	0.07
+ma-f14	Darf ich mit meinem alten Schein noch arbeiten?	ma-f14	0.48	ma_w:vertragma	0.12	ma-f90	0.06
+ma-f14	Wie lange gilt mein Ersthelferausweis noch?	ma-f14	1.00	ma-f90	0.00	ma-f28	0.00
+ma-f14	Welche Frist kommt bei meinen Papieren zuerst?	ma-f13	0.35	ma-f14	0.20	ma-f90	0.16
+ma-f15	Fieber seit gestern	ma_krank	0.84	ma-f42	0.08	ma_gesund	0.07
+ma-f15	Heute geht nichts	ma_ruhe	0.51	ma_krank	0.11	wetter	0.10
+ma-f15	Grippe, komme nicht	ma_krank	0.90	ma_gesund	0.09	ma-f42	0.00
+ma-f15	Kann nicht arbeiten	ma_verf_nein	0.48	ma_krank	0.28	ma_gesund	0.04
+ma-f15	Liege flach	ma_krank	0.97	ma_panne	0.01	ma_unfall	0.01
+ma-f15	Rücken kaputt, bleibe daheim	ma_krank	0.98	ma_panne	0.01	ma_unterkunft	0.00
+ma-f15	Falle heute aus	ma_krank	0.98	ma_feierabend	0.01	ma_spaeter	0.00
+ma-f15	Mir ist schlecht	ma_krank	0.99	ma_problem	0.00	nix	0.00
+ma-f15	Ich hab mir gestern beim Heben was gezerrt und komm heute kaum die Treppe runter, das wird nichts mit der Schicht	ma_unfall	0.25	ma_krank	0.24	ma_tag_fehlt	0.12
+ma-f15	Die ganze Familie liegt mit Magen und Darm im Bett, jetzt hat es mich auch erwischt, bitte vermerken	ma_krank	0.99	ma_feierabend	0.00	ma_aushang	0.00
+ma-f15	Eigentlich wollte ich mich durchbeißen, aber mit neununddreißig Grad geh ich nicht ans Gleis	ma_fahrt_problem	0.15	ma_unfall	0.11	ma_spaeter	0.07
+ma-f15	Der Arzt hat mich bis zum dritten Januar aus dem Verkehr gezogen, sag das bitte denen, die das wissen müssen	ma_krank	0.41	ma_nachricht	0.23	ma_aushang	0.04
+ma-f15	Mein Zahn ist vereitert und ich krieg Tabletten, damit kann ich heute unmöglich Posten stehen	ma_krank	0.43	ma_gesund	0.15	ma_unfall	0.03
+ma-f15	Ich hab die Nacht nicht geschlafen vor lauter Husten, sucht euch für heute lieber jemand anderen	ma_krank	0.45	nix	0.12	ma_unterkunft	0.07
+ma-f15	Gestern war ich noch fit, heute früh ist mir schwarz vor Augen geworden, ich bleib liegen	ma_krank	0.32	ma_ist	0.31	ma_buch	0.05
+ma-f15	Mir hat der Doktor gesagt, ich darf eine Woche lang nichts Schweres machen, wie sag ich euch das am besten	nix	0.53	ma-f90	0.14	ma_krank	0.11
+ma-f15	Wenn ich jetzt nicht absage, wartet morgen einer umsonst auf mich, ich hab mir den Virus eingefangen	ma_krank	0.36	ma_doch	0.18	ma_fahrt_nein	0.06
+ma-f15	Ich muss mich leider abmelden, mein Kreislauf macht nicht mit, ich weiß noch nicht, wie lange	ma_krank	0.46	ma-f14	0.14	ma_unterkunft	0.05
+ma-f15	äh hallo ich komm heut nich ich bin krank	ma_krank	0.98	ma_spaeter	0.01	ma_gesund	0.01
+ma-f15	ja ähm mir gehts gar nich gut ich muss mich krankmelden	ma-f15	1.00	ma_gesund	0.00	nix	0.00
+ma-f15	sag mal wie mach ich das ich bin krank geworden	ma-f10	0.73	ma-f15	0.13	ma-f42	0.12
+ma-f15	ich huste hier rum das hat keinen sinn heute mit arbeit	ma_krank	0.34	ma_material	0.16	ma_team	0.09
+ma-f15	also ich war beim arzt und der hat mich krankgeschrieben	ma_krank	0.92	ma_gesund	0.06	ma-f42	0.02
+ma-f15	moment ich krieg kaum luft ich kann morgen nich kommen	ma_spaeter	0.16	ma_krank	0.13	ma_auto	0.12
+ma-f15	hallo hier is piet ich lieg im bett mit grippe	ma_krank	0.93	ma_gesund	0.05	nix	0.01
+ma-f15	ich glaub ich hab corona äh was mach ich jetzt wegen der schicht	ma_krank	0.16	ma_feierabend	0.12	ma_gesund	0.08
+ma-f15	mein knie is dick ich kann nich laufen heute	ma_krank	0.92	ma_psa_neu	0.03	ma_gesund	0.02
+ma-f15	kannst du mich für heute krank eintragen	ma-f15	0.94	ma_ist	0.01	ma_feierabend	0.01
+ma-f15	I bin krank, i kimm heit ned.	ma_krank	0.97	ma_gesund	0.02	ma_spaeter	0.01
+ma-f15	I ben krank ond bleib drhoim.	ma_krank	0.99	ma_tausch_nein	0.00	ma_kollege	0.00
+ma-f15	Ick bün krank un kann nich kamen.	ma_krank	0.95	ma_gesund	0.02	ma_fahrt_nein	0.01
+ma-f15	Isch ben krank, isch kumme nit.	ma_krank	0.93	ma-f42	0.03	ma_gesund	0.03
+ma-f15	Mir jeht's dreckig, ick bleib heute im Bett.	ma_krank	0.97	ma_unterkunft	0.01	nix	0.01
+ma-f15	Ich krank, heute nicht arbeiten.	ma_krank	0.99	ma_gesund	0.00	ma_absage	0.00
+ma-f15	Kopf viel Schmerz, ich bleiben zu Hause.	ma_krank	1.00	nix	0.00	ma_ruhe	0.00
+ma-f15	Ich bin krank, isch gomm heide ni.	ma_krank	0.99	ma_gesund	0.01	ma_spaeter	0.00
+ma-f15	I bi chrank, i chume hüt nöd.	ma_krank	0.94	ma_gesund	0.01	ma-a:geld	0.01
+ma-f15	Doktor sagen ich krank eine Woche.	ma_krank	0.89	ma_gesund	0.05	ma-f42	0.05
+ma-f15	Ich habe mir den Fuß verstaucht und falle aus	ma_unfall	0.86	ma_krank	0.14	ma_spaeter	0.00
+ma-f15	Kann ich mich bei dir krankmelden?	ma-f15	0.66	ma-f42	0.27	ma_schein_da	0.05
+ma-f15	Ich bin noch bis Montag krankgeschrieben	ma_krank	0.98	ma_gesund	0.01	ma_unsicher	0.00
+ma-f15	Ich will mich für die Nachtschicht krank abmelden	ma-f15	0.85	ma_absage	0.05	ma_ruhe	0.01
+ma-f15	Mein Arzt hat die Krankschreibung verlängert	ma_gesund	0.52	ma_schein	0.29	ma_schein_da	0.08
+ma-f15	Ich habe Durchfall und kann nicht zur Schicht	ma_krank	0.53	ma_absage	0.34	ma_unfall	0.02
+ma-f15	Seit heute Morgen bin ich arbeitsunfähig	ma_krank	0.55	ma_gesund	0.41	ma_ruhe	0.01
+ma-f15	Migräne, ich schaffe es heute nicht	ma_krank	0.99	ma_spaeter	0.00	ma_absage	0.00
+ma-f15	Mich hat eine Erkältung erwischt, ich bleibe heute weg	ma_krank	1.00	ma_ruhe	0.00	ma_panne	0.00
+ma-f15	Wo sage ich Bescheid, dass ich krank bin?	ma_kollege	0.60	ma-f15	0.22	ma_gesund	0.05
+ma-f16	Vorschuss durch?	ma-f16	0.99	ma_vorschuss	0.01	ma_frage	0.00
+ma-f16	Abschlag genehmigt?	ma-f16	0.99	ma-f27	0.00	ma-f26	0.00
+ma-f16	Geld vorab da?	ma-f16	0.82	ma_vorschuss	0.18	ma-f90	0.00
+ma-f16	200 Euro schon zugesagt?	ma-f27	0.29	ma_vorschuss	0.27	ma-f11	0.23
+ma-f16	Vorschuss abgelehnt?	ma-f16	0.99	ma_vorschuss	0.00	ma-f90	0.00
+ma-f16	Wie steht's mit Vorschuss?	ma-f16	0.99	ma-f90	0.00	ma_vorschuss	0.00
+ma-f16	Kommt mein Abschlag?	ma-f16	0.99	ma_vorschuss	0.00	ma-f13	0.00
+ma-f16	Vorschuss offen noch?	ma-f16	0.92	ma_vorschuss	0.07	ma_unsicher	0.00
+ma-f16	Schon entschieden wegen Vorschuss?	ma-f16	0.99	ma_vorschuss	0.01	ma-f90	0.00
+ma-f16	Rate vom Vorschuss?	ma-f16	0.95	ma_vorschuss	0.05	ma-f90	0.00
+ma-f16	Letzten Freitag hab ich um dreihundert Euro im Voraus gebeten und seitdem nichts mehr davon gehört	ma-f16	0.49	ma-f92	0.12	ma_vorschuss	0.07
+ma-f16	Meine Waschmaschine ist kaputt, deshalb hatte ich um einen Teil vom Lohn vorab gebeten, hat der Chef schon draufgeschaut	ma_vorschuss	0.53	ma-f16	0.29	ma_psa_neu	0.02
+ma-f16	Ich zahl ja jeden Monat etwas zurück, wie viel ist denn von der ganzen Summe noch übrig	ma-f5	0.79	ma-f6	0.17	ma-f16	0.00
+ma-f16	Die Lohnabteilung wollte sich melden, ob ich mein Geld schon früher kriege, hat sich da was getan	ma_frage	0.28	ma_vorschuss	0.19	ma-f30	0.12
+ma-f16	Ich brauch das nicht sofort, aber ich wüsste gern, ob das Geld, das ich vorgezogen haben wollte, bewilligt ist	ma_tank_notfall	0.22	ma_vorschuss	0.09	ma_abweichung	0.08
+ma-f16	Bei Bruno ging das in zwei Tagen durch mit dem Abschlag, bei mir warte ich seit einer Woche	ma-f27	0.34	ma-a:woche	0.10	ma-f16	0.10
+ma-f16	Wenn der Vorschuss nicht klappt, muss ich mir was leihen, deshalb wäre eine Antwort gut	ma_unsicher	0.10	ma-f16	0.10	ma-f92	0.09
+ma-f16	Wird mir der Betrag, den ich im Oktober vorab bekommen hab, jetzt im Dezember abgezogen	ma-f16	0.84	ma_vorschuss	0.07	ma_antrag_weg	0.06
+ma-f16	Falls ihr den Abschlag schon überwiesen habt, müsste er heute kommen, ist er raus	ma-f16	0.59	ma_vorschuss	0.12	ma-f13	0.05
+ma-f16	Man hat mir gesagt, der Chef muss noch Ja sagen zu meinem Vorschuss, hat er das inzwischen	ma-f16	0.87	ma_doch	0.02	ma_vorschuss	0.01
+ma-f16	äh was is denn jetzt mit meinem vorschuss	ma-f16	0.99	ma-f5	0.00	ma_vorschuss	0.00
+ma-f16	ja hallo ich hatte doch gefragt ob ich geld vorher krieg	ma-f16	0.20	ma_doch	0.17	ma-f27	0.15
+ma-f16	sag mal is der abschlag schon raus	ma-f16	0.96	ma_vorschuss	0.03	ma-f13	0.00
+ma-f16	ähm hundertfünfzig euro hab ich beantragt wie siehts aus	ma_vorschuss	0.33	ma-f10	0.17	ma-f27	0.11
+ma-f16	ich wart noch auf den vorschuss äh kommt der noch	ma-f16	0.52	ma_vorschuss	0.18	ma_doch	0.10
+ma-f16	hat das büro sich schon gemeldet wegen dem geld im voraus	ma_frage	0.27	ma_schein_da	0.18	ma-f16	0.15
+ma-f16	also wie viel muss ich vom vorschuss noch zurückzahlen	ma-f16	0.93	ma_vorschuss	0.03	ma-f90	0.02
+ma-f16	der vorschuss von letzter woche is der jetzt genehmigt	ma-f16	0.94	ma-f27	0.03	ma_vorschuss	0.00
+ma-f16	moment äh wann krieg ich denn den abschlag überwiesen	ma-f16	0.54	ma-f90	0.21	ma_vorschuss	0.13
+ma-f16	is mein vorschuss abgelehnt worden oder was	ma-f16	0.96	ma-f26	0.03	ma-f27	0.00
+ma-f16	Wos is'n mit meim Vorschuss?	ma-f16	1.00	ma_vorschuss	0.00	ma-f27	0.00
+ma-f16	Was isch jetz mit meim Vorschuss?	ma-f16	1.00	ma_vorschuss	0.00	ma-f27	0.00
+ma-f16	Wat is nu mit mien Vörschuss?	ma-f16	1.00	ma_vorschuss	0.00	ma-f90	0.00
+ma-f16	Wat es dann met mingem Vorschuss?	ma-f16	0.80	ma_vorschuss	0.13	ma-f90	0.05
+ma-f16	Hat der Chef nu Ja jesacht zum Vorschuss?	ma-f16	0.99	ma_vorschuss	0.01	ma-f27	0.00
+ma-f16	Geld vorher ich gefragt, Antwort gibt?	ma-f27	0.38	ma-f16	0.37	ma-f92	0.22
+ma-f16	Vorschuss von mir Chef sagen ja?	ma-f16	0.99	ma-f27	0.00	ma_vorschuss	0.00
+ma-f16	Is mei Vorschuss nu dursch?	ma-f16	0.97	ma_vorschuss	0.02	ma_frage	0.00
+ma-f16	Isch mi Vorschuss bewilliget?	ma-f16	0.70	ma_vorschuss	0.29	ma-f27	0.00
+ma-f16	Ich warten Vorschuss, wann kommen?	ma-f16	0.95	ma_vorschuss	0.02	ma-f13	0.00
+ma-f16	Wie weit seid ihr mit meinem Antrag auf Vorschuss?	ma-f16	0.96	ma-f90	0.01	ma_vorschuss	0.01
+ma-f16	Wurde mein Abschlag schon überwiesen?	ma-f16	0.93	ma-f13	0.03	ma-f27	0.02
+ma-f16	Wie viele Raten habe ich beim Vorschuss noch offen?	ma-f16	0.91	ma_vorschuss	0.06	ma_frage	0.01
+ma-f16	Wer entscheidet über meinen Vorschuss?	ma-f16	0.79	ma-f90	0.11	ma_schein_da	0.04
+ma-f16	Bis wann bekomme ich Bescheid zum Vorschuss?	ma-f90	0.63	ma-f16	0.21	ma_vorschuss	0.13
+ma-f16	Wird mein Vorschuss diesen Monat einbehalten?	ma-f16	0.94	ma_vorschuss	0.02	ma-f13	0.01
+ma-f16	Ist mein Geld vorab freigegeben?	ma-f16	0.93	ma-f27	0.05	ma-f13	0.00
+ma-f16	Warum wurde mein Vorschuss abgelehnt?	ma-f16	0.96	ma-f26	0.02	ma-f27	0.01
+ma-f16	Wie viel Vorschuss habe ich dieses Jahr bekommen?	ma-f16	0.64	ma-f5	0.08	ma-f90	0.07
+ma-f16	Habe ich noch einen Vorschuss offen?	ma-f16	0.61	ma_vorschuss	0.32	ma_unsicher	0.01
+ma-f17	Mein Team morgen?	ma-f17	0.94	ma_team_schreiben	0.05	ma-f1	0.00
+ma-f17	Wer noch dabei?	ma-f17	0.79	ma-f8	0.15	ma-f21	0.04
+ma-f17	Mit Cleo zusammen?	ma-f17	0.54	ma-f8	0.41	ma_x:fremde-daten	0.02
+ma-f17	Bin ich allein?	ma-f17	0.63	ma-f8	0.34	ma_fahrt_nein	0.01
+ma-f17	Wer ist Sakra?	ma-f17	0.99	ma-f9	0.00	ma-f28	0.00
+ma-f17	Kollegen heute?	ma-f17	0.97	ma_x:fuer-andere	0.01	ma_w:fremderlohn	0.01
+ma-f17	Meine Truppe Montag?	ma-f17	0.76	ma-f1	0.17	ma_team_schreiben	0.03
+ma-f17	Wer steht neben mir?	ma-f17	0.98	ma-f8	0.02	ma-f20	0.00
+ma-f17	Neue Leute dabei?	ma-f17	0.89	ma_x:mitteilungen	0.05	ma_leute	0.01
+ma-f17	Mit dem Sverre versteh ich mich nicht so gut, deshalb frag ich lieber vorher, wer am Montag alles auf der Stelle ist	ma_unsicher	0.63	ma_tausch_nein	0.13	ma_unfall	0.05
+ma-f17	Ich will jemandem meine Lampe mitgeben, also wen treff ich denn in der Nachtschicht	ma-f17	0.21	ma-f8	0.19	ma_tausch	0.08
+ma-f17	Heute steh ich hier zum ersten Mal und kenn kein Gesicht, wie heißen denn die anderen auf dem Posten	ma-f10	0.53	ma_vorort	0.10	ma_team	0.06
+ma-f17	Wenn ich was nicht weiß, frag ich gern einen Erfahrenen, wer aus der Mannschaft ist denn dabei	ma_frage	0.29	ma-f17	0.12	ma_team_schreiben	0.04
+ma-f17	Letzte Nacht war ich drei Stunden ganz allein draußen, ist das heute wieder so	ma_ist	0.26	ma_zeit_falsch	0.14	nix	0.10
+ma-f17	Der Joris schuldet mir noch zwanzig Euro, sind wir in den nächsten Tagen mal auf derselben Baustelle	ma-f90	0.21	ma_tankgeld	0.13	ma-f17	0.07
+ma-f17	Wir sollten zu fünft sein, ich zähl aber nur drei, wer fehlt denn da	ma_zeit_falsch	0.40	ma_uebergabe_teil	0.38	ma_team	0.11
+ma-f17	Für das Frühstück kauf ich Brötchen für alle, die mit mir Dienst haben, wer ist das morgen	ma_team_schreiben	0.23	ma_ja	0.15	ma_tankgeld	0.11
+ma-f17	Mein Schwager hat bei euch angefangen, hat der zufällig dieselbe Schicht wie ich	nix	0.55	ma_tank_notfall	0.12	ma-f1	0.04
+ma-f17	Wer löst mich eigentlich ab, wenn meine Schicht um ist, oder bin ich da der Letzte	ma-f1	0.49	ma-f17	0.16	ma-f30	0.07
+ma-f17	äh wer is denn morgen noch da außer mir	ma-f17	0.47	ma-f8	0.42	ma_abfahrt	0.03
+ma-f17	ja sag mal arbeite ich mit der oda zusammen oder nich	ma-f17	0.30	ma-f5	0.17	ma-f29	0.06
+ma-f17	ähm wer is heute der sakra bei uns	ma-f17	1.00	ma-f28	0.00	ma-f8	0.00
+ma-f17	hallo wer steht denn mit mir in übungstal	ma-f17	0.84	ma-f8	0.15	ma-f20	0.00
+ma-f17	bin ich da allein oder kommt noch wer	ma-f8	0.81	ma-f17	0.14	ma_kollege_fehlt	0.02
+ma-f17	also wie viele leute sind wir denn morgen nacht	ma-f17	0.78	wetter	0.05	ma-f8	0.03
+ma-f17	moment äh wer macht die nacht mit mir	ma-f17	0.66	ma_tausch	0.12	ma-f8	0.11
+ma-f17	mit wem steh ich am freitag am gleis	ma-f17	0.95	ma-f20	0.03	ma-f8	0.01
+ma-f17	is der arvid auch eingeteilt bei mir	ma-f17	0.86	ma-f8	0.08	ma-f30	0.02
+ma-f17	wer is mein teamleiter auf der schicht morgen	ma-f17	0.99	ma_team_schreiben	0.01	ma_doch	0.00
+ma-f17	Mit wem arbat i morgn zam?	ma-f17	0.78	ma-f8	0.18	ma-f20	0.02
+ma-f17	Mit wem schaff i morga?	ma-f17	0.98	ma-f8	0.01	ma_tausch	0.00
+ma-f17	Mit wen arbeid ick morgen tosamen?	ma-f17	0.89	ma-f8	0.11	ma_fahrt_ja	0.00
+ma-f17	Met wäm ben isch morje om Poste?	ma-f1	0.60	ma_nachricht	0.06	ma_ja	0.06
+ma-f17	Wer schuftet'n morjen mit mir?	ma-f17	0.83	ma-f8	0.12	ma-f5	0.01
+ma-f17	Welche Leute mit mir arbeiten morgen?	ma-f17	0.99	ma-f1	0.00	ma-f8	0.00
+ma-f17	Ich allein oder Kollege kommen auch?	ma-f8	0.62	ma-f17	0.17	ma_kollege_fehlt	0.09
+ma-f17	Mit wem bin'ch'n morschn uff Schicht?	ma-f17	0.99	ma_ja	0.01	ma-f1	0.00
+ma-f17	Mit wem schaff i morn?	ma-f17	0.99	ma-f8	0.01	ma_tausch	0.00
+ma-f17	Name von Kollege heute mit mir?	ma-f17	0.97	ma-f8	0.02	ma_x:fuer-andere	0.00
+ma-f17	Wer ist noch auf meiner Baustelle eingeteilt?	ma-f17	0.97	ma-f20	0.01	ma-f30	0.01
+ma-f17	Wer arbeitet am 28.12. mit mir in Testdorf?	ma-f17	1.00	ma-f8	0.00	ma-f5	0.00
+ma-f17	Bin ich morgen der einzige Posten?	ma-f17	0.59	ma_kollege_fehlt	0.10	ma_leute	0.05
+ma-f17	Wer übernimmt nach mir die Schicht?	ma_tausch	0.55	ma-f17	0.12	ma_ja	0.10
+ma-f17	Ist Elif am Dienstag in meiner Gruppe?	ma-f17	0.99	ma-f8	0.01	ma_team_schreiben	0.00
+ma-f17	Welche Kollegen sind diese Woche bei mir?	ma-f17	0.92	ma-f1	0.02	ma-f8	0.01
+ma-f17	Mit wie vielen Leuten stehe ich morgen am Gleis?	ma-f17	0.97	ma-f8	0.03	ma-f1	0.00
+ma-f17	Wer ist heute Nacht noch im Dienst mit mir?	ma-f17	0.95	ma-f1	0.04	ma-f8	0.00
+ma-f17	Welcher Sakra ist morgen bei uns?	ma-f17	0.75	ma-f1	0.11	ma-f29	0.03
+ma-f17	Wer gehört nächste Woche zu meinem Trupp?	ma-f17	0.84	ma-f8	0.08	ma-f1	0.01
+ma-f18	Mein Wagen?	ma-f18	0.99	ma_auto	0.00	ma-f8	0.00
+ma-f18	Kennzeichen bitte	ma-f18	0.38	ma_ruhe_aus	0.20	ma-f22	0.07
+ma-f18	Kombi oder Bus?	ma-f18	0.51	ma_w:maauto	0.49	ma_auto	0.00
+ma-f18	Welcher Schlüssel?	ma-f18	0.92	ma-f22	0.02	ma-f23	0.02
+ma-f18	Dienstwagen morgen?	ma-f18	0.67	ma_auto	0.23	ma_w:maauto	0.05
+ma-f18	Habe ich ein Auto?	ma-f18	0.60	ma_auto	0.38	ma_w:maauto	0.01
+ma-f18	Womit fahre ich?	ma-f18	0.65	ma_fahrt_nein	0.15	ma-f8	0.07
+ma-f18	Fahrzeug für Montag?	ma_auto	0.98	ma-f18	0.02	ma-f8	0.00
+ma-f18	Noch derselbe Kombi?	ma-f30	0.50	ma-f18	0.15	ma-f8	0.07
+ma-f18	Auf dem Hof stehen sechs gleiche Wagen, und ich weiß nicht, in welchen davon ich einsteigen soll	ma-f18	0.91	ma_fahrt_nein	0.02	ma_abfahrt	0.01
+ma-f18	Den Kleinwagen hab ich letzte Woche abgegeben, hab ich seitdem überhaupt noch etwas zum Fahren	ma-f18	0.33	ma_w:abfahrt	0.08	ma-f14	0.07
+ma-f18	Ich muss zwei Leitern mitnehmen, deshalb frag ich, ob ich den Großen kriege oder wieder den Kleinen	ma_auto	0.39	ma_w:maauto	0.13	ma-f18	0.06
+ma-f18	An der Tankstelle fragen sie mich nach dem Nummernschild, wie heißt das von dem, den ich gerade fahre	ma-f20	0.19	ma-f10	0.15	ma_vorort	0.12
+ma-f18	Morgen hat mein Bus Werkstatt, womit komm ich dann zur Arbeit	ma_auto	0.30	ma_ja	0.13	ma-f1	0.12
+ma-f18	Der Fuhrpark hat gesagt, es wird getauscht, was fahre ich denn ab nächster Woche	ma-f18	0.26	ma_auto	0.23	ma-f30	0.17
+ma-f18	Ich hab hier einen Schlüssel ohne Anhänger in der Jacke, zu welchem Auto von mir gehört der	ma-f18	0.56	ma_material	0.16	ma-f29	0.03
+ma-f18	Bis wann darf ich den Wagen behalten, den ihr mir gegeben habt	ma-f18	0.33	ma-f19	0.17	ma-f90	0.08
+ma-f18	Wenn mich einer blitzt, muss ich ja wissen, was auf mich läuft, also was steht da bei euch	ma-f90	0.23	ma-f24	0.06	ma-f14	0.04
+ma-f18	Der Bruno behauptet, er kriegt morgen meinen Wagen, was bleibt dann für mich	ma-f18	0.46	ma_fahrt_problem	0.11	nix	0.07
+ma-f18	äh welches auto hab ich denn grad	ma-f18	1.00	ma-f21	0.00	ma_w:maauto	0.00
+ma-f18	ja sag mal ähm wie is das kennzeichen von meinem	ma-f18	0.39	ma-f5	0.15	ma-f13	0.11
+ma-f18	hallo ich steh aufm hof welcher is meiner	ma-f18	0.74	ma-f1	0.10	ma-f20	0.03
+ma-f18	hab ich morgen den bus oder den kombi	ma-f18	0.99	ma_w:maauto	0.00	ma_auto	0.00
+ma-f18	also mein auto is weg äh welches krieg ich jetzt	ma-f18	0.96	ma_w:maauto	0.01	ma_fahrt_problem	0.00
+ma-f18	wo hab ich den wagen denn abgestellt oder wo soll der stehen	ma_w:maauto	0.47	ma_abfahrt	0.29	ma-f10	0.04
+ma-f18	ähm fahr ich am montag noch mit dem kastenwagen	ma-f18	0.40	ma_fahrt_ja	0.20	ma_auto	0.16
+ma-f18	moment is die nummer sieben meiner oder die acht	ma-f18	0.35	ma_w:steuernrma	0.16	ma_daten	0.14
+ma-f18	wem gehört denn der wagen den ich fahre is der auf mich eingetragen	ma-f8	0.53	ma-f18	0.34	ma_abfahrt	0.06
+ma-f18	ich brauch das nummernschild von meinem dienstwagen	ma-f18	0.93	ma_auto	0.02	ma_daten	0.01
+ma-f18	Wos fia a Auto hob i?	ma-f18	0.96	ma_auto	0.03	ma-f21	0.00
+ma-f18	Welchs Auto isch mir zugteilt?	ma-f18	0.99	ma_auto	0.00	ma-f8	0.00
+ma-f18	Mit wat för'n Wagen fohr ick morgen?	ma-f18	0.57	ma_auto	0.23	ma-f8	0.12
+ma-f18	Wat för e Auto han isch dann?	ma-f18	0.94	ma_auto	0.04	nix	0.00
+ma-f18	Wat'n für ne Karre krieg ick?	ma_auto	0.75	ma-f18	0.24	ma_w:maauto	0.00
+ma-f18	Auto für mich welche, Bus oder klein?	ma-f18	0.99	ma_auto	0.01	ma_w:maauto	0.00
+ma-f18	Ich fahren welche Auto morgen?	ma-f18	0.93	ma_auto	0.03	ma-f8	0.02
+ma-f18	Was hab'ch'n für ä Audo?	ma_auto	0.67	ma-f18	0.32	ma_w:maauto	0.00
+ma-f18	Weles Auto han i jetz?	ma-f18	0.98	ma-f1	0.00	ma-f21	0.00
+ma-f18	Nummer von mein Auto bitte?	ma-f18	0.96	ma-f22	0.02	ma_w:steuernrma	0.01
+ma-f18	Ist auf mich gerade ein Fahrzeug eingetragen?	ma-f18	0.35	ma-f8	0.14	ma_w:maauto	0.07
+ma-f18	Bekomme ich ab Januar einen anderen Wagen?	ma_auto	0.25	ma_w:fremderlohn	0.18	ma_tausch	0.12
+ma-f18	Mit welchem Fahrzeug bin ich diese Woche unterwegs?	ma-f18	0.99	ma-f1	0.01	ma-f8	0.00
+ma-f18	Welches Kennzeichen hat mein Bus?	ma-f18	1.00	ma_w:maauto	0.00	ma_w:steuernrma	0.00
+ma-f18	Bis wann habe ich den Kombi 4?	ma-f18	0.78	ma_w:maauto	0.06	ma_auto	0.05
+ma-f18	Welches Auto soll ich am Montag nehmen?	ma-f18	0.78	ma_auto	0.06	ma-f8	0.03
+ma-f18	Wo steht der Wagen, den ich fahren soll?	ma_w:maauto	0.89	ma-f18	0.06	ma_abfahrt	0.04
+ma-f18	Ist mein Auto schon aus der Werkstatt zurück?	ma_w:maauto	0.96	ma-f18	0.02	ma-f26	0.01
+ma-f18	Habe ich nächste Woche noch meinen Dienstwagen?	ma-f18	0.80	ma_auto	0.09	ma-f1	0.02
+ma-f18	Welcher Transporter ist mir zugeteilt?	ma-f18	0.99	ma_auto	0.01	ma-f21	0.00
+ma-f19	Wann ausschlafen?	ma-f19	0.92	ma-f13	0.01	ma-f7	0.01
+ma-f19	Wochenende frei?	ma-f19	0.94	ma_urlaub	0.05	ma_verf_ja	0.00
+ma-f19	Silvester daheim?	ma-f19	0.56	ma_urlaub	0.40	ma_verf_ja	0.01
+ma-f19	Mal Pause in Sicht?	ma_w:pausenabzug	0.55	ma_w:pause	0.22	ma-f9	0.10
+ma-f19	Freier Samstag wann?	ma-f19	1.00	ma-f26	0.00	ma_urlaub	0.00
+ma-f19	Wann bin ich zu Hause?	ma-f19	0.93	ma_w:pause	0.04	ma_w:frueher	0.02
+ma-f19	Muss ich Neujahr nicht?	ma-f19	0.45	ma_verf_nein	0.25	ma_unsicher	0.13
+ma-f19	Freizeit wann wieder?	ma-f19	0.99	ma-f90	0.00	ma-f28	0.00
+ma-f19	Ab wann erlöst?	ma_w:psabestellung	0.47	ma-f13	0.32	ma-f1	0.09
+ma-f19	Mein Bruder heiratet irgendwann im Januar, und ich such einen Tag, an dem ihr mich nicht braucht	ma_verf_nein	0.21	nix	0.20	ma_urlaub	0.09
+ma-f19	Ich steh jetzt den neunten Tag am Stück draußen, wann ist endlich mal Schluss damit	ma-f1	0.37	ma_feierabend	0.32	ma_buch	0.05
+ma-f19	Der Zahnarzt kann nur vormittags, an welchem Vormittag nächste Woche hab ich denn nichts zu tun	ma_verf_nein	0.30	ma-f19	0.23	ma-f1	0.20
+ma-f19	Meine Kinder fragen jeden Abend, wann der Papa mal wieder den ganzen Tag da ist, was soll ich sagen	ma_abend	0.33	ma-f1	0.12	ma-f19	0.09
+ma-f19	Am zweiten Feiertag würde ich gern zu meinen Eltern fahren, bin ich da vom Dienst befreit	ma_verf_ja	0.45	ma_urlaub	0.14	ma_ja	0.11
+ma-f19	Wenn nach der Nachtwoche ein paar freie Tage kommen, von wann bis wann wären die	ma-f19	0.71	ma_urlaub	0.24	ma_verf_ja	0.02
+ma-f19	Ich muss den Umzug planen, dafür brauch ich zwei Tage hintereinander ohne Arbeit, wann gibt es die	ma-f90	0.76	ma_absage	0.05	ma-f19	0.03
+ma-f19	Heute noch, morgen noch, und dann ist hoffentlich Ruhe, oder täusche ich mich	ma_unsicher	0.34	ma_w:frueher	0.09	ma_tausch_ja	0.09
+ma-f19	Bei den ganzen Schichten hab ich keine Ahnung mehr, wann ich das nächste Mal die Füße hochlegen kann	ma-f19	0.60	ma-f6	0.04	ma-f1	0.03
+ma-f19	Ich würd gern zum Spiel am Sonntag, hab ich da etwa nichts	ma_verf_ja	0.19	ma_urlaub	0.17	ma_ruhe	0.13
+ma-f19	äh wann hab ich denn mal wieder frei	ma-f19	1.00	ma-f28	0.00	ma-f1	0.00
+ma-f19	ja sag mal bin ich am samstag frei oder nich	ma-f19	0.92	ma-f26	0.04	ma_unsicher	0.03
+ma-f19	wann muss ich denn mal nich arbeiten	ma-f19	0.67	ma-f1	0.20	ma-f90	0.02
+ma-f19	ähm hab ich zwischen den jahren mal nen tag für mich	ma_urlaub	0.64	ma-f19	0.11	ma_verf_ja	0.06
+ma-f19	hallo wann is mein nächstes freies wochenende	ma-f19	0.99	ma-f1	0.01	ma_urlaub	0.00
+ma-f19	also ab wann hab ich dann ruhe nach der nachtschicht	ma-f19	0.72	ma-f1	0.13	ma_ruhe	0.04
+ma-f19	moment äh is der dreißigste frei bei mir	nix	0.12	ma-f1	0.08	ma-f18	0.08
+ma-f19	wie viele tage hab ich denn frei nach der woche	ma-f19	0.51	ma-f6	0.37	ma-f90	0.05
+ma-f19	hab ich montag frei oder muss ich da ran	ma-f19	0.99	ma-f1	0.01	ma_urlaub	0.00
+ma-f19	wann kann ich mal nach hause fahren für länger	ma-f19	0.21	ma_auto	0.20	ma_w:frueher	0.19
+ma-f19	Wann hob i's nächste Moi mei Ruah?	ma-f1	0.72	ma-f19	0.11	ma-a:woche	0.06
+ma-f19	Wann han i mol wieder a freis Wochenend?	ma-f19	0.95	ma-f1	0.03	ma-f26	0.00
+ma-f19	Wann heff ick mol wedder free?	ma-f19	0.92	ma_abfahrt	0.01	ma-f42	0.01
+ma-f19	Wann han isch ens widder frei?	ma-f19	0.99	ma_w:pause	0.00	ma_abfahrt	0.00
+ma-f19	Wann darf'n ick mal wieder faulenzen?	ma-f19	0.93	ma-f90	0.03	ma_ruhe_aus	0.02
+ma-f19	Ich frei wann, welche Tag nicht arbeiten?	ma-f19	1.00	ma-f1	0.00	ma-f90	0.00
+ma-f19	Sonntag ich zu Hause oder Arbeit?	ma-f19	0.87	ma-f1	0.06	ma-f24	0.01
+ma-f19	Wann hab'ch'n ma wieder frei?	ma-f19	1.00	ma_w:pause	0.00	ma-f28	0.00
+ma-f19	Wänn han i wider emal frei?	ma-f19	0.99	ma-f1	0.01	ma_w:pause	0.00
+ma-f19	Welche Tag Pause für mich diese Woche?	ma-f1	0.56	ma-f19	0.22	ma_w:pausenabzug	0.05
+ma-f19	Welche Tage habe ich im Januar frei?	ma-f19	0.89	ma_urlaub	0.09	ma-f26	0.01
+ma-f19	Habe ich am 31.12. frei?	ma-f19	0.74	ma_urlaub	0.25	ma-f26	0.00
+ma-f19	Wann habe ich zwei Tage am Stück frei?	ma-f19	0.96	ma_urlaub	0.04	ma-f90	0.00
+ma-f19	Wie lange habe ich nach dieser Schicht frei?	ma-f19	0.70	ma-f1	0.09	ma-f90	0.07
+ma-f19	Bin ich über die Feiertage zu Hause?	ma_feierabend	0.66	ma-f19	0.22	ma_w:frueher	0.07
+ma-f19	An welchem Wochenende arbeite ich nicht?	ma-f19	0.43	ma-f1	0.24	ma_verf_nein	0.13
+ma-f19	Ist mein Mittwoch noch frei?	ma-f19	0.67	ma-f26	0.22	ma_urlaub	0.03
+ma-f19	Wann ist meine letzte Schicht vor den freien Tagen?	ma-f19	0.89	ma-f1	0.08	ma-f26	0.01
+ma-f19	Wann kommt mein nächster Ruhetag?	ma-f19	0.96	ma-f1	0.02	ma-f28	0.01
+ma-f19	Habe ich nächste Woche überhaupt einen freien Tag?	ma-f19	0.63	ma_urlaub	0.29	ma-f6	0.02
+ma-f20	Adresse der Baustelle?	ma-f20	0.97	ma-f2	0.02	ma-f7	0.01
+ma-f20	Wer ist Bauleiter dort?	ma-f20	0.97	ma-f17	0.02	ma_problem	0.00
+ma-f20	Baustelle und Chef?	ma-f20	0.96	ma_problem	0.01	ma_vorort	0.01
+ma-f20	Wohin genau morgen?	ma-f2	0.77	ma-f7	0.11	ma-f20	0.05
+ma-f20	Wer empfängt mich?	ma_abfahrt	0.33	ma-f8	0.20	ma-f23	0.16
+ma-f20	Ansprechpartner vor Ort?	ma-f20	0.96	ma-f22	0.01	ma_nachricht	0.01
+ma-f20	Wo liegt Testdorf BÜ?	ma_w:maauto	0.79	ma-f25	0.09	ma-f7	0.05
+ma-f20	Straße fürs Navi?	ma-f2	0.61	ma-f7	0.15	ma_kollege	0.08
+ma-f20	Bei wem melden?	ma-f20	0.95	ma_x:mitteilungen	0.01	ma-f8	0.01
+ma-f20	Wo ist der Einsatzort?	ma-f20	0.92	ma_w:maauto	0.06	ma-f2	0.01
+ma-f20	Ich fahr heute direkt von zu Hause los und nicht vom Lager, also brauch ich die Adresse und einen Namen, bei dem ich mich melde	ma_krank	0.20	ma_fahrt_nein	0.13	ma_nachricht	0.11
+ma-f20	Vor Ort laufen immer so viele mit gelber Weste rum, wen davon soll ich ansprechen, wenn ich ankomme	nix	0.22	ma_frage	0.09	ma_spaeter	0.07
+ma-f20	Mein Navi führt mich auf einen Feldweg, da kann doch keine Baustelle sein, wo muss ich richtig hin	ma-f20	0.67	ma_problem	0.05	ma-f10	0.04
+ma-f20	Ich war noch nie in Beispielhausen, sag mir bitte, wo genau dort gearbeitet wird und wer da zuständig ist	ma-f20	0.93	ma-f7	0.04	ma-f17	0.01
+ma-f20	Falls ich zu spät komme, wen vor Ort sag ich dann Bescheid, und wo ist das überhaupt	ma_spaeter	0.74	ma_abfahrt	0.04	ma_kollege_fehlt	0.04
+ma-f20	Der Pförtner will wissen, zu wem ich gehöre und wo ich hinwill, was sag ich ihm	ma-f22	0.41	ma-f20	0.31	ma-f2	0.13
+ma-f20	Bei der letzten Stelle war der Zugang auf der Rückseite, wie ist das morgen, und an wen wende ich mich	ma-f10	0.22	ma_unfall	0.16	ma_doch	0.10
+ma-f20	Ich nehm den Zug, bei welcher Station steig ich aus, damit ich zu unserem Einsatz komme	ma_feierabend	0.25	ma_fahrt_nein	0.16	ma_ja	0.10
+ma-f20	Der Kunde hat dort bestimmt einen, der uns einweist, wie heißt der, und an welcher Stelle find ich ihn	ma-f20	0.55	ma-f2	0.10	ma-f10	0.06
+ma-f20	Kannst du mir die Lage von unserer Arbeitsstelle beschreiben, ich find im Dunkeln da sonst nie hin	ma-f10	0.31	ma_material	0.07	ma_zeit_falsch	0.06
+ma-f20	äh wo is denn die baustelle genau	ma-f20	0.78	ma-f7	0.13	ma-f2	0.05
+ma-f20	ja hallo wie komm ich da hin und wer is da der chef	ma-f20	0.77	ma_ja	0.09	ma-f10	0.08
+ma-f20	sag mal wer is mein ansprechpartner in modellingen	ma-f20	0.98	ma-f17	0.02	ma_anliegen	0.00
+ma-f20	ähm die adresse von der baustelle für morgen bitte	ma_abend	0.24	ma-f20	0.22	ma-f2	0.18
+ma-f20	ich steh hier irgendwo im wald wo is denn die stelle	ma-f7	0.34	ma-f20	0.16	ma-f2	0.11
+ma-f20	also wen frag ich denn da wenn was is vor ort	ma-f20	0.42	ma_frage	0.26	ma_vorort	0.20
+ma-f20	moment äh bei wem muss ich mich melden wenn ich da bin	ma-f20	0.27	ma_vorort	0.24	ma_verf_ja	0.10
+ma-f20	welche straße muss ich eingeben für den einsatz am montag	ma-f29	0.51	ma-f1	0.12	ma-f20	0.11
+ma-f20	wo is das und wie weit is das von hier	ma-f10	0.86	ma-f7	0.09	nix	0.01
+ma-f20	der name vom bauleiter wie war der nochmal	ma-f20	0.72	ma-f17	0.06	ma-f25	0.06
+ma-f20	Wo is'n mei Baustell und wer schafft o dort?	ma-f20	1.00	ma-f7	0.00	ma-f17	0.00
+ma-f20	Wo isch denn die Baustell ond wer hot dort's Sage?	ma-f20	0.93	ma-f7	0.04	ma-f2	0.01
+ma-f20	Wo liggt de Baustell un wen schall ick fragen?	ma-f20	0.80	ma-f7	0.12	ma-f2	0.02
+ma-f20	Wo es dann ming Baustell un wä es do dä Chef?	ma-f20	0.70	ma_vorort	0.16	wetter	0.03
+ma-f20	Wo is'n die Baustelle, und wer hat da den Hut uff?	ma-f20	1.00	ma-f7	0.00	ma_problem	0.00
+ma-f20	Baustelle wo, welche Mann ich fragen dort?	ma-f20	0.87	ma-f2	0.06	ma-f7	0.05
+ma-f20	Ich kommen an, wer ist Chef da?	ma-f20	0.42	ma-f13	0.10	ma-f22	0.06
+ma-f20	Wo is'n de Baustelle und wer is'n dor dor Chef?	ma-f20	1.00	ma-f2	0.00	ma-f17	0.00
+ma-f20	Wo isch d Baustell und wer isch dete zueständig?	ma-f20	0.92	ma-f17	0.01	ma-f7	0.01
+ma-f20	Adresse Arbeit und Name von Chef bitte?	ma-f20	0.97	ma_anliegen	0.01	ma-f22	0.01
+ma-f20	Wo ist mein Einsatzort am Dienstag?	ma-f20	0.97	ma-f1	0.02	ma-f7	0.00
+ma-f20	Wer ist auf der Baustelle Probeheim mein Ansprechpartner?	ma-f20	0.95	ma-f17	0.05	ma-f8	0.00
+ma-f20	Wie lautet die Adresse von meinem Einsatz morgen?	ma-f1	0.36	ma-f20	0.25	ma-f7	0.13
+ma-f20	An wen wende ich mich in Übungstal?	ma-f20	0.64	ma-f17	0.24	ma-f8	0.09
+ma-f20	Wie lange fahre ich bis zu meiner Baustelle?	ma-f14	0.49	ma_w:psabestellung	0.08	ma-f6	0.07
+ma-f20	Wo kann ich an der Baustelle parken?	ma-f2	0.33	ma-f20	0.27	ma-f7	0.24
+ma-f20	In welcher Stadt arbeite ich nächste Woche?	ma-f1	0.81	ma-f19	0.09	ma-f20	0.03
+ma-f20	Welcher Zugang führt zu meiner Baustelle?	ma-f20	0.88	ma_problem	0.03	ma-f18	0.01
+ma-f20	Wer ist vor Ort für uns zuständig?	ma-f20	1.00	ma-f8	0.00	ma-f22	0.00
+ma-f20	Zeig mir meine Baustelle auf der Karte	ma_material_verlust	0.23	ma-f1	0.22	ma-f14	0.06
+ma-f21	Was hab ich ausgeliehen?	ma-f21	0.98	ma-f23	0.02	ma_material_zurueck	0.00
+ma-f21	Werkzeug auf mich?	ma-f21	0.94	ma-f24	0.02	ma_uebergabe_nein	0.02
+ma-f21	Rückgabe was?	ma_material_zurueck	0.47	ma-f21	0.46	ma-f23	0.06
+ma-f21	Lampen bei mir?	ma-f21	0.98	ma-f23	0.01	ma_uebergabe_ja	0.01
+ma-f21	Noch Lagersachen?	ma-f21	0.95	ma_w:psabestellung	0.01	ma-f11	0.01
+ma-f21	Funkgerät auf meinen Namen?	ma-f21	0.92	ma-f23	0.02	ma-f17	0.01
+ma-f21	Was gehört euch?	ma-f92	0.14	ma-f26	0.14	ma-f21	0.13
+ma-f21	Ausgeliehenes?	ma-f21	0.82	ma_material_zurueck	0.08	ma-f23	0.03
+ma-f21	Mein Lagerkonto?	ma-f21	0.69	ma_material_zurueck	0.10	ma-f6	0.06
+ma-f21	Wie viele Akkus hab ich?	ma-f21	0.78	ma-f6	0.10	ma-f23	0.07
+ma-f21	In meiner Garage liegt noch allerhand Zeug von euch, und bevor ich es bringe, will ich wissen, was auf der Liste steht	ma-f21	0.39	ma-f24	0.11	ma_aushang	0.09
+ma-f21	Letzten Monat hab ich zwei Handlampen geholt und eine gebracht, was sagt euer Buch dazu	ma_material_zurueck	0.45	ma_uebergabe_teil	0.07	ma_ist	0.06
+ma-f21	Ich wechsle bald die Stelle und muss vorher alles abliefern, was die Firma mir überlassen hat, was ist das alles	ma-f21	0.17	ma-f16	0.13	ma-f90	0.06
+ma-f21	Der vom Lager hat mich angesprochen wegen Absperrbaken, sind die wirklich noch auf mich geschrieben	ma_uebergabe_ja	0.24	ma_nachricht	0.06	ma_material	0.05
+ma-f21	Beim Aufräumen vom Auto hab ich ein Warnhorn gefunden, ist das eins, das ich mal geholt hab	ma_psa	0.32	ma-f23	0.13	ma_material_verlust	0.11
+ma-f21	Falls etwas kaputtgeht, muss ich es ja ersetzen, darum würde ich gern sehen, für welche Geräte ich gradestehe	ma-f10	0.10	ma-f29	0.08	ma_psa_neu	0.07
+ma-f21	Die Kabeltrommel hat der Linus mitgenommen, steht die trotzdem noch bei mir	ma_material	0.32	ma-f21	0.20	ma_uebergabe_ja	0.12
+ma-f21	Ich hab nie was unterschrieben, trotzdem sagt der Lagerist, ich hätte noch Sachen, welche denn	ma-f21	0.44	ma-f11	0.19	ma-f4	0.07
+ma-f21	Vor der Inventur würd ich gern Ordnung machen, was müsste sich alles bei mir befinden	ma_aufgabe	0.26	ma-f24	0.17	ma-f21	0.08
+ma-f21	Bis wann muss ich eigentlich das Rottenwarngerät zurückbringen, das ihr mir mitgegeben habt	ma-f21	0.38	ma_material_zurueck	0.23	ma-f23	0.09
+ma-f21	äh was hab ich denn noch vom lager	ma-f21	1.00	ma-f6	0.00	ma-f23	0.00
+ma-f21	ja sag mal muss ich noch was zurückgeben	ma-f11	0.66	ma-f21	0.07	ma-f3	0.06
+ma-f21	ähm die lampe is die auf mich gebucht	ma_uebergabe_ja	0.30	ma_material_verlust	0.18	ma_material	0.11
+ma-f21	hallo ich hab hier zwei funkgeräte sind das meine	ma-f21	0.23	ma_material_zurueck	0.19	ma_material	0.15
+ma-f21	was steht denn bei mir an geräten drin	ma-f21	0.68	ma-f24	0.14	ma-f1	0.08
+ma-f21	also ich dachte ich hab alles abgegeben äh oder fehlt was	ma-f3	0.35	ma-f12	0.18	ma-f21	0.12
+ma-f21	moment wie viele gitter hab ich geholt letzte woche	ma_uebergabe_teil	0.24	ma-f21	0.22	ma-f5	0.09
+ma-f21	hab ich eigentlich noch den akkuschrauber	ma-f6	0.48	ma-f21	0.31	nix	0.02
+ma-f21	was muss ich alles wieder ins lager bringen	ma_material_zurueck	0.92	ma-f21	0.04	ma_gesund	0.02
+ma-f21	wann hab ich das warngerät ausgeliehen	ma_material	0.45	ma_material_zurueck	0.41	ma-f21	0.10
+ma-f21	Wos hob i no vo eich im Kella?	ma-f21	0.77	ma-f24	0.04	ma-f23	0.03
+ma-f21	Was han i no vom Lager bei mir?	ma-f21	1.00	ma-f23	0.00	ma_x:mitteilungen	0.00
+ma-f21	Wat heff ick noch vun't Lager?	ma-f21	0.99	ma-f3	0.00	ma_uebergabe_ja	0.00
+ma-f21	Wat han isch noch vom Lager doheim?	ma-f21	0.94	ma-f6	0.01	ma_w:abfahrt	0.01
+ma-f21	Wat hab ick'n noch von euch rumliejen?	ma-f21	0.95	ma-f6	0.01	ma-f91	0.01
+ma-f21	Sachen von Firma bei mir, welche noch?	ma-f21	0.98	ma-f23	0.01	ma-f91	0.00
+ma-f21	Ich Lampe zurück geben oder schon fertig?	ma_w:maauto	0.26	ma-f21	0.19	ma_aufgabe	0.13
+ma-f21	Was hab'ch'n noch vom Lager?	ma-f21	1.00	ma-f6	0.00	ma-f23	0.00
+ma-f21	Was han i no vom Lager bi mir?	ma-f21	1.00	ma-f23	0.00	ma_x:mitteilungen	0.00
+ma-f21	Werkzeug ich haben, wie viel Stück?	ma-f21	0.83	ma-f5	0.05	ma-f29	0.03
+ma-f21	Welche Geräte sind auf mich gebucht?	ma-f21	0.94	ma-f23	0.03	ma-f22	0.01
+ma-f21	Wann muss ich das Material wieder abgeben?	ma_material_zurueck	0.77	ma-f19	0.06	ma-f21	0.06
+ma-f21	Habe ich die Absperrgitter schon zurückgebracht?	ma-f21	0.31	ma_material_zurueck	0.31	ma-f23	0.13
+ma-f21	Wie viele Leuchten stehen noch auf meinem Namen?	ma-f21	0.72	ma-f6	0.18	ma-f17	0.02
+ma-f21	Welches Material habe ich seit Oktober geholt?	ma-f21	0.70	ma-f18	0.16	ma_uebergabe_ja	0.05
+ma-f21	Was muss ich vor meinem letzten Tag im Lager abgeben?	ma-f21	0.85	ma-f16	0.03	ma-f23	0.03
+ma-f21	Ist meine Rückgabe von gestern eingetragen?	ma-f26	0.13	ma-f23	0.09	ma_material_zurueck	0.08
+ma-f21	Steht noch ein Megafon bei mir?	ma-f21	0.69	ma-f6	0.16	ma_material	0.04
+ma-f21	Welche Leihgeräte habe ich zu Hause?	ma-f21	0.61	ma_auto	0.05	ma_material_zurueck	0.05
+ma-f21	Was habe ich zuletzt aus dem Lager mitgenommen?	ma-f21	0.83	ma-f92	0.09	ma-f23	0.02
+ma-f22	Telefon Büro?	ma-f22	0.87	ma_anliegen	0.12	ma_x:mitteilungen	0.01
+ma-f22	Nummer vom Chef?	ma-f22	0.99	ma_w:steuernrma	0.00	ma-f20	0.00
+ma-f22	Notrufnummer hier?	ma-f22	0.90	ma_daten	0.03	ma_w:steuernrma	0.03
+ma-f22	Wen anrufen nachts?	ma-f22	0.99	ma-f7	0.00	ma_anliegen	0.00
+ma-f22	Dispo erreichbar wie?	ma-f22	0.97	ma_frage	0.03	ma_x:mitteilungen	0.00
+ma-f22	Durchwahl Lohnbüro?	ma-f22	0.98	ma_anliegen	0.01	ma-f13	0.01
+ma-f22	Handynummer Bauleiter?	ma-f22	0.85	ma-f20	0.09	ma_nachricht	0.04
+ma-f22	Bereitschaft?	ma_w:maauto	0.23	ma_w:frueher	0.15	ma-f43	0.12
+ma-f22	Wer geht jetzt ran?	ma-f1	0.50	ma-f17	0.17	ma-f93	0.10
+ma-f22	Nummer Werkstatt?	ma-f22	0.83	ma_w:maauto	0.11	ma-f18	0.02
+ma-f22	Das Auto springt nicht an, es ist mitten in der Nacht, wen kann ich denn jetzt aus dem Bett klingeln	ma_unterkunft	0.48	ma-f15	0.14	ma_panne	0.06
+ma-f22	Ich hab eine Frage zum Lohn, die ich nicht tippen will, mit wem kann ich da sprechen und unter welcher Nummer	ma-f22	0.81	ma_anliegen	0.05	ma-f20	0.05
+ma-f22	Seit einer halben Stunde ist im Büro besetzt, gibt es noch einen anderen Anschluss	ma_kollege_fehlt	0.54	ma_fahrt_problem	0.12	ma_nachricht	0.05
+ma-f22	Mein Akku ist fast leer, gib mir schnell die Nummer, unter der immer jemand abhebt	ma_problem	0.28	ma-f22	0.19	ma_nachricht	0.07
+ma-f22	Ich steh vor der verschlossenen Pension, und der Schlüsselkasten klemmt, wer hilft mir da am Telefon	ma_panne	0.34	ma_unterkunft	0.19	ma_material_verlust	0.08
+ma-f22	Falls auf der Strecke etwas passiert, will ich die richtige Nummer im Handy haben, welche ist das	ma-f22	0.48	ma_problem	0.18	ma_daten	0.08
+ma-f22	Der Kollege, der mich ablösen soll, kommt nicht, wen von der Leitung erreiche ich um die Uhrzeit	ma_kollege_fehlt	0.44	ma_absage	0.15	ma_fahrt_problem	0.09
+ma-f22	Am Wochenende sitzt ja keiner im Büro, wo meld ich mich dann telefonisch	ma_verf_nein	0.21	ma_kollege_fehlt	0.18	ma-f20	0.15
+ma-f22	Ich hab mein altes Telefon verloren und alle Kontakte sind weg, wie war die Nummer von der Einsatzleitung	ma_daten	0.83	ma-f22	0.10	ma_nachricht	0.02
+ma-f22	Mit dem Schreiben hab ich es nicht so, wo kann ich einfach mal durchrufen	ma-f10	0.31	ma-f7	0.07	ma_anliegen	0.04
+ma-f22	äh wie is die nummer vom büro	ma-f22	1.00	ma_nachricht	0.00	ma_daten	0.00
+ma-f22	ja hallo wen ruf ich denn an wenn was is	ma-f22	0.91	nix	0.04	ma-f17	0.01
+ma-f22	sag mal hast du die nummer von der dispo	ma-f22	0.97	ma_nachricht	0.02	ma_w:steuernrma	0.00
+ma-f22	ähm wer is denn jetzt noch erreichbar	ma-f8	0.21	ma-f17	0.18	ma-f22	0.07
+ma-f22	ich muss dringend einen sprechen wen denn	ma-f22	0.42	ma_anliegen	0.18	ma_unfall	0.09
+ma-f22	also die nummer die ich hab geht nich habt ihr eine andere	ma_daten	0.91	ma_uebergabe_nein	0.02	ma_absage	0.01
+ma-f22	moment äh wie erreich ich den fuhrpark	nix	0.40	ma_vorort	0.22	ma-f22	0.13
+ma-f22	kann ich da jetzt noch anrufen oder is schon zu	ma-f24	0.18	ma_w:frueher	0.13	ma_w:abfahrt	0.12
+ma-f22	gib mir mal die nummer von meinem sakra	ma_w:steuernrma	0.54	ma-f22	0.30	ma-f17	0.04
+ma-f22	wer hat denn heute bereitschaft und welche nummer	ma-f22	0.45	ma-f18	0.17	ma-f17	0.13
+ma-f22	Wia is'n de Nummer vom Büro?	ma-f22	1.00	ma_frage	0.00	ma_daten	0.00
+ma-f22	Wem kann i alaita?	ma-f22	0.32	ma-f17	0.28	ma_x:fuer-andere	0.19
+ma-f22	Welk Nummer hett dat Büro?	ma-f22	0.97	ma_anliegen	0.01	ma_w:steuernrma	0.01
+ma-f22	Wat es dann de Nummer vom Büro?	ma-f22	0.99	ma_x:mitteilungen	0.00	ma_nachricht	0.00
+ma-f22	Wo kann ick'n durchklingeln?	ma-f22	0.99	ma-f10	0.00	ma-f2	0.00
+ma-f22	Nummer Chef bitte, ich telefonieren.	ma-f22	0.97	ma_daten	0.02	ma_anliegen	0.01
+ma-f22	Welche Telefon wenn Problem Nacht?	ma-f22	0.94	ma-f1	0.01	ma_w:pause	0.01
+ma-f22	Wen kann'ch'n da ma anrufn?	ma-f22	0.96	ma_anliegen	0.02	ma-f20	0.01
+ma-f22	Wem chan i alüte?	ma-f17	0.56	ma-f8	0.20	ma-f18	0.07
+ma-f22	Telefon von Büro ich brauchen schnell.	ma_anliegen	0.77	ma-f22	0.22	ma_spaeter	0.00
+ma-f22	Unter welcher Nummer erreiche ich die Lohnbuchhaltung?	ma-f22	1.00	ma-f18	0.00	ma_daten	0.00
+ma-f22	Wen rufe ich an, wenn ich zu spät komme?	ma-f22	0.92	ma_spaeter	0.03	ma_w:frueher	0.01
+ma-f22	Hat das Büro am 24. jemanden am Telefon?	ma-f22	0.51	ma_anliegen	0.28	ma-f20	0.10
+ma-f22	Wie lautet die Nummer der Einsatzleitung?	ma-f22	0.89	ma-f20	0.04	ma-f9	0.02
+ma-f22	Gibt es eine Nummer für Notfälle am Gleis?	ma-f22	0.50	ma_problem	0.14	ma-f20	0.03
+ma-f22	Welche Nummer hat der Vermieter von meiner Unterkunft?	ma-f7	0.65	ma-f22	0.15	ma-f20	0.05
+ma-f22	Bis wie viel Uhr ist das Büro telefonisch erreichbar?	ma-f22	0.93	ma_x:mitteilungen	0.03	ma_anliegen	0.01
+ma-f22	Wie kann ich meinen Vorarbeiter anrufen?	ma-f22	0.30	ma_anliegen	0.20	ma_vorschuss	0.09
+ma-f22	Wen rufe ich an, wenn das Auto liegen bleibt?	ma-f22	0.56	ma-f90	0.08	ma_frage	0.06
+ma-f22	Habt ihr eine Nummer von der Verwaltung?	ma-f22	0.79	ma_anliegen	0.15	ma_daten	0.01
+ma-f23	Helm schon ausgegeben?	ma-f23	1.00	ma-f21	0.00	ma_w:psabestellung	0.00
+ma-f23	Meine Schuhe von wann?	ma_w:psabestellung	0.75	ma-f23	0.24	ma-f28	0.00
+ma-f23	Weste bekommen?	ma-f23	0.74	ma_material	0.15	ma_psa	0.05
+ma-f23	Ausgabe an mich?	ma-f23	0.91	ma-f21	0.05	ma_x:mitteilungen	0.03
+ma-f23	Was habt ihr mir gegeben?	ma-f23	0.61	ma_w:nachrichtma	0.23	ma-f92	0.06
+ma-f23	Welche Größe Schuhe?	ma-f29	0.57	ma-f23	0.27	ma_psa_neu	0.14
+ma-f23	Jacke von euch?	ma-f23	0.94	ma_w:psabestellung	0.02	ma-f29	0.01
+ma-f23	Handschuhe wie viele?	ma-f29	0.59	ma-f23	0.18	ma_psa_neu	0.10
+ma-f23	Erhaltene Arbeitskleidung?	ma-f23	0.95	ma_w:psabestellung	0.02	ma_material	0.01
+ma-f23	Letzte Ausgabe Helm?	ma-f23	0.98	ma_uebergabe_teil	0.01	ma_w:psabestellung	0.00
+ma-f23	Der neue Vorarbeiter behauptet, ich hätte nie Sicherheitsschuhe gekriegt, was steht dazu bei euch	ma-f23	0.71	ma_material	0.12	ma_psa	0.04
+ma-f23	Meine Regenjacke ist durch, und ich will wissen, wann ihr mir die gegeben habt, damit ich eine neue verlangen kann	ma_psa_neu	0.23	ma_anliegen	0.15	ma_w:psabestellung	0.13
+ma-f23	Als ich angefangen hab, gab es eine ganze Tüte voll, aber was war da alles drin, das steht doch bestimmt irgendwo	ma_uebergabe_teil	0.23	ma_psa	0.10	ma_team	0.09
+ma-f23	Beim Unterschreiben auf dem Tablet ging alles so schnell, welche Teile hab ich da eigentlich quittiert	ma-f23	0.27	ma-f12	0.23	ma_uebergabe_ja	0.08
+ma-f23	Ich soll meine alten Sachen zurückbringen, bevor ich neue krieg, welche habt ihr mir denn überlassen	ma-f21	0.39	ma-f23	0.23	ma_material_zurueck	0.05
+ma-f23	Hab ich im Sommer eine zweite Warnhose bekommen oder nur eine, ich find sie nämlich nicht mehr	ma_material_verlust	0.31	ma_psa_neu	0.15	ma-f23	0.13
+ma-f23	Wegen der Haltbarkeit vom Helm müsste ich wissen, seit wann ich meinen hab	ma_aushang	0.14	ma_material_verlust	0.14	ma_unsicher	0.09
+ma-f23	Ein Kollege hat zwei Paar Handschuhe gekriegt und ich angeblich auch, stimmt das laut Liste	ma-f23	0.38	ma_psa	0.16	ma_material	0.15
+ma-f23	Falls jemand kontrolliert, möchte ich zeigen können, was ihr mir an Schutzkleidung ausgehändigt habt	ma-f23	0.26	ma_psa	0.20	ma_anliegen	0.12
+ma-f23	Meine Winterstiefel hab ich noch gar nicht, oder ist das schon als ausgegeben eingetragen	ma-f23	0.65	ma_material	0.10	ma_w:psabestellung	0.08
+ma-f23	äh was hab ich denn an schutzsachen von euch gekriegt	ma-f23	0.99	ma_psa	0.00	ma-f21	0.00
+ma-f23	ja sag mal wann hab ich die schuhe bekommen	ma_w:psabestellung	0.37	ma-f23	0.29	ma_psa	0.27
+ma-f23	ähm welche größe hatte die weste die ihr mir gegeben habt	ma-f23	0.70	ma-f21	0.12	ma_psa_neu	0.05
+ma-f23	hallo hab ich schon eine winterjacke gekriegt oder nich	ma-f23	0.63	ma_material	0.13	ma_w:psabestellung	0.05
+ma-f23	was steht bei mir drin an arbeitskleidung	ma-f23	0.68	ma-f29	0.12	ma-f21	0.07
+ma-f23	also zwei hosen hab ich äh stimmt das	ma_daten	0.29	ma_psa	0.15	ma_uebergabe_ja	0.12
+ma-f23	moment is die brille auch auf mich eingetragen	ma_psa	0.17	ma_psa_neu	0.08	ma-f29	0.07
+ma-f23	wann war denn meine letzte ausgabe	ma-f23	0.45	ma-f42	0.21	ma-f13	0.12
+ma-f23	hab ich gehörschutz von euch bekommen	ma-f23	0.74	ma_psa	0.21	ma_material	0.01
+ma-f23	wie viele westen hab ich schon gekriegt dieses jahr	ma-f23	0.57	ma-f5	0.31	ma-f6	0.03
+ma-f23	Wos hob i scho kriagt an Schutzgwand?	ma-f23	1.00	ma_psa	0.00	ma_w:psabestellung	0.00
+ma-f23	Was han i scho an Schutzkloidung kriegt?	ma-f23	0.99	ma_psa	0.01	ma-f29	0.00
+ma-f23	Wat heff ick al an Schutztüüch kregen?	ma-f23	0.83	ma-f29	0.10	ma_psa	0.04
+ma-f23	Wat han isch dann ald an Schutzsache krääje?	ma-f23	0.62	ma-f29	0.26	ma_psa	0.03
+ma-f23	Wat habt ihr mir'n schon an Klamotten jejeben?	ma-f23	0.90	ma-f21	0.02	ma-f26	0.01
+ma-f23	Schuhe von Firma ich schon bekommen?	ma-f23	0.99	ma_w:psabestellung	0.00	ma_psa	0.00
+ma-f23	Was ihr geben mir Helm, Weste, wann?	ma-f23	0.85	ma-f29	0.14	ma_w:psabestellung	0.00
+ma-f23	Was hab'ch'n schon an Schutzsachn gekriecht?	ma-f23	1.00	ma-f16	0.00	ma_psa	0.00
+ma-f23	Was han i scho a Schutzchleider übercho?	ma-f23	0.87	ma_w:abfahrt	0.01	ma_uebergabe_ja	0.01
+ma-f23	Jacke für Arbeit ich haben von euch oder nein?	ma-f29	0.42	ma-f23	0.41	ma-f17	0.03
+ma-f23	Welche Schutzkleidung ist auf mich eingetragen?	ma-f23	0.74	ma-f29	0.10	ma-f28	0.10
+ma-f23	Wann wurden mir die Sicherheitsschuhe übergeben?	ma-f23	0.83	ma_w:psabestellung	0.11	ma_material	0.02
+ma-f23	Welche Artikel habe ich bei der Ausgabe unterschrieben?	ma-f23	0.38	ma-f21	0.23	ma-f4	0.13
+ma-f23	Seit wann habe ich meinen Helm?	ma_w:psabestellung	0.63	ma-f23	0.27	ma-f5	0.03
+ma-f23	In welcher Größe habe ich die Warnjacke bekommen?	ma-f23	0.88	ma-f29	0.04	ma-f18	0.02
+ma-f23	Habe ich schon Winterhandschuhe erhalten?	ma-f23	0.75	ma_w:psabestellung	0.16	ma_material	0.06
+ma-f23	Wie viele Paar Schuhe habe ich dieses Jahr bekommen?	ma-f23	0.75	ma_psa_neu	0.03	ma-f6	0.02
+ma-f23	Was habe ich im November an Schutzausrüstung bekommen?	ma-f23	0.98	ma_psa	0.01	ma-f29	0.00
+ma-f23	Zeig mir die Liste meiner ausgegebenen Schutzkleidung	ma-f23	0.96	ma-f21	0.02	ma_psa	0.01
+ma-f23	Welche PSA habe ich schon zurückgegeben?	ma-f23	0.96	ma-f21	0.02	ma-f18	0.00
+ma-f24	Was wartet noch?	ma-f11	0.55	ma-f24	0.42	ma-f3	0.01
+ma-f24	Offene Aufgaben?	ma-f24	1.00	ma_aufgabe	0.00	ma-f91	0.00
+ma-f24	Liste bitte	ma-f24	0.22	ma-f91	0.14	ma_aufgabe	0.09
+ma-f24	Noch Arbeit für mich?	ma-f24	0.92	ma-f3	0.03	ma-f43	0.01
+ma-f24	Alles abgehakt?	ma_aufgabe	0.61	ma-f24	0.33	ma-f3	0.03
+ma-f24	Rückstände bei mir?	ma-f24	0.40	ma-f12	0.20	ma-f14	0.11
+ma-f24	Was wolltet ihr noch?	ma_w:fremderlohn	0.35	ma-f11	0.15	ma_x:fremde-daten	0.08
+ma-f24	Bin ich durch mit allem?	ma-f5	0.33	ma_aufgabe	0.25	ma_uebergabe_ja	0.08
+ma-f24	Ich hab eine halbe Stunde Zeit und könnte was wegarbeiten, was steht denn bei mir auf dem Zettel	ma-f5	0.44	ma-f1	0.12	ma-f24	0.10
+ma-f24	Vor meinem Urlaub will ich nichts liegen lassen, also zeig mir alles, was noch auf mich wartet	ma-f24	0.89	ma_ruhe	0.02	ma-f21	0.01
+ma-f24	Es kommen ständig Meldungen, und ich verlier den Überblick, was davon muss ich noch machen	ma_x:mitteilungen	0.18	ma-f91	0.13	ma-f24	0.09
+ma-f24	Der Chef hat mir letzte Woche etwas aufgetragen, und ich komm nicht mehr drauf, was das war	ma_zeit_falsch	0.11	ma_aufgabe	0.08	ma_fahrt_problem	0.07
+ma-f24	Auf der Startseite steht eine rote Drei, welche drei Sachen sollen das sein	ma-f29	0.18	ma-f1	0.07	ma_spaeter	0.06
+ma-f24	Hab ich irgendetwas verschwitzt in den letzten Wochen, das ihr von mir haben wolltet	ma-f30	0.18	ma_material_verlust	0.11	ma-f21	0.04
+ma-f24	Bevor ich Feierabend mache, sag mir, ob noch irgendwas an mir hängt	ma-f24	0.70	ma-f3	0.21	ma-f11	0.01
+ma-f24	Ich mag es nicht, wenn sich Dinge stapeln, gib mir mal die komplette Übersicht, was unerledigt ist	ma-f24	0.99	ma_aufgabe	0.00	ma-f3	0.00
+ma-f24	Falls es etwas Dringendes gibt, das ich erledigen soll, dann nenn mir das zuerst	ma-f24	0.35	ma_spaeter	0.22	ma_aufgabe	0.05
+ma-f24	Welche von den Aufgaben, die ihr mir gegeben habt, ist eigentlich schon überfällig	ma-f23	0.25	ma_w:abfahrt	0.24	ma-f91	0.18
+ma-f24	äh was hab ich denn noch zu tun	ma-f24	0.91	ma-f21	0.03	ma-f3	0.02
+ma-f24	ja sag mal liegt bei mir noch was rum	ma-f24	0.82	ma-f11	0.13	ma-f21	0.02
+ma-f24	ähm welche aufgaben hab ich denn grad	ma-f91	0.41	ma-f24	0.16	ma-f18	0.12
+ma-f24	hallo is noch was offen bei mir	ma-f24	0.60	ma-f3	0.27	ma-f30	0.09
+ma-f24	also ich glaub ich hab alles gemacht äh stimmt das	ma_ja	0.18	ma_aufgabe	0.18	ma_uebergabe_ja	0.16
+ma-f24	was wollt ihr denn noch alles von mir haben	ma-f21	0.56	ma-f3	0.10	ma-f24	0.08
+ma-f24	moment da steht zwei offen was is das	ma_w:maauto	0.39	ma_fahrt_problem	0.10	ma-f27	0.04
+ma-f24	gibts was neues was ich machen soll	ma-f24	0.86	ma_aufgabe	0.03	ma_x:mitteilungen	0.02
+ma-f24	was muss ich diese woche noch erledigen	ma-f24	0.63	ma-f1	0.16	ma-f3	0.07
+ma-f24	hab ich aufgaben vom büro gekriegt	ma_x:mitteilungen	0.62	ma_frage	0.18	ma-f23	0.07
+ma-f24	Wos hob i no ois zum doa?	ma-f24	0.74	ma-f11	0.15	ma-f3	0.04
+ma-f24	Was han i no älles zom do?	ma-f3	0.46	ma-f21	0.30	ma-f24	0.20
+ma-f24	Wat heff ick noch to doon?	ma-f21	0.41	ma-f24	0.31	ma-f3	0.16
+ma-f24	Wat han isch dann noch ze dunn?	ma-f14	0.13	ma-f6	0.11	ma-f21	0.11
+ma-f24	Wat steht'n noch uff'm Zettel bei mir?	ma-f24	0.87	ma-f13	0.03	ma-f12	0.02
+ma-f24	Ich noch machen was, welche Arbeit offen?	ma-f24	0.90	ma-f3	0.07	ma-f11	0.01
+ma-f24	Aufgabe für mich gibt neue?	ma-f24	0.78	ma_x:mitteilungen	0.15	ma-f91	0.02
+ma-f24	Was hab'ch'n noch zu machn?	ma-f24	0.89	ma-f3	0.07	ma-f11	0.02
+ma-f24	Was han i no z tue?	ma-f21	0.87	ma-f24	0.08	ma-f11	0.01
+ma-f24	Liste von mir was nicht fertig?	ma-f24	0.82	ma-f3	0.15	ma_aufgabe	0.01
+ma-f24	Welche Aufgaben sind mir gerade zugewiesen?	ma-f24	0.59	ma-f91	0.18	ma_aufgabe	0.05
+ma-f24	Was muss ich bis Ende der Woche erledigen?	ma-f24	0.51	ma-f1	0.26	ma-f5	0.08
+ma-f24	Ist bei mir noch etwas überfällig?	ma-f24	0.92	ma-f14	0.04	ma_x:mitteilungen	0.01
+ma-f24	Welche Aufgabe soll ich zuerst machen?	ma-f24	0.22	ma-f1	0.14	ma_aufgabe	0.13
+ma-f24	Wie viele offene Punkte habe ich?	ma-f24	0.90	ma-f5	0.04	ma_x:mitteilungen	0.02
+ma-f24	Habe ich die Aufgabe von gestern schon abgehakt?	ma_aufgabe	0.95	ma-f5	0.02	ma-f24	0.01
+ma-f24	Was hat mir die Verwaltung aufgetragen?	ma_w:nachrichtma	0.29	ma_x:mitteilungen	0.25	ma-f21	0.12
+ma-f24	Zeig mir alles, was ich noch erledigen muss	ma-f24	0.98	ma-f3	0.02	ma_aufgabe	0.00
+ma-f24	Bis wann muss die Aufgabe fertig sein?	ma_aufgabe	0.59	ma-f90	0.10	ma-f24	0.09
+ma-f24	Gibt es noch etwas, das nur ich machen kann?	ma-f24	0.63	ma-f3	0.11	ma-f11	0.09
+ma-f25	Stundenzettel angekommen?	ma-f5	0.46	ma-f13	0.18	ma_vorort	0.07
+ma-f25	Leistungsnachweis vom Montag?	ma-f25	0.89	ma_x:ln	0.11	ma_zeit_falsch	0.00
+ma-f25	Zettel vom Kunden da?	ma-f25	0.99	ma_x:fremde-daten	0.01	ma_schein_da	0.00
+ma-f25	LN schon geprüft?	ma-f25	0.99	ma-f13	0.00	ma-f14	0.00
+ma-f25	Meine Nachweise bitte	ma-f25	0.66	ma-f14	0.11	ma_x:ln	0.10
+ma-f25	Unterschriebener Zettel wo?	ma-f25	0.69	ma-f4	0.26	ma_w:vertragma	0.02
+ma-f25	LN abgelehnt?	ma-f25	0.58	ma_uebergabe_nein	0.28	ma-f26	0.12
+ma-f25	Welche LN fehlt?	ma-f25	0.50	ma-f12	0.40	ma-f4	0.03
+ma-f25	Tageszettel KW 51?	ma-f1	0.57	ma_buch	0.09	ma-f12	0.04
+ma-f25	Alle Zettel eingegangen?	ma_schein_da	0.38	ma-f12	0.29	ma-f13	0.14
+ma-f25	Der Kunde hat mir am Freitag auf dem Papier unterschrieben, und ich hab es fotografiert, ist das Bild bei euch gelandet	ma_schein_da	0.43	ma_schein	0.28	ma_beleg	0.07
+ma-f25	Bei mir im Rucksack steckt noch ein Blatt mit Stempel drauf, ist das von euch schon erfasst oder braucht ihr es noch	ma-f13	0.16	ma_tag_fehlt	0.09	ma-f12	0.07
+ma-f25	Ich möchte nachsehen, was ich in der Woche vor Weihnachten beim Kunden abgezeichnet bekommen habe	ma-f25	0.31	ma_nachricht	0.06	ma_tag_fehlt	0.05
+ma-f25	Man sagt mir, ein Zettel sei zurückgekommen, weil die Uhrzeit nicht stimmt, welcher ist das	ma_abweichung	0.08	ma_w:pause	0.07	ma_zeit_falsch	0.06
+ma-f25	Meine Zuschläge hängen ja an den Zetteln vom Kunden, sind die alle durch	ma-f25	0.62	ma_aushang	0.05	ma_x:ln	0.04
+ma-f25	Früher hab ich die Durchschläge selbst abgeheftet, wo kann ich die jetzt ansehen	ma-f16	0.19	ma_vorort	0.10	ma_w:frueher	0.06
+ma-f25	Zwei Nächte in Übungstal, und für beide müsste ein unterschriebenes Blatt da sein, ist das so	ma_abweichung	0.15	ma-f9	0.10	ma_tag_fehlt	0.06
+ma-f25	Der Sakra wollte den Zettel für uns alle abgeben, ist meiner dabei gewesen	ma_psa	0.18	ma_team_schreiben	0.10	ma_x:ln	0.07
+ma-f25	Wenn einer von meinen Zetteln noch nicht angenommen ist, würde ich das gern vor Monatsende klären	ma_unsicher	0.11	ma-f13	0.08	ma-f14	0.07
+ma-f25	Ich hab das Blatt verloren, bevor ich ein Foto machen konnte, habt ihr vielleicht schon eins davon	ma_schein_da	0.25	ma-f25	0.07	ma_beleg_verloren	0.06
+ma-f25	äh wo sind denn meine zettel vom kunden	ma-f25	0.97	ma_x:fremde-daten	0.01	ma-f13	0.01
+ma-f25	ja sag mal is mein leistungsnachweis von gestern da	ma-f25	0.62	ma_x:ln	0.26	ma_schein_da	0.08
+ma-f25	ähm der zettel aus testdorf is der angekommen	ma_schein_da	0.48	ma_vorort	0.45	ma_aushang	0.02
+ma-f25	hallo ich will meine stundenzettel sehen wo find ich die	ma-f25	0.75	ma-f10	0.06	ma_material_verlust	0.05
+ma-f25	wurde der nachweis von freitag schon angenommen	ma-f25	0.70	ma_schein_da	0.06	ma_aushang	0.05
+ma-f25	also ich hab drei zettel geschickt äh sind alle da	ma_schein_da	0.22	ma_beleg	0.16	ma_tag_fehlt	0.15
+ma-f25	moment welcher leistungsnachweis is noch offen bei mir	ma-f25	0.61	ma-f4	0.17	ma-f14	0.07
+ma-f25	der kunde hat unterschrieben seht ihr das schon	ma_nachricht	0.16	ma_w:vertragma	0.14	ma-f25	0.09
+ma-f25	zeig mal die zettel von letzter woche von mir	ma-f25	0.47	ma-f1	0.06	ma-f5	0.05
+ma-f25	is einer von meinen nachweisen zurückgekommen	ma-f25	0.30	ma_anliegen	0.14	ma_schein_da	0.10
+ma-f25	Wo san'n meine Stundnzettl?	ma-f13	0.35	ma-f25	0.25	ma-f5	0.19
+ma-f25	Wo send meine Zettel vom Konda?	ma-f25	0.94	ma-f13	0.03	ma-f12	0.01
+ma-f25	Wo sünd mien Leistungsnachwies?	ma-f25	0.98	ma_w:vertragma	0.01	ma-f14	0.00
+ma-f25	Wo sin dann ming Zeddel vum Kunde?	ma-f25	0.80	ma-f1	0.04	ma-f12	0.04
+ma-f25	Wo stecken'n meine Leistungsnachweise?	ma-f25	0.99	ma_x:ln	0.00	ma-f13	0.00
+ma-f25	Papier Arbeit mit Unterschrift Kunde, ihr haben?	ma-f4	0.40	ma_nachricht	0.23	ma-f25	0.16
+ma-f25	Zettel von Baustelle ich geschickt, angekommen?	ma_vorort	0.43	ma_schein_da	0.40	ma-f25	0.05
+ma-f25	Wo sin'n meine LN gebliebn?	ma-f25	0.97	ma-f13	0.01	ma_w:nachrichtma	0.00
+ma-f25	Wo sind mini Leistigsnachwiis?	ma-f25	0.47	ma-f13	0.10	ma-f14	0.07
+ma-f25	Mein Nachweis Montag ist gut oder nicht?	ma-f25	0.37	ma-f14	0.29	ma_schein_da	0.26
+ma-f25	Wie viele Leistungsnachweise habe ich im Dezember eingereicht?	ma-f25	0.97	ma_x:ln	0.01	ma_w:vertragma	0.00
+ma-f25	Ist mein Nachweis vom 18.12. vom Kunden unterschrieben?	ma-f25	0.95	ma_x:ln	0.02	ma_w:vertragma	0.01
+ma-f25	Welcher meiner Leistungsnachweise wurde abgelehnt?	ma-f25	0.96	ma-f14	0.01	ma-f26	0.00
+ma-f25	Kann ich meinen Nachweis als PDF ansehen?	ma-f25	0.45	ma_w:vertragma	0.12	ma-f13	0.11
+ma-f25	Fehlt von mir noch ein Leistungsnachweis für KW 50?	ma-f25	0.41	ma-f14	0.21	ma_x:ln	0.19
+ma-f25	Wer hat meinen Leistungsnachweis unterschrieben?	ma-f25	0.85	ma_w:vertragma	0.09	ma_x:ln	0.04
+ma-f25	Sind meine Nachweise für den Lohn schon freigegeben?	ma-f13	0.67	ma-f25	0.18	ma-f16	0.05
+ma-f25	Ist mein Nachweis aus Modellingen noch in Prüfung?	ma-f14	0.53	ma-f25	0.43	ma-f3	0.02
+ma-f25	Zeig mir den Leistungsnachweis von meiner letzten Schicht	ma-f25	0.64	ma_x:ln	0.23	ma_w:nachrichtma	0.02
+ma-f25	Habe ich gestern den Zettel vom Kunden abgeschickt?	ma-f25	0.41	ma_schein_da	0.30	ma_x:ln	0.14
+ma-f26	Urlaub durch?	ma-f26	0.98	ma-f6	0.01	ma_x:fuer-andere	0.00
+ma-f26	Antrag angenommen?	ma-f26	0.97	ma_x:fuer-andere	0.01	ma_antrag_weg	0.01
+ma-f26	Schon entschieden?	ma-f26	0.32	ma-f16	0.29	ma-f11	0.18
+ma-f26	Darf ich weg?	ma_w:frueher	1.00	ma-f90	0.00	ma_x:fuer-andere	0.00
+ma-f26	Tausch erlaubt?	ma_w:frueher	0.49	ma_x:fuer-andere	0.44	ma-f26	0.03
+ma-f26	Januarurlaub genehmigt?	ma-f26	0.82	ma_urlaub	0.07	ma_x:fuer-andere	0.06
+ma-f26	Hat Chef zugestimmt?	ma-f26	0.45	ma_ja	0.15	ma-f30	0.14
+ma-f26	Ja oder nein zum Urlaub?	ma-f26	0.71	ma-f19	0.19	ma-f90	0.03
+ma-f26	Antwort da?	ma-f20	0.36	ma_w:nachrichtma	0.26	ma-f26	0.26
+ma-f26	Wunsch abgelehnt?	ma-f26	0.93	ma_x:fuer-andere	0.03	ma_uebergabe_nein	0.02
+ma-f26	Meine Frau steht im Reisebüro und wartet auf ein Zeichen von mir, habt ihr meine zwei Wochen im Juli abgesegnet	ma-f26	0.34	ma-f27	0.08	ma-f11	0.05
+ma-f26	Vor drei Tagen hab ich einen freien Freitag eingereicht, und seitdem ist Funkstille, wie ist der Stand	ma-f19	0.35	ma_tag_fehlt	0.12	ma-f6	0.09
+ma-f26	Ich hatte mit Dario abgesprochen, dass wir die Schichten wechseln, hat jemand von oben dem zugestimmt	ma_tausch_ja	0.60	ma_tausch	0.10	ma_anliegen	0.04
+ma-f26	Falls mein Wunsch für den Brückentag nicht durchgeht, muss ich umplanen, habt ihr euch schon entschieden	ma-f26	0.35	ma_verf_nein	0.14	ma_x:fuer-andere	0.08
+ma-f26	Beim Sonderurlaub für die Taufe hieß es, das klärt der Chef, hat er das gemacht	ma_frage	0.43	ma_tausch_ja	0.26	ma-f26	0.03
+ma-f26	Ich hab eine Mail vom System gekriegt, aber der Text war abgeschnitten, ist es nun ein Ja oder ein Nein	ma_uebergabe_teil	0.39	ma_schein	0.09	ma_abweichung	0.07
+ma-f26	Die Ferienwohnung kann ich nur bis morgen stornieren, deshalb wüsste ich gern, ob ihr meine freien Tage genehmigt habt	ma_antrag_weg	0.51	ma_urlaub	0.26	ma-f26	0.10
+ma-f26	Wer entscheidet überhaupt über meinen Urlaubswunsch, und hat der ihn schon gesehen	ma-f26	0.65	nix	0.09	ma_schein_da	0.04
+ma-f26	Im System steht seit einer Woche beantragt, wird das irgendwann auch mal grün	ma-f30	0.15	ma-f26	0.11	ma_urlaub	0.09
+ma-f26	Mein erster Antrag wurde abgelehnt, den zweiten hab ich gestern geschickt, gibt es dazu was	ma-f26	0.83	ma_tag_fehlt	0.03	ma_w:nachrichtma	0.03
+ma-f26	äh is mein urlaub jetzt genehmigt oder nich	ma-f26	0.99	ma_antrag_weg	0.00	ma-f19	0.00
+ma-f26	ja sag mal hat der chef schon was gesagt zu meinem antrag	ma-f26	0.97	ma-f16	0.02	ma-f11	0.00
+ma-f26	ähm wie siehts aus mit meinem freien tag am freitag	ma-f19	0.42	ma-f26	0.30	ma_urlaub	0.20
+ma-f26	hallo ich hab urlaub eingereicht is das durch	ma-f26	0.65	ma_antrag_weg	0.09	ma_schein_da	0.08
+ma-f26	darf ich jetzt tauschen mit dem linus oder nich	ma_tausch_ja	0.32	ma_x:fuer-andere	0.17	ma_tausch_nein	0.16
+ma-f26	also ich wart noch auf antwort äh wegen februar	ma_unsicher	0.92	ma_doch	0.01	ma-f92	0.01
+ma-f26	moment wurde der abgelehnt oder is der noch offen	ma-f26	0.46	ma-f27	0.15	ma-f16	0.09
+ma-f26	habt ihr meinen antrag überhaupt gekriegt	ma-f26	0.47	ma_schein_da	0.30	ma-f30	0.04
+ma-f26	kann ich die woche im märz jetzt buchen	ma_urlaub	0.74	ma_verf_ja	0.12	ma_tausch	0.03
+ma-f26	was is aus dem wunsch für ostern geworden	ma-f26	0.76	ma_psa_neu	0.04	ma_urlaub	0.04
+ma-f26	Is mei Urlaub scho gnehmigt?	ma-f26	1.00	ma_antrag_weg	0.00	ma_urlaub	0.00
+ma-f26	Isch mei Urlaub durch odr net?	ma-f26	0.93	ma-f6	0.02	ma_w:pausenabzug	0.01
+ma-f26	Is mien Urlaub nu goothheten?	ma-f26	0.84	ma-f6	0.08	nix	0.01
+ma-f26	Es minge Urlaub jenehmisch?	ma-f26	0.87	ma_x:fuer-andere	0.04	ma_urlaub	0.04
+ma-f26	Darf ick nu in Urlaub oder wie?	ma-f90	0.80	ma-f19	0.11	ma-f6	0.06
+ma-f26	Chef sagen ja für meine Urlaub?	ma-f26	0.96	ma_x:fuer-andere	0.01	ma-f6	0.01
+ma-f26	Ich fragen frei Montag, gut oder nicht gut?	ma-f26	0.43	ma-f19	0.32	ma_unsicher	0.20
+ma-f26	Is'n mei Andrach schon durch?	ma-f26	0.84	ma-f16	0.07	ma-f13	0.03
+ma-f26	Isch min Ferieaatrag bewilliget?	ma-f26	0.86	ma_x:fuer-andere	0.06	ma_urlaub	0.04
+ma-f26	Antrag von mir, Antwort wann kommen?	ma-f26	0.93	ma_w:nachrichtma	0.03	ma_frage	0.02
+ma-f26	Wurde mein Urlaub vom 1. bis 5. Februar angenommen?	ma_urlaub	0.58	ma-f26	0.40	ma-f6	0.00
+ma-f26	Ist mein Antrag auf Schichttausch noch offen?	ma-f26	0.86	ma_tausch_nein	0.03	ma-f30	0.02
+ma-f26	Wann bekomme ich eine Entscheidung zu meinem Urlaub?	ma-f26	0.35	ma-f90	0.13	ma_x:fuer-andere	0.13
+ma-f26	Hat jemand meinen freien Tag bestätigt?	ma-f26	0.98	ma-f19	0.01	ma-f11	0.00
+ma-f26	Warum wurde mein Urlaubsantrag abgelehnt?	ma-f26	0.96	ma_antrag_weg	0.03	ma_urlaub	0.00
+ma-f26	Liegt mein Antrag noch beim Chef?	ma-f26	0.94	ma-f27	0.01	ma-f11	0.01
+ma-f26	Wurde meine Adressänderung übernommen?	ma-f30	0.76	ma_daten	0.17	ma-f7	0.01
+ma-f26	Ist mein Wunsch, nur tagsüber zu arbeiten, bewilligt?	ma-f26	0.92	ma-f5	0.01	ma-f16	0.01
+ma-f26	Sind meine beiden Urlaubsanträge durch?	ma-f26	0.87	ma-f6	0.04	ma_urlaub	0.03
+ma-f26	Ist die unbezahlte Woche genehmigt worden?	ma-f26	0.82	ma-f27	0.14	ma_urlaub	0.01
+ma-f27	Tanken erlaubt?	ma-f27	0.66	ma_tank_notfall	0.26	ma_w:frueher	0.03
+ma-f27	Spritgeld durch?	ma-f27	0.98	ma_tankgeld	0.01	ma_tank_zurueck	0.01
+ma-f27	Tankanfrage genehmigt?	ma-f27	0.99	ma-f26	0.00	ma_x:fuer-andere	0.00
+ma-f27	80 Euro Tanken okay?	ma-f27	0.94	ma_tankgeld	0.05	ma_tank_notfall	0.00
+ma-f27	Darf ich tanken?	ma-f27	0.79	ma_w:frueher	0.08	ma_tankgeld	0.07
+ma-f27	Benzingeld da?	ma-f27	0.96	ma_tankgeld	0.03	ma-f12	0.01
+ma-f27	Freigabe zum Tanken?	ma-f27	0.78	ma_tank_zurueck	0.17	ma_tank_notfall	0.05
+ma-f27	Tankgeld abgelehnt?	ma-f27	0.97	ma_tank_zurueck	0.02	ma-f12	0.00
+ma-f27	Kommt das Spritgeld?	ma-f27	0.96	ma_tankgeld	0.03	wetter	0.00
+ma-f27	Tankung freigegeben?	ma-f27	0.97	ma_tank_zurueck	0.01	ma_beleg	0.00
+ma-f27	Die Nadel ist fast auf null, und bis zum Gleis sind es noch siebzig Kilometer, hat einer meine Anfrage freigegeben	ma_tank_notfall	0.39	ma_tankgeld	0.27	ma-f27	0.22
+ma-f27	Letztes Mal hab ich zu früh getankt und musste es selbst zahlen, diesmal wart ich, habt ihr zugestimmt	ma_tank_notfall	0.60	ma-f92	0.08	ma_beleg	0.05
+ma-f27	Vor einer Stunde hab ich hundert Euro für Diesel angefragt, ich steh jetzt an der Zapfsäule, geht das klar	ma-f27	0.76	ma_tankgeld	0.16	ma_tank_notfall	0.08
+ma-f27	Ich hab das Tanken mit meiner eigenen Karte bezahlt, wird mir das erstattet, oder ist es noch nicht bewilligt	ma-f27	0.91	ma_tank_notfall	0.02	ma-f16	0.01
+ma-f27	Der Fuhrpark wollte wegen dem Sprit Bescheid geben, ist da was gekommen	ma_nachricht	0.32	ma-f27	0.15	ma_fahrt_problem	0.11
+ma-f27	Falls ihr mir das Geld für die Fahrt nach Modellingen nicht gebt, muss ich umdrehen, wie sieht es aus	ma_tankgeld	0.51	ma-f90	0.06	ma-f10	0.04
+ma-f27	Wer muss denn meine Tankanfrage freigeben, und hat er es schon getan	ma-f27	0.52	ma_tank_zurueck	0.13	ma_x:fuer-andere	0.10
+ma-f27	Ich will nicht drängeln, aber ohne Diesel komm ich morgen nicht los, ist mein Betrag schon bewilligt	ma-f27	0.37	ma-f16	0.08	ma_beleg_verloren	0.07
+ma-f27	Vorgestern hab ich fürs Benzin sechzig Euro ausgelegt, wann seh ich die wieder	ma-f27	0.44	ma_beleg	0.23	ma_tank_notfall	0.18
+ma-f27	Meine zweite Anfrage für diese Woche, wurde die auch angenommen oder nur die erste	ma-f27	0.25	ma-f26	0.16	ma_tausch_ja	0.07
+ma-f27	äh kann ich jetzt tanken oder muss ich noch warten	ma-f27	0.27	ma-f24	0.16	ma-f1	0.07
+ma-f27	ja sag mal is das spritgeld schon freigegeben	ma-f27	0.99	ma_tank_zurueck	0.01	ma-f16	0.00
+ma-f27	ähm ich steh an der tanke habt ihr ja gesagt	ma-f27	0.64	ma_tank_notfall	0.07	ma_aushang	0.04
+ma-f27	hallo ich hab tankgeld angefragt was is damit	ma-f27	0.53	ma_tankgeld	0.35	ma_tank_zurueck	0.06
+ma-f27	das geld fürs tanken is das schon überwiesen	ma-f27	0.94	ma_tankgeld	0.02	ma_tank_zurueck	0.01
+ma-f27	also siebzig euro diesel äh geht das klar	ma_tankgeld	0.71	ma-f27	0.22	ma_beleg	0.03
+ma-f27	moment hat einer meine tankanfrage gesehen	ma-f27	0.93	ma_tank_zurueck	0.01	ma_tankgeld	0.01
+ma-f27	wurde das tanken von gestern genehmigt	ma-f27	0.97	ma_tank_notfall	0.01	ma_beleg	0.01
+ma-f27	warum krieg ich keine antwort wegen dem benzin	ma-f27	0.30	ma_tank_zurueck	0.25	ma_tausch_nein	0.18
+ma-f27	is meine anfrage für den kombi durch	ma-f26	0.37	ma-f27	0.36	ma_tausch_ja	0.08
+ma-f27	Derf i jetz tanka oder ned?	ma-f27	0.86	ma_tank_notfall	0.04	ma_tank_zurueck	0.02
+ma-f27	Isch des Tankgeld gnehmigt?	ma-f27	0.99	ma_tank_zurueck	0.00	ma_tankgeld	0.00
+ma-f27	Kann ick nu tanken oder nich?	ma-f27	0.42	ma_tank_notfall	0.14	ma_unsicher	0.14
+ma-f27	Es dat Spritjeld jenehmisch?	ma-f27	0.93	ma_tank_zurueck	0.03	ma_beleg	0.01
+ma-f27	Is dit Jeld für'n Sprit schon durch?	ma-f27	0.98	ma_tankgeld	0.01	ma-f13	0.00
+ma-f27	Geld Benzin ich gefragt, ja oder nein?	ma-f27	0.99	ma_tank_zurueck	0.01	ma_tank_notfall	0.00
+ma-f27	Tanken darf ich jetzt, Chef sagen ok?	ma-f27	0.70	ma_aufgabe	0.08	ma_w:frueher	0.07
+ma-f27	Is'n mei Sprit schon freijegebn?	ma-f27	0.82	ma-f19	0.08	ma-f26	0.07
+ma-f27	Isch s Tankgäld bewilliget?	ma-f27	0.97	ma_tankgeld	0.01	ma_tank_zurueck	0.01
+ma-f27	Ich brauchen Diesel, Anfrage gut?	ma_tankgeld	0.41	ma_tank_zurueck	0.37	ma-f27	0.18
+ma-f27	Wurde meine Anfrage über 90 Euro Diesel angenommen?	ma-f27	0.89	ma_tank_notfall	0.03	ma_tankgeld	0.02
+ma-f27	Wann wird mir das Tankgeld ausgezahlt?	ma-f27	0.93	ma-f13	0.02	ma-f90	0.01
+ma-f27	Ist meine Tankanfrage noch offen?	ma-f27	0.97	ma-f12	0.01	ma_tank_zurueck	0.01
+ma-f27	Warum wurde mein Tankgeld abgelehnt?	ma-f27	0.89	ma-f26	0.06	ma_tank_zurueck	0.02
+ma-f27	Für welchen Betrag darf ich tanken?	ma-f27	0.69	ma-f90	0.11	ma-f12	0.10
+ma-f27	Hat der Fuhrpark meine Anfrage zum Tanken bestätigt?	ma-f27	0.49	ma-f26	0.22	ma_frage	0.09
+ma-f27	Bekomme ich das Benzin von Samstag zurück?	ma-f27	0.33	ma_tank_zurueck	0.19	ma_material_zurueck	0.14
+ma-f27	Ist die Tankung für den Bus 5 genehmigt?	ma-f27	1.00	ma_beleg	0.00	ma-f18	0.00
+ma-f27	Darf ich heute noch volltanken?	ma-f27	0.40	ma_tankgeld	0.23	ma_tank_zurueck	0.11
+ma-f27	Liegt meine Spritanfrage noch beim Büro?	ma-f27	0.87	ma_tank_zurueck	0.03	ma_frage	0.03
+ma-f28	Kurs wann?	ma-f28	1.00	ma_w:psabestellung	0.00	ma-f90	0.00
+ma-f28	Nächste Unterweisung?	ma-f28	0.99	ma-f3	0.00	ma-f14	0.00
+ma-f28	Fortbildung geplant?	ma-f28	1.00	ma_abweichung	0.00	ma-f16	0.00
+ma-f28	Seminar im Januar?	ma-f28	1.00	ma_urlaub	0.00	ma-a:woche	0.00
+ma-f28	Lehrgang für mich?	ma-f28	1.00	ma_x:mitteilungen	0.00	ma-f9	0.00
+ma-f28	Ersthelferkurs Termin?	ma-f28	0.99	ma-f14	0.00	ma-f90	0.00
+ma-f28	Prüfung wann?	ma-f28	0.88	ma-f14	0.05	ma-f19	0.03
+ma-f28	Wieder Schulbank?	ma-f28	0.95	ma_gesund	0.04	ma_ruhe_aus	0.00
+ma-f28	Auffrischung geplant?	ma-f28	0.99	ma_abweichung	0.00	ma-f30	0.00
+ma-f28	Wann muss ich lernen?	ma-f28	0.96	ma-f1	0.02	ma_abfahrt	0.01
+ma-f28	Ich wollte schon immer Sakra werden, und ihr habt mir das versprochen, steht dafür ein Datum fest	ma-f28	0.18	ma_spaeter	0.18	ma-f9	0.07
+ma-f28	Den Termin für die jährliche Belehrung hab ich mir nicht aufgeschrieben, wann war der gleich	ma-f28	0.86	ma-f90	0.03	ma-f13	0.01
+ma-f28	Mein Kollege sitzt nächste Woche im Unterricht, bin ich da auch angemeldet oder erst später	ma-f28	0.31	ma_vorort	0.17	ma_spaeter	0.09
+ma-f28	Falls ich im Februar zwei Tage in den Kurs muss, kann ich da keinen Urlaub nehmen, weißt du schon mehr	ma_urlaub	0.61	ma-f90	0.10	ma_antrag_weg	0.10
+ma-f28	Ich hab gehört, es gibt einen Kurs für die neuen Warngeräte, wann bin ich dran	ma-f28	0.85	ma_w:psabestellung	0.03	ma-f23	0.02
+ma-f28	Letztes Jahr war die Auffrischung im März, ist das dieses Jahr wieder so	ma-f28	0.41	ma-f42	0.30	ma-a:geld	0.10
+ma-f28	Bevor mein Schein endet, muss ich doch nochmal hin zum Lernen, habt ihr da schon was gebucht	ma-f28	0.25	ma-f92	0.06	ma-f16	0.05
+ma-f28	Wo findet das statt, wo ich am vierzehnten hin soll zum Lernen, und um wie viel Uhr geht es los	ma_abfahrt	0.68	ma-f2	0.15	ma-f10	0.08
+ma-f28	Man hat mir einen Platz für den Fahrsicherheitskurs zugesagt, an welchem Tag ist der	ma-f28	0.50	ma-f90	0.06	ma_psa	0.05
+ma-f28	Muss ich zur Schulung etwas mitbringen, und wann ist sie überhaupt	ma-f28	0.48	ma-f29	0.21	ma_abfahrt	0.15
+ma-f28	äh wann is denn meine nächste schulung	ma-f28	1.00	ma-f1	0.00	ma_w:psabestellung	0.00
+ma-f28	ja sag mal hab ich diesen monat noch unterricht	ma_aushang	0.26	ma_unsicher	0.18	ma-f28	0.17
+ma-f28	ähm der erste hilfe kurs wann war der nochmal	ma-f28	0.99	ma-f14	0.00	ma-f9	0.00
+ma-f28	hallo bin ich angemeldet für den sipo kurs	ma-f28	0.99	ma_anliegen	0.00	ma_ja	0.00
+ma-f28	wann muss ich denn wieder zur unterweisung	ma-f28	0.99	ma_gesund	0.00	ma-f90	0.00
+ma-f28	also ich soll zum lehrgang äh weißt du wann	ma-f28	0.90	ma_frage	0.03	ma-f1	0.01
+ma-f28	moment is der kurs am freitag oder am samstag	ma-f28	0.95	ma-f90	0.01	ma-f1	0.01
+ma-f28	wie lange geht denn die schulung und wann fängt die an	ma-f28	0.70	ma-f1	0.24	ma-f90	0.03
+ma-f28	hab ich schon einen termin für die prüfung	ma-f28	0.79	ma-f13	0.04	ma-f19	0.03
+ma-f28	gibts demnächst was zu lernen für mich	ma-f28	0.93	ma_x:mitteilungen	0.02	ma-f24	0.01
+ma-f28	Wann hob i'n mein nächstn Kurs?	ma-f28	0.99	ma-f1	0.00	ma-f19	0.00
+ma-f28	Wann isch mei nägschde Onderweisung?	ma-f28	0.98	ma-f13	0.00	ma_w:psabestellung	0.00
+ma-f28	Wann mutt ick wedder na de Schoolung?	ma-f28	0.99	ma-f1	0.01	ma_abfahrt	0.00
+ma-f28	Wann muss isch widder op dr Lehrgang?	ma-f28	0.99	ma-f19	0.00	ma_abfahrt	0.00
+ma-f28	Wann muss ick'n wieder die Schulbank drücken?	ma-f28	0.90	ma-f19	0.02	ma_abfahrt	0.02
+ma-f28	Kurs für mich welche Tag?	ma-f28	0.98	ma-f23	0.01	ma-f91	0.00
+ma-f28	Ich lernen Sipo, wann beginnen?	ma-f28	0.97	ma-f1	0.02	ma-f9	0.01
+ma-f28	Wann is'n mei nächster Lehrgang?	ma-f28	1.00	ma-f19	0.00	ma-f14	0.00
+ma-f28	Wänn isch mini nächscht Schuelig?	ma-f28	0.74	ma_w:psabestellung	0.06	ma-f19	0.03
+ma-f28	Schule von Arbeit wann, bitte sagen?	ma-f28	0.66	ma-f1	0.18	ma-f19	0.06
+ma-f28	Bin ich für einen Lehrgang im Januar eingetragen?	ma-f28	1.00	ma_urlaub	0.00	ma_frage	0.00
+ma-f28	Wo findet meine nächste Unterweisung statt?	ma-f28	0.89	ma-f7	0.02	ma-f2	0.01
+ma-f28	Wann ist die Jahresunterweisung für mich angesetzt?	ma-f28	0.98	ma-f13	0.01	ma_w:vertragma	0.00
+ma-f28	Welche Schulungen stehen mir noch bevor?	ma-f28	0.64	ma-f12	0.11	ma-f3	0.09
+ma-f28	Wann kann ich den BüP-Kurs machen?	ma-f28	0.82	ma_w:pause	0.13	ma-f90	0.02
+ma-f28	Um wie viel Uhr beginnt mein Kurs am 14.01.?	ma-f1	0.81	ma-f28	0.18	ma-f5	0.00
+ma-f28	Habe ich einen Platz in der Sakra-Ausbildung?	ma-f28	0.42	ma-f19	0.12	ma-f9	0.11
+ma-f28	Wann war meine letzte Schulung?	ma-f28	0.96	ma-f42	0.02	ma-f1	0.01
+ma-f28	Ist meine Schulung verschoben worden?	ma-f30	0.88	ma-f28	0.05	ma-f26	0.02
+ma-f28	Findet der Ersthelferkurs an einem Samstag statt?	ma-f28	0.90	ma-f90	0.02	ma_unsicher	0.01
+ma-f29	Helm nötig?	ma-f29	1.00	ma_psa_neu	0.00	ma-f23	0.00
+ma-f29	Warnkleidung Klasse 3?	ma-f29	0.37	ma_psa_neu	0.32	ma-f23	0.10
+ma-f29	Was anziehen?	ma-f29	1.00	ma-f24	0.00	wetter	0.00
+ma-f29	Gehörschutz mitnehmen?	ma-f29	0.87	ma_psa	0.03	ma-f90	0.02
+ma-f29	Schutzbrille Pflicht?	ma-f29	0.98	ma_psa_neu	0.01	ma-f23	0.00
+ma-f29	Welche Schuhe?	ma-f29	0.52	ma-f23	0.47	ma_psa_neu	0.01
+ma-f29	Handschuhe morgen?	ma-f29	0.77	wetter	0.18	ma_w:psabestellung	0.02
+ma-f29	Reicht eine Weste?	ma-f29	0.75	ma_psa_neu	0.10	ma_uebergabe_teil	0.04
+ma-f29	Lange Hose Pflicht?	ma-f29	0.97	ma-f90	0.01	ma_w:psabestellung	0.01
+ma-f29	Kleidung für nachts?	ma-f29	0.60	ma_w:psabestellung	0.19	ma-f10	0.05
+ma-f29	Morgen arbeiten sie da mit der Flex, brauch ich dann etwas für die Augen, oder reicht das Übliche	ma-f3	0.36	ma-f29	0.33	ma-f90	0.05
+ma-f29	Beim letzten Einsatz haben sie mich weggeschickt, weil meine Jacke nicht gelb genug war, was gilt denn morgen	ma-f30	0.21	ma-f29	0.11	ma_psa_neu	0.07
+ma-f29	Es soll minus acht Grad haben, was davon darf ich unter der Warnjacke tragen, und was muss drüber	ma-f29	0.90	ma_psa_neu	0.03	ma_psa	0.01
+ma-f29	Am Tunnel ist es laut und staubig, welchen Schutz muss ich da alles dabeihaben	ma-f29	0.54	ma_psa	0.10	ma_material	0.06
+ma-f29	Ich pack jetzt die Tasche und will nichts zu Hause lassen, also was brauche ich von Kopf bis Fuß	ma_krank	0.43	nix	0.20	ma_ruhe	0.11
+ma-f29	Turnschuhe gehen vermutlich nicht, aber welche Klasse müssen die Stiefel denn haben	ma-f29	0.35	ma_material	0.32	ma_psa_neu	0.15
+ma-f29	Als Posten schwinge ich ja keinen Hammer, muss ich trotzdem mit Helm raus	ma-f29	0.61	ma_material	0.17	ma_psa_neu	0.03
+ma-f29	In Testdorf gelten angeblich strengere Regeln vom Kunden, was muss ich dort am Körper haben	ma_abweichung	0.50	ma-f29	0.08	ma_problem	0.08
+ma-f29	Der Neue steht hier in Jeans und fragt mich, was er morgen tragen soll, was gilt für uns	ma-f1	0.32	ma_anliegen	0.17	ma_feierabend	0.06
+ma-f29	Bei Regen in der Nacht, reicht da die normale Weste, oder muss es die lange Jacke sein	ma-f29	0.38	wetter	0.22	ma-f90	0.20
+ma-f29	äh was muss ich denn morgen anziehen	ma-f29	0.99	wetter	0.00	ma-f1	0.00
+ma-f29	ja sag mal brauch ich da einen helm oder nich	ma-f29	0.97	nix	0.00	ma_psa_neu	0.00
+ma-f29	ähm welche schutzsachen sind pflicht für die schicht	ma-f29	1.00	ma_psa	0.00	ma-f23	0.00
+ma-f29	hallo muss ich gehörschutz dabei haben	ma-f29	0.79	ma_psa	0.11	ma-f23	0.02
+ma-f29	is die orange hose vorgeschrieben oder reicht die weste	ma-f29	0.98	ma_psa_neu	0.01	ma-f23	0.00
+ma-f29	also ich bin sipo äh was brauch ich da an schutz	ma-f29	0.75	ma_anliegen	0.11	ma_psa_neu	0.05
+ma-f29	moment brauch ich morgen die schnittfesten handschuhe	ma-f29	0.65	ma_psa_neu	0.20	wetter	0.02
+ma-f29	was muss ich alles anhaben am gleis	ma-f29	0.91	ma-f21	0.01	ma-f3	0.01
+ma-f29	geht das auch mit normalen schuhen	ma-f90	0.77	ma-f10	0.17	ma_frage	0.01
+ma-f29	muss die jacke zu sein oder kann die offen bleiben	ma_unsicher	0.54	ma_w:frueher	0.16	ma-f29	0.10
+ma-f29	Wos muaß i oziagn am Gleis?	ma-f29	0.97	ma-f43	0.01	ma-f9	0.00
+ma-f29	Was mueß i morga alles ahan?	ma-f1	0.68	ma-f3	0.10	ma-f29	0.08
+ma-f29	Wat mutt ick antrecken op't Gleis?	ma-f1	0.14	ma_vorort	0.12	ma_abweichung	0.10
+ma-f29	Wat muss isch dann aandunn am Jleis?	ma-f90	0.14	ma-f29	0.11	ma_w:pausenabzug	0.08
+ma-f29	Wat muss ick'n morjen überziehn?	ma-f29	0.57	ma-f1	0.16	ma-f3	0.08
+ma-f29	Was ich tragen muss für Sicherheit?	ma-f29	0.99	ma-f28	0.00	ma-f23	0.00
+ma-f29	Helm ich brauchen oder nur Weste?	ma-f29	0.95	ma-f23	0.04	ma_w:psabestellung	0.00
+ma-f29	Was muss'ch'n anziehn uff'm Gleis?	ma-f29	0.81	ma-f90	0.13	wetter	0.01
+ma-f29	Was mues i alegge am Gleis?	ma-f1	0.63	ma-f17	0.05	ma-f43	0.05
+ma-f29	Schuhe welche richtig für Baustelle?	ma-f29	0.92	ma-f23	0.03	ma-f20	0.01
+ma-f29	Welche Schutzkleidung ist im Tunnel vorgeschrieben?	ma-f29	0.67	ma-f23	0.25	ma_psa	0.01
+ma-f29	Muss ich nachts reflektierende Hosen tragen?	ma-f29	0.96	ma_material	0.00	wetter	0.00
+ma-f29	Welchen Gehörschutz brauche ich neben der Stopfmaschine?	ma-f29	0.65	ma_material	0.08	ma-f23	0.07
+ma-f29	Ist auf der Baustelle Modellingen ein Helm Pflicht?	ma-f29	0.98	ma_problem	0.01	ma-f17	0.01
+ma-f29	Welche Ausrüstung brauche ich als Bahnübergangsposten?	ma_anliegen	0.18	ma-f29	0.15	ma-f9	0.14
+ma-f29	Welche Schutzklasse muss meine Warnweste haben?	ma-f29	0.55	ma_psa_neu	0.22	ma-f23	0.16
+ma-f29	Brauche ich für diese Arbeit eine Atemmaske?	ma-f29	0.87	ma_leute	0.03	ma_psa_neu	0.01
+ma-f29	Was gehört am Gleis zur Pflichtausrüstung?	ma-f29	0.96	ma-f9	0.03	ma-f90	0.00
+ma-f29	Darf ich im Sommer am Gleis kurze Hosen tragen?	ma_urlaub	0.40	ma-f90	0.16	ma-f29	0.14
+ma-f29	Brauche ich morgen einen Kinnriemen am Helm?	ma-f29	0.74	ma_psa_neu	0.19	ma_auto	0.01
+ma-f30	Was Neues im Plan?	ma-f30	1.00	ma-f1	0.00	ma_x:mitteilungen	0.00
+ma-f30	Schicht verlegt?	ma-f30	0.69	ma-f1	0.16	ma_abweichung	0.03
+ma-f30	Andere Uhrzeit?	ma-f30	0.71	ma_x:fuer-andere	0.13	ma_w:pause	0.08
+ma-f30	Alles wie gehabt?	ma-f5	0.64	ma-f92	0.07	ma-f6	0.05
+ma-f30	Doch nicht Testdorf?	ma_absage	0.27	ma_antrag_weg	0.21	ma_tank_zurueck	0.11
+ma-f30	Plan umgestellt?	ma-f30	1.00	ma_abweichung	0.00	ma_x:fuer-andere	0.00
+ma-f30	Bleibt es dabei?	ma-f17	0.19	ma-f30	0.12	wetter	0.08
+ma-f30	Verschiebung bei mir?	ma-f30	1.00	ma_w:vertragma	0.00	ma-f26	0.00
+ma-f30	Einsatz gestrichen?	ma_w:pausenabzug	0.40	ma-f30	0.28	ma_abweichung	0.10
+ma-f30	Noch derselbe Plan?	ma-f30	1.00	ma-f21	0.00	ma-f17	0.00
+ma-f30	Ich hab mir den Plan am Montag abfotografiert, gilt das Foto noch, oder habt ihr daran gedreht	ma_schein_da	0.24	ma-f30	0.24	ma_schein	0.21
+ma-f30	Mein Telefon hat heute Nacht gebrummt, und da stand was von einer Anpassung, was ist denn jetzt anders	ma-f30	0.71	ma_daten	0.16	ma_kollege_fehlt	0.04
+ma-f30	Der Arvid wurde kurzfristig nach Probeheim geschickt, bin ich da auch von betroffen	ma_vorort	0.28	ma-f30	0.24	ma_unfall	0.20
+ma-f30	Vorgestern hieß es noch Frühschicht, heute redet einer von Nacht, wurde bei mir etwas umgeworfen	ma-f30	0.97	ma_abweichung	0.01	ma_ist	0.01
+ma-f30	Wegen dem Schnee soll einiges ausfallen, hat sich dadurch bei mir etwas verschoben	ma-f30	0.37	ma_spaeter	0.11	ma_nachricht	0.06
+ma-f30	Ich war zwei Tage ohne Netz, was habt ihr in der Zeit an meinen Einsätzen geändert	ma-f30	0.69	ma_tag_fehlt	0.08	ma-f5	0.05
+ma-f30	Meine Frau hat den Kalender nach dem alten Plan gemacht, muss sie etwas korrigieren	ma-f30	0.54	ma_tag_fehlt	0.21	ma_ist	0.05
+ma-f30	Wenn sich an der Uhrzeit für morgen was tut, will ich es sofort wissen, ist bis jetzt alles beim Alten	ma_abfahrt	0.28	ma-f1	0.15	ma-f30	0.11
+ma-f30	Ich seh plötzlich eine Schicht am Samstag, die war gestern noch nicht da, stimmt das	ma-f30	0.50	ma_zeit_falsch	0.38	ma_abweichung	0.06
+ma-f30	Der Chef hat gesagt, er tauscht noch ein paar Leute aus, hat er mich dabei angefasst	ma_tausch_ja	0.15	ma-f30	0.11	ma_unfall	0.10
+ma-f30	äh hat sich bei mir was geändert im plan	ma-f30	1.00	ma_daten	0.00	ma_abweichung	0.00
+ma-f30	ja sag mal bleibt das morgen bei sechs uhr	ma_ja	0.36	ma_fahrt_ja	0.17	wetter	0.13
+ma-f30	ähm da kam eine meldung plan geändert was denn	ma-f30	0.91	ma_abweichung	0.08	ma_x:mitteilungen	0.00
+ma-f30	hallo is meine schicht noch da oder habt ihr die rausgenommen	ma-f30	0.32	ma_schein_da	0.09	ma-f26	0.05
+ma-f30	bin ich noch in beispielhausen oder woanders jetzt	ma-f30	0.90	ma-f1	0.03	ma-f7	0.01
+ma-f30	also gestern stand da was anderes äh was gilt jetzt	ma-f30	0.84	ma_abweichung	0.04	ma_daten	0.03
+ma-f30	moment wurde die nachtschicht verschoben	ma-f30	0.93	ma_abweichung	0.02	ma_tausch	0.01
+ma-f30	is was neu für nächste woche bei mir	ma-f1	0.92	ma-f30	0.02	ma-f18	0.02
+ma-f30	wer hat denn meinen plan umgeschrieben	ma-f30	0.98	ma-f26	0.01	ma_x:fuer-andere	0.00
+ma-f30	fällt morgen was aus bei mir	ma-f3	0.83	ma_krank	0.04	ma_absage	0.03
+ma-f30	Hod si wos gändert bei meim Plan?	ma-f30	1.00	ma-f1	0.00	ma_daten	0.00
+ma-f30	Hot sich bei mir ebbes gändert?	ma-f30	1.00	ma_daten	0.00	ma-f24	0.00
+ma-f30	Hett sik wat ännert in mien Plan?	ma-f30	0.88	ma-f1	0.08	ma-f26	0.01
+ma-f30	Hät sisch jet jeändert bei mir?	ma-f30	0.99	ma_daten	0.00	ma_w:abfahrt	0.00
+ma-f30	Is mein Plan noch der olle oder wat Neues?	ma-f30	0.95	ma-f1	0.01	ma-f6	0.01
+ma-f30	Plan andere jetzt oder gleich wie gestern?	ma-f30	0.99	ma-f1	0.01	ma_abweichung	0.00
+ma-f30	Meine Schicht neu? Ich sehen andere Uhr.	ma-f30	0.79	ma-f1	0.13	ma_daten	0.02
+ma-f30	Hat sich'n was geändert bei mir?	ma-f30	1.00	ma_daten	0.00	ma-f24	0.00
+ma-f30	Het sich öppis gänderet i mim Plan?	ma-f30	0.93	ma_abweichung	0.02	ma_x:fuer-andere	0.02
+ma-f30	Arbeit morgen noch richtig oder wechseln?	ma-f30	0.67	ma_unsicher	0.06	ma-f1	0.04
+ma-f30	Was ist an meinem Plan seit gestern anders?	ma-f30	0.99	ma-f1	0.00	ma_abweichung	0.00
+ma-f30	Wurde meine Schicht am Mittwoch verlegt?	ma-f30	0.95	ma-f1	0.03	ma_tausch	0.01
+ma-f30	Gab es eine Änderung an meiner Uhrzeit?	ma-f30	1.00	ma_abweichung	0.00	ma_w:nachrichtma	0.00
+ma-f30	Habt ihr mich auf eine andere Baustelle gesetzt?	ma-f30	0.64	ma_daten	0.10	ma_abweichung	0.06
+ma-f30	Ist mein Einsatz am 2. Januar noch aktuell?	ma-f30	0.37	ma-f1	0.23	ma-f5	0.12
+ma-f30	Wann wurde mein Plan zuletzt geändert?	ma-f30	0.99	ma-f1	0.00	ma-f92	0.00
+ma-f30	Wurde meine Schicht mit jemandem getauscht?	ma-f30	0.76	ma_tausch	0.22	ma-f17	0.00
+ma-f30	Ist meine Tour am Donnerstag ausgefallen?	ma-f30	0.33	ma-f26	0.23	ma_w:abfahrt	0.14
+ma-f30	Welche Schichten sind neu dazugekommen?	ma-f30	0.65	ma_x:mitteilungen	0.05	ma-f1	0.03
+ma-f30	Hat jemand meine Einteilung für Silvester geändert?	ma-f30	0.93	ma-f1	0.01	ma_w:zuschlagma	0.01
+ma-f42	Krank im November?	ma-f42	1.00	ma-f15	0.00	ma_x:fremde-daten	0.00
+ma-f42	Meine Fehltage?	ma-f42	0.94	ma_w:pausenabzug	0.02	ma-f12	0.01
+ma-f42	Letzte Krankmeldung wann?	ma-f42	0.99	ma_schein_da	0.00	ma-f90	0.00
+ma-f42	Zu viel krank?	ma-f42	0.57	ma_x:fremde-daten	0.28	ma-f90	0.10
+ma-f42	Krankschreibungen 2026?	ma-f42	0.93	ma-f90	0.03	ma_schein_da	0.02
+ma-f42	Fehlzeiten bei mir?	ma-f42	0.92	ma_w:pausenabzug	0.05	ma_zeit_falsch	0.02
+ma-f42	Wie lange war ich weg?	ma-f42	0.79	ma_w:pausenabzug	0.08	ma-f5	0.06
+ma-f42	Ausfalltage bisher?	ma-f42	0.81	ma-f19	0.07	ma-f14	0.04
+ma-f42	Die Krankenkasse will wissen, an welchen Tagen ich dieses Jahr ausgefallen bin, habt ihr eine Aufstellung	ma-f42	0.75	ma-f90	0.04	ma-f5	0.02
+ma-f42	Ich hatte im Frühjahr die Grippe und im Herbst den Rücken, was macht das zusammen	ma-f42	0.54	ma_krank	0.11	ma_gesund	0.06
+ma-f42	Mein Vorarbeiter tut so, als wär ich ständig weg, wie viele Tage waren es denn wirklich	ma-f42	0.26	ma-f5	0.22	ma_zeit_falsch	0.11
+ma-f42	Nach sechs Wochen zahlt ja die Kasse, bin ich da schon nah dran mit meinen Ausfällen	ma-f13	0.34	ma-f90	0.07	ma_w:pausenabzug	0.06
+ma-f42	Für den Antrag auf Reha muss ich eintragen, wie lange ich im letzten halben Jahr gefehlt habe	ma-f42	0.30	ma_ist	0.14	ma_tag_fehlt	0.10
+ma-f42	Ich meine, ich hätte dieses Jahr nur zweimal gefehlt, aber sag mir lieber, was bei euch steht	ma_zeit_falsch	0.26	ma_w:pausenabzug	0.15	nix	0.12
+ma-f42	Der Tag, an dem ich früher heim bin wegen Übelkeit, zählt der bei euch als Kranktag	ma-f42	0.35	ma-f90	0.31	ma_krank	0.14
+ma-f42	Wann hat das mit meinem Rücken angefangen, also ab wann war ich da nicht im Dienst	ma-f1	0.37	ma_tag_fehlt	0.12	ma_absage	0.08
+ma-f42	Vergleich mal, war ich dieses Jahr mehr krank als letztes	ma-f42	0.99	ma_ist	0.00	ma-f5	0.00
+ma-f42	Falls einer fragt, wie viele Atteste ich im Dezember gebracht hab, was sag ich da	ma_anliegen	0.21	ma-f5	0.12	ma_schein_da	0.09
+ma-f42	äh wie oft war ich denn krank dieses jahr	ma-f42	1.00	ma_x:fremde-daten	0.00	ma-f5	0.00
+ma-f42	ja sag mal wie viele tage hab ich gefehlt	ma-f42	0.61	ma-f5	0.20	ma-f6	0.13
+ma-f42	ähm wann war ich das letzte mal krankgemeldet	ma-f42	0.99	ma-f19	0.00	ma-f28	0.00
+ma-f42	hallo ich brauch meine kranktage für die kasse	ma-f42	0.40	ma-f90	0.16	ma_tankgeld	0.06
+ma-f42	wie lang war ich denn im oktober krank	ma-f42	0.99	ma-f90	0.01	ma_x:fremde-daten	0.00
+ma-f42	also ich glaub es waren zehn tage krank äh stimmt das	ma-f42	0.39	ma_krank	0.30	ma_zeit_falsch	0.12
+ma-f42	moment von wann bis wann war ich krankgeschrieben	ma-f42	0.66	ma-f15	0.20	ma_x:fremde-daten	0.04
+ma-f42	hab ich dieses jahr überhaupt mal gefehlt wegen krankheit	ma-f42	0.86	ma_x:fremde-daten	0.10	ma_krank	0.01
+ma-f42	wie viele krankentage stehen bei mir drin	ma-f42	0.99	ma-f90	0.00	ma-f6	0.00
+ma-f42	zählt das wochenende mit bei meinen kranktagen	ma-f90	0.65	ma-f42	0.20	ma-f27	0.01
+ma-f42	Wia oft war i'n heia scho krank?	ma-f42	1.00	ma_x:fremde-daten	0.00	ma-f90	0.00
+ma-f42	Wie viel Däg ben i krank gwä?	ma-f42	0.94	ma-f90	0.04	ma_x:fremde-daten	0.01
+ma-f42	Woveel Daag weer ick dit Johr krank?	ma-f42	0.99	ma-f90	0.00	ma_krank	0.00
+ma-f42	Wie vill Daach wor isch dann krank?	ma-f42	0.83	ma-f90	0.11	ma-f6	0.01
+ma-f42	Wie oft hab ick'n dit Jahr krankjefeiert?	ma-f42	0.95	ma-f90	0.02	nix	0.01
+ma-f42	Ich krank wie viele Tage diese Jahr?	ma-f42	0.99	ma-f90	0.00	ma_x:fremde-daten	0.00
+ma-f42	Wann ich letzte Mal krank gewesen?	ma-f42	1.00	ma-f19	0.00	ma-f13	0.00
+ma-f42	Wieviel Daache war'ch'n krank dies Jahr?	ma-f42	0.99	ma_x:fremde-daten	0.00	ma-f6	0.00
+ma-f42	Wie mängisch bin i chrank gsi das Jahr?	ma-f42	0.79	nix	0.13	ma_krank	0.02
+ma-f42	Tage krank von mir, bitte Zahl sagen.	ma-f42	0.87	ma_krank	0.10	ma-f90	0.01
+ma-f42	An welchen Tagen war ich im Dezember krank?	ma-f42	1.00	ma-f19	0.00	ma_x:fremde-daten	0.00
+ma-f42	Wie viele Krankmeldungen habe ich dieses Jahr eingereicht?	ma-f42	0.92	ma_x:fremde-daten	0.03	ma-f90	0.02
+ma-f42	Wie viele Arbeitstage habe ich wegen Krankheit verpasst?	ma-f42	0.89	ma-f90	0.05	ma_x:fremde-daten	0.02
+ma-f42	War ich im September krank eingetragen?	ma-f42	0.97	ma_x:fremde-daten	0.02	ma-f90	0.00
+ma-f42	Wie viele Tage war meine längste Krankheit?	ma-f42	0.99	ma-f90	0.00	ma-f6	0.00
+ma-f42	Welche Zeiträume war ich krankgeschrieben?	ma-f42	0.70	ma-f90	0.09	ma_x:fremde-daten	0.07
+ma-f42	Wie viele Kranktage hatte ich letztes Jahr?	ma-f42	1.00	ma-f6	0.00	ma-f5	0.00
+ma-f42	Sind meine Kinderkranktage mitgezählt?	ma-f42	0.87	ma_w:pausenabzug	0.03	ma-f13	0.02
+ma-f42	Wie viele Tage war ich seit dem Sommer krank?	ma-f42	0.99	ma-f6	0.00	ma-f90	0.00
+ma-f42	Ist mein Kranktag vom 11.12. eingetragen?	ma-f42	0.59	ma_schein_da	0.14	ma_tag_fehlt	0.10
+ma-f43	Feiertag extra Geld?	ma-f43	0.95	ma_w:zuschlagma	0.04	ma-f90	0.00
+ma-f43	Zuschlag Silvester?	ma-f43	0.77	ma_w:zuschlagma	0.21	ma-f90	0.01
+ma-f43	Heiligabend doppelt?	ma_abend_aus	0.16	ma_w:zuschlagma	0.15	ma_zeit_falsch	0.12
+ma-f43	Wie viel Prozent?	ma-f5	0.55	ma-f90	0.21	ma-f43	0.08
+ma-f43	Nachtzuschlag wie hoch?	ma_w:zuschlagma	0.84	ma-f43	0.15	ma-f90	0.01
+ma-f43	Sonntags mehr?	ma_w:zuschlagma	1.00	ma_zeit_falsch	0.00	ma-f91	0.00
+ma-f43	Neujahr Aufschlag?	ma_w:zuschlagma	0.50	ma-f43	0.41	ma_vorschuss	0.06
+ma-f43	Feiertag bezahlt wie?	ma-f43	0.94	ma_w:zuschlagma	0.02	ma-f90	0.01
+ma-f43	Lohnt sich Weihnachten?	ma-f43	0.86	ma_w:fremderlohn	0.02	nix	0.02
+ma-f43	Extra für Ostern?	ma-f43	0.99	ma-f90	0.00	ma_w:zuschlagma	0.00
+ma-f43	Ich überleg, ob ich am ersten Januar einspringe, aber nur, wenn dabei ordentlich was obendrauf kommt, wie viel wäre das	ma-f43	0.39	ma-f90	0.21	ma_unsicher	0.21
+ma-f43	Beim alten Arbeitgeber gab es für den ersten Mai hundertfünfzig Prozent, wie macht ihr das hier	ma-f43	0.25	ma-f10	0.19	ma_w:fremderlohn	0.14
+ma-f43	Meine Schicht geht von Heiligabend in den ersten Weihnachtstag rein, ab wann zählt denn der höhere Satz	ma-f90	0.36	ma-f43	0.23	ma-f19	0.14
+ma-f43	Die Kollegen streiten, ob es für den Sonntag was extra gibt, wer hat recht	ma_x:fuer-andere	0.33	ma-f17	0.12	ma_x:fremde-daten	0.09
+ma-f43	Wenn ich an Fronleichnam arbeite, und in dem Land ist frei, bekomm ich dann mehr	ma_verf_ja	0.17	ma-f90	0.07	ma_gesund	0.04
+ma-f43	Ich war den ganzen zweiten Feiertag am Gleis, was macht das am Ende mehr in der Tasche	ma-f43	0.32	nix	0.09	ma_buch	0.09
+ma-f43	Fallen die Prämien für Nacht und Feiertag zusammen, oder zählt nur das Höhere	ma-f43	0.73	ma_w:zuschlagma	0.14	ma-f90	0.09
+ma-f43	Am Karfreitag hab ich gearbeitet und auf dem Zettel nichts gesehen, was hätte da stehen müssen	ma_tag_fehlt	0.29	ma-f24	0.16	ma-f1	0.08
+ma-f43	Ich find die Stelle im Vertrag nicht, wie hoch ist denn mein Satz für gesetzliche Feiertage	ma_w:vertragma	0.44	ma-f90	0.36	ma-f10	0.10
+ma-f43	Ab wie viel Uhr abends krieg ich eigentlich mehr pro Stunde	ma_w:zuschlagma	0.46	ma-f90	0.22	ma_w:fremderlohn	0.16
+ma-f43	äh krieg ich mehr wenn ich an weihnachten arbeite	ma-f43	0.58	ma_w:zuschlagma	0.30	ma_verf_ja	0.06
+ma-f43	ja sag mal wie viel zuschlag gibts an neujahr	ma-f43	0.86	ma_w:zuschlagma	0.08	ma-f90	0.03
+ma-f43	ähm gilt silvester als feiertag beim geld	ma-f43	0.60	ma_w:zuschlagma	0.22	ma_verf_ja	0.07
+ma-f43	hallo wie viel prozent gibts für sonntag	wetter	0.53	ma_w:zuschlagma	0.19	ma-f90	0.10
+ma-f43	also am feiertag äh krieg ich da das doppelte oder wie	ma_w:zuschlagma	0.42	ma-f90	0.23	ma-f43	0.16
+ma-f43	ab wann is denn nachtzuschlag bei euch	ma_w:zuschlagma	0.35	ma-f90	0.27	ma-f19	0.11
+ma-f43	moment zählt der vierundzwanzigste schon mit extra	ma-f43	0.48	ma-f5	0.12	ma_ist	0.10
+ma-f43	was krieg ich denn mehr am sechsundzwanzigsten	ma_w:zuschlagma	0.60	ma-f43	0.21	ma_w:fremderlohn	0.16
+ma-f43	wird der feiertag extra bezahlt oder normal	ma-f90	0.43	ma-f43	0.40	ma_w:zuschlagma	0.15
+ma-f43	wie viel macht das aus am feiertag zu schaffen	ma-f43	0.76	ma_w:zuschlagma	0.09	ma_verf_nein	0.05
+ma-f43	Wos kriag i mehra am Feierdog?	ma_w:zuschlagma	0.62	ma-f43	0.35	ma_w:fremderlohn	0.01
+ma-f43	Was gibt's extra am Feirdag?	ma-f43	0.95	ma_w:zuschlagma	0.05	ma-f90	0.00
+ma-f43	Wat gifft dat extra an'n Fierdag?	ma-f43	0.91	ma_w:zuschlagma	0.05	ma-f90	0.04
+ma-f43	Wat jitt et dann mieh am Fierdach?	ma_w:zuschlagma	0.27	ma-f43	0.20	wetter	0.11
+ma-f43	Wat springt'n extra raus an Weihnachten?	ma-f43	0.96	ma_w:zuschlagma	0.03	ma-f90	0.01
+ma-f43	Feiertag arbeiten, Geld mehr wie viel?	ma-f43	0.62	ma_w:zuschlagma	0.37	ma_w:fremderlohn	0.00
+ma-f43	Ich Sonntag arbeiten, Chef zahlen mehr?	ma_w:zuschlagma	0.78	ma-f43	0.07	ma-f5	0.03
+ma-f43	Was gibt's'n extra an Feierdachn?	ma-f43	0.94	ma_w:zuschlagma	0.05	ma-f90	0.02
+ma-f43	Wie viel meh git's am Fiirtig?	wetter	0.71	ma-f43	0.18	ma_w:zuschlagma	0.03
+ma-f43	Weihnachten Arbeit wie viel Prozent mehr Geld?	ma-f43	0.58	ma_w:zuschlagma	0.32	ma-f90	0.04
+ma-f43	Wie hoch ist der Zuschlag am ersten Weihnachtstag?	ma-f43	0.99	ma-f90	0.01	ma_w:zuschlagma	0.00
+ma-f43	Bekomme ich am Heiligabend ab 14 Uhr mehr?	ma_w:zuschlagma	0.95	ma-f43	0.01	ma_abend_aus	0.00
+ma-f43	Wie viel Zuschlag gibt es für Nachtarbeit?	ma_w:zuschlagma	0.48	ma-f90	0.34	ma-f43	0.16
+ma-f43	Werden Feiertagszuschläge versteuert?	ma-f43	0.92	ma_w:zuschlagma	0.04	ma-f90	0.01
+ma-f43	Ist der Dreikönigstag bei mir ein bezahlter Feiertag?	nix	0.57	ma-f43	0.18	ma-f13	0.04
+ma-f43	Wie viel Euro mehr sind das pro Stunde am Feiertag?	ma_w:zuschlagma	0.87	ma-f43	0.05	ma_w:fremderlohn	0.03
+ma-f43	Bekomme ich den Feiertag bezahlt, wenn ich nicht arbeite?	ma-f43	0.74	ma_w:zuschlagma	0.13	ma-f90	0.06
+ma-f43	Gibt es für Samstag auch einen Zuschlag?	ma_w:zuschlagma	0.46	ma-f43	0.13	wetter	0.10
+ma-f43	Wie wird der Zuschlag an Neujahr berechnet?	ma-f43	0.91	ma_w:zuschlagma	0.05	ma-f13	0.01
+ma-f43	Welcher Satz gilt für mich an Pfingsten?	ma_w:zuschlagma	0.34	ma-f43	0.33	ma-f18	0.13
+ma-f90	Attest ab wann?	ma-f90	0.99	ma-f19	0.01	ma-f14	0.00
+ma-f90	Schein bis wann abgeben?	ma-f90	0.84	ma-f14	0.14	ma-f19	0.01
+ma-f90	AU am ersten Tag?	ma_urlaub	0.75	ma-f90	0.22	wetter	0.02
+ma-f90	Frist für Krankenschein?	ma-f90	0.99	ma_schein_da	0.00	ma_x:fremde-daten	0.00
+ma-f90	Gelber Schein nötig?	ma-f90	0.49	ma_schein	0.17	ma_schein_da	0.15
+ma-f90	Reicht das morgen noch?	ma-f3	0.87	ma-f6	0.05	ma_leute	0.02
+ma-f90	Krankschreibung wohin?	ma_schein_da	0.79	ma-f90	0.07	ma-f10	0.06
+ma-f90	Spätestens wann einreichen?	ma-f90	0.76	ma_w:psabestellung	0.09	ma-f28	0.04
+ma-f90	Ein Tag krank, Attest?	ma-f90	0.94	ma_schein_da	0.03	ma-f42	0.02
+ma-f90	AU nachreichen möglich?	ma-f90	0.32	ma_schein_da	0.27	ma_schein	0.14
+ma-f90	Ich hab erst übermorgen einen Termin beim Doktor bekommen, ist das zu spät für den Zettel, den ihr haben wollt	ma_unsicher	0.28	ma-f90	0.28	ma_nachricht	0.08
+ma-f90	Mein Hausarzt hat zu über die Feiertage, was passiert, wenn der Krankenschein erst im neuen Jahr kommt	ma-f90	0.86	ma_gesund	0.03	ma_frage	0.02
+ma-f90	Bei meiner alten Firma waren drei Tage ohne Papier in Ordnung, wie handhabt ihr das	ma-f10	0.14	ma_daten	0.09	nix	0.08
+ma-f90	Ich hab den Schein im Auto vergessen, wie viel Zeit bleibt mir, bis er bei euch sein muss	ma-f90	0.35	ma-f8	0.25	nix	0.11
+ma-f90	Heute hab ich mich abgemeldet, bis zu welchem Tag wollt ihr was Schriftliches vom Arzt	ma_w:nachrichtma	0.24	ma-f42	0.20	ma-f90	0.11
+ma-f90	Falls ich nur einen Tag flachliege, brauch ich dann überhaupt eine Bescheinigung	ma-f90	0.80	ma_verf_ja	0.04	ma_anliegen	0.03
+ma-f90	Die Krankschreibung läuft morgen aus, ich bin aber nicht gesund, bis wann muss die neue da sein	ma_gesund	0.61	ma_krank	0.21	ma-f90	0.08
+ma-f90	Reicht es, wenn der Arzt das elektronisch schickt, oder muss ich noch selbst was bringen, und bis wann	ma-f90	0.81	ma-f29	0.03	ma-f19	0.03
+ma-f90	Meine Frau könnte den Zettel am Donnerstag vorbeibringen, ist das noch rechtzeitig	ma_unsicher	0.34	ma_doch	0.18	ma-f13	0.07
+ma-f90	Wenn das Wochenende dazwischen liegt, zählt das dann bei der Abgabe vom Attest mit	ma-f90	0.98	ma_frage	0.00	ma_aushang	0.00
+ma-f90	äh bis wann braucht ihr denn den krankenschein	ma-f90	0.98	ma_schein_da	0.00	ma_schein	0.00
+ma-f90	ja sag mal muss ich schon am ersten tag zum arzt	ma-f90	0.71	ma_unsicher	0.11	ma-f19	0.05
+ma-f90	ähm die krankmeldung vom doktor bis wann muss die da sein	ma-f90	0.95	ma-f42	0.02	ma-f15	0.01
+ma-f90	hallo ab dem wievielten tag brauch ich ein attest	ma-f90	0.99	ma-f19	0.00	ma_schein	0.00
+ma-f90	also ich geh morgen zum arzt äh reicht das noch	ma-f3	0.27	ma_unsicher	0.22	ma_gesund	0.13
+ma-f90	was is wenn ich den schein zu spät abgebe	ma-f90	0.95	ma-f14	0.01	ma_nachricht	0.01
+ma-f90	moment gilt das ab drei tagen oder sofort mit dem attest	ma-f90	0.97	ma-f14	0.01	ma-f93	0.00
+ma-f90	wie lange kann ich ohne krankenschein daheim bleiben	ma-f90	0.76	ma_krank	0.18	ma_urlaub	0.02
+ma-f90	kann ich den schein auch nächste woche noch bringen	ma_unsicher	0.14	ma_schein	0.10	ma-f14	0.09
+ma-f90	muss ich das original schicken und bis wann	ma-f10	0.19	ma-f90	0.18	ma-f1	0.15
+ma-f90	Bis wann miaßt's mein Krankenschein ham?	ma-f90	0.52	ma_schein_da	0.36	ma-f42	0.04
+ma-f90	Bis wann muss i den Krankaschei abgebba?	ma-f90	0.98	ma-f19	0.01	ma-f42	0.00
+ma-f90	Bit wann mutt de Krankenschien dor sien?	ma-f90	0.91	ma_schein_da	0.05	ma-f42	0.01
+ma-f90	Bis wann muss dä Krankesching do sin?	ma-f90	0.98	ma_abfahrt	0.00	ma-f1	0.00
+ma-f90	Bis wann muss'n der jelbe Schein bei euch sein?	ma-f90	0.96	ma-f14	0.02	ma_schein_da	0.01
+ma-f90	Papier von Doktor ich bringen wann?	ma-f90	0.93	ma_schein_da	0.03	ma-f14	0.01
+ma-f90	Krank drei Tage, muss Papier oder nicht?	ma-f90	0.89	ma-f42	0.03	ma_unsicher	0.02
+ma-f90	Bis wann muss'ch'n den Krankenschein abgebm?	ma-f90	1.00	ma_schein_da	0.00	ma-f14	0.00
+ma-f90	Bis wänn mues s Arztzüügnis da si?	ma-f90	0.69	ma-f14	0.10	ma-f28	0.06
+ma-f90	Doktor Zettel wie viel Tage Zeit?	ma-f90	1.00	ma-f42	0.00	ma-f1	0.00
+ma-f90	Ab welchem Krankheitstag ist ein Attest Pflicht?	ma-f90	0.94	ma-f42	0.05	ma_schein_da	0.01
+ma-f90	Muss ich eine Folgebescheinigung sofort einreichen?	ma_schein	0.51	ma-f90	0.43	ma-f14	0.03
+ma-f90	Wie schnell muss die Krankschreibung im Büro sein?	ma-f90	0.92	ma-f10	0.03	ma_schein_da	0.02
+ma-f90	Was gilt bei euch für die Abgabe vom Attest?	ma-f90	0.91	ma_schein	0.04	ma_schein_da	0.03
+ma-f90	Muss ich den Krankenschein auch bei einem halben Tag bringen?	ma-f90	0.97	ma_schein_da	0.01	ma_schein	0.01
+ma-f90	Zählt für die Frist der Tag der Krankmeldung mit?	ma-f90	1.00	ma-f42	0.00	ma_x:fremde-daten	0.00
+ma-f90	Bis wann muss die Bescheinigung für mein krankes Kind da sein?	ma-f90	0.97	ma_schein_da	0.01	ma-f13	0.00
+ma-f90	Reicht der Krankenschein als Foto innerhalb von drei Tagen?	ma-f90	0.86	ma_schein	0.10	ma_schein_da	0.02
+ma-f90	Welche Frist gilt für die Arbeitsunfähigkeitsbescheinigung?	ma-f90	0.94	ma-f14	0.02	ma_anliegen	0.01
+ma-f90	Ist es schlimm, wenn das Attest einen Tag später kommt?	ma-f90	0.98	ma-f19	0.01	ma_schein_da	0.00
+ma-f91	Meine Erinnerungen?	ma-f91	0.74	ma_w:nachrichtma	0.07	nix	0.06
+ma-f91	Regelmäßiges bei mir?	ma-f91	0.97	ma-f30	0.01	ma_abend	0.00
+ma-f91	Noch Wecker aktiv?	ma-f91	0.47	ma-f93	0.20	ma-f24	0.20
+ma-f91	Was wiederholt sich?	ma-f91	0.97	ma-f92	0.02	ma-f30	0.00
+ma-f91	Eingestellte Meldungen?	ma_x:mitteilungen	0.60	ma_w:nachrichtma	0.14	ma_gelesen	0.05
+ma-f91	Jeden Montag was?	ma-f91	1.00	ma_abend	0.00	ma-f1	0.00
+ma-f91	Abos anzeigen	ma-f91	0.75	ma_aushang	0.07	ma_aufgabe	0.02
+ma-f91	Automatisches bei dir?	ma-f91	1.00	ma-f93	0.00	nix	0.00
+ma-f91	Du schreibst mir jeden Morgen um fünf, das hab ich wohl mal eingerichtet, was hab ich denn noch alles so eingerichtet	ma_abend	0.17	ma-f91	0.14	ma_unsicher	0.06
+ma-f91	Vor Monaten hab ich dir gesagt, du sollst mich an etwas erinnern, läuft das immer noch weiter	ma-f91	0.59	ma-f92	0.17	nix	0.17
+ma-f91	Ich krieg immer freitags eine Nachricht von dir und weiß nicht mehr, warum, was ist da alles hinterlegt	ma-f91	0.23	ma_w:nachrichtma	0.15	ma_daten	0.12
+ma-f91	Bevor ich noch eine neue Erinnerung anlege, zeig mir die, die es schon gibt	ma_x:mitteilungen	0.29	ma_w:nachrichtma	0.18	ma-f91	0.15
+ma-f91	Im Urlaub will ich keine Meldungen kriegen, welche schickst du mir denn regelmäßig	ma-f91	0.47	ma_ruhe	0.16	ma_abend_aus	0.07
+ma-f91	Mein altes Handy hat dauernd geklingelt, hab ich da bei dir irgendwas Wiederkehrendes laufen	ma-f91	0.76	nix	0.14	ma-f92	0.02
+ma-f91	Kannst du nachsehen, ob das mit dem wöchentlichen Stundenzettel, das ich mal gesagt hab, noch aktiv ist	ma-f5	0.32	ma_unsicher	0.10	ma-f91	0.08
+ma-f91	Was machst du für mich, ohne dass ich jedes Mal fragen muss	ma-f91	0.66	ma_abend	0.16	ma-f3	0.05
+ma-f91	Falls doppelte Erinnerungen drin sind, möcht ich eine löschen, also welche hast du	ma-f91	0.45	ma-f21	0.08	ma_w:nachrichtma	0.05
+ma-f91	Ich hab vergessen, was ich dir alles als feste Aufgabe gegeben hab, kannst du es aufzählen	ma_aufgabe	0.39	ma-f24	0.17	ma-f91	0.07
+ma-f91	äh was hab ich denn bei dir alles eingestellt	ma-f91	0.77	ma-f21	0.09	ma-f24	0.05
+ma-f91	ja sag mal was läuft da jede woche automatisch	ma-f91	0.99	ma_abend	0.00	nix	0.00
+ma-f91	ähm welche erinnerungen sind bei mir noch an	ma-f91	0.45	ma-f12	0.20	ma-f24	0.12
+ma-f91	hallo du schickst mir jeden tag was was is das alles	ma-f91	0.61	ma_abend	0.29	nix	0.03
+ma-f91	also ich hab mal gesagt jeden sonntag erinnern äh läuft das noch	ma-f91	0.39	ma_abend	0.33	ma-f92	0.07
+ma-f91	moment welche dauerbefehle hast du von mir	ma-f91	0.72	ma_w:steuernrma	0.05	ma-f12	0.04
+ma-f91	hab ich noch so eine tägliche meldung an	ma_abend	0.49	ma_abend_aus	0.06	ma_x:mitteilungen	0.05
+ma-f91	zeig mal alles was sich wiederholt	ma-f91	0.94	ma-f92	0.02	ma-f30	0.02
+ma-f91	wie viele daueraufträge hab ich grad	ma-f91	1.00	ma-f1	0.00	ma_aufgabe	0.00
+ma-f91	Wos host'n fia mi ois auf Dauer laffa?	ma-f91	0.95	ma-f1	0.03	ma-f19	0.00
+ma-f91	Was laufft bei dir älles automatisch für mi?	ma-f91	1.00	ma-f24	0.00	nix	0.00
+ma-f91	Wat löppt bi di för mi jeden Dag?	ma-f91	0.77	ma-f1	0.03	ma-f17	0.02
+ma-f91	Wat läuf bei dir all automatisch för misch?	ma-f91	1.00	nix	0.00	ma-f92	0.00
+ma-f91	Wat haste für mich allet uff Dauer einjestellt?	ma-f91	0.82	ma-f24	0.04	ma-f5	0.04
+ma-f91	Was du machen jede Woche für mich allein?	ma-f91	0.98	ma-f1	0.00	ma_abend	0.00
+ma-f91	Erinnerung jeden Tag, welche ich habe?	ma-f91	0.99	ma-f23	0.00	ma_abend	0.00
+ma-f91	Was hab'ch'n bei dir alles uff Dauer?	ma-f91	1.00	nix	0.00	ma-f1	0.00
+ma-f91	Was lauft bi dir immer automatisch für mi?	ma-f91	1.00	ma_abend	0.00	nix	0.00
+ma-f91	Meine Befehle immer wieder, bitte Liste.	ma-f91	0.38	ma-f42	0.18	ma_ruhe_aus	0.15
+ma-f91	Welche wiederkehrenden Erinnerungen habe ich angelegt?	ma-f91	0.99	ma-f28	0.00	ma-f19	0.00
+ma-f91	Ist meine tägliche Planmeldung noch aktiv?	ma-f1	0.77	ma-f91	0.13	ma-f30	0.03
+ma-f91	Wann kommt meine nächste automatische Nachricht?	ma_abend	0.33	ma-f91	0.17	ma-f1	0.12
+ma-f91	Welche regelmäßigen Aufgaben erledigst du für mich?	ma-f91	0.97	ma-f24	0.01	ma_aufgabe	0.01
+ma-f91	Welcher Dauerauftrag ist pausiert?	ma-f91	0.93	ma_abweichung	0.02	ma_w:pausenabzug	0.02
+ma-f91	Seit wann läuft meine wöchentliche Erinnerung?	ma-f91	0.58	ma_w:psabestellung	0.23	ma-f1	0.06
+ma-f91	An welchen Tagen erinnerst du mich automatisch?	ma-f91	0.99	ma_abend	0.00	nix	0.00
+ma-f91	Habe ich einen Dauerauftrag für den Wetterbericht?	ma-f91	0.87	ma_abend	0.03	ma-f10	0.01
+ma-f91	Laufen bei mir noch alte Daueraufträge?	ma-f91	0.98	ma-f14	0.01	ma-f24	0.00
+ma-f91	Was hast du dir dauerhaft für mich gemerkt, das jede Woche kommt?	ma-f91	1.00	ma_unsicher	0.00	nix	0.00
+ma-f92	Meine letzte Frage?	ma-f92	0.94	ma-f27	0.02	ma_w:nachrichtma	0.02
+ma-f92	Was war das eben?	ma-f92	0.46	ma-f9	0.44	ma_w:fremderlohn	0.04
+ma-f92	Wo waren wir?	ma-f92	0.61	ma-f2	0.33	ma-f7	0.01
+ma-f92	Vorhin gesagt?	ma-f92	0.94	ma-f11	0.03	ma-f16	0.01
+ma-f92	Verlauf bitte	ma-f92	0.65	ma_leute	0.07	ma_abweichung	0.07
+ma-f92	Was wollte ich nochmal?	ma-f92	0.71	ma-f1	0.15	ma-f9	0.02
+ma-f92	Letztes Gespräch?	ma-f92	1.00	ma-f42	0.00	ma_anliegen	0.00
+ma-f92	Eben, was war das?	ma-f9	0.69	ma-f92	0.27	ma_w:fremderlohn	0.01
+ma-f92	Meine alten Fragen?	ma-f92	0.65	ma_w:nachrichtma	0.12	ma-f26	0.04
+ma-f92	Thema von gestern?	ma-f92	0.42	ma_aufgabe	0.18	ma_w:nachrichtma	0.08
+ma-f92	Mitten im Tippen hat das Telefon geklingelt, und jetzt weiß ich nicht mehr, was ich von dir wollte	nix	0.25	ma-f22	0.21	ma_daten	0.11
+ma-f92	Gestern Abend haben wir über irgendwas geredet, das wichtig war, hilf mir auf die Sprünge	ma_unfall	0.60	nix	0.08	ma_krank	0.07
+ma-f92	Ich hab dich heute früh schon mal etwas gefragt und die Antwort nicht aufgeschrieben, was war das für eine Frage	ma-f92	0.46	ma_w:nachrichtma	0.31	ma-f27	0.05
+ma-f92	Mein Sohn hat mit dem Handy gespielt, was hat er dir denn alles geschrieben	ma_w:nachrichtma	0.60	nix	0.14	ma-f23	0.08
+ma-f92	Bin eingeschlafen und hab den Faden verloren, wobei waren wir stehen geblieben	ma_ist	0.52	ma-f92	0.07	ma_unfall	0.04
+ma-f92	Du hattest mir vorhin etwas Gutes geantwortet, worum hatte ich dich da gebeten	ma-f92	0.80	ma_aufgabe	0.05	ma_w:nachrichtma	0.03
+ma-f92	Kannst du ein Stück zurückgehen und mir sagen, womit wir heute angefangen haben	ma_ruhe_aus	0.14	ma-f1	0.10	ma_feierabend	0.08
+ma-f92	Falls du dir merkst, was ich schreibe, dann sag mir mal, was das Letzte war	ma-f92	0.96	nix	0.01	ma-f9	0.01
+ma-f92	Ich will nicht nochmal dasselbe fragen, was hab ich denn heute schon alles wissen wollen	ma-f92	0.54	ma_frage	0.06	ma-f30	0.05
+ma-f92	Zwischendurch hat die App neu gestartet, weißt du noch, worum es ging	ma-f30	0.92	ma-f92	0.01	ma_w:abfahrt	0.01
+ma-f92	äh was hab ich dich grad gefragt	ma-f92	1.00	ma_aufgabe	0.00	ma_verf_ja	0.00
+ma-f92	ja sag mal was wollt ich eben von dir	ma-f92	0.97	nix	0.02	ma_w:nachrichtma	0.00
+ma-f92	ähm wo waren wir stehen geblieben	ma-f92	0.49	ma_ist	0.09	ma_fahrt_problem	0.05
+ma-f92	hallo was hab ich denn vorhin geschrieben	ma-f92	0.40	ma_w:nachrichtma	0.25	ma_x:mitteilungen	0.07
+ma-f92	hab ich dich das nich schon mal gefragt	ma-f92	0.90	nix	0.03	ma-f27	0.02
+ma-f92	also ich hab den faden verloren äh was war das thema	ma_aufgabe	0.33	ma-f92	0.32	ma_material_verlust	0.11
+ma-f92	moment was war meine letzte frage nochmal	ma-f92	0.96	ma-f30	0.01	ma_w:nachrichtma	0.01
+ma-f92	weißt du noch was ich heute früh wissen wollte	ma-f92	0.46	ma-f1	0.21	ma-f30	0.13
+ma-f92	zeig mal unser gespräch von gestern	ma-f92	0.95	ma_w:nachrichtma	0.02	nix	0.01
+ma-f92	was hab ich als erstes gefragt heute	ma-f1	0.54	ma-f92	0.16	ma_tank_notfall	0.16
+ma-f92	Wos hob i di grod gfrogt?	ma-f92	0.98	ma-f21	0.01	ma_w:nachrichtma	0.00
+ma-f92	Was han i di vorher gfrogt ghett?	ma-f92	0.98	ma-f16	0.01	ma-f27	0.00
+ma-f92	Wat heff ick di graad fraagt?	ma-f92	0.56	ma_auto	0.15	nix	0.04
+ma-f92	Wat han isch disch ävve jefrooch?	ma-f92	0.32	nix	0.09	ma-f26	0.09
+ma-f92	Wat wollt ick'n eben von dir?	ma-f92	0.95	ma-f91	0.02	ma_w:nachrichtma	0.01
+ma-f92	Was ich habe gefragt vorher?	ma-f92	1.00	ma-f16	0.00	ma_vorschuss	0.00
+ma-f92	Letzte Frage von mir, du wissen noch?	ma-f92	0.99	ma_w:nachrichtma	0.00	ma_kollege	0.00
+ma-f92	Was wollt'ch'n grade von dir?	ma-f92	0.94	ma_w:nachrichtma	0.02	ma-f21	0.01
+ma-f92	Was han i di vorig gfrogt?	ma-f92	1.00	ma_w:nachrichtma	0.00	ma-f5	0.00
+ma-f92	Ich vergessen was sagen, du merken?	ma-f92	0.70	ma-f91	0.08	ma_kollege	0.06
+ma-f92	Welche Fragen habe ich dir heute gestellt?	ma-f92	0.25	ma_w:nachrichtma	0.14	ma-f91	0.09
+ma-f92	Worüber haben wir gestern gesprochen?	ma-f92	0.89	ma_abweichung	0.03	ma_ist	0.01
+ma-f92	Kannst du meine vorige Frage wiederholen?	ma-f92	0.95	nix	0.01	ma-f30	0.01
+ma-f92	Was war das Letzte, was ich dir geschrieben habe?	ma-f92	0.86	ma_w:nachrichtma	0.10	ma_x:mitteilungen	0.02
+ma-f92	Zeig mir den Verlauf unserer Unterhaltung	ma-f92	0.31	ma_w:nachrichtma	0.18	ma_w:vertragma	0.07
+ma-f92	Habe ich dich heute schon nach etwas gefragt?	ma-f92	0.89	ma-f27	0.03	ma-f26	0.01
+ma-f92	Was habe ich dich letzte Woche gefragt?	ma-f92	1.00	ma-f27	0.00	nix	0.00
+ma-f92	Welche Frage kam vor dieser hier?	ma-f92	0.43	ma-f27	0.14	ma_w:nachrichtma	0.05
+ma-f92	Wann habe ich dir zuletzt geschrieben?	ma-f92	0.76	ma_w:nachrichtma	0.10	ma_x:mitteilungen	0.03
+ma-f92	Wiederhole bitte, was ich eben wissen wollte	ma-f92	0.92	ma-f91	0.05	ma-f30	0.00
+ma-f93	Echte KI oder nicht?	ma-f93	0.52	ma_w:pausenabzug	0.18	ma_w:abfahrt	0.10
+ma-f93	Denkst du selbst?	ma-f91	0.75	nix	0.12	ma-f93	0.05
+ma-f93	KI ausgeschaltet?	ma-f93	1.00	ma-f23	0.00	ma-f91	0.00
+ma-f93	Schlauer Modus an?	ma-f93	0.92	ma_ruhe_aus	0.03	ma-f91	0.02
+ma-f93	Bist du ein Roboter?	ma-f93	0.51	nix	0.48	ma-f91	0.00
+ma-f93	Mit KI heute?	ma-f1	0.32	ma-f93	0.30	ma-f17	0.24
+ma-f93	Computer oder Mensch?	ma-f93	0.87	nix	0.06	ma-f17	0.02
+ma-f93	Läuft die KI?	ma-f93	1.00	ma-f91	0.00	ma_w:maauto	0.00
+ma-f93	Ist das KI?	ma-f93	1.00	ma_w:maauto	0.00	ma_schein_da	0.00
+ma-f93	Deine Antworten klingen heute so knapp, hat da jemand den klugen Teil abgeschaltet	ma-f93	0.73	ma-f10	0.02	ma_ruhe	0.02
+ma-f93	Mich würde interessieren, ob hinter dir ein Sprachmodell steckt, das gerade läuft, oder nur feste Sätze	ma-f93	0.90	ma-f92	0.02	ma_vorort	0.01
+ma-f93	Ich möchte nicht, dass eine künstliche Intelligenz meine Nachrichten liest, ist die bei mir eingeschaltet	ma_ruhe_aus	0.30	ma-f93	0.21	ma_ruhe	0.14
+ma-f93	Gestern konntest du noch ganze Texte schreiben, heute nicht, hängt das an der KI	ma_buch	0.22	ma_unsicher	0.13	ma_ruhe	0.10
+ma-f93	Mein Kollege sagt, bei ihm steht oben etwas von KI, bei mir seh ich nichts, ist sie bei mir an	ma_kollege_fehlt	0.08	ma_kollege	0.07	ma_w:fremderlohn	0.07
+ma-f93	Woran erkenn ich, ob gerade die Maschine selber denkt oder nur nachschlägt	ma-f93	0.97	ma-f19	0.01	ma-f9	0.01
+ma-f93	Bevor ich hier was Privates tippe, sag mir, ob das an eine KI geht	ma-f93	0.45	ma-f92	0.14	nix	0.09
+ma-f93	Falls das schlaue Ding gerade Pause hat, probier ich es später nochmal, wie ist der Stand	ma-f93	0.74	ma-f9	0.05	nix	0.05
+ma-f93	Der Chef wollte die KI für alle freischalten, ist das schon passiert	ma_aufgabe	0.36	ma-f93	0.34	ma_ruhe_aus	0.07
+ma-f93	Redet da jetzt jemand aus dem Büro mit mir, oder ist das alles automatisch mit KI	ma_nachricht	0.38	ma-f93	0.27	ma-f91	0.10
+ma-f93	äh is die ki jetzt an oder aus	ma-f93	1.00	ma_ruhe_aus	0.00	ma-f1	0.00
+ma-f93	ja sag mal bist du so eine künstliche intelligenz	ma-f93	0.98	nix	0.02	ma_aufgabe	0.00
+ma-f93	ähm läuft das hier mit ki oder ohne	ma-f93	0.98	ma_problem	0.01	ma-f10	0.00
+ma-f93	hallo red ich mit einem menschen oder mit einer maschine	nix	0.67	ma-f93	0.15	ma-f8	0.04
+ma-f93	hat einer die ki abgestellt	ma-f93	0.91	ma_aufgabe	0.03	ma_panne	0.01
+ma-f93	also antwortest du selber oder äh is das eine ki	ma-f93	0.99	nix	0.00	ma-f20	0.00
+ma-f93	moment is die ki heute überhaupt da	ma-f93	0.92	ma-f1	0.02	nix	0.01
+ma-f93	kannst du grad richtig denken oder nur nachschauen	ma-f93	0.71	ma-f18	0.05	ma-f13	0.02
+ma-f93	is bei mir die künstliche intelligenz freigeschaltet	ma-f93	1.00	ma_ruhe_aus	0.00	ma_aufgabe	0.00
+ma-f93	warum is die ki aus bei mir	ma_w:pausenabzug	0.67	ma-f14	0.23	ma-f9	0.03
+ma-f93	Is de KI o oder aus?	ma-f93	1.00	ma_w:maauto	0.00	ma-f24	0.00
+ma-f93	Isch die KI a oder aus?	ma-f93	1.00	ma_w:maauto	0.00	ma-f19	0.00
+ma-f93	Is de KI an oder ut?	ma-f93	1.00	ma_w:maauto	0.00	ma_schein_da	0.00
+ma-f93	Es die KI aan oder us?	ma-f93	1.00	ma-f1	0.00	ma_w:maauto	0.00
+ma-f93	Is die KI an oder pennt die?	ma-f93	1.00	ma-f7	0.00	ma-f2	0.00
+ma-f93	Du sein KI oder Mensch?	nix	0.48	ma-f93	0.44	ma-f17	0.02
+ma-f93	KI heute arbeiten oder kaputt?	ma-f1	0.33	ma-f93	0.27	ma_w:maauto	0.26
+ma-f93	Is'n die KI an?	ma-f93	1.00	ma-f22	0.00	ma_schein_da	0.00
+ma-f93	Isch d KI aagschaltet?	ma-f93	0.99	ma_ruhe_aus	0.01	ma-f10	0.00
+ma-f93	Maschine Kopf an oder nicht?	ma-f93	0.92	nix	0.04	ma_material	0.01
+ma-f93	Ist die künstliche Intelligenz für mein Konto aktiv?	ma-f93	0.99	ma-f91	0.00	ma-f13	0.00
+ma-f93	Benutzt du gerade eine KI für diese Antwort?	ma-f93	1.00	ma-f27	0.00	ma-f10	0.00
+ma-f93	Kann ich sehen, ob die KI eingeschaltet ist?	ma-f93	0.99	ma-f13	0.00	ma_schein_da	0.00
+ma-f93	Seit wann ist die KI ausgeschaltet?	ma-f93	0.89	ma-f28	0.02	ma_w:abfahrt	0.02
+ma-f93	Arbeitest du auch ohne KI?	ma-f93	0.72	ma-f91	0.21	ma-f24	0.03
+ma-f93	Wer hat die KI bei mir eingeschaltet?	ma-f93	1.00	ma-f91	0.00	nix	0.00
+ma-f93	Ist die KI heute verfügbar?	ma-f1	0.76	ma-f93	0.11	ma_w:maauto	0.04
+ma-f93	Funktioniert die KI auch nachts?	ma-f93	0.58	wetter	0.20	ma-f30	0.09
+ma-f93	Schreibt hier eine KI oder ein Kollege?	ma-f93	0.84	ma-f9	0.06	ma_leute	0.02
+ma-f93	Ist die KI in der App der Mitarbeiter schon an?	ma-f93	1.00	ma-f17	0.00	ma-f13	0.00

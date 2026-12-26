@@ -1,0 +1,6 @@
+import fs from "node:fs";import {gzipSync} from "node:zlib";const D="/tmp/claude-0/s/687637655732/scratchpad/bank/"+process.argv[2]+"/assets/";const all=fs.readdirSync(D);const gz={};const z=f=>gz[f]??=gzipSync(fs.readFileSync(D+f)).length>>10;
+const imp=f=>[...fs.readFileSync(D+f,"utf8").matchAll(/(?:from|import)\s*["'`]\.\/([^"'`]+\.js)["'`]/g)].map(m=>m[1]).filter(x=>all.includes(x));
+const stat={};const st=f=>stat[f]??=[...new Set([...fs.readFileSync(D+f,"utf8").slice(0,400000).matchAll(/(?:^|;|\n)import(?:[^"'`(]*?from)?\s*["'`]\.\/([^"'`]+)["'`]/g)].map(m=>m[1]))];
+const h=(f,s=new Set())=>{if(s.has(f))return s;s.add(f);for(const x of st(f))if(x.endsWith(".js"))h(x,s);return s};
+const kurz=x=>x.replace(/-[\w-]{8}\.js$/,"");const da=new Set();for(const w of (process.env.DA||"index,geteilt,geteilt-buero,geteilt-gemein,geteilt-lage,geteilt-depot,geteilt-depot-spaet").split(","))for(const f of all)if(f.endsWith(".js")&&kurz(f)===w)h(f,da);
+for(const w of process.argv.slice(3))for(const f of all.filter(f=>f.endsWith(".js")&&kurz(f)===w)){const n=[...h(f)].filter(x=>!da.has(x));console.log(w,n.reduce((a,x)=>a+z(x),0)+" KB",n.sort((a,b)=>z(b)-z(a)).map(x=>kurz(x)+":"+z(x)).join(" "))}

@@ -1,0 +1,3 @@
+import { it, beforeAll } from "vitest"; import fs from "node:fs"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { lies, laden, fragenFirmaSetzen, KARTE } from "./_lies1225.js";
+beforeAll(async () => { const K = { ...KARTE, "josan:wissen_voll_1213": "an" }; schalterLeserSetzen(() => K); _readFromFuerBank(K); fragenFirmaSetzen(); await laden(); });
+it("x", () => { const o = process.env.SAETZE.split("|").map((z) => { const [d, q] = z.split("::"); const r = lies(q, d); return `[${d}] ${q}\n   ${r.ziel} ${String(r.voll || r.text || "").slice(0, 700)}`; }); fs.writeFileSync(process.env.SONDE, o.join("\n") + "\n"); });

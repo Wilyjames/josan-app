@@ -1,0 +1,2 @@
+# spiel.sh <wer> <liste>   (OHNEBAU=1)
+S=/tmp/claude-0/s/181550115543/scratchpad; [ -n "$OHNEBAU" ] || { node $S/w/bau.mjs $S/e $S/dist-f > $S/bau.log 2>&1; tail -n1 $S/bau.log; }; cd $S; BREIT=1200 bash w/jo.sh $S/dist-f $1 $2; until grep -q '^ENDE' jo/$2.log; do kill -0 $(cat pid-j$2) 2>/dev/null || break; sleep 2; done; rm -rf bankj$2; grep -vE "^\[bank|KONSOLE|ENDE" jo/$2.log | sed 's/SCHREIBT.*//' | cut -c1-${W:-430}

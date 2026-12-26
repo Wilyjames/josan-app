@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/181550115543/scratchpad; cd $S/e; cp $S/w/og.test.js src/__tests__/wily-1224/zzog.test.js; rm -f $S/og.txt; EIN=$S/og.in AUS=$S/og.txt npx vitest run src/__tests__/wily-1224/zzog.test.js 2>&1 | grep -E "rror" | head; rm src/__tests__/wily-1224/zzog.test.js; cat $S/og.txt

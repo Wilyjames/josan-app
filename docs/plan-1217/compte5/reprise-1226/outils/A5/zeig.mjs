@@ -1,0 +1,1 @@
+import fs from "fs";const j=JSON.parse(fs.readFileSync(process.argv[2]+".json"));for(const x of j.dateien.filter(x=>x.t>j.nutzbar-2000))if(x.n>15000)console.log(((x.t-j.nutzbar)/1000).toFixed(1),x.n>>10,x.pfad,x.fertig?((x.fertig-j.nutzbar)/1000).toFixed(0):"-")

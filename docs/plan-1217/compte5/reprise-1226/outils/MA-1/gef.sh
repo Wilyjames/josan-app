@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/181550115543/scratchpad; cd $S/e; cp $S/w/wer.test.js src/__tests__/wily-1224/zzd.test.js; npx vitest run src/__tests__/wily-1224/zzd.test.js 2>&1 | grep rror; rm src/__tests__/wily-1224/zzd.test.js; awk -F'\t' '{z=$4; sub(/^g:/,"",z); if (z!=$2) print $1" "$2" <- "$4" | "$6" | "$7}' $S/gefahr-wer.tsv | cut -c1-230

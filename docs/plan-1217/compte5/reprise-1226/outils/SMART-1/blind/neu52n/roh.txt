@@ -1,0 +1,344 @@
+[bank] carte : 2174 clés (+josan:zwilling_eins_1223, zwilling:ziel_drei_plaene_1224, zwilling:dossier_1225, josan:wily_plattform_1224, team:wily_buero_1225)
+[welt] rest : "welt-auftraege : 11 Fahrten ab 2026-12-28 · welt-rest"
+[welt] Konten : Arvid Brachfeld (mitarbeiter), Dario Beispiel (mitarbeiter), Elif Übungsberg (mitarbeiter), Enno Sandmark (mitarbeiter), Joris Fernbach (mitarbeiter), Piet Entwurf (mitarbeiter), Sverre Morgental (mitarbeiter), null (verwaltung), null (lohn), null (material), null (lnb), null (master), null (unterkunft), null (fahrgemeinschaft), null (qm), null (projektmanager), null (chefin), null (teamleiter), null (einsatzleiter), null (statistiker), null (kraftstoff), null (fuhrpark)
+[welt] Ganzes Team : 5 Nachrichten von chefin, einsatzleiter, lohn, material
+
+w_chefin · chefin · « Wer ist heute krank? »
+   WILY : Wily 10:12 Verstanden Gemeint: wer Zeit: 26.12.2026 Am Samstag, 26. Dezember sind 2 Personen eingeplant und 19 frei. Eingeplant 2 Ida Fantasius 150 SA Übungstal Tunnel · 06:00 – 14:00 Jaro Erfunden 100 SI Übungstal Tunnel · 06:00 – 14:00 Quelle: Wochenplan Frei 19 Alba TestmannArvid BrachfeldBruno Probst-ProbeCleo MusterfeldElif ÜbungsbergEnno SandmarkFalk DemowskiGesa PlatzhalterHanno ScheinbarJoris FernbachKira VorlageLasse Attrappe Alle zeigen (+7) Quelle: Mitarbeiterliste Abwesende 4 Jaro Erfunden Krank beantragt, noch nicht entschieden Dario Beispiel Krank genehmigt Piet Entwurf Krank genehmigt Nico Versuch Urlaub genehmigt Quelle: Abwesenheiten Warum? Zur Quelle Zu beachten Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Jaro Erfunden ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Wochenplan öffnen || Wily 10:13 Verstanden Zeit: 26.12.2026 Samstag, 26.12.2026 2 Personen sind krank gemeldet 1 Krankmeldung wartet noch auf Entscheidung Fakten Piet Entwurf: 23.12.2026 bis 27.12.2026 Dario Beispiel: 25.12.2026 bis 29.12.2
+   PAS DE « Ja »
+
+n01 · chefin · « sag mal was hat der zwilling heut nacht eigentlich alles von allein gemacht »
+   WILY : Wily 10:13 Verstanden Zeit: 26.12.2026 Heute hat der Zwilling noch nichts erledigt. Quelle: Aufträge des Zwillings, gelesen 26.12.2026, 10:13 Uhr Zu beachten Schritte der Lohnabrechnung zählen hier nicht mit. Ansehen
+   PAS DE « Ja »
+
+n02 · chefin · « stell den autopilot bei den mahnungen mal runter auf zwei der soll mir da nix mehr alleine rausschicken »
+   WILY : Wily 10:13 Nur Mahnungen umstellen geht unter „Zwilling-Steuerung“. Hier stelle ich den ganzen Zwilling um. Tippe an, was du meinst, oder sag es. Ganz auf Stufe 1 Auf meine Liste
+   PAS DE « Ja »
+
+n03 · chefin · « Was liegt heute noch zur Freigabe bei mir, und was davon ist das Älteste? »
+   WILY : Wily 10:13 Das wartet auf eine Freigabe, soweit dein Profil es sieht: Fakten Anträge: 3 Anträge warten auf eine Entscheidung. · Jaro Erfunden: Abwesenheit 26.12.2026 bis 28.12.2026, steht an 2 Tagen noch im Wochenplan · Oda Skizze: Abwesenheit 02.01.2027 bis 06.01.2027 · Arvid Brachfeld: Schicht-Tausch, eingegangen 25.12.2026, 07:41 Uhr, wartet seit 1 Tag Leistungsnachweise: 11 Leistungsnachweise warten auf die Prüfung. · Modellingen Hbf, Montag, 14.12.2026, eingegangen 15.12.2026, 09:00 Uhr · Modellingen Hbf, Dienstag, 15.12.2026, eingegangen 16.12.2026, 09:00 Uhr · Beispielhausen Bf, Mittwoch, 16.12.2026, eingegangen 17.12.2026, 09:00 Uhr Tankanfragen: 2 Tankanfragen warten auf eine Entscheidung. · Linus Tannreich: besondere Fahrt, 25.12.2026, eingereicht am 25.12.2026, wartet seit 1 Tag · Enno Sandmark: besondere Fahrt, 26.12.2026, eingereicht am 26.12.2026, wartet seit heute Entscheidungen: 115 Entscheidungen warten in deiner Liste, davon 11 kritisch. · Rechnung zur Woche fehlt (6), Modellingen Hbf, 23.09.2026. 6 ältere Wochen ohne Rechnungsnummer: KW 39, 40, 41, 42, 43, 44. Gibt
+   PAS DE « Ja »
+
+n04 · chefin · « den nachtrag von a-9003 geb ich frei aber der urlaub vom piet der bleibt erstmal liegen »
+   WILY : Wily 10:13 Der urlaub vom piet bleibt offen, daran ändere ich nichts. Tippe an, was du meinst, oder sag es. Das andere freigeben Was auf mein Ja wartet
+   PAS DE « Ja »
+
+n05 · chefin · « Neues Ziel fürs erste Quartal: 400.000 Euro Umsatz, verantwortlich ist Cleo. »
+   WILY : Wily 10:13 Ein Ziel gilt in der App für eine Woche. Wie soll ich es eintragen? Tippe an, was du meinst, oder sag es. Für diese Woche Auf meine Liste
+   PAS DE « Ja »
+
+n06 · chefin · « jeden montag früh um sieben will ich wissen welche baustellen die woche zu wenig leut ham »
+   WILY : Dauerauftrag anlegen Entwurf — wartet auf dein Ja Auftrag Welche baustellen die woche zu wenig leut ham? Tag Montag Uhrzeit 07:00 Das passiert nach deinem Ja: Den Dauerauftrag auf deinem Konto anlegen; Wily bereitet zur Zeit vor und wartet jedes Mal auf dein Ja Ja, ausführen Nein
+   (die App selbst : josan_lauf 7)
+   NACH JA : 6 changement(s)
+      smart_dauerauftraege/dau-2026-12-26T09:13:57.397Z-oanyn3.id : — → dau-2026-12-26T09:13:57.397Z-oanyn3
+      smart_dauerauftraege/dau-2026-12-26T09:13:57.397Z-oanyn3.satz : — → Welche baustellen die woche zu wenig leut ham?
+      smart_dauerauftraege/dau-2026-12-26T09:13:57.397Z-oanyn3.profil : — → 00000000-0000-4000-8000-000000045057
+      smart_dauerauftraege/dau-2026-12-26T09:13:57.397Z-oanyn3.rhythmus.uhrzeit : — → 07:00
+      smart_dauerauftraege/dau-2026-12-26T09:13:57.397Z-oanyn3.rhythmus.wochentag : — → 0
+      smart_dauerauftraege/dau-2026-12-26T09:13:57.397Z-oanyn3.erstellt_am : — → 2026-12-26T10:13:57.423+01:00
+   FIL : Dauerauftrag anlegen Dein Auftrag Auftrag Welche baustellen die woche zu wenig leut ham? Tag Montag Uhrzeit 07:00 Ausgeführt. Was geschehen ist: Den Dauerauftrag auf deinem Konto anlegen; Wily bereitet zur Zeit vor und wartet jedes Mal auf dein Ja durchgeführt Rückgängig machen hieße: Den Dauerauftrag beenden Ja, rückgängig machen
+   (die App selbst : josan_lauf 7)
+   RESTE APRÈS RÜCKGÄNGIG : 6 changement(s)
+      smart_dauerauftraege/dau-2026-12-26T09:13:57.397Z-oanyn3.id : — → dau-2026-12-26T09:13:57.397Z-oanyn3
+      smart_dauerauftraege/dau-2026-12-26T09:13:57.397Z-oanyn3.satz : — → Welche baustellen die woche zu wenig leut ham?
+      smart_dauerauftraege/dau-2026-12-26T09:13:57.397Z-oanyn3.profil : — → 00000000-0000-4000-8000-000000045057
+      smart_dauerauftraege/dau-2026-12-26T09:13:57.397Z-oanyn3.rhythmus.uhrzeit : — → 07:00
+      smart_dauerauftraege/dau-2026-12-26T09:13:57.397Z-oanyn3.rhythmus.wochentag : — → 0
+      smart_dauerauftraege/dau-2026-12-26T09:13:57.397Z-oanyn3.erstellt_am : — → 2026-12-26T10:13:57.423+01:00
+   FIL :  Auftrag Welche baustellen die woche zu wenig leut ham? Tag Montag Uhrzeit 07:00 Ausgeführt. Was geschehen ist: Den Dauerauftrag auf deinem Konto anlegen; Wily bereitet zur Zeit vor und wartet jedes Mal auf dein Ja durchgeführt Zurückgenommen. Was geschehen ist: Den Dauerauftrag beenden durchgeführt
+
+n07 · chefin · « wochenbericht letzte woche kurz bitte nur das was schiefgelaufen is »
+   WILY : Wily 10:14 Berichte 2 neu 0 in Bearbeitung Fakten Geschäftsführung: Wochenbericht Leitung (Neu) Qualitätsmanagement: Rundgang Musterstadt (Neu) Quelle: Abteilungsberichte Warum? Zur Quelle Abteilungsberichte öffnen
+   PAS DE « Ja »
+
+n08 · chefin · « schreib allen frohes neues und dass am vierten januar um 6 wieder losgeht »
+   WILY : Nachricht senden Entwurf — wartet auf dein Ja An (7) Arvid Brachfeld, Dario Beispiel, Elif Übungsberg, Enno Sandmark, Joris Fernbach, Piet Entwurf, Sverre Morgental Text Frohes neues und dass am 04.01. um 6 wieder losgeht Wily führt das erst nach deinem Ja aus. Empfänger gefunden: 7 Ohne aktives Konto in der App, bekommt nichts. Bitte selbst anrufen: Alba Testmann, Bruno Probst-Probe, Cleo Musterfeld, Falk Demowski, Gesa Platzhalter, Hanno Scheinbar, Ida Fantasius, Jaro Erfunden, Kira Vorlage, Lasse Attrappe, Linus Tannreich, Mila Modellmann, Nico Versuch, Oda Skizze, Quinn Schablone, Romy Kulisse, Silas Szenario Das passiert nach deinem Ja: Je eine Nachricht an 7 Personen senden Ja, ausführen Nein
+   (die App selbst : josan_lauf 7)
+   NACH JA : 0 changement(s)
+   FIL : lagen, die die erste zurücknimmt Eine zweite Nachricht vorschlagen, die die erste zurücknimmt Eine zweite Nachricht vorschlagen, die die erste zurücknimmt Eine zweite Nachricht vorschlagen, die die erste zurücknimmt Eine zweite Nachricht vorschlagen, die die erste zurücknimmt Eine zweite Nachricht vorschlagen, die die erste zurücknimmt Eine zweite Nachricht vorschlagen, die die erste zurücknimmt Ja, rückgängig machen
+   (die App selbst : josan_lauf 7)
+   RESTE APRÈS RÜCKGÄNGIG : 0 changement(s)
+   FIL : m 04.01. um 6 wieder losgeht“ Bitte nicht mehr beachten: „Frohes neues und dass am 04.01. um 6 wieder losgeht“ Bitte nicht mehr beachten: „Frohes neues und dass am 04.01. um 6 wieder losgeht“ Bitte nicht mehr beachten: „Frohes neues und dass am 04.01. um 6 wieder losgeht“ Ja, zweite Nachricht senden
+
+n09 · chefin · « Ja dann machen wir das so. »
+   WILY : Wily 10:14 Das habe ich als Auftrag verstanden. Es ist noch nichts geändert. Soll ich ihn dir als Aufgabe aufschreiben? Verfeinern Ja, als Aufgabe aufschreiben
+   PAS DE « Ja »
+
+w_einsatzleiter · einsatzleiter · « Wer ist heute krank? »
+   WILY : Wily 10:14 Verstanden Gemeint: wer Zeit: 26.12.2026 Am Samstag, 26. Dezember sind 2 Personen eingeplant und 19 frei. Eingeplant 2 Ida Fantasius 150 SA Übungstal Tunnel · 06:00 – 14:00 Jaro Erfunden 100 SI Übungstal Tunnel · 06:00 – 14:00 Quelle: Wochenplan Frei 19 Alba TestmannArvid BrachfeldBruno Probst-ProbeCleo MusterfeldElif ÜbungsbergEnno SandmarkFalk DemowskiGesa PlatzhalterHanno ScheinbarJoris FernbachKira VorlageLasse Attrappe Alle zeigen (+7) Quelle: Mitarbeiterliste Abwesende 4 Jaro Erfunden Krank beantragt, noch nicht entschieden Dario Beispiel Krank genehmigt Piet Entwurf Krank genehmigt Nico Versuch Urlaub genehmigt Quelle: Abwesenheiten Warum? Zur Quelle Zu beachten Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Jaro Erfunden ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Wochenplan öffnen || Wily 10:14 Verstanden Zeit: 26.12.2026 Samstag, 26.12.2026 2 Personen sind krank gemeldet 1 Krankmeldung wartet noch auf Entscheidung Fakten Piet Entwurf: 23.12.2026 bis 27.12.2026 Dario Beispiel: 25.12.2026 bis 29.12.2
+   PAS DE « Ja »
+
+n10 · einsatzleiter · « warum schlägt der zwilling mir den arvid für testdorf vor der hat doch gar kein büp »
+   WILY : Wily 10:15 Den Grund lese ich hier nicht. Er steht beim Vorschlag selbst, auf „Mein digitaler Zwilling“. Verfeinern Was wartet auf mein Ja? Zwilling öffnen
+   PAS DE « Ja »
+
+n11 · einsatzleiter · « gib dem fuhrpark bescheid ich brauch dienstag zwei autos für probeheim und der bus 5 zählt nich »
+   WILY : Andere Abteilung fragen Entwurf — wartet auf dein Ja An Fuhrpark Frage Ich brauch dienstag zwei autos für probeheim und der bus 5 zählt nich Wily führt das erst nach deinem Ja aus. Das passiert nach deinem Ja: Die Frage an Fuhrpark senden; die Antwort kommt zu dir zurück Ja, ausführen Nein
+   (die App selbst : josan_lauf 7)
+   NACH JA : 7 changement(s)
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.id : — → assistent-relais:einsatzleiter:fuhrpark:1x8baug
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.frage : — → Ich brauch dienstag zwei autos für probeheim und der bus 5 zählt nich
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.runde : — → 1
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.an_profil : — → fuhrpark
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.von_konto : — → 00000000-0000-4000-8000-000000045059
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.von_profil : — → einsatzleiter
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.angelegt_am : — → 2026-12-26T10:15:09.202+01:00
+   FIL : Andere Abteilung fragen Dein Auftrag An Fuhrpark Frage Ich brauch dienstag zwei autos für probeheim und der bus 5 zählt nich Ausgeführt. Was geschehen ist: Die Frage an Fuhrpark senden; die Antwort kommt zu dir zurück durchgeführt Rückgängig machen hieße: Die Frage zurückziehen, solange sie offen ist Ja, rückgängig machen
+   (die App selbst : josan_lauf 7)
+   RESTE APRÈS RÜCKGÄNGIG : 11 changement(s)
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.id : — → assistent-relais:einsatzleiter:fuhrpark:1x8baug
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.frage : — → Ich brauch dienstag zwei autos für probeheim und der bus 5 zählt nich
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.runde : — → 1
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.ausgang : — → zurueckgezogen
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.an_profil : — → fuhrpark
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.von_konto : — → 00000000-0000-4000-8000-000000045059
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.von_profil : — → einsatzleiter
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.angelegt_am : — → 2026-12-26T10:15:09.202+01:00
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.beantwortet_am : — → 2026-12-26T10:15:14.043+01:00
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.beantwortet_von : — → 00000000-0000-4000-8000-000000045059
+      smart_relais/assistent-relais:einsatzleiter:fuhrpark:.zurueckgezogen_am : — → 2026-12-26T10:15:14.043+01:00
+   FIL : Dein Auftrag An Fuhrpark Frage Ich brauch dienstag zwei autos für probeheim und der bus 5 zählt nich Ausgeführt. Was geschehen ist: Die Frage an Fuhrpark senden; die Antwort kommt zu dir zurück durchgeführt Zurückgenommen. Was geschehen ist: Die Frage zurückziehen, solange sie offen ist durchgeführt
+
+n12 · einsatzleiter · « Hat das Lager schon auf meine Anfrage wegen der Warnleuchten reagiert? »
+   WILY : Wily 10:15 Verstanden Material: warnleuchten Warnleuchte (Übung) 12 Stück im Bestand Davon 8 Stück im Lager. Fakten Ausgegeben: 4 Stück Mindestbestand: 8 Stück Quelle: Lager (Bestand, Ausgaben und Rückgaben), gelesen 26.12.2026, 10:15 Uhr Warum? Zur Quelle Bestand eines Artikels öffnen
+   PAS DE « Ja »
+
+n13 · einsatzleiter · « mach ne gruppe übungstal nachtschicht mit enno joris und der elif »
+   WILY : Neue Gruppe anlegen Entwurf — wartet auf dein Ja Name Übungstal nachtschicht Mitglieder du, Elif Übungsberg, Enno Sandmark, Joris Fernbach Wily führt das erst nach deinem Ja aus. Du verwaltest die Gruppe. Löschen lässt sie sich in der App nicht, nur verlassen. Das passiert nach deinem Ja: Die Gruppe „Übungstal nachtschicht“ anlegen Ja, ausführen Nein
+   (die App selbst : josan_lauf 7)
+   NACH JA : 10 changement(s)
+      team_gruppen/4f486842-285d-4203-a5e9-2fcd4a3b0a1c.id : — → 4f486842-285d-4203-a5e9-2fcd4a3b0a1c
+      team_gruppen/4f486842-285d-4203-a5e9-2fcd4a3b0a1c.typ : — → allgemein
+      team_gruppen/4f486842-285d-4203-a5e9-2fcd4a3b0a1c.name : — → Übungstal nachtschicht
+      team_gruppen/4f486842-285d-4203-a5e9-2fcd4a3b0a1c.anfrage : — → 47dea35c-4f9b-4e5a-93fb-ef43d16e05fc
+      team_gruppen/4f486842-285d-4203-a5e9-2fcd4a3b0a1c.erstellt_am : — → 2026-12-26T10:15:29.641+01:00
+      team_gruppen/4f486842-285d-4203-a5e9-2fcd4a3b0a1c.erstellt_von : — → 00000000-0000-4000-8000-000000045059
+      team_gruppen_mitglieder/{"seit":"2026-12-26T10:15:29.641+01:00",.seit : — → 2026-12-26T10:15:29.641+01:00
+      team_gruppen_mitglieder/{"seit":"2026-12-26T10:15:29.641+01:00",.gruppe : — → 4f486842-285d-4203-a5e9-2fcd4a3b0a1c
+      team_gruppen_mitglieder/{"seit":"2026-12-26T10:15:29.641+01:00",.profil : — → 00000000-0000-4000-8000-000000045071
+      team_gruppen_mitglieder/{"seit":"2026-12-26T10:15:29.641+01:00",.verwalter : — → false
+   FIL : Neue Gruppe anlegen Dein Auftrag Name Übungstal nachtschicht Mitglieder du, Elif Übungsberg, Enno Sandmark, Joris Fernbach Du verwaltest die Gruppe. Löschen lässt sie sich in der App nicht, nur verlassen. Ausgeführt. Was geschehen ist: Die Gruppe „Übungstal nachtschicht“ anlegen durchgeführt
+   PAS DE « Rückgängig »
+
+n14 · einsatzleiter · « tagesbericht gestern musterstadt is der schon da oder muss ich wieder hinterherrennen »
+   WILY : Wily 10:15 Verstanden Baustelle: Musterstadt Gbf Zeit: 25.12.2026 Das habe ich nicht sicher verstanden. Meintest du: Wie steht es um Musterstadt Gbf gestern? Wo ist der Treffpunkt in Musterstadt Gbf gestern?
+   PAS DE « Ja »
+
+n15 · einsatzleiter · « Lehn den zweiten Vorschlag vom Autopiloten ab, Begründung: Sverre ist da krank. »
+   WILY : Wily 10:15 Das ist ein Auftrag für die Verwaltung. Es ist noch nichts geändert. Soll ich ihn weitergeben? Verfeinern Ja, an die Verwaltung Als Aufgabe für mich
+   PAS DE « Ja »
+
+w_teamleiter · teamleiter · « Wer ist heute krank? »
+   WILY : Wily 10:15 Verstanden Gemeint: wer Zeit: 26.12.2026 Am Samstag, 26. Dezember sind 2 Personen eingeplant und 19 frei. Eingeplant 2 Ida Fantasius 150 SA Übungstal Tunnel · 06:00 – 14:00 Jaro Erfunden 100 SI Übungstal Tunnel · 06:00 – 14:00 Quelle: Wochenplan Frei 19 Alba TestmannArvid BrachfeldBruno Probst-ProbeCleo MusterfeldElif ÜbungsbergEnno SandmarkFalk DemowskiGesa PlatzhalterHanno ScheinbarJoris FernbachKira VorlageLasse Attrappe Alle zeigen (+7) Quelle: Mitarbeiterliste Abwesende 4 Jaro Erfunden Krank beantragt, noch nicht entschieden Dario Beispiel Krank genehmigt Piet Entwurf Krank genehmigt Nico Versuch Urlaub genehmigt Quelle: Abwesenheiten Warum? Zur Quelle Zu beachten Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Jaro Erfunden ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Wochenplan öffnen || Wily 10:15 Verstanden Zeit: 26.12.2026 Samstag, 26.12.2026 2 Personen sind krank gemeldet 1 Krankmeldung wartet noch auf Entscheidung Fakten Piet Entwurf: 23.12.2026 bis 27.12.2026 Dario Beispiel: 25.12.2026 bis 29.12.2
+   PAS DE « Ja »
+
+n16 · teamleiter · « wily häng des foto vom sverre im teamchat oben an des mit dem zaun »
+   WILY : Wily 10:16 Anheften kann ich die letzte Nachricht im Team, auch ein Foto. Ein älteres Foto heftest du im Chat selbst an. Tippe an, was du meinst, oder sag es. Letzte anheften
+   PAS DE « Ja »
+
+n17 · teamleiter · « bin fertig mit dem ding da kannste abhaken »
+   WILY : Wily 10:16 Welche Aufgabe soll ich abhaken? Tippe an, was du meinst, oder sag es. Meine Aufgaben
+   PAS DE « Ja »
+
+n18 · teamleiter · « schreib in tagesbericht beispielhausen 7 mann bis 16 uhr 30 eine stunde regenpause sonst nix »
+   WILY : Wily 10:16 Den Tagesbericht schreibst du unter „Mein Tagesbericht“. Ich halte dir den Text fest: Tippe an, was du meinst, oder sag es. Als Merksatz
+   PAS DE « Ja »
+
+n19 · teamleiter · « wer hat die nachricht mit dem treffpunkt noch net gelesen »
+   WILY : Wily 10:16 Wer eine Nachricht vom Büro gelesen hat, zeigt die App beim Öffnen der Nachricht, nicht als Liste. Fakten Vom Büro noch nicht gelesen sind Nachrichten von: Enno Sandmark, Alba Testmann, Gesa Platzhalter Quelle: Nachrichten, gelesen 26.12.2026, 10:16 Uhr Zu beachten Ob ein Plan bestätigt ist, weiß ich. Frag mich: „Wer hat seine Schicht noch nicht bestätigt?“ Gelesene Nachrichten öffnen
+   PAS DE « Ja »
+
+n20 · teamleiter · « schrift is viel zu kleen uff meim handy mach ma größer »
+   WILY : Wily 10:16 Falls du damit etwas melden oder ändern wolltest: Es ist noch nichts geändert. Die Schrift ist jetzt größer. Verfeinern Als Aufgabe für mich
+   PAS DE « Ja »
+
+n21 · teamleiter · « Welche Aufgaben habe ich bis Silvester noch offen? »
+   WILY : Wily 10:16 Verstanden Zeit: 31.12.2026 Donnerstag, 31.12.2026: Keine Aufgabe von dir ist fällig. Quelle: Koordination (Aufgaben), gelesen 26.12.2026, 10:16 Uhr Warum? Zur Quelle Zu beachten Termine außerhalb der Aufgaben führt die App nicht. Aufgaben öffnen
+   PAS DE « Ja »
+
+w_verwaltung · verwaltung · « Wer ist heute krank? »
+   WILY : Wily 10:16 Verstanden Gemeint: wer Zeit: 26.12.2026 Am Samstag, 26. Dezember sind 2 Personen eingeplant und 19 frei. Eingeplant 2 Ida Fantasius 150 SA Übungstal Tunnel · 06:00 – 14:00 Jaro Erfunden 100 SI Übungstal Tunnel · 06:00 – 14:00 Quelle: Wochenplan Frei 19 Alba TestmannArvid BrachfeldBruno Probst-ProbeCleo MusterfeldElif ÜbungsbergEnno SandmarkFalk DemowskiGesa PlatzhalterHanno ScheinbarJoris FernbachKira VorlageLasse Attrappe Alle zeigen (+7) Quelle: Mitarbeiterliste Abwesende 4 Jaro Erfunden Krank beantragt, noch nicht entschieden Dario Beispiel Krank genehmigt Piet Entwurf Krank genehmigt Nico Versuch Urlaub genehmigt Quelle: Abwesenheiten Warum? Zur Quelle Zu beachten Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Jaro Erfunden ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Wochenplan öffnen || Wily 10:16 Verstanden Zeit: 26.12.2026 Samstag, 26.12.2026 2 Personen sind krank gemeldet 1 Krankmeldung wartet noch auf Entscheidung Fakten Piet Entwurf: 23.12.2026 bis 27.12.2026 Dario Beispiel: 25.12.2026 bis 29.12.2
+   PAS DE « Ja »
+
+n22 · verwaltung · « Reich bitte die Krankmeldung von Dario an die Lohnabteilung weiter mit dem Hinweis, dass das Original noch fehlt. »
+   WILY : Wily 10:17 Eine Krankmeldung verschicke ich nicht. Den Hinweis dazu kann ich schreiben. Tippe an, was du meinst, oder sag es. Hinweis schreiben
+   PAS DE « Ja »
+
+n23 · verwaltung · « die aufgabe mit der verlängerung von pension probe schieb die aufn achten januar und gib se der alba »
+   WILY : Aufgabe verschieben Entwurf — so nicht möglich Diese Aufgabe ist nicht bei deinen Aufgaben, oder jemand anderes hat ihre Frist gesetzt. || Wily 10:17 Das habe ich als Auftrag verstanden. Es ist noch nichts geändert. Soll ich ihn dir als Aufgabe aufschreiben? Verfeinern Ja, als Aufgabe aufschreiben
+   PAS DE « Ja »
+
+n24 · verwaltung · « ist die entscheidung wegen wohnung modell eigentlich schon gefalln und von wem »
+   WILY : Wily 10:17 Auf die Entscheidungsliste kommt ein Fall von selbst, sobald die App ihn sieht. Ich kann ihn dir so festhalten: Tippe an, was du meinst, oder sag es. Auf meine Liste Entscheidungen zeigen
+   PAS DE « Ja »
+
+n25 · verwaltung · « neuer mann im büro der bruno braucht nen zugang aber löhne soll er nich sehn »
+   WILY : Zur App einladen Entwurf — so nicht möglich Person Bruno Probst-Probe E-Mail fehlt Bei dieser Person steht keine E-Mail. Bitte zuerst in den Stammdaten eintragen.
+   PAS DE « Ja »
+
+n26 · verwaltung · « nimm des wieder raus was ich grad ins ganze team gschriebn hab war für die cleo »
+   WILY : Wily 10:17 Eine eigene Nachricht nimmst du im Chat selbst zurück, für alle.
+   PAS DE « Ja »
+
+n27 · verwaltung · « Abteilungsbericht Verwaltung Dezember als PDF, geht das? »
+   WILY : Wily 10:17 Den Bericht deiner Abteilung schreibe ich für eine Woche, nicht für einen Monat und nicht als PDF. Tippe an, was du meinst, oder sag es. Wochenbericht schreiben
+   PAS DE « Ja »
+
+w_qm · qm · « Wer ist heute krank? »
+   WILY : Wily 10:17 Verstanden Gemeint: wer Zeit: 26.12.2026 Am Samstag, 26. Dezember sind 2 Personen eingeplant und 19 frei. Eingeplant 2 Ida Fantasius 150 SA Übungstal Tunnel · 06:00 – 14:00 Jaro Erfunden 100 SI Übungstal Tunnel · 06:00 – 14:00 Quelle: Wochenplan Frei 19 Alba TestmannArvid BrachfeldBruno Probst-ProbeCleo MusterfeldElif ÜbungsbergEnno SandmarkFalk DemowskiGesa PlatzhalterHanno ScheinbarJoris FernbachKira VorlageLasse Attrappe Alle zeigen (+7) Quelle: Mitarbeiterliste Abwesende 4 Jaro Erfunden Abwesend beantragt, noch nicht entschieden Dario Beispiel Abwesend genehmigt Piet Entwurf Abwesend genehmigt Nico Versuch Abwesend genehmigt Quelle: Abwesenheiten Warum? Zur Quelle Zu beachten Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Jaro Erfunden ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Wochenplan öffnen || Wily 10:17 Verstanden Zeit: 26.12.2026 Samstag, 26.12.2026: Keine Krankmeldung, die dein Profil mit der Art sieht. Quelle: Abwesenheiten (genehmigte und selbst gemeldete), gelesen 26.12.2026, 10:17 Uhr Warum?
+   PAS DE « Ja »
+
+n28 · qm · « wem in der einsatzplanung hab ich die sache mit dem mangel in übungstal übergeben und is da was passiert »
+   WILY : Wily 10:17 Verstanden Baustelle: Übungstal Tunnel Es ist keine Abweichung offen auf Übungstal Tunnel. Quelle: Register der Abweichungen, gelesen 26.12.2026, 10:17 Uhr Abweichungen auf einer Baustelle öffnen || Wily 10:17 Verstanden Baustelle: Übungstal Tunnel Übungstal Tunnel, Heute: 2 Personen arbeiten, 06:00–14:00. Fakten Ida Fantasius (150 SA), Jaro Erfunden (100 SI) Posten: KW 52 (21.12.2026 bis 27.12.2026), ab heute: Alle geplanten Posten sind besetzt. Nächste Schicht: Sonntag, 27.12.2026, 06:00–14:00, 2 Personen Quelle: Wochenplan, Zusagen, Leistungsnachweise und Fahrten, gelesen 26.12.2026, 10:17 Uhr Warum? Zur Quelle Stand einer Baustelle öffnen
+   PAS DE « Ja »
+
+n29 · qm · « mach aus dem beinaheunfall in probeheim drei aufgaben »
+   WILY : Wily 10:18 Was soll getan werden, und von wem? Sag mir jede Aufgabe einzeln. Tippe an, was du meinst, oder sag es. Eine auf meine Liste
+   PAS DE « Ja »
+
+n30 · qm · « Vergleich mir den QM-Wochenbericht von KW 51 mit dem von dieser Woche. »
+   WILY : Wily 10:18 Was soll ich vergleichen? Zum Beispiel: Vergleiche Oktober mit September.
+   PAS DE « Ja »
+
+n31 · qm · « erinner mich bei ablaufenden g25 net erst 4 wochen vorher sondern acht »
+   WILY : Wily 10:18 Bei der G25 stellt Wily nichts um. Die Vorwarnzeit steht unter „Zwilling-Steuerung“.
+   PAS DE « Ja »
+
+n32 · qm · « Darf der Zwilling bei uns in der Qualität Maßnahmen selber schließen oder fragt er vorher? »
+   WILY : Wily 10:18 Was der Zwilling selbst tut, stellt die Geschäftsführung ein. Soll ich nachfragen? Tippe an, was du meinst, oder sag es. Geschäftsführung fragen Was tut er gerade?
+   PAS DE « Ja »
+
+w_lohn · lohn · « Wer ist heute krank? »
+   WILY : Wily 10:18 Verstanden Gemeint: wer Zeit: 26.12.2026 Am Samstag, 26. Dezember sind 2 Personen eingeplant und 19 frei. Eingeplant 2 Ida Fantasius 150 SA Übungstal Tunnel · 06:00 – 14:00 Jaro Erfunden 100 SI Übungstal Tunnel · 06:00 – 14:00 Quelle: Wochenplan Frei 19 Alba TestmannArvid BrachfeldBruno Probst-ProbeCleo MusterfeldElif ÜbungsbergEnno SandmarkFalk DemowskiGesa PlatzhalterHanno ScheinbarJoris FernbachKira VorlageLasse Attrappe Alle zeigen (+7) Quelle: Mitarbeiterliste Abwesende 4 Jaro Erfunden Krank beantragt, noch nicht entschieden Dario Beispiel Krank genehmigt Piet Entwurf Krank genehmigt Nico Versuch Urlaub genehmigt Quelle: Abwesenheiten Warum? Zur Quelle Zu beachten Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Jaro Erfunden ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Wochenplan öffnen || Wily 10:18 Verstanden Zeit: 26.12.2026 Samstag, 26.12.2026 2 Personen sind krank gemeldet 1 Krankmeldung wartet noch auf Entscheidung Fakten Piet Entwurf: 23.12.2026 bis 27.12.2026 Dario Beispiel: 25.12.2026 bis 29.12.2
+   PAS DE « Ja »
+
+n33 · lohn · « die einsatzleitung soll mir endlich die stunden vom joris für donnerstag bestätigen sonst krieg ich den dezember net zu »
+   WILY : Andere Abteilung fragen Entwurf — wartet auf dein Ja An Einsatzleitung Frage Bitte die stunden vom joris für donnerstag bestätigen, sonst krieg ich den dezember net zu Wily führt das erst nach deinem Ja aus. Das passiert nach deinem Ja: Die Frage an Einsatzleitung senden; die Antwort kommt zu dir zurück Ja, ausführen Nein
+   (die App selbst : josan_lauf 7)
+   NACH JA : 7 changement(s)
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.id : — → assistent-relais:lohn:einsatzleiter:mstgtt
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.frage : — → Bitte die stunden vom joris für donnerstag bestätigen, sonst krieg ich den dezember net zu
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.runde : — → 1
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.an_profil : — → einsatzleiter
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.von_konto : — → 00000000-0000-4000-8000-000000045064
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.von_profil : — → lohn
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.angelegt_am : — → 2026-12-26T10:18:45.828+01:00
+   FIL : Andere Abteilung fragen Dein Auftrag An Einsatzleitung Frage Bitte die stunden vom joris für donnerstag bestätigen, sonst krieg ich den dezember net zu Ausgeführt. Was geschehen ist: Die Frage an Einsatzleitung senden; die Antwort kommt zu dir zurück durchgeführt Rückgängig machen hieße: Die Frage zurückziehen, solange sie offen ist Ja, rückgängig machen
+   (die App selbst : josan_lauf 7)
+   RESTE APRÈS RÜCKGÄNGIG : 11 changement(s)
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.id : — → assistent-relais:lohn:einsatzleiter:mstgtt
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.frage : — → Bitte die stunden vom joris für donnerstag bestätigen, sonst krieg ich den dezember net zu
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.runde : — → 1
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.ausgang : — → zurueckgezogen
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.an_profil : — → einsatzleiter
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.von_konto : — → 00000000-0000-4000-8000-000000045064
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.von_profil : — → lohn
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.angelegt_am : — → 2026-12-26T10:18:45.828+01:00
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.beantwortet_am : — → 2026-12-26T10:18:52.279+01:00
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.beantwortet_von : — → 00000000-0000-4000-8000-000000045064
+      smart_relais/assistent-relais:lohn:einsatzleiter:mstg.zurueckgezogen_am : — → 2026-12-26T10:18:52.279+01:00
+   FIL : age Bitte die stunden vom joris für donnerstag bestätigen, sonst krieg ich den dezember net zu Ausgeführt. Was geschehen ist: Die Frage an Einsatzleitung senden; die Antwort kommt zu dir zurück durchgeführt Zurückgenommen. Was geschehen ist: Die Frage zurückziehen, solange sie offen ist durchgeführt
+
+n34 · lohn · « kann der teamleiter eigentlich die stundensätze sehn oder nur ich »
+   WILY : Wily 10:19 Was eine Rolle sehen darf, zeigt die Geschäftsführung oder die Einsatzleitung. Soll ich nachfragen? Tippe an, was du meinst, oder sag es. Geschäftsführung fragen
+   PAS DE « Ja »
+
+n35 · lohn · « autopilot aus bei vorschüssen sofort »
+   WILY : Wily 10:19 Den Zwilling stellt die Geschäftsführung um. Soll ich es ihr sagen? Tippe an, was du meinst, oder sag es. Geschäftsführung fragen
+   PAS DE « Ja »
+
+n36 · lohn · « hab ich die aufgabe mit den nachtzulagen schon jemand gegeben oder hängt die noch bei mir »
+   WILY : Wily 10:19 Für dich offen 10 Entscheidungen Davon 2 überfällig. Fakten Schichttausch offen · überfällig seit 25.12. Eine Maßnahme zu einer Abweichung ist überfällig · überfällig seit 23.12. Tankbeleg fehlt noch Neue Tankanfrage Eine Abweichung ist noch nicht bewertet Eine Abweichung ist noch nicht bewertet Bestätigung noch offen Nachweise des Ersatzes prüfen (Führerschein, Schulungen) · Frist 28.12. Auffälligkeit in einem Dokument Auffälligkeit in einem Dokument Quelle: Für dich offen Warum? Zur Quelle Zu beachten Punkte zu Lohn und Abwesenheit stehen nur auf ihrem eigenen Bildschirm. Für dich offen öffnen Aufgabe zuweisen
+   PAS DE « Ja »
+
+w_fuhrpark · fuhrpark · « Wer ist heute krank? »
+   WILY : Wily 10:19 Verstanden Gemeint: wer Zeit: 26.12.2026 Am Samstag, 26. Dezember sind 2 Personen eingeplant und 19 frei. Eingeplant 2 Ida Fantasius 150 SA Übungstal Tunnel · 06:00 – 14:00 Jaro Erfunden 100 SI Übungstal Tunnel · 06:00 – 14:00 Quelle: Wochenplan Frei 19 Alba TestmannArvid BrachfeldBruno Probst-ProbeCleo MusterfeldElif ÜbungsbergEnno SandmarkFalk DemowskiGesa PlatzhalterHanno ScheinbarJoris FernbachKira VorlageLasse Attrappe Alle zeigen (+7) Quelle: Mitarbeiterliste Abwesende 4 Jaro Erfunden Abwesend beantragt, noch nicht entschieden Dario Beispiel Abwesend genehmigt Piet Entwurf Abwesend genehmigt Nico Versuch Abwesend genehmigt Quelle: Abwesenheiten Warum? Zur Quelle Zu beachten Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Jaro Erfunden ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Wochenplan öffnen || Wily 10:19 Verstanden Zeit: 26.12.2026 „Abwesenheiten“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Unterkunf
+   PAS DE « Ja »
+
+n37 · fuhrpark · « bus 5 kommt dienstag ausser werkstatt sag der einsatzplanung die können ihn ab mittwoch wieder nehmen »
+   WILY : Andere Abteilung fragen Entwurf — wartet auf dein Ja An Einsatzleitung Frage Bus 5 kommt dienstag ausser werkstatt. Die können ihn ab mittwoch wieder nehmen Wily führt das erst nach deinem Ja aus. Das passiert nach deinem Ja: Die Frage an Einsatzleitung senden; die Antwort kommt zu dir zurück Ja, ausführen Nein
+   (die App selbst : josan_lauf 7)
+   NACH JA : 7 changement(s)
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.id : — → assistent-relais:fuhrpark:einsatzleiter:1j6mbg5
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.frage : — → Bus 5 kommt dienstag ausser werkstatt. Die können ihn ab mittwoch wieder nehmen
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.runde : — → 1
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.an_profil : — → einsatzleiter
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.von_konto : — → 00000000-0000-4000-8000-000000045062
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.von_profil : — → fuhrpark
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.angelegt_am : — → 2026-12-26T10:19:44.409+01:00
+   FIL : Andere Abteilung fragen Dein Auftrag An Einsatzleitung Frage Bus 5 kommt dienstag ausser werkstatt. Die können ihn ab mittwoch wieder nehmen Ausgeführt. Was geschehen ist: Die Frage an Einsatzleitung senden; die Antwort kommt zu dir zurück durchgeführt Rückgängig machen hieße: Die Frage zurückziehen, solange sie offen ist Ja, rückgängig machen
+   (die App selbst : josan_lauf 7)
+   RESTE APRÈS RÜCKGÄNGIG : 11 changement(s)
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.id : — → assistent-relais:fuhrpark:einsatzleiter:1j6mbg5
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.frage : — → Bus 5 kommt dienstag ausser werkstatt. Die können ihn ab mittwoch wieder nehmen
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.runde : — → 1
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.ausgang : — → zurueckgezogen
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.an_profil : — → einsatzleiter
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.von_konto : — → 00000000-0000-4000-8000-000000045062
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.von_profil : — → fuhrpark
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.angelegt_am : — → 2026-12-26T10:19:44.409+01:00
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.beantwortet_am : — → 2026-12-26T10:19:49.606+01:00
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.beantwortet_von : — → 00000000-0000-4000-8000-000000045062
+      smart_relais/assistent-relais:fuhrpark:einsatzleiter:.zurueckgezogen_am : — → 2026-12-26T10:19:49.606+01:00
+   FIL : zleitung Frage Bus 5 kommt dienstag ausser werkstatt. Die können ihn ab mittwoch wieder nehmen Ausgeführt. Was geschehen ist: Die Frage an Einsatzleitung senden; die Antwort kommt zu dir zurück durchgeführt Zurückgenommen. Was geschehen ist: Die Frage zurückziehen, solange sie offen ist durchgeführt
+
+n38 · fuhrpark · « tüv kombi 3 aufgabe für mich un zwee tage vorher erinnern »
+   WILY : Dich erinnern Es fehlt noch etwas Es fehlt ein Tag oder eine Zeit. Montag, 28.12. Dienstag, 29.12. Mittwoch, 30.12. Donnerstag, 31.12.
+   PAS DE « Ja »
+
+n39 · fuhrpark · « Was stand im letzten Fuhrparkbericht zu den Tankkosten? »
+   WILY : Wily 10:20 Diese Antwort sagt nichts zu „Tanken“. Fakten 8 Fahrzeuge im Fuhrpark (7 verfügbar, 1 Werkstatt). Quelle: Fahrzeuge Fakten XX-UE 100 · Kastenwagen 1 (Übung) — verfügbar — Enno Sandmark XX-UE 101 · Kastenwagen 2 (Übung) — verfügbar — Linus Tannreich XX-UE 102 · Kombi 3 (Übung) — verfügbar — Arvid Brachfeld XX-UE 103 · Kombi 4 (Übung) — verfügbar — niemand zugeordnet XX-UE 104 · Bus 5 (Übung) — Werkstatt — niemand zugeordnet XX-UE 105 · Bus 6 (Übung) — verfügbar — Sverre Morgental XX-UE 106 · Kleinwagen 7 (Übung) — verfügbar — Dario Beispiel XX-UE 107 · Kleinwagen 8 (Übung) — verfügbar — niemand zugeordnet Quelle: Fahrzeuge Warum? Zur Quelle Fahrzeuge öffnen
+   PAS DE « Ja »
+
+n40 · fuhrpark · « schick das bild »
+   WILY : Nachricht senden Es fehlt noch etwas Wily führt das erst nach deinem Ja aus. Empfänger unbekannt: niemand bekäme die Nachricht. Alba Testmann Arvid Brachfeld Bruno Probst-Probe Cleo Musterfeld Das passiert nach deinem Ja: Die Nachricht in der Sprache der Empfänger senden, gelesen auf « abgerechnet als » Nein
+   PAS DE « Ja »
+
+n41 · fuhrpark · « der zwilling hat kleinwagen 7 umgebucht mach das rückgängig und sag mir wieso »
+   WILY : Wily 10:20 Zurücknehmen geht bei jedem Schritt einzeln, dort steht auch der Grund. Ich zeige dir zuerst, was er gemacht hat. Zu beachten Noch nicht gemacht: „sag mir wieso“. Sag es bitte danach noch einmal für sich. Tippe an, was du meinst, oder sag es. Was hat er gemacht?
+   PAS DE « Ja »
+
+w_material · material · « Wer ist heute krank? »
+   WILY : Wily 10:20 Verstanden Gemeint: wer Zeit: 26.12.2026 Am Samstag, 26. Dezember sind 2 Personen eingeplant und 19 frei. Eingeplant 2 Ida Fantasius 150 SA Übungstal Tunnel · 06:00 – 14:00 Jaro Erfunden 100 SI Übungstal Tunnel · 06:00 – 14:00 Quelle: Wochenplan Frei 19 Alba TestmannArvid BrachfeldBruno Probst-ProbeCleo MusterfeldElif ÜbungsbergEnno SandmarkFalk DemowskiGesa PlatzhalterHanno ScheinbarJoris FernbachKira VorlageLasse Attrappe Alle zeigen (+7) Quelle: Mitarbeiterliste Abwesende 4 Jaro Erfunden Abwesend beantragt, noch nicht entschieden Dario Beispiel Abwesend genehmigt Piet Entwurf Abwesend genehmigt Nico Versuch Abwesend genehmigt Quelle: Abwesenheiten Warum? Zur Quelle Zu beachten Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Jaro Erfunden ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Wochenplan öffnen || Wily 10:20 Verstanden Zeit: 26.12.2026 „Abwesenheiten“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Unterkunf
+   PAS DE « Ja »
+
+n42 · material · « einkauf sagt der bagger geht am 30. zurück weiß die baustelle das überhaupt »
+   WILY : Wily 10:20 Verstanden Zeit: 30.12.2026 Das habe ich als Auftrag verstanden. Es ist noch nichts geändert. Dazu steht in der App: Ein gemietetes Gerät „Bagger“ ist nicht eingetragen. Soll ich ihn dir als Aufgabe aufschreiben? Verfeinern Ja, als Aufgabe aufschreiben
+   PAS DE « Ja »
+
+n43 · material · « Leg eine wiederkehrende Aufgabe an: jeden letzten Freitag im Monat Inventur der Handlampen. »
+   WILY : Aufgabe zuweisen Es fehlt noch etwas Es fehlt die Abteilung oder die Person, oder es sind zwei genannt. Einsatzleitung Verwaltung Lohnbuchhaltung Nein
+   PAS DE « Ja »
+
+n44 · material · « was hat der linus wegen den gittern geschrieben letzte woche irgendwann »
+   WILY : Wily 10:20 Verstanden Person: Linus Tannreich Zeit: KW 51 Linus Tannreich hat 1 Position Material. Fakten Linus Tannreich: 4 Stück Warnleuchte (Übung), Beispielhausen Bf Quelle: Lager (Ausgaben und Rückgaben), gelesen 26.12.2026, 10:20 Uhr Warum? Zur Quelle Wer hat das Gerät öffnen
+   PAS DE « Ja »
+
+n45 · material · « über 500 euro muss das doch zur chefin oder darf ich die rottenwarngeräte selber bestellen »
+   WILY : Wily 10:20 Diese Regel finde ich hier nicht. Soll ich die Geschäftsführung fragen? Tippe an, was du meinst, oder sag es. Geschäftsführung fragen
+   PAS DE « Ja »
+
+w_master · master · « Wer ist heute krank? »
+   WILY : Wily 10:21 Verstanden Gemeint: wer Zeit: 26.12.2026 Am Samstag, 26. Dezember sind 2 Personen eingeplant und 19 frei. Eingeplant 2 Ida Fantasius 150 SA Übungstal Tunnel · 06:00 – 14:00 Jaro Erfunden 100 SI Übungstal Tunnel · 06:00 – 14:00 Quelle: Wochenplan Frei 19 Alba TestmannArvid BrachfeldBruno Probst-ProbeCleo MusterfeldElif ÜbungsbergEnno SandmarkFalk DemowskiGesa PlatzhalterHanno ScheinbarJoris FernbachKira VorlageLasse Attrappe Alle zeigen (+7) Quelle: Mitarbeiterliste Abwesende 4 Jaro Erfunden Krank beantragt, noch nicht entschieden Dario Beispiel Krank genehmigt Piet Entwurf Krank genehmigt Nico Versuch Urlaub genehmigt Quelle: Abwesenheiten Warum? Zur Quelle Zu beachten Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Jaro Erfunden ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Wochenplan öffnen || Wily 10:21 Verstanden Zeit: 26.12.2026 Samstag, 26.12.2026 2 Personen sind krank gemeldet 1 Krankmeldung wartet noch auf Entscheidung Fakten Piet Entwurf: 23.12.2026 bis 27.12.2026 Dario Beispiel: 25.12.2026 bis 29.12.2
+   PAS DE « Ja »
+
+n46 · master · « setz dem piet sein passwort zurück der kommt seit heut früh nich rein »
+   WILY : Wily 10:21 Da bin ich nicht sicher. Es ist nichts passiert. „heute“ finde ich in „Neues Passwort“ nicht wieder. Was soll ich tun? Verfeinern Als Aufgabe an Verwaltung
+   PAS DE « Ja »
+
+n47 · master · « Wer hat alles Administratorrechte? »
+   WILY : Wily 10:21 1 Konto hat das Profil Administrator Fakten p-rolle-master Quelle: Konten (Administration) und Stammdaten, gelesen 26.12.2026, 10:21 Uhr Warum? Zur Quelle Konten und Anmeldung öffnen
+   PAS DE « Ja »
+
+n48 · master · « nimm der alba die rechte weg »
+   WILY : Wily 10:21 Das habe ich nicht geändert: Einzelne Rechte stellst du unter „Konto“ um. Eine ganze Rolle geben oder nehmen kann ich. Sag zum Beispiel: Nimm Max Muster die Rolle Fuhrpark Konto öffnen
+   PAS DE « Ja »
+
+n49 · master · « Auf welcher Stufe steht der Zwilling gerade in jeder Abteilung? »
+   WILY : Wily 10:21 Diese Stufen gelten jetzt. Fakten Planung: „Er macht es, du kannst widersprechen“ Mitarbeiter & Baustelle: „Er macht es, du kannst widersprechen“ Ressourcen: „Er macht es, du kannst widersprechen“ Leistungsnachweise: „Er macht es, du kannst widersprechen“ Geld: „Er macht es, du kannst widersprechen“ Verwaltung: „Er macht es, du kannst widersprechen“ Kommunikation: „Er macht es, du kannst widersprechen“ Projekte: Schlägt 9 von 45 vor Abläufe: „Er macht es, du kannst widersprechen“ Bewertung: Macht 1 von 11 allein, fragt dich bei 1 Lohn: Er meldet hier nur Quelle: Zwilling-Steuerung (Stufen und letzte Umstellungen), gelesen 26.12.2026, 10:21 Uhr Warum? Zur Quelle Zu beachten Eine Stufe ändere ich nie auf einen Satz hin. Das machst du dort selbst. Stufen des Zwillings öffnen
+   PAS DE « Ja »
+
+n50 · master · « abteilungsberichte sollen ab januar automatisch freitags um 15 uhr an die chefin raus »
+   WILY : Wily 10:21 Ein Dauerauftrag meldet sich nur bei dir. An andere verschickt er nichts. Tippe an, was du meinst, oder sag es. An mich
+   PAS DE « Ja »
