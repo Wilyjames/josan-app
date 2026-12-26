@@ -8,9 +8,11 @@ const knopf = (h, sel) => () => h.p().locator(sel).first().click({ timeout: 6000
 const mitText = (h, w) => () => h.p().locator("button:visible").filter({ hasText: w }).first().click({ timeout: 6000 });
 /** das Feld gleich nach einem Knopf (die Blätter des Büros sind keine Dialoge) */
 const vor = (h, w, art, n = 1) => h.p().locator("button:visible").filter({ hasText: w }).first().locator(`xpath=preceding::${art}[not(@type='file')][${n}]`);
-// jeder Lauf nimmt eine Schicht weg, und die erfundene Woche hat nur fünf : vor jedem Lauf steht sie wieder wie am Anfang (für --mal 20)
-let anfang = null;
-const wocheFrisch = async (b) => { const K = "state:durchfuehrung", r = (await b.db.query("select value w from public.app_state where key=$1", [K])).rows[0]; if (anfang === null) { anfang = r ? r.w : ""; return; } if (r && anfang) await b.db.query("update public.app_state set value = $2, version = version + 1 where key = $1", [K, anfang]); };
+// jeder Lauf nimmt eine Schicht weg, und die erfundene Woche hat nur fünf : vor jedem Lauf steht sie wieder wie am Anfang (für --mal 20), mit ihrer Note
+// (die Note gilt einmal je Schicht : bliebe die alte stehen, käme zu Recht keine neue)
+const anfang = new Map();
+const wocheFrisch = async (b) => { for (const K of ["state:durchfuehrung", "state:notation"]) { const r = (await b.db.query("select value w from public.app_state where key=$1", [K])).rows[0];
+  if (!anfang.has(K)) anfang.set(K, r ? r.w : K === "state:notation" ? '{"bewertungEreignisse":[]}' : "{}"); else if (r) await b.db.query("update public.app_state set value = $2, version = version + 1 where key = $1", [K, anfang.get(K)]); } };
 export const gesten = [
   { name: "teamchat", ort: "/showroom", bereit: async (h) => { await auf(h, "/showroom"); const f = h.p().locator("#text"); await f.fill(h.wort); return async () => { if (!(await f.inputValue())) throw new Error("leer"); await f.press("Enter"); }; } },
   { name: "abwesenheit", ort: "/antr", bereit: async (h) => { await auf(h, "/antr", "Abwesenheit erfassen"); await waehle(h, "— Mitarbeiter —", 1 + h.i % 12); const w = /☎ Erfassen/; await vor(h, w, "input", 1).fill(h.wort); await vor(h, w, "input", 3).fill(tag(90 + h.i * 4)); await vor(h, w, "input", 2).fill(tag(91 + h.i * 4)); return mitText(h, w); } },

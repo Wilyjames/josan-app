@@ -1,6 +1,6 @@
 // ============================================================
 //  Z3 · 26.12.2026 (netz:nicht_warten_1226) — LA SUITE D'UN « NICHT DURCHGEFÜHRT » NE SE PERD PAS.
-//  Mesuré (tunnel, app fermée après 4 s) : le constat et sa cloche arrivaient, la note du Mitarbeiter et sa ligne du Verlauf jamais. Cette suite relit d'abord sa
+//  Lu, puis prouvé en essai unitaire (pas vu au banc) : tunnel, app fermée, le constat arrivait, la note du Mitarbeiter non. Cette suite relit d'abord sa
 //  propre liste ; un appareil qui ne l'a jamais lue doit attendre le serveur (on n'écrit jamais une liste vide par-dessus), et l'app fermée pendant ce temps, plus
 //  personne ne la reprenait. Même risque pour la Krankmeldung ouverte par « Krank gemeldet » et pour « Fahrer fehlt ».
 //  Ici (lib/warteliste.js) : rangée dès que le constat est posé, faite à sa place habituelle, retirée quand elle est finie, reprise à la prochaine ouverture.

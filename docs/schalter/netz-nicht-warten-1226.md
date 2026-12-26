@@ -52,7 +52,7 @@
 - Arbeitsunfall : la déclaration est sur l'appareil AVANT l'envoi (et avant sa photo) ; sans réponse au bout de 3 s l'écran le dit et l'envoi continue, une seule déclaration, une cloche par poste. Avant : 30 s « Wird gesendet … », et l'accident perdu si l'app était fermée.
 - Arbeitsunfall avec photo : la déclaration gardée nomme déjà sa photo. Avant (mesuré, téléphone éteint pendant l'envoi) : la photo arrivait seule, sans déclaration, donc hors de la protection du Verbandbuch.
 - « Nicht durchgeführt » dans un tunnel : seule une vraie réponse du réseau lève le silence constaté. Avant (mesuré, 2 fois sur 6) : une réponse de l'appareil un peu lente suffisait, la lecture suivante attendait de nouveau 30 s, et l'app fermée, le constat n'était nulle part.
-- La suite d'un « Nicht durchgeführt » (note, Krankmeldung, conducteur manquant) est rangée sur l'appareil dès que le constat est posé, et reprise à la prochaine ouverture ; rien ne se fait si le constat a été retiré entre-temps.
+- La suite d'un « Nicht durchgeführt » (note, Krankmeldung, conducteur manquant) est rangée sur l'appareil dès que le constat est posé, et reprise à la prochaine ouverture ; rien ne se fait si le constat a été retiré entre-temps. Prouvé en essai unitaire (appareil qui n'a jamais lu la liste des notes) ; pas vu au banc.
 - Le réseau revient : la cloche gardée part tout de suite (avant : une pause de 30 à 60 s la retenait).
 
 ## Ce que la clé ne change pas
