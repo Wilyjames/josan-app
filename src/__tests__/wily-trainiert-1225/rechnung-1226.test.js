@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const K = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => K, schalterAn: (k) => K[k] === "an" }));
 import * as leser from "../../lib/assistent/trainiert/leser1225.js"; import { planFrage } from "../../lib/assistent/planFrage1225.js"; import { planFrageAus } from "../../lib/assistent/wissen/fragen/leser/planFrage1225.js";
 import { maAnWen, tagDerWoche } from "../../modules/assistent/voll1224/maAnWen1226.js"; import { qmOrdre } from "../../modules/assistent/voll1224/qmOrdre1225.js"; import { passt } from "../../modules/assistent/trainiertWache1225.js";
+import { fremdesWort } from "../../modules/assistent/voll1224/fremdWort1225.js"; import { schriftdeutsch } from "../../modules/assistent/voll1224/klartextWorte.js";
 const { gegenprobe, leserSetzen } = await import("../../modules/assistent/trainiert1225.js");
 const W = { personen: ["Dario Beispiel", "Piet Entwurf"], baustellen: ["Modellingen Hbf", "Testdorf BÜ"], kunden: [] }, jetzt = new Date("2026-12-24T09:00:00+01:00"), namen = ["Linus Tannreich", "Bruno Probst", "Bruno Muster", "Piet Entwurf"];
 beforeEach(() => { K["josan:wily_trainiert_1225"] = "an"; });
@@ -41,4 +42,9 @@ describe("was die alten Gewichte noch konnten", () => {
     expect(r && r.satz).toMatch(/^Erfasse eine Abweichung in Testdorf BÜ am 22\.12\.2026: Beschwerde von Kunde Eins, Posten war am handy/);
   });
   it("Nachweise zur Rechnung geben mahnt niemanden", () => { const x = { id: "g:ln", art: "auftrag", sicher: 0.55, satz: "Mahne die fehlenden Leistungsnachweise an" }; expect(passt(x, "gib die nachweise probeheim november rüber an die rechnung")).toBe("knopf"); expect(passt(x, "mahn die nachweise probeheim november an")).toBe("ja"); });
+});
+describe("« Zu … finde ich in der App nichts » nur für eine Sache, die es nicht gibt", () => {
+  const f = (s) => fremdesWort(s, ["Piet Entwurf"], schriftdeutsch(s, jetzt));
+  for (const s of ["Wohin muss Cleo am Neujahrstag?", "nachtdienst am sonntag, wen hammer da", "Wo legen wir in der ersten Januarwoche los", "wer is sonnabend nich verplant", "welcher tag is am vollsten mit leut", "wo hab i den piet am dienstag hingsteckt", "nich jeschriebene rechnungen", "was hemmer für Lohnkoschda gheet", "warum wurde LN-217 nicht anerkannt"]) it(s, () => { expect(f(s)).toBe(""); });
+  for (const [s, w] of [["wo liegt das Logbuch", "Logbuch"], ["wann kommt der schornsteinfeger", "schornsteinfeger"], ["putzdienst haus übungsblick wer", "putzdienst"], ["wer hat die Photovoltaik bestellt", "Photovoltaik"]]) it(s, () => { expect(f(s)).toBe(w); });
 });
