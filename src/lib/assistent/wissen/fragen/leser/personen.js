@@ -10,7 +10,7 @@ import { funktionsLabel } from "../../../../funktionen.js";
 import { ding, satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, zaehlen, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit, leerImFeld } from "../werkzeug.js";
 import { BUERO_PROFILE } from "../../szenario.js"; import { darfKrankZahl } from "./mehrLohn.js"; import { berlinTag } from "../../../../dates.js";
 import { istBuero } from "../../../../einsatzbereich.js";
-import { kontaktVon } from "./alltag.js"; import { freieNachweise } from "./nachweise1224.js";
+import { kontaktVon } from "./alltag.js"; import { freieNachweise, KEIN_SCHEIN, NUR_SCHEINE } from "./nachweise1224.js";
 import { vorsorge, standUrlaub, psaBestand } from "./verwaltung1224.js"; import { gleicherName } from "../../../../format.js";
 import { gesperrte, gruendeFuer, nurAls } from "../../planbar1224.js"; import { scheineZwischen } from "../../../../../modules/verwaltung/scheineEnde1224.js";
 
@@ -23,10 +23,7 @@ function frist(x) {
   if (z.genannt) { const p = zeitraum(x.f); return { ...p, wort: p.art === "monat" ? `im ${p.wort}` : p.art === "tag" ? `am ${p.wort}` : p.art === "woche" ? `in der ${p.wort}` : p.wort }; }
   return { von: x.heute, bis: plusTage(x.heute, 30), wort: "in den nächsten 30 Tagen" };
 }
-/** Die Einsatzleitung plant mit den Scheinen und sieht genau sie (dieselbe Liste wie die Zeile in der Lage, COORD 24.12., 22:06), kein anderes Dokument. */
-const NUR_SCHEINE = ["einsatzleiter"];
-/** « Scheine » sind kein Vertrag, kein Aufenthaltstitel und keine Quittung (Z3 24.12). */
-const KEIN_SCHEIN = new Set(["vertrag", "aufenthalt_arbeit", "psa_quittung", "sonstiges"]), fragtSchein = (x) => NUR_SCHEINE.includes(x.drole) || /\bschein(?:e|en|s)?\b/iu.test(x.f.text || "");
+const fragtSchein = (x) => NUR_SCHEINE.includes(x.drole) || /\bschein(?:e|en|s)?\b/iu.test(x.f.text || "");
 const sperren = (x) => gesperrte(x.q.verwaltung, aktive(x), x.jetzt, x.sd.einstellungen || null);
 const OFFEN = (n) => (n ? { grenze: `${nachweiseOffenText()}.` } : {});
 /** Les motifs que CE profil peut lire : la pièce médicale par son nom seulement avec le droit, sinon « Pflichtnachweis » (wissen/planbar1224.js). */

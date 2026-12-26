@@ -21,7 +21,7 @@ import { gleicherName } from "../../../../format.js"; import { datevPnrPrueflist
 import { darfLohnGeld } from "./lohnGeld.js"; import { LOHN_PRUEF_REGELN_STANDARD } from "../../../../../modules/lohn/pruefassistent.js";
 import { satz, zahlWort, zeitraum, wochenIn, wochenUm, plusTage, schichtenIn, inZeit, istOrt, istPerson, datum, tagWort, monatWort, txt, liste, einmal, aktive, stunden, rueckfrage, zeitpunkt, ding, tagDing } from "../werkzeug.js";
 
-const MONAT = { view: "lohnmonat" }, LOHNZ = { view: "lohn" }, AUTO = { view: "lohnauto" };
+const MONAT = { view: "lohnmonat" }, LOHNZ = { view: "lohn" }, AUTO = { view: "lohnauto" }, LOHN_AUTO = { view: "lohnauto" };
 const vormonat = (mk) => { const [j, m] = mk.split("-").map(Number); return m === 1 ? `${j - 1}-12` : `${j}-${String(m - 1).padStart(2, "0")}`; };
 const imMonat = (iso, mk) => txt(iso).slice(0, 7) === mk;
 const zu = (P, mk) => txt((P.abschluss[mk] || {}).status) === "geschlossen";
@@ -57,7 +57,7 @@ const satzText = (n) => `${zahlWort(n, "Schicht hat", "Schichten haben")} keinen
 const grenzeGeld = (n) => (n == null ? `Ob Stundensätze fehlen, ist hier nicht geprüft. ${OHNE_GELD}` : OHNE_GELD);
 const leer = (L) => satz(`${L.wort}: Im geladenen Plan steht keine Schicht. Ob der Monat fertig ist, kann ich so nicht sagen.`, [], { ziel: MONAT });
 /** Les Zeitbefunde des Schichten d'une période, comme l'écran : une journée passée, avec du monde sur place. */
-export const befunde = (x, z, beendet = (zb) => zb.tag < x.heute) => { const P = x.q.lohnPruefung; return wochenIn(x, z).flatMap((week) => zeitbefundAus({ anwesen: P.anwesen, ist: P.ist, durchfuehrung: P.durchfuehrung, antraege: x.q.antraege, conf: P.conf2, week, zusatz: P.zeitbefunde }))
+export const befunde = (x, z, beendet = (zb) => zb.tag < x.heute) => { const P = x.q.lohnPruefung || x.q.istPruefung; return wochenIn(x, z).flatMap((week) => zeitbefundAus({ anwesen: P.anwesen, ist: P.ist, durchfuehrung: P.durchfuehrung, antraege: x.q.antraege, conf: P.conf2, week, zusatz: P.zeitbefunde }))
   .filter((zb) => zb.plan && inZeit(zb.tag, z) && beendet(zb) && !niemandVorOrt(zb.plan.status) && istOrt(x, zb.plan.baustelle) && istPerson(x, zb.person && zb.person.name, zb.person && zb.person.maId)); };
 const name = (zb) => txt(zb.person && zb.person.name);
 /** Pendant le mois, la chaîne compte « bis gestern » ; Josan compte le mois entier, et le dit. */
@@ -108,8 +108,9 @@ export const LOHN = {
     },
   },
   "lohn-f4": {
-    titel: "Fehlende Ist-Zeiten", quelle: "Zeiterfassung (Ist-Zeiten der Schichten)", braucht: ["plan", "stammdaten", ...PRUEF],
+    titel: "Fehlende Ist-Zeiten", quelle: "Zeiterfassung (Ist-Zeiten der Schichten)", braucht: ["plan", "stammdaten", ...PRUEF], ansichtFrei: ["einsatzleiter"], brauchtFuer: { einsatzleiter: ["plan", "stammdaten", "istPruefung", "antraege"] }, quelleFuer: { einsatzleiter: "Durchführung (Ist-Zeiten der Schichten)" },   // Z0 26.12 (COORD) : die Einsatzleitung sieht die Ist-Zeiten ihrer Schichten unter « Durchführung » ; kein Lohn, keine Klärung
     leser(x) {
+      const AUTO = x.drole === "einsatzleiter" ? { view: "durchfuehrung" } : LOHN_AUTO;
       const z = zeitraum(x.f, "monat"), l = befunde(x, z, (zb) => schichtBeendet(zb.tag, zb.plan.von, zb.plan.bis, x.jetzt.getTime())).map((zb) => ({ zb, s: istStand(zb) })).sort((a, b) => a.zb.tag.localeCompare(b.zb.tag)), fehlt = l.filter((e) => e.s === "fehlt"), offen = l.filter((e) => e.s === "entscheiden");
       if (!l.length) return satz(`${z.wort}: Es gibt noch keine beendete Schicht im geladenen Plan.`, [], { ziel: AUTO });
       const wer = einmal(fehlt.map((e) => name(e.zb)));
