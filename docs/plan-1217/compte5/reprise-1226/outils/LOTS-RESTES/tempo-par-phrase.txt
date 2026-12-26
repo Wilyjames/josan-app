@@ -1,0 +1,14 @@
+== 633c099b7fe
+n 163 median 196 p90 337 max 881 buero 227 ma 102
+881 chefin Arvid ist morgen um 12 fertig
+784 mitarbeiter hexenschuss, komm nicht ausm bett, freitag und samstag fall ich aus
+636 chefin starte die Abschlusskette Testdorf
+551 chefin Arvid hört morgen schon um 13 Uhr auf
+482 chefin der Dario hört am Montag zwei Stunden früher auf
+== HEAD
+n 163 median 66 p90 291 max 3259 buero 156 ma 74
+3259 chefin der Dario hört am Montag zwei Stunden früher auf
+725 chefin Dario geht heute um 12
+662 chefin Dario hört Ende Januar auf
+577 mitarbeiter im Zimmer geht die Heizung nicht
+557 chefin die schicht von arvid am freitag wieder rein, war raus
