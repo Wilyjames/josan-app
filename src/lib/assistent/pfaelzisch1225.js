@@ -88,7 +88,7 @@ const BEFEHL = "sag|frag|schreib|schick|gib|nimm|hol|setz|trag|plan|tu|lass|ruf|
 /** Der Satz in Schriftdeutsch ; ohne sicheres Pfälzisch kommt er unverändert zurück. `namen` : Personen und Orte des Hauses. */
 export function pfaelzisch(satz, namen = []) {
   const ganz = String(satz == null ? "" : satz); if (!ganz.trim() || ganz.length > 400 || ganz.startsWith("⇢")) return ganz;
-  const doppel = /:\s+(?=\S)|["„“«]/u.exec(ganz), s = doppel ? ganz.slice(0, doppel.index) : ganz, rest = doppel ? ganz.slice(doppel.index) : "";
+  const doppel = /:\s+(?=\S)|["„“«]/u.exec(ganz), s = (doppel ? ganz.slice(0, doppel.index) : ganz).replace(/(^|\s)(is|ist|isch|steht|stehen|bin|liegt|war|hängt|sitz\p{L}*)\s+inner(?=\s+\p{L}{4,})/giu, "$1$2 in der"), rest = doppel ? ganz.slice(doppel.index) : "";
   const fest = new Set((namen || []).flatMap((n) => String(n || "").toLowerCase().split(/[^\p{L}]+/u)).filter((n) => n.length > 2 && !Object.hasOwn(WORT, n))), W = (s.match(/\p{L}+(?:['’]\p{L}+)?/gu) || []).filter((w) => !fest.has(w.toLowerCase()));
   if (FREMD.test(s)) return ganz;
   const sicher = W.filter((w) => KLAR.test(w) && !LEISE.test(w)), leise = new Set(W.map((w) => w.toLowerCase()).filter((w) => /^(?:isch|de|hot|naus|nuff|dann|all|kummt's|bin|koscht|net|nit|un|is|em|es|do|uff|sin|mer|nix|wann's|heit|e|hab|un)$/u.test(w) || (KLAR.test(w) && LEISE.test(w) && !/^(?:halb|vorne|een|technisch|praktisch|deutsch|fach|nach|ab)$/u.test(w))));
