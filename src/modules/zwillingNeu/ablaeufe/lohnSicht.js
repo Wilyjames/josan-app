@@ -56,7 +56,7 @@ export function useLohnMonat(profil, { an, bereit, laden = lohnMonatLaden } = {}
     if (!an || !bereit) return undefined;
     let t = null;
     if (!nochFrisch(GEMERKT, profil)) t = setTimeout(neu, 0);
-    const auf = () => { clearTimeout(t); t = setTimeout(neu, 1500); };   // plusieurs écritures de suite : une seule lecture
+    const auf = () => { clearTimeout(t); t = setTimeout(neu, 400); };   // plusieurs écritures de suite : une seule lecture
     HOERER.add(auf);
     return () => { clearTimeout(t); HOERER.delete(auf); };
   }, [an, bereit, profil, neu]);
