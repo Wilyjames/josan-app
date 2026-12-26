@@ -9,9 +9,14 @@ export const LEITSTAND_PLATZ = Object.freeze([
   Object.freeze([" offenStart = null, teil = null, zuerst = null }) {", " offenStart = null }) {"]),
   Object.freeze(["  if (!daten) return <Huelle>{zuerst ? <KetteZuerst da={zuerst} heute={heute} zeitraumStart={zeitraumStart} sonst={<Skelett zeilen={5} />} /> : <Skelett zeilen={5} />}</Huelle>;", "  if (!daten) return <Huelle><Skelett zeilen={5} /></Huelle>;"]),   // zuerst1223.js : ce qui est lu, d'abord
   Object.freeze([" import { KetteZuerst } from \"./KetteZuerst.jsx\";", ""]),
-  Object.freeze(["  const schonOben = teil === \"rest\" && zeitraum === zeitraumHotfix(zeitraumStart, heute) /* la Kette et ses tuiles sont en haut de la Lage ; un autre Zeitraum choisi ici les montre ici */; const bedRuhig =", "  const bedRuhig ="]),
+  Object.freeze(["  const schonOben = teil === \"rest\" /* la Kette, ses tuiles et le choix de la semaine sont en haut de la Lage ; les deux morceaux montrent la même semaine (zeitraumLage.js) */; const bedRuhig =", "  const bedRuhig ="]),
   Object.freeze(["      {teil === \"oben\" ? null : <><Held auge={", "      <Held auge={"]),
-  Object.freeze([" }} /></>}{kopf && !schonOben ? <KetteKopf ", " }} />{kopf ? <KetteKopf "]),
+  // 26.12 (A4, COORD) : le choix de la semaine est en haut de la Lage (WochenWahl.jsx) ; zeitraumLage.js tient la semaine des deux morceaux
+  Object.freeze([" }} />}</>}{teil === \"oben\" ? <WochenWahl zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} setzen={(k) => { setZeitraum(k); setOffen(null); }} /> : null}{kopf && !schonOben ? <KetteKopf ", " }} />{kopf ? <KetteKopf "]),
+  Object.freeze(["const [zeitraum, setZeitraum] = useZeitraumLage(teil, () => zeitraumHotfix(zeitraumStart, heute));", "const [zeitraum, setZeitraum] = useState(() => zeitraumHotfix(zeitraumStart, heute));"]),
+  Object.freeze(["import WocheNachspielen from \"../q2/WocheNachspielen.jsx\"; import { useZeitraumLage } from \"./zeitraumLage.js\"; import WochenWahl from \"./WochenWahl.jsx\";", "import WocheNachspielen from \"../q2/WocheNachspielen.jsx\";"]),
+  Object.freeze(["        chips={teil ? null : q6An() ? <Zeitregler", "        chips={q6An() ? <Zeitregler"]),
+  Object.freeze(["/>} />{teil ? null : <WocheNachspielen zeitraum", "/>} /><WocheNachspielen zeitraum"]),
   Object.freeze(["      {schonOben ? null : <ul className=", "      <ul className="]),
   Object.freeze(["} {...(teil ? kachelGeste(kachelWorte(k)) : kachelWorte(k))} ton={", "} {...kachelWorte(k)} ton={"]),
   Object.freeze(["  </ul>}{teil === \"oben\" ? null : <EntlastenFalte id=\"", "  </ul><EntlastenFalte id=\""]),

@@ -27,7 +27,7 @@ const KURZ = Object.freeze({
   "Einer Person fehlt ein gültiger Nachweis": "Nachweis ungültig", "Vor dem Einsatz fehlt ein Pflicht-Nachweis": "Pflicht-Nachweis fehlt", "Ein Nachweis läuft vor einer geplanten Schicht ab": "Nachweis läuft ab", "In den Dokumenten ist etwas unklar": "Dokument unklar", "Ein kritischer Bericht ist nicht bearbeitet": "Kritischer Bericht offen",
   "Über die Unfallanzeige an die BG ist nicht entschieden": "BG-Anzeige entscheiden", "Ob eine Korrektur gewirkt hat, ist nicht geprüft": "Wirkung nicht geprüft", "Eine Maßnahme zu einem Mangel ist überfällig": "Maßnahme überfällig", "Eine Abweichung ist noch nicht bewertet": "Abweichung nicht bewertet", "Eine Person kann ihren Schritt nicht öffnen": "Recht für Schritt fehlt",
   "Die Besetzung passt nicht zum Auftrag": "Besetzung passt nicht", "Ein Tankvorgang wirkt ungewöhnlich": "Tankvorgang prüfen", "Der Monat lässt sich noch nicht abschließen": "Monat nicht abschließbar", "Im Baustellen-Chat steht ein Problem": "Problem im Chat", "Ein Sicherheitsrisiko ist gemeldet": "Sicherheitsrisiko", "Ein Auftrag aus dem Tagesbericht wartet auf dich": "Auftrag aus Tagesbericht",
-  "Antworten auf eine Anforderung fehlen": "Antworten fehlen",
+  "Antworten auf eine Anforderung fehlen": "Antworten fehlen", "Ein Schichttausch ist noch nicht entschieden": "Schichttausch offen", "Ein Leistungsnachweis ist zurück und noch nicht geprüft": "LN noch nicht geprüft", "Eine Tankanfrage ist noch nicht beantwortet": "Tankanfrage offen",
 });
 const gross = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 /** « Testdorf BÜ: ein Sicherungsposten fehlt » → « Sicherungsposten fehlt » : le lieu a sa place à côté du jour. */

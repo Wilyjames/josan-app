@@ -1857,6 +1857,10 @@ export const Q2_REGELN = Object.freeze([
     quellen: ["problemGemeldet"], schwere: "orange", ic: "⚠", impakt: "termin", schicht: "befund", ziel: "msgs", besitzer: "einsatzleiter",
     text: "Problem gemeldet — klären", abschluss: "Die Meldung ist gelesen und beantwortet.",
     ursache: "Ein Mitarbeiter hat über „Problem melden“ ein Problem gemeldet; die Meldung ist noch ungelesen. Die Schicht ist die, auf der ihn der Plan an diesem Tag führt." }),
+  // RADAR 26.12 (Z4) : évaluée sans mesure, mesure sans Frist, correction sans effet (docs/schalter/qm-nk-massnahme-fehlt-1226.md) ; AUS = la file d'avant.
+  Object.freeze({ regel: "nk_massnahme_fehlt", herkunft: "lücke", nurWennGefragt: true, schalter: "qm:nk_massnahme_fehlt_1226", abschluss: "Eine Maßnahme mit Frist und verantwortlicher Person ist festgelegt.", quellen: ["nkMassnahmeFehlt"], schwere: "orange", ic: "🧰", impakt: "sicherheit", schicht: "befund", ziel: "abweichungen", besitzer: "qm",
+    text: "Abweichung ohne Maßnahme", ursache: "Die Abweichung ist bewertet, aber niemand hat eine Maßnahme dagegen festgelegt.",
+    textJeStand: { frist: { text: "Maßnahme ohne Frist", ursache: "Eine Maßnahme zu dieser Abweichung hat keine Frist; niemand merkt, wenn sie liegen bleibt." }, wirkung: { text: "Korrektur ohne Wirkung — neue Maßnahme festlegen", ursache: "Die Prüfung hat ergeben, dass die Korrektur nicht gewirkt hat, und es gibt keine neue Maßnahme." } } }),
 ]);
 import { fuhrparkHorizontTage } from "./vorschau/fuhrpark.js"; import { ZB_LN_REGELN } from "../modules/ln/zeitbefundLnRegel1214.js";   /* MANQUE n°282 (14.12) : concept:zeitbefund_ln_1214 — import en bas (aucune ligne décalée) */   // HF2 Q1 #65 (zwilling:q1_konzept_1213 + fristen_wirken_1213) — import en bas (aucune ligne décalée)
 /** P1 (23.12.2026) — les sources demandées et pas encore arrivées (useC2Quellen) : un champ de service du monde, pas une source.

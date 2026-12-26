@@ -120,8 +120,8 @@ export function RadarKarte({ r, onGehZu }) {
             <ul className="jd-liste lage-radar-liste">
               {r.schwaechste.map((x) => (
                 <li key={x.ziel_art + ":" + x.ziel_id} data-anker="lage.radar.ziel" data-ziel={x.ziel_id}>
-                  <span>{x.bezeichnung || x.ziel_id}</span>{" "}<b>{x.score} %</b>{" · "}{x.luecken} {tt(x.luecken === 1 ? "Lücke" : "Lücken")}
-                  {onGehZu ? <>{" "}<button type="button" className="jd-g" data-anker="lage.radar.oeffnen" onClick={() => onGehZu({ view: "projekte", anker: null })}>{tt("Öffnen")}</button></> : null}
+                  <span>{x.bezeichnung || x.ziel_id}</span>{" "}<b>{x.score} %</b>{" · "}{x.luecken} {tt(x.luecken === 1 ? "Lücke" : "Lücken")}{(radarZiel(x) || {}).am ? <> · {tt("geprüft am")} {tagWort(radarZiel(x).am, tt)}</> : null}
+                  {onGehZu ? <>{" "}<button type="button" className="jd-g" data-anker="lage.radar.oeffnen" onClick={() => onGehZu({ view: "projekte", anker: null, ...(radarZiel(x) ? { akteVon: radarZiel(x).akteVon } : {}) })}>{tt("Öffnen")}</button></> : null}
                 </li>))}
             </ul>
           </>}
@@ -595,6 +595,6 @@ export function radarOeffnenErlaubt(drole, karte = null) {
 
 // M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
 function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; } import { heuteBueroDazu } from "../../v2/ansicht/heuteBuero/HeuteBuero.jsx";   // K-HEUTE-BUERO (D9) : concept:v2_heute_buero_1219 + concept:v2_echte_daten_1217 (AUS : l'élément tel quel) — import en bas
-import { useVorschauTueren } from "../useKommt1226.js"; import { orteZahl } from "../../../lib/smart/startTag.js"; import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from "../fallOeffnen1224.js"; import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
+import { useVorschauTueren } from "../useKommt1226.js"; import { orteZahl } from "../../../lib/smart/startTag.js"; import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from "../fallOeffnen1224.js"; import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js"; import { radarZiel } from "../radarRepository.js"; import { tagWort } from "../../../lib/smart/verbundenEins.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
 import ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js"; import EntlastenFalte, { EntlastenGruppe, EntlastenGruss } from "../../../components/EntlastenFalte.jsx";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)
 import Leitstand from "../../zwillingRegler/leitstand/Leitstand.jsx"; import ProfilZieleVoll from "../../zwillingRegler/leitstand/ProfilZieleVoll.jsx"; import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js"; import NachZahlen from "../../../components/NachZahlen.jsx"; import { useLageSteht } from "../../../lib/nachDerLage.js"; import { useLageEhrlich, erledigenEhrlich, heutePlanUngelesen } from "../lageEhrlich.js"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx";   // Z1 corrections après l'audit (13.12) : clé zwilling:leitstand_voll_1213 (AUS : la Lage d'hier) — import en bas

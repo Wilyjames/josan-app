@@ -8,7 +8,7 @@ import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx";
 import { blattAuf } from "./blattWeg.js";
 import { mehrBekannt, mehrDa, punktVon } from "./info.js";
 import { tonVon } from "./ton.js";
-import { bisKopf } from "./zeit.js";
+import { bisKopf } from "./zeit.js"; import { fertigVon } from "./kompassZeile.js";
 import { sucheVon, zeigen } from "./zeigen.js";
 import { genauer } from "./zielOrt.js";
 import { faltenOeffnenFuer } from "../../../lib/hotfixEntlasten1215.js";
@@ -44,6 +44,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null, onZu = null }) 
         {ort ? <p className="zn-ort">{ort}</p> : null}
         {e.folge ? <p className="zn-satz"><b>{tt("Sonst:")}</b> {tt(e.folge)}</p> : null}
         {e.bis ? <p className="zn-satz"><b>{tt(bisKopf(e))}</b> {e.bis}</p> : null}
+        {!e.nurBekannt && fertigVon(e) ? <p className="zn-satz" data-fertig=""><b>{tt("Fertig, wenn:")}</b> {tt(fertigVon(e))}</p> : null}
         <LnStand loesen={loesen} klasse="zn-satz" />
         <p className="zn-satz">{tt(e.warumDu)}</p>
         {!nur.length ? null : <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger zeigen" : "Mehr dazu")}: ${tt(e.was)}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger zeigen" : "Mehr dazu")}</button>}

@@ -1,12 +1,12 @@
 // SMART · KETTE (JUMEAU-2, 26.12.2026, clé smart:kette_klar_1226) — la carte « Ketten » : ce qui m'attend, avec le geste qui fait repartir la chaîne ;
 //  puis qui d'autre bloque, depuis quand, avec « Erinnern ». Les données : `kettenLage` (lib/ketten/ketteKompass.js). Les gestes : modules/ketten/ketteGesten1226.js et KetteJa.
-import { lazy, Suspense, useState } from "react";
+import { Suspense, useState } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { tt } from "../../../i18n.js"; import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { anzeigeTag, isoJahr, isoWeek } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SCHRITT_WORT } from "../../ketten/wortlaut.js"; import { WARTET } from "../../../lib/ketten/ketteKlar1226.js";
 import { KUNDE_FRAGE, KUNDE_JA, KUNDE_NEIN } from "../../ketten/naechster1224.js"; import { pfadOeffnen } from "../fallOeffnen1224.js"; import "../loesen1224.css"; import "../ketten1226.css";
 
-const KetteJa = lazy(() => import("../../zwillingNeu/ablaeufe/KetteJa.jsx"));
+const KetteJa = faul(() => import("../../zwillingNeu/ablaeufe/KetteJa.jsx"), { still: true });
 const gesten = () => import("../../ketten/ketteGesten1226.js");
 const KETTE_NAME = Object.freeze({ abwesenheit: "Ersatz", baustellenende: "Abschluss der Baustelle", neuer_auftrag: "Neuer Auftrag", aufnahme: "Aufnahme", audit_probe: "Audit-Probe", erneuerung_nachweis: "Nachweis erneuern",
   erneuerung_tuev: "TÜV", erneuerung_fuehrerschein: "Führerschein", erneuerung_material: "Material", ersatz_schichten: "Ersatz für Schichten" });
@@ -78,14 +78,13 @@ export default function KettenKlar({ ketten: k, drole = null, name = "", oeffnen
   return (
     <section className="lage-ketten sx-karte" data-anker="lage.ketten" aria-labelledby="lage-ketten-t">
       <div className="sx-karte-kopf"><h3 className="sx-h" id="lage-ketten-t">{tt("Ketten")}</h3>
-        <span className="sx-zaehler" data-anker="lage.ketten.laeuft">{zahlOderStrich(k.laeuft)} {tt(k.laeuft === 1 ? "läuft" : "laufen")}{k.vorbereitet ? ` · ${k.vorbereitet} ${tt("vorbereitet")}` : ""}</span></div>
+        <span className="sx-zaehler" data-anker="lage.ketten.laeuft">{zahlOderStrich(k.laeuft)} {tt(k.laeuft === 1 ? "läuft" : "laufen")}{k.vorbereitet ? ` · ${k.vorbereitet} ${tt("vorbereitet")}` : ""}{k.ablaeufe ? <span data-anker="lage.ketten.ablaeufe">· {k.ablaeufe} {tt(k.ablaeufe === 1 ? "Ablauf im Leitwerk" : "Abläufe im Leitwerk")}</span> : null}</span></div>
       {mir.length ? <ul className="kk" data-anker="lage.ketten.wartet">{mir.map((w) => <Zeile key={schluessel(w)} w={w} drole={drole} name={name} halten={() => halten(w)} los={() => los(w)} />)}</ul>
         : <p className="sx-leer" data-anker="lage.ketten.leer">{tt(leerSatz("Keine Kette wartet auf dich."))}</p>}
-      {andere.length ? <details className="kk-a" data-anker="lage.ketten.andere" open={!mir.length && andere.length <= 5}>
+      {andere.length ? <details className="kk-a" data-anker="lage.ketten.andere" open>
         <summary>{je(andere)} {tt(je(andere) === 1 ? "Kette wartet auf ein anderes Profil." : "Ketten warten auf andere Profile.")}</summary>
         <ul className="kk">{andere.map((w) => <Andere key={`${w.id}:${w.art}`} w={w} />)}</ul></details> : null}
       {k.nichtGelesen ? <p className="sx-leer" data-anker="lage.ketten.ungelesen">{k.nichtGelesen} {tt(k.nichtGelesen === 1 ? "Kette ist nicht vollständig gelesen: Ob sie wartet, ist offen." : "Ketten sind nicht vollständig gelesen: Ob sie warten, ist offen.")}</p> : null}
-      {k.ablaeufe ? <p className="sx-leer" data-anker="lage.ketten.ablaeufe">{tt("Dazu")} {k.ablaeufe} {tt(k.ablaeufe === 1 ? "Ablauf im Leitwerk." : "Abläufe im Leitwerk.")}</p> : null}
       {oeffnen ? <button type="button" className="sx-alle-knopf" data-anker="lage.ketten.oeffnen" onClick={oeffnen}>{tt("Ketten öffnen")}</button> : null}
     </section>);
 }

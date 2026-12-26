@@ -46,14 +46,15 @@
 .lgn-reihe[data-ton=rot]{--t:var(--zn-rot)}.lgn-reihe[data-ton=rot]::before{border-radius:.125rem}.lgn-reihe[data-ton=gelb]{--t:var(--zn-gelb)}.lgn-reihe[data-ton=gelb]::before{border-radius:.125rem;transform:rotate(45deg)}
 .lgn-reihe b,.lgn-auftrag b{display:block;font-size:var(--fs-lg);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 .lgn-reihe small,.lgn-auftrag small{display:block;font-size:var(--fs-md);color:var(--zn-leise);overflow-wrap:anywhere}
+.lgn-reihe small.lgn-ang{margin-top:.125rem;line-height:1.35}.lgn-reihe small.lgn-ang b{display:inline;white-space:nowrap;font-size:inherit;font-weight:600;color:var(--zn-tinte)}.lgn-reihe small.lgn-ang b[data-spaet]{color:var(--zn-rot)}
 .lgn-reihe i{font-style:normal;color:var(--zn-leise)}
 .lgn-reihe:hover{background:var(--zn-kasten)}
 .lgn-reiter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;padding:.25rem;border-radius:.75rem;background:var(--zn-kasten)}
 .lgn-reiter button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.125rem .375rem;min-height:2.75rem;padding:.25rem;border:0;border-radius:.5625rem;background:none;color:var(--zn-leise);font:inherit;font-size:var(--fs-md);font-weight:600;line-height:1.15;cursor:pointer}
+.lgn-reiter button{flex-flow:column nowrap;gap:.125rem}
 .lgn-reiter button[aria-selected=true]{background:var(--zn-flaeche);color:var(--zn-tinte);box-shadow:var(--zn-schatten)}
 .lgn-fach{display:none;flex-direction:column;gap:.625rem;min-width:0}.lgn-fach[data-zeigt]{display:flex}
 .lgn-mitmehr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.lgn-mitmehr>.zn-mehrdazu{align-self:center;min-height:2.75rem;margin:0;padding:0 .75rem 0 .25rem}
-.lgn-reiter-neben{grid-template-columns:repeat(auto-fit,minmax(8rem,max-content));background:none;padding:0}.lgn-reiter-neben button{padding:.25rem .75rem}
 .lgn-dims summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.75rem;padding:.5rem .75rem;font-size:var(--fs-md);cursor:pointer;list-style:none}
 .lgn-dims summary::-webkit-details-marker{display:none}
 /* 26.12 : le signe « s'ouvre », le même que les blocs de la page ; il se retourne */
@@ -74,17 +75,19 @@
 .lgn-ohne>summary b{flex:1 1 auto;font-weight:600}.lgn-ohne>summary span{font-weight:700}
 @media (prefers-reduced-motion:reduce){.lgn-dims summary::after,.lgn-ohne>summary::after,.lgn-reihe>.lgn-pfeil{transition:none}}
 .lgn-dims summary b{font-weight:600}
-.lgn-dims summary i{flex:none;font-style:normal;font-size:var(--fs-lg)}
-.lgn-dims summary small{display:block;font-size:var(--fs-md);font-weight:400;line-height:1.35;color:var(--zn-leise);overflow-wrap:break-word}
-.lgn-dim-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;padding:0 .75rem .5rem;font-size:var(--fs-md);color:var(--zn-leise)}
-.lgn-dim-fuss p{margin:0;flex:1 1 100%;overflow-wrap:break-word}.lgn-dim-fuss p b{color:var(--zn-tinte);font-weight:700}
-.lgn-dim-fuss .hk-wrap{flex:0 1 auto;min-width:0}.lgn-dim-fuss .hk-wrap:has(.hk-blatt){flex-basis:100%}
-.lgn-dims .lgn-dim-fuss .hk-wrap>button{min-height:2.75rem;font-size:var(--fs-md)}
-.lgn-dim-auf{margin-left:auto;min-height:2.75rem;padding:.25rem .5rem;border:0;background:none;color:var(--zn-blau);font:inherit;font-weight:600;cursor:pointer}
+/* 26.12 (COORD) : une dimension = deux lignes. En haut signe, titre, nombres ; dessous nom, quelques mots, « Warum? » et « Öffnen » à droite. Les boutons gardent 2.75rem au doigt, sans hauteur en plus. */
+.lgn-dims summary{gap:.625rem;padding-block:.25rem;margin-bottom:-.5rem}
+.lgn-dims summary .linien-icon{flex:none;color:var(--zn-leise)}
+.lgn small[data-zweite]{display:inline;font-size:var(--fs-md);font-weight:400;color:var(--zn-leise);white-space:nowrap}
+.lgn-dim-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:0 .75rem;padding:0 .75rem .5rem 2.5rem;font-size:var(--fs-md);color:var(--zn-leise)}
+.lgn-dim-fuss p{margin:0;flex:1 1 100%;overflow-wrap:break-word}.lgn-dim-fuss .lgn-dim-kurz{flex:1 1 8rem;min-width:0;line-height:1.25rem}
+.lgn-dim-fuss .hk-wrap{display:contents}.lgn-dim-fuss .hk-blatt{order:1;flex:1 1 100%;margin-top:.5rem}
+.lgn-dims .lgn-dim-fuss .hk-wrap>button,.lgn-dim-auf{min-height:2.75rem;margin-block:-.75rem;font-size:var(--fs-md)}
+.lgn-dim-auf{position:relative;padding:.25rem 0;border:0;background:none;color:var(--zn-blau);font:inherit;font-weight:600;cursor:pointer}
 .lgn-dims summary span{flex:none;white-space:nowrap;color:var(--zn-tinte);font-weight:700}
 .lgn-dims [data-gelesen=nein] summary span{color:var(--zn-leise);font-size:var(--fs-md);font-weight:500}
 .lgn-dims details[open]{display:flex;flex-direction:column;gap:0;padding:0 .75rem .5rem}
-.lgn-dims details[open]>summary{margin:0 -.75rem}
+.lgn-dims details[open]>summary{margin:0 -.75rem}.lgn-dims details[open]>:not(summary,ul){margin-inline-start:1.75rem}.lgn-dims details[open]>[data-satz]{margin-bottom:.5rem}.lgn-dims details[open]+.lgn-dim-fuss{padding-top:.5rem}
 .lgn-auftrag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem;padding:.625rem .75rem}
 .lgn-auftrag b{flex:1 1 12rem}.lgn-auftrag small{flex-basis:100%}
 .lgn-alles:empty{display:none}
@@ -131,3 +134,5 @@
 @container zn (max-width:44rem){.lgn-block[data-anker="lage.admin"] .lgn-block-kopf{height:auto;min-height:4.25rem;padding-block:.25rem}.lgn-admin{max-height:26rem;overflow-y:auto;overscroll-behavior:contain}.lgn-admin>li{flex:none}.lgn-admin-z{grid-template-columns:minmax(0,1fr)}.lgn-admin-z>div{flex-flow:row wrap;justify-content:flex-start;max-width:100%}}
 /* Z0 24.12 (CSS-BUERO) : die einfache Phrase im Titel des Blocks « Bei dir », ganz in 600, sonst verliert sich der Titel */
 .lgn [data-anker="lage.satz"]{font-weight:600}
+/* neben einer langen Karte bleibt das Radar so hoch wie sein Inhalt, keine weiße Fläche darunter (Z4, 26.12) */
+.lgn .lagestart-seite>[data-anker="lage.radar-kurz"],.lgn .lagestart-seite>.lage-ketten{align-self:start}

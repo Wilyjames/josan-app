@@ -53,6 +53,7 @@ const R = Object.freeze({
 
   nk_bewertung_offen: [3, "Bewertung fehlt", "Ohne Bewertung beginnt keine Maßnahme.", null, "Abweichung bewerten"],
   nk_wirksamkeit_offen: [3, "Wirksamkeit prüfen", "Ob die Maßnahme geholfen hat, bleibt offen.", null, "Wirksamkeit prüfen"],
+  nk_massnahme_fehlt: [3, "Maßnahme fehlt", "Der Mangel bleibt bestehen.", null, "Maßnahme festlegen"],
   nk_frist_ueberschritten: [3, "Maßnahme überfällig", "Der Mangel bleibt bestehen.", null, "Maßnahme nachfassen"],
 
   ln_ruecklauf_zu_pruefen: [5, "Leistungsnachweis zu prüfen", "Freigabe und Rechnung warten.", null, "Leistungsnachweis prüfen"],
@@ -93,7 +94,7 @@ function fallAus(e, heute, offen) {
     id: txt(e.id), regel, teil: z ? z[0] : REST.teil, art: z ? z[1] : txt(r && r.text) || txt(e.text) || regel,
     was: (!zu && rein(e.text)) || (z && z[1]) || regel, wen: (!zu && txt(e.person)) || null, wo: txt(e.baustelle) || null, objekt: zu ? null : nenne, sid: txt(e.sid) || null,
     tag: tag10(e.tag), seit: tag10(e.beleg && e.beleg.zeit), bis, ueberfaellig: !!bis && bis < heute,
-    warum: (!zu && (rein(e.ursache) || rein(e.grund))) || null, sonst: SPERRT.has(regel) && tag10(e.tag) && tag10(e.tag) < heute ? "Diese Schicht ist vorbei. Der Nachweis fehlt weiter." : z ? z[2] : null, wer: (z && z[3]) || txt(e.besitzer) || (r && r.besitzer) || null, tun: z ? z[4] : "Ansehen",
+    warum: (!zu && (rein(e.ursache) || rein(e.grund))) || null, sonst: SPERRT.has(regel) && tag10(e.tag) && tag10(e.tag) < heute ? "Diese Schicht ist vorbei. Der Nachweis fehlt weiter." : regel === "bg_anzeige_frist" && bis && bis < heute ? "Die Meldefrist von drei Tagen ist vorbei." : z ? z[2] : null, wer: (z && z[3]) || txt(e.besitzer) || (r && r.besitzer) || null, tun: z ? z[4] : "Ansehen",
     ziel: { view: txt(e.ziel) || "lage", anker: e.anker || null }, stueck: Number.isFinite(e.anzahl) && e.anzahl > 1 ? e.anzahl : 1, schwere: txt(e.schwere) || "info", quelle: "Entscheidungen",
   };
 }

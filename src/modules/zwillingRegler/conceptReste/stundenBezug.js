@@ -27,7 +27,7 @@ const tag = (v) => { const s = txt(v), m = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})
 const ABWESEND = new Set(["urlaub", "krank"]);   // dieselbe Regel wie die Quelle des Falls (App.jsx abwesenheitOffen)
 
 /** Diese Fälle betreffen Geld, Bestand oder Rechte : keine Schicht fällt aus, solange sie offen sind. */
-export const OHNE_SCHICHT = new Set(["rechnung_ueberfaellig", "lv_alarm", "stunden_ohne_lv", "traeger_ohne_recht", "nk_bewertung_offen", "nk_wirksamkeit_offen", "nk_frist_ueberschritten",
+export const OHNE_SCHICHT = new Set(["rechnung_ueberfaellig", "lv_alarm", "stunden_ohne_lv", "traeger_ohne_recht", "nk_bewertung_offen", "nk_wirksamkeit_offen", "nk_massnahme_fehlt", "nk_frist_ueberschritten",
   "bestand_niedrig", "beleg_fehlt", "kraftstoff_offen", "aufgabe_ueberfaellig", "lohn_abrechnung_ungesehen", "monat_nicht_abschliessbar", "dokument_auffaelligkeit",
   "kontrolle_offen", "bericht_kritisch", "aufgabe_blockiert", "material_rueckgabe_ueberfaellig", "rechnung_fehlt", "lohn_ist_abweichung", "bg_anzeige_frist", "ln_scan_ohne_zuordnung", "ln_freigabe_ohne_empfaenger", "kette_schritt_wartet",
   ...["ln", "kraftstoff", "verfuegbarkeit", "anschlaege", "checkliste"].map((f) => `anforderung_ueberfaellig_${f}`)]);

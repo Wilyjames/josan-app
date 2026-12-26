@@ -44,10 +44,10 @@ export const monatUngeprueft = (profil, messung, jetzt = new Date()) => (profil 
  * selbst nicht gefunden hat (von einem anderen Platz, oder erledigt), und ein eigener Fakt, den nur der Katalog diesem Profil gibt, solange er es noch nie
  * gesehen hat (katalogMerk.js). null : nichts zu mischen.
  */
-export function mitEigenen(profil, stand, messung, { alleWochen = false, katalog = () => undefined } = {}) {
+export function mitEigenen(profil, stand, messung, { alleWochen = false, katalog = () => undefined, kannte = () => false } = {}) {
   if (!stand || !stand.ich.includes(profil) || !messung || !messung.gemessen.length) return null;
   const fremd = fremdGemessen(profil, alleWochen), gemessen = new Set(messung.gemessen.filter((r) => !fremd.includes(r))), da = new Map(stand.fakten.filter((f) => f && f.id).map((f) => [String(f.id).toLowerCase(), f])), mein = new Set(), neu = new Map();
-  let gewiss = true;
+  let gewiss = true; const erledigt = new Set();
   for (const roh of messung.fakten) {
     if (!gemessen.has(roh.regel)) continue;
     const id = `kompass:${roh.id}`, alt = da.get(id); mein.add(id);
@@ -58,7 +58,7 @@ export function mitEigenen(profil, stand, messung, { alleWochen = false, katalog
     const f = fuerAlle(roh); neu.set(id, { ...(alt || {}), ...f, id, quelle: "kompass", daten: f.daten, katalog_id: f.katalog_id || (alt && alt.katalog_id) || null });
   }
   // die Ersatzzahl fällt ohnehin weg (ohneErsatzzahl) : sie macht nichts ungewiss
-  for (const f of ohneErsatzzahl(stand.fakten, messung)) if (f && f.quelle === "kompass" && gemessen.has(f.herkunft || f.regel) && !mein.has(String(f.id).toLowerCase())) gewiss = false;
-  const fakten = stand.fakten.map((f) => { const id = f && String(f.id).toLowerCase(), n = neu.get(id); if (n) neu.delete(id); return n || f; });
+  for (const f of ohneErsatzzahl(stand.fakten, messung)) if (f && f.quelle === "kompass" && gemessen.has(f.herkunft || f.regel) && !mein.has(String(f.id).toLowerCase())) { const id = String(f.id).toLowerCase(); if (kannte(id.replace(/^kompass:/, ""))) erledigt.add(id); else gewiss = false; }   // selbst gesehen und jetzt weg : erledigt, nicht ungewiss (RADAR 26.12)
+  const fakten = stand.fakten.filter((f) => !f || !erledigt.has(String(f.id).toLowerCase())).map((f) => { const id = f && String(f.id).toLowerCase(), n = neu.get(id); if (n) neu.delete(id); return n || f; });
   return { stand: { ...stand, fakten: [...fakten, ...neu.values()] }, gewiss };
 }

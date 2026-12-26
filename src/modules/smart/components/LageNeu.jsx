@@ -7,17 +7,17 @@
 // ============================================================
 import GrussPlatz from "./GrussPlatz.jsx";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js"; import DimensionFuss from "./DimensionFuss.jsx";
+import { tt } from "../../../i18n.js"; import DimensionFuss from "./DimensionFuss.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { ZEICHEN, zweiteZahl } from "../dimensionAlt1226.js"; import KompassAngaben from "./KompassAngaben.jsx";
 import LageGruss from "./LageGruss.jsx";
 import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZWILLING-SMART-4 24.12 : « 12 Sachen gelernt » sous « Bei dir » (clé zwilling:ein_gedaechtnis_1224)
 import { HORIZONT } from "../../../lib/smart/lage.js";
-import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
+import { hin, Zn, ZnAbschnitt, ZnAndere, ZnEntscheidet, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
 import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { useWiederOben } from "../../zwillingNeu/kern/wiederOben.js"; import Geloest from "../../../components/loesen/Geloest.jsx"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageAblaeufe, LageBestand, LageFremd, LageNeuDa } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { auftragTitel } from "../../../lib/assistent/auftraege.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
 import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { stelleHier } from "../../../lib/zwilling/rueckStelle1225.js"; import { loesenVon } from "../../zwillingNeu/kern/loesen1225.js"; import LnStand from "../../zwillingNeu/mein/LnStand1225.jsx";
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
-import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, sachenZahl, stellenVon } from "../lageListe.js";
+import { dimensionenVon, faelleIn, horizonteVon, lageSatz, lageStart, orteText, radarFehlt, radarNeuAn, sachenZahl, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
-import Vorschau from "./Vorschau1226.jsx"; import { useKommt, vorschauOeffnen } from "../useKommt1226.js"; import { vorschauAn, vorschauDimension } from "../vorschau1226.js"; import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import LageAngekuendigt from "./LageAngekuendigt.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
+import Vorschau from "./Vorschau1226.jsx"; import { sammelTitel, wasMitZahl } from "../sammelTitel1226.js"; import { useKommt, vorschauOeffnen } from "../useKommt1226.js"; import { vorschauAn, vorschauDimension } from "../vorschau1226.js"; import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import LageAngekuendigt from "./LageAngekuendigt.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
 
 const THEMEN = 4, REIHEN = 5, GLEICH = 2;
 const HORIZONTE = [[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"], [HORIZONT.MONAT, "Dieser Monat"]];
@@ -35,7 +35,7 @@ function Ursache({ u, erste, oeffnen, jetzt }) {
   const e = u.eintraege[0], n = u.eintraege.length, stellen = n > 1 ? stellenVon(u.eintraege) : [], sicht = alle ? stellen : stellen.slice(0, GLEICH), satz = n > 1 ? gruppenSatz(e.regel, e.zustand, u.eintraege.reduce((z, x) => z + sachen(x), 0)) : null, titel = satz ? tt(satz) : n > 1 ? `${n} × ${tt(e.was)}` : tt(e.was);
   const leute = n > 1 ? new Set(u.eintraege.map((x) => x.person).filter((x) => x && !u.eintraege.some((y) => y.wo === x))).size : 0, ort = [leute > 1 ? `${leute} ${tt("Personen")}` : null, n > 1 ? orteText(u.eintraege) : e.wo && e.was.includes(e.wo) ? null : e.wo, n > 1 ? null : e.wann].filter(Boolean).join(" · ");
   const erst = n > 1 ? [...u.eintraege].sort((a, b) => String(a.tag || "9").localeCompare(String(b.tag || "9")))[0] : e, jeTag = new Set(u.eintraege.map((x) => x.bis || "")).size;
-  const loesen = loesenVon(u.eintraege), seite = n === 1 ? <ZnKnopf haupt={erste && !(loesen && loesen.eigen)} onClick={() => (ohneDossier(e) ? setMehr(true) : hin(oeffnen, e, sucheVon(e)))}>{tt(e.geste)}</ZnKnopf> : null;   // dans la même rangée que ses solutions
+  const loesen = loesenVon(u.eintraege), seite = n === 1 && e.entscheidet && radarNeuAn() ? <ZnEntscheidet wer={e.entscheidet} /> : n === 1 ? <ZnKnopf haupt={erste && !(loesen && loesen.eigen)} onClick={() => (ohneDossier(e) ? setMehr(true) : hin(oeffnen, e, sucheVon(e)))}>{tt(e.geste)}</ZnKnopf> : null;   // dans la même rangée que ses solutions
   const punkt = mehr ? { ...punktVon(e, jetzt), ...(n > 1 ? { wen: [`${n} Fälle`, leute > 1 ? `${leute} Personen` : null, orteText(u.eintraege, 4)].filter(Boolean).join(" · ") } : {}) } : null;
   return (
     <li className="lgn-ursache" data-ton={tonVon(e)} data-eintrag={e.id} data-anzahl={n}>
@@ -72,20 +72,12 @@ const hierGeste = (x) => (x.ziel && x.ziel.view === "lage" && x.geste === "Zur L
 /** Ce que Josan sait faire de cette chose, quand « Josan macht es » (JosanTat.jsx) n'y a pas déjà sa touche : un second bouton dans sa feuille ; il ouvre Josan, la carte y attend le « Ja ». */
 const mitJosan = (x, profil, onAssistent) => { const a = onAssistent && profil && !x.auch && !tatVon(x, profil) ? auftragFuer(profil, x) : null; return a ? { ...x, auch: [{ geste: `Wily: ${tt(a.wort)}`, tun: () => { auftragLegen(a); onAssistent(); } }] } : x; };
 const inDerLage = (l, onAssistent) => ({ ...l, ...Object.fromEntries(["eintraege", "vorn", "karten", "gruppen", "andere"].map((k) => [k, l[k] && l[k].map((x) => (k === "gruppen" ? hierGeste(x) : mitJosan(hierGeste(x), l.profil, onAssistent)))])) });
-// « 6 Leistungsnachweise … (7) » : le titre porte déjà son nombre, un second à côté se lisait comme une erreur (CSS-BUERO, 26.12)
-const wasMitZahl = (e) => `${tt(e.was)}${e.anzahl > 1 && !e.kommt && !/\d/.test(e.was) ? ` (${e.anzahl})` : ""}`;
 const fest = (x) => (x ? String(tt(x)).replace(/ /g, "\u00a0") : null);   // « Mo 28.12.2026 » reste d'un bloc, la ligne passe avant
-/** Un titre pour plusieurs faits : leur état commun, leur phrase commune, sinon le thème de la liste. */
-function sammelTitel(x, liste) {
-  const e = x.eintraege[0], n = x.eintraege.reduce((z, y) => z + sachen(y), 0), gleich = (f) => x.eintraege.every((y) => f(y) === f(e)), satz = gleich((y) => y.zustand) ? gruppenSatz(e.regel, e.zustand, n) : null;
-  if (satz) return tt(satz);
-  const g = (liste.gruppen || []).find((y) => y.regel === e.regel);
-  return g && !gleich((y) => y.was) ? `${tt(g.thema)}: ${n}` : `${n} × ${tt(e.was)}`;
-}
 /** Une chose en une ligne : toute la ligne est le bouton. */
-function Reihe({ e, n = 1, titel = null, was = true, oeffnen }) {
+/** `profil` : seulement dans le Kompass ; la ligne dit alors qui, jusqu'à quand et quand elle est finie (A6, 26.12). */
+function Reihe({ e, n = 1, titel = null, was = true, oeffnen, profil = null }) {
   const wer = e.person && e.person !== e.wo ? e.person : null, sub = [n > 1 ? `${n} ${tt("Fälle")}` : null, titel ? (was ? tt(e.was) : null) : wer, titel && e.wo === titel ? null : e.wo, fest(e.wann)].filter(Boolean).join(" · ");
-  const innen = <span><b>{titel || (e.roh ? e.was : wasMitZahl(e))}</b>{sub ? <small>{sub}</small> : null}</span>;   // `roh` : la phrase d'une personne, jamais traduite (FONCTIONS-1)
+  const innen = <span><b>{titel || (e.roh ? e.was : wasMitZahl(e))}</b>{sub ? <small>{sub}</small> : null}{profil ? <KompassAngaben eintraege={[e]} profil={profil} /> : null}</span>;   // `roh` : la phrase d'une personne, jamais traduite (FONCTIONS-1)
   if (e.art === "lehre" && !(e.ziel && e.ziel.view)) return <li><div className="lgn-reihe" data-still="" data-eintrag={e.id}>{innen}</div></li>;   // aucun écran de ce profil n'y mène : la leçon se lit, sans fausse porte
   return (
     <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-eintrag={e.id} onClick={() => (e.kommt ? vorschauOeffnen(oeffnen, e) : hin(oeffnen, e, sucheVon(e)))}>
@@ -94,13 +86,13 @@ function Reihe({ e, n = 1, titel = null, was = true, oeffnen }) {
   );
 }
 /** Une chose qui réunit plusieurs faits : la ligne dit combien et où, un toucher montre chaque personne ou chaque lieu, une fois. */
-function Sammel({ x, liste, oeffnen }) {
+function Sammel({ x, liste, oeffnen, profil = null }) {
   const [auf, setAuf] = useState(false), [alle, setAlle] = useState(false), id = useId(), stellen = stellenVon(x.eintraege), sicht = alle ? stellen : stellen.slice(0, REIHEN);
-  if (stellen.length === 1) return <Reihe e={x.eintraege[0]} n={stellen[0].n} oeffnen={oeffnen} />;
+  if (stellen.length === 1) return <Reihe e={x.eintraege[0]} n={stellen[0].n} oeffnen={oeffnen} profil={profil} />;
   const gemischt = x.eintraege.some((e) => e.was !== x.eintraege[0].was), erst = [...x.eintraege].filter((e) => e.tag && e.wann).sort((a, b) => String(a.tag).localeCompare(String(b.tag)))[0], sub = [orteText(x.eintraege), erst ? fest(`${tt("zuerst")} ${erst.wann}`) : null].filter(Boolean).join(" · ");
   return (
     <li><button type="button" className="lgn-reihe" data-ton={x.eintraege.map(tonVon).sort((a, b) => (b === "rot") - (a === "rot"))[0]} data-sammel={x.eintraege.length} aria-expanded={auf} aria-controls={auf ? id : undefined} onClick={() => setAuf((y) => !y)}>
-      <span><b>{sammelTitel(x, liste)}</b>{sub ? <small>{sub}</small> : null}</span><i className="lgn-pfeil" aria-hidden="true" />
+      <span><b>{sammelTitel(x, liste)}</b>{sub ? <small>{sub}</small> : null}{profil ? <KompassAngaben eintraege={x.eintraege} profil={profil} /> : null}</span><i className="lgn-pfeil" aria-hidden="true" />
     </button>
       {auf ? <div className="lgn-unter" id={id}><ul className="lgn-reihen">{sicht.map(({ e, n }) => <Reihe key={e.id} e={e} n={n} titel={e.person || e.wo || null} was={gemischt} oeffnen={oeffnen} />)}</ul>
         {stellen.length > sicht.length ? <ZnKnopf onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({stellen.length})</ZnKnopf> : null}</div> : null}
@@ -108,25 +100,29 @@ function Sammel({ x, liste, oeffnen }) {
   );
 }
 /** `zahl` : le nombre écrit au-dessus ; quand la liste a un autre nombre de lignes, le bouton dit seulement « Alle zeigen ». */
-function Reihen({ sachen: liste, von, zahl, oeffnen, leer }) {
+function Reihen({ sachen: liste, von, zahl, oeffnen, leer, profil = null }) {
   const [alle, setAlle] = useState(false);
   if (!liste.length) return <p className="zn-satz">{tt(leer)}</p>;
   const sicht = alle ? liste : liste.slice(0, REIHEN);
   return (<>
-    <ul className="lgn-reihen">{sicht.map((x) => (x.eintraege.length > 1 ? <Sammel key={x.id} x={x} liste={von} oeffnen={oeffnen} /> : <Reihe key={x.id} e={x.eintraege[0]} oeffnen={oeffnen} />))}</ul>
+    <ul className="lgn-reihen">{sicht.map((x) => (x.eintraege.length > 1 ? <Sammel key={x.id} x={x} liste={von} oeffnen={oeffnen} profil={profil} /> : <Reihe key={x.id} e={x.eintraege[0]} oeffnen={oeffnen} profil={profil} />))}</ul>
     {liste.length > sicht.length ? <ZnKnopf onClick={() => setAlle(true)}>{tt("Alle zeigen")}{zahl === liste.length ? ` (${zahl})` : ""}</ZnKnopf> : null}
   </>);
 }
 
+/** Zwei Zahlen gehören zusammen : « 5 · 83 Fälle » (COORD, 26.12) ; ohne zweite Zahl nichts. */
+const Dabei = ({ n, wort = n === 1 ? "Fall" : "Fälle" }) => (n === null || n === undefined ? null : <small data-zweite=""> · {n} {tt(wort)}</small>);
+/** Die Sachen einer Liste und, wenn es mehr sind, ihre Fälle : dieselbe Summe steht in den Zeilen darunter. */
+const Sachen = ({ l }) => { const n = sachenZahl(l), f = faelleIn(l); return <>{zahlOderStrich(n)}{f !== n ? <Dabei n={f} /> : null}</>; };
 function Horizonte({ liste, jetzt, oeffnen }) {
   const h = horizonteVon(liste, jetzt), [an, setAn] = useState(HORIZONT.HEUTE);
   return (
     <ZnAbschnitt titel={tt("Was kommt")} data-anker="lage.horizonte">
       <div className="lgn-reiter" role="tablist">
-        {HORIZONTE.map(([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? zahlOderStrich(sachenZahl(h[id])) : "–"}</b></button>)}
+        {HORIZONTE.map(([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? <Sachen l={h[id]} /> : "–"}</b></button>)}
       </div>
       {liste.gelesen ? <Reihen key={an} sachen={h[an]} von={liste} zahl={sachenZahl(h[an])} oeffnen={oeffnen} leer={leerSatz("Dafür ist nichts offen.")} /> : <p className="zn-satz">{tt("nicht gelesen")}</p>}
-      {h[HORIZONT.OHNE].length ? <details className="lgn-ohne"><summary><b>{tt("Ohne Datum")}</b><span>{sachenZahl(h[HORIZONT.OHNE])}</span></summary><Reihen sachen={h[HORIZONT.OHNE]} von={liste} zahl={sachenZahl(h[HORIZONT.OHNE])} oeffnen={oeffnen} leer="" /></details> : null}
+      {h[HORIZONT.OHNE].length ? <details className="lgn-ohne"><summary><b>{tt("Ohne Datum")}</b><span><Sachen l={h[HORIZONT.OHNE]} /></span></summary><Reihen sachen={h[HORIZONT.OHNE]} von={liste} zahl={sachenZahl(h[HORIZONT.OHNE])} oeffnen={oeffnen} leer="" /></details> : null}
     </ZnAbschnitt>
   );
 }
@@ -140,26 +136,32 @@ function AuftragReihe({ a, onAssistent }) {
     : <li className="lgn-auftrag" data-auftrag={a.id}><b>{titel}</b><span className="zn-stand" data-ton={ton}>{tt(wort)}</span>{a.grund ? <small>{a.grund}</small> : null}</li>;
 }
 
-function Dimension({ d, liste, lage, gelesen, oeffnen, onAssistent }) {
-  const leer = d.zahl === 0 && !d.sachen.length;
+/** Das Radar, wie der Rest der Lage : was, bis wann, sonst was, und die Lösung ; das Dringende zuerst. Die Zeilen von gestern sagten nur den Titel. (smart:radar_1226) */
+function Radar({ d, oeffnen, jetzt }) {
+  const gruppen = useMemo(() => lageStart({ eintraege: d.eintraege, vorn: d.eintraege }, jetzt), [d.eintraege, jetzt]);
+  return gruppen.map((g) => <Dringend key={g.k} g={g} erste={null} oeffnen={oeffnen} jetzt={jetzt} />);
+}
+function Dimension({ d, liste, jetzt, lage, gelesen, oeffnen, zurListe, onAssistent }) {
+  const radar = d.id === "radar" && radarNeuAn(), genannt = new Set(d.ungelesen.map((u) => u.thema)), fehlt = radar ? radarFehlt(liste).filter((x) => !genannt.has(x)) : [], leer = d.zahl === 0 && !d.sachen.length && !fehlt.length, zweite = zweiteZahl(d, lage && Array.isArray(lage.dimensionen) ? lage.dimensionen.find((x) => x && x.id === d.id) : null);
   return (
     <li><details data-dimension={d.id} data-gelesen={d.zahl === null ? "nein" : "ja"}>
-      <summary><i aria-hidden="true">{d.ic}</i><b>{tt(d.wort)}<small>{tt(d.name)} · {tt(d.satz)}</small></b><span>{d.zahl === null ? tt("nicht gelesen") : `${zahlOderStrich(d.zahl)}${d.id === "kette" ? ` ${tt("bei dir")}` : ""}`}</span></summary>
-      {d.zusatz && d.zahl ? <p className="zn-satz">{tt(d.zusatz)}</p> : null}
-      {leer ? <p className="zn-satz" data-leer="">{tt(leerSatz(d.id === "kette" ? "Kein laufender Ablauf wartet auf dich." : "Dafür ist nichts offen."))}</p> : null}
+      <summary><LinienIcon name={ZEICHEN[d.id]} size={18} /><b>{tt(d.wort)}</b><span>{d.zahl === null ? tt("nicht gelesen") : `${zahlOderStrich(d.zahl)}${d.id === "kette" ? ` ${tt("bei dir")}` : ""}`}{zweite && (d.zahl || zweite.zahl) ? <Dabei n={zweite.zahl} wort={zweite.wort} /> : null}</span></summary>
+      <p className="zn-satz" data-satz="">{tt(d.satz)}{d.zusatz && d.zahl ? ` ${tt(d.zusatz)}` : ""}</p>
+      {leer ? <p className="zn-satz" data-leer="">{tt(leerSatz(d.id === "kette" ? "Kein laufender Ablauf wartet auf dich." : radar ? "Bei dir ist nichts offen, was eine Prüfung finden würde." : "Dafür ist nichts offen."))}</p> : null}
       {d.dazu ? <p className="zn-satz">{tt("Dazu")} {d.dazu} {tt(d.dazu === 1 ? "weiterer Punkt" : "weitere Punkte")}.</p> : null}
-      {d.sachen.length ? <Reihen sachen={d.sachen} von={liste} zahl={d.dazu ? null : d.zahl} oeffnen={oeffnen} leer="" /> : null}
+      {radar ? <Radar d={d} oeffnen={oeffnen} jetzt={jetzt} /> : d.sachen.length ? <Reihen sachen={d.sachen} von={liste} zahl={d.dazu ? null : d.zahl} oeffnen={oeffnen} leer="" profil={d.id === "kompass" ? liste.profil : null} /> : null}
       {d.auftraege.length ? <ul className="lgn-reihen">{d.auftraege.map((a) => <AuftragReihe key={a.id} a={a} onAssistent={onAssistent} />)}</ul> : null}
+      {fehlt.length ? <p className="zn-satz" data-anker="lage.radar.ungelesen">{tt("Nicht gelesen")}: {fehlt.map((x) => tt(x)).join(", ")}</p> : null}
       {d.ungelesen.map((u) => <p key={u.regel} className="zn-satz" data-ungelesen={u.regel}>{tt(u.thema)}: {tt("noch nicht geprüft")}</p>)}
       {d.ungelesen.map((u) => <ZnKnopf key={u.regel} onClick={() => oeffnen(u.ziel)}>{tt(u.geste)}</ZnKnopf>)}
       {d.id === "assistent" && onAssistent ? <ZnKnopf onClick={onAssistent}>{tt("Wily fragen")}</ZnKnopf> : null}
-    </details><DimensionFuss d={d} lage={lage} gelesen={gelesen} oeffnen={oeffnen} /></li>
+    </details><DimensionFuss d={d} lage={lage} gelesen={gelesen} oeffnen={oeffnen} zurListe={zurListe} /></li>
   );
 }
-function Dimensionen({ dimensionen, liste, lage, gelesen, oeffnen, onAssistent }) {
+function Dimensionen({ dimensionen, liste, jetzt, lage, gelesen, oeffnen, zurListe, onAssistent }) {
   return (
     <ZnAbschnitt titel={tt("So denkt Wily mit")} data-anker="lage.dimensionen">
-      <ul className="lgn-dims">{dimensionen.map((d) => <Dimension key={d.id} d={d} liste={liste} lage={lage} gelesen={gelesen} oeffnen={oeffnen} onAssistent={onAssistent} />)}</ul>
+      <ul className="lgn-dims">{dimensionen.map((d) => <Dimension key={d.id} d={d} liste={liste} jetzt={jetzt} lage={lage} gelesen={gelesen} oeffnen={oeffnen} zurListe={zurListe} onAssistent={onAssistent} />)}</ul>
     </ZnAbschnitt>
   );
 }
@@ -261,7 +263,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
       {/* 24.12. : « Josan denkt mit » se lit sans clic, tout en bas de la page (jamais en haut, ordre 556) ; posé avec le reste, après le premier dessin. */}
       {zahlen || mehr ? <div className="lgn-raster lgn-denkt" data-anker="lage.denkt">
         {l ? neuV ? <Vorschau liste={l} kommt={kommt} jetzt={zeit} oeffnen={oeffnen} /> : <Horizonte liste={l} jetzt={jetzt} oeffnen={oeffnen} /> : null}
-        {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen, offen: bestand ? bestand.offen : null, vorschau: neuV && kommt ? vorschauDimension(l, kommt, zeit) : null })} liste={l} lage={lage} gelesen={!!l.gelesen} oeffnen={oeffnen} onAssistent={onAssistent} /> : null}
+        {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen, offen: bestand ? bestand.offen : null, vorschau: neuV && kommt ? vorschauDimension(l, kommt, zeit) : null })} liste={l} jetzt={jetzt} lage={lage} gelesen={!!l.gelesen} oeffnen={oeffnen} zurListe={() => { setAuf(true); zeigen([], { stelle: "lage.liegt" }); }} onAssistent={onAssistent} /> : null}
         <div className="lgn-spalte"><Auftraege auftraege={auftraege} onAssistent={onAssistent} />{messung}</div>
       </div> : null}
     </Zn>

@@ -58,6 +58,7 @@ export const FOLGE = Object.freeze({
   aufgabe_ueberfaellig: "Die Aufgabe bleibt liegen",
   aufgabe_blockiert: "Die Aufgabe bleibt liegen",
   nk_frist_ueberschritten: "Der Mangel bleibt bestehen",
+  nk_massnahme_fehlt: "Der Mangel bleibt bestehen",
   nk_wirksamkeit_offen: "Niemand weiß, ob die Korrektur gewirkt hat",
 });
 export const folgeVon = (e) => FOLGE[regelFuerKarte(e)] || "";
