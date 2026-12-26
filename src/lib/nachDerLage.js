@@ -6,6 +6,8 @@
 //  darauf). Gezeigt = die Zahlen des Leitstands sind da (lageZeigt), oder ihr Kompass ist gelesen (Profile ohne Leitstand). Bleibt
 //  beides aus (Lesung gescheitert) : STEHT_MS nach ihrem Erscheinen, an schwacher Leitung doppelt so lange, wie sie bis dahin gebraucht hat ;
 //  mit festen 9 s kamen die 2,4 MB bei 400 kbit/s doch wieder mitten hinein (gemessen). Kommt die Lage gar nicht, geht es nach HOECHSTENS_MS trotzdem los : verschoben, nie weggelassen. Danach : sofort.
+//  Nicht weiter verschieben : fast jeder Schirm des Büros braucht geteilt-spaet. Gemessen (400 kbit/s) mit « erst, wenn der Mensch rollt » : der erste
+//  Tipp auf Unterkunft wartete 48 s statt 34 s.
 // ============================================================
 import { useEffect, useState } from "react";
 
