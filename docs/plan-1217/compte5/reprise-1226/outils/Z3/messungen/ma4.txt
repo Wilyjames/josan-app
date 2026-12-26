@@ -1,0 +1,64 @@
+### urlaub · gutes Netz : {"state:antraege":1,"antraege_kv_eintraege":1,"app_state_datei_segmente":1,"app_state_datei_segment":1}
+     {"dialog":null,"worte":["Antrag gesendet"]}
+gut  weg      24 s
+gut  stumm    42 s · pageerror: Failed to fetch
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### krank · gutes Netz : {"state:antraege":1,"antraege_kv_eintraege":1,"app_state_datei_segmente":1,"app_state_datei_segment":1}
+     {"dialog":null,"worte":["Krankmeldung gesendet — gute Besserung!"]}
+gut  weg      24 s
+gut  stumm    42 s · pageerror: Failed to fetch
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### sonstig · gutes Netz : {"state:antraege":2,"notifications":1,"antraege_kv_eintraege":1,"app_state_datei_segmente":1,"app_state_datei_segment":1}
+     {"dialog":null,"worte":["Antrag gesendet"]}
+gut  weg      24 s
+gut  stumm    42 s · pageerror: Failed to fetch
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  20 s
+gut  zustumm  24 s
+### vorschuss · gutes Netz : {"state:sonstige_antraege":1,"notifications":3,"event_log":1,"antraege_kv_eintraege":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["✓ Antrag gesendet"]}
+ROT  weg      state:sonstige_antraege 1 → 0 ; notifications 3 → 0 ; event_log 1 → 0 ; antraege_kv_eintraege 1 → 0 ; event_log_2026_12 1 → 0
+ROT  stumm    state:sonstige_antraege 1 → 0 ; notifications 3 → 0 ; event_log 1 → 0 ; antraege_kv_eintraege 1 → 0 ; event_log_2026_12 1 → 0 · pageerror: Failed to fetch
+ROT  spaet    state:sonstige_antraege 1 → 0 ; notifications 3 → 0 ; event_log 1 → 0 ; antraege_kv_eintraege 1 → 0 ; event_log_2026_12 1 → 0 · zweites Drücken : gedrückt
+ROT  verloren state:sonstige_antraege 1 → 0 ; notifications 3 → 0 ; event_log 1 → 0 ; antraege_kv_eintraege 1 → 0 ; event_log_2026_12 1 → 0
+ROT  zu       state:sonstige_antraege 1 → 0 ; notifications 3 → 0 ; event_log 1 → 0 ; antraege_kv_eintraege 1 → 0 ; event_log_2026_12 1 → 0
+ROT  zuspaet  state:sonstige_antraege 1 → 0 ; notifications 3 → 0 ; event_log 1 → 0 ; antraege_kv_eintraege 1 → 0 ; event_log_2026_12 1 → 0
+ROT  zustumm  state:sonstige_antraege 1 → 0 ; notifications 3 → 0 ; event_log 1 → 0 ; antraege_kv_eintraege 1 → 0 ; event_log_2026_12 1 → 0
+### nachricht · gutes Netz : ARRÊT locator.fill: Timeout 30000ms exceeded.
+     {}
+### nachmelden · gutes Netz : {"state:antraege":1,"antraege_kv_eintraege":1,"app_state_datei_segmente":1,"app_state_datei_segment":1}
+     {"dialog":"","worte":["Antrag gesendet","Gesendet am 26.12. um 06:13 Uhr. Die Disposition ist dran. Der Tag zählt erst nach ihrer Freigabe.","offen — wartet auf Prüfung"]}
+gut  weg      24 s
+gut  stumm    72 s
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### abweichung · gutes Netz : {"state:nichtkonformitaeten":2,"notifications":4,"event_log":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["Aus deinem echten Plan","Abweichung gemeldet. Die Qualitätsstelle sieht sie."]}
+gut  weg      24 s
+gut  stumm    42 s
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### verlust · gutes Netz : {"state:material":3,"event_log":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["✓ Verlust gemeldet — das Büro prüft deine Meldung"]}
+gut  weg      24 s
+gut  stumm    64 s
+gut  spaet    50 s · zweites Drücken : ging nicht
+gut  verloren 21 s
+gut  zu       21 s
+ROT  zuspaet  ARRÊT page.evaluate: Target page, context or browser has been closed

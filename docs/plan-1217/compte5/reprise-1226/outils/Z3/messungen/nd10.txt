@@ -1,0 +1,19 @@
+### nichtdurch · gutes Netz : {"state:notation":1,"state:durchfuehrung":1,"notifications":1,"event_log":2,"event_log_2026_12":2}
+     {"dialog":null,"worte":["✓ Nicht durchgeführt","Wily hat hier gerade keinen Vorschlag; in deiner Lage wartet etwas."]}
+gut  weg      27 s
+gut  stumm    41 s · pageerror: Failed to fetch
+gut  spaet    51 s · zweites Drücken : ging nicht
+gut  verloren 21 s
+gut  zu       21 s
+gut  zuspaet  20 s
+ROT  zustumm  state:notation 1 → 0 ; state:durchfuehrung 1 → 0 ; notifications 1 → 0 ; event_log 2 → 0 ; event_log_2026_12 2 → 0
+### matposition · gutes Netz : {"plan:week:21.12-27.12.26":1,"plan_bloecke":1}
+     {"dialog":null,"worte":["Änderungen werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. Die Tages-Nachricht geht an alle MA, die an dem Tag auf der Ba"]}
+gut  weg      23 s
+gut  stumm    45 s
+gut  spaet    45 s · zweites Drücken : gedrückt
+gut  verloren 21 s
+gut  zu       21 s
+ROT  zuspaet  plan:week:21.12-27.12.26 1 → 2
+gut  zustumm  23 s
+ROT : 2 von 16

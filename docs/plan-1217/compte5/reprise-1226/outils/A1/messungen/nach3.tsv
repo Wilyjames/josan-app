@@ -1,0 +1,29 @@
+c01	chefin	Sag mal, haben wir dieses Jahr unterm Strich mehr umgesetzt als letztes?	Umsatz 2026 und 2025 im Vergleich mit Differenz; fehlen Vorjahreszahlen, das klar sagen.
+c02	chefin	Welcher Kunde lässt uns am längsten aufs Geld warten?	Kunde mit den ältesten bzw. am längsten offenen Rechnungen, mit Betrag und Tagen.
+c03	chefin	Ich sitz grad beim Weihnachtskaffee und mir fällt ein: ist über die Feiertage eigentlich irgendwas schiefgelaufen auf den Baustellen?	Abweichungen, Ausfälle oder Meldungen seit 24.12. mit Baustelle, oder klar, dass nichts gemeldet ist.
+c05	chefin	Was kostet uns die Pension Probe im Monat und lohnt sich das noch, so leer wie die immer ist?	Monatskosten und Belegung der Pension Probe; Einschätzung nur auf Basis vorhandener Zahlen.
+c08	chefin	Der Joris hat mich gestern wegen ner Lohnerhöhung angehauen. Was kriegt der momentan die Stunde, und wann haben wir da zuletzt was dran gemacht?	Aktueller Stundenlohn von Joris Fernbach und Datum der letzten Änderung; fehlende Angabe klar benennen.
+c09	chefin	Wieviele Leute sind denn jetzt eigentlich fest bei uns angestellt, also ohne die Subunternehmer?	Zahl der eigenen aktiven Mitarbeiter, getrennt von Subunternehmern, oder klar, dass die Trennung fehlt.
+c10	chefin	Gibts Nachträge wo der Kunde sich einfach nich meldet?	Eingereichte, unbeantwortete Nachträge mit Projekt, Betrag und Alter.
+c11	chefin	Welches Auto frisst am meisten Sprit?	Fahrzeug mit dem höchsten Verbrauch oder den höchsten Kraftstoffkosten, mit Zahl und Zeitraum.
+c12	chefin	Hat die Konkurrenz den Auftrag in Modellingen gekriegt oder sind wir da noch im Rennen?	Klar sagen, dass Vergaben an Mitbewerber nicht bekannt sind; vorhandene Projektdaten zu Modellingen Hbf nennen.
+c13	chefin	Wer ist dieses Jahr am häufigsten krank gewesen, und war das eher am Stück oder immer mal so ein Tag?	Person mit den meisten Krankheitstagen 2026, mit Tagen und Zahl der Zeiträume, ohne Unterstellung.
+c15	chefin	Mal angenommen der Sverre fällt den ganzen Januar aus, wen hätten wir denn da sonst noch als SAS?	Andere Personen mit gültiger Funktion 300 SAS und, soweit bekannt, ihre Verfügbarkeit im Januar.
+c19	einsatzleiter	I hob gestern den Dario auf d'Nacht eigsetzt, derf der morgn in da Fria scho wieda raus?	Ende der letzten Schicht von Dario Beispiel, Beginn der nächsten und Prüfung der 11 Stunden Ruhezeit.
+c21	einsatzleiter	wie wirdsn wetter in übungstal am dienstag, müssn die jungs lange unterhosn einpackn	Klar sagen, ob Wetterdaten vorliegen; keine Vorhersage erfinden.
+c22	einsatzleiter	Bei wem fährt der Nico am Montag mit und wo steigt er ein?	Fahrer, Fahrzeug, Treffpunkt und Zeit für Nico Versuch am 28.12.2026; fehlende Angaben benennen.
+c24	einsatzleiter	Der Hanno behauptet, er hätte die komplette KW 1 frei, stimmt das? Weil ich hab ihn doch in Probeheim drin.	Urlaub oder Abwesenheit von Hanno Scheinbar in KW 1 samt Status, Einsatz in Probeheim und Hinweis auf einen Konflikt.
+c25	projektmanager	Welche Leistungsnachweise aus dem Dezember sind immer noch nicht unterschrieben zurück?	Dezember-Nachweise ohne Unterschrift mit Projekt, Datum und Anzahl.
+c26	projektmanager	Wie weit sind wir bei Projekt Übung Drei vom Budget her, und bis wann läuft das Ding laut Vertrag?	Verbrauchtes und gesamtes Budget sowie Enddatum von Projekt Übung Drei; fehlende Werte benennen.
+c27	projektmanager	Kunde Zwei meckert, wir hätten am 17. nur drei statt vier Mann gestellt. Wer war denn da wirklich vor Ort?	Eingesetzte Personen am 17.12.2026 für Kunde Zwei, mit Baustelle, Funktion und Soll-Ist-Vergleich.
+c28	projektmanager	kann ich projekt eins schon komplett abrechnen oder fehlt da noch was	Offene Schichten, Nachweise oder Nachträge von Projekt Übung Eins, die der Abrechnung im Weg stehen.
+c33	teamleiter	Wie viele Überstunden hab ich eigentlich aufm Konto, un kann ich mir die auch auszahle lasse?	Eigener Überstundenstand; zur Auszahlung hinterlegte Regel nennen oder ans Büro verweisen.
+c36	verwaltung	Bei wem läuft im ersten Quartal irgendein Schein oder die Tauglichkeit ab?	Personen mit Nachweisen, die von Januar bis März 2027 ablaufen, mit Art und Datum.
+c39	verwaltung	Ist das Schreiben von der Berufsgenossenschaft schon beantwortet worden?	Klar sagen, ob solcher Schriftverkehr geführt wird; allenfalls passende Aufgabe oder Nachricht nennen.
+c40	verwaltung	Welche Rechnungsnummer kommt als nächstes und wann ging die letzte raus?	Letzte Rechnung mit Nummer und Datum sowie nächste Nummer; falls diese nicht feststeht, klar sagen.
+s1	chefin	der rosen montag nächstes jahr hat da schon einer frei haben wollen	S2
+s2	chefin	wem hab ich im dezember den urlaub abgelehnt	S2
+s3	chefin	an welchem wochentag melden sich die leut am meisten krank	S2
+s4	chefin	mi 30. is da wer auf lehrgang	S2
+s5	chefin	auf welcher bst falln die meisten krank aus im dez	S2
+s6	chefin	gab's im dezember einen tag wo keiner krank war	S2

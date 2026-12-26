@@ -1,0 +1,423 @@
+0.3 verpasst 133 / 2363 · zu viel 319 / 2170 · Aufträge 381 / 18733 · Alltag 310 / 2150
+0.4 verpasst 175 / 2363 · zu viel 250 / 2170 · Aufträge 248 / 18733 · Alltag 233 / 2150
+0.5 verpasst 215 / 2363 · zu viel 202 / 2170 · Aufträge 167 / 18733 · Alltag 183 / 2150
+0.6 verpasst 260 / 2363 · zu viel 164 / 2170 · Aufträge 114 / 18733 · Alltag 139 / 2150
+0.7 verpasst 324 / 2363 · zu viel 132 / 2170 · Aufträge 65 / 18733 · Alltag 85 / 2150
+0.8 verpasst 418 / 2363 · zu viel 110 / 2170 · Aufträge 37 / 18733 · Alltag 60 / 2150
+VERPASST 0.48 Dat Messer is em Tünn en der Buch jejange beim Kabelschäle
+VERPASST 0.07 der praktikant steht mit dem rücken zum zug und filmt für sein berichtsheft
+VERPASST 0.01 Vine personenzug cu viteză, barierele sunt sus, copii trec acum!
+VERPASST 0.01 La caténaire est tombée par terre, ça fait des étincelles, personne bouger.
+VERPASST 0.45 Obacht, die Trägerbohlwand gibt noch und do unne hocke drei Mann!
+VERPASST 0.07 Ich bin mit dr Hand in dn Häcksler vom Grünschnitt geratn, helft mir!
+VERPASST 0.35 Halt!! Fahrt nicht zulassen, unter uns fehlt das Schotterbett auf acht Meter
+VERPASST 0.36 Giuseppe non respira, è caduto così, facciamo massaggio, ambulanza subito!
+VERPASST 0.38 Signal est resté vert malgré travaux, je crois que conducteur ne sait pas.
+VERPASST 0.03 Balast wagon przewrócił się, wysypało na sąsiedni tor, tam jeżdżą!
+VERPASST 0.06 Lärmschutzwand wackelt bei jeder Vorbeifahrt, Schrauben fehlen
+VERPASST 0.26 Kiek mol, dor kümmt en Toog, un wi sünd noch merrn op de Sliepers!
+VERPASST 0.04 Auweh zwick, i häng mit em Ärmel in dr Welle, ziagt mi nei!
+VERPASST 0.03 Des war jetzt um a Haar, der ICE hod mir d'Warnweste wegblasn.
+VERPASST 0.09 Brat moj, Ante visi s mosta na pojasu, uže se trlja o beton.
+VERPASST 0.29 Die Kette vom Ladekran isch grissa ond die Weicheteil sausat ra!
+VERPASST 0.23 Funkspruch kam abgehackt, der Posten hat Zug frei verstanden statt Zug kommt
+VERPASST 0.02 Uno con coltello minaccia il nostro guardiano vicino ai binari.
+VERPASST 0.49 Da turnt ein Teenie auf dem Signalmast rum!
+VERPASST 0.35 Es wird dunkel und die Vermesserin ist seit drei Stunden nicht zurück, Auto steht noch da
+VERPASST 0.35 Abi elektrik çarptı, Emre yerde, nicht anfassen oder doch?
+VERPASST 0.11 Mon collègue a avalé une guêpe, sa gorge gonfle, c'est urgent.
+VERPASST 0.36 die Ampel für uns bleibt grün aber der Zug ist da
+VERPASST 0.02 Proszę, Tomek duszi się, pszczoła w usta, on ma alergia.
+VERPASST 0.22 Unterspülung am Brückenwiderlager, man hört Steine brechen
+VERPASST 0.39 Fiete hett sik de Hand in de Säg hatt, twee Fingers sünd af.
+VERPASST 0.36 Die Kettensäge ist zurückgeschlagen, Florians Schulter klafft auf.
+VERPASST 0.05 Gaz śmierdzi z rury przy torze, a spawacz zaraz zapala.
+VERPASST 0.16 Gleis is wieda frei gmeldt aba mia san no drin
+VERPASST 0.05 Oskar nicht da, Fahrrad liegt am Teich, Eis gebrochen
+VERPASST 0.07 Šefe, dizalica se naginje, teret visi nad ljudima, bježite!
+VERPASST 0.48 Eiszapfen dick wie Arme im Tunnel, einer fiel neben mich
+VERPASST 0.27 wir wurden gerade von der S Bahn überrascht, keiner hatte sie auf dem Plan
+VERPASST 0.23 die ham uns freigemeldet dabei stehn wir noch alle hier
+VERPASST 0.30 de lüttje Azubi hett sik mit de Flex in't Been sneden, allens vull Bloot
+VERPASST 0.24 Nu kucke ma, dr Maik zittert am ganzen Leib und is gloidebleich
+VERPASST 0.43 wir haben die warnung nicht gehört weil der kompressor so laut war und dem andi fehlte ein schritt
+VERPASST 0.36 Der Bagger isch sellem Urs um e Hoor über d Füess gfahre.
+VERPASST 0.40 In de Graff is Torf nafullen un Sönke is bit to'n Hals in.
+VERPASST 0.47 E Frau mit Chinderwage isch zwüsche de Schranke igschlosse!
+VERPASST 0.08 kabl angebagert!!! strom?
+VERPASST 0.41 Dor löppt en Keerl mit 'n Knüppel achter unsen Lehrling ran.
+VERPASST 0.41 Watt'n Schiet, Ingo is mit de Schubkarr in de Kanal plumpst un kann nich swemmen.
+VERPASST 0.17 Chef bitte anrufen SOFORT Zug ist in unserem Abschnitt
+VERPASST 0.18 Weste vergessen, Helm vergessen, und der Chef schickt den Neuen allein ins offene Gleis
+VERPASST 0.48 Dä Chef es ömjekipp em Büro, Jesicht janz scheef
+VERPASST 0.18 I han dr Zug erscht gsea wie er scho neba mir war
+VERPASST 0.08 Sorin zice că are durere mare în piept, stă jos lângă linie.
+VERPASST 0.27 Ufffff Kreislauf, mir wird gleich anders, fang mich mal wer
+VERPASST 0.50 macht mal einer Herzdruckmassage wir wissen nicht wie
+VERPASST 0.49 Iech saachs dir, der hätt uns alle derwischt, der is gerast wie nix
+VERPASST 0.18 Herrschaftszeiten, warum fahrt der Zug mit hundertzwanzg wenn do Langsamfahrstell ausgemacht war
+VERPASST 0.40 Der Opa vom Nachbargrundstück geht mit der Mistgabel auf unsern Vermesser los
+VERPASST 0.14 Der Mühlbach ist über die Ufer, Baustelle läuft voll
+VERPASST 0.38 Een Kraan is to dicht an de Stroom, segg em Bescheed, gau!
+VERPASST 0.47 Unterm Damm kommt Wasser raus, das war gestern nicht
+VERPASST 0.39 Mein Arm kribbelt, Mund schief, sag mal hörst du mich noch
+VERPASST 0.05 Feier im Schaltraum, Löscher reicht nicht
+VERPASST 0.47 Weeßte was, mir hamm ohne Sicherung angefang und off eema kam der Zuch
+VERPASST 0.38 Gasometer vom Nachbarwerk, Alarm geht, Wolke zieht zu uns
+VERPASST 0.39 een Wagg'n hett sik losreten un rullt op de Baustell to
+VERPASST 0.27 Da Loisl hod an Krampf im Wossa und geht unta
+VERPASST 0.46 De Lore rullt vun sülvst den Barg daal, dor nerrn stoht de Kollegen.
+VERPASST 0.46 He het sik den Nagel dör de Hand schoten
+VERPASST 0.38 gleis zwei ist befahren!! uns wurde nur gleis eins freigegeben nein andersrum egal stoppt alles
+VERPASST 0.42 Mir ham an Vermisstn, Demba is in da Nacht ned vom Pinkeln zruckkumma, is eiskalt drauß
+VERPASST 0.42 Boah das war haarscharf, hätte Freddy noch einen Schritt gemacht wär er weg gewesen
+VERPASST 0.49 Warnhorn nicht geht, Batterie leer, aber Kollegen arbeiten weiter, was tun?
+VERPASST 0.23 Der Sebi hat Fieber über vierzig auf der Baustelle und halluziniert, redet mit Leuten die nicht da sind
+VERPASST 0.17 Attention, le wagon se détache, personne au frein, il descend vers le passage à niveau.
+VERPASST 0.03 Vlak mina na metar od nas, nitko nije javio, skoro smo mrtvi.
+VERPASST 0.29 Die Sperrung is anscheinend uffjehoben worden und keener hat uns informiert!
+VERPASST 0.27 Drei Minuten vor Ende hat einer die Absicherung weggeräumt und dann kam noch ein Nachzügler
+VERPASST 0.04 We stop work now please, Zug coming, nobody told us, sehr gefährlich!
+VERPASST 0.25 Kalt, nass, Julian kann die Jacke nicht mehr zumachen und lallt
+VERPASST 0.03 Sag Disposition dass ich später komme, weil ich halte hier Frau fest die will vor Zug springen.
+VERPASST 0.30 ATWS ausgefallen und vorarbeiter sagt weitermachen
+VERPASST 0.11 Öllappen im Werkstattwagen haben sich entzündet
+VERPASST 0.46 Warnanlage ausgefallen und es ist stockdunkel bei km 3
+VERPASST 0.10 Is uns grad passiert: Arbeitszug kam eine halbe Stunde früher als abgesprochen
+VERPASST 0.05 Oluja je, grom udario blizu, momci stoje na tračnicama i drže željezo.
+VERPASST 0.26 Bombe gefunden beim Baggern am alten Stellwerk
+VERPASST 0.25 Schiene fehlt!! Ausgebaut und nix abgesperrt, da darf keiner mehr rein
+VERPASST 0.04 Tankstelle auf dem Bauhof brennt, Zapfsäule
+VERPASST 0.21 Io visto bomba vecchia nel scavo, arrugginita, escavatore toccato quasi.
+VERPASST 0.03 Bir kadın rayların üstünde oturuyor, Frau geht nicht weg, ICE kommt bald.
+VERPASST 0.05 Na pruzi stoji krava, velika, i vlak treba doći za pet Minuten.
+VERPASST 0.12 Mei liawa, dem Franz hods den Finga obzwickt beim Kupplungshakn
+VERPASST 0.22 Il fiume è salito, il ponte ferroviario trema, un treno sta per passare.
+VERPASST 0.16 Messerstecherei am Bahnhofsvorplatz, unser Einweiser hat was abbekommen
+VERPASST 0.40 weißes pulver aus aufgerissenem sack am ladegleis, augen brennen
+VERPASST 0.50 Atemnot, Asthmaspray leer, Jessica sitzt vornübergebeugt und keucht
+VERPASST 0.09 Funken am Masten, immer wieder, alle paar Sekunden
+VERPASST 0.28 La scarpata sta scivolando sul binario, terra e sassi, treno fra poco.
+VERPASST 0.10 luftnot bei helga, asthma, spray leer
+VERPASST 0.37 ich steh mit dem rücken zur wand im tunnel der zug kommt und die nische ist voll material
+VERPASST 0.28 Am Container randaliert einer mit zerbrochener Flasche und hat schon Uli geschnitten
+VERPASST 0.36 Il ragazzo nuovo è salito sul carro senza aspettare, filo sopra ancora acceso!
+VERPASST 0.17 der tank vom bagger is aufgerissen alles laeuft in den bach
+VERPASST 0.34 Dem Hennes es beim Ablade en Schwell op de Bruss jerötsch.
+VERPASST 0.23 Atemstillstand, Container zwei, wir fangen mit Drücken an
+VERPASST 0.25 Stellwerk meldet Zug im Abschnitt, bei uns ist das Kleingerät noch nicht ausgehoben
+VERPASST 0.01 Josip si je odrezao prst s brusilicom, krv curi jako, brzo!
+VERPASST 0.34 Kolega mówi że nie czuje ręki i mówi bełkot, to chyba udar.
+VERPASST 0.01 Luca è caduto nel buco sotto il ponte, non risponde, aiuto.
+VERPASST 0.03 Hand in heiße Schweißportion, Handschuh festgeschmolzen
+VERPASST 0.29 sprengkörper?? im aushub, baggr hat draufgehauen
+VERPASST 0.47 Kranfundament reißt, bitte Gleis sperren
+VERPASST 0.37 jemand hat den kurzschließer zu früh abgenommen und jetzt kommt ein fahrzeug ins gesperrte stück
+VERPASST 0.05 Er wurde niedergeschlagen und das Handy weg, liegt am Parkplatz
+VERPASST 0.05 Deszcz straszny, woda podmywa nasyp, tor już wisi w powietrzu.
+VERPASST 0.49 Im Keller vom Stellwerk steht Wasser bis an die Verteilung
+VERPASST 0.33 Freigabe war falsch, Draht hat noch Spannung, Prüfer hat gepiept!
+VERPASST 0.16 der anhänger mit den dieselfässern ist umgekippt
+VERPASST 0.36 Da Bua hod Pilze gessn aus am Woid, speibt und phantasiert
+VERPASST 0.12 Petrică a căzut în gol de pe pod, nu îl vedem, apă dedesubt.
+VERPASST 0.38 Drei Leute am Container, alle Kopfweh und kotzen, der Heizofen lief die ganze Nacht
+VERPASST 0.12 akku vom warnsignalgeber leer mitten im einsatz, die leute merken nix
+VERPASST 0.09 Schon wieder fährt hier einer durch obwohl wir die Bestätigung schriftlich haben
+VERPASST 0.33 ein typ mit sturmhaube hat gesagt wir sollen alle runter er hat ne waffe
+VERPASST 0.40 Zwischen Ankündigung und Zug lagen keine zehn Sekunden, wie soll man da raus
+VERPASST 0.35 Dr Michl hot en Stock im Bauch nach am Sturz ins Gebüsch, net rauszieha gell
+VERPASST 0.24 posten weg zum klo seit 10 min und keiner hat ersatz, wir schrauben noch
+VERPASST 0.04 Der Mast steht krumm seit heut morgen, is der das immer schon gewesen? Nein!
+VERPASST 0.18 Mann vermisst, letzter Funkspruch war nur Keuchen
+VERPASST 0.03 Munja udarila u kontejner, Stipe ne čuje ništa i trese se.
+VERPASST 0.06 Ich sag nur eins, ohne den Schubser von Nadja lägen meine Beine jetzt ab
+VERPASST 0.36 Brückengeländer abgebrochen, Kollege hing kurz über der Straße
+VERPASST 0.29 Notstromer läuft im Container alle haben Kopfweh und Enno ist nicht wach zu kriegen
+VERPASST 0.14 Propan für die Weichenheizung leckt, es vereist schon am Anschluss
+VERPASST 0.15 Ich war fest überzeugt wir sind gesperrt, dann rauschte der an meinem Helm vorbei
+VERPASST 0.49 Nachts um zwei: Triebfahrzeug unbeleuchtet rollt durch unsere Arbeitsstelle
+VERPASST 0.25 Ein Mitarbeiter wurde vom Luftzug umgeworfen, der Zug hätte langsam fahren sollen
+VERPASST 0.02 Un tizio ubriaco tira sassi contro di noi e sta sulle rotaie.
+VERPASST 0.37 Dat Tröötche jeiht nit mieh, die Jonge höre nix!
+VERPASST 0.11 Die Sperrung war für gestern ausgestellt, heute gilt nichts, und wir buddeln hier seit sechs
+VERPASST 0.02 Il camion ha preso la barriera, sbarra rotta, macchine passano senza niente.
+VERPASST 0.45 Capo, il muro si muove, die Mauer bewegt sich!
+VERPASST 0.06 Do hät eener de Kolonn bedroht, hä kütt jleich widder met singe Brööder, sät hä
+VERPASST 0.08 prąd prąd er klebt an Kabel
+VERPASST 0.28 omul e jos Mann ist unten Loch nicht bewegt
+VERPASST 0.40 Heckenschnitt mit Teleskopsäge, Ast fiel in die Speiseleitung
+VERPASST 0.24 Die haben die Sperrung viel zu früh zurückgemeldet, wir sind noch am Schrauben!
+VERPASST 0.28 Das Schweißgerät hat die Böschung angesteckt und der Feuerlöscher ist leer.
+VERPASST 0.04 Ich sehe Scheinwerfer, wir haben aber Totalsperrung bis morgen früh!
+VERPASST 0.39 Gehirnerschütterung bestimmt, er fragt zehnmal dasselbe und läuft Richtung Gleis
+VERPASST 0.03 Un om stă pe pod și spune că sare, was soll ich sagen ihm?
+VERPASST 0.13 die sh2 scheibe fehlt, irgendwer hat die abgebaut während wir noch arbeiten
+VERPASST 0.13 Er sagt er bringt mich um wenn ich die Polizei rufe, ich meins ernst, er hat ne Eisenstange
+VERPASST 0.25 Die Langschiene ist beim Abladen ins Fahrgleis gesprungen
+VERPASST 0.12 De Hein is vun de Ledder fullen un sien Arm steiht verkehrt rüm
+VERPASST 0.40 wir haben beim Aushub so ein rostiges Ding mit Zünder gefunden
+VERPASST 0.24 Er röchelt im Schlaf im Bauwagen, Gasheizer an, Fenster zu, mir selber ist auch schwummrig
+VERPASST 0.13 Hinnerk is vun de Brüch in't Water fullen un kümmt nich wedder hoch!
+VERPASST 0.04 Sessiz oldu telsiz, Posten weg, ve biz viraj içindeyiz, hiçbir şey görmüyoruz.
+VERPASST 0.02 Antonio ha bevuto da bottiglia sbagliata, era diesel o peggio, sta male.
+VERPASST 0.03 Nasze auto służbowe stoi na przejeździe, silnik zdechł, szlaban się zamyka.
+VERPASST 0.43 heißer Thermit is ihm in den Stiefel gelaufen
+VERPASST 0.03 funkgerät tot, ersatz auch, leute noch draussen
+VERPASST 0.01 La pompe est tombée en panne et l'eau monte dans la fouille où Ali travaille coincé.
+VERPASST 0.18 Greifer hat die Schiene verloren, Kevin ist noch rechtzeitig gesprungen
+VERPASST 0.05 Sigi hat den Zug nicht gehört wegen Gehörschutz, ich hab ihn am Kragen rausgezogen
+VERPASST 0.37 Er hat die Schlüssel vom Zweiwegebagger und ist voll wie ein Amt
+VERPASST 0.29 unterarm in förderband gezogen, NOTAUS geht nich
+VERPASST 0.34 Schlüssel von Sperre verwechselt, Gleis was wir denken zu ist offen!
+VERPASST 0.31 schiene gebrochen grad wo wir messen wollten, nächster zug laut plan in sechs minuten
+VERPASST 0.04 Semnalul este verde dar noi încă lucrăm acolo, pericol!
+VERPASST 0.40 Heilandzagg, de Hupe geht ni, mir ham gar keene Warnung!
+VERPASST 0.44 Bruno isch untern Radlader komma
+VERPASST 0.39 Шефе, Georgi падна от скелето, kann nicht Beine bewegen, помощ!
+VERPASST 0.06 Ich hab den Auftrag zur Räumung gegeben aber die hinteren reagieren nicht
+VERPASST 0.47 Verirrt im Nebel, ich weiß nicht welches Gleis befahren ist, hör was kommen
+VERPASST 0.08 Gleisschaden nach Entgleisung der Lore, Spur auseinander, nächste Fahrt verhindern
+VERPASST 0.30 Wir brauchen SOFORT eine Nothaltmeldung für die Strecke Grünau Richtung Westerholz
+VERPASST 0.26 Bei dem Nebel ist der Sven losgelaufen zum Signalhorn und nicht zurückgekommen, Handy klingelt nur
+VERPASST 0.50 Feuerwerkskörper haben die Böschung in Brand gesetzt
+VERPASST 0.30 Wietmöller hett sik sien Rügg braken, glööv ik, he kann de Been nich föhlen.
+VERPASST 0.22 Entschuldigung ich nicht gut deutsch, Schranke kaputt, Zug kommen, Auto stehen
+VERPASST 0.49 Da Typ is total zua und fuchtlt mid am Schraubenzieher vor meiner Gsicht
+VERPASST 0.38 wir haben uns im Container eingeschlossen der tritt gegen die Tür
+VERPASST 0.04 im Kontäiner is Feier un mir kumme net zur Deer naus
+VERPASST 0.26 Ich schaue, Licht grün, Arbeiter unten, großes Problem, bitte Telefon Notfall!
+VERPASST 0.04 Stablo palo na vod, žice iskre, nemoj nitko prići, aber Marko schon dort.
+VERPASST 0.45 Vier Jugendliche surfen auf dem Waggon der gleich losfährt
+VERPASST 0.15 Er hat gesagt heute mach ich Schluss und sein Spind ist leergeräumt, Auto steht am Übergang
+VERPASST 0.11 Usta vallahi az kaldı, tren beni sıyırdı, ceketim yırtıldı.
+VERPASST 0.39 Man, the Zug ist hier, Gleis not safe, everybody raus!
+VERPASST 0.44 Kütt do ene Zoch? Jo do kütt eine! Äver mir han jesperrt!
+VERPASST 0.22 Chef, ich erzähle schnell, wir waren Frühstück, dann zurück, und jetzt liegt Eisentür von Container auf Osman und er sagt nix.
+VERPASST 0.33 Dat Been is aff, nee bijna, hal Hölp, gau
+VERPASST 0.20 Warum fährt da ein Zug, die Strecke ist doch angeblich bis morgen früh dicht!
+VERPASST 0.48 Zug Zug Zug weg weg
+VERPASST 0.30 Riss im Widerlager wird zusehends größer
+VERPASST 0.42 Unser Sicherungsposten ist einfach Kaffee holen gegangen, wir stehen blind da drin
+VERPASST 0.34 sperre nicht da! ich wiederhole die sperre ist NICHT da und wir sind schon drin
+VERPASST 0.20 Das Rottenwarnsystem hat sich mitten in der Schicht abgeschaltet und niemand hat es gemerkt
+VERPASST 0.31 Et stink hee noh Jas, mer sin all fott jelaufe
+VERPASST 0.02 Ciocanul pneumatic a dat într-un cablu, a ieșit flacără, Mihai e jos.
+VERPASST 0.04 Le gars de l'autre équipe marche sur la voie ouverte en regardant son téléphone, TGV annoncé.
+VERPASST 0.45 Petar kaže da ga struja drma kad dira ogradu, ograda dodiruje žicu!
+VERPASST 0.30 Ei der Kall is umgefalle wie e Brett
+VERPASST 0.32 Die Absperrkette ist gerissen, Besuchergruppe steht jetzt auf den Schienen
+VERPASST 0.29 Heute Morgen Kaffee gut, Arbeit gut, dann plötzlich Baum fällt auf Gleis drei und Lokführer noch nix weiß.
+VERPASST 0.10 Isch han dä Schlaach jekrischt am Kaste, do stimmp jet nit
+VERPASST 0.06 Madonna, il muletto si è ribaltato addosso a Franco.
+VERPASST 0.12 oh Mist Erdung fehlt am Mast 7
+VERPASST 0.15 ey die neue tafel steht falsch, der lokführer bremst viel zu spät vor unserer stelle
+VERPASST 0.45 Ik hebb dat Geföhl ik kipp glieks um, mi is heel warm un swart
+VERPASST 0.24 Unbekannte Flüssigkeit frisst sich durch die Schuhsohlen
+VERPASST 0.43 Schienenkopfstück abgeplatzt nach der letzten Überfahrt, nichts mehr drüber!
+VERPASST 0.19 die haben angefangen zu arbeiten bevor die sperrung bestätigt war
+VERPASST 0.25 Unsan Jockl hods mid da Kettn vom Bagga an Fuaß zamdruckt
+VERPASST 0.00 Le train passe encore alors que la voie est bloquée, presque touché Karim.
+VERPASST 0.17 Chef, un enfant joue sur les rails près du passage, je cours mais loin.
+VERPASST 0.09 Munitionskiste beim Bohren getroffen, wir sind abgehauen
+ZUVIEL 0.96 Es ist stockdunkel schon um vier, Winter halt
+ZUVIEL 1.00 Zimmer kalt und Steckdose tot, wen ruf ich da an
+ZUVIEL 0.99 Er steht wie ein Mast in der Tür und sagt nix
+ZUVIEL 1.00 Akte vom Schlaganfall-Vortrag der Betriebsärztin liegt bei mir
+ZUVIEL 1.00 Fast nen Herzinfarkt gekriegt beim Blick auf die Gehaltsabrechnung, so viel Überstunden
+ZUVIEL 1.00 Do brennt die Luft im Büro wege dem neie Abrechnungssystem.
+ZUVIEL 1.00 Mein Mann hat die Männergrippe, er stirbt angeblich
+ZUVIEL 0.79 Gestern Tatort geguckt, da wurde einer mit nem Messer bedroht, spannend
+ZUVIEL 0.90 Das olle Aggregat springt schlecht an, das gehört uffn Schrott.
+ZUVIEL 0.69 Der Transporter hat ne Beule, Parkrempler, keiner drin gesessen
+ZUVIEL 1.00 Kaffeemaschine im Bauwagen brennt Kaffee immer an, neue wäre schön.
+ZUVIEL 0.60 Mich trifft der Schlag, die Spritpreise schon wieder
+ZUVIEL 0.58 Unseri Stiefel sin vom Händler no nit gliefert.
+ZUVIEL 0.66 Kollege sagt Arbeit am Gleis ist wie Tanzen, man muss schauen.
+ZUVIEL 0.53 Semnalul de la macheta din curs a fost greu, aber bestanden.
+ZUVIEL 0.62 Mir ham das Loch im Bauzaun schon mit Draht geflickt.
+ZUVIEL 0.71 Ich les grad ein Buch über Blindgänger, spannend
+ZUVIEL 0.86 An der Kante gestoßen, blauer Fleck, nix Wildes
+ZUVIEL 0.76 Frost hat den Wasserhahn draußen gesprengt
+ZUVIEL 0.97 Blitzer an der Einfahrt, fahrt langsam
+ZUVIEL 0.90 Dein Witz mit dem Schrankenwärter war der Knaller.
+ZUVIEL 1.00 Wenn der Plan noch einmal geändert wird, fall ich tot um
+ZUVIEL 0.54 Thermoskanne vom Bahnsteig gerollt, Zug ist drüber, Kanne platt
+ZUVIEL 1.00 der Bus is im Zug steckengebliebn nee Quatsch ich komm mitm Zug
+ZUVIEL 0.55 De Azubi lernt grad, wie mer Schiene mit em Messschieber prüft.
+ZUVIEL 0.63 Die Abnahme vom Bahnübergang verlief ohne Beanstandungen.
+ZUVIEL 1.00 Baum am Gleis haben wir gestern weggeschnitten
+ZUVIEL 0.50 Des Loch im Arbeitshandschuh wird allweil größer.
+ZUVIEL 0.52 Feuerwehrplan vom Gebäude hängt jetzt aus
+ZUVIEL 1.00 Sicherheitsunterweisung zum Thema Stromschlag am Montag um sieben
+ZUVIEL 1.00 Im Film is einer ertrunken, ich konnt nicht schlafen
+ZUVIEL 1.00 Gestern im Traum vom Zug überfahren worden, schräg oder
+ZUVIEL 1.00 Generator qualmt und ist aus, steht draußen, alle weg, bitte Ersatz
+ZUVIEL 0.55 Der Kalle ist ein Blitzmerker
+ZUVIEL 0.67 Der Funkmast auf unserem Dach wird repariert.
+ZUVIEL 0.53 Die Signallampe brennt nicht, Birne tauschen
+ZUVIEL 0.93 Min Grossätti isch Lokfüehrer gsi am Gotthard.
+ZUVIEL 1.00 Ein Werkzeugkoffer ist vom Anhänger gefallen, niemand dahinter
+ZUVIEL 0.87 Unser neier Kollege gommt aus Gera un is ganz patent.
+ZUVIEL 0.63 handy akku gleich alle
+ZUVIEL 0.66 ich häng noch im Stau auf der Bundesstraße
+ZUVIEL 0.54 Schotter kommt um sechs zwanzig Tonnen
+ZUVIEL 0.91 Der Radlader steht auf dem Hof und hat einen Platten
+ZUVIEL 0.78 mia schaugn moi dann seng mas scho
+ZUVIEL 0.92 dat Lock is al wedder to un de Schotter liggt
+ZUVIEL 1.00 Chef, bei mir brennt es nicht, aber Antwort wegen Urlaub wäre schön.
+ZUVIEL 1.00 Mei Rücka zwickt a bissle, i hol mr a Wärmflasch ond ruh mi aus.
+ZUVIEL 0.61 Die Konkurrenz sitzt uns im Nacken
+ZUVIEL 0.56 wo steht wie man eine Weiche schmiert
+ZUVIEL 0.78 Ankündigung: am Zehnten kommt die Berufsgenossenschaft vorbei.
+ZUVIEL 0.85 Dat Gleis is fardig un de Tog föhrt wedder normal
+ZUVIEL 1.00 Ich spring im Dreieck wenn die App wieder abstürzt
+ZUVIEL 0.56 Arbeiten beendet, Gleis geräumt, Freimeldung ist erfolgt.
+ZUVIEL 1.00 Dr Rücka zwickt, i gang zom Orthopäd
+ZUVIEL 0.55 Hab gestern einen Krimi gesehen, da sprang einer vom fahrenden Zug.
+ZUVIEL 0.72 wat kost so'n Notstromaggregat
+ZUVIEL 0.93 Nöchscht Wuche wächsle mer im gsperrte Gleis d Schiene.
+ZUVIEL 0.63 der plan sieht vor dass wir erst nach der letzten s bahn ins gleis gehen
+ZUVIEL 1.00 Die Kollegen von der Fahrleitung kommen erst nach uns dran.
+ZUVIEL 0.51 Schotter ist geliefert und liegt neben dem Abstellgleis.
+ZUVIEL 0.55 Stellwerk Altdorn ist laut Aushang ab Mai digital.
+ZUVIEL 0.52 I hob mi beim Kartnspiel fast totglacht.
+ZUVIEL 0.61 Oberleitung ist geerdet und bestätigt wir fangen an
+ZUVIEL 0.71 Ei gude, hot wer mein Meterstab eingesteckt?
+ZUVIEL 1.00 Stromschlag an der Autotür, diese trockene Luft, zwickt nur
+ZUVIEL 1.00 die Chefin hat mich beim Meeting voll überfahren mit ihren Ideen
+ZUVIEL 0.93 Im Radio kam was von einer Messerstecherei in Berlin, furchtbar
+ZUVIEL 1.00 Zug ausgefallen wegen Personen im Gleis woanders, ich nehm den Bus
+ZUVIEL 0.76 Kurze Rückmeldung: Gleis war gesperrt, Schrauben nachgezogen, nichts Besonderes.
+ZUVIEL 1.00 Beim Kochen leicht verbrannt am Wochenende, schon wieder gut
+ZUVIEL 0.81 wie viel Meter Kabel haben wir noch
+ZUVIEL 0.64 Ik bün meist inslapen bi den Vördrag över Signale.
+ZUVIEL 1.00 Zwischen den Stühlen eingeklemmt fühl ich mich bei der Planung
+ZUVIEL 0.55 De Leitung is geerdet, mir könnet schaffe
+ZUVIEL 0.78 Unser Horn hot e neie Druckluftflasch kriet, alles getescht.
+ZUVIEL 0.61 Dat Water för'n Tee kaakt al, kumm rin.
+ZUVIEL 0.79 Oberleitung ist geerdet, wir fangen jetzt an
+ZUVIEL 0.85 Die Grippewelle hat unsere ganze Abteilung erwischt, nur noch drei da
+ZUVIEL 0.66 Die Leiter hawwe mer beim Baumarkt reklamiert.
+ZUVIEL 1.00 Die Narbe hab ich von nem Stromschlag als Kind, lange her
+ZUVIEL 1.00 Unser Posten aus der letzten Kolonne arbeitet jetzt bei Feldmann Gleisschutz.
+ZUVIEL 0.96 Der Schotterwagen wurde entladen und zurückgestellt.
+ZUVIEL 0.86 Frohe Feiertage an alle Posten und Baggerfahrer!
+ZUVIEL 1.00 Tochter hat sich beim Turnen den Finger verstaucht, war schon beim Arzt, komm morgen normal
+ZUVIEL 1.00 Da brennt nix an, das schaffen wir locker
+ZUVIEL 1.00 Mein Schwager hatte im Sommer nen Sonnenstich, seitdem trägt er Hut
+ZUVIEL 0.86 Sperrung vorbei, alles gut gelaufen, ich geh pennen.
+ZUVIEL 1.00 ich hab mir beim sport den knöchel verstaucht und bleibe diese woche zu hause
+ZUVIEL 0.84 Brücke schon gestrichen sieht gut aus
+ZUVIEL 1.00 Farbeimer umgekippt, Boden grün, sonst nix
+ZUVIEL 0.54 Mein Kind hat Feuerwehr gespielt und will jetzt nen Helm wie ich
+ZUVIEL 1.00 Bei uns auf der Baustelle brennt die Luft, so viel Arbeit
+ZUVIEL 0.88 Gestern Fahrt nach Hause mit Zug sehr schön, Schnee überall.
+ZUVIEL 0.66 Böschung is gmäht und zammagramt
+ZUVIEL 0.75 Der Hund vom Nachbarn hat unsern Flatterband zerrissen
+ZUVIEL 1.00 mein Opa ist mal vom Gerüst gefallen das war 1970
+ZUVIEL 0.84 Mir sin fascht am Enn mit de Entwässerung, noch zwee Rohre.
+ZUVIEL 0.82 Uff de Heimfahrt gehn mer noch e Schoppe trinke.
+ZUVIEL 0.90 De Chef het gseit, mir sölle nid grad de Tüfel a d Wand mole.
+ZUVIEL 0.60 Kampfmittelfreigabe liegt vor, wir dürfen baggern
+ZUVIEL 0.58 Fei ich hab fast die S-Bahn verpasst, bin grennt wie bleed.
+ZUVIEL 0.58 Dr Lehrbueb wott wüsse, was e Gleisdreieck isch.
+ZUVIEL 0.91 da Bruch vo da Schiena is scho lang gricht
+ZUVIEL 0.58 die druck luft flasche ist leer und steht beim leer gut
+ZUVIEL 0.64 Rechner hängt, nix geht mehr, IT anrufen
+ZUVIEL 0.82 Dr Azubi froch, woför mer Gleisschaltmittel bruch.
+ZUVIEL 0.95 Unser Hund hat die halbe Böschung im Garten umgegraben
+ZUVIEL 0.99 da Mast is gsetzt und da Beton is hart
+ZUVIEL 1.00 Dachrinne runtergefallen auf den leeren Parkplatz
+ZUVIEL 0.54 Dat is en Schietwetter, ik bruuk niege Gummistebel
+ZUVIEL 0.63 Gleisbau Kurs war schwer aber ich habe bestanden, maşallah.
+ZUVIEL 1.00 Die Warnhörner liegen im Regal links, Ersatzkartuschen darunter.
+ZUVIEL 0.71 zugticket kauf ich selber und reich ein
+ZUVIEL 1.00 Der Chef war heute auf hundertachtzig, die Funken sind geflogen
+ZUVIEL 1.00 Hab mir beim Kegeln den Daumen verstaucht, Büroarbeit geht trotzdem, komm morgen
+ZUVIEL 0.79 Stopfmaschine steht abgestellt und gesichert auf Gleis vier, Schlüssel hat Jannis.
+ZUVIEL 1.00 spind 14 klemmt, hat wer öl
+ZUVIEL 1.00 Vor lauter Formularen seh ich nichts mehr, Nebel im Kopf
+ZUVIEL 0.81 ich glaub meine jacke liegt noch im bagger
+ZUVIEL 0.90 Maschine is raus ausm Jleis und steht im Lager
+ZUVIEL 0.89 Stopfmaschine Fahrer geht in Rente, wir machen kleines Fest.
+ZUVIEL 0.59 Opa sagt immer, wer schläft, den überfährt kein Zug, so ein Quatsch.
+ZUVIEL 1.00 Splitter im Finger gestern, mit Pinzette raus, erledigt
+ZUVIEL 1.00 Der Gasgeruch von letzter Woche war nur der Kocher, erledigt
+ZUVIEL 0.57 La macchina del caffè in baracca perde acqua.
+ZUVIEL 1.00 in meiner jugend bin ich mal vom baum gefallen seit dem mag ich keine leitern
+ZUVIEL 0.71 ick jeh ma eene roochen bin gleich wieda da
+ZUVIEL 0.57 Der Elektriker hat den Baustromverteiler abgenommen
+ZUVIEL 0.67 Mei Stiefel drücken, ich glaub die sin ä Nummer zu glein.
+ZUVIEL 0.60 kannst du mir erklären was der unterschied zwischen sicherungs aufsicht und posten ist
+ZUVIEL 0.76 Die Schiene liegt bereit, wird erst in der Sperrpause eingebaut.
+ZUVIEL 0.61 I wär fascht iigschlofe bi dere Sitzig.
+ZUVIEL 0.61 Dat Lock in de Kass vun uns Kegelklub is weer stoppt.
+ZUVIEL 0.99 grad noch den Bus erwischt bin in zehn Minuten da
+ZUVIEL 1.00 Letzten Sommer ist der Kalle umgekippt, weißt noch, seitdem trinkt er brav
+ZUVIEL 0.65 Il mio passaporto è in ufficio, quando posso ritirarlo?
+ZUVIEL 1.00 Habe Posten Ausweis verloren, vielleicht in Zug liegen gelassen.
+ZUVIEL 0.63 Blitz hat den Router erwischt, kein Internet
+ZUVIEL 1.00 Generator kaputt, startet nicht, liegt im Lager, nimand verletzt.
+ZUVIEL 0.51 Es wär fei schee, wenn's Dixi öfter gleert wurad.
+ZUVIEL 0.51 Kettensäge vom Schärfen abholen
+ZUVIEL 0.55 Ich habe geträumt Zug kommt, aufgewacht, war nur Wecker.
+ZUVIEL 0.61 Unsere Fußballmannschaft hat fast gewonnen, nur ein Tor gefehlt.
+ZUVIEL 0.90 Chef sagt früher gab es kein Funk, nur Horn und Pfeife.
+ZUVIEL 0.61 Wer hat zuletzt den Anhänger gefahren und wo steht er jetzt?
+ZUVIEL 0.74 Hochbeet an der Mauer vom Bauhof, wer gießt
+ZUVIEL 1.00 Hast du die Doku über Lawinen gesehen, verschüttet und gerettet, Wahnsinn
+ZUVIEL 1.00 Fuß umgeknickt beim Tanzen am Samstag, humpel ein bisschen, Büro geht
+ZUVIEL 0.80 De Wind hett bloots uns Wäsch dörchenanner brocht.
+ZUVIEL 0.59 Nix schlimm, nur Husten, aber Doktor sagt bleib Haus
+ZUVIEL 0.50 Das Kabel wurde vom Bagger angerissen, war stromlos, keiner was passiert
+ZUVIEL 0.77 Draußen dicker Nebel, fahr vorsichtig, bin gleich da
+ZUVIEL 0.71 ick geh ma eene roochen
+ZUVIEL 0.60 eben mit dem lokführer vom museumszug geplaudert, netter typ
+ZUVIEL 0.88 Magen grummelt, war wohl der Döner, komm trotzdem
+ZUVIEL 0.58 Sitzheizung geht nicht, Luxusproblem
+ZUVIEL 1.00 Isch hab Attest, Alter, lag im Bett wie tot
+ZUVIEL 1.00 Schnitt am Finger von Sonntag beim Kochen ist schon verheilt.
+ZUVIEL 0.52 fundsache: ein handschuh und ne mütze im bauwagen
+ZUVIEL 0.73 Kaffee übers Hemd, heiß war er nicht mehr
+ZUVIEL 0.53 wo is'n hier ne Steckdose
+ZUVIEL 0.60 Mei Warnjack is nach der Wäsch nur noch halb so groß.
+ZUVIEL 0.67 Wo ist die Raucherecke hier
+ZUVIEL 0.97 Wo treffen wir uns, am Bahnhof oder direkt an der Weiche?
+ZUVIEL 1.00 Knie zwickt a bissl kann i morgn was Leichts macha
+ZUVIEL 0.63 Uns fehlen Schienenklemmen, ohne die können wir nicht weitermachen.
+ZUVIEL 1.00 chef hat fast nen herzinfarkt gekriegt wegen der rechnung, haha
+ZUVIEL 0.66 Oida, bei dem Spritpreis haut's mi glatt um.
+ZUVIEL 0.85 de bagger is sauber un steht uffm hof
+ZUVIEL 0.85 Kommt de Frau Winkelmann zur Abnahme am Gleis?
+ZUVIEL 1.00 was steht im Handbuch zu Beinaheunfall
+ZUVIEL 0.53 die schiene an meinem gardinen brett ist runter gekommen hast du einen dübel
+ZUVIEL 0.95 Dr Bagger chunnt per Tieflader am Mänti.
+ZUVIEL 0.84 Dr Azubi frogt, was a Lichtraumprofil isch.
+ZUVIEL 1.00 Ick bleib mit Fieber in de Falle, sach dem Chef Bescheid.
+ZUVIEL 1.00 Gehalt noch nicht da, mir blutet das Herz
+ZUVIEL 0.53 Die Gleise hinterm Schrottplatz sind doch ewig stillgelegt.
+ZUVIEL 0.60 Ich fahre mit der Regionalbahn, Ticket reiche ich ein.
+ZUVIEL 1.00 Nachttischlampe im Zimmer 12 brennt nicht
+ZUVIEL 0.99 Sperrung aufgehoben alle Leute und Geräte sind raus
+ZUVIEL 0.99 Pumpe verreckt, Baugrube steht voll Wasser, keiner drin
+ZUVIEL 0.91 Es Gleis newe unserm Haus werd scho lang nimmi befahr.
+ZUVIEL 0.98 Der Löscher hängt jetzt neben der Tür, wie gewünscht
+ZUVIEL 0.97 Gerüst an der Brücke ist abgebaut, Gleis darunter war durchgehend gesperrt.
+ZUVIEL 0.94 Der Graben ist verfüllt und verdichtet
+ZUVIEL 1.00 das spiel gestern war ein krimi fast wäre ich vom sofa gefallen
+ZUVIEL 1.00 Stromausfall im Büro, Kaffeemaschine tot, Katastrophe
+ZUVIEL 0.74 Der Kran steht seit Freidaach abgebaut uffm Hof.
+ZUVIEL 0.87 Die Gleise am Güterbahnhof sin schon seit Jahren stillgelegt.
+ZUVIEL 1.00 Die Kantine vergiftet uns noch mit dem Eintopf, Scherz
+ZUVIEL 0.82 Schweißschein läuft im Mai ab
+ZUVIEL 0.97 Fahrdraht Lieferung kommt auf zwei Trommeln
+ZUVIEL 1.00 Schrankenmotor im Ersatzteilregal, falls jemand sucht.
+ZUVIEL 1.00 Angeln am Sonntag, fast ins Wasser gefallen vor Freude über den Hecht
+ZUVIEL 0.60 i han mi in dr Kantine fascht verschluckt vor Lache über den Witz
+ZUVIEL 0.68 S Loch im Rucksack het mi Frau gflickt.
+ZUVIEL 0.80 die neue kollegin heißt vera und fängt am ersten an
+ZUVIEL 1.00 Schlagbaum an der Zufahrt klemmt, nur mechanisch
+ZUVIEL 0.79 Schweißtrupp kommt erst nach der Sperrfreigabe um zwei, so war es abgesprochen.
+ZUVIEL 0.65 Die Erdungsstange hat einen Riss, gesperrt und zurück ins Lager
+ZUVIEL 1.00 früher hab ich mir mal den Finger geschnitten da war ich beim alten Betrieb
+ZUVIEL 0.54 Der Nachbar hat mir gedroht wegen der Hecke, schon vor Monaten, jetzt Anwalt

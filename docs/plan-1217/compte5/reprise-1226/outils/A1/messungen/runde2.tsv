@@ -1,0 +1,40 @@
+b01	chefin	sag mal wie ist das jahr eigentlich gelaufen, gewinn oder verlust unterm strich	Ergebnis des Jahres 2026 bis heute aus Erlösen und Kosten mit Hinweis, was nicht enthalten ist
+b02	chefin	Wer hat die meisten Überstunden und wie viele sind das bei uns insgesamt?	Mitarbeiter mit den meisten Überstunden, deren Zahl und die Gesamtsumme
+b03	chefin	wie oft hat joris dieses jahr kurzfristig abgesagt, ich hab nämlich gleich ein gespräch mit ihm	Anzahl und Daten kurzfristiger Absagen von Joris Fernbach 2026
+b04	chefin	Sind wir mit den Leuten die wir haben im Februar gut ausgelastet oder muss ich jemand einstellen?	Personalbedarf im Februar 2027 im Verhältnis zu verfügbaren Leuten, mit Hinweis auf Planungslücken
+b05	chefin	welcher kunde zahlt immer am spätesten	Kunde mit der längsten durchschnittlichen Zahlungsdauer oder Zahlungsverzug
+b06	chefin	Der Wagen vom Sverre frisst doch viel mehr Sprit als die andern, oder täusch ich mich	Verbrauch oder Tankkosten des Fahrzeugs von Sverre Morgental im Vergleich zu den anderen Fahrzeugen
+b07	chefin	was kostet mich eine stunde vom hanno und was krieg ich dafür vom kunden	Stundenkosten von Hanno Scheinbar und der verrechnete Stundensatz
+b08	chefin	Hat die Elif ihre Gehaltserhöhung schon drin, ich hab ihr das für Dezember versprochen	Aktueller Lohnsatz von Elif Übungsberg mit Gültigkeitsbeginn und ob er zum Dezember 2026 geändert wurde
+b09	chefin	welche verträge laufen im ersten quartal aus also von mitarbeitern	Mitarbeiter mit Vertragsende zwischen 01.01. und 31.03.2027 mit Datum
+b10	chefin	Hat sich in den letzten Tagen jemand krank gemeldet und wer ersetzt den dann?	Neue Krankmeldungen der letzten Tage mit den betroffenen Schichten und Vertretungen
+b11	chefin	auf welcher baustelle gabs dieses jahr die meisten beanstandungen	Baustelle mit den meisten Qualitätsabweichungen 2026 samt Anzahl
+b12	chefin	wer hat das eigentlich entschieden dass oda nächste woche frei hat, ich wars nicht	Abwesenheit von Oda Skizze vom 28.12.2026 bis 03.01.2027 mit Genehmiger und Datum, falls vorhanden
+b13	chefin	Wieviel haben wir für Schulungen ausgegeben heuer	Schulungskosten 2026 oder klare Aussage, dass sie nicht erfasst sind
+b14	chefin	was sagen die leute so, ist die stimmung ok	Klare Aussage, dass Stimmung nicht gemessen wird, allenfalls belegte Hinweise wie Absagen oder Krankstand
+b15	chefin	gehen im neuen jahr noch rechnungen raus für dezember und wie hoch werden die ungefähr	Noch nicht abgerechnete Leistungen Dezember 2026 mit geschätztem Rechnungsbetrag
+b16	chefin	Warum haben wir im Oktober weniger verdient als im September, obwohl doch alle durchgearbeitet haben?	Ergebnis September und Oktober 2026 im Vergleich mit den Posten, die den Unterschied erklären
+b17	einsatzleiter	wo ist alba heute eingeteilt	Baustelle, Schichtzeit und Funktion von Alba Testmann am 26.12.2026 oder dass sie frei hat
+b18	einsatzleiter	Ist irgendwer nächste Woche doppelt verplant?	Überschneidende Einteilungen oder Konflikte mit Abwesenheiten vom 28.12.2026 bis 03.01.2027
+b19	einsatzleiter	wer hat seit mehr als 6 tagen am stück gearbeitet und braucht mal frei	Mitarbeiter mit mehr als sechs aufeinanderfolgenden Arbeitstagen bis heute
+b20	einsatzleiter	ida will mit hanno tauschen am mittwoch, geht des überhaupt von de scheine her	Tauschmöglichkeit am 30.12.2026 anhand der Qualifikationen und Einsätze von Ida Fantasius und Hanno Scheinbar
+b21	einsatzleiter	Was hat sich am Plan geändert seit gestern Mittag?	Planänderungen seit 25.12.2026 mittags mit betroffenen Schichten und Personen
+b22	einsatzleiter	wieviel sicherungsposten brauch ich am 7. januar über alle baustellen	Gesamtbedarf an Sicherungsposten am 07.01.2027 je Baustelle und in Summe
+b23	projektmanager	wer war am 12. november alles in beispielhausen und von wann bis wann, der kunde zweifelt die stunden an	Eingesetzte Personen am 12.11.2026 in Beispielhausen Bf mit tatsächlichen Zeiten
+b24	projektmanager	Haben wir den Nachtrag für die verlängerten Schichten in Modellingen eigentlich eingereicht oder ist das liegen geblieben	Status und Einreichdatum des Nachtrags zu Modellingen Hbf oder dass keiner erfasst ist
+b25	projektmanager	wieviel prozent vom budget sind bei übung zwei verbraucht	Verbrauchter Anteil des Budgets oder Auftragswerts von Projekt Übung Zwei
+b26	projektmanager	Welche Schichten sind im Dezember beim Kunden ausgefallen und kriegen wir die trotzdem bezahlt	Ausgefallene Schichten Dezember 2026 mit Baustelle und Abrechenbarkeit, soweit hinterlegt
+b27	projektmanager	zu welchem satz rechnen wir samstag nacht ab bei projekt übung eins	Vereinbarter Preis oder Zuschlag für Samstags- und Nachtarbeit im Projekt Übung Eins
+b28	projektmanager	auf welchen baustellen sind wir grade überhaupt aktiv und seit wann jeweils	Alle derzeit aktiven Baustellen mit Startdatum
+b29	teamleiter	wann hab ich eigentlich wieder frei	Nächster freier Tag des Fragenden nach Plan
+b30	teamleiter	Was muss ich machen wenn einer ohne gültigen Nachweis auf der Baustelle steht?	Hinterlegte Regel oder Vorgehensweise bei fehlendem Nachweis, ohne Erfundenes, oder Verweis an Zuständige
+b31	teamleiter	wer aus meiner truppe spricht polnisch	Teammitglieder mit Polnischkenntnissen oder Aussage, dass Sprachen nicht erfasst sind
+b32	teamleiter	ist mein urlaub im februar durch	Status des Urlaubsantrags des Fragenden für Februar 2027
+b33	teamleiter	Gibts noch Handlampen und Akkus im Lager oder sind die alle draußen	Lagerbestand und ausgegebene Menge von Handlampen und Akkus
+b34	teamleiter	welche nummer hat der arvid, ich steh hier am tor und keiner macht auf	Telefonnummer von Arvid Brachfeld oder Hinweis auf fehlende Angabe bzw. Berechtigung
+b35	verwaltung	Wie viele Urlaubstage hat jeder noch übrig, ich brauch das für den Jahresabschluss	Resturlaub 2026 für alle Mitarbeiter einzeln, möglichst mit Summe
+b36	verwaltung	wer wohnt grad in der wohnung modell und bis wann	Aktuelle Bewohner der Wohnung Modell mit Auszugsdatum
+b37	verwaltung	warum hat linus im november weniger raus als im oktober er hat grad angerufen und is sauer	Lohn und Stunden von Linus Tannreich für Oktober und November 2026 mit Grund der Differenz
+b38	verwaltung	Welche Mahnungen haben wir im Dezember verschickt?	Im Dezember 2026 versandte Mahnungen mit Kunde und Rechnung oder Hinweis, dass Mahnungen nicht geführt werden
+b39	verwaltung	Wer muss noch zur Erste-Hilfe Auffrischung und gibts da schon nen Termin für	Mitarbeiter mit fälliger Erste-Hilfe-Schulung und geplanter Termin, falls vorhanden
+b40	verwaltung	gibts einen offenen schaden an einem von den autos der noch nicht gemeldet is	Offene Fahrzeugschäden mit Fahrzeug und Meldestatus oder dass keine erfasst sind

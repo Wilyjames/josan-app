@@ -1,0 +1,11 @@
+### nichtdurch · gutes Netz : {"state:notation":1,"state:durchfuehrung":1,"notifications":1,"event_log":2,"event_log_2026_12":2}
+     {"dialog":null,"worte":["Wily hat hier gerade keinen Vorschlag; in deiner Lage wartet etwas."]}
+ROT  zustumm  state:notation 1 → 0 ; state:durchfuehrung 1 → 0 ; notifications 1 → 0 ; event_log 2 → 0 ; event_log_2026_12 2 → 0
+ROT  verloren notifications 1 → 0
+gut  zustumm  23 s
+### matposition · gutes Netz : {"plan:week:21.12-27.12.26":1,"plan_bloecke":1}
+     {"dialog":null,"worte":["Änderungen werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. Die Tages-Nachricht geht an alle MA, die an dem Tag auf der Ba"]}
+ROT  zustumm  plan:week:21.12-27.12.26 1 → 0 ; plan_bloecke 1 → 0
+gut  verloren 21 s
+ROT  zustumm  plan:week:21.12-27.12.26 1 → 0 ; plan_bloecke 1 → 0
+ROT : 4 von 8

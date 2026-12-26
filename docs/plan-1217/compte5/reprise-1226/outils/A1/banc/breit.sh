@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/265598599156/scratchpad/breit; D=$(ls -d src/__tests__/*/ | grep -iE "wily|assistent|ma3|ma-arb|gard|waecht|wacht|hoer|ohr|sprach|pfael|gespr|wissen|frag|josan-handeln")
+npx vitest run --maxWorkers=5 $D src/modules/assistent src/lib/assistent src/data/__tests__ src/modules/abwesenheit > /tmp/claude-0/s/265598599156/scratchpad/breit.log 2>&1; grep -E "^ FAIL|Tests |Test Files|Errors" /tmp/claude-0/s/265598599156/scratchpad/breit.log | sort | uniq | head -60

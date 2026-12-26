@@ -1,0 +1,2 @@
+bash __S__/b.sh MA-3b | grep "^## "
+cd __S__/wt5; npx vitest run src/modules/assistent src/lib/assistent src/__tests__/ma3-1224 src/__tests__/wily-1224 src/__tests__/smart-1223 src/__tests__/wily-trainiert-1225 src/__tests__/ma-arbeiter src/__tests__/ma2-sprache src/__tests__/josan src/__tests__/m2-reste-1112 src/__tests__/wily-saetze-1225 src/__tests__/wily-suite > __S__/serie.log 2>&1; grep -E "^ FAIL|Tests |Test Files" __S__/serie.log | sort -u | cut -c1-260

@@ -1,0 +1,4 @@
+Runde 6, 30 Fragen, roh vor Reparatur, 1440, Stand 911adeaddd (Zug 65 3cb4b551cd). richtig 9 / halb 7 / falsch 14, 1 falsche Karte (f24)
+richtig: f01 f04 f06 f09 f10 f14 f16 f17 f26
+halb: f02 f11 f15 f18 f19 f20 f28
+falsch: f03 f05 f07 f08 f12 f13 f21 f22 f23 f24 f25 f27 f29 f30

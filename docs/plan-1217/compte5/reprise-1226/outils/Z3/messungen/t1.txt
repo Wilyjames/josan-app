@@ -1,0 +1,12 @@
+### unterwegs · gutes Netz : ARRÊT locator.scrollIntoViewIfNeeded: Timeout 6000ms exceeded.
+     {}
+### vorort · gutes Netz : ARRÊT locator.scrollIntoViewIfNeeded: Timeout 6000ms exceeded.
+     {}
+### feierabend · gutes Netz : ARRÊT locator.scrollIntoViewIfNeeded: Timeout 6000ms exceeded.
+     {}
+### checkin · gutes Netz : {"checkins":1}
+     {"dialog":null,"worte":["Vor Ort seit 11:14 · verspätet","Aus deinem echten Plan","✓ Check-in gespeichert — du bist vor Ort Dein Konto ist noch nicht mit deiner Personalakte verbunden. Bitte sag der Verwaltung Bescheid.","✓ Check-in gespeichert — du bist vor Ort","Dein Konto ist noch 
+ROT  zustumm  checkins 1 → 0
+### unfall · gutes Netz : ARRÊT locator.tap: Timeout 6000ms exceeded.
+     {}
+ROT : 5 von 6

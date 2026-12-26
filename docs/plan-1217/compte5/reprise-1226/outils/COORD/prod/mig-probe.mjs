@@ -1,0 +1,7 @@
+// mig-probe.mjs <ref> <ordner> [auslassen,…] : alle Dateien der Reihe nach in EINER Transaktion ausführen und am Ende zurücknehmen (nichts bleibt). Nennt die erste, die scheitert.
+import fs from 'node:fs'; import path from 'node:path'; const [ref, dir, aus = ''] = process.argv.slice(2), weg = aus.split(',').filter(Boolean);
+const q = async (query) => { const r = await fetch(`https://api.supabase.com/v1/projects/${ref}/database/query`, { method: 'POST', headers: { Authorization: `Bearer ${process.env.SUPABASE_ACCESS_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ query }) }); return [r.status, await r.text()]; };
+const fs1 = fs.readdirSync(dir).filter((f) => f.endsWith('.sql') && !weg.some((w) => f.startsWith(w))).sort(); let text = 'begin;\n';
+for (const f of fs1) { const s = fs.readFileSync(path.join(dir, f), 'utf8'); if (/^\s*(begin|commit)\s*;/im.test(s)) console.log('ACHTUNG eigene Transaktion in', f); text += `do $mark$ begin perform set_config('josan.mig','${f}',true); end $mark$;\n` + s + '\n;\n'; }
+let [s, t] = await q(text + "\nselect current_setting('josan.mig') zuletzt; rollback;"); console.log(s, t.replace(/\s+/g, ' ').slice(0, 500));
+if (s >= 300) for (let i = 1; i <= fs1.length; i++) { const u = 'begin;\n' + fs1.slice(0, i).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n;\n') + '\n; rollback;'; [s, t] = await q(u); if (s >= 300) { console.log('SCHEITERT', fs1[i - 1], t.replace(/\s+/g, ' ').slice(0, 400)); break; } }

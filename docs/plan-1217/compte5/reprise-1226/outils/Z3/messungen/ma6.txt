@@ -1,0 +1,12 @@
+### notfalltank · gutes Netz : {"state:fuelreq":3,"event_log":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["Gesendet — der Kraftstoff-Manager prüft die Tankung.","KA-34 wartet auf die Prüfung (Vorschlag 50,00 €). Tippe auf eine Zahl für die Details."]}
+gut  weg      24 s
+gut  stumm    71 s
+gut  spaet    70 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### tausch · gutes Netz : {"state:sonstige_antraege":1,"notifications":4,"event_log":1,"antraege_kv_eintraege":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["✓ Antrag gesendet","wartet auf die Zusage des Kollegen"]}
+ROT  weg      state:sonstige_antraege 1 → 0 ; notifications 4 → 0 ; event_log 1 → 0 ; antraege_kv_eintraege 1 → 0 ; event_log_2026_12 1 → 0

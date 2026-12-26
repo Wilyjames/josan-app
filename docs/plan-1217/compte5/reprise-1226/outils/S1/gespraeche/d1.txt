@@ -1,0 +1,40 @@
+einsatzleiter|Wer arbeitet heute? >> und morgen? >> und am Montag? >> nur die in Musterstadt
+einsatzleiter|Wo ist Alba am Montag? >> und Cleo? >> und am Dienstag?
+einsatzleiter|Wer ist am Montag frei? >> Setz die erste in Testdorf ein >> nein, den anderen >> doch nicht
+einsatzleiter|Trag Bruno für Dienstag krank ein >> [Ja, ausführen] >> mach das rückgängig
+einsatzleiter|Wie viele Leute sind am Mittwoch in Probeheim? >> wer genau? >> und wann fangen die an?
+einsatzleiter|Verschieb die Schicht in Testdorf am Dienstag auf 7 Uhr >> nein, auf 8 >> und auch am Mittwoch
+einsatzleiter|Nimm Gesa am Dienstag aus dem Plan >> nein, am Mittwoch >> [Ja, ausführen] >> doch wieder rein
+einsatzleiter|Schreib Enno dass er morgen früher kommen soll >> um 6 >> schick das auch an Alba
+chefin|Wie viel Umsatz haben wir diesen Monat? >> und letzten? >> warum weniger? >> welche Baustelle ist die teuerste?
+chefin|Wer ist krank? >> wie lange noch? >> wer springt für ihn ein?
+chefin|Welche Rechnungen sind offen? >> die älteste? >> wer kümmert sich darum?
+chefin|Wer hat die meisten Überstunden? >> und wer die wenigsten? >> und im November?
+chefin|Leg eine Aufgabe an für Ida: Angebot prüfen >> bis Freitag >> nein, bis Montag >> [Ja, ausführen]
+teamleiter|Wer ist heute bei mir? >> und morgen? >> wann geht es los? >> wo ist das genau?
+teamleiter|Cleo ist nicht gekommen >> sie ist krank >> wer kann einspringen?
+teamleiter|Uns fehlen zwei Absperrgitter >> nein, drei >> bis morgen
+lohn|Wie viele Stunden hat Alba im Dezember? >> und Cleo? >> und im November? >> wer von beiden hat mehr?
+lohn|Wer hat einen offenen Vorschuss? >> und wer hat noch keinen Stundensatz? >> setz ihn bei Falk auf 16 Euro >> ab Januar
+lohn|Was fehlt noch für den Dezember? >> und für November? >> erinnere alle, die noch fehlen
+lohn|Gib Enno 100 Euro Vorschuss >> nein, 150 >> [Ja, ausführen] >> mach das wieder rückgängig
+verwaltung|Welche Scheine laufen bald ab? >> bei wem zuerst? >> erinnere ihn daran
+verwaltung|Wann hat Alba Geburtstag? >> und Bruno? >> wie alt wird er?
+verwaltung|Trag Linus Urlaub ein vom 11. bis 15. Januar >> nein, bis zum 14. >> [Ja, ausführen] >> zurück damit
+verwaltung|Wie viel Urlaub hat Kira noch? >> und Jaro? >> genehmige ihm den 8. Januar
+fuhrpark|Wer fährt Kombi 3? >> und Bus 5? >> seit wann? >> gib ihn Silas
+fuhrpark|Welche Autos sind frei? >> welches davon hat noch TÜV? >> gib das Ida ab Montag
+fuhrpark|Kastenwagen 1 hat einen Platten >> nein, der 2er >> bis Mittwoch in die Werkstatt
+material|Wie viele Warnleuchten sind da? >> und Absperrgitter? >> wo sind die alle? >> gib 5 davon nach Testdorf
+material|Was ist überfällig? >> bei wem? >> schreib ihm
+material|Was fehlt im Lager? >> bestell davon 20 >> nein, 30
+unterkunft|Wo ist noch was frei? >> bring Oda dort unter >> ab Montag bis Freitag >> [Ja, ausführen] >> mach das rückgängig
+unterkunft|Wer schläft in der Pension Probe? >> bis wann? >> verlänger das um eine Woche
+fahrgemeinschaft|Wer hat am Montag keine Mitfahrt? >> und am Dienstag? >> setz den ersten bei Enno rein
+lnb|Welche Nachweise fehlen diese Woche? >> und letzte Woche? >> nur Testdorf >> mahn die an
+lnb|Ist der Nachweis von Musterstadt vom Montag da? >> und vom Dienstag? >> nimm ihn an
+qm|Welche Abweichungen sind offen? >> die älteste? >> wer ist dafür zuständig? >> schreib ihm bis Freitag
+projektmanager|Wie läuft Projekt Übung Eins? >> und Übung Zwei? >> wer leitet das? >> wie lange läuft es noch?
+statistiker|Wie viele Nachtschichten hatten wir im November? >> und im Oktober? >> und auf welcher Baustelle am meisten?
+kraftstoff|Wer hat im Dezember getankt? >> wie viel zusammen? >> und im November? >> welcher Beleg fehlt?
+master|Wer war heute angemeldet? >> und gestern? >> welche Rechte hat der Fuhrpark? >> und die Verwaltung?

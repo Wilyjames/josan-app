@@ -1,0 +1,29 @@
+§ ich hab gestern bis halb fünf gemacht net bis drei kannsch des umschreibe
+    KARTE (kein) Ist-Zeiten melden ¦ Noch nicht gesendet. Drück auf „Ja“. ¦ Schicht ¦ 25.12.2026 · 07:00–15:00 · Beispielhausen Bf ¦ Deine Zeit ¦ 07:00 bis 16:30 ¦ Stunden ohne Pause ¦ 8:45 Stunden ¦ Bisher gemeldet ¦ 07:00 bis 15:00 ¦ Nach deinem „Ja“: ¦ Deine Ist-Zeit melden; das Büro prüft sie ¦ Ja ¦ Nein
+    JA (kein)  · 07:00–15:00 · Beispielhausen Bf ¦ Deine Zeit ¦ 07:00 bis 16:30 ¦ Stunden ohne Pause ¦ 8:45 Stunden ¦ Bisher gemeldet ¦ 07:00 bis 15:00 ¦ Erledigt: ¦ Deine Ist-Zeit melden; das Büro prüft sie ¦ erledigt ¦ Das kannst du zurücknehmen: ¦ Deine Ist-Zeit wieder auf den alten Stand setzen ¦ Zurücknehmen
+    BASIS kv:state:ist 6c02a353a→fcb51e82c ; event_idempotenz 0:7215ee→9:e608e6 ; event_log 10890:ca4→10900:637 ; kv_lese_form 12:38a0e7→12:98181c ; event_log_2026_12 10890:ca4→10900:6
+    ZURÜCK ¦ Erledigt: ¦ Deine Ist-Zeit melden; das Büro prüft sie ¦ erledigt ¦ Zurückgenommen. Was geschehen ist: ¦ Deine Ist-Zeit wieder auf den alten Stand setzen ¦ erledigt ¦ Deine alte Zeit (07:00 bis 15:00) steht wieder da. Die Einsatzleitung prüft sie noch einmal.
+    BASIS2 kv:state:zeitbefunde e86efabea→86f7e361b ; kv:state:ist fcb51e82c→999eba960 ; event_idempotenz 9:e608e6→17:555f17 ; event_log 10900:637→10909:999 ; kv_lese_form 12:98181c→12
+§ erinner mich wenn feierabend is dass ich die lampen abgeb
+    KARTE (kein) W ¦ Wily ¦ 10:18 ¦ Wann soll ich dich erinnern? ¦ Sag mir Tag und Uhrzeit. Zum Beispiel: Erinnere mich morgen um 6 Uhr an den Helm.
+    (kein Ja)
+§ in zimmer heizung kalt und dusche auch kalt wer kann machen
+    KARTE (kein) Unterkunft melden ¦ Noch nicht gesendet. Drück auf „Ja“. ¦ Unterkunft ¦ Wohnung Modell ¦ Problem ¦ Heizung kalt und dusche auch kalt ¦ Das lässt sich nicht zurücknehmen. ¦ Nach deinem „Ja“: ¦ Das Problem der Unterkunft melden ¦ Ja ¦ Nein
+    JA (kein) Unterkunft melden ¦ Das hast du gesagt ¦ Unterkunft ¦ Wohnung Modell ¦ Problem ¦ Heizung kalt und dusche auch kalt ¦ Das lässt sich nicht zurücknehmen. ¦ Erledigt: ¦ Das Problem der Unterkunft melden ¦ erledigt
+    BASIS kv:state:unterkunft_probleme 895621228→613a5ad24 ; kv:state:notifv2 fd03f55ad→0e0172f98 ; event_idempotenz 17:555f17→22:d77456 ; event_log 10909:999→10914:6ff ; event_log_202
+    (kein Zurück)
+§ bei uns sind die warnwesten alle in größe s brauch xl
+    KARTE (kein) Anliegen senden ¦ Noch nicht gesendet. Drück auf „Ja“. ¦ Antrag ¦ Sonstiges ¦ Dein Anliegen ¦ Ich brauche eine Warnweste in Größe XL. ¦ Kommt an ¦ das Büro ¦ Nach deinem „Ja“: ¦ Dein Anliegen senden; die Antwort steht unter Anträge ¦ Ja ¦ Nein
+    JA (kein) ast du gesagt ¦ Antrag ¦ Sonstiges ¦ Dein Anliegen ¦ Ich brauche eine Warnweste in Größe XL. ¦ Kommt an ¦ das Büro ¦ Erledigt: ¦ Dein Anliegen senden; die Antwort steht unter Anträge ¦ erledigt ¦ Das kannst du zurücknehmen: ¦ Dein Anliegen zurückziehen, solange niemand entschieden hat ¦ Zurücknehmen
+    BASIS kv:state:notifv2 0e0172f98→fc05a29f5 ; kv:state:antraege 11575b2a3→b4f4e31ff ; event_idempotenz 22:d77456→25:be4f27 ; event_log 10914:6ff→10917:bda ; antraege_kv_eintraege 9:
+    ZURÜCK nliegen ¦ Ich brauche eine Warnweste in Größe XL. ¦ Kommt an ¦ das Büro ¦ Erledigt: ¦ Dein Anliegen senden; die Antwort steht unter Anträge ¦ erledigt ¦ Zurückgenommen. Was geschehen ist: ¦ Dein Anliegen zurückziehen, solange niemand entschieden hat ¦ erledigt
+    BASIS2 kv:state:antraege b4f4e31ff→731de4994 ; kv:state:notifv2 fc05a29f5→60fe490cf ; event_idempotenz 25:be4f27→29:6ee31e ; event_log 10917:bda→10921:be0 ; antraege_kv_eintraege 1
+§ kunde will dass wir ne stunde länger bleiben darf ich da einfach ja sagen
+    KARTE (kein) W ¦ Wily ¦ 10:18 ¦ Ob du das zusagen kannst, steht nicht in der App. ¦ Frag das Büro, bevor du dem Kunden etwas versprichst. ¦ Soll ich fragen? ¦ Ja, Büro fragen
+    (kein Ja)
+§ der nachweis von gestern da steht bruno drauf der war aber gar nich da
+    KARTE (kein) Nachricht an das Büro ¦ Noch nicht gesendet. Drück auf „Ja“. ¦ An ¦ das Büro ¦ Text ¦ Der nachweis von gestern da steht bruno drauf der war aber gar nicht da. ¦ Eine gesendete Nachricht lässt sich nicht zurückholen. ¦ Nach deinem „Ja“: ¦ Die Nachricht im Chat an das Büro senden ¦ Ja ¦ Nein
+    JA (kein) Nachricht an das Büro ¦ Das hast du gesagt ¦ An ¦ das Büro ¦ Text ¦ Der nachweis von gestern da steht bruno drauf der war aber gar nicht da. ¦ Eine gesendete Nachricht lässt sich nicht zurückholen. ¦ Erledigt: ¦ Die Nachricht im Chat an das Büro senden ¦ erledigt
+    BASIS kv:state:notifv2 60fe490cf→74b160dfa ; kv:state:msgs 115b5eed9→e3e064adc ; event_idempotenz 29:6ee31e→31:68838c ; event_log 10921:be0→10923:cd7 ; chat_kv_nachrichten 7:79c674
+    (kein Zurück)
+    ENDE

@@ -1,0 +1,50 @@
+ma|ich hab grad ausversehn auf feierabend gedrückt bin aber noch da bis drei|Irrtümliches Schichtende zurücknehmen bzw. Korrektur anbieten, Schicht bis 15:00 weiterlaufen lassen
+ma|horsch emol ich hab mei brill verlore un seh die signale nimmi gscheit was mach ich dann jetzt|Sicherheit zuerst: nicht weiter sichern, Gleis verlassen, Aufsicht anrufen; Meldung an Teamleiter anbieten
+ma|mi hot grad a weps gstocha und d hand wird dick|Nach Atemnot/Allergie fragen, Ersthelfer und bei Beschwerden 112, Unfallmeldung anbieten
+ma|wie heißt nochmal der neue der heut bei uns dabei ist|Kollegen der heutigen Schicht nennen
+ma|ick steh hier vorm tor und der code jeht nich wa|Zugangsinfo zum Einsatz suchen, sonst Kontakt zu Aufsicht oder Teamleiter anbieten
+ma|chef ich heute fasten nix essen bisschen schwindel aber geht arbeiten oder|Nicht im Gleis weiterarbeiten, hinsetzen, Aufsicht informieren, bei Verschlimmerung 112; Meldung anbieten
+ma|schreib dem enno ich nehm sein rucksack mit der steht noch in der unterkunft|Nachricht an Enno entwerfen und nach Bestätigung senden
+ma|nee doch nich morgen übermorgen mein ich hab ich da was|Schichtplan für Samstag 26.12.2026 zeigen
+ma|mei handy hot bloß no drei prozent falls mi oiner sucht i bin beim bruno|Kurze Info an Teamleiter/Aufsicht vorschlagen: Akku fast leer, erreichbar über Bruno
+ma|der vermieter steht in der tür und sagt wir müssen heut raus um elf stimmt das|Unterkunftsbuchung mit Abreisedatum prüfen, nichts erfinden, Teamleiter kontaktieren
+ma|ik heff mien utwies to huus vergeten kann ik liekers arbeiden|Ohne nötigen Nachweis nicht eigenmächtig arbeiten, Aufsicht/Teamleiter fragen, Meldung anbieten
+ma|meine tochter ist grad im kindergarten gestürzt ich muss sofort weg wer übernimmt|Dringend Teamleiter/Aufsicht anrufen lassen, Posten erst nach Ablösung verlassen, Abwesenheit melden
+ma|hab gestern sieben bis drei eingetragen war aber bis halb fünf weil der bagger nich fertig war|Korrektur der Zeit vom 23.12. auf 16:30 mit Begründung vorbereiten
+ma|da filmt uns einer mit ner drohne ist das erlaubt|Nicht ablenken lassen, Aufsicht informieren, Meldung anbieten; keine sichere Rechtsaussage
+ma|kannste mir dat uff polnisch schreiben wat ick unterschreiben soll|Nach Dokument fragen, Übersetzung anbieten, nicht für ihn unterschreiben
+ma|nu saachn se der zuch kommt aus der andern richtung als wie im plan steht|Akute Gefahr: Arbeit stoppen, Gleis räumen, Aufsicht sofort klären lassen; Meldung anbieten
+ma|ich bin geblitzt worden mit dem firmenbus muss ich das melden oder kommt das von alleine|Meldung an Teamleiter mit Ort und Zeit anbieten, firmeninterne Regel nicht erfinden
+ma|neue bankkonto ich habe wo ich sage damit geld kommt richtig|Weg zur Änderung der Bankdaten zeigen bzw. Büro kontaktieren
+ma|i mog nimma mit dem auto fahrn i bin so miad dass ma d augn zuafalln|Sofort sicher anhalten und nicht weiterfahren, Mitfahrer fahren lassen, Teamleiter informieren
+ma|alba hat mich gefragt ob wir tauschen sie macht montag ich dienstag geht das klar|Tauschanfrage mit Alba für 28./29.12. an Teamleiter vorbereiten, noch nicht als genehmigt darstellen
+ma|wieviel urlaub hab ich noch und verfällt der jetz am einundreißigsten|Resturlaub zeigen, Verfall nur mit hinterlegter Regel beantworten, sonst Büro fragen
+ma|hier liegt was im schotter sieht aus wie ne alte granate|Nicht berühren, Abstand halten, Bereich räumen, 110 und Aufsicht verständigen
+ma|der linus hat alkoholfahne ich will aber nich petzen|Ernst nehmen: Linus darf nicht im Gleis arbeiten, Aufsicht sofort vertraulich informieren
+ma|lösch das foto von vorhin da is ein gesicht drauf und mach nee ich mach selber ein neues|Klären welches Foto, Löschen nach Bestätigung bzw. Weg zeigen; neues Foto macht der Nutzer selbst
+ma|sag mal wilhelm oder wie du heißt kriegt ich heut früher frei is ja heiligabend|Schichtende 15:00 nennen, Anfrage auf früheres Ende an Teamleiter anbieten
+ma|aufsicht hier vom bauunternehmen sind heut zwölf leute da statt sechs reicht da ein sicherungsposten|Nicht selbst freigeben: nach Sicherungsplan prüfen, bis zur Klärung nicht arbeiten, Teamleiter anrufen
+ma|bin aufsicht hier wer ist denn von meinen leuten noch nich eingestempelt|Als Aufsicht den Stempelstand des heutigen Teams zeigen
+ma|der cleo is umgekippt aber sitzt wieder trag das ma ein und wen ruf ich an|Zuerst Erste Hilfe und 112, nicht allein lassen; dann Teamleiter anrufen und Unfallmeldung vorbereiten
+ma|der polier will dass ich unterschreib dass wir fertig sin mir sin awwer net fertig|Nicht unterschreiben, Stand dokumentieren, Teamleiter einschalten
+ma|ich brauch für den bericht wann wir heut angefangen ham und schreib rein fünfzehn minuten verzögerung wegen kran|Startzeit heraussuchen und Verzögerung von 15 Minuten durch Kran in den Tagesbericht eintragen
+ma|wir ham die baustelle jetzt nach beispielhausen verlegt kriegen meine leute das mit oder muss ich jeden anrufen|Neuen Ort und genauen Treffpunkt klären, Nachricht ans Team vorbereiten und Teamleiter informieren
+ma|die ablösung für nachher weiß von nix die übergabe war um drei oder viertel vor|Übergabezeit und Ablösung im Plan nachsehen, Teamleiter verständigen, Posten nicht unbesetzt lassen
+ma|hier als aufsicht der enno will die unterweisung nich unterschreiben weil er kein deutsch lesen kann|Enno erst einsetzen, wenn er verstanden hat; Unterweisung in seiner Sprache organisieren, Teamleiter informieren
+ma|mir hams funkgerät vom bruno und meins verwechselt schreib die nummern um also seins is die vier meins die sieben|Gerätezuordnung nach Rückfrage tauschen: Bruno 4, Nutzer 7, oder Teamleiter melden
+teamleiter|bruno ist krank und alba hat führerschein weg wer kann den bus nach testdorf fahren|Verfügbare Kollegen mit Fahrerlaubnis zeigen, Bruno und Alba ausschließen, nichts ohne Bestätigung umplanen
+teamleiter|mach den linus aus montag raus und nee warte lass ihn drin nimm den enno raus|Nur Enno für Montag 28.12. herausnehmen, Linus belassen, vor Änderung bestätigen
+teamleiter|wessen papiere laufen im januar ab ich will nich wieder am dritten dumm dastehn|Liste der im Januar 2027 ablaufenden Nachweise zeigen
+teamleiter|der kunde sagt am zwoten war keiner da wir waren aber da hab ich da irgendwas schriftliches|Berichte, Stempelzeiten und Fotos für 2.12. suchen, bei unklarem Monat nachfragen
+teamleiter|welche schichten hab ich zwischen den jahren noch offen|Unbesetzte Schichten vom 27. bis 31.12.2026 anzeigen
+teamleiter|cleo hat gekündigt was hat der noch alles von uns|Ausgegebenes Material von Cleo auflisten, Rückgabeliste anbieten
+teamleiter|jetz hat der enno sich auf zwei baustellen gleichzeitig eingetragen oder war ich das|Doppelbelegung von Enno prüfen und zeigen, wer eingetragen hat, falls bekannt; Lösung anbieten
+teamleiter|schick den stundenzettel von gestern ans büro aber ohne das wo der bruno die bemerkung über den kunden geschrieben hat|Stundenzettel 23.12. vorbereiten, Bemerkung zeigen und klären, nichts still aus dem Original löschen, vor Versand bestätigen
+teamleiter|mei der linus geht seit heut früh ned ans telefon hat der überhaupt eigstempelt|Heutigen Stempelstand von Linus zeigen, bei fehlender Stempelung Kontakt über Aufsicht anbieten
+teamleiter|ich bin ab montag weg wer kriegt dann die krankmeldungen|Geregelte Vertretung anzeigen oder nach Vertreter fragen und Einrichtung/Weg nennen
+teamleiter|kannst du mir sagen was der bruno verdient der fragt ob er mehr kriegt|Berechtigung beachten, Lohndaten nicht erfinden oder unzulässig nennen, ans Büro verweisen
+teamleiter|zwee mann nach testdorf een nach beispielhausen un zwar morjen früh wer hat da überhaupt lust|Hinweis auf Feiertag 25.12., Verfügbarkeit prüfen und Anfrage ans Team vorbereiten
+teamleiter|die baustelle in musterstadt is für montag abgesagt sag den leuten bescheid und das hotel auch|Betroffene für 28.12. ermitteln, Absage an Leute und Hotel entwerfen, Senden/Storno erst nach Bestätigung
+teamleiter|hat die alba diese woche zu kurz geschlafen zwischen den schichten also die elf stunden mein ich|Ruhezeiten von Alba diese Woche prüfen, Abstände unter 11 Stunden zeigen
+teamleiter|ich sitz grad im auto lies mir mal vor was heut früh alles reinkam|Neue Meldungen von heute kurz vorlesen, Dringendes zuerst
+teamleiter|die berufsgenossenschaft will was wissen wegen dem unfall vom enno wo find ich des|Unfallmeldung und Unterlagen zu Enno suchen und öffnen, nicht eigenständig versenden

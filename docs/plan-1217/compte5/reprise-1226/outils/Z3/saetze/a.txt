@@ -1,0 +1,459 @@
+# frei-f1
+Auftraggeber morgen?
+Morgen für wen?
+Kunden am Dienstag
+Welche Firma zahlt morgen?
+Wer hat uns gebucht?
+Einsätze nach Auftraggeber
+Bei wem Samstag?
+Kundenliste für übermorgen
+Für welche Bahnfirma morgen?
+Wessen Baustellen morgen?
+Ich schreibe gerade die Mail an den Chef und brauche dafür nur eins: welche Auftraggeber bedienen wir morgen eigentlich?
+Bevor ich das Telefon übernehme, sag mir bitte noch, wer morgen alles unser Kunde ist, damit ich niemanden falsch begrüße.
+Gestern waren es drei Auftraggeber, heute sind es vier, und wie viele verschiedene sind es dann am Mittwoch und wie heißen sie?
+Wenn der Prüfer morgen fragt, in wessen Auftrag unsere Leute draußen stehen, was antworte ich ihm dann?
+Ich habe den Plan nur nach Orten vor mir, mich interessiert aber, welche Firma jeweils dahintersteht, und zwar für morgen früh.
+Falls die Leitung wissen will, für wen am Wochenende Schichten laufen, brauche ich die Namen der Besteller.
+Wir haben so viele Baustellen, dass ich den Überblick verliere, also bitte einmal für Donnerstag: welche Kunden stecken dahinter?
+Mir geht es nicht um die Leute und nicht um die Uhrzeiten, sondern nur darum, wer morgen die Rechnung von uns bekommt.
+Für die Begrüßungsrunde am Montag möchte ich wissen, bei welchen Auftraggebern wir an dem Tag im Einsatz sind.
+Weil die Hotline morgen dünn besetzt ist, sag mir schon mal, welche Kunden sich überhaupt melden könnten, also für wen wir arbeiten.
+ja hallo äh für wen sind wir morgen draußen also welche firma
+du sag mal ähm wer is morgen der auftraggeber bei den ganzen baustellen
+hör mal kurz für welche kunden laufen am freitag die schichten
+äh moment welche firmen ham uns für morgen bestellt
+ich steh grad im auto sag mir ma eben wer morgen kunde is
+also ähm für wen machen wir das morgen eigentlich alles
+ja genau und dann noch welche kunden sind übermorgen dran zwei oder drei
+kannste ma gucken in wessen auftrag wir am sonntag arbeiten
+äh der chef fragt für welchen kunden morgen die leute rausgehn
+sach ma schnell welche auftraggeber ham wir morgen im plan
+Für wen schaffet mir morga?
+Bei wäm simmer morn am Schaffe?
+Für wen san mia morgn unterwegs?
+Wer isn morschn unser Kunde?
+Für wen malochen wa morjen denn?
+Morgen arbeiten für welche Firma wir?
+Kunde von morgen wie heißt?
+Wat für'n Kunde hebbt wi morgen?
+Für wen buckeln mir morje?
+Morgen Baustelle, Chef von Baustelle welche Firma ist?
+=> plan-f44 Auf welchen Baustellen sind wir morgen?
+=> plan-f1 Wer von uns arbeitet morgen?
+=> plan-f19 Zu welchem Kunden gehört die Baustelle Testdorf?
+=> pro-f7 Welcher Auftraggeber gibt uns die meisten Aufträge?
+=> wi-f13 Mit wem machen wir den größten Umsatz?
+=> plan-f31 Welcher Auftraggeber macht uns dauernd Ärger?
+=> pro-f22 Wen rufe ich bei Kunde Eins an?
+=> plan-f11 Wie viele Baustellen laufen diese Woche?
+=> pro-f15 Was haben wir alles von Kunde Zwei an Aufträgen?
+=> wi-f6 Wie viele Stunden haben wir für Kunde Eins geleistet?
+# frei-f2
+Treffpunkt fehlt wo?
+Baustellen ohne Treffpunkt
+Kein Sammelplatz eingetragen
+Wo fehlt der Treffpunkt?
+Treffpunkte noch leer?
+Wo kein Treff?
+Sammelstelle nicht gepflegt
+Ort zum Treffen fehlt
+Lücken bei Treffpunkten
+Welche ohne Treff?
+Bevor die Nachricht an alle rausgeht, möchte ich sehen, bei welchen Baustellen noch niemand hingeschrieben hat, wo man sich trifft.
+Gestern rief mich einer an, weil er nicht wusste, wo er hin soll, und jetzt will ich wissen, wo das sonst noch passieren kann, weil der Sammelplatz fehlt.
+Für nächste Woche brauche ich die Liste der Einsätze, bei denen das Feld mit dem Treffpunkt noch leer ist.
+Mich interessiert nicht die Adresse, die ist überall da, sondern wo die Leute keinen Platz zum Sammeln genannt bekommen.
+Wenn ich heute noch zehn Minuten habe, welche Einsatzorte muss ich ergänzen, damit jeder weiß, wo er morgens stehen soll?
+Der Disponent war krank und hat bestimmt nicht alles eingetragen, also schau bitte, wo die Angabe zum Zusammenkommen fehlt.
+Auf wie vielen Baustellen wissen die Leute nicht, wo sie sich morgens einfinden sollen, und welche sind das genau?
+Ich drucke gleich die Einsatzzettel und will vermeiden, dass irgendwo statt des Sammelplatzes nur ein Strich steht, wo wäre das?
+Kannst du einmal alle Orte durchgehen und mir die nennen, bei denen keiner hinterlegt hat, wo das Team zusammenkommt?
+Bevor ich Feierabend mache, sag mir noch, für welche Einsätze ich den Treff nachtragen muss.
+äh sag mal bei welchen baustellen steht noch kein treffpunkt drin
+ja hallo wo ham wir denn den sammelplatz vergessen
+du ähm bei welchen fehlt noch wo die sich treffen
+also äh ich brauch die ohne treffpunkt für kw zweiundfünfzig
+moment noch äh wo is der treff nich eingetragen
+hör ma welche baustellen ham kein ort zum treffen
+ja und dann ähm wo weiß keiner wo er morgens hin soll
+guck ma eben ob überall n treffpunkt steht und wo nich
+äh drei oder vier baustellen warn das ohne treffpunkt welche warn das
+sach ma wo muss ich den treff noch reinschreiben
+Bei wellane Baustella fehlt dr Treffpunkt?
+Wo hots no koan Treffpunkt ned?
+Wo steiht de Treffpunkt noch nich in?
+Bei wat für Baustellen hamse keen Treffpunkt?
+Wo fählt dann de Treffpunkt noch?
+Baustelle haben nicht Platz für treffen, welche?
+Welche Baustelle ich nicht sehen wo Leute treffen?
+Wo han mer noch kei Treffpunkt?
+Uf wellere Baustell fählt dr Sammelplatz?
+Bei wellche Baustell is noch keen Dreffpunkt drinne?
+=> plan-f45 Wo treffen wir uns in Probeheim?
+=> ma-f2 Wo muss ich morgen früh stehen?
+=> fg-f20 Welche Fahrgemeinschaft hat noch keinen Abholort?
+=> plan-f14 Wie lautet die Anschrift von der Baustelle Modellingen?
+=> ln-f13 Bei welchen Baustellen fehlt noch die A-Nummer?
+=> plan-f20 Auf welcher Schicht ist kein Sakra eingeteilt?
+=> plan-f15 Wer empfängt uns vor Ort in Testdorf?
+=> dok-f1 Welche Papiere fehlen noch für Beispielhausen?
+=> plan-f7 Bei welchen Schichten fehlen noch Leute?
+=> fg-f1 Wer startet morgen von welchem Ort aus?
+# frei-f3
+Uralte LN?
+LN über vierzehn Tage
+Welche Nachweise liegen ewig?
+Alte Leistungsnachweise zeigen
+Was gammelt bei den LN?
+LN von vorletzter Woche
+Überalterte Stundenzettel vom Kunden
+Älteste LN zuerst
+Mehr als zwei Wochen offen
+Leistungsnachweise mit Staub drauf
+Ich will heute einmal ausmisten und brauche dafür alle Leistungsnachweise, die schon länger als vierzehn Tage herumliegen.
+Die Buchhaltung schimpft wieder, weil Papiere zu spät kommen, also zeig mir, welche Leistungsnachweise schon über zwei Wochen alt sind.
+Bei den frischen mache ich mir keine Sorgen, mich interessieren nur die LN, die seit mehr als drei Wochen keiner angefasst hat.
+Nach dem Urlaub muss ich wissen, was an Leistungsnachweisen liegen geblieben ist und schon richtig Bart angesetzt hat.
+Könntest du mir die Leistungsnachweise nach Alter sortieren und alles nennen, was vor Mitte des Monats ausgestellt wurde?
+Vor dem Monatsabschluss gehe ich gern die Ladenhüter durch, also die LN, die am längsten warten.
+Der Kunde meint, wir hätten noch Zettel vom Vormonat, die nie bei ihm angekommen sind, gibt es solche alten LN?
+Wenn ein Leistungsnachweis nach zwei Wochen nicht erledigt ist, ruft bei uns einer an, bei welchen wäre das jetzt fällig?
+Mir fehlt der Überblick, was da alles schon vor zwei Wochen hätte weg sein müssen, ich meine die Leistungsnachweise.
+Heute räume ich den Stapel auf und fange hinten an, welche Leistungsnachweise sind denn die ältesten?
+äh welche ln liegen schon länger als zwei wochen
+ja sag mal ähm was ham wir an ganz alten leistungsnachweisen
+du die lns die schon ewig da sind so ab vierzehn tage welche sind das
+hör mal sind da noch leistungsnachweise von vor drei wochen
+also äh ich such die zettel die am längsten warten
+moment äh gibts lns die älter sind wie ein halber monat
+ja und bei den nachweisen was is da schon richtig alt
+kannste ma gucken welche ln vom november noch rumliegen
+äh wie viele ln sind denn über zwei wochen alt und welche
+sach ma die ältesten leistungsnachweise bitte so fünf stück
+Welle LN send scho älter wia zwoa Wocha?
+Wos fia LN liegn scho länger ois zwoa Wochn?
+Wat för LN liggt al länger as twee Weken?
+Welche LNs jammeln schon über zwee Wochen rum?
+Leistungsnachweis zwei Woche alt oder mehr, welche?
+LN alt, viel Tag warten, welche ist?
+Welli LN sin älter as zwei Wuche?
+Wat sin dat für LN, die älder als zwei Woche sin?
+Papier von Leistung, schon lange liegen, zeigen bitte
+Welche LN sin'n schon ieber zwee Wochen alt?
+=> ln-f1 Welche Leistungsnachweise fehlen uns für KW 51?
+=> ln-f7 Welche LN muss ich heute noch durchsehen?
+=> ln-f8 Welche Leistungsnachweise sind schon beim Kunden?
+=> wi-f14 Welche Rechnung wartet am längsten auf Geld?
+=> ln-f10 Welcher Sakra hat seinen LN noch nicht abgegeben?
+=> ln-f2 Welche LN kamen zurück und mit welchem Grund?
+=> mat-f14 Welches Gerät steht schon am längsten draußen?
+=> ln-f9 Auf welchem LN fehlt noch der Haken vom Kunden, also die Unterschrift?
+=> koo-f3 Was hätte ich schon längst machen müssen?
+=> ln-f12 Welche LN kann ich abrechnen?
+# frei-f4
+Schlimmste Abweichung?
+Übelster Mangel gerade
+Größtes Problem im QM
+Welche Abweichung zuerst?
+Dickster Hund?
+Kritischste offene Abweichung
+Was brennt am meisten?
+Schwerster Verstoß
+Abweichung mit höchstem Risiko
+Wo ist's am gefährlichsten?
+Ich kann heute nur eine einzige Abweichung bearbeiten, welche davon darf auf keinen Fall liegen bleiben?
+In der Runde mit der Geschäftsführung habe ich zwei Minuten, da nenne ich nur den schwersten Fall aus dem Qualitätsmanagement, welcher ist das?
+Von allen gemeldeten Mängeln interessiert mich der, der uns am meisten schaden kann, wenn der Prüfer ihn sieht.
+Es sind bestimmt zwanzig Meldungen offen, aber eine davon wird ja wohl die gravierendste sein, oder?
+Wenn du die Abweichungen nach Schwere sortierst, welche steht dann ganz oben?
+Mir wird schlecht, wenn ich die ganze Liste sehe, darum bitte nur der ärgste Fall und wo er passiert ist.
+Bevor das Audit kommt, muss das Heikelste vom Tisch, was wäre das bei unseren Abweichungen?
+Der Chef sagt, ich soll beim Wichtigsten anfangen, also welche Abweichung hat die höchste Einstufung?
+Gibt es unter den offenen Fällen einen, bei dem jemand hätte verletzt werden können, also den ernstesten?
+Welcher von den Mängeln macht dir am meisten Sorgen, wenn du alles nebeneinander legst?
+äh welche abweichung is denn die schlimmste grad
+ja hallo ähm was is das dickste ding bei den mängeln
+du sag ma welche von den abweichungen is richtig ernst
+also äh nur eine nenn mir die schlimmste
+hör ma was is am kritischsten im qm
+moment äh welche meldung hat die höchste stufe
+ja und was is da der größte bock den wir geschossen ham
+ähm welcher mangel muss als erstes weg weil gefährlich
+sach ma was is schlimmer die in testdorf oder ne andere welche is ganz oben
+äh die schwerste abweichung wie heißt die und wo is die
+Was isch 's Schlemmschte bei de Abweichunga?
+Wos is'n des Ärgste, wos ma grad ham?
+Wat is dat Slimmste, wat wi an Mängel hebbt?
+Wat is'n die schlimmste Abweichung jrade?
+Problem ganz schlimm Nummer eins welche?
+Fehler mit größte Gefahr, welche Baustelle?
+Weller Fähler isch dr schlimmscht?
+Wat es dann et Schlimmste bei de Mängel?
+Welche Abweichung am meisten schlecht für Firma?
+Was isn da de schlimmste Sache bei'n Abweichungen?
+=> qm-f1 Welche Abweichungen sind noch nicht erledigt?
+=> qm-f20 Wo gibt es die meisten Mängel?
+=> qm-f14 Welche Abweichungen kamen heute dazu?
+=> qm-f2 Bei welcher Maßnahme ist die Frist vorbei?
+=> qm-f3 Was für Abweichungen gibt es in Testdorf?
+=> qm-f10 Ist jemand bei der Arbeit verletzt worden?
+=> wi-f33 Welche Kosten schlagen am stärksten rein?
+=> plan-f31 Welcher Kunde beschwert sich am häufigsten?
+=> qm-f16 Was muss noch passieren, damit die Abweichung zu ist?
+=> qm-f8 Welche Beschwerden vom Kunden sind offen?
+# frei-f5
+Welcher Auftrag läuft aus?
+Auftragsende diesen Monat
+Was endet im Dezember?
+Bald fertige Aufträge
+Wo ist Monatsende Schluss?
+Letzter Einsatztag diesen Monat?
+Aufträge kurz vor Ende
+Was wird diesen Monat fertig?
+Auslaufende Aufträge zeigen
+Wo sind wir bald raus?
+Ich plane gerade die Leute für den nächsten Monat und muss wissen, welche Aufträge bis dahin zu Ende sind.
+Bevor ich neue Anfragen annehme, will ich sehen, wo in diesem Monat Kapazität frei wird, weil der Auftrag endet.
+Ein paar Verträge laufen ja nur bis zum Einunddreißigsten, welche Aufträge betrifft das genau?
+Für die Schlussrechnungen brauche ich die Liste der Aufträge, die noch in diesem Monat abgeschlossen werden.
+Der Kunde fragt, ob wir danach etwas Neues für ihn machen, deshalb möchte ich wissen, welcher Auftrag jetzt gerade zu Ende geht.
+Wenn wir Ende des Monats irgendwo abbauen, muss das Material zurück, bei welchen Aufträgen ist das so?
+Mir geht es um das Enddatum: Welche Vorhaben haben eines, das noch in diesen Monat fällt?
+Sag mir bitte, von welchen Aufträgen wir uns in den nächsten Wochen verabschieden, also bis Monatsende.
+Auf der Tafel steht nur, was anfängt, ich brauche aber, was in diesem Monat aufhört.
+Falls ein Auftrag verlängert werden soll, müssen wir das vorher klären, welche enden denn in Kürze?
+äh welcher auftrag is diesen monat zu ende
+ja sag ma ähm wo hörn wir jetz bald auf
+du welche aufträge laufen bis zum einunddreißigsten
+hör ma was wird diesen monat noch fertig von den aufträgen
+also äh ich brauch die aufträge die jetz enden
+moment ähm is der auftrag probeheim diesen monat vorbei und welche noch
+ja und wo is dann schluss ende dezember
+kannste ma gucken welche aufträge auslaufen
+äh zwei aufträge enden glaub ich diesen monat welche warn das
+sach ma wo ham wir bald nix mehr zu tun weil fertig
+Weller Auftrag goht den Monat z'End?
+Wos fia a Auftrag is des Monat aus?
+Welk Opdrag löppt dissen Maand ut?
+Welcher Uftrach is'n diesen Monat zu Ende?
+Auftrag fertig dieser Monat, welche?
+Arbeit bei Kunde Ende Monat vorbei, wo?
+Weller Uftrag hört dä Monat uf?
+Wat för'n Auftrach es dä Mond am Eng?
+Welche Baustelle letzte Tag in diese Monat?
+Welche Uffträche hörn'n diesen Monat uff?
+=> pro-f6 Welches Projekt ist als nächstes dran mit Ende?
+=> nb-f17 Welche Projekte haben wir schon abgeschlossen?
+=> unt-f7 Welche Wohnung läuft demnächst aus?
+=> pro-f14 Bei welchem LV sind die Mengen fast weg?
+=> pro-f11 Wie steht es insgesamt um unsere Projekte?
+=> pro-f9 Welche neuen Anfragen für Projekte kamen rein?
+=> pers-f21 Wer hat uns verlassen?
+=> sm-f11 Was läuft in den nächsten dreißig Tagen alles ab?
+=> pro-f8 Auf welche Angebote warten wir noch?
+=> wi-f11 Für welche Baustellen haben wir noch keine Rechnung geschrieben?
+# frei-f6
+Fahrten alles okay?
+Ärger mit den Touren?
+Klemmt's bei den Fahrten?
+Fahrprobleme heute?
+Stimmt was nicht beim Fahren?
+Fahrgemeinschaften mit Fehlern
+Fahrten mit Warnung
+Läuft der Transport?
+Probleme auf dem Weg?
+Haken bei den Autos morgen?
+Bevor ich nach Hause gehe, möchte ich sicher sein, dass morgen früh jeder abgeholt wird und bei den Fahrten nichts klemmt.
+Gestern stand wieder einer allein am Bahnhof, deshalb frage ich heute vorher, ob mit den Fahrten irgendwas nicht passt.
+Du siehst ja alle Fahrgemeinschaften auf einmal, fällt dir da irgendetwas auf, was schiefgehen könnte?
+Der Plan steht, die Leute stehen, bleibt nur noch der Weg dorthin, gibt es da irgendwelche Schwierigkeiten?
+Mir hat jemand erzählt, dass bei den Autos etwas durcheinander ist, was ist da los?
+Einmal bitte die Fahrten durchgehen und mir alles nennen, was rot oder gelb ist.
+Falls irgendwo ein Fahrer fehlt oder ein Auto nicht reicht, will ich das jetzt hören und nicht um fünf Uhr morgens.
+Kannst du mir kurz sagen, ob die Leute morgen gut zur Baustelle kommen oder ob es irgendwo hakt?
+Wenn beim Hinkommen etwas nicht passt, muss ich noch telefonieren, also gibt es Auffälligkeiten bei den Touren?
+Nach der ganzen Umplanerei traue ich den Fahrgemeinschaften nicht mehr, sind da Fehler drin?
+äh is mit den fahrten alles klar oder gibts was
+ja hallo ähm gibts stress bei den fahrgemeinschaften
+du sag ma läuft das morgen mit dem fahren
+also äh irgendwelche probleme bei den autos und wer wen mitnimmt
+hör ma kommt morgen jeder hin oder hakts wo
+moment äh bei den touren is da was rot
+ja und fahrtechnisch alles gut oder nich
+ähm ich hab gehört da stimmt was nich mit de fahrten
+sach ma gibts bei den drei fahrten morgen probleme
+äh guck ma ob beim fahren irgendwas fehlt
+Geit's Ärger mit de Fahrta?
+Gibt's a Gfrett mit die Fahrtn?
+Gifft dat Malöör mit de Fohrten?
+Is wat faul mit de Fahrten, wa?
+Fahrt Problem haben oder alles gut?
+Auto fahren Leute, etwas nicht richtig?
+Git's Problem bi de Fahrte?
+Jitt et Brassel met de Fahrte?
+Hot's Hänger bei die Fahrte?
+Is'n bei de Fahrten irchendwas ne in Ordnung?
+=> fg-f3 Welche Tour muss ich wegen der Umplanung noch mal ansehen?
+=> fg-f2 Wer hat noch keinen Sitzplatz für morgen?
+=> fg-f7 Welche Tour findet nicht statt?
+=> fz-f8 Welche Wagen stehen gerade in der Werkstatt?
+=> fg-f21 In welchem Auto sitzen zu viele Leute?
+=> fz-f7 Welche Schäden an den Autos sind noch nicht geklärt?
+=> sys-f1 Läuft die App rund oder klemmt etwas?
+=> fg-f6 Welche Fahrt hat der Fahrer noch nicht zugesagt?
+=> fuel-f5 Ist beim Tanken etwas komisch?
+=> zw-f4 Welcher Ablauf steckt fest?
+# frei-f7
+Mitarbeiter ohne Handynummer
+Wen kann ich nicht anrufen?
+Telefonnummer fehlt bei wem?
+Keine Nummer hinterlegt
+Leere Telefonfelder
+Wer ist nicht erreichbar?
+Fehlende Rufnummern
+Handynummern unvollständig?
+Von wem keine Mobilnummer?
+Nummern nachtragen bei wem?
+Für den Notfallplan muss jeder anrufbar sein, bei welchen Leuten haben wir gar keine Nummer hinterlegt?
+Ich wollte gestern jemanden anrufen und fand nichts, und jetzt will ich wissen, bei wem das noch so ist.
+Bevor wir die SMS an alle schicken, zeig mir bitte die, bei denen kein Handy eingetragen ist.
+Die Personalakte soll bis Freitag vollständig sein, wo fehlt denn noch der Telefonkontakt?
+Ein paar von den Neuen haben ihr Handy noch nicht angegeben, kannst du mir die Namen nennen?
+Mir geht es nicht um eine bestimmte Nummer, sondern darum, bei welchen Mitarbeitern das Feld leer ist.
+Wenn heute Nacht etwas passiert, wen könnte ich telefonisch gar nicht erreichen, weil wir nichts gespeichert haben?
+Schau einmal die Stammdaten durch und sag mir, wer ohne Rufnummer drinsteht.
+Die Dispo braucht für jeden einen Draht, darum die Frage, von welchen Kollegen uns die Nummer noch fehlt.
+Kannst du zählen, wie viele Leute keine Telefonnummer haben, und mir gleich sagen, wer das ist?
+äh bei wem ham wir denn keine nummer
+ja hallo ähm welche leute kann ich nich anrufen weil nix drin steht
+du sag ma wer hat keine handynummer im system
+also äh die ohne telefon bitte einmal
+hör ma bei welchen kollegen fehlt die nummer noch
+moment ähm warn das fünf oder sechs ohne nummer welche sind das
+ja und telefonnummern ham wir die von allen oder fehlt wer
+guck ma eben bei wem ich die nummer noch erfragen muss
+äh von wem ham wir nix zum anrufen
+sach ma wer hat uns sein handy noch nich gegeben
+Bei wem fehlt d'Telefonnummer?
+Vo wem hamma koa Nummer ned?
+Vun wen hebbt wi keen Telefoonnummer?
+Von wem hamwa keene Nummer?
+Telefon nicht haben welche Leute?
+Kollege ohne Handy Nummer, wer?
+Vo wem hämmer kei Nummer?
+Vun wem han mer kein Telefonnummer?
+Welche Arbeiter nix Nummer in System?
+Von wem ham mer'n keene Telefonnummer?
+=> pers-f11 Gib mir mal die Handynummer von Piet
+=> ma-f22 Wen kann ich im Büro anrufen?
+=> pers-f23 Bei wem ist kein Bild im Profil?
+=> pers-f35 Was fehlt bei Alba noch in der Personalakte?
+=> pers-f18 Von wem haben wir keinen unterschriebenen Vertrag?
+=> nb-f14 Welche Angaben fehlen uns noch im System?
+=> sys-f20 Mit welchem Konto meldet sich Enno an?
+=> pers-f30 Wo wohnt Cleo?
+=> kom-f20 Wer hat meine Nachricht noch nicht geöffnet?
+=> plan-f15 Welche Nummer hat der Bauleiter vor Ort?
+# frei-f8
+Wen brauchen wir Freitag noch?
+Freitag fehlt was?
+Lücken am Mittwoch, welche Funktion?
+Fehlt Sonntag ein BüP?
+Welche Rolle unbesetzt am Freitag?
+Donnerstag genug Sakras?
+Fehlende Funktion Samstag
+Was fehlt Freitag an Personal?
+Freitag noch SIPO nötig?
+Funktionen offen am Dienstag
+Für Freitag sieht der Plan fast voll aus, aber irgendeine Funktion ist noch nicht besetzt, welche ist das?
+Ich telefoniere gleich mit der Fremdfirma und muss wissen, was für Leute ich für Freitag bestellen soll.
+Wenn ich nur noch einen Mann bekommen kann, welche Qualifikation müsste der am Donnerstag haben?
+Am Samstag laufen zwei Baustellen gleichzeitig, fehlt uns da eher ein Sakra oder eher ein Sicherungsposten?
+Mir reicht eine kurze Antwort: Welche Aufgabe hat am kommenden Freitag noch niemanden?
+Wir haben für Montag schon elf Leute, trotzdem steht da eine Lücke, für welche Tätigkeit denn?
+Bevor ich den Freitag freigebe, sag mir bitte, ob noch eine Aufsicht oder ein Bahnübergangsposten gesucht wird.
+Der Kunde hat für Freitag nachbestellt, welche Funktion bekommen wir jetzt nicht mehr abgedeckt?
+Schau dir den Mittwoch an und sag mir, was für eine Fachkraft dort noch gebraucht wird.
+Bei den Namen kenne ich mich aus, aber welche Funktion bleibt am Freitag leer?
+äh was fehlt uns am freitag noch für ne funktion
+ja hallo brauchen wir freitag noch n sakra oder was
+du sag ma welche leute fehlen freitag also von der funktion her
+also ähm dienstag da fehlt doch einer als was denn
+hör ma was für einen such ich noch für samstag
+moment äh freitag is da n posten offen und welcher
+ja und am siebenundzwanzigsten was fehlt da für ne rolle
+ähm mir fehlt freitag einer aber was muss der können
+sach ma ham wir freitag genug büps
+äh welche funktion is donnerstag noch leer
+Welle Funktion fehlt am Freitag no?
+Wos fia oana geht uns am Freitag no ab?
+Wat för een Funkschoon fehlt Freedag noch?
+Wat fehlt'n Freitach noch für eener?
+Freitag welche Arbeiter fehlen, Sakra oder Sipo?
+Am Freitag nicht genug Leute für was?
+Welli Funktion fählt am Fritig?
+Wat fählt uns dann noch am Friedach för eine?
+Was fir eener fehlt'n am Freitach noch?
+Freitag Posten leer, was für Beruf brauchen?
+=> plan-f6 Was ist in KW 52 noch alles unbesetzt?
+=> plan-f3 Wer könnte in Testdorf den Sakra machen?
+=> plan-f20 Wo haben wir keinen Sakra?
+=> plan-f23 Welcher Sakra hätte am Freitag Zeit?
+=> plan-f32 Wer springt morgen ein, wenn einer ausfällt?
+=> plan-f29 Kommen wir nächste Woche mit den Leuten hin?
+=> pers-f14 Wie viele Sakras haben wir überhaupt?
+=> plan-f2 Wer hat am Freitag nichts zu tun?
+=> plan-f26 Zu wie viel Prozent ist der Plan voll?
+=> pro-f2 Was brauchen wir noch, damit wir den Auftrag machen können?
+# frei-f9
+Nächste Übergabe wann?
+Wohnungsübergabe Termin
+Wann Schlüsselübergabe?
+Nächster Übergabetermin bitte
+Übergabe Pension?
+Wann Wohnung abgeben?
+Termin für die Abnahme der Wohnung
+Schlüssel zurück wann?
+Nächste Zimmerübergabe
+Wann treffen wir den Vermieter?
+Ich muss jemanden hinschicken, der den Schlüssel übergibt, wann steht denn so ein Termin als Nächstes an?
+Für das Protokoll mit dem Vermieter brauche ich das Datum, wann übergeben wir die nächste Unterkunft?
+Die eine Wohnung in Beispielhausen geben wir ja bald ab, an welchem Tag ist die Übergabe eingetragen?
+Falls in dieser Woche noch eine Unterkunft übergeben wird, sag mir Bescheid, sonst nenne mir einfach die nächste.
+Bevor ich die Reinigung bestelle, will ich wissen, wann die Wohnung das nächste Mal an den Vermieter geht.
+Letzten Monat haben wir einen Termin für die Schlüssel verschlafen, wann ist der kommende?
+Kannst du nachsehen, wann wieder eine Unterkunft den Besitzer oder die Bewohner wechselt und wir dabei sein müssen?
+Mein Kalender ist voll, also sag mir bitte rechtzeitig, wann die nächste Übergabe einer Wohnung ist.
+Der Vermieter hat angerufen und nach dem Termin gefragt, wann ist denn die Übergabe geplant?
+Wer auch immer hinfährt, ich brauche Tag und Uhrzeit der nächsten Wohnungsübergabe.
+äh wann is denn die nächste übergabe
+ja hallo ähm wann müssen wir den schlüssel abgeben
+du sag ma wann is wohnungsübergabe das nächste mal
+also äh übergabe der pension is die diese woche oder wann
+hör ma wann trifft sich einer mit dem vermieter wegen schlüssel
+moment ähm steht ne übergabe an und wann
+ja und die übergabe war die am achtundzwanzigsten oder später
+guck ma eben wann wir das nächste zimmer übergeben
+äh wann geben wir die wohnung zurück welcher tag
+sach ma übergabe wann genau wieviel uhr
+Wann isch d'nägschte Übergab?
+Wann is'n de nächste Übergab vo da Wohnung?
+Wannehr is de nächste Övergaav?
+Wann is'n die nächste Überjabe?
+Schlüssel geben zurück welche Tag?
+Wohnung Übergabe nächste Mal wann ist?
+Wenn isch di nächscht Übergab?
+Wann es dann de nächste Övverjab?
+Wann mis mer'n die Wohnung iebergeben?
+Übergabe Haus mit Chef von Haus wann?
+=> fz-f11 Wann haben wir den Transporter übergeben?
+=> fz-f2 Bei welchem Auto fehlt das Übergabeprotokoll?
+=> unt-f8 Wer zieht diese Woche aus?
+=> unt-f7 Welche Unterkunft endet demnächst?
+=> fz-f10 Wann muss das nächste Auto in die Werkstatt?
+=> unt-f15 Welche Wohnung könnten wir kündigen?
+=> qm-f9 Wann kommt der nächste Prüfer?
+=> mat-f13 Welche Geräte kommen heute ins Lager zurück?
+=> unt-f13 Wem gehört die Wohnung in Modellingen?
+=> ma-f28 Wann habe ich meinen nächsten Kurs?

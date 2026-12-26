@@ -1,0 +1,3 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 } }); await p.goto('file://' + process.argv[2]); await p.waitForFunction('window.FERTIG===1', null, { timeout: 90000 });
+console.log(JSON.stringify(await p.evaluate(() => { const w = R.basis({ art: 'woche' }); return { schluessel: Object.keys(w), lage: Object.keys(w.lage), v: w.lage.v, d: Object.assign({}, w.lage.d), jetzt: ZUSATZ.kern.jetzt }; }), null, 1).slice(0, 1800)); await b.close();

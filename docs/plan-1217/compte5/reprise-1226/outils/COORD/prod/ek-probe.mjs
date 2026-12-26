@@ -1,0 +1,5 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }); await p.goto('file://' + process.argv[2]); await p.waitForFunction(() => window.FERTIG === 1);
+const ids = await p.evaluate(() => { act('profil:gf'); return faelle().map(f => f.id); }), hat = await p.evaluate(() => Object.keys(ACT || {}).length).catch(() => 0);
+for (const id of ids) { const r = await p.evaluate(async id => { act('fallId:' + id); if (!GERECHNET(id)) return null; entscheidungsKarte(id); await new Promise(r => setTimeout(r, 300)); const t = document.getElementById('fenster').innerText; act('zu'); return { ohne: (t.match(/Ohne Handeln: [^\n]*?(Stand|$)/) || [''])[0].replace(/\d[\d.,]* €/g, '‹€›').slice(0, 220) }; }, id).catch(e => ({ f: String(e).slice(0, 160) })); if (r) console.log(ids.indexOf(id), JSON.stringify(r)); }
+await b.close();
