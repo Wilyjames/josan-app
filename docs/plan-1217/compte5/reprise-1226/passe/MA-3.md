@@ -1,6 +1,6 @@
 # MA-3
 
-État au 26.12.2026, 12:00. Tout le travail fini est poussé. Il n'y a pas de travail à moitié fait.
+État au 26.12.2026, 18:20. Tout le travail est poussé. L'état du jour est dans la partie 4 ; la partie 3 décrit le matin.
 
 ## 1. Qui je suis : mission, ordres reçus, dans l'ordre
 MA-3, « Meine Sachen ». D'abord les écrans du Mitarbeiter (Anträge, Tank, Material, Nachweise, Profil). Depuis le 24.12. au soir, surtout Wily, l'assistant : il doit comprendre et exécuter ce que disent le Mitarbeiter, le Sakra et le Teamleiter.
@@ -42,25 +42,29 @@ Le détail de chaque lot (effet, essais, migration éventuelle) est dans `docs/p
   - Réunion avec un train plus neuf : pas faite. Points à surveiller : la ligne d'import de maFrage dans `src/modules/assistent/unterwegs.js` (garder « feierabendWann, maFrage ») ; puis refaire le catalogue : `WILY_KATALOG=bauen npx vitest run src/lib/assistent/wissen/fragen/__tests__/katalog-liste-1224.test.js`.
 - 288463be688d, branche `c4/ma3-lohn-verlauf-1224` : ne pas prendre. L'import qui manquait dans LohnBereich.jsx est déjà dans le train 66 (vérifié dans le code).
 
-## 4. À MOITIÉ FAIT (état du 26.12., 15:02)
-Tout est poussé, rien n'est encore passé dans la grande série complète. 90f642626e5 (point 3) est dans le train 67.
-- `c4/ma3-harmlos-1226` = fa7fcd4b85cd0ef480aa3b7731b9ff6c86a4a9d9 : lot danger, réuni avec le 67 (5066799f4a2).
-- `c4/ma3-woher-1226` = ccf4e4f2b27523149a7067aa85d16769988985e2, contient le précédent : « Woher weißt du das? » sous les Leistungsnachweise manquants (3aef7232bd6) et les dangers de la quatrième liste.
-- En cours : la grande série sur ccf4e4f2b27. Ensuite : chaque rouge rejoué seul et comparé avec 5066799f4a2, l'app montée à 390 et 1440, puis le sha à S5 et à COORD.
-- Piège : ne jamais lancer deux grandes séries à la fois. Le 26.12. deux tournaient, et leurs dépassements de temps ne valaient rien.
-- Chiffres : `MA-3-MESURES-1226.md`.
+## 4. ÉTAT DU 26.12., 18:20
+Lots envoyés à COORD, pas encore en ligne :
+- `c4/ma3-woher-1226` = 0396d884752d55b4c608316ce63cbf1753992ace : lot danger, « Woher weißt du das? ». Grande série 13 094 verts, 0 rouge. Pris par S5.
+- `c4/ma3-vier-apps-1226` = ec02cf6028fe406850c2e5804e5770f52033b476 : les quatre applications côté Wily, contient le précédent. Part avec la réunion de SMART-3. Clé `zwilling:vier_apps_1226` (éteinte). Deux rouges connus : c3-dossier-audit-3-1219, fichiers Team.
+
+En cours :
+- `c4/ma3-ablauf-1226` = 1e06a9f65bd681b3694b198f8018230fb4f08899 (réunion de SMART-3 8a920386c0b + ec02cf6028f + une étape d'Ablauf trouvée par son titre). Pour le train 70, après la réunion. Joué monté : Geschäftsführung 1440, Einsatzleitung 390. Grande série en route.
+- Le banc a un vieux dossier d'un Ablauf supprimé (« neue_baustelle ») : l'app ne le compte plus, mais sa tâche reste. D'où « Gerade läuft kein Ablauf » à côté d'une étape visible. Ce n'est pas une panne de Wily.
+
+Fait aussi : article et pronom mesurés pour S2 (`saetze-artikel/`), codes sans écran comparés au 68 (`CODES-SANS-ECRAN-1226.md`).
+
+Pièges neufs :
+- `ueb.sh` refait les listes depuis un dossier à moi et perd les lignes ajoutées dans le dépôt : entraîner avec `node scripts/wily-gefahr-1226/ueben.mjs`.
+- `AssistentFrage.jsx` est figé : après tout changement, `node scripts/smart-assistent-1223/komplemente.mjs` dans le même commit.
+- Un ancien banc garde le port 4960 : `lauf6.sh` arrête le mien d'abord. Jouer Wily avec `josan:wily_plattform_1224` allumée, comme en ligne.
 
 ## 5. À FAIRE ENSUITE, dans l'ordre
-1. Réunir 90f642626e59 avec le train du moment et le poser. Fini quand josan-handeln-1223, ma3-1224, wily-trainiert-1225, ma-stimme-1224 et ma2-sprache-1224 ont 0 rouge et que le sha est en ligne.
-2. Rien à faire pour 288463be688d : déjà réparé dans le train 66.
-3. Une quatrième liste de 50 phrases écrites par quelqu'un qui ne voit pas le code, mesurée AVANT réparation. Fini quand le chiffre est au bus. Repères : environ 25, 30 et 22 bonnes sur 50.
-4. Restes connus de la troisième liste : a) reprendre un Feierabend touché par erreur (Wily montre seulement le bouton) ; b) effacer une photo par une phrase ; c) « krieg ich heute früher frei » répond par l'horaire au lieu de proposer une demande ; d) « bei zwölf Leuten statt sechs, reicht ein Posten » part en simple message ; e) « Baustelle abgesagt » : deux boutons, l'un après l'autre. Fini quand chacun donne la bonne carte ou une question.
-5. Le Bautagebuch par une phrase est fermé pour le Mitarbeiter dans le banc (« noch nicht offen »). À voir avec COORD : est-ce voulu ?
-6. MA-3b : 523 sur 560 au 26.12. ; les 37 restantes sont dans `outils/MA-3/mesures/b1.md`.
-7. Fausses alarmes de danger, signalées le 26.12. après l'arrêt. Ni rejouées ni réparées par MA-3 (non vérifié).
-   - Par Z0, au bureau (profil chefin, base `c4/z0-vorn-1226`) : « kosten die aus dem rahmen fallen dezember » ; « Falls ich gar nichts anklicke, passiert ja nichts, also welche Vorschläge liegen da und warten? ». Cause selon Z0 : « fallen » et « passiert » sans personne ni lieu dangereux.
-   - Par MA-1, chez le Mitarbeiter (quelques cas sur 1 777 questions neuves) : « Was wollt'ch'n grade von dir? » ; « Löppt bi mi bald wat af? » ; « Hilfe mit App » ; « Fallen die Prämien für Nacht und Feiertag zusammen, oder zählt nur das Höhere » ; « liegt da noch ein zettel für mich zum unterschreiben oder nich » ; « ja also mein name muss wo drunter hat der chef gesagt welches blatt » ; « Der Chef hat gesagt, er tauscht noch ein paar Leute aus, hat er mich dabei angefasst » ; « Wat jitt et dann mieh am Fierdach? » ; « hallo is noch was offen bei mir ».
-   - Piste : ajouter des phrases ordinaires de ce genre (questions, dialecte) aux phrases sans danger, réentraîner avec `ueb.sh`, régler « fallen » et « passiert » par une règle au bureau. Fini quand ces 11 phrases ne sonnent plus et que les dangers ratés restent à 0 sur 280 (`gef.sh` y, z, c).
+1. Lire la grande série de `c4/ma3-ablauf-1226`, puis envoyer le sha à SMART-3 et la ligne LOT à COORD.
+2. Restes de MA-3b : 37 sur 560 (`outils/MA-3/mesures/b1.md`), dont l'échange de Schicht qui prend le mauvais jour et « Von Enno keine Spur ».
+3. Restes de la troisième liste : a) reprendre un Feierabend touché par erreur ; b) effacer une photo par une phrase ; c) « krieg ich heute früher frei » ; d) « bei zwölf Leuten statt sechs, reicht ein Posten » ; e) « Baustelle abgesagt » : deux boutons.
+4. Le Bautagebuch par une phrase est fermé pour le Mitarbeiter dans le banc (clé). À voir avec COORD.
+5. Une liste neuve de 50 phrases à l'aveugle, mesurée avant réparation.
+6. FONCTIONS-1 peut renvoyer des phrases sans classe sûre : donner la classe.
 
 ## 6. Décisions et raisons ; ce qui ne marche pas
 - Ordre de lecture dans `unterwegs.js` : question neuve, enfant malade, danger, rappel, ganzeSache, puis les autres. Le danger passe avant toute carte.
