@@ -418,8 +418,11 @@ Méthode : trois apps construites (17.12. de7348af1b2, 22.12. au soir c38833ce6b
 | Unterkunft : Übersicht, Bedarf, « auszieht heute » | là, « zieht heute aus » |
 | Berichte der Teams : Urlaub, Krank | une seule colonne « abwesend », déjà ainsi le 22.12. |
 
-**Pas une perte, mais à savoir** : au téléphone, les listes de cinq lignes et plus sont un tableau qui glisse (ordre du 26.12., CSS-BUERO 07a0741d1ee). Dans Fuhrpark › Auto ↔ Mitarbeiter, le bouton « Zuordnen » est donc à droite, il faut glisser ; le 17.12. il se voyait dans la fiche.
+**Réparé après la décision de COORD** :
+- Fuhrpark › Auto ↔ Mitarbeiter au téléphone : « Zuordnen » se voit à côté du nom, sans glisser (c4/a4-zuordnen-1226 @ f4140f35669).
+- Lage : le choix de la semaine est de nouveau au-dessus de la chaîne, 576 px à 1440 et 852 px à 390 (c4/a4-lage-woche-1226 @ 491bc5a93d5).
+- Noms des boutons : NOMS-BOUTONS-A4-1226.md (compte5/reprise-1226).
 
-**À trancher** : dans Lage, le choix de la semaine (« Frühere Woche / Spätere Woche ») était à 626 px du haut le 17.12. (1440). Il est à 1825 px aujourd'hui ; à 390, 788 px alors, 2800 px aujourd'hui. Rien ne manque : les lignes de Wily ajoutées depuis sont au-dessus. Pas changé.
+**Profils Fuhrpark, Unterkunft, Kraftstoff, Fahrgemeinschaft, 22.12. contre aujourd'hui** : 727 écrans du 22.12. ouverts, 0 faute. Les différences sont relevées, leur tri n'est pas fini.
 
-**Limites** : l'outil compte comme visible ce qu'on atteint en glissant de côté. Les profils Fuhrpark, Unterkunft, Kraftstoff et Fahrgemeinschaft suivent ci-dessous ; les autres profils n'ont pas été rejoués aujourd'hui.
+**Limites** : l'outil compte comme visible ce qu'on atteint en glissant de côté. Les autres profils n'ont pas été rejoués aujourd'hui.
