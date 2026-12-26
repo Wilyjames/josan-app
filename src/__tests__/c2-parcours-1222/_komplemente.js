@@ -1335,6 +1335,8 @@ function ohneKopfWoche(pfad, quelle) {
 const REUNION_1226_APP = Object.freeze([[" import { woerterbuchDarf } from \"../modules/smart/woerterbuchRepository.js\";", ""],
   [",...(account&&account.role&&account.role!==\"mitarbeiter\"?{kontoRolle:account.role}:account&&account.role&&!account.mitarbeiter_id?{kontoOhneAkte:true}:{})});/* 26.12.2026 : le compte réel sous la session MA (refusVorab1218.js, MA_KONTO).", "});/*"],
   ["!woerterbuchDarf(drole)", "false"]]);
+/** Z4 (26.12, clé smart:radar_1226) : « Öffnen » du Compliance-Radar ouvre le dossier de la Baustelle (smart/lageAkte.js, chargé au clic) ; `akteVon` ne vient que clé allumée. */
+const Z4_RADAR_APP = Object.freeze([["onGehZu={(z)=>z.akteVon?import(\"../modules/smart/lageAkte.js\").then((m)=>m.akteTuer(z,data&&data.weeks)||lageGeh(z),()=>lageGeh(z)):lageGeh(z)}", "onGehZu={lageGeh}"]]);
 /** SMART-1 (26.12, 80a48280ab9) : la Lage, la bande et l'app du Mitarbeiter lisent les ordres de CETTE personne, chacun une fois (lib/assistent/auftraege.js#auftraegeMein). [aujourd'hui, avant, nombre d'endroits] : tous, ou aucun (révision d'avant). */
 const AUFTRAEGE_MEIN_APP = Object.freeze([[" auftraegeMein as smartAuftraegeMein,", "", 1],
   ["smartAuftraegeMein(smartAuftraegeLesen(smartSpeicher()),akteurPerson(verlaufAkteur()))", "smartAuftraegeLesen(smartSpeicher())", 3],
@@ -1347,7 +1349,7 @@ function ohneAuftraegeMein(quelle) {
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   // 26.12 (MA-TELEFON) : ohne lesbare Zeit steht keine Zeit, nie « Invalid Date »
   if (pfad === "src/modules/chat/components/DispoChatFaeden.jsx") quelle = quelle.replace(' import { zeitOderLeer } from "../../../lib/zeitOderLeer.js";', "").replace('return zeitOderLeer(ts, (d) => d.toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" }));', 'return new Date(ts).toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" });');
-  if (pfad === "src/legacy/App.jsx") quelle = ohneAuftraegeMein(quelle);   // le plus récent d'abord
+  if (pfad === "src/legacy/App.jsx") quelle = ohneAuftraegeMein(Z4_RADAR_APP.reduce((t, [neu, alt]) => t.split(neu).join(alt), quelle));   // le plus récent d'abord
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of REUNION_1226_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // das jüngste zuerst
   quelle = ohneKopfWoche(pfad, quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt, n] of EIGENE_AKTE_APP) if (quelle.split(neu).length - 1 === n) quelle = quelle.split(neu).join(alt);   // das jüngste zuerst

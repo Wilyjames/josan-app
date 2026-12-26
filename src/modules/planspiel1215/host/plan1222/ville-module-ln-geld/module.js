@@ -269,7 +269,7 @@ async function aufgabenLesen({ basis, profil }, haus) {
   const nk = nks ? N.nkOffeneSchritte(nks, { jetzt }) : null;
   const welt = S.weltFuerKoordination({ jetzt, akten: ko.entscheidungen, todosUeberfaellig: alleT.filter((t) => L.istUeberfaellig(t)).length,
     todosBlockiert: alleT.filter((t) => t && t.status === "blockiert").map((t) => ({ id: t.id, titel: t.titel, frist: L.massgeblicheFrist(t) })),
-    nkWirksamkeitOffen: nk ? nk.wirksamkeitOffen : undefined, nkFristUeberschritten: nk ? nk.fristUeberschritten : undefined, nkBewertungOffen: nk ? nk.bewertungOffen : undefined });
+    nkWirksamkeitOffen: nk ? nk.wirksamkeitOffen : undefined, nkFristUeberschritten: nk ? nk.fristUeberschritten : undefined, nkBewertungOffen: nk ? nk.bewertungOffen : undefined, nkMassnahmeFehlt: nk ? nk.massnahmeFehlt : undefined });
   let faelle, abgleich;
   try { faelle = E.entscheidungenFuerOhneVeroeffentlichung(profil, welt); } catch { faelle = null; }
   try { abgleich = E.entscheidungAbgleich(todos.filter((t) => t && t.refTabelle === E.ENTSCHEIDUNG_REF_TABELLE).map((t) => t.refId).filter(Boolean), welt); } catch { abgleich = null; }

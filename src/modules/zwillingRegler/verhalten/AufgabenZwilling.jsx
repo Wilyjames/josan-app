@@ -47,7 +47,7 @@ function MeineAufgabenInnen({ ko, drole, kontoId }) {
       todosBlockiert: alle.filter((t) => t && t.status === "blockiert").map((t) => ({ id: t.id, titel: t.titel, frist: massgeblicheFrist(t) })),
       nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
       nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined,
-      nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined,
+      nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined, nkMassnahmeFehlt: nkOffen ? nkOffen.massnahmeFehlt : undefined,
     });
     let faelle, abgleich;
     try { faelle = entscheidungenFuerOhneVeroeffentlichung(drole, welt); } catch { faelle = null; }

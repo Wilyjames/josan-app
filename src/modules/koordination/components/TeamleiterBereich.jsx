@@ -1835,7 +1835,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
     todosUeberfaellig: kz.todosUeberfaellig,
     todosBlockiert: kz.todosBlockiert, nachweisLaeuftAb: kz.nachweisLaeuftAb, pflichtVorEinsatz: kz.pflichtVorEinsatz,   // P016-F2
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
-    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined, lohnStunden,   // QCM E4 · S5 24.12 : les heures de la ligne du mois
+    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined, nkMassnahmeFehlt: nkOffen ? nkOffen.massnahmeFehlt : undefined, lohnStunden,   // QCM E4 · S5 24.12 : les heures de la ligne du mois
   }), stand), [stand, kz, lnMenue, ko.laedt, ko.entscheidungen, nkOffen, lohnStunden]);
   if (ko.laedt) return <KoordSkelett />;
 

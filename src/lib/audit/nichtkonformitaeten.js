@@ -56,7 +56,7 @@ import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf
 import { clean, gleicherName } from "../format.js"; const nkTitel = (n) => clean(n && n.titel) || "Abweichung ohne Titel";   // Z3 25.12. : alte Dossiers ohne Titel ; die Glocke las « undefined · Korrektur »
 import { berlinTag, anzeigeTag } from "../dates.js"; import { kennungsTag } from "./kennungsTag.js";   // M3 c3ox (29.11)
 import { DROLE_LABEL, darfSchreiben } from "../roles.js"; import { nkErfasstMaId, nkAbschlussMaNach } from "./nkAbschlussMa.js";   // n°154 (M8 nuit 21.11) : audit:nk_abschluss_ma, AUS
-import { notificationsRepository } from "../../modules/notifications/repository.js"; import { nkMassnahmeMaNach } from "./nkMassnahmeMa.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } }; export const NK_KEINE_DOPPEL_SCHALTER = "nk:keine_doppel_massnahme"; const nkKeineDoppel = () => { try { return schalterAn(NK_KEINE_DOPPEL_SCHALTER); } catch { return false; } }; export const NK_ERKLAERUNG_GLOCKE_SCHALTER = "qm:erklaerung_glocke_faellt_1121"; const nkErklaerungGlockeAn = () => { try { return schalterAn(NK_ERKLAERUNG_GLOCKE_SCHALTER) === true; } catch { return false; } }; export const nkErklaerungGlockeWeg = (eid, lauf) => { if (!nkErklaerungGlockeAn()) return lauf; return lauf.then((r) => { if (r && !r.refus) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("nk-erklaerung:" + String(eid == null ? "" : eid).trim())).catch(() => {}); return r; }); }; import { uploadsVerbundenAn, istNkFoto } from "../../modules/zwillingZustand/uploadsVerbunden1214.js"; /* ULTRA 14.12 · zwilling:uploads_verbunden_1214 (photo de Meldung) */   // P86 (T41) : D1 Gate Sweep ⑦ (l4c-d1 @17d296bb40), Standard AUS   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md   // NUIT 21.11 (M8) : clé AUS — la réponse du Mitarbeiter retire « Deine Erklärung ist gefragt », jamais attendue (docs/schalter/qm-erklaerung-glocke-faellt-1121.md)
+import { notificationsRepository } from "../../modules/notifications/repository.js"; import { nkMassnahmeMaNach } from "./nkMassnahmeMa.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkMassnahmeFehltAn = () => { try { return schalterAn("qm:nk_massnahme_fehlt_1226") === true; } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } }; export const NK_KEINE_DOPPEL_SCHALTER = "nk:keine_doppel_massnahme"; const nkKeineDoppel = () => { try { return schalterAn(NK_KEINE_DOPPEL_SCHALTER); } catch { return false; } }; export const NK_ERKLAERUNG_GLOCKE_SCHALTER = "qm:erklaerung_glocke_faellt_1121"; const nkErklaerungGlockeAn = () => { try { return schalterAn(NK_ERKLAERUNG_GLOCKE_SCHALTER) === true; } catch { return false; } }; export const nkErklaerungGlockeWeg = (eid, lauf) => { if (!nkErklaerungGlockeAn()) return lauf; return lauf.then((r) => { if (r && !r.refus) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("nk-erklaerung:" + String(eid == null ? "" : eid).trim())).catch(() => {}); return r; }); }; import { uploadsVerbundenAn, istNkFoto } from "../../modules/zwillingZustand/uploadsVerbunden1214.js"; /* ULTRA 14.12 · zwilling:uploads_verbunden_1214 (photo de Meldung) */   // P86 (T41) : D1 Gate Sweep ⑦ (l4c-d1 @17d296bb40), Standard AUS   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md   // NUIT 21.11 (M8) : clé AUS — la réponse du Mitarbeiter retire « Deine Erklärung ist gefragt », jamais attendue (docs/schalter/qm-erklaerung-glocke-faellt-1121.md)
 
 export const NK_KEY = "state:nichtkonformitaeten";
 export const NK_QK = ["nichtkonformitaeten"];
@@ -316,9 +316,9 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
   //  de l entreprise est celui de Berlin — `berlinTag`, la porte de la maison.
   const heute = berlinTag(jetzt || new Date()) || clean(jetzt || "").slice(0, 10);
   const wirksamkeitOffen = [];
-  const fristUeberschritten = []; const bewertungOffen = [];   // QCM E4 (30.10.2026) : « Liste de travail QM pour les écarts » — ein neuer Fall ohne Bewertung steht in der Arbeitsliste des QM, nicht nur in der Glocke (Audit 24-5)
+  const fristUeberschritten = [], massnahmeFehlt = []; const bewertungOffen = [];   // QCM E4 (30.10.2026) : « Liste de travail QM pour les écarts » — ein neuer Fall ohne Bewertung steht in der Arbeitsliste des QM, nicht nur in der Glocke (Audit 24-5)
   for (const n of alle) {
-    if (!n || n.abschluss) continue; if (!n.bewertung) bewertungOffen.push({ id: n.id, titel: clean(n.titel), ziel: n.ziel || null, erfasstAm: clean(n.erfasstAm) || null });
+    if (!n || n.abschluss) continue; if (!n.bewertung) bewertungOffen.push({ id: n.id, titel: clean(n.titel), ziel: n.ziel || null, erfasstAm: clean(n.erfasstAm) || null }); const luecke = nkMassnahmeLuecke(n); if (luecke) massnahmeFehlt.push({ id: n.id, titel: clean(n.titel), ziel: n.ziel || null, stand: luecke });
     const massnahmen = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);
     // Une efficacité déjà confirmée ne demande plus rien ; une efficacité
     // vérifiée NON EFFICACE, si : le dossier attend une mesure qui agit.
@@ -339,7 +339,7 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
       });
     }
   }
-  return { wirksamkeitOffen, fristUeberschritten, bewertungOffen, stichtag: heute };
+  return { wirksamkeitOffen, fristUeberschritten, bewertungOffen, massnahmeFehlt, stichtag: heute };
 }
 
 /**
@@ -358,7 +358,20 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
  *  @returns {{nkWirksamkeitOffen:Array|undefined, nkFristUeberschritten:Array|undefined}}
  */
 export function nkQuellen(alle, { jetzt = null } = {}) {
-  const s = nkOffeneSchritte(alle, { jetzt });
+  const s = nkOffeneSchritte(alle, { jetzt }), q = nkQuellenVonGestern(s);
+  return nkMassnahmeFehltAn() ? { ...q, nkMassnahmeFehlt: s === null ? undefined : s.massnahmeFehlt } : q;   // RADAR 26.12 : AUS = les clés d'hier
+}
+/** RADAR 26.12 (Z4, clé qm:nk_massnahme_fehlt_1226) — CE QUE PERSONNE NE RÉCLAMAIT. Une Abweichung évaluée sans mesure, une mesure sans Frist, une correction jugée sans
+ *  effet que rien ne remplace : aucune des trois files ne les voyait, le dossier dormait. Une seule raison par dossier, la plus grave. null = rien ne manque. */
+export function nkMassnahmeLuecke(n) {
+  if (!n || n.abschluss || !n.bewertung) return null;
+  const gueltig = n.wirksamkeit && !nkWirksamkeitVeraltet(n) ? n.wirksamkeit.wirksam : null; if (gueltig === true) return null;
+  const lebend = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm), offen = lebend.filter((m) => !m.gemeldetAm);
+  if (gueltig === false && !offen.length) return "wirkung";
+  if (!lebend.length) return "keine";
+  return offen.some((m) => !clean(m.frist)) ? "frist" : null;
+}
+function nkQuellenVonGestern(s) {
   if (s === null) return nkBewertungAn() ? { nkWirksamkeitOffen: undefined, nkFristUeberschritten: undefined, nkBewertungOffen: undefined } : { nkWirksamkeitOffen: undefined, nkFristUeberschritten: undefined };   // P84 : la 3e clé seulement sous Schalter qm:nk_bewertung_offen EIN
   return nkBewertungAn() ? { nkWirksamkeitOffen: s.wirksamkeitOffen, nkFristUeberschritten: s.fristUeberschritten, nkBewertungOffen: s.bewertungOffen } : { nkWirksamkeitOffen: s.wirksamkeitOffen, nkFristUeberschritten: s.fristUeberschritten };   // QCM E4 ; P84 : AUS = les deux clés d'hier
 }

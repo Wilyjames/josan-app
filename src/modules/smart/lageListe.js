@@ -20,7 +20,7 @@ import { DIMENSION, DIMENSIONEN, dimensionVonRegel, dimensionZiel } from "../../
 import { BEIFAHRER_GRUND, BEIFAHRER_MAX, fremderSatz, gleicheZusammen } from "../../lib/smart/beifahrer.js";
 import { erfahrungSaetze, lehreOrte } from "../../lib/smart/erfahrungSaetze.js"; import { tagWort } from "../zwillingNeu/kern/zeit.js";
 import { HORIZONT, horizontVon } from "../../lib/smart/lage.js";
-import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
+import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js"; import { schalterAn } from "../../lib/schalterKarte.js"; import { VORWARNUNG } from "../zwillingNeu/kern/worte.js";
 
 export const lageNeuAn = () => zwillingEinsAn();
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -43,9 +43,26 @@ export function lnZielVon(ziel, e, weeks) {
   return { view: "ln", unteransicht: ziel.unteransicht, ...(w ? { weekTag: w.tag } : {}) };
 }
 
+/**
+ *  RADAR (Z4, 26.12.2026, Schlüssel smart:radar_1226) — « was ein Prüfer morgen finden würde ». Bisher nur Abweichungen und Dokumente ; ein Arbeitsunfall ohne Entscheidung über die
+ *  Unfallanzeige (§ 193 SGB VII), ein gemeldetes Sicherheitsrisiko, eine fehlende Einweisung und eine nicht fertige Kontrolle standen nur in « Deine ganze Liste ».
+ *  Was schon abgelaufen ist, « fehlt » nicht erst « in den nächsten Tagen » : es ist ein Befund. Ein Vorlauf (« Frist morgen ») gehört zu seiner Sache.
+ */
+export const RADAR_NEU = "smart:radar_1226";
+export const radarNeuAn = () => { try { return schalterAn(RADAR_NEU) === true; } catch { return false; } };
+const PRUEFUNG = new Set(["bg_anzeige_frist", "arbeitsunfall", "sicherheitsrisiko", "einweisung_fehlt", "kontrolle_offen", "nk_massnahme_fehlt"]), ABGELAUFEN = new Set(["nachweis_laeuft_ab", "nachweis_ablauf", "fahrzeug_tuev_laeuft_ab", "fuehrerschein_laeuft_ab"]);
+function fuerPruefung(e) {
+  const r = e.regel === VORWARNUNG && e.vor ? s(e.vor).replace(/^kompass:/, "").split(":")[0] : s(e.regel);
+  return PRUEFUNG.has(r) || (ABGELAUFEN.has(r) && e.zustand === "ab") || dimensionVonRegel(r).id === DIMENSION.RADAR;
+}
+/** Die Worte des Radars, die gerade nicht gelesen sind : sein Kopf sagt es, statt still weniger zu zeigen. */
+const RADAR_WORTE = new Set([...PRUEFUNG, "nk_bewertung_offen", "nk_frist_ueberschritten", "nk_wirksamkeit_offen", "dokument_auffaelligkeit"].flatMap((r) => [r, wortVon(r).thema]).filter(Boolean));
+export const radarFehlt = (liste) => [...new Set(L(liste && liste.nichtGelesen).filter((x) => RADAR_WORTE.has(s(x))))];
+
 /** La dimension d'une chose : ce que la règle dit ; un cas que seul le Planspiel calcule est du Zwilling. */
-export function dimensionVon(e) {
+export function dimensionVon(e, radarNeu = radarNeuAn()) {
   if (e.art === "ablauf") return DIMENSION.KETTE;
+  if (radarNeu && fuerPruefung(e)) return DIMENSION.RADAR;
   const d = dimensionVonRegel(e.regel);
   return e.art === "fall" && d.id === DIMENSION.KOMPASS ? DIMENSION.ZWILLING : d.id;
 }
@@ -133,7 +150,7 @@ export function lehrenZeilen(lektionen, profil = "") {
   const l = L(lektionen).filter((x) => x && x.stand === "treffen" && s(x.text));
   return [...l.filter(mein), ...l.filter((x) => !mein(x))].map((x) => ({ id: `lehre:${x.id}`, art: "lehre", was: x.text, roh: true, wo: lehreOrte(x), wann: x.tag ? tagWort(x.tag) : null, schwere: "info", ids: [], anzahl: 1, ziel: x.ziel || { view: null }, geste: "Zur Lehre" }));
 }
-/** 26.12 : sous « Fehlt in den nächsten Tagen » se trouve aussi ce qui est déjà périmé ; une seconde phrase le dit. */
+/** 26.12 : sous « Fehlt in den nächsten Tagen » se trouve aussi ce qui est déjà périmé ; une seconde phrase le dit (sous smart:radar_1226 il est au Radar : elle se tait). */
 const DIMENSION_SATZ = Object.freeze({ vorschau: "Auch was schon abgelaufen ist, steht hier." });
 /**
  *  LES SEPT DIMENSIONS, chacune avec son compte : tiré de la même liste, jamais d'un second calcul.
@@ -157,7 +174,7 @@ export function dimensionenVon(liste, { auftraege, lektionen, offen = null, vors
     [DIMENSION.ASSISTENT]: [auf ? auf.length : null, []],   // seine Zeilen stehen in `auftraege` : kein Fall der Liste, sondern ein Entwurf, der auf das Ja wartet (SMART-1)
     [DIMENSION.ERFAHRUNG]: [lehren ? lehren.length : null, lehren || []],
   };
-  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, name: d.wort, ic: d.ic, satz: d.satz, zusatz: (vorschau && d.id === DIMENSION.VORSCHAU ? null : DIMENSION_SATZ[d.id]) || null, zahl: zahl[d.id][0], sachen: gleicheEinmal(zahl[d.id][1]), eintraege: zahl[d.id][1].flatMap((x) => x.eintraege),
+  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, name: d.wort, ic: d.ic, satz: d.satz, zusatz: (d.id === DIMENSION.VORSCHAU && (vorschau || radarNeuAn()) ? null : DIMENSION_SATZ[d.id]) || null, zahl: zahl[d.id][0], sachen: gleicheEinmal(zahl[d.id][1]), eintraege: zahl[d.id][1].flatMap((x) => x.eintraege),
     dazu: d.id === DIMENSION.KOMPASS ? alle.length - eigen.length : 0, auftraege: d.id === DIMENSION.ASSISTENT ? auf || [] : [],
     ungelesen: d.id === DIMENSION.KOMPASS ? [] : ungelesen(d.id), schirm: d.id === DIMENSION.KOMPASS || d.id === DIMENSION.ASSISTENT ? null : dimensionZiel(d.id, ansichtenVon(liste.profil)) }));
 }

@@ -257,12 +257,13 @@ describe("Regeln der Entscheidungs-Liste (regelnMitSchalter)", () => {
     const z = regelnZahlen(REGELN, karteAllesAn());
     const r = lesenRegelkreis({ regeln: REGELN, schalter: karteAllesAn() }, { heute: HEUTE });
     expect(eintrag(r, "regeln.an").zahlen).toEqual(z);
-    gegenMaquette("Regeln an (Summe)", z.summe, 52);
+    const NEU = REGELN.Q2_REGELN.filter((r) => r.regel === "nk_massnahme_fehlt").length; expect(NEU).toBe(1);   // seit der V23 dazugekommen (RADAR, 26.12.2026)
+    gegenMaquette("Regeln an (Summe)", z.summe - NEU, 52);
     gegenMaquette("Regeln Liste", z.je.ENTSCHEIDUNG_REGELN, 33);
     gegenMaquette("Regeln Schalter", z.je.SCHALTER_REGELN, 2);
     gegenMaquette("Regeln C2", z.je.C2_REGELN, 11);
     gegenMaquette("Regeln N3", z.je.N3_REGELN, 4);
-    gegenMaquette("Regeln Q2", z.je.Q2_REGELN, 1);
+    gegenMaquette("Regeln Q2", z.je.Q2_REGELN - NEU, 1);
     gegenMaquette("Regeln Zeitbefund LN", z.je.ZB_LN_REGELN, 1);
   });
   it("keine Karte → nicht gemessen ; leere Karte → nur die Liste", () => {

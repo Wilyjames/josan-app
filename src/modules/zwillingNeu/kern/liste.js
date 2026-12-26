@@ -43,7 +43,7 @@ import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { bisTag, fuerWann, gruppenKey, gruppenSatz, gruppenTag, staendeText, woText, zustandVon } from "./gruppe.js";
-import { ablaufWort, EIGENER_TEXT, fremdWort, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
+import { folgeVon, ablaufWort, EIGENER_TEXT, fremdWort, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
 import { kurzSatz } from "../entscheidung/worte.js";
 import { istRegisterLeer, REGISTER_LEER, REGISTER_TITEL } from "../../ln/rechnungWochen1223.js"; import { darfImportieren, lnOffenbachImportAn } from "../../lohn/rechnungsausgangImport.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
@@ -165,7 +165,7 @@ function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
   return {
     id: s(f.id), art: netz ? "ablauf" : f.regel === "aufgabe_ueberfaellig" || f.regel === "aufgabe_blockiert" ? "aufgabe" : "meldung",
     was: mein ? was : fremdWort(sache, was), zustand, woArt: schutz ? null : lv && lv.wo ? "objekt" : s(f.baustelle) ? "baustelle" : s(f.person) ? "person" : "objekt", wo: schutz ? null : (lv && lv.wo) || s(f.baustelle) || s(f.person) || L(nw ? nw.objekte : f.objekte).slice(0, 2).map(s).filter(Boolean).join(", ") || null, wann: wannText(f.beginn, f.tag),
-    warumDu: warumDu(profil, { fuer, traeger }), folge: (nw && nw.folge) || w.folge, bis: frist ? bisText(frist, heute) : fahrt && tag && tag >= heute ? bisText(f.beginn || f.tag, heute) : null,
+    warumDu: warumDu(profil, { fuer, traeger }), folge: (nw && nw.folge) || folgeVon(sache, frist, heute, w.folge), bis: frist ? bisText(frist, heute) : fahrt && tag && tag >= heute ? bisText(f.beginn || f.tag, heute) : null,
     nah: bald(tag, heute, fahrt) || frist === heute, dringend: f.schwere === "rot" || (!!frist && frist < heute && !(NUR_NOCH_FORM.has(sache) && tag && tag < heute)) || (fahrt && !!tag && tag >= heute && tag <= tagePlus(heute, 1)), ziel, quelle: "Lage",
     geste: (lv && lv.geste) || gesteFuer(sache, ziel, w.geste), regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : (LEERE_URSACHE.test(s(f.ursache)) ? null : s(f.ursache)) || (r && r.ursache) || null, fall: null, such: suchVon(sache, vor ? f.quelle.id : f.id), vor: vor ? f.quelle.id : null, meins: mein,
     dran: fuer || !traeger ? profil : traeger, seit: frist && frist < heute ? frist : null, seitUm: s(f.beleg && f.beleg.zeit) || null,   // pour les sept réponses (./info.js)
