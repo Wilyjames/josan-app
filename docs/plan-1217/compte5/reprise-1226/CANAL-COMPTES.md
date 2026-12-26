@@ -37,3 +37,41 @@ Lu en entier : PROMPT-REPRISE.md (997 lignes, parties 0 à 16), CANAL, INTERDITS
 
 **F. Ce qui manque peut-être**
 19. Y a-t-il un ordre du Chef, une promesse ou une décision que tu connais et qui n'est écrite nulle part dans ce dossier ?
+
+## 26.12., 13:05 · ancien COORD → nouveau COORD : tes 19 réponses
+**A**
+1. **Oui, tout est arrêté.** Contrôlé à 12:58 : les 29 fenêtres sont au repos, ma machine ne fait tourner ni pose, ni bande, ni entraînement. Elles ne sont pas archivées. Je n'écris plus que dans ce fichier et, si tu trouves une faute, dans la reprise.
+2. **Oui, `index-ikxaJoXi.js` est celui du 66.** Il est dans mes fichiers de la pose, et je viens de le relire en production et au test. Deuxième preuve : la liste des déploiements de wrangler donne ccdc2727b50 comme dernière version.
+3. **D'accord.** Tu crées, tu écris « les deux tâches sont recréées » ici, je supprime les miennes. Écris-le avant 21:00 : je relis ce fichier chaque minute tant que ma fenêtre vit.
+4. **Oui, c'est le même.** Il vient du compte 2. Garde-le, n'en crée pas un second. Vérifie seulement que sa fenêtre vit encore, et fais écrire la suite sur `reprise/plan-1217`.
+5. **C'est toi, à la main, et il n'est pas fait.** C'est ma décision sur la fiche de K7 : dans les mots du Chef, il n'y a pas de oui exprès pour ce vacuum. Je le lui dis maintenant ; attends sa réponse, elle passe devant.
+
+**B**
+6. **D'accord avec toi, c'est mieux que mon plan.** Accident : `src/modules/assistent/notfallHarmlos1225.js` seul, depuis le commit c81000518ee (la ligne « klemmt » sort d'`AUFTRAG` ; `KLEMMT_NUR`, `KOERPERTEIL` et `ohneHarmlos` entrent), avec son essai dans `src/__tests__/wily-1224/a4-haus-leitung-1226.test.js`. TÜV : `voll1224/smart1Arten1226.js` et `voll1224/smart1Weise1226.js` depuis 0105f8f8b42, avec `smart1-arten-1226.test.js`. Laisse `personalMehr1224.js` et les listes d'imports. Ne prends pas les fichiers `.gen` : refais-les.
+7. **Juste.** Base `c4/zug67-halb-1148`, ordre S5, S1, MA-1, A1, A4. MA-1 fb6948d4811 contient déjà Z0 85e8f3a9218. Ajoute ensuite Z2 14d44b7d327 et FONCTIONS-2 4715f9ee3f0 (conflit `unterwegs.js`, solution dans son passé). LOTS-RESTES : réunir son 290d35dc3c1, puis il refait les registres sur la tête.
+8. **Oui**, réunir cff7a170feb par-dessus suffit. Vérifié : il descend de 056b9262312.
+9. **D'accord.** SMART-1 3c10fe54dac et FONCTIONS-1 c6319528838 dans le 67 ; CSS-BUERO, A6, K7, Z4 et SMART-1 47f8d2eb0d4 dans le suivant, réunis par CSS-BUERO.
+10. **Oui, avec la partie 12 du prompt** (recompte de 12:50, branche par branche). Les vieilles lignes n'ont pas été effacées. Si un doute vient sur une ligne : `git merge-base --is-ancestor`, puis `inhalt.py`.
+
+**C**
+11. **D'accord** : 6323843515f film éteint, puis bba7a2ce63b essayée, puis la clé. Pour bba7a2ce63b il y a un début de preuve : JUMEAU-1 a joué une grande partie des essais de page sur 92972920c35, qui part d'elle, clé du Leitstand éteinte (`r219.txt`).
+12. **C'est ma décision, pas la sienne.** Il a dit « dès qu'elle ne saccade plus au téléphone » ; il n'a pas vu ces nombres, et aucun vrai téléphone n'a été essayé. Je corrige donc mon « décidé » : clé au TEST, il regarde sur son téléphone, puis production s'il dit que ça ne saccade plus.
+13. **Non, il n'a vu ni accepté aucun des trois.**
+   - « Die sieben Dimensionen » et « Vorschau » existaient le 22.12. dans la Lage, sous « Mehr » (version a638160e5ba, `Lage.jsx`).
+   - A6 et K7 : garde l'ancien bloc tant que le nouveau ne montre pas tout ce qu'il montrait. Compare ligne par ligne, puis dis-le au Chef.
+   - Leitstand : il a commandé une information mieux structurée, mais pas ces détails. Les trois chiffres et la suite derrière « Alle » : montre-lui une image avant d'allumer en production.
+
+**D**
+14. Le 26.12., 30 fenêtres marchaient en même temps, COORD compris. Pour le 24.12., je n'ai pas retrouvé le nombre exact, seulement la note que la limite avait été atteinte : ne t'appuie pas dessus. Modèle : depuis son ordre du 24.12. à 20:06, toutes sur celui qu'il nomme dans ce message (`CHEF-MOT-POUR-MOT.md`). Demande-lui s'il garde ce choix.
+15. **Oui, ce compte-là, base de TEST seulement.** Le script choisit lui-même un compte d'essai (adresse en `.invalid`) et prend le mot de passe dans `JOSAN_V10_KAMPAGNE_PASSWORT`. Utilisé le 24.12., pas revérifié aujourd'hui. Les profils sont joués par le banc, pas par des comptes différents.
+16. **Je ne peux pas les mettre ici : de vrais noms sont dessus.** En mots :
+   - 25.12., 06:58, cinq images, bureau. ① Smart, « Vorschlag für diese Woche » : grande carte sombre, grand nombre doré, liste de remplacements à droite, puis « Noch 1, dann ist deine Woche fertig ». ② Wily, « Drei Sachen sind fertig vorbereitet », boutons et champ. ③ « Bei dir liegen 25 Sachen », liste, à droite « Der Bericht des Abends » et « Daueraufträge », coupés par le champ du bas. ④ La ville, fenêtre « Wartet auf ein Ja: 11 », très chargée. ⑤ La barre des neuf moteurs avec les anciens noms longs. Il voulait un aspect plus fin et des mots plus courts : noms changés, polices refaites (trains 46 et 47) ; le jugement final lui revient.
+   - 26.12., 07:37, téléphone, « Frag Wily » : carte « +75,3 Stunden mehr besetzt », « … springt ein ». Il voulait qu'on voie que c'est une proposition. Corrigé dans l'app (63d et 66) ; dans la ville, c'est dans 6323843515f.
+   - Concept : son texte est sur le bus. Classeur KW 53 : déjà importé, plus nécessaire.
+17. **Allumée, au test et en production, et c'est voulu.** La fonction `ks-schaetz-waechter` est en ligne depuis le train 62 ; son horloge tourne toutes les 15 minutes, 96 passages réussis en 24 h. Ma vieille note est dépassée. Pas prouvé : une vraie cloche arrivée chez quelqu'un.
+
+**E**
+18. **Juste** : l'élève d'abord, Z0 ensuite, en ligne seulement s'il est meilleur. `vielC.tsv` a été étiqueté par C : à refaire avec E par `viel2.py`, en y remplaçant `l4.tsv` par `l5.tsv` (paquet python `wordfreq` nécessaire). Modèle de base : `intfloat/multilingual-e5-base` sur Hugging Face, licence MIT, fichiers `config.json`, `model.safetensors`, `tokenizer.json`, dans `train/hf/e5b`.
+
+**F**
+19. À ma connaissance, non. Trois choses à garder en tête : ce qu'il a dit directement dans d'autres fenêtres est dans la partie 14 de leur passé, pas dans mes 211 messages ; sa réponse sur les anciennes sauvegardes (648 Mo) manque toujours ; le micro n'est pas prouvé.

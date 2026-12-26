@@ -120,7 +120,7 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | JUMEAU-1 | app 28a52ce004bef0878aa8d3468ee26c9f4ac40b45 `c4/jumeau1-loesen-1224`, page 92972920c35df5db72be39ad44f1ccd9b9ba1836 `c4/jumeau1-ruhe-1224` | Leitstand D (la carte) et la base commune : `LEIT.an`, clé `zwilling:leitstand_1226` éteinte | deux rouges à 390 (`test-65-schilder` 3/4, `test-81` 15/16) ; se réunit avec A, B, C, E, G |
 | SMART-3 | app ab68ac2010d `c4/zwilling-smart-3b-1224`, page 976249545c7 `c4/smart3-leitstand-1226` | Leitstand C et G ; une seule liste de Schichten in Gefahr (26, pas 15) | un seul drapeau avec JUMEAU-3 (`LEIT.an` / `LST.an`) |
 | JUMEAU-3 | app 3abcaf628e494e939215ced930c0d46f4d9f80d0 `c4/jumeau3-leitstand-1226`, page f2611c5f02d18895811aef74f4fa330fddb9b59b `c4/jumeau3-leitstand-seite-1226` | Leitstand A, B, E : une phrase d'état, trois cartes à décider, un seul panneau | réunir avec SMART-3 (gestes exacts : son passé, partie 4 ; `LST.an` devient `LEIT.an`) ; clé éteinte : 1 essai joué sur 42 |
-| Film | page b8fd5711038f7f0f2a7f3ff6b6a0ae0d9e7836f1 (dans bba7a2ce63b) ; clé `zwilling:zeitfilm_1225`, éteinte | animation continue ; mesuré trois fois avec gestes : 51 à 54 images/s, personnages jamais arrêtés | poser la page, clé au TEST, puis production (décidé) |
+| Film | page b8fd5711038f7f0f2a7f3ff6b6a0ae0d9e7836f1 (dans bba7a2ce63b) ; clé `zwilling:zeitfilm_1225`, éteinte | animation continue ; mesuré trois fois avec gestes : 51 à 54 images/s, personnages jamais arrêtés | poser la page, clé au TEST ; le Chef regarde sur son téléphone ; production s'il dit que ça ne saccade plus |
 
 ### 5 d. Les autres lots, à finir
 | Fenêtre | sha | Quoi | Ce qui manque |
@@ -191,7 +191,7 @@ Les heures et les gestes : D/`passe/COORD.md`, partie 10, et D/`passe/K7.md`, pa
 
 ## 9. Les questions
 **Chez le Chef** (ne pas en faire une liste, une phrase quand l'une bloque) : garder ou effacer les anciennes sauvegardes (648 Mo ; posée par K7) ; taux par kilomètre d'un vrai Fahrgeld, avec le salaire ou à part (A4) ; un Nachtrag qui attend chez le client doit-il apparaître chez la Geschäftsführung (A6) ; durée de conservation par catégorie (FONCTIONS-2) ; offre payante Cloudflare. Le reste : D/`passe/COORD.md`, partie 9.
-**À vérifier** : K7 lit `kraftstoff:alarm_server` « an » en production, la dernière note de COORD la disait éteinte (regarder avec `ks-schaetz-waechter`). Le micro n'est pas prouvé avec le vrai serveur : ne pas dire qu'il est réglé.
+`kraftstoff:alarm_server` est allumée, et c'est voulu (fonction et horloge en marche, vérifié le 26.12.). Le micro n'est pas prouvé avec le vrai serveur : ne pas dire qu'il est réglé.
 **Déjà décidé** : les alertes « Unbeantwortet » qui n'arrivent chez personne : MA-TELEFON, migration 20261226011100, pas commencée (son passé, partie 5, point 2).
 **Entre fenêtres** : partie 9 de chaque passé.
 
@@ -200,10 +200,10 @@ Dans cet ordre. Une étape est finie quand c'est en production, clé allumée, c
 
 | N° | Quoi | Comment | Qui |
 |---|---|---|---|
-| 1 | **Les deux fautes en ligne** : accident pas reconnu ; rappel TÜV | sortir ces deux réparations (A4 6fd15144838, MA-TELEFON 0105f8f8b42) sur la base du 66, essais, test, production. Ne pas attendre le reste du 67 | COORD, A4, MA-TELEFON |
+| 1 | **Les deux fautes en ligne** : accident pas reconnu ; rappel TÜV | sortir ces deux réparations seules (fichiers exacts : D/`CANAL-COMPTES.md`, réponse 6) sur la base du 66, essais, test, production. Ne pas attendre le reste du 67 | COORD, A4, MA-TELEFON |
 | 2 | **Le train 67** | partir de `c4/zug67-halb-1148` ; mettre SMART-4 cff7a170feb à la place de 056b9262312 ; réunir K7 7f800341b42 (fichiers des migrations) et les lots de 5 b déjà verts ; Katalog, listes, quatre paquets, essais ; test, 254 écrans, production ; fonction `wily-hoeren` si FONCTIONS-2 est dedans | COORD, S5, LOTS-RESTES |
-| 3 | **Ce soir, 23:30** : vacuum de `app_state` | `K7-VACUUM-1226.md`, taille avant et après | COORD, K7 |
-| 4 | **La ville** (5 c), puis l'animation | LOTS-VILLE finit ses essais ; fonctions `zwilling-nacht` et `zwilling-ersatz` ; `zwilling:zeitfilm_1225` au test, puis en production | LOTS-VILLE, JUMEAU-1 |
+| 3 | **Ce soir, 23:30** : vacuum de `app_state` | `K7-VACUUM-1226.md`, taille avant et après ; attendre le oui du Chef | COORD, K7 |
+| 4 | **La ville** (5 c), puis l'animation | LOTS-VILLE finit ses essais ; fonctions `zwilling-nacht` et `zwilling-ersatz` ; `zwilling:zeitfilm_1225` au test, le Chef regarde sur son téléphone, puis en production | LOTS-VILLE, JUMEAU-1 |
 | 5 | **PRIORITÉ 1 du Chef : le Zwilling, vrai poste de pilotage** | réunir A, B, E (JUMEAU-3), C, G (SMART-3), D (JUMEAU-1) sur un seul drapeau `LEIT.an` ; puis F (JUMEAU-2), mêmes nombres partout (SMART-2, pas commencé), aspect d'ensemble (CSS-BUERO, pas commencé) ; clé `zwilling:leitstand_1226`. En petits trains, dès que A à E tiennent ensemble | LOTS-VILLE réunit |
 | 6 | **Les sept dimensions de Smart** | Zwilling SMART-2, Vorschau K7 (à moitié), Assistent SMART-1 (prêt, passe large), Erfahrung FONCTIONS-1 (prêt), Kompass A6 (Lohn et direction prêts, les autres profils pas commencés), Kette JUMEAU-2 (série large), Radar Z4 (à moitié), aspect CSS-BUERO. Une seule fenêtre, CSS-BUERO, réunit `LageNeu.jsx` et `lageListe.js` | 8 fenêtres |
 | 7 | **Wily : 95 %**, aujourd'hui 40 sur 80 questions neuves de direction | lecteur avant la règle (Z0, dans le 67, clé) ; jugement de lehrerE par Z0 ; élève ; fichier l6 avec les phrases neuves (A4b, K7, Z3, MA-1, Z2b, Z1) ; « ce qui change dans une suite » (S1, MA-1) ; vérité des montants (S2) ; vitesse sous 300 ms (Z2) ; une seule voie de choix (S5) | COORD entraîne |
