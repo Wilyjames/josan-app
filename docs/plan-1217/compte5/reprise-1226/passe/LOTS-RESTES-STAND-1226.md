@@ -90,9 +90,10 @@ Les lots encore chez leur fenêtre (A1, A4, A6, MA-3, SMART-3, K7, Z4, CSS-BUERO
 | 68 | af7aa2909ed | en production, 17:53 |
 | 67d (+ 68) | 1eda2fa4430 | en production ; 22 587 verts, aucun rouge dû aux lots |
 | 67e | eaa1b415bbd | en production, 19:05 ; 91 fichiers, 1 047 verts, le seul rouge réparé et vert |
-| 67f | c4/zug67f-1226 @ c4a8bfa9371 = 67e + SMART-4 672b7ffd28d | registres et lecture faits. **Pas construit, liste (230 fichiers) pas jouée.** Attend le nouveau sha de S5 |
-| Leitstand 1/3 | 32ee7fc057b | en cours : 2 800 fichiers joués sur 4 179, puis 9 fichiers lourds et c2-zugang-1219-chromium (« Page crashed »), seuls |
-| 69 réuni | c4/zug69-mit-68-1226 | reste : y porter le 67e, registres, liste, série |
+| 67f | c4/zug67f-1226 @ db91eaca578 = la Lage e44f5a407e2 + SMART-4 672b7ffd28d + S5 6c86c109ddb et 06859cbe72f (toujours les deux) | registres et lecture faits ; construction et 255 fichiers en cours (19:46) |
+| 67g | A6 (nouvelle tête attendue, après fusion de la Lage) + S1 | à faire après le 67f |
+| Leitstand 1/3 | 32ee7fc057b | **fini, 19:44** : 4 188 fichiers, 12 rouges, tous anciens, réparés ailleurs ou verts seuls ; bilan à LOTS-VILLE |
+| 69 réuni | c4/zug69-mit-68-1226 | contient le 67e ; reste : 67f et Lage à y porter, registres, liste, série |
 
-**Ne pas poser S5 6c86c109ddb** (aussi dans 1514f2d5a5d, tête du 69) : `app_state_lesbar('state:antraege')` répond non à l'Einsatzleitung, qui lit par les tables. Plan sans congés possible si la lecture tombe. S5 refait la règle.
+**Ne pas poser S5 6c86c109ddb** (aussi dans 1514f2d5a5d, tête du 69) : `app_state_lesbar('state:antraege')` répond non à l'Einsatzleitung, qui lit par les tables. Plan sans congés possible si la lecture tombe. **Réglé par 06859cbe72f**, joué par la vraie porte de lecture (recht-echte-tuer-1226.test.js, 8 verts). 6c86c109ddb seul reste interdit.
 Clé neuve du 67f : `komm:baustellen_wochen_1226`, éteinte.
