@@ -12,10 +12,11 @@ import { ANSCHLUSS_NAME, NICHT_FREI } from '../anschluss/dinge.js'
 import { HAUS_LISTE } from './hausListe.js'
 import { qmSechs } from './qmRaeume.js'
 import { mitRecht, trennen } from '../rechteHaus.js'
-import { antwortMitDingen, raumInhalt } from './raumInhalt.js'
+import { antwortMitDingen, raumInhalt, dinge as dingeZahl } from './raumInhalt.js'
 import { leerSatz } from './leerGrund.js'
 import { standSatz } from '../hilfe/luecke.js'
 import { mitPlus } from './raeumePlus.js'
+import { mitPsa } from './psaRaum.js'
 import { baustellenSetzen, personenSetzen } from './plaetze.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 const NICHT = 'Nicht gelesen.', BALD = 'Wird gelesen.', ZU = 'Für dein Profil nicht sichtbar.'
@@ -51,7 +52,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   }
   const rot = roteSchichten(((BAU[PROFIL.einsatzleitung] || {}).m || {}).objekte, { heute, uhr }); if (rot.length) BAU = Object.fromEntries(Object.entries(BAU).map(([k, b]) => { const o = b && b.m && baustellenRot(b.m.objekte, rot); return [k, o && o !== b.m.objekte ? { ...b, m: { ...b.m, objekte: o } } : b] }))
   const lesen = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? mitPlus(m, PLUS && PLUS[h]) : null }
-  let qm; const modell = (h) => (h === 'qm' ? (qm === undefined ? (qm = qmSechs(lesen('qm'), lesen, HAUS_LISTE)) : qm) : lesen(h))   // das Haus QM steht wie die QM-Übersicht der App
+  let qm; const modell = (h) => (h === 'qm' ? (qm === undefined ? (qm = qmSechs(lesen('qm'), lesen, HAUS_LISTE)) : qm) : h === 'verwaltung' ? mitPsa(lesen(h), lesen('material')) : lesen(h))   // das Haus QM steht wie die QM-Übersicht der App
   // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
   const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
   // Les gares et les ponts sont à tous : l'Einsatzleitung fermée à ce profil, LEIT porte les Schichten de la semaine lues avec SES droits (teile/wochenkette.js).
@@ -90,7 +91,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
     return L(m && m.achse && m.achse.stufen).map((q, ri) => {
       const R = inhalt ? inhalt(q.id) : { zahl: ob.filter((o) => o.stufe === q.id), dazu: [], satz: '' }, zeilen = nurObj ? R.zahl : buendeln(R.zahl, h)   // der Satz zählt jedes Ding, die Liste zeigt eine Zeile je Ursache
       const d = [...zeilen].sort((a, b) => rang(a) - rang(b)).map((o) => { const i = nimm(o, h); if (!nurObj) for (const id of o.auch || [o.id]) merke(id, h, ri, i); return i })
-      if (zeilen.length < R.zahl.length) R.satz += ` Gleiche Ursache steht zusammen: ${zeilen.length} ${zeilen.length === 1 ? 'Zeile' : 'Zeilen'}.`
+      if (zeilen.length < dingeZahl(R.zahl)) R.satz += ` Gleiche Ursache steht zusammen: ${zeilen.length} ${zeilen.length === 1 ? 'Zeile' : 'Zeilen'}.`
       for (const o of R.dazu) merke(o.id, h, ri, nimm(o, h))   // zählt nicht mit, bleibt aber über seine Verbindungen und seine Handgriffe erreichbar
       const w = (a) => eindeutig(inh.filter((x) => x.stufe === q.id && x.art === a).map((x) => nam(a === 'ablauf' || a === 'geste' ? ablaufName(x.name, kennung(x)) : x.name)))   // derselbe Name wie im Katalog der Abläufe : sonst findet die Seite den Ablauf nicht und zeigt den Namen aus dem Code
       return { n: s(q.name), t: [s(q.text), R.satz].filter(Boolean).join(' '), l: s(q.leer), d, i: nurObj ? null : [w('ablauf'), w('signal'), w('geste'), w('schirm'), w('haus')] }

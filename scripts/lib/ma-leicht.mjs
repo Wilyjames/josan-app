@@ -91,7 +91,8 @@ export const TEILE_BEIDE = "/src/legacy/blaetter.gebaut.js";   // les feuilles d
 export const TOR = "/src/legacy/bueroTor.jsx", NACH = "/src/legacy/nachApp.js";
 /** La réserve hors ligne tenait ces morceaux d'office (ils étaient dans `geteilt`). 25.12.2026 : ce qui n'est qu'au bureau (BUERO_VORRAT) n'y va plus que sur un appareil de bureau (public/sw.js, vorratListe). */
 export const BUERO_VORRAT = [TEILE.slice(1), TEILE_SPAET.slice(1), APP_DISPO.slice(1), APP_SPAET.slice(1)];
-export const MA_LEICHT_VORRAT = [TEILE_BEIDE.slice(1), APP_MA.slice(1), "src/lib/vernetzung/lauf.js", "src/lib/vernetzung/ausfuehren.js", "src/lib/vernetzung/pont.js"];
+export const MA_LEICHT_VORRAT = [TEILE_BEIDE.slice(1), APP_MA.slice(1), "src/lib/vernetzung/lauf.js", "src/lib/vernetzung/ausfuehren.js", "src/lib/vernetzung/pont.js",
+  "src/lib/assistent/wissen/fragen/index.js"];   // 26.12.2026 (K7) : le catalogue des questions (geteilt-fragen) ; sans lui, sans réseau, « Frag Wily » ne connaissait que ses anciennes réponses
 
 const norm = (id) => String(id).split("\\").join("/").split("?")[0];
 const ziel = (von, quelle) => path.posix.join(path.posix.dirname(von), quelle);

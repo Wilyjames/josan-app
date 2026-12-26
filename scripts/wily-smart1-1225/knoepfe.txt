@@ -1,0 +1,118 @@
+# Fünf Knöpfe, die Wily noch nicht kannte (knopf1225.js) : zwanzig Arten je Auftrag, erfundene Namen.
+## pruefung_auf chefin
+Heb die Prüfung der Aufgabe Schlüssel zählen auf: zwei Schlüssel fehlen
+Heb die Prüfung der Aufgabe „Schlüssel zählen“ auf, weil zwei Schlüssel fehlen
+Nimm die Prüfung der Aufgabe Schlüssel zählen zurück: zwei fehlen
+Zieh die Prüfung der Aufgabe Schlüssel zählen zurück: zwei fehlen
+Bitte die Prüfung der Aufgabe Schlüssel zählen aufheben: zwei fehlen
+Kannst du die Prüfung der Aufgabe Schlüssel zählen aufheben? Zwei fehlen
+Die Prüfung der Aufgabe Schlüssel zählen war falsch: zwei fehlen
+Prüfung Aufgabe Schlüssel zählen aufheben: zwei fehlen
+prüfung aufgabe schlüssel zählen zurück: zwei fehlen
+Aufgabe Schlüssel zählen: Prüfung aufheben
+Mach die Prüfung der Aufgabe Schlüssel zählen rückgängig: zwei fehlen
+Ich will die Prüfung der Aufgabe Schlüssel zählen zurücknehmen: zwei fehlen
+Die Aufgabe Schlüssel zählen ist doch nicht geprüft: zwei fehlen
+Endabnahme der Aufgabe Schlüssel zählen aufheben: zwei fehlen
+Nimm die Endabnahme der Aufgabe Schlüssel zählen zurück, weil zwei fehlen
+heb d prüfung vo der aufgab schlüssel zählen uff: zwoi fehlet
+nemm die prüfung von de uffgab schlüssel zählen zurick: zwee fehle
+heb die prüfun der aufgabe schlüssel zählen auf: zwei fehlen
+Heb bitte mal die Prüfung der Aufgabe Schlüssel zählen auf, wegen zwei fehlenden Schlüsseln
+und jetzt die Prüfung der Aufgabe Schlüssel zählen aufheben: zwei fehlen
+? Heb die Prüfung der Aufgabe Schlüssel zählen auf
+? Heb die Prüfung der Aufgabe auf
+## termin_zurueck chefin
+Nimm die Zusage zum Termin der Aufgabe Kran prüfen zurück: der Tag geht nicht
+Nimm die Zusage zum Termin der Aufgabe „Kran prüfen“ zurück, weil der Tag nicht geht
+Zieh die Zusage für die Aufgabe Kran prüfen zurück: der Tag geht nicht
+Bitte die Zusage zur Aufgabe Kran prüfen zurücknehmen: der Tag geht nicht
+Kannst du die Zusage zur Aufgabe Kran prüfen zurücknehmen? Der Tag geht nicht
+Zusage Aufgabe Kran prüfen zurück: Tag geht nicht
+zusage aufgabe kran prüfen zurücknehmen: tag geht nicht
+Die Zusage zur Aufgabe Kran prüfen gilt nicht mehr: der Tag geht nicht
+Mach die Zusage zur Aufgabe Kran prüfen rückgängig: der Tag geht nicht
+Der zugesagte Termin der Aufgabe Kran prüfen gilt nicht mehr: der Tag geht nicht
+Nimm den zugesagten Termin der Aufgabe Kran prüfen zurück: der Tag geht nicht
+Ich will die Zusage zur Aufgabe Kran prüfen zurückziehen: der Tag geht nicht
+Ich nehme die Zusage zur Aufgabe Kran prüfen zurück: der Tag geht nicht
+Aufgabe Kran prüfen: Zusage zurücknehmen
+Den Termin der Aufgabe Kran prüfen doch nicht zusagen: der Tag geht nicht
+nemm d zusage zur aufgab kran prüfen zrück: der tag goht net
+nimm die zusage zu de uffgab kran prüfen zurick: der tag geht net
+nimm die zusage zum termin der aufgabe kran prüfen zurük: tag geht nicht
+Nimm bitte die Zusage zum Termin der Aufgabe Kran prüfen zurück, wegen Urlaub
+und jetzt die Zusage zur Aufgabe Kran prüfen zurücknehmen: der Tag geht nicht
+? Nimm die Zusage zum Termin der Aufgabe Kran prüfen zurück
+? Nimm die Zusage zum Termin der Aufgabe zurück
+## aufgaben_mahnen chefin
+Erinnere alle an ihre fälligen Aufgaben
+Erinnere alle an ihre überfälligen Aufgaben
+Schick Erinnerungen für alle fälligen Aufgaben
+Schick allen mit fälligen Aufgaben eine Erinnerung
+Mahn die überfälligen Aufgaben an
+Bitte alle fälligen Aufgaben anmahnen
+Kannst du alle an ihre fälligen Aufgaben erinnern?
+Ich will alle an ihre überfälligen Aufgaben erinnern
+Erinner jeden, der überfällige Aufgaben hat
+Erinner bitte alle mit überfälligen Aufgaben
+Alle mit überfälligen Aufgaben erinnern
+überfällige aufgaben anmahnen
+fällige aufgaben erinnern
+Sag allen Bescheid, die überfällige Aufgaben haben
+Schreib allen mit fälligen Aufgaben eine Erinnerung
+Erinnerung an alle überfälligen Aufgaben schicken
+erinner älle an ihre fälligen aufgaben
+erinner all die leit mit fällige aufgaben
+Erinere alle an ihre fälligen Aufgaben
+Erinnere alle an ihre fälligen To-dos
+und jetzt alle an ihre fälligen Aufgaben erinnern
+## chat_archiv chefin
+Leg die Unterhaltung mit Dario Beispiel ins Archiv
+Archivier die Unterhaltung mit Dario Beispiel
+Bitte die Unterhaltung mit Dario Beispiel archivieren
+Kannst du die Unterhaltung mit Dario Beispiel archivieren?
+Die Unterhaltung mit Dario Beispiel kann ins Archiv
+Unterhaltung Dario Beispiel archivieren
+Pack das Gespräch mit Dario Beispiel ins Archiv
+Gespräch mit Dario Beispiel ablegen
+gespräch dario beispiel ins archiv
+Den Chat mit Dario Beispiel archivieren
+Schieb den Chat mit Dario Beispiel ins Archiv
+Ich will den Chat mit Dario Beispiel ins Archiv legen
+Die Unterhaltung mit Dario ist erledigt, leg sie ins Archiv
+Hol die Unterhaltung mit Dario Beispiel aus dem Archiv zurück
+Hol das Gespräch mit Dario Beispiel aus dem Archiv
+Hol den Chat mit Dario Beispiel zurück
+Mach die Unterhaltung mit Dario Beispiel wieder auf
+Leg die Unterhaltung mit Dario Beispiel wieder in den Posteingang
+leg de unterhaltung mit dario beispiel ins archiv
+hol d unterhaltung mit dario beispiel aus em archiv zrück
+Leg die Unterhaltunk mit Dario Beispiel ins Archiv
+? Leg die Unterhaltung ins Archiv
+? Hol die Unterhaltung aus dem Archiv
+## mein_status chefin
+Setz meinen Status auf Im Termin
+Setz meinen Status auf Im Termin, für eine Stunde
+Stell meinen Status auf Pause
+Mein Status: Auf Baustelle
+Mein Status ist jetzt Im Termin
+Änder meinen Status auf Urlaub, bis ich ihn ändere
+Bitte meinen Status auf Pause setzen
+Kannst du meinen Status auf Im Termin stellen?
+Ich will meinen Status auf Pause setzen
+Setz Pause als meinen Status
+status: im termin
+mein status pause
+meinen status auf im termin heute
+Mach meinen Status auf Pause, eine Stunde
+Trag als meinen Status ein: Bin um zwei zurück
+Schreib in meinen Status: Bin um zwei zurück
+Lösch meinen Status
+Nimm meinen Status weg
+Mein Status kann weg
+setz mein status uff pause
+stell mei status auf im termin
+Setz meinen Staus auf Pause
+? Setz meinen Status
+? Änder meinen Status

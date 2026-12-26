@@ -1,0 +1,65 @@
+# n° ⇥ profil ⇥ phrase : un ordre par carte, dit comme on parle (monde inventé). « /// » : la phrase d'avant est faite d'abord.
+a1	chefin	Schreib mir auf die Liste: Schlüssel zählen bis Montag
+a2	chefin	delegier das an den fuhrpark: Winterreifen prüfen bis Freitag
+a3	chefin	Leg mir eine Aufgabe an: Schlüssel zählen /// Schlüssel zählen Aufgabe nach hinten auf Mittwoch schieben
+a4	chefin	Leg mir eine Aufgabe an: Lampen putzen /// hak die uffgab lampen putzen ab
+a5	chefin	Leg mir eine Aufgabe an: Kisten stapeln /// Wirf die Aufgabe Kisten stapeln raus, die ist doppelt
+a6	chefin	Leg mir eine Aufgabe an: Kaffee kaufen /// Notiz an der Aufgabe Kaffee kaufen: Der Lieferant kommt um neun
+a7	chefin	Leg mir eine Aufgabe an: Boden wischen /// Mach für die Aufgabe Boden wischen einen Termin am Montag um 10 Uhr
+a8	fuhrpark	die aufgabe ersatz für bus 5 nehm ich nicht, keine Zeit
+a9	chefin	Mach aus dem Vorschlag Nummer 1 eine Aufgabe
+b1	chefin	Verfass den Wochenbericht: Alles im Soll
+b2	chefin	Monatsbericht Dezember schreiben: Zwei Baustellen fertig
+b3	chefin	Schreib den Wochenbericht: Alles im Soll /// Der Wochenbericht ist gelesen
+b4	chefin	Schreib den Wochenbericht: Alles im Soll /// Leg den Wochenbericht ins Archiv
+b5	teamleiter	Den Vorschlag im Tagesbericht will ich nicht mehr, schalt ihn aus
+b6	teamleiter	Den Datenschutzhinweis hab ich gelesen
+c1	chefin	sag allen fahrern, sie sollen morgen Eis kratzen
+c2	chefin	Gib allen draußen Bescheid: Morgen bitte Winterkleidung mitbringen
+c3	chefin	Alle in Musterstadt sollen wissen, dass der Zugang hinten ist
+c4	chefin	erinner alle leute deren g25 bald abläuft
+c5	chefin	Übersetz für Dario Beispiel auf Polnisch: Treffpunkt ist Tor 3
+c6	chefin	Merk dir die Frage: Wer fehlt heute?
+k1	chefin	Neues Wochenziel für den Fuhrpark: Alle Reifen gewechselt
+k2	chefin	Setz das Wochenziel für den Fuhrpark: Alle Reifen gewechselt /// wochenziel reifen gewechselt haben wir geschafft
+k3	chefin	Mahn alle an, deren Maßnahmen überfällig sind
+k4	chefin	Trag einen Befund ein für Testdorf: Absperrung fehlt
+k5	chefin	Hör mal beim Fuhrpark nach, ob Kombi 3 fertig ist
+k6	chefin	erinner die verwaltung an die offenen nachweise
+k7	chefin	Hak beim Urlaubsantrag von Dario Beispiel nach
+z1	chefin	fang mal mit dem abschluss von testdorf an
+z2	chefin	Bereite den Abschluss der Baustelle Testdorf vor /// Weiter mit der Kette Testdorf
+z3	chefin	Bereite den Abschluss der Baustelle Testdorf vor /// Mach den nächsten Schritt der Kette Testdorf /// den letzten schritt in der kette nimm zurück
+z4	chefin	Bereite den Abschluss der Baustelle Testdorf vor /// schluss mit der Kette Testdorf, falsche Baustelle
+z5	chefin	Neue Lektion zum Material für Testdorf: Absperrung früher bestellen
+z6	chefin	Schreib eine Lektion für Testdorf: Absperrung früher bestellen /// lektion absperrung kannst zumachen, gelernt
+z7	chefin	Stufe 2 für den Zwilling
+z8	chefin	Der Zwilling soll heute Nacht nichts machen
+z9	chefin	Die erste Sache schau ich mir morgen an
+e1	master	mach die KI mal aus
+e2	master	Merk dir: Musti heißt Baustelle Musterstadt
+e3	master	Gib dem Fuhrpark Schreibrecht für Material
+e4	chefin	Die Frist für Tankbelege auf 48 Stunden setzen
+e5	chefin	Notenregel LN verspätet auf 4 Punkte Abzug
+e6	chefin	was liegt im papierkorb
+e7	chefin	Mach unseren Verlauf leer
+k8	chefin	Trag einen Befund ein für Testdorf: Absperrung fehlt, Material, bis 15.01.2027, Nachweis: Foto
+r1	lohn	Trag einen Befund ein für Testdorf: Absperrung fehlt, Material, bis 15.01.2027, Nachweis: Foto
+r2	fuhrpark	Notenregel LN verspätet auf 4 Punkte Abzug
+r3	teamleiter	Neues Wochenziel für den Fuhrpark: Alle Reifen gewechselt
+n1	chefin	Leg mir eine Aufgabe an: Schlüssel ordnen /// Die Aufgabe Schlüssel ordnen ist erledigt /// Die Aufgabe Schlüssel ordnen ist geprüft /// nimm die prüfung der aufgabe schlüssel ordnen zurück: zwei fehlen
+n2	chefin	Schick Erinnerungen für alle fälligen Aufgaben
+n3	chefin	Pack das Gespräch mit Dario Beispiel ins Archiv
+n4	chefin	Hol die Unterhaltung mit Dario Beispiel aus dem Archiv zurück
+n5	chefin	setz mein status uff pause, für eine Stunde
+n6	fuhrpark	Kannst du alle an ihre fälligen Aufgaben erinnern?
+f1	chefin	Leg mir eine Aufgabe an: Lampen zählen bis Montag /// und eine für den Fuhrpark: Reifen zählen bis Freitag
+f2	chefin	Erinner die Verwaltung an die offenen Nachweise /// und den Fuhrpark auch
+f3	chefin	Neues Wochenziel
+f4	statistiker	Gib dem Fuhrpark Schreibrecht für Material
+f5	lohn	Mach die KI mal aus
+f6	teamleiter	Monatsbericht Dezember schreiben: Zwei Baustellen fertig
+f7	chefin	Neues Wochenziel für den Fuhrpark: Alle Reifen gewechselt /// und für die Verwaltung: Ablage leer
+f8	chefin	delegier das an den fuhrpark: Winterreifen prüfen bis Freitag /// und am Montag auch
+f9	chefin	Frag den Fuhrpark, ob Kombi 3 frei ist /// und die Verwaltung auch
+e8	chefin	Merk dir: Musti heißt Baustelle Musterstadt

@@ -4,7 +4,7 @@
 //  ne changeait rien : le nombre faux restait sous le menu de chaque écran. Ici : tant que la prévision dit qu'il lui
 //  manque les Nachweise, on la refait dès qu'ils sont là, même si la personne a déjà quitté la Lage.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { ladenNachDerLage } from "../../../lib/nachDerLage.js";
 import { q2An } from "./schalter.js";
 import { vorausblickLetzter, vorausblickMelden, vorausAbonnieren } from "./bandPrognose.js";
 import { planWochenFehlen } from "../../../lib/planUngelesen.js";
@@ -57,7 +57,7 @@ export function useVorausNachholen(q, an = true) {
 
 /** FONCTIONS-1 25.12 — semaine close, prévision et photographie du jour : elles ne partaient que si la Lage ou la Diagnose était ouverte (tagesLauf1225.js juge s'il reste quelque chose). */
 export const TAGES_START_MS = 25000, TAGES_TAKT_MS = 10 * 60 * 1000;
-export function tagesLaufTakt(lesen, { laden = () => import("../leitstand/tagesLauf1225.js"), sichtbar = () => typeof document === "undefined" || document.visibilityState !== "hidden" } = {}) {
+export function tagesLaufTakt(lesen, { laden = () => ladenNachDerLage(() => import("../leitstand/tagesLauf1225.js")), sichtbar = () => typeof document === "undefined" || document.visibilityState !== "hidden" } = {}) {
   const los = () => { if (sichtbar()) laden().then((m) => m.tagesLauf(lesen)).catch((e) => console.warn("[zwilling] Tageslauf", e)); };
   const t = setTimeout(los, TAGES_START_MS), i = setInterval(los, TAGES_TAKT_MS);
   return () => { clearTimeout(t); clearInterval(i); };

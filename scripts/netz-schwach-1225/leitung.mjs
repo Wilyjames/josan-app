@@ -7,6 +7,7 @@ const statisch = http2.createSecureServer({ key: W.key, cert: W.cert, allowHTTP1
   const pfad = decodeURIComponent(new URL(q.url, "http://x").pathname); let f = path.join(DIST, pfad); if (f !== DIST && fs.existsSync(path.join(f, "index.html"))) f = path.join(f, "index.html");
   if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
   if (!gz.has(f)) gz.set(f, /\.(woff2|png|jpg|webp|mp4|bin)$/.test(f) ? null : gzipSync(fs.readFileSync(f))); const g = gz.get(f), k = g || fs.readFileSync(f), z = { t: Date.now(), pfad, n: k.length, fertig: null }; dateien.push(z);
+  if (W.halt && new RegExp(W.halt).test(pfad)) return;   // --halt : diese Datei kommt nie ; was dann trotzdem steht, braucht sie nicht
   a.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "content-length": k.length, ...(g ? { "content-encoding": "gzip" } : {}), "cache-control": /^\/assets\//.test(pfad) ? "public, max-age=31536000, immutable" : "no-cache" }); a.end(k, () => { z.fertig = Date.now(); });
 });
 // Eine Richtung : `kbit` für alle Verbindungen zusammen, reihum je 1400 Bytes, `ms`/2 Laufzeit. Pro Verbindung wartet höchstens 64 KB (Puffer der Funkstrecke).

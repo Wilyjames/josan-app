@@ -13,6 +13,9 @@ const vorbei = (z, x) => { if (!z.von || z.von !== z.bis || z.von <= x.heute) re
 /** Ein Beleg ist da, sobald ihn jemand geschickt hat ; « fehlt » ist nur der leere Platz dafür. */
 const belegDa = (a) => a.beleg && a.beleg.status && a.beleg.status !== "fehlt";
 
+/** Der Preis je Liter dieses Jahres, nur aus Belegen mit Liter und Betrag ; { offen } wenn der Kraftstoff nicht gelesen ist (Z1 25.12). */
+export const preisJeLiter = (x) => { if (!x.q.kraftstoff || !Array.isArray(x.q.kraftstoff.anfragen)) return { offen: true, preis: 0, n: 0 }; const l = x.q.kraftstoff.anfragen.filter((a) => lebt(a) && istGenehmigt(a.status) && tag(a).slice(0, 4) === x.heute.slice(0, 4) && a.beleg && +a.beleg.belegBetrag > 0).map((a) => ({ n: literVon(a), g: +a.beleg.belegBetrag })).filter((e) => e.n > 0), L = l.reduce((s, e) => s + e.n, 0); return { preis: L ? l.reduce((s, e) => s + e.g, 0) / L : 0, n: l.length }; };
+
 export const MEHR_KRAFTSTOFF = {
   "fuel-f8": {
     titel: "Getankte Liter", quelle: "Kraftstoff (Liter aus Anfragen und Tankbelegen)", ansicht: "fuel", braucht: K,

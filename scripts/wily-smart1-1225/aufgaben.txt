@@ -1,0 +1,213 @@
+# ZWILLING-SMART-1, 25.12.2026 : zwanzig Arten je Auftrag, Bereich Aufgaben. « ## Karte|Karte profil », darunter ein Satz je Zeile. « ? » vorn : es fehlt etwas, Wily fragt danach. Alle Namen erfunden.
+## aufgabe chefin
+Weise der Verwaltung eine Aufgabe zu: Schlüssel zählen, bis Freitag
+Gib dem Fuhrpark eine Aufgabe: Winterreifen prüfen, bis 30.12.2026
+Aufgabe für die Lohnbuchhaltung: Abrechnung Dezember prüfen, bis Montag
+neue Aufgabe an den Einkauf: Handschuhe bestellen, bis morgen
+Leg eine Aufgabe für das Material an: Lampen zählen, bis Mittwoch
+Leg mal ne Aufgabe für die Verwaltung an, die soll bis Freitag die Schlüssel zählen
+Kannst du der Verwaltung bitte die Aufgabe geben, bis Freitag die Schlüssel zu zählen?
+Der Fuhrpark soll bis Freitag die Winterreifen prüfen
+Die Verwaltung soll bis Montag die Verträge ablegen
+Trag dem Fuhrpark ein, dass er bis Freitag den Bus waschen soll
+aufgabe fuhrpark reifen prüfen bis freitag
+aufgabe verwaltung schlüssel zählen bis montag
+gib der verwaltung ne aufgabe schlüssel zählen bis freitag
+gib em fuhrpark a aufgab: reifa prüfa, bis freitag
+weis der verwaltung ä aufgab zu: schlissel zähle, bis freitag
+weisse der Verwaltung eine Aufgbe zu: Schlüssel zählen, bis Freitag
+Ich brauche von der Verwaltung bis Freitag die Schlüsselliste, leg das als Aufgabe an
+Delegier das an den Fuhrpark: Ölstand prüfen, bis Dienstag
+Übertrag dem Material die Aufgabe Baken zählen, bis Freitag
+Erstell eine Aufgabe für Enno Sandmark: Lampen prüfen, bis Freitag
+? Gib dem Fuhrpark eine Aufgabe
+? Weise der Verwaltung eine Aufgabe zu: Schlüssel zählen
+? Erstell eine neue Aufgabe
+## aufgabe-mir einsatzleiter
+Leg mir eine Aufgabe an: Angebot prüfen, bis Freitag
+Leg eine Aufgabe für mich an: Kran prüfen
+Aufgabe für mich: Kran prüfen, bis morgen
+Schreib mir auf die Liste: Kran prüfen
+Setz auf meine Aufgabenliste: Kunden anrufen, bis Montag
+Setz mir auf die To-do-Liste, dass ich den Kunden anrufen muss
+neue Aufgabe für mich: Lampen bestellen
+Notier mir als Aufgabe: Plan für Testdorf fertig machen
+Ich muss noch den Kran prüfen, leg das als Aufgabe an
+Mach mir ne Aufgabe draus: Kunde zurückrufen bis morgen
+Pack mir das auf die Liste: Schlüssel abholen
+mir a aufgab: kran prüfa bis freitag
+leg mer e Aufgab an: Kran prüfe, bis morje
+aufgabe mir kran prüfen bis freitag
+leg mir ne aufgbe an: kran prüfen
+to do für mich kran prüfen
+todo: Kran prüfen bis Freitag
+Trag mir für Freitag die Aufgabe Kran prüfen ein
+Ich brauche eine Aufgabe für mich selbst: Angebot schreiben, bis Dienstag
+Setz mir bitte eine Aufgabe, dass ich am Montag den Kunden anrufe
+? Leg mir eine Aufgabe an
+? Aufgabe für mich
+## frist chefin
+Verschieb die Aufgabe Schlüssel zählen auf Freitag
+Schieb die Aufgabe Schlüssel zählen auf den 30.12.2026
+Verleg die Aufgabe Reifen prüfen auf Montag
+Vertag die Aufgabe Reifen prüfen auf nächsten Montag
+Setz die Frist der Aufgabe Schlüssel zählen auf Freitag
+Setz die Frist für die Aufgabe Schlüssel zählen auf den 30.12.2026
+Gib der Aufgabe Schlüssel zählen mehr Zeit bis Freitag
+Verlänger die Aufgabe Schlüssel zählen bis Freitag
+Verlängere die Frist der Aufgabe Schlüssel zählen bis Montag
+Die Aufgabe Schlüssel zählen hat Zeit bis Freitag
+Die Aufgabe Schlüssel zählen soll erst am Freitag fertig sein
+Mach die Aufgabe Schlüssel zählen bis Freitag fällig
+Kannst du die Aufgabe Schlüssel zählen bitte auf Freitag schieben?
+aufgabe schlüssel zählen auf freitag schieben
+aufgabe schlüssel zählen auf freitag verschieben
+schieb d aufgab schlüssel zähla auf freitag
+verschib die Aufgabe Schlüssel zählen auf Freitag
+? Die Aufgabe Schlüssel zählen einen Tag später
+Änder den Termin der Aufgabe Schlüssel zählen auf Freitag
+Stell die Aufgabe Schlüssel zählen auf nächste Woche Montag
+? Verschieb die Aufgabe Schlüssel zählen
+? Verschieb eine Aufgabe auf Freitag
+? Verschieb eine Aufgabe
+## ablehnen fuhrpark
+Die Aufgabe Reifen prüfen ist blockiert: Ersatzteil fehlt
+Ich komme bei der Aufgabe Reifen prüfen nicht weiter: Ersatzteil fehlt
+Lehn die Aufgabe Reifen prüfen ab: nicht mein Bereich
+Lehne die Aufgabe Reifen prüfen ab, weil ich keine Zeit habe
+Ich lehne die Aufgabe Reifen prüfen ab: gehört zum Material
+Ich kann die Aufgabe Reifen prüfen nicht machen, gehört zum Material
+Die Aufgabe Reifen prüfen nehme ich nicht an: falsche Abteilung
+Die Aufgabe Reifen prüfen gehört nicht zu mir, bitte ablehnen
+Weis die Aufgabe Reifen prüfen zurück: falsche Abteilung
+Gib die Aufgabe Reifen prüfen zurück: nicht mein Bereich
+Aufgabe Reifen prüfen ablehnen: nicht mein Bereich
+aufgabe reifen prüfen ablehnen, keine zeit
+Kannst du die Aufgabe Reifen prüfen für mich ablehnen? Ist nicht mein Bereich
+lehn d aufgab reifa prüfa ab: koi zeit
+lehn die Aufgab Reife prüfe ab, isch net mei Bereich
+lehn die Aufgbe Reifen prüfen ab: nicht mein Bereich
+Die Aufgabe Reifen prüfen will ich nicht: gehört dem Material
+Sag die Aufgabe Reifen prüfen ab: keine Leute da
+Ich mach die Aufgabe Reifen prüfen nicht, das ist Sache vom Material
+Bitte lehn die Aufgabe Reifen prüfen ab, Grund: Urlaub
+Nein zur Aufgabe Reifen prüfen: nicht zuständig
+? Lehn die Aufgabe Reifen prüfen ab
+? Lehn die Aufgabe ab
+## aufgabe_weg chefin
+Lösch die Aufgabe Schlüssel zählen: doppelt
+Lösche die Aufgabe Schlüssel zählen, weil sie doppelt ist
+Streich die Aufgabe Schlüssel zählen: nicht mehr nötig
+Entfern die Aufgabe Schlüssel zählen: doppelt
+Nimm die Aufgabe Schlüssel zählen von der Liste: doppelt
+Die Aufgabe Schlüssel zählen kann weg: doppelt
+Die Aufgabe Schlüssel zählen brauchen wir nicht mehr
+Aufgabe Schlüssel zählen löschen: doppelt
+aufgabe schlüssel zählen weg, doppelt
+Zieh die Aufgabe Schlüssel zählen zurück: hat sich erledigt
+Zieh die Aufgabe für den Fuhrpark zurück: Reifen prüfen
+Storniere die Aufgabe Schlüssel zählen: doppelt
+Wirf die Aufgabe Schlüssel zählen raus: doppelt
+Mach die Aufgabe Schlüssel zählen weg: doppelt
+Kannst du die Aufgabe Schlüssel zählen löschen? Die ist doppelt
+lösch d aufgab schlüssel zähla: doppelt
+lösch die Aufgab Schlissel zähle, brauche mer nimmer
+lösh die aufgabe schlüssel zählen: doppelt
+Die Aufgabe Schlüssel zählen war ein Versehen, lösch sie
+Hau die Aufgabe Schlüssel zählen weg, ist doppelt
+? Lösch die Aufgabe Schlüssel zählen
+? Lösch eine Aufgabe
+## aufgabe_wort chefin
+Schreib zur Aufgabe Schlüssel zählen: Bitte bis Mittag
+Schreib in die Aufgabe Schlüssel zählen: Bitte bis Mittag
+Kommentier die Aufgabe Schlüssel zählen: Bitte bis Mittag
+Kommentar zur Aufgabe Schlüssel zählen: Bitte bis Mittag
+Notier bei der Aufgabe Schlüssel zählen: Liste liegt im Büro
+Ergänz die Aufgabe Schlüssel zählen: auch die Ersatzschlüssel
+Schreib unter die Aufgabe Schlüssel zählen: Liste liegt im Büro
+Notiz zur Aufgabe Schlüssel zählen: Liste liegt im Büro
+Häng an die Aufgabe Schlüssel zählen dran: Liste liegt im Büro
+Zur Aufgabe Schlüssel zählen: Liste liegt im Büro
+Frag bei der Aufgabe Schlüssel zählen nach: Wie weit bist du?
+Schreib bei der Aufgabe Schlüssel zählen dazu, dass die Liste im Büro liegt
+Schreib zur Aufgabe Schlüssel zählen, dass die Liste im Büro liegt
+Kannst du zur Aufgabe Schlüssel zählen schreiben: Liste liegt im Büro?
+aufgabe schlüssel zählen notiz: liste liegt im büro
+aufgabe schlüssel zählen kommentar liste liegt im büro
+schreib zur aufgab schlüssel zähla: lischt leit im büro
+schreb zur Aufgabe Schlüssel zählen: Liste liegt im Büro
+Füg der Aufgabe Schlüssel zählen einen Kommentar hinzu: Liste liegt im Büro
+Antworte auf die Aufgabe Schlüssel zählen: Liste liegt im Büro
+? Schreib etwas zur Aufgabe Schlüssel zählen
+? Schreib zur Aufgabe Schlüssel zählen
+## aufgabe_termin einsatzleiter
+Setz für die Aufgabe Kran prüfen einen Termin am 29.12.2026 um 10 Uhr
+Schlag für die Aufgabe Kran prüfen Montag 10 Uhr vor
+Schlag einen Termin für die Aufgabe Kran prüfen vor: Montag um 10 Uhr
+Mach für die Aufgabe Kran prüfen einen Termin am Montag um 10 Uhr
+Leg einen Termin zur Aufgabe Kran prüfen an: Montag, 10 Uhr
+Termin für die Aufgabe Kran prüfen am Montag um 10 Uhr
+Trag bei der Aufgabe Kran prüfen einen Termin ein: 29.12.2026, 10 Uhr
+Die Aufgabe Kran prüfen machen wir am Montag um 10 Uhr
+Ich brauche einen Termin für die Aufgabe Kran prüfen, Montag um 10
+Plan die Aufgabe Kran prüfen für Montag um 10 Uhr ein
+Nimm den Termin für die Aufgabe Kran prüfen an
+Bestätig den Termin der Aufgabe Kran prüfen
+Bestätige den Terminvorschlag zur Aufgabe Kran prüfen
+Den Termin zur Aufgabe Kran prüfen nehme ich an
+Der Termin für die Aufgabe Kran prüfen passt
+aufgabe kran prüfen termin montag 10 uhr
+termin aufgabe kran prüfen montag um zehn
+mach en Termin für d Aufgab Kran prüfa am Montag um zehne
+setz fuer die Aufgabe Kran prüfen ein Termin am Montag um 10 Uhr
+Kannst du für die Aufgabe Kran prüfen einen Termin am Montag um 10 Uhr machen?
+? Setz für die Aufgabe Kran prüfen einen Termin
+? Schlag für die Aufgabe Kran prüfen einen Termin vor
+## aufgabe_stand einsatzleiter
+Die Aufgabe Kran prüfen ist in Arbeit
+Die Aufgabe Kran prüfen ist erledigt
+Die Aufgabe Kran prüfen ist fertig
+Hak die Aufgabe Kran prüfen ab
+Aufgabe Kran prüfen abhaken
+Aufgabe Kran prüfen erledigt
+Aufgabe Kran prüfen fertig
+Setz die Aufgabe Kran prüfen auf erledigt
+Setz die Aufgabe Kran prüfen auf in Arbeit
+Ich habe die Aufgabe Kran prüfen erledigt
+Ich bin mit der Aufgabe Kran prüfen fertig
+Ich fange mit der Aufgabe Kran prüfen an
+Übernimm die Aufgabe Kran prüfen für mich
+Ich übernehme die Aufgabe Kran prüfen
+Mach die Aufgabe Kran prüfen wieder auf
+Die Aufgabe Kran prüfen ist noch nicht fertig, mach sie wieder auf
+Schließ die Aufgabe Kran prüfen ab
+d aufgab kran prüfa isch fertig
+hab die Aufgab Kran prüfe gemacht
+aufgbe kran prüfen erledigt
+Aufgabe Kran prüfen durch
+Kannst du die Aufgabe Kran prüfen abhaken?
+? Hak die Aufgabe ab
+? Eine Aufgabe ist erledigt
+## vorschlag-aufgabe chefin
+Übernimm den Vorschlag Nummer 1 als Aufgabe
+Nimm den ersten Vorschlag als Aufgabe
+Mach aus dem Vorschlag Nummer 1 eine Aufgabe
+Mach aus dem ersten Vorschlag eine Aufgabe
+Übernimm Vorschlag 1 als Aufgabe
+Vorschlag 1 als Aufgabe übernehmen
+Vorschlag Nummer 1 in meine Aufgaben
+Setz den Vorschlag Nummer 1 auf meine Aufgabenliste
+Den Vorschlag Nummer 1 nehme ich als Aufgabe
+Ich nehme den ersten Vorschlag als Aufgabe
+Leg den Vorschlag Nummer 1 als Aufgabe an
+Kannst du den Vorschlag Nummer 1 als Aufgabe übernehmen?
+Pack den Vorschlag Nummer 1 in meine Aufgaben
+vorschlag 1 als aufgabe
+nimm vorschlag eins als aufgabe
+mach vorschlag 1 zur aufgabe
+mach aus em Vorschlag eins a Aufgab
+übernim den vorschlag nummer 1 als aufgabe
+Trag den Vorschlag Nummer 1 als Aufgabe ein
+Den zweiten Vorschlag bitte als Aufgabe
+? Übernimm einen Vorschlag als Aufgabe
+? Mach aus dem Vorschlag eine Aufgabe
