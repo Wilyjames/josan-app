@@ -19,7 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { appGraph } from "./app-teile.mjs";
 import { maLeichtPlugin } from "./ma-leicht.mjs";
-import { START_DAZU, HUELLE_DAZU, BUERO_WURZELN, BUERO_SPAET, APP_MA, BLAETTER_BEIDE, LAUF_WURZELN, FRAGE_WURZEL } from "./chunk-plan.mjs";
+import { START_DAZU, HUELLE_DAZU, BUERO_WURZELN, BUERO_SPAET, APP_MA, BLAETTER_BEIDE, MA_NACH, LAUF_WURZELN, FRAGE_WURZEL } from "./chunk-plan.mjs";
 import { DEPOT_TUER_AN, depotText } from "./depot-tuer-1225.mjs"; import { cssDateiAn, laderUmschreiben, LADER } from "./css-datei-1223.mjs";
 
 /** En dessous (signes de source, dépendances neuves comprises), un module ne se coupe pas. */
@@ -233,7 +233,7 @@ export function startKernPlugin({ wurzel = process.cwd(), an = START_KERN_AN() }
   };
   const da = new Map(), datei = (p) => { if (!da.has(p)) da.set(p, ["", ".js", ".jsx", ".mjs", "/index.js", "/index.jsx"].map((e) => p + e).find((x) => { try { return fs.statSync(W + x).isFile(); } catch { return false; } }) || null); return da.get(p); };
   const finde = (von, q) => { if (!/^\.{0,2}\//.test(q) || q.includes("?")) return null; const g = L.resolveId(q); if (g) return g.slice(W.length); const r = datei(q[0] === "/" ? q : path.posix.resolve(path.posix.dirname(von), q)); return r && r.startsWith("/src/") && /\.(jsx?|mjs|css)$/.test(r) && !FREMD.test(r) ? r : null; };
-  const tard = [...BUERO_WURZELN, ...BUERO_SPAET, APP_MA, BLAETTER_BEIDE, ...LAUF_WURZELN, FRAGE_WURZEL];
+  const tard = [...BUERO_WURZELN, ...BUERO_SPAET, APP_MA, BLAETTER_BEIDE, MA_NACH, ...LAUF_WURZELN, FRAGE_WURZEL];
   const rechne = () => fertig || (fertig = (() => { const P = kernPlan({ lies, finde, start: ["/src/main.jsx", ...START_DAZU], wurzeln: { h: HUELLE_DAZU, m: [APP_MA], b: BUERO_WURZELN }, halt: (p) => tard.includes(p), krumen: KRUMEN }); return { P, ...kernTexte(P) }; })());
   return [{
     name: "start-kern-1224", apply: "build", enforce: "pre", rechne,

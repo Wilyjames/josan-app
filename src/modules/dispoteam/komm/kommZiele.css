@@ -82,3 +82,7 @@
   #komm-maquette.teamapp #left>.lh .ib{position:relative}
   #komm-maquette.teamapp #left>.lh .ib::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,var(--tap));height:max(100%,var(--tap));transform:translate(-50%,-50%)}
 }
+/* 26.12.2026 (ZWILLING-SMART-4) : à la souris, la DERNIÈRE bulle d'un fil qui défile, si elle tient sur une ligne, n'avait jamais son ⌄ : la boîte fait 44, la bulle 34, elle dépassait #msgs d'un ou deux pixels. Donc pas de menu (Antworten, Weiterleiten, Wily …) sur le message le plus récent. Douze pixels de jeu en bas, à la souris seulement ; ce qui dépasse est rogné par #msgs, rien n'est couvert. */
+@supports (animation-timeline:view()){
+  @media (hover:hover) and (pointer:fine){#komm-maquette.teamapp #msgs .chev{animation-timeline:view(block 22px -12px)}}
+}
