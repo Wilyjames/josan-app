@@ -33,6 +33,6 @@ function wochen(x) {
 function orte(x) {
   const z = x.f.zeit.genannt ? zeitraum(x.f) : null, wo = z ? z.wort : "Im geladenen Plan", je = new Map(); for (const e of tage(x, z ? wochenIn(x, z) : x.weeks)) if (e.needsLn && e.lnStand === "fehlt" && (!z || inZeit(e.iso, z))) je.set(txt(e.title), (je.get(txt(e.title)) || 0) + 1);
   const l = [...je].sort((a, b) => b[1] - a[1]), n = (k) => zahlWort(k, "Leistungsnachweis", "Leistungsnachweise"); if (!l.length) return satz(`${wo}: Es fehlt kein Leistungsnachweis.`, [], { ziel: LNZ }); const G = l.filter(([, k]) => k === l[0][1]).map(([t]) => t);
-  return satz(`${wo}: Am meisten fehlt bei ${G.slice(0, 3).join(" und ")}, ${G.length > 1 ? "je " : ""}${n(l[0][1])}.`, l.map(([t, k]) => ({ text: `${t}: ${k}`, ziel: LNZ })), { ziel: LNZ, max: 12, grenze: "Gezählt ist je Tag, bis heute." });
+  return satz(`Am meisten fehlt bei ${G.slice(0, 3).join(" und ")}: ${G.length > 1 ? "je " : ""}${n(l[0][1])}${z ? `, ${z.wort}` : ""}.`, l.map(([t, k]) => ({ text: `${t}: ${k}`, ziel: LNZ })), { ziel: LNZ, max: 12, grenze: `Gezählt ist ${z ? "" : "der geladene Plan, "}je Tag, bis heute.` });
 }
 export const LN_FEHLT = [["ln-f4", { drauf, pausen, nummer }], ["ln-f1", { wochen, orte }]];
