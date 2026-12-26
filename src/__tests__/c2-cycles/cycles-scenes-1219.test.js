@@ -40,8 +40,9 @@ const schluessel = (szene, t) => `${szene} · ${t.aufruf} → ${t.ziel}`;
 
 // ② cycles connus (membres triés) → propriétaire ; portes attendues (triées). Tout écart = rouge.
 const ZYKLEN_BEKANNT = {
+  // 26.12 (Zug 66) : startLesen1223.js, les lectures d'avance par paquets, entre dans le même anneau ; quatre portes comme avant, « laden » vide.
   // 23.12 (h98, d868b998900) : la lecture groupée du départ entre dans l'anneau data ↔ storage ; aucun appel au chargement (« laden » vide, vérifié ci-dessous).
-  "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": "compte 1 (data), compte 2 (lecture groupée)",
+  "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/startLesen1223.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": "compte 1 (data), compte 2 (lecture groupée)",
   // 22.12 (C2-GARDES-RETRAIT-4, q11) : la paie ouverte, le graphe suit lohn/logic, lohn/nachweis, abschluss et ln/management :
   // les trois anciens cycles einsatzsteuerung, abwesenheit/antraege/verwaltung et kraftstoff ne forment plus qu'UN SCC de 12.
   // Rien de nouveau dans le code : ces arêtes existaient, la garde les cachait. Aucun appel au chargement (« laden » vide) ;
@@ -134,7 +135,7 @@ const PORTES = {
   "src/modules/assistent/auftragWeiter1225.js|src/modules/assistent/kurzAuftrag1225.js|src/modules/assistent/voll1224/hausFrei1226.js|src/modules/assistent/voll1224/kartenDeckung1225.js|src/modules/assistent/voll1224/kartenWache.js|src/modules/assistent/voll1224/nichtsVerloren1226.js|src/modules/assistent/voll1224/planFrei.js|src/modules/assistent/voll1224/werteImSatz1225.js": 8,
   "src/modules/assistent/voll1224/haus-a5b.js|src/modules/assistent/voll1224/haus-a5c.js": 2,
   "src/modules/projekte/components/LvLosePanel.jsx|src/modules/projekte/components/NachtragModellPanel.jsx": 1,
-  "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": 4,   // 23.12 (h98) : la lecture groupée du départ
+  "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/startLesen1223.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": 4,   // 23.12 (h98) : la lecture groupée du départ
   "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": 2,
   "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": 3,
   "src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js": 2,
