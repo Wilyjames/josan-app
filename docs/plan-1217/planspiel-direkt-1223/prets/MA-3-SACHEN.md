@@ -497,3 +497,5 @@ Restes : AZK (l'app ne calcule pas le solde) ; numéro de l'Aufsicht (pas dans l
 **25.12., 22:30** Tête finale du lot : ece10d1fa50b (remplace 004968fdeddb). Reste : 38 phrases de MA-3b, presque toutes envoyées à la Disposition au lieu de leur carte ; le Teamleiter à l'aveugle, environ 1 sur 3 encore à côté ; « zimmer mit wem » montre l'Unterkunft, pas le nom.
 
 **26.12., 00:35** e3763a0ebc73 : les deux points de SMART-1 réparés (k436, questions sans point d'interrogation), « Ja, fragen » pour les Verträge. SMART-1 prépare la règle commune « Freitag » dit un vendredi, sur le modèle de heuteOderWoche.
+
+**26.12., 02:55** 9227fd364f6d (c4/ma3-smart1-1226) : mon lot et celui de SMART-1 réunis, la règle « Freitag » et les mots coupés par la dictée passent avec mes phrases.

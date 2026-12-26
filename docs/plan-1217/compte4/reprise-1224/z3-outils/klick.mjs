@@ -1,0 +1,7 @@
+// node klick.mjs profil ecran "mot du bouton" [n] : console après le clic
+const S="/PFAD", R=S+"/base22/scripts/"; const { bankStarten }=await import(R+"planspiel-abnahme-1222/bank.mjs"); const { prodRechtePosen }=await import(R+"c2-rollen16/prod-rechte.mjs"); const { gangAuf }=await import(R+"vor-der-pose/gang.mjs"); const { weltBoese }=await import(R+"vor-der-pose/welt-boese.mjs");
+const [,,drole,ecran,wort]=process.argv; const b=await bankStarten({karte:S+"/k-54.tsv",dist:S+"/bank/tmp/"+(process.env.DIST||"dist-59z"),bauen:false,welt:async db=>`${await prodRechtePosen(db)} ; ${await weltBoese({leer:false})(db)}`});
+const g=await gangAuf(b,{drole,welt:"boese",breite:1440,streng:true},{sende:()=>{}}), p=g.p; await g.ankommen(); p.on("console",m=>/TypeError|ReferenceError|Grenze/.test(m.text())&&console.log("CONSOLE",m.text().slice(0,1300)));
+await g.gehe(ecran); await p.waitForTimeout(1000); await g.messen("vor"); const l=p.locator("main button:visible, main [role=button]:visible, main a:visible").filter({hasText:wort}); console.log("boutons",await l.allInnerTexts());
+for(let i=0;i<await l.count();i++){ await g.gehe("lage"); await g.gehe(ecran); await p.waitForTimeout(600); await l.nth(i).click({timeout:5000}).catch(e=>console.log(String(e).slice(0,120))); await g.fertig(); await p.waitForTimeout(1500); await g.messen("clic "+i); console.log(i,await p.evaluate(()=>location.pathname),JSON.stringify(g.aus.fehler.splice(0)).slice(0,500)); }
+await g.s.bild(S+"/team/faden/klick.jpg"); await b.zu(); process.exit(0);
