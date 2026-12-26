@@ -152,6 +152,7 @@ export const ERLAUBTE_PREFIXE = [
   // s'écrivent donc ici en toutes lettres, avec leur adresse. La dérive
   // n'est pas un risque : le banc lit le code, et une clé renommée
   // ressortirait aussitôt hors schéma.
+  "josan:platz:",            // localStorage : la hauteur en pixels d'une carte sur CET appareil, une clé par carte et par largeur (lib/platzHalten1226.js), ni nom ni texte
   "josan:plan-satz",         // lib/planung/satzPost.js (SCHLUESSEL)
   "josan-chunk-neuladung",   /* lib/neuladung.js (MARKE) */ "josan:d6:", "material:rueckgaben:", /* 31.10.2026 r363.6 FEHLER 128, localStorage de CET appareil : D6 base de la geste en attente sur plan:index (lib/umzug/d6Anmelden.js BASIS_LS) ; U4/MAT3 retours envoyés / en attente de réseau, par compte (modules/material/rueckgabeTuer.js kontoSchluessel) */
   "josan:zwillingBlase", "josan.push.handy.spaeter", // train 23 (06.11.2026) : localStorage de CET appareil — la bulle du Zwilling (hotfix-schicht, modules/einsatzsteuerung/zwillingBlase.js) et le « plus tard » de l'invitation push (rappels-push, modules/notifications/pushAbdeckung.js)
