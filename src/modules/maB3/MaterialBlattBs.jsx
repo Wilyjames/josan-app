@@ -25,7 +25,7 @@ export default function MaterialBlattBs({ mein = [], artikelVon = () => null, on
             {"Material nach Baustelle"}
           </b>
           <small>
-            {mein.length + " Positionen · " + gruppen.length + " Baustellen"}
+            {mein.length + (mein.length === 1 ? " Position · " : " Positionen · ") + gruppen.length + (gruppen.length === 1 ? " Baustelle" : " Baustellen")}
           </small>
         </span>
         <button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick={onClose}>
