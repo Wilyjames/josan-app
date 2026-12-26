@@ -6,6 +6,9 @@ import { besterPlanSicht, ohneNachweise } from "../sicht.js";
 import { besterPlanAntwortAus } from "../josan.js";
 import { planUngeprueftSetzen } from "../schalter.js";
 import { BesterPlanZeile } from "../BesterPlanVorSenden.jsx";
+import { SofortBild } from "../../../zwillingNacht/Sofort.jsx";
+import { ErsatzplaeneBild } from "../../../zwillingNacht/ErsatzplaeneZeile.jsx";
+import { FolgenZeile } from "../../../zwillingFolgen/FolgenVorGeste.jsx";
 import { planKarte } from "../../../wilyPlattform1224/daten/smartPlan.js";
 
 const SATZ = "Ohne Nachweise gerechnet. Es können mehr Stunden offen sein.", S1 = "21.12-27.12.26|1|4";
@@ -28,4 +31,13 @@ describe("planung:plan_ungeprueft_1226", () => {
   it("an, alles gelesen : kein Wort mehr als vorher", () => { planUngeprueftSetzen(false); const vorher = alles(V(LEITUNG)); planUngeprueftSetzen(true); expect(alles(V(LEITUNG))).toEqual(vorher); });
   it("aus : wie vorher, auch ohne Dokumente", () => { planUngeprueftSetzen(false); for (const t of Object.values(alles(V(FUHRPARK)))) expect(mal(t)).toBe(0); expect(alles(V(FUHRPARK)).smart).toBe("1 Person könnte einspringen. 157,5 Std. blieben offen."); });
   it("nichts gelesen : die Karte sagt das, nicht diesen Satz", () => { planUngeprueftSetzen(true); expect(ohneNachweise(null)).toBe(""); expect(ohneNachweise({ gelesen: false, nichtGelesen: FUHRPARK })).toBe(""); });
+  it("Ersatzplan einer Panne, Folgen einer Geste, Streifen der Nacht : der medizinische Satz genau einmal, « Medizinische Nachweise » nicht noch einmal in der Liste ; aus : kein Wort", () => {
+    const MED = "Medizinische Nachweise sind hier nicht geprüft. Es können mehr Stunden offen sein.", ng = ["Fahrzeiten", "Medizinische Nachweise"];
+    const bilder = () => { const v = { gelesen: true, nichtGelesen: ng }; return {
+      panne: R(h(SofortBild, { sicht: { zustand: "ohne", titel: "Ausfall Ida Beispiel", satz: "Gerechnet.", weg: "", karte: null, pr: { ergebnis: v } }, onNehmen: () => {}, onSpaeter: () => {} })),
+      folgen: R(h(FolgenZeile, { sicht: { zahl: "7,5 Std.", was: "wären offen", loesung: { da: false, satz: "Keine Lösung." }, wer: [], nichtGelesen: ng, zeilen: [], teile: [] }, auf: true, onAuf: () => {} })),
+      nacht: R(h(ErsatzplaeneBild, { sicht: { satz: "Bereit.", zeilen: [], fuss: "" }, ungeprueft: ohneNachweise(v) })) }; };
+    planUngeprueftSetzen(true); for (const [wo, t] of Object.entries(bilder())) { expect(t.split(MED).length - 1, wo).toBe(1); expect(t.split("Medizinische Nachweise").length - 1, wo).toBe(1); }
+    planUngeprueftSetzen(false); for (const [wo, t] of Object.entries(bilder())) expect(t.includes("nicht geprüft"), wo).toBe(false);
+  });
 });
