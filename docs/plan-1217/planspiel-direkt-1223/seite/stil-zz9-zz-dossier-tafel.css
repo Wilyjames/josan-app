@@ -23,7 +23,7 @@ button.do-ding{cursor:pointer}.do-posten .weg{opacity:.7}
 .do-lage{display:grid;gap:var(--a1,4px);font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-lage b{color:var(--txt,#eef4f9);font-weight:600}.do-gut{display:flex;align-items:center;gap:var(--a2,8px)}.do-gut .ico{flex:none;color:var(--mint,#61ebc5)}
 .do-best{font-size:14px;line-height:20px;color:var(--txt,#eef4f9)}
 /* Was die App nachreicht, tritt an seinen Platz: ohne Antwort kein leerer Abstand */
-[data-re]{display:contents}.do-loes:has(.loes.fertig) .do-best{display:none}
+[data-re]{display:contents}.do-loes:has(.loes.fertig) :is(.do-best,.vs-noch){display:none}
 #seite #dossier .do-aus{margin-top:var(--a2,8px)}
 .do-leer{font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}
 .do-wily button{display:flex;align-items:center;gap:var(--a3,12px);width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:var(--r2,12px);background:#ffffff0a;color:var(--txt2,#a9bccb);font:inherit;font-size:14px;line-height:20px;text-align:left;cursor:pointer}.do-wily b{color:var(--txt,#eef4f9)}

@@ -145,6 +145,7 @@ motoren-vorn.js
 ziel-plan.js
 motoren-klar.js
 regler-zurueck.js
+vorschlag-schild.js
 dossier-stadt.js
 smart-stadt.js
 empfohlen.js

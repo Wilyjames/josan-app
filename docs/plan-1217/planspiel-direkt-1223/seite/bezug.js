@@ -170,7 +170,7 @@ const BEZUG = (() => {
     if (i === 0) return `Die Schicht auf „${nBs()}“ steht im Plan: ${D.schicht.wann}, ${zahl(D.schicht.personen.length, 'Person', 'Personen')} (Posten ${D.schicht.posten.map(q => q[0]).join(' und ')}). ${FZS()} ${FUNKS()}`;
     if (i === 1) return `${ANN}${nAus()} ist am ${TAGN} nicht einsetzbar. Am Bahnhof 3 „${O.g3.name}“ sind es ${D.summe.text}. Die Einsatzleitung muss handeln.`;
     if (i === 2) return `Die App sucht Ersatz für den Posten ${D.rolle}. ${zahl(D.optionen.length, 'Vorschlag ist', 'Vorschläge sind')} gerechnet${D.suche && D.suche.vollstaendig ? ', die Suche ist vollständig' : ''}. Noch ist keine Stunde gewonnen.`;
-    if (i === 3) return `Vorschlag: ${nA} springt ein. ${opt ? txt(opt.satz) : ''} Ein Vorschlag ist keine Zusage.`;
+    if (i === 3) return `Vorschlag: ${nA} könnte einspringen. ${opt ? txt(opt.satz) : ''} Ein Vorschlag ist keine Zusage.`;
     if (i === 4) return `Die Zusage von ${nA} ist angefragt. ${fz != null ? 'Das Fahrzeug ist vorgemerkt.' : 'Für die Schicht ist kein Fahrzeug eingetragen.'} Die Fahrzeit: ${fahrtApp(0)}. ${D.funk.lager.length ? 'Im Lager wird das Funkgerät bereitgestellt.' : 'Im Lager liegt kein Funkgerät für diese Baustelle bereit.'}`;
     if (i === 5) return Q.da ? ankunftSatz(L) : L.b ? `${lageKurz(Q)} ${stdA()} bleiben in Gefahr.`
       : L.machbar ? `${nA} hat zugesagt (Probe) und ${L.h.fahrt === 'fuss' ? 'geht zu Fuß los' : 'fährt mit dem Auto los'}. ${fahrtWort(L)}${D.funk.lager.length ? ' Das Funkgerät rollt zur Baustelle.' : ''} Das Bett: ${bettWort(0)}.`
@@ -192,7 +192,7 @@ const BEZUG = (() => {
       [9, 'Die Meldung ist bei der Einsatzleitung.'],
       [12, `Die Suche beginnt: Ersatz für den Posten ${R}.`],
       [18, `${zahl(D.optionen.length, 'Vorschlag', 'Vorschläge')} gerechnet. ${opt ? txt(opt.satz) : ''}`],
-      [20, `Vorschlag: ${nA} springt ein. Ein Vorschlag ist keine Zusage.`],
+      [20, `Vorschlag: ${nA} könnte einspringen. Ein Vorschlag ist keine Zusage.`],
       [25.5, `Der Vorschlag ist bei ${nA}.`],
       ...(D.funk.lager.length ? [[27, 'Im Lager steht das Funkgerät bereit.']] : []),
       [28, 'Die Zusage ist angefragt. Das Bett wird geprüft.'],

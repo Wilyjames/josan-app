@@ -23,3 +23,8 @@ const FAR = h => HAUS[h].f || (O[HAUS[h].o] || {}).f || '#80d6fc';
 /* ---------- Zustand ---------- */
 const DAU = 6.4, FAHRT = 4.4, still = matchMedia('(prefers-reduced-motion: reduce)').matches, NF = FAKT.length, LIVEN = Math.min(60, FAKT.length);
 const S = { modus: 0, fall: PROFIL[0][2], t: 0, spielt: !still, tempo: 1, haus: '', raum: 0, nah: 0, inh: -1, ding: '', profil: 'gf', sim: 0, opt: 0, hyp: {}, zi: 0, zh: null, zk: 0, zd: null, fv: -1, wert: 0, art4: 0, schock: 0, szen: 0, sz: 0, hor: 0, verl: 0, tag: TAGL.length - 1, vf: NF - 1, zoom: 1, px: 0, py: 0, eb: { namen: 1, alle: 1, wege: 1, kette: 1, bruecken: 1, leute: 1, module: 0 }, ruhig: still, voll: 0, tafel: 0, einst: '', auto: 0, folgen: 0, karte: -1, seite: 0, szp: 0, fz: 0, ein: {}, tour: null, live: null, ph: 9, scale: 1, ox: 0, oy: 0 };
+/* Ein Vorschlag ist noch nicht geschehen (Chef, 26.12.2026): Vor dem Ja heißt es „könnte einspringen“ und „würde wechseln“, dazu das Schild „Vorschlag“ und der Satz, dass im Plan noch nichts geändert ist.
+   alsGetan: was die App nach dem Ja festhält, steht dort wieder als geschehen */
+const einS = n => (n === 1 ? 'könnte einspringen' : 'könnten einspringen'), wechS = n => (n === 1 ? 'würde wechseln' : 'würden wechseln'), personenS = n => (n === 1 ? '1 Person ' : n.toLocaleString('de-DE') + ' Personen ') + einS(n), wagenS = n => (n === 1 ? '1 Fahrzeug ' : n.toLocaleString('de-DE') + ' Fahrzeuge ') + wechS(n);
+const alsGetan = t => String(t == null ? '' : t).replace(/könnte einspringen/g, 'springt ein').replace(/könnten einspringen/g, 'springen ein').replace(/würde wechseln/g, 'wechselt').replace(/würden wechseln/g, 'wechseln');
+const NOCHV = `<p class="vs-noch"><b>Vorschlag</b><span>Im Plan ist noch nichts geändert.</span></p>`;
