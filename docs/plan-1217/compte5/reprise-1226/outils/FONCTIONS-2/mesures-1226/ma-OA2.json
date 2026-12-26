@@ -1,0 +1,110 @@
+[
+ {
+  "id": "4000",
+  "datei": "4000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "E-T-B-Mechanik",
+  "bulle": "E-T-B-Mechanik",
+  "antwort": "W Wily 11:12 Dazu habe ich in der App nichts gefunden. Fakten Sag es mir mit anderen Worten, oder nenn den Namen und den Tag dazu. Verfeinern Was muss ich heute tun? Was kannst du alles?",
+  "rufe": 5,
+  "ms": 12359,
+  "nachSprechen": 9799
+ },
+ {
+  "id": "4001",
+  "datei": "4001.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "E obvizente.",
+  "bulle": "E obvizente.",
+  "antwort": "W Wily 11:13 Dazu habe ich in der App nichts gefunden. Fakten Sag es mir mit anderen Worten, oder nenn den Namen und den Tag dazu. Verfeinern Was muss ich heute tun? Was kannst du alles?",
+  "rufe": 10,
+  "ms": 11509,
+  "nachSprechen": 8925
+ },
+ {
+  "id": "4002",
+  "datei": "4002.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Eid, oböinen, Talbelig.",
+  "bulle": "Eid, oböinen, Talbelig.",
+  "antwort": "Nachricht an die Disposition Entwurf — wartet auf dein Ja An Disposition Text Eid, oböinen, Talbelig. Eine gesendete Nachricht lässt sich nicht zurückholen. Das passiert nach deinem Ja: Die Nachricht im Chat an die Disposition senden Ja, ausführen Nein",
+  "rufe": 12,
+  "ms": 7040,
+  "nachSprechen": 4120
+ },
+ {
+  "id": "4004",
+  "datei": "4004.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Schicht bestätigen Schon erledigt, nichts mehr zu tun Schicht 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 29.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 30.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 31.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 01.01.2027 · 07:00–15:00 · Musterstadt Gbf Alles ist schon bestätigt.",
+  "rufe": 14,
+  "ms": 5723,
+  "nachSprechen": 3232
+ },
+ {
+  "id": "3004",
+  "datei": "3004.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich komentru szperl.",
+  "bulle": "Ich komentru szperl.",
+  "antwort": "W Wily 11:13 Soll ich das dem Büro schreiben? Es ist noch nichts gemeldet. Verfeinern Dem Büro schreiben War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 16,
+  "ms": 7117,
+  "nachSprechen": 4510
+ },
+ {
+  "id": "4010",
+  "datei": "4010.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin Ronne Hanchua.",
+  "bulle": "Ich bin Ronne Hanchua.",
+  "antwort": "Nachricht an die Disposition Entwurf — wartet auf dein Ja An Disposition Text Ich bin Ronne Hanchua. Eine gesendete Nachricht lässt sich nicht zurückholen. Das passiert nach deinem Ja: Die Nachricht im Chat an die Disposition senden Ja, ausführen Nein",
+  "rufe": 18,
+  "ms": 6988,
+  "nachSprechen": 4486
+ },
+ {
+  "id": "3013",
+  "datei": "3013.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich habe ein Pürfunk, ich habe ein Gedankt.",
+  "bulle": "Ich habe ein Pürfunk, ich habe ein Gedankt.",
+  "antwort": "Tankgeld anfragen Noch nicht gesendet. Es fehlt noch etwas. Schicht 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Start Musterweg 5, Flörsheim-Dalsheim Für diese Baustelle steht keine genaue Adresse im Plan. Sag sie mir dazu. Zum Beispiel: Ich brauche Tankgeld für 28.12.2026 nach Bahnhofstraße 1, 12345 Musterstadt Nein",
+  "rufe": 21,
+  "ms": 8461,
+  "nachSprechen": 4902
+ },
+ {
+  "id": "4017",
+  "datei": "4017.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Schicht T-Stocking, Eat Commerce.",
+  "bulle": "Schicht T-Stocking, Eat Commerce.",
+  "antwort": "W Wily 11:14 Heute hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Musterstadt Gbf, Sakra",
+  "rufe": 24,
+  "ms": 8561,
+  "nachSprechen": 5455
+ },
+ {
+  "id": "3019",
+  "datei": "3019.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wilhelm Kain mot Rielmorp.",
+  "bulle": "Wilhelm Kain mot Rielmorp.",
+  "antwort": "W Wily 11:14 Das kann ich dir nicht sagen. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Kraftstoff, Fuhrpark, Einsatzleitung, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen",
+  "rufe": 27,
+  "ms": 8201,
+  "nachSprechen": 4863
+ }
+]

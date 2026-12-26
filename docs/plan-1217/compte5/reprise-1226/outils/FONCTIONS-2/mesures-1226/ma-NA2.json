@@ -1,0 +1,98 @@
+[
+ {
+  "id": "p000",
+  "datei": "p000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mit vom Foren ich heute?",
+  "bulle": "Mit vom Foren ich heute?",
+  "antwort": "W Wily 11:14 Dazu habe ich in der App nichts gefunden. Fakten Sag es mir mit anderen Worten, oder nenn den Namen und den Tag dazu. Verfeinern Was muss ich heute tun? Was kannst du alles? Im Internet suchen",
+  "rufe": 0,
+  "ms": 8481,
+  "nachSprechen": 5497
+ },
+ {
+  "id": "r004",
+  "datei": "r004.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich mich, Tehrl, Lob, im Nuf, in Bir.",
+  "bulle": "Ich mich, Tehrl, Lob, im Nuf, in Bir.",
+  "antwort": "Nachricht an die Disposition Entwurf — wartet auf dein Ja An Disposition Text Ich mich, Tehrl, Lob, im Nuf, in Bir. Eine gesendete Nachricht lässt sich nicht zurückholen. Das passiert nach deinem Ja: Die Nachricht im Chat an die Disposition senden Ja, ausführen Nein",
+  "rufe": 0,
+  "ms": 8546,
+  "nachSprechen": 5144
+ },
+ {
+  "id": "b006",
+  "datei": "b006.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin kein bis Montag.",
+  "bulle": "Ich bin kein bis Montag.",
+  "antwort": "Nachricht an die Disposition Entwurf — wartet auf dein Ja An Disposition Text Ich bin kein bis Montag. Eine gesendete Nachricht lässt sich nicht zurückholen. Das passiert nach deinem Ja: Die Nachricht im Chat an die Disposition senden Ja, ausführen Nein",
+  "rufe": 0,
+  "ms": 7927,
+  "nachSprechen": 5001
+ },
+ {
+  "id": "b008",
+  "datei": "b008.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wo ist der der bund",
+  "bulle": "Wo ist der der bund",
+  "antwort": "W Wily 11:15 Am Montag, 28.12.2026 ist der Treffpunkt auf der Baustelle: Musterstadt Gbf. Fakten 07:00–15:00, Musterstadt Gbf, Sakra Quelle: Mein Wochenplan und meine Fahrgemeinschaft, gelesen 26.12.2026, 11:15 Uhr Warum? War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 0,
+  "ms": 4868,
+  "nachSprechen": 2024
+ },
+ {
+  "id": "r014",
+  "datei": "r014.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Von Krieg ist mein Kilt.",
+  "bulle": "Von Krieg ist mein Kilt.",
+  "antwort": "Nachricht an die Disposition Entwurf — wartet auf dein Ja An Disposition Text Von Krieg ist mein Kilt. Eine gesendete Nachricht lässt sich nicht zurückholen. Das passiert nach deinem Ja: Die Nachricht im Chat an die Disposition senden Ja, ausführen Nein",
+  "rufe": 0,
+  "ms": 7549,
+  "nachSprechen": 4879
+ },
+ {
+  "id": "p017",
+  "datei": "p017.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wer folgt heute?",
+  "bulle": "Wer folgt heute?",
+  "antwort": "W Wily 11:15 Heute hast du keine Schicht, also auch keinen Treffpunkt. Quelle: Mein Wochenplan und meine Fahrgemeinschaft, gelesen 26.12.2026, 11:15 Uhr War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 0,
+  "ms": 7061,
+  "nachSprechen": 4542
+ },
+ {
+  "id": "r017",
+  "datei": "r017.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Für viel heute.",
+  "bulle": "Für viel heute.",
+  "antwort": "W Wily 11:15 Heute hast du keine Schicht, also auch keinen Treffpunkt. Quelle: Mein Wochenplan und meine Fahrgemeinschaft, gelesen 26.12.2026, 11:15 Uhr War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "k023",
+  "datei": "k023.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin vor Gott.",
+  "bulle": "Ich bin vor Gott.",
+  "antwort": "W Wily 11:15 Das gehört wohl nicht zur Arbeit. Ich habe nichts gemeldet. Was brauchst du? Dem Büro schreiben",
+  "rufe": 0,
+  "ms": 7016,
+  "nachSprechen": 4636
+ }
+]

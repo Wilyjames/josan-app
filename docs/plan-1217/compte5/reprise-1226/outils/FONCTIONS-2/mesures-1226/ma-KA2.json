@@ -1,0 +1,29 @@
+[
+ {
+  "id": "4020",
+  "datei": "4020.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ihrer benutzerdaten",
+  "bulle": "Ihrer benutzerdaten",
+  "antwort": "W Wily 11:10 Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. Danach melden: im Bereich Team oben auf „Unfall“. Verfeinern Unfall melden Team öffnen",
+  "rufe": 0,
+  "ms": 6863,
+  "nachSprechen": 4326
+ },
+ {
+  "id": "4022",
+  "datei": "4022.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Meine schuhe sind kaputt",
+   "Meine handschuhe sind kaputt"
+  ],
+  "text": "Männern cousin bouquet tun",
+  "bulle": "Männern cousin bouquet tun",
+  "antwort": "W Wily 11:10 Ich habe dich nicht gut verstanden. Meinst du …? Meine schuhe sind kaputt Meine handschuhe sind kaputt",
+  "rufe": 0,
+  "ms": 5291,
+  "nachSprechen": 2591
+ }
+]

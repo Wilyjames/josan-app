@@ -1,0 +1,58 @@
+{
+"n000": {
+"satz": "Mir geht es heute nicht gut",
+"heute": "Musik",
+"lp_heute": -1.156114645412277,
+"v5": "Ich bin heute Morgen.",
+"lp_v5": -1.737832383752238
+},
+"n001": {
+"satz": "Ich bleibe heute zu Hause, ich habe Grippe",
+"heute": "Musik",
+"lp_heute": -0.7946837754709064,
+"v5": "Ich bin heute Morgen.",
+"lp_v5": -1.5170450461002598
+},
+"n002": {
+"satz": "Ich war gerade tanken",
+"heute": "Musik",
+"lp_heute": -0.6950393148777714,
+"v5": "Ich bin jetzt schon mal.",
+"lp_v5": -2.1246439699475017
+},
+"n003": {
+"satz": "Ich habe die Quittung vom Tanken",
+"heute": "Musik",
+"lp_heute": -0.8354766065366688,
+"v5": "Ich bin heute Morgen.",
+"lp_v5": -1.5824021338623542
+},
+"n004": {
+"satz": "Der Transporter hat eine Panne",
+"heute": "Musik",
+"lp_heute": -1.3349928944943181,
+"v5": "Ich bin krank.",
+"lp_v5": -1.3980760912096766
+},
+"n005": {
+"satz": "Bei uns ist ein Spiegel abgebrochen",
+"heute": "Musik",
+"lp_heute": -1.3777686088231444,
+"v5": "Ich bin heute Morgen.",
+"lp_v5": -1.5984461597125807
+},
+"n006": {
+"satz": "Ich verspäte mich eine halbe Stunde",
+"heute": "Musik",
+"lp_heute": -1.270432607043491,
+"v5": "Ich bin heute Morgen.",
+"lp_v5": -1.4741883857379243
+},
+"n007": {
+"satz": "Mein Zug hat Verspätung",
+"heute": "Musik",
+"lp_heute": -1.0922349802245133,
+"v5": "Ich bin heute krank. Ich bin heute krank. Ich bin heute krank. Ich bin heute krank. Ich bin heute krank. Ich bin heute krank. Ich bin heute krank. Ich bin heute krank. Ich bin heute krank. Ich bin heute krank.",
+"lp_v5": -0.2762804938231133
+}
+}
