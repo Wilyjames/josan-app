@@ -1,16 +1,16 @@
 {
- "erzeugtAm": "2026-12-26T09:58:16.204Z",
+ "erzeugtAm": "2026-12-26T09:34:42.507Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
    "fichier": "scripts/v10/lauf4/liens.mjs",
-   "empreinte": "41d0fe577455"
+   "empreinte": "b39027a2df5f"
   },
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 8288
+   "gestes": 8286
   },
   "horsReleve": {
    "motif": "portes de paie citées par des gestes : non relevées (garde de paie, COORD 07:06Z), ni ouvertes ni inconnues",
@@ -31,8 +31,8 @@
   "liens": 10624,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 8288,
-  "gestesPorteurs": 6249,
+  "gestes": 8286,
+  "gestesPorteurs": 6247,
   "liensOuverts": 10624,
   "liensFermes": 1059,
   "liensSansGeste": 0,
@@ -40,7 +40,7 @@
   "portesEcriture": 648,
   "chaines": 17,
   "portesCiteesInconnues": 55,
-  "lectures": 14415,
+  "lectures": 14413,
   "ancresIntrouvables": 212
  },
  "parJour": {
@@ -3110,29 +3110,6 @@
       "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>tabelle:role_permissions",
       "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
       "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>tabelle:zwilling_fakten"
-     ]
-    },
-    {
-     "id": "2026-11-26|gf|passage|zusagenUmzug.antwortenZuruecksetzen#kontrolle",
-     "tor": "zusagenUmzug.antwortenZuruecksetzen",
-     "akteur": "gf",
-     "deckt": [
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:conf2",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_config",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_eigen_spec",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:event_log",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:kv_dateien_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:notifications",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:papierkorb",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:rechte_katalog",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:role_permissions",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:tagesbericht_netz_vorschlaege",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -27414,23 +27391,7 @@
     "zeitbefundRepository.qualifizierungZuruecknehmen>tabelle:rechte_katalog",
     "zeitbefundRepository.qualifizierungZuruecknehmen>tabelle:role_permissions",
     "zeitbefundRepository.qualifizierungZuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
-    "zeitbefundRepository.qualifizierungZuruecknehmen>tabelle:zwilling_fakten",
-    "zusagenUmzug.antwortenZuruecksetzen>kv:state:conf2",
-    "zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog",
-    "zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog_stand",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_config",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_eigen_spec",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen_stand",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:event_log",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:kv_dateien_stand",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:notifications",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:papierkorb",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:rechte_katalog",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:role_permissions",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:tagesbericht_netz_vorschlaege",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:zwilling_fakten"
+    "zeitbefundRepository.qualifizierungZuruecknehmen>tabelle:zwilling_fakten"
    ],
    "relit": []
   },
@@ -42560,31 +42521,6 @@
      ]
     },
     {
-     "id": "2026-11-28|einsatzleiter|passage|zusagenUmzug.zusagenFolgen#kontrolle",
-     "tor": "zusagenUmzug.zusagenFolgen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:conf2",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog_stand",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:planungsfaelle",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:warueck",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_config",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_eigen_spec",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen_stand",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:event_log",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:kv_dateien_stand",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:notifications",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:papierkorb",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:rechte_katalog",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:role_permissions",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:tagesbericht_netz_vorschlaege",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:zwilling_fakten"
-     ]
-    },
-    {
      "id": "2026-11-28|einsatzleiter|recht-entzogen|baremRepository.wechseln#kontrolle",
      "tor": "baremRepository.wechseln",
      "akteur": "einsatzleiter",
@@ -43584,29 +43520,6 @@
      ]
     },
     {
-     "id": "2026-11-28|einsatzleiter|veraltet|zusagenUmzug.antwortenZuruecksetzen#kontrolle",
-     "tor": "zusagenUmzug.antwortenZuruecksetzen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:conf2",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_config",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_eigen_spec",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:event_log",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:kv_dateien_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:notifications",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:papierkorb",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:rechte_katalog",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:role_permissions",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:tagesbericht_netz_vorschlaege",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:zwilling_fakten"
-     ]
-    },
-    {
      "id": "2026-11-28|fahrgemeinschaft|ohne-g0|fgProblemRepository.geklaert#kontrolle",
      "tor": "fgProblemRepository.geklaert",
      "akteur": "fahrgemeinschaft",
@@ -44241,29 +44154,6 @@
       "lien:notationRepository.stellungnahmeLoeschen>tabelle:role_permissions",
       "lien:notationRepository.stellungnahmeLoeschen>tabelle:tagesbericht_netz_vorschlaege",
       "lien:notationRepository.stellungnahmeLoeschen>tabelle:zwilling_fakten"
-     ]
-    },
-    {
-     "id": "2026-11-28|gf|ohne-grund|zusagenUmzug.antwortenZuruecksetzen#kontrolle",
-     "tor": "zusagenUmzug.antwortenZuruecksetzen",
-     "akteur": "gf",
-     "deckt": [
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:conf2",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_config",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_eigen_spec",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:event_log",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:kv_dateien_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:notifications",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:papierkorb",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:rechte_katalog",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:role_permissions",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:tagesbericht_netz_vorschlaege",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -47238,31 +47128,6 @@
      ]
     },
     {
-     "id": "2026-11-28|gf|veraltet|zusagenUmzug.zusagenFolgen#kontrolle",
-     "tor": "zusagenUmzug.zusagenFolgen",
-     "akteur": "gf",
-     "deckt": [
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:conf2",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog_stand",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:planungsfaelle",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:warueck",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_config",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_eigen_spec",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen_stand",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:event_log",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:kv_dateien_stand",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:notifications",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:papierkorb",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:rechte_katalog",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:role_permissions",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:tagesbericht_netz_vorschlaege",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:zwilling_fakten"
-     ]
-    },
-    {
      "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle",
      "tor": "fuhrparkAbzugTuer.abzugVorschlagen",
      "akteur": "kraftstoff",
@@ -49126,29 +48991,6 @@
       "lien:koordinationRepository.todoStatus>tabelle:role_permissions",
       "lien:koordinationRepository.todoStatus>tabelle:tagesbericht_netz_vorschlaege",
       "lien:koordinationRepository.todoStatus>tabelle:zwilling_fakten"
-     ]
-    },
-    {
-     "id": "2026-11-28|lohn|falscher-akteur|zusagenUmzug.antwortenZuruecksetzen#kontrolle",
-     "tor": "zusagenUmzug.antwortenZuruecksetzen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:conf2",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_config",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_eigen_spec",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:event_log",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:kv_dateien_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:notifications",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:papierkorb",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:rechte_katalog",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:role_permissions",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:tagesbericht_netz_vorschlaege",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -53955,31 +53797,6 @@
       "lien:zeitbefundNamenRepository.umhaengen>tabelle:role_permissions",
       "lien:zeitbefundNamenRepository.umhaengen>tabelle:tagesbericht_netz_vorschlaege",
       "lien:zeitbefundNamenRepository.umhaengen>tabelle:zwilling_fakten"
-     ]
-    },
-    {
-     "id": "2026-11-28|statistiker|falscher-akteur|zusagenUmzug.zusagenFolgen#kontrolle",
-     "tor": "zusagenUmzug.zusagenFolgen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:conf2",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog_stand",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:planungsfaelle",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:warueck",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_config",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_eigen_spec",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen_stand",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:event_log",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:kv_dateien_stand",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:notifications",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:papierkorb",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:rechte_katalog",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:role_permissions",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:tagesbericht_netz_vorschlaege",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -63266,41 +63083,7 @@
     "zeitbefundRepository.kastenNachPlanZuruecknehmen>tabelle:rechte_katalog",
     "zeitbefundRepository.kastenNachPlanZuruecknehmen>tabelle:role_permissions",
     "zeitbefundRepository.kastenNachPlanZuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
-    "zeitbefundRepository.kastenNachPlanZuruecknehmen>tabelle:zwilling_fakten",
-    "zusagenUmzug.antwortenZuruecksetzen>kv:state:conf2",
-    "zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog",
-    "zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog_stand",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_config",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_eigen_spec",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen_stand",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:event_log",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:kv_dateien_stand",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:notifications",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:papierkorb",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:rechte_katalog",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:role_permissions",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:tagesbericht_netz_vorschlaege",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:zwilling_fakten",
-    "zusagenUmzug.zusagenFolgen>kv:state:conf2",
-    "zusagenUmzug.zusagenFolgen>kv:state:eventlog",
-    "zusagenUmzug.zusagenFolgen>kv:state:eventlog_stand",
-    "zusagenUmzug.zusagenFolgen>kv:state:planungsfaelle",
-    "zusagenUmzug.zusagenFolgen>kv:state:warueck",
-    "zusagenUmzug.zusagenFolgen>tabelle:app_config",
-    "zusagenUmzug.zusagenFolgen>tabelle:app_state",
-    "zusagenUmzug.zusagenFolgen>tabelle:app_state_eigen_spec",
-    "zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen",
-    "zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen_stand",
-    "zusagenUmzug.zusagenFolgen>tabelle:event_log",
-    "zusagenUmzug.zusagenFolgen>tabelle:kv_dateien_stand",
-    "zusagenUmzug.zusagenFolgen>tabelle:notifications",
-    "zusagenUmzug.zusagenFolgen>tabelle:papierkorb",
-    "zusagenUmzug.zusagenFolgen>tabelle:rechte_katalog",
-    "zusagenUmzug.zusagenFolgen>tabelle:role_permissions",
-    "zusagenUmzug.zusagenFolgen>tabelle:tagesbericht_netz_vorschlaege",
-    "zusagenUmzug.zusagenFolgen>tabelle:zwilling_fakten"
+    "zeitbefundRepository.kastenNachPlanZuruecknehmen>tabelle:zwilling_fakten"
    ],
    "relit": []
   },
@@ -64157,6 +63940,29 @@
       "lien:verwaltungRepository.einsatzFreigabeZurueckziehen>tabelle:role_permissions",
       "lien:verwaltungRepository.einsatzFreigabeZurueckziehen>tabelle:tagesbericht_netz_vorschlaege",
       "lien:verwaltungRepository.einsatzFreigabeZurueckziehen>tabelle:zwilling_fakten"
+     ]
+    },
+    {
+     "id": "2026-11-29|einsatzleiter|ohne-grund|zusagenUmzug.antwortenZuruecksetzen#kontrolle",
+     "tor": "zusagenUmzug.antwortenZuruecksetzen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:conf2",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog_stand",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_config",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_eigen_spec",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen_stand",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:event_log",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:kv_dateien_stand",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:notifications",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:papierkorb",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:rechte_katalog",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:role_permissions",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:tagesbericht_netz_vorschlaege",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -65785,6 +65591,54 @@
       "lien:verwaltungRepository.einsatzFreigabeZurueckziehen>tabelle:role_permissions",
       "lien:verwaltungRepository.einsatzFreigabeZurueckziehen>tabelle:tagesbericht_netz_vorschlaege",
       "lien:verwaltungRepository.einsatzFreigabeZurueckziehen>tabelle:zwilling_fakten"
+     ]
+    },
+    {
+     "id": "2026-11-29|einsatzleiter|passage|zusagenUmzug.antwortenZuruecksetzen#kontrolle",
+     "tor": "zusagenUmzug.antwortenZuruecksetzen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:conf2",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog_stand",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_config",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_eigen_spec",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen_stand",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:event_log",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:kv_dateien_stand",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:notifications",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:papierkorb",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:rechte_katalog",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:role_permissions",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:tagesbericht_netz_vorschlaege",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:zwilling_fakten"
+     ]
+    },
+    {
+     "id": "2026-11-29|einsatzleiter|passage|zusagenUmzug.zusagenFolgen#kontrolle",
+     "tor": "zusagenUmzug.zusagenFolgen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:conf2",
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog",
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog_stand",
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:planungsfaelle",
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:warueck",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_config",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_eigen_spec",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen_stand",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:event_log",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:kv_dateien_stand",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:notifications",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:papierkorb",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:rechte_katalog",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:role_permissions",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:tagesbericht_netz_vorschlaege",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -68967,11 +68821,51 @@
      ]
     },
     {
-     "id": "2026-11-29|kraftstoff|falscher-akteur|fuhrparkPapierkorb.wiederherstellen#kontrolle",
-     "tor": "fuhrparkPapierkorb.wiederherstellen",
-     "akteur": "kraftstoff",
+     "id": "2026-11-29|gf|veraltet|zusagenUmzug.antwortenZuruecksetzen#kontrolle",
+     "tor": "zusagenUmzug.antwortenZuruecksetzen",
+     "akteur": "gf",
      "deckt": [
-      "lien:fuhrparkPapierkorb.wiederherstellen>kv:state:fuhrpark"
+      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:conf2",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog_stand",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_config",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_eigen_spec",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen_stand",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:event_log",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:kv_dateien_stand",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:notifications",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:papierkorb",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:rechte_katalog",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:role_permissions",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:tagesbericht_netz_vorschlaege",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:zwilling_fakten"
+     ]
+    },
+    {
+     "id": "2026-11-29|gf|veraltet|zusagenUmzug.zusagenFolgen#kontrolle",
+     "tor": "zusagenUmzug.zusagenFolgen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:conf2",
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog",
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog_stand",
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:planungsfaelle",
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:warueck",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_config",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_eigen_spec",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen_stand",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:event_log",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:kv_dateien_stand",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:notifications",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:papierkorb",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:rechte_katalog",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:role_permissions",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:tagesbericht_netz_vorschlaege",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -70174,6 +70068,29 @@
       "lien:rueckRepository.zuruecknehmen>tabelle:role_permissions",
       "lien:rueckRepository.zuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
       "lien:rueckRepository.zuruecknehmen>tabelle:zwilling_fakten"
+     ]
+    },
+    {
+     "id": "2026-11-29|lohn|falscher-akteur|zusagenUmzug.antwortenZuruecksetzen#kontrolle",
+     "tor": "zusagenUmzug.antwortenZuruecksetzen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:conf2",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog_stand",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_config",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_eigen_spec",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen_stand",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:event_log",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:kv_dateien_stand",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:notifications",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:papierkorb",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:rechte_katalog",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:role_permissions",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:tagesbericht_netz_vorschlaege",
+      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -72826,6 +72743,14 @@
      ]
     },
     {
+     "id": "2026-11-29|statistiker|falscher-akteur|fuhrparkPapierkorb.wiederherstellen#kontrolle",
+     "tor": "fuhrparkPapierkorb.wiederherstellen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:fuhrparkPapierkorb.wiederherstellen>kv:state:fuhrpark"
+     ]
+    },
+    {
      "id": "2026-11-29|statistiker|falscher-akteur|koordinationRepository.berichtAnlageNachreichen#kontrolle",
      "tor": "koordinationRepository.berichtAnlageNachreichen",
      "akteur": "statistiker",
@@ -72920,6 +72845,31 @@
       "lien:lnRepository.entfernen>tabelle:role_permissions",
       "lien:lnRepository.entfernen>tabelle:tagesbericht_netz_vorschlaege",
       "lien:lnRepository.entfernen>tabelle:zwilling_fakten"
+     ]
+    },
+    {
+     "id": "2026-11-29|statistiker|falscher-akteur|zusagenUmzug.zusagenFolgen#kontrolle",
+     "tor": "zusagenUmzug.zusagenFolgen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:conf2",
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog",
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog_stand",
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:planungsfaelle",
+      "lien:zusagenUmzug.zusagenFolgen>kv:state:warueck",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_config",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_eigen_spec",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen_stand",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:event_log",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:kv_dateien_stand",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:notifications",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:papierkorb",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:rechte_katalog",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:role_permissions",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:tagesbericht_netz_vorschlaege",
+      "lien:zusagenUmzug.zusagenFolgen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -137063,31 +137013,6 @@
      ]
     },
     {
-     "id": "2026-12-04|einsatzleiter|ohne-m2|zusagenUmzug.zusagenFolgen#kontrolle",
-     "tor": "zusagenUmzug.zusagenFolgen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:conf2",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:eventlog_stand",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:planungsfaelle",
-      "lien:zusagenUmzug.zusagenFolgen>kv:state:warueck",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_config",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_eigen_spec",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen_stand",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:event_log",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:kv_dateien_stand",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:notifications",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:papierkorb",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:rechte_katalog",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:role_permissions",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:tagesbericht_netz_vorschlaege",
-      "lien:zusagenUmzug.zusagenFolgen>tabelle:zwilling_fakten"
-     ]
-    },
-    {
      "id": "2026-12-04|einsatzleiter|recht-entzogen|nichtkonformitaetenRepository.erfassen#kontrolle",
      "tor": "nichtkonformitaetenRepository.erfassen",
      "akteur": "einsatzleiter",
@@ -138365,29 +138290,6 @@
       "lien:vorhersageRepository.festhalten>tabelle:role_permissions",
       "lien:vorhersageRepository.festhalten>tabelle:tagesbericht_netz_vorschlaege",
       "lien:vorhersageRepository.festhalten>tabelle:zwilling_fakten"
-     ]
-    },
-    {
-     "id": "2026-12-04|gf|ohne-m2|zusagenUmzug.antwortenZuruecksetzen#kontrolle",
-     "tor": "zusagenUmzug.antwortenZuruecksetzen",
-     "akteur": "gf",
-     "deckt": [
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:conf2",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_config",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_eigen_spec",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:event_log",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:kv_dateien_stand",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:notifications",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:papierkorb",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:rechte_katalog",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:role_permissions",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:tagesbericht_netz_vorschlaege",
-      "lien:zusagenUmzug.antwortenZuruecksetzen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -154149,41 +154051,7 @@
     "zeitbefundRepository.qualifizierungZuruecknehmen>tabelle:rechte_katalog",
     "zeitbefundRepository.qualifizierungZuruecknehmen>tabelle:role_permissions",
     "zeitbefundRepository.qualifizierungZuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
-    "zeitbefundRepository.qualifizierungZuruecknehmen>tabelle:zwilling_fakten",
-    "zusagenUmzug.antwortenZuruecksetzen>kv:state:conf2",
-    "zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog",
-    "zusagenUmzug.antwortenZuruecksetzen>kv:state:eventlog_stand",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_config",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_eigen_spec",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:app_state_ma_zellen_stand",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:event_log",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:kv_dateien_stand",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:notifications",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:papierkorb",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:rechte_katalog",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:role_permissions",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:tagesbericht_netz_vorschlaege",
-    "zusagenUmzug.antwortenZuruecksetzen>tabelle:zwilling_fakten",
-    "zusagenUmzug.zusagenFolgen>kv:state:conf2",
-    "zusagenUmzug.zusagenFolgen>kv:state:eventlog",
-    "zusagenUmzug.zusagenFolgen>kv:state:eventlog_stand",
-    "zusagenUmzug.zusagenFolgen>kv:state:planungsfaelle",
-    "zusagenUmzug.zusagenFolgen>kv:state:warueck",
-    "zusagenUmzug.zusagenFolgen>tabelle:app_config",
-    "zusagenUmzug.zusagenFolgen>tabelle:app_state",
-    "zusagenUmzug.zusagenFolgen>tabelle:app_state_eigen_spec",
-    "zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen",
-    "zusagenUmzug.zusagenFolgen>tabelle:app_state_ma_zellen_stand",
-    "zusagenUmzug.zusagenFolgen>tabelle:event_log",
-    "zusagenUmzug.zusagenFolgen>tabelle:kv_dateien_stand",
-    "zusagenUmzug.zusagenFolgen>tabelle:notifications",
-    "zusagenUmzug.zusagenFolgen>tabelle:papierkorb",
-    "zusagenUmzug.zusagenFolgen>tabelle:rechte_katalog",
-    "zusagenUmzug.zusagenFolgen>tabelle:role_permissions",
-    "zusagenUmzug.zusagenFolgen>tabelle:tagesbericht_netz_vorschlaege",
-    "zusagenUmzug.zusagenFolgen>tabelle:zwilling_fakten"
+    "zeitbefundRepository.qualifizierungZuruecknehmen>tabelle:zwilling_fakten"
    ],
    "relit": []
   },
@@ -230541,7 +230409,7 @@
    ],
    "orte": [
     "src/lib/storage.js:824",
-    "src/modules/material/repository.js:3250"
+    "src/modules/material/repository.js:3249"
    ],
    "liensDuMemeFait": [
     "backup.adminProtokolleLoeschen>kv:state:material",
