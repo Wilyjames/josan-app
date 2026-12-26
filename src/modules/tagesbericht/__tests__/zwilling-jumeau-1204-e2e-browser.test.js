@@ -93,7 +93,7 @@ describe("ZWILLING · bout en bout L + R + QV-2 (Leitung, 3 clés AN) — Chromi
       for (const sel of ["[data-cockpit='lernen']", "[data-cockpit='entlastung']", R]) { await ruhig(page); pruefen(fehler, `${name} ${sel} (Ruhe)`, await page.evaluate(messen, sel), breite); }
 
       // ① le délai de L (Baustelle vorbereiten · 1 : Frist 3 → médiane 5, 9 cas)
-      const fristZeile = page.locator("[data-lern-zeile='frist']", { hasText: "Baustelle vorbereiten" });
+      const fristZeile = page.locator("[data-lern-zeile='frist']", { hasText: "Baustelle vorbereiten · 1." });
       await page.evaluate(() => window.scrollTo(0, 0));
       await fristZeile.locator("[data-lern-geste='frist']").click();
       await page.waitForSelector("[data-lern-meldung='geoeffnet']");
@@ -138,7 +138,7 @@ describe("ZWILLING · bout en bout L + R + QV-2 (Leitung, 3 clés AN) — Chromi
 
       // ② l'escalade de L (Baustelle vorbereiten · 1 : Erinnerung → Vertretung → Leitung)
       await page.evaluate(() => window.scrollTo(0, 0));
-      await page.locator("[data-lern-zeile='eskalation']", { hasText: "Baustelle vorbereiten" }).locator("[data-lern-geste='eskalation']").click();
+      await page.locator("[data-lern-zeile='eskalation']", { hasText: "Baustelle vorbereiten · 1." }).locator("[data-lern-geste='eskalation']").click();
       await page.waitForSelector(`${R} [data-regel-kette]`);
       await sichtbar(page, R);
       vor = (await rufe(page)).length;

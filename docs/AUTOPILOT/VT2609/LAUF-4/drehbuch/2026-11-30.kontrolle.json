@@ -24550,8 +24550,9 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fuhrpark › Papierkorb › Wiederherstellen",
-     "anker": "fuhrpark-papierkorb-wiederherstellen"
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-papierkorb-wiederherstellen",
+     "ort": "Kfz-Kosten › Papierkorb › Wiederherstellen"
     }
    ],
    "kontrollen": [
@@ -24579,15 +24580,15 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Fuhrpark › Papierkorb › Wiederherstellen"
+    "spielbar": true
    },
    "text": "Fuhrpark, droit retiré dans la même session, tente fuhrparkPapierkorb.wiederherstellen : refus",
    "rezept": {
+    "schirm": "fzkosten",
     "anker": [
      "fuhrpark-papierkorb-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/Papierkorb1224.jsx:41 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkPapierkorb.wiederherstellen : ansicht « fuhrpark », chemin « Fuhrpark › Papierkorb › Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/Papierkorb1224.jsx:41 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkPapierkorb.wiederherstellen : ansicht « fzkosten », chemin « Kfz-Kosten › Papierkorb › Wiederherstellen »"
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
