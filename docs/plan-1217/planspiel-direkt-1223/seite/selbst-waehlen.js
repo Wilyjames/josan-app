@@ -22,7 +22,7 @@ const SELBST = (() => {
   const tafel = l => `<dl class="tgf" data-ws-folgen>${l.map(([a, b]) => `<div data-ws="${a.split(' ')[0]}"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
   function ergebnis(s, statt) {
     const u = urteil(s.id, st.p, statt), k = geld([s], st.p), offen = statt == null || statt === '' ? s.off : null, titel = `<h4>Deine Wahl: ${esc(NM(st.p))}</h4>`; if (u && u.grund) return titel + `<p>${u.grund}</p>`;
-    return titel + tafel([['Kann sie es', u ? wort(u) : 'Wird gerechnet …'], ['Stunden', !u ? 'Wird gerechnet …' : u.min ? `${stdM(u.min)} sind damit gedeckt` : `keine gedeckt${offen ? ', ' + stdM(offen) + ' bleiben offen' : ''}`], [NAECHSTE.an() ? 'Nächste Woche' : 'Diese Woche', woche(st.p, s)], ['Fahrt', TAEGLICH.fahrt(k)], ['Bett', TAEGLICH.bett(k)], ['Kosten', TAEGLICH.kosten(k)],
+    return titel + tafel([['Kann sie es', u ? wort(u) : 'Wird gerechnet …'], ['Stunden', !u ? 'Wird gerechnet …' : u.min ? `${stdM(u.min)} wären damit gedeckt` : `keine gedeckt${offen ? ', ' + stdM(offen) + ' blieben offen' : ''}`], [NAECHSTE.an() ? 'Nächste Woche' : 'Diese Woche', woche(st.p, s)], ['Fahrt', TAEGLICH.fahrt(k)], ['Bett', TAEGLICH.bett(k)], ['Kosten', TAEGLICH.kosten(k)],
       ['Jetzt zu tun', !u ? 'Einen Moment.' : u.da ? 'Nichts, sie ist schon eingeteilt.' : u.nein ? 'Eine andere Person wählen oder den Grund zuerst klären.' : u.allein ? 'Fragen, ob sie zusagt, dann eintragen.' : 'Noch eine Person oder das Fahrzeug dazu suchen.']]);
   }
   /* ---------- Das Feld ---------- */

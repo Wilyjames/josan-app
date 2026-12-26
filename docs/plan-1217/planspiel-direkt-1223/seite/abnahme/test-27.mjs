@@ -16,7 +16,7 @@ const inAnsicht = (T, i) => T.js(i => {
   if (i === 0) return z(/rettet (?:bis zu )?([\d.,]+ Std\.)/);
   if (i === 1) return z(/(\d+) Bedingung(?:en sind| ist) offen/);
   if (i === 2) return z(/([\d.]+) Vorg[äa]nge? h[äa]ng/);
-  if (i === 3) return z(/(\d+ Personen) könnten einspringen, (\d+ Fahrzeuge) würden wechseln\. ([\d.,]+ Std\.) bleiben offen/);
+  if (i === 3) return z(/(\d+ Personen) könnten einspringen, (\d+ Fahrzeuge) würden wechseln\. ([\d.,]+ Std\.) blieben offen/);
   if (i === 4) { const a = z(/(\d+) (?:Ausfälle reißen|Ausfall reißt) Schichten auf/), b = z(/(\d+) Ausfälle geprüft/); return a && b ? [a[0] + ' von ' + b[0]] : null; }
   if (i === 6) { const m = z(/Die Planempfehlung der Woche.*?([\d.]+,\d\d) €/); return m ? [Math.round(+m[0].replace(/\./g, '').replace(',', '.')).toLocaleString('de-DE') + ' €'] : null; }
   if (i === 7) return z(/(\d+ Personen) haben zuletzt/);
