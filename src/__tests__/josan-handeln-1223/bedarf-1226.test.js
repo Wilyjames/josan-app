@@ -13,4 +13,7 @@ it("eine echte Laufzeit, Leute, Tage, Autos und Fragen bleiben, was sie waren", 
   for (const s of ["Wir brauchen in Testdorf BÜ noch zwei Autos", "Wir brauchen in Testdorf BÜ noch zwei Wochen bis zum 30.12.", "Brauchen wir in Testdorf BÜ noch 10 Warnwesten?", "Alba Testmann braucht in Testdorf BÜ 2 Warnwesten", "Musterstadt braucht noch 5 Warnwesten"]) expect([s, bedarfSatz(s, T, ["Alba Testmann"])]).toEqual([s, null]);
   expect(bedarfOhneOrt("wir brauchen noch zwei Leute bis Mittwoch", T)).toBe(null); expect(sag("Testdorf BÜ braucht noch zehn Warnwesten", "material").id).toBe("ausgabe_geben");
 });
+it("ohne « noch » und ohne « bis » bleiben die älteren Karten : PSA bestellen, Verlust buchen", () => {
+  for (const s of ["Wir brauchen 5 neue Warnwesten", "In Musterstadt Gbf fehlt 1 Absperrgitter"]) expect(JSON.stringify(sag(s))).not.toContain("Lege den Bedarf"); for (const s of ["In Musterstadt Gbf fehlt 1 Absperrgitter", "Für Musterstadt Gbf brauchen wir einen Lieferschein"]) expect(sag(s, "material").satz).toBe(s);
+});
 it("gesprochene Daten ; was keines ist, bleibt", () => { expect(tagMonat("bis zum einunddreißigsten zwölften")).toBe("bis zum 31.12."); expect(tagMonat("dreißigster zwölfter")).toBe("30.12."); expect(tagMonat("am dritten ersten")).toBe("am 3.1."); expect(tagMonat("im zweiten dritten Anlauf")).toBe("im zweiten dritten Anlauf"); expect(tagMonat("am zwanzigsten")).toBe("am zwanzigsten"); });

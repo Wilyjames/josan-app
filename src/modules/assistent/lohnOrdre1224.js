@@ -17,11 +17,15 @@ function tagDanach(s, jetzt) {
 const erinnere = (iso, was) => `Erinnere mich am ${de(iso)} um 08:00 Uhr: ${was}`;
 const dannErinnern = (kopf, was, iso, mehr = []) => ({ antwort: { kopf, mehr, frage: "Soll ich dich daran erinnern, damit es nicht untergeht?", chips: [{ text: `Ja, am ${de(iso)} erinnern`, frage: erinnere(iso, was) }] } });
 
-const FAHRGELD = ({ s, jetzt }) => { if (!/\b(?:fahrgeld|fahrtgeld)\S*/iu.test(s)) return null; return dannErinnern("Fahrgeld führt die App nicht. Es gibt deshalb keinen Eintrag, den ich streichen oder setzen kann.", `Fahrgeld klären: ${s.replace(/[.!]+$/u, "")}`, berlinTagPlus(berlinTag(jetzt), 1), ["Wer bei wem mitgefahren ist, steht in der Fahrgemeinschaft."]); };
+/** Fahrgeld, Kilometergeld, Fahrtkosten einer Person (A4 26.12, mit A6) : die App hat dafür kein Feld und keinen Satz je Kilometer. Alles Gesagte bleibt im Merker und in der Aufgabe. */
+const FAHRGELD_WORT = /(?:^|[^\p{L}])(?:fahrgeld|fahrtgeld|kilometergeld|kilometerpauschale|fahrtkosten|fahrkosten)(?:zuschuss|tag\p{L}*)?(?!\p{L})/iu;
+const FAHRGELD = ({ s, p, jetzt }) => { if (!FAHRGELD_WORT.test(s) || (/fahrt?kosten/iu.test(s) && (!p || /unterkunft|hotel|vergleich|baustelle|projekt/iu.test(s)))) return null; const was = `Fahrgeld klären: ${s.replace(/[.!\s]+$/u, "")}`, r = dannErinnern("Fahrgeld führt die App nicht. Es gibt deshalb keinen Eintrag, den ich streichen oder setzen kann.", was, berlinTagPlus(berlinTag(jetzt), 1), ["Wer bei wem mitgefahren ist, steht in der Fahrgemeinschaft."]);
+  r.antwort.frage = "Wie soll es weitergehen, damit es nicht untergeht?"; r.antwort.chips.push({ text: "Aufgabe für die Lohnbuchhaltung", frage: `Weise der Lohnbuchhaltung eine Aufgabe zu: ${was}` }); return r; };
 /** Jede Regel : { s, p, jetzt, drole } → Satz, { antwort } oder null. */
 const REGELN = [
   // Ein eigener Merker : « Leg mir für den 30. eine Aufgabe an, die offenen Vorschüsse durchzugehen »
   ({ s, jetzt }) => { const m = /^(?:bitte\s+)?(?:leg|trag|mach|erstell|notier|schreib)\S*\s+mir\b(.*?)\b(?:aufgabe|erinnerung|notiz|todo|to-do|merker)\b(?:\s+an)?\s*[,:]?\s*(.+)$/iu.exec(s), tag = m && tagDanach(m[1], jetzt); if (!tag) return null; const was = txt(m[2]).replace(/^(?:an|ein)\s*[,:]\s*/iu, "").replace(/\bzu\s+(\p{Ll}+en)\s*[.!]*$/u, "$1").replace(/(\p{L}{2,})zu(\p{Ll}+en)\s*[.!]*$/u, "$1$2").replace(/[.!\s]+$/u, ""); return was.length > 3 ? erinnere(tag, was) : null; },
+  FAHRGELD,
   // Stundensatz : « cleo ab januar 18,50 », « erhöh linus auf 19 euro ab märz »
   ({ s, p }) => { if (!p || !/\bab\s/iu.test(s) || /\b(?:zulage|vorschuss|prozent|zuschlag|miete|preis|uhr|abschlag)\b|%/iu.test(s)) return null; const ab = /\bab\s+(?:dem\s+)?((?:sofort|morgen|nächste[nm]?\s+monat|\d{1,2}\.\d{1,2}\.(?:\d{4})?|\d{1,2}\.\s*\p{L}+|\p{L}+)(?:\s+20\d\d)?)/iu.exec(s), l = zahlen(s.replace(ab ? ab[0] : "", " ")).filter((n) => n >= 8 && n <= 100); if (!ab || l.length !== 1) return null; if (!/€|\beuro\b|,\d\d\b|\bstunden(?:satz|lohn)\b|\b(?:bekommt|kriegt|verdient|erhöh\S*)\b/iu.test(s) || /\b(?:std|stunden)\b/iu.test(s)) return null;
     return `Trag bei ${p} ab ${gross(ab[1])} ${euroGesagt(geld(l[0]), true)} Stundensatz ein`; },
@@ -42,13 +46,12 @@ const REGELN = [
   ({ s, p }) => (p && /\b(?:nacht|sonntags?|feiertags?|samstags?)-?(?:zulage|zuschlag)\b/iu.test(s) ? `Wie viel Prozent macht der ${gross((/\b(nacht|sonntag|feiertag|samstag)/iu.exec(s) || [])[1].toLowerCase())}szuschlag aus?`.replace("Nachts", "Nacht") : null),
   ({ s, p, jetzt }) => { if (!p || !/\bzulage\b/iu.test(s)) return null; const h = berlinTag(jetzt), [j, m] = h.split("-").map(Number), erster = m === 12 ? `${j + 1}-01-01` : `${j}-${pad(m + 1)}-01`; return dannErinnern("Eine eigene Zulage führt die App nicht. Sie gehört in den Stundensatz der Funktion dieser Person.", `Zulage bei ${p}: ${s.replace(/[.!]+$/u, "")}`, berlinTagPlus(erster, -1) > h ? berlinTagPlus(erster, -1) : berlinTagPlus(h, 1), [`Den Stundensatz trägst du so ein: Trag bei ${p} ab ${de(erster)} … € Stundensatz ein`, "Sätze je Funktion stehen unter „Stundenlöhne“."]); },
   ({ s, jetzt }) => { if (!/\b(?:weihnachtsgeld|urlaubsgeld|bonus|prämien?|einmalzahlung|sonderzahlung)\b/iu.test(s)) return null; const h = berlinTag(jetzt); return dannErinnern("Eine Einmalzahlung kann die App noch nicht in die Abrechnung nehmen. Melde sie bitte dem Steuerbüro.", `dem Steuerbüro melden: ${s.replace(/[.!]+$/u, "")}`, berlinTagPlus(h, 1), ["Die App rechnet Stunden, Zuschläge und Abzüge."]); },
-  FAHRGELD,
   ({ s, p, drole }) => { const m = drole === "lohn" && p && /\b((?:\p{L}+\s+)?(?:jacke|hose|schuhe|stiefel|helm|weste|handschuhe|warnweste|warnjacke|brille))\b(?:\s+(?:größe|gr\.?)\s*(\S+?))?(?=[\s.,!]|$)/iu.exec(s); return m && /\b(?:trag\S*|erfass\S*|gib|bekommen|eintragen|ausgegeben)\b/iu.test(s) ? `Frag das Material: ${p} hat bekommen: ${gross(m[1].replace(/^(?:neuen?|eine?n?)\s+/iu, ""))}${m[2] ? ` Größe ${m[2].toUpperCase()}` : ""}. Bitte die Ausgabe eintragen.` : null; },
 ];
 /** { satz } der Satz, wie der Auftrag ihn liest · { antwort } eine ehrliche Antwort mit Angebot · `null` : kein Auftrag des Lohns. */
 export function lohnOrdre(q, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   const roh = txt(q), drole = kontext && kontext.drole; if (!PROFILE.has(drole) || !roh || roh.length > 240 || FRAGT.test(roh)) return null; if (/^(?:schick|schreib|sag)\S*\b[^:]*:\s/iu.test(roh)) return null;
-  const s = hausFahrtKlar(roh, welt), { personen, mehrdeutig } = personenImSatz(s, maVon(welt)); if (mehrdeutig.length || personen.length > 1) { if (personen.length > 1 && /\bfahrgeld/iu.test(s)) return FAHRGELD({ s, jetzt }); return null; }
+  const s = hausFahrtKlar(roh, welt), { personen, mehrdeutig } = personenImSatz(s, maVon(welt)); if (mehrdeutig.length || personen.length > 1) { if (personen.length > 1 && FAHRGELD_WORT.test(s)) return FAHRGELD({ s, p: personen[0].name, jetzt }); return null; }
   const p = personen[0] ? personen[0].name : null; for (const f of REGELN) { const e = f({ s, p, jetzt, drole }); if (!e) continue; if (e.antwort) return e; return txt(e).toLowerCase() === roh.toLowerCase().replace(/[.!]+$/u, "") ? null : { satz: e }; }
   return (istStundenOrdre(s) || istLohnOrdre(s)) && s !== roh ? { satz: s } : null;
 }
