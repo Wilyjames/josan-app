@@ -8,6 +8,7 @@
 //  PUR. Passen zwei Personen, zwei Autos oder zwei Artikel, fragt Wily « Wen meinst du? » ; geraten wird nie. Der Faden des Schirms ist das einzige Gedächtnis.
 // ============================================================
 import { cases, eingesetzt, tagDerWoche, zeitText } from "../../lib/assistent/wissen/fragen/faden1224.js"; import { zeitLesen, teile } from "../../lib/assistent/wissen/fragen/erkennen.js";
+import { alleFolge } from "./voll1224/satzAlle1226.js"; import { abzugFolge } from "./voll1224/abzugMonat1226.js";
 import { monatWort } from "../../lib/assistent/wissen/fragen/werkzeug.js"; import { zahlWort } from "../../lib/assistent/namen1224.js"; import { kwVon } from "../../lib/hotfixLesbar1215.js";
 import { korrigiert } from "./korrektur1224.js"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js"; import { DROLE_LABEL } from "../../lib/roles.js"; import { euroGesagt } from "../../lib/format.js"; import { ortUndTag, sache } from "./gespraechSache1226.js"; import { bezug, bezugAuftrag } from "./gespraechBezug1226.js"; import { istStueck, stueck } from "./gespraechStueck1226.js"; import { fragt as fragtNach, tun } from "./gespraechTun1226.js";
 
@@ -351,6 +352,7 @@ export function gespraech(roh, { faden = [], welt = null, kontext = null, jetzt 
   const q0 = txt(roh).replace(/[?.!\s]+$/u, ""), q = alsNein(q0); if (q !== q0) roh = q; const fragt = /\?\s*$/u.test(txt(roh)); if (!q || q.length > 140 || q.split(/\s+/u).length > 16) return null; const f0 = L(faden).filter((x) => x && !x.briefing && !x.denkt), f = ohneLuecke(f0, q, fragt), x = f.at(-1); if (!x || (x.f && x.f.weiter)) return null;
   const drole = (kontext && kontext.drole) || null, z = { woerter: { personen: [], baustellen: [], haeuser: [], projekte: [], ...woerter }, jetzt, heute: berlinTag(jetzt), drole, kennt, antworte, karte, folgt: () => !!folgt && !!folgt(txt(roh)) }, k = q.replace(VORN, "").trim() || q;
   const alle = erbt(f.slice(-8).map((y) => lesen(y, z.woerter))), offen = x.befehl && x.stand === "offen" ? x : null, kart = f.map((y) => !!y.befehl).lastIndexOf(true), getan = !offen && kart >= f.length - 3 && kart >= 0 && f[kart].stand === "lauf" && f[kart].lauf && f[kart].lauf.ok && !f.slice(kart + 1).some((y) => TUN.test(satzVon(y))) ? f[kart] : null;
+  if (drole) { const ga = alleFolge(roh, x, { welt }) || abzugFolge(roh, x, { welt, jetzt }); if (ga) return ga; }   // S1 26.12 : « trag für alle 15 Euro ein, außer Hanno » nach « wem fehlt der Stundensatz » (voll1224/satzAlle1226.js)
   // ① die Karte, die noch auf ihr « Ja » wartet
   if (offen) {
     if (/^um\s+\S+\s+Uhr$/iu.test(q) && !BRIEFT.test(karteVon(offen))) { const t = tausch(karteVon(offen).replace(/[.!\s]+$/u, ""), q, z); if (t) return { satz: t, statt: offen }; }
