@@ -140,7 +140,7 @@ export default function MaAbweichungMelden({
         if (toast) toast(tt(r.refus.text || "Die Meldung wurde abgelehnt."), "warn");
         return;
       }
-      await qc.invalidateQueries({ queryKey: NK_QK });
+      qc.invalidateQueries({ queryKey: NK_QK });   // Z3 26.12 : gespeichert ist gespeichert ; im Funkloch hielt das Neuladen der Liste den Dialog 30 s offen
       // R3.3 (Inhaber, Etappe 2 point 5) : le meme fait etait deja signale —
       // la Meldung le complete, elle n est pas perdue.
       if (toast) toast(tt(wortOderWartet(r && r.art === "ergaenzt"

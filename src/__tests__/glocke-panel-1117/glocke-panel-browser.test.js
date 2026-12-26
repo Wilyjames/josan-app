@@ -8,8 +8,9 @@
 //   (1) une seule famille de boutons : ≥ 40 px, même hauteur sur une rangée, marge interne ≥ 12 px,
 //       UNE action principale par carte (scène : la kritisch de la capture) ;
 //   (2) aucun émoji dans un bouton ; « Erinnerung » et « 24 h » forment une commande groupée, alignée ;
-//   (4) toutes les cartes : même marge interne, bord gauche de 4 px, même écart.
-//  TÉMOIN (clé AUS, la prod d'aujourd'hui) : le panneau reste dans la barre, et il est recouvert à 390.
+//   (4) toutes les cartes : même marge, même écart ; la priorité se voit : bord gauche de 4 px au téléphone,
+//       point de couleur dès 768 (refonte du 23.12., ordre du Chef : une ligne, jamais une boîte par ligne).
+//  TÉMOIN (clé AUS) : le panneau reste dans la barre ; depuis le kleid premium, rien ne le recouvre non plus.
 //  Captures floutées (titres) si GLOCKE_CAPTURES est posé.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -68,8 +69,12 @@ async function capture(page, name) {
 function messen(sel) {
   const p = document.querySelector(sel); const r = p.getBoundingClientRect();
   let verdeckt = 0, punkte = 0;
+  // seit dem Premium-Kleid ist das Panel rund : ein Punkt außerhalb seiner Rundung gehört nicht zum Panel
+  const cr = getComputedStyle(p), rund = (n) => parseFloat(cr[`border${n}Radius`]) || 0;
+  const ausserhalb = (x, y) => [["TopLeft", r.left, r.top, 1, 1], ["TopRight", r.right, r.top, -1, 1], ["BottomLeft", r.left, r.bottom, 1, -1], ["BottomRight", r.right, r.bottom, -1, -1]]
+    .some(([n, ex, ey, sx, sy]) => { const q = rund(n), dx = q - (x - ex) * sx, dy = q - (y - ey) * sy; return dx > 0 && dy > 0 && Math.hypot(dx, dy) > q; });
   for (let y = Math.max(0, r.top) + 4; y < Math.min(innerHeight, r.bottom) - 2; y += 12)
-    for (let x = Math.max(0, r.left) + 4; x < Math.min(innerWidth, r.right) - 2; x += 24) { punkte++; const e = document.elementFromPoint(x, y); if (!e || !p.contains(e)) verdeckt++; }
+    for (let x = Math.max(0, r.left) + 4; x < Math.min(innerWidth, r.right) - 2; x += 24) { if (ausserhalb(x, y)) continue; punkte++; const e = document.elementFromPoint(x, y); if (!e || !p.contains(e)) verdeckt++; }
   const body = p.querySelector(".nc-body");
   const sichtbar = (e) => !!e.offsetParent;
   const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u;
@@ -80,7 +85,9 @@ function messen(sel) {
       return { text: b.textContent.trim(), h: q.height, mitte: q.top + q.height / 2, pl: parseFloat(bs.paddingLeft), bg: bs.backgroundColor, img: bs.backgroundImage, fg: bs.color,
         emoji: EMOJI.test(b.textContent), inGruppe: !!b.closest('.nc-aktionen > [role="group"]'), anker: b.getAttribute("data-anker") };
     });
-    return { pl: cs.paddingLeft, pr: cs.paddingRight, pt: cs.paddingTop, bl: cs.borderLeftWidth, mb: cs.marginBottom, knoepfe, hoch: !!c.querySelector('[data-testid="glocke.hochgeholt"]') };
+    const q = c.getBoundingClientRect(), punkt = c.querySelector(":scope > .nc-dot"), qp = punkt ? punkt.getBoundingClientRect() : null;
+    return { innenL: q.left + parseFloat(cs.paddingLeft) - r.left, innenR: r.right - q.right + parseFloat(cs.paddingRight), punkt: qp && qp.width >= 6 && qp.height >= 6 ? getComputedStyle(punkt).backgroundColor : null, prio: (c.className.match(/p-(\w+)/) || [])[1] || null,
+      pl: cs.paddingLeft, pr: cs.paddingRight, pt: cs.paddingTop, bl: cs.borderLeftWidth, mb: cs.marginBottom, knoepfe, hoch: !!c.querySelector('[data-testid="glocke.hochgeholt"]') };
   });
   return { verdeckt, punkte, oben: r.top, unten: r.bottom, vh: innerHeight, links: r.left, rechts: r.right, vw: innerWidth,
     portal: p.parentElement === document.body, imWrap: !!p.closest(".nbell-wrap"),
@@ -92,14 +99,14 @@ const zahlen = (s) => (String(s).match(/[\d.]+/g) || []).slice(0, 3).map(Number)
 const kontrast = (a, b) => { const x = lum(zahlen(a)), y = lum(zahlen(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 
 describe("TÉMOIN — clé AUS (la prod d'aujourd'hui), 390 px", () => {
-  it("le panneau reste dans la barre du haut, et quelque chose le recouvre", async () => {
+  it("le panneau reste dans la barre du haut, et rien ne le recouvre", async () => {
     const { ctx, page } = await seite(390, 844, "hell");
     try {
       await oeffnen(page);
       const m = await page.evaluate(messen, '[data-anker="schale-glocke-panel"]');
       expect(m.portal).toBe(false);
       expect(m.imWrap).toBe(true);
-      expect(m.verdeckt, "points du panneau recouverts").toBeGreaterThan(0);
+      expect(m.verdeckt, `rien ne recouvre le panneau (${m.verdeckt}/${m.punkte})`).toBe(0);
       expect(m.karten.flatMap((k) => k.knoepfe).some((b) => b.emoji), "émojis dans les boutons").toBe(true);
       await capture(page, "avant-390-hell");
     } finally { await ctx.close(); }
@@ -124,11 +131,20 @@ describe("clé EIN — le panneau neuf, dans l'app", () => {
       // (4)
       expect(m.karten.length).toBeGreaterThan(2);
       for (const k of m.karten) {
-        expect(k.bl).toBe("4px");
-        expect(parseFloat(k.pl)).toBeGreaterThanOrEqual(12);
-        expect(parseFloat(k.pr)).toBeGreaterThanOrEqual(12);
+        if (w < 768) {
+          expect(k.bl).toBe("4px");
+          expect(parseFloat(k.pl)).toBeGreaterThanOrEqual(12);
+          expect(parseFloat(k.pr)).toBeGreaterThanOrEqual(12);
+        } else {
+          expect(k.bl, "une ligne, pas une boîte").toBe("0px");
+          expect(k.innenL, "marge jusqu'au bord du panneau").toBeGreaterThanOrEqual(12);
+          expect(k.innenR, "marge jusqu'au bord du panneau").toBeGreaterThanOrEqual(12);
+          expect(k.punkt, "le point de priorité se voit").not.toMatch(/, 0\)$/);
+          expect(k.punkt).toBe(m.karten.find((x) => x.prio === k.prio).punkt);
+        }
         expect([k.pl, k.pr, k.pt, k.mb]).toEqual([m.karten[0].pl, m.karten[0].pr, m.karten[0].pt, m.karten[0].mb]);
       }
+      if (w >= 768) { const jePrio = new Map(m.karten.map((k) => [k.prio, k.punkt])); expect(new Set(jePrio.values()).size, "une couleur par priorité").toBe(jePrio.size); }
       // (1) (2)
       const alle = m.karten.flatMap((k) => k.knoepfe);
       expect(alle.length).toBeGreaterThan(0);

@@ -52,11 +52,13 @@ export const HINWEIS_GESTEN = Object.freeze([
   nur(BEHINDERUNG_GESTE, "projekte.ablauf.nachtragKreislauf", "projekte.mehrleistungAlsNachtrag", "Behinderung: Nachtrag prüfen", ["behinderungId", "projektId", "projektNr", "tag", "art"], darfNachtrag, "Ob eine Behinderung ein Nachtrag wird, entscheidet nur ein Mensch"),
 ]);
 
+/** Wen ein Aushang erreicht : dieselben Quellen wie MsgsView → SchwarzesBrett (auch für die Karte « Aushang », aushang1226.js). */
+export const aushangQuellen = (stamm, dispoProfile) => ({ mitarbeiter: stamm.mitarbeiter, droles: ["master", ...DROLE_ORDER], istSakra: (m) => istSakra(m && m.funktion), dispoProfile, nurBesetzteRollen: schalterAn(NUR_BESETZTE_ROLLEN_SCHALTER) === true });
 /** Die Aushänge und wer sie noch nicht bestätigt hat, frisch gelesen (auch für die Erinnerung nach dem Ja, alleTueren1225.js). */
 export async function aushangLeser() {
   const [store, lesungen, stamm, dispoProfile] = await Promise.all([gelesen("state:anschlaege", { items: [] }), gelesen("state:anschlag_lesungen", {}), gelesen(STAMMDATEN_KEY, null), gelesen("state:dispoprofiles", {})]);
   if (!stamm || !Array.isArray(stamm.mitarbeiter)) throw new Error("Stammdaten nicht gelesen");
-  const quellen = { mitarbeiter: stamm.mitarbeiter, droles: ["master", ...DROLE_ORDER], istSakra: (m) => istSakra(m && m.funktion), dispoProfile, nurBesetzteRollen: schalterAn(NUR_BESETZTE_ROLLEN_SCHALTER) === true };   // comme MsgsView → SchwarzesBrett
+  const quellen = aushangQuellen(stamm, dispoProfile);
   return alleAnschlaege(store).map((a) => ({ a, offen: offeneLeser(a, lesungen, quellen) }));
 }
 async function aushaengeOffen() {

@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:562"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:566"
    },
    "schritte": [
     {
@@ -11668,7 +11668,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse de Wily portant un geste",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:347"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:348"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1023"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1027"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:777"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:781"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:798"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:802"
    },
    "schritte": [
     {
@@ -28294,7 +28294,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Ausgabe-Prozess öffnen | Rückgabe-Prozess öffnen | Ablehnen & korrigieren » — src/modules/material/components/MaterialVorschlaege.jsx:111",
-    "beleg": "src/modules/material/repository.js:2956",
+    "beleg": "src/modules/material/repository.js:2957",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28302,13 +28302,13 @@
      "geste": "material.vorschlagEntscheiden",
      "profil": "material",
      "ecran": "MaterialVorschlaege",
-     "beleg": "src/modules/material/repository.js:2956"
+     "beleg": "src/modules/material/repository.js:2957"
     },
     {
      "geste": "material.bewegungBuchen",
      "profil": "material",
      "ecran": "MaterialAktionSheet | MaterialBaustellen",
-     "beleg": "src/modules/material/repository.js:2920"
+     "beleg": "src/modules/material/repository.js:2921"
     }
    ],
    "endSignal": {
@@ -28336,7 +28336,7 @@
    "ereignis": {
     "art": "signal",
     "was": "geste:verwaltung.mitarbeiterEntfernt — src/modules/verwaltung/repository.js:1227",
-    "beleg": "src/modules/material/repository.js:2987",
+    "beleg": "src/modules/material/repository.js:2988",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28344,12 +28344,12 @@
      "geste": "material.mitarbeiterEntfernt",
      "profil": "verwaltung",
      "ecran": "cascade verwaltung",
-     "beleg": "src/modules/material/repository.js:2987"
+     "beleg": "src/modules/material/repository.js:2988"
     }
    ],
    "endSignal": {
     "was": "glocke material_offen_nach_austritt",
-    "beleg": "src/modules/material/repository.js:2883",
+    "beleg": "src/modules/material/repository.js:2884",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -28447,7 +28447,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/legacy/App.jsx:15548",
-    "beleg": "src/modules/material/repository.js:2917",
+    "beleg": "src/modules/material/repository.js:2918",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28455,19 +28455,19 @@
      "geste": "material.inventarSpeichern",
      "profil": "material",
      "ecran": "MaterialView",
-     "beleg": "src/modules/material/repository.js:2917"
+     "beleg": "src/modules/material/repository.js:2918"
     },
     {
      "geste": "material.verbrauchsartSetzen",
      "profil": "material",
      "ecran": "MaterialVerbrauchsart",
-     "beleg": "src/modules/material/repository.js:2938"
+     "beleg": "src/modules/material/repository.js:2939"
     },
     {
      "geste": "material.inventarLoeschen",
      "profil": "material",
      "ecran": "MaterialView",
-     "beleg": "src/modules/material/repository.js:2919"
+     "beleg": "src/modules/material/repository.js:2920"
     }
    ],
    "endSignal": {
@@ -28496,7 +28496,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Zur Prüfung senden » — src/modules/material/components/MaterialMaBereich.jsx:597",
-    "beleg": "src/modules/material/repository.js:2958",
+    "beleg": "src/modules/material/repository.js:2959",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28504,12 +28504,12 @@
      "geste": "material.rueckgabeEinreichen",
      "profil": "mitarbeiter",
      "ecran": "MaMaterialSheet",
-     "beleg": "src/modules/material/repository.js:2958"
+     "beleg": "src/modules/material/repository.js:2959"
     }
    ],
    "endSignal": {
     "was": "glocke material_rueckgabe_pruefung",
-    "beleg": "src/modules/material/repository.js:1922",
+    "beleg": "src/modules/material/repository.js:1923",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -28536,7 +28536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Mitnehmen » — src/modules/material/components/MaterialMaBereich.jsx:585",
-    "beleg": "src/modules/material/repository.js:2920",
+    "beleg": "src/modules/material/repository.js:2921",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28544,7 +28544,7 @@
      "geste": "material.mitnehmen",
      "profil": "mitarbeiter",
      "ecran": "MaMaterialSheet",
-     "beleg": "src/modules/material/repository.js:2920"
+     "beleg": "src/modules/material/repository.js:2921"
     }
    ],
    "endSignal": {
@@ -28572,7 +28572,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Alles annehmen » — src/modules/material/components/MaterialMaBereich.jsx:349",
-    "beleg": "src/modules/material/repository.js:2942",
+    "beleg": "src/modules/material/repository.js:2943",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28580,7 +28580,7 @@
      "geste": "material.uebergabeBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "MaterialMaBereich",
-     "beleg": "src/modules/material/repository.js:2942"
+     "beleg": "src/modules/material/repository.js:2943"
     }
    ],
    "endSignal": {
@@ -28609,7 +28609,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/modules/material/mieteGesten.js:77",
-    "beleg": "src/modules/material/repository.js:3389",
+    "beleg": "src/modules/material/repository.js:3390",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28617,30 +28617,30 @@
      "geste": "material.mieteSpeichern",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3389"
+     "beleg": "src/modules/material/repository.js:3390"
     },
     {
      "geste": "material.mieteRueckgabeBestaetigen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3451"
+     "beleg": "src/modules/material/repository.js:3452"
     },
     {
      "geste": "material.mieteArchivieren",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3518"
+     "beleg": "src/modules/material/repository.js:3519"
     },
     {
      "geste": "material.mieteWiederherstellen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3538"
+     "beleg": "src/modules/material/repository.js:3539"
     }
    ],
    "endSignal": {
     "was": "verlauf material_miete_wiederhergestellt",
-    "beleg": "src/modules/material/repository.js:3550",
+    "beleg": "src/modules/material/repository.js:3551",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -28697,7 +28697,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:672",
-    "beleg": "src/modules/material/repository.js:2989",
+    "beleg": "src/modules/material/repository.js:2990",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28705,24 +28705,24 @@
      "geste": "material.rueckgabeEntscheiden",
      "profil": "material",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2989"
+     "beleg": "src/modules/material/repository.js:2990"
     },
     {
      "geste": "material.rueckgabeNeuEntscheiden",
      "profil": "material",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2967"
+     "beleg": "src/modules/material/repository.js:2968"
     },
     {
      "geste": "material.defektErledigen",
      "profil": "material",
      "ecran": "(aucun écran)",
-     "beleg": "src/modules/material/repository.js:3179"
+     "beleg": "src/modules/material/repository.js:3180"
     }
    ],
    "endSignal": {
     "was": "verlauf material_defekt_erledigt",
-    "beleg": "src/modules/material/repository.js:3221",
+    "beleg": "src/modules/material/repository.js:3222",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -28747,7 +28747,7 @@
    "ereignis": {
     "art": "system",
     "was": "start — src/legacy/App.jsx:1472",
-    "beleg": "src/modules/material/repository.js:3020",
+    "beleg": "src/modules/material/repository.js:3021",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28755,7 +28755,7 @@
      "geste": "material.demoSaeen",
      "profil": "system",
      "ecran": "App (démo)",
-     "beleg": "src/modules/material/repository.js:3020"
+     "beleg": "src/modules/material/repository.js:3021"
     },
     {
      "geste": "material.bsQrErgaenzen",
@@ -28794,7 +28794,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:767",
-    "beleg": "src/modules/material/repository.js:2978",
+    "beleg": "src/modules/material/repository.js:2979",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28802,12 +28802,12 @@
      "geste": "material.annahmeKorrigieren",
      "profil": "material",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2978"
+     "beleg": "src/modules/material/repository.js:2979"
     }
    ],
    "endSignal": {
     "was": "glocke material_uebergabe_*",
-    "beleg": "src/modules/material/repository.js:2473",
+    "beleg": "src/modules/material/repository.js:2474",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -28832,7 +28832,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:572",
-    "beleg": "src/modules/material/repository.js:2940",
+    "beleg": "src/modules/material/repository.js:2941",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28840,7 +28840,7 @@
      "geste": "material.bewegungenLeeren",
      "profil": "chefin",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2940"
+     "beleg": "src/modules/material/repository.js:2941"
     }
    ],
    "endSignal": {
@@ -28868,7 +28868,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Verbrauch bestätigen » — src/legacy/App.jsx:15810",
-    "beleg": "src/modules/material/repository.js:2926",
+    "beleg": "src/modules/material/repository.js:2927",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28876,19 +28876,19 @@
      "geste": "material.verbrauchBuchen",
      "profil": "material",
      "ecran": "MaterialLageVerbrauch",
-     "beleg": "src/modules/material/repository.js:2926"
+     "beleg": "src/modules/material/repository.js:2927"
     },
     {
      "geste": "material.verbrauchZuruecknehmen",
      "profil": "material",
      "ecran": "MaterialLageVerbrauch",
-     "beleg": "src/modules/material/repository.js:2927"
+     "beleg": "src/modules/material/repository.js:2928"
     },
     {
      "geste": "material.nichtErhaltenZuruecknehmen",
      "profil": "material",
      "ecran": "(aucun écran)",
-     "beleg": "src/modules/material/repository.js:2934"
+     "beleg": "src/modules/material/repository.js:2935"
     }
    ],
    "endSignal": {
@@ -28914,7 +28914,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Ablehnen » — src/modules/material/components/VerlustMelden.jsx:152",
-    "beleg": "src/modules/material/repository.js:2981",
+    "beleg": "src/modules/material/repository.js:2982",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28922,24 +28922,24 @@
      "geste": "material.verlustMaEntscheiden",
      "profil": "material",
      "ecran": "VerlustMaBuero",
-     "beleg": "src/modules/material/repository.js:2981"
+     "beleg": "src/modules/material/repository.js:2982"
     },
     {
      "geste": "material.verlustFeststellen",
      "profil": "material",
      "ecran": "VerlustBlatt",
-     "beleg": "src/modules/material/repository.js:2983"
+     "beleg": "src/modules/material/repository.js:2984"
     },
     {
      "geste": "material.verlustNachtraeglichStornieren",
      "profil": "material",
      "ecran": "VerlustBlatt",
-     "beleg": "src/modules/material/repository.js:2984"
+     "beleg": "src/modules/material/repository.js:2985"
     }
    ],
    "endSignal": {
     "was": "verlauf material_verlust_storniert",
-    "beleg": "src/modules/material/repository.js:2745",
+    "beleg": "src/modules/material/repository.js:2746",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],

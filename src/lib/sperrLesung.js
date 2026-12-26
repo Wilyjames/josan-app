@@ -17,7 +17,7 @@
 //     écrit refuse (`sperreUnbekanntFehler`) — jamais une mise en file.
 //  Bancs : src/__tests__/k3-sperre/sperre-failclosed.test.js
 // ============================================================
-import { sGet, frischGelesen } from "./storage.js"; import { leseFehlerFuer } from "./leseFehler.js"; import { schalterAn } from "../data/backendFlag.js";
+import { sGet, frischGelesen } from "./storage.js"; import * as speicher from "./storage.js"; import { leseFehlerFuer } from "./leseFehler.js"; import { schalterAn } from "../data/backendFlag.js";
 
 // P1 P27 (train 41, couloir LE-a, 14.11.2026) — interrupteur read_from["lohn:sperre_failclosed"], AUS par défaut.
 // AUS : chaque porte lit son verrou comme avant (le repli `{}` ouvre) ; EIN : la règle ci-dessus.
@@ -29,12 +29,15 @@ export const SPERRE_UNBEKANNT_TEXT = "Sperrstand nicht lesbar — die Änderung 
 
 const offline = () => { try { return typeof navigator !== "undefined" && navigator.onLine === false; } catch { return false; } };
 
+/** Z3 26.12 (netz:nicht_warten_1226) : le tunnel, où le téléphone se croit en ligne, vaut « hors ligne », si l'appareil a une copie datée du verrou. */
+const stumm = (key) => { try { return speicher.netzStummMitKopie(key) === true; } catch { return false; } };
+
 /** Après un `sGet(key)` : peut-on se fier à ce qu'il a rendu pour OUVRIR le verrou ? */
 export function sperrSicher(key, { streng = false } = {}) {
   let frisch;
   try { frisch = !!frischGelesen(key); } catch { frisch = true; }   // doublure de banc sans `frischGelesen` : le comportement d avant
   try { if (leseFehlerFuer(key)) frisch = false; } catch { /* doublure sans leseFehler */ }   // P27 : la même certitude que H3 (abschluss/monatUnlesbar.js#monatSicherGelesen)
-  return frisch || (!streng && offline());
+  return frisch || (!streng && (offline() || stumm(key)));
 }
 
 /** Lit une clé de verrou ; `sicher` dit si l'on peut s'y fier pour OUVRIR. */

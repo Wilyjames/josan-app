@@ -15,7 +15,7 @@
 //  lecture est tombée). Les écrivains de fond de la Fahrgemeinschaft gardent
 //  leur option `{ hintergrund }` (fahrgemeinschaft/repository.js:54).
 // ============================================================
-import { frischGelesen } from "../../lib/storage.js"; import { monatUngelesenAn, standFehlt, UNGELESEN_SATZ } from "../../lib/monatUngelesen1224.js";
+import { frischGelesen } from "../../lib/storage.js"; import * as speicher from "../../lib/storage.js"; import { monatUngelesenAn, standFehlt, UNGELESEN_SATZ } from "../../lib/monatUngelesen1224.js";
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { berlinTag } from "../../lib/dates.js";
 
@@ -33,7 +33,7 @@ export function monatSicherGelesen() {
 // qu'une fois terminé) et la lecture a rendu une réponse (la dernière valeur connue dit « pas clos ») →
 // le mois n'est pas « illisible » : le constat part en file comme toute saisie hors ligne. Mois passé, ou
 // lecture tombée appareil EN LIGNE : décision (b) inchangée.
-const geraetOffline = () => { try { return typeof navigator !== "undefined" && navigator.onLine === false; } catch { return false; } };
+const geraetOffline = () => { try { if (typeof navigator !== "undefined" && navigator.onLine === false) return true; } catch { return false; } try { return speicher.netzStummJetzt() === true; } catch { return false; } };   // Z3 26.12 : der Tunnel zählt wie « kein Netz » (netz:nicht_warten_1226)
 
 /** Vrai quand un mois « pas sûrement lu » peut quand même passer pour ouvert : mois en cours, appareil hors ligne. */
 export function laufenderMonatOffline(monat, { gelesen = true, heute = berlinTag(new Date()) } = {}) {

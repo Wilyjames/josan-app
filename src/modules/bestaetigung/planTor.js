@@ -31,7 +31,7 @@ import { weekEinsaetze, schnappschuss, normFeld } from "../../lib/woche.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { sKey, alleSchichtenVon } from "./logic.js";
 import { tt } from "../../i18n.js";
-import { sGetStand, sGet } from "../../lib/storage.js";
+import { sGetStand, sGet, gesteFrist } from "../../lib/storage.js";
 import { planTorAn } from "./planTorSchalter.js";
 
 export const PLAN_GEAENDERT_TEXT = "Der Plan wurde geändert — bitte neu ansehen";
@@ -74,13 +74,13 @@ async function planWocheFrisch(tag) {
   return await planungRepository.readWeek(tag, { basis: false });
 }
 export async function planWocheLesen(tag) {
-  let uhr = null;
+  const frist = gesteFrist(PLAN_TOR_FRIST_MS);   // Z3 26.12 : schwaches Netz, und wer die App schließt, wartet nicht (netz:nicht_warten_1226)
   try {
     return await Promise.race([
       planWocheFrisch(tag).catch(() => undefined),
-      new Promise((r) => { uhr = setTimeout(() => r(undefined), PLAN_TOR_FRIST_MS); }),
+      frist.p.then(() => undefined),
     ]);
-  } catch { return undefined; } finally { if (uhr) clearTimeout(uhr); }
+  } catch { return undefined; } finally { frist.aus(); }
 }
 
 // HF 29.11 — LE RÉGIME DE LA COPIE. La Dispo change une Schicht après l'envoi sans

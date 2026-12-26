@@ -685,12 +685,14 @@
 {"schluessel":"lnunterschrift","satz":null,"kopf":"Den Leistungsnachweis unterschreibt der Kunde oder seine Aufsicht auf der Baustelle.","statt":"Wer das an dem Tag ist, steht nicht in deinem Plan. Frag den Sakra."},
 {"schluessel":"stundenpdf","satz":null,"kopf":"Eine Datei oder einen Ausdruck deiner Stunden mache ich hier nicht.","statt":"Du siehst deine Stunden im Bereich „Stunden“. Einen Stundennachweis auf Papier oder als PDF bekommst du vom Büro."},
 {"schluessel":"fremdnachweis","satz":null,"kopf":"Die Nachweise und Scheine von Kollegen siehst du hier nicht, nur deine eigenen.","statt":"Ohne gültigen Schein arbeitet niemand am Gleis. Sag es dem Sakra, bevor ihr anfangt."},
+{"schluessel":"tankstelle","satz":null,"kopf":"Welche Tankstellen deine Tankkarte nehmen, steht nicht in der App.","statt":"Der Fuhrpark kann es dir sagen."},
+{"schluessel":"buchpflicht","satz":null,"kopf":"Wann genau ein Eintrag im Bautagebuch Pflicht ist, steht nicht in der App.","statt":"Fällt eine Schicht aus, schreib den Grund kurz auf. Das hilft später bei Fragen des Kunden."},
 {"schluessel":"sperrzeit","satz":null,"kopf":"Welche Strecke wie lange gesperrt ist, steht nicht in deinem Plan.","statt":"Verlass dich nur auf die Sicherungsaufsicht vor Ort. Ins Gleis geht ihr erst, wenn sie es freigibt."},
 {"schluessel":"zweitschluessel","satz":null,"kopf":"Wo der Zweitschlüssel eines Fahrzeugs liegt, führt die App nicht.","statt":"Wer das Fahrzeug gerade hat, sage ich dir."},
 {"schluessel":"weitesterweg","satz":null,"kopf":"Wer den weitesten Weg zur Baustelle hat, rechnet die App nicht aus.","statt":"Wer wo eingeteilt ist und wer in welcher Unterkunft wohnt, sage ich dir."},
 {"schluessel":"kundenwunsch","satz":null,"kopf":"Wie viele Leute ein Kunde später haben will, führt die App nicht als eigenes Feld.","statt":"Welche Posten im Plan stehen und ob sie besetzt sind, sage ich dir."},
 {"schluessel":"kundenbesuch","satz":null,"kopf":"Ob jemand vom Kunden auf der Baustelle war, führt die App nicht als eigenes Feld.","statt":"Notizen, Abweichungen und den Ansprechpartner einer Baustelle sage ich dir."},
-{"schluessel":"schulungskosten","satz":null,"kopf":"Was alle Schulungen im Jahr zusammen kosten, rechne ich nicht aus.","statt":"Gebuchte Kosten stehen in der Statistik bei den Kosten unter „Ausbildung“, je Monat."},
+{"schluessel":"schulungskosten","satz":null,"kopf":"Was Schulungen zusammen kosten: Die Summe ist nicht berechnet.","statt":"Gebuchte Kosten stehen in der Statistik bei den Kosten unter „Ausbildung“, je Monat."},
 {"schluessel":"ohnenachweis","satz":null,"kopf":"Eine feste Anweisung für diesen Fall steht nicht in der App.","statt":"Ruf die Einsatzleitung an, bevor die Person arbeitet. Wem ein Nachweis fehlt, sage ich dir. Frag mich: „Welche Nachweise laufen demnächst ab?“"},
 {"schluessel":"zufriedenheit","satz":null,"kopf":"Zufriedenheit und Stimmung misst die App nicht.","statt":"Reklamationen und offene Anträge sage ich dir."}
 ]
