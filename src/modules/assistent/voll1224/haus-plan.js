@@ -3,8 +3,8 @@
 import { urteil, ANTWORT_FEHLT } from "../../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../../lib/antwortSpur.js";
 import { spurenAnlegen, spurVon, zeileVon, zeilenBilden, SPUREN } from "../../../lib/schichtSpuren.js"; import { tagGeplant } from "../../../lib/tagMarken.js";
 import { anzeigeTag, berlinTag, dayDate, isoDay, monthKey, monthLabel } from "../../../lib/dates.js"; import { uhrzeitAus } from "../../../lib/assistent/lesehilfe.js";
-import { planRueckgabeVorbereiten } from "../../../lib/assistent/planZurueck.js"; import { personenImSatz, wocheFinden } from "../handelnEmpfaenger.js";
-import { txt, klein, nein, maVon, kwIm, kwVon, TAGWORT, orteImSatz, tagLesen, ohneOrte } from "../handelnBueroHilfe.js"; import { kurz, leuteIm, fremdesWort } from "./haus-hilfe.js";
+import { planRueckgabeVorbereiten } from "../../../lib/assistent/planZurueck.js"; import { personenImSatz, teamAmTag, wocheFinden } from "../handelnEmpfaenger.js"; import { istGruppe, jeder } from "./alleJe1226.js";
+import { txt, klein, nein, maVon, kwIm, kwVon, TAGWORT, orteIm, orteImSatz, tagLesen, ohneOrte } from "../handelnBueroHilfe.js"; import { kurz, leuteIm, fremdesWort } from "./haus-hilfe.js";
 
 export const PL_TUER = Object.freeze({ SCHICHT: "planSchichtAnlegen", LETZTES: "planLetztesZurueck" });
 const NICHT = "Der Plan ist nicht gelesen. Es wird nichts geändert."; const GEAENDERT = "Im Plan wurde inzwischen etwas geändert. Es wird nichts überschrieben. Frag bitte noch einmal.";
@@ -126,11 +126,11 @@ const nurEiner = (s, welt) => !/\?\s*$/u.test(s) && !ANDERS.test(s) && ((p) => p
 const zielIn = (s, welt) => { const t = [...s.matchAll(NACH)].at(-1); return t ? orteImSatz(s.slice(t.index + t[0].length), welt) : []; };
 const BSP_RAUS = "Zum Beispiel: Nimm Max Muster morgen aus dem Plan", BSP_NACH = "Zum Beispiel: Verschiebe Max Muster morgen nach Hanau";
 const rausLesen = (was) => async (o) => {
-  const data = (o.welt || {}).data || {}, weeks = data.weeks; if (!Array.isArray(weeks)) return { halt: NICHT }; const { personen, mehrdeutig } = personenImSatz(ohneOrte(o.satz, o.welt), maVon(o.welt)); if (!personen.length) return { halt: `Mehrere Personen heißen ${mehrdeutig[0]}. Bitte Vor- und Nachnamen nennen.` };
+  const data = (o.welt || {}).data || {}, weeks = data.weeks; if (!Array.isArray(weeks)) return { halt: NICHT }; const { personen, mehrdeutig } = o.nur ? { personen: [o.nur.person], mehrdeutig: [] } : personenImSatz(ohneOrte(o.satz, o.welt), maVon(o.welt)); if (!personen.length) return { halt: `Mehrere Personen heißen ${mehrdeutig[0]}. Bitte Vor- und Nachnamen nennen.` };
   const name = personen[0].name, zeilen = [["Person", name]], t = new RegExp(`(?:^|[^\\p{L}\\d.])(${TAGWORT})(?=[\\s,;:.!]|$)`, "iu").exec(o.satz), iso = t ? tagLesen(t[1], o.jetzt) : null; if (!iso) return { halt: `An welchem Tag? ${was === "raus" ? BSP_RAUS : BSP_NACH}`, zeilen };
   zeilen.push(["Wann", anzeigeTag(iso)]); const ziele = was === "versetze" ? zielIn(o.satz, o.welt) : [], hier = was === "raus" ? orteImSatz(o.satz, o.welt) : []; if (was === "versetze" && ziele.length !== 1) return { halt: `Auf welche Baustelle? Schreib den Namen bitte so wie im Plan. ${BSP_NACH}`, zeilen };
   const [{ rausVorbereiten }, { planSchichtVorbereiten, zeileNeuAn, wocheMitZeile }, { darfEingeplantWerden, personDerZelle }] = await Promise.all([import("../../../lib/assistent/planRaus1224.js"), import("../../../lib/assistent/planTuer.js"), import("../../einsatzsteuerung/logic.js")]);
-  const args = { was, person: name, iso, ort: hier.length === 1 ? hier[0] : null, ziel: ziele[0] || null, zeit: { iso } }; let darf = null;
+  const args = { was, person: name, iso, ort: o.nur && o.nur.ort ? o.nur.ort : hier.length === 1 ? hier[0] : null, ziel: ziele[0] || null, zeit: { iso } }; let darf = null;
   if (was === "versetze") { const ctx = o.welt && typeof o.welt.ctxFuer === "function" ? o.welt.ctxFuer(new Date(`${iso}T12:00:00`)) : null, k = ctx && ctx.tuerKontext; if (!k) return { halt: "Die Unterlagen für die Prüfung sind noch nicht gelesen. Es wird nichts geändert. Frag gleich noch einmal.", zeilen };
     darf = (n, dd, funktion, zweitfunktion = "") => darfEingeplantWerden(personDerZelle(data.stammdaten, { gemeldet: n }).ma, { datum: dd, funktion, name: n, zweitfunktion }, k); }
   const r = rausVorbereiten({ weeks, args, stammdaten: data.stammdaten, darf, einplanen: planSchichtVorbereiten, jetzt: o.jetzt, zeileNeu: zeileNeuAn() }); if (!r.ok) return { halt: /[.!?]$/u.test(r.refus.text) ? r.refus.text : `Nicht möglich, wegen: ${r.refus.text}`, zeilen };
@@ -140,10 +140,14 @@ const rausLesen = (was) => async (o) => {
     schritt: { porte: "planSchreiben", args: { ...args, ...(neu ? { funktion: neu.funktion } : {}) }, text: neu ? `${name} am ${anzeigeTag(iso)} von ${weg.baustelle} nach ${neu.baustelle} versetzen` : `${name} am ${anzeigeTag(iso)} aus dem Plan nehmen (${weg.baustelle})` } };
 };
 
+/** « Nimm alle am Freitag in Hanau aus dem Plan, außer Hanno » (S1 26.12, alleJe1226.js) : jede Schicht dieses Tages, eine nach der anderen. */
+const rausWer = async (o, g, da) => { const t = new RegExp(`(?:^|[^\\p{L}\\d.])(${TAGWORT})(?=[\\s,;:.!]|$)`, "iu").exec(o.satz), iso = t ? tagLesen(t[1], o.jetzt) : null; if (!iso) return { halt: `An welchem Tag? ${BSP_RAUS}` }; const orte = orteImSatz(o.satz, o.welt), hier = orte.length ? orte : orteIm(o.welt);
+  return da.flatMap((person) => { const l = hier.filter((ort) => (teamAmTag(o.welt, ort, iso) || []).some((p) => (p.maId ? p.maId === person.maId : klein(p.name) === klein(person.name)))); return l.length ? l.map((ort) => ({ person, ort })) : g.leute ? [{ person }] : []; }); };
+const rausJe = jeder(rausLesen("raus"), { wer: rausWer, mitOrt: true, je: /^Baustelle$/u, keiner: "An diesem Tag ist niemand davon eingeplant." });
 const MIT_SCHICHT = /^(?:bitte\s+)?(?:lege?|stelle?|füge?|trage?|mache?)\s(?:.*\s)?(?:eine|die|noch\s+eine|zusätzliche|weitere)\s+(?:\p{L}+\s+)?(?:nacht|früh|spät|tag)schicht(?=[\s,.!]|$)/iu;
 export const PL_GESTEN = Object.freeze([
   { id: "pl_versetze", titel: "Person im Plan versetzen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: VERSETZE, passt: (s, welt) => nurEiner(s, welt) && !/\s(?:raus|heraus|aus|ein|weg)\s*[.!]*$/iu.test(s) && zielIn(s, welt).length === 1, lesen: rausLesen("versetze") },
-  { id: "pl_raus", titel: "Person aus dem Plan nehmen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: RAUS, passt: (s, welt) => !/\b(?:vorschuss|vorschüsse|abzug|abzüge|auslagen?|spesen|zulagen?|stundens[aä]tz\w*|fahrgeld\w*|lohn|gehalt|bonus|prämie|konto|büro\S*|zugang|zugriff|account|login|rollen?|rechte?|schreibrecht\S*)(?![\p{L}])/iu.test(s) && nurEiner(s.replace(/[.!\s]+$/u, ""), welt), lesen: rausLesen("raus") },
+  { id: "pl_raus", titel: "Person aus dem Plan nehmen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: RAUS, passt: (s, welt) => !/\b(?:vorschuss|vorschüsse|abzug|abzüge|auslagen?|spesen|zulagen?|stundens[aä]tz\w*|fahrgeld\w*|lohn|gehalt|bonus|prämie|konto|büro\S*|zugang|zugriff|account|login|rollen?|rechte?|schreibrecht\S*)(?![\p{L}])/iu.test(s) && (nurEiner(s.replace(/[.!\s]+$/u, ""), welt) || (!/\?\s*$/u.test(s) && !ANDERS.test(s) && new RegExp(TAGWORT, "iu").test(s) && istGruppe(s, welt))), lesen: rausJe },
   { id: "pl_schicht", titel: "Schicht auf derselben Zeile anlegen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: MIT_SCHICHT, passt: (s, welt) => { const p = personenImSatz(s, maVon(welt)); return !/\?\s*$/u.test(s) && !p.personen.length && !p.mehrdeutig.length; }, lesen: schichtLesen },
   { id: "pl_letztes", titel: "Letzten Eintrag im Plan zurücknehmen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: /^(?:bitte\s+)?(?:nimm|mache?|ziehe?)\s+(?:bitte\s+)?(?:den|die|das|deinen|deine)\s+letzten?\s+(?:plan-?\s?)?(?:vorschlag|einplanung|planung|eintrag|änderung|tausch|planvorschlag|planänderung)(?:\s+(?:im|aus\s+dem|vom)\s+(?:wochen)?plan)?\s+(?:wieder\s+)?(?:zurück|rückgängig)\s*[.!]*$/iu, lesen: letztesLesen },
 ]);

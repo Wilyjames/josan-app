@@ -1,6 +1,6 @@
 // JOSAN HANDELN 12 (24.12.2026) — « Trag die fehlenden Stundensätze ein. » : Josan nomme qui n'a pas de taux ; avec une personne, un montant et une date,
 // la version datée passe par la porte de l'écran « Stundenlöhne » (lohnRepository.konditionenSetzen), qui refuse un mois clos.
-import { txt, maVon, sdVon, nein, stand, tagLesen, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { gruppeIm, jeder } from "./alleJe1226.js"; import { txt, maVon, sdVon, nein, stand, tagLesen, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { eine, euro, betragIm, monatWort, monatText, tagVoll, tagWort, kurz, wer } from "./geldHilfe.js";
 import { berlinTag } from "../../../lib/dates.js"; import { alleLesen, fuerAlle, fuerAlleOhne } from "./satzAlle1226.js";
 
@@ -39,6 +39,8 @@ const lage = async (q, maId, ab) => {
   return { s, v, spaeter, stempel: fingerabdruck(s, v) };
 };
 
+/** « Setz Max und Erika auf 15 Euro ab Januar » (S1 26.12, alleJe1226.js) ; « alle » liest satzAlle1226.js. */
+const satzMehrere = jeder((o) => satzLesen(o), { lesen: { saetze: () => saetze() }, je: /^(?:Bisher an diesem Tag|Neuer Stundensatz)$/u, leer: [[/gilt an diesem Tag schon/u, "Hat diesen Betrag schon"]] }), satzJe = (o) => { const g = o.fest || o.nur ? null : gruppeIm(o.satz, o.welt); return g && g.leute && !g.einer ? satzMehrere(o) : satzLesen(o); };
 async function satzLesen(o) {
   const { darfLohnsaetzePflegen } = await import("../../../lib/lohnsaetze.js"); if (!darfLohnsaetzePflegen(o.kontext.drole)) return { halt: "Stundensätze trägt nur ein, wer die Löhne pflegt. Dein Profil darf das nicht." };
   const q = await (o.lesen.saetze ? o.lesen.saetze() : saetze()); if (!q) return { halt: NICHT }; const heute = berlinTag(o.jetzt);
@@ -62,7 +64,7 @@ async function satzLesen(o) {
 }
 
 export const LOHN_GESTEN = Object.freeze([
-  { id: "stundensatz", titel: "Stundensatz eintragen", auftrag: "aufgabe-zuweisen", ansichten: ["loehne"], recht: ["lohn"], re: RE, passt: (s) => LOHNWORT.test(s) || (/^(?:bitte\s+)?trage?\s+(?:bei|für)\s/iu.test(s) && /\bab\s/iu.test(s)), lesen: satzLesen },
+  { id: "stundensatz", titel: "Stundensatz eintragen", auftrag: "aufgabe-zuweisen", ansichten: ["loehne"], recht: ["lohn"], re: RE, passt: (s) => LOHNWORT.test(s) || (/^(?:bitte\s+)?trage?\s+(?:bei|für)\s/iu.test(s) && /\bab\s/iu.test(s)), lesen: satzJe },
 ]);
 
 const repo = async () => (await import("../../lohn/repository.js")).lohnRepository;

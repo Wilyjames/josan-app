@@ -8,7 +8,7 @@
 //  Un nom qui désigne deux personnes n'est pas choisi : il est dit. Une source pas lue n'est pas « personne » : elle est dite, et rien ne
 //  part. Un groupe ne se lit que par qui a l'écran correspondant dans son menu (droits d'aujourd'hui, `ansichtenVon`).
 // ============================================================
-import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { kontoHandelnAn, laufIdNeu } from "./handelnKonto.js";
+import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { ausserIm } from "./voll1224/ausser1226.js"; import { kontoHandelnAn, laufIdNeu } from "./handelnKonto.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 import { ansichtenVon, darfSchreiben } from "../../lib/roles.js";
 import { isoWeek, isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
@@ -186,9 +186,10 @@ export function empfaengerBefehl(befehl, satz, { welt = null, jetzt = new Date()
   const id = befehl.auftrag.id;
   if (id === "plan-schreiben") return planBefehl(befehl, satz, welt, jetzt);
   if ((id !== "nachricht-senden" && id !== "erinnern") || ICH.test(txt(satz))) return befehl;
-  const art = gruppeAusSatz(satz, befehl.lesart) || GRUPPE.PERSONEN;
-  const text = nachrichtText(satz);
-  return { ...befehl, gruppe: { art, satz: txt(satz), text }, wartetAufJa: true, blockiert: true,
+  const ohne = ausserIm(satz, leuteVon(welt)), ganz = ohne ? ohne.rest : satz;   // S1 26.12 : « Schreib allen außer Hanno: … » : alle, und er bekommt nichts
+  const art = gruppeAusSatz(ganz, befehl.lesart) || GRUPPE.PERSONEN;
+  const text = nachrichtText(ganz);
+  return { ...befehl, gruppe: { art, satz: txt(ganz), text, ...(ohne ? { ausser: ohne.namen, mehrdeutig: ohne.mehrdeutig } : {}) }, wartetAufJa: true, blockiert: true,
     ...(ANSICHT[art] && art !== GRUPPE.TEAM ? { schirm: ANSICHT[art] } : null),
     entwurf: { art: "nachfassen", zeilen: text ? [["Text", text]] : [] }, pruefungen: [{ ...offen("Empfänger werden gelesen …"), laeuft: true }] };
 }
@@ -250,6 +251,11 @@ async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = nul
     leute = r.personen; mehr.push(...r.mehrdeutig);
     if (!leute.length && !mehr.length && txt(l.person)) leute = [{ name: txt(l.person), maId: "" }];
   }
+  if (g.ausser) {
+    if (g.mehrdeutig.length) return halt(`Mehrere Personen heißen so: ${g.mehrdeutig.join(", ")}. Wen soll ich auslassen? Nenn bitte den ganzen Namen.`, zeilen);
+    if (g.art === GRUPPE.PERSONEN) return halt("An wen soll die Nachricht gehen? Nenn mir bitte die Personen.", [...zeilen, ["Nicht dabei", g.ausser.join(", ")]]);
+    leute = leute.filter((p) => !g.ausser.some((n) => klein(n) === klein(p.name))); if (!leute.length) return halt("Dann bleibt niemand übrig.", [...zeilen, ["Nicht dabei", g.ausser.join(", ")]]);
+  }
   // Une personne, une nouvelle ; sans adresse sûre, elle est nommée et ne reçoit rien.
   const da = new Map(); const ohne = [];
   for (const p of leute) {
@@ -275,7 +281,7 @@ async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = nul
   if (vermerken && ziel.length) schritte.push({ porte: ERINNERT_TUER, args: { woche: woche.tag, namen: ziel.map((p) => p.name) }, text: "Die Erinnerung bei den Bestätigungen vermerken" });
   return {
     ...befehl, blockiert: pruefungen.some((p) => p.stand === "verweigert"),
-    entwurf: { art: "nachfassen", zeilen: [...zeilen, [ziel.length === 1 ? "An" : `An (${ziel.length})`, ziel.map((p) => p.name).join(", ")], ["Text", text]] },
+    entwurf: { art: "nachfassen", zeilen: [...zeilen, [ziel.length === 1 ? "An" : `An (${ziel.length})`, ziel.map((p) => p.name).join(", ")], ...(g.ausser ? [["Nicht dabei", g.ausser.join(", ")]] : []), ["Text", text]] },
     pruefungen: [...autonomie, ...pruefungen],
     auftrag: { ...befehl.auftrag, stufe: STUFE.AUSFUEHREN, schritte,
       vorschau: [ziel.length === 1 ? `Eine Nachricht an ${ziel[0].name} senden` : `Je eine Nachricht an ${ziel.length} Personen senden`,
