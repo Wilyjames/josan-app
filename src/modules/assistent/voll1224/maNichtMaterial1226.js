@@ -10,4 +10,6 @@ const ANDERES = w("faden|überblick|orientierung|sammelplatz|treffpunkt|knopf|bu
 const FEHLT_WAS = w("fehlt\\s+(?:noch\\s+|mir\\s+|da\\s+)*(?:was|etwas|irgendwas|irgendetwas)|was\\s+fehlt");
 export const keinMaterialSatz = (q) => ANDERES.test(q) || (FEHLT_WAS.test(q) && istFrage(q));
 /** « nichts zu melden » sagt man kurz ; eine Frage, ein langer Satz oder « nicht gefunden » ist es nicht. */
-export const nichtNichts = (q) => istFrage(q) || w("(?:nicht|nich|net|ned|nit)\\s+(?:gefunden|gfunden)|find\\p{L}*").test(q) || (q.split(/\s+/u).length > 9 && !w("(?:nichts|nix|nüscht|nischt|nüt)\\s+(?:\\S+\\s+){0,2}(?:meld\\p{L}*|passiert|los|vorgefallen)|alles\\s+(?:gut|ok|okay|klar|ruhig|bestens|in\\s+ordnung)").test(q));
+/** « ein Warnhorn gefunden » ist kein Verlust : daraus wird keine Karte « Material verloren ». */
+const WIEDER_DA = (q) => w("gefunden|gfunden").test(q) && !w("(?:nicht|nich|net|ned|nit)\\s+(?:gefunden|gfunden)").test(q);
+export const nichtNichts = (q) => !WIEDER_DA(q) && (istFrage(q) || w("(?:nicht|nich|net|ned|nit)\\s+(?:gefunden|gfunden)|find\\p{L}*").test(q) || (q.split(/\s+/u).length > 9 && !w("(?:nichts|nix|nüscht|nischt|nüt)\\s+(?:\\S+\\s+){0,2}(?:meld\\p{L}*|passiert|los|vorgefallen)|alles\\s+(?:gut|ok|okay|klar|ruhig|bestens|in\\s+ordnung)").test(q)));
