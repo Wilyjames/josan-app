@@ -6,7 +6,7 @@
 //  montiert (App.jsx, `Dispo`), also meldet sich nie eine Mitarbeiter-Sitzung. Sie hört auf
 //  `dispoteam:oeffnen` (Leiste der Kommunikation-Zentrale, Glocke).
 // ============================================================
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js"; import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import { dispoIch } from "../../chat/logic.js";
@@ -67,7 +67,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
   // 06.11 (Relecture m5) : die Pastille zählt nur, was das Fenster auch zeigt (Kollegen des Verzeichnisses).
   const zu = useCallback(() => setOffen(null), []);
   // 06.11 · Gruppe « Dispo » : gelesen beim Aufbau, wenn der Tab zurückkommt, und bei jedem Signal im Kanal.
-  const gruppe = useDispoGruppe();
+  const gruppe = useDispoGruppe(); useTabellenRuf(/^dispo_gruppe_(nachrichten|reaktionen|vermerke|erledigt|profil)$/, () => { gruppeLaden(); }, !!email);
   useEffect(() => {
     if (!email || istTestkonto(email)) return undefined;
     gruppeLaden({ email, id: ich.kontoId, name: ichName }, dispoProfiles);

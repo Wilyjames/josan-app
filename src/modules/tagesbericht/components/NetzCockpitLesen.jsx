@@ -9,7 +9,7 @@
 //  fonctions ; illisible : les noms lisibles des ids). Une autre erreur (55000 clé serveur éteinte, réseau) : « nicht
 //  gelesen », jamais « en ordre ». Rien n'est écrit. Styles : classes existantes (tb-ablauf…) et jetons du thème.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { istFehler, tagesberichtRepository } from "../repository.js"; import { stammFuerNetzLesen } from "../netzLesenStamm.js";   // fix:netz_lesen_ohne_stamm_1213 (Z1, 13.12)
 import { cockpitAlleRepository, cockpitTeilSicht, COCKPIT_ALLE_TEXT as T } from "../cockpitAlle.js";
@@ -49,7 +49,7 @@ export default function NetzCockpitLesen({ meineOffen = null, repo = cockpitAlle
   // undefined : pas encore lu (rien n'est montré) ; "verboten" : 42501 (Büro sans fonction : rien) ; null : illisible ; sinon la réponse
   const [roh, setRoh] = useState(() => (start && "teil" in start ? start.teil : undefined));
   const [funktionen, setFunktionen] = useState(() => (start && Array.isArray(start.funktionen) ? start.funktionen : []));
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^netz_|^tagesbericht_(netz|funktion|personen)/); useEffect(() => {
     if (start) return undefined;
     let lebt = true;
     const lesen = (f) => Promise.resolve().then(f).catch(() => ({ fehler: "x", code: null }));
@@ -59,7 +59,7 @@ export default function NetzCockpitLesen({ meineOffen = null, repo = cockpitAlle
       setRoh(istFehler(c) ? (String(c.code || "") === "42501" ? "verboten" : null) : c);
     });
     return () => { lebt = false; };
-  }, [repo, stamm, start]);
+  }, [repo, stamm, start, tabRunde]);
 
   if (roh === undefined || roh === "verboten") return null;
   const sicht = cockpitTeilSicht(roh, { funktionen, meineOffen });

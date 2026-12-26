@@ -57,6 +57,14 @@ export const KOMM_BLOECKE_1225 = Object.freeze([
     "    if (!chatFrageStellen({ text: weiterQuelle(m.roh) || m.text, von: m.name || (kollege && kollege.name) || \"\", am: m.ts || null, vorher, chat: (zeile && zeile.titel) || \"\", ...(chat === FIX.alle || (chat.startsWith(\"g:\") && !nurBuero(gOffen && gOffen.id === chat.slice(2) ? gOffen.mitglieder : null, gruppe0.mitglieder)) ? { mitarbeiter: \"\" } : {}), senden: darf ? async (t) => { await anZiel(chat, t); await Promise.all([gruppeLaden(), alleLaden(), gLaden()].map((x) => Promise.resolve(x).catch(() => null))); if (chat.startsWith(\"g:\")) await gOeffnen(chat.slice(2)).catch(() => null); return true; } : null }) && toast) toast(tt(\"Wily ist gerade nicht geladen. Versuch es gleich noch einmal.\"), \"warn\");",
     "  };"),
     ""]),
+  // 26.12 (echtzeit:tabellen_1226, AUS : rien) : ce qui change ailleurs dans Team est relu tout de suite
+  Object.freeze([zeilen(
+    "  /* 26.12.2026 (echtzeit:tabellen_1226) : was ein anderes Gerät schreibt, steht hier sofort ; nur der Teil, der sich geändert hat */ useTabellenRuf(/^(team_|dispo_|ma_chat_|alle_kanal_|smart_relais$)/, (n) => {",
+    "    const hat = (m) => [...n].some((x) => m.test(x)) || !n.size, faeden = new Set([...(hat(/^team_alle_/) ? [FADEN.alle] : []), ...(hat(/^team_gruppen/) ? [FADEN.gruppen, ...(gId ? [FADEN.gruppe(gId)] : [])] : [])]); if (faeden.size) nachlesen(faeden);",
+    "    if (hat(/^team_reaktionen$/)) alleReaktLaden(); if (hat(/^dispo_chat_angeheftet$/)) anheftLaden(); if (hat(/^ma_chat_umfrage/)) uLaden(); if (hat(/^ma_chat_termin/)) { termLaden(); setDmTN((x) => x + 1); }",
+    "    if (hat(/^(alle_kanal|dispo_gruppe)_profil$|^team_anzeigename$/)) setProfilTakt((x) => x + 1); if (hat(/^team_anforderung|^smart_relais$/)) anforderungenRepository.lesen().then((d) => { if (d) setAnfLesung(d); }, () => {}); if (hat(/^team_eingaenge$/)) Promise.resolve(teamServer.eingaengeLesen()).then((r) => { if (Array.isArray(r)) setEingaenge(r); }, () => {});",
+    "  });"),
+    ""]),
   // « Weiterleiten » passe par ce même envoi : hier il l'écrivait sur place
   Object.freeze([zeilen(
     "        await anZiel(zid, t);"),
@@ -72,6 +80,7 @@ export const KOMM_BLOECKE_1225 = Object.freeze([
 ]);
 
 export const KOMM_1225 = Object.freeze([
+  Object.freeze([" import { useTabellenRuf } from \"../../../lib/useTabellenRunde.js\";", ""]),   // echtzeit:tabellen_1226
   // la photo et le document dans un groupe
   Object.freeze(["gruppeInhalt, gruppeInfo", "gruppeInfo"]),
   Object.freeze(["{m.anhang && !m.zurueckgezogen && <TeamAnhang ort={m.anhang.ort} id={m.id} a={m.anhang} toast={toast} />}", ""]),

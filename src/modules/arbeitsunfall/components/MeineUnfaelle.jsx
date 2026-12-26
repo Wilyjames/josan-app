@@ -4,7 +4,7 @@
 //  EIGENEN Meldungen gibt es (arbeitsunfaelle_eigene) — hier nur gelesen : wann, wo, gemeldet oder schon bearbeitet.
 //  Nichts Medizinisches (Hergang, Körperteil), nur auf Tippen geöffnet. Nicht lesbar = das wird gesagt, keine leere Liste.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { arbeitsunfallRepository } from "../repository.js";
 import { wannText } from "../logic.js";
@@ -18,12 +18,12 @@ export const fehlerArt = (e) => (e && e.vorab ? "konto" : true);
 export default function MeineUnfaelle({ lesen = arbeitsunfallRepository.eigene, start = null, startFehler = false }) {
   const [liste, setListe] = useState(start);
   const [fehler, setFehler] = useState(startFehler);
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^arbeitsunfaelle$/); useEffect(() => {
     if (start) return undefined;
     let weg = false;
     Promise.resolve().then(lesen).then((l) => { if (!weg) setListe(Array.isArray(l) ? l : []); }, (e) => { if (!weg) setFehler(fehlerArt(e)); });
     return () => { weg = true; };
-  }, [lesen, start]);
+  }, [lesen, start, tabRunde]);
   // 26.12.2026 : ein Büro-Konto in der App des Mitarbeiters. Sagt der Server « nein » (keine eigene Akte, oder die Tür 20261226010000 fehlt noch), steht das hier, bevor jemand das Blatt ausfüllt ; sagt er « ja », steht nichts.
   if (fehler === "konto") return <p className="mx-sd-warn sm" data-anker="arbeitsunfall.konto-ohne-meldung">{tt(KONTO_TEXT)}</p>;
   if (fehler) return <p className="mx-info" data-anker="arbeitsunfall.eigene-fehler"><span>{tt("Deine früheren Unfallmeldungen sind gerade nicht lesbar.")}</span></p>;
