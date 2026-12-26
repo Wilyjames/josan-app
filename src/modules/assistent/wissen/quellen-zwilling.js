@@ -109,7 +109,8 @@ export const QUELLEN = {
   zwillingKetten: sicher(async (ctx) => {
     if (!darf(ctx, "lage")) return null;
     const { kettenRepository } = await import("../../../lib/ketten/repository.js");
-    const r = await kettenRepository.liste();
+    const { ketteKlarAn } = await import("../../../lib/ketten/ketteKlar1226.js");   // SMART · KETTE 26.12 : avec les conditions, comme la carte ; sans elles, tout ce qui attend serait « nicht gelesen »
+    const r = await (ketteKlarAn() ? kettenRepository.listeMitBedingungen() : kettenRepository.liste());
     return Array.isArray(r) ? r : null;
   }),
   /** Bilanz : les photos de la file par semaine (state:smart-bilanz), pour les profils qui lisent la Bilanz. */

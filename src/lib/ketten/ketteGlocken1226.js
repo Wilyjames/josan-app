@@ -73,3 +73,26 @@ export async function ketteJaRaeumen(kette, d) {
     await notificationsRepository.zurueckziehenAlle(schreibRollen(d.bereich, schreibRechteAktuell()).filter(istProfil).map((r) => jaGlockeId(kette.id, d.bereich, r)));
   } catch (e) { console.warn("[kette] Freigabe-Glocke nicht geräumt", e); }
 }
+
+/** La cloche du remplaçant garde sa chaîne et qui l'a ouverte : `ref` ne passe pas le serveur, `ziel` oui. Un Mitarbeiter ne lit pas les chaînes ; sans cela, sa réponse ne saurait pas où aller. */
+export const ketteImZiel = (kette) => (ketteKlarAn() && kette && txt(kette.id) ? { kette: txt(kette.id), ...(istProfil(txt(kette.eroeffnetRolle)) ? { vonRolle: txt(kette.eroeffnetRolle) } : {}) } : {});
+
+/**
+ *  ③ L'ERSATZ A RÉPONDU. L'Einsatzleitung l'apprend déjà par « … hat zugesagt » (même numéro que toute réponse) : rien de plus chez elle.
+ *  Quand un AUTRE profil a ouvert la chaîne (Teamleiter, Chefin), il n'apprenait rien. Et la cloche « bitte bestätigen » restait chez le remplaçant après sa réponse : elle part.
+ *  @param paare [{ maId, ziel: { weekTag, block, tag } }]  @returns nombre de profils prévenus. Une cloche ratée ne défait jamais la réponse.
+ */
+export async function ersatzAntwortMelden(paare, { name = "", status = "" } = {}) {
+  if (!ketteKlarAn() || !status) return 0;
+  try {
+    const { notificationsRepository } = await import("../../modules/notifications/repository.js");
+    const l = (await notificationsRepository.meldungenVomTyp(["schicht_bestaetigung"])) || [], gleich = (n, p) => { const z = n.ziel || {}, y = p.ziel || {}; return n.an === `ma:${txt(p.maId)}` && !!txt(z.kette) && txt(z.weekTag) === txt(y.weekTag) && Number(z.block) === Number(y.block) && Number(z.tag) === Number(y.tag); };
+    const mein = l.filter((n) => n && (paare || []).some((p) => p && txt(p.maId) && p.ziel && gleich(n, p))); if (!mein.length) return 0;
+    const wer = txt(name) || "Der Ersatz", was = { bestaetigt: "hat zugesagt", abgelehnt: "hat abgesagt" }[status] || "ist noch unsicher";
+    const aus = mein.filter((n) => istProfil(n.ziel.vonRolle) && n.ziel.vonRolle !== "einsatzleiter").map((n) => ({ id: `kette:${n.ziel.kette}:ersatz-antwort:${n.ziel.vonRolle}`, an: `dispo:${n.ziel.vonRolle}`, typ: "zuweisung_status", prioritaet: status === "bestaetigt" ? "info" : "wichtig",
+      titel: `Ersatz: ${wer} ${was}`, text: status === "bestaetigt" ? "Die Kette geht weiter." : status === "abgelehnt" ? "Die Kette braucht einen anderen Ersatz." : "Die Kette wartet noch auf die Zusage.", ziel: { view: "lage" } }));
+    if (aus.length) await notificationsRepository.sendeAlle(aus);
+    await notificationsRepository.zurueckziehenAlle(mein.map((n) => n.id));
+    return aus.length;
+  } catch (e) { console.warn("[kette] Antwort des Ersatzes nicht gemeldet", e); return 0; }
+}
