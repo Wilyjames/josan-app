@@ -145,3 +145,13 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - Un montant dit par la personne passe par `euroGesagt` (lib/format.js), jamais `${x} Euro`.
 - Non joué : profils-1111/verw-c-sondes.rouge (demande SONDES_DIST).
 - Attend une main humaine : Funktionscode 275 de Mühlberg.
+
+## 26.12., nuit, sur le train 59
+- **aadbef041fc** (c4/restes-zug56-1225). Construction bonne (566 fichiers), registres et lecture à jour.
+- Essais du 56, partie 3 : 5 152 fichiers joués, tous verts après réparation. La liste en comptait 5 545 ; 393 sont hors série par le réglage de vitest (PGlite, navigateur). `src/modules/material` joué aussi, vert. Joués sur la tête du 56, pas rejoués en entier sur le 59.
+- « LV fast verbraucht » partait deux fois : ce gardien n'avait pas de porte (waechterTor), et la mémoire d'envoi ne se remplit qu'à la réponse. Il a sa porte ; dans `notifications/repository.js`, un avis identique déjà en route n'est plus renvoyé. Vaut pour tous les avis de fond.
+- Une adresse inconnue se demande une fois (`src/lib/adresseEinmal1225.js`) et reste sept jours sur l'appareil, sous son empreinte. Un refus du service n'est jamais « inconnue » : il attend 30 s, puis le double, au plus 15 min.
+- Un montant dit par la personne passe par `euroGesagt` : 28 phrases neuves accordées.
+- `katalog-bauen.mjs` exclut maintenant les mêmes fichiers « lohn* » que son essai.
+- Non joué : profils-1111/verw-c-sondes.rouge (demande SONDES_DIST).
+- Attend une main humaine : Funktionscode 275 de Mühlberg.
