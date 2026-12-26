@@ -63,7 +63,7 @@ function Person({ l, woche, setzen, offen, umschalten, darf }) {
 function MangelZeile({ mangel }) {
   if (!mangel || mangel.summe == null) return null;
   if (!mangel.summe) return <p className="wid-m" data-gut="">{tt("Alle Schichten besetzbar")}</p>;
-  return <p className="wid-m"><b>{mangel.summe === 1 ? tt("Es fehlt 1 Person") : `${tt("Es fehlen")} ${mangel.summe} ${tt("Personen")}`}</b>{(mangel.jeFunktion || []).map((f) => ` · ${f.anzahl} ${f.funktion}`).join("")}</p>;
+  return <p className="wid-m"><b>{mangel.summe} {tt(mangel.summe === 1 ? "Schicht ohne Person" : "Schichten ohne Person")}</b>{(mangel.jeFunktion || []).map((f, i) => `${i ? ", " : " · "}${f.anzahl} ${f.funktion}`).join("")}{mangel.noch ? ` · ${mangel.noch}` : ""}</p>;
 }
 /** Die Tasten rollen die Liste auch dann, wenn der Finger auf Kopf oder Fuß steht ; in einem Feld bleiben sie beim Feld. */
 function rollen(l, e) {

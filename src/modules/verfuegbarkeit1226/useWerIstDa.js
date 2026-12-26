@@ -5,13 +5,13 @@ import { queryClient } from "../../data/queryClient.js";
 import { tabellenKlingelAn } from "../../data/tabellenKlingel1226.js";
 import { heuteIso } from "../../lib/dates.js";
 import { istNetzAusfall } from "../../lib/netzAusfall.js";
+import { werDaSetzen } from "../../lib/verfuegbarkeit/wirksam1226.js";
 import { tt } from "../../i18n.js";
 import { anwenden, montagVon, plusTage, zeileVon } from "./form.js";
 import { werIstDaAn } from "./schalter.js";
 import { lesen, nurZeile, warten } from "./tuer.js";
 
 export const WURZEL = "verfuegbarkeit-woche", VOR = 7, NACH = 84;
-const RECHNUNG = Object.values(import.meta.glob("../../lib/verfuegbarkeit/wirksam1226.js"))[0] || (() => Promise.resolve(null));
 const LEER = Object.freeze([]), neueId = () => (globalThis.crypto && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
 /** Das gemeinsame Fenster : von letzter Woche bis zwölf Wochen voraus. */
 export const fensterVon = (heute) => ({ von: plusTage(montagVon(heute), -VOR), bis: plusTage(montagVon(heute), NACH) });
@@ -31,13 +31,13 @@ export function mitWartenden(d, w) {
 /** Der Stand für eine Woche (ohne `woche` : das gemeinsame Fenster). */
 export function useWerIstDa(woche = null) {
   const an = werIstDaAn(), haupt = fensterVon(heuteIso()), drin = !woche || (woche > haupt.von && woche <= haupt.bis);
-  const q = useQuery(frage(drin ? haupt : { von: plusTage(woche, -7), bis: woche }, an)), w = useWartende(an), d = useMemo(() => mitWartenden(q.data, w), [q.data, w]);
-  return { an, d: d || null, liest: an && q.isPending, fehler: q.error || null, verweigert: !!(q.error && q.error.code === "42501"), abgelehnt: useMemo(() => w.filter((e) => e.fehler), [w]) };
+  const { von, bis } = drin ? haupt : { von: plusTage(woche, -7), bis: woche }, q = useQuery(frage({ von, bis }, an)), w = useWartende(an), d = useMemo(() => (q.data ? { ...mitWartenden(q.data, w), von, bis } : null), [q.data, w, von, bis]);
+  return { an, d, um: q.dataUpdatedAt, liest: an && q.isPending, fehler: q.error || null, verweigert: !!(q.error && q.error.code === "42501"), abgelehnt: useMemo(() => w.filter((e) => e.fehler), [w]) };
 }
 /** Im Host des Büros, einmal : die Rechnungen bekommen, was gelesen ist. Fällt eine Lesung aus, gilt dort der letzte Stand weiter. */
 export function useWerIstDaQuelle() {
-  const { an, d } = useWerIstDa();
-  useEffect(() => { if (an && d) RECHNUNG().then((m) => m && m.werDaSetzen({ zeilen: d.zeilen, geprueft: d.geprueft, ...fensterVon(heuteIso()) })).catch((e) => console.warn("[wer-ist-da]", e && e.message)); }, [an, d]);
+  const { an, d, um } = useWerIstDa();
+  useEffect(() => { if (an && d) werDaSetzen({ zeilen: d.zeilen, geprueft: d.geprueft, von: d.von, bis: d.bis }); }, [an, d, um]);   // `um` : auch dieselbe Antwort sagt « gerade gelesen »
 }
 
 const inAllen = (f) => queryClient.setQueriesData({ queryKey: [WURZEL] }, (d) => (d ? f(d) : d));
