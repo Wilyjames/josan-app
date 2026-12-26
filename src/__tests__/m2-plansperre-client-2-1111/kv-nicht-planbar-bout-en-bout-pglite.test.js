@@ -109,6 +109,8 @@ describe(`F1 + F2 · drapeau local « kv » de bout en bout (PGlite) [${DA ? "av
     vi.stubGlobal("window", { addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => true,
       location: { search: "", hostname: "localhost" }, localStorage: globalThis.localStorage });
     for (const m of ["warn", "log", "info", "error"]) vi.spyOn(console, m).mockImplementation(() => {});
+    // la carte de la base AVANT l'app, comme en production : l'app la relit d'elle-même, et le seed dit encore planung = kv
+    await q("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(DA ? { ...BASIS, "plan.sperre_serveur": "ein" } : BASIS)]);
     vi.resetModules();
     await import("../../supabase.js");
     const S = await import("../../lib/storage.js"); S.setDemo(false);

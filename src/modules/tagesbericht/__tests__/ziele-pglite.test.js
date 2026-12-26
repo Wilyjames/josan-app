@@ -523,9 +523,11 @@ describe("Tagesbericht · E1 · Ziele", () => {
     // aucune note, aucun Ziel : hors de cette Brandmauer, nommé ici comme lernen.js et WochenVorrat.jsx (intégration TB.2 de G1).
     const AUSNAHMEN = ["lernen.js", "WochenVorrat.jsx", "auftrag.js", "auftragDienst.js"];
     for (const f of dateien.filter((d) => !AUSNAHMEN.includes(path.basename(d)))) {
-      const t = fs.readFileSync(f, "utf8");
+      // 26.12 (MA-TELEFON) : AblaufTafel demande seulement « la feuille du Lohn-Monat est-elle voulue ? » (un minuteur en mémoire, sans aucun nombre) — cet import-là, exact, dans ce fichier-là
+      let t = fs.readFileSync(f, "utf8"); if (path.basename(f) === "AblaufTafel.jsx") t = t.replace('import { lohnBlattWunsch } from "../../zwillingNeu/ablaeufe/lohnBlattWunsch.js";', "");
       expect(t, f).not.toMatch(/(from|import)\s*\(?\s*["'][^"']*\/(notation|lohn[^"']*|statistik|koordination|praemie)[/"']/i);
     }
+    expect(fs.readFileSync(path.join(process.cwd(), "src/modules/zwillingNeu/ablaeufe/lohnBlattWunsch.js"), "utf8"), "lohnBlattWunsch.js reste un minuteur : il n'importe rien").not.toMatch(/\bimport\b|\brequire\b|fetch|rpc/);
     // les fichiers E du client : aucune de ces références, même en texte
     for (const f of ["ziele.js", "components/ZieleTeam.jsx", "components/MeineZiele.jsx", "components/ZielBezugWahl.jsx", "components/ZielKarte.jsx"]) {
       const p = path.join(wurzel, f);
