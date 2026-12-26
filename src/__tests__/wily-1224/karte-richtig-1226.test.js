@@ -17,7 +17,7 @@ it("die App des Mitarbeiters", () => {
 });
 it("was anders gemeint ist, bleibt liegen", () => {
   for (const s of ["Wir brauchen dringend zwei Mann, frag die an.", "Wer fährt morgen?", "Wie ist das Wetter morgen?", "Alba arbeitet am Montag in Testdorf"]) expect(k(s), s).toBe(null);
-  for (const s of ["Bin krank, Attest schicke ich euch gleich", "Der Zug ist da"]) expect(k(s, "mitarbeiter"), s).toBe(null);
+  for (const s of ["tausch passt mir nicht", "Bin krank, Attest schicke ich euch gleich", "Der Zug ist da"]) expect(k(s, "mitarbeiter"), s).toBe(null);
 });
 it("Helm und Weste gibt es im Lager und in der Schutzausrüstung : Wily fragt, außer der Satz sagt es", () => {
   expect(lagerOderSchutz("Bestand Helm: 12").chips.map((c) => c.frage)).toEqual(["⇢g:psa_bestand Setz den Bestand von Helm auf 12", "⇢g:mm_bestand Bestand von Helm auf 12"]);

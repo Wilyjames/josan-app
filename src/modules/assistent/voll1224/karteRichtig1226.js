@@ -65,7 +65,7 @@ const SACHE = "funkgerät|(?:absperr)?gitter|handlampe|lampe|rottenwarngerät|wa
 /** Die Zeilen der App des Mitarbeiters. */
 const LEUTE = [
   (s) => (R("attest|krankschreibung|krank\\p{L}*zettel|krankenschein|(?:^|\\s)au(?!\\p{L})").test(s) && R("(?:^|\\s)da\\?|durchgegangen|ang?ekomme\\p{L}*|akomme|eingegangen|habt ihr").test(s) && !R("schick\\p{L}* (?:ich )?(?:euch )?(?:jetzt|gleich)").test(s) ? "Ist mein Krankenschein angekommen?" : null),
-  (s) => (R("(?:schicht )?(?:wechseln|tauschen|tausch) (?:ist |is )?(?:okay|ok|passt|geht klar) (?:für |bei )?mi(?:ch|r)").test(s) ? "Ja, ich nehme den Tausch an" : null),
+  (s) => (!/(?:^|[^\p{L}])(?:nicht|net|ned|nit|nich|nee?|kein\p{L}*)(?!\p{L})/iu.test(s) && R("(?:schicht )?(?:wechseln|tauschen|tausch) (?:ist |is )?(?:okay|ok|passt|geht klar) (?:für |bei )?mi(?:ch|r)").test(s) ? "Ja, ich nehme den Tausch an" : null),
   (s) => { const m = R("nicht wieder ?gefunden|nicht mehr gefunden|fehlt (?:beim|nach dem|seit dem) abbau|spurlos weg").test(s) && new RegExp(`(?:^|\\s)(${SACHE})(?!\\p{L})`, "iu").exec(s); return m ? `${gross(m[1])} verloren gegangen` : null; },
 ];
 
