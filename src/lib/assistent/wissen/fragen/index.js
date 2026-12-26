@@ -229,6 +229,9 @@ function fuerJeden(f, kontext, welt, jetzt) {
 const EIGENE_LISTE = new Set(["fuel-f1", "pro-f5"]);
 /** Darf dieses Profil die Frage stellen, und sonst : wer (gebiet1225.js). */
 export const werDarf = (id, kontext) => { const plan = id === "plan", kann = (p) => (plan ? schreibRollen("plan", null).includes(p) : darfFrage(id, { drole: p })), nur = BUERO_PROFILE.filter(kann); return { darf: plan ? kann(kontext && kontext.drole) : darfFrage(id, kontext), nur, text: sehenKann(nur, kontext && kontext.drole, id) }; };
+/** Der Schirm warnt « Mietmaterial nicht gemessen » : Wily sagt es auch, sobald ein Betrag dabei ist, in dem die Miete stecken müsste (nicht bei Sprit, Betten, Löhnen oder Umsatz allein). */
+const OHNE_MIETE = "Gemietetes Material fehlt hier: Die Mietpreise siehst du mit deinem Profil nicht. Die Rechnung ist deshalb nicht vollständig.";
+const ohneMiete = (a) => { const t = [a.kopf, ...liste(a.zeilen).map((z) => z.text)].join(" "); return /€|Prozent|%/u.test(t) && /Kosten|gekostet|kostet|Gewinn|Minus|Marge|Material/u.test(t) && !/Kosten für (?:Kraftstoff|Unterkunft|Kfz)(?! und)|€ Arbeitskosten\.|sind Arbeitskosten/u.test(txt(a.kopf)); };
 export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const f = f0.id === "dok-f3" && kontext && (kontext.drole === "verwaltung" || /^verlauf\b/.test(f0.text || "")) && f0.zeit && !f0.zeit.genannt && f0.zeit.heute ? { ...f0, verlaufSeit: plusTage(f0.zeit.heute, -30) } : f0;   // Recht 6 : ohne genannte Zeit die letzten 30 Tage, nicht nur gestern (A6)
   const k = KATALOG.get(f.id), L0 = LESER[f.id], eigen = L0 && L0.brauchtFuer && L0.brauchtFuer[kontext && kontext.drole], L = eigen ? { ...L0, braucht: eigen, quelle: (L0.quelleFuer || {})[kontext.drole] || "Baustellen-Postfach" } : L0;   // brauchtFuer (K7 26.12) : was dieses Profil an seinem Schirm liest, statt der Quelle der anderen
@@ -270,6 +273,7 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const teile = U && a ? [...new Set([...liste(L.braucht), ...liste(L.gern)].map((n) => U.teil(n)).filter(Boolean))] : [];
   if (teile.length && NG && !NG.has(`teil:${f.id}`)) return nochEinmal([...liste(L.braucht), ...liste(L.gern)].filter((n) => U.teil(n)), `teil:${f.id}`);   // ein Teil fehlt : Josan holt ihn, bevor er eine Zahl nennt, die falsch sein kann
   if (teile.length) a = { ...a, ...(NG ? { nochmal: f.roh || f.text } : {}), grenze: [`Gerade nicht gelesen: ${teile.join(", ")}. Die Zahl kann deshalb falsch sein.`, a.grenze].filter(Boolean).join(" ") };
+  if (a && a.gemessen !== false && !a.rueckfrage && Object.values(q).some((w) => w && w.mieteFehlt) && ohneMiete(a)) a = { ...a, grenze: [OHNE_MIETE, a.grenze].filter(Boolean).join(" ") };
   if (zwDazu && a && !a.rueckfrage) a = { ...a, grenze: [a.grenze, zwillingZeile(zwDazu, q)].filter(Boolean).join(" ") };
   const jetztKarten = wasJetzt(f.id, a, x.drole);
   const loesung = jetztKarten.length && !a.nachfrage && !a.nochmal ? loesungFuer(f.id, a, { kontext, titel: L.titel, morgen: datum(plusTage(x.heute, 1)), tag: datum((f.zeit && f.zeit.genannt === "tag" && f.zeit.tag) || x.heute) }) : null;   // ZWILLING-SMART-1 24.12 (josan:loesung_knopf_1224) : der Knopf, der es löst
