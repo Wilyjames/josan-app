@@ -1,0 +1,1 @@
+{const pg=S.t.page; const o=S.bild||{}; await pg.setViewportSize({width:o.b||1440,height:o.h||900}); await pg.waitForTimeout(3000); if(o.f){for(const x of pg.frames()) if(/stadt\.html/.test(x.url())&&await x.evaluate(()=>frameElement.className==='').catch(()=>0)) await x.evaluate(new Function(o.f));await pg.waitForTimeout(o.w||1500)} await pg.screenshot({path:o.p}); return o.p}

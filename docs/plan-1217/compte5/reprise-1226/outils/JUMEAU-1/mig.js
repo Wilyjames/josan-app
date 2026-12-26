@@ -1,0 +1,1 @@
+const fs=await import('node:fs'); const sql=fs.readFileSync('/tmp/claude-0/s/992484331454/scratchpad/j1/z1.sql','utf8'); const db=bank.db; return typeof db.exec==='function' ? (await db.exec(sql),'exec ok') : (await db.query(sql),'q ok');

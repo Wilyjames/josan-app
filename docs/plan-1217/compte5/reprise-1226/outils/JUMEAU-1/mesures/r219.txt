@@ -1,0 +1,27 @@
+test-81-leitstand-karte@1440 16/16 in Ordnung
+test-77-zeitfilm@1440 ohne Zahl, Ausgang 1
+test-50-tausch@1440 13/13 in Ordnung
+direkt@1440 140/140 erfüllt
+test-71-dossier-stadt@1440 30/30 in Ordnung
+test-73-smart-stadt@1440 14/14 in Ordnung
+test-24-erstes-oeffnen@1440 43/43 in Ordnung
+test-36-innen@1440 3/3 in Ordnung
+test-09-motoren@1440 83/83 in Ordnung
+test-15-vollbild@1440 54/54 in Ordnung
+test-65-schilder@1440 6/6 in Ordnung
+test-27-proben@1440 15/15 in Ordnung
+test-61-ruhe-telefon@1440 0/0 in Ordnung
+test-28-menues@1440 64/64 in Ordnung
+test-62-ruhe-schreibtisch@1440 32/32 in Ordnung
+test-23-stadt@1440 16/16 in Ordnung
+test-39-groessen@1440 152/152 in Ordnung
+test-81-leitstand-karte@390 ohne Zahl, Ausgang 1
+direkt@390 88/88 erfüllt
+test-77-zeitfilm@390 27/27 in Ordnung
+test-73-smart-stadt@390 11/11 in Ordnung
+test-33-handy@390 12/12 in Ordnung
+test-71-dossier-stadt@390 27/27 in Ordnung
+test-61-ruhe-telefon@390 19/19 in Ordnung
+test-65-schilder@390 ohne Zahl, Ausgang 1
+test-39-groessen@390 152/152 in Ordnung
+test-17-finger@390 24/24 in Ordnung

@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/992484331454/scratchpad/j1; pkill -9 -f "node pilot5.mjs"; bash p5start.sh dist17; bash p5.sh a mig.js; echo "S.wunsch={drole:'${1:-master}',breite:1440};return 1" > w.js; bash p5.sh a w.js; bash p5.sh a oe.js

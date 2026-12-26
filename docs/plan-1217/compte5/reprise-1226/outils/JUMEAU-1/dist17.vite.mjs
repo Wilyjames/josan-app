@@ -1,0 +1,2 @@
+import basis from "/home/user/josan-app/vite.config.js";
+export default async (env) => { const c = typeof basis === "function" ? await basis(env) : basis; const zusatz = ""; return { ...c, cacheDir: "/tmp/claude-0/s/992484331454/scratchpad/j1/dist17.cache", ...(zusatz ? { plugins: [...(c.plugins || []), { name: "bank-zusatz", enforce: "pre", transform: (code, id) => (/\/src\/main\.jsx$/.test(id) ? { code: code + "\n" + zusatz, map: null } : null) }] } : {}) }; };
