@@ -59,3 +59,12 @@ describe("Eine Lage der Woche", () => {
   });
   it("nichts Neues: dasselbe Objekt; ohne Lage bleibt es dabei", () => { const l = { rot: [s(1)], gelb: [], ok: 0, n: 1 }; expect(eineLage(l, [s(1)])).toBe(l); expect(eineLage(l, null)).toBe(l); expect(eineLage(null, [s(1)])).toBe(null); });
 });
+
+describe("diese Woche endet am Sonntag", () => {
+  const x = (d, tag) => ({ d, bn: "Musterbau", tag, von: d, bis: d + 1 });
+  it("die Schicht des nächsten Montags steht daneben, nicht in der Zahl ; ohne Sonntag bleibt alles", () => {
+    const lage = { rot: [x(1, "2026-12-24"), x(2, "2026-12-28")], gelb: [x(3, "2026-12-25")], ok: [], n: 3 }, offen = [x(3, "2026-12-25"), x(9, "2026-12-29")];
+    const l = eineLage(lage, offen, { sonntag: "2026-12-27" }); expect([l.rot.map((s) => s.d), l.gelb.length, l.n, l.spaeter.map((s) => s.d)]).toEqual([[1, 3], 0, 2, [2]]);
+    expect(eineLage(lage, []).rot).toHaveLength(2);
+  });
+});

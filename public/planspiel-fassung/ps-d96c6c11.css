@@ -748,6 +748,42 @@ html.leben .ff-geste.hatbild{visibility:hidden}
 html.leben #welt>img{filter:url(#stundenlicht)}
 /* Kräne waren Schmuck: Auf der Baustelle steht nur, was die App weiß */
 html.leben #kraene{display:none}
+/* ==== Leitstand, F: die Zeitleiste jetzt → 24 Stunden → 7 Tage (leit-zeitleiste.js). Alles nur unter html.leit. ==== */
+html.leit #zeit.zl{flex-wrap:wrap;height:auto;row-gap:6px}
+html.leit #zeit.zl>#leitzl#leitzl:not([hidden]){display:flex!important;align-items:center;gap:16px;flex:0 0 100%;min-width:0;order:-1}
+html.leit #zeit:not(.zl)>#leitzl#leitzl,#leitzl#leitzl[hidden]{display:none!important}
+#leitzl button{margin:0;font:inherit;cursor:pointer}
+#leitzl .zl-kopf{flex:none;display:block;width:226px;min-height:44px;padding:0;border:0;background:none;text-align:left;color:var(--txt)}
+#leitzl .zl-kopf b{display:block;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.1px}#leitzl .zl-kopf small{display:block;font-size:12.5px;line-height:17px;color:var(--txt2)}
+#leitzl .zl-kopf[data-ton=rot] b{color:var(--rot)}#leitzl .zl-kopf[data-ton=gut] b{color:var(--mint)}#leitzl .zl-kopf[data-ton=frage] b{color:var(--gelb)}#leitzl .zl-kopf:hover b{text-decoration:underline;text-underline-offset:3px}
+.zl-bahn{flex:1 1 auto;min-width:0;padding:0 22px 0 18px}
+.zl-gleis{position:relative;height:32px}
+.zl-linie{position:absolute;left:0;right:0;top:15px;height:2px;border-radius:1px;background:linear-gradient(90deg,var(--mint) 0,var(--txt3) 8%,var(--txt3) var(--k),color-mix(in srgb,var(--txt3) 38%,transparent) var(--k))}
+.zl-linie:before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--mint)}.zl-linie:after{content:"";position:absolute;left:var(--k);top:-5px;width:1px;height:12px;background:var(--txt3)}
+/* die Fläche für den Finger ist 44 breit, das Zeichen darin klein */
+#leitzl .zl-p{position:absolute;top:-6px;z-index:1;display:grid;place-items:center;width:44px;height:44px;margin-left:-22px;padding:0;border:0;background:none;color:inherit}
+.zl-p b{display:grid;place-items:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--rot);color:#26090a;font-size:13px;line-height:1;font-weight:650;font-variant-numeric:tabular-nums;box-shadow:0 0 0 3px var(--p1)}
+.zl-p[data-art=frist] b{min-width:22px;height:22px;padding:0 6px;border:1.5px solid var(--gelb);background:var(--p1);color:var(--gelb);font-size:12px}
+.zl-p[data-laeuft] b{box-shadow:0 0 0 3px var(--p1),0 0 0 5px color-mix(in srgb,var(--rot) 45%,transparent)}
+.zl-p[data-fremd] b{opacity:.72}
+.zl-p i{position:absolute;right:1px;top:3px;display:grid;place-items:center;min-width:15px;height:15px;box-sizing:border-box;padding:0 3px;border-radius:8px;background:var(--p1);border:1px solid var(--gelb);color:var(--gelb);font-style:normal;font-size:10.5px;line-height:1;font-weight:600}
+#leitzl .zl-p:hover b{transform:scale(1.1)}#leitzl button:focus-visible{outline:2px solid var(--mode);outline-offset:-2px;border-radius:var(--r1)}
+.zl-marken{position:relative;height:15px;font-size:12px;line-height:15px;color:var(--txt3);font-variant-numeric:tabular-nums}
+.zl-marken span{position:absolute;transform:translateX(-50%);white-space:nowrap}.zl-marken span[data-art=jetzt]{color:var(--mint);transform:translateX(-10px)}.zl-marken span[data-art=knick]{color:var(--txt2)}.zl-t{position:absolute;top:-20px;width:1px;height:7px;background:var(--haar)}
+@media(min-width:951px) and (max-width:1300px){#leitzl .zl-kopf{width:168px}}
+/* In der Liste steht der ganze Satz, nie abgeschnitten */
+.zl-l{white-space:normal;overflow-wrap:anywhere}
+/* Vollbild am Telefon ohne Tafel: Die Leiste steht über den vier Ansichten, nicht darunter */
+@media(max-width:950px){html.leit #rahmen#rahmen.voll:not(.tafel) #zeit.zl{bottom:var(--zlu,64px)}html.leit #zeit.zl{row-gap:4px}html.leit #zeit.zl>#leitzl#leitzl:not([hidden]){flex-direction:column;align-items:stretch;gap:0}#leitzl .zl-kopf{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;white-space:nowrap}#leitzl .zl-kopf b{flex:none;font-size:14px}#leitzl .zl-kopf small{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#leitzl .zl-kopf[data-kurz]{display:none}.zl-marken span:is([data-art=uhr],[data-art=knick]){display:none}.zl-linie:after{display:none}.zl-bahn{padding:0 14px}.zl-gleis{height:30px}}
+@media(min-width:951px){html.leit.ruhe #rahmen:not(.voll) #zeit.zl{background:linear-gradient(#06101a00,#06101ad9 26px,#06101af2)}}
+@media(prefers-reduced-motion:no-preference){.zl-p b{transition:transform .15s}}
+/* Telefon ohne Zeitfilm: Dort ist die alte Leiste nur ein kleiner Knopf rechts. Die Zeitleiste nimmt die ganze Breite, ihr Satz und „Letzte 5 Stunden“ teilen sich die erste Zeile */
+@media(max-width:950px){html.leit:not(.film) #rahmen#rahmen#rahmen #zeit.zl:not([hidden]){display:block;left:var(--a2);right:var(--a2);width:auto;height:auto;padding:4px 8px 6px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p1);box-shadow:var(--hebe1),var(--licht)}
+html.leit:not(.film) #rahmen#rahmen #zeit.zl>:not(#leitzl):not(#fuenfAlt){display:none}
+html.leit:not(.film) #leitzl#leitzl .zl-kopf{display:block;width:auto;min-height:44px;margin-right:150px;white-space:normal}
+html.leit:not(.film) #rahmen#rahmen#rahmen #zeit.zl>#fuenfAlt:not([hidden]){display:block;position:absolute;right:8px;top:4px;min-height:40px;padding:0 12px;background:var(--p2)}}
+/* Schmales Telefon: Der Rand gibt nach, damit acht Tage je 44 breit bleiben */
+@media(max-width:380px){html.leit:not(.film) #rahmen#rahmen#rahmen #zeit.zl:not([hidden]){left:0;right:0;padding-left:0;padding-right:0;border-left:0;border-right:0;border-radius:0}html.leit:not(.film) #leitzl#leitzl .zl-kopf{margin-left:14px}.zl-bahn{padding:0 22px}}
 /* Machbarkeit (nehmen.js): Zusage, Machbarkeit und Abfahrt stehen nebeneinander, die Stunden darunter.
    Farben wie überall: mint = erfüllt oder gesichert · gelb = offen oder angefragt · rot = fehlt, gescheitert, gesperrt · lila = Annahme (Probe) */
 .mz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -2768,6 +2804,7 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 /* ---- C2-PREMIUM-TELEFON: der Digitale Zwilling in der Hand ----
    Hoch (bis 950 breit): Die Seite rollt nicht mehr. Oben die Stadt, unten eine Tafel mit drei Höhen (blatt.js), darunter die vier Ansichten am Daumen.
    Quer (bis 520 hoch): links die Stadt, rechts die Tafel. Maße und Farben kommen aus stil-zz0-grund.css. */
+@property --blh{syntax:'<length>';inherits:false;initial-value:0px}   /* Höhe des Blatts, gesetzt in blatt.js */
 #griff{display:none}
 @media(max-width:950px){
 #rahmen{--k:52px;--nav:calc(56px + env(safe-area-inset-bottom,0px));--rand:16px}
@@ -2864,17 +2901,17 @@ header:is([data-hat~=aus],#zband.d-aus) .tour .kurz{position:absolute;width:1px;
 #rahmen #folgK,#rahmen.voll #folgK{top:calc(var(--ob,0px) + 56px);left:var(--a3);right:auto;bottom:auto;max-width:none;min-height:36px;height:36px;padding:0 var(--a3);white-space:nowrap;font-size:12.5px;border-radius:var(--r2)}
 
 /* Zeit: eine Zeile über der Tafel. --bl = so hoch steht die Tafel (blatt.js) */
-#rahmen #zeit,#rahmen.voll.tafel:not(.drin) #zeit{left:var(--a2);right:var(--a2);bottom:calc(var(--bl,0px) + 8px);height:56px;padding:0 var(--a2);gap:var(--a2);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p1);box-shadow:var(--hebe1),var(--licht)}
+#rahmen #zeit,#rahmen.voll.tafel:not(.drin) #zeit{left:var(--a2);right:var(--a2);bottom:calc(var(--blh) + 8px);height:56px;padding:0 var(--a2);gap:var(--a2);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p1);box-shadow:var(--hebe1),var(--licht)}
 #rahmen #los{width:40px;height:40px}#rahmen #los:after{content:"";position:absolute;inset:-4px}#rahmen #los{position:relative}
 #rahmen .uhr{min-width:56px}#rahmen .uhr small{font-size:12px;line-height:15px;letter-spacing:0;font-weight:500}#rahmen .uhr b{font-size:17px;line-height:20px;font-weight:600}
 #rahmen .schiene{margin:0 6px 0 10px}#rahmen .gleis{margin:14px 0 8px}#rahmen .zvor .gleis{margin:20px 0 5px}#rahmen #zeit.zvor #jetztM:after{bottom:14px;line-height:14px}#rahmen #jetztM:after,#rahmen #jetztM:before{font-size:12px}#rahmen .marken{z-index:2;pointer-events:none}#rahmen .marken button{font-size:12px;min-height:0;pointer-events:auto}#rahmen .zvor .marken .li.an{visibility:hidden}#rahmen #zug{height:40px;top:-18px}
 #rahmen .tempo{min-width:44px;height:44px;border:0;background:none;color:var(--txt2);font-size:14px}
-#rahmen #meldung,#rahmen.voll.tafel #meldung{display:flex;bottom:calc(var(--bl,0px) + 72px);max-width:calc(100% - 24px);padding:7px var(--a3);border:0;border-radius:var(--r2);background:#0b1724e6;box-shadow:none;font-size:12.5px;line-height:17px;font-weight:500}
+#rahmen #meldung,#rahmen.voll.tafel #meldung{display:flex;bottom:calc(var(--blh) + 72px);max-width:calc(100% - 24px);padding:7px var(--a3);border:0;border-radius:var(--r2);background:#0b1724e6;box-shadow:none;font-size:12.5px;line-height:17px;font-weight:500}
 #rahmen.wochan #meldung{display:none!important}   /* eine vergangene Woche: Die Meldung von heute gehört nicht dazu */
 #rahmen.drin #zeit,#rahmen.drin #meldung,#rahmen.drin #folgK{visibility:hidden!important}   /* nicht „display“: Die Marken der Zeitleiste brauchen ihre Breite, wenn du das Haus verlässt */
 
 /* Die Tafel */
-#rahmen #seite,#rahmen.voll.tafel #seite{position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:var(--bl,46%);padding:0;border:0;border-radius:var(--r3) var(--r3) 0 0;background:var(--p1);box-shadow:0 -1px 0 var(--haar),0 -16px 40px #0007;z-index:10;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x;animation:none;transition:height .22s cubic-bezier(.2,.8,.2,1)}
+#rahmen #seite,#rahmen.voll.tafel #seite{position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:46%;padding:0;border:0;border-radius:var(--r3) var(--r3) 0 0;background:var(--p1);box-shadow:0 -1px 0 var(--haar),0 -16px 40px #0007;z-index:10;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x;animation:none;transition:height .22s cubic-bezier(.2,.8,.2,1)}
 #rahmen.voll.tafel #seite{bottom:var(--nav)}
 #rahmen #seite::-webkit-scrollbar{display:none}
 #rahmen[data-blatt=gross] #seite,#rahmen.voll.tafel[data-blatt=gross] #seite{touch-action:pan-x pan-y}
@@ -2894,7 +2931,7 @@ header:is([data-hat~=aus],#zband.d-aus) .tour .kurz{position:absolute;width:1px;
 #rahmen #tafelR{min-height:calc(100% - 24px)}
 #rahmen #tafelR>.teil:first-child{padding-top:var(--a1)}
 /* Das Haus: die Zeichnung in der freien Fläche, der Titel steht in der Tafel */
-#rahmen #innen,#rahmen.voll.tafel #innen{inset:0;bottom:0;padding:0 0 calc(var(--bl,0px))}
+#rahmen #innen,#rahmen.voll.tafel #innen{inset:0;bottom:0;padding:0 0 calc(var(--blh))}
 #rahmen.voll #innen,#rahmen.voll.tafel #innen{padding-top:var(--ob)}
 #rahmen #innenKopf{padding:var(--a1) var(--rand) 0}
 #rahmen #innenKopf .split:first-child{min-height:44px}
@@ -4028,6 +4065,34 @@ button.bk-z{cursor:pointer}button.bk-z:hover b{text-decoration:underline}
 html.film #szene:is([data-hat~=teamweg],.ff[data-id^="team:"]>[data-z=unterwegs]) #welt2.filmt{z-index:4}
 .ff:is(.ff-nachricht,.ff-anforderung,.ff-aufgabe) .ffk[data-z=unterwegs]{transform:scale(calc(var(--fs,1)*2.7))}
 #filmk .bk-h:hover{filter:brightness(1.07)}#filmk :is(.bk-h,.bk-z):focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Der Leitstand auf der Karte (leitstand-karte.js, Teil D). Alles nur unter html.leit: Ohne Schalter ändert sich nichts. */
+html.leit #rahmen #schilder .s.still:not(:hover):not(:focus-visible){min-width:0;padding:4px;background:none;border-color:transparent;box-shadow:none}
+html.leit #rahmen #schilder .s.still:not(:hover):not(:focus-visible) .n{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.leit #rahmen #schilder .s.still:is(:hover,:focus-visible){z-index:41}
+/* Der Stand bleibt als kleiner Punkt an der Scheibe */
+html.leit #rahmen #schilder .s.still:not(:hover):not(:focus-visible)>:is(.oz,.zs){position:absolute;right:1px;top:1px;width:7px;height:7px;box-shadow:0 0 0 1.5px #081521}
+html.leit #rahmen #schilder .s.lk.lk{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;align-items:center;justify-content:start;column-gap:6px;height:auto;min-height:40px;padding:4px 10px 4px 6px}
+html.leit #rahmen #schilder.smartda button.s.s.s.s.lk{opacity:1}
+html.leit #rahmen #schilder .s.lk>:is(.ico,.snr){grid-row:1/3}
+html.leit #rahmen #schilder .s.lk.smartn>.ico{display:none}
+html.leit #schilder .lk>.snr{width:max-content}
+html.leit #rahmen #schilder .s.lk>.n{display:block!important;justify-self:start;text-align:left;grid-row:1;font-size:13px;line-height:16px;font-weight:650}
+html.leit #rahmen #schilder .s.lk>:is(.oz,.zs){display:none!important}
+html.leit #schilder .lkr{grid-row:2;font-size:11.5px;line-height:14px;font-weight:560;white-space:nowrap;text-align:left;color:var(--rot,#ff8a75)}
+html.leit #schilder .lkw .lkr{color:var(--mint,#61ebc5)}
+@media(max-width:950px){html.leit #rahmen #schilder .s.still>:is(.oz,.zs){right:-1px;top:-1px;width:6px;height:6px}html.leit #rahmen #schilder .s.lk>.ico{color:var(--p)}}
+/* Zahlen an Häusern ohne offenen Fall treten zurück und kommen beim Zeigen */
+html.leit .fgr.still:not(.zeig):not(.frisch){opacity:0;pointer-events:none}
+/* Der Name steht schon am Schild daneben: Die Zahl sagt ihn nicht noch einmal */
+html.leit .fgr.genannt i{display:none}
+html.leit .fgr{transition:opacity .16s}
+@media(prefers-reduced-motion:reduce){/* Der Name steht schon am Schild daneben: Die Zahl sagt ihn nicht noch einmal */
+html.leit .fgr.genannt i{display:none}
+html.leit .fgr{transition:none}}
+/* Telefon: Dein eigener Platz sagt nur, was du tust. Den Namen kennst du, die Vorlesung nennt ihn weiter */
+@media(max-width:950px){html.leit #rahmen #schilder .s.lk.lkw.ich{min-height:30px}html.leit #rahmen #schilder .s.lk.lkw.ich>.n:has(~.lkr){display:none!important}html.leit #schilder .s.lk.lkw.ich>.lkr{grid-row:1/3;align-self:center;font-size:12.5px}}
+/* Vollbild am Telefon: Der Satz endet vor dem Knopf rechts oben */
+@media(max-width:950px){html.leit #rahmen#rahmen.voll #werte .ls-s span{max-width:calc(100% - 52px)}html.leit #rahmen#rahmen.voll #werte .ls-s b{padding-right:52px}}
 /* JUMEAU-1 · 25.12.2026 · ULTRA-PREMIUM-1225.md ④ (zwilling:dossier_1225): jedes Fenster mit einer Liste. Vier Größen (28, 17, 14, 12), Abstand statt Linien, ein voller Knopf, alles andere leise. Nur mit .zf (c7-zahlen.js), sonst ändert sich nichts. */
 html.dos #fenster:has(>.zf){width:min(720px,calc(100vw - 48px));padding:32px 32px 24px;border:0;border-radius:var(--jo-r-karte);box-shadow:0 32px 80px -32px #000}
 html.dos #fenster:has(>.zf) .fkopf{align-items:flex-start}
@@ -4164,7 +4229,7 @@ html.dos #fenster:has(>.zf) .fkopf h2{white-space:normal;text-wrap:balance}   /*
 .leit #werte .ls-s b{display:flex;align-items:center;gap:var(--a2);font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.3px;color:var(--txt)}.ls-s .pkt{flex:none;width:8px;height:8px}.ls-drei{display:none}html.leit #rahmen#rahmen #werte .ls-s{border:0;box-shadow:none}.leit .ls-s i{font-style:normal}.leit .ls-kurz{display:none}
 .leit #werte .ls-s span{font-size:14px;line-height:20px;color:var(--txt2)}
 .ls .ls-t>.split h2{margin:0;font-size:22px;line-height:28px;letter-spacing:-.4px}.ls .ls-t>.split small{color:var(--txt2)}
-.ls-k{padding:var(--a4) 0;border-bottom:1px solid var(--haar)}
+.ls-k{padding:var(--a3) 0;border-bottom:1px solid var(--haar)}
 .ls-was{display:flex;align-items:flex-start;gap:var(--a2);width:100%;min-height:28px;padding:0;border:0;background:none;text-align:left;color:var(--txt)}.ls-was .pkt{flex:none;width:8px;height:8px;margin-top:7px;color:var(--t)}.ls-was strong{flex:1;font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.1px}.ls-was .ico{flex:none;width:16px;height:16px;margin-top:3px;color:var(--txt3)}
 .ls-k dl{display:grid;gap:3px;margin:var(--a2) 0 0 16px}.ls-k dl>div{display:grid;grid-template-columns:72px 1fr;gap:var(--a2);font-size:13.5px;line-height:19px}.ls-k dt{color:var(--txt2)}.ls-k dd{margin:0;min-width:0;color:var(--txt)}.ls-k dd small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}
 .ls-k .eilt dd{color:#ff8a7c}.ls-w[data-st=rettet]{color:var(--mode);font-weight:600}.ls-k .ls-w[data-st=rechnet]{color:var(--txt)}
@@ -4172,6 +4237,7 @@ html.dos #fenster:has(>.zf) .fkopf h2{white-space:normal;text-wrap:balance}   /*
 /* Der Knopf steht in allen drei Karten an derselben Stelle, gleich breit: rechts in der Zeile „Wer“ */
 .ls-k dl>div:last-child{align-items:center;min-height:44px;margin-top:var(--a1);padding-right:164px}.ls-alt{display:flex;justify-content:flex-end;margin-top:-44px;pointer-events:none}.ls-alt .haupt,.ls-alt .neben{width:152px;min-height:44px;margin:0;padding:0 var(--a2);font-size:14px;line-height:18px;pointer-events:auto}
 .ls-tun>.loes:not([hidden]):not([data-leer="1"])~.ls-alt{display:none}.ls-kz{display:none}
+.ls-smart{display:flex;align-items:center;justify-content:space-between;gap:var(--a2);width:100%;min-height:48px;margin:0 0 var(--a2);padding:0 0 var(--a2);border:0;border-bottom:1px solid var(--haar);background:none;text-align:left;color:var(--txt)}.ls-smart b{display:block;font-size:14px;line-height:19px;font-weight:600;color:#f0c869}.ls-smart small{display:block;font-size:12.5px;line-height:17px;color:var(--txt2)}.ls-smart .ico{flex:none;width:16px;height:16px;color:var(--txt3)}
 .ls-fuss{gap:0;padding-top:0}.ls-noch{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0;border:0;background:none;color:#f0c869;font-size:13.5px;text-align:left}.ls-noch .ico{width:16px;height:16px}
 .ls-nav{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:var(--a1);border-top:1px solid var(--haar)}.ls-nav button{min-height:44px;padding:0 var(--a1);border:0;border-radius:var(--r1);background:none;color:var(--txt);font-size:14px;font-weight:500}.ls-nav b{color:var(--mode);margin-left:2px}
 .ls-zahlen{display:flex;flex-wrap:wrap;gap:var(--a2) var(--a5);padding:var(--a3) var(--rand) 0}.ls-zahlen .wert+.wert{box-shadow:none}.ls-zahlen .wert{padding:0;border:0;background:none;text-align:left;min-height:44px}.ls-zahlen .wert small{display:block;font-size:12.5px;color:var(--txt2)}.ls-zahlen .wert b{font-size:18px;line-height:24px;font-weight:600}.ls-zahlen .wert em{font-style:normal;font-size:12.5px;color:var(--txt2)}
@@ -4184,11 +4250,32 @@ html.dos #fenster:has(>.zf) .fkopf h2{white-space:normal;text-wrap:balance}   /*
 .ls-weg em{display:block;font-style:normal;font-size:12.5px;line-height:18px;color:var(--mode)}.ls-weg strong{display:block;font-size:15px;line-height:21px;font-weight:600}.ls-weg .ls-w{display:block;font-size:14px;line-height:20px}.ls-weg small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}
 .ls-weg .ico{width:16px;height:16px;color:var(--txt3)}.ls-ring{width:18px;height:18px;border:1.5px solid var(--txt3);border-radius:50%}.ls-weg.an .ls-ring{border:5px solid var(--mode)}
 @media(min-width:951px){html.leit #rahmen#rahmen #werte:has(>.ls-s){flex-direction:column;align-items:stretch}.ls-drei{display:flex;gap:var(--a1);padding:0 var(--a2) var(--a1) 24px}.ls-drei button{min-height:32px;padding:0 var(--a2);border:0;border-radius:var(--r1);background:none;font-size:13.5px;line-height:20px;color:var(--txt2);white-space:nowrap;cursor:pointer}.ls-drei button:hover{color:var(--txt);background:var(--p2)}.ls-drei b{font-weight:600;font-variant-numeric:tabular-nums}.ls-drei [data-z=ok] b{color:var(--mint)}.ls-drei [data-z=gelb] b{color:var(--gelb,#f0c869)}.ls-drei [data-z=rot] b{color:#ff8a7c}}
-@media(max-width:950px){.leit #rahmen #werte .ls-s{flex:1 1 100%;min-width:0;max-width:none;width:100%;height:52px;padding:6px var(--a2) 0;gap:0;justify-content:start;justify-items:start}.leit #werte .ls-s span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.leit #rahmen #tafelR .uebers.ls>.teil.ls-t{padding-top:var(--a1)}.ls .ls-t>.split{min-height:0;margin:0}.ls .ls-t>.split h2{font-size:19px;line-height:24px}.ls-k{padding:var(--a2) 0 var(--a1)}.ls-k .ls-was{min-height:24px}.ls-k dl{margin-top:var(--a1);gap:2px}.ls-k dl>div:last-child{margin-top:0}.ls-k.zu dl,.ls-k.zu .ls-tun{display:none}.ls-k.zu{padding:0}.ls-k.zu .ls-was{min-height:46px;align-items:center}.ls-k.zu .ls-was :is(.pkt,.ico){margin-top:0}.ls-k.zu .ls-was strong{min-width:0}.ls-k.zu .ls-kz{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;line-height:17px;font-weight:400;color:var(--txt2);letter-spacing:0}.leit.ruhe #rahmen:not([data-blatt=gross]) #tafelR .uebers>.uebzur{visibility:visible}.leit.ruhe #rahmen:not([data-blatt=gross]) #tafelR .ls-zahlen{display:none}html.leit.ruhe #rahmen#rahmen #werte .ls-s.imfall{display:none}.leit .ls-lang{display:none}.leit .ls-kurz{display:inline}.leit #werte .ls-s b{font-size:17px;line-height:22px}.leit #werte .ls-s span{font-size:13px;line-height:18px}}
+@media(max-width:950px){html.leit.ruhe #rahmen[data-modus="0"] #zband.direkt :is(.dwas,.dda){top:calc(var(--ob) + 84px)}.leit #rahmen #werte .ls-s{flex:1 1 100%;min-width:0;max-width:none;width:100%;height:52px;padding:6px var(--a2) 0;gap:0;justify-content:start;justify-items:start}.leit #werte .ls-s span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.leit #rahmen #tafelR .uebers.ls>.teil.ls-t{padding-top:var(--a1)}.ls .ls-t>.split{min-height:0;margin:0}.ls .ls-t>.split h2{font-size:19px;line-height:24px}.ls-k{padding:var(--a2) 0 var(--a1)}.ls-k .ls-was{min-height:24px}.ls-k dl{margin-top:var(--a1);gap:2px}.ls-k dl>div:last-child{margin-top:0}.ls-k.zu dl,.ls-k.zu .ls-tun{display:none}.ls-k.zu{padding:0}.ls-k.zu .ls-was{min-height:46px;align-items:center}.ls-k.zu .ls-was :is(.pkt,.ico){margin-top:0}.ls-k.zu .ls-was strong{min-width:0}.ls-k.zu .ls-kz{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;line-height:17px;font-weight:400;color:var(--txt2);letter-spacing:0}.leit.ruhe #rahmen:not([data-blatt=gross]) #tafelR .uebers>.uebzur{visibility:visible}.leit.ruhe #rahmen:not([data-blatt=gross]) #tafelR .ls-zahlen{display:none}html.leit.ruhe #rahmen#rahmen #werte .ls-s.imfall{display:none}.leit .ls-lang{display:none}.leit .ls-kurz{display:inline}.leit #werte .ls-s b{font-size:17px;line-height:22px}.leit #werte .ls-s span{font-size:13px;line-height:18px}}
 /* Haus, Schicht, Fahrzeug, Dossier: dieselben Abschnitte */
 .ls-haus{margin-top:var(--a2)}.ls-haus+.stau{margin-top:var(--a3)}.ls-haus~.dranz{display:none}.ls-h3{margin:0 0 var(--a2);font-size:13px;line-height:18px;font-weight:500;color:var(--txt3)}.dk .ls-a .haupt{width:100%;margin-top:var(--a2)}
 .dk .ls-a{margin:0}.dk .dkwas+.ls-a,.dk .ls-a+.ls-a{margin-top:0}
 .ls-a p.ls-noch0{margin-top:var(--a2);font-size:12.5px;line-height:18px;color:var(--txt2)}
+/* „Jetzt | Danach“ rückt unter den Satz, „… ansehen“ unter beide */
+html.leit #rahmen#rahmen#rahmen[data-lsu]:not(.drin) #wandel{top:var(--lsu)}@media(min-width:951px){html.leit #rahmen#rahmen#rahmen[data-lsu]:not(.drin)[data-hat~=wandel] #zband :is(.dda,.dwas){top:calc(var(--lsu) + 64px)}}@media(max-width:950px){html.leit #rahmen#rahmen#rahmen[data-lsu]:not(.drin)[data-hat~=wandel] #zband :is(.dda,.dwas){top:calc(var(--ob) + var(--lsu) + 52px)}}
+/* Der Knopf der App in der Karte (loesen.js) und „Im Team besprechen“ (team-stadt.js). So bleiben drei Sachen ohne Rollen sichtbar */
+.ls-tun:has(>.teamk){display:grid}#seite .ls-tun>.teamk{order:3;justify-self:end;min-height:44px;margin:0;font-size:13.5px}
+#seite .ls-k .ls-tun>.loes:not([hidden]):not([data-leer="1"]){min-width:0;margin:0}#seite .ls-tun .loes .loes{margin:0}#seite .ls-tun .loes-haupt{align-items:stretch}#seite .ls-tun .loes:not(.fertig) .loes-ja{flex:1 1 0;min-width:0;min-height:44px;padding:4px var(--a3);line-height:18px}#seite .ls-tun .loes .loes-mehr{flex:0 0 auto;min-height:44px;padding:0 var(--a1) 0 var(--a2)}#seite .ls-tun .loes-haupt:has(>.loes-mehr[aria-expanded=true]) .loes-ja{flex:1 1 60%}
+#seite .ls-tun .loes.fertig{align-items:start;padding:var(--a1) 0}#seite .ls-tun .loes.fertig>i{margin-top:6px}#seite .ls-tun .loes.fertig p>b{font-size:14px;line-height:20px}#seite .ls-tun .loes.fertig .loes-bw>b{font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt2)}#seite .ls-tun .loes.fertig .loes-weg{min-height:44px}
+/* Ja, Team und Mehr in einer Reihe. Das Team ist hier sein Zeichen, der Name steht im Knopf für Tastatur und Vorleser */
+.ls-tun:has(>.teamk):has(>.loes:not([hidden]):not([data-leer="1"])){grid-template-columns:minmax(0,1fr) 44px;column-gap:var(--a1);margin-top:var(--a2)}#seite .ls-tun>.loes:not([hidden]):not([data-leer="1"])~.teamk{order:1;align-self:end;justify-content:center;width:44px;margin:0;border-radius:var(--r1);font-size:0;gap:0;box-shadow:inset 0 0 0 1px #ffffff24}#seite .ls-tun>.loes~.teamk .ico{width:18px;height:18px}.ls-k:has(.loes:not([hidden]):not([data-leer="1"])){padding:10px 0}.ls-k:has(.loes:not([hidden]):not([data-leer="1"])) dl{margin-top:var(--a1)}.ls-k:has(.loes:not([hidden]):not([data-leer="1"])) dl>div:last-child{min-height:0;margin:0;padding:0}
+/* Gelöst: Der Satz bekommt die ganze Breite, „Rückgängig“ und das Team stehen darunter */
+#seite .ls-tun>.loes:has(>.loes.fertig){grid-column:1/-1}#seite .ls-tun>.loes:has(>.loes.fertig)~.teamk{order:1;grid-column:2;margin-top:-44px}
+#seite .ls-tun .loes.fertig{grid-template-columns:8px minmax(0,1fr);row-gap:var(--a2);padding-bottom:0}#seite .ls-tun .loes.fertig .loes-weg{grid-column:1/-1;justify-self:end}#seite .ls-tun:has(>.teamk) .loes.fertig .loes-weg{margin-right:52px}
+/* Der Kopf steht in beiden Formen der Tafel gleich hoch ; nur die erste Sache trägt den vollen Knopf */
+#rahmen #tafelR .ls>.ls-t{padding-top:var(--a3)}#rahmen #tafelR .ls .ls-t>.split h2{margin:0}#rahmen #tafelR .ls .ls-t>.split{min-height:0;align-items:baseline}
+@media(max-width:950px){#rahmen #tafelR .ls .ls-t>.split h2{font-size:19px;line-height:24px}}
+@media(min-width:951px){#seite .ls-k~.ls-k .loes:not(.fertig) .loes-ja{background:none;color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}#seite .ls-k~.ls-k .loes:not(.fertig) .loes-ja:hover{background:#ffffff0d}}
+@media(max-width:950px){.ls-smart{min-height:44px;margin-bottom:var(--a1);padding:0}.ls-smart>span{display:flex;align-items:baseline;gap:var(--a2);min-width:0}.ls-smart b{flex:none}.ls-smart small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+/* Dasselbe Ergebnis nach der neuen Lesung, über „Jetzt entscheiden“ */
+#rahmen #tafelR .ls>.loes-war{padding:var(--a3) var(--rand)}#rahmen #tafelR .ls>.loes-war .loes{margin:0}#rahmen #tafelR .ls>.loes-war .loes.fertig{grid-template-columns:8px minmax(0,1fr);align-items:start;row-gap:0}#rahmen #tafelR .ls>.loes-war .loes.fertig>i{margin-top:6px}#rahmen #tafelR .ls>.loes-war .loes.fertig p>b{font-size:14px;line-height:20px}#rahmen #tafelR .ls>.loes-war .loes-bw>b{font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt2)}#rahmen #tafelR .ls>.loes-war .loes.fertig .loes-weg{grid-column:1/-1;justify-self:end;min-height:44px}
+/* Telefon: ein ruhiger Grund hinter dem Satz, damit keine Linie der Stadt durch die Zahl geht ; das Band der Instrumente zeigt am Rand, dass es weitergeht */
+@media(max-width:950px){html.leit #rahmen#rahmen #werte .ls-s:not(.imfall){height:auto;min-height:52px;width:auto;max-width:100%;flex:0 1 auto;padding:6px var(--a3) 8px;border-radius:var(--r2);background:#081420e0}html.leit #rahmen#rahmen>#motoren{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:36px}html.leit #rahmen#rahmen>#motoren button[data-motor]{padding-inline:7px}}
+@media(max-width:380px){.ls-k dl>div{grid-template-columns:64px 1fr}.ls-k dl>div:last-child{padding-right:134px}.ls-alt :is(.haupt,.neben){width:128px;font-size:13.5px}}
 /* ==== Leitstand, C und G: neun Instrumente, eine Form (leit-instrumente.js). Alles nur unter html.leit. Das Band behält seine Höhe: Name oben, Wert darunter. ==== */
 html.leit #rahmen>#motoren button[data-motor]{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
 html.leit #rahmen>#motoren [data-motor] .mvn{gap:6px;height:16px}

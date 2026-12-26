@@ -33,6 +33,10 @@ describe('planspielFassung · direkt · haeuser', () => {
     const { D1 } = haeuserForm(w), [ab, si] = D1.h.administrator.r[0].i.map((l) => l.map((i) => D1.n[i]))
     expect(ab).toEqual(['Zusätzlicher Schritt aus einer Lehre', 'Schritt an die nächste Funktion weitergeben']); expect(si).toEqual(['Weitergeben'])
   })
+  it('Werkstatt : was seit der Maquette läuft, steht nicht mehr unter « noch nicht gebaut »', () => {
+    const w = welt(); w.BAU.zwilling.m.inhalte = ['a', 'b'].map((x) => ({ id: 'haus:element:' + x, art: 'haus', name: 'Teil ' + x, stufe: 's0', stand: 'noch nicht gebaut' }))
+    expect(haeuserForm(w).D1.bauStand).toEqual([0, ['Teil a', 'Teil b']]); expect(haeuserForm({ ...w, seither: (id) => id === 'haus:element:a' }).D1.bauStand).toEqual([1, ['Teil b']])
+  })
   it('weitere Räume (PLUS) kommen hinter die eigenen, mit ihren Sachen; ohne PLUS bleibt das Haus gleich', () => {
     const w = welt(), ohne = haeuserForm(w).D1, o = { id: 'geldweg:p1', art: 'projekt', name: 'Übungsprojekt', stufe: 'geldweg', zustand: 'offen', fuenf: { geplant: 'x' }, links: ['baustelle:Bau 1'] }
     const { D1 } = haeuserForm({ ...w, PLUS: { finanzen: { stufen: [{ id: 'geldweg', name: 'Weg des Geldes', moebel: 'tresor', text: 'T', leer: 'L' }], objekte: [o] } } }), n = HAUS_LISTE.finanzen.r.length

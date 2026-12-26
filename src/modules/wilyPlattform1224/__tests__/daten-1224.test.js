@@ -289,7 +289,7 @@ describe("⑦ « Start », la première page", () => {
   it("« Smart » et « Aufträge » partent d'avance quand l'app se repose (Inhalt.jsx) : quelques petits fichiers de plus que « Start » et le champ de Wily, aucun moteur", () => {
     const da = new Set(["wilyPlattform1224/Plattform.jsx", "assistent/components/AssistentFrage.jsx"].flatMap((f) => mitreisend(path.join(process.cwd(), "src/modules", f))));
     const mehr = ["SmartReiter.jsx", "AuftraegeReiter.jsx"].flatMap((f) => mitreisend(path.join(HIER, f))).filter((f) => !da.has(f)); expect(mehr).toContain("modules/wilyPlattform1224/AuftraegeReiter.jsx");
-    expect(mehr.filter((f) => !f.startsWith("modules/wilyPlattform1224/")).sort()).toEqual(["modules/assistent/wilyAuftraege.js", "modules/einsatzsteuerung/besterPlan/sicht.js",
+    expect(mehr.filter((f) => !f.startsWith("modules/wilyPlattform1224/")).sort()).toEqual(["lib/zwilling/fallWeg1226.js" /* JUMEAU-1 : le chemin d'une affaire, huit lignes */, "modules/assistent/wilyAuftraege.js", "modules/einsatzsteuerung/besterPlan/sicht.js",
       "modules/zwillingNeu/ablaeufe/lohnSchalter.js", "modules/zwillingNeu/ablaeufe/lohnSicht.js", "modules/zwillingNeu/entscheidung/tor.jsx", "modules/zwillingNeu/kern/wiederOben.js" /* ZWILLING-SMART-3 : wieder offen, vierzig Zeilen */, "modules/zwillingNeu/mein/rollen.js"]);   // 25.12. : la hauteur de la page, pour le retour de la ville ; le mois de paie : la porte et la mémoire seules, la chaîne se charge à la demande
   });
   it("les calculs ont un seul départ : l'onglet « Smart » ouvert", () => {
