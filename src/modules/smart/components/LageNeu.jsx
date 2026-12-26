@@ -5,6 +5,7 @@
 //   3. un seul bloc fermé « Mehr zur Lage » : la situation en une phrase et une ligne par cause (INFO-STANDARD), chez les autres, le jour, les sujets, ce qui vient, les dimensions, les ordres à Josan, ce qui n'est pas lu, et le reste de l'ancienne Lage.
 //  RENDU PUR : rien n'est lu ni écrit ici. Josan n'est pas en haut (ordre 556). « nicht gelesen », jamais un faux 0.
 // ============================================================
+import { briefLegen } from "../../wilyPlattform1224/zustand.js";   // MA-3 26.12 (Z3) : « Wily etwas auftragen » öffnete den zuletzt benutzten Reiter
 import GrussPlatz from "./GrussPlatz.jsx"; import LageAnkunft from "./LageAnkunft.jsx"; import Weiter from "../../../components/vierApps/Weiter.jsx";   // SMART-3 26.12 : vier Anwendungen, eine (zwilling:vier_apps_1226)
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -113,7 +114,7 @@ function Dimensionen({ dimensionen, oeffnen, onAssistent }) {
             <summary><b>{tt(d.wort)}</b><span>{d.zahl === null ? tt("nicht gelesen") : zahlOderStrich(d.zahl)}</span></summary>
             <p className="zn-satz">{tt(d.satz)}</p>
             {d.eintraege.length ? <Reihen liste={d.eintraege} oeffnen={oeffnen} leer="" /> : null}
-            {d.id === "assistent" && onAssistent ? <ZnKnopf onClick={onAssistent}>{tt("Wily fragen")}</ZnKnopf> : null}
+            {d.id === "assistent" && onAssistent ? <ZnKnopf onClick={() => { briefLegen({ reiter: "gespraech" }); onAssistent(); }}>{tt("Wily fragen")}</ZnKnopf> : null}
           </details></li>))}
       </ul>
     </ZnAbschnitt>
@@ -127,7 +128,7 @@ function Auftraege({ auftraege, onAssistent }) {
       {!da ? <p className="zn-satz">{tt("nicht gelesen")}</p> : !auftraege.length ? <p className="zn-satz">{tt("Du hast Wily noch nichts aufgetragen.")}</p>
         : <ul className="lgn-reihen">{[...auftraege].sort((a, b) => (b.stand === "offen") - (a.stand === "offen")).slice(0, 3).map((a) => { const [wort, ton] = AUFTRAG[a.stand] || [a.stand, "ruhig"]; return (
           <li key={a.id} className="lgn-auftrag" data-auftrag={a.id}><b>{a.titel}</b><span className="zn-stand" data-ton={ton}>{tt(wort)}</span>{a.grund ? <small>{a.grund}</small> : null}</li>); })}</ul>}
-      {onAssistent ? <ZnKnopf onClick={onAssistent}>{tt(da && auftraege.length ? "Alle Aufträge" : "Wily etwas auftragen")}</ZnKnopf> : null}
+      {onAssistent ? <ZnKnopf onClick={() => { briefLegen({ reiter: da && auftraege.length ? "auftraege" : "gespraech" }); onAssistent(); }}>{tt(da && auftraege.length ? "Alle Aufträge" : "Wily etwas auftragen")}</ZnKnopf> : null}
     </ZnAbschnitt>
   );
 }

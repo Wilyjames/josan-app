@@ -1,0 +1,10 @@
+// MA-3, 26.12.2026 (Z3) — eine Zusage ist kein Auftrag : Wily ändert nichts und sagt es.
+import { describe, it, expect } from "vitest"; import { quittung, wartetAufWort } from "../../modules/assistent/voll1224/quittung1226.js";
+const kopf = (s) => { const f = quittung(s); return f && f.saetze[0].text; };
+describe("Zusage", () => {
+  it.each(["Plan gesehen, passt.", "plan gesehen passt", "Der Plan passt so", "Habe den Plan gesehen, alles gut", "der plan passt mir so", "Plan ist ok", "Plan angeschaut, sieht gut aus", "Dienstplan bekommen, danke"])("mit dem Plan : %s", (s) => expect(kopf(s)).toBe("Alles klar, der Plan passt."));
+  it.each(["Danke, alles klar", "ok", "passt so", "Hab ich gelesen, danke", "Alles klar, bis morgen", "Habs gesehen", "Nachricht erhalten", "Verstanden", "Passt für mich"])("ohne : %s", (s) => { expect(kopf(s)).toBe("Alles klar."); expect(quittung(s).saetze[1].text).toBe("Ich habe nichts geändert."); });
+  it.each(["Danke", "vielen Dank", "Danke dir, schönen Feierabend"])("Dank : %s", (s) => expect(kopf(s)).toBe("Gern."));
+});
+it.each(["passt der plan", "Plan gesehen?", "Pass die Fahrten dem Plan an", "Der Plan passt nicht", "Plan gesehen, Montag fehlt einer", "Hat Enno den Plan gesehen", "Wer hat den Plan gelesen", "Plan passt, schick ihn ab", "danke, und trag Enno krank ein", "Ist der Plan ok", "Schicht bestätigt", "Alles klar für Montag?", "Verstanden, komme um sechs", "Sag Enno: Plan gesehen, passt", "Plan verschicken", "gesehen von wem"])("das ist mehr als eine Zusage : %s", (s) => expect(quittung(s)).toBe(null));
+it("eine offene Karte oder Frage behält das Wort", () => { for (const x of [{ befehl: {}, stand: "offen" }, { f: { art: "praezisierung" } }, { f: { art: "antwort", loesen: {} } }, { f: { art: "antwort", saetze: [{ text: "Soll ich es eintragen?" }] } }]) expect(wartetAufWort(x)).toBe(true); for (const x of [null, { befehl: {}, stand: "lauf" }, { f: { art: "antwort", saetze: [{ text: "Zwei Leute." }] } }]) expect(wartetAufWort(x)).toBe(false); });
