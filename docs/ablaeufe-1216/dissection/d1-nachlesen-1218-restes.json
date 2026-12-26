@@ -275,6 +275,7 @@
   "src/modules/koordination/repository.js": {
    "lignes": 2264,
    "tranches": [
+    [2264, 2264, "26.12 : import de ketteRueckmeldung (lib/ketten/ketteGlocken1226.js) ; la cloche d une tâche de chaîne va au profil qui a ouvert la chaîne ; clé smart:kette_klar_1226, AUS : null, la cloche d hier"],
     [
      2258,
      2263,

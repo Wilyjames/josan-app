@@ -18,7 +18,7 @@ const FAKT = Object.freeze({
   nachweis_laeuft_ab: ["Nachweis läuft ab", "Nachweise laufen ab"], nachweis_ablauf: ["Nachweis läuft ab", "Nachweise laufen ab"], ma_nicht_planbar: NACHWEIS, pflicht_vor_einsatz: NACHWEIS,
   material_rueckgabe_ueberfaellig: ["Rückgabe überfällig", "Rückgaben überfällig"], material_nicht_bereit: ["Material fehlt", "Material fehlt"], bestand_niedrig: ["Bestand niedrig", "Bestand niedrig"],
   fuehrerschein_laeuft_ab: ["Führerschein prüfen", "Führerscheine prüfen"], fahrt_nach_planaenderung: ["Fahrt zu prüfen", "Fahrten zu prüfen"], unterkunft_fehlt: ["Bett fehlt", "Betten fehlen"],
-  dokument_auffaelligkeit: ["Dokument auffällig", "Dokumente auffällig"], lv_alarm: ["LV-Budget knapp", "LV-Budgets knapp"], stunden_ohne_lv: ["Stunden ohne LV", "Stunden ohne LV"], bg_anzeige_frist: ["Unfallanzeige offen", "Unfallanzeigen offen"],
+  dokument_auffaelligkeit: ["Dokument auffällig", "Dokumente auffällig"], lv_alarm: ["LV-Budget knapp", "LV-Budgets knapp"], stunden_ohne_lv: ["Stunden ohne LV", "Stunden ohne LV"], nachtrag_wartet: ["Nachtrag ohne Antwort", "Nachträge ohne Antwort"], bg_anzeige_frist: ["Unfallanzeige offen", "Unfallanzeigen offen"],
 });
 /** Ce qui tient sur la ligne, après « Wily · » (carte de 358 px à 1440, écriture normale). */
 export const FAKT_MAX = 36;

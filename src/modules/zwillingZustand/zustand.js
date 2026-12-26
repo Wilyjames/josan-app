@@ -25,7 +25,7 @@ let VERSION = 0;
 const HOERER = new Set();
 export function zustandSetzen(neu) {
   STAND = neu && Array.isArray(neu.fakten) ? Object.freeze({ fakten: radarEinmal(neu.fakten), roh: neu.fakten.filter((f) => !radarVonGestern(f)), ich: Array.isArray(neu.ich) ? neu.ich : [], gelesenAm: neu.gelesenAm || null, vertreten: Array.isArray(neu.vertreten) ? neu.vertreten : [] }) : null;
-  VERSION += 1; if (GEMELDET && !wartend) { MELDUNG = "ruhig"; GEMELDET = false; }   // P1 23.12 : relu après notre publication
+  wegRechnen(); VERSION += 1; if (GEMELDET && !wartend) { MELDUNG = "ruhig"; GEMELDET = false; }   // P1 23.12 : relu après notre publication
   HOERER.forEach((f) => { try { f(); } catch { /* rien */ } });
 }
 export const zustandStand = () => STAND;
@@ -70,7 +70,7 @@ export function zustandMischen(profil, liste, erreichbar, stand = STAND) {
   for (const f of faktenFuer(profil, mitNamen(profil, stand.fakten))) {   // S5 23.12 : le titre d'une Abweichung suit la règle de son registre
     if (!f || !f.id) continue;
     const lokal = f.quelle === "kompass" ? String(f.id).replace(/^kompass:/, "") : null;
-    if (da.has(f.id) || (lokal && da.has(lokal)) || !pflegt(f, profil, stand.vertreten)) continue;
+    if (da.has(f.id) || (lokal && (da.has(lokal) || erledigtFuer(profil, f))) || !pflegt(f, profil, stand.vertreten)) continue;
     if (f.quelle === "kompass" && !erreichbar.has("lage") && !(f.daten && erreichbar.has(f.daten.ziel))) continue;
     plus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
   }
@@ -91,7 +91,7 @@ export function zustandNurServer(profil, erreichbar, stand = STAND) {
     if (!f || !f.id) continue;
     const lokal = f.quelle === "kompass" ? String(f.id).replace(/^kompass:/, "") : null;
     const id = String(lokal || f.id).toLowerCase();
-    if (gesehen.has(id) || !pflegt(f, profil, stand.vertreten)) continue;   // MA-2 23.12 : fremde Rechnungen nicht bei Kraftstoff, Material … (lib/regelPflege.js)
+    if (gesehen.has(id) || (lokal && erledigtFuer(profil, f)) || !pflegt(f, profil, stand.vertreten)) continue;   // MA-2 23.12 : fremde Rechnungen nicht bei Kraftstoff, Material … (lib/regelPflege.js)
     if (f.quelle === "kompass" && !erreichbar.has("lage") && !(f.daten && erreichbar.has(f.daten.ziel))) continue;
     gesehen.add(id);
     raus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
@@ -136,9 +136,9 @@ const abdruck = (m) => JSON.stringify([m.gemessen, m.fakten.map((f) => [f.id, f.
 /** Appelé à chaque calcul de la file (clé AN) : retient la dernière mesure et la publie plus tard. */
 export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms) => setTimeout(f, ms) } = {}) {
   if (!messung || !messung.gemessen.length || nichtAllesGeladen()) return false;   // A4 24.12 : une lecture tombée → rien ne part ; le serveur fermait « LN fehlt » pour tous, faute de l'avoir relu ici
-  GEMESSEN = messung; const a = abdruck(messung);
+  GEMESSEN = messung; if (liveAn()) { for (const f of messung.fakten) GEKANNT.add(String(f.id).toLowerCase()); if (wegRechnen()) planen(rufen, 0); } const a = abdruck(messung);
   if ((a === letzterAbdruck || schonGesagt(messung)) && !(pulsAn() && letzteZeit > 0 && jetzt - letzteZeit >= PULS_MS)) return false;   // K-R8 : AUS → comme hier
-  wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false; const nachGeste = jetzt < gesteBis && !!tor && tor.liestNach === true; if (nachGeste) gesteBis = 0; const eilt = gewachsen(messung) || nachGeste;   /* JUMEAU-2 24.12 : après un geste de la personne (décision fermée), la mesure part en secondes comme un fait neuf */   // Z0 23.12 (en bas) : ce que le serveur ne connaît pas encore part en secondes, pas après une minute
+  wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false; const nachGeste = jetzt < gesteBis && !!tor && tor.liestNach === true; if (nachGeste) gesteBis = 0; const eilt = gewachsen(messung) || nachGeste || geschrumpft(messung);   /* JUMEAU-2 24.12 : après un geste de la personne (décision fermée), la mesure part en secondes comme un fait neuf */   // Z0 23.12 (en bas) : ce que le serveur ne connaît pas encore part en secondes, pas après une minute
   const warte = eilt ? Math.max(SOFORT_RUHE_MS, letzteZeit + SOFORT_ABSTAND_MS - jetzt) : Math.max(0, letzteZeit + MELDEN_MS - jetzt); if (eilt && sofortPlanen(warte, jetzt, planen)) return true;
   if (!zustandBeobachten.geplant) {
     zustandBeobachten.geplant = true;
@@ -161,7 +161,7 @@ export async function zustandJetztMelden() {
   } catch { MELDUNG = "fehler"; abgleichFehler(); nochEinmal(m); return null; }
 }
 /** Bancs : remet la publication à zéro. */
-export function _zustandZuruecksetzen() { gesteBis = 0; clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; GESAGT.clear(); letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
+export function _zustandZuruecksetzen() { gesteBis = 0; GEKANNT.clear(); WEG = new Set(); clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; GESAGT.clear(); letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
 // K-R8 (C3, 19.12) — le pouls (utilisé par zustandBeobachten, plus haut) : sous concept:v2_ueberwachung_server_1219 AN, une mesure INCHANGÉE est republiée au plus toutes les 30 min,
 // pour que le gardien serveur (20261219691900) distingue « ohne Messung » d'une situation stable. AUS : seulement quand la mesure change, comme hier.
 export const PULS_MS = 30 * 60 * 1000;
@@ -214,13 +214,33 @@ export const sofortAbgleichAn = () => zustandAn() && sofortAn(); const alleWoche
  *  le menu, le Leitwerk et Mein Zwilling lisent la même file. AUS : null, la file telle quelle. */
 export const eigeneMessung = (profil, stand = STAND) => (sofortAn() && stand ? eigeneSicht(profil, stand.fakten, GEMESSEN, { alleWochen: alleWochen() }) : null);
 /** 23.12 (même clé) — la file du serveur avec ce que ce navigateur vient de mesurer : le nombre n'attend plus la publication et la relecture. */
-export const standMitEigenen = (profil, stand = STAND) => (sofortAn() ? mitEigenen(profil, stand, GEMESSEN, { alleWochen: alleWochen(), katalog: (r) => katalogSagt(stand.ich, r) }) : null);
+export const standMitEigenen = (profil, stand = STAND) => (sofortAn() ? mitEigenen(profil, stand, GEMESSEN, { alleWochen: alleWochen(), katalog: (r) => katalogSagt(stand.ich, r), ...(liveAn() ? { kannte: (id) => GEKANNT.has(id) } : {}) }) : null);
 export const nichtSelbst = (profil) => (sofortAn() ? fremdGemessen(profil, alleWochen()) : []);
 /** Le nom d'un Nachweis : ce que ce profil peut lire (zwillingNeu/kern/nachweisName.js). */
 function mitNamen(profil, fakten) {
   if (!fakten.some((f) => f && NACHWEIS_REGELN.includes(f.regel))) return fakten;
   const eigene = new Map(((GEMESSEN && GEMESSEN.fakten) || []).filter((f) => NACHWEIS_REGELN.includes(f.regel)).map((f) => [f.id, f])); return fakten.map((f) => nameFuer(profil, f, eigene));
 }
+// RADAR 26.12 (Z4, clé echtzeit:tabellen_1226) — UN RISQUE RÉGLÉ PART TOUT DE SUITE. Réglé sur un autre appareil, il restait ici de 20 secondes à une minute : la mesure ne le
+// contenait plus, mais la file du serveur le gardait jusqu'à la prochaine publication. Ce que CET appareil a mesuré lui-même et ne trouve plus quitte sa liste aussitôt ;
+// la mesure part en secondes, pour que le serveur le ferme aussi chez ceux qui ne le mesurent pas. Une source non lue ne ferme rien : sa règle n'est alors pas « mesurée ».
+const GEKANNT = new Set(), liveAn = () => { try { return schalterAn("echtzeit:tabellen_1226") === true; } catch { return false; } };
+function geschrumpft(m) {
+  if (!liveAn() || !sofortAn() || !tor || !tor.liestNach || !GEMELDET_IDS || ABGLEICH === "fehler" || sofortZahl >= SOFORT_MAX) return false;
+  const da = kennung(m), regeln = new Set(m.gemessen); return [...GEMELDET_IDS].some((k) => !k.startsWith("r:") && !da.has(k) && regeln.has(k.split(":")[0]));
+}
+/** Ce qui est réglé ici et que la file du serveur montre encore : les écrans l'ôtent tout de suite, sans attendre la publication (2 à 5 s) et la relecture. → a changé ? */
+let WEG = new Set();
+function wegRechnen() {
+  const neu = new Set();
+  if (liveAn() && STAND && GEMESSEN && GEKANNT.size) { const da = new Set(GEMESSEN.fakten.map((f) => String(f.id).toLowerCase())), regeln = new Set(GEMESSEN.gemessen);
+    for (const f of STAND.fakten) { if (!f || f.quelle !== "kompass" || !regeln.has(f.herkunft || f.regel)) continue; const id = String(f.id).toLowerCase().replace(/^kompass:/, ""); if (GEKANNT.has(id) && !da.has(id)) neu.add(`kompass:${id}`); } }
+  const anders = neu.size !== WEG.size || [...neu].some((k) => !WEG.has(k)); WEG = neu; return anders;
+}
+function rufen() { VERSION += 1; HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); }
+export const erledigtHier = () => WEG;
+/** Ce qu'un profil ne mesure pas lui-même (« Rechnung fehlt » sans l'écran des LN) n'est jamais fermé par sa propre mesure. */
+const erledigtFuer = (profil, f) => WEG.size > 0 && WEG.has(String(f.id).toLowerCase()) && !nichtSelbst(profil).includes(f.regel);
 const kennung = (m) => new Set([...m.gemessen.map((r) => `r:${r}`), ...m.fakten.map((f) => f.id)]);
 function gewachsen(m) {
   if (!sofortAn() || !tor || !tor.liestNach) return false;
