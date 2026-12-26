@@ -1,0 +1,188 @@
+regler_frage	kurz	zeig Einstellung Nachweisfrist	text=Frist Leistungsnachweise
+regler_frage	kurz	Folgen bei 48 Stunden anzeigen	text=48 Stunden
+regler_frage	rede	Wily, ich will nur gucken, nicht ändern: Was hängt alles an der Urlaubsfrist?	text=Urlaubsfrist
+regler_frage	mundart	Zeich ma die Einstellung für die Tankbelege, nur kieken.	text=Tankbelege
+regler_frage	zwei	Zeig mir die Tankbeleg-Frist und wer sie zuletzt geändert hat.	text=Frist Tankbelege
+regler_setzen	kurz	Frist Krankmeldung: ein Tag	text=Frist Krankmeldung 1 Tag
+regler_stufe	kurz	Zwillingsstufe auf drei	text=Zwilling Stufe 3
+regler_stufe	tipp	stel zwillig stufe zwei ein	text=Zwilling Stufe 2
+regler_stufe	wenigdeutsch	Zwilling Nummer 3 machen, Level.	text=Zwilling Stufe 3
+regler_stufe	wenigdeutsch	Zwilling weniger alleine, Stufe 1 bitte.	text=Zwilling Stufe 1
+bericht_anhang	kurz	gestrigen Berichtsanhang löschen	wann=23.12.2026
+bericht_anhang	mundart	Mach den Anhang vom Dienstagsbericht wech.	wann=22.12.2026
+erinnerung_absagen	mundart	D Erinnerung wega m Kran brauch i nemme, streich se.	text=Kran
+erinnerung_absagen	tipp	lösch die geplante erinnrung morgen 9 uhr	wann=25.12.2026; text=9 Uhr
+erinnerung_absagen	zwei	Sag die Erinnerung für morgen ab und leg sie auf Montag neu an.	wann=25.12.2026
+erinnerung_absagen	zwei	Streich die Kran-Erinnerung, und die wegen der Werkstatt gleich mit.	text=Kran
+chat_aufgabe	kurz	Testdorf-Chat: Aufgabe erledigt	ort=Testdorf BÜ
+chat_aufgabe	kurz	aus Chat erledigt: Warnleuchten	text=Warnleuchten
+chat_aufgabe	mundart	Den Auftrag, der im Chat vom Enno steht, tuast abhaken, hob i g'macht.	wer=Enno Sandmark
+chat_aufgabe	ohnewort	Worum Cleo mich per Nachricht gebeten hatte, ist getan, setz den Haken.	wer=Cleo Musterfeld
+chat_aufgabe	wenigdeutsch	Chat Aufgabe Gbf fertig, abhaken bitte.	ort=Musterstadt Gbf
+chat_aufgabe	fehlt	Da stand in einer Nachricht was für mich, das ist erledigt.	fragt=text
+wirkung	kurz	Wirkung Beispielhausen: teilweise	ort=Beispielhausen Bf; text=teilweise
+wirkung	rede	Also die zusätzliche Leuchte in Modellingen hat nix geändert, halt das als Ergebnis fest.	ort=Modellingen Hbf; text=nichts geändert
+wirkung	wenigdeutsch	Maßnahme Bahnhof Musterstadt nicht helfen, immer noch Problem.	ort=Musterstadt Gbf; text=Problem besteht
+wirkung	zwei	Trag bei der Tunnel-Maßnahme ein, dass sie hilft, und setz sie dann auf erledigt.	ort=Übungstal Tunnel; text=hilft
+vorschlag_neu	kurz	Vorschlag umschreiben: Westen gelb	text=Westen gelb
+vorschlag_neu	rede	Du, bei meinem Vorschlag mit den Lampen hab ich mich vertippt, es sollen 20 sein.	text=Lampen; menge=20
+vorschlag_neu	rede	Also der Vorschlag von mir, Warnwesten, schreib da orange statt gelb rein.	text=Warnwesten orange
+vorschlag_neu	tipp	meinen vorschalg korigieren 6 helme	text=Helme; menge=6
+vorschlag_neu	ohnewort	In meiner eingereichten Idee soll Pension Probe durch Haus Übungsblick ersetzt werden.	haus=Haus Übungsblick
+vorschlag_neu	zwei	Berichtige meinen Vorschlag auf vier Zelte und reich ihn neu ein.	text=Zelte; menge=4
+gruppe_schreiben	rede	Du, sag mal allen draußen Bescheid, dass morgen der Bus 5 ausfällt.	wann=25.12.2026; text=Bus 5 fällt aus
+gruppe_schreiben	ohnewort	Trommel die Fahrer zusammen: Tanken vor der Rückgabe.	text=vor Rückgabe tanken
+gruppe_schreiben	ohnewort	Die komplette Belegschaft muss hören, dass das Büro morgen zu ist.	wann=25.12.2026; text=Büro zu
+schreiben	kurz	Arbeitsbescheinigung für Elif	wer=Elif Übungsberg; text=Arbeitsbescheinigung
+schreiben	kurz	Zeugnis Dario aufsetzen	wer=Dario Beispiel; text=Zeugnis
+schreiben	kurz	Mahnschreiben Kunde Drei	kunde=Kunde Drei; text=Mahnschreiben
+schreiben	rede	Du, die Alba braucht für die Wohnung was Schriftliches, dass Alba bei uns arbeitet, mach das fertig.	wer=Alba Testmann; text=Arbeitsbescheinigung
+schreiben	ohnewort	Arvid muss dem Amt schwarz auf weiß zeigen, seit wann Arvid hier angestellt ist.	wer=Arvid Brachfeld; text=Nachweis Beschäftigung seit
+schreiben	zwei	Setz ein Schreiben für Sverre zur Probezeit auf, und eins für Linus.	wer=Sverre Morgental; wer2=Linus Tannreich; text=Probezeit
+abteilung-erinnern	rede	Ähm, Einkauf, die Warnwesten, ping die Abteilung bitte an.	text=Warnwesten (Einkauf)
+abteilung-erinnern	mundart	Erinner d Verwaltung an d Schlüsselliste.	text=Schlüsselliste (Verwaltung)
+abteilung-erinnern	tipp	erinere die verwaltug an die rechnugnen	text=Rechnungen (Verwaltung)
+abteilung-erinnern	tipp	fuhrpakr erinnern bus 6 werkstatt	wagen=Bus 6; text=Werkstatt (Fuhrpark)
+aufgabe	kurz	Enno: Zaun reparieren	wer=Enno Sandmark; text=Zaun reparieren
+aufgabe	kurz	Aufgabe für Elif: Helme zählen	wer=Elif Übungsberg; text=Helme zählen
+aufgabe	mundart	Dat soll dä Dario maache: de Zaun flicke, jev em die Opjav.	wer=Dario Beispiel; text=Zaun flicken
+aufgabe	fehlt	Gib Alba was zu tun.	wer=Alba Testmann; fragt=text
+frist	kurz	TÜV-Aufgabe eine Woche später	text=TÜV; wann=+1 Woche
+frist	kurz	Schlüsselaufgabe auf den 30.	text=Schlüssel; wann=30.12.2026
+frist	mundart	Verschieb d Uffgab Schlüssel zähla uff Mittwoch.	text=Schlüssel zählen; wann=30.12.2026
+frist	ohnewort	Reifenwechsel Kombi 3 ziehen wir vor, schon morgen fällig.	wagen=Kombi 3; text=Reifenwechsel; wann=25.12.2026
+frist	zwei	Leg die Zaun-Aufgabe auf Montag, die Helm-Aufgabe auch.	text=Zaun; wann=28.12.2026
+frist	fehlt	Verschieb die Aufgabe Schlüssel zählen.	text=Schlüssel zählen; fragt=wann
+frist-das	kurz	lieber erst im Januar, das	wann=Januar 2027
+frist-das	tipp	verschib das auf 31.12	wann=31.12.2026
+frist-das	tipp	leg das aufn 5.1.	wann=05.01.2027
+frist-das	wenigdeutsch	Das später, Datum 4 Januar bitte.	wann=04.01.2027
+fragen	kurz	Lohn fragen wegen Zulage	text=Zulage (Lohnbuchhaltung)
+fragen	rede	Also ich weiß nicht, wie das mit den Überstunden läuft, schick die Frage an die Lohnbuchhaltung.	text=Überstunden (Lohnbuchhaltung)
+fragen	tipp	disposition fragn wer am 28 fährt	wann=28.12.2026; text=Wer fährt? (Disposition)
+fragen	ohnewort	Hol bitte bei der Lohnstelle ein, ob die Fahrzeit mitzählt.	text=Zählt die Fahrzeit? (Lohnbuchhaltung)
+verlauf-leeren	kurz	Chatverlauf komplett weg	-
+verlauf-leeren	tipp	chat verlauf lösschen	-
+verlauf-leeren	zwei	Leer den Verlauf und starte danach neu mit der Lage.	-
+verlauf-leeren	zwei	Mach den Verlauf leer, und nächsten Freitag erinner mich, das wieder zu tun.	-
+verlauf-leeren	fehlt	Lösch den Verlauf, aber nur ab einem bestimmten Tag.	fragt=wann
+verlauf-leeren	fehlt	Leere nur einen Teil vom Verlauf.	fragt=text
+frage-merken	rede	Du, ich frag das jeden Morgen, speicher dir mal »Wer ist heute krank«.	text=Wer ist heute krank?
+frage-merken	tipp	diese frag merken bitte: tankbelege fehlen?	text=Fehlen Tankbelege?
+frage-merken	ohnewort	Setz »Welche Schlüssel sind draußen« auf meine Vorratsliste zum Antippen.	text=Welche Schlüssel sind draußen?
+frage-merken	zwei	Merk dir die Frage »Wer ist auf dem Tunnel« und beantworte sie gleich.	text=Wer ist auf dem Tunnel?
+dauer-beenden	kurz	Montagsmeldung abstellen	text=Montagsmeldung
+dauer-beenden	rede	Ähm, mein Dauerauftrag von letzter Woche, beende den wieder.	-
+dauer-beenden	fehlt	Eine von den regelmäßigen Meldungen soll aufhören.	fragt=text
+ki-schalten	kurz	KI wieder an	text=an
+ki-schalten	rede	Also gestern hatte ich die KI abgedreht, schalt sie wieder ein.	text=an
+ki-schalten	rede	Ähm, KI anmachen, ich brauch die Vorschläge wieder.	text=an
+ki-schalten	zwei	Schalt die KI aus und bestätig mir, dass nichts mehr rausgeht.	text=aus
+wort-merken	kurz	Merk: Musti = Musterstadt	text=Musti = Musterstadt Gbf
+wort-merken	wenigdeutsch	Gelbe Jacke ist Wort für Warnweste, merken bitte.	text=Gelbe Jacke = Warnweste
+lage-spaeter	kurz	Hinweis weg bis Dienstag	wann=29.12.2026
+lage-spaeter	mundart	Schiab de Warnung weg, i schau s ma am Montog o.	wann=28.12.2026
+lage-spaeter	ohnewort	Aus den Augen damit bis morgen früh, ich meine die Sache mit den Führerscheinen.	wann=25.12.2026; text=Führerscheine
+zwilling-nacht-stoppen	tipp	heut nacht zwillng nix selber machn	wann=24.12.2026
+zwilling-nacht-stoppen	ohnewort	Bis morgen früh soll nichts von allein passieren.	wann=24.12.2026
+zwilling-nacht-stoppen	ohnewort	Ich möchte nicht, dass in den nächsten Stunden bis zum Morgen irgendwas selbstständig verschickt oder gebucht wird.	wann=24.12.2026
+zwilling-nacht-stoppen	ohnewort	Über Nacht Hände weg, alles wartet auf mich.	wann=24.12.2026
+zwilling-nacht-stoppen	wenigdeutsch	Nacht heute Zwilling nicht arbeiten.	wann=24.12.2026
+zwilling-nacht-stoppen	fehlt	Der Zwilling soll in einer Nacht nichts tun, ich sag nur noch welche.	fragt=wann
+aufgabe-mir	mundart	Leg mr a Uffgab a: Stundazettel durchgucka.	text=Stundenzettel durchsehen
+lehre-auf	rede	Du, die Lektion zu Probeheim haben wir zu früh zugemacht, hol die zurück.	ort=Probeheim Strecke
+lehre-auf	ohnewort	Zu Probeheim will ich im Erfahrungsblatt weiterschreiben, es ist aber zu.	ort=Probeheim Strecke
+lehre-auf	wenigdeutsch	Gbf Lernen nicht fertig, wieder auf.	ort=Musterstadt Gbf
+lehre-auf	zwei	Mach die Tunnel-Lektion auf, die von Modellingen ebenfalls.	ort=Übungstal Tunnel
+lehre-zu	tipp	gbf lektion abschliesn	ort=Musterstadt Gbf
+lehre-zu	ohnewort	Aus dem Tunnel haben alle ihre Schlüsse gezogen, das Erfahrungsthema ist damit beendet.	ort=Übungstal Tunnel
+lehre-zu	ohnewort	Zu Probeheim soll im Erfahrungsblatt nichts mehr offen stehen.	ort=Probeheim Strecke
+regel-standard	kurz	Notenregeln auf Standard	-
+regel-standard	kurz	Punkte-Regeln zurücksetzen	-
+regel-standard	kurz	Standardnoten wiederherstellen	-
+regel-standard	tipp	setz die noten regel auf standad	-
+regel-standard	ohnewort	Alle unsere Änderungen an den Plus- und Minuspunkten sollen verfallen.	-
+regel-standard	wenigdeutsch	Punkte Regel alle wie alt, normal machen.	-
+regel-standard	fehlt	Setz die Regel zurück.	fragt=text
+regel-note	rede	Du, beim fehlenden Tankbeleg sind sechs Punkte Abzug zu hart, mach drei.	text=Tankbeleg fehlt; menge=-3
+regel-note	mundart	Für saubere Wagen jibbet zwee Pluspunkte, stell det so ein.	text=sauberer Wagen; menge=2
+regel-note	ohnewort	Gute Rückmeldung vom Kunden ist mir ab sofort fünf Punkte obendrauf wert.	text=Lob vom Kunden; menge=5
+regel-note	fehlt	Stell bei der Notenregel auf -4 Punkte.	menge=-4; fragt=text
+ablehnen	kurz	mach ich nicht, Aufgabe	-
+ablehnen	kurz	Inventur-Aufgabe zurückweisen	text=Inventur
+ablehnen	zwei	Sag zur Schlüssel-Aufgabe nein und zur Helm-Aufgabe auch.	text=Schlüssel
+ziel	kurz	neues Wochenziel: null Verspätungen	text=null Verspätungen
+ziel	rede	Du, als Ziel für nächste Woche nehmen wir: alle Zettel bis Freitag, setz das.	wann=KW 53; text=alle Zettel bis Freitag
+ziel	tipp	setz wochnziel zaun repariren	text=Zaun reparieren
+ziel	fehlt	Setz das Wochenziel.	fragt=text
+verlauf-richtig	kurz	richtigstellen: Alba war krank	wer=Alba Testmann; text=war krank
+verlauf-richtig	mundart	Dr Eintrag vo geschtern isch falsch, dr Joris war z Testdorf.	wann=23.12.2026; wer=Joris Fernbach; ort=Testdorf BÜ
+verlauf-richtig	mundart	Im Valauf steht a Schmarrn, da Piet war krank, ned im Urlaub.	wer=Piet Entwurf; text=krank, nicht Urlaub
+verlauf-richtig	mundart	Wat da im Verlauf vom Dienstag steht, is Kappes: Et war Kombi 3, nit Kombi 4.	wann=22.12.2026; wagen=Kombi 3
+verlauf-richtig	ohnewort	Was da über Arvid am 21. vermerkt ist, gehört so nicht: Arvid hatte frei.	wer=Arvid Brachfeld; wann=21.12.2026; text=hatte frei
+ablehnung-grund	ohnewort	Warum ich Nein gesagt habe, stimmt so nicht mehr: eigentlich liegt es an der fehlenden Unterweisung.	text=fehlende Unterweisung
+ablehnung-grund	ohnewort	Das »nicht mein Bereich« bei meiner Zurückweisung klingt hart, schreib lieber »bin ausgelastet«.	text=bin ausgelastet
+ablehnung-grund	fehlt	Ändere den Grund meiner Ablehnung.	fragt=text
+vorschlag-aufgabe	tipp	mach aus den vorschlg winterreifen eine aufgabe	text=Winterreifen
+vorschlag-aufgabe	wenigdeutsch	Idee Handschuh gut, machen Aufgabe.	text=Handschuhe
+tb-auftrag	kurz	Tagesbericht Auftrag 9003 rein	text=A-9003
+tb-auftrag	rede	Ähm, gestern, Tagesbericht, da gehört noch A-9001 rein.	text=A-9001; wann=23.12.2026
+tb-auftrag	mundart	Schreib in mein Tagesbericht dr Uftrag A-9003 nei.	text=A-9003
+tb-auftrag	tipp	tagesbricht auftrag a9001 übernehmen	text=A-9001
+tb-auftrag	wenigdeutsch	Tagebuch Arbeit: Auftrag 9005 rein.	text=A-9005
+tb-hinweis	kurz	Hinweis Tagesbericht bestätigen	-
+tb-hinweis	tipp	datenschutzhinwies bestätigen	-
+tb-hinweis	ohnewort	Zur Info über die Speicherung beim Tagesbericht: zur Kenntnis genommen.	-
+tb-hinweis	wenigdeutsch	Text Daten Tagesbericht verstanden, bestätigen.	-
+tb-schwarz	rede	Du, im Tagesbericht vom Dienstag steht was Privates, mach den Verlauf unlesbar.	wann=22.12.2026
+tb-schwarz	mundart	Schwärz amol mein Tagesbericht vom Meendig.	wann=21.12.2026
+tb-schwarz	mundart	Der Tagesbericht vun jestern, maach dä onläserlich.	wann=23.12.2026
+tb-schwarz	fehlt	Ein Tag in meinem Bericht muss unleserlich werden.	fragt=wann
+aufgabe_weg	kurz	Reifenaufgabe bitte streichen	text=Reifen
+aufgabe_weg	mundart	Haus de Aufgab mitm Kran raus, is hinfällig.	text=Kran
+aufgabe_weg	ohnewort	Der Punkt »Kuchen besorgen« soll gar nicht mehr existieren.	text=Kuchen besorgen
+aufgabe_weg	ohnewort	Das Schlüsselthema hab ich falsch angelegt, vernichte den Eintrag in der Aufgabenliste.	text=Schlüssel
+aufgabe_weg	ohnewort	Die Sache für Dario wird gestrichen, nicht erledigt, einfach raus aus der Liste.	wer=Dario Beispiel
+aufgabe_weg	zwei	Lösch die Aufgabe Zaun und leg sie neu für Enno an.	text=Zaun
+aufgabe_weg	zwei	Entfern die Aufgabe Schlüssel, die Aufgabe Helme gleich mit.	text=Schlüssel
+aufgabe_wort	rede	Du, schreib bei der Helm-Aufgabe dazu, dass die Lieferung erst im Januar kommt.	text=Helme: Lieferung erst im Januar
+aufgabe_wort	mundart	Schreib zur Uffgab Lampa: Ladekabel liegt im Bus 5.	wagen=Bus 5; text=Lampen: Ladekabel im Bus 5
+aufgabe_wort	mundart	Bei die Aufgabe Werkstatt notierste: Termin hab ick noch nich.	text=Werkstatt: noch kein Termin
+aufgabe_termin	tipp	setz termn für aufgbe inventur 8.1.	text=Inventur; wann=08.01.2027
+aufgabe_termin	ohnewort	Trag mir ein Zeitfenster am Montagvormittag für das Prüfen der Baken-Aufgabe ein.	text=Baken; wann=28.12.2026
+aufgabe_stand	kurz	Inventur-Aufgabe angefangen	text=Inventur in Arbeit
+aufgabe_stand	rede	Also Angebot prüfen ist vom Tisch, als erledigt markieren.	text=Angebot prüfen erledigt
+aufgabe_stand	rede	Wily, an der TÜV-Aufgabe sitz ich dran, halt das so fest.	text=TÜV in Arbeit
+ziel_stand	tipp	das zil alle schlüssel gezält ist ereicht	text=Alle Schlüssel gezählt: erreicht
+ziel_stand	tipp	ziel inventur nich erreicht melden	text=Inventur: nicht erreicht
+ziel_stand	ohnewort	Was wir uns für KW 51 vorgenommen hatten, ist zu achtzig Prozent gelungen, halt das beim Ziel fest.	wann=KW 51; text=80 Prozent erreicht
+ziel_stand	fehlt	Beim Ziel Alle Schlüssel gezählt soll eine Beurteilung rein.	text=Alle Schlüssel gezählt; fragt=text
+bericht_stand	kurz	Lohnbericht gelesen	text=Bericht Lohnbuchhaltung: gelesen
+bericht_stand	rede	Ähm, Einkaufsbericht, da ist nix mehr zu tun, erledigt.	text=Bericht Einkauf: erledigt
+bericht_stand	mundart	Dr Bericht vo dr Lohnbuchhaltung han i glesa.	text=Bericht Lohnbuchhaltung: gelesen
+entscheidung_fall	kurz	Kombi 4 muss entschieden werden	wagen=Kombi 4
+uebersetzen	kurz	Übersetz für Enno: Zaun fehlt	wer=Enno Sandmark; text=Zaun fehlt
+uebersetzen	kurz	Piet auf seiner Sprache: Treffpunkt	wer=Piet Entwurf; text=Treffpunkt
+uebersetzen	rede	Also die Ansage für Arvid, Helm auf, bitte in Arvids Sprache.	wer=Arvid Brachfeld; text=Helm auf
+uebersetzen	ohnewort	Mach aus »bitte Ausweis mitbringen« etwas, das Dario in Darios Sprache versteht.	wer=Dario Beispiel; text=bitte Ausweis mitbringen
+dauerauftrag-anlegen	kurz	wöchentlich freie Wagen sagen	text=freie Wagen wöchentlich
+dauerauftrag-anlegen	kurz	morgens immer Wetter melden	text=Wetter jeden Morgen
+dauerauftrag-anlegen	rede	Du, sag mir ab jetzt jeden Tag um sechs, wer draußen fehlt.	text=täglich 6 Uhr: wer fehlt
+dauerauftrag-anlegen	mundart	Meld dir jeden Tach wejen die Krankmeldungen.	text=täglich Krankmeldungen
+dauerauftrag-anlegen	tipp	sag mir jeden tag wer urlab hat	text=täglich Urlaub
+dauerauftrag-anlegen	ohnewort	Gewöhn dir an, mir an jedem Monatsersten die Stunden vom Team zu nennen.	text=monatlich am 1. Stunden Team
+josan-wache	kurz	um 15 Uhr: Enno anrufen	wann=24.12.2026 15:00; text=Enno Sandmark anrufen
+josan-wache	mundart	Klingel mir Mittwoch an, det ick den Wagen abhole.	wann=30.12.2026; text=Wagen abholen
+josan-wache	ohnewort	Ich vergess sonst, am Montag den Beleg abzugeben, pieps dann.	wann=28.12.2026; text=Beleg abgeben
+nachricht-senden	kurz	Linus: Schlüssel liegt hinten	wer=Linus Tannreich; text=Schlüssel liegt hinten
+nachricht-senden	rede	Wily, funk den Sverre an: Kunde kommt um elf.	wer=Sverre Morgental; text=Kunde kommt um 11
+nachricht-senden	rede	Ähm, Nachricht an Joris, gute Besserung.	wer=Joris Fernbach; text=gute Besserung
+nachricht-senden	tipp	schik linus: bus steht vor der tür	wer=Linus Tannreich; text=Bus steht vor der Tür
+nachricht-senden	ohnewort	Lass Arvid wissen: Arvids Jacke hängt bei uns im Büro.	wer=Arvid Brachfeld; text=deine Jacke hängt im Büro
+nachricht-senden	ohnewort	Gib an Sverre durch, dass wir uns am Tor zwei treffen.	wer=Sverre Morgental; text=Treffen am Tor zwei
+nachricht-senden	wenigdeutsch	Du sagen Elif: ich fertig, komm.	wer=Elif Übungsberg; text=ich bin fertig, komm
+feierabend	kurz	Team macht Feierabend	-
+feierabend	kurz	wir sind fertig, Feierabend	-
+feierabend	mundart	Mir machad jetzt Feierobend, s ganze Team.	-
+feierabend	ohnewort	Die Mannschaft hat die Westen ausgezogen und fährt nach Hause.	-
+feierabend	fehlt	Meld Feierabend, aber nur für einen Teil von uns.	fragt=wer
