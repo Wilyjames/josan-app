@@ -38,9 +38,11 @@ const BEDINGUNG = {
   [ZUORDNUNG_UNKLAR]: (n) => ({ text: `Im Plan klären, welche Person mit ${n} gemeint ist`, dienst: "einsatzleiter" }),
 };
 
-/** Eingeteilt ist noch nicht zugesagt (`wartet`, 25.12.) : der Platz ist besetzt, « Bereit » wäre ein Versprechen für jemanden, der noch nicht geantwortet hat. Ab drei Personen eine Zahl. */
+/** Eingeteilt ist noch nicht zugesagt (`wartet`, 25.12.) : der Platz ist besetzt, « Bereit » wäre ein Versprechen für jemanden, der noch nicht geantwortet hat. Ab drei Personen eine Zahl.
+ *  Wessen Platz der Richter schon wieder offen zählt (abwesend, gesperrt), von dem wird keine Zusage mehr erwartet (JUMEAU-2 ; vu à l'écran : « Piet ist abwesend », dessous « Piet muss noch zusagen »). */
 function zusageFehlt(s, kommt) {
-  const l = L(s.wartet).filter((p) => s.p.da.some((h) => gleicherName(h.name, p.name)) && !L(s.weg).some((w) => gleicherName(w.name, p.name)) && !kommt.some((c) => gleicherName(c.name, p.name)));
+  const raus = (h) => L(s.posten).some((x) => x.code === h.code && !x.hier.some((n) => gleicherName(n, h.name)));
+  const l = L(s.wartet).filter((p) => s.p.da.some((h) => gleicherName(h.name, p.name) && !raus(h)) && !L(s.weg).some((w) => gleicherName(w.name, p.name)) && !kommt.some((c) => gleicherName(c.name, p.name)));
   return l.length > 2 ? [{ text: `${l.length} Personen müssen noch zusagen`, dienst: null, wer: `${l.length} Personen`, name: "", maId: "" }] : l.map((p) => ({ ...BEDINGUNG[UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT](p.name), wer: p.name, name: p.name, maId: txt(p.maId) }));
 }
 /** Les places posées dans une Schicht du plan. `weg` : qui n'y est plus ; quelqu'un d'inconnu des Stammdaten (une autre firme) tient sa place, le juge ne le connaît pas. */
@@ -96,7 +98,7 @@ export function dossierMachbarkeit({ schichten = [], weeks = null, sd = null, ve
       const fremd = fremdLeser(z.code, s.p.iso), n = z.naechte[0], K = kLesen(n, fremd), paar = Array.isArray(n.kandidaten);
       // qui tient déjà sa place dans CE Kasten, et que le juge laisse entrer ; absente ou gesperrt, sa place est ouverte
       const hier = s.p.da.filter((h) => h.code === z.code && (paar ? [...K].some(([k, c]) => c.schonHier && (h.maId ? h.maId === k : gleicherName(c.name, h.name))) : L(n.mobilisierbar).some((m) => gleicherName(m, h.name)))).map((h) => h.name), offen = Math.max(0, z.anzahl - hier.length);
-      const x = { s, fremd, code: z.code, anzahl: z.anzahl, label: z.label, n, K, paar, offen, kommt: paar ? [] : [...n.sicher.filter((name) => !hier.some((h) => gleicherName(h, name))).map((name) => ({ name, sicher: true })), ...n.zuBestaetigen.filter((u) => !fremd(u)).map((u) => ({ ...u, sicher: false }))], fehlt: n.fehlt + (paar ? 0 : n.zuBestaetigen.filter(fremd).length), konflikt: [] };
+      const x = { s, fremd, hier, code: z.code, anzahl: z.anzahl, label: z.label, n, K, paar, offen, kommt: paar ? [] : [...n.sicher.filter((name) => !hier.some((h) => gleicherName(h, name))).map((name) => ({ name, sicher: true })), ...n.zuBestaetigen.filter((u) => !fremd(u)).map((u) => ({ ...u, sicher: false }))], fehlt: n.fehlt + (paar ? 0 : n.zuBestaetigen.filter(fremd).length), konflikt: [] };
       s.posten.push(x); POSTEN.push(x);
     }
     S.set(s.id, s);

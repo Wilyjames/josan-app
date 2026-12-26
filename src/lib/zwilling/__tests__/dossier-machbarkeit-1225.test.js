@@ -36,6 +36,10 @@ describe("les quatre réponses", () => {
     expect(eine(w, S(2, 0, { wartet: A })).z).toMatchObject({ antwort: "bedingung", satz: "Anna Muster muss noch zusagen.", offen: 0 }); expect(eine(w, S(2, 0, { wartet: [] })).z.antwort).toBe("bereit"); expect(eine(w, S(2, 0, { wartet: [{ name: "Wer Anders" }] })).z.antwort).toBe("bereit");
     const drei = ["Anna", "Bernd", "Carla"].map((n) => ["150 SA", `${n} Muster`, `ma-${n.toLowerCase()}`]), alle = drei.map(([, name, maId]) => ({ name, maId })), z = eine(mit(["Musterstadt", { 0: drei }]), S(2, 0, { wartet: alle })).z; if (z.antwort === "bedingung") expect(z.satz).toMatch(/3 Personen müssen noch zusagen/); else expect(z.antwort).not.toBe("bereit");
   });
+  it("wer abwesend ist, muss nicht mehr zusagen : nur, wer für ihn kommt (JUMEAU-2)", () => {
+    const w = mit(["Musterstadt", { 0: [["150 SA", "Anna Muster", "ma-anna"]] }]); w.antraege = [...(w.antraege || []), { id: "weg-anna", maId: "ma-anna", name: "Anna Muster", typ: "urlaub", von: "2026-10-12", bis: "2026-10-12", status: "genehmigt" }];
+    const { z } = eine(w, S(2, 0, { wartet: [{ name: "Anna Muster", maId: "ma-anna" }] })); expect(z.offen).toBe(1); expect(z.satz).not.toMatch(/Anna/); expect(z.satz).toMatch(/Bernd Muster/);
+  });
   it("Mit Bedingung : laquelle, et qui la lève", () => {
     const { z } = eine(mit(["Musterstadt", { 2: [["100 SI"], ["100 SI"]] }]), S(2, 2));
     expect(z.antwort).toBe("bedingung"); expect(z.bedingungen).toEqual([{ text: "Dirk Muster muss noch zusagen", dienst: null, wer: "Dirk Muster", name: "Dirk Muster", maId: "ma-dirk" }]); expect(z.namen).toContain("Carla Muster");

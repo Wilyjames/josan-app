@@ -145,6 +145,14 @@ describe("Zwilling-Steuerung : les gestes et leur retour", () => {
   });
 });
 
+describe("Zwilling-Steuerung : « warten auf dein Ja » en haut et dans les Bereiche (JUMEAU-2, 26.12.)", () => {
+  it("ce qui attend depuis une semaine passée compte aussi dans son Bereich", () => {
+    const pult = { schluessel: {}, domaenen: [{ id: "geld", autopilot: 3, ablaeufe: [{ id: "a" }, { id: "b" }] }] }, woche = { faelle: [{ ablauf: "a", status: "wartet_ja", n: 15 }, { ablauf: "a", status: "ausgefuehrt", n: 2 }] };
+    const eins = (heute) => bereiche({ pult, woche, heute })[0];
+    expect(eins({ wartet_ja: 18, wartet_je: { a: 16, b: 2 } })).toMatchObject({ faelle: 17, wartend: 18, aelter: 3 }); expect(eins({ wartet_ja: 18 })).toMatchObject({ wartend: 15, aelter: 0 }); expect(eins(null).wartend).toBe(15);
+  });
+});
+
 describe("Zwilling-Steuerung : chaque profil, ses nombres (Chef, 24.12., 00:09)", () => {
   it("« warten auf dein Ja » : les Abläufe du profil, jamais le nombre de toute la firme ; pas donné : pas lu", () => {
     const h = { zahl: { ausgefuehrt: 2 }, liste: [{ ablauf: "a", status: "ausgefuehrt" }, { ablauf: "b", status: "ausgefuehrt" }], wartet_ja: 19, wartet_je: { a: 3, b: 16 } };

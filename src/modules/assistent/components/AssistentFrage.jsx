@@ -97,7 +97,7 @@ const STIMME_TEXT = Object.freeze({
   diktat_netz: "Die Spracherkennung braucht eine Internetverbindung.",
   diktat_fehler: "Die Spracherkennung wurde abgebrochen.",
   diktat_nicht_verfuegbar: "Dieses Gerät kann keine Sprache erkennen.",
-  diktat_nichts_gehoert: "Ich habe nichts gehört. Bitte auf das Mikrofon tippen und gleich danach sprechen.",
+  diktat_nichts_gehoert: "Ich habe nichts gehört. Bitte auf das Mikrofon tippen und gleich danach sprechen.", diktat_unklar: "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.", kein_mann: "Wilys Stimme kommt noch auf dieses Gerät. Die Antwort steht hier.",
   diktat_dienst_fehlt: "Dieser Browser bietet hier keine Spracherkennung an. Bitte Chrome oder Edge verwenden, oder mit Windows-Taste + H in das Feld diktieren.",
   diktat_dienst_fehlt_mobil: "Dieser Browser bietet hier keine Spracherkennung an. Bitte in das Feld tippen und die Mikrofon-Taste der Tastatur benutzen.",
   diktat_sprache: "Die Spracherkennung dieses Browsers kennt die eingestellte Sprache nicht.",  diktat_speicher: "Die Erlaubnis lässt sich auf diesem Gerät nicht speichern (Speicher voll oder privates Fenster). Ohne gespeicherte Erlaubnis bleibt das Mikrofon aus.",   // TRANCHÉ 11.11 (D1)
@@ -746,7 +746,7 @@ export default function AssistentFrage({
       sprache: ohr, speicher: sp, namen: () => (kontext && kontext.drole ? namenDerWelt(weltJetzt(), kontext.drole) : null),   // josan:stimme_haus_1224 : nur Namen, die dieser Schirm schon zeigt
       onZustand: (z, mehr) => { setLaedt(z === "laedt" ? (mehr && mehr.anteil) || 0 : z === "denkt" ? 0 : null); if (z === "laedt" && mehr && mehr.mb) setLadeMb(mehr.mb);
         if (z === "genauer") { setHoert(false); setGenauer(true); if (mehr && mehr.text) setText(mehr.text); } else if (z === "zweit_fehlt") setZweitFehlt((x) => x || { mb: (mehr && mehr.mb) || 280, anteil: null }); },
-      onText: (t2, endgueltig, mehr) => { setText(t2); if (endgueltig && mehr && mehr.server) { setGenauer(false); nichtGleich(); gleichWeg.current = setTimeout(() => { gleichWeg.current = null; stellen(t2, { gesprochen: kontoHandelnAn() }); }, OHR_LESEN_MS); } else if (endgueltig) { setGenauer(false); stellen(t2, { gesprochen: kontoHandelnAn(), gleich: (mehr && mehr.gleich) || null }); } },
+      onText: (t2, endgueltig, mehr) => { setText(t2); if (endgueltig && mehr && mehr.server && !mehr.sofort) { setGenauer(false); nichtGleich(); gleichWeg.current = setTimeout(() => { gleichWeg.current = null; stellen(t2, { gesprochen: kontoHandelnAn() }); }, OHR_LESEN_MS); } else if (endgueltig) { setGenauer(false); stellen(t2, { gesprochen: kontoHandelnAn(), gleich: (mehr && mehr.gleich) || null }); } },
       onEnde: (grund) => {
         setHoert(false); setLaedt(null); setGenauer(false); diktat.current = null;
         const motiv = diktatGrund(grund, plattformVon());
@@ -1049,7 +1049,7 @@ export default function AssistentFrage({
 
       {zustimmung ? (
         <div className="ja-zustimmung" data-anker="assistent.zustimmung" role="dialog" aria-label={tt("Spracheingabe erlauben")}>
-          <p>{ohr === "de" && aufGeraet(ohr) && ohrFrageOffen(sp) ? tt("Damit Wily dich gut versteht, geht deine Aufnahme (höchstens 30 Sekunden) an unseren Server und von dort an den KI-Dienst von Cloudflare. Mitgeschickt werden Namen von Baustellen und Personen, die du hier siehst. Die Aufnahme wird nicht aufbewahrt. Ohne Netz hört dein Gerät selbst zu. Du kannst auch nur auf diesem Gerät hören lassen.") : aufGeraet(ohr) ? tt("Deine Stimme wird auf diesem Gerät erkannt. Nur wenn das nicht geht, hilft der Dienst deines Browsers; er kann die Aufnahme an seinen Anbieter senden. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.") : tt("Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnahme an seinen Anbieter senden. Wily selbst sendet nichts. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.")}</p>{ohrWahl.kann ? <OhrSprache ohr={ohr} waehlen={ohrWahl.waehlen} /> : null}
+          <p>{ohr === "de" && aufGeraet(ohr) && ohrFrageOffen(sp) ? tt("Wily hört dir über unseren Server und Cloudflare zu. Deine Aufnahme wird dort nicht aufbewahrt.") : aufGeraet(ohr) ? tt("Deine Stimme wird auf diesem Gerät erkannt. Nur wenn das nicht geht, hilft der Dienst deines Browsers; er kann die Aufnahme an seinen Anbieter senden. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.") : tt("Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnahme an seinen Anbieter senden. Wily selbst sendet nichts. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.")}</p>{ohrWahl.kann ? <OhrSprache ohr={ohr} waehlen={ohrWahl.waehlen} /> : null}
           <div className="ja-gesten">
             <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.zustimmung-ja" onClick={() => erlauben(ohr === "de" && aufGeraet(ohr) && ohrFrageOffen(sp) ? true : null)}>{tt("Erlauben")}</button>{ohr === "de" && aufGeraet(ohr) && ohrFrageOffen(sp) ? <button type="button" className="ja-btn" data-anker="assistent.zustimmung-geraet" onClick={() => erlauben(false)}>{tt("Nur auf diesem Gerät")}</button> : null}
             <button type="button" className="ja-btn" onClick={() => setZustimmung(false)}>{tt("Nicht jetzt")}</button>

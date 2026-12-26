@@ -93,7 +93,8 @@ export async function wissenLesen({ ursache, dinge: roh, wer = werJetzt() }) {
   // JUMEAU-2 25.12. : sagt die erste Rechnung « Hier fehlt niemand mehr », kommen die Knöpfe einer anderen Ursache dazu (absage → zusage) ; auch die werden vor dem Zeigen gelesen, sonst steht « Jetzt erinnern » da und tut nichts
   const gelesen = new Set(), t = await tueren();
   for (let runde = 0; runde < 3; runde += 1) {
-    const je = new Map(); for (const { loesung: l, dinge: d } of loesungenFuer(ursache, dinge, wer)) if (l.wissen) { const k = `${l.wissen}|${l.ursache}`; if (!gelesen.has(k)) je.set(k, [l.wissen, l.ursache, jedeEinmal([...((je.get(k) || [])[2] || dinge), ...d])]); } if (!je.size) break;
+    const je = new Map(), alle = [...loesungenFuer(ursache, dinge, wer), ...(dinge.length > 1 ? dinge.flatMap((d) => loesungenFuer(ursache, [d], wer, { zeile: true })) : [])];   // auch was nur an seiner Zeile steht (« Anderes Fahrzeug zuteilen ») : sonst blieb nach « Rückgängig » die Antwort von vorhin stehen
+    for (const { loesung: l, dinge: d } of alle) if (l.wissen) { const k = `${l.wissen}|${l.ursache}`; if (!gelesen.has(k)) je.set(k, [l.wissen, l.ursache, jedeEinmal([...((je.get(k) || [])[2] || dinge), ...d])]); } if (!je.size) break;
     for (const [k, [n, u, l]] of je) { gelesen.add(k); if (typeof t[n] === "function") try { await t[n]({ ursache: u, dinge: l }, wer); neu = true; } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); } }
   }
   return neu;
