@@ -157,6 +157,8 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 
 **67b EN PRODUCTION 26.12. 17:00** (3f69a399b1a, `index-B-psAuoz.js` servi par josan-cockpit.de, démarrage vu à 1440 et 390 ; au TEST avant : 254 écrans, 15 511 essais verts). Fonctions zwilling-ersatz et zwilling-nacht, clés `zwilling:ziel_nachweise_1226` et `smart:kette_klar_1226` allumées. **67c** (Wily prend « den » pour un pronom, faute du 67) au TEST. 28 fenêtres sur 28 : interdits reçus et nettoyage faits (16:51).
 
+**67c EN PRODUCTION 26.12. 17:24** (c120626dc0f, `index-D7sX6rRE.js`, démarrage vu à 1440 et 390 ; 254 écrans, 14 249 essais de Wily verts) : « den Krankenstand » ne devient plus « den Bus 5 » ; carte Ketten au réseau coupé. La vraie réparation suit dans le **67d** (règle réunie d0755daa435, Monatsabschluss du Teamleiter, « Bruno fällt aus » dans un chat, message à tous). **68** (la ville) part au TEST.
+
 67 = Wily et Lage ; 67b = accident « kleinen Unfall », Umsatz d'un client, ligne TÜV (S5 040599862e0) ; 68 = la ville ; 69 = poste de pilotage.
 
 ## Ses consignes permanentes (elles ne se terminent pas)
