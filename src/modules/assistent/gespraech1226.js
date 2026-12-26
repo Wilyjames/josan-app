@@ -161,13 +161,13 @@ function kurzeFrage(k, l, z) {
 }
 /** « wer fährt den? », « wann muss der zum TÜV? », « wer ersetzt den? » : das Fürwort wird zum Namen, wenn Wily den Satz dann versteht. */
 function fuerwort(k, l, z, { P, V, A, wann }) {
-  if (!z.kennt || !/^(?:und\s+)?(?:wer|wen|wem|was|wie|wo|wohin|wann|welche[rsnm]?|bis|seit|ist|sind|hat|haben|kann|muss|darf|kommt|warum|gibt|braucht)(?=\s)/iu.test(k) || k.split(/\s+/u).length > 10 || drin(z.woerter.personen, k).length || wagenIn(k).length) return null;
+  if (!z.kennt || /(?:^|\s)wie\s+(?:sieht|steht|geht|schaut)[’']?s?(?:\s+es)?(?=\s|$)/iu.test(k) || !/^(?:und\s+)?(?:wer|wen|wem|was|wie|wo|wohin|wann|welche[rsnm]?|bis|seit|ist|sind|hat|haben|kann|muss|darf|kommt|warum|gibt|braucht)(?=\s)/iu.test(k) || k.split(/\s+/u).length > 10 || drin(z.woerter.personen, k).length || wagenIn(k).length) return null;
   const m = /(^|\s)(ihn|ihm|ihr|sie|er|den|dem|der|die|das|es|denen|ihnen)(?=$|\s+(?:\p{Ll}|\d))/u.exec(k); if (!m || /^(?:die|das|der|den|dem)$/u.test(m[2]) && /^\s+(?:meisten|wenigsten|ganze|letzte|nächste|erste|beiden|anderen)/u.test(k.slice(m.index + m[0].length))) return null;
-  const g = l.at(-1), acc = /^(?:den|ihn)$/u.test(m[2]), dat = /^(?:dem|ihm|ihr)$/u.test(m[2]), setz = (n) => `${gross(k.replace(m[0], `${m[1]}${n}`))}?`, viele = /^(?:die|sie|denen|ihnen)$/u.test(m[2]), kand = [];
+  const g = l.at(-1), acc = /^(?:den|ihn)$/u.test(m[2]), dat = /^(?:dem|ihm|ihr)$/u.test(m[2]), setz = (n) => `${gross(k.replace(m[0], `${m[1]}${n}`))}?`, viele = /^(?:die|sie|denen|ihnen)$/u.test(m[2]), einer = P && P === g && !P.person && P.personen.length > 1 && /^(?:er|ihn|ihm|ihr)$/u.test(m[2]), kand = [];   // « er », und mehrere stehen da : gefragt wird nach dem Menschen, nie nach dem Ort
   const auto = V && V.wagen.length === 1 && !viele ? `${acc ? "den" : dat ? "dem" : "der"} ${V.wagen[0]}` : null, mensch = P ? (P.person ? P.person : viele && P.personen.length > 1 && P.personen.length < 6 ? aufzaehlen(P.personen) : null) : null;
-  if (auto && (V === g || /fähr|tüv|werkstatt|tank|versicher|kilometer|reifen|wartung|inspektion/iu.test(k))) kand.push(auto); if (mensch) kand.push(mensch); if (auto && !kand.includes(auto)) kand.push(auto); if (g.haeuser.length === 1) kand.push(g.haeuser[0]); if (g.projekt) kand.push(`Projekt ${g.projekt}`); if (A && A === g && A.artikel.length === 1) kand.push(A.artikel[0]); if (g.ort) kand.push(g.ort);
+  if (auto && (V === g || /fähr|tüv|werkstatt|tank|versicher|kilometer|reifen|wartung|inspektion/iu.test(k))) kand.push(auto); if (mensch) kand.push(mensch); if (auto && !kand.includes(auto)) kand.push(auto); if (!einer && g.haeuser.length === 1) kand.push(g.haeuser[0]); if (!einer && g.projekt) kand.push(`Projekt ${g.projekt}`); if (A && A === g && A.artikel.length === 1) kand.push(A.artikel[0]); if (!einer && g.ort) kand.push(g.ort);
   const treffer = kand.find((n) => z.kennt(setz(n))); if (treffer) return { satz: setz(treffer) };
-  if (P && P === g && !P.person && P.personen.length > 1 && !viele && z.kennt(setz(P.personen[0]))) return welche("Wen meinst du?", P.personen, setz); return null;
+  if (P && P === g && !P.person && P.personen.length > 1 && !viele && !z.folgt() && z.kennt(setz(P.personen[0]))) return welche("Wen meinst du?", P.personen, setz); return null;
 }
 
 // ---- der Auftrag mit « ihn », « das », « davon », « dort », « die erste » ----------------------------------
@@ -231,7 +231,7 @@ function kurzesTun(k) { const m = /^(?:(?:okay|ok|passt|gut|ja|stimmt|stimmt so|
  *  weder eine Frage noch ein Auftrag ist, und nur, was die Leser dann wirklich kennen. Ein Auftrag wird eine Karte mit ihrem « Ja » ; dort steht, was ergänzt ist.
  */
 function ergaenzt(k, l, z, { fragt, ordre }) {
-  const w = k.split(/\s+/u).length, g = l.at(-1); if (!g || !z.kennt || !ordre || w < 2 || w > 9 || /:/u.test(k)) return null; const tut = !fragt && TUN.test(k); if (ordre(k) || z.kennt(`${k}?`)) return null; if (!tut && !FRAGEWORT.test(k)) return null;
+  const w = k.split(/\s+/u).length, g = l.at(-1); if (!g || !z.kennt || !ordre || w < 2 || w > 9 || /:/u.test(k)) return null; const tut = !fragt && TUN.test(k); if (/(?:^|\s)(?:er|sie|ihn|ihm|ihr|ihnen|denen)(?=\s|$)/iu.test(k) || ordre(k) || z.kennt(`${k}?`) || z.folgt()) return null;   /* « wie viele Tage Urlaub hat er noch » : wer, das fragt der Leser der Folgefragen */ if (!tut && !FRAGEWORT.test(k)) return null;
   const mit = (f) => l.slice(-3).reverse().find(f), P = mit((y) => y.person || y.personen.length === 1), p = P && (P.person || P.personen[0]), wann = wannVon(g, z.heute, z.jetzt), tag = wann && wann !== "heute" && !HAT_TAG.test(k) ? ` ${wann}` : "", hat = (n) => teile(k).some((t) => t.length > 3 && teile(n).includes(t));
   const dinge = [p && !drin(z.woerter.personen, k).length && !hat(p) && [`von ${p}`, `für ${p}`, p], g.wagen.length === 1 && !hat(g.wagen[0]) && [`für ${g.wagen[0]}`, g.wagen[0]], g.haeuser.length === 1 && !hat(g.haeuser[0]) && [`in ${g.haeuser[0]}`], g.artikel.length === 1 && [g.artikel[0]], g.projekt && !hat(g.projekt) && [`für Projekt ${g.projekt}`], g.ort && !hat(g.ort) && [`in ${g.ort}`]].filter(Boolean);
   const kand = [...dinge.flatMap((d) => (tag ? [`${k} ${d[0]}${tag}`, ...d.map((x) => `${k} ${x}`)] : d.map((x) => `${k} ${x}`))), ...(tag ? [`${k}${tag}`] : [])].slice(0, 9); for (const s of kand) if (tut ? ordre(s) : z.kennt(`${s}?`)) return { satz: tut ? s : `${s}?` }; return null;
@@ -276,9 +276,9 @@ function anderer(q, x, alle, z) {
   if (!/^(?:(?:nein|nee|ne)[\s,.!]+)?(?:lieber\s+)?(?:den|die|der)\s+(?:andere|zweite|dritte|nächste)[nr]?$/iu.test(q)) return null; const satz = karteVon(x), wer = drin(z.woerter.personen, satz)[0], liste = wer && [...alle.slice(0, -1)].reverse().find((y) => !y.befehl && y.personen.includes(wer) && y.personen.length > 1); if (!liste) return null;
   const and = liste.personen.filter((p) => p !== wer), setz = (n) => satz.replace(new RegExp(esc(wer), "iu"), () => n), st = x.befehl ? { statt: x } : {}, i = /zweite/iu.test(q) ? 1 : /dritte/iu.test(q) ? 2 : -1; if (i > 0 && liste.personen[i] && liste.personen[i] !== wer) return { satz: setz(liste.personen[i]), ...st }; return and.length === 1 ? { satz: setz(and[0]), ...st } : welche("Wen meinst du?", and, setz);
 }
-export function gespraech(roh, { faden = [], welt = null, kontext = null, jetzt = new Date(), woerter = {}, ordre = null, kennt = null } = {}) {
+export function gespraech(roh, { faden = [], welt = null, kontext = null, jetzt = new Date(), woerter = {}, ordre = null, kennt = null, folgt = null } = {}) {
   const q0 = txt(roh).replace(/[?.!\s]+$/u, ""), q = alsNein(q0); if (q !== q0) roh = q; const fragt = /\?\s*$/u.test(txt(roh)); if (!q || q.length > 140 || q.split(/\s+/u).length > 16) return null; const f = L(faden).filter((x) => x && !x.briefing && !x.denkt), x = f.at(-1); if (!x || (x.f && x.f.weiter)) return null;
-  const drole = (kontext && kontext.drole) || null, z = { woerter: { personen: [], baustellen: [], haeuser: [], projekte: [], ...woerter }, jetzt, heute: berlinTag(jetzt), drole, kennt }, k = q.replace(VORN, "").trim() || q;
+  const drole = (kontext && kontext.drole) || null, z = { woerter: { personen: [], baustellen: [], haeuser: [], projekte: [], ...woerter }, jetzt, heute: berlinTag(jetzt), drole, kennt, folgt: () => !!folgt && !!folgt(txt(roh)) }, k = q.replace(VORN, "").trim() || q;
   const alle = erbt(f.slice(-8).map((y) => lesen(y, z.woerter))), offen = x.befehl && x.stand === "offen" ? x : null, kart = f.map((y) => !!y.befehl).lastIndexOf(true), getan = !offen && kart >= f.length - 3 && kart >= 0 && f[kart].stand === "lauf" && f[kart].lauf && f[kart].lauf.ok && !f.slice(kart + 1).some((y) => TUN.test(satzVon(y))) ? f[kart] : null;
   // ① die Karte, die noch auf ihr « Ja » wartet
   if (offen) {
@@ -317,6 +317,7 @@ export function gespraech(roh, { faden = [], welt = null, kontext = null, jetzt 
   if (!drole) return null;
   if (drole === "teamleiter" && !x.befehl) { const wt = (/(?:^|\s)(heute|morgen|übermorgen|(?:am\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))(?=$|[\s?.!])/iu.exec(satzVon(x)) || [])[1], t = wt ? (/^(?:heute|morgen|übermorgen|am)/iu.test(wt) ? klein(wt).replace(/^am (\p{L})/u, (_, c) => `am ${c.toUpperCase()}`) : `am ${wt}`) : ""; if (t && /^(?:und\s+)?wer\s+(?:kommt\s+(?:alles\s+|noch\s+)?mit|ist\s+(?:alles\s+|noch\s+)?(?:dabei|bei mir))$/iu.test(k)) return { satz: `Wer arbeitet ${t}?` }; if (t && /^(?:und\s+)?wann (?:treffen wir uns|ist treffpunkt|muss ich (?:da|dort) sein|soll ich da sein|geht es los|geht's los|fangen wir an)$/iu.test(k)) return { satz: `Wann geht es ${t} los?` }; }
   const l = alle.filter((y) => !y.leer); if (!l.length) return null; const fragen = l.filter((y) => !y.befehl);
+  if (/^(?:bitte\s+)?(?:schick|send|leit)\p{L}*\s+(?:(?:ihm|ihr|ihnen|denen)\s+das|das\s+(?:ihm|ihr|ihnen|denen))(?:\s+(?:mal|bitte|weiter))*$/iu.test(k)) return null;   // die Antwort selbst geht hin : das kann der Faden schon
   // ④ der Auftrag über das, was dasteht
   const kurzTun = fragt ? null : kurzesTun(k), a = fragt ? null : auftrag(kurzTun || k, l, z); if (a) return a.satz && klein(a.satz) === klein(q) ? null : a; if (TUN.test(k) && !fragt) return ergaenzt(k, l, z, { fragt, ordre });
   if (!fragt && getan === null && V1(k, l)) return { satz: `Bring ${V1(k, l)} ${k}` };
