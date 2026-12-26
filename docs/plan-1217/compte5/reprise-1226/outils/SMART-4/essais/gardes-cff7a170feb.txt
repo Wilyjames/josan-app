@@ -1,0 +1,117 @@
+
+ RUN  v4.1.11 /home/user/wt/zs4
+
+ ❯ |baenke| src/__tests__/c3-dossier-audit-3-1219/dossier-audit-3-1219.test.jsx (14 tests | 1 failed) 378ms
+     × DossierSchirm.jsx, DispoChatFaeden.jsx (garde ma-chat-sprache-ui ⑥) et les fichiers épinglés intouchés ; le lecteur sans paie, sans lookbehind, sans px 234ms
+ ❯ |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js (40 tests | 6 failed) 16253ms
+   × chefin : äh die pension probe bis wann haben wir die denn gemietet 36ms
+   × chefin : welche baustellen sind denn jetz bald fertig ich sag mal bis ende januar 28ms
+   × chefin : was hört denn jetzt im januar alles auf an baustellen 22ms
+   × chefin : wer ist denn in test dorf am bahnübergang der verantwortliche von uns 31ms
+   × chefin : der mietvertrag von der wohnung modell bis wann können wir da eigentlich noch kündigen 26ms
+   × die Nachbarfragen behalten ihre Antwort 1167ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |baenke| src/__tests__/c3-dossier-audit-3-1219/dossier-audit-3-1219.test.jsx > ③ gardes > DossierSchirm.jsx, DispoChatFaeden.jsx (garde ma-chat-sprache-ui ⑥) et les fichiers épinglés intouchés ; le lecteur sans paie, sans lookbehind, sans px
+Error: NON PROUVÉ : src/modules/chat/components/DispoChatFaeden.jsx : complément trouvé 0 fois :  import { zeitOderLeer } from "../../../lib/zeitOderLeer.js";
+ ❯ vorParcours src/__tests__/c2-parcours-1222/_komplemente.js:1385:24
+    1383|     if (ohnePlanen && [...PLANEN_KOMPLEMENTE_APP, ...TEXTE_APP].some((…
+    1384|     const n = s.split(neu).length - 1;
+    1385|     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément tr…
+       |                        ^
+    1386|     s = s.replace(neu, () => alt);
+    1387|   }
+ ❯ src/__tests__/c3-dossier-audit-3-1219/dossier-audit-3-1219.test.jsx:121:74
+ ❯ src/__tests__/c3-dossier-audit-3-1219/dossier-audit-3-1219.test.jsx:121:44
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js > chefin : äh die pension probe bis wann haben wir die denn gemietet
+AssertionError: expected 'unt-f20' to be 'unt-f7' // Object.is equality
+
+Expected: "unt-f7"
+Received: "unt-f20"
+
+ ❯ src/__tests__/wily-1224/a4-fragen-1226.test.js:43:76
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js > chefin : welche baustellen sind denn jetz bald fertig ich sag mal bis ende januar
+AssertionError: expected 'Bis 31.01.2027: 3 Projekte enden. · P…' to match /Bis 31\.01\.2027: 3 Projekte enden.*…/u
+
+- Expected:
+/Bis 31\.01\.2027: 3 Projekte enden.*Testdorf BÜ: Projekt Übung Eins endet/u
+
++ Received:
+"Bis 31.01.2027: 3 Projekte enden. · Projekt Übung Eins endet am 31.12.2026, in 15 Tagen · Projekt Übung Zwei endet am 08.01.2027, in 23 Tagen · Projekt Übung Drei endet am 12.01.2027, in 27 Tagen"
+
+ ❯ src/__tests__/wily-1224/a4-fragen-1226.test.js:43:126
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js > chefin : was hört denn jetzt im januar alles auf an baustellen
+AssertionError: expected 'Januar 2027: 2 Projekte enden. · Proj…' to match /Januar 2027: 2 Projekte enden.*Probe…/u
+
+- Expected:
+/Januar 2027: 2 Projekte enden.*Probeheim Strecke: Projekt Übung Drei/u
+
++ Received:
+"Januar 2027: 2 Projekte enden. · Projekt Übung Zwei endet am 08.01.2027, in 23 Tagen · Projekt Übung Drei endet am 12.01.2027, in 27 Tagen"
+
+ ❯ src/__tests__/wily-1224/a4-fragen-1226.test.js:43:126
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js > chefin : wer ist denn in test dorf am bahnübergang der verantwortliche von uns
+AssertionError: expected 'koo-f7' to be 'plan-f15' // Object.is equality
+
+Expected: "plan-f15"
+Received: "koo-f7"
+
+ ❯ src/__tests__/wily-1224/a4-fragen-1226.test.js:43:76
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js > chefin : der mietvertrag von der wohnung modell bis wann können wir da eigentlich noch kündigen
+AssertionError: expected 'unt-f20' to be 'unt-f15' // Object.is equality
+
+Expected: "unt-f15"
+Received: "unt-f20"
+
+ ❯ src/__tests__/wily-1224/a4-fragen-1226.test.js:43:76
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js > die Nachbarfragen behalten ihre Antwort
+AssertionError: expected [ 'plan-f50', 'mat-f20', …(6) ] to deeply equal [ 'plan-f50', 'mat-f20', …(6) ]
+
+- Expected
++ Received
+
+@@ -4,7 +4,7 @@
+    "plan-f15",
+    "plan-f47",
+    "pers-f13",
+    "plan-f50",
+    "plan-f19",
+-   "ln-f12",
++   "nb-f17",
+  ]
+
+ ❯ src/__tests__/wily-1224/a4-fragen-1226.test.js:52:46
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed | 965 passed | 12 skipped (979)
+      Tests  7 failed | 8312 passed | 30 skipped (8349)
+   Start at  12:04:32
+   Duration  484.29s (transform 134.06s, setup 138.53s, import 896.22s, tests 742.37s, environment 91ms)
+

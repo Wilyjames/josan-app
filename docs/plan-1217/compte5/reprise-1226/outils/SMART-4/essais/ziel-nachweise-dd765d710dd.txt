@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /tmp/claude-0/s/387654291483/scratchpad/zd
+
+REGISTRE-LIVRAISON.md n'est pas à jour : node scripts/v2-registre/registre.mjs
+
+ Test Files  126 passed (126)
+      Tests  1393 passed (1393)
+   Start at  11:10:12
+   Duration  305.87s (transform 74.15s, setup 33.22s, import 171.48s, tests 901.37s, environment 16ms)
+

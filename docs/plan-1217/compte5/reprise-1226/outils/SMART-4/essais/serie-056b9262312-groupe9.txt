@@ -1,0 +1,12 @@
+
+ RUN  v4.1.11 /home/user/wt/zs4
+
+ ❯ |baenke| src/__tests__/c3-dossier-audit-3-1219/dossier-audit-3-1219.test.jsx (14 tests | 1 failed) 399ms
+     × DossierSchirm.jsx, DispoChatFaeden.jsx (garde ma-chat-sprache-ui ⑥) et les fichiers épinglés intouchés ; le lecteur sans paie, sans lookbehind, sans px 260ms
+ ❯ |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js (40 tests | 6 failed) 17453ms
+   × chefin : äh die pension probe bis wann haben wir die denn gemietet 32ms
+   × chefin : welche baustellen sind denn jetz bald fertig ich sag mal bis ende januar 35ms
+   × chefin : was hört denn jetzt im januar alles auf an baustellen 29ms
+   × chefin : wer ist denn in test dorf am bahnübergang der verantwortliche von uns 32ms
+   × chefin : der mietvertrag von der wohnung modell bis wann können wir da eigentlich noch kündigen 31ms
+   × die Nachbarfragen behalten ihre Antwort 1257ms
