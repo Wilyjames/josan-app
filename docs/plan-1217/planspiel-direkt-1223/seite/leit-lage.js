@@ -140,6 +140,8 @@ const LEITL = (() => {
   }
   if (an) { const t0 = tafelR; tafelR = (...a) => { const r = t0(...a); dossierForm(); return r; }; }
   { const p0 = pJetzt; pJetzt = () => { const h = S.ueb ? null : an && S.modus === 0 && S.profil !== 'lo' && !ohneF() && hatFall() && schritt().art === 'jetzt' ? F() : null; return h ? fall(h) : p0(); }; }
-  return { an, satz, liste, jetzt: () => liste().jetzt.map(x => x.f), sache, fall, zeigt, gewaehlt, wo, was };
+  /* „Mehr“ in der ruhigen Stadt nennt die drei Zahlen der Leiste weiter */
+  const zahlen = () => { if (!hier() || !ALTW) return null; const e = document.createElement('div'); e.innerHTML = ALTW; return e; };
+  return { an, satz, zahlen, liste, jetzt: () => liste().jetzt.map(x => x.f), sache, fall, zeigt, gewaehlt, wo, was };
 })();
 window.LEITL = LEITL;
