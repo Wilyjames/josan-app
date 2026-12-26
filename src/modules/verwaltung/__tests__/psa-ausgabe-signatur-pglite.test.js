@@ -366,8 +366,9 @@ describe("C41 · le client", () => {
     expect(leser).toContain("Testa Muster");
     expect(leser).not.toContain("verwaltung-psa-ausgabe-anlegen");
     expect(psaAusgabeSchreibrecht("verwaltung")).toBe(true);
-    expect(psaAusgabeSchreibrecht("geschaeftsfuehrung")).toBe(true);
-    for (const r of ["qm", "statistiker", "teamleiter", "materialwirtschaft", "mitarbeiter"]) expect(psaAusgabeSchreibrecht(r)).toBe(false);
+    // 23.12 (A3) : les profils de l'écran, pas les noms du serveur
+    for (const r of ["chefin", "master"]) expect(psaAusgabeSchreibrecht(r)).toBe(true);
+    for (const r of ["qm", "statistiker", "teamleiter", "material", "materialwirtschaft", "geschaeftsfuehrung", "mitarbeiter"]) expect(psaAusgabeSchreibrecht(r)).toBe(false);
     expect(buero).toContain("PSA-AUSGABE AN MITARBEITER");
     expect(buero).toContain("Testa Muster");
     expect(buero.match(/data-offen="ja"/g)).toHaveLength(1);

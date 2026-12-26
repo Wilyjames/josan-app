@@ -86,7 +86,7 @@ describe("AUD-D16-G5-012 · deux écrans, un mois, une seule source", () => {
   });
 
   it("LohnBereich passe par les mêmes fonctions (einsaetze, konfig, statusMap, arguments)", () => {
-    expect(BEREICH).toContain("lohnEinsaetzeAus(data)");
+    expect(BEREICH).toContain("lohnEinsaetzeAus(data, durchStand)");
     expect(BEREICH).toContain("lohnMonatKonfig(kf.konfig");
     expect(BEREICH).toContain("useLohnStatusMap(data, kfg)");
     expect(BEREICH).toContain("berechneLohnMonat(lohnMonatArgumente(");

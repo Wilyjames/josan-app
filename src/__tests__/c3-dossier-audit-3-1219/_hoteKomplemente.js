@@ -45,12 +45,13 @@ export const A5_KOMM = Object.freeze([
 ]);
 // 25.12 (MAQUETTE, clé team:wily_buero_1225, éteinte : rien) : « Frag Wily » dans Team ; et Team au téléphone reste sur l'écran ouvert depuis un fil. Prouvé par wilyTeam1224/__tests__/wily-buero-1225. LISTE FERMÉE.
 export const WILY_KOMM = Object.freeze([
-  Object.freeze([" import { WILY_ID, WilyPlatz, WilyZeile, useWilyDa, wilyPasst } from \"../../wilyTeam1224/buero/WilyZeile.jsx\";   /* 25.12 : « Frag Wily » dans Team (clé team:wily_buero_1225 ; AUS : rien) */", ""]),
+  Object.freeze([" import { WILY_ID, WilyPlatz, WilyZeile, useWilyDa, useWilyHeim, wilyPasst } from \"../../wilyTeam1224/buero/WilyZeile.jsx\";   /* 25.12 : « Frag Wily » dans Team (clé team:wily_buero_1225 ; AUS : rien) */", ""]),
   Object.freeze([" const wilyDa = useWilyDa(), wilyAuf = wilyDa && cur === WILY_ID;", ""]),
   Object.freeze([" if (id === WILY_ID) { setRechts(\"\"); setPostFaden(null); setCur(WILY_ID); setAnsicht(\"thread\"); if (panel !== \"chats\") setPanel(\"chats\"); return; }", ""]),
   Object.freeze(["Date.now(), ort = window.location.pathname; try", "Date.now(); try"]),
   Object.freeze(["setTimeout(() => { if (window.history.state && window.history.state.teamFaden === marke && window.location.pathname === ort) window.history.back(); }, 0);", "if (window.history.state && window.history.state.teamFaden === marke) window.history.back();"]),
   Object.freeze(["   /* 25.12 : un autre écran s'est ouvert depuis le fil (la ville) : on y reste. Son adresse s'écrit juste après ce rangement, d'où le setTimeout */", ""]),
+  Object.freeze(["useWilyHeim(wilyDa, oeffnen); ", ""]),   // 26.12 : Wily rouvre son fil après un détour (clé team:wily_alles_1226, éteinte : rien)
   Object.freeze(["const wilyZu = useCallback(() => { setCur(\"\"); setAnsicht(\"list\"); }, []); ", ""]),
   Object.freeze(["{wilyDa && filter === \"alle\" && wilyPasst(q) && <WilyZeile offen={wilyAuf && !mobil} onOeffnen={() => oeffnen(WILY_ID)} />}", ""]),
   Object.freeze(["{wilyAuf && panel !== \"anfr\" && !(panel === \"post\" && postFaden) ? <WilyPlatz onZurueck={wilyZu} /> : panel === \"anfr\"", "{panel === \"anfr\""]),

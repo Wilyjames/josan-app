@@ -1,7 +1,7 @@
 // WILY · KURZE AUFTRÄGE, WIE MAN SIE IM BÜRO SAGT (A5, 25.12.2026) — aufgerufen von unterwegs.js (clé `josan:zwilling_eins_1223`). PUR.
 // « joris is wieder gesund ab morgen », « enno zwei tage abfeiern 29 und 30 », « plan raus an alle für kw 53 » werden der Satz, den der Auftrag liest. Der Auftrag behält Karte, Recht und « Ja ».
 // Nichts wird dazuerfunden : fehlt ein Name oder ein Tag, bleibt der Satz, wie er ist. Eine Frage ist nie ein Auftrag.
-import { klarSatz, klarSchon } from "./voll1224/klarSatz1225.js"; import { frageMitten } from "../../lib/assistent/frageMitten1225.js"; import { txt, klein, datumZahlen, maVon, orteImSatz } from "./handelnBueroHilfe.js"; import { wasWaereWenn, paare } from "./kurzHausZwei1225.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { personalOrdre, tageMitMonat } from "./personalOrdre1224.js";
+import { allesGesagt } from "./voll1224/nichtsVerloren1226.js"; import { klarSatz, klarSchon } from "./voll1224/klarSatz1225.js"; import { frageMitten } from "../../lib/assistent/frageMitten1225.js"; import { txt, klein, datumZahlen, maVon, orteImSatz } from "./handelnBueroHilfe.js"; import { wasWaereWenn, paare } from "./kurzHausZwei1225.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { personalOrdre, tageMitMonat } from "./personalOrdre1224.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js"; import { kurzHaus } from "./kurzHaus1225.js"; import { kurzTaeglich } from "./kurzTaeglich1225.js"; import { kurzBuero } from "./kurzBuero1225.js"; import { geglaettet } from "../../lib/assistent/freieSaetze1225.js"; import { woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { alleVon } from "./alleVon1226.js";
 
 const WORT = Object.freeze({ is: "ist", nich: "nicht", net: "nicht", ne: "eine", nem: "einem", nen: "einen", n: "einen", ma: "mal", heut: "heute", sin: "sind", dat: "das", bissl: "etwas" });
@@ -128,7 +128,8 @@ function tageKlar(s, jetzt) {
 /** Eine Aufgabe für eine andere Abteilung braucht einen Termin : ohne einen gesagten steht eine Woche da, die Karte zeigt sie. */
 const mitTermin = (n, drole, jetzt) => { if (!n || !/^Weise .* eine Aufgabe zu:/u.test(n) || /, bis \S/u.test(n) || (EIGEN[drole] && n.startsWith(`Weise ${EIGEN[drole]} `))) return n; const i = berlinTagPlus(berlinTag(jetzt), 7); return `${n}, bis ${i.slice(8, 10)}.${i.slice(5, 7)}.${i.slice(0, 4)}`; };
 /** Der kurze Satz als ganzer Auftrag ; `null` : keiner von diesen, oder er steht schon so da. */
-export function kurzAuftrag(q, z = {}, { nurNeu = false } = {}) {
+export const kurzAuftrag = (q, z = {}, o = {}) => allesGesagt(kurzRoh(q, z, o), q, z);   // A4 26.12 : der Satz nennt alles, was gesagt wurde (nichtsVerloren1226.js)
+function kurzRoh(q, z = {}, { nurNeu = false } = {}) {
   const wenn = wasWaereWenn(q, z.kontext && z.kontext.drole); if (wenn) return wenn; { const a = alleVon(q, { welt: z.welt, jetzt: z.jetzt || new Date(), drole: z.kontext && z.kontext.drole, haeuser: (woerterDerWelt(z.welt) || {}).haeuser || [] }); if (a) return a; }
   { const dr = z.kontext && z.kontext.drole, k = klarSatz(q, dr); if (k) return k; if (dr && dr !== "mitarbeiter" && klarSchon(ohnePunkt(q), dr)) return null; }   // S2 25.12 : die Tafel der klaren Sätze (voll1224/klarSatz1225.js)
   { const m = z.kontext && z.kontext.drole && /^(?:bitte\s+)?(?:schreibe?|sage?|informiere?)\s+(?:mal\s+|bitte\s+)*(?:an\s+)?(?:allen?\s+)?(?:de[mnr]\s+|die\s+|das\s+)?(\p{L}+(?:-\p{L}+)?)\s*:\s*(\S.*)$/isu.exec(txt(q)), an = m && ABT.find(([re]) => re.test(m[1])); if (an && an[1] !== z.kontext.drole) return `Frag ${an[2]}: ${gross(m[2])}`; }   // A5 25.12 : « schreib der verwaltung: … »

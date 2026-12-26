@@ -86,6 +86,11 @@ export const KRAFTSTOFF = {
         const m = je.get(k.title) || new Map(); for (const a of r.anfragen) m.set(a.id, a); je.set(k.title, m);
       }
       const summe = (m) => [...m.values()].reduce((s, a) => s + Math.round(betragDerAnfrage(a) * 100), 0) / 100, l = [...je].map(([name, m]) => ({ name, n: m.size, geld: summe(m) })).sort((a, b) => (x.f.wenig ? a.geld - b.geld : b.geld - a.geld)), mit = l.filter((e) => e.n);
+      // S2 26.12 : « was haben wir für Sprit ausgegeben » : jede genehmigte Anfrage dieser Zeit, auch ohne Baustelle ; dieselbe Zahl wie beim Profil Kraftstoff (kraftFragen1224.js)
+      if (!x.f.baustelle && /\bausgegeben\b|\bgekostet\b|\bkostet\b|\bkosten\b/i.test(x.f.text) && !/baustelle|wo\b/i.test(x.f.text)) {
+        const A = S.anfragen.filter((a) => istGenehmigt(a.status)), ganz = A.reduce((s, a) => s + Math.round(betragDerAnfrage(a) * 100), 0) / 100, da = new Set(); for (const m of je.values()) for (const id of m.keys()) da.add(id); const ohne = A.filter((a) => !da.has(a.id)), rest = ohne.reduce((s, a) => s + Math.round(betragDerAnfrage(a) * 100), 0) / 100;
+        return satz(A.length ? `${z.wort}: Kraftstoff für ${euro(ganz)}${z.bis >= x.heute ? " bis heute" : ""}, aus ${zahlWort(A.length, "Anfrage", "Anfragen")}.` : `${z.wort}: Es ist keine Tankanfrage genehmigt.`, [...mit.map((e) => ({ text: `${e.name}: ${euro(e.geld)} (${zahlWort(e.n, "Anfrage", "Anfragen")})`, ziel: FUEL })), ...(rest ? [{ text: `Ohne Baustelle: ${euro(rest)} (${zahlWort(ohne.length, "Anfrage", "Anfragen")})`, ziel: FUEL }] : [])], { ziel: FUEL, grenze: `Gezählt sind genehmigte Tankanfragen.${mit.reduce((s, e) => s + e.geld, 0) + rest > ganz + 0.005 ? " Eine Anfrage für zwei Baustellen steht bei beiden." : ""} Die Rentabilität verteilt den Kraftstoff auf die Baustellen, dort kann die Summe kleiner sein.` });
+      }
       const grenze = `Gezählt sind genehmigte Tankanfragen von Schichten im geladenen Plan${K.zuordnung ? "" : ". Die Zuordnung einzelner Tankbelege konnte ich nicht lesen"}.`;
       if (x.f.baustelle) {
         const e = l.find((y) => y.name.toLowerCase() === x.f.baustelle.toLowerCase());

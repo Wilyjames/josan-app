@@ -16,7 +16,7 @@ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 import { besterPlanVorSendenAn, besterPlanWocheAn } from "./schalter.js";
-import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, montagHeute, heuteBerlin } from "./sicht.js";
+import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, ohneNachweise, montagHeute, heuteBerlin } from "./sicht.js";
 import { schichtenOhneFunktion } from "../../../lib/planung/wochenVorschlag.js";
 import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js";
 import { sendenSicht } from "../../zwillingFolgen/sicht.js";
@@ -70,9 +70,10 @@ const ORT_CSS = `[data-anker="plan"]:has(>.wm)>.bpvs-ort:has(+.dispo-falte){orde
 
 
 /** Ce qui se voit, sans état : la carte, ses gestes, et sous « Ansehen » les lignes à cocher puis ce qui reste à régler. */
-export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, onUm, onNehmen, onSoSenden = null, onGeste = null, ohne = null, senden = null }) {
+export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, onUm, onNehmen, onSoSenden = null, onGeste = null, ohne = null, senden = null, ungeprueft = "" }) {
   // T2 (ZWILLING-SMART-2, clé zwilling:folgen_vor_geste_1224) : ce que « Plan senden » déclenche, dans CETTE carte, jamais une deuxième boîte
-  const sendenZeile = senden ? <p className="bpvs-senden" data-anker="zwilling.folgen" data-geste="plan_senden"><b>{tt("Beim Senden")}:</b> {tt(senden.kopf)}{senden.offen ? <> {tt(senden.offen)}</> : null}</p> : null;
+  const sendenZeile = senden ? <p className="bpvs-senden" data-anker="zwilling.folgen" data-geste="plan_senden"><b>{tt("Beim Senden")}:</b> {tt(senden.kopf)}{senden.offen ? <> {tt(senden.offen)}</> : null}{ungeprueft ? <> {tt(ungeprueft)}</> : null}</p>
+    : ungeprueft && sicht ? <p className="bpvs-senden" data-anker="plan.bester-plan-ungeprueft">{tt(ungeprueft)}</p> : null;
   // 24.12 : des Schichten sans personne et sans fonction : le moteur ne les compte pas, la carte ne se dit donc jamais « der beste » à côté d'elles
   const ohneListe = ohne ? <ul className="bpvs-ohne-liste" data-anker="plan.bester-plan-ohne-funktion">{ohne.zeilen.map((z, i) => <li key={i}>{z}</li>)}</ul> : null;
   if (ohne && (!sicht || sicht.art === "bester")) return (<>
@@ -173,5 +174,5 @@ export default function BesterPlanVorSenden({ week, darf, lage = null, onSoSende
   // un geste de « noch zu klären » ouvre l'écran de l'app où il se fait ; l'app juge le droit (suche/ziel.js)
   const geste = async (view) => { try { (await import("../../suche/ziel.js")).zuSchirm(view, ""); } catch (e) { toast(e && e.message ? e.message : String(e), "err"); } };
   return (<div className="bpvs-ort no-print" data-anker="plan.bester-plan-ort"><style>{ORT_CSS}</style>{senden ? <style>{EINE_BOX}</style> : null}
-    <BesterPlanZeile sicht={sicht} ohne={ohne} auf={auf} aus={aus} onAuf={() => setAuf(!auf)} onUm={um} onNehmen={nehmen} onSoSenden={onSoSenden} onGeste={geste} senden={senden} /></div>);
+    <BesterPlanZeile sicht={sicht} ohne={ohne} auf={auf} aus={aus} onAuf={() => setAuf(!auf)} onUm={um} onNehmen={nehmen} onSoSenden={onSoSenden} onGeste={geste} senden={senden} ungeprueft={erg ? ohneNachweise(erg.V) : ""} /></div>);
 }

@@ -156,11 +156,11 @@ export const LOHN_GELD = {
     leser(x) {
       const darf = vorschussBetragSichtbar(x.drole), geld = (n) => (darf ? `, ${euro(n)}` : ""), V = x.q.sonstige.filter((a) => a && a.typ === "vorschuss" && lebt(a) && istPerson(x, a.name, a.mitarbeiterId));
       const wartet = V.filter((a) => ["beantragt", "kollege", "pruefung", "rueckfrage"].includes(a.status)), offen = V.map((a) => ({ a, s: a.status === "genehmigt" ? abzugStand(a, x.jetzt) : null })).filter((e) => e.s && e.s.rest > 0).sort((p, r) => txt(p.s.faellig).localeCompare(txt(r.s.faellig)));
-      const wo = x.f.person ? `${x.f.person}: ` : "", summe = rund(offen.reduce((s, e) => s + e.s.rest, 0));
+      const ANTR = x.menu.includes("antr") ? { view: "antr" } : LOHNZ, wo = x.f.person ? `${x.f.person}: ` : "", summe = rund(offen.reduce((s, e) => s + e.s.rest, 0));
       if (!offen.length && !wartet.length) return satz(`${wo}Kein Vorschuss ist offen.`, [], { ziel: LOHNZ });
       return satz(`${wo}${offen.length ? `${zahlWort(offen.length, "Vorschuss ist", "Vorschüsse sind")} noch abzuziehen${darf ? `, zusammen ${euro(summe)}` : ""}` : "Kein Vorschuss ist noch abzuziehen"}${wartet.length ? `, ${zahlWort(wartet.length, "Antrag wartet", "Anträge warten")} auf Entscheidung` : ""}.`,
         [...offen.map(({ a, s }) => ({ text: `${txt(a.name)}${geld(s.rest)} offen${s.teilweise && darf ? ` von ${euro(s.soll)}` : ""}${datum(s.faellig) ? `, ${s.stufe === "ueberfaellig" ? "fällig seit" : "fällig am"} ${datum(s.faellig)}` : ""}`, ziel: LOHNZ })),
-          ...wartet.map((a) => ({ text: `${txt(a.name)}${geld(+a.betrag || 0)}, beantragt am ${datum(tagVon(a.createdAt || a.erstellt))}`, ziel: LOHNZ }))], { ziel: LOHNZ });
+          ...wartet.map((a) => ({ text: `${txt(a.name)}${geld(+a.betrag || 0)}, beantragt am ${datum(tagVon(a.createdAt || a.erstellt))}`, ziel: ANTR }))], { ziel: offen.length ? LOHNZ : ANTR });
     },
   },
   "lohn-f16": {   // la règle de l'écran : une Freigabe dont le Brutto a changé ne vaut plus

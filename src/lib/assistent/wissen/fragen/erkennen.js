@@ -192,7 +192,8 @@ export function zeitLesen(text, jetzt) {
   const kw = kwAus(text), d = datumAus(text) || (/\b(?:ersten?r?|zweiten?r?|1|2) ?(?:weihnachts)?(?:feiertag|weihnachtstag)\b/.test(n) ? null : nurTag(String(text), n, heute));
   for (const w of n.replace(/\bmai (am|are|putin|des|multe|mult)\b/g, " ").split(/[^a-z]+/)) { const m = w === "mar" || w === "dec" ? null : monatVon(w); if (m && !(d && d.roh.includes(w))) z.monate.push(m); }
   const jahr = (/\b(20\d{2})\b/.exec(n) || [])[1];
-  z.monate = [...new Set(z.monate)].map((m) => (jahr ? `${jahr}-${String(m).padStart(2, "0")}` : naheJahr(m, 15, heute).slice(0, 7)));
+  const gewesen = (ym) => (ym > heute.slice(0, 7) && /\b(?:war|waren|hatte|hatten|gab)\b/.test(n) ? `${+ym.slice(0, 4) - 1}${ym.slice(4)}` : ym);   // A1 26.12 (Z0) : « wie viele Ausfälle hatten wir im Januar » fragt nach dem Januar, der war
+  z.monate = [...new Set(z.monate)].map((m) => (jahr ? `${jahr}-${String(m).padStart(2, "0")}` : gewesen(naheJahr(m, 15, heute).slice(0, 7))));
   const setzeTag = (iso) => { z.tag = iso; z.woche = wocheAus(montagVon(iso)); z.monat = iso.slice(0, 7); z.genannt = "tag"; };
   const neu = zeitLuecken(n, heute);   // MA-1 25.12
   if (neu && neu.monat) { z.monat = neu.monat; z.monate = [neu.monat]; z.genannt = "monat"; return z; }
@@ -306,7 +307,7 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
   // « für Muster AG » : eine Firma, die in den Stammdaten nicht steht. Sie wird genannt, nie die Antwort für alle gegeben (S1, 24.12.).
   if (!f.kunde && !f.unbekannt && (woerter.kunden || []).length) { const firma = FIRMA.exec(String(text).replace(/[〔〕]/g, " ")); if (firma && !(f.baustelle && firma[1].includes(f.baustelle))) f.unbekannt = firma[1]; }
   // Un mois sans année, pour ce qui est passé (heures, coûts) : « im März », en décembre, c'est mars de cette année.
-  if (RUECKBLICK.test(idee.id) && !f.suite && zeit.genannt === "monat" && zeit.monat > zeit.heute.slice(0, 7) && !/\b20\d{2}\b/.test(String(text)) && zeit.monate.length) {
+  if (RUECKBLICK.test(idee.id) && !/\b(?:kommt|kommen|reinkommt|reinkommen|fällig)\b/iu.test(String(text)) && !f.suite && zeit.genannt === "monat" && zeit.monat > zeit.heute.slice(0, 7) && !/\b20\d{2}\b/.test(String(text)) && zeit.monate.length) {
     const zurueck = (m) => (m > zeit.heute.slice(0, 7) ? `${+m.slice(0, 4) - 1}${m.slice(4)}` : m); zeit.monat = zurueck(zeit.monat); zeit.monate = zeit.monate.map(zurueck);
   }
   if (idee.id === "wi-f3" || idee.id === "wi-f5") {   // « beim Kraftstoff » : la Kostenart dite est une case

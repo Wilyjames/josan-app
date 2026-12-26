@@ -10,11 +10,11 @@ const lies = (drole, q) => kurzAuftrag(q, { welt: WELT, kontext: { drole, person
 describe("Aufträge von jedem Tag", () => {
   it.each([
     ["unterkunft", "ich brauch ein doppelzimmer vom 28. bis 31. für alba und cleo", "Buche eine Unterkunft für Alba Testmann und Cleo Musterfeld vom 28.12.2026 bis 31.12.2026"],
-    ["unterkunft", "verlänger alba bis 10. januar im haus übungsblick", "Verlängere die Unterkunft von Alba Testmann bis 10.01.2027"],
+    ["unterkunft", "verlänger alba bis 10. januar im haus übungsblick", "Verlängere die Unterkunft Haus Übungsblick von Alba Testmann bis 10.01.2027"],
     ["unterkunft", "trag für haus übungsblick 500 euro kaution ein", null],   // A4 25.12 : keine Notiz mehr, die Karte « Kaution eintragen » bucht sie (haus-a4c.js)
     ["unterkunft", "das haus übungsblick hat jetzt 8 betten", "Setz die Betten im Haus Übungsblick auf 8"],
     ["unterkunft", "im haus übungsblick ist die heizung kaputt", "Melde für das Haus Übungsblick: Die Heizung ist kaputt"],
-    ["fahrgemeinschaft", "morgen fährt alba statt joris nach musterstadt", "Mach Alba Testmann morgen zum Fahrer nach Musterstadt Gbf"],
+    ["fahrgemeinschaft", "morgen fährt alba statt joris nach musterstadt", "Mach Alba Testmann morgen zum Fahrer nach Musterstadt Gbf statt Joris Fernbach"],
     ["fahrgemeinschaft", "schreib allen fahrern dass es morgen glatt wird", "An alle Fahrer: Es wird morgen glatt"],
     ["fahrgemeinschaft", "treffpunkt morgen nach testdorf ist der parkplatz am rewe", "Ändere den Treffpunkt der Fahrt nach Testdorf BÜ morgen: Parkplatz am rewe"],
     ["lohn", "gib den lohn für dezember frei", "Gib alle Löhne im Dezember frei"],
