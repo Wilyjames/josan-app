@@ -1,5 +1,5 @@
 // S2, 24.12.2026 (examen de Z0 : « neuer kunde: … ») — EIN KUNDE WIRD ANGELEGT, SEINE LN-REGEL GESETZT : ce que l'écran Stammdaten › Kunden fait. La fiche fraîche, un seul changement, la porte des Stammdaten.
-import { txt, klein, nein, sdVon } from "../handelnBueroHilfe.js"; import { ohneEnde, kurz } from "./projektHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { stammAendern } from "./personalAkte.js"; import { stammGruppeDarf, darfBetriebsregeln, schreibRechteAktuell } from "../../../lib/roles.js"; import { kundeSetzen, kundenStammVon, LNW_TYPEN, LNW_TYP_LABEL, PERIODIZITAETEN, PERIODIZITAET_LABEL, kundeFuer, normKunde } from "../../../lib/kunden.js"; import { berlinTag, anzeigeTag } from "../../../lib/dates.js";
+import { gleisSperre } from "./gleisSperre1226.js"; import { txt, klein, nein, sdVon } from "../handelnBueroHilfe.js"; import { ohneEnde, kurz } from "./projektHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { stammAendern } from "./personalAkte.js"; import { stammGruppeDarf, darfBetriebsregeln, schreibRechteAktuell } from "../../../lib/roles.js"; import { kundeSetzen, kundenStammVon, LNW_TYPEN, LNW_TYP_LABEL, PERIODIZITAETEN, PERIODIZITAET_LABEL, kundeFuer, normKunde } from "../../../lib/kunden.js"; import { berlinTag, anzeigeTag } from "../../../lib/dates.js";
 
 export const KUNDE_TUER = Object.freeze({ NEU: "kundeAnlegen", REGEL: "kundeRegel", SPERRE: "kundeSperre", NOTIZ: "kundeNotiz" });
 const FORM = /^(?:gmbh|ag|kg|ohg|gbr|se|ug|mbh|co\.?|e\.?k\.?|e\.?v\.?)$/iu, FORMWORT = { gmbh: "GmbH", mbh: "mbH", gbr: "GbR", ohg: "OHG" };
@@ -51,7 +51,7 @@ async function notizLesen(o) {
 }
 export const KUNDE_GESTEN = Object.freeze([
   { id: "kunde_notiz", titel: "Notiz beim Kunden", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], re: NOTIZ, passt: () => true, lesen: notizLesen },
-  { id: "kunde_sperre", titel: "Kunde sperren", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], re: SPERRE, passt: (s) => !/\bprojekt\p{L}*\s+(?:p-|anleg)|rechnung\s+(?:frei|von)|konto|zugang|leistungsnachweis|vorschuss|\bstunden\b/iu.test(s) && (!AUF.test(s) || /sperre|entsperr|wieder|für\s+(?:neue\s+)?aufträge/iu.test(s)), lesen: sperreLesen },
+  { id: "kunde_sperre", titel: "Kunde sperren", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], re: SPERRE, passt: (s) => !gleisSperre(s.split(/:\s/u)[0]) && !/\bprojekt\p{L}*\s+(?:p-|anleg)|rechnung\s+(?:frei|von)|konto|zugang|leistungsnachweis|vorschuss|\bstunden\b/iu.test(s) && (!AUF.test(s) || /sperre|entsperr|wieder|für\s+(?:neue\s+)?aufträge/iu.test(s)), lesen: sperreLesen },
   { id: "kunde_regel", titel: "Regel für einen Kunden", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], re: REGEL, passt: (s) => !/\bprojekt|\bauftrag\b/iu.test(s), lesen: regelLesen },
   { id: "kunde_neu", titel: "Kunde anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], re: NEU, passt: (s) => !/\bprojekt|\baufgabe|\brechnung|\btermin/iu.test(s), lesen: neuLesen },
 ]);
