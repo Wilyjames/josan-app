@@ -6,7 +6,7 @@ import { bankStarten, KONTEN } from "../planspiel-abnahme-1222/bank.mjs";
 export { KONTEN };
 export const SCHALTER = "echtzeit:tabellen_1226";
 export const PROD = ["notifications=tables", "lohn=tables", "planung=tables", "verwaltung=tables", "verlauf=tables"];   // wie in Produktion (die Karte der Bank überspringt Werte, die nicht « an » sind)
-const POLICIES = ["20261030040000_ext04_realtime_kanaele", "20261103140000_dispo_praesenz_kanal", "20261106150100_dispoteam_gruppe", "20261213730500_zwilling_echtzeit", "20261224019300_zwilling_einstellung_sofort_1225", "20261224022400_live_signal_1225", "20261224024000_tabellen_klingel_1226"];
+const POLICIES = ["20261030040000_ext04_realtime_kanaele", "20261103140000_dispo_praesenz_kanal", "20261106150100_dispoteam_gruppe", "20261213730500_zwilling_echtzeit", "20261216100000_zwilling_echo_still", "20261224019300_zwilling_einstellung_sofort_1225", "20261224022400_live_signal_1225", "20261224024000_tabellen_klingel_1226"];
 
 export async function weltMitEchtzeit({ an = true, dist = process.env.DIST, karte = process.env.KARTE, mehr = [] } = {}) {
   const bank = await bankStarten({ karte, dist, bauen: false, ohne: ["autopilot:geld_1214", ...(an ? [] : [SCHALTER])], an: [...PROD, "zwilling:live_1225", "josan:wily_plattform_1224", ...(an ? [SCHALTER] : []), ...mehr] });
