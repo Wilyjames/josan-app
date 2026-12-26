@@ -7,7 +7,7 @@
 //  et de quoi la vérifier — jamais un chiffre corrigé en douce.
 // ============================================================
 import { clean, euro, gleicherName } from "../../lib/format.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { krankTagAn, krankRestZeile } from "../../lib/krankTagAntwort1224.js";
-import { berlinTag, berlinDatum, anzeigeTag } from "../../lib/dates.js"; import { vertragMitVolumen } from "../../lib/vertrag.js"; import { schalterAn as paSchalterAn } from "../../data/backendFlag.js"; export const PRUEF_VERTRAG_VOLUMEN_SCHALTER = "lohn:pruef_vertrag_volumen"; const paSchalter = (k) => { try { return paSchalterAn(k) === true; } catch { return false; } };   /* Z2 (c-lohn1, 11.11) : AUS */
+import { berlinTag, berlinDatum, anzeigeTag } from "../../lib/dates.js"; import { vertragImMonat } from "./vertragAbDatum.js"; import { schalterAn as paSchalterAn } from "../../data/backendFlag.js"; export const PRUEF_VERTRAG_VOLUMEN_SCHALTER = "lohn:pruef_vertrag_volumen"; const paSchalter = (k) => { try { return paSchalterAn(k) === true; } catch { return false; } };   /* Z2 (c-lohn1, 11.11) : AUS */
 // BEFUND LNS-006 : « quelle catégorie de temps est une ABSENCE » se lit au
 // catalogue (lib/funktionen.js), jamais par une liste de libellés recopiée ici.
 import { zeitKategorie } from "../../lib/funktionen.js";
@@ -156,7 +156,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
     return {
       maId: r.maId, name: r.name, ...(azkStand && azkStand.je.has(String(r.maId)) ? { azkSaldo: azkStand.je.get(String(r.maId)).eingetragen, azkErwartet: azkStand.je.get(String(r.maId)).gerechnet } : {}), ...(r.doppelzeilen ? { doppelzeilen: r.doppelzeilen } : {}),   // C2 (17.11)
       stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum, katStunden: Math.round((+r.katStunden || 0) * 100) / 100,   // 27.10.2026 : les heures d'absence PAYÉES voyagent avec le brut qu'elles font
-      vertragStunden: ma.vertragStunden || (paSchalter(PRUEF_VERTRAG_VOLUMEN_SCHALTER) ? (vertragMitVolumen(ma, sd) || {}).stunden : 0) || 0,   // Z2 (c-lohn1, 11.11) : ⑨ était morte (`ma.vertragStunden` jamais écrit)
+      vertragStunden: ma.vertragStunden || (paSchalter(PRUEF_VERTRAG_VOLUMEN_SCHALTER) ? (vertragImMonat(ma, res && res.monat, sd) || {}).stunden : 0) || 0,   // A6 26.12 : der Vertrag DIESES Monats, nicht der von heute (« 176 h bei 40 h Vertrag » im letzten Vollzeit-Monat) · Z2 (c-lohn1, 11.11) : ⑨ était morte (`ma.vertragStunden` jamais écrit)
       // « L'avance à moitié coupée revient ENTIÈRE à l'écran d'avant-clôture »
       // (02.09.2026, agents). Le reduce lisait `v.betrag` — le montant ACCORDÉ,
       // jamais ce qui reste à prendre. Or §7 (antraege/repository.js) garde
