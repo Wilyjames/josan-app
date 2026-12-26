@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { anwenden, gesteZeilen, gruppen, klarDa, kwVon, montagVon, personLage, pruefenZeilen, wegSeit, zaehlen } from "../form.js";
+import { anwenden, gesteZeilen, gruppen, klarDa, kwVon, montagVon, personLage, pruefenZeilen, wegSeit, wegZeilen, zaehlen } from "../form.js";
 
 const W = "2026-12-28", V = "2026-12-21", heute = "2026-12-26";
 const p = (id, x = {}) => ({ id, name: id, letzte: "2026-12-22", ...x }), lage = (x, zeilen = [], woche = W) => personLage(x, { zeilen, woche, heute });
@@ -15,6 +15,10 @@ describe("Wer ist da? : die Woche", () => {
   it("alle sieben Tage sind die ganze Woche ; « da » trägt weder Tage noch Grund", () => {
     expect(gesteZeilen({ maId: "a", woche: W, stand: "nicht", tage: [7, 1, 2, 3, 4, 5, 6] })[0].tage).toBeNull();
     expect(gesteZeilen({ maId: "a", woche: W, stand: "da", tage: [1], grund: "x" })[0]).toEqual({ ma_id: "a", woche: W, stand: "da", tage: null, grund: null });
+  });
+  it("« Arbeitet nicht mehr hier » nimmt mit, was für später gesagt war ; Rückgängig bringt es wieder", () => {
+    const alt = gesteZeilen({ maId: "a", woche: W, stand: "nicht", bis: "2027-01-17" }), g = wegZeilen(alt, "a", W), { zeilen, vorher } = anwenden(alt, g);
+    expect(zeilen.map((z) => [z.woche, z.stand])).toEqual([[W, "weg"]]); expect(wegSeit(zeilen, "a", "2027-02-01")).toBeTruthy(); expect(anwenden(zeilen, vorher).zeilen).toHaveLength(alt.length);
   });
   it("Rückgängig bringt genau den Stand davor", () => {
     const alt = [{ ma_id: "a", woche: W, stand: "da", tage: null, grund: null }], { zeilen, vorher } = anwenden(alt, [...gesteZeilen({ maId: "a", woche: W, stand: "nicht" }), ...gesteZeilen({ maId: "b", woche: W, stand: "da" })]);

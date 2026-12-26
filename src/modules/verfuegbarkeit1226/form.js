@@ -32,6 +32,8 @@ export function gesteZeilen({ maId, woche, stand, tage = null, grund = null, bis
   for (let w = woche; w <= ende && aus.length < 53; w = plusTage(w, 7)) aus.push(rein({ ma_id: maId, woche: w, stand, grund, tage: w === ende ? tageDer(w).filter((t) => t <= bis).map(wochentag) : w === woche ? tage : null }));
   return aus;
 }
+/** « Arbeitet nicht mehr hier » enlève aussi ce qui était dit pour plus tard : une ligne plus récente y mettrait fin, et la Verwaltung n'aurait pas sa tâche. */
+export const wegZeilen = (zeilen, maId, woche) => [rein({ ma_id: maId, woche, stand: "weg" }), ...L(zeilen).filter((z) => z && z.ma_id === maId && z.woche > woche).map(leer)];
 /** Les lignes posées dans la liste ; `vorher` = ce qui était là, à renvoyer tel quel pour « Rückgängig ». */
 export function anwenden(zeilen, neue) {
   const m = new Map(L(zeilen).map((z) => [k(z), z])), vorher = L(neue).map((z) => m.get(k(z)) || leer(z));

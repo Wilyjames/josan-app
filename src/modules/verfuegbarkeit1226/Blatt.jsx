@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { DAYS_S, berlinDatum } from "../../lib/dates.js";
-import { GRUENDE, gesteZeilen, gruppen, klarDa, kwVon, personLage, plusTage, pruefenZeilen, tageDer, wochentag, zaehlen } from "./form.js";
+import { GRUENDE, gesteZeilen, gruppen, klarDa, kwVon, personLage, plusTage, pruefenZeilen, tageDer, wegZeilen, wochentag, zaehlen } from "./form.js";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import "./blatt.css";
 
@@ -81,9 +81,10 @@ export default function Blatt({ woche, setWoche, heute, personen, zeilen, geprue
   const n = useMemo(() => zaehlen(lagen), [lagen]), g = useMemo(() => gruppen(lagen, { suche, nurOffen }), [lagen, suche, nurOffen]), klar = useMemo(() => klarDa(lagen), [lagen]);
   const vorlage = useMemo(() => pruefenZeilen({ personen: lagen.filter((l) => !l.ganzFort), zeilen, woche }), [lagen, zeilen, woche]);
   useEffect(() => { const f = (e) => { if (e.key === "Escape") zu(); else rollen(lauf.current, e); }; window.addEventListener("keydown", f); if (lauf.current) lauf.current.focus({ preventScroll: true }); return () => window.removeEventListener("keydown", f); }, [zu]);
+  useEffect(() => { const p = leiste && leiste.ma && lauf.current && [...lauf.current.querySelectorAll("[data-ma]")].find((e) => e.dataset.ma === leiste.ma); if (p) p.scrollIntoView({ block: "nearest" }); }, [leiste]);   // die Leiste unten verdeckt die gedrückte Person nie
   useEffect(() => { if (!leiste) return undefined; const u = setTimeout(() => setLeiste(null), leiste.schlecht ? 12000 : 8000); return () => clearTimeout(u); }, [leiste]);
-  const tun = async (neue, text) => { const r = await schreiben(neue); setLeiste(r && r.ok ? { text: r.wartet ? `${text} · ${tt("wartet auf Netz")}` : r.hinweis ? `${text}. ${r.hinweis}` : text, vorher: r.vorher } : { text: (r && r.text) || tt("Nicht gespeichert. Versuche es noch einmal."), schlecht: true }); };
-  const setzen = (l, w) => tun(gesteZeilen({ maId: l.id, woche, ...w }), `${l.name}: ${tt(w.stand === "da" ? "verfügbar" : w.stand === "weg" ? "arbeitet nicht mehr hier" : w.bis ? "nicht verfügbar bis" : (w.tage || []).length && w.tage.length < 7 ? "an einzelnen Tagen nicht da" : "nicht verfügbar")}${w.bis ? ` ${berlinDatum(w.bis)}` : ""}`);
+  const tun = async (neue, text, ma = null) => { const r = await schreiben(neue); setLeiste(r && r.ok ? { ma, text: r.wartet ? `${text} · ${tt("wartet auf Netz")}` : r.hinweis ? `${text}. ${r.hinweis}` : text, vorher: r.vorher } : { text: (r && r.text) || tt("Nicht gespeichert. Versuche es noch einmal."), schlecht: true }); };
+  const setzen = (l, w) => tun(w.stand === "weg" ? wegZeilen(zeilen, l.id, woche) : gesteZeilen({ maId: l.id, woche, ...w }), `${l.name}: ${tt(w.stand === "da" ? "verfügbar" : w.stand === "weg" ? "arbeitet nicht mehr hier" : w.bis ? "nicht verfügbar bis" : (w.tage || []).length && w.tage.length < 7 ? "an einzelnen Tagen nicht da" : "nicht verfügbar")}${w.bis ? ` ${berlinDatum(w.bis)}` : ""}`, l.id);
   const zurueck = async () => { const v = leiste.vorher; setLeiste(null); const r = await schreiben(v); if (!r || !r.ok) setLeiste({ text: (r && r.text) || tt("Nicht zurückgenommen."), schlecht: true }); };
   const fertig = async () => { if (vorlage.length) await tun(vorlage, `${vorlage.length} ${tt("wie letzte Woche übernommen")}`); await pruefen(woche); };
   const zeile = (l) => <Person key={l.id} l={l} woche={woche} setzen={setzen} darf={darf} offen={offen === l.id} umschalten={() => setOffen(offen === l.id ? null : l.id)} />;
