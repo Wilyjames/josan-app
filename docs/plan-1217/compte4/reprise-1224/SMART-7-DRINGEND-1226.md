@@ -74,14 +74,23 @@ Causes : une phrase de bouton était relue comme une phrase dite, et réécrite 
 Joué dans l'app construite, 390 et 1440, chefin : ordre posé sans « Ja », Lage, clic : la même carte revient, toujours un seul ordre dans le livre. Images : captures/smart-assistent-1226 (avant l'ajout de la phrase dite sous le titre).
 PAS ENCORE MESURÉ : 2 utile (affaires de plusieurs personnes ou sans personne : seul l'écran s'ouvre pour Einweisung, Unterkunft, Führerschein), 5 rapide, 6 relié (Zwilling, Team).
 
-### Radar (Z4) — à moitié fait, pas à poser : c4/z4-halb-1226 @ 631bad5ebd4
-Monde inventé, app construite, 1440. Avant : 8 profils. Après : 3 profils (QM, Geschäftsführung, Verwaltung).
+### Radar (Z4) — c4/z4-halb-1226 @ 9dc341f4f03, clés `smart:radar_1226` et `qm:nk_massnahme_fehlt_1226` (éteintes)
+Monde inventé, app construite sur le train 67 réuni avec CSS-BUERO, les deux clés allumées. « Avant » : train 66.
 | Mesure | Avant | Après |
 |---|---|---|
-| Risques montrés (QM / Geschäftsführung / Verwaltung) | 3 / 3 / 3 | 5 / 7 / 5 |
-| Lignes avec effet et geste, ou « Das entscheidet: … » | 0 | toutes ; boutons vus, pas appuyés |
-| Un risque réglé quitte l'écran (QM) | pas en 12 s | 6,9 à 7,6 s (but : 3 s) |
-Pas mesuré : cinq profils, 390, vitesse, lien avec Zwilling, Team et Wily. Suite exacte : compte5/reprise-1226/passe/Z4.md, partie 4.
+| Risques montrés (QM / Geschäftsführung / Verwaltung) | 3 / 3 / 3 | 8 / 10 / 8 |
+| Lignes avec date, effet et geste, ou « Das entscheidet: … » | 0 | toutes |
+| Boutons appuyés, huit profils, 390 et 1440 | pas essayé | 158 bons, aucun mort (390 : huit profils ; 1440 : cinq profils, les trois autres avant la réunion) |
+| Un risque réglé ailleurs quitte l'écran, 1440 | pas en 12 s | QM 1,0 à 1,2 s ; Unfall 1,7 s |
+| Le même à 390, trois autres essais en même temps sur la machine | pas en 12 s | QM 1,8 à 2,7 s ; Unfall 1,8 à 2,4 s |
+| Abweichung en cours dans les temps, ou fermée | — | absente, comme il faut |
+- La Verwaltung ne mesure pas les Abweichungen elle-même : elle voit aussi celles que le QM a mesurées.
+- LN-Management et Projektmanager : rien à eux dans ce monde ; l'écran le dit en une phrase.
+- Une fois, à 1440 avec trois autres essais en marche, l'Unfall a mis 3,2 s. Rejoué seul : 1,7 s.
+- Pas mesuré : la vitesse d'ouverture de la Lage, et le lien avec Zwilling, Team et Wily.
+- « Kritischer Bericht » reste sans cas : un rapport n'a aucun champ qui le dise critique.
+- **Carte « Compliance-Radar »** : elle dit le jour de la mesure ; « Schwächste Baustelle öffnen » ouvre le dossier de cette Baustelle (avant : la liste des Projekte) ; un résultat fait ailleurs arrive en 0,4 à 0,7 s (avant : au rechargement). Vu chez QM, Geschäftsführung et LN-Management. Migration `20261226011400_radar_klingel_1226`, avec inverse.
+- Défaut d'aspect vu une fois à 1440 chez la Geschäftsführung, tous les volets ouverts : la carte s'étire à la hauteur de sa voisine et reste blanche. Pour CSS-BUERO.
 
 ### Kompass (A6) — c4/a6-kompass-1226 @ 01766ce050d
 Joué dans l'app construite (monde inventé, clés de la production, 1440), 12 profils, 0 erreur de page. « Avant » = c4/zug66-stand-1050.
