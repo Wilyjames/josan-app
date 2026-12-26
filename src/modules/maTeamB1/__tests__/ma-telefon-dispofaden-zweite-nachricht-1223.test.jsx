@@ -15,7 +15,7 @@ const finde = (el, pr) => { if (!el || typeof el !== "object") return null; if (
 it("« zwei » reste, avec un mot si l'on appuie trop tôt ; puis il part", async () => {
   const gesendet = []; let fertig; const setMsgs = (f) => { gesendet.push(f([]).at(-1).text); return new Promise((r) => { fertig = r; }); };
   const malen = () => { H.i = 0; return finde(DispoFaden({ me: { id: "ma-13" }, name: "MA-13", msgs: [], setMsgs, toast: (t) => toasts.push(String(t)) }), (e) => e.type === NachrichtFeld && e.props.onKeyDown); };
-  const tippen = (t) => malen().props.onChange({ target: { value: t } }), enter = () => malen().props.onKeyDown({ key: "Enter" });
+  const tippen = (t) => malen().props.onChange({ target: { value: t } }), enter = () => malen().props.onKeyDown({ key: "Enter", preventDefault: () => {} });
   tippen("eins"); enter(); tippen("zwei"); enter();
   expect(gesendet).toEqual(["eins"]); expect(toasts.join(" ")).toContain("Dein Text bleibt stehen");
   fertig(true); await new Promise((r) => setTimeout(r, 20)); expect(malen().props.value).toBe("zwei");

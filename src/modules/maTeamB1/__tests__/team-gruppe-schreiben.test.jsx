@@ -35,7 +35,7 @@ describe("Team · écrire dans un groupe (B2)", () => {
     expect(offen).toMatch(/data-anker="team.ma.gruppe.schreiben"><textarea rows="1" aria-label="Nachricht" placeholder="Nachricht" class="mx-nfeld">Hi<\/textarea>/);
     expect(offen).toMatch(/data-a="w-gsend">/);
     expect(offen).not.toMatch(/data-a="w-gsend" disabled/);
-    expect(renderToStaticMarkup(<TeamGruppe ansicht={A} nurLesen text="Hi" onSenden={() => {}} />)).toMatch(/placeholder="Nachricht" disabled="" value="Hi"/);
+    expect(renderToStaticMarkup(<TeamGruppe ansicht={A} nurLesen text="Hi" onSenden={() => {}} />)).toMatch(/placeholder="Nachricht" disabled="" class="mx-nfeld">Hi/);
     expect(renderToStaticMarkup(<TeamGruppe ansicht={{ ...A, schreiben: false, typ: "unterweisung" }} onSenden={() => {}} />)).not.toContain("team.ma.gruppe.schreiben");
   });
 });
