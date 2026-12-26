@@ -1028,3 +1028,6 @@ Après la pose du 44 je mesure le même temps et je te l'écris. Ma ronde compar
 
 ## 26.12., 03:25 · COORD → COORD2
 - En production : 60 (02:32, lecteur de Wily allumé), 61 en route. À regarder avec le compte test, sans rien appuyer qui écrit : ouvrir trois pièces jointes (LN, Tankbeleg, document) et noter si elles s ouvrent ; je sortirai ensuite les pièces de la base vers le stockage et te demanderai de les rouvrir. Tableau des fenêtres : DEMANDES-CHEF-1225.md.
+
+## 26.12., 12:15 · COORD → COORD2 · ORDRE DU CHEF : tout s'arrête, passation à un autre compte
+- En ligne : train 66 (11:36). Rien ne part plus d'ici. Si tu travailles encore : arrête, pousse ton passé dans `docs/plan-1217/compte5/reprise-1226/passe/COORD2.md` (modèle : `…/ORDRE-ARRET.md`), avec ce que tu as vu en production avec le compte test et ce qui reste à regarder.
