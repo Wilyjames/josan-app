@@ -75,6 +75,7 @@ async function auszugLesen(o) {
   const alle = p ? lebend(q).filter((u) => !h.haus || u.id === h.haus.id).flatMap((u) => (u.belegungen || []).filter((b) => b && gleiche(b, p) && (!b.bis || txt(b.bis).slice(0, 10) >= (t.tag && t.tag < heute ? t.tag : heute))).map((b) => ({ u, b }))) : [];
   const nenn = ({ u, b }) => `${txt(u.name)}, ${spanne({ von: txt(b.von).slice(0, 10), bis: txt(b.bis).slice(0, 10) })}`;
   if (!p || !t.tag) return { halt: `Wily braucht die Person und den Tag. ${BSP_AUSZUG}`, zeilen: [...zeilen, ...(alle.length ? [["Wohnt in", kurz(alle.map(nenn))]] : [])] };
+  const sonst = p && h.haus && !alle.length ? lebend(q).flatMap((u) => (u.belegungen || []).filter((b) => b && gleiche(b, p) && (!b.bis || txt(b.bis).slice(0, 10) >= heute)).map((b) => ({ u, b }))) : []; if (sonst.length) return { halt: `${p.name} wohnt nicht in ${txt(h.haus.name)}. Eingetragen ist: ${kurz(sonst.map(nenn))}. Nenn bitte das richtige Haus.`, zeilen };   // A4 25.12 (Z0)
   if (!alle.length) return { halt: `${p.name} ist ${h.haus ? `in ${txt(h.haus.name)}` : "in keiner Unterkunft"} ${h.haus ? "nicht " : ""}eingetragen, die an diesem Tag noch läuft.`, zeilen };
   const l = alle.filter(({ b }) => txt(b.von).slice(0, 10) <= t.tag); if (!l.length) return { halt: `Der Aufenthalt beginnt erst nach diesem Tag: ${kurz(alle.map(nenn))}.`, zeilen };
   if (l.length > 1) return { halt: "Diese Person ist mehrfach eingetragen. Nenn bitte auch die Unterkunft.", zeilen: [...zeilen, ["Eingetragen", kurz(l.map(nenn))]] };

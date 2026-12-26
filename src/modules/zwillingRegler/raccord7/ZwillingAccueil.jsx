@@ -21,7 +21,7 @@ import ProfilRegelkreis from "../etape4/ProfilRegelkreis.jsx";
 import { regelkreisAn } from "../etape4/profilRegelkreis.js";
 import { meinZwillingAn } from "../../tagesbericht/schalter.js";
 import { profilGewicht } from "./stimme.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { useWasFehlt } from "../../smart/lageEhrlich.js"; import { useLadephase } from "../../../lib/ladephase.js"; import { ersteDateiFehlt } from "../../zwillingZustand/ersteDatei1224.js";
-import { premiumUeberallAn } from "../premium/schalter.js"; import GewichtPremium from "../premium/GewichtPremium.jsx"; import { std } from "../premium/zahlen.js";   // Z1 D1 (13.12)
+import { useNachDerLage } from "../../../lib/nachDerLage.js"; import { premiumUeberallAn } from "../premium/schalter.js"; import GewichtPremium from "../premium/GewichtPremium.jsx"; import { std } from "../premium/zahlen.js";   // Z1 D1 (13.12)
 
 // Même cible que la coque (App.jsx : MeinZwilling=faul(()=>import("../modules/tagesbericht/index.js")…)) : même morceau.
 // Par faul() et non React.lazy nu (audit2 F2) : un morceau introuvable (hors ligne, après un déploiement) reste dans la
@@ -96,7 +96,7 @@ export default function ZwillingAccueil({ drole = "", kompass = null, onGehZu = 
   const w = welt !== undefined ? welt : (stand && stand.welt) || null;
   usePlanUngelesen(); const luecke = nichtAllesGeladen(), roh = useMemo(() => profilGewicht({ profil: drole, welt: w, meine: kompass && kompass.gelesen === true ? kompass.aufgaben : null }), [drole, w, luecke, kompass]), fehlt = useWasFehlt(), laedt = useLadephase(), g = fehlt && roh && roh.gelesen && (laedt || ersteDateiFehlt() || !roh.gesamt.faelle) ? { gelesen: false, glied: roh.glied, laedt: fehlt === "unterwegs" } : roh;   // Z1 25.12 : eine eigene Messung, die noch unterwegs ist (in Produktion fast immer), nahm der Karte ihre gelesenen Fälle für immer weg ; ohne Fälle bleibt « nichts » eine Lücke, während des Ladens auch ; relu quand une lecture tombe ou revient
   const mz = mitMeinZwilling === undefined ? meinZwillingAn() : !!mitMeinZwilling;
-  const MZ = MeinZwillingKomponente || MeinZwillingFaul;
+  const MZ = MeinZwillingKomponente || MeinZwillingFaul, dran = useNachDerLage(MeinZwillingFaul.vorladen, !MeinZwillingKomponente);   // A5 26.12 : sein Code nach den Zahlen der Lage, bis dahin « Wird geladen … »
   return (
     <div className="zac" data-anker="zwilling.accueil" data-profil={drole}>
       <style>{CSS}</style>
@@ -104,7 +104,7 @@ export default function ZwillingAccueil({ drole = "", kompass = null, onGehZu = 
       {!regelkreisAn() ? <ProfilRegelkreis drole={drole} kompass={kompass} onGehZu={onGehZu} /> : null}
       {mz ? (
         <div className="zac-mz" data-anker="zwilling.accueil.mein-zwilling">
-          <Suspense fallback={<p className="zac-leer" role="status">{tt("Wird geladen …")}</p>}><MZ eingebettet /></Suspense>
+          <Suspense fallback={<p className="zac-leer" role="status">{tt("Wird geladen …")}</p>}>{dran ? <MZ eingebettet /> : <p className="zac-leer" role="status">{tt("Wird geladen …")}</p>}</Suspense>
         </div>
       ) : null}
     </div>

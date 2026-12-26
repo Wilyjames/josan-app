@@ -18,3 +18,7 @@ it("früher gegangen heißt: die Schicht wurde vor Ort geändert", async () => {
   expect((await lesen("zeit-notiz", "Notier zur Arbeitszeit von Alba Testmann am 24.12.2026: Uhrzeit war falsch", LEUTE)).schritt.args.kategorie).toBe("zeit_falsch");
 });
 it("der gesagte Tag bleibt auf den Knöpfen der Aufgaben", () => { expect(JSON.stringify(aufgabeWahl(["Zaun prüfen"], "verschieben", "30.12.2026"))).toContain("Verschieb die Aufgabe „Zaun prüfen“ auf 30.12.2026"); });
+it("aus « dass … » wird ein Satz an das Team", () => {
+  const o = { jetzt: FREITAG, orte: [ORT] }, t = (x) => tlAuftrag(`sag dem team in musterstadt ${x}`, o);
+  expect(["dass sie helme mitbringen sollen", "dass der bus um 5 abfährt", "dass morgen niemand arbeitet", "dass morgen erst um 8 losgeht"].map(t)).toEqual([`Gib dem Team in ${ORT} Bescheid: Bitte helme mitbringen`, `Gib dem Team in ${ORT} Bescheid: Der Bus fährt um 5 ab`, `Schick dem Team von ${ORT} am 26.12.2026 eine Nachricht: Morgen arbeitet niemand`, `Schick dem Team von ${ORT} am 26.12.2026 eine Nachricht: Morgen geht erst um 8 los`]);
+});

@@ -8,12 +8,13 @@
 //   ③ Die sichere Lesart ist für das Profil verboten : Wily sagt das, keine zweite antwortet an ihrer Stelle.
 //   ④ Sicher : sie gilt, und « Verstanden als » steht darüber. Weniger sicher : « Meinst du … oder … ? » mit Knöpfen.
 // ============================================================
-import { maSinn } from "./voll1224/sinnTreu1225.js";
-import { schalterAn } from "../../data/backendFlag.js";
-import { schriftdeutsch } from "./voll1224/klartextWorte.js"; import { passt, istFrage, sichererAuftrag, verliertFilter, zweiFragen } from "./trainiertWache1225.js";
+import { amtZu, kenntAmt, weltAus } from "./voll1224/amtZu1225.js"; import { maSinn } from "./voll1224/sinnTreu1225.js";
+import { schalterAn, readFromKarte } from "../../data/backendFlag.js";
+import { schriftdeutsch } from "./voll1224/klartextWorte.js"; import { passt, istFrage, sichererAuftrag, verliertFilter, zweiFragen, verlangt } from "./trainiertWache1225.js";
 
 export const TRAINIERT_SCHALTER = "josan:wily_trainiert_1225";
-export const trainiertAn = () => { try { return schalterAn(TRAINIERT_SCHALTER) === true; } catch { return false; } };
+/** « an » : Büro und App der Mitarbeiter ; « buero » : nur das Büro (COORD, 25.12). `ma` : true die App der Mitarbeiter. */
+export const trainiertAn = (ma = false) => { try { return schalterAn(TRAINIERT_SCHALTER) === true || (!ma && (readFromKarte() || {})[TRAINIERT_SCHALTER] === "buero"); } catch { return false; } };
 /** Ab hier gilt die beste allein ; ab hier wird sie angeboten. Der Leser darf eigene Werte mitbringen (`SCHWELLEN`). */
 const SCHWELLEN = Object.freeze({ gilt: 0.8, abstand: 0.15, knopf: 0.3 });
 let leser = null, laedt = null;
@@ -27,6 +28,8 @@ export function trainiertLaden() {
 const SAGBAR = new Map(); const merke = (x) => { if (x && x.ruf && x.ruf !== x.satz) { if (SAGBAR.size > 300) SAGBAR.clear(); SAGBAR.set(x.ruf, x.satz); } return x; };
 /** Was der Mensch sieht : nie die Nummer « ⇢g:… », auch wenn der saubere Satz nicht mehr bekannt ist. */
 export const sagbar = (satz) => SAGBAR.get(satz) || String(satz == null ? "" : satz).replace(/^⇢\S+\s+/u, "");
+/** K7 25.12 : für die Aufträge aus Personal, Verwaltung, Dokumenten, Schulung, QM und Audit schreibt amtZu1225.js den ganzen Satz (Person, Ort, Tag, Ding, Grund) ; sonst gilt der kurze Satz des Lesers. */
+const ganzerSatz = (roh, { drole, jetzt, woerter }) => (drole ? (id) => (kenntAmt(id) ? amtZu(id, roh, { welt: weltAus(woerter), jetzt, drole }) : null) : null);
 /** Nur für Prüfungen. */
 /** Durch welche Tür : zuerst Nummer und gesagter Satz ; findet Wily darin einen falschen Namen, der saubere Satz. */
 const durch = (x, lies) => { const t = lies(x.ruf || x.satz); if (t || !x.ruf) return { ...x, tuer: t }; const u = lies(x.satz); return u ? { ...x, ruf: undefined, tuer: u } : { ...x, tuer: null }; };
@@ -46,14 +49,16 @@ export function nichtsErfunden(lesart, roh, { woerter = null, jetzt = new Date()
 const LEER = new Set("mach mache machen macht nein nicht bitte doch jetzt dann aber noch auch schon wieder einfach okay genau also halt eben gleich mal dass diese dieser dieses alles alle nichts etwas kann kannst soll will muss haben hast sein sind wird warum wieso weiter fertig hallo danke wily".split(" "));
 const inhalt = (x) => klein(x).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3 && !LEER.has(w)), hatInhalt = (x) => inhalt(x).length > 0;
 const gleicheWorte = (a, b) => { const x = inhalt(a).sort().join(" "); return !!x && x === inhalt(b).sort().join(" "); };
+/** In der App des Mitarbeiters öffnet der Leser Krank, Unfall und Kündigung nie selbst : er fragt (COORD, 25.12). */
+const HEIKEL = /^ma_(?:krank|unfall|beinahe|kuend|kündig)/u, fragtErst = (x, drole) => !drole && HEIKEL.test(x.id);
 /** Die Lesarten für einen Satz, den niemand las : `{ satz }`, `{ auswahl: [ … ] }` oder `null`. `lies(satz)` → "ja" | "recht" | null (die Türen des Schirms). */
 export function trainiertLesen(roh, { drole = null, jetzt = new Date(), woerter = null, lies }) {
-  if (!trainiertAn() || typeof lies !== "function") return null; if (!leser) { trainiertLaden(); return null; }   // noch nicht da : beim nächsten Satz
-  let l; try { l = leser.trainiert(String(roh), { drole, jetzt, woerter, klar: schriftdeutsch(roh, jetzt) }); } catch { return null; }
+  if (!trainiertAn(!drole) || typeof lies !== "function") return null; if (!leser) { trainiertLaden(); return null; }   // noch nicht da : beim nächsten Satz
+  let l; try { l = leser.trainiert(String(roh), { drole, jetzt, woerter, klar: schriftdeutsch(roh, jetzt), zu: ganzerSatz(roh, { drole, jetzt, woerter }) }); } catch { return null; }
   const S = { ...SCHWELLEN, ...(leser.SCHWELLEN || {}) }, gesehen = new Set([klein(roh)]);
-  const gut = (Array.isArray(l) ? l : []).slice(0, 3).filter((x) => x && x.satz && x.sicher >= S.knopf && (x.ruf || nichtsErfunden(x.satz, roh, { woerter, jetzt }))).filter((x) => !gesehen.has(klein(x.satz)) && gesehen.add(klein(x.satz))).map((x) => ({ ...x, passt: passt(x, roh) })).filter((x) => x.passt !== "nein" && !(x.id === "ma_urlaub" && !FREI.test(roh))).map((x) => durch(x, lies)).filter((x) => x.tuer);
+  const gut = (Array.isArray(l) ? l : []).slice(0, 3).filter((x) => x && x.satz && x.sicher >= S.knopf && (x.ruf || nichtsErfunden(x.satz, roh, { woerter, jetzt }))).filter((x) => !gesehen.has(klein(x.satz)) && gesehen.add(klein(x.satz))).map((x) => ({ ...x, passt: passt(x, roh) })).filter((x) => x.passt !== "nein" && !(x.id === "ma_urlaub" && !FREI.test(roh)) && verlangt(x, roh)).map((x) => durch(x, lies)).filter((x) => x.tuer);
   if (!gut.length || !hatInhalt(roh)) return null; const [a, b] = gut, R = (x) => x.ruf || x.satz; if (a.sicher < (a.ruf && a.art === "auftrag" ? LATTE.knopf : a.ruf ? FRAGEN.frag : S.frag)) return null; gut.forEach(merke);
-  if (!a.verliert && a.passt === "ja" && (a.sicher >= (a.art === "frage" ? Math.min(0.6, S.gilt) : S.gilt) && (!b || a.sicher - b.sicher >= S.abstand) || (a.art === "auftrag" && a.ruf && !istFrage(roh) && a.sicher >= LATTE.stattAntwort[0] && (!b || a.sicher - b.sicher >= LATTE.stattAntwort[1])) || (a.art === "frage" && a.ruf && a.sicher >= FRAGEN.stattNichts[0] && (!b || a.sicher - b.sicher >= FRAGEN.stattNichts[1])) || (!b && a.sicher >= 0.6) || gleicheWorte(a.satz, roh))) return { satz: R(a) };
+  if (!fragtErst(a, drole) && !a.verliert && a.passt === "ja" && (a.sicher >= (a.art === "frage" ? Math.min(0.6, S.gilt) : S.gilt) && (!b || a.sicher - b.sicher >= S.abstand) || (a.art === "auftrag" && a.ruf && !istFrage(roh) && a.sicher >= LATTE.stattAntwort[0] && (!b || a.sicher - b.sicher >= LATTE.stattAntwort[1])) || (a.art === "frage" && a.ruf && a.sicher >= FRAGEN.stattNichts[0] && (!b || a.sicher - b.sicher >= FRAGEN.stattNichts[1])) || (!b && a.sicher >= 0.6) || gleicheWorte(a.satz, roh))) return { satz: R(a) };
   if (a.tuer === "recht" && gut.every((x) => x.tuer === "recht")) return { satz: R(a) };
   return { auswahl: gut.filter((x) => x.tuer === "ja").map(R) };
 }
@@ -90,7 +95,7 @@ export function bleibtGanz(q, teile, { drole = null, woerter = null } = {}) {
 }
 /** Eine neue Bitte, während eine Karte offen ist (« bin fertig für heute » unter der Karte Vorschuss) ? Nur sicher gelesen, mindestens drei Wörter, und nicht dieselbe Karte. */
 export function liestNeu(q, { drole = null, woerter = null, offen = null } = {}) {
-  const t = String(q || "").trim(); if (!trainiertAn() || !leser || typeof leser.klassen !== "function" || t.startsWith("⇢") || t.split(/\s+/u).length < 3 || /^(?:ja|nein|nee|nö|doch|sondern|und|oder|auch|lieber|besser|statt|weil|am|um|ab|bis|für|vom|von)(?![\p{L}])/iu.test(t)) return false;
+  const t = String(q || "").trim(); if (!trainiertAn(!drole) || !leser || typeof leser.klassen !== "function" || t.startsWith("⇢") || t.split(/\s+/u).length < 3 || /^(?:ja|nein|nee|nö|doch|sondern|und|oder|auch|lieber|besser|statt|weil|am|um|ab|bis|für|vom|von)(?![\p{L}])/iu.test(t)) return false;
   try { const [a, b] = leser.klassen(t, { drole, woerter }); return !!a && a.id !== "nix" && a.sicher >= 0.7 && a.sicher - (b ? b.sicher : 0) >= 0.4 && !(offen && (leser.gleich(a.id, `g:${offen}`) || leser.gleich(a.id, offen))); } catch { return false; }
 }
 /** Wily hat den Satz schon geputzt (Mundart, « nein, Mittwoch ») : gelesen wird der geputzte, solange es derselbe Satz ist ; hat eine Regel ihn umgeschrieben, der gesagte. */
@@ -101,17 +106,18 @@ export const REGEL_SICHER = [0.7, 0.35], regelKlar = (uw) => !!(uw && uw.klar &&
 export const regelSpricht = (uw) => regelKlar(uw) && !uw.satz;
 /** `heute()` → die Klasse, die Wily ohne das Modell läse (« g:po_ein », « plan-f1 », …), oder null, wenn er nichts versteht. */
 export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = null, heute, lies, zeichen = null, umgeschrieben = false, regelSicher = false }) {
-  const t = String(roh || "").trim(); if (!(drole || zeichen) || !trainiertAn() || t.startsWith("⇢") || t.split(/\s+/u).length < 2 || NOTFALL.test(t)) return null; if (!leser || typeof leser.klassen !== "function") { trainiertLaden(); return null; }
+  const t = String(roh || "").trim(); if (!(drole || zeichen) || !trainiertAn(!drole) || t.startsWith("⇢") || t.split(/\s+/u).length < 2 || NOTFALL.test(t)) return null; if (!leser || typeof leser.klassen !== "function") { trainiertLaden(); return null; }
   let bittet = !istFrage(t); const kurz = !!drole && t.split(/\s+/u).length < 3; if (!drole && maSinn(t, { namen: (woerter && woerter.personen) || [], nurRegel: true })) return null;   // eine Wendung, die ihre Karte schon hat (sinnTreu1225.js)
   let l, k; try { k = leser.klassen(t, { drole, woerter }); if (!k.length || k[0].id === "nix" || k[0].sicher < LATTE.knopf) return null; const erste = k[0].sicher, vorn = erste - (k[1] ? k[1].sicher : 0); if ((kurz && erste < 0.8) || (regelSicher && !(erste >= REGEL_SICHER[0] && vorn >= REGEL_SICHER[1]))) return null;
     if (!bittet && !/-f\d+$|^(?:(?:ma_)?[wx]|st):/u.test(k[0].id) && sichererAuftrag(erste, t)) bittet = true; const h0 = zeichen ? zeichen(t) : heute(), ohneRecht = /^recht:/u.test(h0 || ""), h = ohneRecht ? h0.slice(6) : h0; if (umgeschrieben && /^(?:g:|auftrag$)/u.test(h || "")) return null;   // eine Regel hat den Satz schon in einen Auftrag geschrieben
-    if ((h0 && leser.gleich(h, k[0].id)) || (EHRLICH.test(k[0].id) && EHRLICH_HEUTE.test(h))) return null; l = leser.trainiert(t, { drole, jetzt, woerter, klar: schriftdeutsch(t, jetzt), dazu: zeichen ? null : h || null });
-    if (!hatInhalt(t) && !(!drole && k[0].sicher >= 0.9)) return null; const gut = l.filter((x) => x.ruf || nichtsErfunden(x.satz, t, { woerter, jetzt })).map((x) => ({ ...x, passt: passt(x, t) })).filter((x) => x.passt !== "nein" && !(x.id === "ma_urlaub" && !FREI.test(t))).map((x) => durch(x, lies)).filter((x) => x.tuer), a = gut[0]; if (!a || a.tuer !== "ja" || a.id !== k[0].id || (zeichen && zeichen(a.ruf || a.satz) === h)) return null;
+    if ((h0 && leser.gleich(h, k[0].id)) || (EHRLICH.test(k[0].id) && EHRLICH_HEUTE.test(h))) return null; l = leser.trainiert(t, { drole, jetzt, woerter, klar: schriftdeutsch(t, jetzt), dazu: zeichen ? null : h || null, zu: ganzerSatz(t, { drole, jetzt, woerter }) });
+    if (!hatInhalt(t) && !(!drole && k[0].sicher >= 0.9)) return null; const gut = l.filter((x) => x.ruf || nichtsErfunden(x.satz, t, { woerter, jetzt })).map((x) => ({ ...x, passt: passt(x, t) })).filter((x) => x.passt !== "nein" && !(x.id === "ma_urlaub" && !FREI.test(t)) && verlangt(x, t)).map((x) => durch(x, lies)).filter((x) => x.tuer), a = gut[0]; if (!a || a.tuer !== "ja" || a.id !== k[0].id || (zeichen && zeichen(a.ruf || a.satz) === h)) return null;
     const R = (x) => x.ruf || x.satz, regel = h ? gut.find((x) => x !== a && leser.gleich(x.id, h)) : null; merke(a); merke(regel);
     const nurBrief = !!zeichen && /^g:Nachricht an (?:das Büro|die Disposition)$/u.test(h) && !/schreib|sag|nachricht|büro|dispo|bescheid|richt|leitung/iu.test(t);   // App des Mitarbeiters : aus einem Satz, den keine Regel kannte, wurde nur ein Brief ans Büro
     const karteDa = /^(?:g:|auftrag$|ohne:)/u.test(h || "") || (h && !/^(?:offen$|unterwegs$|wissen:|\p{L}+-f\d+$|recht:)/u.test(h));
     const nurAuskunft = a.art === "frage" && karteDa && h !== "auftrag" && !nurBrief && bittet;   // Z0 25.12 : eine Auskunft nimmt der Karte einer Regel nie den Platz ; wer etwas zu tun gibt, behält sie
-    const steht = regelSicher || NUR_LEER.an && !!h && h !== "offen" && !nurBrief;
+    //  Was Wily fand, bleibt stehen. In der App des Mitarbeiters gilt das für jede Karte, auch den Brief ans Büro ; nur eine Antwort weicht einer Karte, die der Leser sicher liest (COORD, 25.12, 19:15 und 19:47).
+    const sicherMa = !!zeichen && !/^g:/u.test(h || "") && a.art === "auftrag" && a.sicher >= 0.8, erst = fragtErst(a, drole), steht = regelSicher || erst || (NUR_LEER.an && !!h && h !== "offen" && !sicherMa);
     const vor = a.sicher - (k[1] ? k[1].sicher : 0); if (!steht && (ohneRecht && a.art === "frage" ? a.sicher >= 0.6 && vor >= 0.4 : a.sicher >= (nurBrief ? 0.55 : SICHER(a)) && vor >= 0.2) && !nurAuskunft && !a.verliert && a.passt === "ja" && a.id !== "ma-f10" && !verliertFilter(a.satz, t) && !(a.art === "frage" && zweiFragen(t)) && !(EHRLICH.test(a.id) && a.sicher < 0.95)) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
     const [ab, abst] = karteDa ? LATTE.stattKarte : LATTE.stattAntwort;
     if (!steht && a.art === "auftrag" && a.ruf && bittet && a.passt === "ja" && a.sicher >= ab && vor >= abst) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
@@ -120,4 +126,9 @@ export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = nu
     //  Die Regel antwortet wirklich : Knöpfe erst ab 0,6 ; gibt sie den Satz nur weiter oder sagt sie nichts, schon ab 0,35. Ein Knopf ; ein zweiter nur, wenn er fast so sicher ist (Z0 : 12 von 35 Knöpfen lagen daneben).
     if (zeichen || a.sicher < (ohneRecht || h === "auftrag" ? 0.35 : a.ruf && a.art === "frage" ? FRAGEN.knopf : 0.6)) return null; const mehr = gut.filter((x) => x !== a && x !== regel && x.tuer === "ja" && x.sicher >= Math.max(0.2, a.sicher * 0.6) && R(x) !== R(a)); mehr.forEach(merke); return { oder: [a, ...mehr].slice(0, 2).map(R), ...(a.sicher < 0.5 ? { schwach: true } : {}) };
   } catch { return null; }
+}
+/** « Melde Cleo krank » stand zweimal da : in der Rückfrage und unter « Oder meinst du ». Gezeigt wird darunter nur, was die Antwort nicht schon anbietet. */
+export function oderNeu(liste, f) {
+  const da = new Set((((f || {}).vorschlaege) || []).flatMap((v) => [v && v.ersetzen, v && v.frage, v && v.text]).concat((((f || {}).chips) || []).flatMap((v) => [v && v.frage, v && v.text])).filter(Boolean).map((s) => klein(String(s)).replace(/[\s.?!]+$/u, "")));
+  return (liste || []).filter((s) => !da.has(klein(String(s)).replace(/[\s.?!]+$/u, "")) && !da.has(klein(sagbar(s)).replace(/[\s.?!]+$/u, "")));
 }

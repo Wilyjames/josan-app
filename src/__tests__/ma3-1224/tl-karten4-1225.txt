@@ -1,0 +1,32 @@
+g:aufgabe|bruno ist seit gestern krank
+nachricht-senden|frohe weihnachten an alle
+nachricht-senden|wünsch dem team schöne feiertage
+unterwegs|enno hat morgen geburtstag, schreib ihm was
+nachricht-senden|bedank dich bei enno für gestern
+dauerauftrag-anlegen|erinner mich jeden freitag an den wochenbericht
+dauerauftrag-anlegen|erinner mich jeden abend an die zeiten
+g:erinnerung_absagen|erinner mich nicht mehr an den wochenbericht
+dauerauftrag-anlegen|schick mir morgens um 6 die lage
+g:ln_ausnahme|kein leistungsnachweis für testdorf gestern, war regen
+ln-f1|mach mir ne liste mit den offenen nachweisen
+g:aufgabe|absperrband ist leer
+g:aufgabe|schick jemand mit werkzeug nach testdorf
+g:aufgabe|warnwesten xl nachbestellen
+g:aufgabe|der kombi 3 stinkt nach benzin
+g:aufgabe|kann ich morgen den kombi 4 haben
+g:uk_buchen|zimmer für zwei mann in testdorf ab montag
+nachricht-senden|treffpunkt morgen in musterstadt um 6 am bahnhof
+nachricht-senden|gib die aufgabe zaun an linus weiter
+g:aufgabe_stand|die aufgabe mit dem zaun ist erledigt
+nachricht-senden|kannst du den jungs in probeheim sagen dass montag erst um 8 losgeht
+nachricht-senden|kannst du den jungs in probeheim stecken dass morgen erst um 8 losgeht
+nachricht-senden|den jungs in Probeheim Strecke dass morgen um 8 losgeht
+nachricht-senden|sag dem team in testdorf dass morgen niemand arbeitet
+g:team|sag dem team in testdorf dass der bus um 5 abfährt
+unterwegs|schreib meinem team: morgen frei
+g:aufgabe|linus darf heute eher gehen
+g:fg_dazu|linus fährt morgen bei enno mit
+g:unterschrift|unterschrift vom kunden fehlt in testdorf
+plan-f1|wo bleibt linus
+g:aufgabe|tankkarte von kastenwagen 1 ist weg
+g:aufgabe|kabel beim baggern getroffen in musterstadt

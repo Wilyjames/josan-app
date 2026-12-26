@@ -116,6 +116,22 @@ async function _kautionBuchen(vertragId, { art, betrag, datum, grund = "", beleg
   return { vertrag: nv, buchung };
 }
 
+/** A4 25.12.2026 — le « Rückgängig » d'une écriture de Kaution : seulement la DERNIÈRE, et jamais celle qui a proposé un Lohnabzug (le Lohn la tient déjà). */
+async function _kautionZuruecknehmen(vertragId, buchungId, grund, akteur = "", rechte = {}) {
+  if (!clean(grund)) throw new Error("Grund ist Pflicht.");
+  let weg = null;
+  const nv = await schreibeVertrag(vertragId, (v) => {
+    const l = liste(v, "kautionBuchungen");
+    weg = l.at(-1);
+    if (!weg || weg.id !== buchungId) throw new Error("Danach wurde schon wieder gebucht. Es wird nichts zurückgenommen.");
+    if (weg.lohnabzugVorschlag) throw new Error("Der Lohn hat diesen Einbehalt schon bekommen.");
+    return { ...v, kautionBuchungen: l.slice(0, -1) };
+  }, rechte);
+  await logEreignis({ domaene: "unterkunft", aktion: "kaution_zurueckgenommen", akteur, grund: clean(grund), ref: vertragId,
+    details: { art: weg.art, betrag: weg.betrag, datum: weg.datum, unterkunftId: nv.unterkunftId } });
+  return { vertrag: nv, buchung: weg };
+}
+
 /** Une clé remise à quelqu'un. La même clé ne peut être chez deux personnes à la fois. */
 async function _schluesselAusgeben(vertragId, { bezeichnung, inhaber, inhaberMaId = null, seit } = {}, akteur = "", rechte = {}) {
   const b = clean(bezeichnung), i = clean(inhaber);
@@ -174,11 +190,13 @@ async function _protokollAnlegen(vertragId, { art, datum, zustand, maengel = "",
 // ------------------------------------------------------------
 export const ukKautionSchluesselRepository = seriellesRepository(UK_VERTRAG_KEY, {
   async kautionBuchen(...a) { return _kautionBuchen(...a); },
+  async kautionZuruecknehmen(...a) { return _kautionZuruecknehmen(...a); },
   async schluesselAusgeben(...a) { return _schluesselAusgeben(...a); },
   async schluesselZurueck(...a) { return _schluesselZurueck(...a); },
   async protokollAnlegen(...a) { return _protokollAnlegen(...a); },
 }, { wache: torWache("unterkunft") });
 export const kautionBuchen = (...a) => ukKautionSchluesselRepository.kautionBuchen(...a);
+export const kautionZuruecknehmen = (...a) => ukKautionSchluesselRepository.kautionZuruecknehmen(...a);
 export const schluesselAusgeben = (...a) => ukKautionSchluesselRepository.schluesselAusgeben(...a);
 export const schluesselZurueck = (...a) => ukKautionSchluesselRepository.schluesselZurueck(...a);
 export const protokollAnlegen = (...a) => ukKautionSchluesselRepository.protokollAnlegen(...a);

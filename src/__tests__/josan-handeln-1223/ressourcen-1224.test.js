@@ -58,7 +58,7 @@ it("ces gestes écrivent par une porte qui a son retour ; Lexoffice reste ouvert
   expect((await karte("Lehn die Tankanfrage von Max Muster ab, zu teuer")).entwurf.zeilen).toContainEqual(["Dein Grund", "zu teuer"]); expect((await karte("Nimm die Rückgabe an")).entwurf.zeilen).toEqual([["Erika Beispiel", "2 × Warnleuchte (Übung), Hanau"]]);
 });
 it("ce qui manque se dit, avec ce qui est déjà su ; « dem Neuen » n'est pas deviné", async () => {
-  expect(halt(await karte("Gib Max Muster den Kleinwagen 8"))).toBe("Wily braucht den Zeitraum. Zum Beispiel: Weise Max Muster das Fahrzeug XX-UE 103 zu, von Montag bis Freitag");
+  expect(halt(await karte("Gib Max Muster den Kleinwagen 8"))).toContain("Kein Führerschein erfasst");   // S5 25.12 : ohne Tag gilt « ab heute », gefragt wird nur, was wirklich fehlt
   expect(halt(await karte("Gib dem Neuen den Schlüssel"))).toContain("Sag bitte den Namen."); expect(halt(await karte("Gib dem Neuen eine Warnleuchte"))).toContain("Sag bitte den Namen."); expect(halt(await karte("Gib Erika Beispiel einen Helm"))).toBe("„Helm“ steht nicht im Material. Leg den Artikel dort zuerst an.");
   expect(halt(await karte("Lehn die Tankanfrage von Erika Beispiel ab"))).toBe("Von Erika Beispiel wartet keine Tankanfrage auf eine Entscheidung."); expect(halt(await karte("Der Kleinwagen 8 ist wieder da"))).toContain("schon verfügbar"); expect(halt(await karte("Gib Stefan den Bus 6"))).toContain("Mehrere Personen heißen so");
 });

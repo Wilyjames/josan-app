@@ -1,0 +1,14 @@
+// Z0 · 25.12.2026 — Die Frage nach einer Angabe, die die App nicht führt, bekommt genau das gesagt, in jedem Profil des Büros. Erfundene Namen.
+import { it, expect } from "vitest";
+import { feldFrage, FELD_SCHLUESSEL } from "../../lib/assistent/feldFrage1225.js"; import { FUEHRT_NICHT } from "../../lib/assistent/wissen/fragen/leser/fuehrtNicht.js"; import { fragenStellen } from "../../lib/assistent/wissen/fragen/index.js"; import { TAG_ROLLEN } from "../../lib/assistent/tagesFrage1225.js";
+const WELT = { jetzt: new Date("2026-12-24T21:30:00Z"), data: { weeks: [], stammdaten: { mitarbeiter: [], kunden: [] } }, fragen: {} };
+it("jede Sache hat ihren Satz", () => { for (const k of FELD_SCHLUESSEL) expect(FUEHRT_NICHT[k], k).toHaveLength(2); });
+it.each([
+  ["probeheim streckennr u km von bis", "streckennummer"], ["wie erreich ich in modellingen den fahr dienst leiter", "fahrdienstleiter"], ["wann ist die abnahme im tunnel", "abnahme"], ["dario welche krankenkase", "krankenkasse"],
+  ["haben wir der cleo mal ne abmahnung geschrieben", "abmahnung"], ["wann hab ich mit bruno das letzte mitarbeiter gespräch gehabt", "gespraech"], ["Hat Linus für Januar Wunschfrei eingetragen?", "wunschfrei"], ["wo ist der zweitschlüssel vom kombi 4", "autoschluessel"],
+  ["haben wir für den bus fünf nen leih wagen", "mietwagen"], ["Wann ist die nächste Betriebsversammlung?", "buerotermin"], ["unser zertifikat vom qualitäts management wie lang gilt das", "firmenzertifikat"], ["was haben wir den sub unternehmern bezahlt", "nachunternehmer"],
+  ["wer hat am samstag bereitschaft", "buerodienst"], ["ist im kombi vier der verbands kasten noch gut", "autoausstattung"], ["so sachen wo beinah was passiert wär wie viel haben die leut gemeldet", "qm-f10"],
+  ["wie viele leute haben wir denn eigentlich grad angestellt so alles in allem", "pers-f9"], ["Wie viele Mitarbeiter haben wir zurzeit überhaupt?", "pers-f9"],
+])("%s", (q, k) => expect(feldFrage(q)).toBe(k));
+it("ein Auftrag, eine Notiz, eine Meldung und eine Frage, die ihren Leser hat, bleiben unberührt", () => { for (const q of ["Notiz Bus 5: Verbandskasten neu", "Ersatzwagen für Joris", "treffpunkt morgen penny parkplatz ändern", "Linus Mutter im Krankenhaus, er kann Mittwoch nicht", "Hat die Wohnung WLAN?", "Wer ist im Büro für den Lohn zuständig?", "Zahlt bei langer Krankheit die Krankenkasse, und ab wann?", "wer arbeitet morgen", "Welche Rechnungen sind offen?", "Trag eine Prämie ein", "wie viele leute haben wir am montag draußen", "wie viele leute haben wir morgen in musterstadt"]) expect(feldFrage(q), q).toBe(""); });
+it("jedes Profil des Büros bekommt den Satz, nie « nicht dein Bereich »", () => { for (const drole of TAG_ROLLEN) for (const k of ["streckennummer", "krankenkasse", "abnahme"]) { const r = fragenStellen(`⇢koo-f7 #${k}`, { drole }, WELT, { roh: "x" }); expect(r && r.antwort && r.antwort.kopf, `${drole} ${k}`).toBe(FUEHRT_NICHT[k][0]); } });

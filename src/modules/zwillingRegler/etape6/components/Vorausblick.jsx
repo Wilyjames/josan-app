@@ -5,7 +5,7 @@
 //  déjà (semaines, Stammdaten, Verfügbarkeit, Anträge, titres, Verwaltung) — aucune lecture neuve. Le calcul se fait APRÈS
 //  le premier dessin (la Lage reste rapide). Une source non lue est dite « nicht gemessen », jamais lue comme zéro.
 // ============================================================
-import { leerSatz } from "../../../../lib/planUngelesen.js"; import { useEffect, useRef, useState } from "react";
+import { leerSatz } from "../../../../lib/planUngelesen.js"; import { useEffect, useRef, useState } from "react"; import { ladenNachDerLage } from "../../../../lib/nachDerLage.js";
 import { tt } from "../../../../i18n.js";
 import { kontrolleAn } from "../kontrolle.js"; import { medizinVorab } from "../../../verwaltung/medizinUrteil.js"; import FragWerEsWeiss from "../../../planenSmart/gemeinsam/FragWerEsWeiss.jsx"; import { nichtLesbar, gross } from "../../../../lib/nichtLesbar1223.js"; import { quellenEhrlich, lvEhrlich } from "../quellenEhrlich1223.js"; import { usePlanUngelesen } from "../../../../lib/planUngelesenHook.js"; import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js"; import { vorausblickSicht } from "../../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G2 (fix:profile_sicht_1216 ; AUS : le même objet)
 import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
@@ -120,7 +120,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
         const f = await fabriken(); const q0 = quelleRef.current; if (!q0) return; let qv = null; const q = () => (qv = quellenEhrlich(q0()));   // Z1 fusion : `qv` garde la lecture pour N3
         const r = await medizinVorab(() => vorausblickRechnen(q(), f)); { if (lebt) setD(r); if (q2An()) vorausblickMelden(r); if (nochOffen(r)) nochmal(dossierDa((qv || {}).vw) ? 30000 : 1500); }   // Q2 ligne 83 (t2) : le résultat déposé pour la bande
         if (piAn) {   // N3 point 4 : la photographie du jour (au mieux) puis la comparaison — un échec ne touche jamais le Vorausblick
-          try { const { prognoseIstNachziehen } = await import("../../q2rest/prognoseIstLaden.js"); const v = await prognoseIstNachziehen({ q: qv, f, d: r, ...(prognoseIstPorte || {}) }); if (lebt) setVg(v || { fehler: true }); }
+          try { const { prognoseIstNachziehen } = await ladenNachDerLage(() => import("../../q2rest/prognoseIstLaden.js")); const v = await prognoseIstNachziehen({ q: qv, f, d: r, ...(prognoseIstPorte || {}) }); if (lebt) setVg(v || { fehler: true }); }
           catch { if (lebt) setVg({ fehler: true }); }
         }
       }

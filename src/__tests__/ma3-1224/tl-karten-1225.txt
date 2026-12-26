@@ -13,7 +13,7 @@ g:nk-oeffnen|mach die abweichung beispielhausen nochmal auf
 g:nk-wirksam|hat die maßnahme in beispielhausen was gebracht, prüf das mal
 g:nk-ursache|ursache war die fehlende einweisung
 g:nk-fragen|frag dario warum das gitter gefehlt hat, für die abweichung
-g:team|schreib allen die morgen in musterstadt arbeiten: helm nicht vergessen
+nachricht-senden|schreib allen die morgen in musterstadt arbeiten: helm nicht vergessen
 ?|an alle von der nachtschicht: treffpunkt tor 3
 g:gr_vorarbeiter|info an die vorarbeiter: morgen besprechung um 7
 g:gr_vorarbeiter|allen vorarbeitern bescheid geben dass die sperrung verschoben ist
