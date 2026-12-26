@@ -3297,7 +3297,7 @@ function fileJournalLeeren(){
   }catch{/* quota : le journal ne retient jamais la file */}
 }
 if(typeof window!=="undefined"&&window&&typeof window.addEventListener==="function")window.addEventListener("pagehide",fileJournalLeeren);
-if(typeof document!=="undefined"&&document&&typeof document.addEventListener==="function")document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")fileJournalLeeren();});   // tour 5 : l'onglet caché (mobile) vide aussi
+if(typeof document!=="undefined"&&document&&typeof document.addEventListener==="function")document.addEventListener("visibilitychange",()=>{gehenMelden();if(document.visibilityState==="hidden")fileJournalLeeren();});   // tour 5 : l'onglet caché (mobile) vide aussi
 // ============================================================
 //  H2-bis · TOUR 4 (06.11.2026) — rejet de 2097587ee. Banc : src/__tests__/h2bis/h2bis-tour4.test.js
 //  MA-1 : sans copie locale, la trace part ENTIÈRE ou l'entrée est garée `spur_zu_gross` au premier tour :
@@ -3829,6 +3829,8 @@ export function beimGehen(f){
   if(Date.now()-gehtSeit<GEHT_MS){let ab=false;Promise.resolve().then(()=>{if(!ab)f();});return()=>{ab=true;};}
   WARTENDE.add(f);return()=>{WARTENDE.delete(f);};
 }
-try{if(typeof document!=="undefined"&&document&&typeof document.addEventListener==="function")document.addEventListener("visibilitychange",()=>{
+/** Appelé par l'unique écouteur `visibilitychange` de ce fichier (plus haut). */
+function gehenMelden(){
   if(document.visibilityState!=="hidden"){gehtSeit=0;return;}
-  gehtSeit=Date.now();for(const f of [...WARTENDE]){WARTENDE.delete(f);try{f();}catch{/* les autres quand même */}}});}catch{/* hors navigateur */}
+  gehtSeit=Date.now();for(const f of [...WARTENDE]){WARTENDE.delete(f);try{f();}catch{/* les autres quand même */}}
+}

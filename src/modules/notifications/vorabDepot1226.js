@@ -12,9 +12,11 @@ export const ERFUNDENE_ID = /^nx-\d+-/;
 export function vorabAnbringen(repo, { an, uid, merken, weg, kennung, nachher = () => {}, gehen = () => () => {}, warteMs = WARTE_MS }) {
   const roh = { sende: repo.sende, sendeAlle: repo.sendeAlle };
   const huelle = (name, alsListe, zurueck) => {
-    repo[name] = async function (...a) {
-      const lot = alsListe(a[0]).filter(Boolean);
-      if (!lot.length || !lot.every((n) => n.an) || !an()) return roh[name].apply(this, a);
+    repo[name] = function (...a) {   // AUS : der Aufruf von gestern, ohne eine Runde mehr
+      const lot = an() ? alsListe(a[0]).filter(Boolean) : [];
+      return lot.length && lot.every((n) => n.an) ? vorab.call(this, lot, a) : roh[name].apply(this, a);
+    };
+    async function vorab(lot, a) {
       const ms = lot.map((n) => ({ ...(n.id ? n : kennung(n)), [VORGEMERKT]: true }));
       let marke = null; try { marke = merken(await uid(), ms); } catch { marke = null; }
       if (!marke) return roh[name].apply(this, a);
@@ -23,7 +25,7 @@ export function vorabAnbringen(repo, { an, uid, merken, weg, kennung, nachher = 
       if (lot.some((n) => n.prioritaet === "kritisch")) return lauf;   // Notfall : der Aufrufer braucht die Antwort (wer wurde erreicht)
       let uhr = null, ab = null; const frei = new Promise((ok) => { const los = () => ok(zurueck(ms)); uhr = setTimeout(los, warteMs); ab = gehen(los); });
       try { return await Promise.race([lauf, frei]); } finally { clearTimeout(uhr); ab(); lauf.catch((e) => console.warn("[notifications] Glocke", e && e.message)); }
-    };
+    }
   };
   huelle("sende", (n) => [n], (l) => l[0]); huelle("sendeAlle", (l) => (Array.isArray(l) ? l : []), (l) => l);
   return roh;
