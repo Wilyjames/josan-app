@@ -42,7 +42,7 @@ import { BERICHT_FACH, BERICHT_ORT, BERICHT_PERSON, BERICHT_SAETZE } from "../..
 import { CHAT_SAETZE } from "../../lib/stimme/chatSprache.js"; import { derb } from "../../lib/stimme/gross.js"; import { rumaenischListe } from "../../lib/stimme/rumaenisch.js";
 import { zahlenSchreiben } from "../../lib/stimme/zahlenSprachen.js";
 import { ideen, maStimme } from "../../lib/assistent/maStimme1224.js";
-import { HIER_ZUERST_MS, OHR_ALLEIN_MS, OHR_MAX_S, fernBereit, fernRichten, ohrBereit, ohrServerAn, ohrGeraten, ohrHoeren, pausenHoerer, laermHoerer, gleicherText, LAERM_S, PROBE, RUHE_S } from "./ohrServer.js";
+import { HIER_ZUERST_MS, OHR_ALLEIN_MS, OHR_MAX_S, fernBereit, fernRichten, ohrBereit, ohrServerAn, ohrGeraten, ohrHoeren, pausenHoerer, laermHoerer, fastGleich, waechstNicht, LAERM_S, PROBE, RUHE_S } from "./ohrServer.js";
 import { kernFuer, kernSchreiben } from "../../lib/stimme/kernSatz1226.js";
 import { hausSatz, nameErgaenzen, nameGanz } from "../../lib/stimme/hausSatz.js";
 import * as FLUSS from "../../lib/stimme/gespraech1225.js"; import { bereitAn } from "../../lib/stimme/bereit1225.js"; import { geraetVerfuegbar, tonVerfuegbar } from "../../lib/stimme/erlaubnis1225.js"; export { geraetVerfuegbar };
@@ -284,7 +284,7 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
   let gehoert = "", strom = null, ctx = null, knoten = null, quelle = null, h = null, uhrStille = null, uhrFest = null;   // keine Obergrenze : weder für die Dauer noch für die Länge des Auftrags (COORD, 24.12.)
   let vorher = "", tonS = 0;   // was Vosk wegen der Länge schon abgeschlossen hat ; Sekunden Ton seit seinem letzten Satzende
   let zweitStand = null, sicher = null, wartetZweit = false; const aufnahme = []; let aufnahmeLaenge = 0;   // der Ton des Satzes, für den zweiten Hörer
-  const server = !fremd && !frei && ohrBereit(speicher, w); let nurServer = false, fernDran = server; let gehoertStimme = false; const pause = pausenHoerer(), laerm = laermHoerer(), probe = { ab: PROBE.AB_S, n: 0, laeuft: false, text: null, fest: null };   // josan:ohr_server_1225 : der Server hört zuerst ; `nurServer` : der Motor dieses Geräts ist noch nicht geladen
+  const server = !fremd && !frei && ohrBereit(speicher, w); let nurServer = false, fernDran = server; let gehoertStimme = false; const pause = pausenHoerer(), laerm = laermHoerer(), probe = { ab: PROBE.AB_S, n: 0, laeuft: false, texte: [], fest: null };   // josan:ohr_server_1225 : der Server hört zuerst ; `nurServer` : der Motor dieses Geräts ist noch nicht geladen
   const bereit = bereitAn(), pauseBereit = pausenHoerer({ stilleS: WARTET_STILLE_S }); let wartetModell = false;   // josan:stimme_bereit_1225
   const akzent = !fremd && !frei && akzentAn(); let haus = null, vorab = null; const woerter = [];   // `vorab` : das Nachhören, das schon in der Pause begonnen hat   // die Sprache des Hauses : ihre Liste, und die Wörter des ersten Hörens mit ihrer Zeit
   //  `frei` : das Diktat wird Abschnitt für Abschnitt nachgehört, während die Person weiterspricht ; der Ton jedes Abschnitts wird danach vergessen.
@@ -387,7 +387,7 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
       if (fertig || wartetZweit || verworfen || gestoppt) return; if (t == null) { probe.n = PROBE.HOECHSTENS; return; }   // der Server fehlt : es bleibt bei « Aufnahme beenden »
       if (t && !gehoertStimme) { gehoertStimme = true; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } }
       if (!t && bis >= ZWEIT_TAKT * leiseMs / 1000) return ende("fehler:no-speech");   // nur Lärm, niemand spricht
-      if (gleicherText(t, probe.text) && !offenesEnde(t)) { probe.fest = t; ende("ende"); return; } probe.text = t; probe.ab = bis / ZWEIT_TAKT + (t ? PROBE.MEHR_S : 2); probe.laeuft = false;
+      const vor = probe.texte.at(-1); probe.texte.push(t); if ((fastGleich(t, vor) || waechstNicht(probe.texte)) && !offenesEnde(t)) { probe.fest = t; ende("ende"); return; } probe.ab = bis / ZWEIT_TAKT + (t ? PROBE.MEHR_S : 2); probe.laeuft = false;
     });
   };
   const mikroZu = () => { try { if (strom) strom.getTracks().forEach((t) => t.stop()); } catch { /* nichts zurückzugeben */ } };

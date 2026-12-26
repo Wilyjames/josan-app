@@ -107,7 +107,13 @@ export function laermHoerer() {
 }
 /** Im Dauerlärm sagt der Text, wann der Satz zu Ende ist : ab `AB_S` hört der Server zwischendurch mit, und kommt bei `MEHR_S` mehr Ton derselbe Text zurück, ist die Person fertig. */
 export const PROBE = Object.freeze({ AB_S: 3, MEHR_S: 1.2, HOECHSTENS: 6 });
-export const gleicherText = (a, b) => { const k = (x) => String(x || "").toLowerCase().replace(/[^\p{L}\d]+/gu, ""); return !!k(a) && k(a) === k(b); };
+
+const glatt = (x) => String(x || "").toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim(), NEIN = /(?:^| )(?:nicht|nie|kein\p{L}*|ohne)(?= |$)/gu;
+const buchstabenWeit = (a, b) => { let d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 0; i < a.length; i++) { const n = [i + 1]; for (let j = 0; j < b.length; j++) n.push(Math.min(d[j + 1] + 1, n[j] + 1, d[j] + (a[i] === b[j] ? 0 : 1))); d = n; } return d[b.length]; };
+/** Im Lärm schreibt der Server denselben Satz bei jedem Hören ein wenig anders (« Van Compt … », « Van Compte … ») : gleich viele Wörter, dieselben Zahlen, dasselbe Nein, höchstens jeder fünfte Buchstabe anders. */
+export const fastGleich = (a, b) => { const x = glatt(a), y = glatt(b); if (!x || !y) return false; const z = (t, r) => (t.match(r) || []).join(" "); return x.split(" ").length === y.split(" ").length && z(x, /\d+/g) === z(y, /\d+/g) && z(x, NEIN) === z(y, NEIN) && Math.abs(x.length - y.length) <= 2 && buchstabenWeit(x, y) <= 0.2 * Math.max(x.length, y.length); };
+/** `texte` : was der Server nacheinander hörte, der neueste zuletzt. Seit zwei Malen nicht länger geworden : es spricht niemand mehr. */
+export const waechstNicht = (texte) => { const [a, b, c] = texte.slice(-3).map((t) => glatt(t).length); return texte.length > 2 && a > 0 && b > 0 && c > 0 && Math.max(b, c) <= a + 4; };
 
 /** Whisper sagt einen kurzen Satz manchmal zweimal (« Welche Fahrzeuge sind frei? Welche Fahrzeuge sind frei ») : einmal genügt. */
 export function einmal(t) {
