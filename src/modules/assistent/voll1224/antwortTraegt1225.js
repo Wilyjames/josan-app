@@ -18,7 +18,7 @@ function zeitenIn(a, jahr) {
 }
 /** Das Thema : nennt der Satz das Wort, muss die Antwort davon sprechen (oder sagen, dass sie es nicht kann : EHRLICH). [Name, im Satz, in der Antwort] */
 const THEMEN = Object.freeze([
-  ["Lohnkosten", /\blohnkosten|\bpersonalkosten/iu, /lohn|personal|arbeitskosten/iu], ["Marge", /\bmarge|\bgewinn|\bdeckungsbeitrag/iu, /marge|gewinn|deckung|ergebnis/iu], ["Umsatz", /\bumsatz|^(?!.*(?:maßnahme|vorschlag|idee|abweichung|auflage)).*\bumgesetzt/iu, /umsatz|umgesetzt|rechnung|€/iu],
+  ["Lohnkosten", /\blohnkosten|\bpersonalkosten/iu, /lohn|personal|arbeitskosten/iu], ["Marge", /\bmarge|\bgewinn|\bdeckungsbeitrag/iu, /marge|gewinn|deckung|ergebnis|€ (?:minus|plus)/iu], ["Umsatz", /\bumsatz|^(?!.*(?:maßnahme|vorschlag|idee|abweichung|auflage)).*\bumgesetzt/iu, /umsatz|umgesetzt|rechnung|€/iu],
   ["Vertrag", /\bvertr[aä]g|\bbefristet/iu, /vertr[aä]g|befrist|\bende[tn]?\b|mitarbeiter sind/iu], ["Kontrolle", /\bkontroll/iu, /kontroll|prüf|abweichung|mangel|mängel/iu], ["Unterschrift", /\bunterschr|\bunterschreib/iu, /unterschr|signier|leistungsnachweis|\bLN\b|nachtr[aä]g/iu],
   ["Unfall", /\bunfall/iu, /unfall|112|verletz/iu], ["Krankmeldung", /\bkrank/iu, /krank|abwesen|gesund|fehl|ausfall/iu], ["Urlaub", /\burlaub/iu, /urlaub|abwesen|antr[aä]g|frei/iu], ["Batterien", /\bbatteri|\bakku/iu, /batteri|akku/iu],
   ["Adresse", /\badresse|\banschrift/iu, /adresse|anschrift|bahnhof|baustelle|straße|str\.|\b\d{5}\b|allee|platz|weg/iu], ["Telefonnummer", /\btelefon(?:nummer)?\s+(?:von|der|des)|\bhandynummer|\btelefonnummer/iu, /telefon|nummer|\d{4,}|\+49/iu], ["Schulung", /\bschulung|\bunterweisung|\blehrgang/iu, /schulung|unterweis|lehrgang|kurs/iu],

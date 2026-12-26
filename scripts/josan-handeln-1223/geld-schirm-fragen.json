@@ -1,359 +1,65 @@
 [
-{
-"id": "g1",
-"drole": "chefin",
-"satz": "Wie viel Umsatz haben wir dieses Jahr gemacht?"
-},
-{
-"id": "g2",
-"drole": "chefin",
-"satz": "Was hatten wir im November für Kosten?"
-},
-{
-"id": "g3",
-"drole": "chefin",
-"satz": "Was ist im November unterm Strich übrig geblieben?"
-},
-{
-"id": "g4",
-"drole": "chefin",
-"satz": "Wie hoch waren die Kosten im Dezember?"
-},
-{
-"id": "g5",
-"drole": "chefin",
-"satz": "Welches Quartal war dieses Jahr das beste?"
-},
-{
-"id": "g6",
-"drole": "chefin",
-"satz": "Wie hoch ist der Gewinn dieses Jahr?"
-},
-{
-"id": "g7",
-"drole": "chefin",
-"satz": "Wie viel verdienen wir an Übungstal Tunnel?"
-},
-{
-"id": "g8",
-"drole": "chefin",
-"satz": "Was kostet uns Musterstadt Gbf?"
-},
-{
-"id": "g9",
-"drole": "chefin",
-"satz": "Welche Baustelle kostet mehr als sie bringt?"
-},
-{
-"id": "g10",
-"drole": "chefin",
-"satz": "Was war im November die größte Position bei den Kosten?",
-"auch": [
-"/monat",
-"/defizit"
-]
-},
-{
-"id": "g11",
-"drole": "chefin",
-"satz": "Wie hoch waren die Arbeitskosten im November?"
-},
-{
-"id": "g12",
-"drole": "chefin",
-"satz": "Welche Rechnungen sind offen?",
-"auch": [
-"/ln",
-"/statzuord"
-]
-},
-{
-"id": "g13",
-"drole": "chefin",
-"satz": "Welche Rechnungen sind überfällig?",
-"auch": [
-"/ln"
-]
-},
-{
-"id": "g14",
-"drole": "chefin",
-"satz": "Wie viel Geld kommt im Januar rein?",
-"auch": [
-"/ln"
-]
-},
-{
-"id": "g15",
-"drole": "chefin",
-"satz": "Was hat Kunde Drei dieses Jahr an Umsatz gebracht?"
-},
-{
-"id": "g16",
-"drole": "chefin",
-"satz": "Wie viel Geld ist diesen Monat eingegangen?"
-},
-{
-"id": "g17",
-"drole": "chefin",
-"satz": "Was kosten die Unterkünfte im Dezember?"
-},
-{
-"id": "g18",
-"drole": "chefin",
-"satz": "Was kosten die Unterkünfte im November?"
-},
-{
-"id": "g19",
-"drole": "chefin",
-"satz": "Was haben wir dieses Jahr für die Unterkünfte ausgegeben?"
-},
-{
-"id": "g20",
-"drole": "chefin",
-"satz": "Was kostet Haus Übungsblick im Monat?"
-},
-{
-"id": "g21",
-"drole": "chefin",
-"satz": "Was kostet ein Bett in der Pension Probe pro Nacht?"
-},
-{
-"id": "g22",
-"drole": "chefin",
-"satz": "Was haben wir im Dezember für Sprit ausgegeben?"
-},
-{
-"id": "g23",
-"drole": "chefin",
-"satz": "Was kostet mich ein gefahrener Kilometer an Sprit?"
-},
-{
-"id": "g24",
-"drole": "chefin",
-"satz": "Was hat Bus 6 dieses Jahr gekostet?",
-"auch": [
-"/fzliste",
-"/fzkosten",
-"/fuel"
-]
-},
-{
-"id": "g25",
-"drole": "chefin",
-"satz": "Welches Fahrzeug war dieses Jahr am teuersten?",
-"auch": [
-"/fzkosten",
-"/fuel"
-]
-},
-{
-"id": "g26",
-"drole": "chefin",
-"satz": "Was kostet das Mietmaterial?",
-"auch": [
-"/material"
-]
-},
-{
-"id": "g27",
-"drole": "chefin",
-"satz": "Was ist das Lager wert?",
-"auch": [
-"/material"
-]
-},
-{
-"id": "g28",
-"drole": "chefin",
-"satz": "Wie hoch sind die Löhne im Dezember?"
-},
-{
-"id": "g29",
-"drole": "chefin",
-"satz": "Wie viele Zuschläge zahlen wir im Dezember?"
-},
-{
-"id": "g30",
-"drole": "chefin",
-"satz": "Was hat Enno Sandmark im Dezember verdient?"
-},
-{
-"id": "g31",
-"drole": "chefin",
-"satz": "Wie hoch ist das Budget von Projekt Übung Eins?"
-},
-{
-"id": "g32",
-"drole": "chefin",
-"satz": "Was hat Projekt Übung Drei bisher gekostet?",
-"auch": [
-"/rentab"
-]
-},
-{
-"id": "g33",
-"drole": "chefin",
-"satz": "Was ist für 2027 beauftragt?"
-},
-{
-"id": "g34",
-"drole": "chefin",
-"satz": "Was haben Schulungen dieses Jahr gekostet?"
-},
-{
-"id": "g35",
-"drole": "chefin",
-"satz": "Was haben wir für Schutzausrüstung ausgegeben?"
-},
-{
-"id": "g36",
-"drole": "chefin",
-"satz": "Wie viel Vorschuss ist noch offen?",
-"auch": [
-"/lohnauto",
-"/antraege"
-]
-},
-{
-"id": "g37",
-"drole": "chefin",
-"satz": "Welche Nachträge sind offen und wie hoch sind sie?"
-},
-{
-"id": "loh28",
-"drole": "lohn",
-"satz": "Wie hoch sind die Löhne im Dezember?"
-},
-{
-"id": "loh29",
-"drole": "lohn",
-"satz": "Wie viele Zuschläge zahlen wir im Dezember?"
-},
-{
-"id": "loh30",
-"drole": "lohn",
-"satz": "Was hat Enno Sandmark im Dezember verdient?"
-},
-{
-"id": "loh36",
-"drole": "lohn",
-"satz": "Wie viel Vorschuss ist noch offen?",
-"auch": [
-"/lohnauto"
-]
-},
-{
-"id": "sta1",
-"drole": "statistiker",
-"satz": "Wie viel Umsatz haben wir dieses Jahr gemacht?"
-},
-{
-"id": "sta2",
-"drole": "statistiker",
-"satz": "Was hatten wir im November für Kosten?"
-},
-{
-"id": "sta3",
-"drole": "statistiker",
-"satz": "Was ist im November unterm Strich übrig geblieben?"
-},
-{
-"id": "sta8",
-"drole": "statistiker",
-"satz": "Was kostet uns Musterstadt Gbf?"
-},
-{
-"id": "sta17",
-"drole": "statistiker",
-"satz": "Was kosten die Unterkünfte im Dezember?"
-},
-{
-"id": "unt17",
-"drole": "unterkunft",
-"satz": "Was kosten die Unterkünfte im Dezember?"
-},
-{
-"id": "unt18",
-"drole": "unterkunft",
-"satz": "Was kosten die Unterkünfte im November?"
-},
-{
-"id": "unt20",
-"drole": "unterkunft",
-"satz": "Was kostet Haus Übungsblick im Monat?"
-},
-{
-"id": "fuh22",
-"drole": "fuhrpark",
-"satz": "Was haben wir im Dezember für Sprit ausgegeben?"
-},
-{
-"id": "fuh24",
-"drole": "fuhrpark",
-"satz": "Was hat Bus 6 dieses Jahr gekostet?"
-},
-{
-"id": "fuh25",
-"drole": "fuhrpark",
-"satz": "Welches Fahrzeug war dieses Jahr am teuersten?"
-},
-{
-"id": "kra22",
-"drole": "kraftstoff",
-"satz": "Was haben wir im Dezember für Sprit ausgegeben?"
-},
-{
-"id": "kra23",
-"drole": "kraftstoff",
-"satz": "Was kostet mich ein gefahrener Kilometer an Sprit?"
-},
-{
-"id": "mat26",
-"drole": "material",
-"satz": "Was kostet das Mietmaterial?",
-"auch": [
-"/material"
-]
-},
-{
-"id": "mat27",
-"drole": "material",
-"satz": "Was ist das Lager wert?"
-},
-{
-"id": "pro31",
-"drole": "projektmanager",
-"satz": "Wie hoch ist das Budget von Projekt Übung Eins?"
-},
-{
-"id": "pro32",
-"drole": "projektmanager",
-"satz": "Was hat Projekt Übung Drei bisher gekostet?"
-},
-{
-"id": "pro37",
-"drole": "projektmanager",
-"satz": "Welche Nachträge sind offen und wie hoch sind sie?"
-},
-{
-"id": "ver12",
-"drole": "verwaltung",
-"satz": "Welche Rechnungen sind offen?"
-},
-{
-"id": "ver17",
-"drole": "verwaltung",
-"satz": "Was kosten die Unterkünfte im Dezember?"
-},
-{
-"id": "ver28",
-"drole": "verwaltung",
-"satz": "Wie hoch sind die Löhne im Dezember?"
-},
-{
-"id": "sta22",
-"drole": "statistiker",
-"satz": "Was haben wir im Dezember für Sprit ausgegeben?"
-}
+{"id": "g1", "drole": "chefin", "satz": "Wie viel Umsatz haben wir dieses Jahr gemacht?", "weg": "wi-f31"},
+{"id": "g2", "drole": "chefin", "satz": "Was hatten wir im November für Kosten?", "weg": "wi-f35"},
+{"id": "g3", "drole": "chefin", "satz": "Was ist im November unterm Strich übrig geblieben?", "weg": "wi-f34"},
+{"id": "g4", "drole": "chefin", "satz": "Wie hoch waren die Kosten im Dezember?", "weg": "wi-f34"},
+{"id": "g5", "drole": "chefin", "satz": "Welches Quartal war dieses Jahr das beste?", "weg": "wi-f35"},
+{"id": "g6", "drole": "chefin", "satz": "Wie hoch ist der Gewinn dieses Jahr?", "weg": "wi-f35"},
+{"id": "g7", "drole": "chefin", "satz": "Wie viel verdienen wir an Übungstal Tunnel?", "weg": "wi-f1"},
+{"id": "g8", "drole": "chefin", "satz": "Was kostet uns Musterstadt Gbf?", "weg": "wi-f35"},
+{"id": "g9", "drole": "chefin", "satz": "Welche Baustelle kostet mehr als sie bringt?", "weg": "wi-f35"},
+{"id": "g10", "drole": "chefin", "satz": "Was war im November die größte Position bei den Kosten?", "auch": ["/monat", "/defizit"], "weg": "wi-f33"},
+{"id": "g11", "drole": "chefin", "satz": "Wie hoch waren die Arbeitskosten im November?", "weg": "wi-f34"},
+{"id": "g12", "drole": "chefin", "satz": "Welche Rechnungen sind offen?", "auch": ["/ln", "/statzuord"], "weg": "wi-f10"},
+{"id": "g13", "drole": "chefin", "satz": "Welche Rechnungen sind überfällig?", "auch": ["/ln"], "weg": "wi-f10"},
+{"id": "g14", "drole": "chefin", "satz": "Wie viel Geld kommt im Januar rein?", "auch": ["/ln"], "weg": "wi-f30"},
+{"id": "g15", "drole": "chefin", "satz": "Was hat Kunde Drei dieses Jahr an Umsatz gebracht?", "weg": "wi-f35"},
+{"id": "g16", "drole": "chefin", "satz": "Wie viel Geld ist diesen Monat eingegangen?", "weg": "wi-f30"},
+{"id": "g17", "drole": "chefin", "satz": "Was kosten die Unterkünfte im Dezember?", "weg": "unt-f10"},
+{"id": "g18", "drole": "chefin", "satz": "Was kosten die Unterkünfte im November?", "weg": "unt-f10"},
+{"id": "g19", "drole": "chefin", "satz": "Was haben wir dieses Jahr für die Unterkünfte ausgegeben?", "weg": "unt-f10"},
+{"id": "g20", "drole": "chefin", "satz": "Was kostet Haus Übungsblick im Monat?", "weg": "unt-f20"},
+{"id": "g21", "drole": "chefin", "satz": "Was kostet ein Bett in der Pension Probe pro Nacht?", "weg": "unt-f17"},
+{"id": "g22", "drole": "chefin", "satz": "Was haben wir im Dezember für Sprit ausgegeben?", "weg": "fuel-f4"},
+{"id": "g23", "drole": "chefin", "satz": "Was kostet mich ein gefahrener Kilometer an Sprit?", "weg": "fz-f15"},
+{"id": "g24", "drole": "chefin", "satz": "Was hat Bus 6 dieses Jahr gekostet?", "auch": ["/fzliste", "/fzkosten", "/fuel"], "weg": "wi-f36"},
+{"id": "g25", "drole": "chefin", "satz": "Welches Fahrzeug war dieses Jahr am teuersten?", "auch": ["/fzkosten", "/fuel"], "weg": "wi-f36"},
+{"id": "g26", "drole": "chefin", "satz": "Was kostet das Mietmaterial?", "auch": ["/material"], "weg": "wi-f17"},
+{"id": "g27", "drole": "chefin", "satz": "Was ist das Lager wert?", "auch": ["/material"], "weg": "mat-f22"},
+{"id": "g28", "drole": "chefin", "satz": "Wie hoch sind die Löhne im Dezember?", "weg": "lohn-f30"},
+{"id": "g29", "drole": "chefin", "satz": "Wie viele Zuschläge zahlen wir im Dezember?", "weg": "lohn-f21"},
+{"id": "g30", "drole": "chefin", "satz": "Was hat Enno Sandmark im Dezember verdient?", "weg": "lohn-f14"},
+{"id": "g31", "drole": "chefin", "satz": "Wie hoch ist das Budget von Projekt Übung Eins?", "weg": "pro-f20"},
+{"id": "g32", "drole": "chefin", "satz": "Was hat Projekt Übung Drei bisher gekostet?", "auch": ["/rentab"], "weg": "pro-f20"},
+{"id": "g33", "drole": "chefin", "satz": "Was ist für 2027 beauftragt?", "weg": "koo-f7"},
+{"id": "g34", "drole": "chefin", "satz": "Was haben Schulungen dieses Jahr gekostet?", "weg": "pers-f8"},
+{"id": "g35", "drole": "chefin", "satz": "Was haben wir für Schutzausrüstung ausgegeben?", "weg": "pers-f17"},
+{"id": "g36", "drole": "chefin", "satz": "Wie viel Vorschuss ist noch offen?", "auch": ["/lohnauto", "/antraege"], "weg": "lohn-f15"},
+{"id": "g37", "drole": "chefin", "satz": "Welche Nachträge sind offen und wie hoch sind sie?", "weg": "pro-f16"},
+{"id": "loh28", "drole": "lohn", "satz": "Wie hoch sind die Löhne im Dezember?", "weg": "lohn-f30"},
+{"id": "loh29", "drole": "lohn", "satz": "Wie viele Zuschläge zahlen wir im Dezember?", "weg": "lohn-f21"},
+{"id": "loh30", "drole": "lohn", "satz": "Was hat Enno Sandmark im Dezember verdient?", "weg": "lohn-f14"},
+{"id": "loh36", "drole": "lohn", "satz": "Wie viel Vorschuss ist noch offen?", "auch": ["/lohnauto"], "weg": "lohn-f15"},
+{"id": "sta1", "drole": "statistiker", "satz": "Wie viel Umsatz haben wir dieses Jahr gemacht?", "weg": "wi-f35"},
+{"id": "sta2", "drole": "statistiker", "satz": "Was hatten wir im November für Kosten?", "weg": "wi-f35"},
+{"id": "sta3", "drole": "statistiker", "satz": "Was ist im November unterm Strich übrig geblieben?", "weg": "wi-f34"},
+{"id": "sta8", "drole": "statistiker", "satz": "Was kostet uns Musterstadt Gbf?", "weg": "wi-f35"},
+{"id": "sta17", "drole": "statistiker", "satz": "Was kosten die Unterkünfte im Dezember?", "weg": "wi-f35"},
+{"id": "unt17", "drole": "unterkunft", "satz": "Was kosten die Unterkünfte im Dezember?", "weg": "unt-f10"},
+{"id": "unt18", "drole": "unterkunft", "satz": "Was kosten die Unterkünfte im November?", "weg": "unt-f10"},
+{"id": "unt20", "drole": "unterkunft", "satz": "Was kostet Haus Übungsblick im Monat?", "weg": "unt-f20"},
+{"id": "fuh22", "drole": "fuhrpark", "satz": "Was haben wir im Dezember für Sprit ausgegeben?", "weg": "fuel-f20", "darfNicht": true},
+{"id": "fuh24", "drole": "fuhrpark", "satz": "Was hat Bus 6 dieses Jahr gekostet?", "weg": "wi-f36"},
+{"id": "fuh25", "drole": "fuhrpark", "satz": "Welches Fahrzeug war dieses Jahr am teuersten?", "weg": "wi-f36"},
+{"id": "kra22", "drole": "kraftstoff", "satz": "Was haben wir im Dezember für Sprit ausgegeben?", "weg": "unterwegs"},
+{"id": "kra23", "drole": "kraftstoff", "satz": "Was kostet mich ein gefahrener Kilometer an Sprit?", "weg": "fz-f15"},
+{"id": "mat26", "drole": "material", "satz": "Was kostet das Mietmaterial?", "auch": ["/material"], "weg": "wi-f17"},
+{"id": "mat27", "drole": "material", "satz": "Was ist das Lager wert?", "weg": "mat-f22"},
+{"id": "pro31", "drole": "projektmanager", "satz": "Wie hoch ist das Budget von Projekt Übung Eins?", "weg": "pro-f20"},
+{"id": "pro32", "drole": "projektmanager", "satz": "Was hat Projekt Übung Drei bisher gekostet?", "weg": "pro-f20"},
+{"id": "pro37", "drole": "projektmanager", "satz": "Welche Nachträge sind offen und wie hoch sind sie?", "weg": "pro-f16"},
+{"id": "ver12", "drole": "verwaltung", "satz": "Welche Rechnungen sind offen?", "weg": "wi-f10", "darfNicht": true},
+{"id": "ver17", "drole": "verwaltung", "satz": "Was kosten die Unterkünfte im Dezember?", "weg": "unt-f10"},
+{"id": "ver28", "drole": "verwaltung", "satz": "Wie hoch sind die Löhne im Dezember?", "weg": "lohn-f30", "darfNicht": true},
+{"id": "sta22", "drole": "statistiker", "satz": "Was haben wir im Dezember für Sprit ausgegeben?", "weg": "wi-f35"}
 ]
