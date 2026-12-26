@@ -5,7 +5,7 @@
 //  Lecture seule : dossierLesen (R6), garde du bureau TOUJOURS passée (zwillingBuero : sans profil du bureau, aucun appel).
 //  Rien n'est écrit, réservé, demandé ni envoyé. Monté par kriseEchtHost.jsx (clé concept:v2_krise_echt_1219 ; AUS : jamais chargé).
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../../../lib/useTabellenRunde.js";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { V2K_CSS } from "../krise/stil.js";
@@ -97,7 +97,7 @@ export function KriseEchtAnsicht({ lesung = null, wahl = null, jetzt = null, onW
 }
 
 export function KriseEcht1640({ dienste = ECHTE_DIENSTE }) {
-  const [lesung, setLesung] = useState(null);
+  const [lesung, setLesung] = useState(null); const tabRunde = useTabellenRunde(/^zwilling_entscheidung/);
   const [wahl, setWahl] = useState(null);   // null : le plus récent qui n'est pas verworfen
   const buero = istBuero(dienste);
   useEffect(() => {
@@ -105,7 +105,7 @@ export function KriseEcht1640({ dienste = ECHTE_DIENSTE }) {
     let aktiv = true;
     kriseEchtLesen(dienste).then((r) => { if (aktiv) setLesung(r); });
     return () => { aktiv = false; };
-  }, [dienste, buero]);
+  }, [dienste, buero, tabRunde]);
   if (!buero) return null;   // relecture K-ROUGES-A : Mitarbeiter (nicht_buero) → rien, dès le premier rendu
   return <KriseEchtAnsicht lesung={lesung} wahl={wahl} jetzt={dienste.jetzt()} onWahl={setWahl} />;
 }

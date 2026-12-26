@@ -4,7 +4,7 @@
 //  (20261111410000 : team_anhang_senden, team_anhaenge_lesen, team_anhang_lesen) ; seul l'écran refusait.
 //  Un appel = le message ET sa pièce : jamais l'un sans l'autre. Les octets se lisent à la demande.
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react"; import { useTabellenRuf } from "../../lib/useTabellenRunde.js";
 import { kommWelt } from "../../lib/demo/kommWelt.js";
 import { DEMO } from "../../lib/storage.js";
 
@@ -102,7 +102,7 @@ export function useTeamAnhaenge(ort, takt) {
     const p = vorfuehrung() ? Promise.resolve({ ...demoGib(ort) }) : rpc("team_anhaenge_lesen", { p_ort: ort, p_seit: null });
     return p.then((k) => { if (k) setStand({ ort, karte: k }); }, (e) => console.warn("[team] Anhänge", e));
   }, [ort]);
-  useEffect(() => { laden(); }, [laden, takt]);
+  useEffect(() => { laden(); }, [laden, takt]); useTabellenRuf(/anhaenge$/, laden, !!ort);   // 26.12 : une photo envoyée d'ailleurs (echtzeit:tabellen_1226)
   return stand.ort === ort ? stand.karte : {};
 }
 /** Sans texte : une photo s'annonce « 📷 Foto » (liste, cloche, app d'avant), un document par son nom. */

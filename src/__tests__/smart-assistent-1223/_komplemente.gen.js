@@ -1,7 +1,7 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 126 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 127 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
-  Object.freeze(["import { gebrochen } from \"../fest1225.js\"; import { ganzerAmtSatz } from \"../voll1224/auftragAmt1225.js\";   // K7 25.12 : ein ganzer neuer Auftrag erbt nicht die Person von davor\nimport { nummerKlar } from \"../voll1224/selbstKorrektur.js\";   // Z1 26.12 : « Kombi 3, nee 4 » meint Kombi 4, vor allen Lesern\n",
+  Object.freeze(["import { gebrochen } from \"../fest1225.js\"; import { zielWuenschen } from \"../../../lib/navigation/zielWunsch1226.js\"; import { ganzerAmtSatz } from \"../voll1224/auftragAmt1225.js\";   // K7 25.12 : ein ganzer neuer Auftrag erbt nicht die Person von davor\nimport { nummerKlar } from \"../voll1224/selbstKorrektur.js\";   // Z1 26.12 : « Kombi 3, nee 4 » meint Kombi 4, vor allen Lesern\n",
     ""]),
   Object.freeze(["gelerntFragt, gelerntAntwort, GELERNT_WARTET } from \"../../gedaechtnisEins1224/wily.js\"; import { GelerntHost } from \"../../gedaechtnisEins1224/GelerntHost.jsx\"; import { useWilyLernt } from \"../lernt1224/useWilyLernt.js\"; import { lerntSatz, lerntFaden, trainierenAn } from \"../lernt1224/speicher.js\"; import LerntFrage from \"../lernt1224/LerntFrage.jsx\"; import Falsch from \"../lernt1224/Falsch1225.jsx\"; import { mitGesagt, schirmMerken, schirmHolen } from \"../lernt1224/lernWorte1225.js\";   // ZWILLING-SMART-4 24.12 : « Das habe ich gelernt » sous les réponses (clé zwilling:ein_gedaechtnis_1224)\nimport { bueroBefehl, katalogBefehl, bueroLesen, mitBueroTueren, planFrage, quellenEinmal } from \"../handelnBuero.js\"; import { ressourcenWort } from \"../voll1224/ressourcenWort1225.js\"; import { fehltKnoepfe, istAngabe, istWert, neueBitteMa, wertAufKarte } from \"../fehltKnopf1225.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, dauerFrage, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
@@ -49,8 +49,10 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "J\")}</span>\n        <span className=\"ja-wer\">Josan"]),
   Object.freeze(["&& !f.nachfrage ",
     ""]),
-  Object.freeze(["onTun={(t) => (t.ziel ? typeof gehZu === \"function\" && gehZu(t.ziel) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }))} ",
+  Object.freeze(["onTun={(t) => (t.ziel ? typeof gehZu === \"function\" && gehZu(zielWuenschen(t.ziel)) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }))} ",
     ""]),
+  Object.freeze(["zielWuenschen(f.herkunft.ziel || { view: f.herkunft.ansicht })",
+    "{ view: f.herkunft.ansicht }"]),
   Object.freeze(["se.length || rest ",
     "se.length "]),
   Object.freeze(["          {rest ? <p className=\"ja-hinweis\" data-anker=\"assistent.grenze\">{rest}</p> : null}\n",
@@ -175,12 +177,12 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "      if (gross"]),
   Object.freeze(["// Une question DITE reçoit une réponse DITE : courte (kurzGesagt), une fois, quand tout est lu. À l'écran, rien ne change.\n  const letzte = faden[faden.length - 1], darfFragen = !!letzte && !!letzte.f && letzte.f.art === \"refus\" && ((relaisFuer(letzte) || {}).an || []).length > 0;\n  useEffect(() => {\n    const s = sprichDann.current, x = s && s.id ? faden.find((y) => y.id === s.id) : faden[faden.length - 1]; if (!s || !x || (!s.id && (zaehler.current <= s.vor || x.id !== `a${zaehler.current}` || !fertigGelesen(x, WARTET)))) return;\n    const fremd = x.f && x.f.sprache && x.f.sprache !== \"de\" ? x.f.sprache : null, wort = fremd ? x.f.saetze[0].text : s.id ? ergebnisGesagt(x) : kurzGesagt(zeigen(x), { fragt: darfFragen }); if (!wort) return; sprichDann.current = null; if (vorlesenVerfuegbar() !== true) return;\n    const aus = () => setSpricht((p) => (p === x.id ? null : p)), weiter = () => { aus(); if (fragtZurueck(wort) && dikatErlaubt(sp) === true && !diktat.current) diktatStarten(); }; if (vorlesen(fremd ? wort : fuersOhr(wort, \"de\"), { sprache: fremd || \"de\", onFehler: aus, onStimme: (s) => { if (s.art === \"frau\") setStimmFehler(\"stimme_frau\"); }, onLaden: (mb) => setStimmeLaden((y) => y || { mb, anteil: null }), onEnde: weiter })) setTimeout(() => setSpricht(x.id), 0);   // ein Gespräch : fragt Josan, hört er danach von selbst zu (A5, 24.12)\n  }, [faden, darfFragen]);\n\n  const ausfuehren = async (eintrag, g) => { if (g && g.art === \"tun\") { if (typeof g.tun === \"function\") await g.tun(); return; } if (g && g.art === \"zwilling\") { const r = zwillingOeffnen(g, kontext); if (!r.ok) setErgebnis(r); return; }",
     "const ausfuehren = async (eintrag, g) => {"]),
-  Object.freeze(["intrag.e), pannenUrteil,",
-    "intrag.e),"]),
+  Object.freeze([": tueren && typeof tueren.gehZu === \"function\" ? { ...tueren, gehZu: (z) => tueren.gehZu(zielWuenschen(z)) } : tueren, frage: frageSchluessel(eintrag.e), pannenUrteil",
+    ", frage: frageSchluessel(eintrag.e)"]),
   Object.freeze([" if (kontoHandelnAn() && istEntwurfZeile(a)) { stellen(a.frage, { entwurfId: a.id }); return; }   // JOSAN HANDELN 3 : le brouillon se relit avec son aperçu, puis son oui, sur n importe quel appareil",
     ""]),
-  Object.freeze([" pannenUrteil,",
-    ""]),
+  Object.freeze([": tueren && typeof tueren.gehZu === \"function\" ? { ...tueren, gehZu: (z) => tueren.gehZu(zielWuenschen(z)) } : tueren, frage: a && a.frage ? a.frage : null, pannenUrtei",
+    ", frage: a && a.frage ? a.frage : nul"]),
   Object.freeze([" if (istEntwurfZeile(a)) laufNehmen(a.id, a.titel);   // JOSAN HANDELN 3 : un « Verwerfen » ferme aussi le brouillon des autres appareils (AUS : aucun appel)",
     ""]),
   Object.freeze(["useWirt({ startFrage, onAntwort, faden, stellen, diktatAus, abbrechen: () => { if (diktat.current) (diktat.current.verwerfen || diktat.current.stop)(); setHoert(false); setLaedt(null); setText(\"\"); } });\n  const vorschlag = (eintrag, v) => v.ziel && genauOeffnen(v, tueren && tueren.gehZu) ? undefined : v.ergaenzen ? setText(v.ergaenzen) : stellen(v.frage || v.ersetzen || `${lesartSatz(eintrag)}${v.einsetzen}`, { bekannt: true, ...(v.sofort ? { sofort: v.sofort } : {}) }",

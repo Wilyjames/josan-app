@@ -23,3 +23,8 @@ export function besterPlanWocheAn() {
 export function besterPlanWocheSetzen(an) { forciertWoche = an == null ? null : !!an; }
 /** Banc seulement : true / false force la clé, null rend la main à la carte. */
 export function besterPlanVorSendenSetzen(an) { forciert = an == null ? null : !!an; }
+/** 26.12.2026 (ZWILLING-SMART-2) : der Plan sagt, wenn er Nachweise nicht prüfen konnte. Neuer Schlüssel, aus. */
+export const PLAN_UNGEPRUEFT = "planung:plan_ungeprueft_1226";
+let forciertUngeprueft = null;
+export function planUngeprueftAn() { if (forciertUngeprueft !== null) return forciertUngeprueft; try { return schalterAn(PLAN_UNGEPRUEFT) === true; } catch { return false; } }
+export function planUngeprueftSetzen(an) { forciertUngeprueft = an == null ? null : !!an; }

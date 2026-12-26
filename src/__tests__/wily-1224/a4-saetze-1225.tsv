@@ -1889,3 +1889,177 @@ uk_auszug	unterkunft	ida fährt heim und kommt nicht wieder zimmer beenden
 fg_angaben	fahrgemeinschaft	Abfahrt um fünf, nein, um Viertel nach fünf
 uk_buchen	unterkunft	dui ganze Mannschaft von Übungstal ins Gästehaus, bloß dr Piet fährt hoim
 pj_soll	projektmanager	Das Soll bei Übungstal auf, äh, 260, nein 270 Stunden
+fg_adresse	fahrgemeinschaft	wo muss enno hin schick adresse
+fg_adresse	fahrgemeinschaft	wohin fährt bus 5 mo schick es dem fahrer
+fg_adresse	fahrgemeinschaft	treffpunkt gleis 3 standort an arvid senden
+uk_adresse	unterkunft	wo wohnt joris diese woche sags ihm
+uk_adresse	unterkunft	schreib em linus wu er bennen kann heute
+uk_adresse	unterkunft	oda anreise ab 16 uhr haus musdter schreiben
+uk_adresse	unterkunft	äh die adresse von der unterkunft nicht von der baustelle an dario
+uk_adresse	unterkunft	wo ist mein neuer kollege untergebracht, teil arvid das mit
+fg_verspaetung	fahrgemeinschaft	äh wir sind zwanzig nein dreißig minuten später
+fg_spaet	fahrgemeinschaft	Könntest du den Kollegen am Treffpunkt ausrichten, dass sich meine Ankunft leider verzögert?
+fg_verspaetung	fahrgemeinschaft	sa komme ich nach, zehn minuten, meld es der fahrgemeinschaft
+fg_neu	fahrgemeinschaft	fahrt di arvid fahrer
+fg_neu	fahrgemeinschaft	erstel fahrt für do kleinwagen 7
+fg_neu	fahrgemeinschaft	wer fährt mit wem mo: max mit arvid nach testdorf
+fg_dazu	fahrgemeinschaft	mein Kollege kein Auto, mitfahren bei Oda eintragen
+uk_buchen	unterkunft	miet ma ne bude für die jungs in testdorf
+uk_buchen	unterkunft	äh buch für zwei nein für drei personen in übungstal
+fg_stopp	fahrgemeinschaft	mia bleim no kurz bei da pension steh, sog's de mitfahra
+fg_stopp	fahrgemeinschaft	zwischenstop pension allen schiken
+fg_stopp	fahrgemeinschaft	sverre hat keinen bus bekommen, wir fahren bei seinem haus vorbei, gib allen im wagen die adresse
+uk_auszug	unterkunft	unterkunft beeneden joris
+uk_umzug	unterkunft	ziehe oda um
+uk_umzug	unterkunft	die truppe aus der pension ins haus verlegen
+uk_umzug	unterkunft	linus schläft ab mo in der wohnung statt pension
+uk_bett	unterkunft	neues bett für ida im haus muster altes zimmer frei
+uk_klaerung	unterkunft	zimmer linus problem gelöst geld kommt noch
+uk_klaerung	unterkunft	äh dario zieht nicht aus, das mit der miete ist geklärt
+uk_klaerung	unterkunft	nachgezahlt wird noch enno bleibt wohnen
+fg_wagen	fahrgemeinschaft	dä bulli es kapott, maach dä kasten en de faht
+fg_wagen	fahrgemeinschaft	der 6er hat einen platten, setz in der morgigen fahrt den 5er ein
+fg_wagen	fahrgemeinschaft	Wärst du so freundlich, bei der Fahrgemeinschaft am Freitag anstelle des Kombi den Bus 6 einzutragen?
+fg_wagen	fahrgemeinschaft	bei odas fahrt kombi rein
+fg_wagen	fahrgemeinschaft	scheibe kaputt fahrt übungstal mit anderem wagen
+fg_angaben	fahrgemeinschaft	damit wir nicht im stau stehen, setz die abfahrt auf viertel vor fünf
+fg_angaben	fahrgemeinschaft	nicht verspätung melden, die geplante abfahrt für mi ändern
+fg_angaben	fahrgemeinschaft	fahrt fr ab lager statt bahnhof
+fg_adresse	fahrgemeinschaft	gib am Fahrer vom Bus 6 durch, wo er nomoß
+fg_angaben	fahrgemeinschaft	ändere, wo Ida den Piet einsammelt: an der Tanke
+fg_angaben	fahrgemeinschaft	dä Treffpunkt für morjen is anne Aral, schreib dat um
+fg_aufloesen	fahrgemeinschaft	die Fahrt mit Bus 5 nach Probeheim ist gecancelt, sag allen ab
+fg_aufloesen	fahrgemeinschaft	morgen nicht zusammen fahren, bitte Fahrt kaputt machen
+fg_autos	fahrgemeinschaft	wer fährt mit wem am Montag, teil das ein
+fg_dazu	fahrgemeinschaft	Ida will morgen mit Piet zur Baustelle, pack sie in den Wagen
+fg_dazu	fahrgemeinschaft	Kollege Cleo kein Auto, bitte mit Piet
+fg_dazu	fahrgemeinschaft	Piet bei Ida, nein, bei Linus mitnehmen
+fg_gefahren	fahrgemeinschaft	de Fuhr vom Arvid is durch, trog s ei
+fg_pruefen	fahrgemeinschaft	nu brüf ma de Fahrdn, da is eener neu
+fg_treffpunkt_alle	fahrgemeinschaft	der Vermieter hat uns den Stellplatz gekündigt, deshalb muss in jeder künftigen Fahrt mit diesem Ort die Feuerwache stehen
+fg_versatz	fahrgemeinschaft	der Polier will uns schon um sechs statt halb sieben sehen, also zieh die Anfahrten nach Beispielhausen entsprechend vor
+fg_versatz	fahrgemeinschaft	ich seh grad, die Sperrpause in Übungstal beginnt eine Stunde später, verschieb die Touren mit
+fg_woche	fahrgemeinschaft	Wer fährt wen, Wochenplan
+fg_woche	fahrgemeinschaft	Freitag fragt wieder jeder, wer ihn Montag mitnimmt, also leg das bitte vorher fest
+gr_fahrer	fahrgemeinschaft	Wäre es möglich, sämtliche Fahrzeugführer höflich an das Führen des Fahrtenbuchs zu erinnern?
+uk_adresse	unterkunft	Teil Enno mit, wo das Zimmer ist
+uk_adresse	unterkunft	wo Alba schlafen heute, du schreiben ihr
+uk_auszug	unterkunft	Ich seh Oda ist gestern heimgefahren und kommt nicht wieder, beende Odas Unterkunft
+uk_bewohner	unterkunft	Leute in Wohnung informieren kein warmes Wasser
+uk_bewohner	unterkunft	äh an alle in der Pension, nein in der Wohnung, dass der Vermieter vorbeischaut
+uk_klaerung	unterkunft	war da, Mietproblem geregelt
+uk_neu	unterkunft	leg ma ne neue Bude an in Testdorf, fünf Betten
+uk_noch_da	unterkunft	wohnt Linus eigentlich noch in der Pension oder nicht, hak das ab: ja
+uk_noch_da	unterkunft	Du hattest gefragt ob Arvid ausgezogen ist, nein, ist noch da
+uk_problem	unterkunft	em Haus Muster goht d Heizong net
+uk_problem	unterkunft	Ich müsste dir leider mitteilen, dass in der Pension Probe die Toilettenspülung defekt ist
+uk_problem_ok	unterkunft	wasmaschine repariert erledigt
+uk_pruefen	unterkunft	Wo man nicht entscheiden kann weil Daten fehlen, hol die ein
+uk_pruefen	unterkunft	wo wat fehlt, da fragste nach, wa
+uk_pruefen	unterkunft	wo nicht wissen weil Daten fehlen, du fragen
+uk_storno	unterkunft	äh Joris Aufenthalt, nein nicht verlängern, stornieren
+uk_verlaengern	unterkunft	Ich seh Odas Buchung endet morgen, Oda braucht das Bett aber noch bis Donnerstag
+uk_vertrag_bis	unterkunft	mit Vermieter gesprochen, Pension weiter bis April
+uk_vertrag_bis	unterkunft	Der Vermieter fragt ob wir nach März weitermachen, ja, verlängere den Vertrag
+uk_vertrag_bis	unterkunft	Wir brauchen das Haus in Testdorf bis zum Projektende, zieh den Mietvertrag entsprechend raus
+uk_umzug	unterkunft	Elif neue Wohnung, von Pension zu Haus
+uk_umzug	unterkunft	Quartiertausch für Cleo eintragen, neu Haus Muster
+uk_buchen	unterkunft	Enno hat den Schlüssel abgeholt und wohnt jetzt im Haus Muster
+uk_buchen	unterkunft	Max zieht um, nee, er ist neu eingezogen, erste Unterkunft
+fg_neu	fahrgemeinschaft	Piet soll die anderen mitnehmen nach Modellingen, richte das ein
+fg_neu	fahrgemeinschaft	Chef Auto Gruppe machen Montag Testdorf
+fg_neu	fahrgemeinschaft	Um Sprit zu sparen sollen die aus der Pension zusammen rausfahren, richte eine Fahrgemeinschaft ein
+fg_neu	fahrgemeinschaft	Abfahrt halb sechs, Kasten 1, vier Plätze, neu eintragen
+fg_angaben	fahrgemeinschaft	Teilen Sie Herrn Beispiel bitte mit, dass sich sein Treffpunkt geändert hat, es ist jetzt der Parkplatz am Bahnhof
+fg_angaben	fahrgemeinschaft	Schick Dario Beispiel eine Nachricht: Dein Treffpunkt hat sich geändert, es ist jetzt der Parkplatz am Bahnhof
+fg_neu	fahrgemeinschaft	neue fahrt am 4. januar, treffpunkt haus muster, abfahrt 4 uhr 30
+fg_wagen	fahrgemeinschaft	Dürfte Herr Brachfelds Fahrgemeinschaft morgen den Kombi 4 bekommen?
+uk_buchen	unterkunft	Pension Probe 2 Betten KW 3
+uk_buchen	unterkunft	gib em Sverre a Bett em Gästehaus für zwoi Nächt
+uk_neu	unterkunft	mir hent a neis Haus, Haus Übung, fünf Betta, trag des ei
+uk_bett	unterkunft	alba will zimmer allein, gib ihr das kleine in wohnung modell
+uk_buchen	unterkunft	alle von Modellingen Pension Probe eintragen
+fg_versatz	fahrgemeinschaft	morgen früh erst um halb sieben statt um sechs los, der wagen vom Joris
+fg_mitnehmen	fahrgemeinschaft	schau dass der Dario montags no irgendwo mitkommt nach Modellingen
+fg_spaet	fahrgemeinschaft	rückfahrt heut später, erst 16 uhr ab probeheim, sach das den jungs im wagen von linus
+fg_wagen	fahrgemeinschaft	Bus 5 ist platt, setz beim Arvid den Kombi 3 ein
+fg_wagen	fahrgemeinschaft	Kann die Fahrgemeinschaft vom Linus auf den Kombi wechseln?
+uk_storno	unterkunft	Baustelle gestrichen, also kann das Quartier von Sverre weg
+uk_storno	unterkunft	Enno Wohnung nicht mehr, bitte absagen
+fg_autos	fahrgemeinschaft	Wer sitzt wo am Mittwoch? Würfel das bitte zurecht
+fg_autos	fahrgemeinschaft	Weil morgen acht Leute nach Hanau müssen, plan die Fahrgemeinschaft
+fg_stopp	fahrgemeinschaft	Gib dem ganzen Wagen durch, wo wir unterwegs rausfahren und jemanden einsammeln
+fg_stopp	fahrgemeinschaft	Schick den Insassen von Bus 6 die Anschrift, an der wir kurz anhalten
+fg_weg	fahrgemeinschaft	Enno kommt nicht mit uns mit, nimm den aus dem Bus
+fg_weg	fahrgemeinschaft	Sverre fährt doch nicht mit, kannst du ihn rausholen?
+uk_adresse	unterkunft	Kannst du Joris schreiben, wo seine Unterkunft ist?
+uk_buchen	unterkunft	Die Schlüssel sind bei Oda, die Bude gehört jetzt Oda
+fg_treffpunkt_alle	fahrgemeinschaft	Wo bisher Bahnhof als Abholort steht, soll ab dem 3. der Parkplatz Nord rein
+fg_woche	fahrgemeinschaft	Stell mal die Sammeltouren für die nächsten sieben Tage auf
+uk_verlaengern	unterkunft	Kann Sverres Zimmer noch zwei Nächte dazubekommen?
+fg_fahrer	fahrgemeinschaft	Kann nicht Cleo am Donnerstag ans Steuer?
+fg_versatz	fahrgemeinschaft	Wir rollen erst um halb acht statt um sieben
+uk_umzug	unterkunft	Leg Enno nach nebenan in Haus Muster
+uk_bett	unterkunft	Kann Oda das Bett wechseln?
+fg_adresse	fahrgemeinschaft	Schigg em Fahrer mo, wo die Baustell genau isch.
+fg_gefahren	fahrgemeinschaft	Die Montagsfahrt ist längst gefahren, warum steht die noch offen? Ändere das!
+uk_pruefen	unterkunft	Hak bei den Fällen nach, wo uns Infos für ein Urteil abgehen.
+uk_pruefen	unterkunft	Wo wir mangels Angaben nix sagen können, bitte nachfordern.
+uk_vertrag_ende	unterkunft	Schreib dem Vermieter, dass nach dem Sommer Schluss ist.
+uk_neu	unterkunft	Unterkunft Pension Ahorn anlegen.
+uk_neu	unterkunft	Neue Haus zum Schlafen, vier Betten, du eintragen.
+uk_schluessel	unterkunft	Sverre hütet ab heute den Bart zu Haus Muster.
+uk_schluessel	unterkunft	Den Schlüssel von der Pension hat jetzt der Enno, vermerkst du das?
+uk_buchen	unterkunft	cleo hat den schlüssel und ist drin
+uk_buchen	unterkunft	sverre seit mittwoch in modell
+uk_buchen	unterkunft	Zimmer 2 hat jetzt der Piet, seit heute
+uk_einzug	unterkunft	enno später rein, pension probe, sa
+uk_buchen	unterkunft	morgental einzug auf fr eintragen
+uk_einzug	unterkunft	brachfeld zieht später ein, 5.1.
+uk_einzug	unterkunft	fantasius erst sonntag im haus
+uk_buchen	unterkunft	tannreich ab di neuer bewohner muster
+uk_einzug	unterkunft	testmann pension: einzug 2.1. statt 28.12.
+uk_einzug	unterkunft	entwurf erst nächste woche ins zimmer
+uk_buchen	unterkunft	ida un oda ziehn do ein
+pj_feld	projektmanager	Gleisbau Muster macht weiter bis Ostern
+po_laufzeit_frage	projektmanager	Enddatum Gleisbau Muster neu: 1.9.
+po_laufzeit	projektmanager	Modellingen nicht Ende März, Ende April
+pj_feld	projektmanager	Gleisbau Muster möchte bis Kalenderwoche 8
+pj_feld	projektmanager	Kunde sagt die brauchen uns auch den ganzen Februar
+po_laufzeit_frage	projektmanager	Gleisbau Muster hängt ne Woche dran
+auftrag_projekt_frage	projektmanager	die Nachtsperrung in Testdorf soll unter das Großprojekt Brückensanierung laufen
+auftrag_projekt_frage	projektmanager	der Einsatz in Probeheim zählt zum Umbau Bahnhof, sortier den dort ein
+auftrag_projekt_frage	projektmanager	du schreiben Auftrag in Projekt von Gleisbau Muster
+auftrag_projekt_frage	projektmanager	häng den an P-7100, nein, an P-7200
+kunde_neu	chefin	mir ham n neuen Gunden, Testbahn heeßt der
+kunde_neu	chefin	Vorhin rief eine Firma Modellbahnbau an, die will ab März Posten buchen, die gibt's bei uns noch nicht als Kunde
+kunde_neu	chefin	Bevor ich das Angebot schreiben kann, muss Kunde Elf überhaupt erst in der Liste stehen
+kunde_neu	chefin	Würden Sie bitte die Probeheimer Verkehrsbetriebe als neuen Kunden in unsere Unterlagen aufnehmen?
+kundentermin	projektmanager	maak allens för dat Drapen mit Gleisbau Muster torecht
+nachtrag	projektmanager	Kunde will mehr Arbeit, du schreiben Nachtrag
+nt_angabe	projektmanager	Die Forderung aus Probeheim ist doch nur 480 Euro
+nt_angabe	projektmanager	Wärst du so gut, die Angaben im Nachtrag N-007 entsprechend zu berichtigen?
+nt_bezahlt	projektmanager	Moment, nicht abrechnen, die haben schon überwiesen, als bezahlt führen
+nt_schritt	projektmanager	Wie weiter mit dem Zusatzauftrag, stoß das Einreichen an
+nt_schritt	projektmanager	Ist der Nachtrag N-002, äh, schon bestätigt, wenn ja weiter zur Abrechnung
+nt_schritt	projektmanager	Moment, nichts am Betrag ändern, nur als eingereicht weiterführen
+pj_feld	projektmanager	Budget Projekt Hanau ändern
+pj_daten	projektmanager	Wärst du so gut, im Projekt Musterstadt die hinterlegte Auftragssumme anzupassen?
+pj_notiz	projektmanager	Du notieren bei Baustelle, Gleis 2 fertig
+pj_soll	projektmanager	Vorgabestunden ändern A-1003
+pj_soll	projektmanager	Bitte mehr Stunden für Baustelle, plus 100
+projektab	projektmanager	Die Baustelle Hanau ist fertig, schließ sie ab zum 31.
+kunde_neu	chefin	Kannst du die Firma Schienenwerk als Kunde erfassen?
+pj_feld	projektmanager	Der Kostenrahmen für Hanau Süd steigt auf 120 Mille
+nachtrag	projektmanager	Mach an Nochtrag für Testdorf, oi Ma mehr
+kundentermin	projektmanager	Morgen sitz ich bei Kunde Zwei am Tisch, stell mir zusammen, was ich wissen muss.
+nt_schritt	projektmanager	Liegt von FWD schon ein Ja zu den Mehrkosten vor? Wenn ja, ab zur Abrechnung.
+nt_schritt	projektmanager	Die Mehrleistung Nachtzuschlag kannst du jetzt fakturieren.
+nt_schritt	projektmanager	Gleisbau Muster hat abgewinkt beim Aufpreis, vermerk das.
+projektab	projektmanager	In Testdorf ist Feierabend für immer, mach den Laden zum 30.04. dicht.
+auftrag_projekt_frage	projektmanager	Das neue Ding von FWD soll bei Übungstal mitlaufen, verbinde das.
+auftrag_projekt_frage	projektmanager	Diese Auftrag bitte in Projekt Hanau reinmachen.
+pj_soll	projektmanager	Mach beim Probeheim no zwoihundert Stund druff.
+po_laufzeit	projektmanager	Kann Beispielhausen länger laufen, sagen wir bis Monatsende?
+fg_problem_ok	fahrgemeinschaft	der Ärger mit der Fahrt von Alba ist vom Tisch
+person_notfall	chefin	schreib bei Enno den Notfallkontakt rein: Frau, 0170 0000016

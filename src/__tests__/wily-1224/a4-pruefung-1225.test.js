@@ -24,7 +24,7 @@ const FAELLE = [
   [P, "neues projekt für fwd, nenn es projekt übung vier, start 1. februar", /Projekt Übung Vier/u, /Übung 4/u],
   [P, "Lehn den Nachtrag bei P-9003 ab, viel zu billig kalkuliert.", /P-9003 ablehnen/u, /Erfasse/u],
   [P, "Ich hab grad den Kontoauszug vor mir, 500 Euro für N-004 sind da", /N-004 ist bezahlt: 500 Euro/u],
-  [P, "Die Sperrpause ging drei Stunden länger, das stellen wir zusätzlich in Rechnung, erfass es", /^Erfasse einen Nachtrag/u, /Sperr den Kunden/u],
+  [P, "Die Sperrpause ging drei Stunden länger, das stellen wir zusätzlich in Rechnung, erfass es", /^(?:Erfasse|Lege) einen Nachtrag/u, /Sperr den Kunden/u],
   // Wer sich verbessert, meint das Zweite ; was « statt » und « nicht » nennt, ist nicht gemeint
   [P, "Das Budget vom Projekt, äh, Übungstal auf 50000, nein 55000", /auf 55\.000 Euro/u],
   [P, "Der Nachtrag, äh, N-006, nein 007, ist bezahlt", /N-007 ist bezahlt/u, /N-006/u],
@@ -33,10 +33,10 @@ const FAELLE = [
   [P, "Der Bauleiter hat mir grad erzählt, ab km 12 wird erst im Februar gestopft, halt das beim Projekt fest", /ab km 12 wird erst im Februar gestopft/u, /Projekt Fest/u],
   ["verwaltung", "Der Nachname von Max ist nicht Muster sondern Mustermann", /Max Muster (?:heißt jetzt|auf) Max Mustermann/u],
   [F, "Könntest du bitte veranlassen, dass Frau Musterfeld morgen anstelle von Herrn Beispiel den Wagen führt", /Mach Cleo Musterfeld am 26\.12\.2026/u, /Dario/u],
-  [F, "fahrer tauschen: statt arvid fährt cleo die ganze woche", /Mach Cleo Musterfeld/u, /Arvid/u],
-  [F, "alba fährt statt linus morgen", /Mach Alba Testmann/u, /Linus/u],
+  [F, "fahrer tauschen: statt arvid fährt cleo die ganze woche", /Mach Cleo Musterfeld.* statt Arvid Brachfeld$/u, /Mach Arvid/u],
+  [F, "alba fährt statt linus morgen", /Mach Alba Testmann.* statt Linus Tannreich$/u, /Mach Linus/u],
   [F, "die Abfahrt nach, äh, Probeheim eine Viertelstunde vorverlegen", /15 Minuten früher/u],
-  [F, "die Tour mit dem, äh, Kombi 3 jetzt mit Bus 5", /Bus 5/u, /Kombi 3/u],
+  [F, "die Tour mit dem, äh, Kombi 3 jetzt mit Bus 5", /bekommt den Bus 5 statt Kombi 3/u, /bekommt den Kombi 3/u],
   [F, "der Max fährt bei, äh, Cleo mit", /Setz Max Muster ins Auto von Cleo Musterfeld/u],
   [F, "Weil sie ja stattgefunden hat, setz die gestrige Fahrt auf erledigt.", /24\.12\.2026 ist gefahren/u],
   [F, "äh treffen um sechs nein um halb sechs", /05:30/u],
@@ -62,4 +62,4 @@ it.each([
   [false, "Testdorf geht bis 16.12.", karte("Baustelle verlängern", ["Baustelle", "Testdorf BÜ"], ["Neues Ende", "16.01.2027"])],
   [true, "Die in Probeheim sind erst Mittwoch fertig statt Montag", karte("Baustelle verlängern", ["Baustelle", "Probeheim Strecke"], ["Neues Ende", "30.12.2026"])],
 ])("Wache %s : %s", (passt, satz, b) => { expect(gewacht([satz], b, { welt: A.welt, jetzt: A.JETZT, kontext: { drole: F } }) === b).toBe(passt); });
-it("« bis wann … kündigen » ist eine Frage, keine Kündigung", () => { schalterLeserSetzen(() => KARTE); expect(A.karteVon("bis wann müss mer wohnung modell kündigen", U, { bueroBefehl, unterwegs })).toBe("nichts"); });
+it("« bis wann … kündigen » ist eine Frage, keine Kündigung", () => { schalterLeserSetzen(() => KARTE); expect(A.karteVon("bis wann müss mer wohnung modell kündigen", U, { bueroBefehl, unterwegs })).toBe("Antwort"); });

@@ -5,7 +5,7 @@
 //  Écriture : Leitung (chefin, master) — jugée aussi par la RLS ; lecture : sonder.ln_mail_senden (lnb …).
 //  Rien ne part d'ici sans la fonction de bord, qui ne prend QUE des LN freigegeben (règle d'or au serveur).
 // ============================================================
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="time" natif
 import { hatRecht } from "../../../lib/rechte.js";
 import { istAdmin } from "../../../lib/roles.js";
@@ -90,7 +90,7 @@ export default function LnVersandSchirm({ projekte = [], drole = "", akteur = ""
   const laden = useCallback(async () => {
     try { setD(await lnMailLaden()); setFehler(""); setFehlerCode(""); } catch (e) { setFehler(tt("Einstellungen konnten nicht geladen werden.")); setFehlerCode(e && e.code ? String(e.code) : ""); }
   }, []);
-  useEffect(() => { let lebt = true; lnMailLaden().then((x) => { if (lebt) { setD(x); setFehler(""); setFehlerCode(""); } }, (e) => { if (lebt) { setFehler(tt("Einstellungen konnten nicht geladen werden.")); setFehlerCode(e && e.code ? String(e.code) : ""); } }); return () => { lebt = false; }; }, []);
+  useEffect(() => { let lebt = true; lnMailLaden().then((x) => { if (lebt) { setD(x); setFehler(""); setFehlerCode(""); } }, (e) => { if (lebt) { setFehler(tt("Einstellungen konnten nicht geladen werden.")); setFehlerCode(e && e.code ? String(e.code) : ""); } }); return () => { lebt = false; }; }, []); useTabellenRuf(/^ln_mail_/, laden);   // 26.12 (echtzeit:tabellen_1226)
 
   const einst = useMemo(() => {
     const m = new Map((d?.einstellungen || []).map((e) => [e.projekt_key, e]));

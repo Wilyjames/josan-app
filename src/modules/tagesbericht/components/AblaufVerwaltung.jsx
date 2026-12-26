@@ -11,7 +11,7 @@
 //  Les fonctions sont des TEXTES (P5 : jamais un lien vers un écran ou une donnée, la paie comprise) ; aucun
 //  nom de porteur n'est affiché. JosanWahl, jamais <select>. Texte brut, jamais HTML.
 // ============================================================
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { ohneAlteAblaeufe } from "../../../lib/altWeg1217.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
@@ -98,7 +98,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
     let r;
     try { r = await holen(); } catch { verworfen(); return; }
     uebernehmen(r);
-  };
+  }; useTabellenRuf(/^tagesbericht_(ablaeufe|funktionen|zuordnungen)$/, laden, listeDa && !start);
   const erneut = async () => {
     setLaeuft(true); setMeldung(null);
     try { await laden(); } finally { setLaeuft(false); }

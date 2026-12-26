@@ -10,7 +10,7 @@
 //
 //  Pur, sans React pour le cœur : `doc`, `win` et `uhr` s'injectent au banc.
 // ============================================================
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react"; import { useTabellenRuf } from "../../lib/useTabellenRunde.js";
 
 export const FADEN_TAKT_MS = 30000;
 const ZURUECK_SPERRE_MS = 1000;   // `focus` et `visibilitychange` arrivent ensemble : une seule relecture
@@ -54,4 +54,5 @@ export function useWiederLesen(lesen, aktiv = true) {
   const ref = useRef(lesen);
   useEffect(() => { ref.current = lesen; });
   useEffect(() => (aktiv ? wiederLesenStarten((g) => ref.current && ref.current(g)) : undefined), [aktiv]);
+  useTabellenRuf(/^team_(alle|gruppen)_|^team_gruppen$|^alle_kanal_profil$/, () => { if (ref.current) ref.current("klingel"); }, aktiv);   // 26.12.2026 (echtzeit:tabellen_1226) : le message d'un collègue arrive tout de suite
 }
