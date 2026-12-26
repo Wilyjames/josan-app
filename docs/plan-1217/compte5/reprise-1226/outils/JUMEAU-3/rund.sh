@@ -1,0 +1,4 @@
+#!/bin/bash
+S=${S:-/tmp/claude-0/s/909545301215/scratchpad}; cd $S/v-wort && NO_COLOR=1 node scripts/planspiel-fassung/kern-bauen.mjs $S/seite/docs/plan-1217/planspiel-direkt-1223/seite/kern/kern.js 2>&1 | head -c 600; bash $S/bau-gl.sh dGl 2>&1 | tail -1; cd $S; export S OO=$S/w-gl/o PS_DIREKT=$S/w-gl/o PS_APP_DATEN=$S/w-gl/daten.json TAG=${TAG:-ls2}
+for B in ${BB:-1440 390}; do B=$B node ls.mjs 2>&1 | grep '^#werte\|^#tafelR\|rror' | cut -c1-900;  B=$B node ls2.mjs 2>&1 | grep '^==\|rror' | cut -c1-900; montage v7-$TAG-{start,fall1,fall2,fall5,ding,haus}-$B.png -tile 6x1 -geometry +6+0 l-$TAG-$B.png; done
+cd $S; for n in start fall1 fall2 fall5 ding haus; do convert v7-$TAG-$n-1440.png -crop 390x900+1050+0 +repage c-$n.png; done; montage c-{start,fall1,fall2,fall5,ding,haus}.png -tile 6x1 -geometry +5+0 l1.png; convert l1.png -resize 2000x l1.png; convert l-$TAG-390.png -resize 2000x l2.png

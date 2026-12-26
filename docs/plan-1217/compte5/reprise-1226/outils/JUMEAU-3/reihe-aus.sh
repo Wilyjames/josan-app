@@ -1,0 +1,2 @@
+S=${S:-/tmp/claude-0/s/909545301215/scratchpad}; cd $S; rm -f abn-1440.log abn-390.log
+for B in 1440 390; do W=w-gl bash abn.sh $B test-07 test-11-machbar test-12-bezug test-15-vollbild test-23-stadt test-24-erstes-oeffnen test-28 test-35-dingkarte test-43-engpass test-48-vier-funde test-49-ein-bild test-50-rundgang test-53-schmal test-58-kurz test-61-ruhe-telefon test-62-ruhe-schreibtisch test-64-gleiche-zahlen test-66-dossier-telefon test-71-dossier-stadt test-92-stil-last test-94-vorschlag; done
