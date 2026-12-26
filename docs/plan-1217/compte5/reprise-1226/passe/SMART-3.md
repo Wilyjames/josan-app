@@ -228,3 +228,7 @@ Texte entier des 48 messages de COORD : [`SMART-3-INSTRUCTIONS.md`](SMART-3-INST
 - La lenteur au téléphone n'est plus à moi (K7, MA-TELEFON). « bau » non plus (SMART-1).
 - **Grande série 289b399bab4 finie** : 30 011 verts, 17 rouges dans 9 fichiers. Les 15 des morceaux 19 à 21 sont comparés au train 66. Les 2 du morceau 24 (`d1-dissection`) ne sont pas comparés. Le morceau 23 s'est terminé en erreur sans essai rouge, un processus tué faute de mémoire : à rejouer si on veut en être sûr.
 - Piège : `vitest` à côté d'une série tue aussi des processus.
+
+## État du 26.12.2026, vers 17:45
+- Les quatre applications sont réunies : app `8a920386c0be2b92f0e4040e6544c32ffc78b250`, page `b824e5fd8c34ed4ae2f2345414c6f991600549f2`. Détail : `../VIER-APPS-TABELLE-1226.md` §6. Grande série en cours dessus.
+- Piège : une construction tuée faute de mémoire laisse l'ancienne app dans le dossier du banc, et on mesure du vieux. Lire le code de sortie avant de croire une image.

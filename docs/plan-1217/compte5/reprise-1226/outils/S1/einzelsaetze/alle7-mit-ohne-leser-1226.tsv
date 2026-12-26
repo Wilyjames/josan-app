@@ -1,0 +1,17 @@
+Profil	Satz	Art	ohne Leser	mit Leser	Satz ohne	Satz mit	ohne gefragt	mit gefragt
+statistiker	Wie viele Leute hatten wir im Schnitt pro Tag draußen?	gleiches Ziel, anderer Satz	plan-f50	plan-f50		⇢plan-f69 Wie viele Leute hatten wir im Schnitt pro Tag draußen?		
+statistiker	Welcher Wochentag ist am stärksten?	gleiches Ziel, anderer Satz	plan-f50	plan-f50		⇢plan-f57 Welcher Wochentag ist am stärksten?		
+chefin	Welche Note hat Enno Sandmark?	gleich offen	?	?				
+fahrgemeinschaft	Was wurde heute entschieden?	gleich offen	?	?				
+master	Welche Wochen kann ich archivieren?	gleich offen	?	?				
+einsatzleiter	Tatsächlich anwesende Mitarbeiter auf der Baustelle Testdorf BÜ am Montag, 21.12.2026.	gleich offen	?	?				
+einsatzleiter	Was wurde heute automatisch erledigt?	gewonnen	nichts	zw-f2		⇢zw-f2 Was wurde heute automatisch erledigt?		
+master	Wann war die letzte Messung?	gewonnen	nichts	koo-f7		⇢koo-f7 sicherung		
+statistiker	Ist das Datenbild vollständig?	gewonnen	nichts	nb-f14		⇢nb-f14 Ist das Datenbild vollständig?		
+verwaltung	Welche Kosten hat die Verwaltung eingetragen?	gewonnen	?	dok-f5		⇢dok-f5 Welche Kosten hat die Verwaltung eingetragen?		
+statistiker	Entwicklung der Überstunden aller Mitarbeiter je Monat von Juli bis Dezember 2026.	gewonnen	?	wi-f35		Wie hat sich der Umsatz Monat für Monat entwickelt (von Juli bis Dezember 2026)?		
+statistiker	Durchschnittliche Schichtdauer in Stunden auf der Baustelle Modellingen Hbf über alle erfassten Schichten.	gewonnen	?	plan-f40		⇢plan-f40 Durchschnittliche Schichtdauer in Stunden auf der Baustelle Modellingen Hbf über alle erfassten Schichten.		
+kraftstoff	lösch den einen doppelten von cleo, der is zweimal drin	verloren→Rückfrage	g:kb_doppelt	?	Lehne den doppelten Tankbeleg von Cleo Musterfeld ab			
+lnb	preis sipo stunde bei fwd ab neujahr 42,80 rein	anderes Ziel	koo-f7	g:stundensatz		preis sipo stunde bei fwd ab 01.01. 42,80 rein		
+fuhrpark	PSA-Bedarf für Piet Entwurf anlegen: Sicherheitsstiefel Größe 43.	anderes Ziel	wissen:frage_pers-f38	g:psa_bestellen		Bestell Schutzausrüstung für Piet Entwurf: 1 PSA-Bedarf		
+kraftstoff	der cleo musst du die sicherheitsschuhe umschreiben, 41, ach was, 42	anderes Ziel	wissen:frage_pers-f38	g:person_feld		der cleo musst du die sicherheitsschuhe umschreiben, 41, ach was, 42		
