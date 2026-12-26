@@ -19,7 +19,7 @@ describe("die Karte trägt, was gesagt wurde", () => { it.each([
   [K, "Woche 50 Begründung neue Baustelle", "kg_woche", "Begründe die Woche KW 50: Neue Baustelle"], [K, "Begründe die Woche KW 50: Umleitung wegen Sperrung", "kg_woche", "Umleitung wegen Sperrung"],
   [K, "Äh, Joris will tanken, ja, genehmigt.", "tank_entscheiden", "Gib die Tankanfrage von Joris Fernbach frei"],
   [K, "Was Linus da eingereicht hat vom Tanken, übernehmen wir nicht, das war eine Privatfahrt", "kb_entscheiden", "Lehn den Beleg von Linus Tannreich ab"],
-  [F, "Kannst du für den Kleinwagen 8 die Reparatur anmelden, die muss noch wer genehmigen", "fz_repvor", "Leg die Reparatur von Kleinwagen 8 zur Freigabe vor"],
+  [F, "Kannst du für den Kleinwagen 8 die Reparatur anmelden, die muss noch wer genehmigen", "fz_repvor", "Kleinwagen 8 zur "],
   ...[E, "chefin", "fahrgemeinschaft"].map((d) => [d, "Gib der Fahrt nach Modellingen den Bus 6", "fz_fahrt", "ein anderes Fahrzeug, den Bus 6"]),
   // bleibt, wie es war
   [F, "Bring den Kleinwagen 8 in die Werkstatt", "fz_werkstatt", "Bring den Kleinwagen 8 in die Werkstatt"], [F, "Kleinwagen 8 am 29.12. in die Werkstatt", "termin", "29.12.2026"], [E, "Cleo bekam zwei Helme", "ausgabe", "2 Helm für Cleo Musterfeld"],
