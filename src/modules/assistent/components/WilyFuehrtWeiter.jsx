@@ -7,6 +7,6 @@ import { reiseFuer } from "../../../lib/vierApps/reise.js";
 import { dingeFuer, sacheZu } from "../voll1224/vierWeiter1226.js";
 
 export default function WilyFuehrtWeiter({ eintrag, welt, drole, gross = false }) {
-  const sache = useMemo(() => { try { return sacheZu(eintrag, dingeFuer(welt(), drole)); } catch (e) { console.warn("[vier-apps] wily", e && e.message); return null; } }, [eintrag, drole]);   // eslint-disable-line react-hooks/exhaustive-deps -- die Welt wächst bei jedem Lesen ; die Sache gehört zur Antwort
+  const sache = useMemo(() => { if (typeof welt !== "function") return null; try { return sacheZu(eintrag, dingeFuer(welt(), drole)); } catch (e) { console.warn("[vier-apps] wily", e && e.message); return null; } }, [eintrag, drole]);   // eslint-disable-line react-hooks/exhaustive-deps -- die Welt wächst bei jedem Lesen ; die Sache gehört zur Antwort
   const r = gross ? reiseFuer("wily") : null; return sache && !(r && r.sache.name === sache.name) ? <Weiter von="wily" sache={sache} /> : null;
 }
