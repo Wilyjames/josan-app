@@ -1,0 +1,117 @@
+plan-f1	z0	Wer schafft am Samstag, alle bis auf den Lutz?
+plan-f1	z0	äh wen hab ich denn am Freitag drauf, den Meik mal nicht mitgezählt
+plan-f1	z0	Mannschaft Montag ohne die Leute aus Birkenau
+plan-f1	z0	wer isch übermorge eigeteilt, de Horst mol weggelasse
+plan-f1	z0	Übermorgen im Einsatz, aber bloß in Lindenfels
+plan-f1	z0	Sag mir die Kolonne von Donnerstag, ohne mich
+plan-f1	z0	wer arbeit am sunndog ausser em Karle
+plan-f1	z0	Wer steht am Dienstag drin, mit Ausnahme von Yusuf und Pavel?
+plan-f1	z0	nur Lindenfels, wer ist da am Mittwoch eingeteilt
+plan-f1	z0	wer kommt morgen noch außer der Jana
+plan-f2	z0	Wer hat am Freitag nix, außer dem Lutz, der is eh weg
+plan-f2	z0	Freie Leute Montag, den Horst nicht
+plan-f2	z0	wer könnte übermorgen noch, der Meik zählt nicht
+plan-f2	z0	wer hot am samschdich frei, bis uffn Karle
+plan-f2	z0	Samstag ohne Einsatz, Jana mal ausgenommen
+plan-f2	z0	sag mal wer is denn donnerstag frei aber nich der Pavel den hab ich schon gefragt
+plan-f8	z0	Wer fehlt nächste Woche, abgesehen vom Horst?
+plan-f8	z0	Abwesend ab Montag, alle außer die Langzeitkranken
+plan-f8	z0	wer is die kommende woche net do, ohne de Lutz
+plan-f8	z0	Urlaub und krank nächste Woche, nur die aus Birkenau
+plan-f8	z0	äh wer ist denn da alles weg nächste Woche also außer Jana das weiß ich ja
+plan-f65	z0	Wer legt morgen als Erstes los, die Nacht mal nicht gerechnet?
+plan-f65	z0	Früheste Schicht am Montag, ohne Lindenfels
+plan-f65	z0	wer muss am mittwoch zuerst raus ausser em Karle
+plan-f70	z0	Wer macht nächste Woche ausschließlich Nächte?
+plan-f70	z0	nur die nachtleute von donnerstag bitte
+plan-f70	z0	wer schafft bloß nachts die woch
+plan-f70	z0	Nachtschicht Freitag, alle bis auf Pavel
+plan-f70	z0	wer is am wochenende nur in der nacht draußen
+plan-f66	z0	Gibt es am Freitag einen Ort, wo kein einziger von uns steht?
+plan-f66	z0	Baustellen am Montag komplett ohne Leute
+plan-f66	z0	is do am dienschdich irgendwo gar koiner
+plan-f66	z0	wo haben wir donnerstag null mann
+plan-f66	z0	Welche Baustelle ist übermorgen unbesetzt, Birkenau weiß ich schon
+pers-f14	z0	Wer dürfte außer Lutz noch den Sicherungsaufseher machen?
+pers-f14	z0	Sipo können bei uns wer alles, ohne den Horst?
+pers-f14	z0	wen könnt ich statt Jana als BüP nehmen
+pers-f14	z0	Leute mit SAKRA, abgesehen von Meik
+pers-f14	z0	wer hot außer em Karle no de Aufsichtsschein
+pers-f14	z0	äh wer kann das denn noch außer Pavel also Bahnübergang mein ich
+pers-f5	z0	Wer hat noch Tage übrig, bis auf die Neuen?
+pers-f5	z0	Resturlaub von allen, Jana brauch ich nicht
+pers-f5	z0	wieviel urlaub ham die andern noch ausser lutz
+qm-f1	z0	Was ist an Beanstandungen noch nicht zu, Birkenau ausgenommen?
+qm-f1	z0	Alle offenen Punkte in der Qualität, ohne die von heute
+qm-f1	z0	no offene mängel außer dene von lindenfels
+qm-f2	z0	Bei welchen Mängeln ist das Datum schon durch?
+qm-f2	z0	Maßnahmen, die längst hätten fertig sein müssen
+qm-f2	z0	was hätt scho behobe sei solle un isch's net
+qm-f2	z0	Mängel wo die Zeit rum ist
+qm-f2	z0	äh gibts beanstandungen die über der zeit sind
+qm-f2	z0	nur die verspäteten Abstellmaßnahmen bitte
+qm-f2	z0	Welche Korrekturen hinken hinterher, außer Lindenfels?
+qm-f2	z0	offene punkte aber bloß die wo die frist weg is
+qm-f3	z0	Was ist in Birkenau an Mängeln da, und nur dort?
+qm-f3	z0	Lindenfels, offene Beanstandungen, sonst keine Baustelle
+qm-f3	z0	mängel bloß vo Birkenau
+mat-f2	z0	Wer hätte uns schon längst was zurückbringen müssen?
+mat-f2	z0	Leihsachen, bei denen der Termin rum ist
+mat-f2	z0	was müsst scho lang widder do sei
+mat-f2	z0	Material über der Rückgabefrist, ohne die Funkgeräte
+mat-f2	z0	äh was fehlt mir denn noch an rückläufern die zu spät sind
+mat-f2	z0	nur was verspätet ist beim Verleih
+mat-f2	z0	der bohrhammer und so was sollte schon zurück sein und ist es nicht
+mat-f14	z0	Was liegt am längsten draußen, die Mietsachen mal weg?
+mat-f14	z0	Seit wann ist das älteste Teil unterwegs, egal ob fällig?
+mat-f14	z0	welches zeug isch scho ewig drauße
+mat-f5	z0	Was haben die Leute als nicht bekommen gemeldet?
+mat-f5	z0	Wo sagt einer, die Lieferung wär nie da gewesen?
+mat-f5	z0	was hän se gmeldt was net komme isch
+mat-f5	z0	Material, das laut Meldung nie ankam, nur Birkenau
+mat-f5	z0	äh da hat doch einer geschrieben dass die helme nicht angekommen sind was fehlt da alles
+mat-f5	z0	gemeldet als nicht erhalten, ohne Lindenfels
+mat-f5	z0	welche ware is nach aussage der jungs gar nich angekommen
+sm-f14	z0	War in Birkenau früher schon mal irgendwas?
+sm-f14	z0	Hat es in Lindenfels jemals Ärger mit der Qualität gegeben?
+sm-f14	z0	ham mir in Birkenau scho amol ebbes ghabt
+sm-f14	z0	Gab's an dem Ort schon Beanstandungen, auch erledigte?
+sm-f14	z0	äh in lindenfels war da nicht mal was beim letzten einsatz
+sm-f14	z0	Was ist aus dem vorigen Einsatz in Birkenau hängengeblieben?
+sm-f14	z0	schon mal ne abweichung gehabt in Lindenfels oder nie
+ln-f1	z0	Welche LN fehlen von voriger Woche, Birkenau kannst du weglassen?
+ln-f1	z0	fehlende nachweise letzte woch bloß lindenfels
+ln-f1	z0	Leistungsnachweise KW 49 offen, außer die von Kunde Berger
+ln-f8	z0	Was haben wir am Fünften an Nachweisen rausgeschickt?
+ln-f8	z0	Gestern verschickte LN, wie viele waren das?
+ln-f8	z0	wieviel ln sin am zwölften naus gange
+ln-f8	z0	Nachweise per Mail raus am Montag, Anzahl
+ln-f8	z0	äh wie viele leistungsnachweise haben wir denn am dritten dezember verschickt
+ln-f8	z0	an den Kunden gegangene LN, nur heute
+ln-f8	z0	sin vorgestern no nachweise weg
+ln-f11	z0	Wie viele LN hatten wir im Oktober insgesamt?
+ln-f11	z0	Nachweise September, alle zusammen, egal welcher Stand
+fz-f1	z0	Welcher Wagen steht Montag rum, der Sprinter 9 zählt nicht?
+fz-f1	z0	Freie Autos übermorgen, bloß die großen Busse
+fz-f1	z0	was für kombis hätt ich donnerstag noch
+fz-f1	z0	freie karren am freitag ausser dem alten kasten
+fz-f3	z0	TÜV bald fällig, Anhänger mal ausgenommen?
+fz-f3	z0	welche autos müssen zum tüv ohne den sprinter 9
+fz-f3	z0	hauptuntersuchung demnächst nur transporter
+fz-f8	z0	Was steht in der Werkstatt, abgesehen vom Sprinter 9?
+fz-f8	z0	Fahrzeuge in Reparatur, nur die Kombis
+fz-f8	z0	wat is in de werkstatt bis op den Sprinter 9
+wi-f30	z0	Offene Posten, Kunde Berger mal raus?
+wi-f30	z0	Wer hat noch nicht gezahlt, mit Ausnahme der Stadtwerke Birkenau?
+wi-f30	z0	unbezahlte rechnunge nur vom Berger
+wi-f30	z0	äh rechnungen die offen sind aber ohne die vom berger der zahlt eh immer spät
+wi-f30	z0	was steht noch aus bloß november
+unt-f2	z0	Was wird bei den Wohnungen frühestens im Februar frei?
+unt-f2	z0	Freie Zimmer, Birkenau brauch ich nicht
+unt-f2	z0	erscht ab em zehnte, welche häuser sin do leer
+unt-f2	z0	Wohnungen, die nicht vor dem 15. frei sind
+lohn-f4	z0	Wer hat seine Stunden noch nicht abgegeben, außer den Aushilfen?
+lohn-f4	z0	Fehlende Istzeiten, den Lutz mal nicht
+lohn-f4	z0	wem fehle no stunde, bis uff de Karle
+fz-f4	z0	Wer hat einen Lappen, der nicht mehr lange gilt, ohne die Fahrer aus Birkenau?
+fz-f4	z0	nur die führerscheine die bald ablaufen

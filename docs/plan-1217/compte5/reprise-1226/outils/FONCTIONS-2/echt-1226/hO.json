@@ -1,0 +1,402 @@
+{
+"a000": {
+"satz": "Wo arbeitet Yusuf Testkaya am Montag",
+"jetzt": "Wo arbeitet Jusuf Testkei am Montag?",
+"lp_jetzt": -0.4222107264885974
+},
+"a001": {
+"satz": "Ist Mario Musterfeld heute krank",
+"jetzt": "Ist meine Musterfeldt-Tekank.",
+"lp_jetzt": -0.743619634918473
+},
+"a002": {
+"satz": "Hat Dario Demowski diese Woche frei",
+"jetzt": "Hattet, Deiodemus, Kidizevrefeil.",
+"lp_jetzt": -0.8413672927776729
+},
+"a003": {
+"satz": "Khalil Probani kommt morgen nicht",
+"jetzt": "Kalil Poboni kommt morgen nicht.",
+"lp_jetzt": -0.26613019269519905
+},
+"a004": {
+"satz": "Wann hat Mehmet Beispielci Urlaub",
+"jetzt": "Wannat, Memot, Beispilki, Urlaub.",
+"lp_jetzt": -0.6338727662323043
+},
+"a005": {
+"satz": "Schick Tomasz Musterski nach Probeheim",
+"jetzt": "Schick Thomas Muster Skinner Pobahim.",
+"lp_jetzt": -0.533008687244714
+},
+"a006": {
+"satz": "Welches Auto fährt Ahmad Übungi",
+"jetzt": "Welbe ist auch die Fertigung?",
+"lp_jetzt": -1.7032103115800743
+},
+"a007": {
+"satz": "Wie viele Stunden hat Dario Demowski gearbeitet",
+"jetzt": "Wie viele Stundenet, die ich aus dem Schaden betät.",
+"lp_jetzt": -1.2736134622760644
+},
+"a008": {
+"satz": "Plane Mario Musterfeld am Dienstag in Testdorf ein",
+"jetzt": "Plönne Moelow, Musterfeld, Am, Dinstock, In, Testedorf, Aïne.",
+"lp_jetzt": -0.5309101862942736
+},
+"a009": {
+"satz": "Hat Zeynep Musterkan den Führerschein",
+"jetzt": "At Cynep Muster Conden für Schähen.",
+"lp_jetzt": -0.7567043301958176
+},
+"a010": {
+"satz": "Wer arbeitet mit Khalil Probani zusammen",
+"jetzt": "Wer arbeitet mit Kalil Pobonisus Amen.",
+"lp_jetzt": -0.6967307327800707
+},
+"a011": {
+"satz": "Wer fehlt morgen in Übungstal",
+"jetzt": "Werfeld Morgen in U-Bundstall.",
+"lp_jetzt": -0.5242986340283609
+},
+"a012": {
+"satz": "Tausche Yusuf Testkaya gegen Tomasz Musterski",
+"jetzt": "Tosche Jouzouf Testkaye gegen Thomas Musterski.",
+"lp_jetzt": -0.5615657603437141
+},
+"a013": {
+"satz": "Wann beginnt die Schicht in Probeheim",
+"jetzt": "Wann beginnt die Schicht in Pobahim.",
+"lp_jetzt": -0.5424905619996621
+},
+"a014": {
+"satz": "Wo wohnt Mehmet Beispielci",
+"jetzt": "Wo wundt Mehmet Beispilki?",
+"lp_jetzt": -0.6692776101565415
+},
+"a015": {
+"satz": "Zeig mir die Stunden von Ahmad Übungi",
+"jetzt": "Seikmirdishtunden von Amatübundi.",
+"lp_jetzt": -0.6367570173366376
+},
+"b000": {
+"satz": "Wo arbeitet Yusuf Testkaya am Montag",
+"jetzt": "Ich bin heute Morgen.",
+"lp_jetzt": -1.6599020517695913
+},
+"b001": {
+"satz": "Ist Mario Musterfeld heute krank",
+"jetzt": "Ist mein Jumus Terfeldt.",
+"lp_jetzt": -1.10488282608499
+},
+"b002": {
+"satz": "Hat Dario Demowski diese Woche frei",
+"jetzt": "Ich habe einen Schaden.",
+"lp_jetzt": -1.5694020936122304
+},
+"b003": {
+"satz": "Khalil Probani kommt morgen nicht",
+"jetzt": "Kalil Poboni, Komp morgen nicht.",
+"lp_jetzt": -0.5774287096757507
+},
+"b004": {
+"satz": "Wann hat Mehmet Beispielci Urlaub",
+"jetzt": "Wann hat, me met Beispit, die Urlaub.",
+"lp_jetzt": -0.9895612754604258
+},
+"b005": {
+"satz": "Schick Tomasz Musterski nach Probeheim",
+"jetzt": "Schicht, Thomas Muster, Steiner, Po, Bahim.",
+"lp_jetzt": -0.8150794875296978
+},
+"b006": {
+"satz": "Welches Auto fährt Ahmad Übungi",
+"jetzt": "Weldlos hat auch Fert in der Übung.",
+"lp_jetzt": -1.3364300516976486
+},
+"b007": {
+"satz": "Wie viele Stunden hat Dario Demowski gearbeitet",
+"jetzt": "Wie viele Stunden, die Jodemowski-Gerbeite.",
+"lp_jetzt": -0.8971690987259824
+},
+"b008": {
+"satz": "Plane Mario Musterfeld am Dienstag in Testdorf ein",
+"jetzt": "Pläne, man Jumus Torfelten, den Stock in Testdorf, Ayn.",
+"lp_jetzt": -0.9377920778070405
+},
+"b009": {
+"satz": "Hat Zeynep Musterkan den Führerschein",
+"jetzt": "Ich habe einen Musterkunden für Schaden.",
+"lp_jetzt": -1.2387047482018325
+},
+"b010": {
+"satz": "Wer arbeitet mit Khalil Probani zusammen",
+"jetzt": "Wer arbeitet mit Kahlil Poboni zusammen?",
+"lp_jetzt": -0.21369419193535086
+},
+"b011": {
+"satz": "Wer fehlt morgen in Übungstal",
+"jetzt": "Wer fällt morgen in die Buhnstall?",
+"lp_jetzt": -0.5561413276035033
+},
+"b012": {
+"satz": "Tausche Yusuf Testkaya gegen Tomasz Musterski",
+"jetzt": "Tauscheu, Youzouf, Testtaïe, Gedeon, Thomas Moustarski.",
+"lp_jetzt": -0.7779428605436192
+},
+"b013": {
+"satz": "Wann beginnt die Schicht in Probeheim",
+"jetzt": "Das ist ein Bug.",
+"lp_jetzt": -1.682787037072272
+},
+"b014": {
+"satz": "Wo wohnt Mehmet Beispielci",
+"jetzt": "Wo vont meine Schichtspieler?",
+"lp_jetzt": -1.4553668038335448
+},
+"b015": {
+"satz": "Zeig mir die Stunden von Ahmad Übungi",
+"jetzt": "Seic, mehr, Dichtunden, Fahner, Madübundi.",
+"lp_jetzt": -0.8462166068280983
+},
+"k000": {
+"satz": "Wo arbeitet Yusuf Testkaya am Montag",
+"jetzt": "Wo arbeitet Yusuf testkei am Montag?",
+"lp_jetzt": -0.6458736320954519
+},
+"k001": {
+"satz": "Ist Mario Musterfeld heute krank",
+"jetzt": "Ist Mario Mustafelt Hotekrank.",
+"lp_jetzt": -0.6162033225086537
+},
+"k002": {
+"satz": "Hat Dario Demowski diese Woche frei",
+"jetzt": "Hatta Riodemowski, diese Woche frei.",
+"lp_jetzt": -0.5069695643137303
+},
+"k003": {
+"satz": "Khalil Probani kommt morgen nicht",
+"jetzt": "Kalil Probani, Kompt Morgen, Nisch.",
+"lp_jetzt": -0.6173138318948751
+},
+"k004": {
+"satz": "Wann hat Mehmet Beispielci Urlaub",
+"jetzt": "Wann hat Mehmet Baüßbült, Urlaub.",
+"lp_jetzt": -1.0145277600263212
+},
+"k005": {
+"satz": "Schick Tomasz Musterski nach Probeheim",
+"jetzt": "Schick Thomas Mustaeskina, Probeheim.",
+"lp_jetzt": -0.5858166912818714
+},
+"k006": {
+"satz": "Welches Auto fährt Ahmad Übungi",
+"jetzt": "Wäsches Auto, Feet, Amat, Übunki.",
+"lp_jetzt": -0.8534026967372639
+},
+"k007": {
+"satz": "Wie viele Stunden hat Dario Demowski gearbeitet",
+"jetzt": "Wir fülle Stimmen, hat Dariy Jodemowski gearbeitet.",
+"lp_jetzt": -0.80831296381708
+},
+"k008": {
+"satz": "Plane Mario Musterfeld am Dienstag in Testdorf ein",
+"jetzt": "Planemario, Mustafelt, Amdinstag in Testdorf, Ein.",
+"lp_jetzt": -0.5431383341894829
+},
+"k009": {
+"satz": "Hat Zeynep Musterkan den Führerschein",
+"jetzt": "Hat seinet Musstekanden für Eşein.",
+"lp_jetzt": -1.1192566522348775
+},
+"k010": {
+"satz": "Wer arbeitet mit Khalil Probani zusammen",
+"jetzt": "Wer arbeitet mit Kalik, Probabilis, Usammen?",
+"lp_jetzt": -0.9013691827178715
+},
+"k011": {
+"satz": "Wer fehlt morgen in Übungstal",
+"jetzt": "Werfeld Morbien in Ubumstah?",
+"lp_jetzt": -0.7113725391754749
+},
+"k012": {
+"satz": "Tausche Yusuf Testkaya gegen Tomasz Musterski",
+"jetzt": "Tausche Yusuf, Testkeo, Gegentomas Musteski.",
+"lp_jetzt": -0.6529789359157643
+},
+"k013": {
+"satz": "Wann beginnt die Schicht in Probeheim",
+"jetzt": "Von Beginn die Schicht in Probehan.",
+"lp_jetzt": -0.6863607685331488
+},
+"k014": {
+"satz": "Wo wohnt Mehmet Beispielci",
+"jetzt": "Wo wollen Mehmet bei Spilk?",
+"lp_jetzt": -0.9122465425871521
+},
+"k015": {
+"satz": "Zeig mir die Stunden von Ahmad Übungi",
+"jetzt": "Ich bin der Schaden.",
+"lp_jetzt": -1.7448435817886438
+},
+"p000": {
+"satz": "Wo arbeitet Yusuf Testkaya am Montag",
+"jetzt": "Wir arbeiten. Ich habe einen Moment.",
+"lp_jetzt": -1.018762795089505
+},
+"p001": {
+"satz": "Ist Mario Musterfeld heute krank",
+"jetzt": "Ist Marie Musterfeld hohe den krank.",
+"lp_jetzt": -0.4167758299250049
+},
+"p002": {
+"satz": "Hat Dario Demowski diese Woche frei",
+"jetzt": "Hattori, Dumowski, Dissen, Wochen Frey.",
+"lp_jetzt": -0.5006692628856293
+},
+"p003": {
+"satz": "Khalil Probani kommt morgen nicht",
+"jetzt": "Kalil präbonikont morgen nicht.",
+"lp_jetzt": -0.37690298495697117
+},
+"p004": {
+"satz": "Wann hat Mehmet Beispielci Urlaub",
+"jetzt": "Von hat moment bei Spilke Urlaub.",
+"lp_jetzt": -0.5029874111561239
+},
+"p005": {
+"satz": "Schick Tomasz Musterski nach Probeheim",
+"jetzt": "Ich bin heute mit dem Schicht. Ich bin heute mit dem Schicht.",
+"lp_jetzt": -1.355728060826065
+},
+"p006": {
+"satz": "Welches Auto fährt Ahmad Übungi",
+"jetzt": "Welches Auto fährt amut Ubungi?",
+"lp_jetzt": -0.4661013633541993
+},
+"p007": {
+"satz": "Wie viele Stunden hat Dario Demowski gearbeitet",
+"jetzt": "Wie viele Stunden hat der Riedmowski gearbeitet?",
+"lp_jetzt": -0.17842735510604718
+},
+"p008": {
+"satz": "Plane Mario Musterfeld am Dienstag in Testdorf ein",
+"jetzt": "Plane Marie Musterfeld am Dienstag in Testdorf ein.",
+"lp_jetzt": -0.2732500206770956
+},
+"p009": {
+"satz": "Hat Zeynep Musterkan den Führerschein",
+"jetzt": "Ich habe einen Schaden.",
+"lp_jetzt": -1.4563494103003773
+},
+"p010": {
+"satz": "Wer arbeitet mit Khalil Probani zusammen",
+"jetzt": "Vorarbeitet mit Kalilpryboni Cusammen.",
+"lp_jetzt": -0.5503480930435563
+},
+"p011": {
+"satz": "Wer fehlt morgen in Übungstal",
+"jetzt": "Wer folgt morgen in U-Bunstall?",
+"lp_jetzt": -0.5202118269975329
+},
+"p012": {
+"satz": "Tausche Yusuf Testkaya gegen Tomasz Musterski",
+"jetzt": "Tausze, Józów, testka jego gentemast, musterski.",
+"lp_jetzt": -0.523008644589761
+},
+"p013": {
+"satz": "Wann beginnt die Schicht in Probeheim",
+"jetzt": "Wann beginnt die Schicht in Prübeheim?",
+"lp_jetzt": -0.14396459521062013
+},
+"p014": {
+"satz": "Wo wohnt Mehmet Beispielci",
+"jetzt": "Wewentmomett bei Szpilki.",
+"lp_jetzt": -0.6925824298367387
+},
+"p015": {
+"satz": "Zeig mir die Stunden von Ahmad Übungi",
+"jetzt": "Zeit mir die Stunden von Amat-Ubunni.",
+"lp_jetzt": -0.4616983912481686
+},
+"q000": {
+"satz": "Wo arbeitet Yusuf Testkaya am Montag",
+"jetzt": "Wo arbeitet Józów Tesska ja am Montag.",
+"lp_jetzt": -0.5657546637730804
+},
+"q001": {
+"satz": "Ist Mario Musterfeld heute krank",
+"jetzt": "Ist Mario Musterfeld, hotekrank.",
+"lp_jetzt": -0.6152468616169607
+},
+"q002": {
+"satz": "Hat Dario Demowski diese Woche frei",
+"jetzt": "Hat Dario Dymowski diese Woche im Frey.",
+"lp_jetzt": -0.535473457821124
+},
+"q003": {
+"satz": "Khalil Probani kommt morgen nicht",
+"jetzt": "Kalil probanikont morgen nicht.",
+"lp_jetzt": -0.4172583808321221
+},
+"q004": {
+"satz": "Wann hat Mehmet Beispielci Urlaub",
+"jetzt": "Wann hat Memet bei Spielki Urlaub.",
+"lp_jetzt": -0.49195924395256885
+},
+"q005": {
+"satz": "Schick Tomasz Musterski nach Probeheim",
+"jetzt": "Schicht, Thomas Musterski, Nachprawdechem.",
+"lp_jetzt": -0.8184258902028978
+},
+"q006": {
+"satz": "Welches Auto fährt Ahmad Übungi",
+"jetzt": "Welches Autofert Amatobungi?",
+"lp_jetzt": -0.5260141381227705
+},
+"q007": {
+"satz": "Wie viele Stunden hat Dario Demowski gearbeitet",
+"jetzt": "Wie viele Stunden hat Darius Dymowski gearbeitet?",
+"lp_jetzt": -0.21852670333862684
+},
+"q008": {
+"satz": "Plane Mario Musterfeld am Dienstag in Testdorf ein",
+"jetzt": "Plane, Mario, Musterfeld am Dienstag in Testhof ein.",
+"lp_jetzt": -0.35764421944156594
+},
+"q009": {
+"satz": "Hat Zeynep Musterkan den Führerschein",
+"jetzt": "Ich habe sein Pumsterkanden vor Erscheinen.",
+"lp_jetzt": -1.1146074585833678
+},
+"q010": {
+"satz": "Wer arbeitet mit Khalil Probani zusammen",
+"jetzt": "Wer arbeitet mit Kalil Probonicu Zaman?",
+"lp_jetzt": -0.5547484388461802
+},
+"q011": {
+"satz": "Wer fehlt morgen in Übungstal",
+"jetzt": "Wir fielen morgen in Ubonsdal.",
+"lp_jetzt": -0.809782744664181
+},
+"q012": {
+"satz": "Tausche Yusuf Testkaya gegen Tomasz Musterski",
+"jetzt": "Das war's für heute.",
+"lp_jetzt": -1.660546479617638
+},
+"q013": {
+"satz": "Wann beginnt die Schicht in Probeheim",
+"jetzt": "Wann beginnt die Schicht in Probeheim?",
+"lp_jetzt": -0.23914935481485053
+},
+"q014": {
+"satz": "Wo wohnt Mehmet Beispielci",
+"jetzt": "Wo wundt mich mit Beispirki.",
+"lp_jetzt": -0.5167686870513497
+},
+"q015": {
+"satz": "Zeig mir die Stunden von Ahmad Übungi",
+"jetzt": "Zeig mir die Stunden von Amatobundi.",
+"lp_jetzt": -0.11183405005035237
+}
+}

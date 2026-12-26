@@ -1,0 +1,3 @@
+import fs from "node:fs"; import { beforeAll } from "vitest"; const A = "/tmp/claude-0/s/796209285668/scratchpad/satzapp";
+beforeAll(async () => { const L = await import(`${A}/src/lib/assistent/trainiert/leser1225.js`), Z = await import(`${A}/src/lib/assistent/trainiert/satzleser1226.js`), { LISTE } = await import(`${A}/src/lib/assistent/trainiert/satzleser-liste1226.js`), f = (s) => fs.readFileSync(`${A}/public${LISTE.basis}${s.datei}`);
+  L.satzleserSetzen(await Z.satzleserBauen({ kopf: JSON.parse(f(LISTE.teile[0])), wasm: f(LISTE.motor), gewichte: Buffer.concat(LISTE.teile.slice(1).map(f)) })); });
