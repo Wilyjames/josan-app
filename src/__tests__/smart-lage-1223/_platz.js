@@ -35,6 +35,13 @@ export const LAGE_JSX_ZAHL = Object.freeze([
   Object.freeze(["}</span></Gezaehlt> : null}", "}</span> : null}"]),
 ]);
 export const LAGE_JSX_S5 = Object.freeze([
+  // A6 26.12 : le nouveau bloc dit tout ce que disait « Die sieben Dimensionen » ; l'ancien cède sa place seulement là (LageNeuDa, alt-bleibt.test.jsx)
+  Object.freeze([" LageNeuDa,", ""]),
+  Object.freeze([" neuDa = useContext(LageNeuDa),", ""]),
+  Object.freeze([" neuDa={neuDa}", ""]),
+  Object.freeze([", neuDa = false", ""]),
+  Object.freeze(["{neuDa ? null : <section className=\"lage-dimensionen\"", "<section className=\"lage-dimensionen\""]),
+  Object.freeze(["      </section>}\n\n      {bilanz ?", "      </section>\n\n      {bilanz ?"]),
   // A1 24.12 : « 14 Baustellen » étaient 14 Kästen de 5 Baustellen ; un seul nombre d'Anträge sur la page
   Object.freeze(["<Stat zahl={orteZahl(h.baustellen)} wort={orteZahl(h.baustellen) === 1 ? \"Baustelle\" : \"Baustellen\"}", "<Stat zahl={h.baustellen.length} wort={h.baustellen.length === 1 ? \"Baustelle\" : \"Baustellen\"}"]),
   Object.freeze(["{tt(h.baustellen.length - MAX === 1 ? \"weiterer Einsatz\" : \"weitere Einsätze\")}", "{tt(h.baustellen.length - MAX === 1 ? \"weitere Baustelle\" : \"weitere Baustellen\")}"]),

@@ -49,6 +49,7 @@ export default function Vorschau({ liste, kommt, jetzt, oeffnen }) {
     <ZnAbschnitt titel={tt("Was kommt")} data-anker="lage.horizonte">
       <div className="lgn-reiter" role="tablist">{REITER.map(knopf)}</div>
       {fenster ? <p className="zn-satz" data-anker="lage.horizonte.fenster">{fenster}</p> : null}
+      {liste.gelesen && F[an].mehrfach ? <p className="zn-satz" data-anker="lage.horizonte.mehrfach">{tt("Eine Sache mit Fällen an mehreren Tagen zählt in jedem Zeitraum mit.")}</p> : null}
       {!liste.gelesen ? <p className="zn-satz">{tt("nicht gelesen")}</p> : l.length ? <Zeilen key={an} zeilen={l} zahl={F[an].anzahl} oeffnen={oeffnen} /> : <p className="zn-satz">{tt(fehlt.length || laedt.length ? LUECKE_TEXT : "Dafür ist nichts offen.")}</p>}
       {liste.gelesen && fehlt.length ? <p className="zn-satz" data-anker="lage.horizonte.fehlt">{tt("Nicht gelesen")}: {fehlt.map((x) => tt(x)).join(", ")}</p> : null}
       {liste.gelesen && laedt.length ? <p className="zn-satz" role="status" data-anker="lage.horizonte.laedt">{tt("Wird geladen …")} {laedt.map((x) => tt(x)).join(", ")}</p> : null}

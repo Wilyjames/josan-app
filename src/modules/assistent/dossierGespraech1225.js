@@ -10,7 +10,7 @@ import { knopfVon, loesungenFuer } from "../../lib/zwilling/loesen/register.js";
 import { dossierGewaehlt, dossierOeffnen, dossierRein, dossierStand } from "../../lib/zwilling/dossier1225.js";
 import { dossierLesen } from "../../lib/zwilling/dossierSpeicher1225.js"; import { werJetzt } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { FRAGE_URSACHE } from "../../lib/assistent/wissen/fragen/loesen1224.js"; import { FOLGEN } from "../../lib/assistent/wissen/fragen/folgen.js";
-import { txt, tagLesen } from "./handelnBueroHilfe.js";
+import { txt, tagLesen } from "./handelnBueroHilfe.js"; import { gedrucktVon, wiederId } from "../../components/loesen/erledigt.js";
 
 export const DOSSIER_SCHALTER = "zwilling:dossier_1225";
 export const dossierAn = () => { try { return schalterAn(DOSSIER_SCHALTER) === true; } catch { return false; } };
@@ -85,8 +85,17 @@ export function dossierInHand(faden, gemerkt = null) {
   const aus = (x) => (x && x.f && x.f.dossier ? dossierRein(x.f.dossier) : x && x.f && x.f.loesen ? dossierOeffnen({ art: x.f.loesen.ursache, titel: txt(((x.f.saetze || [])[0] || {}).text), dinge: x.f.loesen.dinge, loesungen: x.f.loesen.haupt ? [{ ...x.f.loesen.haupt, beste: true }] : [] }) : null);
   return aus(L(faden).at(-1)) || (gemerkt && dossierRein(gemerkt)) || [...L(faden).slice(-4)].reverse().map(aus).find(Boolean) || null;
 }
+/** SMART-1 26.12 (Concept 2, n° 10) : was nach dem Druck in der Quelle nachgelesen wurde, hier, in Smart oder in der Stadt. Vorher sagte Wily nach einem Druck « Nein, das ist noch offen » : das Dossier in der Hand kennt den Druck nicht.
+ *  → null (nichts gedrückt : das Dossier selbst antwortet) | { kopf, mehr }. Der Satz ist der des Beweises (« Person eingeteilt · geprüft. Fahrt fehlt noch. »), kein zweites Urteil. */
+export function druckStand(d, alle, gedrueckt) {
+  const id = (u, x) => wiederId(u, x), mein = new Set(alle.map((x) => id(d.art, x.id))), je = new Map();
+  for (const g of L(gedrueckt)) { if (!g || !g.stand || g.stand.zurueckgenommen) continue; const ok = new Set(L(g.stand.getan).map(String)); for (const x of L(g.ids)) if (ok.has(String(x)) && mein.has(id(g.ursache, x))) je.set(id(g.ursache, x), g.stand); }
+  if (!je.size) return null; const rest = alle.filter((x) => !je.has(id(d.art, x.id))), b = [...new Set(je.values())];
+  const satz = (r) => (r.beweis && r.beweis.stand !== "liest" ? r.beweis.satz : r.beweis ? "Ich lese gerade nach." : `${txt(r.text).replace(/[.\s]+$/u, "")}. Nachgelesen habe ich das nicht.`), saetze = [...new Set(b.map(satz))], ganz = !rest.length && b.every((r) => r.beweis && r.beweis.stand === "geprueft" && !r.beweis.rest);
+  return { kopf: ganz ? STAND.geprueft : rest.length ? `${je.size} von ${alle.length} Sachen sind angestoßen.` : b.some((r) => r.beweis && r.beweis.stand === "offen") ? STAND.offen : "Noch nicht ganz.", mehr: [...saetze.slice(0, 4).map((s) => (/[.!?…]$/u.test(s) ? s : `${s}.`)), ...rest.slice(0, 4).map((x) => `Noch offen: ${wort(x) || d.titel}.`), rest.length > 4 ? `Und ${rest.length - 4} weitere.` : ""] };
+}
 /** `null` : keine Frage zum Dossier, oder dazu weiß ein anderer Leser mehr. { f } · { satz } : die Frage, die der Plan schon beantwortet. dienst(d) : wer es in der Hand hat, in Worten. */
-export function dossierFrage(q, d, { jetzt = new Date(), dienst = null } = {}) {
+export function dossierFrage(q, d, { jetzt = new Date(), dienst = null, gedrueckt = [] } = {}) {
   const m = d && fragtDossier(q); if (!m) return null; const alle = dossierGewaehlt(d).length ? dossierGewaehlt(d) : d.dinge, iso = m.tag ? tagLesen(m.tag, jetzt) : null, l = iso ? alle.filter((x) => x.tag === iso) : alle, beste = d.loesungen.find((x) => x.beste) || d.loesungen[0] || null, dazu = { dossier: d };
   if (m.tag && !l.length) return null;   // an diesem Tag ist hier nichts : der Wochenplan antwortet
   if (m.art === "fehlt") return { f: F(l.length === 1 ? `Es fehlt noch: ${wort(l[0]) || d.titel}.` : `${l.length} Sachen sind offen: ${d.titel}.`, { mehr: [...(l.length > 1 ? l.slice(0, 6).map((x) => `${wort(x)}.`) : [l[0].grund]), l.length > 6 ? `Und ${l.length - 6} weitere.` : "", beste && d.modus !== "jetzt" ? `Der Vorschlag ist: ${beste.knopf}.` : ""], ...loesenDazu(d, l), ...dazu }) };
@@ -94,7 +103,7 @@ export function dossierFrage(q, d, { jetzt = new Date(), dienst = null } = {}) {
   if (m.art === "wer") { if (!PLAN.has(d.art)) return null; const t = l.filter((x) => x.tag); if (!t.length) return null; return t.length === 1 ? { satz: werSatz(t[0], d) } : { f: F("Für welche Schicht?", { chips: t.slice(0, 6).map((x) => chip(wort(x), werSatz(x, d))), ...dazu }) }; }
   if (m.art === "bis") return { f: d.frist ? F(`Bis ${uhrzeit(d.frist.am, jetzt)}.`, { mehr: [d.frist.warum], ...dazu }) : F("Eine Frist steht in diesem Dossier nicht.", { mehr: l.some((x) => x.tag) ? [`Der früheste Tag ist ${anzeigeTag(l.map((x) => x.tag).filter(Boolean).sort()[0])}.`] : [], ...dazu }) };
   if (m.art === "bei") { const wer = d.liegtBei && dienst ? dienst(d.liegtBei.dienst) : ""; return { f: d.liegtBei ? F(`Es liegt bei: ${wer || d.liegtBei.dienst}, seit ${uhrzeit(d.liegtBei.seit, jetzt)}.`, dazu) : F("Es liegt bei dir. Es ist an niemanden weitergegeben.", dazu) }; }
-  if (m.art === "stand") return { f: F(STAND[dossierStand(d)], dazu) };
+  if (m.art === "stand") { const g = druckStand(d, l, gedrueckt); return { f: g ? F(g.kopf, { mehr: g.mehr, ...dazu }) : F(STAND[dossierStand(d)], dazu) }; }
   if (m.art === "wege") return d.loesungen.length ? { f: F(d.loesungen.length === 1 ? "Es gibt einen Weg." : `Es gibt ${d.loesungen.length} Wege.`, { mehr: d.loesungen.map((x, i) => `${"ABCDEF"[i]}: ${x.knopf}. ${x.wirkung}`.trim()), ...loesenDazu(d, l), ...dazu }) } : null;
   if (m.art === "beste") { if (!beste) return null; const rest = d.loesungen.filter((x) => x !== beste); return { f: F(`${beste.knopf} steht vorn.`, { mehr: [beste.wirkung, ...(rest.length ? [`Die anderen Wege: ${rest.map((x) => x.knopf).join(" · ")}.`] : ["Einen anderen Weg gibt es hier nicht."]), d.frist ? d.frist.warum : ""], ...loesenDazu(d, l), ...dazu }) }; }
   if (m.art === "nichts") { const folge = folgeVon(d.art); return folge || d.frist ? { f: F(folge || d.frist.warum, { mehr: [d.frist ? `Zeit hast du bis ${uhrzeit(d.frist.am, jetzt)}.` : "", folge && d.frist ? d.frist.warum : ""], ...loesenDazu(d, l), ...dazu }) } : { f: F("Was dann passiert, steht nicht in diesem Dossier.", { mehr: ["Es bleibt offen, bis jemand es löst."], ...loesenDazu(d, l), ...dazu }) }; }
@@ -115,5 +124,6 @@ function ohneDossier(q, faden) {
   if (/^was\s+fehlt(?:\s+(?:noch|denn|heute))*$/iu.test(k)) return { satz: "Was ist heute wichtig?" };
   return SPAETER.test(k) || /^(?:und\s+)?weiter$/iu.test(k) ? { f: F(SPAETER.test(k) ? "Gut. Es wartet gerade nichts auf dein Ja." : "Es wartet gerade nichts. Frag mich, was heute bei dir liegt.", { chips: [chip("Was ist heute wichtig?")] }) } : null;
 }
+const meineDrucke = () => { try { return gedrucktVon(werJetzt()); } catch { return []; } };
 /** Alles zusammen, für unterwegs.js : null | { f, spaeter? } | { satz }. */
-export function dossierSagt(q, { faden = [], jetzt = new Date(), dossier = undefined, dienst = null } = {}) { return dossierWort(q, faden) || dossierFrage(q, fragtDossier(q) ? dossierInHand(faden, dossier === undefined ? gemerkt(jetzt) : dossier) : null, { jetzt, dienst }) || ohneDossier(q, faden); }
+export function dossierSagt(q, { faden = [], jetzt = new Date(), dossier = undefined, dienst = null, gedrueckt = undefined } = {}) { return dossierWort(q, faden) || dossierFrage(q, fragtDossier(q) ? dossierInHand(faden, dossier === undefined ? gemerkt(jetzt) : dossier) : null, { jetzt, dienst, gedrueckt: gedrueckt === undefined ? meineDrucke() : gedrueckt }) || ohneDossier(q, faden); }

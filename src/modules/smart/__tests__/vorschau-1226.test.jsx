@@ -43,7 +43,7 @@ describe("die Fächer", () => {
   });
   it("eine Sache, die heute und nächste Woche trifft, steht in beiden Fächern, jeder Fall an seinem Tag", () => {
     const f = vorschauFaecher({ eintraege: [e("h", plus(0)), e("x1", plus(3)), e("x2", plus(4)), e("x3", plus(4))], danach: [], zeilen: [["h", "x1", "x2", "x3"]] }, null, jetzt);
-    expect(f.heute.anzahl).toBe(1); expect(f.heute.zeilen.map((x) => x.id)).toEqual(["h"]); expect(f.woche.anzahl).toBe(1); expect(f.woche.zeilen[0].glieder).toHaveLength(3);
+    expect(f.heute.anzahl).toBe(1); expect(f.heute.zeilen.map((x) => x.id)).toEqual(["h"]); expect(f.woche.anzahl).toBe(1); expect(f.woche.zeilen[0].glieder).toHaveLength(3); expect([f.heute.mehrfach, f.woche.mehrfach, f.monat.mehrfach]).toEqual([true, true, false]);
   });
   it("die Dimension trägt nur, was noch kommt : nichts Überfälliges, nichts ohne Datum", () => {
     const d = vorschauDimension(liste, bei("verwaltung"), jetzt).flatMap((x) => x.eintraege.map((y) => y.id)); expect(d).not.toContain("alt"); expect(d).not.toContain("ohne"); expect(d).not.toContain("weit"); expect(d).toContain("w1"); expect(d).toContain("m");
