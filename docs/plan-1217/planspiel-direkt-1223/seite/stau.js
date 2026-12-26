@@ -67,7 +67,7 @@ const STAU = (() => {
     offen: ['Noch nicht bestätigt', 'fehlt die Bestätigung', 'Ansehen und bestätigen.', 'meldung'],
     alt: ['Veraltet: seit über 30 Tagen offen', 'ist die Meldung älter als 30 Tage', 'Die Meldung schließt sich nicht von selbst, auch wenn die Sache erledigt ist. Ansehen und bestätigen.', 'meldung'],
     stunden: ['Mehr oder weniger Stunden als geplant', 'weichen die Stunden vom Plan ab', 'Ein Vergleich von Plan und Arbeit. Der Lohn prüft ihn.', 'hinweis'],
-    kenntnis: ['Zur Kenntnis', 'gibt es etwas zur Kenntnis', 'Hier ist nichts zu tun.', 'hinweis'],
+    kenntnis: ['Zur Kenntnis', 'gibt es etwas zur Kenntnis', 'Eine Meldung aus dem Betrieb.', 'hinweis'],
   }, UR = Object.keys(U);
   /* Ein Fenster je Ursache, ein Titel in einer Zeile (Chef, 25.12.2026, ULTRA-PREMIUM-1225.md ④). Was hier fehlt, ist schon kurz ; der ganze Name bleibt im Titel zum Zeigen und im Verlauf. Ohne Schalter gilt überall der ganze Name. */
   const KURZ = { lohn: 'Lohnschritt offen', ln: 'LN fehlt', absage: 'Ersatz fehlt', nachweis: 'Nachweis nicht gültig', fahrzeug: 'Fahrzeug nicht bereit', uebernahme: 'Unterschrift fehlt', ablauf: 'Ablauf steht', antwort: 'Antwort überfällig', abwesend: 'Abwesenheit offen', aufenthalt: 'Aufenthalt offen', haus: 'Unterkunft klären', fahrt: 'Fahrt fehlt', durch: 'Durchführung offen', pruefen: 'Prüfung offen', projekt: 'Auftrag fehlt', konto: 'Zugang klären', lager: 'Ausgabe fehlt', material: 'Material fehlt', rueckgabe: 'Rückgabe offen', uebergabe: 'Übergabe klären', spaet: 'Frist vorbei', alt: 'Über 30 Tage offen', stunden: 'Stunden weichen ab', plan: 'Plan nicht gesendet' };

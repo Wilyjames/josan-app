@@ -1,0 +1,28 @@
+/* Der Leitstand auf der Karte (leitstand-karte.js, Teil D). Alles nur unter html.leit: Ohne Schalter ändert sich nichts. */
+html.leit #rahmen #schilder .s.still:not(:hover):not(:focus-visible){min-width:0;padding:4px;background:none;border-color:transparent;box-shadow:none}
+html.leit #rahmen #schilder .s.still:not(:hover):not(:focus-visible) .n{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.leit #rahmen #schilder .s.still:is(:hover,:focus-visible){z-index:41}
+/* Der Stand bleibt als kleiner Punkt an der Scheibe */
+html.leit #rahmen #schilder .s.still:not(:hover):not(:focus-visible)>:is(.oz,.zs){position:absolute;right:1px;top:1px;width:7px;height:7px;box-shadow:0 0 0 1.5px #081521}
+html.leit #rahmen #schilder .s.lk.lk{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;align-items:center;justify-content:start;column-gap:6px;height:auto;min-height:40px;padding:4px 10px 4px 6px}
+html.leit #rahmen #schilder.smartda button.s.s.s.s.lk{opacity:1}
+html.leit #rahmen #schilder .s.lk>:is(.ico,.snr){grid-row:1/3}
+html.leit #rahmen #schilder .s.lk.smartn>.ico{display:none}
+html.leit #schilder .lk>.snr{width:max-content}
+html.leit #rahmen #schilder .s.lk>.n{display:block!important;justify-self:start;text-align:left;grid-row:1;font-size:13px;line-height:16px;font-weight:650}
+html.leit #rahmen #schilder .s.lk>:is(.oz,.zs){display:none!important}
+html.leit #schilder .lkr{grid-row:2;font-size:11.5px;line-height:14px;font-weight:560;white-space:nowrap;text-align:left;color:var(--rot,#ff8a75)}
+html.leit #schilder .lkw .lkr{color:var(--mint,#61ebc5)}
+@media(max-width:950px){html.leit #rahmen #schilder .s.still>:is(.oz,.zs){right:-1px;top:-1px;width:6px;height:6px}html.leit #rahmen #schilder .s.lk>.ico{color:var(--p)}}
+/* Zahlen an Häusern ohne offenen Fall treten zurück und kommen beim Zeigen */
+html.leit .fgr.still:not(.zeig):not(.frisch){opacity:0;pointer-events:none}
+/* Der Name steht schon am Schild daneben: Die Zahl sagt ihn nicht noch einmal */
+html.leit .fgr.genannt i{display:none}
+html.leit .fgr{transition:opacity .16s}
+@media(prefers-reduced-motion:reduce){/* Der Name steht schon am Schild daneben: Die Zahl sagt ihn nicht noch einmal */
+html.leit .fgr.genannt i{display:none}
+html.leit .fgr{transition:none}}
+/* Telefon: Dein eigener Platz sagt nur, was du tust. Den Namen kennst du, die Vorlesung nennt ihn weiter */
+@media(max-width:950px){html.leit #rahmen #schilder .s.lk.lkw.ich{min-height:30px}html.leit #rahmen #schilder .s.lk.lkw.ich>.n:has(~.lkr){display:none!important}html.leit #schilder .s.lk.lkw.ich>.lkr{grid-row:1/3;align-self:center;font-size:12.5px}}
+/* Vollbild am Telefon: Der Satz endet vor dem Knopf rechts oben */
+@media(max-width:950px){html.leit #rahmen#rahmen.voll #werte .ls-s span{max-width:calc(100% - 52px)}html.leit #rahmen#rahmen.voll #werte .ls-s b{padding-right:52px}}

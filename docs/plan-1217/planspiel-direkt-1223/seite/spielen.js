@@ -31,7 +31,8 @@ const SPIEL = (() => {
     [/material (ausgeben|per scan)|material-position|material transfer|übergabe bestätigen|nicht erhalten|mindestbestand|sammel-ausgabe|alles annehmen|mitnehmen/i, 'haengt', 1, 'material'], [/verlust|ausgabe stornieren|artikel entfernen/i, 'haengt', 0, 'material'],
     [/problem auf (der|dieser) baustelle|schicht auf problem/i, 'haengt', 1, ''], [/nachweis (hinterlegen|eingereicht)|nachweis hinzufügen|dokument (prüfen|hinzufügen|anfordern|läuft ab)|einsatz-freigabe entscheiden|funktionen (der person|von hand)|bestätigte funktionen/i, 'nachweis', 1], [/dokument (als un|löschen|ungültig)|nachweis entfernen|funktion zurücknehmen|sperre setzen/i, 'nachweis', 0],
   ];
-  const handW = x => { const n = roh(x.q[1]), h = /^(kraftstoff|statistiker|lohn)$/.test(x.h) ? null : HAND.find(q => q[0].test(n) && (!q[4] || q[4].split(' ').includes(x.h))); return h ? [h[1], h[3] || '', h[2] || 0] : ['nichts', '', 0]; };
+  const HW = new Map(), handW = x => { const k = x.h + '|' + x.q[1]; let v = HW.get(k); if (!v) HW.set(k, v = handN(x)); return v; };
+  const handN = x => { const n = roh(x.q[1]), h = /^(kraftstoff|statistiker|lohn)$/.test(x.h) ? null : HAND.find(q => q[0].test(n) && (!q[4] || q[4].split(' ').includes(x.h))); return h ? [h[1], h[3] || '', h[2] || 0] : ['nichts', '', 0]; };
   /* ---------- Die Regel der App ----------
      Die Sätze stehen einmal in raum-lage.js (FOLGE) und sind gegen den Code der App geprüft (C2-FOLGE-SAETZE, 23.12.2026). ART → Satz.
      HAEUFIG: die Handgriffe, die am häufigsten gebraucht werden, einzeln zugeordnet, mit ihrem genauen Namen im Katalog ; bei allen anderen kommt die Zuordnung aus dem Namen, und das steht da. */
@@ -49,6 +50,8 @@ const SPIEL = (() => {
     for (const [c, n, p, a0, gl, bd] of SIGNALW.regeln) { const [a, b] = ausApp(a0, gl, bd); s.push({ k: 'r' + c, n: klar(n), x: null, p, a, b, hilft: 0, warten: 0, such: n }); }
     ALLES = { signal: s, geste: g, tag: TAEGLICH.zeilen(g) }; s.concat(g, ALLES.tag).forEach(q => NACH.set(q.k, q)); return ALLES;
   }
+  /* Das Verzeichnis der Handgriffe entsteht in ruhigen Augenblicken nach dem Öffnen, in Stücken von höchstens 8 ms. Sonst wartete der erste Tipp auf „Simulation“ darauf (am langsamen Telefon 75 ms) */
+  { let i = 0; const ruht = f => (window.requestIdleCallback ? requestIdleCallback(f) : setTimeout(f, 60)), stueck = () => { if (ALLES) return; if (!window.FERTIG || MAL.wartet) { setTimeout(() => ruht(stueck), 700); return; } try { const e = EMPF.alle(), t = performance.now(); for (; i < e.length && performance.now() - t < 8; i++) if (e[i].art === 2) handW(e[i]); if (i < e.length) ruht(stueck); else zeilen(); } catch (x) { /* entsteht dann beim ersten Tipp */ } }; setTimeout(() => ruht(stueck), 1800); }
   const nimm = k => (zeilen(), NACH.get(k)), ORDN = Object.keys(ARTW), wer = q => (q.x ? [...new Set(q.x.w.map(y => y[0]))] : [q.p]).filter(Boolean).map(c => PN[c] || EMPF.pname(c)), werT = q => { const l = wer(q); return l.length ? l.slice(0, 3).join(', ') + (l.length > 3 ? ` und ${l.length - 3} weitere` : '') : 'Empfänger nicht genannt'; };
   /* ---------- Was man wählen kann ---------- */
   const eng = () => L(K().welt.engagements), zut = () => L(K().welt.personal.zuteilungen), pIdx = id => { const i = K().p[+String(id).slice(1)]; return i == null ? -1 : i; };

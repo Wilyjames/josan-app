@@ -64,13 +64,15 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   ICH.addEventListener('pagehide', () => { if (!NE || REST.wird) return; try { localStorage.setItem(BESUCH, new Date(K.ms(M.gelesen)).toISOString()); } catch (e) { /* ohne Speicher: nichts zu merken */ } });
   /* Für die Reise in den neuen Rahmen: Von den Einträgen braucht der Vergleich nur die Schlüssel und die jüngste Zeit. Tausende einzelne Gegenstände zu kopieren hielt den Tausch auf. */
   const TR = '\u0001', leicht = a => (a && Array.isArray(a.fakt) ? { ...a, fakt: { n: a.fakt.length, ms: a.fakt.reduce((m, f) => Math.max(m, f.ms), 0), k: a.fakt.map(f => f.k).join(TR) } } : a), schwer = a => (a && a.fakt && !Array.isArray(a.fakt) ? { ...a, fakt: a.fakt.n ? a.fakt.k.split(TR).map(k => ({ k, ms: a.fakt.ms })) : [] } : a);
+  /* Der Name einer Zahl oben ; der Satz des Leitstands (leit-lage.js) hat keinen kleinen Text und heißt „Lage“ */
+  const zName = w => { const k = w.querySelector('small'); return k ? k.textContent : 'Lage'; };
   function abdruck() {
     const z = r => r.map(q => { const n = { ok: 0, w: 0, x: 0, s: 0 }; for (const d of q[3]) n[OBJ[d].z] = (n[OBJ[d].z] || 0) + 1; return n.ok + '.' + n.w + '.' + n.x + '.' + n.s; }).join('/');
     const a = { bald: !!REST.wird, ohneV: !NE, gelesen: K.ms(M.gelesen), fall: {}, haus: {}, ding: {}, fakt: NE ? FAKT.map(faktA) : [], zahl: {} };
     if (ohneFaelle()) a.fall = null; else for (const f of FALL) a.fall[f.id] = { n: f.karte[0], z: f.z, w: f.wer, s: f.j + '/' + f.s.length, ort: ortRaus(f.f.b >= 0 ? 'bs.' + f.f.b : oid(f.ort)) };
     for (const h in HAUS) { if (HAUS[h].modul) continue; const k = ortRaus(/^(bs|ma)\./.test(h) ? h : HAUS[h].o); a.haus[k] = (a.haus[k] || '') + h.replace(/\.\d+$/, '') + ':' + z(HAUS[h].r) + ';'; }
     OBJ.forEach((o, i) => { const w = WOLIEGT.get(i); a.ding[SL.obj[i]] = { n: o.n, u: o.u, z: o.z, ort: ortRaus(w ? (/^(bs|ma)\./.test(w[0]) ? w[0] : HAUS[w[0]].o) : ''), i: SL.obj[i] }; });
-    document.querySelectorAll('#werte .wert').forEach(w => { a.zahl[w.querySelector('small').textContent] = w.querySelector('b').textContent; }); return a;
+    document.querySelectorAll('#werte .wert').forEach(w => { a.zahl[zName(w)] = w.querySelector('b').textContent; }); return a;
   }
   /* ---------- Was sich geändert hat, leuchtet einmal ---------- */
   function leuchten(u) {
@@ -80,8 +82,8 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
       g.innerHTML = orte.slice(0, 40).map(i => { const o = O[i], r = Math.max(14, o.aa * 1.35) * k; return `<g transform="translate(${o.x} ${o.y})"><ellipse class="dg1" rx="${f3(r)}" ry="${f3(r * .5)}"/><ellipse class="dg2" rx="${f3(r)}" ry="${f3(r * .5)}"/></g>`; }).join(''); document.querySelector('#welt svg').appendChild(g); }
     clearTimeout(leuchten.t); leuchten.t = setTimeout(() => { const g = $('dglanz'); if (g) g.remove(); hellZahl = []; document.querySelectorAll('#werte .dneu').forEach(w => w.classList.remove('dneu')); }, 4200);
   }
-  const werteAlt = werte; werte = function () { werteAlt(); if (hellZahl.length && Date.now() < hellBis) document.querySelectorAll('#werte .wert').forEach(w => { if (hellZahl.includes(w.querySelector('small').textContent)) w.classList.add('dneu'); });
-    if (!S.live && (S.modus === 3 || S.modus === 0 && S.profil !== 'gf') && nachHier()) document.querySelectorAll('#werte .wert').forEach(w => { w.classList.add('dalt'); w.title = 'Wird nachgerechnet. Du siehst noch die Zahl von vorher.'; if (!w.querySelector('em')) w.insertAdjacentHTML('beforeend', '<em>' + K.NACH + '</em>'); }); };
+  const werteAlt = werte; werte = function () { werteAlt(); if (hellZahl.length && Date.now() < hellBis) document.querySelectorAll('#werte .wert').forEach(w => { if (hellZahl.includes(zName(w))) w.classList.add('dneu'); });
+    if (!S.live && (S.modus === 3 || S.modus === 0 && S.profil !== 'gf') && nachHier()) document.querySelectorAll('#werte .wert').forEach(w => { w.classList.add('dalt'); w.title = 'Wird nachgerechnet. Du siehst noch die Zahl von vorher.'; if (!w.querySelector('em') && !w.classList.contains('ls-s')) w.insertAdjacentHTML('beforeend', '<em>' + K.NACH + '</em>'); }); };
   /* ---------- Ist gerade frei? '' = ja · 'hand' = gleich wieder · 'probe' = erst, wenn du es sagst ---------- */
   ['pointerdown', 'pointermove', 'click', 'wheel', 'keydown', 'input', 'touchmove', 'scroll'].forEach(n => ICH.addEventListener(n, e => { if (n !== 'pointermove' || e.buttons) { tasten = performance.now(); if (n !== 'scroll') BUEHNE.beruehrt = Date.now(); } }, { capture: true, passive: true }));
   const probe = () => S.modus === 2 || AN.zahl() + AN.geldZahl() > 0 || S.live || S.tour || S.bezug || S.auto || (typeof AUTO !== 'undefined' && AUTO.st && AUTO.st.lauf > 0) || Object.values(S.ein || {}).some(e => Object.keys(e).length) || (typeof EINST !== 'undefined' && EINST.P && (Object.keys(EINST.P.w).length || Object.keys(EINST.P.ausf).length || EINST.P.fest.length));

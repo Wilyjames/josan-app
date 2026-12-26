@@ -21,6 +21,8 @@ const ok = await probe('test-65-schilder', null, async T => {
   await js(() => { act('profil:gf'); act('modus:0'); S.haus = ''; malen({ alles: true }); });
   const f = await js(() => { const l = Object.values(O).filter(o => o.id.startsWith('prof.')); return { n: new Set(l.map(o => o.f.toLowerCase())).size, von: l.length, licht: document.querySelectorAll('#boden .hlicht').length, falsch: [...document.querySelectorAll('#schilder button.s.nm')].filter(e => { const c = document.createElement('i'); c.style.color = O[e.dataset.ort].f; document.body.append(c); const soll = getComputedStyle(c).color; c.remove(); const q = getComputedStyle(e.querySelector('.ico,.nr')); return q.color !== soll && q.backgroundColor !== soll && !/^g\d$/.test(e.dataset.ort); }).map(e => e.dataset.ort) }; });
   pruefe('Jedes Profil hat seine eigene Farbe, am Haus und am Schild dieselbe', f.n === f.von && f.licht === f.von && !f.falsch.length, JSON.stringify(f));
+  const h = await js(() => { const b = [...document.querySelectorAll('#schilder button.s[data-ort^="prof."]')].pop(), k = b.dataset.ort; b.focus(); malen({ alles: true }); return [k, document.activeElement.dataset.ort || document.activeElement.tagName]; });
+  pruefe('Wer mit der Tastatur auf einem Haus steht, bleibt dort, wenn die Karte neu malt', h[0] === h[1], h.join(' → ')); await js(() => document.activeElement.blur());
   if (T.klein) { await js(() => { act('plus'); act('plus'); }); await p.waitForTimeout(900); const z = await fertig(T); await T.bild('stadt-nah'); pruefe('Telefon, herangeholt: jedes Haus im Bild hat seinen Namen', !z.ohne.length, z.ohne.join(' ')); }
 });
 process.exit(ok ? 0 : 1);

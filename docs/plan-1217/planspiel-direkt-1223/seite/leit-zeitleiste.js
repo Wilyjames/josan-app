@@ -4,7 +4,7 @@
    Der Rückblick bleibt, wie er ist: „Letzte 5 Stunden“ steht im Film darunter (film-szene.js). */
 const LEITZL = window.LEITZL = (() => {
   if (!LEIT.an || typeof KERN.zeitleiste !== 'function') return { an: false };
-  const L = x => (Array.isArray(x) ? x : []), rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), J = () => ZUSATZ.kern.jetzt; TEL = matchMedia('(max-width:950px)'); let el = null, Z = null, war = '', br = 0;
+  const L = x => (Array.isArray(x) ? x : []), rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), J = () => ZUSATZ.kern.jetzt, TEL = matchMedia('(max-width:950px)'); let el = null, Z = null, war = '', br = 0;
   /* wie der Überblick: Mitarbeiter und Sakra sehen den Betrieb nicht, also auch diese Leiste nicht */
   const hier = () => S.modus === 0 && !S.live && !S.tour && !S.bezug && !S.haus && !S.einst && !['mi', 'sa'].includes(S.profil) && !(typeof WOCHE !== 'undefined' && WOCHE.an());
   const eigen = () => (HAUSVON[oid(S.profil)] || [])[0] || '';
