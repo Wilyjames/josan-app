@@ -1,0 +1,16 @@
+### unterwegs · gutes Netz : {"status:unterwegs":1,"anwesen:unterwegs":1}
+     {"dialog":"","worte":[]}
+gut  zustumm  21 s
+### vorort · gutes Netz : {"status:vorort":1,"anwesen:vorort":1}
+     {"dialog":"","worte":[]}
+gut  zustumm  21 s
+### feierabend · gutes Netz : {"status:vorort":1,"status:feierabend":1,"anwesen:feierabend":1}
+     {"dialog":"","worte":[]}
+gut  zustumm  21 s
+### checkin · gutes Netz : {"status:vorort":1,"checkins":1}
+     {"dialog":null,"worte":["Vor Ort seit 11:26 · verspätet","Aus deinem echten Plan","✓ Check-in gespeichert — du bist vor Ort"]}
+ROT  zustumm  status:vorort 1 → 0
+### unfall · gutes Netz : {"notifications":5,"event_idempotenz":1,"event_log":1,"event_log_2026_12":1,"arbeitsunfaelle":1}
+     {"dialog":"Arbeitsunfall melden an Verwaltung und Einsatzleitung · Verbandbuch Arbeitsunfall gemeldet","worte":[]}
+gut  zustumm  23 s
+ROT : 1 von 10

@@ -1,0 +1,30 @@
+### unterwegs · gutes Netz : {"status:unterwegs":1,"anwesen:unterwegs":1}
+     {"dialog":"","worte":[]}
+gut  weg      24 s
+gut  stumm    42 s
+gut  spaet    43 s · zweites Drücken : gedrückt
+gut  verloren 19 s
+gut  zu       18 s
+gut  zuspaet  18 s
+gut  zustumm  21 s
+### vorort · gutes Netz : {"status:vorort":1,"anwesen:vorort":1}
+     {"dialog":"","worte":[]}
+gut  weg      24 s
+gut  stumm    42 s
+gut  spaet    43 s · zweites Drücken : gedrückt
+gut  verloren 19 s
+gut  zu       18 s
+gut  zuspaet  18 s
+gut  zustumm  21 s
+### feierabend · gutes Netz : {"status:vorort":1,"status:feierabend":1,"anwesen:feierabend":1}
+     {"dialog":"","worte":[]}
+gut  weg      21 s
+gut  stumm    42 s
+gut  spaet    43 s · zweites Drücken : gedrückt
+gut  verloren 19 s
+gut  zu       18 s
+gut  zuspaet  18 s
+gut  zustumm  21 s
+### checkin · gutes Netz : {"status:vorort":1,"checkins":1}
+     {"dialog":null,"worte":["Vor Ort seit 11:50 · verspätet","Aus deinem echten Plan","✓ Check-in gespeichert — du bist vor Ort"]}
+ROT  weg      ARRÊT page.evaluate: Target page, context or browser has been closed

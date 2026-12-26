@@ -1,0 +1,10 @@
+### beleg · gutes Netz : {"file:*":1,"state:fuelreq":2,"app_state_datei_kopf":1}
+     {"dialog":null,"worte":["NEUE BENACHRICHTIGUNG Tankbeleg-Differenz: -10,00 € ✕","Beleg gesendet — Differenz -10,00 € wird deinem Konto belastet"]}
+gut  weg      23 s · pageerror: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'http://bank.staging.localhost:33977/ocr/worker.min.js' failed to load.
+gut  stumm    45 s · pageerror: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'http://bank.staging.localhost:33977/ocr/worker.min.js' failed to load. | pageerror: Failed to fetch
+gut  spaet    73 s · zweites Drücken : ging nicht · pageerror: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'http://bank.staging.localhost:33977/ocr/worker.min.js' failed to load.
+gut  verloren 21 s · pageerror: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'http://bank.staging.localhost:33977/ocr/worker.min.js' failed to load.
+gut  zu       21 s · pageerror: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'http://bank.staging.localhost:33977/ocr/worker.min.js' failed to load.
+gut  zuspaet  20 s · pageerror: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'http://bank.staging.localhost:33977/ocr/worker.min.js' failed to load.
+gut  zustumm  23 s · pageerror: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'http://bank.staging.localhost:33977/ocr/worker.min.js' failed to load.
+GRÜN : 0 von 8

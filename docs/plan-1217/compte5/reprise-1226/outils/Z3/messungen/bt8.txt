@@ -1,0 +1,10 @@
+### bautagebuch · gutes Netz : {"bautagebuch_eintraege":1}
+     {"dialog":"Bautagebuch Musterstadt Gbf · 21.12.2026 Bautagebuch gespeichert Fertig","worte":["Bautagebuch gespeichert"]}
+gut  weg      27 s
+gut  stumm    42 s
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+GRÜN : 0 von 8

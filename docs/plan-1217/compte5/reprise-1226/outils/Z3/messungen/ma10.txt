@@ -1,0 +1,19 @@
+### bautagebuch · gutes Netz : {"bautagebuch_eintraege":1}
+     {"dialog":"Bautagebuch Musterstadt Gbf · 21.12.2026 Bautagebuch gespeichert Fertig","worte":["Bautagebuch gespeichert"]}
+gut  weg      28 s
+gut  stumm    46 s
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       22 s
+gut  zuspaet  21 s
+ROT  zustumm  bautagebuch_eintraege 1 → 0
+### istzeit · gutes Netz : {"state:ist":2}
+     {"dialog":"","worte":["Ist-Zeit gespeichert — Einsatzleitung prüft"]}
+gut  weg      21 s
+gut  stumm    39 s · pageerror: Failed to fetch
+gut  spaet    43 s · zweites Drücken : gedrückt
+gut  verloren 19 s
+gut  zu       18 s
+gut  zuspaet  18 s
+gut  zustumm  21 s
+ROT : 1 von 16

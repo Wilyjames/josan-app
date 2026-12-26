@@ -1,0 +1,12 @@
+### gespraech · gutes Netz : {"state:antraege":1,"antraege_kv_eintraege":1,"app_state_datei_segmente":1,"app_state_datei_segment":1}
+     {"dialog":null,"worte":["Antrag gesendet"]}
+gut  weg      24 s
+gut  stumm    42 s · pageerror: Failed to fetch
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       22 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### sakra · gutes Netz : {}
+     {"dialog":null,"worte":["Senden fehlgeschlagen. Bitte erneut versuchen."]}
+ROT : 1 von 9

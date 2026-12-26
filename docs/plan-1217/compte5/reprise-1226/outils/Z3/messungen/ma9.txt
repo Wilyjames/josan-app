@@ -1,0 +1,37 @@
+### adresse · gutes Netz : {"app:stammdaten":1}
+     {"dialog":null,"worte":["Startpunkt aktualisiert — Stammdaten angepasst ✓","Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr."]}
+gut  weg      24 s
+gut  stumm    64 s
+gut  spaet    46 s · zweites Drücken : gedrückt
+gut  verloren 21 s
+gut  zu       21 s
+gut  zuspaet  20 s
+gut  zustumm  23 s
+### tankgeld · gutes Netz : {"state:fuelreq":1}
+     {"dialog":null,"worte":["Anfrage gesendet — die Disposition prüft","KA-34 wartet auf die Prüfung. Tippe auf eine Zahl für die Details."]}
+gut  weg      23 s
+gut  stumm    71 s
+gut  spaet    45 s · zweites Drücken : gedrückt
+gut  verloren 21 s
+gut  zu       20 s
+gut  zuspaet  20 s
+gut  zustumm  23 s
+### matzurueck · gutes Netz : {"state:material":3,"event_log":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["✓ Rückgabe zur Prüfung eingereicht · 10"]}
+ROT  weg      ARRÊT locator.tap: Timeout 5000ms exceeded.
+ROT  stumm    ARRÊT locator.tap: Timeout 5000ms exceeded.
+ROT  spaet    ARRÊT locator.tap: Timeout 5000ms exceeded.
+ROT  verloren ARRÊT locator.tap: Timeout 5000ms exceeded.
+ROT  zu       ARRÊT locator.tap: Timeout 5000ms exceeded.
+ROT  zuspaet  ARRÊT locator.tap: Timeout 5000ms exceeded.
+ROT  zustumm  ARRÊT locator.tap: Timeout 5000ms exceeded.
+### problem · gutes Netz : {"state:msgs":1,"notifications":1,"chat_kv_nachrichten":1}
+     {"dialog":"","worte":["Problem gemeldet — Einsatzleitung & Cockpit sind informiert"]}
+gut  weg      24 s
+gut  stumm    64 s
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  25 s
+gut  zustumm  24 s
+ROT : 7 von 32

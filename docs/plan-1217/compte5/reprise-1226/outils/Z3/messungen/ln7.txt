@@ -1,0 +1,10 @@
+### lnablehnen · gutes Netz : {"state:ln":1,"state:koordination":1,"notifications":2,"event_log":1,"event_log_2026_12":1,"ln_kv_nachweise":1,"koordination_kv_eintraege":1,"app_state_datei_segmente":1,"app_state_datei_segment":1}
+     {"dialog":null,"worte":["529 Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist. 13.07-19.07.26 · 20.07-26.07.26 · 27.07-0","Abgelehnt — Sakra informiert, bitte korrigieren","Rücklauf erwartet bis 26.12."]}
+gut  weg      23 s
+gut  stumm    45 s
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 21 s
+gut  zu       21 s
+gut  zuspaet  20 s
+gut  zustumm  24 s
+GRÜN : 0 von 8
