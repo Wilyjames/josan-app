@@ -33,3 +33,26 @@ Fichiers : `supabase/functions/wily-hoeren/index.ts`, `src/lib/stimme/fernSatz12
 Aucune valeur à régler.
 
 **Empfehlung: an (Wort des Chefs, 25.12. 18:41)**
+
+**26.12., même clé : bruit de chantier et téléphone neuf.** Tant que le modèle n'est pas encore sur le téléphone, le son seul dit quand la phrase est finie ; dans un bruit continu, cela ne marchait pas (Wily attendait la fin du bruit ou 30 s, ou coupait trop tôt). Maintenant, si rien n'est calme pendant 1,5 s, le serveur écoute en route à partir de 3 s ; s'il rend deux fois le même texte, la phrase est finie (6 envois au plus). Personne ne parle : « Ich habe nichts gehört » après 9 s environ. Le son envoyé en route est le même que celui qui partait déjà à la fin ; aucun nom ne sort.
+**Texte à moitié compris** (`kernFern`) : s'il sonne presque comme une phrase courante des Mitarbeiter, deux boutons au lieu d'une carte « Nachricht an das Büro » avec un texte faux. Le montant ou les minutes viennent du serveur, jamais de la liste.
+
+**26.12., deuxième lot, même clé : accent français dans le bruit, et jamais un texte faux au bureau.** (Fonction serveur à reposer ; aucune migration.)
+
+- **L'aide envoyée au modèle** contient maintenant aussi 14 phrases courtes du chantier (« Ich bin krank », « Ich habe getankt », « Ich will den Tankbeleg hochladen »…). Aucun nom, comme avant.
+- **La confiance du modèle** (`guete`) revient avec le texte. Sous −1, c'est deviné : le texte est jeté (sur 98 phrases justes, aucune perdue). La même phrase trois fois de suite est jetée aussi.
+- **« Ich habe gehört: „…“ Stimmt das? »** (`stimmtDas1226.js`), App der Mitarbeiter : seulement si l'écoute est peu sûre ET que personne n'a compris la phrase, donc juste avant une carte « Nachricht » avec ce texte. « Ja, stimmt » ou « Nein, noch einmal » (le micro se rouvre). Krank, Urlaub, Tanken, Unfall : pas de question en plus.
+- **Dans le bruit, l'appareil ne décide plus seul** quand il n'est que presque sûr : le serveur parle aussi.
+- **La liste courte passe de 86 à 231 phrases**, App der Mitarbeiter seulement (`kernSatz1226.js`). Les nouvelles ne servent que si rien d'autre ne va, et seulement comme phrase entière.
+
+Mesuré dans l'app construite, voix artificielles, serveur simulé avec le même modèle :
+
+| | avant | maintenant |
+|---|---|---|
+| 24 phrases du chantier, bruit, accents français et polonais, téléphone prêt (48) | 30 justes | 38 justes |
+| les mêmes, téléphone neuf, serveur seul (48) | 18 justes, 9 fausses | 31 justes, 1 fausse |
+| 24 phrases neuves, 7 voix avec accent (168) | 89 justes, 8 fausses | 86 justes, 4 fausses |
+| dont cartes « Nachricht » avec un texte faux | 3 | 0 |
+| 60 questions du bureau, texte du serveur | 40 justes | 39 justes |
+
+Les phrases neuves ne sont donc pas mieux comprises, seulement moins mal transmises. Accent arabe fort (voix « w ») : 3 sur 24, encore faible. Pas prouvé : une vraie voix, le vrai Cloudflare.

@@ -1977,7 +1977,7 @@ function FahrtenTab({ kopf = null, fp, mitarbeiter, data, drole = "" }) { useIns
                 sur sa ligne avec son etiquette. */}
             {fahrten.length > 0 && (
               <div className="table-scroll">
-                <table className={"tbl" + karten(fahrten.length, 5, true)}>
+                <table className={"tbl" + karten(fahrten.length, 2, true)}>
                   <thead><tr><th>{tt("Datum")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Strecke / Zweck")}</th><th className="r">{tt("km")}</th><th className="r">{tt("Betrag")}</th><th>{tt("Quelle")}</th></tr></thead>
                   <tbody>
                     {fahrten.map((fa) => (

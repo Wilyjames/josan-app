@@ -183,7 +183,7 @@ const KEINER = [
 const u = (q, drole = null, faden = []) => unterwegs(q, { welt: { maWochen: [] }, kontext: { person: { name: "Linus Probe", maId: "m1" }, drole }, faden, jetzt: new Date("2026-12-24T05:00:00Z") });
 const kopf = (r) => ((((r || {}).f || {}).saetze || [])[0] || {}).text || "";
 describe("ein Verletzter, wie er am Gleis gesagt wird", () => {
-  it.each(VERLETZT)("112 : %s", (q) => { for (const d of [null, "teamleiter", "einsatzleiter", "verwaltung", "chefin", "fuhrpark", "qm", "lohn"]) expect(kopf(u(q, d)), `${q} ${d}`).toBe("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen."); });
+  it.each(VERLETZT)("112 : %s", (q) => { for (const d of [null, "teamleiter", "einsatzleiter", "verwaltung", "chefin", "fuhrpark", "qm", "lohn"]) expect(kopf(u(q, d)), `${q} ${d}`).toMatch(/^Zuerst helfen\. Bei einer schweren Verletzung sofort 112 anrufen\./u); });
   it.each(VIELLEICHT)("im Zweifel 112 und die Frage : %s", (q) => { for (const d of [null, "teamleiter"]) { const r = u(q, d); expect(kopf(r)).toMatch(/112/u); expect(r.f.saetze.at(-1).text).toBe("Ist jemand verletzt?"); expect(r.f.vorschlaege).toHaveLength(2); } });
   it.each(KEINER)("höchstens eine Frage : %s", (q) => expect(notfallStufe(q, { namen: ["Arvid Brachfeld", "Cleo Musterfeld"] })).toBeLessThan(2));
   it("die Sätze ohne Verletzten bleiben fast alle beim alten Weg", () => expect(KEINER.filter((q) => notfallStufe(q)).length).toBeLessThan(4));

@@ -387,7 +387,7 @@
    },
    {
     "lot": "anschlaege1",
-    "text": "Seuls automatismes réels du lot : rejeu hors ligne du Bautagebuch (src/modules/bautagebuch/repository.js:129-129), fermeture de l'Anforderung à la quittance (src/modules/anschlaege/hooks.js:205), archivage du mois au Monatsabschluss (src/modules/abschluss/repository.js:290) — aucun ne lit un niveau."
+    "text": "Seuls automatismes réels du lot : rejeu hors ligne du Bautagebuch (src/modules/bautagebuch/repository.js:130-130), fermeture de l'Anforderung à la quittance (src/modules/anschlaege/hooks.js:205), archivage du mois au Monatsabschluss (src/modules/abschluss/repository.js:290) — aucun ne lit un niveau."
    },
    {
     "lot": "anschlaege1",

@@ -2,7 +2,7 @@
 //  Der Server schreibt nach dem Klang und kennt weder die Namen noch die Sätze dieses Hauses (« Wo ist er nur heute » für « Wo ist Enno heute ») ; das kleine Ohr des Geräts kennt sie, irrt aber bei freien Sätzen.
 //  Die Namen verlassen das Gerät nicht : gerichtet wird hier, NACH dem Text. Ist es nicht entschieden, stehen beide Lesarten zum Antippen. Rein, ohne Netz, ohne Speicher.
 import { klangVon, klangWeit } from "./ohrSuche1225.js";
-import { istKern, KERN_GANZ, kernNah } from "./kernSatz1226.js";
+import { kernFuer, mitZahl } from "./kernSatz1226.js";
 import { zahlGesagt } from "./ohrHaus1225.js";
 
 export const GRENZE = Object.freeze({ geraet: 0.42, nahe: 0.3, fern: 0.45, weit: 0.62, gleich: 0.15, haus: 0.2, vor: 0.05, frage: 0.36, name: 0.3 });
@@ -18,6 +18,7 @@ export const haengt = (t) => /(\b\S+(?: \S+){0,3})(?: \1){2,}(?: |$)/.test(klein
 const ohneZahl = (w) => { const o = w.filter((x) => !/^(null|eins?|zwei|zwo|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|punkte?|uhr|\S*(zehn|zig|ßig|hundert))$/.test(x)); return o.length ? o : w; };
 /** `haus` : ohrHaus(namen) ; `kennt(wort)` : gibt es das Wort (Wörterbuch des Geräts) ? Ohne Wörterbuch gilt jedes Wort. */
 export function fernBauen(haus, namen = {}, kennt = null) {
+  const kurz86 = kernFuer(false), { ganz: KERN_GANZ, kernNah } = kernFuer(!(namen.personen || []).length), { istKern } = kurz86, kernFern = (t) => kurz86.kernFern(t) || (KERN_GANZ === kurz86.ganz ? null : kernFuer(true).kernFern(t, 0.2));   // ohne Namen : die App der Mitarbeiter, mit der langen Liste ; fragen darf sie nur, was fast gleich klingt
   const art = new Map(haus.klassen), rufe = [], W = (x) => klein(String(x).replace(/\([^)]*\)/g, " ")).split(" ").filter(Boolean);
   for (const p of namen.personen || []) { const w = W(p); if (w.length) { rufe.push({ art: "{P}", w }); if (w.length > 1) rufe.push({ art: "{P}", w: [w[0]] }, { art: "{P}", w: w.slice(1) }); } }
   for (const o of [...(namen.baustellen || namen.orte || []), ...(namen.haeuser || [])]) { const w = W(o); if (w.length) { rufe.push({ art: "{O}", w }); if (w.length > 1 && w[0].length > 3) rufe.push({ art: "{O}", w: [w[0]] }); } }
@@ -46,23 +47,31 @@ export function fernBauen(haus, namen = {}, kennt = null) {
   const wert = (w) => { const h = hier(w); return h || (w.every(gibtEs) ? 0 : -1); };
   /** → { art: "gut" | "frage" | "schlecht" | "leer", text | meinst } ; `server` : der Text des Servers, unverändert ; `vomGeraet` : der des Geräts, unverändert. `V` : { text, gleich } oder null. */
   function zusammen(T, V, G = GRENZE) {
+    const u = richten(T, V, G); if (u.art !== "gut" || u.vomGeraet) return u;   // `unsicher` : ein freier Satz, den kein Satz dieses Hauses und kein zweites Ohr bestätigt (assistent/voll1224/stimmtDas1226.js)
+    const w = klein(u.text).split(" ").filter(Boolean); return hier(w) > 0 || (V && V.text && weit(klang(w), klang(klein(V.text).split(" "))) <= G.gleich) ? u : { ...u, unsicher: true };
+  }
+  function richten(T, V, G) {
     const t = (haengt(T) ? "" : klein(T)).split(" ").filter(Boolean), zwei = V && V.gleich && V.gleich.meinst ? V.gleich.meinst : null, v = V && V.text ? klein(V.text).split(" ").filter(Boolean) : [], kt = klang(t), kv = klang(v), seins = () => ({ art: "gut", text: T, server: true }), meins = () => ({ art: "gut", text: V.text, vomGeraet: true });
     if (!t.length) return zwei ? { art: "frage", meinst: zwei } : v.length && wert(v) >= 0 && (V.haus || hier(v)) ? meins() : { art: T ? "schlecht" : v.length ? "schlecht" : "leer" }; if (t.join("") === v.join("")) return seins();
     const wT = wert(t), wV = v.length ? (V.haus && !zwei ? 2 : wert(v)) : -2, d = v.length ? weit(klang(ohneZahl(t)), klang(ohneZahl(v))) : 0, nT = stellen(t).filter((x) => x.art[0] === "{"), nV = stellen(v).filter((x) => x.art[0] === "{");
     if (zwei && V.gleich.kern) {   // ein kurzer Satz, halb verstanden (kernSatz1226.js) : der Server darf wählen ; einen anderen Satz nur, wenn beide Ohren ihn frei so hörten
-      const f = klang(klein(V.frei).split(" ")), z = zwei.map((x) => ({ x, d: weit(kt, klang(klein(x).split(" "))) })).sort((a, b) => a.d - b.d); if (z[0].d <= 0.12 && z[1].d - z[0].d >= G.vor) return { art: "gut", text: klein(z[0].x) };
-      const kurz = kernNah(T); if (kurz) return { art: "gut", text: kurz }; return wT >= 0 && weit(kt, f) <= 0.2 ? seins() : { art: "frage", meinst: zwei, schlecht: true };
+      const f = klang(klein(V.frei).split(" ")), m = [...new Set(zwei.map((y) => mitZahl(y, T)))], z = m.map((x) => ({ x, d: weit(kt, klang(klein(x).split(" "))) })).sort((a, b) => a.d - b.d); if (z[0].d <= 0.12 && (z.length < 2 || z[1].d - z[0].d >= G.vor)) return { art: "gut", text: klein(z[0].x) };
+      const kurz = kernNah(T); if (kurz) return { art: "gut", text: kurz }; return wT >= 0 && weit(kt, f) <= 0.2 ? seins() : m.length < 2 ? { art: "frage", meinst: [m[0], T], gehoert: true, schlecht: true } : { art: "frage", meinst: m, schlecht: true };
     }
     if (zwei) {   // das Gerät schwankt zwischen zwei Sätzen : der Server entscheidet, wenn er deutlich näher an einem liegt
       const z = zwei.map((x) => ({ x, w: klein(x).split(" ") })).map((x) => ({ ...x, d: weit(kt, klang(x.w)), h: hier(x.w) })).sort((a, b) => a.d - b.d);
       if (wT === 2) return seins(); if (z[0].d <= G.geraet && z[1].d - z[0].d >= G.vor && z[0].h) return { art: "gut", text: z[0].w.join(" ") }; if (z[0].d <= G.weit) return { art: "frage", meinst: z.map((x) => x.w.join(" ")) };
+    } else if (V && V.anderer) {   // das Gerät war im Lärm nur recht sicher : ein ganzer Satz vom Server gilt, sonst müssen beide ähnlich klingen ; nie allein nach dem Gerät
+      return wT === 2 ? seins() : d <= G.nahe ? meins() : { art: "frage", meinst: [v.join(" "), wT >= 0 ? T : klein(V.anderer)], ...(wT >= 0 ? { gehoert: true } : {}), schlecht: true };
     } else if (wV > 0) {   // ein Satz dieses Hauses : er gilt, außer der Server hat ebenso klar einen anderen gehört
       if (wT < 1 || (wT === 1 && wV === 2 && d <= G.geraet) || (nV.length > nT.length && d <= G.geraet)) return d <= G.weit || wT < 0 ? meins() : { art: "frage", meinst: [v.join(" "), T], gehoert: true };
       return d <= G.gleich || nT.length >= nV.length ? seins() : { art: "frage", meinst: [v.join(" "), T], gehoert: true };
     }
     if (wT < 0 && wV === 0 && d <= 0.05 && t.length < 9) return meins();   // gleicher Klang, aber nur das Gerät schreibt echte Wörter (« Frey », « frei »)
     //  Das Gerät hat keinen Satz des Hauses : der Server führt ; nur Namen, und was hier sicher so gesagt wird, wird gerichtet.
-    if (wT === 2) return seins(); const kurz = kernNah(T); if (kurz) return { art: "gut", text: kurz }; const w = t.slice(); let neu = false;
+    if (wT === 2) return seins(); const kurz = kernNah(T); if (kurz) return { art: "gut", text: kurz };
+    const nahe = wT < 1 && !(v.length && weit(kt, kv) <= 0.12) ? kernFern(T) : null; if (nahe) return klein(nahe) === t.join(" ") ? seins() : { art: "frage", meinst: [nahe, T], gehoert: true, schlecht: true };   // ein kurzer Satz der Mitarbeiter, halb verhört : fragen statt Unsinn verschicken
+    const w = t.slice(); let neu = false;
     for (const x of namenIn(t)) { const alt = w.slice(x.i, x.i + x.n); if (alt.includes(null) || alt.every((y) => art.has(y)) || (x.d > 0.12 && t.slice(x.i, x.i + x.n).every(gibtEs) && !v.some((y) => art.has(y)))) continue; for (let i = x.i; i < x.i + x.n; i++) w[i] = null; w[x.i] = x.r.w.join(" "); neu = true; }
     const rein = neu ? w.filter((x) => x != null).join(" ") : null, mit = () => (rein ? { art: "gut", text: rein } : seins()); if (wT === 1 || (rein && hier(rein.split(" ")))) return mit();
     const rufen = [...nV.map((x) => ({ art: x.art, w: x.w })), ...namenIn(t).slice(0, 4).map((x) => x.r)], nah = naechste(kt, rufen, G.frage), erst = nah[0], zweit = nah.find((x) => x !== erst && x.w.join(" ") !== erst.w.join(" "));

@@ -966,7 +966,7 @@
      "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:116",
+   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:121",
    "bouton": "Ja, ausführen",
    "declencheur": "clic",
    "suivants": [
@@ -1010,7 +1010,7 @@
      "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:138",
+   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:144",
    "bouton": "Ja, rückgängig machen",
    "declencheur": "clic",
    "suivants": [],
@@ -6879,6 +6879,7 @@
    "titre_de": "Plan an alle Eingeplanten senden",
    "appels": [
     "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:151",
+    "src/modules/bestaetigung/zusagenUmzug1226.js:45",
     "src/modules/einsatzsteuerung/planSenden.js:914",
     "src/modules/einsatzsteuerung/planSenden.js:916",
     "src/modules/einsatzsteuerung/planSenden.js:928",
@@ -12902,7 +12903,7 @@
    "id": "koordination.entscheidungUebernehmen",
    "titre_de": "Entscheidung übernehmen (Aufgabe zum Fakt)",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:591",
     "src/modules/koordination/components/GfCockpit.jsx:1240",
     "src/modules/koordination/hooks.js:89",
     "src/modules/koordination/repository.js:397"
@@ -12932,7 +12933,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
+     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:610",
      "quoi": "entscheidung_uebernommen (logEreignis à l'écran)",
      "devrait": false
     },
@@ -12949,8 +12950,8 @@
    "id": "koordination.entscheidungDelegieren",
    "titre_de": "Entscheidung an eine Abteilung delegieren (mit Gesprächsfaden)",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:624",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:591",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:625",
     "src/modules/koordination/components/GfCockpit.jsx:1240",
     "src/modules/koordination/components/GfCockpit.jsx:1241",
     "src/modules/koordination/hooks.js:89",
@@ -12998,7 +12999,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
+     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:610",
      "quoi": "entscheidung_delegiert",
      "devrait": false
     }
@@ -13009,7 +13010,7 @@
    "id": "koordination.entscheidungSchliessen",
    "titre_de": "Fakt mit Grund schließen",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:655",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:656",
     "src/modules/koordination/components/GfCockpit.jsx:1240",
     "src/modules/koordination/hooks.js:131",
     "src/modules/koordination/repository.js:1789"
@@ -26469,7 +26470,7 @@
   },
   {
    "lot": "mab3",
-   "text": "src/modules/maTeamB2/maGruppeAnsicht.js:17 — darfSchreiben exige g.verwalter : un MA simple membre d'un groupe Allgemein/Projekt ne voit jamais la saisie, alors que useMaGruppe.js:46-48 annonce le rétablissement de l'écriture du MA dans ces groupes et que sendenGeste (useMaGruppe.js:53) ne vérifie que l'Unterweisung — UI et geste incohérents."
+   "text": "src/modules/maTeamB2/maGruppeAnsicht.js:18 — darfSchreiben exige g.verwalter : un MA simple membre d'un groupe Allgemein/Projekt ne voit jamais la saisie, alors que useMaGruppe.js:46-48 annonce le rétablissement de l'écriture du MA dans ces groupes et que sendenGeste (useMaGruppe.js:53) ne vérifie que l'Unterweisung — UI et geste incohérents."
   },
   {
    "lot": "mab3",

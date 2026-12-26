@@ -1150,7 +1150,7 @@
     "src/modules/chat/components/MaChatSchichten.jsx:585",
     "src/modules/chat/components/MaChatSchichten.jsx:591",
     "src/modules/chat/sprache/repository.js:11",
-    "src/modules/chat/sprache/repository.js:33",
+    "src/modules/chat/sprache/repository.js:40",
     "src/modules/chat/components/ChatSprache.jsx:100"
    ],
    "ecrit": [
@@ -1462,7 +1462,7 @@
     "src/modules/chat/components/MaChatSchichten.jsx:472",
     "src/modules/chat/components/MaChatSchichten.jsx:485",
     "src/modules/chat/components/MaChatSchichten.jsx:489",
-    "src/modules/chat/sprache/repository.js:45",
+    "src/modules/chat/sprache/repository.js:50",
     "src/modules/chat/hooks.js:62",
     "src/modules/chat/repository.js:547",
     "src/modules/chat/repository.js:837",
@@ -1739,8 +1739,8 @@
    "id": "chat.alleSenden",
    "titre_de": "Nachricht an „Alle Mitarbeiter“ senden",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:101",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:207",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:105",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:211",
     "src/modules/chat/alleKanal.js:65",
     "src/modules/chat/teamRechte.js:43",
     "src/modules/chat/teamRechte.js:65",
@@ -1773,9 +1773,9 @@
    "id": "chat.alleGratulieren",
    "titre_de": "Geburtstagsglückwunsch in „Alle“ senden",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:128",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:132",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:132",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
     "src/modules/chat/components/GeburtstagKarte.jsx:25",
     "src/modules/chat/teamRechte.js:65"
    ],
@@ -1822,8 +1822,8 @@
    "id": "chat.alleZurueckziehen",
    "titre_de": "Eigene „Alle“-Nachricht zurückziehen",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:141",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:160",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:145",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:164",
     "src/modules/chat/teamRechte.js:71"
    ],
    "ecrit": [
@@ -1832,7 +1832,7 @@
      "cible": "team_alle_zurueckziehen"
     }
    ],
-   "ecran": "AlleMitarbeiterKanal › Bulle (src/modules/chat/components/AlleMitarbeiterKanal.jsx:159)",
+   "ecran": "AlleMitarbeiterKanal › Bulle (src/modules/chat/components/AlleMitarbeiterKanal.jsx:163)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre) ; auteur seul (n.mein, l.154)"
@@ -2370,7 +2370,7 @@
    "id": "chat.faktFadenSenden",
    "titre_de": "Im Faden eines delegierten Fakts schreiben",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:622",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:623",
     "src/modules/chat/repository.js:1185",
     "src/modules/chat/repository.js:1187",
     "src/modules/chat/repository.js:1192"
@@ -2381,7 +2381,7 @@
      "cible": "chat:konv:f_<fait>__<profilA>__<profilB>"
     }
    ],
-   "ecran": "Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:622)",
+   "ecran": "Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:623)",
    "declencheur": "clic",
    "profil": "qm",
    "droit": "src/modules/chat/faktFaden.js:89 (darfFaktFadenSchreiben : les deux profils du fil seulement) ; porte src/modules/chat/repository.js:1186"
@@ -3235,7 +3235,7 @@
       "daten": "fil Alle et compteurs src/modules/chat/alleKanal.js:28",
       "schwelle": "jamais un message au nom d'une personne",
       "sichtbar": "message dans le fil",
-      "zurueck": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:141 (zurückziehen)"
+      "zurueck": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:145 (zurückziehen)"
      },
      "stufen": {
       "1": "aucun",
@@ -3247,7 +3247,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      },
@@ -3687,7 +3687,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Délégation d'un fait depuis Entscheidungsfeld (koordination)",
-    "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:622"
+    "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:623"
    },
    "erkennung": {
     "heute": "src/modules/chat/repository.js:1192 (cloche au profil d'en face)",
@@ -4398,28 +4398,28 @@
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.alleKanal",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.alleKanal",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.alleKanal",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.alleModeration",

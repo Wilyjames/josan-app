@@ -61,6 +61,7 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   nachrichtAendern1226: { porte: "nachrichtAendern1226Zurueck", text: "Den alten Text der Nachricht wieder setzen" },
   chatMerken1226: { porte: "chatMerken1226Zurueck", text: "Den Chat wieder wie vorher stellen" },
   nachrichtHeften1226: { porte: "nachrichtHeften1226Zurueck", text: "Die Nachricht wieder wie vorher stellen" },
+  teamSchreiben1226: { porte: "teamSchreiben1226Zurueck", text: "Die Nachricht zurückziehen" },
   chatDatei1226: { porte: "chatDatei1226Zurueck", text: "Die gesendete Datei zurückziehen" },
   meinStatus1225: { porte: "meinStatus1225Zurueck", text: "Deinen alten Status wieder setzen" },
   aufgabeStand: { porte: "aufgabeStandZurueck", text: "Die Aufgabe wieder auf ihren alten Stand setzen" },

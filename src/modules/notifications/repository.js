@@ -35,7 +35,7 @@ import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, ist
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js"; import { eskalationZeile } from "./eskalationKlartext.js";   // JUMEAU-2 24.12 : le métier par son nom
 import { wochenEintrag } from "../../lib/wochenEintrag.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2 (HF 19.11 : maId d'abord sous A22, le nom sinon — wKey)
-import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt, mitStatus, enthaelt as warteschlangeEnthaelt, gesteMerken, gestenLesen, gesteErledigt, gestenRueckzugVergessen } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
+import { vorabAnbringen, VORGEMERKT, ERFUNDENE_ID } from "./vorabDepot1226.js"; import { schalterWertGemerkt } from "../../lib/schalterKarte.js"; import { vorabMerken, vorabWeg } from "./warteschlange.js"; import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt, mitStatus, enthaelt as warteschlangeEnthaelt, gesteMerken, gestenLesen, gesteErledigt, gestenRueckzugVergessen } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
 
 /** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
  *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
@@ -48,7 +48,7 @@ export function glockenNachholen({ sofort = false } = {}) {
     const uid = await eigeneId();
     if (!uid) return null;
     const supabase = await sb();
-    const r = await warteschlangeAbspielen({ uid, senden: (liste, e) => (e && e.karte ? nachDerKarteSenden(supabase, liste) : supabase.rpc("glocke_senden", { p_liste: liste })) }); const rz = await rueckzugAbspielen({ uid, ruecknehmen: (ids) => supabase.rpc("glocke_zurueckziehen", { p_ids: ids }) }); const gn = await gestenNachspielen(uid); nachholTakt(r.offen + rz.offen > 0);
+    const r = await warteschlangeAbspielen({ uid, senden: (liste, e) => (e && e.vorab ? vorabNachspielen(liste) : e && e.karte ? nachDerKarteSenden(supabase, liste) : supabase.rpc("glocke_senden", { p_liste: liste })) }); const rz = await rueckzugAbspielen({ uid, ruecknehmen: (ids) => supabase.rpc("glocke_zurueckziehen", { p_ids: ids }) }); const gn = await gestenNachspielen(uid); nachholTakt(r.offen + rz.offen > 0);
     if (r.gesendet || rz.gesendet || gn) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
     return r;
   })().finally(() => { nachholenLaeuft = null; });
@@ -1555,12 +1555,12 @@ const tables = {
     if (error) {
       // notif-bout-en-bout A5 : ohne Netz bleibt das Lot auf dem Gerät und wird
       // nachgespielt (glockenNachholen) ; eine Abweisung des Servers nie.
-      if (istVorlaeufig(error)) { try { warteschlangeMerken(await eigeneId(), lot); } catch { /* ohne Sitzung : nichts zu merken */ } }
+      if (istVorlaeufig(error)) { try { const rest = lot.filter((n) => !n[VORGEMERKT]); if (rest.length) warteschlangeMerken(await eigeneId(), rest); } catch { /* ohne Sitzung : nichts zu merken */ } }
       throw Object.assign(new Error("glocke_senden: " + error.message), { vorlaeufig: istVorlaeufig(error) });
     }
     if (warteschlangeAnzahl()) {
       warteschlangeVergessen(lot.map((n) => n && n.id)); try { warteschlangeVergessenGleiche(await eigeneId(), lot); } catch { /* sans session : rien à ranger */ }   // m-A5 : la version envoyée est la plus récente ; audit 11.11 : sans id propre, le même CONTENU envoyé sort aussi de la file (sinon doublon au rejeu)
-      glockenNachholen().catch(() => {});
+      if (warteschlangeAnzahl()) glockenNachholen().catch(() => {});
     }
     return data || { geschrieben: 0, empfaenger: 0 };
   },
@@ -1795,7 +1795,7 @@ function schonGesendet(n) {
 const unterwegs = (lot) => { const w = lot.map((n) => (n && n.id ? UNTERWEGS.get(String(n.id)) : null)).filter((e, i) => e && e.sig === sendeSignatur(lot[i])); return w.length ? Promise.all(w.map((e) => e.p)) : null; }; function belegen(lot) { let frei; const p = new Promise((ok) => { frei = ok; }), mein = []; for (const n of lot) if (n && n.id) { const id = String(n.id), e = { sig: sendeSignatur(n), p }; UNTERWEGS.set(id, e); mein.push([id, e]); } return () => { for (const [id, e] of mein) if (UNTERWEGS.get(id) === e) UNTERWEGS.delete(id); frei(); }; } function merkeGesendet(n, r) {
   if (n && n.id && r) zuletztGesendet.set(String(n.id), { sig: sendeSignatur(n), am: Date.now(), r });
 }
-/* audit 11.11 (D2) : sous « table seule », une cloche sans id que la file vient de rejouer ne repart pas une 2e fois (warteschlange.js, `nachgespielt`) */ const nachgespieltOhneId = (n) => (n && !n.id && kvAus("notifications") ? warteschlangeNachgespielt({ prioritaet: "info", ...n }) : null); function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) { zuletztGesendet.delete(String(id)); UNTERWEGS.delete(String(id)); ZUSTELLUNG.delete(String(id)); } }
+/* audit 11.11 (D2) : sous « table seule », une cloche sans id que la file vient de rejouer ne repart pas une 2e fois (warteschlange.js, `nachgespielt`) */ const nachgespieltOhneId = (n) => (n && (!n.id || (n[VORGEMERKT] && ERFUNDENE_ID.test(n.id))) && kvAus("notifications") ? warteschlangeNachgespielt({ prioritaet: "info", ...n }) : null); function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) { zuletztGesendet.delete(String(id)); UNTERWEGS.delete(String(id)); ZUSTELLUNG.delete(String(id)); } }
 /** Pour les bancs. */
 export function _gesendetVergessen() { zuletztGesendet.clear(); UNTERWEGS.clear(); fehlversuche.clear(); unveraendertTuerFehlt = false; ZUSTELLUNG.clear(); }
 // ============================================================
@@ -1902,7 +1902,7 @@ let unveraendertTuerFehlt = false; let ablaufTuerFehlt = false;
 const quelleVon = (n) => String((n && n.id) || "").trim().slice(0, 160);
 async function serverHatSchon(offen, ablage = null) {   // tour 3 notfall-sakra : `ablage.bericht` = la réponse à blanc
   if (unveraendertTuerFehlt) return 0;
-  const mitId = offen.filter((n) => quelleVon(n));
+  const mitId = offen.filter((n) => quelleVon(n) && !(n[VORGEMERKT] && ERFUNDENE_ID.test(n.id)));
   if (!mitId.length) return 0;
   let r;
   try { r = await tables.tabelleUnveraendert(mitId); }
@@ -2264,7 +2264,7 @@ const _notificationsRepositoryRoh = {
     if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
-}; const ohneHuelle = { sende: _notificationsRepositoryRoh.sende, sendeAlle: _notificationsRepositoryRoh.sendeAlle }; import { signalEinmalAnbringen } from "../../lib/zwilling/signalEinmal.js"; signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn, gesteHalten, glockeSicht); import { glockeNoetigAn, istNoetig, kontoStrengAn, noetigRolle, vorNoetigAb } from "./glockeNoetig.js"; import { katalogGlockeAnbringen } from "../zwillingRegler/ueberall.js"; katalogGlockeAnbringen(_notificationsRepositoryRoh, { backend: notificationsBackend }); import { glockeKanalAnbringen } from "../signale1216/anbindung.js"; glockeKanalAnbringen(_notificationsRepositoryRoh);   /* SIGNALE 16.12 : canal par type (sofort/digest/still) sous concept:signale_v2_1216 (AUS : rien n'est touché) */   /* Z1 (13.12) : la Glocke suit le catalogue sous zwilling:katalog_ueberall_1213 (AUS : rien n'est touché) */   // lot T3 (M10-A6, 04.12) : un fait = une sonnerie par personne, sous netz:signal_einmal_1204 (AUS = la Glocke d'hier) — même ligne, aucune ligne décalée
+}; const ohneHuelle = { sende: _notificationsRepositoryRoh.sende, sendeAlle: _notificationsRepositoryRoh.sendeAlle }; import { signalEinmalAnbringen } from "../../lib/zwilling/signalEinmal.js"; signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn, gesteHalten, glockeSicht); import { glockeNoetigAn, istNoetig, kontoStrengAn, noetigRolle, vorNoetigAb } from "./glockeNoetig.js"; import { katalogGlockeAnbringen } from "../zwillingRegler/ueberall.js"; katalogGlockeAnbringen(_notificationsRepositoryRoh, { backend: notificationsBackend }); import { glockeKanalAnbringen } from "../signale1216/anbindung.js"; glockeKanalAnbringen(_notificationsRepositoryRoh); const ohneVorab = vorabAnbringen(_notificationsRepositoryRoh, { an: () => schalterWertGemerkt("netz:nicht_warten_1226") === "an" && !karteNichtGelesen() && notificationsBackend() === "tables", uid: () => eigeneId(), merken: vorabMerken, weg: vorabWeg, kennung: ohneKvMeldung, gehen: beimGehenHier, nachher: () => { glockenNachholen().catch(() => {}); } });   /* Z3 26.12 : erst auf dem Gerät, dann ins Netz */   /* SIGNALE 16.12 : canal par type (sofort/digest/still) sous concept:signale_v2_1216 (AUS : rien n'est touché) */   /* Z1 (13.12) : la Glocke suit le catalogue sous zwilling:katalog_ueberall_1213 (AUS : rien n'est touché) */   // lot T3 (M10-A6, 04.12) : un fait = une sonnerie par personne, sous netz:signal_einmal_1204 (AUS = la Glocke d'hier) — même ligne, aucune ligne décalée
 // 17.09.2026 — domaine `meldungen` : la cloche appartient a tout le monde,
 // et c'est ecrit une fois pour toutes plutot que suppose par chaque module.
 // Les trois lectures restent libres — on ne refuse a personne de LIRE ses
@@ -2884,3 +2884,11 @@ function nachholTakt(offen) {
   nachholPause.uhr = setTimeout(() => { nachholPause.uhr = null; glockenNachholen({ sofort: true }).catch((e) => console.warn("[notifications] Glocken nachholen", e)); }, ms);
   if (nachholPause.uhr && nachholPause.uhr.unref) nachholPause.uhr.unref();
 }
+/** Z3 26.12 : eine vorgemerkte Glocke geht beim Nachspielen durch dieselbe Tür wie beim Tippen (Empfänger, Regeln). Fällt das Netz wieder, bleibt SIE liegen, nicht eine Kopie. */
+async function vorabNachspielen(liste) {
+  for (const n of liste) if (n && n.id) fehlversuche.delete(String(n.id));   // das Nachspielen hat seinen eigenen Takt (2, 6, 18 … s, und « online ») ; die Sendepause des Tippens hielt sie nach der Rückkehr des Netzes noch 30 bis 60 s fest (gemessen)
+  try { await ohneVorab.sendeAlle.call(_notificationsRepositoryRoh, liste.map((n) => ({ ...n, [VORGEMERKT]: true }))); return { data: null, error: null }; }
+  catch (e) { return { error: { message: String((e && e.message) || e), ...(e && (e.pausiert || e.vorlaeufig) ? { status: 503 } : {}) } }; }
+}
+import * as speicherGehen from "../../lib/storage.js";
+function beimGehenHier(f) { try { return speicherGehen.beimGehen(f); } catch { return () => {}; } }

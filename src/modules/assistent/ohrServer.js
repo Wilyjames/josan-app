@@ -49,6 +49,13 @@ export function packen(ton) {
   return aus;
 }
 function base64(b) { let s = ""; for (let i = 0; i < b.length; i += 8190) s += btoa(String.fromCharCode.apply(null, b.subarray(i, i + 8190))); return s; }   // 8190 geht durch 3 : die Stücke fügen sich ohne Füllzeichen
+/** Wie sicher der Server war (mittlerer Logarithmus der Wahrscheinlichkeit) : darunter geraten, dazwischen unsicher. */
+export const GERATEN = -1, UNSICHER = -0.6;
+let zuletzt = { text: "", guete: null };
+/** Derselbe Satz dreimal und öfter : so klingt es, wenn Whisper im Lärm hängen bleibt ; das hat niemand gesagt. */
+const leier = (t) => { const s = t.split(/[.!?]+/).map((x) => x.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim()).filter(Boolean); return s.length > 2 && s.slice(1, -1).every((x) => x === s[0]) && s[0].startsWith(s.at(-1)); };
+/** Hat der Server beim letzten Satz nur geraten ? */
+export const ohrGeraten = () => zuletzt.guete !== null && zuletzt.guete < GERATEN;
 let ganz = false;   // der Server kennt das Gepackte noch nicht : bis zum nächsten Öffnen geht die ganze WAV hinaus
 const standardAufruf = async (body, signal) => { const { supabase } = await import("../../supabase.js"); return supabase && supabase.functions ? supabase.functions.invoke(OHR_FUNKTION, { body, signal }) : { error: { status: 0 } }; };
 
@@ -63,7 +70,10 @@ export async function ohrHoeren({ ton: alles, aufruf = standardAufruf, frist = O
     r = await Promise.race([Promise.resolve().then(senden), new Promise((ok) => { uhr = setTimeout(() => { ctl.abort(); ok({ error: { status: 408 } }); }, frist); })]);
   } catch { r = { error: { status: 0 } }; } finally { clearTimeout(uhr); }
   if (signal && signal.aborted) return null;   // das Gerät war sich sicher : keine Panne
-  if (r && !r.error && r.data && typeof r.data.text === "string") { inFolge = 0; return r.data.text.trim(); }
+  if (r && !r.error && r.data && typeof r.data.text === "string") {
+    inFolge = 0; const text = r.data.text.trim(), g = leier(text) ? -9 : typeof r.data.guete === "number" ? r.data.guete : null; zuletzt = { text, guete: g };
+    return g !== null && g < GERATEN ? "" : text;   // geraten : aus Rauschen wurde « Ich bin krank » ; das hat niemand gesagt
+  }
   const status = (r && r.error && (r.error.status || (r.error.context && r.error.context.status))) || 0;
   //  Nicht eingerichtet, kein Recht, Kontingent leer : zehn Minuten nicht mehr fragen. Zweimal hintereinander zu langsam : eine Minute.
   inFolge += 1; if ([401, 403, 404, 429, 503].includes(status)) ausBis = Date.now() + 600_000; else if (inFolge >= 2) ausBis = Date.now() + 60_000;
@@ -80,6 +90,20 @@ export function pausenHoerer({ stilleS = 1.3 } = {}) {
   };
 }
 
+/** Wie viele Sekunden war es zuletzt nie still, gemessen am Lautesten dieser Aufnahme ? Ab LAERM_S ist es Dauerlärm (Baustelle, Motor) : `pausenHoerer` hört dann das Satzende nicht oder schneidet mitten im Satz ;
+ *  sein « fertig » gilt nur, wenn es eben still war (RUHE_S). */
+export const LAERM_S = 1.5, RUHE_S = 0.6;
+export function laermHoerer() {
+  let summe = 0, n = 0, hoch = 0, seit = 0;
+  return (d, takt) => {
+    for (let i = 0; i < d.length; i++) { summe += d[i] * d[i]; if (++n < takt / 10) continue; const p = Math.sqrt(summe / n); summe = 0; n = 0; hoch = Math.max(hoch, p); seit = p < Math.max(0.008, hoch * 0.12) ? 0 : seit + 0.1; }
+    return seit;
+  };
+}
+/** Im Dauerlärm sagt der Text, wann der Satz zu Ende ist : ab `AB_S` hört der Server zwischendurch mit, und kommt bei `MEHR_S` mehr Ton derselbe Text zurück, ist die Person fertig. */
+export const PROBE = Object.freeze({ AB_S: 3, MEHR_S: 1.2, HOECHSTENS: 6 });
+export const gleicherText = (a, b) => { const k = (x) => String(x || "").toLowerCase().replace(/[^\p{L}\d]+/gu, ""); return !!k(a) && k(a) === k(b); };
+
 /** Whisper sagt einen kurzen Satz manchmal zweimal (« Welche Fahrzeuge sind frei? Welche Fahrzeuge sind frei ») : einmal genügt. */
 export function einmal(t) {
   const s = String(t || "").trim(), m = s.match(/^(.{8,}?[.!?])\s+(.+)$/); if (!m) return s; const k = (x) => x.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim(), a = k(m[1]), b = k(m[2]);
@@ -95,9 +119,9 @@ export async function fernBereit(namen = null, geraet = null) {
 }
 /** Der Text des Servers, HIER gerichtet : mit den Namen und Sätzen, die dieses Gerät schon kennt, und mit dem, was es selbst gehört hat (`v`). → { text, mehr }, { schlecht } (beide Ohren hörten Verschiedenes, keines einen Satz) oder null. */
 export async function fernRichten({ t, v = null, namen = null, geraet = null }) {
-  const [{ fern, haus }, { textAufbereiten, ordreRichten }] = await Promise.all([fernBereit(namen, geraet), import("./stimmeGeraet.js")]);
-  const T = einmal(t), sag = (x) => mitKomma(ordreRichten(textAufbereiten(befehl(haus.liste.zurueck(x))))), u = fern.zusammen(T, v);
-  if (u.art === "gut") return { text: u.vomGeraet ? v.text : u.server ? ordreRichten(T) : sag(u.text), mehr: { server: true, ...(u.server && !flussAn() ? {} : { sofort: true }) } };
+  const [{ fern, haus }, { textAufbereiten, ordreRichten }, { kernSchreiben }] = await Promise.all([fernBereit(namen, geraet), import("./stimmeGeraet.js"), import("../../lib/stimme/kernSatz1226.js")]);
+  const T = einmal(t), sag = (x) => kernSchreiben(mitKomma(ordreRichten(textAufbereiten(befehl(haus.liste.zurueck(x)))))), u = fern.zusammen(T, v), unsicher = u.unsicher || (!!u.server && zuletzt.guete !== null && zuletzt.guete < UNSICHER && zuletzt.text === String(t).trim());
+  if (u.art === "gut") return { text: u.vomGeraet ? v.text : u.server ? ordreRichten(T) : sag(u.text), mehr: { server: true, ...(unsicher ? { unsicher: true } : {}), ...(u.server && !flussAn() ? {} : { sofort: true }) } };
   if (u.art === "frage") { const l = u.meinst.map((x) => (x === T ? T : sag(x))); return { text: l[0], mehr: { gleich: { meinst: l, gehoert: u.gehoert === true, schlecht: u.schlecht === true } } }; }
   return u.art === "schlecht" ? { schlecht: true } : null;
 }

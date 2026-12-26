@@ -52,6 +52,24 @@ export const DELTAS_1218 = Object.freeze([
         zeile: Object.freeze({ ablauf_id: "d4_verwaltung_einsatz_freigabe", ablauf_name: "Einsatz-Freigabe für Urlaub entscheiden", nr: 2, titel: "Einsatz-Freigabe-Entscheidung zurücknehmen", profil: "einsatzleiter", auch: Object.freeze(["chefin", "master"]), frist_werktage: null }) }),
     ]),
   }),
+  // LOTS-RESTES 26.12.2026 : « Übernehmen » über « Plan senden » (JUMEAU-2, bestaetigung/zusagenUmzug1226.js), lu en D6 : un Ablauf et un pas de plus.
+  Object.freeze({
+    migration: "20261226010800_jumeau_katalog_zusagen_nachziehen_1226",
+    renvois: Object.freeze([]),
+    weg: Object.freeze([]),
+    zeilen: Object.freeze([]),
+    dazu: Object.freeze([Object.freeze({ ablaufGanz: true,
+      zeile: Object.freeze({ ablauf_id: "d6_bestaetigung_zusagen_nachziehen", ablauf_name: "Zusagen nach einem Platzwechsel im Plan übernehmen", nr: 1, titel: "Zusagen auf den neuen Platz übernehmen", profil: "einsatzleiter", auch: Object.freeze(["chefin", "master"]), frist_werktage: null }) })]),
+  }),
+  // LOTS-RESTES 26.12.2026 : « Files: Lauf » n'est pas un geste. C'est le renvoi automatique d'un fichier en attente (lib/files.js, NACHSENDEN de code-scannen.mjs) ;
+  // la personne fait « Files: Save File ». Le code ne l'a plus, 20261216400000 l'a posé comme pas 3.
+  Object.freeze({
+    migration: "20261226011200_jumeau_katalog_files_lauf_1226",
+    renvois: Object.freeze([]),
+    weg: Object.freeze([["lib_files", 3]]),
+    zeilen: Object.freeze([Object.freeze({ nach: "lib_files#2", ablaufGanz: false,
+      zeile: Object.freeze({ ablauf_id: "lib_files", ablauf_name: "Files", nr: 3, titel: "Files: Lauf", profil: "verwaltung", auch: Object.freeze(["teamleiter", "einsatzleiter", "lnb", "kraftstoff", "fuhrpark"]), frist_werktage: null }) })]),
+  }),
   // S5 + SRV2 24.12.2026 : l'assistant s'appelle Wily. Des noms seulement [champ, posé hier, dans le code] ; aucun pas de plus, aucun de moins.
   Object.freeze({
     migration: "20261224007200_wily_name_1224",

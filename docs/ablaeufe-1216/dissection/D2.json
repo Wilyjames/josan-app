@@ -25,7 +25,7 @@
   "paie": "hors dissection (lohn* non lus) ; ABL garde les titres existants",
   "n_gestes": 242,
   "n_ablaeufe": 111,
-  "n_techniques": 54,
+  "n_techniques": 55,
   "n_lectures": 154,
   "decompte_profils": {
    "projektmanager": 37,
@@ -686,7 +686,7 @@
     "src/modules/bautagebuch/repository.js:85"
    ],
    "autres_lieux": [
-    "src/modules/bautagebuch/repository.js:116 (brouillon localStorage bautagebuch:ausstehend sans réseau)",
+    "src/modules/bautagebuch/repository.js:117 (brouillon localStorage bautagebuch:ausstehend sans réseau)",
     "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:91 (anhangOderOhneNetz : photo)"
    ],
    "ecrit": [
@@ -789,13 +789,13 @@
   {
    "id": "bautagebuch.ausstehendeSenden",
    "titre_de": "Bautagebuch-Entwürfe bei Netz automatisch senden",
-   "fichier_ligne": "src/modules/bautagebuch/repository.js:151",
+   "fichier_ligne": "src/modules/bautagebuch/repository.js:152",
    "appels": [
-    "src/modules/bautagebuch/repository.js:151",
-    "src/modules/bautagebuch/repository.js:153"
+    "src/modules/bautagebuch/repository.js:152",
+    "src/modules/bautagebuch/repository.js:154"
    ],
    "autres_lieux": [
-    "src/modules/bautagebuch/repository.js:127-127 (localStorage : file vidée, refus → bautagebuch:abgelehnt)"
+    "src/modules/bautagebuch/repository.js:128-128 (localStorage : file vidée, refus → bautagebuch:abgelehnt)"
    ],
    "ecrit": [
     {
@@ -827,7 +827,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/bautagebuch/repository.js:132-132",
+     "ou": "src/modules/bautagebuch/repository.js:133-133",
      "quoi": "un refus au rejeu reste sur l'appareil ; l'Einsatzleitung ne sait pas qu'une journée manque",
      "devrait": true
     }
@@ -836,18 +836,18 @@
    "ereignis": {
     "art": "signal",
     "was": "retour du réseau (window online) avec brouillons en attente",
-    "erkannt": "src/modules/bautagebuch/repository.js:151",
+    "erkannt": "src/modules/bautagebuch/repository.js:152",
     "brancher": ""
    },
    "signal_aus": "statut du bouton (BautagebuchKnopf.jsx:42) ; cloches Behinderung (repository.js:61)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/bautagebuch/repository.js:148-148 (wacheStarten : online + montage)"
+    "beleg": "src/modules/bautagebuch/repository.js:149-149 (wacheStarten : online + montage)"
    },
    "stufen": {
     "1": {
      "tut": "Rejoue seul à la reconnexion",
-     "pfad": "src/modules/bautagebuch/repository.js:151"
+     "pfad": "src/modules/bautagebuch/repository.js:152"
     },
     "ref": "keiner",
     "regler": "aucun niveau (mécanisme de rejeu)"
@@ -857,10 +857,10 @@
   {
    "id": "bautagebuch.freigeben",
    "titre_de": "Bautagebuch-Element an Auftraggeber freigeben",
-   "fichier_ligne": "src/modules/bautagebuch/repository.js:143",
+   "fichier_ligne": "src/modules/bautagebuch/repository.js:144",
    "appels": [
     "src/modules/bautagebuch/components/BautagebuchBuero.jsx:41",
-    "src/modules/bautagebuch/repository.js:143"
+    "src/modules/bautagebuch/repository.js:144"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -17331,8 +17331,8 @@
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/TagEditor.jsx:557",
-    "src/modules/tagesbericht/components/TagEditor.jsx:1380",
-    "src/modules/tagesbericht/components/TagEditor.jsx:1385",
+    "src/modules/tagesbericht/components/TagEditor.jsx:1389",
+    "src/modules/tagesbericht/components/TagEditor.jsx:1394",
     "src/modules/tagesbericht/hooks.js:115",
     "src/modules/tagesbericht/repository.js:191",
     "src/modules/tagesbericht/components/TagEditor.jsx:444",
@@ -17348,7 +17348,7 @@
      "cible": "brouillon local entwurfAblage (localStorage, par profil et jour)"
     }
    ],
-   "ecran": "TagEditor (Mein Tagesbericht › Tag) src/modules/tagesbericht/components/TagEditor.jsx:1139",
+   "ecran": "TagEditor (Mein Tagesbericht › Tag) src/modules/tagesbericht/components/TagEditor.jsx:1148",
    "bouton": "Tippen (Senden nach 1,5 s) / « Speichern » / « Tag fertig » / Strg+S / Seite verlassen",
    "declencheur": "clic",
    "suivants": [
@@ -17383,7 +17383,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/tagesbericht/components/TagEditor.jsx:1390",
+     "ou": "src/modules/tagesbericht/components/TagEditor.jsx:1399",
      "quoi": "« Gespeichert » / « Offline — wird gesendet … »",
      "devrait": false
     },
@@ -17407,8 +17407,8 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/tagesbericht/components/TagEditor.jsx:450 (zeitVorschlag : heures habituelles)",
-      "src/modules/tagesbericht/components/TagEditor.jsx:1024 (zuletztStatus)",
-      "src/modules/tagesbericht/components/TagEditor.jsx:1080 (VorschlagPanel : faits du Cockpit)"
+      "src/modules/tagesbericht/components/TagEditor.jsx:1033 (zuletztStatus)",
+      "src/modules/tagesbericht/components/TagEditor.jsx:1089 (VorschlagPanel : faits du Cockpit)"
      ],
      "schwelle": "le jumeau PRÉ-REMPLIT (statut habituel, heures « wie immer », lignes du Cockpit) ; la personne valide d'un tap « Tag fertig » — jamais d'envoi d'un texte qu'elle n'a pas vu (le texte est le sien, Art. 17)",
      "sichtbar": "propositions marquées « aus Vorschlag » + SchnellLeiste",
@@ -17765,7 +17765,7 @@
   {
    "id": "tagesbericht.vorschlagHerkunftSetzen",
    "titre_de": "Herkunft „aus Vorschlag“ eines übernommenen Feldes markieren",
-   "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:673",
+   "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:681",
    "appels": [
     "src/modules/tagesbericht/repository.js:366",
     "src/modules/tagesbericht/hooks.js:567"
@@ -17816,17 +17816,17 @@
    "ereignis": {
     "art": "geste",
     "was": "enregistrement réussi d'un champ repris d'une proposition",
-    "erkannt": "src/modules/tagesbericht/components/TagEditor.jsx:673"
+    "erkannt": "src/modules/tagesbericht/components/TagEditor.jsx:681"
    },
    "signal_aus": "marque visible sur la carte de tâche",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:673 (posée seule après l'enregistrement, sans clic de plus)"
+    "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:681 (posée seule après l'enregistrement, sans clic de plus)"
    },
    "stufen": {
     "1": {
      "tut": "posée par le code après le geste de reprise",
-     "pfad": "src/modules/tagesbericht/components/TagEditor.jsx:673"
+     "pfad": "src/modules/tagesbericht/components/TagEditor.jsx:681"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -25434,6 +25434,15 @@
    "lot": "ln1"
   },
   {
+   "id": "ln.tech.sakraTuer1226",
+   "appels": [
+    "src/modules/ln/sakraTuer1226.js:38",
+    "src/modules/ln/sakraTuer1226.js:47"
+   ],
+   "raison": "le message du canal Sakra envoyé depuis l'app Mitarbeiter par les portes du serveur (sakra_kanal_schreiben, sakra_kanal_gelesen), et sa ligne de Verlauf : le même geste que l'envoi du bureau",
+   "lot": "ln1"
+  },
+  {
    "id": "ln.tech.anfordernAufruf",
    "appels": [
     "src/modules/ln/hooks.js:750"
@@ -25842,9 +25851,9 @@
   },
   {
    "appels": [
-    "src/modules/bautagebuch/repository.js:139",
-    "src/modules/bautagebuch/repository.js:141",
-    "src/modules/bautagebuch/repository.js:165",
+    "src/modules/bautagebuch/repository.js:140",
+    "src/modules/bautagebuch/repository.js:142",
+    "src/modules/bautagebuch/repository.js:166",
     "src/modules/bautagebuch/components/BautagebuchBuero.jsx:27",
     "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:78"
    ],
@@ -27738,7 +27747,7 @@
   },
   {
    "was": "rejeu hors ligne seulement à l'événement online",
-   "beleg": "src/modules/bautagebuch/repository.js:151",
+   "beleg": "src/modules/bautagebuch/repository.js:152",
    "lot": "anschlaege1"
   },
   {
@@ -28263,12 +28272,12 @@
   },
   {
    "was": "Brouillons locaux : celui d'un autre profil jamais lu et effacé, 14 jours au plus, purge à la déconnexion",
-   "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:730",
+   "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:738",
    "lot": "tagesbericht2"
   },
   {
    "was": "Les heures du Tagesbericht ne vont dans aucune paie (phrase fixe à l'écran)",
-   "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:1213",
+   "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:1222",
    "lot": "tagesbericht2"
   },
   {
@@ -28411,7 +28420,7 @@
   },
   {
    "lot": "anschlaege1",
-   "text": "Seuls automatismes réels du lot : rejeu hors ligne du Bautagebuch (src/modules/bautagebuch/repository.js:148-148), fermeture de l'Anforderung à la quittance (src/modules/anschlaege/hooks.js:205), archivage du mois au Monatsabschluss (src/modules/abschluss/repository.js:290) — aucun ne lit un niveau."
+   "text": "Seuls automatismes réels du lot : rejeu hors ligne du Bautagebuch (src/modules/bautagebuch/repository.js:149-149), fermeture de l'Anforderung à la quittance (src/modules/anschlaege/hooks.js:205), archivage du mois au Monatsabschluss (src/modules/abschluss/repository.js:290) — aucun ne lit un niveau."
   },
   {
    "lot": "anschlaege1",

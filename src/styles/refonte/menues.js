@@ -40,6 +40,7 @@ export const REFONTE_MENUES_CSS = `
 .nbell-panel[data-gl2] .nc-item:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px;border-radius:8px}
 .nbell-panel[data-gl2] .nc-t{font-size:15px;font-weight:600}
 .nbell-panel[data-gl2] .nc-x{font-size:14px}
+.nbell-panel[data-gl2] .nc-zeit{font-weight:600}
 .nbell-panel[data-gl2] .nc-akt{border-radius:12px;font-weight:600}
 /* ── 3 · les fenêtres : même tête partout, claire ── */
 .modal-bg{background:color-mix(in srgb,black 50%,transparent);backdrop-filter:blur(6px)}

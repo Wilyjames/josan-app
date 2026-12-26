@@ -1,5 +1,6 @@
 // JOSAN · Fragen des Katalogs : KOORDINATION (koo-f1 … koo-f6). Les calculs sont ceux des écrans Aufgaben, Überwachung, Ziele (koordination/logic.js, todo/logic.js)
 // et de la file des décisions (lib/entscheidungen.js). « Zu viele » n'a pas de seuil dans la maison : la réponse range, elle ne juge pas.
+import { BETRIEB } from "./betrieb1224.js";
 import { meinArbeitstag, istUeberfaellig, massgeblicheFrist, todosSortiert, ueberwachung, zieleDerPeriode, zielFortschritt, zielStatusInfo, zielAdresseLabel } from "../../../../../modules/koordination/logic.js";
 import { meineTodos, istOffeneAufgabe } from "../../../../../modules/todo/logic.js";
 import { entscheidungenFuer, fileUnterwegs, regelnVerdeckt } from "../../../../entscheidungen.js";
@@ -55,6 +56,7 @@ export const KOORDINATION = {
   "koo-f3": {
     titel: "Überfällig", quelle: "Koordination (Aufgaben)", braucht: ["kooListe"], ansicht: ["todosall", "todos"],
     leser(x) {
+      if (/\bich\b.*\bverteilt\b/iu.test(x.f.roh || x.f.text)) return BETRIEB["koo-f20"].leser(x);   // SMART-1 26.12 : « die ich verteilt habe » sind die der anderen
       if (nurMeine(x)) {
         const ziel = { view: "todos" }, T = meinArbeitstag(meineTodos(x.q.kooListe.todos.filter(lebt), { rolle: x.drole, id: x.kontext.kontoId }), x.jetzt), l = T.ueberfaellig, ohne = T.ohneFrist.length;
         const grenze = [ohne ? `${zahlWort(ohne, "offene Aufgabe hat", "offene Aufgaben haben")} keine Frist und ${ohne === 1 ? "kann" : "können"} nicht überfällig sein.` : "", "Das sind nur deine Aufgaben. Die der anderen siehst du nicht."].filter(Boolean).join(" ");

@@ -83,7 +83,7 @@ async function standVon(o, mit) {
 /** Une ligne par plan, telle que Wily la dit : le même chiffre que sur la page. */
 export function planSatz(p) {
   const mittel = p.mittel.filter((m) => m.gelesen && !m.leer).map((m) => m.text);
-  return `Plan ${p.buchstabe} · ${p.titel}: ${p.stunden} besetzt, ${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team, ${p.personen} eigene ${p.personen === 1 ? "Person" : "Personen"}`
+  return `Plan ${p.buchstabe} · ${p.titel}: ${p.stunden} möglich, ${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team, ${p.personen} eigene ${p.personen === 1 ? "Person" : "Personen"}`
     + `${p.externPosten ? `, ${p.externPosten} Posten extern` : ""}${p.nachweisOffen ? `, ${p.nachweisOffen} ${p.nachweisOffen === 1 ? "Nachweis" : "Nachweise"} zu bestätigen` : ""}${p.nachweisAbgelaufen ? `, ${p.nachweisAbgelaufen.text}` : ""}`
     + `${mittel.length ? `. ${mittel.join(". ")}` : ""}${!p.betraegeVerborgen && p.kosten ? `. Kosten: ${p.kosten}` : ""}`;
 }
@@ -95,7 +95,7 @@ export function planKarte(p, anders = "") {
     `${p.personen} eigene ${p.personen === 1 ? "Person" : "Personen"}${p.externPosten ? `, ${p.externPosten} Posten extern` : ""}`,
     p.nachweisOffen ? `${p.nachweisOffen} ${p.nachweisOffen === 1 ? "Nachweis" : "Nachweise"} zu bestätigen` : "", p.nachweisAbgelaufen ? p.nachweisAbgelaufen.text : "", ...luecken,
     p.anfahrt && p.anfahrt.gelesen ? `Anfahrt: ${p.anfahrt.text}${!p.betraegeVerborgen && p.anfahrt.sprit ? `, ${p.anfahrt.sprit.text}` : ""}` : "", !p.betraegeVerborgen && p.kosten ? `Kosten: ${p.kosten}` : ""].filter(Boolean);
-  return { text: punkt(planSatz(p)), block: "zwilling_drei_plaene", karte: { name: `Plan ${p.buchstabe} · ${p.titel}`, pastille: `${p.stunden} besetzt`, zeile: zeile.join("\n"), sprich: `Plan ${p.buchstabe}, ${p.titel}: ${p.stunden} besetzt, ${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team` } };
+  return { text: punkt(planSatz(p)), block: "zwilling_drei_plaene", karte: { name: `Plan ${p.buchstabe} · ${p.titel}`, pastille: `${p.stunden} möglich`, zeile: zeile.join("\n"), sprich: `Plan ${p.buchstabe}, ${p.titel}: ${p.stunden} möglich, ${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team` } };
 }
 
 /** Ce qui est pareil dans tous les plans se dit une fois, dessous ; chaque carte garde sa différence. */

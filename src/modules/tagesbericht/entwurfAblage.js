@@ -17,7 +17,7 @@
 //  Supabase est chargé à la demande, comme modules/dispoteam/komm/markiert.js.
 // ============================================================
 
-import { abmeldenPutzen } from "../../lib/abmeldePutz.js";
+import { abmeldenPutzen } from "../../lib/abmeldePutz.js"; import { schalterWertGemerkt } from "../../lib/schalterKarte.js";
 
 export const ENTWURF_PRAEFIX = "tagesbericht:entwurf:";
 /** Durée de vie d'un brouillon (décision du propriétaire Q5). */
@@ -147,3 +147,32 @@ export function entwurfWacheStarten(laden = klientLaden) {
 
 /** Banc seulement : oublier l'inscription. */
 export function entwurfWacheVergessen() { wache = null; }
+
+// ============================================================
+//  26.12.2026 (Z3) — « OFFLINE — WIRD GESENDET, SOBALD VERBINDUNG BESTEHT » EST VRAI AUSSI APRÈS UNE FERMETURE.
+//  Mesuré : le rapport tapé sans réseau, l'app fermée puis rouverte avec réseau : le texte restait sur l'appareil,
+//  et ne partait que si la personne rouvrait CE jour dans le Tagesbericht ; après 14 jours il était effacé.
+//  Sous netz:nicht_warten_1226 le brouillon porte aussi ce qui devait partir (`senden`) ; à l'ouverture de l'app et au
+//  retour du réseau, entwurfSenden.js l'envoie, sur la version lue (le serveur refuse si le jour a changé : le
+//  brouillon reste et l'éditeur propose la saisie, comme hier). Un éditeur ouvert envoie lui-même : on n'y touche pas.
+//  Rien à envoyer : rien n'est chargé. Banc : __tests__/entwurf-senden-1226.test.js
+// ============================================================
+export const nachsendenAn = () => { try { return schalterWertGemerkt("netz:nicht_warten_1226") === "an"; } catch { return false; } };
+let offene = 0;
+/** Un éditeur est à l'écran ; rend de quoi le dire fermé. */
+export function editorOffen() { offene += 1; let zu = false; return () => { if (!zu) { zu = true; offene -= 1; } }; }
+export const editorIstOffen = () => offene > 0;
+/** Les brouillons de `profil` qui portent un envoi, `[{ k, wert }]`. */
+export function zuSendende(profil, jetzt = Date.now()) {
+  const a = ablage(); if (!a || !profil) return [];
+  return entwurfSchluesselAlle(a).filter((k) => profilVon(k) === String(profil)).map((k) => ({ k, wert: roh(a, k) }))
+    .filter(({ wert }) => !abgelaufen(wert, jetzt) && wert.senden && wert.senden.datum && wert.senden.tag);
+}
+function nachsendenBald() {
+  const a = ablage(); if (!a || !nachsendenAn() || offene > 0 || !entwurfSchluesselAlle(a).length) return;
+  import("./entwurfSenden.js").then((m) => m.entwuerfeNachsenden()).catch(() => {});
+}
+if (typeof window !== "undefined" && window && typeof window.addEventListener === "function" && typeof document !== "undefined") {
+  window.addEventListener("online", () => setTimeout(nachsendenBald, 2500));
+  setTimeout(nachsendenBald, 5000);
+}

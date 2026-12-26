@@ -42,8 +42,8 @@ import { BERICHT_FACH, BERICHT_ORT, BERICHT_PERSON, BERICHT_SAETZE } from "../..
 import { CHAT_SAETZE } from "../../lib/stimme/chatSprache.js"; import { derb } from "../../lib/stimme/gross.js"; import { rumaenischListe } from "../../lib/stimme/rumaenisch.js";
 import { zahlenSchreiben } from "../../lib/stimme/zahlenSprachen.js";
 import { ideen, maStimme } from "../../lib/assistent/maStimme1224.js";
-import { HIER_ZUERST_MS, OHR_ALLEIN_MS, OHR_MAX_S, fernBereit, fernRichten, ohrBereit, ohrHoeren, pausenHoerer } from "./ohrServer.js";
-import { KERN_SAETZE, kernUrteil } from "../../lib/stimme/kernSatz1226.js";
+import { HIER_ZUERST_MS, OHR_ALLEIN_MS, OHR_MAX_S, fernBereit, fernRichten, ohrBereit, ohrGeraten, ohrHoeren, pausenHoerer, laermHoerer, gleicherText, LAERM_S, PROBE, RUHE_S } from "./ohrServer.js";
+import { kernFuer, kernSchreiben } from "../../lib/stimme/kernSatz1226.js";
 import { hausSatz, nameErgaenzen, nameGanz } from "../../lib/stimme/hausSatz.js";
 import * as FLUSS from "../../lib/stimme/gespraech1225.js"; import { bereitAn } from "../../lib/stimme/bereit1225.js"; import { geraetVerfuegbar } from "../../lib/stimme/erlaubnis1225.js"; export { geraetVerfuegbar };
 
@@ -195,7 +195,7 @@ export async function hausBereit(geraet, namen, sprache = "de") {
   const n = namen || {}, personen = Array.isArray(n.personen) ? n.personen : [], orte = [...(Array.isArray(n.baustellen) ? n.baustellen : []), ...(Array.isArray(n.haeuser) ? n.haeuser : [])];
   const schluessel = JSON.stringify([personen, orte]); if (hausMerk.schluessel === schluessel) return hausMerk.liste;
   const worte = await geraet.vokabeln(); if (!worte) return null;
-  hausMerk.liste = hausListe({ personen, orte }, (x) => worte.has(x)); hausMerk.schluessel = schluessel; return hausMerk.liste;
+  hausMerk.liste = Object.assign(hausListe({ personen, orte }, (x) => worte.has(x)), { ma: !personen.length }); hausMerk.schluessel = schluessel; return hausMerk.liste;
 }
 // ─── Deutsch mit fremdem Klang (Schalter `josan:stimme_akzent_1225`, Chef : « il entend pas bien les questions ») ──────────────────
 //  ① Zuerst ein STRENGES Hören, nur mit den Sätzen des Hauses ; es gilt nur, wenn ein ganzer Satz des Hauses herauskommt (lib/stimme/hausSatz.js).
@@ -225,8 +225,9 @@ export async function hausHoeren({ geraet, liste, ton, woerter, sprache = "de" }
   if (sprache === "de" && akzentAn() && typeof liste.stelle === "function") {
     ton = angehoben(ton); const streng = await nurSaetze(geraet, liste.saetze, ton), r = streng.length ? (liste.satz ||= hausSatz(liste))(streng, woerter) : null;
     if (!r || r.frage) {   // die kurzen Sätze der Mitarbeiter, noch einmal für sich (lib/stimme/kernSatz1226.js)
-      const frei = woerter.map((x) => x.word).join(" "), k = ton.length < ZWEIT_TAKT * 8 ? kernUrteil((await nurSaetze(geraet, KERN_SAETZE, ton)).map((x) => x.word).join(" "), frei) : null, sag = (x) => mitKomma(textAufbereiten(befehl(x)));
-      if (k) return k.text ? { text: sag(k.text), vertraut: true, haus: true, gleich: null } : { text: sag(k.meinst[0]), vertraut: true, frei, gleich: { meinst: k.meinst.map(sag), schlecht: true, kern: true } };
+      const kern = kernFuer(false), frei = woerter.map((x) => x.word).join(" "), k = ton.length < ZWEIT_TAKT * 8 ? kern.kernUrteil((await nurSaetze(geraet, kern.saetze, ton)).map((x) => x.word).join(" "), frei) : null, sag = (x) => kernSchreiben(mitKomma(textAufbereiten(befehl(x))));
+      const k2 = !k && !r && liste.ma && ton.length < ZWEIT_TAKT * 8 ? kernFuer(true).kernUrteil((await nurSaetze(geraet, kernFuer(true).saetze, ton)).map((x) => x.word).join(" "), frei) : null; if (k2 && k2.text) return { text: sag(k2.text), vertraut: true, haus: true, gleich: null, ...(k2.anderer ? { anderer: sag(k2.anderer) } : {}) };   // die lange Liste nur, wenn sonst nichts passt, und nur als ganzer Satz : sie nahm sonst « Ich mache Feierabend » den Platz
+      if (k) return k.text ? { text: sag(k.text), vertraut: true, haus: true, gleich: null, ...(k.anderer ? { anderer: sag(k.anderer) } : {}) } : { text: sag(k.meinst[0]), vertraut: true, frei, gleich: { meinst: k.meinst.map(sag), schlecht: true, kern: true } };
     }
     if (r) { const roh = r.worte.join(" "), sag = (x) => mitKomma(textAufbereiten(befehl(liste.zurueck(x)))), text = sag(roh), gleich = liste.gleich(roh), auch = r.frage && !gleich ? sag(r.anderer || woerter.map((x) => x.word).join(" ")) : "";
       return { text, vertraut: true, haus: true, gleich: auch && auch !== text ? { meinst: [text, auch], gehoert: !r.anderer } : gleich }; }   // nur wahrscheinlich : Wily fragt, statt zu wählen
@@ -279,7 +280,7 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
   let gehoert = "", strom = null, ctx = null, knoten = null, quelle = null, h = null, uhrStille = null, uhrFest = null;   // keine Obergrenze : weder für die Dauer noch für die Länge des Auftrags (COORD, 24.12.)
   let vorher = "", tonS = 0;   // was Vosk wegen der Länge schon abgeschlossen hat ; Sekunden Ton seit seinem letzten Satzende
   let zweitStand = null, sicher = null, wartetZweit = false; const aufnahme = []; let aufnahmeLaenge = 0;   // der Ton des Satzes, für den zweiten Hörer
-  const server = !fremd && !frei && ohrBereit(speicher, w); let nurServer = false, fernDran = server; const pause = pausenHoerer();   // josan:ohr_server_1225 : der Server hört zuerst ; `nurServer` : der Motor dieses Geräts ist noch nicht geladen
+  const server = !fremd && !frei && ohrBereit(speicher, w); let nurServer = false, fernDran = server; let gehoertStimme = false; const pause = pausenHoerer(), laerm = laermHoerer(), probe = { ab: PROBE.AB_S, n: 0, laeuft: false, text: null, fest: null };   // josan:ohr_server_1225 : der Server hört zuerst ; `nurServer` : der Motor dieses Geräts ist noch nicht geladen
   const bereit = bereitAn(), pauseBereit = pausenHoerer({ stilleS: WARTET_STILLE_S }); let wartetModell = false;   // josan:stimme_bereit_1225
   const akzent = !fremd && !frei && akzentAn(); let haus = null, vorab = null; const woerter = [];   // `vorab` : das Nachhören, das schon in der Pause begonnen hat   // die Sprache des Hauses : ihre Liste, und die Wörter des ersten Hörens mit ihrer Zeit
   //  `frei` : das Diktat wird Abschnitt für Abschnitt nachgehört, während die Person weiterspricht ; der Ton jedes Abschnitts wird danach vergessen.
@@ -314,14 +315,15 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
       //  Das Gerät hört denselben Ton im selben Augenblick nach (die Namen und Sätze des Hauses) : antwortet der Server nicht, ist es schon fertig ; antwortet er, entscheiden beide zusammen (lib/stimme/fernSatz1225.js).
       const hier = nurServer || !haus || !woerter.length ? Promise.resolve(null) : (vorab && vorab.n === woerter.length ? vorab.p : hausHoeren({ geraet, liste: haus, ton: alles, woerter: woerter.slice() })).catch(() => null);
       //  Ist es ein ganzer Satz des Hauses, gilt er sofort (gemessen : 232 von 243 richtig) und der Ton bleibt hier ; sonst, oder wenn das Nachhören länger dauert, geht er zum Server.
-      const klar = (v) => !!(v && v.haus && !v.gleich), halt = typeof w.AbortController === "function" ? new w.AbortController() : null;
-      const dort = Promise.race([hier.then(klar), new Promise((ok) => { w.setTimeout(() => ok(false), nurServer ? 0 : HIER_ZUERST_MS); })]).then((da) => (da ? null : fern({ ton: alles, signal: halt ? halt.signal : null, ...(nurServer ? { frist: OHR_ALLEIN_MS } : {}) }))).catch(() => null), welt = typeof namen === "function" ? namen() : namen;
+      const klar = (v) => !!(v && v.haus && !v.gleich && !v.anderer), halt = typeof w.AbortController === "function" ? new w.AbortController() : null;
+      const dort = Promise.race([hier.then(klar), new Promise((ok) => { w.setTimeout(() => ok(false), nurServer ? 0 : HIER_ZUERST_MS); })]).then((da) => (da ? null : probe.fest ? probe.fest : fern({ ton: alles, signal: halt ? halt.signal : null, ...(nurServer ? { frist: OHR_ALLEIN_MS } : {}) }))).catch(() => null), welt = typeof namen === "function" ? namen() : namen;
       hier.then((v) => { if (!klar(v)) return Promise.all([v, dort]); if (halt) halt.abort(); return [v, null]; }).then(async ([v, t]) => {
         if (!wartetZweit || verworfen) { wartetZweit = false; return; }
         const u = t ? await fernRichten({ t, v, namen: welt, geraet: nurServer ? null : geraet }).catch(() => null) : null; if (!wartetZweit) return; wartetZweit = false; if (verworfen) return;
         const sag = (text, mehr) => { gesagt = true; if (onText) { if (mehr) onText(text, true, mehr); else onText(text, true); } fertig = true; if (onEnde) onEnde("ende"); };
         if (u && u.schlecht) { fertig = true; if (onText) onText("", false); if (onEnde) onEnde("fehler:unklar"); return; }
-        if (u) return sag(u.text, u.mehr); if (v) { if (v.gleich) return sag(v.text, { gleich: v.gleich }); if (v.vertraut) return sag(v.text); }
+        if (u) return sag(u.text, u.mehr); if (v && !(t === "" && !v.haus && ohrGeraten())) { if (v.anderer && t === "") return sag(v.text, { gleich: { meinst: [v.text, v.anderer], schlecht: true } }); if (v.gleich) return sag(v.text, { gleich: v.gleich }); if (v.vertraut) return sag(v.text); }
+        if (t === "" && !(v && v.haus) && ohrGeraten()) { fertig = true; if (onText) onText("", false); if (onEnde) onEnde("fehler:unklar"); return; }   // der Server hat nur geraten, das Gerät keinen Satz erkannt
         if (!gehoert.trim()) { fertig = true; if (onEnde) onEnde(t === "" ? "fehler:no-speech" : "fehler:network"); return; }
         if (v) vorab = { n: woerter.length, p: Promise.resolve(v) }; ende(g);
       });
@@ -360,6 +362,16 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
     aufraeumen();
     if (onEnde) onEnde(g);
   };
+  /** Dauerlärm, und das Gerät hat seinen Motor noch nicht : der Ton allein zeigt kein Satzende. Der Server hört zwischendurch mit ; sagt er zweimal dasselbe, ist der Satz zu Ende. */
+  const proben = () => {
+    if (probe.laeuft || probe.n >= PROBE.HOECHSTENS || aufnahmeLaenge < ZWEIT_TAKT * probe.ab) return; probe.laeuft = true; probe.n += 1; const bis = aufnahmeLaenge, ton = new Float32Array(bis); let q = 0; for (const a of aufnahme) { ton.set(a, q); q += a.length; }
+    fern({ ton, frist: OHR_ALLEIN_MS }).catch(() => null).then((t) => {
+      if (fertig || wartetZweit || verworfen || gestoppt) return; if (t == null) { probe.n = PROBE.HOECHSTENS; return; }   // der Server fehlt : es bleibt bei « Aufnahme beenden »
+      if (t && !gehoertStimme) { gehoertStimme = true; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } }
+      if (!t && bis >= ZWEIT_TAKT * leiseMs / 1000) return ende("fehler:no-speech");   // nur Lärm, niemand spricht
+      if (gleicherText(t, probe.text) && !offenesEnde(t)) { probe.fest = t; ende("ende"); return; } probe.text = t; probe.ab = bis / ZWEIT_TAKT + (t ? PROBE.MEHR_S : 2); probe.laeuft = false;
+    });
+  };
   const mikroZu = () => { try { if (strom) strom.getTracks().forEach((t) => t.stop()); } catch { /* nichts zurückzugeben */ } };
   /** Das Modell kommt noch : weiterladen, auch über eine kurze Netzlücke ; das Laden gehört dem Gerät und endet nicht mit diesem Satz. */
   const ladenBisDa = async () => { for (let v = 1; ; v++) { try { return await geraet.laden({}); } catch (e) { if (fertig || v >= LADEN_NOCHMAL || ["platz", "speicher", "browser"].includes(e && e.code)) throw e; await new Promise((ok) => { w.setTimeout(ok, LADEN_ABSTAND_MS); }); } } };
@@ -384,7 +396,7 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
 
     // Der Ton läuft unter josan:stimme_haus_1224 SOFORT an : wer gleich nach dem Griff zum Mikrofon spricht, verliert nichts, auch wenn das Gerät erst seine Dateien prüft.
     const AC = w.AudioContext || w.webkitAudioContext, nimmtAuf = server || frei || nachAn() || bereit; let takt = 0;
-    let gehoertStimme = false; const vorrat = []; let frisch = false;   // der Ton, bis Motor und Liste bereit sind ; `frisch` : das Modell wurde eben erst geladen, der Ton davor zählt nicht
+    const vorrat = []; let frisch = false;   // der Ton, bis Motor und Liste bereit sind ; `frisch` : das Modell wurde eben erst geladen, der Ton davor zählt nicht
     const anschliessen = async () => {
       try { ctx = new AC(); if (ctx.state === "suspended") await ctx.resume(); } catch { ende("fehler:audio-capture"); return false; }
       takt = ctx.sampleRate;
@@ -393,7 +405,7 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
         const nimm = (d) => {
           if (fertig || gestoppt) return;
           if ((zweitStand && zweitStand.kann && zweitStand.da) || nimmtAuf) { const k = auf16k(d, takt); aufnahme.push(k); aufnahmeLaenge += k.length; }
-          if (server && !h) { const st = pause(d, takt); if (nurServer) { if (st && !gehoertStimme) { gehoertStimme = true; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } } if (st === "fertig" || aufnahmeLaenge >= ZWEIT_TAKT * (OHR_MAX_S - 0.5)) ende("ende"); return; } }
+          if (server && !h) { const st = pause(d, takt); if (nurServer) { if (st && !gehoertStimme) { gehoertStimme = true; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } } const l = laerm(d, takt); if (l >= LAERM_S) proben(); if ((st === "fertig" && l <= RUHE_S) || aufnahmeLaenge >= ZWEIT_TAKT * (OHR_MAX_S - 0.5)) ende("ende"); return; } }
           tonS += d.length / takt; if (h) h.ton(d, takt); else vorrat.push(Float32Array.from(d));
           if (pauseFluss && h && pauseFluss(d, takt) === "fertig" && gehoert.trim() && !offenesEnde(gehoert) && Date.now() - textUm >= FLUSS.FEST_TEXT_MS) { schluss(); return; }   // der Ton schweigt und der Text steht : nicht noch auf das Satzende von Vosk warten
           if (wartetModell) { const st = pauseBereit(d, takt); if (st && uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } if (st === "fertig" && !frei) schluss(); }

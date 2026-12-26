@@ -966,7 +966,7 @@
      "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:116",
+   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:121",
    "bouton": "Ja, ausführen",
    "declencheur": "clic",
    "suivants": [
@@ -1010,7 +1010,7 @@
      "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:138",
+   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:144",
    "bouton": "Ja, rückgängig machen",
    "declencheur": "clic",
    "suivants": [],
@@ -3536,8 +3536,8 @@
     "src/legacy/App.jsx:13321",
     "src/legacy/App.jsx:13324",
     "src/legacy/App.jsx:13179",
-    "src/modules/abwesenheit/ohneSchirm1224.js:61",
-    "src/modules/abwesenheit/ohneSchirm1224.js:62"
+    "src/modules/abwesenheit/ohneSchirm1224.js:62",
+    "src/modules/abwesenheit/ohneSchirm1224.js:63"
    ],
    "ecrit": [
     {
@@ -3659,9 +3659,9 @@
     "src/legacy/App.jsx:13437",
     "src/legacy/App.jsx:13447",
     "src/legacy/App.jsx:13179",
-    "src/modules/abwesenheit/ohneSchirm1224.js:61",
     "src/modules/abwesenheit/ohneSchirm1224.js:62",
-    "src/modules/abwesenheit/ohneSchirm1224.js:98"
+    "src/modules/abwesenheit/ohneSchirm1224.js:63",
+    "src/modules/abwesenheit/ohneSchirm1224.js:99"
    ],
    "ecrit": [
     {
@@ -3727,9 +3727,9 @@
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13437",
     "src/legacy/App.jsx:13447",
-    "src/modules/abwesenheit/ohneSchirm1224.js:61",
     "src/modules/abwesenheit/ohneSchirm1224.js:62",
-    "src/modules/abwesenheit/ohneSchirm1224.js:98"
+    "src/modules/abwesenheit/ohneSchirm1224.js:63",
+    "src/modules/abwesenheit/ohneSchirm1224.js:99"
    ],
    "ecrit": [
     {
@@ -3783,9 +3783,9 @@
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13447",
     "src/legacy/App.jsx:13458",
-    "src/modules/abwesenheit/ohneSchirm1224.js:61",
     "src/modules/abwesenheit/ohneSchirm1224.js:62",
-    "src/modules/abwesenheit/ohneSchirm1224.js:88"
+    "src/modules/abwesenheit/ohneSchirm1224.js:63",
+    "src/modules/abwesenheit/ohneSchirm1224.js:89"
    ],
    "ecrit": [
     {
@@ -3841,8 +3841,8 @@
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13437",
     "src/legacy/App.jsx:13447",
-    "src/modules/abwesenheit/ohneSchirm1224.js:61",
-    "src/modules/abwesenheit/ohneSchirm1224.js:62"
+    "src/modules/abwesenheit/ohneSchirm1224.js:62",
+    "src/modules/abwesenheit/ohneSchirm1224.js:63"
    ],
    "ecrit": [
     {
@@ -3896,8 +3896,8 @@
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13437",
     "src/legacy/App.jsx:13447",
-    "src/modules/abwesenheit/ohneSchirm1224.js:61",
-    "src/modules/abwesenheit/ohneSchirm1224.js:62"
+    "src/modules/abwesenheit/ohneSchirm1224.js:62",
+    "src/modules/abwesenheit/ohneSchirm1224.js:63"
    ],
    "ecrit": [
     {
@@ -6898,6 +6898,7 @@
    "titre_de": "Plan an alle Eingeplanten senden",
    "appels": [
     "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136",
+    "src/modules/bestaetigung/zusagenUmzug1226.js:45",
     "src/modules/einsatzsteuerung/planSenden.js:914",
     "src/modules/einsatzsteuerung/planSenden.js:916",
     "src/modules/einsatzsteuerung/planSenden.js:928",
@@ -12922,7 +12923,7 @@
    "id": "koordination.entscheidungUebernehmen",
    "titre_de": "Entscheidung übernehmen (Aufgabe zum Fakt)",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:591",
     "src/modules/koordination/components/GfCockpit.jsx:1240",
     "src/modules/koordination/hooks.js:89",
     "src/modules/koordination/repository.js:397"
@@ -12952,7 +12953,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
+     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:610",
      "quoi": "entscheidung_uebernommen (logEreignis à l'écran)",
      "devrait": false
     },
@@ -12969,8 +12970,8 @@
    "id": "koordination.entscheidungDelegieren",
    "titre_de": "Entscheidung an eine Abteilung delegieren (mit Gesprächsfaden)",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:624",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:591",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:625",
     "src/modules/koordination/components/GfCockpit.jsx:1240",
     "src/modules/koordination/components/GfCockpit.jsx:1241",
     "src/modules/koordination/hooks.js:89",
@@ -13018,7 +13019,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
+     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:610",
      "quoi": "entscheidung_delegiert",
      "devrait": false
     }
@@ -13029,7 +13030,7 @@
    "id": "koordination.entscheidungSchliessen",
    "titre_de": "Fakt mit Grund schließen",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:658",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:659",
     "src/modules/koordination/components/GfCockpit.jsx:1240",
     "src/modules/koordination/hooks.js:131",
     "src/modules/koordination/repository.js:1789"
@@ -24653,6 +24654,32 @@
    ],
    "raison": "« Rückgängig » des tâches, objectifs, rapports, décisions et reports : l'image d'avant se remet si rien n'a changé depuis (rueckweg1224.js)",
    "teil": "koordination"
+  },
+  {
+   "id": "bestaetigung.zusagenNachziehen",
+   "appels": [
+    "src/modules/bestaetigung/zusagenUmzug1226.js:45",
+    "src/modules/bestaetigung/zusagenUmzug1226.js:49",
+    "src/modules/bestaetigung/zusageFolgt1226.js:123"
+   ],
+   "raison": "le oui suit la personne à sa place neuve, ses retours et ses cas avec lui ; qui est sorti du plan reçoit sa cloche ; le geste et son Ablauf sont dans D6 (bestaetigung.zusagen.nachziehen)",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "bestaetigung.antwortenZuruecksetzen",
+   "appels": [
+    "src/modules/bestaetigung/zusagenUmzug1226.js:33"
+   ],
+   "raison": "« Rückgängig » d'une Zusage nachgetragen dans le Lohn-Monat : la réponse d'avant se remet si rien n'est arrivé depuis ; motif et Verlauf",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "durchfuehrung.alleZuruecknehmen",
+   "appels": [
+    "src/modules/durchfuehrung/repository.js:633"
+   ],
+   "raison": "« Rückgängig » d'un constat en lot : seulement ce que ce geste a posé, un mois clos ou un constat changé reste ; inverse de durchfuehrung.alleDurchgefuehrt",
+   "teil": "bestdurch"
   }
  ],
  "nonEcritures": [
@@ -25236,7 +25263,7 @@
   {
    "appels": [
     "src/modules/abwesenheit/trittAn1224.js:26",
-    "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx:173",
+    "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx:174",
     "src/modules/ma-design/planGeoeffnet1224.js:40",
     "src/modules/ma-design/planGeoeffnet1224.js:42"
    ],
@@ -25263,6 +25290,14 @@
    ],
    "raison": "Map.delete (carte de travail des étapes du meilleur plan : un changement de véhicule d'une semaine à venir devient une tâche au Fuhrpark)",
    "teil": "einsatz"
+  },
+  {
+   "appels": [
+    "src/modules/bestaetigung/zusageFolgt1226.js:29",
+    "src/modules/durchfuehrung/absageTor1226.js:27"
+   ],
+   "raison": "Map.delete de la valeur forcée d'une clé, pour les bancs : aucune donnée",
+   "teil": "bestdurch"
   }
  ],
  "ecrans": [
@@ -27230,7 +27265,7 @@
   },
   {
    "lot": "mab3",
-   "text": "src/modules/maTeamB2/maGruppeAnsicht.js:17 — darfSchreiben exige g.verwalter : un MA simple membre d'un groupe Allgemein/Projekt ne voit jamais la saisie, alors que useMaGruppe.js:46-48 annonce le rétablissement de l'écriture du MA dans ces groupes et que sendenGeste (useMaGruppe.js:53) ne vérifie que l'Unterweisung — UI et geste incohérents."
+   "text": "src/modules/maTeamB2/maGruppeAnsicht.js:18 — darfSchreiben exige g.verwalter : un MA simple membre d'un groupe Allgemein/Projekt ne voit jamais la saisie, alors que useMaGruppe.js:46-48 annonce le rétablissement de l'écriture du MA dans ces groupes et que sendenGeste (useMaGruppe.js:53) ne vérifie que l'Unterweisung — UI et geste incohérents."
   },
   {
    "lot": "mab3",

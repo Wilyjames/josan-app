@@ -3,6 +3,7 @@
 //  Viele Aufträge wurden eine Aufgabe für die Einsatzleitung oder das QM. Hier : die Karte, die es dafür gibt ; fehlt Person, Tag oder Baustelle, eine Frage mit Knöpfen, nie eine geratene Karte.
 //  → null · Text des klaren Satzes · { kopf, mehr, frage, chips } : eine Rückfrage
 // ============================================================
+import { paketSatz } from "./gefahr1225.js";
 const FRAGWORT = "(ob|wer|wann|wie|wo|was|warum|welche\\p{L}*)";
 export function tlBuehne(z) {
   const { s, hat, R, ort, ortRe, orte, wer, WER, namen, kunde, tag, vor, nach, heute, D, text, gross, abt, ABT_ALLE, TEAM, TAG, jetzt, tagIso } = z; let m; const nimm = (x) => (m = R(x).exec(s)), nein = hat("(?:^|\\s)(?:nicht|nich|net|ned|kein\\p{L}*|nie)(?![\\p{L}])"), vorTag = vor && vor <= heute ? vor : heute;
@@ -27,7 +28,7 @@ export function tlBuehne(z) {
     if (hat("^(?:die\\s+)?(?:leistungsnachweise?n?|ln)\\b.*\\bvorbereiten$")) return "Bereite die Leistungsnachweise der Woche vor";
   }
   if (!wer && !nein && hat("\\b(?:anwesenheits|unterschriften|teilnehmer)liste\\p{L}*\\b") && !hat("\\?|\\bfehlt\\b")) return { kopf: "Eine Anwesenheitsliste zum Ausdrucken gibt es in der App nicht.", mehr: ["Wer gearbeitet hat, steht im Wochenplan und in den Ist-Zeiten. Der Kunde unterschreibt auf dem Leistungsnachweis."], frage: "Was möchtest du?", chips: [{ text: "Wer hat gearbeitet?", frage: "Wer war diese Woche da?" }, { text: "Leistungsnachweise öffnen", frage: "Öffne die Leistungsnachweise" }] };
-  if (hat("\\bnachweise?[\\s-]*paket\\b") && !nein && hat("\\b(?:brauch|erstell|mach|schnür)\\p{L}*\\b")) return ort ? `Erstell das Nachweis-Paket für ${ort}` : { kopf: "Das Nachweis-Paket gehört zu einer Baustelle.", frage: "Für welche Baustelle?", chips: wo((o) => `Erstell das Nachweis-Paket für ${o}`) };
+  if (hat("\\bnachweise?[\\s-]*paket\\b") && !nein && hat("\\b(?:brauch|erstell|mach|schnür)\\p{L}*\\b")) return ort ? paketSatz(ort, s) : { kopf: "Das Nachweis-Paket gehört zu einer Baustelle.", frage: "Für welche Baustelle?", chips: wo((o) => `Erstell das Nachweis-Paket für ${o}`) };
   if (ort && !nein && hat("\\bscan\\b") && hat("\\bzuordnen$")) return `Ordne den Scan der Baustelle ${ort} zu`;
 
   //  Etwas steht im Weg, ein Mangel : eine Abweichung, nie eine Aufgabe für das QM, nie « schließen »
@@ -51,7 +52,7 @@ export function tlBuehne(z) {
   if (hat("\\bwetter\\b") && hat("\\b(?:streusalz|glatteis|glätte|frost|streuen|regenjacke\\p{L}*|regen)\\b")) return `Wie wird das Wetter ${nach && nach > heute ? tag.toLowerCase() : "heute"}?`;
   if (ort && hat("\\b(?:sicherungsplan|sicherungsanweisung|betriebsanweisung|lageplan|bauplan)\\b") && hat("(?:\\b|\\B(?=[äöüÄÖÜ]))(?:wo|find\\p{L}*|such\\p{L}*|zeig\\p{L}*|öffne|brauch\\p{L}*)\\b")) return `Zeig mir die Dokumente zu ${ort}`;
   //  Wer steht heute in meinem Team
-  if (hat("^wer\\s+(?:ist|sind|is|arbeitet|kommt|hab)\\b.*\\b(?:bei\\s+mir|mit\\s+mir|in\\s+meine[mr]\\s+(?:team|truppe|kolonne))$") && !nein && !hat("\\b(?:krank|urlaub|frei|fehlt|sauer|böse)\\b")) return orte.length === 1 ? `Wer arbeitet ${tag || "heute"} in ${orte[0]}?` : { kopf: "Dein Team steht bei der Baustelle im Wochenplan.", frage: "Auf welcher Baustelle bist du?", chips: wo((o) => `Wer arbeitet ${(tag || "heute").toLowerCase()} in ${o}?`) };
+  if (hat("^wer\\s+(?:ist|sind|is|arbeitet|kommt|hab)\\b.*\\b(?:bei\\s+mir|mit\\s+mir|in\\s+meine[mr]\\s+(?:team|truppe|kolonne|schicht))$") && !nein && !hat("\\b(?:krank|urlaub|frei|fehlt|sauer|böse)\\b")) return orte.length === 1 ? `Wer arbeitet ${tag || "heute"} in ${orte[0]}?` : { kopf: "Dein Team steht bei der Baustelle im Wochenplan.", frage: "Auf welcher Baustelle bist du?", chips: wo((o) => `Wer arbeitet ${(tag || "heute").toLowerCase()} in ${o}?`) };
   //  Lob, eine Bestätigung, eine Durchsage
   if (wer && hat("^lob\\p{L}*\\b|\\bein\\s+lob\\s+(?:für|an)\\b|\\b(?:super|toll|klasse|spitze|prima)\\s+(?:gemacht|gearbeitet)\\b") && hat("\\b(?:chefin|chef|geschäftsführung|büro)\\b")) return `Frag die Geschäftsführung: ${wer} hat ${vor && vor < heute ? `am ${D(vor)}` : "heute"} super gearbeitet`;
   if (nimm(`^(?:schick|send|gib)\\p{L}*\\s+(?:dem|den|meinem|meinen)\\s+${TEAM}\\s+(?:die\\s+)?unterweisung\\s+(.{3,30}?)[\\s,]+(?:und\\s+)?(?:jeder|alle)\\s+(?:soll|sollen|muss|müssen)\\s+(?:sie\\s+|das\\s+)?(?:bestätigen|unterschreiben|lesen)$`)) return `Gib dem Team${ort ? ` in ${ort}` : ""} Bescheid: Bitte lest die Unterweisung ${gross(m[1])} und bestätigt sie`;

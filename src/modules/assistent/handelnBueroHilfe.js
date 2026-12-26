@@ -3,7 +3,7 @@
 //  qui reçoit quoi. Rien n'est écrit ici. Les gestes : handelnBuero.js et handelnBueroMehr.js.
 // ============================================================
 import { wocheFinden, leuteVon } from "./handelnEmpfaenger.js"; import { laufIdNeu } from "./handelnKonto.js";
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben } from "../../lib/roles.js"; import { merk } from "../../lib/assistent/lauf1226.js";
 import { zeitpunkt } from "../../lib/assistent/wacheSatz.js";
 import { isoWeek, dayDate, berlinTag, berlinTagPlus } from "../../lib/dates.js";
 
@@ -11,6 +11,8 @@ export const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim()
 export const klein = (v) => txt(v).toLowerCase();
 export const nurZeichen = (v) => klein(v).replace(/[^a-z0-9äöü]+/g, "");
 /** Une carte, un geste : le double envoi de la même carte est reconnu par la porte. */
+/** Die Nummer des Vorgangs (« josan-1798…-9rq2 ») ist gewürfelt : ihre Ziffern sagen nichts über die Karte (MA-1 26.12). */
+export const RUF = /^josan-\d{10,}-[a-z\d]+$/u;
 export const rufNeu = () => `josan-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 export const VERLAUF = "Den Vorgang im Verlauf eintragen";
 export const homonym = (l) => `Mehrere Personen heißen so: ${l.join(", ")}. Bitte Vor- und Nachnamen nennen.`;
@@ -76,10 +78,12 @@ export function wochenLesen(satz, welt, jetzt) {
 export const alsMuster = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 /** Die Wörter eines Namens ohne Klammern und Zeichen am Rand : « Halle (Nord Saarburg) » → Halle, Nord, Saarburg. */
 export const namensWorte = (n, trenner = /\s+/u) => String(n).split(trenner).map((x) => x.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")).filter(Boolean);
-export const orteIm = (welt) => [...new Set(((welt && welt.data && welt.data.weeks) || []).flatMap((w) => ((w && w.blocks) || []).flatMap((b) => (b && b.titles) || [])).map(txt).filter(Boolean))].sort((a, b) => b.length - a.length);
+const orteLesen = (weeks) => { const roh = new Set(); for (const w of weeks) for (const b of (w && w.blocks) || []) for (const t of [(b && b.titles) || []].flat()) roh.add(t); return [...new Set([...roh].map(txt).filter(Boolean))].sort((a, b) => b.length - a.length); };   // Z2 26.12 : jeder Name einmal geputzt, nicht jede Zelle
+export const orteIm = (welt) => { const weeks = (welt && welt.data && welt.data.weeks) || []; return [...merk("orte", [weeks], () => orteLesen(weeks))]; };
 const erstesWort = (x) => klein(x).split(/[\s\-/]+/u)[0] || "";
 /** Z0 et S2, 24.12 — les Baustellen dites dans la phrase : le nom entier ; sinon son premier mot (« Musterstadt » pour « Musterstadt Gbf », dès 4 lettres), s'il ne désigne qu'UNE Baustelle du plan. Deux Baustellen du même premier mot : aucune n'est devinée, on demande. */
-export function orteImSatz(satz, welt) {
+export function orteImSatz(satz, welt) { return [...merk("orteImSatz", [satz, (welt && welt.data && welt.data.weeks) || null], () => orteImSatzLesen(satz, welt))]; }
+function orteImSatzLesen(satz, welt) {
   const k = klein(satz), alle = orteIm(welt), ganz = alle.filter((x) => k.includes(klein(x))); if (ganz.length) return ganz;
   const w = new Set([...k.split(/[^\p{L}\p{N}-]+/u), ...k.split(/[^\p{L}\p{N}]+/u)].filter((x) => x.length >= 4)), kurz = alle.filter((x) => { const erst = erstesWort(x); return erst.length >= 4 && w.has(erst); });
   return kurz.length === 1 ? kurz : [];
@@ -138,3 +142,5 @@ export function nachrichten(leute, { kontext, welt, erinnern = false, zeilen, mi
 
 /** Der Punkt am Satzende geht weg, der eines Datums bleibt : « … am 28.12. » */
 export const ohneEndpunkt = (s) => { const t = txt(s).replace(/[\s!]+$/u, ""); return /(?:^|\D)\d{1,2}\.\d{1,2}\.$/u.test(t) ? t : t.replace(/[\s.!]+$/u, ""); };
+/** Was erst nach dem « Ja » gewählt wird (Foto, Datei). */
+export const GLEICH_WAHL = "wählst du gleich aus";

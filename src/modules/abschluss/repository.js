@@ -481,6 +481,7 @@ async function sperrStandVon(monat, { streng = false, gelesen = null } = {}) {
   const a = (wert || {})[monat] || null;
   if (a && a.status === "geschlossen") { monatStandMerken(monat, "zu"); return "zu"; }
   if (sicher) { monatStandMerken(monat, "offen"); return "offen"; }
+  if (!streng && String(monat) === heuteIso().slice(0, 7) && netzStumm()) { monatStandMerken(monat, "offen"); return "offen"; }   /* Z3 26.12 (netz:nicht_warten_1226) : im Tunnel wie ohne Netz ; der laufende Monat schließt erst nach seinem Ende */
   sperreUnbekanntMelden(ABSCHLUSS_KEY, monat); monatStandMerken(monat, "unbekannt");   // 24.12 (fix:monat_ungelesen_1224) : retenu pour que le refus dise « nicht gelesen »
   return "unbekannt";
 }
@@ -496,3 +497,5 @@ import { urlaubMonateZuMerken } from "../verwaltung/urlaubMonatZu.js"; import { 
 /** « Erneut laden » (lib/monatUngelesen1224.js) : la clé relue, puis l'autorité redemandée. Et quand la panne de cette clé est levée d'elle-même, les écrans redemandent. */
 monatLadenSetzen(async (monat) => { await leseFehlerErneut([ABSCHLUSS_KEY]); const stand = await sperrStandVon(monat); if (stand !== "unbekannt") { monatGelesen(); try { queryClient.invalidateQueries({ queryKey: ["abschluss"] }); } catch { /* hors React */ } } return stand; });
 aufLeseFehler(() => { try { if (!leseFehlerFuer(ABSCHLUSS_KEY) && sperrSicher(ABSCHLUSS_KEY)) monatGelesen(); } catch { /* doublure de banc */ } });
+import * as speicherNetz from "../../lib/storage.js";
+function netzStumm() { try { return speicherNetz.netzStummJetzt() === true; } catch { return false; } }

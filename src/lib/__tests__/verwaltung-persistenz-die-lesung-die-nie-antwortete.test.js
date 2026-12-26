@@ -251,7 +251,10 @@ describe("ABW-PERSISTANCE ROUGE-AVANT — une lecture en suspens gare toute la c
 
     const erster = beobachten(verwaltung.speichern("Pruefungsschein 150 SA Sakra"));
     await vi.advanceTimersByTimeAsync(31000);           // la borne de 30 s tombe
-    expect(erster.wert, "le premier est RELACHE, avec son 408").toBe("abgelehnt");
+    // 26.12.2026 (Z3) : relâché comme hors ligne, pas « refusé ». La saisie est dans la file de l'appareil ; « Nicht gespeichert » était faux,
+    // le serveur l'avait parfois déjà (storage.js, gesteNichtWarten).
+    expect(erster.wert, "le premier est RELACHE").toBe("gehalten");
+    expect(S.ausstehendeSchreibungen().map((x) => x.key), "et il attend dans la file").toContain(VERWALTUNG_KEY);
 
     const zweiter = beobachten(verwaltung.speichern("Bahnarzt-Untersuchung"));
     await vi.advanceTimersByTimeAsync(1000);

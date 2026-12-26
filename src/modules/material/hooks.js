@@ -5,7 +5,7 @@
 //  (lagerInventar/inventarRadar), en croisant l'inventaire avec le Verlauf
 //  de la planification → suivi TEMPS RÉEL.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { rueckgabenNachholenBeimOeffnen, ausstehendeSenden } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react"; import { rueckgabenNachholenBeimOeffnen, ausstehendeSenden, ausstandStand, ausstandBeobachten } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
 import { materialPapierkorb } from "./papierkorb1224.js"; import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { materialRepository, MATERIAL_KEY } from "./repository.js"; import { useLeseFehler } from "../../lib/leseFehlerHook.js"; import { lagerUngelesen } from "./logic.js"; import { uebergabeAntworten } from "./uebergabeWarten.js";
@@ -19,7 +19,7 @@ export function useMaterial() {
     queryKey: ["material", "inventar"],
     queryFn: () => materialRepository.uebersicht(),
   });
-  const lf = useLeseFehler(MATERIAL_KEY); const ungelesen = !!lf && !!(q.data && q.data.ohneStand); const gefallen = !!lf; const daten = q.data || LEER; useEffect(() => { if (q.data) { ausstehendeSenden().catch(() => {}); rueckgabenNachholenBeimOeffnen(); } }, [q.data]);   // K1-BAU-MAT3 (M2) : was auf das Netz wartete, geht über die Tür — ohne Schalter
+  const wartendNr = useSyncExternalStore(ausstandBeobachten, ausstandStand, ausstandStand); /* Z3 26.12 : eine wartende Rückgabe ist raus, der Stand vom Server ist derselbe : die Schirme lesen ihre Liste trotzdem neu */ const lf = useLeseFehler(MATERIAL_KEY); const ungelesen = !!lf && !!(q.data && q.data.ohneStand); const gefallen = !!lf; const daten = q.data || LEER; useEffect(() => { if (q.data) { ausstehendeSenden().catch(() => {}); rueckgabenNachholenBeimOeffnen(); } }, [q.data]);   // K1-BAU-MAT3 (M2) : was auf das Netz wartete, geht über die Tür — ohne Schalter
 
   return useMemo(() => {
     // Une mutation Material n'est jamais locale a un seul ecran : Bestand,
@@ -36,9 +36,9 @@ export function useMaterial() {
     };
     return {
       laedt: q.isLoading, gelesen: q.data !== undefined && !ungelesen, fehler: (!!q.isError && q.data === undefined) || ungelesen, gefallen,   // A4 (23.12) : Lesung gefallen, nur der Grundkatalog da → nicht gelesen · Z1 audit-fix 13.12 : « gelesen » ≠ « leer » (ligne existante, hooks.js est cité par numéro)
-      inventar: ungelesen ? lagerUngelesen(daten.inventar) : daten.inventar || [],
+      inventar: ungelesen || (q.isError && !q.data) ? lagerUngelesen(daten.inventar) : daten.inventar || [],
       bewegungen: daten.bewegungen || [],
-      rueckgaben: daten.rueckgaben || [],
+      rueckgaben: wartendNr ? [...(daten.rueckgaben || [])] : daten.rueckgaben || [],
       // 30.09.2026 · F1 (update 12) — le quatrième tiroir du MÊME magasin :
       // la consommation confirmée. Elle ne rejoint pas `bewegungen` parce que
       // `artikelStand` compterait chaque ligne comme une sortie de plus (le
@@ -105,7 +105,7 @@ export function useMaterial() {
       mieteSpeichern: aktion((a) => materialRepository.mieteSpeichern(a)), mieteRueckgabeBestaetigen: aktion((a) => materialRepository.mieteRueckgabeBestaetigen(a)), mieteRueckgabeZuruecknehmen: aktion((a) => materialRepository.mieteRueckgabeZuruecknehmen(a)), mieteArchivieren: aktion((a) => materialRepository.mieteArchivieren(a)), mieteWiederherstellen: aktion((a) => materialRepository.mieteWiederherstellen(a)), mieteKautionSetzen: aktion((a) => materialRepository.mieteKautionSetzen(a)),   /* 10.11.2026 · Mietmaterial : les cinq portes (repository.js, fin de fichier) */ verlustBuchen: aktion((a) => materialRepository.verlustBuchen(a)), defektErledigen: aktion((a) => materialRepository.defektErledigen(a)), // 27.10.2026 · audit n°12 — réparer ou mettre au rebut une pièce defekt
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, q.isError, ungelesen, gefallen]);
+  }, [q.data, q.isLoading, q.isError, ungelesen, gefallen, wartendNr]);
 }
 
 /**
