@@ -171,10 +171,17 @@ describe("h-css-postfach · forme de la feuille de densité téléphone", () => 
     expect(wert(akt, "flex")).toMatch(/^0 0 auto/);
   });
 
-  it("⑩ le bandeau Ressort dit qu'il défile par un dégradé de bord, pas par une barre", () => {
-    const z = regel(RS, "html[data-schirm-postfach] .zentrale");
-    expect(wert(z, "mask-image")).toMatch(/linear-gradient/);
-    expect(wert(z, "-webkit-mask-image")).toMatch(/linear-gradient/);
+  it("⑩ le bandeau Ressort dit qu'il défile par le dégradé de la barre, dans sa couleur : aucun masque ne la rend blanche", () => {
+    // 26.12.2026 (MA-TELEFON) : le masque d'ici effaçait la barre sombre à droite, par-dessus son propre dégradé (data-ueberlauf)
+    for (const r of RS.filter((x) => /\.zentrale$/.test(x.sel))) expect(wert(r.decl, "mask-image"), r.sel).toBeFalsy();
+  });
+
+  it("⑩b téléphone, WhatsApp et e-mail : trois liens ronds de 44 px, aucune largeur fixe sur leur enveloppe", () => {
+    const huelle = regel(RS, "html[data-schirm-postfach] .team-pill .kontakt-akt .contact-actions");
+    expect(wert(huelle, "width")).toBe("auto");
+    const knopf = regel(RS, "html[data-schirm-postfach] .team-pill .kontakt-akt .ca-btn.ca-btn");
+    expect(wert(knopf, "width")).toBe("44px"); expect(wert(knopf, "border-radius")).toBe("999px");
+    expect(RS.some((r) => /\.kontakt-akt\s*>\s*\*$/.test(r.sel))).toBe(false);
   });
 
   it("⑪ la feuille se pose UNE fois, et le marqueur se retire au démontage", () => {

@@ -103,6 +103,8 @@
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef [data-anker="lohn-pruef-ursache"] > .psp-geste { max-width: 34rem; }
 }
 /* 7 · au doigt : 44 px partout */
+/* 26.12. : « Frag Wily zu diesem Monat » se lit en entier à 360 */
+@media (max-width: 400px) { .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .psp-feld > input { padding-inline: var(--sp-1); } }
 @media (pointer: coarse), (max-width: 640px) {
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef > .sec-b { padding: 12px 16px 16px; }
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef :is(.pa2-btn, .pa2-chip, .pa-tabs > .chip-pick, .psp-mehr > summary, .pa-gruppe > summary, .kf-item-z-klick, .linkbtn, .psp-feld > input) { min-height: var(--tap, 44px); }

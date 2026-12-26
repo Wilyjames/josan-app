@@ -120,7 +120,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                 {zahl(mein.length)}
               </b>
               <small>
-                {"offene Positionen"}
+                {mein.length === 1 ? "offene Position" : "offene Positionen"}
               </small>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
@@ -131,7 +131,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                 {zahl(gesamt)}
               </b>
               <small>
-                {"Teile bei dir"}
+                {gesamt === 1 ? "Teil bei dir" : "Teile bei dir"}
               </small>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
@@ -142,7 +142,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                 {zahl(baustellenAnzahl)}
               </b>
               <small>
-                {"Baustellen"}
+                {baustellenAnzahl === 1 ? "Baustelle" : "Baustellen"}
               </small>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />

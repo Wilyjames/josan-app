@@ -33,7 +33,7 @@ const CSS = `
 .zws-p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin:0;padding:0;list-style:none}
 .zws-p li{display:contents}
 .zws-p span{min-width:0;font-size:var(--tbd-t-sm,.875rem);color:var(--tbd-body,inherit);overflow-wrap:anywhere}
-.zws-p span small{display:block;color:var(--tbd-muted,inherit)}
+.zws-p span small{display:block;font-size:var(--tbd-t-xs,.75rem);color:var(--tbd-muted,inherit)}
 .zws-p .zws-wert{display:flex;align-items:center;gap:8px;justify-content:flex-end;white-space:nowrap;font-variant-numeric:tabular-nums}
 .zws-knopf{min-height:38px;padding:0 var(--tbd-s3,12px);border:1px solid var(--tbd-line,#ccc);border-radius:999px;background:var(--tbd-card,#fff);color:var(--tbd-ink,inherit);font:inherit;font-size:var(--tbd-t-sm,.875rem);font-weight:600;cursor:pointer}
 .zws-knopf:focus-visible{outline:2px solid var(--tbd-ring,currentColor);outline-offset:2px}
