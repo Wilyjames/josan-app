@@ -498,3 +498,503 @@ qm-f14	k7	Was wurde heute neu gemeldet im Register?
 pers-f1	k7	Wessen Ersthelferschein läuft ab?
 qm-f6	k7	Welche gefährlichen Fehler passieren immer wieder?
 fz-f21	k7	Wer hat dieses Jahr eine Beule in den Bus gefahren?
+qm-f11	k7	Welche Korrektur war umsonst?
+qm-f11	k7	Maßnahme ohne Wirkung
+qm-f11	k7	Was hat nichts gebracht?
+qm-f11	k7	Trotz Korrektur nicht besser
+qm-f11	k7	Unwirksame Maßnahmen zeigen
+qm-f11	k7	Wo sind wir gescheitert?
+qm-f11	k7	Problem kam zurück, wo?
+qm-f11	k7	Vergebliche Verbesserungen
+qm-f11	k7	Wirkung nicht erreicht
+qm-f11	k7	Was müssen wir nachbessern?
+qm-f11	k7	Wir haben viel geändert, aber bei welchen Fällen hat die Änderung am Ende gar nicht geholfen?
+qm-f11	k7	Es ärgert mich, wenn etwas zweimal passiert, wo war unsere erste Lösung nicht gut genug?
+qm-f11	k7	Bei der Nachkontrolle kam manchmal heraus, dass der Mangel noch da ist, bei welchen war das so?
+qm-f11	k7	Die Schulung zur Absperrung sollte alles besser machen, wurde sie später als nicht wirksam bewertet?
+qm-f11	k7	Ich möchte nicht wissen, was offen ist, sondern was erledigt wurde und trotzdem nicht funktioniert hat.
+qm-f11	k7	Welche Vorbeugung müssen wir neu überlegen, weil die alte ins Leere gelaufen ist?
+qm-f11	k7	Hat eine der Verbesserungen vom Herbst bei der Bewertung ein Nein bekommen?
+qm-f11	k7	Sag mir ehrlich, welche unserer Ideen das Problem nicht gelöst haben.
+qm-f11	k7	Der Auditor hat gefragt, was wir tun, wenn eine Lösung nicht greift, haben wir dafür ein Beispiel?
+qm-f11	k7	Bei welchem Mangel mussten wir noch einmal ran, weil es beim ersten Mal nicht gereicht hat?
+qm-f11	k7	äh welche maßnahme hat denn nix gebracht
+qm-f11	k7	sag mal gibts korrekturen die nich funktioniert haben
+qm-f11	k7	hallo ähm was haben wir gemacht und es war trotzdem wieder kaputt
+qm-f11	k7	also wo stand am ende drin nicht wirksam
+qm-f11	k7	welche sache hat nich geholfen kannste das sehen
+qm-f11	k7	ja äh die maßnahme mit den schildern hat die was gebracht oder nich
+qm-f11	k7	gib ma alle wo die wirkung nein is
+qm-f11	k7	wo müssen wir nochma ran weils nich geklappt hat
+qm-f11	k7	was war für die katz bei den korrekturen
+qm-f11	k7	äh is irgendwas durchgefallen bei der wirksamkeit
+qm-f11	k7	Wat hat denn nüscht jebracht?
+qm-f11	k7	Welche Maßnahme hot nix gnutzt?
+qm-f11	k7	Was hot net gholfe?
+qm-f11	k7	Wos war fia'n Hugo bei de Korrekturn?
+qm-f11	k7	Welsche Maßnahm hot nix gebrocht?
+qm-f11	k7	Wat war allet für die Katz im QM?
+qm-f11	k7	Wo is dat Problem trotzdem noch da?
+qm-f11	k7	Maßnahme gemacht, aber nicht gut geworden, welche?
+qm-f11	k7	Was hot am End nix taugt?
+qm-f11	k7	Wo hätt ma's glei bleim lassn kenna?
+qm-f4	k7	Wo wissen wir noch nicht, ob die Korrektur geholfen hat?
+qm-f6	k7	Welches Problem kommt überall wieder?
+qm-f2	k7	Welche Maßnahme wurde nicht pünktlich umgesetzt?
+qm-f4	k7	Bei welcher Verbesserung fehlt die Beurteilung der Wirkung?
+qm-f12	k7	Wer sollte die Beschilderung verbessern?
+qm-f16	k7	Woran hängt es, dass der Fall Moorfeld nicht zugeht?
+qm-f1	k7	Was ist noch immer nicht behoben?
+ln-f2	k7	Welcher Nachweis ging wieder zurück und weshalb?
+qm-f6	k7	Welche Nachlässigkeit sehen wir auf allen Gleisbaustellen?
+qm-f20	k7	Wo häufen sich die Mängel am stärksten?
+qm-f12	k7	Wer kümmert sich um welche Maßnahme?
+qm-f12	k7	Verantwortliche im QM?
+qm-f12	k7	Wer macht die Korrektur?
+qm-f12	k7	Zuständigkeiten bei den Mängeln
+qm-f12	k7	Maßnahmen nach Person
+qm-f12	k7	Wer hat was übernommen?
+qm-f12	k7	Bei wem liegt der Fall?
+qm-f12	k7	Hanke, welche Maßnahmen?
+qm-f12	k7	Wen muss ich da ansprechen?
+qm-f12	k7	Maßnahme ohne Zuständigen?
+qm-f12	k7	Ich will nicht jeden einzeln anrufen, sag mir bitte, welcher Kollege welche Verbesserung auf dem Tisch hat.
+qm-f12	k7	Für die Absperrung in Moorfeld hatte sich jemand gemeldet, wer war das noch mal?
+qm-f12	k7	Bevor ich nachhake, möchte ich wissen, an wen die einzelnen Korrekturen vergeben sind.
+qm-f12	k7	Im Register steht zu jedem Fall ein Name, kannst du mir die Namen mit den Aufgaben vorlesen?
+qm-f12	k7	Der Prüfer will zu jeder Maßnahme eine Person sehen, haben wir überall eine eingetragen?
+qm-f12	k7	Marit geht in Elternzeit, welche Maßnahmen hängen an ihr und müssen umverteilt werden?
+qm-f12	k7	Mir ist nicht klar, wer bei der Beschilderung in Eichhagen den Hut aufhat.
+qm-f12	k7	Hat sich für den Mangel mit dem Protokoll schon jemand gefunden, der ihn abarbeitet?
+qm-f12	k7	Wer von uns hat gerade am meisten Korrekturen am Hals?
+qm-f12	k7	Ich brauche einen Ansprechpartner für jeden offenen Punkt, wer steht da jeweils drin?
+qm-f12	k7	äh wer macht denn die maßnahme mit den schildern
+qm-f12	k7	sag mal wer is da eigentlich zuständig bei den mängeln
+qm-f12	k7	hallo ich such den verantwortlichen für die korrektur in kaltenbrück
+qm-f12	k7	wer hat das übernommen mit der absperrung weißt du das
+qm-f12	k7	also ähm wer muss was machen bei den abweichungen
+qm-f12	k7	an wen geht die maßnahme is da n name dran
+qm-f12	k7	äh hat malte noch maßnahmen auf seinem namen
+qm-f12	k7	gib ma durch wer sich worum kümmert im qm
+qm-f12	k7	wen ruf ich an wegen dem mangel in lindenau
+qm-f12	k7	ja wer hat denn die vorbeugung an der backe
+qm-f12	k7	Wer kümmert sich'n um de Maßnahmen?
+qm-f12	k7	Wer hot denn d'Verantwortung für d'Korrektur?
+qm-f12	k7	Wea macht'n des mit de Maßnahmen?
+qm-f12	k7	Wer isch für die Maßnahme zuständig, gell?
+qm-f12	k7	Wat hat der Hanke allet an Maßnahmen?
+qm-f12	k7	Wer hot die Sach mit de Absperrung am Hals?
+qm-f12	k7	Wer hat sich denn da den Hut uffjesetzt?
+qm-f12	k7	Welche Kollege macht welche Korrektur?
+qm-f12	k7	Wä is für die Mängel in Eichhagen verantwortlich?
+qm-f12	k7	Bei wem hängt'n dat fest mit de Korrektur?
+koo-f20	k7	Welche Aufgaben hat Marit noch offen?
+qm-f2	k7	Welche Korrektur ist nicht rechtzeitig gekommen?
+dok-f20	k7	Wer hat heute etwas am Register geändert?
+dok-f20	k7	Wer hat heute am Mangel Moorfeld etwas geändert?
+ln-f10	k7	Wer hat seinen Nachweis noch nicht geschickt?
+qm-f3	k7	Was hat in Eichhagen mit der Beschilderung nicht gestimmt?
+qm-f16	k7	Was muss Hanke noch liefern, damit der Fall geschlossen wird?
+qm-f4	k7	Welche Korrekturen muss ich noch auf Wirkung prüfen?
+qm-f10	k7	Wer hat sich bei der Arbeit verletzt?
+qm-f8	k7	Welcher Kunde hat eine Beschwerde laufen?
+qm-f13	k7	Ergebnis vom Audit?
+qm-f13	k7	Was kam beim Audit raus?
+qm-f13	k7	Auditbericht, kurz bitte
+qm-f13	k7	Feststellungen des Prüfers
+qm-f13	k7	Letzte Prüfung bestanden?
+qm-f13	k7	Wie lief das Audit?
+qm-f13	k7	Was hat der Zertifizierer gesagt?
+qm-f13	k7	Auflagen aus der Prüfung
+qm-f13	k7	Hinweise des Auditors
+qm-f13	k7	Haben wir bestanden?
+qm-f13	k7	Ich war beim Audit nicht dabei, kannst du mir sagen, was am Ende dabei herausgekommen ist?
+qm-f13	k7	Der Prüfer hat sich damals viel notiert, welche Punkte standen nachher im Bericht?
+qm-f13	k7	Bevor der nächste Termin kommt, möchte ich noch einmal lesen, was uns beim letzten Mal angekreidet wurde.
+qm-f13	k7	Wie viele Haupt- und Nebenabweichungen hat uns die Zertifizierungsstelle aufgeschrieben?
+qm-f13	k7	Die Geschäftsführung will in zwei Sätzen wissen, wie die Überprüfung durch die Externen ausgegangen ist.
+qm-f13	k7	Gab es bei der internen Prüfung im Frühjahr etwas Ernstes oder nur Kleinigkeiten?
+qm-f13	k7	Ich suche das Fazit des Auditors, also ob alles gut war oder was er sehen wollte.
+qm-f13	k7	Hat uns der Prüfer Empfehlungen mitgegeben, die wir noch nicht umgesetzt haben?
+qm-f13	k7	Das war doch diese zweitägige Prüfung im Büro, was hat die eigentlich ergeben?
+qm-f13	k7	Mit welchem Urteil sind die Auditoren damals wieder abgereist?
+qm-f13	k7	äh was kam denn raus beim audit
+qm-f13	k7	sag ma wie is die prüfung ausgegangen
+qm-f13	k7	hallo hat der auditor was gefunden bei uns
+qm-f13	k7	ähm haben wir das audit eigentlich bestanden oder nich
+qm-f13	k7	was hat der prüfer aufgeschrieben kannste das mal vorlesen
+qm-f13	k7	also das letzte audit gabs da feststellungen
+qm-f13	k7	ja äh ergebnis vom audit bitte
+qm-f13	k7	hat der von der zertifizierung gemeckert
+qm-f13	k7	sind wir durchgekommen bei der prüfung
+qm-f13	k7	was stand im auditbericht drin nur grob
+qm-f13	k7	Wat is'n beim Audit rausjekommen?
+qm-f13	k7	Wia is's Audit ausganga?
+qm-f13	k7	Was isch beim Audit rauskomme?
+qm-f13	k7	Hot da Auditor wos gfundn?
+qm-f13	k7	Sin mer beim Audit durchkumme?
+qm-f13	k7	Wie war dat Audit, jut oder schlecht?
+qm-f13	k7	Was hot de Prüfer uffgeschribbe?
+qm-f13	k7	Audit war gut? Was hat Mann gesagt?
+qm-f13	k7	Hammer die Prüfung gschafft?
+qm-f13	k7	Wat hät dä Prüfer jesaht?
+qm-f9	k7	Wann kommen die Auditoren wieder?
+qm-f5	k7	Was würde der Auditor morgen in Wiesengrund finden?
+qm-f1	k7	Welche Feststellungen sind noch offen?
+qm-f7	k7	Wie viele der siebzehn Bahnreformen sind belegt?
+qm-f8	k7	Hat sich ein Auftraggeber über uns beklagt?
+qm-f14	k7	Welche Abweichung kam gestern dazu?
+dok-f2	k7	Wo liegt der Auditbericht?
+dok-f4	k7	Was belegt der Auditbericht?
+qm-f9	k7	Haben wir schon ein Datum für die nächste Zertifizierung?
+qm-f3	k7	Welche Beanstandungen gab es in Kaltenbrück?
+qm-f14	k7	Neue Abweichungen?
+qm-f14	k7	Neueste Mängel zeigen
+qm-f14	k7	Was kam frisch rein?
+qm-f14	k7	Neu gemeldet heute?
+qm-f14	k7	Zugänge im Register
+qm-f14	k7	Seit gestern neue Mängel?
+qm-f14	k7	Letzte Meldungen Qualität
+qm-f14	k7	Frische Beanstandungen
+qm-f14	k7	Was ist diese Woche dazugekommen?
+qm-f14	k7	Jüngste Fälle im QM
+qm-f14	k7	Ich habe das Register am Freitag zuletzt angeschaut, was ist seitdem neu eingetragen worden?
+qm-f14	k7	Mir reicht das Neue, die alten Mängel kenne ich alle, also was ist gerade erst gemeldet worden?
+qm-f14	k7	Kam über das Wochenende eine Meldung herein, von der ich noch nichts weiß?
+qm-f14	k7	Jeden Morgen möchte ich kurz hören, ob jemand draußen einen neuen Fehler aufgenommen hat.
+qm-f14	k7	Seit ich im Urlaub war, sind bestimmt ein paar Fälle hinzugekommen, welche sind das?
+qm-f14	k7	Die Bauleiter sollten ihre Funde gleich melden, ist diese Woche etwas von ihnen angekommen?
+qm-f14	k7	Welche Beanstandung wurde als letzte angelegt und worum geht es darin?
+qm-f14	k7	Gibt es seit unserer Besprechung am Dienstag zusätzliche Einträge bei den Abweichungen?
+qm-f14	k7	Bevor ich ins Büro fahre: Muss ich mich heute auf einen neuen Qualitätsfall einstellen?
+qm-f14	k7	Sind in den letzten Tagen Mängel eröffnet worden, die noch keiner angefasst hat?
+qm-f14	k7	äh gibts was neues bei den mängeln
+qm-f14	k7	sag ma is heute was reingekommen im qm
+qm-f14	k7	hallo welche abweichungen sind neu seit gestern
+qm-f14	k7	ähm ich war krank was is dazugekommen an fällen
+qm-f14	k7	hat einer n neuen mangel gemeldet
+qm-f14	k7	was wurde zuletzt eingetragen im register
+qm-f14	k7	also nur die neuen bitte nich die ganze liste von den abweichungen
+qm-f14	k7	äh is seit montag was passiert bei der qualität
+qm-f14	k7	gib ma die letzten meldungen durch vom qm
+qm-f14	k7	kam noch was rein an beanstandungen heute
+qm-f14	k7	Jibt's wat Neuet bei de Mängel?
+qm-f14	k7	Gibt's wos Neis bei de Mängl?
+qm-f14	k7	Isch ebbes Neis reikomme bei de Abweichunge?
+qm-f14	k7	Wat is denn dazujekommen diese Woch?
+qm-f14	k7	Hot's widder neue Mängel gewwe?
+qm-f14	k7	Is wat Frischet im Register?
+qm-f14	k7	Wos hams heid neu gmeldt?
+qm-f14	k7	Neue Fehler gekommen diese Woche?
+qm-f14	k7	Was isch seit geschtern neu im QM?
+qm-f14	k7	Gibbet neue Beanstandungen, wo ich noch nix von weiß?
+qm-f1	k7	Welche alten Fälle sind noch offen?
+dok-f7	k7	Welche Dateien kamen heute neu dazu?
+plan-f10	k7	Was ist seit gestern im Plan neu?
+sys-f2	k7	Was hat sich seit gestern in der App getan?
+qm-f13	k7	Was wurde bei der letzten Prüfung festgestellt?
+dok-f3	k7	Welche Akten wurden gestern bearbeitet?
+qm-f10	k7	Gab es heute einen neuen Unfall?
+qm-f2	k7	Welche Maßnahmenfrist ist gestern abgelaufen?
+qm-f8	k7	Welche Kundenbeschwerden sind noch nicht beantwortet?
+qm-f15	k7	Welche Kontrollen sind diese Woche noch nicht gemacht?
+qm-f15	k7	Fehlende Kontrollen?
+qm-f15	k7	Wo wurde nicht kontrolliert?
+qm-f15	k7	Kontrollgänge offen?
+qm-f15	k7	Baustellen ohne Prüfung
+qm-f15	k7	Welche Begehung steht aus?
+qm-f15	k7	Ausstehende Baustellenkontrollen
+qm-f15	k7	Wer war noch nicht draußen?
+qm-f15	k7	Kontrollprotokoll fehlt, wo?
+qm-f15	k7	Lücken bei den Kontrollen
+qm-f15	k7	Ungeprüfte Baustellen
+qm-f15	k7	Wir müssen jede Baustelle regelmäßig anschauen, bei welchen ist das noch nicht passiert?
+qm-f15	k7	Ich plane meine Tour für nächste Woche, wo war schon lange niemand mehr zum Kontrollieren?
+qm-f15	k7	Der Auditor wird nach den Begehungen fragen, für welche Einsätze haben wir keine einzige?
+qm-f15	k7	Sag mir bitte, an welchen Orten der Bauleiter seinen Rundgang noch nicht eingetragen hat.
+qm-f15	k7	In diesem Monat waren zehn Kontrollen vorgesehen, welche davon wurden nicht gemacht?
+qm-f15	k7	Haben wir irgendwo gearbeitet, ohne dass jemand die Sicherung vor Ort überprüft hat?
+qm-f15	k7	Es reicht nicht, dass alles läuft, es muss auch jemand nachgesehen haben, wo fehlt das?
+qm-f15	k7	Falls bei einer Baustelle der Eintrag für die letzte Überprüfung leer ist, nenn sie mir.
+qm-f15	k7	Welche Prüfgänge sind wir uns noch schuldig, bevor der Monat zu Ende ist?
+qm-f15	k7	Zu welchen Baustellen gibt es kein ausgefülltes Kontrollblatt?
+qm-f15	k7	äh welche kontrollen haben wir noch nich gemacht
+qm-f15	k7	sag mal wo war noch keiner gucken
+qm-f15	k7	hallo ich muss kontrollieren fahren welche baustelle fehlt noch
+qm-f15	k7	ähm gibts baustellen ohne begehung
+qm-f15	k7	wo steht noch keine kontrolle drin
+qm-f15	k7	also die rundgänge welche sind da noch offen
+qm-f15	k7	hat in moorfeld überhaupt mal einer kontrolliert oder fehlt das noch
+qm-f15	k7	gib ma die baustellen wo die prüfung noch aussteht
+qm-f15	k7	äh diese woche schon alles kontrolliert oder was fehlt
+qm-f15	k7	wo müsst ich noch hin zum nachgucken
+qm-f15	k7	Wo war'n noch keener kontrollieren?
+qm-f15	k7	Wo hot no koana kontrolliert?
+qm-f15	k7	Wo isch no net kontrolliert worre?
+qm-f15	k7	Wat fehlt'n noch an Kontrollen?
+qm-f15	k7	Welsche Baustell is noch net gepriift?
+qm-f15	k7	Wo muss i no hi zum Kontrolliern?
+qm-f15	k7	Wo is noch keiner jucken jewesen dies Woch?
+qm-f15	k7	Welche Baustelle noch keine Kontrolle?
+qm-f15	k7	Wo simmer no net gwä zum Prüfe?
+qm-f15	k7	Wo hätten wa längst mal kontrollieren müssen?
+qm-f4	k7	Wo steht die Prüfung der Wirksamkeit noch aus?
+qm-f9	k7	Wann ist die nächste große Prüfung im Haus?
+dok-f1	k7	Welche Dokumente haben wir für Moorfeld noch nicht?
+ln-f7	k7	Welche LN warten auf meine Kontrolle?
+qm-f5	k7	Hätte ein Prüfer in Erlenbrück etwas zu meckern?
+ln-f1	k7	Von welchen Einsätzen fehlt der Nachweis für diese Woche?
+qm-f3	k7	Was hat die Kontrolle in Lindenau an Mängeln gebracht?
+lohn-f4	k7	Wo sind die Arbeitszeiten noch nicht eingetragen?
+qm-f16	k7	Welche Angabe fehlt noch, um den Mangel abzuschließen?
+qm-f12	k7	Wer ist für die Korrektur nach der Begehung zuständig?
+qm-f16	k7	Warum geht der Fall nicht zu?
+qm-f16	k7	Was fehlt zum Abschluss?
+qm-f16	k7	Abweichung schließen, was noch?
+qm-f16	k7	Woran hängt der Mangel?
+qm-f16	k7	Kann ich den Fall schließen?
+qm-f16	k7	Fehlende Angaben zur Abweichung
+qm-f16	k7	Voraussetzungen zum Abschließen
+qm-f16	k7	Mangel Moorfeld fertig machen
+qm-f16	k7	Was brauche ich zum Schließen?
+qm-f16	k7	Fall Eichhagen, was ist offen daran?
+qm-f16	k7	Ich will die Beanstandung von Kaltenbrück endlich vom Tisch haben, was muss ich dafür noch eintragen?
+qm-f16	k7	Das System lässt mich den Vorgang nicht abschließen, welche Angabe ist denn noch leer?
+qm-f16	k7	Beim Mangel mit der Absperrung ist alles erledigt, trotzdem steht er noch auf offen, was fehlt da?
+qm-f16	k7	Bevor der Prüfer kommt, möchte ich drei Fälle zumachen, was ist bei jedem noch zu tun?
+qm-f16	k7	Fehlt noch die Ursache, die Maßnahme oder die Bewertung, damit der Vorgang fertig ist?
+qm-f16	k7	Welche Schritte liegen noch zwischen dem jetzigen Stand und einem geschlossenen Fall?
+qm-f16	k7	Hanke sagt, er sei mit der Korrektur fertig, reicht das, um die Abweichung zuzumachen?
+qm-f16	k7	Mir fehlt der Überblick, was für den Abschluss einer Beanstandung alles vorliegen muss.
+qm-f16	k7	Woran scheitert es, dass die Geschichte mit dem Protokoll seit Wochen nicht beendet wird?
+qm-f16	k7	Wenn ich den Fall Lindenau heute beenden will, welchen Nachweis brauche ich dann noch?
+qm-f16	k7	äh was brauch ich noch damit der mangel zu is
+qm-f16	k7	sag ma warum is der fall noch offen was fehlt da
+qm-f16	k7	hallo ich kann das nich schließen was fehlt denn
+qm-f16	k7	also ähm die abweichung eichhagen was muss da noch rein
+qm-f16	k7	was muss ich noch machen bis der fall weg is
+qm-f16	k7	is da alles drin um den mangel abzuschließen
+qm-f16	k7	äh fehlt da noch die ursache oder was
+qm-f16	k7	woran liegts dass das nich zugeht mit der abweichung
+qm-f16	k7	kann der fall jetzt zu oder fehlt noch was
+qm-f16	k7	ja der mangel in moorfeld was noch bis zum schluss
+qm-f16	k7	Wat fehlt'n noch, dat der Fall zu is?
+qm-f16	k7	Wos brauch i no, dass i den Mangl zuamacha ko?
+qm-f16	k7	Was fehlt no zum Zumache?
+qm-f16	k7	Warum jeht der Fall nich zu?
+qm-f16	k7	Was brauch isch noch, um des zu schließe?
+qm-f16	k7	Wie krieg ich dat Ding endlich zu?
+qm-f16	k7	Was hängt'n da no bei dem Mangel?
+qm-f16	k7	Ich will Fall fertig machen, was fehlt?
+qm-f16	k7	Woran klemmt et bei de Abweichung?
+qm-f16	k7	Was muss no nei, dass die Abweichung furt isch?
+ln-f5	k7	Was muss in den Entwurf noch hinein, bevor er rausgeht?
+qm-f1	k7	Welche Vorgänge sind noch nicht geschlossen?
+qm-f12	k7	Wer muss den Fall Kaltenbrück fertig machen?
+qm-f4	k7	Fertig gemeldet, aber wer hat den Erfolg noch nicht geprüft?
+dok-f1	k7	Was fehlt noch in der Akte der Baustelle Lindenau?
+ln-f12	k7	Welche Nachweise können abgerechnet werden?
+pers-f35	k7	Was fehlt noch in der Akte von Bosse?
+qm-f2	k7	Bei welchen Fällen ist der Termin schon vorbei?
+pro-f2	k7	Was fehlt uns, um den Auftrag anzunehmen?
+qm-f11	k7	Welche Korrektur müssen wir wiederholen, weil sie nicht gewirkt hat?
+qm-f20	k7	Meiste Mängel, wo?
+qm-f20	k7	Schlimmste Baustelle?
+qm-f20	k7	Mängel-Spitzenreiter
+qm-f20	k7	Welche Baustelle ist Schlusslicht?
+qm-f20	k7	Baustellen nach Fehlern sortiert
+qm-f20	k7	Baustelle mit Mängelrekord
+qm-f20	k7	Höchste Zahl an Abweichungen
+qm-f20	k7	Problembaustelle Nummer eins
+qm-f20	k7	Top drei der Mängel
+qm-f20	k7	Wo läuft es am schlechtesten?
+qm-f20	k7	Ich kann nicht überall gleichzeitig sein, an welchem Ort ist am meisten schiefgegangen?
+qm-f20	k7	Wenn du die Baustellen nach der Anzahl der Beanstandungen ordnest, wer steht dann ganz oben?
+qm-f20	k7	Mein Gefühl sagt Moorfeld, aber wo haben wir wirklich die größte Zahl an Fehlern?
+qm-f20	k7	Die Chefin will wissen, welches Projekt uns bei der Qualität die meisten Sorgen macht.
+qm-f20	k7	Zähl bitte einmal die Abweichungen je Baustelle und nenn mir die mit den meisten.
+qm-f20	k7	Wo sollte ich als Erstes hinfahren, wenn ich nach der Menge der Mängel gehe?
+qm-f20	k7	Gibt es einen Einsatzort, der bei den Beanstandungen deutlich über allen anderen liegt?
+qm-f20	k7	Bei fünf Baustellen gleichzeitig wüsste ich gern, welche davon am schlechtesten dasteht.
+qm-f20	k7	Welcher Ort fällt durch besonders viele Verstöße auf?
+qm-f20	k7	Hat Kaltenbrück wirklich mehr Mängel als Eichhagen, oder liegt eine dritte Baustelle vorn?
+qm-f20	k7	äh welche baustelle hat denn die meisten fehler
+qm-f20	k7	sag mal wo is es am schlimmsten mit den mängeln
+qm-f20	k7	hallo wo haben wir am meisten abweichungen
+qm-f20	k7	ähm nach anzahl sortiert die baustellen mit mängeln
+qm-f20	k7	wer is spitzenreiter bei den beanstandungen
+qm-f20	k7	welche baustelle macht uns die meisten probleme bei der qualität
+qm-f20	k7	also die mit den meisten verstößen welche is das
+qm-f20	k7	gib ma die drei schlechtesten durch
+qm-f20	k7	wo is am meisten schiefgelaufen
+qm-f20	k7	äh is moorfeld die schlimmste oder welche
+qm-f20	k7	Wo hammer'n de meischte Mängel?
+qm-f20	k7	Wo san de meistn Mängl?
+qm-f20	k7	Welche Baustell hot am meischte Fehler?
+qm-f20	k7	Wo ham wa'n de meesten Mängel?
+qm-f20	k7	Wo is et am schlimmsten?
+qm-f20	k7	Wo hakt's denn am ärgschte?
+qm-f20	k7	Welsche Baustell is die schlechtst?
+qm-f20	k7	Welche Baustelle hat viel viel Fehler?
+qm-f20	k7	Wo is dat meiste kaputtjejangen?
+qm-f20	k7	Wo schaugts am schlechtestn aus?
+plan-f25	k7	Auf welcher Baustelle sind die meisten Leute?
+qm-f3	k7	Wie viele Mängel hat Moorfeld?
+ln-f6	k7	Bei welchem Kunden gehen die meisten Nachweise zurück?
+qm-f6	k7	Welcher Fehler kommt am häufigsten auf ähnlichen Baustellen vor?
+plan-f31	k7	Welcher Auftraggeber macht den meisten Ärger?
+qm-f1	k7	Wie viele Beanstandungen sind noch offen?
+dok-f1	k7	Auf welcher Baustelle fehlen noch Unterlagen?
+qm-f15	k7	Welche Baustelle wurde noch nie kontrolliert?
+wi-f10	k7	Welche Rechnungen hat der Kunde noch nicht überwiesen?
+qm-f5	k7	Welche Lücken hätte Kaltenbrück bei einer Prüfung?
+dok-f1	k7	Fehlende Unterlagen Moorfeld?
+dok-f1	k7	Kaltenbrück, Papiere vollständig?
+dok-f1	k7	Was fehlt in der Baustellenakte?
+dok-f1	k7	Eichhagen, welche Dokumente brauchen wir noch?
+dok-f1	k7	Akte Erlenbrück lückenhaft?
+dok-f1	k7	Unterlagen Lindenau komplett?
+dok-f1	k7	Fehlt der Sicherungsplan Wiesengrund?
+dok-f1	k7	Dokumentenlücken bei der Baustelle
+dok-f1	k7	Moorfeld, was müssen wir noch besorgen?
+dok-f1	k7	Welche Papiere fehlen vor Ort?
+dok-f1	k7	Am Montag geht es in Erlenbrück los, haben wir dafür alle Papiere oder müssen wir noch etwas anfordern?
+dok-f1	k7	Der Teamleiter fragt nach dem Sicherungsplan für Eichhagen, ist die Akte dort überhaupt vollständig?
+dok-f1	k7	Ich möchte nicht ohne Unterlagen dastehen, was ist für die Baustelle Lindenau noch nicht da?
+dok-f1	k7	Beim letzten Mal haben wir das Einweisungsblatt vergessen, was fehlt uns diesmal für Kaltenbrück?
+dok-f1	k7	Schau bitte in die Mappe von Wiesengrund und sag mir, welche Pflichtpapiere noch leer sind.
+dok-f1	k7	Für Moorfeld hat der Kunde einiges geschickt, aber war das alles, was wir brauchen?
+dok-f1	k7	Welche Nachweise und Pläne muss ich für den Einsatz in Eichhagen noch hochladen?
+dok-f1	k7	Bevor die Kollegen losfahren: Liegt für jede Baustelle dieser Woche alles Schriftliche vor?
+dok-f1	k7	Der Prüfer verlangt eine lückenlose Baustellenmappe, wo klafft in Lindenau noch ein Loch?
+dok-f1	k7	Ist bei Kaltenbrück der Auftrag da, aber der Rest der Dokumente noch nicht?
+dok-f1	k7	äh was fehlt denn noch an papieren für moorfeld
+dok-f1	k7	sag ma haben wir für eichhagen alle unterlagen
+dok-f1	k7	hallo ich brauch ma ne liste was in kaltenbrück fehlt an dokumenten
+dok-f1	k7	ähm der sipla für lindenau is der da oder fehlt der
+dok-f1	k7	is die akte von erlenbrück komplett
+dok-f1	k7	also für die baustelle wiesengrund was brauchen wir da noch
+dok-f1	k7	welche dokumente ham wir noch nich für moorfeld
+dok-f1	k7	äh fehlt was in der mappe kaltenbrück
+dok-f1	k7	bei welcher baustelle fehlen denn noch papiere
+dok-f1	k7	ja der kunde hat für eichhagen was geschickt is das jetzt alles oder fehlt noch was
+dok-f1	k7	Wat fehlt'n noch an Papiere für Moorfeld?
+dok-f1	k7	Wos fehlt'n no an Unterlagn für Kaltenbrück?
+dok-f1	k7	Was fehlt no an Papier für Eichhage?
+dok-f1	k7	Hammer für Lindenau alle Unnerlache?
+dok-f1	k7	Sin de Papiere für Erlenbrück all da?
+dok-f1	k7	Is d'Aktn vo Wiesengrund komplett?
+dok-f1	k7	Fehlt wat in de Mapp von Moorfeld?
+dok-f1	k7	Baustelle Eichhagen, welche Papier fehlt?
+dok-f1	k7	Hend mir für Kaltenbrück älles an Dokument?
+dok-f1	k7	Wat müssen wa noch ranschaffen für Lindenau?
+dok-f2	k7	Wo liegt der Sicherungsplan für Moorfeld?
+pers-f35	k7	Was fehlt in der Personalakte von Malte?
+dok-f6	k7	Welche Papiere gehören noch zu keiner Baustelle?
+ln-f1	k7	Welche Leistungsnachweise fehlen für KW 48?
+ln-f13	k7	Bei welcher Baustelle fehlt die A-Nummer?
+dok-f7	k7	Welche Unterlagen kamen heute für Eichhagen herein?
+qm-f16	k7	Was fehlt noch, um den Mangel in Lindenau zu schließen?
+ln-f9	k7	Auf welchem Nachweis fehlt die Unterschrift vom Kunden?
+lohn-f4	k7	Für welche Schichten fehlen die Ist-Zeiten?
+dok-f5	k7	Welche Dokumente führt die Personalabteilung?
+dok-f2	k7	Wo ist der Vertrag?
+dok-f2	k7	Sicherungsplan Moorfeld suchen
+dok-f2	k7	Finde den Rahmenvertrag
+dok-f2	k7	Wo steckt die Einweisung?
+dok-f2	k7	Ablageort der Versicherungspolice?
+dok-f2	k7	Dokument gesucht: Mietvertrag Bagger
+dok-f2	k7	Wo ist das Protokoll geblieben?
+dok-f2	k7	Hol mir den Auftrag Eichhagen
+dok-f2	k7	Datei Bauablaufplan finden
+dok-f2	k7	Wo haben wir den Führerschein von Jannes?
+dok-f2	k7	Ich suche seit einer halben Stunde das Schreiben von Nordgleis, weißt du, in welchem Ordner das steckt?
+dok-f2	k7	Irgendwo haben wir doch die Bescheinigung der Krankenkasse abgelegt, zeig mir bitte die Stelle.
+dok-f2	k7	Der Bauleiter will die Betriebsanweisung für die Funkgeräte sehen, wo muss er da klicken?
+dok-f2	k7	Letztes Jahr haben wir mit dem Vermieter etwas Schriftliches gemacht, kannst du mir das heraussuchen?
+dok-f2	k7	Kannst du mich direkt zu der Datei mit dem Lageplan von Kaltenbrück bringen?
+dok-f2	k7	Marit hat gestern ein Blatt eingescannt, ich finde es nicht wieder, wo ist es gelandet?
+dok-f2	k7	Unter welchem Punkt in der App bewahren wir die alten Zertifikate auf?
+dok-f2	k7	Es gab eine Tabelle mit den Schlüsseln der Fahrzeuge, wo habe ich die hingelegt?
+dok-f2	k7	Ich brauche für den Termin gleich die Vollmacht, führ mich bitte dorthin.
+dok-f2	k7	In welcher Akte finde ich den unterschriebenen Plan für die Brücke in Lindenau?
+dok-f2	k7	äh wo find ich denn den sicherungsplan von erlenbrück
+dok-f2	k7	sag mal wo liegt nochma der rahmenvertrag
+dok-f2	k7	hallo ich such das protokoll vom kunden wo is das
+dok-f2	k7	ähm die police von der haftpflicht wo haben wir die
+dok-f2	k7	kannste mir den lageplan raussuchen von moorfeld
+dok-f2	k7	also ich hatte da n dokument hochgeladen wo is das hin
+dok-f2	k7	wo is das zertifikat abgelegt weißt du das
+dok-f2	k7	äh zeig ma die datei mit der einweisung
+dok-f2	k7	in welchem ordner liegt der mietvertrag vom büro
+dok-f2	k7	ich finde den auftrag nich mehr wo is der
+dok-f2	k7	Wo liecht'n der Vertrag?
+dok-f2	k7	Wo is'n da Plan vo Moorfeld?
+dok-f2	k7	Wo isch denn des Protokoll?
+dok-f2	k7	Wo hammer'n die Versicherung hingelegt?
+dok-f2	k7	Wo find ick'n die Bescheinigung?
+dok-f2	k7	Wo hosd'n den Vertrag hitoa?
+dok-f2	k7	Wo is dat Papier vom Kunden jeblieben?
+dok-f2	k7	Papier von Versicherung, wo ist?
+dok-f2	k7	Wo steckt'n der Lageplan?
+dok-f2	k7	Zeisch mer mol, wo die Einweisung is.
+ln-f4	k7	Wo finde ich den LN von Kaltenbrück?
+dok-f1	k7	Welcher Plan fehlt noch für Erlenbrück?
+dok-f4	k7	Was kann ich mit dieser Bescheinigung nachweisen?
+dok-f7	k7	Welche Dateien hat Marit heute hochgeladen?
+dok-f6	k7	Welche Dokumente liegen herum, ohne dass sie irgendwo hingehören?
+dok-f5	k7	Was für Unterlagen gibt es in der Personalabteilung?
+ln-f3	k7	Welche Scans konnten keiner Baustelle zugeordnet werden?
+dok-f3	k7	Wer hat gestern den Vertrag geändert?
+pers-f31	k7	Wann läuft die Bescheinigung von Jannes ab?
+dok-f4	k7	Wozu dient die Freistellungsbescheinigung?
+dok-f3	k7	Änderungen von gestern?
+dok-f3	k7	Gestern bearbeitet, von wem?
+dok-f3	k7	Wer war gestern dran?
+dok-f3	k7	Änderungsprotokoll gestern
+dok-f3	k7	Gestrige Bearbeitungen zeigen
+dok-f3	k7	Welche Akten gestern angefasst?
+dok-f3	k7	Gestern gelöscht oder geändert?
+dok-f3	k7	Verlauf vom Vortag
+dok-f3	k7	Wer hat gestern Einträge angepasst?
+dok-f3	k7	Was hat Marit gestern geändert?
+dok-f3	k7	Als ich gestern ging, sah die Akte noch anders aus, wer hat danach etwas daran gemacht?
+dok-f3	k7	Ich war gestern den ganzen Tag unterwegs, was haben die Kollegen in der Zeit alles bearbeitet?
+dok-f3	k7	Mir fällt auf, dass ein Eintrag nicht mehr stimmt, wer hat den am Vortag angefasst?
+dok-f3	k7	Erzähl mir bitte, welche Bearbeitungen es gestern gab und welcher Name dahintersteht.
+dok-f3	k7	Für die Übergabe heute früh brauche ich den Verlauf von gestern, also wer was umgestellt hat.
+dok-f3	k7	Hat gestern jemand an den Unterlagen von Moorfeld geschraubt und wenn ja, wer war es?
+dok-f3	k7	Gestern Abend soll noch etwas korrigiert worden sein, kannst du sehen, was und durch wen?
+dok-f3	k7	Ich möchte nachvollziehen, welche Daten am gestrigen Tag überschrieben wurden.
+dok-f3	k7	Falls gestern etwas versehentlich entfernt wurde, wer hat auf den Knopf gedrückt?
+dok-f3	k7	Wie viele Änderungen gab es gestern, und welche Kollegen stecken dahinter?
+dok-f3	k7	äh wer hat denn gestern was geändert
+dok-f3	k7	sag ma was is gestern alles gemacht worden im system
+dok-f3	k7	hallo gestern hat einer was umgestellt wer war das
+dok-f3	k7	ähm was hat hanke gestern bearbeitet
+dok-f3	k7	gestern abend wer war da noch dran
+dok-f3	k7	also ich will wissen was gestern geändert wurde und von wem
+dok-f3	k7	hat gestern jemand was gelöscht
+dok-f3	k7	äh der eintrag war gestern noch anders wer hat das gemacht
+dok-f3	k7	gib ma die änderungen von gestern durch mit namen
+dok-f3	k7	wer hat da gestern rumgeschrieben in der akte
+dok-f3	k7	Wer hat'n jestern wat jeändert?
+dok-f3	k7	Wer hot'n gestern wos gändert?
+dok-f3	k7	Wer hot geschtern was gänderet?
+dok-f3	k7	Wer war'n gestern do dro?
+dok-f3	k7	Wat habense jestern allet umjestellt?
+dok-f3	k7	Wer hot gestern do dran rumgemacht?
+dok-f3	k7	Wat is jestern jeändert woden un von wem?
+dok-f3	k7	Gestern jemand hat geändert, wer war?
+dok-f3	k7	Was isch geschtern älles gmacht worre, ond von wem?
+dok-f3	k7	Hat eener jestern wat jelöscht?
+dok-f20	k7	Wer hat heute schon etwas geändert?
+plan-f10	k7	Was ist seit gestern im Einsatzplan anders?
+dok-f7	k7	Was wurde heute an Dateien hochgeladen?
+dok-f8	k7	Was habe ich heute alles erledigt?
+sys-f2	k7	Was ist seit gestern alles anders geworden?
+dok-f20	k7	Welche Kollegen haben heute im System gearbeitet?
+qm-f14	k7	Welche Mängel wurden gestern neu aufgenommen?
+dok-f8	k7	Fass meinen heutigen Tag zusammen.
+plan-f10	k7	Welche Schichten wurden seit gestern verschoben?
+dok-f20	k7	Hat heute jemand an der Akte Moorfeld gearbeitet?
