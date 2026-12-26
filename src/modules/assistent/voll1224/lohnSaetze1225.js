@@ -123,7 +123,7 @@ const REGELN = [
   ({ s, wer }) => { const m = /(?:personal-?\s?(?:nummer|nr\.?)|pnr)[^\d]*(\d{1,10})(?!\d)/iu.exec(s) || (/(?:personal-?\s?(?:nummer|nr)|pnr)/iu.test(s) && /(?:^|\s)(\d{2,10})(?!\d)/u.exec(s)); return wer && m ? `Trag bei ${wer} die Personalnummer ${m[1]} ein` : null; },
   ({ s, k, wer, ab, mo, kasse }) => {
     if (!wer || !kasse || /vorschuss|zulage|prozent|%|zuschlag|miete|bonus|prämie|konto|überstunden|tank|netto|kunde/iu.test(s)) return null; const um = hat(k, "um\\s+(?:einen?|\\d+(?:,\\d+)?)\\s*(?:euro|€|cent)"), satz = hat(s, "stundensatz|stundenlohn|neuer\\s+satz|stunden\\s+satz|(?:die|pro|je|jede|1|eine)\\s+stunden?"), b = geld(ohneTag(s.replace(/(?:ab|seit)\s+(?:dem\s+)?(?:\d\S*|\p{L}+)(?:\s+20\d\d)?/iu, "")).replace(/1\s+stunden?/iu, "")), n = b ? Number(b.replace(",", ".")) : 0;
-    if (um && (satz || hat(k, "erhöh|erhöhe|heb|mehr|lohn"))) return `Setz den Stundensatz von ${wer}`; return n >= 8 && n <= 100 && (satz || (hat(k, "lohn") && hat(k, "heb|erhöh|erhöhe|anheben|setz|auf"))) && !hat(k, "abrechnung|frei|freigeben|arbeitet") ? `Setz den Stundensatz von ${wer} auf ${b}${ab || (mo ? ` ab ${mo}` : "")}` : null;
+    if (um && (satz || hat(k, "erhöh|erhöhe|heb|mehr|lohn"))) return `Setz den Stundensatz von ${wer}`; return n >= 8 && n <= 100 && (satz || (hat(k, "lohn") && hat(k, "heb|erhöh|erhöhe|anheben|setz|auf"))) && !hat(k, "abrechnung|frei|freigeben|arbeitet") ? `Setz den Stundensatz von ${wer} auf ${b} Euro${ab || (mo ? ` ab ${mo}` : "")}` : null;
   },
   // Lohn freigeben und die Freigabe zurücknehmen
   ({ s, k, g, wer, V, mo, tag, kasse }) => {
