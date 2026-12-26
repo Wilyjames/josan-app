@@ -51,7 +51,7 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
     if (laeuft.current) return;
     const fe = unfallFehler(f, jetzt());
     if (fe) return setFehler(fe);
-    laeuft.current = true; setBusy(true); setFehler(null);
+    laeuft.current = true; setBusy(true); setFehler(null); let zurueck = null;
     try {
       // FAUTE-ARBEITSUNFALL-01 (audit 12.11, repli décidé par M1) : PAS DE PHOTO tant que le serveur ne la
       // garde pas derrière lesen.verbandbuch (migration 20261113432250). Un file:* du magasin commun que
@@ -61,12 +61,13 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
       //  AUS : `unfallFotoAn()` est faux, aucun sélecteur n a pu poser `foto`, et `fotoDatei` vaut null —
       //  la ligne du 12.11 à l identique. AN : le binaire part au magasin AVANT l envoi (il n entre jamais
       //  dans la file, n°416) ; sans réseau la déclaration part sans photo et l écran le DIT.
+      if (foto) zurueck = await arbeitsunfallRepository.vorlegen({ ...f, id: idRef.current, fotoDatei: null });   // Z3 26.12 : une photo est longue à envoyer, l'accident n'attend pas derrière elle
       const fo = unfallFotoAn() ? await unfallFotoAblegen(foto) : { fotoDatei: null, fotoSpaeter: false };
-      setFotoSpaeter(fo.fotoSpaeter);
+      zurueck = null; setFotoSpaeter(fo.fotoSpaeter);
       const r = await arbeitsunfallRepository.meldenOderWarten({ ...f, id: idRef.current, fotoDatei: fo.fotoDatei });
       setFertig(r);
       toast && toast(tt(r && r.wartet ? (r.serverPanne ? WARTET_PANNE_TEXT : WARTET_UNFALL_TEXT) : GESENDET_TEXT) + (fo.fotoSpaeter ? " " + tt(FOTO_SPAETER_TEXT) : ""), (r && r.wartet) || fo.fotoSpaeter ? "warn" : undefined);
-    } catch (e) {
+    } catch (e) { if (zurueck) zurueck();
       setFehler({ feld: "", text: klartextBreit((e && e.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen.")) });
     } finally { laeuft.current = false; setBusy(false); }
   };

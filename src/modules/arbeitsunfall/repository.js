@@ -11,7 +11,7 @@ import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { OHNE_NETZ_TEXT, PANNE_TEXT, unfallGlocken, unfallSpur } from "./logic.js";
 import { vorabRuf, REGEL, VORAB_TEXT, UNFALL_KARTE } from "../../lib/refusVorab1218.js"; import { verlaufAkteur } from "../../lib/akteurKarte.js"; import { readFromKarte } from "../../lib/schalterKarte.js";
-import { einreihen, entfernen, nachholen, wartende } from "./warteschlange.js";
+import { einreihen, entfernen, nachholen, wartende } from "./warteschlange.js"; import { gesteFrist } from "../../lib/storage.js"; import { schalterWertGemerkt } from "../../lib/schalterKarte.js"; import { kontoHier } from "../../lib/letzterStand1225.js";
 
 // Le banc pose son client (aucune session Supabase dans vitest) ; en production : supabase.js.
 let bancClient = null;
@@ -76,6 +76,7 @@ export const arbeitsunfallRepository = Object.freeze({
   /** MA : déclarer ; SANS RÉSEAU, la déclaration attend sur l'appareil (warteschlange.js) → { wartet: true, id, arbeitsunfaehig }.
    *  Si l'appareil ne peut rien garder, l'erreur « ohne Netz » remonte telle quelle (la saisie reste à l'écran). */
   async meldenOderWarten(f) {
+    if (nichtWarten()) { const r = await zuerstGelegt(f); if (r) return r; }   // Z3 26.12 : fin du fichier
     try { return await arbeitsunfallRepository.melden(f); }
     catch (e) {
       if (!(e && e.ohneNetz)) throw e;
@@ -85,7 +86,9 @@ export const arbeitsunfallRepository = Object.freeze({
     }
   },
   /** La file du compte connecté : rejouer (au retour du réseau), lire (date + Baustelle à l'écran), retirer. */
-  async nachholen() { const uid = await sitzungUid(); return uid ? nachholen(uid, (f) => arbeitsunfallRepository.melden(f)) : []; },
+  async nachholen() { const uid = await sitzungUid(); return uid ? nachholen(uid, (f) => arbeitsunfallRepository.melden(f), UNTERWEGS) : []; },
+  /** Avant la photo : la déclaration est déjà sur l'appareil (sans photo) ; `vorlegen(f)` rend de quoi la retirer. Clé AUS : rien. */
+  vorlegen: (f) => (nichtWarten() ? vorgelegt(f) : Promise.resolve(() => {})),
   async wartende() { const uid = await sitzungUid(); return wartende(uid).map((e) => ({ id: e.id, am: e.am, baustelle: e.baustelle, fehler: e.fehler || null })); },
   async verwerfen(id) { const uid = await sitzungUid(); return entfernen(uid, id); },
   /** MA : SES déclarations. */
@@ -107,4 +110,36 @@ export const arbeitsunfallRepository = Object.freeze({
 if (typeof window !== "undefined" && typeof window.addEventListener === "function" && !(import.meta.env && import.meta.env.MODE === "test")) {
   window.addEventListener("online", () => { arbeitsunfallRepository.nachholen().catch((e) => console.warn("[arbeitsunfall] nachholen", e)); });
   setTimeout(() => { if (typeof navigator === "undefined" || navigator.onLine !== false) arbeitsunfallRepository.nachholen().catch(() => {}); }, 5000);
+}
+
+// ============================================================
+//  Z3 · 26.12.2026 (netz:nicht_warten_1226) — LA DÉCLARATION EST SUR L'APPAREIL AVANT L'ENVOI. Elle n'y entrait qu'APRÈS l'échec de l'appel : dans un tunnel (le
+//  téléphone se croit en ligne) « Wird gesendet … » 30 s durant, et l'app fermée pendant ce temps, l'accident n'était déclaré nulle part. Ici : rangée d'abord,
+//  retirée quand le serveur l'a prise ET que les cloches sont parties (un rejeu rend la même déclaration, les cloches ont un id fixe), ou quand il la refuse à
+//  l'écran ; après 3 s, ou si la personne s'en va, l'écran dit qu'elle attend. Un réseau muet ne donne pas d'événement `online` : un essai de temps en temps.
+// ============================================================
+const UNTERWEGS = new Set();
+function nichtWarten() { try { return schalterWertGemerkt("netz:nicht_warten_1226") === "an"; } catch { return false; } }
+/** Le compte, sans jamais attendre une session qui se renouvelle dans le vide. */
+async function kontoSchnell() { let u; const r = await Promise.race([sitzungUid(), new Promise((ok) => { u = setTimeout(() => ok(undefined), 1500); })]).finally(() => clearTimeout(u)); return r === undefined ? kontoHier() : r; }
+async function vorgelegt(f) {
+  const uid = await kontoSchnell(); if (!uid || !einreihen(uid, f)) return () => {};
+  UNTERWEGS.add(f.id); return () => { UNTERWEGS.delete(f.id); entfernen(uid, f.id); };
+}
+async function zuerstGelegt(f) {
+  const uid = await kontoSchnell(); if (!uid || !einreihen(uid, f)) return null;   // l'appareil ne peut rien garder : le chemin d'avant
+  UNTERWEGS.add(f.id); let wartet = false; const gesagt = (e) => ({ wartet: true, ...(e && e.serverPanne ? { serverPanne: true } : {}), id: f.id, arbeitsunfaehig: f.arbeitsunfaehig === true });
+  const ende = arbeitsunfallRepository.melden(f).then((r) => { entfernen(uid, f.id); return { r }; },
+    (e) => { if (!(e && e.ohneNetz) && !wartet) entfernen(uid, f.id); return { e }; }).finally(() => { UNTERWEGS.delete(f.id); });
+  const frist = gesteFrist(3000, { kurzMs: 3000, stille: false }), x = await Promise.race([ende, frist.p.then(() => null)]); frist.aus();
+  if (x && x.r) return x.r;
+  if (x && !x.e.ohneNetz) throw x.e;
+  wartet = true; nochmal(uid); return gesagt(x && x.e);   // un refus tardif : le prochain essai l'écrit sur la ligne, l'app le dit (UnfallAbgelehntHinweis)
+}
+let uhr = null, runde = 0;
+function nochmal(uid) {
+  if (uhr) return;
+  uhr = setTimeout(async () => { uhr = null; if (typeof navigator === "undefined" || navigator.onLine !== false) await arbeitsunfallRepository.nachholen().catch(() => {});
+    if (wartende(uid).some((e) => !e.fehler)) { runde += 1; nochmal(uid); } else runde = 0; }, Math.min(5000 * 2 ** runde, 60000));
+  if (uhr && typeof uhr.unref === "function") uhr.unref();
 }

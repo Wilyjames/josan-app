@@ -49,9 +49,10 @@ export function entfernen(uid, id) { return schreiben(uid, wartende(uid).filter(
 
 /** Rejoue la file de `uid` avec `melden`. Pris → effacé ; sans réseau → on s'arrête (tout reste) ;
  *  refus du serveur → l'entrée reste, marquée `fehler` (le MA la voit et peut la retirer). */
-export async function nachholen(uid, melden) {
+export async function nachholen(uid, melden, unterwegs = null) {   // `unterwegs` : les id dont l'envoi court déjà dans cette page
   const gesendet = [];
   for (const e of wartende(uid)) {
+    if (unterwegs && unterwegs.has(e.id)) continue;
     try { const r = await melden(minimal(e)); entfernen(uid, e.id); gesendet.push(r); }
     catch (err) {
       if (err && err.ohneNetz) break;

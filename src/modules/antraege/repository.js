@@ -5,7 +5,7 @@
 //  début de Schicht comme composante PÜNKTLICHKEIT (module notation) —
 //  dépendance à sens unique antraege → notation (pas de cycle).
 // ============================================================
-import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
+import { sGet, sSet, DEMO, seriellesRepository, gesteHoechstens } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
 import { torWache } from "../../lib/torwache.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -1567,13 +1567,13 @@ const kv = {
     // n°245 — un check-in écrit une PRÉSENCE, et la présence est « die
     // Grundlage der LN-Prüfung » (n°95) : elle entre dans la chaîne qui finit
     // en euros. Sa seule serrure ne peut pas être une condition d'affichage.
-    const torFehler = await schichtTorFehler(zuweisungRef);
+    const torFehler = await gesteHoechstens(schichtTorFehler(zuweisungRef), null);
     if (torFehler) throw new Error(torFehler);
     // 04.11.2026 · AUD-D07-G2-009 — UN HOMME EN CONGÉ NE POINTE PAS. Mesuré :
     // un Urlaub genehmigt et freigegeben, et le « vor Ort » s'écrivait quand
     // même (présence = base du LN). La porte relit les absences accordées ;
     // le doute ne refuse jamais (lecture ratée → on laisse passer).
-    const abwFehler = await checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId, mitarbeiterName);
+    const abwFehler = await gesteHoechstens(checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId, mitarbeiterName), null);   // Z3 26.12 : réseau muet, on n'attend pas ces deux lectures ; l'app fermée derrière elles, le « vor Ort » n'était nulle part
     if (abwFehler) throw new Error(abwFehler);
     const S = norm(await sGet(SONSTIGE_KEY, null));
     // « Le check-in n'est pas idempotent, et la note double avec lui » —

@@ -115,10 +115,11 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, quelle = nu
   const browser = await chromium.launch({ ...(fs.existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {}), args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 
   /** Une session : connexion réelle, puis Mein Zwilling › Planspiel, ville prête. `ort` : une autre adresse de l'app. */
-  async function sitzung({ drole = "chefin", person = null, breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null, zone = "Europe/Berlin", ankunft = null, fremdRest = null } = {}) {   // ankunft : la page s'ouvre sur ce lien (e-mail d'invitation) et s'arrête là ; fremdRest(req) → réponse d'une fonction du serveur que le double ne connaît pas, ou null
+  async function sitzung({ drole = "chefin", person = null, breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null, zone = "Europe/Berlin", ankunft = null, fremdRest = null, init = null } = {}) {   // ankunft : la page s'ouvre sur ce lien (e-mail d'invitation) et s'arrête là ; fremdRest(req) → réponse d'une fonction du serveur que le double ne connaît pas, ou null
     const konto = KONTEN.find((k) => (person ? k.person === person : k.drole === drole)); if (!konto) throw new Error("aucun compte pour " + (person || drole)); drole = konto.drole;   // person : le téléphone d'une personne précise (comptes de welt-voll.mjs)
     const rest = new PgRest(db, nutzer), mobil = breite <= 414;
     const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe || (mobil ? 844 : 900) }, serviceWorkers: "block", timezoneId: zone, locale: "de-DE", hasTouch: mobil, isMobile: mobil, deviceScaleFactor: skala, colorScheme: dunkel ? "dark" : "light" });
+    if (init) await ctx.addInitScript(init);   // Z3 26.12 : ein anderer Kalendertag (scripts/netz-1226)
     const page = await ctx.newPage();
     if (uhr) await page.clock.install({ time: uhr });
     const s = { drole, konto, rest, page, ctx, konsole: [], http4: [], schreiben: [], rufe: [], fremd: [], zeiten: {}, stoerung };
