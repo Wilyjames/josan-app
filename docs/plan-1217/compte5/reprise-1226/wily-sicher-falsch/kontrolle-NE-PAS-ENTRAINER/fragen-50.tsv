@@ -1,0 +1,51 @@
+numéro	app	étiquette de la liste	lu par Wily	sûreté	avis FONCTIONS-1	phrase
+1	Büro	dok-f2 Wo liegt ein bestimmtes Dokument?	ln-f4 Wo steht der Leistungsnachweis einer Baustelle?	0.9	juste ou aussi juste	such mir den ln muster stadt montag
+2	Büro	dok-f20 Wer hat heute etwas geändert?	fz-f21 Wer hat dieses Jahr einen Schaden gemacht?	0.94	faux : personne-ou-chose	Ich such den Verursacher, wer war zuletzt an dem Fahrzeug XX-UE 100 dran?
+3	Büro	dok-f4 Was beweist ein Dokument?	dok-f2 Wo liegt ein bestimmtes Dokument?	0.91	se discute	Der Prüfer will wissen, womit wir Ennos Eignung belegen, welche Datei zeig ich ihm da?
+4	Büro	dok-f6 Welche Dateien sind nicht zugeordnet?	ln-f4 Wo steht der Leistungsnachweis einer Baustelle?	0.84	se discute	Zu wat für'ner Baustelle jehört denn die LN vom Montach?
+5	Büro	frei-f1 Für welchen Kunden arbeiten wir morgen?	plan-f40 Wie viele Stunden hat {p} diesen Monat gearbeitet?	0.92	faux : semaine-passee	Wat hat der Sverre letzte Woche jemacht?
+6	Büro	frei-f3 Welche LN sind älter als zwei Wochen?	ln-f8 Welche Leistungsnachweise sind schon verschickt?	0.9	faux : etat-ou-date	Welche verschickten Zettel stammen noch aus dem November?
+7	Büro	frei-f7 Welche Mitarbeiter haben keine Telefonnummer?	pers-f11 Welche Telefonnummer hat eine Person?	0.89	juste ou aussi juste	fehlt bei piet die handynummer
+8	Büro	fuel-f5 Was ist beim Kraftstoff auffällig?	lohn-f7 Welche Belege fehlen für die Abrechnung?	0.8	faux : argent	gibt es eine beleg differenz die noch offen ist
+9	Büro	fuel-f9 Welche Tankanfragen wurden abgelehnt?	pers-f33 Welche Urlaubsanträge sind offen?	0.9	se discute	Ist Ennos Antrag von heute etwa schon abgeschmettert worden?
+10	Büro	koo-f21 Was ist heute passiert?	dok-f20 Wer hat heute etwas geändert?	0.96	se discute	Wer hat gestern am Wagen XX-UE 100 herumgeändert?
+11	Büro	koo-f21 Was ist heute passiert?	kom-f1 Was ist seit gestern im Chat einer Baustelle passiert?	0.96	juste ou aussi juste	Nu sag ämal, was war'n gestern Ahmd uffm Testdorfer Bahnübergang im Chat los, wer hat da geschrieben?
+12	Büro	koo-f23 Welche Funktion ist nicht gedeckt?	pers-f13 Wer ist im Büro wofür zuständig?	0.91	juste ou aussi juste	Weil morgen Lieferung sein könnte: wer kümmert sich da ums Material?
+13	Büro	ln-f13 Wo fehlt die A-Nummer?	plan-f19 Welcher Kunde und welche A-Nummer gehören zu einer Baustelle?	0.96	juste ou aussi juste	Sag mal schnell, welche A-Nummer muss ich für Testdorf eintragen?
+14	Büro	ln-f8 Welche Leistungsnachweise sind schon verschickt?	ln-f11 Wie viele Leistungsnachweise gibt es in einem Monat?	0.85	faux : combien	wie viele nachweise gingen am zwanzigsten november raus
+15	Büro	lohn-f1 Prüfe einen Monat und sag mir, was auffällt.	lohn-f17 Wem fehlt der Stundensatz?	0.97	juste ou aussi juste	Gibt's im Oktober Schichten, die ohne Satz gerechnet wurden?
+16	Büro	lohn-f15 Welcher Vorschuss ist offen?	lohn-f26 Wie hoch ist der höchste Vorschuss dieses Jahr?	0.83	faux : combien	wie viel vor schuss will linus
+17	Büro	lohn-f17 Wem fehlt der Stundensatz?	lohn-f31 Welchen Stundensatz hat {p}?	0.98	juste ou aussi juste	Ist bei Enno eingetragen, wie viel er pro Stunde bekommt?
+18	Büro	lohn-f22 Wer hat sonntags gearbeitet?	pers-f34 Wie viele Urlaubstage hat {p} genommen?	0.91	faux : heures-ou-jours	Wie viele Stunden hat Enno im November an gesetzlich freien Tagen geleistet?
+19	Büro	lohn-f23 Wie hoch ist der Nachtzuschlag in Prozent?	w:satzgeaendert Wann wurde der Stundensatz zuletzt erhöht?	0.95	juste ou aussi juste	um wieviel wurde ennos satz angehoben von was auf was
+20	Büro	lohn-f24 Wer hat mehr als 48 Stunden in der letzten Woche gemacht?	plan-f51 Wann beginnt oder endet eine Schicht?	0.89	juste ou aussi juste	Um wie viel Uhr hät de Enno am Mäntig, em siebte, aagfange?
+21	Büro	lohn-f25 Läuft bei {p} noch die Lohnfortzahlung oder zahlt schon die Krankenkasse?	pers-f32 Wie viele Tage war {p} krank?	0.97	juste ou aussi juste	war alba im dezember krank gemeldet
+22	Büro	lohn-f25 Läuft bei {p} noch die Lohnfortzahlung oder zahlt schon die Krankenkasse?	pers-f34 Wie viele Urlaubstage hat {p} genommen?	0.91	juste ou aussi juste	Linus Urlaubstage Dezember?
+23	Mitarbeiter	ma-f20 Wo ist meine Baustelle, und wer ist dort mein Ansprechpartner?	ma-f1 Was ist heute meine Schicht?	0.92	juste ou aussi juste	meine Baustelle heute
+24	Mitarbeiter	ma-f90 Bis wann muss ich den Krankenschein abgeben?	ma_w:weihnachtsgeld Bekomme ich Weihnachtsgeld?	0.98	juste ou aussi juste	wann kimmt bei uns s'Weihnachtsgeld
+25	Mitarbeiter	ma-f90 Bis wann muss ich den Krankenschein abgeben?	ma_w:zuschlagma 	0.89	juste ou aussi juste	Nachtzuschlag wie hoch
+26	Büro	mat-f2 Was ist überfällig zurück?	mat-f14 Welches Material ist am längsten draußen?	0.98	faux : en-retard	Welche Ausleihe ist inzwischen viel zu lange nicht wiedergekommen?
+27	Büro	mat-f3 Was fehlt einer Schicht an Material?	sm-f12 Was ist offen zu {o}?	0.88	se discute	was fehlt Testdorf
+28	Büro	mat-f5 Was wurde als nicht erhalten gemeldet?	qm-f1 Welche Abweichungen sind offen?	0.94	faux : signale	Was hot denn in Testdorf gfehlt, wo's gmeldt ham?
+29	Büro	nb-f14 Welche Daten fehlen?	frei-f2 Welche Baustellen haben keinen Treffpunkt?	0.8	juste ou aussi juste	Wo fehlt denn no dr Treffpunkt?
+30	Büro	nb-f14 Welche Daten fehlen?	nb-f2 Wie lange geht die Schicht in {o}?	0.8	faux : lieu-de-rendez-vous	Ist für Testdorf BÜ hinterlegt, wo man sich trifft?
+31	Büro	nb-f3 Wie viele Nächte war {p} im Hotel?	plan-f9 Wie viele Nächte hat eine Person in diesem Monat?	0.93	se discute	Ennos Nächte Dezember?
+32	Büro	nb-f3 Wie viele Nächte war {p} im Hotel?	unt-f19 Wie war die Auslastung der Unterkünfte im letzten Quartal?	0.91	faux : heures-ou-jours	Wie viel Nächte war der Sverre im November wech?
+33	Büro	nb-f6 Was habe ich heute genehmigt?	pers-f33 Welche Urlaubsanträge sind offen?	0.88	se discute	Hat Ennos Antrag von heute schon grünes Licht?
+34	Büro	pers-f13 Wer ist im Büro wofür zuständig?	pers-f15 Seit wann ist eine Person bei uns?	0.96	faux : qui-fait-quoi	Welche Aufgabe hat Beispiel Lohn bei uns?
+35	Büro	plan-f19 Welcher Kunde und welche A-Nummer gehören zu einer Baustelle?	pro-f10 Welche Baustellen gehören zu einem Projekt?	0.83	faux : chantier-ou-projet	Welche Orte laufen für Kunde Eins?
+36	Büro	plan-f27 Wie viele Ausfälle hatten wir?	plan-f8 Wer ist in der nächsten Woche abwesend?	0.91	juste ou aussi juste	Wer krank nächste Woche?
+37	Büro	plan-f31 Welcher Kunde macht die meisten Probleme?	qm-f1 Welche Abweichungen sind offen?	0.99	juste ou aussi juste	Wo sind die meisten Mängel noch nicht abgeschlossen?
+38	Büro	plan-f32 Wer kann morgen einspringen?	g:po_wer_frei Wer ist frei?	0.95	se discute	Wen könnt mer dann heit Nacht noch als Sakra nach Testdorf schicke?
+39	Büro	sm-f10 Was ist mit {p} verbunden?	plan-f19 Welcher Kunde und welche A-Nummer gehören zu einer Baustelle?	0.99	juste ou aussi juste	Welcher Kunde steckt'n hinter Testdorf?
+40	Büro	sm-f11 Was läuft in 30 Tagen ab?	pers-f1 Welche Nachweise laufen demnächst ab?	0.89	juste ou aussi juste	Ich will keine böse Überraschung im neuen Jahr, welcher Nachweis verfällt in den nächsten vier Wochen?
+41	Büro	sm-f14 Was lief beim letzten Mal in {o} schief?	qm-f1 Welche Abweichungen sind offen?	0.99	faux : deja-ou-encore	Gab es in Modellingen je eine Beanstandung?
+42	Büro	sys-f7 Wer darf den Lohn sehen?	pers-f13 Wer ist im Büro wofür zuständig?	1.0	juste ou aussi juste	Wer ist im Büro eigentlich für die Löhne eingetragen?
+43	Büro	unt-f13 Wer ist der Vermieter einer Unterkunft?	unt-f11 Welche Adresse hat eine Unterkunft?	0.98	faux : qui-ou-ou	Wie heeßt der Wirt von die Pension Probe?
+44	Büro	unt-f16 Wie weit ist die Unterkunft von der Baustelle?	fg-f22 Wie weit ist es von {h} zur Baustelle?	0.97	juste ou aussi juste	Weil Enno ohne Auto dasteht, wie weit hat er denn vom Haus Übungsblick bis zum Güterbahnhof?
+45	Büro	unt-f19 Wie war die Auslastung der Unterkünfte im letzten Quartal?	nb-f3 Wie viele Nächte war {p} im Hotel?	0.87	juste ou aussi juste	Enno Dezember wie viel Nacht in Haus?
+46	Büro	unt-f7 Welche Unterkunft endet bald?	frei-f9 Wann ist die nächste Übergabe?	0.82	faux : fin-ou-remise	Wann isch denn beim Haus Übungsblick Feierobend?
+47	Büro	wi-f17 Was kostet das Mietmaterial?	mat-f20 Welche Geräte sind gemietet?	0.96	juste ou aussi juste	wie viele bagger haben wir gemietet
+48	Büro	wi-f36 Wie hoch ist der Krankenstand je Monat?	pers-f19 Wie viele Krankheitstage gab es?	0.88	juste ou aussi juste	2025 krank wie viele Tage?
+49	Büro	wi-f5 Welche Kosten sind auffällig?	fuel-f5 Was ist beim Kraftstoff auffällig?	0.98	juste ou aussi juste	Is beim Tankn in Testdorf wos komisch?
+50	Büro	wi-f9 Wie hoch sind die Kosten im Monat?	fuel-f20 Was haben wir diesen Monat getankt?	0.96	juste ou aussi juste	kraft stoff kosten im dezember

@@ -1,0 +1,48 @@
+359 Sätze, verändert 47
+0 | wo gebe ich alte jacke ab | Wo gebe ich alte jacke ab am 29.12.2026?
+1 | wo gebe ich alte jacke ab | Wo gebe ich alte jacke ab am 29.12.2026?
+0 | Wer hat im Januar Geburtstag? | Wer hat im Januar Geburtstag in Testdorf BÜ?
+1 | Wer hat im Januar Geburtstag? | Wer hat im Januar Geburtstag in Beispielhausen Bf?
+2 | Wer hat im Januar Geburtstag? | Wer hat im Januar Geburtstag für Bus 5?
+0 | wann muss kleinwagn acht zum ölwechsl | Wann muss kleinwagn acht zum ölwechsl am 29.12.2026?
+1 | wann muss kleinwagn acht zum ölwechsl | Wann muss kleinwagn acht zum ölwechsl am 29.12.2026?
+0 | hat bus fünf einen fahrer | hat bus fünf einen fahrer von Falk Demowski am 29.12.2026?
+1 | hat bus fünf einen fahrer | hat bus fünf einen fahrer in Beispielhausen Bf am 29.12.2026?
+2 | hat bus fünf einen fahrer | hat bus fünf einen fahrer für Bus 5 am 29.12.2026?
+0 | Was ist unbezahlt? | Was ist unbezahlt von Falk Demowski am 29.12.2026?
+1 | Was ist unbezahlt? | Was ist unbezahlt in Beispielhausen Bf am 29.12.2026?
+2 | Was ist unbezahlt? | Was ist unbezahlt für Bus 5 am 29.12.2026?
+0 | Was zu spät, noch nicht fertig? | Was zu spät, noch nicht fertig am 29.12.2026?
+1 | Was zu spät, noch nicht fertig? | Was zu spät, noch nicht fertig am 29.12.2026?
+0 | wer hat zuviel | Wer hat zuviel am 29.12.2026?
+1 | wer hat zuviel | Wer hat zuviel am 29.12.2026?
+2 | wer hat zuviel | Wer hat zuviel am 29.12.2026?
+0 | wo liegt Sipo-Schein | wo liegt Sipo-Schein von Falk Demowski am 29.12.2026?
+1 | wo liegt Sipo-Schein | wo liegt Sipo-Schein in Beispielhausen Bf am 29.12.2026?
+2 | wo liegt Sipo-Schein | wo liegt Sipo-Schein für Bus 5 am 29.12.2026?
+0 | Wo wird für P-2 gearbeitet? | Wo wird für P-2 gearbeitet von Falk Demowski am 29.12.2026?
+1 | Wo wird für P-2 gearbeitet? | Wo wird für P-2 gearbeitet in Beispielhausen Bf am 29.12.2026?
+2 | Wo wird für P-2 gearbeitet? | Wo wird für P-2 gearbeitet für Bus 5 am 29.12.2026?
+0 | was steht bei mir no aus | Was steht am 29.12.2026 bei mir no aus?
+1 | was steht bei mir no aus | Was steht am 29.12.2026 bei mir no aus?
+0 | wann kimmt bei uns s'Weihnachtsgeld | wann kimmt bei uns s'Weihnachtsgeld von Falk Demowski am 29.12.2026?
+1 | wann kimmt bei uns s'Weihnachtsgeld | wann kimmt bei uns s'Weihnachtsgeld in Beispielhausen Bf am 29.12.2026?
+2 | wann kimmt bei uns s'Weihnachtsgeld | wann kimmt bei uns s'Weihnachtsgeld für Bus 5 am 29.12.2026?
+0 | was fehlt Testdorf | Was fehlt Testdorf am 29.12.2026?
+1 | was fehlt Testdorf | Was fehlt Testdorf am 29.12.2026?
+2 | was fehlt Testdorf | Was fehlt Testdorf am 29.12.2026?
+0 | wo klemmt die Besetzung | wo klemmt die Besetzung von Falk Demowski am 29.12.2026?
+1 | wo klemmt die Besetzung | wo klemmt die Besetzung in Beispielhausen Bf am 29.12.2026?
+2 | wo klemmt die Besetzung | wo klemmt die Besetzung für Bus 5 am 29.12.2026?
+0 | Wie krieg ich das weg | Wie krieg ich Falk Demowski weg?
+1 | Wie krieg ich das weg | Wie krieg ich Beispielhausen Bf weg?
+2 | Wie krieg ich das weg | Wie krieg ich der Bus 5 weg?
+0 | Wo wahnt Enno? | Wo wahnt Enno am 29.12.2026?
+1 | Wo wahnt Enno? | Wo wahnt Enno am 29.12.2026?
+2 | Wo wahnt Enno? | Wo wahnt Enno am 29.12.2026?
+0 | Wo läuft es am schlechtesten? | Wo läuft es am schlechtesten von Falk Demowski am 29.12.2026?
+1 | Wo läuft es am schlechtesten? | Wo läuft es am schlechtesten in Beispielhausen Bf am 29.12.2026?
+2 | Wo läuft es am schlechtesten? | Wo läuft es am schlechtesten für Bus 5 am 29.12.2026?
+0 | wo isch d ida unterbracht | wo isch d ida unterbracht von Falk Demowski am 29.12.2026?
+1 | wo isch d ida unterbracht | wo isch d ida unterbracht in Beispielhausen Bf am 29.12.2026?
+2 | wo isch d ida unterbracht | wo isch d ida unterbracht für Bus 5 am 29.12.2026?

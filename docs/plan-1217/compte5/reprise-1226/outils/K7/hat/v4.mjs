@@ -1,0 +1,1 @@
+import {oeffnen} from "./frisch.mjs";const [,,drole="chefin",br="390",weg="/lage"]=process.argv;const {zahl,regeln}=await oeffnen({drole,breite:+br,weg});const r=await zahl([]);console.log(drole,br,weg,"has:",regeln.length,"Elemente:",r.n,JSON.stringify(r.wer).slice(0,300));process.exit(0);
