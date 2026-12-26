@@ -1,14 +1,14 @@
 // Z3 · 26.12.2026 — « WER IST DA ? » : ein « Nicht verfügbar » ändert die Vorschläge in Wily, Smart, Zwilling, Ersatzsuche und Planungs-Assistent, auch auf dem zweiten Gerät ; « Rückgängig » stellt alles wieder her.
-// node scripts/wer-ist-da-1226/bank-werda.mjs --karte <CLES.tsv> --dist <build> [--bilder ordner] [--aus datei.json] [--frist 40] [--probe]
+// node scripts/wer-ist-da-1226/bank-werda.mjs --karte <CLES.tsv> --dist <build> [--bilder ordner] [--aus datei.json] [--frist 40] [--probe] [--migration datei.sql : liegt sie nicht im Baum, wird sie hier gelegt]
 // Erfundene Welt, nichts geht hinaus. Fünf Geräte derselben Rolle : A drückt, die anderen vier stehen offen und werden NICHT neu geladen.
 // Das Signal ist echt : realtime.send, app_state_signal und die Publikation der Basis entscheiden, was ein Gerät hört. Meldet die Migration nichts, bleibt das zweite Gerät alt, und das Banc sagt es.
 // --probe : ohne die Migration legt es Tabelle und Türen nach VERFUEGBARKEIT-FORM-1226.md hin (nur im Speicher), um das Banc selbst zu prüfen. Netz weg, Telefon aus : scripts/netz-1226/netz.mjs --gesten werda.
 import fs from "node:fs"; import path from "node:path";
-const arg = (n, d = null) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, hat = (n) => process.argv.includes("--" + n), FRIST = +arg("frist", 40) * 1000, BILDER = arg("bilder"), AUS = arg("aus");
+const arg = (n, d = null) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, hat = (n) => process.argv.includes("--" + n), PWD0 = process.cwd(), FRIST = +arg("frist", 40) * 1000, BILDER = arg("bilder"), AUS = arg("aus");
 const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), { prodRechtePosen } = await import("../c2-rollen16/prod-rechte.mjs"), { probeTabelle, briefkasten } = await import("./basis.mjs");
 const SCHLUESSEL = "plan:verfuegbarkeit_woche_1226", geraete = [], post = { tun: null }, pause = (ms) => new Promise((r) => setTimeout(r, ms));
-const b = await bankStarten({ karte: path.resolve(arg("karte")), dist: path.resolve(arg("dist")), bauen: false, ohne: [SCHLUESSEL], welt: async (db) => String(await prodRechtePosen(db)), nachSchreiben: async () => post.tun && post.tun() });
-post.tun = await briefkasten(b.db, geraete);
+const b = await bankStarten({ karte: path.resolve(arg("karte")), dist: path.resolve(arg("dist")), bauen: false, ohne: [SCHLUESSEL], welt: async (db) => { if (arg("migration")) await db.exec("reset role; " + fs.readFileSync(path.resolve(PWD0, arg("migration")), "utf8")); return String(await prodRechtePosen(db)); }, nachSchreiben: async () => post.tun && post.tun() });
+post.briefe = []; post.tun = await briefkasten(b.db, geraete, post.briefe);
 let tuer = (await b.db.query("select to_regprocedure('public.verfuegbarkeit_woche_setzen(jsonb)') is not null as da")).rows[0].da; console.log(`Migration von Z4 : ${tuer ? "da" : hat("probe") ? "fehlt, Probe-Tabelle" : "FEHLT"}`);
 if (!tuer && hat("probe")) { await probeTabelle(b.db); tuer = true; }
 const stamm = await (async () => { const v = (await b.db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value; return (typeof v === "string" ? JSON.parse(v) : v).mitarbeiter; })(), NAMEN = stamm.map((m) => m.name), in_ = (t) => NAMEN.filter((n) => String(t).includes(n)).sort(), id = (n) => stamm.find((m) => m.name === n).id;
@@ -45,7 +45,8 @@ const zeilen = (namen, stand) => namen.flatMap((n) => WOCHEN.map((woche) => ({ m
 
 // ① zwei Personen, die heute vorgeschlagen werden ; wer sie nicht nennt, muss seine Zahl ändern
 const opfer = [...new Set([ref["Zwilling"][0], ref["Ersatzsuche"][0], ref["Wily"][0]].filter((n) => NAMEN.includes(n)))]; console.log(`\nNicht verfügbar : ${opfer.join(", ")}`);
-const a1 = await setzen(zeilen(opfer, "nicht")); await warten("1-nicht-verfuegbar", (n, l) => (n === "Smart" ? null : flaechen[n].zahl ? !gleich(l, ref[n]) : !l.some((x) => opfer.includes(x))));
+const v0 = post.briefe.length, a1 = await setzen(zeilen(opfer, "nicht")); { await pause(300); const l = post.briefe.slice(v0).filter((x) => /verfuegbarkeit_woche/.test(JSON.stringify(x))), hoert = geraete.filter((s) => l.some((x) => s.kanaele.has("realtime:" + x.topic))).length; if (!l.length || hoert < geraete.length) rot++; console.log(`\nSignal des Servers : ${l.length ? `gut  ${l.length} auf « ${[...new Set(l.map((x) => x.topic))].join(", ")} », ${hoert} von ${geraete.length} Geräten hören zu` : "ROT  keines, das zweite Gerät erfährt nichts"}`); }
+await warten("1-nicht-verfuegbar", (n, l) => (n === "Smart" ? null : flaechen[n].zahl ? !gleich(l, ref[n]) : !l.some((x) => opfer.includes(x))));
 await setzen(a1.vorher); await warten("2-rueckgaengig", (n, l) => gleich(l, ref[n]));
 // ② niemand ist da : niemand darf vorgeschlagen werden, nirgends
 const a2 = await setzen(zeilen(NAMEN, "nicht")); await warten("3-niemand-da", (n, l) => !l.length);
