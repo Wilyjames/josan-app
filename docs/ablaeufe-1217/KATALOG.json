@@ -4475,7 +4475,7 @@
      "geste": "dispoteam.weiterleiten",
      "profil": "einsatzleiter",
      "ecran": "Team › Weiterleiten an … (WeiterleitenDialog) src/modules/dispoteam/komm/WeiterleitenDialog.jsx:9",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:949"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:947"
     }
    ],
    "endSignal": {
@@ -7391,7 +7391,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Gelesen & verstanden » — Team · Schwarzes Brett (TeamBrett) — src/modules/maTeamB2/TeamBrett.jsx:38",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7399,18 +7399,18 @@
      "geste": "maTeamB2.aushangBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147"
     },
     {
      "geste": "maTeamB2.aushangBestaetigungZuruecknehmen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:anschlaegeRepository.lesungZuruecknehmen (aucun signal hors écran)",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -15351,8 +15351,8 @@
     }
    ],
    "endSignal": {
-    "was": "stand angenommen/abgelehnt dans state:woerterbuch (src/modules/smart/woerterbuchRepository.js:104)",
-    "beleg": "src/modules/smart/woerterbuchRepository.js:104"
+    "was": "stand angenommen/abgelehnt dans state:woerterbuch (src/modules/smart/woerterbuchRepository.js:108)",
+    "beleg": "src/modules/smart/woerterbuchRepository.js:108"
    },
    "weiter": [],
    "suite_hors": [],
@@ -20696,20 +20696,20 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:320"
    },
    "schritte": [
     {
      "geste": "kraftstoff.lexofficeAbgleich",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:357"
+     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:359"
     },
     {
      "geste": "kraftstoff.lexofficeVoucherSenden",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:371"
+     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:373"
     },
     {
      "geste": "kraftstoff.lexofficeTicken",
@@ -20720,7 +20720,7 @@
    ],
    "endSignal": {
     "was": "kraftstoff_lexoffice_ergebnis (gesendet|trocken|fehler|bereits_in_lexoffice)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:360"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:347"
    },
    "weiter": [],
    "suite_hors": [],
@@ -21011,7 +21011,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-    "beleg": "supabase/functions/ln-mail/index.ts:583"
+    "beleg": "supabase/functions/ln-mail/index.ts:612"
    },
    "schritte": [
     {
@@ -21024,19 +21024,19 @@
      "geste": "ln.versandNachholenGlocke",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:396"
+     "beleg": "supabase/functions/ln-mail/index.ts:422"
     },
     {
      "geste": "ln.unterschriftErinnern",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:450"
+     "beleg": "supabase/functions/ln-mail/index.ts:476"
     },
     {
      "geste": "ln.eingangAblegen",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:461"
+     "beleg": "supabase/functions/ln-mail/index.ts:487"
     },
     {
      "geste": "ln.mailTicken",
@@ -21065,7 +21065,7 @@
    ],
    "endSignal": {
     "was": "ln_mail_versand.status gesendet / ln_mail_eingang",
-    "beleg": "supabase/functions/ln-mail/index.ts:245"
+    "beleg": "supabase/functions/ln-mail/index.ts:269"
    },
    "weiter": [
     "D5.ln.ruecklaufSignal"
@@ -29379,7 +29379,7 @@
    ],
    "endSignal": {
     "was": "cloche lv-verbrauch:<projekt>:<los>:<rôle> (wichtig/kritisch) au projektmanager et à la chefin",
-    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:19"
+    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:23"
    },
    "weiter": [
     "projekte.ablauf.nachtragBeantragen"
@@ -29830,7 +29830,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloches lv_alarm / lv-verbrauch / mehrleistung_gemeldet / mehrleistung_bestaetigt",
-    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:19"
+    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:23"
    },
    "schritte": [
     {
@@ -31483,6 +31483,9 @@
    "durch": [],
    "spuren": [
     "src/lib/altWeg1217.gen.json",
+    "src/lib/assistent/feldFrage1225.js",
+    "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
+    "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
@@ -31764,6 +31767,7 @@
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",
+    "src/lib/assistent/regeln/rest.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/themenSatz1224.js",
@@ -32699,8 +32703,10 @@
    "durch": [],
    "spuren": [
     "src/lib/altWeg1217.gen.json",
+    "src/lib/assistent/diktatWorte1225.js",
     "src/lib/assistent/gesprochenMehr.js",
     "src/lib/assistent/gesprochenSieben1224.js",
+    "src/lib/assistent/regeln/rest.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/woerterbuch1224.js",
@@ -32716,7 +32722,6 @@
     "src/modules/assistent/voll1224/freiFuhr1225.js",
     "src/modules/assistent/voll1224/fuhrWort1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
-    "src/modules/assistent/voll1224/lohnSaetze1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",
     "src/modules/assistent/voll1224/mehrWort1225.js",
@@ -33346,6 +33351,9 @@
    "id": "eingangsrechnung",
    "dateien": [
     "src/lib/altWeg1217.gen.json",
+    "src/lib/assistent/feldFrage1225.js",
+    "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
+    "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
@@ -33375,6 +33383,7 @@
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",
+    "src/lib/assistent/regeln/rest.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/themenSatz1224.js",
@@ -33670,8 +33679,10 @@
    "id": "strafzettel",
    "dateien": [
     "src/lib/altWeg1217.gen.json",
+    "src/lib/assistent/diktatWorte1225.js",
     "src/lib/assistent/gesprochenMehr.js",
     "src/lib/assistent/gesprochenSieben1224.js",
+    "src/lib/assistent/regeln/rest.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/woerterbuch1224.js",
@@ -33687,7 +33698,6 @@
     "src/modules/assistent/voll1224/freiFuhr1225.js",
     "src/modules/assistent/voll1224/fuhrWort1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
-    "src/modules/assistent/voll1224/lohnSaetze1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",
     "src/modules/assistent/voll1224/mehrWort1225.js",

@@ -18,6 +18,8 @@ export function dispoNurEntwurf(patch) {
   const neu = zeilen.filter((z) => z[0] === "+").map((z) => z.slice(1).trim()
     .replace("todayMitternacht, brouillonNachSenden,", "todayMitternacht,")
     .replace("setTxt((jetzt) => brouillonNachSenden(t, jetzt));", 'setTxt("");')
+    // 26.12 (Z3) : une heure illisible reste vide au lieu de « Invalid Date » ; une heure lisible s'écrit comme avant.
+    .replace(' import { zeitOderLeer } from "../../../lib/zeitOderLeer.js";', "").replace("return zeitOderLeer(ts, (d) => d.toLocaleTimeString(", "return new Date(ts).toLocaleTimeString(").replace('minute: "2-digit" }));', 'minute: "2-digit" });')
     // Q10 (13.12, ordre Z1) : le nom accessible du bouton d'envoi « ➤ » (attributs seuls) — retiré mot pour mot.
     .replace(' aria-label={tt("Senden")} title={tt("Senden")} disabled={busy || !txt.trim()} onClick={senden}>', " disabled={busy || !txt.trim()} onClick={senden}>")).sort();
   return JSON.stringify(weg) === JSON.stringify(neu);

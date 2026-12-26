@@ -31,10 +31,12 @@ const KATALOG = new Map(ALLE_FRAGEN.map((e) => [e.id, e]));
 /** Les phrases du catalogue, telles que l'écran les envoie (allemand). */
 const SAETZE = ALLE_FRAGEN.map((e) => [e.id, e.satz]);
 
+/** « Überstunden Stand jetzt ? » (A6, 26.12) : les heures d'aujourd'hui sont dans le mois en cours, pas dans le dernier mois fini. */
+const stundenJetzt = (f) => { const t = `${f.roh || ""} ${f.text || ""}`; return /(?:über|ueber|uber)st|(?:stunden|zeit)konto|\bazk\b|(?:plus|minus)stunden/i.test(t) && /\b(?:jetzt|aktuell\w*|heute|derzeit|momentan|im moment|gerade)\b/i.test(t); };
 /** Le mois d'une question de paie : le mois dit ; sinon le dernier mois fini. Et celui d'avant. */
 export function lohnGeldMonate(f) {
   const davor = (m) => { const [j, n] = m.split("-").map(Number); return n === 1 ? `${j - 1}-12` : `${j}-${String(n - 1).padStart(2, "0")}`; };
-  const mk = f.zeit.genannt ? f.zeit.monat : davor(f.zeit.heute.slice(0, 7)); return { mk, vor: davor(mk) };
+  const mk = f.zeit.genannt ? f.zeit.monat : stundenJetzt(f) ? f.zeit.heute.slice(0, 7) : davor(f.zeit.heute.slice(0, 7)); return { mk, vor: davor(mk) };
 }
 
 /** Ab wann die Meldungen « Vor Ort » gelesen werden : der gesagte Tag, der Anfang der gesagten Zeit, sonst der Montag dieser Woche (Z0 25.12 : « diese Woche zu spät » sah nur heute). */
@@ -169,7 +171,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   if (!ma && f && !f.person && !f.offen && !(Lx && Lx.ohnePerson) && EIGENES.test(flach(roh)) && MIT_PERSON.has(f.id === "pers-f6" ? "pers-f33" : f.id)) {   // S1 25.12 : « mein Urlaub » aus dem Büro meint den, der fragt, nie die Liste aller
     const ich = txt(kontext && kontext.person && kontext.person.name), n = ich && woerter.personen.find((p) => flach(p) === flach(ich)); if (n) { f.person = n; f.unbekannt = null; if (f.id === "pers-f6") f.id = "pers-f33"; } else if (ich && woerter.personen.length) return personAntwort("Zu deinem Konto finde ich keine Personalakte. Deshalb kann ich dir deine eigenen Daten nicht zeigen. Frag die Verwaltung.");
   }
-  if (!ma && f && f.id !== "koo-f7" && !(Lx && Lx.ohnePerson) && !f.person && !f.offen && FUERWORT.test(roh)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
+  if (!ma && f && f.id !== "koo-f7" && !(Lx && Lx.ohnePerson) && !f.person && !f.offen && FUERWORT.test(roh) && !/^\s*(?:und\s+)?wer\b.+\b(?:u|und)\s+(?:was|wann|wo|wie\w*|warum|womit)\b.+\b(?:er|sie)\b/i.test(roh)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
     const alt = vorher || welt.fragenVorher; if (alt && alt.person) { f.person = alt.person; f.unbekannt = null; } else if (!alt || !["fahrzeug", "artikel", "kunde", "baustelle", "haus"].some((k) => alt[k])) return personAntwort("Wen meinst du? Schreib bitte den Namen.");
   }
   if (!f || !LESER[f.id]) return null;
@@ -228,7 +230,7 @@ const EIGENE_LISTE = new Set(["fuel-f1", "pro-f5"]);
 export const werDarf = (id, kontext) => { const plan = id === "plan", kann = (p) => (plan ? schreibRollen("plan", null).includes(p) : darfFrage(id, { drole: p })), nur = BUERO_PROFILE.filter(kann); return { darf: plan ? kann(kontext && kontext.drole) : darfFrage(id, kontext), nur, text: sehenKann(nur, kontext && kontext.drole, id) }; };
 export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const f = f0.id === "dok-f3" && kontext && (kontext.drole === "verwaltung" || /^verlauf\b/.test(f0.text || "")) && f0.zeit && !f0.zeit.genannt && f0.zeit.heute ? { ...f0, verlaufSeit: plusTage(f0.zeit.heute, -30) } : f0;   // Recht 6 : ohne genannte Zeit die letzten 30 Tage, nicht nur gestern (A6)
-  const L = LESER[f.id], k = KATALOG.get(f.id);
+  const k = KATALOG.get(f.id), L0 = LESER[f.id], eigen = L0 && L0.brauchtFuer && L0.brauchtFuer[kontext && kontext.drole], L = eigen ? { ...L0, braucht: eigen, quelle: "Baustellen-Postfach" } : L0;   // brauchtFuer (K7 26.12) : was dieses Profil an seinem Schirm liest, statt der Quelle der anderen
   const kopf = { erkannt: true, spracheDerFrage: "de", frage: `wissen:frage_${f.id}`, parameter: { katalog: f.id }, fehlend: [], praezisierung: null, refus: null, antwort: null,
     verstanden: f.person ? f.verstanden.map((v) => (v.feld === "person" && txt(v.text).toLowerCase() === txt(f.person).toLowerCase() ? { ...v, anzeige: f.person } : v)) : f.verstanden, frageStand: standVon(f) };   // Z0 24.12 : der Name, wie er in der App steht
   if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", ...(L.darf || L.ansichtFrei || L.auchFrei ? { nur: BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })) } : {}), text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })), kontext && kontext.drole, f.id)}` } };
