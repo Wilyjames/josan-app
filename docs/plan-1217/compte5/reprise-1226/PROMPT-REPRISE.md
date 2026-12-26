@@ -95,10 +95,10 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 |---|---|---|---|
 | LOTS-VILLE, app | 6323843515f7a30fc47fb4950d776828ffde3ef8 `c4/stadt-kontrolle-pm-1224` (avec SMART-3 289b399bab4, SMART-2, JUMEAU-3) | la ville ne se rebâtit plus à chaque heure, fenêtres deux fois plus rapides, « Vorschlag » clair, Absicherung 1 120 → 125 ms | essais de page restants, six bancs, vitest ; **avec elle : fonctions zwilling-nacht et zwilling-ersatz** ; TEST : 7 nuits « fertig » |
 | LOTS-VILLE, page | bba7a2ce63b1d247918d2edb37ebca68563ec657 `c4/seite-kontrolle-pm-1224` | page suivante, base du Leitstand | série entière |
-| JUMEAU-1 | f4c063d754bdee2322cd9e906d48a7f3c20c8769 `c4/jumeau1-loesen-1224` | clé `zwilling:leitstand_1226` | base des parties |
+| JUMEAU-1 | app 28a52ce004bef0878aa8d3468ee26c9f4ac40b45 `c4/jumeau1-loesen-1224`, page 92972920c35df5db72be39ad44f1ccd9b9ba1836 `c4/jumeau1-ruhe-1224` | Leitstand D (la carte) et la base commune : `LEIT.an`, clé `zwilling:leitstand_1226` éteinte | deux rouges à 390 (`test-65-schilder` 3/4, `test-81` 15/16) ; se réunit avec A, B, C, E, G |
 | SMART-3 | app ab68ac2010d `c4/zwilling-smart-3b-1224`, page 976249545c7 `c4/smart3-leitstand-1226` | Leitstand C et G ; une seule liste de Schichten in Gefahr (26, pas 15) | un seul drapeau avec JUMEAU-3 (`LEIT.an` / `LST.an`) |
-| JUMEAU-3 | app 3abcaf628e4 `c4/jumeau3-leitstand-1226`, page `c4/jumeau3-leitstand-seite-1226` | Leitstand A, B, E | son passé |
-| Film | clé `zwilling:zeitfilm_1225`, éteinte | animation continue | mesure avec gestes, trois fois |
+| JUMEAU-3 | app 3abcaf628e494e939215ced930c0d46f4d9f80d0 `c4/jumeau3-leitstand-1226`, page f2611c5f02d18895811aef74f4fa330fddb9b59b `c4/jumeau3-leitstand-seite-1226` | Leitstand A, B, E : une phrase d'état, trois cartes à décider, un seul panneau | réunir avec SMART-3 (gestes exacts : son passé, partie 4 ; `LST.an` devient `LEIT.an`) ; clé éteinte : 1 essai joué sur 42 |
+| Film | page b8fd5711038f7f0f2a7f3ff6b6a0ae0d9e7836f1 (dans bba7a2ce63b) ; clé `zwilling:zeitfilm_1225`, éteinte | animation continue ; mesuré trois fois avec gestes : 51 à 54 images/s, personnages jamais arrêtés | poser la page, clé au TEST, puis production (décidé) |
 
 ### 5 d. Les autres lots, à finir
 | Fenêtre | sha | Quoi | Ce qui manque |
@@ -127,12 +127,12 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | 1 | **LOTS-VILLE** | réunit la ville (page et app), un seul sha | finir les essais de 6323843515, donner le « vert » |
 | 1 | **S5** | réunit Wily, une seule voie de choix dans `unterwegs.js` | aider au 67, puis étape A de son plan |
 | 1 | **Z0** | juge de Wily, le lecteur avant la règle | juger lehrerE et l'élève, seuil |
-| 1 | **MA-TELEFON** | app du Mitarbeiter, téléphone, migrations de l'app | contrôler et donner 0105f8f8b42 (rappel TÜV), puis les alertes envoyées à personne |
+| 1 | **MA-TELEFON** | app du Mitarbeiter, téléphone, migrations de l'app | contrôler et donner 0105f8f8b42 (rappel TÜV), puis la migration 20261226011100 (alertes envoyées à personne) |
 | 1 | **LOTS-RESTES** | registres, lots oubliés, rouges anciens | registres sur le 67, motor-id-1217 (011200) |
 | 1 | **JUMEAU-3** | Leitstand A, B, E | un seul drapeau avec SMART-3 |
 | 1 | **SMART-3** | Leitstand C, G ; nuit du serveur | idem ; deuxième partie des données lente |
 | 1 | **SMART-2** | dimension Zwilling ; mêmes nombres partout | `eineLage` dans Smart, Team et Wily |
-| 1 | **JUMEAU-1** | film, Leitstand D, base du Leitstand | mesure avec gestes, trois fois |
+| 1 | **JUMEAU-1** | film, Leitstand D, base du Leitstand | les deux rouges à 390 (`test-65-schilder`, `test-81`), machine calme |
 | 1 | **JUMEAU-2** | dimension Kette ; Leitstand F (Zeitleiste) | série large de la Kette, puis Zeitleiste |
 | 1 | **CSS-BUERO** | aspect premium, Leitstand et sept dimensions | image d'ensemble du Leitstand (ordre du 26.12., pas commencé), puis réunir la Lage |
 | 1 | **A5** | démarrage au réseau faible | finir `c4/a5-halb-1226` |
@@ -180,7 +180,7 @@ Les heures et les gestes : D/`passe/COORD.md`, partie 10, et D/`passe/K7.md`, pa
 ## 9. Les questions
 **Chez le Chef** (ne pas en faire une liste, une phrase quand l'une bloque) : garder ou effacer les anciennes sauvegardes (648 Mo ; posée par K7) ; taux par kilomètre d'un vrai Fahrgeld, avec le salaire ou à part (A4) ; un Nachtrag qui attend chez le client doit-il apparaître chez la Geschäftsführung (A6) ; durée de conservation par catégorie (FONCTIONS-2) ; offre payante Cloudflare. Le reste : D/`passe/COORD.md`, partie 9.
 **À vérifier** : K7 lit `kraftstoff:alarm_server` « an » en production, la dernière note de COORD la disait éteinte (regarder avec `ks-schaetz-waechter`). Le micro n'est pas prouvé avec le vrai serveur : ne pas dire qu'il est réglé.
-**Pour toi** : MA-TELEFON demande si les alertes « Unbeantwortet » de la Schicht, du Tankbeleg et du Leistungsnachweis vont à l'Einsatzleitung ; aujourd'hui elles n'arrivent chez personne. Il recommande oui ; pas encore répondu.
+**Déjà décidé** : les alertes « Unbeantwortet » qui n'arrivent chez personne : MA-TELEFON, migration 20261226011100, pas commencée (son passé, partie 5, point 2).
 **Entre fenêtres** : partie 9 de chaque passé.
 
 ## 10. Preuve de lecture
