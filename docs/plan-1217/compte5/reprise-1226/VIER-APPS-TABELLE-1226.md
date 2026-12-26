@@ -123,3 +123,11 @@ App `3d5d0d6d9fa17b8c27de237433ca51e2da340212`, même page. En plus de §6 : Wil
 - **Team → ville → Team à 390** : le cas de la même Baustelle, puis le même chat. Le retour est la flèche en haut du cas. Le début de message « Zum 21.12.2026: » n'est plus dans le champ au retour. Image `390-team-stadt-team.jpg`.
 - **Smart → Team → Smart à 390** : la hauteur change (jusqu'à 480 px), la ligne de départ est à l'écran chaque fois.
 - **Grande série sur `8a920386c0b`**, morceaux 1 à 10 : 53 219 verts, 13 rouges. Aucun ne reste ouvert : réparés dans ce sha, ou verts rejoués seuls. Morceaux 14 à 17 en cours chez moi, 11 à 13 chez MA-1, 18 à 24 chez MA-TELEFON.
+
+## 8. Les deux derniers retours, vers 19:40 (sha à poser, remplace celui de §7)
+
+App `9ffa54b2eea9b24e671103a555b9e471fc65907b`, page `6578dbc9007659252e7d2e20fd61df72356a7111` ; les deux vont ensemble. Construit et ouvert à 390. Image `390-stadt-zurueck-smart-wily.jpg`.
+
+- **Smart → ville par « Im Zwilling ansehen » → « Zurück zu Smart »** : le cas ouvert depuis Smart n'avait pas de flèche de retour. Il l'a ; on revient à la même ligne, même hauteur (1659 → 1659).
+- **Wily → ville → « Zurück zu Wily »** : on revenait sur la Lage, Wily fermé. Sa fenêtre se rouvre sur la même réponse, sans reposer la question.
+- **Grande série** : morceaux 11 (5 020 verts, 2 rouges), 12 (6 937, 3), 14 (4 585, 1), 15 (4 918, 4). Tous verts rejoués seuls sur la branche, sauf `d5-abdeckung` (14), rouge à l'identique sur le train 68 : neuf écritures de `ketteGlocken1226.js` et `ketteGesten1226.js` ne sont pas dans sa liste.

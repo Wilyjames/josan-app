@@ -1,6 +1,6 @@
 # MA-3
 
-État au 26.12.2026, 18:20. Tout le travail est poussé. L'état du jour est dans la partie 4 ; la partie 3 décrit le matin.
+État au 26.12.2026, soir. Tout le travail est poussé. L'état du jour est dans la partie 4 ; la partie 3 décrit le matin.
 
 ## 1. Qui je suis : mission, ordres reçus, dans l'ordre
 MA-3, « Meine Sachen ». D'abord les écrans du Mitarbeiter (Anträge, Tank, Material, Nachweise, Profil). Depuis le 24.12. au soir, surtout Wily, l'assistant : il doit comprendre et exécuter ce que disent le Mitarbeiter, le Sakra et le Teamleiter.
@@ -47,8 +47,14 @@ Lots envoyés à COORD, pas encore en ligne :
 - `c4/ma3-woher-1226` = 0396d884752d55b4c608316ce63cbf1753992ace : lot danger, « Woher weißt du das? ». Grande série 13 094 verts, 0 rouge. Pris par S5.
 - `c4/ma3-vier-apps-1226` = ec02cf6028fe406850c2e5804e5770f52033b476 : les quatre applications côté Wily, contient le précédent. Part avec la réunion de SMART-3. Clé `zwilling:vier_apps_1226` (éteinte). Deux rouges connus : c3-dossier-audit-3-1219, fichiers Team.
 
+- `c4/ma3-ablauf-1226` = 1e06a9f65bd681b3694b198f8018230fb4f08899 : une étape d'Ablauf trouvée par son titre. Grande série 13 259 verts, 0 rouge. Part avec les quatre applications (SMART-3).
+- `c4/ma3-reste3-1226` = 2888fada8ea0119c34af8e046e387c43d0414b4e : restes du répertoire (530 sur 560). 13 034 verts, 0 rouge. Déjà réuni par S5 dans `c4/zug70-wily-1226`.
+
 En cours :
-- `c4/ma3-ablauf-1226` = 1e06a9f65bd681b3694b198f8018230fb4f08899 (réunion de SMART-3 8a920386c0b + ec02cf6028f + une étape d'Ablauf trouvée par son titre). Pour le train 70, après la réunion. Joué monté : Geschäftsführung 1440, Einsatzleitung 390. Grande série en route.
+- `c4/ma3-blind5-1226` = ad51fb06704d93bdd27a6ca710acc66062626600, réuni avec le train 70 de S5 (afe54b7f580). Cinquième et sixième listes inconnues, réparées par cause ; fausses alertes en moins (« nicht da, Handy aus », « Bombe das neue Zimmer », « Schotter abgekippt », « geht nicht auf »). Grande série et app montée en route : pas encore à poser.
+- Chiffres avant réparation (le vrai niveau sur des phrases jamais vues, jugés à la main) : cinquième liste environ 30 sur 50, sixième environ 27 sur 50. Après réparation la liste n'est plus une preuve.
+- Fichier neuf : `src/modules/assistent/voll1224/harmlosBild1226.js`. Il se tait dès qu'un mot de Gleis, blessure ou feu est dans la phrase.
+- L'app complète les prénoms avant `ganzeSache` (« Cleo » devient « Cleo Musterfeld ») : essayer chaque règle neuve avec le nom complet.
 - Le banc a un vieux dossier d'un Ablauf supprimé (« neue_baustelle ») : l'app ne le compte plus, mais sa tâche reste. D'où « Gerade läuft kein Ablauf » à côté d'une étape visible. Ce n'est pas une panne de Wily.
 
 Fait aussi : article et pronom mesurés pour S2 (`saetze-artikel/`), codes sans écran comparés au 68 (`CODES-SANS-ECRAN-1226.md`).
