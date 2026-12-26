@@ -7,6 +7,7 @@ import { istFrageForm, normal } from "./planFrage1225.js";
 
 const HAUS = "(?:unterkunft|unterkünfte|wohnung|pension|hotel|ferienhaus|haus|häuser|zimmer|apartment)", AUTO = /(?:^|\s)(?:autos?|wagen|bus(?:se)?|kombis?|transporter|sprinter|fahrzeuge?|karren?|kleinwagen|kastenwagen)(?=\s)/u;
 const BISWANN = "(?:bis wann|wie lang\\p{L}*|bis zu welche[mrn]|wann (?:endet|läuft|ist .* (?:zu ende|aus|vorbei)))";
+const HAUS_NAME = / (?:pension|haus|wohnung|hotel|ferienhaus) (?!bis |noch |wir |im |in |von |und |oder |gemietet|gebucht|aus |denn |haben |geht |läuft |endet |kost|pro |am |für )\p{L}{4,}/u;
 const w = (muster) => new RegExp(` (?:${muster})(?= )`, "u"), alles = (...m) => (s) => m.every((x) => x.test(s));
 const PERSON = (s, o) => (o.personen || []).find((n) => { const T = String(n).toLowerCase().split(/\s+/u); return T.some((x) => x.length > 2 && s.includes(` ${x} `) && !(o.orte || []).some((y) => String(y).toLowerCase().startsWith(x))) || s.replace(/\s/gu, "").includes(T.join("")); }) || "";
 const ORT = (s, o) => (o.orte || []).find((n) => { const x = String(n).toLowerCase().split(/\s+/u)[0]; return x.length > 3 && s.replace(/\s/gu, "").includes(x); }) || "";
@@ -16,6 +17,14 @@ const NICHT = / (?:such\p{L}*|find(?:e|et)?|erinner\p{L}*|excel|erfass|schreib (
 
 /** [Nummer oder (Satz, Welt) → Nummer, was alles im Satz stehen muss, was nicht darin stehen darf] ; das Besondere zuerst. */
 const WEGE = [
+  // Was die App nicht führt : der wahre Satz dazu (FUEHRT_NICHT), nie eine Antwort zu etwas anderem
+  ["koo-f7 #groessen", (s, o) => PERSON(s, o) && w("(?:schuh|jacken?|hosen?|kleider|konfektions|helm|handschuh)\\s?grö(?:ß|ss|s)en?").test(s), null],
+  ["koo-f7 #probezeit", alles(w("probe ?zeit")), /eintragen|verlänger/u],
+  ["koo-f7 #ausschreibung", alles(w("ausschreibung\\p{L}*"), w("abgeben|abgabe\\p{L}*|frist|nächste[sn]?|wann")), /verlor|gewonn/u],
+  ["koo-f7 #inventur", alles(w("inventur"), w("wann|letzte\\p{L}*|nächste\\p{L}*|schon")), null],
+  ["koo-f7 #lieferung", alles(w("bestellt|bestellung\\p{L}*|lieferung\\p{L}*"), w("wann"), w("komm\\p{L}*|da|ankunft|geliefert|an")), /schuh|jacke|weste|psa|hose|bus|auto|kunde|bei uns/u],
+  ["koo-f7 #mahnung", alles(w("mahnung\\p{L}*|gemahnt|angemahnt"), w("schon|jemals|mal"), w("geschickt|verschickt|rausgeschickt|bekommen|gemahnt|angemahnt|schicken müssen")), /(?:^|\s)wem(?=\s)|lohn|abmahn/u],
+  [(s, o) => (ORT(s, o) ? "koo-f7 #projektleiter" : ""), alles(w("verantwortlich\\p{L}*|zuständig\\p{L}*"), w("von uns|bei uns|unser\\p{L}*"), w("wer")), /kunde|ansprech|mangel|maßnahme/u],
   // Berichte und Stunden
   ["koo-f22", alles(w("tages ?berichte?|tagesbericht\\p{L}*"), w("fehl\\p{L}*|offen\\p{L}*|nicht|keinen?|aus ?steh\\p{L}*")), null],
   ["lohn-f4", alles(w("stunden|std|zeiten|ist ?zeiten|stundenzettel"), w("(?:noch )?(?:nicht|nich|ned|net|nix|keine?|alle|fehl\\p{L}*|jeder)"), w("ein ?getragen|ab ?gegeben|ein ?gereicht|gemeldet|erfasst|gestempelt|eintragen|abgeben|fehlen|fehlt")), /leistungsnach|kunde|rechnung|unterschr|überstund|satz|beleg|gegenüber|(?:^|\s)(?:ln|soll|meint|sagt|plan|ausgezahlt|konto)(?=\s)/u],
@@ -23,7 +32,7 @@ const WEGE = [
   [(s, o) => (PERSON(s, o) ? "plan-f8" : ""), alles(w(BISWANN), w("krank\\p{L}*|arbeitsunfähig|au")), /insgesamt|gewesen|(?:^|\s)(?:war|schon)(?=\s)|krankenkasse|lohn|geld|zahl|gefeiert|dieses jahr/u],
   // Wo jemand schläft, wie lange das Haus gemietet ist
   [(s, o) => (PERSON(s, o) ? "unt-f3" : ""), alles(w("wohnt|wohnen|schläft|schlafen|pennt|untergebracht|übernachtet|unterkunft"), w("wo|welche[mnrs]?|wer")), /adresse|anschrift|straße|privat|zu ?hause|gemeldet|zusammen|baustelle|kost|euro|bett frei|schick|schreib|senden|wissen lassen|(?:^|\s)(?:sags|nah|sag ihm|sag ihr)(?=\s)|nähe|nachbar|mitnehmen|stammblatt|akte|(?:^|\s)post(?=\s)|(?:^|\s)mit (?:wer|wem|em|dem|der)?/u],
-  [(s, o) => (PERSON(s, o) ? "" : /(?:pension|haus|wohnung) (?!bis |noch |gemietet|gebucht|aus |denn |haben |geht |läuft |endet )\p{L}{4,}/u.test(s) ? "unt-f20" : "unt-f7"), alles(w(HAUS), w(BISWANN), w("gemietet|mietvertrag|vertrag|haben|geht|läuft|endet|noch|reserviert|gebucht")), new RegExp(`${AUTO.source}|schläft|wohnt|fahr|bagger|gerät|weg(?= )|krank`, "u")],
+  [(s, o) => (PERSON(s, o) ? "" : HAUS_NAME.test(s) ? "unt-f20" : "unt-f7"), alles(w(HAUS), w(BISWANN), w("gemietet|mietvertrag|vertrag|haben|geht|läuft|endet|noch|reserviert|gebucht")), new RegExp(`${AUTO.source}|schläft|wohnt|fahr|bagger|gerät|weg(?= )|krank`, "u")],
   // Baustellen und Projekte, die zu Ende gehen
   ["nb-f17", alles(w("baustellen?|projekte?"), w("welche|wie viele|was"), w("abgeschlossen|fertig ?geworden|sind (?:schon |alle )?fertig|beendet")), /bald|bis |nächst|januar|februar|wird|werden|bericht|abrechnung|zettel|nachweis/u],
   [(s, o) => (ORT(s, o) ? "" : "pro-f6"), alles(w("baustellen?|projekte?"), w("welche[rs]?|was|wie viele"), w("enden?|endet|fertig|auf ?hör\\p{L}*|hör\\p{L}* .*auf|läuft .*aus|laufen .*aus|aus ?laufen\\p{L}*|zu ende|abgeschlossen|vorbei")), /bericht|abrechnung|zettel|nachweis|vorgang|ruder|stunden|unterschr|schicht|feierabend|heute|uhr|leistungsnach|budget|soll|übrig|mar(?:ge|sche?)|gewinn|am ende (?!januar|februar|dezember|des)/u],
@@ -32,9 +41,10 @@ const WEGE = [
   // Wer nicht zahlt
   ["wi-f30", (s) => (w("wer|welche[rn]?|wem|wen").test(s) || /^ (?:kunden?|jemand) /u.test(s)) && ((w("(?:mit|beim|im|in) (?:(?:dem|den|der|seinen|ihren) )?(?:zahl\\p{L}*|bezahlen|rechnung\\p{L}*)").test(s) && w("rückstand|verzug|überfällig|hinterher|hintendran|spät dran|im minus|säumig").test(s)) || (w("mahnung|mahnen|anmahnen").test(s) && w("schick\\p{L}*|schreib\\p{L}*|müss\\p{L}*|brauch\\p{L}*|fällig").test(s)) || (w("zahlt|bezahlt").test(s) && w("nicht|ned|net|nich").test(s) && w("kunden?").test(s))), /leistungsnach|(?:^|\s)ln(?=\s)|lohn|miete|wir (?:selber|selbst)/u],
   ["wi-f30", alles(w("geld|euro|summe|außenstände"), w("kunden?"), w("draußen|offen\\p{L}*|aus ?steh\\p{L}*"), w("wie ?viel|was|wie hoch")), null],
+  ["wi-f1", alles(w("projekt\\p{L}*|auftrag|(?:p|a)-?\\s?9?\\d{3,}"), w("verdien\\p{L}*|leg\\p{L}* .*drauf|draufleg\\p{L}*|marge|marsche|lohnt")), /welche|alle|höchste|beste|schlecht|stundenlohn/u],
   // Was ich entscheiden und erledigen muss
   ["pers-f33", alles(w("urlaubs ?anträge?\\p{L}*|(?:anträge?|antrag) .*urlaub|urlaub .*anträge?"), w("offen\\p{L}*|wart\\p{L}*|entscheid\\p{L}*|genehmig\\p{L}*|frei ?geb\\p{L}*|bearbeit\\p{L}*|unbearbeitet\\p{L}*|liegen|reingekommen|neu\\p{L}*")), /abgelehnt|wie viel urlaub|stell/u],
-  [(s, o) => (PERSON(s, o) ? "" : / aufgaben? /u.test(s) ? "koo-f20" : "koo-f1"), (s) => w("was").test(s) && w("ich|mir|mich").test(s) && w("erledig\\p{L}*|liegen ?geblieben|noch (?:alles )?(?:machen|tun)|zuerst|als erstes|ansteht|steht .*an").test(s), /urlaub|baustell|fahr|material|rechnung|schicht|unterschr|antrag|bestell|lohn|abschluss|(?:^|\s)(?:früh|spät|stunden|gestern|nacht|wily)(?=\s)|automatisch|turnus|besorg|regelmäßig|hab.* erledigt|erledigst|erledigt mein|längst/u],
+  [(s, o) => (PERSON(s, o) ? "" : / aufgaben? /u.test(s) || !/ (?:heute|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|\d{1,2}\.\S*) /u.test(s) || /liegen ?geblieben/u.test(s) ? "koo-f20" : "koo-f1"), (s) => w("was").test(s) && w("ich|mir|mich").test(s) && w("erledig\\p{L}*|liegen ?geblieben|noch (?:alles )?(?:machen|tun)|zuerst|als erstes|ansteht|steht .*an").test(s), /urlaub|baustell|fahr|material|rechnung|schicht|unterschr|antrag|bestell|lohn|abschluss|(?:^|\s)(?:früh|spät|stunden|gestern|nacht|wily)(?=\s)|automatisch|turnus|besorg|regelmäßig|hab.* erledigt|erledigst|erledigt mein|längst/u],
   // Der Schein einer Person oder aller
   [(s, o) => (PERSON(s, o) && o.drole !== "einsatzleiter" ? "pers-f31" : "pers-f1"), (s) => w("scheine?|schein|ausweise?|nachweise?|sicherungsaufsicht|sakra ?schein|sipo ?schein|quali\\p{L}*|lehrgang|erste hilfe").test(s) && w("läuft .*ab|laufen .*ab|ab ?läuft|ab ?laufen|gilt|gültig\\p{L}*|gelten|bis wann|abgelaufen\\p{L}*").test(s), /führer ?schein|leistungsnach|tüv|vertrag|unterkunft|kunde|gelbe|schick|beleg|wofür/u],
   // Zweiter Teil : je Sache das, was man von ihr wissen will
@@ -73,14 +83,32 @@ const WEGE = [
   ["wi-f33", alles(w("größte[rsn]?|gröste[rsn]?|höchste[rsn]?|meiste"), w("kosten ?block|kosten ?posten|kosten ?art|ausgaben ?posten|kosten")), /person|mitarbeiter|auto|schaden|wagen|baustell|projekt/u],
   [(s, o) => (PERSON(s, o) || ORT(s, o) ? "" : "wi-f34"), alles(w("unterm strich|unter dem strich|gewinn|übrig ?(?:ge)?blieb\\p{L}*"), w("was|wie viel|wie hoch|haben|hat")), /projekt|baustell|auftrag|urlaub|material|kunde|lohn|gehält|einsätze|frisst|verlust|umsatz|schätz|abschließ/u],
   ["wi-f14", alles(w("älteste\\p{L}*|am längsten"), w("rechnung\\p{L}*")), null],
+  // Dritter Teil : 123 sauber gesagte Fragen, 27 gingen zum Nachbarn
+  [(s) => (HAUS_NAME.test(s) ? "unt-f20" : ""), alles(w("was kostet|wie teuer|was zahlen wir|preis|miete|wie viele betten|wie viel betten|adresse|anschrift|wer wohnt|wer schläft")), /fahrt|baustell|person|gegen|vergleich|bezahlt|überweis|raus|geklärt|vermieter|nacht|nase|frei|(?:^|\s)(?:oder|zwei)(?=\s)/u],
+  ["unt-f7", alles(w("mietverträge?|mietvertrag|unterkünfte|wohnungen|häuser|pensionen"), w("welche[rs]?|was"), w("(?:laufen|läuft|enden|endet).*(?:aus|ab)?")), /kost|bett|wohnt|auto|gerät/u],
+  ["fz-f21", alles(w("schäden|schaden|beulen?|kratzer"), w("autos?|fahrzeuge?n?|wagen|bus(?:sen)?|kombis?"), w("welche|gibt|gemeldet|offen\\p{L}*|was")), /kost|euro|wer |bezahl|einbehalt|unterschr|(?:bus|kombi|wagen) \d/u],
+  ["fuel-f20", (s, o) => !PERSON(s, o) && !ORT(s, o) && w("sprit|kraftstoff|diesel|benzin|tanken|getankt|tankkosten").test(s) && w("was|wie viel|wie hoch|wieviel").test(s) && w("ausgegeben|kost\\p{L}*|gekostet|gezahlt|getankt|verfahren|verbraucht").test(s), /wer |beleg|vorschuss|liter|warum|einbehalt|karte|doppelt|darf|jedes|will eine|kunde|(?:^|\s)in kassel/u],
+  ["pers-f15", (s, o) => PERSON(s, o) && w("seit wann|wie lange schon|wann .*angefangen").test(s) && w("bei uns|in der firma|im betrieb|dabei|angestellt").test(s), /krank|baustell|unterkunft/u],
+  ["mat-f9", alles(w("wie viele?|wieviele?"), w("im lager|auf lager|im bestand|am lager|da liegen")), /artikel|verschiedene|material|zeug|dinger|sachen|frag|person|leute|warn ?westen?|helm|schuh|handschuh|psa|jacke|hose|wert|größe|kost/u],
+  ["lohn-f30", (s, o) => !PERSON(s, o) && !ORT(s, o) && w("löhne|lohnkosten|lohnsumme|gehälter|personalkosten").test(s) && w("wie hoch|wie viel|was|summe").test(s) && w("waren|sind|gezahlt|gekostet|insgesamt|zusammen|kosten|zahlen|betragen").test(s), /freigegeb|raus|höher|niedriger|als im|vergleich|offen|warum|baustell|projekt|zuschl/u],
+  ["pro-f9", alles(w("neue\\p{L}*"), w("anfragen?|projektanfragen?|kundenanfragen?")), /urlaub|frei|material|schicht|krank/u],
+  [(s, o) => (PERSON(s, o) ? "koo-f20" : "koo-f3"), alles(w("aufgaben?"), w("überfällig\\p{L}*|zu spät|längst fällig")), /(?:^|\s)bei (?!mir|uns)|qualität|projekt/u],
+  ["koo-f4", alles(w("was|welche entscheidung\\p{L}*"), w("ich|mich|mir|geschäftsführung"), w("entscheiden|entscheidung\\p{L}*")), /prüfung|kontrolle|bereitet|urlaub|antr[aä]g|lohn|rechnung|nachtr/u],
+  ["plan-f46", alles(w("wer"), w("zu spät|verspätet|unpünktlich|verspätung\\p{L}*"), w("war|waren|ist|kommt|kam|gekommen|hat|hatte")), /rechnung|zahl|abgegeben|eingereicht|aufgabe/u],
+  [(s, o) => (ORT(s, o) ? "plan-f45" : ""), alles(w("treff ?punkt")), /ändern|änder|verleg|fahrt|abfahrt|fehl/u],
+  ["fg-f5", alles(w("wer|welche leute"), w("keine|ohne"), w("fahrt|mitfahrt|mitfahrgelegenheit|platz im auto|fahrer")), /gegen|schicht(?=\s)|kost/u],
+  ["wi-f31", (s, o) => !PERSON(s, o) && !ORT(s, o) && w("umsatz").test(s) && w("wie viel|wie hoch|was|wieviel").test(s) && w("januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|dieses jahr|dies jahr|letztes jahr|heuer|diesen monat|letzten monat|quartal|\\d{4}").test(s), /kunde|hat uns|kost|vergleich|gegen|mehr|besser|baustell|projekt|kosten|gewinn|je monat|pro monat|monat für monat/u],
+  ["wi-f32", alles(w("welche\\p{L}*|auf welchen|wo"), w("baustellen?"), w("verlust\\p{L}*|im minus|legen .*drauf|drauf ?legen|drauf ?zahlen|rote zahlen|unrentabel|lohnt sich nicht")), /stunden|personal/u],
+  ["lohn-f31", (s, o) => PERSON(s, o) && w("stundenlohn|stundensatz|stundenlöhne").test(s) && w("welche[nr]?|wie hoch|was|wie viel").test(s), /fehlt|ohne|ändern|erhöh|kunde/u],
 ];
 
 /** Die Frage als « ⇢Nummer Satz », oder leer. */
 export function alltagWeg(satz, o = {}) {
   const roh = String(satz || ""); if (!roh.trim() || roh.length > 220 || roh.includes("⇢")) return "";
+  const kor = roh.replace(/(?:^|\s)(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch)\s+(?:(?:äh|ähm|ach|quatsch|also)\s+)*(?:nein|nee|ne)\s+(?=(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch|\d{1,2}\.)(?=[\s,.]))/iu, " ").trim(); if (kor !== roh.trim()) return alltagWeg(kor, o);   // « morgen äh nee am Montag » : der zweite Tag gilt
   const s = normal(` ${roh.toLowerCase().replace(/[.,;:!?"„“]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `).replace(/ (?:äh|ähm|ähem|also|denn|mal|halt|eigentlich|jetzt|jetz|eben|grad|gerade|so) /gu, " ").replace(/ (?:äh|ähm|denn|mal|noch|no) /gu, (x) => (/no/u.test(x) ? " noch " : " "));
   if (NICHT.test(s)) return ""; if (!istFrageForm(roh) && !/ (?:bis wann|ab wann|wann|wie lange?|was|wer|wem|wen|wo|welche[rnms]?|wie viele?) /u.test(s)) return "";
-  for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; const n = typeof id === "function" ? id(s, o) : id; if (n) return `⇢${n} ${roh.trim()}`; }
+  for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; const n = typeof id === "function" ? id(s, o) : id; if (n) return n.includes("#") ? `⇢${n}` : `⇢${n} ${roh.trim()}`; }
   return "";
 }
 
