@@ -25,7 +25,7 @@ describe("sein Wunsch wird der Satz des Büros", () => {
 });
 describe("nicht eindeutig : Wily rät nicht", () => {
   it("krank sind andere, oder es ist vorbei ; der Arzt nach der Arbeit ; zwei Baustellen ; eine Woche, die nicht gelesen ist", () => {
-    for (const t of ["Ich bin nicht mehr krank und komme am Montag", "Ich bin am Dienstag um 16 Uhr beim Arzt", "Ich bin am Dienstag nach der Arbeit beim Arzt", "Alba Testmann ist krank und kommt am Montag nicht"]) expect(String(f(t).satz)).not.toMatch(/ist am .* krank$|nicht arbeiten$/u);
+    for (const t of ["Bin ich am Montag krank gemeldet?", "Ich bin letzten Montag krank geworden", "Ich bin am Montag krank geworden", "Ich bin nicht mehr krank und komme am Montag", "Ich bin am Dienstag um 16 Uhr beim Arzt", "Ich bin am Dienstag nach der Arbeit beim Arzt", "Alba Testmann ist krank und kommt am Montag nicht"]) expect(String(f(t).satz)).not.toMatch(/ist am .* krank$|nicht arbeiten$/u);
     expect(f("Wer ist am Dienstag mein Ansprechpartner?").satz).not.toMatch(/Gbf|Testdorf/u); expect(f("Wer ist am 12.01.2027 mein Ansprechpartner?").satz).not.toMatch(/Schicht|Gbf/u);
     expect(f("Kann ich am Mittwoch mit Kira Vorlage das Auto tauschen?").satz).not.toMatch(/Schichten/u); expect(f("Ich kann am Mittwoch nicht arbeiten").wahl).toBeUndefined();
   });
