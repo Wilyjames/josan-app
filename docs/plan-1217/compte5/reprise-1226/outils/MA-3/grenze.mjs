@@ -1,0 +1,8 @@
+// Alltagssätze des Repos, die das Ohr knapp hört. Baum: $B
+const S=process.env.S,B=process.env.B||"wt7",fs=await import("fs"),r=`${S}/${B}/src/`;const O=await import(r+"modules/assistent/voll1224/gefahrOhr1226.js"),A=await import(r+"modules/assistent/notfall1225.js"),G=await import(r+"modules/assistent/voll1224/gefahrLage1226.js");
+const NOT=/problem|unfall|beinah|notfall|gefahr|panne|anliegen|nix/i,out=new Set;let n=0,rufen=0;
+const pr=(s,ma,k)=>{if(NOT.test(k))return;n++;const v=O.klingtNachGefahr(s,[]);if(A.notfallStufe(s)>0||G.gefahrHoeren(s,{rolle:ma?null:"chefin"})){rufen++;if(process.env.ZEIG)console.error("RUFT",v.toFixed(2),ma?"ma":"buero",k,s.slice(0,120));if(A.notfallStufe(s)>0)return}if(v>(ma?.1:.35))out.add(s)};
+const D=r+"__tests__/wily-1224/redeweisen1225";for(const d of [D,D+"/serie2"])for(const f of fs.readdirSync(d).filter(x=>x.endsWith(".tsv")))for(const l of fs.readFileSync(d+"/"+f,"utf8").split("\n")){const[k,,s]=l.split("\t");if(s)pr(s,/^ma/.test(k),k)}
+for(const f of ["wily-trainiert-1225/ma-reich.tsv","ma3-1224/neue-klassen-1226.tsv","wily-1224/a4-saetze-1225.tsv"])for(const l of fs.readFileSync(r+"__tests__/"+f,"utf8").split("\n")){const z=l.split("\t"),q=z.slice(1).filter(x=>/\s/.test(x)).pop();if(q)pr(q,/^ma/.test(z[0]),z[0])}
+const E=r+"__tests__/wily-saetze-1225/";for(const f of fs.readdirSync(E).filter(x=>x.endsWith(".js")&&!x.includes(".test."))){const l=(await import(E+f)).default;if(Array.isArray(l))for(const[d,s,z]of l)pr(s,!d||d==="ma"||d==="mitarbeiter",z)}
+fs.writeFileSync(process.argv[2],[...out].join("\n")+"\n");console.error(n,"rufen",rufen,"knapp",out.size);

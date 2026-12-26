@@ -1,0 +1,2 @@
+S=/tmp/claude-0/s/508676063371/scratchpad; export JOSAN_APP=/home/user/zugm TZ=Europe/Berlin; until grep -q SHARDFERTIG /tmp/claude-0/-home-user-josan-app/132c3d67-7c32-5821-bc6e-d0199c392d13/tasks/b8l49om4x.output; do sleep 5; done
+for i in 1 2 3; do for q in "test-77-zeitfilm 1440 leit2-1440" "test-91-leben-film 1440 leit2-1440" "test-77-zeitfilm 390 leit2-1440" "test-77-zeitfilm 390 leit-1440"; do set -- $q; echo "$i $3 $($S/ap/$3/eine.sh $S/ap/$3 $1 $2)"; tail -1 $S/ap/$3/log/$1-$2.log | grep -o "NICHT ERFÜLLT.*" | cut -c1-300; done; done

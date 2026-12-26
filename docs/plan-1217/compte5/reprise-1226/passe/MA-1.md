@@ -244,3 +244,7 @@ Ordre transmis par COORD sans texte exact dans le fichier du Chef : remettre dan
 - Côté Team fini à l'écran (390 et 1440) : **0b0028294233ac7aedce8c9b6253d8a9a7740f3b**, `c4/ma-team-weiter-1226`, clé éteinte. Images : `bilder-vier-apps/team/`. Les lignes neuves de KommTeam et DispoChatFaeden sont inscrites dans `src/__tests__/stimme-geraet/_diktatChat.js` (liste fermée commune) : toute retouche de ces lignes s'y reporte.
 - Lot Mitarbeiter : nouvelle tête 242441a935, **pas à poser** avant la mesure des 1 777 questions, la grande suite entière et les 8 phrases à 390. c175ba5fe81 est dépassé.
 - Ensuite : chaque bouton de chaque message de Team, joué. Déjà vu : cliquer la ligne d'une personne dont les « Aktionen » sont ouvertes n'en sort pas.
+
+## 26.12. soir
+- Lot Mitarbeiter 242441a935df7546f13be9eb96471dc9710445ae : grande suite 12 899 verts, 0 rouge ; 390 joué ; annoncé.
+- Boutons de Team : branche `c4/ma-team-knoepfe-1226` (depuis 0b002829423). Réparé : « Aufgabe » absent pour qui n’a pas `sonder.aufgabe_geben` ; la ligne d’un chat sort de « Aktionen ». À rejouer à 1440 et 390 dans l’app construite.
