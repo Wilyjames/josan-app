@@ -8,5 +8,6 @@
 .qw26 dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .qw26 [data-ohne] dd,.qw26-gruende{color:var(--tx-muted)}
 .qw26-warum{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.qw26-gruende{display:grid;gap:6px;scroll-margin:72px 0 120px}
-@media(max-width:600px){.qw26-gruende{scroll-margin:0 0 150px}}
+.qw26-gruende{display:grid;gap:6px}
+.shell .qw26 .qw26-gruende[id]{scroll-margin:0 0 120px}
+@media(max-width:600px){.shell .qw26 .qw26-gruende[id]{scroll-margin:0 0 150px}}
