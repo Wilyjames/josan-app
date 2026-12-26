@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { queryClient } from "../../data/queryClient.js";
 import TeamSakra from "../../modules/maTeamB2/TeamSakra.jsx";
 import { heldOhneEinsatz, heldPlanFehlt, sakraHeuteAuf } from "../../modules/maTeamB1/heldImmer.js";
-import { NUR_MITLESEN, nurFuerAlle, rufMerker, sakraGelesen, sakraSchreiben, sakraTuerGilt, tuerZu } from "../../modules/ln/sakraTuer1226.js";
+import { NUR_MITLESEN, nurFuerAlle, rufMerker, sakraGelesen, sakraSchreiben, sakraTuerGilt, tuerZu, zuGemerkt, zuMerken } from "../../modules/ln/sakraTuer1226.js";
 
 const ICH = { name: "Enno Sandmark", id: "m1", istSakra: true }, FREI = { da: true, demo: false };
 describe("wann die Tür gilt", () => {
@@ -26,6 +26,7 @@ describe("wann die Tür gilt", () => {
     for (const e of [null, new Error("Failed to fetch"), { code: "22023" }, { status: 503 }]) expect(tuerZu(e)).toBe(false);
   });
 });
+it("ein Nein des Servers bleibt gemerkt, je Person, bis er wieder Ja sagt", () => { expect(zuGemerkt("m1")).toBe(false); expect(zuMerken("m1", true)).toBe(true); expect([zuGemerkt("m1"), zuGemerkt("m2"), zuGemerkt(null)]).toEqual([true, false, false]); zuMerken("m2", false); expect(zuGemerkt("m1")).toBe(true); expect(zuMerken("m1", false)).toBe(false); expect(zuGemerkt("m1")).toBe(false); });
 describe("senden und gelesen", () => {
   it("schickt Text, Kennung und nur die Kennung der Datei ; die Nachricht steht sofort da ; ein Eintrag im Verlauf", async () => {
     const qk = ["probe", "kanal"], msg = { id: "k-1", text: "Bin da", vonName: "Enno Sandmark", dateien: [{ id: "d1" }] }, ruft = vi.fn(async () => ({ msg, doppelt: false })), journal = vi.fn(async () => {});

@@ -22,6 +22,11 @@ export const nurFuerAlle = (extra = {}) => !(extra.schichtRef || extra.baustelle
 /** « Je ne peux pas écrire ici » (porte absente, ou refus du droit), par opposition à une panne passagère. */
 export const tuerZu = (e) => !!e && (["PGRST202", "42883", "42501"].includes(String(e.code || "")) || e.status === 404);
 
+/** Ce que le serveur a répondu à cette personne, pour la session : en revenant dans le canal, le champ ne réapparaît pas un instant avant le « Nur lesen ». Chaque ouverture redemande. */
+let zuFuer = null;
+export const zuGemerkt = (id) => !!id && zuFuer === id;
+export const zuMerken = (id, zu) => { if (zu) zuFuer = id || null; else if (zuFuer === id) zuFuer = null; return !!zu; };
+
 /** Une clé par message voulu : la même tant que le même texte et la même pièce attendent, une neuve après l'envoi. */
 export function rufMerker(neu = () => crypto.randomUUID()) {
   let k = null, ruf = null;

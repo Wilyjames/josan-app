@@ -40,7 +40,7 @@ import { sakraKanalMitglieder, istKanalRolle,
   // R3.3 : elle porte maintenant aussi les epingles et le badge.
   kanalSichtFuerLeser } from "./kanal.js";
 import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js"; import { zuruecknehmenAn, darfZuruecknehmen } from "./kanalRepository.js";   // T49
-import { nurFuerAlle, sakraGelesen, sakraSchreiben, sakraTuerGilt, tuerZu } from "./sakraTuer1226.js";
+import { nurFuerAlle, sakraGelesen, sakraSchreiben, sakraTuerGilt, tuerZu, zuGemerkt, zuMerken } from "./sakraTuer1226.js";
 import { subscribeBroadcast } from "../../data/broadcast.js"; import { reOhneLnGrund, reOhneLnText } from "./rechnungLnPflicht.js";
 import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, rechnungImPlanSetzen, lnSetzenMitRe, reTageJeZiel, reOffenText, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
 
@@ -1397,7 +1397,7 @@ export function useSakraKanal(data, mich = {}) {
   // Un membre non-Sakra (LN-Manager, Chefin, Admin, Teamleiter) peut épingler.
   const darfPinnen = !!(mich && mich.drole && istKanalRolle(mich.drole));
 
-  const [nurMitlesen, setNurMitlesen] = useState(false), tuer = sakraTuerGilt(mich);   // 26.12 (ln:sakra_schreibt_1226) : le Sakra dans l'app passe par ses deux portes ; refusé ou porte absente : il lit
+  const [nurMitlesen, setNurMitlesen] = useState(() => zuGemerkt(mich && mich.id)), tuer = sakraTuerGilt(mich);   // 26.12 (ln:sakra_schreibt_1226) : le Sakra dans l'app passe par ses deux portes ; refusé ou porte absente : il lit
   const ref = useRef({});
   useEffect(() => {
     ref.current = { mich, michId };
@@ -1408,7 +1408,7 @@ export function useSakraKanal(data, mich = {}) {
     // destinataire individuel, les pièces et le rattachement à une Schicht.
     const senden = async (text, extra = {}) => {
       const { mich: m, michId: id } = ref.current;
-      if (tuer && nurFuerAlle(extra)) { try { const r = await sakraSchreiben({ text, dateien: extra.dateien, ruf: extra.clientRequestId }, { qk: KANAL_QK }); storeQ.refetch(); return r; } catch (e) { if (tuerZu(e)) setNurMitlesen(true); throw e; } }
+      if (tuer && nurFuerAlle(extra)) { try { const r = await sakraSchreiben({ text, dateien: extra.dateien, ruf: extra.clientRequestId }, { qk: KANAL_QK }); storeQ.refetch(); return r; } catch (e) { if (tuerZu(e)) setNurMitlesen(zuMerken(ref.current.michId, true)); throw e; } }
       const vonRolle = m && m.drole && istKanalRolle(m.drole) ? m.drole
         : (m && m.rolle) || (m && m.istSakra ? "sakra" : null);
       const vonName = (m && m.name) || (m && m.drole && DROLE_LABEL[m.drole]) || "—";
@@ -1423,7 +1423,7 @@ export function useSakraKanal(data, mich = {}) {
     const alsGelesen = async () => {
       const { michId: id } = ref.current;
       if (!id) return;
-      if (tuer) { try { if (await sakraGelesen()) storeQ.refetch(); setNurMitlesen(false); } catch (e) { if (tuerZu(e)) setNurMitlesen(true); } return; }
+      if (tuer) { try { if (await sakraGelesen()) storeQ.refetch(); setNurMitlesen(zuMerken(id, false)); } catch (e) { if (tuerZu(e)) setNurMitlesen(zuMerken(id, true)); } return; }
       await kanalRepository.alsGelesen({ michId: id });
       storeQ.refetch();
     };
