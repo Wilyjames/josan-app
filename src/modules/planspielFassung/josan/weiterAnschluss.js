@@ -3,7 +3,7 @@
 //  Aller  : { kanal: 'josan-planspiel', v: 1, art: 'weiter-oeffnen', nr, app: 'smart' | 'team' | 'wily', sache, wort? }      Retour : { art: 'weiter-antwort', nr, ok }
 //  Wohin dieses Profil darf, erfährt die Seite vorher : { …, art: 'weiter-darf', nr, sache } → { art: 'weiter-darf', nr, apps: [app] }  (Schalter aus : keine).
 //  Zurück : { …, art: 'weiter-zurueck', nr } → { art: 'weiter-antwort', nr, ok } : dorthin, woher die Person mit dieser Sache in die Stadt kam (JUMEAU-2).
-//  « Zurück zu Zwilling » öffnet die Stadt wieder auf derselben Sache (lib/vierApps/reise.js). Nichts wird geschrieben.
+//  « Zurück zum Zwilling » öffnet die Stadt wieder auf derselben Sache (lib/vierApps/reise.js). Nichts wird geschrieben.
 // ============================================================
 import { harmlos } from "../host/harmlos.js";
 import { heim, weiterBereit, weiterDarf, weiterOeffnen } from "../../../lib/vierApps/oeffnen.js";

@@ -22,7 +22,7 @@ export default function Ankunft({ app, children = null, tueren = HAUS_TUEREN }) 
       <div className="va-kopf">
         <p><small>{tt(SORTE[s.art])}</small><b>{sacheWort(s)}</b></p>
         <div className="va-tun">
-          {von ? <button type="button" className="va-knopf va-zurueck" data-geste="weiter-zurueck" onClick={() => setNein(!heim(app))}><LinienIcon name="zurueck" size={16} />{`${tt("Zurück zu")} ${APPS[von.app]}`}</button> : null}
+          {von ? <button type="button" className="va-knopf va-zurueck" data-geste="weiter-zurueck" onClick={() => setNein(!heim(app))}><LinienIcon name="zurueck" size={16} />{`${tt(von.app === "zwilling" ? "Zurück zum" : "Zurück zu")} ${APPS[von.app]}`}</button> : null}
           <button type="button" className="va-zu" data-geste="weiter-zu" aria-label={tt("Schließen")} onClick={reiseWeg}><LinienIcon name="kreuz" size={16} /></button>
         </div>
       </div>
