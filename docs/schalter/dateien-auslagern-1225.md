@@ -8,7 +8,7 @@
 
 **Ordre à suivre**, au TEST puis en production. Personne ne sort la clé service du coffre : la base appelle la fonction de bord avec un billet à usage unique.
 1. `scripts/w4-storage/vergleich-ohne-schluessel.sql` (lecture seule) : tout doit être « bereit » ou « klein_bleibt ».
-2. Poser 20261224016800, puis 20261224017100 ; déployer `dateien-auslagern` avec `--no-verify-jwt`.
+2. Poser 20261224016800, puis 20261224017100, puis 20261226010200 (les trois derniers lecteurs SQL ; sans elle, ne rien sortir) ; déployer `dateien-auslagern` avec `--no-verify-jwt`.
 3. `select public.kv_dateien_lauf_starten('pruefen', 'https://<projet>.supabase.co/functions/v1/dateien-auslagern', 50);` — relit chaque fichier dans le stockage, ne change rien, marche clé éteinte. À répéter jusqu'à `dateien = 0`. Résultat : `select erstellt_am, aktion, ergebnis from public.kv_dateien_lauf order by erstellt_am desc limit 10;`
 4. Mettre l'app en ligne et attendre que tous les appareils aient la nouvelle version : une version plus ancienne montrerait une erreur à la place de la pièce.
 5. Clé sur `an`, puis `kv_dateien_lauf_starten('auslagern', …, 5)`, ouvrir ces pièces dans l'app, puis le reste par 50.
@@ -20,6 +20,9 @@
 - Le stockage devient la seule copie de ces pièces. Une sauvegarde de la base ne les contient plus : il faut copier aussi `kv-dateien`.
 - Sans réseau vers le stockage, la pièce ne s'ouvre pas (message d'erreur, jamais « absente »).
 - Les justificatifs carburant protégés contre toute modification restent dans la base (`gehalten`).
+
+**Qui lit une pièce, et comprend le renvoi** (vérifié le 26.12.2026, un par un) : l'app entière (toute lecture passe par `lib/dateienSpeicher.js` : écrans, sauvegarde JSON, d9, recherche de doublon) ; `ln-mail` et `lexoffice-tankbeleg` (vont au stockage) ; `audit_g6_datei_kopf`, donc noms, tailles et listes ; `tankbeleg_doppel_sha` ; depuis 20261226010200 aussi `kraftstoff_beleg_stellvertretend_protokollieren`, `uebernahme_chat_notif_dateien`, `kv_dateien_paritaet`. L'essai `dateien-leser-1226-pglite` devient rouge si une fonction neuve lit une pièce sans connaître le renvoi.
+**Ne garde que le renvoi** : la sauvegarde du serveur (`sicherung_*`, éteinte sur ordre du Chef). Ne pas restaurer avec elle une pièce remplacée depuis : le renvoi viserait l'ancien contenu.
 
 **Rückweg** : `kv_dateien_lauf_starten('zurueck', …, 50)`, à répéter jusqu'à `dateien = 0` ; marche clé éteinte, chaque pièce est remise à l'octet près, empreinte vérifiée. Ensuite les deux fichiers `_inverse.sql` de `supabase/rollback/`.
 
