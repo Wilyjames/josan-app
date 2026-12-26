@@ -136,7 +136,10 @@ describe("③ l'inventaire des plumes directes des six clés est celui qui a ét
       // 25.12.2026 · AUDITÉE (Z4) : la quatrième, « Rückgängig » d’une Zusage levée après un Ja (abwesenheitZurueckstellen), même porte et même file.
       "src/modules/bestaetigung/rueckweg1224.js": 4,
       "src/lib/zwilling/loesen/u-plan-tueren.js": 2,
-      "src/modules/durchfuehrung/repository.js": 3,      // durchfuehrungRepository (Zeiterfassung, Sakra MA)
+      // 26.12.2026 · AUDITÉES (JUMEAU-2) : le oui qui suit la personne à sa place neuve et le retour d'une Zusage nachgetragen (zusagenUmzug1226.js) :
+      // seriellesRepository + torWache("bestaetigung"), les trois profils n'ont pas ce domaine. Durchführung : la quatrième est alleZuruecknehmen, même porte que setzen.
+      "src/modules/bestaetigung/zusagenUmzug1226.js": 3,
+      "src/modules/durchfuehrung/repository.js": 4,      // durchfuehrungRepository (Zeiterfassung, Sakra MA)
       "src/modules/zeitbefund/repository.js": 6,         // Zeiterfassung (vue durchfuehrung), setIst/setAnwesen
       // 24.12.2026 · AUDITÉE (A6) : Josan confirme une Krankmeldung (state:ist revient à « offen », comme l'écran antr) — `darfAbwesenheitEntscheiden`
       // et torWache("abwesenheit") passent avant toute écriture ; les trois profils n'ont ni l'un ni l'autre (cas « ohne Recht », buero-urlaub-1224).

@@ -11,14 +11,14 @@ import "../zusagenNachziehen1226.css";
 
 export default function ZusagenNachziehen(props) { return zusageFolgtAn() ? <Zeile key={props.week.tag} {...props} /> : null; }
 
-function Zeile({ week, wi, mitarbeiter, waState, mitSenden, toast }) {
+function Zeile({ week, wi, mitarbeiter, anstoss, mitSenden, toast }) {
   const { conf2 } = useBestaetigung(week);
   const [l, setL] = useState(null), [laeuft, setLaeuft] = useState(false), [zurueck, setZurueck] = useState(null), [runde, setRunde] = useState(0);
   useEffect(() => {
     let lebt = true;
     void zusagenLesen({ week, mitarbeiter: mitarbeiter || [], conf2: conf2 || undefined }).then((x) => { if (lebt) setL(x); });
     return () => { lebt = false; };
-  }, [week, conf2, mitarbeiter, waState, runde]);
+  }, [week, conf2, mitarbeiter, anstoss, runde]);
   const neuLesen = useCallback(() => queryClient.invalidateQueries({ queryKey: ["bestaetigung", week.tag] }).finally(() => setRunde((n) => n + 1)), [week.tag]);
   const saetze = zusagenSaetze(l);
   if (!saetze.length && !zurueck) return null;

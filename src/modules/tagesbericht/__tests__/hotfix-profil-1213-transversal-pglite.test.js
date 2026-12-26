@@ -60,6 +60,7 @@ const DROLES_ERLAUBT = {
   // revue A5 (24.12.2026) : deux lectures, aucune distribution
   zwilling_schirm_rechte_stand: "207000 : l'empreinte des droits d'UN compte (p.id = p_uid), pour ne pas rendre une réponse gardée d'avant un changement de droits",
   planspiel_freigabe_lesen: "661100 : l'écran de l'Administrator, combien de comptes portent chaque profil (un nombre, sous planspiel_freigabe_garde)",
+  tabellen_klingel_buero: "Z4 024000 (26.12.2026, clé echtzeit:tabellen_1226), revue MA-TELEFON : « ce compte est-il du bureau ? » (drole ou droles) pour écouter le thème « tabellen », qui ne porte que des noms de tables ; aucun profil nommé, aucune distribution",
   smart_relais_meine_profile: "N1 696200 (A6) : branche AUS = corps de 20261113432290 (drole + droles, comme hier) ; AN (netz:eskalation_katalog_1213 + catalogue + eine_verteilung) : zwilling_verteil_profile + Vertretung, la règle unique",
 };
 const N3_APPELANT = ["n3_prognose_ist_darf", "n3_traeger_ohne_recht", "n3_engpass_traeger", "n3_ereignis_starts_lesen"];
@@ -161,6 +162,7 @@ const filtreC14Zeuge = (roh) => {
 // instantané client revu le 13.12 : chaque fichier lit `droles` pour un DROIT, une session, une trace ou une démo — aucune
 // distribution par l'addition (les distributions sont au serveur ; « Meine Schritte » : clé zwilling:mein_fokus_1208, 034100/034200)
 const CLIENT_DROLES = [
+  "src/lib/useTabellenKlingel1226.js",   // revue MA-TELEFON (26.12.2026) : même question que tabellen_klingel_buero, un compte du bureau ou non ; ouvre l'écoute d'un signal sans donnée, le serveur juge
   "src/AuthGate.jsx", "src/legacy/App.jsx", "src/lib/dev-harnisch.js", "src/lib/kvLeseRecht.js", "src/lib/lohnKontoProfile.js", "src/lib/lohnsaetze.js",
   "src/lib/profil-laden.js", "src/lib/rechte.js", "src/lib/reparatur/r8Testkonten.js", "src/lib/roles.js", "src/lib/verlauf.js",
   "src/ma/MaSchlank.jsx", "src/ma/maSchale.js", "src/modules/anschlaege/logic.js", "src/modules/diagnose/sammler.js",

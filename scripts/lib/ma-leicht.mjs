@@ -51,6 +51,20 @@ export const BUERO = [
  *  LISTE SOUPLE : si l'import change ou si le composant est employé autrement, la feuille reste simplement où elle est, et le build le dit. Rien ne s'arrête. */
 export const BLAETTER = [
   { von: APP, gruppe: "beide", module: ["../modules/tutorial/TutorialHost.jsx", "../modules/ma-einreichen/MaC2Antrag.jsx"] },
+  // 26.12.2026 (A5) — « nach » : ce que l'app du Mitarbeiter tirait et que sa première page (Plan) ne montre pas : Heute, son Zwilling, Stunden, le guide, les Anträge (relevé au navigateur : 0 appel). 0,3 Mo gz devant
+  // elle ; maintenant juste après, dans un morceau à eux. `gross` : un onglet entier, ouvert il part tout de suite.
+  { von: APP, gruppe: "nach", gross: true, module: ["../modules/maDesign2/stunden/Stunden.jsx"] },
+  { von: "/src/modules/ma-design/MaHeuteTor.jsx", gruppe: "nach", gross: true, module: ["./MaHeute.jsx"] },   // la porte elle-même porte aussi l'en-tête : elle reste
+  { von: "/src/modules/ma-design/MaHeuteTor.jsx", gruppe: "nach", module: ["../bautagebuch/components/BautagebuchHeute.jsx", "./DeineLage.jsx", "../smart/profil/MaAbend.jsx"] },
+  { von: APP, gruppe: "nach", module: ["../modules/zwillingRegler/raccord7/MaZwilling.jsx", "../modules/tutorial-integriert/TutorialAnstoss.jsx", "../modules/abwesenheit/components/MaAntragAktionen.jsx", "../modules/antraege/components/MaSonstigeKurz.jsx"] },
+  { von: "/src/modules/maDesign2/plan/Plan.jsx", gruppe: "nach", module: ["../../bautagebuch/components/BautagebuchKnopf.jsx"] },
+  { von: "/src/modules/bautagebuch/components/BautagebuchHeute.jsx", gruppe: "nach", module: ["./BautagebuchKnopf.jsx"] },
+  { von: "/src/modules/v2/ansicht/Teile.jsx", gruppe: "nach", module: ["../anschluss/QuellenBand.jsx"] },
+  // le même jour, au bureau : jamais appelés avant les chiffres de la Lage
+  { von: "/src/modules/v2/ansicht/V2LageKopf.jsx", gruppe: "spaet", module: ["./lage/V2LageVoll.jsx"] },
+  { von: "/src/modules/smart/components/Lage.jsx", gruppe: "spaet", module: ["../../zwillingRegler/components/StundenKette.jsx"] },
+  { von: APP, gruppe: "spaet", module: ["../modules/stammdaten/WochenkontingentListe.jsx"] },
+  { von: "/src/modules/planenSmart/gemeinsam/FragWerEsWeiss.jsx", gruppe: "spaet", module: ["./RelaisKnopf.jsx"] },
   { von: "/src/components/DateiAusgabeHost.jsx", gruppe: "beide", module: ["./DokumentLeser.jsx"] },
   { von: "/src/modules/ketten/components/AufgabenKetteBlock.jsx", gruppe: "spaet", module: ["./ErsatzKetteHost.jsx"] },
   { von: "/src/modules/koordination/components/GfCockpit.jsx", gruppe: "spaet", module: ["./BerichtLeser.jsx", "./Entscheidungsfeld.jsx", "./GfKontrolle.jsx", "../../zwillingRegler/verhalten/AlarmZwilling.jsx"] },
@@ -80,18 +94,20 @@ export const APP_LADER = ["/src/AuthGate.jsx", "/src/main.jsx"];
 /** START-APP-TEILE : la coque du Mitarbeiter charge l'app et la partie Mitarbeiter d'App.jsx (`mitMa`), toujours sans le bureau. */
 export const MA_LADER = "/src/ma/MaSchlank.jsx";
 /** Ce qui se demandait en même temps que l'app et part désormais juste après elle (src/legacy/nachApp.js) : fichier → combien d'`import()`. */
+const FRAGE_Q = "../modules/assistent/components/AssistentFrage.jsx";
 export const NACH_APP = [
   { in: "/src/lib/vernetzung/pontHoerer.js", quellen: ["./pont.js"] },
-  { in: "/src/lib/maStartVorladen.js", quellen: ["../components/SakraMappe.jsx", "../modules/audit/components/MaAbweichungMelden.jsx", "../modules/assistent/components/AssistentFrage.jsx"] },
+  { in: "/src/lib/maStartVorladen.js", quellen: ["../components/SakraMappe.jsx", "../modules/audit/components/MaAbweichungMelden.jsx"], zuletzt: [FRAGE_Q] },
 ];
 /** Le module des vrais composants : il n'existe que pendant le build. */
 export const TEILE = "/src/legacy/bueroTeile.gebaut.js";
 export const TEILE_SPAET = "/src/legacy/bueroSpaet.gebaut.js";   // ceux de `spaet`
 export const TEILE_BEIDE = "/src/legacy/blaetter.gebaut.js";   // les feuilles de `beide`
+export const TEILE_NACH = "/src/legacy/maNach.gebaut.js";   // ceux de `nach`
 export const TOR = "/src/legacy/bueroTor.jsx", NACH = "/src/legacy/nachApp.js";
 /** La réserve hors ligne tenait ces morceaux d'office (ils étaient dans `geteilt`). 25.12.2026 : ce qui n'est qu'au bureau (BUERO_VORRAT) n'y va plus que sur un appareil de bureau (public/sw.js, vorratListe). */
 export const BUERO_VORRAT = [TEILE.slice(1), TEILE_SPAET.slice(1), APP_DISPO.slice(1), APP_SPAET.slice(1)];
-export const MA_LEICHT_VORRAT = [TEILE_BEIDE.slice(1), APP_MA.slice(1), "src/lib/vernetzung/lauf.js", "src/lib/vernetzung/ausfuehren.js", "src/lib/vernetzung/pont.js",
+export const MA_LEICHT_VORRAT = [TEILE_BEIDE.slice(1), TEILE_NACH.slice(1), APP_MA.slice(1), "src/lib/vernetzung/lauf.js", "src/lib/vernetzung/ausfuehren.js", "src/lib/vernetzung/pont.js",
   "src/lib/assistent/wissen/fragen/index.js",
   "src/modules/assistent/wissen/fragen-quellen/index.js"];   // 26.12.2026 (K7) : le catalogue des questions et ses lectures (geteilt-lesen, geteilt-fragen : ce ne sont plus les mêmes morceaux) ; sans lui, sans réseau, « Frag Wily » ne connaissait que ses anciennes réponses
 
@@ -160,10 +176,10 @@ export function ladenUmschreiben(code, torQuelle, mit = "mitBuero") {
 }
 
 /** Rein : chaque `import("<quelle>")` de la liste attend l'app. */
-export function spaeterUmschreiben(code, quellen, nachQuelle) {
+export function spaeterUmschreiben(code, quellen, nachQuelle, wie = "nachApp") {
   let aus = code;
-  for (const q of quellen) { const t = `import(${JSON.stringify(q)})`, n = aus.split(t).length - 1; if (n !== 1) throw new Error(`ma-leicht : ${t} trouvé ${n} fois, 1 attendue`); aus = aus.replace(t, `__nachApp(() => ${t})`); }
-  return `import { nachApp as __nachApp } from ${JSON.stringify(nachQuelle)}; ` + aus;
+  for (const q of quellen) { const t = `import(${JSON.stringify(q)})`, n = aus.split(t).length - 1; if (n !== 1) throw new Error(`ma-leicht : ${t} trouvé ${n} fois, 1 attendue`); aus = aus.replace(t, `__${wie}(() => ${t})`); }
+  return `import { ${wie} as __${wie} } from ${JSON.stringify(nachQuelle)}; ` + aus;
 }
 
 /** Rein : App.jsx avant le découpage, ses détours en moins. `lies(quelle)` : le texte d'un module vu d'App.jsx. */
@@ -172,7 +188,7 @@ const gruppiert = (liste) => { const m = new Map(); for (const e of liste) m.set
 /** Les feuilles qui passent la garde (chacune seule), et les autres avec leur raison. `lies(von)` : le texte du fichier, ou null. */
 export function blaetterPruefen(liste, lies) {
   const gut = [], nicht = [];
-  for (const e of liste) for (const m of e.module) { try { const c = lies(e.von); if (c == null) throw new Error("le fichier n'existe plus"); umschreiben(c, e.von, [{ module: [m] }], "./t.jsx"); if (lies(ziel(e.von, m)) == null) throw new Error("le module n'existe plus"); gut.push({ von: e.von, gruppe: e.gruppe, module: [m] }); } catch (f) { nicht.push(`${e.von} → ${m} : ${f.message}`); } }
+  for (const e of liste) for (const m of e.module) { try { const c = lies(e.von); if (c == null) throw new Error("le fichier n'existe plus"); umschreiben(c, e.von, [{ module: [m] }], "./t.jsx"); if (lies(ziel(e.von, m)) == null) throw new Error("le module n'existe plus"); gut.push({ von: e.von, gruppe: e.gruppe, ...(e.gross ? { gross: true } : {}), module: [m] }); } catch (f) { nicht.push(`${e.von} → ${m} : ${f.message}`); } }
   return { gut, nicht };
 }
 const relativ = (von, nach) => { const r = path.posix.relative(path.posix.dirname(von), nach); return r.startsWith(".") ? r : "./" + r; };
@@ -191,7 +207,7 @@ export function maLeichtPlugin({ wurzel = process.cwd(), an = MA_LEICHT_AN() } =
   const appTeile = () => app || (app = { quelle: lies(APP), ...appSchneiden(umschreiben(appQuelle(lies(APP), (q) => lies0(ziel(APP, q))), APP, G.get(APP), relativ(APP, TOR)).code, { wirken: WIRKEN, gelesen: gelesen() }) });
   const sammel = (von, roh) => { const liste = [...new Map(roh.map((x) => [x.key, x])).values()]; return liste.map((x, i) => `import { ${x.name} as t${i} } from ${JSON.stringify(relativ(von, x.quelle))};`).join("\n")
     + `\nexport const TEILE = { ${liste.map((x, i) => `${JSON.stringify(x.key)}: t${i}`).join(", ")} };\n`; };
-  const GEBAUT = new Map([[TEILE, () => sammel(TEILE, alle().filter((x) => !x.gruppe))], [TEILE_SPAET, () => sammel(TEILE_SPAET, alle().filter((x) => x.gruppe === "spaet"))], [TEILE_BEIDE, () => sammel(TEILE_BEIDE, alle().filter((x) => x.gruppe === "beide"))], [APP_DISPO, () => appTeile().dispo], [APP_MA, () => appTeile().ma], [APP_SPAET, () => appTeile().spaet]]);
+  const GEBAUT = new Map([[TEILE, () => sammel(TEILE, alle().filter((x) => !x.gruppe))], [TEILE_SPAET, () => sammel(TEILE_SPAET, alle().filter((x) => x.gruppe === "spaet"))], [TEILE_BEIDE, () => sammel(TEILE_BEIDE, alle().filter((x) => x.gruppe === "beide"))], [TEILE_NACH, () => sammel(TEILE_NACH, alle().filter((x) => x.gruppe === "nach"))], [APP_DISPO, () => appTeile().dispo], [APP_MA, () => appTeile().ma], [APP_SPAET, () => appTeile().spaet]]);
   return [{
     name: "z4-ma-leicht", apply: "build", enforce: "pre",
     buildStart() { for (const w of blatt.nicht) this.warn("feuille gardée sur place — " + w); },
@@ -201,12 +217,12 @@ export function maLeichtPlugin({ wurzel = process.cwd(), an = MA_LEICHT_AN() } =
     },
     transform(code, id) {
       const p = norm(id); if (!p.startsWith(W + "/src/")) return null; const s = p.slice(W.length);
-      if (s === APP) { if (code !== appTeile().quelle) this.error("app-teile : App.jsx a été changé par un autre plugin avant le découpage"); return { code: appTeile().kern, map: null }; }
+      if (s === APP) { if (code !== appTeile().quelle) this.error("app-teile : App.jsx a été changé par un autre plugin avant le découpage"); return { code: spaeterUmschreiben(appTeile().kern, [FRAGE_Q], relativ(APP, NACH), "nachMa"), map: null }; }
       if (G.has(s)) return { code: umschreiben(code, s, G.get(s), relativ(s, TOR)).code, map: null };
       if (LESER[s]) return { code: leserUmschreiben(code, appTeile().wo), map: null };
       if (s === MA_LADER) return { code: ladenUmschreiben(code, relativ(s, TOR), "mitMa").code, map: null };
       if (APP_LADER.includes(s)) return { code: ladenUmschreiben(code, relativ(s, TOR)).code, map: null };
-      const n = NACH_APP.find((x) => x.in === s); if (n) return { code: spaeterUmschreiben(code, n.quellen, relativ(s, NACH)), map: null };
+      const n = NACH_APP.find((x) => x.in === s); if (n) { const mit = spaeterUmschreiben(code, n.quellen, relativ(s, NACH)); return { code: n.zuletzt ? spaeterUmschreiben(mit, n.zuletzt, relativ(s, NACH), "nachLetzt") : mit, map: null }; }
       return null;
     },
   }];
