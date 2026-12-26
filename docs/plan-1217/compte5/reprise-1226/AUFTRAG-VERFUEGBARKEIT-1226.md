@@ -19,10 +19,24 @@
 
 ## La règle unique, lue par tous
 Une seule fonction dit pour une personne et un jour : `ja` / `nein` / `nicht geprüft`, et pourquoi. Dans l'ordre : Austritt ou « nicht mehr hier », Urlaub ou krank, mot de l'Einsatzleiter, mot du Mitarbeiter, sinon « nicht geprüft ». Si les deux mots se contredisent, celui de l'Einsatzleiter compte et la feuille montre l'autre.
-- **Zwilling, Smart, Wily, Ersatzsuche, « Ein Ziel, drei Pläne », calculs de nuit au serveur** : ils ne proposent que `ja` ; « nicht geprüft » vient après, avec le mot à côté ; `nein` jamais.
+- **Zwilling, Smart, Wily, Ersatzsuche, « Ein Ziel, drei Pläne », calculs de nuit au serveur** : ils proposent `ja` et ceux que la liste des Mitarbeiter donne (voir le deuxième ajout) ; `nein` jamais.
 - **À la main, rien n'est bloqué** : l'Einsatzleiter peut placer quelqu'un quand même, l'app le dit seulement.
 - Le nombre de personnes disponibles est le même partout.
 - Rien ne se planifie tout seul. Aucun message ne part seul.
+
+## Ajout du Chef, 17:18 : il manque du monde
+**Ses mots :** « Pour que le Zwilling travaille bien, il doit avoir accès à cette liste actualisée, car en ce moment on a une pénurie de Mitarbeiter. »
+- Le Zwilling lit la liste **à chaque calcul** et de nouveau dès qu'une ligne change, sans recharger.
+- Il dit le manque vrai, par semaine et par Funktion : « Bedarf 48 · verfügbar 34 · es fehlen 14 (9 Sakra, 5 Sicherungsposten) » (exemple). Jamais un plan qui paraît couvert avec des gens qui ne sont pas là.
+- Quand il manque du monde : quelles Schichten d'abord, qui pourrait encore (« nicht geprüft », Resttage, autre Qualifikation), ce que coûte chaque choix. Une proposition, jamais un acte.
+- Si la semaine n'est pas encore « geprüft », il le dit à côté du nombre : « 54 Personen nicht geprüft ». Il calcule quand même.
+
+## Deuxième ajout du Chef, 17:23 (remplace ce qui dit le contraire plus haut)
+**Ses mots :** « À l'ordinateur, on doit pouvoir scroller cette page. Si cette page n'est pas gepflegt, c'est donc l'autre liste des Mitarbeiter qui fait loi. »
+1. **Ordinateur :** la page défile, avec la souris, le pavé et le clavier, jusqu'à la dernière personne (essai avec 120 personnes, à 1440 × 900 et 1280 × 720). « Woche geprüft » et la semaine restent atteignables.
+2. **Pas gepflegt = la liste des Mitarbeiter fait loi, comme aujourd'hui.** Personne sans mot de l'Einsatzleiter : actif dans la liste = compte comme verfügbar, moins Austritt, Urlaub, krank et son propre « Nein ». Il n'est PAS mis après les autres et PAS retiré. Semaine jamais ouverte : les propositions et les nombres sont exactement ceux d'aujourd'hui.
+3. Dès que l'Einsatzleiter a dit quelque chose pour une personne, c'est son mot qui compte pour elle.
+4. « nicht geprüft » reste un mot à lire sur la feuille et à côté du nombre (« laut Mitarbeiterliste »), sans effet sur le calcul.
 
 ## Qui fait quoi
 | Fenêtre | Travail |

@@ -102,3 +102,15 @@ Smart, Wily (MA-3) et Zwilling (JUMEAU-2) réunis sur le train 67. Profil Einsat
 | Boutons « Weiter in » sous une réponse de Wily | visibles, pas pressés par moi |
 
 Manque : Team (MA-1), donc le retour depuis Team et Team → Smart, Wily, Zwilling. Pas vu : Fahrzeug, Nachweis d'une Schicht, Beleg, Aufgabe à l'écran ; les autres profils.
+
+## 6. Les quatre réunis, vers 17:45 (remplace §5)
+
+App `8a920386c0be2b92f0e4040e6544c32ffc78b250` (`c4/smart3-vier-apps-1226`), page `b824e5fd8c34ed4ae2f2345414c6f991600549f2` (`c4/smart3-vier-apps-seite-1226`), avec le train 68 (af7aa2909ed). Vu dans l'app montée sur `51efa16dd1f`, juste avant la dernière retouche de Team et les listes.
+
+- **Smart → Team → Smart** : la chose, le jour, un début de message, puis retour à la même ligne et au bureau à la même hauteur (743 → 743), 1440 et 390.
+- **Smart → Wily** : pressé pour Person, Baustelle, Schicht, Fahrzeug, Nachweis, Beleg. Une étape d'Ablauf n'a pas encore de chemin vers Wily : il ne la trouve pas sous son nom.
+- **Ville → Smart → ville** : Baustelle, Kunde, Person ; retour sur la même Baustelle.
+- **Team → ville → Team** : le cas de la même Baustelle, puis le même chat (1440).
+- **Profils** : Smart → Team et Smart → Wily pour les 14 profils du bureau qui ont une liste (premier tour) ; 7 rejoués après la correction des noms.
+- **Lignes qui réunissent plusieurs personnes ou lieux** : pas de « Weiter in », exprès. Un nom que le plan ou les Stammdaten ne connaissent pas : pas de chemin non plus.
+- La grande série tourne sur `8a920386c0be2b92f0e4040e6544c32ffc78b250`.
