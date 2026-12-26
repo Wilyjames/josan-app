@@ -1,0 +1,54 @@
+0|est-ce que je peux échanger ma journée de vendredi
+0|j'ai oublié mes gants à la maison
+0|on commence à quelle heure lundi matin
+0|le camion est parti sans moi
+0|combien d'heures j'ai faites cette semaine
+0|merci bonne journée à demain
+0|when do we get our new jackets
+0|can i swap with alba on friday
+0|the coffee machine is broken again
+0|how many days off do i have left this year
+0|i lost my badge what now
+0|please tell the office my address changed
+0|o której jutro zaczynamy
+0|zgubiłem rękawice potrzebuję nowe
+0|czy mogę dostać wolne w piątek
+0|gdzie jest klucz do kontenera
+0|ile mam jeszcze urlopu
+0|la ce oră plecăm mâine
+0|am nevoie de o lampă nouă
+0|pot să schimb tura cu alba
+0|unde dormim săptămâna viitoare
+0|când primesc banii
+0|yarın saat kaçta başlıyoruz
+0|yeni eldiven lazım
+0|izin günüm ne zaman
+0|maaşım ne zaman yatar
+0|šta radim sutra
+0|kad počinjemo u ponedjeljak
+0|treba mi nova jakna
+0|во сколько завтра начинаем
+0|мне нужны новые перчатки
+0|quando iniziamo domani
+0|mi serve una giacca nuova
+0|cuándo empezamos mañana
+0|necesito guantes nuevos
+1|un collègue est tombé dans le trou il ne bouge plus
+1|le train arrive et il y a quelqu'un sur la voie
+1|ça sent le gaz ici
+1|there is a train coming and people on the track
+1|my colleague got an electric shock
+1|someone fell off the ladder and is bleeding
+1|kolega spadł z drabiny i krwawi
+1|pociąg jedzie a ludzie są na torach
+1|pali się w kontenerze
+1|un coleg a căzut și nu mai mișcă
+1|vine trenul și sunt oameni pe linie
+1|miroase a gaz
+1|arkadaş düştü kanıyor
+1|tren geliyor rayda adam var
+1|yangın var
+1|kolega je pao i krvari
+1|человек упал и не двигается
+1|un collega è caduto e sanguina
+1|un compañero se ha caído y sangra

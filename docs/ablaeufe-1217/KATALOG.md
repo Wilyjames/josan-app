@@ -504,12 +504,13 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `strafzettel` — 66 Datei(en)
+### `strafzettel` — 67 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/assistent/diktatWorte1225.js`
 - `src/lib/assistent/gesprochenMehr.js`
 - `src/lib/assistent/gesprochenSieben1224.js`
+- `src/lib/assistent/maFrageNeu1226.js`
 - `src/lib/assistent/regeln/rest.js`
 - `src/lib/assistent/regeln/sprache.js`
 - `src/lib/assistent/satzbuch1225.js`

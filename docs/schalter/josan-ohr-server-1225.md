@@ -33,3 +33,6 @@ Fichiers : `supabase/functions/wily-hoeren/index.ts`, `src/lib/stimme/fernSatz12
 Aucune valeur à régler.
 
 **Empfehlung: an (Wort des Chefs, 25.12. 18:41)**
+
+**26.12., même clé : bruit de chantier et téléphone neuf.** Tant que le modèle n'est pas encore sur le téléphone, le son seul dit quand la phrase est finie ; dans un bruit continu, cela ne marchait pas (Wily attendait la fin du bruit ou 30 s, ou coupait trop tôt). Maintenant, si rien n'est calme pendant 1,5 s, le serveur écoute en route à partir de 3 s ; s'il rend deux fois le même texte, la phrase est finie (6 envois au plus). Personne ne parle : « Ich habe nichts gehört » après 9 s environ. Le son envoyé en route est le même que celui qui partait déjà à la fin ; aucun nom ne sort.
+**Texte à moitié compris** (`kernFern`) : s'il sonne presque comme une phrase courante des Mitarbeiter, deux boutons au lieu d'une carte « Nachricht an das Büro » avec un texte faux. Le montant ou les minutes viennent du serveur, jamais de la liste.

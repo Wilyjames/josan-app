@@ -3,10 +3,10 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 224,
+  "tor": 225,
   "admin_fest": 142,
   "empfaenger": 108,
-  "kein_recht": 509,
+  "kein_recht": 516,
   "standardliste": 55,
   "zuordnung": 117
  },
@@ -13075,6 +13075,97 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "26.12.2026 (Zug 64) · wählt nur Satz, Frage oder Karte von Wily nach dem Profil ; ob etwas gelesen oder getan wird, urteilen darfFrage, die Rechte und der Server"
+  },
+  {
+   "sig": "src/lib/assistent/wissen/fragen/leser/mitarbeiterNeu1226.js#liste#[\"teamleiter\", \"einsatzleiter\", \"chefin\", \"master\"].includes(#1",
+   "art": "liste",
+   "ort": "src/lib/assistent/wissen/fragen/leser/mitarbeiterNeu1226.js:62",
+   "rollen": [
+    "teamleiter",
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: zeiten.team_ist_lesen",
+   "notiz": "26.12.2026 (Zug 65) · wer Wily nach den Ist-Stunden seines Teams fragen darf ; der Server hält die Grenze der Zeilen"
+  },
+  {
+   "sig": "src/modules/assistent/components/AssistentFrage.jsx#vergleich#kontext.drole === \"teamleiter\"#2",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/components/AssistentFrage.jsx:514",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 65) · wählt nur Satz oder Knopf von Wily (Gefahr, ganze Sache, Sprache des Teamleiters) ; ob etwas getan wird, urteilen die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/unterwegs.js#vergleich#o.kontext.drole === \"teamleiter\"#7",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/unterwegs.js:478",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 65) · wählt nur Satz oder Knopf von Wily (Gefahr, ganze Sache, Sprache des Teamleiters) ; ob etwas getan wird, urteilen die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/unterwegs.js#vergleich#o.kontext.drole === \"teamleiter\"#8",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/unterwegs.js:518",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 65) · wählt nur Satz oder Knopf von Wily (Gefahr, ganze Sache, Sprache des Teamleiters) ; ob etwas getan wird, urteilen die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/unterwegs.js#vergleich#o.kontext.drole === \"teamleiter\"#9",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/unterwegs.js:545",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 65) · wählt nur Satz oder Knopf von Wily (Gefahr, ganze Sache, Sprache des Teamleiters) ; ob etwas getan wird, urteilen die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/ganzeSache1226.js#vergleich#drole === \"teamleiter\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/voll1224/ganzeSache1226.js:100",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 65) · wählt nur Satz oder Knopf von Wily (Gefahr, ganze Sache, Sprache des Teamleiters) ; ob etwas getan wird, urteilen die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/gefahrLage1226.js#vergleich#rolle === \"teamleiter\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/voll1224/gefahrLage1226.js:92",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 65) · wählt nur Satz oder Knopf von Wily (Gefahr, ganze Sache, Sprache des Teamleiters) ; ob etwas getan wird, urteilen die Rechte und der Server"
+  },
+  {
+   "sig": "src/modules/assistent/voll1224/gefahrLage1226.js#vergleich#rolle === \"teamleiter\"#2",
+   "art": "vergleich",
+   "ort": "src/modules/assistent/voll1224/gefahrLage1226.js:100",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 65) · wählt nur Satz oder Knopf von Wily (Gefahr, ganze Sache, Sprache des Teamleiters) ; ob etwas getan wird, urteilen die Rechte und der Server"
   }
  ],
  "nachtraege": [
@@ -13293,6 +13384,12 @@
    "basis": "c4/zug64-stand-0830",
    "stellen": 21,
    "grund": "MA-TELEFON : les 21 endroits neufs du train 64, tous dans les phrases de Wily, lus un par un ; aucun ne donne un droit"
+  },
+  {
+   "am": "2026-12-26",
+   "basis": "c4/zug65-stand-0940",
+   "stellen": 8,
+   "grund": "MA-TELEFON : les 8 endroits neufs du train 65 lus un par un ; un seul est une porte (Stunden meines Teams)"
   }
  ]
 }
