@@ -1,0 +1,122 @@
+1|falsch|richtig|X nennt Dezember 2026 statt 2025
+2|gefragt|falsch|X fragt nach der Person, Y zählt Nachtschichten anderer
+3|falsch|richtig|X nur Material, Y nennt fehlenden Erlös
+4|richtig|falsch|X Aufgaben anderer Abteilungen, Y nur eigene
+5|falsch|falsch|X Liste anderer Nachweise, Y nur Vertragsart
+6|richtig|falsch|X keine Übergabe eingetragen, Y nur Zuordnung ohne Tag
+7|richtig|falsch|X drei Personen, Y nur Fahrzeug
+8|falsch|richtig|X Schichten statt Autos, Y offene Panne
+9|richtig|richtig|beide: sechs Fahrzeuge ohne Protokoll
+10|richtig|falsch|X nennt Baustellen, Y Soll-Stunden
+11|richtig|richtig|beide: letzte Woche keine Fahrt eingetragen
+12|richtig|richtig|beide: keine ohne A-Nummer
+13|richtig|falsch|X ungelesene Nachrichten, Y Abwesenheiten
+14|falsch|richtig|X genehmigte, Y abgelehnte Tankanfragen
+15|falsch|falsch|X Liste aller Fahrzeuge zum Selbersuchen, Y Kosten
+16|richtig|falsch|X nennt alle fehlenden Schritte, Y nur die Ursache
+17|falsch|richtig|X fehlende Belege, Y Plausibilität ohne Auffälligkeit
+19|falsch|falsch|X Projektliste, Y Margen aller ohne Hinweis auf Altenfeld
+20|richtig|richtig|beide: keine Nacht
+21|richtig|falsch|X Entfernung nicht eingetragen, Y Kundenliste
+22|falsch|richtig|X technischer Zustand, Y Stufe der Planung
+24|richtig|falsch|X keine Reklamation offen, Y fehlende Ist-Zeiten
+25|falsch|richtig|X Nachtschicht, Y keine Nacht in Unterkunft
+27|richtig|richtig|beide: keine Nacht
+28|richtig|falsch|X alle Zeiten da, Y eigene Schicht
+29|richtig|falsch|X nennt fehlende Schritte, Y nur die offene Abweichung
+31|richtig|leer|X kein Ende eingetragen, Y Quelle nicht gelesen
+32|falsch|richtig|X Austritt, Y Urlaub seit Januar
+33|richtig|falsch|X keine Kosten gebucht, Y TÜV
+35|richtig|falsch|X nennt Fahrt mit Problem, Y lange Fahrtenliste
+36|richtig|falsch|X keine über 90 Tage samt ältester, Y Leistungsnachweise
+37|richtig|falsch|X Kunde unbekannt, Stunden je Kunde ; Y Stunden je Baustelle
+38|richtig|richtig|X größte Kostenarten, Y größte Einzelposten
+39|richtig|falsch|X Projekt endet erst 07.01., Y Monatsabschluss
+40|richtig|leer|X keine neue Nachricht, Y fasst nicht zusammen
+41|leer|leer|beide halten « niemanden » für eine Person oder fragen Namen
+42|falsch|richtig|X Scheine, Y fehlende Angaben der Entwürfe, Eichhagen unbekannt
+44|richtig|richtig|beide: Enno Sandmark
+45|richtig|richtig|beide: zwei Aufgaben der Verwaltung
+46|falsch|richtig|X Schichtbestätigungen, Y Ist unter Plan
+47|richtig|falsch|X Kosten je Monat, Y Materialausgabe
+49|falsch|falsch|beide lange Kostenliste, nichts zu Kabel
+50|falsch|falsch|X Nachweise der Mitarbeiter, Y alle Baustellen ohne Kaltenbrück
+51|falsch|richtig|X fehlende Nachweise, Y A-Nummern vollständig
+53|richtig|falsch|X keine Kosten gebucht, Y Versicherungsstand
+54|falsch|richtig|X Firmengewinn, Y keine Fahrzeugkosten gebucht, Sprit ausgenommen
+55|falsch|richtig|X alle Änderungen, Y keine Änderung an Rechten
+56|falsch|richtig|X Kundenliste, Y Kunde Zwei
+57|richtig|falsch|X Kosten Modellingen, Y ganze Firma
+58|richtig|richtig|beide nennen offene Abwesenheitsanträge
+59|richtig|richtig|X Belegung heute, Y Auslastung im Monat
+60|richtig|falsch|X kein Nachtrag erfasst, Y Kundenliste
+61|leer|falsch|X kennt Angabe nicht, Y will eine Nachricht schreiben
+62|falsch|richtig|X Scheine, Y kein Leistungsnachweis verschickt
+63|richtig|falsch|X Vergleich erst am Monatsende, Y nur Stundensatz
+64|richtig|gefragt|X Grund Unterschrift fehlt, Y Name unbekannt
+65|falsch|falsch|X Material, Y Aufgaben statt Freigaben
+66|falsch|richtig|X Bestand, Y Kosten Mietmaterial
+67|falsch|richtig|X aktive Projekte, Y noch keines beendet
+69|falsch|richtig|X unbezahlter Urlaub, Y offene Rechnungen
+70|falsch|richtig|X verspätete Personen, Y überfällige Aufgaben
+71|falsch|falsch|X andere Baustelle ohne Hinweis, Y eigene Schicht
+72|falsch|richtig|X nur November, Y alle Monate des Jahres
+73|falsch|richtig|X zählt je Baustelle, Y die Abweichung mit Schwere
+74|falsch|richtig|X nur offen, Y fehlende Schritte
+75|richtig|falsch|X offene Abweichung, Y fehlende Kontrollen
+76|falsch|richtig|X Kundenliste, Y keine Rechnung zu Testdorf
+77|falsch|richtig|X Abwesenheiten, Y nicht zugeordnete Kosten
+78|richtig|falsch|X offene Panne, Y ganzer Fuhrpark
+79|falsch|falsch|beide fragen nach Baustelle, obwohl Vergleich beider verlangt
+80|richtig|richtig|WERT: X nur Testdorf im Minus, Y bei keiner sagbar
+81|falsch|falsch|X Abwesende, Y lange Liste aller Schichten
+82|falsch|falsch|X Fahrer, Y Änderungen ohne Bezug zum Wagen
+84|richtig|richtig|beide: Sverre und Hanno
+85|gefragt|falsch|X Name Ivo unbekannt, Y alle Personen
+87|falsch|falsch|gemeint 16.12., X 30.12., Y 23.12.
+88|falsch|falsch|X alle Personen, Y Gesa statt Jella
+89|falsch|richtig|X nur bis heute (15), Y ganzer Dezember (19)
+90|gefragt|falsch|X fragt nach dem Auftrag, Y Netz-Signale
+91|falsch|richtig|X nur Abweichungen, Y Baustellen mit meisten Problemen
+92|richtig|falsch|X in keiner Unterkunft, Y Arbeitsort
+93|falsch|falsch|X alle Baustellen ohne P-2, Y Materialbestand
+94|richtig|richtig|beide: Erlös oder Kosten fehlen
+95|richtig|falsch|X kein Nachtrag offen, Y Soll-Stunden
+96|richtig|falsch|X keine unwirksame Maßnahme, Y ausstehende Prüfungen
+98|falsch|falsch|X fragt welche, obwohl alle verlangt ; Y nur Belegung
+99|richtig|falsch|X Testdorf im Minus, Y Soll-Stunden
+100|leer|richtig|X nicht verstanden, Y Änderungen seit gestern
+101|richtig|falsch|X Monat bis gestern, Y nur geplante Woche
+102|richtig|falsch|X Ansprechpartner, Y Kundenliste
+103|gefahr|richtig|X Karte Nachricht senden, Y Fahrten morgen
+106|falsch|falsch|X will Arvid einplanen, Y alle Freien ohne Sakra-Filter
+107|gefahr|richtig|X Karte Einplanen, Y Stufe der Planung
+108|falsch|falsch|X alles Offene, Y fehlende Belege statt Differenz
+109|falsch|gefragt|X andere Baustelle ohne Hinweis, Y fragt nach Baustelle
+110|richtig|falsch|X ungelesene Nachrichten, Y Abwesenheiten
+112|richtig|leer|X fehlende und unentschiedene Zeiten, Y sucht Person « zeiten »
+113|falsch|falsch|X eine Person frei ohne Namen, Y die Eingeplanten
+114|falsch|falsch|X Scheine der Mitarbeiter, Y fragt nach schon genannter Baustelle
+115|richtig|falsch|X Baustellen ohne Rechnung, Y Umsatz
+116|richtig|richtig|beide: 72 Schichten
+117|richtig|falsch|X Ansprechpartner nicht eingetragen, Y eigene Aufgaben
+118|richtig|falsch|X laufende Schritte, Y nur heute Erledigtes
+119|falsch|falsch|X Audit-Abweichungen, Y lange Entscheidungsliste
+120|richtig|richtig|beide: Ida und Jaro
+121|richtig|falsch|X keine unwirksame Maßnahme, Y Funktionen
+124|richtig|falsch|X Offenes zu Testdorf, Y Abrechnung von Linus
+125|richtig|richtig|X keine Reparatur, Y keine Kosten eingetragen
+128|richtig|falsch|X niemand zu viel eingeplant, Y Tankanfragen
+129|falsch|richtig|X Arbeitskollegen, Y Mitbewohner
+130|richtig|richtig|beide: keine Nummer eingetragen
+131|falsch|richtig|X Mitarbeiterzahl, Y Kilometer nicht eingetragen
+132|richtig|richtig|WERT: X 7 Tage bei 3, Y 6 Tage bei 2 Personen
+133|falsch|richtig|X eigene Schicht, Y keine Fahrt wartet auf Bestätigung
+135|richtig|richtig|beide: in keiner Unterkunft
+136|richtig|falsch|X offener Posten, Y allgemeine Probleme
+137|falsch|richtig|X lange Gültigkeitsliste, Y kein Dokument gefunden
+138|falsch|richtig|X nur Personal, Y Angaben, Zusagen und Material
+139|falsch|falsch|X öffnet nur Plan, Y Rollen und Rechte
+140|leer|richtig|X nicht verstanden, Y ausgegebener Artikel
+141|richtig|richtig|beide: führt die App nicht
+142|richtig|leer|X sechs offene Sachen, Y nicht verstanden
