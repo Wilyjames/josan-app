@@ -4,7 +4,7 @@
 //  aucun bouton, aucune liste ; une marque n'existe que si un dépôt stellvertretend a eu lieu).
 //  Logique pure et porte : ../belegStellvertretend.js. Protocole serveur : 20261127140000.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { kfWort } from "../kfWort.js";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js"; import { kfWort } from "../kfWort.js";
 import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "./belegDatei.css";   // le complément « (mind. … Zeichen) » du libellé Begründung (comme Ablehnen/Teilannahme)
 import { euro } from "../../../lib/format.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { datumDe } from "../logic.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M40-BV1 04.12 : LinienIcon = l icône de la marque (porte visuelle B2) ; HF 30.11 : le rôle de l'acteur en libellé (journal stellvertretend)
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
@@ -202,8 +202,8 @@ const BRECHEN = { overflowWrap: "anywhere", wordBreak: "break-all" };
 export function StellvertretendKontrolle({ zeilen: vorgegeben = null, namen = {}, karten = [] }) {
   const [zeilen, setZeilen] = useState(vorgegeben || []);
   const [fehler, setFehler] = useState(null);
-  const [fl, setFl] = useState({ akteur: "", von: "", bis: "", mitarbeiter: "", abweichung: "" });
-  useEffect(() => { if (vorgegeben) return; protokollLesen().then(setZeilen).catch((e) => setFehler(klartextBreit(String(e.message || e)))); }, [vorgegeben]);   // t44-i1 (M13, 04.12) : jamais le message brut ; AUS = le texte d'hier, comme KraftstoffAnfrage.jsx:670
+  const [fl, setFl] = useState({ akteur: "", von: "", bis: "", mitarbeiter: "", abweichung: "" }); const tabRunde = useTabellenRunde(/^kraftstoff_beleg_stellvertretend$/);
+  useEffect(() => { if (vorgegeben) return; protokollLesen().then(setZeilen).catch((e) => setFehler(klartextBreit(String(e.message || e)))); }, [vorgegeben, tabRunde]);   // t44-i1 (M13, 04.12) : jamais le message brut ; AUS = le texte d'hier, comme KraftstoffAnfrage.jsx:670
   const set = (k) => (e) => setFl((x) => ({ ...x, [k]: e.target.value }));
   const liste = kontrolleFiltern(zeilen, fl);
   const akteure = [...new Set(zeilen.map((z) => z.akteur))];
