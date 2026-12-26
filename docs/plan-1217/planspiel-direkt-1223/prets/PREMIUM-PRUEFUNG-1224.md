@@ -219,3 +219,20 @@ Vu : `leitstand-vorher-ohne-mit.webp` (CSS-BUERO), `zeitleiste-ohne-zeitfilm-390
 
 Rappel de COORD : les trois chiffres du haut disparaissent et la suite passe derrière « Alle » ; le Chef doit voir l'image avant la production.
 <!-- /MA-TELEFON -->
+
+<!-- MA-TELEFON, 26.12., Zeitleiste corrigée -->
+## La Zeitleiste corrigée (JUMEAU-2, app bf1d44c0220) à 390
+Vu : `zeitleiste-ein-tag-ein-zeichen-390.jpg`, `zeitleiste-liste-ganze-titel-390.jpg`, et le code lu. 360, clair et vrai téléphone : pas vus.
+
+**Verdict : OUI pour la Zeitleiste.** Les points 3 et 4 de la liste au-dessus sont réglés : chaque rond a son jour, les titres sont entiers. 4+4+4+5+6+3 = 26, le même nombre qu'en haut. Le point 5 est mieux (le voile est là). Les points 1 (15 contre 26) et 2 (cinq instruments cachés) restent à juger sur le Leitstand réuni.
+
+Trois petites choses à corriger dans la même partie :
+
+| Où | Ce qu'on voit | Proposition |
+|---|---|---|
+| Liste du jour | le titre dit « 4 Schichten in Gefahr », on n'en voit que trois ; la quatrième (22:00) vient après les Fristen | au téléphone, dans un jour : toutes les Schichten d'abord, puis les Fristen. Cause : le tri se fait sur `x`, et une Frist a son `x` au milieu du reste de la journée, donc avant 22:00 |
+| « Nächste 7 Tage » | huit jours sont dessinés, de « Heute » à « Di » ; le dernier s'arrête à l'heure actuelle, une Schicht du mardi soir n'y est donc pas | dessiner sept jours, ou compter le dernier jour entier |
+| Lignes de Frist | « Heute · » est répété sous un titre qui dit déjà « heute » | l'enlever quand la feuille ne montre qu'un jour |
+
+À vérifier par celui qui tient « Jetzt entscheiden » : Baustelle IL dit « 2 Std. in 1 Schicht zu retten » en haut et « 8 Std. » dans la liste. Les deux peuvent être justes, mais la personne ne sait pas pourquoi.
+<!-- /MA-TELEFON -->

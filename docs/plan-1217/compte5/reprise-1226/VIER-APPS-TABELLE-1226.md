@@ -1,0 +1,89 @@
+# Les 12 passages entre Smart, Team, Wily et Zwilling · SMART-3, 26.12.2026
+
+Lu dans le code de `cfb3016b38f` (réunion du Leitstand et mon lot, par-dessus le train 66), avec les clés de la production. **Lu, pas encore joué à l'écran** : Z3 le joue.
+
+Les quatre applications dans le code : **Smart** = la Lage (`lage`) et l'onglet « Smart » de Wily (`assistent`) · **Team** = `showroom` · **Wily** = `assistent`, et sa fenêtre « W » sur chaque écran · **Zwilling** = `mein_zwilling`, la ville.
+
+## 1. Le tableau
+
+« Chose » = l'autre application s'ouvre sur la même chose. « Date » = au même jour. « Retour » = retour au même endroit.
+
+| # | Passage | Existe | Chose | Date | Retour | Ce qui manque |
+|---|---|---|---|---|---|---|
+| 1 | Smart → Zwilling | **oui** « Im Zwilling ansehen » | oui, pour un problème | si la chose la porte | oui (ligne et hauteur) | une Person, un Kunde ou un Fahrzeug sans problème |
+| 2 | Smart → Wily | en partie : « Wily fragen » dans « So denkt Wily mit » | **non**, conversation vide | non | non | la question sur la chose, le retour |
+| 3 | Smart → Team | **non** | non | non | non | tout |
+| 4 | Zwilling → Smart | en partie : seulement le retour d'un Dossier venu de Smart | oui, au retour seulement | oui | oui | partir de la ville vers Smart |
+| 5 | Zwilling → Wily | **oui** « Wily fragen », « Auftrag an Wily » | le cas ouvert seulement | non | oui, la fenêtre s'ouvre au-dessus de la ville | la chose touchée quand ce n'est pas un cas |
+| 6 | Zwilling → Team | **oui** « Schreiben », « Baustellen-Chat », « Im Team besprechen » | oui | non | oui, le chat est à côté de la ville | la date ; Fahrzeug, Nachweis, Beleg |
+| 7 | Wily → Zwilling | **oui** « Im Zwilling ansehen » (Dossier), « Im Zwilling » (Team du bureau) | Dossier : oui ; réponse simple : le bâtiment seulement | Dossier seulement | Dossier : oui ; bâtiment : non | la chose exacte d'une réponse simple |
+| 8 | Wily → Smart | en partie : l'onglet « Smart » est à côté | **non** | non | non | tout |
+| 9 | Wily → Team | en partie : le résultat retourne dans le chat d'où vient la question | non, sinon | non | oui, dans ce cas | ouvrir le bon chat depuis une réponse |
+| 10 | Team → Wily | **oui** « Wily damit beauftragen » sur un message reçu, et « Frag Wily » | le texte du message | non | oui | la chose nommée par le message |
+| 11 | Team → Zwilling | en partie : « In der Stadt zeigen », seulement quand Team est ouvert dans la ville | oui | non | oui | depuis l'écran Team lui-même |
+| 12 | Team → Smart | **non** | non | non | non | tout |
+
+**Compte : 5 existent (1, 5, 6, 7, 10), 5 en partie (2, 4, 8, 9, 11), 2 manquent (3, 12). La date manque presque partout.**
+
+## 2. Par sorte de chose
+
+O = s'ouvre sur la chose · P = seulement si elle a un problème · – = manque. Les passages 8 et 12 vers Smart manquent pour toutes.
+
+| Chose | → Zwilling | → Team | → Wily | → Smart |
+|---|---|---|---|---|
+| Person | P | O (depuis la ville) | – | – |
+| Schicht | P | P | – | – |
+| Baustelle | P | O (depuis la ville) | – | – |
+| Kunde | – | – | – | – |
+| Fahrzeug | P | P | – | – |
+| Nachweis | P | P | – | – |
+| Beleg | P | P | – | – |
+| Aufgabe | P | P | – | – |
+
+Dans Smart, le volet « Verbunden » connaît déjà Person, Schicht, Baustelle, Nachweis, Fahrzeug et Dokument, mais aucune autre application ne l'ouvre. Il ne connaît ni Kunde, ni Beleg, ni Aufgabe.
+
+L'app des Mitarbeiter n'a que Team et « Frag Wily » : chez eux, seuls les passages 9 et 10 existent. Aucun droit n'est ajouté.
+
+## 3. Le contrat commun (branche `c4/smart3-vier-apps-1226`)
+
+Clé : `zwilling:vier_apps_1226`, livrée **éteinte**. Aucune migration.
+
+```
+SACHE   = { art, id?, name, tag?, ursache?, dinge? }
+          art : person | schicht | baustelle | kunde | fahrzeug | nachweis | beleg | aufgabe
+          id  : l'identifiant du moteur (« schicht:<Montag>:<Kasten>-<Tag> », « mitarbeiter:<id> », « fahrzeug:<id> », « anfrage:<id> », « ln:… », « aufgabe:<id> »)
+          tag : AAAA-MM-JJ · ursache et dinge : seulement si c'est un problème (contrat de loesen/vertrag.js)
+APP     = smart | team | wily | zwilling
+```
+
+| Il faut | Fichier | Nom |
+|---|---|---|
+| Les boutons sous une chose | `src/components/vierApps/Weiter.jsx` | `<Weiter von="wily" sache={sache} />` |
+| La ligne d'arrivée, avec le retour | `src/components/vierApps/Ankunft.jsx` | `<Ankunft app="team" />` |
+| Ouvrir sans bouton (« zeig mir das im Zwilling ») | `src/lib/vierApps/oeffnen.js` | `weiterOeffnen(app, sache, { von })` → vrai ou faux |
+| Ce profil peut-il y aller ? | `src/lib/vierApps/oeffnen.js` | `weiterDarf(app, sache)` |
+| La chose avec laquelle on arrive | `src/lib/vierApps/reise.js` | `reiseFuer(app)` → `{ sache, von }` ou `null` |
+
+Règles : rien n'est écrit, aucun message ne part seul. Pas le droit : pas de bouton. Le retour revient à l'écran, à la ligne et à la hauteur d'avant.
+
+**Poussé à 15:35 : `8bcb5a35beb46d40675086fa846ec71d67a63b78`** (sur `50c88efab6d`). Essais des modules verts ; pas encore vu dans l'app montée.
+
+Ce qui s'ajoute au contrat :
+
+| Il faut | Nom |
+|---|---|
+| Un problème au lieu d'une chose | `<Weiter von="wily" loesen={{ ursache, dinge }} ort="…" ohne={["zwilling"]} />` ; `ohne` : un chemin que l'écran montre déjà ; `vorher` : ce qui se ferme d'abord |
+| La phrase exacte de la personne pour Wily | `weiterOeffnen('wily', sache, { von, wort })` |
+| Retour sans la ligne d'arrivée | `heim(app)` dans `oeffnen.js` |
+| La question à Wily par sorte de chose | `frageFuer(sache)` dans `sache.js` (MA-3 tient les mots) |
+| La ville demande où elle peut aller | `{ kanal: 'josan-planspiel', v: 1, art: 'weiter-darf', nr, sache }` → `{ von: 'josan-app', art: 'weiter-darf', nr, apps: ['smart', …] }` ; clé éteinte : liste vide, donc aucun bouton |
+| La ville part | `{ …, art: 'weiter-oeffnen', nr, app, sache, wort? }` → `{ von: 'josan-app', art: 'weiter-antwort', nr, ok }` |
+| La ville reçoit | but `{ sache, haus }` ; une page qui ne lit pas `sache` ouvre `haus`. Un problème arrive comme avant, en `{ dossier }`. « Zurück zu Zwilling » renvoie `{ sache, haus }` |
+
+## 4. Qui se branche où
+
+- **JUMEAU-2 (Zwilling)** : la ville reçoit `{ sache }` comme nouveau but (`josan-ziel`) et ouvre la chose au bon jour. Pour repartir, la page envoie `{ kanal: 'josan-planspiel', v: 1, art: 'weiter-oeffnen', nr, app, sache }`.
+- **MA-3 (Wily)** : `<Weiter von="wily">` sous une réponse, `weiterOeffnen` pour la phrase. Wily reçoit la chose par `reiseFuer('wily')`.
+- **MA-1 (Team)** : `<Weiter von="team">` sur un message ou un chat, et la chose proposée comme brouillon. La personne envoie elle-même.
+- **SMART-3 (Smart)** : `<Weiter von="smart">` dans la Lage, et l'arrivée dans la Lage avec « Verbunden ».
+- **Z3** : ce tableau est la liste du banc.
