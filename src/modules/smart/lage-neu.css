@@ -136,4 +136,4 @@
 /* Z0 24.12 (CSS-BUERO) : die einfache Phrase im Titel des Blocks « Bei dir », ganz in 600, sonst verliert sich der Titel */
 .lgn [data-anker="lage.satz"]{font-weight:600}
 /* neben einer langen Karte bleibt das Radar so hoch wie sein Inhalt, keine weiße Fläche darunter (Z4, 26.12) */
-.lgn .lagestart-seite>[data-anker="lage.radar-kurz"]{align-self:start}
+.lgn .lagestart-seite>[data-anker="lage.radar-kurz"],.lgn .lagestart-seite>.lage-ketten{align-self:start}

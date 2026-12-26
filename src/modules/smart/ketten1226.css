@@ -12,4 +12,6 @@
 .kk-a { margin: 4px 0 8px; }
 .kk-a > summary { padding: 0 20px; min-height: 44px; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--tinte); cursor: pointer; }
 .kk-a > summary::before { content: "▸"; margin-right: 8px; } .kk-a[open] > summary::before { content: "▾"; }
+/* Zwei Antworten brauchen Platz: sie stehen unter der Frage, nicht daneben */
+.kk-z[data-schritt="kundeninformation"][data-art="freigabe"] { grid-template-columns: minmax(0, 1fr); gap: 8px; } .kk-z[data-schritt="kundeninformation"][data-art="freigabe"] .kk-g.kk-g { justify-content: flex-start; }
 @media screen and (max-width: 640px) { .kk-z { padding-inline: 16px; } .kk-a > summary { padding-inline: 16px; } .kk-z { grid-template-columns: minmax(0, 1fr); } .kk-g.kk-g { justify-content: flex-start; } }
