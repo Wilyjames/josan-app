@@ -10,6 +10,7 @@ import { josanAnschliessen } from '../josan/anschluss.js'
 import { dossierHeim } from '../josan/dossierPost.js'
 import { josanStadtAnschliessen } from '../josanStadt/anschluss.js'
 import { stadtStimmeAnschliessen } from '../stadtStimme/anschluss.js'
+import StadtOhrErlaubnis from '../stadtStimme/Erlaubnis.jsx'
 import { gestenAnschliessen } from '../direkt/gesten/anschluss.js'
 import { buehneNeu } from './buehne.js'
 import { rechteAnschliessen, planspielRechte } from '../rechte/planspielRechte.js'
@@ -54,7 +55,7 @@ const uhrzeit = (ms) => `${new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/
 
 export default function FassungHost({ profil, onZu, porten = PORTEN }) {
   const ref = useRef(null), dach = useRef(null), B = useRef(null), zu = useRef(onZu), gelerntRef = useRef(null)
-  const [b, setB] = useState({ phase: 'laden', src: null, grund: null }), [alterFall, setAlterFall] = useState(null)   // alterFall : le dossier qu'une page d'avant n'a pas su ouvrir
+  const [b, setB] = useState({ phase: 'laden', src: null, grund: null }), [alterFall, setAlterFall] = useState(null), [ohrFrage, setOhrFrage] = useState(null)   // alterFall : le dossier qu'une page d'avant n'a pas su ouvrir
   useEffect(() => { zu.current = onZu }, [onZu])
   const konto = porten.wer()   // un autre compte, même profil : une scène neuve, rien de l'ancienne
   useLayoutEffect(() => bandFolgen(dach.current), [])   // vor dem ersten Bild: die Zeile der drei Reiter bleibt oben stehen, ohne Sprung
@@ -66,7 +67,7 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
     if (ref.current) X.rahmenSetzen(ref.current)
     const josanAb = josanAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow, aelter: setAlterFall })
     const josanHierAb = josanStadtAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow, stand: () => X.stand(), profil, k: ichVon(profil).k })   // la question reçoit sa réponse dans la ville ; ce qu'elle ne sait pas va à l'assistant
-    const stimmeAb = stadtStimmeAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow, profil })   // FONCTIONS-2 25.12 : Wily hört und spricht in der Stadt (clé zwilling:stadt_stimme_1225)
+    const stimmeAb = stadtStimmeAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow, profil, fragen: (ok) => { const f = (ja) => { setOhrFrage(null); ok(ja) }; setOhrFrage(() => f); return () => f(null) } })   // FONCTIONS-2 25.12 : Wily hört und spricht in der Stadt (clé zwilling:stadt_stimme_1225)
     const gestenAb = gestenAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // ein Handgriff der Stadt öffnet seinen Bildschirm
     const rechteAb = rechteAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow, profil })   // RECHTE.planspiel, aussi quand l'Administrator le change
     const gelerntAb = gelerntAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // ZWILLING-SMART-4 24.12 : « n Sachen gelernt. · Ansehen » de la page ouvre Wily (clé zwilling:ein_gedaechtnis_1224 ; éteinte : ok false)
@@ -82,6 +83,7 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
     <div ref={dach} className="pfh" role="dialog" aria-modal={zwillingModulAn() ? undefined : 'true'} aria-label={tt('Digitaler Zwilling')} data-anker="planspiel-fassung.host" data-phase={b.phase}>
       <style>{CSS}</style>
       {b.src ? <iframe key={b.src} ref={rahmen} src={b.src} title={tt('JOSAN Digitaler Zwilling')} allow="fullscreen; clipboard-write" inert={b.phase !== 'seite'} onLoad={(e) => B.current && B.current.geladen(e.currentTarget)} /> : null}
+      {ohrFrage && b.phase === 'seite' ? <StadtOhrErlaubnis antwort={ohrFrage} /> : null}
       {alterFall && b.phase === 'seite' ? <div className="pfh-fall" role="status"><p><b>{tt('Gesamtansicht geöffnet')}</b><small>{alterFall.titel}</small></p><button type="button" onClick={() => { const d = alterFall; setAlterFall(null); if (!dossierHeim(d) && onZu) onZu() }}>{tt('Fall wiederfinden')}</button><button type="button" className="weg" aria-label={tt('Fall schließen')} onClick={() => setAlterFall(null)}>×</button></div> : null}
       {b.phase === 'laden' ? <div className="pfh-mitte"><p role="status">{tt('Die Stadt wird aufgebaut …')}</p>{b.anteil > 0 ? <progress max="1" value={b.anteil} aria-label={tt('Daten der App gelesen')} /> : null}{zurueck}</div> : null}
       {b.phase === 'fehler' ? <div className="pfh-mitte"><p role="alert">{tt(GRUND[b.grund] || GRUND.start)}</p>{b.grund === 'seite' && b.stand ? <p>{tt('Letzter Stand')}: {uhrzeit(b.stand)}</p> : null}<div className="pfh-reihe"><button type="button" className="haupt" data-geste="planspiel-fassung-nochmal" onClick={() => B.current && B.current.nochmal()}>{tt('Noch einmal versuchen')}</button>{zurueck}</div></div> : null}

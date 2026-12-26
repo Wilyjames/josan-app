@@ -1,7 +1,7 @@
 // JOSAN · « Das führt die App nicht » (S1-FRAGEN, 24.12.2026) : koo-f7. Wer nach einer Angabe fragt, für die es kein Feld gibt, bekommt diesen Satz, nie eine Null und nie eine Antwort zu etwas anderem.
 // Jede Zeile ist im Code nachgesehen (kein Feld, keine Tabelle). Kommt das Feld dazu, wird die Zeile gelöscht und die Frage bekommt ihren Leser. PUR.
 import { satz, txt } from "../werkzeug.js";
-import { flachWorte } from "../../../themaWahl1224.js"; import { schalterAn } from "../../../../schalterKarte.js";
+import { MA_OHNE } from "../../../maFrageNeu1226.js"; import { flachWorte } from "../../../themaWahl1224.js"; import { schalterAn } from "../../../../schalterKarte.js";
 import { DROLE_LABEL } from "../../../../profilWort.js";
 import { pauseMinFor } from "../../../../lohn.js";
 import { kontoProfile } from "../../../../lohnKontoProfile.js"; import { VERTRAGSARTEN } from "../../../../vertrag.js";
@@ -198,8 +198,9 @@ export const FUEHRT_NICHT = Object.freeze({
   kmkosten: ["Was ein gefahrener Kilometer insgesamt kostet, rechnet die App nicht.", "Den Sprit je Kilometer, das genehmigte Tankgeld im Monat und die Kosten der Fahrzeuge sage ich dir."],
   alter: ["Alter und Geburtsjahr zeige ich nicht, auch nicht als Zahl.", "Geburtstage mit Tag und Monat sage ich dir, und wer wie lange dabei ist."],
   auftragswert: ["Wie viel Geld für ein kommendes Jahr fest beauftragt ist, zählt die App nicht zusammen.", "Die Auftragssumme steht je Projekt bei den Projektdaten. Laufende Projekte und ihr Ende sage ich dir."],
-  schulungskosten: ["Was alle Schulungen im Jahr zusammen kosten, rechne ich nicht aus.", "Gebuchte Kosten stehen in der Statistik bei den Kosten unter „Ausbildung“, je Monat."],
+  schulungskosten: ["Was Schulungen zusammen kosten: Die Summe ist nicht berechnet.", "Gebuchte Kosten stehen in der Statistik bei den Kosten unter „Ausbildung“, je Monat."],
   ohnenachweis: ["Eine feste Anweisung für diesen Fall steht nicht in der App.", "Ruf die Einsatzleitung an, bevor die Person arbeitet. Wem ein Nachweis fehlt, sage ich dir. Frag mich: „Welche Nachweise laufen demnächst ab?“"],
+  ...MA_OHNE,   // MA-3 26.12 : die Fragen des Mitarbeiters ohne Feld
   zufriedenheit: ["Zufriedenheit und Stimmung misst die App nicht.", "Reklamationen und offene Anträge sage ich dir."],
 });
 /** S5 25.12 : der trainierte Leser schickt den gesagten Satz (« ⇢ma-f90 mit welcher Frist kann ich kündigen ») : dann sagt das Wort, worum es geht. */
@@ -211,6 +212,7 @@ const antwort = (x) => {
   if (k === "pausenlaenge") { const m = (h) => pauseMinFor(h * 60, x.heute); return satz(`Die Pause richtet sich nach der Länge der Schicht: ${m(8)} Minuten bei 8 Stunden, ${m(10)} Minuten bei 10 Stunden, ${m(12)} Minuten bei 12 Stunden.`, [], { grenze: "Gemessen von Beginn bis Ende. Eine feste Uhrzeit dafür steht nicht im Plan." }); }
   const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;
   if (k === "unterkunftfoto" && txt(x.f.haus)) return satz(`${txt(x.f.haus)}: ${e[0]}`, [], { grenze: e[1] });
+  if (k === "schulungskosten") return satz(e[0], [{ text: "Liste der Schulungen", ziel: { view: "schulungen" } }], { grenze: e[1], ziel: { view: "schulungen" } });   // COORD 26.12 : erst das Geld, dann der Weg zur Liste
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };
 export const FUEHRT = {
