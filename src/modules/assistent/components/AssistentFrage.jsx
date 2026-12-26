@@ -812,7 +812,7 @@ export default function AssistentFrage({
     try {
       const r = await gesteAusfuehren(g, {
         akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
-        tueren, frage: frageSchluessel(eintrag.e), pannenUrteil,
+        tueren: tueren && typeof tueren.gehZu === "function" ? { ...tueren, gehZu: (z) => tueren.gehZu(zielWuenschen(z)) } : tueren, frage: frageSchluessel(eintrag.e), pannenUrteil,
       });
       setErgebnis(r);
     } finally { setLaeuft(false); }
@@ -827,7 +827,7 @@ export default function AssistentFrage({
     try {
       const r = await gesteAusfuehren(a && a.geste, {
         akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
-        tueren, frage: a && a.frage ? a.frage : null, pannenUrteil,
+        tueren: tueren && typeof tueren.gehZu === "function" ? { ...tueren, gehZu: (z) => tueren.gehZu(zielWuenschen(z)) } : tueren, frage: a && a.frage ? a.frage : null, pannenUrteil,
       });
       setErgebnis(r);
       const fin = auftragSetzen(sp, a.id,

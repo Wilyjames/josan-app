@@ -21,6 +21,6 @@ const liste = (l) => (Array.isArray(l) ? l : []);
 /** Dieselbe Antwort, ihre Ziele genauer. Ein Ziel, das schon eine Person, ein Projekt oder einen Reiter nennt, bleibt. */
 export function zieleFein(id, a, f, menu = []) {
   if (!a || a.rueckfrage) return a; const r = REITER[id];
-  const S = SCHIRM[id], fein = (z0) => { let z = z0; if (!z || !z.view || z.tab || z.reiter || z.zeit) return z; if (S && menu.includes(S.view) && Object.keys(z).length === 1) z = S; const reiter = r && r[0] === z.view ? r[1] : null, zeit = CONTROLLING.has(z.view) ? zeitFein(f && f.zeit, a.kopf) : reiter && f && f.zeit && f.zeit.genannt === "monat" ? { periode: "monat", anker: `${f.zeit.monat}-15` } : null; return reiter || zeit ? { ...z, ...(reiter ? { reiter } : {}), ...(zeit ? { zeit } : {}) } : z; };
+  const S = SCHIRM[id], fein = (z0) => { let z = z0; if (!z || !z.view || z.tab || z.reiter || z.zeit || z.zahl) return z; if (S && menu.includes(S.view) && Object.keys(z).length === 1) z = S; const reiter = r && r[0] === z.view ? r[1] : null, zeit = CONTROLLING.has(z.view) ? zeitFein(f && f.zeit, a.kopf) : reiter && f && f.zeit && f.zeit.genannt === "monat" ? { periode: "monat", anker: `${f.zeit.monat}-15` } : null; return reiter || zeit ? { ...z, ...(reiter ? { reiter } : {}), ...(zeit ? { zeit } : {}) } : z; };
   return { ...a, ...(a.ziel ? { ziel: fein(a.ziel) } : {}), ...(Array.isArray(a.zeilen) ? { zeilen: a.zeilen.map((l) => (l && l.ziel ? { ...l, ziel: fein(l.ziel) } : l)) } : {}) };
 }
