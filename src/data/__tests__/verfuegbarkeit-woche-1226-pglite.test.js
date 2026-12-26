@@ -84,9 +84,11 @@ describe(N, () => {
     await setzen("einsatzleiter", zeile("cleo-c", W2, "da")); expect((await austritte()).map((t) => [t.status, t.statusVerlauf.at(-1).nach])).toEqual([["storniert", "storniert"]]);
     expect((await lesen("lohn", W3, W3)).zeilen).toEqual([]); await setzen("einsatzleiter", zeile("cleo-c", W3, "weg")); expect((await austritte()).map((t) => t.status)).toEqual(["storniert", "offen"]);
   });
-  it("wer schon einen Austritt hat : keine Aufgabe ; eine unlesbare Aufgabenliste wird nie überschrieben, und nichts wird halb geschrieben", async () => {
+  it("wer schon einen Austritt hat : keine Aufgabe ; eine unlesbare Aufgabenliste wird nie überschrieben, « weg » gilt trotzdem und die Verwaltung bekommt die Glocke", async () => {
     await leeren(); await kvSetzen("state:koordination", { todos: [] }); await setzen("einsatzleiter", zeile("dora-d", W1, "weg")); expect(await austritte()).toEqual([]);
-    await kvSetzen("state:koordination", { todos: "kaputt" }); expect(await setzen("einsatzleiter", zeile("cleo-c", W1, "weg"))).toBe("22023"); expect((await alles()).map((z) => z.ma_id)).toEqual(["dora-d"]); expect(await kv("state:koordination")).toEqual({ todos: "kaputt" }); await kvSetzen("state:koordination", { todos: [] });
+    await kvSetzen("state:koordination", { todos: "kaputt" }); const w = await setzen("einsatzleiter", zeile("cleo-c", W1, "weg")); expect([w.zeilen[0].stand, w.aufgabe_fehlt]).toEqual(["weg", true]);
+    const hinweis = () => q("select empfaenger_id e, titel, zurueckgezogen_am is not null weg from public.notifications where quelle_id = 'austritt-hinweis:cleo-c'"); expect(await hinweis()).toEqual([{ e: VW, titel: "Austritt eintragen: Cleo Christ", weg: false }]);
+    const z = await setzen("einsatzleiter", ...w.vorher); expect(z.aufgabe_fehlt).toBe(true); expect((await hinweis())[0].weg).toBe(true); expect((await alles()).map((x) => x.ma_id)).toEqual(["dora-d"]); expect(await kv("state:koordination")).toEqual({ todos: "kaputt" }); await kvSetzen("state:koordination", { todos: [] });
   });
   it("Woche geprüft und zurück ; Stammdaten und das Wort des Mitarbeiters bleiben unberührt", async () => {
     await leeren(); const sd = await kv("app:stammdaten"), ma = await q("select count(*)::int n from public.ma_verfuegbarkeit");
@@ -102,6 +104,18 @@ describe(N, () => {
   it("Echtzeit : ein Signal je Schreibung, nur der Name der Tabelle", async () => {
     await leeren(); await db.exec("delete from realtime.probe"); await setzen("einsatzleiter", zeile("anna-a", W1, "da"), zeile("bernd-b", W1, "da")); await pruefen("einsatzleiter", W1);
     expect(await q("select payload, topic from realtime.probe where payload ->> 't' like 'verfuegbarkeit%' order by nr")).toEqual([{ payload: { t: "verfuegbarkeit_woche" }, topic: "tabellen" }, { payload: { t: "verfuegbarkeit_woche_geprueft" }, topic: "tabellen" }]);
+  });
+  it("Aufgaben je Zeile gespeichert, wie in der Produktion : die neue Aufgabe steht auch dort, und geht dort wieder", async () => {
+    await leeren(); await q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify({ "schreib_zeile.koordination": "ein", "lies_zeile.koordination": "ein" })]);
+    await kvSetzen("state:koordination", { todos: [{ id: "alt-2", titel: "Bleibt auch", status: "offen", besitzerRolle: "lohn" }] });
+    const da = async () => (await q("select count(*)::int n from public.kv_zeilen where daten::text like '%Austritt eintragen: Cleo Christ%'"))[0].n;
+    const w = await setzen("einsatzleiter", zeile("cleo-c", W1, "weg")); expect(await da()).toBe(1); await setzen("einsatzleiter", ...w.vorher); expect(await da()).toBe(0);
+  });
+  it("liegen die Aufgaben eines Tages nur noch in Zeilen (« Blob aus ») : die Aufgabe kommt und geht über die Zeilen, der eingefrorene Block bleibt", async () => {
+    await leeren(); await q("select public.kv_zeilen_form_rueckfuellen('koordination')"); await q("insert into public.kv_blob_aus (domaene) values ('koordination')"); const eis = await kv("state:koordination");
+    const da = async () => (JSON.parse((await q("select public.kv_zeilen_wert_intern('state:koordination') w"))[0].w).todos).map((t) => [t.titel, t.status]), alt = ["Bleibt auch", "offen"];
+    const w = await setzen("einsatzleiter", zeile("cleo-c", W1, "weg")); expect(w.aufgabe_fehlt).toBe(undefined); expect(await da()).toEqual([alt, ["Austritt eintragen: Cleo Christ", "offen"]]);
+    await setzen("einsatzleiter", ...w.vorher); expect(await da()).toEqual([alt]); expect(await kv("state:koordination")).toEqual(eis); await q("update public.kv_blob_aus set aufgehoben_am = now()");
   });
   it("noch einmal hin : die Zeilen bleiben ; Inverse zweimal : weg ; wieder hin : leer und in Betrieb", async () => {
     const vor = await alles(); await db.exec(MIG); expect(await alles()).toEqual(vor); for (let i = 0; i < 2; i++) await db.exec(INV); expect((await q("select to_regclass('public.verfuegbarkeit_woche') r"))[0].r).toBe(null);
