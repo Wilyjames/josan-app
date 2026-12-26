@@ -30,6 +30,13 @@ describe("Verwaltung : sind die Nachweise für die Woche gültig?", () => {
     const M = (mehr) => von(modell(ein({ personen: [], verwaltung: { typen, dokumente: [D("d1", "m1", "t1", "2026-12-15")], ...mehr } })), "dokument:d1").zustand;
     expect([M({ gesperrt: ZU }), M({ gesperrt: [] }), M({ gesperrt: ZU, sperreAus: true })]).toEqual(["blockiert", "offen", "offen"]);
   });
+  it("26.12. : ce que la Sperre fait à la PERSONNE, avec et sans, aussi quand aucune Schicht de la semaine n'est touchée", () => {
+    const M = (typ, mehr = {}, doc = {}) => von(vertrag(modell(ein({ personen: [], verwaltung: { typen: [{ id: "t9", name: "Schein", pflicht: false, ...typ }], dokumente: [{ ...D("d1", "m9", "t9", "2026-12-15"), ...doc }], gesperrt: [], ...mehr } }))), "dokument:d1").sperre;
+    expect(M({})).toEqual({ ja: false, fuer: [] }); expect(M({ hinweisFuer: ["100 SI"] })).toEqual({ ja: false, fuer: [] });
+    expect(M({ verlangtFuer: ["100 SI"] })).toEqual({ ja: true, fuer: ["Sicherungsposten"] }); expect(M({ pflicht: true })).toEqual({ ja: true, fuer: [] }); expect(M({}, {}, { sperrt: true })).toEqual({ ja: true, fuer: [] });
+    expect(M({ verlangtFuer: ["100 SI"], pflicht: true }, { sperreAus: true })).toEqual({ ja: false, fuer: [] }); expect(M({}, { gesperrt: undefined })).toEqual({ ja: null, fuer: [] });
+    expect(M({ pflicht: true }, {}, { ablaufAm: "2028-01-01", status: "geprueft" })).toBeUndefined();
+  });
   it("Austritt dans la semaine avec une Schicht après : bloqué", () => {
     const m = vertrag(modell(ein({ verwaltung: { typen, dokumente: [] }, personen: [{ id: "m1", eintritt: "2020-01-01", austritt: "2026-12-23" }, { id: "m2", eintritt: "2026-12-21", austritt: null }] })));
     expect(von(m, "austritt:m1")).toMatchObject({ zustand: "blockiert", stunden: 7.5, links: ["mitarbeiter:m1", "baustelle:b2"] });

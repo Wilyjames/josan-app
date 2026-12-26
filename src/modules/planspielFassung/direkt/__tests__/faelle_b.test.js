@@ -1,4 +1,5 @@
 // Les cas 7 à 25, sur un petit monde inventé : rien n'est choisi à la main, l'ordre des faits ne change rien, la semaine non plus.
+import { lageBauer } from '../faelle/lage.js'
 import { describe, it, expect } from 'vitest'
 import { kontextNeu } from '../kontext.js'
 import { teilFehler, laufen } from '../lauf.js'
@@ -86,6 +87,15 @@ describe('planspielFassung · direkt · Fälle 7 bis 25', () => {
     const w = welt('2026-03-11'), F = (von, bis) => [{ id: `kompass:fahrzeug_bedarf:fz-bedarf:${w.d(0)}:pa-1:${von}_${bis}`, regel: 'fahrzeug_bedarf', titel: 'x', daten: {}, frist: von, erste_am: `${w.d(0)}T08:00:00.000Z`, letzte_am: '2026-03-11T08:00:00.000Z' }]
     const f = von(await bau(welt('2026-03-11', { fakten: F(w.d(1), w.d(2)) })), 'Fahrzeug benötigt'); expect(f).toMatchObject({ personId: 'pa-1', fristIso: w.d(1) }); expect(f.titel).toMatch(new RegExp(`fehlt bis ${de(w.d(2))}$`)); expect(f.was).toContain(`vom ${de(w.d(1))} bis ${de(w.d(2))}`)
     expect(von(await bau(welt('2026-03-11', { fakten: F(w.d(0), w.d(1)) })), 'Fahrzeug benötigt')).toBeUndefined()
+  })
+  it('ohne Sperre kein Blockieren (26.12.): die Folge liest die Sperre, beim abgelaufenen und beim fehlenden Nachweis', async () => {
+    const dok = (sperre, zustand = 'offen') => ({ id: 'dokument:7', name: 'Erste Hilfe – pa-1', stufe: 'abgelaufen', zustand, grund: 'Abgelaufen', frist: '05.03.2026', stunden: null, links: ['mitarbeiter:pa-1'], bedingungen: [], gesten: [], sperre }), lage = (f) => lageBauer({ jetzt: Date.parse('2026-03-11T08:00:00Z'), heute: '2026-03-11', sonntag: '2026-03-15' })(f).folge
+    const fall = async (sperre, z) => von(await bau(welt('2026-03-11', { fakten: [], ohne: { verwaltung: { m: { objekte: [dok(sperre, z)] } } } })), 'Nachweis abgelaufen')
+    const ohne = await fall({ ja: false, fuer: [] }), mit = await fall({ ja: true, fuer: ['Aufsicht'] }), hart = await fall({ ja: true, fuer: [] }, 'blockiert'), unbekannt = await fall(undefined)
+    expect(ohne.sperre).toEqual({ ja: false, fuer: [] }); expect(lage(ohne)).toBe('Erinnerung: Die Person bleibt einsetzbar, für diesen Nachweis gilt keine Sperre.'); expect(lage(mit)).toMatch(/^Mit der Sperre ist die Person nicht einsetzbar als Aufsicht\./); expect(lage(hart)).toMatch(/darf die Person nicht arbeiten/); expect(lage(unbekannt)).not.toMatch(/einsetzbar|nicht arbeiten/)
+    const w = welt('2026-03-11'), p = await bau(w), f0 = von(p, 'Pflicht vor dem Einsatz'), eid = w.K.werte.get('WO').welt.personal.zuteilungen.find((z) => z.ressourceId === 'pa-2'); expect(f0.sperre.ja).toBeNull(); expect(f0.zustand).toBe('blockiert')
+    const mitTor = async (gesperrt) => { const v = welt('2026-03-11'); v.K.werte.get('WO').welt.personal.ressourcen = [{ id: 'pa-2', eigenschaften: { funktionen: { [eid.rolle]: { gueltig: [], offen: [], abgelaufen: [], gesperrt } } } }]; return von(await bau(v), 'Pflicht vor dem Einsatz') }
+    const frei = await mitTor([]), zu = await mitTor([{ von: 0, bis: 1e9 }]); expect([frei.zustand, frei.sperre.ja, zu.zustand, zu.sperre.ja]).toEqual(['offen', false, 'blockiert', true]); expect(lage(frei)).toMatch(/^Erinnerung: Die Person bleibt einsetzbar/); expect(lage(zu)).toMatch(/darf die Person nicht arbeiten/)
   })
   it('ein abgelaufener Nachweis ist ein Fall, auch wenn ihn die App für diese Schichten nicht verlangt; ein sperrender geht vor', async () => {
     const dok = (id, wer, zustand, x = {}) => ({ id: `dokument:${id}`, name: `Schein ${id} – ${wer}`, stufe: 'abgelaufen', zustand, grund: 'Abgelaufen, seit 6 Tagen überfällig, für die Schichten dieser Woche nicht verlangt', frist: '05.03.2026', stunden: null, links: [`mitarbeiter:${wer}`], bedingungen: [], gesten: [], ...x }), mit = (...l) => bau(welt('2026-03-11', { fakten: [], ohne: { verwaltung: { m: { objekte: l } } } }))
