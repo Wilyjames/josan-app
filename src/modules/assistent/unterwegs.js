@@ -142,7 +142,7 @@ const DATEI = /\b(?:\p{L}*abrechnung(?:en)?|lohnzettel|adressen?|code|pdf|excel|
 const TUWORT = /\b(?:ist|is|sind|war|hat|haben|habe|kommt|kommen|bin|bist|soll\w*|muss\w*|kann\w*|darf\w*|wird|werden|fehlt|fehlen|liegt|geht|gibt|braucht?|brauchen|bitte|steht|passt|stimmt|gilt|fährt|bringt?|schickt?|\p{L}{3,}(?:bringen|holen|schicken|geben|machen|füllen|laden|rufen|melden|reichen))\b/iu;
 const nurSache = (t) => DATEI.test(t) && !TUWORT.test(t) && /^(?:(?:bitte|mal|noch|nochmal)\s+)*(?:sein|ihr|die|das|den|dem|der|als|alle|ein|unser|dein|\p{L}*abrechnung|adresse|lohnzettel)/iu.test(t);
 function brief(an, wem, rest) {
-  const text = ausNebensatz(txt(rest).replace(/^(?:[,.:-]\s*)?(?:(?:heute|morgen|bitte|eine?|kurze?|nachricht|bescheid|dort)[,:]?\s+|(?:nachricht|bescheid|heute)$)*/iu, "").replace(/^[,.:-]\s*/u, ""), { anPerson: an === wem }).replace(/^(?:es|wir|ich)\s.*\s(?:losgeht|losfahren|losfahre|anfängt|ausfällt)$/iu, (t) => ausNebensatz(`dass ${t}`));
+  const text = ausNebensatz(txt(rest).replace(/^:\s+(?=(?:heute|morgen|bitte)\s)/iu, "").replace(/^(?!(?:heute|morgen)\s+(?!(?:(?:bitte|mal|noch|eine?|kurze?|dort)\s+)*(?:nachricht|bescheid|dass|ob|er|sie|bitte)(?!\p{L}))\p{L})(?:[,.:-]\s*)?(?:(?:heute|morgen|bitte|eine?|kurze?|nachricht|bescheid|dort)[,:]?\s+|(?:nachricht|bescheid|heute)$)*/iu, "").replace(/^[,.:-]\s*/u, ""), { anPerson: an === wem }).replace(/^(?:es|wir|ich)\s.*\s(?:losgeht|losfahren|losfahre|anfängt|ausfällt)$/iu, (t) => ausNebensatz(`dass ${t}`));
   if (nurSache(text)) return { f: F("Dateien und Daten kann ich noch nicht mitschicken. Es ist nichts gesendet.", { frage: `Was soll ich ${wem.replace(/^dem /u, "dem ")} schreiben?`, weiter: `Schick ${an} eine Nachricht: ` }) };
   if (text.split(/\s+/).filter(Boolean).length >= 2) return { satz: `Schick ${an} eine Nachricht: ${satzende(text)}` };
   return { f: F(`Eine Nachricht an ${wem.replace(/^dem /u, "das ")}.`, { frage: "Was soll ich schreiben?", weiter: `Schick ${an} eine Nachricht: ` }) };
@@ -329,10 +329,23 @@ export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || txt((((o.faden || []).at(-1) || {}).f || {}).weiter)) return r;
   const p = stimmtDas(txt(roh), r) || privatAntwort(txt(roh), r); return p ? { klar: true, f: F(p.kopf, p) } : r;
 }
+<<<<<<< HEAD
 /** SMART-1 26.12 : die Sätze der Tasten in Smart, auch vom Menschen ergänzt oder getippt : ihre Karte liest sie ganz, niemand schreibt sie davor um. */
 const SMART_FORM = /^(?:Verschieb die Aufgabe „[^“]+“ auf \S|Informiere die Besatzung für [^:]+ am \d{1,2}\.\d{1,2}\.\d{4}: \S|Weise [^:]+ am \d{1,2}\.\d{1,2}\.\d{4} ein Fahrzeug zu, Kennzeichen \S)/u;
 function liest(roh, o = {}, folge = false) {
   if (o.kontext && o.kontext.drole && SMART_FORM.test(txt(roh)) && kontoHandelnAn() && o.karte && o.karte(txt(roh))) return null;
+=======
+/** S1 26.12 : « Schreib allen: bitte morgen um 6 da sein » ging als « Um 6 da sein. » raus, « Schreib Enno: heute ist um 15 Uhr Schluss » wurde eine Planänderung. Nach dem Doppelpunkt steht der Text ; er geht Wort für Wort. « er soll … », « dass … » liest weiter `brief`. */
+const WORTWOERTLICH = /^(?:bitte\s+)?(?:schreib|schreibe|schick|schicke|sag|sage|sende|texte)\s+(?:bitte\s+|mal\s+)*([^:,\d]{2,40}?)(?:\s+(?:bitte\s+)?(?:(?:eine?\s+)?(?:kurze\s+)?nachricht|bescheid))?:\s+(?!(?:er|sie|dass|ob|wann|wo|wie|was|warum|nachricht|bescheid)(?!\p{L})|ich\s+(?:soll|muss)|(?:die|das|den|sein\p{L}*|ihr\p{L}*)\s+\S+[.!]*$)(\S+\s+\S.*)$/iu;
+function wortwoertlich(roh, o) {
+  const m = WORTWOERTLICH.exec(txt(roh)); if (!m || nurSache(m[2]) || notfallStufe(m[2])) return null; const text = gross(m[2]);
+  if (/^(?:allen|alle|allen\s+(?:mitarbeitern|leuten|kollegen))$/iu.test(m[1])) return (ansichtenVon(o.kontext.drole) || []).includes("plan") && !/^(?:teamleiter|einsatzleiter)$/u.test(o.kontext.drole) ? `Schick allen eine Nachricht: ${text}` : null;
+  const p = personenImSatz(m[1], maVon(o.welt)); if (p.mehrdeutig.length || p.personen.length !== 1 || !m[1].split(/\s+/u).every((w) => p.personen[0].name.split(/\s+/u).some((n) => klein(n) === klein(w)))) return null;
+  return `Schick ${p.personen[0].name} eine Nachricht: ${text}`;
+}
+function liest(roh, o = {}, folge = false) {
+  if (!folge && o.kontext && o.kontext.drole && kontoHandelnAn() && !txt((((o.faden || []).at(-1) || {}).f || {}).weiter)) { const s = wortwoertlich(roh, o); if (s === txt(roh)) return null; if (s) return { satz: s, zeigt: txt(roh), klar: true }; }
+>>>>>>> 2bc8b43c5c33d4760955bef06e0b1d3048556ffd
   const { feldFrage, katalogFrage, ohneBitte, ohneGerede, planFrage, tagWer, tagesFrage, wagenStatt, werteKlar, werteKommenMit } = leserFest();   // Z1 25.12 (fest1225.js) : bricht einer, liest der nächste weiter
   if (!folge && o.kontext && o.kontext.drole && kontoHandelnAn()) { const sicher = gefahrSatz(roh, o); if (sicher && sicher.kopf) return { klar: true, f: F(sicher.kopf, sicher) }; if (sicher && (!o.ordre || o.ordre(sicher) || /^Uns fehlen Leute/u.test(sicher))) { const zwei = /^Bestand von (.+) auf (\d+)$/u.exec(sicher); return zwei ? { klar: true, f: F("Welcher Bestand, Lager oder Schutzausrüstung?", { mehr: [`${zwei[1]}: ${zwei[2]} Stück. Beide werden getrennt geführt.`], chips: [{ text: "Lager", frage: `⇢g:mm_bestand Bestand von ${zwei[1]} auf ${zwei[2]}` }, { text: "Schutzausrüstung", frage: `⇢g:psa_bestand Setz den Bestand von ${zwei[1]} auf ${zwei[2]}` }] }) } : { satz: sicher, zeigt: txt(roh), klar: true }; } }   // MA-1 25.12 : wo eine Regel die gefährliche Karte öffnete (voll1224/gefahr1225.js)
   if (!folge && o.kontext && !o.kontext.drole && kontoHandelnAn() && !notfallStufe(txt(roh)) && !txt((((o.faden || []).at(-1) || {}).f || {}).weiter)) { const g = maOhneGefahr(txt(roh), { jetzt: o.jetzt || new Date() }); if (g && g.lohn) return { klar: true, f: F("Ja, in der Regel: Bei Krankheit zahlt der Betrieb den Lohn bis zu sechs Wochen weiter.", { mehr: ["Das gilt, wenn du länger als vier Wochen hier arbeitest und dich krankgemeldet hast.", "Danach zahlt meist die Krankenkasse."], frage: "Was möchtest du?", chips: [{ text: "Lohnbuchhaltung fragen", frage: "Frag die Lohnbuchhaltung: Bekomme ich Lohn, wenn ich krank bin?" }, { text: "Krank melden", frage: "Ich bin heute krank" }] }) }; if (g && typeof g === "string") return { satz: g, zeigt: txt(roh), klar: true }; }   // Z0 26.12
