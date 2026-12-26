@@ -413,6 +413,7 @@ label.feld{flex-wrap:nowrap}
 label.feld input,label.feld>span{flex:none}
 /* Zeitfilm (film-szene.js, Schalter zwilling:zeitfilm_1225). Die Figuren liegen in Karten-Punkten in #welt2. */
 #film{position:absolute;inset:0;contain:layout style;pointer-events:none}
+.ff.fort{display:none}
 .ff{position:absolute;left:0;top:0;width:0;height:0;will-change:transform,opacity}
 .ff2{position:absolute;left:-50px;top:-64px;width:100px;height:90px;transform-origin:50px 64px;transform:scale(var(--fs,1)) scaleX(var(--bl,1))}
 .ff2 svg{display:block;overflow:visible}
@@ -739,7 +740,8 @@ html.ruhe:not(.film) #rahmen#rahmen[data-modus="0"]:not(.rzeit) #zeit:not([hidde
 html.leben #filmb .fgr{transition:opacity .2s}html.leben #rahmen :is(#schilder button,.fgr).weicht:not(:hover):not(:focus-visible){opacity:0!important}
 html.leben .fg-schild.hatbild{display:none}
 #leben canvas{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
-html.leben :is(.ff-person,.ff-fahrzeug){visibility:hidden}
+/* display, nicht visibility: Eine unsichtbare Figur, die sich bewegt, kostete den Browser am Telefon fast die Hälfte jeder Sekunde (LOTS-VILLE, 26.12.2026) */
+html.leben :is(.ff-person,.ff-fahrzeug){display:none}
 /* Die Geste spielt am Ort (leben-geste.js) ; das Schild von film-gesten.js sagt dazu, was es ist */
 html.leben .ff-geste.hatbild{visibility:hidden}
 /* Das Licht der Stunde: die Kurve steht in leben-film.js */
