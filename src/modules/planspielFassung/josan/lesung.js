@@ -25,6 +25,13 @@ export function bloeckeAus(werte, { gelesen, nichtGelesen = [], ich, filter }) {
   return { D1: b.d1, D2: b.d2, kern: b.d3.kern, ged: b.d3.ged || null, entschieden: b.d3.entschieden || null, liste: (b.d3.profil && b.d3.profil.liste) || [], k: ich.k, gelesen, nichtGelesen, quelle: 'direkt' }
 }
 
+/** Ein Durchgang mit genau den Teilen, die Wilys Antworten brauchen ; `K` : der Kontext dessen, der rechnet (Worker oder Seite). */
+export async function stadtLesen(K, profil) {
+  const [L, I, O, N] = await Promise.all([import('../direkt/lauf.js'), import('../direkt/ich.js'), import('../direkt/ohneBetraege.js'), import('../direkt/nichtGelesen.js')])
+  const { teile } = await L.alleTeile(), meine = teileFuer(teile), r = await L.laufen(K, meine, { gleichzeitig: 12 /* mesuré le 23.12 (monde inventé, trois passages) : 7,6 s à 4, 7,5 à 8, 6,8 à 12 ; autant de demandes */ })
+  return bloeckeAus(K.werte, { gelesen: K.jetzt, nichtGelesen: N.nichtGelesenListe(r.bericht, meine, new Map()), ich: I.ichVon(profil), filter: O.fuerProfil })
+}
+
 /** So lange hat der Motor der Stadt allein ; danach liest Josan selbst mit, und was zuerst da ist, gilt. Der erste ganze Durchgang der Stadt dauert länger als Josans eigene Lesung. */
 export const VORSPRUNG_MS = 700
 /** `mit` : la lecture du moteur, ou null ; `selbst` : () => la lecture de Josan, lancée seulement s'il le faut. La première qui réussit. */
@@ -52,10 +59,10 @@ const PORTEN = {
     } catch (e) { console.warn('[josan] Stand der Stadt nicht übernommen', e); return null }
   },
   lesen: (profil) => (stadtBereitAn() ? zuerstDa(PORTEN.mitgelesen(profil), () => josanLiestWaehrend(() => PORTEN.selbst(profil))) : PORTEN.selbst(profil)),
+  /** Im Worker (lesungHinten.js) ; geht er nicht, hier auf der Seite, wie bisher. Vorher rechnete sie immer hier : die Seite stand 4 bis 5 s still, kaum hatte jemand ins Feld getippt (Z2 26.12). */
   async selbst(profil) {
-    const [L, C, I, O, N, S] = await Promise.all([import('../direkt/lauf.js'), import('../direkt/kontext.js'), import('../direkt/ich.js'), import('../direkt/ohneBetraege.js'), import('../direkt/nichtGelesen.js'), import('../../../supabase.js')])
-    const ich = I.ichVon(profil), { teile } = await L.alleTeile(), meine = teileFuer(teile), K = C.kontextNeu({ sb: S.supabase, profil }), r = await L.laufen(K, meine, { gleichzeitig: 12 /* mesuré le 23.12 (monde inventé, trois passages) : 7,6 s à 4, 7,5 à 8, 6,8 à 12 ; autant de demandes */ })
-    return bloeckeAus(K.werte, { gelesen: K.jetzt, nichtGelesen: N.nichtGelesenListe(r.bericht, meine, new Map()), ich, filter: O.fuerProfil })
+    const b = await import('./lesungHinten.js').then((m) => m.hintenLesen(profil)); if (b) return b
+    const [C, S] = await Promise.all([import('../direkt/kontext.js'), import('../../../supabase.js')]); return stadtLesen(C.kontextNeu({ sb: S.supabase, profil }), profil)
   },
 }
 /** Une lecture où il manque des sources ne vaut que quelques secondes : le serveur est peut-être revenu. */
