@@ -71,6 +71,8 @@ export async function probe(test, datei, lauf) {
       pruefe: (was, wahr, mehr = '') => { ok.push([!!wahr, was, mehr]); if (!wahr) { fehler.push('NICHT ERFÜLLT: ' + was + (mehr ? ' (' + mehr + ')' : '')); if (process.env.PS_LAUT) console.log('!! ' + was + (mehr ? ' (' + mehr + ')' : '')); } },
       text: (sel) => p.evaluate((s) => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel),
       rechnet: async (ms = 120000) => { await p.waitForFunction(alsFn('R.laeuft===0'), null, { timeout: ms }); await p.waitForTimeout(350); },
+      /* ein Weg des offenen Falls, der Personen UND ein Fahrzeug braucht: Haben alle ein eigenes Auto, fallen in der Probe so lange die Autos der Wege aus, bis einer eins braucht. → Nummer des Wegs oder -1 */
+      wegMitWagen: async (ms = 240000) => { for (let r = 0; r < 12; r++) { await p.waitForFunction(() => !!opts() && R.laeuft === 0, null, { timeout: ms }); const q = await p.evaluate(() => { const l = opts(), i = l.findIndex(o => o.x.f.length && o.x.p.length), o = l.find(o => o.x.p.length), s = o && o.x.wahl.find(s => s.fz && s.fz.art === 'bleibt' && s.fz.f >= 0); return { i, weg: s ? s.fz.f : -1 }; }); if (q.i >= 0 || q.weg < 0) return q.i; await T.tu('anSetz:fz:' + q.weg, 500); await T.rechnet(ms); } return -1; },
       klick: async (sel, ms = 350) => { await p.evaluate((s) => { const e = document.querySelector(s); if (!e) throw new Error('nicht gefunden: ' + s); e.click(); }, sel); await p.waitForTimeout(ms); },
       zeig: async (sel, y = 0) => { await p.evaluate(([s, y]) => { const e = document.querySelector(s); if (e) e.scrollIntoView({ block: 'start' }); const a = document.getElementById('seite'); if (a) a.scrollTop = y; if (y && innerWidth < 951) scrollBy(0, y); }, [sel, y]); await p.waitForTimeout(200); },
       hin: async (sel, wo = 'center') => { await p.evaluate(([s, wo]) => { const e = document.querySelector(s); if (e) e.scrollIntoView({ block: wo }); }, [sel, wo]); await p.waitForTimeout(250); },
@@ -89,6 +91,8 @@ export async function probe(test, datei, lauf) {
     const l = [1440, 390].map(w => { try { return JSON.parse(fs.readFileSync(teil(w), 'utf8')).ergebnis[0]; } catch (e) { return null; } }); if (l.every(Boolean) && l[0].fassung === l[1].fassung) fs.writeFileSync(path.join(aus, test + '.json'), bericht(l));
   }
   for (const r of alles) console.log(test, r.breite, r.fassung, r.erfuellt + '/' + r.proben, r.fehler.length ? 'FEHLER ' + JSON.stringify(r.fehler.slice(0, 6)) : 'in Ordnung');
+  /* eine Probe mit einem Fehler endet auch als Programm mit einem Fehler */
+  if (alles.some(r => r.fehler.length)) process.exitCode = 1;
   return alles.every(r => !r.fehler.length);
 }
 /** Die Uhr der Proben: Sie geht vom Stand der Daten aus (Tag und Uhrzeit in ZUSATZ.kern). Keine Uhrzeit steht fest im Skript, also gilt dieselbe Probe für jede Kopie.

@@ -4,7 +4,7 @@ import { probe } from './lib.mjs';
 await probe('test-04', process.argv[2], async (T) => {
   // --- A · Fahrzeug fällt zwischen Rechnen und Ja aus
   await T.tu('profil:gf'); await T.tu('fallId:~abgesagt'); await T.tu('modus:2'); await T.tu('sim:0'); await T.rechnet();
-  const i = await T.js(() => opts().findIndex(o => o.x.f.length)); T.pruefe('Ein Weg dieses Falls braucht ein Fahrzeug', i >= 0, 'Vorschlag ' + 'ABC'[i]);
+  const i = await T.wegMitWagen(); T.pruefe('Ein Weg dieses Falls braucht ein Fahrzeug', i >= 0, 'Vorschlag ' + 'ABC'[i]);
   await T.tu('opt:' + i); const V = await T.js((i) => { const o = opts()[i]; return { f: o.x.f[0], fp: o.x.fp, n: o.n, fassung: AN.nr }; }, i);
   await T.tu('nehmen'); T.pruefe('Vor dem Ja: sechs Prüfungen stehen im Fenster', await T.js(() => ['Zeiten', 'Qualifikation', 'Weg', 'Fahrzeug und Plätze', 'Material', 'Unterkunft'].every(t => document.getElementById('fenster').innerText.includes(t))));
   T.pruefe('Vor dem Ja: Wer antworten muss und bis wann', await T.hat('#fenster', 'Wer antworten muss') && (await T.hat('#fenster', 'Antwort nötig bis') || await T.hat('#fenster', 'Antwort sofort nötig'))); await T.bild('vorschlag-mit-pruefung');
