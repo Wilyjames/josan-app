@@ -40455,8 +40455,8 @@
       "master"
      ],
      "gesteId": "chat.dispoAlsGelesen",
-     "geste": "src/modules/chat/components/DispoChatFaeden.jsx:353",
-     "schirm": "src/modules/chat/components/DispoChatFaeden.jsx:351",
+     "geste": "src/modules/chat/components/DispoChatFaeden.jsx:354",
+     "schirm": "src/modules/chat/components/DispoChatFaeden.jsx:352",
      "rechtZeile": "src/modules/chat/logic.js:421",
      "ausloeser": {
       "art": "ereignis"
@@ -40488,8 +40488,8 @@
       "master"
      ],
      "gesteId": "chat.dispoSenden",
-     "geste": "src/modules/chat/components/DispoChatFaeden.jsx:363",
-     "schirm": "src/modules/chat/components/DispoChatFaeden.jsx:279",
+     "geste": "src/modules/chat/components/DispoChatFaeden.jsx:364",
+     "schirm": "src/modules/chat/components/DispoChatFaeden.jsx:280",
      "rechtZeile": "src/modules/chat/logic.js:421",
      "ausloeser": {
       "art": "klick"
@@ -40544,7 +40544,7 @@
       "master"
      ],
      "gesteId": "chat.abteilungAntworten",
-     "geste": "src/modules/chat/components/DispoChatFaeden.jsx:363",
+     "geste": "src/modules/chat/components/DispoChatFaeden.jsx:364",
      "schirm": "src/modules/chat/components/DispoPosteingang.jsx:80",
      "rechtZeile": "src/modules/chat/logic.js:724",
      "ausloeser": {
