@@ -61,6 +61,8 @@ const KLASSEN_ERLAUBT = ["referenz", "betrieb", "gemischt", "system"];
  *  une classe tardive d une table absente de cette liste rougit, une ligne de cette liste qui ne correspond plus aussi.
  *  · historiques (déjà classées ainsi avant ce jour, relevé du dépôt du 29.11) : */
 const SPAETER_KLASSIERT = Object.freeze({
+  // · 26.12 (Z4, « Wer ist da? ») : créées par 20261226011500, posée au test et en production sans classe ; classées par une migration NEUVE
+  verfuegbarkeit_woche: "20261226011600_verfuegbarkeit_woche_klasse_1226.sql", verfuegbarkeit_woche_geprueft: "20261226011600_verfuegbarkeit_woche_klasse_1226.sql",
   // · 24.12 (SRV2) : cinq tables posées le 20.12 sans classe ; classées par une migration NEUVE
   zwilling_entscheidung_phasen: "20261224004200_fuenf_tabellen_mit_klasse_1224.sql",
   zwilling_entscheidung_operationen: "20261224004200_fuenf_tabellen_mit_klasse_1224.sql",
