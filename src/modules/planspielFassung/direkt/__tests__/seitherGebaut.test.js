@@ -1,6 +1,7 @@
 // « Noch nicht gebaut » in der Werkstatt : nur, was wirklich fehlt (SMART-3, 26.12.). Ausgeführt : die echte Lesung des Zwillings, die Form der Häuser.
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { schirmName } from '../gesten/tabelle.js'
 import { SEITHER_GEBAUT, SEITHER_ORT, seitherGebaut, seitherOrt } from '../seitherGebaut.js'
 import fiche from '../../../planspiel1215/lesen/fiche.gen.json'
 
@@ -16,6 +17,7 @@ describe('planspielFassung · direkt · seitherGebaut', () => {
     expect(offen).toEqual([])
   })
   it('jedes gebaute Teil hat seinen Ort, der Ort ist eine Ansicht der App', () => {
+    for (const [id, o] of Object.entries(SEITHER_ORT)) expect(schirmName(o.view), id).not.toBe('Bildschirm der App')   // die Stadt nennt den Bildschirm beim Namen
     expect(Object.keys(SEITHER_ORT).sort()).toEqual(Object.keys(SEITHER_GEBAUT).sort()); const app = readFileSync('src/legacy/App.jsx', 'utf8')
     for (const [id, o] of Object.entries(SEITHER_ORT)) expect(app.includes(`view==="${o.view}"`) || app.includes(`"${o.view}"`), id).toBe(true)
     expect(seitherOrt('haus:element:zeit.quer', () => true)).toMatchObject({ view: 'zwilling_regler' }); expect(seitherOrt('haus:element:zeit.quer', () => false)).toBeNull(); expect(seitherOrt('gibt.es.nicht', () => true)).toBeNull()
