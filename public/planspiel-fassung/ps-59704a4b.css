@@ -3586,7 +3586,7 @@ button.do-ding{cursor:pointer}.do-posten .weg{opacity:.7}
 .do-lage{display:grid;gap:var(--a1,4px);font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-lage b{color:var(--txt,#eef4f9);font-weight:600}.do-gut{display:flex;align-items:center;gap:var(--a2,8px)}.do-gut .ico{flex:none;color:var(--mint,#61ebc5)}
 .do-best{font-size:14px;line-height:20px;color:var(--txt,#eef4f9)}
 /* Was die App nachreicht, tritt an seinen Platz: ohne Antwort kein leerer Abstand */
-[data-re]{display:contents}.do-loes:has(.loes.fertig) .do-best{display:none}
+[data-re]{display:contents}.do-loes:has(.loes.fertig) :is(.do-best,.vs-noch){display:none}
 #seite #dossier .do-aus{margin-top:var(--a2,8px)}
 .do-leer{font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}
 .do-wily button{display:flex;align-items:center;gap:var(--a3,12px);width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:var(--r2,12px);background:#ffffff0a;color:var(--txt2,#a9bccb);font:inherit;font-size:14px;line-height:20px;text-align:left;cursor:pointer}.do-wily b{color:var(--txt,#eef4f9)}
@@ -4086,6 +4086,11 @@ html.dos #fenster#fenster>.zwege{position:sticky;bottom:calc(-1*max(16px,env(saf
 html.dos #fenster .zf .zz small{white-space:normal}
 html.dos #fenster:has(>.zf) .fkopf h2{white-space:normal;text-wrap:balance}   /* was nicht passt, bricht um, es wird nie abgeschnitten */
 }
+/* ==== Das Schild „Vorschlag“ (vorschlag-schild.js): vor dem Ja, über jedem Vorschlag ==== */
+.vs-noch{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 12px;font-size:13px;line-height:18px;color:var(--txt2)}
+:is(#seite,#fenster) .vs-noch.vs-noch>b{flex:none;padding:3px 10px;border-radius:99px;background:#ecd391;color:#101d31;font-weight:650}
+#tafelR .zp-innen>.vs-noch{margin:var(--a4) var(--rand) 0}
+#seite .vor .vs-klein{color:var(--txt2)}
 /* ==== Die acht anderen Motoren (motoren-klar.js): dieselbe Form wie „Vom Ziel zum Plan“ (stil-zz9-zz-ziel.css). Nur, was dazukommt. ==== */
 #tafelR .zp.mk .mk-a{margin:10px 0 0;color:var(--txt);font-size:16.5px;line-height:24px;font-weight:500;overflow-wrap:anywhere}
 .mk .mvfall{margin:12px 0 0}
