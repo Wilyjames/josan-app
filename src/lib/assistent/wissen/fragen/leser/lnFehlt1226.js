@@ -39,7 +39,7 @@ function orte(x) {
 function anteil(x, L) {
   const zu = verborgen(x, "Umsatz"); if (zu) return zu; const { alle, meine } = karten(x), G = (x.q.wirtschaftBild.gesamt || {}).erloes; if (!(G > 0)) return L.leser(x);
   const p = (n) => `${String(Math.round((n / G) * 1000) / 10).replace(".", ",")} %`, wert = (k) => (k.erloes && k.erloes.betrag > 0 ? k.erloes.betrag : 0), l = alle.filter(wert).sort((a, b) => wert(b) - wert(a)), wer = x.f.baustelle || x.f.kunde, s = meine.reduce((n, k) => n + wert(k), 0), jahre = x.q.wirtschaftBild.jahre.join(", ");
-  return satz(wer ? `${wer}: ${p(s)} vom Umsatz, ${euro(s)} von ${euro(G)}.` : `${l[0].titel} hat den größten Anteil am Umsatz: ${p(wert(l[0]))}.`, l.map((k) => ({ text: `${k.titel}: ${p(wert(k))}, ${euro(wert(k))}`, ziel: { view: "rentab" } })), { ziel: { view: "rentab" }, max: 12, ...(jahre ? { grenze: `Gerechnet über ${jahre}.` } : {}) });
+  return satz(wer && !s ? `${wer}: noch kein Umsatz, also auch kein Anteil.` : wer ? `${wer}: ${p(s)} vom Umsatz, ${euro(s)} von ${euro(G)}.` : `${l[0].titel} hat den größten Anteil am Umsatz: ${p(wert(l[0]))}.`, l.map((k) => ({ text: `${k.titel}: ${p(wert(k))}, ${euro(wert(k))}`, ziel: { view: "rentab" } })), { ziel: { view: "rentab" }, max: 12, ...(jahre ? { grenze: `Gerechnet über ${jahre}.` } : {}) });
 }
 /** « Wie viel Geld haben wir noch nicht in Rechnung gestellt » : was offen ist, zeigt der Leser ; einen Betrag gibt es erst mit der Rechnung, das sagt die Antwort. */
 const betrag = (x, L) => { const a = L.leser(x); return a && a.kopf && a.gemessen !== false ? { ...a, grenze: `Den Betrag kennt die App erst, wenn die Rechnung geschrieben ist. ${a.grenze || ""}`.trim() } : a; };
