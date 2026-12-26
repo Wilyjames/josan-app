@@ -846,7 +846,7 @@
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/modules/zwillingRegler/q6/HebelRejeu.jsx:27",
+   "beleg": "src/modules/zwillingRegler/q6/HebelRejeu.jsx:29",
    "text_de": "hebelRejeu kann offene Vorschuss-Anträge messen (nur GF/Lohnbüro, Grund nur_traeger).",
    "marke": "Lohn — D-LOHN"
   },

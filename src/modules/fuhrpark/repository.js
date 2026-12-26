@@ -2099,7 +2099,7 @@ const schadenKv = {
   //  plus sans motif). Équipe : la porte serveur rejuge (fuhrpark_schaden_melden).
   // ============================================================
   async schadenMelden({ fahrzeugId, maId, maName, art, beschreibung, zeitpunkt = null, ort = null, spaetGrund = null,
-    fotoId = null, clientRequestId = null }) {
+    fotoId = null, clientRequestId = null, nachgeholt = false }) {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const fz = S.fahrzeuge.find((f) => f.id === fahrzeugId);
     if (!fz) throw new Error("Fahrzeug wählen");
@@ -2110,7 +2110,7 @@ const schadenKv = {
     if (f) throw new Error(f);
     const ruf = clean(clientRequestId) || null;
     const gleicherRuf = ruf && S.ereignisse.find((x) => x && x.clientRequestId === ruf);
-    if (gleicherRuf) return gleicherRuf;
+    if (gleicherRuf && !nachgeholt) return gleicherRuf;   // Z3 26.12 : `nachgeholt` = la Meldung était arrivée, sa réponse non : la cloche du Fuhrpark et la ligne du Verlauf n'étaient jamais parties
     const zp = zeitpunkt ? new Date(zeitpunkt).toISOString() : jetzt.toISOString();
     const datum = berlinTag(new Date(zp));
     let monatZu = null; if (schadenMonatZuWarnungAn()) { try { if (await abschlussRepository.istGeschlossen(datum.slice(0, 7))) monatZu = datum.slice(0, 7); } catch { monatZu = null; } } else await monatsWache(datum, "Schaden melden");   // NUIT 21.11 (n°179) : sous clé, le mois clos n'arrête plus la déclaration — il se DIT (écran, cloche, Verlauf) ; aucune écriture de paie
@@ -2118,10 +2118,10 @@ const schadenKv = {
       beschreibung: clean(beschreibung), kosten: null, fotoId: fotoId || null, ort: clean(ort) || null,
       spaetGrund: clean(spaetGrund) || null, panneStatus: "gemeldet", meldungVon: clean(maName) || null, meldungMaId: maId || null,
       clientRequestId: ruf, createdAt: jetzt.toISOString() };
-    const tuer = !DEMO && istTeamModus() ? await schadenTuerSenden({ ereignis: neu }) : null;
+    const tuer = gleicherRuf ? { gesendet: true, ereignis: gleicherRuf } : !DEMO && istTeamModus() ? await schadenTuerSenden({ ereignis: neu }) : null;
     const geschrieben = tuer && tuer.gesendet && tuer.ereignis ? tuer.ereignis : neu;
     if (!(tuer && tuer.gesendet)) await sSet(FUHRPARK_KEY, { ...S, ereignisse: [...S.ereignisse, neu] });
-    await spure({ aktion: "panne_gemeldet", ref: geschrieben.id, akteur: geschrieben.meldungVon || null,
+    await spure({ aktion: "panne_gemeldet", ref: geschrieben.id, akteur: geschrieben.meldungVon || null, ...(ruf ? { id: `fz-schaden-${ruf}`, ts: geschrieben.createdAt || undefined } : {}),
       vorher: null, nachher: geschrieben.panneStatus, dateien: geschrieben.fotoId ? [geschrieben.fotoId] : undefined,
       details: { fahrzeugId, kennzeichen: fz.kennzeichen, datum, zeitpunkt: zp, art, ort: geschrieben.ort,
         beschreibung: geschrieben.beschreibung, meldungVon: geschrieben.meldungVon, meldungMaId: geschrieben.meldungMaId,

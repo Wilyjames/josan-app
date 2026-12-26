@@ -45,7 +45,7 @@ export default function IstWarten({ monat, anzahl = 0, drole = "", wer = "", toa
       {offen.length > 0 && <p><b>{offen.length} {tt(offen.length === 1 ? "gemeldete Ist-Zeit wartet auf Freigabe" : "gemeldete Ist-Zeiten warten auf Freigabe")}</b>{". "}{tt("Bis dahin rechnet der Lohn ohne diese Zeiten.")}</p>}
       {laeuft && <p role="status">{tt("Wird geschrieben, bitte einen Moment warten.")}</p>}
       {fertig && !laeuft && <p className="km-fertig" role="status"><span>{fertig.text}</span><button type="button" className="btn-ghost sm" disabled={laeuft} onClick={zurueck}>{tt("Rückgängig")}</button></p>}
-      {offen.length > 0 && <ul className="km-liste">{offen.map((z) => <li key={z.id}><span className="km-ist">{zeile(z)}</span>{!kein && offen.length > 1 && <span className="km-tun"><button type="button" className="btn-ghost sm" disabled={laeuft} onClick={() => freigeben([z])}>{tt("Freigeben")}</button></span>}</li>)}</ul>}
+      {offen.length > 0 && <ul className="km-liste">{offen.map((z) => <li key={z.id}><span>{zeile(z)}</span>{!kein && offen.length > 1 && <span className="km-tun"><button type="button" className="btn-ghost sm" disabled={laeuft} onClick={() => freigeben([z])}>{tt("Freigeben")}</button></span>}</li>)}</ul>}
       {offen.length > 0 && !kein && <button type="button" className="btn sm km-alle" disabled={laeuft} onClick={() => freigeben(offen)}>{offen.length === 1 ? tt("Ist-Zeit freigeben") : `${tt("Alle")} ${offen.length} ${tt("Ist-Zeiten freigeben")}`}</button>}
       {offen.length > 0 && kein && <p className="km-neben">{tt(kein)}</p>}
     </div>

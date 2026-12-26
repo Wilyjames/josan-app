@@ -6898,6 +6898,7 @@
    "titre_de": "Plan an alle Eingeplanten senden",
    "appels": [
     "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136",
+    "src/modules/bestaetigung/zusagenUmzug1226.js:45",
     "src/modules/einsatzsteuerung/planSenden.js:914",
     "src/modules/einsatzsteuerung/planSenden.js:916",
     "src/modules/einsatzsteuerung/planSenden.js:928",
