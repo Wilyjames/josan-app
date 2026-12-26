@@ -27,7 +27,7 @@ const WEGE = [
   ["koo-f7 #inventur", alles(w("inventur"), w("wann|letzte\\p{L}*|nächste\\p{L}*|schon")), null],
   ["koo-f7 #lieferung", alles(w("bestellt|bestellung\\p{L}*|lieferung\\p{L}*"), w("wann"), w("komm\\p{L}*|da|ankunft|geliefert|an")), /schuh|jacke|weste|psa|hose|bus|auto|kunde|bei uns/u],
   ["koo-f7 #mahnung", alles(w("mahnung\\p{L}*|gemahnt|angemahnt"), w("schon|jemals|mal"), w("geschickt|verschickt|rausgeschickt|bekommen|gemahnt|angemahnt|schicken müssen")), /(?:^|\s)wem(?=\s)|lohn|abmahn/u],
-  [(s, o) => (ORT(s, o) ? "koo-f7 #projektleiter" : ""), alles(w("verantwortlich\\p{L}*|zuständig\\p{L}*"), w("von uns|bei uns|unser\\p{L}*"), w("wer")), /kunde|ansprech|mangel|maßnahme/u],
+  [(s, o) => (ORT(s, o) ? (w("projekt\\p{L}*").test(s) ? "koo-f7 #projektleiter" : "plan-f15 +#vonuns") : ""), alles(w("verantwortlich\\p{L}*|zuständig\\p{L}*"), w("von uns|bei uns|unser\\p{L}*"), w("wer")), /kunde|ansprech|mangel|maßnahme/u],
   // Berichte und Stunden
   [(s, o) => (o.drole === "einsatzleiter" || (["chefin", "master"].includes(o.drole) && ORT(s, o)) ? "dok-f9" : "koo-f22"), alles(w("tages ?berichte?|tagesbericht\\p{L}*"), w("fehl\\p{L}*|offen\\p{L}*|nicht|keinen?|aus ?steh\\p{L}*")), null],
   ["lohn-f4", alles(w("stunden|std|zeiten|ist ?zeiten|stundenzettel"), w("(?:noch )?(?:nicht|nich|ned|net|nix|keine?|alle|fehl\\p{L}*|jeder)"), w("ein ?getragen|ab ?gegeben|ein ?gereicht|gemeldet|erfasst|gestempelt|eintragen|abgeben|fehlen|fehlt")), /leistungsnach|kunde|rechnung|unterschr|überstund|satz|beleg|gegenüber|(?:^|\s)(?:ln|soll|meint|sagt|plan|ausgezahlt|konto)(?=\s)/u],
@@ -38,7 +38,7 @@ const WEGE = [
   [(s, o) => (PERSON(s, o) ? "" : HAUS_NAME.test(s) ? "unt-f20" : "unt-f7"), alles(w(HAUS), w(BISWANN), w("gemietet|mietvertrag|vertrag|haben|geht|läuft|endet|noch|reserviert|gebucht")), new RegExp(`${AUTO.source}|schläft|wohnt|fahr|bagger|gerät|weg(?= )|krank`, "u")],
   // Baustellen und Projekte, die zu Ende gehen
   ["nb-f17", alles(w("baustellen?|projekte?"), w("welche|wie viele|was"), w("abgeschlossen|fertig ?geworden|sind (?:schon |alle )?fertig|beendet")), /bald|bis |nächst|januar|februar|wird|werden|bericht|abrechnung|zettel|nachweis/u],
-  [(s, o) => (ORT(s, o) ? "" : "pro-f6"), alles(w("baustellen?|projekte?"), w("welche[rs]?|was|wie viele"), w("enden?|endet|fertig|auf ?hör\\p{L}*|hör\\p{L}* .*auf|läuft .*aus|laufen .*aus|aus ?laufen\\p{L}*|zu ende|abgeschlossen|vorbei")), /bericht|abrechnung|zettel|nachweis|vorgang|ruder|stunden|unterschr|schicht|feierabend|heute|uhr|leistungsnach|budget|soll|übrig|mar(?:ge|sche?)|gewinn|am ende (?!januar|februar|dezember|des)/u],
+  [(s, o) => (ORT(s, o) ? "" : w("baustellen?").test(s) ? "pro-f6 +#baustellen" : "pro-f6"), alles(w("baustellen?|projekte?"), w("welche[rs]?|was|wie viele"), w("enden?|endet|fertig|auf ?hör\\p{L}*|hör\\p{L}* .*auf|läuft .*aus|laufen .*aus|aus ?laufen\\p{L}*|zu ende|abgeschlossen|vorbei")), /bericht|abrechnung|zettel|nachweis|vorgang|ruder|stunden|unterschr|schicht|feierabend|heute|uhr|leistungsnach|budget|soll|übrig|mar(?:ge|sche?)|gewinn|am ende (?!januar|februar|dezember|des)/u],
   // Was kaputt ist
   ["mat-f8", alles(w("geräte?n?|material|werkzeuge?|lampen?|leuchten?"), w("kaputt\\p{L}*|defekte?\\p{L}*|alles hin|schon hin|beschädigt\\p{L}*|verloren")), new RegExp(`${AUTO.source}|vertrag|(?:^|\\s)(?:wen|lohn|zweite)(?=\\s)|(?:^|\\s)hab(?=\\s)`, "u")],
   // Wer nicht zahlt
@@ -133,7 +133,7 @@ export function alltagWeg(satz, o = {}) {
   const kor = roh.replace(/(?:^|\s)(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch)\s+(?:(?:äh|ähm|ach|quatsch|also)\s+)*(?:nein|nee|ne)\s+(?=(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch|\d{1,2}\.)(?=[\s,.]))/iu, " ").trim(); if (kor !== roh.trim()) return alltagWeg(kor, o);   // « morgen äh nee am Montag » : der zweite Tag gilt
   const s = normal(` ${roh.toLowerCase().replace(/(\p{L})-(?=\p{L})/gu, "$1 ").replace(/[.,;:!?"„“]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `).replace(/ (?:äh|ähm|ähem|also|denn|mal|halt|eigentlich|jetzt|jetz|eben|grad|gerade|so) /gu, " ").replace(/ (?:äh|ähm|denn|mal|noch|no) /gu, (x) => (/no/u.test(x) ? " noch " : " "));
   if (NICHT.test(s)) return ""; if (!istFrageForm(roh) && !fragtMitten(roh) && !/ (?:bis wann|ab wann|wann|wie lange?|was|wer|wem|wen|wo|welche[rnms]?|wie viele?) /u.test(s)) return "";
-  for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; let n = typeof id === "function" ? id(s, o) : id; if (o.drole === "teamleiter") n = { "koo-f1": "koo-f20", "pers-f1": "pers-f12" }[n] || n; if (n) return /[# ]/u.test(n) ? `⇢${n}` : `⇢${n} ${roh.trim()}`; }
+  for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; let n = typeof id === "function" ? id(s, o) : id; if (o.drole === "teamleiter") n = { "koo-f1": "koo-f20", "pers-f1": "pers-f12" }[n] || n; { const mit = /^(\S+) \+(#\S+)$/u.exec(n || ""); if (mit) return `⇢${mit[1]} ${roh.trim()} ${mit[2]}`; }   /* A4 26.12 : der Satz und seine Marke, für die genauere Antwort (daneben1225.js) */ if (n) return /[# ]/u.test(n) ? `⇢${n}` : `⇢${n} ${roh.trim()}`; }
   return "";
 }
 
