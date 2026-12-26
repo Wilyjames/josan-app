@@ -98,7 +98,7 @@ export function lektionenFuerLage(lehren, { baustellen = [], heute = berlinTag(n
   for (const x of aus) {
     delete x.nr; delete x.am;
     const k = slug(x.text), da = je.get(k);
-    if (!da) je.set(k, x); else { if (da.stand === x.stand) da.orte = einmal([...da.orte, ...x.orte]); da.bereiche = einmal([...(da.bereiche || [da.bereich]), x.bereich]); }   // `bereiche` : l'écran de l'autre domaine la montre aussi
+    if (!da) je.set(k, x); else { if (da.stand === x.stand) da.orte = einmal([...da.orte, ...x.orte]); da.bereiche = einmal([...(da.bereiche || [da.bereich]), x.bereich]); da.ids = einmal([...(da.ids || [da.id]), x.id]); }   // `bereiche` : l'écran de l'autre domaine la montre aussi
   }
   return [...je.values()].map((x) => (Array.isArray(erlaubt) ? { ...x, ziel: lehreOffenFuer(x, erlaubt) || { view: null, anker: null } } : x));
 }
