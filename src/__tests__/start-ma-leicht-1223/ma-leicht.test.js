@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { BUERO, APP_LADER, TEILE, NACH_APP, umschreiben, ladenUmschreiben, spaeterUmschreiben, schluessel, maLeichtPlugin, MA_LEICHT_AN } from "../../../scripts/lib/ma-leicht.mjs";
-import { bootPlan, chunkPlan } from "../../../scripts/lib/chunk-plan.mjs";
+import { bootPlan, chunkPlan, SCHIRME } from "../../../scripts/lib/chunk-plan.mjs";
 
 const RACINE = path.resolve(import.meta.dirname, "../../.."), lies = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
 const klein = (code, module = ["./b.jsx"], gross) => umschreiben(code, "/src/x/a.jsx", [{ module, gross }], "./tor.jsx");
@@ -44,12 +44,23 @@ describe("après l'app", () => {
     _nachAppVergessen(); expect(await nachApp(() => "ohne", 10)).toBe("ohne"); _nachAppVergessen();
     const f = nachApp(() => Promise.reject(new Error("weg")), 5); await expect(f).rejects.toThrow("weg");
   });
+  it("26.12 : l'assistant passe derrière le reste : d'avance après les autres groupes ; ouvert, après la première page du Mitarbeiter, tout de suite au bureau", async () => {
+    const N = await import("../../legacy/nachApp.js"), ruhe = (ms = 15) => new Promise((r) => setTimeout(r, ms)); N._nachAppVergessen(); const lauf = [];
+    expect(await N.nachMa(() => "bureau")).toBe("bureau"); N.maIst(() => true); const a = N.nachMa(() => { lauf.push("offen"); }), b = N.nachLetzt(() => { lauf.push("vorab"); });
+    await ruhe(); expect(lauf).toEqual([]); N.appDa(); await a; await ruhe(); expect(lauf).toEqual(["offen"]); N.letztDa(); await b; expect(lauf).toEqual(["offen", "vorab"]);
+    N._nachAppVergessen(); expect(await N.nachLetzt(() => "ohne", 10)).toBe("ohne"); N._nachAppVergessen();
+    const x = NACH_APP.find((e) => e.zuletzt), c = spaeterUmschreiben(lies(x.in), x.zuletzt, "./n.js", "nachLetzt"); expect(c).toContain(`__nachLetzt(() => import("${x.zuletzt[0]}"))`); expect(c).toContain("import { nachLetzt as __nachLetzt }");
+    expect(spaeterUmschreiben(lies("/src/legacy/App.jsx"), x.zuletzt, "./n.js", "nachMa")).toContain(`faul(()=>__nachMa(() => import("${x.zuletzt[0]}")))`);
+  });
+  it("26.12 : le délai suit la ligne : deux fois le temps déjà passé, jamais moins que SCHIRM_MS, jamais plus que SPAETESTENS_MS", async () => {
+    const { schirmFrist, SCHIRM_MS, SPAETESTENS_MS } = await import("../../legacy/nachApp.js"); expect([0, 2000, 20000, 900000].map(schirmFrist)).toEqual([SCHIRM_MS, SCHIRM_MS, 40000, SPAETESTENS_MS]);
+  });
   it("K7 25.12 : au bureau aussi l'écran d'abord : son texte écrit, plus de ligne grise, plus d'image de démarrage ; jamais plus que le délai", async () => {
     const { schirmDa, stehtBuero } = await import("../../legacy/nachApp.js"), W = { text: "x".repeat(200), skel: false, boot: false, main: true };
     const d = { querySelector: (q) => (q === "main.main" ? (W.main ? { textContent: W.text, querySelector: (s) => (s === ".skel" && W.skel ? {} : null) } : null) : /boot/.test(q) && W.boot ? {} : null) };
     expect(stehtBuero(d)).toBe(true); for (const x of [{ main: false }, { text: "kurz" }, { skel: true }, { boot: true }]) { const vor = { ...W }; Object.assign(W, x); expect(stehtBuero(d)).toBe(false); Object.assign(W, vor); }
     W.skel = true; let da = false; const p = schirmDa(d, 5000, 5, stehtBuero).then(() => { da = true; }); await new Promise((r) => setTimeout(r, 40)); expect(da).toBe(false); W.skel = false; await p; expect(da).toBe(true);
-    W.skel = true; await schirmDa(d, 20, 5, stehtBuero); expect(lies("/src/legacy/bueroTor.jsx")).toContain("schirmDa(undefined, undefined, undefined, ma ? undefined : stehtBuero).then(appDa)");
+    W.skel = true; await schirmDa(d, 20, 5, stehtBuero); expect(lies("/src/legacy/bueroTor.jsx")).toContain("schirmDa(undefined, undefined, undefined, ma ? undefined : stehtBuero).then(proche).then(alles)");
   });
 });
 
@@ -111,9 +122,14 @@ describe("③ un vrai build, AN", () => {
       expect([...fs.readFileSync(path.join(A, f), "utf8").matchAll(/from\s*["'`]\.\/(geteilt-(?:app-spaet|beginn|buero|spaet|spaet-frage|mz)|faul-ville)-/g)].map((m) => m[1]), n).toEqual([]);
     }
   });
+  const ECRANS = [...new Set(SCHIRME.map((s) => "schirm-" + s.split("/")[3]))];   // un morceau par écran du menu (chunk-plan.mjs)
+  it("26.12.2026 (A5) : l'assistant ne tire aucun morceau d'écran du bureau, même par un autre", () => {
+    const A = path.join(dist, "assets"), alle = fs.readdirSync(A), zieht = (f, s = new Set()) => { if (s.has(f)) return s; s.add(f); for (const m of fs.readFileSync(path.join(A, f), "utf8").matchAll(/(?:from|import)\s*["'`]\.\/([\w-]+\.js)["'`]/g)) if (alle.includes(m[1])) zieht(m[1], s); return s; };
+    const h = [...zieht(alle.find((x) => /^geteilt-frage-[\w-]{8}\.js$/.test(x)))]; expect(h.length).toBeGreaterThan(5); expect(h.filter((f) => /^(schirm-|geteilt-(schirme|buero|spaet|mz|app-spaet|beginn)-)/.test(f))).toEqual([]);
+  });
   it("26.12.2026 (A5) : les écrans du bureau qui partagent les lectures du catalogue ne tirent pas l'assistant (2,1 Mo gz, bureau 181 → 222 s à 400 kbit/s)", () => {
     const A = path.join(dist, "assets"), alle = fs.readdirSync(A), liste = JSON.parse(fs.readFileSync(path.join(dist, "sw.js"), "utf8").match(/MA_VORRAT ?= ?(\[[^;]*?\])/)[1]);
-    for (const n of ["geteilt-lesen", "geteilt-spaet", "KraftstoffLeitstand", "UnterkunftBereich", "ProjekteBereich", "ScheineEnde", "LohnBereich", "LnManagementView", "FahrgemeinschaftBereich", "VerwaltungBereich", "FuhrparkBereich", "faul-klein"]) {
+    for (const n of ["geteilt-lesen", "geteilt-spaet", "KraftstoffLeitstand", "ScheineEnde", "geteilt-schirm-ma", "geteilt-schirm-ma-zwei", "geteilt-schirme", "geteilt-schirm-lauf", "geteilt-schirm-frage", ...ECRANS, "faul-klein"]) {
       const f = alle.find((x) => new RegExp(`^${n}-[\\w-]{8}\\.js$`).test(x)); expect(f, n).toBeTruthy();
       expect([...fs.readFileSync(path.join(A, f), "utf8").matchAll(/from\s*["'`]\.\/(geteilt-(?:frage|fragen|spaet-frage))-/g)].map((m) => m[1]), n).toEqual([]);
       if (n === "geteilt-lesen") expect(liste).toContain("/assets/" + f);   // « Frag Wily » sans réseau

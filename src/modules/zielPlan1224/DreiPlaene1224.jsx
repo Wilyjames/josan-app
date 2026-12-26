@@ -18,7 +18,7 @@ import { plusTage, isoWoche } from "../v2/kern/index.js";
 
 const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 import { ZP_CSS, namenAus, nachweisText, unterschiedZeilen } from "./dreiPlaeneSicht.js";
-import "./dreiPlaene1224.css";
+import "./dreiPlaene1224.css"; import VorschlagMarke from "../gemeinsam/VorschlagMarke1226.jsx";
 import { offeneZiele, wochenFehlen, zielAusOffen, TAGE_VORAUS } from "./offeneZiele.js"; import { uhrVon } from "./uhr.js";
 import { auftragAus, wocheBild, ZP_TUER } from "./uebernehmen.js"; import { useLehrenVorschlag } from "../erfahrung/lehrenVorschlag1224.js"; import { usePlanErfahrung } from "./planErfahrung1225.js";
 
@@ -29,9 +29,9 @@ const planBild = (p) => (p ? JSON.stringify([p.art, p.tage.map((t) => [t.tag, t.
 function Plan({ p, anders, namen, gewaehlt, onWahl }) {
   const eigene = p.tage.flatMap((t) => (t.besetzt ? t.personen.filter((x) => !x.extern) : [])), alleOffen = eigene.length > 0 && eigene.every((x) => x.nachweis !== "gueltig");   // alle offen : das sagt schon die Zeile « Nachweise », nicht noch einmal je Person
   return (
-    <article className="zp-plan" data-plan={p.buchstabe} data-art={p.art} data-gewaehlt={gewaehlt ? "" : undefined} aria-label={`${tt("Plan")} ${p.buchstabe}: ${tt(p.titel)}`}>
+    <article className="zp-plan" data-plan={p.buchstabe} data-art={p.art} data-gewaehlt={gewaehlt ? "" : undefined} data-vorschlag="" aria-label={`${tt("Plan")} ${p.buchstabe}: ${tt(p.titel)}`}>
       <header><span className="zp-buchstabe" aria-hidden="true">{p.buchstabe}</span><span className="zp-titel"><b>{tt(p.titel)}</b><small>{tt(p.bevorzugt)}</small></span></header>
-      <p className="zp-zahl"><b data-plan-stunden="">{p.stunden}</b>{tt("besetzt")} · {p.schichten} {tt("von")} {p.schichtenGefragt} {tt("Schichten mit ganzem Team")}</p>
+      <p className="zp-zahl"><b data-plan-stunden="">{p.stunden}</b>{tt("möglich")} · {p.schichten} {tt("von")} {p.schichtenGefragt} {tt("Schichten mit ganzem Team")}</p>
       {anders ? <p className="zp-anders" data-unterschied="">{tt(anders)}</p> : null}
       <dl className="zp-zeilen">
         <div><dt>{tt("Personen")}</dt><dd>{p.personen} {tt("eigene")}{p.externPosten ? ` · ${p.externPosten} ${tt("Posten extern")}` : ""}</dd></div>
@@ -263,6 +263,7 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
               {k && k.dossier && k.dossier.satz ? <p className="zp-da" data-dossier="">{tt(k.dossier.satz)}</p> : null}
               {k && k.schonDa ? <p className="zp-da" data-schon-da="">{tt(k.schonDa.satz)} <button type="button" className="v2e-link" data-zusaetzlich="" onClick={() => zielSetzen((z) => ({ ...z, zusaetzlich: !k.schonDa.zusaetzlich }))}>{tt(k.schonDa.zusaetzlich ? "Personen, die schon da sind, mitzählen" : `Stattdessen ${k.personenJeSchicht} zusätzliche einplanen`)}</button></p> : null}
               {k && k.gelernt && k.gelernt.length ? <div className="zp-gelernt" data-gelernt-zeilen="">{k.gelernt.map((g) => <p key={g.feld} data-gelernt-zeile={g.feld}>{tt(g.text)}</p>)}</div> : null}
+              {plaene.length ? <VorschlagMarke /> : null}
               {plaene.length || !r.fertig ? (
                 <div className="zp-drei" data-plaene={plaene.length}>
                   {plaene.map((p, i) => <Plan key={p.buchstabe} p={p} anders={unterschiede[i]} namen={namen} gewaehlt={wahl === p.buchstabe} onWahl={(b) => setWahl((w) => (w === b ? null : b))} />)}

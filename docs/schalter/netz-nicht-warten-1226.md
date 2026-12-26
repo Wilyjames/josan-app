@@ -1,0 +1,55 @@
+# netz:nicht_warten_1226 — un geste n'attend pas le réseau, et rien ne se perd en le fermant (Z3, 26.12.2026)
+
+**Clé** : `read_from["netz:nicht_warten_1226"] = "an"` — **livrée AUS** (absente). Client seulement ; aucune migration.
+**Empfehlung: an.**
+
+**Retour / Rückweg** : « aus » ou absente → l'attente d'hier (30 secondes).
+
+## Mesuré au banc (`scripts/netz-1226`, téléphone 390)
+
+- Tunnel, « Abweichung » meldée, app fermée après 4 secondes : **la saisie disparaissait**. Le geste relit d'abord sa liste ; cette lecture restait 30 secondes sans réponse, et rien n'était encore gardé.
+- La même fois, la cloche à la Qualitätsstelle se perdait aussi.
+- Réponse lente : le dialogue restait ouvert et figé jusqu'à 30 secondes.
+
+## Clé AN
+
+- La lecture d'un geste attend 2,5 secondes, puis prend la copie datée du téléphone, comme hors ligne. La date part avec l'écriture : si un collègue a écrit entre-temps, le serveur refuse, l'app relit et rejoue. Sa ligne reste.
+- L'écran est rendu après 3 secondes ; l'envoi continue derrière et l'écran dit « Noch nicht gesendet ».
+- Une cloche est gardée sur le téléphone avant de partir, et oubliée quand le serveur l'a. Rejouée, elle redemande qui doit l'entendre : une Panne dite sans réseau ne sonnait que chez une personne sur deux.
+- Dans un tunnel, le mois clos se juge comme sans réseau : la copie datée de l'appareil, et le mois en cours (il ne ferme qu'après sa fin) est ouvert. Avant, une Panne était refusée après 30 secondes, « Monatsabschluss nicht gelesen », et le texte écrit était perdu. Un mois passé sans copie reste fermé.
+
+- La personne ferme l'app pendant une réponse lente : au moment où l'app passe en arrière-plan, la suite du geste (cloche, ligne du Verlauf) se dépose sur l'appareil. Avant, la demande arrivait et personne n'était prévenu.
+
+## Sans la clé, corrigé tout de suite
+
+- Une réponse après 30 secondes ne dit plus « Nicht gespeichert » alors que la saisie est arrivée ou attend dans la file.
+- « Meine Meldungen » ne dit plus « Gesendet am … » tant que la demande est encore sur le téléphone.
+- Une ligne du Verlauf gardée dans le tunnel repart dès que la saisie est passée, et non à la prochaine ouverture.
+- Le dialogue « Abweichung melden » n'attend plus le rechargement de la liste pour se fermer.
+
+## Ajouté le 26.12. au matin, sous la même clé
+
+- « Nicht durchgeführt » (et toute porte du plan) : la relecture du plan avant l'écriture ne coûte plus 4 s muettes ; si la personne ferme l'app, le constat est déjà déposé.
+- Schicht-Tausch, Vorschuss : le bouton « Wird gesendet … » ne reste plus figé 30 s quand le geste lit d'abord autre chose.
+- Sans réseau, un doute de version ne dit plus « Abgelehnt … zwischenzeitlich geändert » : la saisie attend, sa cloche et sa ligne du Verlauf aussi.
+- Tagesbericht tapé sans réseau, app fermée : il part à la prochaine ouverture de l'app, sans qu'on rouvre ce jour. Si le jour a changé au serveur, rien n'est écrasé : l'éditeur propose la saisie.
+
+- Une photo ou un PDF (Beleg, AU, LN, Chat, Schaden …) est gardé sur l'appareil AVANT de partir. Au bout de 5 s sans réponse, l'écran continue et la pièce part toute seule. Avant : 30 s figées, et l'app fermée pendant ce temps, photo et texte étaient perdus.
+
+- Schaden, PSA-Unterschrift, Rückgabe et les autres gestes « liste d'attente » : la ligne est sur l'appareil AVANT l'envoi, l'écran dit « wartet » au bout de 3 s, et un essai repart de temps en temps même si le téléphone croit être en ligne.
+- Un Schaden arrivé dont la réponse s'est perdue : la cloche du Fuhrpark et la ligne du Verlauf partent quand même au nouvel essai, une seule fois.
+- Une ligne du Verlauf ne retient plus la suite du geste au-delà de 3 s.
+- Wochenplan (aussi la colonne Material) : une case tapée dans un tunnel, app fermée, est gardée avec sa base et fusionnée à la réouverture.
+- Tankgeld anfragen : le contrôle des adresses tient le bouton 2,5 s au plus ; sans réponse, la demande part avec « Adresse ungeprüft » (comme pour une source en panne). Avant : 30 s figées, et l'app fermée pendant ce temps, la demande était perdue.
+- Problem melden : une seule cloche par personne, même si l'envoi est repris depuis l'appareil (avant : deux ou trois).
+- Bautagebuch : la journée écrite est sur l'appareil AVANT l'envoi ; sans réponse au bout de 2,5 s, la feuille dit « wartet » et un essai repart toutes les 30 s. Avant : 30 s « Wird gespeichert … », et l'app fermée pendant ce temps, tout était perdu.
+- Matériel dans le Wochenplan : le Material-Manager qui ferme l'app dans un tunnel garde sa case (avant : la garde des droits refusait le dépôt sur son propre appareil). Le serveur contrôle l'envoi comme avant, aucun droit ne change.
+- Retour de matériel (« Zurückbringen ») : gardé sur l'appareil avec sa ligne de Verlauf et sa cloche AVANT l'envoi ; au bout de 2,5 s, l'écran dit « Nicht gesendet — liegt nur auf diesem Gerät » et l'envoi continue. Avant : 30 s figées, puis tout perdu si l'app était fermée, ou un retour arrivé sans trace au Verlauf.
+- Wochenplan : la saisie gardée ne se pose pas une deuxième fois quand l'envoi était en fait arrivé (mesuré : la position de matériel y était deux fois).
+- Le réseau revient : la cloche gardée part tout de suite (avant : une pause de 30 à 60 s la retenait).
+
+## Ce que la clé ne change pas
+
+Sans copie datée sur le téléphone, ou après un refus pour collision : l'attente d'avant (on n'écrit jamais une liste vide par-dessus).
+
+Bancs : `src/lib/__tests__/schon-angekommen-1226.test.js`, `src/modules/material/__tests__/rueckgabe-zuerst-gelegt-1226.test.js`, `src/modules/bautagebuch/__tests__/zuerst-gelegt-1226.test.js`, `src/data/__tests__/letzter-atem-material-1226.test.js`, `src/modules/notifications/__tests__/vorab-ohne-pause-1226.test.js`, `src/lib/__tests__/warteliste-nicht-warten-1226.test.js`, `src/lib/__tests__/plan-letzter-atem-1226.test.js`, `src/lib/__tests__/datei-nicht-warten-1226.test.js`, `src/modules/tagesbericht/__tests__/entwurf-senden-1226.test.js`, `src/lib/__tests__/netz-nicht-warten-1226.test.js`, `src/modules/notifications/__tests__/vorab-depot-1226.test.js`.

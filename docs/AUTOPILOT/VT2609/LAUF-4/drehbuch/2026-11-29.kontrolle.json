@@ -40324,8 +40324,9 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fuhrpark › Papierkorb › Wiederherstellen",
-     "anker": "fuhrpark-papierkorb-wiederherstellen"
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-papierkorb-wiederherstellen",
+     "ort": "Kfz-Kosten › Papierkorb › Wiederherstellen"
     }
    ],
    "kontrollen": [
@@ -40351,15 +40352,15 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Fuhrpark › Papierkorb › Wiederherstellen"
+    "spielbar": true
    },
    "text": "Fuhrpark tente fuhrparkPapierkorb.wiederherstellen sans motif : refus (une police, une ligne de Kfz-Kosten, une pièce ou une voiture supprimée revient du Papierkorb du Fuhrpark, avec auteur et motif)",
    "rezept": {
+    "schirm": "fzkosten",
     "anker": [
      "fuhrpark-papierkorb-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/Papierkorb1224.jsx:41 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkPapierkorb.wiederherstellen : ansicht « fuhrpark », chemin « Fuhrpark › Papierkorb › Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/Papierkorb1224.jsx:41 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkPapierkorb.wiederherstellen : ansicht « fzkosten », chemin « Kfz-Kosten › Papierkorb › Wiederherstellen »"
    }
   },
   {
@@ -40397,8 +40398,9 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fuhrpark › Papierkorb › Wiederherstellen",
-     "anker": "fuhrpark-papierkorb-wiederherstellen"
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-papierkorb-wiederherstellen",
+     "ort": "Kfz-Kosten › Papierkorb › Wiederherstellen"
     },
     {
      "profil": "master",
@@ -40497,15 +40499,15 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Fuhrpark › Papierkorb › Wiederherstellen"
+    "spielbar": true
    },
    "text": "Fuhrpark : une police, une ligne de Kfz-Kosten, une pièce ou une voiture supprimée revient du Papierkorb du Fuhrpark, avec auteur et motif (fuhrparkPapierkorb.wiederherstellen), passage du geste",
    "rezept": {
+    "schirm": "fzkosten",
     "anker": [
      "fuhrpark-papierkorb-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/Papierkorb1224.jsx:41 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkPapierkorb.wiederherstellen : ansicht « fuhrpark », chemin « Fuhrpark › Papierkorb › Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/Papierkorb1224.jsx:41 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkPapierkorb.wiederherstellen : ansicht « fzkosten », chemin « Kfz-Kosten › Papierkorb › Wiederherstellen »"
    },
    "nach": [
     "2026-11-29|fuhrpark|ohne-grund|fuhrparkPapierkorb.wiederherstellen#kontrolle"
@@ -40517,12 +40519,12 @@
    }
   },
   {
-   "id": "2026-11-29|statistiker|falscher-akteur|fuhrparkPapierkorb.wiederherstellen#kontrolle",
+   "id": "2026-11-29|kraftstoff|falscher-akteur|fuhrparkPapierkorb.wiederherstellen#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T21:15",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkPapierkorb.wiederherstellen (src/modules/fuhrpark/papierkorb1224.js:91)",
@@ -40532,8 +40534,8 @@
     "id": "{id de la Kostenposition « LAUF 4 Kosten » du 2026-11-29, au Papierkorb}",
     "art": "kosten",
     "grund": "LAUF 4, essai : suppression à tort",
-    "akteur": "Statistik",
-    "rolle": "statistiker",
+    "akteur": "Kraftstoff",
+    "rolle": "kraftstoff",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -40546,14 +40548,15 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fuhrpark“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
-     "schirm": "Fuhrpark › Papierkorb › Wiederherstellen",
-     "anker": "fuhrpark-papierkorb-wiederherstellen"
+     "profil": "kraftstoff",
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-papierkorb-wiederherstellen",
+     "ort": "Kfz-Kosten › Papierkorb › Wiederherstellen"
     }
    ],
    "kontrollen": [
@@ -40567,9 +40570,9 @@
      "zeile": "src/modules/fuhrpark/papierkorb1224.js:135",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fuhrpark“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "fuhrpark"
     }
    ],
@@ -40581,15 +40584,15 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Fuhrpark › Papierkorb › Wiederherstellen"
+    "spielbar": true
    },
-   "text": "Statistik (sans le droit) tente fuhrparkPapierkorb.wiederherstellen : refus, l'action est absente de son écran",
+   "text": "Kraftstoff (sans le droit) tente fuhrparkPapierkorb.wiederherstellen : refus, l'action est visible et refusée",
    "rezept": {
+    "schirm": "fzkosten",
     "anker": [
      "fuhrpark-papierkorb-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/Papierkorb1224.jsx:41 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkPapierkorb.wiederherstellen : ansicht « fuhrpark », chemin « Fuhrpark › Papierkorb › Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/Papierkorb1224.jsx:41 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkPapierkorb.wiederherstellen : ansicht « fzkosten », chemin « Kfz-Kosten › Papierkorb › Wiederherstellen »"
    },
    "nach": [
     "2026-11-29|fuhrpark|passage|fuhrparkPapierkorb.wiederherstellen#kontrolle"
@@ -40597,7 +40600,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "kraftstoff"
      }
     }
    }
@@ -40644,13 +40647,15 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fuhrpark › Papierkorb › Wiederherstellen",
-     "anker": "fuhrpark-papierkorb-wiederherstellen"
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-papierkorb-wiederherstellen",
+     "ort": "Kfz-Kosten › Papierkorb › Wiederherstellen"
     },
     {
      "profil": "gf",
-     "schirm": "Fuhrpark › Papierkorb › Wiederherstellen",
-     "anker": "fuhrpark-papierkorb-wiederherstellen"
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-papierkorb-wiederherstellen",
+     "ort": "Kfz-Kosten › Papierkorb › Wiederherstellen"
     }
    ],
    "kontrollen": [
@@ -40683,15 +40688,15 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Fuhrpark › Papierkorb › Wiederherstellen"
+    "spielbar": true
    },
    "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit fuhrparkPapierkorb.wiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
+    "schirm": "fzkosten",
     "anker": [
      "fuhrpark-papierkorb-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/Papierkorb1224.jsx:41 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkPapierkorb.wiederherstellen : ansicht « fuhrpark », chemin « Fuhrpark › Papierkorb › Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/Papierkorb1224.jsx:41 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkPapierkorb.wiederherstellen : ansicht « fzkosten », chemin « Kfz-Kosten › Papierkorb › Wiederherstellen »"
    },
    "nach": [
     "2026-11-29|fuhrpark|passage|fuhrparkPapierkorb.wiederherstellen#kontrolle"

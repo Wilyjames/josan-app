@@ -52,6 +52,15 @@ export const DELTAS_1218 = Object.freeze([
         zeile: Object.freeze({ ablauf_id: "d4_verwaltung_einsatz_freigabe", ablauf_name: "Einsatz-Freigabe für Urlaub entscheiden", nr: 2, titel: "Einsatz-Freigabe-Entscheidung zurücknehmen", profil: "einsatzleiter", auch: Object.freeze(["chefin", "master"]), frist_werktage: null }) }),
     ]),
   }),
+  // LOTS-RESTES 26.12.2026 : « Übernehmen » über « Plan senden » (JUMEAU-2, bestaetigung/zusagenUmzug1226.js), lu en D6 : un Ablauf et un pas de plus.
+  Object.freeze({
+    migration: "20261226010800_jumeau_katalog_zusagen_nachziehen_1226",
+    renvois: Object.freeze([]),
+    weg: Object.freeze([]),
+    zeilen: Object.freeze([]),
+    dazu: Object.freeze([Object.freeze({ ablaufGanz: true,
+      zeile: Object.freeze({ ablauf_id: "d6_bestaetigung_zusagen_nachziehen", ablauf_name: "Zusagen nach einem Platzwechsel im Plan übernehmen", nr: 1, titel: "Zusagen auf den neuen Platz übernehmen", profil: "einsatzleiter", auch: Object.freeze(["chefin", "master"]), frist_werktage: null }) })]),
+  }),
   // S5 + SRV2 24.12.2026 : l'assistant s'appelle Wily. Des noms seulement [champ, posé hier, dans le code] ; aucun pas de plus, aucun de moins.
   Object.freeze({
     migration: "20261224007200_wily_name_1224",

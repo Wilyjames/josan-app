@@ -1,5 +1,5 @@
 // MA-3, 26.12.2026 : was gesagt ist, steht ganz auf der Karte (voll1224/ganzeSache1226.js). Nach Ursache ; die Sätze sind frei erfunden.
-import { describe, it, expect } from "vitest"; import { ganzeSache } from "../../modules/assistent/voll1224/ganzeSache1226.js"; import { maFrageNeu } from "../../lib/assistent/maFrageNeu1226.js"; import { tlAuftrag } from "../../modules/assistent/voll1224/tlAuftrag1225.js"; import { gefahrHoeren } from "../../modules/assistent/voll1224/gefahrLage1226.js"; import { teileOrdre } from "../../modules/assistent/korrektur1224.js";
+import { describe, it, expect } from "vitest"; import { ganzeSache } from "../../modules/assistent/voll1224/ganzeSache1226.js"; import { maFrageNeu } from "../../lib/assistent/maFrageNeu1226.js"; import { tlAuftrag } from "../../modules/assistent/voll1224/tlAuftrag1225.js"; import { gefahrHoeren } from "../../modules/assistent/voll1224/gefahrLage1226.js"; import { maErinnern } from "../../modules/assistent/voll1224/maErinnern1226.js"; import { feierabendWann } from "../../modules/assistent/voll1224/maFrage1225.js"; import { gehoertRichten } from "../../lib/assistent/gehoert1225.js"; import { teileOrdre } from "../../modules/assistent/korrektur1224.js";
 const namen = ["Bruno Probst-Probe", "Enno Sandmark", "Cleo Musterfeld", "Linus Tannreich"], jetzt = new Date("2026-12-24T08:00:00Z"), ma = (s) => ganzeSache(s, { namen, jetzt }), tl = (s) => ganzeSache(s, { drole: "teamleiter", namen, jetzt });
 describe("die ganze Sache", () => {
   it.each([
@@ -28,4 +28,39 @@ describe("die ganze Sache", () => {
   it.each([["hat der Kollege eigentlich einen gültigen Führerschein", "fremdnachweis"], ["bis wann ist die Strecke gesperrt", "sperrzeit"], ["krieg ich Kilometergeld wenn ich mit dem eigenen Auto komme", "fahrtkosten"], ["habe ich einen gültigen Schein", null], ["Tankgeld bitte, ich hab getankt", null]])("was die App nicht führt : %s", (s, k) => expect(maFrageNeu(s)).toBe(k));
   it.each([["der Fuhrpark soll mir mal sagen wo der Kombi steht", "Frag den Fuhrpark: Wo steht der Kombi?"], ["kann mir einer vom Lager verraten wie viele Lampen noch da sind", "Frag die Materialwirtschaft: Wie viele Lampen sind noch da?"], ["Das Personalbüro soll mir sagen wann der Vertrag kommt", "Frag die Verwaltung: Wann kommt der Vertrag?"]])("Frag die Stelle : %s", (s, soll) => expect(tlAuftrag(s, { jetzt, namen, orte: ["Musterstadt"], kunden: [] })).toBe(soll));
   it("das Büro erzählt, was war : kein Alarm ; wer draußen ist, bekommt ihn", () => { const s = "In Musterstadt stand heute einer ohne Weste im Gleis"; expect(gefahrHoeren(s, { rolle: "qm" })).toBeNull(); expect(gefahrHoeren(s, { rolle: null })).toBeTruthy(); });
+  it.each([
+    ["Auf der Liste von gestern steht Bruno drauf, der war aber nicht da", "Schreib der Disposition: Auf der Liste von gestern steht Bruno drauf, der war aber nicht da"], ["Linus ist nicht gekommen, Telefon aus, wir warten seit sechs", "Schreib der Disposition: Linus ist nicht gekommen, Telefon aus, wir warten seit sechs"],
+    ["im zimmer klo verstopft und licht geht nicht, wer macht das", "In der Unterkunft gibt es ein Problem: Klo verstopft und licht geht nicht"], ["mein Bruder hat am dritten Mai Hochzeit, da brauch ich den Tag frei", "Ich möchte Urlaub am 03.05.2027"],
+    ["wann muss ich nach den Feiertagen wieder ran", "Wo arbeite ich nächste Woche?"], ["hab ich im März mal ein Wochenende frei", "Wann habe ich im März frei?"],
+  ])("Mitarbeiter, ganz : %s", (s, soll) => expect(ma(s)).toBe(soll));
+  it("wer krank klingt, wird gefragt ; wer eine Mitfahrt sucht oder tauschen will, bekommt Knöpfe", () => {
+    expect(ma("mich hats voll erwischt, morgen wird das nichts").chips[0].frage).toBe("Ich bin ab 25.12.2026 krank"); expect(ma("mein Wagen ist kaputt, kann mich am Montag jemand mitnehmen").chips[0].frage).toMatch(/^Schreib der Disposition: Ich brauche am 28\.12\.2026 eine Mitfahrt/u);
+    expect(ma("hat Enno am Samstag Schicht oder kann der für mich").chips[0].frage).toBe("Schreib Enno Sandmark: Kannst du am 26.12.2026 meine Schicht übernehmen?"); expect(ma("der Polier muss los und der Zettel ist noch nicht unterschrieben").chips[0].frage).toBe("Öffne meinen Leistungsnachweis");
+  });
+  it.each([
+    ["mach mir bitte den Wochenbericht fertig", "Schreib den Wochenbericht"], ["die Aufgabe mit dem Zaun ist erledigt", "Markier die Aufgabe „Zaun“ als erledigt"], ["wen hab ich am achtundzwanzigsten noch frei", "Wer ist am 28.12.2026 frei?"],
+    ["In Testdorf fehlen mir am Neujahr zwei Posten und ein Sakra", "Lege den Bedarf für Testdorf an: 2 Posten am 01.01.2027. Dann lege den Bedarf für Testdorf an: 1 Sakra am 01.01.2027"], ["Arvid braucht das Zimmer erst ab Neujahr", "Arvid braucht das Zimmer erst ab 01.01.2027"],
+  ])("Teamleiter, ganz : %s", (s, soll) => expect(tl(s)).toBe(soll));
+  it.each(["Die Aufgabe „Schlüssel zählen“ ist erledigt", "Der Bericht ist da und sagt mir nichts"])("Teamleiter, unverändert : %s", (s) => expect(tl(s)).toBeNull());
+  it("zwei Leute wollen zugleich frei : eine Frage, nie ein Storno", () => { const r = tl("Bruno Urlaub wollen aber gleiche Woche Enno auch weg geht das"); expect(r.kopf).toBe("Zwei Leute möchten zur gleichen Zeit frei haben."); expect(JSON.stringify(r)).not.toMatch(/storn/iu); });
+  it("« wenn Feierabend ist » : das Ende der Schicht aus dem Plan ; die zweite Uhrzeit gilt", () => {
+    expect(maErinnern("erinner mich wenn Feierabend ist an die Fotos", { jetzt, ende: "heute um 15:00 Uhr" })).toBe("Erinnere mich am 24.12.2026 um 15:00 Uhr: Fotos"); expect(maErinnern("erinner mich wenn Feierabend ist an die Fotos", { jetzt })).toBeNull();
+    expect(maErinnern("kannst du mich um fünf wecken, nein, halb sechs reicht", { jetzt })).toBe("Erinnere mich am 25.12.2026 um 05:30 Uhr: Aufstehen");
+    expect(feierabendWann({ ma: { name: "Enno Sandmark", maId: "m1", weeks: [] } }, jetzt)).toBeNull();
+  });
+  it.each([["Muss ich das Bautagebuch auch schreiben wenn nichts war", "buchpflicht"], ["hat die Cleo überhaupt den Lehrgang", "fremdnachweis"]])("ehrliche Antwort : %s", (s, k) => expect(maFrageNeu(s)).toBe(k));
+  it.each([
+    ["ich war am Montag bis 17 Uhr da und nicht bis 15 Uhr", "Melde meine Ist-Zeiten am 21.12.2026 bis 17:00 Uhr"], ["gestern bis halb sechs gearbeitet nicht bis vier, das stimmt nicht", "Melde meine Ist-Zeiten gestern bis 17:30 Uhr"], ["Trag bitte nach dass wir heute drei Stunden gewartet haben", "Schreib ins Bautagebuch: Wir haben heute drei Stunden gewartet"],
+    ["Cleo ist noch nicht erschienen und ans Telefon geht keiner", "Schreib der Disposition: Cleo ist noch nicht erschienen und ans Telefon geht keiner"], ["der Kunde will jetzt den Leistungsnachweis unterschreiben", "Öffne meinen Leistungsnachweis"], ["Jacke zu eng, brauch XXL", "Ich brauche eine Jacke in Größe XXL"],
+    ["hab einen neuen Schein gemacht, wohin damit", "Lade meinen Nachweis hoch"], ["gibt es morgen Frost in Testdorf", "Wie wird das Wetter morgen in Testdorf?"], ["sag dem Bruno dass seine Lampe im Bus liegt", "Schreib Bruno Probst-Probe: Deine Lampe liegt im Bus"],
+  ])("Mitarbeiter, die Sache stimmt : %s", (s, soll) => expect(ma(s)).toBe(soll));
+  it.each(["Setz den Bestand von Stiefel Größe 44 auf 12", "Cleo braucht eine Hose und Handschuhe", "Schreib der Disposition: Bruno ist nicht da, Handy aus", "ich lieg flach"])("Mitarbeiter, bleibt : %s", (s) => expect(ma(s)).toBeNull());
+  it("eine Frage zum Kunden ist keine Arbeitszeit ; ein Tausch nennt beide Tage", () => { expect(ma("der Bauleiter möchte dass wir bis fünf bleiben, darf ich da zusagen").chips[0].frage).toMatch(/^Schreib der Disposition: /u); expect(ma("kann Enno Samstag für mich, ich mach dafür seinen Sonntag").chips[0].frage).toBe("Schreib Enno Sandmark: Kannst du am 26.12.2026 meine Schicht übernehmen? Dafür arbeite ich am 27.12.2026 für dich."); });
+  it.each([
+    ["wir brauchen für Testdorf am 5. Januar drei Posten", "Lege den Bedarf für Testdorf an: 3 Posten am 05.01.2027"], ["mach mir einen Bericht über die Woche", "Schreib den Wochenbericht"], ["schreib allen die morgen arbeiten Helm nicht vergessen", "Schreib allen, die morgen arbeiten: Helm nicht vergessen"], ["fehlen noch Leistungsnachweise vom November", "Welche Leistungsnachweise fehlen im November?"],
+    ["Hab ich die Stunden schon alle freigegeben", "Welche Stunden sind noch nicht freigegeben?"], ["Bruno und Linus bitte nicht mehr zusammen einteilen", "Weise der Einsatzleitung eine Aufgabe zu: Bruno und Linus bitte nicht mehr zusammen einteilen, bis 24.12.2026"], ["wer hat am Montag noch nichts zu tun", "Wer ist am 28.12.2026 frei?"],
+  ])("Teamleiter, die Sache stimmt : %s", (s, soll) => expect(tl(s)).toBe(soll));
+  it("ohne Namen fragt Wily, wen", () => expect(tl("nimm den Neuen am Montag aus der Schicht raus").kopf).toBe("Wen meinst du?"));
+  it("Tankstelle : steht nicht in der App", () => expect(maFrageNeu("wo gibt es hier eine Tankstelle für die Tankkarte")).toBe("tankstelle"));
+  it.each([["erinner mi morgen um achte", /erinner mich morgen um acht/u], ["der Linus is net uffgedaucht", /aufgetaucht/u], ["de lampn san hi", /kaputt/u]])("Dialekt : %s", (s, r) => expect(gehoertRichten(s, { namen: [], draussen: true })).toMatch(r));
 });

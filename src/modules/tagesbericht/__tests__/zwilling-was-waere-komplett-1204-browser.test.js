@@ -107,7 +107,7 @@ describe("ZWILLING · Was wäre komplett — Chromium, 390/1280 × clair/sombre 
         if (art === "ausfall") soll(m.text.includes("vom Netz verfolgt"), "« vom Netz verfolgt »");
         if (art === "mehr") soll(m.text.includes("Plan zeichnen (Sicherungsplan) — blockiert") && m.text.includes("wartet auf einen blockierten Schritt"), "« Sicherungsplan blockiert, Schritt wartet »");
         if (art === "kombi") soll(/passiert und .* fehlt/.test(m.text), "« passiert und … fehlt »");
-        if (dauer === "gemessen" && art === "mehr") soll(m.text.includes("wie gemessen (Median, ab 5 Fällen)"), "« wie gemessen »");
+        if (dauer === "gemessen" && art === "mehr") soll(m.text.includes("wie gemessen (Median)"), "« wie gemessen »");
         if (dauer === "frist") soll(m.text.includes("jeder Schritt so lange wie seine Frist"), "« so lange wie seine Frist »");
       }
       expect(await page.evaluate(() => window.__rufe.filter((n) => n === "netz_zwilling_verlauf").length)).toBe(1);

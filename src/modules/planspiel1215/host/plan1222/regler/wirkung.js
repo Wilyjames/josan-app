@@ -16,7 +16,7 @@ import * as netz from "../../../gesten/netzSteuerung.js";
 import { sollQuellen } from "../../gestenBruecke.js";
 import { sollJeGliederVoll, anteileAusHistorie } from "../../../../zwillingRegler/leitstand/kette.js";
 import { tor, leitstandPorten } from "../../../../zwillingRegler/leitstand/laden.js";
-import { EINSTELLUNG_ELEMENTE } from "../../../../zwillingRegler/leitstand/simulator.js";
+import { EINSTELLUNG_ELEMENTE, REJEU_MAX } from "../../../../zwillingRegler/leitstand/simulator.js";
 import { reglerPorten } from "../../../../zwillingRegler/etape7/stand.js";
 import { wirkungGemessen } from "../../../../zwillingRegler/q6/wirkung.js";
 import { globalSetzen, leererEntwurf } from "../../../../tagesbericht/netzSteuerung.js";
@@ -41,6 +41,12 @@ export const WIRKUNG_PORTEN = Object.freeze({
   rejeu: (element, wert) => leitstandPorten().hebelRejeu(element, wert, TAGE),
   ziel: (modell) => reglerPorten().ziel(modell),
 });
+
+/**
+ *  26.12.2026 : ce que zwilling_frist_wirkung (20261222170000) accepte, Frist par Frist ; tout le reste y répond 400 (« Ungültige Angabe »).
+ *  « vorschuss_2t » n'y est pas : elle ne se rejoue que par zwilling_hebel_rejeu (20261213640600). On borne AVANT de demander.
+ */
+const MIT_STUNDEN = Object.freeze(["plan_bestaetigt", "ln_3t", "abwesenheit_tag", "ruecklauf_2t", "blockiert_2t", "beleg_48h", "nk_5t"]);
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
@@ -116,7 +122,11 @@ async function frist(r, wert, { quellen, P }) {
   }
   if (f.art !== "objektiv" || !EINSTELLUNG_ELEMENTE.includes(f.element)) return nichts(n && (n.glieder.length || n.bed.length) ? "Der Zwilling hat dafür noch keine Messung aus den letzten vier Wochen." : "Diese Frist hängt an keiner Stunde der Kette.");
   const ort = f.portee === "projekt" ? f.ref : null;
-  let a = await P.fristWirkung({ element: f.element, wert: w, baustelle: ort });
+  const max = REJEU_MAX[f.element], mitStunden = MIT_STUNDEN.includes(f.element);
+  if (!Number.isFinite(w) || w < 0) return nichts("Dieser Wert ist keine Frist.");
+  if (max != null && w > max) return nichts(`Nachrechnen geht hier nur bis ${dauerText(max, f.einheit)}.`);
+  if (!mitStunden && ort) return nichts("Für eine einzelne Baustelle lässt sich diese Frist nicht nachrechnen.");
+  let a = mitStunden ? await P.fristWirkung({ element: f.element, wert: w, baustelle: ort }) : null;
   if ((!a || a.fehler) && !ort) a = await P.rejeu(f.element, w);   // sans la lecture des heures : les cas seuls
   if (!a || a.fehler || a.gemessen === false) return nichts("Die letzten vier Wochen sind gerade nicht lesbar.");
   if (!(a.heute && a.heute.anzahl > 0)) return nichts(ort ? "Auf dieser Baustelle gab es in den letzten vier Wochen keinen solchen Fall." : "In den letzten vier Wochen gab es keinen solchen Fall.");

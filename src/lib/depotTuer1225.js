@@ -12,7 +12,7 @@
 //  Toutes les méthodes de ces dépôts rendent une promesse (banc : src/__tests__/depot-tuer-1225/).
 // ============================================================
 import { nachApp, schirmDa } from "../legacy/nachApp.js";
-import { ladeMitNachladen } from "./ladeWache.js";
+import { ladeMitNachladen } from "./ladeWache.js"; import { lageKommt } from "./nachDerLage.js"; import { vorladenZiel } from "./maSchlank.js";
 
 /** Après l'app, le temps que son premier écran soit peint. */
 export const PAUSE_MS = 700, SPAETESTENS_MS = 3000;
@@ -26,10 +26,16 @@ export function depotsVorladen() {
   nachApp(() => (imMa() ? schirmDa() : null)).then(inRuhe).then(() => Promise.all([...alle].map((t) => t.laden().catch(() => {})))).catch(() => {});
 }
 
+/** 26.12.2026 (A5) : au bureau, sur la Lage, les dépôts que ses chiffres lisent et le code qu'elle demande avant eux (geteilt-lage*, chunk-plan.mjs LAGE_SOFORT) partent dès que le noyau tourne, sans attendre
+ *  ses premières lectures. L'import() est ici et non dans bueroTor.jsx : ce qu'un module du démarrage demande entre dans le noyau. */
+const fuerDieLage = () => { try { return typeof document !== "undefined" && lageKommt() && vorladenZiel() !== "ma"; } catch { return false; } };
+let lageCode = false;
+const frueh = (tuer) => { if (!fuerDieLage()) return; tuer.laden().catch(() => {}); if (!lageCode) { lageCode = true; import("./bedarfsprognose.js").catch(() => {}); } };
+
 /** Une porte rend le vrai dépôt à qui veut s'y brancher (le pont des Abläufe, pont.js) : `await depot[DEPOT_ECHT]()`. Un dépôt sans porte n'a pas ce champ. */
 export const DEPOT_ECHT = Symbol.for("josan.depot.echt");
 
-export function depotTuer(lade) {
+export function depotTuer(lade, sofort = false) {
   let da = null, unterwegs = null;
   const laden = () => {
     if (da) return Promise.resolve(da);
@@ -52,6 +58,6 @@ export function depotTuer(lade) {
       });
     },
   };
-  alle.add(tuer); depotsVorladen();
+  alle.add(tuer); depotsVorladen(); if (sofort) frueh(tuer);
   return tuer;
 }

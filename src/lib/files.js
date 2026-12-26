@@ -3,7 +3,7 @@ import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js
 import * as Speicher from "./storage.js";   // F27 : `sGetStand` s'il existe (a/l-storage-1111), sans dépendre de l'ordre des wagons
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
 import { leseFehlerFuer } from "./leseFehler.js";   // F27 : la lecture tombée, déjà notée par sGet
-import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js"; import { schalterAn } from "../data/backendFlag.js"; import { dateiAusgeben, ausgabeBlob as dateiAusgabeBlob } from "./dateiAusgabe.js";   // 01c (13.11) : interrupteur arbeitsunfall:unfall_ohne_fileindex (dateiIndexieren)
+import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js"; import { schalterAn } from "../data/backendFlag.js"; import { schalterWertGemerkt } from "./schalterKarte.js"; import { dateiAusgeben, ausgabeBlob as dateiAusgabeBlob } from "./dateiAusgabe.js";   // 01c (13.11) : interrupteur arbeitsunfall:unfall_ohne_fileindex (dateiIndexieren)
 
 export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});dateiAusgeben({blob:b,name:fn}).catch(()=>{});}   // MOBIL-B (30.11.2026) : la porte de sortie commune (lib/dateiAusgabe.js) — même Blob, même nom ; au bureau le lien `download` d'hier, synchrone ; au téléphone le partage
 // ---------- Dateien (Fotos, AU, Lohnabrechnungen) ----------
@@ -42,7 +42,7 @@ export async function saveFile(id,f,{einmal=false,nurIn=null,streng=false}={}){
   if(!id||!f||!f.data)throw new Error("Datei ist leer");
   const roh={...f};delete roh.sha256;
   const sha256=await sha256VonDatenUrl(roh.data);
-  if(dateiOhneNetz()){await dateiWartet(id,sha256?{...roh,sha256}:roh);await dateiIndexieren(id);return id;} await sSet("file:"+id,sha256?{...roh,sha256}:roh);   // L-REFUS-7 · ba04-6 : HORS LIGNE, le binaire attend dans la file IndexedDB (même id, rejoué au retour du réseau) — fin du fichier
+  if(dateiOhneNetz()){await dateiWartet(id,sha256?{...roh,sha256}:roh);await dateiIndexieren(id);return id;} const depot=await dateiMitDepot(id,sha256?{...roh,sha256}:roh,streng);if(depot)return depot; await sSet("file:"+id,sha256?{...roh,sha256}:roh);   // L-REFUS-7 · ba04-6 : HORS LIGNE, le binaire attend dans la file IndexedDB (même id, rejoué au retour du réseau) — fin du fichier
   // window.storage masque historiquement certaines erreurs réseau. Ne jamais
   // créer ensuite une pièce jointe dont le binaire n'a pas été enregistré.
   const kopf=await sKopf("file:"+id),gespeichert=kopf?(kopf.da?kopf:null):await sGet("file:"+id,null);   // W2 P09 (26.10.2026) : le serveur confirme une valeur NON NULLE sous cette clef (quelques octets) au lieu de rendre le binaire entier (jusqu'à 3,4 Mo) ; sans ce reçu (démo, poste seul, hôte ancien, lecture tombée), relecture entière comme avant
@@ -108,7 +108,7 @@ export async function dateiAblegen(id,f,{suchen=true,nurIn=null,streng=false}={}
   if(alt&&jetzt-alt.at<DEPOT_FRIST_MS)return alt.lauf;
   const eintrag={id,at:jetzt,lauf:null};
   eintrag.lauf=(async()=>{
-    const da=suchen?await vorhandeneMitSha(sha,f,nurIn):null;
+    const da=suchen?await ohneLangesWarten(vorhandeneMitSha(sha,f,nurIn)):null;
     if(da){eintrag.id=da;return da;}
     await saveFile(id,f,{streng});return id;
   })();
@@ -443,7 +443,7 @@ export function dateiWarteschlangeNachholen() {
     const l = await lager(); if (!l) return []; let fremd = false;
     for (const id of (await l.keys().catch(() => [])) || []) {
       if (dateiOhneNetz()) break;
-      const e = await l.get(id).catch(() => null);
+      const e = unterwegs.has(String(id)) ? { verweigert: true } : await l.get(id).catch(() => null); if (e && e.verweigert === true) continue;   // Z3 26.12 : cet envoi court déjà (dateiMitDepot)
       if (!e || !e.wert) { await l.del(id).catch(() => {}); continue; }
       if (e.konto && e.konto !== kontoDerDatei()) { fremd = fremd || !e.verweigert; continue; } if (e.verweigert) continue;   // MA-3 24.12 : la pièce d'un autre compte (téléphone partagé, ou personne connecté) attend le sien — HOTFIX 07.12.2026 (M2) : refusée définitivement — gardée sur l'appareil, plus renvoyée en boucle
       try {
@@ -486,7 +486,7 @@ export async function dateiNachNetzausfallWarten(id, f) {
   const roh = { ...f }; delete roh.sha256;
   const sha256 = await sha256VonDatenUrl(roh.data);
   try { await dateiWartet(id, sha256 ? { ...roh, sha256 } : roh); } catch { return false; }
-  try { await dateiIndexieren(id); } catch { indexNachholenMerken([id]); }
+  if (nichtWarten()) indexNachholenMerken([id]); else try { await dateiIndexieren(id); } catch { indexNachholenMerken([id]); }
   nochmalSpaeter();
   return true;
 }
@@ -494,7 +494,7 @@ export async function dateiNachNetzausfallWarten(id, f) {
 let spaeterUhr = null;
 export function nochmalSpaeter(ms = 30000) {
   if (spaeterUhr) return;
-  spaeterUhr = setTimeout(async () => { spaeterUhr = null; await dateiWarteschlangeNachholen().catch(() => {}); if (await wartendeOhneRefus()) nochmalSpaeter(ms); }, ms);
+  spaeterUhr = setTimeout(async () => { spaeterUhr = null; await dateiWarteschlangeNachholen().catch(() => {}); if (nichtWarten()) dateiIndexNachholen(); if (await wartendeOhneRefus()) nochmalSpaeter(ms); }, ms);
 }
 async function wartendeOhneRefus() {
   try { const l = await lager(); if (!l) return false; for (const k of await l.keys()) { const e = await l.get(k); if (e && !e.verweigert) return true; } return false; } catch { return false; }
@@ -504,3 +504,43 @@ export const SERVER_PANNE_TEXT = "Der Server antwortet gerade nicht. Die Datei w
 function pannenSatz(e) { return istServerPanne(e) && !istNetzAusfall(e) ? Object.assign(new Error(SERVER_PANNE_TEXT), { status: e.status, code: e.code, cause: e }) : e; }
 /** MA-3 24.12.2026 — le compte à qui appartient une pièce en attente, lu comme la file des saisies le lit (storage.js). Sans compte connu : null. */
 function kontoDerDatei() { try { return typeof Speicher.kontoAktuell === "function" ? Speicher.kontoAktuell() || null : null; } catch { return null; } }
+// ============================================================
+//  26.12.2026 (Z3) — LA PHOTO EST SUR L'APPAREIL AVANT DE PARTIR (netz:nicht_warten_1226).
+//  Lu puis prouvé : dans un tunnel (« en ligne », mais rien ne passe), `saveFile` attendait 30 s la réponse du serveur AVANT de rien garder. Tous les
+//  écrans l'attendent avant d'écrire leur message, leur Beleg, leur Meldung : le bouton restait figé, et l'app fermée pendant ce temps, photo ET texte étaient perdus.
+//  Sous la clé : le binaire entre d'abord dans la file IndexedDB ci-dessus (même id), puis part. Il est arrivé : il quitte la file. Au bout de DATEI_FRIST_MS, ou dès que la
+//  personne quitte l'app, l'écran reprend la main ; l'envoi continue, et la file finit au besoin. Un vrai refus se dit comme avant.
+//  Sans place dans la file : le chemin d'avant. Banc : __tests__/datei-nicht-warten-1226.test.js
+// ============================================================
+const DATEI_FRIST_MS = 5000, unterwegs = new Set();
+function nichtWarten() { try { return schalterWertGemerkt("netz:nicht_warten_1226") === "an"; } catch { return false; } }
+const teamModus = () => { try { return !Speicher.DEMO && typeof Speicher.istTeamModus === "function" && Speicher.istTeamModus() === true; } catch { return false; } };
+/** Une recherche qui n'est qu'un confort (le même contenu est-il déjà là ?) ne retient pas une photo : sans réponse, on dépose. */
+async function ohneLangesWarten(lauf) {
+  if (!nichtWarten()) return lauf;
+  const frist = Speicher.gesteFrist(2500); lauf.catch(() => {});
+  try { return await Promise.race([lauf, frist.p.then(() => null)]); } finally { frist.aus(); }
+}
+const indexVergessen = (id) => { try { globalThis.localStorage?.setItem(INDEX_NACHHOLEN, JSON.stringify(nachholenLesen().filter((x) => x !== String(id)))); } catch { /* */ } };
+/** Rend l'id quand la pièce est arrivée, ou gardée et en route ; `null` : le chemin d'avant. `streng` : l'appelant veut savoir qu'elle attend (anhangOderOhneNetz). */
+async function dateiMitDepot(rohId, wert, streng) {
+  if (!nichtWarten() || !teamModus()) return null;
+  const id = String(rohId), l = await lager(); if (!l) return null;
+  unterwegs.add(id);
+  try { await dateiWartet(id, wert); } catch { unterwegs.delete(id); return null; }
+  indexNachholenMerken([id]);
+  const lauf = (async () => {
+    await sSet("file:" + id, wert);
+    const kopf = await sKopf("file:" + id), da = kopf ? kopf.da : !!((await sGet("file:" + id, null)) || {}).data;
+    if (!da) throw new Error("Datei konnte nicht gespeichert werden");
+    await l.del(id).catch(() => {});
+    if (await dateiIndexieren(id) !== null) indexVergessen(id);
+  })().finally(() => { unterwegs.delete(id); });
+  const frist = Speicher.gesteFrist(DATEI_FRIST_MS, { kurzMs: DATEI_FRIST_MS, stille: false });
+  const e = await Promise.race([lauf.then(() => null, (x) => x || new Error("Datei konnte nicht gespeichert werden")), frist.p.then(() => frist)]); frist.aus();
+  if (!e) return id;
+  if (e !== frist && !netzOderPanne(e)) { await l.del(id).catch(() => {}); indexVergessen(id); throw e; }
+  if (e === frist) lauf.catch(() => { nochmalSpaeter(); }); else nochmalSpaeter();   // un refus tardif : la file le reçoit à son tour, le marque et garde la pièce
+  if (streng) throw Object.assign(new Error("Failed to fetch"), { status: 408, frist: true });   // « kein Netz » : anhangOderOhneNetz dit « wartet »
+  return id;
+}

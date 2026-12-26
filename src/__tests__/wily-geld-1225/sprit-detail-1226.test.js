@@ -1,0 +1,9 @@
+// S2, 26.12.2026 (COORD, S5) — « 143 € … Musterstadt 143 €, Testdorf 20 € » : das Einzelne muss das Ganze ergeben, oder der Satz sagt, warum nicht. Erfundene Zahlen, heute ist der 16.12.2026.
+import { describe, expect, it } from "vitest"; import { frag, mit, text } from "../../lib/assistent/wissen/fragen/__tests__/hilfe-neu-1224.js"; import { quellen } from "../../lib/assistent/wissen/fragen/__tests__/welt-kraftstoff.js";
+const sagt = (aendern = (l) => l) => { const K = quellen().kraftstoff; return text(frag("chefin", "Was haben wir im Dezember für Sprit ausgegeben?", mit("kraftstoff", { ...K, anfragen: aendern(K.anfragen) }))); }, cent = (t) => Math.round(+t.replace(/\./g, "").replace(",", ".") * 100);
+const rechnung = (t) => { const [kopf, ...zeilen] = t.split("\n"), ganz = cent(/für ([\d.,]+) €/.exec(kopf)[1]), je = zeilen.filter((z) => /^[^:]+: [\d.,]+ € \(/.test(z)).map((z) => { const g = cent(/: ([\d.,]+) €/.exec(z)[1]), d = /davon ([\d.,]+) € schon/.exec(z); return g - (d ? cent(d[1]) : /schon bei/.test(z) ? g : 0); }); return [ganz, je.reduce((a, b) => a + b, 0)]; };
+describe("Sprit : das Ganze und das Einzelne", () => {
+  it("jede Anfrage an einer Baustelle", () => { const t = sagt(), [g, e] = rechnung(t); expect(e).toBe(g); expect(t).not.toContain("schon bei"); });
+  it("eine Anfrage an zwei Baustellen : die zweite Zeile sagt es", () => { const t = sagt((l) => l.map((a) => (a.id === "f4" ? { ...a, schichtInfo: { ...a.schichtInfo, baustelle: "Gleis Beispiel" } } : a))), [g, e] = rechnung(t); expect(t, t).toMatch(/schon bei \S+ \S+ mitgezählt/); expect(e, t).toBe(g); expect(t).toContain("Eine Anfrage über 25,00 € ist zwei Baustellen zugeordnet"); });
+  it("was noch nicht genehmigt ist, steht nicht dabei", () => { const t = sagt((l) => l.filter((a) => a.status === "eingereicht")); expect(t).toContain("Es ist keine Tankanfrage genehmigt"); expect(t).not.toMatch(/\d,\d\d €/); });
+});
