@@ -122,7 +122,8 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   // bouton caché ; elle retirait la Lohnbuchhaltung, le bouton restait
   // affiché. Le dépôt juge maintenant la même surcharge (repository.js) —
   // les deux étages disent enfin la même chose.
-  const darfSchliessen = rechteDienst.darf("abschluss", drole || "", schreibRechte);
+  const lf = useLeseFehler(ABSCHLUSS_KEY), ohneRecht = !!(lf && lf.abgelehnt);   // A4 26.12. : der Teamleiter liest den Stand nicht, die offenen Punkte des Monats schon ; er sieht sie wieder, wie am 22.12.
+  const darfSchliessen = !ohneRecht && rechteDienst.darf("abschluss", drole || "", schreibRechte);
 
   // TanStack Query plutôt qu'un useEffect + setState : c'est le mécanisme de
   // la maison pour lire, et il ne déclenche pas de rendu en cascade.
@@ -254,7 +255,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     setBusy(false);
   };
 
-  const lese = leseZustand([q]); const lf = useLeseFehler(ABSCHLUSS_KEY); if (lf && lf.abgelehnt) return <section className="sec"><div className="sec-b"><p className="hint" role="status" data-anker="abschluss.kein-recht">{tt("Ob der Monat offen oder geschlossen ist, weiß das Lohnbüro.")}</p></div></section>; if (lese.zustand === "fehler" || lf) return <section className="sec"><div className="sec-b"><LeseFehlerHinweis fehler className="hint" onErneut={() => Promise.all([quelleNeuLaden(ABSCHLUSS_KEY), lese.erneut()])} text={tt("Abschluss-Stand nicht lesbar — ob der Monat offen oder geschlossen ist, ist unbekannt.")} /></div></section>; if (laedt) return <section className="sec"><div className="sec-b"><div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}><div className="skel skel-z lang" /><div className="skel skel-z mittel" /></div></div></section>; // W1-j (17-M5): Lesefehler ist kein offener Monat, beim Laden Skelett statt nichts
+  const lese = leseZustand([q]); const satzOhneRecht = ohneRecht ? <p className="hint" role="status" data-anker="abschluss.kein-recht">{tt("Ob der Monat offen oder geschlossen ist, weiß das Lohnbüro.")}</p> : null; if (ohneRecht && !pruefung) return <section className="sec"><div className="sec-b">{satzOhneRecht}</div></section>; if (!ohneRecht && (lese.zustand === "fehler" || lf)) return <section className="sec"><div className="sec-b"><LeseFehlerHinweis fehler className="hint" onErneut={() => Promise.all([quelleNeuLaden(ABSCHLUSS_KEY), lese.erneut()])} text={tt("Abschluss-Stand nicht lesbar — ob der Monat offen oder geschlossen ist, ist unbekannt.")} /></div></section>; if (laedt && !ohneRecht) return <section className="sec"><div className="sec-b"><div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}><div className="skel skel-z lang" /><div className="skel skel-z mittel" /></div></div></section>; // W1-j (17-M5): Lesefehler ist kein offener Monat, beim Laden Skelett statt nichts
 
   return (
     <section className="sec">
@@ -262,7 +263,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
         <span className="sec-n">{secIkone(geschlossen ? "🔒" : "📋")}</span>
         <span className="sec-t">{tt("MONATSABSCHLUSS")} — {monatLabel}</span>
         <span className="grow" />
-        {geschlossen
+        {ohneRecht ? <span className="wchip">{tt("nur Lohnbüro")}</span> : geschlossen
           ? <span className="wchip" style={{ background: "var(--flaeche-tief)", color: "var(--st-ok)" }} data-anker="lohn-abschluss-zustand-geschlossen" data-id={monat}>
             ✓ {tt("geschlossen")}{ab.geschlossenVon ? " · " + ab.geschlossenVon : ""}</span>
           : pruefung && pruefung.bereit
@@ -274,7 +275,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             : <span className="wchip" style={{ background: "var(--flaeche-tief)", color: "var(--st-warn)" }} data-anker="lohn-abschluss-zustand-offen" data-id={monat}>
               {pruefung ? `${pruefung.offenGesamt} ${tt("offen")}` : tt("offen")}</span>}
       </div>
-      <div className="sec-b">
+      <div className="sec-b">{satzOhneRecht}
         {/* S99 (06.09) — LES AUTRES MOIS FERMÉS, NOMMÉS ICI ET NULLE PART
             AILLEURS. La ligne se lit dans LES DEUX états du panneau : sur un
             mois ouvert elle dit où sont les verrous, sur un mois clos elle dit
