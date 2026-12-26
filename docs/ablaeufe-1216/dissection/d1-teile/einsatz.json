@@ -326,7 +326,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:776",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:777",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -462,8 +462,8 @@
    "id": "einsatzsteuerung.vorschlagUebernehmen",
    "titre_de": "Planungsvorschlag übernehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:249",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:297"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:250",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:298"
    ],
    "ecrit": [
     {
@@ -490,7 +490,7 @@
    "id": "einsatzsteuerung.vorschlagZuruecknehmen",
    "titre_de": "Übernommenen Vorschlag zurücknehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:255"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:256"
    ],
    "ecrit": [
     {
@@ -517,7 +517,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:329"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:330"
    ],
    "ecrit": [
     {
@@ -535,7 +535,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -548,8 +548,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:356"
    ],
    "ecrit": [
     {
@@ -2163,7 +2163,7 @@
   {
    "appels": [
     "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:224",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:259"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:260"
    ],
    "raison": "« Nicht vorschlagen » / « Nicht so » : état React local (App.jsx:7008 useState), rien de persistant"
   },

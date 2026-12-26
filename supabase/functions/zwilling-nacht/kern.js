@@ -19,7 +19,7 @@ import { artikelStand, materialVerlauf } from "../../../src/modules/material/log
 import { suchLinks, suchFiche } from "../../../src/modules/unterkunft/entscheidung.js";
 
 export const NACHT_SERVER_SCHALTER = "zwilling:nacht_server_1224";
-export const FUNKTION_VERSION = "zwilling-nacht 2026-12-24.1";
+export const FUNKTION_VERSION = "zwilling-nacht 2026-12-26.1";
 /** Après ce temps de calcul, plus de panne neuve dans cet appel. Limite de la plateforme : 2 s de processeur, chargement et lecture compris. */
 export const SCHEIBE_MS = 700;
 const karteNorm = (k) => (k && typeof k === "object" && !Array.isArray(k) ? k : {});

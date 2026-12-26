@@ -6842,7 +6842,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.kastenAusSatzAnlegen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:329",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:330",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -6896,7 +6896,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.vorschlagUebernehmen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:249",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:250",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -6919,7 +6919,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.vorschlagZuruecknehmen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:255",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:256",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -7729,7 +7729,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.strategieWaehlen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:775",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:776",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/legacy/App.jsx:11346",
      "ausloeser": {
@@ -7791,7 +7791,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.relaisSchicken",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/legacy/App.jsx:11349",
      "ausloeser": {
@@ -7802,7 +7802,7 @@
        "art": "cloche",
        "typ": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354"
+       "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355"
       }
      ],
      "quelle": "D1"

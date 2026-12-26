@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-26T16:51:17.763Z",
+ "erzeugtAm": "2026-12-26T18:49:45.301Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -206592,6 +206592,7 @@
     "src/modules/einsatzsteuerung/logic.js:448"
    ],
    "parCeQuElleAppelle": [
+    "VON_OBEN.has",
     "abwesenheitAm",
     "abwesenheitInKraft",
     "funktionenVon",
@@ -206600,8 +206601,7 @@
     "maSuchen",
     "mitStandardFunktion",
     "nachtEndeAn",
-    "sch.get",
-    "schalterAn"
+    "regelAm"
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },

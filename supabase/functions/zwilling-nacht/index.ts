@@ -77,6 +77,7 @@ Deno.serve(async (req: Request) => {
       return data ? data.value : null;
     },
     tuer: async (keys: string[]) => { const { data, error } = await sb.rpc("kv_tabellen_lesen", { p_keys: keys }); return error ? null : data; },
+    werDa: (von: string, bis: string) => rpc("verfuegbarkeit_woche_lesen", { p_von: von, p_bis: bis }),   // « Wer ist da? », clé plan:verfuegbarkeit_woche_1226
     standardwerte: async () => {
       const { data, error } = await sb.from("standardwerte").select("schluessel,wert").eq("aktiv", true);
       if (error) throw new Error("standardwerte nicht lesbar: " + error.message);

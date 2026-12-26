@@ -21,6 +21,7 @@ export const LISTEN = [
   ["josan:durchfuehrung:folgen:warten:", () => import("../modules/durchfuehrung/folgenWarten1226.js")],   // Z3 26.12 : Note, Krankmeldung, Fahrer nach « Nicht durchgeführt »
   ["josan:antraege:checkin:warten:", () => import("../modules/antraege/checkinWarten1226.js")],   // Z3 26.12 : « Ich bin vor Ort », Telefon gleich danach aus
   ["josan:ma:anwesen:warten:", () => import("../modules/maDesign2/plan/anwesenWarten1226.js")],
+  ["josan:plan:wer-ist-da:warten:", () => import("../modules/verfuegbarkeit1226/tuer.js")],   // A4 26.12 : « Wer ist da? », ohne Netz gedrückt
   ["josan:arbeitsunfall:warten:", () => import("../modules/arbeitsunfall/repository.js")],
   // MA-2 (23.12) : le Bautagebuch n'était renvoyé que si sa Schicht était rouverte dans le Plan. Sa liste vide s'écrit « [] » : rien à charger.
   ["bautagebuch:ausstehend", () => (globalThis.localStorage?.getItem("bautagebuch:ausstehend") === "[]" ? null : import("../modules/bautagebuch/repository.js").then((m) => { m.wacheStarten(); return m; }))],

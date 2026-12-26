@@ -95,6 +95,7 @@
 import { isoDay, dayDate, isoWeek, isoJahr, revDate } from "./dates.js";   // T-01 (suite) : l'année ISO vient de la même autorité que le numéro
 import { geplanteSchicht, zeileUnvollstaendig } from "./woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "./weekEinsaetzeCache.js"; import { tagGeplant } from "./tagMarken.js"; import { statusWirkung } from "./lohn.js";
 import { clean, namensSchluessel } from "./format.js";
+import { werDaStand, wortAm } from "./verfuegbarkeit/wirksam1226.js"; import { mangelJeWoche } from "./verfuegbarkeit/mangel1226.js";
 import { funktionsCode, funktionsKuerzel, normFunktion } from "./funktionen.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "./planungsAssistent.js";
 import { vorschauHorizont } from "./vorschauAblauf.js";
@@ -396,8 +397,10 @@ export function bedarfsprognose({
           // ④ LA DISPONIBILITÉ. Une personne DÉJÀ au plan sur cette fonction
           //    est mobilisée : le plan est un fait plus fort qu'une déclaration
           //    absente. Pour les autres, le §8 commande.
+          const da = wortAm(ma, t.iso, verfAmTag(verf, maId, t.iso));   // plan:verfuegbarkeit_woche_1226 : le mot de l'Einsatzleitung ; null : rien de dit, comme hier
+          if (schonHier && da && da.wort === "nein") { merken(ausgenommen, AUSNAHME.NICHT_VERFUEGBAR); continue; }   // écrit au plan, mais pas là : ne couvre rien
           if (!schonHier) {
-            const v = verfAmTag(verf, maId, t.iso);
+            const v = da ? da.wort : verfAmTag(verf, maId, t.iso);
             if (v === "nein") { merken(ausgenommen, AUSNAHME.NICHT_VERFUEGBAR); continue; }
             if (v === null) {
               unsicher++; merken(unsicherListe, UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN); continue;
@@ -461,7 +464,7 @@ export function bedarfsprognose({
   // d'une capacité. On le dit plutôt que de laisser croire qu'il a été lu.
   if (verwaltungLesestand()) stand.medizin = verwaltungLesestand(); else if (maDokumente === UNGELESENE_LISTE) stand.medizin = "laedt"; else if (ungeprueft) stand.medizin = medizinLage();   // R8 (23.12.2026) : ce profil ne lit pas (ou pas encore) les Nachweise — « pas lu » n'est pas « manquant »
   stand.datencenterGelesen = Array.isArray(dokumente) ? true : false;
-  return { zeilen, stand, horizont };
+  return { zeilen, stand, horizont, ...(werDaStand() ? { mangel: mangelJeWoche({ zeilen, weeks, mitarbeiter, verf, maFunktionen, qualis }) } : {}) };   // plan:verfuegbarkeit_woche_1226 : le manque vrai, par semaine et par Funktion
 }
 
 /** Les projets qu'une KW touche, par leurs Baustellen — `gehoertZuProjekt` est
