@@ -1,0 +1,4 @@
+import path from 'node:path'; import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright'); import { oeffne, alsFn } from '/tmp/claude-0/s/982755148180/scratchpad/final/abnahme/lib.mjs';
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 } }); await oeffne(p, path.resolve(process.argv[2])); await p.waitForFunction(alsFn('window.FERTIG===1'), null, { timeout: 90000 }); await p.waitForTimeout(500); await p.evaluate(() => act('modus:2')); await p.waitForTimeout(2500);
+console.log(await p.evaluate(() => { const z = e => getComputedStyle(e).zIndex + '/' + getComputedStyle(e).position; const o = []; for (const e of document.querySelectorAll('#szene > *, #welt > *')) o.push((e.id || e.tagName + '.' + (e.className.baseVal ?? e.className)) + ' in ' + e.parentElement.id + ' ' + z(e) + ' n=' + e.childElementCount); return o.join('\n'); }));
+await b.close();

@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/982755148180/scratchpad; cd $S/wt-zug2; for i in "$@"; do TZ=Europe/Berlin npx vitest run --maxWorkers=1 $(cat $S/t33e-$i) > $S/t33er-$i.txt 2>&1; echo "FERTIG $i" >> $S/t33er-$i.txt; done

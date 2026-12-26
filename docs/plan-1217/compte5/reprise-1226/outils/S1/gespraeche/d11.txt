@@ -1,0 +1,40 @@
+einsatzleiter|Welche Baustellen haben wir nächste Woche? >> wie viele Leute brauchen wir da? >> und haben wir die?
+einsatzleiter|Nimm Arvid am Donnerstag raus >> warte, Falk >> [Ja, ausführen] >> wer kann dafür rein?
+einsatzleiter|Wo ist Sverre heute? >> ruf ihn mal an >> dann schreib ihm er soll sich melden
+einsatzleiter|Wer hat diese Woche die wenigsten Schichten? >> den kannst du am Freitag noch einplanen >> in Modellingen
+einsatzleiter|Verschieb den Beginn in Musterstadt am Montag um eine Stunde nach hinten >> zwei Stunden >> [Ja, ausführen]
+chefin|Was hat uns Pension Probe bis jetzt gekostet? >> und die anderen? >> welche lohnt sich nicht mehr?
+chefin|Wie läuft Projekt Übung Drei? >> wer ist der Kunde? >> haben die alles bezahlt?
+chefin|Wer hat heute etwas eingereicht? >> zeig mir das von Oda >> das passt, genehmigen
+chefin|Haben wir noch offene Aufgaben? >> welche ist die wichtigste? >> gib die an Enno
+teamleiter|Hat jeder seine Unterweisung? >> wer nicht? >> sag ihnen Bescheid
+teamleiter|Der Zug kam heute zwei Stunden später >> das war Übungstal >> schreib das auf
+teamleiter|Was brauche ich morgen an Material? >> ist das alles da? >> dann bestell den Rest
+lohn|Wie hoch ist der Vorschuss von Joris? >> wann wird der abgezogen? >> mach zwei Raten draus
+lohn|Was kostet uns Enno im Monat? >> und Arvid? >> wer ist teurer?
+lohn|Setz den Stundensatz von Cleo auf 15,50 >> ab dem ersten Januar >> ach nein, ab Februar
+verwaltung|Leg Tom Beispielmann als neuen Mitarbeiter an >> er fängt am 1. Februar an >> [Ja, ausführen]
+verwaltung|Welche Verträge laufen aus? >> bei wem? >> schreib es mir als Aufgabe auf
+verwaltung|Trag Mila für die nächsten drei Tage krank ein >> nein, vier >> [Ja, ausführen] >> doch nicht
+fuhrpark|Welche Schäden sind offen? >> bei welchem Auto? >> bring das morgen in die Werkstatt
+fuhrpark|Was hat Kombi 3 dieses Jahr gekostet? >> und Bus 6? >> welcher ist billiger?
+material|Gib Enno 4 Warnleuchten mit >> für Musterstadt >> ach, gib ihm lieber 6
+material|Was kommt diese Woche zurück? >> ist schon was davon da? >> buch die Warnleuchten zurück
+unterkunft|Wer zieht als nächstes aus? >> wann? >> dann ist das Bett frei für Gesa, buch das ab dem Tag
+unterkunft|Wie viele Betten sind frei? >> in welchem Haus? >> und nächste Woche?
+fahrgemeinschaft|Setz Ida am Montag bei Enno ins Auto >> und Jaro auch >> um halb sechs Abfahrt
+lnb|Wie viele Nachweise fehlen für Testdorf? >> seit wann? >> frag Joris wo die bleiben
+lnb|Lehn den Nachweis von Modellingen vom 21. Dezember ab >> weil die Unterschrift fehlt >> [Ja, ausführen]
+qm|Erfasse eine Abweichung: Absperrung umgefallen >> in Musterstadt >> Schwere hoch >> [Ja, ausführen]
+projektmanager|Welcher Auftrag gehört zu Übung Zwei? >> wie viele Stunden sind da drauf? >> und beim anderen?
+statistiker|Wie viele Schichten hatten wir letzte Woche? >> und davor? >> mehr oder weniger?
+kraftstoff|Was haben wir im Dezember für Sprit ausgegeben? >> für welche Autos? >> welches schluckt am meisten?
+master|Wer darf Löhne sehen? >> und wer darf sie ändern? >> nimm dem Statistiker das weg
+einsatzleiter|Schreib dem Team in Probeheim dass es morgen regnet >> und dem in Testdorf auch >> [Ja, ausführen]
+einsatzleiter|Erinner mich morgen an den Anruf bei Kunde Eins >> um neun >> nein, besser zehn
+chefin|Wie viel Urlaub hat Enno noch? >> reicht das für zwei Wochen? >> trag ihm die ab dem 11. Januar ein
+verwaltung|Hat Falk seinen SiPo-Schein noch? >> seit wann ist der abgelaufen? >> meld ihn zur Schulung an
+einsatzleiter|Wer kann nachts arbeiten? >> wer davon ist am Dienstag frei? >> nimm den ersten
+lohn|Ist der November schon abgeschlossen? >> was fehlt noch? >> mach das fertig
+chefin|Gibt es was Neues? >> und gestern? >> was davon ist dringend?
+fuhrpark|Wann muss Bus 6 zum TÜV? >> mach einen Termin zwei Wochen vorher >> [Ja, ausführen]

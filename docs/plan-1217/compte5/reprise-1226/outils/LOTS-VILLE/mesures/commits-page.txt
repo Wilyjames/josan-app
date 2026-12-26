@@ -1,0 +1,228 @@
+26.12. 11:41 · bba7a2ce63b1d247918d2edb37ebca68563ec657 · Merge branch 'c4/jumeau1-ruhe-1224' of https://github.com/Wilyjames/josan-app into c4/seite-kontrolle-pm-1224
+26.12. 11:15 · d66541736984a4607ab957c21280a9e08d873bef · Essai 93 : attend le prochain dessin au lieu de 60 ms
+26.12. 10:57 · dabaf029b334d23b4f1300fa2f189a91ce099752 · Page d'après : appuis plus rapides de JUMEAU-1
+26.12. 10:39 · e4a81cc77f7591d90e7ff1e62d52c5969c31bba0 · Vor dem Ja im Konjunktiv: Danach bliebe noch offen, ließen sich retten, wäre das Ziel erreicht
+26.12. 09:51 · 8c44f3ced676540eb35eb8a9c83178a3374184ab · Merge commit 'cf73875d47b' into c4/seite-kontrolle-pm-1224
+26.12. 09:50 · 32a3091141991fbae2c62c139ebd0ac7624bde51 · Page d'après : « Vorschlag » de JUMEAU-3 réuni
+26.12. 09:49 · 0836454cdc653a1497f2569b457a4da86f26fb03 · Essai 60 : le titre dit « könnte einspringen » tant que c'est un Vorschlag
+26.12. 08:48 · 481e90a2074b77c6558bc842340a3cfc91dc645d · Merge commit '587de23b528be238048dc9aceac5aadbbcab74fb' into c4/seite-kontrolle-pm-1224
+26.12. 08:48 · b5e6649aae3daaa7a80e9a530aee42fa0e64c88d · hat.js: läuft wirklich (stand in BEW, das schon abgearbeitet war) ; Probe 93 prüft es im Browser
+26.12. 08:30 · 6751fb075302a318fd479882649aace36068613c · Seite: JUMEAU-1 a478ca2779c vereint (Uhr in kurzen Schritten verglichen)
+26.12. 08:29 · 68efd7235e6233edfe6b28072d0fbc1cb571ceb5 · Probe 93: kein :has() an der ganzen Seite
+26.12. 08:29 · 14f0e7b0dfa8d8e88240c8b4c210767ea9e509b1 · Merge commit '8331ccb7552e29b508e8b4d3ab08e2f61337f185' into c4/seite-kontrolle-pm-1224
+26.12. 08:29 · f9f1b576bff6563145958abb63da29a5ba304ea9 · Stadt: kein :has() mehr an der ganzen Seite, ein Fenster wird nur einmal gerechnet, Uhr-Sätze Bild für Bild
+26.12. 07:18 · 20857c4ba483b7c8a955b65c3254577fb023abed · Merge commit '3b948b6ed9660caa246b9f3c71e6aba368f25d61' into c4/seite-kontrolle-pm-1224
+26.12. 07:18 · 407da017539b8f15a13fa971730be104f82f5515 · Merge commit '5af964ea6c3acc3a46298dc5c979e87505f8199f' into c4/seite-kontrolle-pm-1224
+26.12. 06:51 · 1b613d61771a5db1354cd0533cc65a69dcfa6b4d · Seite: JUMEAU-3 vereint (Regler zurück, Gleichstand) ; kern.js aus der App neu gebaut
+26.12. 06:50 · f89048c8ddce2b56c2a6dbc29780ba19796dfe2f · Stadt: läuft nur die Uhr weiter, bleibt sie stehen
+26.12. 05:45 · 11eeb945609409015e02efad3c8a2596dafea551 · Page : JUMEAU-2 réuni
+26.12. 05:19 · 03a870ee268fb7ca0d5fe936ec9acb7dfd133c1a · Film: fällt die Fläche aus, steht jede Figur sofort, wo sie jetzt ist
+26.12. 05:11 · 68a3707c6d89c6cfc782936708b9aef708368fbf · Test 77: Ausfall der Fläche an einer Person mit zwei Orten
+26.12. 05:10 · 69572fe4d3848a790fb84ea02400ac0b35b67fb0 · Page réunie de LOTS-VILLE (wer nichts tut, ruht: seine Fassung gilt) ; zwei Proben dazu
+26.12. 04:54 · 00e49f12e45e7e3fa823c1668ed29a8dba8ad654 · Test 77: wer im Fahrzeug sitzt, ist nicht zu sehen und zählt mit seinem Fahrzeug
+26.12. 04:52 · 811bdedbf54ada35ea5ef03b4be2d80a50d856d3 · Test 77: gemessen wird, was zu sehen ist, die Fläche und die Figuren
+26.12. 04:49 · 20990c01e3e157d43e59566d2741bce3e71551f7 · Film: wer steht, schläft ; die Seite rechnet nur noch, wenn sich etwas bewegt
+26.12. 03:20 · 76b4731ecfa8eedd1811be7eeb2696e04dac1f7a · test-50 : das Band und die nicht gelesenen Fragen
+26.12. 03:20 · 906fdf12b0d39032472ac70ae65183d6f303df36 · Neue Daten: der verdeckte Aufbau misst nichts mehr, Wege und Übernahme in kleinen Stücken ; das Band kennt nicht gelesene Fragen
+26.12. 02:31 · c5f7725390be86c6051a3449e09d4589fbb1b98e · Zusammenführung mit LOTS-VILLE (018a928177b)
+26.12. 01:40 · fcdb53b6f25b641e764f5f88b38469b8ac87185b · Neue Daten: der Aufbau hinter der Stadt lässt ihrem Bild den Vorrang
+26.12. 00:44 · 94cd24d586f5c82e892e282daa080f9b91966ad4 · Film: die Wege rechnen in zwei Stücken und kürzer, gleiche Ergebnisse
+25.12. 23:59 · 81b181d7ae2210d24de31e09fab0cd77f3344994 · test-50 : vier Proben mehr (ein Griff mitten im Zeichnen, Protokoll nicht doppelt, unsichtbare Tafel leer, danach gefüllt)
+25.12. 23:49 · c74729479a244f3f28924621eb05eb2907b4ed70 · Neue Daten: die neue Stadt zeichnet sich einmal statt zweimal, und in kleinen Schritten
+25.12. 22:55 · 9aee8a4571b9c69fa96e8a54b6723f902119c11f · Zusammenführung mit LOTS-VILLE (b846db90c54)
+25.12. 22:52 · 158a072c62c18b3406fe4d4da94b3eb0ee1baca1 · test-78 : « Letzte 5 Stunden », 16 Proben
+25.12. 22:49 · 4b048c7e788b0fd3a6e25c996c975dfd1d6a0a62 · Stadt : « Letzte 5 Stunden » neben « Jetzt », jede echte Geste spielt, dann geht es live weiter
+25.12. 21:39 · d6e131e1ec94ed19b2af1397031366a02180e180 · Page : c4/jumeau2-team-ort-1225 réunie
+25.12. 21:39 · 52c9c5962724940ab2dbc559011d53f9518c2199 · Page : c4/jumeau1-ruhe-1224 réunie
+25.12. 21:35 · 152467e855a6450f4888a3b3ecf1a15d3f830d7c · Zwilling : la réponse de Wily arrive aussi quand la ville est remplacée pendant qu'il réfléchit
+25.12. 20:46 · 19fb35e0c8fd2fc5a1e43ac20aa0fbcdfa0e6ad6 · Zwilling : le titre « Person fehlt » ne reste plus au-dessus d'une solution posée
+25.12. 20:21 · 00fc28d3b8ae74833050bc599758857233766144 · Zwilling : les onglets d'une vue restent dans la largeur au téléphone
+25.12. 19:39 · 57362e778cd3383d549093a4382417234ffee9dc · Page : dernières versions de LEBEN et du film réunies Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 19:39 · 9a099646b5584fcad8e976e4be8aa7aaa1d98dab · Page : dernières versions de LEBEN et du film réunies Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 19:35 · 90af6534ab9a8d7e664e3a5097a4cdd127e89b45 · Team : un problème nomme ses services ; au téléphone la carte du film se laisse toucher Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 19:34 · dadbb5494f608de052da247d2dfbb530eb2db19d · Page : Team-JUMEAU-2 réuni Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 19:34 · 6a4d7993c1a09c1e2af777e480a1f32c680d3804 · Page : JUMEAU-1 réuni Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 19:16 · dffc4584b8bc5bd30f88f50a7336902ac1d72c49 · Page : JUMEAU-3 réuni Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 19:16 · a800d88ac96b3e981210e178408f5c23b411c20c · Page : LEBEN réuni Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 19:16 · 5d1ed784c05e13080fd08ceabb1258e1789376c7 · Probe 48 : la semaine sans plan retire aussi les Schichten où seul le véhicule manque
+25.12. 19:06 · ff72df3c7ac5f6ee1d338533f8975c6fc7a58aa9 · Page : dernière page de JUMEAU-1 réunie (un clic dessine le panneau puis la carte)
+25.12. 18:51 · 46cf75b71991241e28e807ae9b90e49a7848fb11 · Page : LEBEN (figures dans un calcul à part) et la correction de JUMEAU-1 réunis avec JUMEAU-3
+25.12. 18:42 · cc2eb8b3f5635a9a6b1d7f4c7f971c4dcea930a6 · Film : les figures de la maquette ne dessinent que personnes et véhicules, papiers et gestes restent visibles Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 18:29 · 8c928b62b86dab1bb5532dfb0afea6875cfd4620 · Page : la page de JUMEAU-3 (moteurs clairs, Fristen, dossier au téléphone) réunie
+25.12. 18:29 · e139ae6d031d436da97607e5f00fb6269f18c1c6 · Page : la ville comme un film de JUMEAU-1 (gestes vrais, groupes) réunie avec la vitesse et la maquette
+25.12. 16:59 · bdb6c8a95f18d71ed4117583fbd315b8ce99ed11 · Jetzt | Danach : steht unter den Zahlen statt darauf, am Telefon auch im Raum da
+25.12. 16:30 · eafb63b20d85c0e3174eec7363b11315c8bd854b · Merge commit '718dfad9a6e23c25067bde4e804bb136f4928367'; commit 'ac618232806fd6807e0ec6e558626579505b503d' into c4/seite-kontrolle-pm-1224
+25.12. 16:29 · 43c818c8e6fd74c5e1196ca8b21f199551bbad27 · Stadt öffnet schneller auf dem Telefon : Rahmen vor den Daten, Bilder zuerst in Schirmgröße
+25.12. 15:20 · 382b836c4b2482cb4b6d28d1a47524a33a091c5e · Probe 08 : Lohn, neuer Satz
+25.12. 15:14 · 61f31135eb948868b1c07a33a9bc61c737759189 · Ville : Autopilot et Lohn : le standard est de demander, chaque Ablauf se règle, automatique compris ; plus de « jamais seul » ; pied des longues fenêtres au bord (JUMEAU-2)
+25.12. 15:01 · 7c74aa2e55354ea54180867d7365c06cc73a3703 · Ordre du Chef : la règle « Planen darf nur die Einsatzleitung » sort de la page, chaque métier garde ses boutons ; la phrase vraie après « Erledigt » reste
+25.12. 15:00 · ab58351a6714f4d5d68ff116eb8ece14b7ae37b8 · Merge remote-tracking branch 'origin/c4/seite-kontrolle-pm-1224' into c4/jumeau1-ruhe-1224
+25.12. 14:42 · 89b7b40d651e623eba27a1d7246a5ef4725b9ff8 · Auch ein Handgriff ohne gerechnete Schichten geht für alle ausser Einsatzleitung und Administrator als Aufgabe an die Einsatzleitung
+25.12. 14:14 · 305cfb76e9b247c1a4ecf0f4cb66420b1bd6e651 · Probe 76 : ein Weg ohne Zuhörer ist erlaubt
+25.12. 14:05 · c003e7102d7346cd38bcacf53576474e9a71781c · « Aufgabe an Einsatzleitung » geht durch dieselbe Tür hinaus
+25.12. 14:04 · 0053dc7536db9a6b9f7fce6317056656b8eefaa7 · Der Tausch des Knopfes fragt dieselbe Tür wie die Zielansicht
+25.12. 14:03 · 1277b5e605cdef9f0b35797ec4e093d0b60a8dda · Probe 76 : das Recht wird vor dem Öffnen gesetzt, nicht über einen Namen, den der Bau kürzt
+25.12. 13:53 · d04c5cf86190ace0944fb1ce9c982010556e0d74 · Planen darf nur die Einsatzleitung : für die anderen wird der volle Knopf der Motoren zur Aufgabe ; der Kopf sagt nach « Erledigt » die Wahrheit
+25.12. 13:38 · 7e4269aa6f92745b114bf0e6b5c13a9f1d3cb12a · Vom Ziel zum Plan : die Frist ist kein Schritt ; was fehlt, geht als Aufgabe hinaus ; « Zurück »
+25.12. 13:34 · 262fcab61dc2af576fbdd2a890eb309b7cc9a807 · Merge remote-tracking branch 'origin/c4/seite-kontrolle-pm-1224' into c4/jumeau1-ruhe-1224
+25.12. 13:30 · a580256d093994c3a55d4ed7e521d066c1efedb0 · Vom Ziel zum Plan : die Kosten nur für Geschäftsführung und Administrator, oben nichts doppelt
+25.12. 13:23 · d55502021efa3d5f79163fa0ddc5c60185be68c1 · Vom Ziel zum Plan : ein Fahrzeug ohne Fahrer nennt die Aufgabe an den Fuhrpark
+25.12. 13:21 · 56b296367d65d150cc5c797b7b374713f3e5338f · Vom Ziel zum Plan : die Probe 76 liest, was der Browser wirklich hat
+25.12. 13:17 · 791c7029955ebc670479af19f90ab87ebca15b27 · Vom Ziel zum Plan : drei Bilder, ein Knopf « So machen », Erledigt mit Rückgängig ; der ganze alte Schirm unter « Mehr einstellen »
+25.12. 12:34 · 2980365a51168455741adcc52c430ccd6e25d31d · Auswirkungen: eine Kette ohne siebten Bahnhof heisst nicht gelesen (Fund von Z3)
+25.12. 12:23 · 5c97f08fda830982f3927da226784676fc8de142 · Réunit bc5ed70e02
+25.12. 12:23 · 767c36bb9ed82cc00284132de5b17c6e263d1922 · Réunit 47d022cb72
+25.12. 11:48 · 447e506d55359620c63d21dd5b1e801ce697b697 · Telefon: Naechster Raum liegt nicht ueber dem Ergebnis
+25.12. 11:45 · a51403b23ea1251dbfa92fb8feacc6a32a3260b6 · Stadt: Beweis kommt nach dem Neuladen an ; am Telefon bleibt der Name der Sache oben ; ruhiger Fuss nach dem Druck
+25.12. 11:42 · cfe1496f59510df866aaae313d3029afb29d2c7d · x
+25.12. 11:28 · b1e8da9f73599543ee47eda070be0f0776b2a5ea · Réunit JUMEAU-3 7396809cf21
+25.12. 11:11 · 476c8140d7e0e0e7f65fc7735738d748e62c7058 · Fenster: Beim Rollen laeuft keine Zeile mehr ueber dem Titel
+25.12. 10:53 · b5486b9f7617529a63d7f335977713f83d3cd1b0 · Réunit c4/jumeau3-dossier-telefon-1225 df6740e1a3b
+25.12. 10:50 · 4c18aa143c4d015bcbd0c5cca9af668535cd9263 · Réunit c4/jumeau2-stunden-seite-1225 c6822f1a630
+25.12. 10:49 · dd2bbc3e4060ddeb35aebd382c835f392c742f24 · Réunit c4/jumeau1-ruhe-1224 b23b81c141d
+25.12. 10:21 · c5f81185e1cc2a2130e0ed30481504cc4dc59649 · Réunit c4/jumeau3-dossier-telefon-1225 381f4bc8ba3
+25.12. 10:21 · c66730eba8ecb6a0fd38ae03c9bbb4da179fadff · Réunit c4/jumeau1-ruhe-1224 20bcfabbaa1
+25.12. 09:52 · 28e59ccfe522dea9a86c93526bd6571e695f632b · „Ja, ausführen“ im Fenster: Wily tut es selbst, die Stadt bleibt (S2)
+25.12. 09:45 · 73dc4d9eb9aced70c5d5588098c1529fac364f2d · Probe 75: das Formular im Fenster gilt
+25.12. 09:43 · 896962b140a770ce33a3a2f8093706e69300b55d · Das Formular im offenen Fenster gilt, nicht sein leerer Zwilling in der Tafel (Z2)
+25.12. 09:29 · f8fbee79036def5a7a98c18517e887882717b702 · Lohn sieht Smart und Wily unter seinem Monat; Wilys Ja ist der eine volle Knopf
+25.12. 09:29 · 1fddc1a49e9b5cdc1e8fa828c1fdcd88c6d1fdd0 · Réunit c4/fonctions-2-stadt-stimme-seite-1225 056ef24b0f9
+25.12. 09:25 · 6d4b12cd36d0643f8472afe89dfe92592877481b · Wily steht in jedem Haus; ein Auftrag zeigt alles, bevor man Ja sagt, und sein Knopf ist im Bild
+25.12. 09:21 · fd547aaf4206b6c8111f5d3b56e0e84fc1a6c22f · Réunit c4/jumeau1-ruhe-1224 22b100ca173
+25.12. 09:01 · e2728c00e5eb9be73b7b4c7f45e9e6e250c6d1d7 · Probe 75: Fenster nach der neuen Lesung
+25.12. 09:00 · 654498871de33521154c7d63d79e7d51eed4a8aa · Nach dem Druck geht das Fenster nicht zu: Ergebnis und „Rückgängig“ überleben die neue Lesung
+25.12. 08:59 · d9c7917447c0289a548598975a45250ad757d2b0 · Réunit c4/jumeau3-dossier-telefon-1225 69c5a6d9cf2
+25.12. 08:46 · 1a394463c2417d6e772dd7512ea9610231da669f · Tafel Smart: das Ergebnis kommt von selbst ins Bild, auch nach dem Neuladen
+25.12. 08:35 · 76563642dbb92a17f14f1276ada35bb89e5bdfca · Réunit c4/jumeau3-dossier-telefon-1225 56901a23e2f
+25.12. 08:35 · 49f67b4e19b40150900e55c9f8c2aad0e45b9508 · Réunit c4/jumeau1-ruhe-1224 42f99aea473
+25.12. 08:15 · dafd99c4c348632e71edf6fe6285fe1cc48b8fd7 · Ein voller Knopf, auch wenn Wily etwas vorschlägt
+25.12. 08:15 · 9ae9213bac8b78533c3ab23f4dccec63fe112c31 · Réunit c4/jumeau1-ruhe-1224 fc03751b17e
+25.12. 08:15 · 1c3f5c3486e2808a4a7dae05438b8c5c9b6a4e59 · Tafel Smart: Feuille von MAQUETTE; Rückgängig räumt überall auf; Wily bekommt die ganzen Dossiers
+25.12. 08:09 · 8ba2e6af4d5ad5371478d843c6fd40fe0c9f182c · Am Telefon steht der ganze Titel des Falls
+25.12. 08:05 · 2ed6c7ae861e51d415e9673c917c8dd0e999f637 · Gelöstes geht sofort aus der Liste, Ergebnis und „Rückgängig“ bleiben im Bild und überleben das Neuladen
+25.12. 08:03 · d90c8a3f3b5477dbe9f25e1db9c15571a8ec1ddd · Réunit c4/jumeau1-ruhe-1224 (fenêtres de cause, police et variables de MAQUETTE)
+25.12. 08:03 · 2b0af3fbefcd6b5f45ef0ebb4f640892a608f93b · Probe Smart und Wily heißt 75
+25.12. 08:02 · 6cff6593df4da7631a364f88c445cbbe4459eb4c · Tafel Smart: der Ort steht einmal da, der Tag auch; wartender Fall in voller Breite
+25.12. 07:50 · fc8dec66c59fb7a71145bbd17a18984ee675f982 · Wily in der Tafel: er weiß, wo gefragt wurde, antwortet mehrmals auf dieselbe Frage, und sein Vorschlag ist der eine volle Knopf
+25.12. 07:38 · 431d5a1eed1999918639fa6745e08a7ccafc8129 · Réunit la voix dans le panneau (FONCTIONS-2)
+25.12. 07:31 · 8477d8f7f4c4499ab94dafbc89e5152a1f3b8fe6 · Motoren: Machbarkeit, Empfehlung, Absicherung (Chef, 25.12.2026)
+25.12. 07:19 · 8276add5a2a48e0d37b62da756596dee4d386443 · Das Feld eines Motors: am Telefon derselbe Grund wie am Schreibtisch, ruhigere Zeilen
+25.12. 07:10 · c84469637bd922467bcdd7aa5b91a971f8313d69 · Das Band der Motoren: neun kurze Wörter, kein Wort der Gruppe, ein Punkt nur wo jemand handeln muss; ganzer Name beim Zeigen und beim langen Druck
+25.12. 07:03 · 9b78ed9dc548e8a2d0cf15859047634f025182e4 · Smart in der Stadt: Mikrofon und Stimme angeschlossen, Wily fragt nach einem Ort
+25.12. 07:00 · 7c51102ea3d89d9e7697deebb2af35a88c5cbacf · Réunit c4/jumeau1-ruhe-1224
+25.12. 07:00 · 6df0632aa71cbd4dcf357a3a0399f0c58c2849fb · Smart et Wily visibles dès l'ouverture de la ville : trois cas avec leur bouton, la réponse de Wily dans le panneau
+25.12. 06:50 · 5bcb93e9cc80e8b2898373b37a24708e255cca81 · Réunit 56b6752de30
+25.12. 06:50 · 7c92b7b33dcecf9b0c53eacbc10e35b32bfe214b · Réunit 6a41f0cc2fd
+25.12. 06:47 · 21115b05d0daaf5cfa1cd9fa4a18300ae7de7559 · Réunit JUMEAU-1 90e0590e81
+25.12. 06:45 · f333fc9448ac9cf3519579b36d9b753e7c8edb0e · Essais 66 et 71 : attendre l'état, pas un temps fixe
+25.12. 06:08 · deb6eb66587decd42f477c7a186d19e68a21dcf5 · Réunit JUMEAU-3 ef8b6b13a6
+25.12. 06:08 · c7872cb5722f72d933165862356477a7a7d7398e · Essai 62 : une souris lente ouvre la bulle
+25.12. 05:55 · b24734f9bfbb134fda892bd9ec0e1ffd96bf1397 · Bulle des moteurs : s'ouvre aussi quand la souris va lentement
+25.12. 05:50 · 272d408a2dab773d126060469e70cacd17b9fe15 · Essai 66 : attendre le geste au lieu d'un temps fixe
+25.12. 05:39 · 15f49813e02dfb5642745c77b4b3e1048a4ad501 · Jetzt | Danach : sous la barre au téléphone, les panneaux de la ville restent libres
+25.12. 05:35 · 5e3c6524f2ce71d31ea70521c79887a74763dda8 · Une seule ligne de retour au téléphone, celle de JUMEAU-3
+25.12. 05:31 · becac986d08e0d461adabb942c37e41bbd89b3d6 · Réunit c59b09f8a441 dans la page 45
+25.12. 05:31 · 57b6d89fcecd14b1bfd7dbd6c3552c442f96e800 · Réunit d3506789b619 dans la page 45
+25.12. 05:31 · b22752042239d81d191b9127f5853bf9b82b9c35 · Dossier : bouton visible avec plusieurs causes, retour vers Smart au téléphone, une seule Aufgabe porte son nom
+25.12. 05:05 · 7f0c1ec55008b335bc56bc2f22ad249a4e19cf72 · Page 45 : le bouton du dossier toujours visible, choses sans ligne dans la ville, retour d'un service, ordre appris, preuve « noch offen »
+25.12. 05:02 · 303cbd920c50816daf2a0ee9d784867c565a8214 · Réunion avec A4 : Unterkunft et Material sous leur vraie cause
+25.12. 05:02 · e7fb231a4159722a7792df259df0c5314c41716d · Merge branch 'c4/jumeau3-dossier-telefon-1225' of https://github.com/Wilyjames/josan-app into c4/seite-kontrolle-pm-1224
+25.12. 04:47 · 16b40c3132df0df51a9ebc824a44b16ac5788ba7 · Bas fixe du panneau : le texte s'estompe au lieu d'être coupé
+25.12. 04:40 · d8b7688aebf52ca606898b385188f13a866edcbc · La page dit à l'app qu'elle connaît le dossier
+25.12. 04:29 · 3ed4213f20ea3be5f97c7537b2ca6e668051bcf9 · Dossier : Wily demande pour le lieu
+25.12. 04:24 · 3e09fb5f0f9cf9dcfd3dfd5266721f12a1b31217 · Dossier : un délai connu reste écrit jusqu'à son heure
+25.12. 04:07 · adbeb8d3229a2a4521a13dbfe60ae695fac36da0 · Merge branch 'c4/jumeau1-ruhe-1224' of https://github.com/Wilyjames/josan-app into c4/seite-kontrolle-pm-1224
+25.12. 04:07 · 003661430e129eaa2e59e4ea4fb32710a2d0117c · Dossier : le lieu sur sa ligne
+25.12. 04:01 · af45a6e845da5fb5d0e1dadef969b09285bca9a4 · Dossier : les lieux, et la semaine prochaine reste choisissable
+25.12. 03:57 · 304e9f643d2712a22b5a01c5b5e18e29c73ee248 · La ville demande la meilleure solution, le délai et la Machbarkeit ; ce qui est écarté est dit
+25.12. 03:41 · 8a8de47cfc517b3a73a05293f08f97970d98fdbb · Merge branch 'c4/jumeau3-dossier-telefon-1225' of https://github.com/Wilyjames/josan-app into c4/seite-kontrolle-pm-1224
+25.12. 03:27 · 47c8b6bd1bab839af842a333fc6ef8c121857631 · La preuve ne dit pas deux fois le même mot
+25.12. 03:02 · 4702bc8f2d5ba3ed7b8b9a62062cdbbdd45fdb3a · Au téléphone, un groupe de moteurs se referme vraiment
+25.12. 02:58 · 63e67728bf6f41206c65d6c3014b3d9561188e8a · Réunion avec JUMEAU-1 : un Rückgängig refusé laisse ce qui est fait, avec sa raison
+25.12. 02:58 · 679738b7ccb03044927a439919ae7baa9a5a3b51 · Réunion avec JUMEAU-3 : adresse alignée, le bouton nomme la Baustelle
+25.12. 02:42 · dd5e448f55d581f0033c0a8378e3e0dbe25478ec · Beweis nach dem Druck (SMART-3), Volet JUMEAU-3 dabei, vier Punkte von CSS-BUERO
+25.12. 02:41 · 50bf26fcbc408b74ea8585d29280ffafe3cc3c4c · Merge branch 'c4/jumeau3-dossier-telefon-1225' of https://github.com/Wilyjames/josan-app into c4/seite-kontrolle-pm-1224
+25.12. 02:39 · 5ecc400576ce027a759bbe9befae51c3232668ac · Dossier nach dem Vertrag von SMART-1 ; mehr als drei Knöpfe liegen unter „Weitere Möglichkeiten“
+25.12. 02:37 · 991a3fa637689aeed5aca8fdf6fc2fa7ecf74e9d · Réunion avec c4/jumeau2-karten-1224 (V3)
+25.12. 02:37 · 8eea3462281294f9571b7f1854402bfd3c85e011 · Merge branch 'c4/jumeau1-ruhe-1224' of https://github.com/Wilyjames/josan-app into c4/seite-kontrolle-pm-1224
+25.12. 02:37 · 6295eb4c03125731637dc4340af6962830ec8d72 · Das Dossier in der Stadt : Tafel mit Wahl, Machbarkeit, Knopf, Weg zurück
+25.12. 02:16 · 9fd9dacd1a5f400b6f823c12a8a1931839d2b7ea · Merge branch 'c4/jumeau2-karten-1224' of https://github.com/Wilyjames/josan-app into c4/seite-kontrolle-pm-1224
+25.12. 02:16 · f0516b03cd5029900286dc3be10fc8056284baf2 · Réunion avec c4/lohn-loesen-seite-1224 (Z4)
+25.12. 02:13 · 7506b67f37e3810f5138728da80ae3e2c0b47a09 · Feuille MA-TELEFON 56b6752de3
+25.12. 01:55 · 59a67e92e46a89210a5e964ad6aff68e092b6c19 · Feuille MA-TELEFON 2f75686bc4 : le bouton à côté du texte, rien ne flotte
+25.12. 01:54 · 93578d8f3c3148816a30c87113d90bf958c6a5a0 · Merge branch 'c4/a4-stadt-fenster-lebt-1225' of https://github.com/Wilyjames/josan-app into c4/seite-kontrolle-pm-1224
+25.12. 01:52 · 0ba10df56c8277ac7edf31e8b10e6b80a82fd0b2 · Ville : une tâche s'appelle « Aufgabe » et plus « Leistungsnachweis fehlt » ; Mehrkosten parle du plan de la semaine quand le cas ne coûte rien, plus de « 0,00 €, vollständig » faux
+25.12. 01:48 · 37f8b15339b2e57410df8246cc7e4e15999b599d · Fenster mit Knöpfen: das Wort an der Zeile hat am Schreibtisch mehr Platz
+25.12. 01:43 · 309db8c226e654b91d39d84e8cc6d6581e854766 · Zwilling: „Du bist dran“ in der Bubble, Fenster mit Knöpfen 760 px breit (CSS-BUERO)
+25.12. 01:34 · 7209e61999ef8dfd8c387ef0dcde37543f88e625 · Réunion avec c4/jumeau1-ruhe-1224 : les neuf moteurs portent leurs nouveaux noms
+25.12. 01:11 · ca22e89d6dceff4296a1b50719804b0e6eccc1db · Merge branch 'c4/zs4-brennt-1224' of https://github.com/Wilyjames/josan-app into c4/seite-kontrolle-pm-1224
+25.12. 01:11 · 860855587c49e55555982250306918339d39f2ad · Réunion avec c4/jumeau2-karten-1224 (d9fc6eb757)
+25.12. 01:01 · 706299ef0cdb5c8c0879340db7a8de6f2405f2ae · Lösen : nach dem Druck bleibt der alte Handgriff ruhig
+25.12. 01:00 · 2ded56ae189ffa5edd701e6f15d69f63c1698d59 · Probe 65 läuft an der direkten Seite und sagt es
+25.12. 00:52 · fec29786a794ace75132ef6731cc6d294ab5f5b1 · Merge branch 'c4/jumeau1-ruhe-1224' of https://github.com/Wilyjames/josan-app into c4/seite-kontrolle-pm-1224
+25.12. 00:52 · 57eb115c51cc2223cba7a71d7ce671e6a7e62589 · Réunion avec c4/zs4-brennt-1224 (« Das brennt », SMART-4)
+25.12. 00:50 · c3fe00b31fa4166a565adc9d305c7760e2eaeeff · Lösen : am Gebäude ein einziger voller Knopf, unten bleibt der feste Knopf deckend ; Probe 65 wartet, bis die Stadt steht
+25.12. 00:40 · 8aa445dd04bcca9a1c74a9bf86e210ad979a53dc · Réunion avec c4/jumeau2-karten-1224 : ses deux cartes, mon Gebäude ; feuille MA-TELEFON
+25.12. 00:40 · a4b4c0fcf720ff310d35075c73cebf8962c9d28f · Merge branch 'c4/jumeau1-ruhe-1224' of https://github.com/Wilyjames/josan-app into c4/seite-kontrolle-pm-1224
+25.12. 00:40 · 359fafc627880433a73a8cf44cabe6d35ddf63b5 · Lösen : die Knöpfe auch auf der Karte einer Sache, am offenen Fall und am Gebäude ; mehr Gründe werden erkannt
+25.12. 00:24 · b8c0a63f86c62d829bed6b41a15f7642f9b10048 · Merge branch 'c4/jumeau1-ruhe-1224' of https://github.com/Wilyjames/josan-app into c4/seite-kontrolle-pm-1224
+25.12. 00:24 · 1b32c4b13b68dbb0ef3ef9db268987213a6e29cd · Karte : nach dem Ziehen zaehlt der naechste Klick wieder ; Proben 61 und 62 kennen die Namen der Gebaeude
+25.12. 00:01 · f1de79357a5c11621bc813b568c2c19b49641571 · Schilder : ruhiger neben dem Weg, dein Platz weicht dem Wort am Weg aus ; Feuille .loes du telephone (MA-TELEFON)
+24.12. 23:41 · 365c4fe200fda491abd2c425f8b5ce742402b738 · Stadt : jedes Gebaeude traegt immer seinen Namen und seine Farbe, an Haus, Schild und Listen (Ordre du Chef, 23:16 und 23:19) ; Feuilles de CSS-BUERO 6a41f0cc2fd et 9f5272fd254
+24.12. 23:08 · a50ff25d86d7dd1e4ce692a31d150c2bbee59556 · « Simulation » auf der Startseite von Wily oeffnet die Stadt in der Simulation
+24.12. 22:55 · 374dc65e7fc6859fde65c4904eb012c03560427e · Epreuve de la ville calme : boutons comptes sans les panneaux de la carte, limite fixe
+24.12. 22:38 · c72d1308e661f068195a83f03ac43c8c459fb551 · Ville : « Kosten ohne Baustelle » dit le motif sous le titre, plus deux fois la meme phrase
+24.12. 22:31 · 926c5e2fbe98183e767a494f96c8a3731d6de05f · Ville : « 1 läuft gerade », « überfällig seit » dit une fois, deux etapes de la Zeitleiste ne se touchent plus a 360, « Schicht ansehen » sur sa ligne
+24.12. 22:23 · fc22cf726d95a8e5af0444a43d5391b85b32d1ab · Ville : « von … Std. dieser Woche » est le même nombre partout, aussi avec des Schichten sans fonction ; épreuve ville contre Lage et Wochenplan avec un monde inventé qui en contient
+24.12. 22:18 · 3487736d21960c60b1be137172c15ef2cfd39fed · Ville : les Schichten sans personne et sans fonction sont nommées partout (Bester Plan, Geht es auf?, Vom Ziel her, Woche), avec les mots du Wochenplan ; plus jamais « nichts offen » a leur place
+24.12. 22:16 · 41c941a6ad89a02ae061d91f1fc656cf6c0a31e4 · Merge remote-tracking branch 'origin/c4/seite-kontrolle-pm-1224' into c4/jumeau1-ruhe-1224
+24.12. 21:28 · c8a844979f776167b2d932646f49d4b4de9556b4 · Epreuve du bureau calme : attend que le panneau soit visible
+24.12. 21:27 · a6409b98244377ed5c55c46b113735b94aa00598 · Ville calme : la premiere ligne prend toute la largeur
+24.12. 21:26 · 39d1f17dbd2a3a7a172faadd9c58d8617bee2f31 · Ville calme : une ligne avec une heure dit aussi d'abord ce qui manque
+24.12. 21:25 · f31a420ead42038233c809445ad8604aa4af9a70 · Ville calme : A, B, C disent qui vient en plus ; deux phrases vides de moins a l'ouverture
+24.12. 21:24 · d4f679ff15c8d7221372a8c2d38e935a35f98cab · Ville calme : toucher un point de couleur ouvre la legende ; epreuve du bureau calme
+24.12. 21:18 · 35bc466b774d91a05fd952935b4736f7d18a5103 · Ville : « Fahrzeuge heute » tient sur une ligne ; l'epreuve lit aussi les tableaux du telephone
+24.12. 21:11 · 41488b807129c2cb905a282239d6d468c69b635d · Ville : Fuhrpark, Material et Unterkunft disent la vraie raison et le vrai nombre
+24.12. 20:59 · 49ce2d96789b9964a02cc43ce524dd03388cdb07 · Ville : une lecture ancienne garde ses neuf Bereiche ; epreuve 37 suit le calcul du plan entier
+24.12. 20:49 · 2a921a818fbdd85fa39489168ba260d2cf9e0888 · Ville : une personne absente mais encore dans le plan compte comme absente ; plus de faux zero « Noch nicht abgerechnet »
+24.12. 20:36 · 0e24e11cd8eed23805f32d3b1418ad7d36054fcb · Ville : apercu et maisons disent le meme nombre de lits et de vehicules
+24.12. 20:33 · 5e1e2331fd140cc51d9e2a62c1cb81dbdafc5cba · Ville : « Geht es auf? » ne compte plus comme ouvertes les equipes deja travaillees ; un mot, un nombre
+24.12. 20:32 · 85c3cd7751af75d3641598262471543458a21b2e · Merge remote-tracking branch 'origin/c4/seite-zug33-1224' into c4/jumeau1-ruhe-1224
+24.12. 20:30 · b6cc2f4f30d249cb3ae3a250828cdbf2347aa20e · Ville : epreuve « ein Wort, eine Zahl » (test-64) et la meme contre la Lage et le Wochenplan
+24.12. 19:37 · 2a0232dab1a8b55cdf707b608a4ccb07093c666f · Ville : la reponse de la ligne « gelernt » reste lisible apres le redessin
+24.12. 19:37 · b35884900843da940c550f21c579257f9a1a6b3a · Ville : GELERNTEINS visible des epreuves (liste GLOB), epreuve 63
+24.12. 19:35 · 964720a5594bac32aea87692d59027333c901c76 · Ville : « Das habe ich gelernt » depuis la maison de la memoire (ligne calme, appelle l'app)
+24.12. 19:03 · d1a9591e47ac9be6cd546ef944803862487d37d8 · Ville : la facture lit son Leistungszeitraum, le telephone lit l'heure d'envoi et d'ouverture du plan
+24.12. 17:59 · 6fe621a9ba02ebb5ef017f0137927f79f564176e · Epreuve 33 (telephone d'une personne) : suit la phrase « haelt die App nirgends fest »
+24.12. 17:26 · 530a733b36dddad5936a49ec904ccb3a3a31e81c · Ville, N8 : la carte de decision reparee (variable hors portee) ; Vorgaenge avec lieu, Schicht et heures ; facture plus ancienne que la Schicht = heures pas dedans
+24.12. 17:19 · b642d7e73cfa523dd50c1f706221b1dd5a1e3d43 · Ville, N8 : le Zahlungseingang se lit dans le Rechnungsausgang ; le prix du LV sert ; « Fahrzeiten » ne manque plus quand les distances sont la
+24.12. 16:57 · d71d3553d922e71808afaa38417c1d4da9cc130f · Merge branch 'c4/buero-stadt-ruhe-1224' of https://github.com/Wilyjames/josan-app into c4/jumeau1-ruhe-1224
+24.12. 16:35 · d8ade8167e937490d911f7dd39d2022a351f4ccb · Ville, N8 : « nicht gelesen » seulement quand la source n'est pas lue
+24.12. 15:33 · 61eb4cf83fa1fe177800b28fed3bea63b06c55be · ketten.js lit aussi « n % des Vertragswerts abgerechnet » (nouvelle phrase de l'app quand les heures depassent le contrat)
+24.12. 15:29 · 9ee532b71cdd0515b97c2357d08dee815621eb34 · Finanzen : une facture impayee a sa propre cause « Zahlung offen », plus « Leistungsnachweis fehlt » (audit A4)
+24.12. 15:23 · f99983d99b096ef48b4c1e1a3eee4c56b580b5d8 · Ville calme, ordinateur : la bulle du bas seulement dans Verlauf ; la legende dans « Ebenen », qui ne montre plus que la carte
+24.12. 15:21 · a4d8641e4079e892c6865e5c6a7b3d370c811c31 · Merge c4/seite-ruhe-1224 @ 14011370bde (tete de LOTS-VILLE : la marque de session s'en va)
+24.12. 15:20 · 582580e21ef63dafc723b795b27de55e3b3a9c1c · Ville calme, ordinateur : Verlauf sans calendrier ouvert d'office ; Simulation, A, B, C cote a cote (heures, couts, personnes)
+24.12. 15:17 · a45e59de227ab8b39119dcd4aed38ce806601ea1 · Ville calme, ordinateur : Simulation une seule ecriture, « Folgen » dans la colonne, « Dein Platz » au survol, lignes simples
+24.12. 15:13 · c499f909f21fb3ffc6341528317f4bcd929e9866 · Ville calme, ordinateur : sans chemin a montrer (Simulation, ville entiere), cinq lieux a probleme au plus gardent leur nom
+24.12. 15:11 · fdb3b58d4ae8b61d6964e6d0d79cbb39b439de1b · Merge c4/ruhe-telefon-1224 @ 22354f4b9a1 (tete commune) et, dessus, les six points du bureau
+24.12. 15:07 · c320fe48b22ecb44048e9f36fa5327228d82f01f · Ville calme, ordinateur : les six points de la coordination
+24.12. 15:03 · 11dde5837a1b203013f08a9e7a06dc2dc9645a29 · Merge c4/ruhe-telefon-1224 @ 1f04d6e6e01 : une seule tete avec MA-TELEFON (son menu « Mehr », son ruhe-grund.js ; mes doubles retires)
+24.12. 15:02 · cfcf089185f14b2a782bed048fbcd8c2a816ac2b · Ville calme : la marque de l'app, le menu « Mehr » en trois groupes, les neuf mots dans la page
+24.12. 14:53 · ca314e4403c93ba06378c4f15dc4e7b904119d67 · Ville calme (Ruhe), ordinateur : premiere etape, eteinte sans ZUSATZ.ruhe
+24.12. 13:53 · 6c522d52adac7e5b602345040a990e920067b3d9 · Seite, « Geht die ganze Woche auf? »: ein Satz sagt, dass das Urteil den besten Plan zählt und die acht Zeilen die Woche von heute (JUMEAU-1, J1-21)
+24.12. 13:34 · aeb9e785e8e0ee854042daef677992b0c3791506 · Seite: die Sätze des Kerns gehen durch klarF, « (150: … ) » und « für 200 » werden Worte (JUMEAU-1, J1-16)
+24.12. 13:34 · 7118fa5fd6d1705d3ecf79c2498f09f21a588dce · Seite: Funktionsnummern in den Sätzen des Kerns werden Worte; Autopilot « 28 Tage » und « an, seit » ohne schiefen Satz; Krise sagt « in dieser Probe nicht geprüft »; Kachel « Acht Bedingungen » zählt wie die Zeilen (JUMEAU-1, J1-16 bis J1-19)
+24.12. 13:27 · a67093b0de2c45b847010455bc7d389e91ca8bcf · Seite, Fall « Recht fehlt »: der Titel zählt Rollen wie die Zeilen darunter, nicht Personen (JUMEAU-1, J1-15)
+24.12. 13:06 · fd2b075a64757915bbe9b7a1a033f4683ff37b38 · Seite, « In der App übernehmen »: das Warum ist der Satz der Stadt, ohne Funktionsnummern, fremde Namen und abgeschnittenes Ende (JUMEAU-1, J1-10)
+24.12. 13:39 · b61b170fa579559f8b29df00ccc7fcf53b146caa · Seite, « Nachtrag nötig? » : liest auch « % des Vertrags abgerufen » (K7)
+24.12. 12:43 · 482e85d381c81954ccb162780a7d5fa499777745 · Seite, « Geht die ganze Woche auf? »: Bedingung ohne Kernrechnung zeigt den Stand der Brücke statt « nicht gelesen » (JUMEAU-1, J1-05)
+24.12. 12:23 · 4132b56358e2e7ae780e26a63ce01667e1fb2813 · Seite, Gedächtnis: « Vorhersage und Ergebnis » nennt alle sieben Bahnhöfe, kein « undefined » mehr (JUMEAU-1, J1-08)
+24.12. 12:23 · 13c20ee4da78d9d857b3f52314bb3f03ffc5bf3e · Seite, Autopilot: Solange gelesen wird, sagt « Echter Betrieb » nur « wird gerade gelesen » (JUMEAU-1, J1-09)
+24.12. 12:19 · 8c818b30ab00b184f3779b80863151b0cb2ca49c · Seite, Verlauf: Die Kopie ohne App sagt weiter « nicht gelesen », in der App sind die Tage davor gelesen und leer (JUMEAU-1, J1-03, Probe test-26-tage)
+24.12. 11:56 · e5daeefcd2a72a667c44b224026648b57cf3c558 · Seite, Autopilot: « Seit wann » nennt eine Uhrzeit nur, wenn sie gelesen ist (JUMEAU-1, J1-01)
+24.12. 11:56 · 9b6c8399115a7cafac15068998efd64b9a87dcd3 · Seite, « Was hält es aus? »: Fällt eine Unterkunft aus, trägt sie ihren Namen, ihr eigenes Zeichen und ihre eigene Rechnung (JUMEAU-1, J1-02)
+24.12. 11:56 · 4e2e173716c2c5ff7e966810b0dcd0e81e602cfb · Seite, Band der Motoren: « Was kostet es? » passt in zwei Zeilen, « mind. » steht bei der Einheit (JUMEAU-1, J1-04)
+24.12. 11:56 · 6171f7bd2ee9879aec7f00fc4cb3de2693275d7d · Seite, Verlauf: Ein gelesener Tag ohne Eintrag sagt « nichts eingetragen », nicht mehr « nicht gelesen » (JUMEAU-1, J1-03)
+24.12. 11:50 · eee393fa55c742e570db8f131a268682f4ed0b30 · Page : prévision et précision dès la première semaine mesurée, avec le nombre de semaines et de cas ; « Gelernt » sans minimum de 13 semaines
+24.12. 10:02 · 74a5f1e45dc888fa6b3590a61ec4f99128a32cd5 · Ancienne ville : Vergleich et Ergebnis seulement pour la Leitung, comme aujourd'hui

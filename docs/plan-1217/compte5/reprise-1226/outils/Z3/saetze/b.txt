@@ -1,0 +1,510 @@
+# pers-f1
+Ablaufende Scheine?
+Welche Zertifikate enden bald?
+Nachweise mit Frist
+Was läuft im Januar ab?
+Bald ungültige Papiere
+Befähigungen kurz vor Ablauf
+Wer muss verlängern?
+Tauglichkeiten demnächst fällig?
+Ausweise bald tot
+Ablaufliste Personal
+Bevor mir wieder einer am Tor stehen bleibt, zeig mir bitte, bei welchen Leuten in den nächsten Wochen ein Papier ungültig wird.
+Ich möchte die Termine beim Betriebsarzt früh genug buchen, wessen Untersuchung läuft denn als Nächstes aus?
+Für das neue Quartal will ich wissen, welche Scheine wir erneuern müssen, damit niemand gesperrt wird.
+Die Fahrdienstleitung lässt keinen ohne gültige Karte rein, also welche Karten verfallen in Kürze?
+Mir ist egal, was schon abgelaufen ist, ich will nur sehen, was in den nächsten dreißig Tagen verfällt.
+Letztes Jahr haben wir drei Erneuerungen verschwitzt, darum bitte einmal alle Bescheinigungen mit nahem Enddatum.
+Kannst du mir sagen, welche Qualifikationen unserer Leute nicht mehr lange gelten, sortiert nach Datum?
+Wenn der Prüfer im Februar kommt, welche Unterlagen der Mitarbeiter wären bis dahin verfallen?
+Ich sitze an der Schulungsplanung und frage mich, wessen Befähigung als Erste ausläuft.
+Einmal quer durch alle Akten: Wo steht ein Gültigkeitsdatum, das bald erreicht ist?
+äh welche nachweise laufen denn bald ab
+ja hallo ähm bei wem wird was ungültig jetz demnächst
+du sag ma wessen schein is als nächstes dran
+also äh ich brauch die die im januar oder februar ablaufen
+hör ma sipo scheine welche sind bald rum
+moment ähm welche untersuchungen müssen wir neu machen
+ja und bei den papieren was hält nich mehr lang
+guck ma eben wer bald nich mehr gültig is
+äh vier wochen noch oder weniger bei welchen nachweisen
+sach ma welche sachen müssen wir verlängern bei den leuten
+Welle Schei laufet bald ab?
+Wos laaft'n bald o bei de Leit?
+Wat för Papieren loopt bald ut?
+Bei wem looft'n demnächst wat ab?
+Papier von Kollege bald kaputt Datum, welche?
+Welche Ausweis nur noch kurz gut?
+Welli Nochwies laufe bald ab?
+Wat läuf dann bei de Lück bald av?
+Welche Scheine sin'n bald ieber'n Termin?
+Bescheinigung Ende bald, wer neue machen?
+=> fz-f4 Wer muss seinen Führerschein bald verlängern?
+=> fz-f3 Bei welchem Wagen ist der TÜV bald fällig?
+=> pers-f31 Was läuft bei Oda demnächst aus?
+=> ma-f14 Muss ich bald einen Schein erneuern?
+=> sm-f11 Was wird im nächsten Monat überall fällig?
+=> pers-f8 Bis wann geht der Lehrgang von Joris?
+=> unt-f7 Welcher Mietvertrag für Unterkünfte ist bald vorbei?
+=> qm-f2 Welche Maßnahme hätte schon fertig sein sollen?
+=> fz-f12 Welcher Wagen hat keine Versicherung?
+=> frei-f5 Welche Aufträge sind Ende des Monats vorbei?
+# pers-f2
+Gesperrte Leute?
+Wer darf nicht rein?
+Nicht einsetzbar wer?
+Sperrliste mit Grund
+Wen lässt das System nicht zu?
+Rote Mitarbeiter
+Wer fällt für die Planung weg?
+Einsatzverbot für wen?
+Unplanbare Kollegen und Ursache
+Wer steht auf Stopp?
+Ich ziehe Namen in den Plan und einige werden abgewiesen, wer gehört alles dazu und aus welchem Grund?
+Bevor ich mit der Besetzung anfange, sag mir gleich, welche Leute ich gar nicht erst versuchen muss.
+Es gibt ja immer ein paar, die wegen fehlender Papiere draußen bleiben, wer ist das im Moment?
+Der Disponent behauptet, wir hätten genug Personal, aber wie viele davon sind blockiert und woran liegt es?
+Für die Runde um neun brauche ich alle, die zurzeit nicht eingesetzt werden dürfen, mit jeweils einem Satz dazu.
+Wenn ich die Verfügbaren abziehe, bleiben die übrig, die nicht dürfen, und genau die will ich samt Begründung sehen.
+Ein Kollege rief an und fragte, warum er keine Schichten bekommt, das betrifft bestimmt noch andere, welche denn?
+Kannst du alle auflisten, die im Augenblick wegen Untersuchung, Unterweisung oder Vertrag nicht auf die Baustelle dürfen?
+Nicht die Urlauber und nicht die Kranken, ich meine die, bei denen die App sagt, dass sie nicht eingeplant werden können.
+Mich würde interessieren, wer im Moment auf der Bank sitzt, weil ihm etwas fehlt.
+äh wen darf ich denn grad nich einplanen
+ja hallo ähm welche leute sind gesperrt und wieso
+du sag ma warum sind da welche rot und wer is das
+also äh bei wem sagt der nein beim planen
+hör ma wer is nich einsetzbar im moment
+moment ähm fünf leute sind da blockiert glaub ich welche
+ja und warum gehn die nich in den plan rein also wer alles
+guck ma wer nich darf und was da los is
+äh die liste mit den gesperrten bitte
+sach ma wen kann ich vergessen für die planung und warum
+Wen derf i net eiplana ond worom?
+Wen derf i ned eiteiln und warum ned?
+Wokeen dörf ik nich inplanen?
+Wen darf ick'n nich einplanen und wieso?
+Welche Leute verboten arbeiten und warum?
+Kollege nicht gehen in Plan, wer alles?
+Wär darf nit yplant wärde?
+Wen darf ich dann nit enplane un woröm?
+Wer darf'n ne eingeplant wer'n?
+System sagt nein für welche Person?
+=> pers-f3 Was muss Arvid noch bringen, damit er arbeiten darf?
+=> plan-f8 Wer ist nächste Woche nicht da?
+=> plan-f2 Wer hat am Dienstag keine Schicht?
+=> plan-f5 Wer hatte zu wenig Pause zwischen den Schichten?
+=> pers-f37 Wer hat die Belehrung noch vor sich?
+=> plan-f30 Wer hat diese Woche schon zu viele Stunden?
+=> nb-f1 Wen haben wir schon ewig nicht mehr eingesetzt?
+=> pers-f18 Wer arbeitet hier ohne Vertrag?
+=> lohn-f3 Woran hängt die Abrechnung von Linus?
+=> pers-f1 Welche Untersuchungen müssen demnächst neu gemacht werden?
+# pers-f3
+Was braucht Joris noch?
+Warum ist Cleo gesperrt?
+Dario fehlt welches Papier?
+Was hält Enno auf?
+Wie kriege ich Alba frei?
+Linus einsetzbar machen
+Woran scheitert Oda?
+Bens Sperre, wieso?
+Fehlende Voraussetzung bei Arvid
+Was muss Piet nachreichen?
+Ich wollte Cleo für Samstag einteilen und bekam eine Absage, was genau steht ihr im Weg?
+Der Neue heißt Joris und soll am Montag anfangen, was müssen wir bis dahin noch erledigen, damit er in den Plan darf?
+Alba steht in der Nähe und hätte Zeit, aber die App sagt nein, welche Bescheinigung fehlt ihr denn?
+Bevor ich Dario anrufe, will ich wissen, was er mitbringen muss, damit seine Sperre verschwindet.
+Mit Oda war doch alles in Ordnung, wieso lässt sie sich auf einmal nicht mehr zuweisen?
+Wenn ich Linus noch diese Woche brauche, welche Schritte sind bei ihm offen?
+Sag mir bitte bei Enno Punkt für Punkt, was fehlt, bis er wieder als einsetzbar gilt.
+Ben sagt, er hätte alles abgegeben, trotzdem ist er blockiert, woran liegt es bei ihm?
+Für Arvid hat der Betriebsarzt schon grünes Licht gegeben, was hindert ihn jetzt noch?
+Damit Piet am Freitag auf die Baustelle kann, muss ich was besorgen?
+äh was fehlt dem piet noch damit er rein darf
+ja hallo ähm warum geht der joris nich in den plan
+du sag ma was is bei der alba los wieso is die gesperrt
+also äh der dario was brauch der noch
+hör ma der ben kann nich eingeplant werden woran liegts
+moment ähm enno sandmark was muss der noch vorlegen
+ja und bei linus fehlt da nur eins oder mehr damit er arbeiten kann
+guck ma eben warum die oda rot is
+äh cleo soll morgen los was fehlt da noch
+sach ma was muss ich machen dass der arvid wieder geht
+Was braucht dr Piet no, dass er schaffa derf?
+Wos fehlt'n am Ben no, dass er eiteilt wern ko?
+Wat fehlt Enno noch, dat he mit kann?
+Wat braucht'n der Joris noch, damit er rin darf?
+Warum Dario nicht darf arbeiten, was fehlt?
+Alba nicht gehen in Plan, welche Papier noch?
+Was fählt em Linus no zum Schaffe?
+Wat brucht dä Arvid noch, domet hä darf?
+Was fehlt'n der Oda noch, dass'se eingeplant wer'n kann?
+Cleo gesperrt, was machen für gut?
+=> pers-f35 Welche Unterlagen fehlen in Ennos Akte?
+=> pers-f2 Wer ist zurzeit überhaupt gesperrt?
+=> plan-f17 Hat Piet am Donnerstag Zeit?
+=> plan-f43 Hat Ben genug Ruhe bis zur nächsten Schicht?
+=> pers-f31 Welche Papiere von Dario verfallen bald?
+=> lohn-f3 Warum kann ich Cleo noch nicht abrechnen?
+=> ma-f3 Was brauche ich noch, um morgen starten zu dürfen?
+=> pro-f2 Was fehlt uns noch, um den Auftrag Probeheim zu schaffen?
+=> plan-f12 Mit wie vielen Stunden steht Oda im Plan?
+=> sm-f10 Was hängt alles an Joris?
+# pers-f4
+Unterweisung Testdorf vollständig?
+Baustellenunterweisung offen, wer?
+Einweisungen Probeheim fehlen?
+Belehrung Musterstadt komplett?
+Unterschrift Unterweisung Modellingen
+Ortskunde fehlt wem?
+Wer ohne Einweisung in Beispielhausen?
+Sicherheitsunterweisung Übungstal Lücken
+Fehlende Unterweisungen je Baustelle
+Darf das Team in Testdorf anfangen?
+In Probeheim geht es am Montag los, hat dort jeder die Einweisung für diese Baustelle bekommen oder fehlen noch welche?
+Der Kunde verlangt, dass alle vor dem ersten Einsatz unterwiesen sind, wie sieht das für Modellingen aus?
+Ich stehe gleich in Musterstadt vor dem Team und muss wissen, wen ich dort noch belehren muss.
+Bei der Kontrolle auf der Baustelle Übungstal wird als Erstes nach den Unterweisungen gefragt, was würde da fehlen?
+Zwei von der Mannschaft in Beispielhausen sind neu dazugekommen, haben die den Zettel mit den örtlichen Gefahren unterschrieben?
+Bevor wir in Testdorf das Gleis betreten, brauche ich Gewissheit über die Sicherheitsunterweisung der ganzen Truppe.
+Mir geht es nicht um die Jahresunterweisung, sondern um die für die Baustelle Probeheim, bei wem ist die offen?
+Zeig mir für die Baustelle Gleis Beispiel, welche Themen noch nicht unterwiesen wurden.
+Wenn heute der Sicherheitsmann nach Modellingen kommt, welche Unterschriften kann ich ihm nicht zeigen?
+Auf welcher Baustelle hapert es gerade mit den Einweisungen und welche sind das?
+äh in testdorf wer hat da noch keine unterweisung
+ja hallo ähm die einweisung für probeheim ham die alle
+du sag ma was fehlt noch an unterweisungen für musterstadt
+also äh baustelle modellingen sind da alle belehrt
+hör ma für übungstal die unterweisung is die durch
+moment ähm acht leute in beispielhausen und wie viele sind unterwiesen
+ja und die neue baustelle ham die da alle unterschrieben
+guck ma eben welche unterweisung in testdorf noch offen is
+äh gleis beispiel sicherheitsunterweisung fehlt da was
+sach ma können die in probeheim schon rein oder fehlt die belehrung
+Hend die en Testdorf älle ihr Unterweisung?
+Hom de in Modellingen scho olle de Unterweisung?
+Hebbt de in Probeheim al ehr Ünnerwiesen?
+Ham die in Musterstadt schon alle ihre Unterweisung?
+Baustelle Testdorf, Leute noch nicht Sicherheit erklärt?
+Probeheim welche Unterweisung nicht gemacht für Baustelle?
+Händ die in Übungstal scho d'Unterwysig gha?
+Han die in Beispielhausen ald all ehr Ungerwiesung?
+Ham'n die in Modellingen de Unterweisung schon alle?
+Neue Baustelle, wer nicht unterschrieben Papier Sicherheit?
+=> pers-f37 Wer muss die jährliche Unterweisung noch machen?
+=> pers-f36 Was für Kurse kommen als Nächstes?
+=> dok-f1 Welche Unterlagen brauchen wir noch für Testdorf?
+=> qm-f15 Welche Kontrollen wurden noch nicht gemacht?
+=> qm-f5 Was würde der Prüfer in Musterstadt bemängeln?
+=> mat-f3 Fehlt der Schicht in Probeheim noch Material?
+=> ma-f9 Was heißt Sperrpause in meiner Unterweisung?
+=> ma-f4 Muss ich noch irgendwas unterschreiben?
+=> ln-f9 Wo hat der Kunde den LN noch nicht unterschrieben?
+=> plan-f28 Ist für diese Woche alles fertig vorbereitet?
+# pers-f5
+Resturlaub Piet?
+Alba Urlaub übrig?
+Urlaubskonto von Linus
+Wie viel frei bleibt Oda?
+Hat Ben noch Urlaub?
+Ennos verbleibende Tage
+Rest bei Cleo?
+Urlaubsstand Dario
+Joris, noch Tage da?
+Arvids Urlaubsguthaben
+Alba will im Februar zwei Wochen weg, reicht ihr Guthaben dafür überhaupt noch aus?
+Bevor ich den Antrag von Piet unterschreibe, muss ich wissen, wie viele Tage ihm dieses Jahr noch zustehen.
+Der Dario hat im Sommer schon lange gefehlt, was ist denn von seinem Jahresurlaub noch übrig?
+Ich habe Linus am Telefon, er will wissen, was auf seinem Urlaubskonto steht, kannst du mir das sagen?
+Bis Ende März muss der alte Urlaub weg sein, wie viele Tage schleppt Enno noch mit?
+Cleo hat heute gefragt, ob noch was geht vor Silvester, also welcher Rest steht bei ihr drin?
+Wenn ich Joris jetzt drei Tage gebe, wie viel bleibt ihm danach noch für den Rest des Jahres?
+Laut Oda sind es noch elf Tage, laut meiner Liste neun, was sagt denn die App?
+Beim Austritt müssen wir die offenen Tage auszahlen, wie viele wären das bei Arvid?
+Nicht wie viel Ben schon hatte, sondern wie viel er noch nehmen kann, möchte ich wissen.
+äh wie viel urlaub hat denn der piet noch
+ja hallo ähm die oda will frei hat die noch tage
+du sag ma beim enno was is da noch übrig an urlaub
+also äh linus resturlaub bitte
+hör ma wie viele tage kann die cleo noch nehmen
+moment ähm sinds bei ben noch zwölf oder dreizehn tage
+ja und der dario wie viel steht dem noch zu
+guck ma eben was der joris noch hat an freien tagen
+äh alba resturlaub dieses jahr wie viel
+sach ma hat der arvid sein urlaub schon alle verbraucht oder is da noch was
+Wia viel Urlaub hot dr Linus no?
+Wia vui Urlaub hod'n da Ben no?
+Woveel Urlaub hett Enno noch?
+Wie ville Urlaub hat'n Oda noch?
+Dario noch wie viel Tage frei nehmen kann?
+Piet Urlaub Rest wie viel Tag?
+Wie vil Ferie hät d'Alba no?
+Wie vill Urlaub hät dann dä Arvid noch?
+Wie viel Urlaub hat'n der Joris noch iebrig?
+Cleo Urlaub bleiben noch, Zahl bitte?
+=> pers-f34 Wie viele Urlaubstage hat Piet schon verbraucht?
+=> ma-f6 Wie viele freie Tage stehen mir noch zu?
+=> pers-f33 Welche Urlaubswünsche muss ich noch entscheiden?
+=> plan-f17 Ist Ben am Montag verfügbar?
+=> pers-f32 Wie oft hat Alba dieses Jahr krank gefehlt?
+=> plan-f12 Wie viele Stunden steht Linus nächste Woche drin?
+=> pers-f20 Wer ist gerade auf unbezahltem Urlaub?
+=> lohn-f15 Hat Dario noch einen Vorschuss offen?
+=> plan-f8 Wer hat nächste Woche Urlaub?
+=> lohn-f8 Wie viele Überstunden hat das Team von Oda?
+# pers-f6
+Offene Anträge
+Was muss ich genehmigen?
+Anträge im Korb?
+Welche Gesuche warten?
+Unbeantwortete Anträge der Leute
+Was liegt zur Freigabe da?
+Noch nicht entschiedene Anträge
+Wer hat was beantragt?
+Antragsstapel zeigen
+Wünsche vom Personal offen?
+Nach drei Tagen Abwesenheit schaue ich zuerst, welche Anträge der Mitarbeiter in der Zwischenzeit hereingekommen und noch nicht beantwortet sind.
+Mehrere haben sich beschwert, dass sie keine Antwort bekommen, auf welche Anträge haben wir denn noch nicht reagiert?
+Egal ob Vorschuss, Tausch oder Urlaub, zeig mir bitte alles, was die Leute beantragt haben und noch auf ein Ja oder Nein wartet.
+Bevor ich ins Wochenende gehe, will ich den Eingang mit den Anträgen leer haben, was ist da noch drin?
+Die Verwaltung fragt, wie viele Anträge noch unbearbeitet sind und von wem sie stammen.
+Ich möchte nur die sehen, bei denen noch keine Entscheidung gefallen ist, also keine genehmigten und keine abgelehnten Anträge.
+Sag mir bitte, von wem gerade ein Antrag wartet und worum es darin geht.
+Heute früh stand da eine rote Zahl bei den Anträgen, was steckt denn dahinter?
+Kannst du mir die Anträge der Reihe nach vorlesen, die noch keiner angefasst hat?
+Wenn ich jetzt eine halbe Stunde Zeit habe, welche Anträge vom Personal kann ich abarbeiten?
+äh welche anträge sind denn noch offen
+ja hallo ähm liegt da noch was zum genehmigen
+du sag ma wer wartet auf ne antwort von uns wegen antrag
+also äh anträge alle die noch nich entschieden sind
+hör ma ham wir noch anträge rumliegen
+moment ähm sieben anträge oder acht was is da offen
+ja und die anträge von letzter woche sind die durch oder welche nich
+guck ma eben was die leute alles beantragt ham
+äh was muss ich noch absegnen an anträgen
+sach ma is im antragskorb noch was drin
+Was fir Anträg send no offa?
+Wos fia Anträg san no do?
+Wat för Andrääg liggt noch open?
+Wat liecht'n noch an Anträjen rum?
+Antrag von Leute, noch nicht ja oder nein, welche?
+Papier Antrag warten, wie viele und wer?
+Welli Aträg sind no offe?
+Wat sin dann noch för Aandräg offe?
+Was sin'n noch fir Anträge offen?
+Leute fragen etwas mit Antrag, ich noch nicht antworten, zeigen?
+=> pers-f33 Von wem liegt noch ein Urlaubsantrag da?
+=> fuel-f1 Welche Anfragen für Tankgeld sind noch offen?
+=> ma-f26 Ist mein Antrag durch?
+=> lohn-f15 Wer hat noch einen Vorschuss zurückzuzahlen?
+=> sm-f17 Was brauche ich heute alles freizugeben?
+=> koo-f1 Was steht heute bei mir auf dem Zettel?
+=> zw-f1 Wo wartet Wily auf mein Einverständnis?
+=> lohn-f18 Wer hat seine Stunden beanstandet und noch keine Antwort?
+=> koo-f4 Was muss die Geschäftsführung noch entscheiden?
+=> nb-f6 Welche Sachen habe ich heute schon genehmigt?
+# pers-f7
+PSA Jahreskosten?
+Ausgaben für Arbeitsschuhe
+Was zahlen wir für Helme?
+Schutzkleidung Summe dieses Jahr
+Westenkosten insgesamt
+Geld für PSA 2026
+Teuerste Schutzausrüstung?
+Wie teuer war die Schutzkleidung?
+PSA Budget verbraucht?
+Kosten Sicherheitsschuhe
+Für die Jahresplanung brauche ich eine Zahl: Wie viel Geld ist für Helme, Schuhe und Westen zusammen weggegangen?
+Der Lieferant hat die Preise erhöht, darum will ich wissen, was uns die Schutzkleidung dieses Jahr gekostet hat.
+Jeder Neue bekommt ja die komplette Ausstattung, was kommt da übers Jahr an Euro zusammen?
+Die Geschäftsführung findet, dass wir zu viel für Arbeitsschutzkleidung ausgeben, stimmt das und um welche Summe geht es?
+Kannst du mir ausrechnen, was wir pro Kopf für Schutzausrüstung bezahlt haben?
+Ich vergleiche gerade mit dem Vorjahr, wie hoch liegen die Kosten für PSA denn bisher?
+Mir reicht der Betrag, keine Liste, wie viel haben wir in Schutzausrüstung gesteckt?
+Bevor wir noch einmal zwanzig Paar Schuhe bestellen, sag mir, was wir dafür schon ausgegeben haben.
+Beim Steuerberater wird nach den Aufwendungen für Schutzkleidung gefragt, welchen Wert soll ich nennen?
+Was hat uns die ganze Sicherheitsausstattung der Mannschaft seit Januar gekostet?
+äh was kostet uns denn die psa im jahr
+ja hallo ähm wie viel geld is für schuhe und helme weg
+du sag ma schutzkleidung was ham wir da ausgegeben
+also äh die summe für die ganzen westen und so
+hör ma warn das mehr wie zweitausend euro für psa
+moment ähm schutzausrüstung kosten dieses jahr bitte
+ja und die sicherheitsschuhe was ham die gekostet
+guck ma eben was wir für arbeitsschutzsachen bezahlt ham
+äh is die psa teurer geworden wie viel is es jetz
+sach ma was geht da an geld raus für die klamotten
+Was koschtet ons d'Schutzausrüschtung em Johr?
+Wos kost uns'n de Schutzausrüstung heia?
+Wat kost uns de Schuulkledaasch in't Johr?
+Wat kost'n uns die Schutzkleidung ditt Jahr?
+Helm und Schuhe Preis alles zusammen Jahr?
+Wie viel Geld Firma bezahlt für Sicherheit Kleidung?
+Was choschtet üs d'Schutzusrüschtig?
+Wat kost uns dann de Schutzkleidung em Johr?
+Was kosten'n uns de Schutzsachen dieses Jahr?
+Weste, Helm, Schuh, wie viel Euro dieses Jahr?
+=> pers-f17 Wer hat welche Schutzsachen bekommen?
+=> pers-f38 Wie viele Warnwesten sind noch da?
+=> mat-f22 Wie viel Geld steckt in unserem Lager?
+=> wi-f9 Was geben wir im Monat insgesamt aus?
+=> wi-f17 Was zahlen wir für gemietete Geräte?
+=> fz-f5 Was kosten uns die Autos im Monat?
+=> unt-f10 Wie viel geben wir im Monat für Pensionen aus?
+=> ma-f29 Brauche ich morgen einen Helm?
+=> lohn-f19 Was haben wir diesen Monat an Spesen?
+=> wi-f33 Wofür geben wir am meisten aus?
+# pers-f8
+Lehrgang Ende wann?
+Kurs von Piet bis wann?
+Schulungsende Januar
+Wann ist die Fortbildung vorbei?
+Enddatum der Schulungen
+Welche Kurse laufen noch?
+Seminar zu Ende wann?
+Wann kommt Linus vom Lehrgang?
+Laufende Schulungen mit Schluss
+Letzter Kurstag?
+Zwei unserer Leute sitzen gerade im Lehrgang, wann sind die fertig und wieder auf der Baustelle?
+Damit ich sie wieder einplanen kann, brauche ich das Enddatum von jeder laufenden Schulung.
+Alba macht doch gerade den Kurs zum Sicherungsposten, bis wann geht der noch?
+Die Schule hat die Termine verschoben, was steht jetzt bei uns als Ende der einzelnen Lehrgänge?
+Wenn die Fortbildung in dieser Woche aufhört, könnte Joris am Montag fahren, stimmt das Datum?
+Ich sehe nur, wann die Kurse angefangen haben, mir fehlt aber, wann sie jeweils aufhören.
+Welche von den Schulungen ist als Erste durch und welche zieht sich am längsten hin?
+Für die Planung im Januar muss ich wissen, welche Teilnehmer bis dahin ihren Lehrgang beendet haben.
+Kannst du bei allen laufenden Kursen dazuschreiben, an welchem Tag Schluss ist?
+Ben ist seit zwei Wochen auf Lehrgang, wie lange fehlt er uns noch?
+äh wann is die schulung von der alba fertig
+ja hallo ähm welcher kurs geht bis wann
+du sag ma der lehrgang is der am freitag rum
+also äh die schulungen die grad laufen wann enden die
+hör ma wann ham die ausgelernt mit dem sipo kurs
+moment ähm endet der kurs am dreißigsten oder später
+ja und die fortbildung in testdorf bis wann is die
+guck ma eben wann der ben mit der schule durch is
+äh schulung ende datum bitte von allen
+sach ma wie lang sitzen die noch im kurs
+Wann isch dia Schulung rom?
+Wann is'n da Kurs gar?
+Wannehr is de Schoolung to Enn?
+Wann is'n der Lehrgang vorbei?
+Kurs fertig welche Tag für welche Leute?
+Lernen Sipo, bis wann Kollege in Schule?
+Wenn isch dä Kurs fertig?
+Wann es dann dä Lehrgang am Eng?
+Wann is'n die Schulung alle?
+Schule für Arbeit letzte Tag wann ist?
+=> pers-f36 Welche Kurse sind als Nächstes geplant?
+=> ma-f28 Wann muss ich zur nächsten Schulung?
+=> pers-f1 Welche Qualifikationen gelten nicht mehr lange?
+=> pers-f37 Wer war noch nicht bei der Belehrung?
+=> frei-f5 Welcher Auftrag ist in diesem Monat fertig?
+=> pro-f6 Welches Projekt hört als Nächstes auf?
+=> pers-f12 Wer hat einen Ersthelferkurs gemacht?
+=> plan-f10 Was ist im Plan neu seit gestern?
+=> plan-f8 Wer fehlt nächste Woche alles?
+=> nb-f2 Von wann bis wann geht die Schicht in Probeheim?
+# pers-f9
+Mitarbeiterzahl?
+Wie viele Köpfe?
+Personalstärke heute
+Belegschaft gesamt
+Wie groß ist die Truppe?
+Anzahl Beschäftigte
+Wie viele sind wir?
+Leute insgesamt?
+Kopfzahl bitte
+Aktive Mitarbeiter, Anzahl
+Für den Antrag bei der Versicherung muss ich eintragen, wie viele Leute bei uns angestellt sind.
+Die Berufsgenossenschaft will zum Jahresende eine Kopfzahl haben, mit welcher rechnen wir?
+Ich bestelle Kalender für die ganze Mannschaft, für wie viele Personen muss ich da rechnen?
+Vor zwei Jahren waren wir knapp dreißig, wie viele Beschäftigte stehen heute in der Liste?
+Ohne die Ausgetretenen gezählt, wie viele Menschen arbeiten im Moment für uns?
+Bei der Bank fragen sie nach der Größe des Unternehmens, wie viele Angestellte darf ich angeben?
+Mir geht es um alle zusammen, Büro und Baustelle, wie viele sind das?
+Sag mir bitte kurz, wie viel Personal wir derzeit haben, ich brauche nur die Zahl.
+Ich will die Weihnachtsfeier planen und wüsste gern, wie viele Kollegen wir mittlerweile sind.
+Wenn du jeden aktiven Mitarbeiter einmal zählst, auf welche Summe kommst du?
+äh wie viele leute ham wir eigentlich
+ja hallo ähm wie viele sind wir denn jetz im ganzen
+du sag ma die anzahl von unsern mitarbeitern
+also äh personal wie viele köpfe sind das
+hör ma sind wir schon über vierzig leute oder nich
+moment ähm mitarbeiter gesamt also mit büro
+ja und wie viele arbeiten jetz bei uns grad
+guck ma eben wie viele angestellt sind
+äh zahl der mitarbeiter bitte ohne die alten
+sach ma wie viel mann sind wir jetz
+Wia viel Leit hen mr eigentlich?
+Wia vui Leit hamma jetzt?
+Woveel Lüüd sünd wi egens?
+Wie ville Leute sin wa'n jetze?
+Firma wie viel Arbeiter hat?
+Wie viel Mensch arbeiten bei uns alle zusammen?
+Wie vil Lüt simmer?
+Wie vill Lück sin mer dann?
+Wie viele Leite sin mer'n insgesamt?
+Alle Kollege zählen, wie viel ist?
+=> sys-f6 Wie viele Benutzerkonten gibt es?
+=> pers-f14 Wie viele von uns sind Sipo?
+=> pers-f10 Wer hat gerade erst angefangen?
+=> plan-f1 Wer ist heute alles auf der Baustelle?
+=> plan-f11 Auf wie vielen Baustellen sind wir diese Woche?
+=> plan-f13 Wie viele Schichten hatten wir im November?
+=> sys-f21 Steht jemand zweimal in der Mitarbeiterliste?
+=> plan-f29 Haben wir für nächste Woche genügend Personal?
+=> unt-f12 Wer schläft gerade in den Unterkünften?
+=> plan-f25 Auf welcher Baustelle stehen die meisten Leute?
+# pers-f10
+Neue Kollegen?
+Wer fing diesen Monat an?
+Neuzugänge zeigen
+Frisch eingestellt?
+Eintritte im Dezember
+Wer ist dazugekommen?
+Neue Gesichter
+Letzte Einstellungen
+Anfänger bei uns?
+Wen haben wir neu?
+Ich kenne die halbe Mannschaft nicht mehr, wer hat denn in den letzten Wochen alles bei uns angefangen?
+Für den Rundgang am Montag möchte ich die begrüßen, die seit Kurzem dabei sind, wie heißen sie?
+Die Schutzkleidung muss für jeden Einsteiger bestellt werden, also wen haben wir im letzten Monat eingestellt?
+Bevor ich die Zugänge für die App verschicke, brauche ich die Namen der neuen Leute.
+Beim Mittagessen saß einer, den ich nicht kannte, welche Kollegen sind denn erst kürzlich zu uns gestoßen?
+Die Verwaltung hat drei Verträge unterschrieben, wer sind die drei Neuen?
+Sortier mir bitte die Leute nach Eintrittsdatum, die jüngsten Einstellungen zuerst.
+Wer noch in der Probezeit steckt, bekommt einen Paten, um welche Personen geht es da?
+Kannst du mir sagen, wen wir seit dem Sommer dazugewonnen haben?
+Mich interessiert, ob in dieser Woche jemand seinen ersten Arbeitstag hatte.
+äh wer is denn neu bei uns
+ja hallo ähm welche leute ham jetz frisch angefangen
+du sag ma die neuen wie heißen die nochma
+also äh wer is im november dazugekommen
+hör ma ham wir neue eingestellt und wen
+moment ähm zwei neue sinds glaub ich wer is das
+ja und seit letztem monat wer is da neu dabei
+guck ma eben wer als letztes eingestellt worden is
+äh neuzugänge dieses quartal bitte
+sach ma wer hat denn am ersten angefangen
+Wer isch nei bei ons?
+Wer is'n nei bei uns?
+Wokeen is nee bi uns?
+Wer is'n neu bei uns dazujekommen?
+Neue Leute in Firma, Name bitte?
+Wer kommen neu arbeiten letzte Monat?
+Wär isch neu bi üs?
+Wä es dann neu bei uns?
+Wer is'n neu bei uns angefang'n?
+Kollege ganz frisch in Firma, welche?
+=> pers-f15 Wann hat Oda bei uns angefangen?
+=> pers-f21 Wer ist nicht mehr bei uns?
+=> pro-f9 Welche Projektanfragen kamen frisch rein?
+=> qm-f14 Was ist an Abweichungen neu gemeldet worden?
+=> pers-f9 Wie viele Angestellte zählt die Firma?
+=> sys-f2 Was ist seit gestern neu im System?
+=> sys-f4 Wer hat sich heute eingeloggt?
+=> pers-f18 Welcher Neue hat noch nichts unterschrieben, also keinen Arbeitsvertrag?
+=> nb-f4 Wer war noch nie auf der Baustelle Testdorf?
+=> dok-f7 Was wurde heute an Dateien hochgeladen?

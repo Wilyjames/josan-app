@@ -1,0 +1,5 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 } }); await p.goto('file://' + process.argv[2]); await p.waitForFunction('window.FERTIG===1', null, { timeout: 90000 });
+console.log(JSON.stringify(await p.evaluate(() => { const w = R.basis({ art: 'woche' }), J = ZUSATZ.kern.jetzt, f = x => x == null ? null : Array.isArray(x) ? [x.length, x[0] && typeof x[0] === 'object' ? Object.keys(x[0]) : typeof x[0]] : typeof x === 'object' ? Object.keys(x).slice(0, 12) : typeof x;
+  const l = Array.isArray(w.schichten) ? w.schichten : [], aus = l.map(s => ({ von: s.von, bis: s.bis, off: s.off != null ? s.off : s.offen, min: s.min })).filter(s => s.off);
+  return { schichten: f(w.schichten), woche: f(w.woche), summe: w.summe, offen: aus.map(s => [s.off, s.bis != null ? s.bis - J : null, s.von != null ? s.von - J : null]) }; }), null, 0).slice(0, 2400)); await b.close();

@@ -1,0 +1,7 @@
+import path from 'node:path'; import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright'); import { oeffne, alsFn } from '/tmp/claude-0/s/982755148180/scratchpad/final/abnahme/lib.mjs';
+const [seite, aus, W, H, voll] = process.argv.slice(2), b = await chromium.launch(), c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }), p = await c.newPage();
+await oeffne(p, path.resolve(seite)); await p.waitForFunction(alsFn('window.FERTIG===1'), null, { timeout: 90000 }); await p.waitForTimeout(600);
+await p.evaluate((v) => { S.ruhig = true; S.spielt = false; if (!!S.voll !== !!v) act('voll'); }, +voll); await p.waitForTimeout(700);
+const lies = () => p.evaluate(() => ({ scale: S.scale, ox: S.ox, oy: S.oy, zoom: S.zoom, px: S.px, py: S.py, sz: (r => [r.left, r.top, r.width, r.height].map(Math.round))(document.getElementById('szene').getBoundingClientRect()), um: (e => e && (r => [r.left, r.top, r.width, r.height].map(Math.round))(e.getBoundingClientRect()))(document.querySelector('#umland')) }));
+console.log('vor', JSON.stringify(await lies())); await p.screenshot({ path: aus + '-a.png' });
+await p.evaluate(() => { S.zoom = 1; S.px = S.py = 0; lage(); }); await p.waitForTimeout(300); console.log('nach', JSON.stringify(await lies())); await p.screenshot({ path: aus + '-b.png' }); await b.close();

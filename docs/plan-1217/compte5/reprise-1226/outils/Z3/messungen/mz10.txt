@@ -1,0 +1,11 @@
+### matzurueck · gutes Netz : {"state:material":3,"event_log":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["✓ Rückgabe zur Prüfung eingereicht · 10"]}
+gut  spaet    51 s · zweites Drücken : ging nicht
+gut  zuspaet  20 s
+gut  zustumm  23 s
+### problem · gutes Netz : {"state:msgs":1,"notifications":1,"chat_kv_nachrichten":1}
+     {"dialog":"","worte":["Problem gemeldet — Einsatzleitung & Cockpit sind informiert"]}
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  zuspaet  25 s
+gut  zustumm  24 s
+GRÜN : 0 von 8

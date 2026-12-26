@@ -1,0 +1,19 @@
+### zusage · gutes Netz : {"state:conf2":1}
+     {"dialog":"","worte":["Schicht bestätigt ✓"]}
+gut  weg      21 s
+gut  stumm    72 s
+gut  spaet    48 s · zweites Drücken : ging nicht
+gut  verloren 19 s
+gut  zu       18 s
+gut  zuspaet  18 s
+gut  zustumm  21 s
+### ln · gutes Netz : {"file:*":1,"state:ln":1,"ln_kv_nachweise":1,"app_state_datei_kopf":1,"app_state_datei_segmente":1,"app_state_datei_segment":1}
+     {"dialog":"","worte":["LN hochgeladen — Danke!"]}
+gut  weg      24 s
+gut  stumm    46 s
+gut  spaet    47 s · zweites Drücken : gedrückt
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+GRÜN : 0 von 16
