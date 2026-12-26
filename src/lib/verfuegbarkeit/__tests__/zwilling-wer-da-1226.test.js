@@ -113,7 +113,7 @@ describe("la carte « Abdeckung der nächsten Wochen »", () => {
     werDaSetzen({ zeilen: [zeile("ma-b", "nicht"), zeile("ma-c", "nicht", { tage: [1, 2] })], geprueft: [] }); const { neu, d } = karteVon(), z = neu.zeilen[0];
     expect(neu.titel).toBe("KW 49: es fehlen 7 (7 SA)"); expect([z.wer, z.was, z.knoepfe.vor, z.knoepfe.liste[0].text, z.knoepfe.nach]).toEqual(["Bedarf 15", "verfügbar 8", "Es fehlen 7:", "7 × Sakra (SA)", "· 1 da, aber ohne passende Funktion · 2 Personen nicht geprüft, laut Mitarbeiterliste gezählt"]);
     expect(z.warum[0]).toBe("Zuerst: Mo 30.11. Suedtor, 07:00-15:00, 2 SA ; Di 01.12. Suedtor, 07:00-15:00, 2 SA ; Mi 02.12. Suedtor, 07:00-15:00, 2 SA ; 2 weitere."); expect(z.warum[1]).toBe("Da und frei, aber nicht für diese Funktion: Dora Muster (für SA fehlt die Funktion).");
-    expect(neu.zahlen[0].n).toBe(7); expect(deckungAusAbdeckung(d.abdeckung).woche.defizit).toBe(7); expect(mangelKurz(d.abdeckung.wochen[0].mangel)).toEqual({ summe: 7, jeFunktion: [{ funktion: "150", kurz: "SA", anzahl: 7 }] });
+    expect(neu.zahlen[0].n).toBe(7); expect(deckungAusAbdeckung(d.abdeckung).woche.defizit).toBe(7); expect(mangelKurz(d.abdeckung.wochen[0].mangel)).toEqual({ summe: 7, jeFunktion: [{ funktion: "150", kurz: "SA", anzahl: 7 }], ohneFunktion: 1, gesagt: true });
   });
 });
 

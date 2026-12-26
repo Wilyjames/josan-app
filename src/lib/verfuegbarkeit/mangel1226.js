@@ -90,5 +90,8 @@ export function mangelSatz(w) {
 }
 /** Neben der Zahl, solange die Woche nicht geprüft ist: « 54 Personen nicht geprüft, laut Mitarbeiterliste gezählt ». Sonst "". */
 export const pruefSatz = (w) => (!w || w.geprueft || !w.offen ? "" : `${w.offen} ${w.offen === 1 ? "Person" : "Personen"} nicht geprüft, laut Mitarbeiterliste gezählt`);
-/** Kurz, für Blatt und Karten: { summe, jeFunktion: [{ funktion, kurz, anzahl }] } ; null: nicht gerechnet. */
-export const mangelKurz = (w) => (w ? { summe: w.fehlen, jeFunktion: w.funktionen.filter((x) => x.fehlen > 0).map((x) => ({ funktion: x.code, kurz: x.kurz, anzahl: x.fehlen })) } : null);
+/** Wie viele an einem Tag mit Lücke da und frei sind, aber die Funktion nicht haben: « 2 da, aber ohne passende Funktion ». */
+export const ohneFunktion = (w) => (w && w.fehlen ? new Set(w.koenntenNoch.filter((x) => x.grund !== "nachweis").map((x) => x.maId || x.name)).size : 0);
+export const ohneFunktionSatz = (w) => { const n = ohneFunktion(w); return n ? `${n} da, aber ohne passende Funktion` : ""; };
+/** Kurz, für Blatt und Karten: { summe, jeFunktion: [{ funktion, kurz, anzahl }], ohneFunktion, gesagt } ; null: nicht gerechnet. `gesagt` falsch: niemand hat für diese Woche etwas gesagt, dann bleiben die Zahlen von heute stehen. */
+export const mangelKurz = (w) => (w ? { summe: w.fehlen, jeFunktion: w.funktionen.filter((x) => x.fehlen > 0).map((x) => ({ funktion: x.code, kurz: x.kurz, anzahl: x.fehlen })), ohneFunktion: ohneFunktion(w), gesagt: w.gesagt } : null);
