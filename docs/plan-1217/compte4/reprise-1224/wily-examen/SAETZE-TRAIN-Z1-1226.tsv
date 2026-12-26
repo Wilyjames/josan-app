@@ -998,3 +998,1353 @@ dok-f3	Z1	Wer hat gestern die Akte geändert?
 sys-f20	Z1	Welche Rolle ist bei Piet eingetragen?
 nb-f6	Z1	Welche Anträge habe ich heute genehmigt?
 sys-f9	Z1	Auf welche Stufe ist der Zwilling bei der Planung gestellt?
+sys-f9	Z1	Zwilling Planungsstufe?
+sys-f9	Z1	Eigenständigkeit beim Planen
+sys-f9	Z1	Stufe eins oder vier?
+sys-f9	Z1	Planung auf Automatik?
+sys-f9	Z1	Fragt er vorher oder nicht
+sys-f9	Z1	Darf er allein einteilen?
+sys-f9	Z1	Wie frei plant der Zwilling
+sys-f9	Z1	Autopilot in der Planung an?
+sys-f9	Z1	Einstellung Zwilling Dienstplan
+sys-f9	Z1	Nur Vorschlag oder mehr
+sys-f9	Z1	Ich will nicht, dass jemand ohne mein Wissen umgesetzt wird, wie weit darf der Zwilling beim Dienstplan gehen?
+sys-f9	Z1	Letzten Monat haben wir ihn auf Vorschläge begrenzt, ist das beim Planen noch so eingestellt?
+sys-f9	Z1	Der neue Einsatzleiter fragt, ob der Zwilling die Schichten selbst besetzt oder nur Tipps gibt.
+sys-f9	Z1	Bevor ich ins Wochenende gehe, will ich wissen, welche Stufe für den Bereich Planung hinterlegt ist.
+sys-f9	Z1	Es gibt ja diese vier Stufen von nur schauen bis selbst machen, wo steht der Planungsteil gerade?
+sys-f9	Z1	Bei der Materialwirtschaft darf er mehr, das weiß ich, aber was gilt für den Einsatzplan?
+sys-f9	Z1	Hat jemand die Selbstständigkeit für die Planung hochgesetzt, oder steht sie noch ganz unten?
+sys-f9	Z1	Wenn morgen einer krank wird, trägt der Zwilling dann selbst Ersatz ein, oder welche Stufe ist gesetzt?
+sys-f9	Z1	Mir ist unwohl bei dem Gedanken, dass eine Maschine den Plan schreibt, wie viel Freiheit hat sie dort?
+sys-f9	Z1	Erklär dem Chef bitte, auf welchem Niveau der Zwilling im Bereich Einsatzplanung arbeitet.
+sys-f9	Z1	äh auf welcher stufe steht n der zwilling bei der planung
+sys-f9	Z1	sag ma darf der zwilling da selber einteilen oder nich
+sys-f9	Z1	du is das jetzt stufe zwei oder drei beim plan
+sys-f9	Z1	ja ähm wie weit darf der allein gehen im plan
+sys-f9	Z1	also macht der zwilling nur vorschläge für die schichten oder trägt der ein
+sys-f9	Z1	moment welche stufe ham wir da eingestellt für die planung
+sys-f9	Z1	kann der zwilling einfach leute umsetzen
+sys-f9	Z1	äh der regler für die planung wo steht der
+sys-f9	Z1	beim planen ähm fragt der zwilling mich oder macht er einfach
+sys-f9	Z1	stufe vier is das an für den plan
+sys-f9	Z1	Op wat för en Stoop steiht de Tweeling bi de Planung?
+sys-f9	Z1	Auf wos für ana Stufn is da Zwilling beim Plana?
+sys-f9	Z1	Auf welcher Stuf stoht dr Zwilling bei dr Planung?
+sys-f9	Z1	Op wat för ener Stuf steiht dä Zwilling beim Plane?
+sys-f9	Z1	Uff welche Stufe steht'n der Zwilling beim Plan?
+sys-f9	Z1	Uff welcher Stuf steht dann de Zwilling beim Plane?
+sys-f9	Z1	Off welcher Stufe steht'n der Zwilling bei der Planung?
+sys-f9	Z1	Zwilling machen Plan alleine, welche Stufe?
+sys-f9	Z1	Wie viel darf Zwilling bei Schichtplan?
+sys-f9	Z1	Zwilling Planung automatisch, ja oder nein?
+zw-f3	Z1	Woran arbeitet der Zwilling gerade ohne uns?
+zw-f7	Z1	Was erledigt der Zwilling heute Nacht?
+zw-f2	Z1	Welche Schichten hat der Zwilling heute selbst besetzt?
+zw-f1	Z1	Welche Vorschläge zum Plan muss ich noch bejahen?
+nb-f13	Z1	Welche Rolle darf im Plan etwas eintragen?
+sys-f3	Z1	Was darf ein Einsatzleiter im System alles?
+sm-f6	Z1	Ist die KI im Moment eingeschaltet?
+plan-f28	Z1	Ist der Plan für diese Woche komplett?
+sm-f3	Z1	Welche regelmäßigen Aufträge führst du für mich aus?
+sys-f8	Z1	Wer hat die Berechtigungen für die Planung geändert?
+sys-f20	Z1	Profil von Elif?
+sys-f20	Z1	Hat Bruno Zugang
+sys-f20	Z1	Rolle von Joris
+sys-f20	Z1	Arvids Benutzerkonto
+sys-f20	Z1	Ist Oda angelegt?
+sys-f20	Z1	Benutzer Enno schon eingerichtet?
+sys-f20	Z1	Als was läuft Ida
+sys-f20	Z1	Zugangsdaten für Piet da?
+sys-f20	Z1	Linus gesperrt oder frei
+sys-f20	Z1	Kontotyp Dario
+sys-f20	Z1	Dario ruft an, dass seine Anmeldung abgelehnt wird, ist er bei uns überhaupt freigeschaltet?
+sys-f20	Z1	Seit Montag gehört Elif zur Einsatzleitung, ist das bei ihrem Benutzer auch so hinterlegt?
+sys-f20	Z1	Bevor ich Oda die Einladung schicke, will ich wissen, ob für sie schon ein Zugang existiert.
+sys-f20	Z1	Bruno hat gekündigt, ist sein Benutzer noch aktiv oder schon abgeschaltet?
+sys-f20	Z1	Mir ist nicht klar, unter welchem Profil Arvid arbeitet, als Teamleiter oder als Mitarbeiter?
+sys-f20	Z1	Ida sieht das Lager nicht, vielleicht hat sie das falsche Profil, welches ist es denn?
+sys-f20	Z1	Der Neue heißt Joris Fernbach, wurde für ihn im System schon etwas angelegt?
+sys-f20	Z1	Enno behauptet, er hätte nie Zugangsdaten bekommen, was sagt das System dazu?
+sys-f20	Z1	Ich will Piet zum Teamleiter machen, was ist er denn im Moment laut Benutzerverwaltung?
+sys-f20	Z1	Bei Linus steht im Büro ein Zettel mit Verwaltung, stimmt das mit seiner Rolle im Programm überein?
+sys-f20	Z1	äh hat n der piet überhaupt n login
+sys-f20	Z1	sag ma als was is die ida da drin angemeldet
+sys-f20	Z1	du der bruno kommt nich rein hat der n konto
+sys-f20	Z1	ja ähm welches profil hat denn der linus
+sys-f20	Z1	also die oda is das ne verwaltung oder ne einsatzleitung im system
+sys-f20	Z1	moment gibts für den arvid schon n zugang
+sys-f20	Z1	is dem enno sein konto noch aktiv
+sys-f20	Z1	äh der joris is der freigeschaltet oder nich
+sys-f20	Z1	was für ne rolle hat n die elif bei uns in der app
+sys-f20	Z1	kann sich der dario anmelden oder is der gesperrt
+sys-f20	Z1	Wat för'n Konto hett Enno?
+sys-f20	Z1	Wos für a Konto hod da Linus?
+sys-f20	Z1	Was hot dr Piet für en Zugang?
+sys-f20	Z1	Wat hät et Ida för e Konto?
+sys-f20	Z1	Wat hat'n der Bruno für'n Konto?
+sys-f20	Z1	Was hot dann die Oda fer en Zugang?
+sys-f20	Z1	Was hat'n der Arvid für'n Konto?
+sys-f20	Z1	Dario hat Konto oder hat kein Konto?
+sys-f20	Z1	Elif welche Rolle in System?
+sys-f20	Z1	Ist Joris in App angemeldet mit Konto?
+sys-f4	Z1	Wann war Bruno das letzte Mal eingeloggt?
+sys-f6	Z1	Wie viele Benutzerkonten gibt es insgesamt?
+sys-f3	Z1	Was darf man mit dem Profil Fuhrpark?
+sys-f8	Z1	Wer hat Elif zur Verwaltung hochgestuft?
+pers-f11	Z1	Welche Telefonnummer hat Joris?
+pers-f30	Z1	Wo wohnt Oda laut Akte?
+pers-f13	Z1	Was macht Ida bei uns im Büro?
+pers-f35	Z1	Was fehlt noch in der Personalakte von Piet?
+pers-f21	Z1	Ist Bruno schon ausgeschieden?
+sys-f21	Z1	Ist Dario zweimal angelegt?
+sys-f21	Z1	Leute zweimal erfasst?
+sys-f21	Z1	Doppelgänger im Personal
+sys-f21	Z1	Gleicher Name, zwei Akten?
+sys-f21	Z1	Mitarbeiter mehrfach vorhanden
+sys-f21	Z1	Dubletten beim Personal
+sys-f21	Z1	Personen mit zwei Einträgen
+sys-f21	Z1	Steht einer zweimal drin
+sys-f21	Z1	Zwei Datensätze, ein Mensch?
+sys-f21	Z1	Personalstamm auf Doppelte prüfen
+sys-f21	Z1	Namensgleiche Mitarbeiter
+sys-f21	Z1	Im Plan taucht der gleiche Name zweimal auf, haben wir den Kollegen vielleicht aus Versehen doppelt eingetragen?
+sys-f21	Z1	Eine Frau hat geheiratet und heißt jetzt anders, könnte es sein, dass sie noch unter dem alten Namen läuft?
+sys-f21	Z1	Bevor die Lohnabrechnung rausgeht, will ich ausschließen, dass jemand zwei Personalnummern hat.
+sys-f21	Z1	Letztes Jahr haben zwei Kollegen gleichzeitig Personal angelegt, gibt es dadurch jetzt jemanden mehrfach?
+sys-f21	Z1	Wir haben laut Liste mehr Leute als im Aufenthaltsraum sitzen, ist da jemand zweifach gezählt?
+sys-f21	Z1	Enno steht einmal mit und einmal ohne zweiten Vornamen da, gibt es noch mehr solche Fälle?
+sys-f21	Z1	Beim Einlesen der Excel-Tabelle hat es gehakt, wurden dabei Beschäftigte ein zweites Mal angelegt?
+sys-f21	Z1	Zeig mir alle Mitarbeiter, die denselben Namen und dasselbe Geburtsdatum haben.
+sys-f21	Z1	Ein ehemaliger Kollege ist zurückgekommen, hat er jetzt eine alte und eine neue Akte?
+sys-f21	Z1	Manchmal ist nur ein Buchstabe anders geschrieben, kannst du solche Zwillingsakten bei den Leuten finden?
+sys-f21	Z1	äh is da einer zweimal drin bei den mitarbeitern
+sys-f21	Z1	sag ma ham wir den linus doppelt angelegt
+sys-f21	Z1	du da sind zwei mit dem gleichen namen is das derselbe
+sys-f21	Z1	ja ähm gibts mitarbeiter die doppelt sind
+sys-f21	Z1	also die elif steht da zweimal oder seh ich das falsch
+sys-f21	Z1	moment wie viele leute ham wir doppelt im system
+sys-f21	Z1	kann das sein dass der bruno zwei akten hat
+sys-f21	Z1	äh gleiche person zweimal gibts das bei uns
+sys-f21	Z1	is irgendein kollege aus versehen zweimal drin
+sys-f21	Z1	prüf ma ob da leute doppelt erfasst sind
+sys-f21	Z1	Is een vun de Lüüd dubbelt anleggt?
+sys-f21	Z1	Hamma oan Mitarbeiter zwoamoi drin?
+sys-f21	Z1	Isch oiner vo de Leit zwoimol drin?
+sys-f21	Z1	Es do ene Metarbeider zweimol dren?
+sys-f21	Z1	Is'n eener von den Kollegen zweemal drinne?
+sys-f21	Z1	Is dann einer vun de Mitarbeiter zwaamol drin?
+sys-f21	Z1	Is'n da eener doppelt drinne bei den Leuten?
+sys-f21	Z1	Ein Kollege zwei Mal in System, wer?
+sys-f21	Z1	Gleiche Mann hat zwei Akte?
+sys-f21	Z1	Mitarbeiter doppelt, bitte suchen?
+sys-f5	Z1	Welche Einträge im Datenbestand widersprechen sich?
+sys-f5	Z1	Wo haben wir dieselbe Baustelle mehrfach angelegt?
+plan-f21	Z1	Wer hat morgen zwei Schichten gleichzeitig?
+nb-f9	Z1	Welche Quittung wurde doppelt abgegeben?
+pers-f9	Z1	Wie viele Beschäftigte haben wir zurzeit?
+pers-f21	Z1	Welche Kollegen sind ausgetreten?
+sys-f6	Z1	Wie viele Zugänge sind eingerichtet?
+pers-f35	Z1	Was fehlt in der Akte von Bruno?
+pers-f10	Z1	Wer ist diesen Monat neu gekommen?
+pers-f7	Z1	Was haben wir dieses Jahr für Schutzausrüstung ausgegeben?
+sm-f1	Z1	Dossierliste
+sm-f1	Z1	Mappen in Arbeit?
+sm-f1	Z1	Welche Mappen laufen
+sm-f1	Z1	Vorgangsmappen anzeigen
+sm-f1	Z1	Noch nicht abgeschlossene Fälle
+sm-f1	Z1	Laufende Dossiers bitte
+sm-f1	Z1	Alle offenen Vorgangsakten
+sm-f1	Z1	Was ist noch nicht zu
+sm-f1	Z1	Dossierstand?
+sm-f1	Z1	Unfertige Mappen zeigen
+sm-f1	Z1	Ich lege für jedes größere Thema eine Mappe an, welche davon sind im Moment noch nicht zugemacht?
+sm-f1	Z1	Bevor ich ein neues Dossier anlege, will ich sehen, ob es zu dem Thema schon eines gibt.
+sm-f1	Z1	Am Jahresende wollen wir alles sauber schließen, welche Dossiers stehen noch offen?
+sm-f1	Z1	Ich hab vor Wochen einen Fall mit einem Vermieter angelegt und finde ihn nicht mehr, welche sind noch aktiv?
+sm-f1	Z1	Der Kollege übernimmt meine Vertretung, welche Vorgangsmappen muss ich ihm übergeben?
+sm-f1	Z1	Mein Schreibtisch ist leer, aber digital hab ich bestimmt noch einige Akten offen, zeig sie mir mal.
+sm-f1	Z1	In der Teamrunde gehen wir die Dossiers einzeln durch, welche stehen heute auf der Liste?
+sm-f1	Z1	Manche Fälle ziehen sich ewig hin, welche haben wir denn noch nicht zugeklappt?
+sm-f1	Z1	Seit dem Sommer sammeln wir in Dossiers, wie viele davon sind eigentlich noch in Arbeit?
+sm-f1	Z1	Lies mir die Titel aller Dossiers vor, an denen noch gearbeitet wird.
+sm-f1	Z1	äh welche dossiers sind n noch offen
+sm-f1	Z1	sag ma die mappen da welche sind noch nich fertig
+sm-f1	Z1	du ich hatte doch so n dossier angelegt welche ham wir da
+sm-f1	Z1	ja ähm die akten die noch laufen zeig mal
+sm-f1	Z1	also dossiers ähm wie viele sind noch auf
+sm-f1	Z1	moment drei mappen oder vier sind noch offen welche warn das
+sm-f1	Z1	welche vorgänge ham wir als dossier noch drin
+sm-f1	Z1	äh gibts offene dossiers von mir
+sm-f1	Z1	mach ma die liste auf mit den dossiers
+sm-f1	Z1	was für fallakten sind noch nich zu
+sm-f1	Z1	Wölke Dossiers staht noch apen?
+sm-f1	Z1	Welche Dossiers san no offa?
+sm-f1	Z1	Was für Dossier send no offe?
+sm-f1	Z1	Wat för Dossiers sin noch op?
+sm-f1	Z1	Welche Dossiers sind'n noch uff?
+sm-f1	Z1	Welche Dossjees sin dann noch uff?
+sm-f1	Z1	Welche Dossiers sind'n noch offen, nu?
+sm-f1	Z1	Dossier nicht fertig, welche gibt?
+sm-f1	Z1	Welche Akte noch offen in System?
+sm-f1	Z1	Mappe noch nicht geschlossen, zeigen bitte
+sm-f12	Z1	Was ist zu Probeheim noch offen?
+pers-f35	Z1	Welche Papiere fehlen in der Personalakte von Ida?
+dok-f1	Z1	Welche Unterlagen fehlen für die Baustelle Testdorf?
+dok-f2	Z1	Wo liegt der Bauzeitenplan?
+koo-f3	Z1	Welche Aufgaben sind zu spät dran?
+qm-f1	Z1	Welche Abweichung ist bei uns noch nicht abgehakt?
+sm-f10	Z1	Was hängt alles mit der Baustelle Musterstadt zusammen?
+lohn-f12	Z1	Welche Klärfälle beim Lohn laufen noch?
+zw-f4	Z1	Welcher Ablauf kommt nicht voran?
+pro-f11	Z1	Welche Projekte laufen zurzeit und wie?
+sm-f2	Z1	Welche Firmenwörter sitzen?
+sm-f2	Z1	Gelernte Ausdrücke zeigen
+sm-f2	Z1	Vokabelliste
+sm-f2	Z1	Welche Spitznamen kennst du
+sm-f2	Z1	Was hast du gelernt
+sm-f2	Z1	Eigene Begriffe von uns
+sm-f2	Z1	Beigebrachte Wörter
+sm-f2	Z1	Synonyme, die du kennst
+sm-f2	Z1	Unser Hausjargon bei dir?
+sm-f2	Z1	Wörterliste bitte
+sm-f2	Z1	Ich hab dir letzte Woche beigebracht, dass der Blaue der Kombi drei ist, welche solcher Ausdrücke hast du gespeichert?
+sm-f2	Z1	Bei uns heißt alles anders als im Lehrbuch, welche unserer eigenen Bezeichnungen kennst du schon?
+sm-f2	Z1	Bevor ich dir noch mehr Begriffe erkläre, zeig mir, was schon in deinem Wörterbuch steht.
+sm-f2	Z1	Der Kollege redet immer in Abkürzungen, welche davon hast du dir gemerkt?
+sm-f2	Z1	Mich wundert, dass du mich trotz meiner Ausdrücke verstehst, was hast du dir denn alles eingeprägt?
+sm-f2	Z1	Wir wollen das Firmenwörterbuch aufräumen, welche Einträge sind da im Moment drin?
+sm-f2	Z1	Manchmal verstehst du ein Wort falsch, darf ich mal sehen, was du dir darunter jeweils notiert hast?
+sm-f2	Z1	Die neue Kollegin fragt, welche Sonderwörter sie bei dir benutzen darf.
+sm-f2	Z1	Wie viele von den Ausdrücken, die wir dir beigebracht haben, sitzen denn inzwischen?
+sm-f2	Z1	Zeig mir die Bezeichnungen, die Leute aus unserer Firma dir gesagt haben.
+sm-f2	Z1	äh welche wörter hast du n so gelernt
+sm-f2	Z1	sag ma kennst du unsere ausdrücke hier alle
+sm-f2	Z1	du was hab ich dir für wörter beigebracht
+sm-f2	Z1	ja ähm die liste mit den begriffen die du kennst
+sm-f2	Z1	also wenn ich schupfen sag weißte dann was ich mein und was noch so
+sm-f2	Z1	moment du hast doch so n wörterbuch was steht da drin
+sm-f2	Z1	wie viele wörter ham wir dir schon erklärt
+sm-f2	Z1	äh welche spitznamen von den autos kennste
+sm-f2	Z1	zeig ma was du dir an wörtern gemerkt hast
+sm-f2	Z1	gibts da ne liste mit unsern abkürzungen bei dir
+sm-f2	Z1	Wat för Wöör hest du lehrt?
+sm-f2	Z1	Wos für Wörter host du scho g'lernt?
+sm-f2	Z1	Was für Wörter hosch du dir gmerkt?
+sm-f2	Z1	Wat för Wööter häs do ald jeliert?
+sm-f2	Z1	Wat für Wörter haste'n schon jelernt?
+sm-f2	Z1	Was fer Wörter hoscht dann schun gelernt?
+sm-f2	Z1	Was für Wörter haste'n dir gemerkt?
+sm-f2	Z1	Du lernen welche Wort von uns?
+sm-f2	Z1	Welche Wörter du verstehen schon?
+sm-f2	Z1	Unsere Firma Wort, du kennst welche?
+sm-f9	Z1	Was heißt eigentlich BÜP?
+sm-f9	Z1	Erklär mir mal das Wort Sperrpause.
+nb-f16	Z1	Welche Lehren haben wir aus dem letzten Einsatz gezogen?
+sm-f4	Z1	Was hab ich dich gestern Abend gefragt?
+sm-f3	Z1	Was hab ich bei dir als Dauerauftrag hinterlegt?
+ma-f9	Z1	Was bedeutet das Wort Rottenwarnanlage aus meiner Unterweisung?
+ma-f10	Z1	Wie ändere ich in der App meine Telefonnummer?
+sm-f6	Z1	Arbeitest du gerade mit KI?
+pers-f36	Z1	Welche Schulungen kommen auf uns zu?
+dok-f5	Z1	Welche Anleitungen hat die Verwaltung?
+sm-f3	Z1	Meine Daueraufträge?
+sm-f3	Z1	Wiederkehrende Aufgaben bei dir
+sm-f3	Z1	Was läuft bei dir regelmäßig
+sm-f3	Z1	Eingerichtete Routinen
+sm-f3	Z1	Jede Woche automatisch, was?
+sm-f3	Z1	Abos bei Wily
+sm-f3	Z1	Feste Erinnerungen von mir
+sm-f3	Z1	Laufende Serienaufträge
+sm-f3	Z1	Täglich wiederholte Sachen?
+sm-f3	Z1	Was hab ich dir dauerhaft aufgetragen
+sm-f3	Z1	Jeden Montag bekomme ich von dir eine Liste, die ich nicht mehr brauche, was ist da alles eingerichtet?
+sm-f3	Z1	Ich hab den Überblick verloren, was du für mich regelmäßig machst, zähl es mir mal auf.
+sm-f3	Z1	Bevor ich das Büro wechsle, will ich alle Aufträge sehen, die sich ständig wiederholen.
+sm-f3	Z1	Mein Vorgänger hat dir bestimmt einiges fest aufgegeben, was davon läuft denn noch?
+sm-f3	Z1	Du sollst mich doch jeden Morgen an etwas erinnern, was war das und was gibt es sonst noch Festes?
+sm-f3	Z1	Manche Meldungen kommen immer am Monatsersten, welche hab ich so bei dir bestellt?
+sm-f3	Z1	Ich möchte etwas abbestellen, zeig mir deshalb zuerst, was du alles im festen Rhythmus erledigst.
+sm-f3	Z1	Hab ich dir eigentlich irgendwann gesagt, dass du etwas immer wieder machen sollst, und wenn ja, was?
+sm-f3	Z1	Wie viele Dinge wiederholst du für mich, ohne dass ich jedes Mal fragen muss?
+sm-f3	Z1	Letzten Freitag kam nichts, ist mein wöchentlicher Auftrag bei dir überhaupt noch aktiv?
+sm-f3	Z1	äh was hab ich dir n da alles fest eingestellt
+sm-f3	Z1	sag ma was machst du jede woche für mich von selber
+sm-f3	Z1	du die sachen die du immer machst welche sind das
+sm-f3	Z1	ja ähm meine daueraufträge kannste die mal vorlesen
+sm-f3	Z1	also jeden montag kommt da was was is das alles
+sm-f3	Z1	moment hab ich zwei oder drei daueraufträge bei dir
+sm-f3	Z1	was läuft bei dir so im dauerbetrieb für mich
+sm-f3	Z1	äh ich glaub ich hab dir mal was für jeden tag gesagt was war das
+sm-f3	Z1	welche regelmäßigen sachen ham wir ausgemacht
+sm-f3	Z1	gibts noch n dauerauftrag von mir der läuft
+sm-f3	Z1	Wat maakst du jede Week för mi?
+sm-f3	Z1	Wos machst'n du jede Woch für mi?
+sm-f3	Z1	Was machsch du jede Woch für mi?
+sm-f3	Z1	Wat mäs do jede Woch för mich?
+sm-f3	Z1	Wat machste'n jede Woche für mir?
+sm-f3	Z1	Was machscht dann du jed Woch fer mich?
+sm-f3	Z1	Was machste'n jede Woche für mich, so fest?
+sm-f3	Z1	Du machen jede Woche was für mich?
+sm-f3	Z1	Meine Auftrag immer wieder, welche?
+sm-f3	Z1	Welche Sache du machst jeden Tag allein?
+zw-f3	Z1	Was übernimmt der Zwilling im Augenblick von selbst?
+sm-f8	Z1	Welche von meinen Aufträgen hast du heute abgeschlossen?
+sm-f4	Z1	Was wollte ich zuletzt von dir wissen?
+zw-f7	Z1	Was arbeitet der Zwilling in der Nacht ab?
+pro-f15	Z1	Welche Aufträge haben wir von der Musterbau GmbH?
+zw-f1	Z1	Welche Aufträge warten auf meine Zustimmung?
+pers-f36	Z1	Welche Schulungen stehen nächsten Monat an?
+koo-f1	Z1	Was muss ich heute alles machen?
+fz-f10	Z1	Wann muss welches Auto zum nächsten Termin in die Werkstatt?
+mat-f20	Z1	Welche Maschinen haben wir dauerhaft gemietet?
+sm-f4	Z1	Meine vorige Frage?
+sm-f4	Z1	Was war das eben
+sm-f4	Z1	Worum ging's vorhin
+sm-f4	Z1	Letztes Gespräch zeigen
+sm-f4	Z1	Frageverlauf bitte
+sm-f4	Z1	Was hab ich gesagt
+sm-f4	Z1	Zuletzt besprochen?
+sm-f4	Z1	Wo waren wir
+sm-f4	Z1	Wiederhol meine letzte Frage
+sm-f4	Z1	Was wollte ich nochmal
+sm-f4	Z1	Das Telefon hat geklingelt und jetzt ist es weg, was hatte ich dich denn gerade eben fragen wollen?
+sm-f4	Z1	Gestern haben wir lange über irgendetwas geredet, weißt du noch, was das Thema war?
+sm-f4	Z1	Ich weiß, dass du mir vor einer Stunde eine gute Antwort gegeben hast, was war die Frage dazu?
+sm-f4	Z1	Bevor ich noch einmal dasselbe frage, zeig mir, was ich heute schon alles von dir wissen wollte.
+sm-f4	Z1	Mein Kollege hat an meinem Rechner gesessen, was wurde denn in meinem Namen zuletzt gefragt?
+sm-f4	Z1	Mir ist der Faden gerissen, kannst du mir sagen, bei welcher Frage wir aufgehört haben?
+sm-f4	Z1	Ich möchte dort weitermachen, wo wir gestern stehen geblieben sind, was war mein letztes Anliegen?
+sm-f4	Z1	Heute Morgen hab ich etwas zum Bus fünf gefragt, oder war das doch etwas anderes?
+sm-f4	Z1	Der Bildschirm war plötzlich leer, was stand denn vorher in unserer Unterhaltung?
+sm-f4	Z1	Ich hab schon wieder alles vergessen, was wollte ich vor der Pause von dir haben?
+sm-f4	Z1	äh was hab ich dich grad gefragt
+sm-f4	Z1	sag ma weißt du noch was ich vorhin wollte
+sm-f4	Z1	du was war nochma meine frage von eben
+sm-f4	Z1	ja ähm was ham wir zuletzt beredet
+sm-f4	Z1	also vor zehn minuten hab ich doch was gefragt was war das
+sm-f4	Z1	moment ich habs vergessen was wollt ich wissen
+sm-f4	Z1	was warn die letzten drei sachen die ich gefragt hab
+sm-f4	Z1	äh mein letzter satz an dich was war der
+sm-f4	Z1	wo ham wir grad aufgehört
+sm-f4	Z1	gestern abend ähm was wollt ich da von dir
+sm-f4	Z1	Wat heff ik di toletzt fraagt?
+sm-f4	Z1	Wos hob i di z'letzt g'fragt?
+sm-f4	Z1	Was han i di z'letscht gfrogt?
+sm-f4	Z1	Wat han ich dich zoletz jefrog?
+sm-f4	Z1	Wat hab ick dir'n zuletzt jefragt?
+sm-f4	Z1	Was hab ich dich dann zuletscht gefrogt?
+sm-f4	Z1	Was hab'ch dich'n zuletzt gefragt?
+sm-f4	Z1	Ich vorher gefragt was?
+sm-f4	Z1	Letzte Frage von mir, welche war?
+sm-f4	Z1	Was ich habe geschrieben gestern zu dir?
+sm-f8	Z1	Welche Aufträge von vorhin hast du ausgeführt?
+sm-f3	Z1	Woran erinnerst du mich jede Woche?
+sm-f2	Z1	Welche Ausdrücke hab ich dir beigebracht?
+koo-f21	Z1	Was ist gestern hier vorgefallen?
+kom-f1	Z1	Worüber wurde gestern im Baustellenchat geredet?
+kom-f2	Z1	Welche Frage von den Leuten ist noch offen?
+sm-f5	Z1	Wer sitzt jetzt an meiner Anfrage?
+dok-f8	Z1	Woran habe ich heute gearbeitet?
+nb-f6	Z1	Was habe ich heute alles freigegeben?
+nb-f11	Z1	Was habe ich heute geprüft und abgehakt?
+sm-f5	Z1	Meine Anfrage, bei wem?
+sm-f5	Z1	Schon Rückmeldung vom Fuhrpark?
+sm-f5	Z1	Antwort der Verwaltung da?
+sm-f5	Z1	Liegt der Ball bei mir
+sm-f5	Z1	Anfrage beantwortet?
+sm-f5	Z1	Hat QM reagiert
+sm-f5	Z1	Bei wem liegt meine Rückfrage
+sm-f5	Z1	Kam was vom Lohnbüro?
+sm-f5	Z1	Stand meiner Anfrage
+sm-f5	Z1	Muss ich antworten oder die
+sm-f5	Z1	Ich hab gestern etwas an die Verwaltung geschickt, haben die sich schon gemeldet oder schweigt da noch jeder?
+sm-f5	Z1	Bevor ich drängele, will ich wissen, ob meine Anfrage gerade bei mir oder bei der anderen Abteilung liegt.
+sm-f5	Z1	Die Einsatzleitung hat zurückgefragt, glaube ich, bin ich jetzt am Zug oder sie?
+sm-f5	Z1	Seit drei Tagen warte ich auf eine Auskunft vom Materiallager, haben die inzwischen reagiert?
+sm-f5	Z1	Wir haben hin und her geschrieben, ich weiß nicht mehr, wer als Letzter dran war und wer jetzt antworten muss.
+sm-f5	Z1	Der Fuhrpark sollte mir eine Zahl nennen, ist diese Antwort inzwischen eingetroffen?
+sm-f5	Z1	Ich möchte die Sache heute abschließen, fehlt noch eine Rückmeldung vom Lohnbüro oder ist alles da?
+sm-f5	Z1	Hab ich etwas übersehen, oder hat mir das Qualitätsteam auf meine Frage tatsächlich noch nichts gesagt?
+sm-f5	Z1	Meine Bitte um Auskunft ist schon eine Woche alt, wo hängt sie denn gerade?
+sm-f5	Z1	Falls die Verwaltung noch eine Angabe von mir braucht, liegt die Anfrage dann wieder bei mir?
+sm-f5	Z1	äh ham die vom fuhrpark schon geantwortet
+sm-f5	Z1	sag ma meine anfrage wer hat die jetzt
+sm-f5	Z1	du is da schon was zurückgekommen vom lohnbüro
+sm-f5	Z1	ja ähm bin ich jetzt dran oder die andern
+sm-f5	Z1	also ich hab doch gefragt bei der verwaltung und is da was da
+sm-f5	Z1	moment das material wollt sich melden ham die das
+sm-f5	Z1	wer muss denn jetzt antworten auf die sache
+sm-f5	Z1	äh liegt das jetzt bei mir oder beim büro
+sm-f5	Z1	seit gestern wart ich auf die antwort is die da
+sm-f5	Z1	hat die einsatzleitung sich gerührt
+sm-f5	Z1	Hett de Fuhrpark al antwoort?
+sm-f5	Z1	Hod de Verwaltung scho wos gsogt auf mei Anfrag?
+sm-f5	Z1	Hot d'Verwaltung scho g'antwortet?
+sm-f5	Z1	Hät et Lohnbüro sich ald jemeldt?
+sm-f5	Z1	Ham die vonne Verwaltung schon wat jesagt?
+sm-f5	Z1	Hot dann de Fuhrpark schun geantwort?
+sm-f5	Z1	Ham'n die vom Lager schon geantwortet?
+sm-f5	Z1	Meine Frage jetzt bei welche Büro?
+sm-f5	Z1	Verwaltung schon geschrieben zurück?
+sm-f5	Z1	Ich muss antworten oder andere?
+zw-f5	Z1	Wer muss beim Ablauf Neueinstellung den nächsten Schritt tun?
+kom-f2	Z1	Welcher Mitarbeiter wartet im Chat noch auf eine Antwort?
+koo-f2	Z1	Welche Vorgänge liegen gerade alle bei der Verwaltung?
+koo-f4	Z1	Was muss die Chefin noch entscheiden?
+pers-f6	Z1	Ist der Antrag von Enno schon entschieden?
+ma-f26	Z1	Hat jemand meinen Urlaubsantrag genehmigt?
+pro-f8	Z1	Hat der Kunde auf unser Angebot reagiert?
+kom-f20	Z1	Hat Arvid meine Mitteilung schon aufgemacht?
+sm-f8	Z1	Hast du meinen Auftrag von heute früh erledigt?
+koo-f20	Z1	Woran sitzt Oda im Moment noch?
+sm-f6	Z1	KI gerade am Laufen?
+sm-f6	Z1	Künstliche Intelligenz läuft?
+sm-f6	Z1	Denkt da eine KI mit
+sm-f6	Z1	KI-Schalter an oder aus
+sm-f6	Z1	Bist du eine KI gerade
+sm-f6	Z1	KI abgeschaltet?
+sm-f6	Z1	Sprachmodell eingeschaltet?
+sm-f6	Z1	Mit oder ohne KI
+sm-f6	Z1	KI-Status bitte
+sm-f6	Z1	Nutzt ihr hier KI
+sm-f6	Z1	Der Betriebsrat will wissen, ob bei uns im Moment künstliche Intelligenz im Einsatz ist.
+sm-f6	Z1	Ich möchte nicht, dass meine Texte an eine KI gehen, ist sie jetzt gerade eingeschaltet?
+sm-f6	Z1	Seit heute antwortest du viel kürzer, ist die KI im Hintergrund abgeschaltet worden?
+sm-f6	Z1	Bevor ich etwas Vertrauliches schreibe, sag mir, ob die künstliche Intelligenz mitliest.
+sm-f6	Z1	Letzte Woche hieß es, die KI wird deaktiviert, ist das inzwischen passiert?
+sm-f6	Z1	Der Datenschutzbeauftragte steht neben mir, arbeitet das Programm heute mit KI oder ohne?
+sm-f6	Z1	Kommen deine Antworten jetzt aus festen Regeln oder steckt gerade eine KI dahinter?
+sm-f6	Z1	Ich glaube, die Verbindung zur KI ist weg, kannst du nachsehen, ob sie noch läuft?
+sm-f6	Z1	Wir haben in den Einstellungen etwas umgelegt, ist die KI damit wirklich aus?
+sm-f6	Z1	Falls die KI Geld kostet, will ich wissen, ob sie bei uns überhaupt aktiv ist.
+sm-f6	Z1	äh is die ki grade an oder aus
+sm-f6	Z1	sag ma bist du jetzt mit ki oder ohne
+sm-f6	Z1	du läuft da so ne künstliche intelligenz im hintergrund
+sm-f6	Z1	ja ähm die ki is die eingeschaltet bei uns
+sm-f6	Z1	also ich will wissen ob da ki drin is grade
+sm-f6	Z1	moment ham wir die ki nich ausgemacht letzte woche
+sm-f6	Z1	redet hier ne ki mit mir oder was
+sm-f6	Z1	äh funktioniert die ki heute
+sm-f6	Z1	is das jetzt mit ki was du da sagst
+sm-f6	Z1	hat jemand die ki ausgeschaltet
+sm-f6	Z1	Is de KI anstellt?
+sm-f6	Z1	Is de KI eigschoit?
+sm-f6	Z1	Isch die KI grad oo?
+sm-f6	Z1	Es de KI aanjeschalt?
+sm-f6	Z1	Is'n die KI jrade an?
+sm-f6	Z1	Is dann die KI aagestellt?
+sm-f6	Z1	Is'n die KI grade an, nu?
+sm-f6	Z1	KI jetzt an oder aus?
+sm-f6	Z1	Du benutzen künstliche Intelligenz heute?
+sm-f6	Z1	Intelligenz Maschine ist eingeschaltet, ja?
+sys-f1	Z1	Läuft die App heute stabil?
+sys-f9	Z1	Wie weit darf der Zwilling bei der Planung selbst handeln?
+zw-f3	Z1	Womit beschäftigt sich der Zwilling gerade allein?
+sm-f2	Z1	Was steht in deinem Wörterbuch?
+zw-f2	Z1	Was hat der Zwilling heute schon erledigt?
+sys-f2	Z1	Was wurde seit gestern an den Einstellungen verändert?
+zw-f7	Z1	Arbeitet der Zwilling heute Nacht?
+ma-f10	Z1	Wie schalte ich in der App die Benachrichtigungen ein?
+sm-f3	Z1	Welche Dinge machst du für mich jede Woche?
+sys-f3	Z1	Was darf die Rolle Qualitätsmanagement?
+sm-f7	Z1	Warum derart viel?
+sm-f7	Z1	Woher kommt die Zahl
+sm-f7	Z1	Wieso ist das gestiegen
+sm-f7	Z1	Der Wert wirkt falsch
+sm-f7	Z1	Wie setzt sich das zusammen
+sm-f7	Z1	Wieso so ein hoher Betrag?
+sm-f7	Z1	Rechne mir das vor
+sm-f7	Z1	Zahl erklären bitte
+sm-f7	Z1	Was steckt in der Summe
+sm-f7	Z1	Kommt mir hoch vor
+sm-f7	Z1	Gestern stand hier noch die Hälfte und heute doppelt so viel, was ist in den Wert alles eingerechnet?
+sm-f7	Z1	Ich kann dem Chef diese Zahl so nicht zeigen, bevor ich nicht weiß, wie sie zustande kommt.
+sm-f7	Z1	Auf dem Bildschirm steht eine Summe, die mir nicht einleuchtet, woraus besteht sie denn?
+sm-f7	Z1	Bei uns arbeiten doch gar nicht so viele, wieso zeigt die Kachel hier so eine große Zahl?
+sm-f7	Z1	Normalerweise liegen wir weit darunter, was treibt den Wert diesmal nach oben?
+sm-f7	Z1	Hast du dich da verrechnet, oder gibt es einen Grund, warum das so viel ist?
+sm-f7	Z1	Der Balken schießt diesen Monat richtig hoch, was ist da der Auslöser?
+sm-f7	Z1	Bevor ich mich aufrege, erklär mir kurz, welche Posten diese Zahl so groß machen.
+sm-f7	Z1	Ich hätte etwa zehn erwartet und du sagst dreißig, wie kommst du darauf?
+sm-f7	Z1	Das sieht nach einem Ausreißer aus, kannst du mir zeigen, was dahintersteckt?
+sm-f7	Z1	äh warum is n das so hoch
+sm-f7	Z1	sag ma die zahl da stimmt die überhaupt
+sm-f7	Z1	du wie kommst n du auf zweihundert
+sm-f7	Z1	ja ähm das is doch viel zu viel oder woher kommt das
+sm-f7	Z1	also letzte woche warn das noch zwanzig warum jetzt fünfzig
+sm-f7	Z1	moment wie rechnest du das aus
+sm-f7	Z1	wieso is das auf einmal so viel mehr
+sm-f7	Z1	äh der betrag da was is da alles drin
+sm-f7	Z1	das kann doch nich sein so ne hohe zahl erklär ma
+sm-f7	Z1	woran liegts dass das so hoch geht
+sm-f7	Z1	Woso is de Tall so hooch?
+sm-f7	Z1	Wieso is'n de Zahl so hoch, sog amoi?
+sm-f7	Z1	Warum isch die Zahl so hoch, ha?
+sm-f7	Z1	Woröm es die Zahl esu huh?
+sm-f7	Z1	Wieso is'n die Zahl so hoch, wa?
+sm-f7	Z1	Warum is dann die Zahl so hoch?
+sm-f7	Z1	Warum is'n die Zahl so hoch, nu?
+sm-f7	Z1	Zahl zu groß, warum das?
+sm-f7	Z1	Warum hier so viel, bitte erklären?
+sm-f7	Z1	Diese Nummer ich nicht verstehen, woher?
+lohn-f13	Z1	Warum bekommt Enno diesen Monat mehr Lohn als sonst?
+fuel-f4	Z1	Was hat der Sprit für die Baustelle Testdorf gekostet?
+fuel-f5	Z1	Welche Tankung sieht verdächtig aus?
+fz-f5	Z1	Was kostet uns der Fuhrpark jeden Monat?
+fz-f13	Z1	Wie viel haben wir für Reparaturen bezahlt?
+unt-f10	Z1	Was geben wir im Monat für Unterkünfte aus?
+pro-f20	Z1	Wie viel vom Budget ist in Übungstal schon weg?
+lohn-f19	Z1	Wie viel Spesen fallen diesen Monat an?
+lohn-f5	Z1	Erklär mir die Zuschläge bei Joris.
+pers-f19	Z1	Wie viele Krankheitstage hatten wir diesen Monat?
+sm-f8	Z1	Meine Aufträge, Ergebnis?
+sm-f8	Z1	Schon ausgeführt?
+sm-f8	Z1	Hat alles geklappt vorhin
+sm-f8	Z1	Auftragsbuch heute
+sm-f8	Z1	Was hast du abgehakt
+sm-f8	Z1	Quittung über heutige Aufträge
+sm-f8	Z1	Ist mein Auftrag durch
+sm-f8	Z1	Durchgeführte Aufträge zeigen
+sm-f8	Z1	Heute von dir erledigt?
+sm-f8	Z1	Was ging schief von meinen Bitten
+sm-f8	Z1	Ich hab dir heute früh fünf Sachen hintereinander diktiert, welche davon hast du wirklich gemacht?
+sm-f8	Z1	Vor der Mittagspause hab ich ein paarmal Ja gedrückt, was ist daraus geworden?
+sm-f8	Z1	Bevor ich etwas doppelt eintrage, will ich sehen, was du für mich heute schon gebucht hast.
+sm-f8	Z1	Mir ist nicht klar, ob die Nachricht an Bruno rausging, was hast du heute für mich ausgeführt?
+sm-f8	Z1	Ich muss meinen Stundenzettel schreiben, welche Handgriffe hast du heute in meinem Auftrag übernommen?
+sm-f8	Z1	Einer der Aufträge kam mit einer Fehlermeldung zurück, welche sind denn heute durchgegangen?
+sm-f8	Z1	Kannst du mir am Ende des Tages auflisten, was du nach meinem Ja alles umgesetzt hast?
+sm-f8	Z1	Ich glaube, ich hab aus Versehen etwas bestätigt, was wurde heute auf meinen Wunsch hin geändert?
+sm-f8	Z1	Von den Eintragungen, um die ich dich heute gebeten habe, fehlt da noch eine?
+sm-f8	Z1	Wenn der Chef fragt, was wir beide heute zusammen geschafft haben, was antworte ich ihm?
+sm-f8	Z1	äh was hast du heute schon für mich gemacht
+sm-f8	Z1	sag ma is das durch was ich dir vorhin gesagt hab
+sm-f8	Z1	du die drei aufträge von heut früh sind die erledigt
+sm-f8	Z1	ja ähm hast du das jetzt eingetragen oder nich
+sm-f8	Z1	also ich hab ja gedrückt und was is dann passiert
+sm-f8	Z1	moment was von meinen sachen is heute fertig geworden
+sm-f8	Z1	hat das geklappt mit dem was ich dir gegeben hab
+sm-f8	Z1	äh zeig ma was du heute alles für mich gebucht hast
+sm-f8	Z1	welche aufträge von mir hast du heute ausgeführt also alle
+sm-f8	Z1	is mein auftrag von neun uhr durchgegangen
+sm-f8	Z1	Wat hest du hüüt för mi al maakt?
+sm-f8	Z1	Wos host heid scho für mi erledigt?
+sm-f8	Z1	Was hosch du heit scho für mi g'macht?
+sm-f8	Z1	Wat häs do hück för mich ald jedon?
+sm-f8	Z1	Wat haste'n heute schon für mir erledigt?
+sm-f8	Z1	Was hoscht dann heit schun fer mich gemacht?
+sm-f8	Z1	Was haste'n heide schon für mich erledigt?
+sm-f8	Z1	Mein Auftrag fertig, ja oder nein?
+sm-f8	Z1	Du hast gemacht was ich sagen heute?
+sm-f8	Z1	Heute welche Auftrag von mir fertig?
+zw-f2	Z1	Was hat der Zwilling heute ohne mein Zutun gemacht?
+zw-f1	Z1	Welche Aufträge stehen noch auf mein Ja?
+koo-f21	Z1	Was ist heute in der ganzen Firma gelaufen?
+dok-f8	Z1	Was habe ich heute alles selbst bearbeitet?
+sm-f3	Z1	Welche Aufträge wiederholst du jede Woche?
+sm-f4	Z1	Was habe ich dich zuletzt gefragt oder gebeten?
+koo-f1	Z1	Was muss ich heute noch selbst machen?
+nb-f6	Z1	Welche Urlaubsanträge habe ich heute genehmigt?
+koo-f20	Z1	Welche Aufgaben hat Bruno noch nicht fertig?
+pro-f15	Z1	Welche Aufträge hat uns die Musterbau erteilt?
+sm-f9	Z1	SIPO, was ist das?
+sm-f9	Z1	Bedeutung von BÜP
+sm-f9	Z1	Sperrpause erklären
+sm-f9	Z1	Wofür steht SAS
+sm-f9	Z1	Abkürzung Betra?
+sm-f9	Z1	Was macht ein Sakra
+sm-f9	Z1	Begriff Rotte, bitte erklären
+sm-f9	Z1	Fachwort nicht verstanden
+sm-f9	Z1	Definition Regelwerk?
+sm-f9	Z1	Was meint ihr mit LN
+sm-f9	Z1	In der Mail vom Kunden steht etwas von einer Betra, kannst du mir das in normalem Deutsch erklären?
+sm-f9	Z1	Ich bin neu im Büro und alle reden von Sakra und SIPO, was ist denn der Unterschied?
+sm-f9	Z1	Meine Tochter hat gefragt, was ein Bahnübergangsposten macht, wie erklär ich ihr das?
+sm-f9	Z1	Auf dem Dienstplan steht hinter meinem Namen ein Kürzel, SAS, was soll das heißen?
+sm-f9	Z1	Bevor ich mich blamiere, sag mir kurz, was man unter einer Sperrpause versteht.
+sm-f9	Z1	Der Bauleiter hat mir ein Wort an den Kopf geworfen, Rottenwarnanlage, was ist das für ein Ding?
+sm-f9	Z1	Beim Formular soll ich eine A-Nummer eintragen, was ist damit überhaupt gemeint?
+sm-f9	Z1	Jeder tut so, als wäre Selbstsicherer ein ganz normales Wort, was bedeutet es denn?
+sm-f9	Z1	Die Kollegen lachen, wenn ich nachfrage, also frag ich dich, was heißt LV?
+sm-f9	Z1	Ich lese gerade den Vertrag und stolpere über den Ausdruck Nachtrag, was ist das genau?
+sm-f9	Z1	äh was is n überhaupt n büp
+sm-f9	Z1	sag ma sakra was heißt das ausgeschrieben
+sm-f9	Z1	du was bedeutet das wort sperrpause
+sm-f9	Z1	ja ähm sipo is das ne person oder n gerät
+sm-f9	Z1	also betra ähm das hab ich noch nie gehört was is das
+sm-f9	Z1	moment da steht s a s was soll das sein
+sm-f9	Z1	erklär ma kurz was ne rotte is
+sm-f9	Z1	äh was heißt n ln eigentlich
+sm-f9	Z1	hier is so n fachwort das versteh ich nich zugführer oder so
+sm-f9	Z1	was war nochmal der unterschied zwischen sipo und büp
+sm-f9	Z1	Wat bedüüt denn Sperrpause?
+sm-f9	Z1	Wos hoaßt'n des, Sakra?
+sm-f9	Z1	Was hoißt denn des, Betra?
+sm-f9	Z1	Wat bedück dat dann, BÜP?
+sm-f9	Z1	Wat is'n det, 'ne Betra?
+sm-f9	Z1	Was is dann des, e Sperrpaus?
+sm-f9	Z1	Was heeßt'n das, SIPO?
+sm-f9	Z1	Sakra ist was, bitte sagen?
+sm-f9	Z1	Dieses Wort Sperrpause, was bedeuten?
+sm-f9	Z1	BÜP was ist, ich nicht kenne?
+sm-f2	Z1	Welche Abkürzungen haben wir dir schon beigebracht?
+plan-f23	Z1	Welcher Sakra hätte am Samstag Zeit?
+pers-f14	Z1	Wie viele BÜP haben wir im Team?
+plan-f20	Z1	Welcher Schicht fehlt der Sakra?
+pro-f13	Z1	Welche Betra ist für Probeheim eingetragen?
+ln-f13	Z1	Wo ist noch keine A-Nummer eingetragen?
+plan-f3	Z1	Wer könnte in Testdorf als SIPO arbeiten?
+ma-f10	Z1	Wie lade ich in der App einen Beleg hoch?
+pro-f14	Z1	Bei welchem LV geht uns bald die Menge aus?
+sm-f7	Z1	Was bedeutet diese hohe Zahl hier und woher kommt sie?
+sm-f10	Z1	Verbindungen von Bruno?
+sm-f10	Z1	Was hängt an Oda
+sm-f10	Z1	Netz um Testdorf
+sm-f10	Z1	Verknüpfungen zu Bus 5
+sm-f10	Z1	Alles rund um Arvid
+sm-f10	Z1	Zusammenhänge Musterstadt zeigen
+sm-f10	Z1	Womit hat Joris zu tun
+sm-f10	Z1	Beziehungen von Ida im System
+sm-f10	Z1	Bezug zu Haus Sonnenhof?
+sm-f10	Z1	Was dranhängt an Probeheim
+sm-f10	Z1	Wenn ich Bruno aus dem System nehme, was reißt dann alles mit ab, also womit ist er verknüpft?
+sm-f10	Z1	Bevor wir die Baustelle Modellingen löschen, will ich sehen, was daran alles gekoppelt ist.
+sm-f10	Z1	Bus 6 wird verkauft, an welchen Personen und Einsätzen hängt der denn noch?
+sm-f10	Z1	Mir schwirrt der Kopf, wer gehört zu welcher Baustelle, zeig mir einmal alle Fäden, die bei Elif zusammenlaufen.
+sm-f10	Z1	Linus war auf drei Baustellen und hatte zwei Autos, kannst du mir das ganze Geflecht um ihn zeigen?
+sm-f10	Z1	Die Pension Waldblick kündigt uns, wen und welche Einsätze betrifft das alles?
+sm-f10	Z1	Ich möchte verstehen, wie Übungstal mit unseren Leuten, Autos und Häusern zusammenhängt.
+sm-f10	Z1	Was hat Enno mit der Baustelle in Beispielhausen zu schaffen, sind die beiden irgendwie verbunden?
+sm-f10	Z1	Der Kunde Musterbau taucht überall auf, womit steht er bei uns in Verbindung?
+sm-f10	Z1	Zeig mir auf einen Blick, wer und was zu Piet gehört, also Fahrzeug, Unterkunft und Schichten.
+sm-f10	Z1	äh was hängt n alles mit dem dario zusammen
+sm-f10	Z1	sag ma bus fünf womit is der verbunden
+sm-f10	Z1	du zeig ma alles was mit testdorf zu tun hat also die verbindungen
+sm-f10	Z1	ja ähm die elif an welchen sachen hängt die dran
+sm-f10	Z1	also wenn der piet weg is was hängt da dran
+sm-f10	Z1	moment das haus sonnenhof mit wem is das verknüpft
+sm-f10	Z1	welche verbindungen hat n der joris so
+sm-f10	Z1	äh kombi drei was hängt an dem alles dran
+sm-f10	Z1	zu der baustelle musterstadt was gehört da alles dazu
+sm-f10	Z1	wer und was is mit der oda verbunden
+sm-f10	Z1	Wat hangt allens an Dario?
+sm-f10	Z1	Wos hängt'n ois am Linus dro?
+sm-f10	Z1	Was hängt älles am Bruno dra?
+sm-f10	Z1	Wat hängk all am Piet dran?
+sm-f10	Z1	Wat hängt'n allet an Bus 5 dran?
+sm-f10	Z1	Was hängt dann all am Joris dro?
+sm-f10	Z1	Was hängt'n alles an der Ida dran?
+sm-f10	Z1	Arvid mit was verbunden, alles zeigen?
+sm-f10	Z1	Testdorf gehört zusammen mit welche Leute und Auto?
+sm-f10	Z1	Enno hat Verbindung zu was?
+sm-f12	Z1	Was ist in Modellingen noch zu erledigen?
+plan-f16	Z1	Mit wem arbeitet Elif auf der Baustelle zusammen?
+koo-f20	Z1	Welche Aufgaben hat Arvid noch offen?
+fz-f23	Z1	Wer hatte gestern den Bus 5?
+unt-f12	Z1	Wer wohnt im Moment im Haus Sonnenhof?
+pro-f10	Z1	Welche Baustellen gehören zum Projekt Musterstrecke?
+pers-f35	Z1	Was fehlt in der Akte von Joris noch?
+plan-f47	Z1	Wie ist die Lage in Beispielhausen?
+plan-f12	Z1	Wie viele Stunden steht Oda im Plan?
+sys-f20	Z1	Unter welcher Rolle läuft Linus?
+sm-f11	Z1	Bald ungültig?
+sm-f11	Z1	Fristen im nächsten Monat
+sm-f11	Z1	Ablaufdaten zeigen
+sm-f11	Z1	Was verfällt demnächst
+sm-f11	Z1	Restlaufzeiten bis Monatsende
+sm-f11	Z1	Kommende Ablauftermine
+sm-f11	Z1	Was muss bald erneuert werden
+sm-f11	Z1	Ende der Gültigkeit, 30 Tage
+sm-f11	Z1	Verlängerungen fällig?
+sm-f11	Z1	Vier Wochen Vorschau Fristen
+sm-f11	Z1	Letztes Jahr haben wir einen TÜV und zwei Scheine verpennt, was kommt diesmal im nächsten Monat auf uns zu?
+sm-f11	Z1	Bevor ich drei Wochen in Urlaub gehe, will ich wissen, was in der Zeit alles seine Gültigkeit verliert.
+sm-f11	Z1	Egal ob Führerschein, Prüfung oder Fahrzeug, zeig mir alles, was in dreißig Tagen nicht mehr gilt.
+sm-f11	Z1	Ich plane die Termine für den nächsten Monat, was müssen wir rechtzeitig erneuern lassen?
+sm-f11	Z1	Der Kunde akzeptiert nur gültige Papiere, was davon geht uns in den kommenden Wochen verloren?
+sm-f11	Z1	Kannst du mir eine Vorwarnliste machen, mit allem, was bis Ende nächsten Monats endet?
+sm-f11	Z1	Mir geht es nicht um einen einzelnen Mitarbeiter, sondern um alles, was demnächst ausläuft.
+sm-f11	Z1	Wie viele Sachen laufen uns in der nächsten Zeit davon, wenn wir jetzt nichts tun?
+sm-f11	Z1	Beim letzten Audit gab es Ärger wegen abgelaufener Papiere, was wäre als Nächstes dran?
+sm-f11	Z1	Ich will nur die nächsten dreißig Tage sehen, nicht das ganze Jahr, was endet da?
+sm-f11	Z1	äh was läuft n im nächsten monat alles ab
+sm-f11	Z1	sag ma gibts was was bald ungültig wird
+sm-f11	Z1	du in dreißig tagen was is da alles fällig zum verlängern
+sm-f11	Z1	ja ähm tüv und scheine und so was läuft da bald ab
+sm-f11	Z1	also bis ende januar was müssen wir erneuern
+sm-f11	Z1	moment die nächsten vier wochen was geht da zu ende
+sm-f11	Z1	was müssen wir demnächst verlängern egal was
+sm-f11	Z1	äh wie viele sachen laufen bald ab
+sm-f11	Z1	läuft da irgendwas ab was ich wissen muss
+sm-f11	Z1	zeig ma alles was in dreißig tagen nich mehr gilt
+sm-f11	Z1	Wat löppt in de nächsten dörtig Daag af?
+sm-f11	Z1	Wos lafft in de nächsten dreißg Dog ob?
+sm-f11	Z1	Was lauft in de nächste dreißig Däg ab?
+sm-f11	Z1	Wat läuf en de nächste drießig Dag av?
+sm-f11	Z1	Wat looft'n in die nächsten dreißig Tage ab?
+sm-f11	Z1	Was laaft dann in de nächschte dreißisch Daach ab?
+sm-f11	Z1	Was läuft'n in den nächsten dreißig Tagen ab, nu?
+sm-f11	Z1	Dreißig Tage, welche Papier nicht mehr gut?
+sm-f11	Z1	Was bald fertig mit Datum?
+sm-f11	Z1	Welche Schein und TÜV nächste Monat Ende?
+pers-f1	Z1	Welche Nachweise unserer Leute laufen demnächst aus?
+fz-f3	Z1	Bei welchem Auto ist der TÜV bald fällig?
+fz-f4	Z1	Wessen Führerschein wird bald ungültig?
+pers-f31	Z1	Welche Bescheinigungen von Linus laufen bald ab?
+unt-f7	Z1	Welche Unterkunft endet in den nächsten Wochen?
+frei-f5	Z1	Welcher Auftrag läuft diesen Monat aus?
+koo-f3	Z1	Welche Fristen haben wir schon gerissen?
+pro-f6	Z1	Welches Projekt ist als Nächstes zu Ende?
+ma-f14	Z1	Läuft bei mir demnächst ein Schein ab?
+pers-f8	Z1	Wann endet die Schulung in Erster Hilfe?
+sm-f12	Z1	Offenes in Testdorf?
+sm-f12	Z1	Modellingen, was fehlt
+sm-f12	Z1	Restpunkte Probeheim
+sm-f12	Z1	Was blockiert Musterstadt
+sm-f12	Z1	Noch zu klären in Übungstal
+sm-f12	Z1	Baustelle Beispielhausen, offene Punkte
+sm-f12	Z1	Haken bei Testdorf?
+sm-f12	Z1	Probeheim schon rund?
+sm-f12	Z1	Musterstadt Mängelliste und Rest
+sm-f12	Z1	Hängt in Modellingen noch was
+sm-f12	Z1	Ich treffe morgen den Kunden von Übungstal, was ist dort von unserer Seite noch nicht erledigt?
+sm-f12	Z1	Bevor wir Probeheim abschließen können, was steht uns da noch im Weg?
+sm-f12	Z1	Der Bauleiter in Testdorf ist sauer, was haben wir dort alles noch offen?
+sm-f12	Z1	Alle anderen Baustellen sind fertig, nur Beispielhausen nicht, was fehlt dort im Einzelnen?
+sm-f12	Z1	Kannst du mir für Musterstadt zusammenfassen, welche Posten, Nachweise und Mängel noch ausstehen?
+sm-f12	Z1	Mir wurde gesagt, Modellingen sei in Ordnung, gibt es da wirklich nichts mehr zu tun?
+sm-f12	Z1	Die Rechnung für Übungstal kann noch nicht raus, woran liegt es auf dieser Baustelle?
+sm-f12	Z1	Ich übergebe die Baustelle Testdorf an einen Kollegen, welche offenen Themen muss er kennen?
+sm-f12	Z1	Was müsste passieren, damit wir hinter Probeheim einen Haken machen können?
+sm-f12	Z1	Für die Besprechung über Beispielhausen brauche ich alles, was dort noch ungeklärt ist.
+sm-f12	Z1	äh was is n in testdorf noch offen
+sm-f12	Z1	sag ma probeheim da fehlt doch noch was oder
+sm-f12	Z1	du die baustelle musterstadt was müssen wir da noch machen
+sm-f12	Z1	ja ähm bei modellingen wie viele sachen sind da noch nich fertig
+sm-f12	Z1	also übungstal ähm was hängt da noch
+sm-f12	Z1	moment für beispielhausen was fehlt n da alles
+sm-f12	Z1	is testdorf jetzt fertig oder is da noch was
+sm-f12	Z1	äh was blockiert denn da in probeheim
+sm-f12	Z1	in musterstadt ham wir da noch offene punkte
+sm-f12	Z1	wegen modellingen was is da noch nich geklärt
+sm-f12	Z1	Wat is in Testdorf noch apen?
+sm-f12	Z1	Wos is in Probeheim no offa?
+sm-f12	Z1	Was isch en Musterstadt no offe?
+sm-f12	Z1	Wat es en Modellingen noch op?
+sm-f12	Z1	Wat is'n in Testdorf noch offen, wa?
+sm-f12	Z1	Was is dann in Übungstal noch offe?
+sm-f12	Z1	Was is'n in Beispielhausen noch offen?
+sm-f12	Z1	Probeheim noch nicht fertig, was fehlt?
+sm-f12	Z1	Baustelle Testdorf welche Sache noch offen?
+sm-f12	Z1	Für Musterstadt was müssen wir noch machen?
+plan-f47	Z1	Wie läuft es in Probeheim?
+sm-f14	Z1	Was ging beim letzten Einsatz in Testdorf daneben?
+qm-f3	Z1	Welche Abweichungen gibt es in Musterstadt?
+dok-f1	Z1	Welche Dokumente fehlen noch für Modellingen?
+ln-f4	Z1	Wo steht der Leistungsnachweis von Übungstal?
+pers-f4	Z1	Welche Unterweisungen brauchen die Leute noch für Beispielhausen?
+sm-f10	Z1	Womit ist die Baustelle Testdorf im System verknüpft?
+kom-f1	Z1	Was gibt es Neues im Chat Musterstadt?
+plan-f14	Z1	Unter welcher Adresse finde ich die Baustelle Modellingen?
+mat-f24	Z1	Welches Material liegt in Probeheim?
+sm-f13	Z1	Zuordnung fehlt wo?
+sm-f13	Z1	Heimatlose Belege
+sm-f13	Z1	Was gehört nirgendwohin
+sm-f13	Z1	Unzugewiesene Einträge
+sm-f13	Z1	Fehlende Verknüpfungen zeigen
+sm-f13	Z1	Eingang ohne Ziel
+sm-f13	Z1	Schwebende Kosten und Scans
+sm-f13	Z1	Noch keinem Ort zugeteilt
+sm-f13	Z1	Verwaiste Dateien und Kosten
+sm-f13	Z1	Wo fehlt die Baustelle?
+sm-f13	Z1	Am Monatsende muss alles auf eine Baustelle gebucht sein, was hängt noch in der Luft?
+sm-f13	Z1	Ich hab einen Stapel Scans eingelesen, welche davon wissen noch nicht, wohin sie gehören?
+sm-f13	Z1	Der Steuerberater hasst Kosten ohne Kostenstelle, haben wir im Moment welche davon?
+sm-f13	Z1	Bevor ich die Auswertung drucke, will ich wissen, was dort fehlt, weil es noch nicht zugeteilt wurde.
+sm-f13	Z1	Manche Rechnungen kommen ohne Hinweis auf den Auftrag, welche liegen noch so herum?
+sm-f13	Z1	Zeig mir auf einmal alle Dateien, Scans und Ausgaben, bei denen niemand gesagt hat, wozu sie gehören.
+sm-f13	Z1	Ich mache heute Ordnung im Eingang, was muss ich alles noch einer Baustelle geben?
+sm-f13	Z1	Wie viele Einträge schwirren gerade ohne festen Platz im System herum?
+sm-f13	Z1	Die Kollegin legt Fotos einfach ab, ohne den Ort anzugeben, welche Sachen sind deshalb noch frei?
+sm-f13	Z1	Irgendwo müssen tausend Euro stecken, die auf keiner Baustelle auftauchen, was ist noch nicht verteilt?
+sm-f13	Z1	äh was is n noch nirgends zugeordnet
+sm-f13	Z1	sag ma liegen da noch sachen ohne baustelle rum
+sm-f13	Z1	du die scans und so welche ham noch keinen platz
+sm-f13	Z1	ja ähm was muss ich noch zuordnen
+sm-f13	Z1	also kosten ohne baustelle gibts da noch welche
+sm-f13	Z1	moment wie viele sachen sind noch keinem zugeteilt
+sm-f13	Z1	was hängt da noch lose rum im system
+sm-f13	Z1	äh welche belege wissen nich wo se hingehören
+sm-f13	Z1	ham wir dateien die zu nix gehören
+sm-f13	Z1	sind da noch einträge wo die baustelle fehlt
+sm-f13	Z1	Wat is noch narms toordent?
+sm-f13	Z1	Wos is no nirgends zuagordnet?
+sm-f13	Z1	Was isch no nirgends zugordnet?
+sm-f13	Z1	Wat es noch nirjens zojeordnet?
+sm-f13	Z1	Wat is'n noch keenem zujeordnet?
+sm-f13	Z1	Was is dann noch nerjends zugeordnet?
+sm-f13	Z1	Was is'n noch nirgends zugeordnet, nu?
+sm-f13	Z1	Papier ohne Baustelle, welche gibt?
+sm-f13	Z1	Welche Sache hat keine Platz noch?
+sm-f13	Z1	Nicht wissen wohin gehört, was alles?
+dok-f6	Z1	Welche Dateien haben noch keinen Ordner?
+ln-f3	Z1	Welche gescannten Leistungsnachweise haben noch keine Baustelle?
+nb-f7	Z1	Welche Tankung passt zu keiner Schicht?
+nb-f14	Z1	Welche Angaben fehlen noch im System?
+fz-f25	Z1	Welches Auto ist keinem Fahrer zugeteilt?
+sys-f5	Z1	Welche Daten passen nicht zueinander?
+dok-f7	Z1	Welche Dateien wurden heute hochgeladen?
+koo-f3	Z1	Welche Aufgaben sind längst überfällig?
+mat-f21	Z1	An welchem Platz im Lager liegt das Material?
+fg-f2	Z1	Wer hat morgen noch keinen Platz im Auto?
+sm-f14	Z1	Pannen beim vorigen Einsatz Testdorf
+sm-f14	Z1	Alte Fehler in Musterstadt
+sm-f14	Z1	Damals Ärger in Modellingen?
+sm-f14	Z1	Lehren aus Probeheim
+sm-f14	Z1	Voriges Mal Übungstal, Probleme?
+sm-f14	Z1	Erfahrungen mit Beispielhausen
+sm-f14	Z1	Was klemmte in Testdorf früher
+sm-f14	Z1	Frühere Mängel Musterstadt
+sm-f14	Z1	Vorgeschichte Probeheim
+sm-f14	Z1	Wiederholungsfehler in Modellingen vermeiden
+sm-f14	Z1	Nächste Woche sind wir wieder in Übungstal, was ist uns dort beim vorigen Einsatz auf die Füße gefallen?
+sm-f14	Z1	Der Teamleiter ist neu und kennt Testdorf nicht, welche Fehler sind dort früher gemacht worden?
+sm-f14	Z1	Ich erinnere mich dunkel an einen Streit mit dem Kunden in Musterstadt, was war damals los?
+sm-f14	Z1	Bevor ich das Team für Probeheim einweise, sag mir, was wir dort schon einmal falsch gemacht haben.
+sm-f14	Z1	Im Frühjahr waren wir in Beispielhausen, da lief doch einiges aus dem Ruder, was genau?
+sm-f14	Z1	Damit uns das Gleiche nicht noch einmal passiert, welche Probleme hatten wir auf der Baustelle Modellingen?
+sm-f14	Z1	Wir bekommen Testdorf ein zweites Mal, was sollten wir gegenüber dem ersten Mal besser machen?
+sm-f14	Z1	Hat der letzte Trupp in Übungstal irgendetwas aufgeschrieben, was nicht gut gelaufen ist?
+sm-f14	Z1	Mein Vorgänger hat Musterstadt betreut und viel geflucht, woran lag das damals?
+sm-f14	Z1	Gab es in Probeheim beim letzten Durchgang Abweichungen, auf die ich diesmal achten sollte?
+sm-f14	Z1	äh was is n letztes mal in testdorf schiefgegangen
+sm-f14	Z1	sag ma in probeheim da war doch was beim letzten mal
+sm-f14	Z1	du wir fahrn wieder nach musterstadt was lief da früher nich
+sm-f14	Z1	ja ähm modellingen was ham wir da falsch gemacht letztes mal
+sm-f14	Z1	also letztes jahr übungstal da gabs doch probleme welche
+sm-f14	Z1	moment beispielhausen war da nich mal ärger wegen irgendwas
+sm-f14	Z1	was sollten wir in testdorf diesmal anders machen
+sm-f14	Z1	äh beim letzten einsatz in musterstadt was war da blöd
+sm-f14	Z1	ham wir aus probeheim was gelernt von damals
+sm-f14	Z1	vor drei monaten in modellingen was ging da daneben
+sm-f14	Z1	Wat is in Testdorf dat letzte Mal scheef gahn?
+sm-f14	Z1	Wos is in Probeheim s'letzte Moi schiafganga?
+sm-f14	Z1	Was isch en Musterstadt s'letscht Mol schiefgange?
+sm-f14	Z1	Wat es en Modellingen et letzte Mol scheiv jejange?
+sm-f14	Z1	Wat is'n in Testdorf det letzte Mal schiefjejangen?
+sm-f14	Z1	Was is dann in Übungstal es letschde Mol schief gange?
+sm-f14	Z1	Was is'n in Beispielhausen letztes Mal schiefgegang?
+sm-f14	Z1	Letzte Mal Testdorf Problem gewesen, welche?
+sm-f14	Z1	Früher in Probeheim was war nicht gut?
+sm-f14	Z1	Musterstadt letztes Mal Fehler, bitte sagen?
+sm-f12	Z1	Was ist in Probeheim jetzt noch zu klären?
+unt-f6	Z1	Was war beim letzten Aufenthalt im Haus Sonnenhof zu beachten?
+nb-f16	Z1	Welche Lehren haben wir insgesamt gezogen?
+qm-f3	Z1	Welche Mängel sind in Testdorf gerade erfasst?
+qm-f6	Z1	Welche Fehler kommen auf ähnlichen Baustellen immer wieder vor?
+mat-f6	Z1	Welches Material haben wir beim letzten ähnlichen Auftrag gebraucht?
+plan-f31	Z1	Welcher Kunde macht uns am meisten Ärger?
+qm-f11	Z1	Welche Maßnahme hat am Ende nichts gebracht?
+plan-f27	Z1	Wie viele Ausfälle gab es letzten Monat?
+qm-f5	Z1	Was würde ein Prüfer in Modellingen beanstanden?
+sm-f15	Z1	Fälle ohne Bewertung
+sm-f15	Z1	Kein Urteil möglich, wo?
+sm-f15	Z1	Ungeklärte Prüffälle
+sm-f15	Z1	Nicht bewertbar, welche
+sm-f15	Z1	Unterkunft ohne Urteil?
+sm-f15	Z1	Offene Beurteilungen
+sm-f15	Z1	Zu wenig Angaben zum Urteilen
+sm-f15	Z1	Wo fehlt die Grundlage
+sm-f15	Z1	Unentscheidbare Fälle
+sm-f15	Z1	Was konntest du nicht einschätzen
+sm-f15	Z1	Die Prüfung der Unterkünfte ist durchgelaufen, aber bei einigen steht kein Ergebnis, welche sind das?
+sm-f15	Z1	Bei einem Teil der Fälle heißt es nur, es fehlen Angaben, welche Angaben fehlen denn da?
+sm-f15	Z1	Ich verstehe, dass man manches nicht beurteilen kann, aber woran liegt es bei diesen Fällen?
+sm-f15	Z1	Damit wir endlich überall ein Urteil haben, was müssen wir bei den unklaren Fällen nachtragen?
+sm-f15	Z1	Sechsundzwanzig Stück konnten nicht bewertet werden, warum denn eigentlich nicht?
+sm-f15	Z1	Der Chef möchte Ja oder Nein hören, bei welchen Unterkunftsfällen geht das gerade nicht?
+sm-f15	Z1	Bevor ich mich auf das Prüfergebnis verlasse, zeig mir die, bei denen gar keine Aussage möglich war.
+sm-f15	Z1	Welche Abteilung muss etwas liefern, damit die Fälle ohne Ergebnis doch noch beurteilt werden können?
+sm-f15	Z1	Manche Häuser sind weder gut noch schlecht eingestuft, sondern einfach offen, welche sind es?
+sm-f15	Z1	Ist die Zahl der Fälle, zu denen das System nichts sagen kann, seit gestern kleiner geworden?
+sm-f15	Z1	äh welche fälle konnte man n nich beurteilen
+sm-f15	Z1	sag ma da steht kein urteil warum
+sm-f15	Z1	du bei den unterkünften welche sind da nich bewertet
+sm-f15	Z1	ja ähm was fehlt denn bei den fällen damit man was sagen kann
+sm-f15	Z1	also zwanzig fälle ohne ergebnis welche sind das
+sm-f15	Z1	moment nich beurteilbar steht da was heißt das für welche
+sm-f15	Z1	wo konntest du nix dazu sagen
+sm-f15	Z1	äh bei wie vielen gehts nich mit dem urteil
+sm-f15	Z1	da sind doch welche ohne bewertung zeig ma
+sm-f15	Z1	warum gibts bei denen kein gut oder schlecht
+sm-f15	Z1	Bi wölke Fäll kann een nix to seggen?
+sm-f15	Z1	Bei welche Fäll ko ma nix sogn?
+sm-f15	Z1	Bei welche Fäll ka mr nix saga?
+sm-f15	Z1	Bei wat för Fäll kann mer nix sage?
+sm-f15	Z1	Bei welche Fälle kann man'n nischt sagen?
+sm-f15	Z1	Bei welle Fäll kann mer dann nix sache?
+sm-f15	Z1	Bei welchen Fällen kann man'n nischt beurteilen?
+sm-f15	Z1	Fall ohne Urteil, wie viele gibt?
+sm-f15	Z1	Kein Ergebnis bei Prüfung, welche Fall?
+sm-f15	Z1	Warum nicht beurteilen, was fehlt da?
+unt-f5	Z1	Welche Vorschläge hat die Unterkunftsprüfung zur Entscheidung vorbereitet?
+sm-f16	Z1	Wie ist die Audit-Probe zuletzt gelaufen?
+qm-f16	Z1	Was fehlt noch, damit wir die Abweichung zumachen können?
+qm-f4	Z1	Bei welcher Maßnahme steht die Wirksamkeitsprüfung noch aus?
+koo-f4	Z1	Welche Fälle muss die Geschäftsführung entscheiden?
+nb-f14	Z1	Welche Daten fehlen uns im System?
+lohn-f12	Z1	Welche Unklarheiten gibt es noch beim Lohn?
+unt-f4	Z1	Was ist billiger, Unterkunft oder tägliche Fahrt nach Testdorf?
+frei-f4	Z1	Welche Abweichung wiegt am schwersten?
+qm-f13	Z1	Was kam beim letzten Audit heraus?
+sm-f16	Z1	Probeaudit, Ergebnis?
+sm-f16	Z1	Audit-Radar Stand
+sm-f16	Z1	Stichprobe ausgewertet?
+sm-f16	Z1	Testaudit bestanden?
+sm-f16	Z1	Letzte Audit-Stichprobe zeigen
+sm-f16	Z1	Radar im QM, wie steht's
+sm-f16	Z1	Hat die Probe geklappt
+sm-f16	Z1	Übungsaudit Auswertung
+sm-f16	Z1	Gezogene Stichproben, Resultat
+sm-f16	Z1	Audit-Trockenlauf gut gelaufen?
+sm-f16	Z1	Das echte Audit ist in drei Wochen, wie haben wir denn beim Üben abgeschnitten?
+sm-f16	Z1	Wir haben neulich Unterlagen stichprobenartig gezogen, was ist dabei herausgekommen?
+sm-f16	Z1	Bevor der externe Prüfer kommt, will ich das Resultat unserer eigenen Testrunde sehen.
+sm-f16	Z1	Die Qualitätsleiterin hat eine Probe gemacht, war sie mit dem Ergebnis zufrieden?
+sm-f16	Z1	Beim vorletzten Mal sind wir durchgefallen, wie war es bei der jüngsten Audit-Probe?
+sm-f16	Z1	Zeig mir bitte, welche Stichproben gezogen wurden und was dabei bemängelt wurde.
+sm-f16	Z1	Mir geht es nicht um das richtige Audit, sondern um den internen Testlauf, wie fiel der aus?
+sm-f16	Z1	Für den Monatsbericht brauche ich zwei Sätze zum Ergebnis der letzten Übungsprüfung.
+sm-f16	Z1	Wo waren die Lücken, als wir den Ernstfall für das Audit durchgespielt haben?
+sm-f16	Z1	Steht unser Audit-Radar im Moment auf Grün oder gab es bei der Probe Beanstandungen?
+sm-f16	Z1	äh die probe fürs audit wie is n die ausgegangen
+sm-f16	Z1	sag ma der radar da beim qm was zeigt der
+sm-f16	Z1	du wir ham doch so n testaudit gemacht wie wars
+sm-f16	Z1	ja ähm die letzte stichprobe was kam da raus
+sm-f16	Z1	also die auditprobe ähm bestanden oder nich
+sm-f16	Z1	moment wann war die letzte probe und wie lief die
+sm-f16	Z1	wie viele punkte warn schlecht bei der auditprobe
+sm-f16	Z1	äh das übungsaudit was hat das ergeben
+sm-f16	Z1	ham wir die probe vom audit geschafft
+sm-f16	Z1	zeig ma den audit radar bitte
+sm-f16	Z1	Wo weer de letzte Audit-Proov?
+sm-f16	Z1	Wia is'n de Audit-Prob ausganga?
+sm-f16	Z1	Wie isch die Audit-Prob g'laufe?
+sm-f16	Z1	Wie wor dann die letzte Audit-Prob?
+sm-f16	Z1	Wie is'n die Audit-Probe jeloofen?
+sm-f16	Z1	Wie war dann die letscht Audit-Prob?
+sm-f16	Z1	Wie war'n die Audit-Probe, nu?
+sm-f16	Z1	Audit Probe gut oder nicht gut?
+sm-f16	Z1	Test für Audit, welche Ergebnis?
+sm-f16	Z1	Letzte Audit nur Übung, wie war?
+qm-f9	Z1	Wann kommt der Auditor das nächste Mal?
+qm-f13	Z1	Was hat das echte Audit im Herbst ergeben?
+qm-f5	Z1	Was würde ein Prüfer in Probeheim bemängeln?
+qm-f7	Z1	Wie weit sind wir mit der DB-Erklärung?
+sm-f15	Z1	Welche Prüffälle haben noch kein Urteil?
+qm-f2	Z1	Welche Maßnahmen sind längst über der Frist?
+qm-f15	Z1	Welche Kontrollen stehen noch aus?
+nb-f16	Z1	Was haben wir aus alten Fehlern gelernt?
+pers-f36	Z1	Welche Schulungen sind als Nächstes geplant?
+qm-f14	Z1	Welche Abweichungen sind neu dazugekommen?
+sm-f17	Z1	Freigaben für mich?
+sm-f17	Z1	Mein Genehmigungsstapel
+sm-f17	Z1	Unterschrift nötig wo?
+sm-f17	Z1	Was darf nur ich absegnen
+sm-f17	Z1	Belege, Urlaub, Stunden freigeben
+sm-f17	Z1	Wo braucht man mein Okay
+sm-f17	Z1	Anträge auf meinem Tisch
+sm-f17	Z1	Zur Genehmigung vorgelegt
+sm-f17	Z1	Muss ich was genehmigen
+sm-f17	Z1	Offene Freigaben bei mir
+sm-f17	Z1	Ich gehe in einer Stunde, und niemand kann ohne mich weiterarbeiten, was muss ich noch genehmigen?
+sm-f17	Z1	Meine Vertretung war sehr vorsichtig und hat alles liegen lassen, was wartet deshalb jetzt auf meine Freigabe?
+sm-f17	Z1	Ob Urlaub, Tankbeleg oder Arbeitszeit, zeig mir gesammelt alles, was ich noch durchwinken muss.
+sm-f17	Z1	Die Leute fragen ständig, ob ihr Antrag durch ist, was liegt denn noch bei mir zur Genehmigung?
+sm-f17	Z1	Bevor der Monat abgeschlossen wird, will ich alle meine Freigaben erledigt haben, welche fehlen?
+sm-f17	Z1	Ich hab gestern zehn Sachen genehmigt, ist seitdem wieder etwas zur Freigabe gekommen?
+sm-f17	Z1	Bei mir blinkt die Glocke, muss ich da irgendetwas genehmigen oder ist es nur eine Info?
+sm-f17	Z1	Wie viele Vorgänge kann nur ich freigeben, und welche sind das im Moment?
+sm-f17	Z1	Am liebsten genehmige ich alles in einem Rutsch, was steht dafür gerade an?
+sm-f17	Z1	Hat mir jemand etwas zum Abzeichnen hingelegt, während ich auf der Baustelle war?
+sm-f17	Z1	äh was muss ich n heute noch genehmigen
+sm-f17	Z1	sag ma liegt bei mir was zum freigeben
+sm-f17	Z1	du die anträge die ich noch absegnen muss welche sind das
+sm-f17	Z1	ja ähm urlaub und belege und so was wartet da auf mich
+sm-f17	Z1	also ich will alles freigeben was da is was hab ich
+sm-f17	Z1	moment fünf sachen soll ich noch genehmigen welche denn
+sm-f17	Z1	muss ich noch was unterschreiben bevor ich geh
+sm-f17	Z1	äh steht bei mir was zur freigabe
+sm-f17	Z1	wo wartet einer dass ich das genehmige
+sm-f17	Z1	hab ich noch offene genehmigungen oder is alles durch
+sm-f17	Z1	Wat mutt ik noch freegeven?
+sm-f17	Z1	Wos muaß i no genehmign?
+sm-f17	Z1	Was muss i no abzeichna?
+sm-f17	Z1	Wat muss ich noch freijevve?
+sm-f17	Z1	Wat muss ick'n noch absegnen?
+sm-f17	Z1	Was muss ich dann noch freigewwe?
+sm-f17	Z1	Was muss'ch 'n noch genehmigen?
+sm-f17	Z1	Ich muss erlauben was heute?
+sm-f17	Z1	Welche Antrag braucht meine Unterschrift?
+sm-f17	Z1	Bei mir liegt was für freigeben?
+zw-f1	Z1	Bei welchen Ideen des Zwillings muss ich Ja sagen?
+koo-f4	Z1	Was muss die Geschäftsführung noch absegnen?
+pers-f33	Z1	Über welche Urlaubsanträge ist noch nicht entschieden?
+fuel-f1	Z1	Welche Tankanfragen warten noch?
+nb-f6	Z1	Was habe ich heute alles genehmigt?
+lohn-f16	Z1	Bei wem ist der Lohn noch nicht freigegeben?
+fuel-f7	Z1	Welche Tankquittungen soll ich mir noch anschauen?
+ln-f7	Z1	Welche Leistungsnachweise warten auf meine Prüfung?
+koo-f1	Z1	Was muss ich heute noch abarbeiten?
+ma-f4	Z1	Was muss ich als Mitarbeiter noch unterschreiben?
+zw-f1	Z1	Vorschläge zum Abnicken?
+zw-f1	Z1	Zwilling wartet auf mich?
+zw-f1	Z1	Welche Karten sind offen
+zw-f1	Z1	Noch unbestätigte Vorschläge
+zw-f1	Z1	Braucht der Zwilling mein Okay
+zw-f1	Z1	Ja-Knopf wo nötig
+zw-f1	Z1	Bestätigung vom Chef für den Zwilling
+zw-f1	Z1	Offene Vorschläge vom Zwilling
+zw-f1	Z1	Was schlägt er mir vor
+zw-f1	Z1	Vorbereitetes ansehen
+zw-f1	Z1	Der Zwilling hat über Nacht einiges vorbereitet, was davon tut er erst, wenn ich zustimme?
+zw-f1	Z1	Ich hab gestern die Hälfte der Vorschläge bestätigt, welche sind noch übrig?
+zw-f1	Z1	Bevor der Zwilling etwas am Plan macht, fragt er mich doch, was fragt er mich denn gerade?
+zw-f1	Z1	Auf der Startseite steht eine rote Drei beim Zwilling, was soll ich da bestätigen?
+zw-f1	Z1	Falls ich gar nichts anklicke, passiert ja nichts, also welche Vorschläge liegen da und warten?
+zw-f1	Z1	Mein Handy zeigt, dass der Zwilling eine Entscheidung von mir möchte, worum geht es?
+zw-f1	Z1	Ich nehme mir jetzt fünf Minuten für den Zwilling, welche seiner Ideen soll ich mir ansehen?
+zw-f1	Z1	Der Ersatz für Freitag ist vorgeschlagen, aber noch nicht eingetragen, was wartet sonst noch auf mein Wort?
+zw-f1	Z1	Wie viele fertige Vorschläge hat der Zwilling für mich auf Halde liegen?
+zw-f1	Z1	Zeig mir nacheinander alles, was der Zwilling nur mit meinem Ja erledigen darf.
+zw-f1	Z1	äh was will der zwilling jetzt von mir bestätigt haben
+zw-f1	Z1	sag ma muss ich da irgendwo ja drücken
+zw-f1	Z1	du der zwilling hat was vorgeschlagen was war das
+zw-f1	Z1	ja ähm welche vorschläge hab ich noch nich bestätigt
+zw-f1	Z1	also wo soll ich noch ja sagen zeig ma
+zw-f1	Z1	moment zwei vorschläge oder drei sind da noch offen
+zw-f1	Z1	wartet der zwilling grad auf mich
+zw-f1	Z1	äh hab ich vergessen was zu bestätigen beim zwilling
+zw-f1	Z1	was hat der vorbereitet und braucht nur noch mein ja
+zw-f1	Z1	bei was fehlt dem zwilling noch die zustimmung
+zw-f1	Z1	Wo mutt ik noch Jo to seggen?
+zw-f1	Z1	Wo muaß i beim Zwilling no Ja sogn?
+zw-f1	Z1	Wo muss i beim Zwilling no Ja saga?
+zw-f1	Z1	Wo muss ich beim Zwilling noch Jo sage?
+zw-f1	Z1	Wo muss ick beim Zwilling noch Ja sagen?
+zw-f1	Z1	Wo muss ich dann beim Zwilling noch Ja sache?
+zw-f1	Z1	Wo muss'ch'n beim Zwilling noch Ja sagen?
+zw-f1	Z1	Zwilling fragt mich was, wo Ja drücken?
+zw-f1	Z1	Ich muss Ja sagen, für welche Sache?
+zw-f1	Z1	Vorschlag von Zwilling, noch warten welche?
+sm-f17	Z1	Welche Urlaubsanträge und Belege soll ich noch genehmigen?
+zw-f2	Z1	Was hat der Zwilling heute schon erledigt, ohne zu fragen?
+zw-f3	Z1	Was erledigt der Zwilling gerade von selbst?
+koo-f4	Z1	Was muss der Chef noch entscheiden, bevor wir weitermachen?
+zw-f5	Z1	Wer ist beim Ablauf Krankmeldung jetzt dran?
+sm-f8	Z1	Welche Aufträge hast du nach meinem Ja heute gemacht?
+plan-f4	Z1	Wer hat seinen Dienst noch nicht bestätigt?
+ma-f11	Z1	Welche Schicht muss ich noch bestätigen?
+sys-f9	Z1	Fragt der Zwilling beim Planen vorher oder macht er gleich?
+zw-f6	Z1	Wie gehe ich mit „Schicht ohne Besetzung, Testdorf“ um?
+zw-f2	Z1	Leistung des Zwillings heute
+zw-f2	Z1	Was hat er geschafft heute
+zw-f2	Z1	Heutige Taten des Zwillings
+zw-f2	Z1	Automatisch erledigt heute?
+zw-f2	Z1	Zwilling heute fleißig gewesen?
+zw-f2	Z1	Protokoll vom Zwilling heute
+zw-f2	Z1	Von allein passiert heute
+zw-f2	Z1	Zwilling Rückblick
+zw-f2	Z1	Wo hat er eingegriffen
+zw-f2	Z1	Seine Arbeit seit heute früh
+zw-f2	Z1	Ich war heute auf keiner Seite, trotzdem ist der Plan anders, hat der Zwilling etwas geändert?
+zw-f2	Z1	Bevor ich ihm mehr erlaube, will ich sehen, was der Zwilling heute alles selbst gemacht hat.
+zw-f2	Z1	Der Chef möchte wissen, ob sich der digitale Zwilling lohnt, was hat er heute geleistet?
+zw-f2	Z1	Es kamen heute Erinnerungen bei den Leuten an, die ich nicht geschickt habe, war das der Zwilling?
+zw-f2	Z1	Kannst du mir auflisten, welche Schritte der Zwilling heute ohne einen Menschen gegangen ist?
+zw-f2	Z1	Heute Morgen lagen zehn Sachen da, jetzt nur noch vier, was davon hat der Zwilling übernommen?
+zw-f2	Z1	Ich will nachvollziehen, was das System heute eigenständig entschieden hat, und zwar der Reihe nach.
+zw-f2	Z1	Hat der Zwilling heute überhaupt irgendetwas getan, oder hat er nur zugeschaut?
+zw-f2	Z1	Wie viele Fälle hat der Zwilling seit Mitternacht abgearbeitet?
+zw-f2	Z1	Falls heute etwas automatisch zurückgenommen wurde, will ich das wissen, was tat der Zwilling alles?
+zw-f2	Z1	äh was hat der zwilling heute so gemacht
+zw-f2	Z1	sag ma hat der zwilling da was eingetragen heute
+zw-f2	Z1	du was is heut von alleine passiert
+zw-f2	Z1	ja ähm der zwilling wie viel hat der heute erledigt
+zw-f2	Z1	also was hat das ding heute alles gemacht der zwilling
+zw-f2	Z1	moment hat der zwilling heut schon was geschafft
+zw-f2	Z1	zeig ma was der zwilling seit heut früh getan hat
+zw-f2	Z1	äh war das heute der zwilling mit der erinnerung
+zw-f2	Z1	was hat der digitale zwilling heut gearbeitet
+zw-f2	Z1	hat der heute selber leute eingeteilt der zwilling
+zw-f2	Z1	Wat hett de Tweeling hüüt maakt?
+zw-f2	Z1	Wos hod da Zwilling heid ois g'macht?
+zw-f2	Z1	Was hot dr Zwilling heit älles do?
+zw-f2	Z1	Wat hät dä Zwilling hück jemaht?
+zw-f2	Z1	Wat hat'n der Zwilling heute allet jemacht?
+zw-f2	Z1	Was hot dann de Zwilling heit all gemacht?
+zw-f2	Z1	Was hat'n der Zwilling heide so gemacht?
+zw-f2	Z1	Zwilling heute gemacht was alles?
+zw-f2	Z1	Heute automatisch gemacht, welche Sache?
+zw-f2	Z1	Was der Zwilling hat gearbeitet heute?
+sm-f8	Z1	Welche Aufträge hast du heute für mich ausgeführt?
+zw-f3	Z1	Womit ist der Zwilling jetzt im Moment beschäftigt?
+zw-f7	Z1	Was nimmt sich der Zwilling für heute Nacht vor?
+koo-f21	Z1	Was ist heute im Betrieb alles passiert?
+zw-f1	Z1	Welche Vorschläge vom Zwilling sind noch unbestätigt?
+sys-f2	Z1	Was hat sich in der App seit gestern verändert?
+dok-f20	Z1	Wer hat heute etwas in den Daten verändert?
+dok-f8	Z1	Was habe ich selbst heute geschafft?
+sys-f9	Z1	Wie selbstständig ist der Zwilling bei der Planung eingestellt?
+plan-f10	Z1	Welche Änderungen gab es seit gestern im Schichtplan?
+zw-f3	Z1	Zwilling, gerade am Werk?
+zw-f3	Z1	Selbstständige Aufgaben zurzeit
+zw-f3	Z1	Was läuft ohne mich
+zw-f3	Z1	Eigenregie des Zwillings
+zw-f3	Z1	Was macht er automatisch
+zw-f3	Z1	Woran arbeitet der Zwilling
+zw-f3	Z1	Automatik, was ist an
+zw-f3	Z1	Was übernimmt er momentan
+zw-f3	Z1	Aktive Automatismen?
+zw-f3	Z1	Zwilling ohne Aufsicht, womit
+zw-f3	Z1	Ich möchte dem Team erklären, um welche Dinge sich der Zwilling im Augenblick selbst kümmert.
+zw-f3	Z1	Bevor ich jemanden bitte, die Leute zu erinnern, macht das nicht schon der Zwilling von sich aus?
+zw-f3	Z1	Mir wäre wohler, wenn ich wüsste, was der Zwilling alles tun darf, ohne vorher zu fragen.
+zw-f3	Z1	Wir haben einige Automatiken eingeschaltet, welche davon sind zurzeit wirklich in Betrieb?
+zw-f3	Z1	Der Zwilling arbeitet angeblich im Hintergrund, woran denn in diesem Moment?
+zw-f3	Z1	Muss ich mich um die Rückfragen nach der Verfügbarkeit kümmern, oder erledigt der Zwilling das selbst?
+zw-f3	Z1	Bei welchen Themen greift der Zwilling derzeit ohne unser Zutun ein?
+zw-f3	Z1	Wenn ich jetzt eine Stunde nichts anfasse, was passiert dann trotzdem durch den Zwilling?
+zw-f3	Z1	Ich will wissen, wo wir uns Arbeit sparen, also was nimmt uns der Zwilling im Moment ab?
+zw-f3	Z1	Zähl mir auf, welche Sachen der Zwilling laufend überwacht und selbst erledigt.
+zw-f3	Z1	äh was macht n der zwilling grad so von alleine
+zw-f3	Z1	sag ma arbeitet der zwilling jetzt an irgendwas
+zw-f3	Z1	du was erledigt der eigentlich alles selber der zwilling
+zw-f3	Z1	ja ähm welche sachen laufen da automatisch
+zw-f3	Z1	also muss ich das machen oder macht das der zwilling von selbst
+zw-f3	Z1	moment was hat der zwilling jetzt grade in arbeit
+zw-f3	Z1	was darf der zwilling zurzeit ohne mich machen
+zw-f3	Z1	äh welche drei sachen macht der automatisch
+zw-f3	Z1	um was kümmert sich der zwilling grad
+zw-f3	Z1	läuft da jetzt was von selber beim zwilling
+zw-f3	Z1	Wat maakt de Tweeling jüst vun alleen?
+zw-f3	Z1	Wos macht'n da Zwilling grod vo selber?
+zw-f3	Z1	Was dut dr Zwilling grad vo sich aus?
+zw-f3	Z1	Wat mäht dä Zwilling jrad vun allein?
+zw-f3	Z1	Wat macht'n der Zwilling jrade von alleene?
+zw-f3	Z1	Was macht dann de Zwilling grad vun allaa?
+zw-f3	Z1	Was macht'n der Zwilling grade von alleene, nu?
+zw-f3	Z1	Zwilling jetzt arbeiten alleine, was macht?
+zw-f3	Z1	Welche Arbeit macht Zwilling selber, ohne uns?
+zw-f3	Z1	Was automatisch läuft bei Zwilling?
+zw-f2	Z1	Was hat der Zwilling heute alles hinter sich gebracht?
+zw-f7	Z1	Was passiert beim Zwilling, wenn wir nachts schlafen?
+sys-f9	Z1	Darf der Zwilling Schichten allein besetzen, oder schlägt er nur vor?
+sm-f3	Z1	Was hast du als Dauerauftrag von mir?
+zw-f4	Z1	Welche Abläufe kommen im Moment nicht weiter?
+sys-f1	Z1	Läuft im Hintergrund alles ohne Fehler?
+pro-f5	Z1	Welche Ketten laufen gerade in Testdorf?
+zw-f1	Z1	Welche Schritte macht der Zwilling erst mit meinem Ja?
+koo-f20	Z1	Woran arbeitet Dario im Moment?
+sys-f3	Z1	Was darf ein Teamleiter ohne Rückfrage tun?
+zw-f4	Z1	Vorgänge im Stau
+zw-f4	Z1	Welche Kette ist gerissen
+zw-f4	Z1	Stillstand irgendwo?
+zw-f4	Z1	Hängende Prozesse zeigen
+zw-f4	Z1	Welche Ketten stocken
+zw-f4	Z1	Nichts geht mehr, wo?
+zw-f4	Z1	Engpass in den Abläufen
+zw-f4	Z1	Abläufe auf Halt
+zw-f4	Z1	Was kommt nicht voran
+zw-f4	Z1	Angehaltene Vorgänge
+zw-f4	Z1	Seit einer Woche höre ich nichts mehr von der Neueinstellung, ist dieser Ablauf stecken geblieben, und welche noch?
+zw-f4	Z1	Ich habe das Gefühl, dass vieles angefangen und nichts beendet wird, welche Abläufe stehen gerade?
+zw-f4	Z1	Bevor wir neue Vorgänge starten, sollten wir die anschauen, die feststecken, welche sind das?
+zw-f4	Z1	Der Kunde wartet, und bei uns bewegt sich nichts, in welchem Prozess liegt die Störung?
+zw-f4	Z1	Irgendwo mittendrin bleibt immer etwas liegen, zeig mir die Abläufe, die nicht weiterlaufen.
+zw-f4	Z1	Bei welchen Abläufen ist seit Tagen kein Schritt mehr gemacht worden?
+zw-f4	Z1	Wir hatten letzte Woche vier blockierte Vorgänge, sind es weniger geworden?
+zw-f4	Z1	In der Übersicht leuchten ein paar Abläufe gelb, welche sind blockiert?
+zw-f4	Z1	Ich möchte die Stolpersteine beseitigen, wo stockt es denn im Augenblick bei unseren Prozessen?
+zw-f4	Z1	Gibt es Vorgänge, die nicht weiterkommen, weil ein Schritt davor nicht fertig ist?
+zw-f4	Z1	äh welche abläufe hängen n grade fest
+zw-f4	Z1	sag ma wo gehts da nich weiter
+zw-f4	Z1	du der ablauf steht doch seit tagen welche noch
+zw-f4	Z1	ja ähm was is da blockiert bei den abläufen
+zw-f4	Z1	also irgendwas hängt fest aber was
+zw-f4	Z1	moment wie viele vorgänge stehn da still
+zw-f4	Z1	warum gehts bei manchen abläufen nich voran und bei welchen
+zw-f4	Z1	äh hängt da was fest im ablauf
+zw-f4	Z1	welche prozesse kommen nich vom fleck
+zw-f4	Z1	gibts abläufe die einfach liegen geblieben sind mittendrin
+zw-f4	Z1	Wo geiht dat in'n Aflööp nich wieder?
+zw-f4	Z1	Wo steckt's grod bei de Abläuf?
+zw-f4	Z1	Wo klemmt's grad bei de Abläuf?
+zw-f4	Z1	Wo hängk et jrad bei de Avläuf?
+zw-f4	Z1	Wo hängt'n det jrade bei die Abläufe?
+zw-f4	Z1	Wo hängt's dann grad bei de Abläuf?
+zw-f4	Z1	Wo hängt'n das grade bei den Abläufen, nu?
+zw-f4	Z1	Ablauf stehen, nicht weiter, welche?
+zw-f4	Z1	Welche Prozess kaputt oder stoppt?
+zw-f4	Z1	Wo nicht geht weiter bei Arbeit?
+zw-f5	Z1	Wer muss jetzt handeln, damit der Ablauf weitergeht?
+koo-f2	Z1	Welche Sachen liegen noch bei einer anderen Abteilung?
+koo-f3	Z1	Welche Aufgaben sind über den Termin hinaus?
+sys-f1	Z1	Hängt das System gerade?
+pro-f5	Z1	Welche Abläufe sind auf der Baustelle Probeheim gestartet?
+lohn-f2	Z1	Was verhindert, dass wir den Lohnmonat abschließen?
+sm-f12	Z1	Was blockiert die Baustelle Übungstal?
+zw-f6	Z1	Was mache ich mit „Schicht ohne Besetzung, Modellingen“?
+koo-f4	Z1	Wo fehlt noch die Entscheidung der Geschäftsführung?
+ln-f5	Z1	Was hält den Entwurf des Leistungsnachweises noch auf?
+zw-f5	Z1	Wer ist am Zug
+zw-f5	Z1	Nächster Schritt bei wem?
+zw-f5	Z1	Zuständig für den nächsten Schritt?
+zw-f5	Z1	Wer macht weiter
+zw-f5	Z1	Wer führt den Vorgang jetzt
+zw-f5	Z1	Verantwortlich im Ablauf jetzt?
+zw-f5	Z1	Wer hat jetzt die Aufgabe im Ablauf
+zw-f5	Z1	Kommt es auf uns an?
+zw-f5	Z1	An wem bleibt es kleben
+zw-f5	Z1	Staffelstab bei wem
+zw-f5	Z1	Der Ablauf zur Neueinstellung ist halb fertig, welche Abteilung muss jetzt den nächsten Schritt machen?
+zw-f5	Z1	Bevor ich herumtelefoniere, sag mir, in wessen Händen der Vorgang im Moment liegt.
+zw-f5	Z1	Wir haben unseren Teil erledigt, wer ist jetzt an der Reihe, damit es weitergeht?
+zw-f5	Z1	In dem Ablauf stehen sechs Schritte mit sechs Leuten, bei wem sind wir denn gerade angekommen?
+zw-f5	Z1	Der Kunde fragt, wer sich jetzt darum kümmert, wen nenne ich ihm als Nächsten in der Kette?
+zw-f5	Z1	Es geht nicht darum, wer schuld ist, sondern wer als Nächstes etwas tun muss, wer ist das?
+zw-f5	Z1	Nach der Krankmeldung kommen mehrere Stellen, bei welcher ist die Sache denn jetzt?
+zw-f5	Z1	Ich will jemanden anstupsen, damit der Vorgang vorankommt, wer wäre die richtige Person?
+zw-f5	Z1	Liegt der nächste Handgriff bei der Einsatzleitung oder schon beim Lohnbüro?
+zw-f5	Z1	Falls ich selbst dran bin, sag es mir, ansonsten nenn mir den, der jetzt übernehmen muss.
+zw-f5	Z1	äh wer is n jetzt dran bei dem ablauf
+zw-f5	Z1	sag ma bei wem liegt das jetzt
+zw-f5	Z1	du wer muss da den nächsten schritt machen
+zw-f5	Z1	ja ähm muss ich da was tun oder wer
+zw-f5	Z1	also schritt drei is fertig wer macht jetzt schritt vier
+zw-f5	Z1	moment wer hat das jetzt aufm tisch den ablauf
+zw-f5	Z1	liegt das jetzt beim büro oder bei der einsatzleitung
+zw-f5	Z1	äh wer übernimmt n das als nächstes
+zw-f5	Z1	wer muss jetzt ran damit das weitergeht
+zw-f5	Z1	an wem hängt der nächste schritt
+zw-f5	Z1	Wokeen is nu an de Reeg?
+zw-f5	Z1	Wer is'n jetz dro bei dem Ablauf?
+zw-f5	Z1	Wer isch jetzt dra bei dem Ablauf?
+zw-f5	Z1	Wä es dann jetz aan dr Reih?
+zw-f5	Z1	Wer is'n jetze dran bei dem Ablauf?
+zw-f5	Z1	Wer is dann jetzt dro bei dem Ablauf?
+zw-f5	Z1	Wer is'n nu dran mit dem nächsten Schritt?
+zw-f5	Z1	Nächste Schritt welche Person macht?
+zw-f5	Z1	Wer jetzt arbeiten an Ablauf, wer?
+zw-f5	Z1	Bei welche Leute ist jetzt die Sache?
+zw-f4	Z1	Welcher Ablauf ist ins Stocken geraten?
+sm-f5	Z1	Haben die vom Fuhrpark auf meine Frage reagiert?
+koo-f2	Z1	Was liegt gerade noch bei anderen Abteilungen?
+koo-f4	Z1	Was muss die Leitung als Nächstes entscheiden?
+qm-f12	Z1	Wer ist für die Maßnahme mit den Warnwesten verantwortlich?
+pers-f13	Z1	Wer im Büro ist für die Unterkünfte zuständig?
+koo-f1	Z1	Was ist mein nächster Punkt für heute?
+koo-f5	Z1	Bei wem türmen sich gerade die Aufgaben?
+plan-f32	Z1	Wer könnte morgen für Bruno einspringen?
+plan-f15	Z1	Wer ist in Testdorf unser Ansprechpartner?
+zw-f6	Z1	Leere Schicht Testdorf, was nun?
+zw-f6	Z1	Umgang mit „Schicht ohne Besetzung“?
+zw-f6	Z1	Tipp zu dieser Meldung?
+zw-f6	Z1	Was rätst du mir da
+zw-f6	Z1	Vorgehen bei Problem Probeheim
+zw-f6	Z1	Lösungsvorschlag für diese Lage?
+zw-f6	Z1	Wie krieg ich das weg
+zw-f6	Z1	Hier brennt's, und jetzt?
+zw-f6	Z1	Empfehlung zu „Fahrer fehlt, Musterstadt“
+zw-f6	Z1	Wie reagiere ich richtig
+zw-f6	Z1	Der Zwilling zeigt mir an, dass in Probeheim niemand eingeteilt ist, welche Schritte soll ich jetzt gehen?
+zw-f6	Z1	Ich sehe eine rote Karte mit „Schicht ohne Besetzung, Übungstal“ und weiß nicht, wo ich anfangen soll.
+zw-f6	Z1	Bevor ich etwas falsch mache, sag mir, wie man mit so einer unbesetzten Schicht am besten umgeht.
+zw-f6	Z1	In Modellingen fehlt heute Nacht einer, soll ich jemanden anrufen oder gibt es einen besseren Weg?
+zw-f6	Z1	Zu dem Punkt „Nachweis läuft ab, Dario“ hätte ich gern einen Rat, was ist da zu tun?
+zw-f6	Z1	Mein Chef ist nicht da und ich muss entscheiden, was würdest du bei der leeren Schicht in Testdorf machen?
+zw-f6	Z1	Die Meldung kommt jeden Tag wieder, wie werde ich dieses Problem in Beispielhausen endlich los?
+zw-f6	Z1	Ich hab so etwas noch nie gehabt, kannst du mich bei „Schicht ohne Besetzung“ Schritt für Schritt führen?
+zw-f6	Z1	Welche Möglichkeiten habe ich denn, wenn da steht, dass für Musterstadt kein Sakra eingeteilt ist?
+zw-f6	Z1	Lohnt es sich, bei dieser Warnung zu Probeheim sofort zu handeln, und wenn ja, wie?
+zw-f6	Z1	äh was mach ich denn jetzt mit der leeren schicht in testdorf
+zw-f6	Z1	sag ma da steht schicht ohne besetzung was soll ich da tun
+zw-f6	Z1	du wie lös ich das mit probeheim
+zw-f6	Z1	ja ähm was rätst du mir bei der meldung da
+zw-f6	Z1	also in übungstal fehlt einer und was mach ich jetzt
+zw-f6	Z1	moment der zwilling warnt mich hier was soll ich machen
+zw-f6	Z1	musterstadt is keiner eingeteilt wie geh ich da vor
+zw-f6	Z1	äh gib mir ma n rat bei der sache mit modellingen
+zw-f6	Z1	was wär jetzt das beste bei der unbesetzten schicht
+zw-f6	Z1	hier steht fahrer fehlt und was jetzt
+zw-f6	Z1	Wat schall ik bi de lerrige Schicht in Testdorf doon?
+zw-f6	Z1	Wos soi i bei dera laarn Schicht in Probeheim macha?
+zw-f6	Z1	Was soll i bei dere leere Schicht en Musterstadt mache?
+zw-f6	Z1	Wat soll ich bei dä leddije Schich en Übungstal dun?
+zw-f6	Z1	Wat soll ick'n bei der leeren Schicht in Testdorf machen?
+zw-f6	Z1	Was soll ich dann bei dere leere Schicht in Modellingen mache?
+zw-f6	Z1	Was soll'ch'n bei der leeren Schicht in Probeheim machen?
+zw-f6	Z1	Schicht Testdorf keine Leute, was ich machen?
+zw-f6	Z1	Diese Problem in Probeheim, wie lösen bitte?
+zw-f6	Z1	Rote Meldung Musterstadt, ich muss was tun?
+plan-f7	Z1	Welche Schichten sind noch nicht vollständig besetzt?
+plan-f32	Z1	Wer kann morgen in Testdorf einspringen?
+plan-f3	Z1	Wer könnte in Probeheim als Sakra einspringen?
+zw-f4	Z1	Wo stockt gerade ein Ablauf?
+plan-f47	Z1	Wie sieht es insgesamt in Übungstal aus?
+zw-f5	Z1	Wer muss sich als Nächster um den Vorgang kümmern?
+sm-f12	Z1	Was ist in Beispielhausen alles noch offen?
+plan-f6	Z1	Welche Posten fehlen uns in Kalenderwoche drei?
+sm-f14	Z1	Was ging beim letzten Mal in Modellingen daneben?
+zw-f1	Z1	Welche Lösung vom Zwilling wartet noch auf mein Ja?
+zw-f7	Z1	Nachtprogramm vom Zwilling?
+zw-f7	Z1	Zwilling heute Nacht aktiv?
+zw-f7	Z1	Was passiert über Nacht
+zw-f7	Z1	Nächtliche Automatik
+zw-f7	Z1	Nachtarbeit des Zwillings
+zw-f7	Z1	Plan für heute Nacht, Zwilling
+zw-f7	Z1	Was rechnet er nachts
+zw-f7	Z1	Zwischen Mitternacht und sechs, was läuft?
+zw-f7	Z1	Nachts von allein, was
+zw-f7	Z1	Zwillings Nachtschicht
+zw-f7	Z1	Ich fahre jetzt nach Hause und schalte alles aus, was macht der Zwilling bis morgen früh noch?
+zw-f7	Z1	Bevor ich ins Bett gehe, will ich sicher sein, dass heute Nacht niemand automatisch angeschrieben wird.
+zw-f7	Z1	Morgens liegen immer neue Vorschläge da, was genau bereitet der Zwilling dafür nachts vor?
+zw-f7	Z1	Meine Kollegin glaubt, dass der Zwilling nachts den Plan umbaut, was hat er denn heute Nacht vor?
+zw-f7	Z1	Wenn alle Büros leer sind, arbeitet der Zwilling dann weiter, und woran heute?
+zw-f7	Z1	Kurz vor Feierabend noch eine Frage, welche Schritte laufen in den nächsten Stunden ohne uns?
+zw-f7	Z1	Falls um drei Uhr früh jemand ausfällt, was unternimmt der Zwilling dann heute Nacht?
+zw-f7	Z1	Ich habe Bereitschaft und möchte wissen, worum sich der Zwilling in der Nacht selbst kümmert.
+zw-f7	Z1	Letzte Nacht hat er Ersatzpläne durchgerechnet, macht der Zwilling das heute wieder?
+zw-f7	Z1	Darf der Zwilling heute Nacht eigenständig handeln, oder rechnet er nur für den Morgen vor?
+zw-f7	Z1	äh was macht der zwilling n heute nacht
+zw-f7	Z1	sag ma läuft da nachts was von selber
+zw-f7	Z1	du wenn ich jetzt heimgeh was macht der zwilling dann noch
+zw-f7	Z1	ja ähm heute nacht um zwei was passiert da
+zw-f7	Z1	also nachts wenn keiner da is arbeitet der zwilling da
+zw-f7	Z1	moment heute nacht schickt der da leuten was
+zw-f7	Z1	was hat der zwilling für die nacht geplant
+zw-f7	Z1	äh bis morgen früh sechs uhr was läuft da alles
+zw-f7	Z1	rechnet der zwilling heut nacht wieder irgendwas
+zw-f7	Z1	über nacht ähm was tut sich da beim zwilling
+zw-f7	Z1	Wat maakt de Tweeling hüüt Nacht?
+zw-f7	Z1	Wos macht da Zwilling heit auf d'Nacht?
+zw-f7	Z1	Was schafft dr Zwilling heit Nacht?
+zw-f7	Z1	Wat mäht dä Zwilling hück Naach?
+zw-f7	Z1	Wat macht'n der Zwilling heute Nacht so?
+zw-f7	Z1	Was macht dann de Zwilling heit Nacht?
+zw-f7	Z1	Was macht'n der Zwilling heide Nacht?
+zw-f7	Z1	Zwilling in Nacht arbeiten, was macht?
+zw-f7	Z1	Heute Nacht automatisch welche Arbeit?
+zw-f7	Z1	Wenn wir schlafen, Zwilling was macht?
+zw-f2	Z1	Was hat der Zwilling im Laufe des Tages erledigt?
+zw-f3	Z1	Was tut der Zwilling jetzt gerade, ohne dass wir etwas sagen?
+plan-f9	Z1	Wie viele Nachtschichten hat Bruno diesen Monat?
+plan-f1	Z1	Welche Leute stehen heute für die Nachtschicht drin?
+plan-f44	Z1	Auf welchen Baustellen wird heute gearbeitet, auch nachts?
+sys-f1	Z1	Lief die Datensicherung ohne Fehler durch?
+lohn-f23	Z1	Wie viel Prozent gibt es für Nachtarbeit?
+nb-f3	Z1	Wie viele Nächte hat Enno im Hotel geschlafen?
+zw-f1	Z1	Was hat der Zwilling für mein Ja vorbereitet?
+sys-f9	Z1	Auf welcher Stufe plant der Zwilling?
