@@ -1,6 +1,6 @@
 // JOSAN · Fragen über das Ganze (S1, 24.12.2026, « Fragen ohne Grenze ») : alles bereit, genug Leute, wer zu viel arbeitet, wo die Probleme liegen.
 // Jede Zahl kommt von dem Leser oder der Regel, die der Bildschirm schon benutzt ; was nicht gelesen ist, steht in der Grenze und zählt nie als null. PUR.
-import { PLANUNG, istNachtEinsatz, nachtPosten } from "./planung.js";
+import { verfMit } from "../../../werDaFrei1226.js"; import { PLANUNG, istNachtEinsatz, nachtPosten } from "./planung.js";
 import { MATERIAL } from "./material.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { bestaetigteFunktionen } from "../../../../funktionsliste.js";
@@ -24,7 +24,7 @@ const mitZeit = (x, z) => ({ ...x, f: { ...x.f, zeit: { ...x.f.zeit, genannt: "s
 const tageVon = (z) => { const l = []; for (let t = z.von; t <= z.bis && l.length < 62; t = plusTage(t, 1)) l.push(t); return l; };
 const dieselbe = (e, m) => (txt(e.maId) && txt(m.id) ? txt(e.maId) === txt(m.id) : gleicherName(e.name, m.name));
 const offenAm = (x, z) => wochenIn(x, z).flatMap((w) => offenePostenMit(w)).filter((p) => inZeit(p.iso, z));   // 24.12 : aussi les Schichten sans personne et sans fonction
-const weggeher = (x, z) => { const A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: x.q.maVerfuegbar || {}, mitarbeiter: x.leute, heute: `${z.von}T12:00:00` }); return [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z)); };
+const weggeher = (x, z) => { const A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: verfMit(x.q.maVerfuegbar, x.leute, z.von, z.bis), mitarbeiter: x.leute, heute: `${z.von}T12:00:00` }); return [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z)); };
 const istWeg = (weg, m, t) => weg.some((a) => beruehrt(a.von, a.bis, { von: t, bis: t }) && ((txt(a.maId) && txt(a.maId) === txt(m.id)) || gleicherName(a.name, m.name)));
 
 /** Z0 24.12 (COORD) : « Was ist am Freitag? » : der wirkliche Tag aus dem Plan : die Schichten je Baustelle, die Posten ohne Person, wer abwesend ist. Kein Grund einer Abwesenheit. */
