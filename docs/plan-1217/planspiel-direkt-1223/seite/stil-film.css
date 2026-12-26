@@ -1,5 +1,6 @@
 /* Zeitfilm (film-szene.js, Schalter zwilling:zeitfilm_1225). Die Figuren liegen in Karten-Punkten in #welt2. */
 #film{position:absolute;inset:0;contain:layout style;pointer-events:none}
+.ff.fort{display:none}
 .ff{position:absolute;left:0;top:0;width:0;height:0;will-change:transform,opacity}
 .ff2{position:absolute;left:-50px;top:-64px;width:100px;height:90px;transform-origin:50px 64px;transform:scale(var(--fs,1)) scaleX(var(--bl,1))}
 .ff2 svg{display:block;overflow:visible}
