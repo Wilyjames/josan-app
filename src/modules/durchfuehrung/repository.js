@@ -619,6 +619,25 @@ const _durchfuehrungRepositoryRoh = {
     invalidate();
     return { anzahl: gebucht.length, uebersprungen, ...(gesehenGilt ? { geaendert } : {}), ...(abgesagt.length ? { abgesagt } : {}) };   /* FAUTE-A2-partiels-22 : `geaendert` sous EIN seulement */   // REV-DF-1111 R3 : depuis MOD-DF-1111 ⑥, un « durchgeführt » déjà posé n'est plus réécrit — il ne se compte plus
   },
+  /** JUMEAU-2 26.12 : « Rückgängig » d'un constat en lot, en une écriture. Ne reprend que ce que CE geste a posé (même statut, même main) ;
+   *  mois clos, Kontrolle abgeschlossen ou constat changé depuis : la ligne reste et revient dans `nicht`. Une trace par Schicht. */
+  async alleZuruecknehmen({ posten = [], akteur, grund }) {
+    const S = await sGet(DURCH_KEY, {}), neu = { ...S }, ts = new Date().toISOString(), weg = [], nicht = [], zu = new Map();
+    for (const z of posten) {
+      const monat = tagIso(z.datum).slice(0, 7), k = dwKey(z.tag, z.name), alt = neu[k] || { schichten: {} }, e = (alt.schichten || {})[z.schichtKey];
+      if (!zu.has(monat)) { let g = true; try { g = !monat || await abschlussRepository.istGeschlossen(monat) || (!monatSicherGelesen() && !laufenderMonatOffline(monat)); } catch { /* illisible = clos */ } zu.set(monat, g); }
+      if (zu.get(monat) || !e || e.st !== "durchgefuehrt" || e.akteur !== (akteur || "Einsatzplanung") || (cadenasAn() && await cadenasZu(z.tag, z.schichtKey))) { nicht.push(z); continue; }
+      const schichten = { ...alt.schichten }; delete schichten[z.schichtKey]; neu[k] = { ...alt, ts, schichten }; weg.push(z);
+    }
+    if (!weg.length) return { anzahl: 0, nicht };
+    await sSet(DURCH_KEY, neu); anwenden(neu);
+    for (const z of weg) try {
+      await logEreignis({ domaene: "durchfuehrung", aktion: "durchfuehrung_offen", akteur: akteur || "Einsatzplanung", vorher: "durchgefuehrt", nachher: "offen", grund: clean(grund) || null,
+        ref: { tag: z.tag, name: z.name, schichtKey: z.schichtKey, schichtDatum: tagIso(z.datum) || null }, details: { baustelle: z.baustelle || null, datum: tagIso(z.datum) || null, sammelruecknahme: true, anzahl: weg.length } });
+    } catch (err) { console.warn("[durchfuehrung] Verlauf (Rücknahme)", err); }
+    invalidate();
+    return { anzahl: weg.length, nicht };
+  },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
