@@ -796,7 +796,9 @@ const A5_ERST = Object.freeze([
 ]);
 /** MA-3, réunion du 23.12 : lignes changées sur la tête « app entière » (lib/planUngelesen.js, infoSatz.js), mot pour mot ; retirées AVANT toutes les autres. */
 /** A6 (26.12.2026) : la nouvelle Lage reçoit `lage`, pour montrer tout ce que « Die sieben Dimensionen » montrait ; se retire avant la ligne entière de la Lage. */
-const A6_LAGE_ALT = [["<LageNeu liste={lageL} lage={lageDaten()} jetzt=", "<LageNeu liste={lageL} jetzt="]];
+const A6_LAGE_ALT = [["<LageNeu liste={lageL} lage={lageDaten()} jetzt=", "<LageNeu liste={lageL} jetzt="],
+  // … und liest ab dem 25. den Monat selbst (lohn/monatVorschau1226.js)
+  ['import { useMonatVorschau } from "../modules/lohn/monatVorschau1226.js"; ', ""], ['useMonatVorschau({an:lageNeu&&aufLage&&drole==="lohn",profil:drole,setzen:setLohnVorschau});', ""]];
 const MA3_SUITE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     Object.freeze([", leerSatz, zahlOderStrich, oderLuecke", ""]),
