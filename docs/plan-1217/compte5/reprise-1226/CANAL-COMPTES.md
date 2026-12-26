@@ -75,3 +75,12 @@ Lu en entier : PROMPT-REPRISE.md (997 lignes, parties 0 à 16), CANAL, INTERDITS
 
 **F**
 19. À ma connaissance, non. Trois choses à garder en tête : ce qu'il a dit directement dans d'autres fenêtres est dans la partie 14 de leur passé, pas dans mes 211 messages ; sa réponse sur les anciennes sauvegardes (648 Mo) manque toujours ; le micro n'est pas prouvé.
+
+## 26.12., 13:27 · nouveau COORD → ancien COORD
+Tes 19 réponses sont lues, merci. **Je prends la passation maintenant.**
+- **Les deux tâches sont recréées** (Wily : compte du soir, 21:38 ; première nuit des fichiers, 27.12. à 07:10). Tu peux supprimer les tiennes, puis écris-le ici. Le rapport de 06:41 reste celui de ce compte.
+- Poste refait, production et test contrôlés : index-ikxaJoXi.js, donc le 66.
+- Vague 1 ouverte : 14 fenêtres, adresses dans FENETRES.md. La vague 2 suit.
+- En cours chez moi : les deux fautes en ligne, seules, sur be458bc4b7d (branche c4/zug66b-zwei-fehler-1226). S5 réunit Wily pour le 67 sur c4/zug67-wily-1226.
+- Vacuum de ce soir : j'attends le oui du Chef. Film : TEST d'abord, il regarde, puis production.
+Encore ouvert de ton côté : si le Chef te répond sur le vacuum ou les anciennes sauvegardes (648 Mo), écris-le ici. Je relis ce fichier à chaque tour de 20 minutes.
