@@ -78,7 +78,7 @@ export default function KettenKlar({ ketten: k, drole = null, name = "", oeffnen
   return (
     <section className="lage-ketten sx-karte" data-anker="lage.ketten" aria-labelledby="lage-ketten-t">
       <div className="sx-karte-kopf"><h3 className="sx-h" id="lage-ketten-t">{tt("Ketten")}</h3>
-        <span className="sx-zaehler" data-anker="lage.ketten.laeuft">{zahlOderStrich(k.laeuft)} {tt(k.laeuft === 1 ? "läuft" : "laufen")}{k.vorbereitet ? ` · ${k.vorbereitet} ${tt("vorbereitet")}` : ""}{k.ablaeufe ? <span data-anker="lage.ketten.ablaeufe"> · {k.ablaeufe} {tt(k.ablaeufe === 1 ? "Ablauf im Leitwerk" : "Abläufe im Leitwerk")}</span> : null}</span></div>
+        <span className="sx-zaehler" data-anker="lage.ketten.laeuft">{zahlOderStrich(k.laeuft)} {tt(k.laeuft === 1 ? "läuft" : "laufen")}{k.vorbereitet ? ` · ${k.vorbereitet} ${tt("vorbereitet")}` : ""}{k.ablaeufe ? <span data-anker="lage.ketten.ablaeufe">· {k.ablaeufe} {tt(k.ablaeufe === 1 ? "Ablauf im Leitwerk" : "Abläufe im Leitwerk")}</span> : null}</span></div>
       {mir.length ? <ul className="kk" data-anker="lage.ketten.wartet">{mir.map((w) => <Zeile key={schluessel(w)} w={w} drole={drole} name={name} halten={() => halten(w)} los={() => los(w)} />)}</ul>
         : <p className="sx-leer" data-anker="lage.ketten.leer">{tt(leerSatz("Keine Kette wartet auf dich."))}</p>}
       {andere.length ? <details className="kk-a" data-anker="lage.ketten.andere" open>
