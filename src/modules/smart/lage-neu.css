@@ -71,6 +71,12 @@
 .lgn-ohne>summary b{flex:1 1 auto;font-weight:600}.lgn-ohne>summary span{font-weight:700}
 @media (prefers-reduced-motion:reduce){.lgn-dims summary::after,.lgn-ohne>summary::after,.lgn-reihe>.lgn-pfeil{transition:none}}
 .lgn-dims summary b{font-weight:600}
+.lgn-dims summary i{flex:none;font-style:normal;font-size:var(--fs-lg)}
+.lgn-dims summary small{display:block;font-size:var(--fs-md);font-weight:400;line-height:1.35;color:var(--zn-leise);overflow-wrap:break-word}
+.lgn-dim-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;padding:0 .75rem .5rem;font-size:var(--fs-md);color:var(--zn-leise)}
+.lgn-dim-fuss p{margin:0;flex:1 1 100%;overflow-wrap:break-word}.lgn-dim-fuss p b{color:var(--zn-tinte);font-weight:700}
+.lgn-dim-fuss .hk-wrap{flex:0 1 auto;min-width:0}.lgn-dim-fuss .hk-wrap:has(.hk-blatt){flex-basis:100%}
+.lgn-dim-auf{margin-left:auto;min-height:2.75rem;padding:.25rem .5rem;border:0;background:none;color:var(--zn-blau);font:inherit;font-weight:600;cursor:pointer}
 .lgn-dims summary span{color:var(--zn-tinte);font-weight:700}
 .lgn-dims [data-gelesen=nein] summary span{color:var(--zn-leise);font-size:var(--fs-md);font-weight:500}
 .lgn-dims details[open]{display:flex;flex-direction:column;gap:.5rem;padding:0 .75rem .75rem}

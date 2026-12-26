@@ -41,7 +41,7 @@ import { useContext, useInsertionEffect, useState } from "react"; import { ziele
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
 import { werEntscheidet } from "../../../lib/nurSehen.js"; import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
-import Kompass from "../../../components/Kompass.jsx"; import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { aufgabenTitel, LageFremd, useGleicherBestand } from "../lageBestand1224.js"; import { spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
+import Kompass from "../../../components/Kompass.jsx"; import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { aufgabenTitel, LageFremd, LageNeuDa, useGleicherBestand } from "../lageBestand1224.js"; import { spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
@@ -373,7 +373,7 @@ const SCHWERE_TON = { rot: "rot", hoch: "rot", kritisch: "rot", orange: "gelb", 
  * @param {object}   [p.heute]      design/lage-real : `dispoHeute` (null = Plan nicht gelesen)
  * @param {Array}    [p.erledigen]  design/lage-real : `dispoErledigen` (null = nichts gelesen)
  */
-export default function Lage(p) { useLageSteht(!!(p.lage && p.lage.kompass && p.lage.kompass.gelesen) && !(leitstandAn() && (p.drole === "chefin" || p.drole === "master"))); const k = p.lage && p.lage.kompass, fremd = useContext(LageFremd), wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null); return <LageSchirm {...p} wieOben={wieOben} fremd={fremd} />; } function LageSchirm({ wieOben = null, fremd = false,
+export default function Lage(p) { useLageSteht(!!(p.lage && p.lage.kompass && p.lage.kompass.gelesen) && !(leitstandAn() && (p.drole === "chefin" || p.drole === "master"))); const k = p.lage && p.lage.kompass, fremd = useContext(LageFremd), neuDa = useContext(LageNeuDa), wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null); return <LageSchirm {...p} wieOben={wieOben} fremd={fremd} neuDa={neuDa} />; } function LageSchirm({ wieOben = null, fremd = false, neuDa = false,
   lage, drole, name = "", jetzt = undefined,
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
@@ -557,12 +557,12 @@ export default function Lage(p) { useLageSteht(!!(p.lage && p.lage.kompass && p.
         </section>
       )}
 
-      <section className="lage-dimensionen" data-anker="lage.dimensionen" aria-label={tt("Die sieben Dimensionen")}>
+      {neuDa ? null : <section className="lage-dimensionen" data-anker="lage.dimensionen" aria-label={tt("Die sieben Dimensionen")}>
         <h3 className="lage-h">{tt("Die sieben Dimensionen")}</h3>
         <ul className="lage-dim-liste">
           {l.dimensionen.map((d) => <Dimension key={d.id} d={d} lage={l} onGehZu={onGehZu} />)}
         </ul>
-      </section>
+      </section>}
 
       {bilanz ? <section className="lage-bilanz" data-anker="lage.bilanz">{bilanz}</section> : null}
 
