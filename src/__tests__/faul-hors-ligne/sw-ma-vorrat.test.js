@@ -49,11 +49,11 @@ describe("maVorratLaden — public/sw.js", () => {
     expect([...w.inhalt.keys()].sort()).toEqual([...LISTE].sort());
   });
   it("25.12.2026 : le téléphone d'un salarié ne garde pas les morceaux du bureau ; un appareil de bureau, si", async () => {
-    const B = ["/assets/geteilt-app-spaet-x.js"], alt = "https://app.example/assets/geteilt-app-spaet-ALT12345.js", spaet = "https://app.example/assets/geteilt-spaet-ALT12345.js";
+    const B = ["/assets/geteilt-app-spaet-x.js"], alt = "https://app.example/assets/geteilt-app-spaet-ALT12345.js", spaet = "https://app.example/assets/geteilt-spaet-ALT12345.js", leiste = "https://app.example/assets/DispoTeamLeiste-ALT12345.js";
     expect(await ladeVorrat({ fetchImpl: ok, vorrat: LISTE, buero: B }).vorratListe()).toEqual(LISTE);
-    expect(await ladeVorrat({ fetchImpl: ok, vorrat: LISTE, buero: B, start: [alt] }).vorratListe()).toEqual(LISTE);   // l'ancienne réserve le donnait à tous : il ne dit rien
-    expect(await ladeVorrat({ fetchImpl: ok, vorrat: LISTE, buero: B, start: [alt, spaet] }).vorratListe()).toEqual([...LISTE, ...B]);
-    const w = ladeVorrat({ fetchImpl: ok, vorrat: LISTE, buero: B, start: [spaet] }); await w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true }, verzugMs: 0 });
+    expect(await ladeVorrat({ fetchImpl: ok, vorrat: LISTE, buero: B, start: [alt, spaet] }).vorratListe()).toEqual(LISTE);   // d'anciennes réserves les donnaient à tous : ils ne disent rien
+    expect(await ladeVorrat({ fetchImpl: ok, vorrat: LISTE, buero: B, start: [alt, leiste] }).vorratListe()).toEqual([...LISTE, ...B]);
+    const w = ladeVorrat({ fetchImpl: ok, vorrat: LISTE, buero: B, start: [leiste] }); await w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true }, verzugMs: 0 });
     expect(w.inhalt.has(B[0])).toBe(true);
   });
   it("hors ligne : AUCUN fetch", async () => {

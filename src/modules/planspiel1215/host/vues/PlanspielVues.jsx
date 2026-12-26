@@ -7,8 +7,8 @@
 //  ROUGES 1218 (audit2 F2) : par faul() et non React.lazy nu — un morceau introuvable (hors ligne, après un déploiement) passe
 //  par la Grenze et le rechargement du chunk au lieu de faire tomber l'écran ; `still` : pendant le chargement, rien (comme hier).
 //  FaulerBildschirm.jsx est déjà dans le morceau d'entrée (App.jsx) : la porte reste légère.
-import { faul } from "../../../../components/FaulerBildschirm.jsx";
+import { faul } from "../../../../components/FaulerBildschirm.jsx"; import { ladenNachDerLage } from "../../../../lib/nachDerLage.js";
 
 const innen = () => import("../spaet.js");   // le même module que la ville (host/spaet.js)
-export const PlanspielAusnahmen = faul(() => innen().then((m) => ({ default: m.PlanspielAusnahmen })), { still: true });
+export const PlanspielAusnahmen = faul(() => ladenNachDerLage(innen).then((m) => ({ default: m.PlanspielAusnahmen })), { still: true });   // A5 26.12 : unten im Leitstand, sein Code nach dessen Zahlen
 export const PlanspielEinstellen = faul(() => innen().then((m) => ({ default: m.PlanspielEinstellen })), { still: true });

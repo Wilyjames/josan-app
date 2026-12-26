@@ -1,0 +1,27 @@
+101+	chefin	Vorfall Testdorf: Arvid kam ohne Weste 22.12
+102	chefin	Vorfall Arvid: verschuldet, Weste lag im Auto
+103+	chefin	Abzug für Arvid: LN verspätet
+104	chefin	Der Abzug bei Arvid war falsch, nimm ihn zurück
+105+	chefin	Notenregel Tankbeleg fehlt ändern auf -3 Punkte
+106	chefin	Die Standardregeln für die Noten wieder nehmen
+107+	chefin	leg an Befund für Testdorf an: Schild fehlt, Material, bis 15.01.2027, Nachweis: Foto
+108+	chefin	Mach aus dem Befund Schild fehlt eine Aufgabe
+109	chefin	Befund Schild fehlt schließen: Foto da
+110+	verwaltung	Erstell den Artikel Gehörschutz
+111	verwaltung	Der Bestand an Gehörschutz ist 12
+112+	verwaltung	Alba hat einen Gehörschutz bekommen, trag das ein
+113	verwaltung	Rückgabe Schutzausrüstung Alba: Gehörschutz
+114+	verwaltung	Streich den SiPo-Schein bei Linus: doppelt
+115	verwaltung	den SiPo-Schein von Linus wieder zurückholen
+116	verwaltung	büp schein joris ist ungültig
+117	verwaltung	Der Joris is jetz aa SAS, trag des ei
+118	verwaltung	notfalkontakt alba: schwester, 0151 0000003
+119+	chefin	In Testdorf is die Warnleuchte kaputt, mach a Abweichung
+120+	chefin	frag Arvid wie es zum Mangel in Testdorf kam
+121	chefin	Die Erklärung von Arvid zum Mangel Testdorf ist nicht mehr nötig
+122+	chefin	Maßnahme Testdorf Enno bis 4.1 Leuchte tauschen
+123	chefin	Zieh die Maßnahme in Testdorf zurück: war doppelt
+124+	chefin	Schließ die Abweichung in Testdorf ohne die Schritte: Lampe ist neu
+125	chefin	abweichung testdorf weider aufmachen
+126+	qm	Kontrollbogen für die Baustellenkontrolle freigeben, QM
+127	qm	Die Vorlage Baustellenkontrolle ist falsch, nimm die Freigabe zurück

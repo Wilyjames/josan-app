@@ -1,0 +1,232 @@
+# K7, 25.12.2026 : elf Aufträge, die S5 in meiner Liste ergänzt hat. Alle Namen, Orte und Nummern erfunden. « ? » davor : es fehlt etwas, eine Frage ist richtig.
+## gr_vorarbeiter einsatzleiter
+Schreib allen Vorarbeitern: Bitte meldet mir euer Material
+Sag allen Vorarbeitern: Bitte meldet mir euer Material
+Nachricht an alle Vorarbeiter: Bitte meldet mir euer Material
+An alle Vorarbeiter: Bitte meldet mir euer Material
+Schick den Vorarbeitern eine Nachricht: Morgen früher anfangen
+Alle Vorarbeiter informieren: Morgen früher anfangen
+Schreib allen Sakras: Morgen früher anfangen
+schreib mol alle Vorarbeiter: morgen früher afanga
+Informier die Vorarbeiter: Bitte Weste tragen
+Gib allen Vorarbeitern Bescheid: Bitte Weste tragen
+Vorarbeiter anschreiben: Bitte Weste tragen
+Teile allen Vorarbeitern mit: Bitte Weste tragen
+schreib allen vorarbeitrn: bitte weste tragen
+Alle Vorarbeiter sollen wissen: Bitte Weste tragen
+Sag den Vorarbeitern Bescheid: Material kommt später
+Rundschreiben an die Vorarbeiter: Material kommt später
+Meld allen Vorarbeitern: Material kommt später
+Schreib den Vorarbeitern, dass das Material später kommt
+? Schreib allen Vorarbeitern
+? Nachricht an alle Vorarbeiter
+## motiv_eintragen verwaltung
+Trag Schlechtwetter für Bruno Probst-Probe am 28.12.2026 ein
+Schlechtwetter für Bruno am 28.12.2026
+Bruno hat am 28.12.2026 Schlechtwetter
+Bruno Schlechtwetter am Montag eintragen
+Am Montag ist Schlechtwetter für Bruno, trag das ein
+Erfass Kurzarbeit für Bruno am 28.12.2026
+Bruno ist am Montag in Kurzarbeit
+Kurzarbeit Bruno 28.12.2026
+Kurzarbeit für Bruno vom 28.12. bis 30.12.2026
+Buch Bruno am Montag auf Schlechtwetter
+dr Bruno hot am Montag Schlechtwetter
+schlechtweter bruno 28.12.2026 eintragen
+Setz Bruno am 28.12.2026 auf Schlechtwetter
+Bruno kann am Montag wegen Schlechtwetter nicht arbeiten, trag es ein
+Bruno macht vom 28.12. bis 30.12.2026 Kurzarbeit
+Bitte Kurzarbeit für Bruno Probst-Probe am 28.12.2026 erfassen
+Leg für Bruno Schlechtwetter an, 28.12.2026
+Für Bruno am 28.12.2026 Kurzarbeit eintragen
+? Trag Schlechtwetter ein
+? Trag Kurzarbeit für Bruno ein
+## bw-vorschlag einsatzleiter
+Nimm den Notenvorschlag für Bruno an: kam ohne Anruf zu spät
+Lehn den Notenvorschlag für Bruno ab
+Notenvorschlag für Bruno annehmen: kam zu spät
+Notenvorschlag Bruno ablehnen
+Der Notenvorschlag für Bruno ist richtig, nimm ihn an: kam zu spät
+Den Bewertungsvorschlag für Bruno ablehnen: Stau
+Verwirf den Bewertungsvorschlag für Bruno
+Akzeptier den Notenvorschlag für Bruno: kam zu spät
+Der Vorschlag zur Bewertung von Bruno stimmt nicht, lehn ihn ab
+Übernimm den Notenvorschlag von Bruno: kam zu spät
+dr Notenvorschlag für Bruno passt net, ablehna
+notenvorschlag bruno ablenen
+Bestätig den Notenvorschlag für Bruno: kam zu spät
+Kein Abzug für Bruno, lehn den Notenvorschlag ab
+Vorschlag zur Note von Bruno ablehnen
+Sag nein zum Notenvorschlag für Bruno
+Sag ja zum Notenvorschlag für Bruno: kam zu spät
+Weise den Notenvorschlag für Bruno zurück
+? Entscheide den Notenvorschlag für Bruno
+? Notenvorschlag
+## bw-schuld einsatzleiter
+Alba hat den Vorfall in Musterstadt verschuldet: Weste lag im Auto
+Entscheide die Schuldfrage beim Vorfall von Alba: kein Verschulden
+Alba ist am Vorfall nicht schuld
+Alba ist schuld am Vorfall in Musterstadt: Weste lag im Auto
+Schuldfrage Alba: kein Verschulden
+Beim Vorfall von Alba kein Verschulden
+Der Vorfall von Alba war unverschuldet
+Alba kann nichts für den Vorfall
+d Alba isch net schuld am Vorfall
+Alba trägt keine Schuld am Vorfall
+Alba hat keine Schuld am Vorfall in Musterstadt
+Vorfall Alba: verschuldet, Weste lag im Auto
+Setz den Vorfall von Alba auf unverschuldet
+Schuld am Vorfall hat Alba: Weste lag im Auto
+schuldfrage alba nich schuld
+Alba war es nicht schuld, der Vorfall in Musterstadt
+Der Vorfall geht auf Alba: Weste lag im Auto, verschuldet
+Alba trifft beim Vorfall keine Schuld
+? Entscheide die Schuldfrage beim Vorfall von Alba
+? Wir müssen die Schuldfrage entscheiden
+## qa-dossier-loesung chefin
+Bestätig die Lösung im Dossier Musterstadt
+Die Lösung im Dossier Musterstadt passt
+Dossier Musterstadt: Lösung bestätigen
+Lösung vom Dossier Musterstadt ist gut, bestätig sie
+Bestätige das Dossier Musterstadt
+Das Dossier Musterstadt ist gelöst, bestätige es
+Dossier Musterstadt bestätigen
+Gib die Lösung im Dossier Musterstadt frei
+Nimm die Lösung im Dossier Musterstadt an
+d Lösung em Dossier Musterstadt basst
+Mit der Lösung im Dossier Musterstadt bin ich einverstanden
+Dossier Musterstadt abschließen, die Lösung stimmt
+lösung dossier musterstadt bestätign
+Hak das Dossier Musterstadt ab, die Lösung ist gut
+Die Lösung zu Musterstadt im Dossier bestätigen
+Ja zur Lösung im Dossier Musterstadt
+Das Dossier Musterstadt ist erledigt
+Lösung im Dossier Musterstadt in Ordnung
+Dossier Musterstadt kann zu
+? Bestätig eine Lösung im Dossier
+## qa-dossier-weiter chefin
+Gib das Dossier Musterstadt an die Verwaltung weiter
+Leite das Dossier Musterstadt an die Verwaltung weiter
+Dossier Musterstadt an die Verwaltung
+Dossier Musterstadt an die Einsatzleitung weitergeben
+Schick das Dossier Musterstadt der Verwaltung
+Reich das Dossier Musterstadt an den Fuhrpark weiter
+Das Dossier Musterstadt soll zur Verwaltung
+Die Verwaltung soll das Dossier Musterstadt übernehmen
+Übergib das Dossier Musterstadt der Verwaltung: bitte Beleg nachreichen
+gib des Dossier Musterstadt an d Verwaltung weiter
+Das Dossier Musterstadt ist Sache der Verwaltung, gib es weiter
+Dossier Musterstadt weiterleiten an Verwaltung
+dossier musterstadt an verwaltung weitergebn
+Gib der Verwaltung das Dossier Musterstadt: bitte Beleg nachreichen
+Das Dossier Musterstadt muss zur Lohnbuchhaltung
+Weise das Dossier Musterstadt der Einsatzleitung zu
+Schieb das Dossier Musterstadt rüber zur Verwaltung
+Dossier Musterstadt für die Verwaltung: bitte Beleg nachreichen
+? Gib das Dossier Musterstadt weiter
+? Dossier weitergeben
+## qa-dossier-spaeter chefin
+Verschieb das Dossier Musterstadt auf Montag: Kunde meldet sich
+Dossier Musterstadt auf Montag verschieben: Kunde meldet sich
+Leg mir das Dossier Musterstadt am Montag wieder vor: Kunde meldet sich
+Vertag das Dossier Musterstadt auf den 28.12.2026: Kunde meldet sich
+Das Dossier Musterstadt später, am 28.12.2026: Kunde meldet sich
+Dossier Musterstadt bis Montag zurückstellen: Kunde meldet sich
+Stell das Dossier Musterstadt bis 28.12.2026 zurück: Kunde meldet sich
+Das Dossier Musterstadt hat Zeit bis Montag: Kunde meldet sich
+Zeig mir das Dossier Musterstadt erst am Montag wieder: Kunde meldet sich
+schieb des Dossier Musterstadt uff Montag: Kunde meldet sich
+Dossier Musterstadt Montag nochmal: Kunde meldet sich
+Schieb das Dossier Musterstadt auf übermorgen: Beleg fehlt
+dossier musterstadt verschiebn auf 28.12.2026: beleg fehlt
+Wiedervorlage Dossier Musterstadt am 28.12.2026: Beleg fehlt
+Das Dossier Musterstadt kommt am 28.12.2026 wieder dran: Beleg fehlt
+Parke das Dossier Musterstadt bis Montag: Beleg fehlt
+Dossier Musterstadt warten bis Montag: Beleg fehlt
+Dossier Musterstadt auf Montag: Beleg fehlt
+? Verschieb das Dossier Musterstadt
+? Dossier verschieben
+## kt-schritt einsatzleiter
+Mach den nächsten Schritt der Kette Probeheim
+Nächster Schritt in der Kette Probeheim
+Geh in der Kette Probeheim einen Schritt weiter
+Kette Probeheim weiter
+Mach mit der Kette Probeheim weiter
+Führ die Kette Probeheim fort
+Nächster Schritt Kette Probeheim bitte
+Der Schritt in der Kette Probeheim ist gemacht, der nächste
+Kette Probeheim: nächster Schritt
+mach da nächschta Schritt in dr Kette Probeheim
+Start den nächsten Schritt der Kette Probeheim
+Weiter mit der Kette Probeheim
+Kette Probeheim nächsten Schritt machen
+nächster schrit kette probeheim
+Bring die Kette Probeheim voran
+Bei der Kette Probeheim geht es weiter, mach den nächsten Schritt
+Nimm in der Kette Probeheim den nächsten Schritt
+Setz die Kette Probeheim fort
+? Mach den nächsten Schritt in der Kette
+? Kette weiter
+## kt-zurueck einsatzleiter
+Zieh den letzten Schritt der Kette Probeheim zurück: war zu früh
+Letzten Schritt der Kette Probeheim zurückziehen: war zu früh
+Der letzte Schritt in der Kette Probeheim war zu früh, nimm ihn zurück
+Kette Probeheim einen Schritt zurück: war zu früh
+Geh in der Kette Probeheim einen Schritt zurück: war zu früh
+Mach den letzten Schritt der Kette Probeheim rückgängig: war zu früh
+Nimm den letzten Schritt der Kette Probeheim zurück: war falsch
+dr letschde Schritt en dr Kette Probeheim war falsch, zieh en zrück
+Der Schritt in der Kette Probeheim war falsch, zurück
+Kette Probeheim: letzten Schritt zurücknehmen
+letzter schritt kette probeheim zurük: war falsch
+Heb den letzten Schritt der Kette Probeheim auf: war falsch
+Storniere den letzten Schritt der Kette Probeheim: war falsch
+In der Kette Probeheim den Schritt wieder öffnen: war falsch
+Schritt zurück in der Kette Probeheim: war falsch
+Kette Probeheim, letzter Schritt war ein Versehen, zurück
+Setz die Kette Probeheim einen Schritt zurück: war falsch
+Widerruf den letzten Schritt der Kette Probeheim: war falsch
+? Zieh den letzten Schritt der Kette zurück
+? Schritt zurückziehen in der Kette
+## kt-abbrechen einsatzleiter
+Brich die Kette Probeheim ab: Auftrag läuft weiter
+Kette Probeheim abbrechen: Auftrag läuft weiter
+Stopp die Kette Probeheim: Auftrag läuft weiter
+Beende die Kette Probeheim: Auftrag läuft weiter
+Die Kette Probeheim soll nicht weiterlaufen: Auftrag läuft weiter
+Die Kette Probeheim brauchen wir nicht mehr: Auftrag läuft weiter
+Kette Probeheim stoppen: Auftrag läuft weiter
+brech d Kette Probeheim ab: Auftrag läuft weiter
+Halt die Kette Probeheim an: Auftrag läuft weiter
+Kette Probeheim beenden, der Auftrag läuft weiter
+Lösch die Kette Probeheim: war ein Versehen
+Kette Probeheim ist überflüssig, brich sie ab
+kette probeheim abrechen: war falsch
+Die Kette Probeheim war ein Fehler, stopp sie
+Mach die Kette Probeheim aus: war falsch
+Storniere die Kette Probeheim: war falsch
+Nimm die Kette Probeheim raus: war falsch
+Kette Probeheim weg: war falsch
+? Brich eine Kette ab
+? Kette abbrechen
+## person_notfall verwaltung
+Trag bei Alba den Notfallkontakt ein: Schwester, 0151 0000003
+Notfallkontakt von Alba: Schwester, 0151 0000003
+Notfallkontakt Alba Schwester 0151 0000003
+Im Notfall bei Alba die Schwester anrufen, 0151 0000003, trag das ein
+Alba hat einen neuen Notfallkontakt: Schwester, 0151 0000003
+Speicher bei Alba als Notfallkontakt: Schwester, 0151 0000003
+Änder den Notfallkontakt von Alba auf Schwester, 0151 0000003
+Notfallnummer von Alba ist 0151 0000003
+Neue Notfallnummer für Alba: 0151 0000003
+Als Notfallkontakt für Alba eintragen: Schwester, 0151 0000003
+dr Notfallkontakt von dr Alba isch d Schwester, 0151 0000003
+notfalkontakt alba: schwester, 0151 0000003
+Leg für Alba einen Notfallkontakt an: Schwester, 0151 0000003
+Albas Notfallkontakt ist die Schwester, 0151 0000003
+Wenn mit Alba was ist, Schwester anrufen 0151 0000003, als Notfallkontakt
+Setz bei Alba den Notfallkontakt auf Schwester, 0151 0000003
+Notier den Notfallkontakt von Alba: Schwester
+Bitte Notfallkontakt bei Alba Testmann eintragen: Schwester, 0151 0000003
+? Trag bei Alba einen Notfallkontakt ein
+? Notfallkontakt eintragen
