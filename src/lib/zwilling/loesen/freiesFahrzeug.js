@@ -130,10 +130,12 @@ export async function fahrtZurueck({ fgId, hand, alt, gut, probleme, ergebnis, v
  * Eine Person bekommt statt `alt` das Auto `neu` (ZWILLING-SMART-4, 25.12.2026) : die eingetragenen Fahrten ab heute, die noch mit `alt` stehen, gehen im selben Druck mit. Vorher blieben sie beim defekten Auto.
  * Passt `neu` an einem Tag nicht (Plätze, TÜV, andere Fahrt), nimmt die Fahrt ein anderes freies ; gibt es keins, nennt `offen` sie.
  * @param sperrt  `alt` darf nicht fahren : beim Zurücknehmen steht die Fahrt dann ohne Auto da, nie wieder mit dem gesperrten
+ * @param ohne    der Tausch war schon einmal zurückgenommen : auch die Fahrten dieser Person, die seither ohne Auto dastehen, bekommen `neu` (JUMEAU-2, 25.12.2026)
  */
-export async function fahrtenMit({ alt, neu, maId, sperrt }, HAUS, wer) {
+export async function fahrtenMit({ alt, neu, maId, sperrt, ohne }, HAUS, wer) {
   const R = await FG(), heute = berlinTag(wer.jetzt), [l, hand, F, { sitzplaetze }, { fahrzeugNutzungssperre }] = await Promise.all([R.fahrgemeinschaftenRepository.liste(), R.fahrgemeinschaftRepository.liste(), fahrten(), import("../../../modules/fahrgemeinschaft/logic.js"), import("../../../modules/fuhrpark/logic.js")]);
-  const meine = [...L(l).filter((f) => f.fahrzeugId === alt && LEBT.includes(f.status)).map((f) => ["fg", f]), ...L(hand).filter((f) => f.fahrzeugId === alt && !f.deletedAt && !f.storniert).map((f) => ["fahrt", f])].filter(([, f]) => txt(f.datum).slice(0, 10) >= heute).sort((a, b) => txt(a[1].datum).localeCompare(txt(b[1].datum)));
+  const dabei = (f, fahrer) => f.fahrzeugId === alt || (ohne && !f.fahrzeugId && fahrer === maId);
+  const meine = [...L(l).filter((f) => dabei(f, txt(f.fahrer && f.fahrer.maId)) && LEBT.includes(f.status)).map((f) => ["fg", f]), ...L(hand).filter((f) => dabei(f, txt(f.fahrerId)) && !f.deletedAt && !f.storniert).map((f) => ["fahrt", f])].filter(([, f]) => txt(f.datum).slice(0, 10) >= heute).sort((a, b) => txt(a[1].datum).localeCompare(txt(b[1].datum)));
   const schritte = [], offen = [];
   for (const [art, f] of meine) {
     const x = await fahrt({ art, id: f.id }, HAUS, wer); if (x.grund) continue; const n = L(x.fg.mitfahrer).length, tag = txt(x.fg.datum).slice(0, 10), auto = (id) => L(x.q.fahrzeuge).find((y) => y.id === id), wagen = auto(neu);
@@ -144,8 +146,8 @@ export async function fahrtenMit({ alt, neu, maId, sperrt }, HAUS, wer) {
   return { schritte, offen };
 }
 /** Das passendste freie Auto für eine Person, deren Auto `alt` nicht fahren darf : zuerst eins, das alle ihre eingetragenen Fahrten trägt, sonst eins für heute (die übrigen Fahrten findet `fahrtenMit`). → Kennung oder "". */
-export async function ersatzFuer({ q, alt, maId, heute }) {
-  const R = await FG(), F = await fahrten(), meine = [...L(await R.fahrgemeinschaftenRepository.liste()).filter((f) => LEBT.includes(f.status)), ...L(await R.fahrgemeinschaftRepository.liste()).filter((f) => !f.deletedAt && !f.storniert)].filter((f) => f.fahrzeugId === alt && txt(f.datum).slice(0, 10) >= heute);
+export async function ersatzFuer({ q, alt, maId, heute, ohne = false }) {
+  const R = await FG(), F = await fahrten(), meine = [...L(await R.fahrgemeinschaftenRepository.liste()).filter((f) => LEBT.includes(f.status)), ...L(await R.fahrgemeinschaftRepository.liste()).filter((f) => !f.deletedAt && !f.storniert)].filter((f) => (f.fahrzeugId === alt || (ohne && !f.fahrzeugId && (txt(f.fahrer && f.fahrer.maId) || txt(f.fahrerId)) === maId)) && txt(f.datum).slice(0, 10) >= heute);
   const ganz = { von: heute, bis: meine.map((f) => txt(f.datum).slice(0, 10)).sort().at(-1) || heute, maId, plaetzeNoetig: Math.max(1, ...meine.map((f) => L(f.mitfahrer).length + 1)) }, ohneHalter = (l) => l.find((v) => !txt((L(q.fahrzeuge).find((x) => x.id === v.fahrzeugId) || {}).mitarbeiterId));
   const v = ohneHalter(await frei({ q, F, b: ganz, ausser: [alt] })) || ohneHalter(await frei({ q, F, b: { von: heute, bis: heute, maId, plaetzeNoetig: 1 }, ausser: [alt] })); return v ? v.fahrzeugId : "";
 }
