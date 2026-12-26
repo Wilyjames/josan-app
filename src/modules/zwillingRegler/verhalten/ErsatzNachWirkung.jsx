@@ -4,7 +4,7 @@
 //  (ersatzNachWirkung.js). Rien n'est écrit : le choix reste un geste du Wochenplan.
 // ============================================================
 import { useEffect, useState } from "react";
-import VorschlagMarke from "../../gemeinsam/VorschlagMarke1226.jsx"; import { tt } from "../../../i18n.js";
+import VorschlagMarke from "../../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag } from "../../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../../i18n.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { ersatzNachWirkung, ersatzZeilen } from "./ersatzNachWirkung.js";
 import { ZVH_CSS } from "./stil.js";
@@ -33,7 +33,7 @@ export default function ErsatzNachWirkung({ zelle, an = undefined, start = undef
       </div></div>
       {z && z.zeilen.length ? (
         <ul className="zvh-liste" aria-label={tt("Ersatz nach Wirkung")}>
-          {z.zeilen.map((x) => <li key={`${x.rang}:${x.name}`} className="zvh-z" data-rang={x.rang}><span className="zvh-tag">{x.rang}.</span><span className="zvh-was"><b>{x.name}</b></span><span className="zvh-grund">{tt(x.text)}</span></li>)}
+          {z.zeilen.map((x) => <li key={`${x.rang}:${x.name}`} className="zvh-z" data-rang={x.rang}><span className="zvh-tag">{x.rang}.</span><span className="zvh-was"><b>{x.name}</b></span><span className="zvh-grund">{tt(alsVorschlag(x.text))}</span></li>)}
         </ul>
       ) : null}
       {z && z.hinweis ? <p className="zvh-sub" role="status">{tt(z.hinweis)}</p> : null}

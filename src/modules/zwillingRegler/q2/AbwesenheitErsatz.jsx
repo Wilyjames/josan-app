@@ -5,7 +5,7 @@
 //  faux classement. AUS : rien rendu, rien demandé.
 // ============================================================
 import { useEffect, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { alsVorschlag } from "../../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../../i18n.js";
 import { q2An } from "./schalter.js"; import StilEinmal from "../../gemeinsam/StilEinmal.jsx";
 import { ersatzNachWirkung, ersatzFuerAusfall, ersatzZeilen, ersatzMerken } from "../verhalten/ersatzNachWirkung.js";
 import { MAX_SCHICHTEN } from "./abwesenheitErsatz.js";
@@ -30,7 +30,7 @@ function Liste({ r }) {
   if (!z) return <small role="status">{tt("Wird gerechnet …")}</small>;
   return (
     <>
-      {z.zeilen.length ? <ol>{z.zeilen.map((x) => <li key={`${x.rang}:${x.name}`} data-rang={x.rang}><span>{x.rang}.</span><b>{x.name}</b><em>{tt(x.text)}</em></li>)}</ol> : null}
+      {z.zeilen.length ? <ol>{z.zeilen.map((x) => <li key={`${x.rang}:${x.name}`} data-rang={x.rang}><span>{x.rang}.</span><b>{x.name}</b><em>{tt(alsVorschlag(x.text))}</em></li>)}</ol> : null}
       {z.hinweis ? <small role="status">{tt(z.hinweis)}</small> : null}
       {z.fuss ? <small>{tt(z.fuss)}</small> : null}
     </>

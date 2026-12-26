@@ -5,7 +5,7 @@
 //  Une Schicht confirmée n'est jamais défaite : le serveur n'a proposé personne qui travaille déjà ce jour-là.
 //  Les absences ne sont que comptées — jamais un motif.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { alsVorschlag } from "../../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../../i18n.js";
 import { ZpAktion } from "../premium/Teile.jsx";
 
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -31,7 +31,7 @@ function Fall({ e, onGehZu }) {
           {opt.map((o) => (
             <li key={`${o.rang}:${o.name}`} data-rang={o.rang}>
               <span className="zqa-name">{o.name}</span>
-              <small>{tt(o.text)}</small>
+              <small>{tt(alsVorschlag(o.text))}</small>
             </li>
           ))}
         </ol>

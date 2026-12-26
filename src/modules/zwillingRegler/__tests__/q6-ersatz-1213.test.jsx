@@ -53,7 +53,7 @@ describe("① AN : trois options prêtes", () => {
     expect(x).toContain("Ausfall · drei Optionen bereit");
     expect(x).toContain("Baustelle Nord (erfunden) · Di 15.12. · SiPo · 07:00-16:00");
     for (const n of ["MA Frei 2", "MA Frei 3", "MA Frei 4"]) expect(x).toContain(n);
-    expect(x).toContain("keine andere Schicht wird verschoben");
+    expect(x).toContain("keine andere Schicht würde verschoben");
     expect(x).toContain("1 weitere frei · 1 schon eingeplant · 1 abwesend · 1 haben abgelehnt · 1 warten auf Bestätigung · 1 andere Funktion");
     expect(x).toContain("Niemand ist frei, ohne eine andere Schicht zu verschieben.");
     expect(x.match(/data-geste="ersatz-im-plan"/g)).toHaveLength(2);

@@ -5,6 +5,7 @@
 //  Sans « lookbehind » : un vieux iPhone ne lit pas le fichier entier s'il y en a un.
 // ============================================================
 const FEST = [
+  [/(^|· )Übernimmt die Schicht(?!\p{L})/gu, "$1Würde die Schicht übernehmen"], [/keine andere Schicht wird verschoben/gu, "keine andere Schicht würde verschoben"],   // der Server beschreibt jede Person so (« Ersatz nach Wirkung »)
   [/(^|[^\p{L}])kommt ((?:die beste Person )?in den Wochenplan) und bekommt den Plan/gu, "$1käme $2 und bekäme den Plan"], [/(^|[^\p{L}])kommen in den Wochenplan und bekommen den Plan/gu, "$1kämen in den Wochenplan und bekämen den Plan"],
   [/(^|[^\p{L}])dazukommt, bekommt den Plan/gu, "$1dazukommt, bekäme den Plan"], [/Danach fehlt dort noch jemand/gu, "Danach würde dort noch jemand fehlen"], [/(^|\. )Im Wochenplan kommt dafür/gu, "$1Im Wochenplan käme dafür"],
   [/(\d+) Person spring(?:t|en) ein(?!\p{L})/gu, "$1 Person könnte einspringen"],
@@ -15,7 +16,7 @@ const FEST = [
   [/(^|[^\p{L}])springt( dort außerdem)? ein(?!\p{L})/gu, (_, v, d) => `${v}könnte${d || ""} einspringen`],
   [/(^|[^\p{L}])springen ein(?!\p{L})/gu, "$1könnten einspringen"],
   [/(^|[^\p{L}])kommt dazu(?!\p{L})/gu, "$1käme dazu"], [/(^|[^\p{L}])kommen dazu(?!\p{L})/gu, "$1kämen dazu"],
-  [/^(.+?) übernimmt (.+?)(\.?)$/u, "$1 könnte $2 übernehmen$3"], [/^(.+?) übernehmen (.+?)(\.?)$/u, "$1 könnten $2 übernehmen$3"],
+  [/^(.+?) übernimmt (.+?)(\.?)$/u, "$1 könnte $2 übernehmen$3"], [/^(?!.*Würde)(.+?) übernehmen (.+?)(\.?)$/u, "$1 könnten $2 übernehmen$3"],
   [/(^| )fährt bei ([^,.·]+?) mit(?!\p{L})/gu, "$1könnte bei $2 mitfahren"],
   [/^fährt (.+)$/u, "könnte $1 fahren"], [/ fährt$/u, " könnte fahren"],
   [/deckt alles(?!\p{L})/gu, "würde alles decken"], [/rettet einen Teil(?!\p{L})/gu, "würde einen Teil retten"],

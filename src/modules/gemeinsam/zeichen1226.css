@@ -41,3 +41,7 @@
 .shell .content .rg-card.vorschlag:not(#_):not(#_) .rg-actions{gap:.25rem 1.25rem}
 .shell .content .re-fremd:not(#_):not(#_):not(#_){box-shadow:none;animation:none}
 .conf-pill>.zeichen{margin-inline-end:.375rem}
+/* Fuhrpark am Telefon : die kurzen Sätze unter « Effizienz » stehen gleichmäßig */
+.shell .content .kf-effizienz:not(#_):not(#_)>.kf-item-z{align-items:baseline;gap:.25rem .75rem}
+.shell .content .kf-effizienz:not(#_):not(#_)>.kf-item-z>.fns{margin:0;min-height:0;padding:0;line-height:1.35}
+.shell .content .kf-effizienz:not(#_):not(#_)>.fns{margin-top:.25rem}

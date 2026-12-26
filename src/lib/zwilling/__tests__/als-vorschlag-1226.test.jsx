@@ -14,6 +14,7 @@ describe("alsVorschlag", () => {
     ["fährt bei Falk Muster mit", "könnte bei Falk Muster mitfahren"],
     ["Ida kommt in den Wochenplan und bekommt den Plan. Eine Schicht bleibt noch offen.", "Ida käme in den Wochenplan und bekäme den Plan. Eine Schicht bliebe noch offen."],
     ["Beste Lösung: 1 Person springt ein. Danach ist alles besetzt.", "Beste Lösung: 1 Person könnte einspringen. Danach wäre alles besetzt."],
+    ["Übernimmt die Schicht (8 Std.) · keine andere Schicht wird verschoben · Woche danach 16 Std. in 2 Einsätzen", "Würde die Schicht übernehmen (8 Std.) · keine andere Schicht würde verschoben · Woche danach 16 Std. in 2 Einsätzen"], ["2 Personen übernehmen die Schicht", "2 Personen könnten die Schicht übernehmen"],
     ["Bett suchen", "Bett suchen"], [null, ""],
   ])("%s", (von, zu) => { expect(alsVorschlag(von)).toBe(zu); expect(alsVorschlag(zu)).toBe(zu); });
   it("l'étiquette : « Vorschlag », la condition s'il y en a une, et ce qui n'est pas fait", () => {
