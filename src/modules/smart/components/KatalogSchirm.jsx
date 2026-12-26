@@ -61,13 +61,9 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
   useEffect(() => { const t = typeof onFrage === "function" ? startFrageNehmen() : ""; if (t) onFrage(t); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
 
   // S1 24.12 : le droit de chaque phrase est celui que Wily applique (katalogWahr1224.js) ; jusqu'à ce qu'il soit chargé, ou s'il ne se charge pas, le menu juge comme hier.
-  const [wahr, setWahr] = useState(null);
-  useEffect(() => { let da = true; if (fragenAn() && profil && profil !== MA_PROFIL) import("../katalogWahr1224.js").then((m) => m.katalogWahrLaden()).then((w) => { if (da) setWahr(w); }, () => {}); return () => { da = false; }; }, [profil]);
-  const { erlaubt, gesperrt } = useMemo(() => {
-    const k = katalogFuer(profil, fragenAn() ? FRAGEN_NEU : []); if (!wahr) return k;
-    const ja = [], nein = []; for (const [e, menu] of [...k.erlaubt.map((x) => [x, true]), ...k.gesperrt.map((x) => [x, false])]) (wahr.darf(e, profil, menu) ? ja.push(e) : nein.push({ ...e, profile: wahr.profile(e, e.profile || profileFuerSatz(e)) }));
-    return { erlaubt: ja, gesperrt: nein };
-  }, [profil, wahr]);
+  const [wahr, setWahr] = useState(null), menue = useMemo(() => katalogFuer(profil, fragenAn() ? FRAGEN_NEU : []), [profil]);
+  useEffect(() => { let da = true; if (fragenAn() && profil && profil !== MA_PROFIL) import("../katalogWahr1224.js").then((m) => m.katalogWahrLaden()).then((w) => w.urteilen([...menue.erlaubt.map((x) => [x, true, x.profile || profileFuerSatz(x)]), ...menue.gesperrt.map((x) => [x, false, x.profile || profileFuerSatz(x)])], profil)).then((u) => { if (da) setWahr({ profil, ...u }); }, () => {}); return () => { da = false; }; }, [profil, menue]);
+  const { erlaubt, gesperrt } = wahr && wahr.profil === profil ? wahr : menue;
 
   /** Une seule liste, chaque phrase portant son droit, pour que l'ordre du
    *  concept (domaine par domaine, questions puis ordres) reste visible et que

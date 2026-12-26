@@ -11,6 +11,8 @@ const EINFACH = /^[ -~äöüßÄÖÜ]*$/;   // ein Leerraum ist hier immer das L
 const ALLES = () => new Set([ENDE]), klein = (c) => (EINFACH.test(c) ? c.toLowerCase() : null);
 class Unklar extends Error {}
 
+/** Der Rest eines Zweiges ändert den Anfang nicht mehr : bis zum nächsten « | » oder « ) » derselben Klammer. */
+const rest = (s, i) => { let t = 0; for (; i < s.length; i++) { const c = s[i]; if (c === "\\") i += 1; else if (c === "[") { i += 1; while (i < s.length && s[i] !== "]") i += s[i] === "\\" ? 2 : 1; } else if (c === "(") t += 1; else if (c === ")") { if (!t) return i; t -= 1; } else if (c === "|" && !t) return i; } return i; };
 /** Liest `s` ab `i` : Zweige, bis « ) » oder zum Ende. → [Anfänge, Stelle danach] */
 function zweige(s, i) {
   const aus = new Set(); let A = new Set([""]);
@@ -19,9 +21,8 @@ function zweige(s, i) {
     const [B0, n, nur] = teil(s, i); let B = B0; i = n;
     let mal = ""; if (/[?*+{]/.test(s[i] || "")) { if (s[i] === "{") { const m = /^\{(\d+)(,?)(\d*)\}/.exec(s.slice(i, i + 12)); if (!m) throw new Unklar(); mal = +m[1] === 0 ? "?" : m[1] === "1" && !m[2] ? "" : "+"; if (mal === "?" && (m[2] ? m[3] !== "1" : true)) mal = "*"; i += m[0].length; } else { mal = s[i]; i += 1; } if (s[i] === "?") i += 1; }
     if (nur) continue;   // ein Blick voraus, ein Wortrand : schränkt nur ein
-    if ([...A].every(zu)) continue;
     if (mal === "+" || mal === "*") { const wieder = new Set(); for (const b of B) wieder.add(zu(b) ? b : b + ENDE); B = wieder; } if (mal === "?" || mal === "*") { B = new Set(B); B.add(""); }
-    A = dann(A, B) || ALLES();
+    A = dann(A, B) || ALLES(); if ([...A].every(zu)) i = rest(s, i);
   }
   for (const a of A) aus.add(a); return [aus.size > VIELE ? ALLES() : aus, i];
 }
