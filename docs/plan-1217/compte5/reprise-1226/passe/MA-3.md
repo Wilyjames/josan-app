@@ -42,8 +42,13 @@ Le détail de chaque lot (effet, essais, migration éventuelle) est dans `docs/p
   - Réunion avec un train plus neuf : pas faite. Points à surveiller : la ligne d'import de maFrage dans `src/modules/assistent/unterwegs.js` (garder « feierabendWann, maFrage ») ; puis refaire le catalogue : `WILY_KATALOG=bauen npx vitest run src/lib/assistent/wissen/fragen/__tests__/katalog-liste-1224.test.js`.
 - 288463be688d, branche `c4/ma3-lohn-verlauf-1224` : ne pas prendre. L'import qui manquait dans LohnBereich.jsx est déjà dans le train 66 (vérifié dans le code).
 
-## 4. À MOITIÉ FAIT
-Rien. Aucune modification locale, aucune branche « halb ».
+## 4. À MOITIÉ FAIT (état du 26.12., 15:02)
+Tout est poussé, rien n'est encore passé dans la grande série complète. 90f642626e5 (point 3) est dans le train 67.
+- `c4/ma3-harmlos-1226` = fa7fcd4b85cd0ef480aa3b7731b9ff6c86a4a9d9 : lot danger, réuni avec le 67 (5066799f4a2).
+- `c4/ma3-woher-1226` = ccf4e4f2b27523149a7067aa85d16769988985e2, contient le précédent : « Woher weißt du das? » sous les Leistungsnachweise manquants (3aef7232bd6) et les dangers de la quatrième liste.
+- En cours : la grande série sur ccf4e4f2b27. Ensuite : chaque rouge rejoué seul et comparé avec 5066799f4a2, l'app montée à 390 et 1440, puis le sha à S5 et à COORD.
+- Piège : ne jamais lancer deux grandes séries à la fois. Le 26.12. deux tournaient, et leurs dépassements de temps ne valaient rien.
+- Chiffres : `MA-3-MESURES-1226.md`.
 
 ## 5. À FAIRE ENSUITE, dans l'ordre
 1. Réunir 90f642626e59 avec le train du moment et le poser. Fini quand josan-handeln-1223, ma3-1224, wily-trainiert-1225, ma-stimme-1224 et ma2-sprache-1224 ont 0 rouge et que le sha est en ligne.
