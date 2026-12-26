@@ -3,7 +3,7 @@
 //  zeitLuecken(n, heute) : n = der Satz klein und ohne Akzente ; → null | { tag } | { monat } | { von, bis, wort }. erkennen.js#zeitLesen fragt zuerst hier.
 //  mitZeitstueck : eine Regel, die « nächste Woche » kennt, kennt damit jede Zeit (« bis Ende Januar », « über die Feiertage »).
 // ============================================================
-import { berlinTagPlus } from "../../../dates.js";
+import { anlauf } from "../../anlauf1226.js"; import { berlinTagPlus } from "../../../dates.js";
 
 const TAGE = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], WT = `(${TAGE.join("|")}|sonnabend)`, MONATE = ["januar", "februar", "marz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"], MO = `(${MONATE.join("|")})`;
 const ORD = ["", "ersten", "zweiten", "dritten", "vierten", "funften", "sechsten", "siebten", "achten", "neunten", "zehnten", "elften", "zwolften", "dreizehnten", "vierzehnten", "funfzehnten", "sechzehnten", "siebzehnten", "achtzehnten", "neunzehnten", "zwanzigsten", "einundzwanzigsten", "zweiundzwanzigsten", "dreiundzwanzigsten", "vierundzwanzigsten", "funfundzwanzigsten", "sechsundzwanzigsten", "siebenundzwanzigsten", "achtundzwanzigsten", "neunundzwanzigsten", "dreissigsten", "einunddreissigsten"];
@@ -37,3 +37,4 @@ export function mitZeitstueck(satz, lesen) {
 }
 /** Steht im Namen 〔…〕 ein Zeitstück ? */
 export const nameMitZeit = (s) => { const m = /〔([^〕]*)〕/u.exec(String(s || "")); return !!m && STUECK.test(m[1]); };
+anlauf([STUECK]);   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)

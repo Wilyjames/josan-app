@@ -17,7 +17,7 @@
 //  Pur : aucune importation, aucun effet.
 // ============================================================
 
-const JETON = (art, n) => `⟦${art}${n}⟧`;
+import { anlauf } from "../assistent/anlauf1226.js"; const JETON = (art, n) => `⟦${art}${n}⟧`;
 const JETON_RE = /⟦([A-Z])(\d{1,3})⟧/g;
 
 const ersetzbar = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
@@ -99,3 +99,4 @@ export const jetonsVon = (text) => [...String(text == null ? "" : text).matchAll
 export function zuruecksetzen(text, karte = {}) {
   return String(text == null ? "" : text).replace(JETON_RE, (j) => (Object.prototype.hasOwnProperty.call(karte, j) ? karte[j] : j));
 }
+anlauf([MUSTER]);   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)

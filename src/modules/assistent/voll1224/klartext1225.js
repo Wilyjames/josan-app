@@ -1,7 +1,7 @@
 // S2, 25.12.2026 (zweite Prüfung von Z0, 960 Sätze, 318 daneben) — WAS GEMEINT IST, WENN KEIN BEFEHL VORN STEHT. « bruno fährt kombi 4 ab montag », « bus fünfe is fertig », « elif ab januar 18,75 »,
 // « frist nummer 12 eine woche weiter » : der Satz wird zu dem Auftrag, den ein Geste schon liest. Hier entscheidet und schreibt niemand : Rechte, Prüfungen, Karte und Ja bleiben beim Geste.
 // Eine Regel greift nur, wenn sie ALLES hat (Person, Sache, Wert) ; sonst bleibt der Satz, wie er war (« ok, aber erst ab dienstag » ist keine ganze Genehmigung). Für alle Profile dieselben Regeln. PUR.
-import { allesGesagt } from "./nichtsVerloren1226.js"; import { euroGesagt } from "../../../lib/format.js";
+import { kannPassen, satzAnfang } from "../../../lib/assistent/anfang1226.js"; import { anlauf } from "../../../lib/assistent/anlauf1226.js"; import { allesGesagt } from "./nichtsVerloren1226.js"; import { euroGesagt } from "../../../lib/format.js";
 import { MEHR, VORNE, frageKlar } from "./klartextMehr1225.js"; import { MODUL_REGELN } from "../../../lib/assistent/regeln/index.js"; import { txt, klein, maVon, orteIm, orteImSatz, tagLesen, alsMuster } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { schriftdeutsch, zahlen, mundart, tageKlar, zahlwort, wagenKlar } from "./klartextWorte.js"; import { berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js"; import { DREI, postenWorte } from "./klartextDrei1225.js"; import { VIER } from "./klartextVier1225.js"; import { FUENF } from "./klartextFuenf1225.js"; import { LN_KLAR } from "./klartextLn1225.js";
 
 const D = "\\d{2}\\.\\d{2}\\.\\d{4}", WT = "(?:heute|übermorgen|morgen|gestern|vorgestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)", W = "(?:Kastenwagen|Kleinwagen|Kombi|Bus) \\d{1,2}|XX-?UE \\d+|[A-ZÄÖÜ]{1,3}-[A-Z]{1,2} \\d{1,4}", G = "\\d+(?:[.,]\\d+)?";
@@ -148,7 +148,7 @@ function lauf(regeln, roh, { welt = null, jetzt = new Date(), kontext = null } =
     dich: dichHin, reihe: (O.length > 1 ? O : [...new Map(orteIm(welt).map((o) => [o.split(/[\s-]+/u)[0].toLowerCase(), o])).entries()].filter(([w1]) => w1.length > 4 && s.toLowerCase().includes(w1)).map((y) => y[1])).map((o) => [s.toLowerCase().indexOf(o.split(/[\s-]+/u)[0].toLowerCase()), o]).sort((a, b) => a[0] - b[0]).map((y) => y[1]),
     menge: () => { const m = /(?:^|\s)(\d+)\s+(?:stück\s+|neue\s+)?(\p{L}{4,})/u.exec(s); return m && darfMaterial.test(m[2]) ? [m[1], gross(m[2])] : null; } };
   x.rest = rest; x.orte = [...new Set(orteIm(welt))].filter((o) => new RegExp(`(?:^|[^\\p{L}])${o.split(/[\s-]+/u)[0].replace(/[^\p{L}\p{N}]/gu, "")}(?![\\p{L}])`, "iu").test(s));
-  for (const [re, tun] of regeln) { if (!re.test(s)) continue; const r = tun(x); if (r) return klein(r) === klein(q.replace(/[.!]+$/u, "")) ? null : r; }
+  const vorn = satzAnfang(s); for (const [re, tun] of regeln) { if (!kannPassen(re, vorn) || !re.test(s)) continue; const r = tun(x); if (r) return klein(r) === klein(q.replace(/[.!]+$/u, "")) ? null : r; }
   return null;
 }
 /** S5 25.12 : eine Frage in Mundart oder um die Sache herum → die Frage, die Wily kennt (klartextMehr1225.js) ; `null` : sie bleibt. `kennt(satz)` : der Faktenraum kennt sie. */
@@ -160,3 +160,4 @@ export function frageText(roh, { welt = null, jetzt = new Date(), kontext = null
   const ortZu = (nr) => { for (const k of (((welt || {}).data || {}).weeks || [])) for (const b of (k && k.blocks) || []) { const i = (b.days || []).findIndex((t) => t && String(t.anr || "").toUpperCase() === nr); if (i >= 0 && (b.titles || [])[i]) return b.titles[i]; } return ""; };
   const f = frageKlar({ s, P, O, w, heute, vorbei, ortZu, drole: kontext.drole }); if (f) return klein(f) === klein(q) ? null : f; const m = s.replace(/^\p{Ll}/u, (c) => c.toUpperCase()); return klein(m) !== klein(q) && !(ordre && ordre(q)) && typeof kennt === "function" && !kennt(q) && kennt(m) ? m : null;
 }
+anlauf([MODUL_REGELN, LN_KLAR, FUENF, VORNE, DREI, VIER, R, MEHR]);   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)

@@ -6,7 +6,7 @@
 //   · puis UNE règle : « ⇢fz-f3 … » nomme la question (erkennen.js#ZIEL_MARKE), la phrase entière reste derrière pour les noms, le jour et le mot de tri ;
 //   · un sujet d'un autre bureau (« urlaub », « lohn ») n'est jamais pris : les lecteurs d'hier répondent. Lue par gesprochen.js, une ligne.
 // ============================================================
-import { normalisieren } from "./lesehilfe.js";
+import { kannPassen, satzAnfang } from "./anfang1226.js"; import { normalisieren } from "./lesehilfe.js";
 import { fastGleich } from "./grammatik.js";
 
 export const flachSatz = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss")).replace(/[^a-z0-9]+/g, " ").trim();
@@ -183,8 +183,8 @@ export function siebenFrage(text, woerter, drole, nurVor = false) {
   if (!t || (ANDERES.test(t) && !/\bvermieter\b/.test(t)) || (ORDRE.test(t) && !/^zeig/.test(t)) || (/^(?:was passiert,? wenn|wenn|was ware wenn)\b/.test(t) && !/\b(?:prufer|auditor)\b/.test(t))) return klar;
   const teil = t.split(" "), hat = (l) => (l || []).some((n) => { const k = flachSatz(n).split(" ").filter((x) => x.length > 2); return k.length && (k.every((x) => teil.includes(x)) || k.some((x) => x.length > 2 && !ALLGEMEIN.has(x) && teil.includes(x))); });
   const da = { person: hat(w.personen), baustelle: hat(w.baustellen), kunde: hat(w.kunden), fahrzeug: AUTO_RE.test(t) || hat(w.fahrzeuge) || /\b(?:caddy|vito|combo|crafter|ducato|transit|t5|t6|t7|vivaro|trafic|golf|passat|touran|berlingo|kangoo|\w{1,3} \w{1,2} \d{1,4})\b/.test(t), artikel: hat(w.artikel) };
-  for (const x of REGELN[drole]) {
-    const m = x.re.exec(t); if (!m || (x.nicht && x.nicht.test(t)) || (x.nurWenn && !x.nurWenn(t, da))) continue;
+  const vorn = satzAnfang(t); for (const x of REGELN[drole]) {
+    const m = kannPassen(x.re, vorn) && x.re.exec(t); if (!m || (x.nicht && x.nicht.test(t)) || (x.nurWenn && !x.nurWenn(t, da))) continue;
     if (nurVor && !x.vor) return klar;   // seule la première règle compte
     klar = ganzeNamen(klar, w);
     return `⇢${x.id} ${x.name && m[x.name] ? `〔${urwort(klar, m[x.name])}〕` : klar.replace(/[?!.\s]*$/, "")}${x.rest ? ` ${x.rest}` : ""}`;

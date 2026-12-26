@@ -1,6 +1,6 @@
 // A4, 25.12.2026 (Ordre du Chef : « Wily doit faire tous les Aufträge ») — UNTERKUNFT UND FAHRTEN, WIE SIE GESAGT WERDEN : Mundart, kurzes Deutsch, Tippfehler → die Wörter der Tafel (auftragTafelHaus1225.js). PUR.
 // Namen, Orte und Häuser der App bleiben, wie sie sind. Ein Tippfehler wird nur berichtigt, wenn genau ein Wort der Liste einen Buchstaben daneben liegt.
-import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { selbstKorrektur } from "./selbstKorrektur.js";
+import { ersetzeAlle } from "../../../lib/assistent/anfang1226.js"; import { anlauf } from "../../../lib/assistent/anlauf1226.js"; import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { selbstKorrektur } from "./selbstKorrektur.js";
 
 const L = (l) => l.map(([w, z]) => [new RegExp(`(^|[^\\p{L}])(?:${w})(?!\\p{L})`, "giu"), `$1${z}`]);
 const MUND = L([
@@ -36,7 +36,7 @@ const FRAGWORT = /(?:^|[^\p{L}])(?:sagen|zeigen|verraten|wissen|gucken|nachsehen
 const bitteStatt = (s) => { const m = HOEFLICH.exec(s); return m && !FRAGWORT.test(s) ? `Bitte ${s.slice(m[0].length).replace(/\s*\?\s*$/u, "")}` : s; };
 export function hausDeutsch(roh, welt) {
   const W = woerterDerWelt(welt) || {}, fest = new Set([...maVon(welt).map((m) => txt(m && m.name)), ...(W.haeuser || []), ...(W.orte || [])].flatMap((n) => klein(n).split(/[\s-]+/u)));
-  let s = bitteStatt(selbstKorrektur(roh, welt) || txt(roh)).replace(/(?:^|\s)(gestrige|heutige|morgige)[nr]?\s+(Fahrt|Tour|Runde)(?!\p{L})/giu, (g, w, f) => ` ${f} ${{ gestrige: "von gestern", heutige: "von heute", morgige: "von morgen" }[klein(w)]}`); for (const [re, z] of MUND) s = s.replace(re, (g, v) => { const w = g.slice(txt(v) ? v.length : (v || "").length); return fest.has(klein(w)) ? g : z.replace("$1", v || ""); });
+  let s = bitteStatt(selbstKorrektur(roh, welt) || txt(roh)).replace(/(?:^|\s)(gestrige|heutige|morgige)[nr]?\s+(Fahrt|Tour|Runde)(?!\p{L})/giu, (g, w, f) => ` ${f} ${{ gestrige: "von gestern", heutige: "von heute", morgige: "von morgen" }[klein(w)]}`); s = ersetzeAlle(MUND.map(([re, z]) => [re, (g, v) => { const w = g.slice(txt(v) ? v.length : (v || "").length); return fest.has(klein(w)) ? g : z.replace("$1", v || ""); }]), s);
   s = s.replace(/[\s,]+(?:nur|bloß)\s+(?:de[rmn]\s+|die\s+)?(\p{L}+)(?:\s+\p{L}+)?\s+nicht(?!\p{L}).*$/iu, (g, n) => (fest.has(klein(n)) ? "" : g));   // « alle in die Pension, nur Joris nicht » : Joris ist nicht gemeint
   s = s.replace(/(\s(?:beim|zum|im)\s+projekt)\s+fest(?=[\s.!]*$)/iu, "$1");
   // Rechnen ist keine Frage an das Lexikon : « Schaffen wir das überhaupt? », « Pendeln oder Hotel? »
@@ -52,3 +52,4 @@ export function hausDeutsch(roh, welt) {
   if (/^wo\s.*(?:fehl\p{L}*|unklar).*(?:nachforder\p{L}*|anfordern|nachfragen|nachreichen|einholen|besorgen)[\s.!]*$/iu.test(s)) s = `Bitte ${s.replace(/^wo\s+/iu, "").replace(/,\s*(?:bitte\s+)?/iu, " ")}`;   // « Wo Daten fehlen …, bitte nachfordern » ist keine Frage
   return tippfehler(s.replace(/\s{2,}/gu, " ").trim(), fest);
 }
+anlauf([MUND]);   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)

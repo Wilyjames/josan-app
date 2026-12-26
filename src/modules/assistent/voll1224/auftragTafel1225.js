@@ -1,7 +1,7 @@
 // S5, 25.12.2026 (Auftrag von COORD : die Messung von Z0 zeigte 13 % richtige Aufträge) — DIE TAFEL DER AUFTRÄGE UND EIN EINZIGER FÜLLER.
 // Eine Zeile je Auftrag : seine Karte, was getan wird, womit, und welche Werte sie braucht. {wer} muss gesagt sein ; [, {wann}] kommt dazu, wenn es gesagt ist.
 // Der Füller liest die Werte aus jeder Wendung (werteImSatz1225.js) und sagt den Auftrag so, wie die Karte ihn liest. Was fehlt, fragt die Karte. Neu ist ein Auftrag mit EINER Zeile, nie mit einer Liste von Sätzen. PUR : hier wird nichts geschrieben.
-import { gebrochen } from "../fest1225.js"; import { frageMitten } from "../../../lib/assistent/frageMitten1225.js";
+import { kannPassen, satzAnfang } from "../../../lib/assistent/anfang1226.js"; import { anlauf } from "../../../lib/assistent/anlauf1226.js"; import { gebrochen } from "../fest1225.js"; import { frageMitten } from "../../../lib/assistent/frageMitten1225.js";
 import { txt, klein, orteIm, alsMuster } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { MA_TAFEL, TEAMLEITER_TAFEL, dazuMa } from "./auftragTafelMa1225.js"; import { mundart } from "./maMundart1225.js"; import { hausTafel, dazuHaus, hausProfil, kurzGefragt } from "./auftragTafelHaus1225.js"; import { hausDeutsch } from "./hausDeutsch1225.js"; import { hausFrei } from "./hausFrei1226.js"; import { nichtsVerloren } from "./nichtsVerloren1226.js"; import { stammBitte } from "./auftragTafelStamm1225.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js";
 
 const W = (l) => new RegExp(`(?:^|[^\\p{L}])(?:${l})(?!\\p{L})`, "iu");
@@ -188,10 +188,11 @@ function tafelZeile(roh, { welt = null, jetzt = new Date(), kontext = null, vorh
   // `vorher` : die Werte der Bitte davor im selben Satz. Was hier nicht noch einmal gesagt ist, kommt von dort (« … und nimm sie aus dem Plan »).
   const mit = (w) => (vorher ? { ...w, ...Object.fromEntries(["wer", "leute", "wann", "am", "tag", "ort", "geld", "wagen", "haus", "auftrag"].filter((n) => !w[n] && vorher[n]).map((n) => [n, vorher[n]])) } : w), davor = vorher && q.split(" ").length < 8 ? txt(vorher.satz) : "";
   const mehr = (w) => (M ? dazuMa(w, q) : drole === "teamleiter" ? dazuMa(dazu(w), q) : dazu(w)), W1 = mit(mehr(werteImSatz(q, { welt, jetzt }))), W2 = mit(mehr(werteImSatz(q, { welt, jetzt, zurueck: true }))); if ((FRAGT.test(W1.s) && !fragt) || OFFENES_NEIN.test(W1.s.replace(/^(?:ne|nein|noi)[,\s]+/iu, ""))) return null; const text = ERZAEHLT.test(W1.s);
+  const G = new Map(), wort = (re, t) => { if (!G.has(t)) G.set(t, satzAnfang(t)); return kannPassen(re, G.get(t)) && re.test(t); };   // Z2 26.12 : eine Zeile, deren Wörter nicht im Satz stehen, wird nicht geprüft (anfang1226.js)
   let W3 = null;   // die Werte der Zeilen von A4 (auftragTafelHaus1225.js)
   for (const [id, tun, ding, { a4 = false, nie = null, wenn = null, zurueck = false, vorbei = false, frage = false, brief = false }, ...muster] of M ? MA_TAFEL : drole === "teamleiter" ? [...TEAMLEITER_TAFEL, ...TAFEL] : hausProfil(drole) ? [...hausTafel(drole), ...TAFEL] : [...TAFEL, ...hausTafel(drole)]) {
     if (fragt && !frage) continue;
-    try { const w = a4 ? (W3 = W3 || dazuHaus(W1, welt)) : zurueck ? W2 : W1; if (!tun.test(w.s) || !(ding.test(w.s) || (davor && ding.test(davor))) || (nie && nie.test(w.s)) || (wenn && !wenn(w, drole)) || (text && !brief && !/^(?:ln|erinnern)$/u.test(id))) continue;
+    try { const w = a4 ? (W3 = W3 || dazuHaus(W1, welt)) : zurueck ? W2 : W1; if (!wort(tun, w.s) || !(wort(ding, w.s) || (davor && wort(ding, davor))) || (nie && wort(nie, w.s)) || (wenn && !wenn(w, drole)) || (text && !brief && !/^(?:ln|erinnern)$/u.test(id))) continue;
     if (vorbei && w.tag && w.tag.split(".").reverse().join("-") > w.heute.split(".").reverse().join("-")) continue;
     for (const m of muster) { const satz = fuellen(m, w); if (satz) return { id, satz, w }; } } catch (e) { gebrochen(`tafel:${id}`, e); }   // Z1 25.12 : eine Zeile, die bricht, nimmt nie die Antwort mit
   }
@@ -199,3 +200,4 @@ function tafelZeile(roh, { welt = null, jetzt = new Date(), kontext = null, vorh
 }
 /** Ist der Satz schon so gesagt ? Dann ist nichts zu tun. */
 export const gleichGesagt = (a, b) => klein(a).replace(/[\s.!]+$/u, "") === klein(b).replace(/[\s.!]+$/u, "");
+anlauf([TAFEL, TEAMLEITER_TAFEL], "buero"); anlauf(MA_TAFEL, "ma");   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)

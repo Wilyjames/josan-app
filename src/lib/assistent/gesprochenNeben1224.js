@@ -1,7 +1,7 @@
 // JOSAN · DIE ANTWORTEN NEBEN DER FRAGE (S1, 24.12.2026 ; clé josan:zwilling_eins_1223 : gesprochen.js la connaît). PUR.
 // Ordre du Chef : « zéro faux, zéro pas compris ». Chaque phrase d'ici avait une réponse juste en soi, mais à une AUTRE question (542 phrases lues dans l'app montée). Lues les premières, avant la langue des sept profils :
 // la règle prend la phrase entière et nomme la question exacte. Ce qui n'avait pas encore de lecteur est dans wissen/fragen/leser/neben1224.js.
-import { normalisieren } from "./lesehilfe.js";
+import { kannPassen, satzAnfang } from "./anfang1226.js"; import { anlauf } from "./anlauf1226.js"; import { normalisieren } from "./lesehilfe.js";
 import { berlinTag, berlinTagPlus, isoWeek } from "../dates.js";
 const Z = (id, rest = "") => `⇢${id} ${rest}`;
 const MON = "(?:jan(?:uar)?|feb(?:ruar)?|märz|apr(?:il)?|mai|juni?|juli?|aug(?:ust)?|sept?(?:ember)?|okt(?:ober)?|nov(?:ember)?|dez(?:ember)?)(?: 20\\d\\d)?";
@@ -86,11 +86,12 @@ const istMensch = (name, leute) => { const w = flach(name).split(/[^a-z0-9]+/).f
 /** La phrase entière → la question exacte, ou null (la suite de gesprochen.js lit comme avant). */
 export function nebenFrage(text, woerter = null, drole = null) {
   const kern = String(text == null ? "" : text).trim().replace(/[?!.\s]+$/, "").replace(/\s+/g, " ").replace(/^(?:wily|josan)[,:]? /i, ""), leute = (woerter && woerter.personen) || [];
-  if (!kern || kern.length > 160) return null;
+  if (!kern || kern.length > 160) return null; const vorn = satzAnfang(kern);
   for (const [re, neu, nur, name] of drole ? BUERO : MA) {
-    if (nur && !nur.includes(drole)) continue; const m = re.exec(kern); if (!m) continue;
+    if ((nur && !nur.includes(drole)) || !kannPassen(re, vorn)) continue; const m = re.exec(kern); if (!m) continue;
     if (name && !istMensch(m[name], leute) && !/^\p{Lu}[\p{L}-]+ \p{Lu}[\p{L}-]+$/u.test(m[name] || "")) continue;
     return (typeof neu === "function" ? neu() : neu.replace(/\$(\d)/g, (_, n) => m[+n] || "")).replace(/ ?〔〕/g, "").replace(/\s+/g, " ").trim();
   }
   return null;
 }
+anlauf(BUERO, "buero"); anlauf(MA, "ma");   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)
