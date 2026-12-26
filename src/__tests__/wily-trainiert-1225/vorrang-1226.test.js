@@ -1,5 +1,5 @@
 // Z0 26.12.2026 (Auftrag von COORD) : der sehr sichere Leser spricht vor der Regel (Schlüssel josan:wily_leser_vorn_1226). Alle Namen und Orte erfunden.
-import { describe, it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { gefaehrlich, spricht, taglos, verfehlt, vorrang, VORRANG } from "../../modules/assistent/vorrang1226.js"; import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js";
+import { describe, it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { gefaehrlich, mager, magerWeg, spricht, taglos, verfehlt, vorrang, VORRANG } from "../../modules/assistent/vorrang1226.js"; import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js";
 const L = (id, sicher, art = "auftrag", mehr = {}) => ({ id, sicher, art, ruf: `⇢${id} x`, satz: id, passt: "ja", ...mehr });
 describe("vorrang", () => {
   it("spricht erst ab der Schwelle, und nur gegen eine Lesart der Regel", () => {
@@ -28,4 +28,14 @@ describe.each([["aus", false], ["an", true]])("die ganze Antwort, Schlüssel %s"
   it("« aus der Fahrt » trägt niemanden ein : die Karte nimmt heraus", () => expect(lies("schmeiß den linus aus der fahrt morgen, der kommt mitm rad", "fahrgemeinschaft").ziel).toBe("g:fg_weg"));
   it("die zwei Sätze von COORD", () => { expect(lies("Enno Montag zum Gbf", "einsatzleiter").ziel).not.toBe("g:pl_versetze"); expect(lies("hotel sagt keine buchung", "mitarbeiter").ziel).not.toBe("g:ma_unterkunft"); });
   it("App der Mitarbeiter : ein Kollege, die Unterkunft, ein Unfall", () => { if (!an) return; expect(lies("kannste dem bruno schreiben der zaun in modellingen steht offen", "mitarbeiter").ziel).toBe("g:ma_kollege"); expect(lies("wo schlof i denn heit Nacht", "mitarbeiter").ziel).toBe("ma-f7"); expect(lies("Mir ist was passiert beim Arbeiten", "mitarbeiter").knoepfe).toEqual([expect.stringMatching(/^⇢g:ma_unfall/u)]); });
+});
+it("eine Antwort ohne Inhalt nimmt der Regel nie das Wort", () => {
+  const a = (kopf) => ({ antwort: { kopf } }); for (const k of ["Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", "Nur für Elif Übungsberg kann ich das nicht sagen. Für alle: Es gibt 15 Rollen."]) expect(mager(a(k)), k).toBe(true);
+  for (const k of ["Deine Kündigungsfrist führt die App nicht.", "Nur für Montag ist jemand frei.", ""]) expect(mager(a(k)), k).toBe(false); expect(mager(null)).toBe(false); expect(magerWeg({ tuer: "ja" }, "plan-f1").tuer).toBe("ja"); expect(magerWeg({ tuer: "mager" }, null).tuer).toBe("ja");
+  const K = { ...KARTE, "josan:wily_leser_vorn_1226": "an" }; schalterLeserSetzen(() => K); _readFromFuerBank(K); expect([magerWeg({ tuer: "mager" }, "plan-f1").tuer, magerWeg({ tuer: "mager" }, "offen").tuer]).toEqual([null, "ja"]); schalterLeserSetzen(null); _readFromFuerBank({});
+});
+describe("in der gebauten App gesehen, Schlüssel an", () => {
+  const K = { ...KARTE, "josan:wissen_voll_1213": "an", "josan:wily_trainiert_1225": "an", "josan:wily_leser_vorn_1226": "an" }; beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); }, 60000); afterAll(() => { schalterLeserSetzen(null); _readFromFuerBank({}); });
+  it.each([["Wie hoch darf ein Vorschuss bei uns höchstens sein?", "mitarbeiter"], ["ab wieviel uhr zählt nacht", "mitarbeiter"], ["welche rechte hat die elif im moment", "master"]])("%s", (s, d) => { const r = lies(s, d); expect(`${r.ziel} ${r.text} ${r.voll || ""}`).not.toMatch(/Manches führt|kann ich das nicht sagen/u); });
+  it("die Kündigungsfrist bleibt beantwortet", () => { const r = lies("was passiert eigentlich wenn i kündig, wie lang muss i dann no kemma", "mitarbeiter"); expect(`${r.text} ${r.voll || ""}`).toMatch(/Kündigungsfrist führt die App nicht/u); });
 });

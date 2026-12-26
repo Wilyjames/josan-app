@@ -39,6 +39,12 @@ const HINAUS = /wie\s?v[iu]\p{L}*\s.*(?:raus|naus|hinaus|weg|verschickt|versende
 export const verfehlt = (id, t, regelLas = false) => (/^(?:g:)?pl_versetze$/u.test(id) && regelLas && !WOANDERS.test(t)) || (id === "ma_unterkunft" && KEIN_ZIMMER.test(t))
   || (/(?:^|:)motiv_eintragen$/u.test(id) && !SCHLECHT.test(t)) || (/-f\d+$/u.test(id) && JEDEN_TAG.test(t)) || (id === "ln-f11" && HINAUS.test(t));
 
+/** Eine Antwort ohne Inhalt : « Manches führt die App nicht, zum Beispiel … » nennt die Sache nicht, « Nur für Elif … kann ich das nicht sagen » lässt die Person fallen. Sie nimmt der Regel nie das Wort (26.12., in der gebauten App gesehen). */
+const LEER = /^(?:Manches führt die App nicht, zum Beispiel|Nur für .{2,60} kann ich das nicht sagen\.)/u;
+export const mager = (y) => LEER.test(String((y && y.antwort && y.antwort.kopf) || ""));
+/** `h` : was die Regel liest. Hat sie eine Antwort, fällt die magere Lesart weg ; sonst ist sie besser als nichts. */
+export const magerWeg = (x, h) => (x.tuer !== "mager" ? x : { ...x, tuer: h && h !== "offen" && vorrangAn() ? null : "ja" });
+
 /** a : die beste Lesart ; h : was die Regeln lesen ; regel : dieselbe Klasse unter den Lesarten. → { satz } | { auswahl } | null (die Regel behält das Wort). PUR. */
 export function vorrang(a, h, { regel = null, karteDa = false, fragt = false, brief = null, ab = a && a.art === "frage" && istAuskunft(a.id) ? Math.min(VORRANG.ab, VORRANG.frage) : VORRANG.ab, sagt = (x) => x.ruf || x.satz } = {}) {
   if (!a || !h || h === "offen" || a.id === "wetter" || a.sicher < ab || (a.verliert && !taglos(a.id)) || a.passt !== "ja") return null;
