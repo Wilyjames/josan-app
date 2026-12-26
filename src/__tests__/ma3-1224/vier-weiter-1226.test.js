@@ -1,6 +1,7 @@
 // MA-3, 26.12.2026 (zwilling:vier_apps_1226) — ein gesagter Satz öffnet die andere Anwendung auf derselben Sache, legt eine Karte hin oder fragt nach. Erfundene Namen.
 import { describe, it, expect } from "vitest";
 import { weiterSatz, sacheZu, textVon, teamKarte, dingeFuer } from "../../modules/assistent/voll1224/vierWeiter1226.js"; import { weiterAuf } from "../../modules/assistent/voll1224/vierAuf1226.js";
+import { xRuf } from "../../lib/assistent/trainiert/marken1225.js"; import { xAntwort } from "../../modules/assistent/voll1224/xKlassen1226.js";
 const W = { data: { weeks: [{ blocks: [{ titles: ["Bahnhof Muster"], days: [{ kunde: "Muster AG" }] }] }], stammdaten: { mitarbeiter: [{ id: "m1", name: "Enno Probe" }, { id: "m2", name: "Alba Test" }], kunden: ["Muster AG"] } }, fragen: { fuhrpark: { wert: { fahrzeuge: [{ id: "f1", name: "Bus 6", kennzeichen: "MU-ST 6" }] } } } };
 const antwort = (stand, text = "Enno Probe arbeitet am Montag in Bahnhof Muster.") => ({ id: "a1", text: "wo ist enno", e: { frageStand: stand }, f: { art: "antwort", saetze: [{ text, kopf: true }] } });
 const ENNO = { person: "Enno Probe", zeit: { genannt: "tag", tag: "2026-12-28" } }, s = (satz, faden = [antwort(ENNO)], drole = "chefin") => weiterSatz(satz, { faden, welt: W, drole });
@@ -19,6 +20,10 @@ describe("Ins Team schreiben : eine Karte, nichts geht allein hinaus", () => {
   it("kein Text oder niemand, an den es geht : Wily fragt", () => { expect(s("schreib das ins Team", []).f.saetze[0].text).toBe("Was soll ins Team?"); expect(s("schreib das ins Team", [{ ...antwort({}), text: "wie spät ist es" }]).f.saetze[0].text).toBe("An wen soll das gehen?"); });
   it("eine Antwort, die noch gelesen wird, und ein Nein sind kein Text", () => { expect(textVon(antwort({}, "Fahrzeuge: wird gelesen …"))).toBe(""); expect(textVon({ f: { art: "refus", saetze: [{ text: "Das habe ich nicht gemacht." }] } })).toBe(""); });
   it("App der Mitarbeiter : an die Disposition ; Smart und Zwilling gibt es dort nicht", () => { expect(s("schreib das ins Team", [antwort({}, "Morgen 06:00.")], "").karte).toBe("⇢g:ma_nachricht Schreib der Disposition: Morgen 06:00."); expect(s("zeig mir das im Zwilling", [antwort(ENNO)], "")).toBe(null); });
+});
+describe("Der trainierte Leser nennt die Klasse", () => {
+  it("jede gelernte Klasse hat eine Antwort", () => { for (const k of ["smart-oeffnen-das", "smart-oeffnen-name", "smart-oeffnen-nichts", "team-oeffnen-das", "team-oeffnen-name", "team-oeffnen-nichts", "team-schreiben-das", "zwilling-oeffnen-das", "zwilling-oeffnen-name", "zwilling-oeffnen-nichts"]) { const ruf = xRuf(`va:${k}`, "schwups mal rüber mit Enno Probe"); expect(ruf, k).toMatch(/^⇢va:/u); const r = s(ruf); expect(r && (r.auf || r.karte), k).toBeTruthy(); } });
+  it("sie gilt nur mit Büroprofil und mischt sich nicht mit den « x: »", () => { expect(s("⇢va:smart-oeffnen-das rüber", [antwort(ENNO)], "")).toBe(null); expect(xAntwort("⇢va:smart-oeffnen-das rüber", { kontext: { drole: "chefin" } })).toBe(null); });
 });
 describe("Die Sache hinter Antwort und Karte", () => {
   it("die Karte nennt sie", () => { expect(sacheZu({ text: "trag Enno Probe krank ein", befehl: {} }, dingeFuer(W, "chefin"))).toMatchObject({ art: "person", name: "Enno Probe" }); });
