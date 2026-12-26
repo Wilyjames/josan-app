@@ -20,9 +20,10 @@ describe("Zeitleiste jetzt → 24 Std. → 7 Tage", () => {
   });
   it("der Satz : Zahl, was läuft, die nächste", () => {
     const z = zeitleiste({ jetzt: J, gefahr: [s("2026-12-22", "06:00", "14:30"), s("2026-12-22", "22:00", "23:00"), s("2026-12-23", "06:00", "14:00")], fristen: [{ tag: "2026-12-23", was: "x" }] });
-    expect([z.satz, z.dazu, z.ton]).toEqual(["3 Schichten in Gefahr", "1 läuft, nächste um 22:00 Uhr", "rot"]); expect(z.tag).toEqual({ schichten: 3, fristen: 0 });
+    expect([z.satz, z.dazu, z.ton]).toEqual(["3 Schichten in Gefahr", "1 läuft, nächste um 22:00 Uhr", "rot"]); expect(z.tag).toEqual({ schichten: 3, fristen: 1 }); expect(z.kurz).toEqual({ satz: "Nächste 7 Tage", dazu: "3 Schichten, 1 Frist in 24 Std." });
   });
   it("nicht gelesen, wird gerechnet und nichts sind drei Dinge", () => {
+    expect([zeitleiste({ jetzt: J, gelesen: false }).kurz, zeitleiste({ jetzt: J }).kurz, zeitleiste({ jetzt: J, fristen: [{ tag: "2026-12-28", was: "x" }] }).kurz.dazu]).toEqual([null, null, "In 24 Std. nichts"]);
     expect(zeitleiste({ jetzt: J, gelesen: false })).toMatchObject({ satz: "Wochenplan nicht gelesen", ton: "frage" }); expect(zeitleiste({ jetzt: J, rechnet: true }).satz).toBe("Wird gerechnet …");
     expect(zeitleiste({ jetzt: J })).toMatchObject({ satz: "Keine Schicht in Gefahr", dazu: "Auch keine Frist in 7 Tagen", ton: "gut" }); expect(zeitleiste({ jetzt: J, fristenGelesen: false })).toMatchObject({ dazu: "Fristen nicht gelesen", ton: "gelb" });
   });

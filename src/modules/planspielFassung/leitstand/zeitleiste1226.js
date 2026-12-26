@@ -41,7 +41,7 @@ export function zlWann(p, jetzt) {
  * @param o.fristen  [{ tag, was, folge, hin, mein }] die Fristen der Vorschau, die selbst keine Schicht sind
  * @param o.fristenGelesen  false : die Fristen fehlen
  * @param o.abstand  so nah (Anteil der Breite) dürfen zwei Zeichen in den 24 Stunden stehen ; näheres wird ein Zeichen mit seiner Zahl. Danach ist es immer ein Zeichen je Tag
- * @returns { punkte: [{ x, n, schichten, fristen, laeuft, l, titel }], marken, schichten, fristen, tag: { schichten, fristen }, naechste, satz, ton }
+ * @returns { punkte: [{ x, n, schichten, fristen, laeuft, l, titel }], marken, schichten, fristen, tag: { schichten, fristen }, naechste, satz, dazu, ton, kurz: { satz, dazu } | null }
  */
 export function zeitleiste({ jetzt, gefahr = [], fristen = [], gelesen = true, fristenGelesen = true, rechnet = false, abstand = 0.05, knick = ZL_KNICK }) {
   const ende = jetzt + ZL_ENDE;
@@ -55,7 +55,7 @@ export function zeitleiste({ jetzt, gefahr = [], fristen = [], gelesen = true, f
     const w = [...new Set(p.l.map((q) => (q.art === "schicht" ? (p.laeuft === p.n ? "laufen schon" : tagWort(berlinTeile(Math.max(q.von, jetzt)).tag, berlinTeile(jetzt).tag)) : tagWort(q.tag < berlinTeile(jetzt).tag ? berlinTeile(jetzt).tag : q.tag, berlinTeile(jetzt).tag))))];
     p.titel = p.n === 1 ? `${p.l[0].was}, ${p.l[0].wann}` : `${[p.schichten ? menge(p.schichten, "Schicht", "Schichten") + " in Gefahr" : "", p.fristen ? menge(p.fristen, "Frist", "Fristen") : ""].filter(Boolean).join(" und ")}, ${w.length > 2 ? `${w[0]} bis ${w[w.length - 1]}` : w.join(" und ")}`;
   }
-  const im = (q) => (q.art === "schicht" ? q.von <= jetzt + ZL_TAG : q.tag <= berlinTeile(jetzt).tag), naechste = s.filter((q) => q.von > jetzt).sort((a, b) => a.von - b.von)[0] || null, laufen = s.filter((q) => q.von <= jetzt).length;
+  const im = (q) => (q.art === "schicht" ? q.von <= jetzt + ZL_TAG : q.x <= knick), naechste = s.filter((q) => q.von > jetzt).sort((a, b) => a.von - b.von)[0] || null, laufen = s.filter((q) => q.von <= jetzt).length;
   const tag = { schichten: s.filter(im).length, fristen: f.filter(im).length };
   let satz, dazu, ton;
   if (!gelesen) { satz = "Wochenplan nicht gelesen"; dazu = "Welche Schicht in Gefahr ist, ist nicht bekannt"; ton = "frage"; }
@@ -63,5 +63,7 @@ export function zeitleiste({ jetzt, gefahr = [], fristen = [], gelesen = true, f
   else if (rechnet) { satz = "Wird gerechnet …"; dazu = "Der Wochenplan ist gleich durchgerechnet"; ton = "frage"; }
   else { satz = "Keine Schicht in Gefahr"; ton = f.length || !fristenGelesen ? "gelb" : "gut"; dazu = !fristenGelesen ? "" : f.length ? `${menge(f.length, "Frist", "Fristen")} in 7 Tagen` : "Auch keine Frist in 7 Tagen"; }
   if (!fristenGelesen) dazu = [dazu, "Fristen nicht gelesen"].filter(Boolean).join(", ");
-  return { punkte, marken: zlMarken(jetzt, knick), schichten: s.length, fristen: f.length, tag, naechste, satz, dazu: gross(dazu), ton, alle };
+  /* Steht die Lage schon oben in einem Satz (Teil A), sagt die Leiste nicht dasselbe noch einmal, sondern wie es sich verteilt */
+  const nah = [tag.schichten ? menge(tag.schichten, "Schicht", "Schichten") : "", tag.fristen ? menge(tag.fristen, "Frist", "Fristen") : ""].filter(Boolean).join(", "), kurzform = gelesen && fristenGelesen && alle.length ? { satz: "Nächste 7 Tage", dazu: nah ? `${nah} in 24 Std.` : "In 24 Std. nichts" } : null;
+  return { punkte, marken: zlMarken(jetzt, knick), schichten: s.length, fristen: f.length, tag, naechste, satz, dazu: gross(dazu), ton, alle, kurz: kurzform };
 }
