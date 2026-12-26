@@ -18,6 +18,8 @@ const DOS = (() => { const an = (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSA
   /* Das eine Dossier (dossier.js, LOTS-VILLE ; Vertrag: src/lib/zwilling/dossier1225.js) oder null ; aus: die abgewählten Dinge, tage: die Tage, die noch gewählt sind (null: alle) */
   dossier: () => { try { return an && typeof DOSSIER !== 'undefined' && DOSSIER.jetzt ? DOSSIER.jetzt() || null : null; } catch (e) { return null; } },
   tage: () => { const d = DOS.dossier(), l = d && Array.isArray(d.dinge) ? d.dinge : []; if (!l.some(x => x.gewaehlt === false) || l.some(x => !x.tag)) return null; return new Set(l.filter(x => x.gewaehlt !== false).map(x => x.tag)); } }; })();
+/* Der Leitstand (ZWILLING-LEITSTAND-1226.md ; Schalter zwilling:leitstand_1226): Die App schickt ZUSATZ.leitstand1226 === true mit jeder Lesung. Ein Schalter für alle Teile ; <html> trägt dann die Klasse „leit“. Ohne ihn bleibt die Seite, wie sie war. */
+const LEIT = { an: (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.leitstand1226) === true }; if (LEIT.an) document.documentElement.classList.add('leit');
 /* Die Leiste sagt ein kurzes Wort (Chef, 25.12.2026, ULTRA-PREMIUM-1225.md) ; der ganze Name und sein Satz stehen im Feld beim Zeigen und beim langen Druck. Ohne Schalter bleibt der ganze Name. */
 const MOTW = i => MOTN[i][DOS.an ? 2 : 0];
 ['ziel', 'geht', 'folgen', 'plan', 'halt', 'kommt', 'kosten', 'gelernt', 'selbst'].forEach((id, i) => { const m = RE.m && RE.m[id]; if (m) { m.n = MOTW(i); m.macht = MOTN[i][1]; } });
