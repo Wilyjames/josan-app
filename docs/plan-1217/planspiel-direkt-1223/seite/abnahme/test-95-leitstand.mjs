@@ -2,7 +2,7 @@
 //   PS_NUR=390|1440 PS_DIREKT=<ordner> PS_APP_DATEN=<daten.json> node abnahme/test-95-leitstand.mjs        Daten: erfundene Musterwoche.
 import { direktDa, mitD3, probe } from './lib.mjs';
 if (!direktDa) { console.log('test-95-leitstand: nur mit PS_DIREKT'); process.exit(2); }
-mitD3.dossier1225 = true; mitD3.leitstand1226 = true;
+Object.assign(mitD3, { ruhe: true, dossier1225: true, team1225: true, leitstand1226: true }); /* wie in der App: die Schlüssel der Produktion, dazu der Leitstand */
 await probe('test-95-leitstand', null, async T => {
   const { js, pruefe, p } = T, ruhig = async () => { let v = null; for (let k = 0; k < 90; k++) { await p.waitForTimeout(200); const t = await js(() => (R.laeuft ? '…' : '') + document.querySelector('#tafelR').textContent); if (t === v && t[0] !== '…' && !/wird gerechnet|wird gesucht/.test(t) && k > 3) return; v = t; } };
   await js(() => { act('modus:0'); act('ueberblick'); }); await ruhig();

@@ -48,7 +48,7 @@ const LEITL = (() => {
     return KERN.lageSatz({ gelesen: !kern, teil: teilw, gefahr: g.map(schicht), wartet: kern ? [] : KLAR.wartet().map(schicht), eigene, betrieb: !['mi', 'sa'].includes(S.profil), naechster, jetzt: J() });
   }
   const TON = { rot: C.rot, gelb: C.gelb, gut: C.mint, frage: C.gelb }; let ALTW = '';
-  const satzT = () => { const q = satz(), zu = q.n || leitet() ? 'gefahr' : 'lsAlle'; return `<button class="wert ls-s" data-do="${zu}" data-ton="${q.ton}" title="Antippen zeigt, welche es sind"><b><i class="pkt" style="color:${TON[q.ton]}"></i>${q.kopf}</b><span>${q.folge.replace(/(, in \d[^,]*)$/, '<i class="ls-lang">$1</i><i class="ls-kurz">.</i>')}</span></button>`; };
+  const satzT = () => { const q = satz(), zu = q.n || leitet() ? 'gefahr' : 'lsAlle'; return `<button class="wert ls-s${S.ueb ? '' : ' imfall'}" data-do="${zu}" data-ton="${q.ton}" title="Antippen zeigt, welche es sind"><b><i class="pkt" style="color:${TON[q.ton]}"></i>${q.kopf}</b><span>${q.folge.replace(/(, in \d[^,]*)$/, '<i class="ls-lang">$1</i><i class="ls-kurz">.</i>')}</span></button>`; };
   const hier = () => an && S.modus === 0 && !S.live && !S.bezug && !baldAn() && S.profil !== 'lo';
   { const w0 = werte; werte = () => { const r = w0(); if (!hier()) return r; ALTW = $('werte').innerHTML; $('werte').innerHTML = geh(satzT()); zahlenPassen(); return r; }; }
   /* ---------- B · Jetzt entscheiden ---------- */
@@ -78,7 +78,7 @@ const LEITL = (() => {
   /* Am Telefon stehen alle drei Überschriften ohne Rollen da: Eine Karte ist offen, ein Tipp öffnet die andere ; ein Tipp auf die offene führt in den Fall. Am Schreibtisch sind alle drei offen */
   const EINE = matchMedia('(max-width:950px)');
   ACT.lsKarte = n => { const x = liste().jetzt[n]; if (!x) return; if (!EINE.matches || n === (S.lsk || 0)) return act('fallId:' + x.id); S.lsk = n; tafelR(); const b = document.querySelector(`#tafelR [data-do="lsKarte:${n}"]`); if (b) b.focus({ preventScroll: true }); };
-  Object.assign(ACT, { lsAlle: () => { zuF(); S.lsa = 1; S.ueb = 1; oben(); }, lsZurueck: () => { S.lsa = 0; oben(); }, lsHin: (n, v) => { S.lsa = 1; UEBER.oeffne(); tafelR(true); return UEBER.hin(v); }, lsGriff: (n, v, w, s) => { const f = FALL.find(q => q.id === s.slice(8)); return f && LAGE.oeffnen(f); },
+  Object.assign(ACT, { lsAlle: () => { zuF(); S.lsa = 1; S.ueb = 1; oben(); BLATT.setze('gross'); }, lsZurueck: () => { S.lsa = 0; oben(); BLATT.setze('halb'); }, lsHin: (n, v) => { S.lsa = 1; UEBER.oeffne(); tafelR(true); BLATT.setze('gross'); return UEBER.hin(v); }, lsGriff: (n, v, w, s) => { const f = FALL.find(q => q.id === s.slice(8)); return f && LAGE.oeffnen(f); },
     /* „Ersatz prüfen“: der Fall geht auf und darüber das Fenster „Das passiert nach deinem Ja“, mit allen Prüfungen. Zwei Tipps bis zum Ja */
     lsPruef: (n, v, w, s) => { act('fallId:' + s.slice(8)); return act('lsJa'); },
     lsWeg: n => { S.lsw = [S.fall, n]; tafelR(); }, lsJa: () => { const i = gewaehlt(); if (i < 0) return; S.opt = i; return act('nehmen'); } });
