@@ -156,3 +156,5 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 
 ## Ce qui n'est pas compté ici
 Ses simples questions, les ordres sur les fenêtres et les modèles, et ce qu'il a dit directement dans d'autres fenêtres : partie 14 du passé de chacune, surtout MAQUETTE, CSS-BUERO, A4 et A5.
+
+**Nouvelle demande du Chef, 26.12. 17:15 : ❌ « Wer ist da? »**, une feuille où l'Einsatzleiter dit chaque semaine qui est disponible, simple, et le Zwilling travaille avec elle. A4 mène, avec Z4, SMART-2, JUMEAU-2, A1, Z3. Détail : `AUFTRAG-VERFUEGBARKEIT-1226.md`.
