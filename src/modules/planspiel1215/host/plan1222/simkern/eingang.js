@@ -29,9 +29,9 @@ export function lnAusApp(lnState) {
 
 /**
  * L'EINGANG de cette minute. `stand` : à la place de appStand() (bancs, ou un état lu par l'écran).
- * wege, fahrten, huellen, ln, katalog (le catalogue des Abläufe) : ce que l'écran a lu en plus ; absents = non lus.
+ * wege, fahrten, huellen, ln, katalog (le catalogue des Abläufe), preise (optimum/preise.js, seulement avec le droit aux montants) : ce que l'écran a lu en plus ; absents = non lus.
  */
-export function eingangAusApp({ stand = undefined, jetzt = Date.now(), wege = null, fahrten = null, huellen = null, ln = null, katalog = null } = {}) {
+export function eingangAusApp({ stand = undefined, jetzt = Date.now(), wege = null, fahrten = null, huellen = null, ln = null, katalog = null, preise = null } = {}) {
   const s = stand === undefined ? appStand() : stand, minute = Math.floor(jetzt / 60000), heute = berlinTeile(minute).tag;
-  return { stand: s || null, heute, jetzt: minute, wege, gruppen: gruppenAusFahrten(fahrten, s, { heute }), huellen, ln, katalog };
+  return { stand: s || null, heute, jetzt: minute, wege, gruppen: gruppenAusFahrten(fahrten, s, { heute }), huellen, ln, katalog, ...(preise ? { preise } : {}) };
 }

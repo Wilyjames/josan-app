@@ -22,7 +22,7 @@ import { ueberlappt, istSegment, stundenText, tagVon, berlinTeile, isoWoche, ohn
 import { zuNah, TAG_HOECHSTENS } from "../../../../v2/personal/ruhe1225.js";
 import { besteK, verbinden, V, NULL_V, vergleich } from "./suche.js";
 import { stoerungLesen, stoerungAnwenden, optionAnwenden, faelltAus, liste, txt, gleich, netto, verlustBei, verlassen } from "./weltStoerung.js";
-import { KRITERIEN } from "./_vertrag.js";
+import { KRITERIEN } from "./_vertrag.js"; import { preisLeser } from "./preise.js";
 import { ohneFunktionFiltern } from "../simkern/ohneFunktion1225.js";
 
 export { optionAnwenden, stoerungAnwenden, KRITERIEN };
@@ -110,7 +110,7 @@ const wocheVonTag = (t) => { let k = WOCHEN.get(t); if (!k) { const w = isoWoche
 
 export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   const regeln = { ...REGELN, ...(opt.regeln || {}) };
-  const anzahl = Math.max(1, Math.trunc(Number(opt.anzahl)) || 3);
+  const gefragt = Math.max(1, Math.trunc(Number(opt.anzahl)) || 3), anzahl = Math.max(gefragt, Math.trunc(Number(opt.suchen)) || 0);   // `suchen` : combien d'options sont comparées entre elles avant de n'en rendre que `anzahl` (à égalité, la première peut changer)
   const jetzt = Number.isInteger(opt.jetzt) ? opt.jetzt : null;
   const grenze = Number.isFinite(opt.grenzeKnoten) ? opt.grenzeKnoten : GRENZE_KNOTEN;
   const S = stoerungLesen(stoerung);
@@ -572,10 +572,12 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     for (const x of nach.betten.unterkuenfte) if (x && n(welt.betten.unterkuenfte, x.id) > n(nach.betten.unterkuenfte, x.id)) geraeumt.add(x.id);
   }
   const kontext = { geraeumt, welt, nach, S, opt, regeln, ruhe, jetzt, einheiten, zellen, eVon, alle, planNach, bettBelegt, naechteVon, bettenGelesen, gruppen, scheinVon, ohneFahrer, kGrund, lastVon, woche, vorher, ungetan, gruppeWeg, frei, fzGelesen };
-  const rangliste = gleichstandOrdnen(nutzbar.map((l, i) => { const o = optionBauen(l, i + 1, kontext); return { o, v: l.v, m: massVon(o, opt.preis), i }; }));
+  const preis = opt.preis || preisLeser(opt.preise), gebaut = nutzbar.map((l, i) => { const o = optionBauen(l, i + 1, kontext); return { o, v: l.v, m: massVon(o, preis), i }; }), alleGeordnet = gleichstandOrdnen(gebaut), rangliste = alleGeordnet.slice(0, gefragt);
+  // le prix a-t-il choisi la première ? Qui n'a pas le droit aux montants calcule sans lui, et doit pouvoir le savoir (zwillingNacht)
+  const preisZaehlt = gebaut.some((x) => x.m.ct != null) && gleichstandOrdnen(gebaut.map((x) => ({ ...x, m: { ...x.m, ct: null } })))[0].i !== alleGeordnet[0].i;
   const optionen = rangliste.map((x, i) => Object.assign(x.o, { rang: i + 1, id: `option-${i + 1}` })), masse = rangliste.map((x) => x.m);
   // ce qui sépare chaque option des autres, pour l'écran : `gleich` = la première option aux mêmes critères et aux mêmes points à confirmer (entre elles, seul le prix peut encore changer l'ordre)
-  optionen.forEach((x, i) => { const { ct: _ct, ...m } = masse[i];
+  optionen.forEach((x, i) => { const { punkte, personen, fahrten } = masse[i], m = { punkte, personen, fahrten };   // sans le prix : il ne sort pas d'ici
     x.mass = { ...m, gleich: 1 + rangliste.findIndex((y) => !vergleich(y.v, rangliste[i].v) && y.m.punkte === m.punkte), gegen: Object.fromEntries(rangliste.flatMap((y, n) => { if (n === i) return []; const u = unterschied(rangliste[i].v, y.v); return [[n + 1, u ? u.text : gleichauf(masse[i], y.m, "").text.replace(/^Gleich viele Stunden wie , aber |^Gleichwertig mit $/, "")]]; })) }; });
   optionen.forEach((x, i) => { const n = i === 0 ? 1 : 0; x.warum = warum(x, optionen[n], rangliste[i].v, rangliste[n] && rangliste[n].v, i, masse); });
   kandidatenErklaeren(kandidatenAus, optionen, kontext);
@@ -589,7 +591,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     schreibt: false, kopie: true, vertrag: 1, vorher,
     betroffen: gefordert.map((u) => ({ engagementId: u.id, baustelle: u.e.baustelle || "", segment: { ...u.segment }, minuten: u.minuten, geschuetzt: u.gesch,
       ursachen: (ursachen.get(u.id) || []).map((code) => ({ code, text: TEXT[code] })), offen: u.offen.map((x) => ({ platz: x.platz, funktion: x.funktion })) })),
-    optionen, kandidaten: kandidatenAus, fahrzeuge: opt.kurz === true ? [] : fahrzeugeErklaeren(optionen, kontext, fahrzeugeFuer, teamGanz),
+    ...(preisZaehlt ? { preisZaehlt } : {}), optionen, kandidaten: kandidatenAus, fahrzeuge: opt.kurz === true ? [] : fahrzeugeErklaeren(optionen, kontext, fahrzeugeFuer, teamGanz),
     offen: gefordert.filter((u) => !gerettet.has(u.id)).map((u) => ({ engagementId: u.id, baustelle: u.e.baustelle || "", minuten: ungetan(u),
       gruende: offenGruende.get(u.id) || [u.fzBedarf && fzGelesen && !u.offen.length ? { code: "KEIN_FAHRZEUG", text: TEXT.KEIN_FAHRZEUG } : { code: "KNAPP", text: u.fzBedarf ? `${TEXT.KNAPP}, oder: ${TEXT.KEIN_FAHRZEUG}` : TEXT.KNAPP }] })),
     nichtGelesen, suche: { vollstaendig: r.vollstaendig, knoten: r.knoten, gruppen: gruppe.length },
@@ -758,7 +760,7 @@ function unterschied(a, b) {
 }
 const OFFEN = new WeakMap();   // une place d'une option → ce qui reste à confirmer pour cette personne (rien dans le résultat rendu)
 /**
- * À critères égaux (décision du 26.12.2026) : 1) moins de points à confirmer, 2) moins cher, si le prix est connu des deux côtés (`opt.preis(option)` → centimes ou null ;
+ * À critères égaux (décision du 26.12.2026) : 1) moins de points à confirmer, 2) moins cher, si le prix est connu des deux côtés (`opt.preise`, optimum/preise.js, ou `opt.preis(option)` → centimes ou null ;
  * un prix inconnu ne compare rien et ne vaut jamais 0), 3) moins de personnes, 4) moins de trajets. L'ordre des critères (KRITERIEN) passe toujours avant.
  */
 const massVon = (o, preis) => {
