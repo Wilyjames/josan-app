@@ -13,7 +13,7 @@ import { nachtKarte } from "../../../wilyPlattform1224/daten/smartKarten.js";
 const SI = { id: "dt-si", name: "Sipo", kategorie: "schein", voraussetzungFuerFunktionen: ["100 SI"] }, MED = { id: "dt-med", name: "Eignung", kategorie: "medizinisch", voraussetzungFuerFunktionen: ["200 HELFER"] };
 const doc = { id: "d1", mitarbeiterId: "m1", typId: "dt-si", ablaufAm: "2026-01-01", createdAt: "2025-01-01" }, sd = { mitarbeiter: [{ id: "m1", name: "Ida Beispiel" }] };
 const woche = (monday) => ({ tag: `KW ${monday}`, monday, blocks: [] }), stand = (typen, maDokumente = null, weeks = [woche("2026-12-21")]) => ({ weeks, sd, dokumentTypen: typen, maDokumente });
-const lesen = async () => ({ maDokumente: [doc] }), jetzt = Date.parse("2026-12-26T08:00:00Z"), SATZ = "Medizinische Nachweise sind nicht geprüft. Es können mehr Stunden offen sein.";
+const lesen = async () => ({ maDokumente: [doc] }), jetzt = Date.parse("2026-12-26T08:00:00Z"), SATZ = "Medizinische Nachweise sind hier nicht geprüft. Es können mehr Stunden offen sein.";
 const med = (x = {}) => ({ medizinVerdeckt: () => true, medizinGesperrt: () => false, medizinFenster: () => ({ von: "2026-11-01", bis: "2027-02-25" }), medizinVorfragen: async () => true, medizinAntworten: () => [["m1|2026-12-27", { planbar: false, gruende: [] }]], serverTyp, ...x });
 beforeEach(() => planUngeprueftSetzen(true));
 afterEach(() => { planUngeprueftSetzen(null); medizinRichterSetzen(null); medizinZuruecksetzen(); });

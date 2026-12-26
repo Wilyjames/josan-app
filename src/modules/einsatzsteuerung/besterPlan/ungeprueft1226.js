@@ -11,7 +11,7 @@ export function ohneNachweise(V) {
   if (!planUngeprueftAn() || !V || V.gelesen !== true) return "";
   const fehlt = liste(V.nichtGelesen);
   return fehlt.some((q) => NACHWEIS_QUELLEN.includes(q)) ? "Ohne Nachweise gerechnet. Es können mehr Stunden offen sein."
-    : fehlt.includes(MEDIZIN_QUELLE) ? "Medizinische Nachweise sind nicht geprüft. Es können mehr Stunden offen sein." : "";
+    : fehlt.includes(MEDIZIN_QUELLE) ? "Medizinische Nachweise sind hier nicht geprüft. Es können mehr Stunden offen sein." : "";
 }
 /** Dieselbe Liste ohne die Quelle, die der Satz schon nennt (Schlüssel aus : unverändert). */
 export const ohneMedizin = (l) => (planUngeprueftAn() ? liste(l).filter((q) => q !== MEDIZIN_QUELLE) : liste(l));
