@@ -9,18 +9,18 @@
 //
 //  Clé josan:zwilling_eins_1223 ; éteinte, rien d'ici n'est appelé.
 // ============================================================
-import { wasLiegtBei } from "../zwillingNeu/kern/liste.js"; import { zahlenVon } from "../zwillingNeu/kern/bestand.js";
-import { teileAusApp } from "../zwillingNeu/kern/teile.js";
+import { wasLiegtBei, zielVon } from "../zwillingNeu/kern/liste.js"; import { zahlenVon } from "../zwillingNeu/kern/bestand.js";
+import { teileAusApp } from "../zwillingNeu/kern/teile.js"; import { wortVon } from "../zwillingNeu/kern/worte.js"; import { ansichtenVon } from "../../lib/roles.js";
 import { gruppeVon } from "../zwillingNeu/kern/info.js"; import { woText } from "../zwillingNeu/kern/gruppe.js";
 import { berlinJetzt } from "../zwillingNeu/kern/zeit.js";
 import { GRUPPEN } from "../gemeinsam/info/info.js";
 import { zustandStand } from "../zwillingZustand/zustand.js";
 import { orteZahl, wocheMitTag } from "../../lib/smart/startTag.js";
-import { DIMENSION, DIMENSIONEN, dimensionVonRegel } from "../../lib/smart/dimensionen.js";
+import { DIMENSION, DIMENSIONEN, dimensionVonRegel, dimensionZiel } from "../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND, BEIFAHRER_MAX, fremderSatz, gleicheZusammen } from "../../lib/smart/beifahrer.js";
 import { erfahrungSaetze, lehreOrte } from "../../lib/smart/erfahrungSaetze.js"; import { tagWort } from "../zwillingNeu/kern/zeit.js";
 import { HORIZONT, horizontVon } from "../../lib/smart/lage.js";
-import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
+import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js"; import { schalterAn } from "../../lib/schalterKarte.js"; import { VORWARNUNG } from "../zwillingNeu/kern/worte.js";
 
 export const lageNeuAn = () => zwillingEinsAn();
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -43,9 +43,26 @@ export function lnZielVon(ziel, e, weeks) {
   return { view: "ln", unteransicht: ziel.unteransicht, ...(w ? { weekTag: w.tag } : {}) };
 }
 
+/**
+ *  RADAR (Z4, 26.12.2026, Schlüssel smart:radar_1226) — « was ein Prüfer morgen finden würde ». Bisher nur Abweichungen und Dokumente ; ein Arbeitsunfall ohne Entscheidung über die
+ *  Unfallanzeige (§ 193 SGB VII), ein gemeldetes Sicherheitsrisiko, eine fehlende Einweisung und eine nicht fertige Kontrolle standen nur in « Deine ganze Liste ».
+ *  Was schon abgelaufen ist, « fehlt » nicht erst « in den nächsten Tagen » : es ist ein Befund. Ein Vorlauf (« Frist morgen ») gehört zu seiner Sache.
+ */
+export const RADAR_NEU = "smart:radar_1226";
+export const radarNeuAn = () => { try { return schalterAn(RADAR_NEU) === true; } catch { return false; } };
+const PRUEFUNG = new Set(["bg_anzeige_frist", "arbeitsunfall", "sicherheitsrisiko", "einweisung_fehlt", "kontrolle_offen", "nk_massnahme_fehlt"]), ABGELAUFEN = new Set(["nachweis_laeuft_ab", "nachweis_ablauf", "fahrzeug_tuev_laeuft_ab", "fuehrerschein_laeuft_ab"]);
+function fuerPruefung(e) {
+  const r = e.regel === VORWARNUNG && e.vor ? s(e.vor).replace(/^kompass:/, "").split(":")[0] : s(e.regel);
+  return PRUEFUNG.has(r) || (ABGELAUFEN.has(r) && e.zustand === "ab") || dimensionVonRegel(r).id === DIMENSION.RADAR;
+}
+/** Die Worte des Radars, die gerade nicht gelesen sind : sein Kopf sagt es, statt still weniger zu zeigen. */
+const RADAR_WORTE = new Set([...PRUEFUNG, "nk_bewertung_offen", "nk_frist_ueberschritten", "nk_wirksamkeit_offen", "dokument_auffaelligkeit"].flatMap((r) => [r, wortVon(r).thema]).filter(Boolean));
+export const radarFehlt = (liste) => [...new Set(L(liste && liste.nichtGelesen).filter((x) => RADAR_WORTE.has(s(x))))];
+
 /** La dimension d'une chose : ce que la règle dit ; un cas que seul le Planspiel calcule est du Zwilling. */
-export function dimensionVon(e) {
+export function dimensionVon(e, radarNeu = radarNeuAn()) {
   if (e.art === "ablauf") return DIMENSION.KETTE;
+  if (radarNeu && fuerPruefung(e)) return DIMENSION.RADAR;
   const d = dimensionVonRegel(e.regel);
   return e.art === "fall" && d.id === DIMENSION.KOMPASS ? DIMENSION.ZWILLING : d.id;
 }
@@ -91,12 +108,38 @@ export function lageSatz(gruppen, tag = null) {
   return aus.join(" ");
 }
 
-/** Heute, diese Woche, dieser Monat : chaque chose une fois, dans l'ordre de la liste ; sans date, à part. */
+/**
+ *  CSS-BUERO, 26.12 : LES CHOSES (« Sachen »), une par ligne du Kompass, comme la phrase du haut les compte (« Bei dir liegen 34 Sachen »).
+ *  Avant, les blocs d'en bas comptaient chaque fait : 107 sous 34, et quatre fois la même ligne. Rend [{ id, eintraege, n, dazu }] :
+ *  `n` = lignes du Kompass qu'elle porte ; `dazu` = le Kompass ne la connaît pas (Aufgabe, cas calculé) ; `danach` = seulement pour plus tard. Sans file du Kompass : chaque entrée est une chose.
+ */
+export function sachenVon(liste) {
+  const jetzt = L(liste.eintraege), spaeter = new Set(L(liste.danach)), alle = [...jetzt, ...spaeter], zeilen = L(liste.zeilen).filter((z) => L(z).length), jeFall = new Map(), m = new Map();
+  zeilen.forEach((z, i) => z.forEach((f) => jeFall.set(s(f).toLowerCase(), i)));
+  const kopf = zeilen.map((_, i) => i), wurzel = (i) => { while (kopf[i] !== i) i = kopf[i]; return i; };
+  const ihre = alle.map((e) => [...new Set([e.id, ...L(e.ids)].map((x) => jeFall.get(s(x).toLowerCase())).filter((x) => x !== undefined))]);
+  for (const z of ihre) for (const i of z.slice(1)) kopf[wurzel(i)] = wurzel(z[0]);   // une carte qui réunit quatre lignes : une seule chose, comptée quatre
+  alle.forEach((e, i) => { const w = ihre[i].length ? wurzel(ihre[i][0]) : null, k = w === null ? e.id : `z${w}`, x = m.get(k); if (x) { x.eintraege.push(e); if (!spaeter.has(e)) x.danach = false; } else m.set(k, { id: e.id, eintraege: [e], n: w === null ? 1 : zeilen.filter((_, j) => wurzel(j) === w).length, dazu: w === null && !!L(liste.zeilen).length, danach: spaeter.has(e) }); });
+  return [...m.values()];
+}
+const summe = (l) => l.reduce((n, x) => n + x.n, 0);
+/** La même ligne, mot pour mot, une seule fois : ses faits s'ouvrent dessous, son nombre reste entier (A6, 26.12). */
+export function gleicheEinmal(sachen) {
+  const m = new Map();
+  for (const x of sachen) { const e = x.eintraege[0], k = x.eintraege.length > 1 || e.art === "lehre" ? x : [e.regel, e.was, e.person, e.wo, e.wann].join("\u0000"), y = m.get(k); m.set(k, y ? { ...y, eintraege: [...y.eintraege, e], n: y.n + x.n, dazu: y.dazu && x.dazu, danach: y.danach && x.danach } : x); }
+  return [...m.values()];
+}
+/** Heute, diese Woche, dieser Monat : chaque chose une fois, à son premier jour, dans l'ordre de la liste ; sans date, à part. */
 export function horizonteVon(liste, jetzt) {
-  const aus = { [HORIZONT.HEUTE]: [], [HORIZONT.WOCHE]: [], [HORIZONT.MONAT]: [], [HORIZONT.SPAETER]: [], [HORIZONT.OHNE]: [] };
-  for (const e of [...L(liste.eintraege), ...L(liste.danach)]) aus[horizontVon({ tag: e.tag }, new Date(jetzt).toISOString())].push(e);
+  const aus = { [HORIZONT.HEUTE]: [], [HORIZONT.WOCHE]: [], [HORIZONT.MONAT]: [], [HORIZONT.SPAETER]: [], [HORIZONT.OHNE]: [] }, um = new Date(jetzt).toISOString();
+  for (const x of sachenVon(liste)) aus[horizontVon({ tag: x.eintraege.map((e) => s(e.tag)).filter(Boolean).sort()[0] || null }, um)].push(x);
+  for (const h of Object.keys(aus)) aus[h] = gleicheEinmal(aus[h]);
   return aus;
 }
+/** Le nombre d'une liste de choses, compté comme la phrase du haut. */
+export const sachenZahl = (sachen) => summe(L(sachen));
+/** Die Fälle in diesen Sachen (« 7 × … », « Fehlende Rechnungen: 73 ») ; eine Vorwarnung zur selben Sache zählt nicht doppelt. */
+export const faelleIn = (l) => L(l).reduce((n, x) => n + x.eintraege.reduce((m, e) => m + ((Number(e.anzahl) || 1) - (e.vorab || 0)), 0), 0);
 
 /** S5, 24.12 : un titre replié dit ce qu'il contient (« Zwilling 3 », « Kette 2 » ne disaient rien au téléphone). La phrase dessous reste. */
 export const DIMENSION_TITEL = Object.freeze({ zwilling: "Berechnete Fälle", vorschau: "Fehlt in den nächsten Tagen", assistent: "Deine offenen Aufträge an Wily", erfahrung: "Aus früheren Fehlern", kompass: "Deine ganze Liste", kette: "Laufende Abläufe", radar: "Für die nächste Prüfung" });
@@ -107,23 +150,33 @@ export function lehrenZeilen(lektionen, profil = "") {
   const l = L(lektionen).filter((x) => x && x.stand === "treffen" && s(x.text));
   return [...l.filter(mein), ...l.filter((x) => !mein(x))].map((x) => ({ id: `lehre:${x.id}`, art: "lehre", was: x.text, roh: true, wo: lehreOrte(x), wann: x.tag ? tagWort(x.tag) : null, schwere: "info", ids: [], anzahl: 1, ziel: x.ziel || { view: null }, geste: "Zur Lehre" }));
 }
+/** 26.12 : sous « Fehlt in den nächsten Tagen » se trouve aussi ce qui est déjà périmé ; une seconde phrase le dit (sous smart:radar_1226 il est au Radar : elle se tait). */
+const DIMENSION_SATZ = Object.freeze({ vorschau: "Auch was schon abgelaufen ist, steht hier." });
 /**
  *  LES SEPT DIMENSIONS, chacune avec son compte : tiré de la même liste, jamais d'un second calcul.
- *  `zahl` null = nicht gelesen. Le Kompass porte le compte de toute la liste.
+ *  `zahl` null = nicht gelesen. Le Kompass porte le nombre de la phrase du haut (`offen`, kern/bestand.js) ; `dazu` = ce que ce nombre ne compte pas, dit à part.
  */
-export function dimensionenVon(liste, { auftraege, lektionen } = {}) {
-  const alle = [...L(liste.eintraege), ...L(liste.danach)], ohne = (w) => L(liste.nichtGelesen).some((x) => s(x) === w);
-  const je = (id) => alle.filter((e) => dimensionVon(e) === id);
+export function dimensionenVon(liste, { auftraege, lektionen, offen = null, vorschau = null } = {}) {
+  const alle = sachenVon(liste), ohne = (w) => L(liste.nichtGelesen).some((x) => s(x) === w);
+  const nur = (f) => alle.map((x) => ({ ...x, eintraege: x.eintraege.filter(f) })).filter((x) => x.eintraege.length).map((x) => ({ ...x, id: x.eintraege[0].id }));
+  const je = (id) => nur((e) => dimensionVon(e) === id), faelle = nur((e) => e.art === "fall"), kette = je(DIMENSION.KETTE), vor = vorschau || je(DIMENSION.VORSCHAU), radar = je(DIMENSION.RADAR);
+  const auf = Array.isArray(auftraege) ? auftraege.filter((a) => a && s(a.stand) === "offen") : null, lehren = Array.isArray(lektionen) ? lehrenZeilen(lektionen, liste.profil).map((e) => ({ id: e.id, eintraege: [e], n: 1, dazu: false, danach: false })) : null;
+  const eigen = alle.filter((x) => !x.dazu && !x.danach);
+  // A6 26.12 : une règle que personne n'a lue n'est pas un 0. Ce qui manque se nomme, avec le geste qui le fait lire.
+  const ungelesen = (id) => L(liste.themenOffen).filter((t) => t && !L(liste.laedt).includes(t.thema) && dimensionVon(t) === id).map((t) => ({ regel: t.regel, thema: t.thema, geste: wortVon(t.regel).geste, ziel: zielVon({ regel: t.regel }, liste.profil) }));
+  const zahlVon = (id, l) => (!liste.gelesen || (!l.length && ungelesen(id).length) ? null : l.length);
   const zahl = {
-    [DIMENSION.KOMPASS]: [liste.gelesen ? alle.length : null, alle],
-    [DIMENSION.VORSCHAU]: [liste.gelesen ? je(DIMENSION.VORSCHAU).length : null, je(DIMENSION.VORSCHAU)],
-    [DIMENSION.RADAR]: [liste.gelesen ? je(DIMENSION.RADAR).length : null, je(DIMENSION.RADAR)],
-    [DIMENSION.KETTE]: [ohne("Laufende Abläufe") && !je(DIMENSION.KETTE).length ? null : je(DIMENSION.KETTE).length, je(DIMENSION.KETTE)],
-    [DIMENSION.ZWILLING]: [ohne("Berechnete Fälle der Woche") ? null : alle.filter((e) => e.art === "fall").length, alle.filter((e) => e.art === "fall")],
-    [DIMENSION.ASSISTENT]: [Array.isArray(auftraege) ? auftraege.filter((a) => a && s(a.stand) === "offen").length : null, []],
-    [DIMENSION.ERFAHRUNG]: [Array.isArray(lektionen) ? lehrenZeilen(lektionen).length : null, lehrenZeilen(lektionen, liste.profil)],
+    [DIMENSION.KOMPASS]: [liste.gelesen ? offen ?? zahlenVon(liste).offen : null, alle],
+    [DIMENSION.VORSCHAU]: [zahlVon(DIMENSION.VORSCHAU, vor), vor],
+    [DIMENSION.RADAR]: [zahlVon(DIMENSION.RADAR, radar), radar],
+    [DIMENSION.KETTE]: [ohne("Laufende Abläufe") && !kette.length ? null : kette.length, kette],
+    [DIMENSION.ZWILLING]: [ohne("Berechnete Fälle der Woche") ? null : faelle.length, faelle],
+    [DIMENSION.ASSISTENT]: [auf ? auf.length : null, []],   // seine Zeilen stehen in `auftraege` : kein Fall der Liste, sondern ein Entwurf, der auf das Ja wartet (SMART-1)
+    [DIMENSION.ERFAHRUNG]: [lehren ? lehren.length : null, lehren || []],
   };
-  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, satz: d.satz, zahl: zahl[d.id][0], eintraege: zahl[d.id][1] }));
+  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, name: d.wort, ic: d.ic, satz: d.satz, zusatz: (d.id === DIMENSION.VORSCHAU && (vorschau || radarNeuAn()) ? null : DIMENSION_SATZ[d.id]) || null, zahl: zahl[d.id][0], sachen: gleicheEinmal(zahl[d.id][1]), eintraege: zahl[d.id][1].flatMap((x) => x.eintraege),
+    dazu: d.id === DIMENSION.KOMPASS ? alle.length - eigen.length : 0, auftraege: d.id === DIMENSION.ASSISTENT ? auf || [] : [],
+    ungelesen: d.id === DIMENSION.KOMPASS ? [] : ungelesen(d.id), schirm: d.id === DIMENSION.KOMPASS || d.id === DIMENSION.ASSISTENT ? null : dimensionZiel(d.id, ansichtenVon(liste.profil)) }));
 }
 
 const SCHWERE = (e) => (e.schwere === "rot" || e.dringend ? "rot" : e.schwere || "info");

@@ -29,9 +29,11 @@ export const TABELLEN_ZIELE = Object.freeze([
   [/^verfuegbarkeit_woche/, [["verfuegbarkeit-woche"]]],   // A4 26.12 : « Wer ist da? »
   [/^standardwerte$|^betriebswerte_verlauf$/, [["fuhrpark"]]],
   [/^bautagebuch_eintraege$|^projekt_dokumentation$/, [["projekte"]]],
-  [/^psa_ausgaben$|^arbeitsunfaelle$/, [["verwaltung"]]],
+  [/^psa_ausgaben$/, [["verwaltung"]]],
+  [/^arbeitsunfaelle$/, [["verwaltung"], ["n3", "verbandbuch"]]],   // RADAR 26.12 : la règle « Unfallanzeige » lit le Verbandbuch sous sa propre clé (hooks/useC2Quellen.js)
   [/^ln_mail_/, [["ln"], ["admin-morgen"]]],
   [/^leistungsnachweise$|^ln_/, [["ln"]]],
+  [/^audit_probe_ablage$/, [["smart", "audit-probe-lage"]]],   // 20261226011400 : le Compliance-Radar
   [/^papierkorb$/, [["papierkorb"], ["fahrgemeinschaft", "papierkorb"], ["sonstige_antraege", "papierkorb"]]],
   [/^fahrzeug/, [["fuhrpark"], ["kraftstoff"]]],
   [/^rechte_je_konto$|^v2_baustelle_sicht_1220$|^sicherungen$|^divergenz_marken$/, [["admin-morgen"]]],

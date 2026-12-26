@@ -19,7 +19,7 @@
 const txt = (v) => String(v == null ? "" : v).trim();
 
 /** Le jour du mois à partir duquel la clôture se regarde. */
-export const LOHN_ABSCHLUSS_AB_TAG = 25;
+import { LOHN_ABSCHLUSS_AB_TAG } from "./abschlussTag.js"; export { LOHN_ABSCHLUSS_AB_TAG };
 
 /**
  *  @param monat       « JJJJ-MM », le mois en cours

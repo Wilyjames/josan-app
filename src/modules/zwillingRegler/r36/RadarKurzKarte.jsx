@@ -5,7 +5,7 @@
 //  rend pas (interrupteur du Radar éteint, réseau) se dit « nicht gemessen », jamais 0 %.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { radarKurz } from "./gedaechtnis.js";
+import { radarKurz } from "./gedaechtnis.js"; import { tagWort } from "../../../lib/smart/verbundenEins.js";
 import { Z36_CSS } from "./stil.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import { RadarPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
 
@@ -26,10 +26,10 @@ export default function RadarKurzKarte({ r = undefined, recht = false, onGehZu =
       </div>
       {k.schwaechste ? (
         <div className="z36-zeile">
-          <span className="z36-satz">{tt("Schwächste Baustelle")}: <b>{k.schwaechste.name}</b>{k.schwaechste.score != null ? ` · ${k.schwaechste.score} %` : ""}</span>
+          <span className="z36-satz">{tt("Schwächste Baustelle")}: <b>{k.schwaechste.name}</b>{k.schwaechste.score != null ? ` · ${k.schwaechste.score} %` : ""}{k.schwaechste.am ? ` · ${tt("geprüft am")} ${tagWort(k.schwaechste.am, tt)}` : ""}</span>
           {typeof onGehZu === "function" ? (
             <button type="button" className="z36-btn" data-anker="lage.radar-kurz.oeffnen"
-              onClick={() => onGehZu({ view: "projekte", anker: null })}>{tt("Öffnen")}</button>
+              onClick={() => onGehZu({ view: "projekte", anker: null, ...(k.schwaechste.akteVon ? { akteVon: k.schwaechste.akteVon } : {}) })}>{tt("Öffnen")}</button>
           ) : null}
         </div>
       ) : k.stand === "ungemessen" ? <p className="z36-fuss">{tt("Der Radar hat nicht geantwortet — nichts wird angenommen.")}</p> : null}
