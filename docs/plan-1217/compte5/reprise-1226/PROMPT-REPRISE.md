@@ -63,7 +63,7 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 
 ### 5 a. Deux fautes en ligne, à réparer en premier
 1. **Accident pas reconnu (A4, sécurité)** : « … ist mit dem Finger im Türschloss eingeklemmt » n'est plus lu comme accident dans les trains 65 et 66 (règle trop large dans `notfallHarmlos1225.js`). Réparé dans A4 6fd15144838. Si le lot entier d'A4 n'est pas vert, en sortir cette réparation seule.
-2. **Rappel TÜV (MA-TELEFON)** : « Erinnere mich in 3 Tagen um 8 an den TÜV » ouvre « Einstellung ändern » au bureau. Voir son passé.
+2. **Rappel TÜV (MA-TELEFON)** : « Erinnere mich in 3 Tagen um 8 an den TÜV » ouvre « Einstellung ändern » au bureau. Réparé dans 0105f8f8b42 (`c4/ma-telefon-rouges-1226`), dernier contrôle à faire.
 
 ### 5 b. Verts ou presque, à poser d'abord (train 67)
 | Fenêtre | sha complet, branche | Ce que la personne voit | Clé, migration | Ce qui manque |
@@ -82,6 +82,7 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | A4 | 6fd15144838b52393146bf61f1c42a8124fdb87a `c4/a4-zug66-1226` | trois classes neuves (Angebot, Diagramm, Gerät abmelden), accident | — | deux tiers de la série ; suite 2396425d6dd `c4/a4-halb-1226` |
 | S5 | 5e1e887674ebfa7869ae2f83193d7390c8179114 `c4/s5-zug65` | 117 fausses cartes connues → 18 | — | grande suite, 10 060 phrases |
 | LOTS-RESTES | 290d35dc3c11de7b8de4fdc622537d5ab27151b8 `c4/restes-65-1226` | registres de lecture propres, réunit MA-3 | — | grande série et construction sur ce sha |
+| **MA-TELEFON, faute en ligne** | 0105f8f8b4228cfbd121197eaab029db3e4091da `c4/ma-telefon-rouges-1226` | le rappel « in 3 Tagen um 8 an den TÜV » redevient un rappel ; article Winterjacke | — | dernière série coupée, construction ; conflits avec le 67 : `LIENS-PLAN.json`, `personalMehr1224.js` (son passé, partie 4) |
 | SMART-2 | 453e4b6eadbff5cfd01b274fc45558bf30ae4b4b `c4/zwilling-smart-2-1224` | lot 79 : dans Team, toucher « Uhrzeit » couvrait tout l'écran, réparé ; nombres justes dans Smart | — | grande série non rejouée ; se réunit avec LOTS-VILLE 6323843515f sans conflit, 4 conflits contre le 66 seul (passé, partie 7) |
 | CSS-BUERO | ac89f571e5205280e1506f469a1b5dbe75410320 `c4/buero-lage7-1226` | Lage : les sept dimensions comptent pareil partout | — | **conflit avec SMART-1 47f8d2eb0d4 et FONCTIONS-1 c6319528838** (`LageNeu.jsx`, `lageListe.js`) : réunir à la main, règle dans son passé partie 3 ; suite entière non jouée |
 | **K7, urgent** | 7f800341b4274ea636960888e2f3380f30ffdd63 `c4/k7-kvdatei-leser-1226` | les fichiers des migrations 20261226010200 et 010300, **déjà posées en production** mais absentes du code | déjà posées, ne pas les rejouer | rejouer ses deux bancs PGlite, réunir |
@@ -126,7 +127,7 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | 1 | **LOTS-VILLE** | réunit la ville (page et app), un seul sha | finir les essais de 6323843515, donner le « vert » |
 | 1 | **S5** | réunit Wily, une seule voie de choix dans `unterwegs.js` | aider au 67, puis étape A de son plan |
 | 1 | **Z0** | juge de Wily, le lecteur avant la règle | juger lehrerE et l'élève, seuil |
-| 1 | **MA-TELEFON** | app du Mitarbeiter, téléphone, migrations de l'app | la faute TÜV |
+| 1 | **MA-TELEFON** | app du Mitarbeiter, téléphone, migrations de l'app | contrôler et donner 0105f8f8b42 (rappel TÜV), puis les alertes envoyées à personne |
 | 1 | **LOTS-RESTES** | registres, lots oubliés, rouges anciens | registres sur le 67, motor-id-1217 (011200) |
 | 1 | **JUMEAU-3** | Leitstand A, B, E | un seul drapeau avec SMART-3 |
 | 1 | **SMART-3** | Leitstand C, G ; nuit du serveur | idem ; deuxième partie des données lente |
@@ -138,7 +139,7 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | 1 | **SMART-1** | dimension Assistent | passe large sur 47f8d2eb0d4 |
 | 1 | **SMART-4** | Ziel, plans, nachweise | cff7a170feb à la place de 056b9262312 dans le 67, puis la preuve des Nachweise à l'écran |
 | 2 | **K7** | dimension Vorschau ; fichiers, base, place | vacuum de ce soir, puis Vorschau |
-| 2 | **A6** | dimension Kompass ; Urlaub, Lohn | essais de 532c0d7a46c, puis Nachträge et le Los en double |
+| 2 | **A6** | dimension Kompass ; Urlaub, Lohn | le Kompass pour tous les profils (ordre du 26.12. 11:20, pas commencé), puis 532c0d7a46c |
 | 2 | **Z4** | dimension Radar ; temps réel | finir `c4/z4-halb-1226` |
 | 2 | **FONCTIONS-1** | dimension Erfahrung ; serveur Lohn et mails | contrôle en ligne après la pose |
 | 2 | **FONCTIONS-2** | voix et micro | la preuve du micro avec le VRAI serveur, au TEST (ordre du 26.12. 11:09, pas fait) |
@@ -179,6 +180,7 @@ Les heures et les gestes : D/`passe/COORD.md`, partie 10, et D/`passe/K7.md`, pa
 ## 9. Les questions
 **Chez le Chef** (ne pas en faire une liste, une phrase quand l'une bloque) : garder ou effacer les anciennes sauvegardes (648 Mo ; posée par K7) ; taux par kilomètre d'un vrai Fahrgeld, avec le salaire ou à part (A4) ; un Nachtrag qui attend chez le client doit-il apparaître chez la Geschäftsführung (A6) ; durée de conservation par catégorie (FONCTIONS-2) ; offre payante Cloudflare. Le reste : D/`passe/COORD.md`, partie 9.
 **À vérifier** : K7 lit `kraftstoff:alarm_server` « an » en production, la dernière note de COORD la disait éteinte (regarder avec `ks-schaetz-waechter`). Le micro n'est pas prouvé avec le vrai serveur : ne pas dire qu'il est réglé.
+**Pour toi** : MA-TELEFON demande si les alertes « Unbeantwortet » de la Schicht, du Tankbeleg et du Leistungsnachweis vont à l'Einsatzleitung ; aujourd'hui elles n'arrivent chez personne. Il recommande oui ; pas encore répondu.
 **Entre fenêtres** : partie 9 de chaque passé.
 
 ## 10. Preuve de lecture
