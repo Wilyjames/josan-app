@@ -97,3 +97,13 @@ Les lots encore chez leur fenêtre (A1, A4, A6, MA-3, SMART-3, K7, Z4, CSS-BUERO
 
 **Ne pas poser S5 6c86c109ddb** (aussi dans 1514f2d5a5d, tête du 69) : `app_state_lesbar('state:antraege')` répond non à l'Einsatzleitung, qui lit par les tables. Plan sans congés possible si la lecture tombe. **Réglé par 06859cbe72f**, joué par la vraie porte de lecture (recht-echte-tuer-1226.test.js, 8 verts). 6c86c109ddb seul reste interdit.
 Clé neuve du 67f : `komm:baustellen_wochen_1226`, éteinte.
+
+## 69 final (état du 26.12., 20:25) : un seul train remplace le 67f et le 69
+Tête : c4/zug69-final-1226 @ c2156bdbf8c = Lage + correctif d2cc0b0f01f (avec S1 2bc8b43c5c3), « Wer ist da? » d'A4 5f648ff8f05, 69 de S5 0a8737828d4, 67f db91eaca578, S5 2cd3b9b4088. **Pas encore à poser.**
+- Registres et construction de cette tête en cours. Série (listes : `outils/LOTS-RESTES/serie69final/`) : n.1 et r.1 ici, n.2 MA-1, n.3 MA-TELEFON, r.2 Z2, r.3 FONCTIONS-2. Ici : 750 fichiers joués, un rouge, réparé (garde des chats).
+- App construite, jouée par S5 sur b972f2a2bf1 : congés 0 sur 8, trois plans et Nachweise bons. Avec plan:verfuegbarkeit_woche_1226 allumée : pas encore joué.
+- À redéployer : zwilling-nacht, zwilling-ersatz. Pas nécessaire : lohnkosten-rechnen, ks-schaetz-waechter (calcul identique).
+- 67g : c4/zug67g-1226 @ 75e8f9ea827 (SMART-1 2d7891e5f64 ; S1 déjà dans le 69) ; manque A6, à porter sur le 69 final.
+
+**Piège, documentation D1 et D5 :** ne pas lancer `d1-zusammenfuehren.mjs` après `nachtragen.mjs` : il efface les ajouts faits à la main dans D1.json (arrivé dans le 67e, réparé dans le 69 final). `d1-md.mjs` seul suffit. Une entrée neuve de D5 va dans `d5bis/D5-erzeugt.json`, sinon `register-vor-zug.mjs` l'efface.
+**Piège, mémoire :** registres ou construction à côté d'une série : trois programmes tués ce soir. Les jouer l'un après l'autre.
