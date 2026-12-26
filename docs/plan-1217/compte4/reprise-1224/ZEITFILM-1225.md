@@ -144,3 +144,9 @@ Un seul passage par ligne, pas encore trois. Machine calme.
 - « Avant » a été mesuré avec des appuis (maisons, fenêtres, moteurs) et de nouvelles données. JUMEAU-1 mesure les gestes et les figures à part, sur le même sha : la ligne « après » avec gestes n'est pas encore là, les deux colonnes ne se comparent donc pas tout à fait.
 - Avec gestes, dernier passage de LOTS-VILLE sur une étape d'avant (sans hat.js actif) : Jetzt 54,0/s (figures 57,3 ; plus long 425 ms), Wiedergabe 54,8/s (figures 59,3 ; 305 ms).
 - La clé reste éteinte jusqu'à la mesure avec gestes.
+
+### Avec gestes, 26.12., 10:21 (JUMEAU-1, même page ; 390, processeur ÷ 4, 54 vrais appuis en « Jetzt »)
+- Figures : 60 images/s. Plus long écart 36 à 39 ms sans geste, 75 à 101 ms avec gestes : but tenu.
+- Page, appuis au-dessus de 200 ms : Ebenen ouvrir 332, fermer 327, maison Fuhrpark 293, un moteur 253 à 282, passer à Simulation 278, Legende 270, retour à Jetzt 246, sortir 223, maison Kraftstoff 201. But pas encore tenu.
+- Cause commune : la page mesure les tailles avant que le navigateur ait dessiné (126 à 211 ms de mise en page forcée). JUMEAU-1 corrige dans c2-malen.js, b2-werte.js et c1-haus.js.
+- La clé reste éteinte.
