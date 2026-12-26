@@ -197,3 +197,11 @@ Contrôles : 764 fichiers d'essais, 8542 essais verts, 0 rouge (sha d181c3b5163)
 Si un train réunit les commits : garder « Lohnabzüge » dans son propre commit, une garde de la paie lit les commits un par un.
 
 Images avant / après : `prets/buero-runde-1226/`
+
+## Frag Wily, cartes et boutons — 26.12.2026
+**sha 3a097dfcee5** · branche `c4/wily-karten-1226` (posée sur dea47103023 de MAQUETTE, qu'elle contient). Style seulement.
+- Team : deux ou trois réponses proposées passent à la ligne, plus de bouton coupé ; à partir de quatre, la rangée glisse.
+- Team : « Ja, als Aufgabe aufschreiben » avait perdu sa forme de bouton ; elle est revenue, téléphone et bureau, clair et sombre.
+- Wily : « Nein » seul est aligné avec le texte de la carte.
+- Wily : une seule question proposée se lit en entier (règle posée, pas vue à l'image : le banc n'a pas montré cette ligne).
+Images : `prets/wily-karten-1226/` (dans karten-390, la carte aux deux réponses est montée à la main avec les vraies classes). 411 essais verts.
