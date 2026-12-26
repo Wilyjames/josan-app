@@ -133,6 +133,7 @@ josan-antwort.js
 stadt-sprechen.js
 liegt.js
 zuerst.js
+leit-lage.js
 antwort-jetzt.js
 direkt-kern.js
 neuer-stand.js
