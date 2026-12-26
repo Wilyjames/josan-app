@@ -74,7 +74,7 @@ export function werMail(text) {
 // A6 (23.12.2026) : le serveur écrit « administrator », l'app dit « Administrator ». La table des rôles, avec aussi
 // les noms du serveur : le même mot à l'écran et dans le CSV.
 import { DROLE_LABEL } from "../../lib/roles.js"; import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
-export const ROLLEN_WORT = Object.freeze({
+export const ROLLEN_WORT = Object.freeze({ system: "System",
   ...Object.fromEntries(Object.entries(ROLLE_ZU_DROLE).map(([rolle, drole]) => [rolle, DROLE_LABEL[drole] || (drole === "mitarbeiter" ? "Mitarbeiter" : drole)])),
   ...DROLE_LABEL,
 });

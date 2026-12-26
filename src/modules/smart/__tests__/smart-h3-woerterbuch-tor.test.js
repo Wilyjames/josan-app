@@ -18,9 +18,9 @@ import { verlaufListe } from "../../../lib/verlauf.js";
 import { AKTION_LABEL } from "../../verlauf/aktionen.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
-import { woerterbuchRepository, WOERTERBUCH_KEY, WOERTERBUCH_DOMAENE, WB_RECHT_TEXT } from "../woerterbuchRepository.js";
+import { woerterbuchDarf, woerterbuchRepository, WOERTERBUCH_KEY, WOERTERBUCH_DOMAENE, WB_RECHT_TEXT } from "../woerterbuchRepository.js";
 
-const ADMIN = "chefin";
+const ADMIN = "master";
 const VORSCHLAG = { wort: "Kandel", bedeutung: { art: "baustelle", name: "Kandel Bf" }, von: "Verwaltung Beispiel", rolle: ADMIN };
 
 beforeEach(() => {
@@ -39,6 +39,11 @@ describe("① le droit se juge avant d'écrire", () => {
     expect(spur).toBeTruthy();
     expect(spur.details.porte).toBe("woerterbuchRepository.vorschlagen");
     expect(spur.rolle).toBe("einsatzleiter");
+  });
+
+  it("la Geschäftsführung n'écrit pas non plus : seul l'Administrator (réponse écrite du Chef, 07.10.2026)", async () => {
+    for (const rolle of ["chefin", "verwaltung", "teamleiter"]) { expect(woerterbuchDarf(rolle)).toBe(false); expect((await woerterbuchRepository.vorschlagen({ ...VORSCHLAG, rolle })).refus.code).toBe("kein_recht"); }
+    expect(woerterbuchDarf("master")).toBe(true); expect(MEM[WOERTERBUCH_KEY]).toEqual([]);
   });
 
   it("sans rôle du tout, même refus : la porte ne devine pas un Administrator", async () => {

@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
+import { FESTE_KARTEN, festeFormen } from "./voll1224/fuhrWortKarten1225.js"; import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
 import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
@@ -89,7 +89,6 @@ async function lnLesen(o) {
   const kurzOrt = orteImSatz(o.satz, o.welt).map(klein); const genannt = boxen.filter((b) => k.includes(klein(b.titel)) || kurzOrt.includes(klein(b.titel))); const nur = (genannt.length ? genannt : boxen).filter((b) => !personen.length || b.empfaenger.some((e) => personen.some((p) => p.maId === txt(e.id))));
   const zeilen = [["Woche", wochenWort(wochen)]]; const offen = ohne.length ? [`Bekommt nichts, weil keine eindeutige Person gefunden ist: ${ohne.map((b) => b.titel).join(", ")}`] : []; if (liegt) offen.push(liegt === 1 ? "Eine Baustelle ist nicht dabei: Dort ist alles abgegeben und wartet auf die Prüfung." : `${liegt} Baustellen sind nicht dabei: Dort ist alles abgegeben und wartet auf die Prüfung.`);
   if (!nur.length) return { halt: offen.length ? offen[0] : "In diesen Wochen fehlt kein Leistungsnachweis.", zeilen };
-  const frist = /\b(?:abgabe\s+)?(bis\s+(?:zum\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|\d{1,2}\.\d{1,2}\.)[^,.]*)/iu.exec(o.satz); if (frist) offen.push(`Die Frist (${txt(frist[1])}) steht nicht in der Anforderung. Sag sie den Leuten bitte dazu.`);   // S2 25.12
   return { offen, zeilen: [...zeilen, ...nur.map((b) => [`${b.titel}, ${anzeigeTag(b.von)} bis ${anzeigeTag(b.bis)}`, `${b.empfaenger.map((p) => p.name).join(", ")}${b.ganzesTeam ? " (ganzes Team)" : ""}${(b.fehlt || []).length ? `; fehlt: ${b.fehlt.map((x) => `${x.slice(8, 10)}.${x.slice(5, 7)}.`).join(", ")}` : ""}`])],
     schritt: { porte: BUERO_TUER.LN, args: { boxen: nur.map(({ fehlt: _f, ...b }) => b) }, text: nur.length === 1 ? `Den Leistungsnachweis für ${nur[0].titel} anfordern` : `${nur.length} Leistungsnachweise anfordern` } };
 }
@@ -243,7 +242,7 @@ export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!
 
 /** `auftrag` : la ligne du catalogue d'autonomie (vollHandeln.js) ; `ansichten` : l'un de ces écrans doit être dans le menu du profil ; `recht` : et l'un de ces droits d'écriture. */
 const GESTEN = Object.freeze([
-  ...PERSONAL_VOR,   // A6 25.12 : für den Urlaub freigeben, eine Funktion eintragen (voll1224/personalMehr1224.js)
+  ...FESTE_KARTEN, ...festeFormen(GESTEN_MEHR), ...PERSONAL_VOR,   // A6 25.12 : für den Urlaub freigeben, eine Funktion eintragen (voll1224/personalMehr1224.js)
   ...PO_GESTEN,   // A1 24.12 : die Plan-Aufträge, wie man sie sagt (voll1224/planOrdres.js)
   ...VORNE1225_GESTEN, ...GRUPPEN1225_GESTEN, ...PERSONAL_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen, Vertrag (voll1224/personal.js)
   { id: "ist", titel: "Ist-Zeiten anfordern", auftrag: "erinnern", ansichten: ["plan", "lohnauto"], recht: ["plan", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne|erinnere)\b.*(?:\bist-?zeit|\barbeitszeit|\bstundenzettel)/iu, lesen: istLesen },

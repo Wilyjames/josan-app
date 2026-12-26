@@ -15,11 +15,13 @@ import { mitteilungNotif } from "../../notifications/ereignisse.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { Ic } from "./kommTeile.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import PlanVorher from "../../mitteilungen/components/PlanVorher.jsx";
+import { chatFrageStellen, kannWily } from "../../wilyChat1225/post.js"; import { JosanMarke } from "../../smart/components/JosanBand.jsx";   // team:wily_aus_chat_1225
 import { avatarFarbe, initialen, uhr } from "./kommAnsicht.js";
 import { erlaubteThemen, maAnhaengen, maFaden, maGelesen, maGelesenAuf, maNachricht } from "./maFaeden.js";
+import { anhangFehlerText, fadenAnhangAblegen, fadenAnhangVon, fadenOrt, ohneDateiname, textFuerDatei } from "../../chat/teamAnhang1225.js"; import TeamAnhang from "../../chat/components/TeamAnhang.jsx";   // Z3 25.12. : photo et document, comme dans les groupes
 import { useChatDiktat } from "../../chat/diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../../chat/diktat/ChatDiktat.jsx"; import { msgZitat, zitatLesen, zuZitat } from "../../chat/msgZitat.js"; import { quittungAuto } from "../../../lib/quittungAuto.js";   // 09.11 : répondre à un message précis · G4.8 : quittance refusée hors ligne sans boucle (komm:quittung_einmal_1130)
 
-export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "Disposition", nurLesen = false, onZurueck = () => {}, onAktionen = null }) {
+export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "Disposition", nurLesen = false, onZurueck = () => {}, onAktionen = null, toast = null }) {
   const erlaubt = erlaubteThemen(themen);
   const [topic, setTopic] = useState(erlaubt[0] || "allgemein");
   const [text, setText] = useState("");
@@ -32,18 +34,22 @@ export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "
   const kann = !nurLesen && !!setMsgs && erlaubt.length > 0;
   // PR-dispo-c-07 : l'envoi s'applique sur la liste FRAÎCHE de l'app (fonction), et la saisie n'est vidée qu'au verdict — refusé
   // (« Ein anderes Gerät war schneller »), le texte reste dans le champ, prêt à renvoyer ; pas de cloche pour un message refusé.
-  const [sendet, setSendet] = useState(false);
-  const senden = async () => {
-    const t = clean(text); if (!t || !kann || sendet) return;
-    const m = maNachricht({ ma, text: t, topic, von, id: uid(), zitat });
-    setSendet(true);
+  const [sendet, setSendet] = useState(false); const [datei, setDatei] = useState(null); const dateiRef = useRef(null), kameraRef = useRef(null); const hat = !!clean(text) || !!datei;
+  const feld = { wort: text, topic, zitat };
+  const senden = async (wily = null) => {   // `wily` { wort, topic, zitat } : das Ergebnis aus « Wily damit beauftragen » (team:wily_aus_chat_1225), derselbe Weg ; das Feld bleibt, wie es ist
+    const { wort, topic, zitat } = wily || feld, f = wily ? null : datei, t = clean(wort) || (f ? textFuerDatei(f) : ""); if (!t || !kann || sendet) return;
+    setSendet(true); let anhang = null;
+    if (f) try { anhang = await fadenAnhangAblegen(fadenOrt(ma.id), f); } catch (e) { console.warn("[team] Anhang", e); setSendet(false); if (toast) toast(tt(anhangFehlerText(e) || "Der Anhang konnte nicht gesendet werden. Bitte noch einmal senden."), "err"); return; }   // la pièce d'abord : refusée, rien ne part et la saisie reste
+    const m = maNachricht({ ma, text: t, topic, von, id: uid(), zitat, anhang });
     let ok;
     try { ok = await setMsgs(maAnhaengen(m)); } catch { ok = false; } finally { setSendet(false); }
     if (ok === false) return;
     const n = mitteilungNotif(ma.id, { msgId: m.id, text: t, von, thema: TOPICS[topic] || "" });
     if (n) Promise.resolve().then(() => notificationsRepository.sendeAlle([n])).catch((e) => console.warn("[team] mitteilung", e));   // best-effort, comme MsgsView : un message écrit ne se dé-écrit pas
-    setText(""); setZitat(null);
+    if (wily) return true;
+    setText(""); setZitat(null); setDatei(null);
   };
+  const wily = (m, i) => { setGewaehlt(null); chatFrageStellen({ text: m.text, von: ma.name, am: m.ts || null, vorher: faden.slice(Math.max(0, i - 12), i).filter((x) => x.text).map((x) => ({ text: x.text, von: x.from === "dispo" ? x.von || "" : ma.name, am: x.ts || null })), chat: ma.name, mitarbeiter: ma.name, senden: erlaubt.includes(msgTopic(m)) ? (t) => senden({ wort: t, topic: msgTopic(m), zitat: msgZitat(m, ma.name) }) : null }); };
   const antworten = (m) => { const z = msgZitat(m, ma.name); if (!z) return; setZitat(z); setGewaehlt(null); if (erlaubt.includes(msgTopic(m))) setTopic(msgTopic(m)); if (ta.current) ta.current.focus(); };
   const tel = ma.tel ? anrufHref(ma.tel) : "";
   const grund = nurLesen ? tt("In der Ansicht nur lesen") : !erlaubt.length ? tt("Dein Profil schreibt Mitarbeitern zu keinem Thema") : "";
@@ -60,16 +66,17 @@ export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "
         <div className="sys"><Ic n="lock" />{tt("Nur dieser Mitarbeiter und die Disposition lesen mit — dein Name steht an der Nachricht.")}</div>
         {!faden.length && <div className="welcome km-willkommen"><span className="av lg" style={{ "--ab": avatarFarbe(ma.id) }}>{initialen(ma.name)}</span><b>{ma.name}</b><span>{tt("Noch keine Nachrichten — schreib die erste.")}</span></div>}
         {faden.map((m, i) => {
-          const mein = m.from === "dispo", first = i === 0 || faden[i - 1].from !== m.from; const z = zitatLesen(m.zitat);
+          const mein = m.from === "dispo", first = i === 0 || faden[i - 1].from !== m.from; const z = zitatLesen(m.zitat), anh = fadenAnhangVon(m.anhang);
           return (
             <div key={m.id || i} className={"m " + (mein ? "me " : "") + (first ? "first" : "")} data-m={m.id}>
               <div className="bub" onClick={kann ? () => setGewaehlt((x) => (x === m.id ? null : m.id)) : undefined}>
                 {z && <button type="button" className="km-zitat" onClick={(e) => { e.stopPropagation(); zuZitat(box.current, z.id); }} data-anker="team.ma.zitat"><b>{z.name}</b><span>{z.text}</span></button>}
                 {(first || msgTopic(m) !== msgTopic(faden[i - 1])) && <div className="label km-ma-thema">{tt(TOPICS[msgTopic(m)] || "Allgemein")}{mein && m.von ? " · " + m.von : ""}</div>}
-                <span className="txt">{m.text}</span><PlanVorher m={m} />
+                {anh && <TeamAnhang ort={fadenOrt(ma.id)} id={anh.id} a={anh} toast={toast} />}<span className="txt">{ohneDateiname(m.text, anh)}</span><PlanVorher m={m} />
                 <span className="meta">{uhr(m.ts)}</span>
                 {kann && msgZitat(m, ma.name) && <button type="button" className="km-antw" aria-label={tt("Antworten")} title={tt("Antworten")} data-zeigen={gewaehlt === m.id ? "ja" : undefined}
                   onClick={(e) => { e.stopPropagation(); antworten(m); }} data-anker="team.ma.antworten"><Ic n="reply" /><span>{tt("Antworten")}</span></button>}
+                {kann && kannWily(m, mein) && <button type="button" className="km-antw" data-zeigen={gewaehlt === m.id ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); wily(m, i); }} data-anker="team.wily-beauftragen"><JosanMarke /><span>{tt("Wily damit beauftragen")}</span></button>}
               </div>
             </div>);
         })}
@@ -81,10 +88,15 @@ export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "
               {erlaubt.map((t) => <option key={t} value={t}>{tt(TOPICS[t] || t)}</option>)}</JosanWahl></label>
           </div>
           <div className="cbar" id="replyBar" hidden={!zitat} data-anker="team.ma.zitat.band">{zitat && <><span className="thumb"><Ic n="reply" /></span><span className="km-fuell km-min0"><b className="km-halbfett">{tt("Antwort an")} {zitat.name}</b> <small>{zitat.text}</small></span><button type="button" className="ib" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}><Ic n="x" /></button></>}</div>
+          <div className="cbar" id="attBar" hidden={!datei}>{datei && <><span className="thumb"><Ic n="doc" /></span><span className="km-fuell km-min0"><b className="km-halbfett">{datei.name}</b></span>
+            <button type="button" className="ib" aria-label={tt("Anhang entfernen")} onClick={() => setDatei(null)}><Ic n="x" /></button></>}</div>
           <ChatDiktatZeile d={dikt} text={text} /><div className="crow" id="crow">
+            <button type="button" className="ib" id="attBtn" aria-label={tt("Anhängen")} title={tt("Foto oder Dokument anhängen")} disabled={sendet} onClick={() => dateiRef.current && dateiRef.current.click()} data-anker="team.ma.anhang"><Ic n="clip" /></button>
+            {!hat && <button type="button" className="ib" id="camBtn" aria-label={tt("Kamera")} title={tt("Kamera")} disabled={sendet} onClick={() => kameraRef.current && kameraRef.current.click()} data-anker="team.ma.kamera"><Ic n="cam" /></button>}
+            {[[dateiRef, "team.ma.datei", {}], [kameraRef, "team.ma.kamera.datei", { accept: "image/*", capture: "environment" }]].map(([r, a, x]) => <input key={a} type="file" hidden ref={r} {...x} data-anker={a} onChange={(e) => { const f = e.target.files && e.target.files[0]; if (f) setDatei(f); e.target.value = ""; }} />)}
             <div className="field"><textarea id="text" ref={ta} rows={1} placeholder={tt("Nachricht an") + " " + ma.name} aria-label={tt("Nachricht")} value={text}
               onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); senden(); } }} data-anker="team.ma.text" /></div><ChatDiktatKnopf d={dikt} klasse="ib" />
-            <button type="submit" className="ib go" id="go" aria-label={tt("Senden")} disabled={!clean(text)} title={!clean(text) ? tt("Erst eine Nachricht eingeben") : ""} data-anker="team.ma.senden"><Ic n="send" /></button>
+            <button type="submit" className="ib go" id="go" aria-label={tt("Senden")} disabled={!hat || sendet} title={sendet ? tt("Wird gesendet …") : !hat ? tt("Erst eine Nachricht eingeben") : ""} data-anker="team.ma.senden"><Ic n="send" /></button>
           </div>
         </form>
       ) : <form className="comp" id="form" onSubmit={(e) => e.preventDefault()}><div className="cbar lockbar"><Ic n="lock" />{grund}</div></form>}

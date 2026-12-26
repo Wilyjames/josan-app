@@ -43,7 +43,7 @@ describe("le lien de la cloche ouvre le bon fil", () => {
   });
   it("KommTeam passe par dtZielFaden aux deux entrées (montage, événement)", () => {
     const src = fs.readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
-    expect(src).toContain("useState(ausstehend0 ? dtZielFaden(ausstehend0)");
+    expect(src).toContain("useState(ausstehend0 ? dtZielFaden(ausstehend0) : (start || FIX.team))");   // 25.12. (f4597b987aa) : le fil demandé par la ville arrive par « start »
     expect(src).toContain("if (a) oeffnen(dtZielFaden(a));");
     expect(src).not.toContain('"dm:" + ausstehend0');
   });

@@ -1286,7 +1286,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/fahrgemeinschaft/repository.js:1605",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:1611",
      "quoi": "an dispo:fahrgemeinschaft, einsatzleiter",
      "devrait": false
     }
@@ -1316,13 +1316,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/fahrgemeinschaft/repository.js:1271",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:1277",
      "quoi": "an ma:<Fahrer> (fg-empfang)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/fahrgemeinschaft/repository.js:1262",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:1268",
      "quoi": "empfang_bestaetigt",
      "devrait": false
     }
@@ -1352,7 +1352,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/fahrgemeinschaft/repository.js:1319",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:1325",
      "quoi": "meldeTeilnehmer « Zusage zurückgezogen » à l'équipage",
      "devrait": false
     },
@@ -1388,13 +1388,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/fahrgemeinschaft/repository.js:1374",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:1380",
      "quoi": "fgProblemRepository.melden(passagier_offen) → cloche Dispo",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/fahrgemeinschaft/repository.js:1371",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:1377",
      "quoi": "mitfahrt_abgesagt",
      "devrait": false
     }

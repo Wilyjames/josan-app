@@ -30,7 +30,7 @@ export function VorOrt({ rolle = "mitarbeiter", ich = null, jetzt = null, lesen 
   const waehlen = (p) => setzen({ person: p, rolle });
   if (!s.k || !s.q) return <section className="vt-weg" data-vt-vorort={rolle}><style>{WEG_CSS}</style><p>Der Weg wird gelesen …</p></section>;
   if (!eins) return <section className="vt-weg" data-vt-vorort={rolle}><style>{WEG_CSS}</style><p>Der Weg: Wochenplan nicht gelesen.</p></section>;
-  const t = suche.trim().toLowerCase(), treffer = t ? alle.filter((p) => p.name.toLowerCase().includes(t)) : alle;
+  const t = suche.trim().toLowerCase(), treffer = t ? alle.filter((p) => String(p.name || "").toLowerCase().includes(t)) : alle;
   return (
     <section className="vt-weg" data-vt-vorort={rolle}>
       <style>{WEG_CSS}</style>

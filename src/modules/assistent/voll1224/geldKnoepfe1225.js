@@ -1,7 +1,7 @@
 // Z2, 25.12.2026 (Chef : « und sogar mehr ») — KNÖPFE OHNE AUFTRAG in Rechnungen, Kosten und Leistungsnachweisen : jeder bekommt seinen Satz.
 // Rechnung einer Baustelle zuordnen, Zuordnung aufheben, Vorschlag ablehnen, Zahlungseingang zurücknehmen ; eine Kostenposition zuordnen, umlegen, zurücksetzen, ihren Betrag ändern ; die Einsatzleitung zu einem Tag fragen ; eine bestätigte Leistung zurücknehmen.
 // Jede Karte liest, was der Schirm liest, und benutzt seine Tür ; geschrieben wird erst nach dem Ja. An Lexoffice geht nichts.
-import { txt, klein, nein, RUECKNAHME, stand, orteImSatz } from "../handelnBueroHilfe.js"; import { anzeigeTag, dayDate, isoDay, isoWeek } from "../../../lib/dates.js";
+import { euroGesagt } from "../../../lib/format.js"; import { txt, klein, nein, RUECKNAHME, stand, orteImSatz } from "../handelnBueroHilfe.js"; import { anzeigeTag, dayDate, isoDay, isoWeek } from "../../../lib/dates.js";
 import { enthaelt, nennt, kurz, planWochen, PLAN_FEHLT, zeitDit } from "./projektHilfe.js"; import { grundIm, eins } from "./lnEingang.js"; import { grundWahl, GRUND } from "./grundWahl1225.js"; import { euro, betragIm, wer } from "./geldHilfe.js"; import { kosten, marke } from "./geldKosten.js";
 
 export const KNOPF_TUER = Object.freeze({ RE_ZU: "rechnungZuordnen", RE_LOS: "rechnungZuordnungLoesen", RE_NEIN: "rechnungVorschlagAblehnen", RE_OFFEN: "rechnungWiederOffen", KOSTEN: "kostenEineSetzen", BETRAG: "kostenBetragAendern", FRAGE: "lnKlaerungFragen", LEISTUNG_WEG: "lnLeistungZuruecknehmen" });
@@ -10,13 +10,13 @@ const versuch = async (f) => { try { return await f(); } catch (e) { return nein
 
 // ---- Rechnungen ----------------------------------------------------------------------------------------------------
 /** Die Kästen aller geladenen Wochen mit ihrer Rechnung oder ihrem Vorschlag, wie im Abgleich. */
-async function abgleich(o) {
+export async function abgleich(o) {
   const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT }; const [R, M] = await Promise.all([o.lesen.pjRechnungen(), import("../../ln/rechnung.js")]); if (!R) return { halt: RE_NICHT };
   const reg = { rows: R.reg }; return { R, M, rows: M.ausgangNummern(reg), l: weeks.flatMap((w) => M.rechnungAbgleich(w, reg, R.zuordnung).eintraege.map((e) => ({ ...e, rechnr: txt(e.rechnr) || (e.bestaetigt && !(e.zrec || {}).abgelehnt ? txt(e.zrec.nr) : ""), week: w, ab: isoDay(dayDate(w.monday, Math.min(...L(e.tage), 6))), ende: isoDay(dayDate(w.monday, Math.max(...L(e.tage), 0))) }))) };
 }
 const kastenZeile = (e) => `${e.title}, ${e.ab === e.ende ? anzeigeTag(e.ab) : `${anzeigeTag(e.ab)} bis ${anzeigeTag(e.ende)}`}`, posten = (e) => ({ key: e.key, title: e.title, bi: e.bi, tage: L(e.tage) }), nrIm = (s, l) => l.filter((n) => txt(n) && enthaelt(s, n)).sort((a, b) => b.length - a.length)[0] || "";
 /** Mehrere Wochen passen : gefragt wird die Woche, und die Karte legt sie als Knöpfe hin (fehltKnopf1225.js). */
-const kwIn = (e) => `KW ${isoWeek(new Date(`${e.ab}T12:00:00Z`))}`, welcheWoche = (l, kopf, bsp, zeilen = []) => { const w = eins(l, kopf, kastenZeile, `Mehrere passen. ${bsp}`); if (!w.halt) return w; const orte = [...new Set(l.map((e) => e.title))], wochen = [...new Set(l.map(kwIn))]; if (orte.length < 2 && wochen.length < 2) return { ...w, zeilen: [...zeilen, ...L(w.zeilen)] }; return orte.length > 1 ? { halt: `Für welche Baustelle? ${bsp}`, zeilen: [...zeilen, ["Möglich", orte.slice(0, 6).join(" · ")]] } : { halt: `In welcher Woche? ${bsp}`, zeilen: [...zeilen, ["Baustelle", orte[0]], ["Wochen", wochen.slice(0, 6).join(" · ")]] }; };
+const kwIn = (e) => `KW ${isoWeek(new Date(`${e.ab}T12:00:00Z`))}`, welcheWoche = (l0, kopf, bsp, zeilen = []) => { const l = [...l0].sort((a, b) => b.ab.localeCompare(a.ab)), w = eins(l, kopf, kastenZeile, `Mehrere passen. ${bsp}`); if (!w.halt) return w; const orte = [...new Set(l.map((e) => e.title))], wochen = [...new Set(l.map(kwIn))]; if (orte.length < 2 && wochen.length < 2) return { ...w, zeilen: [...zeilen, ...L(w.zeilen)] }; return orte.length > 1 ? { halt: `Für welche Baustelle? ${bsp}`, zeilen: [...zeilen, ["Möglich", orte.slice(0, 6).join(" · ")]] } : { halt: `In welcher Woche? ${bsp}`, zeilen: [...zeilen, ["Baustelle", orte[0]], ["Wochen", wochen.slice(0, 6).join(" · ")]] }; };
 /** Die Kästen, die der Satz meint : Baustelle oder A-Nummer, dazu die Woche oder die Tage. */
 function kaesten(kopf, l, o, bsp) {
   const wann = zeitDit(kopf, o.jetzt); if (wann && wann.falsch) return { halt: `Diesen Zeitraum verstehe ich nicht. ${bsp}` }; const orte = l.filter((e) => nennt(kopf, e.title) || L(e.anrs).some((a) => txt(a) && enthaelt(kopf, a)));
@@ -70,7 +70,7 @@ async function kostenEineLesen(o) {
   return { zeilen: [...kopfzeilen, ["Bisher", dit(d)], ["Danach", weg ? "offen, mit Vorschlag" : pauschal ? "auf alle Baustellen verteilt" : ort]], offen: ["In der Statistik zählt der Betrag danach dort."], schritt: { porte: KNOPF_TUER.KOSTEN, args: { id: String(x.id), status: neu, baustelle: ort || null, alt: d, datum: x.datum || null, kategorie: x.kategorie || null, marke: marke(st.alleKosten, [String(x.id)]), ...wer(o) }, text: weg ? "Die Zuordnung zurücksetzen" : pauschal ? "Auf alle Baustellen verteilen" : "Die Kosten zuordnen" } };
 }
 async function betragLesen(o) {
-  const bsp = "Zum Beispiel: Änder die Kosten Schilder auf 50 Euro", V = await stand("state:verwaltung", null); if (!V || !Array.isArray(V.kostenPositionen)) return { halt: KOSTEN_NICHT }; const m = /^(.*)\sauf\s+(.+)$/iu.exec(o.satz), kopf = m ? m[1] : o.satz, neu = m ? betragIm(/€|euro/iu.test(m[2]) ? m[2] : `${m[2]} Euro`) : null;
+  const bsp = "Zum Beispiel: Änder die Kosten Schilder auf 50 Euro", V = await stand("state:verwaltung", null); if (!V || !Array.isArray(V.kostenPositionen)) return { halt: KOSTEN_NICHT }; const m = /^(.*)\sauf\s+(.+)$/iu.exec(o.satz), kopf = m ? m[1] : o.satz, neu = m ? betragIm(/€|euro/iu.test(m[2]) ? m[2] : euroGesagt(m[2])) : null;
   const l = V.kostenPositionen.filter((k) => k && !k.deletedAt && !k.geloescht).sort((a, b) => txt(b.datum).localeCompare(txt(a.datum))), name = (k) => txt(k.bezeichnung) || txt(k.kategorieFrei) || txt(k.kategorie), w = welche(kopf, l, name, o, bsp, betragIm(kopf) || null); if (w.halt) return w; const x = w.x, zeilen = [["Kosten", w.zeile], ["Neu", neu ? euro(neu) : "fehlt"]];
   if (!neu || Number.isNaN(neu) || !(neu > 0)) return { halt: `Wie hoch ist der richtige Betrag? ${bsp}`, zeilen }; if (Number(x.betrag) === neu) return { halt: "Dieser Betrag steht schon da.", zeilen }; return { zeilen, offen: ["Tag, Art und Baustelle bleiben."], schritt: { porte: KNOPF_TUER.BETRAG, args: { id: x.id, alt: Number(x.betrag), neu, profil: o.kontext.drole }, text: "Den Betrag ändern" } };
 }

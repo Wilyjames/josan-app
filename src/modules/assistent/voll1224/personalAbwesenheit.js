@@ -126,8 +126,10 @@ function ersatzTrennen(kopf, welt) {
   return { kopf, ersatz: [] };
 }
 
+/** Die Karte « Krankmeldung » bleibt krank, auch wenn der Satz das Wort nicht trägt (« liegt flach ») : ihr « Ja » trug sonst einen genehmigten Urlaub ein (Z0 25.12). */
+const krankLesen = (o) => eintragenLesen({ ...o, typ: "krank" });
 async function eintragenLesen(o) {
-  const { kopf: ganz, grund } = eintragTrennen(o.satz, o.jetzt), { kopf, ersatz } = ersatzTrennen(ganz, o.welt), typ = /krank|\bau\b/iu.test(kopf) ? "krank" : "urlaub", k = await kern(), drole = o.kontext.drole;
+  const { kopf: ganz, grund } = eintragTrennen(o.satz, o.jetzt), { kopf, ersatz } = ersatzTrennen(ganz, o.welt), typ = o.typ || (/krank|\bau\b/iu.test(kopf) ? "krank" : "urlaub"), k = await kern(), drole = o.kontext.drole;
   if (!k.darfAbwesenheitErfassen(drole)) return weitergeben(o, typ, k, "macht"); if (typ === "urlaub" && /\b(?:halbe[nrsm]?|ein\s+halber)\s+(?:urlaubs)?tag|\bhalbtags\b/iu.test(kopf)) return { halt: "Halbe Urlaubstage kennt die App nicht. Ein ganzer Tag geht, oder du kürzt die Schicht im Plan." }; const p = personenLesen(kopf, o.welt); if (p.halt) return p; const v = zeitImSatz(kopf, o.welt, o.jetzt) || (ersatz.length ? zeitImSatz(ganz, o.welt, o.jetzt) : null), leute = p.personen;
   const zeilen = [...(leute.length ? [[leute.length === 1 ? "Person" : "Personen", namen(leute.map((x) => x.name))]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
   if (!leute.length || !v || v.monat) return { halt: `Wily braucht ${[!leute.length && "die Person", (!v || v.monat) && "die Tage"].filter(Boolean).join(" und ")}. Zum Beispiel: ${typ === "krank" ? "Melde Max Muster von heute bis Freitag krank" : "Trag für Max Muster Urlaub ein, vom 04.01. bis 08.01."}`, zeilen };
@@ -186,8 +188,8 @@ export const ABWESENHEIT_GESTEN = Object.freeze([
   g("urlaub_entscheiden", "Antrag entscheiden", re("genehmig\\S*|bewillig\\S*|bestätig\\S*|lehn\\S*", DING), entscheidenLesen),
   g("urlaub_oeffnen", "Entscheidung zurücknehmen", new RegExp(`${BITTE}(?:(?:öffne|mach\\S*)${DING}.*\\b(?:wieder|erneut)\\b|nimm\\b.*\\bentscheidung${DING}.*\\bzurück\\b)`, "iu"), entscheidenLesen),
   g("urlaub_stornieren", "Antrag stornieren", re("stornier\\S*|widerruf\\S*|lösch\\S*|streich\\S*|nimm", DING), entscheidenLesen),
-  g("krank_eintragen", "Krankmeldung eintragen", re("(?:trag\\S*|erfass\\S*|meld\\S*|buch\\S*)", "\\b.*\\bkrank"), eintragenLesen, { passt: (s) => passt(s) && !/^(?:bitte\s+)?meld\S*\s+(?:mich|uns)\b/iu.test(s) }),
-  g("krank_gesagt", "Krankmeldung eintragen", IST_KRANK, eintragenLesen, { passt: (s, welt) => passt(s) && !personenLesen(grundTrennen(s).kopf, welt).halt && personenLesen(grundTrennen(s).kopf, welt).personen.length > 0 && maVon(welt).length > 0 }),
+  g("krank_eintragen", "Krankmeldung eintragen", re("(?:trag\\S*|erfass\\S*|meld\\S*|buch\\S*)", "\\b.*\\bkrank"), krankLesen, { passt: (s) => passt(s) && !/^(?:bitte\s+)?meld\S*\s+(?:mich|uns)\b/iu.test(s) }),
+  g("krank_gesagt", "Krankmeldung eintragen", IST_KRANK, krankLesen, { passt: (s, welt) => passt(s) && !personenLesen(grundTrennen(s).kopf, welt).halt && personenLesen(grundTrennen(s).kopf, welt).personen.length > 0 && maVon(welt).length > 0 }),
   g("urlaub_vorbereiten", "Urlaub genehmigen", re("bereite", "\\b.*\\burlaub"), vorbereitenLesen),
   g("urlaub_kurz", "Urlaub eintragen", /^(?:bitte\s+)?(?:[\p{L}]*urlaub|krankmeldung)\s+für\s+[^?]*$/iu, eintragenLesen, { passt: (s, welt) => { if (!passt(s)) return false; const { kopf } = grundTrennen(s); return personenLesen(kopf, welt).personen?.length > 0 && !!zeitImSatz(kopf, welt, new Date()); } }),
   g("urlaub_eintragen", "Urlaub eintragen", re("trag\\S*|erfass\\S*|gib|beantrag\\S*|buch\\S*", `\\b.*\\b[\\p{L}]*${URLAUB}`), eintragenLesen),

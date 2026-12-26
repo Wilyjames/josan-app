@@ -104,7 +104,7 @@ describe("④ Material : le refus « inzwischen geändert » se voit (aucun code
     expect(repo).toContain('const ARTIKEL_VERALTET = "Der Artikel wurde inzwischen geändert — bitte neu öffnen";');
     expect(repo).toMatch(/if \(jetzt !== fp\) throw new Error\(ARTIKEL_VERALTET\)/);
     const app = lies("src/legacy/App.jsx");
-    const z = app.split("\n").find((l) => l.includes("const invSpeichern=async()=>"));
+    const z = app.split("\n").find((l) => l.includes("const invSpeichern=async(fo=null)=>"));
     expect(z).toBeTruthy();
     expect(z).toContain('catch(e){toast(tt(e.message),"err");}');
   });

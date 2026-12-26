@@ -24,6 +24,10 @@ describe('planspielFassung · direkt · verlauf', () => {
     expect(eins('plan', 'schicht_entfernt', { details: { schicht: WOCHE + '_0_2', funktion: 'Büp' } })).toMatchObject({ ...w, text: 'Eine Person aus der Schicht genommen: Musterstadt Gbf, Mi 23.12. (Bahnübergangsposten). Der Platz ist offen.' })
     expect(eins('plan', 'schicht_entfernt', { details: { woche: '14.12-20.12.26', block: 0, tag: 2 } }).objekt).toBeUndefined()   // andere Woche: kein Ding dieser Woche
   })
+  it('« Feierabend » steht an der Baustelle der Schicht, mit der Person ; die Zeile kommt aus der App (liveSpur1225)', () => {
+    const e = eins('einsatzsteuerung', 'ma_status_gemeldet', { rolle: 'mitarbeiter', akteur: 'Erika Beispiel', ref: WOCHE + ':0:2:erika-beispiel', nachher: 'Feierabend' }); expect(e).toMatchObject({ baustelle: 'Musterstadt Gbf', tag: '2026-12-23', objekt: 'schicht:0-2', person: 'Erika Beispiel', nach: 'baustelle', gleis: 'g4' }); expect(e.text).toMatch(/^Feierabend gemeldet/)
+    expect(eins('einsatzsteuerung', 'ma_status_nachgemeldet', { ref: WOCHE + ':0:2:erika-beispiel', nachher: 'unterwegs' }).text).toMatch(/^Unterwegs gemeldet/)
+  })
   it('Lohn bleibt zu: kein Name, kein Wer, kein Inhalt, auch bei Bereichen, die nur roh so heißen', () => {
     for (const [d, a] of [['zeitbefund', 'ist_gesetzt'], ['statistik', 'lohnkosten_hinterlegt'], ['geld', 'x'], ['lohnfreigabe', 'x']]) { const e = eins(d, a, { details: { maId: 'erika-beispiel', stunden: 9 } }); expect(e).toMatchObject({ geschlossen: true, wer: null, nach: 'lohn' }); expect(JSON.stringify(e)).not.toMatch(/Erika|Max|erika|9 Std/) }
   })

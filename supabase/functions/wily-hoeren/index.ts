@@ -5,7 +5,7 @@
 // Sekunden, geschätzte Neuronen und Status ; nie der Ton, der Text, die Namen oder das Konto.
 //
 // Ein : { ton: base64 (WAV, 16 kHz, mono, 16 Bit), namen?: [Text], sprache?: "de" } . Aus : { text, sprache, sekunden, neuronen } .
-// `namen` : was der Schirm dieser Person schon zeigt (Baustellen zuerst) ; ein Mitarbeiter schickt keine. Sie gehen als Schreibhilfe mit.
+// Seit 25.12.2026 geht nur der Ton hinaus : `namen` wird gelesen und nicht weitergegeben (Wort des Chefs : die Stimme darf hinaus).
 // Kein Secret, kein Kontingent, zu langsam : Fehler, und das Gerät nimmt sein eigenes Ohr.
 // Secrets : CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_AI_TOKEN (schon gesetzt für assistent-ki). OHR_AUS = "an" schaltet die Funktion ohne Deploy ab.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -196,7 +196,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     const basis = Deno.env.get("SUPABASE_URL") || "";
     if (!(await testFrei(admin, basis, sekunden))) return json({ error: "Kontingent erreicht", grund: "tageskontingent" }, 429);
 
-    const hilfe = schreibhilfe(body?.namen), gewuenscht = SPRACHEN.includes(String(body?.sprache ?? "")) ? String(body.sprache) : "";
+    const hilfe = schreibhilfe(null), gewuenscht = SPRACHEN.includes(String(body?.sprache ?? "")) ? String(body.sprache) : "";
     const ctl = new AbortController(), uhr = setTimeout(() => ctl.abort(), KI_ZEIT_MS); let rufe = 0;
     const hoeren = async (sprache: string): Promise<{ status: number; daten: any }> => {
       rufe += 1;

@@ -76,6 +76,7 @@ export const DOKUMENTE = {
     leser(x) {
       const { worte, fremd, l } = suchen(x), grenze = [fremd.length && l.length ? `Dazu passt kein Dokument: ${fremd.join(", ")}.` : "", tot(x), OHNE].filter(Boolean).join(" ");
       if (!worte.length) return rueckfrage("Welches Dokument suchst du? Nenne den Namen, eine Person, ein Fahrzeug oder eine Baustelle.");
+      const art = fremd.find((w) => /(?:plan|vertrag|anweisung|zeugnis|protokoll|konzept)$/iu.test(w)); if (art && l.length) return satz(`„${art.charAt(0).toUpperCase()}${art.slice(1)}“: Dazu finde ich kein Dokument.`, l.slice(0, 3).map((d) => ({ text: `Dazu liegt nur: ${d.name}`, ziel: DC })), { ziel: DC, grenze: [tot(x), OHNE].filter(Boolean).join(" ") });   // S1 25.12 : nach einem Plan gefragt, ist ein Leistungsnachweis derselben Baustelle keine Antwort
       if (!l.length) return satz(`Zu « ${worte.join(" ")} » finde ich kein Dokument.`, [], { ziel: DC, grenze });
       const kat = (d) => katMeta(d.kategorie).label, zeile = (d) => ({ text: `${d.name}: ${kat(d)}${d.bezug ? `, ${d.bezug}` : ""}${datum(d.datum) ? `, vom ${datum(d.datum)}` : ""}`, ziel: DC });
       return satz(l.length === 1 ? `${l[0].name} liegt im Datencenter unter « ${kat(l[0])} ».` : `${l.length} Dokumente passen, sie liegen im Datencenter unter ${einmal(l.map(kat)).map((k) => `« ${k} »`).join(", ")}.`, l.map(zeile), { ziel: DC, grenze });

@@ -91,6 +91,6 @@ export function stufeFuer(ziel = {}, quellen = {}, _tiefe = 0) {
 export function grundText(stufe, quelle, deckel, deckelQuelle, wirksam) {
   const basis = `Stufe ${stufe} ${QUELLE_TEXT[quelle] || ""}`.trim();
   if (wirksam >= stufe) return basis;
-  const wo = { schritt: "Schutz des Schritts", ablauf: "Schutz des Ablaufs", katalogzeile: "Grenze der Katalogzeile", lohn: "Lohn", nur_vorschlag: "Planung und Lohn nur nach Ja" }[deckelQuelle] || deckelQuelle;
+  const wo = { schritt: "Schutz des Schritts", ablauf: "Schutz des Ablaufs", katalogzeile: "Grenze der Katalogzeile", lohn: "Lohn", nur_vorschlag: "Standard für Planung und Lohn" }[deckelQuelle] || deckelQuelle;
   return `${basis}, gedeckelt auf ${deckel} (${wo})`;
 }
