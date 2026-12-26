@@ -97,3 +97,22 @@ Clé de Z0, textes incertains du Mitarbeiter, réponse fausse : 22 → 10 sur 59
 
 **Ce qui reste perdu** : sur 24 phrases neuves en 6 voix, 26 textes vides et 14 refusés sur 144. La voix à l'accent arabe est la plus mal comprise. L'app n'y peut rien : le texte du serveur ne contient plus la phrase.
 Outils : `zz-texte.test.js.txt`, `zz-app.test.js.txt` (à poser dans `src/__tests__/ohr-server-1225/`), `endlich.mjs`.
+
+## G. La demande au serveur peut-elle aider ? (26.12., 17:00, hors serveur)
+Même modèle que le serveur (Whisper large v3 turbo) sur cette machine, voix et noms inventés. Ici le décodage est simple ; le vrai serveur en compare cinq à la fois, il peut donc faire un peu mieux.
+
+**Déjà dans la demande** : langue fixée sur l'allemand, mots de l'entreprise.
+
+**Forme de l'aide**, 24 phrases, accents arabe et turc, mots justes sur 270 : aide d'aujourd'hui 113, sans aide 93, seulement des mots 108, « avec un fort accent : … » 100. Rien de mieux : garder l'aide d'aujourd'hui.
+
+**Noms dans l'aide** (11 personnes, 6 Baustellen inventées), 12 phrases qui contiennent un nom, 5 voix sans l'arabe, 60 sons :
+| | Sans les noms (aujourd'hui) | Avec |
+|---|---|---|
+| L'app donne la bonne réponse ou le bon bouton | 26 | 39 |
+| Texte vide | 15 | 6 |
+
+C'est le plus grand gain mesuré. Mais des noms de personnes partiraient chez Cloudflare. INTERDITS.md dit « aucune liste de noms n'est transmise » : rien n'est construit, à décider par COORD et le Chef. Limite : 17 noms ici ; l'aide n'a de place que pour une cinquantaine de mots de plus. Un nom dit à voix haute part déjà aujourd'hui dans le son.
+
+**La voix arabe fabriquée n'est pas un bon juge.** Avec un accent très léger, presque l'allemand normal, la même voix est aussi mal comprise (« Wann » → « Fän », « Wie viel » → « Fee »). C'est le programme qui parle mal l'allemand, pas l'accent. Il ne faut régler Wily que sur une vraie personne. Les totaux d'accent des parties précédentes sont donc trop sombres quand la voix « r » y compte.
+
+**Autre modèle de la même offre** : `nova-3`, hébergé par Cloudflare, accepte une liste de mots à favoriser. 0,0052 $ par minute au lieu de 0,000513. Sa page ne dit pas si l'allemand est pris en charge. À juger seulement sur le vrai serveur du TEST, un autre jour, avec des voix fabriquées.

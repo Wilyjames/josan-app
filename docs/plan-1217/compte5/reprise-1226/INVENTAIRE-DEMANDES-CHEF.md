@@ -95,7 +95,7 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 | ✅ | Ses deux refus : cloches lues, données personnelles | 196 | restent éteintes |
 | ✅ | Retirer `ln:box_datei_zuerst_1223` | 10 | retirée |
 | ✅ | Trains 42, 47, 50, 52, 57 et 58 en production | 85, 126, 137, 146, 184, 185 | tous en ligne ; aujourd'hui le 66 |
-| 🟡 | Aucun lot oublié | 11, 29, 114, 132 | recompté le 26.12. à 12:50 ; 67 en ligne ; les lots prêts sont dans le 67b, le 68 (ville) et le 69 (Wily) |
+| 🟡 | Aucun lot oublié | 11, 29, 114, 132 | recompté le 26.12. à 12:50 ; 67 en ligne ; les lots prêts sont dans le 67b, le 67c, le 68 (ville) et le 69 (Wily) |
 
 ## Passation
 | | Demande | Messages | État et ce qui manque |
@@ -135,6 +135,8 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 **66b EN PRODUCTION 26.12. 15:22** (726861db082, `index-DkbasdF8.js` servi par josan-cockpit.de, démarrage vu à 1440 et 390, 254 écrans) : accident « klemmt », rappel TÜV. **Migrations 20261226011100 et 011300 posées au TEST et en production à 15:23** (corps relus, 0 tâche en erreur sur 98) : « 5 Dokumente laufen ab » garde son nombre ; « Unbeantwortet » va à l'Einsatzleitung.
 
 **67 EN PRODUCTION 26.12. 16:29** (f36ca79085a, `index-nNG0V_xY.js` servi par josan-cockpit.de, démarrage vu à 1440 et 390 ; au TEST avant : 254 écrans, 124 878 essais verts). Fonctions en production (401 sans clé) : wily-hoeren, ks-schaetz-waechter, lohnkosten-rechnen, zwilling-ersatz, zwilling-nacht. Clé `fehler:lese_tuer_1226` allumée.
+
+**67b EN PRODUCTION 26.12. 17:00** (3f69a399b1a, `index-B-psAuoz.js` servi par josan-cockpit.de, démarrage vu à 1440 et 390 ; au TEST avant : 254 écrans, 15 511 essais verts). Fonctions zwilling-ersatz et zwilling-nacht, clés `zwilling:ziel_nachweise_1226` et `smart:kette_klar_1226` allumées. **67c** (Wily prend « den » pour un pronom, faute du 67) au TEST. 28 fenêtres sur 28 : interdits reçus et nettoyage faits (16:51).
 
 67 = Wily et Lage ; 67b = accident « kleinen Unfall », Umsatz d'un client, ligne TÜV (S5 040599862e0) ; 68 = la ville ; 69 = poste de pilotage.
 

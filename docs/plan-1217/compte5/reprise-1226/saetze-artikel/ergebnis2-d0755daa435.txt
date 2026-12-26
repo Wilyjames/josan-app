@@ -1,0 +1,11 @@
+ARTIKEL Kann der Zwilling das allein lösen? → bus: Kann der Zwilling der Bus 5 allein lösen? | alba: Kann der Zwilling Alba Testmann allein lösen? | ort: Kann der Zwilling Linus Tannreich allein lösen? | proj: Kann der Zwilling Projekt Übung Eins allein lösen?
+ARTIKEL reicht der diesel bis freitag → proj: Wie läuft Projekt Übung Eins?
+ARTIKEL wer verteilt die schutzbrillen → alba: Wer verteilt Alba Testmann schutzbrillen? | ort: Wer verteilt Linus Tannreich schutzbrillen? | proj: Wer verteilt Projekt Übung Eins schutzbrillen?
+ARTIKEL reichen die warnleuchten → proj: Wie läuft Projekt Übung Eins?
+ARTIKEL wie funktioniert das mit dem vorschuss → bus: Wie funktioniert der Bus 5 mit dem vorschuss? | alba: Wie funktioniert Alba Testmann mit dem vorschuss? | ort: Wie funktioniert Linus Tannreich mit dem vorschuss? | proj: Wie funktioniert Projekt Übung Eins mit dem vorschuss?
+ARTIKEL reicht das budget für januar → proj: Wie läuft Projekt Übung Eins?
+FÜRWORT steht der noch da → null
+FÜRWORT Hat der Winterreifen? → null
+FÜRWORT ist die erreichbar → null
+FÜRWORT wann fängt die an → Wann beginnt die Arbeit auf Musterstadt Gbf am 28.12.2026?
+wt7 Artikel verdreht 6 / 110 · Fürwort verpasst 4 / 30
