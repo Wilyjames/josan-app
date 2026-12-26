@@ -1,7 +1,7 @@
 // ZWILLING-SMART-1, 25.12.2026 (ordre du Chef : tous les Aufträge, avec toutes leurs phrases) : der zweite Leser für Zwilling, Koordination, Berichte, Chat, Aufgaben und Einstellungen.
 // smart1Saetze1225.js liest die Form eines Satzes. Dieser hier liest den Sinn : erst werden Mundart und Tippfehler Wort für Wort ins Schriftdeutsche gebracht, dann zählen die Begriffe, nicht ihre Reihenfolge.
 // Heraus kommt der Satz, den die Karte schon versteht, oder eine Frage mit Knöpfen. Im Zweifel `null` : dann lesen die anderen weiter. Hier wird nichts geschrieben.
-import { kern, klarGesagt, KLAR_WORTE } from "./smart1Klar1226.js"; import { txt, alsMuster, klein, maVon, orteIm, abteilungIm, TAGWORT } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { WORT as ABT } from "./schickDas.js"; import { ausNebensatz } from "../ausNebensatz1225.js";
+import { allesGesagt } from "./nichtsVerloren1226.js"; import { kern, klarGesagt, KLAR_WORTE } from "./smart1Klar1226.js"; import { txt, alsMuster, klein, maVon, orteIm, abteilungIm, TAGWORT } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { WORT as ABT } from "./schickDas.js"; import { ausNebensatz } from "../ausNebensatz1225.js";
 
 const gross = (s) => txt(s).replace(/^\p{Ll}/u, (c) => c.toUpperCase());
 // ---- 1. Wort für Wort ins Schriftdeutsche ------------------------------------------------------------------------
@@ -353,7 +353,9 @@ const SICHER = {
 };
 const HILFE = { tag, person, ort, nach, uhr, abtVon, abtName, frageNach, fraglich, nebensatz: (t) => gross(ausNebensatz(txt(t).replace(/[.!]+$/u, ""))) };
 /** `null` : kein Satz dieser Bereiche, oder nicht sicher. Sonst `{ satz }` oder `{ frage, wahl }`, wie smart1Satz. */
-export function smart1Sinn(roh, { welt = null, jetzt = new Date(), drole = null, faden = [] } = {}) {
+/** A4 26.12 : der Satz nennt alles, was gesagt wurde, auch den Ort, die Mitfahrer und das Auto (nichtsVerloren1226.js). */
+export function smart1Sinn(roh, o = {}) { const r = sinnRoh(roh, o); return r && r.satz ? { ...r, satz: allesGesagt(r.satz, roh, { ...o, kontext: { drole: o.drole } }) } : r; }
+function sinnRoh(roh, { welt = null, jetzt = new Date(), drole = null, faden = [] } = {}) {
   const s = txt(roh); if (!s || s.length > 300 || s.startsWith("⇢") || s.split(/\s+/u).length < 2) return null; const x = lesen(s, { welt, jetzt, drole, faden }); if (/,\s*(?:nein|moment|quatsch)(?!\p{L})/iu.test(s)) return null;
   const K = klarGesagt(x, HILFE); if (K) return { ...K, leise: false, fest: true, von: "klarGesagt" }; { const k = kern(s); if (k && k !== s) { const r = smart1Sinn(k, { welt, jetzt, drole, faden }); if (r && r.satz && !r.schwach && !/^(?:gruppe|lage|nachricht)$/u.test(r.von)) return { ...r, leise: false, fest: true, von: `kern-${r.von}` }; } }
   for (const { von, l, leise } of ALLE) { const r = l(x); if (!r) continue; const fest = leise && !!SICHER[von] && SICHER[von](x, r); return { ...(r.satz ? { satz: txt(r.satz).replace(/\s+/gu, " ") } : r), leise: leise && !fest, ...(fest ? { fest } : {}), schwach: leise && !fest && !(EIGEN[von] && x.hat(EIGEN[von]) && !x.hat(ANDERSWO)), von }; } return null;

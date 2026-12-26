@@ -141,7 +141,7 @@ async function fahrerLesen(o) {
     const p = personen[0], f = l.find((x) => gleich(x.fahrer, p) && (!hin.length || hin.includes(txt(x.baustelle)))); if (!f) return { zeilen, halt: `${p.name} fährt am ${anzeigeTag(tag)} kein Auto einer bestätigten Fahrgemeinschaft.` };
     const mit = (f.mitfahrer || []).map((x) => txt(x.name)).filter(Boolean); return { zeilen: [], antwort: antwortBauen(`Wer soll am ${anzeigeTag(tag)} statt ${p.name} fahren?`, { mehr: [mit.length ? `Im Auto sitzen: ${mit.join(", ")}.` : "Im Auto sitzt sonst niemand. Nenn den neuen Fahrer.", "Es ist noch nichts geändert."], chips: mit.slice(0, 4).map((n) => ({ text: n, frage: `Mach ${n} am ${anzeigeTag(tag)} zum Fahrer` })) }) };
   }
-  if (weg && er) {
+  if (weg && er && !l.some((f) => gleich(f.fahrer, weg) && (f.mitfahrer || []).some((x) => gleich(x, er)))) {   // A4 26.12 : sitzt der neue Fahrer schon in diesem Auto, tauschen die beiden nur den Platz (unten)
     const seine = l.filter((f) => gleich(f.fahrer, weg) && (!hin.length || hin.includes(txt(f.baustelle)))); if (!seine.length) return { zeilen, halt: `${weg.name} fährt am ${anzeigeTag(tag)} kein Auto einer bestätigten Fahrgemeinschaft.` };
     if (seine.length > 1) return { zeilen, halt: `Das betrifft mehrere Autos: ${kurz(seine.map((f) => txt(f.baustelle) || "ohne Baustelle"))}. Nenn bitte die Baustelle.` };
     const f = seine[0], anders = l.find((x) => x.id !== f.id && leute(x).some((y) => gleich(y, er))); zeilen.push(["Auto", autoWort(f)]); if (anders) return { zeilen, halt: `${er.name} fährt an diesem Tag schon im Auto von ${txt((anders.fahrer || {}).name) || "jemand anderem"}. Das geht: zuerst dort herausnehmen.` };

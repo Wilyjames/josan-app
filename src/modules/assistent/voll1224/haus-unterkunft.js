@@ -19,6 +19,12 @@ export function hausIm(satz, haeuser) {
   const teil = l.filter((u) => w(u).split(" ").some((x) => x.length >= 4 && !ALLGEMEIN.test(x) && eins.includes(` ${x} `)));
   return teil.length > 1 ? { viele: teil } : teil.length ? { haus: teil[0], wort: w(teil[0]).split(" ").find((x) => x.length >= 4 && !ALLGEMEIN.test(x) && eins.includes(` ${x} `)) } : fastHaus(eins, l, w);
 }
+/** A4 26.12 : kein Haus genannt, aber der Ort (« die Miete der Unterkunft in Testdorf ») oder wer dort wohnt (« Piet wohnt weiter »). Nur, wenn genau eines passt ; die Karte zeigt es. */
+export function hausSonst(o, haeuser) {
+  const l = lebend(haeuser).filter((u) => txt(u.status) !== "Beendet"), s = klein(o.satz), heute = berlinTag(o.jetzt), orte = orteImSatz(o.satz, o.welt).map(klein), kurzOrt = orte.map((x) => x.split(/\s+/u)[0]).filter((x) => x.length > 3);
+  const da = l.filter((u) => orte.includes(klein(u.baustelle)) || kurzOrt.some((x) => klein(u.adresse).includes(x))), wer = l.filter((u) => (u.belegungen || []).some((b) => b && !b.deletedAt && txt(b.name) && s.includes(klein(b.name)) && txt(b.von).slice(0, 10) <= heute && (!txt(b.bis) || txt(b.bis).slice(0, 10) >= heute)));
+  return da.length === 1 ? { haus: da[0], wort: "" } : !orte.length && wer.length === 1 ? { haus: wer[0], wort: "" } : {};
+}
 /** A5 25.12 : « in Pension », und nur ein Haus ist eine Pension. */
 function einzige(s, l, w) { const m = / (?:in|im|aus|von|der|dem|die|das) (pension|hotel|gasthof|ferienhaus) (?=$|(?:ab|und|bis|vom|von|am|ein|aus|raus|heute|morgen|für) )/u.exec(s), t = m ? l.filter((u) => w(u).split(" ").includes(m[1])) : []; return t.length === 1 ? { haus: t[0], wort: m[1] } : null; }
 /** S5 25.12 : « wohnung model », « übungs blick » : ein Buchstabe daneben oder getrennt gesprochen, und nur ein Haus passt. */
@@ -77,7 +83,7 @@ async function auszugLesen(o) {
   const nenn = ({ u, b }) => `${txt(u.name)}, ${spanne({ von: txt(b.von).slice(0, 10), bis: txt(b.bis).slice(0, 10) })}`;
   if (!p || !t.tag) return { halt: `Wily braucht die Person und den Tag. ${BSP_AUSZUG}`, zeilen: [...zeilen, ...(alle.length ? [["Wohnt in", kurz(alle.map(nenn))]] : [])] };
   const sonst = p && h.haus && !alle.length ? lebend(q).flatMap((u) => (u.belegungen || []).filter((b) => b && gleiche(b, p) && (!b.bis || txt(b.bis).slice(0, 10) >= heute)).map((b) => ({ u, b }))) : []; if (sonst.length) return { halt: `${p.name} wohnt nicht in ${txt(h.haus.name)}. Eingetragen ist: ${kurz(sonst.map(nenn))}. Nenn bitte das richtige Haus.`, zeilen };   // A4 25.12 (Z0)
-  if (!alle.length) return { halt: `${p.name} ist ${h.haus ? `in ${txt(h.haus.name)}` : "in keiner Unterkunft"} ${h.haus ? "nicht " : ""}eingetragen, die an diesem Tag noch läuft.`, zeilen };
+  if (!alle.length) return { halt: h.haus ? `${p.name} wohnt an diesem Tag nicht in ${txt(h.haus.name)}.` : `${p.name} ist an diesem Tag in keiner Unterkunft eingetragen.`, zeilen };
   const l = alle.filter(({ b }) => txt(b.von).slice(0, 10) <= t.tag); if (!l.length) return { halt: `Der Aufenthalt beginnt erst nach diesem Tag: ${kurz(alle.map(nenn))}.`, zeilen };
   if (l.length > 1) return { halt: "Diese Person ist mehrfach eingetragen. Nenn bitte auch die Unterkunft.", zeilen: [...zeilen, ["Eingetragen", kurz(l.map(nenn))]] };
   const { u, b } = l[0]; const bis = txt(b.bis).slice(0, 10); zeilen.push(["Unterkunft", txt(u.name)], ["Bisher", spanne({ von: txt(b.von).slice(0, 10), bis })]);

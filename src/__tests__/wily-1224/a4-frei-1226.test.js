@@ -68,3 +68,20 @@ it("steht der Ort vor dem Fragewort, bleibt es eine Frage ; die Meldung bleibt e
   for (const q of ["in Beispielhausen am Bahnhof wer hat denn da den letzten Mangel aufgeschrieben", "in Beispielhausen, wann war da der letzte Mangel"]) { expect(amtSatz(q, o), q).toBe(null); expect(unterwegs(q, { ...o, ordre: (s) => !!bueroBefehl(s, o) })?.satz || "", q).not.toMatch(/^Erfasse/u); }
   expect(amtSatz("in Beispielhausen Mangel: Absperrung fehlt", o)).toMatch(/^Erfasse eine Abweichung in Beispielhausen/u);
 });
+it.each([
+  [F, "adresse probeheim an linus", /^Schick dem Fahrer Linus Tannreich die Adresse von Probeheim/u], [F, "standort testdorf an fahrer bus 6 jetzt", /dem Fahrer von Bus 6 die Adresse von Testdorf/u],
+  [F, "wer fährt mit wem mo: max mit arvid nach testdorf", /Fahrer Max Muster, Mitfahrer Arvid Brachfeld/u], [F, "neue fahrt mo probeheim bus 5", /Probeheim.*Bus 5/u], [F, "tour oda start auf 6 30", /06:30/u],
+  [F, "die Jungs vom Bus 5 sollen am Dienstag erst um 6:15 losfahren", /im Bus 5/u], [F, "Elif fährt, nicht Piet", /Mach Elif Fantasius.*statt Piet Entwurf/u], [F, "ich seh grad, Arvid ist als Fahrer drin, dabei sollte Enno ran", /Mach Enno Sandmark zum Fahrer statt Arvid Brachfeld/u], [F, "sa fahrt: bus 6 raus kombi 3 rein", /Kombi 3 statt Bus 6/u],
+  [U, "besorg Linus ein Zimmer in Testdorf", /Linus Tannreich.*in Testdorf/u], [U, "Oda raus aus Pension Probe", /aus Pension Probe/u], [U, "Miete Pension, nee, Wohnung Modell ist beglichen", /Wohnung Modell/u], [U, "mietrückstand geklärt arvid bleibt", /von Arvid Brachfeld/u], [U, "Kommentar an die Unterkunft in Probeheim: Hausmeister heißt Herr Muster", /^(?!.*Haus Muster)/u],
+  [U, "hotel testdorf für alle drei reservieren", /^(?!.*Testdorf.*Testdorf)/u], [F, "linus holt cleo ab fr hanau trag als neue fahrt ein", /Mitfahrer Cleo Musterfeld, am 25/u], [P, "bitte Hanau Ost als baustelle erfassen und an den auftrag A-9010 hängen", /Hanau Ost, A-Nummer A-9010/u],
+  [P, "Hanau fertig, Projekt zu", /^Schließ die Baustelle Hanau ab$/u], [P, "Nimm die Variante für Hanau an", /für Hanau/u], [P, "Erstell ein neues Projekt: Fulda Nord, Kunde Probe Gleis AG, Nummer P-77", /Kunde Probe Gleis AG, Nummer P-77/u], [P, "schließ A-9004 ab, da kommt nix mehr", /A-9004/u],
+])("%s : %s — nichts geht verloren", (d, q, re) => expect(A.satzVon(q, d, { bueroBefehl, unterwegs })).toMatch(re));
+it.each([["Zieh Max Muster in ein anderes Zimmer um", /Haus Muster/u], ["Verlängere die Unterkunft von Max Muster", /Haus Muster/u], ["wohnung für vier mann anmieten", /Wohnung Modell/u], ["Schick em Linus d Adress vo dr Wohnung", /Wohnung Modell/u]])("%s : dieses Haus ist nicht genannt", (q, nie) => expect(String(A.satzVon(q, U, { bueroBefehl, unterwegs }))).not.toMatch(nie));
+it("wer nicht gemeint ist, kommt nicht dazu", async () => {
+  const { nichtsVerloren } = await import("../../modules/assistent/voll1224/nichtsVerloren1226.js"), o = { welt: A.welt, jetzt: A.JETZT };
+  expect(nichtsVerloren("fg_neu", "Leg eine Fahrt nach Hanau an, Fahrer Max Muster", "neue fahrt nach hanau, max fährt, arvid nicht", o)).not.toMatch(/Arvid/u); expect(nichtsVerloren("fg_neu", "Leg eine Fahrt nach Hanau an, Fahrer Max Muster", "neue fahrt nach hanau, max statt arvid", o)).not.toMatch(/Arvid/u);
+});
+it("« Mietrückstand geklärt, Cleo bleibt » ist eine Sache ; wen die App nicht kennt, ersetzt niemand am Steuer", async () => {
+  expect(zweiBitten("mietrückstand geklärt, cleo bleibt", { welt: A.welt, jetzt: A.JETZT, kontext: { drole: U }, ordre: () => true })).toBe(null);
+  const { nichtsVerloren } = await import("../../modules/assistent/voll1224/nichtsVerloren1226.js"); expect(nichtsVerloren("fg_neu", "Leg eine Fahrt nach Testdorf BÜ an", "wer fährt mit wem mo: waldemar mit arvid nach testdorf", { welt: A.welt, jetzt: A.JETZT })).not.toMatch(/Fahrer Arvid/u);
+});
