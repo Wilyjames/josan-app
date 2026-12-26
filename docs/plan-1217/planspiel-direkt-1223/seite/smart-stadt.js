@@ -7,7 +7,7 @@
      Ereignis smart-tafel     bei jeder Änderung
    SMARTSTADT.nimm(() => faelle) setzt eine andere Liste ein (Probe). */
 const SMARTSTADT = (() => {
-  if (!DOS.an) return { an: false, nimm: () => {}, motoren: () => '', wahl: () => null };
+  if (!DOS.an) return { an: false, orte: () => new Map(), nimm: () => {}, motoren: () => '', wahl: () => null };
   const L = x => (Array.isArray(x) ? x : []), VORN = 3; let quelle = null, beruehrt = '', gewaehlt = '';
   const tafel = () => (!quelle && typeof SMARTTAFEL !== 'undefined' && SMARTTAFEL && typeof SMARTTAFEL.faelle === 'function' ? SMARTTAFEL : null);
   const faelle = () => { try { const t = tafel(); return quelle ? L(quelle()) : t ? L(t.faelle()) : []; } catch (e) { return []; } };
@@ -26,9 +26,13 @@ const SMARTSTADT = (() => {
     return b && O[b] ? b : ausWoche(d) || (o ? imHaus(nr) : '');
   };
   /** Ort → { n: die Nummern der Fälle, dieser }. Ein Fall mit mehreren Orten steht an jedem, zwei Fälle an einem Ort stehen dort zusammen. */
+  const orteVon = f => [...new Set(L(f.dinge).filter(d => d.gewaehlt !== false).map(ortVon).filter(Boolean))];
+  /* Leitstand (leitstand-karte.js): Der Weg eines Falls kommt fertig aus der App ({ ursache, weiter }). Hat der Fall keinen Platz in der Stadt, steht seine Nummer an seiner Ursache. */
+  const weg = f => f.weg || (L((S.smart || {}).faelle).find(x => String(x.id) === String(f.id)) || {}).weg || null;
+  const ortDavon = f => { const l = orteVon(f), u = !l.length && LEIT.an ? 'prof.' + ((weg(f) || {}).ursache || '') : ''; return u && O[u] ? [u] : l; };
   let M = null, mk = ''; function orte() {
-    const l = faelle().slice(0, VORN), w = l.length ? R.woche() : null, k = R.datenStand + '|' + !!(w && w.gelesen) + '|' + l.map(f => f.id + ':' + L(f.dinge).filter(d => d.gewaehlt !== false).map(d => d.id).join(',')).join('|'); if (M && mk === k) return M; mk = k; M = new Map();
-    l.forEach((f, i) => { for (const p of new Set(L(f.dinge).filter(d => d.gewaehlt !== false).map(ortVon).filter(Boolean))) { const q = M.get(p) || { n: [], ids: [] }; q.n.push(i + 1); q.ids.push(String(f.id)); M.set(p, q); } }); return M;
+    const l = faelle().slice(0, VORN), w = l.length ? R.woche() : null, k = R.datenStand + '|' + !!(w && w.gelesen) + '|' + l.map(f => f.id + ':' + L(f.dinge).filter(d => d.gewaehlt !== false).map(d => d.id).join(',') + (LEIT.an ? '>' + ((weg(f) || {}).ursache || '') : '')).join('|'); if (M && mk === k) return M; mk = k; M = new Map();
+    l.forEach((f, i) => { for (const p of ortDavon(f)) { const q = M.get(p) || { n: [], ids: [] }; q.n.push(i + 1); q.ids.push(String(f.id)); M.set(p, q); } }); return M;
   }
   const an = () => S.modus === 0 && !S.haus && !S.live && !S.bezug && !S.tour && !S.folgen && !S.einst && !S.auto && !DOS.dossier() && orte().size > 0;
   const hell = () => beruehrt || gew(), dabei = q => !!hell() && q.ids.includes(hell());
@@ -38,6 +42,7 @@ const SMARTSTADT = (() => {
   /* Ist das Feld offen, spricht die Karte leiser (COORD, 25.12.2026): Mit Namen stehen die drei Orte da, die Gebäude, in denen etwas zu tun ist, und das eigene. Alle anderen behalten Platz, Zeichen und Farbe ; ihr Name kommt beim Zeigen, mit der Tastatur und beim Näherkommen. */
   const NAH = 1.5, leise = () => innerWidth > 950 && S.zoom < NAH && S.modus === 0 && !S.haus && !S.live && !S.tour && !S.einst && !S.folgen && !DOS.dossier() && (!!quelle || !!(tafel() && tafel().offen && tafel().offen()));
   const still = () => {
+    if (LEITKN(() => true)) return;   /* leitstand-karte.js: Dort entscheidet es das Schild selbst */
     const l = leise(), alle = [...document.querySelectorAll('#schilder button.s[data-ort]')]; alle.forEach(b => b.classList.toggle('still', l && !b.matches('.smartn,.ich,.h,.kl') && !b.querySelector('.oz') && !!b.querySelector('.n') && b.children.length > 1)); if (!l) return;
     /* Ein langer Name musste weit weg von seinem Haus ausweichen. Sein Zeichen allein hat daneben Platz: Es rückt zurück, die Linie dorthin fällt weg. */
     const belegt = alle.filter(b => !b.matches('.still.fern')).concat([...document.querySelectorAll('#schilder .wl')]).map(b => b.getBoundingClientRect()), R0 = $('schilder').getBoundingClientRect();
@@ -59,6 +64,6 @@ const SMARTSTADT = (() => {
   let war = '', voll = ''; const fuelle = () => { const e = document.getElementById('smartMotoren'); if (!e) return; const h = motoren(); if (h === voll && e.innerHTML) return; voll = h; e.innerHTML = h; };
   const neu = () => { fuelle(); const k = gew() + '|' + (S.modus === 0 ? [...orte()].map(([o, q]) => o + ':' + q.n).join(' ') : ''); if (k === war) return; war = k; if (S.modus === 0) zeichne(); };
   { let q = 0; addEventListener('smart-tafel', () => { if (!q) q = requestAnimationFrame(() => { q = 0; neu(); still(); }); }); }   /* die Tafel zuerst, die Karte ein Bild später */ { const alt = lage; lage = (...a) => { const r = alt(...a); fuelle(); return r; }; }
-  return { an: true, nimm: q => { quelle = typeof q === 'function' ? q : null; M = null; }, orte, wahl, motoren, zeichne, waehle: id => { gewaehlt = String(id || ''); if (an()) zeichne(); } };
+  return { an: true, nimm: q => { quelle = typeof q === 'function' ? q : null; M = null; }, orte, orteVon, weg, faelle, hell, wahl, motoren, zeichne, waehle: id => { gewaehlt = String(id || ''); if (an()) zeichne(); } };
 })();
 window.SMARTSTADT = SMARTSTADT;

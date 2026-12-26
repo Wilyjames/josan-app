@@ -148,6 +148,7 @@ regler-zurueck.js
 vorschlag-schild.js
 dossier-stadt.js
 smart-stadt.js
+leitstand-karte.js
 empfohlen.js
 eine-antwort.js
 empfang.js
