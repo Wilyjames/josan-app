@@ -46,3 +46,26 @@ Aujourd'hui, le juge des sons seul montre un bon bouton 9 fois au bureau et 14 f
 - Le seuil 0,3 est lu sur ces mêmes phrases ; à confirmer sur des neuves.
 - Textes vidés sous −1 : le lecteur n'y trouve presque rien (0 sur 21, 2 sur 14 à 0,3). Les vider reste juste.
 Outil : `leser1.mjs`.
+
+## D. Ce que l'app répond déjà à ces mêmes textes (26.12., mesuré)
+Les 112 textes dont le juge n'est pas sûr, passés dans la lecture de l'app (lecteur de Wily allumé). « Juste » = la même réponse que pour la phrase bien écrite, ou la bonne sorte fixée à la main. Mêmes phrases que la partie C, pas des neuves.
+
+| | Bureau, 57 | Mitarbeiter, 55 |
+|---|---|---|
+| Déjà juste | 23 | 32 |
+| Demande avec le bon bouton | 7 | 1 |
+| Autre réponse ou autre carte | 16 | 17 |
+| Pas compris | 11 | 5 |
+
+Ce que les boutons (sûreté 0,3) changeraient, seulement là où l'app se trompe ou ne comprend pas :
+
+| | Bureau, 27 | Mitarbeiter, 22 |
+|---|---|---|
+| Bon bouton | 3 | 11 |
+| Seulement de faux boutons | 8 | 3 |
+| Rien montré | 16 | 8 |
+
+**Lecture** : au bureau, presque aucun gain et plus de faux boutons que de bons : ne pas le construire. Chez le Mitarbeiter, 11 sur 22 rattrapés. Parmi les erreurs du Mitarbeiter, 6 ouvrent une carte « Nachricht » pour une simple question mal entendue (« Von ist meine Nächster Schicht »).
+La partie C annonçait plus, parce qu'elle comptait aussi les phrases que l'app comprend déjà.
+**Pas vérifié** : des phrases neuves ; un vrai Mitarbeiter.
+Outils : `leser2.mjs`, puis `fragen95.test.js` du dépôt, puis `app-zaehl2.mjs`.
