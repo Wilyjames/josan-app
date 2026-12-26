@@ -1,4 +1,4 @@
-/* Kein :has() an body, html, header, #rahmen oder #szene (hat.js sagt, warum): Sonst rechnet der Browser bei jeder kleinen Änderung die Stile der ganzen Stadt neu.   node abnahme/test-92-has.mjs muster.html */
+/* Kein :has() an body, html, header, #rahmen oder #szene (hat.js sagt, warum): Sonst rechnet der Browser bei jeder kleinen Änderung die Stile der ganzen Stadt neu.   node abnahme/test-93-has.mjs muster.html */
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const S = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); let gut = 0, alle = 0; const ok = (n, w, m = '') => { alle++; if (w) gut++; else console.log('ROT', n, m); };
 const GROSS = /^(html|body|header|#rahmen|#szene|#stadt|#welt2?|#flaeche|:root|\*)(?![\w-])/;

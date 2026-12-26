@@ -1,6 +1,6 @@
 /* ---------- HAT (LOTS-VILLE, 26.12.2026): was in der Stadt gerade da ist, steht als data-hat an body, #rahmen und #szene ----------
    Vorher fragte das der Stil selbst: body:has(#alarmb), #rahmen:has(#modi [data-do="modus:0"].an) … Damit rechnete der Browser bei JEDER Änderung irgendwo in der Seite, auch beim Text der Filmuhr,
-   die Stile aller 1.000 bis 2.000 Elemente neu: am Telefon 40 bis 90 ms, beim Öffnen eines Hauses sechsmal hintereinander. Deshalb: nie wieder :has() an body, html, #rahmen, #szene oder header (abnahme/test-92).
+   die Stile aller 1.000 bis 2.000 Elemente neu: am Telefon 40 bis 90 ms, beim Öffnen eines Hauses sechsmal hintereinander. Deshalb: nie wieder :has() an body, html, #rahmen, #szene oder header (abnahme/test-93).
    Im Stil: #rahmen:is([data-hat~=m0],#modi [data-do="modus:0"].an) ; der zweite Teil trifft nie, er hält nur das Gewicht der alten Regel.
    m0 m1 m2: die gewählte Ansicht · wandel: „Jetzt | Danach“ ist da · blase: das Wort zum Motor steht offen · ebenen: die Ebenen sind offen · aus: Verbindung unterbrochen · alarm: das Unfallband · teamw: die Linien des Teams · teamweg: ein Team fährt */
 function hatStand() {
