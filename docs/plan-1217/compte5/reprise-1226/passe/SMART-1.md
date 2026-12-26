@@ -240,3 +240,14 @@ Je n'ai reçu que trois messages directs du Chef ; ils portent « à moi ». Les
 **Vu à l'écran** (app bâtie de `1708d793a19`, 1440, Fuhrpark) : Wily → « Heute », chaque ligne affichée a son bouton. Pas encore joué : l'appui jusqu'au bout, 390, « ist das erledigt? », la phrase du mot de passe.
 **Reste, dans l'ordre** : ces essais à l'écran ; images des réponses k1, k3, k4, k6, k7, n09 à refaire avec `outils/COORD/karte-66.tsv`, et 360 en plus (MA-TELEFON) ; un fondu au bord droit de la rangée au-dessus du champ ; vitesse (100 ms au bureau, 300 ms à 390 processeur ÷4) ; 50 phrases à l'aveugle ; trois manques (facture bloquée vue par l'Einsatzleitung, Monatsbericht par client, phrase v40) ; `CONCEPTS-100-1225.md` à tenir à jour.
 **Pièges** : les 1 107 essais qui lisent App.jsx ne sont pas dans la passe large, les jouer avant de dire « vert » ; les deux p057 se jouent un par un ; aucun banc pendant une passe (la mémoire lâche) ; après AssistentFrage.jsx, relancer `scripts/smart-assistent-1223/komplemente.mjs`.
+
+## État au 26.12., 20:05 (SMART-1)
+**Livré, à poser** (lignes dans FILE-LOTS-1224.md) :
+1. `14ea87da8e6` (`c4/smart-1-lot-1226`) : Audit-Meldung, effet d'un réglage sur les autres Bahnhöfe, migration 20261226013900 (posée au TEST par COORD à 18:51), Wily nomme la personne et non son adresse. Clés éteintes : `audit:meldung_1226`, `zwilling:quer_wirkung_1226`.
+2. `2d7891e5f64` (`c4/smart-1-wily-text-1226`, contient le premier) : le texte d'une tâche reste mot pour mot, l'Abteilung avant le deux-points la reçoit, aucune chose devinée, « Falsch verstanden? » une seule fois. Aucune clé.
+3. Werkstatt : page `c610a7ab191`, app `99d550c1c0f`.
+
+**Joué dans l'app bâtie, 1440 et 390** : cinq chaînes « Ja » puis « Rückgängig » (panne, lit, trajet, trajet manquant, absence ; les deux dernières avec `faketime -f '@2026-12-30 10:00:00'`), dossier aller et retour, essai complet avec une collègue qui écrit entre-temps, Wily jusqu'au bout.
+**Leçon** : une collègue simulée doit écrire par `plan_woche_schreiben_zeile`. Effacer la ligne de `plan_wochen` donne un faux écrasement.
+
+**Reste** : « ist das erledigt? » après un appui, texte d'échec du mot de passe (n46-2), Werkstatt dans l'app montée avec la vraie page, vitesse (moins de 100 ms, moins de 300 ms à 390), 50 phrases à l'aveugle, trois manques (facture bloquée vue par l'Einsatzleitung, Monatsbericht par client, phrase v40).
