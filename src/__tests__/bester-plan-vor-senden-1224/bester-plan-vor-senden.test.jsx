@@ -136,7 +136,7 @@ describe("le meilleur plan avant « Plan senden » · à l'écran", () => {
   it("⑤ la carte fermée : le chiffre fort, la phrase, puis Übernehmen (seul bouton plein), Ansehen, So senden ; aucun pas", () => {
     const t = html({ sicht: sicht(), onSoSenden: () => {} }), text = t.replace(/<style>[^]*?<\/style>/, "").replace(/<[^>]+>/g, "|");
     expect(t).toContain('data-anker="plan.bester-plan"');
-    expect(text).toContain("|+22,5 Std. besetzt|"); expect(text).toContain("Besserer Plan möglich: 1 Person springt ein, 1 Fahrzeug wechselt");
+    expect(text).toContain("|+22,5 Std. mehr möglich|"); expect(text).toContain("Besserer Plan möglich: 1 Person könnte einspringen, 1 Fahrzeug würde wechseln"); expect(text).toContain("|Vorschlag|");
     expect([...t.matchAll(/<button[^>]*>([^<]+)<\/button>/g)].map((m) => m[1])).toEqual(["Übernehmen", "Ansehen", "So senden"]);
     expect((t.match(/class="btn-prim"/g) || []).length).toBe(1);
     expect(t).not.toContain("plan.bester-plan-schritte");
@@ -144,8 +144,8 @@ describe("le meilleur plan avant « Plan senden » · à l'écran", () => {
   it("⑤ « Ansehen » ouvert : une ligne par personne et jour, à cocher ; « Noch zu klären » une fois, avec ses gestes ; les boutons à la fin", () => {
     const s = sicht(), t = html({ sicht: s, auf: true, aus: new Set([s.zeilen[1].id]), onGeste: () => {} }), text = t.replace(/<style>[^]*?<\/style>/, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     expect((t.match(/<li>/g) || []).length).toBe(2);
-    expect(text).toContain("Fr 25.12. · 07–15 Uhr Beispielhausen Bf Ida Beispiel springt ein als Helfer · Bett suchen");
-    expect(text).toContain("Linus Muster fährt XX-UE 101");
+    expect(text).toContain("Fr 25.12. · 07–15 Uhr Beispielhausen Bf Ida Beispiel könnte als Helfer einspringen · Bett suchen");
+    expect(text).toContain("Linus Muster könnte XX-UE 101 fahren");
     expect((text.match(/Noch zu klären/g) || []).length).toBe(1);
     expect(text).not.toContain("200 HELFER"); expect(text).not.toContain("Fehlt noch");
     expect((t.match(/class="bpvs-aus"/g) || []).length).toBe(1);

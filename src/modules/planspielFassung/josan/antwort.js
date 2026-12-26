@@ -5,7 +5,7 @@
 //  Un cas que le moteur ne calcule pas garde les Handgriffe de l'app (D2.f[…].opt), comme dans la page. Rien n'est écrit : « Gerechnet, nicht ausgeführt. »
 //  null : la ville ne sait pas répondre à cela (nom inconnu, autre semaine) ; Josan répond alors comme hier. Pas lu : dit, jamais 0.
 // ============================================================
-import { faelleVon, fallVon, fallZurSchicht, siehtGanzes, beiDir } from './stadt.js'
+import { alsVorschlag } from '../../../lib/zwilling/alsVorschlag1226.js'; import { faelleVon, fallVon, fallZurSchicht, siehtGanzes, beiDir } from './stadt.js'
 import { finde, flach, imSatz, tagAus, andereWoche, plusTage, zeitIm } from './frage.js'
 import { funktionsCode } from '../../../lib/funktionen.js'
 import { zahlAntwort, FRAGEN } from './zahlen.js'
@@ -47,7 +47,7 @@ const ohneUrteil = (t) => String(t || '').replace(/^für [^,;]+ zulässig, noch 
 export function wegKarte(o, i, { D1, ged = null }) {
   const W = L(o.wahl), bes = W.flatMap((w) => L(w.bes)), NM = (p) => (L(D1.ma)[p] || {}).n || 'Name nicht gelesen', FZ = (f) => (L(D1.o)[f] || {}).n || 'Fahrzeug', fz = W.filter((w) => w.fz && w.fz.art !== 'bleibt')
   const p = ein(bes.map((b) => (b.p >= 0 ? `${NM(b.p)} (${b.fn})` : ''))), gr0 = ein(bes.flatMap((b) => L(b.gr)).map(ohneUrteil)), ohneN = gr0.filter((t) => /kein Nachweis für|Nachweis für .* abgelaufen/.test(t)), gr = [...ohneN, ...gr0.filter((t) => !ohneN.includes(t))], mat = ein(W.map((w) => MAT[w.mat])), erf = ein(W.flatMap((w) => L(w.bes).map((b) => { const t = b.p >= 0 ? erfahrungSatz(ged, b.p, w.b) : null; return t && `${NM(b.p)} ${t}` }))), ohneWort = (t) => String(t || '').replace(/^Fahrt nicht/, 'nicht')
-  return { name: `Weg ${ABC[i]}: ${wegTitel(o)}`, pastille: stdM(o.ger), zeile: [
+  return { name: `Weg ${ABC[i]}: ${alsVorschlag(wegTitel(o))}`, pastille: stdM(o.ger), zeile: [
     ende(o.satz),
     p.length ? `Wer: ${viele(p)}.` : '',
     fz.length ? `Fahrzeug: ${viele(ein(fz.map((w) => (w.fz.f >= 0 ? `${FZ(w.fz.f)}, ${w.fz.text}` : w.fz.text))))}.` : 'Fahrzeug: kein Wechsel nötig.',

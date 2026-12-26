@@ -3,7 +3,7 @@
 //  ausgeben und zurücknehmen, genehmigen und löschen, abschließen und öffnen, an und aus. Hier entscheidet das Wort des Satzes. PUR ; ohne ein solches Wort bleibt die Karte, wie sie ist.
 //  Gemessen an den 10 060 Redeweisen (redeweisen1225/) : gegenteil-1225.test.js hält beide Seiten jedes Paares fest.
 // ============================================================
-import { txt } from "../handelnBueroHilfe.js";
+import { tagesEnde } from "./gefahr1225.js"; import { txt } from "../handelnBueroHilfe.js";
 
 const W = (s) => new RegExp(`(?:^|[^\\p{L}])(?:${s})(?!\\p{L})`, "iu"), NICHT = "nicht|nich|net|ned|nit|nid|kein\\p{L}*|koa\\p{L}*|koi\\p{L}*|nimmer|nie|nix|nichts|nischt";
 const ZURUECK = "zurück\\p{L}*|zruck\\p{L}*|zrück\\p{L}*|zurueck\\p{L}*|zurick\\p{L}*|(?:rück|rueck)(?:gabe|nahme|gängig|gaengig)", FALSCH = "falsch|fehler|irrtum|versehen\\p{L}*|versehentlich|rückgängig|rueckgaengig|verkehrt|vertan";
@@ -17,6 +17,7 @@ const PAARE = [
   ["ma_ruhe", W("nicht[\\s-]*stören\\s.*(?:raus\\p{L}*|aus\\p{L}*|weg|beend\\p{L}*|aufheb\\p{L}*)|wieder\\s+(?:an|klingel\\p{L}*|bescheid|nachricht\\p{L}*|meld\\p{L}*|laut|einschalt\\p{L}*)"), null, "ma_ruhe_aus"], ["ma_ruhe", W(`(?:${NICHT})\\s.*(?:abend|abends|jeden\\s+tag|täglich)\\s.*(?:mehr|mer|mehra)`), null, "ma_abend_aus"],
   ["ma_abend_aus", W("abend|abends|täglich\\p{L}*|jeden\\s+(?:tag|abend)|regelmäßig|immer"), W(`${NICHT}|nein|still|ruhe|ab|aus|stopp?|aufhör\\p{L}*|hör\\p{L}*|beend\\p{L}*|weg|schluss|genug|lösch\\p{L}*|abbestell\\p{L}*|abschalt\\p{L}*|ausschalt\\p{L}*|abstell\\p{L}*|einstellen|raus|lass|spar\\p{L}*|nerv\\p{L}*|reicht`), "ma_abend"],
   ["ln_woche_zu", AUF, W("zu|zumach\\p{L}*|abschließ\\p{L}*|dicht"), "ln_woche_auf"], ["ln_woche_auf", ZU, W("auf|uff|wieder\\p{L}*|öffne\\p{L}*|nochmal|nomoi|doch|offen|aufmach\\p{L}*|zurück\\p{L}*|früh"), "ln_woche_zu"], ["bs_monat_zu", AUF, W("zu|zumach\\p{L}*|abschließ\\p{L}*|dicht"), "bs_monat_auf"], ["bs_monat_auf", ZU, W("auf|uff|aufmach\\p{L}*|freischalt\\p{L}*|wieder\\p{L}*|öffne\\p{L}*|nochmal|doch|offen"), "bs_monat_zu"],
+  ["pl_raus", W("wieder\\s+(?:rein|ein|in\\s+den\\s+(?:\\p{L}*)plan)"), W("wieder\\s+(?:raus|weg)"), "po_zurueck"], ["person_entfernen", { test: tagesEnde }, null, "po_person_zeit"],   // LOTS-RESTES 26.12
   ["pl_raus", W("krank\\p{L}*"), W("ersatz|plan|schicht"), "krank_ende"], ["fz_weg", W("such\\p{L}*|brauch\\p{L}*|find\\p{L}*"), W("nimm|nemm\\p{L}*|weg|ab|abnehm\\p{L}*|zurück|abgeben|entzieh\\p{L}*"), "fz_frei"], ["uk_auszug", W("weiter|länger|verlänger\\p{L}*|bleibt|bleiben"), W("raus|auszug|auszieh\\p{L}*|ausgezogen|zieht\\s+aus|aus|beend\\p{L}*"), "uk_verlaengern"],
 ];
 /** Die Karte, die zu den Worten des Satzes passt : dieselbe, oder ihr Gegenstück. */
@@ -25,4 +26,4 @@ export function richtigRum(id, satz) {
 }
 export const GEGENSTUECKE = PAARE.map(([a, , , b]) => [a, b]);
 /** Wie die Karte des Gegenstücks heißt, für den Knopf. */
-export const GEGEN_TITEL = Object.freeze({ psa_rueckgabe: "Schutzausrüstung zurück", mt_zurueck: "Rückgabe buchen", "vorschuss-weg": "Vorschuss löschen", "vorschuss-nein": "Vorschuss ablehnen", "lohn-freigabe-weg": "Freigabe zurücknehmen", mm_verlust: "Verlust buchen", ma_ruhe_aus: "Benachrichtigungen einschalten", ma_abend_aus: "Tägliche Nachricht beenden", ma_abend: "Jeden Abend Bescheid geben", ln_woche_auf: "Woche der Leistungsnachweise öffnen", ln_woche_zu: "Woche der Leistungsnachweise abschließen", bs_monat_auf: "Büro-Monat öffnen", bs_monat_zu: "Büro-Monat schließen", krank_ende: "Wieder gesund", fz_frei: "Freies Fahrzeug zuteilen", uk_verlaengern: "Aufenthalt verlängern" });
+export const GEGEN_TITEL = Object.freeze({ po_zurueck: "Entfernte Schicht zurückholen", po_person_zeit: "Uhrzeit der Schicht ändern", psa_rueckgabe: "Schutzausrüstung zurück", mt_zurueck: "Rückgabe buchen", "vorschuss-weg": "Vorschuss löschen", "vorschuss-nein": "Vorschuss ablehnen", "lohn-freigabe-weg": "Freigabe zurücknehmen", mm_verlust: "Verlust buchen", ma_ruhe_aus: "Benachrichtigungen einschalten", ma_abend_aus: "Tägliche Nachricht beenden", ma_abend: "Jeden Abend Bescheid geben", ln_woche_auf: "Woche der Leistungsnachweise öffnen", ln_woche_zu: "Woche der Leistungsnachweise abschließen", bs_monat_auf: "Büro-Monat öffnen", bs_monat_zu: "Büro-Monat schließen", krank_ende: "Wieder gesund", fz_frei: "Freies Fahrzeug zuteilen", uk_verlaengern: "Aufenthalt verlängern" });

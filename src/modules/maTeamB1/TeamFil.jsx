@@ -61,7 +61,7 @@ const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, o
       <div className="mx-bb" onClick={onWily && onWahl && lesbar(m, mine) ? () => onWahl((x) => (x === m.id ? null : m.id)) : undefined}>
         {m.dateiId ? <span className="mx-fatt"><ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={onOpen} /></span>
           : (m.dateiName && <span className="mx-fatt"><I d={KLAMMER} />{m.dateiName}</span>)}
-        <span className="mx-txt">{m.sprache && m.sprache.id ? <SpracheInhalt m={m} tt={tt} /> : m.zurueckgezogen ? tt("Gelöscht")
+        <span className="mx-txt">{m.sprache && m.sprache.id ? <SpracheInhalt m={m} tt={tt} onWily={mine || zu ? null : onWily} /> : m.zurueckgezogen ? tt("Gelöscht")
           : um ? <UmfrageKarte um={um} tt={tt} gesperrt={zu} onWaehlen={gesten.waehlen} onSchliessen={gesten.schliessen} />
           : ter ? <TerminKarte termin={ter} tt={tt} gesperrt={zu} onZusagen={gesten.zusagen} onAbsagen={gesten.absagen} /> : <NachrichtText text={m.text} tt={tt} />}</span>{!zu && onKarte && !um && !ter && (m.umfrageId || m.terminId) ? <button type="button" className="mx-btn line sm" data-anker="ma-team-b1.karte-antworten" onClick={onKarte}>{tt(m.umfrageId ? "Abstimmen" : "Zusagen")}</button> : null}
         <span className="mx-tm2">{mine && <WartetAufNetz schluessel={kvKey} id={m.id} liste="messages" klasse="" />}{zeit(m.ts || m.zeit)}</span>
@@ -136,7 +136,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : même porte que la saisie, sa propre clé d'envoi ; la fonction garde son identité, les bulles ne se redessinent pas
   const wilyRuf = useRef(null); const [gewaehlt, setGewaehlt] = useState(null);
   const [wily] = useState(() => (m) => { if (wilyRuf.current) wilyRuf.current(m); });
-  useEffect(() => { wilyRuf.current = (m) => { const i = konv.list.indexOf(m), schluessel = neuerSendeSchluessel(aktiv.konvId, michId); onWily({ text: m.text, von: m.vonName || "", am: m.ts || m.zeit || null, vorher: konv.list.slice(Math.max(0, i - 12), Math.max(0, i)).map((x) => ({ text: x.text, von: x.vonName || "", am: x.ts || null })), chat: titel,
+  useEffect(() => { wilyRuf.current = (m) => { const i = konv.list.indexOf(m), schluessel = neuerSendeSchluessel(aktiv.konvId, michId); onWily({ text: m.text, von: m.vonName || "", am: m.ts || m.zeit || null, vorher: konv.list.slice(Math.max(0, i - 12), Math.max(0, i)).map((x) => ({ text: x.text, von: x.vonName || "", am: x.ts || null })), chat: titel, ...(art === "abteilung" || art === "direkt" ? {} : { an: { zahl: null } }),
     senden: async (t) => sendeGelungen(await konv.senden({ text: t, dateiId: null, dateiName: null, baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : (schicht && schicht.baustelle) || "", sendeSchluessel: schluessel }, { nurLesen })).gesendet === true }); }; });
   const gesperrt = nurLesen || !!archiviert;
   // FIX-TEAM 09.11 : l emoticone de l Abteilung (table partagee src/lib/abteilungIkonen.js) dans l en-tete du fil

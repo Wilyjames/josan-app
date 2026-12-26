@@ -21,3 +21,8 @@
 .maapp .mx-team-fil .mx-wa-comp>.spr-mikro{position:relative;-webkit-text-fill-color:transparent}
 .maapp .mx-team-fil .mx-wa-comp>.spr-mikro::before{content:"";position:absolute;inset:calc((100% - var(--sp-5)) / 2);background:var(--mx-auf-nacht);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3'/%3E%3C/svg%3E") center/contain no-repeat}
 .maapp .spr-play{display:grid;place-items:center;padding:0}
+/* 26.12 (chat:sprache_als_text_1226) : « Als Text lesen » unter der Sprachnachricht */
+.maapp .mx-team-fil .spr-text{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;margin-top:var(--sp-2);white-space:normal}
+.maapp .mx-team-fil .spr-text>:is(small,span){flex:1 1 100%}
+.maapp .mx-team-fil .spr-text>small{color:var(--tx-muted)}
+.maapp .mx-team-fil .spr-text>.mx-mini{min-height:var(--tap)}

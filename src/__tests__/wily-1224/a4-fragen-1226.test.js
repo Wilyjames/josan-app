@@ -6,7 +6,7 @@ it.each([
   ["chefin", "wo wohnt sverre grad", "unt-f3", /Sverre Morgental ist am .* in keiner Unterkunft/u],
   ["einsatzleiter", "der arvid brach feld wo wohnt denn der eigentlich grad", "unt-f3", /Arvid Brachfeld/u],
   ["unterkunft", "Ist Arvid weiterhin in der Pension oder schon abgereist?", "unt-f3", /Arvid Brachfeld/u],
-  ["chefin", "äh die pension probe bis wann haben wir die denn gemietet", "unt-f7", /Pension Probe/u],
+  ["chefin", "äh die pension probe bis wann haben wir die denn gemietet", "unt-f20", /Pension Probe: Ein Ende des Vertrags ist nicht eingetragen/u],
   ["chefin", "welche baustellen sind denn jetz bald fertig ich sag mal bis ende januar", "pro-f6", /Bis 31\.01\.2027: 3 Projekte enden.*Testdorf BÜ: Projekt Übung Eins endet/u],
   ["chefin", "was hört denn jetzt im januar alles auf an baustellen", "pro-f6", /Januar 2027: 2 Projekte enden.*Probeheim Strecke: Projekt Übung Drei/u],
   ["einsatzleiter", "wer hat auf der Baustelle Probeheim den Hut auf", "plan-f15", /Von uns ist Joris Fernbach als Aufsicht eingeteilt.*Ansprechpartner des Kunden/u],
@@ -21,7 +21,7 @@ it.each([
   ["chefin", "welche baustelle kommt denn als nächstes neu dazu und wann gehts da los", "plan-f50", /Als Nächstes neu: Probeheim Strecke, ab Montag, 21\.12\.2026/u],
   ["chefin", "was geht denn im monat so für die ganzen betten drauf", "unt-f10", /1\.000,00 €/u],
   ["chefin", "welche unterkunft is pro bett die teuerste", "unt-f10", /Je Bett am teuersten ist Haus Übungsblick, 250,00 €/u],
-  ["chefin", "der mietvertrag von der wohnung modell bis wann können wir da eigentlich noch kündigen", "unt-f15", /./u],
+  ["chefin", "der mietvertrag von der wohnung modell bis wann können wir da eigentlich noch kündigen", "unt-f20", /Wohnung Modell: Ein Ende des Vertrags.*Kündigungsfrist/u],
   ["einsatzleiter", "mo wer hat noch kein mitfahrplatz", "fg-f2", /Montag, 21\.12\.2026/u],
   ["chefin", "was machen wir grad alles für infrago", "pro-f7", /Für InfraGo ist keine Schicht geplant/u],
   ["chefin", "Wurde das Ende von Testdorf noch mal nach hinten geschoben?", "koo-f7", /Ob ein Ende verschoben wurde/u],
@@ -48,6 +48,6 @@ it("Aussage und Bitte bleiben Aufträge, die Frage bekommt den Plan", () => {
   expect(lies("Der Kunde in Musterstadt will Freitag zwei Mann mehr", "einsatzleiter").ziel).toMatch(/^g:po_posten/u); expect(lies("schreib den Leuten nach Hanau, wann die Fahrt losgeht", "fahrgemeinschaft").ziel).toBe("g:fg_abfahrt"); expect(lies("Will der Kunde in Musterstadt ab Januar mehr Leute haben als jetzt?", "chefin").ziel).toBe("plan-f45");
 });
 it("die Nachbarfragen behalten ihre Antwort", () => {
-  const F = [["chefin", "wo arbeitet sverre grad", "plan-f50"], ["chefin", "Welche Geräte sind gemietet?", "mat-f20"], ["chefin", "Wer ist der Ansprechpartner in Testdorf?", "plan-f15"], ["chefin", "Wie steht es um Beispielhausen?", "plan-f47"], ["chefin", "Wer ist im Büro für Rechnungen zuständig?", "pers-f13"], ["chefin", "Wer hat morgen in Testdorf Aufsicht?", "plan-f50"], ["chefin", "wer ist der Kunde in Testdorf", "plan-f19"], ["projektmanager", "welche Projekte sind fertig zum Abrechnen", "ln-f12"]];
+  const F = [["chefin", "wo arbeitet sverre grad", "plan-f50"], ["chefin", "Welche Geräte sind gemietet?", "mat-f20"], ["chefin", "Wer ist der Ansprechpartner in Testdorf?", "plan-f15"], ["chefin", "Wie steht es um Beispielhausen?", "plan-f47"], ["chefin", "Wer ist im Büro für Rechnungen zuständig?", "pers-f13"], ["chefin", "Wer hat morgen in Testdorf Aufsicht?", "plan-f50"], ["chefin", "wer ist der Kunde in Testdorf", "plan-f19"], ["projektmanager", "welche Projekte sind fertig zum Abrechnen", "nb-f17"]];
   expect(F.map(([d, q]) => lies(q, d).ziel)).toEqual(F.map(([, , z]) => z)); expect(sagt(lies("Wer ist der Ansprechpartner in Testdorf?", "chefin"))).not.toMatch(/Von uns/u);
 });

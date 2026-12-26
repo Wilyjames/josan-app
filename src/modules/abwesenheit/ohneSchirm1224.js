@@ -50,8 +50,9 @@ export function werEntscheidet(typ, ausser = null) {
 export const abwesenheitDaten = (von, bis) => datenLesen(von, bis).catch(() => new Promise((r) => { setTimeout(r, PAUSE_MS); }).then(() => datenLesen(von, bis)));
 async function datenLesen(von, bis) {
   const [{ stammdatenLesen }, { normSd }, { planungRepository, wochenLesen }] = await Promise.all([import("../../lib/lohnsaetze.js"), import("../../lib/lohn.js"), import("../../data/repositories/planung.js")]);
+  const tagsP = planungRepository.listWeeks(); tagsP.catch(() => {});   // A1 26.12 : unabhängige Lesungen gehen zusammen hinaus, nicht nacheinander
   const s = await sGetStand("app:stammdaten", null); if (s.gefallen || !s.wert || !Array.isArray(s.wert.mitarbeiter)) throw new Error("Die Personen sind nicht gelesen. Es wird nichts geändert.");
-  const stammdaten = normSd(await stammdatenLesen()), tags = await planungRepository.listWeeks();
+  const stammdaten = normSd(await stammdatenLesen()), tags = await tagsP;
   const l = (Array.isArray(tags) ? tags : []).filter((t) => { const mo = montagVonWeekTag(t); if (!mo) return true; const a = isoDay(mo); return a <= tag(bis) && berlinTagPlus(a, 6) >= tag(von); });
   const weeks = l.length ? await wochenLesen(l, { basis: false }) : [];
   if (weeks.length !== l.length || weeks.some((w) => !w)) throw new Error("Der Plan ist nicht ganz gelesen. Es wird nichts geändert.");

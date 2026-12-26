@@ -587,6 +587,14 @@ const berichte = {
     const ziel = zielIn(p.drole, ["berichte", "koord"]);
     const K = quelleVon(welt, "betriebKoordination");
     if (!K || !Array.isArray(K.berichte)) return nichtGemessen(this.titel, ziel);
+    const roh = String(p.text || "").toLowerCase();
+    if (/keinen? bericht|bericht fehlt|berichte fehlen/.test(roh) && /abteilung/.test(roh)) {   // SMART-1 26.12 : wer hat keinen abgegeben. Nur was da ist und was nicht ; eine Pflicht führt die App nicht.
+      const wann = /letzte|vorige|vergangene/.test(roh) ? -7 : 0, d = new Date(`${heuteIso(welt)}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) + wann);
+      const von = d.toISOString().slice(0, 10); d.setUTCDate(d.getUTCDate() + 6); const bis = d.toISOString().slice(0, 10);
+      const da = new Set(K.berichte.filter((b) => b && String(b.datum || "").slice(0, 10) >= von && String(b.datum || "").slice(0, 10) <= bis).map((b) => b.abteilung));
+      const alle = Object.keys(DROLE_LABEL).filter((k) => !["master", "chefin", "teamleiter", "mitarbeiter"].includes(k)), ohne = alle.filter((k) => !da.has(k));
+      return antwort(`${wann ? "Letzte" : "Diese"} Woche: ${zahlWort(ohne.length, "Abteilung", "Abteilungen")} ohne Bericht, ${alle.length - ohne.length} mit Bericht.`, [...ohne.map((k) => ({ text: `${DROLE_LABEL[k]}: kein Bericht`, ziel })), ...alle.filter((k) => da.has(k)).map((k) => ({ text: `${DROLE_LABEL[k]}: Bericht da`, ziel }))], { ziel });
+    }
     const offen = K.berichte.filter((b) => b && ["neu", "in_bearbeitung"].includes(berichtStatus(b)));
     const zeilen = offen.map((b) => ({ text: `${DROLE_LABEL[b.abteilung] || txt(b.abteilung) || "—"}: ${txt(b.titel) || "ohne Titel"} (${BERICHT_STATUS_META[berichtStatus(b)].label})`, ziel }));
     if (p.ueberblick) return antwort(`Berichte: ${zahlWort(offen.length, "Bericht", "Berichte")} offen`, zeilen, { ziel });
