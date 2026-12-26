@@ -35,3 +35,21 @@ export function vomMitarbeiter(nachricht, { name = "", woerter = null, orte = ()
   if (!tage.length && !anderer && (m = R(`^(?:(?:uns|hier|mir)\\s+(?:fehlt|fehlen)|wir\\s+brauchen)\\s+${FUELL}(\\d{1,4}\\s+\\p{L}[\\p{L}-]*)\\s+(?:in|auf|bei|für)\\s+(.+)$`).exec(t)) && !/\s(?:leute|mann|personen|mitarbeiter|sakras?|büps?|s[ai]|sipos?|stunden|minuten|tage|autos?|fahrzeuge?|betten|euro)$/iu.test(m[1])) { const ort = L(W.baustellen).find((b) => klein(b) === klein(m[2])); if (ort) return { satz: `Weise der Materialwirtschaft eine Aufgabe zu: ${m[1]} ${/^1\s/u.test(m[1]) ? "fehlt" : "fehlen"} in ${ort}` }; }   // mit einem Tag ist es ein Bedarf (bedarf1226.js)
   return null;
 }
+
+/** Im Chat einer Baustelle ist « hier », « bei uns », « die Baustelle » diese eine. Sätze, die sie nicht nennen und ohne sie nichts heißen, bekommen ihren Namen ; nennt der Satz eine Baustelle, bleibt er. */
+export function hier(nachricht, { baustelle = "", woerter = null } = {}) {
+  const s = txt(nachricht), t = s.replace(/\s*[?.!]+$/u, ""), o = txt(baustelle), B = L((woerter || {}).baustellen).map(txt); if (!o || !B.includes(o) || B.some((b) => klein(s).includes(klein(b)))) return nachricht; let m;
+  const am = (R(`(?:^|\\s)(${TAG})(?=$|[\\s,?])`).exec(t) || [])[1], wann = am ? ` ${/^(?:am\s|heute|morgen|übermorgen)/iu.test(am) ? am : `am ${am}`}` : "";
+  if (R("^wer\\s+(?:kommt|ist|arbeitet)\\s.*(?:alles|dabei|mit)(?:\\s|$)").test(t) && !/(?:^|\s)(?:krank|frei|mir)(?=\s|$)/iu.test(t)) return `Wer arbeitet${wann} auf ${o}?`;
+  if (/(?:^|\s)treffpunkt(?=\s|$)/iu.test(t) && /^wo(?=\s)/iu.test(t)) return `Wo ist${wann} der Treffpunkt auf ${o}?`;
+  if (R("^wann\\s.*(?:feierabend|schluss)(?:\\s|$)").test(t)) return `Bis wann geht die Schicht${wann} auf ${o}?`;
+  if (R("^wer\\s+(?:hat|macht|ist)\\s.*aufsicht(?:\\s|$)").test(t)) return `Wer hat${wann} die Aufsicht auf ${o}?`;
+  if (R("^wie\\s+(?:lange?)\\s+(?:geht|läuft|dauert)\\s+(?:die|unsere|diese)\\s+baustelle").test(t)) return `Wie lange geht die Baustelle ${o} noch?`;
+  if (R("^wie\\s+wird\\s.*wetter").test(t)) return `Wie wird das Wetter${wann} auf ${o}?`;
+  if (R("^wer\\s+ist\\s+.*(?:ansprechpartner|bauleiter)\\p{L}*$").test(t)) return `Wer ist der Ansprechpartner in ${o}?`;
+  if (R("^(?:welches|was\\s+für)\\s+material\\s+(?:liegt|ist|haben\\s+wir|steht)").test(t)) return `Welches Material ist auf ${o}?`;
+  if (R("^wo(?:hin)?\\s+müssen\\s+wir(?:\\s|$)").test(t)) return `Wie ist die Adresse von ${o}?`;
+  if ((m = R("^((?:hier|uns|mir)\\s+(?:fehlt|fehlen)\\s.+?\\d{1,4}\\s+\\p{L}[\\p{L}\\s-]*?)(?:\\s+(?:hier|auf\\s+der\\s+baustelle))?$").exec(t))) return `${m[1]} in ${o}`;
+  if (R("(?:^|\\s)(?:absperrung|zaun|bauzaun|schranke|beleuchtung|beschilderung|zugang)(?:\\s.*)?\\s(?:kaputt|umgefallen|offen|defekt|beschädigt|weg)$").test(t) && !/\?/u.test(s)) return `Erfass eine Abweichung zu ${o}: ${t}`;
+  return R("(?:^|\\s)hier(?=\\s|$)").test(t) ? s.replace(/(^|\s)hier(?=\s|[?.!,]|$)/iu, (_, v) => `${v}${v ? "auf" : "Auf"} ${o}`) : nachricht;
+}
