@@ -42,7 +42,7 @@ describe("① AUS = hier", () => {
   it("App.jsx : deux ajouts sur des lignes existantes, rien d'autre", () => {
     const app = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
     expect(app.split("ZwillingModulBand").length - 1).toBe(3);
-    expect(app).toContain('<ZentraleBand view={view} nav={NAV} go={go}/><ZwillingModulBand view={view} drole={drole} welt={menueWelt} ansichten={allow} go={go}/>{SCHEINE_WO.includes(view)'); expect(app).toContain('go("dokumente"):null}/></NachDerLage>}{view==="lage"&&');   // Z3 24.12 : la ligne des Scheine s'est mise entre les deux
+    expect(app).toContain('<ZentraleBand view={view} nav={NAV} go={go}/><ZwillingModulBand view={view} drole={drole} welt={menueWelt} ansichten={allow} go={go}/>{SCHEINE_WO.includes(view)'); expect(app).toContain('go("dokumente"):null}/></NachDerLage></>}{view==="lage"&&');   // Z3 24.12 : la ligne des Scheine s'est mise entre les deux
   });
 });
 
