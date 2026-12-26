@@ -7,6 +7,7 @@ import { welt4Wochen } from "../../v2/ziel/__tests__/_welt4wochen.js";
 import { chromiumOeffnen, buendeln } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 import { dreiPlaene, dreiPlaeneSchritte } from "../dreiPlaene.js";
 import { schritteImHintergrund, wegeAus, dreiPlaeneHinten, _workerFabrik } from "../hintergrund.js";
+import { medizinProfilSetzen, medizinRpcSetzen, medizinZuruecksetzen } from "../../verwaltung/medizinUrteil.js"; 
 
 const W = welt4Wochen({ wochen: 2 }), STAND = { weeks: W.wochen, sd: W.stammdaten, verf: null };
 const O = { heute: W.von, ziel: { baustelle: "Baustelle X", anzahl: 3, montag: "2026-11-30" }, rolle: "chefin", anfahrt: (id) => (Number(String(id).slice(-1)) % 2 ? { km: 40 + Number(String(id).slice(-1)) } : { km: null, grund: "Adresse fehlt." }) };
@@ -49,6 +50,18 @@ describe("les trois plans dans un Worker", () => {
     const soll = flach(dreiPlaene(STAND, O)); expect(flach(await dreiPlaeneHinten(STAND, O))).toEqual(soll);
     const s = await echt(); expect(flach(await dreiPlaeneHinten(STAND, O))).toEqual(soll); expect(s.w.beendet).toBe(true);
   }, 60000);
+  //  26.12 (zwilling:ziel_nachweise_1226)
+  it("Nachweise : le profil qui ne lit pas la part médicale demande le oui / non, le Worker le reçoit ; sans le droit de demander, la part manque et c'est dit", async () => {
+    const s = await echt(), wer = dreiPlaene(STAND, O).plaene[0].zuteilungen.find((z) => !z.ressourceId.startsWith("extern:")).ressourceId;
+    const stand = { ...STAND, antraege: [], qualis: [], schulungen: [], maDokumente: [], dokumentTypen: [{ id: "M", name: "Probe", kategorie: "medizinisch", voraussetzungFuerFunktionen: ["100", "150", "200", "300"] }] };
+    const da = (r) => r.plaene.some((p) => p.zuteilungen.some((z) => z.ressourceId === wer)); schalterLeserSetzen(() => ({ "zwilling:ziel_nachweise_1226": "an" }));
+    try {
+      medizinProfilSetzen("einsatzleiter"); medizinRpcSetzen(async (l) => l.map((x) => (JSON.stringify(x).includes(`"${wer}"`) ? { planbar: false, gruende: [{ motiv: "abgelaufen", funktionen: ["100", "150", "200", "300"] }] } : { planbar: true, gruende: [] })));
+      const r = await dreiPlaeneHinten(stand, { ...O, rolle: "einsatzleiter" }); expect(s.bekam.o.nachweise.medizin.every((x) => x.startsWith(`${wer}|`))).toBe(true); expect(s.bekam.stand.dokumentTypen).toEqual([]); expect(da(r)).toBe(false); expect(r.nachweis).toBe("Nachweise geprüft: Eine Person ist deshalb an mindestens einem Tag nicht eingeplant.");
+      medizinZuruecksetzen(); medizinProfilSetzen("fuhrpark"); medizinRpcSetzen(async () => { throw Object.assign(new Error("nein"), { code: "42501" }); });
+      const f = await dreiPlaeneHinten(stand, { ...O, rolle: "fuhrpark" }); expect(s.bekam.o.nachweise.medizin).toEqual([]); expect(f.nachweis).toBe("Nachweise geprüft: deshalb fällt niemand weg. Medizinische Nachweise sind nicht geprüft.");
+    } finally { medizinZuruecksetzen(); medizinProfilSetzen(null); medizinRpcSetzen(null); }
+  }, 90000);
   it("les distances : une liste, sans fonction ; matrice pas lue : null", () => {
     expect(wegeAus(null, STAND)).toBe(null); expect(wegeAus(O.anfahrt, { sd: { mitarbeiter: [{ id: "a1" }, { id: "a2" }, null] } })).toEqual([["a1", { km: 41, grund: "" }], ["a2", { km: null, grund: "Adresse fehlt." }]]);
   });

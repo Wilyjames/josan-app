@@ -8,12 +8,12 @@ import { Fragment, useRef, useState } from "react"; import { lesbar } from "../w
 import { TeamB2Icon as I } from "./teamB2Icons.jsx"; import TeamAnhang from "../chat/components/TeamAnhang.jsx"; import { FADEN_SAKRA, ohneDateiname } from "../chat/teamAnhang1225.js";   // Z3 25.12. : photo et document dans le canal
 import NachrichtFeld from "../maTeamB1/NachrichtFeld.jsx"; import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 // MA-13 · 09.11.2026 : le MÊME rendu de message que les autres fils de Team MA
-import NachrichtText from "../maTeamB1/NachrichtText.jsx";
+import NachrichtText from "../maTeamB1/NachrichtText.jsx"; import WartendeBlasen from "../chat/components/WartendeBlasen.jsx"; import { sakraWarten } from "../ln/sakraWarten1226.js";
 
 export const NUR_LESEN_SENDEN = "Nur lesen: Aus dieser Ansicht wird nichts gesendet.";
 
 export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinweis = null, nurLesen = false, nurMitlesen = null,
-  datei = null, onDatei = null, onText = () => {}, onSenden = () => {}, onZurueck = undefined, onWily = null }) {
+  wartend = [], datei = null, onDatei = null, onText = () => {}, onSenden = () => {}, onZurueck = undefined, onWily = null }) {
   const wahl = useRef(null), [gewaehlt, setGewaehlt] = useState(null);
   if (!a) return null;
   const gesperrt = nurLesen || laeuft;
@@ -40,7 +40,7 @@ export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinwe
               </div>
             </div>
           </Fragment>); })}
-        {hinweis && <div className="mx-b2-grund" role="status">{hinweis}</div>}
+        <WartendeBlasen zeilen={wartend} liste={sakraWarten} />{hinweis && <div className="mx-b2-grund" role="status">{hinweis}</div>}
       </div>
       {nurLesen ? (
         <div className="mx-ro" role="note" title={NUR_LESEN_SENDEN}><I id="schloss" />{"Nur lesen · aus dieser Ansicht wird nichts gesendet"}</div>

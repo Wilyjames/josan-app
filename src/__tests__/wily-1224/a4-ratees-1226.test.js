@@ -18,6 +18,9 @@ describe("der Auftrag oder die Frage kommt an", () => {
     [P, "bei welchen aufträgen fehlt uns der bauleiter", /^⇢frei-f2 .*Ansprechpartner/u], [P, "wie viel prozent ist projekt eins fertig", /^⇢pro-f3 .*Projekt Eins/u], [P, "wie weit ist projekt übung eins, in prozent", /^⇢pro-f3 .*Projekt Übung Eins/u],
     [P, "trag mir für den 12. januar 14 uhr eine besprechung mit infrago ein", /^Erinner mich am 12\.01\.2027 um 14:00 Uhr an: Besprechung mit InfraGo/u], [P, "meeting mit kunde eins am 7. januar um neun, schreib mir das in den kalender", /^Erinner mich am 07\.01\.2027 um 9:00 Uhr an: Meeting mit Kunde Eins/u],
     [P, "Bereite den Kundentermin mit Kunde Eins am 7. Januar vor", /^Bereite den Kundentermin/u],
+    [F, "nehmt für hanau mo den kasten, bus 6 ist in der werkstatt", /^(?!.*bekommt den Bus 6).*Fahrt nach Hanau am 28\.12\.2026/u], [F, "für testdorf morgen den kombi 3, bus 6 ist kaputt", /^(?!.*bekommt den Bus 6)/u], [F, "Stell eine Mitnahme nach Übungstal für Dienstag ein, Linus lenkt.", /^Leg eine Fahrt nach Übungstal Tunnel am 29\.12\.2026 an, Fahrer Linus/u],
+    [F, "die straße ist gesperrt, stau überall, sag den jungs es dauert", /Verspätung melden|später/u], [U, "piet zieht mo ins haus", /^Buche eine Unterkunft für Piet Entwurf ab 28\.12\.2026/u], [U, "dario zieht di statt mo ein", /^Verschieb den Einzug von Dario Beispiel auf den 29\.12\.2026/u],
+    [U, "Schreiben alle Männer in Wohnung: Waschmaschine kaputt.", /^Schreib den Bewohnern .*Waschmaschine kaputt/u], [U, "Ich seh grad das Türschloss der Wohnung Modell klemmt, halt das als Problem fest", /^Melde ein Problem in der Wohnung Modell: Türschloss klemmt/u],
   ])("%s : %s", (d, q, re) => expect(A.satzVon(q, d, { bueroBefehl, unterwegs })).toMatch(re));
 });
 it.each(["mach ein angebot für kunde zwei, 500 stunden sipo ab april", "angebot anlegen für infrago: sicherung bahnhof, 12000 euro", "Der Kunde Zwei möchte ein Angebot über 300 Stunden SiPo", "schreib ein angebot an die fsg über drei wochen absperrung"])("Angebot : %s — ehrlich, mit Knopf", (q) => { const r = mundAmt(q, o(P)); expect(r && r.kopf).toMatch(/Ein Angebot schreibe ich nicht selbst/u); expect(r.chips.length).toBeGreaterThan(1); });
@@ -34,4 +37,9 @@ it("ein Ort, den der Plan nicht kennt, steht im Satz ; ein Name, ein Tag oder «
 it("die Erinnerung heißt, wie sie gesagt wurde, ohne « An: »", async () => {
   const { wacheAusSatz } = await import("../../lib/assistent/wacheSatz.js");
   expect(wacheAusSatz("Erinner mich am 12.01.2027 um 14:00 Uhr an: Besprechung mit InfraGo", { baustellen: [], jetzt: A.JETZT }).text).toBe("Besprechung mit InfraGo"); expect(wacheAusSatz("Erinner mich morgen um 9 Uhr an den Anruf", { baustellen: [], jetzt: A.JETZT }).text).toBe("Denk an den Anruf");
+});
+it("« klemmt » an einer Tür ist kein Unfall ; an einer Hand bleibt es einer", async () => {
+  const { notfallStufe } = await import("../../modules/assistent/notfall1225.js");
+  for (const q of ["das türschloss der wohnung modell klemmt", "Schluss mit Zusteigen beim Kasten 1, da klemmt schon das Gepäck.", "das fenster im bad klemmt"]) expect(notfallStufe(q), q).toBeFalsy();
+  for (const q of ["bruno klemmt die hand im tor", "linus ist mit dem finger im türschloss eingeklemmt", "das fenster klemmt und bruno hat sich die hand eingeklemmt", "das gepäck klemmt ihm das bein ein"]) expect(notfallStufe(q), q).toBeTruthy();
 });

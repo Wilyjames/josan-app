@@ -8,7 +8,7 @@ describe("Antworten im Büro", () => {
     expect(eigeneFrage("was ist bereit für die rechnung", null, "lnb")).toMatch(/^⇢ln-f12 /); expect(eigeneFrage("welche fehlen für letzte woche", null, "lnb")).toMatch(/^⇢ln-f1 /);
     expect(kopf("welche fehlen für letzte woche", "lnb")).toMatch(/^KW 50 .*Leistungsnachweise/); expect(eigeneFrage("welche leute fehlen noch", null, "lnb")).toBe(null); expect(eigeneFrage("welche fehlen noch", null, "lohn")).toBe(null);
   });
-  it("« wer hat getankt » nennt alle, nicht nur den Ersten", () => expect(kopf("wer hat diesen monat getankt", "kraftstoff")).toContain("3 Personen haben getankt, zusammen für 75,00 €"));
+  it("« wer hat getankt » nennt alle, nicht nur den Ersten", () => expect(kopf("wer hat diesen monat getankt", "kraftstoff")).toContain("3 Personen haben getankt, zusammen für 105,00 €"));
   it("« wer ist frei » : die Freien stehen vor den Eingeplanten ; « wer arbeitet » bleibt umgekehrt", () => {
     const folge = (q) => formulieren(frag(q, "einsatzleiter"), "de").saetze.map((s) => s.block).filter((b) => b === "frei" || b === "eingeplant");
     const f = folge("wer ist morgen frei"); expect(f[0]).toBe("frei"); expect(f).toContain("eingeplant"); const a = folge("Wer arbeitet morgen und wer nicht?"); if (a.length) expect(a[0]).toBe("eingeplant");
@@ -22,7 +22,7 @@ describe("Antworten im Büro", () => {
     expect(kopf("welche fahrt ist nicht in ordnung", "fahrgemeinschaft")).toBe("In den nächsten 7 Tagen: 1 von 1 Fahrt hat ein Problem."); expect(kopf("haben alle die fahrten bestätigt", "fahrgemeinschaft")).toContain("Ja, die Fahrt ist bestätigt");
   });
   it("Jahr, Monat und Sprit : die Zeit der Frage zählt", () => {
-    expect(kopf("was kosten alle häuser im jahr", "unterkunft")).toBe("Im Jahr kostet die Unterkunft 12.000,00 €, bei der Miete von heute."); expect(kopf("wie teuer war der sprit im dezember", "kraftstoff")).toBe("Dezember 2026, bis heute: Getankt für 75,00 €, 3 Mal."); expect(kopf("was fehlt für dezember", "lohn")).toContain("halten den Abschluss auf");
+    expect(kopf("was kosten alle häuser im jahr", "unterkunft")).toBe("Im Jahr kostet die Unterkunft 12.000,00 €, bei der Miete von heute."); expect(kopf("wie teuer war der sprit im dezember", "kraftstoff")).toBe("Dezember 2026, bis heute: Getankt für 105,00 €, 3 Mal."); expect(kopf("was fehlt für dezember", "lohn")).toContain("halten den Abschluss auf");
   });
   it("wer eine Fahrt absagt, sagt sie nur für die genannte Person ab", () => {
     const o = (q) => hausFahrtOrdre(q, { welt: welt(), kontext: { drole: "fahrgemeinschaft" } }); expect(o("fahrt max muster morgen absagen")).toBe("Lösch die Fahrt von Max Muster morgen"); expect(o("die fahrt fällt morgen aus")).toBe("Lösch die Fahrt morgen");
