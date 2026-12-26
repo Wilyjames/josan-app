@@ -10,7 +10,9 @@ const ENDE = [[/^Ausgeführt/u, "Erledigt."], [/^Zurückgenommen/u, "Zurückgeno
 /** Was die Stadt nicht zeigt : Werkzeuge des Gesprächs (vorlesen, merken, beurteilen), der Kopf mit Name und Uhrzeit, die Lesart. */
 const WEG = ".ja-ic, .ja-antwort-kopf, [aria-hidden='true'], [data-anker='assistent.vorlesen'], [data-anker='assistent.stern'], [data-anker^='assistent.rueckmeldung'], [data-anker='assistent.verstanden'], [data-anker='assistent.frage'], [data-anker='assistent.woher'], [data-anker='assistent.lernt'], .ja-verstanden, .ja-block-t, .ja-hinweise-t, svg, style";
 /** Der Text mit einem Abstand zwischen zwei Teilen : « 3 Personen », nicht « 3Personen ». */
-const tief = (el) => (!el ? "" : [...el.childNodes].map((n) => (n.nodeType === 3 ? n.textContent : n.nodeType === 1 && !/^(?:SVG|STYLE|BUTTON)$/iu.test(n.tagName) && n.getAttribute("aria-hidden") !== "true" ? ` ${tief(n)} ` : "")).join(""));
+const tief = (el) => (!el ? "" : [...el.childNodes].map((n) => (n.nodeType === 3 ? n.textContent : n.nodeType === 1 && !/^(?:SVG|STYLE|BUTTON)$/iu.test(n.tagName) && n.getAttribute("aria-hidden") !== "true" ? ` ${stand(n)}${tief(n)} ` : "")).join(""));
+/** « Die Aufgabe … geben · durchgeführt » : wie der Schritt ausging, steht hinter einem Punkt. */
+const stand = (n) => (n.matches && n.matches(".jab-stand") ? "· " : "");
 const satz = (s) => String(s || "").replace(/\s+/gu, " ").replace(/\s+([.,:;!?])/gu, "$1").trim();
 const wort = (k) => satz([...k.childNodes].filter((n) => !(n.nodeType === 1 && n.getAttribute("aria-hidden") === "true")).map((n) => n.textContent).join(" "));
 /** Ohne Satzzeichen : « Freitag: 3 fehlen » und « Freitag 3 fehlen » sind derselbe Satz. */
@@ -26,7 +28,7 @@ export function zeilenVon(el, wurzel = el) {
     if (n.nodeType !== 1 || /^(?:BUTTON|INPUT|TEXTAREA|SELECT|SVG|STYLE|SUMMARY)$/iu.test(n.tagName) || n.matches("li.ja-karte") || weg(n, wurzel)) continue;
     if (n.tagName === "TR") { ab(); lauf = [[...n.children].map((z) => satz(z.textContent)).filter(Boolean).join(" · ")]; ab(); continue; }
     const dt = n.querySelector(":scope > dt"), dd = n.querySelector(":scope > dd"); if (dt && dd) { ab(); const a = satz(dt.textContent), b = satz(dd.textContent); lauf = [b ? `${a}: ${b}` : a]; ab(); continue; }
-    if (BLOCK.has(n.tagName) || [...n.children].some((k) => BLOCK.has(k.tagName))) { ab(); for (const t of zeilenVon(n, wurzel)) if (out.at(-1) !== t) out.push(t); } else lauf.push(tief(n));
+    if (BLOCK.has(n.tagName) || [...n.children].some((k) => BLOCK.has(k.tagName))) { ab(); for (const t of zeilenVon(n, wurzel)) if (out.at(-1) !== t) out.push(t); } else lauf.push(`${stand(n)}${tief(n)}`);
   }
   ab(); return out;
 }
@@ -49,7 +51,7 @@ export function abbild(wurzel, jetzt = new Date()) {
   }
   // Die Karten einer Antwort (eine Schicht, eine Person) bleiben Karten ; der Rest sind Sätze.
   const kk = [...w.querySelectorAll("li.ja-karte")].filter((x) => !weg(x, w)); if (kk.length) karten = [...karten, ...kk.slice(0, 12).map((x) => ({ name: satz(tief(x.querySelector(".ja-name"))) || "Dazu", zahl: satz(tief(x.querySelector(".ja-pille"))), zeilen: [...x.children].filter((z) => !z.matches(".ja-karte-kopf")).flatMap((z) => zeilenVon(z, w)).filter(Boolean) }))];
-  const rest = [...w.children].filter((x) => x !== karte && !x.contains(karte)), sagt = rest.flatMap((x) => zeilenVon(x, w)), hinweis = new Set([...w.querySelectorAll("p[data-anker='assistent.grenze']")].filter((x) => !x.matches(".ja-kopf")).map((x) => satz(tief(x))));
+  const rest = [...w.children].filter((x) => x !== karte && !x.contains(karte) && x.tagName !== "BUTTON"), sagt = rest.flatMap((x) => zeilenVon(x, w)), hinweis = new Set([...w.querySelectorAll("p[data-anker='assistent.grenze']")].filter((x) => !x.matches(".ja-kopf")).map((x) => satz(tief(x))));
   if (!titel) { const k = w.querySelector(".ja-kopf, .jr-kopf, p[data-anker='assistent.satz']"); const t = k && k.querySelector(".jz-titel"), z = t ? [...k.querySelectorAll(".kpi")].map((x) => satz(tief(x))) : []; titel = (t && z.length ? `${satz(tief(t))}: ${z.join(", ")}` : k && zeilenVon(k, w).join(". ")) || sagt[0] || ""; } if (!titel) return null;
   const Q = /^Quelle:\s*/u, quelle = (sagt.find((t) => Q.test(t)) || "").replace(Q, "").replace(/\.$/u, ""), saetze = sagt.filter((t) => t !== titel && !nackt(titel).includes(nackt(t)) && !hinweis.has(t) && !Q.test(t) && !FUELL.test(t)), grenzen = [...hinweis].filter((t) => t && t !== titel);
   if (w.querySelector("form input, form textarea, form select")) grenzen.push("Hier fehlt noch eine Angabe. Sag sie im Satz dazu, oder mach in der App weiter.");
