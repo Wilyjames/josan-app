@@ -5,7 +5,7 @@ import { rechtOderStandard } from "../../../../rechteSpeicher.js";
 
 const DOKU = { view: "dokumentation" }, PLAN = { view: "plan" }, SCHIRM = ["einsatzleiter", "chefin", "master"], HOECHSTENS = 20;
 export const bauZeit = (f) => zeitraum(f, "woche");
-const kl = (s) => txt(s).toLowerCase(), nenntSakra = (l) => einmal(l.filter((e) => /sakra|sicherungsaufsicht/i.test(txt(e.funktion))).map((e) => e.name));
+const kl = (s) => txt(s).toLowerCase(), nenntSakra = (l) => einmal(l.filter((e) => /sakra|sicherungsaufsicht|(?:^|\s)SA$/i.test(txt(e.funktion))).map((e) => e.name));
 export const BAUTAGEBUCH = {
   "dok-f9": {
     titel: "Bautagebuch der Baustellen", quelle: "Dokumentation (Bautagebuch-Einträge der Baustellen)", ansicht: "dokumentation", darf: (d) => SCHIRM.includes(d) && rechtOderStandard("baustellen.write", d, SCHIRM), braucht: ["plan", "bautagebuch"],

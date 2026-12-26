@@ -15,7 +15,7 @@ const ortWort = (x) => (x.f.baustelle ? ` auf ${x.f.baustelle}` : ""), alt = (x,
 const OHNE_NOTE = "Ein Ergebnis wie „bestanden“ oder „durchgefallen“ führt die App nicht.", QM_ORT = { view: "qmcockpit" };
 const fertigerBogen = (d) => d && d.vorlage === KONTROLLE_VORLAGE_ID && ![Z_ENTWURF, Z_ZU_ERGAENZEN].includes(d.zustand || Z_ENTWURF);
 function kontrollenGemacht(x) {
-  const Q = x.q.dokMappe || {}, jahr = x.heute.slice(0, 4), z = x.f.zeit.genannt ? zeitraum(x.f) : { von: `${jahr}-01-01`, bis: x.heute, wort: "Dieses Jahr" };
+  const Q = { ...x.q.dokMappe }, jahr = x.heute.slice(0, 4), z = x.f.zeit.genannt ? zeitraum(x.f) : { von: `${jahr}-01-01`, bis: x.heute, wort: "Dieses Jahr" };
   if (!Array.isArray(Q.weeks) || Q.wochenFehlend > 0 || !Q.elkontrolle || typeof Q.elkontrolle !== "object" || !Array.isArray(Q.dokumente)) return { gemessen: false, kopf: "Kontrollen: nicht gelesen.", zeilen: [], grenze: "Der Wochenplan oder die Kontrollen konnten gerade nicht ganz gelesen werden. Das ist keine Null.", ziel: QM_ORT };
   const hier = (name) => !x.f.baustelle || klein(name) === klein(x.f.baustelle), ortVon = new Map(), tage = new Set();
   for (const w of Q.weeks) if (w && w.blocks) for (const b of blockDays(w)) {
