@@ -1,7 +1,7 @@
 // SMART-1 · 26.12.2026 — die Reihe 2, nach Ursachen : getrennte Wörter aus dem Diktat, eine Geschichte vor der Bitte, ein Satz ohne sein Hauptwort. Alles erfunden (Donnerstag, 24.12.2026).
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { zusammengesetzt } from "../../lib/assistent/diktatWorte1225.js"; import { kern } from "../../modules/assistent/voll1224/smart1Klar1226.js"; import { smart1Sinn } from "../../modules/assistent/voll1224/smart1Sinn1225.js"; import { gehoertIhm } from "../../modules/assistent/voll1224/gestenSperre1225.js";
-import { firmaSetzen, jetzt, KARTE, laden, lies, weltJetzt } from "./_lies1225.js";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { zusammengesetzt } from "../../lib/assistent/diktatWorte1225.js"; import { kern, teamFeierabend } from "../../modules/assistent/voll1224/smart1Klar1226.js"; import { smart1Sinn } from "../../modules/assistent/voll1224/smart1Sinn1225.js"; import { gehoertIhm } from "../../modules/assistent/voll1224/gestenSperre1225.js";
+import { bueroBefehl, bueroLesen } from "../../modules/assistent/handelnBuero.js"; import { firmaSetzen, jetzt, KARTE, laden, lies, weltJetzt } from "./_lies1225.js";
 beforeAll(async () => { schalterLeserSetzen(() => KARTE); _readFromFuerBank(KARTE); firmaSetzen(); await laden(); }, 60000); afterAll(() => { schalterLeserSetzen(null); _readFromFuerBank({}); });
 const sinn = (s, drole = "chefin") => { const r = smart1Sinn(s, { welt: weltJetzt(), jetzt, drole }); return r ? r.satz || `? ${r.frage}` : null; };
 describe("das Diktat trennt Wörter", () => {
@@ -24,4 +24,14 @@ describe("der Satz sagt es selbst", () => {
 });
 it("das Wörterbuch pflegt der Administrator : jedem anderen bietet Wily die Aufgabe an ihn an", () => {
   for (const s of ["Merk dir das Wort Musti für Musterstadt Gbf", "Du hast Funzel nicht kapiert: damit ist eine Handlampe gemeint"]) { const r = lies(s, "chefin"); expect(r.ziel, s).toBe("unterwegs"); expect(r.text).toContain("Das Wörterbuch pflegt der Administrator."); expect(r.knoepfe).toHaveLength(1); const k = lies(r.knoepfe[0], "chefin"); expect(k.ziel).toBe("g:aufgabe"); expect(k.satz).toContain("Administrator"); expect(lies(s, "master").ziel).toBe("g:wort-merken"); }
+});
+describe("nie die falsche Karte", () => {
+  it.each(["Bestätigung Urlaub für Piet", "Stell die KI ab und bestätige den Datenschutzhinweis im Tagesbericht", "Schreib Bruno, dass Material fehlt, und setz die Aufgabe dazu auf Montag"])("zwei Bedeutungen, eine Frage mit zwei Knöpfen : %s", (s) => { const r = lies(s, "chefin"); expect(r.ziel).toBe("unterwegs"); expect(r.knoepfe).toHaveLength(2); });
+  it.each([["Team fertig, alle nach Hause jetzt", true], ["Die Jungs steigen gerade in den Bus, für heute ist auf der Baustelle keiner mehr", true], ["So, wir machen Schicht im Schacht, sach Bescheid", true], ["Wann ist das Team fertig und nach Hause?", false], ["Das Team ist nicht fertig, keiner geht nach Hause", false], ["Meld das Team ab morgen früh krank", false], ["Team fertig, aber einer ist verletzt, nach Hause geht keiner", false]])("Feierabend ohne das Wort : %s", (s, ja) => { expect(teamFeierabend(s)).toBe(ja); if (ja) { expect(lies(s, "mitarbeiter").ziel).not.toMatch(/ma_(?:leute|problem|ja|nachricht)/u); expect(lies(s, "teamleiter").text).toContain("Feierabend"); } });
+  it("ein Schreiben an einen Kunden : ein Text zum Kopieren, nichts geht hinaus, Mahnungen bleiben in Lexoffice", async () => {
+    for (const s of ["Kunde Drei soll ein paar förmliche Zeilen zur Entschuldigung von uns bekommen, ich unterschreib dann.", "Wenn du gerade Luft hast, entwirf mir ein Schreiben an Kunde Zwei, in dem wir die neuen Zeiten ab Januar ankündigen"]) expect(lies(s, "chefin").ziel, s).toBe("g:schreiben");
+    const karte = async (s) => { const W = { welt: weltJetzt(), jetzt, kontext: { drole: "chefin", person: { name: "Muster Büro" } } }; return bueroLesen(bueroBefehl(s, W), W); }, j = JSON.stringify(await karte("Bereite ein Schreiben für Kunde Drei vor: Entschuldigung"));
+    for (const t of ["Schreiben an Kunde Drei, zum Kopieren", "Betreff: Entschuldigung", "Sehr geehrte Damen und Herren", "Wily hat nichts verschickt"]) expect(j).toContain(t); expect(j).not.toContain("Hiermit teilen wir mit, dass Entschuldigung");
+    expect(JSON.stringify(await karte("Bereite ein Schreiben für Kunde Drei vor: Mahnung"))).toContain("Lexoffice"); expect(JSON.stringify(await karte("Bereite ein Schreiben für Kunde Nirgendwo vor: Gruß"))).toContain("Welcher Kunde?");
+  });
 });
