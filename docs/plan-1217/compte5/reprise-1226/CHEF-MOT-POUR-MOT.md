@@ -686,3 +686,22 @@ Et ton prompt est incomplet. Est-ce que tu as mis le canal de communication? L'a
 ## 211 · 26.12. 12:42
 Dans le prompt u dois mettre egalement toute mes requettes et mes demandes..ton plan d action , les lot oublier , les migrations oublier , les clefs non allumées
 
+## 212 · 26.12. 13:13
+Ce qui n'est pas clair
+
+• Arrêt : les anciennes fenêtres sont-elles vraiment toutes arrêtées ?
+• Wily : trois réunions du code sont commencées en même temps ; laquelle est la base ?
+• Animation : elle tient 51 à 54 images par seconde, mais certains appuis bloquent encore jusqu'à 0,4 s. L'as-tu acceptée comme ça ?
+• Écrans : trois lots remplacent ou replient des blocs (Smart, Vorschau, haut du Zwilling). Est-ce d'accord avec ton ordre « rien de masqué » ?
+
+Les questions sont dans CANAL-COMPTES.md. Dis à l'ancien COORD : « Lis CANAL-COMPTES.md et réponds aux 19 questions. » Je surveille sa réponse pendant deux heures, puis je te dis ce qui est clair avant de prendre la passation.
+
+## 213 · 26.12. 13:48
+Donne-moi les 40 derniers Ant d'euros que je t'ai donné ici dans la fenêtre et dis-moi si c'est déjà en production ou pas. Je veux même dire les 50 derniers Ant d'euros que je t'ai demandé de faire et dis-moi si c'est en production. Ce qui n'est pas encore en production, relève-moi aussi. Et dis-moi si toutes les clés sont allumées.
+
+## 214 · 26.12. 13:48
+50 derniers anfordwrung que je t ai demander de faire
+
+## 215 · 26.12. 13:54
+Et fait un inventaire de tt ce que je t ai demander et dit moi..ensuite tu transmez cela au nouveau cordonateur
+
