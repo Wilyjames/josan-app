@@ -125,7 +125,7 @@ var RECHNER = (() => {
     return { rang: o.rang, titel: o.titel, satz: o.satz, ger: o.minutenGerettet, sic: o.minutenSicher, off: o.minutenOffen + spaet, lage: lageS(o.lage, spaet), kette: ketteS(o.kette), wirk: wirkS(o.kette, r && r.kette), bed: bedS(o.bedingungen),
       schritte: o.schritte.map(s => ({ id: s.schichtId, o: oi(s.schichtId), text: s.text, p: s.personId ? mi(s.personId) : -1, f: s.fahrzeugId ? fi(s.fahrzeugId) : -1, zb: L(s.zuBestaetigen) })),
       eff: L(o.effekte).map(e => ({ art: e.art, text: e.text, min: e.minuten == null ? null : e.minuten, profil: e.profil || '', o: L(e.schichtIds).map(oi) })), hand: L(o.handarbeit).map(h => ({ text: h.text, profil: h.profil || '' })), akt: L(o.aktionen).length,
-      warum: L(o.warum), wahl, p, f, fp: wahl.map(x => x.id + '=' + x.bes.map(q => q.p).sort((a, b) => a - b).join('+') + '/' + (x.fz && x.fz.art !== 'bleibt' ? x.fz.f : '')).sort().join(';') };
+      warum: L(o.warum), ms: o._o && o._o.mass ? { ...o._o.mass, kr: o._o.rang } : null, wahl, p, f, fp: wahl.map(x => x.id + '=' + x.bes.map(q => q.p).sort((a, b) => a - b).join('+') + '/' + (x.fz && x.fz.art !== 'bleibt' ? x.fz.f : '')).sort().join(';') };
   }
   function kandS(r, eid) {
     const l = L(r._k && r._k.kandidaten), id = eid && l.some(k => k.engagementId === eid) ? eid : (l[0] || {}).engagementId, rg = { gewaehlt: 0, moeglich: 1, ausgeschlossen: 2 }, je = new Map();
