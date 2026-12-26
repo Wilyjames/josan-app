@@ -61,7 +61,7 @@ export const REGEL = Object.freeze({
   rechnung_fehlt: { ursache: "rechnung", ding: kompass("rechnung_fehlt"), buendel: true }, rechnung_ueberfaellig: { ursache: "zahlung", ding: alsId("rechnung") },
   lohn_ist_abweichung: { ursache: "stunden", ding: kompass("lohn_ist_abweichung") }, stunden_ohne_lv: { ursache: "projekt", ding: kompass("stunden_ohne_lv") },
   lv_alarm: { ursache: "projekt", ding: kompass("lv_alarm") }, lv_waechter: { ursache: "projekt", ding: (rest) => ({ id: `${/^los:[0-9a-f]{16}/.test(rest) ? "assistent" : "kompass"}:lv_waechter:${rest}` }) },
-  abweichung: { ursache: "abweichung", ding: alsId("abweichung") }, nk_bewertung_offen: { ursache: "abweichung", ding: kompass("nk_bewertung_offen") }, bg_anzeige_frist: { ursache: "unfall", ding: kompass("bg_anzeige_frist") },
+  abweichung: { ursache: "abweichung", ding: alsId("abweichung") }, nk_bewertung_offen: { ursache: "abweichung", ding: kompass("nk_bewertung_offen") }, nk_frist_ueberschritten: { ursache: "abweichung", ding: kompass("nk_frist_ueberschritten") }, nk_wirksamkeit_offen: { ursache: "abweichung", ding: kompass("nk_wirksamkeit_offen") }, bg_anzeige_frist: { ursache: "unfall", ding: kompass("bg_anzeige_frist") },
   traeger_ohne_recht: { ursache: "recht", ding: kompass("traeger_ohne_recht") },
   aufgabe_ueberfaellig: { ursache: "ablauf", ding: alsId("aufgabe") }, aufgabe_blockiert: { ursache: "ablauf", ding: alsId("aufgabe") },   // A1 25.12 : u-vorgang.js
 });

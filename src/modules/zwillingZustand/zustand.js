@@ -136,9 +136,9 @@ const abdruck = (m) => JSON.stringify([m.gemessen, m.fakten.map((f) => [f.id, f.
 /** Appelé à chaque calcul de la file (clé AN) : retient la dernière mesure et la publie plus tard. */
 export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms) => setTimeout(f, ms) } = {}) {
   if (!messung || !messung.gemessen.length || nichtAllesGeladen()) return false;   // A4 24.12 : une lecture tombée → rien ne part ; le serveur fermait « LN fehlt » pour tous, faute de l'avoir relu ici
-  GEMESSEN = messung; const a = abdruck(messung);
+  GEMESSEN = messung; if (liveAn()) for (const f of messung.fakten) GEKANNT.add(String(f.id).toLowerCase()); const a = abdruck(messung);
   if ((a === letzterAbdruck || schonGesagt(messung)) && !(pulsAn() && letzteZeit > 0 && jetzt - letzteZeit >= PULS_MS)) return false;   // K-R8 : AUS → comme hier
-  wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false; const nachGeste = jetzt < gesteBis && !!tor && tor.liestNach === true; if (nachGeste) gesteBis = 0; const eilt = gewachsen(messung) || nachGeste;   /* JUMEAU-2 24.12 : après un geste de la personne (décision fermée), la mesure part en secondes comme un fait neuf */   // Z0 23.12 (en bas) : ce que le serveur ne connaît pas encore part en secondes, pas après une minute
+  wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false; const nachGeste = jetzt < gesteBis && !!tor && tor.liestNach === true; if (nachGeste) gesteBis = 0; const eilt = gewachsen(messung) || nachGeste || geschrumpft(messung);   /* JUMEAU-2 24.12 : après un geste de la personne (décision fermée), la mesure part en secondes comme un fait neuf */   // Z0 23.12 (en bas) : ce que le serveur ne connaît pas encore part en secondes, pas après une minute
   const warte = eilt ? Math.max(SOFORT_RUHE_MS, letzteZeit + SOFORT_ABSTAND_MS - jetzt) : Math.max(0, letzteZeit + MELDEN_MS - jetzt); if (eilt && sofortPlanen(warte, jetzt, planen)) return true;
   if (!zustandBeobachten.geplant) {
     zustandBeobachten.geplant = true;
@@ -161,7 +161,7 @@ export async function zustandJetztMelden() {
   } catch { MELDUNG = "fehler"; abgleichFehler(); nochEinmal(m); return null; }
 }
 /** Bancs : remet la publication à zéro. */
-export function _zustandZuruecksetzen() { gesteBis = 0; clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; GESAGT.clear(); letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
+export function _zustandZuruecksetzen() { gesteBis = 0; GEKANNT.clear(); clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; GESAGT.clear(); letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
 // K-R8 (C3, 19.12) — le pouls (utilisé par zustandBeobachten, plus haut) : sous concept:v2_ueberwachung_server_1219 AN, une mesure INCHANGÉE est republiée au plus toutes les 30 min,
 // pour que le gardien serveur (20261219691900) distingue « ohne Messung » d'une situation stable. AUS : seulement quand la mesure change, comme hier.
 export const PULS_MS = 30 * 60 * 1000;
@@ -214,12 +214,20 @@ export const sofortAbgleichAn = () => zustandAn() && sofortAn(); const alleWoche
  *  le menu, le Leitwerk et Mein Zwilling lisent la même file. AUS : null, la file telle quelle. */
 export const eigeneMessung = (profil, stand = STAND) => (sofortAn() && stand ? eigeneSicht(profil, stand.fakten, GEMESSEN, { alleWochen: alleWochen() }) : null);
 /** 23.12 (même clé) — la file du serveur avec ce que ce navigateur vient de mesurer : le nombre n'attend plus la publication et la relecture. */
-export const standMitEigenen = (profil, stand = STAND) => (sofortAn() ? mitEigenen(profil, stand, GEMESSEN, { alleWochen: alleWochen(), katalog: (r) => katalogSagt(stand.ich, r) }) : null);
+export const standMitEigenen = (profil, stand = STAND) => (sofortAn() ? mitEigenen(profil, stand, GEMESSEN, { alleWochen: alleWochen(), katalog: (r) => katalogSagt(stand.ich, r), ...(liveAn() ? { kannte: (id) => GEKANNT.has(id) } : {}) }) : null);
 export const nichtSelbst = (profil) => (sofortAn() ? fremdGemessen(profil, alleWochen()) : []);
 /** Le nom d'un Nachweis : ce que ce profil peut lire (zwillingNeu/kern/nachweisName.js). */
 function mitNamen(profil, fakten) {
   if (!fakten.some((f) => f && NACHWEIS_REGELN.includes(f.regel))) return fakten;
   const eigene = new Map(((GEMESSEN && GEMESSEN.fakten) || []).filter((f) => NACHWEIS_REGELN.includes(f.regel)).map((f) => [f.id, f])); return fakten.map((f) => nameFuer(profil, f, eigene));
+}
+// RADAR 26.12 (Z4, clé echtzeit:tabellen_1226) — UN RISQUE RÉGLÉ PART TOUT DE SUITE. Réglé sur un autre appareil, il restait ici de 20 secondes à une minute : la mesure ne le
+// contenait plus, mais la file du serveur le gardait jusqu'à la prochaine publication. Ce que CET appareil a mesuré lui-même et ne trouve plus quitte sa liste aussitôt ;
+// la mesure part en secondes, pour que le serveur le ferme aussi chez ceux qui ne le mesurent pas. Une source non lue ne ferme rien : sa règle n'est alors pas « mesurée ».
+const GEKANNT = new Set(), liveAn = () => { try { return schalterAn("echtzeit:tabellen_1226") === true; } catch { return false; } };
+function geschrumpft(m) {
+  if (!liveAn() || !sofortAn() || !tor || !tor.liestNach || !GEMELDET_IDS || ABGLEICH === "fehler" || sofortZahl >= SOFORT_MAX) return false;
+  const da = kennung(m), regeln = new Set(m.gemessen); return [...GEMELDET_IDS].some((k) => !k.startsWith("r:") && !da.has(k) && regeln.has(k.split(":")[0]));
 }
 const kennung = (m) => new Set([...m.gemessen.map((r) => `r:${r}`), ...m.fakten.map((f) => f.id)]);
 function gewachsen(m) {
