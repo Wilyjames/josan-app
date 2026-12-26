@@ -34,6 +34,7 @@ export const RESSOURCEN_WIDERRUF = Object.freeze({
   aufrechnungSetzen: { porte: "aufrechnungSetzenZurueck", text: "Die Aufrechnung wieder wie vorher schalten" },
   ausgabeEinordnen: { porte: "ausgabeEinordnenZurueck", text: "Die Einordnung wieder wie vorher setzen" },
   wocheBegruenden: { porte: "wocheBegruendenZurueck", text: "Die alte Begründung wieder einsetzen" },
+  lieferungMitBestellung1226: { porte: "lieferungMitBestellung1226Zurueck", text: "Den Bestand und die Bestellung wieder auf den alten Stand setzen" },
   artikelZahlSetzen: { porte: "artikelZahlSetzenZurueck", text: "Die alte Zahl wieder eintragen" },
   artikelAnlegen: { porte: "artikelAnlegenZurueck", text: "Den neuen Artikel wieder entfernen" },
   artikelLoeschen: { porte: "artikelLoeschenZurueck", text: "Den Artikel aus dem Papierkorb zurückholen" },

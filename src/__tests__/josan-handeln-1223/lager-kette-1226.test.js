@@ -1,0 +1,22 @@
+// Z1 (26.12.2026) : « Bestell 20 Warnleuchten nach », dann « Die Lieferung ist da » : die Bestellung ist mit erledigt, das Zurück öffnet sie wieder. Echte Türen, erfundene Welt.
+import { it, expect, vi, beforeEach } from "vitest";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+const KARTE = {};
+vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
+vi.mock("../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
+const { MEM, setDemo } = await import("../../lib/storage.js"), { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/assistent/handelnBuero.js"), { auftragAusfuehren, rueckgaengigAusfuehren } = await import("../../lib/assistent/auftragLauf.js"), { lagerBestellungen, lieferungZu } = await import("../../modules/assistent/voll1224/lagerKette1226.js"), { vorJaNeuLesen } = await import("../../modules/assistent/handelnFrisch.js"), { koordinationRepository } = await import("../../modules/koordination/repository.js");
+const JETZT = new Date(), k = { drole: "material", person: { name: "Mona Lager" } }, inventar = () => MEM["state:material"].inventar[0], todo = () => MEM["state:koordination"].todos.find((t) => /nachbestellen/u.test(t.titel)), akteur = { name: "Mona Lager", rolle: "material" };
+const welt = () => ({ wissen: { r_material: MEM["state:material"] }, file: {}, data: { stammdaten: { mitarbeiter: [], kunden: [] }, weeks: [] } }), o = () => ({ welt: welt(), kontext: k, jetzt: JETZT, lesen: { rsPause: 0, koord: () => koordinationRepository.uebersicht({ drole: "material" }) } }), Tu = () => mitBueroTueren({ sende: async () => ({}), gehZu: () => {} });
+const karte = async (q) => { const b = bueroBefehl(q, o()); expect(b && b.buero, q).toBeTruthy(); return bueroLesen(b, o()); }, zeile = (b, n) => (b.entwurf.zeilen.find((z) => z[0] === n) || [])[1], ja = async (q) => { const b = await karte(q); expect(b.blockiert, `${q}: ${JSON.stringify(b.pruefungen)}`).toBe(false); expect(await vorJaNeuLesen(b, o()), q).toBe(null); const lauf = await auftragAusfuehren(b.auftrag, { akteur, tueren: Tu(), speicher: null, frage: "x" }); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); return { b, lauf }; };
+beforeEach(() => { for (const x of Object.keys(MEM)) delete MEM[x]; setDemo(false); schalterLeserSetzen(() => KARTE); KARTE["josan:zwilling_eins_1223"] = "an"; MEM["state:material"] = { inventar: [{ id: "a2", name: "Warnleuchte", kategorie: "absperrung", einheit: "Stück", bestand: 30, mindest: 1 }], bewegungen: [], rueckgaben: [], verbrauch: [], miete: [] }; });
+it("bestellt, geliefert, erledigt ; und zurück", async () => {
+  await ja("Bestell 20 Warnleuchten nach"); expect(todo().status).not.toBe("erledigt");
+  const t = await karte("Die Lieferung ist da, 12 Warnleuchten"); expect(zeile(t, "Fehlen noch")).toBe("8"); expect(t.auftrag.schritte[0].porte).toBe("artikelZahlSetzen");
+  const { b, lauf } = await ja("Die Lieferung ist da, 20 Warnleuchten"); expect(zeile(b, "Bestellt")).toMatch(/^20, bis /u); expect(inventar().bestand).toBe(50); expect(todo().status).toBe("erledigt");
+  const w = await rueckgaengigAusfuehren(lauf, { tueren: Tu(), akteur }); expect(w.ok, JSON.stringify(w.bericht)).toBe(true); expect(inventar().bestand).toBe(30); expect(todo().status).not.toBe("erledigt");
+}, 30000);
+it("ohne Bestellung bleibt die Lieferung, was sie war", async () => { const { lauf } = await ja("Die Lieferung ist da, 5 Warnleuchten"); expect(inventar().bestand).toBe(35); expect(lauf.ok).toBe(true); });
+it("nur derselbe Artikel zählt, und bei mehreren die mit derselben Menge", () => {
+  const T = (id, titel, status = "offen") => ({ id, titel, status, createdAt: id }), ja2 = { offen: (t) => t.status === "offen", darf: () => true }, l = lagerBestellungen([T("1", "10 × Warnleuchte nachbestellen"), T("2", "1.200 × Warnleuchte nachbestellen"), T("3", "10 × Warnleuchte LED nachbestellen"), T("4", "Warnleuchte prüfen"), T("5", "5 × Warnleuchte nachbestellen", "erledigt")], { name: "Warnleuchte" }, ja2);
+  expect(l.map((x) => [x.id, x.menge])).toEqual([["1", 10], ["2", 1200]]); expect(lieferungZu(l, 1200).aufgabe.id).toBe("2"); expect(lieferungZu(l, 3)).toMatchObject({ aufgabe: null }); expect(lieferungZu([], 3)).toEqual({ zeilen: [], offen: [], aufgabe: null });
+});

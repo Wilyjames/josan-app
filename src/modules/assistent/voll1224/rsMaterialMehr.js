@@ -3,7 +3,7 @@
 //  location (prolonger, rendre, stornieren, Kaution, neuve), quantité ou remise corrigée. Appelé par handelnRessourcen.js ; chaque porte est celle de l'écran, son droit aussi.
 //  Un motif que l'écran exige se demande ici, avec un bouton. Rien n'est deviné : ce qui manque est nommé.
 // ============================================================
-import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
+import { bestellungenLesen, lieferungZu, lagerTueren } from "./lagerKette1226.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 import { txt, klein, nein, maVon, orteIm, orteImSatz, tagLesen, datumZahlen, rufNeu, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { holen, frisch, schreiben, recht, ohneRecht, GEAENDERT, oeffnen } from "./rsLesen.js"; import { grundSatz, tagVorbei } from "./rsKraftBelege.js"; import { antwortBauen } from "./rechnen.js"; import { euro } from "./geldHilfe.js";
 
@@ -53,7 +53,8 @@ export async function bestandLesen(o0, h) {
 }
 export async function lieferungLesen(o0, h) {
   const r = await einer(o0, h); if (r.halt) return r; const { o, a, s } = r, m = mengen(ohneName(h.ziffern(o.satz), a)); const zeilen = [["Artikel", txt(a.name)], ["Bestand bisher", zahl(s.bestand)]]; if (m.length !== 1 || !(m[0] > 0)) return { halt: `Wie viele sind gekommen? Zum Beispiel: Die Lieferung ist da, 25 ${txt(a.name)}`, zeilen }; const neu = Math.round((Number(a.bestand || 0) + m[0]) * 100) / 100;
-  return { zeilen: [...zeilen, ["Geliefert", zahl(m[0])], ["Bestand neu", zahl(neu)]], offen: ["Die Bestellung selbst führt die App nicht. Steht dafür eine Aufgabe offen, hak sie danach ab."], schritt: { porte: "artikelZahlSetzen", args: { id: a.id, feld: "bestand", wert: neu, vorher: a.bestand ?? 0, ...recht(o) }, text: `${zahl(m[0])} × ${txt(a.name)} zum Bestand nehmen` } };
+  const B = lieferungZu(await bestellungenLesen(o, a), m[0], zahl);   // Z1 26.12 (lagerKette1226.js) : die Bestellung, zu der diese Ware gehört
+  return { zeilen: [...zeilen.slice(0, 1), ...B.zeilen, ...zeilen.slice(1), ["Geliefert", zahl(m[0])], ["Bestand neu", zahl(neu)]], offen: B.zeilen.length ? B.offen : ["Eine offene Bestellung dafür steht nicht in den Aufgaben."], schritt: { porte: B.aufgabe ? "lieferungMitBestellung1226" : "artikelZahlSetzen", args: { id: a.id, feld: "bestand", wert: neu, vorher: a.bestand ?? 0, ...(B.aufgabe ? { aufgabe: { id: B.aufgabe.id, stand: B.aufgabe.stand } } : {}), ...recht(o) }, text: `${zahl(m[0])} × ${txt(a.name)} zum Bestand nehmen` } };
 }
 export async function artikelNeuLesen(o, h) {
   const r = await holen(o, "rsMaterial"); if (r.halt) return r; const s = h.ziffern(rein(o.satz)); const nach = (/\bartikel\p{L}*\s*(?:an\b)?\s*(?::|,|\s(?:namens|mit\s+dem\s+namen)\s)?\s*(.+)$/iu.exec(s) || [])[1] || ""; const roh = txt(nach.replace(/^(?:an|namens)\s*:?\s*/iu, "")), menge = /(?:,|\s)\s*(\d{1,6}(?:,\d+)?)\s*(stück|stk|meter|m|paar|rollen?|liter|kg|satz)?\s*(?:(?:sind\s+)?(?:im\s+lager|da|vorhanden|auf\s+lager))?\s*$/iu.exec(roh.replace(/\s+an$/iu, ""));
@@ -174,6 +175,7 @@ const mieteZurueck = (name, extra) => async ({ id, ...p }) => schreiben(async ()
 const ohneBuchung = async ({ ergebnis, von, ...p }) => { const zu = ohneRecht("material", p); if (zu) return zu; return schreiben(async () => { await (await repo()).bewegungLoeschen((ergebnis || {}).id, von, RUECKNAHME); return { ok: true }; }); };
 
 export const materialMehrTueren = () => ({
+  ...lagerTueren(zahlSetzen("bestand")),
   artikelZahlSetzen: async ({ feld, wert, vorher, ...p } = {}) => zahlSetzen(feld)(p, wert, vorher),
   artikelZahlSetzenZurueck: async ({ feld, wert, vorher, ...p } = {}) => zahlSetzen(feld)(p, vorher, wert),
   artikelAnlegen: async ({ name, bestand, einheit, ruf, ...p } = {}) => schreiben(async () => { const a = await (await repo()).inventarSpeichern({ name, bestand, einheit, kategorie: "sonstiges", clientRequestId: ruf }, R(p)); return { ok: true, id: a.id }; }),
