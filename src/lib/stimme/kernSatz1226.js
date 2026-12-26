@@ -23,7 +23,7 @@ const STUECK = [["tankbeleg", "tank beleg"], ["krankmeldung", "krank meldung"]],
 export const KERN_GANZ = Object.freeze(LISTE);
 export const istKern = (s) => DA.has(s);
 export const KERN_SAETZE = Object.freeze(LISTE.map(teilen));
-const ohneZahl = (s) => s.replace(/ für \S+ euro/, "").replace(/ \S+ minuten/, "");
+const FRAGT = /^(?:wer|wo|was|wann|welche[rsnm]?|hat|ist|sind|gibt|zeig|warum|wie) /, ohneZahl = (s) => s.replace(/ für \S+ euro/, "").replace(/ \S+ minuten/, "");
 export const GRENZE = Object.freeze({ sicher: 0.36, nah: 0.3, zeig: 0.5 });
 
 /** Fast wörtlich einer dieser Sätze (« Ich will einen Schaden milden ») ? → der Satz oder null. Zahlen und Tage müssen gleich sein. */
@@ -31,6 +31,14 @@ const FEST = /\b(?:heute|morgen|nächste|kein|nicht|\S*(?:zehn|zig|ßig|hundert|
 export function kernNah(t) {
   const x = String(t || "").toLowerCase().replace(/[^a-zäöüß0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); if (DA.has(x)) return x; if (x.split(" ").length < 3) return null;
   const l = LISTE.map((s) => ({ s, d: klangAbstand(s, x) })).sort((a, b) => a.d - b.d); return l[0].d <= 0.1 && l[1].d - l[0].d >= 0.04 && fest(l[0].s) === fest(x) ? l[0].s : null;
+}
+/** Die Zahl kommt aus dem Text des Servers, nie aus der Liste (« für 40 Euro » → « für 50 Euro »). */
+export function mitZahl(satz, t) { const z = String(t || "").match(/\d+/g) || []; return z.length === 1 ? satz.replace(/\S+(?= (?:euro|minuten)\b)/i, z[0]) : satz; }
+/** Ein halb verhörter Text (« Ich brauche, meine Korsche ») : der Satz, der am nächsten klingt, zum Antippen ; null, wenn keiner nah genug ist oder die Person fragt. Gemessen : bis 0.35 kein fremder Satz. */
+export function kernFern(t, grenze = 0.35) {
+  const x = String(t || "").toLowerCase().replace(/[^a-zäöüß0-9 ]+/g, " ").replace(/\s+/g, " ").trim(), n = x.split(" ").length; if (n < 2 || n > 9 || FRAGT.test(x)) return null;
+  const zahl = (x.match(/\d+/g) || []).length, glatt = ohneZahl(x.replace(/ (?:um|mit) (?=\d+ minuten)/, " ").replace(/ vor (?=\d+ euro)/, " für ")); if (zahl > 1) return null;
+  const l = LISTE.filter((s) => HAT_ZAHL.test(s) === (zahl === 1)).map((s) => ({ s, d: klangAbstand(ohneZahl(s), glatt) })).sort((a, b) => a.d - b.d); return l.length && l[0].d < grenze ? mitZahl(l[0].s, x) : null;
 }
 /** `kern` : was der Motor nur mit KERN_SAETZE hörte ; `frei` : was er frei hörte (Texte, klein). → { text } sicher, { meinst: [a, b] } zum Antippen, oder null : kein Satz dieser Liste. */
 export function kernUrteil(kern, frei, G = GRENZE) {
