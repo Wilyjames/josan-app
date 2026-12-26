@@ -4426,7 +4426,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "lohn",
-     "anker": "lohn",
+     "anker": "lohn-konstat-monat",
      "ort": "Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226)"
     }
    ],
@@ -4460,7 +4460,10 @@
    "text": "Einsatzleitung, droit retiré dans la même session, tente durchfuehrungRepository.alleZuruecknehmen : refus",
    "rezept": {
     "schirm": "lohn",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleZuruecknehmen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226) »"
+    "anker": [
+     "lohn-konstat-monat"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonstatMonat.jsx:36 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleZuruecknehmen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226) »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|durchfuehrung|einsatzleiter#kontrolle"
@@ -11755,7 +11758,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "lohn",
-     "anker": "lohn",
+     "anker": "lohn-konstat-monat",
      "ort": "Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226)"
     }
    ],
@@ -11787,7 +11790,10 @@
    "text": "Einsatzleitung écrit durchfuehrungRepository.alleZuruecknehmen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohn",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleZuruecknehmen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226) »"
+    "anker": [
+     "lohn-konstat-monat"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonstatMonat.jsx:36 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleZuruecknehmen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226) »"
    }
   },
   {

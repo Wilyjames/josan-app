@@ -4705,7 +4705,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "lohn",
-     "anker": "lohn",
+     "anker": "lohn-konstat-monat",
      "ort": "Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226)"
     },
     {
@@ -4816,7 +4816,10 @@
    "text": "Einsatzleitung : « Rückgängig » d'un constat « durchgeführt » posé en lot : les Schichten que CE geste a posées redeviennent « offen » en une écriture (state:durchfuehrung) (durchfuehrungRepository.alleZuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "lohn",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleZuruecknehmen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226) »"
+    "anker": [
+     "lohn-konstat-monat"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonstatMonat.jsx:36 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleZuruecknehmen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226) »"
    },
    "kontrollParameter": {
     "RÜCKWEG": {
@@ -4881,7 +4884,7 @@
     {
      "profil": "qm",
      "schirm": "lohn",
-     "anker": "lohn",
+     "anker": "lohn-konstat-monat",
      "ort": "Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226)"
     }
    ],
@@ -4915,7 +4918,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente durchfuehrungRepository.alleZuruecknehmen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohn",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleZuruecknehmen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226) »"
+    "anker": [
+     "lohn-konstat-monat"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonstatMonat.jsx:36 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleZuruecknehmen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226) »"
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleZuruecknehmen#kontrolle"
@@ -4975,13 +4981,13 @@
     {
      "profil": "einsatzleiter",
      "schirm": "lohn",
-     "anker": "lohn",
+     "anker": "lohn-konstat-monat",
      "ort": "Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226)"
     },
     {
      "profil": "gf",
      "schirm": "lohn",
-     "anker": "lohn",
+     "anker": "lohn-konstat-monat",
      "ort": "Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226)"
     }
    ],
@@ -5018,7 +5024,10 @@
    "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit durchfuehrungRepository.alleZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohn",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleZuruecknehmen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226) »"
+    "anker": [
+     "lohn-konstat-monat"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonstatMonat.jsx:36 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleZuruecknehmen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten ohne Feststellung › Rückgängig (clé lohn:konstat_monat_1226) »"
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleZuruecknehmen#kontrolle"
