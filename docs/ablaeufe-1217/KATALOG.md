@@ -223,7 +223,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `inventur` — 20 Datei(en)
+### `inventur` — 21 Datei(en)
 
 - `src/lib/assistent/alltagWeg1226.js`
 - `src/lib/assistent/freieSaetze1225.js`
@@ -239,6 +239,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/modules/assistent/ausNebensatz1225.js`
 - `src/modules/assistent/kurzBuero1225.js`
 - `src/modules/assistent/voll1224/amtZu1225.js`
+- `src/modules/assistent/voll1224/fehltRest1226.js`
 - `src/modules/assistent/voll1224/freiMaterial1225.js`
 - `src/modules/assistent/voll1224/klartext1225.js`
 - `src/modules/assistent/voll1224/materialWort1225.js`
