@@ -18,8 +18,10 @@ const SUPA = readFileSync(fileURLToPath(new URL("../../supabase.js", import.meta
 // `fehlerZaehlerFetch(…)` (lib/fehlerZaehler.js) : un pur observateur — chaque requête appelle la fonction intérieure,
 // donc passe par demoWeltFetch ; son envoi (client_fehler_zaehlen) passe par supabase.rpc, donc par la même garde.
 // L'expression l'admet en option, comme frischeFetch ; la garde demoWeltFetch reste exigée au cœur, mot pour mot.
-const verdrahtet = (q) => /import \{ demoWeltFetch \} from "\.\/lib\/demoWeltNetz\.js";/.test(q)
-  && /createClient\(welt\.url, welt\.key, \{ global: \{ fetch: (?:fehlerZaehlerFetch\()?(?:frischeFetch\()?(?:teilenFetch\()?ohneSitzungFetch\(\(\) => demoWeltFetch\(globalThis\.fetch\)\)\)?\)?\)? \}(?:, auth: \{ storage: sitzungsSpeicher\(.*?\) \})? \}\)/.test(q);
+// HOTFIX 25.12 (netz:lese_sammler_1225) : le sammler s'intercale AU-DEDANS ; il n'est admis que s'il a lui-même demoWeltFetch pour seul fetch.
+const sammlerDicht = (q) => !q.includes("SAMMLER ||") || q.includes("var SAMMLER = sammelFetch((u, o) => demoWeltFetch(globalThis.fetch)(u, o), {");
+const verdrahtet = (q) => sammlerDicht(q) && /import \{ demoWeltFetch \} from "\.\/lib\/demoWeltNetz\.js";/.test(q)
+  && /createClient\(welt\.url, welt\.key, \{ global: \{ fetch: (?:fehlerZaehlerFetch\()?(?:frischeFetch\()?(?:teilenFetch\()?ohneSitzungFetch\(\(\) => (?:SAMMLER \|\| )?demoWeltFetch\(globalThis\.fetch\)\)\)?\)?\)? \}(?:, auth: \{ storage: sitzungsSpeicher\(.*?\) \})? \}\)/.test(q);
 
 async function sendetNachAussen(wrap, aktiv) {
   const echt = vi.fn(async () => new Response("[]", { status: 200 }));
@@ -47,7 +49,11 @@ describe("Demo-Welt palette · kein Netz", () => {
   });
   it("supabase.js passe chaque requête du client par la garde", () => { expect(verdrahtet(SUPA)).toBe(true); });
   it("Mutant : la garde retirée de supabase.js → ROUGE", () => {
-    const mut = SUPA.replace("ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))", "ohneSitzungFetch(() => globalThis.fetch)");
+    const mut = SUPA.replace("ohneSitzungFetch(() => SAMMLER || demoWeltFetch(globalThis.fetch))", "ohneSitzungFetch(() => SAMMLER || globalThis.fetch)");
+    expect(mut).not.toBe(SUPA); expect(verdrahtet(mut)).toBe(false);
+  });
+  it("Mutant : le sammler lit sans la garde → ROUGE", () => {
+    const mut = SUPA.replace("sammelFetch((u, o) => demoWeltFetch(globalThis.fetch)(u, o), {", "sammelFetch((u, o) => globalThis.fetch(u, o), {");
     expect(mut).not.toBe(SUPA); expect(verdrahtet(mut)).toBe(false);
   });
   it("Mutant : un SECOND `global: { fetch }` glissé après `auth` → ROUGE (il écraserait le filet)", () => {
@@ -55,8 +61,8 @@ describe("Demo-Welt palette · kein Netz", () => {
     expect(mut).not.toBe(SUPA); expect(verdrahtet(mut)).toBe(false);
   });
   it("Mutant : le câblage déplacé hors de `global` → ROUGE", () => {
-    const mut = SUPA.replace("{ global: { fetch: fehlerZaehlerFetch(frischeFetch(teilenFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))))) }",
-      "{ global: { fetch: globalThis.fetch }, x: { fetch: fehlerZaehlerFetch(frischeFetch(teilenFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))))) }");
+    const mut = SUPA.replace("{ global: { fetch: fehlerZaehlerFetch(frischeFetch(teilenFetch(ohneSitzungFetch(() => SAMMLER || demoWeltFetch(globalThis.fetch))))) }",
+      "{ global: { fetch: globalThis.fetch }, x: { fetch: fehlerZaehlerFetch(frischeFetch(teilenFetch(ohneSitzungFetch(() => SAMMLER || demoWeltFetch(globalThis.fetch))))) }");
     expect(mut).not.toBe(SUPA); expect(verdrahtet(mut)).toBe(false);
   });
   it("Mutant : une garde qui laisse passer → ROUGE", async () => {

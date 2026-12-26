@@ -7632,12 +7632,12 @@
    ]
   },
   "src/modules/maTeamB1/teamLeser.js": {
-   "lignes": 42,
+   "lignes": 41,
    "tranches": [
     [
      1,
-     42,
-     "Porte unique des lectures sous auth.uid de Team : teamLeser(nurLesen) rend fuerDich (team_fuer_dich_lesen, requête partagée fuerDichEinmal), gruppenMeine (team_gruppen_meine), alleLesen (team_alle_*), tauschLesen (team_tausch_lesen), antraege (sonstigeAntraegeRepository.uebersicht, erreur levée si lesbarAn et leseFehlerFuer(SONSTIGE_KEY)) ; en Nur-Ansicht toutes rendent null sans appel, en monde palette aucune ne part. Lectures seulement, aucune écriture."
+     41,
+     "Porte unique des lectures sous auth.uid de Team : teamLeser(nurLesen) rend fuerDich (team_fuer_dich_lesen, requête partagée fuerDichEinmal), gruppenMeine (team_gruppen_meine), alleLesen (team_alle_*), tauschLesen (team_tausch_lesen), antraege (sonstigeAntraegeRepository.uebersicht, erreur levée si lesbarAn et leseFehlerFuer(SONSTIGE_KEY)) ; en Nur-Ansicht toutes rendent null sans appel, en monde palette aucune ne part. Lectures seulement, aucune écriture. 25.12 : Gruppen und « Alle Mitarbeiter » lesen ohne Netz die Kopie des Geräts (chat/letzterFaden1225.js), nur Lesen."
     ]
    ]
   },

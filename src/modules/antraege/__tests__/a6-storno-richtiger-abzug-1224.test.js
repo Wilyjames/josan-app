@@ -43,7 +43,7 @@ describe("la porte", () => {
 describe("le Zwilling", () => {
   it("Rückgängig d'un Abzug : le sien, pas le premier de la liste", async () => {
     await legen([NOV]);
-    const g = zwilling("vorschussAbziehen"), erg = JSON.parse(JSON.stringify(await g.ausfuehren({ ...E, monat: "2026-12", betrag: null }, {})));
+    const g = zwilling("vorschussAbziehen"), erg = JSON.parse(JSON.stringify(await g.ausfuehren({ ...E, monat: "2026-12", betrag: null }, { mensch: true })));   // ein Mensch hat Ja gesagt ; ohne ihn liest der Lohn zuerst frisch (paieMonat1223.js#allein, 25.12.)
     expect(await monate()).toEqual(["2026-11", "2026-12"]);
     await g.rueckgaengig(E, {}, erg);
     expect(await monate()).toEqual(["2026-11"]);

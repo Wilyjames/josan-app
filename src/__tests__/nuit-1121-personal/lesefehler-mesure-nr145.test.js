@@ -46,10 +46,11 @@ beforeAll(async () => {
   });
   for (const m of ["warn", "log", "info", "error"]) vi.spyOn(console, m).mockImplementation(() => {});
   SB = await import("../../supabase.js");
-  await import("../../data/backendFlag.js");   // il pose SON lecteur de la clé : on pose le nôtre après lui
+  BF = await import("../../data/backendFlag.js"); BF._readFromFuerBank({ "netz:lese_sammler_1225": "aus" });   /* 25.12 : ici on mesure la reprise seule ; la fenêtre du lecteur groupé (25 ms) a son essai dans nuit-1123-lese-reprise */   // il pose SON lecteur de la clé : on pose le nôtre après lui
   LR = await import("../../data/leseReprise.js");
 }, 60000);
-afterAll(() => { LR._leseRepriseFuerBank(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(); });
+let BF;
+afterAll(() => { BF._readFromFuerBank(null); LR._leseRepriseFuerBank(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(); });
 beforeEach(() => { LR._leseRepriseFuerBank(); LR.leseRepriseSchalterSetzen((k) => k === LR.LESE_REPRISE_SCHALTER); vi.useFakeTimers(); aufrufe.length = 0; t0 = Date.now(); });
 afterEach(() => { vi.useRealTimers(); });
 

@@ -304,7 +304,9 @@ describe("§17.2 · première tranche de bout en bout sur les écrans", () => {
   it("§17.2 · étape 7 (source) : le calcul de la tranche ne touche ni réseau, ni stockage, ni base, ni paquet", () => {
     const r = reinheit(join(HIER, "../../ansicht/tranche172.js"));
     expect(r.verboten).toEqual([]);
-    expect(r.dateien.every((f) => f.includes("/src/modules/v2/"))).toBe(true);
+    // 25.12.2026 : hors de la V2, un seul fichier, nommé : la pause légale de la maison (personal/ruhe1225.js, 42b537e5aee ; même exception que
+    // ziel/__tests__/reinheit.test.js). Un import de plus s ajouterait à cette liste.
+    expect(r.dateien.filter((f) => !f.includes("/src/modules/v2/")).map((f) => f.slice(f.indexOf("/src/")))).toEqual(["/src/lib/pauseRegel.js"]);
   });
 
   it("§17.2 · contre-épreuve : les espions voient bien une écriture quand il y en a une", async (ctx) => {

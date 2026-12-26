@@ -199,6 +199,9 @@ const DYNAMISCHE_STELLEN = [
   //  valeur { lat, lon } — préfixe « geolink: » inscrit le même jour dans
   //  ERLAUBTE_PREFIXE (sammler.js) — lu, sain.
   "lib/kartenlink.js  key",
+  // 25.12.2026 (netz:letzter_stand_1225) : sans réseau, à qui appartient la copie de l'appareil et y a-t-il une session ? `n` / `k` ne sont lus que s'ils
+  //  portent le nom qu'auth-js donne lui-même (sb-…-auth-token) ; lecture seule, rien n'est écrit, il n'en sort que l'id du compte ou un oui — lu, sain.
+  "lib/letzterStand1225.js  n",
   // 23.12.2026 (MA-TELEFON) : `k` vient de la liste nommée ORTE du même fichier (les listes d'attente), lue seulement, jamais écrite — lu, sain.
   "lib/netzTraegtWieder.js  k",
   // 11.11.2026 (hotfix neu-laden) : `zuletztNeuGeladen` lit `lager.getItem(k)`
@@ -208,6 +211,7 @@ const DYNAMISCHE_STELLEN = [
   //  « diag: » et « josan-chunk-neuladung » (sammler.js). Il lit, n'écrit rien,
   //  n'invente aucun nom — lu, sain (et vérifié plus bas).
   "lib/neuLadenNachDeploy.js  k",
+  "lib/ohneSitzungWache.js  k",
   // 28.10.2026 (EXT-31, Audit P06, Schalter `v2:outbox_idb`) : `hooks.key` vaut
   //  AUSSTAND_KEY (« ausstand:schreiben »), `ziel` sa sauvegarde
   //  « ausstand:schreiben:migriert[:<ms>] » — préfixe admis « ausstand: » — lu, sain.
@@ -218,6 +222,8 @@ const DYNAMISCHE_STELLEN = [
   "lib/platzAufGeraet1225.js  STAND + k.slice(P.length",
   "lib/platzAufGeraet1225.js  STAND + kurz",
   "lib/platzAufGeraet1225.js  k",
+  // 25.12.2026 : la session telle que l'appareil la garde, avec le nom et le magasin que le client auth donne lui-même ; lecture seule — lu, sain.
+  "lib/sitzungGeraet1225.js  auth.storageKey",
   "lib/sitzungsmagazin.js  k",
   // 25.12.2026 (COORD) : la permission du micro, sous la clé que l'appelant nomme — lu, sain.
   "lib/stimme/erlaubnis1225.js  key",

@@ -13,7 +13,7 @@
 import { oderLuecke, zahlOderStrich, QUELLE, wochenGelesen } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { hinMelden } from "../../stammdaten/StammFalten.jsx"; import GeleseneZahl, { LeereListeStattZahl } from "../../gemeinsam/GeleseneZahl.jsx"; import { UrlaubVoraus } from "./UrlaubVoraus.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
-import { frage } from "../../../lib/frage.js"; import { FolgenBueroTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js"; import ZwillingHier from "../../../components/loesen/ZwillingHier.jsx"; import { loestAn } from "../../../components/loesen/schalter.js"; import ZahlTeile, { Zahl, ZahlTeileZeile } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { kostenTabTeile, schulungTeile } from "../kostenTeile1225.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
+import { frage } from "../../../lib/frage.js"; import { FolgenBueroTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js"; import ZwillingHier from "../../../components/loesen/ZwillingHier.jsx"; import KostenOffenHier from "./KostenOffenHier.jsx"; import { loestAn } from "../../../components/loesen/schalter.js"; import ZahlTeile, { Zahl, ZahlTeileZeile } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { kostenTabTeile, schulungTeile } from "../kostenTeile1225.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js"; import { urlaubZahlZelle } from "../urlaubZahlZelle.js";   // M9 (01.12) : hint-rot-latent ④, repli des trois cellules ZahlFeld de l'onglet Urlaub sous ui:fuenf_maengel_1201 (hier : la seule ligne d'import de format.js)
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -2372,7 +2372,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
           </div>
         )}
 
-        {belegAnsicht.datei && <DateiVorschau file={belegAnsicht.datei} name={belegAnsicht.datei.name} onClose={belegAnsicht.schliessen} />}{!rows.length && <VwLeer ic="💶" text="Noch keine Kostenpositionen." />}
+        {belegAnsicht.datei && <DateiVorschau file={belegAnsicht.datei} name={belegAnsicht.datei.name} onClose={belegAnsicht.schliessen} />}<KostenOffenHier rows={rows} />{!rows.length && <VwLeer ic="💶" text="Noch keine Kostenpositionen." />}
         {!!rows.length && (
         /* 05.09.2026, premium — SEPT COLONNES, DONT DEUX MONTANTS, NE TIENNENT
            PAS SOUS 620 px. La table garde son cadre a defilement au poste de
@@ -2776,7 +2776,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
             {unterMindest.map((a) => (
               <div key={a.id} className="kf-item orange">
                 <div className="kf-item-h"><b className="kf-item-t">🦺 {a.name}</b>
-                  <span className="kf-chip orange">{tt("Bestand")} {a.bestand} &lt; {tt("Mindest")} {a.mindest}</span></div>
+                  <span className="kf-chip orange">{tt("Bestand")} {a.bestand} &lt; {tt("Mindest")} {a.mindest}</span></div>{!wacheFehler && <ZwillingHier ursache="bestand" dinge={[{ id: `psa:${a.id}`, name: a.name, grund: "Bestand unter Mindestbestand" }]} titel="Schutzkleidung nachbestellen" ort={a.name} />}
               </div>
             ))}
           </div>

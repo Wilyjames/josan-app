@@ -6,7 +6,8 @@ export const kurz = (l, n = 5) => (l.length > n ? `${l.slice(0, n).join(" · ")}
 /** « Kopf: Text » ; sans deux-points, tout est la tête. */
 export const teilen = (satz) => { const i = satz.search(/:\s/u); return i > 0 ? { kopf: satz.slice(0, i), text: txt(satz.slice(i + 1)) } : { kopf: satz, text: "" }; };
 export const ohneEnde = (s) => txt(s).replace(/^["„“»«,;\s]+|["“”»«.!,;\s]+$/gu, "");
-const flach = (s) => ` ${klein(s).replace(/[^\p{L}\d]+/gu, " ").trim()} `;
+const ZAHL = { eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10 };   // A4 25.12 : « Übung Eins » und « Übung 1 » sind dasselbe Projekt
+const flach = (s) => ` ${klein(s).replace(/[^\p{L}\d]+/gu, " ").trim().split(" ").map((w) => ZAHL[w] || w).join(" ")} `;
 /** Le mot entier, jamais un morceau : « A-1 » n'est pas dans « A-10 ». */
 export const enthaelt = (satz, wort) => { const w = flach(wort); return w.trim().length > 0 && flach(satz).includes(w); };
 const ALLGEMEIN = /^(?:projekt|baustelle|auftrag|bahnhof|strecke|gleis|kunde|haus|pension|hotel)$/iu;
@@ -30,13 +31,15 @@ export async function planWochen(o) {
 
 export const projektName = (p) => txt(p.titel) || txt(p.pnr) || (p.anrs || []).map(txt).filter(Boolean)[0] || "ohne Titel";
 export const nummern = (p) => [...new Set([txt(p.pnr), ...(p.anrs || []).map(txt)].filter(Boolean))].join(", ");
+const zahlen = (s) => txt(s).replace(/(^|[^\p{L}])(oans|oins|oane?|eens|eis|1)(?![\p{L}\d.])/giu, "$1eins").replace(/(^|[^\p{L}])(zwo|zwoa|zwoi|zwee|zwei|tw(?:ee|o)|2)(?![\p{L}\d.])/giu, "$1zwei").replace(/(^|[^\p{L}])(dr(?:ei|oa|i|ee|ui)|dree|3)(?![\p{L}\d.])/giu, "$1drei");
 /** Le projet dit : un numéro d'abord, puis le titre ou la Baustelle, le plus long gagne. `genannt` : ce que la phrase disait. */
 export function projektFinden(satz, projekte) {
   const treffer = [];
   for (const p of projekte) { if (!p || p.geloescht) continue;
     const nr = [p.pnr, ...(p.anrs || [])].map(txt).find((x) => x && enthaelt(satz, x)); if (nr) { treffer.push({ p, w: nr, rang: 1000 }); continue; }
-    const name = [p.titel, ...(p.baustellen || [])].map(txt).filter((x) => x && enthaelt(satz, x)).sort((a, b) => b.length - a.length)[0]; if (name) { treffer.push({ p, w: name, rang: name.length }); continue; }
+    const name = [p.titel, txt(p.titel).replace(/^projekt\s+(?=\p{L}+\s+\S)/iu, ""), ...(p.baustellen || [])].map(txt).filter((x) => x && enthaelt(satz, x)).sort((a, b) => b.length - a.length)[0]; if (name) { treffer.push({ p, w: name, rang: name.length }); continue; }
     const kurzName = [p.titel, ...(p.baustellen || [])].map(txt).filter(Boolean).find((x) => { const erst = x.split(/\s+/u)[0]; return erst.length >= 4 && erst !== x && !/^(?:projekt|baustelle|auftrag|bahnhof)$/iu.test(erst) && enthaelt(satz, erst); }); if (kurzName) treffer.push({ p, w: kurzName, rang: 1 }); else if (txt(p.kunde).length >= 4 && enthaelt(satz, p.kunde)) treffer.push({ p, w: txt(p.kunde), rang: 0.5 }); }   // Z0 24.12 : « Schließ Musterstadt ab » dit le nom court
+  if (!treffer.some((t) => t.rang >= 1)) { const wort = zahlen(satz); for (const p of projekte) { if (!p || p.geloescht || !txt(p.titel)) continue; const w = txt(p.titel).split(/\s+/u).filter((x) => !ALLGEMEIN.test(x)), ende = w.at(-1); if (w.length > 1 && enthaelt(wort, w.join(" "))) treffer.push({ p, w: w.join(" "), rang: 3 }); else if (ende && ende.length >= 3 && new RegExp(`(?:^|[^\\p{L}])(?:projekt|proj|bv)\\p{L}*\\s+(?:nr\\.?\\s*|nummer\\s+)?${ende.replace(/[^\p{L}\d]/gu, "")}(?![\\p{L}\\d])`, "iu").test(wort)) treffer.push({ p, w: ende, rang: 2 }); } }   // S5 25.12 : « Projekt Eins », « Übung Zwoa »
   const best = Math.max(0, ...treffer.map((t) => t.rang)); const l = treffer.filter((t) => t.rang === best);
   return l.length === 1 ? { projekt: l[0].p, genannt: l[0].w } : { mehrere: l.map((t) => t.p) };
 }

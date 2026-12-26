@@ -1,0 +1,26 @@
+// Z2, 26.12.2026 (FEHLT-1225) — DREI FRAGEN ZUM LEISTUNGSNACHWEIS, die niemand kannte : was für eine Person draufsteht (Funktion, Zeiten, Pause, Stunden), wo die Pause fehlt, die letzte LN-Nummer.
+// Der Nachweis entsteht aus dem Plan, darum stehen hier die Werte des Plans ; was jemand von Hand auf das Blatt schreibt, liest die App nicht. genau1225.js legt sie vor den Leser ; Recht und Quellen bleiben seine. PUR.
+import { satz, zahlWort, zeitraum, schichtenIn, datum, tagWort, txt, liste, stunden, istOrt, uhr } from "../werkzeug.js"; import { gleicherName, parseHM } from "../../../../format.js";
+
+const LNZ = { view: "ln" }, PLAN = { view: "plan" }, HAND = "Das sind die Werte aus dem Plan, daraus entsteht der Leistungsnachweis. Was jemand von Hand auf das Blatt schreibt, liest die App nicht.";
+const spanneMin = (e) => { const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); return a == null || b == null ? null : b - a + (b <= a ? 1440 : 0); }, pauseMin = (e) => { const s = spanneMin(e); return s == null || !(+e.net > 0) ? null : Math.max(0, s - +e.net); };
+const eine = (e) => [txt(e.funktion) || "ohne Funktion", uhr(e), pauseMin(e) == null ? "" : pauseMin(e) ? `Pause ${pauseMin(e)} Min.` : "keine Pause", +e.net > 0 ? stunden(+e.net) : "ohne Stunden"].filter(Boolean).join(", ");
+
+function drauf(x) {
+  const P = x.f.person, z = zeitraum(x.f, "tag"); if (!P) return satz("Von wem soll ich den Leistungsnachweis lesen? Nenn mir den Namen und den Tag.", [], { ziel: LNZ }); const l = schichtenIn(x, z).filter((e) => gleicherName(e.name, P) && (!x.f.baustelle || istOrt(x, txt(e.baustelle)))).sort((a, b) => a.iso.localeCompare(b.iso));
+  if (!l.length) return satz(`${P}, ${z.wort}: Es steht keine Schicht im Plan, darum gibt es dafür keinen Leistungsnachweis.`, [], { ziel: PLAN });
+  return satz(l.length === 1 ? `${P}, ${tagWort(l[0].iso)}, ${txt(l[0].baustelle)}: ${eine(l[0])}.` : `${P}, ${z.wort}: ${zahlWort(l.length, "Schicht", "Schichten")}, zusammen ${stunden(l.reduce((s, e) => s + (+e.net || 0), 0))}.`, l.length === 1 ? [] : l.map((e) => ({ text: `${tagWort(e.iso)}, ${txt(e.baustelle)}: ${eine(e)}`, ziel: PLAN })), { ziel: LNZ, max: 20, grenze: HAND });
+}
+/** Mehr als sechs Stunden ohne Pause : ab da braucht es eine (ArbZG § 4) ; eine kürzere Schicht ohne Pause ist in Ordnung. */
+function pausen(x) {
+  const z = zeitraum(x.f, "woche"), alle = schichtenIn(x, z).filter((e) => !x.f.baustelle || istOrt(x, txt(e.baustelle))), ohne = alle.filter((e) => pauseMin(e) != null && spanneMin(e) > 360 && !pauseMin(e)), leer = alle.filter((e) => pauseMin(e) == null).length, wo = x.f.baustelle ? `${x.f.baustelle}, ${z.wort}` : z.wort;
+  const grenze = [leer ? `${zahlWort(leer, "Schicht hat", "Schichten haben")} keine Uhrzeit, dort lässt sich die Pause nicht sehen.` : "", HAND].filter(Boolean).join(" "); if (!alle.length) return satz(`${wo}: Es steht keine Schicht im Plan.`, [], { ziel: PLAN });
+  return satz(ohne.length ? `${wo}: Bei ${zahlWort(ohne.length, "Schicht", "Schichten")} über sechs Stunden fehlt die Pause.` : `${wo}: Bei keiner Schicht über sechs Stunden fehlt die Pause.`, ohne.map((e) => ({ text: `${txt(e.name)}, ${tagWort(e.iso)}, ${txt(e.baustelle)}: ${uhr(e)}`, ziel: PLAN })), { ziel: LNZ, max: 20, grenze });
+}
+function nummer(x) {
+  const K = txt(x.f.kunde) || (/(?:^|\s)(infrago|fwd|fsg)(?!\p{L})/iu.exec(txt(x.f.text)) || [])[1] || "", orte = K ? new Set(schichtenIn(x, { von: "0000", bis: "9999" }, { alle: true }).filter((e) => txt(e.kunde).toLowerCase() === K.toLowerCase()).map((e) => txt(e.baustelle).toLowerCase())) : null, wo = x.f.baustelle || K;
+  const l = liste(x.q.lnMagazin.dokumente).filter((d) => txt(d.lnNummer) && (!x.f.baustelle || istOrt(x, txt(d.baustelle))) && (!orte || orte.has(txt(d.baustelle).toLowerCase()) || txt(d.kunde).toLowerCase() === K.toLowerCase())).sort((a, b) => txt((b.zeitraum || {}).von).localeCompare(txt((a.zeitraum || {}).von)) || txt(b.lnNummer).localeCompare(txt(a.lnNummer), "de", { numeric: true }));
+  const zeile = (d) => `${txt(d.lnNummer)}${txt(d.baustelle) ? `, ${txt(d.baustelle)}` : ""}${datum((d.zeitraum || {}).von) ? `, ab ${datum(d.zeitraum.von)}` : ""}`; if (!l.length) return satz(`${wo ? `${wo}: ` : ""}Noch kein Leistungsnachweis hat eine Nummer.`, [], { ziel: LNZ, grenze: "Eine Nummer bekommt der Nachweis, wenn das Büro ihn vorbereitet." });
+  return satz(`${wo ? `${wo}: ` : ""}Der letzte Leistungsnachweis hat die Nummer ${zeile(l[0])}.`, l.slice(1).map((d) => ({ text: zeile(d), ziel: LNZ })), { ziel: LNZ, max: 6 });
+}
+export const LN_FEHLT = [["ln-f4", { drauf, pausen, nummer }]];

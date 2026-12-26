@@ -24,6 +24,8 @@ export const QUELLEN = {
   },
   /** Le Verzeichnis que « Büro-Personal » lit déjà (Stammdaten) ; seulement nom, compte et profil. */
   async bueroProfile() { return O(await kv("state:dispoprofiles", {})); },
+  /** Wer den Wochenplan per WhatsApp bekommen hat : « <Woche>_<Name> » → wann (S2 25.12, Z0 k9). */
+  async planWa() { return O(await kv("state:wa", {})); },
   async antraege() { return L(await kv("state:antraege", [])); },
   async buero() { return L(await kv("state:buero", [])); },
   async sonstige() { const { sonstigeAntraegeRepository } = await import("../../../antraege/repository.js"); const s = await sonstigeAntraegeRepository.uebersicht(); return s && !leseFehlerFuer("state:sonstige_antraege") ? L(s.antraege) : null; },

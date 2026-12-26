@@ -1,0 +1,3 @@
+/* « Wily damit beauftragen » im Sakra-Kanal (ZWILLING-SMART-4, 25.12.2026) : erst beim Zeigen oder Antippen, wie in den anderen Chats. Eigene Datei : im Büro wird team-b2.css nicht geladen. */
+.maapp.maapp .mx-team-sakra .mx-antw{display:none;margin-top:var(--sp-1)}.maapp.maapp .mx-team-sakra .mx-antw[data-zeigen]{display:inline-flex}
+@media (hover:hover){.maapp.maapp .mx-team-sakra .mx-bm:hover .mx-antw{display:inline-flex}}

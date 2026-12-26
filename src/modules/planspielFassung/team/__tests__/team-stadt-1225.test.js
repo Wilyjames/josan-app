@@ -10,6 +10,11 @@ const W = { ich: "ich@bank.test", mitarbeiter: [{ id: "m1", name: "Ada Muster", 
   profile: [{ email: "ich@bank.test", name: "Ich", drole: "einsatzleiter" }, { email: "F1@bank.test", name: "Fee", drole: "fuhrpark" }, { email: "l1@bank.test", name: "Lin", drole: "lohn" }, { email: "l2@bank.test", name: "Lou", drole: "lohn" }], faeden: [{ id: "w|0", baustelle: "Nord", zeitraumLabel: "Mo bis Fr" }] };
 describe("ein Ziel, ein Faden", () => {
   const f = (z) => zielZuFaden(z, W);
+  it("ein beendeter Baustellen-Chat öffnet keine leere Seite, sondern sagt es und lässt weiterschreiben", () => {
+    const zu = { id: "w|1", baustelle: "Alt", archiviert: true }, auf = { id: "w|2", baustelle: "Alt" };
+    const r = zielZuFaden({ art: "baustelle", name: "alt" }, { faeden: [zu] }); expect(r.satz).toMatch(/vorbei/); expect(r.statt.faden).toBe("team"); expect(r.faden).toBeUndefined();
+    expect(zielZuFaden({ art: "baustelle", name: "alt" }, { faeden: [zu, auf] }).faden).toBe("bs:w|2");
+  });
   it("Person, Kollege, Baustelle, Dienst, eigener Faden", () => {
     expect(f({ art: "person", id: "m1", name: "Ada Muster" }).faden).toBe("ma:m1"); expect(f({ art: "person", name: "ada muster" }).faden).toBe("ma:m1");
     expect(f({ art: "person", name: "Fee" }).faden).toBe("dm:f1@bank.test"); expect(f({ art: "baustelle", name: "nord" }).faden).toBe("bs:w|0");

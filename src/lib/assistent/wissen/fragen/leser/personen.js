@@ -10,7 +10,7 @@ import { funktionsLabel } from "../../../../funktionen.js";
 import { ding, satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, zaehlen, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit, leerImFeld } from "../werkzeug.js";
 import { BUERO_PROFILE } from "../../szenario.js"; import { darfKrankZahl } from "./mehrLohn.js"; import { berlinTag } from "../../../../dates.js";
 import { istBuero } from "../../../../einsatzbereich.js";
-import { kontaktVon } from "./alltag.js"; import { freieNachweise } from "./nachweise1224.js";
+import { kontaktVon } from "./alltag.js"; import { freieNachweise, KEIN_SCHEIN, NUR_SCHEINE } from "./nachweise1224.js";
 import { vorsorge, standUrlaub, psaBestand } from "./verwaltung1224.js"; import { gleicherName } from "../../../../format.js";
 import { gesperrte, gruendeFuer, nurAls } from "../../planbar1224.js"; import { scheineZwischen } from "../../../../../modules/verwaltung/scheineEnde1224.js";
 
@@ -23,10 +23,7 @@ function frist(x) {
   if (z.genannt) { const p = zeitraum(x.f); return { ...p, wort: p.art === "monat" ? `im ${p.wort}` : p.art === "tag" ? `am ${p.wort}` : p.art === "woche" ? `in der ${p.wort}` : p.wort }; }
   return { von: x.heute, bis: plusTage(x.heute, 30), wort: "in den nächsten 30 Tagen" };
 }
-/** Die Einsatzleitung plant mit den Scheinen und sieht genau sie (dieselbe Liste wie die Zeile in der Lage, COORD 24.12., 22:06), kein anderes Dokument. */
-const NUR_SCHEINE = ["einsatzleiter"];
-/** « Scheine » sind kein Vertrag, kein Aufenthaltstitel und keine Quittung (Z3 24.12). */
-const KEIN_SCHEIN = new Set(["vertrag", "aufenthalt_arbeit", "psa_quittung", "sonstiges"]), fragtSchein = (x) => NUR_SCHEINE.includes(x.drole) || /\bschein(?:e|en|s)?\b/iu.test(x.f.text || "");
+const fragtSchein = (x) => NUR_SCHEINE.includes(x.drole) || /\bschein(?:e|en|s)?\b/iu.test(x.f.text || "");
 const sperren = (x) => gesperrte(x.q.verwaltung, aktive(x), x.jetzt, x.sd.einstellungen || null);
 const OFFEN = (n) => (n ? { grenze: `${nachweiseOffenText()}.` } : {});
 /** Les motifs que CE profil peut lire : la pièce médicale par son nom seulement avec le droit, sinon « Pflichtnachweis » (wissen/planbar1224.js). */
@@ -166,7 +163,7 @@ export const PERSONEN = {
         return satz(l.length ? `${wer}${wer ? (l.length === 1 ? "ist" : "sind") : ""} ${zahlWort(l.length, "Urlaubsantrag", "Urlaubsanträge")}${wer ? "" : l.length === 1 ? " ist" : " sind"} abgelehnt.`.trim().replace(/\s+/g, " ") : `${wer}${wer ? "ist kein" : "Kein"} Urlaubsantrag${wer ? "" : " ist"} abgelehnt.`, l.map((a) => ({ text: `${txt(a.name)}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ziel: { view: "antr" } })), { ziel: { view: "antr" }, grenze: "Den Grund nenne ich hier nicht, er steht im Antrag." });
       }
       const neuKrank = krankEingang(x); if (neuKrank) return neuKrank;
-      const nurUrlaub = /nur Urlaub/i.test(x.f.text), ziel = { view: "antr" }, alle = nurUrlaub ? [] : antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && nachStichtag(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
+      const nurUrlaub = /nur Urlaub/i.test(x.f.text) || (/\burlaubs?\s?antr[aä]e?g/i.test(txt(x.f.roh)) && !/krank|tausch|vorschuss|andere|\bund\b/i.test(txt(x.f.roh))), ziel = { view: "antr" }, alle = nurUrlaub ? [] : antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && nachStichtag(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
       // Une avance est de la paie : comptée à part, sans nom (la règle du Planspiel : direkt/profile/zaehlen.js, « Lohn » à part).
       const vorn = alle.filter((a) => a.typ !== "vorschuss"), lohn = alle.length - vorn.length;
       const abw = x.q.antraege.filter((a) => lebt(a) && nachStichtag(a) && (!nurUrlaub || a.typ === "urlaub") && abwesenheitUnentschieden(a.status) && istPerson(x, a.name, a.maId || a.mitarbeiterId));

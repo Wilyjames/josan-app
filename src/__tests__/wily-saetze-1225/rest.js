@@ -1,6 +1,6 @@
 // Die Sätze des Moduls (was in keinem Modul steht) und je Auftrag des Büros ein Satz, der in der App gespielt ist (Tabelle : scripts/wily-tafel-1225). Schreibt : S2. [ Profil, Satz, Ziel ] ; Ziel wie in wily-saetze.test.js. Nur erfundene Namen aus der Übungswelt.
 export default [
-  ["kraftstoff", "wann wurde der bus fünf zuletzt betankt und wieviel ging da rein", "fuel-f6"],
+  ["kraftstoff", "wann wurde der bus fünf zuletzt betankt und wieviel ging da rein", "fuel-f6|wissen:frage_person"],
   ["kraftstoff", "liegen wir beim sprit über dem was wir letztes jahr hatten", "fuel-f8"],
   ["fuhrpark", "mach mr a lischte mit älle autos, kennzeicha ond tüv, zom ausdrucka", "fz-f3"],
   ["fuhrpark", "zeig mr da fuhrpark plan für nächschte woch", "fz-f6"],

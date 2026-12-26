@@ -4,6 +4,7 @@
 //  → null · Text des klaren Satzes
 // ============================================================
 /** Häufig vertippt : nur ganze Wörter, die es so nicht gibt. */
+import { euroGesagt } from "../../../lib/format.js";
 const TIPP = { kanst: "kannst", kanste: "kannst du", erinern: "erinnern", erinere: "erinnere", erinnerug: "Erinnerung", abhohlen: "abholen", hohlen: "holen", mitwoch: "Mittwoch", mittwoh: "Mittwoch", donerstag: "Donnerstag", dientag: "Dienstag", freitg: "Freitag", samsatg: "Samstag", bescheit: "Bescheid", bescheidt: "Bescheid", gmeldt: "gemeldet", gemeldt: "gemeldet", verschloofe: "verschlafen", verschloffe: "verschlafen", ofange: "anfangen", ofanga: "anfangen", nachich: "Nachricht", nachrich: "Nachricht", nachrict: "Nachricht", aufgbe: "Aufgabe", augabe: "Aufgabe", baustele: "Baustelle", bausstelle: "Baustelle", leistungnachweis: "Leistungsnachweis", leistungsnachwies: "Leistungsnachweis", massname: "Maßnahme", "maßname": "Maßnahme", abweichnug: "Abweichung", urlab: "Urlaub", spedder: "später" };
 export const getippt = (s) => String(s).replace(/\p{L}+/gu, (w) => TIPP[w.toLowerCase()] || w);
 export function tlVier(z) {
@@ -93,7 +94,7 @@ export function tlVier(z) {
   //  Fahren oder übernachten
   if (nimm("^(?:vergleich\\p{L}*\\s+|was\\s+ist\\s+billiger\\s*[,:]?\\s*)?(?:fahren|fahrt|pendeln)\\s+(?:oder|und|gegen)\\s+(?:hotel|unterkunft|übernachten|zimmer|pension)\\b[\\s,:]*(.*)$")) {
     const w = m[1], L = /(\d+)\s*(?:leute|personen|mann)/iu.exec(w), K = /(\d+)\s*(?:km|kilometer)/iu.exec(w), T = /(\d+)\s*(?:tage?|nächte?)/iu.exec(w), P = /(\d+(?:,\d\d)?)\s*(?:euro|€)/iu.exec(w);
-    return `Vergleiche Fahrt und Unterkunft${L ? ` für ${L[1]} Leute` : ""}${[K && `${K[1]} km`, T && `${T[1]} Tage`, P && `${P[1]} Euro die Nacht`].filter(Boolean).map((x) => `, ${x}`).join("")}`;
+    return `Vergleiche Fahrt und Unterkunft${L ? ` für ${L[1]} Leute` : ""}${[K && `${K[1]} km`, T && `${T[1]} Tage`, P && `${euroGesagt(P[1])} die Nacht`].filter(Boolean).map((x) => `, ${x}`).join("")}`;
   }
   return null;
 }

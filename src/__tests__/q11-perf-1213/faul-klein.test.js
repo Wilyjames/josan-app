@@ -56,7 +56,7 @@ function alleQuellen(d = path.join(RACINE, "src"), aus = []) {
 
 describe("Q11 · faul-klein — 13 petits morceaux à la demande en un fichier, sans effet", () => {
   it("① chaque module existe, hors lohn, hors listes de démarrage, jamais importé statiquement", () => {
-    expect(FAUL_KLEIN.length).toBe(12); expect(FAUL_KLEIN).not.toContain("/src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx");   // 24.12.2026 : il tire geteilt-spaet (gardé sur un vrai build par start-ma-leicht.test.js)
+    expect(FAUL_KLEIN.length).toBe(11); expect(FAUL_KLEIN).not.toContain("/src/modules/assistent/components/AssistentFrageSpaet.jsx");   /* 26.12.2026 : il lit l'assistant (2,1 Mo gz) ; gardé sur un vrai build par ma-leicht.test.js */ expect(FAUL_KLEIN).not.toContain("/src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx");   // 24.12.2026 : il tire geteilt-spaet (gardé sur un vrai build par start-ma-leicht.test.js)
     expect(FAUL_KLEIN).not.toContain("/src/lib/faulVorladen.js");   // chargé par AuthGate après la connexion : il tirerait le groupe à chaque démarrage
     expect(FAUL_KLEIN).not.toContain("/src/lib/dokument/maKatalog.js");   // chargé au démarrage de l'app MA (mesuré) : même raison
     const boot = [...HUELLE_DAZU, ...MA_DAZU, ...MA_EIGEN, ...START_DAZU];

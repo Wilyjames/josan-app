@@ -33,13 +33,13 @@ const GROSS = /(^|[^\p{L}])(fuhrpark|qualitätsmanagement|einsatzleitung|leistun
 const schoen = (t) => { const s = txt(t).replace(GROSS, (g, vor, w) => vor + (w === "tüv" ? "TÜV" : w[0].toUpperCase() + w.slice(1))); return /^(wer|wo|was|wie|wann|welche[rsnm]?|hat|ist|habe|sind|mit|gibt)/i.test(s) && !/[?.!]$/.test(s) ? `${s}?` : s; };
 /** Ein gehörter Satz, wie ihn die Stadt zeigt (planspielFassung/stadtStimme/) : verhörte Wörter gerichtet, die Wörter des Hauses groß, eine Frage mit Fragezeichen. */
 export const gehoertLesbar = (t) => schoen(gehoertRichten(txt(t)));
-const lesarten = (l, gehoert) => { const kopf = "Ich bin nicht sicher. Meinst du …?", v = l.map((n, i) => ({ art: "frage", text: i && gehoert ? `Nein, wie gehört: „${n}“` : n, ersetzen: n }));
+const lesarten = (l, gehoert, schlecht = false) => { const kopf = schlecht ? "Ich habe dich nicht gut verstanden. Meinst du …?" : "Ich bin nicht sicher. Meinst du …?", v = l.map((n, i) => ({ art: "frage", text: i && gehoert ? `Nein, wie gehört: „${n}“` : n, ersetzen: n }));
   return { ...frageNach(kopf, v), f: { sprache: "de", art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "meinst_du", werte: null, text: kopf, kopf: true }], vorschlaege: v } }; };
 export function namenDavor(q, { welt, kontext, gleich = null } = {}) {
   //  Gesprochen, und zwei Namen des Hauses klingen gleich (« Meier », « Mayer ») : das Ohr kann sie nicht trennen (lib/stimme/hausSprache.js).
   if (gleich && Array.isArray(gleich.namen) && gleich.namen.length > 1 && txt(q).includes(gleich.von)) return frageNach(`„${gleich.von}“: Wen oder was meinst du?`, gleich.namen.map((n) => ({ text: n, ersetzen: txt(q).replace(gleich.von, () => n) })));
   //  Der Satz ist nur wahrscheinlich (josan:stimme_akzent_1225, lib/stimme/hausSatz.js) : beide Lesarten zum Antippen, nichts wird gewählt.
-  if (gleich && Array.isArray(gleich.meinst) && gleich.meinst.length === 2) return lesarten(gleich.meinst.map(schoen), gleich.gehoert);
+  if (gleich && Array.isArray(gleich.meinst) && gleich.meinst.length === 2) return lesarten(gleich.meinst.map(schoen), gleich.gehoert, gleich.schlecht === true);
   if (!namenAn() || !txt(q) || !(kontext && kontext.drole)) return null;   // l'app du Mitarbeiter ne lit aucun nom : toujours la personne de la session
   let r; try { r = namenRichten(q, namenDerWelt(welt, kontext.drole)); } catch { return null; }
   const m = r.mehrere;
