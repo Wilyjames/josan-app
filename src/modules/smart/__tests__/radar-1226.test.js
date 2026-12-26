@@ -58,6 +58,12 @@ describe("die Folge sagt die Wahrheit", () => {
   });
 });
 
+describe("wer klingelt, dessen Regel liest neu", () => {
+  it("arbeitsunfaelle : auch die Lesung der Regel « Unfallanzeige », nicht nur die Verwaltung", async () => {
+    const { zieleDerTabelle } = await import("../../../data/tabellenZiele1226.js"); expect(zieleDerTabelle("arbeitsunfaelle")).toContainEqual(["n3", "verbandbuch"]); expect(zieleDerTabelle("psa_ausgaben")).toEqual([["verwaltung"]]);
+  });
+});
+
 describe("geregelt ist weg, ohne auf den Server zu warten", () => {
   let gemeldet, server;
   const m = (ids, gemessen = ["nk_bewertung_offen", "bg_anzeige_frist"]) => ({ gemessen, fakten: ids.map((id) => f(id)) });

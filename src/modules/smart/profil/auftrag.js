@@ -111,7 +111,7 @@ export const JE_REGEL = Object.freeze({
   ln_ruecklauf_zu_pruefen: LN_FRAGE((e, wo) => `Der Leistungsnachweis${wo} ist vom Kunden zurück. Stimmen die Stunden mit eurer Schicht?`),
   ln_pruefscore: LN_FRAGE((e, wo) => `Der Leistungsnachweis${wo} hat offene Fragen. Welche Zeiten stimmen?`),
   kontrolle_offen: [schreib(["msgs"], null, (e) => `Dein Nachweis${ort(e) ? ` für ${ort(e)}` : ""}${am(e)} ist noch nicht fertig geprüft. Bis wann ist er abgeschlossen?`), frag("einsatzleiter", "Einsatzleitung fragen", (e, wo) => `Die Kontrolle${wo} ist noch nicht fertig. Wer schließt sie ab?`)],
-  bg_anzeige_frist: zwei((e, wo) => `Über die Unfallanzeige an die Berufsgenossenschaft${wo} ist noch nicht entschieden. Die Frist von drei Tagen läuft. Wer meldet?`),
+  bg_anzeige_frist: zwei((e, wo) => `Über die Unfallanzeige an die Berufsgenossenschaft${wo} ist noch nicht entschieden. Die Frist von drei Tagen ${e.seit ? "ist vorbei" : "läuft"}. Wer meldet?`),
   arbeitsunfall: zwei((e, wo) => `Ein Arbeitsunfall${wo} ist gemeldet. Ist die Unfallanzeige vorbereitet?`),
   auftrag_offen: WEITER, kette_schritt_wartet: WEITER, ablauf: WEITER,
   traeger_ohne_recht: zwei((e) => `${einer(e) || "Eine Person"} kann den eigenen Schritt im Ablauf nicht öffnen: Es fehlt ein Recht. Wer gibt es frei?`),
