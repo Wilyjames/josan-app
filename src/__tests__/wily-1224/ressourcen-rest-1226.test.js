@@ -27,6 +27,7 @@ describe("die Karte trägt, was gesagt wurde", () => { it.each([
 describe("Wily fragt, statt zu raten", () => { it.each([
   [F, "Kleinwagen 8 nächste Woche in die Werkstatt", "An welchem Tag nächste Woche soll Kleinwagen 8 in die Werkstatt?", "Lege einen Werkstatt-Termin für Kleinwagen 8 am 28.12.2026 an"], [F, "Kombi 3 übernächste Woche in die Werkstatt, Ölwechsel", "An welchem Tag übernächste Woche", "am 04.01.2027 an: Ölwechsel"],
   [F, "Äh, beim Joris hab ich gestern in den Führerschein geguckt, trag das ein.", "Soll ich ihn als heute geprüft eintragen?", ""], [E, "Fordere vier Helme an", "Für welche Baustelle?", "Trag Bedarf ein: 4 Helm für Probeheim Strecke"], [E, "Mietklo Testdorf verlängern", "Bis wann bleibt Klo?", "Verlängere die Miete vom Mietmaterial Klo bis"],
+  [E, "Arvid hat's jetzt, erledigt", "Was hat Arvid Brachfeld jetzt?", "Schließ die Meldung zum Material von Arvid Brachfeld: doch bekommen"],
   [E, "Wir brauchen dringend Absperrgitter, frag die an.", "wie viele Absperrgitter?", ""], [K, "Der Beleg von Elif ist falsch, es waren 58 Euro, ändere das", "Was soll ich tun?", "Gib den Beleg von Elif Übungsberg mit 58 Euro frei"],
 ])("%s · %s", (d, q, frage, knopf) => { const r = L.lies(q, d); expect(r.ziel).toBe("unterwegs"); expect(r.text).toContain(frage); expect((r.knoepfe || []).join(" | ")).toContain(knopf); }); });
 describe("zwei Aufträge in einem Satz : zwei Karten", () => { const zwei = (q, d) => L.lies(q, d).text.split(" ‖ ").map((t) => L.lies(t, d)); it.each([
