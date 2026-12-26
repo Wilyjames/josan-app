@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/411315273691/scratchpad; cd $S/d; for b in 1440 390; do BANK_TMP=$S/by node scripts/dossier-1225/zehn.mjs --dist $S/by/dist --karte $S/pf.tsv --aus $S/zf/$b --alt $S/alt/public/planspiel-fassung --breite $b > $S/zf/lauf-$b.txt 2>&1 & done; wait; tail -1 $S/zf/lauf-*.txt

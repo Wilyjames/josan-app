@@ -1,0 +1,15 @@
+import { it } from "vitest"; import fs from "node:fs";
+import { fragenStellen } from "../index.js"; import { welt } from "./welt.js";
+const S = "/tmp/claude-0/s/495367053274/scratchpad/";
+const P = ["Hedda Probst","Gero Testmann","Kuno Beispiel","Fenja Muster","Ivo Übung","Jella Testmann","Jella Probst","Lale Beispiel","Malte Probe","Bodo Beispiel","Ada Muster","Enno Muster","Hedda","Gero","Kuno","Fenja","Ivo","Jella","Lale","Malte","Bodo","Ada"];
+const um = (s) => { for (const p of P) s = s.replace(new RegExp(`(?<!\\p{L})${p}s?(?!\\p{L})`, "giu"), "Max Muster"); return s.replace(/Übungstal|Testdorf|Probeheim|Musterau|Beispielstadt/giu, "Gleis Beispiel"); };
+const text = (e) => (!e ? "" : e.refus ? "REFUS" : !e.antwort ? "" : e.antwort.gemessen === false ? "UNGELESEN" : [e.antwort.kopf, ...(e.antwort.zeilen || []).map((z) => z.text)].join("\n"));
+const mon = (s, m) => s.replace(/(?<!\p{L})(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)(?!\p{L})/giu, m).replace(/\bKW \d+/g, "KW 50").replace(/kawe \S+/g, "KW 50");
+const ANDERE = fs.readFileSync(S + "andere.json", "utf8");
+it("x", () => {
+  const Z = fs.readFileSync(S + "bw/docs/plan-1217/compte4/reprise-1224/wily-examen/SAETZE-TRAIN-A6-1226.tsv", "utf8").trim().split("\n").map((l) => l.split("\t"));
+  const A = []; for (let b = 0; b < 44; b++) A.push([Z[b * 50][0], Z.slice(b * 50, b * 50 + 40).map((r) => um(r[2]))]);
+  const ids = A.map((a) => a[0]), out = [], w = welt();
+  for (const [drole, m] of [["chefin", "Dezember"]]) for (const [a, l] of A) if (drole === "chefin" || a.startsWith("lohn")) for (const s of new Set([0, 3, 6, 8, 11, 14, 17, 20, 25, 33].map((i) => mon(l[i], m)))) { const R = {}; for (const b of [a, ...JSON.parse(ANDERE)]) { let t; try { t = text(fragenStellen(`⇢${b} ${s}`, { drole, person: { name: "Beispiel Ben" } }, w)); } catch (e) { t = "FEHLER " + e.message; } R[b] = t; } out.push({ drole, a, s, R }); }
+  fs.writeFileSync(S + "gleich3.json", JSON.stringify(out));
+}, 1200000);

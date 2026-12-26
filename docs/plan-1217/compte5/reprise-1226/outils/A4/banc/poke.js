@@ -1,0 +1,2 @@
+const kn=(p,q='.content')=>p.evaluate((q)=>[...new Set([...document.querySelectorAll(q+' button,'+q+' [role=tab],'+q+' [role=button],[role=dialog] button')].filter(e=>e.offsetParent).map(e=>(e.dataset.anker||e.className.slice?.(0,18)||"")+"|"+e.innerText.replace(/\s+/g," ").slice(0,34)))].join(" ; "),q);
+const an=(p,re)=>p.evaluate((q)=>{const b=[...document.querySelectorAll("button,[role=tab],[role=button]")].filter(e=>e.offsetParent&&new RegExp(q).test((e.dataset.anker||"")+"|"+e.innerText.replace(/\s+/g," ")))[0]; b&&b.click(); return !!b;},re);

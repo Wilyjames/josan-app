@@ -1,0 +1,4 @@
+import fs from "node:fs"; const S=process.env.S; const { weltMitEchtzeit } = await import(S+"/d/scripts/echtzeit-1226/geraete.mjs");
+const w = await weltMitEchtzeit({ an: process.env.SCHLUESSEL !== "aus" }); globalThis.w=w; globalThis.G={}; fs.writeFileSync(S+"/cmd/bereit","1");
+const AF=Object.getPrototypeOf(async function(){}).constructor;
+for(;;){ const f=fs.readdirSync(S+"/cmd").filter(x=>x.endsWith(".js")).sort()[0]; if(!f){await new Promise(r=>setTimeout(r,200));continue;} const c=fs.readFileSync(S+"/cmd/"+f,"utf8"); fs.unlinkSync(S+"/cmd/"+f); let out=""; const log=(...a)=>{out+=a.map(x=>typeof x==="string"?x:JSON.stringify(x)).join(" ")+"\n"}; try{ await new AF("w","G","log",c)(w,G,log);}catch(e){out+="FEHLER "+(e.stack||e).toString().slice(0,700)} fs.writeFileSync(S+"/cmd/"+f.replace(".js",".out"),out); }

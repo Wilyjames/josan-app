@@ -1,0 +1,27 @@
+// DIST= NAME= VIEW= KLICK=a+b SEL=css SCHRITTE='anker|anker|text:Wort' : joue une suite de gestes, note le texte de SEL et les écritures après chacun
+import fs from "node:fs";
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs";
+import { weltFaelle } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/welt-faelle.mjs";
+const S = "/tmp/claude-0/s/419036702540/scratchpad", E = process.env, OUT = S + "/" + (E.OUT || "geste"); fs.mkdirSync(OUT, { recursive: true });
+const BES = "/home/user/josan-app/docs/plan-1217/compte3/besoins/";
+const wieProd = async (db) => { for (const f of ["concept_v2_praeferenzen_1220.sql", "concept-v2-sicht-audit-1220.sql", "concept-v2-dossier-statistik-1220.sql", "concept-v2-dossier-phasen-1220.sql", "concept-v2-dossier-mehrere-auftraege-1220.sql", "fix-v2-ja-veraltet-1220.sql", "concept-v2-pilot-passage-1220.sql"]) { try { await db.exec(fs.readFileSync(BES + f, "utf8")); } catch (e) { console.error("[besoin] " + f + " : " + e.message); } } };
+const b = await bankStarten({ weltFertig: wieProd, karte: S + "/karte-prod.tsv", dist: E.DIST || S + "/bank/dist", bauen: false, welt: weltFaelle({}) });
+const s = await b.sitzung({ drole: E.WER || "chefin", breite: +(E.BREITE || 1440), planspiel: false, skala: 1 }); const p = s.page;
+await s.geh("/plan"); await s.geh("/" + E.VIEW); await p.waitForTimeout(2500); await s.ruhig();
+const klick = async (a) => { if (a.startsWith('geh:')) { await s.geh('/plan'); await s.geh('/' + a.slice(4)); await p.waitForTimeout(2500); await s.ruhig(); return 'allé'; } if (a.startsWith('warte:')) { await p.waitForTimeout(Number(a.slice(6)) * 1000); return 'attendu'; } if (a.startsWith('zeile:')) { const r = await p.evaluate((T) => { const z = [...document.querySelectorAll('li')].filter((x) => x.getBoundingClientRect().width > 0 && x.innerText.includes(T)).sort((a, b) => a.innerText.length - b.innerText.length)[0]; if (!z) return false; z.scrollIntoView({ block: 'center' }); (z.querySelector('button') || z).click(); return z.innerText.replace(/\s+/g, ' ').slice(0, 120); }, a.slice(6)); await p.waitForTimeout(2500); return r; }
+  if (a.startsWith('jw:')) { const [sel, w] = a.slice(3).split('='); const r = await p.evaluate(([sel, w]) => { const e = [...document.querySelectorAll(sel + ' *')].find((x) => x.josanWahl); if (!e) return 'aucune liste'; e.josanWahl.setzen(w); return 'choisi ' + w; }, [sel, w]); await p.waitForTimeout(800); return r; }
+  if (a.startsWith('wahl:')) { try { const l = p.locator('select', { hasText: a.slice(5) }).first(); const o = await l.locator('option').allTextContents(); await l.selectOption({ index: 1 }, { timeout: 5000 }); await p.waitForTimeout(600); return 'choisi « ' + o[1] + ' » parmi ' + o.length; } catch (e) { return 'wahl raté : ' + e.message.slice(0, 80); } }
+  if (a.startsWith('tipp:')) { const [sel, ...r] = a.slice(5).split('='); try { await p.fill(sel, r.join('='), { timeout: 4000 }); await p.waitForTimeout(600); return true; } catch (e) { return 'tipp raté : ' + e.message.slice(0, 80); } }
+  const ok = await p.evaluate((a) => { const vis = (x) => x.getBoundingClientRect().width > 0; let e;
+    if (a.startsWith("text:")) { const t = a.slice(5); e = [...document.querySelectorAll("button,[role=button],a,summary")].filter(vis).find((x) => (x.innerText || "").replace(/\s+/g, " ").trim() === t) || [...document.querySelectorAll("button,[role=button],a,summary")].filter(vis).find((x) => (x.innerText || "").replace(/\s+/g, " ").trim().startsWith(t)); }
+    else if (a.startsWith("css:")) e = [...document.querySelectorAll(a.slice(4))].find(vis);
+    else e = [...document.querySelectorAll(`[data-anker="${a}"],[data-geste="${a}"]`)].find(vis);
+    if (!e) return false; e.scrollIntoView({ block: "center" }); (e.tagName === "DETAILS" ? e.querySelector("summary") : e).click(); return true; }, a); await p.waitForTimeout(+(E.WARTE || 2500)); await s.ruhig(); return ok; };
+for (const a of (E.KLICK || "").split("+").filter(Boolean)) console.log("klick", a, await klick(a));
+const stand = async (n) => { const t = await p.evaluate((sel) => { const d = [...document.querySelectorAll("[role=dialog],.modal,.sheet,dialog[open]")].filter((x) => x.getBoundingClientRect().width > 0).map((x) => "DIALOG: " + x.innerText).join("\n"); const e = document.querySelector(sel); return (e ? e.innerText : "SEL ABSENT") + "\n" + d + "\nTOAST: " + [...document.querySelectorAll("[role=status],[role=alert],.toast")].map((x) => x.innerText).filter(Boolean).join(" | "); }, E.SEL);
+  fs.writeFileSync(`${OUT}/${E.NAME}-${n}.txt`, t); await p.screenshot({ path: `${OUT}/${E.NAME}-${n}.png` }); console.log(`--- ${n}: ` + t.replace(/\s+/g, " ").slice(0, +(E.LANG || 900))); };
+await stand(0); let i = 0;
+for (const a of (E.SCHRITTE || "").split("|").filter(Boolean)) { i++; const vor = s.schreiben.length, v4 = s.http4.length; console.log(`>>> ${a}:`, await klick(a)); await stand(i);
+  console.log("   schreiben:", s.schreiben.slice(vor).map((x) => x.methode + " " + x.pfad.replace("/rest/v1/", "") + " " + x.body.slice(0, 160)).join(" || ").slice(0, 1200)); console.log("   http4:", s.http4.slice(v4).filter((x) => !/admin-accounts|zurueck_grund/.test(x)).join(" || ").slice(0, 600)); }
+for (const q of (E.ENDE_SQL || "").split(";;").filter(Boolean)) { try { const r = await b.db.query(q); console.log("SQL", JSON.stringify(r.rows).slice(0, 2500)); } catch (e) { console.log("SQL ERR", e.message.slice(0, 300)); } }
+await s.zu(); await b.zu(); process.exit(0);

@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/user/wt/zs4
+
+
+ Test Files  120 passed (120)
+      Tests  1711 passed (1711)
+   Start at  10:56:19
+   Duration  416.71s (transform 71.59s, setup 18.54s, import 432.71s, tests 709.84s, environment 11ms)
+

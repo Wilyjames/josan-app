@@ -1,0 +1,7 @@
+78× abgeschnitten hart · - · b. · « Heute » · 40px · zwilling@390/chefin zwilling-fristen@390/chefin zwilling-wirkung@390/chefin zwilling-machbarkeit@390/chefin zwilling-ziel@390/chefin
+18× abgeschnitten … · - · span. · « An fällige Aufgabe erinnert: Sa 26.12., 4 Aufgaben » · 91px · zwilling@390/chefin zwilling-wirkung@390/chefin zwilling-autopilot@390/chefin zwilling@390/unterkunft zwilling-wirkung@390/unterkunft
+12× Fokusrahmen abgeschnitten  · assistent.dauer.konto-neu · input. · « Uhrzeit » · 4px · wily-heute@390/chefin wily-heute@1440/chefin wily-heute@390/unterkunft wily-heute@1440/unterkunft wily-heute@390/verwaltung
+3× abgeschnitten hart · ma-team.wily · span. · « für die Geschäftsführung » · 6px · wily-gespraech@390/chefin wily-gespraech@390/lnb wily-gespraech@390/lohn
+3× abgeschnitten hart · - · em. · « rechnet … » · 61px · zwilling-erfahrung@390/chefin zwilling-vorschau@390/lnb zwilling-vorschau@390/lohn
+2× übereinander  · - · span.n ⨯ - · b. · « Teamleiter ⨯ 2 » ·  · zwilling-autopilot@1440/chefin zwilling-wirkung@1440/verwaltung
+2× abgeschnitten … · - · small. · « 5 Konten laufen nach der eingestellten Regel » · 16px · zwilling@1440/lohn zwilling-wirkung@1440/lohn

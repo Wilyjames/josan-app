@@ -1,0 +1,40 @@
+chefin|frage|zwischen den jahren, an welchem tag sind am wenigsten leut draussen?|An welchem Tag zwischen Montag, 28.12.2026 und Donnerstag, 31.12.2026 sind die wenigsten Leute eingeteilt?|tag
+einsatzleiter|frage|wieviel stund liegen zwischen heut letzte schicht un morgen erste|Wie viele Stunden liegen zwischen dem Ende der letzten Schicht am Donnerstag, 24.12.2026 und dem Beginn der ersten Schicht am Freitag, 25.12.2026?|tag
+einsatzleiter|frage|Geht die Spätschicht am Dienstag bis nach Mitternacht?|Endet die Spätschicht vom Dienstag, 29.12.2026 erst nach Mitternacht, also am Mittwoch, 30.12.2026?|tag
+chefin|frage|war letzten do mehr los als heut|Waren am Donnerstag, 17.12.2026 mehr Leute im Einsatz als heute, Donnerstag, 24.12.2026?|tag
+einsatzleiter|frage|wer hat sowohl 1. feiertag als auch neujahr abbekommen|Wer ist sowohl am Freitag, 25.12.2026 (erster Weihnachtstag) als auch am Freitag, 01.01.2027 (Neujahr) eingeteilt?|tag
+chefin|frage|Wann hatten wir zuletzt einen Tag ganz ohne Schicht?|Welches war der letzte Tag vor heute, Donnerstag, 24.12.2026, an dem keine einzige Schicht geplant war?|tag
+einsatzleiter|frage|fr sa so noch löcher?|An welchen der Tage Freitag, 25.12.2026, Samstag, 26.12.2026 und Sonntag, 27.12.2026 fehlt noch jemand in einer Schicht?|tag
+chefin|frage|kw 53 gibts die überhaupt un was steht da drin|Gibt es die KW 53 (28.12.2026 bis 03.01.2027), und welche Schichten sind darin geplant?|tag
+einsatzleiter|frage|wer muss am 27. raus und am 28. früh gleich wieder|Wer ist am Sonntag, 27.12.2026 und danach am Montag, 28.12.2026 in der Frühschicht eingeteilt?|tag
+chefin|frage|nikolaus warn wir da draussen un mit wieviel mann|Wurde am Sonntag, 06.12.2026 (Nikolaus) gearbeitet, und mit wie vielen Leuten?|tag
+chefin|frage|der linus, wie lang isser jetz schon bei uns|Seit wann arbeitet Linus Tannreich in der Firma?|person
+einsatzleiter|frage|Kann ich Elif auch als Sicherungsaufsicht hinstellen, oder darf sie nur Posten?|Hat Elif Übungsberg die Berechtigung für die Funktion 150 SA (Sicherungsaufsicht) oder nur für 100 SI (Sicherungsposten)?|person
+chefin|frage|sverre handy nummer??|Welche Handynummer hat Sverre Morgental?|person
+einsatzleiter|frage|mit wem war joris diese woche zusamen eingeteilt|Mit welchen Kollegen war Joris Fernbach in der KW 52 (21.12. bis 27.12.2026) in derselben Schicht eingeteilt?|person
+chefin|frage|hat dario schon wieder nen gelben schein geschikt oder is das noch der alte|Liegt von Dario Beispiel eine neue Krankmeldung vor, oder gilt noch die bisherige, und bis wann?|person
+chefin|frage|piet probezeit schon rum?|Ist die Probezeit von Piet Entwurf schon beendet, und an welchem Datum endet sie?|person
+einsatzleiter|frage|arvid is der heut überhaupt ans telefon gangen bzw hat sich eingestempelt|Hat sich Arvid Brachfeld am Donnerstag, 24.12.2026 zur Arbeit angemeldet?|person
+einsatzleiter|frage|probeheim gibts da n plan pdf oder sowas hinterlegt|Sind zur Baustelle Probeheim Strecke Dokumente oder Pläne abgelegt?|baustelle
+chefin|frage|Muss in Testdorf auch ein Bahnübergangsposten stehen oder reichen normale Posten?|Wird auf der Baustelle Testdorf BÜ ein Bahnübergangsposten (325 BÜP) benötigt, oder genügen Sicherungsposten (100 SI)?|baustelle
+einsatzleiter|frage|modellingen adresse wo müssen die leut hin|Wie lautet die Adresse beziehungsweise der Treffpunkt der Baustelle Modellingen Hbf?|baustelle
+chefin|frage|Auf welcher Baustelle passiert seit Tagen gar nichts mehr?|Auf welchen Baustellen gab es in den letzten Tagen bis Donnerstag, 24.12.2026 keine Schichten mehr?|baustelle
+einsatzleiter|frage|tunnel is tag oder nachtschicht|Wird auf der Baustelle Übungstal Tunnel in Tagschicht oder in Nachtschicht gearbeitet?|baustelle
+chefin|frage|beispielhausen läuft das unter eignem auftrag oder hängt des an nem andern projekt|Zu welchem Projekt und welchem Auftrag gehört die Baustelle Beispielhausen Bf?|baustelle
+einsatzleiter|frage|musterstadt langen 2 posten oder wollten die 3|Wie viele Sicherungsposten (100 SI) sind für die Baustelle Musterstadt Gbf vom Kunden gefordert?|baustelle
+chefin|frage|wer schuldet uns am meisten grad|Welcher Kunde hat am Donnerstag, 24.12.2026 die höchste Summe an offenen Rechnungen?|geld
+chefin|frage|dez besser wie nov oder wieder nix|War der Umsatz im Dezember 2026 bis heute, 24.12.2026, höher als im November 2026?|geld
+chefin|frage|Was kostet mich eine Nachtstunde von Cleo?|Wie hoch ist der Stundensatz von Cleo Musterfeld einschließlich Nachtzulage?|geld
+chefin|frage|hat bruno sein vorschuss schon zurück gezahlt|Ist der Vorschuss von Bruno Probst-Probe schon vollständig verrechnet, oder welcher Betrag ist noch offen?|geld
+chefin|frage|kunde zwei zahlt der pünktlich normal|Wie viele Tage braucht Kunde Zwei im Durchschnitt, um seine Rechnungen zu bezahlen?|geld
+chefin|frage|P-9002 is da noch luft im budget|Wie viel vom Budget des Projekts Übung Zwei (P-9002) ist noch übrig?|geld
+chefin|frage|Sind geleistete Stunden dabei, für die noch keine Rechnung raus ist?|Welche geleisteten Stunden sind am Donnerstag, 24.12.2026 noch nicht in Rechnung gestellt?|geld
+einsatzleiter|frage|bus 5 kommt der dies jahr noch ausser werkstatt|Wird Bus 5 (XX-UE 104) noch bis Donnerstag, 31.12.2026 aus der Werkstatt zurück sein?|fahrzeug
+chefin|frage|wieviel ham wir dies monat vertankt|Wie hoch sind die Tankkosten aller Fahrzeuge im Dezember 2026 bis zum 24.12.2026?|fahrzeug
+einsatzleiter|frage|wo steht der kleinwagen 8 grad un wer hat schlüssel|Wo befindet sich Kleinwagen 8 (XX-UE 107) am Donnerstag, 24.12.2026, und wem ist er zugeteilt?|fahrzeug
+chefin|frage|Bei welchen Autos ist im Januar der TÜV fällig?|Bei welchen Fahrzeugen läuft der TÜV im Januar 2027 ab?|fahrzeug
+chefin|frage|Läuft die Miete für den Bagger über die Feiertage weiter?|Läuft die Miete für den Übungs-Bagger über die Feiertage vom 25.12.2026 bis 01.01.2027 weiter?|gemischt
+einsatzleiter|frage|absperrbaken bestelt oder liegt das noch rum|Wurden die Absperrbaken schon bestellt, oder ist die Bestellung noch offen?|gemischt
+chefin|frage|wer hat noch resturlaub der sonst verfällt|Welche Mitarbeiter haben noch Resturlaub aus 2026, der sonst verfällt?|gemischt
+einsatzleiter|frage|welche mängel hab ich noch offen auf mein namen|Welche offenen Mängel oder Maßnahmen sind dem fragenden Einsatzleiter zugewiesen?|gemischt
+chefin|frage|Hat FSG auf unser Angebot schon irgendwas gesagt?|Welchen Stand hat das Angebot an den Kunden FSG, und liegt eine Antwort vor?|gemischt

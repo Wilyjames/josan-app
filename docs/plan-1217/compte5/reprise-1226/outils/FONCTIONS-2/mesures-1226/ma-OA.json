@@ -1,0 +1,641 @@
+[
+ {
+  "id": "4000",
+  "datei": "4000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "E-T-B-Mechanik",
+  "bulle": "E-T-B-Mechanik",
+  "antwort": "W Wily 10:29 Dazu habe ich in der App nichts gefunden. Fakten Sag es mir mit anderen Worten, oder nenn den Namen und den Tag dazu. Verfeinern Was muss ich heute tun? Was kannst du alles?",
+  "rufe": 5,
+  "ms": 12513,
+  "nachSprechen": 9953
+ },
+ {
+  "id": "3000",
+  "datei": "3000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin krank.",
+  "bulle": "Ich bin krank.",
+  "antwort": "Krank melden Entwurf — wartet auf dein Ja Antrag Krankmeldung Zeitraum 26.12.2026 Deine Schichten in dieser Zeit keine geplant Die Krankmeldung vom Arzt reichst du unter Anträge nach. Das passiert nach deinem Ja: Die Krankmeldung senden; die Einsatzleitung bekommt sofort Bescheid Ja, ausführen Nein",
+  "rufe": 7,
+  "ms": 6947,
+  "nachSprechen": 4665
+ },
+ {
+  "id": "4001",
+  "datei": "4001.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "E obvizente.",
+  "bulle": "E obvizente.",
+  "antwort": "W Wily 10:29 Dazu habe ich in der App nichts gefunden. Fakten Sag es mir mit anderen Worten, oder nenn den Namen und den Tag dazu. Verfeinern Was muss ich heute tun? Was kannst du alles?",
+  "rufe": 12,
+  "ms": 11693,
+  "nachSprechen": 9109
+ },
+ {
+  "id": "3001",
+  "datei": "3001.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:29 Den Beleg reichst du im Bereich Tank ein, mit Foto. Das geht auch, wenn du vorher kein Geld beantragt hast. Tank öffnen",
+  "rufe": 14,
+  "ms": 5779,
+  "nachSprechen": 3370
+ },
+ {
+  "id": "4002",
+  "datei": "4002.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Eid, oböinen, Talbelig.",
+  "bulle": "Eid, oböinen, Talbelig.",
+  "antwort": "Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Eid, oböinen, Talbelig. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein",
+  "rufe": 16,
+  "ms": 7044,
+  "nachSprechen": 4124
+ },
+ {
+  "id": "3002",
+  "datei": "3002.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Tankbeleg senden Noch nicht gesendet. So geht es nicht. Bei dir ist kein Tankbeleg offen. Hast du ohne Anfrage getankt, geht das im Bereich Tank, mit Foto vom Beleg. Nein",
+  "rufe": 18,
+  "ms": 5727,
+  "nachSprechen": 2818
+ },
+ {
+  "id": "4003",
+  "datei": "4003.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Das Auto ist kaputt.",
+  "bulle": "Das Auto ist kaputt.",
+  "antwort": "Fahrzeug melden Noch nicht gesendet. Drück auf „Ja“. Fahrzeug Kastenwagen 1 (Übung) · XX-UE 100 Art Schaden Beschreibung Am Auto ist ein Schaden: Das Auto ist kaputt Das lässt sich nicht zurücknehmen. Nach deinem „Ja“: Dem Fuhrpark melden Ja Nein",
+  "rufe": 20,
+  "ms": 6913,
+  "nachSprechen": 3923
+ },
+ {
+  "id": "3003",
+  "datei": "3003.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Das Auto ist kaputt.",
+  "bulle": "Das Auto ist kaputt.",
+  "antwort": "Fahrzeug melden Noch nicht gesendet. Drück auf „Ja“. Fahrzeug Kastenwagen 1 (Übung) · XX-UE 100 Art Schaden Beschreibung Am Auto ist ein Schaden: Das Auto ist kaputt Das lässt sich nicht zurücknehmen. Nach deinem „Ja“: Dem Fuhrpark melden Ja Nein",
+  "rufe": 22,
+  "ms": 6876,
+  "nachSprechen": 4014
+ },
+ {
+  "id": "4004",
+  "datei": "4004.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Schicht bestätigen Schon erledigt, nichts mehr zu tun Schicht 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 29.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 30.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 31.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 01.01.2027 · 07:00–15:00 · Musterstadt Gbf Alles ist schon bestätigt.",
+  "rufe": 24,
+  "ms": 5683,
+  "nachSprechen": 3192
+ },
+ {
+  "id": "3004",
+  "datei": "3004.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich komentru szperl.",
+  "bulle": "Ich komentru szperl.",
+  "antwort": "W Wily 10:30 Soll ich das dem Büro schreiben? Es ist noch nichts gemeldet. Verfeinern Dem Büro schreiben",
+  "rufe": 26,
+  "ms": 7018,
+  "nachSprechen": 4411
+ },
+ {
+  "id": "4005",
+  "datei": "4005.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich bestätige meine Schicht",
+   "Nein, wie gehört: „Ich bechtetige Meioschicht.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:30 Ich habe dich nicht gut verstanden. Meinst du …? Ich bestätige meine Schicht Nein, wie gehört: „Ich bechtetige Meioschicht.“",
+  "rufe": 28,
+  "ms": 5684,
+  "nachSprechen": 2868
+ },
+ {
+  "id": "3005",
+  "datei": "3005.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Schicht bestätigen Schon erledigt, nichts mehr zu tun Schicht 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 29.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 30.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 31.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 01.01.2027 · 07:00–15:00 · Musterstadt Gbf Alles ist schon bestätigt.",
+  "rufe": 30,
+  "ms": 5784,
+  "nachSprechen": 2771
+ },
+ {
+  "id": "4006",
+  "datei": "4006.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich möchte, Urlaub,",
+  "bulle": "Ich möchte, Urlaub,",
+  "antwort": "Urlaub beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Urlaub Zeitraum fehlt Von wann bis wann? Nächste Woche, 28.12. bis 01.01. 04.01. bis 08.01. 11.01. bis 15.01. 18.01. bis 22.01. Nein",
+  "rufe": 32,
+  "ms": 6930,
+  "nachSprechen": 4637
+ },
+ {
+  "id": "3006",
+  "datei": "3006.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich möchte Urlaub",
+   "Nein, wie gehört: „Ich methem urlau.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:31 Ich habe dich nicht gut verstanden. Meinst du …? Ich möchte Urlaub Nein, wie gehört: „Ich methem urlau.“",
+  "rufe": 34,
+  "ms": 5783,
+  "nachSprechen": 3095
+ },
+ {
+  "id": "4007",
+  "datei": "4007.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Material nicht erhalten Noch nicht gesendet. Drück auf „Ja“. Schicht 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Geplantes Material 10 Absperrgitter (Übung), 6 Warnleuchte (Übung) Nicht erhalten Material Nach deinem „Ja“: Der Materialwirtschaft melden, dass es fehlt Ja Nein",
+  "rufe": 39,
+  "ms": 10477,
+  "nachSprechen": 7998
+ },
+ {
+  "id": "3007",
+  "datei": "3007.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Material nicht erhalten Noch nicht gesendet. Drück auf „Ja“. Schicht 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Geplantes Material 10 Absperrgitter (Übung), 6 Warnleuchte (Übung) Nicht erhalten Material Nach deinem „Ja“: Der Materialwirtschaft melden, dass es fehlt Ja Nein",
+  "rufe": 44,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "4008",
+  "datei": "4008.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:32 Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. Danach melden: im Bereich Team oben auf „Unfall“. Verfeinern Unfall melden Team öffnen",
+  "rufe": 46,
+  "ms": 5788,
+  "nachSprechen": 3054
+ },
+ {
+  "id": "3008",
+  "datei": "3008.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich hatte einen unfall",
+   "Nein, wie gehört: „Ich hatte einen Umfarr.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:32 Ich habe dich nicht gut verstanden. Meinst du …? Ich hatte einen unfall Nein, wie gehört: „Ich hatte einen Umfarr.“",
+  "rufe": 48,
+  "ms": 5691,
+  "nachSprechen": 2748
+ },
+ {
+  "id": "4009",
+  "datei": "4009.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich kann morgen nicht kommen",
+   "Nein, wie gehört: „It can Morgan mix the common.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:32 Ich habe dich nicht gut verstanden. Meinst du …? Ich kann morgen nicht kommen Nein, wie gehört: „It can Morgan mix the common.“",
+  "rufe": 50,
+  "ms": 5690,
+  "nachSprechen": 2630
+ },
+ {
+  "id": "3009",
+  "datei": "3009.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich kann morgen nicht kommen.",
+  "bulle": "Ich kann morgen nicht kommen.",
+  "antwort": "Nicht verfügbar Noch nicht gesendet. Drück auf „Ja“. Tag 27.12.2026 Deine Antwort Ich kann nicht Das Büro sieht das beim Planen. Nach deinem „Ja“: Als nicht verfügbar eintragen Ja Nein",
+  "rufe": 53,
+  "ms": 8262,
+  "nachSprechen": 5179
+ },
+ {
+  "id": "4010",
+  "datei": "4010.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin Ronne Hanchua.",
+  "bulle": "Ich bin Ronne Hanchua.",
+  "antwort": "Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Ich bin Ronne Hanchua. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein",
+  "rufe": 55,
+  "ms": 6968,
+  "nachSprechen": 4466
+ },
+ {
+  "id": "3010",
+  "datei": "3010.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich brauche neue handschuhe",
+   "Nein, wie gehört: „Ich brauche neue Handzüe.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:32 Ich habe dich nicht gut verstanden. Meinst du …? Ich brauche neue handschuhe Nein, wie gehört: „Ich brauche neue Handzüe.“",
+  "rufe": 58,
+  "ms": 6992,
+  "nachSprechen": 3921
+ },
+ {
+  "id": "4011",
+  "datei": "4011.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich brauche einen vorschuss",
+   "Nein, wie gehört: „Ich baue Räinen, Vorschuss.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:32 Ich habe dich nicht gut verstanden. Meinst du …? Ich brauche einen vorschuss Nein, wie gehört: „Ich baue Räinen, Vorschuss.“",
+  "rufe": 60,
+  "ms": 5699,
+  "nachSprechen": 2941
+ },
+ {
+  "id": "3011",
+  "datei": "3011.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich brauche einen Vorschuss.",
+  "bulle": "Ich brauche einen Vorschuss.",
+  "antwort": "Vorschuss beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Vorschuss Betrag fehlt Wie viel brauchst du? 100 € 200 € 300 € 500 € Nein",
+  "rufe": 63,
+  "ms": 8218,
+  "nachSprechen": 5147
+ },
+ {
+  "id": "4012",
+  "datei": "4012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich bin heute krank",
+   "Nein, wie gehört: „Ich bin heute Kahn.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:33 Ich habe dich nicht gut verstanden. Meinst du …? Ich bin heute krank Nein, wie gehört: „Ich bin heute Kahn.“",
+  "rufe": 65,
+  "ms": 5685,
+  "nachSprechen": 3218
+ },
+ {
+  "id": "3012",
+  "datei": "3012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich bin heute krank",
+   "Nein, wie gehört: „Ich bin heute umkram.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:33 Ich habe dich nicht gut verstanden. Meinst du …? Ich bin heute krank Nein, wie gehört: „Ich bin heute umkram.“",
+  "rufe": 67,
+  "ms": 5691,
+  "nachSprechen": 2899
+ },
+ {
+  "id": "4013",
+  "datei": "4013.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wo arbeite ich morgen?",
+   "Wann fange ich morgen an?"
+  ],
+  "text": "Hier habe ich für viele Sie, wo wir beteiligen.",
+  "bulle": "Hier habe ich für viele Sie, wo wir beteiligen.",
+  "antwort": "W Wily 10:33 Meinst du „Wo arbeite ich morgen?“ oder „Wann fange ich morgen an?“? Tippe an, was du meinst. Wo arbeite ich morgen? Wann fange ich morgen an?",
+  "rufe": 70,
+  "ms": 8355,
+  "nachSprechen": 4727
+ },
+ {
+  "id": "3013",
+  "datei": "3013.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich habe ein Pürfunk, ich habe ein Gedankt.",
+  "bulle": "Ich habe ein Pürfunk, ich habe ein Gedankt.",
+  "antwort": "Tankgeld anfragen Noch nicht gesendet. Es fehlt noch etwas. Schicht 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Start Musterweg 5, Flörsheim-Dalsheim Für diese Baustelle steht keine genaue Adresse im Plan. Sag sie mir dazu. Zum Beispiel: Ich brauche Tankgeld für 28.12.2026 nach Bahnhofstraße 1, 12345 Musterstadt Nein",
+  "rufe": 73,
+  "ms": 8404,
+  "nachSprechen": 4845
+ },
+ {
+  "id": "4014",
+  "datei": "4014.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich will den tankbeleg hochladen",
+   "Nein, wie gehört: „Ich will den Tannenbelechorlodon.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:33 Ich habe dich nicht gut verstanden. Meinst du …? Ich will den tankbeleg hochladen Nein, wie gehört: „Ich will den Tannenbelechorlodon.“",
+  "rufe": 76,
+  "ms": 6970,
+  "nachSprechen": 3864
+ },
+ {
+  "id": "3014",
+  "datei": "3014.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich will den tankbeleg hochladen",
+   "Nein, wie gehört: „Ich will den Tampolo, Krichlöden.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:33 Ich habe dich nicht gut verstanden. Meinst du …? Ich will den tankbeleg hochladen Nein, wie gehört: „Ich will den Tampolo, Krichlöden.“",
+  "rufe": 79,
+  "ms": 6919,
+  "nachSprechen": 3592
+ },
+ {
+  "id": "4015",
+  "datei": "4015.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:33 Falls du damit etwas melden oder ändern wolltest: Es ist noch nichts geändert. Was ist kaputt? Das Auto Ein Gerät Verfeinern Dem Büro schreiben Das Auto Ein Gerät",
+  "rufe": 81,
+  "ms": 5718,
+  "nachSprechen": 2740
+ },
+ {
+  "id": "3015",
+  "datei": "3015.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich will einen Schaden melden.",
+  "bulle": "Ich will einen Schaden melden.",
+  "antwort": "W Wily 10:34 Falls du damit etwas melden oder ändern wolltest: Es ist noch nichts geändert. Was ist kaputt? Das Auto Ein Gerät Verfeinern Dem Büro schreiben Das Auto Ein Gerät",
+  "rufe": 84,
+  "ms": 8182,
+  "nachSprechen": 5018
+ },
+ {
+  "id": "4016",
+  "datei": "4016.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich komme heute später",
+   "Nein, wie gehört: „Ich komme da ist, Minuten später.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:34 Ich habe dich nicht gut verstanden. Meinst du …? Ich komme heute später Nein, wie gehört: „Ich komme da ist, Minuten später.“",
+  "rufe": 87,
+  "ms": 6987,
+  "nachSprechen": 3486
+ },
+ {
+  "id": "3016",
+  "datei": "3016.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich komme heute später",
+   "Nein, wie gehört: „Ich komme und reiss ich Minuten später.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:34 Ich habe dich nicht gut verstanden. Meinst du …? Ich komme heute später Nein, wie gehört: „Ich komme und reiss ich Minuten später.“",
+  "rufe": 90,
+  "ms": 6879,
+  "nachSprechen": 3262
+ },
+ {
+  "id": "4017",
+  "datei": "4017.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Schicht T-Stocking, Eat Commerce.",
+  "bulle": "Schicht T-Stocking, Eat Commerce.",
+  "antwort": "W Wily 10:34 Heute hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Musterstadt Gbf, Sakra",
+  "rufe": 93,
+  "ms": 8424,
+  "nachSprechen": 5318
+ },
+ {
+  "id": "3017",
+  "datei": "3017.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Schicht ist okay ich komme",
+   "Nein, wie gehört: „Schicht ist, ich komme.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:34 Ich habe dich nicht gut verstanden. Meinst du …? Schicht ist okay ich komme Nein, wie gehört: „Schicht ist, ich komme.“",
+  "rufe": 96,
+  "ms": 6983,
+  "nachSprechen": 3819
+ },
+ {
+  "id": "4018",
+  "datei": "4018.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich brauche nächste Woche Urlaub",
+   "Nein, wie gehört: „Ich baurene, stevore, Urlaub.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:34 Ich habe dich nicht gut verstanden. Meinst du …? Ich brauche nächste Woche Urlaub Nein, wie gehört: „Ich baurene, stevore, Urlaub.“",
+  "rufe": 98,
+  "ms": 5712,
+  "nachSprechen": 2676
+ },
+ {
+  "id": "3018",
+  "datei": "3018.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich brauche nächste Woche Urlaub",
+   "Nein, wie gehört: „Ich brauche, nechst, Woche Urlaub.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:34 Ich habe dich nicht gut verstanden. Meinst du …? Ich brauche nächste Woche Urlaub Nein, wie gehört: „Ich brauche, nechst, Woche Urlaub.“",
+  "rufe": 101,
+  "ms": 6983,
+  "nachSprechen": 3482
+ },
+ {
+  "id": "4019",
+  "datei": "4019.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wir haben kein Material mehr",
+   "Nein, wie gehört: „Die Robin Kane, Mathe, Yelmer.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:35 Ich habe dich nicht gut verstanden. Meinst du …? Wir haben kein Material mehr Nein, wie gehört: „Die Robin Kane, Mathe, Yelmer.“",
+  "rufe": 103,
+  "ms": 5683,
+  "nachSprechen": 2647
+ },
+ {
+  "id": "3019",
+  "datei": "3019.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wilhelm Kain mot Rielmorp.",
+  "bulle": "Wilhelm Kain mot Rielmorp.",
+  "antwort": "W Wily 10:35 Das kann ich dir nicht sagen. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Kraftstoff, Fuhrpark, Einsatzleitung, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen",
+  "rufe": 106,
+  "ms": 8314,
+  "nachSprechen": 4976
+ },
+ {
+  "id": "4020",
+  "datei": "4020.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:35 Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. Danach melden: im Bereich Team oben auf „Unfall“. Verfeinern Unfall melden Team öffnen",
+  "rufe": 108,
+  "ms": 5720,
+  "nachSprechen": 3183
+ },
+ {
+  "id": "3020",
+  "datei": "3020.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:35 Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. Danach melden: im Bereich Team oben auf „Unfall“. Verfeinern Unfall melden Team öffnen",
+  "rufe": 110,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "4021",
+  "datei": "4021.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich kann heute nicht arbeiten",
+   "Nein, wie gehört: „Ich kann euch nicht arbeiten.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:35 Ich habe dich nicht gut verstanden. Meinst du …? Ich kann heute nicht arbeiten Nein, wie gehört: „Ich kann euch nicht arbeiten.“",
+  "rufe": 112,
+  "ms": 5708,
+  "nachSprechen": 2741
+ },
+ {
+  "id": "3021",
+  "datei": "3021.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich kann heute nicht arbeiten.",
+  "bulle": "Ich kann heute nicht arbeiten.",
+  "antwort": "Nicht verfügbar Noch nicht gesendet. Drück auf „Ja“. Tag 26.12.2026 Deine Antwort Ich kann nicht Das Büro sieht das beim Planen. Nach deinem „Ja“: Als nicht verfügbar eintragen Ja Nein",
+  "rufe": 115,
+  "ms": 8286,
+  "nachSprechen": 4948
+ },
+ {
+  "id": "4022",
+  "datei": "4022.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Meine handschuhe sind kaputt",
+   "Nein, wie gehört: „Mein Name, was in der Kaput.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:36 Ich habe dich nicht gut verstanden. Meinst du …? Meine handschuhe sind kaputt Nein, wie gehört: „Mein Name, was in der Kaput.“",
+  "rufe": 117,
+  "ms": 5688,
+  "nachSprechen": 2988
+ },
+ {
+  "id": "3022",
+  "datei": "3022.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Meine handschuhe sind kaputt",
+   "Nein, wie gehört: „Meine Hand wurde nicht kaputt.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:36 Ich habe dich nicht gut verstanden. Meinst du …? Meine handschuhe sind kaputt Nein, wie gehört: „Meine Hand wurde nicht kaputt.“",
+  "rufe": 119,
+  "ms": 5691,
+  "nachSprechen": 2840
+ },
+ {
+  "id": "4023",
+  "datei": "4023.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich brauche bitte einen vorschuss",
+   "Nein, wie gehört: „Ich baue, werbekeinen, Vorschuss.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 10:36 Ich habe dich nicht gut verstanden. Meinst du …? Ich brauche bitte einen vorschuss Nein, wie gehört: „Ich baue, werbekeinen, Vorschuss.“",
+  "rufe": 121,
+  "ms": 5681,
+  "nachSprechen": 2703
+ },
+ {
+  "id": "3023",
+  "datei": "3023.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich brauche bitte einen Vorschuss.",
+  "bulle": "Ich brauche bitte einen Vorschuss.",
+  "antwort": "Vorschuss beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Vorschuss Betrag fehlt Wie viel brauchst du? 100 € 200 € 300 € 500 € Nein",
+  "rufe": 124,
+  "ms": 8217,
+  "nachSprechen": 4832
+ }
+]

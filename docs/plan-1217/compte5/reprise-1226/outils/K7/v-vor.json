@@ -1,0 +1,1058 @@
+{
+ "master": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 31",
+    "zeilen": [
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Beispielhausen Bf · Di 22.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Probeheim Strecke · Di 22.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Testdorf BÜ · Di 22.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Testdorf BÜ · Mi 23.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Testdorf BÜ · Do 24.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 19"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 49",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Musterstadt Gbf · Mo 28.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 19"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 4",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027",
+      "knopf": true
+     },
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis läuft vor einer geplanten Schicht ab Musterstadt Gbf · Di 05.01.2027",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 19"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 1,
+   "woche": 63,
+   "monat": 156
+  },
+  "dimension": "Fehlt in den nächsten Tagen61",
+  "lang": [
+   54,
+   151,
+   326,
+   282,
+   458
+  ],
+  "fehler": []
+ },
+ "chefin": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 31",
+    "zeilen": [
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Beispielhausen Bf · Di 22.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Probeheim Strecke · Di 22.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Testdorf BÜ · Di 22.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Testdorf BÜ · Mi 23.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Testdorf BÜ · Do 24.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 23"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 49",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Musterstadt Gbf · Mo 28.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 23"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 4",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027",
+      "knopf": true
+     },
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis läuft vor einer geplanten Schicht ab Musterstadt Gbf · Di 05.01.2027",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 23"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 3,
+   "woche": 65,
+   "monat": 73
+  },
+  "dimension": "Fehlt in den nächsten Tagen61",
+  "lang": [
+   63,
+   64,
+   380,
+   1151,
+   567
+  ],
+  "fehler": []
+ },
+ "teamleiter": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 18",
+    "zeilen": [
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Beispielhausen Bf · Di 22.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Probeheim Strecke · Di 22.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Testdorf BÜ · Di 22.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Testdorf BÜ · Mi 23.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Testdorf BÜ · Do 24.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 18"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 48",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Musterstadt Gbf · Mo 28.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 18"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 2",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis läuft vor einer geplanten Schicht ab Musterstadt Gbf · Di 05.01.2027",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 18"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 12,
+   "woche": 36,
+   "monat": 37
+  },
+  "dimension": "Fehlt in den nächsten Tagen58",
+  "lang": [
+   168,
+   159,
+   110
+  ],
+  "fehler": []
+ },
+ "einsatzleiter": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 11",
+    "zeilen": [
+     {
+      "t": "Betroffene Schichten bis zur Erneuerung absichern Übungstal Tunnel · Sa 26.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Betroffene Schichten bis zur Erneuerung absichern Übungstal Tunnel · Sa 26.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Betroffene Schichten bis zur Erneuerung absichern Übungstal Tunnel · Sa 26.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Betroffene Schichten bis zur Erneuerung absichern Übungstal Tunnel · Sa 26.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Betroffene Schichten bis zur Erneuerung absichern Übungstal Tunnel · Sa 26.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 7"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 51",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Betroffene Schichten bis zur Erneuerung absichern Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Betroffene Schichten bis zur Erneuerung absichern Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Betroffene Schichten bis zur Erneuerung absichern Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Betroffene Schichten bis zur Erneuerung absichern Musterstadt Gbf · Mo 28.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 7"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 4",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027",
+      "knopf": true
+     },
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102",
+      "knopf": true
+     },
+     {
+      "t": "Betroffene Schichten bis zur Erneuerung absichern Musterstadt Gbf · Di 05.01.2027",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 7"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 130,
+   "woche": 164,
+   "monat": 44
+  },
+  "dimension": "Fehlt in den nächsten Tagen61",
+  "lang": [
+   72,
+   50,
+   96,
+   64,
+   71,
+   72,
+   141,
+   166,
+   99
+  ],
+  "fehler": []
+ },
+ "statistiker": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 14",
+    "zeilen": [
+     {
+      "t": "Die Rechnung für diese Woche fehlt Musterstadt Gbf · Fr 18.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Eine Rechnung ist nicht bezahlt Musterstadt Gbf",
+      "knopf": true
+     },
+     {
+      "t": "Fehlende Rechnungen: 6 (6) Modellingen Hbf · Mi 23.09.2026",
+      "knopf": true
+     },
+     {
+      "t": "Fehlende Rechnungen: 6 (6) Probeheim Strecke · Do 24.09.2026",
+      "knopf": true
+     },
+     {
+      "t": "Fehlende Rechnungen: 6 (6) Beispielhausen Bf · Fr 25.09.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 6"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 1",
+    "zeilen": [
+     {
+      "t": "Fahrzeugbedarf der neuen Baustelle decken Neuer Auftrag: vom Angebot bis zum Baustellenstart",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 6"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 0",
+    "zeilen": [],
+    "saetze": [
+     "Dafür ist nichts offen.",
+     "Ohne Datum: 6"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 5,
+   "woche": 23,
+   "monat": 42
+  },
+  "dimension": "Fehlt in den nächsten Tagen0",
+  "lang": [
+   101,
+   146,
+   161
+  ],
+  "fehler": []
+ },
+ "kraftstoff": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 1",
+    "zeilen": [
+     {
+      "t": "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 3"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 1",
+    "zeilen": [
+     {
+      "t": "Für einen Einsatz fehlt ein passendes Fahrzeug Beispielhausen Bf · Mo 28.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 3"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 2",
+    "zeilen": [
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 3"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 9,
+   "woche": 25,
+   "monat": 26
+  },
+  "dimension": "Fehlt in den nächsten Tagen3",
+  "lang": [],
+  "fehler": []
+ },
+ "fuhrpark": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 2",
+    "zeilen": [
+     {
+      "t": "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101",
+      "knopf": true
+     },
+     {
+      "t": "Frist heute: Fahrzeugausfall in der Einsatzplanung berücksichtigen Panne, Schaden oder Unfall mit einem Fahrzeug",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 1"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 2",
+    "zeilen": [
+     {
+      "t": "Für einen Einsatz fehlt ein passendes Fahrzeug Beispielhausen Bf · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Fahrzeugbedarf der neuen Baustelle decken Neuer Auftrag: vom Angebot bis zum Baustellenstart",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 1"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 2",
+    "zeilen": [
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 1"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 1,
+   "woche": 22,
+   "monat": 16
+  },
+  "dimension": "Fehlt in den nächsten Tagen3",
+  "lang": [],
+  "fehler": []
+ },
+ "verwaltung": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 11",
+    "zeilen": [
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 2"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 51",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Musterstadt Gbf · Mo 28.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 2"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 2",
+    "zeilen": [
+     {
+      "t": "Musterstadt Gbf: SiPo-Schein (Übung) ist abgelaufen Musterstadt Gbf · Di 05.01.2027",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis läuft vor einer geplanten Schicht ab Musterstadt Gbf · Di 05.01.2027",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 2"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 4,
+   "woche": 29,
+   "monat": 55
+  },
+  "dimension": "Fehlt in den nächsten Tagen59",
+  "lang": [
+   50
+  ],
+  "fehler": []
+ },
+ "lohn": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 1",
+    "zeilen": [
+     {
+      "t": "Ein Schichttausch wartet auf deine Entscheidung Fr 25.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 5"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 1",
+    "zeilen": [
+     {
+      "t": "Nachweise des Ersatzes prüfen (Führerschein, Schulungen) Krankmeldung oder Absage: Ersatz und Folgen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 5"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 0",
+    "zeilen": [],
+    "saetze": [
+     "Dafür ist nichts offen.",
+     "Ohne Datum: 5"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 1,
+   "woche": 21,
+   "monat": 31
+  },
+  "dimension": "Fehlt in den nächsten Tagen0",
+  "lang": [
+   145,
+   126
+  ],
+  "fehler": []
+ },
+ "material": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 3",
+    "zeilen": [
+     {
+      "t": "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101",
+      "knopf": true
+     },
+     {
+      "t": "Frist heute: Fahrzeugausfall in der Einsatzplanung berücksichtigen Panne, Schaden oder Unfall mit einem Fahrzeug",
+      "knopf": true
+     },
+     {
+      "t": "Ersatz für Bus 5 stellen seit Fr 25.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 4"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 3",
+    "zeilen": [
+     {
+      "t": "Für einen Einsatz fehlt ein passendes Fahrzeug Beispielhausen Bf · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Lagerbestand verfolgen: Material bestellen Material- und PSA-Bestellung",
+      "knopf": true
+     },
+     {
+      "t": "Fahrzeugbedarf der neuen Baustelle decken Neuer Auftrag: vom Angebot bis zum Baustellenstart",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 4"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 2",
+    "zeilen": [
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 4"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 4,
+   "woche": 53,
+   "monat": 26
+  },
+  "dimension": "Fehlt in den nächsten Tagen3",
+  "lang": [
+   178,
+   219
+  ],
+  "fehler": []
+ },
+ "lnb": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 4",
+    "zeilen": [
+     {
+      "t": "Für 73 Baustellen-Wochen fehlt die Rechnung (73) Modellingen Hbf · Mi 23.09.2026",
+      "knopf": true
+     },
+     {
+      "t": "6 Leistungsnachweise dieser Woche fehlen (7) Beispielhausen Bf",
+      "knopf": true
+     },
+     {
+      "t": "LN Beispielhausen nachfordern seit Fr 25.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "LN anmahnen und Unterschrift des Kunden einholen Leistungsnachweis: Anforderung bis Eingang",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 7"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 0",
+    "zeilen": [],
+    "saetze": [
+     "Dafür ist nichts offen.",
+     "Ohne Datum: 7"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 0",
+    "zeilen": [],
+    "saetze": [
+     "Dafür ist nichts offen.",
+     "Ohne Datum: 7"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 1,
+   "woche": 29,
+   "monat": 85
+  },
+  "dimension": "Fehlt in den nächsten Tagen0",
+  "lang": [
+   59,
+   81,
+   165,
+   151,
+   91
+  ],
+  "fehler": []
+ },
+ "projektmanager": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 0",
+    "zeilen": [],
+    "saetze": [
+     "Dafür ist nichts offen.",
+     "Ohne Datum: 7"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 1",
+    "zeilen": [
+     {
+      "t": "Fahrzeugbedarf der neuen Baustelle decken Neuer Auftrag: vom Angebot bis zum Baustellenstart",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 7"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 0",
+    "zeilen": [],
+    "saetze": [
+     "Dafür ist nichts offen.",
+     "Ohne Datum: 7"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 1,
+   "woche": 23,
+   "monat": 28
+  },
+  "dimension": "Fehlt in den nächsten Tagen0",
+  "lang": [],
+  "fehler": []
+ },
+ "unterkunft": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 0",
+    "zeilen": [],
+    "saetze": [
+     "Dafür ist nichts offen.",
+     "Ohne Datum: 1"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 1",
+    "zeilen": [
+     {
+      "t": "Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären Problem in der Unterkunft (Meldung eines Mitarbeiters)",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 1"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 0",
+    "zeilen": [],
+    "saetze": [
+     "Dafür ist nichts offen.",
+     "Ohne Datum: 1"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 1,
+   "woche": 17,
+   "monat": 26
+  },
+  "dimension": "Fehlt in den nächsten Tagen0",
+  "lang": [],
+  "fehler": []
+ },
+ "fahrgemeinschaft": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 0",
+    "zeilen": [],
+    "saetze": [
+     "Dafür ist nichts offen.",
+     "Ohne Datum: 1"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 1",
+    "zeilen": [
+     {
+      "t": "Für einen Einsatz fehlt ein passendes Fahrzeug Beispielhausen Bf · Mo 28.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 1"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 0",
+    "zeilen": [],
+    "saetze": [
+     "Dafür ist nichts offen.",
+     "Ohne Datum: 1"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 1,
+   "woche": 27,
+   "monat": 21
+  },
+  "dimension": "Fehlt in den nächsten Tagen0",
+  "lang": [
+   118,
+   100
+  ],
+  "fehler": []
+ },
+ "qm": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 18",
+    "zeilen": [
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Beispielhausen Bf · Di 22.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Probeheim Strecke · Di 22.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Testdorf BÜ · Di 22.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Testdorf BÜ · Mi 23.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Für eine bestätigte Schicht fehlt der Leistungsnachweis Testdorf BÜ · Do 24.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 17"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 50",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Probeheim Strecke · Mo 28.12.2026",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis fehlt vor einer geplanten Schicht Musterstadt Gbf · Mo 28.12.2026",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 17"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 4",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027",
+      "knopf": true
+     },
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis läuft vor einer geplanten Schicht ab Musterstadt Gbf · Di 05.01.2027",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Ohne Datum: 17"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 1,
+   "woche": 26,
+   "monat": 156
+  },
+  "dimension": "Fehlt in den nächsten Tagen61",
+  "lang": [
+   152
+  ],
+  "fehler": []
+ }
+}

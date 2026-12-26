@@ -1,0 +1,7 @@
+39× abgeschnitten hart · - · b. · « Heute » · 40px · zwilling@390/chefin zwilling-fristen@390/chefin zwilling-wirkung@390/chefin zwilling-machbarkeit@390/chefin zwilling-ziel@390/chefin
+9× abgeschnitten … · - · span. · « An fällige Aufgabe erinnert: Sa 26.12., 4 Aufgaben » · 91px · zwilling@390/chefin zwilling-wirkung@390/chefin zwilling-autopilot@390/chefin zwilling@390/einsatzleiter zwilling-wirkung@390/einsatzleiter
+6× klebt am Rahmen  · assistent.dauer.konto-neu · button.jw-knopf · « Freitag » · 1/95px · wily-heute@390/chefin wily-heute@1440/chefin wily-heute@390/einsatzleiter wily-heute@1440/einsatzleiter wily-heute@390/fuhrpark
+6× Fokusrahmen abgeschnitten  · assistent.dauer.konto-neu · input. · « Uhrzeit » · 4px · wily-heute@390/chefin wily-heute@1440/chefin wily-heute@390/einsatzleiter wily-heute@1440/einsatzleiter wily-heute@390/fuhrpark
+3× übereinander  · - · span.n ⨯ - · b. · « Materialwirtschaft ⨯ 1 » ·  · zwilling-wirkung@1440/chefin zwilling-wirkung@1440/einsatzleiter zwilling-autopilot@1440/einsatzleiter
+1× abgeschnitten hart · ma-team.wily · span. · « für die Geschäftsführung » · 6px · wily-gespraech@390/chefin
+1× abgeschnitten hart · - · em. · « rechnet … » · 61px · zwilling-erfahrung@390/einsatzleiter

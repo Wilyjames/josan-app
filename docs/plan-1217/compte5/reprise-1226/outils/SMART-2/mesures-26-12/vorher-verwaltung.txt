@@ -1,0 +1,8 @@
+39× abgeschnitten hart · - · b. · « Heute » · 40px · zwilling@390/verwaltung zwilling-fristen@390/verwaltung zwilling-wirkung@390/verwaltung zwilling-machbarkeit@390/verwaltung zwilling-ziel@390/verwaltung
+9× abgeschnitten … · - · span. · « An fällige Aufgabe erinnert: Sa 26.12., 4 Aufgaben » · 91px · zwilling@390/verwaltung zwilling-wirkung@390/verwaltung zwilling-autopilot@390/verwaltung zwilling@390/material zwilling-wirkung@390/material
+6× klebt am Rahmen  · assistent.dauer.konto-neu · button.jw-knopf · « Freitag » · 1/95px · wily-heute@390/verwaltung wily-heute@1440/verwaltung wily-heute@390/material wily-heute@1440/material wily-heute@390/unterkunft
+6× Fokusrahmen abgeschnitten  · assistent.dauer.konto-neu · input. · « Uhrzeit » · 4px · wily-heute@390/verwaltung wily-heute@1440/verwaltung wily-heute@390/material wily-heute@1440/material wily-heute@390/unterkunft
+1× Knöpfe berühren sich  · - · button.dwas · « 14 Änderungen ansehen ⨯ 1 » · 4px · zwilling@390/verwaltung
+1× abgeschnitten hart · - · em. · « rechnet … » · 61px · zwilling-erfahrung@390/material
+1× übereinander  · - · b. ⨯ - · em. · « Wirkung ⨯ rechnet … » ·  · zwilling-erfahrung@390/material
+1× übereinander  · - · em. ⨯ - · b. · « rechnet … ⨯ Machbarkeit » ·  · zwilling-erfahrung@390/material

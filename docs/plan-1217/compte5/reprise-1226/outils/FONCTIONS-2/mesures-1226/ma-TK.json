@@ -1,0 +1,122 @@
+[
+ {
+  "id": "00",
+  "text": "Ich bin krank",
+  "antwort": "Krank melden Entwurf — wartet auf dein Ja Antrag Krankmeldung Zeitraum 26.12.2026 Deine Schichten in dieser Zeit keine geplant Die Krankmeldung vom Arzt reichst du unter Anträge nach. Das passiert nach deinem Ja: Die Krankmeldung senden; die Einsatzleitung bekommt sofort Bescheid Ja, ausführen Nein"
+ },
+ {
+  "id": "01",
+  "text": "Ich habe getankt",
+  "antwort": "W Wily 10:21 Den Beleg reichst du im Bereich Tank ein, mit Foto. Das geht auch, wenn du vorher kein Geld beantragt hast. Tank öffnen"
+ },
+ {
+  "id": "02",
+  "text": "Ich habe einen Tankbeleg",
+  "antwort": "Tankbeleg senden Noch nicht gesendet. So geht es nicht. Bei dir ist kein Tankbeleg offen. Hast du ohne Anfrage getankt, geht das im Bereich Tank, mit Foto vom Beleg. Nein"
+ },
+ {
+  "id": "03",
+  "text": "Das Auto ist kaputt",
+  "antwort": "Fahrzeug melden Noch nicht gesendet. Drück auf „Ja“. Fahrzeug Kastenwagen 1 (Übung) · XX-UE 100 Art Schaden Beschreibung Am Auto ist ein Schaden: Das Auto ist kaputt Das lässt sich nicht zurücknehmen. Nach deinem „Ja“: Dem Fuhrpark melden Ja Nein"
+ },
+ {
+  "id": "04",
+  "text": "Ich komme zu spät",
+  "antwort": "Verspätung melden Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Ich komme heute später. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein"
+ },
+ {
+  "id": "05",
+  "text": "Ich bestätige meine Schicht",
+  "antwort": "Schicht bestätigen Schon erledigt, nichts mehr zu tun Schicht 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 29.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 30.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 31.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 01.01.2027 · 07:00–15:00 · Musterstadt Gbf Alles ist schon bestätigt."
+ },
+ {
+  "id": "06",
+  "text": "Ich möchte Urlaub",
+  "antwort": "Urlaub beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Urlaub Zeitraum fehlt Von wann bis wann? Nächste Woche, 28.12. bis 01.01. 04.01. bis 08.01. 11.01. bis 15.01. 18.01. bis 22.01. Nein"
+ },
+ {
+  "id": "07",
+  "text": "Es fehlt Material",
+  "antwort": "Material nicht erhalten Noch nicht gesendet. Drück auf „Ja“. Schicht 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Geplantes Material 10 Absperrgitter (Übung), 6 Warnleuchte (Übung) Nicht erhalten Material Nach deinem „Ja“: Der Materialwirtschaft melden, dass es fehlt Ja Nein"
+ },
+ {
+  "id": "08",
+  "text": "Ich hatte einen Unfall",
+  "antwort": "W Wily 10:21 Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. Danach melden: im Bereich Team oben auf „Unfall“. Verfeinern Unfall melden Team öffnen"
+ },
+ {
+  "id": "09",
+  "text": "Ich kann morgen nicht kommen",
+  "antwort": "Nicht verfügbar Noch nicht gesendet. Drück auf „Ja“. Tag 27.12.2026 Deine Antwort Ich kann nicht Das Büro sieht das beim Planen. Nach deinem „Ja“: Als nicht verfügbar eintragen Ja Nein"
+ },
+ {
+  "id": "10",
+  "text": "Ich brauche neue Handschuhe",
+  "antwort": "Anliegen senden Noch nicht gesendet. Drück auf „Ja“. Antrag Sonstiges Dein Anliegen Ich brauche neue Handschuhe. Kommt an das Büro Nach deinem „Ja“: Dein Anliegen senden; die Antwort steht unter Anträge Ja Nein"
+ },
+ {
+  "id": "11",
+  "text": "Ich brauche einen Vorschuss",
+  "antwort": "Vorschuss beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Vorschuss Betrag fehlt Wie viel brauchst du? 100 € 200 € 300 € 500 € Nein"
+ },
+ {
+  "id": "12",
+  "text": "Ich bin heute krank",
+  "antwort": "Krank melden Noch nicht gesendet. Drück auf „Ja“. Antrag Krankmeldung Zeitraum 26.12.2026 Deine Schichten in dieser Zeit keine geplant Die Krankmeldung vom Arzt reichst du unter Anträge nach. Nach deinem „Ja“: Die Krankmeldung senden; das Büro bekommt sofort Bescheid Ja Nein"
+ },
+ {
+  "id": "13",
+  "text": "Ich habe für fünfzig Euro getankt",
+  "antwort": "Tankbeleg senden Noch nicht gesendet. So geht es nicht. Bei dir ist kein Tankbeleg offen. Hast du ohne Anfrage getankt, geht das im Bereich Tank, mit Foto vom Beleg. Nein"
+ },
+ {
+  "id": "14",
+  "text": "Ich will den Tankbeleg hochladen",
+  "antwort": "Tankbeleg senden Noch nicht gesendet. So geht es nicht. Bei dir ist kein Tankbeleg offen. Hast du ohne Anfrage getankt, geht das im Bereich Tank, mit Foto vom Beleg. Nein"
+ },
+ {
+  "id": "15",
+  "text": "Ich will einen Schaden melden",
+  "antwort": "W Wily 10:21 Falls du damit etwas melden oder ändern wolltest: Es ist noch nichts geändert. Was ist kaputt? Das Auto Ein Gerät Verfeinern Dem Büro schreiben Das Auto Ein Gerät"
+ },
+ {
+  "id": "16",
+  "text": "Ich komme dreißig Minuten später",
+  "antwort": "Verspätung melden Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Ich komme heute 30 Minuten später. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein"
+ },
+ {
+  "id": "17",
+  "text": "Schicht ist okay, ich komme",
+  "antwort": "Schicht bestätigen Schon erledigt, nichts mehr zu tun Schicht 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 29.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 30.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 31.12.2026 · 07:00–15:00 · Musterstadt Gbf Schicht 01.01.2027 · 07:00–15:00 · Musterstadt Gbf Alles ist schon bestätigt."
+ },
+ {
+  "id": "18",
+  "text": "Ich brauche nächste Woche Urlaub",
+  "antwort": "Urlaub beantragen Noch nicht gesendet. Drück auf „Ja“. Antrag Urlaub Zeitraum 28.12.2026 bis 03.01.2027 Deine Schichten in dieser Zeit 28.12.2026 · 07:00–15:00 · Musterstadt Gbf / 29.12.2026 · 07:00–15:00 · Musterstadt Gbf / 30.12.2026 · 07:00–15:00 · Musterstadt Gbf / 31.12.2026 · 07:00–15:00 · Musterstadt Gbf Nach deinem „Ja“: Den Urlaubsantrag senden; das Büro bekommt Bescheid Ja Nein"
+ },
+ {
+  "id": "19",
+  "text": "Wir haben kein Material mehr",
+  "antwort": "Material nicht erhalten Noch nicht gesendet. Drück auf „Ja“. Schicht 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Geplantes Material 10 Absperrgitter (Übung), 6 Warnleuchte (Übung) Nicht erhalten Material Nach deinem „Ja“: Der Materialwirtschaft melden, dass es fehlt Ja Nein"
+ },
+ {
+  "id": "20",
+  "text": "Ich habe mich verletzt",
+  "antwort": "W Wily 10:21 Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. Danach melden: im Bereich Team oben auf „Unfall“. Verfeinern Unfall melden Team öffnen"
+ },
+ {
+  "id": "21",
+  "text": "Ich kann heute nicht arbeiten",
+  "antwort": "Nicht verfügbar Noch nicht gesendet. Drück auf „Ja“. Tag 26.12.2026 Deine Antwort Ich kann nicht Das Büro sieht das beim Planen. Nach deinem „Ja“: Als nicht verfügbar eintragen Ja Nein"
+ },
+ {
+  "id": "22",
+  "text": "Meine Handschuhe sind kaputt",
+  "antwort": "Anliegen senden Noch nicht gesendet. Drück auf „Ja“. Antrag Sonstiges Dein Anliegen Ich brauche neue Schutzausrüstung: Handschuhe sind kaputt. Kommt an das Büro Nach deinem „Ja“: Dein Anliegen senden; die Antwort steht unter Anträge Ja Nein"
+ },
+ {
+  "id": "23",
+  "text": "Ich brauche bitte einen Vorschuss",
+  "antwort": "Vorschuss beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Vorschuss Betrag fehlt Wie viel brauchst du? 100 € 200 € 300 € 500 € Nein"
+ }
+]

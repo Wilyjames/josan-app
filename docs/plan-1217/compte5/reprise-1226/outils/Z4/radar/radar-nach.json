@@ -1,0 +1,196 @@
+{
+ "qm": [
+  {
+   "id": "zwilling",
+   "gelesen": "ja",
+   "kopf": "Berechnete Fälle 0",
+   "zeilen": []
+  },
+  {
+   "id": "vorschau",
+   "gelesen": "ja",
+   "kopf": "Fehlt in den nächsten Tagen 5",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach ›",
+    "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102 ›",
+    "Ein Nachweis läuft vor einer geplanten Schicht ab Musterstadt Gbf · Di 05.01.2027 ›"
+   ]
+  },
+  {
+   "id": "assistent",
+   "gelesen": "ja",
+   "kopf": "Deine offenen Aufträge an Wily 0",
+   "zeilen": []
+  },
+  {
+   "id": "erfahrung",
+   "gelesen": "ja",
+   "kopf": "Aus früheren Fehlern 0",
+   "zeilen": []
+  },
+  {
+   "id": "kompass",
+   "gelesen": "ja",
+   "kopf": "Deine ganze Liste 35",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach ›",
+    "Einer Person fehlt ein gültiger Nachweis ›",
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft Wirkung nicht geprueft ›"
+   ]
+  },
+  {
+   "id": "kette",
+   "gelesen": "ja",
+   "kopf": "Laufende Abläufe 0",
+   "zeilen": []
+  },
+  {
+   "id": "radar",
+   "gelesen": "ja",
+   "kopf": "Für die nächste Prüfung 5",
+   "zeilen": [
+    "Eine Maßnahme zu einem Mangel ist überfällig Massnahme zu spaet Überfällig seit: 23.12.2026 Sonst: Der Mangel besteht weiter. Abweichung öffnen Mehr dazu",
+    "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101 Überfällig seit: 20.12.2026 Sonst: Ohne gültigen TÜV darf das Fahrzeug nicht fahren. Ansehen Mehr dazu",
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft Wirkung nicht geprueft Sonst: Der Mangel kann wieder auftreten. Abweichung öffnen Mehr dazu",
+    "Eine Abweichung ist noch nicht bewertet Neu ohne Bewertung Sonst: Vorher beginnt keine Maßnahme. Bewerten Mehr dazu",
+    "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Probeheim Strecke · Mo 28.12.2026 Überfällig seit: 21.12.2026 Sonst: Ab dann ist er ungültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist. Nachweis öffnen Mehr dazu"
+   ]
+  }
+ ],
+ "chefin": [
+  {
+   "id": "zwilling",
+   "gelesen": "ja",
+   "kopf": "Berechnete Fälle 0",
+   "zeilen": []
+  },
+  {
+   "id": "vorschau",
+   "gelesen": "ja",
+   "kopf": "Fehlt in den nächsten Tagen 59",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›"
+   ]
+  },
+  {
+   "id": "assistent",
+   "gelesen": "ja",
+   "kopf": "Deine offenen Aufträge an Wily 0",
+   "zeilen": []
+  },
+  {
+   "id": "erfahrung",
+   "gelesen": "ja",
+   "kopf": "Aus früheren Fehlern 0",
+   "zeilen": []
+  },
+  {
+   "id": "kompass",
+   "gelesen": "ja",
+   "kopf": "Deine ganze Liste 112",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Über die Unfallanzeige an die BG ist nicht entschieden Musterstadt Gbf · Mo 21.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach ›",
+    "Ein Sicherheitsrisiko ist gemeldet ›"
+   ]
+  },
+  {
+   "id": "kette",
+   "gelesen": "ja",
+   "kopf": "Laufende Abläufe 0",
+   "zeilen": []
+  },
+  {
+   "id": "radar",
+   "gelesen": "ja",
+   "kopf": "Für die nächste Prüfung 7",
+   "zeilen": [
+    "Über die Unfallanzeige an die BG ist nicht entschieden Musterstadt Gbf · Mo 21.12.2026 Überfällig seit: 24.12.2026 Sonst: Die gesetzliche Frist von drei Tagen läuft ab. Unfall öffnen Mehr dazu",
+    "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101 Überfällig seit: 20.12.2026 Sonst: Ohne gültigen TÜV darf das Fahrzeug nicht fahren. Fahrzeug öffnen Mehr dazu",
+    "Eine Maßnahme zu einem Mangel ist überfällig Massnahme zu spaet Überfällig seit: 23.12.2026 Sonst: Der Mangel besteht weiter. Abweichung öffnen Mehr dazu",
+    "Ein Sicherheitsrisiko ist gemeldet Sonst: Die Gefahr bleibt offen. Meldung öffnen Mehr dazu",
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft Wirkung nicht geprueft Sonst: Der Mangel kann wieder auftreten. Abweichung öffnen Mehr dazu"
+   ]
+  }
+ ],
+ "verwaltung": [
+  {
+   "id": "zwilling",
+   "gelesen": "ja",
+   "kopf": "Berechnete Fälle 3",
+   "zeilen": [
+    "Musterstadt Gbf: SiPo-Schein (Übung) ist abgelaufen Musterstadt Gbf · Di 05.01.2027 ›",
+    "Abwesenheit ohne Antwort Jaro Erfunden · Sa 26.12.2026 ›",
+    "Abgelaufen: Erste Hilfe (Übung) So 06.12.2026 ›"
+   ]
+  },
+  {
+   "id": "vorschau",
+   "gelesen": "ja",
+   "kopf": "Fehlt in den nächsten Tagen 58",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Musterstadt Gbf: SiPo-Schein (Übung) ist abgelaufen Musterstadt Gbf · Di 05.01.2027 ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›"
+   ]
+  },
+  {
+   "id": "assistent",
+   "gelesen": "ja",
+   "kopf": "Deine offenen Aufträge an Wily 0",
+   "zeilen": []
+  },
+  {
+   "id": "erfahrung",
+   "gelesen": "ja",
+   "kopf": "Aus früheren Fehlern 0",
+   "zeilen": []
+  },
+  {
+   "id": "kompass",
+   "gelesen": "ja",
+   "kopf": "Deine ganze Liste 69",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Über die Unfallanzeige an die BG ist nicht entschieden Musterstadt Gbf · Mo 21.12.2026 ›",
+    "Musterstadt Gbf: SiPo-Schein (Übung) ist abgelaufen Musterstadt Gbf · Di 05.01.2027 ›",
+    "Einer Person fehlt ein gültiger Nachweis ›",
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft ›"
+   ]
+  },
+  {
+   "id": "kette",
+   "gelesen": "ja",
+   "kopf": "Laufende Abläufe 3",
+   "zeilen": [
+    "Nachweise des Ersatzes prüfen (Führerschein, Schulungen) Krankmeldung oder Absage: Ersatz und Folgen ›",
+    "Lagerbestand verfolgen: Material bestellen Material- und PSA-Bestellung ›",
+    "Betroffene Schichten bis zur Erneuerung absichern Ablauf eines Nachweises: Erneuerung ›"
+   ]
+  },
+  {
+   "id": "radar",
+   "gelesen": "ja",
+   "kopf": "Für die nächste Prüfung 5",
+   "zeilen": [
+    "Über die Unfallanzeige an die BG ist nicht entschieden Musterstadt Gbf · Mo 21.12.2026 Überfällig seit: 24.12.2026 Sonst: Die gesetzliche Frist von drei Tagen läuft ab. Unfall öffnen Mehr dazu",
+    "Eine Maßnahme zu einem Mangel ist überfällig Überfällig seit: 23.12.2026 Sonst: Der Mangel besteht weiter. Das entscheidet: Qualitätsmanagement Mehr dazu",
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft Sonst: Der Mangel kann wieder auftreten. Das entscheidet: Qualitätsmanagement Mehr dazu",
+    "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Probeheim Strecke · Mo 28.12.2026 Überfällig seit: 21.12.2026 Sonst: Ab dann ist er ungültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist. Nachweis öffnen Mehr dazu",
+    "Eine Abweichung ist noch nicht bewertet Sonst: Vorher beginnt keine Maßnahme. Das entscheidet: Qualitätsmanagement Mehr dazu"
+   ]
+  }
+ ]
+}

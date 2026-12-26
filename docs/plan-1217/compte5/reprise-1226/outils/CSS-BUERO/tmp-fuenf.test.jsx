@@ -1,0 +1,26 @@
+import { it, beforeAll } from "vitest"; import fs from "node:fs"; import { createElement as h } from "react"; import { renderToStaticMarkup as r } from "react-dom/server";
+import { _readFromFuerBank } from "../../../data/backendFlag.js"; import { v2WerkzeugeSetzen } from "../../v2/anschluss/werkzeugTor.js";
+import { fahrzeugNutzungssperre, fuehrerscheinStatus } from "../../fuhrpark/logic.js"; import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
+import { voll, KARTE, DI, DO, materialWerkzeuge } from "../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
+import { namenAus, fahrzeugeAus } from "../../einsatzsteuerung/besterPlan/sicht.js"; import { planPruefenMitErgebnis } from "../../zwillingNacht/probe.js"; import { sofortSicht } from "../../zwillingNacht/sofort.js"; import { SofortBild } from "../../zwillingNacht/Sofort.jsx"; import { ErsatzEiltBild } from "../../zwillingNacht/ErsatzEilt.jsx";
+import LohnEntscheidungen from "../../zwillingNeu/entscheidung/lohn/LohnEntscheidungen.jsx"; import { lohnFaelle } from "../../zwillingNeu/entscheidung/lohn/faelle.js"; import { abschlussPruefung } from "../../abschluss/logic.js"; import { ZNE_CSS } from "../../zwillingNeu/entscheidung/stil.js"; import * as STIL from "../../zwillingNeu/entscheidung/stil.js";
+import ErsatzNachWirkung from "../../zwillingRegler/verhalten/ErsatzNachWirkung.jsx"; import * as M from "../../planspiel1215/host/wennEinsModell1222.js"; import * as O from "../../planspiel1215/host/wennEinsOptionen1222.js"; import { WennEinsOptionen } from "../../planspiel1215/host/WennEinsOptionen1222.jsx"; import { Zeile } from "../../planspiel1215/host/WennEins1222.jsx"; import { weltStand, H, P, LESER } from "../../planspiel1215/host/__tests__/_wennEinsWelt.js"; import { gesamtPruefen } from "../../v2/szenario/gesamt.js";
+const z = () => {}, out = process.env.OUT;
+beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, ...materialWerkzeuge }); });
+it("bilder", async () => {
+  const B = {}, stand = voll(), n = { name: namenAus(stand), fahrzeug: fahrzeugeAus(stand) };
+  const s = sofortSicht(planPruefenMitErgebnis({ stand, heute: DI }, { art: "person", id: "p1", tag: DI, bis: DO }), n);
+  s.andere = s.andere && s.andere.length ? s.andere : [{ nr: 1, name: "Falk Demowski", art: "person" }, { nr: 2, name: "Arvid Brachfeld", art: "person" }];
+  B.sofort = r(h(SofortBild, { sicht: s, onNehmen: z, onSpaeter: z, onAndere: z, eilt: "Die Schicht beginnt heute um 14:00 Uhr. Für eine Einspruchsfrist ist es zu spät: Wily setzt hier niemanden allein ein. Bitte jetzt entscheiden." }));
+  const x = { key: "a", wer: "Ida Fantasius", satz: "Die Schicht beginnt heute um 14:00 Uhr. Für eine Einspruchsfrist ist es zu spät: Wily setzt hier niemanden allein ein. Bitte jetzt entscheiden.", ersatz: ["Falk Demowski springt ein · Übungstal Tunnel, Sa 26.12., 14–22 Uhr"], ersatzName: "Falk Demowski", andere: [{ ersatzName: "Arvid Brachfeld" }, { ersatzName: "Enno Sandmark" }], panne: {}, eilt: [] };
+  const g = { ...x, key: "b", wer: "Jaro Erfunden" };
+  B.eilt = r(h(ErsatzEiltBild, { liste: [x], onPlan: z, onTun: z, onZurueck: z, onSenden: z, lauf: { b: { stand: "getan", x: g } } }));
+  const l = lohnFaelle({ monat: "2030-01", heute: "2030-02-03", satz: {}, pruefung: abschlussPruefung({ monat: "2030-01", offeneIstZeiten: 2, offeneBelege: 1, offeneKlaerungen: 1 }), punkte: [], vorschuesse: [], wechsel: [] });
+  B.lohn = "<style>" + Object.values(STIL).filter((v) => typeof v === "string").join("\n") + "</style>" + r(h(LohnEntscheidungen, { profil: "lohn", monate: [l], startFall: l.faelle[1].id }));
+  B.wirkung = r(h(ErsatzNachWirkung, { an: true, zelle: { tag: "21.12-27.12.26", block: 0, tagnr: 1, pi: 0 }, start: { optionen: ["Falk Demowski", "Arvid Brachfeld", "Enno Sandmark"].map((name, k) => ({ rang: k + 1, name, text: `Übernimmt die Schicht (8 Std.) · keine andere Schicht wird verschoben · Woche danach ${16 + 8 * k} Std. in ${2 + k} Einsätzen` })), grund: null, weitere: 2, ausgeschlossen: { eingeplant: 3, abwesend: 1 } } }));
+  const w = weltStand(); w.sd.mitarbeiter.find((m) => m.id === P.SA2).gesperrteFunktionen = []; w.qualis.push({ maId: P.SA2, name: "Prüfungsschein SIPO", ablauf: "2027-06-30" });
+  const E = [M.ereignis("person", P.SI1)], b = M.basisLesen(w, { heute: H, profil: "chefin", leser: LESER }), R = M.durchspielen(b, E), rechnen = async (y) => gesamtPruefen(y), o = await O.optionenRechnen(b, E, R, { rechnen });
+  const css = fs.readFileSync("src/modules/planspiel1215/host/WennEins1222.jsx", "utf8").match(/const CSS = `([\s\S]*?)`;/)[1];
+  B.wenn = `<div class="we"><style>${css}</style>` + r(h(WennEinsOptionen, { b, ereignisse: E, r: R, namen: new Map(E.map((e) => [e.id, M.ereignisText(b, e)])), rechnen, schluessel: "s", start: o, Zeile })) + "</div>";
+  fs.writeFileSync(out, JSON.stringify(B)); console.log(Object.entries(B).map(([k, v]) => k + " " + v.length).join(", "));
+});

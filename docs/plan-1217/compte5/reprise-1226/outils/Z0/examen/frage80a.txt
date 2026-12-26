@@ -1,0 +1,40 @@
+chefin|frage|wer muss übermorgen raus|Welche Leute sind am Samstag, 26.12.2026, zur Arbeit eingeteilt?|tag
+chefin|frage|ist am silvester nachts irgendwo schicht|Gibt es in der Nacht von Donnerstag, 31.12.2026, auf Freitag, 01.01.2027, eine geplante Schicht, und auf welcher Baustelle?|tag
+einsatzleiter|frage|fehlen mir am 4.1. noch leute|Sind am Montag, 04.01.2027, Schichten noch nicht voll besetzt, und wie viele Leute fehlen?|tag
+chefin|frage|Wie viele Leute sind nächste Woche Mittwoch eingeplant?|Wie viele Leute sind am Mittwoch, 30.12.2026, eingeplant?|tag
+einsatzleiter|frage|wer hätt am dreikönigstag no zeit|Welche Leute sind am Mittwoch, 06.01.2027, noch frei, also nicht eingeteilt und nicht abwesend?|tag
+chefin|frage|was war letzten freitag alles los|Welche Einsätze und Schichten gab es am Freitag, 18.12.2026, wo und mit welchen Leuten?|tag
+chefin|frage|kw 53 schon fertig geplant oder noch löcher|Ist die Einsatzplanung für die KW 53 (Montag, 28.12.2026, bis Sonntag, 03.01.2027) vollständig, oder gibt es noch unbesetzte Schichten?|tag
+einsatzleiter|frage|ist am neunundzwanzigsten einer doppelt drin|Gibt es am Dienstag, 29.12.2026, eine Doppelbelegung, also jemanden, der zweimal gleichzeitig eingeteilt ist?|tag
+chefin|frage|wo is der brachfeld morgen|Auf welcher Baustelle ist Arvid Brachfeld am Freitag, 25.12.2026, eingeteilt, falls er arbeitet?|person
+chefin|frage|Wie viele Stunden hat Sverre im Dezember bisher?|Wie viele Arbeitsstunden hat Sverre Morgental vom 01.12.2026 bis heute, 24.12.2026?|person
+einsatzleiter|frage|darf die cleo als SA eingesetzt werden|Hat Cleo Musterfeld die Qualifikation für die Funktion 150 SA (Sicherungsaufsicht)?|person
+chefin|frage|hat linus heut überhaupt eingestempelt|Hat Linus Tannreich heute, Donnerstag, 24.12.2026, seine Anwesenheit erfasst, und wann?|person
+chefin|frage|telefonnumer vom fernbach|Welche Telefonnummer hat Joris Fernbach?|person
+chefin|frage|seit wann ist elif eigentlich bei uns|Seit welchem Datum ist Elif Übungsberg in der Firma beschäftigt (Eintrittsdatum)?|person
+einsatzleiter|frage|Mit wem fährt Dario am Montag mit?|Bei wem fährt Dario Beispiel am Montag, 28.12.2026, in der Fahrgemeinschaft mit?|person
+chefin|frage|piet wann letzte mal arbeiten|An welchem Tag hat Piet Entwurf zuletzt gearbeitet?|person
+chefin|frage|wer ist grad in probeheim drauf|Welche Leute sind jetzt, am Donnerstag, 24.12.2026, um 22:30 Uhr, auf der Baustelle Probeheim Strecke im Einsatz?|baustelle
+chefin|frage|Bis wann läuft die Baustelle Modellingen noch?|An welchem Datum endet die Baustelle Modellingen Hbf laut Planung?|baustelle
+einsatzleiter|frage|was brauchts im übungstal für funktionen|Welche Funktionen (zum Beispiel SI, SA, SAS, BÜP) und wie viele Leute davon werden auf der Baustelle Übungstal Tunnel gebraucht?|baustelle
+chefin|frage|für welchen kunden ist nochmal testdorf|Zu welchem Kunden gehört die Baustelle Testdorf BÜ?|baustelle
+chefin|frage|gibts in musterstat offene mängel|Welche Mängel sind auf der Baustelle Musterstadt Gbf noch nicht erledigt?|baustelle
+chefin|frage|welche baustele fangt neu an in januar|Welche Baustellen beginnen im Januar 2027 (01.01.2027 bis 31.01.2027)?|baustelle
+einsatzleiter|frage|adresse beispielhausen|Wie lautet die Adresse der Baustelle Beispielhausen Bf?|baustelle
+chefin|frage|was ham wir im november umgesetzt|Wie hoch war der Umsatz der Firma im November 2026 (01.11.2026 bis 30.11.2026)?|geld
+chefin|frage|Welche Rechnungen sind überfällig?|Welche gestellten Rechnungen sind noch nicht bezahlt und haben ihre Zahlungsfrist heute, 24.12.2026, schon überschritten, und wie hoch sind sie?|geld
+chefin|frage|hat infrago schon gezalt|Hat der Kunde InfraGo seine Rechnungen bezahlt, oder sind noch Beträge offen?|geld
+chefin|frage|bleibt bei projekt zwei noch was hängen|Wie hoch ist die Marge, also Erlös minus Kosten, beim Projekt Übung Zwei (P-9002)?|geld
+chefin|frage|was kriegt der sandmark die stunde|Wie hoch ist der Stundensatz von Enno Sandmark?|geld
+chefin|frage|wieviel geld kosten pension probe eine monat|Wie viel kostet die Unterkunft Pension Probe pro Monat?|geld
+chefin|frage|A-9004 budget schon aufgebraucht?|Wie viel vom Budget des Auftrags A-9004 ist verbraucht, und wie viel ist noch übrig?|geld
+chefin|frage|wann muss der kombi 3 zum tüv|An welchem Datum ist die nächste TÜV-Untersuchung von Kombi 3 (XX-UE 102) fällig?|fahrzeug
+einsatzleiter|frage|bus 5 wieder da oder immer noch werkstatt|Ist Bus 5 (XX-UE 104) noch in der Werkstatt oder wieder einsatzbereit?|fahrzeug
+chefin|frage|Wer fährt gerade den XX-UE 107?|Welcher Person ist der Kleinwagen 8 mit dem Kennzeichen XX-UE 107 heute, 24.12.2026, zugeteilt?|fahrzeug
+chefin|frage|welcher wagen säuft am meisten|Welches Fahrzeug im Fuhrpark hat den höchsten Kraftstoffverbrauch?|fahrzeug
+einsatzleiter|frage|kastenwagen 2 was is da kaputt|Welche Schäden sind beim Kastenwagen 2 (XX-UE 101) gemeldet?|fahrzeug
+chefin|frage|wer hat zwischen den jahren urlaub|Welche Leute haben zwischen Sonntag, 27.12.2026, und Donnerstag, 31.12.2026, Urlaub?|gemischt
+chefin|frage|hat alba die krankmeldung vom arzt abgegeben|Liegt von Alba Testmann die ärztliche Bescheinigung zur aktuellen Krankmeldung vor?|gemischt
+chefin|frage|wieviel betten noch frei haus übungsblick|Wie viele Betten sind in der Unterkunft Haus Übungsblick heute, 24.12.2026, noch frei?|gemischt
+chefin|frage|bei wem läuft die g25 demnächst ab|Bei welchen Leuten läuft der Nachweis G25 als Nächstes ab, und an welchem Datum?|gemischt
+einsatzleiter|frage|ham mir no gnug warnleuchten im lager|Wie viele Warnleuchten sind im Lager vorhanden, und reicht der Bestand laut Mindestmenge aus?|gemischt

@@ -1,0 +1,11 @@
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs"; import { weltUrsachen } from "/home/user/josan-app/scripts/zwilling-loest-1224/welt-ursachen.mjs";
+const S = "/tmp/claude-0/s/419036702540/scratchpad";
+const bank = await bankStarten({ karte: S + "/karte-prod.tsv", dist: process.env.DIST, bauen: false, welt: weltUrsachen(), an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224", "zwilling:dossier_1225"] });
+const s = await bank.sitzung({ drole: process.env.WER || "chefin", breite: Number(process.env.BREITE || 1440), planspiel: false, skala: 1 }), p = s.page; p.setDefaultTimeout(12000);
+try { await s.geh("/"); await s.ruhig(9000); await p.waitForTimeout(8000); const M = p.locator("button", { hasText: "Mehr zur Lage" }).first(); if (await M.count()) { await M.click(); await p.waitForTimeout(3000); }
+  const z = p.locator(".lgn-ursache").filter({ hasText: process.env.TEXT || "Eine Rechnung ist nicht bezahlt" }).first(); console.log("Zeile", await z.count()); const m = z.locator("button", { hasText: "Mehr dazu" }); if (await m.count()) { await m.first().click(); await p.waitForTimeout(2000); } console.log((await z.innerText()).replace(/\s+/g, " ").slice(0, 700));
+  await z.locator('[data-dossier="ansehen"]').first().click(); await p.waitForTimeout(3000); console.log("DOSSIER", await p.evaluate(() => sessionStorage.getItem("josan-dossier-1225")?.slice(0, 1500)));
+  let f = null; for (let i = 0; i < 200 && !f; i++) { for (const x of p.frames()) if (/\/stadt/.test(x.url())) try { if (await x.evaluate(() => window.FERTIG === 1)) f = x; } catch {} await p.waitForTimeout(500); } await p.waitForTimeout(15000); f = p.frames().find((x) => /\/stadt/.test(x.url()));
+  console.log("STADT", await f.evaluate(() => JSON.stringify([...document.querySelectorAll(".do-kopf,.do-posten,[class*=do-loes],[data-loes]")].map((e) => e.innerText.replace(/\s+/g, " ").slice(0, 400))))); console.log("IDS", await f.evaluate(() => JSON.stringify(Object.values(ZUSATZ.loesen.i).filter((x) => /rechnung/.test(String(x))).slice(0, 8))));
+  await p.screenshot({ path: `${S}/rechnung-stadt.png` });
+} catch (e) { console.log("FEHLER", e.message.slice(0, 400)); await p.screenshot({ path: `${S}/rechnung-stadt.png` }); } await s.zu().catch(() => {}); await bank.zu(); process.exit(0);
