@@ -1,0 +1,3 @@
+const r=process.cwd();const {ganzeSache}=await import(r+"/src/modules/assistent/voll1224/ganzeSache1226.js");const {gehoertRichten}=await import(r+"/src/lib/assistent/gehoert1225.js").catch(()=>({}));
+const fs=await import("fs");const N=["Bruno Probst-Probe","Enno Sandmark","Cleo Muster","Falk Beispiel","Linus Probe"];
+for(const l of fs.readFileSync(process.argv[2],"utf8").split("\n").filter(Boolean)){const [p,q]=l.split("|");const h=gehoertRichten?gehoertRichten(q,{draussen:true}):q;const s=typeof h==="string"?h:(h&&h.satz)||q;const x=ganzeSache(s,{drole:p==="ma"?null:p,namen:N,jetzt:new Date("2026-12-24T08:00:00Z")});console.log(p,"|",s,"\n   →",x&&x.kopf?x.kopf+" {"+x.chips.map(c=>c.frage).join(" ; ")+"}":x)}

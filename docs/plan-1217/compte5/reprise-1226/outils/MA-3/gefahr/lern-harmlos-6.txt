@@ -1,0 +1,800 @@
+bin da
+Bin jetzt auf der Baustelle in Krummfeld.
+moin bin vor ort
+ich bin angekommen chef
+Ich da, wo soll gehen?
+i bin scho do
+bin schonn da, warte uff die andern
+Feierabend, mach jetzt Schluss.
+bin fertig für heut
+Fertig, ich fahr jetzt heim.
+Ich fertig Arbeit, jetzt gehen Hotel.
+mir sin fertich für heit
+so ick hau jetz ab, schicht is rum
+Mache jetzt Pause.
+pause von 9 bis halb 10
+Kurz Frühstück, gleich wieder da.
+i mach vesper
+Mir machet jetzt Vesper, nochher gohts weiter.
+Ich Pause machen jetzt, Telefon in Auto.
+ma hamm jetz pause
+Schicht angefangen um 6 Uhr.
+Arbeitsbeginn 5 Uhr 30, bitte eintragen.
+hab gestern bis 18 uhr gemacht nicht bis 16
+Kannst du meine Stunden von Montag korrigieren?
+Mir fehlen zwei Stunden auf dem Zettel.
+Meine Zeit falsch, ich arbeiten 10 Stunde nicht 8.
+wieviel überstunden hab ich eigentlich
+Ich hab vergessen auszustempeln, war um vier weg.
+Stempeln geht nicht, App hängt.
+Trag bitte ein: Fahrzeit eine Stunde.
+komme 20 min später
+Ich komme später, Stau auf der Autobahn.
+komm a bissle schpäter, mei auto springt net o
+Zug hat 40 Minuten Verspätung, bin erst gegen acht da.
+Bus nicht kommen, ich warten.
+ick steh im stau uff der a10, dauert noch
+Der Schienenersatzverkehr kommt nicht, sorry.
+verschlafen, bin in ner halben stunde da
+S-Bahn ausgefallen, nehme die nächste.
+mein fahrrad hat platten komme zu fuß
+Ich spät, Kind in Kindergarten bringen.
+dor Bus is mir vor dor Nase fortgefahrn
+Komme erst um zehn, hab noch Arzttermin.
+Autobahn gesperrt, muss Umleitung fahren.
+Sorry, Handy war leer, bin unterwegs.
+Ich suche Parkplatz, gleich da.
+Navi hat mich falsch geschickt, bin im falschen Ort.
+Wo genau ist der Treffpunkt morgen?
+Schick mir mal die Adresse von der Baustelle.
+Ich nicht finden Baustelle, bitte Standort schicken.
+wo solln mir parken
+isch find die einfahrt net
+Kein Material gekommen, wir warten.
+Schotterlieferung ist noch nicht da.
+Material fehlt, was sollen wir machen?
+Schrauben alle, bitte neue bestellen.
+Keine Kabelbinder mehr im Bus.
+Absperrband ist aus.
+wir brauchen neue sprühfarbe orange
+Nix Material hier, nur Werkzeug.
+die Pfosten fürn Zaun fehlen noch
+Lieferant sagt, er kommt erst Donnerstag.
+Falsche Teile geliefert, die passen nicht.
+Das Horn ist kaputt, brauche ein neues für morgen.
+Horn geht nicht, hab schon Ersatz aus dem Bus genommen.
+Lampe defekt, bitte Ersatz ins Lager legen.
+Stirnlampe geht nicht mehr an.
+des funkgerät isch hi
+Funkgerät Nummer zwei lädt nicht richtig.
+Funk kaputt, hab beim Test im Lager gemerkt.
+Die Bohrmaschine raucht und geht nicht mehr, liegt im Container.
+Akkuschrauber ist im Eimer.
+Bohrmaschine kaputt, Kollege Ruprecht hat sie mitgenommen.
+mei lamp is kabutt
+Warnleuchte hat Wackelkontakt, ab in die Reparatur.
+Ladegerät fehlt in der Kiste.
+Batterien leer, brauche vier große.
+Haben wir noch Batterien für die Handlampen?
+Akkus nicht geladen, mach ich heute Abend.
+Battrie alle, bitte mitbringen.
+ick brauch neue batterien fürs signalhorn, lager is leer
+Akku vom Tablet bei 5 Prozent, melde mich später.
+Brauche neuen Helm, meiner hat einen Riss.
+Ich brauch eine Weste in XL.
+Meine Warnweste ist dreckig und zerrissen.
+Helm vergessen zu Hause, hat jemand einen übrig?
+Ich kein Helm, wo bekommen?
+brauch neie arbeitsschuh gr 44
+Die Handschuhe sind durch, bitte neue.
+Kann ich eine Winterjacke bekommen?
+Regenhose fehlt mir noch.
+Neue Kollege braucht komplette Ausrüstung.
+Gehörschutz alle, bringst du welchen mit?
+Meine Schutzbrille ist zerkratzt.
+Tor ist zu, wir kommen nicht rein.
+Das Tor hat ein Vorhängeschloss, wer hat den Schlüssel?
+Tor zu, keiner da, was machen?
+dat tor is dicht un keener da
+Es ist niemand auf der Baustelle.
+Bin da aber sonst keiner.
+Ich allein hier, wo ist Team?
+niemand da außer der hausmeister
+Der Container ist abgeschlossen.
+Schlüssel für den Materialcontainer fehlt.
+Zufahrt ist zugeparkt, wir kommen mit dem Bus nicht durch.
+Der Bauleiter ist nicht erreichbar.
+Kein Netz im Tal, rufe später an.
+Der Kunde will morgen schon um sechs anfangen.
+Bauleiter fragt, ob wir Samstag auch können.
+De Polier will noch zwee Mann extra.
+Kunde möchte den Leistungsnachweis heute noch unterschrieben haben.
+Chef von Baufirma fragen nach dir.
+Der Polier will, dass wir woanders parken.
+Bauleiter Hollerbach bittet um Rückruf.
+Der Kunde ist unzufrieden, weil wir zu spät waren.
+Die wollen morgen nur einen Posten statt zwei.
+Kunde sagt Montag fällt aus.
+de bauleiter will die namensliste
+Polier meckert wegen dem Müll im Container.
+Polizei war da wegen Lärm, alles geklärt.
+Kontrolle war da, alle Ausweise gezeigt.
+Zoll war heute auf der Baustelle und hat Papiere angeschaut.
+Ordnungsamt war hier wegen dem Parken, hab Zettel bekommen.
+Polizei fragen nach Genehmigung, ich gebe Nummer von Büro.
+Die vom Arbeitsschutz waren da, alles in Ordnung.
+Strafzettel am Firmenbus, schick dir ein Foto.
+die bollizei hod nur gfragt wia lang mia no do san
+Sperrung beginnt um 22 Uhr, Posten sind eingeteilt.
+Sperrpause verschiebt sich um eine Stunde.
+Sperrung erst ab Mitternacht, wir warten im Bus.
+Gleis ist gesperrt, Bestätigung liegt vor.
+Sperrung aufgehoben, alle sind raus.
+Alle draußen, Gleis wieder freigegeben.
+Gleis frei gemeldet, Leute und Geräte vollzählig draußen.
+Fertig, alle raus aus dem Gleis, Sperrung zurückgegeben.
+mir sin alle drauß, gleis isch freigeba
+alle leute raus, fdl hat bestätigt
+Sperrung fällt heute Nacht aus, sagt der Fahrdienstleiter.
+Sperrpause wurde auf Sonntag verlegt.
+Morgen Sperrung von 1 bis 4 Uhr, bitte merken.
+Die Sperrung ist noch nicht da, wir bleiben draußen und warten.
+Fahrdienstleiter ruft in zehn Minuten zurück.
+FDL meldet sich später, wir warten neben dem Weg.
+Fahrdienstleiter besetzt, ich probiere gleich nochmal.
+Der vom Stellwerk will nachher zurückrufen.
+Chef Bahnhof sagt, er ruft an, wir warten.
+Freigabe vom Gleis ist im Tagebuch eingetragen.
+Uhrzeit Sperrung bitte im Plan ändern, 23:40 statt 23:00.
+Wetter ist scheiße, es schüttet.
+Es regnet, wir sitzen kurz im Bus.
+saukalt heit, bringt an tee mit
+Hier schneit es richtig.
+Nebel heute früh, Anfang verschiebt sich laut Bauleiter.
+Sehr kalt, Finger kalt, brauche Handschuhe.
+is dat en sauwetter hück
+Bei der Hitze brauchen wir mehr Wasser.
+Glatteis auf dem Parkplatz, fahrt vorsichtig her.
+Sturm angesagt, Kunde hat die Arbeit für morgen abgesagt.
+Regen, Regen, meine Schuhe sind nass.
+Kollege Bernd hat wieder meinen Kaffee getrunken.
+Ich will nicht mehr mit dem Ronny im Zimmer schlafen.
+Der Neue hört nie zu, das nervt.
+Kollege schreien mich an, ich nicht gut finden.
+mit dem kalle gibts immer stress wegen der musik im auto
+Könnt ihr mich nächste Woche in ein anderes Team stecken?
+Marek raucht im Firmenbus, obwohl verboten.
+Die lassen immer mich den Müll wegbringen.
+de Jens kommt jeden morgen zu spät, das kotzt mich an
+Wir hatten Streit wegen der Pausen, bitte mal reden.
+Der Kollege hat meine Jacke mitgenommen.
+Zimmer Heizung geht nicht, ganz kalt.
+Die Heizung in der Unterkunft ist ausgefallen.
+Dusche kein warmes Wasser.
+Bei uns in der Pension ist die Dusche kaputt.
+dor Vermieter gibt uns keen Schlüssel
+Schlüssel fürs Zimmer verloren, was jetzt?
+Wo ist der Schlüsselkasten von der Unterkunft?
+Der Code für die Haustür funktioniert nicht.
+WLAN im Hotel geht net.
+Waschmaschine in der Wohnung defekt.
+Bett kaputt, ich schlafen auf Matratze.
+Die Unterkunft ist dreckig, niemand hat geputzt.
+im zimmer stinkts nach schimmel
+Vermieter will Kaution, wer zahlt das?
+Hotel sagt, keine Reservierung auf unseren Namen.
+Zimmer nur bis Freitag gebucht, wir bleiben aber bis Montag.
+Kühlschrank im Zimmer kühlt nicht.
+Nachbarn in der Pension sind die ganze Nacht laut.
+Kann ich ein Einzelzimmer haben?
+die heizung bollert die ganz nacht un geht net aus
+Wann kommt der Lohn?
+Lohn ist noch nicht auf dem Konto.
+Geld nicht gekommen, bitte schauen.
+Auf meiner Abrechnung fehlt die Nachtzulage.
+Kann ich 300 Euro Vorschuss haben?
+Brauche Vorschuss für Miete, geht das?
+ich bräucht an vorschuss bis zum fuffzehnten
+Ick hab zu wenig Geld jekriegt diesen Monat.
+Sonntagszuschlag fehlt auf dem Zettel.
+Neue Kontonummer, wem soll ich die schicken?
+Ich brauche Lohnabrechnung für Wohnung.
+Spesen vom letzten Monat noch nicht bezahlt.
+Wo finde ich meine Abrechnung in der App?
+Steuerklasse hat sich geändert, ich bring den Zettel.
+Ich brauche eine Arbeitsbescheinigung für die Bank.
+Ich möchte Urlaub vom 3. bis 14. Mai.
+urlaub im august ginge das
+Kann ich Freitag frei haben?
+Ich wollen Urlaub, nach Hause fahren zwei Woche.
+Wie viele Urlaubstage habe ich noch?
+I hätt gern am Brückentag frei.
+Mein Urlaubsantrag ist noch nicht genehmigt.
+Muss Urlaub verschieben, Flug wurde geändert.
+brauch een tag frei, muss uffs amt
+Nächsten Montag Behördentermin wegen Aufenthalt.
+Ich ziehe am Samstag um, kann ich Freitag früher gehen?
+Umzug nächste Woche, brauche zwei Tage.
+Neue Adresse ab ersten März, bitte ändern.
+Darf ich den Firmenbus für den Umzug leihen?
+wir ziehn um nach Mittelbrück, neie adress schick i dir
+Mein Kind ist krank, ich muss heim.
+Kita streikt, ich komme erst um neun.
+Frau im Krankenhaus, Baby kommt, ich fahre!
+Unser Baby ist da, alles gut.
+Ich muss Tochter von Schule abholen.
+Meine Mutter Geburtstag, ich brauche frei Samstag.
+mei fraa hot de schlüssel mitgenumme, komm später
+Schuleinschulung vom Sohn, brauche den Dienstag frei.
+Familie kommt zu Besuch, bitte keine Wochenendschicht.
+Hund muss zum Tierarzt, komme eine Stunde später.
+Ich bin krank, komme heute nicht.
+Fieber seit gestern, gehe zum Arzt.
+Arzt hat mich bis Freitag krankgeschrieben.
+Krankmeldung schicke ich als Foto.
+Ich krank, Kopf und Hals weh.
+ick hab die grippe, bleib im bett
+Magen-Darm, heute geht nix.
+Zahnschmerzen, muss zum Zahnarzt.
+Morgen früh Blutabnahme, komme um halb zehn.
+I bin wieder gsund, kann morga komma.
+Mein Rücken tut weh, ich kann nicht schwer heben.
+Rücken kaputt, bitte leichte Arbeit heute.
+Ich soll laut Arzt nichts über zehn Kilo tragen.
+Kreuz weh seit dem Wochenende, kann nich heben.
+mei kreiz, i konn heid nix lupfa
+Knie tut weh, Treppen gehen schlecht, gebt mir was im Büro.
+Schulter schmerzt schon länger, ich gehe Montag zum Orthopäden.
+Physiotherapie dienstags um 16 Uhr, muss früher weg.
+Ich Rücken Problem, andere muss tragen Kisten.
+Arbeitsmedizinische Untersuchung ist nächste Woche, erinner mich.
+Ich bin tanken, gleich zurück.
+Tank fast leer, fahre zur Tankstelle.
+Tankkarte funktioniert nicht.
+Wo ist die Tankkarte vom weißen Bus?
+Hab mit eigenem Geld getankt, Beleg kommt.
+Diesel nachgefüllt, 62 Liter.
+Ich Tankkarte vergessen PIN.
+Beleg fürs Tanken als Foto hochgeladen.
+Quittung verloren, was mache ich?
+Hab Kabelbinder im Baumarkt gekauft, 14 Euro, Bon hab ich.
+wohin mit dem beleg fürs parkhaus
+Rechnung Hotel nehme ich mit ins Büro.
+Kassenzettel is nass geworden, kaum lesbar.
+Reifen vorne hat wenig Luft, ich fülle nach.
+Winterreifen müssen noch drauf.
+Reifen platt am Parkplatz, rufe Pannendienst.
+Ölstand niedrig, hab einen Liter nachgekippt.
+Ölkontrolllampe war beim Starten kurz an, Bus steht jetzt auf dem Hof.
+Der Bus muss in die Werkstatt, TÜV läuft ab.
+Werkstatttermin Mittwoch um acht.
+Auto in Werkstatt, wie ich kommen Baustelle?
+Scheibenwischer kaputt, bitte neue bestellen.
+Kratzer in der Schiebetür, beim Einparken passiert, niemandem was passiert.
+de karre springt net an, batterie wahrscheinlich
+Blinker hinten links ist defekt, Bus bleibt bis zur Reparatur stehen.
+Kilometerstand heute 84312.
+Scheinwerfer Glühbirne durch.
+Im Bus fehlt der Verbandskasten, bitte auffüllen.
+Wer hat den Bus heute Abend?
+Ich bringe den Wagen morgen zum Waschen.
+Leistungsnachweis ist unterschrieben, Foto kommt.
+Bauleiter hat den Leistungsnachweis noch nicht unterschrieben.
+Wo ist das Formular für den Leistungsnachweis?
+Zettel unterschreiben vergessen, hole morgen.
+leistungsnachweis für gestern fehlt noch von team 3
+Kunde streitet über eine Stunde auf dem Nachweis.
+Tagebuch von heute ist ausgefüllt.
+Das Tagebuch liegt noch im Bus.
+Kannst du im Tagebuch die Wetterangabe nachtragen?
+Tagebuch App speichert nicht.
+i hab s tagebuch vergessa, mach i heit obend
+Unterschrift im Tagebuch fehlt noch vom Polier.
+Bitte Fotos vom Feierabend ins Tagebuch hängen.
+Ich kann nicht gut deutsch schreiben, wer helfen mit Tagebuch?
+Morgen Ali und Sven nach Krummfeld, Rest bleibt hier.
+Wer fährt morgen den großen Bus?
+Verteil bitte die Aufgaben für Montag.
+Ich übernehm morgen den Posten am Bahnübergang Eichweg.
+Der Jonas soll das Material holen, ich bleib beim Kunden.
+Du machen Lager heute, ich Baustelle.
+dä Pitter räumt dat Lager op, ich fahr zum Kunde
+Trag mich für die Frühschicht ein.
+Kann ich mit Dragan tauschen, er will die Nacht?
+Zwei Leute fehlen heute.
+Uns fehlt ein Sicherungsposten für morgen Nacht.
+Wir sind nur drei statt fünf, der Kunde weiß Bescheid und wir fangen später an.
+Kevin ist nicht erschienen und geht nicht ans Telefon.
+Zwei Mann krank, brauche Ersatz bis 14 Uhr.
+Such bitte jemand für Samstag.
+Wir brauchen noch eine Sicherungsaufsicht für nächste Woche.
+Wer kann kurzfristig einspringen?
+ick kann morgen einspringen wenn keener will
+Ich habe Cousin, will arbeiten, kann er bewerben?
+Ersatz gefunden, Lukas kommt.
+Keiner frei, muss ich dem Kunden absagen?
+mir fehlt oiner fir d nachtschicht am dienschtag
+Plan hat sich geändert, Treffpunkt jetzt Bahnhof Auental.
+Neuer Plan für KW 12 ist in der App.
+Bitte Dienstplan für nächste Woche schicken.
+Ich stehe doppelt im Plan.
+Mein Name fehlt im Plan.
+Im Plan steht falsche Ort für mich.
+Schicht morgen abgesagt, bitte Team informieren.
+Start morgen eine Stunde früher.
+Wann muss ich Montag da sein?
+de plan stimmt hinne un vorne net
+Erinner mich um 15 Uhr an den Anruf beim Vermieter.
+Erinnerung bitte: Freitag Stundenzettel abgeben.
+Vergiss nicht, morgen die Lampen zu laden.
+Erinnre mich an mein Arzttermin Donnerstag.
+sag mir um viere bscheid wegen dem material
+Denk dran, der Führerschein-Check ist Montag.
+Mein Sicherungsschein läuft bald ab, wann ist der Lehrgang?
+Wann ist die nächste Unterweisung?
+Bitte Bescheinigung vom Hörtest ablegen.
+Danke fürs schnelle Organisieren.
+Danke, Geld ist da.
+dankschee für d freie tog
+Vielen Dank, Weste passt.
+Danke Chef, neue Zimmer gut.
+Super Einsatz heute Nacht, danke an alle.
+merci das du das so schnell geklärt hast
+Dank dir fürs Einspringen.
+Ich will mich beschweren, schon dritte Woche Nachtschicht.
+Immer ich am Wochenende, das ist nicht fair.
+Keiner sagt uns vorher, wenn sich was ändert.
+Die Anfahrt von zwei Stunden wird nicht bezahlt, das geht so nicht.
+Seit Wochen warte ich auf neue Schuhe.
+Das Büro geht nie ans Telefon.
+Jeden Tag neue Plan, ich nicht verstehen.
+det is jetz dit dritte mal dass der bus leer getankt dasteht
+Dixiklo auf der Baustelle ist total voll.
+Kein Klo weit und breit, bitte kümmern.
+Kein Pausenraum, wir essen im Auto.
+Ich bin vor Ort, warte auf den Polier.
+grad angekommen, stell jetzt die sachen hin
+Morgen komme ich direkt zur Baustelle, nicht zum Lager.
+Ich heute fertig früher, Kunde schicken nach Hause.
+Kunde hat uns heimgeschickt, bitte Stunden klären.
+Wir sind fertig, Gerät eingeladen, alle im Bus.
+bin daheim angekommen
+Gute Fahrt gehabt, bin im Hotel.
+Ich habe das Horn zur Reparatur ins Lager gestellt.
+Prüfdatum vom Horn ist abgelaufen, liegt aussortiert im Regal.
+Funkgeräte sind alle geladen und in der Kiste.
+Ein Funkgerät fehlt beim Zählen im Lager, wer hat's?
+Hab mein Handy im Bus liegen lassen, wer fährt ihn?
+Handy Display kaputt, bitte Ersatzgerät.
+App Passwort vergessen.
+Ich kann mich nicht einloggen.
+de app is so lahm heit
+Wie ändere ich die Sprache in der App?
+Gibt es die Anleitung auch auf Polnisch?
+Ich nicht verstehen Nachricht von Büro, bitte einfach erklären.
+Kannst du dem Büro sagen, ich rufe nach der Pause an?
+Ruf mich bitte zurück, nichts Dringendes.
+Wer ist heute Teamleiter?
+Hast du die Nummer von der Sicherungsaufsicht für Donnerstag?
+Schick mir die Nummer vom Hausmeister.
+Wo liegt der Ersatzschlüssel vom Lager?
+Lager ist abgeschlossen, komm nicht an die Westen.
+Hab den Anhänger zurückgebracht.
+Anhänger Kupplungsschloss fehlt.
+Wir brauchen Müllsäcke und Klopapier in der Unterkunft.
+Kaffee ist alle!
+Wasserkasten im Bus leer.
+jo moin, ik bün nu dor
+ik kaam en beten later, de Brügg is dicht
+dat Funkgerät is in 'n Dutt, liggt in de Werkstatt
+wi hebbt Fieravend
+de Lamp geiht nich mehr, ik bring se trüch
+ik bruuk morgen free, mien Jung hett Geburtsdag
+dat regent as dull, wi sitt in 'n Bus
+keen hett den Slötel vun 't Lager
+de Bautsleiter will di spreken
+ik heff Rüggenpien, swoor böörn geiht nich
+wann gifft dat Geld
+mien Auto springt nich an, haalt mi een af
+dat Toor is to un nüms dor
+allens kloor, all Lüüd sünd rut ut dat Gleis
+ik mutt na 'n Dokter hen
+isch bin do, awwer de schlissel fehlt
+hä, es koiner do, wo seid ihr alle
+mir mache jetz fäierowend
+die heizung in de bud geht widder net
+kann isch de freidag frei hawe
+isch hab de beleg verlorn, so e mischt
+dem Bus sei reife sin glatt, der muss in die werkstatt
+de lohn is noch net do, kannsch emol gucke
+heit kumm isch später, mei klääni is krank
+alla, bis morje
+die bohrmaschin is verreckt
+es schifft wie sau do drauß
+Gude, ei isch bin schon da
+Ei, des Material is noch net komme.
+Isch brauch e neu Weste, die alt is verrisse.
+mer mache Paus bis halber zehn
+De Kunde will, dass mer morje früher aafange.
+Mei Kreuz dut weh, isch kann net hewe.
+Babbel mal mit dem Büro wege meim Urlaub.
+Isch hab de Schlüssel vom Bus eingesteckt, bring en morje.
+Des Funkgerät knackt nur noch, ich tausch es im Lager.
+Die Sperrung is uffgehobe un all sin drauße.
+ei wann gibts dann endlich die neue Pläne
+Isch geh zum Doktor, komm net.
+Des Wetter is fier die Katz.
+Hammer noch Batterie im Schrank?
+hallo, ich bin jetz do, et is nur noch keiner he
+mir han Fierovend, alles opjerümp
+dat Jedöns vum Zoll es durch, alles joot
+ich kumme jet später, die Bahn hät widder Verspätung
+kanns do mir ne Vorschuss jevve
+die Lamp es kapott, ich bruch en neue
+dä Schlüssel för et Zimmer passt nit
+ich han Röcke, kann nix schleppe
+et rähnt wie verröck
+mer bruche noch zwei Lück för morje
+dat Tor es zo, wat maache mer
+ich muss noh Huus, die Pänz sin krank
+alles klar, dä Fahrdienstleiter röf zoröck
+wann kütt dann die Kohle
+ich han dä Zeddel ungerschrivve lossen, litt em Waren
+Ick bin da, wo bleibt ihr denn alle?
+ick mach ma kurz pause, keene sorge
+Meene Stunden stimmen nich, kiek ma nach.
+Der Bus is inne Werkstatt, ick nehm die Bahn.
+Ham wa noch Westen in Jröße L?
+Ick brauch Urlaub, dringend, drei Wochen Ostsee.
+Die Dusche in der Bude is eiskalt, so jeht dit nich.
+Wat will der Kunde denn nu schon wieder?
+Ick hab den Beleg fotografiert, haste den?
+Morjen komm ick zehn Minuten später, Kita.
+Meen Rücken zwickt, ick trag heute nüscht Schweret.
+Die Sperrung is uff nächste Woche verschoben.
+Allet klar, alle draußen, Feierabend.
+Keen Material, keen Polier, keen Kaffee.
+Haste an den Vorschuss jedacht?
+Dit Ladekabel is futsch.
+Ick hab mir 'ne Erkältung einjefangen, bleib heute weg.
+Wer hat meene Thermoskanne?
+Nu, mir sin da, aber dor Bauleiter nich.
+mir machen erschtma Friehstück
+Dor Lohn is noch nich da, gannste mal gucken?
+Ich gomm ä bissl später, dor Trabbi streikt.
+Die Lambe geht nimmer, mir brauchen ä neie.
+Gann ich Freidag zeitscher gehn?
+Mei Greuz dud weh, heben is nich.
+Das Dor is zu un keen Mensch zu sehn.
+S rechnet ohne Ende hier draußen.
+Ich brauch ä neien Helm, dor alde is hinüber.
+Dor Gunde will morgen ooch noch ä Posten.
+Mir sin fertsch un alle raus ausm Gleis.
+Heizung in dor Bension geht schon widder nich.
+Nu gloar, ich iebernehm die Frühschicht.
+Die Batterien sin alle, bring welche mit.
+Servus, i bin jetzt do.
+Pack mas, Feierabend für heit.
+I brauch a neie Warnwestn, de oide is z'rissn.
+Des Material is immer no ned do.
+Mei Auto muas in d'Werkstatt, i komm mit'm Zug.
+Konn i nächste Wocha Urlaub ham?
+Der Bauleiter mog, dass mia am Samstag kemma.
+Sauwetter heid, mia hockan im Bus.
+Wo is denn der Schlüssl vom Container?
+I hob den Tankzettel im Handschuhfach.
+Mei Bua hod Fieber, i bleib dahoam.
+Wann kimmt endlich des Göid?
+Passt scho, i ruaf nacha o.
+Des Funkgerät spinnt, i gib's im Büro ab.
+Mia brauchan no zwoa Leit für Freitog.
+Host mi vergessn im Plan?
+Habe die Ehre, Sperrung is durch, alle daheim.
+Grüßgott, i komm erscht om neine.
+Mir brauchet no Batterie fir d Lompa.
+I hon mein Helm im Gschäft liega lassa.
+Kennt i au en Vorschuss kriega?
+Des Tor isch zua ond koiner do.
+Heit schaff i bloß bis om zwoi, Zahnarzt.
+S Werkzeig isch älles eigladde.
+Dr Kunde will a Unterschrift uff em Zettel, i mach des.
+Mei Buckel duat weh, i ka nix traga.
+Wo hocket ihr denn? I stand am Lager.
+Ha no, scho wieder en Plattfuß am Bus.
+Neie Adress hon i, i schick se dir.
+Chef, ich da, Arbeit anfangen jetzt.
+Ich kommen morgen nicht, Termin Amt.
+Mein Auto kaputt, kann jemand abholen mich?
+Wo ich schlafen heute Nacht?
+Zimmer kalt, Heizung nix gut.
+Geld noch nicht da, wann kommen?
+Ich brauchen neue Schuhe, alte Loch.
+Kollege krank, ich allein in Zimmer, kein Problem.
+Heute kein Arbeit für mich?
+Bitte schreiben langsam, ich verstehen nicht alles.
+Ich haben Stunden 9, nicht 7.
+Morgen wann Start?
+Bus weg, ich laufen, 30 Minuten.
+Lampe nix Licht, geben neue bitte.
+Schlüssel ich habe, keine Sorge.
+Ich Vorschuss brauchen für schicken Familie.
+Meine Frau kommen Deutschland, ich brauche frei Flughafen.
+Arzt sagen drei Tage zu Hause.
+Rücken weh, nix schwer tragen heute, bitte.
+Wetter schlecht, viel Wasser, alle warten in Auto.
+Tor zu, ich klingeln, keiner kommen.
+Chef von Kunde sagen, morgen nicht kommen.
+Tanken fertig, Papier ich habe.
+Reifen kaputt, ich nicht fahren, Bus stehen Parkplatz.
+Öl wenig in Auto, wo kaufen?
+Ich unterschreiben Zettel, Polier auch.
+Buch von Tag ich schreiben später.
+Wir drei Mann, zwei fehlen, was machen?
+Ich können Samstag arbeiten, wenn brauchen.
+Urlaub Sommer möglich? Vier Woche?
+Danke für Hilfe mit Papier.
+Ich nicht zufrieden mit Zimmer, fünf Mann ein Bad.
+Kollege immer laut Telefon Nacht, ich nicht schlafen.
+Mein Handy neu Nummer, bitte speichern.
+Ich vergessen Helm, du haben extra?
+Alle Leute raus, Gleis fertig, wir gehen Auto.
+Fahrdienstleiter sagen warten, er anrufen.
+Sperrung später, wir Pause jetzt.
+Sperrung morgen nicht, verschoben, ja?
+Polizei kommen, gucken Ausweis, alles gut.
+Ich Kind Schule, danach kommen.
+Jacke nass, haben trockene Jacke?
+Wo Toilette hier?
+Essen Geld wann bekommen?
+Ich Führerschein neu, jetzt können fahren Bus.
+Krankenkasse Karte neu, wem geben?
+Vertrag läuft aus, verlängern ja oder nein?
+Kann ich wegen meinem Vertrag mit jemandem sprechen?
+Ich kündige nicht, ich will nur eine Gehaltserhöhung besprechen.
+Gibt es dieses Jahr Weihnachtsgeld?
+Wann ist eigentlich die Betriebsfeier?
+Für das Grillen am Freitag bin ich dabei.
+Alles Gute an Heiko, er hat heute Geburtstag.
+Frohe Ostern ans ganze Büro.
+Bin ab morgen wieder im Dienst.
+Ab wann gilt die neue Regelung für die Fahrtkosten?
+Fahrkarte für die Heimfahrt, wer bucht die?
+Ich habe die Bahncard verloren.
+Sammelt jemand die Stundenzettel ein?
+Bitte einmal den Nachweis von KW 8 nochmal schicken.
+Der Drucker im Büro streikt, kann den Zettel nicht ausdrucken.
+Schick mir den Plan bitte als Bild.
+Ist die Nachtschicht Donnerstag sicher oder noch offen?
+Kunde hat die Nacht bestätigt, wir brauchen vier Leute.
+Auftrag in Birkenau verlängert sich um eine Woche.
+Baustelle Steinacker ist abgeschlossen, Schilder sind eingeladen.
+Alles abgebaut, nichts liegen geblieben.
+Zählung Material passt, eine Lampe geht zur Reparatur.
+Habe das Lager aufgeräumt.
+Wer bestellt die Westen, du oder ich?
+Ich kümmer mich um den Ersatz, mach dir keinen Kopf.
+Sag dem Sascha, er soll seine Sachen aus dem Bus holen.
+Der Vorarbeiter vom Kunden heißt jetzt Winkelmann.
+Unsere Ansprechpartnerin beim Kunden ist diese Woche im Urlaub.
+Bauleiter verschiebt die Besprechung auf 11 Uhr.
+Besprechung fällt aus, Polier ist krank.
+Muss ich zur Besprechung mit oder reicht die Aufsicht?
+Habe heute nur Büro, falls jemand was braucht.
+Bin im Lager bis Mittag.
+Mittagspause, Handy ist kurz aus.
+Fahr jetzt Leute abholen.
+Hab den Mirko am Bahnhof eingesammelt.
+Wir stehen an der Raststätte, zehn Minuten Kaffee.
+Heimfahrt dauert länger, Baustelle auf der A7.
+Zuhause, gute Nacht.
+kurze info bin morgen erst ab 7 erreichbar
+Nachtschicht gut gelaufen, alle wohlauf, Protokoll folgt.
+Übergabe an Frühschicht erledigt.
+Die Frühschicht ist da, wir gehen.
+Ablösung ist noch nicht da, Schicht ist aber eh beendet und Gleis frei.
+Kann mich jemand am Bahnhof Weidling abholen?
+Parkschein kostet hier 12 Euro am Tag, wird das erstattet?
+Gibt es einen Zuschuss für das Deutschlandticket?
+Ich möchte den Lehrgang zur Sicherungsaufsicht machen.
+Wann kann ich die Prüfung nachholen?
+Zertifikat vom Ersthelferkurs ist da, wo hochladen?
+Passfoto für den neuen Ausweis schicke ich morgen.
+Mein Ausweis vom Kunden ist abgelaufen.
+Impftermin am Mittwochnachmittag, bin ab 15 Uhr weg.
+Brille kaputt, muss kurz zum Optiker vor der Schicht.
+Hab mir privat den Finger beim Kochen verbrannt, komme trotzdem.
+Schlafe schlecht in der Unterkunft, die Matratze ist durchgelegen.
+Gibt es eine Unterkunft näher an der Baustelle?
+Die Anfahrt vom Hotel dauert jeden Morgen eine Stunde.
+Können wir die Pause heute auf halb eins legen?
+Der Bäcker hat zu, wer bringt was mit?
+Ich bringe Leberkäse für alle mit.
+Hab den Kaffee für die Truppe bezahlt, kommt nix in die Spesen.
+Kannst du bitte prüfen, ob mein Antrag angekommen ist?
+Antwort vom Büro kam noch nicht.
+Wer macht jetzt die Planung, wenn Sabine weg ist?
+Bitte Elternzeit-Formular schicken.
+Ich brauche Bescheinigung für Kindergeld.
+Lohnsteuerbescheinigung vom letzten Jahr fehlt mir.
+Bankwechsel, neue IBAN reiche ich nach.
+Bitte keine Anrufe nach 20 Uhr, Kinder schlafen.
+Ich kann nächste Woche nur Frühschicht, Frau arbeitet spät.
+Oma Beerdigung am Freitag, ich brauche frei.
+Sorry für gestern, ich war schlecht gelaunt.
+Alles klar, mach ich.
+Verstanden, bin unterwegs.
+Passt, bis morgen.
+Ich bin schon am Treffpunkt, niemand zu sehen.
+Heute Einsatz abgesagt, fahre zurück ins Lager.
+Kannst du mir sagen, wann mein nächster freier Tag ist?
+Bin kurz beim Bäcker, Handy hab ich dabei.
+Ladekabel fürs Tablet liegt nicht mehr im Bus.
+Das Tablet will ein Update, dauert ewig.
+Stift leer, Formular kann ich nicht ausfüllen.
+Wir brauchen neue Durchschreibeblöcke.
+Stempel vom Kunden fehlt auf dem Nachweis.
+Ich reiche den Nachweis morgen früh nach.
+Der Bauleiter unterschreibt erst am Freitag.
+Kunde will eine Rechnung mit anderer Adresse.
+Polier fragt, ob der Posten auch Kisten tragen kann.
+Bauleiter möchte künftig immer dieselben Leute.
+Die Baufirma hat sich für die gute Arbeit bedankt.
+Anwohner hat sich wegen unserem Parken beschwert.
+Hausmeister sagt, wir dürfen nicht im Hof stehen.
+Pförtner lässt uns ohne Liste nicht aufs Gelände.
+Bitte Anmeldung beim Werkschutz für morgen machen.
+Besucherausweis muss bis Freitag zurück.
+mei Stundazettel han i ins Fach gleggt
+Könnet ihr mir sage, wann i Urlaub han?
+Ha, des Gschäft isch gschlossa, koine Batterie kriagt.
+I fahr no schnell tanka, na komm i.
+Mir send ferdig, alles isch aufgräumt.
+Wo isch au des neie Ladegerät na komma?
+I han s Fiaber, i bleib im Bett.
+Morga kriag i mei Auto aus dr Werkstatt.
+Dr Plan han i net kriagt, kasch en nomol schicka?
+Sag mol, gibt s des Johr a Weihnachtsfeier?
+I woaß ned, wo de Belege hikemma san.
+Gestern hamma länger gmacht, schreibst des auf?
+Mei Frau hod Geburtstag, i mechat Freitog frei.
+Da Kollege schnarcht, i brauch a anders Zimmer.
+Dea Bus ziagt nimmer gscheid, muaß in d Werkstod.
+I hob koa Hosn in meina Größ kriagt.
+Griaß di, wos steht heid o?
+Bin glei do, steh no beim Metzger.
+Da Fahrdienstleiter hod gsogt, er meldt si nomoi.
+Hosd du mei Jackn gseng?
+Ick wollt nur sagen, der Kühlschrank is wieder janz.
+Kiek mal, der Plan is falsch, ick steh zweemal drin.
+Wann jibt's denn endlich neue Handschuhe?
+Ick hab keene Lust mehr uff Doppelzimmer mit Schnarcher.
+Der Chef vom Bau will dir sprechen, sagt er.
+Ick fahr jetz los, bin in ner Stunde da.
+Jut, ick übernehm den Samstag.
+Nee, Sonntag kann ick nich, Familie.
+Haste mal die Nummer vom Vermieter?
+Dor Wecker hat nich geklingelt, ich bin gleich los.
+Ich hab dor de Zeddel aufn Tisch gelegt.
+Gannst de mir de Adresse nochema schicken?
+Heide machen mir bloß bis zweie.
+Dor Ronny is grank, mir sin bloß zu zweet.
+Das Essen in dor Kantine gannste vergessen.
+Nu, ich fahr zum Danken und gomm dann.
+Isch hab mei Brill dehom leie losse.
+Des war e lang Schicht, isch geh jetz ins Bett.
+Hosche mol die Nummer vum Büro?
+Mer sin dorch, kännscht de Feierowend notiere.
+Alla hopp, ich fahr jetzt die Leit hääm.
+De Vermieter hot gesaat, de Handwerker kummt morje.
+Ei guude, wann treffe mer uns dann?
+Des is doch net zu fasse, schon widder de Plan geännert.
+Isch kann erst ab zehn, muss uff die Bank.
+Mir fehle noch drei Stunn vom Dienstag.
+Mer han kei Kaffeefilter mieh.
+dat Büro jeht nit dran, versök et speder
+ich han dä Bus jetank, Quittung läit em Handschohfach
+loss mer morje jet fröher aanfange
+ich ben om Wäsch noh Huus
+do es keiner am Container, ich waat
+dä Neue es nett, dä kann blieve
+ik heff de Schicht nich in 'n Plan sehn
+kannst du mi de Adress schicken
+hüüt is dat bannig koolt
+wi bruukt nee Batterien
+ik bün krank, ik bliev to Huus
+de Chef schall mi mol anropen
+dat Auto mutt na de Warksteed
+ik fohr nu los, bet glieks
+mien Stünnen sünd nich richtig
+Ich heute Papier von Arzt schicken.
+Chef, wann ich frei? Ich müde, viel Woche Arbeit.
+Ich Deutsch Kurs Dienstag Abend, früher gehen ok?
+Mein Geld falsch, bitte rechnen nochmal.
+Ich Zimmer Schlüssel drinnen, Tür zu.
+Wasser Dusche nur kalt, drei Tage schon.
+Wo waschen Kleidung?
+Ich Bus Fahrkarte kaufen, du zahlen zurück?
+Morgen ich kommen mit Zug, nicht Auto.
+Zug streiken morgen, wie ich kommen?
+Neue Mann heute, er nix Weste.
+Freund von mir warten Vertrag, wann schicken?
+Ich nicht wissen, wo Zettel unterschreiben.
+Polier sagen, morgen 6 Uhr, stimmt?
+Heute Kunde sehr zufrieden mit uns.
+Ich Auto Schlüssel geben an Pavel.
+Pavel jetzt Fahrer, ich Beifahrer.
+Ich Bauch weh, gehen Apotheke in Pause.
+Kind Fieber, Frau arbeiten, ich bleiben zu Hause.
+Ich brauchen Papier für Ausländeramt, bis Freitag.
+Visum Termin Dienstag, nicht arbeiten.
+Telefon gestern kaputt, deshalb nicht antworten.
+Ich Arbeit gut finden, nur Zimmer schlecht.
+Kollege Mihai und ich zusammen Auto, bitte gleiche Baustelle.
+Ich nicht Nacht arbeiten diese Woche möglich?
+Wann fahren nach Hause, Freitag welche Uhr?
+Essen gekauft für alle, 23 Euro, hier Papier.
+Ich alt Helm zurückgeben wo?
+Lohnzettel Deutsch schwer, erklären bitte.
+Guten Morgen, alle vier da.
+Guten Abend, Schicht vorbei, alles ruhig gewesen.
+Die neue Kollegin fängt Montag an, wer holt sie ab?
+Kannst du den Azubi nächste Woche mitnehmen?
+Probearbeiter ist da, hat noch keine Schuhe.
+Wir haben jetzt eine Kaffeemaschine für den Bus, danke!
+Der Verbandskasten im Lager ist abgelaufen, bitte neu bestellen.
+Feuerlöscher im Bus hat Prüftermin im Februar.
+Inventur im Lager machen wir Freitagnachmittag.
+Bitte Geräte bis Donnerstag zurückbringen.
+Zwei Lampen sind noch bei mir im Kofferraum.
+Ich habe aus Versehen den Schlüssel vom Lager mit nach Hause genommen.
+Kannst du die Übergabe an Nils weiterleiten?
+Nils ist im Urlaub, wer vertritt ihn?
+Für Ostern bitte früh sagen, wer arbeiten muss.
+Ich würde Heiligabend tauschen, hat jemand Interesse?
+Silvesterschicht übernehme ich, gibt es Zuschlag?
+Zwischen den Jahren möchte ich frei.
+Jahresplan für den Urlaub bis Ende Januar abgeben, richtig?
+Meine Resturlaubstage verfallen die im März?
+Ich habe gestern die Krankmeldung in den Briefkasten geworfen.
+Bin zurück von der Reha, ab Montag wieder einsetzbar.
+Arzt sagt Wiedereingliederung, erstmal vier Stunden täglich.
+Ich darf zwei Wochen nicht Auto fahren, bitte Mitfahrt organisieren.
+Mein Führerschein ist verlängert, Kopie liegt bei.
+Blitzerbrief bekommen, war das mein Tag mit dem Bus?
+Fahrtenbuch für Dezember ist nachgetragen.
+Waschstraße bezahlt, Beleg liegt im Bus.
+AdBlue ist fast leer, fülle morgen nach.
+Frostschutz fürs Wischwasser fehlt.
+Eiskratzer ist weg, wer hat den?
+Die Standheizung im Bus geht nicht mehr.
+Sitz vorne ist durchgesessen, mein Rücken merkt das.
+Radio im Bus kaputt, nicht schlimm, nur zur Info.
+Ich habe den Bus vollgetankt abgestellt.
+Schlüssel vom Bus liegt im Briefkasten am Lager.
+Übergabeprotokoll vom Fahrzeug fehlt noch.
+Kannst du morgen früh die Liste der Leute an den Kunden schicken?
+Liste ist raus.
+Kunde hat die Liste nicht bekommen, bitte nochmal.
+Der Auftrag ab Februar braucht wahrscheinlich sechs Leute.
+Ich sage dir bis heute Abend, wer kann.
+Noch keine Rückmeldung von Timo.
+Timo hat zugesagt.
+Dann plane ich so, falls nichts dagegen spricht.
+Ok, trag es ein.
+Danke, schönes Wochenende.
+Schönen Feierabend euch.
+Bin am Lager, Tor steht offen, alles gut.
+Wer bringt morgen die Kiste mit den Funkgeräten?
+Kannst du mir den Vorschuss auf Freitag legen?
+i hol di morga om halb sechse ab
+Ich schon essen, jetzt weiter arbeiten.
+Der Termin beim Betriebsarzt ist bestätigt.
+ick meld mir nachher nochma
+Bitte neue Visitenkarten für die Bauleiter.
+dor Anhänger steht wieder am Lager
+Die Rechnung vom Schlüsseldienst liegt bei.
+mer sehe uns am Mondaach
+Haben wir eigentlich Kalender fürs neue Jahr?
+Ich habe die Weihnachtsplätzchen im Büro abgestellt.
+bis neegste Week
+Gute Besserung an Erwin von allen.

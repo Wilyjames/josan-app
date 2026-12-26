@@ -1,0 +1,18 @@
+§ die baustelle in musterstadt is für montag abgesagt sag den leuten bescheid und das hotel auch
+    KARTE ☆ ¦ W ¦ Wily ¦ 10:55 ¦ Verstanden ¦ Zeit ¦ : 28.12.2026 ¦ Baustelle ¦ : Musterstadt Gbf ¦ Das ist ein Auftrag für die Unterkunftsabteilung. ¦ Fakten ¦ Es ist noch nichts geändert. ¦ Soll ich ihn weitergeben? ¦ Verfeinern ¦ Ja, an die Unterkunftsabteilung ¦ Als Aufgabe für mich ¦ War das hilfreich? ¦ Ja ¦ Nein ¦ Noch nichts
+    JA .2026 ¦ Baustelle ¦ : Musterstadt Gbf ¦ Das ist ein Auftrag für die Unterkunftsabteilung. ¦ Fakten ¦ Es ist noch nichts geändert. ¦ Soll ich ihn weitergeben? ¦ Verfeinern ¦ Ja, an die Unterkunftsabteilung ¦ Als Aufgabe für mich ¦ War das hilfreich? ¦ Ja ¦ Nein ¦ Danke, notiert. ¦ 100% ¦ hilfreich ¦ Diese Zahl zählt dieses Ger
+    BASIS kv:state:notifv2 d75171398→70ccc9e56 ; event_idempotenz 2:a16614→3:71f94e ; event_log 10892:04e→10893:685 ; event_log_2026_12 10892:04e→10893:685 ; app_state_signal 162:6287d
+    (kein Zurück)
+§ cleo hat gekündigt was hat der noch alles von uns
+    KARTE (kein)  alles von uns ¦ ☆ ¦ W ¦ Wily ¦ 10:55 ¦ Verstanden ¦ Person ¦ : Cleo Musterfeld ¦ Cleo Musterfeld hat kein Material. ¦ Quelle: Lager (Ausgaben und Rückgaben), gelesen 26.12.2026, 10:55 Uhr ¦ Wer hat das Gerät öffnen ¦ War das hilfreich? ¦ Ja ¦ Nein ¦ 100% ¦ hilfreich ¦ Diese Zahl zählt dieses Gerät.
+    (kein Ja)
+§ mach den linus aus montag raus und nee warte lass ihn drin nimm den enno raus
+    KARTE (kein) nee warte lass ihn drin nimm den Enno Sandmark raus ¦ ☆ ¦ W ¦ Wily ¦ 10:55 ¦ Das gehört nicht zu deinem Bereich. ¦ Fakten ¦ Das macht die Einsatzleitung. Soll ich es weitergeben? ¦ Verfeinern ¦ An die Einsatzleitung ¦ War das hilfreich? ¦ Ja ¦ Nein ¦ 100% ¦ hilfreich ¦ Diese Zahl zählt dieses Gerät.
+    (kein Ja)
+§ bruno ist krank und alba hat führerschein weg wer kann den bus nach testdorf fahren
+    KARTE (kein) dein Ja ¦ An ¦ Fuhrpark ¦ Frage ¦ Wer kann den bus nach testdorf fahren? Bruno Probst-Probe ist krank und Alba Testmann hat führerschein weg ¦ Wily führt das erst nach deinem Ja aus. ¦ Das passiert nach deinem Ja: ¦ Die Frage an Fuhrpark senden; die Antwort kommt zu dir zurück ¦ Ja, ausführen ¦ Nein
+    JA (kein) nach testdorf fahren? Bruno Probst-Probe ist krank und Alba Testmann hat führerschein weg ¦ Ausgeführt. Was geschehen ist: ¦ Die Frage an Fuhrpark senden; die Antwort kommt zu dir zurück ¦ durchgeführt ¦ Rückgängig machen hieße: ¦ Die Frage zurückziehen, solange sie offen ist ¦ Ja, rückgängig machen
+    BASIS notifications 0:7215ee→1:d39d04 ; event_idempotenz 8:a899ce→9:d1be77 ; event_log 10898:9b1→10899:194 ; event_log_2026_12 10898:9b1→10899:194 ; smart_konto_ablage 1:8f6553→1:0
+    ZURÜCK ist krank und Alba Testmann hat führerschein weg ¦ Ausgeführt. Was geschehen ist: ¦ Die Frage an Fuhrpark senden; die Antwort kommt zu dir zurück ¦ durchgeführt ¦ Zurückgenommen. Was geschehen ist: ¦ Die Frage zurückziehen, solange sie offen ist ¦ durchgeführt
+    BASIS2 notifications 1:d39d04→1:81f7fd ; event_idempotenz 9:d1be77→10:a43156 ; event_log 10899:194→10900:8b3 ; event_log_2026_12 10899:194→10900:8b3 ; smart_konto_ablage 1:0c0c76→1
+    ENDE

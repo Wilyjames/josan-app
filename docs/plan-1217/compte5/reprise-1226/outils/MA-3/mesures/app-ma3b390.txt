@@ -1,0 +1,15 @@
+§ wir ham fünfzehn minuten verzögerung wegen kran
+    KARTE (kein)  wartet auf dein Ja ¦ Schicht ¦ 28.12.2026 · 07:00–15:00 · Beispielhausen Bf ¦ Problem ¦ Wir ham fünfzehn minuten verzögerung wegen kran ¦ Bei Gefahr zuerst 112 anrufen. ¦ Das lässt sich nicht zurücknehmen. ¦ Das passiert nach deinem Ja: ¦ Das Problem der Einsatzleitung melden ¦ Ja, ausführen ¦ Nein
+    JA (kein) lem melden ¦ Dein Auftrag ¦ Schicht ¦ 28.12.2026 · 07:00–15:00 · Beispielhausen Bf ¦ Problem ¦ Wir ham fünfzehn minuten verzögerung wegen kran ¦ Bei Gefahr zuerst 112 anrufen. ¦ Das lässt sich nicht zurücknehmen. ¦ Ausgeführt. Was geschehen ist: ¦ Das Problem der Einsatzleitung melden ¦ durchgeführt
+    BASIS kv:state:msgs 115b5eed9→0ebdf85fe ; event_idempotenz 0:7215ee→2:ff54f6 ; event_log 10890:03d→10892:aa6 ; chat_kv_nachrichten 7:79c674→8:9c7a97 ; kv_lese_form 12:38a0e7→12:5fa
+    (kein Zurück)
+§ hab gestern sieben bis drei eingetragen war aber bis halb fünf weil der bagger nich fertig war
+    KARTE (kein) W ¦ Wily ¦ 11:08 ¦ Gestern bis 16:30 Uhr, habe ich verstanden. ¦ Fakten ¦ Der Grund steht nicht auf der Karte. Du kannst ihn dem Büro schreiben. ¦ Was soll ich tun? ¦ Zeit melden ¦ Grund dem Büro schreiben
+    (kein Ja)
+§ Meine Schwester heiratet in Beispielhausen am zwölften Februar, da bräucht ich den Tag und den danach
+    KARTE (kein) Urlaub beantragen ¦ Entwurf — wartet auf dein Ja ¦ Antrag ¦ Urlaub ¦ Zeitraum ¦ 12.02.2027 bis 13.02.2027 ¦ Deine Schichten in dieser Zeit ¦ keine geplant ¦ Das passiert nach deinem Ja: ¦ Den Urlaubsantrag senden; Verwaltung, Lohn und Leitung bekommen Bescheid ¦ Ja, ausführen ¦ Nein
+    JA (kein) 027 bis 13.02.2027 ¦ Deine Schichten in dieser Zeit ¦ keine geplant ¦ Ausgeführt. Was geschehen ist: ¦ Den Urlaubsantrag senden; Verwaltung, Lohn und Leitung bekommen Bescheid ¦ durchgeführt ¦ Rückgängig machen hieße: ¦ Den Antrag zurückziehen, solange niemand entschieden hat ¦ Ja, rückgängig machen
+    BASIS kv:state:notifv2 7eaf65664→5bf85a0d9 ; kv:state:antraege 11575b2a3→6faea91c8 ; event_idempotenz 2:ff54f6→5:83fdb1 ; event_log 10892:aa6→10895:2ad ; antraege_kv_eintraege 9:ce
+    ZURÜCK ieser Zeit ¦ keine geplant ¦ Ausgeführt. Was geschehen ist: ¦ Den Urlaubsantrag senden; Verwaltung, Lohn und Leitung bekommen Bescheid ¦ durchgeführt ¦ Zurückgenommen. Was geschehen ist: ¦ Den Antrag zurückziehen, solange niemand entschieden hat ¦ durchgeführt
+    BASIS2 kv:state:antraege 6faea91c8→1233779ff ; kv:state:notifv2 5bf85a0d9→3a99df7f8 ; event_idempotenz 5:83fdb1→9:f91740 ; event_log 10895:2ad→10899:ebd ; antraege_kv_eintraege 10:
+    ENDE

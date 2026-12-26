@@ -1,0 +1,5 @@
+const r=process.cwd();const fs=await import("fs"),path=await import("path");const {ganzeSache}=await import(r+"/src/modules/assistent/voll1224/ganzeSache1226.js");
+const N=["Bruno Probst-Probe","Enno Sandmark","Cleo Muster","Falk Beispiel","Linus Probe","Max Muster","Alba Test","Tomasz Probe","Anna Test"];
+const L=new Set();const walk=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,f.name);if(f.isDirectory())walk(p);else if(/\.(txt|tsv|js|jsx|json)$/.test(f.name)&&fs.statSync(p).size<3e6){const t=fs.readFileSync(p,"utf8");if(/\.(txt|tsv)$/.test(f.name))for(const l of t.split("\n"))for(const c of l.split(/[|\t]/))L.add(c.trim());for(const m of t.matchAll(/["`]([^"`\n\\]{12,200})["`]/g))L.add(m[1])}}};walk("src/__tests__");walk("scripts");
+const C={};for(const s of L)for(const d of [null,"teamleiter"]){const x=ganzeSache(s,{drole:d,namen:N,jetzt:new Date("2026-12-24T08:00:00Z")});if(x)(C[(d||"ma")]||=[]).push(s+"  →  "+(x.kopf?"{"+x.kopf+"}":x))}
+console.log(L.size);for(const k in C){console.log("==",k,C[k].length);console.log(C[k].slice(0,+process.argv[2]||80).map(x=>x.slice(0,230)).join("\n"))}

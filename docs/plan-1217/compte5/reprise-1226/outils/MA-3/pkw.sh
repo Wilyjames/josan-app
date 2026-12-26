@@ -1,0 +1,1 @@
+cd __S__/${W:-wt5}; cp __S__/pk.js src/__tests__/ma3-1224/_pk.test.js; SAETZE=$1 timeout 300 npx vitest run src/__tests__/ma3-1224/_pk.test.js 2>&1 | grep -E "Error|failed"; rm -f src/__tests__/ma3-1224/_pk.test.js; cat $1.aus
