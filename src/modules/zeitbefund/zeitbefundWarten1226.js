@@ -1,0 +1,34 @@
+// Z3 · 26.12.2026 (netz:nicht_warten_1226) — « anwesend », « abwesend » und die echten Zeiten liegen auf dem Gerät, sobald gedrückt wird (lib/zuerstGelegt1226.js). Gemessen : der Sakra meldet einen
+//  Kollegen abwesend, Netz stumm, Telefon 2 s später aus : der Verlauf kam an, die Abwesenheit und die Glocke der Einsatzleitung nirgends. Nachgeholt durch DIESELBE Tür (Recht, Monat, Grund), und nur,
+//  wenn niemand inzwischen etwas Neueres gesetzt hat ; ein Nein dort geht als Glocke an die Einsatzleitung, sie entscheidet. AUS : wie bisher.
+import { tt } from "../../i18n.js";
+import { kontoHier } from "../../lib/letzterStand1225.js";
+import { ausstehendeSchreibungen, DEMO, frischGelesen, sGet } from "../../lib/storage.js";
+import { zuerstGelegt } from "../../lib/zuerstGelegt1226.js";
+import { nichtsEntschieden } from "../durchfuehrung/folgenWarten1226.js";
+import { nichtWarten } from "../antraege/statusVorlegen1226.js";
+import { eKey } from "./adapter.js";
+import { tagDeutsch } from "./zeitTag.js";
+
+export const ZEITBEFUND_WARTET = "josan:zeitbefund:warten:", ZIEL = { melden: "state:anwesen", qualifizieren: "state:anwesen", istSetzen: "state:ist" };
+const ortSchluessel = (o) => (o && o.weekTag != null && o.bi != null && o.d != null && o.pi != null ? eKey(o.weekTag, o.bi, o.d, o.pi) : "");
+async function eines(uid, e) {
+  const key = ZIEL[e.befehl], { args } = e; if (!key) return true;
+  if (ausstehendeSchreibungen().some((x) => !x.wartetAufBestaetigung && /state:(anwesen|ist|zeitbefunde)$/.test(String(x.key)))) return false;   // er kann schon in der Schlange liegen : sie zuerst
+  const alle = (await sGet(key, {})) || {}, da = alle[ortSchluessel(args.ort)], um = da && (da.ts || da.am); if (!frischGelesen(key)) return false;
+  if (um && new Date(um) > new Date(e.am)) return true;
+  const { zeitbefundRepository } = await import("./repository.js");
+  try { await zeitbefundRepository[e.befehl](args); return true; }
+  catch (x) {
+    if (nichtsEntschieden(x)) return false; const grund = String((x && x.message) || "").slice(0, 200), name = String((args.person && args.person.name) || "");
+    try { const { notificationsRepository } = await import("../notifications/repository.js"); await notificationsRepository.sende({ an: "dispo:einsatzleiter", typ: "zeitbefund_gemeldet", prioritaet: "wichtig", id: `zeitbefund-spaet:${e.id}:${e.am}`, titel: tt("Meldung ohne Netz nicht übernommen, bitte prüfen"), text: [name, args.tag ? tagDeutsch(args.tag) : "", args.status || "", grund].filter(Boolean).join(" · ") }); return true; }
+    catch (y) { console.warn("[zeitbefund] späte Meldung", y); return false; }   // auch das Nein geht nicht verloren
+  }
+}
+const L = zuerstGelegt({ vorn: ZEITBEFUND_WARTET, eines });
+export const zeitbefundeHier = L.hier, zeitbefundeNachholen = L.nachholen;
+/** `tun` : die Tür selbst (App.jsx). Ein neuerer Druck auf dieselbe Person und Schicht ersetzt den älteren. */
+export function zeitbefundZuerstLegen(befehl, args, tun) {
+  const uid = !DEMO && args && nichtWarten() ? kontoHier() : null, ort = uid && ortSchluessel(args.ort); if (!ort) return tun();
+  return L.legen(uid, { id: `${ZIEL[befehl]}|${ort}`, am: new Date().toISOString(), befehl, args }, () => tun());
+}
