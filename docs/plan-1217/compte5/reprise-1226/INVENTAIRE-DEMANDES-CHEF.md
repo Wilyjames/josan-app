@@ -33,14 +33,14 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 | 🟡 | Smart et Wily intégrés à fond dans le Zwilling, les deux concepts à 100 % | 14, 20 à 27, 31, 32, 105, 106, 109, 112 à 119, 152 | en ligne ; points ouverts : `CONCEPTS-100-1225.md` |
 | ✅ | « Bester Plan » proposé avant « Plan senden » | 22 | en ligne, aussi pour les semaines à venir |
 | 🟡 | Une proposition se voit comme « Vorschlag » | 200 | fait dans l'app ; dans la ville avec LOTS-VILLE |
-| 🟡 | « Nicht gelesen » : lire vraiment les données, pas effacer le mot | 23, 38 | lectures réparées en ligne ; `fehler:lese_tuer_1226` (dire une lecture ratée) attend le 67 |
+| 🟡 | « Nicht gelesen » : lire vraiment les données, pas effacer le mot | 23, 38 | lectures réparées en ligne ; `fehler:lese_tuer_1226` (dire une lecture ratée) allumée en production avec le 67 (26.12. 16:30) ; reste à revoir écran par écran |
 | ✅ | Maquette de Smart et Wily, puis dans l'app | 49, 76, 107 | construite et en ligne |
 
 ## Wily
 | | Demande | Messages | État et ce qui manque |
 |---|---|---|---|
 | ❌ | Entraîner Wily jusqu'à 95 %, comprendre tout le vocabulaire | 72 à 74, 157, 158, 160, 164, 166, 179, 201 | entraînement fait en continu ; dernier examen de direction 40 justes sur 80 ; lehrerE prêt, élève à fabriquer |
-| ❌ | Moteur de Wily optimisé | 203 | lecteur d'abord, vitesse, une seule voie : prévus pour le 67 |
+| 🟡 | Moteur de Wily optimisé | 203 | premier pas en ligne avec le 67 (phrases manquées 693 → 510, cartes fausses 117 → 35 au banc) ; lecteur d'abord, vitesse, une seule voie : 69 et suivant |
 | 🟡 | Wily fait tous les Aufträge et répond à toutes les questions | 14, 23, 73, 122, 149, 150 | beaucoup en ligne ; manques : `FEHLT-1225.md` |
 | ✅ | Nouveau lecteur entraîné allumé | 189 | `josan:wily_trainiert_1225` allumée |
 | ✅ | Marcher aussi sans IA | 100, 157 | en ligne, sur l'appareil |
@@ -95,7 +95,7 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 | ✅ | Ses deux refus : cloches lues, données personnelles | 196 | restent éteintes |
 | ✅ | Retirer `ln:box_datei_zuerst_1223` | 10 | retirée |
 | ✅ | Trains 42, 47, 50, 52, 57 et 58 en production | 85, 126, 137, 146, 184, 185 | tous en ligne ; aujourd'hui le 66 |
-| 🟡 | Aucun lot oublié | 11, 29, 114, 132 | recompté le 26.12. à 12:50 ; les lots prêts attendent le 67 et la ville |
+| 🟡 | Aucun lot oublié | 11, 29, 114, 132 | recompté le 26.12. à 12:50 ; 67 en ligne ; les lots prêts sont dans le 67b, le 68 (ville) et le 69 (Wily) |
 
 ## Passation
 | | Demande | Messages | État et ce qui manque |
@@ -112,27 +112,29 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 | ❌ | Animation : événements réels | JUMEAU-1, LOTS-VILLE | avec le film |
 | ❌ | Sept dimensions | SMART-1 Assistent, FONCTIONS-1 Erfahrung (déjà dans le 67), JUMEAU-2 Kette, A6 Kompass, SMART-2 Zwilling, K7 Vorschau, Z4 Radar ; CSS-BUERO réunit | prêtes : 68 ou 69 ; le reste dès que vert |
 | ❌ | Entraîner Wily, 95 % | FONCTIONS-1 entraîne ; Z0 juge ; S1 et MA-1 suites ; A1 et Z1 examens | dès que meilleur que l'élève en ligne |
-| ❌ | Moteur de Wily | S5 une seule voie ; Z0 lecteur ; Z2 vitesse ; S2 vérité | 67 |
+| ❌ | Moteur de Wily | S5 une seule voie ; Z0 lecteur ; Z2 vitesse ; S2 vérité | 67 en ligne ; suite 69 |
 | 🟡 | Neuf moteurs précis et calibrés | LOTS-VILLE ; SMART-3 contrôle | 68 |
 | 🟡 | Un bouton pour chaque problème | SMART-3 | dès que vert |
 | 🟡 | Ville moins encombrée | JUMEAU-1 (partie D) | 69 |
 | 🟡 | Fautes du Zwilling | LOTS-VILLE dd00a3f7001 | 68 |
 | 🟡 | Smart et Wily dans le Zwilling, concepts à 100 % | SMART-1 (`CONCEPTS-100-1225.md`) | dès que vert |
 | 🟡 | « Vorschlag » visible dans la ville | LOTS-VILLE | 68 |
-| 🟡 | « Nicht gelesen » : lire vraiment | K7 (`fehler:lese_tuer_1226`) ; SMART-2 | 67 |
-| 🟡 | Wily : tous les Aufträge, toutes les questions | A1 (`FEHLT-1225.md`, lot 1 : 8c75149d723, passage large pas encore fait) ; A4 ses modules | 67, puis dès que vert |
-| 🟡 | Micro, conversation fluide | FONCTIONS-2, vrai serveur au TEST | 67 |
+| 🟡 | « Nicht gelesen » : lire vraiment | K7 (`fehler:lese_tuer_1226`) ; SMART-2 | 67 en ligne, clé allumée |
+| 🟡 | Wily : tous les Aufträge, toutes les questions | A1 (`FEHLT-1225.md`, lot 1 : 8c75149d723, passage large pas encore fait) ; A4 ses modules | 67 en ligne ; suite 69, puis dès que vert |
+| 🟡 | Micro, conversation fluide | FONCTIONS-2, vrai serveur au TEST | `wily-hoeren` en production ; suite après le 69 |
 | 🟡 | CSS premium partout | CSS-BUERO | écran par écran |
 | 🟡 | Audit du serveur | Z1 ; K7 et COORD nettoyage 23:30 | ce soir |
 | 🟡 | Réseau faible | A5 ; Z3 réseau coupé | dès que vert |
-| 🟡 | Clés allumées (9 restantes) | COORD, avec le lot de chacune | 67 à 69 |
-| 🟡 | Aucun lot oublié | LOTS-RESTES, recompte après chaque train | 67 |
+| 🟡 | Clés allumées (9 restantes) | COORD, avec le lot de chacune | 67b à 69 |
+| 🟡 | Aucun lot oublié | LOTS-RESTES, recompte après chaque train | recompte du 67 à faire |
 | ❌ | Team, Wily, Smart et Zwilling unifiés (26.12. 15:06) | SMART-3 mène ; JUMEAU-2, MA-3, MA-1, Z3 : `AUFTRAG-VIER-APPS-1226.md` | après la 69 |
 | 🟡 | Wily entraîné sans arrêt (26.12. 15:06) | FONCTIONS-1 ; phrases S1, S2, MA-3 ; juge Z0 | permanent |
 | ✅ à relire | Écrans remis | A4 (`ECRANS-REVENIR-1225.md`) contre le 66 | |
 | ✅ à relire | Fonctions sans écran | MA-3 (`CODES-SANS-ECRAN-1225.md`) contre le 66 | |
 
 **66b EN PRODUCTION 26.12. 15:22** (726861db082, `index-DkbasdF8.js` servi par josan-cockpit.de, démarrage vu à 1440 et 390, 254 écrans) : accident « klemmt », rappel TÜV. **Migrations 20261226011100 et 011300 posées au TEST et en production à 15:23** (corps relus, 0 tâche en erreur sur 98) : « 5 Dokumente laufen ab » garde son nombre ; « Unbeantwortet » va à l'Einsatzleitung.
+
+**67 EN PRODUCTION 26.12. 16:29** (f36ca79085a, `index-nNG0V_xY.js` servi par josan-cockpit.de, démarrage vu à 1440 et 390 ; au TEST avant : 254 écrans, 124 878 essais verts). Fonctions en production (401 sans clé) : wily-hoeren, ks-schaetz-waechter, lohnkosten-rechnen, zwilling-ersatz, zwilling-nacht. Clé `fehler:lese_tuer_1226` allumée.
 
 67 = Wily et Lage ; 67b = accident « kleinen Unfall », Umsatz d'un client, ligne TÜV (S5 040599862e0) ; 68 = la ville ; 69 = poste de pilotage.
 
