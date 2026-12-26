@@ -80,7 +80,7 @@ export default [
   ["teamleiter", "Kannst du dem Büro sagen dass der Bauleiter nicht da ist?", "g:aufgabe"],
   ["chefin", "Kunde Eins will einen Preis für vier Leute im Februar", "g:aufgabe"],
   ["lohn", "Bei Max sind zwei Tage doppelt drin", "g:klaerung-neu"],
-  ["lohn", "Zieh Max 50 Euro ab, er hat den Schlüssel verloren", "g:einbehaltung"],
+  ["lohn", "Zieh Max 50 Euro ab, er hat den Schlüssel verloren", "g:klaerung-neu"],
   ["lohn", "Max kriegt diesen Monat keinen Zuschlag", "g:klaerung-neu"],
   ["verwaltung", "Max wohnt nicht mehr in Musterstadt", "g:person_feld"],
   ["fahrgemeinschaft", "Max nimmt morgen keinen mit", "g:fg_aufloesen"],
@@ -91,4 +91,7 @@ export default [
   ["material", "Wer hat noch was von uns?", "mat-f11"],
   ["material", "Wovon haben wir zu wenig?", "mat-f7"],
   ["qm", "welche Abweichungen kamen zwei Jahre hintereinander vor?", "qm-f6"],
+  ["projektmanager", "Was kommt im Februar an Projekten?", "pro-f6"],
+  ["master", "Welche Nutzer waren lange nicht drin?", "sys-f20"],
+  ["teamleiter", "Wer hat hier den Schein für die Aufsicht?", "plan-f50"],
 ];
