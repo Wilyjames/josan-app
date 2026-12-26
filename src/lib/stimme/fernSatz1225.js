@@ -6,7 +6,7 @@ import { kernFuer, mitZahl } from "./kernSatz1226.js";
 import { zahlGesagt } from "./ohrHaus1225.js";
 
 export const GRENZE = Object.freeze({ geraet: 0.42, nahe: 0.3, fern: 0.45, weit: 0.62, gleich: 0.15, haus: 0.2, vor: 0.05, frage: 0.36, name: 0.3 });
-const klein = (t) => String(t || "").toLowerCase().normalize("NFC").replace(/\d+/g, (z) => ` ${zahlGesagt(Number(z))} `).replace(/[^a-zäöüß ]+/g, " ").replace(/\s+/g, " ").trim();
+export const klein = (t) => String(t || "").toLowerCase().normalize("NFC").replace(/\d+/g, (z) => ` ${zahlGesagt(Number(z))} `).replace(/[^a-zäöüß ]+/g, " ").replace(/\s+/g, " ").trim();
 const klang = (w) => w.map(klangVon).join("").replace(/x|C/g, "S");
 const weit = (a, b, grenze = 1) => { const n = Math.max(a.length, b.length, 1); return klangWeit(a, b, grenze * n) / n; };
 /** Diese Worte ändern etwas : ein solcher Satz wird nie nur nach dem Klang eingesetzt, er wird gefragt. */

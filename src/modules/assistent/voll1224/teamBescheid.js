@@ -6,7 +6,7 @@
 //  ou l'adresse de la Baustelle telle que le plan la porte. Rien n'est deviné : sans Baustelle, sans équipe ou sans adresse,
 //  la carte le dit et rien ne part. Un message par personne, par la porte « sende », après le « Ja ».
 // ============================================================
-import { txt, klein, sdVon, TAGWORT, tagLesen, nachrichten, orteImSatz } from "../handelnBueroHilfe.js";
+import { ausserIm } from "./ausser1226.js"; import { txt, klein, maVon, sdVon, TAGWORT, tagLesen, nachrichten, orteImSatz } from "../handelnBueroHilfe.js";
 import { teamAmTag } from "../handelnEmpfaenger.js";
 import { isoDay, dayDate, berlinTag, anzeigeTag } from "../../../lib/dates.js";
 
@@ -31,7 +31,8 @@ async function teamLesen(o) {
   if (!iso) iso = weeks.flatMap((w) => (w && w.monday ? tageVon(w) : [])).filter((t) => t >= heute).sort().find((t) => (teamAmTag(o.welt, ort, t) || []).length) || null;
   const zeilen = [["Baustelle", ort], ...(iso ? [["Einsatztag", anzeigeTag(iso)]] : [])];
   if (!iso) return { halt: `Ab heute steht für ${ort} niemand im Plan.`, zeilen };
-  const team = teamAmTag(o.welt, ort, iso); if (!team) return { halt: `Für den ${anzeigeTag(iso)} ist im Plan keine Woche geladen. Es wird nichts gesendet.`, zeilen }; if (!team.length) return { halt: `Am ${anzeigeTag(iso)} ist in ${ort} niemand eingeplant.`, zeilen };
+  const a = ausserIm(s, maVon(o.welt)); if (a && a.mehrdeutig.length) return { halt: `Mehrere Personen heißen so: ${a.mehrdeutig.join(", ")}. Wen soll ich auslassen? Nenn bitte den ganzen Namen.`, zeilen };   // S1 26.12 : « Sag allen außer Hanno in Hanau Bescheid: … »
+  const ganz = teamAmTag(o.welt, ort, iso), team = a && ganz ? ganz.filter((p) => !a.namen.some((n) => klein(n) === klein(p.name))) : ganz; if (a) zeilen.push(["Nicht dabei", a.namen.join(", ")]); if (a && ganz && ganz.length && !team.length) return { halt: "Dann bleibt niemand übrig.", zeilen }; if (!team) return { halt: `Für den ${anzeigeTag(iso)} ist im Plan keine Woche geladen. Es wird nichts gesendet.`, zeilen }; if (!team.length) return { halt: `Am ${anzeigeTag(iso)} ist in ${ort} niemand eingeplant.`, zeilen };
   let text = eigen;
   if (!text && ADRESSE.test(kopf)) {
     const w = weeks.find((x) => x && x.monday && tageVon(x).includes(iso)), d = w ? tageVon(w).indexOf(iso) : -1, b = w ? (w.blocks || []).find((x) => x && klein((x.titles || [])[d]) === klein(ort)) : null;

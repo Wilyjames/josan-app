@@ -1,6 +1,8 @@
 // Z0 26.12.2026 (défauts vus en production, ordre de COORD) : ① « nächste Woche Freitag », dit un jeudi, préparait un congé pour le lendemain ; ② « Zu „Nachtdienst“ finde ich in der App nichts » avant une réponse juste. Noms inventés.
 import { describe, it, expect, beforeAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { lies, laden, firmaSetzen, KARTE } from "./_lies1225.js";
 import { tagDerWoche, kommenderTag } from "../../modules/assistent/voll1224/tagDerWoche1226.js"; import { fremdesWort } from "../../modules/assistent/voll1224/fremdWort1225.js"; import { schriftdeutsch } from "../../modules/assistent/voll1224/klartextWorte.js";
+import { fragenTuerLaden } from "../../lib/assistent/wissen/fragen/tuer.js";
+await fragenTuerLaden();   // A5 26.12 : der Wortschatz kommt mit dem Katalog, wie in der App kurz nach dem Feld
 const K = { ...KARTE, "josan:wissen_voll_1213": "an" }; beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); }, 60000);
 const WT = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], de = (d) => d.toISOString().slice(0, 10).split("-").reverse().join(".");
 describe("der Tag der genannten Woche", () => {

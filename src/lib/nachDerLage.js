@@ -40,8 +40,17 @@ let wily = false; export const wilyKommt = () => { wily = true; };
 export const wilyWartet = () => wily && !offen;
 /** Hintergrund, der seine eigene Reihe hat und lange laufen darf : `await wilySteht()`, dann weiter ; niemand in der Reihe hier wartet auf ihn. */
 export const wilySteht = () => (wilyWartet() ? ladenNachDerLage(() => null) : Promise.resolve());
+/** Dasselbe für Hintergrund, der schon VOR der App fragt (Anmeldung, 12 s nach dem Laden) : da weiß noch niemand, ob Wily die erste Seite ist, und wilySteht hieß sofort los. `buero` : kein Mitarbeiter-Konto.
+ *  Danach hinten an die Reihe : was schon wartet (die Schirme des Büros), kommt vorher. */
+export const ersteSeiteSteht = (buero = true) => (buero && lageKommt() ? ladenNachDerLage(() => null).then(() => ladenNachDerLage(() => null)) : Promise.resolve());
 /** Was die Lage selbst braucht (die berechneten Fälle), « Start » von Wily aber erst, wenn er steht : dann als Erstes. Sonst sofort. */
 export const ladenNachWily = (laden) => (wilyWartet() ? ladenNachDerLage(laden, { zuerst: true }) : laden());
+/** Für ein Stück IN Wilys Seite, das seine erste Antwort nicht braucht, aber die Schirme des Büros mitzieht : wahr, sobald Wily antworten kann ; ist er nicht die erste Seite, sofort. */
+export function useNachWily() {
+  const [da, setDa] = useState(() => !wilyWartet());
+  useEffect(() => { if (da) return undefined; let lebt = true; wilySteht().then(() => { if (lebt) setDa(true); }); return () => { lebt = false; }; }, [da]);
+  return da;
+}
 /** Für einen Schirm : wahr, sobald die Lage steht. `laden` : der Code, der vorher geholt wird (so kommt ein Stück nach dem anderen). */
 export function useNachDerLage(laden = null, an = true, zuerst = false) {
   const [da, setDa] = useState(() => !an || offen);

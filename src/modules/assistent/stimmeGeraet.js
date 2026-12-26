@@ -42,10 +42,10 @@ import { BERICHT_FACH, BERICHT_ORT, BERICHT_PERSON, BERICHT_SAETZE } from "../..
 import { CHAT_SAETZE } from "../../lib/stimme/chatSprache.js"; import { derb } from "../../lib/stimme/gross.js"; import { rumaenischListe } from "../../lib/stimme/rumaenisch.js";
 import { zahlenSchreiben } from "../../lib/stimme/zahlenSprachen.js";
 import { ideen, maStimme } from "../../lib/assistent/maStimme1224.js";
-import { HIER_ZUERST_MS, OHR_ALLEIN_MS, OHR_MAX_S, fernBereit, fernRichten, ohrBereit, ohrGeraten, ohrHoeren, pausenHoerer, laermHoerer, gleicherText, LAERM_S, PROBE, RUHE_S } from "./ohrServer.js";
+import { HIER_ZUERST_MS, OHR_ALLEIN_MS, OHR_MAX_S, fernBereit, fernRichten, ohrBereit, ohrServerAn, ohrGeraten, ohrHoeren, pausenHoerer, laermHoerer, gleicherText, LAERM_S, PROBE, RUHE_S } from "./ohrServer.js";
 import { kernFuer, kernSchreiben } from "../../lib/stimme/kernSatz1226.js";
 import { hausSatz, nameErgaenzen, nameGanz } from "../../lib/stimme/hausSatz.js";
-import * as FLUSS from "../../lib/stimme/gespraech1225.js"; import { bereitAn } from "../../lib/stimme/bereit1225.js"; import { geraetVerfuegbar } from "../../lib/stimme/erlaubnis1225.js"; export { geraetVerfuegbar };
+import * as FLUSS from "../../lib/stimme/gespraech1225.js"; import { bereitAn } from "../../lib/stimme/bereit1225.js"; import { geraetVerfuegbar, tonVerfuegbar } from "../../lib/stimme/erlaubnis1225.js"; export { geraetVerfuegbar };
 
 export const GERAET_SCHALTER = "josan:stimme_geraet_1224";
 /** Sprachen, für die ein Modell auf dem Gerät liegt (lib/stimme/geraet-liste.js). */
@@ -84,8 +84,10 @@ export function dikatVerfuegbarWahl(w = fenster()) {
   const browser = dikatVerfuegbar(w);
   if (browser === true || !geraetAn()) return browser;
   const g = geraetVerfuegbar(w);
-  return g === null ? browser : g;
+  return g === null ? browser : g || nurServerOhr(w);
 }
+/** Dieses Gerät trägt den Motor nicht (iPhone vor iOS 16.4), aber es kann aufnehmen, und der Server hört Deutsch : dann hört der Server allein. */
+export const nurServerOhr = (w = fenster()) => !!w && geraetAn() && geraetVerfuegbar(w) !== true && ohrServerAn() && tonVerfuegbar(w);
 
 // ─── Der gehörte Text, für Josan lesbar ─────────────────────────────────────
 //  Vosk schreibt klein, ohne Satzzeichen, Zahlen in Wörtern : « von sechs bis
@@ -274,7 +276,7 @@ const mikroGrund = (e) => {
 export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnde, onZustand, w = fenster(), geraet: motor = null, zweit = ZWEIT, namen = null, fern = ohrHoeren, frei = false, darf = false } = {}) {
   const fremd = sprache !== "de", geraet = motor || (fremd ? GERAET.geraetFuer(sprache) : GERAET), nurListe = sprache === "ro", schreiben = (x) => (fremd ? textDerSprache(nurListe && haus ? haus.zurueck(x) : x, sprache) : textAufbereiten(x)), nachAn = () => fremd || hausAn();   // eine andere Sprache hört immer zweimal
   const nichts = { stop: () => {}, verwerfen: () => {} };
-  if (geraetVerfuegbar(w) !== true || !hoertSprache(sprache) || !geraet) { if (onEnde) onEnde("nicht_verfuegbar"); return nichts; }
+  if ((geraetVerfuegbar(w) !== true && (fremd || frei || !nurServerOhr(w))) || !hoertSprache(sprache) || !geraet) { if (onEnde) onEnde("nicht_verfuegbar"); return nichts; }
   if (!darf && dikatErlaubt(speicher) !== true) { if (onEnde) onEnde("nicht_erlaubt"); return nichts; }
 
   let fertig = false, gestoppt = false, verworfen = false, gesagt = false; const runde = frei ? null : FLUSS.beginnen(), leiseMs = runde && runde.folge ? FLUSS.FOLGE_MS : STILLE_MS; let behaelt = false, textUm = 0; const pauseFluss = runde ? pausenHoerer({ stilleS: FLUSS.ENDE_S }) : null; if (runde && !motor && !(w.navigator && w.navigator.deviceMemory < 6)) w.setTimeout(() => vorlesenVorbereiten("de", w), 300);   // Wilys Stimme wacht auf, während die Person spricht (nicht auf einem Gerät, das nicht beides tragen kann)
@@ -501,7 +503,7 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
 }
 
 /** Hört hier der Motor auf dem Gerät zu ? (Schalter, Browser, Sprache) — auch für den Satz der Erlaubnis. */
-export const aufGeraet = (sprache = "de", w = fenster()) => geraetAn() && geraetVerfuegbar(w) === true && hoertSprache(sprache || "de");
+export const aufGeraet = (sprache = "de", w = fenster()) => geraetAn() && (geraetVerfuegbar(w) === true || ((sprache || "de") === "de" && nurServerOhr(w))) && hoertSprache(sprache || "de");
 
 /** Die Wahl des Motors. Schalter AUS, andere Sprache oder Browser ohne Worker : `diktieren` von stimme.js,
  *  unverändert. Sonst der Motor auf dem Gerät ; lässt er sich nicht laden, übernimmt der Browser-Motor,

@@ -8,8 +8,6 @@ const R = (s) => new RegExp(s.replace(/ /gu, "\\s+"), "iu");
 const gross = (s) => { const t = txt(s); return t ? t[0].toUpperCase() + t.slice(1) : t; };
 const ohnePunkt = (s) => txt(s).replace(/[\s.!]+$/u, "");
 /** Das Büro fordert Material : die Aufgabe geht an die Materialwirtschaft (das Formular des Antrags lebt in der App der Mitarbeiter). */
-const MATERIAL = (was, ort = "") => `Weise der Materialwirtschaft eine Aufgabe zu: ${gross(was)} ${ort ? `für ${ort} ` : ""}bereitstellen, bis heute`;
-const ortWort = (s) => (/(?:^|\s)in\s+(\p{Lu}\p{L}{3,})/u.exec(s) || [])[1] || "";
 const FUNKTION = { bup: "BÜP", "büp": "BÜP", sas: "SAS", sa: "SA", si: "SI", sipo: "SiPo", hiba: "HiBa" };
 const ABT = [[/^fuhrpa/iu, "den Fuhrpark"], [/^(?:material|lager|einkauf)/iu, "das Material"], [/^verwaltung/iu, "die Verwaltung"], [/^lohn/iu, "die Lohnbuchhaltung"], [/^qm/iu, "das QM"], [/^einsatzleitung/iu, "die Einsatzleitung"]];
 const abt = (w) => (ABT.find(([re]) => re.test(w)) || [])[1];
@@ -53,10 +51,6 @@ const BUERO = [
   (s) => { const m = R(`^(.{4,60}?) ziehen wir vor,? .*?(${TAG}) fällig`).exec(s); return m ? `Verschieb die Aufgabe ${m[1]} auf ${m[2]}` : null; },
   (s) => { const m = R("schwarz auf weiß").test(s) && /liefer/iu.test(s) && /(Kunde\s+\p{L}+)/u.exec(s); return m || (R("schwarz auf weiß").test(s) && R("was wir .*liefern").test(s)) ? `Druck den Lieferschein${m ? ` für ${m[1]}` : ""}` : null; },
   // Material für die Baustelle
-  (s) => { const m = R("^wir brauchen (?:dringend |unbedingt )?(.{3,40}?),? (?:bitte )?frag (?:die|das|den|sie) an[.!]*$").exec(s); return m && !/leute|personal|mann|kräfte|helfer|sipo|büp/iu.test(m[1]) ? MATERIAL(m[1]) : null; },
-  (s, w) => { const m = !w.O && w.d !== "material" && R("^(?:bitte )?forder\\p{L}* (?:bitte )?((?:\\d{1,4}|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|zwanzig|fünfzig|hundert) \\p{L}{4,}(?: \\p{L}+)?) an[.!]*$").exec(s); return m && !/leute|personal|mann|männer|kräfte|helfer|sipo|büp|nachweis|bericht|unterlage|schein|liste/iu.test(m[1]) ? MATERIAL(m[1]) : null; },
-  (s, w) => { const m = R("^sag (?:im|dem|bitte im) lager,? .*?(?:braucht|brauchen) (?:noch )?(.{3,60})$").exec(s); return m ? MATERIAL(ohnePunkt(m[1]), w.O || ortWort(s)) : null; },
-  (s, w) => { const m = R("^uns (?:fehlen|fehlt) (?:hier )?(?:(?:in|am|im|auf) (?:der |dem )?\\p{L}+ )?(.{3,40}?),? (?:bitte )?frag (?:die|das|den|sie|welche) an[.!]*$").exec(s); return m && !/leute|personal|mann|kräfte|helfer|sipo|büp/iu.test(m[1]) ? MATERIAL(m[1], w.O || ortWort(s)) : null; },
   // mehr Leute
   (s) => { const m = R(`^frag (?:bitte )?(?:für |am )?(${TAG}) (?:zusätzliche|mehr|noch) (?:leute|personal|kräfte) an`).exec(s); return m ? `Mehr Personal anfragen, ${m[1]}` : null; },
   // raus aus dem Plan

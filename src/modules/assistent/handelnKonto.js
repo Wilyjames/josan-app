@@ -239,6 +239,8 @@ export const istEntwurfZeile = (a) => !!a && txt(a.stand) === "offen" && !a.gest
 export const istLaufZeile = (a) => !!a && txt(a.stand) === "offen" && !!a.geste && txt(a.geste.art) === "auftrag";
 
 // ---- ⑤ « Mach das rückgängig », et la seconde message (§15 réponse 10) ------
+/** « Mach das rückgängig », während Wily den Auftrag noch ausführt (S1 26.12). */
+export const LAEUFT_NOCH = "Der Auftrag läuft noch. Sag es gleich noch einmal, dann nehme ich ihn zurück.";
 export const NICHTS_ZURUECK = Object.freeze({ code: "nichts_zurueck", text: "In diesem Gespräch gibt es nichts, was Wily zurücknehmen kann." });
 const ZURUECK = /^(bitte\s+)?((?:(?:das\s+war\s+(?:falsch|ein\s+fehler|quatsch|verkehrt|nicht\s+richtig)|falsch|halt|nee?|nein|ups|doch\s+nicht)[,.!\s]+)?(?:(?:mach|mache|nimm|hol)\s+(?:das|es|(?:die|den)\s+letzten?\s+(?:karte|änderung|eintrag))\s+(?:bitte\s+|wieder\s+)*(?:rückgängig|zurück|weg))|(mach|mache|nimm)\s+(das|es|den\s+letzten\s+(auftrag|schritt|vorschlag))\s+(bitte\s+)?(wieder\s+)?(rückgängig|rueckgaengig|zurück|zurueck)(\s+bitte)?|rückgängig(\s+machen)?|annule(\s+(ça|cela))?|cofnij(\s+to)?|anulează(\s+asta)?|geri\s+al|undo(\s+(that|this|it))?)\s*[.!]*$/iu;
 export const willZurueck = (satz) => ZURUECK.test(txt(satz));

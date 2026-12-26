@@ -16,6 +16,7 @@ import { personSchluessel } from "../v2/personal/lesen/planLesen.js";
 import { tagSegment } from "../v2/kern/index.js";
 import { funktionsCode } from "../../lib/funktionen.js";
 import { slug } from "../../lib/format.js";
+import { qualisGelesen } from "../../lib/qualisStand.js";
 
 export const ZIEL_NACHWEISE_SCHALTER = "zwilling:ziel_nachweise_1226";
 export const zielNachweiseAn = (an = schalterAn) => { try { return an(ZIEL_NACHWEISE_SCHALTER) === true; } catch { return false; } };
@@ -24,17 +25,19 @@ export const mittagAm = (iso) => { const [y, m, d] = iso.split("-").map(Number);
 export const medizinSchluessel = (maId, iso, f) => `${maId}|${iso}|${funktionsCode(f) || f}`;
 
 const tagIso = (v) => String(v || "").slice(0, 10), titel = (q) => String(q.name || "").trim().toLowerCase();
-/** Un papier de cette personne est-il échu ce jour-là, sans exemplaire plus récent ? Dossier (par type) et registre (par titre, comme `expiredCerts` du Wochenplan). PUR. */
+/** Un papier de cette personne est-il échu ce jour-là, sans exemplaire plus récent ? Dossier (par type) et registre (par titre, comme `expiredCerts` du Wochenplan).
+ *  Registre pas lu (`null`) : seul le dossier répond, et le plan le dit à côté (`register` de mitNachweisen) — pas lu n'est pas vide. PUR. */
 export function abgelaufenAm(ma, eigene, typIds, qualis, iso) {
   const zu = (l, art, ende) => { const da = new Set(l.filter((x) => !ende(x) || ende(x) >= iso).map(art)); return l.some((x) => ende(x) && ende(x) < iso && !da.has(art(x))); };
   if (zu(eigene.filter((d) => typIds.has(d.typId)), (d) => d.typId, (d) => tagIso(d.ablaufAm))) return true;
+  if (!qualis) return false;   // Register nicht gelesen : kein Hinweis « abgelaufen » daraus, das Dossier oben gilt
   const id = String(ma.id || ""), name = slug(ma.name);
-  return zu((qualis || []).filter((q) => q && ((id && q.maId === id) || (name && q.maId === name))), titel, (q) => tagIso(q.ablauf));
+  return qualisGelesen(qualis) && zu(qualis.filter((q) => q && ((id && q.maId === id) || (name && q.maId === name))), titel, (q) => tagIso(q.ablauf));
 }
 
 /**
  * Les personnes du but, chacune fermée (`gesperrt`) les jours et pour les fonctions où l'app la dit fermée. PUR.
- * @returns {{ personen, zu: number, gelesen: boolean, erinnern: Map }} `zu` : combien de personnes sont fermées au moins un jour demandé ; `erinnern` : id → les jours où un papier est échu.
+ * @returns {{ personen, zu: number, gelesen: boolean, register: boolean, erinnern: Map }} `zu` : combien de personnes sont fermées au moins un jour demandé ; `erinnern` : id → les jours où un papier est échu ; `register` : state:qualis est lu.
  */
 export function mitNachweisen(personen, stand, { funktionen, tage, medizin = null, richter = RICHTER_OHNE_LOHN } = {}) {
   const docs = L(stand.maDokumente), typen = L(stand.dokumentTypen), gelesen = !!(docs && typen), server = serverSperreAn(), offen = hfAbdeckungAn(), med = new Set(medizin || []);
@@ -57,17 +60,19 @@ export function mitNachweisen(personen, stand, { funktionen, tage, medizin = nul
     if (!Object.keys(weg).length) return r;
     if (zuHier) zu += 1; return { ...r, eigenschaften: { ...r.eigenschaften, funktionen: { ...fk, ...weg } } };
   });
-  return { personen: neu, zu, gelesen, erinnern };
+  return { personen: neu, zu, gelesen, register: qualisGelesen(qualis), erinnern };
 }
 
 /** Ce que la page et Wily en disent, une phrase. */
-export function nachweisSatz({ zu, gelesen }, ungeprueft = []) {
+export function nachweisSatz({ zu, gelesen, register = true }, ungeprueft = []) {
   if (!gelesen) return "Ohne Nachweise gerechnet: die Unterlagen der Mitarbeiter sind hier nicht gelesen.";
+  const liste = register ? "" : " Die Liste der Nachweise ist nicht gelesen: abgelaufene daraus fehlen hier.";
   const a = zu ? `Nachweise geprüft: ${zu === 1 ? "Eine Person ist" : `${zu} Personen sind`} wegen einer eingeschalteten Sperre an mindestens einem Tag nicht eingeplant.` : "Nachweise geprüft: keine eingeschaltete Sperre nimmt jemanden heraus.";
-  return ungeprueft && ungeprueft.length ? `${a} Medizinische Nachweise sind nicht geprüft.` : a;
+  return `${a}${liste}${ungeprueft && ungeprueft.length ? " Medizinische Nachweise sind nicht geprüft." : ""}`;
 }
-/** Par plan : combien de ses personnes ont un papier échu un jour où elles travaillent. Aucune : rien n'est ajouté au plan. */
-export function abgelaufenIm(tage) {
+/** Par plan : combien de ses personnes ont un papier échu un jour où elles travaillent. Aucune : rien n'est ajouté au plan. Dossier ou registre pas lu : le plan le dit, il ne se tait pas. */
+export function abgelaufenIm(tage, { gelesen = true, register = true } = {}) {
   const n = new Set(tage.flatMap((t) => (t.besetzt ? t.personen.filter((p) => p.abgelaufen).map((p) => p.id) : []))).size;
-  return n ? { nachweisAbgelaufen: { personen: n, text: `${n} ${n === 1 ? "Person" : "Personen"} mit abgelaufenem Nachweis, keine Sperre` } } : {};
+  const alt = n ? { nachweisAbgelaufen: { personen: n, text: `${n} ${n === 1 ? "Person" : "Personen"} mit abgelaufenem Nachweis, keine Sperre` } } : {}, offen = gelesen && register ? {} : { nachweisUngelesen: { text: "Nachweise nicht gelesen" } };
+  return { ...alt, ...offen };
 }

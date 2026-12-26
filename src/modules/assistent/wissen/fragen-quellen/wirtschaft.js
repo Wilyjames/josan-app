@@ -25,15 +25,15 @@ export const QUELLEN = {
   /** Z2 24.12 : Umsatz, Kosten und Gewinn der Wochen oder Monate, die der Satz nennt (wi-f34), gerechnet wie der Schirm « Rentabilität je Baustelle ». */
   async statistikZeit(ctx, f) {
     const s = await geldSicht(ctx && ctx.drole); if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
-    const [{ geldZeit, zeitenVon }, { zeitraeumeLesen }, { siehtLohnJePerson }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/geldZeit1224.js"), import("../../../statistik/zeitraumLesen1224.js"), import("../../../../lib/roles.js")]), g = geldZeit(f);
-    const zeiten = await zeitraeumeLesen({ zeiten: zeitenVon(g), jePerson: siehtLohnJePerson(ctx && ctx.drole) }); return mitMiete(ctx && ctx.drole, zeiten ? { zeiten } : null);
+    const [{ geldZeit, zeitenVon }, { zeitraeumeHinten }, { siehtLohnJePerson }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/geldZeit1224.js"), import("../../../planspielFassung/josan/lesungHinten.js"), import("../../../../lib/roles.js")]), g = geldZeit(f);
+    const zeiten = await zeitraeumeHinten(ctx && ctx.drole, { zeiten: zeitenVon(g), jePerson: siehtLohnJePerson(ctx && ctx.drole) }); return mitMiete(ctx && ctx.drole, zeiten ? { zeiten } : null);
   },
   /** Z2 24.12 : was der Satz an Zahlen der Statistik braucht (wi-f35) ; Geld mit dem Recht der Beträge, Stunden mit « Monat & Statistik ». */
   async statistikZahlen(ctx, f) {
     const drole = ctx && ctx.drole, [{ statFrage, statZeiten, brauchtGeld, brauchtStunden }, { siehtLohnJePerson, ansichtenVon }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/statFrage1224.js"), import("../../../../lib/roles.js")]), spec = f.stat || statFrage(f); if (!spec) return { unklar: true };   // nicht verstanden ist kein stummer Server : der Leser fragt dann nach (Z2, 26.12.2026)
     const heute = f.zeit.heute, zeiten = statZeiten(spec, heute), menue = ansichtenVon(drole) || [], geldJa = brauchtGeld(spec), stdJa = brauchtStunden(spec), s = geldJa ? await geldSicht(drole) : { darf: true };
     if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" }; if (stdJa && !menue.includes("monat")) return { verborgen: true, hinweis: "" };
-    const [geld, stunden] = await Promise.all([geldJa ? import("../../../statistik/zeitraumLesen1224.js").then((m) => m.zeitraeumeLesen({ zeiten, jePerson: siehtLohnJePerson(drole), positionen: spec.je === "art" })) : {}, stdJa ? import("../../../statistik/stundenZeit1224.js").then((m) => m.stundenLesen({ zeiten, heute })) : {}]);
+    const [geld, stunden] = await Promise.all([geldJa ? import("../../../planspielFassung/josan/lesungHinten.js").then((m) => m.zeitraeumeHinten(drole, { zeiten, jePerson: siehtLohnJePerson(drole), positionen: spec.je === "art" })) : {}, stdJa ? import("../../../statistik/stundenZeit1224.js").then((m) => m.stundenLesen({ zeiten, heute })) : {}]);
     return geldJa ? mitMiete(drole, geld && stunden ? { geld, stunden } : null) : geld && stunden ? { geld, stunden } : null;
   },
   /** Z2 25.12 : Krankenstand, Unfälle, Kosten je Fahrzeug, Zahlungsdauer oder Schichtliste (wi-f36) ; die Rechte prüft die Tür der Statistik. */

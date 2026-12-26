@@ -19,11 +19,11 @@ import { abwesenheitTor } from "./repository.js";
 
 /** Rend `{ angelegt, antrag, grund, benachrichtigt? }` — `angelegt: false` quand une absence
  *  couvre déjà ce jour (ou que le jour n'est pas une date). */
-export async function krankAusDurchfuehrung({ name, maId = null, tag, akteur = null, baustelle = "" } = {}) {
+export async function krankAusDurchfuehrung({ name, maId = null, tag, akteur = null, baustelle = "", id = null } = {}) {
   const t = String(tag || "").slice(0, 10);
   const wer = clean(name);
   if (!wer || !/^\d{4}-\d{2}-\d{2}$/.test(t)) return { angelegt: false, grund: "ohne Datum" };
-  const neu = { id: "krank-df-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+  const neu = { id: id || "krank-df-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     typ: "krank", name: wer, maId: maId || null, von: t, bis: t, status: "eingereicht",
     quelle: "durchfuehrung", erstellt: new Date().toISOString(),
     detail: "Durchführung: Krank gemeldet — zu klären" + (clean(baustelle) ? ` (${clean(baustelle)})` : "")
@@ -35,7 +35,7 @@ export async function krankAusDurchfuehrung({ name, maId = null, tag, akteur = n
   try { tor = await abwesenheitTor.erfassen({ neu, schreibe: "direkt", akteur }); }
   catch (e) { console.warn("[abwesenheit] Krank aus Durchführung", e); }
   if (tor && !tor.ok && tor.konflikt) return { angelegt: false, grund: "schon erfasst" };
-  const angelegt = !!(tor && tor.ok && !tor.doppelt);
+  const angelegt = !!(tor && tor.ok && (!tor.doppelt || id));   // Z3 26.12 : avec un `id` donné, « doppelt » = la même, reprise après un tunnel : elle est là
   const benachrichtigt = await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "krank_aus_durchfuehrung",
     prioritaet: "wichtig", id: "krank-aus-durchfuehrung:" + (angelegt ? neu.id : `${wer}:${t}`),
     titel: "Krank gemeldet (Durchführung) — Krankmeldung klären",

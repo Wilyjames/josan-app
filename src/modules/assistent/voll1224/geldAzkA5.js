@@ -2,7 +2,7 @@
 // « Zahl Max Muster die Überstunden aus », « Trag die Überstunden von Max Muster vor », « Gleiche das Minus von Max Muster aus dem Konto aus ».
 // Dieselbe Tür wie der Bildschirm (azkEinstellungenRepository.entscheiden), dieselben Zeilen (lohnKetteLesen → D.azk) ; nichts geht ohne « Ja ».
 import { txt, nein, stand } from "../handelnBueroHilfe.js";
-import { eine, monatText, wer } from "./geldHilfe.js";
+import { jeder } from "./alleJe1226.js"; import { eine, monatText, wer } from "./geldHilfe.js";
 import { monatDesSatzes, lesenMonat } from "./geldMonat.js";
 
 export const AZK_TUER = Object.freeze({ ENTSCHEID: "azkMonatsentscheid" });
@@ -58,12 +58,15 @@ async function abbauLesen(o, will = "ausgleichen") {
     schritt: schritt(o, A, D.monat, "abbau", "ausgleichen", gilt, `Das Minus von ${A.p.name} im ${monatText(D.monat)} aus dem Konto ausgleichen`) };
 }
 
+/** « Zahl allen die Überstunden aus, außer Hanno » (S1 26.12, alleJe1226.js) : der Monat wird einmal gelesen. */
+const JE = { lesen: { lohnMonat: (o, m, d) => lesenMonat(m, d) }, je: /^(?:Aufbau|Entscheid|Unter dem Soll)/u, leer: [[/keine (?:Mehr- oder Minusstunden|Überstunden)|nicht unter dem Soll|steht nichts, aus dem/u, "Nichts zu entscheiden"], [/schon der Vorschlag|schon entschieden/u, "Ist schon so"]] };
+const aufbauJe = (wahl) => jeder((o) => aufbauLesen(o, wahl), { ...JE, keiner: "Es ist bei niemandem etwas zu ändern." }), abbauJe = (will) => jeder((o) => abbauLesen(o, will), { ...JE, keiner: "Es ist bei niemandem etwas zu ändern." });
 const NICHT_AUS = /\bnicht\s+aus\b/iu;
 export const AZK_GESTEN = Object.freeze([
-  { id: "azk-auszahlen", titel: "Überstunden auszahlen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: new RegExp(`^(?:bitte\\s+)?(?:zahl|zahle|überweis|überweise)\\b.*(?:^|[^\\p{L}])${KONTO}(?![\\p{L}]).*\\baus\\s*[.!]*$`, "iu"), passt: (s) => !NICHT_AUS.test(s), lesen: (o) => aufbauLesen(o, "auszahlen") },
-  { id: "azk-vortragen", titel: "Überstunden vortragen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: new RegExp(`^(?:bitte\\s+)?(?:(?:trag|trage|schieb|schiebe|nimm)\\b.*(?:^|[^\\p{L}])${KONTO}(?![\\p{L}]).*\\b(?:vor|mit|in\\s+den\\s+nächsten\\s+monat)\\s*[.!]*|lass\\S*\\b.*(?:^|[^\\p{L}])${KONTO}(?![\\p{L}]).*\\b(?:im|auf\\s+dem)\\s+(?:konto|arbeitszeitkonto|azk|stundenkonto)\\b.*|(?:zahl|zahle)\\b.*(?:^|[^\\p{L}])${KONTO}(?![\\p{L}]).*\\bnicht\\s+aus\\s*[.!]*)$`, "iu"), lesen: (o) => aufbauLesen(o, "vortragen") },
-  { id: "azk-ausgleichen", titel: "Minus aus dem Konto ausgleichen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:gleich|gleiche)\b.*\b(?:minus|minusstunden|fehlstunden|defizit|fehlenden\s+stunden)\b.*\baus\s*[.!]*$/iu, passt: (s) => !NICHT_AUS.test(s), lesen: (o) => abbauLesen(o) },
-  { id: "azk-minus-lassen", titel: "Minus nicht ausgleichen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:(?:gleich|gleiche)(?!\p{L}).*(?:^|[^\p{L}])(?:minus|minusstunden|fehlstunden|defizit)(?!\p{L}).*\snicht\s+aus|lass\S*\s.*(?:^|[^\p{L}])(?:minus|minusstunden|fehlstunden|defizit)(?!\p{L}).*\s(?:stehen|so|im\s+konto|auf\s+dem\s+konto))\s*[.!]*$/iu, lesen: (o) => abbauLesen(o, "vortragen") },
+  { id: "azk-auszahlen", titel: "Überstunden auszahlen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: new RegExp(`^(?:bitte\\s+)?(?:zahl|zahle|überweis|überweise)\\b.*(?:^|[^\\p{L}])${KONTO}(?![\\p{L}]).*\\baus\\s*[.!]*$`, "iu"), passt: (s) => !NICHT_AUS.test(s), lesen: aufbauJe("auszahlen") },
+  { id: "azk-vortragen", titel: "Überstunden vortragen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: new RegExp(`^(?:bitte\\s+)?(?:(?:trag|trage|schieb|schiebe|nimm)\\b.*(?:^|[^\\p{L}])${KONTO}(?![\\p{L}]).*\\b(?:vor|mit|in\\s+den\\s+nächsten\\s+monat)\\s*[.!]*|lass\\S*\\b.*(?:^|[^\\p{L}])${KONTO}(?![\\p{L}]).*\\b(?:im|auf\\s+dem)\\s+(?:konto|arbeitszeitkonto|azk|stundenkonto)\\b.*|(?:zahl|zahle)\\b.*(?:^|[^\\p{L}])${KONTO}(?![\\p{L}]).*\\bnicht\\s+aus\\s*[.!]*)$`, "iu"), lesen: aufbauJe("vortragen") },
+  { id: "azk-ausgleichen", titel: "Minus aus dem Konto ausgleichen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:gleich|gleiche)\b.*\b(?:minus|minusstunden|fehlstunden|defizit|fehlenden\s+stunden)\b.*\baus\s*[.!]*$/iu, passt: (s) => !NICHT_AUS.test(s), lesen: abbauJe() },
+  { id: "azk-minus-lassen", titel: "Minus nicht ausgleichen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:(?:gleich|gleiche)(?!\p{L}).*(?:^|[^\p{L}])(?:minus|minusstunden|fehlstunden|defizit)(?!\p{L}).*\snicht\s+aus|lass\S*\s.*(?:^|[^\p{L}])(?:minus|minusstunden|fehlstunden|defizit)(?!\p{L}).*\s(?:stehen|so|im\s+konto|auf\s+dem\s+konto))\s*[.!]*$/iu, lesen: abbauJe("vortragen") },
 ]);
 export const istAzkOrdre = (s) => AZK_GESTEN.some((g) => g.re.test(s) && (!g.passt || g.passt(s)));
 

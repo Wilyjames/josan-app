@@ -1,7 +1,7 @@
 // WILY · WAS IN DER LISTE FEHLT-1225 NOCH FEHLTE (A1, 26.12.2026) — 222 Sätze neu gespielt auf Zug 67. Clé `josan:zwilling_eins_1223`, gerufen nur von unterwegs.js, vor den anderen Lesern. PUR, schreibt nichts.
 // Zwei Arten : ein Satz, dessen Karte oder Leser es schon gibt, bekommt die Form, die sie lesen ; was die App nicht kann, wird gesagt, mit dem nächsten Schritt als Knopf. Nie eine Karte, die etwas anderes tut.
 // → null · Text (der Satz, den Karte oder Leser kennt) · { kopf, mehr, frage, chips }
-import { txt, maVon, orteIm } from "../handelnBueroHilfe.js"; import { RUECK_FORM, zerlegen } from "./materialKorr1226.js";
+import { txt, maVon, orteIm } from "../handelnBueroHilfe.js"; import { PREIS_DAZU } from "./preisDazu1226.js"; import { preisIm, funktionDer } from "./kundenPreis1226.js"; import { weiterSatz } from "./aufgabeWeiter1226.js"; import { RUECK_FORM, zerlegen } from "./materialKorr1226.js";
 
 const chip = (text, frage) => ({ text, frage }), gross = (s) => { const t = txt(s); return t ? t[0].toUpperCase() + t.slice(1) : t; }, NICHTS = "Es ist nichts geändert.";
 const aufgabe = (t) => chip("Als Aufgabe merken", `Leg mir eine Aufgabe an: ${gross(t)}`);
@@ -11,6 +11,9 @@ const G25 = /(?:^|\s)g\s?-?(?:25|fünf\s?und\s?zwanzig)(?!\d)/iu;
 const EINER = { ein: 1, eine: 1, einen: 1, eins: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, sechzehn: 16, siebzehn: 17 }, ZEHNER = { zwanzig: 20, dreißig: 30, vierzig: 40, fünfzig: 50, sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90, hundert: 100 };
 /** « vierzehn », « fünfundzwanzig », « 14 » → Zahl als Text ; sonst null. */
 export const zahlWort = (x) => { const t = txt(x).toLowerCase(); if (/^\d{1,5}$/u.test(t)) return String(Number(t)); if (EINER[t] || ZEHNER[t]) return String(EINER[t] || ZEHNER[t]); if (t.endsWith("zehn") && EINER[t.slice(0, -4)]) return String(10 + EINER[t.slice(0, -4)]); const m = /^(\p{L}+?)und(\p{L}+)$/u.exec(t); return m && EINER[m[1]] && ZEHNER[m[2]] ? String(EINER[m[1]] + ZEHNER[m[2]]) : null; };
+
+/** Ein Betrag im Satz (« achtunddreißig fuffzig ») ist ein Auftrag, keine Frage ; der Name des Kunden zählt nicht mit. */
+const betragDrin = (s, kunde) => { const i = kunde ? s.toLowerCase().indexOf(kunde.toLowerCase()) : -1, ohne = i < 0 ? s.replace(/kunden?\s+\S+/iu, " ") : `${s.slice(0, i)} ${s.slice(i + kunde.length)}`, f = funktionDer(ohne); return preisIm(ohne, f && f.code) != null; };
 
 /** Die App der Mitarbeiter. */
 function leute(s) {
@@ -28,6 +31,10 @@ function leute(s) {
 const SACHE_ZURUECK = /rückgabe\s+(?:(?:vom|von|der|des|dem|den)\s+)*(?!war\s|ist\s|rück|falsch|stimmt)\p{L}{4,}|^\p{L}{4,}:\s+rückgabe/iu;
 /** Das Büro. w : { P, O, drole, projekte } */
 const BUERO = [
+  // Preise eines Kunden : der Name muss mit (vorher blieb nur « Welche Preise hat der Kunde? » übrig)
+  (s, w) => (/(?:^|\s)(?:preise?n?|preisliste|preiskatalog|stundens[aä]tze?n?|verrechnungss[aä]tze?n?)(?!\p{L})/iu.test(s) && (/(?:^|\s)kunden?(?!\p{L})/iu.test(s) || w.kunde) && (FRAGE.test(s) || /^(?:zeig|nenn|sag)\p{L}*\s|^(?:die\s+)?(?:preis|stundens|verrechnungss)/iu.test(s)) && !/material|artikel|einkauf|sprit|diesel|liter|tank|rechnung|nachtrag|unterkunft|hotel|pension|miet|lohn|mitarbeiter|\d\s*(?:€|euro)|(?:^|\s)(?:auf|änder\p{L}*|erhöh\p{L}*|setz\p{L}*|trag)(?!\p{L})/iu.test(s) && !betragDrin(s, w.kunde) ? `⇢koo-f7 #kundenpreis ${s}` : null),
+  // eine Aufgabe weitergeben (vorher : « kann ich nicht in einem Schritt »)
+  (s) => { const w = weiterSatz(s); return w ? `⇢g:aufgabe_weiter ${w}` : null; },
   // Gerät gestohlen : der Zugang muss zu, nichts anderes (vorher : « Lösch den Vorfall »)
   (s, w) => (w.drole === "master" && (w.P || w.viele.length) && !FRAGE.test(s) && /(?:handy|telefon|smartphone|iphone|tablet)(?!\p{L})/iu.test(s) && /geklaut|gestohlen|verloren|(?:^|\s)weg(?!\p{L})|verschwunden/iu.test(s) && /(?:^|\s)(?:raus|sperr\p{L}*|abmeld\p{L}*|rauswerfen|zumachen|meld\p{L}*\s.*\sab)(?!\p{L})/iu.test(s) ? (w.P ? `⇢g:konto_sperren Sperr den Zugang von ${w.P}` : { kopf: "Wessen Zugang soll ich sperren?", mehr: [NICHTS], chips: w.viele.slice(0, 6).map((n) => chip(n, `Sperr den Zugang von ${n}`)) }) : null),
   (s) => (/^(?:bitte\s+)?(?:stell|mach|schalt)\p{L}*\s+(?:(?:mir|mal|bitte|alles|die\s+app)\s+)*(?:auf|in)\s+(?:den\s+)?(?:dunklen|dunkeln?|nacht)\s*(?:modus)?[\s.!]*$/iu.test(s) ? "Dunkelmodus ein" : null),
@@ -39,7 +46,7 @@ const BUERO = [
   // eine falsche Rückgabe : sie wird zurückgenommen, nie noch einmal angenommen
   (s, w) => (!FRAGE.test(s) && /rück[gj]abe(?!\p{L}*(?:frist|termin|datum))/iu.test(s) && /falsch|rückgängig|stornier|(?:^|\s)stimmt\s+n/iu.test(s) && !/miet|(?:^|\s)(?:ab)?lehn|fahrzeug|wagen|(?:^|\s)(?:kombi|bus|auto|transporter|sprinter)(?!\p{L})|schlüssel/iu.test(s) ? (RUECK_FORM.test(zerlegen(s)[0]) ? `⇢g:mk_rueck ${s}` : !w.P && SACHE_ZURUECK.test(s) ? null : `⇢g:mk_rueck Die Rückgabe${w.P ? ` durch ${w.P}` : ""} war falsch`) : null),   // S5 : « Rückgabe Bauzaun war falsch » nennt ein gemietetes Stück : die Karte der Mietrückgabe (materialQr1225.js)
   // « buch vier Baken statt vierzehn » berichtigt eine Buchung, es ist kein Verbrauch
-  (s) => { const m = /^(?:bitte\s+)?buch\p{L}*\s+(?:(?:mal|bitte|nur)\s+)*(\S+)\s+(\p{L}{3,})\s+(?:statt|anstatt|nicht)\s+(\S+?)[\s.!]*$/iu.exec(s); const n = m && zahlWort(m[1]), alt = m && zahlWort(m[3]); return n && alt ? `⇢g:mk_menge Berichtige die Buchung von ${alt} ${gross(m[2])} auf ${n}` : null; },
+  (s) => { const m = /^(?:bitte\s+)?buch\p{L}*\s+(?:(?:mal|bitte|nur)\s+)*(\S+)\s+(\p{L}{3,})\s+(?:statt|anstatt|nicht)\s+([^\s:,.!]+)(?:\s*[:,]\s*(?:weil\s+)?(\S.*?))?[\s.!]*$/iu.exec(s); const n = m && zahlWort(m[1]), alt = m && zahlWort(m[3]); return n && alt ? `⇢g:mk_menge Berichtige die Buchung von ${alt} ${gross(m[2])} auf ${n}${m[4] ? `: ${gross(m[4])}` : ""}` : null; },
   // die drei schlimmsten Stellen
   (s) => (/(?:^|\s)wo\s+(?:klemmt|hakt|brennt|drückt)(?:'?s|\s+es)?(?!\p{L})/iu.test(s) && /schlimmste|dringendste|wichtigste|größte|(?:^|\s)drei(?!\p{L})/iu.test(s) ? "⇢plan-f31 Welche Baustellen haben die meisten Probleme" : null),
   (s) => (/abweichung(?:en)?(?!\p{L})/iu.test(s) && /(?:zwei|2|mehrere)\s+jahre?\s+(?:hintereinander|nacheinander|in\s+folge)|(?:beiden|zwei)\s+jahren/iu.test(s) ? "⇢qm-f6 Welche Abweichungen wiederholen sich" : null),
@@ -56,6 +63,9 @@ const BUERO = [
   (s, w) => { const m = !w.O && !FRAGE.test(s) && /^(?:bitte\s+)?(?:schmei(?:ß|ss)|lösch|wirf|entfern|nimm)\p{L}*\s.*baustelle.*(?:^|\s)(?:heißt|heeßt|heisst|namens|genannt)\s+[„"]?(.{2,40}?)[“"\s.!]*$/iu.exec(s); return m ? { kopf: `Eine Baustelle „${txt(m[1])}“ finde ich im Plan nicht.`, mehr: ["Es ist nichts gelöscht."], chips: [chip("Baustellen zeigen", "Welche Baustellen haben wir diese Woche?"), aufgabe(`Baustelle ${txt(m[1])} suchen und löschen`)] } : null; },
   // Auswertung der Überstunden in einem Quartal
   (s) => { const m = !FRAGE.test(s) && /(?:auswertung|übersicht|liste|bericht)\s+(?:(?:der|über|zu|zur|von|für|die)\s+)*überstunden/iu.test(s) && /(?:^|\s)(?:q\s?([1-4])|([1-4])\.?\s*quartal|(erstes?|zweites?|drittes?|viertes?)\s+quartal)(?!\p{L})/iu.exec(s); if (!m) return null; const n = m[1] || m[2] || { e: 1, z: 2, d: 3, v: 4 }[m[3][0].toLowerCase()]; return `Wer hat im ${n}. Quartal Überstunden?`; },
+  (s) => { const m = /(?:^|\s)bei\s+wem\s+bestell\p{L}*\s+(?:(?:wa|wir|ma|mir|mer|immer|eigentlich|denn|sonst|unsere?)\s+)*(?:(?:die|den|das|de)\s+)?(\p{L}{4,})\s+und\s+(.+)$/iu.exec(s); return m && PREIS_DAZU.test(m[2]) ? `⇢mat-f25 Bei wem bestellen wir ${gross(m[1])} #preis` : null; },
+  // « wer macht die Mängelliste Probeheim » : eine Aufgabe mit diesem Titel, nicht die Abweichungen
+  (s) => { const m = /(?:^|\s)wer\s+(?:macht|schreibt|führt|übernimmt|erledigt|hat)\s+(?:(?:jetzt?|jetz|eigentlich|denn|gerade|grad|nun|bei\s+uns|noch)\s+)*(?:die|den|das|de|dit)\s+(?:aufgabe\s+)?(\p{L}*(?:mängel|check|material|einkaufs|telefon|adress|inventur|schlüssel)liste(?:\s+(?!(?:gemacht|geschrieben|angelegt|erledigt|geändert|gesehen|bekommen|ausgefüllt|unterschrieben)(?!\p{L}))[\p{L}\d]+){0,3})\s*[?.!]*$/iu.exec(s); return m ? `⇢koo-f20 Wer macht die Aufgabe ${gross(m[1])} #titel` : null; },
   // LN-Management : « druck mir den von Musterstadt heute aus »
   (s, w) => { const m = w.drole === "lnb" && w.O && /^(?:bitte\s+)?druck\p{L}*\s+(?:(?:mir|mal|bitte)\s+)*den\s+(?:von|für|aus)\s/iu.test(s) && /(?:^|\s)(heute|gestern|vom\s+\d{1,2}\.\s?\d{1,2}\.(?:\d{2,4})?)(?!\p{L})/iu.exec(s); return m ? `Druck den Leistungsnachweis ${w.O} ${/^vom/iu.test(m[1]) ? m[1] : `von ${m[1]}`}` : null; },
 ];
@@ -65,6 +75,7 @@ export function fehltRest(roh, { welt = null, drole = null } = {}) {
   const s = txt(roh).replace(/\s+/gu, " "); if (s.length < 8 || s.length > 220 || s.startsWith("⇢")) return null;
   if (!drole || drole === "mitarbeiter") return leute(s);
   const worte = new Set(s.toLowerCase().split(/[^\p{L}\d]+/gu)), hat = (v) => worte.has(v) || worte.has(`${v}s`), P = [...new Set(maVon(welt).map((m) => txt(m && m.name)))].filter((n) => n && hat(n.split(" ")[0].toLowerCase())), O = orteIm(welt).filter((o) => { const v = txt(o).split(/[\s/]+/u)[0].toLowerCase(); return v.length > 3 && [...worte].some((x) => x === v || x === `${v}er`); });
-  const w = { P: P.length === 1 ? P[0] : "", viele: P.length > 1 && new Set(P.map((n) => n.split(" ")[0])).size === 1 ? P : [], O: O.length === 1 ? O[0] : "", drole, projekte: projekteVon(welt) };
+  const sd = ((welt && welt.data) || {}).stammdaten || {}, flachS = ` ${s.toLowerCase().replace(/[^\p{L}\d]+/gu, " ")} `, kunde = [...(sd.kunden || []), ...(sd.kundenStammdaten || [])].map((k) => txt(k && typeof k === "object" ? k.name : k)).filter(Boolean).sort((a, b) => b.length - a.length).find((k) => { const n = k.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim(); return n.length > 3 && flachS.includes(` ${n} `); }) || "";
+  const w = { P: P.length === 1 ? P[0] : "", viele: P.length > 1 && new Set(P.map((n) => n.split(" ")[0])).size === 1 ? P : [], O: O.length === 1 ? O[0] : "", drole, kunde, projekte: projekteVon(welt) };
   for (const z of BUERO) { const r = z(s, w); if (r && r !== s) return r; } return null;
 }

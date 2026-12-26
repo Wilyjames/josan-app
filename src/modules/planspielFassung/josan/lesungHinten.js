@@ -9,13 +9,17 @@ const porten = async () => {
   return { karte: B.readFromKarte, akteur: V.verlaufAkteur, leihe: L.leiheNeu({ client: Q.queryClient, speicher: () => window.localStorage }), rechte: () => (K.schalterAn('zwilling:rechte_geliehen_1223') ? R.rechteLeihgabe() : null), gelesen: G.gelesenLeihen, huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
     sitzung: async () => { const { data } = await sb.auth.getSession(); return data ? data.session : null }, aufSitzung: (f) => { const { data } = sb.auth.onAuthStateChange((_e, s) => f(s)); return () => data.subscription.unsubscribe() } }
 }
-export async function hintenLesen(profil, { teile = porten, neu = arbeiterNeu, maxMs = SCHWEIGT_MS } = {}) {
-  if (typeof Worker === 'undefined' && neu === arbeiterNeu) return null
+/** → { b : das Ergebnis } ; null : hier rechnet kein Worker, die Seite tut es selbst. `was`, `mit` : lesungArbeiter.js#ARBEIT. */
+export async function hintenRechnen(profil, was, mit = null, { teile = porten, neu = arbeiterNeu, maxMs = SCHWEIGT_MS } = {}) {
+  if (!profil || (typeof Worker === 'undefined' && neu === arbeiterNeu)) return null
   let W = null, uhr = null
   try {
     W = neu({ profil, nur: 'josan', ...(await teile()) }); if (!(await W.bereit)) return null
-    const d = await new Promise((ok) => { uhr = setTimeout(() => ok(null), maxMs); W.nebenan.hoeren((x) => { if (x.nr === 1) ok(x) }); W.nebenan.schicken({ art: 'lies', nr: 1 }) })
-    if (d && d.fehler) console.warn('[josan] Lesung im Worker', d.fehler)
-    return (d && d.b) || null
-  } catch (e) { console.warn('[josan] Lesung im Worker', e); return null } finally { clearTimeout(uhr); if (W) W.weg() }
+    const d = await new Promise((ok) => { uhr = setTimeout(() => ok(null), maxMs); W.nebenan.hoeren((x) => { if (x.nr === 1) ok(x) }); W.nebenan.schicken({ art: 'lies', nr: 1, was, mit }) })
+    if (d && d.fehler) console.warn('[josan] Rechnung im Worker', was, d.fehler)
+    return d && d.da ? { b: d.b } : null
+  } catch (e) { console.warn('[josan] Rechnung im Worker', was, e); return null } finally { clearTimeout(uhr); if (W) W.weg() }
 }
+export const hintenLesen = async (profil, o) => { const r = await hintenRechnen(profil, 'stadt', null, o); return (r && r.b) || null }
+/** Umsatz, Kosten, Gewinn (statistik/zeitraumLesen1224.js) : 1,6 s Rechnung im Büro, 6 s am Telefon, jetzt neben der Seite. Ohne Worker : dieselbe Funktion hier. */
+export async function zeitraeumeHinten(profil, mit, o) { const r = await hintenRechnen(profil, 'zeitraum', mit, o); return r ? r.b : (await import('../../statistik/zeitraumLesen1224.js')).zeitraeumeLesen(mit) }

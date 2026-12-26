@@ -1653,8 +1653,8 @@
    "appels": [
     "src/modules/chat/components/MaTeamHeld.jsx:75",
     "src/modules/chat/components/MaTeamHeld.jsx:91",
-    "src/modules/maHeute/checkin.js:25",
-    "src/modules/maHeute/checkin.js:29"
+    "src/modules/maHeute/checkin.js:26",
+    "src/modules/maHeute/checkin.js:30"
    ],
    "ecrit": [
     {
@@ -2825,7 +2825,7 @@
      "soll": false
     }
    ],
-   "endSignal": "src/modules/maHeute/checkin.js:25 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (réponse envoyée)",
+   "endSignal": "src/modules/maHeute/checkin.js:26 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (réponse envoyée)",
    "kette": "les Anforderungen viennent d'un Ablauf Dispo hors lot (anforderungen) ; aucun niveau partagé",
    "schritte": [
     {

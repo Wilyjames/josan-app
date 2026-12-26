@@ -4,7 +4,7 @@
 //  Nur Fragen, nie ein Auftrag, nie eine Meldung. Was hier nicht steht, geht den Weg von gestern. Rechte prüft der Katalog selbst. PUR.
 // ============================================================
 import { fragtMitten } from "./fragtMitten1226.js";
-import { istFrageForm, normal } from "./planFrage1225.js"; import { fachWege } from "./alltagFach1226.js"; import { PRAESENZ_WEGE } from "./praesenzWeg1226.js";
+import { fragtReichtBis } from "./reichtBis1226.js"; import { istFrageForm, normal } from "./planFrage1225.js"; import { fachWege } from "./alltagFach1226.js"; import { PRAESENZ_WEGE } from "./praesenzWeg1226.js";
 
 const HAUS = "(?:unterkunft|unterkünfte|wohnung|pension|hotel|ferienhaus|haus|häuser|zimmer|apartment)", AUTO = /(?:^|\s)(?:autos?|wagen|bus(?:se)?|kombis?|transporter|sprinter|fahrzeuge?|karren?|kleinwagen|kastenwagen)(?=\s)/u;
 const BISWANN = "(?:bis wann|wie lang\\p{L}*|bis zu welche[mrn]|wann (?:endet|läuft|ist .* (?:zu ende|aus|vorbei)))";
@@ -20,6 +20,7 @@ const NICHT = / (?:such\p{L}*|(?:muss|müssen|soll|sollen) (?:\p{L}+ )?wissen|an
 const KEINE_QK = /führerschein|fahrzeug|(?:^|\s)(?:autos?|bus|zoll|polizei|bahn)(?=\s)|\p{L}*fahrt|tüv|quittung|beleg|ausweis|zugang|alkohol|lohn|stunden|fehl\p{L}*|(?:^|\s)(?:nicht|kein\p{L}*|ohne|nie)(?=\s)/u;
 /** [Nummer oder (Satz, Welt) → Nummer, was alles im Satz stehen muss, was nicht darin stehen darf] ; das Besondere zuerst. */
 const WEGE = [
+  ["mat-f3", (s) => (fragtReichtBis(s.trim()) || / (?:reicht|reichen|langt|langen) (?:.* )?bis (?:zum |nächsten )?(?:\p{L}+tag|mittwoch|morgen|übermorgen|monatsende|\d)/u.test(s)) && w("\\p{L}*material|lager|\\p{L}*(?:gitter|bake|baken|leuchten?|lampen?|geräte?|zäune?|schilder|hörner|horn|flaggen?|kabel|trommeln?|helme?|westen|handschuhe|artikel)").test(s), /geld|euro|budget|urlaub|sprit|diesel|tank|fahrzeug|leute|personal/u],   // Z1 26.12 : bis wann das Lager den Plan deckt
   ...fachWege({ w, alles, PERSON, ORT }),
   ["fz-f20", alles(w("kenn ?zeichen|nummern ?schild"), w("\\d{2,}|(?:ein)?hundert.*"), w("welche\\p{L}*|wer|was für")), /schicht|baustell|strafe|blitz/u],   // « das Kennzeichen mit der hundert eins hinten »
   [(s) => `plan-f50 Wer arbeitet ${(/ (heute|morgen|übermorgen|am \p{L}+tag|am mittwoch)(?= )/u.exec(s) || ["", "heute"])[1]} ${(/ (um \S+(?: uhr)?(?: (?:früh|morgens|vormittags|mittags|nachmittags|abends|nachts))?)(?= )/u.exec(s) || ["", ""])[1]}`.trim(), alles(w("wo"), w("treffe?|find|finde|erwisch\\p{L}*"), w("wen|jemanden?|leute|einen von uns")), /treff ?punkt|kunde|ansprech|arzt/u],   // « wo treff ich um zwei wen an »

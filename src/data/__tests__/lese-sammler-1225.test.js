@@ -101,6 +101,6 @@ describe("lese-sammler 1225", () => {
 describe("COORD 25.12. : der Link aus der Mail", () => {
   it("fragt, bevor SAMMLER steht : createClient läuft vor der Zuweisung, das nackte Netz springt ein", async () => {
     const { readFileSync } = await import("node:fs"), t = readFileSync(new URL("../../supabase.js", import.meta.url), "utf8");
-    if (t.indexOf("var SAMMLER =") > t.indexOf("createClient(welt.url")) expect(t).toContain("ohneSitzungFetch(() => SAMMLER || demoWeltFetch(globalThis.fetch))");
+    if (t.indexOf("var SAMMLER =") > t.indexOf("createClient(welt.url")) expect(t).toContain("ohneSitzungFetch(() => SAMMLER || demoWeltFetch(mitNetzAntwort(globalThis.fetch)))");   // Z3 26.12 : das nackte Netz, das sagt, wann es zuletzt geantwortet hat (lib/netzAntwort1226.js)
   });
 });

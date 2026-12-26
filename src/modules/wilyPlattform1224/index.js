@@ -16,6 +16,8 @@ import { ortAusAdresse } from "../../lib/navigation/adresse.js";
 import { TOR } from "../../lib/oeffnungVorab.js";
 import { lageZeigt, wilyKommt } from "../../lib/nachDerLage.js";
 import { startAnsicht } from "../../lib/roles.js";
+import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
+import { fragenTuerLaden } from "../../lib/assistent/wissen/fragen/tuer.js";
 import { aufAkteur } from "../../lib/verlauf.js";
 import Warten from "./teile/Warten.jsx";
 import { lichtRufen } from "./teile/lichtRuf.js";
@@ -30,6 +32,9 @@ const Plattform = faul(() => import("./Plattform.jsx"));
 let bereit = false, laeuft = null;
 const bereiten = (Feld) => (lichtRufen(), laeuft) || (laeuft = Promise.all([Plattform.vorladen(), Feld && Feld.vorladen ? Feld.vorladen() : null])
   .then(() => { bereit = true; }, () => { laeuft = null; }));
+
+/** Le champ est là ; pour RÉPONDRE, Wily lit encore son catalogue (0,36 Mo). Il passe devant les autres écrans du bureau (4 Mo) : à 400 kbit/s, il arrivait au milieu d'eux. */
+const antwortBereit = () => (fragenAn() ? fragenTuerLaden() : Promise.resolve());
 
 /** L'app s'ouvre sur un lien (« Link kopieren » et la ville : `/?ort=…` ; un code QR : `?mat=`, `?fz=`) : « Start », page d'accueil, n'est monté qu'un instant
  *  avant la page demandée — rien ne part pour lui, et sa nuit ne se montre pas. Un chemin seul n'est pas un lien : au démarrage il redevient l'accueil
@@ -50,7 +55,7 @@ function WilyAn({ Feld, ...props }) {
   useEffect(() => { if (da || nurKurz) return undefined; let lebt = true; bereiten(Feld).then(() => { if (lebt) sag(true); }); return () => { lebt = false; }; }, [da, nurKurz, Feld]);
   useEffect(() => {   // le vrai champ est à l'écran, pas seulement le cadre : la feuille entière (371 Ko) arrive encore entre les deux. Un champ qui ne vient pas (écran tombé) ne retient rien longtemps
     if (!da) return undefined;
-    let uhr = 0, noch = FELD_BLICKE; const sehen = () => { if (document.getElementById("assistent-eingabe") || noch-- <= 0) lageZeigt(); else uhr = setTimeout(sehen, 100); };
+    let uhr = 0, noch = FELD_BLICKE; const sehen = () => { if (document.getElementById("assistent-eingabe") || noch-- <= 0) antwortBereit().then(lageZeigt, lageZeigt); else uhr = setTimeout(sehen, 100); };
     sehen(); return () => clearTimeout(uhr);
   }, [da]);
   if (nurKurz) return null;

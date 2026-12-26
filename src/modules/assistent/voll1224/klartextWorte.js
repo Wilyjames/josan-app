@@ -1,7 +1,6 @@
 // S2, 25.12.2026 (Prüfung von Z0 : 318 Sätze, in Berlin, in Schwaben, in Bayern, am Telefon gesagt) — DAS WORT, WIE ES GESAGT WIRD → DAS WORT, WIE ES GESCHRIEBEN WIRD.
 // Mundart, Zahlwörter (« achtaneinzgtausndzwoahundat »), Tage (« bis achten januar », « ende november 2029 ») und Wagen (« kasten zwoa », « bus sechse »). Nur für klartext1225.js : der Satz der Person bleibt auf dem Schirm, wie sie ihn sagte. PUR.
-import { merk } from "../../../lib/assistent/lauf1226.js";
-import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { MUND_DREI } from "./klartextDrei1225.js"; import { waehlt } from "./waehlt1226.js";
+import { merk } from "../../../lib/assistent/lauf1226.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { MUND_DREI } from "./klartextDrei1225.js"; import { waehlt } from "./waehlt1226.js"; import { ersetzeAlle } from "../../../lib/assistent/anfang1226.js"; import { anlauf } from "../../../lib/assistent/anlauf1226.js";
 
 const MUND = [
   ["(bestell|schreib|gib|mach|hol|trag|setz|leg|kosch|kannst du)\\s+mr", "$2 mir"], ["(mit|von|bei|zu)\\s+dr", "$2 der"],
@@ -64,7 +63,13 @@ export function tageKlar(roh, jetzt, zurueck = false) {
 /** « kasten zwoa », « kastenwagen 1 », « bus fünfe », « vom siebna » → « Kastenwagen 2 », « Bus 5 », « Kleinwagen 7 ». */
 export const wagenKlar = (s) => s.replace(/(^|[\s,(])(kasten(?:wagens?)?|kleinwag(?:ens?|n)|bus(?:ses)?|kombis?)\s+(\d{1,2}|\p{L}{3,7})(?![\p{L}\d])/giu, (alle, v, a, n) => { const z = /^\d+$/u.test(n) ? Number(n) : zahlwort(n) ?? zahlwort(n.replace(/[ea]$/iu, "")); if (!z || z > 60) return alle; const art = /^kasten/iu.test(a) ? "Kastenwagen" : /^klein/iu.test(a) ? "Kleinwagen" : /^bus/iu.test(a) ? "Bus" : "Kombi"; return `${v}${art} ${z}`; });
 
-export const mundart = (s) => MUND.reduce((x, [re, z]) => x.replace(re, z), LAUT.reduce((x, [re, z]) => x.replace(re, z), s));
+export const mundart = (s) => ersetzeAlle(MUND, ersetzeAlle(LAUT, s));
 /** Der ganze Satz in Schriftdeutsch. */
 export function schriftdeutsch(...a) { return merk("schriftdeutsch", a, () => schriftdeutschEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
 function schriftdeutschEinmal(roh, jetzt, zurueck = false) { const s = wagenKlar(mundart(String(roh || "").replace(/\s+/gu, " ").trim())); return zahlen(tageKlar(s, jetzt, zurueck)).replace(/(\d) (?:euro|€) (\d\d)(?!\d)/giu, "$1,$2 Euro").replace(/\s+/gu, " "); }
+/** Straße, Nummer und Ort, auch klein geschrieben und mit der Nummer als Wort : « übungsgasse neun in testdorf, änders bitte » → « Übungsgasse 9, Testdorf » (Z0 26.12). */
+export function adresseIm(roh) {
+  const m = /(?:^|[^\p{L}])((?:\p{L}+(?:straße|strasse|str\.?|weg|allee|platz|gasse|ring|damm|ufer|hof)|(?!(?:auf|in|die|der|zur|neue|jetzt)\s)\p{L}{3,}\s+(?:straße|strasse|str\.?|weg|allee|platz|gasse|ring|damm|ufer|hof))\s+\d+(?:\s?[a-z](?!\p{L}))?)(?:(?:\s+in\s+|\s*,\s*(?:in\s+)?)(?!(?:änder|bitte|trag|das|ab|jetzt|rechnung|sti?mmt)\p{L}*)((?:\d{5}\s+)?\p{L}{3,}))?/iu.exec(zahlen(String(roh == null ? "" : roh)));
+  const gross = (x) => x.replace(/(^|\s)(\p{Ll})/gu, (_, v, b) => `${v}${b.toUpperCase()}`); return m ? `${gross(m[1].replace(/\s+\d.*$/u, ""))} ${/\d.*$/u.exec(m[1])[0]}${m[2] ? `, ${gross(m[2])}` : ""}` : "";
+}
+anlauf([MUND, LAUT]);   // Z2 26.12 : in Ruhe vorbereitet, nicht erst beim ersten Satz (anlauf1226.js)
