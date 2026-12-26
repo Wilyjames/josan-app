@@ -42,12 +42,15 @@ export const GELD_HAUS = Object.freeze({
 
 // ---------- Rechnung ----------
 /** Die offenen Wochen dieser Baustelle, je mit der Zeile, die das LN-Management zeigt. */
-async function offeneWochen(R, heute) {
+/** Gibt dem Bildschirm Luft (Zeichnen, Finger), sobald ein Stück länger als 12 ms gerechnet hat. */
+const luft = () => { let seit = Date.now(); return async () => { if (Date.now() - seit < 12) return; await (typeof scheduler !== "undefined" && scheduler && typeof scheduler.yield === "function" ? scheduler.yield() : new Promise((r) => { setTimeout(r, 0); })); seit = Date.now(); }; };
+/* 26.12.2026 (JUMEAU-1) : in einem Zug gerechnet, stand die Stadt am Telefon 0,8 bis 1,5 s still. Jetzt Woche für Woche, dasselbe Ergebnis. */
+export async function offeneWochen(R, heute, atmen = luft()) {
   const [{ rechnungFehltAlleWochen }, { rechnungAbgleich }] = await Promise.all([import("../../../modules/ln/rechnungKreis1213.js"), import("../../../modules/ln/rechnung.js")]), je = new Map(), zeilen = new Map();
   // mit Register : wo keine Rechnung ist (auch nach einem Storno) ; ohne : wo sie im Register steht und am Kasten noch fehlt
-  const alle = [R.rechnreg, null].flatMap((rechnreg) => rechnungFehltAlleWochen(R.weeks, { lnState: R.lnState, dokumente: R.dokumente, rechnreg, heute }));
+  const alle = []; for (const rechnreg of [R.rechnreg, null]) for (const w of L(R.weeks)) { alle.push(...rechnungFehltAlleWochen([w], { lnState: R.lnState, dokumente: R.dokumente, rechnreg, heute })); await atmen(); }
   for (const f of new Map(alle.map((x) => [x.key, x])).values()) {
-    const tag = f.key.split("|")[0]; if (!zeilen.has(tag)) { const w = R.weeks.find((x) => x.tag === tag), a = rechnungAbgleich(w, R.rechnreg, R.zuordnung, { weeks: R.weeks }); zeilen.set(tag, L(a.eintraege).map((e) => { const t = (Array.isArray(e.tage) ? e.tage : []).map(Number).filter((d) => d >= 0 && d < 7); return { ...e, von: isoDay(dayDate(w.monday, t.length ? Math.min(...t) : 0)), bis: isoDay(dayDate(w.monday, t.length ? Math.max(...t) : 6)) }; })); }
+    const tag = f.key.split("|")[0]; if (!zeilen.has(tag)) { await atmen(); const w = R.weeks.find((x) => x.tag === tag), a = rechnungAbgleich(w, R.rechnreg, R.zuordnung, { weeks: R.weeks }); zeilen.set(tag, L(a.eintraege).map((e) => { const t = (Array.isArray(e.tage) ? e.tage : []).map(Number).filter((d) => d >= 0 && d < 7); return { ...e, von: isoDay(dayDate(w.monday, t.length ? Math.min(...t) : 0)), bis: isoDay(dayDate(w.monday, t.length ? Math.max(...t) : 6)) }; })); }
     const e = zeilen.get(tag).find((x) => x.key === f.key), k = klein(f.baustelle); if (e) je.set(k, [...(je.get(k) || []), e]);
   }
   return je;
