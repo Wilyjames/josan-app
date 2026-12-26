@@ -306,3 +306,41 @@ Sans ligne, exprès : horloges et surveillances du serveur qui n'ont rien chang�
 
 - Pas vérifié : `kosten_zuordnung_zuruecksetzen`, `netz_qe_saisie_1202`.
 - Domaine `dispoteam` : ses lignes ne sont visibles que des profils qui voient tout, et de leur auteur.
+
+## 6. L'écran de l'autre change-t-il sans recharger ? (Z4, 26.12.2026)
+
+App `c4/live-alle-profile-1226` @ 38ceeff85ec, clé `echtzeit:tabellen_1226`, migration 20261224024000. Banc à deux ou trois appareils, monde inventé. Temps entre le oui du serveur et l'écran de l'autre personne (texte affiché, ou nouvelle lecture de sa porte), en secondes, le plus lent des profils qui regardent.
+
+| Geste | Qui regarde | 1440 | 390 | Clé éteinte (après 9 s) |
+|---|---|---|---|---|
+| Message à tous | Mitarbeiter | 0,3 | 0,8 | jamais |
+| Nouveau groupe | Einsatzleiter, Mitarbeiter | 0,5 | 0,9 | jamais |
+| Message dans le groupe | les mêmes | 0,5 | 0,7 | jamais |
+| Sondage dans le groupe | les mêmes | 0,5 | 0,7 | jamais |
+| Vote depuis le téléphone | Einsatzleiter | 0,4 | 0,4 | pas jouable |
+| Groupe renommé | Einsatzleiter, Mitarbeiter | 0,4 | 1,0 | jamais |
+| Message retiré | les mêmes | 0,4 | 0,7 | sans valeur (le message n'était jamais arrivé) |
+| Message du chat interne | Einsatzleiter | 0,4 | 0,4 | 1,0 à 4,9 |
+| Demande à une personne | Mitarbeiter | 0,5 | 0,7 | jamais |
+| Réponse de la personne | Einsatzleiter | 0,5 | 0,8 | jamais |
+| Niveau du Zwilling posé | Chefin, Einsatzleiter | 0,5 | 0,7 | 1,3 (déjà en direct) |
+| Relais : question, réponse | Einsatzleiter, puis Chefin | 0,7 | 0,7 | jamais |
+| Statut d'une personne | Einsatzleiter, Chefin | 0,7 | 0,3 | jamais |
+| PSA remise | Verwaltung, Chefin | 0,8 | 0,7 | jamais |
+| Accident au Verbandbuch | Lohn, Chefin | 0,6 | 0,6 | jamais |
+| Bautagebuch | Einsatzleiter, Chefin | 0,7 | 0,7 | jamais |
+| Tagesbericht | Administrator | 0,3 | 0,7 | jamais |
+| Paie versée, Entscheidungen | Administrator | 0,8 | 0,7 | jamais |
+| Paie versée, Mein Zwilling | Lohn | 0,7 | 1,1 | jamais |
+| Justificatif de carburant | Kraftstoff, Chefin | 0,5 | 0,5 | Chefin 1,1, Kraftstoff jamais |
+| Ablauf modifié | Chefin | 0,4 | 0,3 | 0,5 (déjà en direct) |
+
+**Bande Live et cloche** (14 profils de bureau du banc, app du 61, avant la réunion) : tout ce que chacun a le droit de voir arrive en 2,2 s au plus, rien de trop n'arrive ; la cloche en 0,4 à 0,8 s.
+
+**À lire avant de citer**
+- Le tableau joue un geste par sorte de chemin, pas les 1038 sortes une par une. La migration couvre environ 148 tables ; un essai vérifie que chacune sonne et a son écran dans la carte.
+- À 1440, les cinq dernières lignes viennent de l'app du 64, les autres de celle du 63d ; le 390 vient du 63d.
+- Le banc imite le service Realtime. Ni la vraie base ni la charge en production ne sont mesurées.
+- « Lohn-Monat » du profil Lohn ne montre pas la paie versée : cette personne la voit dans « Mein Zwilling ».
+
+Rejouer : `node scripts/echtzeit-1226/zwei.mjs <rapport.json>` (`BREITE=390`, `SCHLUESSEL=aus`), `live.mjs` pour la bande, `recht.mjs` pour les droits.
