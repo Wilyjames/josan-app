@@ -99,3 +99,41 @@ describe("wer davon : die neue Frage, nur für die Leute von eben", () => {
   it("frei an einem Tag", () => expect(frag("wer davon ist am Dienstag frei?", { kopf: "Dienstag, 29.12.2026: 1 Person hat keine Schicht, Enno Sandmark.", zeilen: [] })).toEqual(["⇢plan-f50 Wer hat am Dienstag Zeit?", "Von diesen 3 Personen niemand."]));
   it("die Antwort nennt keine Menschen : nichts geschnitten", () => expect(frag("wer davon spricht Polnisch?", { kopf: "Welche Sprachen jemand spricht, führt die App nicht." })[1]).toBe(null));
 });
+describe("ein Stück, während die Karte wartet : nie bleibt der alte Auftrag stumm stehen", () => {
+  const F1 = (text, buero, q) => { const k = { ...K(buero || text), text }; return { r: sag([k], q), k }; };
+  for (const [text, buero, q, neu] of [
+    ["Verschieb den Beginn in Musterstadt am Montag um eine Stunde nach hinten", "", "zwei Stunden", "Verschieb den Beginn in Musterstadt am Montag um zwei Stunden nach hinten"],
+    ["Nimm Arvid am Donnerstag raus", "Nimm Arvid Brachfeld am 31.12.2026 aus dem Plan", "warte, Falk", "Nimm Falk Demowski am 31.12.2026 aus dem Plan"], ["Nimm Arvid am Donnerstag raus", "", "am Freitag", "Nimm Arvid am Freitag raus"],
+    ["Trag Alba für die nächsten drei Tage krank ein", "Trag Alba Testmann vom 26.12.2026 bis 28.12.2026 krank ein", "nein, vier", "Trag Alba für die nächsten vier Tage krank ein"],
+    ["Setz den Stundensatz von Cleo auf 15,50 ab dem ersten Januar", "Setz den Stundensatz von Cleo Musterfeld auf 15,50 ab 01.01.2027", "ach nein, ab Februar", "Setz den Stundensatz von Cleo Musterfeld auf 15,50 ab 01.02.2027"],
+    ["Erinner mich morgen an den Anruf bei Kunde Eins", "Erinnere mich am 27.12.2026 um 9 Uhr an: Anruf bei Kunde Eins", "nein, besser zehn", "Erinnere mich am 27.12.2026 um zehn Uhr an: Anruf bei Kunde Eins"],
+    ["Gib Enno 4 Warnleuchten mit", "Gib Enno Sandmark 4 Warnleuchten für Musterstadt Gbf aus", "ach, gib ihm lieber 6", "Gib Enno Sandmark 6 Warnleuchten für Musterstadt Gbf aus"],
+    ["Erfasse eine Abweichung in Musterstadt Gbf: Absperrung umgefallen", "", "Schwere hoch", "Erfasse eine Abweichung in Musterstadt Gbf: Absperrung umgefallen, Schwere hoch"],
+    ["Leg Tom Beispielmann als neuen Mitarbeiter an", "", "er fängt am 1. Februar an", "Lege einen neuen Mitarbeiter an: Tom Beispielmann, Eintritt 01.02."],
+  ]) it(`${text} → ${q}`, () => { const { r, k } = F1(text, buero, q); expect(r.satz).toBe(neu); expect(r.statt).toBe(k); });
+  it("zwei Mengen : Wily rät nicht und sagt es", () => expect(F1("Gib 5 Absperrgitter und 3 Lampen nach Testdorf BÜ", "", "vier").r.f.saetze[0].text).toMatch(/noch unverändert/));
+  it("eine Frage oder ein ganzer Auftrag ist kein Stück", () => { expect(F1("Nimm Arvid am Donnerstag raus", "", "wer kann dafür rein").r).toBe(null); });
+});
+describe("was auf das Davor zeigt, wird der ganze Satz", () => {
+  const E = (text, kopf = "", zeilen = [], id = "x-f1", stand = {}) => A(text, kopf, zeilen, { id, ...stand }), so = (faden, q) => { const r = gespraech(q, { faden, welt, kontext: { drole: "chefin" }, jetzt, woerter, kennt: () => true, folgt: () => true }); return r && (r.satz || (r.f && r.f.saetze.map((s) => s.text).join(" | "))); };
+  const AUF = E("Haben wir noch offene Aufgaben?", "2 Aufgaben sind offen", ["LN Beispielhausen nachfordern: überfällig, Frist 25.12.2026, LN-Management", "Ersatz für Bus 5 stellen: Frist 26.12.2026"]), VOR = E("Wie hoch ist der Vorschuss von Joris?", "Joris Fernbach: 1 Antrag wartet auf Entscheidung", ["Joris Fernbach, 300,00 €"]);
+  for (const [name, faden, q, soll] of [
+    ["Woche", [E("Welche Baustellen haben wir nächste Woche?", "KW 53 (28.12.2026 bis 03.01.2027): 6 Baustellen", [], "plan-f50")], "wie viele Leute brauchen wir da?", /^Wie viele Leute brauchen wir .*(?:KW 53|nächste Woche)\?$/],
+    ["haben wir die", [E("Wie viele Leute brauchen wir nächste Woche?", "KW 53: 40 Plätze sind geplant", [], "plan-f50")], "und haben wir die?", /^Fehlt uns .*(?:KW 53|nächste Woche).* jemand\?$/],
+    ["Ersatz", [K("Nimm Arvid Brachfeld am 31.12.2026 aus dem Plan", "lauf")], "wer kann dafür rein?", /^Wer kann für Arvid Brachfeld am 31\.12\.2026 einspringen\?$/],
+    ["Kunde", [E("wer ist der Kunde?", "Der Kunde von Projekt Übung Zwei ist Kunde Drei.")], "haben die alles bezahlt?", /^Welche Rechnungen von Kunde Drei sind offen\?$/],
+    ["Haus", [E("Wie viele Betten sind frei?", "2 Betten sind frei, in 1 Haus.", ["Haus Übungsblick (Musterstadt Gbf): 2 von 4 frei"])], "in welchem Haus?", /^Haus Übungsblick/],
+    ["seit wann", [E("Hat Falk seinen SiPo-Schein noch?", "Falk Demowski: SiPo-Schein (Übung) ist am 21.12.2026 abgelaufen.")], "seit wann ist der abgelaufen?", /21\.12\.2026 abgelaufen/],
+    ["Verb", [E("Wer darf Löhne sehen?", "Löhne sehen: Geschäftsführung.")], "und wer darf sie ändern?", /^Wer darf Löhne ändern\?$/],
+    ["Projekt", [E("Welcher Auftrag gehört zu Übung Zwei?", "Projekt Übung Zwei liegt über dem Soll")], "wie viele Stunden sind da drauf?", /^Wie viele Stunden hat Projekt Übung Zwei\?$/],
+    ["was fehlt noch", [E("Ist der November schon abgeschlossen?", "Nein, November 2026 ist noch offen.", ["165 Schichten haben keinen Stundensatz"], "lohn-f2")], "was fehlt noch?", /165 Schichten/],
+    ["mehr oder weniger", [E("Wie viele Schichten hatten wir letzte Woche?", "KW 51 (14.12.2026 bis 20.12.2026): 60 Schichten."), E("und davor?", "KW 50 (07.12.2026 bis 13.12.2026): 52 Schichten.")], "mehr oder weniger?", /^Zuerst 60, dann 52 Schichten: weniger, der Unterschied ist 8/],
+    ["Vorschuss", [VOR], "wann wird der abgezogen?", /^Wann wird der Vorschuss von Joris Fernbach abgezogen\?$/], ["Raten", [VOR], "mach zwei Raten draus", /^Zieh den Vorschuss von Joris Fernbach in 2 Raten ab$/],
+    ["Aufgabe", [AUF], "gib die an Enno", /^Weise Enno Sandmark eine Aufgabe zu: LN Beispielhausen nachfordern$/],
+    ["Urlaub", [E("Wie viel Urlaub hat Enno noch?", "Enno Sandmark hat noch 12 Tage Urlaub."), E("reicht das für zwei Wochen?", "Das habe ich nicht verstanden.")], "trag ihm die ab dem 11. Januar ein", /^Trag Urlaub für Enno Sandmark ab 11\. Januar für zwei Wochen ein$/],
+    ["TÜV", [E("Wann muss Bus 6 zum TÜV?", "XX-UE 105 (Bus 6 (Übung)): Der TÜV gilt bis 26.03.2027 (noch 90 Tage).")], "mach einen Termin zwei Wochen vorher", /^Leg für .+ am 12\.03\.2027 einen TÜV-Termin an$/],
+    ["aufschreiben", [E("Der Zug kam heute zwei Stunden später", "Das ist ein Auftrag."), E("das war Übungstal", "Das habe ich nicht verstanden.")], "schreib das auf", /^Leg mir eine Aufgabe an: Der Zug kam heute zwei Stunden später, Übungstal$/],
+    ["Schulung", [E("Hat Falk seinen SiPo-Schein noch?", "Falk Demowski: SiPo-Schein (Übung) ist am 21.12.2026 abgelaufen.")], "meld ihn zur Schulung an", /^Leg eine Schulung für Falk Demowski an: SiPo$/],
+  ]) it(name, () => expect(so(faden, q)).toMatch(soll));
+  it("eine Frage mit eigenem Sinn bleibt, wie sie ist", () => expect(so([AUF], "Welche Rechnungen sind offen?")).toBe(null));
+});

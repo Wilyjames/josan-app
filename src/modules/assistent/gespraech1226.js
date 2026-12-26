@@ -9,7 +9,7 @@
 // ============================================================
 import { cases, eingesetzt, tagDerWoche, zeitText } from "../../lib/assistent/wissen/fragen/faden1224.js"; import { zeitLesen, teile } from "../../lib/assistent/wissen/fragen/erkennen.js";
 import { monatWort } from "../../lib/assistent/wissen/fragen/werkzeug.js"; import { zahlWort } from "../../lib/assistent/namen1224.js"; import { kwVon } from "../../lib/hotfixLesbar1215.js";
-import { korrigiert } from "./korrektur1224.js"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js"; import { DROLE_LABEL } from "../../lib/roles.js";
+import { korrigiert } from "./korrektur1224.js"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js"; import { DROLE_LABEL } from "../../lib/roles.js"; import { bezug, bezugAuftrag } from "./gespraechBezug1226.js"; import { istStueck, stueck } from "./gespraechStueck1226.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim(), L = (l) => (Array.isArray(l) ? l : []), klein = (s) => txt(s).toLowerCase();
 const esc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), gross = (s) => s.replace(/^\p{L}/u, (c) => c.toUpperCase());
@@ -274,6 +274,8 @@ function tausch(satz, roh, z) {
   if ((m = /^um\s+(\d{1,2}(?::\d\d)?)\s+Uhr$/iu.exec(roh)) && /:\s\S/u.test(satz) && !/\d\s*Uhr/iu.test(satz)) return /,\s+bis\s+\S+$/u.test(satz) ? satz.replace(/(,\s+bis\s+\S+)$/u, (_, b) => `, ${roh}${b}`) : `${satz}, ${roh}`;
   return null;
 }
+/** Kommt der neue Satz aus dem der Karte (nur ein Stück anders), nicht aus dem gesprochenen? */
+const ausKarte = (neu, alt) => { const a = klein(alt).split(/\s+/u), b = new Set(klein(neu).split(/\s+/u)); return a.filter((w) => !b.has(w)).length < 4; };
 const NEIN_VORN = /^(?:(?:ach|oh|och|hm|ups|warte)[\s,.!]+)*(?:nein|nee|ne|nö|quatsch|falsch|halt|stopp|moment)(?=[\s,.!])/iu;
 
 /** « bis zum 10. » : der Monat steht auf der Karte. */
@@ -314,7 +316,8 @@ export function gespraech(roh, { faden = [], welt = null, kontext = null, jetzt 
   if (offen && !fragt) { const m = /^bis\s+(?:zum\s+)?(\d{1,2}\.)$/iu.exec(txt(roh)), satz = karteVon(offen).replace(/[.!\s]+$/u, ""); if (m && /(?:^|\s)ab\s/iu.test(satz) && !/(?:^|\s)bis\s/iu.test(satz)) return { satz: `${satz.replace(/(^|\s)ab(?=\s+(?:dem\s+)?\d)/iu, "$1vom")} bis ${tagGanz(m[1], satz)}`, statt: offen }; if ((/^(?:es|das|er|sie)\s+(?:heißt|heisst|soll)\s/iu.test(q)) && /projekt/iu.test(satz)) { const n = q.replace(/^(?:es|das|er|sie)\s+(?:heißt|heisst|soll)\s+/iu, "").replace(/\s+heißen$/iu, ""), kn = drin(z.woerter.kunden, satz)[0], kd = kn || (/für\s+(?:de[nm]\s+)?(?:kunden?\s+)?(.+?)(?:\s+an)?$/iu.exec(satz) || [])[1]; return { satz: `Lege ein Projekt an: ${n}${kd ? `, Kunde ${kd}` : ""}`, statt: offen }; } }
   if (offen && /(?:^|\s)\d{1,2}\.\s*$/u.test(txt(roh))) return null;   // « nein, bis zum 14. » : den Monat ergänzt der Leser der Tage
   if (letzte && !fragt && f.indexOf(letzte) >= f.length - 3) { const b = /^Schick\p{L}*\s.+?\seine Nachricht:\s*(.+)$/iu.exec(karteVon(letzte)), m = /^(?:und\s+)?(?:auch\s+)?(?:an\s+)?(.+?)\s+(?:auch|genauso|ebenso|ebenfalls|dasselbe|das gleiche)$/iu.exec(q); if (b && m) { const c = cases(m[1], z); if (c.person && !c.rest.length) return { satz: `Schick ${c.person} eine Nachricht: ${b[1]}` }; } }
-  if (offen) { if (NEIN_VORN.test(q) && q.split(/\s+/u).length < 7 && q.split(/\s+/u).length > 1 && !(ordre && ordre(k.replace(NEIN_VORN, "").replace(/^[\s,.!]+/u, "")))) return F("Das habe ich nicht verstanden. Die Karte ist noch unverändert.", ["Was soll anders sein? Zum Beispiel: „nein, am Freitag“, „nein, 150 Euro“, oder „doch nicht“."]); }
+  if (offen && !fragt) { const s = stueck(roh, offen, [karteVon(offen), satzVon(offen)], { welt, jetzt }); if (s && klein(s) !== klein(karteVon(offen))) return { satz: s, statt: offen, ...(ausKarte(s, karteVon(offen)) ? {} : { roh: true }) }; }   // roh : der gesprochene Satz, die Leser sehen ihn noch einmal ganz
+  if (offen) { if (!fragt && istStueck(roh, ordre) || NEIN_VORN.test(q) && q.split(/\s+/u).length < 7 && q.split(/\s+/u).length > 1 && !(ordre && ordre(k.replace(NEIN_VORN, "").replace(/^[\s,.!]+/u, "")))) return F("Das habe ich nicht verstanden. Die Karte ist noch unverändert.", ["Was soll anders sein? Zum Beispiel: „nein, am Freitag“, „nein, 150 Euro“, oder „doch nicht“."]); }
   // Wily hat gerade etwas gefragt (« Welchen Artikel meinst du? ») : « doch nicht », « nein, 30 », oder die Antwort steckt im Satz
   const wahl = !x.befehl && x.f && L(x.f.vorschlaege).length ? x.f.vorschlaege : null;
   if (wahl && !fragt) {
@@ -329,6 +332,7 @@ export function gespraech(roh, { faden = [], welt = null, kontext = null, jetzt 
   if (!x.befehl && !fragt && TUN.test(satzVon(x)) && /^(?:(?:nein|nee|ne)[\s,.!]+)?(?:bis|ab|am|um)\s+\S+(?:\s+\S+)?$/iu.test(q)) { const s0 = satzVon(x).replace(/[.!?\s]+$/u, ""), kr = korrigiert(q, { stand: "offen", text: s0, befehl: { auftrag: { id: "x" } } }, { welt }), BIS = new RegExp(`,?\\s*(?:bis|ab|am|um)\\s+(?:zum\\s+)?(?:${TAGWORT})$`, "iu"), neu = k.replace(NEIN_VORN, "").replace(/^[\s,.!]+/u, ""); return { satz: BIS.test(s0) ? s0.replace(BIS, `, ${neu}`) : /:\s/u.test(s0) ? `${s0}, ${neu}` : (kr && kr.satz) || `${s0} ${neu}` }; }
   if (!drole) return null;
   if (drole === "teamleiter" && !x.befehl) { const wt = (/(?:^|\s)(heute|morgen|übermorgen|(?:am\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))(?=$|[\s?.!])/iu.exec(satzVon(x)) || [])[1], t = wt ? (/^(?:heute|morgen|übermorgen|am)/iu.test(wt) ? klein(wt).replace(/^am (\p{L})/u, (_, c) => `am ${c.toUpperCase()}`) : `am ${wt}`) : ""; if (t && /^(?:und\s+)?wer\s+(?:kommt\s+(?:alles\s+|noch\s+)?mit|ist\s+(?:alles\s+|noch\s+)?(?:dabei|bei mir))$/iu.test(k)) return { satz: `Wer arbeitet ${t}?` }; if (t && /^(?:und\s+)?wann (?:treffen wir uns|ist treffpunkt|muss ich (?:da|dort) sein|soll ich da sein|geht es los|geht's los|fangen wir an)$/iu.test(k)) return { satz: `Wann geht es ${t} los?` }; }
+  if (!fragt && !offen && alle.length) { const bz = bezugAuftrag(k, alle, { wann: wannVon(alle.at(-1), z.heute, z.jetzt), z }); if (bz) return bz; }
   const l = alle.filter((y) => !y.leer); if (!l.length) return null; const fragen = l.filter((y) => !y.befehl);
   if (/^(?:bitte\s+)?(?:schick|send|leit)\p{L}*\s+(?:(?:ihm|ihr|ihnen|denen)\s+das|das\s+(?:ihm|ihr|ihnen|denen))(?:\s+(?:mal|bitte|weiter))*$/iu.test(k)) return null;   // die Antwort selbst geht hin : das kann der Faden schon
   // ④ der Auftrag über das, was dasteht
@@ -336,6 +340,7 @@ export function gespraech(roh, { faden = [], welt = null, kontext = null, jetzt 
   if (!fragt && getan === null && V1(k, l)) return { satz: `Bring ${V1(k, l)} ${k}` };
   { const m = /^(er|sie)\s+((?:soll|ist|hat|kommt|fehlt|war|bleibt|kann|will)\s.+)$/iu.exec(k), P = [...l].reverse().find((y) => y.personen.length); if (m && !fragt && P && /^soll\s.*zurück/iu.test(m[2]) && l.at(-1).artikel.length) return P.personen.length === 1 ? { satz: `Erinnere ${P.personen[0]} an die Rückgabe` } : welche("Wen meinst du?", P.personen, (n) => `Erinnere ${n} an die Rückgabe`); if (m && !fragt && P && P === l.at(-1) && P.personen.length === 1) return { satz: `${P.personen[0]} ${m[2]}` }; }
   // ⑤ die kurze Frage
+  { const b = TUN.test(k) && !fragt ? null : bezug(k, l, { wann: wannVon(l.at(-1), z.heute, z.jetzt), F, z }); if (b) return b; }
   if (!fragen.length || l.at(-1).befehl) return null; return werDavon(k, fragen, z) || naechsteZeile(k, fragen) || ausDerAntwort(k, fragen, z) || kurzeFrage(k, fragen, z) || ergaenzt(k, fragen, z, { fragt: true, ordre });
 }
 /** « bis Mittwoch in die Werkstatt » nach einem Satz über ein Auto. */
