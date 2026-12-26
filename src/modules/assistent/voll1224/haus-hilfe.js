@@ -10,7 +10,7 @@ export const profil = (o) => ({ profil: o.kontext.drole, schreibRechte: (sdVon(o
 export const grossesWort = (s) => txt(s).replace(/[.!?]+$/u, "");
 /** Les personnes de la phrase, deux-points compris ; `ohne` : des noms (maison, chantier) à ne pas prendre pour des personnes. */
 export function leuteIm(satz, o, ohne = []) {
-  let s = txt(satz).replace(/:/gu, " , "); for (const w of ohne) if (txt(w)) s = s.split(new RegExp(muster(w), "giu")).join(" , ");
+  let s = txt(satz).replace(/:/gu, " , "); for (const w of ohne) if (txt(w)) s = s.replace(new RegExp(`(^|[^\\p{L}-])${muster(w)}(?:s|en)?(?![\\p{L}-])`, "giu"), "$1 , ");   // S5 26.12 : ein ganzes Wort ; « Probe » nahm auch dem Namen « Probst-Probe » die Hälfte
   const { personen, mehrdeutig } = personenImSatz(s, maVon(o.welt)); return { personen, halt: mehrdeutig.length ? homonym(mehrdeutig) : null, rest: s };
 }
 export const muster = (w) => txt(w).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/\s+/gu, "\\s+");

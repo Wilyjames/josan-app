@@ -30,3 +30,9 @@ it("« Fordere die Unterschrift an » : erst fragen, für welches Fahrzeug ; jed
 it("jeder Knopf einer Rückfrage führt zu einer Karte oder zur nächsten Frage", () => {
   for (const { s } of saetze("fuhrpark")) { const r = F1.fuhrWort(s, { welt: W1, kontext: { drole: "fuhrpark" }, jetzt: J1 }); for (const c of (r && r.chips) || []) { const x = sag(c.frage, "fuhrpark"); expect(!!(x.id || x.frage), `${s} → ${c.frage}`).toBe(true); } }
 }, 120000);
+it("die Uhrzeit eines Werkstatt-Termins geht nicht verloren (Wilys eigenes Beispiel fiel sonst an seiner eigenen Prüfung durch)", () => {
+  const w = (q) => { const r = F1.fuhrWort(q, { welt: W1, kontext: { drole: "fuhrpark" }, jetzt: J1 }); return (r && r.satz) || r; };
+  for (const q of ["Lege einen Werkstatt-Termin für Kombi 4 am 12.01.2027 um 8 Uhr an: Inspektion", "Der Kombi 4 muss am 12.01.2027 um 8 Uhr zur Inspektion in die Werkstatt"]) expect(w(q), q).toBe("Lege einen Werkstatt-Termin für Kombi 4 am 12.01.2027 um 08:00 Uhr an: Inspektion");
+  for (const drole of ["chefin", "fuhrpark"]) for (const q of ["Lege einen Werkstatt-Termin für XX-UE 103 am 12.01.2027 um 8 Uhr an: Inspektion", "XX-UE 103 muss am 12.01.2027 um 8 Uhr zur Inspektion in die Werkstatt"]) { const r = sag(q, drole); expect([r.titel, / um 08:00 Uhr /u.test(r.satz)], r.satz).toEqual(["Werkstatt-Termin anlegen", true]); }
+  expect(w("Der Kombi 4 muss am 12.01.2027 zur Inspektion in die Werkstatt")).toBe("Lege einen Werkstatt-Termin für Kombi 4 am 12.01.2027 an: Inspektion");
+});

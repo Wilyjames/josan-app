@@ -110,7 +110,8 @@ export const ALLTAG_ZEILEN = [
   // ---- 25.12., wo das trainierte Lesen (MA-1) im Vergleich besser war als die Regeln ----
   ["nb-f2", [ORT, "wie ?viel uhr|wann", "los|anfangen|beginnt|beginnen|fangen|startet"], `fahrt|abfahrt|projekt|auftrag|losfahren|${P}`, { nur: [...PLAN, "ma"], statt: [/^.*$/u, (g) => `Wann beginnt die Schicht: ${g}`], vor: true }],
   ["wi-f10", ["wochen?|rechnung\\w*|kunden?|was", "ohne zahlungseingang|kein zahlungseingang|zahlungseingang fehlt|keinen zahlungseingang"], P, { nur: ["lnb", ...CHEF, "statistiker"], satz: "⇢wi-f10 Welche Rechnungen sind noch nicht bezahlt?", vor: true }],
-  ["wi-f34", ["gewinn|ergebnis", "bis heute|bisher|dieses jahr|diesen monat|aktuell"], `${ORT}|${KU}|projekt\\w*|baustelle\\w*|auftrag\\w*`, { nur: [...CHEF, "statistiker"], vor: true }],
+  ["wi-f35", ["gewinn|ergebnis", "dieses jahr|heuer"], `${ORT}|${KU}|projekt\\w*|baustelle\\w*|auftrag\\w*`, { nur: [...CHEF, "statistiker"], vor: true }],
+  ["wi-f34", ["gewinn|ergebnis", "bis heute|bisher|diesen monat|aktuell"], `${ORT}|${KU}|projekt\\w*|baustelle\\w*|auftrag\\w*`, { nur: [...CHEF, "statistiker"], vor: true }],
   ["wi-f6", ["stunden", `${KU}|kunden? (?!hat|haben|im|in|bekommen)\\w+`, "bekommen|erhalten|gekriegt|verbraucht"], `${P}|umsatz|rechnung\\w*|euro|kosten`, { nur: [...CHEF, "projektmanager", "statistiker", "lnb"], vor: true }],
   ["pro-f20", ["a ?\\d{4}|p ?\\d{4}", "budget\\w*", "verbraucht|prozent|ubrig|stand|wie viel|wieviel"], "nachtrag|geandert|wer|zuletzt", { nur: [...CHEF, "projektmanager", "statistiker"], vor: true }],
   ["koo-f7", ["uvv\\w*"], "", { nur: ["fuhrpark", ...CHEF, "einsatzleiter"], satz: "⇢koo-f7 uvv", vor: true }],
