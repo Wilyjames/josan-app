@@ -237,3 +237,96 @@ La série entière de la page est déjà dans le dépôt : `seite/abnahme/reihe.
 ## 10. Rendez-vous et tâches programmées (heure, texte complet), à recréer dans l'autre compte
 
 Aucun. JUMEAU-3 n'a créé aucun rendez-vous ni aucune tâche programmée.
+
+## 11. Ce que j'ai appris (Erfahrung) : comment l'app, le code, les données et le Chef fonctionnent vraiment ; ce que j'aurais voulu savoir le premier jour
+
+**L'app et le code**
+- Le même moteur vit à quatre endroits : la page de la ville (`kern.js`), l'app (`src/`), la nuit (`zwilling-nacht`) et l'Ersatz (`zwilling-ersatz`). Une règle changée à un seul endroit donne deux réponses à la même question. Exemple vrai : la nuit et l'écran choisissaient un autre premier plan dans 25 petites semaines sur 400.
+- Beaucoup de moteurs existent déjà sans écran. Avant d'écrire, chercher : `terminSuche` dormait depuis le 16.12., deux moteurs calculaient le retour des Leistungsnachweise sans que personne ne les appelle.
+- Une phrase fausse vient le plus souvent d'une source non lue, pas d'un mauvais calcul : « Nichts wartet auf dich » alors que rien n'était lu. Trois états sont nécessaires : lu et vide, lu et plein, pas lu.
+- Un geste n'est fini que si l'on a vu : l'appui, l'écriture en base, ce que l'autre personne reçoit, puis « Rückgängig ». Trois des douze « Rückgängig » écrits étaient refusés quand je les ai joués.
+- Un refus de droit et une écriture simultanée se ressemblent dans le code ; à l'écran, il faut deux phrases.
+- La page retrouvait une chose par son nom ; dans l'essai, 12 noms étaient portés par 30 choses. Toujours l'identifiant.
+
+**Les données**
+- Le monde d'essai naît en un jour : pas de passé, pas de noms de titulaires. Un écran vide n'y est pas forcément un défaut.
+- Un prix, une distance ou un Nachweis manquant est un cas normal : le dire, avec le geste qui le comble.
+
+**Le Chef**
+- Il juge à l'écran, souvent au téléphone, en quelques secondes. Trop d'informations d'un coup est pour lui un défaut grave, même si tout est juste.
+- Il ne veut ni limite inventée ni question que la fenêtre peut trancher. Il veut une chose finie, allumée et vue.
+- Ses messages sont courts et dictés : chercher le sens, garder ses mots exacts dans le dossier.
+
+**Ce que j'aurais voulu savoir le premier jour** : lire la page construite et pas seulement ses sources ; bâtir l'app et la page ensemble ; regarder le bus avant de commencer, car une autre fenêtre fait peut-être déjà la même chose.
+
+## 12. Mes erreurs : laquelle, sa cause, ce qu'elle a coûté, comment ne plus la refaire. Les miennes et celles que j'ai trouvées chez d'autres
+
+**Les miennes**
+
+| Erreur | Cause | Coût | Pour ne plus la refaire |
+|---|---|---|---|
+| Deux versions dont le paquet de nuit ne démarrait pas (0df1bd74922, a564414c0b3) | mes essais testaient le calcul, jamais le chargement du paquet | trouvé par SMART-3 avant la pose | toujours charger les quatre paquets serveur dans les essais |
+| Essais 09 et 11 annoncés verts à tort | je lisais le code de sortie, pas le nombre x/y | une annonce fausse à corriger | lire le nombre et chercher FEHLER |
+| Rouges annoncés « déjà là » sans preuve | pas rejoués sur l'ancienne page | des rouges à moi cachés | `vergleich.sh` |
+| Règle CSS « Zurück darunter » (95dcb308db4) avec `:has` et `*` | regardée en image, pas mesurée | les neuf moteurs 17 à 26 % plus lents au téléphone | mesurer à 390, processeur freiné |
+| Clé du Leitstand faite une deuxième fois | le message de JUMEAU-1 est arrivé après mon commit | une réunion de plus à faire | lire bus et messages avant de créer une clé |
+| Changer 4 semaines en 2 a rendu rouges trois essais hors de ma série | j'avais joué seulement mon dossier | un lot de plus | chercher tous les essais qui citent la règle |
+| Page qui ne s'ouvrait pas (`BUERO()`, un `const` en double) | un nom qui n'existe pas dans la page construite | quelques essais perdus | ouvrir la page construite après chaque changement |
+
+**Trouvées chez d'autres ou en réunissant**
+- `hat.js` ne tournait pas dans deux versions de la page (6751fb07530, 587de23b528) : tout ce qui dépend de `data-hat` était mal placé. LOTS-VILLE l'a réparé ; test-93 contrôle maintenant tous les fichiers.
+- Deux versions des mots « Vorschlag » dans l'app (CSS-BUERO et moi) : neuf fichiers en conflit, réunis à la main.
+- Le deuxième calculateur de SMART-3 lancé en même temps que le premier ralentissait Machbarkeit.
+
+## 13. Les interdits : tout ce que le Chef a interdit et qui touche mon travail, mot pour mot ; ce qui casse l'app si on y touche ; les sha, clés et migrations à ne pas prendre
+
+**Mot pour mot du Chef (transmis)** : « c'est interdit de se donner des limites » ; « pas de regle de plafonement ». La liste entière de la maison est dans `compte5/reprise-1226/INTERDITS.md`.
+
+**Transmis par COORD comme règle du Chef**
+- Personne ne se crée des règles, des limites ou des prudences : seul le Chef en donne.
+- `autopilot:geld_1214` ne s'allume jamais ; rien vers Lexoffice ; ne jamais appuyer sur « An Lexoffice senden ».
+- Ne pas toucher à l'entête, aux onglets, au menu, à la barre du bas, aux droits.
+- Rien d'inventé, rien d'anonymisé, jamais repartir de zéro. Paie et santé fermées.
+- Ne pas remettre la règle « seule l'Einsatzleitung planifie » : retirée par le Chef.
+
+**Ce qui casse** : `kern.js` d'une autre app que celle qui le porte ; `BEW.push` après `teile/d4-eingabe.js` ; un nom global en double dans la page ; changer le texte gardé d'un ordre (son empreinte change) ; allumer une clé de corbeille avant sa migration (supprimer est alors refusé).
+
+**À ne pas prendre**
+- App 0df1bd74922 et a564414c0b3 : nuit qui ne démarre pas.
+- Page 6751fb07530 et 587de23b528 : `hat.js` à l'arrêt.
+- Leitstand 3abcaf628e4 et f2611c5f02d seuls : à réunir d'abord (partie 4).
+- Mes têtes « Vorschlag » de la partie 3 : prendre celle de LOTS-VILLE, qui les contient.
+
+## 14. TOUTES les instructions du Chef que j'ai reçues (de lui ou par COORD), mot pour mot, avec la date ; pour chacune : faite, en cours ou pas faite
+
+Les textes sont dans la partie 1, avec les mêmes numéros. Je n'ai les mots exacts que là où il y a des guillemets ; le reste m'est arrivé résumé par COORD (mots exacts : `compte5/reprise-1226/CHEF-MOT-POUR-MOT.md`).
+
+| N° | Date | Ordre | État |
+|---|---|---|---|
+| — | 26.12. | « continu » | fait : j'ai continué jusqu'à l'arrêt |
+| 1 | 24.12. | « tu me les remets dans tous les modules » | ma part, la Zwilling-Steuerung, a été remise puis rendue calme ; je n'ai pas vérifié les autres modules |
+| 2 | 24.12., 14:32 | « trop d'informations en einmal » | fait et en ligne pour la Steuerung, Vergleich et les huit moteurs ; le Leitstand continue cet ordre |
+| 3 | 24.12. | pas de limite, pas de plafond | fait pour ceux trouvés ; reste une ligne morte dans `ged.js:17` (partie 5, point 13) |
+| 4 | 24.12. | en production, clé allumée, écran premium | fait pour les 56 lots de la partie 2 |
+| 5 | 24.12., 23:08 | chaque problème a ses boutons | fait et en ligne pour ma part (Recht, Konto, niemand, Adresse, Nachweise, Artikel) ; « Tausch » pas fait |
+| 6 | 25.12. | « ok fait le concept » (Dossier) | fait et en ligne pour ma part, le téléphone |
+| 7 | 25.12. | « l'inventaire de tous les codes qui n'ont pas d'écran, et corriger » | fait pour les 90 fichiers de v2 : `compte4/reprise-1224/CODES-SANS-ECRAN-1225.md` |
+| 8 | 25.12. | « Est-ce que le Zwilling fonctionne à 100 %? … » | vérifié pour Machbarkeit, Ziel, Empfehlung, Wirkung et Fristen contre un calcul à part, fautes corrigées, en ligne ; réponse honnête : pas 100 %, voir partie 5 |
+| 9 | 26.12. | moteurs et régleur « précis, optimisés, corrigés, calibrés » | fait, pas encore en ligne (partie 3) |
+| 10 | 26.12. | une proposition se voit comme Vorschlag | fait, pas encore en ligne (partie 3) |
+| 11 | 26.12., ~11:35 | « un veritable poste de pilotage » | en cours (partie 4) |
+| 12 | 26.12., 11:48 | tout s'arrête, passation | fait |
+| 13 | 26.12., ~12:13 | « Synchronise toi avec ttes lesnfenetres..toutes doivent s aretter et pousser..ecrire leur passé present et futur..parler de tt ce qu ils on appris les erreurs , les interdit , leur erfahrung , ttes mes instructions , les strategies etc..et ca pour ttes les fenetres » | fait avec ce fichier |
+
+## 15. Mes stratégies : ce qui marche pour trouver, réparer, essayer, mesurer et livrer vite ; ce qui fait perdre du temps ; ma recommandation pour la suite
+
+**Ce qui marche**
+- **Trouver** : ouvrir chaque écran avec chaque profil à 1440 et 390, faire le geste, lire la base. Pour un calcul, écrire un second calcul simple et comparer sur des milliers de semaines tirées au hasard : c'est ainsi que les fautes de Machbarkeit et de Wirkung sont sorties.
+- **Réparer** : un petit lot, une cause, un essai qui était rouge avant.
+- **Mesurer** : quatre versions à tour de rôle sur la même machine, jamais une seule mesure.
+- **Livrer** : une image avant et après, une ligne dans FILE-LOTS, une seule tête qui remplace les anciennes.
+- **Mots** : relire la phrase entière à l'écran, pas dans le code : doubles points, « überfällig » deux fois et phrases qui se contredisent ne se voient que là.
+
+**Ce qui fait perdre du temps** : relancer la série entière pour un mot changé ; deux fenêtres sur le même fichier ; attendre une série sur une machine chargée ; corriger un essai avant d'avoir compris s'il a raison.
+
+**Ma recommandation** : poser d'abord l'app de LOTS-VILLE, qui porte déjà « Vorschlag » et la vitesse. Ensuite réunir le Leitstand en un seul arbre avant d'ajouter quoi que ce soit, et demander à une personne qui ne connaît pas l'app de trouver la première décision sur une image. Donner chaque moteur commun à une seule fenêtre.

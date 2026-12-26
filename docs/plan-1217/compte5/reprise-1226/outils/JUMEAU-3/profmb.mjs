@@ -1,7 +1,7 @@
 // BEWEIS DER MOTOREN, die Zeit: vom Klick bis zur ersten Antwort, je Motor, an der großen Musterwoche (133 Schichten, 106 Personen). PS_NUR=390: Telefon mit vierfach gebremstem Prozessor.
 //   kalt = der Motor wird sofort nach dem Öffnen geklickt ; warm = noch einmal geklickt ; länger als 50 ms am Stück gerechnet heißt: Die Bewegung kann ruckeln
 //   PS_NUR=1440|390 PS_DIREKT=<ordner> PS_APP_DATEN=<daten.json> node abnahme/beweis-tempo.mjs [Durchgänge]
-import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import { start } from '../direkt-pruefstand.mjs'; import { P, D3, K0 } from '/tmp/claude-0/s/909545301215/scratchpad/seite/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/beweis-welt.mjs';
+import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import { start } from '../direkt-pruefstand.mjs'; import { P, D3, K0 } from './beweis-welt.mjs';
 const { chromium } = createRequire(import.meta.url)('/opt/node22/lib/node_modules/playwright'), B = +(process.env.PS_NUR || 1440), N = +process.argv[2] || 3, NAMEN = ['Ziel', 'Machbarkeit', 'Wirkung', 'Empfehlung', 'Absicherung', 'Fristen', 'Mehrkosten', 'Erfahrung', 'Autopilot'], NUR = process.env.PS_MOTOR == null ? null : process.env.PS_MOTOR.split(',').map(Number);
 const srv = await start(path.resolve(process.env.PS_DIREKT)), b = await chromium.launch(), M = NAMEN.map(() => ({ kalt: [], warm: [], block: [] }));
 for (let i = 0; i < 9; i++) for (let n = 0; n < N; n++) { if (NUR && !NUR.includes(i)) continue;
