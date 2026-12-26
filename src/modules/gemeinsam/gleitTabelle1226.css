@@ -13,7 +13,6 @@
   .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) td :is(.inp, select, .datum-feld) { min-width: 7rem; }
   .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) > tbody > tr > td[colspan] { white-space: normal; }
   .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_) > tbody > tr > :first-child { hyphens: auto; }
-  .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_):not(#_):not(#_) > :is(tbody, tfoot) > tr > :first-child .wchip { text-wrap: balance; }
   .shell .content :is(.tbl.gleit-schmal, .gleit-schmal > .tbl):not(#_):not(#_) > :is(thead, tbody, tfoot) > tr > :first-child:not([colspan]) { width: 6.25rem; min-width: 6.25rem; max-width: 6.25rem; white-space: nowrap; text-align: start; }
   /* eine kleine Eingabe in der Zeile bleibt eine Zeile */
   .shell .content :is(.tbl.gleit-tbl, .gleit-tbl > .tbl):not(#_):not(#_) > tbody > tr > td:has(.kf-lt-akt) { max-width: none; white-space: nowrap; }

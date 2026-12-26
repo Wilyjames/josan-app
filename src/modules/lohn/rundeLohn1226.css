@@ -39,3 +39,5 @@
 @media screen and (min-width: 641px) {
   .shell .content label:not(#_) > :is(input, .inp)[data-anker^="lohn.vma.s"] { margin-top: .3125rem; }
 }
+/* „Aufstockung 8 h —“ bricht nicht mehr zwischen Zahl und Einheit : beide Zeilen gleich lang */
+.shell .content table.tbl:not(#_):not(#_) > tbody > .lm-row > td > .wchip, .shell .content table.tbl:not(#_):not(#_) > tfoot td > .wchip { text-wrap: balance; }
