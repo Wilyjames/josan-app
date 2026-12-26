@@ -21,5 +21,8 @@ const AKTE_1223 = Object.freeze([
   ["        eintraege={kontrollen} gefallen={dokFehlt}", "        eintraege={kontrollen}"],
   ["        eintraege={entscheidungen} gefallen={dokFehlt || aktenFehlt}", "        eintraege={entscheidungen}"],
   ["      {aktenFehlt && <div className=\"akt-fehler\" role=\"alert\" data-anker=\"akte.akten-fehler\">{tt(AKTEN_LESEFEHLER)}</div>}\n", ""],
+  // K7 26.12.2026 : la lecture des Abweichungen dit sa chute (lib/audit/nkGelesen1226.js)
+  ["import { NK_QK, nkFuerBaustellen } from \"../../../lib/audit/nichtkonformitaeten.js\"; import { nkListeGelesen } from \"../../../lib/audit/nkGelesen1226.js\";", "import { nichtkonformitaetenRepository, NK_QK, nkFuerBaustellen } from \"../../../lib/audit/nichtkonformitaeten.js\";"],
+  ["queryFn: () => nkListeGelesen() });", "queryFn: () => nichtkonformitaetenRepository.liste() });"],
 ]);
 export const ohneAkte1223 = (t) => AKTE_1223.reduce((s, [neu, alt]) => { const x = s.split(neu); if (x.length !== 2) throw new Error(`NON PROUVÉ : AkteAnsicht.jsx, ajout trouvé ${x.length - 1} fois : ${neu.slice(0, 90)}`); return x.join(alt); }, t);
