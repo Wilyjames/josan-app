@@ -44,6 +44,7 @@ const geldKlar = (s) => s.replace(GELD, (m, v, n, w) => { const mal = GELD_WERT[
 /** « in der ersten Februarwoche », « die zweite Woche im März » : Montag bis Freitag, am Monatsanfang ab dem Ersten. */
 const WOCHE_NR = { erste: 1, ersten: 1, zweite: 2, zweiten: 2, dritte: 3, dritten: 3 }, ERSTE_WOCHE = /(^|\s)(?:(?:in\s+)?(?:der|die)\s+)?(?:(erste|zweite|dritte)n?\s+(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)woche|(erste|zweite|dritte)n?\s+woche\s+(?:im|vom)\s+(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember))(?!\p{L})/giu;
 /** Vor dem Text einer Nachricht oder Notiz ; ein Zitat bleibt. */
+const FRAGT_KW = /\?\s*$|(?:^|\s)(?:wer|wie|was|wann|wo|welche\p{L}*|ist|sind|hat|haben|brauch\p{L}*|gibt|fehlt|fehlen)(?!\p{L})/iu;
 const kopfRest = (s) => { const i = s.search(/:\s|["„“»«]/u); return i < 0 ? [s, ""] : [s.slice(0, i), s.slice(i)]; };
 
 const FLACH = (x) => klein(x).replace(/ß/gu, "ss").normalize("NFD").replace(/[\u0300-\u036f]/gu, ""), ALLERWELT = /^(?:bahnhof|strecke|bf|bü|gleis\p{L}*|haus|halle|nord|süd|ost|west|mitte|brücke|neu|alt|bau|los|teil|abschnitt|phase|km|kunde\p{L}*|projekt\p{L}*|nacht|tag|schicht\p{L}*|straße|stadt|weg|platz|sperrung|umbau|und|von|der|die|das|bei|am|im|an)$/iu;
@@ -57,7 +58,7 @@ function ortZusammen(s, orte) {
   return neu;
 }
 export function ortKlar(s0, welt) {
-  const s = ortZusammen(s0, orteIm(welt));
+  const s = ortZusammen(ortZusammen(s0, orteIm(welt)), maVon(welt).map((m) => txt(m && m.name).split(/\s+/u).slice(1).join(" ")).filter(Boolean));   // Z0 r16 : « sverre morgen tal » fragte nach morgen
   const orte = orteIm(welt); if (!orte.length || orteImSatz(s, welt).length) return s; const w = orte.map((o) => [o, o.split(/[\s\-/]+/u).filter(Boolean)]);
   for (const m of s.matchAll(/\p{L}[\p{L}\d]{2,}/gu)) {
     const k = klein(m[0]), hat = w.filter(([, l]) => l.slice(1).some((x) => klein(x) === k)), davor = s.slice(0, m.index); if (/[\p{L}\d-]$/u.test(davor) || ALLERWELT.test(k) || /^-/u.test(s.slice(m.index + m[0].length))) continue;
@@ -83,11 +84,16 @@ const BRIEF = /^(?:bitte\s+)?(?:sag|schreib|schick|teil|informier|richte)\p{L}*(
 /** Der Satz mit klarem Tag und klarem Wagen ; derselbe Satz, wenn nichts zu klären ist. */
 const ZAHLW = "(?:\\d{1,3}|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)", ORDW = "(?:\\d{1,2}\\.?|(?:ers|zwei|drit|vier|fünf|sechs|sieb|ach|neun|zehn|elf|zwölf|(?:drei|vier|fünf|sech|sieb|acht|neun)zehn)ten)", DOCH = "(?:(?:äh|ähm|nein|nee|ne|quatsch|halt|sorry|ach|doch)[ ,]+)*(?:nein|nee|quatsch|sorry)[ ,]+(?:(?:äh|ähm|ich mein(?:e|te)?|doch)[ ,]+)*";
 const KORR_ART = new RegExp(`((?:kunden?|kombi|bus|kastenwagen|kleinwagen|kasten wagen|klein wagen|kw|kalenderwoche|projekt|haus))\\s+(${ZAHLW})[ ,]+${DOCH}\\1\\s+(${ZAHLW})(?![\\p{L}\\d])`, "giu"), KORR_NUR = new RegExp(`((?:kombi|bus|kastenwagen|kleinwagen|kasten wagen|klein wagen|projekt))\\s+${ZAHLW}[ ,]+(?:(?:äh|ähm|öh|nein|nee|quatsch|sorry|ach|ich mein(?:e|te)?)[ ,]+)+(${ZAHLW})(?![\\p{L}\\d])`, "giu"), KORR_ORD2 = new RegExp(`(am |zum |vom )${ORDW}[ ,]+(?:äh|ähm|hm|ach)[ ,]+(?:am |zum |vom )(${ORDW})(?= )`, "giu"), KORR_ORD = new RegExp(`(am |zum |vom |den |dem )${ORDW}[ ,]+${DOCH}(?:am |zum |vom |den |dem )?(${ORDW})(?= )`, "giu");
+/** « der Bus fünf äh sechs » : nur das Verbesserte, sonst bleibt der Satz (auch für die Wache der Antworten). */
+export const verbessert = (s) => s.replace(KORR_ART, (_, a, _n, b) => `${a} ${b}`).replace(KORR_NUR, (_, a, b) => `${a} ${b}`);
+/** « in der ersten Januarwoche », « erste Woche im Januar » : die KW 1. « nächste wo » : nächste Woche. */
+const KW1 = /(^|\s)(?:(?:in|für)\s+)?(?:(?:der|die)\s+)?ersten?\s+(?:januar\s?woche|woche\s+(?:im|vom)\s+januar)(?!\p{L})/giu;
 export function werteKlar(roh, { jetzt = new Date(), welt = null, datum = true } = {}) {   // datum: false in der App des Mitarbeiters : seine Leser kennen « am 30. », nicht « am 30.12.2026 » (Z0 25.12)
   const q = txt(roh); { const f = /^(⇢\S+\s+)(.+)$/u.exec(q); if (f) return f[1] + werteKlar(f[2], { jetzt, welt, datum }); }   // die Frage hinter ihrer Marke wird genauso geklärt
   if (!q || q.length > 400 || q.startsWith("⇢") || /^(?:https?:|\+?\d[\d\s/]+$)/iu.test(q)) return q; const heute = berlinTag(jetzt); let [s, rest] = kopfRest(q); s = ganzeWoerter(nummerKlar(s), welt);
   s = s.replace(/(^|\s)(?:am\s+)?(erste[nr]?|zweite[nr]?|1\.|2\.)\s+(?:weihnachts)?(?:feier)?tag(?=\s|[?!.,]|$)(?:\s+(?:also\s+)?(?:morgen|übermorgen|heute)(?=\s|[?!.,]|$))?/giu, (g, v, n) => (/feiertag|weihnacht/iu.test(g) ? `${v}am ${/^(?:e|1)/iu.test(n) ? 25 : 26}.12.${+heute.slice(0, 4) - (heute.slice(5, 7) < "03" ? 1 : 0)}` : g));   // Z0 26.12 : « am zweiten Feiertag » wurde der 2. Januar
   s = s.replace(/(^|\s)(nächste[rn]?|kommende[rn]?|letzte[rn]?|vorige[rn]?|diese[rn]?) wo(?=\s+(?:urlaub|frei|krank|da|weg|nicht|noch|in|auf|alles?|so|geplant|eingeteilt)(?!\p{L})|\s*[?.!]*$)/giu, "$1$2 Woche");   // Z0 26.12 : « wer hat nächste wo urlaub »
+  if (FRAGT_KW.test(q) && !/(?:^|\s)(?:urlaub|frei|ferien|krank)(?!\p{L})/iu.test(s)) s = s.replace(KW1, (_, v) => `${v}in KW 1`); s = s.replace(/(^|\s)(nächste[rn]?|letzte[rn]?|diese[rn]?)\s+wo(?=\s+(?!die|der|das|wir|ist)\p{L}|\s*[?.!]*$)/giu, "$1$2 Woche");
   s = s.replace(/(^|[^\p{L}])f\s+s\s+g(?!\p{L})/giu, "$1FSG").replace(/(^|[^\p{L}])f\s+w\s+d(?!\p{L})/giu, "$1FWD").replace(/(^|[^\p{L}])infra\s+go(?!\p{L})/giu, "$1InfraGo");   // Z0 t25 : das Mikrofon buchstabiert die Firma
   if (/\?\s*$|^\s*(?:wer|wie|was|wann|wo|welche\p{L}*|hat|haben|ist|sind|sin)(?!\p{L})/iu.test(q)) s = s.replace(/(^|\s)(am\s+)?mo(?=\s|[?!.,]|$)/giu, (_, v, a) => `${v}${a || (v ? "am " : "")}Montag`);   // « welches auto is mo no frei »
   s = s.replace(KORR_ART, (_, a, _n, b) => `${a} ${b}`).replace(KORR_NUR, (_, a, b) => `${a} ${b}`).replace(KORR_ORD, (_, a, b) => `${a || ""}${b}`).replace(KORR_ORD2, (_, a, b) => `${a}${b}`);   // Z0 25.12 : « Kunde zwei äh nein Kunde drei », « am dritten nein am vierten Januar » : das Zweite gilt
