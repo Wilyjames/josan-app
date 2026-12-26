@@ -103,6 +103,14 @@ describe("③ un vrai build, AN", () => {
     expect(fs.readdirSync(path.join(dist, "assets")).some((f) => /^DispoTeamLeiste-[\w-]+\.js$/.test(f))).toBe(true); expect(liste.some((f) => f.includes("DispoTeamLeiste"))).toBe(false);
     expect(fs.readFileSync(path.join(RACINE, "public/sw.js"), "utf8")).toContain("DispoTeamLeiste-[^/]+"); expect(fs.readFileSync(path.join(RACINE, "src/modules/smart/lageErste.js"), "utf8")).toMatch(/letzteRolleLesen\(\) !== "mitarbeiter"\) import\("\.\.\/zwillingRegler\/leitstand\/vorab1224\.js"\)/);
   });
+  it("26.12.2026 : « Frag Wily » d'un salarié (l'assistant, son catalogue, ses lectures) ne tire pas le bureau ; il est dans la réserve hors ligne", () => {
+    const A = path.join(dist, "assets"), alle = fs.readdirSync(A), liste = JSON.parse(fs.readFileSync(path.join(dist, "sw.js"), "utf8").match(/MA_VORRAT ?= ?(\[[^;]*?\])/)[1]);
+    // mesuré avant : ouvrir le chat chargeait geteilt-spaet, -mz, -app-spaet, -beginn, -buero et faul-ville (≈ 4 Mo gz)
+    for (const n of ["geteilt-frage", "geteilt-fragen", "geteilt-ma-spaet"]) {
+      const f = alle.find((x) => new RegExp(`^${n}-[\\w-]{8}\\.js$`).test(x)); expect(f, n).toBeTruthy(); expect(liste, n).toContain("/assets/" + f);
+      expect([...fs.readFileSync(path.join(A, f), "utf8").matchAll(/from\s*["'`]\.\/(geteilt-(?:app-spaet|beginn|buero|spaet|spaet-frage|mz)|faul-ville)-/g)].map((m) => m[1]), n).toEqual([]);
+    }
+  });
   it("25.12.2026 : ce que l'accueil du Mitarbeiter demande après coup ne tire aucun écran tardif du bureau", () => {
     const A = path.join(dist, "assets"), alle = fs.readdirSync(A);
     for (const n of ["geteilt-blaetter", "geteilt-lauf", "faul-klein"]) {
