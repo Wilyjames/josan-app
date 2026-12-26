@@ -61,7 +61,7 @@ describe("S33 — l'écran DIT ce que le départ a laissé derrière lui", () =>
   });
 
   it("la position encore DEHORS porte son chip « 🚪 Empfänger entfernt »", () => {
-    expect(VERFOLGUNG).toContain('🚪 {tt("Empfänger entfernt")}');
+    expect(VERFOLGUNG).toContain('{zeichen("🚪")} {tt("Empfänger entfernt")}');
     expect(VERFOLGUNG).toContain(
       'title={tt("Der Empfänger wurde aus dem Datencenter entfernt. Nichts wurde automatisch zurückgebucht.")}');
   });

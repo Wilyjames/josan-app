@@ -34,7 +34,7 @@ describe("UK-06 · le Typ quitte l'écran", () => {
 
   it("la carte ne dit plus « · Typ » à côté du nom", () => {
     expect(SRC).not.toContain('{u.typ ? <span className="dim">');
-    expect(SRC).toContain('🏠 {u.name}</b>');
+    expect(SRC).toContain('{zeichen("🏠")} {u.name}</b>');
   });
 
   it("rien n'est effacé : UNTERKUNFT_TYPEN reste exporté pour les données déjà écrites", () => {

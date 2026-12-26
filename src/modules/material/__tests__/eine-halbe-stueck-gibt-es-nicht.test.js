@@ -220,7 +220,8 @@ describe("§17.22 ⑦ la feuille RENDUE dit la demi-pièce aux deux portes", () 
 
   it("à la SORTIE : bandeau, bouton mort, cause dans le title", () => {
     const html = feuille("ausgabe", 0.5);
-    expect(html).toContain(`<div class="warnrow" style="grid-column:1 / -1">⚠️ <b>${PHRASE}</b></div>`);
+    // 26.12.2026 : gezeichnetes Zeichen statt Emoji ; « § » = genau diese Ikone.
+    expect(html.replace(/<span class="zeichen"[^>]*>.*?<\/span>/g, "§")).toContain(`<div class="warnrow" style="grid-column:1 / -1">§ <b>${PHRASE}</b></div>`);
     expect(html).toContain(`<button class="btn-prim" disabled="" title="${PHRASE}" data-anker="material.ausgabe-buchen">`);
   });
 

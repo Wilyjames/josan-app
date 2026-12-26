@@ -177,7 +177,7 @@ describe("n°328 · KETTE — ce que le dépôt écrit, ce que la porte annonce,
     expect(VERTRAEGE_VUE, "la boîte du contrat").toMatch(/frage\(\{[^}]*Vertrag beenden\?/s);
     expect(VERTRAEGE_VUE).toMatch(/text:\s*vertragBezeichnung\(v, hausVon\(v\.unterkunftId\)\)/);
     expect(VERTRAEGE_VUE, "et la carte dit les mêmes mots que la boîte")
-      .toMatch(/uk-name">📄 \{vertragBezeichnung\(v, haus\)\}/);
+      .toMatch(/uk-name">\{zeichen\("📄"\)\} \{vertragBezeichnung\(v, haus\)\}/);
     expect(ZUORDNUNGEN_VUE).toMatch(/text:\s*zuordnungBezeichnung\(z,/);
     // plus aucun `X.name || X.id` sur un type sans `name`
     expect(VERTRAEGE_VUE).not.toMatch(/v\.name\s*\|\|\s*v\.id/);

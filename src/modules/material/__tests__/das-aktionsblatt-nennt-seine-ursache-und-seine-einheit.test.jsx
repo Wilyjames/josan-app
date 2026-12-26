@@ -46,9 +46,11 @@ const SHEET = fs.readFileSync(path.join(process.cwd(),
 const artikel = (einheit) => ({ id: "a1", name: "Kabel", einheit, bestand: 100, kategorie: "signalmittel" });
 const BEW = [{ id: "b1", artikelId: "a1", typ: "ausgabe", menge: 50, baustelle: "BS-Nord",
   wer: "Lager", empfaenger: "Bertil", datum: "2026-11-01" }];
-const feuille = (einheit, p = {}) => renderToStaticMarkup(createElement(MaterialAktionSheet, {
+// 26.12.2026 : das Zeichen ist gezeichnet (zeichen()) statt Emoji ; « § » steht für genau diese Ikone, der Rest bleibt wörtlich geprüft.
+const glatt = (h) => h.replace(/<span class="zeichen"[^>]*>.*?<\/span>/g, "§");
+const feuille = (einheit, p = {}) => glatt(renderToStaticMarkup(createElement(MaterialAktionSheet, {
   artikel: artikel(einheit), bewegungen: BEW, baustellen: ["BS-Nord"], mitarbeiter: [{ id: "p1", name: "Bertil" }],
-  wer: "Lager", mat: { rueckgaben: [] }, onClose: () => {}, toast: () => {}, darfSchreiben: true, ...p }));
+  wer: "Lager", mat: { rueckgaben: [] }, onClose: () => {}, toast: () => {}, darfSchreiben: true, ...p })));
 
 const PLAFOND = "Rückgabemenge ist höher als die ausgegebene Menge";
 const MANQUE = "Fehlt: Von welcher Baustelle zurück?";
@@ -57,7 +59,7 @@ describe("§17.27 ① le retour sans chantier nomme SA cause, pas une autre", ()
   const sansChantier = feuille("Meter", { startModus: "rueckgabe", vorgabe: { menge: 2 } });
 
   it("le bandeau dit ce qui manque — le champ lui-même", () => {
-    expect(sansChantier).toContain(`<div class="warnrow" style="grid-column:1 / -1">⚠️ <b>${MANQUE}</b></div>`);
+    expect(sansChantier).toContain(`<div class="warnrow" style="grid-column:1 / -1">§ <b>${MANQUE}</b></div>`);
   });
 
   it("et NE DIT PLUS le faux plafond (« möglich 0, zu viel 2 »)", () => {
@@ -71,7 +73,7 @@ describe("§17.27 ① le retour sans chantier nomme SA cause, pas une autre", ()
 
   it("TÉMOIN — avec un chantier choisi, le VRAI plafond revient : rien n'a été muselé", () => {
     const html = feuille("Meter", { startModus: "rueckgabe", vorgabe: { baustelle: "BS-Nord", menge: 60 } });
-    expect(html).toContain(`⚠️ <b>${PLAFOND}: gewählt 60, möglich 50, zu viel 10.</b>`);
+    expect(html).toContain(`§ <b>${PLAFOND}: gewählt 60, möglich 50, zu viel 10.</b>`);
     expect(html).not.toContain(MANQUE);
   });
 
@@ -110,8 +112,8 @@ describe("§17.27 ② la feuille rendue dit de QUOI elle parle", () => {
   });
 
   it("« Aktuell auf Baustellen » — l'unité se pose HORS de la colonne `tnum`, qui garde son alignement", () => {
-    expect(m).toContain('<span class="grow">🚧 BS-Nord</span><b class="tnum">50</b><span class="fns"> Meter</span>');
-    expect(s).toContain('<span class="grow">🚧 BS-Nord</span><b class="tnum">50</b></div>');
+    expect(m).toContain('<span class="grow">§ BS-Nord</span><b class="tnum">50</b><span class="fns"> Meter</span>');
+    expect(s).toContain('<span class="grow">§ BS-Nord</span><b class="tnum">50</b></div>');
   });
 
   it("les deux plafonds écrits dans un champ de saisie", () => {

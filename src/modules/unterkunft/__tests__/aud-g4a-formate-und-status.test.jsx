@@ -28,7 +28,9 @@ describe("AUD-D12-005 · les dates de l'Unterkunft se lisent TT.MM.JJJJ", () => 
   it("Verträge et Übersicht ne rendent plus `{v.von}` / `z.monat` bruts", () => {
     const vertraege = lies("../components/UnterkunftVertraege.jsx");
     expect(vertraege).not.toContain("📆 {v.von} → {v.bis");
-    expect(vertraege).toContain("📆 {datumDe(v.von)} → {v.bis ? datumDe(v.bis) : tt(\"offen\")}");
+    // Kalenderzeichen seit 26.12.2026 gezeichnet statt Emoji ; das Datum bleibt formatiert.
+    expect(vertraege).not.toContain('{zeichen("📆")} {v.von}');
+    expect(vertraege).toContain("{zeichen(\"📆\")} {datumDe(v.von)} → {v.bis ? datumDe(v.bis) : tt(\"offen\")}");
     const ue = lies("../components/UnterkunftUebersicht.jsx");
     expect(ue).not.toMatch(/\(\$\{a\.v\.bis\}\)/);
     expect(ue).toContain("${tt(\"kündbar bis\")} ${datumDe(a.deadline)}");

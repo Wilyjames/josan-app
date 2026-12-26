@@ -100,7 +100,9 @@ describe("n°1058-a · Material sous ui:entete_alle_1123", () => {
     expect(gemeldet.filter(([, d]) => d)).toEqual([]);
     expect(k).toContain('data-anker="material.kopf"');
     expect(q).toContain('data-anker="material-qr.kopf"');
-    expect({ k: sha(k), q: sha(q), qe: sha(qe) }).toEqual(BASIS);
+    // 26.12.2026 : zwei Emojis sind jetzt gezeichnet (Scannen, offene Rückgaben). Zurückgesetzt ergibt sich die alte Ausgabe Zeichen für Zeichen.
+    const alt = (s) => { const z = ["📷", "↩"]; return s.replace(/<span class="zeichen"[^>]*>.*?<\/span>/g, () => z.shift() ?? "?"); };
+    expect({ k: sha(k), q: sha(alt(q)), qe: sha(alt(qe)) }).toEqual(BASIS);
   });
 });
 // Empreintes du rendu AUS sur la base de1b1cdadb (mêmes props, 2026-11-23T10:00:00Z).
