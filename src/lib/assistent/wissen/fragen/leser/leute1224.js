@@ -2,7 +2,8 @@
 import { gleicherName } from "../../../../format.js";
 import { hatRecht } from "../../../../rechte.js"; import { ansichtenVon } from "../../../../roles.js"; import { BUERO_PROFILE } from "../../szenario.js";
 import { istMedizinisch } from "../../../../../modules/verwaltung/logic.js";
-import { darfKrankZahl } from "./mehrLohn.js"; import { freieNachweise } from "./nachweise1224.js";
+import { darfKrankZahl } from "./mehrLohn.js"; import { artSichtbar, freieNachweise, NUR_SCHEINE } from "./nachweise1224.js";
+import { maUnterkunftAm } from "../../../../../modules/unterkunft/logic.js";
 import { rueckfrage, montagVon, satz, zahlWort, txt, liste, lebt, datum, tagWort, spanne, plusTage, beruehrt, inZeit, einmal, nameVon, aktive, schichtenIn, leerImFeld, siehtNicht, uhr, zahl } from "../werkzeug.js";
 import { flachWorte } from "../../../themaWahl1224.js"; import { zweiZeiten, zeitDer, schwelle, erfuellt, schwelleWort, leuteDer, wortlaut, tage, jeName } from "./abfrage1224.js";
 
@@ -23,6 +24,7 @@ const FELD = {
 };
 const naechsterGeburtstag = (iso, heute) => { const md = txt(iso).slice(5, 10); if (!/^\d\d-\d\d$/.test(md)) return ""; const j = +heute.slice(0, 4); return `${j}-${md}` >= heute ? `${j}-${md}` : `${j + 1}-${md}`; };
 
+const hausJetzt = (x, m) => { const h = liste((x.q.unterkunft || {}).liste).filter((u) => lebt(u) && !u.archiviert), d = (txt(m.id) && maUnterkunftAm(h, txt(m.id), x.heute)) || maUnterkunftAm(h, txt(m.name), x.heute); return d ? txt(d.unterkunft.name) : ""; };
 function angabe(x) {
   const k = (/^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], F = FELD[k], wer = leuteDer(x), da = aktive(x), t = ` ${wortlaut(x)} `;
   if (k === "schuhgroesse") return satz(`${wer.length ? `${wer.map((m) => txt(m.name)).join(", ")}: ` : ""}Eine Schuhgröße oder Kleidergröße je Person hat die App nicht.`, [], { ziel: { view: "psakleidung" }, grenze: "Größen stehen nur bei den Artikeln der Schutzkleidung und bei jeder Ausgabe. Frag mich: „Welche Schutzausrüstung ist ausgegeben?“" });
@@ -32,6 +34,8 @@ function angabe(x) {
     const zeilen = wer.map((m) => ({ m, w: F.wert(m) })), eine = zeilen[0];
     if (k === "sprache" && /deutsch|sprich|sprech/.test(t) && !/app|nachricht|schreib/.test(t)) return satz(`${txt(eine.m.name)}: Die App ist auf ${eine.w || "Deutsch"} eingestellt.`, [], { ziel: STAMM, grenze: "Wie gut jemand eine Sprache spricht, steht nicht in der App. Das hier ist nur die gewählte Sprache der App." });
     if (k === "eintritt" && eine.w && zeilen.length === 1) return satz(txt(eine.m.eintritt).slice(0, 10) > x.heute ? `${txt(eine.m.name)} fängt am ${eine.w} bei uns an.` : `${txt(eine.m.name)} ist seit ${eine.w} bei uns.`, [], { ziel: STAMM });
+    const haus = k === "adresse" && x.q.unterkunft ? hausJetzt(x, eine.m) : null, dazu = haus == null ? [] : [{ text: haus ? `Schläft gerade in ${haus}` : "Gerade in keiner Unterkunft", ziel: { view: "unterkunft" } }];   // Z0 q13 : « wo wohnt … grad » meint beides
+    if (zeilen.length === 1 && dazu.length) return satz(eine.w ? `${txt(eine.m.name)}, ${F.wort}: ${eine.w}.` : `${txt(eine.m.name)}: Es ist ${F.kein} eingetragen.`, dazu, { ziel: STAMM });
     if (zeilen.length === 1) return eine.w ? satz(`${txt(eine.m.name)}, ${F.wort}: ${eine.w}.`, [], { ziel: STAMM, ...(k === "adresse" && /noch|alte|neue|geandert/.test(t) ? { grenze: "Das ist die Adresse, die jetzt eingetragen ist." } : {}) }) : leerImFeld(`${txt(eine.m.name)}: Es ist ${F.kein} eingetragen.`, STAMM);
     return satz(`${F.wort} von ${zeilen.map((e) => txt(e.m.name)).join(" und ")}:`, zeilen.map((e) => ({ text: `${txt(e.m.name)}: ${e.w || "nicht eingetragen"}`, ziel: STAMM })), { ziel: STAMM });
   }
@@ -50,10 +54,10 @@ function angabe(x) {
 // ---- les preuves : une personne, une sorte, une échéance
 const ART = [[/g ?25|g ?41|arzt|untersuchung|vorsorge/, /g ?25|g ?41|arzt|untersuchung|vorsorge/, "Untersuchung", true], [/hbup|350/, /350|hbup/, "HBÜP"], [/\bbup|bahnubergang|325/, /bup|325/, "BÜP"], [/\bsas\b|schaltantrag|300/, /\bsas\b|300|schaltantrag|aufsicht/, "SAS"], [/\bsa\b|sakra|sicherungsaufsicht|aufsicht|150/, /\bsa\b|150|sakra|aufsicht/, "SA"], [/\bsipo|sicherungsposten|\b100\b|\bsi\b/, /sipo|\b100\b|\bsi\b|sicherungsposten/, "SiPo"], [/\bbae\b|bahnerder/, /bae|bahnerder/, "Bahnerder"], [/\bhib\b|hilfsbediener/, /hib/, "HIB"], [/atws/, /atws/, "ATWS"], [/erst\w* ?hilfe|ersthelfer/, /erste hilfe|ersthelfer/, "Erste Hilfe"], [/aufenthalt|arbeitserlaubnis/, /aufenthalt|arbeitserlaubnis/, "Aufenthaltstitel und Arbeitserlaubnis"], [/psycholog/, /psycholog/, "Psychologische Untersuchung", true]];
 export const nachweisArt = (t) => ART.find(([re]) => re.test(t)) || null;
-function nachweise(x) {
+export function nachweise(x) {
   const t = ` ${wortlaut(x)} `, v = x.q.verwaltung, art = nachweisArt(t), wer = leuteDer(x), gesund = hatRecht("personal.gesundheit_lesen", x.drole, ["master", "chefin", "verwaltung"]), aktivIds = new Map(aktive(x).map((m) => [txt(m.id), txt(m.name)]));
   if (art && art[3] && !gesund) return siehtNicht("Untersuchungen", "Gesundheits-Nachweise zeigt nur die Verwaltung, unter Dokumente & Scheine.", null);
-  const typen = new Map(liste(v.dokumentTypen).filter((d) => (gesund && art && art[3]) || !istMedizinisch(d.kategorie)).map((d) => [d.id, d])), passt = (name) => !art || art[1].test(` ${name.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u")} `);
+  const typen = new Map(liste(v.dokumentTypen).filter((d) => ((gesund && art && art[3]) || !istMedizinisch(d.kategorie)) && artSichtbar(x, d.kategorie)).map((d) => [d.id, d])), passt = (name) => !art || art[1].test(` ${name.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u")} `);
   const zeilen = [...liste(v.maDokumente).filter((d) => lebt(d) && typen.has(d.typId)).map((d) => ({ id: txt(d.mitarbeiterId), was: txt(typen.get(d.typId).name), bis: txt(d.ablaufAm).slice(0, 10) })), ...freieNachweise(x).map((q) => ({ id: txt(q.maId), was: txt(q.name), bis: txt(q.bis).slice(0, 10) }))].filter((d) => aktivIds.has(d.id) && passt(d.was) && (gesund || !/g ?25|arzt|untersuchung/i.test(d.was)));
   // Der längste Nachweis je Person und Art zählt.
   const je = new Map(); for (const d of zeilen) { const k = `${d.id}|${art ? art[2] : d.was}`, a = je.get(k); if (!a || !d.bis || (a.bis && d.bis > a.bis)) je.set(k, d); }
@@ -62,7 +66,7 @@ function nachweise(x) {
     const hier = l.filter((d) => wer.some((m) => txt(m.id) === d.id)).sort((a, b) => a.bis.localeCompare(b.bis)), name = wer.map((m) => txt(m.name)).join(" und ");
     if (!hier.length) { const alle = liste(v.maDokumente).some((d) => lebt(d) && wer.some((m) => txt(m.id) === txt(d.mitarbeiterId))); return leerImFeld(`${name}: ${art ? `Es ist kein Nachweis „${wort}“ eingetragen.` : "Es ist kein Nachweis eingetragen."}`, DOK, alle && art ? [{ text: "Andere Nachweise sind da. Frag mich: „Welche Nachweise hat die Person?“", ziel: DOK }] : []); }
     if (wer.length === 1 && art) { const d = hier[hier.length - 1]; return satz(`${name}: ${d.was} ${!d.bis ? "ist eingetragen, ohne Ablaufdatum" : d.bis < x.heute ? `ist am ${datum(d.bis)} abgelaufen` : `gilt bis ${datum(d.bis)}`}.`, hier.length > 1 ? hier.map((e) => ({ text: `${e.was}: ${stand(e)}`, ziel: DOK })) : [], ende); }
-    const weg = hier.filter((d) => d.bis && d.bis < x.heute).length; return satz(`${name}: ${zahlWort(hier.length, "Nachweis", "Nachweise")}${weg ? `, ${weg} abgelaufen` : ", alle gültig"}.`, hier.map((d) => ({ text: `${wer.length > 1 ? `${d.n}: ` : ""}${d.was}, ${stand(d)}`, ziel: DOK })), ende);
+    const weg = hier.filter((d) => d.bis && d.bis < x.heute).length; return satz(`${name}: ${zahlWort(hier.length, "Nachweis", "Nachweise")}${weg ? (hier.length === 1 ? ", abgelaufen" : `, ${weg} abgelaufen`) : hier.length === 1 ? ", gültig" : ", alle gültig"}.`, hier.map((d) => ({ text: `${wer.length > 1 ? `${d.n}: ` : ""}${d.was}, ${stand(d)}`, ziel: DOK })), ende);
   }
   const imEinsatz = / arbeitet| eingesetzt| eingeplant| im einsatz/.test(t);
   if (imEinsatz) {
@@ -148,9 +152,9 @@ function ruhe(x) {
 }
 
 export const LEUTE = {
-  "pers-f30": { titel: "Angaben zu einer Person", quelle: "Stammdaten", ansicht: "stamm", mehrere: true, braucht: ["stammdaten"], leser: angabe },
+  "pers-f30": { titel: "Angaben zu einer Person", quelle: "Stammdaten", ansicht: "stamm", mehrere: true, braucht: ["stammdaten"], gern: ["unterkunft"], gernNicht: (n, f) => n === "unterkunft" && !/wohnt|wohnen/i.test(txt(f.roh || f.text)), leser: angabe },
   "lohn-f32": { titel: "Steuerklasse", quelle: "Stammdaten", ansicht: "loehne", mehrere: true, braucht: ["stammdaten"], leser: angabe },   // die Lohnbuchhaltung sieht sie auf ihrem Schirm « Löhne », ohne die Stammdaten
-  "pers-f31": { titel: "Nachweise", quelle: "Verwaltung (Nachweise), dazu die selbst eingetragenen", ansicht: "dokumente", mehrere: true, braucht: ["verwaltung", "stammdaten"], gern: ["qualis", "plan"], leser: nachweise },
+  "pers-f31": { titel: "Nachweise", quelle: "Verwaltung (Nachweise), dazu die selbst eingetragenen", ansicht: "dokumente", ansichtFrei: NUR_SCHEINE, mehrere: true, braucht: ["verwaltung", "stammdaten"], gern: ["qualis", "plan"], leser: nachweise },
   "pers-f32": { titel: "Krankheitstage", quelle: "Abwesenheiten (Krankmeldungen)", ansicht: "abwesenheiten", darf: darfKrankZahl, mehrere: true, braucht: ["antraege", "stammdaten"], leser: krank },
   "pers-f33": { titel: "Urlaubsanträge", quelle: "Anträge (Urlaub)", ansicht: "antr", mehrere: true, braucht: ["antraege", "stammdaten"], leser: urlaubStand },
   "pers-f34": { titel: "Genommener Urlaub", quelle: "Anträge (genehmigter Urlaub)", ansicht: "antr", mehrere: true, braucht: ["antraege", "stammdaten"], gern: ["verwaltung", "buero"], gernNur: { verwaltung: ["chefin", "master", "verwaltung"], buero: ["chefin", "master", "verwaltung"] }, leser: urlaubTage },

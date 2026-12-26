@@ -26,7 +26,9 @@ describe("fix:karte_ruhig_1224", () => {
   });
   it("la pause s'allonge : 10 min, 1 h, 6 h, 24 h, pas plus ; une réponse remet à zéro", async () => {
     for (const min of [10, 60, 360, 1440, 1440]) { expect((await oeffnen(true)).photon).toBe(1); jetzt += (min - 1) * 60000; expect((await oeffnen(true)).photon, String(min)).toBe(0); jetzt += 2 * 60000; }
-    photon = 200; expect(await oeffnen(true)).toMatchObject({ stumm: 0, photon: 4 }); photon = 429; expect((await oeffnen(true)).photon).toBe(1); jetzt += 11 * 60000; expect((await oeffnen(true)).photon).toBe(1);
+    photon = 200; expect(await oeffnen(true)).toMatchObject({ stumm: 0, photon: 4 });
+    expect(await oeffnen(true)).toMatchObject({ stumm: 0, photon: 0 });   // 25.12.2026 : dites inconnues par tous, elles ne sont plus redemandées (adresseEinmal1225.js)
+    localStorage.setItem("josan:geo:unbekannt", "{}"); photon = 429; expect((await oeffnen(true)).photon).toBe(1); jetzt += 11 * 60000; expect((await oeffnen(true)).photon).toBe(1);
   });
   it("hors ligne n'accuse aucun service ; une horloge reculée ne bloque pas ; stockage cassé : la page s'en souvient", async () => {
     const { R } = await oeffnen(true); expect(R.karteRuht("photon")).toBe(true); expect(R.karteRuht("nominatim")).toBe(false); jetzt -= 30 * 86400000; expect(R.karteRuht("photon")).toBe(false);

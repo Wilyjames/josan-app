@@ -402,7 +402,7 @@ Kannst du die KI ausschalten?
 schalt d KI aus
 mach die KI aus bittschön
 schallt die KI aus
-## wort-merken chefin
+## wort-merken master
 Merk dir das Wort: Musti heißt Musterstadt Gbf
 Merk dir: Musti heißt Musterstadt Gbf
 Musti heißt Musterstadt Gbf
