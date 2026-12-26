@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/687327223214/scratchpad; cd $S/w22; cp $S/halt.test.js src/__tests__/wily-1224/halt.test.js; AUS=$S/halt.aus NODE_OPTIONS=--max-old-space-size=3000 npx vitest run src/__tests__/wily-1224/halt.test.js -t halt > $S/halt.log 2>&1 || tail -20 $S/halt.log; rm src/__tests__/wily-1224/halt.test.js

@@ -1,0 +1,91 @@
+<!--meta
+{
+  "titel": "Gespräch mit Wily",
+  "reihe": "wily", "platz": 1,
+  "rahmen": "buero", "profil": "chef", "aktiv": "cockpit",
+  "pfad": ["Cockpit", "Wily"],
+  "h": 1150,
+  "interaktiv": true,
+  "varianten": ["dunkel", "tel", "tel-dunkel"],
+  "neu": true,
+  "ziel": ["src/modules/wilyPlattform1224/stil/gespraech.css (Kleid)", "src/modules/assistent/components/AssistentFrage.jsx (S5)"],
+  "deckt": ["W-15", "W-16", "W-17", "W-23", "W-24", "W-26", "W-28"]
+}
+-->
+<div class="wp-leiste">
+  <div class="wp-leiste-links">
+    <a class="wp-wortmarke" href="Start.dc.html"><img src="@@w-hell@@" alt="" class="wp-nur-hell"><img src="@@w-marine@@" alt="" class="wp-nur-dunkel">Wily</a>
+    <a class="wp-reiter" href="Start.dc.html">Start</a>
+    <a class="wp-reiter" href="Heute.dc.html">Heute <em>6</em></a>
+    <a class="wp-reiter wp-reiter-an" href="Gespraech.dc.html">Gespräch</a>
+    <a class="wp-reiter" href="Smart.dc.html">Smart <em>4</em></a>
+    <a class="wp-reiter" href="Start.dc.html">Digitaler Zwilling</a>
+    <a class="wp-reiter" href="Auftraege.dc.html">Aufträge</a>
+  </div>
+  <div class="wp-leiste-rechts">
+    <a class="wp-kn wp-kn-still" href="Start.dc.html">[[ic:history:17]]Verlauf</a>
+    <a class="wp-kn wp-kn-still" href="Start.dc.html">[[ic:star:17]]Favoriten</a>
+  </div>
+</div>
+
+<div class="wp-f">
+  <p class="wp-f-ich">Wer fehlt morgen, und wer kann einspringen?</p>
+
+  <article class="wp-f-antwort">
+    <h2 class="wp-f-satz">Morgen fehlt in Testdorf&nbsp;BÜ eine Person.</h2>
+    <div class="wp-f-zeilen">
+      <div class="wp-f-zeile"><div><b>Testdorf BÜ</b><span>Fr 25. Dez. · 06:00–14:00 Uhr</span></div><em>1 SiPo fehlt</em></div>
+      <div class="wp-f-zeile"><div><b>Bruno Probst-Probe</b><span>frei · Nachweis gültig · 12 km · 11 Std. Ruhe</span></div><button type="button" class="wp-f-tat">Einplanen</button></div>
+      <div class="wp-f-zeile"><div><b>Ida Fantasius</b><span>frei · Nachweis gültig · 31 km · 14 Std. Ruhe</span></div><button type="button" class="wp-f-tat">Einplanen</button></div>
+    </div>
+    <footer class="wp-f-fuss">
+      <span>Aus Wochenplan und Nachweisen · 18:42 Uhr</span>
+      <span class="wp-f-links"><button type="button">Warum?</button><button type="button">Im Zwilling ansehen</button><button type="button" class="wp-f-ic" aria-label="Merken">[[ic:star:17]]</button><button type="button" class="wp-f-ic" aria-label="Vorlesen">[[ic:volume:17]]</button></span>
+    </footer>
+  </article>
+
+  <p class="wp-f-ich">Nimm Bruno und schreib es ihm.</p>
+
+  <sc-if value="{{ offen }}">
+  <article class="wp-f-ja">
+    <p class="wp-f-ueber">Wartet auf dein Ja</p>
+    <h2>Bruno Probst-Probe übernimmt morgen Testdorf&nbsp;BÜ.</h2>
+    <dl>
+      <div><dt>Wochenplan</dt><dd>Fr 25. Dez. · SiPo · 06:00–14:00 Uhr</dd></div>
+      <div><dt>Mitfahrt</dt><dd>im XX-UE 100 ist ein Platz frei</dd></div>
+      <div><dt>Nachricht</dt><dd>„Du bist morgen in Testdorf BÜ. Passt das?“</dd></div>
+    </dl>
+    <div class="wp-f-taten">
+      <button type="button" class="wp-f-gold" onClick="{{ ja }}">Ja, ausführen</button>
+      <button type="button" class="wp-f-still">Ändern</button>
+      <button type="button" class="wp-f-still">Nein</button>
+    </div>
+  </article>
+  </sc-if>
+
+  <sc-if value="{{ fertig }}">
+  <article class="wp-f-fertig">
+    <span class="wp-f-haken">[[ic:check:17]]</span>
+    <div><b>Erledigt. Bruno ist eingeplant.</b><span>Die Nachricht ist raus, seine Bestätigung ist noch offen.</span></div>
+    <button type="button" class="wp-f-still" onClick="{{ zurueck }}">Rückgängig</button>
+  </article>
+  </sc-if>
+</div>
+
+<div class="wp-f-unten">
+  <div class="wp-f-weiter"><a href="Gespraech.dc.html">Zeig die anderen</a><a href="Gespraech.dc.html">Was kostet das?</a><a href="Gespraech.dc.html">Und am Samstag?</a></div>
+  <div class="wp-f-feld">
+    <label class="wp-nur-leser" for="wily-frage">Frage an Wily</label>
+    <textarea id="wily-frage" rows="1" placeholder="Antworte oder frag weiter …"></textarea>
+    <button type="button" class="wp-f-ic wp-f-mikro" aria-label="Sprechen">[[ic:mic:20]]</button>
+    <a class="wp-senden" href="Gespraech.dc.html" aria-label="Frage senden">[[ic:up:19]]</a>
+  </div>
+</div>
+
+<script type="logik">
+  state = { fertig: false };
+  werte() {
+    const f = this.state.fertig;
+    return { offen: !f, fertig: f, ja: () => this.setState({ fertig: true }), zurueck: () => this.setState({ fertig: false }) };
+  }
+</script>

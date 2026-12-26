@@ -1,0 +1,53 @@
+<!--meta
+{
+  "titel": "Mitarbeiter · Wily fragt nach dem Ja",
+  "reihe": "team",
+  "platz": 4,
+  "rahmen": "tel-ma",
+  "profil": "mitarbeiter",
+  "aktiv": "team",
+  "kopf": false,
+  "interaktiv": true,
+  "varianten": [
+    "dunkel"
+  ],
+  "neu": true,
+  "ziel": [
+    "src/modules/wilyTeam1224/",
+    "src/modules/maTeamB1/TeamMaB1.jsx",
+    "src/modules/assistent/components/AssistentFrage.jsx"
+  ],
+  "deckt": []
+}
+-->
+<div class="wp-mw">
+  <header class="wp-mw-band">
+    <a class="wp-mw-glas" href="TeamChats.dc.html" aria-label="Zurück">[[ic:back:20]]</a>
+    <span class="wp-mw-band-kugel"><img src="@@sphere@@" alt=""></span>
+    <div class="wp-mw-kopf-t"><b>Frag Wily</b><span>Dein Assistent aus dem Cockpit</span></div>
+    <span class="wp-mw-glas" role="img" aria-label="Antwort vorlesen">[[ic:volume:20]]</span>
+  </header>
+  <div class="wp-mw-lauf">
+    <p class="wp-mw-ich">Frag die Disposition, ob ich am Samstag tauschen kann.</p>
+    <article class="wp-mw-ja">
+      <p class="wp-mw-ja-ueber"><i></i>{{wort}}</p>
+      <p class="wp-mw-ja-text">„Kann ich meine Schicht am Samstag, 26.&nbsp;Dezember, tauschen?“</p>
+      <p class="wp-mw-ja-an">[[ic:chat:18]]An die Disposition</p>
+      <sc-if value="{{offen}}"><div class="wp-mw-ja-taten">
+        <button type="button" class="wp-mw-ja-kn wp-mw-ja-kn-gold" onClick="{{ja}}">Ja, senden</button>
+        <a class="wp-mw-ja-kn wp-mw-ja-kn-glas" href="TeamWilyStart.dc.html">Nein</a>
+      </div></sc-if>
+      <sc-if value="{{gesendet}}"><p class="wp-mw-ja-gut"><span class="wp-mw-haken">[[ic:check:18]]</span>Gesendet. Die Antwort kommt hier an.</p></sc-if>
+    </article>
+  </div>
+  <div class="wp-mw-feld">
+    <div class="wp-mw-feld-in">
+      <span class="wp-mw-feld-tx">Frag Wily etwas …</span>
+      <a class="wp-mw-mikro" href="TeamWilyHoert.dc.html" aria-label="Sprechen">[[ic:mic:21]]</a>
+    </div>
+  </div>
+</div>
+<script type="logik">
+state = { gesendet: false };
+werte() { const g = this.state.gesendet; return { offen: !g, gesendet: g, wort: g ? "Mit deinem Ja gesendet · 05:14 Uhr" : "Wartet auf dein Ja", ja: () => this.setState({ gesendet: true }) }; }
+</script>

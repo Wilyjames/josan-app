@@ -1,0 +1,5 @@
+import fs from "node:fs";const o=JSON.parse(fs.readFileSync("/tmp/claude-0/s/687327223214/scratchpad/pg/spiel-"+(process.argv[2]||"monde")+".json"));const a={};let ges=0,ms=0;
+for(const k in o){ms+=o[k].ms;for(const f in o[k].fn){const z=a[f]??=[0,0,0];o[k].fn[f].forEach((x,i)=>z[i]+=x);ges+=o[k].fn[f][2]}}
+const R=/^(app_state_(lesbar|lese_|ma_lese|ma_sitzung|ma_verborgen|drole|datei_waise|fileindex|ist_|grund|lohn_enger)|c15_|_dispo|rollen_von|aktuelle_rollen|rolle_aus|fix_vertretung_re|fix_vertretung_ro|authorize|hat_recht|jwt|planspiel_(darf|alles|liest|lesew)|konto_|rechte_|zwilling_hp_|zwilling_buero_profile|dokumente_ma_ein|uid|verlauf_kv)/;
+let r=0;for(const f in a)if(R.test(f))r+=a[f][2];console.log("temps des demandes",Math.round(ms),"fonctions",Math.round(ges),"droits",Math.round(r));
+console.log(Object.entries(a).filter(x=>process.argv[3]?true:R.test(x[0])).sort((x,y)=>y[1][2]-x[1][2]).slice(0,+process.argv[3]||30).map(([f,z])=>`${f.split("#")[0]} ${z[0]}× total ${Math.round(z[1])} propre ${Math.round(z[2])} (${(z[2]*1000/z[0]).toFixed(0)} µs)`).join("\n"))

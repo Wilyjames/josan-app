@@ -1,0 +1,22 @@
+{
+  "titel": "Maquette Smart et Wily",
+  "launch": { "view": "canvas" },
+  "haupt": "Start.dc.html",
+  "seiten": [
+    { "id": "buero", "name": "Büro" },
+    { "id": "telefon", "name": "Telefon" },
+    { "id": "dunkel", "name": "Dunkel" }
+  ],
+  "reihen": [
+    { "id": "start", "titel": "Die Plattform · Start" },
+    { "id": "wily", "titel": "Wily" },
+    { "id": "smart", "titel": "Smart" },
+    { "id": "zwilling", "titel": "Zwilling" },
+    { "id": "profile", "titel": "Für jedes Profil" },
+    { "id": "module", "titel": "Wily auf jedem Modul" },
+    { "id": "team", "titel": "Mitarbeiter · im Reiter Team" },
+    { "id": "vorarbeiter", "titel": "Vorarbeiter" },
+    { "id": "sonst", "titel": "Weitere" }
+  ],
+  "notizen": {}
+}

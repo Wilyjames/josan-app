@@ -1,0 +1,9 @@
+// l'app ouverte, tranquille, puis des pages : qui relit quoi, et si la réponse apporte du neuf
+import fs from "node:fs";const S=process.env.S,W=process.env.W;const {bankStarten}=await import(W+"/scripts/planspiel-abnahme-1222/bank.mjs");
+const b=await bankStarten({karte:S+"/h18.tsv",dist:process.env.DIST,bauen:!!process.env.BAUEN});
+const zu={};for(const l of fs.readFileSync(S+"/h18.tsv","utf8").split("\n")){const [k,v]=l.split("\t");if(k&&v)zu[k]=v.trim()}
+await b.db.query("update public.app_config set value=value||$1::jsonb where key='read_from'",[JSON.stringify(zu)]);
+const s=await b.sitzung({drole:process.env.R||"chefin",breite:1440,planspiel:false});const L=[],h=async r=>{const u=r.url();if(!/supabase\.co\/(rest|functions)/.test(u))return;const e={t:Math.round((performance.now()-t0)/1000),n:decodeURIComponent(u.replace(/^.*\/v1\//,"")).slice(0,160),p:(r.request().postData()||"").slice(0,1500),ph};L.push(e);try{const x=await r.text();e.b=x.length;if(/kv_(zeilen|tab)/.test(e.n))e.neu=(x.match(/"unveraendert":true|"quelle":"unveraendert"/g)||[]).length+"/"+(x.match(/"key":/g)||[]).length;}catch{}};
+let t0=performance.now(),ph="auf";s.page.on("response",h);await s.page.reload();await s.page.waitForTimeout(25000);ph="ruhe";await s.page.waitForTimeout(+(process.env.MS||240000));
+for(const o of ["/plan","/fuel","/antr","/lage","/plan"]){ph="seite "+o;await s.page.evaluate(x=>{history.pushState({},"",x);dispatchEvent(new PopStateEvent("popstate"))},o);await s.page.waitForTimeout(9000)}
+fs.writeFileSync(S+"/pg/ruhe.json",JSON.stringify(L));const Z={};for(const e of L){const k=e.ph+" | "+e.n.replace(/\?.*/,"");(Z[k]=Z[k]||[]).push(e)}for(const [k,l] of Object.entries(Z).sort((a,b)=>b[1].length-a[1].length).slice(0,60))console.log(l.length,k);await s.zu();await b.zu();process.exit(0);

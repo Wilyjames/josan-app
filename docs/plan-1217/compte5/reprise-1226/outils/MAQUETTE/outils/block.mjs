@@ -1,0 +1,6 @@
+const W=process.env.W; process.env.PS_APP_DATEN=W+'/bau/seite/abnahme/'+process.env.D; const {mitD3,probe}=await import(W+'/bau/seite/abnahme/lib.mjs');
+await probe('blk',null,async T=>{const {p,js}=T,w=ms=>p.waitForTimeout(ms);mitD3.ruhe=true;mitD3.dossier1225=true;mitD3.zeitfilm1225=true;await p.reload();await w(3500);
+const l=await js(()=>FILM.alle.flatMap(q=>(q.art==='fahrzeug'?q.s:[]).filter(s=>s.weg&&s.bis-s.de>6).map(s=>[q.id,s.de-FILM.von,s.bis-s.de,s.weg.von,s.weg.nach])));console.log('fahrten',l.length,JSON.stringify(l.slice(0,3)));
+for(const i of [0,0,Math.min(3,l.length-1)]){await js(i=>{const s=FILM.alle.flatMap(q=>(q.art==='fahrzeug'?q.s:[]).filter(s=>s.weg&&s.bis-s.de>6))[i];FILM.setzen(s.de+1,{tempo:60,lauf:true});},i);await w(500);
+const m=await js(async()=>{await LEBENFILM.mass();await new Promise(r=>setTimeout(r,60));const a=LEBENFILM.sicht();const x0=a.l.filter(z=>z.art==='wagen').map(z=>z.id+':'+z.x.toFixed(0)+','+z.y.toFixed(0)+'/'+z.deck).join(' ');const t=performance.now();while(performance.now()-t<1200);const s=await LEBENFILM.mass();return {s,x0};});
+await w(100);const x1=await js(()=>LEBENFILM.sicht().l.filter(z=>z.art==='wagen').map(z=>z.id+':'+z.x.toFixed(0)+','+z.y.toFixed(0)).join(' '));console.log(JSON.stringify(m.s),'\n ',m.x0,'\n ',x1);}});

@@ -1,0 +1,108 @@
+/* Plattform Smart + Wily — die feine Fassung: Leiste, Bühne (Zwilling bei Nacht + Kugel), Fragefeld, Blick-Karten. */
+
+/* feiner Haar-Rand in Gold (für Karten, Felder, Bühne) */
+.wp .wp-haar{position:relative}
+.wp .wp-haar::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--wp-haar);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:6}
+
+/* ---------- Leiste der Plattform ---------- */
+.wp .wp-leiste{flex:none;display:flex;align-items:center;justify-content:space-between;gap:18px;height:58px;padding:0 28px}
+.wp .wp-leiste-links{display:flex;align-items:center;gap:6px;min-width:0}
+.wp .wp-wortmarke{display:inline-flex;align-items:center;gap:8px;font-size:21px;font-weight:700;letter-spacing:-.045em;color:var(--wp-tinte);padding-right:16px;margin-right:10px;border-right:1px solid var(--wp-linie)}
+.wp .wp-wortmarke img{width:30px;height:25px;display:block}
+.wp .wp-reiter{position:relative;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:10px;font-size:13.5px;font-weight:500;color:var(--wp-neben);white-space:nowrap;transition:color .18s,background .18s}
+.wp .wp-reiter:hover{color:var(--wp-tinte);background:color-mix(in srgb,var(--wp-tinte) 5%,transparent)}
+.wp .wp-reiter-an{color:var(--wp-tinte);font-weight:600}
+.wp .wp-reiter-an::after{content:"";position:absolute;left:12px;right:12px;bottom:-11px;height:2px;border-radius:2px;background:linear-gradient(90deg,#b08a3e,#e9cf8d 50%,#b08a3e)}
+.wp .wp-reiter em{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;display:inline-grid;place-items:center;padding:0 5px;border-radius:9px;background:var(--wp-creme);color:var(--wp-gold)}
+.wp .wp-leiste-rechts{display:flex;align-items:center;gap:2px;flex:none}
+
+/* ---------- Bühne: der Zwilling bei Nacht, darüber Wily ---------- */
+.wp .wp-buehne{position:relative;flex:none;margin:0 24px;height:440px;border-radius:28px;overflow:hidden;isolation:isolate;background:var(--wp-nacht);color:#f4f1e8;box-shadow:0 34px 60px -34px #0b162666,0 10px 22px -14px #0b162640}
+.wp .wp-buehne-bild{position:absolute;inset:0;background:url(@@stadt-nacht@@) center 40%/cover no-repeat;transform:scale(1.03);filter:saturate(.9)}
+.wp .wp-buehne-dunst{position:absolute;inset:0;z-index:1;background:
+  radial-gradient(ellipse 40% 74% at 50% 56%,#071120f2 0%,#071120c4 44%,#07112000 80%),
+  linear-gradient(180deg,#071120b3 0%,#07112040 24%,#07112059 60%,#071120f5 100%)}
+.wp .wp-buehne-faeden{position:absolute;left:0;right:0;top:54px;height:230px;z-index:2;opacity:.78;mix-blend-mode:screen;pointer-events:none}
+.wp .wp-buehne-faeden img{display:block;width:100%;height:100%}
+.wp .wp-buehne-kopf{position:absolute;z-index:5;top:20px;left:24px;right:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wp .wp-buehne-titel{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:650;letter-spacing:.18em;text-transform:uppercase;color:#ead9a8}
+.wp .wp-buehne-stand{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:#b9c7d8;padding-left:12px;border-left:1px solid #ffffff2e}
+.wp .wp-buehne-stand i{width:6px;height:6px;border-radius:50%;background:#7fe0c4;box-shadow:0 0 0 3px #7fe0c426}
+.wp .wp-glas{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:12px;font-size:13px;font-weight:550;color:#f4f1e8;background:#0b182bb8;border:1px solid #ffffff26;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .18s,border-color .18s}
+.wp .wp-glas:hover{background:#13253fd9;border-color:#e9cf8d80}
+.wp .wp-glas .wp-ic{color:#ecd391}
+.wp .wp-buehne-mitte{position:absolute;z-index:4;left:0;right:0;top:54px;bottom:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.wp .wp-orb{position:relative;width:138px;height:138px;flex:none;margin-bottom:14px;animation:wpTreiben 6.6s ease-in-out infinite}
+.wp .wp-orb::before{content:"";position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(circle,#f1d48a47 0%,#e4bd6220 30%,transparent 62%);z-index:-1}
+.wp .wp-orb img{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 18px #00000073)}
+.wp .wp-orb .wp-funke{background:#fff6d2}
+.wp .wp-buehne .wp-gruss{font-size:46px;font-weight:500;letter-spacing:-.045em;line-height:1.08;color:#f7f3e8}
+.wp .wp-buehne .wp-gruss em{font-family:var(--wp-serif);font-style:italic;font-weight:400;font-size:1.17em;letter-spacing:-.025em;padding-right:.05em;background:var(--wp-champagner);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wp .wp-buehne .wp-einladung{font-size:16.5px;color:#c3cddb;margin-top:10px;letter-spacing:-.01em}
+
+/* Orte auf der Bühne (Glas-Schilder) */
+.wp .wp-buehne .wp-ort{z-index:3}
+.wp .wp-buehne .wp-ort > a,.wp .wp-buehne .wp-ort > span{background:#0b182bcc;border:1px solid #ffffff2b;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:11.5px;font-weight:550;padding:6px 10px;border-radius:10px;color:#eef2f7;box-shadow:0 6px 18px #02080fb3}
+.wp .wp-buehne .wp-ort > a:hover{border-color:#e9cf8d99}
+.wp .wp-buehne .wp-ort-an > a,.wp .wp-buehne .wp-ort-an > span{background:linear-gradient(180deg,#f7e3aa,#e3c476);color:#2a2216;border-color:#fff2ba}
+.wp .wp-ort-n{font-style:normal;display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 5px;border-radius:9px;font-size:10.5px;font-weight:700;background:#ffffff24;color:#fff}
+.wp .wp-ort-an .wp-ort-n{background:#2a221626;color:#2a2216}
+
+/* ---------- Fragefeld, feine Fassung ---------- */
+.wp .wp-frage{background:none;padding:0;border-radius:24px;box-shadow:0 26px 54px -26px #0b16265c,0 6px 16px -8px #0b16261f;position:relative}
+.wp[data-thema="dunkel"] .wp-frage{background:none;box-shadow:0 26px 54px -22px #000000a6}
+.wp .wp-frage::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--wp-haar);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.wp .wp-frage:focus-within{background:none;box-shadow:0 0 0 4px #d8b86233,0 26px 54px -26px #0b16265c}
+.wp .wp-frage-feld{border-radius:24px;padding:18px 16px 13px 22px}
+.wp .wp-frage-buehne{width:min(760px,calc(100% - 48px));margin:-52px auto 0;z-index:7;flex:none}
+
+/* ---------- Heute im Blick, feine Karten ---------- */
+.wp .wp-blick-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 28px 12px}
+.wp .wp-blick-kopf h2{font-size:17px;font-weight:650;letter-spacing:-.025em}
+.wp .wp-blick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 24px 24px}
+.wp .wp-blick-karte{position:relative;display:flex;flex-direction:column;background:var(--wp-flaeche);border:1px solid var(--wp-linie);border-radius:22px;padding:18px 20px 0;box-shadow:0 1px 2px #1b25380a,0 12px 28px -18px #1b253826;transition:transform .2s,box-shadow .2s,border-color .2s;overflow:hidden;isolation:isolate}
+.wp .wp-blick-karte::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 90% at 0% 0%,color-mix(in srgb,var(--wp-creme) 70%,transparent),transparent 70%);pointer-events:none}
+.wp .wp-blick-karte:hover{transform:translateY(-3px);border-color:var(--wp-linie-gold);box-shadow:0 2px 4px #1b25380a,0 22px 40px -20px #1b253840}
+.wp .wp-blick-oben{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.wp .wp-blick-zahl{display:flex;align-items:baseline;gap:11px;margin-top:6px}
+.wp .wp-blick-zahl b{font-family:var(--wp-serif);font-weight:400;font-size:52px;line-height:.9;letter-spacing:-.03em;color:var(--wp-tinte);font-variant-numeric:lining-nums}
+.wp .wp-blick-zahl span{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.wp .wp-blick-neben{font-size:13px;color:var(--wp-neben);margin-top:8px}
+.wp .wp-blick-bild{width:58px;height:45px;flex:none;margin:-2px -4px 0 0;filter:drop-shadow(0 3px 3px #57442214)}
+.wp .wp-blick-smart{display:flex;align-items:center;gap:8px;margin:14px -20px 0;padding:11px 20px;border-top:1px solid var(--wp-linie);font-size:12.5px;color:var(--wp-neben);background:color-mix(in srgb,var(--wp-sanft) 55%,transparent)}
+.wp .wp-blick-smart .wp-ic{color:var(--wp-gold)}
+.wp .wp-blick-smart b{color:var(--wp-gold);font-weight:600}
+.wp .wp-blick-smart .wp-schieb{color:var(--wp-gold);display:inline-flex}
+
+/* ---------- Telefon ---------- */
+@media (max-width:900px){
+  .wp .wp-leiste{height:auto;padding:10px 14px 4px;gap:8px}
+  .wp .wp-leiste-links{overflow-x:auto;scrollbar-width:none;flex:1}
+  .wp .wp-leiste-links::-webkit-scrollbar{display:none}
+  .wp .wp-wortmarke{font-size:19px;padding-right:12px;margin-right:6px;flex:none}
+  .wp .wp-reiter{height:44px;padding:0 10px}
+  .wp .wp-reiter-an::after{bottom:4px}
+  .wp .wp-leiste-rechts{display:none}
+  .wp .wp-buehne{margin:6px 12px 0;height:392px;border-radius:24px}
+  .wp .wp-buehne-kopf{top:14px;left:16px;right:12px}
+  .wp .wp-buehne-titel{font-size:10px;letter-spacing:.14em}
+  .wp .wp-buehne-stand{display:none}
+  .wp .wp-glas span{display:none}
+  .wp .wp-glas{width:44px;height:44px;padding:0;justify-content:center}
+  .wp .wp-buehne-mitte{top:58px;bottom:58px;padding:0 14px}
+  .wp .wp-orb{width:112px;height:112px;margin-bottom:10px}
+  .wp .wp-buehne .wp-gruss{font-size:33px}
+  .wp .wp-buehne .wp-einladung{font-size:15px;margin-top:7px}
+  .wp .wp-buehne .wp-ort{display:none}
+  .wp .wp-frage-buehne{width:calc(100% - 40px);margin-top:-46px}
+  .wp .wp-blick-kopf{margin:22px 16px 10px}
+  .wp .wp-blick{grid-template-columns:1fr;gap:10px;margin:0 12px 18px}
+  .wp .wp-blick-karte{padding:14px 16px 0;border-radius:18px}
+  .wp .wp-blick-zahl b{font-size:44px}
+  .wp .wp-blick-smart{margin:12px -16px 0;padding:10px 16px;min-height:44px}
+}
+
+/* Marke je Thema */
+.wp .wp-nur-dunkel{display:none!important}
+.wp[data-thema="dunkel"] .wp-nur-hell{display:none!important}
+.wp[data-thema="dunkel"] .wp-nur-dunkel{display:block!important}

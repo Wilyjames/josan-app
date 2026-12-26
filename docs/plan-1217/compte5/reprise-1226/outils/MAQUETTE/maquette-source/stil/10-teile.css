@@ -1,0 +1,226 @@
+/* Plattform Smart + Wily — gemeinsame Teile (aus dem Entwurf des Chefs übernommen, Werte unverändert). */
+
+/* ---------- Start: Kugel, Gruß ---------- */
+.wp .wp-start{padding:30px 20px 34px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;flex:1;background:radial-gradient(ellipse at 50% 24%,color-mix(in srgb,var(--wp-flaeche) 70%,transparent) 0%,transparent 55%)}
+.wp .wp-start-mitte{position:relative;width:min(100%,804px);display:flex;flex-direction:column;align-items:center}
+.wp .wp-himmel{isolation:isolate;width:100%;height:171px;display:grid;place-items:center;position:relative;margin:-10px auto 5px}
+.wp .wp-himmel-schleier{position:absolute;width:max(100vw,840px);height:250px;top:50%;left:50%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(ellipse 29% 42% at 50% 52%,#fff9dc70 0%,#edcb8947 33%,transparent 90%)}
+.wp[data-thema="dunkel"] .wp-himmel-schleier{background:radial-gradient(ellipse 29% 42% at 50% 52%,#f3d89e2e 0%,#d8b86218 33%,transparent 90%)}
+.wp .wp-himmel-schleier img{display:block;width:100%;height:100%}
+.wp .wp-kugel{width:181px;height:181px;position:absolute;filter:drop-shadow(0 7px 8px #70563016);animation:wpTreiben 6.6s ease-in-out infinite}
+.wp .wp-kugel img{width:100%;height:100%;display:block}
+.wp .wp-kugel::after{content:"";position:absolute;bottom:5%;left:30%;width:40%;height:5px;background:#8c652d46;filter:blur(5px);border-radius:100%;animation:wpSchatten 6.6s ease-in-out infinite}
+.wp .wp-funke{width:13px;height:13px;background:#fffadf;position:absolute;clip-path:polygon(0 50%,43% 43%,50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%);animation:wpGlanz 4s ease-in-out infinite;transform:translate(-50%,-50%);opacity:0}
+.wp .wp-funke-1{left:78%;top:22%;animation-delay:-.4s}
+.wp .wp-funke-2{left:37%;top:59%;width:9px;height:9px;animation-delay:-1.9s}
+.wp .wp-funke-3{left:55%;top:48%;animation-delay:-2.8s}
+@keyframes wpTreiben{50%{transform:translateY(-5px)}}
+@keyframes wpSchatten{50%{transform:translateY(5px) scale(.8);opacity:.58}}
+@keyframes wpGlanz{0%,40%,100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}65%{opacity:.98;transform:translate(-50%,-50%) scale(1.11)}}
+.wp .wp-kugel-klein{position:relative;width:44px;height:44px;animation:none;filter:drop-shadow(0 3px 4px #70563022)}
+.wp .wp-kugel-klein::after{display:none}
+.wp .wp-gruss{font-size:clamp(34px,4.7vw,50px);font-weight:550;letter-spacing:-.048em;text-align:center;line-height:1.15}
+.wp .wp-gruss em{font-family:Georgia,"Gelasio","Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.052em;font-size:1.09em;color:var(--wp-gold)}
+.wp .wp-einladung{font-size:clamp(15px,1.9vw,18px);color:var(--wp-neben);margin-top:10px;letter-spacing:-.015em;text-align:center}
+
+/* ---------- Fragefeld ---------- */
+.wp .wp-frage{width:100%;background:linear-gradient(115deg,#c1a263,#e5d7b6 21%,#ddd9cf 50%,#e0ca9a 81%,#cdab5d);border-radius:24px;padding:1.5px;box-shadow:0 8px 26px #4937190b,0 2px 5px #1a253808,0 12px 40px #d5b87011;position:relative;transition:box-shadow .2s}
+.wp[data-thema="dunkel"] .wp-frage{background:linear-gradient(115deg,#8a7440,#4b5068 21%,#3a445c 50%,#5d5640 81%,#a88b45);box-shadow:0 8px 26px #0000004d}
+.wp .wp-frage:focus-within{background:#c5a15b;box-shadow:0 0 0 4px #d8b86224,0 14px 32px #4937190f}
+.wp .wp-start .wp-frage{margin:30px auto 0}
+.wp .wp-frage-feld{background:var(--wp-flaeche);border-radius:23px;padding:19px 16px 14px 21px}
+.wp .wp-frage textarea,.wp .wp-frage input[type="text"]{display:block;border:none;background:transparent;width:100%;max-width:100%;resize:none;outline:0;line-height:1.5;font-size:18px;min-height:45px;padding:0 2px;box-shadow:none;caret-color:var(--wp-gold)}
+.wp .wp-frage textarea::placeholder,.wp .wp-frage input::placeholder{color:var(--wp-blass);opacity:1}
+.wp .wp-frage-fuss{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:7px}
+.wp .wp-bereich{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--wp-linie);border-radius:22px;background:var(--wp-grund);font-size:13px;color:var(--wp-tinte);font-weight:500}
+.wp .wp-bereich .wp-ic:first-child{color:var(--wp-gold)}
+.wp .wp-bereich:hover{background:var(--wp-creme);border-color:var(--wp-linie-gold)}
+.wp .wp-mikro{display:inline-grid;place-items:center;border-radius:50%;height:40px;width:40px;background:var(--wp-grund);border:1px solid var(--wp-linie);color:var(--wp-tinte)}
+.wp .wp-mikro:hover{background:var(--wp-creme)}
+.wp .wp-mikro[aria-pressed="true"]{background:var(--wp-akzent);border-color:var(--wp-akzent-rand);color:var(--wp-auf-akzent)}
+.wp .wp-senden{display:inline-grid;place-items:center;width:41px;height:41px;border-radius:50%;background:var(--wp-gold-knopf);color:var(--wp-auf-akzent);border:1px solid var(--wp-akzent-rand);box-shadow:0 2px 5px #97722a24;transition:filter .18s,transform .18s,box-shadow .18s}
+.wp .wp-senden .wp-ic{stroke-width:2}
+.wp .wp-senden:hover{filter:brightness(1.05);box-shadow:0 3px 10px #97722a34;transform:translateY(-1px)}
+/* schmale Fassung unten im Gespräch und im Wily-Feld */
+.wp .wp-frage-schmal{border-radius:23px}
+.wp .wp-frage-schmal .wp-frage-feld{display:flex;align-items:center;gap:8px;padding:10px 11px 10px 19px;border-radius:22px}
+.wp .wp-frage-schmal textarea,.wp .wp-frage-schmal input[type="text"]{font-size:16px;padding:8px 0;min-height:38px;height:42px}
+
+/* ---------- Abschnittskopf ---------- */
+.wp .wp-abschnitt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:35px 0 14px;width:100%}
+.wp .wp-abschnitt h2{font-size:17px;font-weight:650;letter-spacing:-.025em}
+.wp .wp-stand{border-left:1px solid var(--wp-linie);padding-left:13px;font-size:12.5px;color:var(--wp-neben);font-variant-numeric:tabular-nums}
+
+/* ---------- Kacheln („Heute im Blick“) ---------- */
+.wp .wp-kacheln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;width:100%}
+.wp .wp-kachel{display:flex;text-align:left;background:var(--wp-flaeche);border:1px solid var(--wp-linie);padding:16px 18px 19px;border-radius:var(--wp-radius);box-shadow:var(--wp-schatten-s);flex-direction:column;align-items:flex-start;justify-content:space-between;gap:9px;min-height:142px;overflow:hidden;position:relative;isolation:isolate;transition:box-shadow .18s,border-color .18s,transform .18s}
+.wp .wp-kachel::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 60% 78% at 17% 15%,color-mix(in srgb,var(--wp-creme) 62%,transparent),transparent)}
+.wp .wp-kachel:hover{box-shadow:var(--wp-schatten);border-color:var(--wp-linie-gold);transform:translateY(-3px)}
+.wp .wp-kachel-bild{width:77px;height:57px;display:block;margin-left:-6px;filter:drop-shadow(0 3px 3px #57442212);transition:transform .32s ease}
+.wp .wp-kachel:hover .wp-kachel-bild{transform:translateY(-2px) scale(1.055)}
+.wp .wp-kachel-pfeil{color:var(--wp-gold);opacity:.8;position:absolute;right:16px;top:17px;display:grid;place-items:center;transition:transform .24s}
+.wp .wp-kachel:hover .wp-kachel-pfeil{transform:translate(2px,-2px)}
+.wp .wp-kachel strong{display:block;font-weight:600;font-size:16px;letter-spacing:-.023em}
+.wp .wp-kachel small{display:block;font-size:13px;color:var(--wp-neben);margin-top:5px;letter-spacing:-.015em}
+
+/* ---------- Blatt und Zeilen (Antwort in Zeilen) ---------- */
+.wp .wp-blatt{background:var(--wp-flaeche);border:1px solid var(--wp-linie);border-radius:var(--wp-radius);padding:4px 18px;box-shadow:0 3px 12px #59482b06}
+.wp .wp-zeile{width:100%;padding:14px 0;display:flex;align-items:center;gap:12px;line-height:1.45;justify-content:flex-start;text-align:left;border-bottom:1px solid var(--wp-linie)}
+.wp .wp-zeile:last-child{border-bottom:0}
+.wp .wp-zeile b,.wp .wp-zeile strong{display:block;font-weight:600;font-size:15px}
+.wp .wp-zeile small{display:block;font-weight:400;color:var(--wp-neben);font-size:13px;margin-top:3px}
+.wp .wp-zeile-ende{margin-left:auto;text-align:right;font-size:13px;color:var(--wp-neben);flex-shrink:0;display:inline-flex;align-items:center;gap:8px}
+.wp a.wp-zeile:hover b,.wp button.wp-zeile:hover b{color:var(--wp-gold)}
+.wp .wp-rund{border-radius:50%;width:37px;height:37px;font-size:12px;font-weight:650;display:inline-grid;flex:none;place-items:center;background:color-mix(in srgb,var(--wp-creme) 80%,var(--wp-sanft));color:var(--wp-gold)}
+.wp .wp-blatt-leise{background:var(--wp-sanft);border:0;box-shadow:none;padding:0 11px}
+.wp .wp-blatt-leise .wp-zeile{padding:11px 0;gap:8px}
+.wp .wp-blatt-leise .wp-zeile b{font-size:14px}
+.wp .wp-blatt-leise .wp-zeile small{font-size:12px}
+.wp .wp-blatt-leise .wp-rund{background:var(--wp-flaeche);width:32px;height:32px}
+
+/* ---------- Hinweis, Chips ---------- */
+.wp .wp-hinweis{display:flex;gap:10px;padding:13px 15px;border-radius:14px;background:var(--wp-creme);color:var(--wp-gold);font-size:14px;line-height:1.5}
+.wp .wp-hinweis .wp-ic{margin-top:2px}
+.wp .wp-hinweis-eilt{background:var(--wp-eilt-flaeche);color:var(--wp-eilt)}
+.wp .wp-hinweis-gut{background:var(--wp-gut-flaeche);color:var(--wp-gut)}
+.wp .wp-chips{display:flex;flex-wrap:wrap;gap:9px}
+.wp .wp-chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--wp-neben);padding:9px 12px;border:1px solid var(--wp-linie);border-radius:20px;background:var(--wp-flaeche);transition:background .18s,color .18s,border-color .18s}
+.wp .wp-chip:hover{border-color:var(--wp-linie-gold);color:var(--wp-tinte)}
+.wp .wp-chip-an,.wp .wp-chip[aria-pressed="true"]{background:var(--wp-haupt);color:var(--wp-auf-haupt);border-color:var(--wp-haupt)}
+
+/* ---------- Gespräch ---------- */
+.wp .wp-fluss{max-width:785px;width:100%;margin:0 auto 20px}
+.wp .wp-blase{margin:0 0 24px auto;display:flex;justify-content:flex-end;align-items:center;gap:8px;max-width:94%;overflow-wrap:anywhere}
+.wp .wp-blase p{padding:13px 18px;background:var(--wp-dunst);border-radius:20px 20px 5px 20px;font-size:16px}
+.wp .wp-antwort{animation:wpHerein .3s ease both}
+.wp .wp-absender{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+.wp .wp-absender img{width:29px;height:24px;display:block}
+.wp .wp-antwort .wp-satz{margin:12px 0 10px}
+.wp .wp-quelle{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--wp-neben);line-height:1.25}
+.wp .wp-quelle b{color:var(--wp-gold);font-weight:550}
+.wp .wp-quelle .wp-ic{color:var(--wp-gold)}
+.wp .wp-taten{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:17px}
+.wp .wp-stern{color:var(--wp-neben)}
+.wp .wp-stern[aria-pressed="true"]{color:#a67e30}
+@keyframes wpHerein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- Stadt (Zwilling) + Wily-Feld ---------- */
+.wp .wp-zwei{display:grid;grid-template-columns:1.3fr minmax(325px,1fr);flex:1;gap:14px;min-height:0}
+.wp .wp-stadt{position:relative;min-width:0;min-height:515px;overflow:hidden;border-radius:22px;background:var(--wp-stadt);isolation:isolate;color:var(--wp-stadt-text)}
+.wp .wp-stadt-welt{position:absolute;width:135%;height:100%;left:-17.5%;top:0;bottom:0;transition:transform 1.15s cubic-bezier(.2,.8,.2,1);transform-origin:50% 50%}
+.wp .wp-stadt-bild{position:absolute;background:center center/100% 100% no-repeat url(@@stadt-nacht@@);width:100%;aspect-ratio:2600/1700;top:50%;left:0;transform:translateY(-50%)}
+.wp .wp-stadt-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--wp-stadt),transparent 11%,transparent 84%,var(--wp-stadt));pointer-events:none}
+.wp .wp-ort{position:absolute;transform:translate(-50%,-100%);z-index:2;display:flex;align-items:center;flex-direction:column;gap:0}
+.wp .wp-ort > span,.wp .wp-ort > a,.wp .wp-ort > button{position:relative;display:inline-flex;align-items:center;gap:6px;color:#fff;background:var(--wp-stadt-schild);border:1px solid var(--wp-stadt-rand);font-size:11px;font-weight:590;letter-spacing:.01em;white-space:nowrap;box-shadow:0 3px 14px #030e18b5;padding:6px 9px;border-radius:8px}
+.wp .wp-ort::after{content:"";width:6px;height:6px;border:2px solid #b2e8ff;border-radius:50%;box-shadow:0 0 0 4px #80c4ff30,0 0 13px #59ceff;margin:8px 0 -4px;background:#279cd7}
+.wp .wp-ort-an{z-index:4}
+.wp .wp-ort-an > span,.wp .wp-ort-an > a,.wp .wp-ort-an > button{background:#ffdf98;color:#2a2216;border-color:#fff2ba}
+.wp .wp-ort-an::after{border-color:#fffae5;background:#fcb632;animation:wpPuls 2.4s infinite}
+.wp .wp-ort-eilt::after{border-color:#ffe1dc;background:#e5533f;box-shadow:0 0 0 4px #ff8a7030,0 0 13px #ff6a50}
+.wp .wp-ort-zahl{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#e5533f;color:#fff;font-size:10px;font-weight:700}
+@keyframes wpPuls{0%,100%{box-shadow:0 0 0 5px #fbc7584d,0 0 28px #ffae00}60%{box-shadow:0 0 0 16px #fbc75816,0 0 42px #ffae00}}
+.wp .wp-stadt-kopf{position:absolute;top:17px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;gap:6px;z-index:5}
+.wp .wp-stadt-knopf{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff24;background:#071929ed;color:#fff;border-radius:12px;font-size:13px;padding:10px 12px;font-weight:550}
+.wp .wp-stadt-knopf:hover{background:#12314bed}
+.wp .wp-stadt-fuss{position:absolute;bottom:0;left:0;right:0;padding:40px 18px 20px;background:linear-gradient(transparent,#071828 75%);display:flex;flex-direction:column;gap:5px;z-index:3}
+.wp .wp-stadt-fuss b{font-size:19px;letter-spacing:-.03em}
+.wp .wp-stadt-fuss small{font-size:12px;color:var(--wp-stadt-neben)}
+.wp .wp-feld{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:20px;background:var(--wp-flaeche);border:1px solid var(--wp-linie);border-radius:22px;box-shadow:var(--wp-schatten);min-width:0}
+.wp .wp-feld .wp-satz{font-size:22px;margin:4px 0 2px}
+.wp .wp-feld .wp-lead{font-size:15px}
+.wp .wp-feld-thema{color:var(--wp-gold);font-size:12px;font-weight:600}
+.wp .wp-feld-fuss{margin-top:auto;padding-top:6px}
+
+/* ---------- Fenster, Lade, Meldung ---------- */
+.wp .wp-schleier{position:absolute;inset:0;background:var(--wp-schleier);z-index:30;backdrop-filter:blur(4px)}
+.wp .wp-fenster{position:absolute;z-index:31;top:min(125px,12%);left:50%;transform:translateX(-50%);background:var(--wp-flaeche);box-shadow:var(--wp-schatten-l);border:1px solid var(--wp-linie);padding:22px 24px 25px;border-radius:25px;width:min(450px,94%)}
+.wp .wp-fenster h2{font-size:20px;letter-spacing:-.04em;font-weight:600}
+.wp .wp-fenster p{font-size:14px;color:var(--wp-neben);line-height:1.55}
+.wp .wp-fenster-breit{width:min(640px,94%)}
+.wp .wp-lade{z-index:31;position:absolute;top:0;left:0;bottom:0;background:var(--wp-flaeche);width:min(315px,94%);padding:19px 16px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--wp-schatten-l)}
+.wp .wp-eintrag{display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;font-size:15px;min-height:43px;padding:10px 12px;gap:13px;border-radius:10px;color:var(--wp-tinte)}
+.wp .wp-eintrag:hover,.wp .wp-eintrag-an{background:var(--wp-creme)}
+.wp .wp-eintrag:hover .wp-ic,.wp .wp-eintrag-an .wp-ic{color:var(--wp-gold)}
+.wp .wp-eintrag-klein{font-size:13px;padding-block:6px;color:var(--wp-neben);min-height:34px}
+.wp .wp-trenn{border:0;border-top:1px solid var(--wp-linie);margin:12px 2px}
+.wp .wp-meldung{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--wp-marine);border:1px solid #5b6d84;color:#fff;border-radius:14px;max-width:92%;width:max-content;padding:10px 12px 10px 18px;font-size:13px;z-index:40;box-shadow:var(--wp-schatten-l)}
+.wp .wp-meldung .wp-kn{color:#fff;border-color:#ffffff40;min-height:32px;padding:5px 11px}
+.wp .wp-meldung .wp-kn:hover{background:#ffffff14}
+.wp .wp-stimme{display:flex;align-items:center;gap:10px;background:var(--wp-creme);border-radius:11px;color:var(--wp-gold);padding:10px 13px;font-size:13px}
+
+/* ---------- Probe / Auswahl ---------- */
+.wp .wp-leise{background:var(--wp-sanft);padding:14px;border-radius:15px;line-height:1.55;font-size:14px}
+.wp .wp-wahl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wp .wp-wahl label{cursor:pointer;display:flex;align-items:center;gap:8px;border:1px solid var(--wp-linie);background:var(--wp-flaeche);font-size:14px;padding:10px;border-radius:12px}
+.wp .wp-wahl input{accent-color:var(--wp-haupt);width:18px;height:18px}
+.wp .wp-leer{color:var(--wp-neben);text-align:center;padding:42px 12px}
+
+/* ---------- Größen ---------- */
+@media (min-width:1200px){
+  .wp .wp-start-mitte{width:min(100%,850px)}
+  .wp .wp-kachel{min-height:157px}
+  .wp .wp-zwei{grid-template-columns:1.65fr minmax(400px,1fr);gap:20px}
+}
+@media (min-width:1200px) and (min-height:820px){
+  .wp .wp-himmel{height:194px}
+  .wp .wp-kugel{width:203px;height:203px}
+  .wp .wp-himmel-schleier{height:285px}
+  .wp .wp-kachel-bild{width:83px;height:64px}
+}
+@media (max-width:850px){
+  .wp .wp-kacheln{gap:10px}
+  .wp .wp-kachel{padding-inline:14px}
+  .wp .wp-kachel strong{font-size:15px}
+  .wp .wp-feld{padding:15px}
+  .wp .wp-zwei{gap:8px;grid-template-columns:1fr 337px}
+}
+@media (max-width:730px){
+  .wp .wp-zwei{display:block}
+  .wp .wp-stadt{min-height:315px}
+  .wp .wp-zwei > .wp-feld{position:relative;margin:-20px 0 0;padding:17px 15px}
+  .wp .wp-stadt-fuss{padding:15px 13px 30px}
+  .wp .wp-stadt-fuss b{font-size:16px}
+  .wp .wp-stadt-welt{width:115%;left:-7.5%}
+  .wp .wp-stadt-kopf{top:10px;left:10px;right:10px}
+  .wp .wp-stadt-knopf{padding:8px 10px;font-size:12px}
+  .wp .wp-ort > span,.wp .wp-ort > a,.wp .wp-ort > button{font-size:10px;padding:5px 7px}
+}
+@media (max-width:650px){
+  .wp .wp-start{padding:22px 15px 10px}
+  .wp .wp-himmel{height:141px;margin:-6px 0 6px}
+  .wp .wp-kugel{width:151px;height:151px}
+  .wp .wp-himmel-schleier{height:221px;min-width:720px}
+  .wp .wp-gruss{font-size:35px}
+  .wp .wp-start .wp-frage{margin-top:23px}
+  .wp .wp-frage-feld{padding:15px 12px 10px 16px}
+  .wp .wp-frage textarea,.wp .wp-frage input[type="text"]{font-size:16px}
+  .wp .wp-einladung{margin-top:7px}
+  .wp .wp-abschnitt{margin:23px 0 8px}
+  .wp .wp-abschnitt h2{font-size:16px}
+  .wp .wp-stand{font-size:11px;padding-left:8px}
+  .wp .wp-kacheln{display:flex;flex-direction:column;gap:9px}
+  .wp .wp-kachel{align-items:center;justify-content:flex-start;flex-direction:row;gap:12px;min-height:74px;padding:10px 12px 10px 15px;border-radius:17px}
+  .wp .wp-kachel::before{background:radial-gradient(ellipse 26% 95% at 10% 47%,color-mix(in srgb,var(--wp-creme) 66%,transparent),transparent)}
+  .wp .wp-kachel-bild{width:62px;height:50px;flex:none}
+  .wp .wp-kachel-pfeil{position:static;order:3;margin-left:auto}
+  .wp .wp-kachel small{margin-top:3px;font-size:12.5px}
+  .wp .wp-blatt{padding:3px 12px}
+  .wp .wp-zeile{gap:9px}
+  .wp .wp-zeile b{font-size:14px}
+  .wp .wp-zeile small{font-size:12px}
+  .wp .wp-zeile-ende{font-size:12px}
+  .wp .wp-frage-schmal .wp-frage-feld{padding:8px 9px 8px 15px}
+  .wp .wp-wahl{grid-template-columns:1fr}
+  .wp .wp-fenster{padding:18px 16px}
+  .wp .wp-mikro,.wp .wp-senden{width:44px;height:44px}
+}
+@media (max-width:375px){
+  .wp .wp-kachel-bild{width:46px}
+  .wp .wp-kachel{gap:9px}
+  .wp .wp-kachel strong{font-size:14px}
+  .wp .wp-gruss{font-size:30px}
+  .wp .wp-stand{display:none}
+  .wp .wp-himmel{height:121px}
+  .wp .wp-kugel{height:130px;width:130px}
+  .wp .wp-zeile b{overflow-wrap:anywhere}
+}
