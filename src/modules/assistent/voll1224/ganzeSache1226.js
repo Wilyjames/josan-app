@@ -34,6 +34,7 @@ function hauptsatz(t) {
 }
 const ABT = /^(?:Dispo\p{L}*|Einsatzleitung|Büro|Chef\p{L}*|Verwaltung|Lager|Material\p{L}*|Fuhrpark|Lohn\p{L}*|Buchhaltung|Team\p{L}*|Kollegen|Leuten|Kunden?|Geschäftsführung|Unterkunft|Sakra|Sipo|Fahrer|Truppe|Kolonne)\b/u;
 /** « Bruno » → der volle Name, wenn nur einer so heißt. */
+const ohneNachname = (rest, name) => { const n = String(name || "").split(/\s+/u).slice(1).join(" "); return n && KLEIN(rest).startsWith(`${KLEIN(n)} `) ? rest.slice(n.length + 1) : rest; };
 const wer = (wort, namen) => { const k = KLEIN(wort), l = namen.filter((n) => KLEIN(n) === k || KLEIN(n).split(/\s+/u).includes(k)); return l.length === 1 ? l[0] : null; };
 
 /** Beide Profile. */
@@ -58,8 +59,10 @@ function meins(s0, namen, jetzt) {
   if ((m = new RegExp(`^(?:bitte\\s+)?(?:schreib|sag|schick)\\p{L}*\\s+${FUELL}*(?:(?:dem|der|den|an)\\s+)*(\\p{Lu}\\p{Ll}+(?:\\s+(?!Bescheid)\\p{Lu}[\\p{L}-]+)?)(?:\\s+[Bb]escheid)?\\s*,?\\s+${FUELL}*(dass\\s+(?:ich|wir|es|der|die|das)\\s+.{3,})$`, "u").exec(s.replace(/^\p{Lu}/u, KLEIN))) && !ABT.test(m[1]) && wer(m[1], namen) && !/\sund\s/iu.test(m[2])) return `Schreib ${m[1]}: ${hauptsatz(/^dass\s+(?:ich|wir)\s/u.test(m[2]) ? m[2].replace(/\bsein(e[nmrs]?)\b/gu, "dein$1") : m[2])}`;
   if (/\b(?:baustelle|schicht|einsatz|sperrung)\b/iu.test(s) && /\b(?:abgesagt|ausgefallen|gestrichen|abgeblasen)\b/iu.test(s) && /\bwas\s+(?:mach|tu|soll|muss|jetzt|nun)/iu.test(s)) return `Schreib der Disposition: ${gross(s.replace(/\?+$/u, ""))}?`;   // « die Baustelle morgen ist abgesagt, was mach ich »
   //  Fünfte fremde Liste, 26.12 : « kann der Hanno meine Schicht am Montag nehmen, ich würd dafür seine am Mittwoch machen, nee warte, Dienstag »
-  if ((m = new RegExp(`^(?:kann|könnte|würde)\\s+(?:der\\s+|die\\s+)?(\\p{L}+)\\s+(?:meine\\s+(?:schicht\\s+)?(?:am\\s+)?(${TAG})|(?:am\\s+)?(${TAG})\\s+meine\\s+schicht)\\s+(?:nehmen|machen|übernehmen)[\\s,]*(.*)$`, "iu").exec(s)) && !/^(?:jemand|einer|wer|man|ich)$/iu.test(m[1])) { const dafuer = [...m[4].matchAll(new RegExp(`(?:^|[\\s,])(${TAG})(?!\\p{L})`, "giu"))].at(-1); return `Ich möchte die Schicht am ${anzeigeTag(amTag(m[2] || m[3], jetzt))} mit ${wer(m[1], namen) || gross(m[1])} tauschen${dafuer && /\b(?:dafür|seine|ihre)\b/iu.test(m[4]) ? `, weil ich dafür seine Schicht am ${anzeigeTag(amTag(dafuer[1], jetzt))} mache` : ""}`; }
+  if ((m = new RegExp(`^(?:kann|könnte|würde)\\s+(?:der\\s+|die\\s+)?(\\p{L}+)\\s+(?:meine\\s+(?:schicht\\s+)?(?:am\\s+)?(${TAG})|(?:am\\s+)?(${TAG})\\s+meine\\s+schicht)\\s+(?:nehmen|machen|übernehmen)[\\s,]*(.*)$`, "iu").exec(s)) && !/^(?:jemand|einer|wer|man|ich)$/iu.test(m[1])) { const dafuer = [...m[4].matchAll(new RegExp(`(?:^|[\\s,])(${TAG})(?!\\p{L})`, "giu"))].at(-1); return `Ich möchte die Schicht am ${anzeigeTag(amTag(m[2] || m[3], jetzt))} mit ${wer(m[1], namen) || gross(m[1])} tauschen${dafuer && /\b(?:dafür|seine|ihre)\b/iu.test(m[4]) ? `, weil ich dafür die Schicht am ${anzeigeTag(amTag(dafuer[1], jetzt))} übernehme` : ""}`; }
   if ((m = new RegExp(`^wer\\s+(?:nimmt|kann)\\s+mich\\s+(?:am\\s+)?(${TAG})\\s+(?:mit\\s+)?(?:nach|zur?|bis)\\s+(\\p{Lu}\\p{L}+)(?=[\\s,?]|$)`, "iu").exec(s))) return `Mit wem fahre ich am ${anzeigeTag(amTag(m[1], jetzt))} nach ${m[2]}?`;
+  //  « vergiss das mit dem Urlaub am Freitag, oder nee, doch Freitag, aber der achte Januar » : es gilt das letzte Datum
+  if (/^(?:vergiss|streich|lass)\b.*\burlaub\b/iu.test(s) && (m = new RegExp(`\\b(?:nee?|nein|halt|doch|quatsch)\\b.*\\b(?:aber|sondern|lieber)\\s+(?:(?:am|der|den|dem)\\s+)?(\\p{L}+te|\\d{1,2}\\.)n?\\s+(${MONATE.join("|")})(?!\\p{L})`, "iu").exec(s))) { const n = /^\d/u.test(m[1]) ? Number(m[1].slice(0, -1)) : ORDNUNG(`${m[1]}n`); if (n) return `Ich möchte Urlaub am ${anzeigeTag(amTag(`${n}.${MONATE.indexOf(KLEIN(m[2])) + 1}.`, jetzt))}`; }
   //  « wir ham hier keine Batterien mehr …, vllt 10 Batterien und 3 Rollen »
   if (/^(?:wir|ich)\s+(?:ham|han|haben|hab|habe|hamm)\s+(?:hier\s+|da\s+)?keine?n?\s+\p{L}+\s+mehr\b.*\s(?:\d{1,3}|zwei|drei|vier|fünf|sechs|acht|zehn|zwölf|zwanzig)\s+\p{L}{3,}/iu.test(s)) return `Mein Anliegen: ${gross(s)}`;
   //  MA-3b 26.12 : « bestätige schich am 28 » (ohne Punkt nahm die Karte den nächsten Dienst)
@@ -235,7 +238,13 @@ function leiter(s, { namen, jetzt }) {
   if (/\b(?:zwei|drei|vier|fünf|eine?n?|\d{1,2})\s+(?:sipos?|leute|mann|posten|sakras?|sicherungsposten|helfer)\s+(?:extra|mehr|zusätzlich|dazu)\b/iu.test(s) && /\b(?:brauch\p{L}*|bräucht\p{L}*|fehlen)\b/iu.test(s) && !/\bbedarf/iu.test(s) && s.split(/\s+/u).length > 13) return an("der Einsatzleitung", s, null);
   if ((m = new RegExp(`^(?:tausch|wechsel)\\p{L}*\\s+(?:mal\\s+)?(?:den\\s+|die\\s+)?(\\p{L}+)\\s+(?:und|mit|gegen)\\s+(?:den\\s+|die\\s+|dem\\s+|der\\s+)?(\\p{L}+)\\s+(?:am\\s+)?(${TAG})(?!\\p{L})`, "iu").exec(s)) && (wer(m[1], namen) || wer(m[2], namen))) return an("der Einsatzleitung", s, null);
   //  « setz den Enno morgen für Bruno ein, Nachtschicht Testdorf, ach ne halt, Arvid, … » : es gilt der zweite Name
-  if ((m = /^((?:setz|plan|teil|nimm)\p{L}*)\s+(?:mal\s+)?(?:den\s+|die\s+)?(\p{L}+)\s+(.*?\bfür\s+.*?)[\s,]+(?:(?:ach|äh|nee?|nein|halt|warte|quatsch|doch|lieber|besser)[\s,]+)+(?:den\s+|die\s+)?(\p{Lu}\p{L}+)(?=[\s,]|$)/iu.exec(s)) && wer(m[2], namen) && (wer(m[4], namen) || /^\p{Lu}/u.test(m[4]))) return an("der Einsatzleitung", `${m[1]} ${wer(m[4], namen) || m[4]} ${m[3]}, nicht ${wer(m[2], namen)}`, null);
+  if ((m = /^((?:setz|plan|teil|nimm)\p{L}*)\s+(?:mal\s+)?(?:den\s+|die\s+)?(\p{L}+)\s+(.*?\bfür\s+.*?)[\s,]+(?:(?:ach|äh|nee?|nein|halt|warte|quatsch|doch|lieber|besser)[\s,]+)+(?:den\s+|die\s+)?(\p{Lu}\p{L}+)(?=[\s,]|$)/iu.exec(s)) && wer(m[2], namen) && (wer(m[4], namen) || /^\p{Lu}/u.test(m[4]))) return an("der Einsatzleitung", `${m[1]} ${wer(m[4], namen) || m[4]} ${ohneNachname(m[3], wer(m[2], namen))}, nicht ${wer(m[2], namen)}`, null);
+  //  « trag für uns alle heute sieben bis 15:30 ein, …, nur Bruno ist schon um zwölf heim » : die Stunden trägt jeder selbst ein
+  if (/^(?:bitte\s+)?trag\p{L}*\s+(?:.{0,30}?\s)?für\s+(?:uns(?:\s+alle)?|alle|mein\s+team|meine\s+(?:leute|jungs|truppe))(?=\s)/iu.test(s) && /\b(?:von\s+)?(?:\d{1,2}(?::\d{2})?|\p{L}+)\s+bis\s+(?:halb\s+)?(?:\d{1,2}|\p{L}+)/iu.test(s) && /\bein\b/iu.test(s) && !/\b(?:urlaub|krank|frei)\b/iu.test(s)) return KLEIN(s) === "trag für uns alle die stunden von heute ein" ? null : "Trag für uns alle die Stunden von heute ein";
+  //  « noch zwei Paar Handschuhe für fünf Mann, bestell mal zehn, und der Dario braucht einen neuen Helm » : beides auf einen Zettel
+  if (/\bbestell\p{L}*\b/iu.test(s) && /\bhandschuh\p{L}*|\bwesten?\b|\bbrillen?\b|\bgehörschutz\b/iu.test(s) && /\bund\s+(?:der\s+|die\s+)?\p{L}+(?:\s+\p{Lu}[\p{L}-]+)?\s+braucht\s/iu.test(s) && !/^weise\b/iu.test(s)) return an("der Materialwirtschaft", s, null);
+  //  « ich hatte gesagt der Bruno soll Samstag nach Probeheim, stimmt nicht mehr, der bleibt in Musterstadt, sag ihm das auch gleich »
+  if ((m = new RegExp(`(?:^|\\s)(?:der\\s+|die\\s+)?(\\p{L}+)\\s+soll(?:te)?\\s+(?:am\\s+)?(${TAG})\\s+nach\\s+(\\p{Lu}\\p{L}+)[\\s,]+(?:das\\s+)?(?:stimmt|gilt)\\s+(?:so\\s+)?nicht\\s+mehr[\\s,]+(?:der|die|er|sie)\\s+bleibt\\s+(?:doch\\s+)?in\\s+(\\p{Lu}\\p{L}+)(.*)$`, "iu").exec(s)) && wer(m[1], namen)) { const N = wer(m[1], namen), T = anzeigeTag(amTag(m[2], jetzt)); return { kopf: `${N} bleibt am ${T} in ${m[4]}, nicht in ${m[3]}.`, mehr: ["Den Plan ändert die Einsatzleitung."], frage: "Was soll ich zuerst tun?", chips: [chip("Einsatzleitung Bescheid geben", an("der Einsatzleitung", `${N} bleibt am ${T} in ${m[4]} und fährt nicht nach ${m[3]}. Bitte den Plan prüfen`, null)), chip(`${N} schreiben`, `Schick ${N} eine Nachricht: Du bleibst am ${T} in ${m[4]} und fährst nicht nach ${m[3]}.`)] }; }
   //  « wird da morgen in Musterstadt überhaupt gearbeitet »
   if (/\b(?:wird|arbeiten\s+wir|ist\s+da|läuft)\b.*\b(?:gearbeitet|betrieb)\b/iu.test(s) && (m = /\b(?:in|auf)\s+(\p{Lu}\p{L}+)/u.exec(s))) { const d = new RegExp(`(?:^|\\s)(${TAG})(?!\\p{L})`, "iu").exec(s); return `Wer arbeitet ${d ? `am ${anzeigeTag(amTag(d[1], jetzt))}` : "heute"} in ${m[1]}?`; }
   //  « der Bagger hat uns den Zaun umgefahren, muss bis Montag wieder stehen »
@@ -253,6 +262,7 @@ function leiter(s, { namen, jetzt }) {
 export function nebensache(roh, titel = "") {
   let s = String(roh || ""); const T = KLEIN(titel);
   if (/verspätung/u.test(T)) s = s.replace(/(\bstau)\s+(?:(?:kurz|direkt|noch)\s+)*(?:vor|bei|in|hinter|nach|auf|an)\s+(?:der\s+|dem\s+)?\p{L}+/iu, "$1");
+  if (/verspätung/u.test(T)) s = s.replace(/[\s,]+(?:und\s+)?(?:ich\s+)?(?:bin|wär\p{L}*|war)\s+eigentlich\s+(?:um|ab)\s+(?:halb\s+)?[\p{L}\d:]+\s+(?:in|auf)\s+(?:der\s+|dem\s+)?\p{L}+\s+(?:dran|eingeteilt|dabei)(?=[\s,]|$)/iu, "");
   if (/urlaub/u.test(T)) s = s.replace(/(\b(?:heiratet|heiraten|hochzeit|taufe|feier\p{L}*|geburtstag|zieht\s+um|umzug)\b)\s+in\s+\p{L}+/iu, "$1").replace(/\b(?:mein\p{L}*|unser\p{L}*)\s+(?:schwester|bruder|cousine?|tochter|sohn|kumpel|freund(?:in)?|mutter|vater|opa|oma)\s+(?=heiratet|hat\b|feiert|zieht)/iu, "");
   if (/anliegen/u.test(T) && /größer|kleiner/iu.test(s)) s = s.replace(/\b(?:hab\p{L}*|trag\p{L}*|größe)\s+\d{2}\b(?=.*\b(?:größer|kleiner)\b)/iu, "");
   if (/vorschuss/u.test(T)) s = s.replace(/\b(?:und\s+)?bis\s+(?:zum\s+)?(?:ersten|monatsanfang|monatsende|nächsten\s+(?:ersten|lohn))\b(?:\s+ist\s+(?:es\s+)?noch\s+lang)?/iu, "");
@@ -268,7 +278,13 @@ export function nebensache(roh, titel = "") {
 const GRUND = /\b(?:weil|wegen)\s+(?:der|die|das|dem|den|ich|wir|es)?\s*.{4,}$/iu;
 /** Neue Zeiten mit einem Grund : die Karte trägt den Grund nicht, Wily sagt es. */
 const zeitMit = (satz, s) => { const g = GRUND.exec(s); return g ? { kopf: `${gross(satz.replace(/^Melde meine Ist-Zeiten /u, ""))}, habe ich verstanden.`, mehr: ["Der Grund steht nicht auf der Karte. Du kannst ihn dem Büro schreiben."], frage: "Was soll ich tun?", chips: [chip("Zeit melden", satz), chip("Grund dem Büro schreiben", `Schreib der Disposition: ${gross(s)}`)] } : satz; };
-export function ganzeSache(roh, { drole = null, namen = [], jetzt = new Date() } = {}) {
+/** Die App ergänzt « Cleo » zu « Cleo Musterfeld », bevor der Satz hier ankommt : gelesen wird auch mit dem Vornamen allein, solange ihn nur einer trägt. */
+export function ganzeSache(roh, o = {}) {
+  const a = ganzeSacheEins(roh, o); if (a) return a;
+  let k = String(roh || ""); for (const n of (o.namen || [])) { const [v, ...r] = String(n || "").split(/\s+/u); if (r.length && wer(v, o.namen)) k = k.split(`${v} ${r.join(" ")}`).join(v); }
+  return k === String(roh || "") ? a : ganzeSacheEins(k, o);
+}
+function ganzeSacheEins(roh, { drole = null, namen = [], jetzt = new Date() } = {}) {
   const s0 = String(roh || "").replace(/\s+/gu, " ").trim().replace(/[.!]+$/u, "");
   //  « … und sag meinen Leuten noch nichts davon » : das ist keine Nachricht
   { const m = /^(.{8,}?)[,\s]+(?:und|aber)\s+(?:bitte\s+)?(?:sag|erzähl|verrat|schreib)\p{L}*\s+(?:.{2,30}?\s+)?(?:noch\s+(?:nichts|nix)(?:\s+davon)?|(?:nichts|nix)\s+davon)$/iu.exec(s0); if (m) return m[1].replace(/^((?:schick|sag|schreib|meld|gib)\p{L}*\s+(?:dem|der|den)\s+\p{L}+)\s+(?:bescheid\s+)?das(?=\s)/iu, "$1, dass"); }

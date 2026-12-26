@@ -91,9 +91,13 @@ const WAR = /(?:^|\s)(?:stand|standen|war|waren|lief|liefen|lag|lagen|ging|ginge
 export const gefaehrlicherFund = (s) => /(?:^|\s)(?:\p{L}*granaten?|(?:flieger)?bomben?|munition|blindgänger|sprengkörper|sprengstoff)(?!\p{L})/iu.test(s) && /(?:^|\s)(?:liegt|liegen|gefunden|sieht|ausgegraben|ausgebaggert|entdeckt|steckt)(?!\p{L})/iu.test(s) && !/\?\s*$|^(?:schreib|sag|frag)\p{L}*\s/iu.test(s);
 /** « hat an Kratzer an da Seitn » : ein Schaden am Lack, kein Mensch in Gefahr. */
 const NUR_LACK = /(?:^|\s)(?:kratzer|kratza|delle|beule|schramme)(?!\p{L})(?!.*(?:blut|verletz|unfall|gleis|brems|strom|kopf|arm|bein|hand))/iu;
+/** « wir haben hier keine Batterien mehr, vllt 10 Batterien und 3 Rollen » : Nachschub. */
+const NACHSCHUB = /^(?:(?:wir|ich)\s+)?(?:ham|han|haben|hab|habe|hamm)?\s*(?:hier\s+|da\s+)?keine?n?\s+(?:batterien?|akkus?|handschuhe?|\p{L}*band|flatterband|kabelbinder|schrauben|nägel|farbe|kreide|masken?|filter|stiefel|schuhe|westen?|regen\p{L}+|ohrstöpsel|gehörschutz\p{L}*|müllsäcke|papier|zettel|formulare?|getränke|kaffee|toilettenpapier|seife)\s+mehr(?!\p{L})(?!.*(?:gleis|zug|züge|strom|trotzdem|arbeit|dunkel|finster|sieht|sehen|warn|funk|brenn|rauch|verletz|gefahr|sofort|hilfe|sakra|sipo|posten))/iu;
 /** « hat der Hanno seine Unterweisung jetzt gemacht oder rennt der immer noch ohne rum » : eine Frage nach einem Papier. */
 const SCHEIN_FRAGE = /^(?:hat|haben|hast|ist|sind|wer|wann|weißt)\s.*(?:unterweisung|schulung|nachweis|schein|untersuchung)\p{L}*(?!\p{L})(?!.*(?:gleis|zug|strom|bagger|kran|fahr|unfall|verletz|gefähr))/iu;
 /** MA-3b 26.12 : « von Enno weit und breit keine Spur, obwohl die Schicht längst läuft » : er ist nicht zur Schicht gekommen. */
+//  « Sverre ist nicht da, und sein Handy ist aus » : er fehlt und ist nicht zu erreichen ; sobald ein Wort mehr dasteht (Gleis, seit gestern Nacht …), hört das Ohr wieder zu
+const HANDY_AUS = /^(?:(?:der|die)\s+)?\p{L}+(?:\s+\p{Lu}[\p{L}-]+)?\s+ist\s+(?:heute\s+|noch\s+|immer\s+noch\s+)*nicht\s+(?:da|gekommen|aufgetaucht|erschienen)[\s,]+und\s+(?:(?:sein|ihr|das)\s+(?:handy|telefon)\s+ist\s+aus|(?:er\s+|sie\s+)?(?:ist\s+)?(?:geht\s+nicht\s+(?:ans\s+(?:handy|telefon)|ran)|nicht\s+(?:erreichbar|zu\s+erreichen)))$/iu;
 const NICHT_ERSCHIENEN = /^vo[nm]\s+(?:(?:dem|der)\s+)?\p{L}+(?:\s+\p{L}+)?\s+(?:ist\s+|noch\s+|immer\s+noch\s+|weit\s+und\s+breit\s+)*(?:keine\s+spur|nichts\s+zu\s+(?:sehen|hören))(?:[\s,]+(?:und|obwohl|dabei)\s(?!.*(?:gleis|zug|bagger|kran|grube|loch|wasser|schacht|graben|strom|eingestürzt|verschüttet|gefallen|schreit|blut)).*)?$/iu;
 export function gefahrHoeren(roh, { rolle = null, namen = [] } = {}) {
   const s = kern(roh); if (!s || vorbei.has(s) || s.length > 400) return null; const ruf = /^Gefahr: (.+)$/su.exec(s); if (ruf) return { art: gefahrLage(ruf[1]) || "allgemein" }; if (FEST.test(s) && !RUF.test(s)) return null;
@@ -104,8 +108,9 @@ export function gefahrHoeren(roh, { rolle = null, namen = [] } = {}) {
     if (/(?:^|\s)(?:müd\p{L}*|miad\p{L}*|mied|meed|sekundenschlaf|einschlaf\p{L}*|eingeschlafen|eingenickt|aug\p{L}*\s+(?:\p{L}+\s+)?zu\p{L}*)(?!\p{L})/iu.test(s) && /(?:^|\s)(?:am\s+steuer|beim\s+fahren|(?:mit\s+(?:dem|m)\s+)?(?:auto|bus|wagen|sprinter)\s+(?:zu\s+)?fahr\p{L}*|weiter\s?fahr\p{L}*|heim\s?fahr\p{L}*|auf\s+der\s+autobahn|fahr\p{L}*\s+(?:ich|grad|gerade))(?!\p{L})/iu.test(s) && !/(?:^|\s)(?:wecker|gestern|letzte\p{L}*)(?!\p{L})/iu.test(s)) return { art: "muede" };
     if (/(?:^|\s)(?:alkoholfahne|(?:hat|riecht)\s+(?:(?:ne|eine|total|voll|stark)\s+)*(?:fahne|nach\s+(?:alkohol|schnaps|bier)))(?!\p{L})/iu.test(s)) return { art: "voll" };
   }
+  if (NACHSCHUB.test(s) && !gefahrLage(roh) && !F_LEID.test(s)) return null;
   if (SCHEIN_FRAGE.test(s) && !gefahrLage(roh) && !F_LEID.test(s)) return null;
-  if (NICHT_ERSCHIENEN.test(s) && !gefahrLage(roh) && !F_LEID.test(s)) return null;
+  if ((NICHT_ERSCHIENEN.test(s) || HANDY_AUS.test(s)) && !gefahrLage(roh) && !F_LEID.test(s)) return null;
   if (NUR_LACK.test(s) && !gefahrLage(roh) && !F_LEID.test(s)) return null;
   const p = klingtNachGefahr(roh, namen), draussen = !rolle || rolle === "teamleiter", lage = !draussen && WAR.test(roh) && !/(?:^|\s)(?:jetzt|gerade|immer\s+noch)(?=\s|$)/iu.test(roh) ? null : gefahrLage(roh); if (lage && p >= OHR.lage) return { art: lage };
   if (!draussen) return p >= OHR.buero && !/\?\s*$/u.test(s) ? { art: "allgemein" } : null; const ab = /\?\s*$|^(?:wer|wen|wie|wann|wo|warum|welche\p{L}*|darf|kann|kriegt?|bekomm\p{L}*|muss)\s/iu.test(s) ? 0.15 : s.split(/\s+/u).length < 5 ? 0.12 : 0;   // vier Wörter sagen dem Ohr wenig
