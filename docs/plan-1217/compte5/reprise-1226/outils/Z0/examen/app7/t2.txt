@@ -1,0 +1,49 @@
+einsatzleiter|frage|Alba wieder fit? ich tät sie gern für montag nehmen|Ist Alba Testmann am Montag, 28.12.2026, noch krankgemeldet oder wieder einsatzfähig?|neu8
+einsatzleiter|frage|wer hat für silvester frei beantragt, i brauch die liste|Welche Mitarbeiter haben für Donnerstag, 31.12.2026, Urlaub oder frei beantragt?|neu9
+einsatzleiter|frage|Wer darf außer Bruno noch als Bahnübergangsposten stehen?|Welche Mitarbeiter außer Bruno Probst-Probe haben die Qualifikation Bahnübergangsposten (325 BÜP)?|neu10
+einsatzleiter|frage|kommt der piet über die zehn stunden wenn ich ihm sonntag no zwei dranhäng|Überschreitet Piet Entwurf am Sonntag, 27.12.2026, die Höchstarbeitszeit von 10 Stunden, wenn seine Schicht um 2 Stunden verlängert wird?|neu11
+einsatzleiter|auftrag|tausch ma dario und falk am mittwoch, dario modellingen, falk beispielhausen|Am Mittwoch, 30.12.2026, die Einsätze tauschen: Dario Beispiel nach Modellingen Hbf, Falk Demowski nach Beispielhausen Bf.|neu12
+einsatzleiter|auftrag|Gesa meldet sich grad krank bis Sonntag, trag das ein und nimm sie aus dem Plan.|Gesa Platzhalter von Donnerstag, 24.12.2026, bis Sonntag, 27.12.2026, krankmelden und aus den Schichten in diesem Zeitraum nehmen.|neu13
+einsatzleiter|auftrag|neue nachtschicht musterstadt samstag, zweiundzwanzig bis sechs, drei sipos, namen kommen später|Für Musterstadt Gbf am Samstag, 26.12.2026, eine Nachtschicht von 22:00 bis 06:00 Uhr mit 3 unbesetzten Plätzen für Sicherungsposten (100 SI) anlegen.|neu14
+einsatzleiter|frage|um wieviel uhr is am sonntag schluss in musterstadt|Um wie viel Uhr endet am Sonntag, 27.12.2026, die Schicht auf Musterstadt Gbf?|neu161
+einsatzleiter|frage|nächster einsatz vom arvid, wann kommt der|An welchem Tag hat Arvid Brachfeld seine nächste Schicht?|neu164
+einsatzleiter|frage|Letzte Schicht von Alba, welcher Tag war das?|An welchem Tag war Alba Testmann zuletzt eingeteilt?|neu166
+einsatzleiter|frage|wo hab i den piet am dienstag hingsteckt|Auf welcher Baustelle ist Piet Entwurf am Dienstag, 29.12.2026, eingeteilt?|neu167
+einsatzleiter|frage|Kopfzahl Modellingen Montag?|Wie viele Mitarbeiter sind am Montag, 28.12.2026, auf Modellingen Hbf eingeteilt?|neu171
+einsatzleiter|frage|wer schafft jetz grad in testdorf|Welche Mitarbeiter arbeiten am Donnerstag, 24.12.2026, um 22:30 Uhr auf Testdorf BÜ?|neu174
+einsatzleiter|frage|An welchem Dezembertag hatten wir die größte Mannschaft draußen?|An welchem Tag im Dezember 2026 waren die meisten Mitarbeiter eingeteilt?|neu176
+einsatzleiter|frage|wie lang ham mir beispielhausen no drin stehn|Bis zu welchem Datum ist die Baustelle Beispielhausen Bf im Einsatzplan?|neu179
+einsatzleiter|frage|wer kennt probeheim noch gar nich, war da nie|Welche Mitarbeiter waren noch nie auf Probeheim Strecke eingeteilt?|neu181
+einsatzleiter|frage|wann ham dario und elif mal wieder zusammen dienst|Wann sind Dario Beispiel und Elif Übungsberg das nächste Mal gemeinsam in einer Schicht eingeteilt?|neu183
+einsatzleiter|frage|Wer liegt diese Woche bei den Stunden vorn, Arvid oder Bruno?|Wer hat in der KW 52 (21.12. bis 27.12.2026) mehr Stunden, Arvid Brachfeld oder Bruno Probst-Probe?|neu186
+einsatzleiter|frage|wann hat der sverre nächste woche nix|An welchen Tagen der KW 53 (28.12.2026 bis 03.01.2027) hat Sverre Morgental keine Schicht?|neu189
+einsatzleiter|frage|wer muss am montag als allererster raus|Welcher Mitarbeiter hat am Montag, 28.12.2026, den frühesten Schichtbeginn?|neu192
+einsatzleiter|frage|welche bst is am ersten weihnachtstag ganz leer|Auf welchen Baustellen ist am Freitag, 25.12.2026, niemand eingeteilt?|neu194
+einsatzleiter|frage|sag mir die tage wo der joris nächst woch schafft|An welchen Tagen der KW 53 (28.12.2026 bis 03.01.2027) ist Joris Fernbach eingeteilt?|neu196
+einsatzleiter|frage|wieviel tach hängt der linus jetz schon ohne pause durch|Wie viele Tage in Folge ist Linus Tannreich bis Donnerstag, 24.12.2026, eingeteilt?|neu198
+einsatzleiter|frage|wer schiebt am dienstag die nacht|Welche Mitarbeiter sind am Dienstag, 29.12.2026, in der Nachtschicht eingeteilt?|neu202
+einsatzleiter|frage|wer is unser stammgast in modellingen, also am öftesten dort|Welcher Mitarbeiter war am häufigsten auf Modellingen Hbf eingeteilt?|neu205
+einsatzleiter|frage|Wann war unser erster Tag in Musterstadt?|An welchem Datum war die erste Schicht auf der Baustelle Musterstadt Gbf?|neu208
+einsatzleiter|auftrag|setz piet nächste woche freitag in testdorf ein|-|u12
+einsatzleiter|auftrag|nimm cleo nächste woche mittwoch aus dem plan|-|u13
+einsatzleiter|auftrag|trag für arvid nächste woche freitag urlaub ein|-|u14
+unterkunft|frage|Der Falk liegt krank im Zimmer, hat er das Bett dann über Sonntag hinaus?|Ist das Bett von Falk Demowski, der krank in der Unterkunft liegt, über Sonntag, 27.12.2026, hinaus gebucht?|neu57
+unterkunft|frage|wer hat'n schlüssel vom übungsblick zimmer zwei|Wer hat den Schlüssel zu Zimmer 2 im Haus Übungsblick?|neu58
+unterkunft|frage|was hat uns des wohne im november insgsamt koscht|Wie hoch waren die gesamten Unterkunftskosten im November 2026?|neu59
+unterkunft|auftrag|Gesa soll ab dem vierten Januar ein Einzelzimmer in der Wohnung Modell bekommen, für zwei Wochen.|Gesa Platzhalter von Montag, 04.01.2027, bis Montag, 18.01.2027, in einem Einzelzimmer in der Wohnung Modell unterbringen.|neu60
+unterkunft|auftrag|reinigung für pension probe am dreißigsten bestellen, nach dem auszug|Reinigung in der Pension Probe für Mittwoch, 30.12.2026, nach dem Auszug beauftragen.|neu61
+unterkunft|auftrag|dario und bruno vertragen sich nich, steck den bruno in zimmer vier|Bruno Probst-Probe in Zimmer 4 umziehen lassen, damit er nicht mehr mit Dario Beispiel in einem Zimmer wohnt.|neu62
+unterkunft|auftrag|Fernseher im Übungsblick geht nimmer, sag am Vermieter Bscheid|Dem Vermieter von Haus Übungsblick melden, dass der Fernseher defekt ist.|neu63
+verwaltung|frage|hat der sverre die kündigung schon unterschrieben zurückgeschickt|Liegt die unterschriebene Kündigung von Sverre Morgental schon vor?|neu15
+verwaltung|frage|Von wem fehlt uns noch eine Krankschreibung für diese Woche?|Von welchen krankgemeldeten Mitarbeitern fehlt für die KW 52 (21.12. bis 27.12.2026) noch die ärztliche Bescheinigung?|neu16
+verwaltung|frage|wat für ne steuernummer ham wir bei fsg drin stehn|Welche Steuernummer ist bei Kunde FSG hinterlegt?|neu17
+verwaltung|frage|Wer hat im Januar Geburtstag?|Welche Mitarbeiter haben im Januar 2027 Geburtstag?|neu18
+verwaltung|auftrag|elif is umgezogen, übungsgasse neun in testdorf, änders bitte|Die Anschrift von Elif Übungsberg auf Übungsgasse 9, Testdorf, ändern.|neu19
+verwaltung|auftrag|Schreiben Sie bitte die Dezemberrechnung für Kunde Zwei als Entwurf, noch nicht verschicken.|Einen Rechnungsentwurf für Kunde Zwei über die Leistungen im Dezember 2026 erstellen, ohne ihn zu versenden.|neu20
+verwaltung|auftrag|leech beim falk de neie führerschein in die akt, gültig bis zwoundreißisch|Den neuen Führerschein von Falk Demowski in der Personalakte ablegen, gültig bis 2032.|neu21
+statistiker|frage|Sind dieses Jahr mehr Leute krank gewesen als letztes?|War die Krankenquote 2026 höher als 2025?|neu89
+statistiker|frage|wie viel kündigungen hattn mir im dritten quartal|Wie viele Kündigungen gab es im 3. Quartal 2026 (01.07. bis 30.09.2026)?|neu90
+statistiker|frage|was bringt uns ne stunde im schnitt an erlös|Wie hoch war 2026 der durchschnittliche Erlös je geleisteter Stunde?|neu91
+statistiker|auftrag|mach mir ne grafik, stunden pro monat, nur nachtarbeit, ganzes jahr|Ein Diagramm der Nachtarbeitsstunden je Monat für das Jahr 2026 erstellen.|neu92
+statistiker|auftrag|Legen Sie die Umsatzliste nach Kunden als PDF in meine Ablage.|Eine Liste des Umsatzes 2026 je Kunde als PDF in der eigenen Ablage speichern.|neu93
+statistiker|auftrag|nimm aus der auswertung vom november die baustelle modellingen raus und rechne neu|Die Auswertung für November 2026 ohne die Baustelle Modellingen Hbf neu berechnen.|neu94

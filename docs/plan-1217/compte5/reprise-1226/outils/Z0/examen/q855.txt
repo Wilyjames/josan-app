@@ -1,0 +1,855 @@
+fuhrpark|frage|welches auto kann i em bruno jetzt schnell na schicka ond wer dät des fahra|Welcher Wagen ist jetzt, am 24.12.2026, frei als Ersatz für Bruno Probst-Probe? ; UND Welcher Mitarbeiter mit Führerschein ist heute frei und könnte ihn hinbringen?|N1.1
+fuhrpark|frage|102, wem ghört der grad|Wer hat den Wagen mit dem Kennzeichen XX-UE 102 (Kombi 3) im Moment?|N1.2
+fuhrpark|auftrag|kombi vier sperra bis auf weiteres, ond wer nächschte woch damit eigteilt isch kriegt da bus fünf|Kombi 4 (XX-UE 103) ab heute, 24.12.2026, ohne Enddatum für die Einteilung sperren ; UND alle Einteilungen mit Kombi 4 in KW 53 (28.12.2026 bis 03.01.2027) auf Bus 5 (XX-UE 104) umstellen.|N1.3
+fuhrpark|auftrag|dr elif da kleinwaga siebe, aber bloß freitag nächschte woch|Kleinwagen 7 (XX-UE 106) nur am Freitag, 01.01.2027, Elif Übungsberg zuteilen.|N1.4
+fuhrpark|frage|wer hot da kratzer an dr 106 gmacht|Wer hat den Kratzer an Kleinwagen 7 (XX-UE 106) gemeldet bzw. wer fuhr den Wagen an dem Tag, an dem der Schaden entstand?|N1.5
+fuhrpark|auftrag|bremsa am kaschtawaga zwoi quietschet, mach mr en werkstatttermin am 30. ond sperr en so lang|Werkstatttermin für Kastenwagen 2 (XX-UE 101) am Mittwoch, 30.12.2026, wegen quietschender Bremsen anlegen ; UND Kastenwagen 2 bis zum Ende der Reparatur für die Einteilung sperren.|N1.6
+fuhrpark|frage|hot d alba heut a auto oder fährt se bei jemand mit|Hat Alba Testmann heute, 24.12.2026, einen eigenen Wagen zugeteilt, oder ist sie Mitfahrerin, und bei wem?|N1.7
+fuhrpark|auftrag|leg a neus auto o, kombi neun, kennzeicha xx ue 108|Neuen Wagen anlegen: Kombi 9 mit Kennzeichen XX-UE 108.|N1.8
+fuhrpark|auftrag|schreib em linus er soll da schlüssel vom kleinwaga acht heut no en da kaschta schmeißa|Mitteilung an Linus Tannreich schicken: Er soll den Schlüssel von Kleinwagen 8 (XX-UE 107) heute, 24.12.2026, noch in den Schlüsselkasten legen.|N1.9
+fuhrpark|auftrag|delle em kombi vier hinta rechts, hot dr joris gmeldet, schreib des auf|Neuen Schaden an Kombi 4 (XX-UE 103) anlegen: Delle hinten rechts, gemeldet von Joris Fernbach, Datum heute 24.12.2026.|N1.10
+fuhrpark|auftrag|führerscheinkontrolle ida heute gemacht|g:fm_permis „g:fm_permis“ {"wer": ["ida"], "wann": ["heute"]}|N1.11
+fuhrpark|auftrag|piet wollte einen wagen gibts nicht ablehnen|g:fm_anfrage „g:fm_anfrage“ {"wer": ["piet"]}|N1.12
+fuhrpark|auftrag|nimm ida den kasten 1 weg sie hat urlaub|g:fz_weg „g:fz_weg“ {"wer": ["ida"], "was": ["kasten 1"]}|N1.13
+fuhrpark|frage|wem läuft der lappen ab|fz-f4 „Führerscheine“ {}|N1.14
+fuhrpark|frage|was kosten uns die autos im monat|fz-f5 „Kosten je Fahrzeug“ {"wann": ["im monat"]}|N1.15
+fuhrpark|auftrag|reparatur bus 5 für 820 euro ist genehmigt|g:fz_repfrei „g:fz_repfrei“ {"was": ["bus 5"], "wieviel": ["820 euro"]}|N1.16
+fuhrpark|auftrag|steinschlag in der scheibe kombi 3 von alba gemeldet|g:fz_schaden „g:fz_schaden“ {"was": ["kombi 3"], "wer": ["alba"]}|N1.17
+fuhrpark|auftrag|reifen platt am bus 5 wir stehen auf der a3|ma_panne „ma_panne“ {"was": ["bus 5"]}|N1.18
+fuhrpark|auftrag|vermerk beim kombi 3 winterreifen sind drauf|g:fz_notiz „g:fz_notiz“ {"was": ["kombi 3"]}|N1.19
+fuhrpark|frage|wer hatte am 12.12. den kombi 3 da ist ein blitzerfoto|fz-f23 „Wer ein Fahrzeug hatte“ {"wann": ["am 12.12."], "was": ["kombi 3"]}|N1.20
+fuhrpark|auftrag|der schaden am bus 5 steht zweimal drin lösch einen|g:fz_doppelt „g:fz_doppelt“ {"was": ["bus 5"]}|N1.21
+fuhrpark|frage|was kann ich arvid übermorgen für ein auto geben|fz-f1 „Freie Fahrzeuge“ {"wer": ["arvid"], "wann": ["übermorgen"]}|N1.22
+fuhrpark|frage|welches auto braucht eigentlich keiner|fz-f22 „Wenig genutzte Fahrzeuge“ {}|N1.23
+fuhrpark|frage|leasing und versicherung und alles zusammen fuhrpark november|fz-f5 „Kosten je Fahrzeug“ {"wann": ["november"]}|N1.24
+fuhrpark|frage|wann ist der kombi 3 mit hauptuntersuchung dran|fz-f3 „TÜV“ {"was": ["kombi 3"]}|N1.25
+fuhrpark|frage|welcher wagen hat grad keinen fahrer|fz-f25 „Fahrzeuge ohne Fahrer“ {}|N1.26
+fuhrpark|auftrag|mach für den bus 6 einen tüv termin am 14. januar|g:termin „g:termin“ {"was": ["bus 6"], "wann": ["am 14. januar"]}|N1.27
+fuhrpark|frage|sind alle autos versichert|fz-f12 „Versicherung der Fahrzeuge“ {}|N1.28
+fuhrpark|frage|hab ich am freitag noch nen bus über|fz-f1 „Freie Fahrzeuge“ {"wann": ["am freitag"]}|N1.29
+fuhrpark|auftrag|kombi 3 und kasten 1 untereinander tauschen die fahrer ab morgen|g:fz_tausch_zwei „g:fz_tausch_zwei“ {"was": ["kombi 3", "kasten 1"], "wann": ["ab morgen"]}|N1.30
+fuhrpark|frage|strafzettel offen|fz-f14 „Bußgelder“ {}|N1.31
+chefin|frage|Welche Rechnungen sind länger als dreißig Tage überfällig?|Liste der unbezahlten Ausgangsrechnungen, deren Fälligkeit am 24.12.2026 mehr als 30 Tage zurückliegt.|N1.32
+chefin|auftrag|dr Bauleiter isch narret, leg a Beschwerde a für Testdorf, Poschta z spät komma|Qualitätsmangel/Reklamation für die Baustelle Testdorf BÜ anlegen: Sicherungsposten kam zu spät.|N1.33
+chefin|auftrag|Trag mi vom siebten bis zehnta Januar als weg ei ond sag dr Alba sie macht so lang d Freigaba|Abwesenheit der Geschäftsführung vom 07.01. bis 10.01.2027 eintragen ; UND Alba Testmann mitteilen, dass sie in dieser Zeit die Freigaben übernimmt.|N1.34
+chefin|auftrag|Probeheim machet mr zua zom Einedreißigschda|Baustelle Probeheim Strecke zum 31.12.2026 schließen/beenden.|N1.35
+chefin|auftrag|Zieh die Rechnung vo geschtern zrück, do schtemmt dr Betrag net|Die am 23.12.2026 erstellte Rechnung stornieren, Grund: falscher Betrag.|N1.36
+chefin|frage|was hemmer für Lohnkoschda gheet em November|Summe der Lohnkosten im November 2026.|N1.37
+chefin|auftrag|dr Joris kriegt ab Januar an Euro mehr d Schdond|Stundensatz von Joris Fernbach ab 01.01.2027 um 1,00 Euro erhöhen.|N1.38
+chefin|frage|Welche Leistungsnachweise vom Dezember sind noch nicht unterschrieben?|Liste der Leistungsnachweise mit Leistungszeitraum Dezember 2026 ohne Unterschrift.|N1.39
+chefin|auftrag|Setz des Budget vom Übung Drei nuff auf fuffzigtausend|Budget von Projekt Übung Drei (P-9003) auf 50.000 Euro setzen.|N1.40
+chefin|auftrag|Trag dr Elif Weihnachtsgeld ei, vierhondert|Einmalige Zulage (Weihnachtsgeld) von 400 Euro für Elif Übungsberg im Dezember 2026 eintragen.|N1.41
+fahrgemeinschaft|auftrag|leg a neue Fahrt a Testdorf am Mittwoch, Alba am Steuer, Piet ond Dario henda drin|Neue Fahrgemeinschaft am Mittwoch, 30.12.2026, zur Baustelle Testdorf BÜ anlegen: Fahrerin Alba Testmann, Mitfahrer Piet Entwurf und Dario Beispiel.|N1.42
+fahrgemeinschaft|auftrag|tu da Joris zom Arvid ens Auto am Mondag|Joris Fernbach am Montag, 28.12.2026, als Mitfahrer in die Fahrgemeinschaft von Arvid Brachfeld eintragen.|N1.43
+fahrgemeinschaft|fremd|em Kombi 4 isch dr Spiegel hee, meld des mol|Schadensmeldung für den Kombi 4 (XX-UE 103) anlegen: Außenspiegel defekt.|N1.44
+fahrgemeinschaft|frage|wer hot gestern gfahra nach Modellingen, da Tankbeleg fehlt|Wer war am Mittwoch, 23.12.2026, Fahrer der Fahrt zur Baustelle Modellingen Hbf?|N1.45
+fahrgemeinschaft|fremd|hot d Alba nächste Woch Urlaub|Hat Alba Testmann in KW 53 (28.12.2026 bis 03.01.2027) genehmigten oder beantragten Urlaub?|N1.46
+fahrgemeinschaft|auftrag|dr Arvid soll d Alba onderwegs no auflesa om dreiviertl sechse|Zwischenhalt um 05:45 Uhr für Alba Testmann in der nächsten Fahrt von Arvid Brachfeld ergänzen (Tag nicht genannt, nachfragen).|N1.47
+fahrgemeinschaft|fremd|Was haben wir im Dezember für Sprit ausgegeben?|Summe der Kraftstoffkosten im Dezember 2026 (bisher bis 24.12.2026).|N1.48
+fahrgemeinschaft|auftrag|Verteil die Leute für Modellingen am Montag so, dass wir mit möglichst wenig Autos auskommen.|Für Montag, 28.12.2026, einen Vorschlag für die Fahrgemeinschaften zur Baustelle Modellingen Hbf mit möglichst wenigen Wagen erstellen.|N1.49
+fahrgemeinschaft|auftrag|nemm da Kombi 3 statt em Kastawaga 1 am Dienstag ond schreib em Fahrer wo dr Schlüssel liegt|Fahrt vom Dienstag, 29.12.2026, vom Kastenwagen 1 (XX-UE 100) auf den Kombi 3 (XX-UE 102) umbuchen ; UND dem Fahrer eine Nachricht mit dem Ablageort des Schlüssels senden.|N1.50
+fahrgemeinschaft|frage|fahret zwoi Autos nach Probeheim am Dienstag oder bloß ois|Anzahl und Liste der Wagen, die am Dienstag, 29.12.2026, zur Baustelle Probeheim Strecke fahren.|N1.51
+ma|fremd|Welche Rechnungen sind bei InfraGo noch offen?|Liste der offenen Rechnungen des Kunden InfraGo.|N1.52
+ma|fremd|tausch du enno und joris am montag in plan|Schichten von Enno Sandmark und Joris Fernbach am Montag, 28.12.2026, im Einsatzplan tauschen.|N1.53
+ma|auftrag|brauch neue schuh größe dreiundvierzig, alte ist loch|Neue Sicherheitsschuhe in Größe 43 für den Sprecher anfordern.|N1.54
+ma|frage|wer mich abholen montag, linus oder andere|Fahrer, der den Sprecher am Montag, 28.12.2026, abholt.|N1.55
+ma|auftrag|heizung kalt in pension, zimmer eis, sagen bitte wer macht|Mangel in der Unterkunft Pension Probe melden: Heizung im Zimmer des Sprechers funktioniert nicht.|N1.56
+ma|frage|wo mein vertrag, brauch für amt|Den eigenen Arbeitsvertrag in den Dokumenten finden und anzeigen.|N1.57
+ma|auftrag|spiegel ab von kastenwagen eins, foto schicken und brauch andere auto morgen|Schaden am Kastenwagen 1 (XX-UE 100) mit Foto melden: Spiegel abgebrochen ; UND für Freitag, 25.12.2026, einen Ersatzwagen anfordern.|N1.58
+ma|auftrag|hier fehlen fünf baken, bringen jemand, testdorf|Fünf Absperrbaken für die Baustelle Testdorf BÜ anfordern.|N1.59
+ma|auftrag|Ich habe eine neue Handynummer, bitte ändern.|Telefonnummer des Sprechers in der Personalakte ändern (neue Nummer erfragen).|N1.60
+ma|auftrag|finger kaputt von gitter, blut, muss schreiben unfall|Unfallmeldung für den Sprecher anlegen: blutende Fingerverletzung durch ein Absperrgitter, 24.12.2026.|N1.61
+unterkunft|auftrag|wasser läuft in übungsblick aus der decke, bitte vermieter anschreiben sofort und die vier leute in pension|Nachricht an den Vermieter von Haus Übungsblick: Wasserschaden, Wasser läuft aus der Decke, sofort kommen ; UND die 4 betroffenen Bewohner ab heute, 24.12.2026, in die Pension Probe umziehen lassen.|N1.62
+unterkunft|auftrag|heizung ist wieder gut in zimmer zwei, monteur war da, kannst schließen|Den Schaden « Heizung defekt », Zimmer 2, Haus Übungsblick, als behoben abschließen.|N1.63
+unterkunft|auftrag|alba kommt erst neun uhr abends, sag pension bescheid und ihr schick die adresse|Nachricht an die Pension Probe: Alba Testmann kommt heute, 24.12.2026, erst um 21:00 Uhr an ; UND Alba Testmann die Adresse der Pension Probe schicken.|N1.64
+unterkunft|frage|habe ich platz für sechs mann ab vierte januar egal wo|Gibt es ab Montag, 04.01.2027, insgesamt 6 freie Betten, verteilt auf alle Unterkünfte, und wo?|N1.65
+unterkunft|fremd|ich bin krank ab morgen, bitte eintragen, papier von arzt kommt montag|Krankmeldung für mich ab Freitag, 25.12.2026, eintragen; ärztliche Bescheinigung wird am Montag, 28.12.2026, nachgereicht.|N1.66
+unterkunft|fremd|sverre braucht neue schuhe größe 44, bestellen bitte|PSA-Bestellung für Sverre Morgental anlegen: 1 Paar Sicherheitsschuhe, Größe 44.|N1.67
+unterkunft|frage|bevor ich gehe, sind alle heute untergebracht und fehlt irgendwo unterschrift von vertrag|Haben heute, 24.12.2026, alle Mitarbeiter mit Übernachtungsbedarf ein Bett? ; UND Welche Unterkunftsverträge sind noch nicht unterschrieben?|N1.68
+unterkunft|frage|leere betten, wie viele bezahlen wir und keiner schläft drin|Wie viele gemietete Betten sind heute, 24.12.2026, nicht belegt, je Unterkunft, und was kosten sie?|N1.69
+unterkunft|frage|welche verträge laufen aus bis ende januar, ich will nicht wieder zu spät sein|Liste der Unterkunftsverträge, die bis Sonntag, 31.01.2027, enden.|N1.70
+unterkunft|fremd|wer fährt morgen von übungsblick zu baustelle, mit welche auto|Welcher Fahrer und welcher Wagen bringt am Freitag, 25.12.2026, die Bewohner von Haus Übungsblick zur Baustelle?|N1.71
+material|frage|der joris steht in beispielhausen ohne baken, wer is am nächsten dran mit welchen|Welche andere Baustelle oder welches Lager in der Nähe von Beispielhausen Bf hat Absperrbaken, und wie viele?|N2.1
+material|fremd|wer hat n morjen frei|Welche Mitarbeiter sind am Freitag, 25.12.2026, nicht eingeteilt und verfügbar?|N2.2
+material|auftrag|inventur machen wa am dreißigsten, trag n termin ein für mich und cleo|Termin bzw. Aufgabe « Inventur Lager » am Mittwoch, 30.12.2026, für mich und Cleo Musterfeld anlegen.|N2.3
+material|auftrag|mindestbestand bei warnleuchten uff vierzich hoch|Mindestbestand für Warnleuchten auf 40 Stück setzen.|N2.4
+material|frage|bagger, wie lange ham wa den noch|Mietende des Mietgeräts « Übungs-Bagger ».|N2.5
+material|auftrag|lieferung is da, vierzich jitter, buch ein und mach die bestellung zu|40 Absperrgitter als Wareneingang vom 24.12.2026 ins Lager buchen ; UND die zugehörige Bestellung auf erledigt setzen.|N2.6
+material|auftrag|leg n neuen artikel an, kabeltrommel fünfzich meter, drei stück|Neuen Lagerartikel anlegen: Kabeltrommel 50 m, Anfangsbestand 3 Stück.|N2.7
+material|frage|na, wer hat dit rausjenommen heute früh, da fehlen fünf leuchten|Wer hat heute Morgen, 24.12.2026, 5 Warnleuchten aus dem Lager entnommen?|N2.8
+material|auftrag|zwee warnleuchten sind hin, schmeiß se ausm bestand|2 defekte Warnleuchten aus dem Lagerbestand ausbuchen, Grund: defekt.|N2.9
+material|frage|material für montach, wat muss uff n hänger|Packliste: Welches Material wird am Montag, 28.12.2026, auf welche Baustelle gebraucht?|N2.10
+material|auftrag|mahn linus er soll das warngerät endlich zurückbringen|g:rueckgabe „g:rueckgabe“ {"wer": ["linus"], "was": ["warngerät"]}|N2.11
+material|auftrag|joris hat alles abgegeben buch das zurück|g:mt_zurueck „g:mt_zurueck“ {"wer": ["joris"]}|N2.12
+material|auftrag|piet hat seine schuhe zurückgegeben|g:psa_rueckgabe „g:psa_rueckgabe“ {"wer": ["piet"], "was": ["schuhe"]}|N2.13
+material|frage|wo find ich die absperrgitter|mat-f12 „Wo ein Artikel ist“ {"was": ["absperrgitter"]}|N2.14
+material|frage|handlampen wo sind die|mat-f12 „Wo ein Artikel ist“ {"was": ["handlampen"]}|N2.15
+material|auftrag|bei arvid stehen fünf westen es waren aber nur zwei|g:mm_korr „g:mm_korr“ {"wer": ["arvid"], "wieviel": ["fünf", "zwei"], "was": ["westen"]}|N2.16
+material|frage|letzte buchungen lager|mat-f23 „Letzte Buchungen im Lager“ {}|N2.17
+material|frage|was ist bestellt aber noch nicht da|mat-f25 „Bestellungen“ {}|N2.18
+material|frage|fehlt für die nachtschicht probeheim noch material|mat-f3 „Fehlendes Material“ {"wo": ["probeheim"]}|N2.19
+material|auftrag|ich bring morgen das funkgerät zurück|ma_material_zurueck „ma_material_zurueck“ {"wann": ["morgen"], "was": ["funkgerät"]}|N2.20
+material|auftrag|bagger noch eine woche länger mieten|g:mm_miete „g:mm_miete“ {"was": ["bagger"]}|N2.21
+material|auftrag|oda hat zwei lampen zurückgebracht eine fehlt noch|g:mt_zurueck „g:mt_zurueck“ {"wer": ["oda"], "wieviel": ["zwei"], "was": ["lampen"]}|N2.22
+material|frage|was haben wir alles gemietet|mat-f20 „Mietgeräte“ {}|N2.23
+material|auftrag|elif braucht neue handschuhe bestell welche|g:psa_bestellen „g:psa_bestellen“ {"wer": ["elif"], "was": ["handschuhe"]}|N2.24
+material|frage|wie viele verschiedene sachen liegen bei uns im lager|mat-f10 „Artikel im Lager“ {}|N2.25
+material|auftrag|lieferung handschuhe angekommen einbuchen|g:psa_geliefert „g:psa_geliefert“ {"was": ["handschuhe"]}|N2.26
+material|auftrag|arvid hat einen helm bekommen trag das ein|g:psa_ausgabe „g:psa_ausgabe“ {"wer": ["arvid"], "was": ["helm"]}|N2.27
+material|frage|was nehmen die jungs morgen früh mit|mat-f1 „Material-Ausgang“ {"wann": ["morgen früh"]}|N2.28
+material|frage|in welchem regal liegen die handschuhe|mat-f21 „Standort eines Artikels“ {"was": ["handschuhe"]}|N2.29
+material|auftrag|der lichtmast ist umgekippt und kaputt|g:mt_defekt „g:mt_defekt“ {"was": ["lichtmast"]}|N2.30
+material|auftrag|der vorschlag batterien nachzukaufen ist gut mach das|g:rr_vorschlag „g:rr_vorschlag“ {"was": ["batterien"]}|N2.31
+einsatzleiter|auftrag|Fahrgemeinschaft, de Enno nemmt ab Mondach de Linus un die Cleo mit|Fahrgemeinschaft ab 28.12.2026 anlegen: Fahrer Enno Sandmark, Mitfahrer Linus Tannreich und Cleo Musterfeld.|N2.32
+einsatzleiter|auftrag|tausch emol de Linus mit de Alba am Mondach|Schichten von Linus Tannreich und Alba Testmann am 28.12.2026 miteinander tauschen.|N2.33
+einsatzleiter|frage|Wieviel Stunne hot die Cleo die Woch schun uffm Buckel|Geleistete Stunden von Cleo Musterfeld in KW 52 (21.12. bis 24.12.2026).|N2.34
+einsatzleiter|auftrag|Frog die Cleo ob se am Sunndach kann|Mitteilung an Cleo Musterfeld mit der Frage, ob sie am Sonntag, 27.12.2026, arbeiten kann.|N2.35
+einsatzleiter|auftrag|Ich brauch zwee SI un en SA in Modellinge am neinezwanzigschte, Nachtschicht|Nachtschicht am 29.12.2026 auf der Baustelle Modellingen Hbf anlegen, Bedarf: zwei 100 SI und eine 150 SA.|N2.36
+einsatzleiter|fremd|setz mei Passwort zurick, ich kumm uffm Tablet net nei, un schalt die Alba frei fer de Plan|Passwort des Einsatzleiters zurücksetzen ; UND Alba Testmann das Recht zum Bearbeiten des Einsatzplans geben.|N2.37
+einsatzleiter|auftrag|de Dario hot gschdern zwee Stunn mehr gemacht, trag des nach|Bei Dario Beispiel für den 23.12.2026 zwei zusätzliche Stunden nachtragen.|N2.38
+einsatzleiter|auftrag|setz de Joris als Fahrer uff Kombi 4 fer Dienschdach, ach nee, Mittwoch|Joris Fernbach am Mittwoch, 30.12.2026, als Fahrer für Kombi 4 (XX-UE 103) eintragen.|N2.39
+einsatzleiter|frage|alla hopp, wer is morje noch frei|Liste der Mitarbeiter, die am 25.12.2026 nicht eingeplant und nicht abwesend sind.|N2.40
+einsatzleiter|auftrag|leg e neii Bauschtell aa, Übungsdorf Nord, geht am elfte Januar los|Neue Baustelle „Übungsdorf Nord“ mit Beginn am 11.01.2027 anlegen.|N2.41
+lohn|fremd|isch em haus übungsblick no a bett frei am montag|Frage: Prüfe, ob in der Unterkunft Haus Übungsblick am Montag, 28.12.2026, ein Bett frei ist, und nenne die Zahl.|N2.42
+lohn|frage|wer isch denn im minus uffm zeitkonto|Liste aller Mitarbeiter mit negativem Saldo auf dem Arbeitszeitkonto, mit Stundenzahl.|N2.43
+lohn|frage|bei wem fehlet no stonda von dere woch|Liste aller Mitarbeiter, bei denen in KW 52 (21.12.–24.12.2026) für geplante Schichten noch keine Stunden erfasst sind.|N2.44
+lohn|auftrag|frog mol den sverre wo sei krankaschein bleibt|Sende Sverre Morgental eine Mitteilung mit der Bitte, die fehlende ärztliche Bescheinigung nachzureichen.|N2.45
+lohn|frage|Welche Zulagen sind bei Dario Beispiel hinterlegt?|Liste aller hinterlegten Zulagen von Dario Beispiel mit Betrag oder Prozentsatz.|N2.46
+lohn|auftrag|abrechnung vom piet no net nausschicka, do stimmt was net|Halte die Lohnabrechnung Dezember 2026 von Piet Entwurf zurück; sie darf noch nicht verschickt werden.|N2.47
+lohn|auftrag|Bitte zehn Stunden vom Zeitkonto von Enno Sandmark auszahlen.|Buche bei Enno Sandmark 10 Stunden vom Arbeitszeitkonto zur Auszahlung ab.|N2.48
+lohn|frage|wer hot am sonntag gschafft wega de zuschläg|Liste aller Mitarbeiter, die am Sonntag, 20.12.2026, gearbeitet haben, mit Stunden für den Sonntagszuschlag.|N2.49
+lohn|frage|wer hot am linus sei stond vom montag gändert, do war vorher was anders|Zeige den Änderungsverlauf der Stunden von Linus Tannreich vom Montag, 21.12.2026: wer, wann, alter und neuer Wert.|N2.50
+lohn|auftrag|nachtzuschlag für d elif nei, fünfazwanzig prozent|Hinterlege für Elif Übungsberg einen Nachtzuschlag von 25 %.|N2.51
+master|auftrag|Den Wolf abmelden, Wolf Altbestand mein ick, der is raus, und Konto dicht|Mitarbeiter Wolf Altbestand als ausgetreten kennzeichnen ; UND sein Benutzerkonto sperren.|N2.52
+master|auftrag|Entsperr ma Joris wieder|Gesperrtes Benutzerkonto von Joris Fernbach entsperren.|N2.53
+master|frage|Wat darf'n der Bruno allet sehn|Rolle und Berechtigungen des Benutzers Bruno Probst-Probe anzeigen.|N2.54
+master|auftrag|Schieb die Mail an die Fwd nochma an und sach mir wenn se durch is|Fehlgeschlagene E-Mail an den Kunden Fwd erneut senden ; UND den Administrator nach erfolgreicher Zustellung benachrichtigen.|N2.55
+master|frage|wer kommt'n heute wieder nich rin|Welche Benutzer hatten am 24.12.2026 fehlgeschlagene Anmeldungen oder sind gesperrt?|N2.56
+master|fremd|Trag mich morjen krank ein, mir hats zerlegt|Den Administrator für den 25.12.2026 krankmelden.|N2.57
+master|frage|hat noch jemand die alte Version uffm Handy|Liste der Benutzer, die nicht die aktuelle App-Version verwenden.|N2.58
+master|auftrag|stell Dario uff Rumänisch um|App-Sprache von Dario Beispiel auf Rumänisch umstellen.|N2.59
+master|auftrag|sperr den Zujang vom Enno, Handy jeklaut, und mach mir ne Uffjabe wejen neuet Jerät|Benutzerkonto von Enno Sandmark sperren, Grund: Handy gestohlen ; UND Aufgabe für den Administrator anlegen: neues Gerät für Enno Sandmark besorgen.|N2.60
+master|frage|zeig mir wer im dezember lohn daten exportiert hat und wie oft|Verlauf der Lohndaten-Exporte vom 01.12. bis 24.12.2026: Benutzer ; UND Anzahl der Exporte je Benutzer.|N2.61
+verwaltung|auftrag|an alle wo g25 fehlt schreiben und mir aufgabe montag nachfragen|Sende allen Mitarbeitern ohne gültigen G25-Nachweis eine Mitteilung zur Terminvereinbarung ; UND lege für mich für Montag, 28.12.2026, eine Aufgabe zum Nachfassen an.|N2.62
+verwaltung|auftrag|sipo ausweis von joris bis juni verlängern und papier in akte tun|Setze das Ablaufdatum des Sicherungsposten-Ausweises von Joris Fernbach auf 30.06.2027 ; UND lege das Dokument in seiner Personalakte ab.|N2.63
+verwaltung|frage|hat jemand geschrieben krank seit mittag|Zeige alle Krankmeldungen, die heute, 24.12.2026, seit 12:00 Uhr eingegangen sind.|N2.64
+verwaltung|frage|wer hat heute Geburtstag oder diese Woche, ich muss Karte machen|Liste der Mitarbeiter mit Geburtstag in KW 52 (21.12.–27.12.2026), heutige zuerst.|N2.65
+verwaltung|auftrag|urlaub linus ok kannst ja machen|Genehmige den offenen Urlaubsantrag von Linus Tannreich.|N2.66
+verwaltung|auftrag|elif krank ab heute drei tage mach rein|Trage für Elif Übungsberg eine Krankmeldung vom 24.12.2026 bis 26.12.2026 ein.|N2.67
+verwaltung|fremd|bus fünf ist fertig werkstatt oder wie lange noch|Frage: Nenne den Werkstattstatus von Bus 5 (XX-UE 104) und das voraussichtliche Fertigdatum.|N2.68
+verwaltung|frage|warum urlaub von bruno abgelehnt wer hat das gemacht|Zeige zum abgelehnten Urlaubsantrag von Bruno Probst-Probe, wer ihn wann und mit welchem Grund abgelehnt hat.|N2.69
+verwaltung|auftrag|piet soll foto schicken von führerschein sag ihm|Sende Piet Entwurf eine Mitteilung mit der Bitte, ein Foto seines Führerscheins zu schicken.|N2.70
+verwaltung|auftrag|joris will urlaub januar geht nicht zu viele weg, sag nein|Lehne den Urlaubsantrag von Joris Fernbach für Januar 2027 ab, Begründung: zu viele Abwesende.|N2.71
+kraftstoff|frage|so feierabend was ist liegen geblieben bei den belegen und was davon eilt|Welche Tankbelege sind heute, 24.12.2026, noch offen (fehlend, ungeprüft, zu klären)? ; UND Welche davon sind dringend oder überfällig?|N3.1
+kraftstoff|fremd|ist mein urlaubs antrag vom januar schon genehmigt|Status meines eigenen Urlaubsantrags für Januar 2027: genehmigt, offen oder abgelehnt?|N3.2
+kraftstoff|frage|komma und beim sverre was hat der im dezember so vertankt|Summe der von Sverre Morgental im Dezember 2026 (01.12. bis 24.12.2026) getankten Liter und Kosten.|N3.3
+kraftstoff|frage|wie viele belege kamen heute schon rein|Anzahl der Tankbelege, die heute, 24.12.2026, erfasst wurden.|N3.4
+kraftstoff|frage|wer von den jungs hat diese woche noch gar keinen beleg abgegeben|Welche in KW 52 (21.12. bis 27.12.2026) eingeteilten Fahrer haben diese Woche noch keinen Tankbeleg eingereicht?|N3.5
+kraftstoff|frage|was kostet uns der liter diesel im schnitt grade|Durchschnittlicher Dieselpreis pro Liter aus den Tankbelegen im Dezember 2026.|N3.6
+kraftstoff|frage|entschuldigung wieviel hat uns baustelle übungs tal tunnel an diesel gekostet bis jetzt|Summe der Kraftstoffkosten, die der Baustelle Übungstal Tunnel bis heute, 24.12.2026, zugeordnet sind.|N3.7
+kraftstoff|frage|wer hat am dienstag mit dem kombi vier getankt|Welche Person ist beim Tankbeleg von Kombi 4 (XX-UE 103) vom Dienstag, 22.12.2026, eingetragen?|N3.8
+kraftstoff|auftrag|kilometer stand beim tanken vergessen kombi vier trag nach einund neunzig tausend zweihundert|Beim letzten Tankbeleg von Kombi 4 (XX-UE 103) den Kilometerstand 91.200 km nachtragen.|N3.9
+kraftstoff|frage|hat die cleo ihre quittung schon hoch geladen und wenn nicht seit wann warten wir da|Hat Cleo Musterfeld ihren ausstehenden Tankbeleg hochgeladen? ; UND Falls nicht, von welchem Datum ist die Tankung, seit wann fehlt der Beleg?|N3.10
+kraftstoff|auftrag|lehn das tankgeld von piet ab der hat frei|g:tank_entscheiden „g:tank_entscheiden“ {"wer": ["piet"]}|N3.11
+kraftstoff|auftrag|auf meinem bon stehen 64 euro nicht 46|g:ke_falsch „g:ke_falsch“ {"wieviel": ["64 euro", "46"]}|N3.12
+kraftstoff|frage|haben wir einen bon doppelt drin|nb-f9 „Doppelte Tankbelege“ {}|N3.13
+kraftstoff|frage|fehlt von mir noch ein beleg|ma-f12 „Meine Tankbelege“ {}|N3.14
+kraftstoff|auftrag|hier mein bon von heute 61,30|ma_beleg „ma_beleg“ {"wann": ["heute"], "wieviel": ["61,30"]}|N3.15
+kraftstoff|auftrag|enno hat für sich getankt zieh das ab|g:kf_lohn „g:kf_lohn“ {"wer": ["enno"]}|N3.16
+kraftstoff|auftrag|schick allen eine erinnerung die ihren tankzettel noch nicht hochgeladen haben|g:beleg „g:beleg“ {}|N3.17
+kraftstoff|frage|ist irgendeine quittung zweimal hochgeladen worden|nb-f9 „Doppelte Tankbelege“ {}|N3.18
+kraftstoff|frage|muss ich beim tanken noch was freigeben|fuel-f1 „Offene Tankanfragen“ {}|N3.19
+kraftstoff|frage|liegt noch irgendwo ne tankanfrage rum die keiner angeguckt hat|fuel-f1 „Offene Tankanfragen“ {}|N3.20
+kraftstoff|frage|was hat uns der diesel für probeheim gekostet|fuel-f4 „Kraftstoff je Baustelle“ {"wo": ["probeheim"]}|N3.21
+kraftstoff|frage|tankungen an freien tagen gibts die|nb-f7 „Tankanfragen ohne Schicht“ {}|N3.22
+kraftstoff|frage|schuldet oda uns noch was vom tanken|fuel-f3 „Wer schuldet noch etwas“ {"wer": ["oda"]}|N3.23
+kraftstoff|auftrag|ennos bon geht nicht da ist kaffee mit drauf|g:kb_entscheiden „g:kb_entscheiden“ {"wer": ["ennos"]}|N3.24
+kraftstoff|auftrag|der beleg von sverre kommt nicht mehr der ist weg|g:kb_verlust „g:kb_verlust“ {"wer": ["sverre"]}|N3.25
+kraftstoff|frage|hat einer getankt obwohl er gar nicht im plan stand|nb-f7 „Tankanfragen ohne Schicht“ {}|N3.26
+kraftstoff|auftrag|das spritgeld von arvid ist zurück bar in der kasse|g:kg_rueck „g:kg_rueck“ {"wer": ["arvid"]}|N3.27
+kraftstoff|auftrag|hab grad 52 liter in den bus 5 getankt|g:ke_eigen „g:ke_eigen“ {"wieviel": ["52 liter"], "was": ["bus 5"]}|N3.28
+kraftstoff|auftrag|alba kann tanken fahren hab ich ihr schon gesagt trag ein|g:tank_entscheiden „g:tank_entscheiden“ {"wer": ["alba"]}|N3.29
+kraftstoff|auftrag|quittung von joris zurückweisen kann man nicht lesen|g:kb_entscheiden „g:kb_entscheiden“ {"wer": ["joris"]}|N3.30
+projektmanager|frage|stunden soll ist probeheim, wo steh ick|Zeige Soll-Stunden und bisher geleistete Stunden der Baustelle Probeheim Strecke samt Abweichung.|N3.31
+projektmanager|auftrag|sonnabend testdorf fällt flach, sag ab|Sage die Schicht am Samstag, 26.12.2026, auf der Baustelle Testdorf BÜ ab.|N3.32
+projektmanager|auftrag|die schicht heut nacht modellingen jeht erst um elfe los nich um zehne|Verschiebe den Beginn der Nachtschicht am 24.12.2026 in Modellingen Hbf von 22:00 auf 23:00 Uhr.|N3.33
+projektmanager|fremd|mahn kunde drei ma an, die zahlen nie|Auftrag: Erstelle eine Mahnung an Kunde Drei für dessen überfällige Rechnungen.|N3.34
+projektmanager|frage|wer hat 'n sa schein und is sonnabend nich verplant|Liste der Mitarbeiter mit Qualifikation Sicherungsaufsicht (150 SA), die am Samstag, 26.12.2026, noch nicht eingeplant sind.|N3.35
+projektmanager|frage|läuft der übungsbagger noch und bis wann is der jemietet|Prüfe, ob das Mietgerät « Übungs-Bagger » derzeit gemietet und im Einsatz ist ; UND nenne das Ende der Mietzeit.|N3.36
+projektmanager|frage|hat infrago nu den nachtrag unterschrieben|Prüfe, ob der Nachtrag beim Kunden InfraGo angenommen oder unterschrieben wurde.|N3.37
+projektmanager|auftrag|budget projekt drei hoch uff fuffzichtausend|Setze das Budget von Projekt Übung Drei (P-9003) auf 50.000 €.|N3.38
+projektmanager|auftrag|trag mir als projektleiter bei projekt zwei aus, dit macht jetze die alba|Ändere die Projektleitung von Projekt Übung Zwei (P-9002) von mir auf Alba Testmann.|N3.39
+projektmanager|auftrag|Kopier mir den Plan von dieser Woche für Beispielhausen auf die nächste.|Kopiere die Einsatzplanung von Beispielhausen Bf aus KW 52 (21.12.–27.12.2026) in KW 53 (28.12.2026–03.01.2027).|N3.40
+projektmanager|auftrag|häng den auftrag A-9004 unter südstrecke|g:auftrag_projekt „g:auftrag_projekt“ {"was": ["A-9004", "südstrecke"]}|N3.41
+projektmanager|auftrag|musterstadt gehört zu nordstrecke zuordnen|g:auftrag_projekt „g:auftrag_projekt“ {"wo": ["musterstadt"], "was": ["nordstrecke"]}|N3.42
+projektmanager|auftrag|für probeheim brauchen wir die betra als pflichtdokument|g:dokument_pflicht „g:dokument_pflicht“ {"wo": ["probeheim"]}|N3.43
+projektmanager|frage|sind wir bereit für den auftrag übungstal|pro-f2 „Was für den Auftrag fehlt“ {"wo": ["übungstal"]}|N3.44
+projektmanager|frage|welcher kunde steckt hinter modellingen|plan-f19 „Kunde und A-Nummer“ {"wo": ["modellingen"]}|N3.45
+projektmanager|auftrag|testdorf ist fertig abschließen|g:projektab „g:projektab“ {"wo": ["testdorf"]}|N3.46
+projektmanager|auftrag|N-004 sind 950 euro nicht 590|g:nt_angabe „g:nt_angabe“ {"was": ["N-004"], "wieviel": ["950 euro", "590"]}|N3.47
+projektmanager|frage|passt der neue auftrag von kunde drei bei uns rein|pro-f1 „Auftrag annehmen“ {}|N3.48
+projektmanager|frage|wer ist unser mann vor ort in testdorf|plan-f15 „Ansprechpartner“ {"wo": ["testdorf"]}|N3.49
+projektmanager|frage|auf welches angebot warten wir noch|pro-f8 „Offene Angebote“ {}|N3.50
+projektmanager|auftrag|leg einen nachtrag an zwei sakra mehr am 18.|g:nachtrag „g:nachtrag“ {"wieviel": ["zwei"], "wann": ["am 18."]}|N3.51
+projektmanager|auftrag|N-002 ist bezahlt|g:nt_bezahlt „g:nt_bezahlt“ {"was": ["N-002"]}|N3.52
+projektmanager|auftrag|kriegen wir sechs leute für übungstal zusammen|g:machbar „g:machbar“ {"wieviel": ["sechs"], "wo": ["übungstal"]}|N3.53
+projektmanager|frage|offene nachforderungen|pro-f4 „Fällige Nachträge“ {}|N3.54
+projektmanager|auftrag|monatsbericht november abschicken|g:monatsbericht „g:monatsbericht“ {"wann": ["november"]}|N3.55
+projektmanager|frage|haben wir in modellingen mehr stunden gemacht als geplant|pro-f3 „Soll gegen Ist“ {"wo": ["modellingen"]}|N3.56
+projektmanager|auftrag|speicher die aufstellung für testdorf als variante|g:variante „g:variante“ {"wo": ["testdorf"]}|N3.57
+projektmanager|frage|wer gibt uns die meisten aufträge|pro-f7 „Aufträge je Kunde“ {}|N3.58
+projektmanager|frage|schaffen wir das wenn wir den auftrag beispielhausen annehmen|pro-f1 „Auftrag annehmen“ {"wo": ["beispielhausen"]}|N3.59
+projektmanager|auftrag|stell mir was zusammen für das treffen mit kunde eins nächsten dienstag|g:kundentermin „g:kundentermin“ {"wann": ["nächsten dienstag"]}|N3.60
+qm|frage|wer is n verantwortlich für die Maßnahme mit den Rottenwarngeräten|Verantwortliche Person der Maßnahme zu den Rottenwarngeräten.|N3.61
+qm|auftrag|setz de Frist bei der Maßnahme Handlampen uff den fuffzehnten Januar|Frist der Maßnahme « Handlampen » auf den 15.01.2027 setzen.|N3.62
+qm|auftrag|Schließ den Mangel in Modellingen und setz für Montag eine Nachkontrolle an.|Offenen Mangel auf der Baustelle Modellingen Hbf schließen ; UND dort für Montag, 28.12.2026, eine Nachkontrolle anlegen.|N3.63
+qm|auftrag|der Bericht für InfraGo muss noch raus, mach den ma als PDF|Qualitätsbericht für den Kunden InfraGo als PDF erzeugen.|N3.64
+qm|auftrag|mach ma nen Mangel uff, in Musterstadt fehlt de halbe Absperrung am Gleis drei|Neuen Mangel auf der Baustelle Musterstadt Gbf anlegen: Absperrung an Gleis 3 zur Hälfte nicht vorhanden.|N3.65
+qm|auftrag|ich bräuchte da ma ne Kontrolle in Modellingen, Dienstag, nee Mittwoch so gegen neune|Qualitätskontrolle auf der Baustelle Modellingen Hbf am Mittwoch, 30.12.2026, um 09:00 Uhr anlegen.|N3.66
+qm|auftrag|meld die alten Rottenwarngeräte als gesperrt, die piepsen bloß noch wenn se wolln|Die defekten Rottenwarngeräte wegen unzuverlässigem Signal als gesperrt kennzeichnen (genaue Geräte nachfragen).|N3.67
+qm|frage|bei wem looft die G25 ab, sagen wir ma bis Ende Februar|Liste der Mitarbeiter, deren G25-Nachweis bis zum 28.02.2027 abläuft.|N3.68
+qm|frage|is die Warnleuchte die da ausgefallen is eischentlich ersetzt worn in Probeheim|Status des Mangels « Warnleuchte ausgefallen » auf der Baustelle Probeheim Strecke: ist die Leuchte ersetzt?|N3.69
+qm|auftrag|häng das Foto von vorhin an den Mangel in Probeheim dran|Das zuletzt aufgenommene Foto vom 24.12.2026 an den offenen Mangel auf der Baustelle Probeheim Strecke anhängen.|N3.70
+lnb|frage|zeich ma den zettel vom bruno von gestern abend|Öffne den Leistungsnachweis von Bruno Probst-Probe vom Mittwoch, 23.12.2026.|N4.1
+lnb|frage|Wie viele Bahnübergangsposten-Stunden hatten wir im November in Beispielhausen?|Nenne die Summe der Stunden mit Funktion 325 BÜP laut Leistungsnachweisen für Beispielhausen Bf im November 2026.|N4.2
+lnb|auftrag|gib alles von übungstal kw zwei und fünfzig an de rechnung weiter|Übergib alle geprüften Leistungsnachweise von Übungstal Tunnel aus KW 52 (21.12.–27.12.2026) an die Rechnungsstellung.|N4.3
+lnb|frage|elif ihr zettel von montag is der da und is der unterschrieben|Prüfe, ob der Leistungsnachweis von Elif Übungsberg vom Montag, 21.12.2026, eingereicht ist ; UND prüfe, ob er unterschrieben ist.|N4.4
+lnb|frage|dario sacht er hat's am sonntag abgeschickt komma seh ich aber nich komma guck ma|Prüfe, ob Dario Beispiel am Sonntag, 20.12.2026, einen Leistungsnachweis eingereicht hat.|N4.5
+lnb|frage|welche l n sind noch nicht unter schrieben|Liste aller Leistungsnachweise ohne Unterschrift.|N4.6
+lnb|auftrag|das is de falsche baustelle uff dem vom dario komma nich testdorf komma musterstadt|Ändere auf dem aktuellen Leistungsnachweis von Dario Beispiel die Baustelle von Testdorf BÜ auf Musterstadt Gbf.|N4.7
+lnb|frage|Welche Funktion steht auf dem Leistungsnachweis von Cleo gestern, 100 oder 150?|Nenne die Funktion auf dem Leistungsnachweis von Cleo Musterfeld vom Mittwoch, 23.12.2026: 100 SI oder 150 SA.|N4.8
+lnb|fremd|ich brauch ma urlaub vom vierten bis achten januar|Auftrag: Lege für mich einen Urlaubsantrag vom Montag, 04.01.2027, bis Freitag, 08.01.2027, an.|N4.9
+lnb|auftrag|arvid war da aufsicht komma nich posten komma änder ma die funktion|Ändere auf dem aktuellen Leistungsnachweis von Arvid Brachfeld die Funktion von 100 SI auf 150 SA.|N4.10
+lnb|auftrag|leg für testdorf montag bis mittwoch die lns an|g:lnbereit „g:lnbereit“ {"wo": ["testdorf"], "wann": ["montag bis mittwoch"]}|N4.11
+lnb|frage|welche baustelle hängt mit den nachweisen am meisten hinterher|nb-f10 „Offene Leistungsnachweise je Baustelle“ {}|N4.12
+lnb|auftrag|den zeitraum für probeheim auf montag bis freitag festlegen|g:ln-zeit „g:ln-zeit“ {"wo": ["probeheim"], "wann": ["montag bis freitag"]}|N4.13
+lnb|auftrag|testdorf hab ich aus versehen genehmigt mach das okay weg|g:ln_frei_weg „g:ln_frei_weg“ {"wo": ["testdorf"]}|N4.14
+lnb|frage|hat arvid seinen nachweis geschickt|ln-f10 „Leistungsnachweise je Person“ {"wer": ["arvid"]}|N4.15
+lnb|frage|ist noch was zum gegenprüfen da|ln-f7 „Leistungsnachweise prüfen“ {}|N4.16
+lnb|auftrag|mach die nachweise vom monat dezember fertig für alle|g:nachweise-monat „g:nachweise-monat“ {"wann": ["dezember"]}|N4.17
+lnb|frage|bei welchen zetteln fehlt der stempel oder die unterschrift|ln-f9 „Unterschrift des Kunden“ {}|N4.18
+lnb|frage|wie weit ist der ln von probeheim|ln-f4 „Stand der Leistungsnachweise“ {"wo": ["probeheim"]}|N4.19
+lnb|auftrag|LN-217 gehört nach modellingen|g:ln-um „g:ln-um“ {"was": ["LN-217"], "wo": ["modellingen"]}|N4.20
+lnb|frage|wo seh ich meine lns|ma-f25 „Meine Leistungsnachweise“ {}|N4.21
+lnb|auftrag|fordere die nachweise für testdorf kw 51 an|g:ln „g:ln“ {"wo": ["testdorf"], "wann": ["kw 51"]}|N4.22
+lnb|frage|warum wurde LN-217 nicht anerkannt|ln-f2 „Abgelehnte Leistungsnachweise“ {"was": ["LN-217"]}|N4.23
+lnb|auftrag|bereite die nachweise für nächste woche vor|g:lnbereit „g:lnbereit“ {"wann": ["nächste woche"]}|N4.24
+lnb|frage|wie viele lns liegen bei mir zur kontrolle|ln-f7 „Leistungsnachweise prüfen“ {}|N4.25
+lnb|auftrag|für probeheim am 24.12. brauchts keinen ln fiel aus|g:ln_ausnahme „g:ln_ausnahme“ {"wo": ["probeheim"], "wann": ["am 24.12."]}|N4.26
+lnb|auftrag|lösch die datei am LN-217 falsches foto|g:ln-datei „g:ln-datei“ {"was": ["LN-217"]}|N4.27
+lnb|auftrag|der zeitraum von modellingen gehört zu musterstadt|g:ln-zeit-um „g:ln-zeit-um“ {"wo": ["modellingen", "musterstadt"]}|N4.28
+lnb|auftrag|alle die ihren leistungsnachweis noch schulden erinnern|g:ln „g:ln“ {}|N4.29
+lnb|auftrag|linus soll den nachweis nochmal machen die pause fehlt|g:dk_korrektur „g:dk_korrektur“ {"wer": ["linus"]}|N4.30
+statistiker|fremd|Wann muss der Kleinwagen 7 zum TÜV?|Datum der nächsten Hauptuntersuchung des Kleinwagen 7 (XX-UE 106).|N4.31
+statistiker|frage|soll ist stunden projekt übung eins sag an|Soll-Stunden und Ist-Stunden des Projekts Übung Eins (P-9001) mit Abweichung.|N4.32
+statistiker|frage|krankenquote dieset jahr in prozent|Krankenquote 2026 (01.01. bis 24.12.2026) in Prozent.|N4.33
+statistiker|auftrag|Exportiere bitte die Stunden vom November als Excel-Datei.|Arbeitsstunden aller Mitarbeiter vom 01. bis 30.11.2026 als Excel-Datei exportieren.|N4.34
+statistiker|auftrag|liste offene rechnungen als excel und erinner mich montag dran da nach zu haken|Liste der offenen Rechnungen als Excel-Datei exportieren ; UND Erinnerung für Montag, 28.12.2026, anlegen, bei den offenen Rechnungen nachzuhaken.|N4.35
+statistiker|auftrag|lösch den ollen bericht vom september, is doppelt|Den doppelt vorhandenen Bericht für September 2026 löschen.|N4.36
+statistiker|auftrag|druck die fehlzeiten nach monat, ick muss damit in de besprechung|Übersicht der Fehlzeiten je Monat im Jahr 2026 als druckbares Dokument erzeugen.|N4.37
+statistiker|frage|vergleich mir ma november und oktober kosten komma nur jesamt|Gesamtkosten November 2026 im Vergleich zu Oktober 2026.|N4.38
+statistiker|auftrag|nimm kunde drei ma raus aus der auswertung|Kunde Drei aus der aktuellen Auswertung ausschließen und neu berechnen.|N4.39
+statistiker|auftrag|mach ne liste alle baustellen wo wa drauf zahlen|Liste aller Baustellen mit negativem Ergebnis (Kosten höher als Umsatz) erstellen, Stand 24.12.2026.|N4.40
+statistiker|auftrag|kunde zwei hat 2400 euro überwiesen für RE-23|g:re_bezahlt „g:re_bezahlt“ {"wieviel": ["2400 euro"], "was": ["RE-23"]}|N4.41
+statistiker|frage|wer hat weniger gearbeitet als geplant und keiner weiß warum|lohn-f6 „Ist unter Plan“ {}|N4.42
+statistiker|frage|wie viele stunden ist linus diese woche geplant|plan-f12 „Geplante Stunden einer Person“ {"wer": ["linus"], "wann": ["diese woche"]}|N4.43
+statistiker|frage|bei wem haben wir noch geld offen|wi-f10 „Offene Rechnungen“ {}|N4.44
+statistiker|frage|gewinn november|wi-f34 „Kosten und Gewinn im Zeitraum“ {"wann": ["november"]}|N4.45
+statistiker|frage|werden unsere kosten mehr oder weniger|wi-f12 „Kosten Monat für Monat“ {}|N4.46
+statistiker|frage|wie weit sind wir mit den zielen|koo-f6 „Wochenziele“ {}|N4.47
+statistiker|frage|welche einsätze lohnen sich nicht|wi-f32 „Baustellen mit mehr Kosten als Erlös“ {}|N4.48
+statistiker|frage|kunde mit den meisten aufträgen|pro-f7 „Aufträge je Kunde“ {}|N4.49
+statistiker|auftrag|schick mir jeden montag die ausfälle von letzter woche|dauerauftrag-anlegen „dauerauftrag-anlegen“ {"wann": ["jeden montag", "letzter woche"]}|N4.50
+statistiker|frage|welches auto fährt am meisten|fz-f9 „Kilometerstand“ {}|N4.51
+statistiker|frage|anzahl baustellen diese woche|plan-f11 „Die Woche in Zahlen“ {"wann": ["diese woche"]}|N4.52
+statistiker|frage|ist irgendwas teurer geworden als sonst|wi-f5 „Auffällige Kosten“ {}|N4.53
+statistiker|frage|ist stunden ida november|plan-f40 „Schichten und Stunden“ {"wer": ["ida"], "wann": ["november"]}|N4.54
+statistiker|frage|soll ist testdorf|pro-f3 „Soll gegen Ist“ {"wo": ["testdorf"]}|N4.55
+statistiker|frage|welcher kunde nervt am meisten|plan-f31 „Wo die Probleme liegen“ {}|N4.56
+statistiker|frage|was bleibt bei probeheim unterm strich|wi-f1 „Marge eines Auftrags“ {"wo": ["probeheim"]}|N4.57
+statistiker|frage|wo gibts die meisten mängel|qm-f20 „Abweichungen gezählt“ {}|N4.58
+statistiker|frage|wie viele artikel führen wir|mat-f10 „Artikel im Lager“ {}|N4.59
+statistiker|frage|umsatzkurve dieses jahr|wi-f35 „Zahlen der Statistik“ {"wann": ["dieses jahr"]}|N4.60
+teamleiter|fremd|Was verdient Linus, er sagt mehr wie ich|Stundensatz von Linus Tannreich und Vergleich mit dem eigenen Stundensatz des Teamleiters.|N4.61
+teamleiter|auftrag|Neue Schuhe für Elif, Größe neununddreißig, die alte sind Loch|Sicherheitsschuhe in Größe 39 für Elif Übungsberg anfordern, Grund: alte defekt.|N4.62
+teamleiter|frage|Wo ist Schlüssel… nein, wo steht Kombi 3 jetzt|Aktueller Standort bzw. letzter Fahrer von Kombi 3 (XX-UE 102).|N4.63
+teamleiter|fremd|gib Alba ein Euro mehr Lohn, sie macht gut|Stundensatz von Alba Testmann um 1,00 Euro erhöhen.|N4.64
+teamleiter|frage|wer kommt uns ablösen heute abend und wann der ist da|Wer löst das Team des Teamleiters am Abend des 24.12.2026 ab? ; UND Wann beginnt die Ablöseschicht?|N4.65
+teamleiter|auftrag|Kilometer von Kleinwagen 7 sind vierundachtzigtausend zweihundert, Öl ist auch leer, melden|Kilometerstand von Kleinwagen 7 (XX-UE 106) auf 84.200 km setzen ; UND Ölmangel als Meldung an den Fuhrpark erfassen.|N4.66
+teamleiter|frage|Gibt es für die Schicht in Übungstal eine besondere Anweisung vom Kunden?|Hinweise und Anweisungen des Kunden zur Schicht auf der Baustelle Übungstal Tunnel.|N4.67
+teamleiter|frage|Wer ist SA auf Testdorf morgen|Wer ist am 25.12.2026 auf der Baustelle Testdorf BÜ als 150 SA Sicherungsaufsicht eingeteilt?|N4.68
+teamleiter|frage|Gestern ich war zehn Stunden, warum App sagt acht|Erfasste Arbeitszeit des Teamleiters am 23.12.2026 mit Beginn, Ende und Pause zeigen und erklären, warum acht statt zehn Stunden stehen.|N4.69
+teamleiter|auftrag|Alle da, kannst du machen Anwesenheit|Alle eingeplanten Mitarbeiter im Team des Teamleiters am 24.12.2026 als anwesend eintragen.|N4.70
+einsatzleiter|frage|Hab ich fer Modellinge am Samschdag genuch Leit odder net|Ist die Baustelle Modellingen Hbf am 26.12.2026 voll besetzt? Soll und Ist, fehlende Plätze.|A1.1
+einsatzleiter|frage|Ei wer hot dann Urlaub zwische de Johre|Liste der Mitarbeiter mit genehmigtem Urlaub zwischen 27.12. und 31.12.2026.|A1.2
+einsatzleiter|frage|gebts noch e Audo wo frei is am Mondach|Liste der freien Fahrzeuge am Montag, 28.12.2026.|A1.3
+einsatzleiter|frage|Wie viele Soll-Stunden sind im Auftrag A-9002 noch übrig?|Verbleibende Soll-Stunden im Auftrag A-9002: Soll, geleistet, Rest.|A1.4
+einsatzleiter|frage|hot de Kunde die Zeite fer Silvester schun bestätigt, Musterstadt mään ich|Hat der Kunde die Schichtzeiten für den 31.12.2026 auf der Baustelle Musterstadt Gbf bestätigt?|A1.5
+einsatzleiter|frage|Wieviel Rottewarngeräte hemmer noch im Lager|Lagerbestand an Rottenwarngeräten am 24.12.2026.|A1.6
+einsatzleiter|auftrag|Such mer en Ersatz fer die Elif heit Nacht un trag en glei ei|Ersatz für Elif Übungsberg in der Nachtschicht 24./25.12.2026 suchen ; UND die gefundene Person dort einplanen.|A1.7
+einsatzleiter|auftrag|Vierzig Absperrbake nach Übungstal bis Mondach, aus unserm Lager|40 Absperrbaken aus dem Lager der Baustelle Übungstal Tunnel zuweisen, Lieferung bis 28.12.2026.|A1.8
+einsatzleiter|auftrag|fang morje e halb Stunn später aa in Probeheim un sag dene Leit Bescheid|Schichtbeginn am 25.12.2026 auf der Baustelle Probeheim Strecke um 30 Minuten nach hinten verschieben ; UND die dort eingeplanten Leute informieren.|A1.9
+einsatzleiter|auftrag|mach aus em Arvid am Mittwoch en SAS statt SI|Funktion von Arvid Brachfeld in seiner Schicht am 30.12.2026 von 100 SI auf 300 SAS ändern.|A1.10
+einsatzleiter|auftrag|Die drei Schichte vun Silvester uff Neijohr umlege in Beispielhause, der Bauleiter wills so|Die drei Schichten auf der Baustelle Beispielhausen Bf vom 31.12.2026 auf den 01.01.2027 verschieben.|A1.11
+einsatzleiter|auftrag|Zeite vun geschdern sin all ok, gib se frei|Alle erfassten Arbeitszeiten vom 23.12.2026 freigeben.|A1.12
+einsatzleiter|auftrag|oda morgen 6 bis 14 in musterstadt|po_ein zeit=6-14;wer=oda;wo=musterstadt;wann=morgen|A1.13
+einsatzleiter|frage|ist mila nächste woche verplant|plan-f17 „Stand einer Person“ wer=mila;wann=nächste woche|A1.14
+einsatzleiter|frage|wer fährt dienstag die schicht in beispielhausen|plan-f1 „Wer arbeitet“ wo=beispielhausen;wann=di|A1.15
+einsatzleiter|auftrag|die mila soll den nico in probeheim am montag ersetzen|po_ersatz statt=nico;wer=mila;wo=probeheim;wann=mo|A1.16
+einsatzleiter|frage|hab ich nächste woche wen doppelt|plan-f21 „Zwei Schichten am selben Tag“ wann=nächste woche|A1.17
+einsatzleiter|auftrag|dupliziere probeheim montag auf dienstag und mittwoch|plan-a2 „Dupliziere einen Tag auf einen anderen“ von_tag=mo;wann=di,mi;wo=probeheim|A1.18
+einsatzleiter|frage|wen hab ich montag noch übrig|plan-f2 „Wer ist frei“ wann=mo|A1.19
+einsatzleiter|auftrag|mach freitag in modellingen das gleiche wie montag|plan-a2 „Dupliziere einen Tag auf einen anderen“ von_tag=mo;wann=fr;wo=modellingen|A1.20
+einsatzleiter|frage|was ist heute nacht los|plan-f44 „Baustellen an einem Tag“ schicht=N;wann=heute|A1.21
+einsatzleiter|auftrag|schieb gesa von dienstag auf donnerstag|po_person_tag von_tag=di;wann=do;wer=gesa|A1.22
+einsatzleiter|auftrag|bruno hat hochzeit am samstag, der is raus|po_frei wer=bruno;wann=sa|A1.23
+einsatzleiter|auftrag|verschieb kira am dienstag auf musterstadt|po_ein wer=kira;wo=musterstadt;wann=di|A1.24
+einsatzleiter|auftrag|hanno kann am freitag nicht kommen|po_kann_nicht wer=hanno;wann=fr|A1.25
+einsatzleiter|auftrag|elif krank heute, silas dafür|po_ersatz statt=elif;wer=silas;wann=heute|A1.26
+einsatzleiter|auftrag|der enno hat dienstag keine zeit|po_kann_nicht wer=enno;wann=di|A1.27
+einsatzleiter|auftrag|hol den hanno mittwoch aus modellingen raus und steck ihn nach testdorf|po_ein von=modellingen;wo=testdorf;wer=hanno;wann=mi|A1.28
+einsatzleiter|auftrag|mach musterstadt dienstag eine sakra dazu|po_posten anzahl=1;funktion=SA;wo=musterstadt;wann=di|A1.29
+einsatzleiter|auftrag|lasse montag 22 bis 6 probeheim|po_ein zeit=22-6;wer=lasse;wo=probeheim;wann=mo|A1.30
+einsatzleiter|auftrag|musterstadt fällt dienstag aus wegen regen|po_storno grund=regen;wo=musterstadt;wann=di|A1.31
+einsatzleiter|auftrag|plan senden für nächste woche|kom-a2 „Bereite die Nachricht mit dem Plan vor“ wann=nächste woche|A1.32
+einsatzleiter|auftrag|nimm lieber kira als oda am dienstag in testdorf|po_ersatz statt=oda;wer=kira;wo=testdorf;wann=di|A1.33
+einsatzleiter|auftrag|setz den bruno am dienstag nach testdorf|po_ein wer=bruno;wo=testdorf;wann=di|A1.34
+einsatzleiter|auftrag|nimm alba aus musterstadt raus am mittwoch|po_frei wer=alba;wo=musterstadt;wann=mi|A1.35
+einsatzleiter|auftrag|der kunde zahlt in testdorf am montag nur noch einen si|po_reicht anzahl=1;funktion=SI;wo=testdorf;wann=mo|A1.36
+einsatzleiter|auftrag|pack die ida mittwoch mit nach modellingen|po_ein wer=ida;wo=modellingen;wann=mi|A1.37
+einsatzleiter|auftrag|kürz die schicht in probeheim am donnerstag um zwei stunden|po_versatz um=120;richtung=kürzer;wo=probeheim;wann=do|A1.38
+einsatzleiter|auftrag|bruno und kira haben noch nicht bestätigt, erinner die mal|plan-a8 „Erinnere alle, die noch nicht bestätigt haben“ wer=bruno,kira|A1.39
+einsatzleiter|auftrag|welche si sind dienstag frei|po_wer_frei/plan-f23 „Eine Funktion an einem Tag“/plan-f3 „Wer kann“ funktion=SI;wann=di|A1.40
+einsatzleiter|auftrag|probeheim donnerstag wird auf montag verlegt|po_tag von_tag=do;wann=mo;wo=probeheim|A1.41
+einsatzleiter|auftrag|hanno mitwoch musterstadt|po_ein wer=hanno;wo=musterstadt;wann=mi|A1.42
+einsatzleiter|auftrag|cleo fängt mittwoch später an, 10 uhr|po_person_zeit zeit=10-;wer=cleo;wann=mi|A1.43
+einsatzleiter|auftrag|der kunde will für modellingen am donnerstag einen sas|po_posten anzahl=1;funktion=SAS;wo=modellingen;wann=do|A1.44
+einsatzleiter|auftrag|ida jaro und kira montag testdorf|po_ein wer=ida,jaro,kira;wo=testdorf;wann=mo|A1.45
+einsatzleiter|frage|reichen mir die leute für silvester|plan-f29 „Genug Leute“/plan-f28 „Alles bereit“ wann=31.12.|A1.46
+einsatzleiter|auftrag|schick bruno morgen um 12 heim|po_person_zeit zeit=-12;wer=bruno;wann=morgen|A1.47
+einsatzleiter|frage|wer ist nicht da am mittwoch|plan-f8 „Abwesenheiten“ wann=mi|A1.48
+einsatzleiter|auftrag|arvid vertritt elif am dienstag|po_ersatz statt=elif;wer=arvid;wann=di|A1.49
+einsatzleiter|auftrag|such wen für arvid dienstag und plan ihn gleich ein|plan-a6 „Such einen Ersatz für eine ausgefallene Person“ einplanen=ja;statt=arvid;wann=di|A1.50
+einsatzleiter|auftrag|die woche einfach nochmal so|plan-a10 „Kopiere eine Woche auf die folgende“ von_tag=diese woche;wann=nächste woche|A1.51
+einsatzleiter|auftrag|cleo fällt am montag weg, brauchen keinen ersatz|po_frei wer=cleo;wann=mo|A1.52
+einsatzleiter|auftrag|hör dich um wer am 1. januar arbeiten würde|po_runde wann=1.1.|A1.53
+einsatzleiter|auftrag|gesa ist ab montag krank|plan-a9 „Trag eine Krankmeldung ein“ offen=ab;wer=gesa;wann=mo|A1.54
+einsatzleiter|frage|offene posten kw 53|plan-f6 „Offene Posten“ wann=kw53|A1.55
+einsatzleiter|auftrag|falk hat verschlafen, schick den nico heute|po_ersatz statt=falk;wer=nico;wann=heute|A1.56
+einsatzleiter|auftrag|welcher sakra hat morgen zeit|po_wer_frei/plan-f23 „Eine Funktion an einem Tag“/plan-f3 „Wer kann“ funktion=SA;wann=morgen|A1.57
+einsatzleiter|auftrag|bruno kann dienstag doch nicht|po_kann_nicht wer=bruno;wann=di|A1.58
+einsatzleiter|frage|zeig mir die freien für donnerstag|plan-f2 „Wer ist frei“ wann=do|A1.59
+einsatzleiter|auftrag|oda morgen für kira|po_ersatz statt=kira;wer=oda;wann=morgen|A1.60
+einsatzleiter|auftrag|bruno dienstag testdorf|po_ein wer=bruno;wo=testdorf;wann=di|A1.61
+einsatzleiter|auftrag|beginn in modellingen am montag 7 statt 8|po_zeit zeit=7-;wo=modellingen;wann=mo|A1.62
+einsatzleiter|auftrag|füll die offenen posten am montag|plan-a4 „Fülle die offenen Posten einer Kalenderwoche“ wann=mo|A1.63
+einsatzleiter|auftrag|noch den dario dazu in beispielhausen am montag|po_ein wer=dario;wo=beispielhausen;wann=mo|A1.64
+einsatzleiter|auftrag|setz bruno in musterstadt am dienstag als helfer statt si|po_funktion funktion=HELFER;vorher=SI;wer=bruno;wo=musterstadt;wann=di|A1.65
+einsatzleiter|frage|steht der plan für morgen komplett|plan-f29 „Genug Leute“/plan-f28 „Alles bereit“ wann=morgen|A1.66
+einsatzleiter|auftrag|die schicht in modellingen vom dienstag auf freitag schieben|po_tag von_tag=di;wann=fr;wo=modellingen|A1.67
+einsatzleiter|auftrag|sag testdorf am freitag ab und schick die leute nach modellingen|po_storno wo=testdorf;wann=fr ++ po_ein wer=ALLE;von=testdorf;wann=fr;wo=modellingen|A1.68
+einsatzleiter|frage|wer war gestern in testdorf|plan-f1 „Wer arbeitet“ wo=testdorf;wann=gestern|A1.69
+einsatzleiter|auftrag|modellingen fängt mittwoch um 9 an|po_zeit zeit=9-;wo=modellingen;wann=mi|A1.70
+einsatzleiter|auftrag|modellingen dienstag ist gestorben|po_storno wo=modellingen;wann=di|A1.71
+einsatzleiter|frage|welche baustelle hat mittwoch zu wenig leute|plan-f6 „Offene Posten“ wann=mi|A1.72
+einsatzleiter|frage|wer hat sich noch nicht gemeldet wegen dienstag|plan-f4 „Schicht-Bestätigungen“ wann=di|A1.73
+einsatzleiter|auftrag|gesa muss montag um 13 uhr weg|po_person_zeit zeit=-13;wer=gesa;wann=mo|A1.74
+einsatzleiter|auftrag|cleo meldet sich ab für morgen|po_kann_nicht wer=cleo;wann=morgen|A1.75
+einsatzleiter|auftrag|piet am wochenende raus|po_frei wann=sa,so;wer=piet|A1.76
+einsatzleiter|auftrag|alba di und mi raus dafür romy|po_ersatz statt=alba;wer=romy;wann=di,mi|A1.77
+einsatzleiter|auftrag|wegen dem ausfall bitte romy morgen nach testdorf|po_ein wer=romy;wo=testdorf;wann=morgen|A1.78
+einsatzleiter|auftrag|am wochenende modellingen je zwei leute|po_posten anzahl=2;wann=sa,so;wo=modellingen|A1.79
+einsatzleiter|auftrag|romy fehlt freitag in testdorf wer kann|plan-a6 „Such einen Ersatz für eine ausgefallene Person“ statt=romy;wo=testdorf;wann=fr|A1.80
+einsatzleiter|auftrag|cleo freitag nicht beispielhausen sondern musterstadt|po_ein von=beispielhausen;wo=musterstadt;wer=cleo;wann=fr|A1.81
+einsatzleiter|auftrag|silas heute nacht noch nach probeheim|po_ein schicht=N;wer=silas;wo=probeheim;wann=heute|A1.82
+einsatzleiter|auftrag|silvester probeheim nachtschicht 2 si 1 sa|po_posten anzahl=2,1;funktion=SI,SA;schicht=N;wo=probeheim;wann=31.12.|A1.83
+einsatzleiter|auftrag|auftraggeber will mittwoch niemanden in modellingen|po_storno wo=modellingen;wann=mi|A1.84
+einsatzleiter|auftrag|piet am 30.12. aus dem plan nehmen|po_frei wer=piet;wann=30.12.|A1.85
+einsatzleiter|auftrag|donnerstag hab ich zu viele leute in modellingen|po_reicht wo=modellingen;wann=do|A1.86
+einsatzleiter|auftrag|modellingen dienstag zwei stunden später anfangen|po_versatz um=120;richtung=später;teil=beginn;wo=modellingen;wann=di|A1.87
+einsatzleiter|frage|wie lange geht die schicht in modellingen am montag|nb-f2 „Beginn und Ende der Schichten“ wo=modellingen;wann=mo|A1.88
+einsatzleiter|frage|wer hat zu wenig ruhezeit|plan-f5 „Ruhezeit“/plan-f43 „Ruhezeit einer Person“|A1.89
+einsatzleiter|auftrag|joris di nich, nimm ida|po_ersatz statt=joris;wer=ida;wann=di|A1.90
+einsatzleiter|auftrag|gib der gesa am freitag frei|po_frei wer=gesa;wann=fr|A1.91
+einsatzleiter|auftrag|mach aus der sakra in testdorf am freitag einen si|po_funktion funktion=SI;vorher=SA;wo=testdorf;wann=fr|A1.92
+einsatzleiter|frage|wer hätte freitag noch luft|plan-f2 „Wer ist frei“ wann=fr|A1.93
+einsatzleiter|auftrag|kira arbeitet donnerstag als büp|po_funktion funktion=BÜP;wer=kira;wann=do|A1.94
+einsatzleiter|auftrag|dreh nico und piet am mittwoch um|plan-a5 „Tausche zwei Personen an einem Tag“ wer=nico,piet;wann=mi|A1.95
+einsatzleiter|auftrag|romy steht freitag nicht zur verfügung|po_kann_nicht wer=romy;wann=fr|A1.96
+einsatzleiter|auftrag|gesa is dienstag frei, pack sie nach modellingen|po_ein wer=gesa;wo=modellingen;wann=di|A1.97
+einsatzleiter|auftrag|stell oda am donnerstag wieder so her wie vorher|po_zurueck wer=oda;wann=do|A1.98
+einsatzleiter|auftrag|wer passt als ersatz für silas am samstag|plan-a6 „Such einen Ersatz für eine ausgefallene Person“ statt=silas;wann=sa|A1.99
+einsatzleiter|auftrag|klär mit joris ob montag geht|plan-a7 „Frag eine Person nach ihrer Verfügbarkeit“ wer=joris;wann=mo|A1.100
+einsatzleiter|auftrag|elif heute nacht doch nicht|po_frei schicht=N;wer=elif;wann=heute|A1.101
+einsatzleiter|auftrag|schick die gesa am donnerstag rüber nach musterstadt|po_ein wer=gesa;wo=musterstadt;wann=do|A1.102
+einsatzleiter|auftrag|linus schafft das montag nicht alleine, einer mehr bitte|po_dazu anzahl=1;wer=linus;wann=mo|A1.103
+einsatzleiter|auftrag|wenn geht den arvid montag nach testdorf|po_ein wer=arvid;wo=testdorf;wann=mo|A1.104
+einsatzleiter|auftrag|bitte die schicht morgen in probeheim canceln|po_storno wo=probeheim;wann=morgen|A1.105
+einsatzleiter|auftrag|übungstal samstag feierabend um 13 uhr|po_zeit zeit=-13;wo=übungstal;wann=sa|A1.106
+einsatzleiter|auftrag|brauch nen helfer für donnerstag, wer ist frei|po_wer_frei/plan-f23 „Eine Funktion an einem Tag“/plan-f3 „Wer kann“ funktion=HELFER;wann=do|A1.107
+einsatzleiter|auftrag|quinn is morgen nich da, raus mit ihm|po_frei wer=quinn;wann=morgen|A1.108
+einsatzleiter|auftrag|am montag bitte elif und cleo andersrum|plan-a5 „Tausche zwei Personen an einem Tag“ wer=elif,cleo;wann=mo|A1.109
+einsatzleiter|auftrag|nico und piet am mittwoch wieder rausnehmen|po_frei wer=nico,piet;wann=mi|A1.110
+einsatzleiter|auftrag|montag musterstadt absage|po_storno wo=musterstadt;wann=mo|A1.111
+einsatzleiter|auftrag|bruno und cleo tauschen mittwoch|plan-a5 „Tausche zwei Personen an einem Tag“ wer=bruno,cleo;wann=mi|A1.112
+einsatzleiter|auftrag|falk is krank, montag brauch ich ersatz in probeheim|plan-a6 „Such einen Ersatz für eine ausgefallene Person“ statt=falk;wo=probeheim;wann=mo|A1.113
+einsatzleiter|auftrag|modellingen montag 30 minuten später|po_versatz um=30;richtung=später;wo=modellingen;wann=mo|A1.114
+einsatzleiter|auftrag|arvid montag dienstag mittwoch musterstadt|po_ein wer=arvid;wo=musterstadt;wann=mo,di,mi|A1.115
+einsatzleiter|frage|wer steht nächste woche nicht im plan|plan-f2 „Wer ist frei“ wann=nächste woche|A1.116
+einsatzleiter|auftrag|können hanno und cleo am 30.12. tauschen|plan-a5 „Tausche zwei Personen an einem Tag“ wer=hanno,cleo;wann=30.12.|A1.117
+einsatzleiter|auftrag|gib mir für mittwoch einen büp in testdorf|po_posten anzahl=1;funktion=BÜP;wo=testdorf;wann=mi|A1.118
+einsatzleiter|auftrag|bruno raus am montag und kira nach testdorf|po_frei wer=bruno;wann=mo ++ po_ein wer=kira;wann=mo;wo=testdorf|A1.119
+einsatzleiter|auftrag|wir fahren am donnerstag nicht nach testdorf, abgesagt|po_storno wo=testdorf;wann=do|A1.120
+einsatzleiter|auftrag|vervollständige den plan für nächste woche|plan-a4 „Fülle die offenen Posten einer Kalenderwoche“ wann=nächste woche|A1.121
+einsatzleiter|auftrag|hab keinen für oda am dienstag, hilf mir|plan-a6 „Such einen Ersatz für eine ausgefallene Person“ statt=oda;wann=di|A1.122
+einsatzleiter|auftrag|streich die ida am donnerstag|po_frei wer=ida;wann=do|A1.123
+einsatzleiter|auftrag|beispielhausen freitag nur bis mittag|po_zeit zeit=-12;wo=beispielhausen;wann=fr|A1.124
+einsatzleiter|auftrag|mila ist donnerstag nicht dabei|po_frei wer=mila;wann=do|A1.125
+einsatzleiter|frage|wieviel mann stehen heute in modellingen|plan-f25 „Leute je Baustelle“ wo=modellingen;wann=heute|A1.126
+einsatzleiter|auftrag|ganze nächste woche kein modellingen|po_storno wo=modellingen;wann=nächste woche|A1.127
+einsatzleiter|auftrag|falk hat montag frei, nimm ihn bitte raus|po_frei wer=falk;wann=mo|A1.128
+einsatzleiter|auftrag|joris nicht montag sondern dienstag|po_person_tag von_tag=mo;wann=di;wer=joris|A1.129
+einsatzleiter|auftrag|piet do fr modellingen|po_ein wer=piet;wo=modellingen;wann=do,fr|A1.130
+einsatzleiter|frage|wo hab ich den lasse dienstag hingesetzt|plan-f17 „Stand einer Person“ wer=lasse;wann=di|A1.131
+einsatzleiter|auftrag|bruno kommt mittwoch, hat er mir am telefon gesagt|po_zusage wer=bruno;wann=mi|A1.132
+einsatzleiter|auftrag|am freitag treffen sich alle in testdorf um halb sieben|po_zeit zeit=6:30-;wo=testdorf;wann=fr|A1.133
+einsatzleiter|auftrag|am mittwoch alle eine stunde früher|po_versatz wo=ALLE;um=60;richtung=früher;wann=mi|A1.134
+master|frage|hat Elif überhaupt schon n Zujang|Hat Elif Übungsberg ein Benutzerkonto in der App, und ist es aktiv?|A1.135
+master|frage|Kieck ma, wer hat gestern anne Schicht in Testdorf rumjefummelt|Verlauf: Wer hat am 23.12.2026 die Schicht der Baustelle Testdorf BÜ geändert, und was wurde geändert?|A1.136
+master|frage|Wer is allet Admin bei uns|Liste aller Benutzer mit der Rolle Administrator.|A1.137
+master|frage|Jibts Leute doppelt im Stamm|Liste möglicher doppelter Mitarbeiterdatensätze.|A1.138
+master|frage|Wat haste heute allet uff Ansage jeändert, Wily|Liste aller Änderungen, die der Assistent Wily am 24.12.2026 ausgeführt hat, mit auftraggebendem Benutzer.|A1.139
+master|auftrag|Hol die Schicht zurück die jrade eener jelöscht hat, Übungstal, morjen früh|Gelöschte Frühschicht vom 25.12.2026 auf der Baustelle Übungstal Tunnel wiederherstellen.|A1.140
+master|auftrag|Bitte richte eine neue Rolle „Praktikant“ ein, die nur den eigenen Dienstplan sehen darf.|Neue Benutzerrolle „Praktikant“ anlegen, einziges Recht: eigenen Dienstplan ansehen.|A1.141
+master|auftrag|Trag beim Kunde Zwei ne neue Mailadresse ein, buchhaltung ät kundezwei punkt example|E-Mail-Adresse von Kunde Zwei auf buchhaltung@kundezwei.example ändern.|A1.142
+master|auftrag|leg neuen wagen an kasten wagen neun kennzeichen x x strich u e eins null acht|Neues Fahrzeug „Kastenwagen 9“ mit Kennzeichen XX-UE 108 anlegen.|A1.143
+master|auftrag|Lad die neue Betriebsanweisung hoch und alle solln unterschreiben|Neue Betriebsanweisung als Dokument hochladen ; UND Lesebestätigung/Unterschrift bei allen Mitarbeitern anfordern.|A1.144
+ma|frage|wann anfangen morgen früh oder nacht|Beginn der Schicht des Sprechers am Freitag, 25.12.2026, und ob es Früh- oder Nachtschicht ist.|A2.1
+ma|frage|wieviel stunde ich hab dezember|Summe der eigenen Arbeitsstunden im Dezember 2026 (bis 24.12.2026).|A2.2
+ma|frage|chef sagen adresse aber ich nix verstehen, wo ist probeheim|Adresse bzw. Anfahrt der Baustelle Probeheim Strecke.|A2.3
+ma|frage|lohnzettel november schon da oder nix|Ist die eigene Lohnabrechnung für November 2026 in der App verfügbar?|A2.4
+ma|frage|wieviel tag urlaub noch hab ich|Eigener Resturlaub in Tagen für 2026, Stand 24.12.2026.|A2.5
+ma|frage|Ist mein Urlaub im Januar genehmigt?|Status des eigenen Urlaubsantrags für Januar 2027.|A2.6
+ma|frage|wann kommt geld, frau fragen|Datum der nächsten Lohnzahlung an den Sprecher.|A2.7
+ma|frage|morgen regen oder schnee in modellingen, brauch ich dicke jacke|Wettervorhersage für die Baustelle Modellingen Hbf am Freitag, 25.12.2026.|A2.8
+ma|frage|telefon von aufsicht bitte, ich steh vor tor und zu|Telefonnummer der Sicherungsaufsicht der heutigen Baustelle des Sprechers, 24.12.2026.|A2.9
+ma|frage|muss arbeiten silvester oder frei|Ist der Sprecher am Donnerstag, 31.12.2026, eingeplant oder hat er frei?|A2.10
+ma|frage|wann ich hab doktor für die g fünfundzwanzig|Termin des Sprechers für die G25-Untersuchung.|A2.11
+ma|frage|büro hat meine krankschein bekommen ja oder nein|Ist die eigene Arbeitsunfähigkeitsbescheinigung im Büro eingegangen?|A2.12
+ma|frage|wieviel plus stunde auf konto bei mir|Stand des eigenen Arbeitszeitkontos (AZK) in Stunden, 24.12.2026.|A2.13
+ma|frage|schlüssel von kastenwagen zwei wo liegt, ich suchen schon zehn minut|Aufbewahrungsort des Schlüssels für den Kastenwagen 2 (XX-UE 101).|A2.14
+ma|frage|wann schicht fertig samstag und wer kommt nach mir|Schichtende des Sprechers am Samstag, 26.12.2026 ; UND wer die Ablösung danach übernimmt.|A2.15
+ma|frage|wieviel stunde diese woche und ist alles unterschreiben von chef|Eigene Stunden in KW 52 (21. bis 27.12.2026) ; UND sind sie alle vom Chef bestätigt bzw. unterschrieben?|A2.16
+ma|frage|Wo ist meine Unterkunft ab Montag, und ist dort eine Küche?|Unterkunft des Sprechers ab Montag, 28.12.2026, mit Adresse ; UND gibt es dort eine Küche?|A2.17
+ma|auftrag|will urlaub von elf januar bis fünfzehn, familie in polen|Urlaubsantrag für den Sprecher vom 11.01. bis 15.01.2027 stellen.|A2.18
+ma|auftrag|feierabend jetzt, und büro soll wissen licht in tunnel kaputt|Arbeitsende des Sprechers jetzt erfassen, 24.12.2026, ca. 21:00 Uhr ; UND ans Büro melden: Beleuchtung auf der Baustelle Übungstal Tunnel defekt.|A2.19
+ma|auftrag|Trag bitte acht Stunden für heute ein und zeig mir die Summe vom Monat.|Für den Sprecher am Donnerstag, 24.12.2026, 8 Stunden eintragen ; UND die Summe der eigenen Stunden im Dezember 2026 anzeigen.|A2.20
+ma|auftrag|frei haben am achte januar, kind hat schule, und samstag dafür ich kann arbeiten|Freien Tag für den Sprecher am Freitag, 08.01.2027, beantragen ; UND ihn als verfügbar für Samstag, 09.01.2027, melden.|A2.21
+ma|auftrag|fuß tut weh, ich geh doktor, schreib unfall und sag aufsicht ich weg|Unfallmeldung für den Sprecher anlegen: Fußverletzung, 24.12.2026 ; UND die Sicherungsaufsicht informieren, dass er zum Arzt geht.|A2.22
+ma|auftrag|neue konto von bank ich hab, ändern bitte, und lohnzettel nach zuhause mit post|Bankverbindung des Sprechers für die Lohnzahlung ändern (neue IBAN erfragen) ; UND seine Lohnabrechnung künftig per Post an die Privatadresse senden.|A2.23
+ma|auftrag|gib mir andere zimmer und sag dem piet er soll nicht rauchen drin|Zimmerwechsel in der Unterkunft für den Sprecher beantragen ; UND Piet Entwurf eine Nachricht senden, dass er im Zimmer nicht rauchen soll.|A2.24
+ma|fremd|mach urlaub von bruno gut, er wartet|Urlaubsantrag von Bruno Probst-Probe genehmigen.|A2.25
+ma|frage|wann fang ich dienstag an|ma-f1 „Meine Schicht“  {"tag": "dienstag"}|A2.26
+ma|frage|wo bin ich nächste woche eingeteilt|ma-f1 „Meine Schicht“  {"tag": "nächste woche"}|A2.27
+ma|frage|wann is morgen beginn in musterstadt|ma-f1 „Meine Schicht“  {"tag": "morgen", "ort": "musterstadt"}|A2.28
+ma|frage|wo treffen wir uns morgen früh|ma-f2 „Mein Treffpunkt“  {"tag": "morgen"}|A2.29
+ma|frage|wo steh ma zam in da fruah|ma-f2 „Mein Treffpunkt“  {}|A2.30
+ma|frage|an welchem eingang wartet ihr|ma-f2 „Mein Treffpunkt“  {}|A2.31
+ma|frage|fehlt noch was von mir für die schicht|ma-f3 „Was mir noch fehlt“  {}|A2.32
+ma|frage|wos brauch i no für mornga|ma-f3 „Was mir noch fehlt“  {"tag": "morgen"}|A2.33
+ma|frage|muas i no wos unterschreim|ma-f4 „Zum Unterschreiben“  {}|A2.34
+ma|frage|meine stunden dezember zeigen|ma-f5 „Meine Stunden“  {"tag": "dezember"}|A2.35
+ma|frage|wie viel stund ich gemacht letzte woche|ma-f5 „Meine Stunden“  {"tag": "letzte woche"}|A2.36
+ma|frage|hob i scho 160 stund beinand|ma-f5 „Meine Stunden“  {}|A2.37
+ma|frage|wann hab ich das nächste mal urlaub|ma-f6 „Mein Urlaub“  {}|A2.38
+ma|frage|wo is mei quartier|ma-f7 „Meine Unterkunft“  {}|A2.39
+ma|frage|wer nimmt mich morgen mit|ma-f8 „Meine Fahrgemeinschaft“  {"tag": "morgen"}|A2.40
+ma|frage|wer holt mir ab|ma-f8 „Meine Fahrgemeinschaft“  {}|A2.41
+ma|frage|mitfahrn bei wem heid|ma-f8 „Meine Fahrgemeinschaft“  {"tag": "heute"}|A2.42
+ma|frage|bei wem sitz ich im wagen|ma-f8 „Meine Fahrgemeinschaft“  {}|A2.43
+ma|frage|was heißt eigentlich betra|ma-f9 „Fachbegriff“  {}|A2.44
+ma|frage|was bedeutet büp|ma-f9 „Fachbegriff“  {"sache": "büp"}|A2.45
+ma|frage|wat isn dit rottenwarnanlage|ma-f9 „Fachbegriff“  {"sache": "rottenwarnanlage"}|A2.46
+ma|frage|was heist sicherungsplan auf einfach|ma-f9 „Fachbegriff“  {"sache": "sicherungsplan"}|A2.47
+ma|frage|app sprache umstellen wie|ma-f10 „Wie mache ich das“  {}|A2.48
+ma|frage|was muss ich noch bestätigen|ma-f11 „Meine Bestätigungen“  {}|A2.49
+ma|frage|muss ich irgendwo ok drücken|ma-f11 „Meine Bestätigungen“  {}|A2.50
+ma|frage|wann war ich zuletzt krank gemeldet|ma-f42 „Meine Krankmeldungen“  {}|A2.51
+ma|frage|mit wem bin ich eingeteilt samstag|ma-f17 „Mein Team“  {"tag": "samstag"}|A2.52
+ma|frage|welche kollege kommen heute|ma-f17 „Mein Team“  {"tag": "heute"}|A2.53
+ma|frage|kennzeichen von meinem wagen bitte|ma-f18 „Mein Auto“  {}|A2.54
+ma|frage|is silvester frei bei mir|ma-f19 „Mein nächster freier Tag“  {"tag": "31.12."}|A2.55
+ma|frage|adresse baustelle testdorf|ma-f20 „Meine Baustelle“  {"ort": "testdorf"}|A2.56
+ma|frage|was für material hab ich noch bei mir|ma-f21 „Mein Material“  {}|A2.57
+ma|frage|welche telefon ich rufen bei problem|ma-f22 „Meine Nummern“  {}|A2.58
+ma|frage|wen ruf ich nachts an|ma-f22 „Meine Nummern“  {}|A2.59
+ma|frage|wann hab ich den helm gekriegt|ma-f23 „Meine Schutzausrüstung“  {"sache": "helm"}|A2.60
+ma|frage|was steht heute an|ma-f24 „Was für mich offen ist“  {"tag": "heute"}|A2.61
+ma|frage|hab ich aufgaben|ma-f24 „Was für mich offen ist“  {}|A2.62
+ma|frage|welcher ln fehlt von mir|ma-f25 „Meine Leistungsnachweise“  {}|A2.63
+ma|frage|was ist mit meinem antrag|ma-f26 „Meine Anträge“  {}|A2.64
+ma|frage|tank anfrage von gestern wie steht|ma-f27 „Meine Tankanfragen“  {"tag": "gestern"}|A2.65
+ma|frage|hob i des tankgeld scho kriagt|ma-f27 „Meine Tankanfragen“  {}|A2.66
+ma|frage|brauch ich morgen warnhose|ma-f29 „Meine PSA zur Schicht“  {"tag": "morgen", "sache": "warnhose"}|A2.67
+ma|frage|bin ich immer noch in musterstadt am donnerstag|ma-f30 „Änderungen an meinem Plan“  {"ort": "musterstadt", "tag": "donnerstag"}|A2.68
+ma|frage|plan anders als gestern|ma-f30 „Änderungen an meinem Plan“  {"tag": "gestern"}|A2.69
+ma|frage|gibts was extra an weihnachten|ma-f43 „Mein Feiertagszuschlag“  {"tag": "weihnachten"}|A2.70
+ma|frage|bis wann muss der krankenschein da sein|ma-f90 „Das führt die App nicht“  {}|A2.71
+ma|frage|regnet es morgen|wetter  {"tag": "morgen"}|A2.72
+ma|frage|schneit es bald|wetter  {}|A2.73
+ma|auftrag|ja ich komme morgen|ma_ja  {"tag": "morgen"}|A2.74
+ma|auftrag|schicht freitag geht klar|ma_ja  {"tag": "freitag"}|A2.75
+ma|auftrag|bestätig alle meine schichten|ma_ja  {}|A2.76
+ma|auftrag|doch ich komme montag war ein fehler|ma_doch  {"tag": "montag"}|A2.77
+ma|auftrag|vielleicht komm ich am montag ich sag noch bescheid|ma_unsicher  {"tag": "montag"}|A2.78
+ma|auftrag|zug hat verspätung ich bin um halb acht da|ma_spaeter  {"zeit": "07:30"}|A2.79
+ma|auftrag|hab verschlafen bin gleich da|ma_spaeter  {}|A2.80
+ma|auftrag|mir gehts gar nicht gut heut wird nix|ma_krank  {"tag": "heute"}|A2.81
+ma|auftrag|da is mei krankmeldung vom arzt|ma_schein  {}|A2.82
+ma|notfall|auto unfall auf dem weg zur arbeit ich bin verletzt|ma_unfall  {"sache": "auto"}|A2.83
+ma|notfall|hand eingeklemmt in der tür|ma_unfall  {"sache": "hand"}|A2.84
+ma|auftrag|zug kam ohne warnung war knapp|ma_problem  {}|A2.85
+ma|auftrag|licht geht nicht auf der baustelle|ma_problem  {"sache": "licht"}|A2.86
+ma|auftrag|hab heute von sieben bis halb vier gearbeitet|ma_ist  {"tag": "heute", "von": "07:00", "bis": "15:30"}|A2.87
+ma|auftrag|heute acht bis sechzehn uhr dreißig|ma_ist  {"tag": "heute", "von": "08:00", "bis": "16:30"}|A2.88
+ma|auftrag|meine stunden von dienstag sind falsch|ma_zeit_falsch  {"tag": "dienstag"}|A2.89
+ma|auftrag|im stundenzettel steht 6 ich hab aber 8 gemacht|ma_zeit_falsch  {"dauer": "8 stunden"}|A2.90
+ma|auftrag|ich bin auf der baustelle angekommen|ma_vorort  {}|A2.91
+ma|auftrag|stehe am tor|ma_vorort  {"sache": "tor"}|A2.92
+ma|auftrag|fertig für heute|ma_feierabend  {"tag": "heute"}|A2.93
+ma|auftrag|i geh hoam|ma_feierabend  {}|A2.94
+ma|auftrag|team komplett|ma_team  {}|A2.95
+ma|auftrag|wir sind zu dritt auf der baustelle|ma_team  {"zahl": "3"}|A2.96
+ma|auftrag|elif ist nicht gekommen|ma_kollege_fehlt  {"person": "elif"}|A2.97
+ma|auftrag|der enno is no ned do|ma_kollege_fehlt  {"person": "enno"}|A2.98
+ma|auftrag|schreib ins bautagebuch regen ab mittag|ma_buch  {"sache": "regen ab mittag"}|A2.99
+ma|auftrag|ich brauch den urlaub doch nicht|ma_antrag_weg  {}|A2.100
+ma|auftrag|wer will mit mir dauschn am mittwoch|ma_tausch  {"tag": "mittwoch"}|A2.101
+ma|auftrag|den tausch von bruno nehm ich an|ma_tausch_ja  {"person": "bruno"}|A2.102
+ma|auftrag|das auto ist voll ich hab kein platz|ma_fahrt_problem  {}|A2.103
+ma|auftrag|80 euro für diesel bitte|ma_tankgeld  {"betrag": "80 euro"}|A2.104
+ma|auftrag|nimm meine tankanfrage zurück|ma_tank_zurueck  {}|A2.105
+ma|auftrag|hab getankt 63 euro 40|ma_beleg  {"betrag": "63,40 euro"}|A2.106
+ma|auftrag|warnweste ist weg|ma_material_verlust  {"sache": "warnweste"}|A2.107
+ma|auftrag|messgerät ins wasser gefallen und weg|ma_material_verlust  {"sache": "messgerät"}|A2.108
+ma|auftrag|meine jacke ist zerrissen|ma_anliegen  {"sache": "jacke"}|A2.109
+ma|auftrag|will kündigen|ma_anliegen  {}|A2.110
+ma|auftrag|brauche arbeitsbescheinigung für jobcenter|ma_anliegen  {"sache": "arbeitsbescheinigung"}|A2.111
+ma|auftrag|ich hab eine beschwerde|ma_anliegen  {}|A2.112
+ma|auftrag|gib dem büro bescheid wir sind umgezogen aufs andere gleis|ma_nachricht  {"an": "büro"}|A2.113
+ma|auftrag|alle kollegen bescheid geben wir warten am parkplatz|ma_team_schreiben  {"sache": "wir warten am parkplatz"}|A2.114
+ma|auftrag|schlüssel passt nicht zu mein zimmer|ma_unterkunft  {"sache": "schlüssel"}|A2.115
+ma|auftrag|ich hab eine neue nummer|ma_daten  {"sache": "nummer"}|A2.116
+ma|auftrag|meine bank hat sich geändert|ma_daten  {"sache": "bank"}|A2.117
+ma|auftrag|im februar kann ich keine nächte|ma_verf_nein  {"tag": "februar", "sache": "keine nächte"}|A2.118
+ma|auftrag|helm und schuhe habe ich bekommen|ma_psa  {"sache": "helm und schuhe"}|A2.119
+ma|auftrag|hab die neue regel gelesen und verstanden|ma_aushang  {}|A2.120
+ma|auftrag|hab das mit den lampen gemacht kannst abhaken|ma_aufgabe  {"sache": "lampen"}|A2.121
+ma|auftrag|hör auf mit der nachricht jeden abend|ma_abend_aus  {}|A2.122
+ma|auftrag|lass mich in ruhe ich schlafe|ma_ruhe  {}|A2.123
+ma|auftrag|handy soll nicht klingeln heute nacht|ma_ruhe  {"tag": "heute"}|A2.124
+ma|rueckfrage|auto|unklar ['ma-f18 „Mein Auto“', 'ma_panne'] {"sache": "auto"}|A2.125
+material|frage|ick brauch fuffzich warnleuchten für montag, sind die da|Sind bis Montag, 28.12.2026, 50 Warnleuchten im Lager verfügbar?|A2.126
+material|auftrag|buch ma zwanzich baken raus nach musterstadt|20 Absperrbaken aus dem Lager zur Baustelle Musterstadt Gbf ausbuchen, Datum heute 24.12.2026.|A2.127
+material|frage|wer hat n die handlampen allet|Welche Mitarbeiter bzw. Baustellen haben derzeit Handlampen, mit Stückzahl?|A2.128
+material|auftrag|bagger ne woche länger, bis zehnten|Mietvertrag für den « Übungs-Bagger » bis Sonntag, 10.01.2027, verlängern.|A2.129
+material|frage|jibts noch batterien für die leuchten|Aktueller Bestand an Batterien für Warnleuchten.|A2.130
+material|frage|ditte rottenwarnding vom bruno piept nich mehr, ham wa ersatz und wo steht der|Ist ein Ersatz-Rottenwarngerät verfügbar ; UND An welchem Ort liegt es?|A2.131
+material|auftrag|bagger abmelden zum einunddreißigsten|Mietgerät « Übungs-Bagger » zum Donnerstag, 31.12.2026, beim Vermieter abmelden (Miete beenden).|A2.132
+material|frage|kann ick dem kunden eins die jitter in rechnung stelln, stehn die im lv|Sind Absperrgitter als Position im LV des Auftrags von Kunde Eins enthalten, sodass sie abgerechnet werden können?|A2.133
+material|auftrag|alba kriegt keene lampe mehr ausjehändigt bis die alte wieder da is, schreib dit dazu|Notiz bei Alba Testmann bzw. ihrer Materialausgabe hinterlegen: Keine neue Handlampe ausgeben, bis die alte zurück ist.|A2.134
+material|frage|warten bei mir noch bestellungen uff n ja|Welche Bestellanforderungen für Material sind heute, 24.12.2026, noch nicht freigegeben und warten auf meine Entscheidung?|A2.135
+material|auftrag|druck mir n lieferschein für die sachen nach probeheim|Lieferschein für das Material zur Baustelle Probeheim Strecke als PDF erstellen.|A2.136
+material|fremd|der piet, is der wieder jesund oder wat|Ist Piet Entwurf aktuell krankgemeldet, und bis wann?|A2.137
+kraftstoff|auftrag|neuer beleg kasten wagen eins zweiundfünfzig liter diesel fünfundachtzig euro achtzig von heute|Tankbeleg anlegen: Kastenwagen 1 (XX-UE 100), 52 Liter Diesel, 85,80 Euro, Datum 24.12.2026.|A2.138
+kraftstoff|frage|was haben wir denn diesen monat insgesamt schon vertankt also in euro|Summe der Kraftstoffkosten aller Wagen im Dezember 2026 (01.12. bis 24.12.2026) in Euro.|A2.139
+kraftstoff|auftrag|den doppelten beleg vom acht zehnten dezember bei der hundert eins einmal rausnehmen|Beim Kastenwagen 2 (XX-UE 101) ist der Tankbeleg vom Freitag, 18.12.2026, doppelt erfasst; einen der beiden löschen.|A2.140
+kraftstoff|frage|november gegen oktober beim sprit wie sieht das aus|Vergleich der Kraftstoffkosten aller Wagen: November 2026 gegen Oktober 2026, mit Differenz.|A2.141
+kraftstoff|frage|nochmal zu der hundert fünf da stimmt doch was nicht zweimal voll getankt an einem tag oder|Gibt es bei Bus 6 (XX-UE 105) einen Tag mit zwei Tankungen, und welche Belege sind das?|A2.142
+kraftstoff|auftrag|falscher betrag bei der hundert drei vom zwanzigsten korrigiere auf zweiundsiebzig fünfzig|Beim Tankbeleg von Kombi 4 (XX-UE 103) vom Sonntag, 20.12.2026, den Betrag auf 72,50 Euro korrigieren.|A2.143
+kraftstoff|auftrag|ad blue zehn liter für bus sechs fünfzehn euro mit rein|Beleg anlegen: 10 Liter AdBlue für Bus 6 (XX-UE 105), 15 Euro, Datum heute 24.12.2026.|A2.144
+kraftstoff|frage|welche karte gehört zu welchem auto ich komme da durch einander|Liste aller Tankkarten mit dem jeweils zugeordneten Wagen.|A2.145
+kraftstoff|frage|summe diesel kombi drei und kombi vier zusammen dezember|Gesamte Dieselkosten von Kombi 3 (XX-UE 102) und Kombi 4 (XX-UE 103) zusammen im Dezember 2026 (01.12. bis 24.12.2026).|A2.146
+kraftstoff|auftrag|storniere die freigabe von vorhin bitte ich habe mich vertippt|Die zuletzt von mir heute, 24.12.2026, erteilte Freigabe eines Tankbelegs zurücknehmen.|A2.147
+teamleiter|frage|kto… äh wer ist heute bei mir in Team|Namen der Mitarbeiter in der Schicht des Teamleiters am 24.12.2026.|A3.1
+teamleiter|frage|wer hat noch nicht angemeldet von meine Leute|Welche Mitarbeiter im Team des Teamleiters haben sich am 24.12.2026 noch nicht zur Anwesenheit angemeldet?|A3.2
+teamleiter|frage|wieviel absperrgitter haben wir auf musterstadt stehen|Anzahl der Absperrgitter auf der Baustelle Musterstadt Gbf.|A3.3
+teamleiter|frage|Wo wir schlafen in Modellingen und hat dort Parkplatz|Welche Unterkunft ist für das Team des Teamleiters beim Einsatz Modellingen Hbf vorgesehen? ; UND Gibt es dort einen Parkplatz?|A3.4
+teamleiter|frage|Wen nehme ich mit morgen und wo einsteigen|Welche Mitfahrer hat der Teamleiter am 25.12.2026 in seiner Fahrgemeinschaft? ; UND Wo ist der jeweilige Abholort?|A3.5
+teamleiter|frage|Pause bei Nachtschicht wie lange muss|Vorgeschriebene Pausendauer in der Nachtschicht.|A3.6
+teamleiter|frage|Hat der Kastenwagen eins schon neue TÜV?|TÜV-Datum von Kastenwagen 1 (XX-UE 100): Ist er noch gültig?|A3.7
+teamleiter|auftrag|Piet kommt halbe Stunde später, schreib|Verspätung von 30 Minuten für Piet Entwurf am 24.12.2026 eintragen.|A3.8
+teamleiter|auftrag|wir sind fertig, vierzehn Uhr, ganze Team|Arbeitsende 14:00 Uhr am 24.12.2026 für das ganze Team des Teamleiters eintragen.|A3.9
+teamleiter|auftrag|bin krank, morgen nix kommen, sag auch meine Leute|Den Teamleiter für den 25.12.2026 krankmelden ; UND sein Team per Mitteilung darüber informieren.|A3.10
+teamleiter|auftrag|sag Einsatzleiter mir fehlt ein Mann in Testdorf jetzt|Mitteilung an die Einsatzleitung: Auf der Baustelle Testdorf BÜ fehlt am 24.12.2026 ein Mann, sofort Ersatz nötig.|A3.11
+teamleiter|auftrag|Die Bagger geht zurück, Miete Schluss heute|Rückgabe des Mietgeräts „Übungs-Bagger“ zum 24.12.2026 eintragen und die Miete beenden.|A3.12
+teamleiter|frage|welche plätze sind noch offen nächste woche|plan-f6 „Offene Posten“  {"tag": "nächste woche"}|A3.13
+teamleiter|frage|neue änderungen für meine baustelle|plan-f10 „Änderungen im Plan“  {}|A3.14
+teamleiter|frage|stunden von enno im dezember|plan-f40 „Schichten und Stunden“  {"person": "enno", "tag": "dezember"}|A3.15
+teamleiter|frage|reichen die leute für nächste woche|plan-f29 „Genug Leute“  {"tag": "nächste woche"}|A3.16
+teamleiter|frage|lage in übungstal kurz|plan-f47 „Stand einer Baustelle“  {"ort": "übungstal"}|A3.17
+teamleiter|frage|telefon falk bitte|pers-f11 „Telefonnummer“  {"person": "falk"}|A3.18
+teamleiter|frage|bei wem is die handlampe 4|mat-f4 „Wer hat das Gerät“  {"sache": "handlampe 4"}|A3.19
+teamleiter|frage|was muss ich heute noch machen|koo-f1 „Heute meins“  {"tag": "heute"}|A3.20
+teamleiter|frage|sipla für beispielhausen|pro-f13 „Betra und SiPla im Plan“  {"ort": "beispielhausen"}|A3.21
+teamleiter|notfall|einer hat strom abgekriegt|notfall  {}|A3.22
+teamleiter|notfall|da liegt oana am boden|notfall  {}|A3.23
+teamleiter|auftrag|schreibs dem ganzen team mornga eine stund eher|kom-a1 „Schick einem Team eine Nachricht in seiner Sprache“  {"tag": "morgen", "sache": "eine stund eher"}|A3.24
+teamleiter|auftrag|schreib joris er soll die lampen holen|nachricht-person  {"person": "joris", "sache": "er soll die lampen holen"}|A3.25
+teamleiter|auftrag|sag dem enno er soll mich anrufen|nachricht-person  {"person": "enno", "sache": "er soll mich anrufen"}|A3.26
+teamleiter|auftrag|tausch bruno gegen mila am donnerstag|plan-a5 „Tausche zwei Personen an einem Tag“  {"person": ["bruno", "mila"], "tag": "donnerstag"}|A3.27
+teamleiter|auftrag|dario is raus ich brauch nen neuen|plan-a6 „Such einen Ersatz für eine ausgefallene Person“  {"person": "dario"}|A3.28
+teamleiter|auftrag|joris hat sich krank gemeldet|plan-a9 „Trag eine Krankmeldung ein“  {"person": "joris"}|A3.29
+teamleiter|auftrag|mila liegt mit fieber im bett kommt nicht|plan-a9 „Trag eine Krankmeldung ein“  {"person": "mila"}|A3.30
+teamleiter|auftrag|da enno is grank gschriem bis freidog|plan-a9 „Trag eine Krankmeldung ein“  {"person": "enno", "bis": "freitag"}|A3.31
+teamleiter|auftrag|gesa ist nicht erschienen|team-melden  {"person": "gesa"}|A3.32
+teamleiter|auftrag|schickt mir noch jemand nach musterstadt|leute-anfragen  {"ort": "musterstadt"}|A3.33
+teamleiter|auftrag|i brauch no drei leit am samsdog|leute-anfragen  {"zahl": "3", "tag": "samstag"}|A3.34
+teamleiter|auftrag|fuhrpark soll sich den bus 6 anschauen|koo-a1 „Weise eine Aufgabe einer Abteilung zu“  {"an": "fuhrpark", "sache": "bus 6 anschauen"}|A3.35
+teamleiter|auftrag|kunde weigert sich zu unterschreiben|koo-a1 „Weise eine Aufgabe einer Abteilung zu“  {"sache": "kunde weigert sich zu unterschreiben"}|A3.36
+teamleiter|auftrag|bruno hat gestern bis 19 uhr gearbeitet das fehlt|koo-a1 „Weise eine Aufgabe einer Abteilung zu“  {"person": "bruno", "tag": "gestern", "bis": "19:00"}|A3.37
+teamleiter|auftrag|frag die dispo ob wir früher anfangen dürfen|koo-a4 „Frag eine andere Abteilung für mich“  {"an": "dispo", "sache": "ob wir früher anfangen dürfen"}|A3.38
+teamleiter|auftrag|ich möchte urlaub vom 2. bis 6. märz|koo-a4 „Frag eine andere Abteilung für mich“  {"von": "02.03.", "bis": "06.03."}|A3.39
+teamleiter|auftrag|mach das mit dem gitter morgen statt heute|koo-a2 „Verschieb eine Aufgabe auf einen anderen Tag“  {"tag": "morgen", "sache": "gitter"}|A3.40
+teamleiter|auftrag|zug ist ohne vorwarnung durchgefahren|qm-a1 „Erfass eine Abweichung zu einer Baustelle“  {}|A3.41
+teamleiter|auftrag|schick uns absperrband nach übungstal|material-anfragen  {"sache": "absperrband", "ort": "übungstal"}|A3.42
+teamleiter|auftrag|lampe 7 defekt|mt_defekt  {"sache": "lampe 7"}|A3.43
+fahrgemeinschaft|frage|Wann muss Sverre am Montag losfahren, damit alle um sieben in Musterstadt sind?|Abfahrtszeit der Fahrgemeinschaft von Sverre Morgental am Montag, 28.12.2026, für Ankunft um 07:00 Uhr auf der Baustelle Musterstadt Gbf.|A3.44
+fahrgemeinschaft|frage|isch dr Kastawaga 1 am Mittwoch scho vergeba|Ist der Kastenwagen 1 (XX-UE 100) am Mittwoch, 30.12.2026, bereits einer Fahrt oder einem Fahrer zugeteilt?|A3.45
+fahrgemeinschaft|frage|Wie viele Kilometer sind es von Pension Probe bis Testdorf BÜ?|Entfernung in Kilometern zwischen der Unterkunft Pension Probe und der Baustelle Testdorf BÜ.|A3.46
+fahrgemeinschaft|frage|jetz isch dr Bus 5 en dr Werkstatt, wer war do am Mondag drin eiteilt|Welche Fahrgemeinschaft (Fahrer und Mitfahrer) ist am Montag, 28.12.2026, dem Bus 5 (XX-UE 104) zugeordnet, der in der Werkstatt steht?|A3.47
+fahrgemeinschaft|frage|wie kommt d Elif hoim heit nacht|Welche Rückfahrt (Fahrer, Wagen, Uhrzeit) hat Elif Übungsberg heute Nacht, 24. auf 25.12.2026?|A3.48
+fahrgemeinschaft|auftrag|Bitte die Abfahrt am Montag für Probeheim auf 5:15 Uhr vorverlegen.|Abfahrtszeit der Fahrgemeinschaft zur Baustelle Probeheim Strecke am Montag, 28.12.2026, auf 05:15 Uhr ändern.|A3.49
+fahrgemeinschaft|auftrag|dr Treffpunkt für d Elif isch jetz dr Bahnhof ond nemme dr Supermarkt|Abholort von Elif Übungsberg von « Supermarkt » auf « Bahnhof » ändern.|A3.50
+fahrgemeinschaft|auftrag|Trag beim Dario ein, dass er künftig selbst mit dem Privatauto kommt.|Bei Dario Beispiel ab sofort als Anfahrt « Selbstfahrer mit Privatauto » hinterlegen, keine Mitfahrt mehr einplanen.|A3.51
+fahrgemeinschaft|auftrag|hau mir a Lischt naus wer mit wem fährt nächste Woch, zom Ausdrucka|Fahrgemeinschaftsliste für KW 53 (28.12.2026 bis 03.01.2027) als druckbares Dokument erzeugen.|A3.52
+fahrgemeinschaft|auftrag|em Piet dürf mr nemme fahra lassa, nemm den als Fahrer überall raus|Piet Entwurf aus allen künftigen Fahrten ab 25.12.2026 als Fahrer entfernen.|A3.53
+fahrgemeinschaft|frage|wann fährt das auto morgen nach modellingen los|fg-f1 „Fahrten“ {"wann": ["morgen"], "wo": ["modellingen"]}|A3.54
+fahrgemeinschaft|frage|wer steht am montag ohne mitfahrt da|fg-f2 „Ohne Platz im Auto“ {"wann": ["am montag"]}|A3.55
+fahrgemeinschaft|frage|wo ist morgen noch ein platz frei|fg-f5 „Freie Plätze im Auto“ {"wann": ["morgen"]}|A3.56
+fahrgemeinschaft|frage|bei welcher fahrt fehlt noch der treffpunkt|fg-f20 „Fahrten mit fehlenden Angaben“ {}|A3.57
+fahrgemeinschaft|frage|wie lang braucht man nach modellingen|fg-f22 „Weg zur Baustelle“ {"wo": ["modellingen"]}|A3.58
+fahrgemeinschaft|frage|wer sitzt morgen beim jaro im auto|nb-f5 „Leute in einem Auto“ {"wer": ["jaro"], "wann": ["morgen"]}|A3.59
+fahrgemeinschaft|frage|adresse von testdorf|plan-f14 „Adresse“ {"wo": ["testdorf"]}|A3.60
+fahrgemeinschaft|frage|wo schlafen die von testdorf|unt-f16 „Unterkunft und Baustelle“ {"wo": ["testdorf"]}|A3.61
+fahrgemeinschaft|auftrag|nimm alba noch in den sprinter morgen|fg_dazu {"wer": ["alba"], "wann": ["morgen"]}|A3.62
+fahrgemeinschaft|auftrag|neuer fahrer für modellingen morgen: gesa|fg_fahrer {"wer": ["gesa"], "wann": ["morgen"], "wo": ["modellingen"]}|A3.63
+fahrgemeinschaft|auftrag|sag allen im auto von lasse dass es um 4 uhr 45 losgeht|fg_abfahrt {"wer": ["lasse"], "wieviel": ["4 uhr 45"]}|A3.64
+fahrgemeinschaft|auftrag|alle morgen eine halbe stunde früher los|fg_versatz {"wann": ["morgen"], "wieviel": ["eine halbe stunde"]}|A3.65
+fahrgemeinschaft|auftrag|ab montag treffen sich alle am lager|fg_treffpunkt_alle {"wann": ["ab montag"], "wo": ["lager"]}|A3.66
+fahrgemeinschaft|auftrag|such einen platz für elif nach probeheim am montag|fg_mitnehmen {"wer": ["elif"], "wann": ["am montag"], "wo": ["probeheim"]}|A3.67
+fahrgemeinschaft|auftrag|mach mir die autos für die nachtschicht fertig|fg_autos {"wann": ["für die nachtschicht"]}|A3.68
+fahrgemeinschaft|auftrag|fahrten kw 2 fertig machen|fg_woche {"wann": ["kw 2"]}|A3.69
+fahrgemeinschaft|auftrag|der bus nach modellingen steht im stau, halbe stunde verspätung|fg_verspaetung {"wo": ["modellingen"], "wieviel": ["halbe stunde"]}|A3.70
+fahrgemeinschaft|auftrag|die fahrt gestern von romy ist gefahren|fg_gefahren {"wer": ["romy"], "wann": ["gestern"]}|A3.71
+fahrgemeinschaft|auftrag|das mit gesa und der fahrt ist geklärt|fg_problem_ok {"wer": ["gesa"]}|A3.72
+fahrgemeinschaft|auftrag|kira hat heute eine delle in den kombi gefahren|fz_schaden {"wer": ["kira"], "wann": ["heute"]}|A3.73
+fahrgemeinschaft|auftrag|sprinter springt nicht an seit heute morgen|fz_kaputt {"wann": ["seit heute morgen"]}|A3.74
+fahrgemeinschaft|auftrag|hanno und elif tauschen die autos|fz_tausch_zwei {"wer": ["hanno", "elif"]}|A3.75
+fahrgemeinschaft|auftrag|erinner alle die die fahrt für morgen noch nicht bestätigt haben|erinnern {"wann": ["für morgen"]}|A3.76
+fahrgemeinschaft|auftrag|enno fährt morgen statt piet und sag allen bescheid dass es um 5 losgeht|fg_fahrer {"wer": ["enno", "piet"], "wann": ["morgen"]} ++ fg_abfahrt {"wieviel": ["5"]}|A3.77
+fahrgemeinschaft|frage|ist morgen der kombi frei dann nimm den für musterstadt|fz-f1 „Freie Fahrzeuge“ {"wann": ["morgen"]} ++ fg_wagen {"wo": ["musterstadt"]}|A3.78
+verwaltung|frage|bei wem G25 geht kaputt nächste Zeit|Liste aller Mitarbeiter, deren G25-Nachweis in den nächsten Wochen (bis etwa Ende Januar 2027) abläuft, mit Ablaufdatum.|A3.79
+verwaltung|frage|wer ist krank heute sag schnell telefon klingelt|Liste aller Mitarbeiter, die heute, 24.12.2026, krank gemeldet sind.|A3.80
+verwaltung|frage|telefonnummer sverre bitte|Nenne die hinterlegte Telefonnummer von Sverre Morgental.|A3.81
+verwaltung|frage|urlaub januar wer alles weg|Liste aller genehmigten Urlaube im Januar 2027 mit Name und Zeitraum.|A3.82
+verwaltung|frage|bis wann vertrag von elif, ist das mit ende oder ohne|Prüfe, ob der Arbeitsvertrag von Elif Übungsberg befristet ist, und nenne das Enddatum.|A3.83
+verwaltung|frage|welche schulung kommt nächste und wer muss gehen|Nenne die nächste eingetragene Schulung mit Datum und den vorgesehenen Teilnehmern.|A3.84
+verwaltung|frage|montag büro sind wer da, nicht baustelle, büro|Liste der Büromitarbeiter, die am Montag, 28.12.2026, anwesend sind (ohne Urlaub oder Krankheit); keine Baustellenleute.|A3.85
+verwaltung|auftrag|mach mir erinnerung dienstag, nein mittwoch, arzttermin bruno|Lege für mich eine Erinnerung für Mittwoch, 30.12.2026, an: Arzttermin von Bruno Probst-Probe (nicht Dienstag).|A3.86
+verwaltung|auftrag|sverre will nicht mehr urlaub weg damit|Storniere den eingetragenen Urlaub von Sverre Morgental.|A3.87
+verwaltung|auftrag|dario hört auf ende januar, mach austritt|Trage bei Dario Beispiel das Austrittsdatum 31.01.2027 ein.|A3.88
+verwaltung|auftrag|ich hab gemacht das mit die weihnachtspost, fertig|Setze die Aufgabe « Weihnachtspost » auf erledigt.|A3.89
+verwaltung|auftrag|alba krank eintragen heute und suche wer kann für sie|Trage Alba Testmann für heute, 24.12.2026, krank ein ; UND nenne freie Mitarbeiter, die ihre heutige Schicht übernehmen können.|A3.90
+verwaltung|auftrag|urlaub cleo ja machen, urlaub piet nein|Genehmige den offenen Urlaubsantrag von Cleo Musterfeld ; UND lehne den offenen Urlaubsantrag von Piet Entwurf ab.|A3.91
+verwaltung|frage|piet fragt was von seinem urlaub übrig ist|pers-f5 „Resturlaub“ {"wer": ["piet"]}|A3.92
+verwaltung|frage|wie viele tage hat mila dieses jahr schon genommen|pers-f34 „Genommener Urlaub“ {"wer": ["mila"], "wann": ["dieses jahr"]}|A3.93
+verwaltung|frage|kira krank im dezember, wie viele tage|pers-f32 „Krankheitstage“ {"wer": ["kira"], "wann": ["im dezember"]}|A3.94
+verwaltung|frage|bei wem läuft im januar was ab|pers-f1 „Nachweise“ {"wann": ["im januar"]}|A3.95
+verwaltung|frage|hat piet die brandschutzunterweisung gemacht|pers-f37 „Unterweisungen“ {"wer": ["piet"]}|A3.96
+verwaltung|frage|wie viele leute haben wir eigentlich|pers-f9 „Mitarbeiter“ {}|A3.97
+verwaltung|frage|wer hat diese woche geburtstag|pers-f16 „Geburtstage“ {"wann": ["diese woche"]}|A3.98
+verwaltung|frage|geburtstage im januar|pers-f16 „Geburtstage“ {"wann": ["im januar"]}|A3.99
+verwaltung|frage|welche verträge laufen bis märz aus|pers-f18 „Verträge“ {"wann": ["bis märz"]}|A3.100
+verwaltung|frage|wer ist befristet|pers-f18 „Verträge“ {}|A3.101
+verwaltung|frage|wer ist im büro für unterkünfte zuständig|pers-f13 „Zuständig im Büro“ {}|A3.102
+verwaltung|frage|wer hat nächste woche frei oder ist krank|plan-f8 „Abwesenheiten“ {"wann": ["nächste woche"]}|A3.103
+verwaltung|frage|wer wär am freitag noch frei|plan-f2 „Wer ist frei“ {"wann": ["am freitag"]}|A3.104
+verwaltung|frage|wo ist alba nächste woche eingeteilt|plan-f13 „Schichten im Zeitraum“ {"wer": ["alba"], "wann": ["nächste woche"]}|A3.105
+verwaltung|auftrag|trag lasse urlaub ein vom 4. bis 8. januar|urlaub_eintragen {"wer": ["lasse"], "wann": ["vom 4. bis 8. januar"]}|A3.106
+verwaltung|auftrag|linus hat angerufen, liegt flach, ab heute|krank_eintragen {"wer": ["linus"], "wann": ["ab heute"]}|A3.107
+verwaltung|auftrag|piet ist bis 8. januar weiter krankgeschrieben|krank_lang {"wer": ["piet"], "wann": ["bis 8. januar"]}|A3.108
+verwaltung|auftrag|hanno hat neue tauglichkeit, gültig bis 30.11.2029|nachweis_eintragen {"wer": ["hanno"], "wann": ["bis 30.11.2029"]}|A3.109
+verwaltung|auftrag|trag bei enno den ersthelfer ein, gemacht am 14. dezember|nachweis_eintragen {"wer": ["enno"], "wann": ["am 14. dezember"]}|A3.110
+verwaltung|auftrag|mila bekommt personalnummer 9042|person_pnr {"wer": ["mila"], "wieviel": ["9042"]}|A3.111
+verwaltung|frage|ist der schein von romy noch gültig wenn nicht soll sie bis montag einen neuen schicken|pers-f31 „Nachweise“ {"wer": ["romy"]} ++ dokument {"wann": ["bis montag"]}|A3.112
+fuhrpark|frage|isch dr bus fünf no emmer en dr werkstatt|Steht Bus 5 (XX-UE 104) aktuell noch in der Werkstatt, ja oder nein, und seit wann?|A3.113
+fuhrpark|frage|welche karra müsset em januar zom tüv|Liste aller Wagen, deren TÜV im Januar 2027 (01.01. bis 31.01.2027) abläuft, mit Datum.|A3.114
+fuhrpark|frage|tüv kleinwaga 7 bis wann|Ablaufdatum des TÜV vom Kleinwagen 7 (XX-UE 106).|A3.115
+fuhrpark|frage|hot dr sverre überhaupt en gültiga lappa|Hat Sverre Morgental einen gültigen Führerschein hinterlegt, und bis wann ist er gültig bzw. wann war die letzte Kontrolle?|A3.116
+fuhrpark|frage|kilometerstand kaschta zwoi?|Letzter erfasster Kilometerstand vom Kastenwagen 2 (XX-UE 101), mit Datum.|A3.117
+fuhrpark|auftrag|nemm em piet s auto weg, der isch krank|Die Wagenzuteilung von Piet Entwurf ab heute, 24.12.2026, beenden, weil er krank ist; sein Wagen wird frei.|A3.118
+fuhrpark|frage|hend mir scho überall winterreifa droff|Bei welchen Wagen sind Winterreifen eingetragen und bei welchen fehlen sie noch?|A3.119
+fuhrpark|frage|gibts oin wo zwoi auf oimol eigteilt hend, also s gleiche auto|Gibt es in dieser Woche, KW 52 (21.12. bis 27.12.2026), Wagen, die am selben Tag doppelt eingeteilt sind?|A3.120
+fuhrpark|frage|welcher waga frisst am meischta geld des johr|Welcher Wagen hat im Jahr 2026 die höchsten Gesamtkosten, und wie hoch sind sie?|A3.121
+fuhrpark|auftrag|alle fahrer: mondag autos volltankt ond sauber abgeba, schick des naus|Mitteilung an alle eingeteilten Fahrer schicken: Am Montag, 28.12.2026, die Wagen vollgetankt und sauber abgeben.|A3.122
+fuhrpark|auftrag|setz d cleo beim linus ens auto, mondag bis mittwoch|Cleo Musterfeld als Mitfahrerin im Wagen von Linus Tannreich für Montag, 28.12., bis Mittwoch, 30.12.2026, eintragen.|A3.123
+fuhrpark|frage|bei wem lauft dr führerschei demnächst ab|Welche Mitarbeiter haben einen Führerschein, der in den nächsten 90 Tagen (bis 24.03.2027) abläuft, mit Ablaufdatum?|A3.124
+fuhrpark|auftrag|streich em enno sei fahrt morga, er brauchts auto net, der kaschta zwoi kriegt dr sverre|Die Wagenzuteilung von Kastenwagen 2 (XX-UE 101) an Enno Sandmark am Freitag, 25.12.2026, streichen ; UND Kastenwagen 2 am Freitag, 25.12.2026, Sverre Morgental zuteilen.|A3.125
+fuhrpark|auftrag|verschieb da ölwechsel vom oiser om a woch|Den geplanten Ölwechsel (Werkstatttermin) von Kastenwagen 1 (XX-UE 100) um sieben Tage nach hinten verschieben.|A3.126
+qm|frage|nu gugge ma, war denn schon eener kontrollieren in Übungstal diesen Monat|Wurde im Dezember 2026 auf der Baustelle Übungstal Tunnel eine Qualitätskontrolle durchgeführt, wann und von wem?|A3.127
+qm|frage|Welche Maßnahmen sind überfällig?|Liste aller Qualitätsmaßnahmen, deren Frist vor dem 24.12.2026 lag und die noch nicht erledigt sind.|A3.128
+qm|frage|was hammer denn bei der Kontrolle gestern in Musterstadt gefunden|Ergebnis und Mängel der Kontrolle vom Mittwoch, 23.12.2026, auf der Baustelle Musterstadt Gbf.|A3.129
+qm|frage|Wie viele Tage sind wir jetzt unfallfrei?|Anzahl der Tage seit dem letzten gemeldeten Arbeitsunfall bis zum 24.12.2026.|A3.130
+qm|frage|dem Sverre sein SiPo Ausweis, gilt der noch, nich dass mer da Ärscher kriegen|Ist der SiPo-Ausweis von Sverre Morgental am 24.12.2026 gültig und bis wann?|A3.131
+qm|frage|is der Unfallbericht vom Joris fertsch und hat der ooch unterschrieben|Ist der Unfallbericht zu Joris Fernbach fertiggestellt? ; UND hat Joris Fernbach ihn unterschrieben?|A3.132
+qm|auftrag|Unfall aufnehmen: Linus ist heute gegen halb vier umgeknickt, rechter Knöchel.|Unfallmeldung anlegen: Linus Tannreich, Donnerstag, 24.12.2026, ca. 15:30 Uhr, rechter Knöchel umgeknickt.|A3.133
+qm|auftrag|Bitte die Checkliste für das Audit an alle Aufsichten schicken.|Audit-Checkliste als Mitteilung an alle Sicherungsaufsichten (Funktion 150 SA) senden.|A3.134
+qm|auftrag|Leg eine Reklamation von Kunde Drei an, der Posten war zwanzig Minuten zu spät.|Neue Reklamation von Kunde Drei anlegen: Sicherungsposten kam 20 Minuten zu spät (Tag und Baustelle nachfragen).|A3.135
+qm|auftrag|wiederhol die Kontrolle in Testdorf ma jede Woche, immer dienstags|Wöchentlich wiederkehrende Qualitätskontrolle auf der Baustelle Testdorf BÜ anlegen, jeden Dienstag ab 29.12.2026.|A3.136
+qm|auftrag|streich den Verstoß beim Linus und schreib ihm ne kurze Entschuldigung, das war der Falsche|Irrtümlich erfassten Verstoß bei Linus Tannreich löschen ; UND ihm eine Nachricht mit einer Entschuldigung senden.|A3.137
+qm|fremd|trag mir am zweiten Januar Urlaub ein, nee am vierten|Urlaubsantrag für den Sprecher am Montag, 04.01.2027, anlegen.|A3.138
+unterkunft|frage|wer wohnt jetzt in wohnung modell|Liste der Personen, die heute, 24.12.2026, in der Wohnung Modell untergebracht sind.|A4.1
+unterkunft|auftrag|sverre fährt heute nach hause, ausziehen lassen bitte|Sverre Morgental heute, 24.12.2026, aus seiner Unterkunft abmelden (Auszug), Bett freigeben.|A4.2
+unterkunft|frage|rechnung von pension ist gekommen für november?|Liegt die Rechnung der Pension Probe für November 2026 in der App vor?|A4.3
+unterkunft|frage|wieviel haben wir bezahlt für schlafen in dezember alles zusammen|Summe aller Unterkunftskosten im Dezember 2026 (01.12. bis 24.12.2026).|A4.4
+unterkunft|frage|schlüssel, wer hat noch von wohnung modell|Welche Personen haben derzeit einen Schlüssel der Wohnung Modell?|A4.5
+unterkunft|auftrag|bitte liste drucken wer wo schläft, ganze nächste woche|Belegungsliste aller Unterkünfte für KW 53 (28.12.2026 bis 03.01.2027) als PDF zum Ausdrucken erstellen.|A4.6
+unterkunft|frage|kaution für wohnung modell haben wir gezahlt? wieviel|Wurde für die Wohnung Modell eine Kaution gezahlt, und in welcher Höhe?|A4.7
+unterkunft|auftrag|die preis von pension ist jetzt 42, ab januar, ändern bitte|Übernachtungspreis der Pension Probe ab 01.01.2027 auf 42 Euro pro Nacht (und Person) ändern.|A4.8
+unterkunft|frage|übung drei, was kostet das projekt uns an zimmer bis heute|Unterkunftskosten, die dem Projekt Übung Drei (P-9003) bis heute, 24.12.2026, zugeordnet sind.|A4.9
+unterkunft|auftrag|kosten von gestern auf baustelle testdorf schreiben, nicht modellingen|Die Unterkunftskosten vom Mittwoch, 23.12.2026, von Modellingen Hbf auf Testdorf BÜ umbuchen.|A4.10
+unterkunft|auftrag|sagen bitte zu linus und arvid sie müssen raus bis zehn uhr, und zimmer auf frei machen danach|Mitteilung an Linus Tannreich und Arvid Brachfeld: Das Zimmer ist bis 10:00 Uhr zu räumen ; UND das Zimmer nach dem Auszug auf « frei » setzen.|A4.11
+unterkunft|fremd|arbeiten wir an erste januar oder frei|Sind am Freitag, 01.01.2027 (Neujahr), Schichten geplant, und bin ich selbst eingeteilt?|A4.12
+unterkunft|frage|kommt morgen jemand neu in pension probe|unt-f8 „Einzüge und Auszüge“ {"wann": ["morgen"], "wo": ["pension probe"]}|A4.13
+unterkunft|frage|welche mieten sind noch nicht bezahlt|unt-f9 „Offene Mieten“ {}|A4.14
+unterkunft|frage|was kosten die häuser im dezember|unt-f10 „Kosten der Unterkünfte“ {"wann": ["im dezember"]}|A4.15
+unterkunft|frage|wer ist der vermieter von haus übungsblick|unt-f13 „Vermieter“ {"wo": ["haus übungsblick"]}|A4.16
+unterkunft|frage|lohnt sich ein haus für testdorf oder sollen die fahren|unt-f4 „Unterkunft gegen Fahrt“ {"wo": ["testdorf"]}|A4.17
+unterkunft|frage|fahren oder schlafen bei probeheim, was ist billiger|unt-f4 „Unterkunft gegen Fahrt“ {"wo": ["probeheim"]}|A4.18
+unterkunft|frage|wie viele nächte war falk im dezember in haus übungsblick|nb-f3 „Nächte in einer Unterkunft“ {"wer": ["falk"], "wann": ["im dezember"], "wo": ["haus übungsblick"]}|A4.19
+unterkunft|frage|welche kosten fehlen noch bei den häusern|wi-f16 „Kosten, die noch fehlen“ {}|A4.20
+unterkunft|frage|wer arbeitet nächste woche in modellingen|plan-f1 „Wer arbeitet“ {"wann": ["nächste woche"], "wo": ["modellingen"]}|A4.21
+unterkunft|frage|adresse der baustelle musterstadt|plan-f14 „Adresse“ {"wo": ["musterstadt"]}|A4.22
+unterkunft|frage|hat mir jemand geschrieben|kom-f2 „Unbeantwortete Nachrichten“ {}|A4.23
+unterkunft|auftrag|buch haus übungsblick für vier leute vom 4. bis 9. januar|uk_buchen {"wann": ["vom 4. bis 9. januar"], "wo": ["haus übungsblick"], "wieviel": ["vier leute"]}|A4.24
+unterkunft|auftrag|falk und lasse tauschen die betten|uk_bett {"wer": ["falk", "lasse"]}|A4.25
+unterkunft|auftrag|schlüssel pension probe hat jetzt alba|uk_schluessel {"wer": ["alba"], "wo": ["pension probe"]}|A4.26
+unterkunft|auftrag|enno hat zwei schlüssel abgegeben für haus übungsblick|uk_schluessel {"wer": ["enno"], "wo": ["haus übungsblick"], "wieviel": ["zwei"]}|A4.27
+unterkunft|auftrag|hab die 900 euro für pension probe überwiesen|uk_miete {"wo": ["pension probe"], "wieviel": ["900 euro"]}|A4.28
+unterkunft|auftrag|kündige pension probe zum 31. januar|uk_vertrag_ende {"wann": ["zum 31. januar"], "wo": ["pension probe"]}|A4.29
+unterkunft|auftrag|pension probe brauchen wir ab februar nimmer|uk_vertrag_ende {"wann": ["ab februar"], "wo": ["pension probe"]}|A4.30
+unterkunft|auftrag|neue wohnung: haus übungsblick, sechs betten, 1000 euro im monat|uk_neu {"wo": ["haus übungsblick"], "wieviel": ["sechs betten", "1000 euro"]}|A4.31
+unterkunft|auftrag|haus übungsblick hat jetzt fünf betten|uk_betten {"wo": ["haus übungsblick"], "wieviel": ["fünf"]}|A4.32
+unterkunft|auftrag|in haus übungsblick geht die heizung nicht|uk_problem {"wo": ["haus übungsblick"]}|A4.33
+unterkunft|auftrag|frag die dispo wie lang musterstadt noch geht|fragen {"wo": ["musterstadt"]}|A4.34
+unterkunft|frage|wo wohnt hanno und mit wem|unt-f3 „Wohnort“ {"wer": ["hanno"]} ++ unt-f23 „Wer mit wem wohnt“ {}|A4.35
+unterkunft|auftrag|waschmaschine kaputt in haus übungsblick erinner mich am montag dass ich nachfrag|uk_problem {"wo": ["haus übungsblick"]} ++ erinnern {"wann": ["am montag"]}|A4.36
+unterkunft|auftrag|d romy ziagt am samsdog aus|uk_auszug {"wer": ["romy"], "wann": ["am samsdog"]}|A4.37
+lohn|frage|wieviel stonda hot dr linus jetzt em dezember|Zeige die Summe der erfassten Arbeitsstunden von Linus Tannreich vom 01.12. bis 24.12.2026.|A4.38
+lohn|frage|isch d abrechnung november für alle naus oder hängt no oine|Prüfe, ob alle Lohnabrechnungen für November 2026 fertig und verschickt sind; liste die noch offenen auf.|A4.39
+lohn|frage|hend mr anträg auf vorschuss do liega wo no koiner agschaut hot|Liste aller offenen, noch nicht entschiedenen Vorschussanträge mit Name, Betrag und Datum.|A4.40
+lohn|frage|Was haben wir im November insgesamt an Löhnen gezahlt?|Nenne die gesamte Lohnsumme für November 2026 über alle Mitarbeiter.|A4.41
+lohn|frage|arvid behauptet er hätt letzte woch 48 stond ghett, was hend mir do stanga|Zeige die erfassten Stunden von Arvid Brachfeld in KW 51 (14.12.–20.12.2026), Summe und je Tag, zum Abgleich mit 48 Stunden.|A4.42
+lohn|auftrag|bruno isch seit heit krank, trag ei bis sonntag|Trage für Bruno Probst-Probe eine Krankmeldung vom 24.12.2026 bis Sonntag, 27.12.2026, ein.|A4.43
+lohn|auftrag|Erinnere mich am Montag um acht an die Lohnmeldung für Dezember.|Lege für mich eine Aufgabe/Erinnerung « Lohnmeldung Dezember 2026 » für Montag, 28.12.2026, 08:00 Uhr an.|A4.44
+lohn|auftrag|vorschuss elif zwoihondert genehmiga ond em januar wieder abzieha|Genehmige den Vorschuss von 200 € für Elif Übungsberg ; UND plane den Abzug der 200 € in der Lohnabrechnung Januar 2027 ein.|A4.45
+lohn|auftrag|trag d alba krank ei heit ond morga ond nemm se aus em plan|Trage Alba Testmann für 24.12. und 25.12.2026 krank ein ; UND nimm sie an diesen beiden Tagen aus der Einsatzplanung.|A4.46
+lohn|auftrag|kilometer hin oder her, dr enno kriagt sei weihnachtsgeld, zwoihondertfuffzig, no in dem monat|Trage für Enno Sandmark eine einmalige Zahlung « Weihnachtsgeld » von 250 € in die Lohnabrechnung Dezember 2026 ein.|A4.47
+lohn|frage|was kriegt piet diesen monat raus|lohn-f14 „Abrechnung in Zahlen“ {"wer": ["piet"], "wann": ["diesen monat"]}|A4.48
+lohn|frage|wer hat an heiligabend gearbeitet|lohn-f22 „Sonntags und an Feiertagen“ {"wann": ["an heiligabend"]}|A4.49
+lohn|frage|minusstunden dezember|lohn-f6 „Ist unter Plan“ {"wann": ["dezember"]}|A4.50
+lohn|frage|überstunden kw 50 bitte|lohn-f8 „Überstunden im Plan“ {"wann": ["kw 50"]}|A4.51
+lohn|frage|wer hat noch vorschuss offen|lohn-f15 „Offene Vorschüsse“ {}|A4.52
+lohn|frage|wie hoch ist der nachtzuschlag bei uns|lohn-f23 „Sätze und Listen des Lohns“ {}|A4.53
+lohn|frage|ich brauch alle abrechnungen 2026 von romy|lohn-f27 „Abrechnungen eines Jahres“ {"wer": ["romy"], "wann": ["2026"]}|A4.54
+lohn|frage|krankentage november pro kopf|pers-f19 „Krankheitstage“ {"wann": ["november"]}|A4.55
+lohn|frage|was muss ich jaro noch vom tanken abziehen|fuel-f3 „Wer schuldet noch etwas“ {"wer": ["jaro"]}|A4.56
+lohn|frage|gibt es offene tankanfragen|fuel-f1 „Offene Tankanfragen“ {}|A4.57
+lohn|frage|welche tankbelege muss ich noch prüfen|fuel-f7 „Tankbelege zu prüfen“ {}|A4.58
+lohn|frage|sind tankbelege doppelt eingereicht worden|nb-f9 „Doppelte Tankbelege“ {}|A4.59
+lohn|frage|wer fehlt heute|plan-f8 „Abwesenheiten“ {"wann": ["heute"]}|A4.60
+lohn|frage|hab ich was überfälliges|koo-f3 „Überfällig“ {}|A4.61
+lohn|frage|was kosten uns die mietgeräte im dezember|wi-f17 „Kosten des Mietmaterials“ {"wann": ["im dezember"]}|A4.62
+lohn|auftrag|fordere die fehlenden stunden von letzter woche an|ist {"wann": ["von letzter woche"]}|A4.63
+lohn|auftrag|pause bei lasse am 17.12. auf 45 minuten|ist-aendern {"wer": ["lasse"], "wann": ["am 17.12."], "wieviel": ["45 minuten"]}|A4.64
+lohn|auftrag|kira war gestern erst um 7 uhr 30 da, bitte ändern|ist-aendern {"wer": ["kira"], "wann": ["gestern"], "wieviel": ["7 uhr 30"]}|A4.65
+lohn|auftrag|was wär wenn ich den dezember ohne die offenen punkte abschließe|abschlusssim {"wann": ["dezember"]}|A4.66
+lohn|auftrag|jaro braucht 200 euro vorschuss|vorschuss-neu {"wer": ["jaro"], "wieviel": ["200 euro"]}|A4.67
+lohn|auftrag|zieh lasse die 200 vorschuss im januar ab|vorschuss-abzug {"wer": ["lasse"], "wann": ["im januar"], "wieviel": ["200"]}|A4.68
+lohn|auftrag|der vorschuss von kira war falsch, lösch den|vorschuss-weg {"wer": ["kira"]}|A4.69
+lohn|auftrag|hanno hat die karte verloren, behalt 30 euro ein|einbehaltung {"wer": ["hanno"], "wieviel": ["30 euro"]}|A4.70
+lohn|auftrag|gleich das minus von romy aus dem konto aus|azk-ausgleichen {"wer": ["romy"]}|A4.71
+lohn|auftrag|frag bei enno nach warum er am 12. elf stunden hat|klaerung-fragen {"wer": ["enno"], "wann": ["am 12."], "wieviel": ["elf stunden"]}|A4.72
+lohn|auftrag|rechne die stunden von gesa im dezember ab|stunden-abrechnen {"wer": ["gesa"], "wann": ["im dezember"]}|A4.73
+chefin|frage|dr Enno hot nomml Urlaub wölle, wieviel Däg hot der überhaupt no|Resturlaub 2026 von Enno Sandmark in Tagen.|A4.74
+chefin|frage|was koschdet uns dr Fuhrpark em Monat so|Fuhrparkkosten pro Monat (Kraftstoff, Werkstatt, Miete usw.), Durchschnitt der letzten Monate.|A4.75
+chefin|frage|bis wann muss die Ausschreibung vo dr Fwd naus|Abgabefrist der laufenden Ausschreibung beziehungsweise des Angebots für den Kunden Fwd.|A4.76
+chefin|frage|Bus 5 schtoht der immer no en dr Werkschtatt, ond was koscht der Schbaß|Ist Bus 5 (XX-UE 104) am 24.12.2026 noch in der Werkstatt? ; UND Wie hoch sind die Kosten dieser Reparatur?|A4.77
+chefin|frage|Wem laufet em Januar Nachweis ab, SiPo oder G25|Liste der Mitarbeiter, deren SiPo-Ausweis oder G25 zwischen 01.01. und 31.01.2027 abläuft, mit Datum.|A4.78
+chefin|frage|des mit dem Unfall en Modellingen, isch des scho gmeldet, ond wer kümmert sich|Ist der Unfall auf der Baustelle Modellingen Hbf bereits gemeldet? ; UND Wer ist für die Bearbeitung zuständig?|A4.79
+chefin|auftrag|dem Linus sei Urlaub isch ok, mach nei|Offenen Urlaubsantrag von Linus Tannreich genehmigen.|A4.80
+chefin|auftrag|Noi, dr Arvid kriegt da net frei zwischa de Johr, do brauch i den|Urlaubsantrag von Arvid Brachfeld für die Zeit zwischen den Jahren (28. bis 31.12.2026) ablehnen, Begründung: wird gebraucht.|A4.81
+chefin|auftrag|mach mir an neua Kunda, Gleisbau Muschter, Ansprechpartner kommt no|Neuen Kunden „Gleisbau Muster“ anlegen, Ansprechpartner bleibt vorerst leer.|A4.82
+chefin|auftrag|Bitte das Angebot an den Kunden Zwei heute noch per Mail verschicken.|Das vorliegende Angebot für Kunde Zwei am 24.12.2026 per E-Mail an den Kunden senden.|A4.83
+chefin|auftrag|dr Lohn vom November isch durchgseha, kannsch abschließa|Lohnabrechnung November 2026 freigeben und abschließen.|A4.84
+chefin|frage|umsatz dieses jahr bis jetzt|wi-f8 „Umsatz“ {"wann": ["dieses jahr"]}|A4.85
+chefin|frage|lief der dezember besser als der november|wi-f3 „Zwei Monate im Vergleich“ {"wann": ["dezember"]}|A4.86
+chefin|frage|kosten monat für monat dieses jahr|wi-f12 „Kosten Monat für Monat“ {"wann": ["dieses jahr"]}|A4.87
+chefin|frage|kosten und gewinn im letzten quartal|wi-f34 „Kosten und Gewinn im Zeitraum“ {"wann": ["im letzten quartal"]}|A4.88
+chefin|frage|offene rechnungen gesamt|wi-f10 „Offene Rechnungen“ {}|A4.89
+chefin|frage|lohnkosten dezember ungefähr|lohn-f30 „Lohn im Monat“ {"wann": ["dezember"]}|A4.90
+chefin|frage|ist morgen alles klar|plan-f28 „Alles bereit“ {"wann": ["morgen"]}|A4.91
+chefin|frage|wo brennts grad|plan-f31 „Wo die Probleme liegen“ {}|A4.92
+chefin|frage|wer arbeitet heute nacht|plan-f1 „Wer arbeitet“ {"wann": ["heute nacht"]}|A4.93
+chefin|frage|wen hätten wir am 2. januar noch|plan-f2 „Wer ist frei“ {"wann": ["am 2. januar"]}|A4.94
+chefin|frage|soll und ist bei projekt modellingen|pro-f3 „Soll gegen Ist“ {"wo": ["modellingen"]}|A4.95
+chefin|frage|welche leistungsnachweise fehlen kw 51|ln-f1 „Fehlende Leistungsnachweise“ {"wann": ["kw 51"]}|A4.96
+chefin|frage|was kann ich abrechnen|ln-f12 „Bereit für die Rechnung“ {}|A4.97
+chefin|frage|wie stehts mit den wochenzielen|koo-f6 „Wochenziele“ {}|A4.98
+chefin|frage|welche abteilung bremst grad|koo-f2 „Wartet auf eine andere Abteilung“ {}|A4.99
+chefin|frage|wer hat was an den rechten gedreht|sys-f8 „Änderungen an den Rechten“ {}|A4.100
+chefin|frage|was zahlen wir im dezember für wohnungen|unt-f10 „Kosten der Unterkünfte“ {"wann": ["im dezember"]}|A4.101
+chefin|auftrag|schick mir den wochenbericht|bericht {}|A4.102
+chefin|auftrag|erinner die lohnabteilung an den abschluss dezember|abteilung-erinnern {"wann": ["dezember"]}|A4.103
+chefin|auftrag|der nachtrag testdorf ist bezahlt|nt_bezahlt {"wo": ["testdorf"]}|A4.104
+chefin|auftrag|projekt musterstadt ist fertig, schließ ab|projektab {"wo": ["musterstadt"]}|A4.105
+chefin|frage|umsatz november und was hat er gekostet|wi-f8 „Umsatz“ {"wann": ["november"]} ++ wi-f9 „Kosten eines Monats“ {}|A4.106
+chefin|auftrag|mila soll das angebot übungstal schreiben und erinner sie am mittwoch|aufgabe {"wer": ["mila"], "wo": ["übungstal"]} ++ aufgabe {"wann": ["am mittwoch"]}|A4.107
+statistiker|frage|icke brauch die marge von projekt übung drei|Marge (Umsatz minus Kosten, in Euro und Prozent) des Projekts Übung Drei (P-9003).|A4.108
+statistiker|frage|Wie hoch ist der Anteil der Nachtstunden im vierten Quartal?|Anteil der Nachtstunden an allen Arbeitsstunden im 4. Quartal 2026 (01.10. bis 24.12.2026) in Prozent.|A4.109
+statistiker|frage|offene posten summe heute|Summe aller offenen Rechnungen am 24.12.2026.|A4.110
+statistiker|frage|machen wa dit jahr mehr als fünf und zwanzig|Ist der Umsatz 2026 (bis 24.12.2026) höher als der Umsatz 2025, und um wie viel?|A4.111
+statistiker|frage|welcher wagen säuft am meisten auf hundert|Wagen mit dem höchsten Durchschnittsverbrauch in Litern pro 100 km.|A4.112
+statistiker|frage|lohnkosten november wie viel warn dit nochma und wat davon warn zulagen|Summe der Lohnkosten im November 2026 ; UND Anteil der Zulagen daran in Euro.|A4.113
+statistiker|frage|nich jeschriebene rechnungen, wat liegt da noch rum in euro|Summe der bereits erbrachten, noch nicht abgerechneten Leistungen in Euro, Stand 24.12.2026.|A4.114
+statistiker|frage|wie lange braucht infra go im schnitt zum zahlen|Durchschnittliche Zahlungsdauer des Kunden InfraGo in Tagen ab Rechnungsdatum.|A4.115
+statistiker|frage|wie viel hat fwd dieset jahr jebracht und wat is davon noch offen|Umsatz mit dem Kunden Fwd im Jahr 2026 ; UND Summe der offenen Rechnungen des Kunden Fwd.|A4.116
+statistiker|auftrag|bau ma ne tabelle umsatz pro monat zwanzig sechs und zwanzig|Tabelle mit dem Umsatz je Monat von Januar bis Dezember 2026 erstellen.|A4.117
+statistiker|auftrag|kreis diagramm kosten nach art aber nur viertet quartal|Kreisdiagramm der Kosten nach Kostenart im 4. Quartal 2026 erstellen.|A4.118
+statistiker|auftrag|leg mir den verbrauch von kombi drei und vier neben einander|Vergleich des Kraftstoffverbrauchs von Kombi 3 (XX-UE 102) und Kombi 4 (XX-UE 103) erstellen.|A4.119
+statistiker|auftrag|Aktualisiere die Zahlen von Musterstadt und vergleiche sie dann mit Probeheim.|Kennzahlen der Baustelle Musterstadt Gbf neu berechnen ; UND sie mit denen der Baustelle Probeheim Strecke vergleichen.|A4.120
+statistiker|auftrag|korrigier die stunden vom arvid am zwei und zwanzigsten auf acht und lass den dezember neu durch loofen|Stunden von Arvid Brachfeld am Dienstag, 22.12.2026, auf 8 Stunden korrigieren ; UND die Auswertung Dezember 2026 neu berechnen.|A4.121
+statistiker|fremd|is mein urlaub im februar schon durch|Ist der Urlaubsantrag des Sprechers für Februar 2027 genehmigt?|A4.122
+projektmanager|frage|wat is los in musterstadt heute, wer steht da|Liste der heute, 24.12.2026, auf der Baustelle Musterstadt Gbf eingeplanten Mitarbeiter mit Schichtzeiten.|A4.123
+projektmanager|frage|wann is schluss in übungstal|Nenne das geplante Enddatum der Baustelle Übungstal Tunnel.|A4.124
+projektmanager|frage|Welche Baustellen starten in der ersten Januarwoche?|Liste der Baustellen, die in KW 1/2027 (04.01.–10.01.2027) beginnen, mit Startdatum.|A4.125
+projektmanager|frage|is der arvid etwa doppelt drin am montag, beispielhausen und modellingen|Prüfe, ob Arvid Brachfeld am Montag, 28.12.2026, gleichzeitig in Beispielhausen Bf und Modellingen Hbf eingeplant ist.|A4.126
+projektmanager|frage|wo klemmt's grade, jib mir die drei schlimmsten|Nenne die drei dringendsten Probleme bei meinen Projekten und Baustellen, Stand 24.12.2026.|A4.127
+projektmanager|frage|a 9004 fertig ja nee, und is die rechnung schon raus|Prüfe, ob Auftrag A-9004 abgeschlossen ist ; UND prüfe, ob die Rechnung dazu verschickt wurde.|A4.128
+projektmanager|auftrag|neue baustelle probeheim ost, kunde eins, los jeht's am elften januar|Lege die Baustelle « Probeheim Ost » für Kunde Eins mit Beginn Montag, 11.01.2027, an.|A4.129
+projektmanager|auftrag|den nachtrag von fwd jeb ick frei|Gib den offenen Nachtrag des Kunden Fwd frei.|A4.130
+projektmanager|auftrag|soll stunden neuntausendeins sind falsch, sechshundertvierzig müssen da stehn|Ändere die Soll-Stunden des Auftrags A-9001 auf 640.|A4.131
+projektmanager|auftrag|dario und elif tauschen am montag ihre baustellen|Tausche am Montag, 28.12.2026, die Baustellenzuordnung von Dario Beispiel und Elif Übungsberg.|A4.132
+projektmanager|auftrag|joris nach probeheim montach und sag dit dem fahrer ooch|Plane Joris Fernbach am Montag, 28.12.2026, in Probeheim Strecke ein ; UND informiere den Fahrer dieser Schicht darüber.|A4.133
+projektmanager|fremd|hat der sverre noch urlaub übrig, der fragt mir löcher in bauch|Frage: Nenne den Resturlaub 2026 von Sverre Morgental in Tagen.|A4.134
+lnb|frage|auf wen seine unterschrift wart mer bei a neun tausend eins|Nenne, wer die offenen Leistungsnachweise des Auftrags A-9001 noch unterschreiben muss.|A4.135
+lnb|frage|was is noch nich abgerechnet obwohl der zettel da is|Liste aller unterschriebenen Leistungsnachweise, zu denen noch keine Rechnung erstellt wurde.|A4.136
+lnb|frage|wer hat an dem l n von piet was geändert der sah vorhin anders aus|Zeige den Änderungsverlauf des zuletzt bearbeiteten Leistungsnachweises von Piet Entwurf: wer, wann, was, am 24.12.2026.|A4.137
+lnb|frage|wie lange wartet kunde zwei im schnitt mit'm unterschreiben|Nenne die durchschnittliche Zeit in Tagen, bis Kunde Zwei Leistungsnachweise unterschreibt.|A4.138
+lnb|frage|summe stunden projekt übung eins dezember und wie viel davon nachts|Nenne die Gesamtstunden laut Leistungsnachweisen für Projekt Übung Eins (P-9001) im Dezember 2026 ; UND nenne den Anteil der Nachtstunden daran.|A4.139
+lnb|auftrag|schreib allen die noch was schulden sie solln bis morgen mittag abgeben|Sende allen Mitarbeitern mit fehlenden Leistungsnachweisen eine Mitteilung: Abgabe bis Freitag, 25.12.2026, 12:00 Uhr.|A4.140
+lnb|auftrag|Schick Kunde Eins die offenen Leistungsnachweise zum Unterschreiben.|Sende Kunde Eins alle noch nicht unterschriebenen Leistungsnachweise mit der Bitte um Unterschrift.|A4.141
+lnb|auftrag|bei enno die pause uff fünf und vierzig minuten gestern|Setze auf dem Leistungsnachweis von Enno Sandmark vom Mittwoch, 23.12.2026, die Pause auf 45 Minuten.|A4.142
+lnb|auftrag|Bitte die Leistungsnachweise von KW 51 als eine PDF-Datei zusammenstellen.|Exportiere alle Leistungsnachweise aus KW 51 (14.12.–20.12.2026) in eine gemeinsame PDF-Datei.|A4.143
+lnb|auftrag|ende war nich achtzehn uhr sondern neunzehn uhr dreißig bei elif am montag|Ändere auf dem Leistungsnachweis von Elif Übungsberg vom Montag, 21.12.2026, das Schichtende von 18:00 auf 19:30 Uhr.|A4.144

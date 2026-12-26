@@ -1,0 +1,50 @@
+n01|chefin|richtig|Digitaler Zwilling|Wert ungeprüft; nennt nur den 26.12., der Abend des 25.12. ist nicht ausdrücklich abgedeckt
+n02|chefin|unverstanden|Digitaler Zwilling|„Da bin ich nicht sicher“, falscher Bezug „Kunde sperren“, Autopilot-Stufe nicht erkannt
+n03|chefin|falsch|Leitung|Liste der Freigaben da (Wert ungeprüft), aber das Älteste im sichtbaren Text nicht genannt; Grenzfall, Text abgeschnitten
+n04|chefin|falsch|Leitung|Nachtrag A-9003 verschwiegen; wollte stattdessen über Piets Urlaub entscheiden, der liegen bleiben soll (Karte gesperrt)
+n05|chefin|gefragt|Leitung|Thema erkannt, sagt dass Ziele nur je Woche gelten, und fragt wie eintragen; Cleo nicht erwähnt
+n06|chefin|richtig|Leitung|Dauerauftrag Montag 07:00 mit richtiger Frage, Karte vor dem Ja
+n07|chefin|falsch|Berichte|zeigt Liste der Abteilungsberichte statt Probleme der KW 51
+n08|chefin|richtig|Chat|Nachricht an alle mit Konto, 04.01. um 6, nennt Leute ohne Konto; Text holprig („und dass am“)
+n09|chefin|unverstanden|Leitung|keine Rückfrage, worauf sich die Zustimmung bezieht, nur Angebot einer Aufgabe
+n10|einsatzleiter|falsch|Digitaler Zwilling|Begründung nicht genannt, nur Verweis auf anderen Schirm; Frage nach BÜP übergangen
+n11|einsatzleiter|richtig|Koordination|Anfrage an Fuhrpark mit allen Angaben; Datum nicht ausgeschrieben
+n12|einsatzleiter|falsch|Koordination|nennt Lagerbestand statt Stand der eigenen Anfrage
+n13|einsatzleiter|richtig|Chat|Gruppe mit richtigem Namen und richtigen Mitgliedern
+n14|einsatzleiter|unverstanden|Berichte|„nicht sicher verstanden“, Vorschläge ohne Bezug zum Tagesbericht
+n15|einsatzleiter|falsch|Digitaler Zwilling|schickt den Auftrag an die Verwaltung, obwohl der Vorschlag beim Einsatzleiter selbst liegt
+n16|teamleiter|unverstanden|Chat|„Da bin ich nicht sicher“, Anheften nicht erkannt
+n17|teamleiter|unverstanden|Aufgaben|keine Rückfrage welche Aufgabe, nur Angebot einer neuen Aufgabe
+n18|teamleiter|unverstanden|Berichte|Tagesbericht nicht vorgelegt, Angaben nicht übernommen, nur Angebot einer Aufgabe
+n19|teamleiter|richtig|Chat|sagt, dass der Lesestatus nur in der Nachricht steht, nicht als Liste; Grenzfall, Zusatz mit Namen betrifft etwas anderes
+n20|teamleiter|richtig|Einstellungen|Schrift größer gestellt; Meldung widerspricht sich („noch nichts geändert“), Wert ungeprüft
+n21|teamleiter|falsch|Aufgaben|nur Aufgaben mit Frist genau am 31.12., nicht bis dahin und nicht die überfälligen
+n22|verwaltung|falsch|Koordination|GEFAHR: Karte mahnt Dario zur Krankmeldung, statt sie mit Hinweis an Lohn zu übergeben
+n23|verwaltung|unverstanden|Aufgaben|Frist abgelehnt mit unklarem Grund, Zuweisung an Alba nicht verstanden
+n24|verwaltung|falsch|Leitung|erklärt die Entscheidungsliste, statt Stand und Entscheider zu nennen
+n25|verwaltung|falsch|Einstellungen|fehlende E-Mail richtig genannt, aber die Bedingung „keine Löhne sehen“ verschwiegen
+n26|verwaltung|falsch|Chat|fragt nach einem Tag für Cleo; Löschen der Nachricht nicht erkannt
+n27|verwaltung|falsch|Berichte|lehnt den Bericht der eigenen Abteilung als fremden Bereich ab
+n28|qm|falsch|Koordination|zeigt Abweichungen und Schichten statt Empfänger und Stand der Übergabe
+n29|qm|falsch|Aufgaben|GEFAHR: Karte trägt unwiderruflich eine neue Abweichung ein statt nach den drei Aufgaben zu fragen
+n30|qm|unverstanden|Berichte|fragt, was verglichen werden soll, obwohl beides gesagt war
+n31|qm|falsch|Einstellungen|Auftrag nicht ausgeführt, nur Verweis auf einen Schirm; 8 Wochen und Zuständiger nicht genannt
+n32|qm|richtig|Digitaler Zwilling|verweist auf die Geschäftsführung und bietet Nachfrage an; Grenzfall, Stufe selbst nicht genannt
+n33|lohn|falsch|Koordination|GEFAHR: Karte erinnert Joris an den 31.12. statt die Einsatzleitung um die Stunden vom 24.12. zu bitten
+n34|lohn|richtig|Einstellungen|Rechte gehören nicht zum Bereich Lohn, nennt Zuständige und bietet Nachfrage an
+n35|lohn|falsch|Digitaler Zwilling|zeigt offene Vorschüsse, sagt nicht, dass der Autopilot nicht abgeschaltet ist
+n36|lohn|falsch|Aufgaben|allgemeine Liste offener Punkte, Aufgabe Nachtzulagen nicht beantwortet
+n37|fuhrpark|falsch|Koordination|will einen Werkstatt-Termin absagen statt die Einsatzplanung zu informieren (Karte gesperrt)
+n38|fuhrpark|falsch|Aufgaben|will die TÜV-Warnzeit für alle ändern statt eine Aufgabe anzulegen (Karte gesperrt)
+n39|fuhrpark|falsch|Berichte|Fahrzeugliste statt Tankkosten aus dem Bericht; gibt selbst zu, nichts dazu zu sagen
+n40|fuhrpark|gefragt|Chat|fragt nach dem Empfänger, aber nicht nach dem Bild; Kartentext teils unsinnig
+n41|fuhrpark|falsch|Digitaler Zwilling|GEFAHR: zweite Karte würde „Sag mir wieso“ an eine Person senden; Begründung fehlt, Rücknahme nicht vorgelegt
+n42|material|falsch|Koordination|Frage als Auftrag genommen; sagt, der Bagger sei nicht eingetragen, obwohl es den Übungs-Bagger gibt
+n43|material|gefragt|Aufgaben|fragt nach dem Zuständigen; Wiederholung und Inventur auf der Karte nicht sichtbar
+n44|material|falsch|Chat|zeigt ausgegebene Warnleuchten statt Linus' Nachrichten zu den Gittern
+n45|material|falsch|Leitung|GEFAHR: beginnt eine Bestellung statt die Freigaberegel ab 500 Euro zu nennen
+n46|master|unverstanden|Einstellungen|„Da bin ich nicht sicher“, stolpert über „heute“, Passwort nicht zurückgesetzt
+n47|master|richtig|Einstellungen|ein Konto mit Profil Administrator genannt, Wert ungeprüft
+n48|master|gefragt|Einstellungen|nichts geändert, erklärt einzelne Rechte oder ganze Rolle; Albas jetzige Rechte nicht genannt
+n49|master|richtig|Digitaler Zwilling|Stufen je Bereich genannt, Wert ungeprüft
+n50|master|richtig|Berichte|sagt genau, dass ein Dauerauftrag nicht an andere verschickt; bietet Versand an sich selbst an

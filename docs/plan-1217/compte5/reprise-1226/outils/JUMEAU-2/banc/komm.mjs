@@ -1,0 +1,10 @@
+// Kommunikation : chaque page, sans rien ouvrir, puis chaque onglet ; textes, boutons, image entière
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs"; import { weltUrsachen } from "/home/user/josan-app/scripts/zwilling-loest-1224/welt-ursachen.mjs"; import fs from "node:fs";
+const S = "/tmp/claude-0/s/419036702540/scratchpad", B = Number(process.env.BREITE || 1440), N = process.env.NAME; fs.mkdirSync(`${S}/komm`, { recursive: true });
+const bank = await bankStarten({ karte: process.env.KARTE, dist: process.env.DIST, bauen: false, welt: weltUrsachen(), an: [] }), aus = {};
+for (const drole of (process.env.WER || "chefin").split(",")) { const s = await bank.sitzung({ drole, breite: B, planspiel: false, skala: 1 }), p = s.page;
+  for (const v of (process.env.SEITEN || "showroom,todosall,postfach,wa").split(",")) { try { await s.geh("/" + v); await s.ruhig(8000); await p.waitForTimeout(4000);
+    const mess = () => p.evaluate(() => { const m = document.querySelector("main") || document.body, da = (e) => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden"; return { h: m.scrollHeight, knoepfe: [...new Set([...m.querySelectorAll("button,a,select,input,textarea,[role=tab]")].filter(da).map((e) => (e.innerText || e.getAttribute("aria-label") || e.placeholder || e.tagName).replace(/\s+/g, " ").trim().slice(0, 60)))], titel: [...m.querySelectorAll("h1,h2,h3,h4,summary,.sec,.ct")].filter(da).map((e) => e.innerText.replace(/\s+/g, " ").trim().slice(0, 70)) }; });
+    const k = `${drole}-${v}`; aus[k] = await mess(); const h = Math.min(6000, Math.max(900, aus[k].h + 200)); await p.setViewportSize({ width: B, height: h }); await p.waitForTimeout(800); await p.screenshot({ path: `${S}/komm/${N}-${k}-${B}.png` }); await p.setViewportSize({ width: B, height: 900 }); } catch (e) { console.log(drole, v, "FEHLER", e.message.slice(0, 200)); } }
+  await s.zu().catch(() => {}); }
+fs.writeFileSync(`${S}/komm/${N}-${B}.json`, JSON.stringify(aus, null, 1)); await bank.zu(); process.exit(0);

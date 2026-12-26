@@ -1,0 +1,12 @@
+import fs from "node:fs";
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs";
+import { weltFaelle } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/welt-faelle.mjs";
+const S = "/tmp/claude-0/s/419036702540/scratchpad", E = process.env;
+const b = await bankStarten({ karte: S + "/karte-prod.tsv", dist: E.DIST, bauen: false, welt: weltFaelle({}) });
+const s = await b.sitzung({ drole: "fuhrpark", breite: 1440, planspiel: false }); await s.geh("/plan"); await s.geh("/mein_zwilling"); await s.page.waitForTimeout(3500); await s.ruhig();
+const q = async (t, sql) => { try { const r = await b.db.query(sql); console.log(t, JSON.stringify(r.rows).slice(0, 3000)); } catch (e) { console.log(t, "ERR", e.message.slice(0, 200)); } };
+await q("netz", "select z.id, z.inhaber, z.geschuetzt, k.profile kp, public.zwilling_zeile_profile(k.profile) zp, k.eintrag from public.zwilling_fakten z left join public.zwilling_katalog k on k.id = z.katalog_id where z.id like 'netz:%' order by z.id");
+await q("inhaber-def", "select column_name, column_default, is_generated, generation_expression from information_schema.columns where table_name = 'zwilling_fakten' and column_name in ('inhaber','geschuetzt')");
+await q("trigger", "select tgname from pg_trigger where tgrelid = 'public.zwilling_fakten'::regclass and not tgisinternal");
+console.log("rpc:", s.schreiben.filter((x) => /zwilling|fakten|buero/.test(x.pfad)).map((x) => x.pfad.replace("/rest/v1/", "")).filter((x, i, a) => a.indexOf(x) === i).join(", "));
+await s.zu(); await b.zu(); process.exit(0);

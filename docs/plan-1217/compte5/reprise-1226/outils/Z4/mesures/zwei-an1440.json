@@ -1,0 +1,80 @@
+{
+ "Team · Nachricht an alle": {
+  "mitarbeiter": 332
+ },
+ "Team · neue Gruppe": {
+  "einsatzleiter": 385,
+  "mitarbeiter": 516
+ },
+ "Team · Nachricht in der Gruppe": {
+  "einsatzleiter": 401,
+  "mitarbeiter": 510
+ },
+ "Team · Umfrage in der Gruppe": {
+  "einsatzleiter": 346,
+  "mitarbeiter": 451
+ },
+ "Team · Stimme vom Telefon": {
+  "einsatzleiter": 361,
+  "mitarbeiter": 4
+ },
+ "Team · Gruppe umbenannt": {
+  "einsatzleiter": 376,
+  "mitarbeiter": 439
+ },
+ "Team · Nachricht zurückgezogen": {
+  "einsatzleiter": 342,
+  "mitarbeiter": 380
+ },
+ "Team · Nachricht im Büro-Chat": {
+  "einsatzleiter": 403
+ },
+ "Team · Anfrage an die Person": {
+  "mitarbeiter": 502
+ },
+ "Team · Antwort der Person": {
+  "einsatzleiter": 308,
+  "mitarbeiter": 451
+ },
+ "Zwilling · Stufe gestellt (Steuerung)": {
+  "chefin": 198,
+  "einsatzleiter": 450
+ },
+ "Relais · Frage an eine Abteilung": {
+  "einsatzleiter": 667
+ },
+ "Relais · Antwort zurück": {
+  "chefin": 696
+ },
+ "Durchführung · Status der Person": {
+  "chefin": 510,
+  "einsatzleiter": 703
+ },
+ "Personal · PSA ausgegeben": {
+  "chefin": 339,
+  "verwaltung": 756
+ },
+ "Lohn · Arbeitsunfall im Verbandbuch": {
+  "chefin": 484,
+  "lohn": 648
+ },
+ "Protokoll · Bautagebuch der Baustelle": {
+  "einsatzleiter": 508,
+  "chefin": 697
+ },
+ "Tagesbericht · ein Tag geschrieben": {
+  "fehler": "page.evaluate: Target crashed "
+ },
+ "Lohn · Auszahlung bestätigt (Entscheidungen)": {
+  "fehler": "page.evaluate: Target crashed "
+ },
+ "Lohn · Auszahlung bestätigt (Mein Zwilling)": {
+  "lohn": 1134
+ },
+ "Kraftstoff · Beleg wechselt den Stand": {
+  "fehler": "page.evaluate: Target crashed "
+ },
+ "Tagesbericht · Ablauf geändert": {
+  "fehler": "page.evaluate: Target crashed "
+ }
+}

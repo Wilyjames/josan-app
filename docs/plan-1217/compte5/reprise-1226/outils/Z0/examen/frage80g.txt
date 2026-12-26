@@ -1,0 +1,40 @@
+chefin|frage|an welchem tag im november warn die meisten leute draussen|An welchem Tag im November 2026 waren die meisten Leute im Einsatz?|tag
+chefin|frage|welcher tag letzte woche hatte die meisten nachtstunden|An welchem Tag der KW 51 (14.12.–20.12.2026) wurden die meisten Nachtstunden geleistet?|tag
+chefin|frage|Fällt der Dreikönigstag nächstes Jahr auf einen Tag, an dem wir Schichten geplant haben?|Sind am Mittwoch, 06.01.2027 (Heilige Drei Könige), Schichten geplant?|tag
+chefin|frage|mehr krank diese wochhe oder letzte?|Waren in KW 52 (21.12.–27.12.2026) mehr Leute krank gemeldet als in KW 51 (14.12.–20.12.2026)?|tag
+chefin|frage|An welchem Werktag war dieses Jahr zuletzt überhaupt niemand draußen?|An welchem Werktag im Jahr 2026 vor dem 24.12.2026 hatte zuletzt niemand einen Einsatz?|tag
+einsatzleiter|frage|sylvester nachtschicht wer is da eingeteilt|Wer ist am Donnerstag, 31.12.2026 (Silvester), für die Nachtschicht eingeteilt?|tag
+einsatzleiter|frage|dienstag wann ham die letztn feierabend laut plan|Um wie viel Uhr endet am Dienstag, 29.12.2026, die letzte geplante Schicht?|tag
+einsatzleiter|frage|welcher tag nächste woche fehlen noch am meisten leute|An welchem Tag der KW 53 (28.12.2026–03.01.2027) fehlen noch die meisten Leute im Plan?|tag
+einsatzleiter|frage|dienstag oder mitwoch, wo hatten wir mehr sipos draussen|Waren am Dienstag, 22.12.2026, oder am Mittwoch, 23.12.2026, mehr Sicherungsposten im Einsatz?|tag
+einsatzleiter|frage|Welche Schichten laufen heute Nacht über Mitternacht hinaus?|Welche Schichten vom Donnerstag, 24.12.2026, enden erst am Freitag, 25.12.2026, nach 0 Uhr?|tag
+chefin|frage|seit wann is der arvid eig bei uns|Seit welchem Datum ist Arvid Brachfeld bei uns angestellt?|person
+chefin|frage|wer hat dies jahr am meisten überstunden angesamelt|Welcher Mitarbeiter hat 2026 die meisten Überstunden auf dem Arbeitszeitkonto angesammelt?|person
+chefin|frage|Wessen Arbeitsvertrag läuft im ersten Quartal 2027 aus?|Welche Mitarbeiter haben einen befristeten Vertrag, der zwischen dem 01.01.2027 und dem 31.03.2027 endet?|person
+einsatzleiter|frage|alba im januar scho irgendwo eingeplant oder no nix|Ist Alba Testmann im Januar 2027 schon für Schichten eingeplant, und wo?|person
+einsatzleiter|frage|wen ruf ich an wenn dem joris was passirt|Wer ist als Notfallkontakt für Joris Fernbach hinterlegt?|person
+einsatzleiter|frage|wieviel nächte hintereinander macht enno jetz schon|Wie viele Nachtschichten in Folge hat Enno Sandmark bis heute, 24.12.2026, gearbeitet?|person
+einsatzleiter|frage|elif war wo eingesetz vorige woche|Auf welchen Baustellen war Elif Übungsberg in KW 51 (14.12.–20.12.2026) eingesetzt?|person
+chefin|frage|probeheim strecke wie viel von den soll std sind schon weg|Wie viele der Soll-Stunden der Baustelle Probeheim Strecke sind bis heute, 24.12.2026, verbraucht?|baustelle
+chefin|frage|für welchen kunden machen wir eigentlich übungstal|Für welchen Kunden arbeiten wir auf der Baustelle Übungstal Tunnel?|baustelle
+chefin|frage|Welche Baustellen enden noch vor Ostern?|Welche laufenden Baustellen haben ein geplantes Ende vor Ostersonntag, 28.03.2027?|baustelle
+einsatzleiter|frage|wer is ansprechpartnr vom kunde in modellingen|Wer ist der Ansprechpartner des Kunden für die Baustelle Modellingen Hbf?|baustelle
+einsatzleiter|frage|testdorf wieviel büp brauchen die pro schicht|Wie viele Bahnübergangsposten (325 BÜP) werden auf der Baustelle Testdorf BÜ pro Schicht gebraucht?|baustelle
+einsatzleiter|frage|wieviel aufsicht sind montag in beispielhausen im plan|Wie viele Sicherungsaufsichten (150 SA) sind am Montag, 28.12.2026, auf der Baustelle Beispielhausen Bf eingeplant?|baustelle
+einsatzleiter|frage|auf welcher baustell is heut keiner von uns gwesen|Auf welchen aktiven Baustellen war heute, Donnerstag, 24.12.2026, niemand von uns eingesetzt?|baustelle
+chefin|frage|was schuldet uns infrago grad noch alles|Wie hoch ist die Summe der offenen Rechnungen von InfraGo am 24.12.2026?|geld
+chefin|frage|umsatz dezember bis jetz im vergleich zu dez letztes jahr?|Wie hoch ist der Umsatz vom 01.12. bis 24.12.2026 im Vergleich zum Dezember 2025?|geld
+chefin|frage|wievil vorschuss hat dario noch offen|Wie viel Vorschuss hat Dario Beispiel noch nicht zurückgezahlt?|geld
+chefin|frage|Welcher Auftrag hat dieses Jahr die schlechteste Marge gebracht?|Welcher Auftrag hatte 2026 die niedrigste Marge?|geld
+chefin|frage|stundensatz bruno aktuell|Wie hoch ist der aktuelle Stundensatz von Bruno Probst-Probe?|geld
+chefin|frage|was ham uns die pensionen im novembr gekostet|Wie hoch waren die Kosten für Unterkünfte im November 2026?|geld
+chefin|frage|is der nachtrag bei projekt übung zwei scho bezahlt worden|Wurde der Nachtrag zum Projekt Übung Zwei (P-9002) schon bezahlt?|geld
+chefin|frage|Welcher Wagen hatte dieses Jahr die meisten Schäden?|Für welches Fahrzeug wurden 2026 die meisten Schäden gemeldet?|fahrzeug
+chefin|frage|Wann muss der Kleinwagen 7 zum TÜV?|Wann läuft der TÜV von Kleinwagen 7 (XX-UE 106) ab?|fahrzeug
+einsatzleiter|frage|kombi 4 hat der noch schaden offen|Gibt es für Kombi 4 (XX-UE 103) am 24.12.2026 noch eine offene Schadensmeldung?|fahrzeug
+einsatzleiter|frage|wer hat den kombi 3 grad|Welcher Mitarbeiter hat Kombi 3 (XX-UE 102) derzeit, am 24.12.2026, im Gebrauch?|fahrzeug
+chefin|frage|handlampen, wer hat die grad alle|An welche Mitarbeiter sind derzeit Handlampen ausgegeben?|gemischt
+chefin|frage|Wer hat über den Jahreswechsel Urlaub genehmigt bekommen?|Welche Mitarbeiter haben genehmigten Urlaub, der den 31.12.2026 und den 01.01.2027 umfasst?|gemischt
+chefin|frage|welche ausschreibung müssma als nächstes abgeben|Welche Ausschreibung hat nach dem 24.12.2026 die nächste Abgabefrist, und wann ist sie?|gemischt
+chefin|frage|Welche Maßnahmen aus dem letzten Audit sind noch nicht erledigt?|Welche Maßnahmen aus dem letzten Audit vor dem 24.12.2026 sind noch offen?|gemischt
+einsatzleiter|frage|haus übungsblick noch bett frei nächste woch?|Gibt es in der Unterkunft Haus Übungsblick in KW 53 (28.12.2026–03.01.2027) noch freie Betten?|gemischt

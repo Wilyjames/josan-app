@@ -1,0 +1,12 @@
+import fs from "node:fs";
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs";
+import { weltFaelle } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/welt-faelle.mjs";
+const S = "/tmp/claude-0/s/419036702540/scratchpad", E = process.env;
+const b = await bankStarten({ karte: S + "/karte-prod.tsv", dist: E.DIST, bauen: false, welt: weltFaelle({}) });
+const z = async (w) => console.log(w, JSON.stringify((await b.db.query("select typ, count(*)::int n, count(zurueckgezogen_am)::int weg, count(gelesen_am)::int gelesen, min(left(text, 60)) t from public.notifications group by typ order by 2 desc limit 8")).rows));
+await z("vor");
+const s = await b.sitzung({ drole: "chefin", breite: 1440, planspiel: false }); const p = s.page;
+await s.geh("/plan"); await s.geh("/lage"); await p.waitForTimeout(4000); await s.ruhig(); await z("nach");
+console.log("schreiben:", s.schreiben.filter((x) => /glocke|notif/.test(x.pfad)).map((x) => x.methode + " " + x.pfad.replace("/rest/v1/", "") + " " + x.body.slice(0, 220)).join("\n").slice(0, 2500));
+console.log("uhr:", JSON.stringify((await b.db.query("select aktiv, uebernommen from public.waechter_uhr")).rows));
+await s.zu(); await b.zu(); process.exit(0);

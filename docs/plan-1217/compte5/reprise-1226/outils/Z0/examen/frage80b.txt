@@ -1,0 +1,40 @@
+chefin|frage|sag mal wily wer arbeitet eigentlich am siebenundzwanzigsten|Welche Leute sind am Sonntag, 27.12.2026, eingeplant?|tag
+chefin|frage|äh wie viele leute haben wir am montag nein warte am dienstag draußen|Wie viele Leute sind am Dienstag, 29.12.2026, auf den Baustellen eingeplant? (Montag wurde korrigiert.)|tag
+chefin|frage|ist am 31 irgendwo noch nachtschicht|Gibt es am Donnerstag, 31.12.2026, auf irgendeiner Baustelle eine Nachtschicht?|tag
+einsatzleiter|frage|wo fehlen uns nächste woche noch leute|Auf welchen Baustellen und an welchen Tagen fehlen in KW 53 (Montag, 28.12.2026, bis Sonntag, 03.01.2027) noch Leute?|tag
+chefin|frage|also ich wollte wissen äh am ersten januar das ist ja feiertag haben wir da trotzdem jemand auf der baustelle oder ist da alles zu|Sind am Freitag, 01.01.2027 (Neujahr), Einsätze geplant, oder wird nirgends gearbeitet?|tag
+einsatzleiter|frage|wer isch übermorgen no frei|Wer ist am Samstag, 26.12.2026, noch frei, also nicht eingeplant und nicht abwesend?|tag
+chefin|frage|was war denn gestern alles los auf den bau stellen|Welche Einsätze liefen am Mittwoch, 23.12.2026, auf den Baustellen?|tag
+einsatzleiter|frage|haben wir in der ersten januar woche also ab dem 4 jemanden doppelt drin|Ist in KW 1 (Montag, 04.01.2027, bis Sonntag, 10.01.2027) jemand doppelt eingeplant?|tag
+chefin|frage|wo ist der enno sandmarkt am montag|Auf welcher Baustelle ist Enno Sandmark am Montag, 28.12.2026, eingeplant?|person
+chefin|frage|wie viele stunden hat linus tannreich im dezember bis jetzt gemacht|Wie viele Stunden hat Linus Tannreich vom 01.12.2026 bis heute, 24.12.2026, gearbeitet?|person
+chefin|frage|sag mal der arwid brach feld wann hat der das letzte mal frei gehabt|Wann hatte Arvid Brachfeld zuletzt einen freien Tag?|person
+einsatzleiter|frage|kann der swerre morgen tal auch als sakra gehen oder ist der nur sipo|Hat Sverre Morgental die Qualifikation als Sicherungsaufsicht (SAKRA, SA) oder nur als Sicherungsposten (SiPo)?|person
+chefin|frage|wily wie ist die telefonnummer von der alba testmann bitte|Welche Telefonnummer hat Alba Testmann?|person
+einsatzleiter|frage|mit wem fährt eigentlich äh der joris der fernbach mit am mittwoch|Bei wem fährt Joris Fernbach am Mittwoch, 30.12.2026, mit?|person
+chefin|frage|seit wann ist cleo musterfeld bei uns|Seit wann ist Cleo Musterfeld bei JOSAN beschäftigt (Eintrittsdatum)?|person
+chefin|frage|hat der piet entwurf heute überhaupt eingestempelt ich hab den nämlich nicht gesehen|Hat Piet Entwurf für heute, Donnerstag, 24.12.2026, eine Anwesenheit (Arbeitsbeginn) erfasst?|person
+einsatzleiter|frage|wer ist grad in testdorf bue eingeteilt|Wer ist zurzeit (heute, Donnerstag, 24.12.2026) auf der Baustelle Testdorf BÜ eingeteilt?|baustelle
+chefin|frage|bis wann geht die baustelle in muster stadt noch|Bis zu welchem Datum läuft die Baustelle Musterstadt Gbf?|baustelle
+chefin|frage|äh die probe heim strecke wie viele stunden haben wir da schon drauf|Wie viele Stunden wurden auf der Baustelle Probeheim Strecke bisher insgesamt geleistet?|baustelle
+chefin|frage|welche baustellen fangen im januar neu an|Welche Baustellen beginnen im Januar 2027 (01.01. bis 31.01.2027)?|baustelle
+einsatzleiter|frage|wer isch der ansprechpartner vom kunden bei dem übungs tal tunnel|Wer ist beim Kunden der Ansprechpartner für die Baustelle Übungstal Tunnel?|baustelle
+chefin|frage|gab es in modellingen hbf in letzter zeit mängel oder einen unfall|Wurden für die Baustelle Modellingen Hbf in letzter Zeit Mängel oder Unfälle gemeldet?|baustelle
+chefin|frage|sag mir doch bitte wie ist die adresse von beispiel hausen also vom bahnhof da|Welche Adresse hat die Baustelle Beispielhausen Bf?|baustelle
+chefin|frage|wie viel umsatz haben wir im november gemacht|Wie hoch war der Umsatz im November 2026 (01.11. bis 30.11.2026)?|geld
+chefin|frage|was hat der kunde zwei noch offen bei uns|Welche Rechnungen von Kunde Zwei sind noch offen und wie hoch ist die Summe?|geld
+chefin|frage|also wily die infra go haben die die rechnung vom letzten monat eigentlich schon bezahlt oder muss ich da nochmal mahnen|Hat InfraGo die Rechnung aus dem November 2026 bezahlt, oder ist sie noch offen beziehungsweise überfällig? (Nur Frage, keine Mahnung.)|geld
+chefin|frage|was bleibt uns beim projekt übung eins am ende übrig also die marsche|Wie hoch ist die Marge (Umsatz minus Kosten) beim Projekt Übung Eins (P-9001)?|geld
+chefin|frage|was verdient der dario beispiel in der stunde|Welchen Stundenlohn hat Dario Beispiel?|geld
+chefin|frage|alors äh wie viel haben wir dieses jahr für die unterkünfte ausgegeben alles zusammen|Wie hoch sind die gesamten Kosten für Unterkünfte im Jahr 2026 (01.01. bis heute, 24.12.2026)?|geld
+chefin|frage|welche rechnungen sind mehr wie dreißig tage überfällig|Welche offenen Rechnungen sind am 24.12.2026 seit mehr als 30 Tagen überfällig?|geld
+einsatzleiter|frage|wann kommt der bus fünf aus der werkstatt|Wann ist Bus 5 (XX-UE 104) mit der Werkstatt fertig und wieder verfügbar?|fahrzeug
+chefin|frage|bei welchem auto läuft als nächstes der tüf ab|Bei welchem Fahrzeug läuft der TÜV als Nächstes ab und wann?|fahrzeug
+einsatzleiter|frage|wer fährt grad den kasten wagen zwei|Wer fährt zurzeit den Kastenwagen 2 (XX-UE 101)?|fahrzeug
+chefin|frage|wie viel hat der kombi 3 äh nein der kombi 4 im letzten monat getankt|Wie viel Kraftstoff wurde im November 2026 mit Kombi 4 (XX-UE 103) getankt? (Kombi 3 wurde korrigiert.)|fahrzeug
+chefin|frage|hat der wagen mit dem kennzeichen xx ue hundert sechs irgendwelche schäden|Sind für Kleinwagen 7 (Kennzeichen XX-UE 106) Schäden gemeldet?|fahrzeug
+chefin|frage|wie viel urlaub hat die elif übungs berg noch|Wie viele Urlaubstage hat Elif Übungsberg noch übrig?|gemischt
+chefin|frage|wer ist zur zeit krank und hat noch keinen gelben schein gebracht|Wer ist heute, Donnerstag, 24.12.2026, krankgemeldet, ohne dass eine ärztliche Bescheinigung vorliegt?|gemischt
+einsatzleiter|frage|sind in der pension probe noch betten frei|Wie viele Betten sind in der Unterkunft Pension Probe zurzeit frei?|gemischt
+chefin|frage|bei wem läuft demnächst die g fünfundzwanzig ab|Bei welchen Leuten läuft die Untersuchung G25 demnächst ab und wann?|gemischt
+chefin|frage|wie viele rotten warn geräte haben wir noch im lager|Wie viele Rottenwarngeräte sind noch im Lager vorhanden?|gemischt

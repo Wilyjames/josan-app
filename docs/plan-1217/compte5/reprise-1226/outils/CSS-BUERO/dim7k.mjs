@@ -1,0 +1,8 @@
+// dim7.mjs R dist karte out breite theme rolle… : « So denkt Wily mit » ouvert, image + texte + débordements + phrase du haut
+import fs from "node:fs";const [,,R,dist,karte,out,b,th,...rollen]=process.argv;process.chdir(R);process.env.TZ="Europe/Berlin";fs.mkdirSync(out,{recursive:true});
+const {bankStarten}=await import(R+"/scripts/planspiel-abnahme-1222/bank.mjs"),{weltFaelle}=await import(R+"/scripts/planspiel-abnahme-1222/welt-faelle.mjs");
+const bank=await bankStarten({karte,dist,bauen:false,welt:weltFaelle({})});
+for(const r of rollen){let s;try{s=await bank.sitzung({drole:r,breite:+b,planspiel:false,dunkel:th==="d"});const p=s.page;p.on("pageerror",e=>console.log("ERREUR",r,String(e).slice(0,200)));await p.setViewportSize({width:+b,height:+b<700?844:900});await s.geh("/lage");await p.waitForSelector('[data-anker="lage.denkt"]',{state:"attached",timeout:25000});await p.waitForTimeout(6500);if(th==="d")await p.evaluate(()=>{document.documentElement.dataset.theme="dark"});
+await p.addStyleTag({content:".fristglocke,.toast,.mitteilung-blase{visibility:hidden!important}"});
+const J=await p.evaluate(()=>{const l=window.__l,k=l.karten||l.eintraege,f=e=>[e.art,e.regel,e.was,e.wo,e.person,e.anzahl,(e.ids||[]).length,e.tag,e.meins].join("¦");return {e:l.eintraege.length,d:(l.danach||[]).length,k:k.length,b:l.bestand,z:(l.zeilen||[]).length,K:k.map(f),D:(l.danach||[]).slice(0,4).map(f),n:l.nichtGelesen}});console.log("##",r,JSON.stringify({...J,K:0,D:0}));J.K.slice(0,40).forEach(x=>console.log("   K",x));J.D.forEach(x=>console.log("   D",x));}catch(e){console.log("PAS",r,String(e).slice(0,160))}if(s)await s.zu()}
+await bank.zu();process.exit(0);

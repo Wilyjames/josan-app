@@ -1,0 +1,10 @@
+39× abgeschnitten hart · - · b. · « Heute » · 40px · zwilling@390/lnb zwilling-fristen@390/lnb zwilling-wirkung@390/lnb zwilling-machbarkeit@390/lnb zwilling-ziel@390/lnb
+8× abgeschnitten … · - · span. · « An fällige Aufgabe erinnert: Sa 26.12., 4 Aufgaben » · 91px · zwilling-wirkung@390/lnb zwilling-autopilot@390/lnb zwilling@390/qm zwilling-wirkung@390/qm zwilling-autopilot@390/qm
+6× klebt am Rahmen  · assistent.dauer.konto-neu · button.jw-knopf · « Freitag » · 1/95px · wily-heute@390/lnb wily-heute@1440/lnb wily-heute@390/qm wily-heute@1440/qm wily-heute@390/teamleiter
+6× Fokusrahmen abgeschnitten  · assistent.dauer.konto-neu · input. · « Uhrzeit » · 4px · wily-heute@390/lnb wily-heute@1440/lnb wily-heute@390/qm wily-heute@1440/qm wily-heute@390/teamleiter
+3× abgeschnitten hart · - · em. · « rechnet … » · 61px · zwilling-wirkung@390/lnb zwilling-erfahrung@390/qm zwilling-erfahrung@390/teamleiter
+2× übereinander  · - · b. ⨯ - · em. · « Wirkung ⨯ rechnet … » ·  · zwilling-wirkung@390/lnb zwilling-erfahrung@390/qm
+2× übereinander  · - · em. ⨯ - · b. · « rechnet … ⨯ Machbarkeit » ·  · zwilling-wirkung@390/lnb zwilling-erfahrung@390/qm
+1× abgeschnitten hart · ma-team.wily · span. · « für die Leistungsnachweise » · 17px · wily-gespraech@390/lnb
+1× übereinander  · - · b. ⨯ - · b. · « 2 ⨯ 3 » ·  · zwilling-wirkung@390/lnb
+1× übereinander  · - · span.wl.probe ⨯ - · b. · « als Nächstes ⨯ 1 » ·  · zwilling-autopilot@1440/lnb

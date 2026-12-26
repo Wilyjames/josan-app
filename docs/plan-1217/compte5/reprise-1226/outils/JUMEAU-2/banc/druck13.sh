@@ -1,0 +1,3 @@
+cd /home/user/josan-app; export BANK_TMP=/tmp/claude-0/s/419036702540/scratchpad/bank9
+for p in lohn unterkunft statistiker teamleiter fuhrpark lnb kraftstoff master; do timeout 2400 node scripts/zwilling-loest-1224/druecken.mjs /tmp/claude-0/s/419036702540/scratchpad/karte-prod.tsv $PWD/dist-karte /tmp/claude-0/s/419036702540/scratchpad/druck13 $p > /tmp/claude-0/s/419036702540/scratchpad/druck13-$p.log 2>&1; done
+for p in statistiker unterkunft; do timeout 2400 node scripts/zwilling-loest-1224/druecken.mjs /tmp/claude-0/s/419036702540/scratchpad/karte-prod.tsv $PWD/dist-karte /tmp/claude-0/s/419036702540/scratchpad/druck13 $p > /tmp/claude-0/s/419036702540/scratchpad/druck13b-$p.log 2>&1; done

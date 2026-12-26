@@ -1,0 +1,40 @@
+chefin|frage|Wer arbeitet morgen und auf welcher Baustelle?|Welche Mitarbeiter sind am Freitag, 25.12.2026 eingeteilt, und auf welchen Baustellen?|tag
+einsatzleiter|frage|wer is am mo noch frei|Welche Mitarbeiter sind am Montag, 28.12.2026 nicht eingeteilt und weder krank noch im Urlaub?|tag
+einsatzleiter|frage|Um wie viel Uhr geht es am Montag in Modellingen los?|Um wie viel Uhr beginnt die Schicht auf der Baustelle Modellingen Hbf am Montag, 28.12.2026?|tag
+chefin|frage|wieviel leute ham wir heut draussen ghabt|Wie viele Mitarbeiter haben am Donnerstag, 24.12.2026 gearbeitet?|tag
+einsatzleiter|frage|Welche Schichten sind nächste Woche noch nicht voll besetzt?|Bei welchen Schichten in der KW 53 (28.12.2026 bis 03.01.2027) fehlen noch Leute, und wie viele?|tag
+chefin|frage|wer hat nächste wo urlaub|Welche Mitarbeiter haben in der KW 53 (28.12.2026 bis 03.01.2027) Urlaub, und an welchen Tagen?|tag
+einsatzleiter|frage|Wer ist gerade in der Nachtschicht?|Welche Mitarbeiter arbeiten in der laufenden Nachtschicht von Donnerstag, 24.12.2026 auf Freitag, 25.12.2026, und auf welchen Baustellen?|tag
+chefin|frage|wer is heut krank gmeldet|Welche Mitarbeiter sind am Donnerstag, 24.12.2026 krankgemeldet?|tag
+einsatzleiter|frage|di wieviel mann brauch ich insgesammt|Wie viele Leute werden am Dienstag, 29.12.2026 über alle Schichten zusammen benötigt?|tag
+chefin|frage|Arbeitet an Silvester jemand von uns?|Welche Mitarbeiter sind am Donnerstag, 31.12.2026 (Silvester) eingeteilt, und auf welchen Baustellen?|tag
+chefin|frage|Wie viele Urlaubstage hat Cleo noch übrig?|Wie viele Resturlaubstage aus dem Jahr 2026 hat Cleo Musterfeld am Donnerstag, 24.12.2026 noch?|person
+einsatzleiter|frage|handynr vom joris|Welche Telefonnummer ist für Joris Fernbach hinterlegt?|person
+chefin|frage|wo wohnt sverre grad|In welcher Unterkunft wohnt Sverre Morgental am Donnerstag, 24.12.2026?|person
+einsatzleiter|frage|Wo ist Enno nächste Woche eingeteilt?|Auf welchen Baustellen und an welchen Tagen ist Enno Sandmark in der KW 53 (28.12.2026 bis 03.01.2027) eingeteilt?|person
+chefin|frage|linus stunden dez bis jetz|Wie viele Arbeitsstunden hat Linus Tannreich vom 01.12.2026 bis zum 24.12.2026 geleistet?|person
+chefin|frage|Bis wann ist Alba noch krankgeschrieben?|Bis zu welchem Datum ist Alba Testmann laut ihrer aktuellen Krankmeldung (Stand Donnerstag, 24.12.2026) krankgeschrieben?|person
+einsatzleiter|frage|bei wem läuft im jan was ab|Bei welchen Mitarbeitern läuft im Januar 2027 (01.01. bis 31.01.2027) eine Qualifikation, ein Ausweis oder ein anderer Nachweis ab?|person
+einsatzleiter|frage|Wer ist am Montag in Testdorf eingeteilt?|Welche Mitarbeiter sind am Montag, 28.12.2026 auf der Baustelle Testdorf BÜ eingeteilt?|baustelle
+chefin|frage|welche baustelln laufen grad|Welche Baustellen sind am Donnerstag, 24.12.2026 aktiv?|baustelle
+einsatzleiter|frage|probeheim adresse + treffpunkt?|Welche Adresse und welcher Treffpunkt sind für die Baustelle Probeheim Strecke hinterlegt?|baustelle
+chefin|frage|Bis wann geht die Baustelle in Musterstadt noch?|Welches Enddatum ist für die Baustelle Musterstadt Gbf geplant?|baustelle
+einsatzleiter|frage|wer is ansprechpartner in beispielhausen vom kunden|Wer ist der Ansprechpartner des Kunden für die Baustelle Beispielhausen Bf, und welche Telefonnummer hat er?|baustelle
+chefin|frage|Welche Baustellen fangen im Januar neu an?|Welche Baustellen beginnen im Januar 2027 (01.01. bis 31.01.2027), und an welchem Tag jeweils?|baustelle
+einsatzleiter|frage|offne mängel tunnel|Welche Mängel sind auf der Baustelle Übungstal Tunnel am Donnerstag, 24.12.2026 noch offen?|baustelle
+chefin|frage|Welche Rechnungen sind noch nicht bezahlt?|Welche Rechnungen sind am Donnerstag, 24.12.2026 noch offen, bei welchen Kunden, und wie hoch sind sie?|geld
+chefin|frage|wer is mit zahlen im rückstand|Welche Kunden haben am Donnerstag, 24.12.2026 überfällige Rechnungen, wie hoch sind diese, und seit wann sind sie fällig?|geld
+chefin|frage|Wie viel Umsatz haben wir im Dezember bisher gemacht?|Wie hoch ist der Umsatz vom 01.12.2026 bis zum 24.12.2026?|geld
+chefin|frage|fsg schuldet uns noch wieviel|Wie hoch ist die Summe der offenen Rechnungen des Kunden FSG am Donnerstag, 24.12.2026?|geld
+chefin|frage|was muss ich no in rechnung stelln vom nov|Welche im November 2026 (01.11. bis 30.11.2026) erbrachten Leistungen sind bis Donnerstag, 24.12.2026 noch nicht abgerechnet?|geld
+chefin|frage|Wie hoch waren die Löhne im November insgesamt?|Wie hoch war die Lohnsumme aller Mitarbeiter im November 2026 (01.11. bis 30.11.2026)?|geld
+chefin|frage|Hat InfraGo die letzte Rechnung schon bezahlt?|Ist die letzte an den Kunden InfraGo gestellte Rechnung am Donnerstag, 24.12.2026 bezahlt, und wenn ja, seit wann?|geld
+einsatzleiter|frage|wer hat grad bus 6|Welcher Mitarbeiter hat Bus 6 (XX-UE 105) am Donnerstag, 24.12.2026?|fahrzeug
+chefin|frage|Welche Autos sind zurzeit kaputt oder in der Werkstatt?|Welche Fahrzeuge sind am Donnerstag, 24.12.2026 defekt oder in der Werkstatt?|fahrzeug
+einsatzleiter|frage|welches auto is mo no frei|Welche Fahrzeuge sind am Montag, 28.12.2026 einsatzbereit und noch nicht eingeplant?|fahrzeug
+chefin|frage|Wann muss der Kleinwagen 7 zum TÜV?|Wann ist die nächste Hauptuntersuchung (TÜV) von Kleinwagen 7 (XX-UE 106) fällig?|fahrzeug
+chefin|frage|welche urlaubsanträge muss ich no genehmigen|Welche Urlaubsanträge sind am Donnerstag, 24.12.2026 noch nicht entschieden, von wem sind sie, und für welchen Zeitraum?|gemischt
+einsatzleiter|frage|Haben alle ihre Stunden von gestern eingetragen?|Bei welchen Mitarbeitern fehlen noch die Stunden für ihre Schicht am Mittwoch, 23.12.2026?|gemischt
+chefin|frage|Wie viele Betten sind im Haus Übungsblick noch frei?|Wie viele Betten sind in der Unterkunft Haus Übungsblick am Donnerstag, 24.12.2026 nicht belegt?|gemischt
+einsatzleiter|frage|was is bei mir no offen an aufgaben|Welche Aufgaben des fragenden Einsatzleiters sind am Donnerstag, 24.12.2026 noch nicht erledigt?|gemischt
+chefin|frage|Was muss ich morgen als Erstes erledigen?|Welche offenen Aufgaben der Geschäftsführerin sind am Freitag, 25.12.2026 fällig oder schon überfällig, und welche ist am dringendsten?|gemischt

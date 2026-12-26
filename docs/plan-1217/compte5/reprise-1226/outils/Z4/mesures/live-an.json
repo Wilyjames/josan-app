@@ -1,0 +1,341 @@
+{
+ "master": {
+  "live": {
+   "planung": 73,
+   "einsatzsteuerung": 2028,
+   "bestaetigung": 1995,
+   "durchfuehrung": 2002,
+   "lohn": 1988,
+   "zeitbefund": 2016,
+   "ln": 2001,
+   "notation": 1982,
+   "statistik": 1990,
+   "stammdaten": 2001,
+   "verwaltung": 1964,
+   "fuhrpark": 2033,
+   "kraftstoff": 2007,
+   "material": 1966,
+   "unterkunft": 2025,
+   "fahrgemeinschaft": 1996,
+   "projekte": 1975,
+   "antraege": 2019,
+   "koordination": 1977,
+   "chat": 2002,
+   "dateien": 1993,
+   "system": 2013,
+   "dispoteam": 1980
+  },
+  "glocke": 391,
+  "zuviel": [],
+  "recht": "alles",
+  "http": [],
+  "konsole": []
+ },
+ "chefin": {
+  "live": {
+   "planung": 254,
+   "einsatzsteuerung": 1986,
+   "bestaetigung": 2014,
+   "durchfuehrung": 1982,
+   "lohn": 1977,
+   "zeitbefund": 2002,
+   "ln": 2001,
+   "notation": 1989,
+   "statistik": 1973,
+   "stammdaten": 2002,
+   "verwaltung": 2022,
+   "fuhrpark": 1985,
+   "kraftstoff": 2000,
+   "material": 2006,
+   "unterkunft": 1987,
+   "fahrgemeinschaft": 1988,
+   "projekte": 2027,
+   "antraege": 1974,
+   "koordination": 1994,
+   "chat": 2022,
+   "dateien": 1978,
+   "system": 1982,
+   "dispoteam": 2014
+  },
+  "glocke": 364,
+  "zuviel": [],
+  "recht": "alles",
+  "http": [],
+  "konsole": []
+ },
+ "teamleiter": {
+  "live": {
+   "planung": 128,
+   "einsatzsteuerung": 1976,
+   "bestaetigung": 2034,
+   "durchfuehrung": 1999,
+   "lohn": 1994,
+   "zeitbefund": 1946,
+   "ln": 2019,
+   "notation": 1970,
+   "statistik": 2007,
+   "stammdaten": 1994,
+   "verwaltung": 1993,
+   "fuhrpark": 2045,
+   "kraftstoff": 1992,
+   "material": 1954,
+   "unterkunft": 2019,
+   "fahrgemeinschaft": 1972,
+   "projekte": 2050,
+   "antraege": 1956,
+   "koordination": 1978,
+   "chat": 1994,
+   "dateien": 1997,
+   "system": 2042,
+   "dispoteam": 1962
+  },
+  "glocke": 720,
+  "zuviel": [],
+  "recht": "alles",
+  "http": [
+   "403 POST /rest/v1/rpc/material_lohnabzug_liste {\"code\":\"42501\",\"message\":\"Kein Recht auf die Lohnabzüge des Materials\",\"details\":null,\"hint\":null}",
+   "403 POST /rest/v1/rpc/lohn_auszahlungen_lesen {\"code\":\"42501\",\"message\":\"Dafür fehlt das Recht\",\"details\":null,\"hint\":null}",
+   "403 POST /rest/v1/rpc/material_lohnabzug_liste {\"code\":\"42501\",\"message\":\"Kein Recht auf die Lohnabzüge des Materials\",\"details\":null,\"hint\":null}"
+  ],
+  "konsole": []
+ },
+ "einsatzleiter": {
+  "live": {
+   "planung": 125,
+   "einsatzsteuerung": 2072,
+   "bestaetigung": 1911,
+   "durchfuehrung": 2002,
+   "zeitbefund": 1371,
+   "notation": 1347,
+   "stammdaten": 1353,
+   "fuhrpark": 1359,
+   "material": 1362,
+   "unterkunft": 1987,
+   "fahrgemeinschaft": 1996,
+   "antraege": 1345,
+   "koordination": 2023,
+   "chat": 1967,
+   "dateien": 1992
+  },
+  "glocke": 424,
+  "zuviel": [],
+  "recht": 18,
+  "http": [
+   "403 POST /rest/v1/rpc/lohn_auszahlungen_lesen {\"code\":\"42501\",\"message\":\"Dafür fehlt das Recht\",\"details\":null,\"hint\":null}",
+   "403 POST /rest/v1/rpc/material_lohnabzug_liste {\"code\":\"42501\",\"message\":\"Kein Recht auf die Lohnabzüge des Materials\",\"details\":null,\"hint\":null}"
+  ],
+  "konsole": []
+ },
+ "statistiker": {
+  "live": {
+   "planung": 224,
+   "einsatzsteuerung": 1982,
+   "bestaetigung": 2011,
+   "statistik": 504,
+   "projekte": 126,
+   "koordination": 1389,
+   "chat": 1996,
+   "dateien": 2037
+  },
+  "glocke": 777,
+  "zuviel": [],
+  "recht": 11,
+  "http": [
+   "403 POST /rest/v1/rpc/lohn_auszahlungen_lesen {\"code\":\"42501\",\"message\":\"Dafür fehlt das Recht\",\"details\":null,\"hint\":null}",
+   "403 POST /rest/v1/rpc/material_lohnabzug_liste {\"code\":\"42501\",\"message\":\"Kein Recht auf die Lohnabzüge des Materials\",\"details\":null,\"hint\":null}"
+  ],
+  "konsole": []
+ },
+ "kraftstoff": {
+  "live": {
+   "planung": 268,
+   "einsatzsteuerung": 1965,
+   "bestaetigung": 1986,
+   "fuhrpark": 161,
+   "kraftstoff": 2101,
+   "koordination": 309,
+   "chat": 1973,
+   "dateien": 2000
+  },
+  "glocke": 503,
+  "zuviel": [],
+  "recht": 11,
+  "http": [
+   "403 POST /rest/v1/rpc/lohn_auszahlungen_lesen {\"code\":\"42501\",\"message\":\"Dafür fehlt das Recht\",\"details\":null,\"hint\":null}",
+   "403 POST /rest/v1/rpc/material_lohnabzug_liste {\"code\":\"42501\",\"message\":\"Kein Recht auf die Lohnabzüge des Materials\",\"details\":null,\"hint\":null}"
+  ],
+  "konsole": []
+ },
+ "fuhrpark": {
+  "live": {
+   "planung": 232,
+   "einsatzsteuerung": 1991,
+   "bestaetigung": 1951,
+   "fuhrpark": 192,
+   "fahrgemeinschaft": 189,
+   "koordination": 641,
+   "chat": 1994,
+   "dateien": 1949
+  },
+  "glocke": 438,
+  "zuviel": [],
+  "recht": 11,
+  "http": [
+   "403 POST /rest/v1/rpc/lohn_auszahlungen_lesen {\"code\":\"42501\",\"message\":\"Dafür fehlt das Recht\",\"details\":null,\"hint\":null}",
+   "403 POST /rest/v1/rpc/material_lohnabzug_liste {\"code\":\"42501\",\"message\":\"Kein Recht auf die Lohnabzüge des Materials\",\"details\":null,\"hint\":null}"
+  ],
+  "konsole": []
+ },
+ "verwaltung": {
+  "live": {
+   "planung": 339,
+   "einsatzsteuerung": 1940,
+   "bestaetigung": 2028,
+   "stammdaten": 260,
+   "verwaltung": 1996,
+   "fuhrpark": 1951,
+   "unterkunft": 821,
+   "antraege": 575,
+   "koordination": 2004,
+   "chat": 2039,
+   "dateien": 1973
+  },
+  "glocke": 527,
+  "zuviel": [],
+  "recht": 14,
+  "http": [
+   "403 POST /rest/v1/rpc/lohn_auszahlungen_lesen {\"code\":\"42501\",\"message\":\"Dafür fehlt das Recht\",\"details\":null,\"hint\":null}",
+   "403 POST /rest/v1/rpc/material_lohnabzug_liste {\"code\":\"42501\",\"message\":\"Kein Recht auf die Lohnabzüge des Materials\",\"details\":null,\"hint\":null}"
+  ],
+  "konsole": []
+ },
+ "lohn": {
+  "live": {
+   "planung": 142,
+   "einsatzsteuerung": 1967,
+   "bestaetigung": 2012,
+   "durchfuehrung": 1986,
+   "lohn": 2026,
+   "zeitbefund": 1964,
+   "verwaltung": 339,
+   "kraftstoff": 1349,
+   "antraege": 133,
+   "koordination": 1984,
+   "chat": 2003,
+   "dateien": 2011
+  },
+  "glocke": 470,
+  "zuviel": [],
+  "recht": 15,
+  "http": [],
+  "konsole": []
+ },
+ "material": {
+  "live": {
+   "planung": 213,
+   "einsatzsteuerung": 1960,
+   "bestaetigung": 2050,
+   "material": 125,
+   "koordination": 217,
+   "chat": 2002,
+   "dateien": 1945
+  },
+  "glocke": 775,
+  "zuviel": [],
+  "recht": 10,
+  "http": [
+   "403 POST /rest/v1/rpc/lohn_auszahlungen_lesen {\"code\":\"42501\",\"message\":\"Dafür fehlt das Recht\",\"details\":null,\"hint\":null}"
+  ],
+  "konsole": []
+ },
+ "lnb": {
+  "live": {
+   "planung": 126,
+   "einsatzsteuerung": 2151,
+   "bestaetigung": 1819,
+   "zeitbefund": 752,
+   "ln": 1946,
+   "projekte": 459,
+   "koordination": 1348,
+   "chat": 1984,
+   "dateien": 2006
+  },
+  "glocke": 383,
+  "zuviel": [],
+  "recht": 12,
+  "http": [
+   "403 POST /rest/v1/rpc/lohn_auszahlungen_lesen {\"code\":\"42501\",\"message\":\"Dafür fehlt das Recht\",\"details\":null,\"hint\":null}",
+   "403 POST /rest/v1/rpc/material_lohnabzug_liste {\"code\":\"42501\",\"message\":\"Kein Recht auf die Lohnabzüge des Materials\",\"details\":null,\"hint\":null}"
+  ],
+  "konsole": []
+ },
+ "projektmanager": {
+  "live": {
+   "planung": 470,
+   "einsatzsteuerung": 1945,
+   "bestaetigung": 2017,
+   "statistik": 203,
+   "projekte": 258,
+   "koordination": 1398,
+   "chat": 1945,
+   "dateien": 1983
+  },
+  "glocke": 660,
+  "zuviel": [],
+  "recht": 11,
+  "http": [
+   "403 POST /rest/v1/rpc/lohn_auszahlungen_lesen {\"code\":\"42501\",\"message\":\"Dafür fehlt das Recht\",\"details\":null,\"hint\":null}",
+   "403 POST /rest/v1/rpc/material_lohnabzug_liste {\"code\":\"42501\",\"message\":\"Kein Recht auf die Lohnabzüge des Materials\",\"details\":null,\"hint\":null}"
+  ],
+  "konsole": []
+ },
+ "unterkunft": {
+  "live": {
+   "planung": 426,
+   "einsatzsteuerung": 1991,
+   "bestaetigung": 1991,
+   "unterkunft": 305,
+   "fahrgemeinschaft": 1975,
+   "antraege": 1400,
+   "koordination": 1977,
+   "chat": 1990,
+   "dateien": 1913
+  },
+  "glocke": 627,
+  "zuviel": [],
+  "recht": 12,
+  "http": [
+   "403 POST /rest/v1/rpc/lohn_auszahlungen_lesen {\"code\":\"42501\",\"message\":\"Dafür fehlt das Recht\",\"details\":null,\"hint\":null}",
+   "403 POST /rest/v1/rpc/material_lohnabzug_liste {\"code\":\"42501\",\"message\":\"Kein Recht auf die Lohnabzüge des Materials\",\"details\":null,\"hint\":null}"
+  ],
+  "konsole": []
+ },
+ "fahrgemeinschaft": {
+  "live": {
+   "planung": 363,
+   "einsatzsteuerung": 1927,
+   "bestaetigung": 1994,
+   "fuhrpark": 67,
+   "unterkunft": 755,
+   "fahrgemeinschaft": 2003,
+   "antraege": 1196,
+   "koordination": 1987,
+   "chat": 2030,
+   "dateien": 2005
+  },
+  "glocke": 614,
+  "zuviel": [],
+  "recht": 13,
+  "http": [
+   "403 POST /rest/v1/rpc/lohn_auszahlungen_lesen {\"code\":\"42501\",\"message\":\"Dafür fehlt das Recht\",\"details\":null,\"hint\":null}",
+   "403 POST /rest/v1/rpc/material_lohnabzug_liste {\"code\":\"42501\",\"message\":\"Kein Recht auf die Lohnabzüge des Materials\",\"details\":null,\"hint\":null}"
+  ],
+  "konsole": []
+ },
+ "qm": {
+  "live": {},
+  "glocke": null,
+  "zuviel": [],
+  "fehler": "locator.count: Target page, context or browser has been closed"
+ }
+}
