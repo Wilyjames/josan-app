@@ -109,6 +109,7 @@ export const JOB_NAMEN = Object.freeze({
   "glocken-rest-geregelt": "Glocken: Meldungen zu erledigten Sachen zurücknehmen",                   // glocken_rest_geregelt_1224
   "zwilling-vertretung": "Vertretung: Meldungen weitergeben und zurückgeben",                        // zwilling_vertretung_ticken
   "zwilling-vertretung-rechte-1223": "Vertretung: Rechte für den Tag geben",                         // zwilling_vertretung_rechte_erteilen
+  "dateien-nacht": "Dateien: ältere Dateien nachts in den Dateispeicher legen",                      // kv_dateien_nacht
 });
 
 /** Le libellé d'un job ; inconnu → « eine Hintergrundaufgabe » (jamais l'id). */
