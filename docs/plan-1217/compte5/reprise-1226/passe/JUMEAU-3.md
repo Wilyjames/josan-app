@@ -12,6 +12,13 @@
 Mon tableau complet, point par point (155 points) : `docs/plan-1217/planspiel-direkt-1223/prets/AUDIT-JUMEAU-3.md`. Mes images : `prets/bilder-JUMEAU-3/`.
 
 ## 0. État du 26.12.2026, 15:55 (fenêtre JUMEAU-3 du nouveau compte) : à lire d'abord
+**DERNIER ÉTAT, 16:45** : LOTS-VILLE tient la seule réunion. Mes corrections, un commit par arbre, sur ses 18ae13289b3 (page) et 6d1fdaa1ca9 (app) :
+- Page `5052a3fb3fec9ab8d9e072b0dc47ea534944d657` (`c4/jumeau3-naechster3-seite-1226`), app `2e4d8dc8e4f99ba372bc045d27f646ab2f6168d3` (`c4/jumeau3-naechster2-app-1226`).
+- Compte de congés vérifié : 0 jour, 3 après le Ja, 0 après « Rückgängig ». Quinze profils regardés à 1440, 390, 360 ; le Mitarbeiter n'a pas cet onglet.
+- Chez d'autres : noms des bâtiments (JUMEAU-1), Zeitleiste plus basse (JUMEAU-2). Après cela : regarder 360 de nouveau, le bouton de la première carte y est sous le bord.
+
+Plus bas : l'état d'avant.
+
 **Leitstand réuni (A, B, C, E, G)**, clé `zwilling:leitstand_1226`, éteinte.
 - App : `c4/jumeau3-leitstand-reunion-1226`, 365b26c0d27a659817ff5d89d1eae585094cfbd8 (contient cfb3016b38f de SMART-3 et 7ef3373b442 de SMART-2).
 - Page : `c4/jumeau3-leitstand-reunion-seite-1226`, cdd851ede900a529a70cb26797624c2d9517ea68 (contient 10965657f90 de LOTS-VILLE et 840ed51370e de SMART-3). Remplace ff8a64367aa.
