@@ -1,5 +1,6 @@
 // WILY · WAS SONST IN DER FALSCHEN KARTE LANDET (Z1, 25.12.2026 ; Prüfung von Z0, Durchgang 1 und 2) : Fuhrpark, Kraftstoff, Material. Vor den anderen Lesern, jede Regel eng. Fehlt eine Angabe, fragt Wily. PUR.
 import { euroGesagt } from "../../../lib/format.js";
+import { gestern } from "./fuhrWort1225.js";
 const fehlt = (kopf, frage, weiter) => ({ kopf, frage, weiter, fest: true });
 const zahl = (s) => String(s || "").replace(/\.(?=\d{1,2}$)/u, ",");
 const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
@@ -26,7 +27,17 @@ export const FUHR_ZUERST = [
   // Führerschein : alle Fahrer
   (d) => (!d.p && /alle[nr]?\s+(?:unsere[nr]?\s+)?fahrer/u.test(d.t) && /führerschein/u.test(d.t) && /zeig|kontroll|vorleg|vorzeig|mitbring/u.test(d.t) && /(?:^|\s)(?:erinner|schreib|sag|schick|fordere?|bitte)/u.test(d.t) ? `Schreib allen Fahrern: Bitte zeigt euren Führerschein noch einmal vor${/halbjahr/u.test(d.t) ? ", die Halbjahreskontrolle steht an" : ""}.` : null),
 ];
+/** Zwei oder mehr Tankungen in einem Satz : jede mit ihrem Fahrzeug, ihren Litern und ihrem Tag (« Kombi 3 40 Liter und Bus 5 30 Liter », « gestern 40 Liter und heute 30 »). */
+export function ZWEI_TANK(d) {
+  const L = [...d.t.matchAll(/(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:l|liter)(?!\p{L})/gu)]; if (L.length < 2 || L.length > 4 || !d.autos.length || d.personen.length > 1 || !/tank|diesel(?!be)|benzin|sprit|super(?!\p{L})/u.test(d.t) || /beleg|quittung|bon(?!\p{L})|falsch|statt|sondern|nicht|kein|frei|lehn|verbrauch|kanister|plan(?!\p{L})|auf\s+(?:100|hundert)/u.test(d.t)) return null;
+  const cut = [0]; for (let i = 1; i < L.length; i += 1) { const von = L[i - 1].index + L[i - 1][0].length, z = d.t.slice(von, L[i].index), m = [...z.matchAll(/\s(?:und|dann)\s|[,;]/gu)].at(-1); if (!m) return null; cut.push(von + m.index); }
+  const teile = L.map((l, i) => d.t.slice(cut[i], cut[i + 1])), autos = teile.map((x) => (x.match(/§/gu) || []).length); let a = 0; if (d.autos.length > 1 && (autos.some((n) => n !== 1) || d.autos.length !== L.length)) return null;
+  const chips = L.map((l, i) => { const auto = d.autos.length > 1 ? d.autos[a++].wort : d.autos[0].wort, x = teile[i], tag = /(?:^|\s)vorgestern(?!\p{L})/u.test(x) ? "vorgestern" : /(?:^|\s)gestern(?!\p{L})/u.test(x) ? "gestern" : /(?:^|\s)(?:heute|eben|gerade)(?!\p{L})/u.test(x) ? "heute" : "", am = !tag && d.tage.length === L.length ? `am ${d.tage[i].de}` : tag === "vorgestern" ? `am ${gestern(new Date(Date.parse(`${d.heute}T12:00:00Z`) - 864e5).toISOString().slice(0, 10))}` : tag === "gestern" ? `am ${gestern(d.heute)}` : tag;
+    const e = /(\d{1,3}(?:,\d{1,2})?)\s*(?:euro|€)/u.exec(x) || /(?:für|zu)\s+(\d{1,3})\s+(\d{2})(?!\d|\s*l)/u.exec(x), w = [d.p, `${zahl(l[1])} Liter`, e && euroGesagt(e[2] ? `${e[1]},${e[2]}` : e[1]), auto, am].filter(Boolean).join(", "); return { text: w, frage: `Neuer Tankbeleg: ${w}`, wann: tag || am }; }), wann = chips.every((c) => c.wann) ? `, ${chips.map((c) => c.wann).join(" und ")}` : ""; chips.forEach((c) => { delete c.wann; });
+  return { kopf: `Das sind ${L.length === 2 ? "zwei" : L.length === 3 ? "drei" : "vier"} Tankungen`, frage: `${[...new Set(d.autos.map((x) => x.wort))].join(" und ")}${wann}: eine nach der anderen. Womit fange ich an?`, fest: true, chips };
+}
 export const KRAFT_ZUERST = [
+  ZWEI_TANK,
   // « Belege freigeben und den vom Dario ablehnen » : zwei Aufträge ; erst der eine, der nicht frei wird
   (d) => (d.p && d.personen.length === 1 && /(?:belege|quittungen|bons)\s+(?:alle\s+)?(?:freigeb\p{L}*|genehmig\p{L}*)|(?:^|\s)(?:gib|genehmig\p{L}*)\s+(?:alle\s+|die\s+)*(?:belege|quittungen|bons)(?!\p{L})/u.test(d.t) && /(?:und|aber|nur|außer)\s.*(?:ablehn|lehn\p{L}*\s(?:.*\s)?ab(?!\p{L}))/u.test(d.t) ? `Lehn den Beleg von ${d.p} ab. Dann gib alle unauffälligen Belege frei` : null),
   // die Literzahl auf dem Beleg stimmt nicht : die App ändert sie nicht, der Weg geht über Ablehnen und neu Einreichen

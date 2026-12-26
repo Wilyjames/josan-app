@@ -34,6 +34,11 @@ const GELESEN_COCKPIT = Object.freeze([
   Object.freeze(["unklar ? leereZeile(\"🚧\", T.probleme_titel, \"–\", unklar === \"laedt\" ? \"Wird geladen …\" : \"Nicht alles gelesen — ob etwas hängt, ist gerade unbekannt.\", \"probleme\") : ", ""]),
 ]);
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
+  // 26.12 (84569de6d41) : ohne lesbare Zeit steht keine Zeit, nie « Invalid Date »
+  "src/modules/chat/components/DispoChatFaeden.jsx": Object.freeze([
+    Object.freeze([" import { zeitOderLeer } from \"../../../lib/zeitOderLeer.js\";", ""]),
+    Object.freeze(["return zeitOderLeer(ts, (d) => d.toLocaleTimeString(activeLocale(), { hour: \"2-digit\", minute: \"2-digit\" }));", "return new Date(ts).toLocaleTimeString(activeLocale(), { hour: \"2-digit\", minute: \"2-digit\" });"]),
+  ]),
   // 24.12, Punkt 11 : « Heute nichts für dich » widersprach « Bei dir : 25 Zeilen » ; der Satz sagt jetzt, dass nur keine FUNKTION da ist
   "src/modules/tagesbericht/components/MeinZwilling.jsx": Object.freeze([
     Object.freeze(["hältst oder vertrittst, stehen hier ihre Schritte. Deine übrigen Aufgaben zeigt die Lage unter „Bei dir“.\";", "hältst oder vertrittst, erscheint hier, was bei dir liegt.\";"]),
@@ -919,6 +924,9 @@ export const NEXT_APP = Object.freeze([
 export const SPERRE_1223 = Object.freeze({
   // A6 lot 15 (23.12) : l'onglet ouvert reste visible
   "src/modules/unterkunft/components/UnterkunftBereich.jsx": Object.freeze([
+    Object.freeze(['import "../rundeUk1226.css"; ', ""]),   // 26.12 (CSS-BUERO) : ruhige Flächen, nur Stil
+    Object.freeze(['import { zielWunsch } from "../../../lib/navigation/zielWunsch1226.js"; import { useMemo', "import { useMemo"]),   // 26.12 (A1) : « Zur Quelle » ouvre le bon onglet ; sans vœu, l'onglet d'hier
+    Object.freeze(['useState(() => (zielWunsch("unterkunft") || {}).reiter || "entscheidung")', 'useState("entscheidung")']),
     // 25.12 (Ordre du Chef) : die gewählte Woche ändert jeden Reiter mit Datum ; bewiesen von gemeinsam/__tests__/woche-oben-module-1225
     Object.freeze(["import { kopfWocheVon } from \"../../kraftstoff/kopfWoche1225.js\"; ", ""]),
     Object.freeze(["const MIT_WOCHE = new Set([\"entscheidung\", \"zuordnungen\", \"vertraege\"]); ", ""]),
