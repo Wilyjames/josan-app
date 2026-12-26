@@ -25,7 +25,7 @@ const aus = (was, wo) => ({ gemessen: true, leer: true, kopf: `${was} ist in die
 
 /** Was Josan per Satz noch nicht selbst tut : der ehrliche Satz und die Tür dorthin. */
 const WO = {
-  dossieranlegen: ["Ein Dossier lege ich per Satz noch nicht an.", "Es entsteht in deiner Lage: Öffne dort die Sache und wähle „Dossier“.",LAGE, "Lage"],
+  dossieranlegen: ["Ein Dossier gehört zu einer Meldung in deiner Lage.", "Sag zum Beispiel: „Leg ein Dossier an zu Nummer 1“. Oder öffne die Lage, dort die Sache, und wähle „Dossier“.",LAGE, "Lage"],
   wortmerken: ["Ein Wort ins Wörterbuch nehme ich per Satz noch nicht auf.", "Das Wörterbuch pflegt die Administration, unten auf diesem Bildschirm.",WB, "Wörterbuch"],
   vergessen: ["Den Verlauf lösche ich per Satz nicht.", "Unter „Verlauf“ auf diesem Bildschirm steht „Verlauf leeren“.", null, ""],
   fragemerken: ["Eine Frage merke ich mir per Satz noch nicht.", "Tippe im Verlauf auf den Stern neben der Frage: Dann steht sie bei deinen Favoriten.", null, ""],

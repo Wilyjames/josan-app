@@ -31,9 +31,18 @@ const auswahl = (l, bsp) => `${l.slice(0, 5).map((e, i) => `${i + 1}. ${zeile(e)
 const DOSSIER = /^(?:bitte\s+)?(?:(?:leg|erstell|eröffne|öffne|mach|zeig)\S*\s+(?:mir\s+)?(?:(?:ein|das|den)\s+)?dossier\b(?:\s+an\b)?\s*(?:(?:für|zu|zum|zur|über|von)\s+)?(.*?)(?:\s+an)?|mach\S*\s+(?:daraus|aus\s+(.+?))\s+ein\s+dossier)[.!]*$/iu;
 /** Un Dossier naît d'un fait de la file ; un cas calculé (« fall »), une tâche ou un Ablauf ouvert n'en ont pas (kern/liste.js). */
 const mitDossier = (e) => e.art !== "fall" && e.regel !== "aufgabe" && e.regel !== "ablauf";
+/** Z1 26.12 : la même demande, dite librement (« Neues Dossier für Übungstal », « Mach eine neue Akte für die Baustelle auf »). Une question reste une question ; « Akte » seule est celle d'une personne. */
+const D_NICHT = /^(?:wie|wo|was|wer|wann|warum|wieso|welche\S*|gibt|ist|sind|hat|haben|kann\s+ich|darf|soll|muss)\b|\b(?:ln|lnw|projekt\p{L}*|sipla|personal|fahrzeug)[-\s]?(?:dossier|akte)\b|\b(?:ins|im|in\s+(?:das|dem|die|der)|aus\s+(?:dem|der)|vom)\s+(?:dossier|akte|mappe)\b|\b(?:nicht|kein\p{L}*|lösung|bestätig\p{L}*|verschieb\p{L}*|vertag\p{L}*|weiter|schließ\p{L}*|lösch\p{L}*|häng\p{L}*|lad|lade|gib|schick\p{L}*)\b/iu;
+const D_WORT = /\bdossier\b/iu, D_AKTE = /\b(?:akte|mappe)\b/iu, D_AKTE_SACHE = /\b(?:baustelle|sache|vorgang|fall|auftrag|meldung)\b/iu, D_TUN = /\b(?:leg\p{L}*|anleg\p{L}*|anzulegen|eröffn\p{L}*|öffne|aufmach\p{L}*|mach\p{L}*|erstell\p{L}*|starte?|bau|neu\p{L}*|brauch\p{L}*)\b/iu;
+const D_WEG = /^(?:bitte|mal|mir|uns|doch|kannst|könntest|würdest|du|ich|brauche?|will|möchte|neu|neue|neues|neuen|ein|eine|einen|dossier|akte|mappe|an|auf|auch|gleich|jetzt|dafür|davon|daraus|draus|dazu|wir|müssen|muss|das|die|der|den|eigenes?|eigene|festhalten|baustelle|meldung|vorgang|auftrag|wily|leg\p{L}*|anleg\p{L}*|anzulegen|eröffn\p{L}*|öffne\p{L}*|aufmach\p{L}*|mach\p{L}*|erstell\p{L}*|starte?\p{L}*|bau)$/iu;
+export function dossierFrei(q) {
+  const t = txt(q).replace(/^(?:kannst|könntest|würdest|könnten|würden)\s+(?:du|sie)\s+(.+?)\??$/iu, "$1"); if (/\?$/u.test(t) || D_NICHT.test(t) || !D_TUN.test(t)) return null;
+  if (!D_WORT.test(t) && !(D_AKTE.test(t) && D_AKTE_SACHE.test(t))) return null;
+  return t.split(/[\s,.!:;]+/u).filter((w) => w && !D_WEG.test(w)).join(" ");
+}
 /** `null` : une autre phrase. `{ oeffne }` : le Dossier de la chose. `{ frage }` : laquelle ? */
 export function dossierKurz(q, kontext, o = {}) {
-  const m = DOSSIER.exec(txt(q)); if (!m || !kontext || !kontext.drole || kontext.drole === "mitarbeiter") return null;
+  const t = DOSSIER.exec(txt(q)), frei = t ? null : dossierFrei(q), m = t || (frei === null ? null : [q, frei]); if (!m || !kontext || !kontext.drole || kontext.drole === "mitarbeiter") return null;
   const alle = lageJetzt(kontext.drole, o), l = alle && alle.filter(mitDossier); if (!l) return { frage: "Die Lage ist gerade nicht gelesen. Öffne sie einmal, dann lege ich das Dossier an." };
   if (!l.length) return { frage: "In deiner Lage steht gerade nichts, was ein Dossier haben kann. Ein Dossier gehört zu einer Meldung aus der Lage." };
   const bsp = (w) => `Leg ein Dossier an zu ${w ? `${w}, ` : ""}Nummer 1`, r = lageWahl(m[1] || m[2] || "", l);
