@@ -1,7 +1,7 @@
 import { clean, slug } from "./format.js";
 import { sGet, sGetViele, sSet, istKollision, istVerweigert } from "./storage.js";
 import { verlaufAkteur } from "./verlauf.js";
-import { istProfil } from "./roles.js"; import { netzGesperrt } from "./demoWeltNetz.js"; import { adressenServerAn, kartenFrage } from "./adressenServer1224.js"; import { karteHolen, karteRuht } from "./kartenRuhe1224.js";   // AUDIT 09.11 ⑤ : le harnais DEV ne joint ni nominatim, ni photon, ni OSRM
+import { istProfil } from "./roles.js"; import { netzGesperrt } from "./demoWeltNetz.js"; import { adressenServerAn, kartenFrage } from "./adressenServer1224.js"; import { karteHolen, karteRuht } from "./kartenRuhe1224.js"; import { einmalFragen, schonBeantwortet, alsUnbekanntBekannt, unbekanntMerken, nominatimUrl, zusammen } from "./adresseEinmal1225.js";   // AUDIT 09.11 ⑤ : le harnais DEV ne joint ni nominatim, ni photon, ni OSRM
 
 // 24.09.2026 — L'ÉCRITURE D'UN CACHE NE LÈVE JAMAIS SUR LA PAGE. Mesuré sur
 // le staging (Diagnose › Fehler-Journal) : « Kollision: geo:04fe93c3… »,
@@ -47,7 +47,7 @@ function cacheJetzt(key, wert) { if (GEO_VERSUCHT.has(key) || geparkt()) return;
 
 // ---------- Geo: Distanz Startpunkt → Baustelle (OpenStreetMap) ----------
 export const GEO={};let GEO_LAST=0;
-export async function geoPause(){if(adressenServerAn()||karteRuht("nominatim"))return;const w=Math.max(0,GEO_LAST+1100-Date.now());
+export async function geoPause(frage=null){if((frage&&schonBeantwortet(frage))||adressenServerAn()||karteRuht("nominatim"))return;const w=Math.min(1100,Math.max(0,GEO_LAST+1100-Date.now()));
   if(w)await new Promise(r=>setTimeout(r,w));GEO_LAST=Date.now();}
 // Adresse « ferroviaire » vague → ne garde que le lieu (ville) pour un géocodage de repli
 export function simplifyAddr(s){return clean(s)
@@ -180,7 +180,8 @@ function geoOffline(){
   return n&&typeof n.onLine==="boolean"?n.onLine===false:false;}
 
 /** Une interrogation : le point trouve, ou le motif pour lequel il manque. */
-async function geoFrage(url,lesen){
+const geoFrage=(url,lesen,art="p:")=>einmalFragen(art+url,()=>geoFragen(url,lesen));   // 25.12.2026 : la même question, une seule demande ; `art` : point (p:) ou adresse (a:), l'URL de Photon est la même
+async function geoFragen(url,lesen){
   if(geoOffline()||netzGesperrt())return{punkt:null,grund:"offline"};
   let r;
   try{r=await(adressenServerAn()?kartenFrage(url):karteHolen(url));}catch{return{punkt:null,grund:"netz"};}
@@ -195,10 +196,13 @@ async function geoFrage(url,lesen){
 export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grund:"leer"};
   const key=await cacheSchluessel("geo:",slug(q));
   if(GEO[key]!==undefined)return{punkt:GEO[key],grund:null,beantwortet:true};
+  return zusammen(key,()=>geocodeHolen(q,key));}   // 25.12.2026 : deux écrans, la même adresse : une recherche
+async function geocodeHolen(q,key){
   const st=await sGet(key,undefined);
   if(st!==undefined&&st!==null){GEO[key]=st;return{punkt:st,grund:null,beantwortet:true};}
+  if(alsUnbekanntBekannt(key)){GEO[key]=null;return{punkt:null,grund:null,beantwortet:true};}
   let p,grund=null,beantwortet=false; // AUDIT 10-H1 (delta C) : une source a-t-elle REPONDU (même « rien », même « pas DE ») ? `grund` ne le dit pas
-  await geoPause();
+  await geoPause("p:"+nominatimUrl(q));
   { const a=await geoFrage("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(q),
       (j)=>(j&&j[0]?{lat:+j[0].lat,lon:+j[0].lon}:null));
     p=a.punkt;if(a.grund)grund=a.grund;else beantwortet=true;}
@@ -233,7 +237,7 @@ export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grun
         return p;});
     p=b.punkt;if(b.grund)grund=b.grund;else beantwortet=true;}
   if(!p){const simp=simplifyAddr(q);
-    if(simp&&simp.toLowerCase()!==q.toLowerCase()){await geoPause();
+    if(simp&&simp.toLowerCase()!==q.toLowerCase()){await geoPause("p:"+nominatimUrl(simp));
       const c=await geoFrage("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(simp),
         (j)=>(j&&j[0]?{lat:+j[0].lat,lon:+j[0].lon}:null));
       p=c.punkt;if(c.grund)grund=c.grund;else beantwortet=true;}}
@@ -256,7 +260,7 @@ export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grun
   // (Question du lot L02 : « as-tu ajoute un oubli d etat parce qu un voisin
   // le faisait ? verifie que rien n a ECRIT cet etat juste avant ». Ici
   // c etait la ligne precedente, et c etait moi.)
-  if(!grund){GEO[key]=p;if(p)cacheSchreiben(key,p);}
+  if(!grund){GEO[key]=p;if(p)cacheSchreiben(key,p);else unbekanntMerken(key);}
   return{punkt:p,grund,beantwortet};}
 
 /** Le geocodage, contrat inchange : le point, ou `null`. */
@@ -349,17 +353,20 @@ export async function adresseAusText(text){
   const key=await cacheSchluessel("geoadr:",slug(q));
   if(ADRESSE_CACHE[key]!==undefined){const a=ADRESSE_CACHE[key];
     return{adresse:a,punkt:a?a.punkt:null,quelle:a?ADRESSE_QUELLE.CACHE:null,grund:null};}
+  return zusammen(key,()=>adresseHolen(q,key));}
+async function adresseHolen(q,key){
   const st=await sGet(key,undefined);
   if(st!==undefined&&st!==null&&typeof st==="object"&&st.anzeige){ADRESSE_CACHE[key]=st;
     return{adresse:st,punkt:st.punkt||null,quelle:ADRESSE_QUELLE.CACHE,grund:null};}
-  let adresse=null,quelle=null,grund=null;
-  await geoPause();
-  { const a=await geoFrage("https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=1&countrycodes=de&q="+encodeURIComponent(q),adresseAusNominatim);
+  if(alsUnbekanntBekannt(key)){ADRESSE_CACHE[key]=null;return{adresse:null,punkt:null,quelle:null,grund:null};}
+  let adresse=null,quelle=null,grund=null; const nomi="https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=1&countrycodes=de&q="+encodeURIComponent(q);
+  await geoPause("a:"+nomi);
+  { const a=await geoFrage(nomi,adresseAusNominatim,"a:");
     if(a.punkt){adresse=a.punkt;quelle=ADRESSE_QUELLE.NOMINATIM;}if(a.grund)grund=a.grund;}
-  if(!adresse){const b=await geoFrage("https://photon.komoot.io/api/?limit=1&lang=de&q="+encodeURIComponent(q),adresseAusPhoton);
+  if(!adresse){const b=await geoFrage("https://photon.komoot.io/api/?limit=1&lang=de&q="+encodeURIComponent(q),adresseAusPhoton,"a:");
     if(b.punkt){adresse=b.punkt;quelle=ADRESSE_QUELLE.PHOTON;}if(b.grund)grund=b.grund;}
   if(adresse)grund=null;
-  if(!grund){ADRESSE_CACHE[key]=adresse;if(adresse)cacheSchreiben(key,adresse);}
+  if(!grund){ADRESSE_CACHE[key]=adresse;if(adresse)cacheSchreiben(key,adresse);else unbekanntMerken(key);}
   return{adresse,punkt:adresse?adresse.punkt:null,quelle,grund};}
 // r363.8 · 01.11. (Inhaber, Zusatz ~02:10 Paris : « Le trèffpunkt peut être un
 // lien map ou un point cardinal … trouver … l'adresse correspondante ») — DIE
@@ -376,11 +383,11 @@ export async function adresseAusPunkt(p){
   if(st!==undefined&&st!==null&&typeof st==="object"&&st.anzeige){ADRESSE_CACHE[key]=st;
     return{adresse:st,punkt:st.punkt||null,quelle:ADRESSE_QUELLE.CACHE,grund:null};}
   let adresse=null,quelle=null,grund=null;
-  await geoPause();
-  { const a=await geoFrage(`https://nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&zoom=18&lat=${lat}&lon=${lon}`,
-      (j)=>adresseAusNominatim(j&&!Array.isArray(j)?[j]:j));
+  const nomi=`https://nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&zoom=18&lat=${lat}&lon=${lon}`; await geoPause("a:"+nomi);
+  { const a=await geoFrage(nomi,
+      (j)=>adresseAusNominatim(j&&!Array.isArray(j)?[j]:j),"a:");
     if(a.punkt){adresse=a.punkt;quelle=ADRESSE_QUELLE.NOMINATIM;}if(a.grund)grund=a.grund;}
-  if(!adresse){const b=await geoFrage(`https://photon.komoot.io/reverse?lang=de&lat=${lat}&lon=${lon}`,adresseAusPhoton);
+  if(!adresse){const b=await geoFrage(`https://photon.komoot.io/reverse?lang=de&lat=${lat}&lon=${lon}`,adresseAusPhoton,"a:");
     if(b.punkt){adresse=b.punkt;quelle=ADRESSE_QUELLE.PHOTON;}if(b.grund)grund=b.grund;}
   if(adresse)grund=null;
   if(!grund){ADRESSE_CACHE[key]=adresse;if(adresse)cacheSchreiben(key,adresse);}
@@ -398,8 +405,8 @@ export async function routeKm(a,b){
   const st=await sGet(key,undefined);
   if(st!==undefined&&st!==null){GEO[key]=st;return st;}
   if(netzGesperrt())return Math.round(hav(a,b)*1.3*10)/10; let km=null;
-  try{const w=`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`,r=await(adressenServerAn()?kartenFrage(w):karteHolen(w));
-    const j=await r.json();if(j.routes&&j.routes[0])km=Math.round(j.routes[0].distance/100)/10;}catch{}
+  try{const w=`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`,r=await geoFrage(w,(j)=>(j.routes&&j.routes[0]?{km:Math.round(j.routes[0].distance/100)/10}:null),"r:");
+    if(r.punkt)km=r.punkt.km;}catch{}
   if(km==null||!Number.isFinite(km))return Math.round(hav(a,b)*1.3*10)/10;   // l-f12 (11.11) : l'ESTIMATION se rend mais ne se garde pas (ni mémoire, ni magasin) — « un refus ne se met pas en cache » (S128-6) : la source, revenue, est de nouveau interrogée
   GEO[key]=km;cacheSchreiben(key,km);
   return km;}

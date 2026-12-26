@@ -4475,7 +4475,7 @@
      "geste": "dispoteam.weiterleiten",
      "profil": "einsatzleiter",
      "ecran": "Team › Weiterleiten an … (WeiterleitenDialog) src/modules/dispoteam/komm/WeiterleitenDialog.jsx:9",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:949"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:947"
     }
    ],
    "endSignal": {
@@ -29379,7 +29379,7 @@
    ],
    "endSignal": {
     "was": "cloche lv-verbrauch:<projekt>:<los>:<rôle> (wichtig/kritisch) au projektmanager et à la chefin",
-    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:19"
+    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:23"
    },
    "weiter": [
     "projekte.ablauf.nachtragBeantragen"
@@ -29830,7 +29830,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloches lv_alarm / lv-verbrauch / mehrleistung_gemeldet / mehrleistung_bestaetigt",
-    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:19"
+    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:23"
    },
    "schritte": [
     {
@@ -32710,7 +32710,6 @@
     "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/fuhrWort1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
-    "src/modules/assistent/voll1224/lohnSaetze1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",
     "src/modules/assistent/voll1224/mehrWort1225.js",
@@ -33675,7 +33674,6 @@
     "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/fuhrWort1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
-    "src/modules/assistent/voll1224/lohnSaetze1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",
     "src/modules/assistent/voll1224/mehrWort1225.js",
