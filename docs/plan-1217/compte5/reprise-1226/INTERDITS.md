@@ -36,7 +36,8 @@ Tenu par COORD, 26.12.2026, 12:00. La raison d'un refus est là quand je la conn
 - **À NE PAS éteindre** : planung:nur_einsatzleitung_1225 (allumée test + production). Les cartes du Zwilling en bas (css:neu_unten_1221) restent en bas.
 
 ## 4. Migrations à ne pas poser
-20261223150700, 20261223520400, 20261223540100, 20261223540200, 20261223550000 (refusées par le Chef) · 20261223637000, 664000, 674000, 684000 · 20261223030000 (remplacée par 030100) · 20261222181000 · 20261224000100, 001700, 001800, 003200, 004100, 017200, 023100 · 20261224999900 jamais.
+20261223150700, 20261223520400, 20261223540100, 20261223540200, 20261223550000 (refusées par le Chef) · 20261223637000, 664000, 674000, 684000 · 20261223030000 (remplacée par 030100) · 20261222181000 · 20261224000100, 001800, 017200, 023100 · 20261224999900 jamais.
+- **Corrigé le 26.12., 12:50** : 20261224001700, 003200 et 004100 sont en production depuis le 24.12., 18:44, avec le oui du Chef. Il manque seulement leurs fichiers dans le code (e3a244494f6, e2158bba1a0, a50d3eeb1c0) : ramener ces trois fichiers, rien d'autre, et ne pas les rejouer.
 - 20261220700100 à 700600 : déjà en production sous un autre nom.
 - Si 652000 est défaite : rejouer 149100. Toute migration qui récrit `verlauf_seite` rejoue 633000. L'inverse de 20261207070500 : rejouer 003900 après.
 - Une migration qui écrit dans notifications, zwilling_auftraege, papierkorb_verfallen ou sicherungen puis change la table : `set constraints all immediate` entre les deux.

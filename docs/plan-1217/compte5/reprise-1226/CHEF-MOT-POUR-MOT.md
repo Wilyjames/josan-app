@@ -683,3 +683,6 @@ Oui
 ## 210 · 26.12. 12:40
 Et ton prompt est incomplet. Est-ce que tu as mis le canal de communication? L'autre qu'on n'arrive pas à l'exécuter, ton prompt est incomplet.
 
+## 211 · 26.12. 12:42
+Dans le prompt u dois mettre egalement toute mes requettes et mes demandes..ton plan d action , les lot oublier , les migrations oublier , les clefs non allumées
+
