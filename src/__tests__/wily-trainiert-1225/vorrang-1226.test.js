@@ -15,6 +15,7 @@ describe("vorrang", () => {
 });
 it("« Montag zum Gbf » setzt ein, versetzt nicht ; ein Zimmer, das es nicht gibt, ist kein Schaden", () => {
   for (const s of ["Enno Montag zum Gbf", "Kira am Dienstag nach Modellingen"]) expect(verfehlt("g:pl_versetze", s, true), s).toBe(true); for (const s of ["Enno Montag vom Gbf zum Hbf", "Schieb Enno Montag zum Gbf", "Enno Montag doch zum Gbf"]) expect(verfehlt("g:pl_versetze", s, true), s).toBe(false); expect(verfehlt("g:pl_versetze", "Enno Montag zum Gbf", false)).toBe(false);
+  expect(verfehlt("g:motiv_eintragen", "Wetter Dienstag Testdorf")).toBe(true); expect(verfehlt("g:motiv_eintragen", "schlechtwetter am dienstag in testdorf")).toBe(false); expect(verfehlt("plan-f8", "sag mir jeden tag wer urlab hat")).toBe(true); expect(verfehlt("plan-f8", "sag mir wer jeden tag da ist")).toBe(false); expect(verfehlt("ln-f11", "Wie vui LN san fia de Woch vom 7. Dezember nausganga?")).toBe(true); expect(verfehlt("ln-f11", "zeig alle LN vom Dezember")).toBe(false);
   expect(verfehlt("ma_unterkunft", "hotel sagt keine buchung")).toBe(true); expect(verfehlt("ma_unterkunft", "im hotel geht die heizung nicht")).toBe(false);
 });
 describe.each([["aus", false], ["an", true]])("die ganze Antwort, Schlüssel %s", (_, an) => {
