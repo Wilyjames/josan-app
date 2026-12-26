@@ -150,7 +150,7 @@ describe("sous AN : une Schicht confirmée NON retirée → boutons présents et
     for (const [, marke] of KNOEPFE) expect(html).toContain(marke);
     expect(html).not.toContain("ma-plan.entzogen");
     expect(total).toBeGreaterThan(0);
-    expect(kopf(html)).toContain(`· 1 Einsatz · ${fmtH(total)} Std.`);
+    expect(kopf(html)).toContain(`· 1\u00a0Einsatz · ${fmtH(total)} Std.`);
   });
 });
 
@@ -160,6 +160,6 @@ describe("sous AUS : comme aujourd'hui", () => {
     const { html, total } = rendu(ohneIhn(gesendet()), conf2Bestaetigt(), { heute });
     for (const [, marke] of KNOEPFE) expect(html).toContain(marke);
     expect(html).not.toContain("ma-plan.entzogen");
-    expect(kopf(html)).toContain(`· 1 Einsatz · ${fmtH(total)} Std.`);
+    expect(kopf(html)).toContain(`· 1\u00a0Einsatz · ${fmtH(total)} Std.`);
   });
 });

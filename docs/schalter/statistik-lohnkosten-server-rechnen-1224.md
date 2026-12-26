@@ -62,3 +62,16 @@ select created, content::jsonb ->> 'monat' as monat, content::jsonb -> 'ohneSatz
 ## Stundenkonto (25.12.2026)
 
 « Ohne Baustelle » war im Oktober negativ, weil einbehaltene Stunden als gesparte Kosten zählten. Eine Stunde kostet jetzt in dem Monat, in dem sie gearbeitet wird (`src/modules/lohn/azkKosten1225.js`). Lohn-Monat und DATEV sind unverändert.
+
+## Ein Monat nach dem anderen (26.12.2026, Migration 20261226010500)
+
+Um Mitternacht rief die Uhr vier Monate zugleich, die Funktion wurde viermal abgebrochen (546). Jetzt läuft ein Monat, der fertige ruft den nächsten. Wochen kommen in Teilen zu 8.
+Reihenfolge egal ; beides zusammen gibt die Kette : Migration einspielen **und** `lohnkosten-rechnen` neu deployen.
+
+Ein Monat, der scheitert, wartet 10, 20, 40 Minuten … höchstens 6 Stunden. Ändert sich sein Plan, geht es sofort wieder. `letzter_grund` kennt neu `rechnet`.
+
+```sql
+select monat, gerechnet_am, versuche, naechster_versuch, fehler, fehler_am from public.lohnkosten_server_monate order by monat;
+```
+
+Fehlen Daten, antwortet die Funktion 422 mit dem Grund (`Kein Lohnsatz eingetragen` : im Personal hat niemand einen Satz). Sind Sätze da und im Monat zählt keine Stunde als bezahlt, wird eine Null abgelegt, mit `ohne_satz` ; früher blieb der Monat ohne Summe und mit ihm sein Quartal und sein Jahr.

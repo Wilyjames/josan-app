@@ -72,7 +72,7 @@
   "src/modules/maTeamB1/useTeamMaChats.js:86 — le verrou de « Ich bin da » est l'état React `busy` (pas une ref) : deux touchers avant le rendu suivant passent tous deux la garde et lancent deux checkinAusfuehren (les autres envois du module utilisent des refs : sendeSperre.js, useTeamFuerDich laufend).",
   "src/modules/maTeamB2/maGruppeAnsicht.js:17 — darfSchreiben exige g.verwalter : un MA simple membre d'un groupe Allgemein/Projekt ne voit jamais la saisie, alors que useMaGruppe.js:46-48 annonce le rétablissement de l'écriture du MA dans ces groupes et que sendenGeste (useMaGruppe.js:53) ne vérifie que l'Unterweisung — UI et geste incohérents.",
   "src/modules/maTeamB1/useTeamFuerDich.js:77 — ts1 appelle w.ts1Grund (dialogue frage du motif) AVANT le verrou `sperre`/laufend : un double toucher sur « Nein » ouvre deux dialogues et peut envoyer deux réponses TS-1 successives.",
-  "src/modules/maTeamB1/heldImmer.js:7 — tag0 met minuit dans le fuseau de l'appareil, alors que les dates affichées forcent Europe/Berlin : hors fuseau Berlin, « prochain Einsatz » / « Heute kein Einsatz » peuvent viser le mauvais jour.",
+  "src/modules/maTeamB1/heldImmer.js:8 — tag0 met minuit dans le fuseau de l'appareil, alors que les dates affichées forcent Europe/Berlin : hors fuseau Berlin, « prochain Einsatz » / « Heute kein Einsatz » peuvent viser le mauvais jour.",
   "src/modules/maTeamB1/dispoFaden.js:75 — dispoSenden n'attrape pas une exception de nachher() (try/finally seul) : l'appelant reçoit un rejet alors que le message est déjà accepté par setMsgs."
  ]
 }

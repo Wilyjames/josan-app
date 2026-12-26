@@ -7355,7 +7355,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic — Team · Sakra-Kanal (TeamSakra) — src/modules/maTeamB2/TeamSakra.jsx:21",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7363,12 +7363,12 @@
      "geste": "maTeamB2.sakraKanalSenden",
      "profil": "mitarbeiter",
      "ecran": "Team · Sakra-Kanal",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122"
     }
    ],
    "endSignal": {
     "was": "nachricht message au canal Sakra / LN-Management",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -7391,7 +7391,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Gelesen & verstanden » — Team · Schwarzes Brett (TeamBrett) — src/modules/maTeamB2/TeamBrett.jsx:38",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:148",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7399,18 +7399,18 @@
      "geste": "maTeamB2.aushangBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:148"
     },
     {
      "geste": "maTeamB2.aushangBestaetigungZuruecknehmen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:155"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:anschlaegeRepository.lesungZuruecknehmen (aucun signal hors écran)",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:155",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -8113,7 +8113,7 @@
    ],
    "endSignal": {
     "was": "Mitteilung envoyée + Verlauf sakra_angeschrieben",
-    "beleg": "src/modules/ln/hooks.js:888"
+    "beleg": "src/modules/ln/hooks.js:889"
    },
    "weiter": [
     "D2.ln.einreichung"
@@ -8312,7 +8312,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "LN accepté sans RE (needsRe) ou Rechnung du registre non attribuée",
-    "beleg": "src/modules/ln/hooks.js:213"
+    "beleg": "src/modules/ln/hooks.js:214"
    },
    "schritte": [
     {
@@ -8336,7 +8336,7 @@
    ],
    "endSignal": {
     "was": "rechnr + RE au plan + Verlauf re_gesetzt / rechnung_*",
-    "beleg": "src/modules/ln/hooks.js:873"
+    "beleg": "src/modules/ln/hooks.js:874"
    },
    "weiter": [
     "D2.ln.zahlungseingang"
