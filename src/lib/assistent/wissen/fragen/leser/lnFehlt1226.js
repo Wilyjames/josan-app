@@ -1,6 +1,6 @@
 // Z2, 26.12.2026 (FEHLT-1225) — DREI FRAGEN ZUM LEISTUNGSNACHWEIS, die niemand kannte : was für eine Person draufsteht (Funktion, Zeiten, Pause, Stunden), wo die Pause fehlt, die letzte LN-Nummer.
 // Der Nachweis entsteht aus dem Plan, darum stehen hier die Werte des Plans ; was jemand von Hand auf das Blatt schreibt, liest die App nicht. genau1225.js legt sie vor den Leser ; Recht und Quellen bleiben seine. PUR.
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, schichtenIn, datum, tagWort, txt, liste, stunden, istOrt, uhr } from "../werkzeug.js"; import { gleicherName, parseHM } from "../../../../format.js"; import { isoWeek } from "../../../../dates.js"; import { tage } from "./ln.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, schichtenIn, datum, tagWort, txt, liste, stunden, istOrt, uhr } from "../werkzeug.js"; import { gleicherName, parseHM } from "../../../../format.js"; import { isoWeek } from "../../../../dates.js"; import { tage } from "./ln.js"; import { karten, verborgen } from "./wirtschaft.js"; import { euro } from "../werkzeug.js";
 
 const LNZ = { view: "ln" }, PLAN = { view: "plan" }, HAND = "Das sind die Werte aus dem Plan, daraus entsteht der Leistungsnachweis. Was jemand von Hand auf das Blatt schreibt, liest die App nicht.";
 const spanneMin = (e) => { const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); return a == null || b == null ? null : b - a + (b <= a ? 1440 : 0); }, pauseMin = (e) => { const s = spanneMin(e); return s == null || !(+e.net > 0) ? null : Math.max(0, s - +e.net); };
@@ -35,4 +35,12 @@ function orte(x) {
   const l = [...je].sort((a, b) => b[1] - a[1]), n = (k) => zahlWort(k, "Leistungsnachweis", "Leistungsnachweise"); if (!l.length) return satz(`${wo}: Es fehlt kein Leistungsnachweis.`, [], { ziel: LNZ }); const G = l.filter(([, k]) => k === l[0][1]).map(([t]) => t);
   return satz(`Am meisten fehlt bei ${G.slice(0, 3).join(" und ")}: ${G.length > 1 ? "je " : ""}${n(l[0][1])}${z ? `, ${z.wort}` : ""}.`, l.map(([t, k]) => ({ text: `${t}: ${k}`, ziel: LNZ })), { ziel: LNZ, max: 12, grenze: `Gezählt ist ${z ? "" : "der geladene Plan, "}je Tag, bis heute.` });
 }
-export const LN_FEHLT = [["ln-f4", { drauf, pausen, nummer }], ["ln-f1", { wochen, orte }]];
+/** « Welchen Anteil am Umsatz hat … » : die Zahlen des Schirms Rentabilität, geteilt durch ihre Summe. */
+function anteil(x, L) {
+  const zu = verborgen(x, "Umsatz"); if (zu) return zu; const { alle, meine } = karten(x), G = (x.q.wirtschaftBild.gesamt || {}).erloes; if (!(G > 0)) return L.leser(x);
+  const p = (n) => `${String(Math.round((n / G) * 1000) / 10).replace(".", ",")} %`, wert = (k) => (k.erloes && k.erloes.betrag > 0 ? k.erloes.betrag : 0), l = alle.filter(wert).sort((a, b) => wert(b) - wert(a)), wer = x.f.baustelle || x.f.kunde, s = meine.reduce((n, k) => n + wert(k), 0), jahre = x.q.wirtschaftBild.jahre.join(", ");
+  return satz(wer ? `${wer}: ${p(s)} vom Umsatz, ${euro(s)} von ${euro(G)}.` : `${l[0].titel} hat den größten Anteil am Umsatz: ${p(wert(l[0]))}.`, l.map((k) => ({ text: `${k.titel}: ${p(wert(k))}, ${euro(wert(k))}`, ziel: { view: "rentab" } })), { ziel: { view: "rentab" }, max: 12, ...(jahre ? { grenze: `Gerechnet über ${jahre}.` } : {}) });
+}
+/** « Wie viel Geld haben wir noch nicht in Rechnung gestellt » : was offen ist, zeigt der Leser ; einen Betrag gibt es erst mit der Rechnung, das sagt die Antwort. */
+const betrag = (x, L) => { const a = L.leser(x); return a && a.kopf && a.gemessen !== false ? { ...a, grenze: `Den Betrag kennt die App erst, wenn die Rechnung geschrieben ist. ${a.grenze || ""}`.trim() } : a; };
+export const LN_FEHLT = [["ln-f4", { drauf, pausen, nummer }], ["ln-f1", { wochen, orte }], ["wi-f8", { anteil }], ["wi-f11", { betrag }]];

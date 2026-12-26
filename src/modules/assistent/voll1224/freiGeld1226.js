@@ -19,7 +19,7 @@ const warum = (w) => { if (w.hinten && w.hinten.length > 2) return `: ${gross(tx
 const nachweis = (w) => `Leistungsnachweis ${w.ort}${w.tag ? ` vom ${w.tag}` : ""}`, UHR = "(\\d{1,2})(?:[:.](\\d{2}))?", zeit = (h, m) => `${String(h).padStart(2, "0")}:${m || "00"}`;
 /** w : die gelesenen Werte (mundGeld1225.js, werte). Rend { id, satz } oder null. */
 export function freiGeld(w, { drole = "" } = {}) {
-  const s = w.s.replace(/[\s,]+(?:nicht|nich|net)\s+dass\s.*$/iu, ""); if (!FREI_GELD.test(s)) return null; const LN = w.L || W("nachweis\\p{L}*|(?:stunden)?zettel").test(s) || W("ding|teil|papier|blatt").test(s) && W("unterschr\\p{L}*").test(s);
+  const s = w.s.replace(/[\s,]+(?:nicht|nich|net)\s+dass\s.*$/iu, ""); if (!FREI_GELD.test(s)) return null; const LN = w.L || W("nachw(?:eis|ies)\\p{L}*|(?:stunden)?zettel").test(s) || W("ding|teil|papier|blatt").test(s) && W("unterschr\\p{L}*").test(s);
   if (KONTO.test(s) && !w.wer && !w.geld && !w.k1) return { id: "konto", f: { kopf: "Den Kontostand kennt die App nicht.", frage: "Ich kann dir zeigen, was noch reinkommt und was ihr zuletzt ausgegeben habt. Was hilft dir?", chips: [{ text: "Offene Rechnungen", frage: "Welche Rechnungen sind offen?" }, { text: "Kosten letzter Monat", frage: "Was hat uns der letzte Monat gekostet?" }] } };
   if (FRAGT.test(w.q) && !DRUCK.test(s)) return null;
   if (LN && w.ort && GEGENUEBER.test(s) && WILL_NICHT.test(s) && (!/lehn|abgel/iu.test(s) || W("sakra|bauleit\\p{L}*").test(s)) && !W("noch\\s+nicht|mahn\\p{L}*|erinner\\p{L}*|schick\\p{L}*").test(s)) return { id: "dk_abgelehnt", satz: `Der Kunde hat den ${nachweis(w)} abgelehnt${warum(w)}` };

@@ -9,6 +9,8 @@ const L = [
   ["lnb", "Aus Übungstal ist von letzter Woche noch kein einziger Leistungsnachweis gekommen, kannst du denen da mal auf die Füße treten?", "Mahne die fehlenden Leistungsnachweise für Übungstal Tunnel der KW 51 an"],
   ["lnb", "Mei, der Joris und d'Cleo ham scho wieda koane Nachweise abgem, erinner de zwoa hoid amoi", "Mahne die fehlenden Leistungsnachweise von Joris Fernbach und Cleo Musterfeld an"],
   ["lnb", "Mahn die Nachweise bei Joris und Cleo an", "Mahne die fehlenden Leistungsnachweise von Joris Fernbach und Cleo Musterfeld an"],
+  ["lnb", "Der Enno hat für Dienstag in Modellingen immer noch keinen Zettel abgegeben, hau den mal an, dass er den schickt", "Mahne die fehlenden Leistungsnachweise für Modellingen Hbf am 22.12.2026 von Enno Sandmark an"],
+  ["lnb", "sakra lehnt nachwies modellingen vom 18.12. ab, grund: pause felht", /^Der Kunde hat den Leistungsnachweis Modellingen Hbf vom 18\.12\.2026 abgelehnt/u],
   ["einsatzleiter", "Für Kunde Drei machen wir erst mal nix Neues mehr, bis die gezahlt haben", "Sperr den Kunden Kunde Drei: Zahlt nicht"],
   ["lnb", "Was der Dario da für Probeheim abgegeben hat, das kann ich so nicht nehmen, man kann ja nix lesen, gib ihm das bitte zurück", "Gib den Leistungsnachweis Probeheim Strecke zurück: Man kann ja nichts lesen"],
   ["lnb", "Auftraggeber Testdorf offiziell Bescheid geben: wir kommen heute 40 Minuten später", "Bereite eine Meldung an den Auftraggeber für Testdorf BÜ vor: Wir kommen heute 40 Minuten später"],
@@ -25,3 +27,8 @@ it("ein genannter Monat bleibt in der Antwort : Woche für Woche", () => {
   const w = A("welche wochen sind bei den nachweisen noch offen"); expect(w.kopf).toMatch(/2 Wochen/u); expect(JSON.stringify(w.zeilen)).toMatch(/KW 50: 3.*KW 51: 3/u);
 });
 it("ein Auftrag wird nie zur Frage", () => { for (const s of ["Trag ein, dass das Geld da ist", "Das Geld für die 2026-121 ist gestern komplett angekommen, die kannst du abhaken", "Schick Max den Nachweis", "Mahne die fehlenden Leistungsnachweise an", "Wann kommt das Geld rein?"]) expect(frageKlar(s, { drole: "chefin", namen: ["Max Muster"] }), s).toBe(s); });
+it("der Anteil am Umsatz ist gerechnet ; ein Betrag ohne Rechnung wird nicht erfunden", () => {
+  const A = (q, d = "chefin") => frageStellen(q, { drole: d, person: { name: "Muster Büro" } }, welt());
+  expect(A("Wie viel Prozent vom Umsatz macht Bahnhof Muster aus?").antwort.kopf).toMatch(/^Bahnhof Muster: 55,6 % vom Umsatz/u); expect(A("Welche Baustelle hat den größten Anteil am Umsatz?").antwort.kopf).toMatch(/^Bahnhof Muster hat den größten Anteil/u);
+  expect(A("Wie viel Prozent vom Umsatz macht Bahnhof Muster aus?", "lnb").refus.code).toBe("kein_recht"); expect(JSON.stringify(A("Wie viel Geld liegt da noch rum, das wir noch nicht in Rechnung gestellt haben?").antwort)).toMatch(/Den Betrag kennt die App erst/u);
+});

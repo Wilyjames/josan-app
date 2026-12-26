@@ -4,7 +4,12 @@ const W = (s) => new RegExp(`(?:^|[^\\p{L}\\d])(?:${s})(?![\\p{L}\\d])`, "iu"), 
 const NICHT = "nicht|nich|net|ned|nit|noch\\s+nie|kein\\p{L}*", BLATT = W("(?:leistungs)?nachweis\\p{L}*|lns?|zettel"), gross = (s) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 const zeit = (s) => { const m = new RegExp(`(?:^|\\s)((?:heute|gestern|diese[nr]?\\s+(?:woche|monat)|letzte[nr]?\\s+(?:woche|monat)|(?:im|vom)\\s+(?:${MON})|in\\s+(?:der\\s+)?kw\\s*\\d{1,2}|dieses\\s+jahr))(?!\\p{L})`, "iu").exec(s); return m ? ` ${m[1].replace(/^vom\s/iu, "im ")}` : ""; };
 const BEFEHL = /^(?:bitte\s+)?(?:trag|buch|setz|leg|gib(?!\s+mir\s+(?:mal\s+)?(?:die|den|das)\s+(?:kosten|umsatz|gewinn))|lösch|schick|schreib|sperr|nimm|änder|stell|mahn|erinner|bereite|erstell)\p{L}*\s/iu;
+/** « … noch keinen Zettel abgegeben, hau den mal an » : hinter dem Komma steht der Auftrag, also ist es keine Frage. */
+const AUFTRAG_DANACH = /[,.;]\s*(?:(?:und|bitte|dann|also)\s+)*(?:hau|mahn|erinner|schreib|schick|sag|ruf|trag|setz|sperr|hak|mach|gib|leg)\p{L}*\s+(?:den|die|das|ihn|sie|ihm|ihr|ihnen|denen|dem|der)(?!\p{L})/iu;
 const REGELN = [
+  // der Anteil am Umsatz ; ein Betrag, der noch nicht berechnet ist
+  [(s) => W("umsatz\\p{L}*").test(s) && W("anteil\\p{L}*|(?:wie\\s*viel\\s+)?prozent").test(s) && !W("marge|gewinn|lohn\\p{L}*|personal\\p{L}*|material\\p{L}*|mehr|weniger|gestiegen|gesunken|kosten").test(s) && !zeit(s), (s) => `⇢wi-f8 anteil ${s}`],
+  [(s) => W("geld|summe|betrag|euro").test(s) && W(NICHT).test(s) && W("in\\s+rechnung\\s+gestellt|abgerechnet|berechnet").test(s) && !W("lohn\\p{L}*|löhne|stunden").test(s), (s) => `⇢wi-f11 betrag${zeit(s)}`],
   // was gearbeitet und noch nicht berechnet ist
   [(s) => W("gemacht|gearbeitet|geleistet|erledigt|fertig").test(s) && W(NICHT).test(s) && W("berechnet|abgerechnet|verrechnet|in\\s+rechnung\\s+gestellt|geschrieben").test(s) && !BLATT.test(s) && !W("lohn\\p{L}*|löhne|stunden").test(s), () => "Was haben wir gearbeitet und noch nicht in Rechnung gestellt?"],
   // ein Monat gegen den anderen
@@ -34,6 +39,6 @@ const REGELN = [
 function eine(s, { namen = [] }) { const k = ` ${s.toLowerCase().replace(/[^\p{L}\d]+/gu, " ")} `, l = namen.filter((n) => { const t = String(n || "").toLowerCase().split(/[^\p{L}\d]+/u).filter((x) => x.length > 2); return t.length && (k.includes(` ${t.join(" ")} `) || t.some((x) => k.includes(` ${x} `) && namen.filter((m) => String(m || "").toLowerCase().split(/[^\p{L}\d]+/u).includes(x)).length === 1)); }); return l.length === 1 ? l[0] : ""; }
 /** o : { drole, namen }. */
 export function frageKlar(satz, o = {}) {
-  const s = String(satz || "").replace(/\s+/gu, " ").trim(); if (!s || s.length > 200 || s.startsWith("⇢") || BEFEHL.test(s) || !o.drole || o.drole === "mitarbeiter") return satz;
+  const s = String(satz || "").replace(/\s+/gu, " ").trim(); if (!s || s.length > 200 || s.startsWith("⇢") || BEFEHL.test(s) || AUFTRAG_DANACH.test(s) || !o.drole || o.drole === "mitarbeiter") return satz;
   const kern = s.replace(/^(?:(?:sag\s+mal|sagt\s+mal|hey|du|wily|also|und|na|mal)[\s,]+)+/iu, "").replace(/[\s.?!]+$/u, ""); for (const [wenn, neu, wer] of REGELN) if ((!wer || wer.includes(o.drole)) && wenn(kern, o)) return neu(kern, o); return satz;
 }
