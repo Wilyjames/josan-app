@@ -8,13 +8,13 @@
 
 **Ce que fait la clé** (`src/lib/vorLesen1223.js`, le mécanisme du téléphone)
 - L'appareil retient les demandes de lecture du dernier démarrage de ce compte : adresse et corps, **jamais une réponse**, jamais une photo, 96 demandes au plus.
-- Au démarrage suivant elles partent ensemble. Si l'app fait exactement la même demande, elle reçoit la réponse déjà partie. Sinon rien ne change.
+- Au démarrage suivant elles partent d'avance, par paquets de 12, dans l'ordre où l'app les demande. Si l'app fait exactement la même demande, elle reçoit la réponse déjà partie. Sinon rien ne change.
 
 **Ce qui protège** : une écriture, une erreur, un signal du direct, un autre canal, 15 s, une déconnexion, un autre compte → l'app redemande. Les seules écritures qui n'effacent pas tout sont celles du Zwilling que `perf:start_lesen_1223` connaît déjà (prouvées sur la base du banc). Le serveur juge les droits à chaque demande.
 
-**Mesuré avec la clé** : pas encore
+**Mesuré avec la clé** (banc, réouverture, Service Worker, deux passages) : 400 kbit/s 16,0-16,9 → **12,8-13,8 s**. À 1,6 Mbit/s 5,1 s (un seul passage, sans comparaison directe). Le reste est du débit : 320 Ko de données.
 
-**Pas essayé** : vraie base. La toute première ouverture d'un appareil, et la deuxième, sont comme hier : il faut une ouverture pour retenir la liste.
+**Pas essayé** : vraie base. La toute première ouverture d'un appareil est comme hier : il en faut une pour retenir la liste.
 
 **Rückweg** : « aus » ou absente → l'app d'hier au chargement suivant, et la liste quitte l'appareil.
 

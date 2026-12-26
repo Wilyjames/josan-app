@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { vorLesenStarten, vorLesenVergessen, _vorLesenNeu, VORLESEN_ABLAGE as ABLAGE, KANAL, MA_LESER, HOECHSTENS, KANAL_GEDULD_MS, FENSTER_ZU_MS, ABLEGEN_NACH_MS, MERKEN_MS, OHNE_LISTE_MS, BUERO_HOECHSTENS, BUERO_VORLESEN_SCHALTER, MA_VORLESEN_SCHALTER, vorLesenSchalter } from "../../lib/vorLesen1223.js";
+import { vorLesenStarten, vorLesenVergessen, _vorLesenNeu, VORLESEN_ABLAGE as ABLAGE, KANAL, MA_LESER, HOECHSTENS, KANAL_GEDULD_MS, FENSTER_ZU_MS, ABLEGEN_NACH_MS, MERKEN_MS, OHNE_LISTE_MS, BUERO_HOECHSTENS, BUERO_PAKET, BUERO_VORLESEN_SCHALTER, MA_VORLESEN_SCHALTER, vorLesenSchalter } from "../../lib/vorLesen1223.js";
 import { vorLesenNachKarte, vorLesenVorKarte, _vorKarteNeu } from "../../data/vorLesenKarte1223.js";
 import { kanalStatusLeser, kanalRegisterLeeren } from "../../lib/kanalstatus.js";
 
@@ -101,9 +101,15 @@ describe("qui, et quand ça s'arrête", () => {
       try { const v = await vorLesenNachKarte(klient(), karte); expect(!!v, rolle).toBe(an); if (v) v.zu(); } finally { vi.unstubAllGlobals(); }
     }
   });
+  it("A5 26.12 : premier démarrage, profil pas encore lu : on l'attend, puis la bonne clé décide", async () => {
+    for (const [rolle, an] of [["disposition", true], ["mitarbeiter", false]]) {
+      _vorLesenNeu(); _vorKarteNeu(); const sp = speicher(); vi.stubGlobal("localStorage", sp); vi.stubGlobal("window", { storage: { subscribe: () => () => {} } });
+      try { const p = vorLesenNachKarte(klient(), { [BUERO_VORLESEN_SCHALTER]: "an" }); expect(p).toBeInstanceOf(Promise); setTimeout(() => sp.setItem("josan:letzteRolle", rolle), 50); const v = await p; expect(!!v, rolle).toBe(an); if (v) v.zu(); } finally { vi.unstubAllGlobals(); }
+    }
+  });
   it("A5 26.12 : au bureau, une écriture du Zwilling laisse le plan lu d'avance ; toute autre écriture l'oublie ; la liste tient tout son démarrage", async () => {
     const B = { rolle: "disposition" }, sp = speicher(); let c = klient(), v = start(c, sp, B); for (let i = 0; i < 80; i++) await lese(c, `/app_state?key=eq.${i}`); v.fertig(); v.zu(); expect(JSON.parse(sp.getItem(ABLAGE)).liste).toHaveLength(80); expect(BUERO_HOECHSTENS).toBeGreaterThan(80);
-    _vorLesenNeu(); kanalRegisterLeeren(); c = klient(); start(c, sp, B); verbinde(); await warte(); const n = c.netz.length; expect(n).toBe(80);
+    _vorLesenNeu(); kanalRegisterLeeren(); c = klient(); start(c, sp, B); verbinde(); expect(c.netz).toHaveLength(BUERO_PAKET); expect(c.netz[0]).toBe("GET /app_state?key=eq.0"); for (let i = 0; i < 80 && c.netz.length < 80; i++) await warte(); const n = c.netz.length; expect(n).toBe(80);   // par paquets, dans l'ordre de l'app
     await lese(c, "/rpc/zwilling_fakten_melden", { method: "POST", body: "{}" }); await lese(c, "/app_state?key=eq.3"); expect(c.netz).toHaveLength(n + 1); await lese(c, "/rpc/etwas_speichern", { method: "POST", body: "{}" }); await lese(c, "/app_state?key=eq.3"); expect(c.netz).toHaveLength(n + 3);
   });
   it("A5 26.12 : ligne lente, rien de retenu encore : le temps compte depuis la première lecture de l'app, pas depuis l'ouverture ; les droits seuls ne comptent pas", async () => {

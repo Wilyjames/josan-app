@@ -21,7 +21,7 @@ const api = http2.createSecureServer({ key, cert, allowHTTP1: true }, async (q, 
   const teile = []; try { for await (const t of q) teile.push(t); } catch { return; } const body = teile.length ? Buffer.concat(teile).toString("utf8") : null, url = "https://bank.supabase.co" + q.url; let x;
   const headers = Object.fromEntries(Object.entries(q.headers).filter(([k]) => !k.startsWith(":")));
   try { x = await rest.behandeln({ method: q.method, url, headers, body }); } catch (e) { x = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
-  const n = String(x.body || ""), k = n.length > 1000 ? gzipSync(n) : n; rufe.push([Date.now(), new URL(url).pathname, x.status, k.length]); if (a.destroyed) return;
+  const n = String(x.body || ""), k = n.length > 1000 ? gzipSync(n) : n; rufe.push([Date.now(), new URL(url).pathname, x.status, k.length, ...(hat("adressen") ? [`${q.method} ${new URL(url).search} ${body || ""}`.slice(0, 300)] : [])]); if (a.destroyed) return;
   a.writeHead(x.status, { "content-type": "application/json", ...(x.headers || {}), ...(n.length > 1000 ? { "content-encoding": "gzip" } : {}), ...CORS }); a.end(k);
 });
 await new Promise((r) => api.listen(0, "127.0.0.1", r));

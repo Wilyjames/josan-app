@@ -38,7 +38,7 @@ export const FENSTER_ZU_MS = 15_000;   // au-delà, l'app lit comme hier
 export const MERKEN_MS = 12_000;       // ce que l'app demande dans ce temps est « le démarrage »
 export const KANAL = "app_state_rt", KANAL_GEDULD_MS = 2500, ABLEGEN_NACH_MS = 1500;
 export const HOECHSTENS = 48, ZEICHEN_HOECHSTENS = 36_000, NIE_HOECHSTENS = 60;
-export const BUERO_HOECHSTENS = 96, BUERO_ZEICHEN = 72_000, OHNE_LISTE_MS = 180_000;   // le bureau fait 70 à 80 lectures avant sa Lage
+export const BUERO_HOECHSTENS = 96, BUERO_ZEICHEN = 72_000, OHNE_LISTE_MS = 180_000, BUERO_PAKET = 12;   // le bureau fait 70 à 80 lectures avant sa Lage
 /** Des lectures dont le nom ne suit pas la règle « _lesen ». Chacune est STABLE en base (banc). */
 export const MA_LESER = Object.freeze(["chat_faden_bilanz"]);
 // Jamais retenu sur l'appareil : la photo d'une personne (sa clé porte un nom).
@@ -90,7 +90,9 @@ export function vorLesenStarten(client, konto, { rolle = letzteRolleLesen(), hoe
     const u = wurzel + e.u, o = { method: e.m, headers: Object.fromEntries(e.h || []), ...(e.b ? { body: e.b } : {}) }, k = leseSchluessel(u, o, LESER);
     if (k && !nie.has(kurz(k))) liste.push({ e, k, u, o, sofort: SOFORT.test(e.u) });   // null : plus une lecture reconnue → jamais lancée d'ici
   } catch { /* une entrée illisible ne retient pas les autres */ }
-  const spielen = (l) => { if (offen) for (const e of l) if (!gesehen.has(e.k)) { gespielt.set(e.k, 1); Promise.resolve(lesen(e.u, e.o)).catch(() => {}); } };
+  const werfen = (l) => { const p = []; if (offen) for (const e of l) if (!gesehen.has(e.k)) { gespielt.set(e.k, 1); p.push(Promise.resolve(lesen(e.u, e.o)).catch(() => {})); } return p; };
+  // au bureau par paquets, dans l'ordre où l'app les demande : 55 à la fois (200 Ko) retardaient à 400 kbit/s les premières, celles que la Lage attend
+  const spielen = (l) => { if (!buero) { werfen(l); return; } const rest = l.slice(BUERO_PAKET), p = werfen(l.slice(0, BUERO_PAKET)); if (rest.length) Promise.all(p).then(() => spielen(rest)); };
   let hoert = false; try { const z = kanal(); hoert = !!z && z.status === "SUBSCRIBED"; } catch { /* pas de canal */ }
   // Le premier branchement du magasin : ce qui a été lu avant est oublié, tout ce que l'app n'a pas encore demandé part. Tout autre canal : on oublie (règle de Z5).
   const stumm = aufKanalVerbunden((name) => { f.vergessen(); if (name === KANAL && !hoert) { hoert = true; spielen(liste); } });
