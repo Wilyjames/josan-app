@@ -87,8 +87,8 @@ export function gefahrZahl(b) {
   const so = sonntagVon(b.kern.heute), l = alle.filter((s) => s.tag <= so), spaeter = alle.filter((s) => s.tag > so), sh = summe(spaeter)   // eine Nacht, die am Sonntag beginnt, gehört noch zu dieser Woche
   const danach = spaeter.length ? ` Nicht mitgezählt, weil erst nächste Woche: ${zahl(spaeter.length, 'Schicht', 'Schichten')}${sh == null ? '' : ` mit ${komma(sh)} Std.`}.` : ''
   const ohneF = !(b.D2 && Array.isArray(b.D2.f)), ohne = ohneF || b.offenFehlt === true, bis = bisTag(b.kern.heute), h = summe(l), n = zahl(l.length, 'Schicht', 'Schichten')
-  if (ohne && !l.length) return { zahl: null, grund: ohneF ? 'nicht gelesen: die Fälle' : 'nicht gelesen: die Rechnung der Woche' }
+  if (ohne && !l.length) return { zahl: null, grund: ohneF ? 'nicht gelesen: die Fälle' : b.wocheFehlt ? 'nicht gelesen: der ganze Wochenplan. Im Planspiel steht die ganze Woche' : 'nicht gelesen: die Rechnung der Woche' }
   if (!l.length) return { zahl: 0, satz: `Von jetzt bis ${bis} ist keine Stunde in Gefahr.`, dinge: [], ...(danach ? { regel: danach.trim() } : {}) }
   const satz = h == null ? `${n} ${l.length === 1 ? 'ist' : 'sind'} ab jetzt bis ${bis} in Gefahr. Wie viele Stunden das sind, ist nicht gelesen.` : `${ohne ? 'Mindestens in Gefahr' : 'In Gefahr'}, ab jetzt bis ${bis}: ${komma(h)} Std. Arbeit, ${n}.`
-  return { zahl: h == null ? l.length : h, satz, dinge: [], karten: gruppen(l, b.kern.heute), regel: 'Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten. Was schon vorbei ist, zählt nicht mit.' + danach, ...(ohne ? { fehlt: [ohneF ? 'die Fälle' : 'die Rechnung der Woche'] } : {}) }
+  return { zahl: h == null ? l.length : h, satz, dinge: [], karten: gruppen(l, b.kern.heute), regel: 'Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten. Was schon vorbei ist, zählt nicht mit.' + danach, ...(ohne ? { fehlt: [ohneF ? 'die Fälle' : b.wocheFehlt ? 'der ganze Wochenplan (im Planspiel steht die ganze Woche)' : 'die Rechnung der Woche'] } : {}) }
 }

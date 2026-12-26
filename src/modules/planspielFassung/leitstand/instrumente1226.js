@@ -116,9 +116,15 @@ export function alterT(min) {
 
 /** EINE Lage der Woche. Bisher zählte die Tafel, was die App als gefährdet führt, und der Rechner, was ohne Person oder Fahrzeug ist: zwei Listen, zwei Zahlen, und eine Schicht ohne Fahrzeug stand unter „sicher“.
  *  In Gefahr ist, was in einer der beiden Listen steht. Jede Schicht (Schlüssel d) zählt genau einmal: Gefahr vor „ohne Zusage“ vor „sicher“.
+ *  sonntag (JJJJ-MM-TT): der letzte Tag dieser Woche; ohne ihn zählt alles, was die Tafel führt.
  *  lage: { rot, gelb, ok, n } der Tafel; offen: die offenen Schichten des Rechners [{ d, bn, von, bis, tag, std, gr }] */
-export function eineLage(lage, offen) {
+export function eineLage(lage, offen, { sonntag = "" } = {}) {
   if (!lage || !Array.isArray(lage.rot) || !Array.isArray(lage.gelb)) return lage;
+  if (sonntag) {   // ein Fall kann eine Schicht des nächsten Montags nennen: Sie steht in „spaeter“ und zählt nicht zu dieser Woche, wie in Wilys Antwort „bis Sonntag“
+    const spaeter = lage.rot.filter((s) => s.tag > sonntag), diese = (l) => (Array.isArray(l) ? l.filter((s) => !(s.tag > sonntag)) : l);
+    if (spaeter.length) lage = { ...lage, rot: diese(lage.rot), n: lage.n - spaeter.length, spaeter };
+    offen = diese(offen);
+  }
   const da = new Set(lage.rot.map((s) => s.d)), neu = [];
   for (const s of Array.isArray(offen) ? offen : []) if (s && s.d >= 0 && !da.has(s.d)) { da.add(s.d); neu.push(s); }
   if (!neu.length) return lage;

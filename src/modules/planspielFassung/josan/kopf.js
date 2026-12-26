@@ -17,6 +17,7 @@ import { lesenMit, hinZeigen, mitFaellen } from '../stadtSprechen/frage.js'
 import { warumFrage } from './warumFrage1224.js'
 import { fassungGesteAn } from '../geste/schalter.js'
 import { leitstandAn } from '../direkt/leitstandSchalter.js'
+import { aktuellerLeser } from '../../v2/anschluss/sicht.js'
 import { motorNamenAn, motorFrage, motorAntwort } from './motorNamen1225.js'
 
 // réponse, lecture et moteur : chargés à la première question pour le jumeau, jamais avant (clé éteinte : jamais)
@@ -26,6 +27,9 @@ const darf = (kontext) => zwillingEinsAn() && !!kontext && !!kontext.drole && st
 const buero = (kontext) => zwillingEinsAn() && !!kontext && BUERO_PROFILE.includes(kontext.drole)
 /** Qui écrit au plan a le Planungsassistent, avec ou sans la ville : pour « wenn … ausfällt » et « Wer kann … übernehmen? », il lit la même liste. */
 const planer = (kontext) => { try { return buero(kontext) && darfSchreiben('plan', kontext.drole, schreibRechteAktuell()) } catch { return false } }
+/** Wer die Karte von Smart sieht, bekommt auf « Was ist der beste Plan? » denselben Vorschlag (Leitstand) ; « Übernehmen » bleibt bei dem, der am Plan schreibt. */
+const siehtBestenPlan = (kontext) => { try { return planer(kontext) || (leitstandAn() && buero(kontext) && !!aktuellerLeser().darf.plan) } catch { return false } }
+const ohneUebernehmen = (f, kontext) => (!f || planer(kontext) ? f : { ...f, gesten: (f.gesten || []).filter((g) => g.id !== 'bester_plan_uebernehmen') })
 const hatAnsicht = (drole, v) => { try { return (ansichtenVon(drole) || []).includes(v) } catch { return true } }
 const heuteBerlin = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
 /** MIT DER STADT SPRECHEN (T1, zwilling:stadt_sprechen_1224) : « Zeig mir, was morgen gefährlich ist. » Clé éteinte : la lecture d'hier, exactement. */
@@ -56,7 +60,7 @@ export function zwillingFragt(text, kontext, zuletzt = null) {
   if (/rechnung/i.test(String(text || '')) && /überfällig|offen|verzug/i.test(String(text || '')) && /\s(?:mehr|länger|über|seit)\s+(?:als\s+|wie\s+)?\S+\s+tage/i.test(String(text || ''))) return null   // S2 25.12 (Z0) : eine Zahl von Tagen rechnet der Leser der Rechnungen, das Thema ließ sie weg
   const warum = warumSache(text, kontext, zuletzt); if (warum) return { q: { art: 'warum', frage: warum }, fall: null }
   if (/^⇢(?:(?:frei|sm)-|fuel-f20 |\S+ #)/.test(String(text || ''))) { const fall = darf(kontext) ? fallZeigen() : null; return fall ? { q: null, fall } : null }   // S1 24.12 : la question libre a son lecteur, sans attendre la ville (5 s)
-  if (besterPlanVorSendenAn() && planer(kontext) && /\b(beste[rnm]?|bessere[rnm]?) (wochen)?plan\b/.test(flach(text))) return { q: { art: 'besterPlan', roh: String(text) }, fall: null }
+  if (besterPlanVorSendenAn() && siehtBestenPlan(kontext) && /\b(beste[rnm]?|bessere[rnm]?) (wochen)?plan\b/.test(flach(text))) return { q: { art: 'besterPlan', roh: String(text) }, fall: null }
   const wahl = buero(kontext) ? themaFrage(text) : null, thema = wahl && THEMEN[wahl].nurOhne && (!zwillingNeuAn() || hatAnsicht(kontext.drole, THEMEN[wahl].nurOhne)) ? null : wahl; if (thema && !(darf(kontext) && frageLesen(text)) && (zwillingNeuAn() || themaOhneLage(thema))) return { q: { art: 'thema', thema, tag: themaTag(text, heuteBerlin(Date.now())) }, fall: null }   // une sorte que la Lage de ce profil connaît ; une question à un nombre reste à la ville
   if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && (q.art === 'liegt' || q.art === 'brennt') || (buero(kontext) && ENTSCHEIDEN.test(flach(text))) ? { q: { art: 'liegt' }, fall: null } : q && (q.art === 'wenn' || q.nurOffen) && planer(kontext) ? { q, fall: null, ohneStadt: true } : null }   // LA liste est à chaque profil du bureau, aussi pour « Was brennt heute? » (sans elle, Josan y voyait un ordre) ; le reste, à qui ouvre la ville
   const g = lesen(text), q = g && g.art === 'wenn' ? { ...g, roh: String(text) } : g, fall = fallZeigen(); return q || fall ? { q, fall } : null
@@ -83,7 +87,7 @@ export async function zwillingAntwort(v, kontext, o = {}) {
 /** « Was passiert, wenn … ausfällt? » : le temps laissé à la ville avant de montrer la réponse rapide du Wochenplan. */
 const SCHNELL_MS = 1500
 async function antwortHolen(v, kontext, { alt, oeffne = stadtOeffnen, pauseMs = null, schnellMs = SCHNELL_MS, plan = null, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
-  if (v.q && v.q.art === 'besterPlan') { try { return await (await import('../../einsatzsteuerung/besterPlan/josan.js')).besterPlanAntwort({ text: v.q.roh, jetzt: jetzt() }) } catch { return alt() } }
+  if (v.q && v.q.art === 'besterPlan') { try { return ohneUebernehmen(await (await import('../../einsatzsteuerung/besterPlan/josan.js')).besterPlanAntwort({ text: v.q.roh, jetzt: jetzt() }), kontext) } catch { return alt() } }
   if (v.q && v.q.art === 'genehmigen') { try { return await (await import('../stadtSprechen/genehmigen.js')).genehmigenAntwort(v.q) } catch { return alt() } }   // T2 lot 4 : la phrase de la carte avant le geste (zwillingFolgen/), sans attendre la ville
   if (v.q && v.q.art === 'liegt') { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return alt() } }
   if (v.q && v.q.art === 'warum') { try { const [M1, M2] = await Promise.all([import('./liegt.js'), import('./warum1224.js')]), f = await M1.liegtAntwort(kontext.drole, { zeig: (g) => { if (!g.leer) zeig(g) }, form: M2.warumVon(v.q.frage, kontext.drole, { schreibRechte: schreibRechteAktuell(), jetzt }) }); return f.leer ? alt() : f } catch { return alt() } }

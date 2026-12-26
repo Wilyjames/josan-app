@@ -6,7 +6,9 @@ import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 import { berlinMinuten } from '../../../v2/kern/zeit.js'
 import { eineLage, offeneListe } from '../../leitstand/instrumente1226.js'
 import { gefahrVon, gefahrZahl } from '../gefahr.js'
-import { mitOffen } from '../offen1226.js'
+import { mitOffen, wocheFehlt } from '../offen1226.js'
+import { vorsprung, zuerstDa, VORSPRUNG_MS } from '../lesung.js'
+import { MIT_MS } from '../../host/halten.js'
 import { hatEineRechnung } from '../kopf.js'
 import { gefahrAntwort } from '../../stadtSprechen/antwort.js'
 import { stadtAntwort } from '../../josanStadt/antworten.js'
@@ -55,5 +57,19 @@ describe('eine Liste « in Gefahr »', () => {
     expect(fs.readFileSync('src/modules/assistent/components/AssistentFrage.jsx', 'utf8').match(/hatEineRechnung\(q, kontext\)/g)).toHaveLength(2)   // vor der Gegenprobe und vor dem Umschreiben (« bei Gefahr »)
     for (const t of ['Zeig mir den Plan dieser Woche', 'Wie viele Stunden hat Projekt Zwei?', 'Was liegt bei mir?']) expect(hatEineRechnung(t, k), t).toBe(false)
     expect(hatEineRechnung('Was ist der beste Plan für diese Woche?', { drole: null })).toBe(false); an(false); expect(hatEineRechnung('Wie viele Stunden sind in Gefahr?', k)).toBe(false)
+  })
+  it('der Wochenplan ist für dieses Profil nicht gelesen : « mindestens » und warum, nie eine halbe Zahl als ganze', async () => {
+    an(true); const w = welt(), b = { ...w, kern: { ...w.kern, wk: 'neu:2026-12-21', eo: {} }, D2: { f: [{ id: 'tuev-x', stt: 'Musterbau, Do 24.12.2026, 07:00–15:00 Uhr', st: 15 }] } }, nie = () => { throw new Error('nie') }
+    expect(wocheFehlt(b)).toBe(true); expect(wocheFehlt(w)).toBe(false); expect(wocheFehlt({ ...b, D1: { o: [O('Fern', '04.01.2027', 'ok')] } })).toBe(false)   // eine Woche ohne Schicht ist kein Fehler
+    const c = await mitOffen(ZAHL, b, nie); expect(gefahrZahl(c).satz).toMatch(/^Mindestens in Gefahr.*15 Std\. Arbeit, 1 Schicht\./); expect(gefahrZahl(c).fehlt[0]).toContain('Wochenplan')
+    expect((await gefahrAntwort(Q, c, null, { heute: HEUTE })).saetze.map((s) => s.text).join(' ')).toMatch(/mindestens in Gefahr.*Im Planspiel steht die ganze Woche/)
+    expect(gefahrZahl({ ...c, D2: { f: [] } })).toEqual({ zahl: null, grund: expect.stringContaining('Wochenplan') })
+    an(false); expect(await mitOffen(ZAHL, b, nie)).toBe(b)
+  })
+  it('wer in der Stadt mehr liest, wartet auf ihren Motor ; ohne Motor liest Wily sofort selbst', async () => {
+    const sicht = (p) => (p === 'fuhrpark' ? 'chefin' : p)
+    expect(vorsprung('fuhrpark', { an: () => true, sicht })).toBe(MIT_MS); expect(vorsprung('chefin', { an: () => true, sicht })).toBe(VORSPRUNG_MS); expect(vorsprung('fuhrpark', { an: () => false, sicht })).toBe(VORSPRUNG_MS)
+    const selbst = vi.fn(async () => 'teil'); expect(await zuerstDa(new Promise((ok) => setTimeout(() => ok('ganz'), 30)), selbst, { ms: MIT_MS })).toBe('ganz'); expect(selbst).not.toHaveBeenCalled()
+    expect(await zuerstDa(null, selbst, { ms: MIT_MS })).toBe('teil')
   })
 })
