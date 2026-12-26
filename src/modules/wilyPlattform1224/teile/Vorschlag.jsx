@@ -13,6 +13,7 @@
 //   · schritte : [{ id, wann, was, wo, gut }] ; `gut` : le nœud vert, ce qui est vérifié ; aucun pas → une seule colonne ;
 //   · klaeren  : ce qui reste à éclaircir (« Noch zu klären: 9 ») : à gauche, avant la réponse — on le voit avant de dire oui ; null → rien ;
 //   · laedt    : Smart calcule encore : pas de chiffre, une lueur à sa place ;
+//   · noch     : « Im Plan ist noch nichts geändert. » : la carte porte alors l'étiquette « Vorschlag » et un cadre en pointillé (26.12, le Chef) ; null → rien ;
 //   · children : la pièce qui existe, ouverte sous la carte, d'un seul tenant ; rien → la carte est fermée.
 //  Un geste qui manque : pas de bouton (jamais un bouton éteint).
 // ============================================================
@@ -23,13 +24,14 @@ import "../stil/smart.css";
 import "../stil/smart-fein.css";
 import "../stil/smart-offen.css";
 
-export default function Vorschlag({ ueber, um = null, zahl = null, einheit = "", satz = "", ja = null, neben = null, schritte = [], klaeren = null, laedt = false, children = null }) {
+export default function Vorschlag({ ueber, um = null, zahl = null, einheit = "", satz = "", ja = null, neben = null, schritte = [], klaeren = null, laedt = false, noch = null, children = null }) {
   const mitZahl = !laedt && zahl != null && zahl !== "", kann = (k) => !!(k && k.label && typeof k.onClick === "function"), offen = neben && typeof neben.offen === "boolean" ? neben.offen : undefined;
   return (
     <section className="wpl-vorschlag" data-anker="wily.smart.vorschlag" data-offen={children ? "" : undefined} aria-label={ueber}>
-      <div className="wpl-nacht" data-wege={schritte.length || undefined}>
+      <div className="wpl-nacht" data-wege={schritte.length || undefined} data-noch={noch ? "" : undefined}>
         <div className="wpl-nacht-stadt" aria-hidden="true" />
         <div className="wpl-nacht-links">
+          {noch ? <p className="wpl-nacht-noch"><b>{tt("Vorschlag")}</b><span>{noch}</span></p> : null}
           <p className="wpl-nacht-ueber"><i aria-hidden="true" /><span>{ueber}</span>{um ? <small>{um} {tt("Uhr")}</small> : null}</p>
           {laedt ? <i className="wpl-nacht-laedt" aria-hidden="true" /> : null}
           {mitZahl ? <h2 className="wpl-nacht-zahl"><b>{zahl}</b>{einheit ? <> <span>{einheit}</span></> : null}</h2> : satz ? <h2 className="wpl-nacht-wort">{satz}</h2> : null}
