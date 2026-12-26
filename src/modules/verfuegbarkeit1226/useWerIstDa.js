@@ -6,7 +6,7 @@ import { tabellenKlingelAn } from "../../data/tabellenKlingel1226.js";
 import { heuteIso } from "../../lib/dates.js";
 import { istNetzAusfall } from "../../lib/netzAusfall.js";
 import { tt } from "../../i18n.js";
-import { anwenden, montagVon, plusTage } from "./form.js";
+import { anwenden, montagVon, plusTage, zeileVon } from "./form.js";
 import { werIstDaAn } from "./schalter.js";
 import { lesen, nurZeile, warten } from "./tuer.js";
 
@@ -25,7 +25,7 @@ function useWartende(an) {
 /** Was noch auf dem Gerät wartet, gilt hier schon. */
 export function mitWartenden(d, w) {
   if (!d) return d; let zeilen = d.zeilen, geprueft = d.geprueft;
-  for (const e of w) if (!e.fehler) { if (e.zeilen) zeilen = anwenden(zeilen, e.zeilen).zeilen; else if (e.pruefen) geprueft = [...geprueft.filter((g) => g.woche !== e.pruefen), ...(e.an === false ? [] : [{ woche: e.pruefen, von_name: "", am: e.um }])]; }
+  for (const e of w) if (!e.fehler) { if (e.zeilen) zeilen = anwenden(zeilen, e.zeilen.map(nurZeile)).zeilen; else if (e.pruefen) geprueft = [...geprueft.filter((g) => g.woche !== e.pruefen), ...(e.an === false ? [] : [{ woche: e.pruefen, von_name: "", am: e.um }])]; }
   return zeilen === d.zeilen && geprueft === d.geprueft ? d : { ...d, zeilen, geprueft };
 }
 /** Der Stand für eine Woche (ohne `woche` : das gemeinsame Fenster). */
@@ -48,7 +48,8 @@ export async function schreiben(neue, stand) {
   const z = neue.map(nurZeile), { vorher } = anwenden(stand, z), ich = ++lauf; await queryClient.cancelQueries({ queryKey: [WURZEL] });
   inAllen((d) => ({ ...d, zeilen: anwenden(d.zeilen, z).zeilen }));
   try {
-    const r = await warten.sendenOderWarten({ id: neueId(), zeilen: z, um: new Date().toISOString() }, { frist: 4000 });
+    const r = await warten.sendenOderWarten({ id: neueId(), zeilen: z.map((x) => { const da = zeileVon(stand, x.ma_id, x.woche); return !da || da.am ? { ...x, erwartet: da ? da.am : null } : x; }), um: new Date().toISOString() }, { frist: 4000 });
+    if (r && r.konflikt && r.konflikt.length) { inAllen((d) => ({ ...d, zeilen: anwenden(anwenden(d.zeilen, vorher).zeilen, r.konflikt).zeilen })); return { ok: false, konflikt: r.konflikt, text: tt("Inzwischen hat jemand anders geantwortet. Nichts gespeichert, bitte noch einmal ansehen.") }; }
     if (r && r.wartet) return { ok: true, vorher: vorher.map(nurZeile), wartet: true };
     if (ich === lauf) { if (r && r.zeilen) inAllen((d) => ({ ...d, zeilen: anwenden(d.zeilen, r.zeilen).zeilen })); queryClient.invalidateQueries({ queryKey: [WURZEL] }); }
     return { ok: true, vorher: ((r && r.vorher && r.vorher.length ? r.vorher : vorher)).map(nurZeile) };

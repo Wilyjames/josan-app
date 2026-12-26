@@ -1,6 +1,6 @@
 // « Wer ist da? » · die drei Türen des Servers (Migration 20261226011500) und die Warteliste ohne Netz. Kein React.
 //  Ein Druck geht sofort hinaus ; ohne Netz bleibt er auf dem Gerät und geht später einmal hinaus (lib/warteliste.js, dieselbe wie die anderen Gesten).
-//  Kommt er spät an und hat inzwischen jemand anders (oder ein neuerer Druck) für dieselbe Person und Woche etwas gesagt, gilt das neuere Wort.
+//  Hat inzwischen jemand anders für dieselbe Person und Woche etwas gesagt, bleibt das andere Wort, und der Schirm sagt es (« erwartet » / « konflikt » der Tür).
 import { warteliste } from "../../lib/warteliste.js";
 import { rpcFehler } from "../../lib/netzAusfall.js";
 
@@ -8,13 +8,15 @@ const ruf = async (name, p) => { const { supabase } = await import("../../supaba
 export const nurZeile = (z) => ({ ma_id: z.ma_id, woche: z.woche, stand: z.stand || null, tage: z.tage || null, grund: z.grund || null });
 export const lesen = async (von, bis, { tuer = ruf } = {}) => { const d = (await tuer("verfuegbarkeit_woche_lesen", { p_von: von, p_bis: bis })) || {}; return { zeilen: d.zeilen || [], geprueft: d.geprueft || [], darf: d.darf_schreiben === true }; };
 
-/** Die Zeilen, die nach dem Warten noch gelten : am Server steht nichts Neueres. */
-export const nochGueltig = (zeilen, server, um) => zeilen.filter((z) => { const s = (server || []).find((x) => x.ma_id === z.ma_id && x.woche === z.woche); return !s || !s.am || !(Date.parse(s.am) > Date.parse(um)); });
+/** Was nach dem Warten noch gilt : `erwartet` = das « am », das beim Drücken da stand (null : keine Zeile). Steht jetzt ein anderes da, hat inzwischen jemand geantwortet, und das bleibt.
+ *  Ohne `erwartet` (Druck auf einen eigenen, noch nicht gesendeten Druck) geht die Zeile hinaus. */
+export const nochGueltig = (zeilen, server) => zeilen.filter((z) => { if (z.erwartet === undefined) return true; const s = (server || []).find((x) => x.ma_id === z.ma_id && x.woche === z.woche); return ((s && s.am) || null) === z.erwartet; });
+const mitErwartet = (z) => (z.erwartet === undefined ? nurZeile(z) : { ...nurZeile(z), erwartet: z.erwartet });
 
 export async function senden(e, { nachgeholt = false } = {}, tuer = ruf) {
   if (e.pruefen) return tuer("verfuegbarkeit_woche_pruefen", { p_woche: e.pruefen, p_an: e.an !== false });
-  let z = e.zeilen.map(nurZeile);
-  if (nachgeholt && z.length) { const w = z.map((x) => x.woche).sort(); z = nochGueltig(z, (await lesen(w[0], w[w.length - 1], { tuer })).zeilen, e.um); if (!z.length) return { zeilen: [], vorher: [] }; }
-  return tuer("verfuegbarkeit_woche_setzen", { p_zeilen: z });
+  let z = e.zeilen;
+  if (nachgeholt && z.length) { const w = z.map((x) => x.woche).sort(); z = nochGueltig(z, (await lesen(w[0], w[w.length - 1], { tuer })).zeilen); if (!z.length) return { zeilen: [], vorher: [] }; z = z.map(nurZeile); }
+  return tuer("verfuegbarkeit_woche_setzen", { p_zeilen: z.map(mitErwartet) });
 }
 export const warten = warteliste({ vor: "josan:plan:wer-ist-da:warten:", takt: true, senden: (e, wie) => senden(e, wie) });

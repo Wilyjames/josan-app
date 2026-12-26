@@ -12,15 +12,15 @@ describe("Wer ist da? : ohne Netz gedrückt", () => {
   let rufe, netz;
   beforeEach(() => { rufe = []; netz = false; warten._banc({ lager: lager(), uid: "k1", senden: (e, wie) => (netz ? senden(e, wie, async (n, p) => { rufe.push([n, p]); return n.endsWith("lesen") ? { zeilen: [] } : { zeilen: p.p_zeilen, vorher: [] }; }) : tot()) }); });
   it("bleibt auf dem Gerät, gilt hier schon, und geht einmal hinaus, wenn das Netz da ist", async () => {
-    const r = await warten.sendenOderWarten({ id: "g1", zeilen: [z("a", "nicht")], um: "2026-12-26T16:00:00Z" }); expect(r).toEqual({ wartet: true });
+    const r = await warten.sendenOderWarten({ id: "g1", zeilen: [z("a", "nicht", { erwartet: null })], um: "2026-12-26T16:00:00Z" }); expect(r).toEqual({ wartet: true });
     const w = await warten.wartende(); expect(mitWartenden({ zeilen: [z("a", "da")], geprueft: [] }, w).zeilen).toEqual([z("a", "nicht")]);
     netz = true; expect(await warten.nachholen()).toBe(1); expect(await warten.nachholen()).toBe(0);
-    expect(rufe.filter(([n]) => n === "verfuegbarkeit_woche_setzen").map(([, p]) => p.p_zeilen)).toEqual([[z("a", "nicht")]]); expect(await warten.wartende()).toEqual([]);
+    expect(rufe.filter(([n]) => n === "verfuegbarkeit_woche_setzen").map(([, p]) => p.p_zeilen)).toEqual([[z("a", "nicht")]]); expect(rufe[0][0]).toBe("verfuegbarkeit_woche_lesen"); expect(await warten.wartende()).toEqual([]);
   });
   it("ein neueres Wort am Server bleibt : nur der Rest geht hinaus", async () => {
-    const server = [{ ...z("a", "da"), am: "2026-12-26T17:00:00Z" }, { ...z("b", "da"), am: "2026-12-26T15:00:00Z" }];
-    expect(nochGueltig([z("a", "nicht"), z("b", "nicht"), z("c", "da")], server, "2026-12-26T16:00:00Z").map((x) => x.ma_id)).toEqual(["b", "c"]);
-    const raus = []; await senden({ zeilen: [z("a", "nicht")], um: "2026-12-26T16:00:00Z" }, { nachgeholt: true }, async (n) => { raus.push(n); return { zeilen: server }; }); expect(raus).toEqual(["verfuegbarkeit_woche_lesen"]);
+    const server = [{ ...z("a", "da"), am: "T17" }, { ...z("b", "da"), am: "T15" }];
+    expect(nochGueltig([z("a", "nicht", { erwartet: "T14" }), z("b", "nicht", { erwartet: "T15" }), z("c", "da", { erwartet: null }), z("a", "da")], server).map((x) => [x.ma_id, x.stand])).toEqual([["b", "nicht"], ["c", "da"], ["a", "da"]]);
+    const raus = []; await senden({ zeilen: [z("a", "nicht", { erwartet: null })] }, { nachgeholt: true }, async (n) => { raus.push(n); return { zeilen: server }; }); expect(raus).toEqual(["verfuegbarkeit_woche_lesen"]);
   });
   it("« Woche geprüft » wartet genauso ; ein abgelehnter Druck gilt nicht mehr", async () => {
     await warten.sendenOderWarten({ id: "p", pruefen: W, an: true, um: "2026-12-26T16:00:00Z" }); const w = await warten.wartende(), d = { zeilen: [], geprueft: [] };
