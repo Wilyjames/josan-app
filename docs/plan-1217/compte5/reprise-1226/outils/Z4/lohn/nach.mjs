@@ -1,0 +1,10 @@
+// Nachtrag nach dem Abschluss : Dezember ist zu, dann ändern sich zwei Zeiten ; bezahlt wird im Januar.
+import fs from "node:fs"; const L = await import("./jwlib.mjs"); const S = process.env.S, basis = L.J.welt(L.W, L.KONTEN, process.env.UHR.slice(0, 10));
+const welt = async (db) => { const r = await basis(db), ist = await L.J.holen(db, "state:ist", {}); const k = Object.keys(ist); console.log("Schlüssel", k.slice(0, 2));
+  const alba = k.filter((x) => ist[x].von === "22:00" && ist[x].ts.startsWith("2027-01-01")), bruno = k.filter((x) => /Bruno|jw-b/.test(x) && ist[x].ts.startsWith("2026-12-31")); console.log("Alba", alba, "Bruno", bruno);
+  for (const x of alba) ist[x] = { ...ist[x], bis: "06:30", ts: "2027-01-05T08:00:00Z" }; for (const x of bruno) ist[x] = { ...ist[x], bis: "18:00", ts: "2027-01-05T08:00:00Z" };
+  await L.J.setzen(db, "state:ist", ist); await L.J.setzen(db, "state:monatsabschluss", JSON.parse(fs.readFileSync(`${S}/lohnz/dez-ab.json`, "utf8"))); await L.J.spiegeln(db); return r; };
+const bank = await L.start({ welt }); const s = await L.lohn(bank), p = s.page; console.log("JANUAR\n" + (await L.zeilen(s)).join("\n"));
+const AUS = `${S}/lohnz/nach`; fs.mkdirSync(AUS, { recursive: true }); for (const n of ["CSV", "DATEV"]) { const d = p.waitForEvent("download", { timeout: 15000 }).catch(() => null); await p.locator("button", { hasText: new RegExp(`^\\W*${n}\\W*$`) }).first().click(); await p.waitForTimeout(900); const f = p.locator(".frage-bg").last(); if (await f.count()) { console.log("[Frage]", (await f.innerText()).replace(/\n+/g, " | ").slice(0, 500)); await f.locator("button").last().click(); } const x = await d; if (x) await x.saveAs(`${AUS}/${n}-jan.csv`); else console.log(n, "keine Datei"); }
+await L.zurueck(s); console.log("DEZEMBER\n" + (await L.zeilen(s)).join("\n")); const t = await L.text(s); console.log(t.slice(t.indexOf("MONATSABSCHLUSS"), t.indexOf("Wily denkt")).slice(0, 1500)); await p.screenshot({ path: `${S}/lohnz/nach-dez.png`, fullPage: true });
+await bank.zu(); process.exit(0);

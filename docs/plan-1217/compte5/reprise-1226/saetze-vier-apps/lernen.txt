@@ -1,0 +1,292 @@
+zwilling:oeffnen:das|kannst du das bitte im zwilling aufmachen
+zwilling:oeffnen:das|Das würde ich mir gern in der Stadt anschauen, also im Zwilling.
+zwilling:oeffnen:das|ab in den zwilling damit
+zwilling:oeffnen:das|Wo liegt das denn im Zwilling? Bring mich hin.
+zwilling:oeffnen:das|mach des amoi im Zwilling auf
+zwilling:oeffnen:das|nu zeich mir das ma im Zwilling
+zwilling:oeffnen:das|Wies mi dat mal in'n Zwilling
+zwilling:oeffnen:das|Im Zwilling weiter, gleiche Sache.
+zwilling:oeffnen:das|äh ja genau das und jetzt das ganze bitte im zwilling zeigen
+zwilling:oeffnen:das|Könnten Sie mir den Vorgang, über den wir gerade sprachen, im Zwilling darstellen?
+zwilling:oeffnen:das|spring damit rüber in den Zwiling
+zwilling:oeffnen:das|du zeigen das in Zwilling bitte
+zwilling:oeffnen:das|Ich will sehen, wie das im Zwilling aussieht
+zwilling:oeffnen:das|Und dieselbe Stelle jetzt im Zwilling, bitte.
+zwilling:oeffnen:das|flieg mich im zwilling dahin
+zwilling:oeffnen:das|Dat will ich ens em Zwilling sinn
+zwilling:oeffnen:das|Lass uns das in der Zwillingsstadt weiter anschauen
+zwilling:oeffnen:das|hol mir die baustelle von eben im zwilling her
+zwilling:oeffnen:das|Zwilling auf, und zwar genau zu dem, was du grad gesagt hast
+smart:oeffnen:das|Mach das in Smart auf
+smart:oeffnen:das|damit will ich in smart weitermachen
+smart:oeffnen:das|Bring mich in Smart genau dahin.
+smart:oeffnen:das|zeig mir das mal in der smart app
+smart:oeffnen:das|Öffne den eben besprochenen Punkt bitte in Smart.
+smart:oeffnen:das|ok und das jetzt bei smart aufrufen
+smart:oeffnen:das|De Sach mechat i im Smart weidamacha
+smart:oeffnen:das|Mach dat ens en Smart op
+smart:oeffnen:das|Ich erledige das lieber gleich in Smart, geh mal hin
+smart:oeffnen:das|spring in smart zu der aufgabe von grade
+smart:oeffnen:das|nee nicht hier, in Smart will ich das sehen
+smart:oeffnen:das|das da in Smart machen auf, bitte
+smart:oeffnen:das|Kannst du mich damit rüber zu Smart schicken?
+smart:oeffnen:das|mach das mal in smard auf
+smart:oeffnen:das|Mok dat mol in Smart open
+smart:oeffnen:das|Gönnse das ma in Smart offmachen
+smart:oeffnen:das|Den Fall hätte ich jetzt gern in Smart vor mir.
+smart:oeffnen:das|wechsel zu smart und bleib bei dem thema
+smart:oeffnen:das|Rüber zu Smart damit
+smart:oeffnen:das|also das was wir grad hatten das bitte in smart öffnen danke
+team:oeffnen:das|Zeig mir den Chat dazu in Team
+team:oeffnen:das|öffne das mal in team
+team:oeffnen:das|Gibt es dazu was in Team? Mach mir den Verlauf auf.
+team:oeffnen:das|spring in team zu der unterhaltung darüber
+team:oeffnen:das|Ich möchte das in Team weiter besprechen, bitte dorthin wechseln.
+team:oeffnen:das|bring mich im team chat zu der sache von eben
+team:oeffnen:das|Geh damit in Team
+team:oeffnen:das|Des schaug ma uns im Team o, mach auf
+team:oeffnen:das|Mach in Team mal den Chat uff, wo's darum geht
+team:oeffnen:das|Do geiht dat in Team wieder, maak mol open
+team:oeffnen:das|Jangk domet ens noh Team erüvver
+team:oeffnen:das|den chatt dazu in team bitte aufmachn
+team:oeffnen:das|du machen auf Team für das hier
+team:oeffnen:das|Bitte öffnen Sie in Team die Gruppe zu diesem Vorgang.
+team:oeffnen:das|ich will lesen was die in team dazu geschrieben haben, zeig
+team:oeffnen:das|wechsel mal nach team, selbes thema
+team:oeffnen:das|Das Gespräch dazu, in Team, aufmachen.
+team:oeffnen:das|kannste mich damit direkt in den richtigen Team Chat bringen
+team:oeffnen:das|Team auf, genau an der Stelle
+team:oeffnen:das|hm okay dann zeig mir das halt in team
+zwilling:oeffnen:name|Öffne die Baustelle Musterstadt im Zwilling.
+zwilling:oeffnen:name|wo steht alba grade im zwilling zeig mal
+zwilling:oeffnen:name|flieg im zwilling nach testdorf
+zwilling:oeffnen:name|Ich möchte das Haus vom Kunden Probeheim im Zwilling sehen
+zwilling:oeffnen:name|den bus mit der nummer 14 im zwilling suchen und zeigen
+zwilling:oeffnen:name|Geh ma im Zwilling zum Bruno nüber
+zwilling:oeffnen:name|Zoig mir amoi d'Cleo im Zwilling
+zwilling:oeffnen:name|Wies mi Testdörp in'n Zwilling, also Testdorf
+zwilling:oeffnen:name|Donn mer ens dä Enno em Zwilling zeije
+zwilling:oeffnen:name|Bitte die Nachtschicht in Probeheim im Zwilling aufrufen.
+zwilling:oeffnen:name|zwilling baustelle probeheim
+zwilling:oeffnen:name|Könntest du den Transporter von Cleo im Zwilling einblenden?
+zwilling:oeffnen:name|mach zwilling auf bei Schicht Samstag Testdorf
+zwilling:oeffnen:name|Im Zwilling einmal zu Bruno bitte
+zwilling:oeffnen:name|ich brauch den tankbeleg von alba im zwiling
+zwilling:oeffnen:name|Bring mich im Zwilling zur Gleisbaustelle am Bahnhof Musterstadt
+zwilling:oeffnen:name|du mir zeigen Baustelle Testdorf in Zwilling
+zwilling:oeffnen:name|Such den Kunden Musterstadt Bau in der Zwillingsstadt raus und geh hin
+zwilling:oeffnen:name|äh zeig mal im zwilling die frühschicht von enno am montag
+smart:oeffnen:name|Öffne die Schicht von Alba in Smart
+smart:oeffnen:name|smart auf für baustelle testdorf
+smart:oeffnen:name|Zeig mir in Smart die Aufgabe Unterweisung Bruno.
+smart:oeffnen:name|geh in smart mal auf enno
+smart:oeffnen:name|Den Hotelbeleg von Cleo bitte in Smart aufrufen
+smart:oeffnen:name|Mach in Smart den Kunden Probeheim auf, ich muss da was eintragen
+smart:oeffnen:name|I brauch an Bruno sei Schicht im Smart, mach auf
+smart:oeffnen:name|Mach ma in Smart de Baustelle Musterstadt off
+smart:oeffnen:name|Maak in Smart mol den Bus twölf open
+smart:oeffnen:name|Jank en Smart ens op et Alba
+smart:oeffnen:name|ich will in smart zum tankbelg vom enno
+smart:oeffnen:name|Können Sie mir in Smart die offene Rechnung an Musterstadt Gleisbau anzeigen?
+smart:oeffnen:name|bitte Smart, Schicht morgen Probeheim, aufmachen
+smart:oeffnen:name|In Smart weiter mit Cleo
+smart:oeffnen:name|ruf in smart die nachtschicht vom freitag in testdorf auf
+smart:oeffnen:name|Smart öffnen bei Aufgabe Warnwesten bestellen
+smart:oeffnen:name|du gehen Smart, Bruno Stunden zeigen
+smart:oeffnen:name|spring rüber in smart zum fahrzeug mit dem kaputten rücklicht, der weiße sprinter
+smart:oeffnen:name|Ich hätte gern Albas Urlaubsantrag in Smart offen.
+smart:oeffnen:name|wo ist die Baustelle Probeheim in Smart, bring mich da hin
+team:oeffnen:name|Öffne den Chat mit Enno in Team
+team:oeffnen:name|team chat testdorf aufmachen
+team:oeffnen:name|Zeig mir in Team die Gruppe Baustelle Musterstadt.
+team:oeffnen:name|geh mal in team zu alba
+team:oeffnen:name|Was hat Bruno in Team geschrieben? Mach den Chat auf.
+team:oeffnen:name|Bitte rufen Sie in Team die Unterhaltung mit Cleo auf.
+team:oeffnen:name|Mach an Chat vom Enno auf im Team, geh weida
+team:oeffnen:name|Zeich ma in Team de Gruppe Nachtschicht Probeheim
+team:oeffnen:name|Maak in Team mol den Snack mit Bruno open
+team:oeffnen:name|Donn en Team ens dä Chat mem Cleo op
+team:oeffnen:name|ich muss in team in den kanal von probeheim
+team:oeffnen:name|Team, Kunde Musterstadt, Verlauf zeigen
+team:oeffnen:name|bring mich in team zur gruppe wo die schicht am donnerstag in testdorf drin is
+team:oeffnen:name|du bitte öffnen Team mit Alba
+team:oeffnen:name|In Team hätte ich gern das Gespräch über Brunos Tankbeleg offen
+team:oeffnen:name|wechsle nach team in den schat mit cleo
+team:oeffnen:name|Kannst du mir in Team den Chat zum Bus 14 raussuchen und aufmachen?
+team:oeffnen:name|enno in team bitte
+team:oeffnen:name|Ich will bei Team in die Disporunde Musterstadt rein
+team:oeffnen:name|spring in team zur aufgabe schutzhelme prüfen
+zwilling:oeffnen:nichts|Mach den Zwilling auf
+zwilling:oeffnen:nichts|Ich möchte in den Zwilling.
+zwilling:oeffnen:nichts|zeig mir mal die stadt vom zwilling
+zwilling:oeffnen:nichts|Bring mich bitte zum Zwilling rüber
+zwilling:oeffnen:nichts|Starte den digitalen Zwilling
+zwilling:oeffnen:nichts|geh in zwilling
+zwilling:oeffnen:nichts|Mach an Zwilling auf, sei so guad
+zwilling:oeffnen:nichts|Mach ma dn Zwilling off
+zwilling:oeffnen:nichts|Maak mol den Zwilling open
+zwilling:oeffnen:nichts|Donn ens dä Zwilling op
+zwilling:oeffnen:nichts|Würden Sie bitte die Zwilling-App öffnen?
+zwilling:oeffnen:nichts|ich will rein in den zwilling wie komm ich da hin mach mal
+zwilling:oeffnen:nichts|zwiling aufmachen bitte
+zwilling:oeffnen:nichts|Wechsel zum Zwilling
+zwilling:oeffnen:nichts|Jetzt gehen wir mal in den Zwilling, los
+zwilling:oeffnen:nichts|kannst du kurz den zwilling anzeigen
+zwilling:oeffnen:nichts|Zwilling bitte
+zwilling:oeffnen:nichts|hey wily ruf mal den zwilling auf
+zwilling:oeffnen:nichts|du machen Zwilling auf für mich
+smart:oeffnen:nichts|smart aufmachen
+smart:oeffnen:nichts|Ich muss mal kurz in Smart rein.
+smart:oeffnen:nichts|Bitte zur Smart-App wechseln
+smart:oeffnen:nichts|Mach amoi as Smart auf
+smart:oeffnen:nichts|Mach ma Smart uff, nu
+smart:oeffnen:nichts|Go mol na Smart röver
+smart:oeffnen:nichts|Maach ens Smart op
+smart:oeffnen:nichts|Könnten Sie Smart für mich starten?
+smart:oeffnen:nichts|ich will smart
+smart:oeffnen:nichts|zeig mir meine tagesliste in smart
+smart:oeffnen:nichts|wily smart bitte
+smart:oeffnen:nichts|smrt öffnen
+smart:oeffnen:nichts|Ruf mir doch schnell Smart auf, danke dir
+smart:oeffnen:nichts|Smart machen auf bitte ich arbeiten
+smart:oeffnen:nichts|so feierabend hier jetzt geh mal rüber in smart
+smart:oeffnen:nichts|Lass uns zu Smart springen
+smart:oeffnen:nichts|Wo ist Smart? Mach's mir auf.
+smart:oeffnen:nichts|schalt um auf die Smart App
+team:oeffnen:nichts|Öffne Team
+team:oeffnen:nichts|mach mal team auf
+team:oeffnen:nichts|Bring mich in die Team-App.
+team:oeffnen:nichts|zeig mir meine chats in team
+team:oeffnen:nichts|Ich will kurz in Team reinschauen, mach auf
+team:oeffnen:nichts|team app starten
+team:oeffnen:nichts|Mach gschwind des Team auf, de App
+team:oeffnen:nichts|Mach ma de Team-App off
+team:oeffnen:nichts|Maak Team mol open, bidde
+team:oeffnen:nichts|Maach mer ens de Team App op
+team:oeffnen:nichts|Wären Sie so nett und würden Team öffnen?
+team:oeffnen:nichts|jetzt bitte einmal rüber nach team
+team:oeffnen:nichts|Team auf!
+team:oeffnen:nichts|ich möchte in team
+team:oeffnen:nichts|wily geh in die chats also in team mein ich
+team:oeffnen:nichts|Teamm öffnen
+team:oeffnen:nichts|du mir aufmachen Team App
+team:oeffnen:nichts|Spring mal eben in Team, ich glaub da ist was Neues
+team:oeffnen:nichts|Kannst du die Chat-App Team aufrufen?
+team:schreiben:das|Schreib das in Team
+team:schreiben:das|stell das mal bei team rein
+team:schreiben:das|Poste das bitte in Team, damit es alle sehen.
+team:schreiben:das|kannst du das den anderen in team mitteilen
+team:schreiben:das|Hau das in den Team Chat
+team:schreiben:das|Bitte übernehmen Sie die eben genannten Angaben als Nachricht in Team.
+team:schreiben:das|Schreib des eine ins Team, bittschön
+team:schreiben:das|Schreib das ma in Team nei
+team:schreiben:das|Schriev dat mol in Team rin
+team:schreiben:das|Schriev dat ens en Team, dat et jeder weiß
+team:schreiben:das|teil deine antwort in team
+team:schreiben:das|das hier du schreiben in Team
+team:schreiben:das|Gib das über Team an die Kollegen weiter
+team:schreiben:das|ja super und das jetzt genau so in team posten
+team:schreiben:das|Leite die Zusammenfassung von eben in Team weiter
+team:schreiben:das|schick das ma in team rum
+team:schreiben:das|Das gehört in Team, setz es da rein.
+team:schreiben:das|mach aus dem was du gerade gesagt hast eine nachricht in team
+team:schreiben:das|schreibs in tema rein
+team:schreiben:das|Kannst du die Info von grad in Team veröffentlichen?
+-|kann der zwilling auch schichten planen
+-|Schalte den Zwilling aus
+-|mach den zwilling wieder an
+-|Wie viele Aufgaben hat der Zwilling gestern allein erledigt?
+-|Warum hat der Zwilling Bruno nach Testdorf eingeteilt?
+-|Der Zwilling soll heute nichts mehr alleine machen.
+-|is der zwilling grad aktiv
+-|Was ist eigentlich der Zwilling?
+-|Ich hab einen Zwillingsbruder, der arbeitet auch auf der Baustelle
+-|Alba hat Zwillinge bekommen und braucht Elternzeit
+-|enno ist sternzeichen zwilling glaub ich
+-|Hat der Zwilling die Mail an den Kunden schon rausgeschickt?
+-|stopp den zwilling sofort
+-|Darf der Zwilling ohne mich Belege freigeben?
+-|Der Zwilling hat sich gestern bei den Stunden vertan
+-|Kann i am Zwilling vertraun?
+-|Wat hett de Zwilling vondaag allens maakt?
+-|Wat hät dä Zwilling jestern jedonn?
+-|Was gann'n der Zwilling alles?
+-|Zwilling pausieren bis Montag
+-|Erklär mir, wie der Zwilling zu dieser Entscheidung kam.
+-|Zwilling warum machen falsche Schicht für mich
+-|wie viel kostet uns der zwilling im monat
+-|Ich finde den Zwilling richtig gut gelungen.
+-|Der Zwilling hat gemeint, in Probeheim fehlt einer. Stimmt das?
+-|Aktiviere den Zwilling für die Nachtschichten
+-|gestern war ich im zwilling, das hat ewig geladen
+-|Bitte den Zwilling auf Automatik stellen
+-|Was hat der Zwilling mit Cleos Krankmeldung gemacht?
+-|Mein Team ist heute komplett
+-|wer ist morgen in meinem team
+-|Mein Team braucht noch zwei Sicherungsposten für Testdorf.
+-|das team von bruno steht noch am tor
+-|Wie viele Leute sind im Team Musterstadt?
+-|Ich bin mit dem Team auf dem Weg nach Probeheim
+-|team ist da, wir fangen an
+-|Unser Team hatte heute eine Stunde Pause.
+-|Setz Enno in ein anderes Team
+-|Mei Team is no ned do
+-|Mien Team is al in Testdorf
+-|Uns Team es hück ärch möd
+-|Mei Team hat geene Westen mehr
+-|mein Team kommen spät, Stau auf Autobahn
+-|Alba ist neu im Team, wer lernt sie an?
+-|Gute Arbeit, sag dem Team danke von mir
+-|Wer leitet das Team in der Nachtschicht?
+-|Teamarbeit läuft bei uns gerade nicht so gut
+-|Ich brauche ein Team aus vier Leuten für Samstag.
+-|wir sind ein super team wily
+-|Gestern hat in Team keiner geantwortet.
+-|Wie lösche ich eine Nachricht in Team?
+-|Team funktioniert auf meinem Handy nicht
+-|kann ich in team auch fotos verschicken
+-|Schreib Enno, dass er morgen um sechs in Testdorf sein soll
+-|sag alba bitte ich komm zehn minuten später
+-|Schick Bruno eine Nachricht: Der Schlüssel liegt im Bus.
+-|schreib cleo ob sie am samstag kann
+-|Teile Bruno mit, dass die Schicht in Probeheim ausfällt.
+-|Schreib dem Enno, er soi an Helm mitbringa
+-|Schriev Alba, dat ik krank bün
+-|Sach ens dem Bruno, dat de Zoch späder kütt
+-|du schreiben Cleo, ich brauchen neue Schuhe
+-|Schick dem Kunden Musterstadt eine Mail, dass wir pünktlich anfangen
+-|Schreib Alba in Team, dass der Bus vollgetankt ist
+-|Richte Enno aus, er möchte mich bis 14 Uhr zurückrufen.
+-|smartphone akku leer kann ich die stunden später melden
+-|Brauch ich für die Baustelle ein Diensthandy oder reicht mein Smartphone?
+-|Alba hat ihr Smartphone im Bus liegen lassen
+-|Das war ja smart von dir
+-|Bruno fährt privat einen Smart
+-|parkt da ein smart vor dem tor in probeheim
+-|Wir haben jetzt eine Smartwatch für die Alarmierung bekommen, darf ich die im Gleis tragen?
+-|Mei Smartphone geht nimma o
+-|Welche Aufgaben sind in Smart heute noch offen?
+-|Wie trage ich in Smart meine Stunden ein?
+-|smart stürzt bei mir dauernd ab
+-|Hat Cleo die Aufgabe in Smart schon abgehakt?
+-|Was ist der Unterschied zwischen Smart und Team?
+-|In Smart stand gestern eine andere Uhrzeit
+-|Smart nix gehen auf mein Handy
+-|Was kann Smart eigentlich alles?
+-|Wie komme ich in der Stadt am schnellsten zum Bahnhof?
+-|in der stadt is heut alles gesperrt wegen demo
+-|Die Stadt Musterstadt hat uns die Genehmigung geschickt.
+-|Gibt es in Testdorf in der Stadt ein Hotel für sechs Leute?
+-|Mir san grad in da Stadt beim Tanken
+-|Ich war in de Stadt un heff nee Hanschen köfft
+-|Stau in der Innenstadt, wir kommen später
+-|Wie groß ist die Stadt Probeheim?
+-|Kannst du bei der Stadt wegen der Parkausweise nachfragen?
+-|parken in stadt wie teuer ich muss zahlen selber
+-|Öffne mir den Dienstplan von nächster Woche
+-|zeig mir das nochmal
+-|Schreib das auf die Einkaufsliste
+-|mach das tor in testdorf auf wir stehen davor
+-|Das hat der Zwilling mir gestern schon gezeigt, danke
+-|Bitte nicht in Team posten, das bleibt unter uns.
+-|Nein, ich will jetzt nicht in den Zwilling wechseln
