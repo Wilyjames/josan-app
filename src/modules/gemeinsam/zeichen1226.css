@@ -1,0 +1,15 @@
+/* 26.12.2026 · CSS-BUERO : ein Zeichen in der Zeile, gezeichnet statt bunt, so groß wie sein Text */
+.zeichen{display:inline-flex;align-items:center;vertical-align:-.15em;color:var(--tx-muted)}
+.kf-chip>.zeichen,.btn-ghost>.zeichen,.linkbtn>.zeichen{color:inherit}
+.antrag-ic>.sec-ic{display:inline-flex;color:#fff}
+/* Kosten & Erlöse : die Tage einer Baustelle stehen nebeneinander, nicht jeder auf einer eigenen Zeile über die ganze Breite ; die Teile einer Zahl bleiben eine volle Zeile */
+.shell .content .tbl.bst-days:not(#_){display:block;width:100%}
+.shell .content .tbl.bst-days:not(#_)>thead,.shell .content .tbl.bst-days:not(#_)>tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(11rem,100%),1fr))}
+.shell .content .tbl.bst-days:not(#_)>thead{grid-template-columns:1fr}
+.shell .content .tbl.bst-days:not(#_) tr{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0;background:none}
+.shell .content .tbl.bst-days:not(#_) :is(th,td){display:block;width:auto;padding:.5rem .625rem}
+.shell .content .tbl.bst-days:not(#_)>tbody>tr{border:0;border-bottom:1px solid var(--linie-weich)}
+.shell .content .tbl.bst-days:not(#_)>tbody>tr>td{border:0;box-shadow:none}
+.shell .content .tbl.bst-days:not(#_)>tbody>.zt-zeile{grid-column:1/-1}.shell .content .tbl.bst-days:not(#_)>tbody>.zt-zeile>td{flex:1 1 auto;min-width:0}
+.zeichen-punkt{display:inline-block;width:.5rem;height:.5rem;margin-inline-end:.25rem;border-radius:50%;vertical-align:.08em;background:var(--st-ok,#2E7D4F)}
+.zeichen-punkt[data-farbe=rot]{background:var(--st-gefahr)}.zeichen-punkt[data-farbe=orange]{background:var(--st-warn)}

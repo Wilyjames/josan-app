@@ -13532,7 +13532,7 @@ function Antraege({antraege:antraegeRoh,setAntraege,toast,drole,msgs,setMsgs,dat
       return(<SecZu key={st} falte={false} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
         {list.length?list.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;const locked=a.fileId&&!seenAU.has(a.id);
           return(<div key={a.id} className="antrag-row" data-anker="teamleiter-antrag-urlaub" data-id={a.id} data-typ={a.typ}>
-            <span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>
+            <span className="antrag-ic" style={{background:M.c}}>{secIkone(M.ic)}</span>
             <div className="antrag-body"><div className="antrag-t"><b>{a.name}</b> · {tt(M.label)} <WartetAufNetz schluessel="state:antraege" id={a.id} klasse="wchip amber" wort="noch nicht beim Server"/></div>
               {/* n°475 (constat VT2609 n°10) : le TYPE est une clef de
                   dictionnaire, le texte de l'homme n'en est pas une. */}
@@ -21542,7 +21542,7 @@ function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zuru
         réclamation était ouverte. */}
     {meine.length?<div className="antr-list" data-testid="antr-meine">{meine.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;
       return(<div key={a.id} className="antr-item">
-        <span className="antrag-ic sm" style={{background:M.c}}>{M.ic}</span>
+        <span className="antrag-ic sm" style={{background:M.c}}>{secIkone(M.ic)}</span>
         {/* n°475 (constat VT2609 n°10) : l'homme a choisi son type dans SA
             langue ; il le relit dans SA langue. Le texte qu'il a écrit, lui,
             ne passe par aucun dictionnaire. */}
@@ -21983,7 +21983,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005
     sendetRef.current=false;setBusy(false);};
   return(<div className={"modal-bg"+(typ==="urlaub"?" mx-q-ub-bg":"")} onClick={e=>e.target===e.currentTarget&&onClose()}><RueckTaste zu={onClose}/>
     <div className={"modal"+(typ==="urlaub"?" mx-q-ub":"")} role="dialog" aria-modal="true" aria-label={tt(M.label)}>
-      <div className={"modal-h"+(typ==="urlaub"?" mx-q-ub-h":"")}>{typ==="urlaub"?<span className="mx-tic mx-q-ub-ic" aria-hidden="true"><LinienIcon name="sonne" size={19}/></span>:<span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>}
+      <div className={"modal-h"+(typ==="urlaub"?" mx-q-ub-h":"")}>{typ==="urlaub"?<span className="mx-tic mx-q-ub-ic" aria-hidden="true"><LinienIcon name="sonne" size={19}/></span>:<span className="antrag-ic" style={{background:M.c}}>{secIkone(M.ic)}</span>}
         <b>{tt(M.label)}{(z=>z.kommtAn&&<small className="antrag-an"> {tt("an")} {tt(z.kommtAn)}</small>)(antragZielMitGlocke(typ))}</b><button className={"m-x"+(typ==="urlaub"?" mx-q-ub-x":"")} onClick={onClose} aria-label={tt("Schließen")}>{typ==="urlaub"?<LinienIcon name="kreuz" size={18}/>:tt("×")}</button></div>{(z=>z.kommtAn&&<div className="antrag-ziel" data-anker="antrag.ziel"><span>{tt("Kommt an")} <b>{tt(z.kommtAn)}</b></span><span>{tt("Entscheidet")} <b>{z.entscheiden.map(r=>DROLE_LABEL[r]||r).join(" · ")}</b></span></div>)(antragZielMitGlocke(typ))}
       {typ==="urlaub"&&<>
         {/* Bloc 10 (mission 48) : la VORLAGE officielle téléversée par la

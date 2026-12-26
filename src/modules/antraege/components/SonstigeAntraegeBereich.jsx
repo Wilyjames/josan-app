@@ -4,7 +4,7 @@
 //    teamleiter voient tout). genehmigen/ablehnen + Dokumentation.
 //    + Protocole des Check-ins (Pünktlichkeit → Note objective).
 // ============================================================
-import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
+import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import { tt } from "../../../i18n.js"; import { namenUngelesen } from "../../verwaltung/nameUngelesen1223.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
 import { dateLabel, berlinZeit } from "../../../lib/dates.js"; import { useTauschAutoUmsetzen } from "../../autopilotPlanung/tauschAuto.js";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)
 import { euro, clean } from "../../../lib/format.js"; import { ohneGrundOk, KEIN_GRUND } from "../ohneGrund.js";
@@ -168,15 +168,15 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
   return (
     <div className={"kf-item " + st.farbe} data-anker={"antrag." + a.id} data-such-key={antragSchluessel(a)}>
       <div className="kf-item-h">
-        <b className="kf-item-t">{ti.ic} {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
+        <b className="kf-item-t">{zeichen(ti.ic)} {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
         <span className="grow" />
         {a.typ === "vorschuss" && a.betrag != null && vorschussBetragSichtbar(drole) && <span className="kf-chip grau">{euro(a.betrag)}</span>}
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span><WartetAufNetz schluessel="state:sonstige_antraege" liste="antraege" id={a.id} klasse="kf-chip orange" wort="noch nicht beim Server" />
       </div>
       <div className="kf-item-z">
         <span>➜ {tt("zuständig")}: {zustaendigFuer(a.typ).map(rolleLabel).join(" / ")}</span>
-        {a.zielMitarbeiterId && <span>🔄 {tt("mit")}: {maName(mitarbeiter, a.zielMitarbeiterId)}</span>}
-        <span>📅 {tagLbl(a.createdAt)}</span>
+        {a.zielMitarbeiterId && <span>{zeichen("🔄")} {tt("mit")}: {maName(mitarbeiter, a.zielMitarbeiterId)}</span>}
+        <span>{zeichen("📅")} {tagLbl(a.createdAt)}</span>
       </div>
       {a.grund && <div className="kf-item-g">{a.grund}</div>}
       {/* 03.09.2026 — le décideur voit POURQUOI une ligne est tombée sans lui :
@@ -208,7 +208,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
                 quelqu'un s'en occupe ; « Rückfrage » rend la balle au
                 demandeur au lieu de le laisser attendre un refus. */}
             {ANTRAG_UEBERGANG[a.status].includes("pruefung") &&
-              <button className="btn-ghost sm" onClick={() => wrap("pruefung")}>👁 {tt("In Prüfung nehmen")}</button>}
+              <button className="btn-ghost sm" onClick={() => wrap("pruefung")}>{zeichen("👁")} {tt("In Prüfung nehmen")}</button>}
             {ANTRAG_UEBERGANG[a.status].includes("rueckfrage") &&
               <button className="btn-ghost sm" disabled={!clean(notiz)}
                 title={clean(notiz) ? "" : tt("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen")}
@@ -252,7 +252,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
             onClick={zuruecknehmen}>↩ {tt("Entscheidung zurücknehmen")}</button>
         </div>}
       {a.status === "genehmigt" && Array.isArray(a.abzuege) && a.abzuege.length > 0 &&
-        <div className="fns">💶 {tt("Vom Lohn abgezogen")} — {tt("Stornieren")}: {tt("Lohn")}</div>}
+        <div className="fns">{zeichen("💶")} {tt("Vom Lohn abgezogen")} — {tt("Stornieren")}: {tt("Lohn")}</div>}
       {a.status === "kollege" && (
         <div className="antrag-kollege-antwort">
           <div className="fns">⏳ {tt("Wartet auf die Zusage von")} {maName(mitarbeiter, a.zielMitarbeiterId)}</div>
@@ -309,7 +309,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
               <button className="btn-prim" disabled={!tauschAnwenden}
                 title={tauschAnwenden ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}
                 data-geste="antrag-tausch-eintragen" data-id={a.id} onClick={umsetzen}>
-                🔄 {tt("Tausch jetzt im Plan eintragen")}</button>
+                {zeichen("🔄")} {tt("Tausch jetzt im Plan eintragen")}</button>
               <span className="fns">{tt("Erst dieser Klick ändert den Plan.")}</span>
             </div>)}
       {a.status === "umgesetzt" &&
@@ -335,10 +335,10 @@ export function PapierkorbKarte({ a, sa, drole, toast, mitarbeiter = [] }) {
   return (
     <div className="kf-item grau" data-anker="antrag.papierkorb" data-id={a.id}>
       <div className="kf-item-h">
-        <b className="kf-item-t">🗑 {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
+        <b className="kf-item-t">{zeichen("🗑")} {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
         <span className="grow" />
         {a.typ === "vorschuss" && a.betrag != null && vorschussBetragSichtbar(drole) && <span className="kf-chip grau">{euro(a.betrag)}</span>}
-        <span className="kf-chip grau">📅 {tagLbl(a.deletedAt)}</span>
+        <span className="kf-chip grau">{zeichen("📅")} {tagLbl(a.deletedAt)}</span>
       </div>
       {a.grund && <div className="kf-item-g">{a.grund}</div>}
       {(kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a)) &&
@@ -517,7 +517,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
         // statut, c'est un oubli — et il ne se cherche pas, il se voit.
         const schlaeft = liegengebliebene(offen);
         return <section className={"sec antrag-einzeln " + typ} key={typ}>
-          <div className="sec-h"><span className="sec-n">{info.ic}</span>
+          <div className="sec-h"><span className="sec-n">{secIkone(info.ic)}</span>
             <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({saGefallen && !offen.length ? "—" : offen.length} {tt("offen")}{offen.some((x) => !antragWartetAufEntscheidung(x.status)) ? ` · ${offen.filter((x) => antragWartetAufEntscheidung(x.status)).length} ${tt("zu entscheiden")}` : ""})</span>{/* audit 10.11 Urlaub m3 : un Vorschuss genehmigt reste « offen » (sa retenue est due, n°69) — le titre dit combien attendent encore la décision */}
             {schlaeft.length > 0 &&
               <span className="kf-chip orange" style={{ marginLeft: 8 }}>
@@ -570,7 +570,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
               const pi = puenktlichkeitInfo(c.stufe);
               return (
                 <div key={c.id} className={"kf-item " + pi.farbe}>
-                  <div className="kf-item-h"><b className="kf-item-t">{pi.ic} {maName(mitarbeiter, c.mitarbeiterId)}</b>
+                  <div className="kf-item-h"><b className="kf-item-t"><i className="zeichen-punkt" data-farbe={pi.farbe} aria-hidden="true" /> {maName(mitarbeiter, c.mitarbeiterId)}</b>
                     <span className="grow" /><span className="kf-chip grau">{c.baustelle || "—"}</span>
                     <span className={"kf-chip " + pi.farbe}>{tt(pi.label)}{c.minuten > 0 ? ` · ${dauerWort(c.minuten)}` : ""}</span></div>
                   <div className="kf-item-z"><span>🕒 {zeitLbl(c.am)}</span>
@@ -613,7 +613,7 @@ export function AltTauschVorschussListe({ liste = [], drole }) {
         <div className="kf-liste">
           {liste.map((a) => (
             <div key={a.id} className="kf-item" data-id={a.id}>
-              <div className="kf-item-h"><b className="kf-item-t">{typInfo(a.typ).ic} {tt(typInfo(a.typ).label)} · {a.name || "—"}</b>
+              <div className="kf-item-h"><b className="kf-item-t">{zeichen(typInfo(a.typ).ic)} {tt(typInfo(a.typ).label)} · {a.name || "—"}</b>
                 <span className="grow" /><span className={"kf-chip " + statusInfo(a.status).farbe} data-status={statusInfo(a.status).key}>{tt(statusInfo(a.status).label)}</span></div>
               <div className="fns">{tagLbl(a.erstellt)}{a.typ === "vorschuss" && a.betrag !== "" && vorschussBetragSichtbar(drole) && a.betrag != null ? " · " + euro(a.betrag) : ""}{clean(a.detail || a.grund) ? " · " + clean(a.detail || a.grund) : ""}</div>
             </div>

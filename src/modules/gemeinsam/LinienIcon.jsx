@@ -49,6 +49,7 @@ const P = {
   baustelle: <><path d="M4 20h16M7 20 12 4l5 16" /><path d="M8.5 14h7M10 9h4" /></>,
   sync: <><path d="M20 7H8a4 4 0 0 0-4 4" /><path d="m17 4 3 3-3 3" /><path d="M4 17h12a4 4 0 0 0 4-4" /><path d="m7 20-3-3 3-3" /></>,
   kreuz: <path d="M18 6 6 18M6 6l12 12" />,
+  papierkorb: <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" />, thermo: <path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0zM12 9v7" />,   /* 26.12 (CSS-BUERO) : Papierkorb und Krankmeldung, statt 🗑 und 🤒 */
   stern: <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />,
   ziel: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></>,
   stift: <><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="m13.5 6.5 4 4" /></>,
