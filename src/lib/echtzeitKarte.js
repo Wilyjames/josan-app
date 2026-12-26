@@ -381,6 +381,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "lohn:azk_vormonat_grund_folgemonat",
   "lohn:azk_vormonat_monat_zu",
   "lohn:brutto_hinweis",
+  "lohn:buero_minijob_hinweis_1226",
   "lohn:buero_satz_ein_ort",
   "lohn:feiertag_alteditor_kalender_1117",
   "lohn:gutschrift_personentage",
