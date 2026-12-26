@@ -73,7 +73,7 @@ Reste : maPlan (c2-allumage-post-pose).
 
 ## 67b
 Tête dans la file : 71857c31c3775c079acc074bec6b75532d4a8230 (= mon 7eb6f5f2b9ba8520f11d9570e510c802034be8c7 + un essai de S5). Aucune migration.
-Construction bonne. Essais touchés et voisins : liste 1, 3 645 verts, un rouge ancien (app-teile) ; liste 3 (A1), 7 500 verts ; liste 2 en cours ici.
+Construction bonne. Essais touchés et voisins : liste 1, 3 645 verts, un rouge ancien (app-teile) ; liste 3 (A1), 7 500 verts ; liste 2, 4 366 verts, un rouge ancien (b6bis-wa). **Mot final 16:52 : bon pour la production.**
 
 ## Rouges anciens : tous réparés, pour le 69
 c4/restes-rouges-1226 @ 2fb70a3f31b9b7df4061d9ee181b8fb1de190328 (contient 71857c31c37), 258 fichiers, 2 507 verts, registres refaits. En plus de la liste ci-dessus : cycles-scenes-1219, b6bis-wa-leser-garde, stufe-v1, c3-recette60, maPlan (une espace insécable), innen-real-1220 (catalogue des Abläufe : à refaire s'il bouge, après comparaison des pages).
