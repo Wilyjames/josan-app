@@ -135,3 +135,5 @@
 @container zn (max-width:44rem){.lgn-block[data-anker="lage.admin"] .lgn-block-kopf{height:auto;min-height:4.25rem;padding-block:.25rem}.lgn-admin{max-height:26rem;overflow-y:auto;overscroll-behavior:contain}.lgn-admin>li{flex:none}.lgn-admin-z{grid-template-columns:minmax(0,1fr)}.lgn-admin-z>div{flex-flow:row wrap;justify-content:flex-start;max-width:100%}}
 /* Z0 24.12 (CSS-BUERO) : die einfache Phrase im Titel des Blocks « Bei dir », ganz in 600, sonst verliert sich der Titel */
 .lgn [data-anker="lage.satz"]{font-weight:600}
+/* neben einer langen Karte bleibt das Radar so hoch wie sein Inhalt, keine weiße Fläche darunter (Z4, 26.12) */
+.lgn .lagestart-seite>[data-anker="lage.radar-kurz"]{align-self:start}
