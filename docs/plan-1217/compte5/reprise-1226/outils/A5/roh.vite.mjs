@@ -1,0 +1,4 @@
+import fs from "node:fs";
+import basis from "/tmp/claude-0/s/687637655732/scratchpad/w-basis/vite.config.js";
+export default async (env)=>{const c=typeof basis==="function"?await basis(env):basis;c.cacheDir="/tmp/claude-0/s/687637655732/scratchpad/bank/roh.cache";c.build={...(c.build||{}),minify:false,cssMinify:true};
+const ro=c.build.rolldownOptions||c.build.rollupOptions;if(ro){const o=ro.output;for(const x of Array.isArray(o)?o:[o])if(x)x.minify=false;}c.plugins=[...(c.plugins||[]),{name:"graph",buildEnd(){const g={};for(const id of this.getModuleIds()){const i=this.getModuleInfo(id);if(!i)continue;g[id.split("?")[0]]={i:[...i.importedIds],d:[...i.dynamicallyImportedIds],n:(i.code||"").length}}const f="/tmp/claude-0/s/687637655732/scratchpad/graph.json";if(Object.keys(g).length>5000)fs.writeFileSync(f,JSON.stringify(g));}}];return c;};

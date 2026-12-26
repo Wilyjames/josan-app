@@ -1,0 +1,1 @@
+const S="/tmp/claude-0/s/687637655732/scratchpad";process.env.BANK_TMP=S+"/bank";process.chdir(S+"/w-basis");const {appBauen}=await import(S+"/w-basis/scripts/planspiel-abnahme-1222/bank.mjs");console.log(appBauen({dist:S+"/bank/"+process.argv[2]}));process.exit(0);
