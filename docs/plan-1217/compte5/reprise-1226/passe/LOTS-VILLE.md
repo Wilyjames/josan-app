@@ -37,7 +37,8 @@
 **Mots et façons** : l'assistant s'appelle Wily dans tout texte neuf ; l'app, l'entreprise et le logo restent Josan. Les moteurs : Fristen, Wirkung, Machbarkeit, Ziel, Empfehlung, Absicherung, Mehrkosten, Autopilot, Erfahrung. Rien vers Lexoffice. Ne jamais allumer `autopilot:geld_1214`. Les 14 clés du Chef restent éteintes.
 
 ## 2. Fait et EN PRODUCTION
-- Mon dernier commit contenu dans les trains 65 et 66 de COORD est l'app `d15356eb10141260ce191522a7c5f522007369bb` (26.12., 04:19). Vérifié par l'histoire git, dans `c4/zug66-stand-1050` @ be458bc4b7d. **Je n'ai pas lu la version servie en production** : COORD sait quel train est en ligne.
+- **La page de la ville en production est celle de l'app `d15356eb10141260ce191522a7c5f522007369bb`**, train 63, en ligne depuis le 26.12., 05:26 (dit par COORD à 05:45). Son commit est dans `c4/zug65-stand-0940` et `c4/zug66-stand-1050` (vérifié par git). Je n'ai pas lu moi-même la version servie.
+- Étapes dites par COORD : Regler plus rapide (`076ad9de492`), train 25, 24.12., 16:48 ; ville calme, 24.12., 18:48, clé `zwilling:ruhe_1224` ; noms et couleurs des bâtiments, train 41 ; boutons qui règlent chaque problème, train 43, clé `zwilling:loest_alles_1224` ; Dossier, train 44, clé `zwilling:dossier_1225` ; panneau Smart + Wily, train 46, 25.12., 08:43 ; Vollbild de retour, train 51, 25.12., 13:44 ; « Ziel », train 53 ; moins de demandes au serveur, train 55, 25.12., 21:01, clé `netz:lese_sammler_1225`.
 - Ce que cela couvre : le Dossier dans la ville, les problèmes à résoudre par maison, le Team dans la ville, l'Einstellungen des moteurs, la première version du film, l'essai des boutons.
 - Avant le 24.12., 12:00 : `docs/plan-1217/compte4/reprise-1224/passe/releve/LOTS-VILLE.md`.
 - Listes des commits depuis le 24.12., 10:00 : `outils/LOTS-VILLE/mesures/commits-app.txt` et `commits-page.txt`. La première contient aussi des réunions de COORD.
@@ -54,7 +55,7 @@ Dedans :
 | La ville reste debout quand seule l'heure a changé (moi, JUMEAU-1) | Elle ne se reconstruit plus à chaque lecture : 4 reconstructions en 8 min au lieu de 9 | — |
 | Styles sans `:has()` sur toute la page (`hat.js`, moi) | Ouvrir une fenêtre ou une maison bloque environ moitié moins | — |
 | « Vorschlag » avant le Ja (JUMEAU-3, SMART-3, CSS-BUERO) | « könnte einspringen », « bliebe », étiquette Vorschlag ; après le Ja « springt ein » | — |
-| « Bester Plan » lit les Nachweise (SMART-2, lots 75 à 78) | Même nombre partout, une phrase dit ce qui n'est pas vérifié | `planung:plan_ungeprueft_1226`, livrée éteinte ; COORD l'allume |
+| « Bester Plan » lit les Nachweise (SMART-2, lots 75 à 78) | Même nombre partout, une phrase dit ce qui n'est pas vérifié | `planung:plan_ungeprueft_1226`, déjà « an » en production le 26.12. à 11:05 (PROD-CLES-1226-1105.tsv) |
 | Preise connus dans le calcul (JUMEAU-3) | Coûts lus de la même source | — |
 | Banc Dossier corrigé | rien | — |
 
@@ -161,8 +162,137 @@ Bancs, depuis l'app : `BANK_TMP=<dossier> node scripts/zwilling-loest-1224/<nom>
 ## 9. Questions ouvertes, pas vérifié
 - Au Chef : aucune question ouverte de ma part.
 - Rien n'a été vu sur un vrai téléphone : toutes les mesures viennent d'un navigateur ralenti.
-- Pas vérifié : la version servie en production ; la cause de test-76 à 1440 sous charge ; le « 225 Std. » de Smart ; la page bba7a2ce63 (aucun essai).
+- Pas vérifié : la cause de test-76 à 1440 sous charge ; le « 225 Std. » de Smart ; la page bba7a2ce63 (aucun essai).
 - L'ancienne ligne « page 481e90a2074 et app 5277585ee45 » dans `prets/FILE-LOTS-1224.md` est dépassée : 6323843515 la contient et la remplace.
 
 ## 10. Rendez-vous
 Aucune tâche programmée par cette fenêtre.
+
+## 11. Ce que j'ai appris (Erfahrung)
+**La ville**
+- La page est un programme à part, sans React. Elle calcule tout au démarrage à partir d'une lecture. Quand des données arrivent, un nouveau cadre `stadt.html` caché se construit, prend la vue de l'ancien et le remplace. Presque toutes les fautes « ça disparaît tout seul » viennent de cet échange : un appui, une fenêtre ouverte, un « Rückgängig » doivent survivre au remplacement.
+- Deux nombres qui se contredisent viennent presque toujours de deux calculs, pas d'un mauvais calcul. Exemple : « Woche » disait 8 Std. à sauver, « Bester Plan » 199. La réparation est un seul calcul pour les deux.
+- « Nichts offen » ne se dit que si tout a été lu. Non lu, refusé et vide sont trois choses différentes ; la page doit les dire différemment.
+- Pour la vitesse, ce n'est pas l'animation qui bloque : c'est la construction de la nouvelle ville, la mémoire à nettoyer, le style recalculé pour toute la page, et la mise en page forcée quand le code mesure avant de dessiner.
+- La base d'essai change souvent d'elle-même (l'heure, les noms lus plus tard). Un banc doit attendre un état, jamais une durée.
+
+**Le serveur et le réseau**
+- Avec un réseau faible, c'est le nombre de demandes qui étouffe, pas leur durée. Une lecture groupée qui tombe se redemande groupée ; jamais éclatée en une demande par clé.
+
+**Le Chef**
+- Il juge sur l'écran, souvent au téléphone. Une chose cachée est pour lui une chose enlevée.
+- Il veut un bouton qui règle le problème sur place, avec un résultat visible et « Rückgängig ». Une phrase sans geste ne lui sert pas.
+- Il veut le petit lot en ligne dès qu'il est vert, pas une grande version.
+- Il change vite un mot ; le dernier mot compte (« Prüfung » est redevenu « Machbarkeit » en quelques minutes).
+- Il demande de comprendre avant de coder : lire les concepts, mesurer, ensuite changer.
+
+**Ce que j'aurais voulu savoir le premier jour** : page et app sont deux arbres, et `kern.js` les relie ; un essai rouge à trois en même temps ne prouve rien ; la base de COORD bouge pendant qu'on essaie, donc on réunit d'abord et on joue la longue série une seule fois.
+
+## 12. Erreurs
+**Les miennes**
+| Erreur | Cause | Coût | Comment l'éviter |
+|---|---|---|---|
+| `hat.js` ne tournait pas (page 6751fb0753, donnée à COORD puis retirée) | inscrit dans `BEW` après d4-eingabe.js, où plus rien n'est lu | une série perdue, trois fenêtres dérangées | regarder l'effet dans le navigateur avant de donner un sha ; test-93 le contrôle |
+| Le Sammler cassait la connexion par lien reçu par mail | `SAMMLER` lu avant d'exister dans supabase.js ; trouvé et réparé par COORD (fccaf61f0d4) | une faute dans un lot déjà donné | essayer tous les chemins de connexion quand on touche supabase.js |
+| Le poids du moteur attribué à un lecteur innocent | cause supposée, pas mesurée | du temps ; JUMEAU-2 avait déjà la vraie réparation | mesurer avant de changer, regarder la tête du train avant de réparer |
+| « Cadre remplacé après Rückgängig » cherché longtemps | fausse alerte de A6, rejouée quatre fois sans la voir | du temps | rejouer d'abord le cas seul |
+| L'outil du film mesurait aussi son propre travail | il lisait la place des figures dans la page | 40,8 au lieu de 44,3 images/s, tableau « avant » peu comparable | l'instrument ne touche pas la page |
+| Une lecture git a lancé un nettoyage de 7 Go, disque presque plein | `gc.auto` pas éteint | 32 Mo libres au pire | `git -c gc.auto=0` partout |
+| Essai 60 rouge après « könnte einspringen » | l'essai citait l'ancien mot | un rouge pour rien dans deux séries | changer le mot et son essai ensemble |
+| Essai 93 et banc Dossier rouges sous charge | attente fixe de 60 ms ; clic sur le cadre qui s'efface | plusieurs rejeux | attendre l'état ; viser le cadre visible |
+
+**Trouvées chez d'autres ou héritées**
+- La ville calme cachait Vollbild, Suche et Ebenen au téléphone (une règle CSS). Le Chef l'a vu avant nous. Compter les boutons avant et après chaque page (`data-do`).
+- « Planen darf nur die Einsatzleitung » (page 305cfb76e9b) fermait des boutons à d'autres métiers : retiré sur ordre du Chef.
+- « Nichts wartet auf dich » alors que rien n'était lu (motoren-klar.js) : réparé avant la pose.
+- Le train 65 contenait des lookbehind dans `alsVorschlag1226.js`, qu'un vieil iPhone ne lit pas (trouvé par SMART-1). Mon contrôle ne regardait que la différence avec la base : il ne pouvait pas le voir. La tête 6323843515 n'en a plus ; contrôler toujours l'arbre entier : `git grep -nE '\(\?<[!=]' -- src`.
+- Un même geste réparé par deux fenêtres (« Das brennt », le poids du moteur) : annoncer le fichier avant de commencer.
+
+## 13. Les interdits
+**Du Chef, mot pour mot, ceux qui touchent la ville :**
+- « Interdit de te créer des règles, des limites ou des prudences : seul le Chef en donne. » (dans l'ouverture de cette fenêtre par COORD)
+- « c'est interdit de se donner des limites. Là où ils doivent toucher le code, là où ils doivent toucher ou avoir accès à quelque chose qui relève de leur travail, ils doivent le faire. » (24.12., 16:24)
+- « La partie horizontale ne doit pas être modifiée et encombrée. » · « Qui vous a demandé de toucher aux entêtes et à la barre de nav ? » (relevé dans REGLES-ET-ERREURS.md)
+- « laisse les 14 clés éteintes pour l'instant » (22.12., 08:06). La liste est dans `compte4/reprise-1224/CLES-PAS-ALLUMEES.md`.
+- `autopilot:geld_1214` ne s'allume jamais ; rien ne part seul vers Lexoffice.
+- On n'enlève à personne les droits de son travail (25.12., transmis par COORD).
+
+Toutes les autres règles : `compte4/reprise-1224/REGLES-ET-ERREURS.md`.
+
+**Une vieille consigne qui ne vaut plus** : « Ne pas toucher PlanspielTor.jsx, Direkt.jsx, Host.jsx, band.js, steuerung/* » venait des fenêtres, pas du Chef. L'ordre de 16:24 la remplace. En-tête, menu et barre du bas restent interdits.
+
+**Ce qui casse si on y touche mal** : `kern.js` écrit à la main ; `rechner.gen.js` mélangé à la main ; `BEW.push` après d4 ; `:has()` sur toute la page ; `supabase.js` et `storage.js` sans essayer connexion, lien par mail et réseau coupé.
+
+**À ne pas prendre**
+| Sha | Pourquoi | À la place |
+|---|---|---|
+| page 6751fb0753, app 531e144dd1 (qui la porte) | hat.js inactif | la tête 6323843515 |
+| page 305cfb76e9b, 89b7b40d651 | ferment des boutons à d'autres métiers | déjà remplacées dans la ville en ligne |
+| page 8276add5a2a | anciens mots de la barre | déjà remplacée |
+| app 5277585ee45, febe32e45c4 | dépassées | 6323843515 |
+| page bba7a2ce63 | pas encore essayée | après la série (partie 4) |
+| clé `zwilling:zeitfilm_1225` | ne pas l'allumer avant la mesure avec gestes | partie 4b |
+
+## 14. TOUTES les instructions du Chef reçues
+**Dites dans cette fenêtre** (24.12.2026, heure de Berlin)
+| Heure | Mot pour mot | État |
+|---|---|---|
+| après l'ouverture | « Execute » | faite : travail repris |
+| 15:49 | « Tu dois améliorer le code du régleur dans le zwilling. Tu dois le faire. Le code du régleur, comment le régleur encadre les moteurs. Ça doit être optimisé. » | faite : 076ad9de492 et a9117f9cc9a, trains 25 et 27 |
+| 15:49 | « Je parle du regler du zwilling » | faite, même lot |
+| 15:49 | « Pour ça, tu dois d'abord comprendre comment ça consiste. Tu dois lire les deux concepts. Ne fais pas ça pour faire. Ne saute pas les étapes. » | faite : concepts lus avant le code |
+| 16:22 | « Oui, mesure les moteurs d'abord » | faite |
+| 16:23 | « Tu dois tout toucher. Je t'ai dit de ne pas te mettre des limites. Tu dois tout toucher. Là où c'est nécessaire que tu touches, tu dois toucher. » | règle suivie, reste valable |
+| 17:32 | « Continue jusqu'au bout, livre la ville à COORD » | en cours : ville livrée jusqu'au train 63 ; la dernière réunion n'a pas encore son feu vert (partie 3) |
+| 20:17 | « continu » (deux fois) | faite |
+
+**Transmises par COORD** (les guillemets sont les mots du Chef ; sans guillemets, c'est la phrase de COORD)
+| Date | Instruction | État |
+|---|---|---|
+| 24.12., 14:32 | La page refaite, calme et premium | faite, en ligne le 24.12. à 18:48 |
+| 24.12., 16:24 | « c'est interdit de se donner des limites. […] Là où ils doivent faire leur travail en profondeur, ils doivent pouvoir le faire en profondeur, sans règles de prudence. » | règle permanente |
+| 24.12., vers 17:15 | L'assistant s'appelle Wily ; « fais attention au CSS » | faite dans la page ; règle permanente |
+| 24.12., 17:33 | Tout part clé allumée, après essais clé allumée et écran premium | règle permanente |
+| 24.12., 18:44 | Kontrollbogen ouvert au QM et au Projektmanager : la ville doit le proposer | faite (confirmé par COORD à 21:41) |
+| 24.12., 23:08 | Chaque problème du Zwilling se règle avec un bouton, sur place, avec des alternatives | faite pour la plupart ; restent sans bouton : absage, lohn, bett, bau, kenntnis (partie 5) |
+| 24.12., vers 23:16 | « tu devrais quand même mettre le nom des bâtiments (chaque profil), sinon on ne sait pas quoi est quoi » | faite, train 41. Le Leitstand du 26.12. la change : en vue normale, seuls les bâtiments touchés gardent leur nom |
+| 24.12., 23:19 | « ils doivent avoir les couleurs et aussi avec leur nom » | faite, train 41 |
+| 25.12., vers 00:30 | « mets le train 42 en prod dès que c'est vert » | faite |
+| 25.12., vers 01:50 | « ok fait le concept » (DOSSIER-SMART-1225.md) | faite, clé `zwilling:dossier_1225` allumée |
+| 25.12., vers 06:35 | « pourquoi je ne vois pas l'intégration de Smart et de Wily dans le Zwilling ? » | faite, train 46 |
+| 25.12., 06:47 | La ville corrigée et les deux concepts à 100 % (CONCEPTS-100-1225.md) | en cours ; le compte exact n'est pas vérifié |
+| 25.12., matin | Mots de la barre : Machbarkeit reste, Empfehlung, Absicherung | faite, train 46 |
+| 25.12., 12:33 | « il n'y a plus le Vollbild modus dans le Zwilling » | faite, train 51 |
+| 25.12., vers 14:55 | On n'enlève à personne les droits de son travail ; planification et paie réglables dans tous les modes ; standard 3 ; aucun « nie allein », aucun plafond à 3 | faite dans la page du 53 ; règle permanente |
+| 25.12., vers 15:10 | Le film continu avec curseur du temps (ZEITFILM-1225.md) | en cours : construit, éteint |
+| 25.12., 16:39 | L'app ne marchait pas en WLAN faible : beaucoup moins de demandes | faite, train 55 ; le but « divisé par trois » n'est pas revérifié ici |
+| 25.12., 17:18 | Team dans la ville (TEAM-IM-ZWILLING-1225.md) | faite, clé `zwilling:team_1225` allumée en production |
+| 25.12., vers 22:30 | Revenir sur les 5 dernières heures (« Letzte 5 Stunden ») | faite dans la page du 58 |
+| 25.12., 23:18 | « allume l'animation dès qu'elle ne saccade plus au téléphone » | en cours : figures bonnes, certains appuis encore au-dessus de 200 ms |
+| 26.12., matin | « Vorschlag » avant le Ja, « könnte einspringen » | faite dans 6323843515, pas en ligne |
+| 26.12., vers 11:35 | « le zwilling n est vraiment pas optimisée..les infos données ne sont pas structurée et optimiser..l information dans le zwilling doit wtre de qualite superieur..le zwilling doit devenir un veritable poste de pilotage » | commencée : seule la base commune est prête |
+| 26.12., 11:48 | « Toutes les fenêtres doivent arrêter et pousser leur travail et donner leur passé. […] » (texte entier : ORDRE-ARRET.md) | faite |
+| 26.12., 12:13 | « Synchronise toi avec ttes lesnfenetres..toutes doivent s aretter et pousser..ecrire leur passé present et futur..parler de tt ce qu ils on appris les erreurs , les interdit , leur erfahrung , ttes mes instructions , les strategies etc..et ca pour ttes les fenetres » | faite avec ces parties 11 à 15 |
+
+Les consignes de COORD, toutes, mot pour mot : `outils/LOTS-VILLE/mesures/ordres-coord-mot-pour-mot.md`.
+
+## 15. Mes stratégies
+**Ce qui marche**
+- **Trouver** : reproduire seul, au plus petit, avant de lire le code. Pour la vitesse, un profil du processeur (`film.mjs --stopp 200`, `stil-grund.mjs`) avant toute idée.
+- **Réparer** : une cause à la fois, à la source du nombre. Écrire l'essai qui aurait vu la faute.
+- **Essayer** : pendant le travail, les cinq à dix essais voisins ; la série entière une fois, sur le sha final. Un rouge de vitesse se rejoue seul.
+- **Séparer mes rouges de ceux de la base** : rejouer les mêmes fichiers sur la base nue, dans un `git worktree`. Neuf minutes, et la discussion est finie.
+- **Réunir** : demander à chaque fenêtre un sha posé sur la tête du moment ; ses fichiers à elle ; refaire les fichiers générés au lieu de les mélanger.
+- **Livrer** : un sha, ses nombres, ce qui n'est pas dedans. Si une source bloque, livrer sans elle.
+
+**Ce qui fait perdre du temps**
+- Rejouer 50 minutes de série parce que la base a changé pendant ce temps.
+- Construction, série et tests du code ensemble : la mémoire manque et les rouges sont faux.
+- Attendre une retouche de plus avant de livrer.
+- Deux fenêtres dans le même fichier sans se le dire.
+
+**Ma recommandation pour la suite**
+1. Finir d'abord 6323843515 : il porte tout le travail de la ville depuis 04:19 et ne demande plus que des essais.
+2. Puis le Leitstand, partie par partie, dans cet ordre : une seule source pour les nombres (SMART-2, SMART-3), ensuite la phrase et les trois décisions (JUMEAU-3), ensuite la carte (JUMEAU-1), la Zeitleiste (JUMEAU-2) et l'aspect (CSS-BUERO). Sans la source unique, les nouveaux instruments montreraient encore des nombres qui se contredisent.
+3. Montrer au Chef une image à 390 et une à 1440 après chaque partie, avant de bâtir la suivante.
+4. Garder une seule fenêtre qui réunit et bâtit la page.
