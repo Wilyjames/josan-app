@@ -21,3 +21,8 @@ describe("der Ton", () => {
   });
   it("der Text wird nirgends abgelegt", () => { for (const f of ["src/modules/chat/sprache/alsText1226.js", "src/modules/maTeamB1/SpracheText.jsx"]) expect(readFileSync(f, "utf8").replace(/\/\/.*$/gmu, ""), f).not.toMatch(/setItem|sSet|\.rpc\(|logEreignis|insert/u); });
 });
+describe("im Büro (KommAudio.jsx)", () => {
+  const vorlage = (x) => renderToStaticMarkup(<SpracheText id="x" buero {...x} />);
+  it("dieselbe Taste mit den Klassen und Namen des Büros ; Wily nur, wo es ihn gibt", () => { expect(vorlage({})).toMatch(/km-ton-text[^>]*data-anker="team\.sprache-als-text"/u); expect(vorlage({ start: "fragt" })).toMatch(/Cloudflare/u); expect(vorlage({})).not.toMatch(/ma-team|mx-mini/u); });
+  it("KommAudio : erst wenn der Ton da ist, nur mit der Taste, der Auftrag nur aus einer empfangenen Nachricht", () => { const a = readFileSync("src/modules/dispoteam/komm/KommAudio.jsx", "utf8"), k = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8"); expect(a).toMatch(/zustand === "bereit" && alsTextAn\(\) \? <SpracheText/u); expect(a).toMatch(/zuWily && chatFensterDa\(\) \? zuWily : null/u); expect(k).toContain("<TonZuWily.Provider value={onWily && !mein ?"); });
+});
