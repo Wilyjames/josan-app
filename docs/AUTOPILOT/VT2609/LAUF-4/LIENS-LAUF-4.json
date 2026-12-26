@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-12-26T01:04:53.459Z",
+  "erzeugtAm": "2026-12-26T01:53:32.036Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -49135,7 +49135,7 @@
     "orte": [
      {
       "datei": "src/modules/zwillingNeu/mein/MeinZwillingTor.jsx",
-      "zeile": 49,
+      "zeile": 50,
       "einheit": "rpc"
      }
     ]
@@ -49145,7 +49145,7 @@
     "orte": [
      {
       "datei": "src/modules/zwillingNeu/mein/MeinZwillingTor.jsx",
-      "zeile": 49,
+      "zeile": 50,
       "einheit": "rpc"
      }
     ]
@@ -54250,9 +54250,9 @@
     {"modul":"zwillingNeu","fonction":"VERLAUF","datei":"src/modules/zwillingNeu/live/quelle.js","zeile":38,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#modusFuer","src/lib/verlaufTabelle.js#verlaufModus"]},
     {"modul":"zwillingNeu","ecran":"teilen","datei":"src/modules/zwillingNeu/mein/DossierEinzeln.jsx","zeile":11,"profile":[],"weg":"aufruf","via":["src/modules/zwillingNeu/kern/anschluss.js#ablage","src/modules/zwillingNeu/kern/anschluss.js#berechnetPorten"]},
     {"modul":"zwillingNeu","ecran":"schichtenVon","datei":"src/modules/zwillingNeu/mein/MaSeiteTor.jsx","zeile":18,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","src/lib/homonymRestMaId.js#homonymRestMaIdAn","src/lib/homonymRestMaId.js#naechsteSchichtenVon"]},
-    {"modul":"zwillingNeu","ecran":"PORTEN.standLesen","datei":"src/modules/zwillingNeu/mein/MeinZwillingTor.jsx","zeile":58,"profile":[],"weg":"aufruf","via":["src/modules/zwillingNeu/kern/anschluss.js#ablage","src/modules/zwillingNeu/kern/anschluss.js#berechnetPorten","src/modules/zwillingNeu/kern/useListe.js#ausDerApp","src/modules/zwillingNeu/kern/useListe.js#useListe"]},
-    {"modul":"zwillingNeu","ecran":"PORTEN.dokumente","datei":"src/modules/zwillingNeu/mein/MeinZwillingTor.jsx","zeile":63,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#modusFuer","src/lib/dokument/useEinDokument.js#einDokumentModus","src/lib/dokument/listenLeser.js#koepfeAktiv"]},
-    {"modul":"zwillingNeu","ecran":"MeinZwillingLive","datei":"src/modules/zwillingNeu/mein/MeinZwillingTor.jsx","zeile":201,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","src/modules/audit/qmInfo.js#qmInfoAn"]},
+    {"modul":"zwillingNeu","ecran":"PORTEN.standLesen","datei":"src/modules/zwillingNeu/mein/MeinZwillingTor.jsx","zeile":59,"profile":[],"weg":"aufruf","via":["src/modules/zwillingNeu/kern/anschluss.js#ablage","src/modules/zwillingNeu/kern/anschluss.js#berechnetPorten","src/modules/zwillingNeu/kern/useListe.js#ausDerApp","src/modules/zwillingNeu/kern/useListe.js#useListe"]},
+    {"modul":"zwillingNeu","ecran":"PORTEN.dokumente","datei":"src/modules/zwillingNeu/mein/MeinZwillingTor.jsx","zeile":64,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#modusFuer","src/lib/dokument/useEinDokument.js#einDokumentModus","src/lib/dokument/listenLeser.js#koepfeAktiv"]},
+    {"modul":"zwillingNeu","ecran":"MeinZwillingLive","datei":"src/modules/zwillingNeu/mein/MeinZwillingTor.jsx","zeile":202,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","src/modules/audit/qmInfo.js#qmInfoAn"]},
     {"modul":"zwillingNeu","ecran":"Eingang","datei":"src/modules/zwillingNeu/steuerung/Eingang.jsx","zeile":10,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","src/modules/zwillingRegler/etape7/stand.js#reglerAn"]},
     {"modul":"zwillingNeu","ecran":"hoerenEcht","datei":"src/modules/zwillingNeu/steuerung/Host.jsx","zeile":29,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","src/modules/zwillingZustand/echoStill.js#echoStillAn","src/modules/zwillingZustand/echtzeit.js#zwillingEchtzeit"]},
     {"modul":"zwillingNeu","ecran":"stauZahl","datei":"src/modules/zwillingNeu/steuerung/Host.jsx","zeile":33,"profile":[],"weg":"aufruf","via":["src/modules/zwillingRegler/stau/stau.js#rpc","src/modules/zwillingRegler/stau/stau.js#STAU_PORTEN"]},
@@ -56067,7 +56067,7 @@
     {"modul":"zwillingNeu","fonction":"lohnMonatLaden","datei":"src/modules/zwillingNeu/ablaeufe/lohnSicht.js","zeile":37,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/modules/lohn/kette1223/lesen.js#einmalLesen","src/modules/lohn/kette1223/lesen.js#lohnKetteLesen"]},
     {"modul":"zwillingNeu","fonction":"lohnMonatGeteilt","datei":"src/modules/zwillingNeu/ablaeufe/lohnSicht.js","zeile":48,"profile":[],"weg":"aufruf","via":["src/modules/lohn/kette1223/lesen.js#einmalLesen","src/modules/lohn/kette1223/lesen.js#lohnKetteLesen","src/modules/zwillingNeu/ablaeufe/lohnSicht.js#lohnMonatLaden"]},
     {"modul":"zwillingNeu","fonction":"useLohnMonat","datei":"src/modules/zwillingNeu/ablaeufe/lohnSicht.js","zeile":51,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/modules/lohn/kette1223/lesen.js#einmalLesen","src/modules/lohn/kette1223/lesen.js#lohnKetteLesen","src/modules/zwillingNeu/ablaeufe/lohnSicht.js#lohnMonatLaden"]},
-    {"modul":"zwillingNeu","ecran":"MeinZwillingLive","datei":"src/modules/zwillingNeu/mein/MeinZwillingTor.jsx","zeile":200,"profile":[],"weg":"aufruf","via":["src/modules/lohn/kette1223/lesen.js#einmalLesen","src/modules/lohn/kette1223/lesen.js#lohnKetteLesen","src/modules/zwillingNeu/ablaeufe/lohnSicht.js#lohnMonatLaden","src/modules/zwillingNeu/ablaeufe/lohnSicht.js#useLohnMonat"]},
+    {"modul":"zwillingNeu","ecran":"MeinZwillingLive","datei":"src/modules/zwillingNeu/mein/MeinZwillingTor.jsx","zeile":201,"profile":[],"weg":"aufruf","via":["src/modules/lohn/kette1223/lesen.js#einmalLesen","src/modules/lohn/kette1223/lesen.js#lohnKetteLesen","src/modules/zwillingNeu/ablaeufe/lohnSicht.js#lohnMonatLaden","src/modules/zwillingNeu/ablaeufe/lohnSicht.js#useLohnMonat"]},
     {"modul":"zwillingRegler","ecran":"MitQuellen","datei":"src/modules/zwillingRegler/raccord7/MaZwilling.jsx","zeile":159,"profile":[],"weg":"aufruf","via":["bestaetigungRepository.list","src/modules/bestaetigung/hooks.js#useBestaetigung","src/modules/zwillingMa/quellen.js#useZwillingQuellen"]},
     {"modul":"zwillingRegler","ecran":"PlanAblaufInnen","datei":"src/modules/zwillingRegler/verhalten/AppZwilling.jsx","zeile":93,"profile":[],"weg":"aufruf","via":["bestaetigungRepository.list"]},
     {"modul":"zwillingRegler","ecran":"Bestaetigungen","datei":"src/modules/zwillingRegler/verhalten/PersonalZwilling.jsx","zeile":83,"profile":[],"weg":"aufruf","via":["bestaetigungRepository.list","src/modules/bestaetigung/hooks.js#useBestaetigung","src/modules/bestaetigung/hooks.js#useUnbestaetigt"]},
@@ -56941,7 +56941,7 @@
     {"modul":"todo","fonction":"todoRepository.aufgabeErinnerungenSenden","datei":"src/modules/todo/repository.js","zeile":135,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},
     {"modul":"todo","fonction":"<module>","datei":"src/modules/todo/repository.js","zeile":239,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},
     {"modul":"todo","fonction":"vorschlaegeLaden","datei":"src/modules/todo/vorschlaege.js","zeile":8,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["koordinationRepository.uebersicht"]},
-    {"modul":"zwillingNeu","ecran":"PORTEN.aufgaben","datei":"src/modules/zwillingNeu/mein/MeinZwillingTor.jsx","zeile":61,"profile":[],"weg":"aufruf","via":["koordinationRepository.uebersicht"]},
+    {"modul":"zwillingNeu","ecran":"PORTEN.aufgaben","datei":"src/modules/zwillingNeu/mein/MeinZwillingTor.jsx","zeile":62,"profile":[],"weg":"aufruf","via":["koordinationRepository.uebersicht"]},
     {"modul":"zwillingRegler","fonction":"leitstandLesen","datei":"src/modules/zwillingRegler/leitstand/laden.js","zeile":223,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},
     {"modul":"zwillingRegler","ecran":"MeineAufgabenZwilling","datei":"src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx","zeile":60,"profile":[],"weg":"props","via":["koordinationRepository.uebersicht","src/modules/koordination/hooks.js#useKoordination","MeineAufgabenZwilling#ko"]},
     {"modul":"zwillingRegler","ecran":"AnfrageAufgabenInnen","datei":"src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx","zeile":108,"profile":[],"weg":"aufruf","via":["koordinationRepository.uebersicht","src/modules/koordination/hooks.js#useKoordination"]},
@@ -58569,7 +58569,7 @@
     {"modul":"projekte","fonction":"versandStandDokumente","datei":"src/modules/projekte/lnVersand/lnVersandStand.js","zeile":22,"profile":[],"weg":"aufruf","via":["dokumentAblage.liste"]},
     {"modul":"todo","fonction":"vorschlaegeLaden","datei":"src/modules/todo/vorschlaege.js","zeile":10,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["dokumentAblage.liste","src/lib/dokument/listenLeser.js#dokumenteListeAbfrage","src/modules/ln/useLnDokumente1225.js#lnDokumenteLesen"]},
     {"modul":"verwaltung","ecran":"lesen","datei":"src/modules/verwaltung/components/KostenOffenHier.jsx","zeile":10,"profile":[],"weg":"aufruf","via":["dokumentAblage.liste","src/lib/zwilling/loesen/u-geld-tueren.js#GELD_HAUS"],"als":"GELD_HAUS.kosten"},
-    {"modul":"zwillingNeu","ecran":"PORTEN.dokumente","datei":"src/modules/zwillingNeu/mein/MeinZwillingTor.jsx","zeile":63,"profile":[],"weg":"aufruf","via":["dokumentAblage.liste"]},
+    {"modul":"zwillingNeu","ecran":"PORTEN.dokumente","datei":"src/modules/zwillingNeu/mein/MeinZwillingTor.jsx","zeile":64,"profile":[],"weg":"aufruf","via":["dokumentAblage.liste"]},
     {"modul":"zwillingRegler","fonction":"lnSchirmQuellen","datei":"src/modules/zwillingRegler/leitstand/laden.js","zeile":193,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["dokumentAblage.liste","src/lib/dokument/listenLeser.js#dokumenteListeAbfrage"]},
     {"modul":"zwillingRegler","fonction":"wochenNachLnSchirm","datei":"src/modules/zwillingRegler/leitstand/laden.js","zeile":195,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["dokumentAblage.liste","src/lib/dokument/listenLeser.js#dokumenteListeAbfrage","src/modules/zwillingRegler/leitstand/laden.js#lnSchirmQuellen"]},
     {"modul":"zwillingRegler","fonction":"leitstandLesen","datei":"src/modules/zwillingRegler/leitstand/laden.js","zeile":232,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["dokumentAblage.liste","src/lib/dokument/listenLeser.js#dokumenteListeAbfrage","src/modules/zwillingRegler/leitstand/laden.js#lnSchirmQuellen"]},
