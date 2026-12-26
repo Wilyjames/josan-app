@@ -16,7 +16,7 @@ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 import { besterPlanVorSendenAn, besterPlanWocheAn } from "./schalter.js";
-import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, ohneNachweise, montagHeute, heuteBerlin } from "./sicht.js";
+import { besterPlanSicht, tutWort, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, ohneNachweise, montagHeute, heuteBerlin } from "./sicht.js";
 import { schichtenOhneFunktion } from "../../../lib/planung/wochenVorschlag.js";
 import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js";
 import { sendenSicht } from "../../zwillingFolgen/sicht.js";
@@ -118,7 +118,7 @@ export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, on
             <span className="bpvs-zeile">
               <span className="bpvs-wann">{[z.tag, z.zeit].filter(Boolean).join(" · ")}</span>
               <span>{z.ort}</span>
-              <span><span className="bpvs-wer">{z.wer}</span> {z.tut.map((x) => tt(x)).join(" · ")}</span>
+              <span><span className="bpvs-wer">{z.wer}</span> {z.tut.map((x) => tt(tutWort(x))).join(" · ")}</span>
             </span>
           </label></li>))}</ul>
         {(sicht.klaeren || []).length > 0 && <><h4>{tt("Noch zu klären")}</h4>{sicht.klaeren.map((k, i) => (

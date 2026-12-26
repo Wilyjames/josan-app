@@ -9,7 +9,7 @@ import { BLOCK_TITEL } from "../../../../lib/assistent/lesart.js";
 
 const WT = "21.12-27.12.26", S1 = `${WT}|1|4`, S2 = `${WT}|1|0`;
 const stand = { weeks: [], sd: { mitarbeiter: [{ id: "m7", name: "Ida Beispiel" }, { id: "m9", name: "Linus Muster" }] }, fuhrpark: { fahrzeuge: [{ id: "f1", kennzeichen: "XX-UE 101" }], zuordnungen: [] } };
-const option = () => ({ id: "option-1", rang: 1, titel: "1 Person springt ein, 1 Fahrzeug wechselt", minutenGerettet: 1350, minutenOffen: 0, stunden: { gerettet: "22,5 Std.", sicher: "0 Std.", offen: "0 Std." },
+const option = () => ({ id: "option-1", rang: 1, titel: "1 Person könnte einspringen, 1 Fahrzeug würde wechseln", minutenGerettet: 1350, minutenOffen: 0, stunden: { gerettet: "22,5 Std.", sicher: "0 Std.", offen: "0 Std." },
   woche: [{ schichtId: S1, baustelle: "Beispielhausen Bf", segment: { von: 1000, bis: 1480 } }],
   schritte: [{ schichtId: S1, personId: "m7", text: "200 HELFER auf „Beispielhausen Bf“, Fr 25.12.2026, 07:00–15:00 Uhr", zuBestaetigen: ["Verfügbarkeit nicht erklärt"] },
     { schichtId: S1, personId: "m7", text: "Bett suchen für „Beispielhausen Bf“, Fr 25.12.2026, 07:00–15:00 Uhr", zuBestaetigen: ["noch kein Bett gefunden"] },
@@ -26,9 +26,9 @@ describe("bester Plan · die Frage an Josan", () => {
   it("② dieselbe Zahl und dieselben Zeilen wie die Karte; « Übernehmen » trägt die Nachricht des Blatts", () => {
     const R = { V: V(), stand }, f = besterPlanAntwortAus(R, { ruf: "j1" }), s = besterPlanSicht(R.V, { name: namenAus(stand), fahrzeug: fahrzeugeAus(stand) });
     expect(f.art).toBe("antwort");
-    expect(f.saetze[0]).toEqual({ text: "Ein besserer Plan für diese Woche: 22,5 Std. mehr besetzt, 1 Person springt ein, 1 Fahrzeug wechselt.", kopf: true }); expect(s.zahl).toBe("+22,5 Std.");
+    expect(f.saetze[0]).toEqual({ text: "Ein besserer Plan für diese Woche: 22,5 Std. mehr besetzt, 1 Person könnte einspringen, 1 Fahrzeug würde wechseln.", kopf: true }); expect(s.zahl).toBe("+22,5 Std.");
     expect(f.saetze.filter((x) => x.block === "schritte").map((x) => x.text)).toEqual([
-      "Fr 25.12. · 07–15 Uhr · Beispielhausen Bf · Ida Beispiel springt ein als Helfer · Bett suchen", "Mo 21.12. · 07–15 Uhr · Beispielhausen Bf · Linus Muster fährt XX-UE 101"]);
+      "Fr 25.12. · 07–15 Uhr · Beispielhausen Bf · Ida Beispiel könnte als Helfer einspringen · Bett suchen", "Mo 21.12. · 07–15 Uhr · Beispielhausen Bf · Linus Muster könnte XX-UE 101 fahren"]);
     expect(f.saetze.filter((x) => x.block === "bester_plan_klaeren").map((x) => x.text)).toEqual(s.klaeren.map((k) => k.text));
     expect(BLOCK_TITEL.bester_plan_klaeren).toBe("Noch zu klären");
     expect(f.saetze.some((x) => x.text === NUR_GERECHNET && x.grenze)).toBe(true);

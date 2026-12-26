@@ -23,8 +23,8 @@ export function kriseTitel(krise) {
 }
 /** Le titre comme dans la ville : les véhicules différents comptent, et dans combien de Schichten ils changent (ausfuhr/f/x4.js). */
 export function optionsTitel(o) {
-  const f = liste(o.schritte).filter((x) => x.fahrzeugId), n = new Set(f.map((x) => x.fahrzeugId)).size, muster = /\d+ Fahrzeuge? wechsel[nt](?: \(in \d+ Schichten\))?/
-  return n && muster.test(o.titel) ? o.titel.replace(muster, mehrzahl(n, 'Fahrzeug wechselt', 'Fahrzeuge wechseln') + (f.length > n ? ` (in ${f.length} Schichten)` : '')) : o.titel
+  const f = liste(o.schritte).filter((x) => x.fahrzeugId), n = new Set(f.map((x) => x.fahrzeugId)).size, muster = /\d+ Fahrzeuge? (?:wechsel[nt]|würden? wechseln)(?: \(in \d+ Schichten\))?/
+  return n && muster.test(o.titel) ? o.titel.replace(muster, mehrzahl(n, 'Fahrzeug würde wechseln', 'Fahrzeuge würden wechseln') + (f.length > n ? ` (in ${f.length} Schichten)` : '')) : o.titel
 }
 /** Les deux semaines suivantes : un plan est là ou non ; sans lecture des semaines, on le dit. `zahl` : lundi → nombre de Schichten de toute la semaine, ou null. */
 export function weitereWochen({ montag, wochen, gefallen, index, zahl = {} }) {

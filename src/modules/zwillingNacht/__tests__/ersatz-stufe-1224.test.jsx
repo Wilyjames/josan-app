@@ -306,10 +306,10 @@ describe("⑥ le délai suit le début de la Schicht (COORD, 24.12. 20:15)", () 
   it("la Lage : devant « Bei dir », la plus proche d'abord, seulement au niveau 4 et sans ordre en cours", async () => {
     const schon = { gelesen: true, plaene: [plan], stand: { weeks: [WOCHE], ...STANDW } };
     expect(eiltAus(schon, { jetzt: spaet.jetzt }).map((x) => x.eilt.length)).toEqual([1]); expect(eiltAus(schon, { jetzt: B - 40 * h })).toEqual([]); expect(eiltAus(null)).toEqual([]);
-    const l = await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T() }); expect(l.length).toBe(1); expect(l[0].wer).toBe("Person eins"); expect(l[0].satz).toMatch(/heute um 14:00 Uhr/); expect(l[0].ersatz).toHaveLength(1); expect(l[0].ersatz[0]).toMatch(/^Person \S+ springt ein · .*14–/);
+    const l = await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T() }); expect(l.length).toBe(1); expect(l[0].wer).toBe("Person eins"); expect(l[0].satz).toMatch(/heute um 14:00 Uhr/); expect(l[0].ersatz).toHaveLength(1); expect(l[0].ersatz[0]).toMatch(/^Person \S+ könnte einspringen · .*14–/);
     expect(await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T([], 3) })).toEqual([]);
     expect(await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T([{ schluessel: `ersatz:${E.weekTag}:0:1:2:p2` }]) })).toEqual([]);
-    const html = renderToStaticMarkup(<ErsatzEiltBild liste={l} onPlan={() => {}} />); expect(html).toMatch(/ersatz-eilt-uebernehmen/); expect(html).toContain("springt ein"); expect(html).toContain(">Ersatzplan ansehen<"); expect(renderToStaticMarkup(<ErsatzEiltBild liste={[]} />)).toBe("");
+    const html = renderToStaticMarkup(<ErsatzEiltBild liste={l} onPlan={() => {}} />); expect(html).toMatch(/ersatz-eilt-uebernehmen/); expect(html).toContain("könnte einspringen"); expect(html).toContain(">Ersatzplan ansehen<"); expect(renderToStaticMarkup(<ErsatzEiltBild liste={[]} />)).toBe("");
   });
   it("aucun poste ouvert à temps : jamais écrit après le début de la Schicht", async () => {
     const H = hand(), f = await ersatzTun(E, { hand: H, stand: STANDW, woche: WOCHE, jetzt: B + 1 }).catch((x) => x);
@@ -320,7 +320,7 @@ describe("⑥ le délai suit le début de la Schicht (COORD, 24.12. 20:15)", () 
 
 // Lot 6f (MA-TELEFON, ordre du Chef de 23:08) : le bouton doré nomme la personne et agit ; « Ansehen » passe en second.
 describe("la carte « Ersatz jetzt entscheiden » agit elle-même", () => {
-  const x = { key: "person:p1", wer: "Person eins", satz: "Die Schicht beginnt heute.", ersatz: ["Person zwei springt ein · Ort, 07–15 Uhr"], ersatzName: "Person zwei", panne: {}, eilt: [{ ctx: { n: 1 } }, { ctx: { n: 2 } }] }, los = () => {};
+  const x = { key: "person:p1", wer: "Person eins", satz: "Die Schicht beginnt heute.", ersatz: ["Person zwei könnte einspringen · Ort, 07–15 Uhr"], ersatzName: "Person zwei", panne: {}, eilt: [{ ctx: { n: 1 } }, { ctx: { n: 2 } }] }, los = () => {};
   const bild = (o) => renderToStaticMarkup(<ErsatzEiltBild liste={[x]} onPlan={los} onTun={los} onZurueck={los} onSenden={los} {...o} />);
   it("le bouton doré nomme la personne ; plusieurs remplaçants : « Ersatz einsetzen » ; aucun nom connu : seulement « Ansehen »", () => {
     expect(bild()).toMatch(/btn-prim"[^>]*ersatz-eilt-einsetzen"[^>]*>Person zwei einsetzen</); expect(bild()).toMatch(/btn-ghost"[^>]*ersatz-eilt-uebernehmen/); expect(bild({ liste: [{ ...x, ersatzName: "" }] })).toContain("Ersatz einsetzen"); expect(bild({ liste: [{ ...x, ersatz: [] }] })).not.toContain("ersatz-eilt-einsetzen");
@@ -340,8 +340,8 @@ describe("la carte « Ersatz jetzt entscheiden » agit elle-même", () => {
   it("deux autres noms au plus, aussi bien couverts, jamais deux fois le même ; un clic sur un nom inscrit cette personne", async () => {
     const { andereWege } = await import("../probe.js"), o = (id, offen = 0) => ({ titel: id, lage: { minutenOffen: offen }, aktionen: id ? [{ art: "plan.ersatz", werte: { ersatzMaId: id } }] : [] });
     expect(andereWege("person", [o("a"), o("a"), o("b", 60), o("c"), o("c"), o(""), o("d"), o("e")]).map((x) => [x.nr, x.titel])).toEqual([[3, "c"], [6, "d"]]); expect(andereWege("person", [o(""), o("b")])).toEqual([]); expect(andereWege("haus", [o("a"), o("b")])).toEqual([]);
-    const y = { ...x, andere: [{ ersatzName: "Person drei", ersatz: ["Person drei springt ein"], eilt: [] }] }, h = bild({ liste: [y] }); expect(h).toMatch(/ersatz-eilt-andere"[^>]*aria-label="Person drei einsetzen"[^>]*>Person drei</); expect(h).toContain("Oder jemand anderes einsetzen"); expect(bild()).not.toContain("Oder jemand anderes");
-    const g = bild({ liste: [], lauf: { [x.key]: { stand: "getan", x: y, statt: y.andere[0] } } }); expect(g).toContain("Person drei springt ein"); expect(g).not.toContain("Person zwei");
+    const y = { ...x, andere: [{ ersatzName: "Person drei", ersatz: ["Person drei könnte einspringen"], eilt: [] }] }, h = bild({ liste: [y] }); expect(h).toMatch(/ersatz-eilt-andere"[^>]*aria-label="Person drei einsetzen"[^>]*>Person drei</); expect(h).toContain("Oder jemand anderes einsetzen"); expect(bild()).not.toContain("Oder jemand anderes");
+    const g = bild({ liste: [], lauf: { [x.key]: { stand: "getan", x: y, statt: y.andere[0] } } }); expect(g).toContain("Person drei springt ein"); expect(g).not.toContain("könnte"); expect(g).not.toContain("Person zwei");
   });
   it("repris, puis réglé ailleurs (la feuille) : la vieille carte ne reste pas", () => {
     const lauf = { [x.key]: { stand: "zurueck", x, runde: 2 } }; expect(bild({ liste: [], lauf, runde: 2 })).toContain("Person zwei einsetzen"); expect(bild({ liste: [], lauf, runde: 3 })).toBe("");

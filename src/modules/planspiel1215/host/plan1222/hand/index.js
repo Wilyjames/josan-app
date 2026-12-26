@@ -3,7 +3,7 @@
 //  handPlan lit et dit ; handAusfuehren relit, exécute dans l'ordre, s'arrête au premier refus et dit ce qui est fait ;
 //  handZurueck défait, le dernier d'abord. Aucune écriture directe : chaque pas est un geste existant de l'app (katalog.js).
 // ============================================================
-import { ART, STAND, pflichtVon } from "./_vertrag.js";
+import { ART, STAND, pflichtVon } from "./_vertrag.js"; import { alsGetan } from "../../../../planspielFassung/vorschlagWort.js";
 import { villePrognoseAn } from "../ville-prognose/schalter.js";
 import { handgriff } from "./katalog.js";
 import { echtePorten } from "./porten.js";
@@ -101,7 +101,7 @@ const STUMM = "Der Server antwortet gerade nicht. Es wurde nichts geändert, dei
 const ohneAntwort = (e, ab) => !!e && urteil(e, ab).art === "unklar";   // 24.12 : aussi un 502, 503, 504, et l'erreur d'un dépôt qui a perdu le statut (lib/antwortSpur.js)
 function ergebnisVon(plan, schritte) {
   const da = schritte.filter((s) => s.stand === STAND.erledigt).length, warten = schritte.filter((s) => s.stand === STAND.wartet).length, teil = schritte.filter((s) => s.stand === STAND.teil).length, unklar = schritte.filter((s) => s.stand === STAND.unklar).length, alle = schritte.length;
-  const mit = { titel: plan.titel || "", simuliertAm: plan.simuliertAm || null, ...(plan.weg ? { weg: plan.weg } : null) };
+  const mit = { titel: alsGetan(plan.titel), simuliertAm: plan.simuliertAm || null, ...(plan.weg ? { weg: { ...plan.weg, titel: alsGetan(plan.weg.titel) } } : null) };
   const stand = da === alle && alle ? "ganz" : da || warten || teil || unklar ? "teilweise" : "nichts";
   const satz = unklar && !da && !warten && !teil ? `Nicht bestätigt: ${n1(unklar, "Schritt ist abgeschickt, aber der Server hat nicht geantwortet", "Schritte sind abgeschickt, aber der Server hat nicht geantwortet")}. Bitte prüfen.`
     : stand === "ganz" ? (alle === 1 ? "Erledigt." : `Alles erledigt: ${alle} Schritte.`)

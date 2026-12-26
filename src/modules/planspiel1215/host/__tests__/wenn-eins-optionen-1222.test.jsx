@@ -83,7 +83,7 @@ describe("③ effets croisés : un échange change AUSSI les autres maillons", (
     expect(nord.ersatz).toEqual(["Britta SA-2"]); expect(sued).toMatchObject({ wechselt: ["Britta SA-2"], ersatz: ["Carla SA-3"], fehlt: ["1 × Bett"] });
     const g = Object.fromEntries(O.glieder(b, t.r).map((y) => [y.id, y]));
     expect(g.personal).toMatchObject({ vorher: "0 Std.", nachher: "0 Std." }); expect(g.bett).toMatchObject({ vorher: "0 Std.", nachher: "16 Std.", mehr: true }); expect(g.bestaetigung.nachher).toBe("16 Std.");
-    expect(O.betroffene(b, t.r)).toEqual([{ was: "fällt aus", wer: ["Bernd SI-1"] }, { was: "springt ein", wer: ["Carla SA-3"] }, { was: "wechselt die Schicht", wer: ["Britta SA-2"] }]);
+    expect(O.betroffene(b, t.r)).toEqual([{ was: "fällt aus", wer: ["Bernd SI-1"] }, { was: "könnte einspringen", wer: ["Carla SA-3"] }, { was: "wechselt die Schicht", wer: ["Britta SA-2"] }]);
   });
 });
 

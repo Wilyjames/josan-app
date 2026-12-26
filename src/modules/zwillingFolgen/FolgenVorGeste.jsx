@@ -18,7 +18,7 @@ import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { aktuellerLeser } from "../v2/anschluss/sicht.js";
-import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
+import { besterPlanSicht, tutWort, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
 import { leiseAn, leiseAus } from "./ketteLeise.js"; import { freigabeMitErsatz } from "./freigabeMit.js";
@@ -126,7 +126,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   const detail = auf ? <div className="zfg-auf" data-anker="zwilling.folgen.auf">
     {zeilen.length > 0 && <><h4>{tt("Die Lösung, Schritt für Schritt")}</h4><ul>{zeilen.map((z) => (
       <li key={z.id}><span className="zfg-wann">{[z.tag, z.zeit].filter(Boolean).join(" · ")}</span><span>{z.ort}</span>
-        <span><span className="zfg-wer">{z.wer}</span> {z.tut.map((x) => tt(x)).join(" · ")}</span></li>))}</ul></>}
+        <span><span className="zfg-wer">{z.wer}</span> {z.tut.map((x) => tt(tutWort(x))).join(" · ")}</span></li>))}</ul></>}
     {klaeren.length > 0 && <><h4>{tt("Noch zu klären")}</h4>{klaeren.map((k, i) => <p key={i}>{tt(k.text)}</p>)}</>}
     {sicht.teile.length > 0 && <><h4>{tt("Was das auslöst")}</h4><ul>{sicht.teile.map((t) => (
       <li key={t.key} data-bedingung={t.key}><span className="zfg-label">{tt(t.label)}</span><span>{tt(t.text)}</span></li>))}</ul></>}

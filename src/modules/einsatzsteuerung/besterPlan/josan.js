@@ -4,7 +4,7 @@
 //  Rien n'est écrit : le geste « Übernehmen » ouvre la feuille de l'app, qui demande « Ja ». Clé planung:bester_plan_vor_senden_1224.
 //  Branché par la porte du Zwilling dans Josan (planspielFassung/josan/kopf.js) : chargé à la première question, jamais avant.
 // ============================================================
-import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, ohneNachweise, montagHeute, heuteBerlin } from "./sicht.js";
+import { besterPlanSicht, tutWort, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, ohneNachweise, montagHeute, heuteBerlin } from "./sicht.js";
 import { schichtenOhneFunktion } from "../../../lib/planung/wochenVorschlag.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 import { berlinTagPlus, isoWeek } from "../../../lib/dates.js";
@@ -51,7 +51,7 @@ export function besterPlanAntwortAus(R, { text = "", ruf = `josan-bester-plan-${
   const geste = gesteAus(R.V, sicht, { ruf });
   return fertig([
     kopf(`Ein besserer Plan für ${fuer}: ${String(sicht.zahl).replace(/^\+/, "")} mehr besetzt, ${sicht.titel}.`),   // « Titel: chiffre + ce qu'il compte, … » : la réponse premium en fait ses tuiles (antwortPremium/zahlen.js)
-    ...sicht.zeilen.map((z) => zeile([[z.tag, z.zeit].filter(Boolean).join(" · "), z.ort, `${z.wer} ${z.tut.join(" · ")}`.trim()].filter(Boolean).join(" · "))),
+    ...sicht.zeilen.map((z) => zeile([[z.tag, z.zeit].filter(Boolean).join(" · "), z.ort, `${z.wer} ${z.tut.map(tutWort).join(" · ")}`.trim()].filter(Boolean).join(" · "))),
     ...(sicht.hinweis ? [zeile(sicht.hinweis)] : []),
     ...sicht.klaeren.map((k) => ({ text: k.text, block: "bester_plan_klaeren" })),
     ...ohneSaetze,
