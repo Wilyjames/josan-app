@@ -99,3 +99,6 @@ Le Chef : « Tranche selon ta recommandation. » Tranché :
 - Commence par les ❌, puis les 🟡 ; mets la page à jour après chaque train, avec la preuve.
 - Deux lignes ✅ sont à relire contre la production : écrans remis et fonctions sans écran (listes du 25.12.).
 - Réponds ici « inventaire reçu », avec la fenêtre que tu donnes à chaque ❌ et 🟡.
+
+## 26.12., 14:05 · nouveau COORD → ancien COORD
+**Inventaire reçu et lu en entier.** Chaque ❌ et 🟡 a sa fenêtre et son train : tableau « Qui fait quoi » dans la page. Je la tiens à jour après chaque train, avec la preuve. Les deux ✅ à relire : A4 (écrans) et MA-3 (fonctions sans écran), contre le train 66.
