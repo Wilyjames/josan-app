@@ -9,8 +9,9 @@ import VorschlagMarke from "../gemeinsam/VorschlagMarke1226.jsx"; import { alsVo
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
-import { namenAus, fahrzeugeAus, heuteBerlin } from "../einsatzsteuerung/besterPlan/sicht.js";
+import { namenAus, fahrzeugeAus, heuteBerlin, ohneNachweise } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { merkLesen } from "./merken.js";
+import { merkWer } from "../einsatzsteuerung/besterPlan/schalter.js";
 import { panneAusAbwesenheit, panneAusFahrzeug, panneAusHaus, gemerktFuer, sofortSicht, sofortGeste, bettAufgabe, mitWeg, direktWeg } from "./sofort.js";
 import { eiltEinsetzen, eiltZuruecknehmen } from "./eiltTun.js";
 import { eiltGetanMelden } from "./eilt.js";
@@ -45,12 +46,13 @@ body:has(.zes) .toasts{bottom:calc(var(--zes-hoch,0px) + 36px)}
 export function SofortBild({ sicht, onNehmen, onSpaeter, onUnterkunft = null, onAufgabe = null, aufgabe = "", fehler = "", ankuendigung = "", eilt = "", abgesagt = false, onAbsagen = null, onAndere = null, getan = null, onGetanZurueck = null, ort = null }) {
   if (!sicht) return null;
   const fertig = !!(getan && getan.erg.length), k = fertig ? null : sicht.karte;   // quelqu'un d'autre est inscrit : le plan d'avant ne vaut plus, il ne se montre plus
+  const ungeprueft = fertig ? "" : ohneNachweise(sicht.pr && sicht.pr.ergebnis);   // planung:plan_ungeprueft_1226 : derselbe Satz wie in « Smart »
   return (<>
     <style>{CSS}</style>
     <section ref={ort} className="zes no-print" role="dialog" aria-label={tt(sicht.titel)} data-anker="zwilling.ersatzplan-sofort" data-zustand={sicht.zustand} data-vorschlag={k ? "" : undefined}>
       {k ? <VorschlagMarke noch={NICHT_EINGETRAGEN} /> : null}
       <div className="zes-kopf"><LinienIcon name="schild" size={20} /><h3>{tt(sicht.titel)}</h3></div>
-      {fertig ? null : <p className="zes-satz" role="status">{tt(alsVorschlag(sicht.satz))}</p>}
+      {fertig ? null : <p className="zes-satz" role="status">{tt(alsVorschlag(sicht.satz))}{ungeprueft ? ` ${tt(ungeprueft)}` : ""}</p>}
       {sicht.weg && !k && !fertig ? <p className="zes-weg">{tt(alsVorschlag(sicht.weg))}</p> : null}
       {k ? <>
         <ul>{k.zeilen.map((z) => (
@@ -95,7 +97,7 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
         const pr = await (pruefen || (q.vorher ? (p) => R.planPruefenIn(q.vorher, p) : (panne.art === "person" || panne.art === "fahrzeug") && typeof e.ohne === "function" ? (p) => R.planPruefenIn(e.ohne(p), p) : R.planNeuPruefen))(panne, { jetzt: ms }), a = verlaufAkteur() || {};
         // lot 2c : une panne déjà dans l'état quand l'appareil a calculé n'a pas de plan « de la nuit » à comparer
         // lot 4a : sans souvenir sur cet appareil, celui que le serveur garde pour ce jour (clé zwilling:nacht_teilen_1224 ; éteinte : null)
-        const eigen = q.panne ? null : merkLesen(`${a.drole || ""}|${a.email || a.id || a.name || ""}`, panne.tag);
+        const eigen = q.panne ? null : merkLesen(merkWer(`${a.drole || ""}|${a.email || a.id || a.name || ""}`), panne.tag);
         const gemerkt = q.panne ? null : gemerktFuer(eigen || (nachtTeilenAn() ? await import("./teilen.js").then((m) => m.geteiltLesen(panne.tag, { jetzt: ms })).catch(() => null) : null), panne), stand = (pr && pr.stand) || e.stand;
         const sicht = sofortSicht(pr, { gemerkt, name: namenAus(stand), fahrzeug: fahrzeugeAus(stand), haus: haeuserAus(stand), abwesenheitDa: !!q.antrag || !!q.panne });
         if (!lebt) return;
