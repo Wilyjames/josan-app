@@ -27,6 +27,12 @@ const ohneSatz = (x, M, z) => (x.f.person ? z.ohneSatz : M.zeilen.reduce((n, e) 
 const doppelt = (x) => satz(`${x.f.person} steht mehrmals in der Abrechnung. Bitte im Lohn-Monat ansehen.`, [], { ziel: MONAT });
 const G = ["lohnGeld"];
 const nettoSatz = (x) => (/\bnetto/i.test(x.f.roh || "") ? "Das Netto nach Steuern rechnet das Steuerbüro, nicht die App." : "");
+/** Bis wann die Stunden gehen, im ersten Satz (A6, 26.12) : « Dezember 2026, Stand heute » ; ohne genannten Monat « November 2026 (Dezember 2026 ist noch nicht dabei) ». */
+export const standWort = (x, mk) => (laeuft(x, mk) ? `${monatWort(mk)}, Stand heute` : x.f.zeit && !x.f.zeit.genannt ? `${monatWort(mk)} (${monatWort(x.heute)} ist noch nicht dabei)` : monatWort(mk));
+/** Soll und Ist : in einem laufenden Monat fehlt nichts, er ist nur nicht zu Ende. */
+export const sollIst = (x, mk, K, std) => (laeuft(x, mk) ? `Bis heute gearbeitet ${std(K.ist)}, Soll im ganzen Monat ${std(K.soll)}` : `Soll ${std(K.soll)}, gearbeitet ${std(K.ist)}`);
+/** Was auf dem Stundenkonto steht ; im laufenden Monat, ob er schon darauf gebucht ist. */
+export const kontoWort = (x, mk, K) => (laeuft(x, mk) && K.vor === K.nach ? `, aus ${monatWort(mk)} ist noch nichts gebucht` : "");
 const bisherWort = (x) => (laeuft(x, x.q.lohnGeld.mk) ? " bisher" : "");
 
 /** « Wer verdient mehr als im letzten Monat? », « Wer kriegt zu viel? » : la différence de deux mois finis, par personne. Zu viel, c'est un humain qui le dit. */
@@ -72,8 +78,8 @@ const LOHN_LISTEN = {
     return satz(l.length ? `${wort}:${bisherWort(x)} ${euro(summe)} für bezahlte Abwesenheit bei ${zahlWort(l.length, "Person", "Personen")}.` : `${wort}:${bisherWort(x)} keine bezahlte Abwesenheit.`, l.map((z) => ({ text: `${z.name}: ${euro(z.katBetrag)}`, ziel: MONAT })), { ziel: MONAT, max: 20, grenze: `Den Grund einer Abwesenheit nenne ich nicht. ${BUERO}` });
   },
   ueberstunden(x) {
-    const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), Z = jetzt.zeilen.filter((z) => istPerson(x, z.name, z.maId)), l = Z.filter((z) => z.uezStd > 0).sort((a, b) => b.uezStd - a.uezStd || a.name.localeCompare(b.name)), ohne = Z.reduce((n, z) => n + z.ohneSatz, 0), std = (h) => stunden(Math.round(h * 60)), K = x.f.person && x.q.lohnAzk && Array.isArray(x.q.lohnAzk.zeilen) ? x.q.lohnAzk.zeilen.find((e) => istPerson(x, e.name, e.maId)) : null;   // S2 25.12 : beide Zahlen in einer Antwort
-    if (x.f.person) return satz(`${wort}: ${x.f.person} hat${bisherWort(x)} ${l.length ? `${std(l.reduce((s, z) => s + z.uezStd, 0))} bezahlte Überstunden` : "keine bezahlten Überstunden"}${K ? `. Auf dem Stundenkonto stehen ${std(K.nach)}` : ""}.`, K ? [{ text: `Soll ${std(K.soll)}, gearbeitet ${std(K.ist)}`, ziel: MONAT }] : [], { ziel: MONAT, grenze: [ohne ? `${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Stundensatz, dort rechnet der Lohn keine Überstunden.` : "", K ? "" : "Das Stundenkonto ist eine andere Zahl. Frag mich: Was steht auf dem Stundenkonto?"].filter(Boolean).join(" ") });
+    const { mk, jetzt } = x.q.lohnGeld, wort = standWort(x, mk), Z = jetzt.zeilen.filter((z) => istPerson(x, z.name, z.maId)), l = Z.filter((z) => z.uezStd > 0).sort((a, b) => b.uezStd - a.uezStd || a.name.localeCompare(b.name)), ohne = Z.reduce((n, z) => n + z.ohneSatz, 0), std = (h) => stunden(Math.round(h * 60)), K = x.f.person && x.q.lohnAzk && Array.isArray(x.q.lohnAzk.zeilen) ? x.q.lohnAzk.zeilen.find((e) => istPerson(x, e.name, e.maId)) : null;   // S2 25.12 : beide Zahlen in einer Antwort
+    if (x.f.person) return satz(`${wort}: ${x.f.person} hat${bisherWort(x)} ${l.length ? `${std(l.reduce((s, z) => s + z.uezStd, 0))} bezahlte Überstunden` : "keine bezahlten Überstunden"}${K ? `. Auf dem Stundenkonto stehen ${std(K.nach)}${kontoWort(x, mk, K)}` : ""}.`, K ? [{ text: sollIst(x, mk, K, std), ziel: MONAT }] : [], { ziel: MONAT, grenze: [ohne ? `${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Stundensatz, dort rechnet der Lohn keine Überstunden.` : "", K ? "" : "Das Stundenkonto ist eine andere Zahl. Frag mich: Was steht auf dem Stundenkonto?"].filter(Boolean).join(" ") });
     return satz(l.length ? `${wort}: ${l.length === 1 ? "1 Person hat" : `${l.length} Personen haben`}${bisherWort(x)} bezahlte Überstunden, zusammen ${std(l.reduce((s, z) => s + z.uezStd, 0))}.` : `${wort}: Niemand hat${bisherWort(x)} bezahlte Überstunden.`, l.map((z) => ({ text: `${z.name}: ${std(z.uezStd)}`, ziel: MONAT })), { ziel: MONAT, max: 20, grenze: [ohne ? `${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Stundensatz, dort rechnet der Lohn keine Überstunden.` : "", "Gezählt sind Stunden mit Überstunden-Zuschlag im Lohn-Monat.", BUERO].filter(Boolean).join(" ") });
   },
 };
