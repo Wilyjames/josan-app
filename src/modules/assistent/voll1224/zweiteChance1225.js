@@ -17,7 +17,7 @@ export function grundImSatz(satz) {
   const s = ohneEnde(satz); if (/:\s+\S/u.test(s)) return null;
   const mit = /^(.{4,}?)[,;.]?\s+(?:weil|denn|wegen|da(?=\s+(?:er|sie|es|das|die|der|ich|wir)\s)|aus\s+versehen|versehentlich)(?:\s+(.{3,}))?$/iu.exec(s); if (mit) return { kopf: ohneEnde(mit[1]), grund: txt(mit[2]) || "aus Versehen" };
   const h = textImSatz(s); if (h && h.vorn) return /(?:^|\s)(?:ist|sind|war|waren|hat|haben|wird|geht|zu\s+\p{L}+|nicht|kein\p{L}*)(?!\p{L})/iu.test(h.text) && !/\d{1,2}\.\d{1,2}\./u.test(h.text) ? { kopf: s, grund: h.text } : null;   // « der Übungsblick ist zu teuer, mach die Kündigung fertig »
-  const teile = [...s.matchAll(/\s*(?:[,;](?!\d)|\s[-–—]|[.!](?=\s))\s*/gu)].map((m) => [m.index, m.index + m[0].length]);
+  const teile = [...s.matchAll(/\s*(?:[,;](?!\d)|\s[-–—]|[.!](?=\s))\s*/gu)].filter((m) => !(/^\s*\./u.test(m[0]) && /\d$/u.test(s.slice(0, m.index)))).map((m) => [m.index, m.index + m[0].length]);   // 26.12 : der Punkt in « am 28.12. mit Alba » trennt nichts
   for (const [a, b] of teile) { const kopf = ohneEnde(s.slice(0, a)), grund = txt(s.slice(b)); if (kopf.length >= 4 && grund.length >= 4 && !KEIN_GRUND.test(grund)) return { kopf, grund }; }
   // « da war was doppelt » ohne Satzzeichen
   const da = /^(.{6,}?)\s+((?:da|das|es)\s+(?:war|ist|hat|wurde|stimmt)\s.{3,})$/iu.exec(s); return da ? { kopf: ohneEnde(da[1]), grund: txt(da[2]) } : null;
@@ -26,7 +26,7 @@ export function grundImSatz(satz) {
 export function textImSatz(satz) {
   const s = ohneEnde(satz); if (/:\s+\S/u.test(s)) return null;
   const hinten = /^(.{8,}?),\s*((?:erfass|dokumentier|trag|schreib|notier|vermerk|mach|leg|lösch|streich|storn|setz|nimm|sperr|kündig)\p{L}*\s.{3,})$/iu.exec(s); if (hinten && !/^(?:bitte\s+)?(?:korrigier|zieh|lösch|setz|gib|nimm|sperr|storn|mach|trag|schreib|sag|schick)\p{L}*\s/iu.test(s)) return { kopf: hinten[2], text: txt(hinten[1]).replace(/^(?:also|du|ach|äh|hm|hallo|nu|sag\s+mal)[,\s]+/iu, ""), vorn: true };
-  const m = /^(.{4,}?),?\s+da[sß]+\s+(.{4,})$/iu.exec(s) || /^(.{4,}?)\s*[,;]\s*(.{4,})$/u.exec(s) || /^(.{4,}?)\.\s+(.{4,})$/u.exec(s); return m ? { kopf: ohneEnde(m[1]), text: txt(m[2]) } : null;
+  const m = /^(.{4,}?),?\s+da[sß]+\s+(.{4,})$/iu.exec(s) || /^(.{4,}?)\s*[,;]\s*(.{4,})$/u.exec(s) || /^(.{3,}?[^\d\s])\.\s+(.{4,})$/u.exec(s); return m ? { kopf: ohneEnde(m[1]), text: txt(m[2]) } : null;
 }
 /** Eine Woche, gesagt mit ihren Tagen : « vom 14. bis 20. », « am 16.12. ». */
 export function wocheVonTag(satz, jetzt) {

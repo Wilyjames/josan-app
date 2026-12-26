@@ -258,7 +258,7 @@ const ALLTAG_MA = [...maMehr({ B, Z, ZEIT: WANN_MEHR }),
   B(`mit wem (?:hab|habe|hatte|war|bin) ich${ZEITEN}(?: zusammen)? (?:gearbeitet|dienst|schicht|eingeteilt|eingeplant|unterwegs|da)`, Z("ma-f17", "$1")),   // FONCTIONS-2, 25.12. : le passé garde « mit wem »
   B(`(?:mit wem arbeite(?:te)? ich|wer arbeitet${ZEITEN} mit mir|wer ist${ZEITEN} (?:mit mir )?(?:im|in meinem) team|wer ist mein team)${ZEITEN}(?: zusammen)?`, Z("ma-f17", "$1$2$3")),
   B(`welche[s]? (?:auto|fahrzeug|wagen) (?:habe|fahre|nehme|bekomme) ich${ZEITEN}`, Z("ma-f18", "$1")),
-  B("(?:wann habe ich(?: wieder| das nächste mal| mal| als nächstes)* frei|wann ist mein(?: nächster)? freier tag)", Z("ma-f19")),
+  B("(?:(?:wann|an welchen tagen|welche tage) habe ich(?: wieder| das nächste mal| mal| als nächstes)* frei|wann ist mein(?: nächster)? freier tag)", Z("ma-f19")), B(`(?:wann|an welchen tagen|welche tage) (?:habe|hab|bin) ich${ZEITEN}(?: noch| mal| wieder)* frei${ZEITEN}`, Z("ma-f1", "frei$1$2")),   // 26.12 (ZWILLING-SMART-4) : mit einem Zeitraum die freien Tage darin
   B(`(?:welche adresse hat|wie (?:ist|lautet) die adresse von|wo (?:ist|liegt)) (?:meine|meiner) (?:nächste |nächsten |neue )?baustelle${ZEITEN}`, Z("ma-f20", "$1")),
   B(`(?:wer ist${ZEITEN} (?:mein|der) (?:ansprechpartner|bauleiter)(?: auf (?:der|meiner) baustelle)?|wen rufe ich auf (?:der|meiner) baustelle an)${ZEITEN}`, Z("ma-f20", "$1$2 ansprechpartner")),
 ];
