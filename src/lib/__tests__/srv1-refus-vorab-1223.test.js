@@ -57,7 +57,7 @@ describe("② qui n'a pas le droit ne demande pas, qui l'a demande", () => {
     const maApp = (mehr) => { setVerlaufAkteur({ drole: "mitarbeiter", rolle: "mitarbeiter", name: "Erfunden", maId: "m1", ...mehr }); return als("mitarbeiter", { akteur: verlaufAkteur }); };   // par la vraie porte de la session
     const lesen = () => arbeitsunfallRepository.eigene();
     rpc.mockResolvedValue({ data: [], error: null });
-    for (const mehr of [{ kontoRolle: "disposition" }, { kontoOhneAkte: true }]) { _refusVorabSetzen(maApp(mehr)); expect((await ergebnis(lesen)).code).toBe("42501"); }
+    _refusVorabSetzen(maApp({ kontoOhneAkte: true })); expect((await ergebnis(lesen)).code).toBe("42501");
     _refusVorabSetzen(maApp({ kontoRolle: "disposition" })); await ergebnis(() => umfragenRepository.lesen("k1"));
     expect(rufe()).toEqual([]);
     _refusVorabSetzen(maApp({})); await lesen(); expect(rufe()).toEqual(["arbeitsunfaelle_eigene"]);

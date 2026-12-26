@@ -45,11 +45,11 @@ export async function ohneKontoSatz(namen, welt, konto = ohneKontoLesen) {
   return l.length ? `Kein aktives Konto in der App, bitte selbst anrufen: ${l.join(", ")}` : ohne === null ? NICHT_GELESEN.text : "";
 }
 
-/** Eine Karte, die verspricht « X bekommt eine Nachricht » (Antrag, Absage, Beleg, Bett …) : das Versprechen gilt nur mit Konto. Die Personen sind die, die auf der Karte oder im Schritt stehen. */
+/** Eine Karte, die verspricht « X bekommt eine Nachricht » (Antrag, Absage, Beleg, Bett …) : das Versprechen gilt nur mit Konto. Die Personen sind die, die auf der Karte oder im Schritt stehen ; wer nur « Gleichzeitig abwesend » ist, bekommt nichts und wird nicht angerufen (A1, 26.12.). */
 const VERSPRICHT = /\bbekomm(?:t|en)\b[^.]*?\b(?:Nachricht|Mitteilung|Bescheid|Absage|Grund)\b/u;
 async function mitSatz(befehl, welt, konto) {
   const texte = [...(befehl.pruefungen || []).map((p) => txt(p && p.text)), ...((befehl.auftrag || {}).schritte || []).map((s) => txt(s && s.text))]; if (!texte.some((t) => VERSPRICHT.test(t))) return befehl;
-  const karte = [...texte, ...((befehl.entwurf || {}).zeilen || []).map((z) => (z || []).map(txt).join(" "))].join(" \n "), ids = new Set(((befehl.auftrag || {}).schritte || []).map((s) => txt(s && s.args && s.args.maId)).filter(Boolean));
+  const karte = [...texte, ...((befehl.entwurf || {}).zeilen || []).filter((z) => !/^Gleichzeitig abwesend$/u.test(txt((z || [])[0]))).map((z) => (z || []).map(txt).join(" "))].join(" \n "), ids = new Set(((befehl.auftrag || {}).schritte || []).map((s) => txt(s && s.args && s.args.maId)).filter(Boolean));
   const namen = ((((welt || {}).data || {}).stammdaten || {}).mitarbeiter || []).filter((m) => m && txt(m.name).includes(" ") && (ids.has(txt(m.id)) || karte.includes(txt(m.name)))).map((m) => m.name);
   const text = namen.length ? await ohneKontoSatz([...new Set(namen)], welt, konto) : ""; return text && text !== NICHT_GELESEN.text ? { ...befehl, pruefungen: [...(befehl.pruefungen || []), { art: "konto", stand: "offen", text }] } : befehl;
 }

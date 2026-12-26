@@ -82,7 +82,7 @@ const ZIEL = [
   (s, x) => (MANGEL.test(s) && /\b(?:wie\s+lang\p{L}*|dauer\p{L}*)\b/iu.test(s) && /\b(?:schnitt|durchschnitt\p{L}*|normalerweise)\b/iu.test(s) ? `⇢qm-f14 dauer${ort(x)}${zeitIm(s)}` : null),
   (s) => (MANGEL.test(s) && /\b(?:immer\s+wieder|kommen\b.*\bwieder|am\s+häufigsten|häufigste\p{L}*|top\s+(?:\p{L}+|\d+))/iu.test(s) ? "⇢qm-f6 wiederholt" : null),
   (s, x) => (/\bwer\b.*\b(?:maßnahme|mangel|abweichung)\b.*\b(?:geschlossen|zugemacht|abgeschlossen)\b/iu.test(s) ? `⇢qm-f12 geschlossen${ort(x) || (x.ortWort ? ` ${x.ortWort}` : "")}` : null),
-  (s) => (/\b(?:unterkunft|unterkünfte|haus|pension|hotel|zimmer)\b/iu.test(s) && /\bpro\s+nacht\b|\bje\s+nacht\b|\beine\s+nacht\b/iu.test(s) ? "⇢unt-f17 nacht" : null),
+  (s) => (/\b(?:unterkunft|unterkünfte|haus|pension|hotel|zimmer)\b/iu.test(s) && /\bpro\s+nacht\b|\bje\s+nacht\b|\beine\s+nacht\b/iu.test(s) ? `⇢unt-f17 nacht : ${s.replace(/⇢\S*/gu, "").trim()}` : null),
 ];
 const FRAGEN = [
   [new RegExp(`\\bwie\\s?viele?\\s+(?:leute|personen|mann|posten)\\s+fehlen\\b.*?(?:^|\\s)(${WOTAG})(?![\\p{L}])`, "iu"), (x, m) => (x.O.length === 1 ? `Welche Posten sind ${/^(?:heute|morgen|übermorgen)$/iu.test(m[1]) ? m[1].toLowerCase() : `am ${gross(m[1].toLowerCase())}`} in ${x.O[0]} offen?` : null)],

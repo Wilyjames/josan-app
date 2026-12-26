@@ -8,7 +8,7 @@ const ja = (f) => (s, w) => !FRAGT.test(s) && !KLAR.test(s) && f(s, w);
 export const REGEL_TAFEL = [
   [alle, ja((s) => KETTE.test(s) && X("stopp|abbrech|abgebrochen|brich\\s|beend|nicht\\s+mehr").test(s)), an("kt-abbrechen")],
   [alle, ja((s, w) => X("abschluss").test(s) && VOR.test(s) && !w.monat && !X("simul|lohn|gehalt|monat|jahr|(?:^|\\s)kw(?!\\p{L})").test(s)), an("kt-start")],
-  [["qm", "chefin", "master"], ja((s) => X("befund").test(s) && X("abschließ|schließ|erledigt|zumach|behoben|(?:^|\\s)zu$").test(s) && !X("aufgabe|noch\\s+nicht|nicht\\s+erledigt").test(s)), an("qa-befund-zu")],
+  [["qm", "chefin", "master"], ja((s) => X("befund").test(s) && !X("zeitbefund").test(s) && X("abschließ|schließ|erledigt|zumach|behoben|(?:^|\\s)zu$").test(s) && !X("aufgabe|noch\\s+nicht|nicht\\s+erledigt").test(s)), an("qa-befund-zu")],
   [["lohn", "chefin", "master"], ja((s) => X("datev").test(s) && X("datei|export").test(s) && !X("statistik|rentab|buchungsstapel|nummer|kontenrahmen|skr").test(s)), an("datev-datei")],
   [alle, ja((s, w) => w.wer && BUERO.test(s) && WEG.test(s) && !X("nur\\s+bis|erst\\s+ab|\\buhr\\b").test(s)), an("bs_weg")],
   [["lohn", "chefin", "master"], ja((s, w) => w.wer && X("(?:^|\\s)(?:zeit|stunden)?konto(?!\\p{L})").test(s) && X("stunden?").test(s) && X("zu\\s+(?:viel|hoch|wenig|niedrig)|falsch|buchungsfehler").test(s) && !X("nimm\\s+(?:es\\s+|sie\\s+|das\\s+)?(?:vom|von)|ausgleich").test(s)), an("azk-korrektur")],

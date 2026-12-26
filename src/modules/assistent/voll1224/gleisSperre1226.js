@@ -1,0 +1,5 @@
+// Z2, 26.12.2026 (COORD, gefunden von A1) — die Sperrung am Gleis ist kein gesperrter Kunde : « die Sperrpause von Kunde Zwei eintragen, Testdorf 16.1. » öffnete « Kunde sperren ». PUR.
+const WORT = /(?:^|[^\p{L}])(?:sperrpausen?|sperrzeit(?:en)?|sperrfahrt(?:en)?|sperrnacht|sperrnächten?|sperrwochenende\p{L}*|(?:gleis|strecken?|voll|teil|weichen|bahnsteig|straßen|strassen|bahnübergangs?|bü|nacht)-?\s?sperr(?:e|en|ung|ungen|pausen?|t)?)(?!\p{L})/iu;
+const NAH = /(?:^|[^\p{L}])(?:gleis(?:e|en|es)?|strecken?|weichen?|bahnübergang|bahnsteig|oberleitung)(?!\p{L})/iu, SPERRE = /(?:^|[^\p{L}])(?:sperrung(?:en)?|sperren?|gesperrt|sperr)(?!\p{L})/iu;
+/** « Sperrpause », « Gleissperrung », « das Gleis ist gesperrt », « Sperrung … von 22 bis 4 Uhr » : die Strecke ist gemeint, nie der Kunde. */
+export const gleisSperre = (s) => { const t = String(s || ""); return WORT.test(t) || (SPERRE.test(t) && (NAH.test(t) || (/(?:^|[^\p{L}])sperrung(?:en)?(?!\p{L})/iu.test(t) && /\d\s*(?:bis|-|–)\s*\d|(?:^|\s)uhr(?!\p{L})/iu.test(t)))); };
