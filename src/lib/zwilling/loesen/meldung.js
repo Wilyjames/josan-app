@@ -39,6 +39,7 @@ function andereUrsache(u, d) {
   if (u === "absage" && /^mitarbeiter:./u.test(id)) return eins("zusage", id);
   if (u === "abwesend" && /^schicht:./u.test(id)) return eins("person", id);   // « Sicherungsposten fällt morgen aus » : an der Schicht fehlt jemand, gelöst wird es mit einem Ersatz ; der Antrag selbst hat seine eigene Zeile (JUMEAU-2, 25.12.)
   if (u === "zusage" && (m = /^sakra:(\d{4}-\d\d-\d\d:\d+-[0-6])(?:-\d+)?$/u.exec(id))) return eins(/Abwesend|abgelehnt/u.test(txt(d.grund)) ? "person" : "zusage", `schicht:${m[1]}`);
+  if (u === "anders" && /^Team und Schicht: .*[Aa]bwesend/u.test(txt(d.grund)) && (m = /^sakra:(\d{4}-\d\d-\d\d:\d+-[0-6])(?:-\d+)?$/u.exec(id))) return eins("absage", `schicht:${m[1]}`);   // im Team dieser Sakra fehlt jemand : gelöst wird es an der Schicht, mit einem Ersatz (SMART-3, 26.12.)
   if (u === "nachweis" && (m = /^ohne-sakra:(.+)$/u.exec(id))) return eins("nachweis", `schicht:${m[1]}`);
   return [];
 }
@@ -74,6 +75,8 @@ export const MELDUNG_HAUS = Object.freeze({
     const je = new Map(); for (const x of L(z.zeilen)) for (const e of [...L(x.offen), ...L(x.pendeln), ...L(x.geaendert)]) { const id = `schicht:${M.montagHeute}:${e.block}-${e.tag}`, d = je.get(id) || { id, name: txt(e.baustelle), leute: [], namen: [] }; if (!d.namen.includes(txt(e.name))) { d.namen.push(txt(e.name)); if (txt(e.maId)) d.leute.push(txt(e.maId)); } je.set(id, d); }
     return { dinge: [...je.values()].map((d) => (d.leute.length === d.namen.length ? d : { ...d, leute: [] })) };
   },
+  /** Die Schichten von heute, in denen jemand steht, der abwesend ist : (Wochen, jetzt) → [{ id, name }] ; dieselbe Regel wie beim Ersatz. */
+  async weg() { return (await import("../../../modules/zwillingFolgen/ersatzLoesen.js")).heuteAbwesend; },
   async artikel() { const s = await (await import("../../../modules/material/repository.js")).materialRepository.uebersicht(), l = Array.isArray(s) ? s : s && s.inventar; return Array.isArray(l) ? l : null; },
   async projekte() { const l = await (await import("../../../modules/projekte/repository.js")).projekteRepository.liste(); return Array.isArray(l) ? l : null; },
   async fuhrpark() { return (await import("../../../modules/fuhrpark/repository.js")).fuhrparkRepository.uebersicht(); },
@@ -84,7 +87,7 @@ const LN_U = new Set(["ln", "pruefen"]);
 function lesungFuer(u, d) {
   const id = txt(d.id), m = meldungLesenId(id); if (/^aufgabe:./u.test(id)) return dossierAn() ? "relais" : null;
   const h = m && /^assistent:/u.test(m.regel) && ABDRUCK.exec(m.rest); if (h) return `abdruck-${h[1]}`;
-  if (m) return m.regel === "ln_fehlt" ? "sid" : m.regel === "ln_ruecklauf_zu_pruefen" ? "ruecklauf" : m.regel === "beleg_fehlt" ? "beleg" : m.regel === "kraftstoff_offen" ? "tanken" : m.regel === "schirm:ereignis" ? "panne" : m.regel === "schicht_unbestaetigt" && m.rest === "gesamt" ? "zusage" : null;
+  if (m) return m.regel === "ln_fehlt" ? "sid" : m.regel === "ln_ruecklauf_zu_pruefen" ? "ruecklauf" : m.regel === "beleg_fehlt" ? "beleg" : m.regel === "kraftstoff_offen" ? "tanken" : m.regel === "schirm:ereignis" ? "panne" : m.regel === "schirm:heute_weg" ? "weg" : m.regel === "schicht_unbestaetigt" && m.rest === "gesamt" ? "zusage" : null;
   if (u === "doppelt" && /^bilanz:\d{4}-\d\d-\d\d$/u.test(id)) return "doppelt"; if (/^panne:/u.test(id)) return "panne"; if (/^tank:\d{4}-/u.test(id) && u === "ja") return "tanktag";
   return LN_U.has(u) && /^(?:mitarbeiter|baustelle):/u.test(id) && /Leistungsnachweis/u.test(txt(d.grund)) && tage(d.grund).length ? "lntag" : null;
 }
@@ -128,6 +131,7 @@ async function loese(art, u, d, Q, jetzt) {
   }
   if (art === "zusage") { const z = await Q.zusagen(); return z ? L(z.dinge).map((x) => ({ ...x, u: "zusage" })) : null; }   // genau die, die die Meldung zählt
   const W = await Q.wochen(); if (!W) return null; const aus = [];
+  if (art === "weg") return (await (await Q.weg())(W, jetzt)).map((x) => ({ u: "absage", ...x, grund: "Hier ist heute jemand abwesend" }));   // « Heute nicht da: 4 Personen » : die Schichten, die einen Ersatz brauchen
   if (art === "doppelt") {   // « bilanz:<Montag> » : wer an einem Tag auf zwei Kästen steht, deren Zeiten sich treffen
     const { weekEinsaetze } = await import("../../woche.js"), { splitUhrzeit } = await import("../../format.js"), min = (z) => { const k = /^(\d{1,2}):(\d\d)/u.exec(txt(z)); return k ? +k[1] * 60 + +k[2] : null; }, zeit = (e, w0) => { const [a, b] = splitUhrzeit(e.uhrzeit || ((((w0 || {}).blocks || [])[e.block] || {}).days || [])[e.tag]?.uhrzeit) || [], v = min(a), s = min(b); return v == null || s == null ? null : [v, s <= v ? s + 1440 : s]; };
     for (const w of W.filter((x) => montag(x) === r)) { const je = new Map(); for (const e of weekEinsaetze(w)) { const k = `${txt(e.maId) || klein(e.name)}|${e.tag}`; if (txt(e.name)) je.set(k, [...(je.get(k) || []), e]); }

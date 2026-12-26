@@ -96,6 +96,17 @@ export async function auchAbgelehnt(ids, ohne, weeks, { jetzt = Date.now(), lese
 /** Qui est absent, d'après la règle avec laquelle l'app envoie le plan (genehmigt et pas repris) : un Antrag encore ouvert n'enlève personne, sinon le mauvais nom serait remplacé (vu au banc). */
 const abwesendLeser = async (stand) => { const { abwesenheitsLeser } = await import("../einsatzsteuerung/planSenden.js"), je = new Map(); return async (s, p) => { if (!je.has(s.weekTag)) je.set(s.weekTag, await abwesenheitsLeser({ antraege: L(stand.antraege), monday: stand.weeks.find((w) => txt(w.tag) === s.weekTag).monday })); return !!je.get(s.weekTag)({ name: p.name, maId: p.maId || null, weekTag: s.weekTag, block: s.block, tag: s.tag, pi: p.pi }); }; };
 
+/** Die Schichten von heute, noch nicht vorbei, in denen jemand steht, der nach derselben Regel abwesend ist. → [{ id: « schicht:<Montag>:<Kasten>-<Tag> », name }] ; liest nur (SMART-3, 26.12.). */
+export async function heuteAbwesend(weeks, jetzt = new Date(), { leser = null } = {}) {
+  const heute = berlinTag(new Date(jetzt)), lies = leser || (await import("../einsatzsteuerung/planSenden.js")).abwesenheitsLeser, je = new Map(), aus = [];
+  for (const s of kommendeSchichten(weeks, jetzt, { laufende: true })) {
+    if (s.iso !== heute || (s.aus != null && s.seit != null && s.aus > s.seit && s.aus <= s.jetzt)) continue; const w = weeks.find((x) => txt(x && x.tag) === s.weekTag);
+    if (!je.has(s.weekTag)) je.set(s.weekTag, await lies({ monday: w.monday })); const weg = je.get(s.weekTag);
+    if (s.leute.some((p) => weg({ name: p.name, maId: p.maId || null, weekTag: s.weekTag, block: s.block, tag: s.tag, pi: p.pi }))) aus.push({ id: `schicht:${montagVon(w)}:${s.block}-${s.tag}`, name: s.bau });
+  }
+  return aus;
+}
+
 const teilVon = (g, ids) => { const M = new Set(ids), schichten = g.schichten.filter((s) => M.has(s.id)); return { ...g, schichten, offen: L(g.offen).filter((o) => !Array.isArray(o.ids) || o.ids.some((i) => M.has(i))) }; };
 /** Wer beim Rechnen in jeder Schicht stand : die Hand legt nur dann eine Zeile dazu, wenn seither niemand gekommen ist (geste/uebersetzen.js). */
 const mitDa = (g, alle) => ({ ...g, da: Object.fromEntries(g.schichten.map((s) => [s.id, alle.find((x) => x.id === s.id)]).filter(([, x]) => x).map(([id, x]) => [id, x.leute.map((p) => p.name)])) });
