@@ -120,3 +120,6 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - 00:05 : 57b en production (8a35a5a829c), réseau faible.
 - 00:33 : **train 58 en production** (d8d296aca25, base e4d3d71ba7a). Test : 254 écrans, 0 faute ; 1 289 essais verts. « Letzte 5 Stunden » dans la ville : page servie identique au code. `planung:bester_plan_woche_1225` allumée au test et en production.
 - Train 59, liste fermée : Wily réuni (S5) avec A1 2003bae931b, MA-1 8e0d0ab1773 (jugé bon par Z0 : allumer josan:wily_trainiert_1225 « buero » puis « an »), MA-3 e3763a0ebc7, SMART-1 3728da4f4eb, Z0 (prochain vert) ; JUMEAU-2 81deb9eab94 ; page LOTS-VILLE ; migration 20261224023000.
+- 00:41 / 01:07 : **KW 53 en production** depuis le classeur du Chef (15 Kästen, 105 Schichten ; 441 cases comparées, 0 écart) ; deux fiches neuves sur son ordre ; aucune cloche. Outils : scripts/dispo/woche-ersetzen-tabellen.mjs (année corrigée), scripts/stammdaten/fichen-anlegen.mjs (branche c4/zug60).
+- ~01:28 : **train 59 en production** (d5264032e3c) : micro (appareil d'abord), wily-hoeren reposée test+production, réseau lent, JUMEAU-2. Test : 254 écrans, 0 faute.
+- Train 60 : K7 721531a43d4 réuni ; attend S5 (~01:45), page LOTS-VILLE, migration 20261224023000. Train 61 : Z2 810a9cad49a, accents (FONCTIONS-2), A5.
