@@ -1,0 +1,21 @@
+// A1 26.12.2026 : « Wer ist da? » — die Sätze. Erfundene Namen. Heute ist Samstag, 26.12.2026 (KW 52).
+import { describe, expect, it } from "vitest"; import { werDaLesen, zeitWort } from "../../modules/assistent/voll1224/werDaWort1226.js";
+const jetzt = new Date("2026-12-26T09:00:00Z"), welt = { data: { weeks: [], stammdaten: { mitarbeiter: ["Bruno Probst-Probe", "Falk Testmann", "Elif Übungsberg", "Joris Fernbach", "Joris Probe"].map((name, i) => ({ id: `m${i}`, name })) } } }, l = (s) => werDaLesen(s, { welt, jetzt }), kurz = (s) => { const r = l(s); return r ? [r.was, (r.personen || []).join("+"), zeitWort(r.zeit)] : null; };
+const B = "Bruno Probst-Probe", F = "Falk Testmann", E = "Elif Übungsberg", KW52 = "KW 52, 21.12.2026 bis 27.12.2026", KW53 = "KW 53, 28.12.2026 bis 03.01.2027";
+describe("nicht verfügbar", () => {
+  it.each([
+    ["Bruno ist diese Woche nicht da", B, KW52], ["Bruno ist nächste Woche nicht verfügbar", B, KW53], ["bruno kann nächste woche nicht", B, KW53], ["der falk hat nächste Woche keine Zeit", F, KW53], ["Elif steht nächste Woche nicht zur Verfügung", E, KW53], ["Falk fällt nächste Woche aus", F, KW53], ["Bruno KW 53 nicht da", B, KW53],
+    ["Bruno ist am Montag und Dienstag nicht da", B, "28.12.2026, 29.12.2026"], ["Falk kann nächste Woche Mittwoch nicht", F, "30.12.2026"], ["Bruno ist bis 15.01.2027 nicht da", B, "26.12.2026 bis 15.01.2027"], ["Elif ist vom 04.01.2027 bis 08.01.2027 nicht verfügbar", E, "04.01.2027 bis 08.01.2027"], ["Bruno ist ab Montag nicht mehr verfügbar", B, "ab 28.12.2026"], ["Bruno und Falk sind nächste Woche nicht da", `${B}+${F}`, KW53], ["Bruno ist nicht verfügbar", B, ""],
+  ])("%s", (s, wer, zeit) => expect(kurz(s)).toEqual(["nein", wer, zeit]));
+  it("der Grund, wenn er gesagt ist", () => { expect(l("Bruno ist nächste Woche nicht da, er hat Schule").grund).toBe("Schule"); expect(l("Falk kann nächste Woche nicht, privat").grund).toBe("Privat"); expect(l("Falk kann nächste Woche nicht").grund).toBe(""); });
+  it("zwei mit demselben Vornamen : fragen, nie raten", () => { const r = l("Joris ist nächste Woche nicht da"); expect(r.personen).toEqual([]); expect(r.mehrdeutig).toEqual(["Joris Fernbach", "Joris Probe"]); expect(kurz("Joris Probe ist nächste Woche nicht da")[1]).toBe("Joris Probe"); });
+});
+describe("wieder da", () => { it.each([["Bruno ist ab Montag wieder da", B, "ab 28.12.2026"], ["falk ist nächste woche wieder verfügbar", F, KW53], ["Elif kann nächste Woche doch arbeiten", E, KW53], ["Bruno ist nächste Woche verfügbar", B, KW53]])("%s", (s, wer, zeit) => expect(kurz(s)).toEqual(["ja", wer, zeit])); });
+describe("arbeitet nicht mehr hier", () => { it.each(["Falk arbeitet nicht mehr hier", "der falk schafft nimmer bei uns", "Falk ist nicht mehr bei uns", "Falk arbeitet nicht mehr in der Firma", "Falk hat aufgehört", "Falk ist nicht mehr in der Firma"])("%s", (s) => expect(kurz(s)).toEqual(["weg", F, ""])); });
+describe("Fragen und geprüft", () => {
+  it.each([["Wer ist nächste Woche verfügbar?", "frage_ja", KW53], ["wie viele sind diese woche verfügbar", "frage_ja", KW52], ["wer ist nächste woche nicht verfügbar", "frage_nein", KW53], ["Wer ist noch nicht geprüft?", "frage_offen", KW52], ["wen muss ich für nächste Woche noch prüfen", "frage_offen", KW53], ["Die Woche ist geprüft", "geprueft", KW52], ["nächste Woche geprüft", "geprueft", KW53], ["KW 53 ist geprüft", "geprueft", KW53]])("%s", (s, was, zeit) => { const r = l(s); expect(r && r.was).toBe(was); expect(zeitWort(r.zeit)).toBe(zeit); });
+  it("eine Person gefragt", () => expect(kurz("Ist Bruno nächste Woche verfügbar?")).toEqual(["frage_person", B, KW53]));
+});
+describe("gehört anderen", () => {
+  it.each(["Bruno ist nicht da", "Bruno ist heute nicht gekommen", "Bruno ist diese Woche krank", "Bruno hat nächste Woche Urlaub", "Bus 5 ist wieder verfügbar", "Der Bauleiter ist nächste Woche nicht da", "Schreib Bruno: du bist nächste Woche nicht verfügbar", "Welche Abweichungen sind noch nicht geprüft?", "Wer hat nächste Woche Urlaub?", "Bruno arbeitet nächste Woche in Testdorf", "Der Nachweis von Bruno ist nicht da", "Plane Bruno am Montag in Testdorf ein"])("%s", (s) => expect(l(s)).toBe(null));
+});
