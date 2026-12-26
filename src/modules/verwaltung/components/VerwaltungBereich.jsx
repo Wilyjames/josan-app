@@ -2743,11 +2743,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
     const vorher = stempelNehmen(); try { const r = await vw.psaBestellungLiefern(b.id); if (psaZweiteLieferungAn() && r && r.schonGeliefert) { toast && toast(tt("Schon geliefert — nichts erneut gebucht")); } else ehrlichMelden(vorher, toast, "✓ " + tt("Geliefert — Bestand & Kosten gebucht")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
-  const schmal = useSchmal(), papierSicht = useDateiAnsicht({ toast });   // Z1 26.12 (bestellKette1226.js) : Lieferschein und Rechnung an der Bestellung
-  const papierDazu = async (b, art, datei) => { const vorher = stempelNehmen(), dateiId = "psa-papier-" + neuerRuf(); try { const f = await prepFile(datei, 1600); await saveFile(dateiId, f); try { await vw.psaBestellungPapier({ id: b.id, art, dateiId, name: f.name || datei.name, akteur }); } catch (e) { await dateiEntfernen(dateiId).catch(() => {}); throw e; } ehrlichMelden(vorher, toast, "✓ " + tt(art === "rechnung" ? "Rechnung abgelegt" : "Lieferschein abgelegt")); } catch (e) { toast && toast(tt(e.message), "err"); } };
-  const bestelltSetzen = async (b) => { const vorher = stempelNehmen(); try { await vw.psaBestellungStand({ id: b.id, status: "bestellt" }); ehrlichMelden(vorher, toast, "✓ " + tt("Als bestellt eingetragen")); } catch (e) { toast && toast(tt(e.message), "err"); } };
-  const papierWeg = async (b, p, grund) => { const vorher = stempelNehmen(); try { await vw.psaBestellungPapier({ id: b.id, art: p.art, dateiId: p.dateiId, weg: true, grund, akteur }); ehrlichMelden(vorher, toast, tt("Papier entfernt, der Grund steht im Verlauf")); } catch (e) { toast && toast(tt(e.message), "err"); } };
-  const bestLoeschen = async (id) => {
+  const schmal = useSchmal(), papierSicht = useDateiAnsicht({ toast }); const papierDazu = async (b, art, datei) => { const vorher = stempelNehmen(), dateiId = "psa-papier-" + neuerRuf(); try { const f = await prepFile(datei, 1600); await saveFile(dateiId, f); try { await vw.psaBestellungPapier({ id: b.id, art, dateiId, name: f.name || datei.name, akteur }); } catch (e) { await dateiEntfernen(dateiId).catch(() => {}); throw e; } ehrlichMelden(vorher, toast, "✓ " + tt(art === "rechnung" ? "Rechnung abgelegt" : "Lieferschein abgelegt")); } catch (e) { toast && toast(tt(e.message), "err"); } }; const bestelltSetzen = async (b) => { const vorher = stempelNehmen(); try { await vw.psaBestellungStand({ id: b.id, status: "bestellt" }); ehrlichMelden(vorher, toast, "✓ " + tt("Als bestellt eingetragen")); } catch (e) { toast && toast(tt(e.message), "err"); } }; const papierWeg = async (b, p, grund) => { const vorher = stempelNehmen(); try { await vw.psaBestellungPapier({ id: b.id, art: p.art, dateiId: p.dateiId, weg: true, grund, akteur }); ehrlichMelden(vorher, toast, tt("Papier entfernt, der Grund steht im Verlauf")); } catch (e) { toast && toast(tt(e.message), "err"); } }; /* Z1 26.12 (bestellKette1226.js) : bestellt, Lieferschein und Rechnung an der Bestellung */ const bestLoeschen = async (id) => {
     // n°360 : la cible est nommée (article · quantité · fournisseur).
     // 04.09.2026, ronde ABC : une commande porte un montant et une date — une
     // pièce comptable. Motif Pflicht, corbeille, retour possible.
@@ -2908,8 +2904,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                 {bestRows.map((b) => {
                   const st = psaStatusInfo(b.status);
                   const name = b.artikelName || (artById.get(b.artikelId) || {}).name || "—";
-                  const kette = <BestellKette b={b} name={name} darf={!wacheBestellung} onOeffnen={(p) => papierSicht.oeffnen(p.dateiId, p.name)} onDazu={papierDazu} onWeg={papierWeg} onBestellt={bestelltSetzen} />;
-                  return (
+                  const kette = <BestellKette b={b} name={name} darf={!wacheBestellung} onOeffnen={(p) => papierSicht.oeffnen(p.dateiId, p.name)} onDazu={papierDazu} onWeg={papierWeg} onBestellt={bestelltSetzen} />; return (
                     <Fragment key={b.id}><tr data-verwaltung-key={b.id} data-such-key={"psa:" + b.id}>
                       <td className="b" data-lbl={tt("Artikel")}>🛒 {name}{schmal && kette}</td>
                       <td className="r mono" data-lbl={tt("Menge")}>{b.menge}</td>

@@ -27,7 +27,7 @@ import { queryClient } from "../../data/queryClient.js"; import { kontoFolgtPers
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
 import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { zelleAufStand, zelleAufStandAn } from "./plansperreFunktion.js"; import { bettenGesperrtZaehlenAn } from "./uk11BettenGesperrt.js"; import { ersterPassage, gesteFertig } from "./zweiSchluesselRejeu.js"; import { schulungZwischenMonate } from "./schulungMonatZu.js"; import { av02BestandsschutzErneuerungAn, ERNEUERT_FELD } from "./bestandsschutzErneuerung.js"; import { uebertragJahrFeld } from "./uebertragJahr.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { urlaubSaisieFestAn, anspruchStempel } from "./urlaubSaisieFest.js";   // AD-2 : le report garde son année · AV-02 : la marque du renouvellement sans contrôle (interrupteur AUS) · AV-17 : les mois traversés (interrupteur AUS) · DROITS-FUITES B2 tour 2 · AV-03/04/05 : la première lecture d'un geste à deux clés (fichier NEUF, même ligne)
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { freigabeGlockenRaeumen } from "./einsatzFreigabeGlocke.js";   // n°155 (21.11.2026) : une cloche par état de la Einsatz-Freigabe — clé AUS, même ligne (fichier cité par numéro)
-import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js"; import { psaArtikelAusgabeBuchenKv } from "./psaAusgabeBestand.js"; import { psaBetragNachtrag } from "./psaBetragNachtrag1225.js"; import { papierDazu, papierWeg } from "./bestellKette1226.js";   // M9 (30.11, psa:ausgabe_storno_bestand_1201) : le corps de psaArtikelAusgabeBuchen vit dans un fichier NEUF (ce fichier est cité par ligne)
+import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js"; import { psaArtikelAusgabeBuchenKv } from "./psaAusgabeBestand.js"; import { psaBetragNachtrag } from "./psaBetragNachtrag1225.js"; import { bestellTueren } from "./bestellTuer1226.js";   // M9 (30.11, psa:ausgabe_storno_bestand_1201) : le corps de psaArtikelAusgabeBuchen vit dans un fichier NEUF (ce fichier est cité par ligne)
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { namenUngelesen } from "./nameUngelesen1223.js";
 // 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
@@ -3247,27 +3247,6 @@ const kv = {
     return psaBestellungen.find((x) => x.id === id);
   },
 
-  /** Z1, 26.12.2026 — « bestellt » oder wieder « offen » : der Schirm konnte den Stand nur beim Anlegen wählen. Geliefert wird durch psaBestellungLiefern. */
-  async psaBestellungStand({ id, status } = {}) {
-    if (!PSA_STATUS_SET.has(status)) throw new Error("Stand unbekannt"); const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
-    const b = S.psaBestellungen.find((x) => x.id === id); if (!b) throw new Error("Bestellung nicht gefunden"); if (b.status === "geliefert") throw new Error("Gelieferte Bestellung kann nicht geändert werden"); if (b.status === status) return b;
-    const neu = { ...b, status }; await sSet(VERWALTUNG_KEY, { ...S, psaBestellungen: S.psaBestellungen.map((x) => (x.id === id ? neu : x)) });
-    await spure({ aktion: "psa_bestellung_geaendert", ref: id, vorher: b.status, nachher: status, details: { artikelName: b.artikelName || null, status } }); return neu;
-  },
-
-  /** Z1, 26.12.2026 — der Lieferschein oder die Rechnung einer Bestellung (bestellKette1226.js). `weg` : entfernen, mit Grund ; das Papier bleibt mit seinem Grund stehen. */
-  async psaBestellungPapier({ id, art, dateiId, name, akteur = null, weg = false, grund = "" } = {}) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
-    const b = S.psaBestellungen.find((x) => x.id === id);
-    if (!b) throw new Error("Bestellung nicht gefunden");
-    const am = new Date().toISOString(), neu = weg ? papierWeg(b, { dateiId, grund, am, von: akteur }) : papierDazu(b, { art, dateiId, name, am, von: akteur });
-    if (neu === b) return b;
-    await sSet(VERWALTUNG_KEY, { ...S, psaBestellungen: S.psaBestellungen.map((x) => (x.id === id ? neu : x)) });
-    await spure({ aktion: "psa_bestellung_geaendert", akteur: akteur || null, ref: id, vorher: weg ? art || "papier" : null, nachher: weg ? null : art, ...(weg ? { grund } : {}), dateien: [dateiId],
-      details: { artikelName: b.artikelName || null, papier: weg ? "entfernt" : art } });
-    return neu;
-  },
-
   // ------------------------------------------------------------
   //  04.09.2026, ronde 7 — « GELIEFERT » ÉTAIT UNE PORTE À SENS UNIQUE.
   //  MESURÉ (audit ENTSCHEIDUNGEN, PSA-Bestellung `geliefert`) : la livraison
@@ -3602,9 +3581,7 @@ const _verwaltungRepositoryRoh = {
       });
     return neu;
   },
-  async psaBestellungStand(a) { return kv.psaBestellungStand(a); },
-  async psaBestellungPapier(a) { return kv.psaBestellungPapier(a); },
-  async psaBestellungLoeschen(id, opts) { return kv.psaBestellungLoeschen(id, opts); },
+  async psaBestellungLoeschen(id, opts) { return kv.psaBestellungLoeschen(id, opts); }, ...bestellTueren({ lesen: async () => { const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft(); return S; }, schreiben: (S) => sSet(VERWALTUNG_KEY, S), spure }),   // Z1 26.12 (bestellTuer1226.js) : « bestellt », Lieferschein und Rechnung ; auf dieser Zeile, weil dieses Blatt nach Zeilen zitiert wird
   async psaBestellungWiederherstellen(a) { return kv.psaBestellungWiederherstellen(a); },
   async psaArtikelAusgabeBuchen(a) { return psaArtikelAusgabeBuchenKv(a); },   // M9 (30.11, psa:ausgabe_storno_bestand_1201) : la sortie de stock d'une remise PSA et son retour au storno — même file, même garde torWache("verwaltung") que psaArtikelSpeichern (hier : aucune) ; corps dans psaAusgabeBestand.js — M9 (30.11) : sur sa propre ligne pour le registre gate-sweep (hier : à la fin de la l.3587, invisible du registre ; ici : le commentaire « ronde 7 », remonté au bout de la l.3587)
   async psaLieferungStornieren(args) { return kv.psaLieferungStornieren(args); },   // 04.09.2026, ronde 7 — « geliefert » coché par erreur : les DEUX gestes se défont.
