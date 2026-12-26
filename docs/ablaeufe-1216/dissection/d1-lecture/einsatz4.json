@@ -339,9 +339,9 @@
  },
  "manques": [],
  "bugs": [
-  "src/modules/einsatzsteuerung/planSenden.js:909 — chemin AUS (mae:client éteint) : setWaState n'est ni attendu ni lu ; un refus de state:wa laisse waOk=true, le toast dit « Plan an N Mitarbeiter gesendet » et la Bestätigung reste verrouillée chez l'homme (le défaut que D2 a corrigé seulement sous mae:client).",
+  "src/modules/einsatzsteuerung/planSenden.js:916 — chemin AUS (mae:client éteint) : setWaState n'est ni attendu ni lu ; un refus de state:wa laisse waOk=true, le toast dit « Plan an N Mitarbeiter gesendet » et la Bestätigung reste verrouillée chez l'homme (le défaut que D2 a corrigé seulement sous mae:client).",
   "src/modules/einsatzsteuerung/planSenden.js:576 — waSchluesselSchreibbar.aktuell compare D.stand.am brut par chaîne (am > t) au lieu de planAm/amVergleich : le tampon d'une saisie MA ou un format différent fait juger « changée » une cellule à jour (incohérent avec HF5 l.451 et la Lage l.411-412).",
-  "src/modules/einsatzsteuerung/planSenden.js:893 — le toast « Kein Plan gesendet … Abwesenheit genehmigt oder Schicht abgelehnt » n'évoque pas l'exclusion par nachweisSperre (l.877-878) : motif faux quand c'est un Nachweis échu qui bloque.",
+  "src/modules/einsatzsteuerung/planSenden.js:900 — le toast « Kein Plan gesendet … Abwesenheit genehmigt oder Schicht abgelehnt » n'évoque pas l'exclusion par nachweisSperre (l.877-878) : motif faux quand c'est un Nachweis échu qui bloque.",
   "src/modules/einsatzsteuerung/saat.js:331 — distanzenSaen/distanzenPurgieren (l.339) passent l'akteur \"saat\" (un mot, pas une personne) au Verlauf distanzen_gesetzt/distanzen_entfernt : défaut GS④ corrigé pour adresseGeaendert mais pas ici.",
   "src/modules/einsatzsteuerung/zusatz.js:513 — eigentumSetzen(feld=\"massnahme\", wert=\"josan\") ne vérifie pas eigentum.firma : poser la firme puis passer la Maßnahme à Josan recrée le contresens que S130-8 (l.505) prétend refuser.",
   "src/modules/wochenplan/RundDeckung1215.jsx:44 — sous-titre allemand en dur, non traduit (pas de tt) alors que titre, résumé et jours le sont : un Mitarbeiter/Disponent dans une autre langue lit un mélange."
