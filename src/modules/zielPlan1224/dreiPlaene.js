@@ -302,7 +302,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
     const mz = mittelZeilen(je, mittel ? mittel.quellen : null, besetzt);
     const minuten = neu.filter((e) => ab.has(e.engagementId)).reduce((s, e) => s + serviceMinuten(e), 0);
     return { buchstabe: BUCHSTABEN[i], art: k.art, titel: k.titel, bevorzugt: k.bevorzugt, minuten, stunden: stundenText(minuten), schichten: besetzt, schichtenGefragt: neu.length,
-      personen: intern.size, externPosten, nachweisOffen, ...(NW ? abgelaufenIm(tage) : {}), zustand: v.zustand, widersteht: liste(v.widersteht).length > 0,
+      personen: intern.size, externPosten, nachweisOffen, ...(NW ? abgelaufenIm(tage, NW) : {}), zustand: v.zustand, widersteht: liste(v.widersteht).length > 0,
       anfahrt: ((a) => (sicht && sicht.betraegeVerborgen ? a : { ...a, sprit: spritDesPlans(a, stand.sd) }))(anfahrtDesPlans(tage, anfahrt)),
       kosten: vSicht.kosten && vSicht.kosten.text ? vSicht.kosten.text : null, betraegeVerborgen: !!(sicht && sicht.betraegeVerborgen),
       mittel: mz, tage, abgedeckt: [...v.abgedeckt], zuteilungen: zt.map((x) => ({ ressourceId: x.ressourceId, engagementId: x.engagementId, segment: { ...x.segment }, rolle: x.rolle })),

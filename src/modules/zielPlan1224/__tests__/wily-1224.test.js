@@ -134,6 +134,14 @@ describe("Wily wartet auf den ganzen Stand", () => {
     expect(await lies(async () => null)).toEqual({ knapp: ["Abwesenheiten", "Qualifikationen"] });   // keine Antwort : nicht gelesen, kein Plan
     expect((await lies(async () => false, voll)).zu).toBeUndefined(); AS._appStandLeeren();
   }, 60000);
+  it("« kein Recht » gilt erst, wenn die Lesung der App durch ist und nichts brachte (die Einsatzleitung liest über ihre eigene Sicht)", async () => {
+    const { teilNachlesen, standVon } = await import("../wily.js"), AS = await import("../../v2/anschluss/appStand.js"), nein = async () => false, frei = [{ id: "u1" }];
+    expect(await teilNachlesen("state:antraege", { lies: async () => ({ wert: frei, gefallen: null }), darf: nein })).toBe(frei);
+    expect(await teilNachlesen("state:antraege", { lies: async () => ({ wert: null, gefallen: "netz" }), darf: nein })).toBe(null);
+    expect(await teilNachlesen("state:antraege", { lies: async () => ({ wert: frei, gefallen: "netz" }), darf: nein })).toBe(null);
+    expect(await teilNachlesen("state:antraege", { lies: async () => ({ wert: null, gefallen: null }), darf: nein })).toBe(false);
+    AS._appStandLeeren(); const s = await standVon({ welt }, null, { dazu: async () => { AS.appStandMelden({ ...voll, antraege: null }, da); }, frist: 300, darf: async () => frei }); expect(s.antraege).toBe(frei); expect(s.zu).toBeUndefined(); AS._appStandLeeren();
+  }, 60000);
   it("warum : ohne die Anträge stünde jemand im Urlaub im Plan", () => {
     const O3 = { heute: "2026-11-23", ziel: { baustelle: "Baustelle X", anzahl: 3, montag: "2026-11-30" }, rolle: "chefin" }, leute = (s) => new Set(dreiPlaene(s, O3).plaene.flatMap((x) => x.zuteilungen.map((z) => z.ressourceId)).filter((x) => !x.startsWith("extern:")));
     const wer = [...leute({ ...STAND, antraege: [] })][0], frei = [{ id: "u1", typ: "urlaub", status: "genehmigt", mitarbeiterId: wer, maId: wer, von: "2026-11-30", bis: "2026-12-06" }];
