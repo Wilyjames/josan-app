@@ -25,6 +25,10 @@ const ok = await probe('test-81-leitstand-karte', null, async T => {
   const z = await js(async () => { S.zoom = 1.6; lage(); await new Promise(r => setTimeout(r, 300)); const n = document.querySelectorAll('#schilder .still').length; S.zoom = 1; lage(); return n; }); pruefe('beim Näherkommen stehen alle Namen da', z === 0, z);
   pruefe('weiß die App den Weg nicht, wird nichts erfunden', await js(() => { SMARTSTADT.nimm(() => [{ id: 'x', titel: 'x', dinge: [{ id: 'kompass:x' }] }]); const j = LEITK.jetzt(); SMARTSTADT.nimm(() => window.__f); return j === null; }));
   await js(() => { act('modus:1'); }); await w(900); pruefe('nur in „Jetzt“: Im Verlauf stehen keine Rollen', await js(() => !document.querySelector('.lkr') && LEITK.jetzt() === null)); await js(() => { act('modus:0'); SMARTSTADT.nimm(null); });
+  /* Rechts „Jetzt entscheiden“ (leit-lage.js): Die Karte zählt dieselben drei Fälle in derselben Folge, und ein geöffneter Fall zeigt seinen eigenen Weg */
+  await js(() => { act('profil:gf'); act('modus:0'); act('ueberblick'); }); await w(3000); const D = await js(() => ({ k: [...document.querySelectorAll('.ls-k')].map(e => e.dataset.id), f: SMARTSTADT.faelle().slice(0, 3).map(f => f.id), j: (LEITK.jetzt() || {}).id, b: ((LEITK.jetzt() || {}).betroffen || []).length }));
+  pruefe('Karte und Tafel zeigen dieselben drei Fälle, der erste ist auf der Karte', D.k.length > 0 && D.k.join() === D.f.join() && D.j === D.k[0], JSON.stringify(D));
+  if (D.k[1]) { await js(i => act('fallId:' + i), D.k[1]); await w(1500); const o = await js(() => (LEITK.jetzt() || {}).id); pruefe('ein geöffneter Fall zeigt seinen eigenen Weg', o === D.k[1], o); }
   delete mitD3.ruhe; delete mitD3.dossier1225; delete mitD3.zeitfilm1225; delete mitD3.leitstand1226;
 });
 process.exit(ok ? 0 : 1);
