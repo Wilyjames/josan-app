@@ -411,7 +411,7 @@ async function fuehreBestaetigung(kette, { person }) {
     ref: { kette: kette.id, sid: txt(ktx.sid) || null, weekTag: txt(ktx.weekTag) || null },
     stuecke: { baustelle: txt(ktx.baustelle) || null, datum: txt(ktx.datum) || null,
       funktion: txt(ktx.funktion) || null },
-    ...ersatzZiel(ktx),   // L1 · 30.11 (C03) : la cloche ouvre la Schicht dans le plan du Mitarbeiter (sans ziel, le clic n'ouvrait rien)
+    ...ersatzZiel(ktx, kette),   // L1 · 30.11 (C03) : la cloche ouvre la Schicht dans le plan du Mitarbeiter (sans ziel, le clic n'ouvrait rien)
   });
   return { ok: true, ergebnis: { tor: "notificationsRepository.sende",
     meldung: (n && n.id) || id, an: "ma:" + maId, von: person } };
@@ -1279,10 +1279,10 @@ export const SENDE_PFLICHT_SCHALTER = "ketten:bestaetigung_nach_senden_1130";
 function sendePflichtAn() { try { return schalterAn(SENDE_PFLICHT_SCHALTER) === true; } catch { return false; } }
 
 /** ① La cible de la cloche du remplaçant : la Schicht, ou rien quand le contexte ne la nomme pas. */
-function ersatzZiel(ktx) {
+function ersatzZiel(ktx, kette = null) {
   const k = ktx || {};
   if (!txt(k.weekTag) || k.block == null || k.tag == null) return {};
-  return { ziel: { tab: "plan", weekTag: txt(k.weekTag), block: Number(k.block), tag: Number(k.tag) } };
+  return { ziel: { tab: "plan", weekTag: txt(k.weekTag), block: Number(k.block), tag: Number(k.tag), ...ketteImZiel(kette) } };
 }
 
 /** ② La définition, avec `ersatz_plan_gesendet` devant l'étape 2 de l'absence — sous AN seulement. */
@@ -1312,5 +1312,5 @@ async function ersatzSiehtSchicht(ktx, woche) {
 // Z1 · fix 4 (13.12.2026) — « une seule main » (zwilling:alle_sinne_1213) : import EN FIN de fichier (hissé).
 import { mitBedingungen } from "./bedingungenLesen1224.js"; import { eineHandLesen, eineHandMessen } from "./eineHand.js"; const KUNDE_NICHT_NOETIG = "nicht_noetig";   // A1 24.12 : la personne a répondu « Nein » ; aucune tâche posée, la question est tranchée
 // SMART · KETTE 26.12 (clé smart:kette_klar_1226) : la cloche de qui reçoit une étape ; et la lecture des tâches, `null` quand elle est tombée.
-import { ketteAufgabeMelden, ketteJaRaeumen } from "./ketteGlocken1226.js";
+import { ketteAufgabeMelden, ketteImZiel, ketteJaRaeumen } from "./ketteGlocken1226.js";
 async function aufgabenLesen() { const { todoRepository } = await import("../../modules/todo/repository.js"), u = await todoRepository.uebersicht(); return u && Array.isArray(u.todos) && !u.leseFehler ? u.todos : null; }

@@ -409,7 +409,7 @@ const _bestaetigungRepositoryRoh = {
     // 477 : la réponse donnée solde la cloche qui la demandait, quel que soit
     // le chemin (carte du plan, cloche, procuration). Best-effort.
     if (args && args.status && args.maId && args.ziel)
-      await schichtGlockenErledigen(args.maId, { weekTag: args.tag, block: args.ziel.bi, tag: args.ziel.tag });
+      { const z = { weekTag: args.tag, block: args.ziel.bi, tag: args.ziel.tag }; await schichtGlockenErledigen(args.maId, z); await ersatzHatGeantwortet([{ maId: args.maId, ziel: z }], args.name, args.status); }
     return res;
   },
 
@@ -446,7 +446,7 @@ const _bestaetigungRepositoryRoh = {
         ziel: { weekTag: args.tag } }), new Date().toISOString()));   // NUIT 21.11 : idem — la semaine reconfirmée après un plan changé sonne de nouveau
     }
     // 477 : chaque Schicht confirmée solde sa cloche « bitte bestätigen ».
-    if (n > 0) await schichtenGlockenErledigen((args.faellige || []).map((f) => {
+    if (n > 0) await glockenUndErsatz(args.name, (args.faellige || []).map((f) => {
       const m = String((f && f.schichtKey) || "").match(/^b(\d+):t(\d+)/);
       return m && f.maId ? { maId: f.maId, ziel: { weekTag: args.tag, block: Number(m[1]), tag: Number(m[2]) } } : null;
     }).filter(Boolean));
@@ -1185,3 +1185,6 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
 }
 /** JUMEAU-2 (24.12.2026) — les portes nues pour rueckweg1224.js : lui tient déjà la file et la garde du droit. */
 export const bestaetigungTueren1224 = Object.freeze({ woche: _bestaetigungRepositoryRoh, rueck: _rueckRepositoryRoh });
+// SMART · KETTE 26.12 (clé smart:kette_klar_1226 ; AUS : rien n'est chargé) : la réponse d'un remplaçant arrive aussi chez qui a ouvert la chaîne (lib/ketten/ketteGlocken1226.js).
+async function ersatzHatGeantwortet(paare, name, status) { if (schalterAn("smart:kette_klar_1226") !== true) return; try { await (await import("../../lib/ketten/ketteGlocken1226.js")).ersatzAntwortMelden(paare, { name, status }); } catch (e) { console.warn("[bestaetigung] Kette", e); } }
+async function glockenUndErsatz(name, paare) { await schichtenGlockenErledigen(paare); await ersatzHatGeantwortet(paare, name, "bestaetigt"); }

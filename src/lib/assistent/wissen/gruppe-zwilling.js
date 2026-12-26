@@ -31,7 +31,7 @@ import { reglerAn, STUFEN } from "../../../modules/zwillingRegler/etape7/stand.j
 import { fokusEintraege, fristStatus } from "../../../modules/tagesbericht/meinZwillingFokus.js";
 import { meinZwillingAn } from "../../../modules/tagesbericht/schalter.js";
 import { VORRAT_STANDARD } from "../../../modules/tagesbericht/vorrat.js";
-import { kettenLage, kettenSchritteWartend } from "../../ketten/ketteKompass.js";
+import { kettenLage, kettenSchritteWartend } from "../../ketten/ketteKompass.js"; import { ketteKlarAn } from "../../ketten/ketteKlar1226.js"; import { ketteKlarAntwort } from "./ketteKlarSatz1226.js";
 import { SCHRITT_WORT } from "../../../modules/ketten/wortlaut.js";
 import { lektionenFuerLage, baustellenDerWoche } from "../../../modules/erfahrung/lageQuellen.js";
 import { bilanzZeitraeume, bilanzDerWoche } from "../../smart/bilanzWoche.js"; import { vorausblickZusatz, teilweiseText, ablaufZeile } from "./vorausblickVoll.js";   // Z1 josan:voll_handeln_1213 (AUS : rien de plus)
@@ -338,7 +338,7 @@ export function leseKetten(p, welt) {
   const ketten = quelleVon(welt, "zwillingKetten");
   if (!Array.isArray(ketten)) return nichtGemessen(T, LAGE);
   const lage = kettenLage(p.drole, ketten);
-  if (!lage.gelesen) return nichtGemessen(T, LAGE);
+  if (!lage.gelesen) return nichtGemessen(T, LAGE); if (ketteKlarAn()) return ketteKlarAntwort(p, lage, { T, ziel: LAGE, schrittWort, profil });   // SMART · KETTE 26.12 : Wily dit la même chose que la carte (ketteKlarSatz1226.js)
   const art = (x) => (x === "freigabe" ? "wartet auf dein Ja" : x === "antwort" ? "wartet auf deine Antwort" : "wartet auf dich");
   const mir = lage.wartetAufDich.map((w) => ({ text: `${schrittWort(w.schritt)} — ${KETTE_WORT[w.kette] || "Kette"}${w.name ? ` · ${w.name}` : ""} · ${art(w.art)}${w.seit ? ` seit ${datum(berlinTag(w.seit))}` : ""}`, ziel: LAGE }));
   if (p.ueberblick) return antwort(mir.length ? `Ketten: ${zahlWort(mir.length, "Schritt wartet", "Schritte warten")} auf dich` : "Ketten: nichts wartet auf dich", mir.slice(0, 3), { ziel: LAGE });

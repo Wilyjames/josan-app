@@ -2,30 +2,16 @@
 //  puis qui d'autre bloque, depuis quand, avec « Erinnern ». Les données : `kettenLage` (lib/ketten/ketteKompass.js). Les gestes : modules/ketten/ketteGesten1226.js et KetteJa.
 import { lazy, Suspense, useState } from "react";
 import { tt } from "../../../i18n.js"; import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";
-import { anzeigeTag, isoJahr, isoWeek } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
-import { SCHRITT_WORT } from "../../ketten/wortlaut.js"; import { WARTET } from "../../../lib/ketten/ketteKlar1226.js";
+import { isoJahr, isoWeek } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
+import { SCHRITT_WORT } from "../../ketten/wortlaut.js"; import { beiWem, kopf, seit, wasFehlt, wasWartet } from "../../ketten/ketteSatz1226.js"; import { WARTET } from "../../../lib/ketten/ketteKlar1226.js";
 import { KUNDE_FRAGE, KUNDE_JA, KUNDE_NEIN } from "../../ketten/naechster1224.js"; import { pfadOeffnen } from "../fallOeffnen1224.js"; import "../loesen1224.css"; import "../ketten1226.css";
 
 const KetteJa = lazy(() => import("../../zwillingNeu/ablaeufe/KetteJa.jsx"));
 const gesten = () => import("../../ketten/ketteGesten1226.js");
-const KETTE_NAME = Object.freeze({ abwesenheit: "Ersatz", baustellenende: "Abschluss der Baustelle", neuer_auftrag: "Neuer Auftrag", aufnahme: "Aufnahme", audit_probe: "Audit-Probe", erneuerung_nachweis: "Nachweis erneuern",
-  erneuerung_tuev: "TÜV", erneuerung_fuehrerschein: "Führerschein", erneuerung_material: "Material", ersatz_schichten: "Ersatz für Schichten" });
-const PLAN = "plan_ersetzen", KUNDE = "kundeninformation", A = WARTET, ohneStunde = 864e5;
+const PLAN = "plan_ersetzen", KUNDE = "kundeninformation", A = WARTET;
 const profil = (r) => tt(DROLE_LABEL[r] || r), wort = (w) => tt(SCHRITT_WORT["kette.schritt." + w.schritt] || w.schritt);
-const seit = (iso, jetzt = Date.now()) => { const t = Date.parse(iso || ""); if (!Number.isFinite(t)) return ""; const n = Math.floor((jetzt - t) / ohneStunde); return `seit ${anzeigeTag(iso)}${n > 0 ? ` (${n} ${n === 1 ? "Tag" : "Tage"})` : ""}`; };
 /** L'adresse du Wochenplan à la semaine de ce jour ; sans jour connu : le Wochenplan. */
 const planPfad = (tag) => { const d = new Date(`${String(tag || "").slice(0, 10)}T12:00:00`); return Number.isNaN(d.getTime()) ? "/plan" : `/plan/kw${isoWeek(d)}-${isoJahr(d)}`; };
-
-function wasWartet(w) {
-  if (w.art === A.JA) return "wartet auf dein Ja";
-  if (w.art === A.FEHLER) return "ging nicht";
-  if (w.art === A.ZUSAGE) return w.wartetPerson ? `${w.wartetPerson} hat noch nicht zugesagt` : "Der Ersatz hat noch nicht zugesagt";
-  if (w.art === A.STEHT) return "blockiert";
-  if (w.art === A.FEHLT) return "die Aufgabe dazu fehlt";
-  if (w.art === A.VORBEI) return "Die Schicht ist vorbei";
-  return "wartet auf deine Aufgabe";
-}
-const kopf = (w) => [`${KETTE_NAME[w.kette] || "Kette"}${w.name ? `: ${w.name}` : ""}`, w.von ? `Schritt ${w.nr} von ${w.von}` : ""].filter(Boolean).join(" · ");
 
 /** Une ligne, et son geste jusqu'au bout. */
 function Zeile({ w, drole, name, halten, los }) {
@@ -57,12 +43,12 @@ function Zeile({ w, drole, name, halten, los }) {
 
 /** Chez les autres : qui, depuis quand, et la cloche. */
 function Andere({ w }) {
-  const [erg, setErg] = useState(null), [laeuft, setLaeuft] = useState(false), geht = w.art !== A.ZUSAGE && (w.bei && w.bei.length ? w.bei : w.fuer).length > 0;
-  const bei = (w.bei && w.bei.length ? w.bei : w.fuer).map(profil).join(" oder ") || tt("niemand zuständig");
+  const [erg, setErg] = useState(null), [laeuft, setLaeuft] = useState(false), geht = w.art !== A.ZUSAGE && beiWem(w).length > 0;
+  const bei = beiWem(w).map(profil).join(" oder ") || tt("niemand zuständig");
   const los = async () => { setLaeuft(true); try { setErg(await (await gesten()).erinnern(w)); } catch { setErg({ ok: false, text: "Die Erinnerung ging nicht raus." }); } finally { setLaeuft(false); } };
   return (
     <li className="kk-z" data-anker="lage.ketten.andere-zeile" data-kette={w.kette} data-schritt={w.schritt} data-art={w.art}>
-      <div className="kk-t"><b>{bei}</b><span>{wort(w)} · {tt(w.art === A.JA ? "das Ja fehlt" : w.art === A.ZUSAGE ? wasWartet(w) : w.art === A.AUFGABE ? "Aufgabe offen" : wasWartet(w))}{w.seit ? `, ${seit(w.seit)}` : ""}</span><span>{kopf(w)}</span>{w.grund ? <span className="kk-warn">{tt("Grund")}: {tt(w.grund)}</span> : null}</div>
+      <div className="kk-t"><b>{bei}</b><span>{wort(w)} · {tt(wasFehlt(w))}{w.seit ? `, ${seit(w.seit)}` : ""}</span><span>{kopf(w)}</span>{w.grund ? <span className="kk-warn">{tt("Grund")}: {tt(w.grund)}</span> : null}</div>
       <div className="loes-r kk-g">{erg ? <span className={"loes-w" + (erg.ok ? "" : " nein")} role="status">{tt(erg.text)}</span> : null}
         {geht && !(erg && erg.ok) ? <button type="button" className="loes-z" disabled={laeuft} onClick={los} data-geste="kette-erinnern">{tt("Erinnern")}</button> : null}</div>
     </li>);
