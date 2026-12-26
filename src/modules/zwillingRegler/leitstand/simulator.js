@@ -226,6 +226,8 @@ export const SIM_ARTEN_Q6 = Object.freeze([
 /** HF3 (arbitrage Z1, 13.12) : « Einstellung testen » = UN moteur, le serveur (zwilling_hebel_rejeu). Les Stellschrauben
  *  qu'il rejoue (sa liste, 20261213640600) — les deux Vergleiche (premium Q6, F2B) n'en proposent pas d'autre. */
 export const EINSTELLUNG_ELEMENTE = Object.freeze(["plan_bestaetigt", "ln_3t", "abwesenheit_tag", "ruecklauf_2t", "blockiert_2t", "beleg_48h", "nk_5t", "vorschuss_2t"]);
+/** Le plus grand nombre que zwilling_hebel_rejeu et zwilling_frist_wirkung acceptent, Frist par Frist ; au-dessus : 400. */
+export const REJEU_MAX = Object.freeze({ plan_bestaetigt: 14, ln_3t: 20, abwesenheit_tag: 14, ruecklauf_2t: 20, blockiert_2t: 14, beleg_48h: 240, nk_5t: 20, vorschuss_2t: 20 });
 export const UEBUNG_SATZ = "Übung: mit Beispieldaten gerechnet, lässt sich nie übernehmen.";
 
 /** La Machbarkeit d'un Auftrag sur le plan (Q6 l.143) — appelée par simulieren("machbarkeit") quand un Auftrag est donné. */

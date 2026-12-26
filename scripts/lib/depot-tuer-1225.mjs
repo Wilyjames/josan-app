@@ -16,7 +16,11 @@ import path from "node:path";
 import { appGraph } from "./app-teile.mjs";
 import { wirkt } from "./start-kern.mjs";
 
-export const DEPOTS = ["kraftstoff", "material", "verwaltung", "unterkunft", "fuhrpark"].map((m) => `/src/modules/${m}/repository.js`);
+/** Le premier écran du bureau lit ceux-là (celui du téléphone, aucun) : au bureau ils descendent avec la coque. */
+export const DEPOTS_FRUEH = ["kraftstoff", "material", "verwaltung", "unterkunft", "fuhrpark", "fahrgemeinschaft", "koordination", "antraege", "notation"].map((m) => `/src/modules/${m}/repository.js`);
+/** 26.12.2026 (A5) : relevés au navigateur, chargés avant le premier écran du bureau et du téléphone, jamais appelés avant lui. À part (geteilt-depot-spaet), sinon la Lage les attendrait. */
+export const DEPOTS_SPAET = ["zeitbefund", "durchfuehrung", "statistik", "abschluss", "ln"].map((m) => `/src/modules/${m}/repository.js`);
+export const DEPOTS = [...DEPOTS_FRUEH, ...DEPOTS_SPAET];
 export const ECHT = "repository.echt.gebaut.js", TUER = "/src/lib/depotTuer1225.js";
 /** La réserve hors ligne les tient sur chaque appareil : avant, ils étaient dans le noyau. */
 export const DEPOT_VORRAT = DEPOTS.map((d) => d.slice(1).replace("repository.js", ECHT));
@@ -52,7 +56,7 @@ export function depotSchneiden(code, von) {
   // la porte
   const frei = G.einheiten.filter((u) => hier.has(u)), namen = frei.flatMap((u) => u.namen);
   const tuer = [`import { depotTuer as __depotTuer } from ${JSON.stringify(path.posix.relative(path.posix.dirname(von), TUER))};`, ...importe(hier),
-    `const __tuer = __depotTuer(() => import("./${ECHT}"));`,
+    `const __tuer = __depotTuer(() => import("./${ECHT}")${DEPOTS_FRUEH.includes(von) ? ", true" : ""});`,
     ...stubNamen.map(([x, art]) => `${exp.get(x) === x ? "export " : ""}const ${x} = /* @__PURE__ */ __tuer.${art}(${JSON.stringify(x)});`),
     ...frei.map((u) => txt(u) + ";"), ...lose((u) => hier.has(u) || stub.has(u)).filter(([n, l]) => !(n === l && stub.has(G.oben.get(l)))).map(([n, l]) => `export { ${l} as ${n} };`), ...reexp, ...weiter.map(txt),
     namen.length ? `export { ${namen.map((x) => `${x} as __d_${x}`).join(", ")} };` : ""].join("\n") + "\n";

@@ -35,6 +35,7 @@ const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..
 /** Tout le code de l'app — les bancs eux-mêmes ne comptent pas. */
 function quellDateien(dir, aus = []) {
   for (const name of readdirSync(dir)) {
+    if (name.startsWith(".")) continue;   // 26.12 : la copie d'un autre essai (.tb-ersatz-basis-…), posée et effacée pendant la lecture ; aucun écran n'importe un fichier caché
     const p = path.join(dir, name);
     if (statSync(p).isDirectory()) {
       if (name !== "__tests__" && name !== "__mocks__" && name !== "node_modules")

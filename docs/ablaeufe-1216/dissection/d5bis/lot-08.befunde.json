@@ -1452,7 +1452,7 @@
   },
   {
    "id": "glocke.katalogUmleiten",
-   "beleg": "src/modules/zwillingRegler/ueberall.js:214",
+   "beleg": "src/modules/zwillingRegler/ueberall.js:218",
    "schreibt": "notifications mit umgeleiteten Adressen (konto:/dispo:)",
    "profil": "Absender der Glocke",
    "rechtZeile": "src/modules/zwillingRegler/ueberall.js:194"
