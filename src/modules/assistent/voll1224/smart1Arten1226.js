@@ -9,6 +9,8 @@ const d8 = (h, x) => (h.tag(x) || {}).de || "";
 export function arten(x, h) {
   const s = putz(x.s), p = h.person(x), rolle = x.z.drole || "", M = (re) => re.exec(s), hat = (w) => W(w).test(s), leitung = /^(?:chefin|master)$/u.test(rolle), letzter = (x.z.faden || []).at(-1), frei = !letzter || !(letzter.befehl || txt((letzter.f || {}).frage) || txt((letzter.f || {}).weiter));
   const frage = x.frage || /^(?:welche[rnms]?|was|wer|wen|wem|wo|wie|wann|warum|is|ist|isch|sind|sin|san|hat|ham|haben|hats|gibts|war|wurde|weiß|steht|darf|kann|läuft)\s/iu.test(s) || /\?\s*$/u.test(txt(x.s)) || /(?:^|\s)oder\s+(?:darf|muss|soll|kann|geht|hängt|is|ist|nur)(?!\p{L})/iu.test(s);
+  // — Eine Zustimmung ohne Sache gibt nichts frei : Wily fragt, welche gemeint ist —
+  if (frei && !p && /^(?:(?:ja|jo|gut|okay|ok|na|also|dann|einverstanden|passt)[\s,.!]+)*(?:(?:machen|lassen)\s+wir\s+(?:das|es)(?:\s+(?:so|dann|jetzt))*|(?:so\s+)?(?:machen|lassen)\s+wir(?:'s|s|\s+(?:das|es)))[\s.!]*$/iu.test(s)) return Q("Was meinst du damit? Eine Karte, der du zustimmst, ist gerade nicht offen.", [["Offene Entscheidungen", "Was wartet auf meine Entscheidung?"], ["Meine Aufgaben", "Welche Aufgaben habe ich offen?"]]);
   // — Eine Frage nach der Bestellung ist keine Bestellung —
   if (frage && /(?:^|\s)bestellung(?:en)?(?!\p{L})/iu.test(s) && hat("durch|frei|freigegeben|genehmigt|raus|unterwegs|angekommen|chefin|liegt|klar|entschieden") && rolle === "material") return Q("Wer eine Bestellung freigibt, führt die App beim Material nicht. Bestellt wird als Aufgabe.", [["Aufgaben dazu zeigen", "Welche Aufgaben, die ich verteilt habe, sind offen?"]]);
   // — « darf ich das selber bestellen » fragt nach einer Regel —
