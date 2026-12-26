@@ -314,12 +314,12 @@ const kv = {
   /** Événement objectif IDEMPOTENT (une seule fois par quelle+refId) — pour les
    *  détections automatiques (LN verspätet, Tankbeleg fehlt, Dokument spät) qui
    *  peuvent être re-scannées sans empiler les deltas. */
-  async bewertungEinmalig({ mitarbeiterId, quelle, delta, refTabelle, refId, notiz, erstelltVon }) {
+  async bewertungEinmalig({ mitarbeiterId, quelle, delta, refTabelle, refId, notiz, erstelltVon, id = null }) {
     if (!mitarbeiterId) throw new Error("Mitarbeiter fehlt");
     const S = norm(await sGet(NOTATION_KEY, null));
     if (refId && S.bewertungEreignisse.some((e) => e.quelle === quelle && e.refId === refId && e.mitarbeiterId === mitarbeiterId))
       return null; // déjà compté
-    return kv.bewertungHinzufuegen({ mitarbeiterId, quelle, delta, refTabelle, refId, notiz, erstelltVon });
+    return kv.bewertungHinzufuegen({ mitarbeiterId, quelle, delta, refTabelle, refId, notiz, erstelltVon, ...(id ? { id } : {}) });   // Z3 26.12 : `id` donné par folgenWarten1226.js, la reprise porte la même
   },
 
   /** Retire un événement posé par une détection automatique, quand le fait

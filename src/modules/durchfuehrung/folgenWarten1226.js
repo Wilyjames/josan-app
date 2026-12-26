@@ -27,10 +27,13 @@ async function steht({ tag, name, schichtKey, ts }) {
   if (e && e.st === "nicht_durchgefuehrt" && e.ts === ts) return true;
   return ausstehendeSchreibungen().some((x) => String(x.key).endsWith(DURCH_KEY)) ? null : false;
 }
+/** Une écriture de la suite attend encore dans la file (storage.js) : une reprise ne la verrait pas et la ferait une seconde fois. Mesuré, machine chargée : deux notes. */
+const TEILE = /state:(durchfuehrung|notation|fahrgemeinschaft|fahrgemeinschaften|abw|abwesenheit|abwesenheiten|antraege)$/;
+const nochInDerFile = () => ausstehendeSchreibungen().some((x) => !x.wartetAufBestaetigung && TEILE.test(String(x.key)));
 const START = new Map();   // les suites de cette page : elles attendent leur tour dans le geste (après la ligne du Verlauf)
 async function machen(e, wie = {}) {
   const start = START.get(e.id); if (start && start.ts === e.ts) await start.p;
-  if (wie.nachgeholt) { const da = await steht(e); if (da === null) throw new Error("Failed to fetch"); if (!da) return { weg: true }; }
+  if (wie.nachgeholt) { const da = nochInDerFile() ? null : await steht(e); if (da === null) throw new Error("Failed to fetch"); if (!da) return { weg: true }; }
   const aus = {};
   if (e.krank) {
     const kr = await schritt("Krankmeldung", async () => (await import("../abwesenheit/ausDurchfuehrung.js")).krankAusDurchfuehrung({ ...e.krank, id: "krank-df-" + kurz(e.id + "|" + e.ts) }));

@@ -695,6 +695,6 @@ function folgenLegen({ tag, name, schichtKey, ts, status, grund, maId, maIdEintr
   const delta = noteDelta(grund), warum = [grundLabel(grund), clean(notiz)].filter(Boolean).join(" — "), wo = baustelle ? ` · ${baustelle}` : "", jour = tagIso(schichtDatum);
   return folgenVorlegen({ tag, name, schichtKey, ts,
     krank: grund === "krank" ? { name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle } : null,
-    note: maId && delta ? { mitarbeiterId: maId, quelle: "manuell", delta, refTabelle: "durchfuehrung", refId: `${tag}:${schichtKey}`, notiz: `Schicht nicht durchgeführt${wo}${warum ? " — " + warum : ""}`, erstelltVon: akteur || "Einsatzplanung" } : null,
+    note: maId && delta ? { ...(globalThis.crypto && crypto.randomUUID ? { id: crypto.randomUUID() } : {}), mitarbeiterId: maId, quelle: "manuell", delta, refTabelle: "durchfuehrung", refId: `${tag}:${schichtKey}`, notiz: `Schicht nicht durchgeführt${wo}${warum ? " — " + warum : ""}`, erstelltVon: akteur || "Einsatzplanung" } : null,
     fahrer: maId && jour ? { maId, tag: jour, grund: grundLabel(grund) || "Schicht nicht durchgeführt", akteur } : null });
 }
