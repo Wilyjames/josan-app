@@ -58,7 +58,7 @@ const SMARTSTADT = (() => {
   /* Das Ende des Feldes: nur neu schreiben, was sich geändert hat, sonst verliert die Tastatur ihren Platz */
   let war = '', voll = ''; const fuelle = () => { const e = document.getElementById('smartMotoren'); if (!e) return; const h = motoren(); if (h === voll && e.innerHTML) return; voll = h; e.innerHTML = h; };
   const neu = () => { fuelle(); const k = gew() + '|' + (S.modus === 0 ? [...orte()].map(([o, q]) => o + ':' + q.n).join(' ') : ''); if (k === war) return; war = k; if (S.modus === 0) zeichne(); };
-  addEventListener('smart-tafel', () => { neu(); still(); }); { const alt = lage; lage = (...a) => { const r = alt(...a); fuelle(); return r; }; }
+  { let q = 0; addEventListener('smart-tafel', () => { if (!q) q = requestAnimationFrame(() => { q = 0; neu(); still(); }); }); }   /* die Tafel zuerst, die Karte ein Bild später */ { const alt = lage; lage = (...a) => { const r = alt(...a); fuelle(); return r; }; }
   return { an: true, nimm: q => { quelle = typeof q === 'function' ? q : null; M = null; }, orte, wahl, motoren, zeichne, waehle: id => { gewaehlt = String(id || ''); if (an()) zeichne(); } };
 })();
 window.SMARTSTADT = SMARTSTADT;

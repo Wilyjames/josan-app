@@ -29,6 +29,8 @@ const engpassWert = () => { const g = (RE.pr || {}).eng, k = g && g.bahnhof; ret
 /* Schichten ohne Person und ohne Funktion: Sie stehen neben „offen“, weil niemand weiß, wie viele Stunden es sind (STUNDEN.ohneFn) */
 const ohneFnW = () => { const n = STUNDEN.ohneFn().n; return n ? [['Ohne Funktion', zahl(n, 'Schicht', 'Schichten'), C.rot]] : []; };
 function werte() {
+  /* Im Probetag stehen oben seine Zahlen. Wer nur die Zahlen neu schreibt (neue Lesung, ein Ort leuchtet), schrieb sonst die des Falls darüber (Probe 12 ; JUMEAU-2, 26.12.) */
+  if (S.bezug && typeof BEZUG !== 'undefined' && BEZUG.da) return BEZUG.zahlen();
   let m; const lv = S.live ? S.live.i : S.modus === 1 ? S.vf : -1;
   if (baldAn()) m = [[BALDT[S.modus][1], NGW, C.gelb]]; else
   if (lv >= 0 && UNGELESEN.has('verlauf')) m = [['Verlauf', NGW, C.gelb]];

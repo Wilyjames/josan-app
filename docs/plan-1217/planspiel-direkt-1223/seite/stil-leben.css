@@ -4,7 +4,8 @@
 html.leben #filmb .fgr{transition:opacity .2s}html.leben #rahmen :is(#schilder button,.fgr).weicht:not(:hover):not(:focus-visible){opacity:0!important}
 html.leben .fg-schild.hatbild{display:none}
 #leben canvas{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
-html.leben :is(.ff-person,.ff-fahrzeug){visibility:hidden}
+/* display, nicht visibility: Eine unsichtbare Figur, die sich bewegt, kostete den Browser am Telefon fast die Hälfte jeder Sekunde (LOTS-VILLE, 26.12.2026) */
+html.leben :is(.ff-person,.ff-fahrzeug){display:none}
 /* Die Geste spielt am Ort (leben-geste.js) ; das Schild von film-gesten.js sagt dazu, was es ist */
 html.leben .ff-geste.hatbild{visibility:hidden}
 /* Das Licht der Stunde: die Kurve steht in leben-film.js */

@@ -35,10 +35,14 @@ const FILMSZ = (() => {
     if (!l.length) return null; if (l[0].offset > 0) l.unshift({ ...l[0], offset: 0 }); if (l[l.length - 1].offset < 1) l.push({ ...l[l.length - 1], offset: 1 }); return l;
   }
   /* ---- Eine Bewegung an die Uhr hängen: alle rechnen vom selben Anker, darum laufen sie auf das Bild genau zusammen ---- */
-  function haengen(f) { const a = f.anim; if (!a) return; const [t0, p0] = FILM.anker, ms = (t0 - f.w) * 60000; if (FILM.lauf) { a.playbackRate = FILM.tempo; a.startTime = p0 - ms / FILM.tempo; } else { a.pause(); a.currentTime = ms; } }
-  function eine(f) { const k = bilder(f.p); if (!k) return; const alt = f.anim; f.anim = f.el.animate(k, { duration: (W1 - W0) * 60000, fill: 'both', easing: 'linear' }); f.w = W0; haengen(f); if (alt) alt.cancel(); }
+  function haengen(f) { const a = f.anim; if (!a) return; if (f.ruht) { f.ruht = false; f.el.classList.remove('fort'); } const [t0, p0] = FILM.anker, ms = (t0 - f.w) * 60000; if (FILM.lauf) { a.playbackRate = FILM.tempo; a.startTime = p0 - ms / FILM.tempo; } else { a.pause(); a.currentTime = ms; } }
+  /* Wer gerade nichts tut, ruht (LOTS-VILLE, 26.12.2026): Rund 90 Figuren wurden bei jedem Bild neu gerechnet, auch wenn sie unsichtbar oder still waren, am Telefon fast ein Drittel der Zeit.
+     rege: die Strecken, in denen sich an der Figur wirklich etwas ändert. Dazwischen steht ihre Bewegung an genau derselben Stelle still und wacht vor der nächsten auf ; zu sehen ist dasselbe. Personen und Fahrzeuge zeichnet leben-film.js: hier ruhen sie ganz. */
+  function rege(k) { const l = [], M = W1 - W0; for (let i = 1; i < k.length; i++) { const a = k[i - 1], b = k[i]; if ((!a.opacity && !b.opacity) || (a.opacity === b.opacity && a.transform === b.transform)) continue; const v = W0 + a.offset * M, z = W0 + b.offset * M, w = l[l.length - 1]; if (w && v <= w[1]) w[1] = z; else l.push([v, z]); } return l; }
+  let malte = false; function ruhen(t) { if (!FILM.lauf) return; const vor = FILM.tempo / 120, malt = document.documentElement.classList.contains('leben'); if (malt !== malte) { malte = malt; F.forEach(haengen); } /* die Fläche kommt oder fällt aus: alle auf jetzt, keine bleibt, wo sie einschlief */ F.forEach(f => { if (!f.anim || !f.rege) return; const wach = !(malt && /^(person|fahrzeug)$/.test(f.p.art)) && f.rege.some(([a, b]) => a <= t + vor && b >= t); if (wach === !f.ruht) return; if (wach) return haengen(f); f.anim.pause(); f.anim.currentTime = (t - f.w) * 60000; f.ruht = true; if (!((lage1(f.p, t) || {}).o > 0)) f.el.classList.add('fort'); }); }   /* vor: eine halbe Sekunde vorher */
+  function eine(f) { const k = bilder(f.p); if (!k) return; const alt = f.anim; f.anim = f.el.animate(k, { duration: (W1 - W0) * 60000, fill: 'both', easing: 'linear' }); f.w = W0; f.rege = rege(k); haengen(f); if (alt) alt.cancel(); }
   /* Ein weiter Sprung: Jede Figur steht sofort richtig, ihre Bewegung wird danach Bild für Bild wieder angehängt. Bis dahin führt der Takt sie. */
-  function stelleHin(f, t) { if (f.anim) { f.anim.cancel(); f.anim = null; } const q = lage1(f.p, t); f.el.style.transform = q ? `translate(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px)` : ''; f.el.style.opacity = q ? q.o : 0; }
+  function stelleHin(f, t) { f.ruht = false; f.el.classList.remove('fort'); if (f.anim) { f.anim.cancel(); f.anim = null; } const q = lage1(f.p, t); f.el.style.transform = q ? `translate(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px)` : ''; f.el.style.opacity = q ? q.o : 0; }
   function fenster(t) { W0 = Math.floor(t / TAG) * TAG - VOR; W1 = W0 + VOR + TAG + NACH; }
   function springe(t) { fenster(t); reihe = [...F.values()]; reihe.forEach(f => stelleHin(f, t)); }
   /* ---- Figuren: einmal hingestellt, dann nur noch bewegt ---- */
@@ -65,7 +69,7 @@ const FILMSZ = (() => {
     if (FILM.fertig) FILM.live(); if (FILM.glied() !== glied) { glied = FILM.glied(); if (glied >= 0 && FILM.lauf) F.forEach(haengen); }   /* Rückblick: nächstes Stück der Uhr, oder angekommen im Jetzt */
     if (FILM.folgt && Math.abs(FILM.t() - FILM.jetzt()) > .05) FILM.live(); let t = FILM.t(); if (t >= FILM.bis || t <= FILM.von) { if (FILM.lauf) FILM.setzen(t, { lauf: false }); }
     if (reihe.length) { const bis = performance.now() + 3; do eine(reihe.shift()); while (reihe.length && performance.now() < bis); if (FILM.lauf) for (const f of reihe) if (!f.anim) stelleHin(f, t); } else if (Date.now() - RECH > 120000 && !document.hidden) erneuern(); else if (t > W1 - TAG || t < W0 + VOR / 4) { fenster(t); reihe = [...F.values()]; }
-    if (n - letzt > 90) { letzt = n; haltung(t); FILMZ.zeigen(t); FILMGR.zeigen(t); } FILMG.zeigen(t);
+    if (n - letzt > 90) { letzt = n; ruhen(t); haltung(t); FILMZ.zeigen(t); FILMGR.zeigen(t); } FILMG.zeigen(t);
   }
   FILM.hoeren(() => { const t = FILM.t(); if (t > W1 - TAG / 2 || t < W0 + 60) springe(t); else F.forEach(f => (f.anim ? haengen(f) : stelleHin(f, t))); haltung(t); FILMZ.zeigen(t, 1); FILMGR.zeigen(t); FILMG.neu(t); });
   document.addEventListener('visibilitychange', () => { vorher = 0; });
@@ -75,18 +79,19 @@ const FILMSZ = (() => {
   { const alt = lage; lage = (...a) => { const r = alt(...a); groesse(); return r; }; }
   /* Jede geschriebene Zeile der App (Journal, dazu was es nicht hält). Sagt eine Zeile aus dem Antrag selbst, was es ist (Krankmeldung), fällt die gleiche allgemeine Zeile des Journals weg: eine Hand, eine Geste */
   let verlauf = []; function lesenVerlauf(K) { let l = []; try { l = PISTEN.ausVerlauf({ FAKT, EVT, RE, HORT, MA, gesten: (K.film || {}).gesten }); } catch (e) { console.warn('Film, Verlauf', e); } const S1 = l.filter(g => g.statt).map(g => [new RegExp('^' + g.statt + '$'), g]); return S1.length ? l.filter(e => e.statt || !S1.some(([re, g]) => re.test(e.art) && Math.abs(e.zeit - g.zeit) < 1.5 && (e.von === g.von || e.nach === g.nach || !/^ma\./.test(e.von)))) : l; }
-  const rechnen = () => { const K = ZUSATZ.kern; RECH = Date.now(); verlauf = lesenVerlauf(K); FILM.pisten(PISTEN.bauen({ kern: K, naechste: K.naechste && K.naechste.kern, stadt: { ma: MA, bs: BS, fz: DATEN.fz }, kmh: AN.kmh, puffer: FPUFFER(), jetzt: FILM.jetzt(), verlauf })); };
+  const eingabe = K => ({ kern: K, naechste: K.naechste && K.naechste.kern, stadt: { ma: MA, bs: BS, fz: DATEN.fz }, kmh: AN.kmh, puffer: FPUFFER(), jetzt: FILM.jetzt(), verlauf }), rechnen = () => { const K = ZUSATZ.kern; RECH = Date.now(); verlauf = lesenVerlauf(K); FILM.pisten(PISTEN.bauen(eingabe(K))); };
   /* Alle zwei Minuten neu gerechnet: Was geplant war und wo sich niemand gemeldet hat, heißt dann auch so. Die Figuren bleiben, die Uhr läuft. */
   let RECH = 0; const erneuern = () => { rechnen(); F.forEach(f => { f.p = FILM.piste(f.p.id) || f.p; }); fenster(FILM.t()); reihe = [...F.values()]; if (window.LEBENFILM && window.LEBENFILM.an) window.LEBENFILM.melden(); };
   function bauen() {
-    const K = ZUSATZ.kern; if (!K || !K.welt) return; rechnen(); if (!FILM.alle.length) return;
+    const K = ZUSATZ.kern; if (!K || !K.welt) return; if (!VORAB) rechnen(); VORAB = 0; if (!FILM.alle.length) return;
     WEGE.clear(); plaetze(); hinstellen(); groesse(); if (!FILM.plan) FILM.live(); typeof FILMG !== 'undefined' && FILMG.bauen(); typeof FILMGR !== 'undefined' && FILMGR.bauen(); if (!R) R = requestAnimationFrame(takt1);
   }
   /* ---- Eine neue Lesung baut die Seite neu auf: Uhr, Tempo und die letzten Orte gehen mit (S.film, siehe sicht() in e1-direkt.js). Wer woanders ist als eben, gleitet hin ---- */
   const nameVon = p => p.art + '|' + ((O[p.id] ? p.name : p.id) || (O[p.id] || {}).name);
   Object.defineProperty(S, 'film', { enumerable: true, configurable: true, get() { const t = FILM.t(), o = {}; F.forEach(f => { const q = lage1(f.p, t); if (q) o[nameVon(f.p)] = [Math.round(q.x), Math.round(q.y)]; }); return { t, am: Date.now(), tempo: FILM.tempo, lauf: FILM.lauf, folgt: FILM.folgt, o, live: FILMG.live(), strom: FILMG.strom, ...(FILM.plan ? { rueck: FILM.plan.K, sek: FILM.sekunde, gespielt: [...FILMG.gespielt] } : {}) }; },
     set(v) { if (!v || !F.size) return; if (v.live) FILMG.dazu(v.live, 1); if (v.strom) FILMG.strom = v.strom; (v.gespielt || []).forEach(k => FILMG.gespielt.add(k)); if (v.rueck) FILM.rueck(v.rueck, { s: v.sek + (v.lauf ? (Date.now() - v.am) / 1000 : 0), lauf: v.lauf }); else if (v.folgt) FILM.live(); else FILM.setzen(v.t + (v.lauf ? (Date.now() - v.am) / 60000 * v.tempo : 0), v); const t = FILM.t(); F.forEach(f => { const a = (v.o || {})[nameVon(f.p)], q = lage1(f.p, t); if (a && q && Math.hypot(a[0] - q.x, a[1] - q.y) > 6) f.in.animate([{ translate: `${a[0] - q.x}px ${a[1] - q.y}px` }, { translate: '0 0' }], { duration: 600, easing: 'cubic-bezier(.3,0,.2,1)' }); }); } });
-  BEW.push(bauen);
+  /* Zwei Stücke statt eines: Dazwischen kommt die sichtbare Stadt dran (teile/d4-eingabe.js) */
+  let VORAB = 0; BEW.push(async () => { const K = ZUSATZ.kern; if (!K || !K.welt) return; RECH = Date.now(); verlauf = lesenVerlauf(K); await atme(); const g = PISTEN.stuecke(eingabe(K)); let q = g.next(); while (!q.done) { await atme(); q = g.next(); } FILM.pisten(q.value); VORAB = 1; }, bauen);
   return { an: true, F, get verlauf() { return verlauf; }, ort: ORT, strecke, haengen, blatt: () => blatt, lage: (id, t) => { const p = FILM.piste(id); return p && lage1(p, t); }, bauen, mass: () => { const r = { bilder: bilderN, lang }; bilderN = 0; lang = 0; return r; }, fenster: () => [W0, W1], punkt, fahrt };
 })();
 window.FILMSZ = FILMSZ;
@@ -104,6 +109,7 @@ const FILMZ = (() => {
   /* Was gerade passiert, in einem Satz. Eine Fahrt ohne bekannte Dauer wird gesagt, nicht gezeigt. */
   function satz(t) { let da = 0, a = 0, f = 0, o = 0; for (const p of FILM.alle) { if (p.art !== 'person') continue; const s = FILM.stueck(p, t); if (!s) continue; da++; if (s.weg) f++; else if (s.zustand === 'unbekannt' && !s.bei) o++; } const [n, g, st] = FILMGR.zahlen(t); a = n; const l = [a ? (g === a ? `${a} gemeldet` : st ? `${a} eingeteilt, Meldungen nicht gelesen` : `${a} eingeteilt, ${g || 'niemand'} gemeldet`) : '', f ? `${f} unterwegs laut Plan` : '', o ? `bei ${o} fehlt der Ort` : '']; if (!da) return 'Nur der Verlauf, der Wochenplan ist für diesen Tag nicht geladen'; return l.filter(Boolean).join(' · ') || 'Gerade ist niemand im Einsatz'; }
   function zeigen(t, ganz) {
+    if (MAL.wartet) return;
     const da = hier(); $('zeit').classList.toggle('film', !!da); document.documentElement.classList.toggle('filmt', S.modus < 2 && !S.live && !S.tour && !S.bezug && FILM.alle.length > 0); $('welt2').classList.toggle('filmt', S.modus < 2 && !S.live && !S.tour && !S.bezug); if (!da) { war = ''; return; } if (!el) bauen();
     M0 = t < M0 || t >= M0 + 1440 || !M0 ? mitternacht(t) : M0; { const q = FILM.plan; A0 = q ? q.K[0][0] : M0; N0 = q ? q.K[q.K.length - 1][0] - A0 : 1440; } const u = KERN.berlinTeile(Math.floor(t)).uhr, sek = FILM.tempo === 1 && FILM.lauf ? ':' + String(Math.floor((t % 1) * 60)).padStart(2, '0') : '', r = el.querySelector('input'); if (+r.max !== N0) r.max = N0; if (!zieht) r.value = t - A0; r.style.setProperty('--p', ((t - A0) / N0 * 100) + '%');
     const k = [FILM.gang, FILMG.stand, u, sek, FILM.tempo, FILM.lauf, FILM.folgt].join(); if (k === war && !ganz) return; war = k;

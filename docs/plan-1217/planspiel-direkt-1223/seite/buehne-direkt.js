@@ -29,17 +29,20 @@
   }
   /* Das Alter für den Autopiloten nennt die App selbst (die älteste Lesung der ganzen Kette). Nur wenn sie dazu schweigt, gilt die Uhrzeit dieser Lesung: nie vorschnell jünger. */
   let schweigt = 0; const ersatz = r => { if (auto) return; if (schweigt === 2) return r.api.alterSetzen(); if (!schweigt) { schweigt = 1; setTimeout(() => { schweigt = 2; if (!auto && jetzt) jetzt.api.alterSetzen(); }, 5000); } };
-  /* Der Tausch in vier kurzen Schritten: Ansicht holen, neu hinstellen, vergleichen, umschalten. Dazwischen ist der Faden frei.
+  /* Der Tausch in kurzen Schritten: Ansicht holen, neu hinstellen (jedes Stück der Seite für sich: MAL.teile in teile/c2-malen.js), vergleichen, umschalten. Dazwischen ist der Faden frei.
      Fasst jemand die alte Seite währenddessen an, gilt die geholte Ansicht nicht mehr: Dann beginnt der Tausch später von vorn, und nichts geht verloren. */
+  /* erst ein Bild der sichtbaren Stadt, dann der nächste Schritt ; malt der Browser gerade nicht (Fenster verdeckt), geht es trotzdem weiter */
+  const nachBild = f => { let n = 0; const g = () => { if (!n++) setTimeout(f, 0); }; requestAnimationFrame(g); setTimeout(g, 60); };
   let tauscht = 0;
   function tausche() {
-    if (tauscht) return; const a = jetzt, n = neu; let sicht = null, war = null, rest = null;
+    if (tauscht) return; const a = jetzt, n = neu; let sicht = null, war = null, rest = null, sicht2 = null, war2 = null;
     /* Eine Kopie, im neuen Rahmen gemacht: Ein Gegenstand aus dem alten hielte den ganzen alten Rahmen im Speicher, und der seinen Vorgänger. */
     const drueben = x => (x == null ? x : n.el.contentWindow.JSON.parse(JSON.stringify(x))), fehl = e => console.error('Planspiel: Ansicht nicht übernommen', e);
-    const holen = () => { try { sicht = a.api.sicht(); war = a.api.abdruck(); } catch (e) { fehl(e); } }, hin = () => { try { rest = n.api.zeig(drueben(sicht), drueben(war), 1); } catch (e) { fehl(e); } }, neues = () => { try { if (rest) rest(); } catch (e) { fehl(e); } };
-    if (!a) { hin(); neues(); return um(a, n, sicht); }
+    const holen = () => { try { sicht = a.api.sicht(); war = a.api.abdruck(); } catch (e) { fehl(e); } }, hin = () => { try { rest = n.api.zeig(sicht2, war2, 1); l.unshift(...((rest && rest.teile) || []).map(f => () => { try { f(); } catch (e) { fehl(e); } })); } catch (e) { fehl(e); } }, neues = () => { try { const d = rest && rest(); if (Array.isArray(d)) l.unshift(...d.map(f => () => { try { f(); } catch (e) { fehl(e); } })); } catch (e) { fehl(e); } };
+    const l = [holen, () => { try { sicht2 = drueben(sicht); war2 = drueben(war); } catch (e) { fehl(e); } }, hin, neues, () => um(a, n, sicht)];
+    if (!a) { l.length = 0; hin(); l.splice(0).forEach(f => f()); neues(); l.splice(0).forEach(f => f()); return um(a, n, sicht); }
     const marke = window.PSBUEHNE.beruehrt, gilt = () => neu === n && jetzt === a && window.PSBUEHNE.beruehrt === marke && (zwang || !a.api.frei());
-    const l = [holen, hin, neues, () => um(a, n, sicht)], geh = () => { if (!gilt()) { tauscht = 0; return schau(); } const f = l.shift(); if (!l.length) tauscht = 0; f(); if (l.length) setTimeout(geh, 0); };
+    const geh = () => { if (!gilt()) { tauscht = 0; return schau(); } const f = l.shift(); if (!l.length) tauscht = 0; f(); if (l.length) nachBild(geh); };
     tauscht = 1; geh();
   }
   function um(a, n, sicht) {
@@ -73,7 +76,7 @@
     const vor = offen || jetzt && jetzt.p; if (vor && K.ms(m.gelesen) < K.ms(vor.meta.gelesen)) return;       // eine ältere Lesung überholt nie eine neuere
     const b = { ...(bl || {}), ...m.b }; if (!K.BLOECKE.every(k => b[k])) { if (!jetzt) sag('Es fehlt noch ein Teil der Daten …'); return; }
     bl = b; meta.verbunden = true; meta.laeuft = false; const p = { nr: ++nr, b, meta: { gelesen: m.gelesen, quelle: m.quelle, ng: m.ng } };
-    /* nur die Uhr lief weiter: kein zweiter Rahmen ; nach einer Viertelstunde doch, damit auch „die nächste Stunde“ wieder stimmt */ if (jetzt && (Date.now() - zuletzt < UHRALT || K.BLOECKE.every(k => jetzt.p.b[k] === b[k])) && K.gleich(jetzt.p.b, b)) { offen = null; vorab = null; jetzt.p.b = b; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', fragt: 1, gelesen: m.gelesen, ms: 0 }); return schau(); }
+    /* nur die Uhr lief weiter: kein zweiter Rahmen ; nach einer Viertelstunde doch, damit auch „die nächste Stunde“ wieder stimmt */ if (jetzt && (Date.now() - zuletzt < UHRALT || K.BLOECKE.every(k => jetzt.p.b[k] === b[k])) && (K.gleich(jetzt.p.b, b) || (K.uhrtext(jetzt.p.b, b) && jetzt.api.saetze && jetzt.api.saetze(jetzt.p.b, b)))) { offen = null; vorab = null; jetzt.p.b = b; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', fragt: 1, gelesen: m.gelesen, ms: 0 }); return schau(); }
     offen = p; melde(); schau();
   });
   const von = w => [neu, jetzt].find(r => r && r.el.contentWindow === w);
