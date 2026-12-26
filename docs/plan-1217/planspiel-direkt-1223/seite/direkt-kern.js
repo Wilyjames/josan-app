@@ -30,8 +30,18 @@ const DIREKTKERN = (() => {
   }
   /* Zwei Lesungen, in denen nur die Uhr weiterlief, sind dieselbe: Dann wechselt nur die Uhrzeit im Band. */
   const ohneUhr = t => (t || '').replace(/"(stand|jetzt|um|gelesen|ms|sUhr|hUhr)":("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)/g, '"$1":0')
+    .replace(/("mo":"\d{4}-\d\d","am":)\d{13}/g, '$10')   // wann der Lohn gelesen wurde (App: direkt/form/lohn.js)
+    .replace(/"stand":\["(\d{4}-\d\d-\d\d)","\d\d:\d\d"\]/g, '"stand":["$1"]')   // Tag und Uhrzeit getrennt (Kennzahlen): Der Tag zählt, die Uhr nicht
     .replace(/"k":"1h"[^{}]*/g, s => s.replace(/"(von|bis)":"\d{4}-\d\d-\d\dT[^"]*"/g, '"$1":0'));   // „die nächste Stunde“ wandert mit der Uhr ; was darin beginnt oder endet, zählt weiter
-  const gleich = (a, b) => BLOECKE.every(k => a[k] === b[k] || ohneUhr(a[k]) === ohneUhr(b[k]));
+  /* Dieselbe Uhr steht auch in fertigen Sätzen: „noch 6 Min.“, „gerechnet um 05:54 Uhr“. Deshalb baute sich bis 26.12.2026 jede Minute die ganze Stadt neu auf, sobald eine Schicht nah war.
+     uhrtext sagt: Sonst ist alles gleich. Dann bleibt die Stadt stehen, und die Seite schreibt nur diese Sätze um (uhrsaetze). Wird aus „noch 1 Min.“ ein anderes Wort, ist es kein Uhrtext mehr. */
+  const satzOhne = t => t.replace(/\bnoch \d+ (?=(?:Min|Std)\b)/g, 'noch 0 ').replace(/\bgerechnet um \d\d:\d\d(?= Uhr)/g, 'gerechnet um 0');
+  const gleich = (a, b) => BLOECKE.every(k => a[k] === b[k] || ohneUhr(a[k]) === ohneUhr(b[k])), uhrtext = (a, b) => a.d1 === b.d1 && ['d2', 'd3'].every(k => a[k] === b[k] || satzOhne(ohneUhr(a[k])) === satzOhne(ohneUhr(b[k])));
+  /* alt, neu: dieselbe Lesung vorher und nachher ; hier: die Gegenstände, mit denen die Seite lebt. Umgeschrieben wird ein Satz (oder eine Uhrzeit für sich) nur, wo die Seite ihn noch so stehen hat, wie er kam. Antwort: wie viele. */
+  function uhrsaetze(alt, neu, hier) {
+    let n = 0; const geh = (a, b, h) => { if (!a || !b || !h || typeof a !== 'object' || typeof b !== 'object' || typeof h !== 'object') return; for (const k in b) { const x = a[k], y = b[k]; if (y && typeof y === 'object') geh(x, y, h[k]); else if (x !== y && typeof y === 'string' && typeof x === 'string' && h[k] === x && (satzOhne(x) === satzOhne(y) || (/^\d\d:\d\d$/.test(x) && /^\d\d:\d\d$/.test(y)))) { h[k] = y; n++; } } };
+    geh(alt, neu, hier); if (neu && neu.lohn && neu.lohn.am && hier.lohn) hier.lohn.am = neu.lohn.am; return n;
+  }
   /* Was das Band sagt. m = { gelesen, quelle, verbunden, laeuft, takt, puls (ms der letzten Nachricht) }
      Verbindung und Lesen sind zwei Dinge. „Verbindung unterbrochen“ steht nur da, wenn niemand antwortet: Die App sagt es selbst (kein Netz, der Server schweigt), oder sie schweigt, obwohl sie nichts zu tun hatte.
      Hat sie zuletzt gesagt „ich lese“, darf sie länger still sein (ARBEIT): Auf einem langsamen Gerät rechnet sie am Stück und kommt nicht zum Reden. */
@@ -62,5 +72,5 @@ const DIREKTKERN = (() => {
   /* Den gleichen Platz in der neuen Lesung finden: Personen, Baustellen und Dinge haben nur eine Stelle in der Liste, und die kann sich verschieben. */
   const SCH = /^schicht\|/, UHRZ = /, \d\d:\d\d(–\d\d:\d\d)?/, weich = k => String(k).replace(/#\d+$/, '').replace(UHRZ, '').replace(/(, | · )(Früh|Tag|Spät|Nacht)(schicht)?$/, '');   // aus der Früh- wird mit der Uhrzeit die Spätschicht: noch dieselbe
   function schluessel(l, f) { const n = new Map(); return l.map(q => { const k = f(q), i = n.get(k) || 0; n.set(k, i + 1); return k + (i ? '#' + i : ''); }); }
-  return { NACH, nach, ohneNach, BLOECKE, STUMM, ARBEIT, ms, uhr, tag, stand, nachricht, gleich, lage, unterschied, schluessel, weich };
+  return { NACH, nach, ohneNach, BLOECKE, STUMM, ARBEIT, ms, uhr, tag, stand, nachricht, gleich, uhrtext, uhrsaetze, lage, unterschied, schluessel, weich };
 })();

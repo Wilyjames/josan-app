@@ -54,8 +54,8 @@ const KOSTEN = (() => {
   /* ---------- Mehrkosten eines Weges ---------- */
   function von(x) {
     const grp = new Map(), wagen = new Set(); let wechselS = 0;
-    /* Eine Schicht, die nicht mehr zu erreichen ist (ANFAHRT.zuSpaet), kostet nichts: Niemand fährt hin. Dieselbe Regel in schnell(). */
-    for (const s of x.wahl) { if (ANFAHRT.zuSpaet(s)) continue; for (const q of s.bes) { const k = q.p + '|' + s.b; if (!grp.has(k)) grp.set(k, { p: q.p, b: s.b, bn: s.bn, n: 0, erst: s.von }); grp.get(k).n++; } if (s.fz && s.fz.art !== 'bleibt') { wechselS++; wagen.add(s.fz.f); } }
+    /* Auch eine Schicht, die kaum noch zu erreichen ist, hat ihren Fahrpreis: dieselbe Regel wie im Rechenkern der App (optimum/preise.js, entschieden am 26.12.). Dieselbe in schnell(). */
+    for (const s of x.wahl) { for (const q of s.bes) { const k = q.p + '|' + s.b; if (!grp.has(k)) grp.set(k, { p: q.p, b: s.b, bn: s.bn, n: 0, erst: s.von }); grp.get(k).n++; } if (s.fz && s.fz.art !== 'bleibt') { wechselS++; wagen.add(s.fz.f); } }
     /* Ein Fahrzeugwechsel hat in der App keinen Preis. Nimmst du einen an (Probe), zählt er einmal je Fahrzeug, das wechselt. Ohne ihn bleibt der Posten offen, nie 0 €. */
     const wechsel = wagen.size, wp = wechselPreis(), wechselEur = wechsel && wp != null ? r2(wechsel * wp) : null, wechselOhne = wp == null ? wechsel : 0;
     const z = []; let sprit = 0, km = 0, ohneKm = 0, gesch = 0, eigenA = 0, naechte = 0, ohnePreis = 0, bettSumme = 0, ohneBett = 0, bettAnnahme = 0, bettStd = 0;
@@ -71,8 +71,8 @@ const KOSTEN = (() => {
   /* schnelle Fassung für die Suche unter einer Kostengrenze, für eine Auswahl von Schritten (Nummern in s): die bekannten Beträge (die Funktion selbst) und die Zahl der Posten ohne Preis (.offen).
      Beides zählt genau wie von(): Fahrten, Nächte, Fahrzeugwechsel. */
   function schnell(s) {
-    const gid = new Map(), G = [], tot = s.map(ANFAHRT.zuSpaet), je = s.map((x, i) => (tot[i] ? [] : x.bes).map(q => { const k = q.p + '|' + x.b; if (!gid.has(k)) { const w = strecke(q.p, x.b), zeit = reise(q.p, x.b).min, bett = bettNoetig(w.km, zeit), e = w.km == null ? null : betrag(w.km * 2), np = bett ? bettPreis(x.b).eur : 0; gid.set(k, G.length); G.push({ e: e || 0, bett, nacht: np || 0, ohne: e == null ? 1 : 0, ohneN: np == null ? 1 : 0 }); } return gid.get(k); }));
-    const n = new Array(G.length), fz = s.map((x, i) => (!tot[i] && x.fz && x.fz.art !== 'bleibt' ? x.fz.f : null)), wp = wechselPreis(), wagen = l => { const m = new Set(); for (const i of l) if (fz[i] != null) m.add(fz[i]); return m.size; }, zaehl = l => { n.fill(0); for (const i of l) for (const g of je[i]) n[g]++; };
+    const gid = new Map(), G = [], je = s.map(x => x.bes.map(q => { const k = q.p + '|' + x.b; if (!gid.has(k)) { const w = strecke(q.p, x.b), zeit = reise(q.p, x.b).min, bett = bettNoetig(w.km, zeit), e = w.km == null ? null : betrag(w.km * 2), np = bett ? bettPreis(x.b).eur : 0; gid.set(k, G.length); G.push({ e: e || 0, bett, nacht: np || 0, ohne: e == null ? 1 : 0, ohneN: np == null ? 1 : 0 }); } return gid.get(k); }));
+    const n = new Array(G.length), fz = s.map(x => (x.fz && x.fz.art !== 'bleibt' ? x.fz.f : null)), wp = wechselPreis(), wagen = l => { const m = new Set(); for (const i of l) if (fz[i] != null) m.add(fz[i]); return m.size; }, zaehl = l => { n.fill(0); for (const i of l) for (const g of je[i]) n[g]++; };
     const kost = l => { zaehl(l); let c = 0; for (let g = 0; g < G.length; g++) if (n[g]) c += (G[g].bett ? 1 : n[g]) * G[g].e + n[g] * G[g].nacht; return wp ? c + wagen(l) * wp : c; };
     kost.offen = l => { zaehl(l); let c = 0; for (let g = 0; g < G.length; g++) if (n[g]) c += (G[g].bett ? 1 : n[g]) * G[g].ohne + n[g] * G[g].ohneN; return wp == null ? c + wagen(l) : c; };
     /* dasselbe Schritt für Schritt (rein / raus), damit die Suche nicht jedes Mal von vorn zählt */
@@ -176,7 +176,7 @@ function entscheidungsKarte() {
 }
 /* Warum dieser Weg empfohlen ist: die Reihenfolge der Prüfung, und das erste Merkmal, das ihn von den anderen trennt. */
 function rangGrund(l, emp, G) {
-  const kr = x => { const gz = G && G.gelesen ? G.l.find(y => y.rang === x.x.rang) : null, k = KOSTEN.von(x.x); return { rest: gz && gz.rest != null ? gz.rest : null, std: x.std, si: x.si, k, stoer: x.x.p.length + x.x.f.length + x.x.wahl.length / 100 }; }, K = l.map(kr), E = K[emp], t = [];
+  const kr = x => { const gz = G && G.gelesen ? G.l.find(y => y.rang === x.x.rang) : null; return { rest: gz && gz.rest != null ? gz.rest : null, std: x.std, si: x.si }; }, K = l.map(kr), E = K[emp], t = [];
   l.forEach((x, i) => { if (i === emp) return; const A = K[i]; let g;
     const hE = REST.wf ? huerdeO(l[emp]) : 0, hA = REST.wf ? huerdeO(x) : 0;
     if (hE !== hA) g = `hat das ${hE < hA ? 'kleinere' : 'größere'} Hindernis (${HINDER[hE]}, dort: ${HINDER[hA]})`;
@@ -184,11 +184,12 @@ function rangGrund(l, emp, G) {
     else if (E.rest != null && A.rest != null && E.rest !== A.rest) g = 'lässt der ganzen Woche ' + stdM(Math.abs(A.rest - E.rest)) + (E.rest < A.rest ? ' weniger offen' : ' mehr offen');
     else if (Math.abs(E.std - A.std) > .04) g = 'rettet ' + std(Math.abs(E.std - A.std)) + (E.std > A.std ? ' mehr' : ' weniger');
     else if (Math.abs(E.si - A.si) > .04) g = 'hat ' + std(Math.abs(E.si - A.si)) + (E.si > A.si ? ' mehr' : ' weniger') + ' sichere Stunden';
-    else if (E.k.U.some((u, n) => u !== A.k.U[n]) || Math.abs(E.k.eur - A.k.eur) > .005) g = E.k.eur <= A.k.eur + .005 && E.k.U.every((u, n) => u <= A.k.U[n]) ? 'ist in den Kosten in keinem Punkt teurer' : 'ist in den Kosten nicht sicher zu vergleichen';
-    else if (Math.abs(E.stoer - A.stoer) > .001) g = E.stoer < A.stoer ? 'bewegt weniger Personen und Fahrzeuge' : 'bewegt mehr Personen und Fahrzeuge';
-    else g = 'ist gleichwertig; es gilt die Reihenfolge der App';
+    else if (gleichO(l[emp], x, G)) { const pE = preisO(l[emp]), pA = preisO(x), m = l[emp].x.ms, n = x.x.ms, um = (d, eins, viele) => zahl(Math.abs(d), eins, viele) + (d < 0 ? ' weniger' : ' mehr');
+      g = pE != null && pA != null && Math.abs(pE - pA) > .005 ? 'kostet ' + (KOSTEN.darf() ? KOSTEN.zahlE(Math.abs(pE - pA)) + ' ' : '') + (pE < pA ? 'weniger' : 'mehr')
+        : m.personen !== n.personen ? 'braucht ' + um(m.personen - n.personen, 'Person', 'Personen') : m.fahrten !== n.fahrten ? 'braucht ' + um(m.fahrten - n.fahrten, 'Fahrt', 'Fahrten') : 'ist gleichwertig'; }
+    else { const u = l[emp].x.ms && x.x.ms && l[emp].x.ms.gegen[x.x.ms.kr]; g = u ? 'hat ' + u.replace(/\b1 offener Punkt\b/, '1 offenen Punkt') : 'steht in der Rechnung ' + (l[emp].x.rang < x.x.rang ? 'davor' : 'dahinter'); }
     t.push('Gegenüber Vorschlag ' + ABC(i) + ': ' + g + '.'); });
-  return (t.join(' ') || 'Es gibt nur diesen einen Vorschlag.') + ' <small>Geprüft wird in dieser Reihenfolge: ' + (REST.wf ? 'Hindernis, gerettete Stunden, Wirkung auf die ganze Woche' : 'Wirkung auf die ganze Woche, gerettete Stunden') + ', sichere Stunden, Mehrkosten, bewegte Personen und Fahrzeuge. Diese Reihenfolge ist ein Vorschlag: Die Geschäftsführung legt sie fest.</small>';
+  return (t.join(' ') || 'Es gibt nur diesen einen Vorschlag.') + ' <small>Geprüft wird in dieser Reihenfolge: ' + (REST.wf ? 'Hindernis, gerettete Stunden, Wirkung auf die ganze Woche' : 'Wirkung auf die ganze Woche, gerettete Stunden') + ', sichere Stunden, umgeplante Einteilungen, Betten, Fahrzeuge und Fahrzeit. Ist alles gleich: weniger offene Punkte, weniger Mehrkosten (nur wenn beide Beträge bekannt sind), weniger Personen, weniger Fahrten.</small>';
 }
 ACT.ekarte = () => entscheidungsKarte();
 ACT.kostenZeig = () => { zuF(); S.modus = 2; S.sim = 5; kopf(); malen({ alles: true, oben: true }); };
