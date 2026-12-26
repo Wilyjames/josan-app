@@ -24,6 +24,7 @@ function geldFolgen(b, merk, { hat, zeige }) {
 
 const ZEIT_MS = 15000, ZEILEN_MAX = 8;
 const CSS = `
+.we.we [data-wo]>h4:not(:first-of-type){margin-top:.875rem}
 .we.we .wo-tafel{display:grid;grid-template-columns:repeat(var(--wo-n),minmax(0,1fr));gap:.5rem}
 .we.we .wo-o{display:grid;align-content:start;gap:.5rem;min-width:0;padding:.625rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);text-align:left}
 .we.we .wo-o:hover{border-color:var(--akzent)}

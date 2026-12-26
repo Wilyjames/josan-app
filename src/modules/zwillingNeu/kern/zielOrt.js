@@ -12,5 +12,5 @@ export function genauMerken(regel, liste, ort) {
 export function genauer(x) {
   if (!orte.size || !x || !x.ziel) return x;
   const o = [x.vor, ...(x.ids || [])].map((id) => id && orte.get(klein(id))).find((y) => y && y.view === x.ziel.view); if (!o) return x;
-  return { ...x, such: o.such || x.such, ziel: { ...x.ziel, ...(o.weekTag ? { weekTag: o.weekTag, pfad: o.pfad } : {}) } };
+  return { ...x, such: o.such || x.such, ziel: { ...x.ziel, ...(o.projektId ? { projektId: o.projektId } : {}), ...(o.weekTag ? { weekTag: o.weekTag, pfad: o.pfad } : {}) } };
 }

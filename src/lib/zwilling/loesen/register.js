@@ -55,7 +55,7 @@ export const loesungMit = (id, ursache, dinge, wer) => { const l0 = dingeRein(di
 
 /** Un bouton, en mots et sans fonction : ce que l'écran montre (KNOPF du contrat). `gelernt` : pourquoi il est monté (gelernt.js). */
 export function knopfVon({ loesung: l, dinge, haupt = !!l.haupt, gelernt = "" }) {
-  const n = dinge.length, f = felder(l).map((e, i) => ({ id: e.id || `f${i}`, art: e.art, wort: e.wort, vor: typeof e.vor === "function" ? e.vor(dinge) ?? "" : e.vor || "", ...(e.wahl ? { wahl: e.wahl(dinge) } : {}), quelle: !!e.quelle, ...(e.frei ? { frei: true } : {}) }));
+  const n = dinge.length, f = felder(l).map((e, i) => ({ id: e.id || `f${i}`, art: e.art, wort: typeof e.wort === "function" ? e.wort(dinge) : e.wort, vor: typeof e.vor === "function" ? e.vor(dinge) ?? "" : e.vor || "", ...(e.wahl ? { wahl: e.wahl(dinge) } : {}), quelle: !!e.quelle, ...(e.frei ? { frei: true } : {}) }));
   return { id: l.id, knopf: l.knopf(n, dinge), kurz: (typeof l.kurz === "function" ? l.kurz(n, dinge) : l.kurz) || l.knopf(n, dinge), wirkung: l.wirkung(n, dinge), haupt: !!haupt, n, dinge: seitenIds(dinge), ...(gelernt ? { gelernt } : {}), ...(f.length ? { eingabe: f } : {}), ...(l.bestaetigen ? { bestaetigen: typeof l.bestaetigen === "function" ? l.bestaetigen(n, dinge) : l.bestaetigen } : {}) };
 }
 const OBEN = 6;

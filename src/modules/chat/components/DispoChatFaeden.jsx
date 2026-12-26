@@ -73,6 +73,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import ChatAnhang from "./ChatAnhang.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import { chatFrageStellen, kannWily } from "../../wilyChat1225/post.js"; import "../../wilyChat1225/faden.css";   // team:wily_aus_chat_1225
 import { teamRufnamen } from "../teamRufnamen.js"; import { useNachrichtenOffen } from "../../mitteilungen/bereichSignal.js";   // AUD-D05-G2-006
 
 export default function DispoChatFaeden({ data, week, drole = null, schreibRechte = null,
@@ -379,6 +380,22 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
     setBusy(false);
   };
 
+  // 26.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : « Wily damit beauftragen », wie in den anderen Chats. Baustelle : das Team liest mit, also ohne Namen anderer ; Abteilung : ein Mitarbeiter, also « du ».
+  const einer = faden.abteilungId ? ((faden.team || [])[0] || {}).name || "" : "";
+  const wily = (m) => {
+    const l = konv.list, i = l.indexOf(m), kennung = neuerSendeSchluessel(faden.id, michId), name = (x) => (x.vonId && x.vonId === michId ? michName : x.vonName || "");
+    chatFrageStellen({
+      text: m.text, von: name(m), am: m.ts || null, chat: faden.baustelle || "", mitarbeiter: einer,
+      vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).filter((x) => x.text && !x.zurueckgezogen).map((x) => ({ text: x.text, von: name(x), am: x.ts || null })),
+      ...(faden.abteilungId ? {} : { baustelle: faden.baustelle || "", an: { zahl: null } }),
+      warumNicht: darf ? null : "Nur lesen. In diesen Chat schreibst du hier nicht.",
+      senden: darf ? async (t) => {
+        const r = await chatRepository.dispoSenden(faden.id, { text: t, vonId: michId, vonName: michName || drole, baustelle: faden.baustelle, sendeSchluessel: kennung }, { drole, schreibRechte, nurLesen, empfaenger }), v = sendeGelungen(r);
+        if (!v.gesendet) return false; eigeneZeigen(faden.id, r, { text: t, vonId: michId, vonName: michName || drole, sendeSchluessel: kennung }); konv.refresh(); return true;
+      } : null,
+    });
+  };
+
   const wort = (grund) => {
     if (grund === "keinRecht") return tt("Nur Lesen — für das Schreiben im Baustellen-Chat fehlt dir das Recht.");
     if (grund === "archiviert") return tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).");
@@ -430,6 +447,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
                       {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em> : m.text}
                     </div>
                     <div className="bub-m">
+                      {!nurLesen && kannWily(m, mine) && <button type="button" className="wch-knopf" onClick={(e) => { e.stopPropagation(); wily(m); }} data-anker="team.wily-beauftragen">{tt("Wily damit beauftragen")}</button>}
                       <span className="mono">{fmtZeit(m.ts)}</span>
                       {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
                     </div>

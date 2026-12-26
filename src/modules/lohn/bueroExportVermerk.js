@@ -43,3 +43,10 @@ export async function bueroExportOffenBestaetigt({ geschlossen, monat, frage }) 
     okLabel: tt("Trotzdem exportieren"),
   }));
 }
+
+/** 26.12.2026 (A6) : was der Büro-Abschluss festhält, für die Frage davor. Gezählt wird die Rechnung selbst
+ *  (Fixgehalt und bezahlte Abwesenheit mit), nicht nur die erfassten Einträge. */
+export function bueroMonatZahl(buero, monat) {
+  const z = Object.values(buero || {});
+  return { monat, stunden: z.reduce((s, b) => s + (+b.stunden || 0) + (+(b.abwesenheit && b.abwesenheit.stunden) || 0), 0), personen: z.filter((b) => +b.betrag > 0 || +b.stunden > 0).length };
+}
