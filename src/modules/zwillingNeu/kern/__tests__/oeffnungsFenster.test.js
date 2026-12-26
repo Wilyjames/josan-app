@@ -2,7 +2,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { BUENDEL_MS, buendelHolen, BLEIBT, kontenEinmal, NUR_LESEN, SCHREIBT_ANDERSWO, VORHER, nachfrage, oeffnungsFenster, schluesselFensterAuf, vorherHolen, zerlegen } from "../oeffnungsFenster.js";
-import { BUENDEL, BUENDEL_RUFE, VORAB_MS, buendelRufe, buendelWege, oeffnungVorab, vorabNehmen } from "../../../../lib/oeffnungVorab.js";
+import { BUENDEL, BUENDEL_RUFE, SPAET_MARGE_MS, SPAET_MS, VORAB_MS, buendelRufe, buendelWege, oeffnungVorab, spaetNachlesen, vorabNehmen } from "../../../../lib/oeffnungVorab.js";
 import { FENSTER_MS } from "../../../planspielFassung/direkt/leseFenster.js";
 import { frischEreignis } from "../../../../lib/frische.js";
 
@@ -173,6 +173,16 @@ describe("oeffnung_buendel_lesen", () => {
     expect(await oeffnungVorab(TOR, tor({ karte: async () => { throw new Error("weg"); } }))).toBe(false); expect(rufe).toEqual([]); expect(vorabNehmen(0)).toBe(null);
     await oeffnungVorab(TOR, tor()); expect(vorabNehmen(VORAB_MS + 1)).toBe(null); await oeffnungVorab(TOR, tor()); await oeffnungVorab({ role: "mitarbeiter" }, tor()); expect(vorabNehmen(0)).toBe(null);
     let weiter; const erst = oeffnungVorab(TOR, tor({ karte: () => new Promise((r) => { weiter = r; }) })); await oeffnungVorab({ role: "mitarbeiter" }, tor()); weiter(); expect(await erst).toBe(false);
+  });
+  it("josan:oeffnung_spaet_1226 an : das Bündel zählt sein Alter ab der Ankunft ; danach wird einmal gefragt, was seitdem anders wurde", async () => {
+    clientR(); let t = 1000; const ja = () => true, holen = async () => { await oeffnungVorab(TOR, tor({ uhr: () => t })); await new Promise((r) => setTimeout(r, 0)); };
+    await holen(); expect(vorabNehmen(1000 + VORAB_MS, ja).spaet).toBe(undefined); await holen(); expect(vorabNehmen(1000 + VORAB_MS + 1, () => false)).toBe(null);
+    const gefragt = [], neu = [], nach = (z) => { let f = null; const ab = spaetNachlesen((x) => neu.push(x.key || "alles"), { speicher: () => ({ aenderungenSeit: async (d) => { gefragt.push(Date.parse(d)); return z; } }), gleich: (x) => x.key === "state:gleich", uhr: (g) => { f = g; } }); return { schau: () => f(), ab }; };
+    const n = nach([{ key: "state:conf" }, { key: "state:gleich" }]); await n.schau(); expect(gefragt).toEqual([]);   // ein frisches Bündel : keine Frage
+    await holen(); expect(vorabNehmen(1000 + 60000, ja)).toMatchObject({ seit: 1000, spaet: true }); await n.schau(); expect(gefragt).toEqual([1000 - SPAET_MARGE_MS]); expect(neu).toEqual(["state:conf"]); await n.schau(); expect(gefragt.length).toBe(1); n.ab();
+    await holen(); expect(vorabNehmen(1000 + SPAET_MS + 1, ja)).toBe(null);
+    client({ haengt: true }); const roh = sb.rpc; sb.rpc = (n2, b) => roh(n2, b).then(async (r) => ({ data: await r.json(), error: null })); await oeffnungVorab(TOR, tor({ uhr: () => t })); t += SPAET_MS + 5000;   // drei Minuten unterwegs : es wird erwartet
+    const l = vorabNehmen(t, ja); expect(l.spaet).toBe(true); los(); await Promise.all(l.wege.map((w) => w.p)); vorabNehmen(0);
   });
   it("vom Tor, Funktion fehlt : jeder liest wie heute", async () => { clientR({ fehlt: true }); await oeffnungVorab(TOR, tor()); auf = schluesselFensterAuf(sb, { jetzt: () => 0 }); await sb.rpc(BUENDEL, { p_rufe: buendelRufe() }); await alles(sb.rest); expect(rufe.length).toBe(11); });
   it("Funktion fehlt : jeder liest wie heute", async () => {

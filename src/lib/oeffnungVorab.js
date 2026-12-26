@@ -37,7 +37,7 @@ export const vorabAn = () => [BUENDEL_SCHALTER, "josan:zwilling_eins_1223", "zwi
 export const FENSTER = { holen: null };
 /** S5 24.12 : der Posten, den das Tor zuletzt gelesen hat ; für eine Lesung, die vor dem Bildschirm losgeht (leitstand/vorab1224.js). Nie ein Recht. */
 export const TOR = { drole: "" };
-let LAUF = null;   // { seit, wege: [{ rufe, p }] } : die Anfragen dieses Kontos
+let LAUF = null;   // { seit, da, wege: [{ rufe, p }] } : die Anfragen dieses Kontos
 /** Vom Tor bei jedem gelesenen Profil. Ein anderes Konto wirft weg, was für das vorige unterwegs war. */
 export async function oeffnungVorab(profil, { karte = () => import("../data/backendFlag.js").then((m) => m.appConfigAbwarten()), client = () => import("../supabase.js").then((m) => m.supabase), an = vorabAn, uhr = Date.now } = {}) {
   TOR.drole = (profil && profil.drole) || ""; const l = (LAUF = { seit: 0, wege: null });
@@ -48,18 +48,19 @@ export async function oeffnungVorab(profil, { karte = () => import("../data/back
     if (FENSTER.holen) return FENSTER.holen() === true;
     l.seit = uhr();
     l.wege = buendelWege(buendelRufe(l.seit)).map((rufe) => ({ rufe, p: Promise.resolve(sb.rpc(BUENDEL, { p_rufe: rufe })).then((r) => ({ daten: r && !r.error && Array.isArray(r.data) ? r.data : null }), () => ({ daten: null })) }));
+    Promise.all(l.wege.map((w) => w.p)).then(() => { l.da = uhr(); });   // erst ab der Antwort wird es alt (spaet) : an einer langsamen Leitung ist es lange unterwegs
     return true;
   } catch { return false; }
 }
 /** Einmal, und nur solange sie frisch ist ; null : keine unterwegs. */
 /** A5 26.12.2026, Schlüssel josan:oeffnung_spaet_1226 (aus). An schwacher Leitung (400 kbit/s) braucht der Code der App 45 s : das Bündel vom Tor war da, galt nach 10 s als alt, ging noch einmal hinaus und kam
- *  dann oft zu spät ; dieselben 86 KB dreimal. Mit dem Schlüssel bleibt es bis SPAET_MS brauchbar. Was sich seitdem geändert hat, fragt spaetNachlesen, sobald die App steht : nur die Schlüssel, nur die neuen. */
+ *  dann oft zu spät ; dieselben 86 KB dreimal. Mit dem Schlüssel bleibt es bis SPAET_MS nach seiner Ankunft brauchbar (noch unterwegs : es wird erwartet, nicht noch einmal gefragt). Was sich seitdem geändert hat, fragt spaetNachlesen, sobald die App steht : nur die Schlüssel, nur die neuen. */
 export const SPAET_SCHALTER = "josan:oeffnung_spaet_1226", SPAET_MS = 180000, SPAET_MARGE_MS = 600000;   // Rand : die Uhr eines anderen Geräts geht vielleicht nach (wie ABGLEICH_MARGE_MS)
 export const spaetAn = () => { try { return schalterAn(SPAET_SCHALTER) === true; } catch { return false; } };
 let ALT = null;   // seit wann zu fragen ist, wenn ein altes Bündel genommen wurde
 export function vorabNehmen(jetzt = Date.now(), an = spaetAn) {
   const l = LAUF; LAUF = null; if (!l || !l.wege) return null; const alter = jetzt - l.seit;
-  if (alter <= VORAB_MS) return l; if (alter > SPAET_MS || !an()) return null;
+  if (alter <= VORAB_MS) return l; if ((l.da && jetzt - l.da > SPAET_MS) || !an()) return null;
   ALT = l.seit; return { ...l, spaet: true };
 }
 /** Nach dem ersten Bild : was seit einem alten Bündel anders wurde, wird neu gelesen. `relesen({ key })` ist der Weg der Echtzeit-Meldungen (App.jsx, planifie) ; eine gescheiterte Frage kommt wieder. Rückgabe : abmelden. */
