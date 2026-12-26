@@ -1,0 +1,5 @@
+/* ==== Was in einem Motor eingestellt ist (regler-zurueck.js): gleich unter der Antwort, ein Druck nimmt es zurück ==== */
+#tafelR .rg-z{margin:14px 0 0;padding:4px 0 10px;border-block:1px solid var(--haar)}
+#tafelR .rg-k{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--txt3)}
+#tafelR .rg-z .anl{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}#tafelR .rg-z .anx{max-width:100%;text-align:left}
+@media(max-width:950px){#tafelR .rg-z :is(.anx,.mini){min-height:44px}}
