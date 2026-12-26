@@ -19,6 +19,8 @@ describe("was die App nicht kann, wird gesagt ; nie eine Karte, die etwas andere
   ])("« %s »", (q, d, re) => { expect(kopf(q, d)).toMatch(re); });
   it("die Projekte stehen als Knöpfe da", () => { expect(f("bericht für das projekt bitte bis 31.", "statistiker").chips.map((c) => c.text)).toEqual(["Projekt Übung Eins", "Projekt Übung Zwei"]); });
 });
+it.each(["stundensatz für nen posten bei kunde eins ab januar achtunddreißig fuffzig", "preis für 100 SI bei kunde zwei 41 euro", "was kostet eine Warnleuchte"])("kein Preis erfragt : %s", (q) => expect(fehltRest(q, { welt: { data: { ...welt.data, stammdaten: { ...welt.data.stammdaten, kunden: ["Kunde Eins", "Kunde Zwei"] } } }, drole: "chefin" })).toBe(null));
+it("mit Zahl im Namen des Kunden bleibt es eine Frage", () => expect(fehltRest("welche preise hat kunde zwei für 100 SI", { welt: { data: { ...welt.data, stammdaten: { kunden: ["Kunde Zwei"] } } }, drole: "chefin" })).toMatch(/^⇢koo-f7/));
 describe("die App der Mitarbeiter", () => {
   it.each([["du machst bei mir G25 bis nächste jahr dezember ja, arzt geh ich später", /nicht verlängern/], ["wann ich hab doktor für die g fünfundzwanzig", /Termin für die G25/], ["Audit frage 5, mach da nein weg, sonst chef sauer", /nur das Qualitätsmanagement/], ["sag ma wieviel geld hat die firma aufm konto", /sehe ich hier nicht/]])("« %s »", (q, re) => { expect(kopf(q, null)).toMatch(re); });
   it.each(["Ich komme heute 30 Minuten später", "Ich komme heute später, ich bin krank und muss zum Arzt", "bis wann gilt meine G25", "Schreib der Verwaltung: Wann ist mein Termin für die G25?", "ich bin krank und war beim arzt wegen g25", "wie viel geld bekomme ich"])("Nachbar « %s »", (q) => { expect(f(q, null)).toBe(null); });
