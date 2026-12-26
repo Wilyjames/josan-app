@@ -6,3 +6,10 @@
 .teamapp [data-kaudio] .dta-start .dta-fehler{position:absolute;right:8px;bottom:100%;margin:0 0 6px;max-width:min(320px,80vw)}
 .teamapp [data-kaudio]:not([data-kaudio="bereit"]):not([data-kaudio="fehler"]){position:absolute;inset:0;z-index:3;display:flex;align-items:center;padding:0 8px;background:var(--flaeche, #fff)}
 .teamapp [data-kaudio-blase]{margin:18px 0 2px;max-width:100%}   /* sous le chevron du menu de la bulle */
+/* 26.12.2026 (ZWILLING-SMART-4, chat:sprache_als_text_1226) : « Als Text lesen » unter einer Sprachnachricht im Büro. */
+.teamapp [data-kaudio-blase] .spr-text{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2);align-items:center;margin-top:var(--sp-2);white-space:normal;max-width:36ch}
+.teamapp [data-kaudio-blase] .spr-text>:is(small,span){flex:1 1 100%}
+.teamapp [data-kaudio-blase] .spr-text>small{font-size:var(--fs-xs,.72rem);opacity:.78}
+.teamapp [data-kaudio-blase] .km-ton-text{min-height:32px;padding:0 var(--sp-3);border:0;border-radius:999px;font:inherit;font-size:var(--fs-xs,.72rem);font-weight:700;color:inherit;background:color-mix(in srgb,currentColor 9%,transparent);cursor:pointer}
+.teamapp [data-kaudio-blase] .km-ton-text:disabled{opacity:.7;cursor:default}
+@media (hover:none),(pointer:coarse),(max-width:760px){.teamapp [data-kaudio-blase] .km-ton-text{min-height:var(--tap)}}

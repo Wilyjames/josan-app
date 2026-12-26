@@ -13,7 +13,7 @@ import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFI
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
 import { maSakraAnsicht } from "./maSakraAnsicht.js";
 import { useSakraKanal } from "../ln/hooks.js"; import { FADEN_SAKRA, anhangFehlerText, fadenAnhangAblegen, textFuerDatei } from "../chat/teamAnhang1225.js";
-import TeamBrett from "./TeamBrett.jsx"; import { NUR_MITLESEN, rufMerker, sakraZahl } from "../ln/sakraTuer1226.js";
+import TeamBrett from "./TeamBrett.jsx"; import { NUR_MITLESEN, rufMerker, sakraZahl } from "../ln/sakraTuer1226.js"; import { sakraWarten } from "../ln/sakraWarten1226.js"; import { useWartende } from "../../lib/wartelisteHook.js";
 import { maBrettAnsicht } from "./maBrettAnsicht.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { frage } from "../../lib/frage.js";
@@ -109,7 +109,7 @@ function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck, 
   const [text, setText] = useTeamEntwurf(nurLesen || !meId ? null : "sakra:" + meId);   // t-mateam PR-ma-c-06
   const [laeuft, setLaeuft] = useState(false);
   const [hinweis, setHinweis] = useState(null); const [datei, setDatei] = useState(null);
-  const ungelesen = k.bilanz ? k.bilanz.ungelesen : 0;
+  const ungelesen = k.bilanz ? k.bilanz.ungelesen : 0; const wartend = useWartende(sakraWarten, k.neuLesen);   // Z3 26.12 : was noch auf dem Telefon liegt
   const { alsGelesen } = k;
   // Ouvrir le canal le marque lu — c'est une écriture : jamais en viewAs.
   const gefragt = useRef(false), [ruf] = useState(rufMerker), [fuerWily] = useState(rufMerker), nurMitlesen = !!k.nurMitlesen;   // 26.12 (ln:sakra_schreibt_1226) : un appel à l'ouverture dit aussi si ce compte peut écrire ; la clé de l'envoi survit à une panne
@@ -128,7 +128,7 @@ function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck, 
   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : im Büro das Fenster « Wily », in der App « Frag Wily » ; Sakras lesen mit, also ohne Namen anderer. 26.12 : vor dem Ja steht da, an wie viele es geht
   const fragen = drole ? (chatFensterDa() ? chatFrageStellen : null) : onWily;
   const wily = !fragen || nurLesen ? null : (n) => { const l = ansicht.nachrichten, i = l.indexOf(n); fragen({ text: n.text, von: n.wer || "", am: n.am, vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).filter((x) => x.text).map((x) => ({ text: x.text, von: x.wer || "", am: x.am })), chat: ansicht.name, mitarbeiter: "", an: { laden: sakraZahl }, warumNicht: drole || (k.tuer && !nurMitlesen) ? null : NUR_MITLESEN, senden: drole || (k.tuer && !nurMitlesen) ? async (t) => { await k.senden(t, k.tuer ? { clientRequestId: fuerWily.fuer(`${n.id}|${t}`) } : {}); fuerWily.fertig(); return true; } : null }); };
-  return <TeamSakra onWily={wily} datei={datei} onDatei={setDatei} ansicht={ansicht} text={text} laeuft={laeuft} hinweis={nurMitlesen ? null : hinweis} nurLesen={nurLesen} nurMitlesen={nurMitlesen ? NUR_MITLESEN : null}
+  return <TeamSakra wartend={drole ? [] : wartend} onWily={wily} datei={datei} onDatei={setDatei} ansicht={ansicht} text={text} laeuft={laeuft} hinweis={nurMitlesen ? null : hinweis} nurLesen={nurLesen} nurMitlesen={nurMitlesen ? NUR_MITLESEN : null}
     onText={setText} onSenden={onSenden} onZurueck={onZurueck} />;
 }
 
