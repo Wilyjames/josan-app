@@ -1,0 +1,367 @@
+JOSAN  /  COCKPIT
+Le Planspiel
+avec SMART
+Wily, l’assistant intégré à SMART
+Comment passer d’une priorité à une
+simulation, choisir une solution et vérifier son
+effet dans le planning.
+ÉTUDE PRODUIT  /  25 DÉCEMBRE 2026
+Fonctions déjà programmées, proposition d’écran et tests de
+validation. Révision du 25 décembre à 00 h 14 UTC.
+Ouvrir le sommaire  ›  Ville de la maquette JOSAN / Illustration
+JOSAN  /  PLANSPIEL  +  SMART  SYNTHÈSE / SOMMAIRE
+Priorité au passage de SMART à la ville
+SMART sait déjà proposer un plan. Le Planspiel peut en montrer les effets. La priorité est de rappeler exactement ce que l’utilisateur a choisi au
+moment où il entre dans la simulation, puis à son retour.
+  SOMMAIRE CLIQUABLE
+  MA RECOMMANDATION
+  03  Les sept dimensions de SMART
+  Un dossier pour toute la décision  04  Ce qui existe dans JOSAN
+  05  Les écrans déjà développés
+  À Mühlberg, si le responsable sélectionne le poste du samedi et laisse
+  06  La ville proposée et sa navigation
+  celui du dimanche de côté, il doit retrouver ce choix dans la ville, dans la
+  comparaison et avant toute inscription.  08  Simulation inverse et faisabilité
+  10  Actions, relais et contrôle du résultat
+  Wily peut expliquer le choix ou préparer une action depuis ce dossier. L’utilisateur  14  Téléphone et droits des profils
+  peut aussi faire tout le parcours sans ouvrir la conversation.  15  Ordre de réalisation et essais
+  18  Sources et limites de la vérification
+01  /  DÉJÀ CODÉ  02  /  ÉCRAN DE TEST  03  /  PROPOSITION
+Lecture du dépôt  Parcours illustré  À valider dans l’app
+Les composants et les appels ont été consultés.  Les captures incluses dans JOSAN utilisent un  La session connectée n’a pas pu être lue lors de
+Certaines fonctions ont leur propre réglage  environnement d’essai. Elles montrent la forme du  cette révision. La maquette et les critères de réussite
+d’activation.  parcours.  sont des propositions.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  02 / 18
+JOSAN  /  PLANSPIEL  +  SMART  ARCHITECTURE DU PRODUIT / DÉJÀ CODÉ ET CIBLE
+Les sept dimensions de SMART dans un même dossier
+Le code de JOSAN définit sept dimensions, dont « Assistent », le rôle de Wily. Le Planspiel est la scène où l’on explore une hypothèse dans le jumeau
+numérique. Le tableau propose leur application au cas de Mühlberg.
+  DIMENSION EXISTANTE  QUESTION DU RESPONSABLE  RÉPONSE À MONTRER DANS LE PLANSPIEL
+  Kompass  Que dois-je traiter en premier ?  Désigner le poste, le profil responsable, son échéance et la raison du
+  classement. Garder les deux dates distinctes.
+  Vorschau  Quand la situation devient-elle critique ?  Montrer le début du service et, si elle existe, la date limite de réponse. Signaler
+  toute échéance inconnue.
+  Zwilling  Que se passe-t-il si je change le samedi ?  Tester ce jour sur une copie du planning et rendre visibles les conséquences
+  possibles sur les autres services.
+  Assistent · Wily  Pourquoi cette solution et que puis-je faire ?  Expliquer les faits du dossier, ouvrir une preuve ou préparer l’action autorisée.
+  Garder les boutons accessibles sans dialogue.
+  Kette  Qu’est-ce qui dépend de la décision ?  Relier le poste aux vérifications requises. Afficher le trajet et le lit uniquement si
+  le besoin est établi.
+  Radar  La mesure a-t-elle produit son effet ?  Relire le poste après intervention. Afficher séparément l’affectation,
+  l’information transmise et le retour attendu.
+  Erfahrung  Que retenir pour la prochaine semaine ?  Rapprocher le plan initial et la situation relue après le jour concerné. Expliquer
+  toute hypothèse réutilisée.
+Règle d’affichage proposée. Un même poste cité par plusieurs dimensions garde un identifiant unique. La carte montre la dimension utile à l’étape en cours.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  03 / 18
+JOSAN  /  PLANSPIEL  +  SMART  ÉTAT DES LIEUX / CODE DU 25 DÉCEMBRE
+Ce qui est déjà programmé dans JOSAN
+Ces éléments existent dans la révision examinée. Les réglages du compte, les droits du profil et la version de la ville chargée peuvent modifier ce que
+l’utilisateur voit réellement.
+  BLOC  CE QUE LA RÉVISION CONTIENT  DÉCISION PROPOSÉE
+  Accueil et Smart  Le cadre Wily contient Start, Heute, Unterhaltung, Smart, Aufträge,  Garder cette navigation. Dans la ville, donner le titre SMART au
+  Verlauf et Favoriten. Digitaler Zwilling ouvre la ville.  dossier et réserver Wily au dialogue.
+  Priorités  La liste commune sert la Lage et les priorités du bureau. L’onglet Smart  Nommer l’unité sous chaque chiffre. Une proposition peut
+  compte les propositions chiffrées qu’il affiche.  traiter plusieurs postes.
+  Semaine  La proposition principale permet de relire et d’écarter des étapes. «  Afficher dans la ville les étapes retenues, les effets prévus et ce
+  Auch bereit » peut montrer plans de secours, décisions et actions  qui reste ouvert.
+  automatiques.
+  Objectif  « Ein Ziel, drei Pläne » ouvre le calcul de variantes. « Was wäre, wenn …  Réutiliser les calculs existants. Vérifier la cible effective de
+  » donne accès au jumeau selon le profil.  chaque bouton de simulation.
+  Questions et actions  Wily sait orienter vers un cas ou un moteur. Les listes, la ville et Wily  Présenter la même action, avec la même portée et les mêmes
+  peuvent partager les solutions d’une même cause.  contrôles, quel que soit le point de départ.
+  Suivi  Des composants regroupent les traces d’automatisation et la mémoire.  Rattacher au dossier la trace exacte et la raison d’un éventuel
+  Une comparaison relit les affectations après la date prévue.  écart. Rendre la preuve accessible depuis la ville.
+Lecture du code et des fiches de mise en service. Les références vérifiables figurent en page 18.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  04 / 18
+JOSAN  /  PLANSPIEL  +  SMART  PREUVES VISUELLES / CAPTURES DE TEST JOSAN
+Les trois plans et la confirmation ont déjà un écran
+Le dépôt contient le parcours exécuté avec Wily sur un jeu d’essai nommé « Neudorf Testfeld ». Ce jeu sert uniquement à montrer les interactions.
+Aucun résultat de ces captures n’est attribué à Mühlberg.
+01  /  Comparer les solutions  02  /  Vérifier avant le « Ja »
+Wily affiche les plans A, B et C, les différences de composition et les  La fiche récapitule la semaine, le jour, l’équipe, les trajets envisagés et ce qui
+hypothèses communes. Le responsable doit pouvoir retrouver cette  reste à confirmer. La cible consiste à y ajouter un retour direct au scénario
+comparaison dans la ville avec la même sélection.  précis qui a conduit à ce choix.
+Captures du dépôt / ziel-wily-1224 / grand écran, thème clair / jeu de test
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  05 / 18
+JOSAN  /  PLANSPIEL  +  SMART  MAQUETTE PROPOSÉE / CAS DE RÉFÉRENCE
+Dans la ville, SMART garde le dossier ouvert
+Exemple tiré du relevé du 24 décembre à 17 h 18. Le responsable explore uniquement le samedi. Le dimanche reste visible et exclu de la simulation.
+Les emplacements des repères sont illustratifs.
+  Jetzt  Verlauf  Simulation  Vorschau  SMART  KOMPASS / SIMULATION
+  Probe · Keine Änderung am Plan
+  Mühlberg
+  2 offene Posten · 150 SA
+  Personal prüfen
+  Sa, 26.12. · 06:00 – 14:30  Ausgewählt
+  Einsatzleitung · Sa  So, 27.12. · 06:00 – 14:30  Offen
+  Machbarkeit
+  Nachweise prüfen
+  Verfügbarkeit, Nachweise und Ruhezeit für Samstag
+  prüfen.
+  Nur Samstag simulieren
+  150 SA / Mühlberg  Sa, 26.12. · 06:00 – 14:30
+  Wily  Was fehlt für Samstag?  ›
+  Ausgangslage  Prüfen  Ergebnis
+Proposition graphique sur le fond de ville de la maquette. Les pointillés désignent des contrôles envisagés. Aucun trajet ni remplaçant n’est présumé.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  06 / 18
+JOSAN  /  PLANSPIEL  +  SMART  CONTINUITÉ / PRIORITÉ DE RÉALISATION
+Conserver le choix entre SMART et la ville
+Deux appels de l’onglet Smart méritent une vérification ciblée. Le code sait envoyer une destination à la ville. Il faut encore garantir que l’écran y
+applique toute la sélection et la restitue au retour.
+  ACCÈS EXAMINÉ  CE QUE TRANSMET LE CODE  COMPORTEMENT À GARANTIR
+  « Probe starten »  SmartReiter ouvre la ville sans cible. Le système de  Sans dossier, ouvrir une simulation vierge. Avec un dossier,
+  navigation accepte déjà une demande de simulation.  charger ses seuls éléments sélectionnés et identifier la version
+  simulée.
+  « Im Zwilling ansehen »  Pour le meilleur plan hebdomadaire, l’appel indique la  Restaurer la sélection visible dans SMART. Signaler les étapes qui
+  maison Wochenplan. Il ne contient ni variante ni liste des  ne correspondent plus à la version relue.
+  étapes écartées.
+  Question dans la ville  La destination expire après 90 secondes. L’accusé de  Faire confirmer par la ville le cas, la date et le mode effectivement
+  réception ne prouve pas que le bon cas est à l’écran.  visibles. En cas d’écart, laisser la sélection corrigeable.
+01  /  À L’ALLER  02  /  DANS LA VILLE  03  /  AU RETOUR
+Ce qui doit suivre  Ce qui doit être visible  Ce qui doit rester
+Référence du cas, dates et postes cochés, version du  Montrer la sélection et la date de lecture. Si la cible  Restaurer le filtre et la position dans Smart. Si le plan
+plan, scénario, étapes exclues et écran de retour.  est indisponible, dire « Vue générale ouverte » et  a changé, montrer l’écart, conserver le brouillon et
+Relire les droits à destination.  proposer de retrouver le cas.  demander un nouveau calcul.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  07 / 18
+JOSAN  /  PLANSPIEL  +  SMART  SIMULATION INVERSE / FAISABILITÉ
+Partir du résultat recherché et montrer ses conditions
+Pour Mühlberg, la question est de savoir comment couvrir le samedi à l’heure prévue. Trois fonctions déjà développées répondent à des questions
+différentes. Le dossier SMART doit guider le choix.
+  FONCTION EXISTANTE  QUESTION ET PÉRIMÈTRE  LECTURE À PROPOSER
+  Wochenziel et meilleur plan  Quelles modifications du planning existant améliorent la  Commencer ici pour une place déjà ouverte. Vérifier si le moteur
+  couverture de la semaine ? La proposition comporte des  cible précisément cette place. Séparer le gain du samedi de celui
+  étapes que l’on peut écarter.  de la semaine.
+  Ein Ziel, drei Pläne  Quelle équipe proposer pour un besoin défini ? Le calcul  Présenter les différences. Si le choix ajoute un bloc de chantier,
+  peut rendre jusqu’à trois compositions distinctes avec leurs  l’annoncer explicitement et prévenir le doublon avec un poste
+  hypothèses.  existant.
+  Neue Baustelle  Quand une équipe entière pourrait-elle commencer ? Une  L’utiliser si la date est négociable. Afficher la première possibilité
+  recherche de date examine un horizon de 14 jours et  et ses conditions. Ne jamais décaler le samedi sans accord.
+  signale les semaines non lues.
+MA PROPOSITION POUR LE VERDICT DE FAISABILITÉ
+  Prêt  Sous condition  Bloqué  Non vérifié
+  Chaque contrôle nécessaire a donné  Un accord manque encore. Dire  Nommer le refus et montrer le plus  La source manque. Donner sa date de
+  une réponse favorable.  lequel et qui peut le donner.  petit changement à tester.  lecture et permettre de réessayer.
+Dans la comparaison inverse, les heures conditionnelles peuvent compter comme possibles sans modifier le classement. Séparer ces heures des heures prêtes et déduire une
+seule fois chaque service bloqué.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  08 / 18
+JOSAN  /  PLANSPIEL  +  SMART  DÉCISION / PARCOURS DÉJÀ PROGRAMMÉ
+Ce que le « Ja » peut réellement déclencher
+Le parcours « Ein Ziel, drei Pläne » peut aller jusqu’à l’inscription du plan. La fiche de décision doit rendre toutes ses conséquences lisibles, y compris
+les opérations silencieuses. Ce parcours concerne la création d’un bloc.
+  1  Avant le choix
+  SMART  /  PROPOSITION DE FICHE
+  Comparer équipes, jours, fonctions, repos et justificatifs. Exposer les hypothèses,
+  les renforts externes et les données manquantes.  Was passiert nach dem Ja?
+  2  Au moment du « Ja »
+  Relire la semaine et contrôler le mois. Si le planning a changé, arrêter l’inscription  Wochenplan  Neuer Eintrag
+  et proposer un nouveau calcul.
+  Material  Laut Vorschlag
+  3  Inscription
+  Unterkunft  Reservierung, falls nötig
+  Ajouter le bloc au planning. Le matériel déduit d’un historique exploitable peut
+  être inclus. Un renfort externe laisse un poste ouvert.
+  Fahrten  Zur Bestätigung
+  4  Hébergement et trajets
+  Team informieren  Erst mit „Plan senden“
+  Selon le besoin, réserver les lits sans annonce immédiate, puis créer des
+  propositions de trajet à confirmer par le service compétent.
+  Vorschlag prüfen
+  5  Annonce et retour
+  « Plan senden » informe séparément. « Rückgängig » vérifie le dernier bloc et son  Zurück zur Simulation
+  contenu. En cas d’échec, indiquer ce qui reste à reprendre.
+  RISQUE À ÉVITER À MÜHLBERG
+  Si le samedi existe déjà, viser la place libre du planning. Proposer la création d’un bloc uniquement pour un besoin nouveau.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  09 / 18
+JOSAN  /  PLANSPIEL  +  SMART  ACTIONS ET RELAIS / KETTE
+Qui doit agir après la simulation ?
+Le registre de solutions est déjà partagé entre plusieurs surfaces. Pour décider depuis la ville, l’utilisateur doit connaître le destinataire, la portée du
+geste et la preuve attendue.
+  SITUATION  BASE DÉJÀ PRÉSENTE  RÉSULTAT À RENDRE VISIBLE
+  Poste à couvrir  La recherche de remplaçants tient compte des réponses  Séparer « éligible », « sollicité », « a accepté » et « inscrit ». Une
+  existantes et peut préparer un prochain groupe de  acceptation seule ne clôt pas le poste.
+  personnes à solliciter.
+  Profil sans écriture  Le relais peut confier le dossier au service compétent. Une  Afficher le service, la demande, le délai connu et la réponse. Une
+  question adressée au bon profil peut être suivie dans sa  transmission laisse le problème ouvert tant que le planning ne le résout
+  liste.  pas.
+  Absence ou véhicule  L’aperçu des conséquences couvre notamment les congés,  Depuis la cause, pointer sur la prestation touchée, puis sur l’alternative.
+  les absences, l’atelier et certaines modifications du  Ne relier le véhicule à Mühlberg que si la dépendance existe.
+  planning.
+  Justificatifs  Des actions groupées peuvent réunir plusieurs demandes  Distinguer pièce demandée, reçue et vérifiée. Le retour d’un relevé de
+  pour un même destinataire. Une carte mesure le délai de  prestation et la validité d’une qualification sont deux contrôles
+  retour des Leistungsnachweise.  différents.
+  Automatisation  Le compte rendu distingue les opérations autonomes,  Montrer le niveau d’automatisation et le moyen de suspendre l’action.
+  autorisées, annoncées, reprises ou échouées selon les  Une simulation reste isolée, même pour une tâche automatisable.
+  sources accessibles.
+Critère transversal. Après une action, ouvrir la ligne concernée dans l’écran métier. Si la lecture échoue, garder « contrôle en attente » avec le motif et un nouvel
+essai.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  10 / 18
+JOSAN  /  PLANSPIEL  +  SMART  MOTEURS DU JUMEAU / RACCORDEMENT DU 25 DÉCEMBRE
+Comment intégrer les neuf vues du jumeau à SMART
+Une évolution du 25 décembre permet à Wily de reconnaître les noms de neuf vues et d’en demander l’ouverture. Je propose de les présenter au
+moment où elles répondent à une question, dans trois groupes repliables.
+  Comprendre  Choisir  Contrôler
+  Fristenvorschau  Wochenziel  Mehrkosten
+  Quelle échéance approche ? Placer la limite sur  Quelles heures peut-on couvrir ? Afficher  Quel surcoût implique ce choix ? Limiter les
+  la frise du cas.  l’objectif de la semaine et l’échéance.  montants aux profils habilités.
+  Auswirkungen  Planempfehlung  Autopilot-Freigaben
+  Quels services dépendent de ce poste ?  Quelle proposition améliore la couverture ?  Quelle opération attend mon accord ? Montrer
+  Souligner les liens démontrés.  Comparer les étapes retenues.  aussi ce que je peux arrêter.
+  Machbarkeit  Ausfallsicherheit  Erfahrungswerte
+  Quelles conditions manquent ? Ouvrir la  Que se passe-t-il si une personne ou un  Quel précédent a changé la suggestion ?
+  preuve du premier blocage.  véhicule manque ? Lancer un essai isolé.  Permettre de consulter sa source.
+  INTERROGER WILY DANS SMART
+  « Öffne die Fristenvorschau » doit mener à la vue demandée si le profil y a accès. Si seule une explication est permise, Wily la donne sans bouton
+  d’ouverture. Un ordre ambigu reste à préciser.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  11 / 18
+JOSAN  /  PLANSPIEL  +  SMART  VILLE / RÈGLES D’ANIMATION PROPOSÉES
+Animer la cause, puis la conséquence
+Conserver la ville isométrique et les quatre modes. La date, le mode et la source doivent rester visibles pendant le mouvement. Une animation indique
+ce qui change et permet d’ouvrir la preuve.
+  Jetzt  Verlauf  Simulation  Vorschau
+  Observation  Historique  Hypothèse  Anticipation
+  Afficher l’heure de lecture. Un  Rejouer les faits datés. Marquer  Afficher les effets en pointillés sur  Placer le risque à son échéance et
+  changement confirmé déclenche  toute lacune dans la frise et  une copie. Conserver une  en indiquer la cause. Montrer les
+  une seule impulsion sur le lieu  proposer la trace du dernier  commande pour revenir au plan  conditions à vérifier avant cette
+  touché.  événement connu.  initial.  date.
+DÉROULÉ PROPOSÉ APRÈS SÉLECTION DU SAMEDI  /  DURÉES INDICATIVES
+0 à 180 ms  180 à 650 ms  650 à 1 150 ms  Dès la lecture
+Choix  Cadrage  Dépendances  Résultat
+Mettre le samedi en évidence et  Viser le poste. Un déplacement  Tracer seulement les liens utiles. Un  Remplacer l’attente par la source et
+conserver le dimanche dans la liste.  manuel reprend immédiatement le  clic sur un lien ouvre le contrôle  son heure, ou par la raison de son
+  contrôle.  associé.  absence.
+  ACCESSIBILITÉ ET SOBRIÉTÉ
+  Avec mouvement réduit, afficher l’état final et une liste navigable. Aucune animation de véhicule sans événement associé.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  12 / 18
+JOSAN  /  PLANSPIEL  +  SMART  RADAR ET ERFAHRUNG / VÉRIFICATION
+Comment savoir si le problème est réglé ?
+JOSAN sait déjà rapprocher la décision d’un planning relu. Le contrôle doit préciser ce qui a été observé. Une affectation toujours inscrite et une
+prestation réalisée apportent des preuves différentes.
+  1  Relire le poste
+  Après l’action, vérifier le jour, la fonction et la personne dans la source métier.
+  Conserver « à vérifier » si cette lecture est indisponible.
+  2  Suivre la confirmation
+  Séparer le planning enregistré, le message transmis et la réponse de la personne.
+  Une étape incomplète doit rester visible.
+  3  Comparer après le service
+  La comparaison existante écarte les jours non écoulés. Elle distingue les
+  affectations maintenues, modifiées ou supprimées et les éléments décomptés.
+  4  Réutiliser avec prudence
+  La mémoire commune peut éclairer le prochain besoin. Identifier la semaine
+  d’origine, laisser corriger une leçon et respecter tout choix explicite.
+« Das habe ich gelernt » / Capture de test JOSAN
+  CRITÈRE DE CLÔTURE PROPOSÉ
+  Si un poste disparaît après une lecture incomplète, ne comptabiliser aucune réussite. Réouvrir le dossier si le besoin revient.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  13 / 18
+JOSAN  /  PLANSPIEL  +  SMART  VERSION MOBILE / CAPTURES DE TEST JOSAN
+Sur téléphone, préserver le cas et les droits
+Ces captures du dépôt illustrent la mémoire dans la Lage, chez Wily et dans la ville. Les écrans d’essai montrent des périmètres différents. Leurs
+compteurs ne permettent pas de conclure à un écart de production.
+  Un seul volet à la fois
+  Garder le chantier, la date et le mode au-dessus du volet. Ouvrir
+  Wily dans ce même espace et restaurer le cas à la fermeture.
+  Des droits propres à chaque geste
+  Vérifier séparément l’accès à la ville, la simulation, l’inscription et les
+  montants. Quand les droits arrivent après l’écran, réévaluer les
+  commandes.
+  Un usage adapté au terrain
+  Conserver l’accueil personnel du salarié. Pour le bureau sans droit
+  d’écriture, montrer la preuve accessible et le relais vers le service
+  compétent.
+  Un retour fiable
+  Après un changement de profil, vider la sélection devenue
+  inaccessible. Sur un même profil, conserver la date et le défilement
+  Lage  Wily  Ville
+  malgré le clavier mobile.
+Référence 390 px / ein-gedaechtnis-1224 / thème clair
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  14 / 18
+JOSAN  /  PLANSPIEL  +  SMART  FEUILLE DE ROUTE / ORDRE RECOMMANDÉ
+Ce que je programmerais en premier
+Chaque étape a un résultat vérifiable. Je commencerais par le parcours d’un poste déjà ouvert, puis je réutiliserais ce parcours pour l’absence, le
+véhicule et les pièces manquantes.
+  PRIORITÉ  TRAVAIL À RÉALISER  QUAND PASSER À LA SUITE
+  P0 État de départ  Relever la version du client et de la ville, les fonctions activées et les  Pour toute fonction invisible, on sait distinguer option
+  droits pour chaque profil testé. Photographier le point de départ.  inactive, accès limité, absence de données et anomalie.
+  P0 Navigation  Relier les deux appels de SmartReiter à la cible déjà reconnue.  Le samedi reste seul sélectionné, même après retour. Une
+  Compléter le passage par une référence au scénario et vérifier la  ville ancienne annonce toute ouverture en vue générale.
+  destination réellement affichée.
+  P0 Fidélité du calcul  Conserver les étapes exclues, les dates, les hypothèses, le profil et la  Une hypothèse modifiée invalide l’ancien résultat. Le total de
+  version de travail. Comparer les propositions à périmètre égal.  la carte correspond aux lignes qu’elle ouvre.
+  P1 Action et preuve  Réutiliser les gestes métier, le relais et le dossier SMART. Afficher  Un seul geste aboutit. Aucun faux succès après un refus, une
+  l’inscription, l’annonce, la réponse et la vérification sous le bon poste.  indisponibilité de la source ou une annulation partielle.
+  P1 Ville et mobile  Mettre le dossier SMART au premier plan. Ajouter les liens d’impact,  Le cas reste utilisable à 390 et 1 440 px. La même opération
+  la frise et le retour. Tester au clavier et avec mouvement réduit.  peut se faire hors conversation et sans mouvement.
+  P2 Élargissement  Étendre le parcours à d’autres services. Comparer les résultats aux  La direction peut retrouver l’action, son effet observé et ce
+  précédents et vérifier les règles de réouverture.  qui demeure incertain depuis une même ligne.
+P0 • Continuité indispensable  P1 • Décision et usage quotidien  P2 • Extension aux autres métiers
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  15 / 18
+JOSAN  /  PLANSPIEL  +  SMART  RECETTE PROPOSÉE / À EXÉCUTER
+Les essais qui doivent décider de la mise en service
+Vérifier la lecture et la navigation sur un compte autorisé. Réserver les essais d’écriture, d’envoi, d’annulation et de panne à un environnement d’essai
+isolé. Ces essais n’ont pas été exécutés lors de cette revue.
+  N°  ESSAI À EFFECTUER  RÉSULTAT ATTENDU
+  01  Ouvrir Mühlberg le 26, puis revenir.  Le 27 reste hors sélection. Le bon jour, la fonction 150 SA et l’horaire reviennent dans SMART.
+  02  Décocher une étape du meilleur plan.  La simulation annonce le même périmètre et recalcule les effets. L’étape écartée ne réapparaît pas
+  au retour.
+  03  Ouvrir une ville qui ignore la cible.  Le mode affiché est explicite. Si la ville reste sur Jetzt, proposer de rejoindre la simulation.
+  04  Comparer le samedi depuis Smart et Wily.  Pour une version et des droits identiques, retrouver les mêmes postes et les mêmes motifs. Aucune
+  opération réelle durant l’essai.
+  05  Couper la lecture d’une source nécessaire.  Afficher « non vérifié » avec le motif. Ni disponibilité supposée, ni réussite attribuée au dossier, ni
+  valeur zéro par défaut.
+  06  Bloquer le même service par deux moyens.  Dans la comparaison concernée, compter les heures refusées une seule fois et afficher les deux
+  motifs.
+  07  Retirer le droit d’écriture ou de coût.  Faire disparaître les commandes et les montants concernés, y compris dans les détails et réponses
+  de Wily. Maintenir le relais permis.
+  08  Modifier le planning avant la validation.  Refuser le brouillon périmé. Après nouveau calcul, vérifier qu’un double appui ne crée pas deux
+  inscriptions.
+  09  Interrompre la réservation ou le trajet.  Afficher les opérations reprises et celles qui restent à traiter. Interdire tout bilan entièrement positif
+  en cas d’échec partiel.
+  10  Relire le plan après l’échéance.  Séparer affectation maintenue, nouvelle affectation, envoi et prestation décomptée. Une journée
+  future reste hors bilan.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  16 / 18
+JOSAN  /  PLANSPIEL  +  SMART  ANNEXE DE VÉRIFICATION / RÉGLAGES EXISTANTS
+Ce qu’il faut vérifier sur le compte connecté
+Certaines fonctions sont livrées désactivées par défaut. Les options ci-dessous sont des repères de lecture pour l’équipe. Leur valeur sur le compte de
+l’utilisateur reste inconnue.
+  FONCTION  RÉGLAGES À RELEVER  CONTRÔLE À FAIRE SANS MODIFICATION
+  Accueil du bureau  josan:wily_plattform_1224  Vérifier le cadre et la page d’arrivée séparément. Respecter les
+  josan:wily_startseite_1224  préférences et l’accueil personnel du salarié.
+  Liste et relais  josan:zwilling_eins_1223  La liste commune et la transmission sont distinctes. Le relais utilise la
+  smart.staffelstab_lage  valeur « ein », la liste commune « an ».
+  Suggestion Smart  planung:bester_plan_vor_senden_1224  Vérifier le droit de lecture du planning. Distinguer proposition principale
+  zwilling:nacht_probe_1224  et solution de rechange.
+  Objectif et simulation  zwilling:ziel_drei_plaene_1224  Voir le planning, simuler et inscrire une décision relèvent de contrôles
+  planspiel.simulieren (droit du profil)  différents.
+  Ressources  zwilling:ziel_alle_quellen_1224  Dans Vergleich, vérifier successivement les sources, les ressources par
+  zwilling:ziel_mittel_suche_1224  équipe puis la correction des heures possibles.
+  zwilling:ziel_mittel_stunden_1224
+  Ville et Wily  zwilling:stadt_sprechen_1224  Vérifier la version de la ville et la liste commune. Tester une demande
+  josan:motor_namen_1225  d’explication et une demande d’ouverture.
+  Conséquences  zwilling:folgen_vor_geste_1224  Vérifier l’aperçu avant le geste et la correspondance des lignes avant de
+  zwilling:loest_alles_1224  proposer une solution groupée.
+  Suivi et mémoire  zwilling:autopilot_bericht_1224  Distinguer le compte rendu, la mémoire et le contrôle côté serveur. Ce
+  zwilling:ein_gedaechtnis_1224  dernier porte sur certaines catégories d’alerte.
+  zwilling:nachpruefung_1224
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  17 / 18
+JOSAN  /  PLANSPIEL  +  SMART  RÉFÉRENCES / PÉRIMÈTRE ET LIMITES
+Sources consultées et niveau de preuve
+Révision de travail c4/zug43-stand-0045, arrêtée au 25 décembre 2026 à 00 h 14 UTC, identifiant 803ff3c5c3. Les références soulignées ouvrent le
+dépôt privé JOSAN pour les personnes autorisées.
+Les sept dimensions de SMART  Liste commune et relais
+Définition de la place de Wily dans SMART.  lageListe, josanTat, fallOeffnen1224 et relaisRepository.
+Navigation et onglets de la plateforme  Solutions accessibles depuis une ligne
+Inhalt, SmartReiter, AuftraegeReiter, accès et droits.  Identification des objets concernés et réutilisation des actions.
+Suggestion hebdomadaire et départ vers la ville  Comparaison inverse et ressources
+Appels à examiner en priorité aux lignes 77 et 114.  Sources, moyens par équipe et calcul des heures.
+Choix de la destination  Objectif, inscription et comparaison après coup
+Ouverture ciblée et retour possible à une vue générale.  DreiPlaene1224, uebernehmenTuer, planIst et leurs tests.
+Passage des informations à la ville  Dossier, bilan et expérience
+Formats reconnus, durée de validité et proposition en attente.  dossierBestand et bilanz distinguent l’action de son résultat.
+Vocabulaire des neuf moteurs  Fiches d’activation et limites connues
+Question, destination et explication données par Wily.  Fiches des 24 et 25 décembre, dont folgen_vor_geste et la mémoire.
+Compréhension des questions courtes  Captures d’essai conservées par JOSAN
+Révision du 25 décembre concernant les questions de lecture.  Dossiers ziel-wily-1224 et ein-gedaechtnis-1224.
+  LIMITE DE LA REVUE
+  L’onglet connecté n’était pas accessible au moment de cette vérification. La revue porte sur le code et les captures de test conservées dans le dépôt. Mühlberg
+  provient du relevé du 24 décembre repris dans le dossier Wily. La ville en page 6 est une proposition. Aucun réglage, planning ou fichier de l’application n’a été
+  modifié.
+25 DÉC. 2026  /  PROPOSITIONS DE PRODUIT  •  USAGE INTERNE  Retour au sommaire  18 / 18
