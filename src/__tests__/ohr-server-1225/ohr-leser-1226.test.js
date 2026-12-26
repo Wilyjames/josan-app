@@ -1,7 +1,7 @@
 // 26.12.2026 — FONCTIONS-2 : das falsch gehörte Fragewort (josan:ohr_leser_1226).
 import { afterEach, beforeAll, describe, expect, it } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { anfaenge, anfangRichten, ohneFrage } from "../../lib/stimme/anfangWort1226.js"; import { fernRichten } from "../../modules/assistent/ohrServer.js"; import * as leser from "../../lib/assistent/trainiert/leser1225.js";
-beforeAll(async () => { await leser.laden(); });
+beforeAll(async () => { await leser.laden(); await fernRichten({ t: "Guten Morgen", v: null, namen: null }); }, 90000);   // das erste Laden dauert unter Last
 const karte = (k) => { schalterLeserSetzen(() => k); _readFromFuerBank(k); }; afterEach(() => { karte({}); });
 const liest = (drole) => ({ liest: (s) => leser.klassen(s, { drole })[0] || null, gleich: leser.gleich });
 describe("nur das Fragewort", () => {
