@@ -3,7 +3,7 @@ export const drole = "einsatzleiter", person = null;
 const tag = (n) => new Date(Date.now() + n * 86400000).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 const auf = async (h, ort, ...worte) => { await h.geh("/konto"); await h.geh(ort); await h.warte(1500); for (const w of worte) { await h.p().locator("button:visible").filter({ hasText: w }).first().click({ timeout: 8000 }); await h.warte(700); } };
 /** eine Auswahl der App (JosanWahl), gefunden über das, was gerade in ihr steht */
-const waehle = async (h, steht, n = 1) => { await h.p().locator(".jw-knopf:visible").filter({ hasText: steht }).first().click({ timeout: 6000 }); await h.warte(400); const z = h.p().locator(".jw-zeile:visible:not([disabled])"); await z.nth(Math.min(n, (await z.count()) - 1)).click({ timeout: 6000 }); await h.warte(400); };
+const waehle = async (h, steht, n = 1) => { await h.p().locator(".jw-knopf:visible").filter({ hasText: steht }).first().click({ timeout: 6000 }); await h.warte(400); const z = h.p().locator(".jw-zeile:visible:not([disabled])"); await z.nth(n % (await z.count())).click({ timeout: 6000 }); await h.warte(400); };
 const knopf = (h, sel) => () => h.p().locator(sel).first().click({ timeout: 6000 });
 const mitText = (h, w) => () => h.p().locator("button:visible").filter({ hasText: w }).first().click({ timeout: 6000 });
 /** das Feld gleich nach einem Knopf (die Blätter des Büros sind keine Dialoge) */
