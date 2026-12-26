@@ -86,7 +86,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   const ganz = opt.umfang === "alle" || A.auchOffene;
   if (ganz) {
     // seulement pour les heures où il manque : un TÜV qui finit jeudi ne retire pas le véhicule lundi (25.12.2026, beweis-zufall.mjs)
-    const kaputt = [...S1.values()].filter((s) => s.gruende.some((g) => g.code === "FAHRZEUG_WEG")).flatMap((s) => wagenVon(weltDanach, s, new Set(s.personen)).map((id) => ({ id, von: s.segment.von, bis: s.segment.bis })));
+    const kaputt = [...S1.values()].filter((s) => (!opt.nurBild || imBild(s)) && s.gruende.some((g) => g.code === "FAHRZEUG_WEG")).flatMap((s) => wagenVon(weltDanach, s, new Set(s.personen)).map((id) => ({ id, von: s.segment.von, bis: s.segment.bis })));
     if (kaputt.length) stoerungK = { ...stoerungK, ohneFahrzeuge: [...stoerungK.ohneFahrzeuge, ...kaputt] };
   }
   for (const x of fahrerTausch) verloren.push(...liste(alt.welt.personal.zuteilungen).filter((z) => z.engagementId === x.engagementId && z.ressourceId === x.personId));
@@ -95,7 +95,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   if (vielleicht.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...vielleicht.flatMap((z) => ohneEigene(z.ressourceId, { von: z.segment.von - RUHE_STANDARD, bis: z.segment.bis + RUHE_STANDARD }, alt.welt.personal.zuteilungen))] };
   // qui n'est que dans le plan garde sa place ; il n'est proposé nulle part ailleurs
   if (alt.fremd.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...alt.fremd.flatMap((id) => ohneEigene(id, { von: 0, bis: 9e12 }, A.welt.personal.zuteilungen))] };
-  const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: ganz ? "alle" : Array.isArray(opt.umfang) ? opt.umfang : neuOffen, beweglich: opt.beweglich || [],
+  const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: ganz ? (opt.nurBild ? liste(A.welt.engagements).filter((e) => alt.inFenster(e.segment)).map((e) => e.engagementId) : "alle") : Array.isArray(opt.umfang) ? opt.umfang : neuOffen, beweglich: opt.beweglich || [],
     wege: E.wege || null, gruppen: liste(E.gruppen).map((g) => ({ ...g, mitfahrerIds: liste(g.mitfahrerIds).filter((id) => !verloren.some((z) => String(z.ressourceId) === String(id) && liste(g.engagementIds).includes(z.engagementId))) })), huellen: E.huellen || null, fuehrerscheine: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")), ...(opt.grenzeKnoten ? { grenzeKnoten: opt.grenzeKnoten } : {}) });
   /** Les coupures que le juge ne voit pas seul. `gerettet` : les Schichten qu'une option a réglées. */
   const zuschnitt = (S, { gerettet = new Set(), nachgearbeitet = false } = {}) => {

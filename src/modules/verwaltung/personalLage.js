@@ -156,10 +156,10 @@ export function abwesenheitLage({ liste = {}, heuteWeg = [], gesamt = 0, antraeg
   const ohneAu = au.filter((a) => a && !a.abgeschlossen), aeltesteAu = Math.max(0, ...ohneAu.map((a) => a.tage || 0));
   if (ohneAu.length) faelle.push({
     id: "au", gruppe: ohneAu.some((a) => a.tage >= 7) ? "woche" : "spaeter", faellig: "", stunden: 0, anzahl: ohneAu.length,
-    was: `${n1(ohneAu.length, "Krankmeldung", "Krankmeldungen")} ohne AU-Bescheinigung`, wen: ohneAu.slice(0, 3).map((a) => a.name).join(", ") + (ohneAu.length > 3 ? ` und ${ohneAu.length - 3} weitere` : ""),
+    was: `${n1(ohneAu.length, "Krankmeldung", "Krankmeldungen")} ohne AU-Bescheinigung`, wen: ohneAu.slice(0, 3).map((a) => a.name || "Ohne Namen").join(", ") + (ohneAu.length > 3 ? ` und ${ohneAu.length - 3} weitere` : ""),
     seit: aeltesteAu ? `die älteste seit ${tageWort(aeltesteAu)}` : "alle von heute", warum: "Die Bescheinigung ist noch nicht hochgeladen",
     folge: "Der Beleg fehlt in der Akte. Fällt Urlaub in diese Tage, kommen sie erst mit der AU zurück", woher: "aus den Krankmeldungen",
-    liste: ohneAu.map((a) => `${a.name} · ${kurz(a.von)}${a.bis !== a.von ? ` bis ${kurz(a.bis)}` : ""} · ${a.tage ? `seit ${tageWort(a.tage)}` : "von heute"}`), listeText: "Krankmeldungen",
+    liste: ohneAu.map((a) => `${a.name || "Ohne Namen"} · ${kurz(a.von)}${a.bis !== a.von ? ` bis ${kurz(a.bis)}` : ""} · ${a.tage ? `seit ${tageWort(a.tage)}` : "von heute"}`), listeText: "Krankmeldungen",
     tun: { art: "au", text: "AU nachreichen", dran: "Mitarbeiter, sonst Verwaltung" } });
   const n = heuteWeg.length, t = schichtenText([...gezaehlt]);
   const satz = `${n ? `Heute ${n === 1 ? "fehlt" : "fehlen"} ${n} von ${gesamt} Kollegen.` : `Heute fehlt niemand, alle ${gesamt} Kollegen sind da.`} ${gezaehlt.size ? `${n1(gezaehlt.size, "Schicht", "Schichten")} (${t.wort}) der nächsten sechs Wochen ${gezaehlt.size === 1 ? "ist" : "sind"} noch mit Abwesenden besetzt.` : "Keine geplante Schicht ist mit einem Abwesenden besetzt."}`;
@@ -217,7 +217,7 @@ export function stammLage({ befundZeilen = [], mitarbeiter = [], ohneAdresse = n
     const erste = ohneMail.map((x) => x.sch[0]).sort((a, b) => (a.datum < b.datum ? -1 : 1))[0];
     faelle.push({ id: "email", gruppe: gruppeVon(erste, heute) === "jetzt" ? "heute" : gruppeVon(erste, heute), faellig: erste.datum, stunden: 0, anzahl: ohneMail.length, was: `${n1(ohneMail.length, "eingeplanter Kollege", "eingeplante Kollegen")} ohne E-Mail-Adresse`, wen: ohneMail.slice(0, 3).map((x) => x.m.name).join(", ") + (ohneMail.length > 3 ? ` und ${ohneMail.length - 3} weitere` : ""),
       seit: `nächste Schicht ${naechste(erste, heute)}`, warum: "In den Stammdaten ist keine E-Mail-Adresse eingetragen", folge: "Ohne Adresse lässt sich kein Zugang zur App einrichten, und E-Mails kommen nicht an", woher: "aus den Stammdaten und dem Wochenplan",
-      liste: ohneMail.map((x) => `${x.m.name} · nächste Schicht ${naechste(x.sch[0], heute)}`), listeText: "Namen", tun: { art: "mitarbeiter", text: "E-Mail-Adressen eintragen", dran: "Verwaltung" } });
+      liste: ohneMail.map((x) => `${x.m.name || "Ohne Namen"} · nächste Schicht ${naechste(x.sch[0], heute)}`), listeText: "Namen", tun: { art: "mitarbeiter", text: "E-Mail-Adressen eintragen", dran: "Verwaltung" } });
   }
   const nw = befundZeilen.filter((z) => z.key && String(z.key).startsWith("nw|")).length;
   const satz = `${n1(mitarbeiter.filter((m) => m && !m.deletedAt).length, "Kollege", "Kollegen")}, ${personen(plan)} davon in den nächsten sechs Wochen eingeplant. ${faelle.length ? `${n1(faelle.length, "Sache ist", "Sachen sind")} dafür noch zu tun.` : "Für den Plan fehlt hier nichts."}`;

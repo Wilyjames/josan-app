@@ -52,7 +52,7 @@ export function geteiltAus(graph, heute) {
  *     faellig(profil), alle(profil), anPlatz(platz), jeRegel(regel), belegt(regel, stand) }
  */
 export function schirmStand({ je = null, schichten = null, zeit = null, geteilt = null } = {}, heute = "") {
-  const B = befundeAus(je, { heute: heute || "0000-01-01", schichten });
+  const B = befundeAus(je, { heute: heute || "0000-01-01", schichten, jetzt: zeit });
   const faelligIst = (b) => b.schwere === "rot" || (b.schwere === "orange" && (!b.frist || b.frist <= heute));
   const l = heute ? [...B.liste.filter((b) => b.schwere !== "info"), ...(geteilt ? geteilt.liste : [])] : [];
   const quelle = (platz) => { const q = PLATZ_QUELLE[platz]; if (!q) return null; if (!je || !(q[0] in je)) return { zustand: je ? "laedt" : "nicht", fehlt: [q[1]], name: q[1] }; 
