@@ -180,7 +180,7 @@ Reçues par COORD, sauf les dernières. Les phrases entre « » sont telles qu'e
 ## État du 26.12., 15:15 (nouvelle fenêtre SMART-2)
 **Fait et poussé**
 - Lot 79 réuni et vert : `c82b5daad6ae38e77d23dbe2cd7ffa1fc5f61345` (`c4/smart-2-lot79-vereint-1226`), ligne « À poser » écrite.
-- `eineLage` dans Smart, Team et Wily : `44e38bbd213b0af5c7ed0c5c1061bb523c27d6ff` (`c4/smart-2-einelage-1226`), **pas encore à poser** : la série large tourne. Base : LOTS-VILLE 6323843515f et SMART-3 ab68ac2010d. Mesures : `../ECARTS-EINELAGE-1226.md`.
+- `eineLage` dans Smart, Team et Wily : `f1726c40e6687e92a1a0623a3f6e0f08eaeb1b9e` (`c4/smart-2-einelage-1226`), **à poser** avec la page 6018792f813 de SMART-3. Base : LOTS-VILLE 6323843515f et SMART-3 ab68ac2010d. Mesures : `../ECARTS-EINELAGE-1226.md`.
 - Le point 2 de la partie 5 (225 Std.) est réglé dedans : Smart comptait les Schichten déjà finies.
 
 **Reste, dans l'ordre**

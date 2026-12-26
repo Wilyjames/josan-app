@@ -21,7 +21,7 @@ SMART-2, 26.12.2026. App bâtie de `c4/smart-2-einelage-1226`, monde inventé, h
 
 ## Les causes
 1. **Smart comptait les Schichten déjà finies** comme « offen ». Corrigé : à partir de maintenant, comme la ville.
-2. **(1) La Tafel compte une Schicht du lundi suivant.** `eineLage` sait maintenant s'arrêter au dimanche (`{ sonntag }`). Reste à faire dans la page : passer ce dimanche (demandé à SMART-3), puis rebâtir `kern.js`.
+2. **(1) La Tafel compte une Schicht du lundi suivant.** `eineLage` sait maintenant s'arrêter au dimanche (`{ sonntag }`). Fait dans la page de SMART-3 (`6018792f813`). Contrôlé avec les données de la page tirées du banc : 13 sans le dimanche, 12 avec, la 13e rangée dans « später ». Pas encore vu à l'écran de la page réunie.
 3. **(2) Fuhrparkleitung.** La maison « Einsatzleitung » n'est pas bâtie dans la lecture de Wily pour ce profil. Wily n'avait donc aucune Schicht de la semaine et ne montrait que les cas, dont un en double (67,5 au lieu de 22,5 Std.). Maintenant la semaine vient du calculateur. Il manque encore ce que seule cette maison sait (un Nachweis qui ne vaut pas) : d'où « mindestens ». Quand le moteur de la ville tourne, Wily prend sa lecture, et le nombre est entier.
 4. **« Stunden in Gefahr » partait vers les heures d'un projet**, parce que « Gefahr » était lu comme un lieu. Corrigé, sans clé.
 
