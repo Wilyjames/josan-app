@@ -1,0 +1,234 @@
+{
+ "/lage": {
+  "ruhe": {
+   "jeMinute": 8,
+   "signale": 0,
+   "fehler": 0,
+   "meist": [
+    [
+     "app_state",
+     4
+    ],
+    [
+     "zwilling_verteilung_stempel",
+     4
+    ],
+    [
+     "notifications",
+     2
+    ],
+    [
+     "kv_tabellen_lesen_versioniert",
+     2
+    ],
+    [
+     "planspiel_buendel_lesen_1223",
+     1
+    ],
+    [
+     "zwilling_fakten_lesen",
+     1
+    ],
+    [
+     "zwilling_messung_stunden_setzen",
+     1
+    ]
+   ]
+  },
+  "arbeit": {
+   "jeMinute": 62,
+   "signale": 4,
+   "fehler": 0,
+   "meist": [
+    [
+     "app_state",
+     45
+    ],
+    [
+     "kv_tabellen_lesen_versioniert",
+     19
+    ],
+    [
+     "notifications",
+     6
+    ],
+    [
+     "planspiel_buendel_lesen_1223",
+     5
+    ],
+    [
+     "zwilling_verteilung_stempel",
+     4
+    ],
+    [
+     "kv_tabellen_lesen",
+     4
+    ],
+    [
+     "plan_wochen_lesen",
+     4
+    ],
+    [
+     "verlauf_seite_brut",
+     3
+    ]
+   ]
+  }
+ },
+ "/plan": {
+  "ruhe": {
+   "jeMinute": 12,
+   "signale": 0,
+   "fehler": 0,
+   "meist": [
+    [
+     "app_state",
+     6
+    ],
+    [
+     "zwilling_verteilung_stempel",
+     4
+    ],
+    [
+     "kv_tabellen_lesen",
+     4
+    ],
+    [
+     "notifications",
+     4
+    ],
+    [
+     "kv_tabellen_lesen_versioniert",
+     3
+    ],
+    [
+     "planspiel_buendel_lesen_1223",
+     1
+    ],
+    [
+     "zwilling_fakten_lesen",
+     1
+    ],
+    [
+     "zwilling_messung_stunden_setzen",
+     1
+    ]
+   ]
+  },
+  "arbeit": {
+   "jeMinute": 56,
+   "signale": 4,
+   "fehler": 0,
+   "meist": [
+    [
+     "app_state",
+     39
+    ],
+    [
+     "kv_tabellen_lesen_versioniert",
+     14
+    ],
+    [
+     "kv_tabellen_lesen",
+     8
+    ],
+    [
+     "notifications",
+     6
+    ],
+    [
+     "planspiel_buendel_lesen_1223",
+     5
+    ],
+    [
+     "zwilling_verteilung_stempel",
+     4
+    ],
+    [
+     "verlauf_seite_brut",
+     3
+    ],
+    [
+     "verbandbuch_lesen",
+     2
+    ]
+   ]
+  }
+ },
+ "/zwilling_regler": {
+  "ruhe": {
+   "jeMinute": 10,
+   "signale": 0,
+   "fehler": 0,
+   "meist": [
+    [
+     "zwilling_verteilung_stempel",
+     4
+    ],
+    [
+     "app_state",
+     4
+    ],
+    [
+     "notifications",
+     4
+    ],
+    [
+     "kv_tabellen_lesen_versioniert",
+     3
+    ],
+    [
+     "zwilling_schirm_steuerung_lesen",
+     2
+    ],
+    [
+     "planspiel_buendel_lesen_1223",
+     1
+    ],
+    [
+     "zwilling_fakten_lesen",
+     1
+    ]
+   ]
+  },
+  "arbeit": {
+   "jeMinute": 56,
+   "signale": 4,
+   "fehler": 0,
+   "meist": [
+    [
+     "app_state",
+     37
+    ],
+    [
+     "kv_tabellen_lesen_versioniert",
+     16
+    ],
+    [
+     "notifications",
+     6
+    ],
+    [
+     "planspiel_buendel_lesen_1223",
+     5
+    ],
+    [
+     "zwilling_verteilung_stempel",
+     4
+    ],
+    [
+     "kv_tabellen_lesen",
+     4
+    ],
+    [
+     "verlauf_seite_brut",
+     3
+    ],
+    [
+     "zwilling_schirm_steuerung_lesen",
+     2
+    ]
+   ]
+  }
+ }
+}

@@ -73,3 +73,12 @@ Reste ouvert (Erfahrung) : le contrôle dans l'app en ligne.
 Causes : une phrase de bouton était relue comme une phrase dite, et réécrite ; « Frag die Verwaltung: … nicht planbar … » passait pour une question ; « Erinnern » était offert à Lohn et QM sans le droit du plan (ils envoient maintenant le même rappel comme message).
 Joué dans l'app construite, 390 et 1440, chefin : ordre posé sans « Ja », Lage, clic : la même carte revient, toujours un seul ordre dans le livre. Images : captures/smart-assistent-1226 (avant l'ajout de la phrase dite sous le titre).
 PAS ENCORE MESURÉ : 2 utile (affaires de plusieurs personnes ou sans personne : seul l'écran s'ouvre pour Einweisung, Unterkunft, Führerschein), 5 rapide, 6 relié (Zwilling, Team).
+
+### Radar (Z4) — à moitié fait, pas à poser : c4/z4-halb-1226 @ 631bad5ebd4
+Monde inventé, app construite, 1440. Avant : 8 profils. Après : 3 profils (QM, Geschäftsführung, Verwaltung).
+| Mesure | Avant | Après |
+|---|---|---|
+| Risques montrés (QM / Geschäftsführung / Verwaltung) | 3 / 3 / 3 | 5 / 7 / 5 |
+| Lignes avec effet et geste, ou « Das entscheidet: … » | 0 | toutes ; boutons vus, pas appuyés |
+| Un risque réglé quitte l'écran (QM) | pas en 12 s | 6,9 à 7,6 s (but : 3 s) |
+Pas mesuré : cinq profils, 390, vitesse, lien avec Zwilling, Team et Wily. Suite exacte : compte5/reprise-1226/passe/Z4.md, partie 4.

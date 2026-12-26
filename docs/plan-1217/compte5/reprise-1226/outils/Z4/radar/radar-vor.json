@@ -1,0 +1,495 @@
+{
+ "qm": [
+  {
+   "id": "zwilling",
+   "gelesen": "ja",
+   "kopf": "Berechnete Fälle 0",
+   "zeilen": []
+  },
+  {
+   "id": "vorschau",
+   "gelesen": "ja",
+   "kopf": "Fehlt in den nächsten Tagen 7",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach ›",
+    "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Probeheim Strecke · Mo 28.12.2026 ›",
+    "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101 ›"
+   ]
+  },
+  {
+   "id": "assistent",
+   "gelesen": "ja",
+   "kopf": "Deine offenen Aufträge an Wily 0",
+   "zeilen": []
+  },
+  {
+   "id": "erfahrung",
+   "gelesen": "ja",
+   "kopf": "Aus früheren Fehlern 0",
+   "zeilen": []
+  },
+  {
+   "id": "kompass",
+   "gelesen": "ja",
+   "kopf": "Deine ganze Liste 35",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach ›",
+    "Einer Person fehlt ein gültiger Nachweis ›",
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft Wirkung nicht geprueft ›"
+   ]
+  },
+  {
+   "id": "kette",
+   "gelesen": "ja",
+   "kopf": "Laufende Abläufe 0",
+   "zeilen": []
+  },
+  {
+   "id": "radar",
+   "gelesen": "ja",
+   "kopf": "Für die nächste Prüfung 3",
+   "zeilen": [
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft Wirkung nicht geprueft ›",
+    "Eine Abweichung ist noch nicht bewertet Neu ohne Bewertung ›",
+    "Eine Maßnahme zu einem Mangel ist überfällig Massnahme zu spaet ›"
+   ]
+  }
+ ],
+ "chefin": [
+  {
+   "id": "zwilling",
+   "gelesen": "ja",
+   "kopf": "Berechnete Fälle 0",
+   "zeilen": []
+  },
+  {
+   "id": "vorschau",
+   "gelesen": "ja",
+   "kopf": "Fehlt in den nächsten Tagen 61",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›"
+   ]
+  },
+  {
+   "id": "assistent",
+   "gelesen": "ja",
+   "kopf": "Deine offenen Aufträge an Wily 0",
+   "zeilen": []
+  },
+  {
+   "id": "erfahrung",
+   "gelesen": "ja",
+   "kopf": "Aus früheren Fehlern 0",
+   "zeilen": []
+  },
+  {
+   "id": "kompass",
+   "gelesen": "ja",
+   "kopf": "Deine ganze Liste 112",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Über die Unfallanzeige an die BG ist nicht entschieden Musterstadt Gbf · Mo 21.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach ›",
+    "Ein Sicherheitsrisiko ist gemeldet ›"
+   ]
+  },
+  {
+   "id": "kette",
+   "gelesen": "ja",
+   "kopf": "Laufende Abläufe 0",
+   "zeilen": []
+  },
+  {
+   "id": "radar",
+   "gelesen": "ja",
+   "kopf": "Für die nächste Prüfung 3",
+   "zeilen": [
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft Wirkung nicht geprueft ›",
+    "Eine Abweichung ist noch nicht bewertet Neu ohne Bewertung ›",
+    "Eine Maßnahme zu einem Mangel ist überfällig Massnahme zu spaet ›"
+   ]
+  }
+ ],
+ "master": [
+  {
+   "id": "zwilling",
+   "gelesen": "ja",
+   "kopf": "Berechnete Fälle 1",
+   "zeilen": [
+    "5 Aufgaben-Träger können ihren Schritt nicht öffnen (5) ›"
+   ]
+  },
+  {
+   "id": "vorschau",
+   "gelesen": "ja",
+   "kopf": "Fehlt in den nächsten Tagen 61",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›"
+   ]
+  },
+  {
+   "id": "assistent",
+   "gelesen": "ja",
+   "kopf": "Deine offenen Aufträge an Wily 0",
+   "zeilen": []
+  },
+  {
+   "id": "erfahrung",
+   "gelesen": "ja",
+   "kopf": "Aus früheren Fehlern 0",
+   "zeilen": []
+  },
+  {
+   "id": "kompass",
+   "gelesen": "ja",
+   "kopf": "Deine ganze Liste 106",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Über die Unfallanzeige an die BG ist nicht entschieden Musterstadt Gbf · Mo 21.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach ›",
+    "Einer Person fehlt ein gültiger Nachweis ›"
+   ]
+  },
+  {
+   "id": "kette",
+   "gelesen": "ja",
+   "kopf": "Laufende Abläufe 0",
+   "zeilen": []
+  },
+  {
+   "id": "radar",
+   "gelesen": "ja",
+   "kopf": "Für die nächste Prüfung 3",
+   "zeilen": [
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft Wirkung nicht geprueft ›",
+    "Eine Abweichung ist noch nicht bewertet Neu ohne Bewertung ›",
+    "Eine Maßnahme zu einem Mangel ist überfällig Massnahme zu spaet ›"
+   ]
+  }
+ ],
+ "teamleiter": [
+  {
+   "id": "zwilling",
+   "gelesen": "ja",
+   "kopf": "Berechnete Fälle 1",
+   "zeilen": [
+    "2 Aufgaben sind überfällig Do 24.12.2026 ›"
+   ]
+  },
+  {
+   "id": "vorschau",
+   "gelesen": "ja",
+   "kopf": "Fehlt in den nächsten Tagen 58",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›"
+   ]
+  },
+  {
+   "id": "assistent",
+   "gelesen": "ja",
+   "kopf": "Deine offenen Aufträge an Wily 0",
+   "zeilen": []
+  },
+  {
+   "id": "erfahrung",
+   "gelesen": "ja",
+   "kopf": "Aus früheren Fehlern 0",
+   "zeilen": []
+  },
+  {
+   "id": "kompass",
+   "gelesen": "ja",
+   "kopf": "Deine ganze Liste 88",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Einer Person fehlt ein gültiger Nachweis ›",
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft Wirkung nicht geprueft ›",
+    "Für eine bestätigte Schicht fehlt der Leistungsnachweis Beispielhausen Bf · Di 22.12.2026 ›"
+   ]
+  },
+  {
+   "id": "kette",
+   "gelesen": "ja",
+   "kopf": "Laufende Abläufe 0",
+   "zeilen": []
+  },
+  {
+   "id": "radar",
+   "gelesen": "ja",
+   "kopf": "Für die nächste Prüfung 3",
+   "zeilen": [
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft Wirkung nicht geprueft ›",
+    "Eine Abweichung ist noch nicht bewertet Neu ohne Bewertung ›",
+    "Eine Maßnahme zu einem Mangel ist überfällig Massnahme zu spaet ›"
+   ]
+  }
+ ],
+ "einsatzleiter": [
+  {
+   "id": "zwilling",
+   "gelesen": "ja",
+   "kopf": "Berechnete Fälle 0",
+   "zeilen": []
+  },
+  {
+   "id": "vorschau",
+   "gelesen": "ja",
+   "kopf": "Fehlt in den nächsten Tagen 61",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach ›",
+    "Betroffene Schichten bis zur Erneuerung absichern Übungstal Tunnel · Sa 26.12.2026 ›",
+    "Betroffene Schichten bis zur Erneuerung absichern Übungstal Tunnel · Sa 26.12.2026 ›"
+   ]
+  },
+  {
+   "id": "assistent",
+   "gelesen": "ja",
+   "kopf": "Deine offenen Aufträge an Wily 0",
+   "zeilen": []
+  },
+  {
+   "id": "erfahrung",
+   "gelesen": "ja",
+   "kopf": "Aus früheren Fehlern 0",
+   "zeilen": []
+  },
+  {
+   "id": "kompass",
+   "gelesen": "ja",
+   "kopf": "Deine ganze Liste 75",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Musterstadt Gbf · Di 05.01.2027 ›",
+    "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach ›",
+    "Einer Person fehlt ein gültiger Nachweis ›",
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft Wirkung nicht geprueft ›"
+   ]
+  },
+  {
+   "id": "kette",
+   "gelesen": "ja",
+   "kopf": "Laufende Abläufe 2",
+   "zeilen": [
+    "Frist heute: Fahrzeugausfall in der Einsatzplanung berücksichtigen Panne, Schaden oder Unfall mit einem Fahrzeug ›",
+    "Betroffene Schichten bis zur Erneuerung absichern Ablauf eines Nachweises: Erneuerung ›"
+   ]
+  },
+  {
+   "id": "radar",
+   "gelesen": "ja",
+   "kopf": "Für die nächste Prüfung 3",
+   "zeilen": [
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft Wirkung nicht geprueft ›",
+    "Eine Abweichung ist noch nicht bewertet Neu ohne Bewertung ›",
+    "Eine Maßnahme zu einem Mangel ist überfällig Massnahme zu spaet ›"
+   ]
+  }
+ ],
+ "verwaltung": [
+  {
+   "id": "zwilling",
+   "gelesen": "ja",
+   "kopf": "Berechnete Fälle 3",
+   "zeilen": [
+    "Musterstadt Gbf: SiPo-Schein (Übung) ist abgelaufen Musterstadt Gbf · Di 05.01.2027 ›",
+    "Abwesenheit ohne Antwort Jaro Erfunden · Sa 26.12.2026 ›",
+    "Abgelaufen: Erste Hilfe (Übung) So 06.12.2026 ›"
+   ]
+  },
+  {
+   "id": "vorschau",
+   "gelesen": "ja",
+   "kopf": "Fehlt in den nächsten Tagen 59",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Musterstadt Gbf: SiPo-Schein (Übung) ist abgelaufen Musterstadt Gbf · Di 05.01.2027 ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›",
+    "Ein Nachweis fehlt vor einer geplanten Schicht Übungstal Tunnel · Sa 26.12.2026 ›"
+   ]
+  },
+  {
+   "id": "assistent",
+   "gelesen": "ja",
+   "kopf": "Deine offenen Aufträge an Wily 0",
+   "zeilen": []
+  },
+  {
+   "id": "erfahrung",
+   "gelesen": "ja",
+   "kopf": "Aus früheren Fehlern 0",
+   "zeilen": []
+  },
+  {
+   "id": "kompass",
+   "gelesen": "ja",
+   "kopf": "Deine ganze Liste 69",
+   "zeilen": [
+    "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Probeheim Strecke · Mo 28.12.2026 ›",
+    "Über die Unfallanzeige an die BG ist nicht entschieden Musterstadt Gbf · Mo 21.12.2026 ›",
+    "Musterstadt Gbf: SiPo-Schein (Übung) ist abgelaufen Musterstadt Gbf · Di 05.01.2027 ›",
+    "Einer Person fehlt ein gültiger Nachweis ›",
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft ›"
+   ]
+  },
+  {
+   "id": "kette",
+   "gelesen": "ja",
+   "kopf": "Laufende Abläufe 3",
+   "zeilen": [
+    "Nachweise des Ersatzes prüfen (Führerschein, Schulungen) Krankmeldung oder Absage: Ersatz und Folgen ›",
+    "Lagerbestand verfolgen: Material bestellen Material- und PSA-Bestellung ›",
+    "Betroffene Schichten bis zur Erneuerung absichern Ablauf eines Nachweises: Erneuerung ›"
+   ]
+  },
+  {
+   "id": "radar",
+   "gelesen": "ja",
+   "kopf": "Für die nächste Prüfung 3",
+   "zeilen": [
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft ›",
+    "Eine Abweichung ist noch nicht bewertet ›",
+    "Eine Maßnahme zu einem Mangel ist überfällig ›"
+   ]
+  }
+ ],
+ "lnb": [
+  {
+   "id": "zwilling",
+   "gelesen": "ja",
+   "kopf": "Berechnete Fälle 3",
+   "zeilen": [
+    "7 Rückläufe warten auf die Prüfung (4) Probeheim Strecke ›",
+    "Für 73 Baustellen-Wochen fehlt die Rechnung (73) Modellingen Hbf · Mi 23.09.2026 ›",
+    "6 Leistungsnachweise dieser Woche fehlen (7) Beispielhausen Bf ›"
+   ]
+  },
+  {
+   "id": "vorschau",
+   "gelesen": "ja",
+   "kopf": "Fehlt in den nächsten Tagen 0",
+   "zeilen": []
+  },
+  {
+   "id": "assistent",
+   "gelesen": "ja",
+   "kopf": "Deine offenen Aufträge an Wily 0",
+   "zeilen": []
+  },
+  {
+   "id": "erfahrung",
+   "gelesen": "ja",
+   "kopf": "Aus früheren Fehlern 0",
+   "zeilen": []
+  },
+  {
+   "id": "kompass",
+   "gelesen": "ja",
+   "kopf": "Deine ganze Liste 13",
+   "zeilen": [
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft ›",
+    "7 Rückläufe warten auf die Prüfung (4) Probeheim Strecke ›",
+    "Für 73 Baustellen-Wochen fehlt die Rechnung (73) Modellingen Hbf · Mi 23.09.2026 ›",
+    "Eine Abweichung ist noch nicht bewertet ›",
+    "6 Leistungsnachweise dieser Woche fehlen (7) Beispielhausen Bf ›"
+   ]
+  },
+  {
+   "id": "kette",
+   "gelesen": "ja",
+   "kopf": "Laufende Abläufe 1",
+   "zeilen": [
+    "LN anmahnen und Unterschrift des Kunden einholen Leistungsnachweis: Anforderung bis Eingang ›"
+   ]
+  },
+  {
+   "id": "radar",
+   "gelesen": "ja",
+   "kopf": "Für die nächste Prüfung 3",
+   "zeilen": [
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft ›",
+    "Eine Abweichung ist noch nicht bewertet ›",
+    "Eine Maßnahme zu einem Mangel ist überfällig ›"
+   ]
+  }
+ ],
+ "projektmanager": [
+  {
+   "id": "zwilling",
+   "gelesen": "ja",
+   "kopf": "Berechnete Fälle 1",
+   "zeilen": [
+    "Stunden ohne LV-Position ›"
+   ]
+  },
+  {
+   "id": "vorschau",
+   "gelesen": "ja",
+   "kopf": "Fehlt in den nächsten Tagen 0",
+   "zeilen": []
+  },
+  {
+   "id": "assistent",
+   "gelesen": "ja",
+   "kopf": "Deine offenen Aufträge an Wily 0",
+   "zeilen": []
+  },
+  {
+   "id": "erfahrung",
+   "gelesen": "ja",
+   "kopf": "Aus früheren Fehlern 0",
+   "zeilen": []
+  },
+  {
+   "id": "kompass",
+   "gelesen": "ja",
+   "kopf": "Deine ganze Liste 11",
+   "zeilen": [
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft ›",
+    "Eine Abweichung ist noch nicht bewertet ›",
+    "Das bestellte Budget ist fast verbraucht Projekt Übung Zwei · Los P-9002 ›",
+    "Geleistete Stunden haben keine Position im Leistungsverzeichnis Projekt Übung Eins · Funktion Helfer ›",
+    "Geleistete Stunden haben keine Position im Leistungsverzeichnis Projekt Übung Zwei · Funktion Schaltantragsteller ›"
+   ]
+  },
+  {
+   "id": "kette",
+   "gelesen": "ja",
+   "kopf": "Laufende Abläufe 1",
+   "zeilen": [
+    "Fahrzeugbedarf der neuen Baustelle decken Neuer Auftrag: vom Angebot bis zum Baustellenstart ›"
+   ]
+  },
+  {
+   "id": "radar",
+   "gelesen": "ja",
+   "kopf": "Für die nächste Prüfung 3",
+   "zeilen": [
+    "Ob eine Korrektur gewirkt hat, ist nicht geprüft ›",
+    "Eine Abweichung ist noch nicht bewertet ›",
+    "Eine Maßnahme zu einem Mangel ist überfällig ›"
+   ]
+  }
+ ]
+}
