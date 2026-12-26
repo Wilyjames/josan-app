@@ -1,0 +1,2 @@
+import fs from "node:fs"; import { it } from "vitest"; import { ALLE_PROFILE, ansichtenVon } from "../../lib/roles.js"; import { lehreOffenFuer } from "../../modules/erfahrung/lageQuellen.js";
+it("p", () => fs.writeFileSync("/tmp/claude-0/s/690000890703/scratchpad/p.txt", ALLE_PROFILE.map((p) => p + " " + (ansichtenVon(p).includes("lage") ? "L" : "-") + " " + ["ln", "unterkunft", "material", "plan"].map((b) => { const z = lehreOffenFuer({ bereich: b }, ansichtenVon(p)); return `${b}:${z && z.view}`; }).join(" ")).join("\n")));

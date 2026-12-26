@@ -1,0 +1,16 @@
+[{"name":"Musterstadt","kunde":"Kunde A","funktionen":["Sakra"],"tage":["2026-12-28","2026-12-29"]},{"name":"Beispielheim","kunde":"Kunde A","kunden":["Kunde A","Kunde C"],"funktionen":["Sakra","SiPo"],"tage":["2027-01-01","2027-01-02"]},{"name":"Testdorf","kunde":"Kunde B","funktionen":["SiPo"],"tage":["2026-12-31"]}]
+sipo plan treffen Testdorf ["Testdorf","Beispielheim"] [] Erst einweisen, dann Gleis betreten. {"view":"plan","anker":"planung.lehren"}
+a-ln ln treffen Beispielheim ["Beispielheim","Musterstadt"] [] Unterschrift gleich vor Ort holen. {"view":"ln","anker":"erfahrung.lehren"}
+a-plan plan treffen Beispielheim ["Beispielheim","Musterstadt"] [] Immer fünf Leute einplanen. {"view":"plan","anker":"planung.lehren"}
+c-plan plan treffen Beispielheim ["Beispielheim"] [] Zufahrt nur über das Nordtor. {"view":"plan","anker":"planung.lehren"}
+b-mat material unklar Testdorf ["Testdorf"] ["material"] Zwei Akkus mehr mitgeben. {"view":"material","anker":"erfahrung.lehren"}
+a-alt material unklar Beispielheim ["Beispielheim","Musterstadt"] ["material"] Hörner vorher prüfen. {"view":"material","anker":"erfahrung.lehren"}
+plan ["sipo","a-plan"] nur Beispielheim: ["sipo","a-plan"]
+projekte ["sipo","a-ln"] nur Beispielheim: ["sipo","a-ln"]
+ln ["a-ln"] nur Beispielheim: ["a-ln"]
+unterkunft [] nur Beispielheim: []
+material ["b-mat","a-alt"] nur Beispielheim: ["a-alt"]
+Lage 4 0
+n 240
+ms 4.5 11.4
+orte ms 2.3
