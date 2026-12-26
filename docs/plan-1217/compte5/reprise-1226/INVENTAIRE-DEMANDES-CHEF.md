@@ -95,7 +95,7 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 | ✅ | Ses deux refus : cloches lues, données personnelles | 196 | restent éteintes |
 | ✅ | Retirer `ln:box_datei_zuerst_1223` | 10 | retirée |
 | ✅ | Trains 42, 47, 50, 52, 57 et 58 en production | 85, 126, 137, 146, 184, 185 | tous en ligne ; aujourd'hui le 66 |
-| 🟡 | Aucun lot oublié | 11, 29, 114, 132 | recompté le 26.12. à 12:50 ; 67 en ligne ; les lots prêts sont dans le 67b, le 68 (ville) et le 69 (Wily) |
+| 🟡 | Aucun lot oublié | 11, 29, 114, 132 | recompté le 26.12. à 12:50 ; 67 en ligne ; les lots prêts sont dans le 67b, le 67c, le 68 (ville) et le 69 (Wily) |
 
 ## Passation
 | | Demande | Messages | État et ce qui manque |
