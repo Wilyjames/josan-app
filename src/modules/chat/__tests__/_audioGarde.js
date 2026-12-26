@@ -10,10 +10,32 @@ export function audioNurStoppFehler(patch) {
   return JSON.stringify(weg) === JSON.stringify(neu);
 }
 
+// 26.12 (LOTS-RESTES) : « Wily damit beauftragen » de ZWILLING-SMART-4 (465656c1b90, team:wily_aus_chat_1225), mot pour mot, une fois chacune ; toute autre ligne rougit, comme avant.
+const WILY_ZEILEN = Object.freeze([
+  "import { chatFrageStellen, kannWily } from \"../../wilyChat1225/post.js\"; import \"../../wilyChat1225/faden.css\";   // team:wily_aus_chat_1225",
+  "// 26.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : « Wily damit beauftragen », wie in den anderen Chats. Baustelle : das Team liest mit, also ohne Namen anderer ; Abteilung : ein Mitarbeiter, also « du ».",
+  "const einer = faden.abteilungId ? ((faden.team || [])[0] || {}).name || \"\" : \"\";",
+  "const wily = (m) => {",
+  "const l = konv.list, i = l.indexOf(m), kennung = neuerSendeSchluessel(faden.id, michId), name = (x) => (x.vonId && x.vonId === michId ? michName : x.vonName || \"\");",
+  "chatFrageStellen({",
+  "text: m.text, von: name(m), am: m.ts || null, chat: faden.baustelle || \"\", mitarbeiter: einer,",
+  "vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).filter((x) => x.text && !x.zurueckgezogen).map((x) => ({ text: x.text, von: name(x), am: x.ts || null })),",
+  "...(faden.abteilungId ? {} : { baustelle: faden.baustelle || \"\", an: { zahl: null } }),",
+  "warumNicht: darf ? null : \"Nur lesen. In diesen Chat schreibst du hier nicht.\",",
+  "senden: darf ? async (t) => {",
+  "const r = await chatRepository.dispoSenden(faden.id, { text: t, vonId: michId, vonName: michName || drole, baustelle: faden.baustelle, sendeSchluessel: kennung }, { drole, schreibRechte, nurLesen, empfaenger }), v = sendeGelungen(r);",
+  "if (!v.gesendet) return false; eigeneZeigen(faden.id, r, { text: t, vonId: michId, vonName: michName || drole, sendeSchluessel: kennung }); konv.refresh(); return true;",
+  "} : null,",
+  "});",
+  "};",
+  "",
+  "{!nurLesen && kannWily(m, mine) && <button type=\"button\" className=\"wch-knopf\" onClick={(e) => { e.stopPropagation(); wily(m); }} data-anker=\"team.wily-beauftragen\">{tt(\"Wily damit beauftragen\")}</button>}"
+]);
+function ohneWily(zeilen) { const rest = [...zeilen]; if (!WILY_ZEILEN.every((w) => rest.some((z) => z[0] === "+" && z.slice(1).trim() === w))) return zeilen; for (const w of WILY_ZEILEN) rest.splice(rest.findIndex((z) => z[0] === "+" && z.slice(1).trim() === w), 1); return rest; }
 // rev-chat (11.11) : la même règle pour DispoChatFaeden.jsx — seule passe la correction « le brouillon tapé
 // pendant l'envoi n'est plus effacé » (brouillonNachSenden, comme côté Mitarbeiter depuis le 13.09).
 export function dispoNurEntwurf(patch) {
-  const zeilen = (patch ? vorDiktat("src/modules/chat/components/DispoChatFaeden.jsx", String(patch)) : "").split("\n").filter((z) => /^[+-]/.test(z) && !/^(\+\+\+|---) /.test(z));
+  const zeilen = ohneWily((patch ? vorDiktat("src/modules/chat/components/DispoChatFaeden.jsx", String(patch)) : "").split("\n").filter((z) => /^[+-]/.test(z) && !/^(\+\+\+|---) /.test(z)));
   const weg = zeilen.filter((z) => z[0] === "-").map((z) => z.slice(1).trim()).sort();
   const neu = zeilen.filter((z) => z[0] === "+").map((z) => z.slice(1).trim()
     .replace("todayMitternacht, brouillonNachSenden,", "todayMitternacht,")
