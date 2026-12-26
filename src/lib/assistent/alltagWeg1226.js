@@ -4,7 +4,7 @@
 //  Nur Fragen, nie ein Auftrag, nie eine Meldung. Was hier nicht steht, geht den Weg von gestern. Rechte prüft der Katalog selbst. PUR.
 // ============================================================
 import { fragtMitten } from "./fragtMitten1226.js";
-import { istFrageForm, normal } from "./planFrage1225.js";
+import { istFrageForm, normal } from "./planFrage1225.js"; import { PRAESENZ_WEGE } from "./praesenzWeg1226.js";
 
 const HAUS = "(?:unterkunft|unterkünfte|wohnung|pension|hotel|ferienhaus|haus|häuser|zimmer|apartment)", AUTO = /(?:^|\s)(?:autos?|wagen|bus(?:se)?|kombis?|transporter|sprinter|fahrzeuge?|karren?|kleinwagen|kastenwagen)(?=\s)/u;
 const BISWANN = "(?:bis wann|wie lang\\p{L}*|bis zu welche[mrn]|wann (?:endet|läuft|ist .* (?:zu ende|aus|vorbei)))";
@@ -20,6 +20,7 @@ const NICHT = / (?:such\p{L}*|(?:muss|müssen|soll|sollen) (?:\p{L}+ )?wissen|an
 const KEINE_QK = /führerschein|fahrzeug|(?:^|\s)(?:autos?|bus|zoll|polizei|bahn)(?=\s)|\p{L}*fahrt|tüv|quittung|beleg|ausweis|zugang|alkohol|lohn|stunden|fehl\p{L}*|(?:^|\s)(?:nicht|kein\p{L}*|ohne|nie)(?=\s)/u;
 /** [Nummer oder (Satz, Welt) → Nummer, was alles im Satz stehen muss, was nicht darin stehen darf] ; das Besondere zuerst. */
 const WEGE = [
+  ...PRAESENZ_WEGE,   // K7 26.12 : was die Präsenz-Kontrolle zeigt, vor den Fragen, die nur ähnlich klingen
   // Was die App nicht führt : der wahre Satz dazu (FUEHRT_NICHT), nie eine Antwort zu etwas anderem
   ["koo-f7 #groessen", (s, o) => PERSON(s, o) && w("(?:schuh|jacken?|hosen?|kleider|konfektions|helm|handschuh)\\s?grö(?:ß|ss|s)en?").test(s), null],
   ["koo-f7 #probezeit", alles(w("probe ?zeit")), /eintragen|verlänger/u],

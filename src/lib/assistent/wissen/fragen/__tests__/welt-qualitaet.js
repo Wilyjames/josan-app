@@ -9,6 +9,7 @@ export const abweichungen = () => [
   nk("nk4", "Alter Fall", "Gleis Beispiel", { erfasstAm: "2026-06-01T08:00:00Z", abschluss: { am: "2026-07-01T08:00:00Z" } }),
 ];
 export const quellen = () => ({
+  praesenz: { ist: {}, anwesen: {}, durchfuehrung: {}, elkontrolle: {}, klaerungen: [], checkins: [] },
   unfaelle: [{ tag: "2026-12-15", offen: true }, { tag: "2026-11-03", offen: false }, { tag: "", offen: true }],
   qualitaetLehren: [{ id: "l1", bereich: "ln", text: "Leistungsnachweis am selben Tag abgeben", geltung: { kunde: "Muster AG" }, quelle: { art: "ln", ref: "x" }, ereignisse: [{ art: "gelernt", rang: 1, am: "2026-11-01T08:00:00Z", von: "Muster QM" }] }],
 });

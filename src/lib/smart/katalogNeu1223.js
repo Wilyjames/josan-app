@@ -142,6 +142,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("koo-f22", "koordination", "Wer hat den Tagesbericht noch nicht geschrieben?", "todosall"),   // Z1 25.12 : dieselbe Zahl wie das Leitwerk
   E("koo-f23", "koordination", "Welche Funktion ist nicht gedeckt?", "todosall"),
   E("koo-f24", "koordination", "Welche Abläufe laufen gerade?", "todosall"),
+  E("plan-f49", "planung", "Wie steht die Präsenz-Kontrolle?", "durchfuehrung"),   // K7 26.12
   E("plan-f48", "planung", "Wie viele Stunden darf ich jemanden höchstens planen?", "stamm"),
   // Fragen über das Ganze (24.12., « Fragen ohne Grenze ») : leser/ueberblick.js.
   E("plan-f28", "planung", "Ist diese Woche alles bereit?", "plan"),
