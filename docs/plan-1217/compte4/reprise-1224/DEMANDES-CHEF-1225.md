@@ -194,3 +194,13 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - LOHN, cause (production, nombres) : dans le plan, dit oui, rien ne le prouve : oct. 10 Schichten / 93,5 h ; nov. 11 / 116,5 h ; déc. 261 / 2 402,8 h. Oui perdu au changement de place : oct. 16, déc. 8. Bouton : JUMEAU-2 6228b29ac37, clé `lohn:konstat_monat_1226`, au prochain train.
 - **64 (S5)** : prendre S2 a12d9068d1b, JAMAIS e2c3b2b7ec4 (quatre faux montants) ; geld-schirm vert exigé.
 - **65** : JUMEAU-2 6228b29ac37, CSS-BUERO a9a4e7ccbce (commits un par un), MA-TELEFON 1799634db58, A5 cdc7d361ba4, LOTS-RESTES (avec MA-1 ef5ffe63983), SMART-3 (nuit 14b45c1ae74 + Absicherung), Z0 (poids 27d948a492a + aiguillage). 0df1bd74922 et a564414c0b3 : NE PAS POSER (la nuit ne démarre pas).
+
+## 26.12., 08:10 · COORD
+- Le Chef, ~07:30 : « Toutes les migrations doivent être faites. Toutes les clés allumées. » puis « sauf celles dont j'ai interdit. » ; « les questions non tranchées, tu dois trancher ».
+- Posées test + production : 20261226010200, 010300, 20261219506321, 20261223030100, 20261223631100, 20261224001300 ; 20261224016200 aussi en production (le serveur juge, il n'écrit jamais le plan).
+- Allumées test + production : lohn:konstat_monat_1226, team:wily_alles_1226, josan:wily_ohne_netz_1225, dateien:nacht_1226 ; en production : dateien:auslagern_1225, zwilling:ersatz_server_1224.
+- Pièces : 280 sorties de la base en production, 15 gardées, 0 écart. Vacuum full : la nuit (K7 prépare).
+- Encore éteintes, pas interdites, pas finies : zwilling:zeitfilm_1225 (JUMEAU-1), zwilling:stadt_stimme_1225 (FONCTIONS-2), planung:plan_ungeprueft_1226 (SMART-2, lot 74), planung:zusage_folgt_1226 (JUMEAU-2, prochain train).
+- Le Chef, 07:37 : une proposition doit se voir comme Vorschlag. Carte de Smart corrigée, 63d en production à 08:08 (8dad6a5baf9). CSS-BUERO et JUMEAU-3 font les autres.
+- Fiche créée sur son mot : 1 (la troisième personne de la KW 53).
+- Numéros : 20261226010700 SMART-4, 010900 MA-TELEFON, 010800 libre. Prochain libre : 20261226011000.

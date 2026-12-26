@@ -76,3 +76,20 @@ Téléphone neuf, temps entre la fin de la phrase et la réponse, milieu : 8,9 s
 Voix rapide, mesurée avec ab05a125fdb : 120 essais, 116 justes, 3 boutons, 1 faux.
 Bruit seul, personne ne parle : « Ich habe nichts gehört », aucune carte (8 sons).
 Reste : bruit aussi fort que la voix avec accent, surtout des boutons ; accent français dans le bruit, 3 sur 24 pas compris.
+
+## 24 phrases NEUVES des Mitarbeiter, accent fort (26.12., jamais vues pendant le réglage, rien réglé après)
+Écrites avant toute écoute, mêmes sept voix fabriquées, app du Mitarbeiter à 390, c1cbbc8670a, réponse du serveur rejouée.
+
+| voix | juste | bon bouton | à côté | faux | pas compris |
+|---|---|---|---|---|---|
+| français a | 9 | 1 | 1 | 3 | 10 |
+| français b | 5 | 1 | 4 | 6 | 8 |
+| turc | 13 | 1 | 1 | 6 | 3 |
+| polonais p | 16 | 1 | 2 | 4 | 1 |
+| polonais q | 14 | 1 | 3 | 6 | 0 |
+| arabe r | 7 | 0 | 2 | 2 | 13 |
+| arabe w | 3 | 0 | 3 | 4 | 14 |
+| **ensemble (168)** | **67** | **5** | **16** | **31** | **49** |
+
+Compté strictement : 4 essais ont en fait la bonne carte ou un bouton de même sens. Beaucoup de « faux » sont une carte « Nachricht an das Büro » avec le texte mal entendu ; rien ne part sans « Ja ».
+Sur les 24 phrases connues, mêmes voix : 147 justes, 21 boutons. La différence vient de la liste courte des phrases courantes : ce qui n'y est pas est mal entendu avec un accent fort.
