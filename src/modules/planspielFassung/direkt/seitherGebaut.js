@@ -10,6 +10,7 @@ export const SEITHER_GEBAUT = Object.freeze({
   'ww.33': 'zwilling:alle_sinne_1213',   // « Befunde → Bedingungen » : zwillingZustand/assistenten.js schreibt die Befunde in die gemeinsame Liste, stundenKette.js#BEDINGUNGEN liest sie (Fahrt, Unterkunft, Material, Kraftstoff) ; planAenderung.js nach jedem « Plan senden »
   'ww.1160': 'zwilling:loest_alles_1224',   // Signal « Abwesenheit ungeklärt » : öffnet Abwesenheiten (lib/entscheidungen.js, abwesenheit_offen) und hat seine Lösung (loesen/u-verwaltung.js)
   'ww.1241': 'zwilling:loest_alles_1224',   // Stunden, Abwesenheit → Lohn : die Regel lohn_ist_abweichung meldet geänderte Stunden dem Lohn, loesen/u-lohn.js klärt sie ; geschützt, nie von allein
+  'kette.audit_probe.4': 'audit:meldung_1226',   // « Audit-Probe · Schritt » 4 : projekte/components/AuditMeldung.jsx schreibt die Meldung in der Akte (Schlüssel aus : fehlt noch)
   'verteilung.geldschritte': 'netz:schritt_profil_1207',   // jede Trägerin sieht ihre eigenen Schritte (netz_schritt_ende_meine, 20261208034000) ; Lohn-Schritte nur, wer darf (netz_teile_lohn_darf, 20261207210500)
 })
 /** Kennung eines Inhalts (« haus:element:ap.ln ») → läuft dieses Teil inzwischen ? */
