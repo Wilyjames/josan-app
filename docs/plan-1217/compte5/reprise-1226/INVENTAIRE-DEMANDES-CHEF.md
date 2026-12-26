@@ -132,7 +132,9 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 | ✅ à relire | Écrans remis | A4 (`ECRANS-REVENIR-1225.md`) contre le 66 | |
 | ✅ à relire | Fonctions sans écran | MA-3 (`CODES-SANS-ECRAN-1225.md`) contre le 66 | |
 
-66b = deux fautes en ligne (accident, rappel TÜV) ; 67 = Wily et Lage ; 68 = la ville ; 69 = poste de pilotage.
+**66b EN PRODUCTION 26.12. 15:22** (726861db082, `index-DkbasdF8.js` servi par josan-cockpit.de, démarrage vu à 1440 et 390, 254 écrans) : accident « klemmt », rappel TÜV. **Migrations 20261226011100 et 011300 posées au TEST et en production à 15:23** (corps relus, 0 tâche en erreur sur 98) : « 5 Dokumente laufen ab » garde son nombre ; « Unbeantwortet » va à l'Einsatzleitung.
+
+67 = Wily et Lage ; 67b = accident « kleinen Unfall », Umsatz d'un client, ligne TÜV (S5 040599862e0) ; 68 = la ville ; 69 = poste de pilotage.
 
 ## Ses consignes permanentes (elles ne se terminent pas)
 | Consigne | Messages |
