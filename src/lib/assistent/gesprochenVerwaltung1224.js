@@ -21,6 +21,7 @@ const MONAT = "januar|februar|marz|april|mai|juni|juli|august|september|oktober|
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 /** La période dite, écrite comme les lecteurs la lisent. */
 export function zeitVon(t) {
+  { const m = /\b(?:in den |die )?((?:nachsten|kommenden|letzten|vergangenen) (?:\d{1,3}|zwei|drei|vier|funf|sechs|sieben|acht|zehn|vierzehn|dreissig) (?:tagen?|wochen|monaten?))\b/.exec(t); if (m) return `in den ${m[1].replace("nachsten", "nächsten").replace("funf", "fünf")}`; }   // A1 26.12 : « in den nächsten zwei Wochen » wurde diese Woche
   let m = /\b(?:im |in dem )?(ersten|zweiten|dritten|vierten|1|2|3|4) quartal\b/.exec(t); if (m) return `im ${m[1]} Quartal`;
   m = new RegExp(`\\b(${MONAT})(?: (20\\d\\d))?\\b`).exec(t); if (m) return `im ${SCHOEN[m[1]] || gross(m[1])}${m[2] ? ` ${m[2]}` : ""}`;
   if (/\bzwischen (?:den jahren|den feiertagen|weihnachten und (?:neujahr|silvester))\b/.test(t)) return "zwischen den Jahren";

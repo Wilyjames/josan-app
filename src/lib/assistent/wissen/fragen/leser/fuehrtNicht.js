@@ -15,6 +15,8 @@ const pfaendungSatz = (x) => (schalterAn("lohn:pfaendung_1224") !== true ? null 
 
 /** Schlüssel → [der Satz, was es stattdessen gibt]. */
 export const FUEHRT_NICHT = Object.freeze({
+  konkurrenz: ["Ob ein anderer Betrieb einen Auftrag bekommen hat, führt die App nicht.", "Projekte, Angebote und Nachträge von uns sage ich dir. Frag mich: „Welche Projekte laufen?“"],
+  schriftverkehr: ["Briefe von Ämtern und Kassen und ob sie beantwortet sind, führt die App nicht.", "Gescannte Leistungsnachweise und offene Aufgaben sage ich dir. Du kannst dir dazu eine Aufgabe anlegen."],
   pfaendung: ["Pfändungen einer Person führt die App nicht.", "In den Lohn-Einstellungen steht nur die Pfändungsfreigrenze."],
   eingangsrechnung: ["Rechnungen, die wir selbst bezahlen müssen, führt die App nicht.", "Sie stehen in Lexoffice. Hier siehst du nur die Rechnungen an unsere Kunden."],
   zahlungsziel: ["Ein eigenes Zahlungsziel je Kunde führt die App nicht.", "Bei jeder Rechnung steht, wann sie fällig ist. Frag mich: „Welche Rechnungen sind noch offen?“"],
@@ -201,6 +203,8 @@ export const FUEHRT_NICHT = Object.freeze({
   weitesterweg: ["Wer den weitesten Weg zur Baustelle hat, rechnet die App nicht aus.", "Wer wo eingeteilt ist und wer in welcher Unterkunft wohnt, sage ich dir."],
   kundenwunsch: ["Wie viele Leute ein Kunde später haben will, führt die App nicht als eigenes Feld.", "Welche Posten im Plan stehen und ob sie besetzt sind, sage ich dir."],
   kundenbesuch: ["Ob jemand vom Kunden auf der Baustelle war, führt die App nicht als eigenes Feld.", "Notizen, Abweichungen und den Ansprechpartner einer Baustelle sage ich dir."],
+  schulungskosten: ["Was alle Schulungen im Jahr zusammen kosten, rechne ich nicht aus.", "Gebuchte Kosten stehen in der Statistik bei den Kosten unter „Ausbildung“, je Monat."],
+  ohnenachweis: ["Eine feste Anweisung für diesen Fall steht nicht in der App.", "Ruf die Einsatzleitung an, bevor die Person arbeitet. Wem ein Nachweis fehlt, sage ich dir. Frag mich: „Welche Nachweise laufen demnächst ab?“"],
   zufriedenheit: ["Zufriedenheit und Stimmung misst die App nicht.", "Reklamationen und offene Anträge sage ich dir."],
 });
 /** S5 25.12 : der trainierte Leser schickt den gesagten Satz (« ⇢ma-f90 mit welcher Frist kann ich kündigen ») : dann sagt das Wort, worum es geht. */

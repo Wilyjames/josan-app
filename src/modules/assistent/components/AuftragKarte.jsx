@@ -9,7 +9,7 @@
 //  Après le oui, il montre le compte rendu étape par étape, mot pour mot ; et
 //  quand quelque chose se défait, l'aperçu du retour et son propre oui.
 // ============================================================
-import { tt as ttRoh } from "../../../i18n.js"; import { klareKarte, leichteKarte } from "../../../lib/assistent/leicht1224.js";
+import { useState } from "react"; import { tt as ttRoh } from "../../../i18n.js"; import { klareKarte, leichteKarte } from "../../../lib/assistent/leicht1224.js";
 import { VERLAUF } from "../handelnBueroHilfe.js"; import { fehltWort } from "../../../lib/assistent/auftragAusSatz.js";
 import { rueckgaengigPlan, SCHRITT_STAND, gefallenerSchritt } from "../../../lib/assistent/auftragLauf.js"; import { kontoHandelnAn } from "../handelnKonto.js";
 
@@ -74,7 +74,8 @@ const nurAngabe = (l) => (l || []).length > 0 && l.every((f) => ["person", "zeit
 
 export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stand = "offen", busy = false,
   onJa = null, onNein = null, onWahl = null, onZurueck = null, gegen = null, onGegen = null, leicht = false, klar = false }) {
-  const tt = leicht ? leichtTt : klar ? klarTt : ttRoh;
+  const tt = leicht ? leichtTt : klar ? klarTt : ttRoh, [gedrueckt, setGedrueckt] = useState(false);   // A1 26.12 : nach dem « Ja » sagt die Karte sofort, dass sie arbeitet ; « ausgeführt » erst, wenn geschrieben ist
+  const ja = () => { setGedrueckt(true); Promise.resolve(onJa()).then(() => setGedrueckt(false), () => setGedrueckt(false)); };
   if (!befehl) return null;
   const a = befehl.auftrag;
   const retour = lauf && lauf.ok !== undefined ? rueckgaengigPlan(lauf) : [];
@@ -113,13 +114,14 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
           {stand === "offen" && !(befehl.blockiert && (befehl.pruefungen || []).some((p) => p && p.fertig)) ? (
             <div className="ja-gesten">
               {typeof onJa === "function" && !befehl.blockiert
-                ? <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.befehl.ja" disabled={busy} onClick={onJa}>{tt("Ja, ausführen")}</button>
+                ? <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.befehl.ja" disabled={busy} onClick={ja}>{tt("Ja, ausführen")}</button>
                 : null}
               {typeof onNein === "function"
                 ? <button type="button" className="ja-btn" data-anker="assistent.befehl.nein" disabled={busy} onClick={onNein}>{tt("Nein")}</button>
                 : null}
             </div>
           ) : null}
+          {stand === "offen" && busy && gedrueckt ? <p className="ja-hinweis" role="status" data-anker="assistent.befehl.arbeitet">{tt("Wily führt es gerade aus …")}</p> : null}
           {stand === "nein" ? <p className="ja-stumm" data-anker="assistent.befehl.verworfen">{tt("Nicht ausgeführt: du hast Nein gesagt.")}</p> : null}
         </>
       )}
