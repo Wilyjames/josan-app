@@ -1,0 +1,1 @@
+process.env.BANK_TMP="/tmp/claude-0/s/379402078876/scratchpad/k7/bank";const {appBauen}=await import("/tmp/claude-0/s/379402078876/scratchpad/app/scripts/planspiel-abnahme-1222/bank.mjs");console.log(appBauen({neu:true}));
