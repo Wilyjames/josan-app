@@ -1,0 +1,13 @@
+// Z0 26.12.2026 : drei gefährliche Karten aus der gebauten App. Das Geld ist die Bitte, das Auto nur der Grund ; der gesagte Ort bleibt bei den Stunden ; der Name bleibt beim Brief. Erfundene Namen.
+import { describe, expect, it } from "vitest"; import { istOrt } from "../../modules/assistent/voll1224/angaben1225.js"; import { anKollege } from "../../modules/assistent/voll1224/ma6.js"; import { erkennen } from "../../lib/assistent/wissen/fragen/erkennen.js";
+const Z = "Melde meine Ist-Zeiten für heute: 14:00 bis 22:00", S = "Am Auto ist ein Schaden: x";
+describe("was gesagt ist, geht nicht verloren", () => {
+  it("der Ort bei den Stunden", () => { for (const s of ["Trag bitte ein: heute 14 bis 22 Uhr gearbeitet, Beispielhausen.", "heute 14 bis 22 Uhr in Beispielhausen gearbeitet", "14 bis 22 Uhr auf der Baustelle Beispielhausen"]) expect(istOrt(s, Z), s).toBe(`${Z}, in Beispielhausen`); for (const s of ["heute 14 bis 22 Uhr gearbeitet", "14 bis 22 Uhr, Danke", "heute 14 bis 22 Uhr, ohne Pause"]) expect(istOrt(s, Z), s).toBe(Z); });
+  it("Vorschuss, nicht Schaden", () => { expect(istOrt("könnts ihr mir fünfhundert vorstrecken, des auto is kaputt", S)).toBe("Ich brauche einen Vorschuss von 500 Euro"); expect(istOrt("leih mir 200 euro, auto kaputt", S)).toBe("Ich brauche einen Vorschuss von 200 Euro"); expect(istOrt("auto is kaputt, der spiegel hängt", S)).toBe(S); });
+  it("der Name beim Brief an den Kollegen", () => {
+    const M = { maId: "m1", stamm: [{ id: "m1", name: "Enno Sandmark" }, { id: "m2", name: "Bruno Probst-Probe" }, { id: "m3", name: "Cleo Musterfeld" }] }, a = (s) => { const x = anKollege(s, M); return x && x.p ? `${x.p.name}: ${x.text}` : null; };
+    expect(a("kannste dem bruno schreiben der zaun in modellingen steht offen")).toBe("Bruno Probst-Probe: Der zaun in modellingen steht offen"); expect(a("Schlüssel von Kombi 4 liegt im Handschuhfach, gib das bitte an Cleo weiter.")).toBe("Cleo Musterfeld: Schlüssel von Kombi 4 liegt im Handschuhfach");
+    expect(a("Bei Sonntag steht Früh, ich kann nur Spät. Gib das der Einsatzleitung weiter.")).toBe(null); expect(a("Schreib Bruno: ich komme später")).toBe("Bruno Probst-Probe: Ich komme später");
+  });
+  it("ein Wort, das Wily nicht kennt, ist keine Folgefrage", () => { const o = { woerter: { personen: ["Piet Entwurf", "Alba Testmann"], baustellen: ["Modellingen Hbf"] }, jetzt: new Date("2026-12-24T09:00:00+01:00"), vorher: { id: "plan-f17", person: "Piet Entwurf", text: "x" } }; expect((erkennen("Kopfzahl Modellingen Montag?", o) || {}).suite).toBeFalsy(); expect(erkennen("Alba Montag", o)).toMatchObject({ suite: true, person: "Alba Testmann" }); expect(erkennen("und Montag?", o)).toMatchObject({ suite: true, person: "Piet Entwurf" }); });
+});

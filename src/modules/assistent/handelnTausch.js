@@ -35,6 +35,8 @@ export async function tauschLesen(befehl, { welt = null, richter = richten } = {
   const r = tauschPlaetze({ weeks, args, stammdaten: data.stammdaten });
   if (!r.ok) return fertig([p("verweigert", r.refus.text)]);
   const week = weeks[r.wi]; const wohin = [[r.a.name, r.pb], [r.b.name, r.pa]].map(([n, x]) => [n, `${x.baustelle} (${txt(x.z.funktion) || "ohne Funktion"})`]);
+  const falsch = Object.entries(args.ziel || {}).map(([n, soll]) => [n, soll, ([[r.a.name, r.pb], [r.b.name, r.pa]].find(([x]) => x === n) || [])[1]]).find(([, soll, x]) => x && txt(x.baustelle).toLowerCase() !== soll.toLowerCase());
+  if (falsch) return fertig([p("verweigert", `${falsch[0]} soll nach ${falsch[1]}, beim Tausch wäre es ${txt(falsch[2].baustelle)}. Es wird nichts getauscht.`)], wohin);
   const [e, S, { zuBestaetigen }] = await Promise.all([
     richter({ week, weeks, args: { ...args, personen: [r.a.name, r.b.name] }, d: r.tag, ctxFuer: welt.ctxFuer, stammdaten: data.stammdaten }).catch(() => null), import("../planenSmart/planung/saetze.js"), import("../../lib/planung/wochenVorschlag.js")]);
   if (!e || !e.seiten) return fertig([p("verweigert", !e ? TAUSCH_NICHT_GELESEN : e.fehlt ? `${e.fehlt} ist an diesem Tag nicht eingeplant.` : `${e.mehrere} hat an diesem Tag mehrere Schichten. Bitte im Plan von Hand tauschen.`)], wohin);

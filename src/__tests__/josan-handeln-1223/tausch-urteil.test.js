@@ -51,3 +51,8 @@ it("les Schichten d'une personne : une Schicht storniert n'est pas à couvrir", 
   expect(schichten(o, "Max Muster", "2026-12-28", "2026-12-28")).toHaveLength(1); w[0].blocks[0].days[0].status = "Storniert";
   expect(schichten(o, "Max Muster", "2026-12-28", "2026-12-28")).toEqual([]); expect(schichten(o, null, "2026-12-28", "2026-12-28")).toHaveLength(2);
 });
+it("gesagt ist, wer wohin soll : passt der Tausch nicht dazu, wird nichts getauscht (Z0 26.12)", async () => {
+  const lies = (t) => tauschLesen(empfaengerBefehl(auftragAusSatz(t, { tueren: { planSchreiben: () => {} }, woerter: { personen: SD.mitarbeiter.map((m) => m.name), baustellen: ["Hanau", "Kandel"], kunden: [], funktionen: [] } }), t, { welt, jetzt }), { welt, richter: async () => ({ seiten: [seite("Erika Beispiel", true), seite("Max Muster", true)] }) });
+  expect(await lies("Tausche Max und Erika am 28.12.2026, max kandel, erika hanau")).toMatchObject({ blockiert: false });
+  const b = await lies("Tausche Max und Erika am 28.12.2026, max hanau, erika kandel"); expect(b.blockiert).toBe(true); expect(texte(b)).toBe("Max Muster soll nach Hanau, beim Tausch wäre es Kandel. Es wird nichts getauscht.");
+});
