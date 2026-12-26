@@ -24,7 +24,7 @@ tausch("const CODE='", "const BUEHNE=(()=>{try{return window.parent!==window&&wi
 i, j = prog.index('let PAKET=null;try{'), prog.index('let DATEN,REST,ZUSATZ;try{')
 prog = prog[:i] + prog[j:]
 tausch('holen(PAKET[i])', "(t=>t.trim()[0]==='{'?JSON.parse(wortS(t)):holen(t.trim()))(BUEHNE.block(window,i))", 'Daten lesen')
-tausch('try{[DATEN,REST,ZUSATZ]=await Promise', "try{await BUEHNE.daten(window);[DATEN,REST,ZUSATZ]=await Promise", 'auf die Daten warten')   # der erste Rahmen ist vor den Daten da
+tausch('try{[DATEN,REST,ZUSATZ]=await Promise', "const KERNW=(()=>{try{const w=new Worker(document.getElementById('kq').src);w.onerror=e=>{if(e&&e.preventDefault)e.preventDefault();w.tot=1};return w}catch(e){return null}})();/* der Rechner startet, während die Seite noch auf ihre Daten wartet */try{await BUEHNE.daten(window);[DATEN,REST,ZUSATZ]=await Promise", 'auf die Daten warten')   # der erste Rahmen ist vor den Daten da
 # Beim ersten Aufbau steht noch keine Stadt davor, die jemand bedient: Er gibt den Faden seltener frei und ist früher fertig (25.12.)
 tausch('performance.now()-ATEM<8?', 'performance.now()-ATEM<(BUEHNE.erste(window)?120:8)?', 'Atempause')
 # (2) Uhr, Tag, Woche aus der Lesung
