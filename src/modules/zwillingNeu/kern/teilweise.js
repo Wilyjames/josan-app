@@ -3,7 +3,7 @@
 // n'étaient ni le vrai nombre, ni un minimum. Il ne mesure plus et ne publie plus ; il lit le nombre complet qu'un autre a mesuré, sans « mindestens ». Personne n'a
 // mesuré : « nicht gelesen », jamais un 0 ni un chargement sans fin. Aucun droit n'est élargi : le serveur choisit les faits qu'il donne. PUR.
 import { ansichtenVon } from "../../../lib/roles.js";
-import { fuerAlle } from "./nachweisName.js"; import { LOHN_ABSCHLUSS_AB_TAG } from "../../../lib/vorschau/lohn.js"; import { berlinJetzt } from "./zeit.js"; import { regelFuer } from "../../zwillingZustand/werKann1224.js";
+import { fuerAlle } from "./nachweisName.js"; import { LOHN_ABSCHLUSS_AB_TAG } from "../../../lib/vorschau/abschlussTag.js"; import { berlinJetzt } from "./zeit.js"; import { regelFuer } from "../../zwillingZustand/werKann1224.js";
 
 /** Wie zwillingZustand/zustand.js#GESCHUETZT : solche Fakten gibt der Katalog nie weiter (der Test vergleicht). */
 export const SCHUTZ = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen", "lohn_pruefung", "krankmeldung"]);
