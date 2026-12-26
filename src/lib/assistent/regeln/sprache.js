@@ -198,6 +198,7 @@ export const REGELN = [
 ];
 export const ZEILEN = [
   // ── S1 26.12, sechste Reihe ──
+  ["koo-f1", ["was|wo", "sorgen|brennts?|brennt|druckt|klemmts?|hakts?"], "PERSON|ORT|KUNDE|bus|auto|wagen|haus", { nur: ["chefin", "master"], frage: true, vor: true, zuerst: true, satz: "⇢koo-f1 Was ist heute wichtig?" }],
   ["pers-f6", ["wer|was", "eingereicht|beantragt|gestellt|abgegeben", "heute|gestern|neu|neues|woche", "etwas|was|alles|neues|heute"], "PERSON|ORT|nachweis\\w*|leistungsnachweis\\w*|lns?|zettel|beleg\\w*|stunden|tank\\w*|krank\\w*|schein\\w*", { nur: ["chefin", "master", "einsatzleiter", "verwaltung"], frage: true, vor: true, zuerst: true, satz: "⇢pers-f6 Welche Anträge sind offen?" }],
   ["wi-f34", ["was|wie viel|wieviel", "eingenommen|eingespielt"], "PERSON|kunde|KUNDE|projekt|ORT", { nur: GELD, frage: true, vor: true, zuerst: true, statt: [/^.*$/u, (t) => `Wie viel Umsatz hatten wir ${/letzte[nr]?\s+woche/iu.test(t) ? "letzte Woche" : /woche/iu.test(t) ? "diese Woche" : /letzte[nr]?\s+monat/iu.test(t) ? "letzten Monat" : /jahr/iu.test(t) ? "dieses Jahr" : imMonat(t)}?`] }],
   ["plan-f2", ["wo|gibt es|ist irgendwo", "noch|irgendwo", "luft"], "PERSON|raum|konto|budget|reifen", { nur: PLAN, frage: true, vor: true, zuerst: true, statt: [/^.*$/u, (t) => `⇢plan-f2 Wer hat ${wann(t, "morgen")} noch keine Schicht?`] }],
