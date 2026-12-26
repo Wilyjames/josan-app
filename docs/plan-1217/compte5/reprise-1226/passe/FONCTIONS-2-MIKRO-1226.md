@@ -1,6 +1,6 @@
 # FONCTIONS-2 · la preuve du micro avec le VRAI serveur
 
-26.12.2026, 13:45 à 14:20. Base de TEST seulement, compte d'essai `.invalid`, voix fabriquées. **31 demandes** au vrai Cloudflare (limite 40). Rien en production.
+26.12.2026, 13:45 à 14:20. Base de TEST seulement, compte d'essai `.invalid`, voix fabriquées. **40 demandes** en tout au vrai Cloudflare (31, puis 9). Rien en production.
 Mesuré avec la fonction `wily-hoeren` posée au TEST le 25.12. Elle ne rend pas `guete` : la version « 2026-12-26.1 » n'y est pas encore.
 
 ## 1. Vingt phrases, vrai serveur
@@ -23,7 +23,7 @@ Fautes : « Werfelt heute? », « am Montauk », « I. Obgetan. », « Ich komme
 
 Notre propre code prend environ 0,25 s à Francfort ; le reste est Cloudflare.
 
-**Cause trouvée** : l'app n'attendait que 3 s. Au-delà, le texte du serveur était jeté, et après deux fois de suite le serveur n'était plus demandé pendant une minute. **Réparé** : 5,5 s si l'appareil n'est pas sûr de lui, 8,5 s s'il n'a pas encore son moteur. S'il est sûr, il répond tout de suite, comme avant.
+**Cause trouvée** : l'app n'attendait que 3 s. Au-delà, le texte du serveur était jeté, et après deux fois de suite le serveur n'était plus demandé pendant une minute. **Réparé** : 7 s (d'abord 5,5 s, voir partie 4) si l'appareil n'est pas sûr de lui, 8,5 s s'il n'a pas encore son moteur. S'il est sûr, il répond tout de suite, comme avant.
 
 ## 2. « Was ist heute wichtig? » pendant que la page de la ville se renouvelle
 - Fenêtre « Wily fragen » : la réponse n'est pas perdue. Avec le vrai serveur : texte juste en 2,8 s, réponse affichée.
@@ -37,9 +37,23 @@ Le 429 est **simulé dans le navigateur**, avec la réponse exacte de la fonctio
 - Avant : appareil prêt, il prenait le relais sans le dire. Moteur pas encore chargé : **la phrase était jetée**, avec « Bitte Netz und freien Speicher prüfen ».
 - Après : la phrase attend le moteur de l'appareil (30 s au plus), la réponse arrive, et l'écran dit « Wily hört gerade nur auf diesem Gerät zu. Sprich bitte langsam und deutlich. » Image : `FONCTIONS-2-kontingent-leer-1226.jpg`.
 
+## 4. La version « 2026-12-26.1 » (posée au TEST à 13:14 UTC), 9 demandes, mêmes sons
+| Phrase | avant | « .1 » | guete | temps |
+|---|---|---|---|---|
+| Wer fehlt heute? | Werfelt heute? | Werfeldtote? | −0,81 | 5,9 s |
+| Wer arbeitet am Montag? | … am Montauk? | **juste** | −0,46 | 2,3 s |
+| Ich habe getankt. (bruit) | I. Obgetan. | Ich habe getan. | −0,42 | 6,5 s |
+| Ich komme zu spät. (bruit) | … zu Schicht. | **juste** | −0,24 | 1,7 s |
+| Wo gebe ich den Tankbeleg ab? | Wegbeu ich … | Ich will den Tankbeleg ab. | −0,40 | 1,7 s |
+| Muss ich am Samstag arbeiten? | … Samstagarbeiten? | Ich muss ich haben, dass ich arbeiten. | −0,83 | 2,9 s |
+| Wie viele Überstunden habe ich? | Wie viele Stunden … | Wie viele Stunden … | −0,72 | 4,9 s |
+| Ich mache Feierabend. (bruit) | Mishmahifayirabin. | Ich mache Feierab. | −0,84 | 2,2 s |
+| bruit seul | — | texte vide | — | 1,0 s |
+
+Ces 8 phrases sont celles qui avaient raté : ce tableau ne dit pas si une phrase juste avant est devenue fausse. **Budget : 40 demandes, fini.**
+
 ## Ce qui n'est PAS prouvé
 - Une vraie voix, un vrai téléphone, un iPhone.
-- `guete` : à mesurer après la pose de la « .1 » au TEST (il reste 9 demandes).
 - L'accent fort reste faible : 4 phrases exactes sur 12 par le serveur seul. Avec quota vide et accent fort, l'appareil seul peut écrire un texte absurde (« Ich habe getankt » → « Die appelliert dein »).
 
 ## Outils
