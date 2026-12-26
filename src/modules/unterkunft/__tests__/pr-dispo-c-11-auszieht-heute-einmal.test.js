@@ -1,5 +1,5 @@
 // ============================================================
-//  PR-dispo-c-11 (mineur, r28, 11.11.2026) — double clic « zieht heute aus » :
+//  PR-dispo-c-11 (mineur, r28, 11.11.2026) — double clic « auszieht heute » :
 //  deux écritures, deux lignes « freigegeben » au Verlauf (sonde U8).
 //  « Speichern » (U5) avait déjà sa serrure (MOD-1111, `einmal`) : témoin.
 // ============================================================
@@ -35,7 +35,7 @@ describe("PR-dispo-c-11 — un Auszug, une fois", () => {
     await unterkunftRepository.freigeben(u.id, b.id, berlinTagPlus(heuteIso(), -1), AKTEUR);
     expect((await verlaufListe("unterkunft")).filter((e) => e.aktion === "freigegeben")).toHaveLength(2);
   });
-  it("l'écran : « zieht heute aus » et « Speichern » passent par la serrure `einmal`", () => {
+  it("l'écran : « auszieht heute » et « Speichern » passent par la serrure `einmal`", () => {
     const ECRAN = readFileSync(new URL("../components/UnterkunftHaeuser.jsx", import.meta.url), "utf8");
     expect(ECRAN).toMatch(/onClick=\{\(\) => einmal\(aendernLaeuftRef, "freigeben:" \+ b\.id, async \(\) => \{/);
     expect(ECRAN).toMatch(/const aenderungSpeichern = \(\) => einmal\(aendernLaeuftRef, "aendern",/);

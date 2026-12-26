@@ -91,7 +91,7 @@ export const KETTEN_KEY = "state:ketten";
 // par n'importe quelle porte de ce fichier, invalide désormais sa racine.
 // n°250 : la clé d'invalidation est écrite EN TOUTES LETTRES.
 aufSchreiben((key) => {
-  if (key !== "state:ketten") return;
+  if (key !== "state:ketten" && key !== "state:koordination") return;   // 26.12 : une étape finit par sa tâche ; sans cela la Lage montrait la chaîne encore bloquée
   try { queryClient.invalidateQueries({ queryKey: ["ketten"] }); } catch { /* hors React */ }
 });
 export const KETTEN_QK = ["ketten"];
@@ -144,7 +144,7 @@ export const AUFGABEN_KETTEN = Object.freeze({
     titel: AUDIT_PROBE_AUFGABE,
   }),
 });
-const aufgabenKette = (code) =>
+export const aufgabenKette = (code) =>
   Object.prototype.hasOwnProperty.call(AUFGABEN_KETTEN, txt(code)) ? AUFGABEN_KETTEN[txt(code)] : folgeAufgabenKette(txt(code));   // G2 (tagesbericht:ablauf) : null hors `funktion_folge` sous la clé — l'ancien `null` au bit près
 
 const txt = (v) => clean(v);
@@ -522,7 +522,7 @@ async function aufgabeFuer(kette, schritt, { person, besitzerRolle, titel, deadl
     refTabelle: "ketten", refId: kette.id,
     ...(deadline ? { deadline } : null),
   });
-  return { ok: !!(t && t.id), ergebnis: { tor: "todoRepository.todoSpeichern",
+  if (t && t.id) await ketteAufgabeMelden(kette, t); return { ok: !!(t && t.id), ergebnis: { tor: "todoRepository.todoSpeichern",
     aufgabe: (t && t.id) || id, besitzerRolle, von: person } };
 }
 
@@ -608,7 +608,7 @@ const _kettenRoh = {
   /** Lecture pure — hors file d'attente. Chaque dossier porte son état DÉRIVÉ
    *  et ses compteurs : aucun champ `stand` ne se saisit, donc aucun ne peut
    *  contredire ses propres étapes. */
-  async listeMitBedingungen() { return mitBedingungen(await this.liste(), (ketteId) => this.dossierStand({ ketteId })); }, async liste() {
+  async listeMitBedingungen() { return mitBedingungen(await this.liste(), (ketteId, vor = {}) => this.dossierStand({ ketteId, ...vor }), { todosLesen: aufgabenLesen, definitionVon }); }, async liste() {
     return nurListe(await sGet(KETTEN_KEY, null)).map((k) => ({ ...ohneMedizin(k), stand: ketteStand(k), zaehler: ketteZaehler(k) }));
   },
 
@@ -943,7 +943,7 @@ const _kettenRoh = {
         am,
       } : s)),
     };
-    await sSet(KETTEN_KEY, frisch.map((x) => (x.id === id ? neu : x))); eineHandMessen(kFrisch.kette, d.nr, id, rang, stand);   // Z1 fix 4 : l'historique du Regler (AUS : rien ne part ; jamais d'exception)
+    await sSet(KETTEN_KEY, frisch.map((x) => (x.id === id ? neu : x))); eineHandMessen(kFrisch.kette, d.nr, id, rang, stand); if (stand === "erledigt") await ketteJaRaeumen(kFrisch, d);   // Z1 fix 4 : l'historique du Regler (AUS : rien ne part ; jamais d'exception)
     await spure({
       aktion: r && r.ok ? "kette_schritt_erledigt" : "kette_schritt_fehlgeschlagen",
       akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref: id,
@@ -1020,7 +1020,7 @@ const _kettenRoh = {
       // Toutes les tâches que l étape a posées, telles que son résultat les
       // nomme ; un dossier d avant n en nomme aucune et n en avait qu une.
       const ids = aufgabenDesSchritts(k, code);
-      try { if (((st || {}).ergebnis || {}).entscheidung !== KUNDE_NICHT_NOETIG) for (const aid of ids) await todoRepository.todoLoeschen(aid, txt(grund)); }
+      try { if (((st || {}).ergebnis || {}).entscheidung !== KUNDE_NICHT_NOETIG) { const da = await aufgabenLesen(); for (const aid of ids) if (!da || da.some((t) => t && t.id === aid)) await todoRepository.todoLoeschen(aid, txt(grund)); } /* 26.12 : une tâche déjà effacée ailleurs bloquait la chaîne pour toujours */ }
       catch (e) { return { art: "fehlgeschlagen", fehler: { code: "aufgabe_nicht_zurueck", text: String((e && e.message) || e) } }; }
       r = { ok: true, ergebnis: { tor: "todoRepository.todoLoeschen", zurueck: true } };
     } else {
@@ -1121,8 +1121,8 @@ const _kettenRoh = {
    * ouvert — la neuvième forme du faux vert est un badge qui s'éteint parce
    * qu'un `useMemo` n'a pas vu passer sa donnée.
    */
-  async dossierStand({ ketteId: id } = {}) {
-    const k = findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
+  async dossierStand({ ketteId: id, kette: vor = null, todos: schonGelesen = undefined } = {}) {
+    const k = vor || findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
     if (!k) return schrittRefus("kette_unbekannt");
     const def = definitionVon(k.kette, k.kontext);
     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
@@ -1155,9 +1155,9 @@ const _kettenRoh = {
     // ② ET ③ LES DEUX TÂCHES — « geprueft » est le mot du cycle de suivi de la
     // maison : le porteur dit `erledigt`, le poseur clôt par `geprueft`.
     try {
-      const { todoRepository } = await import("../../modules/todo/repository.js");
-      const u = await todoRepository.uebersicht();
-      const todos = (u && Array.isArray(u.todos)) ? u.todos : null;
+      // 26.12 : une lecture tombée rend une liste vide (`leseFehler`) : ce n'est pas « Aufgabe nicht erledigt », c'est « nicht gelesen ».
+      //  La liste des chaînes apporte les tâches déjà lues, une fois pour toutes.
+      const todos = schonGelesen !== undefined ? schonGelesen : await aufgabenLesen();
       if (todos) {
         // Une étape qui a posé plusieurs tâches n est examinée que quand TOUTES
         // le sont : la place en voiture ne se ferme pas avec le lit.
@@ -1311,3 +1311,6 @@ async function ersatzSiehtSchicht(ktx, woche) {
 
 // Z1 · fix 4 (13.12.2026) — « une seule main » (zwilling:alle_sinne_1213) : import EN FIN de fichier (hissé).
 import { mitBedingungen } from "./bedingungenLesen1224.js"; import { eineHandLesen, eineHandMessen } from "./eineHand.js"; const KUNDE_NICHT_NOETIG = "nicht_noetig";   // A1 24.12 : la personne a répondu « Nein » ; aucune tâche posée, la question est tranchée
+// SMART · KETTE 26.12 (clé smart:kette_klar_1226) : la cloche de qui reçoit une étape ; et la lecture des tâches, `null` quand elle est tombée.
+import { ketteAufgabeMelden, ketteJaRaeumen } from "./ketteGlocken1226.js";
+async function aufgabenLesen() { const { todoRepository } = await import("../../modules/todo/repository.js"), u = await todoRepository.uebersicht(); return u && Array.isArray(u.todos) && !u.leseFehler ? u.todos : null; }
