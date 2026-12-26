@@ -58,6 +58,7 @@
 .lgn-dims [data-gelesen=nein] summary span{color:var(--zn-leise);font-size:var(--fs-md);font-weight:500}
 .lgn-dims details[open]{display:flex;flex-direction:column;gap:.5rem;padding:0 .75rem .75rem}
 .lgn-dims details[open]>summary{margin:0 -.75rem}
+.lgn-dims details>.lgn-reihen{margin:.5rem 0 .75rem}
 .lgn-auftrag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem;padding:.625rem .75rem}
 .lgn-auftrag b{flex:1 1 12rem}.lgn-auftrag small{flex-basis:100%}
 .lgn-alles:empty{display:none}

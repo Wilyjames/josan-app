@@ -109,7 +109,7 @@ const weiterMit = (a, onAssistent) => (onAssistent && a.stand === "offen" && typ
 function AuftragReihe({ a, onAssistent }) {
   const tun = weiterMit(a, onAssistent), [wort, ton] = AUFTRAG[a.stand] || [a.stand, "ruhig"];
   return tun
-    ? <li data-auftrag={a.id}><button type="button" className="lgn-reihe" data-ton={ton} onClick={tun}><span><b>{a.titel}</b><small>{tt(wort)}</small></span><i aria-hidden="true">›</i></button></li>
+    ? <li data-auftrag={a.id}><button type="button" className="lgn-reihe" data-ton={ton} onClick={tun}><span><b>{a.titel}</b><small>{a.frage}</small><small>{tt(wort)}</small></span><i aria-hidden="true">›</i></button></li>
     : <li className="lgn-auftrag" data-auftrag={a.id}><b>{a.titel}</b><span className="zn-stand" data-ton={ton}>{tt(wort)}</span>{a.grund ? <small>{a.grund}</small> : null}</li>;
 }
 
