@@ -49,8 +49,10 @@ const LEITL = (() => {
   }
   const TON = { rot: C.rot, gelb: C.gelb, gut: C.mint, frage: C.gelb }; let ALTW = '';
   const satzT = () => { const q = satz(), zu = q.n || leitet() ? 'gefahr' : 'lsAlle'; return `<button class="wert ls-s${S.ueb ? '' : ' imfall'}" data-do="${zu}" data-ton="${q.ton}" title="Antippen zeigt, welche es sind"><b><i class="pkt" style="color:${TON[q.ton]}"></i>${q.kopf}</b><span>${q.folge.replace(/(, in \d[^,]*)$/, '<i class="ls-lang">$1</i><i class="ls-kurz">.</i>')}</span></button>`; };
+  /* Am Schreibtisch bleiben die drei Zahlen der Tafel zu sehen, eine leise Zeile unter dem Satz (Entscheidung COORD, 26.12., 14:03) ; am Telefon stehen sie über „Alle“. Dieselbe Liste wie der Satz: UEBER.lage() */
+  const dreiT = () => { const A = ['mi', 'sa'].includes(S.profil) ? null : UEBER.lage(); return A && A.n ? `<div class="ls-drei">${[['ok', A.ok.length, 'sicher'], ['gelb', A.gelb.length, 'ohne Zusage'], ['rot', A.rot.length, 'in Gefahr']].map(([k, n, w]) => `<button data-do="uebL:${k}" data-z="${k}"><b>${n.toLocaleString('de-DE')}</b> ${w}</button>`).join('')}</div>` : ''; };
   const hier = () => an && S.modus === 0 && !S.live && !S.bezug && !baldAn() && S.profil !== 'lo';
-  { const w0 = werte; werte = () => { const r = w0(); if (!hier()) return r; ALTW = $('werte').innerHTML; $('werte').innerHTML = geh(satzT()); zahlenPassen(); return r; }; }
+  { const w0 = werte; werte = () => { const r = w0(); if (!hier()) return r; ALTW = $('werte').innerHTML; $('werte').innerHTML = geh(satzT() + dreiT()); zahlenPassen(); { const z = document.querySelector('#werte .ls-drei'); if (z) z.hidden = false; } return r; }; }
   /* ---------- B · Jetzt entscheiden ---------- */
   const zl = (n, h, k = '') => `<div${k ? ` class="${k}"` : ''}><dt>${n}</dt><dd>${h}</dd></div>`, wirk = x => KERN.wirkungWort({ offen: x.offen, rettet: x.rettet, rechnet: x.rechnet, sonst: folgeT(x.f) }), wirkT = (w, k) => `<span class="ls-w" data-st="${w.stand}">${w.wort}</span>${(k ? w.dazu.slice(0, k) : w.dazu).map(t => `<small>${t}</small>`).join('')}`;
   /* Der Knopf der App, wenn sie einen hat (loesen.js: er schreibt wirklich und lässt sich zurücknehmen) ; sonst der Weg der Seite, mit den Wörtern, die es schon gibt */
