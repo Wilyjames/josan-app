@@ -79,7 +79,7 @@ const F = (kopf, { mehr = [], frage = "", chips = [], grenze = "", gesten = [] }
   saetze: [{ text: kopf, kopf: true }, ...mehr.filter(Boolean).map((t) => ({ text: t })), ...(grenze ? [{ text: grenze, grenze: true }] : []), ...(frage ? [{ text: frage }] : [])], gesten, ...(chips.length ? { vorschlaege: chips } : {}) });
 
 /** Les cases dites, et les mots qui restent : aucun mot de trop, la phrase n'est QUE des cases (« am Dienstag », « Max Muster », « bei Gleis Beispiel »). */
-function cases(t, { woerter, jetzt }) {
+export function cases(t, { woerter, jetzt }) {
   const z = ZEIT.exec(t), ohne = z ? `${t.slice(0, z.index)} ${t.slice(z.index + z[0].length)}` : t;
   const namen = teile(ohne).filter((w) => L(woerter.personen).some((p) => teile(p).includes(w)));   // « Ben » : un nom d'ici, même si le mot existe dans une autre langue
   const f = erkennen(`⇢x-f1 ${ohne}`, { woerter, jetzt, namen }) || {}, da = new Set(L(f.verstanden).filter((v) => v.feld !== "zeit").flatMap((v) => teile(v.text)));
@@ -101,7 +101,7 @@ const anhaengen = (satz, stueck) => (stueck ? `${txt(satz).replace(/[?.!\s]+$/u,
 
 const WOCHENTAG = [["montag"], ["dienstag"], ["mittwoch"], ["donnerstag"], ["freitag"], ["samstag", "sonnabend"], ["sonntag"]], TAG_NACKT = new RegExp(`^(?:am\\s+)?(${TAGE})$`, "iu");
 /** « Wer arbeitet am 04.01. …? », « und am Dienstag? » : le mardi de CETTE semaine-là, pas celui qui vient. Un jour passé ne répond pas à une question sur l'avenir, ni l'inverse. */
-function tagDerWoche(zeit, alt, satz, heute, jetzt) {
+export function tagDerWoche(zeit, alt, satz, heute, jetzt) {
   const m = TAG_NACKT.exec(txt(zeit)), i = m ? WOCHENTAG.findIndex((l) => l.includes(m[1].toLowerCase().replace(/s$/, ""))) : -1;
   if (i < 0 || !alt || !["tag", "woche", "spanne"].includes(alt.genannt) || !alt.woche) return null;
   let iso = berlinTagPlus(alt.woche.montag, i); const vorbei = VORBEI.test(flach(satz)), bezug = alt.tag || alt.woche.sonntag;
@@ -110,7 +110,7 @@ function tagDerWoche(zeit, alt, satz, heute, jetzt) {
 }
 
 /** La question d'avant, ses cases remplacées : pour les réponses qui ne viennent pas du catalogue (le jumeau, la route, le Faktenraum). */
-function eingesetzt(satz, c, o) {
+export function eingesetzt(satz, c, o) {
   const alt = cases(satz, o); let s = txt(satz);
   if (c.zeit) { const z = ZEIT.exec(s); s = z ? s.slice(0, z.index) + mitVor(c.zeit) + s.slice(z.index + z[0].length) : anhaengen(s, mitVor(c.zeit)); }
   if (c.ort) { const w = alt.wort("ort"); s = w ? mitName(s, w, c.ort) : anhaengen(s, `bei ${c.ort}`); }
