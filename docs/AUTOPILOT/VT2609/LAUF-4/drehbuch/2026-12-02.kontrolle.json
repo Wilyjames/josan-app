@@ -665,7 +665,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:nichtkonformitaeten",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:598"
+      "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:611"
      },
      {
       "was": "état final",
@@ -704,7 +704,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:nichtkonformitaeten",
-      "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:598"
+      "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:611"
      },
      "endzustand": "une seule non-conformité ouverte pour ce fait ; le rejeu du second onglet après la collision (seriellesRepository) retrouve le jumeau déjà inscrit par le premier et refuse"
     }
@@ -991,7 +991,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:nichtkonformitaeten",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:598"
+      "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:611"
      },
      {
       "was": "état final",
@@ -1028,7 +1028,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:nichtkonformitaeten",
-      "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:598"
+      "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:611"
      },
      "endzustand": "le second onglet, rejoué sur l'état frais, REMPLACE le texte du premier sans refus, sofortmassnahme ne garde que la dernière écriture"
     }
