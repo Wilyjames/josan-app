@@ -4,9 +4,9 @@ import { txt, klein, nein, darf, sdVon, NICHT_GELESEN } from "../handelnBueroHil
 import { euro } from "../../../lib/format.js"; import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 
 const KATALOG = "state:kundenkataloge", BSP = "Zum Beispiel: Trag beim Kunden Muster Bau für 100 SI den Preis 38,50 € je Stunde ein";
-const WORT = "(?:stundens[aä]tz|verrechnungss[aä]tz|stundenpreis|verkaufspreis|preis|satz)", STUNDE = "(?:je|pro|die|in der)\\s+(?:stunde|std)", TUN = "(?:trag|setz|erfass|änder|erhöh|senk|stell|mach|leg|nimm)";
+const WORT = "(?:stundens[aä]tz|verrechnungss[aä]tz|stundenpreis|verkaufspreis|(?:^|[^\\p{L}])(?:preis|satz))", STUNDE = "(?:je|pro|die|in der)\\s+(?:stunde|std)", TUN = "(?:trag|setz|erfass|änder|erhöh|senk|stell|mach|leg|nimm)";
 /** Die Form der Karte ; frei Gesagtes bringt `preisSatz` in diese Form. */
-export const PREIS_FORM = new RegExp(`^(?:bitte\\s+)?${TUN}\\p{L}*\\s+(?:beim?|für(?:\\s+den)?)\\s+kunden?\\s.*(?:preis|satz)(?!\\p{L}).*\\d`, "iu");
+export const PREIS_FORM = new RegExp(`^(?:bitte\\s+)?${TUN}\\p{L}*\\s+(?:beim?|für(?:\\s+den)?)\\s+kunden?\\s.*(?:preis|(?:stunden|verrechnungs|[^\\p{L}])satz)(?!\\p{L}).*\\d`, "iu");
 const namen = (w, kat, pj) => [...new Map([...((sdVon(w) || {}).kunden || []), ...((sdVon(w) || {}).kundenStammdaten || []).map((k) => k && k.name), ...Object.keys(kat || {}), ...(pj || []).map((p) => p && p.kunde)].map(txt).filter(Boolean).map((n) => [klein(n), n])).values()].sort((a, b) => b.length - a.length);
 const kundeIm = (s, l) => { const t = ` ${klein(s).replace(/kunden(?=\s)/gu, "kunde").replace(/[^\p{L}\d]+/gu, " ")} `; return l.find((n) => t.includes(` ${klein(n).replace(/[^\p{L}\d]+/gu, " ").trim()} `)) || ""; };
 /** « 100 », « 100 SI », « SI », « Posten », « Sicherungsaufsicht » → die Funktion des Katalogs. */
@@ -24,7 +24,7 @@ const FRAGT_AN = /(?:^|\s)(?:will|wollen|möchte|möchten|hätte|braucht|brauche
 const FREI = new RegExp(`${WORT}(?!\\p{L})|${STUNDE}`, "iu");
 /** Ein frei gesagter Satz mit Kunde und Preis → der Satz der Karte ; sonst null. `kunde` : der erkannte Name. Lohn, Fragen, Rechnungen und Material sind es nicht. */
 export function preisSatz(q, kunde) {
-  const s = txt(q); if (!kunde || !FREI.test(s) || /^(?:wie|was|wat|welche|zeig|wer|wo|gibt|hat|ist|sind)(?!\p{L})|\?\s*$/iu.test(s) || /mitarbeiter|lohn|gehalt|szenario|wäre|rechnung|nachtrag|material|artikel|miete|budget/iu.test(s) || FRAGT_AN.test(s)) return null;
+  const s = txt(q); if (!kunde || !FREI.test(s) || /^(?:wie|was|wat|welche|zeig|wer|wo|gibt|hat|ist|sind)(?!\p{L})|\?\s*$/iu.test(s) || /mitarbeiter|lohn|gehalt|szenario|wäre|rechnung|nachtrag|material|artikel|miete|budget|umsatz|einsatz|top\s/iu.test(s) || FRAGT_AN.test(s)) return null;
   const ohne = s.replace(new RegExp(kunde.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/^Kunde\s+/iu, "Kunden?\\s+"), "iu"), " "), f = funktionDer(ohne), p = preisIm(ohne, f && f.code), ab = (/(?:^|\s)(ab\s+(?:dem\s+)?(?:\d{1,2}\.\s?\d{1,2}\.(?:\s?\d{2,4})?|\p{L}+(?:\s+(?:monat|jahr|woche|20\d{2}))?))/iu.exec(ohne) || [])[1] || "";
   return `Trag beim Kunden ${kunde.replace(/^Kunde\s+/iu, "")}${f ? ` für ${f.code} ${f.kuerzel}` : ""} den Preis ${p == null || Number.isNaN(p) ? "?" : String(Math.round(p * 100) / 100).replace(".", ",")} € je Stunde ein${ab ? ` ${ab}` : ""}`;
 }
