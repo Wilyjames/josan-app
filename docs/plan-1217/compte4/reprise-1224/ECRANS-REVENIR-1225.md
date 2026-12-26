@@ -428,4 +428,12 @@ Méthode : trois apps construites (17.12. de7348af1b2, 22.12. au soir c38833ce6b
 - « Matrix füllen » (Wochenplan) et « Noch aktuell » (Unterkunft) chez Fahrgemeinschaft : ce profil n'a pas le droit d'écrire là, le geste était refusé. Aucun droit n'a changé (75d1e1b860a pour le premier).
 - « Krank (bestätigt) » dans Abwesenheiten chez Fahrgemeinschaft : une seule liste « Abwesend (Grund für dein Profil nicht sichtbar) ».
 
+**Profils Mitarbeiter, Teamleiter, Einsatzleitung, QM, Material, LNB : 22.12. contre le train 67 (5066799f4a2, avec le lot Wily 4178fd75968)** : 1 329 écrans du 22.12. et 1 711 de la nouvelle version ouverts, 0 faute. Rien de perdu. Ce qui ne se voit plus, et pourquoi :
+- Teamleiter, Lohn (Freigabe, PDF, DATEV, Hochladen, Büro-Erfassung, Klärung) : l'app ne montre plus des boutons que le serveur refuse à ce profil (`lohn.write` : Administrator, Geschäftsführung, Lohn). Les montants « ohne Satz 0,00 € » disent « nur Lohnbüro ». Aucun droit changé (`paieGesperrt`, rechteSpeicher.js, 23.12.).
+- QM, « Ziel anlegen » : même raison, l'enregistrement était déjà refusé (e7885ad131e).
+- QM et Einsatzleitung, « Dossier schließen » : le bouton gris laisse la place à la demande à qui a le droit (SchliessenLassen.jsx).
+- Material, « Ausgabe · Rückgabe » : était un bouton à part, c'est un onglet, avec le nombre.
+- Mitarbeiter : dix mots plus clairs, demandés le 25.12. (n° 90) ; liste dans NOMS-BOUTONS-A4-1226.md.
+- Stammdaten au téléphone : sections repliées, noté comme ordre du Chef du 24.12. ; « Alle öffnen » ouvre tout.
+
 **Limites** : l'outil compte comme visible ce qu'on atteint en glissant de côté. Les autres profils n'ont pas été rejoués aujourd'hui.

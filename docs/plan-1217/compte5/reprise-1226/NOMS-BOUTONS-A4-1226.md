@@ -16,6 +16,10 @@ Le 25.12. le Chef a dit « Tout doit être remis comme c'était avant » : les n
 | LN-Versand | Standard (Supabase) | Standardversand | 67484970c31 | la même |
 | Suche, app des Mitarbeiter | Frag Josan, Josan fragen, Josan öffnen | Frag Wily, Wily fragen, Wily öffnen | c9571579777 | « c'est Wily » (39, 171) |
 | Koordination, Zwilling | Zu „Digitaler Zwilling“, Planspiel | Zum Leitwerk, Leitwerk | cdc3c068865, 7920a623274 | 23.12., « Leitwerk » |
+| App du Mitarbeiter | Zum Plan · Alles ansehen · Welche Wochen? | Wochenplan öffnen · Vollständigen Stand ansehen · Berechnung nach Wochen | b7d8f420c88 (clé ma:klare_worte_1225) | 25.12., 00:33, n° 90 : « donne un vocabulaire plus professionel et en mm temps explicatif » |
+| App du Mitarbeiter | Wecker laden (.ics) · Push aufs Handy | Weckzeiten in den Kalender laden · Mitteilungen einschalten | la même | la même |
+| App du Mitarbeiter, Tank | Neue Anfrage · Ohne Anfrage getankt? | Tankgeld anfragen · Tanken ohne Anfrage melden | la même | la même |
+| App du Mitarbeiter | Etwas passt nicht? · Änderung melden · Rückgabe / Protokoll | Problem mit dieser Schicht · Änderung meiner Daten melden · Protokoll öffnen | la même | la même |
 
 ## L'ancien nom existe toujours ; un autre mot se montre seulement quand le geste est différent
 | Où | Nom | Autre mot, et quand |
@@ -35,3 +39,5 @@ Le 25.12. le Chef a dit « Tout doit être remis comme c'était avant » : les n
 - Les phrases « Zuerst : … » et les lignes de Wily ont d'autres mots, elles ouvrent les mêmes endroits.
 
 Limites : un nom fabriqué au moment de l'affichage dans un état que l'essai n'a pas atteint peut manquer. Les autres profils n'ont pas été ouverts.
+
+Ajout du 26.12., 17:00 : les mots de l'app du Mitarbeiter sont gardés parce que la fiche de la clé cite l'ordre du Chef du 25.12. L'ordre « Tout doit être remis comme c'était avant » est du même jour, plus tard. Si COORD le lit aussi pour ces mots : éteindre `ma:klare_worte_1225` les remet tous, sans nouveau code.
