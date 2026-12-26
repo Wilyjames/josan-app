@@ -245,3 +245,17 @@ Elles me sont toutes arrivées par COORD ou par les documents du bus. Les mots e
 **Ce qui fait perdre du temps** : la suite entière ; deux grosses séries à la fois ; construire l'app avant que les petits essais soient verts ; réparer sur une vieille base ; deviner la cause d'un 400 au lieu de lire la demande envoyée ; chercher un sha dans toutes les branches (`git branch -r --contains` prend plusieurs secondes par sha ; `git merge-base --is-ancestor <sha> <branche>` est immédiat).
 
 **Ma recommandation** : contrôler d'abord la Kette, elle est écrite et proche de la fin ; puis bâtir la Zeitleiste sur les échéances et Schichten que la ville lit déjà, sans nouvelle source. L'ordre de priorité du Chef reste toutefois : poste de pilotage d'abord. Si une seule personne travaille, commencer par la Zeitleiste et laisser tourner la série de la Kette à côté.
+
+## 16. État au 26.12., 15:05 (nouvelle fenêtre JUMEAU-2, compte 5)
+
+| Lot | Sha | État |
+|---|---|---|
+| Kette | app `cb11da7454f` (`c4/jumeau2-suite-1224`) | contrôlée, donnée à COORD et CSS-BUERO |
+| Kette, section « andere Profile » ouverte de base, Abläufe à côté de « laufen » | app `2ed23de1f3f` (même branche) | poussée, **pas encore essayée** : essais, images avant et après, puis sha à CSS-BUERO et COORD. Clé `smart:kette_klar_1226` éteinte jusque-là |
+| Kette, suite : la réponse de l'Ersatz arrive chez qui a ouvert la chaîne ; Wily dit la même chose que la carte | app `47ae0f1a7be` (`c4/jumeau2-kette-wily-1226`, contient 2ed23de1f3f) | poussée, essais proches verts, série large et `register-vor-zug` à faire |
+| Zeitleiste (Leitstand F) | page `81dd2253f64`, app `f33d596fa43` | contrôlée ; JUMEAU-1 la réunit ; pas jouée avec la partie D |
+| Série de page à 390 pour le train ville + Leitstand | page `5f1e78e33e9`, app `a14ee7423b7` | 124/124 vertes, liste : `passe/JUMEAU-2-REIHE-390-5f1e78e33e9.txt` |
+
+**Reste** : les trois premières lignes, puis la partie 5, points 4 à la fin.
+
+**Pièges appris** : une seule chose lourde à la fois (16 Go) ; `c2-garde-hotes` et `lage-schnell2-1220` dépassent leur délai quand la machine est chargée, seuls ils passent (le premier vérifié) ; `ref` d'une cloche ne passe pas le serveur, `ziel` oui ; un Mitarbeiter ne lit pas `state:ketten` ; Wily lisait les chaînes sans leurs conditions (`liste` au lieu de `listeMitBedingungen`).
