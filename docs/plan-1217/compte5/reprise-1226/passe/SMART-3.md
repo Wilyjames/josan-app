@@ -234,4 +234,4 @@ Texte entier des 48 messages de COORD : [`SMART-3-INSTRUCTIONS.md`](SMART-3-INST
 - Piège : une construction tuée faute de mémoire laisse l'ancienne app dans le dossier du banc, et on mesure du vieux. Lire le code de sortie avant de croire une image.
 
 ## État du 26.12.2026, vers 19:20
-- Sha à poser : app `3d5d0d6d9fa17b8c27de237433ca51e2da340212`, page `b824e5fd8c34ed4ae2f2345414c6f991600549f2`. Preuves : `../VIER-APPS-TABELLE-1226.md` §7. Morceaux 14 à 17 de la série en cours.
+- Sha à poser : app `9ffa54b2eea9b24e671103a555b9e471fc65907b`, page `6578dbc9007659252e7d2e20fd61df72356a7111`. Preuves : `../VIER-APPS-TABELLE-1226.md` §7 et §8. Morceaux 13, 16 et 17 de la série en cours.
