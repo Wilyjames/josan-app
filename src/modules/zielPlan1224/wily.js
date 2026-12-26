@@ -75,21 +75,30 @@ const heuteVon = (jetzt) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe
 const WARTEN_MS = 20000, TEILE = [["antraege", "Abwesenheiten"], ["qualis", "Qualifikationen"]], fehltIm = (s) => TEILE.filter(([k]) => !(s && Array.isArray(s[k]))).map(([, n]) => n);
 const ganz = (s) => (s && Array.isArray(s.weeks) && s.weeks.length && !fehltIm(s).length ? s : null), KNAPP = (l) => `Ich rechne noch keinen Plan: ${l.join(" und ")} sind noch nicht gelesen. Versuch es gleich noch einmal.`;
 /** Le plan que l'app tient : l'état entier (15 sources). S5 26.12 : pas encore entier (l'app vient de s'ouvrir sur Wily), il est lu maintenant, par le même chemin que « Der beste Plan », et
- *  attendu (20 s au plus). Jamais un plan sur des données à moitié : sans les Anträge, une personne en congé était proposée. Toujours pas là → { knapp: ce qui manque }, Wily le dit. */
-export async function standVon(o, mit, { dazu = null, frist = WARTEN_MS } = {}) {
+ *  attendu (20 s au plus). Jamais un plan sur des données à moitié : sans les Anträge, une personne en congé était proposée. Toujours pas là → { knapp: ce qui manque }, Wily le dit.
+ *  Lu, mais rien reçu : le serveur dit si ce profil a le droit de lire (la réponse vide est la même). Pas le droit → il garde ses plans, `zu` nomme ce qu'il ne voit pas ; le droit, et rien au serveur → liste vide. */
+async function rechtFragen(s, darf) {
+  if (!s || !Array.isArray(s.weeks) || !s.weeks.length) return null;
+  const frage = darf || (async (k) => { const [{ darfLesen }, { serverLeer }] = await Promise.all([import("../../lib/leseAbgelehnt.js"), import("../../lib/leereAntwort.js")]); const ja = await darfLesen(k); return ja === true && !serverLeer(k) ? null : ja; });
+  const offen = TEILE.filter(([k]) => !Array.isArray(s[k])), antwort = await Promise.all(offen.map(([k]) => Promise.resolve().then(() => frage(`state:${k}`)).catch(() => null)));
+  if (antwort.some((x) => typeof x !== "boolean")) return null;
+  const zu = offen.filter((_, i) => !antwort[i]).map(([, n]) => n);
+  return { ...s, ...Object.fromEntries(offen.filter((_, i) => antwort[i]).map(([k]) => [k, []])), ...(zu.length ? { zu } : {}) };
+}
+export async function standVon(o, mit, { dazu = null, frist = WARTEN_MS, darf = null } = {}) {
   if (mit && mit.stand) return mit.stand;
-  let s = null;
+  let s = null, geklaert = null;
   try {
     const { appStand, appStandAbonnieren } = await import("../v2/anschluss/appStand.js"); s = appStand();
     if (!ganz(s)) {
       const lesen = dazu || (async () => { const [WS, ZF] = await Promise.all([import("../v2/anschluss/wocheSelbst1221.js"), import("../../lib/v2Zufuhr.js")]); await Promise.all([WS.standMitWoche(), Promise.resolve(ZF.v2ZusatzLaden({ an: () => true, sofort: true })).catch(() => null)]); });
       await new Promise((ok) => {
-        let gelesen = false, ab = null; const uhr = setTimeout(() => fertig(), frist), fertig = () => { clearTimeout(uhr); if (ab) ab(); ok(); }, schau = () => { if (gelesen && ganz(appStand())) fertig(); };
+        let gelesen = false, zuEnde = false, ab = null; const uhr = setTimeout(() => fertig(), frist), fertig = () => { zuEnde = true; clearTimeout(uhr); if (ab) ab(); ok(); }, schau = () => { if (!gelesen || zuEnde) return; const jetzt = appStand(); if (ganz(jetzt)) fertig(); else rechtFragen(jetzt, darf).then((x) => { if (x && !zuEnde && appStand() === jetzt) { geklaert = x; fertig(); } }); };
         ab = appStandAbonnieren(schau); Promise.resolve().then(lesen).then(() => { gelesen = true; if (appStand()) schau(); else fertig(); }, () => fertig());
       });
       s = appStand();
     }
-    if (ganz(s)) return s;
+    if (ganz(s)) return s; if (geklaert) return geklaert;
   } catch (e) { console.warn("[ziel] der ganze Stand ist nicht gelesen", e); }
   return ((s && Array.isArray(s.weeks)) || (o.welt && o.welt.data && Array.isArray(o.welt.data.weeks))) && fehltIm(s).length ? { knapp: fehltIm(s) } : null;
 }
@@ -139,7 +148,7 @@ async function zielLesen(o, mit = null) {
   if (!r.gelesen) return { halt: r.woche ? `Der Wochenplan der ${r.woche.text} ist noch nicht geladen. Öffne diese Woche im Wochenplan, dann rechne ich die drei Pläne.` : "Der Plan ist nicht gelesen. Öffne den Wochenplan, dann rechne ich die drei Pläne." };
   merken(o.kontext && o.kontext.person && o.kontext.person.name, { r, stand }, jetzt);
   const k = r.ziel, zeilen = [["Baustelle", k.baustelle], ["Woche", k.woche.text], ...(k.tage.length ? [["Tage", k.tage.map((t) => t.name).join(", ")]] : []), ["Schicht", k.schicht.text], ["Team", k.team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")], ...(k.schonDa ? [["Schon da", k.schonDa.satz]] : [])];
-  const annahmen = [...(z.kw || z.woche || k.annahmen.some((a) => a.feld === "woche") ? [] : [`Annahme: ${k.woche.text}, du hast keine Woche gesagt`]), ...k.annahmen.map((a) => a.text)];
+  const annahmen = [...(stand.zu || []).map((n) => `${n} nicht einsehbar, bitte prüfen`), ...(z.kw || z.woche || k.annahmen.some((a) => a.feld === "woche") ? [] : [`Annahme: ${k.woche.text}, du hast keine Woche gesagt`]), ...k.annahmen.map((a) => a.text)];
   if (!r.plaene.length) return { zeilen, antwort: antwortBauen(r.satz, { mehr: [...annahmen, ...(r.nachweis ? [r.nachweis] : [])] }) };
   const { unterschiedZeilen, namenAus } = await import("./dreiPlaeneSicht.js"), anders = unterschiedZeilen(r.plaene, namenAus(stand.sd));
   return { zeilen, antwort: antwortBauen(r.satz, { karten: planKarten(r.plaene, anders), mehr: [...annahmen, ...(r.nachweis ? [r.nachweis] : []), "Der Wochenplan ändert sich erst, wenn du einen Plan nimmst und Ja sagst"], chips: r.plaene.map((p) => `Nimm Plan ${p.buchstabe}`) }) };
