@@ -30,7 +30,7 @@ function fremde(q) {
   return (t) => (String(t).toLowerCase().match(/[\p{L}-]+/gu) || []).some((x) => andere.has(x));
 }
 /** Wily hat etwas nicht lesen können (wissen/vertrag.js nichtGemessen) : das ist keine Antwort für einen Kollegen. */
-const UNGELESEN = /: noch nicht gelesen\.|noch nicht geladen|nicht gemessen|auf diesem Gerät noch nicht|frage gleich noch einmal|^Das habe ich nicht (?:sicher )?verstanden|^Da bin ich nicht sicher|: nicht freigegeben\.|für dein Profil nicht freigegeben|gibt es in deiner App nicht[,.]|steht nicht in deiner App|^Diese Antwort sagt nichts zu|kann ich das nicht sagen|steht nicht in der App|Schwarze Brett steht|ist nicht eingetragen\.$/iu;
+const UNGELESEN = /: noch nicht gelesen\.|noch nicht geladen|nicht gemessen|auf diesem Gerät noch nicht|frage gleich noch einmal|^Das habe ich nicht (?:sicher )?verstanden|^Da bin ich nicht sicher|: nicht freigegeben\.|für dein Profil nicht freigegeben|gibt es in deiner App nicht[,.]|steht nicht in deiner App|^Diese Antwort sagt nichts zu|kann ich das nicht sagen|steht nicht in der App|Schwarze Brett steht|^Das habe ich als Auftrag verstanden|ist nicht eingetragen\.$/iu;
 /** Was Wily nur dir sagt : seine Rückfrage, und was er nicht nennt. Kein Kollege braucht das. */
 const NUR_WILY = /\?$|nenne ich nicht\.?$|^Tippe an|^Fragen zur Unterkunft|^Die Unterkunft teilt/u;
 /**
