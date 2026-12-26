@@ -153,7 +153,9 @@ export const BEGINN = ["/src/modules/planspiel1215/lesen/innen/modell1222/domaen
  *  `geteilt-beginn`, pour qu'aucune n'attende 1,1 Mo de `geteilt-spaet`. La fiche elle-même garde son fichier. */
 export const NAH = ["/src/modules/einsatzsteuerung/components/SchichtDetail.jsx", "/src/lib/dokument/nachweisPaketDokument.js", "/src/modules/v2/ansicht/stammqualitaet/V2NichtZugeordnet1222.jsx", "/src/modules/planspiel1215/host/plan1222/hand/planPorten.js", "/src/modules/v2/ansicht/tafel/V2Tafel.jsx"];
 /** 25.12.2026 (K7) : des calculs que la Lage demande d'elle-même (LV, besoin, prévision, contrôle de semaine) et que l'assistant importe aussi. Rangés avec lui, ils faisaient charger ses 3,6 Mo à la Lage. */
-export const LAGE_DATEN = ["/src/modules/projekte/lvCockpit.js", "/src/lib/bedarfsprognose.js", "/src/modules/kraftstoff/wochenPrognose.js", "/src/modules/einsatzsteuerung/wochePruefen.js"];
+export const LAGE_DATEN = ["/src/modules/projekte/lvCockpit.js", "/src/lib/bedarfsprognose.js", "/src/modules/kraftstoff/wochenPrognose.js", "/src/modules/einsatzsteuerung/wochePruefen.js",
+  // 26.12.2026 (A5) : die Zeile « Scheine enden » und der Vergleich des Tages, gleich nach den Zahlen der Lage ; vier kleine Dateien, die 2,2 MB (geteilt-spaet, geteilt-mz, faul-ville) nachzogen
+  "/src/modules/verwaltung/scheineEnde1224.js", "/src/modules/verwaltung/anforderungSammeln.js", "/src/modules/zwillingRegler/q2rest/prognoseIstLaden.js"];
 /** 25.12.2026 (K7, scripts/lib/depot-tuer-1225.mjs) : les vrais dépôts derrière leur porte, demandés juste après la première image. UN morceau, fermé : ce qu'ils partagent avec un écran
  *  d'ouverture reste avec les pièces communes. Sans l'interrupteur ces fichiers n'existent pas, l'ensemble est vide. */
 export const DEPOT_ECHT = /\/src\/modules\/\w+\/repository\.echt\.gebaut\.js$/;
