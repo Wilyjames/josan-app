@@ -145,7 +145,8 @@ export const LN = {
         return satz(`${w.wort}: ${da.length ? zahlWort(da.length, "Leistungsnachweis wurde", "Leistungsnachweise wurden") : "Kein Leistungsnachweis wurde"} geprüft${da.length ? ` (${[ja ? `${ja} angenommen` : "", nein ? `${nein} abgelehnt` : ""].filter(Boolean).join(", ") || "Ergebnis offen"})` : ""}.`, da.map((e) => zeile(e, `geprüft ${zeitpunkt(e.rec.pruefTs)}`)), { ziel: LNZ, grenze: `${grenze} Haken nur im Plan haben keinen Prüftag und zählen nicht.` });
       }
       const p = (x.f.zeit.genannt ? l0.filter((e) => inZeit(e.iso, zeitraum(x.f))) : l0).filter((e) => e.rec && ["eingereicht", "unterschrieben"].includes(e.lnStatus)).sort((a, b) => txt(a.rec.ts).localeCompare(txt(b.rec.ts)));   // compté par jour, comme le LN-Management
-      return satz(p.length ? `${zahlWort(p.length, "Leistungsnachweis wartet", "Leistungsnachweise warten")} auf deine Prüfung${ORT(x)}.`.replace("deine", x.drole === "lnb" ? "deine" : "die") : `Kein Leistungsnachweis${ORT(x)} wartet auf die Prüfung.`, p.map((e) => zeile(e, tagVon(e.rec.ts) ? `eingegangen ${zeitpunkt(e.rec.ts)}` : "")), { ziel: LNZ, grenze });
+      const w = zeitraum(x.f, "woche"), hier = p.filter((e) => inZeit(e.iso, w)).length, davon = !x.f.zeit.genannt && hier && hier < p.length ? `, ${hier} davon aus dieser Woche` : "";   // 26.12. : « KW 52: … 4 zu prüfen » und darunter « 11 warten auf deine Prüfung » lasen sich wie ein Widerspruch
+      return satz(p.length ? `${zahlWort(p.length, "Leistungsnachweis wartet", "Leistungsnachweise warten")} auf deine Prüfung${ORT(x)}${davon}.`.replace("deine", x.drole === "lnb" ? "deine" : "die") : `Kein Leistungsnachweis${ORT(x)} wartet auf die Prüfung.`, p.map((e) => zeile(e, tagVon(e.rec.ts) ? `eingegangen ${zeitpunkt(e.rec.ts)}` : "")), { ziel: LNZ, grenze });
     },
   },
 };
