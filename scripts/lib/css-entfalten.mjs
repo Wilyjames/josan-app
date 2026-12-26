@@ -13,7 +13,7 @@
 // ============================================================
 import { parseAst } from "vite";
 import { fileURLToPath } from "node:url";
-import { hasEben } from "./css-has-eben.mjs";
+import { hasEben } from "./css-has-eben.mjs"; import { hatMarken, hatMarkenAn, hatMarkenAktiv, startBildMarke, tafelSetzen } from "./css-hat-marken-1226.mjs"; import { HAT_MARKEN } from "../../src/lib/hatMarken1226.gen.js";
 
 /** Coupe `s` aux caractères `zeichen` de premier niveau (hors parenthèses, crochets, guillemets, échappements). */
 export function teilen(s, zeichen) {
@@ -157,7 +157,7 @@ export function cssEntfalten(css) {
     if (x === '"' || x === "'") { let e = i + 1; while (e < n && css[e] !== x) e += css[e] === "\\" ? 2 : 1; if (e >= n) return { css, regeln: 0 }; i = e + 1; continue; }
     if (x === "{") {
       const s = css.slice(ab, i), l = s.length - s.trimStart().length, kopf = s.replace(/\/\*[\s\S]*?\*\//g, "").trim();
-      const neu = !kopf || kopf[0] === "@" || kopf.includes("\\") ? kopf : listeMitLuecken(hasEben(kopf));
+      const neu = !kopf || kopf[0] === "@" ? kopf : kopf.includes("\\") ? hatMarken(kopf, gewicht) : listeMitLuecken(hatMarken(hasEben(kopf), gewicht));
       if (neu !== kopf) { regeln++; aus += s.slice(0, l) + neu; } else aus += s;
       aus += "{"; ab = ++i; continue;
     }
@@ -176,6 +176,12 @@ function gabarits(knoten, aus) {
   for (const [k, v] of Object.entries(knoten)) if (k !== "parent" && v && typeof v === "object") gabarits(v, aus);
   return aus;
 }
+function ketten(k, aus, fest) {
+  if (!k || typeof k !== "object") return aus; if (Array.isArray(k)) { for (const x of k) ketten(x, aus, fest); return aus; }
+  if (k.type === "Literal" && typeof k.value === "string" && k.value.includes(":has(")) aus.push(k);
+  if (k.type === "VariableDeclarator" && k.id.type === "Identifier" && k.init && k.init.type === "Literal" && typeof k.init.value === "string") fest.set(k.id.name, k.init.value);
+  for (const [n, v] of Object.entries(k)) if (n !== "parent" && v && typeof v === "object") ketten(v, aus, fest); return aus;
+}
 /** Un module JS → { code, regeln } : le CSS de ses gabarits. Les `${…}` gardent leur place ; un gabarit sans règle n'est pas touché. */
 export function modulEntfalten(code) {
   if (!/:(?:is|where|has)\(/.test(code)) return { code, regeln: 0 };
@@ -185,6 +191,17 @@ export function modulEntfalten(code) {
     const r = cssEntfalten(text.join(LUECKE)); if (!r.regeln) continue;
     const neu = r.css.split(LUECKE); if (neu.length !== q.length) continue;
     regeln += r.regeln; q.forEach((t, k) => { if (neu[k] !== text[k]) stellen.push([t.start, t.end, neu[k]]); });
+  }
+  // K7 26.12 : un sélecteur gardé dans une simple chaîne (`const SEITE = 'body:has(…)'`) et sa suite dans un gabarit (`${SEITE}:has(…)`) ; sans la table, rien ne change
+  if (hatMarkenAktiv()) {
+    const baum = parseAst(code), fest = new Map();
+    for (const g of ketten(baum, [], fest)) { const alt = g.value, neu = alt.includes("{") ? alt.replace(/[^{};]*:has\([^{};]*(?=\{)/g, (k) => hatMarken(k, gewicht)) : hatMarken(alt, gewicht); if (neu !== alt) { regeln++; stellen.push([g.start, g.end, JSON.stringify(neu)]); } }
+    for (const g of gabarits(baum, [])) g.quasis.forEach((q, k) => {
+      const e = k && g.expressions[k - 1], s = e && e.type === "Identifier" ? fest.get(e.name) : null, roh = code.slice(q.start, q.end), m = s ? /^:has\((?:[^(){}]|\([^(){}]*\))*\)/.exec(roh) : null; if (!m) return;
+      const vorn = hatMarken(s, gewicht), beide = hatMarken(s + m[0], gewicht); if (!beide.startsWith(vorn) || beide === vorn + m[0]) return;
+      const da = stellen.find((x) => x[0] === q.start && x[1] === q.end), t = da ? da[2] : roh; if (!t.startsWith(m[0])) return;
+      const neu = beide.slice(vorn.length) + t.slice(m[0].length); regeln++; if (da) da[2] = neu; else stellen.push([q.start, q.end, neu]);
+    });
   }
   let aus = code; for (const [a, b, t] of stellen.sort((x, y) => y[0] - x[0])) aus = aus.slice(0, a) + t + aus.slice(b);
   return { code: aus, regeln };
@@ -201,7 +218,8 @@ export const cssEntfaltenAn = (env) => (env === undefined ? process.env.VITE_PER
 /** Vite, au build seulement. Éteint : aucun plugin, donc le même paquet qu'avant. */
 export function cssEntfaltenPlugin(env) {
   if (!cssEntfaltenAn(env)) return [];
-  return [{
+  if (hatMarkenAn(env)) tafelSetzen(HAT_MARKEN.map(([name]) => ({ name })));   // K7 26.12 : perf:hat_marken_1226
+  return [...(hatMarkenAn(env) ? [{ name: "josan-hat-marken-1226", apply: "build", transformIndexHtml: { order: "pre", handler: startBildMarke } }] : []), {
     name: "josan-css-entfalten-1223", apply: "build",
     transform: { order: "post", handler(code, id) { if (!entfaltenFilter(id)) return null; const r = modulEntfalten(code); return r.regeln ? { code: r.code, map: null } : null; } },
     generateBundle: { order: "post", handler(_o, paket) {

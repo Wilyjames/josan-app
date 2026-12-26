@@ -119,6 +119,8 @@ export const JE_REGEL = Object.freeze({
     { fragt: "lnb", nur: ["verwaltung"], satz: (e) => A("LN-Management fragen", istRegisterLeer(e) ? "Frag das LN-Management: Wann wird das Rechnungsregister in die App eingelesen?" : `Frag das LN-Management: Ist die Rechnung${ort(e) ? ` für ${ort(e)}` : ""}${kw(e)} schon geschrieben, und welche Nummer hat sie?`) }],
   rechnung_ueberfaellig: { fragt: "verwaltung", nur: ["chefin", "statistiker", "lnb"], satz: (e) => A("Verwaltung fragen", `Frag die Verwaltung: Ist die überfällige Rechnung${ort(e) ? ` für ${ort(e)}` : ""} bezahlt oder angemahnt?`) },
   lv_waechter: NACHTRAG,
+  nachtrag_wartet: [{ fragt: "projektmanager", nur: ["chefin", "statistiker", "einsatzleiter", "lnb", "verwaltung"], satz: (e) => A("Projektmanager fragen", (e.anzahl || 1) > 1 ? `Frag ${FRAG.projektmanager}: Was sagen die Kunden zu den ${e.anzahl} offenen Nachträgen?` : `Frag ${FRAG.projektmanager}: Hat der Kunde zu dem offenen Nachtrag schon geantwortet?`) },
+    frag("chefin", "Geschäftsführung fragen", (e) => `${zahl(e, "Ein Nachtrag liegt", "Nachträge liegen")} ohne Antwort beim Kunden. Wer fragt dort nach?`, ["projekte"])],
   kraftstoff_plausibilitaet: schreib(["fuel"], ["kraftstoff"], (e) => `Zu deinem Tankvorgang${am(e)} brauchen wir noch den Kilometerstand und die Quittung.`),
   panne: { sicht: ["fzwartung"], recht: ["fuhrpark"], satz: (e) => (plakette(e) ? A("Werkstatt-Termin", `Lege einen Werkstatt-Termin für ${plakette(e)} an am `, { ergaenzen: true }) : null) },
   bestand_niedrig: { fragt: "chefin", nur: ["material"], satz: (e) => A("Bestellung fragen", `Frag die Geschäftsführung: Darf ich ${ort(e) || "den fehlenden Artikel"} nachbestellen? Der Bestand ist unter der Mindestmenge.`) },

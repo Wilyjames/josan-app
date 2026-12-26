@@ -124,7 +124,7 @@ export function sachenVon(liste) {
 }
 const summe = (l) => l.reduce((n, x) => n + x.n, 0);
 /** La même ligne, mot pour mot, une seule fois : ses faits s'ouvrent dessous, son nombre reste entier (A6, 26.12). */
-function gleicheEinmal(sachen) {
+export function gleicheEinmal(sachen) {
   const m = new Map();
   for (const x of sachen) { const e = x.eintraege[0], k = x.eintraege.length > 1 || e.art === "lehre" ? x : [e.regel, e.was, e.person, e.wo, e.wann].join("\u0000"), y = m.get(k); m.set(k, y ? { ...y, eintraege: [...y.eintraege, e], n: y.n + x.n, dazu: y.dazu && x.dazu, danach: y.danach && x.danach } : x); }
   return [...m.values()];

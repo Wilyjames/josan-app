@@ -41,7 +41,7 @@ function ohne1058c(rel, s) { s = vorMa3Zeilen(rel, s); s = ohneVerbunden(s, rel.
     s = s.replace("oeffner={kettenOeffner(drole)} drole={drole} name={name} />", "oeffner={kettenOeffner(drole)} />");   // 26.12, clé smart:kette_klar_1226 : la Kette sait qui la lit — pas de 1058-c : retiré aussi (paire exacte)
     s = s.replaceAll("Vorschau, Dossiers, Wily", "Vorschau, Dossiers, Josan").replaceAll("Deine Aufträge an Wily", "Deine Aufträge an Josan");   // 24.12 : l'assistant s'appelle Wily (F/WILY-1224.md) — pas de 1058-c
     // Z4 (26.12, clé smart:radar_1226) : la date de la mesure et le bon dossier sur la carte du Radar — paires exactes.
-    s = s.replace('radarRecht, radarZiel } from "../radarRepository.js"; import { tagWort } from "../../../lib/smart/verbundenEins.js"; ', 'radarRecht } from "../radarRepository.js"; ');
+    s = s.replace(' import { radarZiel } from "../radarRepository.js"; import { tagWort } from "../../../lib/smart/verbundenEins.js";', "");
     s = s.replace('{(radarZiel(x) || {}).am ? <> · {tt("geprüft am")} {tagWort(radarZiel(x).am, tt)}</> : null}', "");
     s = s.replace(', ...(radarZiel(x) ? { akteVon: radarZiel(x).akteVon } : {}) })}', " })}");
     s = ohneS5(s, LAGE_JSX_S5);   // S5-LAGE (23.12, ordre du Chef, 19:40), liste fermée

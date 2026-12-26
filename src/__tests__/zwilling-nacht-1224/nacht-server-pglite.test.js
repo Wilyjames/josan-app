@@ -26,7 +26,8 @@ const q = async (s, p) => (await db.query(s, p)).rows, eins = async (s, p) => Ob
 const karte = (o) => q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(o)]);
 const karteLesen = () => eins("select value from public.app_config where key = 'read_from'");
 const lauf = async () => (await q("select * from public.zwilling_nacht_lauf"))[0] || null;
-const quelle = { appState: async (k) => { const r = await q("select value from public.app_state where key = $1", [k]); return r.length ? r[0].value : null; }, tuer: async () => null,
+const quelle = { appState: async (k) => { const r = await q("select value from public.app_state where key = $1", [k]); return r.length ? r[0].value : null; }, tuer: async () => null, standardwerte: async () => [],
+  praefix: async (p) => Object.fromEntries((await q("select key, value from public.app_state where key like $1", [`${p}%`])).map((z) => [z.key, typeof z.value === "string" ? JSON.parse(z.value) : z.value])),
   planWochen: () => q("select tag, to_char(monday,'YYYY-MM-DD') monday from public.plan_wochen where kopf is not null and deleted_at is null order by monday"),
   planWochenLesen: async (m) => (await eins("select public.netz_plan_wochen_lesen($1::date[])", [m])) || [] };
 const teile = (o = {}) => ({ karteLesen, standHolen: ({ karte: k, heute: h }) => standLesen({ db: quelle, karte: k, heute: h }), nehmen: () => eins("select public.zwilling_nacht_nehmen()"),
@@ -48,6 +49,12 @@ describe("la nuit au serveur", () => {
   it("le paquet vient du code du jour, n'importe plus rien, reste petit", async () => {
     const t = fs.readFileSync(ZIEL, "utf8"); expect(t === (await buendel())).toBe(true); expect(t).not.toMatch(/\bfrom\s*["']/); expect(t.length).toBeLessThan(1_500_000);
   }, 60000);
+  it("les prix connus entrent dans le calcul, comme sur la page ; une source tombée : la nuit se calcule sans eux ; aucun montant dans le résultat", async () => {
+    const k = await karteLesen(), mit = await standLesen({ db: quelle, karte: k, heute }), ohne = await standLesen({ db: { ...quelle, praefix: async () => { throw new Error("zu"); } }, karte: k, heute });
+    expect(Object.keys(mit.preise).sort()).toEqual(["bett", "km", "kmMatrix", "kmh", "nacht", "standard", "tarif"]); expect(ohne.preise).toBe(undefined); expect(ohne.weeks.length).toBe(mit.weeks.length); expect("preis" in mit.sd).toBe(false);
+    const EIN = eingangBauen(mit, Date.now()); expect(EIN.preise).toEqual(mit.preise); expect("preise" in EIN.stand).toBe(false);
+    expect(JSON.stringify(await nachtMessen({ karteLesen, standHolen: async () => mit, heute, tag: morgen, vergleich: true }))).not.toMatch(/preis|tarif|€/i);
+  }, 120000);
   it("clé éteinte : seule la carte est lue, rien n'est écrit ; le tic ne fait rien", async () => {
     await karte({ [AN]: "aus" }); const nein = () => { throw new Error("gelesen"); };
     expect(await nachtLauf(teile({ standHolen: nein, nehmen: nein }))).toEqual({ aus: true }); expect(await eins("select public.zwilling_nacht_ticken()")).toBe("aus"); expect(await eins("select public.zwilling_nacht_nehmen()")).toEqual({ grund: "aus" }); expect(await lauf()).toBe(null);

@@ -50,8 +50,8 @@ export default function LageKetten({ ketten, ziel = null, onGehZu = null, oeffne
                     <b className="sx-tun-verb">{tt(SCHRITT_WORT["kette.schritt." + w.schritt] || w.schritt)}</b>
                     <span className="sx-tun-sub">
                       <span>{[w.name, tt(ART_WORT[w.art] || "wartet auf dich")].filter(Boolean).join(" · ")}</span>
-                      {w.seit ? <span data-anker="lage.ketten.seit"> · {tt("seit")} {anzeigeTag(w.seit)}</span> : null}
-                      {w.ungelesen ? <span data-anker="lage.ketten.ungelesen"> · {tt("Bedingung nicht gelesen")}</span> : null}
+                      {w.seit ? <span data-anker="lage.ketten.seit">{tt("seit")} {anzeigeTag(w.seit)}</span> : null}
+                      {w.ungelesen ? <span data-anker="lage.ketten.ungelesen">{tt("Bedingung nicht gelesen")}</span> : null}
                     </span>
                   </span>
                 </div>

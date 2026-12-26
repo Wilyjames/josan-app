@@ -28,6 +28,7 @@ export const WORTE = Object.freeze({
   rechnung_fehlt: w("Fehlende Rechnungen", "Die Rechnung für diese Woche fehlt", "Die geleistete Arbeit ist nicht abgerechnet.", "Woche öffnen"),
   rechnung_ueberfaellig: w("Überfällige Rechnungen", "Eine Rechnung ist nicht bezahlt", "Das Geld fehlt weiter.", "Rechnung öffnen"),
   stunden_ohne_lv: w("Stunden ohne LV-Position", "Geleistete Stunden haben keine Position im Leistungsverzeichnis", "Diese Stunden lassen sich so nicht abrechnen.", "Projekt öffnen"),
+  nachtrag_wartet: w("Nachträge ohne Antwort", "Ein Nachtrag liegt ohne Antwort beim Kunden", "Die Mehrarbeit bleibt unbezahlt.", "Nachtrag öffnen"),
   lv_alarm: w("Projekte fast ausgeschöpft", "Das bestellte Budget ist fast verbraucht", "Weitere Stunden sind nicht mehr gedeckt.", "Projekt öffnen"),
   lv_waechter: w("Projekte fast ausgeschöpft", "Bei einem Projekt ist fast alles abgerufen", "Weitere Stunden sind nicht mehr gedeckt.", "Nachtrag prüfen"),
   kraftstoff_offen: w("Tankanfragen", "Eine Tankanfrage wartet auf deine Antwort", "Die Person kann nicht tanken.", "Anfrage öffnen"),

@@ -23,7 +23,7 @@ import { josanSchalterAn, JOSAN_SCHALTER } from "./josanSchalter.js";
 import { kompassFuerProfil } from "../../lib/kompass.js";
 import { FRAGEN } from "../../lib/assistent/faktenraum.js";
 import { ttFor } from "../../i18n.js";
-import { berlinTag, berlinTagPlus } from "../../lib/dates.js"; import { fensterText, kommtNoch, vorschauAn, vorschauFaecher, vorschauPlan } from "../smart/vorschau1226.js"; import { lageJetzt } from "../smart/lageQuelle.js";
+import { berlinTag, berlinTagPlus } from "../../lib/dates.js"; import { fensterText, kommtNoch, vorschauAn, vorschauFaecher, vorschauPlan } from "../smart/vorschau1226.js"; import { lageJetzt } from "../smart/lageQuelle.js"; import { sammelKurz, wasMitZahl } from "../smart/sammelTitel1226.js"; import { orteText } from "../smart/lageListe.js";
 
 export const DIMENSIONEN_SCHALTER = JOSAN_SCHALTER.DIMENSIONEN;
 export const dimensionenAn = () => josanSchalterAn(DIMENSIONEN_SCHALTER);
@@ -53,7 +53,11 @@ function wieInDerLage({ profil, jetzt, sprache, frage }) {
   const kommt = kommtNoch({ profil, plan, liste, jetzt: +jetzt }), F = vorschauFaecher(liste, kommt, +jetzt), h = /\bmonat/.test(norm(frage)) ? "monat" : /\bheute\b/.test(norm(frage)) ? "heute" : "woche", wort = { heute: "Heute", woche: "Diese Woche", monat: "Dieser Monat" }, n = F[h].anzahl, fenster = fensterText(h, +jetzt);
   const fehlt = [...new Set([...liste.nichtGelesen, ...kommt.nichtGelesen])], sachen = (k) => `${k} ${t(k === 1 ? "Sache" : "Sachen")}`, kopf = `${t(wort[h])}${fenster ? ` (${fenster})` : ""}`;
   const saetze = [satz(n ? `${kopf}: ${sachen(n)}.` : fehlt.length ? `${kopf}: ${t("Soweit gelesen, steht nichts an.")}` : `${kopf}: ${t("Es steht nichts an.")}`)];
-  for (const e of F[h].zeilen.slice(0, 8)) { const was = `${t(e.was)}${e.glieder ? ` · ${e.glieder.length} ${t("Fälle")}` : ""}`, wo = e.glieder ? null : [e.person && e.person !== e.wo ? e.person : null, e.wo].filter(Boolean).join(", "); saetze.push(satz(`${[was, wo, e.bis ? `${t(e.vorbei || (e.seit && e.seit === e.tag) ? "seit" : e.kommt ? "am" : e.glieder ? "zuerst bis" : "bis")} ${t(e.bis)}` : null].filter(Boolean).join(" · ")}.`)); }
+  for (const x of F[h].zeilen.slice(0, 8)) {   // dieselbe Zeile wie in der Lage : ihr Titel mit seiner Zahl, ihre Orte, ihr erster Tag
+    const viele = x.eintraege.length > 1, e = viele ? [...x.eintraege].sort((a, b) => String(a.tag || "9").localeCompare(String(b.tag || "9")))[0] : x.eintraege[0];
+    const was = viele ? sammelKurz(x, liste, t) : wasMitZahl(e, t), wo = viele ? orteText(x.eintraege) : [e.person && e.person !== e.wo ? e.person : null, e.wo].filter(Boolean).join(", ");
+    saetze.push(satz(`${[was, wo, e.bis ? `${t(e.vorbei || (e.seit && e.seit === e.tag) ? "seit" : e.kommt ? "am" : viele ? "zuerst bis" : "bis")} ${t(e.bis)}` : null].filter(Boolean).join(" · ")}.`));
+  }
   if (F[h].zeilen.length > 8) saetze.push(satz(`+${F[h].zeilen.length - 8} ${t("weitere Zeilen in deiner Lage unter „Was kommt“")}.`));
   const sonst = ["heute", "woche", "monat"].filter((x) => x !== h && F[x].anzahl).map((x) => `${t(wort[x])}: ${F[x].anzahl}`); if (sonst.length) saetze.push(satz(`${sonst.join(" · ")}.`));
   if (fehlt.length) saetze.push(satz(`${t("Nicht gelesen")}: ${fehlt.map(t).join(", ")}.`, { grenze: true }));
