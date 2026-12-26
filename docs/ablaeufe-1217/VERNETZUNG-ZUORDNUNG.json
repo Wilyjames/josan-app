@@ -31006,7 +31006,7 @@
    "quelle": "D4",
    "id": "D4.smartAudit.43",
    "was": "clore/rouvrir une NK : master, chefin, teamleiter ; le QM ne clôt pas — garde-fou 2",
-   "beleg": "src/lib/audit/nichtkonformitaeten.js:1166",
+   "beleg": "src/lib/audit/nichtkonformitaeten.js:1153",
    "art": "stufe",
    "standard": 1,
    "paie": false,
