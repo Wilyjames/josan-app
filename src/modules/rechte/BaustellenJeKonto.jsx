@@ -3,7 +3,7 @@
 //  On choisit une personne ; sans restriction elle voit tout (l'état de départ). On coche les chantiers visibles, puis on enregistre.
 //  « Wieder alle zeigen » lève la restriction d'un seul geste. La Leitung et son propre compte ne se restreignent pas.
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react"; import { useTabellenRuf } from "../../lib/useTabellenRunde.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
@@ -26,7 +26,7 @@ export default function BaustellenJeKonto({ supabase, toast = () => {}, tt = (s)
 
   const rechteLesen = useCallback(async () => {
     try { setRechte(await baustellenRechteLesen(supabase)); setFehler(""); } catch (e) { setFehler(fehlerKlartext(e && e.message) || "Rechte je Baustelle nicht gelesen."); }
-  }, [supabase]);
+  }, [supabase]); useTabellenRuf(/^v2_baustelle_sicht_1220$/, rechteLesen, !!supabase);
 
   useEffect(() => {
     if (!supabase) return undefined;

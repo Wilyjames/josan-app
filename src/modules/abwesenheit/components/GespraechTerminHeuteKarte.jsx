@@ -8,7 +8,7 @@
 //  « Bestätigen » tant que la version courante n'est pas confirmée. Le Thema n'existe pas ici (la porte ne le lit pas).
 //  Import STATIQUE depuis MaHeute.jsx (module déjà chargé) : aucun chunk neuf.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import { gespraechTermin2An, gespraechTermine2Lesen, gespraechTerminHeute, gespraechTerminText, gespraechTerminZustand, gespraechTerminBestaetigen } from "../gespraechTermin.js";
@@ -20,11 +20,11 @@ function Karte({ jetzt, vorgabe }) {
   const [runde, setRunde] = useState(0);
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState("");
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^team_anforderung$/); useEffect(() => {
     let lebt = true;
     gespraechTermine2Lesen().then((l) => { if (lebt) setListe(Array.isArray(l) ? l : []); });
     return () => { lebt = false; };
-  }, [runde]);
+  }, [runde, tabRunde]);
   const t = gespraechTerminHeute(liste, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date());
   const text = gespraechTerminText(t, berlinZeit);
   if (!t || !text) return null;

@@ -6,7 +6,7 @@
 //  Classes du module seulement (aucune CSS neuve) ; les ids longs reçoivent des points de coupure (<wbr>) : rien ne
 //  déborde à 320 px. Aucun nom de personne : titres des modèles et ids.
 // ============================================================
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { schutzListeRepository } from "../netzVorschlaege.js";
@@ -49,7 +49,7 @@ export default function NetzSchutzListe({ modelle = [], repo = schutzListeReposi
     let lebt = true;
     Promise.resolve().then(() => (lebt ? laden() : null));
     return () => { lebt = false; };
-  }, [offen, daten, fehler, laden]);
+  }, [offen, daten, fehler, laden]); useTabellenRuf(/^netz_schutz_klassen$/, laden, offen);
   const liste = daten && Array.isArray(daten.liste) ? daten.liste : [];
   return (
     <div data-anker="tagesbericht.netz.steuerung.schutzliste">

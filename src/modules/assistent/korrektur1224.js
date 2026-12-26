@@ -43,6 +43,8 @@ function zahlSetzen(alt, r) {
   if (l.length !== 1) return null; const [i, w] = l[0], neu = `${ganz.slice(0, i)}${/^\d/u.test(m[2]) ? zahl : m[2]}${ganz.slice(i + w.length)}`.split("\u0001"); return { ...alt, kopf: neu[0], text: neu[1] || "" };
 }
 const BRIEF = /^(?:schick|schreib|sag|teil|gib)\S*\s.*\bnachricht\s*$/iu;
+/** « nein, 4 », und zwei Zahlen stehen im Auftrag : Wily rät nicht und sagt, dass sich nichts geändert hat. */
+export const nurZahl = (q) => { const r = txt(q).replace(/[\s.!]+$/u, ""), n = r.replace(/^(?:(?:nein|nee|ne|nö|doch|quatsch|falsch|sorry|korrektur|lieber|besser|sondern|ach|oh)(?![\p{L}])[\s,.:!-]*)+/iu, ""); return n !== r && /^(?:(?:auf|um|ab|bis|nur|erst|genau)\s+)*\d{1,6}(?:[.,:]\d{1,2})?$/iu.test(n); };
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const wortRe = (w) => new RegExp(`(^|[\\s,])${esc(w)}(?=$|[\\s,.!?])`, "iu");
 const leuteVon = (welt) => (welt && welt.ma && Array.isArray(welt.ma.stamm) ? welt.ma.stamm : maVon(welt)); const orteVon = (welt) => orteIm(welt && welt.ma && Array.isArray(welt.ma.weeks) ? { data: { weeks: welt.ma.weeks } } : welt);
