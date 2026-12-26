@@ -21,5 +21,22 @@ Le gain est donc grand sur la Lage, partiel ailleurs, presque nul chez le Mitarb
 
 **Essais** : 470 fichiers. Rouges restants, aucun ne vient de ce lot : `css-has-eben` (15 règles de `gleitTabelle1226.css`), `q9-textes-garde` (`LehrenDerWoche.jsx:25` montre un message technique brut), `serveur-ausschluss` ①② (la liste du dépôt n'a que son titre, 8 862 lignes manquent), `verw-c-sondes` (demande un build préparé). 75 fichiers à navigateur sont exclus de cette série par la configuration : pas joués.
 
-## Paquet 2 : en cours
-Relevé des règles restantes accrochées à un gros bloc : 150 chez la Chefin, 37 chez le Mitarbeiter. Surtout « ce bloc contient directement tel enfant » (`.sec-b`, `.sec`, `div`, listes de plus de 30 lignes). L'écran le plus lourd compte 11 636 éléments (datencenter).
+## Paquet 2 : cartes, tableaux, listes (25 règles-questions de plus, 104 en tout)
+Version `239268e9991cbd403a2307c10e5f583de02c26fb`, branche `c4/k7-hat-paket2-1226` (contient le paquet 1 et la phrase de LehrenDerWoche). Même interrupteur, éteint. 19:56.
+
+Un ajout dans la page, processeur ralenti 4 fois, « éteint » contre « allumé » :
+
+| Écran | éteint | allumé |
+|---|---|---|
+| Datencenter, chefin, 1440 | 820 ms, 11 172 éléments | 35 à 70 ms, 7 éléments (27 à 33 ms de mise en page) |
+| Matverfolgung, chefin, 390 | 672 ms, 3 781 éléments | 18 ms, 23 éléments |
+| Lage, chefin, 390 | 252 ms, 3 066 éléments | 18 à 44 ms, 8 à 118 éléments |
+| Stamm, chefin, 390 | 262 ms, 2 927 éléments | 14 à 18 ms, 9 à 12 éléments |
+| Plan, chefin, 1440 | 119 ms, 2 023 éléments | 12 ms, 6 éléments |
+| Mitarbeiter, Heute, 390 | 24 ms, 311 éléments | 11 ms, 84 éléments |
+
+
+**Même aspect** : styles comparés élément par élément, clair et sombre, 360, 390 et 1440 : 330 états, plus de 520 000 éléments, 0 différence (Chefin : tout le menu ; Mitarbeiter : tous les onglets).
+**L'attribut dit toujours vrai** : 354 000 comparaisons pendant 2 570 clics, 0 faute. Page vide avec des blocs au hasard, toutes les 104 questions : 6,4 millions de comparaisons, 0 faute. Cet essai a prouvé qu'il voit une faute : celle que j'avais faite puis corrigée (tableau arrivé d'un bloc).
+**Essais** : 624 fichiers, 6 588 verts, 1 rouge : `css-has-eben`, les 15 règles de `gleitTabelle1226.css`, déjà là avant.
+**Pas encore vu** : sans réseau, conversation ouverte exprès, ville du Planspiel, et les images de MA-TELEFON. Écrans pas mesurés un par un : ceux hors du tableau.

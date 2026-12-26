@@ -1,0 +1,2 @@
+S=/tmp/claude-0/s/379402078876/scratchpad; export BANK_TMP=$S/k7/bank ZIEL=mitte DIST=${DIST:-$S/k7/dist-an}
+for x in "chefin 390 /entscheidungen" "chefin 390 /stamm" "chefin 1440 /todos" "chefin 390 /dokumente" "chefin 1440 /plan" "chefin 390 /matverfolgung" "chefin 390 /unterkunft" "chefin 390 /gfcockpit" "mitarbeiter 390 /lage" "chefin 1440 /datencenter"; do echo "== $x"; timeout 600 node $S/k7/has/v3.mjs $x 2>&1 | grep -v '^\[bank' | cut -c1-420; done; echo ENDE
