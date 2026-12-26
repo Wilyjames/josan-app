@@ -1,0 +1,21 @@
+// Z0 26.12.2026 (Auftrag von COORD) : der sehr sichere Leser spricht vor der Regel (Schlüssel josan:wily_leser_vorn_1226). Alle Namen und Orte erfunden.
+import { describe, it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { gefaehrlich, taglos, vorrang, VORRANG } from "../../modules/assistent/vorrang1226.js"; import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js";
+const L = (id, sicher, art = "auftrag", mehr = {}) => ({ id, sicher, art, ruf: `⇢${id} x`, satz: id, passt: "ja", ...mehr });
+describe("vorrang", () => {
+  it("spricht erst ab der Schwelle, und nur gegen eine Lesart der Regel", () => {
+    expect(vorrang(L("plan-f5", 0.91, "frage"), "plan-f1")).toEqual({ satz: "⇢plan-f5 x" }); expect(vorrang(L("plan-f5", 0.89, "frage"), "plan-f1")).toBeNull();
+    for (const h of [null, "offen"]) expect(vorrang(L("plan-f5", 0.99, "frage"), h)).toBeNull(); expect(vorrang(L("plan-f5", 0.99, "frage", { passt: "knopf" }), "plan-f1")).toBeNull(); expect(VORRANG.ab).toBe(0.9);
+  });
+  it("zwei verschiedene Karten : der Mensch wählt", () => expect(vorrang(L("g:fg_dazu", 0.99), "g:fg_wagen", { karteDa: true, regel: L("g:fg_wagen", 0.05) })).toEqual({ auswahl: ["⇢g:fg_dazu x", "⇢g:fg_wagen x"] }));
+  it("eine gefährliche Karte öffnet nie gegen die Regel, eine Frage öffnet keine Karte", () => {
+    expect(vorrang(L("g:konto_sperren", 1), "plan-f1")).toEqual({ auswahl: ["⇢g:konto_sperren x"] }); expect(vorrang(L("g:uk_problem", 1), "unt-f8", { fragt: true })).toBeNull(); expect(vorrang(L("g:uk_problem", 1), "auftrag")).toBeNull();
+    for (const id of ["g:person_entfernen", "g:po_storno", "g:krank_eintragen", "g:vorschuss-ja", "g:konto_rolle", "g:datev-datei", "ma_unfall", "ma_krank", "ma_absage", "ma_vorschuss"]) expect(gefaehrlich(id), id).toBe(true);
+    for (const id of ["g:fz_notiz", "g:uk_problem", "ma_kollege", "plan-f1"]) expect(gefaehrlich(id), id).toBe(false); expect([taglos("ma-f7"), taglos("ma-f1")]).toEqual([true, false]);
+  });
+});
+describe.each([["aus", false], ["an", true]])("die ganze Antwort, Schlüssel %s", (_, an) => {
+  const K = { ...KARTE, "josan:wissen_voll_1213": "an", "josan:wily_trainiert_1225": "an", ...(an ? { "josan:wily_leser_vorn_1226": "an" } : {}) }; beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); }, 60000); afterAll(() => { schalterLeserSetzen(null); _readFromFuerBank({}); });
+  it("Kündigungen seit Oktober", () => { const r = lies("Hat bei uns seit Oktober jemand von sich aus gekündigt?", "chefin"); if (an) expect(r.ziel).toBe("pers-f21"); else expect(r.ziel).not.toBe("pers-f21"); });
+  it("« aus der Fahrt » trägt niemanden ein", () => { const r = lies("schmeiß den linus aus der fahrt morgen, der kommt mitm rad", "fahrgemeinschaft"); if (an) { expect(r.art).toBe("rueckfrage"); expect(r.knoepfe[0]).toMatch(/^⇢g:fg_weg/u); } else expect(r.ziel).toBe("g:fg_dazu"); });
+  it("App der Mitarbeiter : ein Kollege, die Unterkunft, ein Unfall", () => { if (!an) return; expect(lies("kannste dem bruno schreiben der zaun in modellingen steht offen", "mitarbeiter").ziel).toBe("g:ma_kollege"); expect(lies("wo schlof i denn heit Nacht", "mitarbeiter").ziel).toBe("ma-f7"); expect(lies("Mir ist was passiert beim Arbeiten", "mitarbeiter").knoepfe).toEqual([expect.stringMatching(/^⇢g:ma_unfall/u)]); });
+});
