@@ -3187,6 +3187,7 @@ am 2. januar hab ich zeit
 am 28. geht bei mir nix
 am 3. januar frei bitte
 am auto leuchtet die motorlampe
+am bahnsteig ist es glatt da muss gestreut werden
 am ceva nerezolvat aici
 am donnerstag kommt der prüfer vom arbeitsschutz welche ordner will der sehn
 am ersten januar müssen die neuen mindestlöhne drin sein is das schon gepflegt
@@ -3319,6 +3320,7 @@ bahn hat uns weggeschickt
 bahn hat verspätung, bin 20 min später da
 bahn streikt
 bahncard abglaufen, neue beantragt
+bahnsteig voll schnee wer räumt
 bahnübergang bei uns im dorf wird neu gemacht, gibts da aufträge für uns?
 bahnübergang zu 10 min drauf
 bahnübergang zu wir kommen später
@@ -3872,6 +3874,7 @@ de app is so lahm heit
 de bagger is sauber un steht uffm hof
 de bauleiter will die namensliste
 de enno is heit frieher heem gange um zwei
+de fahrt vom bruno is durch schreib s ei
 de janze Kolonn es do, keiner fählt
 de karre springt net an, batterie wahrscheinlich
 de la cât lucrez mâine dimineață
@@ -3879,8 +3882,10 @@ de lohn is noch net do, kannsch emol gucke
 de lohnkoschte laafe uns devu was kenne mer do mache
 de parkplatz an de baustell is voll wo soll isch mich hiestelle
 de plan stimmt hinne un vorne net
+de schicht is durch trog s ei
 de sperrung geht vun tein bet twee, seggt de Buerleiter
 de stopfmaschin duad nimma, hydraulik lafft aus
+de tour vom enno is vorbei trog s ei
 de unde pot să-mi cumpăr bocanci
 de zuschlag fer de samschdag war doch frieher heecher oder
 dem Bus sei reife sin glatt, der muss in die werkstatt
@@ -4008,6 +4013,7 @@ der tüv für den anhänger is im februar fällig erinner mich zwei wochen vorhe
 der unimog hat tüv nächste woche wer fährt ihn hin
 der urlaub von alba geht von mir aus klar
 der vergessene Tag kommt wieder hinein, und nur er
+der weg zum gleis ist vereist
 der wetter bericht sagt sturm für donners tag sollen wir das gerüst trotzdem auf bauen oder warten
 der zaun am lager platz ist repariert
 der zaun in testdorf ist umgefallen, wer kümmert sich
@@ -4089,6 +4095,7 @@ die erinnerung morgen brauch ich nicht mehr
 die erste hilfe tasche ist auf gefüllt worden
 die fahrer sind noch nicht da
 die fahrt steht schon, nur alba fehlt noch drauf
+die fahrt von arvid ist durch trag sie ein
 die farbe an der warnweste wird immer blasser
 die folie liegt auf dem lager
 die funk geräte sind alle geladen und im koffer
@@ -4401,6 +4408,7 @@ frohes neues schon mal an alle im büro
 früher hab ich mir mal den Finger geschnitten da war ich beim alten Betrieb
 frühstück gibts erst ab sieben wir müssen um vier los was nun
 fuel money approved
+fuhre von linus ist erledigt bitte eintragen
 fundsache: ein handschuh und ne mütze im bauwagen
 funk ist tot
 funkgerät akku hält nicht mehr
@@ -4526,7 +4534,10 @@ gibts tankbelege ohne kennzeichen dann schick mir die
 gibts was neues
 gibts was neues für mich
 gitter kaputt 3 stück
+glatt am zugang zur baustelle
 glatteis am bahnsteig
+glatteis auf dem parkplatz bitte streuen
+glatteis vor der unterkunft
 gleis 3 ist gesperrt
 gleis drei gesperrt
 gleis drei is fertig sag das der einsatzleitung
@@ -6221,6 +6232,7 @@ quittung verlegt
 quittung verloren
 radio im bus spielt nur noch schlager rette mich
 ramadan steht an kann ich lieber nachts arbeiten
+rampe ist rutschig wegen eis
 rauchmelder im büro piept, batterie fast leer, ersatz is im schrank
 rechne mal aus was ich bei zwölf nächten rauskrieg
 rechne mir aus was fünf leute drei tage mit hotel kosten
@@ -6627,6 +6639,9 @@ treffpunkt is falsch da is keiner
 treffpunkt morgen in musterstadt um 6 am bahnhof
 treffpunkt morgen testdorf 6:30 am tor 2, allen sagen
 treffpunkt wo ist
+treppe am bahnhof glatt kein streugut da
+trog de stund ei
+trog mei fahrt ei
 trägt man das orange auch im hochsommer komplett
 tu peux voir avec le bureau pour mes congés
 ubersetzen an piet gleis gesperrt
