@@ -20,6 +20,7 @@ export const GELD_WIDERRUF = Object.freeze({
   vorschussAblehnen: { porte: "vorschussAblehnenZurueck", text: "Die Ablehnung zurücknehmen" },
   istZeitSetzen: { porte: "istZeitSetzenZurueck", text: "Die frühere Arbeitszeit wieder eintragen" },
   istZeitenFreigeben: { porte: "istZeitenFreigebenZurueck", text: "Die Freigabe der Ist-Zeiten zurücknehmen" },
+  vorschuesseEintragen: { porte: "vorschuesseEintragenZurueck", text: "Diese neuen Vorschüsse wieder löschen" },
   vorschussEintragen: { porte: "vorschussEintragenZurueck", text: "Den neuen Vorschuss wieder löschen" },
   vorschussLoeschen: { porte: "vorschussLoeschenZurueck", text: "Den Vorschuss wieder eintragen" },
   vorschussVomLohn: { porte: "vorschussVomLohnZurueck", text: "Den Abzug zurücknehmen" },

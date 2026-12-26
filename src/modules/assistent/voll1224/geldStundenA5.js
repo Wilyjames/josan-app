@@ -5,7 +5,7 @@ import { TAGWORT, tagLesen, txt, klein, nein, stand, kwIm, rufNeu, RUECKNAHME } 
 import { eine, euro, betragIm, monatText, kurz, wer, tagWort } from "./geldHilfe.js";
 import { berlinTag, berlinTagPlus, isoDay, dayDate } from "../../../lib/dates.js";
 
-export const STUNDEN_TUER = Object.freeze({ IST: "istZeitSetzen", FREI: "istZeitenFreigeben", VOR: "vorschussEintragen", VOR_WEG: "vorschussLoeschen" });
+export const STUNDEN_TUER = Object.freeze({ IST: "istZeitSetzen", FREI: "istZeitenFreigeben", VOR: "vorschussEintragen", VOR_VIELE: "vorschuesseEintragen", VOR_WEG: "vorschussLoeschen" });
 const NICHT = "Die Ist-Zeiten sind nicht gelesen. Es wird nichts geändert.", VOR_NICHT = "Die Vorschüsse sind nicht gelesen. Es wird nichts geändert.";
 const WT = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], pad = (n) => String(n).padStart(2, "0");
 const uhr = (min) => `${pad(Math.floor((((min % 1440) + 1440) % 1440) / 60))}:${pad((((min % 1440) + 1440) % 1440) % 60)}`, minuten = (s) => { const m = /^(\d{1,2})(?::(\d{2}))?/.exec(txt(s)); return m ? +m[1] * 60 + +(m[2] || 0) : null; };
@@ -149,6 +149,17 @@ export const stundenTueren = () => ({
     try { a = await R.antragStellen({ typ: "vorschuss", id: ruf, mitarbeiterId: maId, name, betrag, grund, schichtRef: null, zielMitarbeiterId: null, dateiId: null, fname: null }); } catch (e) { return nein("abgelehnt", fehler(e)); }
     if (a.id !== ruf) return nein("schon_da", "Ein gleicher Antrag ist gerade eben schon eingegangen. Es wurde kein zweiter eingetragen."); if (a.status === "genehmigt") return { ok: true, neu: false, id: a.id };
     try { const r = await R.antragBearbeiten({ id: a.id, status: "genehmigt", notiz: "", bearbeitetVon: profil, ...(abzugMonat ? { abzugMonat } : {}) }); return { ok: true, neu: true, id: a.id, am: (r && r.updatedAt) || null }; } catch (e) { return { ok: true, neu: true, id: a.id, hinweis: `Eingetragen, aber noch nicht genehmigt: ${fehler(e)}` }; }
+  },
+  // S1 26.12 : der Vorschuss für viele. Geprüft wird jede Person wie allein ; eingetragen wird einmal, für alle oder für niemand.
+  [STUNDEN_TUER.VOR_VIELE]: async ({ liste = [], abzugMonat = null, profil } = {}) => {
+    if (!(await darfVor(profil))) return nein("recht", "Einen Vorschuss trägt die Lohnbuchhaltung oder die Geschäftsführung ein."); let r;
+    try { r = await (await antragRepo()).antragStellen({ viele: liste.map((e) => ({ id: e.ruf, mitarbeiterId: e.maId, name: e.name, betrag: e.betrag, grund: e.grund })), bearbeitetVon: profil, abzugMonat }); } catch (e) { return nein("abgelehnt", `${fehler(e)} Es ist für niemanden etwas eingetragen.`); }
+    return { ok: true, neu: r.neu.length > 0, ids: r.neu, ...(r.offen.length ? { hinweis: `Eingetragen, aber noch nicht genehmigt: ${r.offen.join(", ")}${r.fehler ? `. ${fehler(r.fehler)}` : ""}` } : {}) };
+  },
+  vorschuesseEintragenZurueck: async ({ profil, ergebnis } = {}) => {
+    const ids = (ergebnis && ergebnis.ids) || []; if (!ids.length) return nein("nichts", "Hier ist nichts zurückzunehmen."); const l = await vorschuesse(null); if (!l) return nein("nicht_gelesen", VOR_NICHT); const da = l.filter((x) => x && ids.includes(x.id) && !x.geloescht); if (!da.length) return { ok: true, hinweis: "Die Einträge sind schon weg." };
+    const ab = da.filter((a) => (a.abzuege || []).length || a.abzugMonat); if (ab.length) return nein("abgezogen", `Schon vom Lohn abgezogen: ${ab.map((a) => a.name).join(", ")}. Nimm zuerst den Abzug zurück.`); if (!(await darfVor(profil))) return nein("recht", "Das darf dein Profil nicht.");
+    try { await (await antragRepo()).antragLoeschen(da.map((a) => a.id), RUECKNAHME); } catch (e) { return nein("abgelehnt", fehler(e)); } return { ok: true };
   },
   vorschussEintragenZurueck: async ({ profil, ergebnis } = {}) => {
     if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen."); const l = await vorschuesse(null), a = l && l.find((x) => x && x.id === ergebnis.id); if (!l) return nein("nicht_gelesen", VOR_NICHT); if (!a || a.geloescht) return { ok: true, hinweis: "Der Eintrag ist schon weg." };

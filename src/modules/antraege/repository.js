@@ -274,6 +274,41 @@ async function entfallenFolgen(treffer, { grund, akteur = null, demandeurMelden 
   }
 }
 
+/** S1 26.12 (Auftrag von COORD) — EIN VORSCHUSS FÜR VIELE. 22 Personen waren 22-mal eintragen, läuten, genehmigen, 15 Sekunden.
+ *  Dieselben Prüfungen je Person wie `antragStellen` und `antragBearbeiten`, dieselben Zeilen : beantragt, dann genehmigt (der Server sieht denselben Weg). Fällt eine Person durch, wird für niemanden etwas eingetragen.
+ *  Die Glocke « Neuer Vorschuss-Antrag » entfällt : sie wurde im selben Atemzug zurückgezogen. Spur und die übrigen Glocken gehen danach im Hintergrund. → { zeilen, offen: [Namen, die noch auf ein Ja warten] } */
+async function vorschuesseStellen({ viele, bearbeitetVon = null, abzugMonat = null }) {
+  const S = norm(await sGet(SONSTIGE_KEY, null)), jetztIso = jetzt(), rolle = genannteRolle(bearbeitetVon), neue = [], fertig = [];
+  if (rolle && !kannBearbeiten(rolle, "vorschuss")) throw new Error(nichtZustaendigText("vorschuss"));
+  for (const a of viele) {
+    const da = S.antraege.find((x) => x.id === a.id); if (da) { fertig.push(da); continue; }
+    const v = { ...a, typ: "vorschuss" }, fehler = antragFehler(v); if (fehler) throw new Error(`${clean(a.name)}: ${fehler}`);
+    const heute = offenerVorschussAmTag([...S.antraege, ...neue], v, jetztIso); if (heute) throw new Error(`${clean(a.name)}: ${vorschussHeuteSchonText(heute)}`);
+    neue.push({ id: a.id, mitarbeiterId: a.mitarbeiterId || null, name: clean(a.name) || null, typ: "vorschuss", betrag: betragZahl(a.betrag), schichtRef: null, zielMitarbeiterId: null, grund: clean(a.grund) || null, status: "beantragt",
+      kollegeAntwort: null, kollegeAm: null, kollegeGrund: null, dateiId: null, fname: null, bearbeitetVon: null, bearbeitungNotiz: null, createdAt: jetztIso, updatedAt: jetztIso });
+  }
+  if (!neue.length) return { zeilen: fertig, neu: [], offen: [] };
+  await sSet(SONSTIGE_KEY, { ...S, antraege: [...S.antraege, ...neue] });
+  const monat = /^\d{4}-\d{2}$/.test(abzugMonat || "") ? `${abzugMonat}-15` : "", ja = new Map(), offen = [];
+  for (const a of neue) { if (eigenerVorschussFehler(a, "genehmigt")) { offen.push(a.name); continue; } const am = jetzt(), faellig = abzugFaelligkeit(am); ja.set(a.id, { ...a, status: "genehmigt", bearbeitetVon, updatedAt: am, entschiedenAm: am, abzugFaellig: monat > faellig ? monat : faellig }); }
+  let gescheitert = null; if (ja.size) try { const S2 = norm(await sGet(SONSTIGE_KEY, null)); await sSet(SONSTIGE_KEY, { ...S2, antraege: S2.antraege.map((x) => ja.get(x.id) || x) }); } catch (e) { gescheitert = e; }
+  (async () => { for (const a of neue) {
+    const g = gescheitert ? null : ja.get(a.id); await spure({ aktion: "antrag_gestellt", akteur: a.name, rolle: "mitarbeiter", nachher: a.status, ref: { antragId: a.id, typ: a.typ }, grund: a.grund, dateien: null }); if (!g) continue;
+    await spure({ aktion: "antrag_genehmigt", akteur: bearbeitetVon, vorher: a.status, nachher: g.status, grund: null, ref: { antragId: a.id, typ: a.typ, name: a.name } });
+    if (g.mitarbeiterId) await melde({ an: "ma:" + g.mitarbeiterId, typ: "antrag_entschieden", prioritaet: "info", id: "antrag-entscheid:" + g.id, titel: "Vorschuss-Antrag genehmigt", text: bearbeitetVon ? `(${DROLE_LABEL[bearbeitetVon] || bearbeitetVon})` : "", ziel: { tab: "antr" } });
+    for (const drole of abzugLeser()) await melde({ an: "dispo:" + drole, typ: "vorschuss_genehmigt", prioritaet: "wichtig", id: kreisGlockenId("antrag-lohn:" + g.id, drole, "lohn"), titel: "Vorschuss genehmigt — vom Lohn abziehen", text: `${g.name || "Mitarbeiter"} — ${euro(g.betrag)} · fällig ${berlinDatum(g.abzugFaellig)}`, ziel: { view: "lohnauto" } });
+  } })().catch((e) => console.warn("[antraege-viele]", e));
+  return { zeilen: [...fertig, ...neue.map((a) => (gescheitert ? a : ja.get(a.id) || a))], neu: neue.map((a) => a.id), offen: gescheitert ? neue.map((a) => a.name) : offen, ...(gescheitert ? { fehler: gescheitert } : {}) };
+}
+/** Das Zurück : alle in den Papierkorb oder keiner. */
+async function vorschuesseLoeschen(ids, grund) {
+  if (!clean(grund)) throw new Error("Grund ist Pflicht"); const S = norm(await sGet(SONSTIGE_KEY, null)), W = new Set(ids), weg = S.antraege.filter((x) => W.has(x.id) && !x.geloescht); if (!weg.length) return [];
+  for (const a of weg) loeschSperre(abzuegeVon(a)); const am = jetzt();
+  await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => (W.has(x.id) && !x.geloescht ? { ...x, geloescht: true, deletedAt: am, updatedAt: am, loeschGrund: clean(grund) } : x)) });
+  (async () => { await zieheGlockenZurueck(weg.flatMap((a) => [...zyklusMeldungen(a.id), "antrag-entscheid:" + a.id])); for (const a of weg) { await spure({ aktion: "antrag_geloescht", vorher: a.status, nachher: "geloescht", grund: clean(grund), ref: { antragId: a.id, typ: a.typ, name: a.name } }); if (a.mitarbeiterId) await melde({ an: "ma:" + a.mitarbeiterId, typ: "antrag_geloescht", prioritaet: "wichtig", id: "antrag-geloescht:" + a.id, titel: "Vorschuss-Antrag zurückgezogen", text: "Der Antrag ist nicht mehr im System." + (a.grund ? ` · ${a.grund}` : ""), ziel: { tab: "antr" } }); } })().catch((e) => console.warn("[antraege-viele]", e));
+  return weg.map((a) => a.id);
+}
+
 const kv = {
   async uebersicht(gelesen = null) {
     const S = gelesen || norm(await sGet(SONSTIGE_KEY, null));
@@ -300,6 +335,7 @@ const kv = {
   // ---------- Anträge ----------
   /** Côté MA : déposer un Antrag (status beantragt). */
   async antragStellen(a) {
+    if (a && Array.isArray(a.viele)) return vorschuesseStellen(a);   // S1 26.12 : ein Vorschuss für viele, zwei Schreiben statt vier je Person
     const fehler = antragFehler(a);
     if (fehler) throw new Error(fehler);
     // n°245 — `antragFehler` est une règle de FORME (le Grund ET la Schicht,
@@ -1248,6 +1284,7 @@ const kv = {
   //  dans le Papierkorb, et `antragWiederherstellen` la ramène telle quelle.
   // ============================================================
   async antragLoeschen(id, grund) {
+    if (Array.isArray(id)) return vorschuesseLoeschen(id, grund);   // S1 26.12 : das Zurück für viele, ein Schreiben
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const alt = S.antraege.find((x) => x.id === id && !x.geloescht);
     // 23.09.2026 (Gate Sweep ⑦) — UN ANTRAG DÉJÀ À LA CORBEILLE N'Y RETOURNE

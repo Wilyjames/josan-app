@@ -1,7 +1,7 @@
 // S1, 26.12.2026 (Auftrag von COORD) — « ALLE », « ALLE AUSSER HANNO », « MAX UND ERIKA » bei Vorschuss, Überstunden, Lohn, Plan und Nachricht.
 // Ein Auftrag über mehrere liest jede Person einzeln, mit demselben Leser und derselben Tür wie einzeln gesagt : dieselben Grenzen, dasselbe Zurück. Die Karte nennt alle, für die es gilt,
 // wer nicht dabei sein soll, und bei wem es nicht geht. Nichts wird geschrieben ohne das Ja.
-import { txt, klein, maVon, orteImSatz, homonym } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { VORN, ausserIm } from "./ausser1226.js"; import { euro } from "./geldHilfe.js";
+import { txt, klein, maVon, orteImSatz, homonym } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { VORN, ausserIm } from "./ausser1226.js"; import { euro, monatText } from "./geldHilfe.js";
 const L = (x) => (Array.isArray(x) ? x : []), G = "(?:all(?:e[nrms]?)?|olle[nr]?|sämtliche[nrms]?|jede[nrms]?)";
 const ALLE = new RegExp(`(?:^|[\\s,])${G}(?=[\\s,.!]|$)`, "iu"), NENNT = new RegExp(`(?:^|[\\s,(])${VORN}\\s+(?!(?:einen?\\s+)?(?:grund|abzug|nachricht|stundens|vorschuss|überst))`, "iu"), VERBUNDEN = /\p{L}\s*(?:,|&|\s(?:und|sowie)\s)\s*(?:(?:von|für|dem|den|der|herrn?|frau|bei)\s+)*\p{Lu}?\p{L}/iu;
 /** « alle Helfer », « alle in Hanau », « alle Teamleiter » : ein Teil der Leute, den diese Aufträge nicht kennen. */
@@ -26,6 +26,10 @@ export const istGruppe = (satz, welt) => { const g = gruppeIm(satz, welt); retur
 const merken = (f) => { const da = new Map(); return (...x) => { const k = JSON.stringify(x); if (!da.has(k)) da.set(k, Promise.resolve(f(...x))); return da.get(k); }; };
 const grundKurz = (t, name) => txt(txt(t).split(/\s(?:Zum Beispiel:|Das geht:|Den Antrag stellt)/u)[0].replace(new RegExp(`^(?:Von\\s+|Bei\\s+)?${name.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}\\s+`, "u"), "")).replace(/\.$/u, "");
 const namen = (l) => l.join(", "), NICHT_GELESEN = /nicht (?:ganz |vollständig )?gelesen|gehört nicht zu deinem|wer die Beträge je Person|entscheidet die Lohnbuchhaltung|trägt die Lohnbuchhaltung/iu;
+/** Neue Vorschüsse für mehrere : ein Schritt, ein Eintrag für alle oder für niemand (geldStundenA5.js) ; jeder andere Schritt bleibt je Person. */
+const zusammen = (S) => { const V = S.filter((s) => s.porte === "vorschussEintragen"); if (V.length < 2 || new Set(V.map((s) => s.args.abzugMonat || "")).size > 1) return S; const { ruf, maId, name, betrag, grund, ...rest } = V[0].args, gleich = V.every((s) => s.args.betrag === betrag); void [ruf, maId, name, grund];
+  const eins = { porte: "vorschuesseEintragen", args: { ...rest, liste: V.map((s) => ({ ruf: s.args.ruf, maId: s.args.maId, name: s.args.name, betrag: s.args.betrag, grund: s.args.grund })) }, text: `${gleich ? `Einen Vorschuss von ${euro(betrag)}` : "Die Vorschüsse"} für ${V.length} Personen eintragen und genehmigen${rest.abzugMonat ? `, Abzug im Lohn ${monatText(rest.abzugMonat)}` : ""}` };
+  return S.flatMap((s) => (s === V[0] ? [eins] : V.includes(s) ? [] : [s])); };
 /**
  *  Der Leser einer Person wird zum Leser für mehrere.
  *  @param einer der Leser einer Person ; er fragt `eine()` (geldHilfe.js), und die gibt `o.nur.person`
@@ -50,7 +54,7 @@ export const jeder = (einer, wie = {}) => async (o) => {
   const n = new Set(geht.map((x) => x.z.person.name)).size, summe = geht.flatMap((x) => x.S).reduce((s, y) => s + Math.round((Number(y.args && y.args.betrag) || 0) * 100), 0) / 100;
   const gemein = geht.length > 1 ? zeilenVon(geht[0]).filter(([k, v]) => gleich(k, v)) : zeilenVon(geht[0]).filter(([k]) => !JE.test(k)), offen = []; const sage = (t) => { if (!offen.includes(t)) offen.push(t); };
   for (const x of geht) for (const t0 of L(x.r.offen)) { const p = x.z.person.name, t = n > 1 && t0.startsWith(`${p} bekommt`) ? t0.replace(`${p} bekommt`, "Jede Person bekommt") : t0, alleSo = geht.every((y) => L(y.r.offen).includes(t0)); sage(t !== t0 || alleSo || geht.length === 1 ? t : `${p}: ${t}`); }
-  return { zeilen: [[`Für ${n} ${n === 1 ? "Person" : "Personen"}`, wen.join(/: /u.test(wen.join("")) ? "; " : ", ")], ...raus, ...gemein, ...(summe && geht.length > 1 ? [["Zusammen", euro(summe)]] : []), ...leer, ...wort], offen, schritte: geht.flatMap((x) => x.S) };
+  return { zeilen: [[`Für ${n} ${n === 1 ? "Person" : "Personen"}`, wen.join(/: /u.test(wen.join("")) ? "; " : ", ")], ...raus, ...gemein, ...(summe && geht.length > 1 ? [["Zusammen", euro(summe)]] : []), ...leer, ...wort], offen, schritte: zusammen(geht.flatMap((x) => x.S)) };
 };
 /** Die Leser, die eine Gruppe selbst lesen (unterwegs.js) : die Nummern der Karten. */
 export const JE_KARTEN = Object.freeze(new Set(["vorschuss-neu", "vorschuss-ja", "vorschuss-nein", "vorschuss-abzug", "azk-auszahlen", "azk-vortragen", "azk-ausgleichen", "azk-minus-lassen", "lohn-freigeben", "lohnabrechnung-da", "pl_raus"]));

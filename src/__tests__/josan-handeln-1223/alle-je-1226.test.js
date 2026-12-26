@@ -82,3 +82,11 @@ it("Stundensatz für zwei mit Namen", async () => {
   MEM["state:lohnsaetze"] = { loehne: { m1: { std: 20 } } }; const b = await karte("Setz den Stundensatz von Max und Erika auf 15 Euro ab Januar", "stundensatz"); expect(b.blockiert, grund(b)).toBe(false); expect(Z(b)).toEqual([["Für 2 Personen", "Max Muster: bisher 20,00 €; Erika Beispiel: bisher kein Stundensatz"], ["Neuer Stundensatz", "15,00 €"], ["Gilt ab", "01.01.2027"]]);
   const l = await ja(b); expect(l.ok, JSON.stringify(l.bericht)).toBe(true); expect((MEM["state:lohnkonditionen"] || []).map((k) => [k.mitarbeiterId, k.wert])).toEqual([["m1", 15], ["m2", 15]]); expect((await zurueck(l)).ok).toBe(true);
 });
+it("Vorschuss für viele : ein Schritt ; hat inzwischen einer denselben Antrag gestellt, wird für niemanden etwas eingetragen", async () => {
+  MEM["state:sonstige_antraege"] = { antraege: [] }; const b = await karte("Trag für alle 50 Euro Vorschuss ein, außer für Hanno", "vorschuss-neu"); expect(b.auftrag.schritte.map((s) => [s.porte, s.text])).toEqual([["vorschuesseEintragen", "Einen Vorschuss von 50,00 € für 3 Personen eintragen und genehmigen"]]);
+  MEM["state:sonstige_antraege"] = { antraege: [A("v9", "m2", 50, { createdAt: new Date().toISOString() })] }; const l = await ja(b); expect(l.ok).toBe(false); expect(JSON.stringify(l.bericht)).toContain("Es ist für niemanden etwas eingetragen."); expect(S()).toEqual([["m2", 50, "beantragt"]]);
+});
+it("Vorschuss für viele : zurück geht es nicht mehr, wenn einer schon vom Lohn abgezogen ist", async () => {
+  MEM["state:sonstige_antraege"] = { antraege: [] }; const l = await ja(await karte("Trag für alle 50 Euro Vorschuss ein, außer für Hanno", "vorschuss-neu")); expect(l.ok).toBe(true); const M = MEM["state:sonstige_antraege"]; MEM["state:sonstige_antraege"] = { ...M, antraege: M.antraege.map((a) => (a.mitarbeiterId === "m2" ? { ...a, abzugMonat: "2026-12" } : a)) };
+  const z = await zurueck(l); expect(z.ok).toBe(false); expect(JSON.stringify(z)).toContain("Schon vom Lohn abgezogen: Erika Beispiel"); expect(MEM["state:sonstige_antraege"].antraege.filter((a) => a.geloescht)).toEqual([]);
+});
