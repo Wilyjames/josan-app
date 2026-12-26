@@ -1,5 +1,5 @@
 // WILY · FUHRPARK, KRAFTSTOFF, MATERIAL : die eine Tür für die Leser der Sachen (Z1, 25.12.2026). Je Bereich ein Leser ; hier nur, wann er sprechen darf. PUR.
-import { fuhrWort, rufnamen, sachen } from "./fuhrWort1225.js"; import { kraftWort } from "./kraftWort1225.js"; import { materialWort } from "./materialWort1225.js"; import { mehrWort } from "./mehrWort1225.js";
+import { nummerKlar } from "./selbstKorrektur.js"; import { fuhrWort, rufnamen, sachen } from "./fuhrWort1225.js"; import { kraftWort } from "./kraftWort1225.js"; import { materialWort } from "./materialWort1225.js"; import { mehrWort } from "./mehrWort1225.js";
 import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { freiWort, glattWort } from "./freiWort1225.js";
 const LESER = [mehrWort, fuhrWort, kraftWort, materialWort], VERB = /^(?:bitte\s+)?(?:trag|sperr|bring|gib|nimm|tausch|fordere?|lehn|genehmig|verschieb|sag|leg|buch|änder|setz|lösch|bereite?|erfass|bestell|mach|stell|notier|meld|streich|storn|weis|hol|zieh)\p{L}*\s/iu;
 /** Wily wartet auf einen freien Text (Nachricht, Aufgabe, Notiz) : was jetzt kommt, ist dieser Text, auch wenn er wie ein Auftrag klingt. */
@@ -23,17 +23,18 @@ export const nurFrageRessourcen = (q) => { const s = String(q || "").trim().repl
 const SEIT = /(?:^|\s)(?:(?:schon\s+)?seit\s+)?(vorgestern|gestern)(?:\s+(?:früh|abend|mittag|morgen|nacht))?(?!\p{L})|(?:^|\s)(?:schon\s+)?(?:seit\s+(?:letzte[nrm]\s+)?|(?:am\s+)?letzten\s+)(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?!\p{L})/iu, WT = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"];
 const NOTIER = /[,;.]?\s*(?:bitte\s+)?(?:notier|vermerk|trag|schreib)\p{L}*\s+(?:das|es|des|dir\s+das)(?:\s+(?:bitte|mal|ein|auf))*[\s.!]*$/iu;
 function tagWar(q, o) {
-  if ((o && o.weiter) || /\?\s*$/u.test(q) || /\d{1,2}\.\s?\d{1,2}\.|notiz/iu.test(q)) return null; const m = SEIT.exec(q), n = NOTIER.test(q); if (!m && !n) return null;
+  if ((o && o.weiter && (FREITEXT.test(o.weiter) || !nennt(q, o))) || /\?\s*$/u.test(q) || /\d{1,2}\.\s?\d{1,2}\.|notiz/iu.test(q)) return null; const m = SEIT.exec(q), n = NOTIER.test(q); if (!m && !n) return null;
   const heute = berlinTag((o && o.jetzt) || new Date()), i = m && m[2] ? WT.indexOf(m[2].toLowerCase()) : -1, tag = !m ? "" : berlinTagPlus(heute, m[1] ? (m[1].toLowerCase() === "gestern" ? -1 : -2) : -(((new Date(`${heute}T12:00:00Z`).getUTCDay() - i + 7) % 7) || 7)).split("-").reverse().join("."), rest = (m ? q.replace(m[0], " ") : q).replace(NOTIER, "").replace(/\s+/gu, " ").trim(); if (!sachen(rest, o).autos.length) return null;
   const A = sachen(rest, o).autos.map((a) => a.wort), kl = rest.toLowerCase(); if (A.length === 1 && tag) {
     if (/(?:^|\s)(?:war|waren|gewesen)(?!\p{L}).*werkstatt[\s.!]*$|werkstatt\s+(?:war|gewesen)[\s.!]*$/u.test(kl) && !/nicht|noch|fertig|zurück/u.test(kl)) return { kopf: `${A[0]}, ${tag}`, frage: "Was wurde in der Werkstatt gemacht? Dann trage ich es ein.", weiter: `Wartung eintragen bei ${A[0]} am ${tag}: `, fest: true };
     const G = /(bremsen?|motor|auspuff|kupplung|getriebe|lenkung|heizung|klimaanlage|tür|gurt|reifen)\s.*?(quietsch\p{L}*|klapper\p{L}*|schleif\p{L}*|ruckel\p{L}*|knirsch\p{L}*|qualm\p{L}*|streik\p{L}*|klemm\p{L}*|pfeif\p{L}*)/u.exec(kl); if (G) return { satz: `Schaden eintragen an ${A[0]} am ${tag}: ${G[1].replace(/^./u, (c) => c.toUpperCase())} ${G[2]}` };
   }
-  const r = ressourcenWort(rest, o); if (!r || !r.satz) return null; const am = tag ? ` am ${tag}` : "", W = /^Melde (.+?) am (.+) als repariert$/su.exec(r.satz); if (W && /tausch|wechsel|erneuert|neu(?!\p{L})/iu.test(rest)) return { ...r, satz: `Wartung eintragen bei ${W[2]}${am}: ${W[1]} erneuert` };
+  const r = ressourcenWort(rest, { ...o, weiter: "" }); if (!r || !r.satz) return null; const am = tag ? ` am ${tag}` : "", W = /^Melde (.+?) am (.+) als repariert$/su.exec(r.satz); if (W && /tausch|wechsel|erneuert|neu(?!\p{L})/iu.test(rest)) return { ...r, satz: `Wartung eintragen bei ${W[2]}${am}: ${W[1]} erneuert` };
   const F = /^(Schaden eintragen an|Panne eintragen für|Wartung eintragen bei) ([^:]+?)( am \d{2}\.\d{2}\.\d{4})?: (.+)$/su.exec(r.satz); if (!F) return null;
   return { ...r, satz: F[1].startsWith("Panne") ? `${F[1]} ${F[2]}: ${F[4]}${tag ? `, seit ${tag}` : ""}` : `${F[1]} ${F[2]}${am || F[3] || ""}: ${F[4]}` };   // eine Panne hat auf ihrer Karte keinen eigenen Tag : er steht im Text
 }
-export function ressourcenWort(q, o = {}) {
+export function ressourcenWort(gesagt, o = {}) {
+  const q = nummerKlar(gesagt);
   if (!(o && o.weiter) && nurFrageRessourcen(q)) return null;
   const war = tagWar(txt(q), o); if (war) return war;
   if (MERKEN.test(txt(q))) return null; const w = o.weiter || ""; const g = glattWort(q, o); for (const [l, s] of [[freiWort, g], ...LESER.map((x) => [x, q]), ...(g === q ? [] : LESER.map((x) => [x, g]))]) { const r = l(s, o); if (!r) continue; if (unbekannt(q, r, o)) return null; if (w && ((/:\s*$/u.test(w) && !VERB.test(q) && !(r.satz && !FREITEXT.test(w) && nennt(q, o))) || q.trim().split(/\s+/u).length < 3)) return null; return r.satz ? { ...r, satz: r.satz.replace(/((?:Schaden|Panne) eintragen .*\s)eine(?=\s+(?:kratzer|schaden|platten|steinschlag|riss|spiegel|blinker|reifen|motorschaden)(?!\p{L}))/iu, "$1einen").replace(/^Trag die Versicherung für (.{3,40}?) ein: /u, "Trag für $1 die Versicherung ein, ") } : r; } return null;
