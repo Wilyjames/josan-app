@@ -1,0 +1,25 @@
+// Z1, 26.12.2026 — « Wir brauchen dringend Absperrgitter » : Wily fragt, wie viele, und setzt nie einen Tag, den niemand gesagt hat.
+import { beforeAll, expect, it } from "vitest";
+import * as L from "./_lies1225.js"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";
+import { brauchtSache, brauchtWieviel } from "../../modules/assistent/voll1224/sachenFrage1226.js";
+const { lies, jetzt } = L; beforeAll(async () => { const K = { ...L.KARTE, "josan:wissen_voll_1213": "an", "josan:wily_trainiert_1225": "an" }; schalterLeserSetzen(() => K); _readFromFuerBank(K); await L.laden(); L.firmaSetzen(); }, 60000);
+const DATUM = /\d{1,2}\.\d{1,2}\.|heute|morgen/iu;
+it.each(["Wir brauchen dringend Absperrgitter", "Wir brauchen dringend Absperrgitter, frag die an.", "wir brauchen absperrgitter", "Wir brauchen dringend Funkgeräte, frag die an.", "Uns fehlen hier Absperrgitter, frag welche an", "Uns fehlen Handlampen"])("%s : wie viele, und kein Tag", (s) => {
+  for (const d of ["einsatzleiter", "chefin", "material"]) { const r = lies(s, d); expect(r.text).toMatch(/wie viele/iu); expect(r.text).not.toMatch(DATUM); }
+});
+it("mit Baustelle fragt er nur die Menge, mit Menge nur die Baustelle", () => {
+  expect(lies("Wir brauchen dringend Absperrgitter für Musterstadt", "einsatzleiter").text).toMatch(/Wie viele Absperrgitter für Musterstadt Gbf\?/u);
+  for (const s of ["Wir brauchen dringend 20 Absperrgitter", "Fordere zwölf Absperrgitter an"]) { const r = lies(s, "einsatzleiter"); expect(r.text).toMatch(/Für welche Baustelle\?/u); expect(r.knoepfe[0]).not.toMatch(DATUM); }
+});
+it("die Antwort führt weiter : erst der Tag, dann die Karte", () => {
+  for (const was of ["Absperrgitter", "Funkgeräte"]) {
+    expect(lies(`Trag Bedarf ein: ${was} 20`, "einsatzleiter").text).toMatch(/Für welche Baustelle/u);
+    expect(lies(`Trag Bedarf ein: ${was} 20 für Musterstadt`, "einsatzleiter").text).toMatch(/Bis wann braucht Musterstadt Gbf 20/u);
+    expect(lies(`Trag Bedarf ein: ${was} für Musterstadt`, "einsatzleiter").text).toMatch(/Wie viele/u);
+    const r = lies(`Trag Bedarf ein: ${was} 20 für Musterstadt bis Montag`, "einsatzleiter"); expect([r.ziel, r.satz]).toEqual(["g:bedarf", `Lege den Bedarf für Musterstadt Gbf an: 20 ${was}, bis Montag`]);
+  }
+});
+it("Leute, Autos, Papier und Geld bleiben, was sie waren", () => {
+  for (const s of ["Wir brauchen dringend zwei Mann, frag die an.", "Wir brauchen dringend Leute", "Wir brauchen dringend Fahrzeuge", "Wir brauchen dringend Diesel", "Wir brauchen dringend Urlaub", "Wir brauchen den Tankbeleg", "Brauchen wir Absperrgitter?", "Den Vorschlag für die Absperrbake brauchen wir nicht"]) expect(brauchtSache(s), s).toBe(null);
+  expect(brauchtWieviel("Wir brauchen dringend Absperrgitter", { welt: {}, kontext: { drole: "mitarbeiter" }, jetzt })).toBe(null);
+});
