@@ -1,0 +1,510 @@
+einsatzleiter	plan-f44	Welche Baustellen haben wir nächste Woche?	wie viele Leute brauchen wir da?	bezug_ort	da	Wie viele Leute brauchen wir nächste Woche auf den Baustellen?
+einsatzleiter	plan-f25	Wie viele Leute brauchen wir nächste Woche auf den Baustellen?	und haben wir die?	bezug_thema	die	Haben wir nächste Woche genug Leute für die Baustellen?
+einsatzleiter	g:po_frei	Nimm Arvid am Donnerstag raus	warte, Falk	person_korrigieren	Falk	Nimm Falk am Donnerstag raus
+einsatzleiter	g:po_frei	Nimm Falk am Donnerstag raus	wer kann dafür rein?	bezug_person	dafür	Wer kann am Donnerstag für Falk einspringen?
+einsatzleiter	plan-f54	Wo ist Sverre heute?	ruf ihn mal an	bezug_person	ihn	Ruf Sverre an
+einsatzleiter	-	Ruf Sverre an	dann schreib ihm er soll sich melden	bezug_person	ihm	Schreib Sverre, dass er sich melden soll
+einsatzleiter	g:po_zeit	Verschieb den Beginn in Musterstadt am Montag um eine Stunde nach hinten	zwei Stunden	wert	zwei Stunden	Verschieb den Beginn in Musterstadt am Montag um zwei Stunden nach hinten
+einsatzleiter	g:gruppe_schreiben	Schreib dem Team in Probeheim dass es morgen regnet	und dem in Testdorf auch	anderer_ort	Testdorf	Schreib dem Team in Testdorf dass es morgen regnet
+einsatzleiter	erinnern	Erinner mich morgen an den Anruf bei Kunde Eins	um neun	wert	9 Uhr	Erinner mich morgen um 9 Uhr an den Anruf bei Kunde Eins
+einsatzleiter	erinnern	Erinner mich morgen um 9 Uhr an den Anruf bei Kunde Eins	nein, besser zehn	wert	10 Uhr	Erinner mich morgen um 10 Uhr an den Anruf bei Kunde Eins
+einsatzleiter	plan-f70	Wer kann nachts arbeiten?	wer davon ist am Dienstag frei?	bezug_person	davon	Wer von denen, die nachts arbeiten können, ist am Dienstag frei?
+einsatzleiter	plan-f70	Wer von denen, die nachts arbeiten können, ist am Dienstag frei?	nimm den ersten	bezug_person	den ersten	Plan {p1} am Dienstag für die Nachtschicht ein
+material	mat-f13	Was kommt diese Woche zurück?	ist schon was davon da?	bezug_ding	davon	Was von dem Material, das diese Woche zurückkommt, ist schon da?
+material	mat-f13	Was von dem Material, das diese Woche zurückkommt, ist schon da?	buch die Warnleuchten zurück	bezug_ding	die Warnleuchten	Buch die Rückgabe der Warnleuchten
+lnb	ln-f1	Wie viele Nachweise fehlen für Testdorf?	seit wann?	bezug_thema	seit wann	Seit wann fehlen die Nachweise für Testdorf?
+lnb	ln-f1	Seit wann fehlen die Nachweise für Testdorf?	frag Joris wo die bleiben	bezug_ding	die	Schreib Joris und frag, wo die fehlenden Nachweise für Testdorf bleiben
+lnb	g:ln_nein	Lehn den Nachweis von Modellingen vom 21. Dezember ab	weil die Unterschrift fehlt	wert	Unterschrift fehlt	Lehn den Nachweis von Modellingen vom 21. Dezember ab, weil die Unterschrift fehlt
+kraftstoff	fuel-f20	Was haben wir im Dezember für Sprit ausgegeben?	für welche Autos?	bezug_thema	welche Autos	Für welche Autos haben wir im Dezember Sprit ausgegeben?
+kraftstoff	fuel-f20	Für welche Autos haben wir im Dezember Sprit ausgegeben?	welches schluckt am meisten?	bezug_thema	welches	Welches Auto verbraucht am meisten?
+chefin	unt-f10	Was hat uns Pension Probe bis jetzt gekostet?	und die anderen?	anderes_ding	die anderen	Was haben uns die anderen Unterkünfte bis jetzt gekostet?
+chefin	unt-f10	Was haben uns die anderen Unterkünfte bis jetzt gekostet?	welche lohnt sich nicht mehr?	bezug_ding	welche	Welche Unterkunft lohnt sich nicht mehr?
+chefin	pro-f20	Wie läuft Projekt Übung Drei?	wer ist der Kunde?	bezug_ding	der Kunde	Wer ist der Kunde von Projekt Übung Drei?
+chefin	pro-f22	Wer ist der Kunde von Projekt Übung Drei?	haben die alles bezahlt?	bezug_ding	die	Hat {k} alle Rechnungen bezahlt?
+chefin	pers-f6	Wer hat heute etwas eingereicht?	zeig mir das von Oda	nur	Oda	Zeig mir, was Oda heute eingereicht hat
+chefin	pers-f6	Zeig mir, was Oda heute eingereicht hat	das passt, genehmigen	bezug_ding	das	Genehmige den Antrag von Oda, der heute eingereicht wurde
+chefin	koo-f20	Haben wir noch offene Aufgaben?	welche ist die wichtigste?	bezug_ding	welche	Welche offene Aufgabe ist die wichtigste?
+chefin	koo-f20	Welche offene Aufgabe ist die wichtigste?	gib die an Enno	bezug_ding	die	Gib die Aufgabe {x} an Enno
+chefin	koo-f21	Gibt es was Neues?	und gestern?	anderer_tag	gestern	Was gab es gestern Neues?
+chefin	koo-f21	Was gab es gestern Neues?	was davon ist dringend?	bezug_ding	davon	Was von den Neuigkeiten von gestern ist dringend?
+teamleiter	pers-f37	Hat jeder seine Unterweisung?	wer nicht?	bezug_thema	wer nicht	Wer hat seine Unterweisung noch nicht gemacht?
+teamleiter	pers-f37	Wer hat seine Unterweisung noch nicht gemacht?	sag ihnen Bescheid	bezug_person	ihnen	Schreib {pp}, dass die Unterweisung noch fehlt
+teamleiter	-	Der Zug kam heute zwei Stunden später	das war Übungstal	wert	Übungstal	Der Zug in Übungstal kam heute zwei Stunden später
+teamleiter	-	Der Zug in Übungstal kam heute zwei Stunden später	schreib das auf	bezug_ding	das	Schreib ins Bautagebuch, dass der Zug in Übungstal heute zwei Stunden später kam
+teamleiter	mat-f3	Was brauche ich morgen an Material?	ist das alles da?	bezug_ding	das alles	Ist das Material, das ich morgen brauche, alles da?
+teamleiter	mat-f3	Ist das Material, das ich morgen brauche, alles da?	dann bestell den Rest	bezug_ding	den Rest	Bestell das Material, das für morgen noch fehlt
+unterkunft	unt-f2	Wie viele Betten sind frei?	in welchem Haus?	bezug_thema	welchem Haus	In welchem Haus sind Betten frei?
+unterkunft	unt-f2	In welchem Haus sind Betten frei?	und nächste Woche?	anderer_tag	nächste Woche	In welchem Haus sind nächste Woche Betten frei?
+fahrgemeinschaft	g:fg_dazu	Setz Ida am Montag bei Enno ins Auto	und Jaro auch	gleiche_aktion_person	Jaro	Setz Jaro am Montag bei Enno ins Auto
+fahrgemeinschaft	g:fg_dazu	Setz Jaro am Montag bei Enno ins Auto	um halb sechs Abfahrt	wert	5:30 Uhr	Setz die Abfahrt der Fahrt von Enno am Montag auf 5:30 Uhr
+statistiker	plan-f13	Wie viele Schichten hatten wir letzte Woche?	und davor?	anderer_tag	vorletzte Woche	Wie viele Schichten hatten wir vorletzte Woche?
+statistiker	plan-f13	Wie viele Schichten hatten wir vorletzte Woche?	mehr oder weniger?	bezug_thema	mehr oder weniger	Hatten wir letzte Woche mehr oder weniger Schichten als vorletzte Woche?
+lohn	lohn-f15	Wie hoch ist der Vorschuss von Joris?	wann wird der abgezogen?	bezug_ding	der	Wann wird der Vorschuss von Joris abgezogen?
+lohn	lohn-f15	Wann wird der Vorschuss von Joris abgezogen?	mach zwei Raten draus	bezug_ding	draus	Zieh den Vorschuss von Joris in zwei Raten ab
+lohn	g:stundensatz	Setz den Stundensatz von Cleo auf 15,50	ab dem ersten Januar	wert	ab 1. Januar	Setz den Stundensatz von Cleo ab 1. Januar auf 15,50
+lohn	g:stundensatz	Setz den Stundensatz von Cleo ab 1. Januar auf 15,50	ach nein, ab Februar	wert	ab Februar	Setz den Stundensatz von Cleo ab Februar auf 15,50
+lohn	lohn-f2	Ist der November schon abgeschlossen?	was fehlt noch?	bezug_thema	noch	Was fehlt noch, um den November abzuschließen?
+lohn	lohn-f2	Was fehlt noch, um den November abzuschließen?	mach das fertig	bezug_ding	das	Schließ den November ab
+verwaltung	g:aufnahme	Leg Tom Beispielmann als neuen Mitarbeiter an	er fängt am 1. Februar an	wert	ab 1. Februar	Leg Tom Beispielmann als neuen Mitarbeiter ab 1. Februar an
+verwaltung	-	Welche Verträge laufen aus?	bei wem?	bezug_thema	bei wem	Bei wem läuft der Vertrag aus?
+verwaltung	-	Bei wem läuft der Vertrag aus?	schreib es mir als Aufgabe auf	bezug_ding	es	Leg mir eine Aufgabe an: auslaufende Verträge prüfen
+verwaltung	pers-f31	Hat Falk seinen SiPo-Schein noch?	seit wann ist der abgelaufen?	bezug_ding	der	Seit wann ist der SiPo-Schein von Falk abgelaufen?
+verwaltung	pers-f31	Seit wann ist der SiPo-Schein von Falk abgelaufen?	meld ihn zur Schulung an	bezug_person	ihn	Meld Falk zur SiPo-Schulung an
+fuhrpark	fz-f7	Welche Schäden sind offen?	bei welchem Auto?	bezug_thema	welchem Auto	Bei welchem Auto ist ein Schaden offen?
+fuhrpark	fz-f7	Bei welchem Auto ist ein Schaden offen?	bring das morgen in die Werkstatt	bezug_ding	das	Bring {f} morgen in die Werkstatt
+fuhrpark	fz-f5	Was hat Kombi 3 dieses Jahr gekostet?	und Bus 6?	anderes_ding	Bus 6	Was hat Bus 6 dieses Jahr gekostet?
+fuhrpark	fz-f5	Was hat Bus 6 dieses Jahr gekostet?	welcher ist billiger?	bezug_ding	welcher	Welches Fahrzeug war dieses Jahr billiger, Kombi 3 oder Bus 6?
+fuhrpark	fz-f3	Wann muss Bus 6 zum TÜV?	mach einen Termin zwei Wochen vorher	bezug_ding	zwei Wochen vorher	Mach für Bus 6 einen TÜV-Termin zwei Wochen vor dem Ablauf
+projektmanager	pro-f15	Welcher Auftrag gehört zu Übung Zwei?	wie viele Stunden sind da drauf?	bezug_ding	da	Wie viele Stunden sind für den Auftrag von Übung Zwei geplant?
+projektmanager	pro-f3	Wie viele Stunden sind für den Auftrag von Übung Zwei geplant?	und beim anderen?	anderes_ding	der andere	Wie viele Stunden sind für den anderen Auftrag geplant?
+lohn	lohn-f14	Wer hat im November am meisten verdient?	und am wenigsten?	bezug_thema	am wenigsten	Wer hat im November am wenigsten verdient?
+lohn	lohn-f14	Wer hat im November am wenigsten verdient?	warum so wenig?	warum	so wenig	Warum hat {p} im November so wenig verdient?
+lohn	lohn-f15	Wer hat einen Vorschuss beantragt?	wie viel will er?	bezug_person	er	Wie viel Vorschuss hat {p} beantragt?
+lohn	lohn-f15	Wie viel Vorschuss hat {p} beantragt?	gib ihm die Hälfte	bezug_person	ihm, die Hälfte	Genehmige {p} die Hälfte des beantragten Vorschusses
+lohn	lohn-f4	Hat Elif alle Stunden bestätigt?	welche fehlen?	bezug_ding	welche	Welche Stunden hat Elif noch nicht bestätigt?
+lohn	lohn-f4	Welche Stunden hat Elif noch nicht bestätigt?	trag die nach	bezug_ding	die	Trag die fehlenden Stunden von Elif nach
+teamleiter	plan-f16	Wer ist am Montag bei mir?	haben alle zugesagt?	bezug_thema	alle	Haben alle aus meinem Team für Montag zugesagt?
+teamleiter	plan-f4	Haben alle aus meinem Team für Montag zugesagt?	dann schreib ihnen Treffpunkt 5 Uhr 30 am Lager	bezug_person	ihnen	Schreib {pp}: Treffpunkt am Montag 5 Uhr 30 am Lager
+teamleiter	material-anfragen	Uns fehlt ein Rottenwarngerät	bis Montag brauch ich das	wert	bis Montag	Ich brauche bis Montag ein Rottenwarngerät
+teamleiter	material-anfragen	Ich brauche bis Montag ein Rottenwarngerät	eigentlich zwei	wert	zwei	Ich brauche bis Montag zwei Rottenwarngeräte
+teamleiter	plan-f51	Wann fangen wir am Montag an?	und wie lange?	bezug_thema	wie lange	Wie lange geht unsere Schicht am Montag?
+teamleiter	plan-f51	Wie lange geht unsere Schicht am Montag?	wer fährt?	bezug_thema	wer	Wer fährt uns am Montag zur Baustelle?
+fuhrpark	fz-f1	Welche Autos sind frei?	gib das erste Kira	bezug_ding	das erste	Gib {f} an Kira
+fuhrpark	g:fahrzeug	Gib {f} an Kira	ab Montag	wert	ab Montag	Gib {f} ab Montag an Kira
+fuhrpark	fz-f6	Wer fährt Kastenwagen 2?	seit wann?	bezug_person	seit wann	Seit wann fährt {p} Kastenwagen 2?
+fuhrpark	fz-f11	Seit wann fährt {p} Kastenwagen 2?	nimm ihm den weg	bezug_person	ihm, den	Nimm {p} den Kastenwagen 2 weg
+lnb	koo-f1	Was muss ich heute prüfen?	zeig mir den ältesten	bezug_ding	den ältesten	Zeig mir den ältesten Nachweis, den ich prüfen muss
+lnb	ln-f7	Zeig mir den ältesten Nachweis, den ich prüfen muss	der ist gut	bezug_ding	der	Nimm den Nachweis {x} an
+lnb	nb-f10	Welche Baustelle hat die meisten offenen Nachweise?	wer ist da zuständig?	bezug_ort	da	Wer ist auf {o} für die Nachweise zuständig?
+lnb	qm-f12	Wer ist auf {o} für die Nachweise zuständig?	mahn den an	bezug_person	den	Erinnere {p} an die offenen Nachweise von {o}
+kraftstoff	fuel-f1	Welche Tankanfragen sind offen?	von wem ist die?	bezug_ding	die	Von wem ist die offene Tankanfrage?
+kraftstoff	fuel-f1	Von wem ist die offene Tankanfrage?	gib sie frei	bezug_person	sie	Genehmige die Tankanfrage von {p}
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Beispielhausen?	und wer leitet das?	bezug_ort	das	Wer leitet am Montag die Baustelle in Beispielhausen?
+einsatzleiter	plan-f15	Wer leitet am Montag die Baustelle in Beispielhausen?	schreib dem er soll die Leute um halb sechs abholen	bezug_person	dem	Schreib {p}, er soll die Leute am Montag um halb sechs abholen
+einsatzleiter	plan-f7	Ist die nächste Woche komplett?	wo hakt es?	bezug_thema	wo	Welche Schichten sind nächste Woche unvollständig?
+einsatzleiter	plan-f7	Welche Schichten sind nächste Woche unvollständig?	such mir da jemanden	bezug_ort	da	Such jemanden für den offenen Posten nächste Woche auf {o}
+einsatzleiter	g:po_ein	Plan Oda am Dienstag in Testdorf ein	nee, Mittwoch	anderer_tag	Mittwoch	Plan Oda am Mittwoch in Testdorf ein
+einsatzleiter	g:po_ein	Plan Oda am Mittwoch in Testdorf ein	und als SI	wert	SI	Plan Oda am Mittwoch in Testdorf als SI ein
+einsatzleiter	plan-f4	Wer hat noch nicht zugesagt?	erinner die mal	bezug_person	die	Erinnere {pp} an die fehlende Zusage
+einsatzleiter	plan-f63	Was ist morgen los?	und am Montag?	anderer_tag	Montag	Was ist am Montag los?
+einsatzleiter	plan-f63	Was ist am Montag los?	gibt es da Probleme?	bezug_thema	da	Gibt es am Montag Probleme auf den Baustellen?
+einsatzleiter	g:po_ein	Setz Hanno am Mittwoch in Probeheim ein	hat er da einen Schlafplatz?	bezug_person	er, da	Hat Hanno am Mittwoch in Probeheim eine Unterkunft?
+einsatzleiter	unt-f22	Hat Hanno am Mittwoch in Probeheim eine Unterkunft?	dann besorg ihm einen	bezug_person	ihm, einen	Buch für Hanno am Mittwoch eine Unterkunft in Probeheim
+einsatzleiter	plan-f40	Wie viele Stunden hat Cleo diesen Monat?	ist das zu viel?	bezug_ding	das	Sind die Stunden von Cleo diesen Monat zu viel?
+einsatzleiter	plan-f40	Sind die Stunden von Cleo diesen Monat zu viel?	und wie sieht es bei Alba aus?	andere_person	Alba	Wie viele Stunden hat Alba diesen Monat?
+einsatzleiter	nachricht-senden	Sag Linus dass er am Montag den Bus nehmen soll	nein, den Kombi 4	wert	Kombi 4	Sag Linus dass er am Montag den Kombi 4 nehmen soll
+unterkunft	g:uk_buchen	Bring Oda im Haus Übungsblick unter	ab dem 28.	wert	ab 28.	Bring Oda ab dem 28. im Haus Übungsblick unter
+unterkunft	g:uk_buchen	Bring Oda ab dem 28. im Haus Übungsblick unter	für zehn Tage	wert	zehn Tage	Bring Oda ab dem 28. für zehn Tage im Haus Übungsblick unter
+fahrgemeinschaft	fg-f2	Wer hat am Montag keine Mitfahrt?	wer fährt in die Richtung?	bezug_ort	in die Richtung	Wer fährt am Montag in die Richtung von {o}?
+fahrgemeinschaft	fg-f1	Wer fährt am Montag in die Richtung von {o}?	setz die da rein	bezug_person	die, da	Setz {p1} am Montag bei {p2} ins Auto
+statistiker	plan-f13	Wie viele Nachtschichten hatten wir im Dezember?	und im November?	anderer_tag	November	Wie viele Nachtschichten hatten wir im November?
+statistiker	plan-f13	Wie viele Nachtschichten hatten wir im November?	wie viel Prozent sind das?	bezug_thema	das	Wie viel Prozent der Schichten im November waren Nachtschichten?
+chefin	wi-f34	Wie steht es um die Firma?	was macht dir Sorgen?	bezug_thema	was	Was sind gerade die größten Probleme in der Firma?
+chefin	-	Was sind gerade die größten Probleme in der Firma?	kümmer dich darum	bezug_ding	darum	Leg für das Problem {x} eine Aufgabe an
+chefin	wi-f30	Welche Rechnungen sind überfällig?	seit wann?	bezug_thema	seit wann	Seit wann sind die Rechnungen überfällig?
+chefin	wi-f30	Seit wann sind die Rechnungen überfällig?	mahn die an	bezug_ding	die	Mahn die überfälligen Rechnungen an
+chefin	unt-f10	Was kostet uns die Unterkunft im Monat?	welches Haus ist das teuerste?	bezug_ding	welches	Welches Haus ist im Monat das teuerste?
+chefin	unt-f10	Welches Haus ist im Monat das teuerste?	kündige das zum Ende Januar	bezug_ding	das	Kündige {h} zum Ende Januar
+chefin	g:urlaub_kurz	Gib Alba frei am 4. Januar	und am 5. auch	tag_dazu	5. Januar	Gib Alba frei am 4. und 5. Januar
+chefin	pers-f9	Wie viele Leute haben wir?	wie viele davon sind krank?	bezug_person	davon	Wie viele unserer Leute sind krank?
+chefin	pers-f19	Wie viele unserer Leute sind krank?	wer genau?	bezug_thema	wer genau	Wer genau ist gerade krank?
+verwaltung	pers-f11	Wie erreiche ich Kira?	und wo wohnt sie?	bezug_person	sie	Wo wohnt Kira?
+verwaltung	pers-f30	Wo wohnt Kira?	die ist umgezogen, Musterweg 5 in Hanau	bezug_person	die	Ändere die Adresse von Kira auf Musterweg 5 in Hanau
+verwaltung	pers-f16	Wer hat im Januar Geburtstag?	wann genau?	bezug_person	wann	An welchem Tag im Januar hat {p} Geburtstag?
+verwaltung	pers-f16	An welchem Tag im Januar hat {p} Geburtstag?	erinner mich am Tag vorher	bezug_person	am Tag vorher	Erinner mich einen Tag vorher an den Geburtstag von {p}
+material	mat-f9	Wie viele Handlampen haben wir?	sind welche draußen?	bezug_ding	welche	Wie viele Handlampen sind gerade ausgegeben?
+material	mat-f11	Wie viele Handlampen sind gerade ausgegeben?	bei wem?	bezug_thema	bei wem	Bei wem sind die ausgegebenen Handlampen?
+material	plan-f28	Was fehlt für Montag?	bestell das	bezug_ding	das	Bestell das Material, das für Montag fehlt
+material	mat-f3	Bestell das Material, das für Montag fehlt	doppelt so viel	wert	doppelte Menge	Bestell die doppelte Menge von dem Material, das für Montag fehlt
+projektmanager	frei-f5	Welche Projekte enden bald?	welches zuerst?	bezug_ding	welches	Welches Projekt endet zuerst?
+projektmanager	pro-f6	Welches Projekt endet zuerst?	wie viele Stunden haben wir da noch?	bezug_ding	da	Wie viele Stunden sind für Projekt {x} noch übrig?
+chefin	wi-f1	Lohnt sich Musterstadt?	warum weißt du das nicht?	warum	das	Warum kannst du nicht sagen, ob sich Musterstadt lohnt?
+chefin	wi-f1	Warum kannst du nicht sagen, ob sich Musterstadt lohnt?	was brauchst du dafür?	bezug_ding	dafür	Welche Angaben brauchst du, um zu sagen, ob sich Musterstadt lohnt?
+chefin	plan-f25	Wie viele Leute waren letzte Woche draußen?	wo überall?	bezug_thema	wo	Auf welchen Baustellen waren letzte Woche Leute?
+chefin	plan-f44	Auf welchen Baustellen waren letzte Woche Leute?	wer war am meisten im Einsatz?	bezug_thema	wer	Wer war letzte Woche am meisten im Einsatz?
+chefin	g:aufnahme	Stell zwei neue Leute ein	ab März	wert	ab März	Stell ab März zwei neue Leute ein
+chefin	g:aufnahme	Stell ab März zwei neue Leute ein	einer mit SAS	wert	einer mit SAS	Stell ab März zwei neue Leute ein, einen davon mit SAS
+chefin	plan-f63	Was haben wir im Dezember noch vor?	und im Januar?	anderer_tag	Januar	Was haben wir im Januar vor?
+chefin	plan-f63	Was haben wir im Januar vor?	schaffen wir das mit den Leuten?	bezug_thema	das	Haben wir im Januar genug Leute für die geplanten Baustellen?
+chefin	g:urlaub_entscheiden	Genehmige den Urlaub von Ida	welchen Zeitraum?	bezug_thema	welchen	Für welchen Zeitraum hat Ida Urlaub beantragt?
+chefin	g:gruppe_schreiben	Schreib allen dass am 6. Januar Feiertag ist	nur den Teamleitern	nur	Teamleiter	Schreib den Teamleitern dass am 6. Januar Feiertag ist
+fuhrpark	-	Wie viele Kilometer hat Kombi 4?	trag 45000 ein	bezug_ding	45000	Trag für Kombi 4 den Kilometerstand 45000 ein
+fuhrpark	w:autoschluessel	Wer hat den Schlüssel von Bus 6?	seit wann hat er den?	bezug_person	er, den	Seit wann hat {p} den Schlüssel von Bus 6?
+fuhrpark	fz-f11	Seit wann hat {p} den Schlüssel von Bus 6?	er soll ihn heute abgeben	bezug_person	er, ihn	Schreib {p}, dass der Schlüssel von Bus 6 heute abgegeben werden soll
+lnb	ln-f4	Ist der Nachweis von Musterstadt vom Montag da?	ist er unterschrieben?	bezug_ding	er	Ist der Nachweis von Musterstadt vom Montag unterschrieben?
+lnb	ln-f4	Ist der Nachweis von Musterstadt vom Montag unterschrieben?	dann nimm ihn an	bezug_ding	ihn	Nimm den Nachweis von Musterstadt vom Montag an
+lnb	ln-f10	Welche Nachweise hat Linus noch nicht abgegeben?	wie viele sind das?	bezug_thema	das	Wie viele Nachweise hat Linus noch nicht abgegeben?
+lnb	ln-f10	Wie viele Nachweise hat Linus noch nicht abgegeben?	gib ihm bis Montag Zeit	bezug_person	ihm	Gib Linus für die fehlenden Nachweise bis Montag Zeit
+kraftstoff	fuel-f20	Hat Enno heute getankt?	wie viel hat das gekostet?	bezug_ding	das	Wie viel hat die Tankung von Enno heute gekostet?
+kraftstoff	fuel-f20	Wie viel hat die Tankung von Enno heute gekostet?	gib es frei	bezug_ding	es	Gib den Tankbeleg von Enno von heute frei
+einsatzleiter	plan-f54	Wo arbeitet Falk am Montag?	mit wem?	bezug_thema	mit wem	Mit wem arbeitet Falk am Montag?
+einsatzleiter	plan-f16	Mit wem arbeitet Falk am Montag?	tausch ihn gegen Oda	bezug_person	ihn	Tausch Falk am Montag gegen Oda
+einsatzleiter	plan-f63	Was ist in Modellingen am Dienstag geplant?	von wann bis wann?	bezug_thema	wann	Von wann bis wann geht die Schicht am Dienstag in Modellingen?
+einsatzleiter	plan-f51	Von wann bis wann geht die Schicht am Dienstag in Modellingen?	mach daraus eine Nachtschicht	bezug_ding	daraus	Mach aus der Schicht am Dienstag in Modellingen eine Nachtschicht
+einsatzleiter	g:po_wer_frei	Wer hat am Mittwoch frei?	schick die drei ersten nach Testdorf	bezug_person	die drei ersten	Setz {p1}, {p2} und {p3} am Mittwoch in Testdorf ein
+einsatzleiter	plan-f6	Fehlt am Montag noch jemand?	warum nicht?	warum	nicht	Warum fehlt am Montag niemand?
+einsatzleiter	plan-f6	Warum fehlt am Montag niemand?	und in der Woche drauf?	anderer_tag	die Woche darauf	Fehlt in der Woche nach Montag noch jemand?
+einsatzleiter	g:plan-senden	Schick den Plan raus	nur für Musterstadt	nur	Musterstadt	Schick den Plan nur für Musterstadt raus
+einsatzleiter	g:plan-senden	Schick den Plan nur für Musterstadt raus	stopp, doch für alle	wert	alle	Schick den Plan für alle raus
+einsatzleiter	g:po_storno	Lösch die Schicht in Probeheim am Mittwoch	wer ist davon betroffen?	bezug_ding	davon	Wer ist betroffen, wenn die Schicht in Probeheim am Mittwoch wegfällt?
+einsatzleiter	plan-f1	Wer ist betroffen, wenn die Schicht in Probeheim am Mittwoch wegfällt?	sag denen ab	bezug_person	denen	Sag {pp} die Schicht in Probeheim am Mittwoch ab
+einsatzleiter	plan-f4	Wie sind die Zusagen?	wer hat abgesagt?	bezug_thema	abgesagt	Wer hat seine Schicht abgesagt?
+einsatzleiter	plan-f4	Wer hat seine Schicht abgesagt?	ruf den an	bezug_person	den	Ruf {p} an
+einsatzleiter	plan-f17	Kann Kira am Montag arbeiten?	auch nachts?	wert	nachts	Kann Kira am Montag nachts arbeiten?
+einsatzleiter	plan-f17	Kann Kira am Montag nachts arbeiten?	dann nimm sie für Probeheim	bezug_person	sie	Plan Kira am Montag nachts in Probeheim ein
+unterkunft	g:uk_problem	Die Heizung in der Pension Probe geht nicht	seit gestern	wert	seit gestern	Die Heizung in der Pension Probe geht seit gestern nicht
+unterkunft	g:uk_problem	Die Heizung in der Pension Probe geht seit gestern nicht	sag dem Vermieter Bescheid	bezug_ding	dem Vermieter	Schreib dem Vermieter der Pension Probe, dass die Heizung seit gestern nicht geht
+fahrgemeinschaft	fg-f1	Wer fährt am Dienstag nach Testdorf?	wann geht es los?	bezug_thema	es	Wann ist am Dienstag die Abfahrt nach Testdorf?
+fahrgemeinschaft	fg-f1	Wann ist am Dienstag die Abfahrt nach Testdorf?	eine halbe Stunde früher	wert	30 Minuten früher	Verschieb die Abfahrt nach Testdorf am Dienstag um eine halbe Stunde nach vorn
+statistiker	-	Welcher Monat war am stärksten?	und der schwächste?	bezug_thema	der schwächste	Welcher Monat war am schwächsten?
+statistiker	-	Welcher Monat war am schwächsten?	woran lag das?	warum	das	Warum war {x} der schwächste Monat?
+teamleiter	-	Melde die Baustelle fertig	Übungstal	wert	Übungstal	Melde die Baustelle Übungstal fertig
+teamleiter	-	Melde die Baustelle Übungstal fertig	ohne Mängel	wert	ohne Mängel	Melde die Baustelle Übungstal ohne Mängel fertig
+teamleiter	ma_ist	Schick die Stunden von gestern	acht für alle	wert	8 Stunden für alle	Schick für gestern für alle acht Stunden
+teamleiter	ma_ist	Schick für gestern für alle acht Stunden	Jaro nur sechs	wert	Jaro 6 Stunden	Schick für gestern für alle acht Stunden, für Jaro nur sechs
+lohn	lohn-f14	Zeig mir die Abrechnung von Linus	was ist da abgezogen?	bezug_ding	da	Was wurde in der Abrechnung von Linus abgezogen?
+lohn	lohn-f14	Was wurde in der Abrechnung von Linus abgezogen?	stimmt das?	bezug_ding	das	Stimmen die Abzüge in der Abrechnung von Linus?
+lohn	lohn-f21	Wer bekommt keine Zuschläge?	warum Oda nicht?	warum	Oda	Warum bekommt Oda keine Zuschläge?
+lohn	lohn-f5	Warum bekommt Oda keine Zuschläge?	zahl ihr die nach	bezug_person	ihr, die	Zahl Oda die fehlenden Zuschläge nach
+lohn	g:vorschuss-neu	Gib Dario 200 Euro Vorschuss	zieh das im Februar ab	bezug_ding	das	Zieh den Vorschuss von Dario im Februar vom Lohn ab
+verwaltung	g:person_feld	Ändere die Nummer von Lasse auf 0170 5556677	ne, am Ende 78	wert	am Ende 78	Ändere die Nummer von Lasse auf 0170 5556678
+verwaltung	g:nachweis_eintragen	Leg Gesa einen neuen Schein ab	Erste Hilfe	wert	Erste Hilfe	Leg Gesa einen neuen Erste-Hilfe-Schein an
+verwaltung	g:nachweis_eintragen	Leg Gesa einen neuen Erste-Hilfe-Schein an	gültig bis Dezember 2028	wert	bis Dezember 2028	Leg Gesa einen neuen Erste-Hilfe-Schein an, gültig bis Dezember 2028
+material	g:mm_transfer	Schick 10 Absperrbaken nach Testdorf	am Montag	wert	Montag	Schick am Montag 10 Absperrbaken nach Testdorf
+material	g:mm_transfer	Schick am Montag 10 Absperrbaken nach Testdorf	5 reichen auch	wert	5	Schick am Montag 5 Absperrbaken nach Testdorf
+material	g:mt_defekt	Linus hat seine Warnweste verloren	gib ihm eine neue	bezug_person	ihm	Gib Linus eine neue Warnweste
+material	g:psa_ausgabe	Gib Linus eine neue Warnweste	Größe L	wert	Größe L	Gib Linus eine neue Warnweste in Größe L
+projektmanager	pro-f20	Wie viel Budget ist bei Übung Eins noch da?	reicht das bis zum Ende?	bezug_ding	das	Reicht das Budget von Übung Eins bis zum Ende?
+projektmanager	pro-f20	Reicht das Budget von Übung Eins bis zum Ende?	und bei Übung Drei?	anderes_ding	Übung Drei	Reicht das Budget von Übung Drei bis zum Ende?
+chefin	wi-f8	Wie viel Umsatz hatten wir im November?	und im Oktober?	anderer_tag	Oktober	Wie viel Umsatz hatten wir im Oktober?
+chefin	wi-f8	Wie viel Umsatz hatten wir im Oktober?	woher kommt der Unterschied?	warum	der Unterschied	Warum ist der Umsatz im November anders als im Oktober?
+chefin	pers-f15	Wer arbeitet am längsten bei uns?	wie alt ist er?	bezug_person	er	Wie alt ist {p}?
+chefin	pers-f15	Wie alt ist {p}?	gratulier ihm	bezug_person	ihm	Schreib {p} einen Glückwunsch
+chefin	-	Welche Verträge laufen aus?	bei wem zuerst?	bezug_thema	bei wem zuerst	Bei wem läuft der Vertrag zuerst aus?
+chefin	-	Bei wem läuft der Vertrag zuerst aus?	verlänger den um ein Jahr	bezug_person	den	Verlängere den Vertrag von {p} um ein Jahr
+chefin	g:kundentermin	Leg für Freitag 10 Uhr ein Treffen mit Kunde Eins an	lieber um 11	wert	11 Uhr	Leg für Freitag 11 Uhr ein Treffen mit Kunde Eins an
+chefin	fuel-f4	Was hat uns Kraftstoff im Dezember gekostet?	welches Auto am meisten?	bezug_thema	welches	Welches Auto hat im Dezember am meisten Kraftstoff gekostet?
+chefin	fuel-f4	Welches Auto hat im Dezember am meisten Kraftstoff gekostet?	wer fährt das?	bezug_ding	das	Wer fährt {f}?
+chefin	plan-f8	Wer hat sich heute krank gemeldet?	ersetz ihn	bezug_person	ihn	Such heute Ersatz für {p}
+chefin	g:po_ersatz	Such heute Ersatz für {p}	mit wem?	bezug_person	mit wem	Wer kann {p} heute ersetzen?
+fuhrpark	fz-f1	Ist Kombi 3 frei?	wer hat ihn?	bezug_ding	ihn	Wer hat Kombi 3?
+fuhrpark	fz-f23	Wer hat Kombi 3?	hol den zurück	bezug_person	den	Hol Kombi 3 von {p} zurück
+fuhrpark	-	Wie viel verbraucht Bus 6?	ist das viel?	bezug_ding	das	Ist der Verbrauch von Bus 6 hoch?
+fuhrpark	-	Ist der Verbrauch von Bus 6 hoch?	welcher braucht am wenigsten?	bezug_thema	welcher	Welches Fahrzeug verbraucht am wenigsten?
+lnb	ln-f1	Wie viele Nachweise fehlen im Dezember?	von welcher Baustelle am meisten?	bezug_thema	am meisten	Von welcher Baustelle fehlen im Dezember die meisten Nachweise?
+lnb	nb-f10	Von welcher Baustelle fehlen im Dezember die meisten Nachweise?	mahn die an	bezug_ort	die	Mahn die fehlenden Nachweise von {o} für Dezember an
+lnb	g:ln_nein	Der Nachweis von Testdorf ist unleserlich	vom Montag	wert	Montag	Der Nachweis von Testdorf vom Montag ist unleserlich
+lnb	g:ln_nein	Der Nachweis von Testdorf vom Montag ist unleserlich	schick ihn zurück	bezug_ding	ihn	Schick den Nachweis von Testdorf vom Montag zurück, weil er unleserlich ist
+kraftstoff	fuel-f2	Welche Belege fehlen?	von wem?	bezug_thema	von wem	Von wem fehlen Tankbelege?
+kraftstoff	fuel-f2	Von wem fehlen Tankbelege?	fordere die an	bezug_person	die	Fordere von {pp} die fehlenden Tankbelege an
+einsatzleiter	plan-f2	Wer ist am Dienstag noch verfügbar?	kann einer davon BÜP?	bezug_person	davon	Wer von den Freien am Dienstag kann BÜP?
+einsatzleiter	g:po_wer_frei	Wer von den Freien am Dienstag kann BÜP?	dann setz den in Testdorf ein	bezug_person	den	Setz {p} am Dienstag als BÜP in Testdorf ein
+einsatzleiter	g:po_kann_nicht	Joris fällt morgen aus	wer hat Zeit?	bezug_thema	wer	Wer kann morgen für Joris einspringen?
+einsatzleiter	plan-f32	Wer kann morgen für Joris einspringen?	schreib den beiden ersten ob sie einspringen	bezug_person	den beiden ersten	Frag {p1} und {p2}, ob sie morgen für Joris einspringen
+einsatzleiter	plan-f63	Zeig mir den Plan von Probeheim	nur die Nächte	nur	Nachtschichten	Zeig mir die Nachtschichten von Probeheim
+einsatzleiter	plan-f70	Zeig mir die Nachtschichten von Probeheim	wer ist da SAS?	bezug_ort	da	Wer ist in den Nachtschichten von Probeheim SAS?
+einsatzleiter	g:po_person_tag	Verschieb die Schicht von Alba am Montag auf Dienstag	dieselbe Zeit	wert	dieselbe Uhrzeit	Verschieb die Schicht von Alba am Montag auf Dienstag zur selben Uhrzeit
+einsatzleiter	g:po_person_tag	Verschieb die Schicht von Alba am Montag auf Dienstag zur selben Uhrzeit	mach das rückgängig	abbrechen		Mach die letzte Änderung rückgängig: Schicht von Alba von Montag auf Dienstag
+einsatzleiter	fg-f1	Wer fährt mit Enno am Montag?	passt noch einer rein?	bezug_thema	noch einer	Ist am Montag im Auto von Enno noch ein Platz frei?
+einsatzleiter	fg-f5	Ist am Montag im Auto von Enno noch ein Platz frei?	nimm Alba mit	bezug_ding	mit	Setz Alba am Montag bei Enno ins Auto
+einsatzleiter	plan-f6	Ist Musterstadt am Donnerstag besetzt?	wer kommt da?	bezug_ort	da	Wer arbeitet am Donnerstag in Musterstadt?
+einsatzleiter	plan-f1	Wer arbeitet am Donnerstag in Musterstadt?	schreib denen dass wir um 6 anfangen	bezug_person	denen	Schreib {pp}, dass wir am Donnerstag in Musterstadt um 6 anfangen
+einsatzleiter	g:po_ein	Plane Gesa für Mittwoch in Musterstadt	nein doch Donnerstag	anderer_tag	Donnerstag	Plane Gesa für Donnerstag in Musterstadt
+einsatzleiter	g:po_ein	Plane Gesa für Donnerstag in Musterstadt	und Kira auch	gleiche_aktion_person	Kira	Plane Kira für Donnerstag in Musterstadt
+einsatzleiter	g:po_ein	Bring Falk am Montag nach Testdorf	wie kommt er da hin?	bezug_person	er, da	Wie kommt Falk am Montag nach Testdorf?
+einsatzleiter	fg-f1	Wie kommt Falk am Montag nach Testdorf?	gib ihm den Kombi 3	bezug_person	ihm	Gib Falk am Montag den Kombi 3
+unterkunft	unt-f17	Was kostet die Pension Probe?	pro Nacht?	wert	pro Nacht	Was kostet eine Nacht in der Pension Probe?
+unterkunft	unt-f17	Was kostet eine Nacht in der Pension Probe?	gibt es was Billigeres?	bezug_thema	Billigeres	Welche Unterkunft ist billiger als die Pension Probe?
+fahrgemeinschaft	fg-f23	Wie viele Autos fahren am Montag?	sind alle voll?	bezug_thema	alle	Sind am Montag alle Autos voll?
+fahrgemeinschaft	fg-f5	Sind am Montag alle Autos voll?	wer sitzt bei Linus?	bezug_thema	bei Linus	Wer fährt am Montag bei Linus mit?
+statistiker	plan-f13	Wie viele Schichten hatten wir 2026?	davon Nächte?	nur	Nächte	Wie viele Nachtschichten hatten wir 2026?
+statistiker	plan-f13	Wie viele Nachtschichten hatten wir 2026?	wie viel Prozent sind das?	bezug_thema	das	Wie viel Prozent der Schichten 2026 waren Nachtschichten?
+teamleiter	plan-f8	Wer fehlt heute?	seit wann?	bezug_person	seit wann	Seit wann fehlt {p}?
+teamleiter	pers-f32	Seit wann fehlt {p}?	sag der Einsatzleitung Bescheid	bezug_person	der Einsatzleitung	Schreib der Einsatzleitung, dass {p} fehlt
+teamleiter	-	Es gab einen Unfall mit dem Bus	nur Blech	wert	nur Blechschaden	Es gab einen Unfall mit dem Bus, nur Blechschaden, niemand verletzt
+teamleiter	-	Es gab einen Unfall mit dem Bus, nur Blechschaden, niemand verletzt	auf dem Parkplatz	wert	auf dem Parkplatz	Es gab auf dem Parkplatz einen Unfall mit dem Bus, nur Blechschaden, niemand verletzt
+lohn	pers-f5	Wie viel Urlaub hat Falk noch?	und Cleo?	andere_person	Cleo	Wie viel Urlaub hat Cleo noch?
+lohn	pers-f5	Wie viel Urlaub hat Cleo noch?	wer hat am meisten übrig?	bezug_thema	am meisten	Wer hat am meisten Urlaub übrig?
+lohn	lohn-f4	Welche Stunden sind noch nicht bestätigt?	von wem sind die?	bezug_ding	die	Von wem sind die Stunden, die noch nicht bestätigt sind?
+lohn	lohn-f4	Von wem sind die Stunden, die noch nicht bestätigt sind?	bestätige alle	bezug_person	alle	Bestätige alle offenen Stunden von {pp}
+lohn	lohn-f31	Was bekommt Arvid die Stunde?	seit wann?	bezug_thema	seit wann	Seit wann bekommt Arvid diesen Stundensatz?
+lohn	w:satzgeaendert	Seit wann bekommt Arvid diesen Stundensatz?	gib ihm 50 Cent mehr	bezug_person	ihm	Erhöh den Stundensatz von Arvid um 50 Cent
+verwaltung	-	Bei wem fehlt die Krankenkasse?	schreib denen	bezug_person	denen	Schreib {pp}, dass die Angabe zur Krankenkasse fehlt
+verwaltung	pers-f6	Hat Mila Urlaub beantragt?	von wann bis wann?	bezug_thema	wann	Von wann bis wann hat Mila Urlaub beantragt?
+verwaltung	pers-f6	Von wann bis wann hat Mila Urlaub beantragt?	genehmige den	bezug_ding	den	Genehmige den Urlaub von Mila
+material	mat-f9	Haben wir genug Warnwesten?	wie viele fehlen?	bezug_thema	wie viele	Wie viele Warnwesten fehlen?
+material	mat-f9	Wie viele Warnwesten fehlen?	bestell die	bezug_ding	die	Bestell die fehlenden Warnwesten
+material	mat-f4	Wer hat noch Absperrgitter?	seit wann?	bezug_person	seit wann	Seit wann hat {p} die Absperrgitter?
+material	mat-f14	Seit wann hat {p} die Absperrgitter?	er soll sie zurückbringen	bezug_person	er, sie	Schreib {p}, dass die Absperrgitter zurück müssen
+projektmanager	pro-f12	Wer arbeitet an Übung Zwei?	wie viele Stunden schon?	bezug_thema	schon	Wie viele Stunden sind an Übung Zwei schon gearbeitet?
+projektmanager	pro-f3	Wie viele Stunden sind an Übung Zwei schon gearbeitet?	wann sind wir fertig?	bezug_thema	fertig	Wann endet Projekt Übung Zwei?
+lohn	lohn-f8	Wie viele Überstunden hat Joris?	zahl sie aus	bezug_ding	sie	Zahl die Überstunden von Joris aus
+lohn	g:azk-auszahlen	Zahl die Überstunden von Joris aus	nein, nur die Hälfte	wert	die Hälfte	Zahl die Hälfte der Überstunden von Joris aus
+lohn	lohn-f2	Ist der November fertig?	was fehlt?	bezug_thema	was	Was fehlt noch, um den November abzuschließen?
+lohn	lohn-f2	Was fehlt noch, um den November abzuschließen?	wer muss das machen?	bezug_ding	das	Wer muss erledigen, was für den Abschluss vom November noch fehlt?
+lohn	g:einbehaltung	Zieh Bruno 50 Euro ab	für den Schlüssel	wert	Schlüssel	Zieh Bruno 50 Euro für den Schlüssel ab
+teamleiter	plan-f29	Haben wir heute genug Leute?	wer kommt noch?	bezug_thema	noch	Wer kommt heute noch zu meinem Team?
+teamleiter	plan-f16	Wer kommt heute noch zu meinem Team?	ruf ihn an	bezug_person	ihn	Ruf {p} an
+teamleiter	material-anfragen	Ich brauche 4 Absperrgitter	für morgen früh	wert	morgen früh	Ich brauche für morgen früh 4 Absperrgitter
+teamleiter	material-anfragen	Ich brauche für morgen früh 4 Absperrgitter	nach Übungstal	wert	Übungstal	Ich brauche für morgen früh 4 Absperrgitter in Übungstal
+teamleiter	pers-f16	Wer hat heute Geburtstag?	und diese Woche?	anderer_tag	diese Woche	Wer hat diese Woche Geburtstag?
+teamleiter	pers-f16	Wer hat diese Woche Geburtstag?	schreib ihm was Nettes	bezug_person	ihm	Schreib {p} einen Glückwunsch zum Geburtstag
+fuhrpark	fz-f6	Wer fährt heute den Bus 5?	ist der überhaupt da?	bezug_ding	der	Ist Bus 5 heute da?
+fuhrpark	fz-f1	Ist Bus 5 heute da?	wann war der letzte Service?	bezug_ding	der letzte Service	Wann war die letzte Wartung von Bus 5?
+fuhrpark	fz-f7	Hat der Kastenwagen 1 Schäden?	seit wann?	bezug_thema	seit wann	Seit wann hat der Kastenwagen 1 den Schaden?
+fuhrpark	fz-f7	Seit wann hat der Kastenwagen 1 den Schaden?	ist das repariert?	bezug_ding	das	Ist der Schaden am Kastenwagen 1 repariert?
+lnb	ln-f7	Welche Nachweise soll ich heute prüfen?	fang mit dem ersten an	bezug_ding	dem ersten	Zeig mir den ersten Nachweis, den ich heute prüfen soll
+lnb	ln-f7	Zeig mir den ersten Nachweis, den ich heute prüfen soll	der passt	bezug_ding	der	Nimm den Nachweis {x1} an
+lnb	ln-f10	Haben alle von gestern abgegeben?	wer nicht?	bezug_thema	wer nicht	Wer hat den Nachweis von gestern noch nicht abgegeben?
+lnb	ln-f10	Wer hat den Nachweis von gestern noch nicht abgegeben?	schreib ihm eine Erinnerung	bezug_person	ihm	Erinnere {p} an den Nachweis von gestern
+kraftstoff	fuel-f6	Wer hat diesen Monat am meisten getankt?	wie viel Liter?	bezug_person	wie viel	Wie viel Liter hat {p} diesen Monat getankt?
+kraftstoff	fuel-f20	Wie viel Liter hat {p} diesen Monat getankt?	ist das normal?	bezug_person	das	Ist die getankte Menge von {p} diesen Monat auffällig?
+einsatzleiter	plan-f2	Wer hat am Donnerstag nichts zu tun?	hat jemand davon einen Führerschein?	bezug_person	davon	Wer von den Freien am Donnerstag hat einen Führerschein?
+einsatzleiter	plan-f2	Wer von den Freien am Donnerstag hat einen Führerschein?	den nehm ich für Testdorf	bezug_person	den	Setz {p} am Donnerstag in Testdorf ein
+einsatzleiter	g:po_person_zeit	Bruno kommt morgen später	um neun	wert	9 Uhr	Bruno kommt morgen erst um 9 Uhr
+einsatzleiter	g:po_person_zeit	Bruno kommt morgen erst um 9 Uhr	sag das der Baustelle	bezug_thema	das	Schreib dem Team auf der Baustelle von Bruno, dass Bruno morgen erst um 9 Uhr kommt
+einsatzleiter	plan-f44	Welche Baustellen laufen nächste Woche?	welche braucht die meisten Leute?	bezug_ort	welche	Welche Baustelle braucht nächste Woche die meisten Leute?
+einsatzleiter	plan-f25	Welche Baustelle braucht nächste Woche die meisten Leute?	wer ist da eingeteilt?	bezug_ort	da	Wer ist nächste Woche auf {o} eingeteilt?
+einsatzleiter	g:po_frei	Nimm Falk am Dienstag aus dem Plan	stopp, nicht Falk, Elif	person_korrigieren	Elif	Nimm Elif am Dienstag aus dem Plan
+einsatzleiter	g:po_frei	Nimm Elif am Dienstag aus dem Plan	und jetzt wieder rein	abbrechen		Mach die letzte Änderung rückgängig: Elif am Dienstag wieder in den Plan
+einsatzleiter	frei-f8	Wie viele SAS brauchen wir am Montag?	haben wir die?	bezug_thema	die	Haben wir am Montag genug SAS?
+einsatzleiter	frei-f8	Haben wir am Montag genug SAS?	wer fehlt noch?	bezug_thema	wer	Welche SAS-Posten sind am Montag noch offen?
+einsatzleiter	g:po_posten	Mach mir für Testdorf eine Schicht am 5. Januar	von 6 bis 14 Uhr	wert	6 bis 14 Uhr	Mach mir für Testdorf eine Schicht am 5. Januar von 6 bis 14 Uhr
+einsatzleiter	g:po_posten	Mach mir für Testdorf eine Schicht am 5. Januar von 6 bis 14 Uhr	mit Kira und Oda	wert	Kira und Oda	Mach mir für Testdorf eine Schicht am 5. Januar von 6 bis 14 Uhr mit Kira und Oda
+einsatzleiter	plan-f54	Wo ist Sverre gerade?	bis wann ist er da?	bezug_ort	er, da	Bis wann ist Sverre auf {o}?
+einsatzleiter	plan-f54	Bis wann ist Sverre auf {o}?	und danach?	bezug_ort	danach	Wo ist Sverre nach {o} eingeteilt?
+einsatzleiter	plan-f28	Ist morgen alles klar?	was fehlt denn?	bezug_thema	was	Was fehlt noch für morgen?
+einsatzleiter	plan-f28	Was fehlt noch für morgen?	kümmere dich darum	bezug_ding	darum	Leg für das, was morgen fehlt, eine Aufgabe an
+unterkunft	g:uk_noch_da	Ist Arvid noch in der Pension?	wie lange noch?	bezug_thema	wie lange	Wie lange bleibt Arvid noch in der Pension?
+unterkunft	g:uk_noch_da	Wie lange bleibt Arvid noch in der Pension?	der zieht morgen aus	bezug_person	der	Trag den Auszug von Arvid für morgen ein
+fahrgemeinschaft	fg-f1	Wer fährt morgen?	wie viele Plätze sind frei?	bezug_thema	wie viele	Wie viele Plätze sind morgen in den Autos frei?
+fahrgemeinschaft	fg-f5	Wie viele Plätze sind morgen in den Autos frei?	nimm Kira mit	bezug_thema	mit	Setz Kira morgen in ein Auto mit freiem Platz
+statistiker	plan-f69	Wie viele Leute waren im Schnitt pro Tag da?	und im November?	anderer_tag	November	Wie viele Leute waren im November im Schnitt pro Tag da?
+statistiker	plan-f69	Wie viele Leute waren im November im Schnitt pro Tag da?	ist das besser geworden?	bezug_thema	das	Sind seit November im Schnitt mehr Leute pro Tag da?
+chefin	plan-f31	Welche Baustelle macht am meisten Probleme?	was ist da los?	bezug_ort	da	Was ist auf {o} los?
+chefin	sm-f12	Was ist auf {o} los?	wer kann das klären?	bezug_ort	das	Wer kann das Problem auf {o} klären?
+chefin	-	Was kostet mich Enno im Monat?	und Linus?	andere_person	Linus	Was kostet mich Linus im Monat?
+chefin	-	Was kostet mich Linus im Monat?	wer ist teurer?	bezug_thema	wer	Wer kostet mehr im Monat, Enno oder Linus?
+chefin	g:konto_rolle	Setz Gesa als Teamleiter ein	ab nächster Woche	wert	ab nächster Woche	Setz Gesa ab nächster Woche als Teamleiter ein
+chefin	qm-f8	Gibt es Beschwerden?	von wem?	bezug_thema	von wem	Von wem kommen die Beschwerden?
+chefin	qm-f8	Von wem kommen die Beschwerden?	antworte ihm	bezug_ding	ihm	Schreib {k} eine Antwort auf die Beschwerde
+chefin	-	Wer hat das Projekt Übung Eins angelegt?	wann war das?	bezug_ding	das	Wann wurde das Projekt Übung Eins angelegt?
+chefin	-	Wann wurde das Projekt Übung Eins angelegt?	ändere das Ende auf März	bezug_ding	das Ende	Ändere das Ende vom Projekt Übung Eins auf März
+verwaltung	pers-f30	Wie heißt die Straße von Enno?	und die Telefonnummer?	bezug_person	die Telefonnummer	Wie ist die Telefonnummer von Enno?
+verwaltung	pers-f11	Wie ist die Telefonnummer von Enno?	die hat sich geändert, 0151 2223344	bezug_ding	die	Ändere die Telefonnummer von Enno auf 0151 2223344
+verwaltung	g:person_entfernen	Kündige Romy zum Monatsende	warte, erst Ende Januar	wert	Ende Januar	Kündige Romy zum Ende Januar
+verwaltung	g:person_entfernen	Kündige Romy zum Ende Januar	doch nicht	abbrechen		Kündige Romy nicht, brich den Auftrag ab
+material	mat-f24	Was liegt noch auf Musterstadt?	wer hat das geholt?	bezug_ding	das	Wer hat das Material für Musterstadt geholt?
+material	mat-f4	Wer hat das Material für Musterstadt geholt?	das soll zurück	bezug_person	das	Schreib {p}, dass das Material von Musterstadt zurück soll
+material	g:mt_bestellen	Bestell Handlampen	zehn	wert	10	Bestell 10 Handlampen
+material	g:mt_bestellen	Bestell 10 Handlampen	brauchen wir bis Freitag	wert	bis Freitag	Bestell bis Freitag 10 Handlampen
+projektmanager	pro-f20	Wie steht Übung Eins?	sind wir im Plan?	bezug_thema	wir	Liegt Projekt Übung Eins im Plan?
+projektmanager	pro-f3	Liegt Projekt Übung Eins im Plan?	was ist als Nächstes fällig?	bezug_thema	was	Was ist bei Projekt Übung Eins als Nächstes fällig?
+einsatzleiter	plan-f1	Wer ist am Montag in Musterstadt?	wer davon ist Fahrer?	bezug_person	davon	Wer von den Leuten am Montag in Musterstadt ist Fahrer?
+einsatzleiter	plan-f1	Wer von den Leuten am Montag in Musterstadt ist Fahrer?	schick ihm die Adresse	bezug_person	ihm	Schick {p} die Adresse von Musterstadt
+einsatzleiter	plan-f6	Welche Schichten sind noch offen?	für wann ist die erste?	bezug_ding	die erste	Für wann ist die erste offene Schicht?
+einsatzleiter	plan-f6	Für wann ist die erste offene Schicht?	besetz die mit Kira	bezug_ding	die	Besetz die erste offene Schicht mit Kira
+einsatzleiter	-	Dario kommt am Mittwoch zurück	wo kann ich ihn einsetzen?	bezug_person	ihn	Wo kann ich Dario ab Mittwoch einsetzen?
+einsatzleiter	-	Wo kann ich Dario ab Mittwoch einsetzen?	pack ihn nach Beispielhausen	bezug_person	ihn	Setz Dario ab Mittwoch in Beispielhausen ein
+einsatzleiter	g:po_tausch	Tausche Bruno und Falk am Mittwoch	nur für einen Tag	wert	nur ein Tag	Tausche Bruno und Falk nur am Mittwoch
+einsatzleiter	plan-f8	Wer war gestern nicht da?	hat er sich gemeldet?	bezug_person	er	Hat {p} sich gestern gemeldet?
+einsatzleiter	plan-f22	Hat {p} sich gestern gemeldet?	trag ihn krank ein	bezug_person	ihn	Trag {p} für gestern krank ein
+einsatzleiter	plan-f67	Zeig mir die Woche von Sverre	hat er da einen Tag frei?	bezug_person	er, da	An welchem Tag hat Sverre in dieser Woche frei?
+einsatzleiter	plan-f64	An welchem Tag hat Sverre in dieser Woche frei?	gib ihm den Freitag auch	bezug_person	ihm	Gib Sverre auch am Freitag frei
+einsatzleiter	nachricht-senden	Schreib Alba sie soll ihren Ausweis mitbringen	und die Warnweste	wert	Warnweste dazu	Schreib Alba sie soll ihren Ausweis und die Warnweste mitbringen
+material	g:ausgabe_geben	Bruno braucht eine Handlampe	gib ihm die	bezug_person	ihm, die	Gib Bruno eine Handlampe
+unterkunft	unt-f8	Wer zieht diese Woche aus?	und wer kommt?	bezug_thema	wer kommt	Wer zieht diese Woche ein?
+unterkunft	-	Wer zieht diese Woche ein?	passt das mit den Betten?	bezug_thema	das	Reichen die Betten für die Einzüge diese Woche?
+unterkunft	g:uk_buchen	Buch Kira ab Montag in die Pension Probe	für zwei Wochen	wert	zwei Wochen	Buch Kira ab Montag für zwei Wochen in die Pension Probe
+unterkunft	g:uk_buchen	Buch Kira ab Montag für zwei Wochen in die Pension Probe	doch nicht, mach das weg	abbrechen		Mach die letzte Änderung rückgängig: Buchung für Kira in der Pension Probe
+kraftstoff	g:tank_entscheiden	Genehmige die Tankanfrage von Enno	die von Musterstadt	wert	Musterstadt	Genehmige die Tankanfrage von Enno für Musterstadt
+chefin	plan-f13	Wie viele Schichten laufen heute?	und wie viele letzten Samstag?	anderer_tag	letzten Samstag	Wie viele Schichten liefen letzten Samstag?
+chefin	plan-f13	Wie viele Schichten liefen letzten Samstag?	warum heute so wenig?	warum	so wenig	Warum laufen heute weniger Schichten als letzten Samstag?
+chefin	wi-f14	Welcher Kunde zahlt am schlechtesten?	wie viel ist da offen?	bezug_ding	da	Wie viel ist bei {k} offen?
+chefin	wi-f30	Wie viel ist bei {k} offen?	ruf da mal an	bezug_ding	da	Ruf {k} an
+chefin	plan-f63	Was steht diese Woche noch an?	was davon ist wichtig?	bezug_ding	davon	Was von den Terminen dieser Woche ist wichtig?
+chefin	plan-f63	Was von den Terminen dieser Woche ist wichtig?	schieb das auf Montag	bezug_ding	das	Verschieb {x} auf Montag
+chefin	plan-f40	Hat Enno heute gearbeitet?	wie lange?	bezug_thema	wie lange	Wie viele Stunden hat Enno heute gearbeitet?
+chefin	plan-f40	Wie viele Stunden hat Enno heute gearbeitet?	und was hat das gekostet?	bezug_ding	das	Was hat die Arbeit von Enno heute gekostet?
+chefin	nb-f13	Wer darf Urlaub genehmigen?	darf das Gesa auch?	andere_person	Gesa	Darf Gesa Urlaub genehmigen?
+chefin	nb-f13	Darf Gesa Urlaub genehmigen?	gib ihr das Recht	bezug_person	ihr, das Recht	Gib Gesa das Recht, Urlaub zu genehmigen
+chefin	g:pl_raus	Plan mal einen Tag ohne Arvid	am Montag	wert	Montag	Plan den Montag ohne Arvid
+chefin	g:pl_raus	Plan den Montag ohne Arvid	wer springt ein?	bezug_thema	wer	Wer kann am Montag für Arvid einspringen?
+projektmanager	g:projektneu	Leg ein neues Projekt an	Übung Fünf	wert	Übung Fünf	Leg das neue Projekt Übung Fünf an
+projektmanager	g:projektneu	Leg das neue Projekt Übung Fünf an	Kunde Zwei	wert	Kunde Zwei	Leg für Kunde Zwei das neue Projekt Übung Fünf an
+statistiker	wi-f36	Wie hoch ist die Krankenquote?	und letztes Jahr?	anderer_tag	letztes Jahr	Wie hoch war die Krankenquote letztes Jahr?
+statistiker	wi-f36	Wie hoch war die Krankenquote letztes Jahr?	welche Abteilung am meisten?	bezug_thema	am meisten	Welche Abteilung hatte letztes Jahr die höchste Krankenquote?
+lohn	lohn-f17	Wer hat noch keinen Stundensatz?	trag für alle 15 Euro ein	bezug_person	alle	Trag für {pp} 15 Euro Stundensatz ein
+lohn	g:stundensatz	Trag für {pp} 15 Euro Stundensatz ein	außer Hanno	nur	ohne Hanno	Trag für {pp} außer Hanno 15 Euro Stundensatz ein
+lohn	plan-f9	Wie viele Nächte hatte Arvid im November?	stimmt der Zuschlag?	bezug_ding	der	Stimmt der Nachtzuschlag von Arvid im November?
+lohn	lohn-f5	Stimmt der Nachtzuschlag von Arvid im November?	zeig mir das genau	bezug_ding	das	Zeig mir die Berechnung vom Nachtzuschlag von Arvid im November
+lohn	w:lohnlauf	Wann werden die Löhne überwiesen?	ist alles vorbereitet?	bezug_thema	alles	Ist für die Überweisung der Löhne alles vorbereitet?
+lohn	w:lohnlauf	Ist für die Überweisung der Löhne alles vorbereitet?	wer fehlt noch?	bezug_thema	wer	Wessen Lohn ist noch nicht freigegeben?
+teamleiter	plan-f51	Wann ist morgen Feierabend?	und am Montag?	anderer_tag	Montag	Wann ist am Montag Feierabend?
+teamleiter	plan-f51	Wann ist am Montag Feierabend?	sag dem Team Bescheid	bezug_thema	dem Team	Schreib meinem Team, wann am Montag Feierabend ist
+teamleiter	g:fz_kaputt	Mein Bus springt nicht an	die Batterie glaube ich	wert	Batterie	Mein Bus springt nicht an, vermutlich die Batterie
+teamleiter	g:fz_kaputt	Mein Bus springt nicht an, vermutlich die Batterie	was soll ich machen?	bezug_thema	was	Was soll ich machen, wenn mein Bus nicht anspringt?
+teamleiter	g:ist-aendern	Trag für Ida heute 7 Stunden ein	und für Jaro 8	gleiche_aktion_person	Jaro, 8 Stunden	Trag für Jaro heute 8 Stunden ein
+verwaltung	pers-f18	Welche Mitarbeiter haben keinen Vertrag?	mach einen für Oda	bezug_ding	einen	Mach einen Vertrag für Oda
+verwaltung	-	Mach einen Vertrag für Oda	unbefristet	wert	unbefristet	Mach einen unbefristeten Vertrag für Oda
+verwaltung	pers-f1	Wessen Schein ist abgelaufen?	wie lange schon?	bezug_person	wie lange	Seit wann ist der Schein von {p} abgelaufen?
+verwaltung	pers-f31	Seit wann ist der Schein von {p} abgelaufen?	plan den nicht mehr ein	bezug_person	den	Plan {p} nicht mehr ein, solange der Schein abgelaufen ist
+fahrgemeinschaft	g:fg_mitnehmen	Kira hat kein Auto	wer kann sie mitnehmen?	bezug_person	sie	Wer kann Kira im Auto mitnehmen?
+fahrgemeinschaft	g:fg_mitnehmen	Wer kann Kira im Auto mitnehmen?	frag den	bezug_person	den	Frag {p}, ob Kira mitfahren kann
+lnb	ln-f8	Wie viele Nachweise sind schon beim Kunden?	welcher Kunde?	bezug_thema	welcher	Bei welchem Kunden sind die Nachweise schon?
+lnb	ln-f8	Bei welchem Kunden sind die Nachweise schon?	wann gingen die raus?	bezug_ding	die	Wann wurden die Nachweise an {k} geschickt?
+qm	qm-f1	Wie viele Abweichungen sind offen?	die in Probeheim, was ist das?	bezug_ding	die in Probeheim	Was ist die offene Abweichung in Probeheim?
+qm	qm-f3	Was ist die offene Abweichung in Probeheim?	mach da eine Maßnahme draus	bezug_ding	da	Leg eine Maßnahme zur Abweichung in Probeheim an
+fuhrpark	fz-f8	Welche Autos stehen in der Werkstatt?	was haben die?	bezug_ding	die	Welche Schäden haben die Autos, die in der Werkstatt stehen?
+fuhrpark	fz-f8	Welche Schäden haben die Autos, die in der Werkstatt stehen?	wann sind die fertig?	bezug_ding	die	Wann kommen die Autos aus der Werkstatt?
+fuhrpark	g:termin	Bring Kombi 3 am Montag in die Werkstatt	doch lieber Dienstag	anderer_tag	Dienstag	Bring Kombi 3 am Dienstag in die Werkstatt
+fuhrpark	g:termin	Bring Kombi 3 am Dienstag in die Werkstatt	der Fahrer soll es wissen	bezug_ding	der Fahrer	Schreib dem Fahrer von Kombi 3, dass das Auto am Dienstag in die Werkstatt geht
+fuhrpark	fz-f23	Wer hatte Kleinwagen 8 zuletzt?	hat er ihn sauber zurückgegeben?	bezug_person	er, ihn	Hat {p} den Kleinwagen 8 sauber zurückgegeben?
+fuhrpark	fz-f11	Hat {p} den Kleinwagen 8 sauber zurückgegeben?	gib ihn Oda	bezug_ding	ihn	Gib den Kleinwagen 8 an Oda
+einsatzleiter	plan-f1	Wer arbeitet morgen in Testdorf?	und in Probeheim?	anderer_ort	Probeheim	Wer arbeitet morgen in Probeheim?
+einsatzleiter	plan-f1	Wer arbeitet am Freitag in Musterstadt?	und Übungstal?	anderer_ort	Übungstal	Wer arbeitet am Freitag in Übungstal?
+einsatzleiter	plan-f55	Wie viele Leute sind morgen in Testdorf?	in Modellingen auch so viele?	anderer_ort	Modellingen	Wie viele Leute sind morgen in Modellingen?
+einsatzleiter	g:po_ein	Setz Falk am Montag in Testdorf ein	nein, nach Probeheim	anderer_ort	Probeheim	Setz Falk am Montag in Probeheim ein
+einsatzleiter	g:po_ein	Plan Romy am Dienstag in Musterstadt ein	nicht Musterstadt, Beispielhausen	anderer_ort	Beispielhausen	Plan Romy am Dienstag in Beispielhausen ein
+einsatzleiter	plan-f45	Wo ist der Treffpunkt in Übungstal?	und in Testdorf?	anderer_ort	Testdorf	Wo ist der Treffpunkt in Testdorf?
+einsatzleiter	g:po_zeit	Verschieb die Schicht in Probeheim morgen auf 7 Uhr	falsch, ich meine Musterstadt	anderer_ort	Musterstadt	Verschieb die Schicht in Musterstadt morgen auf 7 Uhr
+einsatzleiter	plan-f47	Wie steht es um Testdorf?	und die in Modellingen?	anderer_ort	Modellingen	Wie steht es um Modellingen?
+lnb	ln-f1	Welche Nachweise fehlen für Testdorf?	und für Musterstadt?	anderer_ort	Musterstadt	Welche Nachweise fehlen für Musterstadt?
+lnb	g:ln_ja	Nimm den Nachweis von Probeheim vom Montag an	halt, den von Testdorf	anderer_ort	Testdorf	Nimm den Nachweis von Testdorf vom Montag an
+material	mat-f24	Welches Material liegt in Testdorf?	was ist in Probeheim?	anderer_ort	Probeheim	Welches Material liegt in Probeheim?
+material	g:mm_transfer	Schick 10 Absperrbaken nach Musterstadt	ach nee, nach Testdorf	anderer_ort	Testdorf	Schick 10 Absperrbaken nach Testdorf
+qm	qm-f3	Welche Abweichungen gibt es in Musterstadt?	und bei Übungstal?	anderer_ort	Übungstal	Welche Abweichungen gibt es in Übungstal?
+qm	qm-f13	Was hat das Audit in Testdorf ergeben?	das in Probeheim auch?	anderer_ort	Probeheim	Was hat das Audit in Probeheim ergeben?
+chefin	wi-f1	Wie ist die Marge in Musterstadt?	und Testdorf?	anderer_ort	Testdorf	Wie ist die Marge in Testdorf?
+chefin	wi-f15	Was hat Probeheim im November gekostet?	jetzt das Gleiche für Modellingen	anderer_ort	Modellingen	Was hat Modellingen im November gekostet?
+fahrgemeinschaft	fg-f1	Wer fährt morgen nach Testdorf?	und nach Übungstal?	anderer_ort	Übungstal	Wer fährt morgen nach Übungstal?
+unterkunft	unt-f22	Hat jeder in Probeheim ein Bett?	und in Musterstadt?	anderer_ort	Musterstadt	Hat jeder in Musterstadt ein Bett?
+teamleiter	plan-f51	Wann fängt die Schicht in Übungstal an?	und die in Testdorf?	anderer_ort	Testdorf	Wann fängt die Schicht in Testdorf an?
+statistiker	plan-f13	Wie viele Schichten hatte Testdorf im Oktober?	Probeheim?	anderer_ort	Probeheim	Wie viele Schichten hatte Probeheim im Oktober?
+einsatzleiter	g:po_ein	Setz Falk am Montag in Testdorf ein	am Dienstag auch	tag_dazu	Dienstag	Setz Falk am Montag und Dienstag in Testdorf ein
+einsatzleiter	g:po_ein	Plan Romy am Dienstag in Musterstadt ein	und gleich noch den Mittwoch	tag_dazu	Mittwoch	Plan Romy am Dienstag und Mittwoch in Musterstadt ein
+einsatzleiter	g:po_ein	Plan Romy am Dienstag in Musterstadt ein	bis Freitag durchgehend	tag_dazu	Mittwoch bis Freitag	Plan Romy von Dienstag bis Freitag in Musterstadt ein
+einsatzleiter	g:po_frei	Nimm Joris am Donnerstag aus dem Plan	den Freitag bitte genauso	tag_dazu	Freitag	Nimm Joris am Donnerstag und Freitag aus dem Plan
+einsatzleiter	g:krank_eintragen	Trag Bruno für Dienstag krank ein	Mittwoch ist er auch noch krank	tag_dazu	Mittwoch	Trag Bruno für Dienstag und Mittwoch krank ein
+verwaltung	g:urlaub_eintragen	Trag für Mila am 7. Januar Urlaub ein	plus den 9.	tag_dazu	9. Januar	Trag für Mila am 7. und 9. Januar Urlaub ein
+verwaltung	g:urlaub_eintragen	Trag für Jaro am Montag Urlaub ein	Dienstag nimmt er auch frei	tag_dazu	Dienstag	Trag für Jaro am Montag und Dienstag Urlaub ein
+verwaltung	g:krank_eintragen	Meld Lasse für heute krank	und für morgen gleich mit	tag_dazu	morgen	Meld Lasse für heute und morgen krank
+fuhrpark	g:fahrzeug	Gib Silas am Montag den Bus 5	den Dienstag noch dazu	tag_dazu	Dienstag	Gib Silas am Montag und Dienstag den Bus 5
+fuhrpark	g:fz_sperren	Sperr Kombi 4 für Mittwoch	Donnerstag auch	tag_dazu	Donnerstag	Sperr Kombi 4 für Mittwoch und Donnerstag
+fahrgemeinschaft	g:fg_dazu	Setz Gesa am Montag bei Linus ins Auto	die ganze Woche so	tag_dazu	Dienstag bis Freitag	Setz Gesa von Montag bis Freitag bei Linus ins Auto
+unterkunft	g:uk_buchen	Buch für Oda am Montag ein Bett in Haus Übungsblick	Dienstag auch noch	tag_dazu	Dienstag	Buch für Oda am Montag und Dienstag ein Bett in Haus Übungsblick
+einsatzleiter	g:po_zeit	Verschieb die Schicht in Probeheim morgen auf 7 Uhr	übermorgen ebenso	tag_dazu	übermorgen	Verschieb die Schicht in Probeheim morgen und übermorgen auf 7 Uhr
+chefin	g:urlaub_kurz	Gib Linus am Freitag frei	den Montag danach auch	tag_dazu	Montag danach	Gib Linus am Freitag und am Montag danach frei
+lohn	g:ist-frei	Bestätige die Zeiten von Alba vom Montag	Dienstag und Mittwoch genauso	tag_dazu	Dienstag, Mittwoch	Bestätige die Zeiten von Alba von Montag, Dienstag und Mittwoch
+lnb	g:ln_ja	Nimm den Nachweis von Testdorf vom Montag an	den vom Dienstag auch	tag_dazu	Dienstag	Nimm die Nachweise von Testdorf vom Montag und Dienstag an
+einsatzleiter	g:po_ein	Setz Falk am Montag in Testdorf ein	ich meinte Elif	person_korrigieren	Elif	Setz Elif am Montag in Testdorf ein
+einsatzleiter	g:po_ein	Setz Falk am Montag in Testdorf ein	quatsch, Enno	person_korrigieren	Enno	Setz Enno am Montag in Testdorf ein
+einsatzleiter	g:po_frei	Nimm Joris am Donnerstag aus dem Plan	Jaro, nicht Joris	person_korrigieren	Jaro	Nimm Jaro am Donnerstag aus dem Plan
+einsatzleiter	g:krank_eintragen	Trag Bruno für Dienstag krank ein	falscher Name, es ist Dario	person_korrigieren	Dario	Trag Dario für Dienstag krank ein
+einsatzleiter	nachricht-senden	Schreib Enno dass er morgen um 6 Uhr kommen soll	nein, das soll an Linus gehen	person_korrigieren	Linus	Schreib Linus dass er morgen um 6 Uhr kommen soll
+verwaltung	g:urlaub_eintragen	Trag für Mila am 7. Januar Urlaub ein	Moment, für Romy	person_korrigieren	Romy	Trag für Romy am 7. Januar Urlaub ein
+verwaltung	g:schulung	Meld Falk zur Ersthelfer-Schulung an	doch lieber Gesa	person_korrigieren	Gesa	Meld Gesa zur Ersthelfer-Schulung an
+lohn	g:vorschuss-neu	Gib Enno 100 Euro Vorschuss	stopp, Falk war gemeint	person_korrigieren	Falk	Gib Falk 100 Euro Vorschuss
+lohn	g:stundensatz	Setz den Stundensatz von Cleo auf 17 Euro	von Mila meine ich	person_korrigieren	Mila	Setz den Stundensatz von Mila auf 17 Euro
+fuhrpark	g:fahrzeug	Gib Silas am Montag den Bus 5	nee, den kriegt Lasse	person_korrigieren	Lasse	Gib Lasse am Montag den Bus 5
+fahrgemeinschaft	g:fg_dazu	Setz Gesa am Montag bei Linus ins Auto	nicht bei Linus, bei Enno	person_korrigieren	Enno	Setz Gesa am Montag bei Enno ins Auto
+fahrgemeinschaft	g:fg_dazu	Setz Gesa am Montag bei Linus ins Auto	nicht Gesa, Ida	person_korrigieren	Ida	Setz Ida am Montag bei Linus ins Auto
+unterkunft	g:uk_buchen	Buch für Oda am Montag ein Bett in Haus Übungsblick	für Kira, nicht für Oda	person_korrigieren	Kira	Buch für Kira am Montag ein Bett in Haus Übungsblick
+material	g:ausgabe_geben	Gib Bruno zwei Handlampen	sorry, Arvid	person_korrigieren	Arvid	Gib Arvid zwei Handlampen
+chefin	g:aufgabe	Leg eine Aufgabe für Ida an: Angebot schreiben	gib sie lieber Hanno	person_korrigieren	Hanno	Leg eine Aufgabe für Hanno an: Angebot schreiben
+teamleiter	g:krank_eintragen	Cleo ist heute krank	Quatsch, Dario meine ich	person_korrigieren	Dario	Dario ist heute krank
+einsatzleiter	g:po_ein	Setz Falk am Montag in Testdorf ein	Elif auch	gleiche_aktion_person	Elif	Setz Elif am Montag in Testdorf ein
+einsatzleiter	g:po_ein	Plan Romy am Dienstag in Musterstadt ein	und Dario gleich mit	gleiche_aktion_person	Dario	Plan Dario am Dienstag in Musterstadt ein
+einsatzleiter	g:po_ein	Plan Romy am Dienstag in Musterstadt ein	das Gleiche für Linus	gleiche_aktion_person	Linus	Plan Linus am Dienstag in Musterstadt ein
+einsatzleiter	g:po_frei	Nimm Joris am Donnerstag aus dem Plan	Hanno ebenfalls	gleiche_aktion_person	Hanno	Nimm Hanno am Donnerstag aus dem Plan
+einsatzleiter	nachricht-senden	Schreib Enno dass er morgen um 6 Uhr kommen soll	Bruno soll das auch wissen	gleiche_aktion_person	Bruno	Schreib Bruno dass er morgen um 6 Uhr kommen soll
+einsatzleiter	g:krank_eintragen	Trag Bruno für Dienstag krank ein	Mila fehlt an dem Tag auch, krank	gleiche_aktion_person	Mila	Trag Mila für Dienstag krank ein
+verwaltung	g:urlaub_eintragen	Trag für Mila am 7. Januar Urlaub ein	für Jaro genauso	gleiche_aktion_person	Jaro	Trag für Jaro am 7. Januar Urlaub ein
+verwaltung	g:schulung	Meld Falk zur Ersthelfer-Schulung an	Oda kommt da auch mit	gleiche_aktion_person	Oda	Meld Oda zur Ersthelfer-Schulung an
+lohn	g:vorschuss-neu	Gib Enno 100 Euro Vorschuss	Silas kriegt auch so viel	gleiche_aktion_person	Silas	Gib Silas 100 Euro Vorschuss
+lohn	g:vorschuss-neu	Gib Enno 100 Euro Vorschuss	und Falk 80	gleiche_aktion_person	Falk, 80 Euro	Gib Falk 80 Euro Vorschuss
+lohn	g:stundensatz	Setz den Stundensatz von Cleo auf 17 Euro	bei Alba auch	gleiche_aktion_person	Alba	Setz den Stundensatz von Alba auf 17 Euro
+fahrgemeinschaft	g:fg_dazu	Setz Gesa am Montag bei Linus ins Auto	Romy fährt da auch mit	gleiche_aktion_person	Romy	Setz Romy am Montag bei Linus ins Auto
+unterkunft	g:uk_buchen	Buch für Oda am Montag ein Bett in Haus Übungsblick	eins für Kira noch	gleiche_aktion_person	Kira	Buch für Kira am Montag ein Bett in Haus Übungsblick
+material	g:ausgabe_geben	Gib Bruno zwei Handlampen	Arvid braucht auch zwei	gleiche_aktion_person	Arvid	Gib Arvid zwei Handlampen
+master	g:konto_sperren	Sperr den Zugang von Romy	den von Lasse auch	gleiche_aktion_person	Lasse	Sperr den Zugang von Lasse
+teamleiter	g:krank_eintragen	Cleo ist heute krank	Dario übrigens auch	gleiche_aktion_person	Dario	Dario ist heute krank
+einsatzleiter	plan-f54	Wo arbeitet Falk am Montag?	Und Elif?	andere_person	Elif	Wo arbeitet Elif am Montag?
+einsatzleiter	plan-f67	An welchen Tagen arbeitet Joris?	bei Romy?	andere_person	Romy	An welchen Tagen arbeitet Romy?
+verwaltung	pers-f11	Welche Telefonnummer hat Jaro?	die von Mila auch	andere_person	Mila	Welche Telefonnummer hat Mila?
+verwaltung	pers-f35	Was fehlt in der Akte von Oda?	wie sieht es bei Lasse aus?	andere_person	Lasse	Was fehlt in der Akte von Lasse?
+lohn	lohn-f14	Wie hoch ist die Abrechnung von Dario?	dasselbe für Silas	andere_person	Silas	Wie hoch ist die Abrechnung von Silas?
+lohn	lohn-f8	Wie viele Überstunden hat Hanno?	Ida?	andere_person	Ida	Wie viele Überstunden hat Ida?
+unterkunft	unt-f3	Wo wohnt Bruno gerade?	und die Gesa?	andere_person	Gesa	Wo wohnt Gesa gerade?
+chefin	pers-f15	Seit wann ist Linus bei uns?	und der Arvid?	andere_person	Arvid	Seit wann ist Arvid bei uns?
+fuhrpark	fz-f3	Wann muss Kombi 4 zum TÜV?	und der Kleinwagen 8?	anderes_ding	Kleinwagen 8	Wann muss Kleinwagen 8 zum TÜV?
+fuhrpark	g:termin	Bring Bus 5 am Mittwoch in die Werkstatt	falsch, Bus 6	anderes_ding	Bus 6	Bring Bus 6 am Mittwoch in die Werkstatt
+fuhrpark	fz-f23	Wer hatte gestern Kombi 3?	den Kombi 4?	anderes_ding	Kombi 4	Wer hatte gestern Kombi 4?
+material	mat-f9	Wie viele Handlampen haben wir?	Warnwesten auch?	anderes_ding	Warnwesten	Wie viele Warnwesten haben wir?
+material	g:mt_bestellen	Bestell 10 Handlampen	nicht Handlampen, Warnleuchten	anderes_ding	Warnleuchten	Bestell 10 Warnleuchten
+material	mat-f12	Wo ist das Rottenwarngerät?	und das Funkgerät?	anderes_ding	Funkgerät	Wo ist das Funkgerät?
+unterkunft	unt-f17	Was kostet eine Nacht in Haus Übungsblick?	die Pension Probe im Vergleich?	anderes_ding	Pension Probe	Was kostet eine Nacht in der Pension Probe?
+projektmanager	pro-f20	Wie steht Übung Eins beim Budget?	und Übung Zwei?	anderes_ding	Übung Zwei	Wie steht Übung Zwei beim Budget?
+chefin	wi-f30	Welche Rechnungen von Kunde Eins sind offen?	und bei Kunde Drei?	anderes_ding	Kunde Drei	Welche Rechnungen von Kunde Drei sind offen?
+einsatzleiter	frei-f8	Wie viele SI fehlen am Freitag?	und SAS?	anderes_ding	SAS	Wie viele SAS fehlen am Freitag?
+master	sys-f3	Welche Rechte hat die Verwaltung?	beim Lohn?	anderes_ding	Lohn	Welche Rechte hat der Lohn?
+einsatzleiter	plan-f1	Wer arbeitet am Freitag in Musterstadt?	nur Nachtschicht	nur	Nachtschicht	Wer arbeitet am Freitag in Musterstadt in der Nachtschicht?
+einsatzleiter	plan-f6	Welche Posten sind nächste Woche offen?	bloß die SI	nur	SI	Welche SI-Posten sind nächste Woche offen?
+lnb	ln-f1	Welche Nachweise fehlen für Testdorf?	lediglich im Dezember	nur	Dezember	Welche Nachweise fehlen für Testdorf im Dezember?
+chefin	wi-f30	Welche Rechnungen sind offen?	nur die über 30 Tage	nur	über 30 Tage	Welche Rechnungen sind seit mehr als 30 Tagen offen?
+lohn	lohn-f4	Welche Ist-Zeiten fehlen noch?	mich interessiert nur Falk	nur	Falk	Welche Ist-Zeiten von Falk fehlen noch?
+material	mat-f11	Was ist gerade ausgegeben?	nur Funkgeräte	nur	Funkgeräte	Welche Funkgeräte sind gerade ausgegeben?
+verwaltung	pers-f1	Welche Nachweise laufen bald ab?	ohne die Führerscheine	nur	ohne Führerscheine	Welche Nachweise außer Führerscheinen laufen bald ab?
+statistiker	plan-f27	Wie viele Ausfälle hatten wir?	nur wegen Krankheit	nur	Krankheit	Wie viele Ausfälle hatten wir wegen Krankheit?
+fuhrpark	fz-f1	Welche Autos sind frei?	nur Kombis	nur	Kombis	Welche Kombis sind frei?
+kraftstoff	fuel-f2	Welche Tankbelege fehlen?	von dieser Woche reicht	nur	diese Woche	Welche Tankbelege von dieser Woche fehlen?
+einsatzleiter	plan-f2	Wer ist am Freitag nicht planbar?	wieso?	warum		Warum sind {pp} am Freitag nicht planbar?
+einsatzleiter	plan-f4	Wer hat seine Schicht abgesagt?	aus welchem Grund?	warum		Warum hat {p} die Schicht abgesagt?
+lohn	lohn-f14	Wie hoch ist die Abrechnung von Dario?	warum so viel?	warum	so viel	Warum ist die Abrechnung von Dario so hoch?
+chefin	wi-f20	Welche Baustellen sind im Minus?	wie kommt das?	warum		Warum sind die Baustellen im Minus?
+chefin	wi-f9	Wie hoch sind die Kosten im Dezember?	weshalb so hoch?	warum	so hoch	Warum sind die Kosten im Dezember so hoch?
+fuhrpark	fz-f8	Welche Fahrzeuge sind in der Werkstatt?	warum steht der da?	warum	der	Warum steht {f} in der Werkstatt?
+kraftstoff	fuel-f9	Welche Tankanfragen wurden abgelehnt?	und warum?	warum		Warum wurden die Tankanfragen abgelehnt?
+qm	qm-f11	Welche Maßnahme hat nicht gewirkt?	wieso nicht?	warum	nicht	Warum hat die Maßnahme nicht gewirkt?
+verwaltung	plan-f8	Wer ist heute abwesend?	was ist der Grund?	warum		Warum ist {p} heute abwesend?
+lnb	ln-f2	Welche Leistungsnachweise sind abgelehnt?	was war da falsch?	warum	da	Warum sind die Leistungsnachweise abgelehnt?
+einsatzleiter	g:po_ein	Setz Falk am Montag in Testdorf ein	vergiss es	abbrechen		Setz niemanden ein, brich den Auftrag ab
+einsatzleiter	g:po_storno	Sag die Schicht in Probeheim am Mittwoch ab	lass mal	abbrechen		Sag die Schicht nicht ab, brich den Auftrag ab
+einsatzleiter	nachricht-senden	Schreib Enno dass er morgen um 6 Uhr kommen soll	nicht abschicken	abbrechen		Schick die Nachricht nicht, brich den Auftrag ab
+lohn	g:vorschuss-neu	Gib Enno 100 Euro Vorschuss	nein, gar keinen	abbrechen		Gib keinen Vorschuss, brich den Auftrag ab
+lohn	g:stundensatz	Setz den Stundensatz von Cleo auf 17 Euro	bleibt doch beim alten	abbrechen		Ändere den Stundensatz nicht, brich den Auftrag ab
+verwaltung	g:urlaub_eintragen	Trag für Mila am 7. Januar Urlaub ein	hat sich erledigt	abbrechen		Trag keinen Urlaub ein, brich den Auftrag ab
+verwaltung	g:person_entfernen	Entfern Lasse aus der Mitarbeiterliste	bloß nicht, abbrechen	abbrechen		Entfern niemanden, brich den Auftrag ab
+fuhrpark	g:termin	Bring Bus 5 am Mittwoch in die Werkstatt	brauchen wir nicht mehr	abbrechen		Leg keinen Werkstatt-Termin an, brich den Auftrag ab
+material	g:mt_bestellen	Bestell 10 Handlampen	nee, doch keine	abbrechen		Bestell nichts, brich den Auftrag ab
+unterkunft	g:uk_buchen	Buch für Oda am Montag ein Bett in Haus Übungsblick	nimm das wieder zurück	abbrechen		Mach die letzte Änderung rückgängig: Bett für Oda am Montag in Haus Übungsblick
+chefin	g:aufgabe	Leg eine Aufgabe für Ida an: Angebot schreiben	lösch die wieder	abbrechen		Mach die letzte Änderung rückgängig: Aufgabe für Ida
+fahrgemeinschaft	g:fg_dazu	Setz Gesa am Montag bei Linus ins Auto	war ein Irrtum, alles wie vorher	abbrechen		Mach die letzte Änderung rückgängig: Gesa am Montag bei Linus im Auto
+einsatzleiter	g:krank_eintragen	Trag Bruno für Dienstag krank ein	Quatsch, der ist gesund, nimm das raus	abbrechen		Mach die letzte Änderung rückgängig: Krankmeldung von Bruno am Dienstag
+kraftstoff	g:tank_entscheiden	Genehmige die Tankanfrage von Gesa	warte, noch nicht	abbrechen		Genehmige die Tankanfrage nicht, brich den Auftrag ab
+einsatzleiter	g:po_ein	Setz Falk am Montag in Testdorf ein	Wo ist Elif am Montag?	nichts		Wo ist Elif am Montag?
+einsatzleiter	g:po_ein	Setz Falk am Montag in Testdorf ein	Und setz Romy am Mittwoch in Probeheim ein	nichts		Und setz Romy am Mittwoch in Probeheim ein
+einsatzleiter	g:po_frei	Nimm Joris am Donnerstag aus dem Plan	Nein, ich wollte nur wissen, wer am Donnerstag in Testdorf arbeitet	nichts		Wer arbeitet am Donnerstag in Testdorf?
+einsatzleiter	plan-f1	Wer arbeitet am Freitag in Musterstadt?	Wer hat am Freitag Geburtstag?	nichts		Wer hat am Freitag Geburtstag?
+einsatzleiter	plan-f1	Wer arbeitet morgen in Testdorf?	Und wie viele Betten sind in Probeheim noch frei?	nichts		Und wie viele Betten sind in Probeheim noch frei?
+einsatzleiter	nachricht-senden	Schreib Enno dass er morgen um 6 Uhr kommen soll	Enno hat morgen Urlaub, trag das ein	nichts		Trag für Enno morgen Urlaub ein
+lohn	g:vorschuss-neu	Gib Enno 100 Euro Vorschuss	Warum fehlt der Stundensatz bei Falk?	nichts		Warum fehlt der Stundensatz bei Falk?
+lohn	lohn-f8	Wie viele Überstunden hat Hanno?	Zahl Ida 10 Überstunden aus	nichts		Zahl Ida 10 Überstunden aus
+verwaltung	g:urlaub_eintragen	Trag für Mila am 7. Januar Urlaub ein	Mila hat eine neue Telefonnummer, 0151 1112223	nichts		Ändere die Telefonnummer von Mila auf 0151 1112223
+verwaltung	pers-f11	Welche Telefonnummer hat Jaro?	Wann läuft der G25 von Jaro ab?	nichts		Wann läuft der G25 von Jaro ab?
+fuhrpark	g:termin	Bring Bus 5 am Mittwoch in die Werkstatt	Wer fährt am Mittwoch Kombi 4?	nichts		Wer fährt am Mittwoch Kombi 4?
+fuhrpark	fz-f3	Wann muss Kombi 4 zum TÜV?	Und wo ist der Schlüssel von Bus 6?	nichts		Und wo ist der Schlüssel von Bus 6?
+material	g:mt_bestellen	Bestell 10 Handlampen	Wer hat noch Handlampen von uns?	nichts		Wer hat noch Handlampen von uns?
+material	mat-f9	Wie viele Handlampen haben wir?	Nein, sag mir lieber, was am Montag in Testdorf fehlt	nichts		Welches Material fehlt am Montag in Testdorf?
+unterkunft	unt-f3	Wo wohnt Bruno gerade?	Trag den Auszug von Gesa für Freitag ein	nichts		Trag den Auszug von Gesa für Freitag ein
+chefin	wi-f30	Welche Rechnungen von Kunde Eins sind offen?	Und wer springt am Montag in Testdorf für Joris ein?	nichts		Und wer springt am Montag in Testdorf für Joris ein?
+chefin	g:aufgabe	Leg eine Aufgabe für Ida an: Angebot schreiben	Welche Aufgaben von Hanno sind offen?	nichts		Welche Aufgaben von Hanno sind offen?
+teamleiter	g:krank_eintragen	Cleo ist heute krank	Wann ist morgen Treffpunkt in Übungstal?	nichts		Wann ist morgen Treffpunkt in Übungstal?
+teamleiter	plan-f51	Wann fängt die Schicht in Übungstal an?	Auch bei uns fehlt noch ein Funkgerät	nichts		Bei uns fehlt noch ein Funkgerät
+fahrgemeinschaft	g:fg_dazu	Setz Gesa am Montag bei Linus ins Auto	Ist am Dienstag bei Enno im Auto noch Platz?	nichts		Ist am Dienstag bei Enno im Auto noch Platz?
+kraftstoff	g:tank_entscheiden	Genehmige die Tankanfrage von Gesa	Wie viel hat Silas im November getankt?	nichts		Wie viel hat Silas im November getankt?
+master	g:konto_sperren	Sperr den Zugang von Romy	Welches Konto hat Lasse?	nichts		Welches Konto hat Lasse?
+qm	qm-f3	Welche Abweichungen gibt es in Musterstadt?	Und welche Unterweisung fehlt noch bei Bruno?	nichts		Und welche Unterweisung fehlt noch bei Bruno?
+projektmanager	pro-f20	Wie steht Übung Eins beim Budget?	Leg für Kunde Drei ein Projekt an, es heißt Übung Sechs	nichts		Leg für Kunde Drei ein Projekt an, es heißt Übung Sechs
+lnb	g:ln_ja	Nimm den Nachweis von Testdorf vom Montag an	Der Nachweis von Probeheim vom Freitag hat keine Unterschrift	nichts		Der Nachweis von Probeheim vom Freitag hat keine Unterschrift
+statistiker	plan-f27	Wie viele Ausfälle hatten wir?	Und welcher Kunde bringt am meisten Umsatz?	nichts		Und welcher Kunde bringt am meisten Umsatz?
