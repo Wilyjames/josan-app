@@ -9,10 +9,10 @@
 //  `null` TANT QUE RIEN N'EST LU. La carte dit alors « nicht gelesen » — elle
 //  ne montre ni « aucune leçon » ni une statistique à zéro.
 // ============================================================
-import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react"; import { useQuery } from "@tanstack/react-query";
 import { erfahrungsQuellenLesen } from "../../lib/erfahrung/lesen.js";
 import { lehrenRepository } from "../../lib/erfahrung/repository.js";
-import { LEHREN_QK } from "../../lib/erfahrung/lehren.js";
+import { LEHREN_QK } from "../../lib/erfahrung/lehren.js"; import { berlinTag } from "../../lib/dates.js"; import { ansichtenVon, istProfil } from "../../lib/roles.js"; import { verlaufAkteur } from "../../lib/verlauf.js";
 import { archivLadeStand } from "./archivStand.js"; import { lektionenFuerLage } from "./lageQuellen.js"; export { baustellenDerWoche } from "./lageQuellen.js";   // rev-erfahrung F17 : l'hôte de la Lage lit les chantiers ET leur client au même endroit que le crochet
 
 export const ERFAHRUNG_QK = ["erfahrung", "quellen"];
@@ -89,5 +89,8 @@ export function useErfahrungLageQuellen({ baustellen = null } = {}) {
   //  mots existent et ne disent pas la même chose : « j'attends » et « je n'ai
   //  pas pu lire ». Une erreur rend donc `null`, « Speicher stumm ».
   const daten = q.isError ? null : q.data;
-  return { lektionen: lektionenFuerLage(daten, { baustellen: baustellen || [] }) };
+  // 26.12 : jugé quand la liste, la semaine ou le jour change, plus à chaque dessin ; et le bouton mène à un écran que ce profil ouvre
+  // (hier l'Einsatzleitung touchait « Öffnen » d'une leçon LN et rien n'arrivait).
+  const heute = berlinTag(new Date()), drole = String((verlaufAkteur() || {}).drole || "").trim(), erlaubt = istProfil(drole) ? ansichtenVon(drole).join("|") : "", sig = JSON.stringify(baustellen || []);
+  return useMemo(() => ({ lektionen: lektionenFuerLage(daten, { baustellen: JSON.parse(sig), heute, ...(erlaubt ? { erlaubt: erlaubt.split("|") } : {}) }) }), [daten, sig, heute, erlaubt]);
 }

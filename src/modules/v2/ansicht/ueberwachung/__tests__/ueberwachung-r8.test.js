@@ -105,7 +105,7 @@ describe("image", () => {
     expect(s["fuhrpark-adac"]).toMatchObject({ zustand: "durch signale-v2-fuhrpark", bereich: "Fuhrpark" });
     expect(s["signale-v2-fuhrpark"]).toMatchObject({ zustand: "eingeplant", bereich: "Fuhrpark" });
     expect(s["n3-ln-kw-fehlt-alle"].zustand).toBe("nicht eingeplant");
-    expect(SERVER_JOBS.filter((n) => bereichVonJob(n) === "System").sort()).toEqual(["erinnerungen-verarbeiten", "event-log-partitionen", "g6-event-log-pflege", "kv-spiegel-fehler-alarm",
+    expect(SERVER_JOBS.filter((n) => bereichVonJob(n) === "System").sort()).toEqual(["dateien-nacht", "erinnerungen-verarbeiten", "event-log-partitionen", "g6-event-log-pflege", "kv-spiegel-fehler-alarm",
       "notifications-gelesen-purge", "notify-auto-taeglich", "papierkorb-frist", "push-abo-erinnerung", "push-uhr", "push-uhr-kehraus", "s2-aufbewahrung", "s2-profil-austritt", "server-heilung-lauf", "server-heilung-waechter", "sicherung-taeglich", "sicherung-waechter", "verlauf-archiv-tage"]);
   });
 
