@@ -34,7 +34,7 @@ export const TAFEL = Object.freeze([
   ["vorschuss-ja", T.JA, W("vorsch(?:u|ü)ss\\p{L}*"), {}, "Gib {wer} {geld} Vorschuss", "Genehmige den Vorschuss von {wer}"],
   ["vorschuss-neu", T.EIN, W("vorsch(?:u|ü)ss\\p{L}*"), { nie: W("abzieh\\p{L}*|zieh\\p{L}*") }, "Trag für {wer} {geld} Vorschuss ein"],
   ["vorschuss-abzug", W("abzieh\\p{L}*|abzuziehen|zieh\\p{L}*|abziehn|einbehalt\\p{L}*"), W("vorsch(?:u|ü)ss\\p{L}*|lohn|gehalt|euro|€"), { nie: W("zurück\\p{L}*|um|aus|ein") }, "Zieh {wer}[ im {monat}] {geld} ab[: {grund}]"],
-  ["azk-auszahlen", W("auszahl\\p{L}*|zahl\\p{L}*|ausbezahl\\p{L}*"), W("überstunden|stundenkonto|plusstunden"), { nie: W("nicht") }, "Zahl {wer}[ {stdOder}] Überstunden[ im {monat}] aus"],
+  ["azk-auszahlen", W("auszahl\\p{L}*|zahl\\p{L}*|ausbezahl\\p{L}*"), W("überstunden|stundenkonto|plusstunden"), { nie: W("nicht|hälfte|halb\\p{L}*") }, "Zahl {wer}[ {stdOder}] Überstunden[ im {monat}] aus"],
   ["azk-vortragen", W("vortrag\\p{L}*|vorzutragen|mitnehm\\p{L}*|übertrag\\p{L}*|schieb\\p{L}*"), W("überstunden|plusstunden"), {}, "Trag die Überstunden von {wer} im {monat} vor"],
   ["stundensatz", T.ANDERS, W("stundens(?:a|ä)tz\\p{L}*|stundenlohn|(?:die|pro|je)\\s+stunde"), {}, "Setz den Stundensatz von {wer} auf {geld}[ {ab}]"],
   ["wochenstunden", T.ANDERS, W("wochenstunden|stunden\\s+(?:die|pro|in\\s+der)\\s+woche"), {}, "Setz die Wochenstunden von {wer} auf {zahl}[ {ab}]"],

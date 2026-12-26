@@ -76,7 +76,7 @@ const FREI=A("Wer hat am Mittwoch frei?","Am Mittwoch, 30. Dezember sind 13 Pers
 const C=[
 ["einsatzleiter",[A("Joris fällt morgen aus","Joris Fernbach ist morgen noch nicht als abwesend eingetragen.",["Im Wochenplan steht Joris Fernbach morgen nicht."])],"wer hat Zeit?"],["einsatzleiter",[FREI],"schreib den beiden ersten ob sie einspringen"],
 ["einsatzleiter",[A("Hat Cleo zu viele Stunden?","Cleo Musterfeld, Dezember 2026 172,5 Stunden in 23 Schichten",["16.12.2026: Beispielhausen Bf, 07:00–15:00"])],"wie viele denn?"],["einsatzleiter",[K("Plane Gesa für Mittwoch in Musterstadt","Plane Gesa Platzhalter am 30.12.2026 in Musterstadt Gbf ein")],"und Kira auch"],
-["verwaltung",[K("Neuer Mitarbeiter Bernd Neuling"),A("wie bitte","Das habe ich nicht verstanden.")],"fängt am 1. Februar an"],["fuhrpark",[N("hol den zurück")],"Kombi 4 hat einen Platten"],["fuhrpark",[K("Kombi 4 hat einen Platten")],"hinten links"],
+["verwaltung",[K("Neuer Mitarbeiter Bernd Neuling"),A("geboren am 12.03.1990","Das habe ich nicht verstanden.")],"fängt am 1. Februar an"],["fuhrpark",[N("hol den zurück")],"Kombi 4 hat einen Platten"],["fuhrpark",[K("Kombi 4 hat einen Platten")],"hinten links"],
 ["fuhrpark",[A("Ist Kombi 3 frei?","XX-UE 102 (Kombi 3 (Übung)) ist nicht frei (bei Arvid Brachfeld)."),A("wer hat ihn?","XX-UE 102 (Kombi 3 (Übung)) fährt mit Arvid Brachfeld.")],"hol den zurück"],["unterkunft",[A("Wann zieht Falk aus?","Falk Demowski wohnt bis 31.12.2026 in Pension Probe, noch 5 Tage.")],"verlänger bis Ende Januar"],["unterkunft",[A("Was kostet die Pension Probe?","Pension Probe kostet im Dezember 2026 240,00 €.")],"gibt es was Billigeres?"],
 ["kraftstoff",[A("Welche Belege fehlen?","2 Tankbelege fehlen"),A("von wem?","Arvid Brachfeld und Joris Fernbach.",["Arvid Brachfeld: 20.12.2026"],"",{folge:true})],"fordere die an"],["lnb",[A("Der Nachweis von Testdorf ist unleserlich","Diese Frage kenne ich nicht."),A("vom Montag","Das habe ich nicht verstanden.")],"schick ihn zurück"],
 ["lohn",[A("Welche Stunden sind noch nicht bestätigt?","12 Ist-Zeiten fehlen",["Falk Demowski: 16.12.2026"],"lohn-f9")],"bestätige alle"],["lohn",[A("Wie viel Urlaub hat Falk noch?","Falk Demowski: Der Urlaubsanspruch ist nicht eingetragen.",[],"pers-f5",{},{person:"Falk Demowski"})],"wer hat am meisten übrig?"],
@@ -114,6 +114,40 @@ const ERWARTET = [
 ];
   C.forEach(([d, f, q], i) => it(`${d}: ${f.at(-1).text} >> ${q}`, () => {
     let r = gespraech(q, { faden: f, welt, kontext: { drole: d }, jetzt: new Date("2026-12-26T09:00:00Z"), woerter, ordre: () => false, kennt: (s) => (/Zeit|Urlaub/u.test(s) ? (/Zeit/u.test(s) ? "plan-f50" : "pers-f5") : null) }); r = r && (r.satz || (r.f && JSON.stringify([r.f.saetze.map((s) => s.text), (r.f.vorschlaege || []).map((v) => v.frage)])) || r);
+    expect(typeof r === "string" ? r : JSON.stringify(r)).toBe(ERWARTET[i]);
+  }));
+});
+describe("dem Satz fehlt die Hälfte, Reihe drei", () => {
+const P=["Arvid Brachfeld","Alba Testmann","Gesa Platzhalter","Kira Vorlage","Enno Sandmark","Oda Skizze","Joris Fernbach","Linus Tannreich","Bruno Probst-Probe","Falk Demowski","Hanno Scheinbar","Lasse Attrappe","Ida Fantasius","Jaro Erfunden","Dario Beispiel","Sverre Morgental"],woerter={personen:P,baustellen:["Musterstadt Gbf","Testdorf BÜ","Beispielhausen Bf","Probeheim Strecke","Übungstal Tunnel"],haeuser:["Haus Übungsblick","Pension Probe","Wohnung Modell"],projekte:[]},stamm=P.map(name=>({name})),welt={ma:{stamm,weeks:[]},data:{stammdaten:{mitarbeiter:stamm},weeks:[]}};
+const A=(text,kopf,z=[],id="x-f1",f={},st={})=>({id:"a",text,e:{frageStand:{id,...st}},f:{art:"antwort",saetze:[{text:kopf,kopf:true},...z.map(t=>({text:t}))],gesten:[],...f}}),K=(t,b,st="offen",mehr={})=>({id:"k",text:t,stand:st,befehl:{auftrag:{id:"x"},buero:{id:"x",satz:b||t},...mehr},...(st==="lauf"?{lauf:{ok:true}}:{})}),N=(t)=>A(t,"Das habe ich als Auftrag verstanden.",["Es ist noch nichts geändert."],"");
+const FREI=A("Wer hat am Mittwoch frei?","Am Mittwoch, 30. Dezember sind 13 Personen eingeplant und 10 frei.",["Ida Fantasius","Jaro Erfunden","Kira Vorlage","Lasse Attrappe"],"plan-f50");
+const G1=A("Wer hat heute Geburtstag?","Samstag, 26.12.2026 1 Person hat Geburtstag",["Samstag, 26.12.2026: Enno Sandmark"]),BS=A("Welche Baustellen laufen nächste Woche?","KW 53 (28.12.2026 bis 03.01.2027): 6 Baustellen",["Musterstadt Gbf"],"plan-f1",{},{zeit:{genannt:"woche",kw:53,woche:{montag:"2026-12-28",kw:53}}});const C=[
+["lohn",[A("Wie viele Überstunden hat Joris?","Joris Fernbach hat keine bezahlten Überstunden. Auf dem Stundenkonto stehen 4 Std.")],"zahl sie aus"],["lohn",[K("Zahl die Überstunden von Joris Fernbach aus")],"nein, nur die Hälfte"],["lohn",[K("Zieh Bruno 50 Euro ab")],"für den Schlüssel"],
+["teamleiter",[G1],"schreib ihm was Nettes"],["einsatzleiter",[BS],"welche braucht die meisten Leute?"],["einsatzleiter",[K("Nimm Falk Demowski am 29.12.2026 aus dem Plan")],"stopp, nicht Falk, Gesa"],["einsatzleiter",[K("Nimm Falk Demowski am 29.12.2026 aus dem Plan","","lauf")],"und jetzt wieder rein"],
+["statistiker",[A("Wie viele waren da?","01.12.2026 bis heute: im Schnitt 8,7 Personen am Tag"),A("und im November?","November 2026: im Schnitt 8,4 Personen am Tag")],"ist das besser geworden?"],["kraftstoff",[A("wie viel Liter?","Dezember 2026: 40 Liter")],"ist das normal?"],["qm",[A("x","Eine neue Abweichung ist erfasst",["Absperrung unvollständig: Probeheim Strecke"])],"ist das schlimm?"],
+["chefin",[A("Welche Baustelle macht am meisten Probleme?","Modellingen Hbf und Probeheim Strecke haben die meisten Probleme",["Probeheim Strecke: 11 Schichten mit fehlenden Angaben","Musterstadt Gbf: 1 Schicht"])],"was ist da los?"],["chefin",[A("Welche Baustelle macht am meisten Probleme?","Probeheim Strecke hat die meisten Probleme",["Probeheim Strecke: 11 Schichten mit fehlenden Angaben"])],"wer kann das klären?"],["chefin",[A("Wie viele Leute sind im Urlaub?","Samstag, 26.12.2026 3 Personen sind abwesend",["Falk Demowski: 23.12.2026 bis 27.12.2026","Dario Beispiel: 25.12.2026 bis 29.12.2026"])],"wann kommen die wieder?"],
+["qm",[A("Was wurde gemeldet?","Eine neue Abweichung ist erfasst: Absperrung")],"gib das an Enno"],["material",[K("Bestell Handlampen")],"zehn"],["verwaltung",[K("Kündige Oda zum Monatsende")],"warte, erst Ende Januar"],["unterkunft",[A("Welche Betten sind nächste Woche frei?","KW 53 2 Betten sind frei",["Haus Übungsblick (Musterstadt Gbf): 2 von 4 frei"]),A("wo ist es am günstigsten?","Am günstigsten ist Pension Probe.",["Pension Probe: 240,00 €","Haus Übungsblick: 480,00 €"])],"reservier zwei für Kira und Oda"]];
+const ERWARTET = [
+ "Zahl die Überstunden von Joris Fernbach aus",
+ "Zahl die Hälfte der Überstunden von Joris Fernbach aus",
+ "Zieh Bruno 50 Euro ab, für den Schlüssel",
+ "Schick Enno Sandmark eine Nachricht: Alles Gute zum Geburtstag!",
+ "Welche Baustelle braucht die meisten Leute in KW 53?",
+ "Nimm Gesa Platzhalter am 29.12.2026 aus dem Plan",
+ "Mach das rückgängig",
+ "[[\"Weniger: zuletzt genannt 8,4 Personen, davor 8,7 Personen.\",\"01.12.2026 bis heute: im Schnitt 8,7 Personen am Tag\",\"November 2026: im Schnitt 8,4 Personen am Tag\"],[]]",
+ "[[\"Einen Richtwert dafür hat niemand eingetragen. Das steht da:\",\"Dezember 2026: 40 Liter\"],[]]",
+ "[[\"Einen Richtwert dafür hat niemand eingetragen. Das steht da:\",\"Eine neue Abweichung ist erfasst\"],[]]",
+ "[[\"Modellingen Hbf und Probeheim Strecke haben die meisten Probleme\",\"Probeheim Strecke: 11 Schichten mit fehlenden Angaben\",\"Musterstadt Gbf: 1 Schicht\"],[]]",
+ "Wer kümmert sich darum?",
+ "[[\"2 Einträge, jeder mit seinem letzten Tag:\",\"Falk Demowski: 23.12.2026 bis 27.12.2026\",\"Dario Beispiel: 25.12.2026 bis 29.12.2026\"],[]]",
+ "Weise Enno Sandmark eine Aufgabe zu: Eine neue Abweichung ist erfasst, Absperrung",
+ "Bestell 10 Handlampen",
+ "Kündige Oda zum 31.01.2027",
+ "Buche Kira Vorlage und Oda Skizze in Pension Probe"
+];
+  C.forEach(([d, f, q], i) => it(`${d}: ${f.at(-1).text} >> ${q}`, () => {
+    let r = gespraech(q, { faden: f, welt, kontext: { drole: d }, jetzt: new Date("2026-12-26T09:00:00Z"), woerter, ordre: () => false, kennt: () => true }); r = r && (r.satz || (r.f && JSON.stringify([r.f.saetze.map((s) => s.text), (r.f.vorschlaege || []).map((v) => v.frage)])) || r);
     expect(typeof r === "string" ? r : JSON.stringify(r)).toBe(ERWARTET[i]);
   }));
 });

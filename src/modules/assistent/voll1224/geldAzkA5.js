@@ -31,10 +31,10 @@ const schritt = (o, A, monat, feld, wert, vorher, text) => ({ porte: AZK_TUER.EN
 // ---- 1. auszahlen · 2. vortragen : der Aufbau ------------------------------------------------
 const BSP_AUS = "Zum Beispiel: Zahl Max Muster die Überstunden aus"; const BSP_VOR = "Zum Beispiel: Trag die Überstunden von Max Muster vor";
 async function aufbauLesen(o, wahl) {
-  const A = await zeileVon(o, wahl === "auszahlen" ? BSP_AUS : BSP_VOR); if (!A.z) return A; const { z, D, zeilen } = A, vor = monatPlus(D.monat, -1), folge = monatPlus(D.monat, 1), teil = wahl === "auszahlen" ? teilIm(o.satz) : null;
+  const A = await zeileVon(o, wahl === "auszahlen" ? BSP_AUS : BSP_VOR); if (!A.z) return A; const { z, D, zeilen } = A, vor = monatPlus(D.monat, -1), folge = monatPlus(D.monat, 1), halb = wahl === "auszahlen" && /(?:^|\s)(?:hälfte|halb\p{L}*)(?=\s|$)/iu.test(o.satz);
   // ① der einbehaltene Aufbau des Vormonats, der in DIESEM Monat fließt ; sonst ② der Aufbau dieses Monats, der im Folgemonat fließt
   const jetzt = z.vormonatVerfuegbar > 0, spaeter = !jetzt && z.einbehalten > 0; if (!jetzt && !spaeter) return { zeilen, halt: `${A.p.name} hat im ${monatText(D.monat)} keine Überstunden, über die zu entscheiden ist.` };
-  const max = jetzt ? z.vormonatVerfuegbar : z.einbehalten, ent = jetzt ? z.entscheidVormonat : z.entscheidFolge, gilt = wertVon(ent), vorschlag = (jetzt ? z.vormonatVorschlagH > 0 : z.folgeVorschlag > 0) ? "auszahlen" : "vortragen";
+  const max = jetzt ? z.vormonatVerfuegbar : z.einbehalten, teil = halb ? Math.round(max * 2) / 4 : wahl === "auszahlen" ? teilIm(o.satz) : null, ent = jetzt ? z.entscheidVormonat : z.entscheidFolge, gilt = wertVon(ent), vorschlag = (jetzt ? z.vormonatVorschlagH > 0 : z.folgeVorschlag > 0) ? "auszahlen" : "vortragen";
   if (teil != null && !(teil > 0)) return { zeilen, halt: "Wie viele Stunden? Eine Zahl über 0." }; if (teil != null && teil > max) return { zeilen, halt: `So viele Stunden sind nicht da: höchstens ${std(max)}.` };
   const wert = teil != null && teil < max ? teil : wahl, wirk = jetzt ? D.monat : folge; zeilen.push([`Aufbau aus ${monatText(jetzt ? vor : D.monat)}`, std(max)]);
   if ((gilt == null ? vorschlag : gilt) === wert) return { zeilen, halt: gilt == null ? `Das ist schon der Vorschlag der Regel: ${wert === "auszahlen" ? `${std(max)} werden im ${monatText(wirk)} ausgezahlt` : "die Stunden bleiben im Konto"}. Es ist nichts zu ändern.` : "So ist es schon entschieden." };
