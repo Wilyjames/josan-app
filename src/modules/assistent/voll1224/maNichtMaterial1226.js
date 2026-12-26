@@ -13,3 +13,5 @@ export const keinMaterialSatz = (q) => ANDERES.test(q) || (FEHLT_WAS.test(q) && 
 /** « ein Warnhorn gefunden » ist kein Verlust : daraus wird keine Karte « Material verloren ». */
 const WIEDER_DA = (q) => w("gefunden|gfunden").test(q) && !w("(?:nicht|nich|net|ned|nit)\\s+(?:gefunden|gfunden)").test(q);
 export const nichtNichts = (q) => !WIEDER_DA(q) && (istFrage(q) || w("(?:nicht|nich|net|ned|nit)\\s+(?:gefunden|gfunden)|find\\p{L}*").test(q) || (q.split(/\s+/u).length > 9 && !w("(?:nichts|nix|nüscht|nischt|nüt)\\s+(?:\\S+\\s+){0,2}(?:meld\\p{L}*|passiert|los|vorgefallen)|alles\\s+(?:gut|ok|okay|klar|ruhig|bestens|in\\s+ordnung)").test(q)));
+/** « nix zu melden », « heute nichts los » : der ganze Satz sagt es. Daraus wird keine Nachricht « Nix zu melden » an das Büro. */
+export const sagtNichts = (q) => /^(?:(?:hallo|hi|moin|also|nee|nein|ne|ja|ähm?|heute|hier|bei\s+(?:mir|uns)|es\s+(?:gibt|gab|ist)|gibt\s+es|hab(?:e)?\s+ich|ich\s+hab(?:e)?)[\s,]+)*(?:nichts|nix|nüscht|nischt|nüt)\s+(?:(?:heute|hier|bei\s+(?:mir|uns))\s+)?(?:zu\s+melden|passiert|los|vorgefallen|neues)(?:\s+(?:heute|hier|gewesen))*[\s.!]*$/iu.test(q);
