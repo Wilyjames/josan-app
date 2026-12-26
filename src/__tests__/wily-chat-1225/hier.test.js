@@ -20,5 +20,6 @@ describe("was in den Chat geht", () => {
     expect(e("Haben wir am Neujahrstag frei?", "Ja. Am 01.01.2027: 3 Schichten.", ["Enno Sandmark, 07:00–15:00"])).toEqual({ text: "Ja. Am 01.01.2027: 3 Schichten." });
     expect(e("Wer kommt am Montag?", "Am 28.12.2026: 3 Personen arbeiten.", ["Enno Sandmark, 07:00–15:00"])).toEqual({ fremd: true });
   });
+  it("was das Büro tun soll, bleibt im Büro", () => { expect(e("Haben alle bestätigt?", "Am 28.12.2026: alle 3 geplanten Schichten sind bestätigt.", ["Wenn niemand etwas tut: Ohne Zusage ist nicht sicher, dass die Person kommt.", "Nächster Schritt: Erinnern oder anrufen.", "Dran: Einsatzleitung."])).toEqual({ text: "Am 28.12.2026: alle 3 geplanten Schichten sind bestätigt." }); });
   it("nichts doppelt, keine Herkunft", () => { expect(e("Welches Material liegt hier?", "Musterstadt Gbf: 10 Stück Absperrgitter.", ["Absperrgitter: 10 Stück", "Gezählt sind Ausgaben aus dem Lager."])).toEqual({ text: "Musterstadt Gbf: 10 Stück Absperrgitter." }); });
 });
