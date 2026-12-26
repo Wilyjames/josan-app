@@ -1,0 +1,30 @@
+chefin|Ist Gleis Beispiel billiger als letzten Monat?
+chefin|Welcher Auftraggeber hat uns die meisten Schichten beschert?
+chefin|Wofür haben wir im Oktober das meiste Geld ausgegeben?
+chefin|Haben wir jemandem das Volltanken abgeschlagen?
+chefin|Wie sah der Herbst finanziell aus?
+chefin|Material seit August, wird das teurer?
+chefin|Bei der Lindenau GmbH, steht da noch Geld aus?
+chefin|Welche Rechnungen sind schon über dem Zahlungsziel?
+chefin|Gewinn und Kosten von Juli bis Oktober, Monat für Monat
+chefin|Gibts was Komisches bei den Tankungen?
+chefin|Wie viel Umsatz fehlt uns noch zum Vorjahr?
+chefin|Was hat Bahnhof Muster im November gekostet?
+chefin|Wie viel haben wir für Material ausgegeben dieses Jahr?
+chefin|Wer hat den letzten Tankbeleg eingereicht?
+chefin|Wie viel Geld kam diese Woche rein?
+chefin|Welcher Kunde hat am wenigsten gebracht?
+chefin|Wie lange dauert es, bis die Muster AG zahlt?
+chefin|Wieviele Rechnungen haben wir dieses Jahr geschrieben?
+chefin|Sind wir besser als letztes Jahr?
+chefin|Was machen die Fahrzeuge an Kosten aus?
+chefin|Wie viel Prozent Marge macht Gleis Beispiel?
+chefin|Haben wir im Dezember schon mehr ausgegeben als eingenommen?
+chefin|Wie viele Nächte haben unsere Leute im Hotel verbracht?
+chefin|Wo haben wir noch nichts berechnet?
+chefin|Was kostet uns der Liter Sprit gerade?
+chefin|Welche Baustelle hat den meisten Sprit gefressen?
+chefin|Wer muss uns noch Tankgeld zurückgeben?
+chefin|Zeig mal den Umsatz vom Oktober
+chefin|Wie viel Lohn ist im November rausgegangen?
+chefin|Läuft es gerade gut oder schlecht, geldmäßig?
