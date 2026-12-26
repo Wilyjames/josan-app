@@ -49,3 +49,7 @@
 [data-theme=dark] .akt-mehr[data-anker="akte.audit-probe-starten"]:not(:disabled){border-color:var(--akzent);background:var(--akzent);color:var(--akzent-tinte)}
 /* Mein Zwilling : « Vertretung » neben den Signalen ist so hoch wie ihr Inhalt */
 .shell .content .tb-mzf .tb-mzf-neben{align-items:start}
+/* Lohn, Büro : « Rechnungsausgang » mit Luft zwischen Titel, Stand und Knopf ; der Titel ist im Dunkeln so klar wie im Hellen */
+.shell .content [data-anker="lohn-rechnungsausgang"]>.sec-b{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem}
+.shell .content [data-anker="lohn-rechnungsausgang"]>.sec-b>.b{color:var(--tx)}
+.shell .content [data-anker="lohn-rechnungsausgang"]>.sec-b>.filebtn{margin-top:.5rem}

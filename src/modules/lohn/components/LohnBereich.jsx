@@ -2845,7 +2845,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           </>}
           <button className={seg === "buero" ? "on" : ""} onClick={() => setSeg("buero")}>{tt("Büro")}</button>
           {!nurSuivi && <>
-            {lohnPostfachAn(readFromKarte()) && <button className={seg === "postfach" ? "on" : ""} data-anker="lohn.reiter-postfach" onClick={() => setSeg("postfach")}>📥 {tt("Postfach")}</button>}<button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
+            {lohnPostfachAn(readFromKarte()) && <button className={seg === "postfach" ? "on" : ""} data-anker="lohn.reiter-postfach" onClick={() => setSeg("postfach")}>{tt("Postfach")}</button>}<button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
             <button className={seg === "klaerung" ? "on" : ""} onClick={() => setSeg("klaerung")}>{tt("Klärung")}</button>
             <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button> {lohnEinstellungenAn(readFromKarte()) && <button className={seg === "einstellungen" ? "on" : ""} data-anker="lohn.reiter-einstellungen" onClick={() => setSeg("einstellungen")}>{tt("Einstellungen")}</button>} <button className={seg === "azk" ? "on" : ""} onClick={() => setSeg("azk")} data-testid="lohn-azk-einstellungen-tab">{tt("AZK-Einstellungen")}</button>
           </>}
