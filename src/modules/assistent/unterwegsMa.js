@@ -8,6 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte avec le bouton vers l'écran qui fait le travail, ou une phrase que Josan sait
 //  déjà lire (`satz`). Rien sur l'absence d'un collègue : elle ne se montre pas ici. Une question reste une question : null, le chemin d'hier.
 // ============================================================
+import { APP_REGELN } from "../lohn/stundenzettelRegel.js";
 import { unfallErzaehlt } from "./voll1224/unfallErzaehlt1226.js"; import { tagGesagt } from "./voll1224/maFrage1225.js";
 import { notfallJetzt, beinaheUnfall, beinaheKopf } from "./unterwegsUnfall.js";
 import { weekEinsaetze } from "../../lib/woche.js";
@@ -103,11 +104,15 @@ const GELDFRAGE = /^wann\s+(?:krieg\S*|bekomm\S*|kommt|gibt)\b.*\b(?:geld|lohn|g
 /** La phrase d'une personne sans profil de bureau. `null` : le chemin d'hier. */
 /** MA-3 : die Sprache der App lässt sich nicht umstellen (die Spalte ist seit 26.10. weg) ; Wily versteht sechs. */
 const UMSTELLEN = /\b(?:app|sprache|plan|stell|mach|schreib\S*)\b.*\b(?:auf|in)\s+(türkisch|polnisch|rumänisch|englisch|französisch|bulgarisch|russisch|ukrainisch|arabisch|kroatisch|serbisch|spanisch|italienisch|portugiesisch|albanisch|kurdisch)(?![\p{L}])|\bsprache\b.*(?:\b|\B(?=[äöüÄÖÜ]))(?:ändern|umstellen|wechseln|einstellen)\b/iu, SPRICHT = /^(?:türkisch|polnisch|rumänisch|englisch|französisch)$/iu;
+const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge = false } = {}) {
   const person = (kontext && kontext.person) || null; if (!person || !txt(person.name)) return null;
   const heute = berlinTag(jetzt), tage = /übermorgen/iu.test(q) ? 2 : /\bmorgen\b/iu.test(q) && !/\bheute\b/iu.test(q) ? 1 : 0, iso = tage ? berlinTagPlus(heute, tage) : heute, s = meineSchicht(welt, person, iso);
   const problem = s ? "Öffne deine Schicht und tippe auf „Problem auf dieser Baustelle melden“." : "Geh auf Team, „Anträge & Belege“, „Problem melden“."; const melden = [schichtTaste(s), TEAM];
 
+  if (/^(?:bis\s+wann|wie\s+lang(?:e)?)\b.*\b(?:bin|war|binn?)\s+(?:ich|i|ick)\b.*\bkrank(?:geschrieben|gemeldet|geschriem)?\b/iu.test(q)) return { satz: `⇢ma-f42 ${txt(q)}`, zeigt: q };   // Z0 26.12 : « Bis wann bin ich laut App krankgeschrieben? » bekam die Anleitung zum Krankmelden
+  if (/\b(?:stimmt\s+(?:das|des|dat)|ist\s+das\s+wahr|weißt\s+du\s+(?:was|davon))\s*\??\s*$/iu.test(q) && UNFALL.test(q) && !/\b(?:ich|mich|mir|jetzt|gerade|blutet)\b/iu.test(q)) return { f: F("Ob ein Kollege einen Unfall hatte, sagt dir deine Teamleitung oder das Büro.", { mehr: ["Ich zeige hier nur deine eigenen Angaben."], frage: "Willst du selbst einen Unfall melden?", chips: [{ text: "Ja, Unfall melden", frage: "Arbeitsunfall melden" }, { text: "Wen anrufen?", frage: "Wen kann ich anrufen?" }] }) };   // Z0 26.12 : « Falk hatte Unfall gestern, stimmt das? » ist eine Frage
+  if (/^(?:ab|bis|von)\s+(?:wann|wie\s?viel\s+uhr|wieviel\s+uhr|welcher\s+uhrzeit)\b.*\b(?:zählt|gilt|geht|gibt\S*|beginnt)\b.*\bnacht(?:arbeit|zuschlag|stunden|schicht|zeit)?\b/iu.test(q)) return { f: F(`Als Nacht zählt die Zeit von ${hm(APP_REGELN.nachtVon)} bis ${hm(APP_REGELN.nachtBis)} Uhr.`, { mehr: ["So rechnet die App deine Stunden ab."], chips: [{ text: "Mein Nachtzuschlag", frage: "Wie viel Nachtzuschlag bekomme ich?" }] }) };   // Z0 26.12
   if (/^Problem auf der Baustelle: Beinahe-Unfall\./u.test(q)) return null;
   if (beinaheUnfall(q)) return { f: F(beinaheKopf(q), { mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich es der Einsatzleitung melden?", chips: [{ text: "Ja, melden", frage: `Problem auf der Baustelle: Beinahe-Unfall. ${txt(q).replace(/[\s,]*\bschreib\S*\s+(?:das|es|des|dat)\s+auf\b.*$/iu, "").replace(/^(?:Problem auf der Baustelle: )?Beinahe-Unfall\. /iu, "")}` }], gesten: melden }) };
   if ((UNFALL.test(q) || notfallJetzt(q)) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: "Arbeitsunfall melden" }, ...(UNFALL_WAGEN.test(q) && unfallErzaehlt(q) ? [{ text: "Fahrzeug melden", frage: `⇢g:ma_panne ${txt(q)}` }] : [])], gesten: [TEAM] }) };   /* Z0 24.12 : die Karte « Arbeitsunfall melden » (ma6.js) steht gleich darunter */
