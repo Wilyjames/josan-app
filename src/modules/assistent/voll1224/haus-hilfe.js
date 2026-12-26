@@ -10,12 +10,12 @@ export const profil = (o) => ({ profil: o.kontext.drole, schreibRechte: (sdVon(o
 export const grossesWort = (s) => txt(s).replace(/[.!?]+$/u, "");
 /** Les personnes de la phrase, deux-points compris ; `ohne` : des noms (maison, chantier) à ne pas prendre pour des personnes. */
 export function leuteIm(satz, o, ohne = []) {
-  let s = txt(satz).replace(/:/gu, " , "); for (const w of ohne) if (txt(w)) s = s.split(new RegExp(muster(w), "giu")).join(" , ");
+  let s = txt(satz).replace(/:/gu, " , "); for (const w of ohne) if (txt(w)) s = s.replace(new RegExp(`(^|[^\\p{L}-])${muster(w)}(?:s|en)?(?![\\p{L}-])`, "giu"), "$1 , ");   // S5 26.12 : ein ganzes Wort ; « Probe » nahm auch dem Namen « Probst-Probe » die Hälfte
   const { personen, mehrdeutig } = personenImSatz(s, maVon(o.welt)); return { personen, halt: mehrdeutig.length ? homonym(mehrdeutig) : null, rest: s };
 }
 export const muster = (w) => txt(w).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/\s+/gu, "\\s+");
 
-const KEIN_NAME = /^(?:kw|woche|heute|gestern|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|unterk\p{L}*|bett\p{L}*|zimmer\p{L}*|haus\p{L}*|häuser\p{L}*|wohnung\p{L}*|pension|hotel|mitarbeiter\p{L}*|person\p{L}*|leuten?|team|kolleg\p{L}*|baustellen?|alle\p{L}*|n[aä]cht\p{L}*|tag\p{L}*|auszug|aufenthalt\p{L}*|belegung|platz|plätze|herrn?|frau|ende|beginn|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|bitte|und|uhr|einzug|auto\p{L}*|fahr\p{L}*|schicht\p{L}*|besatzung\p{L}*|datum|abreise|b\d+)$/iu;
+const KEIN_NAME = /^(?:kw|woche|heute|gestern|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|unterk\p{L}*|bett\p{L}*|zimmer\p{L}*|haus\p{L}*|häuser\p{L}*|wohnung\p{L}*|pension|hotel|mitarbeiter\p{L}*|person\p{L}*|leuten?|team|kolleg\p{L}*|baustellen?|alle\p{L}*|n[aä]cht\p{L}*|tag\p{L}*|auszug|aufenthalt\p{L}*|belegung|platz|plätze|herrn?|frau|ende|beginn|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|bitte|und|uhr|einzug|auto\p{L}*|fahr\p{L}*|schicht\p{L}*|besatzung\p{L}*|datum|abreise|vom|von|bis|ab|am|für|in|im|ins|zum|zur|mit|nach|um|ohne|seit|ein|eine[nmrs]?|der|die|das|den|dem|ja|also|nur|b\d+)$/iu;
 /** Un mot à majuscule que l'app ne connaît ni comme personne ni comme lieu : il arrête l'ordre, sinon quelqu'un manquerait sans que personne ne le voie. */
 export function fremdesWort(rest, personen, { bekannt = [] } = {}) {
   const teile = [...personen.map((p) => p.name), ...bekannt].flatMap((n) => klein(n).split(/[^\p{L}\d]+/u)).filter(Boolean);

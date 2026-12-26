@@ -3,9 +3,11 @@
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { erlaubt, erlauben } from "../../lib/stimme/erlaubnis1225.js";
 import { SMART_SCHALTER, smartSchalterAn } from "../smart/schalter.js";
+import { flussAn } from "../../lib/stimme/gespraech1225.js";
+import { befehl, mitKomma } from "../../lib/stimme/hausSprache.js";
 
 export const OHR_SERVER_SCHALTER = "josan:ohr_server_1225", OHR_SERVER_KEY = "josan:assistent:ohr_server", OHR_SERVER_NEIN = "josan:assistent:ohr_server_nein";
-export const OHR_FUNKTION = "wily-hoeren", OHR_WARTET_MS = 3000, OHR_MAX_S = 30, OHR_TAKT = 16000;
+export const OHR_FUNKTION = "wily-hoeren", OHR_WARTET_MS = 3000, OHR_ALLEIN_MS = 6000, HIER_ZUERST_MS = 400, OHR_MAX_S = 30, OHR_TAKT = 16000;
 /** So lange steht der gehörte Satz im Feld, bevor er abgeht ; wer hineintippt, hält ihn an. */
 export const OHR_LESEN_MS = 1200;
 
@@ -17,7 +19,7 @@ export function ohrEntscheiden(speicher, ja) { erlauben(speicher, OHR_SERVER_NEI
 
 let ausBis = 0, inFolge = 0;
 /** Nur für Bänke. */
-export const ohrZuruecksetzen = () => { ausBis = 0; inFolge = 0; };
+export const ohrZuruecksetzen = () => { ausBis = 0; inFolge = 0; ganz = false; };
 /** Darf und kann diese Aufnahme zum Server ? */
 export function ohrBereit(speicher, w = typeof window === "undefined" ? null : window) {
   return ohrServerAn() && erlaubt(speicher, OHR_SERVER_KEY) === true && Date.now() >= ausBis && !(w && w.navigator && w.navigator.onLine === false);
@@ -28,20 +30,39 @@ export function wavBase64(ton) {
   const b = new Uint8Array(44 + ton.length * 2), v = new DataView(b.buffer), t = (o, s) => { for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i); };
   t(0, "RIFF"); v.setUint32(4, 36 + ton.length * 2, true); t(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, OHR_TAKT, true); v.setUint32(28, OHR_TAKT * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); t(36, "data"); v.setUint32(40, ton.length * 2, true);
   for (let i = 0; i < ton.length; i++) { const x = Math.max(-1, Math.min(1, ton[i])); v.setInt16(44 + i * 2, x < 0 ? x * 32768 : x * 32767, true); }
-  let s = ""; for (let i = 0; i < b.length; i += 8190) s += btoa(String.fromCharCode.apply(null, b.subarray(i, i + 8190)));   // 8190 geht durch 3 : die Stücke fügen sich ohne Füllzeichen
-  return s;
+  return base64(b);
 }
+/** Stille vor und nach dem Satz geht nicht mit : weniger zu senden, weniger Kontingent. Im Lärm bleibt der Ton ganz. */
+export function ohneStille(ton, takt = OHR_TAKT) {
+  const n = Math.round(takt / 10), e = []; for (let i = 0; i < ton.length; i += n) { let s = 0; const b = Math.min(ton.length, i + n); for (let k = i; k < b; k++) s += ton[k] * ton[k]; e.push(Math.sqrt(s / (b - i))); }
+  const hoch = Math.max(0, ...e), leise = Math.max(0.0015, hoch * 0.04); if (hoch < 0.004) return ton; const a = e.findIndex((x) => x > leise), z = e.length - 1 - e.slice().reverse().findIndex((x) => x > leise);
+  return ton.subarray(Math.max(0, (a - 3) * n), Math.min(ton.length, (z + 5) * n));
+}
+const SCHRITT = [7]; while (SCHRITT.length < 89) { const x = SCHRITT.at(-1); SCHRITT.push(SCHRITT.length < 10 ? x + 1 : Math.min(32767, Math.floor(x * 1.1 + 0.5))); } const RUECK = [-1, -1, -1, -1, 2, 4, 6, 8];
+/** Vier Bit je Abtastwert statt sechzehn (ADPCM) : ein Viertel der Bytes, für ein schwaches Netz. Gegenstück in wily-hoeren (`auspacken`), mit derselben Rechnung. */
+export function packen(ton) {
+  const aus = new Uint8Array(Math.ceil(ton.length / 2)); let v = 0, i = 0;
+  for (let k = 0; k < ton.length; k++) {
+    const x = Math.round(Math.max(-1, Math.min(1, ton[k])) * 32767), s = SCHRITT[i]; let d = x - v, c = 0; if (d < 0) { c = 8; d = -d; } let g = s >> 3, h = s; if (d >= h) { c |= 4; d -= h; g += h; } h >>= 1; if (d >= h) { c |= 2; d -= h; g += h; } h >>= 1; if (d >= h) { c |= 1; g += h; }
+    v = Math.max(-32768, Math.min(32767, c & 8 ? v - g : v + g)); i = Math.max(0, Math.min(88, i + RUECK[c & 7])); aus[k >> 1] |= k & 1 ? c << 4 : c;
+  }
+  return aus;
+}
+function base64(b) { let s = ""; for (let i = 0; i < b.length; i += 8190) s += btoa(String.fromCharCode.apply(null, b.subarray(i, i + 8190))); return s; }   // 8190 geht durch 3 : die Stücke fügen sich ohne Füllzeichen
+let ganz = false;   // der Server kennt das Gepackte noch nicht : bis zum nächsten Öffnen geht die ganze WAV hinaus
 const standardAufruf = async (body, signal) => { const { supabase } = await import("../../supabase.js"); return supabase && supabase.functions ? supabase.functions.invoke(OHR_FUNKTION, { body, signal }) : { error: { status: 0 } }; };
 
-/** → der gehörte Text, "" (nichts gesagt) oder null (Server nicht da : das Gerät hört selbst). `namen` : { personen, orte }, nur was dieser Schirm zeigt ; Baustellen zuerst. */
-export async function ohrHoeren({ ton, namen = null, aufruf = standardAufruf, frist = OHR_WARTET_MS }) {
+/** → der gehörte Text, "" (nichts gesagt) oder null (Server nicht da : das Gerät hört selbst). Nur der Ton geht hinaus ; kein Name verlässt das Gerät. */
+//  sprache « de » : dieses Ohr hört nur für Deutsch. Ohne die Angabe hielt Whisper Deutsch mit französischem Klang für Französisch und schrieb Französisch.
+export async function ohrHoeren({ ton: alles, aufruf = standardAufruf, frist = OHR_WARTET_MS, signal = null }) {
   if (!ohrServerAn()) return null;
-  if (!ton || !ton.length || ton.length > OHR_MAX_S * OHR_TAKT) return null;
-  const ctl = new AbortController(); let uhr = null, r;
-  const orte = (namen && (namen.baustellen || namen.orte)) || [], personen = (namen && namen.personen) || [];
+  if (!alles || !alles.length || alles.length > OHR_MAX_S * OHR_TAKT) return null; const ton = ohneStille(alles);
+  const ctl = new AbortController(); let uhr = null, r; if (signal) signal.addEventListener("abort", () => ctl.abort());
+  const senden = async () => { if (!ganz) { const a = await aufruf({ ton: base64(packen(ton)), art: "adpcm", werte: ton.length, sprache: "de" }, ctl.signal), st = a && a.error && (a.error.status || (a.error.context && a.error.context.status)); if (st !== 400) return a; ganz = true; } return aufruf({ ton: wavBase64(ton), sprache: "de" }, ctl.signal); };
   try {
-    r = await Promise.race([Promise.resolve().then(() => aufruf({ ton: wavBase64(ton), namen: [...orte, ...personen].slice(0, 200) }, ctl.signal)), new Promise((ok) => { uhr = setTimeout(() => { ctl.abort(); ok({ error: { status: 408 } }); }, frist); })]);
+    r = await Promise.race([Promise.resolve().then(senden), new Promise((ok) => { uhr = setTimeout(() => { ctl.abort(); ok({ error: { status: 408 } }); }, frist); })]);
   } catch { r = { error: { status: 0 } }; } finally { clearTimeout(uhr); }
+  if (signal && signal.aborted) return null;   // das Gerät war sich sicher : keine Panne
   if (r && !r.error && r.data && typeof r.data.text === "string") { inFolge = 0; return r.data.text.trim(); }
   const status = (r && r.error && (r.error.status || (r.error.context && r.error.context.status))) || 0;
   //  Nicht eingerichtet, kein Recht, Kontingent leer : zehn Minuten nicht mehr fragen. Zweimal hintereinander zu langsam : eine Minute.
@@ -57,4 +78,26 @@ export function pausenHoerer({ stilleS = 1.3 } = {}) {
     if (p > Math.max(0.012, boden * 3)) { laut += dauer; still = 0; if (laut >= 0.25) sprach = true; } else { still += dauer; boden = boden * 0.95 + p * 0.05; if (!sprach && still > 0.5) laut = 0; }
     return sprach ? (still >= stilleS ? "fertig" : "spricht") : null;
   };
+}
+
+/** Whisper sagt einen kurzen Satz manchmal zweimal (« Welche Fahrzeuge sind frei? Welche Fahrzeuge sind frei ») : einmal genügt. */
+export function einmal(t) {
+  const s = String(t || "").trim(), m = s.match(/^(.{8,}?[.!?])\s+(.+)$/); if (!m) return s; const k = (x) => x.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim(), a = k(m[1]), b = k(m[2]);
+  return a && (b === a || b.startsWith(a + " ") && einmal(m[2]) === m[1] || a.startsWith(b)) ? m[1] : s;
+}
+let gebaut = { schluessel: null, fern: null, haus: null, worte: null };
+/** Die Namen und Sätze dieses Hauses, einmal gebaut (etwa 0,1 s) : schon während die Person spricht. */
+export async function fernBereit(namen = null, geraet = null) {
+  const [{ fernBauen }, { ohrHaus }] = await Promise.all([import("../../lib/stimme/fernSatz1225.js"), import("../../lib/stimme/ohrHaus1225.js")]);
+  const schluessel = JSON.stringify(namen || {}), worte = geraet && typeof geraet.vokabeln === "function" ? await geraet.vokabeln().catch(() => null) : null;
+  if (!gebaut.fern || gebaut.schluessel !== schluessel || gebaut.worte !== worte) { const haus = ohrHaus(namen); gebaut = { schluessel, worte, haus, fern: fernBauen(haus, namen || {}, worte ? (x) => worte.has(x) : null) }; }
+  return gebaut;
+}
+/** Der Text des Servers, HIER gerichtet : mit den Namen und Sätzen, die dieses Gerät schon kennt, und mit dem, was es selbst gehört hat (`v`). → { text, mehr }, { schlecht } (beide Ohren hörten Verschiedenes, keines einen Satz) oder null. */
+export async function fernRichten({ t, v = null, namen = null, geraet = null }) {
+  const [{ fern, haus }, { textAufbereiten, ordreRichten }] = await Promise.all([fernBereit(namen, geraet), import("./stimmeGeraet.js")]);
+  const T = einmal(t), sag = (x) => mitKomma(ordreRichten(textAufbereiten(befehl(haus.liste.zurueck(x))))), u = fern.zusammen(T, v);
+  if (u.art === "gut") return { text: u.vomGeraet ? v.text : u.server ? ordreRichten(T) : sag(u.text), mehr: { server: true, ...(u.server && !flussAn() ? {} : { sofort: true }) } };
+  if (u.art === "frage") { const l = u.meinst.map((x) => (x === T ? T : sag(x))); return { text: l[0], mehr: { gleich: { meinst: l, gehoert: u.gehoert === true, schlecht: u.schlecht === true } } }; }
+  return u.art === "schlecht" ? { schlecht: true } : null;
 }

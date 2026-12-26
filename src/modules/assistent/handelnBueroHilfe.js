@@ -72,6 +72,10 @@ export function wochenLesen(satz, welt, jetzt) {
   const l = [wocheFinden(welt, { kw: isoWeek(new Date(jetzt.getTime() - 7 * 864e5)) }, jetzt), wocheFinden(welt, {}, jetzt)].filter(Boolean);
   return l.length ? l : null;
 }
+/** Ein Wort aus den Daten, wie es in ein Muster darf : « Saarburg) » bricht sonst den ganzen Satz ab (Testumgebung, 25.12.2026). */
+export const alsMuster = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+/** Die Wörter eines Namens ohne Klammern und Zeichen am Rand : « Halle (Nord Saarburg) » → Halle, Nord, Saarburg. */
+export const namensWorte = (n, trenner = /\s+/u) => String(n).split(trenner).map((x) => x.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")).filter(Boolean);
 export const orteIm = (welt) => [...new Set(((welt && welt.data && welt.data.weeks) || []).flatMap((w) => ((w && w.blocks) || []).flatMap((b) => (b && b.titles) || [])).map(txt).filter(Boolean))].sort((a, b) => b.length - a.length);
 const erstesWort = (x) => klein(x).split(/[\s\-/]+/u)[0] || "";
 /** Z0 et S2, 24.12 — les Baustellen dites dans la phrase : le nom entier ; sinon son premier mot (« Musterstadt » pour « Musterstadt Gbf », dès 4 lettres), s'il ne désigne qu'UNE Baustelle du plan. Deux Baustellen du même premier mot : aucune n'est devinée, on demande. */

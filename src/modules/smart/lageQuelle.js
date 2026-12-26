@@ -36,7 +36,7 @@ export function lageQuelle(profil, { porten = ausDerApp, speicher = geraeteSpeic
       if (!laeuft) return;
       const p0 = p.ablage; if (p0) p = { ...p, ablage: { ...p0, holen: async () => { const d = await vorab; return d ? d.wert : p0.holen(); } } };
       // le calcul n'a encore rien : les cas gardés restent, avec leur heure
-      B = berechnetGeteilt(p); const nimm = (sofort) => { const s = B.stand(); b = s.gelesen == null && b.gelesen != null ? { ...b, rechnet: s.rechnet } : s; if (sofort === false) bald(); else neu(); }; B.abonnieren(() => nimm()); nimm(false);
+      B = berechnetGeteilt(p); const nimm = (sofort) => { const s = B.stand(), war = b.gelesen != null && b.frisch; b = s.gelesen == null && b.gelesen != null ? { ...b, rechnet: s.rechnet } : s; if (sofort === false || (war && s.gelesen != null)) bald(); else neu(); };   /* eine frische Liste steht schon da : die nächste kommt gleich danach, nicht im selben Zug wie der Empfang (ein Halt von 0,3 s am langsamen Telefon) */ B.abonnieren(() => nimm()); nimm(false);
     }).catch((e) => { console.warn("[lage] berechnete Fälle:", String((e && e.message) || e).slice(0, 200)); b = { ...b, rechnet: false }; neu(); });
     return () => { laeuft = false; clearTimeout(wartet); wartet = null; weg(); clearInterval(uhr); if (fenster) fenster.removeEventListener(KONTO_EREIGNIS, bald); if (B) B.halt(); B = null; };
   }

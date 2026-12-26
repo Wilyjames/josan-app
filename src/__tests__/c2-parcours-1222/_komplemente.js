@@ -1194,6 +1194,9 @@ const ZUG25_APP = Object.freeze([
   Object.freeze(["verf:()=>props.verf,antraege:()=>props.antraege,dokumente:()=>({maDokumente:vwAssistent.maDokumente,dokumentTypen:vwAssistent.dokumentTypen,qualis:props.qualis,schulungen:vwAssistent.schulungen}),drole})}/>\n", "drole})}/>\n"]),
   Object.freeze(["filter(e=>!abwC(e)).", ""]),
   Object.freeze(["abwC(e)&&<span className=\"wchip amber\">{tt(\"abwesend\")}</span>}{", ""]),
+  // A5 26.12 : auf der Lage kommt diese Zeile nach den Zahlen (lib/nachDerLage.js)
+  Object.freeze(["import { NachDerLage } from \"../lib/nachDerLage.js\";", ""]),
+  Object.freeze(["<NachDerLage an={view===\"lage\"} laden={ScheineEnde.vorladen}><ScheineEnde ", "<ScheineEnde "]), Object.freeze(["go(\"dokumente\"):null}/></NachDerLage>}", "go(\"dokumente\"):null}/>}"]),
   // Z3 24.12 : la ligne « Scheine enden am … » en tête de trois écrans
   Object.freeze(["MatPapierkorb from \"../modules/material/components/Papierkorb1224.jsx\"; import { KORB_SATZ as MAT_KORB_SATZ, papierkorbAn as matKorbAn } from \"../modules/material/papierkorb1224.js\"; import ", ""]),
   Object.freeze(["const SCHEINE_WO=[\"lage\",\"cockpit\",\"mein_zwilling\"],SCHEINE_WER=[\"verwaltung\",\"einsatzleiter\",\"chefin\",\"master\"],ScheineEnde=faul(()=>import(\"../modules/verwaltung/components/ScheineEnde.jsx\"),{still:true});", ""]),
@@ -1314,7 +1317,12 @@ function ohneKopfWoche(pfad, quelle) {
   if (n.some((x, i) => x !== liste[i][2])) throw new Error(`NON PROUVÉ : ${pfad} : complément « semaine du haut » trouvé ${n.join(", ")} fois`);
   return liste.reduce((t, [neu, alt]) => t.split(neu).join(alt), quelle);
 }
+/** 26.12.2026 (réunion du train 62) : le compte réel sous la session MA (refusVorab1218.js), et le Wörterbuch qui se lit sans s'écrire hors de l'Administrator (SMART-1). */
+const REUNION_1226_APP = Object.freeze([[" import { woerterbuchDarf } from \"../modules/smart/woerterbuchRepository.js\";", ""],
+  [",...(account&&account.role&&account.role!==\"mitarbeiter\"?{kontoRolle:account.role}:account&&account.role&&!account.mitarbeiter_id?{kontoOhneAkte:true}:{})});/* 26.12.2026 : le compte réel sous la session MA (refusVorab1218.js, MA_KONTO).", "});/*"],
+  ["!woerterbuchDarf(drole)", "false"]]);
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of REUNION_1226_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // das jüngste zuerst
   quelle = ohneKopfWoche(pfad, quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt, n] of EIGENE_AKTE_APP) if (quelle.split(neu).length - 1 === n) quelle = quelle.split(neu).join(alt);   // das jüngste zuerst
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of START_BILD_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // CSS-BUERO 25.12 : le plus récent d'abord

@@ -160,6 +160,10 @@ export const NEBEN = {
     leser(x) {
       const P = lebend(x.q.projekteListe.projekte), ende = (p) => txt(p.zeitraum && p.zeitraum.bis).slice(0, 10), fertig = P.filter((p) => ende(p) && ende(p) < x.heute).sort((a, b) => ende(b).localeCompare(ende(a))), naechste = P.filter((p) => ende(p) >= x.heute).sort((a, b) => ende(a).localeCompare(ende(b))), ohne = P.length - fertig.length - naechste.length;
       if (!P.length) return satz("Es ist kein Projekt angelegt.", [], { ziel: PROJEKTE_ZIEL });
+      if (x.f.zeit.genannt && x.f.zeit.genannt !== "tag") {   // Z0 r21, v23 : « welche Baustellen sind bis Ende Januar fertig »
+        const roh = zeitraum(x.f), z = roh.bis < x.heute && +x.heute.slice(5, 7) - +roh.bis.slice(5, 7) >= 6 && x.f.zeit.genannt === "monat" ? { von: `${+roh.von.slice(0, 4) + 1}${roh.von.slice(4)}`, bis: `${+roh.bis.slice(0, 4) + 1}${roh.bis.slice(4)}`, wort: `${roh.wort.replace(/ 20\d\d$/u, "")} ${+roh.von.slice(0, 4) + 1}` } : roh, l = P.filter((p) => ende(p) && inZeit(ende(p), z)).sort((a, b) => ende(a).localeCompare(ende(b)));
+        return satz(`${z.wort}: ${l.length ? `${zahlWort(l.length, "Projekt endet", "Projekte enden")}` : "Kein Projekt endet"}.`, l.map((p) => ({ text: `${projektName(p)}${liste(p.baustellen).length ? ` (${liste(p.baustellen).map(txt).join(", ")})` : ""}: Ende am ${datum(ende(p))}`, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, max: 20, grenze: `Gelesen ist das eingetragene Ende.${ohne ? ` Bei ${zahlWort(ohne, "Projekt", "Projekten")} fehlt es.` : ""}` });
+      }
       return satz(fertig.length ? `${zahlWort(fertig.length, "Projekt ist", "Projekte sind")} zu Ende.` : `Noch kein Projekt ist zu Ende.${naechste.length ? ` Als Nächstes endet ${projektName(naechste[0])}, am ${datum(ende(naechste[0]))}.` : ""}`, fertig.map((p) => ({ text: `${projektName(p)}: Ende war am ${datum(ende(p))}`, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, max: 20, grenze: `Gelesen ist das eingetragene Ende.${ohne ? ` Bei ${zahlWort(ohne, "Projekt", "Projekten")} fehlt es.` : ""}` });
     },
   },

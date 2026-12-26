@@ -8,7 +8,9 @@ import { fassungFuer } from "../../planspiel1215/host/fassungRecht1223.js";
 
 const SEITEN = ["/planspiel-fassung/stadt.html", "/planspiel-fassung/direkt.html"];
 /** Die Dateien mit Fingerabdruck, die diese Seite nennt ; [] : es ist nicht die Seite der Stadt (ohne sie gibt der Server die App). */
-export const dateienAus = (html) => [...new Set([...String(html).matchAll(/(?:src|href)="(\/planspiel-fassung\/[a-z]+-[0-9a-f]{8}\.(?:js|css|webp))"/g)].map((m) => m[1]))];
+const schmal = () => typeof matchMedia === "function" && matchMedia("(max-width:620px)").matches;
+/** Am Telefon nennt ein Bild zwei Dateien (srcset, direkt-bauen.py): geholt wird die kleine, dieselbe, die der Rahmen nimmt. Die große holt die Seite nach. */
+export const dateienAus = (html, klein = schmal()) => [...new Set([...String(html).replace(/src="[^"]+" srcset="(\S+) /g, (g, k) => (klein ? `src="${k}" ` : g)).matchAll(/(?:src|href)="(\/planspiel-fassung\/[a-z]+-[0-9a-f]{8}\.(?:js|css|webp))"/g)].map((m) => m[1]))];
 const BILD = /\.webp$/;   // zuerst der Code, dann die Bilder: ohne ihn steht nichts
 let P = null;
 export const _dateienVergessen = () => { P = null; };

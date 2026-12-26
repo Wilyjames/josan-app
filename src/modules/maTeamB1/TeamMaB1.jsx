@@ -231,7 +231,7 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
   if (unterEl && !breit) return unterEl;
   if (ansicht === "alle") return <AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} palette onZurueck={zurueck} onWily={onWily} />;   // 09.11 Proprietaire : le fil premium de Team
   if (ansicht === "gruppen") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
-  if (ansicht === "sakra") return <MaTeamUnterSchirm art="sakra" me={me} istSakra={istSakra(data, name)} baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;   // 09.11 Proprietaire : le Sakra-Kanal sur la palette (TeamSakra), plus l'ancien écran
+  if (ansicht === "sakra") return <MaTeamUnterSchirm art="sakra" me={me} istSakra={istSakra(data, name)} baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} onWily={onWily} />;   // 09.11 Proprietaire : le Sakra-Kanal sur la palette (TeamSakra), plus l'ancien écran
   if (ansicht === "brett") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   // B1-r3 (C.rel-css M2) : Für dich · Offen | Gesendet sur la palette, chaque bouton a son geste
   // MA-1 24.12 : eine Lesung, die fehlt, ist keine leere Liste — « Gesendet · 0 », « Offen · 0 », « Keine Mitteilungen » nur nach echter Lesung.

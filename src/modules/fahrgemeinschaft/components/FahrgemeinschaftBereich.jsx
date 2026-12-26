@@ -29,7 +29,7 @@ import { sGet } from "../../../lib/storage.js";
 import FgVorschlaege from "./FgVorschlaege.jsx"; import { FgEchtPlatz } from "./FgEchtPlatz1223.jsx"; import { FgEcht } from "../../v2/ansicht/fahrgemeinschaft/FgEcht.jsx"; import { fgEchtLesen, fgEchtAn } from "../../v2/ansicht/fahrgemeinschaft/fgEcht.js";   // I167d R58 (concept:v2_fg_echt_1219, AUS → rien rendu)
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
 import FgProbleme from "./FgProbleme.jsx"; import { kopfWocheVon } from "../../kraftstoff/kopfWoche1225.js"; import { periodenKey } from "../../kraftstoff/logic.js";
-import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js"; import { einmalSperre, tagDe, FG_WER_FEHLT } from "../fgTueren1111.js";   // 30.10.2026 · audit 07-B-03, B-10
+import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js"; import { einmalSperre, tagDe, FG_WER_FEHLT, ganzeZeilen } from "../fgTueren1111.js";   // 30.10.2026 · audit 07-B-03, B-10
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js"; import ImVorschlag from "../../zwillingRegler/q3/ImVorschlag.jsx";
@@ -59,7 +59,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   const fpk = useFuhrpark();
   // Stabilisé : sans cela le `|| []` fabrique un tableau neuf à chaque rendu et
   // relance les useMemo qui en dépendent.
-  const fahrzeuge = useMemo(() => fpk.fahrzeuge || [], [fpk.fahrzeuge]);
+  const fahrzeuge = useMemo(() => ganzeZeilen(fpk.fahrzeuge), [fpk.fahrzeuge]);
   // 04.09.2026, R7 — le segment d'ouverture est un PARAMETRE : l'appelant qui
   // sait ou il envoie l'utilisateur le dit, et le defaut ne change pas.
   const [seg, setSeg] = useState(startSeg);
@@ -98,8 +98,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   const qKs = useQuery({ queryKey: ["fahrgemeinschaft", "fuelanfragen"],
     queryFn: async () => ((await sGet("state:fuelreq", {})) || {}).anfragen || [] }); const qVr = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege", "stand"], enabled: fgEchtAn(), queryFn: async () => { const w = await sGet(FAHRG_VORSCHLAG_KEY, null); return leseFehlerFuer(FAHRG_VORSCHLAG_KEY) && !w ? null : { ...(w || {}), vorschlaege: (w && w.vorschlaege) || [] }; } }); const echtR = qVr.isLoading ? null : fgEchtLesen({ profil: drole, stand: { fgVorschlaege: qVr.data || null, fuhrpark: fpk.geladen === false ? null : { zuordnungen: fpk.zuordnungen || [] } } });   // A4 (23.12) : R58 lit ce que CET écran lit — le relais V2 n'est rempli que par une vue V2, l'écran disait donc toujours « nicht gelesen »
 
-  const alle = useMemo(() => q.data || [], [q.data]);
-  const papierkorb = useMemo(() => qK.data || [], [qK.data]);
+  const alle = useMemo(() => ganzeZeilen(q.data), [q.data]);
+  const papierkorb = useMemo(() => ganzeZeilen(qK.data), [qK.data]);
   /** 04.09.2026, constructeur B — le retour de la Fahrt supprimée. Motif
    *  Pflicht : ressusciter une pièce est un acte, comme la supprimer. */
   const fahrtWiederherstellen = async (f) => {
@@ -116,10 +116,10 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
       toast && toast(tt("Fahrt wiederhergestellt ✓"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
-  const vorschlaege = useMemo(() => qV.data || [], [qV.data]);
-  const fahrgemeinschaften = useMemo(() => qF.data || [], [qF.data]);
+  const vorschlaege = useMemo(() => ganzeZeilen(qV.data), [qV.data]);
+  const fahrgemeinschaften = useMemo(() => ganzeZeilen(qF.data), [qF.data]);
   const regeln = qR.data || FG_REGELN_STANDARD;
-  const probleme = useMemo(() => qP.data || [], [qP.data]); useSinnMelden("fahrgemeinschaft_probleme", fahrgemeinschaftKonstate, qP.isSuccess && Array.isArray(qP.data) ? { probleme: qP.data, fahrgemeinschaften } : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien ne part)
+  const probleme = useMemo(() => ganzeZeilen(qP.data), [qP.data]); useSinnMelden("fahrgemeinschaft_probleme", fahrgemeinschaftKonstate, qP.isSuccess && Array.isArray(qP.data) ? { probleme: qP.data, fahrgemeinschaften } : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien ne part)
   const unterkuenfte = useMemo(() => qU.data || [], [qU.data]);
 
   const fahrten = useMemo(() => alle.filter((f) => f.datum === datum), [alle, datum]);
@@ -155,7 +155,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
 
   // §16 — les Anfragen carburant du jour, datées via leur Schicht.
   const konflikte = useMemo(() => {
-    const anfragen = (qKs.data || [])
+    const anfragen = ganzeZeilen(qKs.data)
       .filter((a) => !["abgelehnt", "storniert"].includes(String(a && a.status || "").toLowerCase()))
       .map((a) => {
       const si = a.schichtInfo || {};

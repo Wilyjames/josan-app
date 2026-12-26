@@ -105,6 +105,10 @@ export const UNTERKUNFT = {
         if (!l.length) return satz(`${tagWort(tag)}: Niemand ist in einem Haus eingetragen.`, [], { ziel: UK });
         return rueckfrage(`Für welche Person? Am ${datum(tag)} wohnen dort:`, l.map((h) => `${h.u.name}: ${einmal(h.wer.map((b) => b.name)).join(", ")}`));
       }
+      if (x.f.zeit.genannt && x.f.zeit.genannt !== "tag" && !/^bis\b|#/iu.test(x.f.text || "")) {   // S1 25.12 : « Wo schläft Enno nächste Woche? » meint die ganze Woche, nicht heute
+        const z = zeitraum(x.f), l = alle.flatMap((u) => liste(u.belegungen).filter((b) => b && !b.deletedAt && gleicherName(b.name, x.f.person) && beruehrt(b.von, b.bis || "9999-12-31", z)).map((b) => ({ u, b })));
+        return satz(l.length ? `${z.wort}: ${x.f.person} wohnt in ${einmal(l.map((e) => txt(e.u.name))).join(" und ")}.` : `${z.wort}: ${x.f.person} ist in keiner Unterkunft eingetragen.`, l.map(({ u, b }) => ({ text: `${txt(u.name)}: ${datum(b.von)} bis ${txt(b.bis) ? datum(b.bis) : "offen"}`, ziel: UK })), { ziel: UK });
+      }
       const m = x.leute.find((p) => gleicherName(p.name, x.f.person)), d = (m && txt(m.id) && maUnterkunftAm(alle, txt(m.id), tag)) || maUnterkunftAm(alle, x.f.person, tag);
       if (!d) return satz(`${x.f.person} ist am ${datum(tag)} in keiner Unterkunft eingetragen.`, [], { ziel: UK });
       const b = d.belegung, mit = einmal(liste(d.unterkunft.belegungen).filter((o) => beruehrt(o.von, o.bis || "9999-12-31", { von: tag, bis: tag }) && !gleicherName(o.name, x.f.person)).map((o) => o.name));

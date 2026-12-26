@@ -1,0 +1,44 @@
+// ============================================================
+//  A5 · 26.12.2026 — ERST DIE LAGE, DANN DER REST (« l'app n'est pas utilisable », Chef, 25.12.).
+//  Gemessen bei 400 kbit/s, erster Besuch im Büro (scripts/netz-schwach-1225) : in dem Augenblick, in dem die Lage ihren Code holt, holten
+//  fünf Stücke, die sie nicht braucht, 2,4 MB mit (Scheine, Mein Zwilling, Ausnahmen der Stadt, Kraftstoff) ; die Lage kam erst nach 180 s.
+//  `nachDerLage(fn)` : `fn` läuft, sobald die Lage ihre Zahlen zeigt, eins nach dem anderen (gibt `fn` ein Versprechen, wartet das nächste
+//  darauf). Gezeigt = die Zahlen des Leitstands sind da (lageZeigt), oder ihr Kompass ist gelesen (Profile ohne Leitstand). Bleibt
+//  beides aus (Lesung gescheitert) : STEHT_MS nach ihrem Erscheinen, an schwacher Leitung doppelt so lange, wie sie bis dahin gebraucht hat ;
+//  mit festen 9 s kamen die 2,4 MB bei 400 kbit/s doch wieder mitten hinein (gemessen). Kommt die Lage gar nicht, geht es nach HOECHSTENS_MS trotzdem los : verschoben, nie weggelassen. Danach : sofort.
+//  Nicht weiter verschieben : fast jeder Schirm des Büros braucht geteilt-spaet. Gemessen (400 kbit/s) mit « erst, wenn der Mensch rollt » : der erste
+//  Tipp auf Unterkunft wartete 48 s statt 34 s.
+// ============================================================
+import { useEffect, useState } from "react";
+
+export const STEHT_MS = 9000, HOECHSTENS_MS = 240000;
+const OHNE_SCHIRM = typeof window === "undefined";   // ohne Fenster (Bänke, Serverbild) wartet niemand
+let offen = OHNE_SCHIRM, laeuft = false, uhr = 0, kappe = 0; const reihe = [];
+async function weiter() {
+  if (laeuft) return; laeuft = true;
+  while (reihe.length) { try { await reihe.shift()(); } catch { /* ein Stück hält die anderen nicht auf */ } await new Promise((r) => setTimeout(r, 0)); }
+  laeuft = false;
+}
+/** Die Lage zeigt ihre Zahlen. */
+export function lageZeigt() { if (offen) return; offen = true; clearTimeout(uhr); clearTimeout(kappe); weiter(); }
+const seitStart = () => { try { return performance.now(); } catch { return 0; } };
+/** Die Lage ist auf dem Schirm (ihre Zahlen vielleicht noch nicht). `gebraucht` : ms von der Öffnung der Seite bis hierher. */
+export function lageSteht(gebraucht = seitStart()) { if (!offen && !uhr) uhr = setTimeout(lageZeigt, Math.min(HOECHSTENS_MS, Math.max(STEHT_MS, 2 * gebraucht))); }
+/** `fn` nach der Lage, an seiner Stelle in der Reihe ; gibt das Abbestellen zurück. */
+export function nachDerLage(fn) {
+  reihe.push(fn); if (offen) weiter(); else if (!kappe) kappe = setTimeout(lageZeigt, HOECHSTENS_MS);
+  return () => { const i = reihe.indexOf(fn); if (i >= 0) reihe.splice(i, 1); };
+}
+/** Dasselbe als Versprechen : `await ladenNachDerLage(() => import(…))`. */
+export const ladenNachDerLage = (laden) => new Promise((gut, schlecht) => { nachDerLage(() => Promise.resolve().then(laden).then(gut, schlecht)); });
+/** Für einen Schirm : wahr, sobald die Lage steht. `laden` : der Code, der vorher geholt wird (so kommt ein Stück nach dem anderen). */
+export function useNachDerLage(laden = null, an = true) {
+  const [da, setDa] = useState(() => !an || offen);
+  useEffect(() => (da ? undefined : nachDerLage(() => { setDa(true); return laden ? laden() : null; })), [da, laden]);
+  return da || !an;
+}
+export function NachDerLage({ children, laden = null, an = true }) { return useNachDerLage(laden, an) ? children : null; }
+/** Für die Lage selbst : `fertig`, sobald ihre Zahlen auf dem Schirm sind. */
+export function useLageSteht(fertig) { useEffect(() => { if (fertig) lageZeigt(); else lageSteht(); }, [fertig]); }
+/** Nur für Bänke. */
+export function _lageVergessen() { offen = false; laeuft = false; reihe.length = 0; clearTimeout(uhr); clearTimeout(kappe); uhr = kappe = 0; }
