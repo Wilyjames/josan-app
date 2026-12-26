@@ -18,9 +18,9 @@ export function tageVon(stand, montag) {
   return [...new Set(M.flatMap((m) => Array.from({ length: 10 }, (_, i) => plus(m, i - 1))))].sort();
 }
 
-/** @returns der Stand, mit den Dokumenten und `nachweise` { urteile, ungeprueft } ; wer alles sieht oder nichts gelesen hat : derselbe Stand. Wirft nicht. */
-export async function nachweiseFuerPlan(stand, { jetzt = Date.now(), montag = montagHeute(jetzt), medizin = null, lesen = null } = {}) {
-  if (!planUngeprueftAn() || !stand || (stand.nachweise && stand.nachweise.ungeprueft.length)) return stand;
+/** @returns der Stand, mit den Dokumenten und `nachweise` { urteile, ungeprueft } ; wer alles sieht oder nichts gelesen hat : derselbe Stand. Wirft nicht. `immer` : der Rufer hat seinen eigenen Schlüssel (zielPlan1224/nachweiseVorab1226.js) ; `nurTage` : nur diese Tage werden gefragt. */
+export async function nachweiseFuerPlan(stand, { jetzt = Date.now(), montag = montagHeute(jetzt), medizin = null, lesen = null, immer = false, nurTage = null } = {}) {
+  if ((!immer && !planUngeprueftAn()) || !stand || (stand.nachweise && stand.nachweise.ungeprueft.length)) return stand;
   try {
     const M = medizin || await import("../../verwaltung/medizinUrteil.js");
     if (!M.medizinVerdeckt()) return stand;   // Verwaltung, Chefin : das ganze Dossier, wie immer
@@ -29,7 +29,7 @@ export async function nachweiseFuerPlan(stand, { jetzt = Date.now(), montag = mo
     if (!docs || !typen) return stand;   // nicht gelesen : der Rechner nennt die Quelle selbst
     const mit = (urteile, ungeprueft, T = typen) => ({ ...stand, maDokumente: docs, dokumentTypen: T, nachweise: { urteile, ungeprueft } });
     if (!typen.some((t) => M.serverTyp(t) && zaehlt(t))) return mit(null, []);
-    const F = M.medizinFenster(), tage = tageVon(stand, montag).filter((t) => t >= F.von), leute = L(stand.sd && stand.sd.mitarbeiter).filter((m) => m && m.id != null);
+    const F = M.medizinFenster(), tage = (nurTage || tageVon(stand, montag)).filter((t) => t >= F.von), leute = L(stand.sd && stand.sd.mitarbeiter).filter((m) => m && m.id != null);
     // ein Tag hinter dem Fenster des Servers bekommt nie eine Antwort : dann gilt die ganze Rechnung ohne das Medizinische, und sagt es
     const da = !M.medizinGesperrt() && !tage.some((t) => t > F.bis) && await M.medizinVorfragen(leute.flatMap((m) => tage.map((datum) => ({ maId: String(m.id), datum }))));
     return da ? mit(M.medizinAntworten(), []) : mit(null, [MEDIZIN_QUELLE], typen.filter((t) => !M.serverTyp(t)));
