@@ -238,7 +238,7 @@ export const ECHTZEIT_KARTE = {
   "state:ist": [["abschluss"],["antraege"],["bestaetigung"],["einsatzsteuerung"],["ketten"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["n3"],["nachweis"],["notifications"],["planungsfaelle"],["q2"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["verwaltung"],["zb-ln-1214"],["zeitbefund"],["zwilling-ma"]],
   "state:kaskade_journal": [["chat-unread"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["verwaltung"]],
   "state:ketten": [["ketten"],["notifications"],["zwilling-ma"]],
-  "state:koordination": [["dateien"],["datencenter"],["eventlog"],["koordination"],["ln"],["notifications"],["smart"],["statistik"],["zwilling-ma"]],
+  "state:koordination": [["dateien"],["datencenter"],["eventlog"],["ketten"],["koordination"],["ln"],["notifications"],["smart"],["statistik"],["zwilling-ma"]],
   "state:kundenkataloge": [["akten"],["ln-abruf-dokumente"],["projekte"],["qm-freigaben"]],
   "state:lehren": [["erfahrung"],["lehren"],["lohn"],["state:msgs"],["unterweisung"]],
   "state:ln": [["akten"],["alle-profil"],["anschlaege"],["bestaetigung"],["dateien"],["datencenter"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fin"],["koordination"],["kraftstoff"],["ln"],["lohn"],["n3"],["notation"],["planungsfaelle"],["projekte"],["q2"],["state:msgs"],["team-alle"],["team-gruppen-meine"],["unbestaetigt"],["unterweisung"],["zb-ln-1214"],["zwilling-ma"]],
