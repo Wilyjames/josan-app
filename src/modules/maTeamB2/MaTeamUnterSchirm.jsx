@@ -13,7 +13,7 @@ import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFI
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
 import { maSakraAnsicht } from "./maSakraAnsicht.js";
 import { useSakraKanal } from "../ln/hooks.js"; import { FADEN_SAKRA, anhangFehlerText, fadenAnhangAblegen, textFuerDatei } from "../chat/teamAnhang1225.js";
-import TeamBrett from "./TeamBrett.jsx"; import { NUR_MITLESEN, rufMerker } from "../ln/sakraTuer1226.js";
+import TeamBrett from "./TeamBrett.jsx"; import { NUR_MITLESEN, rufMerker, sakraZahl } from "../ln/sakraTuer1226.js";
 import { maBrettAnsicht } from "./maBrettAnsicht.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { frage } from "../../lib/frage.js";
