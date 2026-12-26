@@ -2,7 +2,7 @@
 // In der App des Mitarbeiters liest es schon maAlltag1225.js ; hier die Büros und der Teamleiter.
 const FREMD = /verschwind|kabel|kasse|preis|zahl|höhe\b|\?\s*$|^(?:wer|wie|was|wann|wo|warum|welche\p{L}*|schreib|sag|schick|frag|trag|melde?)\s/iu;
 /** « Die Absperrung ist umgekippt » : ein Ding, kein Mensch. « Ben ist am Zaun umgekippt » bleibt ein Notfall. */
-const DING = /(?:^|:|\s(?:ist|is|sind|san|dass|und))\s*(?:die|der|das|de|da|ein|eine|unsere?)\s+(?:\p{L}+\s+)?(?:absperr|gitter|bake|bauzaun|zaun|schild|leiter|gerüst|bagger|container|anhänger|wagen|lampe|leuchte|mast)\p{L}*\s.*umgekippt/iu;
+const DING = /(?:^|:|\s(?:ist|is|sind|san|dass|und))\s*(?:die|der|das|de|da|ein|eine|unsere?)\s+(?:\p{L}+\s+)?(?:absperr|gitter|bake|bauzaun|zaun|schild|leiter|gerüst|bagger|container|anhänger|wagen|lampe|leuchte|mast|stapel|palette|kiste|kabel|\p{L}*wagen)\p{L}*\s.*umgekippt/iu;
 const WAS = /(?:^|\s)(?:schwind(?:e?l)?i[gc]h?|schwindel|schwarz\s+vor\s+(?:den\s+)?augen|(?:k(?:eine?|aum|oa|ei)|schlecht)\s+luft|umgekippt|kreislauf)(?!\p{L})/iu;
 const ICH = /(?:^|\s)(?:mir|ich|mia|i|bin|hab|habe|krieg\p{L}*)(?!\p{L})/iu;
 export function schwindel(roh, { namen = [] } = {}) {
