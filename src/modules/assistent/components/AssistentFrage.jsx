@@ -127,14 +127,15 @@ function personenZeilen(text) {
   const l = String(text).split("\n"); if (!l.some((t) => /^\d+\. /.test(t))) return text;
   return l.map((t, i) => { const m = /^(\d+\. [^:]+)(?:: (.*))?$/u.exec(t); return m ? <span key={i} className="ja-ers"><b>{m[1]}</b>{m[2] ? <span className="ja-ers-k">{m[2]}</span> : null}</span> : <span key={i} className="ja-ers-k">{t}</span>; });
 }
-function Block({ b, onTun = null }) {
+const BLATT = Object.freeze({ whiteSpace: "pre-line" });   // ein Schreiben ist ein Blatt, keine Liste
+function Block({ b, onTun = null, allein = false }) {
   const [offen, setOffen] = useState(false);
   const karten = offen ? b.karten : b.karten.slice(0, BLOCK_SICHTBAR);
   const liste = offen ? b.liste : b.liste.slice(0, BLOCK_SICHTBAR * 2);
   const rest = (b.karten.length - karten.length) + (b.liste.length - liste.length);
   return (
     <section className="ja-block" data-anker="assistent.block" data-block={b.id}>
-      {b.titel ? <h4 className="ja-block-t">
+      {b.titel && !(allein && b.id === "fakten") ? <h4 className="ja-block-t">
         <span>{tt(b.titel)}</span>
         {b.zahl ? <span className="ja-zahl">{b.zahl}</span> : null}
       </h4> : null}
@@ -156,7 +157,7 @@ function Block({ b, onTun = null }) {
           {liste.map((n, i) => <li key={i} className="ja-nam">{n}</li>)}
         </ul>
       ) : null}
-      {b.saetze.map((s, i) => (s.tun && onTun ? <p key={i} className="ja-satz ja-satz-tun"><span data-anker="assistent.satz">{satzTeile(s.text)}</span><button type="button" className="ja-tun" data-anker="assistent.zeile-tun" onClick={() => onTun(s.tun)}>{tt(s.tun.text)}</button></p> : <p key={i} className="ja-satz" data-anker="assistent.satz">{satzTeile(s.text)}</p>))}
+      {b.saetze.map((s, i) => (s.tun && onTun ? <p key={i} className="ja-satz ja-satz-tun"><span data-anker="assistent.satz">{satzTeile(s.text)}</span><button type="button" className="ja-tun" data-anker="assistent.zeile-tun" onClick={() => onTun(s.tun)}>{tt(s.tun.text)}</button></p> : b.id === "schreiben" ? <p key={i} className="ja-satz" data-anker="assistent.schreiben" style={BLATT}>{s.text}</p> : <p key={i} className="ja-satz" data-anker="assistent.satz">{satzTeile(s.text)}</p>))}
       {rest > 0 || offen ? (
         <button type="button" className="ja-mehr" data-anker="assistent.mehr" onClick={() => setOffen(!offen)}>
           {offen ? tt("Weniger zeigen") : `${tt("Alle zeigen")} (+${rest})`}
@@ -275,7 +276,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
       {g.kopf && !g.bloecke.length && g.kopf.quelleText && f.art === "antwort" && !f.nachfrage ? (
         <p className="ja-quelle" data-anker="assistent.quelle">{tt("Quelle")}: {g.kopf.quelleText}</p>
       ) : null}
-      {g.bloecke.length ? <div className="ja-bloecke">{g.bloecke.map((b) => <Block key={b.id} b={b} onTun={(t) => (t.ziel ? typeof gehZu === "function" && gehZu(t.ziel) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }))} />)}</div> : null}
+      {g.bloecke.length ? <div className="ja-bloecke">{g.bloecke.map((b) => <Block key={b.id} b={b} allein={g.bloecke.length === 1} onTun={(t) => (t.ziel ? typeof gehZu === "function" && gehZu(t.ziel) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }))} />)}</div> : null}
       {f.herkunft ? (
         <div className="ja-quelle ja-woher" data-anker="assistent.woher">
           <Herkunft herkunft={f.herkunft} titel="Woher kommt diese Antwort?" />

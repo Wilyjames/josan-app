@@ -136,3 +136,5 @@ export function nachrichten(leute, { kontext, welt, erinnern = false, zeilen, mi
 
 /** Der Punkt am Satzende geht weg, der eines Datums bleibt : « … am 28.12. » */
 export const ohneEndpunkt = (s) => { const t = txt(s).replace(/[\s!]+$/u, ""); return /(?:^|\D)\d{1,2}\.\d{1,2}\.$/u.test(t) ? t : t.replace(/[\s.!]+$/u, ""); };
+/** Was erst nach dem « Ja » gewählt wird (Foto, Datei). */
+export const GLEICH_WAHL = "wählst du gleich aus";
