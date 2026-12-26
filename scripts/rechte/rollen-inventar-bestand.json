@@ -6,7 +6,7 @@
   "tor": 227,
   "admin_fest": 142,
   "empfaenger": 108,
-  "kein_recht": 533,
+  "kein_recht": 534,
   "standardliste": 55,
   "zuordnung": 117
  },
@@ -13390,6 +13390,17 @@
    "einordnung": "tor",
    "recht": "bestehend: baustellen.write",
    "notiz": "26.12.2026 (Zug 65) · die Liste steht zusätzlich vor rechtOderStandard ; ein Recht, das der Administrator einem anderen Profil gibt, wirkt hier nicht"
+  },
+  {
+   "sig": "src/lib/assistent/alltagWeg1226.js#vergleich#o.drole === \"projektmanager\"#1",
+   "art": "vergleich",
+   "ort": "src/lib/assistent/alltagWeg1226.js:43",
+   "rollen": [
+    "projektmanager"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "26.12.2026 (Zug 66) · wählt nur, welche Frage Wily beantwortet ; ob sie erlaubt ist, urteilt darfFrage"
   }
  ],
  "nachtraege": [
@@ -13620,6 +13631,12 @@
    "basis": "c4/zug65-stand-0940 @ 42b1211337d",
    "stellen": 19,
    "grund": "MA-TELEFON : les 19 endroits neufs de la deuxième version du train 65, lus un par un ; deux portes (Schulung im Plan, Bautagebuch)"
+  },
+  {
+   "am": "2026-12-26",
+   "basis": "c4/zug66-stand-1050",
+   "stellen": 1,
+   "grund": "MA-TELEFON : un endroit neuf du train 66, le choix d'une question de Wily"
   }
  ]
 }

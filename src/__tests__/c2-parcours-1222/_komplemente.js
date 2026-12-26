@@ -1205,8 +1205,8 @@ const ZUG25_APP = Object.freeze([
   Object.freeze(["filter(e=>!abwC(e)).", ""]),
   Object.freeze(["abwC(e)&&<span className=\"wchip amber\">{tt(\"abwesend\")}</span>}{", ""]),
   // A5 26.12 : auf der Lage kommt diese Zeile nach den Zahlen (lib/nachDerLage.js)
-  Object.freeze(["import { NachDerLage } from \"../lib/nachDerLage.js\";", ""]),
-  Object.freeze(["<NachDerLage an={view===\"lage\"} laden={ScheineEnde.vorladen}><ScheineEnde ", "<ScheineEnde "]), Object.freeze(["go(\"dokumente\"):null}/></NachDerLage>}", "go(\"dokumente\"):null}/>}"]),
+  Object.freeze(["import { NachDerLage } from \"../lib/nachDerLage.js\"; import PlatzHalter from \"../components/PlatzHalter.jsx\";", ""]),
+  Object.freeze(["<>{view===\"lage\"&&<PlatzHalter name=\"scheine\"/>}<NachDerLage zuerst an={view===\"lage\"} laden={ScheineEnde.vorladen}><ScheineEnde ", "<ScheineEnde "]), Object.freeze(["go(\"dokumente\"):null}/></NachDerLage></>}", "go(\"dokumente\"):null}/>}"]),
   // Z3 24.12 : la ligne « Scheine enden am … » en tête de trois écrans
   Object.freeze(["MatPapierkorb from \"../modules/material/components/Papierkorb1224.jsx\"; import { KORB_SATZ as MAT_KORB_SATZ, papierkorbAn as matKorbAn } from \"../modules/material/papierkorb1224.js\"; import ", ""]),
   Object.freeze(["const SCHEINE_WO=[\"lage\",\"cockpit\",\"mein_zwilling\"],SCHEINE_WER=[\"verwaltung\",\"einsatzleiter\",\"chefin\",\"master\"],ScheineEnde=faul(()=>import(\"../modules/verwaltung/components/ScheineEnde.jsx\"),{still:true});", ""]),

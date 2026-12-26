@@ -59,7 +59,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | Réf. | Cible citée | Statut | Ligne approximative / indice |
 |---|---|---|---|
 | S17 | `src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx` · L1-L41 | vorhanden | heute ~L2-L42 (+1) · 32/33 Ankerzeilen |
-| S18 | `src/modules/zwillingRegler/leitstand/simulator.js` · L312-L360 | vorhanden | an derselben Stelle · 44/44 Ankerzeilen |
+| S18 | `src/modules/zwillingRegler/leitstand/simulator.js` · L312-L360 | vorhanden | heute ~L314-L362 (+2) · 44/44 Ankerzeilen |
 | S19 | `src/modules/zwillingRegler/q2/neueBaustelle.js` · L24-L75 | vorhanden | an derselben Stelle · 40/44 Ankerzeilen |
 | S20 | `src/modules/zwillingRegler/conceptReste/vorplan.js` · L1-L17 | vorhanden | an derselben Stelle · 14/14 Ankerzeilen |
 | S21 | `src/modules/einsatzsteuerung/wochePruefen.js` · L99-L148 | vorhanden | heute ~L106-L155 (+7) · 33/37 Ankerzeilen |

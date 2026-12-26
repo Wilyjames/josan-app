@@ -1,7 +1,7 @@
 {
- "_was": "Dissection D6 (compte 3, K-ROUGES-CODE, 20.12.2026) — lue à la main dans le CODE, un seul geste : « Übernehmen » / « Ablehnen » d'une Lektion dans la carte « Beim letzten Mal » (lot K-LERNEN-ECRAN 4972f1e03c, clé concept:v2_lernen_ecran_1219 AUS, fiche docs/schalter/concept-v2-lernen-ecran-1219.md). Le scan (code-scannen.mjs) voit l'écriture mais pas son droit : il n'est ni dans SCHREIB_BEREICHE ni dans rechtOderStandard, c'est la liste ENTSCHEIDER de src/modules/v2/gedaechtnis/lernen1219.js (chefin, master), doublée en base par v2_lektion_entscheider() (migration 20261219680000_v2_lektion.sql:44). Aucun domaine de SCHREIB_BEREICHE ne dit ce droit exactement (erfahrung donnerait le pas au Teamleiter, qui ne peut pas décider) : la dissection cite la ligne du droit.",
+ "_was": "Dissection D6 (compte 3, K-ROUGES-CODE, 20.12.2026) — lue à la main dans le CODE. Second geste (LOTS-RESTES, 26.12.2026) : « Übernehmen » au-dessus de « Plan senden » (JUMEAU-2, planung:zusage_folgt_1226), que le scan nommait « Roh: Zusagen Folgen ». Premier geste : « Übernehmen » / « Ablehnen » d'une Lektion dans la carte « Beim letzten Mal » (lot K-LERNEN-ECRAN 4972f1e03c, clé concept:v2_lernen_ecran_1219 AUS, fiche docs/schalter/concept-v2-lernen-ecran-1219.md). Le scan (code-scannen.mjs) voit l'écriture mais pas son droit : il n'est ni dans SCHREIB_BEREICHE ni dans rechtOderStandard, c'est la liste ENTSCHEIDER de src/modules/v2/gedaechtnis/lernen1219.js (chefin, master), doublée en base par v2_lektion_entscheider() (migration 20261219680000_v2_lektion.sql:44). Aucun domaine de SCHREIB_BEREICHE ne dit ce droit exactement (erfahrung donnerait le pas au Teamleiter, qui ne peut pas décider) : la dissection cite la ligne du droit.",
  "format": "D5 (FORMAT.md) : gestes + ablaeufe",
- "perimetre": ["src/modules/v2/anschluss/LernenKarte.jsx"],
+ "perimetre": ["src/modules/v2/anschluss/LernenKarte.jsx", "src/modules/bestaetigung/zusagenUmzug1226.js"],
  "gestes": [
   {
    "id": "v2.lernen.lektion_entscheiden",
@@ -14,6 +14,18 @@
    "profil": "chefin",
    "recht": "src/modules/v2/gedaechtnis/lernen1219.js:19 (ENTSCHEIDER : chefin, master) ; en base supabase/migrations/20261219680000_v2_lektion.sql:44 (v2_lektion_entscheider)",
    "peutAussi": ["master"]
+  },
+  {
+   "id": "bestaetigung.zusagen.nachziehen",
+   "titel": "Zusagen auf den neuen Platz übernehmen",
+   "definition": "src/modules/bestaetigung/zusagenUmzug1226.js:40",
+   "appels": ["src/modules/einsatzsteuerung/components/ZusagenNachziehen.jsx:38"],
+   "schreibt": [{ "art": "state", "tabelle": "state:conf2 (Zusagen der Woche)", "fundstelle": "src/modules/bestaetigung/zusagenUmzug1226.js:44" }],
+   "ecran": { "datei": "src/modules/einsatzsteuerung/components/ZusagenNachziehen.jsx:44", "komponente": "ZusagenNachziehen (Wochenplan, über „Plan senden“)", "knopf_de": "Übernehmen / Rückgängig" },
+   "ausloeser": "clic",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1101 (bestaetigung : master, chefin, einsatzleiter)",
+   "peutAussi": ["chefin", "master"]
   }
  ],
  "ablaeufe": [
@@ -21,6 +33,11 @@
    "id": "D6.v2.lernen.lektion_entscheiden",
    "titre_de": "Lektion aus dem Dossier übernehmen oder ablehnen",
    "schritte": [{ "geste": "v2.lernen.lektion_entscheiden", "profil": "chefin" }]
+  },
+  {
+   "id": "D6.bestaetigung.zusagen.nachziehen",
+   "titre_de": "Zusagen nach einem Platzwechsel im Plan übernehmen",
+   "schritte": [{ "geste": "bestaetigung.zusagen.nachziehen", "profil": "einsatzleiter" }]
   }
  ],
  "techniques": []
