@@ -102,3 +102,23 @@ Notées par S1, qui connaît le code : moins sévère que Z0. Le chiffre qui com
 - **Correction du banc** : la première phrase de chaque métier était notée fausse quand c'était un ordre, parce que le banc lisait l'ancienne bulle. Vu sur image, la carte était bonne. Une phrase d'échauffement passe maintenant avant.
 - **Réparé après n112, à rejouer sur c4/s1-sur-vereint-1226** : vertige → 112 dans tous les bureaux, nouveau client avec son nom, projet « bis Ende Februar », Nachtschichten manquantes → Klärung, « Cleo soll am Montag nicht arbeiten » remplissait la carte ouverte avant.
 - **Reste faux** : « Bei welchem Kunden hängen die meisten Zettel? » (pas de liste par client) ; « Setz den Stundensatz für Kunde Zwei auf 45 Euro » (lu comme le Stundensatz d'une personne) ; « Wer hat seine Stunden von gestern noch nicht geschickt? » (LN-Management) ; « Wer darf eigentlich in Testdorf arbeiten? » (l'app n'a pas cette liste) ; « Cleo kommt morgen eine Stunde später » quand Cleo n'est pas au plan ce jour-là.
+
+## 26.12., 06:20 : Wily en conversation suivie (ordre du Chef « répondre d'abord »)
+Des échanges de 3 à 5 phrases, où la suite dépend d'avant, joués dans l'app montée, sans IA. Notés par S1, qui connaît le code : moins sévère que Z0.
+
+| série | échanges | suites justes, jamais vues | après réparation, déjà vues |
+|---|---|---|---|
+| 2e | 40 | 23 sur 76, soit 30 % | environ 70 % |
+| 3e | 40 | 29 sur 73, soit 40 % | environ 77 % |
+| 4e | 40 | pas encore jouée | |
+
+Le vrai chiffre est celui de la troisième colonne. La quatrième n'est qu'un contrôle.
+
+- **Deux erreurs graves trouvées et réparées, vues dans l'app** : « nein, 150 » laissait la carte à 100 € ouverte, et le « Ja » réservait 100 €. « Schreib denen … » à trois personnes n'écrivait qu'à la première.
+- **Compris maintenant** : « nein, der andere », « doch nicht », « und am Mittwoch auch », « mach das rückgängig », « gib ihn Silas », « den ersten davon annehmen », « und die Woche drauf? ». Quand plusieurs personnes sont possibles, Wily demande « Wen meinst du? ».
+- **Après un « nein … » non compris, la carte ne change pas** et Wily le dit.
+- **Ordres nouveaux** : « Alle aus Musterstadt sollen am Freitag nach Probeheim » (Wily lit au plan qui c'est, une carte par personne) ; « Alle aus Haus A sollen ins Haus B ».
+- **Message mal construit réparé** : « Schreib Max, dass Anna morgen nicht kommt » envoyait « Anna morgen nicht kommt. ».
+- **Autres séries, phrases seules** : n113 = 61 %, n114 = 68 % du premier coup.
+
+**Reste faux dans une conversation** : « woran liegt das? » après une comparaison ; « bring mir ein neues » après un appareil cassé ; « wer könnte die mitnehmen? » (le jour se perd) ; « hat davon einer den SAS-Schein? » (Wily ne croise pas avec la liste d'avant) ; « ab wann? » pour les lits libres ; « und am Mittwoch wieder raus » (Werkstatt) ; projets dictés « ab Februar ».

@@ -189,3 +189,8 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - LOHN, mesuré en production (nombres) : zugesagt sans Feststellung ni Ist-Zeit : oct. 235/495, nov. 104/461, déc. 379/398. Chez JUMEAU-2. À faire par la Verwaltung avant la paie de décembre.
 - Wily, phrases vraiment neuves : direction 36/80 (45 %), lecteur 100/208 (48 %), argent et Nachweise 59/70 (84 %) après réparation. Les 69 % d'avant étaient faux.
 - 20261226010600 réservée à MA-TELEFON (Träger choisi dans les conversations).
+- 06:12 : **train 63b EN PRODUCTION** (ccc2efef7e9). Écrans verts. Clés `ln:sakra_schreibt_1226` et `durchfuehrung:absage_bleibt_1226` = « an » test + production. Fonctions lohnkosten-rechnen et zwilling-ersatz reposées aux deux.
+- 05:59 : 20261226010600 (Träger choisi, MA-TELEFON) posée test + production.
+- LOHN, cause (production, nombres) : dans le plan, dit oui, rien ne le prouve : oct. 10 Schichten / 93,5 h ; nov. 11 / 116,5 h ; déc. 261 / 2 402,8 h. Oui perdu au changement de place : oct. 16, déc. 8. Bouton : JUMEAU-2 6228b29ac37, clé `lohn:konstat_monat_1226`, au prochain train.
+- **64 (S5)** : prendre S2 a12d9068d1b, JAMAIS e2c3b2b7ec4 (quatre faux montants) ; geld-schirm vert exigé.
+- **65** : JUMEAU-2 6228b29ac37, CSS-BUERO a9a4e7ccbce (commits un par un), MA-TELEFON 1799634db58, A5 cdc7d361ba4, LOTS-RESTES (avec MA-1 ef5ffe63983), SMART-3 (nuit 14b45c1ae74 + Absicherung), Z0 (poids 27d948a492a + aiguillage). 0df1bd74922 et a564414c0b3 : NE PAS POSER (la nuit ne démarre pas).
