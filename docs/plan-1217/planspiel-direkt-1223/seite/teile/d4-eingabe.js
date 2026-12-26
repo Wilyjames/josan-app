@@ -25,4 +25,4 @@ sz.addEventListener('pointerup', e => { if (FING.size === 1 && ZIEH && !ZIEH.kn 
 sz.addEventListener('wheel', e => { if (innerWidth < 951 && !e.ctrlKey && !e.metaKey) return; e.preventDefault(); kamAus(1); const r = sz.getBoundingClientRect(); zoomen(e.deltaY < 0 ? 1.14 : 1 / 1.14, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
 new ResizeObserver(() => { lage(); akteure(); zeitleiste(); /* das Haus zeichnet sich nur neu, wenn aus breit schmal wird: Beim Öffnen ändert die Fläche ihre Höhe, und es entstand jedes Mal zweimal */ if (S.haus && (INN.h !== S.haus || INN.kl !== ($('stadt').clientWidth < 620))) innen(); tourKopf(); }).observe($('stadt')); document.addEventListener('visibilitychange', wecken);
 /* Späte Anmeldungen meiner Dateien (Befehle, Legende, Prüfen): ACT, LEGX und PRUEF gibt es erst jetzt. */
-BEW.forEach(f => f());
+for (const f of [...BEW]) { f(); /*LUFT*/ }
