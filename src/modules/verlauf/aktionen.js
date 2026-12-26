@@ -521,6 +521,7 @@ export const AKTION_LABEL = {
   dokumenttyp_warnstufen_geaendert: "Warnstufen der Dokumentart geändert",
   durchfuehrung_durchgefuehrt: "Durchführung bestätigt",
   durchfuehrung_zurueckgenommen: "Durchführung zurückgenommen",
+  durchfuehrung_offen: "Durchführung wieder offen",
   durchgefuehrt: "Durchgeführt",
   // 06.09.2026 — DECISION 38 de Proprietaire (S05) : « marquer un absent depuis le
   // telephone — trace oui (n°158), motif facultatif ». Le pointage du Sakra

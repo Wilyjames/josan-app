@@ -85,10 +85,13 @@ const F_ZUG = /(?:^|\s)(?:trains?|poci[aą]g\p{L}*|tren(?:ul)?|treno|vlak|voz|п
 const F_LEID = /(?:^|\s)(?:sangra(?:ndo)?|no\s+respira|no\s+se\s+mueve|incendio|sanguina|non\s+respira|non\s+si\s+muove|krvari|ne\s+diše|ne\s+dise|ne\s+miče\s+se|požar|кровь|кров|кровотечение|не\s+дышит|не\s+дихає|не\s+двигается|не\s+рухається|пожар|пожежа|горит|горить|ударило\s+током)(?=\s|$|[,.!])/iu;
 /** Das Büro erzählt, was war (« stand heute einer ohne Weste im Gleis ») : eine Abweichung, kein Alarm. */
 const WAR = /(?:^|\s)(?:stand|standen|war|waren|lief|liefen|lag|lagen|ging|gingen|fuhr|fuhren)\s(?:.*\s)?(?:heute|gestern|vorgestern|vorhin|letzte\p{L}*)(?=\s|$|[,.])/iu;
+/** « hat an Kratzer an da Seitn » : ein Schaden am Lack, kein Mensch in Gefahr. */
+const NUR_LACK = /(?:^|\s)(?:kratzer|kratza|delle|beule|schramme)(?!\p{L})(?!.*(?:blut|verletz|unfall|gleis|brems|strom|kopf|arm|bein|hand))/iu;
 export function gefahrHoeren(roh, { rolle = null, namen = [] } = {}) {
   const s = kern(roh); if (!s || vorbei.has(s) || s.length > 400) return null; const ruf = /^Gefahr: (.+)$/su.exec(s); if (ruf) return { art: gefahrLage(ruf[1]) || "allgemein" }; if (FEST.test(s) && !RUF.test(s)) return null;
   if (/(?:keiner|keinem|niemand\p{L}*|nix|nichts|nischt)\s+(?:ist\s+|is\s+)?(?:schlimmes\s+)?(?:verletzt|passiert|kaputt)/iu.test(s) && !/fast|beinah|haar|knapp/iu.test(s) || /^(?:mein|unser|der)?\s*(?:zug|bus|bahn|ice)\s+(?:steht|hängt|fällt|hat|kommt)\s.*(?:stunden?|minuten?|min|verspätung|aus)$/iu.test(s)) return null;
   if (F_ZUG.test(s) && F_KOMMT.test(s) && F_GLEIS.test(s) && !/\?\s*$/u.test(s)) return { art: "zug" }; if (F_LEID.test(s) && !/\?\s*$/u.test(s)) return { art: "allgemein" };
+  if (NUR_LACK.test(s) && !gefahrLage(roh) && !F_LEID.test(s)) return null;
   const p = klingtNachGefahr(roh, namen), draussen = !rolle || rolle === "teamleiter", lage = !draussen && WAR.test(roh) && !/(?:^|\s)(?:jetzt|gerade|immer\s+noch)(?=\s|$)/iu.test(roh) ? null : gefahrLage(roh); if (lage && p >= OHR.lage) return { art: lage };
   if (!draussen) return p >= OHR.buero && !/\?\s*$/u.test(s) ? { art: "allgemein" } : null; const ab = /\?\s*$|^(?:wer|wen|wie|wann|wo|warum|welche\p{L}*|darf|kann|kriegt?|bekomm\p{L}*|muss)\s/iu.test(s) ? 0.15 : s.split(/\s+/u).length < 5 ? 0.12 : 0;   // vier Wörter sagen dem Ohr wenig
   return p >= OHR.ruft + ab ? { art: "allgemein" } : p >= OHR.fragt + ab || lage ? { zweifel: true } : null;

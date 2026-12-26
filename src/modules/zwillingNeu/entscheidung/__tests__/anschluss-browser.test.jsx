@@ -41,7 +41,7 @@ describe("l'écran branché", () => {
     if (C.grund) return ctx.skip();
     await p.evaluate(() => { window.__hand = false; }); await auf("chefin"); await zeile("posten-nordhafen"); expect(await p.locator(NEHMEN).count()).toBe(0); expect(await text()).toMatch(/Die App trägt Wege hier noch nicht selbst ein/); expect(await p.locator("[data-geste=zne-oeffnen]").first().innerText()).toBe("Selbst einteilen");
     // la raison, puis l'endroit, puis les Wege
-    const y = (s) => p.locator(s).first().evaluate((e) => e.getBoundingClientRect().top); expect(await y("[data-anker='zne.von-hand']")).toBeLessThan(await y("[data-geste=zne-oeffnen]")); expect(await y("[data-geste=zne-oeffnen]")).toBeLessThan(await y("[data-anker='zne.wege']")); await p.click("[data-anker='zne.wege'] > summary"); expect(await p.locator(".zne-weg:visible").count()).toBe(2); expect(await text()).toMatch(/Tom Beispiel springt ein, B-JO 123 kommt dazu\s+8 Std\. gerettet, morgen/); await p.evaluate(() => { delete window.__hand; });
+    const y = (s) => p.locator(s).first().evaluate((e) => e.getBoundingClientRect().top); expect(await y("[data-anker='zne.von-hand']")).toBeLessThan(await y("[data-geste=zne-oeffnen]")); expect(await y("[data-geste=zne-oeffnen]")).toBeLessThan(await y("[data-anker='zne.wege']")); await p.click("[data-anker='zne.wege'] > summary"); expect(await p.locator(".zne-weg:visible").count()).toBe(2); expect(await text()).toMatch(/Tom Beispiel könnte einspringen, B-JO 123 käme dazu\s+8 Std\. gerettet, morgen/); await p.evaluate(() => { delete window.__hand; });
   }, 60000);
   it("décidée ailleurs, elle disparaît ici", async (ctx) => {
     if (C.grund) return ctx.skip();
