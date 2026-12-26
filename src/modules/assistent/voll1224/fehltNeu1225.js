@@ -1,0 +1,91 @@
+// WILY · WAS NOCH FEHLTE (A1, 26.12.2026) — clé `josan:zwilling_eins_1223`, gerufen von unterwegs.js. PUR. Aus wily-examen/FEHLT-1225.md : Einsatzleitung, Projekte, Teamleiter, Wochenplan, Anträge, Abwesenheiten.
+// Heraus kommt der Satz, den ein vorhandener Leser oder eine vorhandene Karte liest, oder { kopf, mehr, frage, chips }. Was die App nicht führt, sagt Wily und bietet an, was geht. Im Zweifel null.
+import { txt } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, berlinTagPlus, isoDay, dayDate, isoWeek } from "../../../lib/dates.js"; import { zerlegen } from "./planReden1225.js"; import { planWochen, schichtenDer } from "./planOrdres.js";
+
+const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"], chip = (text, frage) => ({ text, frage }), vorname = (n) => n.split(" ")[0], gross = (x) => x.replace(/^\p{L}/u, (c) => c.toUpperCase());
+const aufgabe = (t) => chip("Als Aufgabe für mich", `Leg mir eine Aufgabe an: ${t}`), roh1 = (q) => gross(q.replace(/[.!?\s]+$/u, ""));
+const PLANT = /^(?:einsatzleiter|disponent|disposition|chefin|master|verwaltung|projektmanager)$/u;
+
+/** « Dienstag halber Tag weg, vormittag », « Dienstag Nachmittag frei » : eine halbe Schicht, nie die Uhrzeit des Termins (« um 10 zum Amt »). */
+function halberTag({ P, O, T, W, t }, q, o) {
+  if (P.length !== 1 || T.length !== 1 || W.length || O.length || /\?/u.test(q) || /urlaub|krank|kind\s|überstunden|(?:^|\s)(?:nicht\s+(?:frei|weg)|kein\S*)(?=\s|[,.]|$)/u.test(t)) return null;
+  const halb = /halbe[nrs]?\s+tag|halbtags?(?=\s|[,.]|$)/u.test(t), vor = /vormittags?|morgens(?=\s|[,.]|$)/u.test(t), nach = /nachmittags?/u.test(t), weg = /(?:^|\s)(?:weg|frei|fehlt|abwesend|nicht\s+da|muss|kommt|arbeitet|braucht|termin|halbtags)(?=\s|[,.]|$)/u.test(t);
+  if (!(halb && (weg || vor || nach)) && !((vor || nach) && /(?:^|\s)(?:weg|frei|fehlt|abwesend|nicht\s+da)(?=\s|[,.]|$)/u.test(t)) || (vor && nach)) return null;
+  const [n] = P, [d] = T, am = anzeigeTag(d), v = vorname(n), da = schichtenDer(planWochen({ welt: o.welt }) || [], { name: n }, d), ab = (u) => chip(`Ab ${u} Uhr`, `${n} arbeitet am ${am} erst ab ${u} Uhr`), bis = (u) => chip(`Bis ${u} Uhr`, `${n} arbeitet am ${am} nur bis ${u} Uhr`), ganz = chip("Ganzer Tag weg", `Nimm ${n} am ${am} aus dem Plan`);
+  if (!da.length) return { kopf: `${n} hat am ${am} keine Schicht`, mehr: ["Einen halben Tag trägt die App nur an einer Schicht ein."], frage: "Was soll ich tun?", chips: [aufgabe(roh1(q))] };
+  if (vor) return { kopf: `${n} fehlt am ${am} am Vormittag`, mehr: [`${v} bekommt die neue Uhrzeit als Nachricht. Im Plan bleibt die Schicht, wie sie ist.`], frage: `Ab wann arbeitet ${v}?`, chips: [ab("12:00"), ab("13:00"), ganz] };
+  if (nach) return { kopf: `${n} fehlt am ${am} am Nachmittag`, mehr: [`${v} bekommt die neue Uhrzeit als Nachricht. Im Plan bleibt die Schicht, wie sie ist.`], frage: `Bis wann arbeitet ${v}?`, chips: [bis("12:00"), bis("13:00"), ganz] };
+  return { kopf: `${n} fehlt am ${am} einen halben Tag`, mehr: [`${v} bekommt die neue Uhrzeit als Nachricht. Im Plan bleibt die Schicht, wie sie ist.`], frage: "Welche Hälfte?", chips: [chip("Vormittag weg", ab("12:00").frage), chip("Nachmittag weg", bis("12:00").frage), ganz] };
+}
+/** « mach den Arvid zum Verantwortlichen vor Ort » : eine Rolle, kein neuer Platz im Plan. */
+function verantwortlich({ P, O, T, t }, q) {
+  if (P.length !== 1 || O.length > 1 || /\?/u.test(q) || !/(?:verantwortlich\S*|ansprechpartner\S*|kolonnenführer\S*|bauleiter\S*)(?=\s|[,.]|$)/u.test(t) || !/(?:^|\s)(?:mach|ernenn|bestimm|setz|trag|nimm|nehm|eintrag|wird|ist|soll)\S*(?=\s|[,.]|$)/u.test(t) || !(O.length || /vor\s+ort/u.test(t)) || /(?:kunde|rechnung|sag\s|schreib|frag)/u.test(t)) return null;
+  return { kopf: "Wer vor Ort verantwortlich ist, kann ich noch nicht eintragen", mehr: [`Am Plan von ${P[0]} ist nichts geändert.`], frage: "Was soll ich tun?", chips: [chip(`${vorname(P[0])} Bescheid geben`, `Schreib ${P[0]}: Du bist${T.length ? ` am ${anzeigeTag(T[0])}` : ""}${O.length ? ` in ${O[0]}` : ""} vor Ort verantwortlich.`)] };
+}
+/** Die Schichten, in denen die A-Nummer steht : { orte, tage } ab heute ; null ohne Plan. */
+function auftragImPlan(nr, o) {
+  const weeks = planWochen({ welt: o.welt }); if (!weeks) return null; const heute = berlinTag(o.jetzt || new Date()), je = new Map(), glatt = (x) => txt(x).toLowerCase().replace(/[\s-]/gu, "");
+  for (const w of weeks) for (const b of (w && w.blocks) || []) ((b && b.days) || []).forEach((d, i) => { if (!d || glatt(d.anr) !== glatt(nr)) return; const tag = isoDay(dayDate(w.monday, i)), ort = txt((b.titles || [])[i]); if (tag >= heute && ort) je.set(`${ort}|${tag}`, { ort, tag }); });
+  const l = [...je.values()].sort((a, b) => a.tag.localeCompare(b.tag)); return { l, orte: [...new Set(l.map((x) => x.ort))] };
+}
+/** « A-9006 stornieren », « A-9005 geht erst am 18. Januar los » : der Auftrag steht als Nummer an seinen Schichten. Wily nennt sie und fragt ; die Absage oder das Verschieben macht die Karte des Plans, Tag für Tag. */
+function auftragNummer({ T, t }, q, o) {
+  const m = /(?:^|[\s(])(a-?\s?\d{3,6})(?![\d])/iu.exec(q); if (!m || /\?\s*$|rechnung|angebot|budget|mahnung|beleg|umsatz|nachweis|kosten|stunden/iu.test(q)) return null; const nr = `A-${m[1].replace(/\D/gu, "")}`;
+  const weg = /storn\S*|abgesagt|(?:^|\s)sag\S*\s.*\sab(?=\s|[,.]|$)|absagen|fällt\s+(?:aus|weg)|streich\S*|gestrichen/u.test(t), schieb = /verschieb\S*|verschob\S*|verleg\S*|(?:^|\s)leg\S*\s.*\sauf\s|(?:geht|fängt|startet|beginnt)\s+(?:erst\s+)?(?:am\s+)?§t|erst\s+am\s+§t/u.test(t); if (weg === schieb) return null;
+  const p = auftragImPlan(nr, o); if (!p) return null; const merk = aufgabe(roh1(q)); if (!p.l.length) return { kopf: `Zum Auftrag ${nr} steht ab heute keine Schicht im Plan`, mehr: ["Es ist nichts geändert."], frage: "Was soll ich tun?", chips: [merk] };
+  const ort = p.orte.length === 1 ? p.orte[0] : `${p.orte.length} Baustellen`, stand = `${p.l.length === 1 ? "1 Tag" : `${p.l.length} Tage`} im Plan, ${p.l.length === 1 ? `am ${anzeigeTag(p.l[0].tag)}` : `vom ${anzeigeTag(p.l[0].tag)} bis ${anzeigeTag(p.l.at(-1).tag)}`}.`;
+  if (weg) return { kopf: `Auftrag ${nr}: ${ort}`, mehr: [stand, "Absagen geht Tag für Tag. Es ist noch nichts geändert."], frage: "Welche Schicht soll ich absagen?", chips: [...p.l.slice(0, 3).map((x) => chip(`${x.ort}, ${anzeigeTag(x.tag)}`, `Sag die Schicht in ${x.ort} am ${anzeigeTag(x.tag)} ab`)), merk] };
+  const ziel = T.length === 2 ? (/(?:nicht|net|statt|nit)\s+(?:am\s+)?§t2|vom\s+§t2/u.test(t) ? T[0] : T[1]) : T.length === 1 ? T[0] : null; if (!ziel) return { kopf: `Auftrag ${nr}: ${ort}`, mehr: [stand], frage: "Auf welchen Tag? Sag es zum Beispiel so: Verschieb den Auftrag auf den 18.01.", chips: [merk] };
+  const alt = T.find((x) => x !== ziel && p.l.some((y) => y.tag === x)) || p.l[0].tag, ab = p.l.filter((x) => x.tag >= alt), vers = Math.round((new Date(`${ziel}T12:00:00Z`) - new Date(`${alt}T12:00:00Z`)) / 864e5); if (!vers) return { kopf: `Auftrag ${nr} beginnt schon am ${anzeigeTag(ziel)}`, mehr: ["Es ist nichts zu ändern."] };
+  return { kopf: `Auftrag ${nr}: ${ort}`, mehr: [stand, "Verschieben geht Tag für Tag. Es ist noch nichts geändert."], frage: "Welche Schicht soll ich verschieben?", chips: [...ab.slice(0, 3).map((x) => chip(`${anzeigeTag(x.tag)} auf ${anzeigeTag(berlinTagPlus(x.tag, vers))}`, `Verschieb die Schicht in ${x.ort} vom ${anzeigeTag(x.tag)} auf den ${anzeigeTag(berlinTagPlus(x.tag, vers))}`)), merk] };
+}
+/** « die letzten 3 Stunden vom Montag auf Testdorf umbuchen » : nie die Arbeitszeit auf 3 Stunden setzen. */
+function stundenUmbuchen({ P, O, T }, q, drole) {
+  if (P.length !== 1 || O.length !== 1 || !/stunde|(?:^|\s)std/iu.test(q) || !/umbuch|umgebucht|umschreib|(?:^|\s)(?:buch|schreib)\S*\s.*\sum(?=\s|[,.]|$)|stunden\s.*\sbuchen/iu.test(q)) return null;
+  return { kopf: `Stunden von ${P[0]} kann ich nicht auf eine andere Baustelle buchen`, mehr: ["An den Stunden ist nichts geändert."], frage: "Was soll ich tun?", chips: [...(drole === "lohn" ? [] : [chip("Lohnbuchhaltung bitten", `Schreib der Lohnbuchhaltung: Bitte Stunden von ${P[0]}${T.length ? ` vom ${anzeigeTag(T[0])}` : ""} auf ${O[0]} umbuchen. Gesagt war: ${roh1(q)}`)]), aufgabe(roh1(q))] };
+}
+/** « in der ersten Januarwoche » → die KW : die n-te Woche, die im Monat mit einem Montag beginnt. */
+function monatsWoche(q, o) {
+  const m = new RegExp(`(?:in\\s+)?(?:der\\s+|die\\s+)?(erste|zweite|dritte|vierte|letzte)[nr]?\\s+(${MON.join("|")})\\s?-?woche(?!\\p{L})`, "iu").exec(q); if (!m) return null; const mo = MON.indexOf(m[2].toLowerCase()) + 1, heute = berlinTag(o.jetzt || new Date()), j = +heute.slice(0, 4) + (mo < +heute.slice(5, 7) ? 1 : 0), k = `${j}-${String(mo).padStart(2, "0")}`, l = [];
+  for (let i = 1; i < 32; i += 1) { const d = new Date(Date.UTC(j, mo - 1, i, 12)); if (d.getUTCMonth() === mo - 1 && d.getUTCDay() === 1) l.push(d); } const w = /letzte/iu.test(m[1]) ? l.at(-1) : l[["erste", "zweite", "dritte", "vierte"].indexOf(m[1].toLowerCase())]; if (!w || !k) return null; return q.replace(m[0], `in KW ${isoWeek(w)}`).replace(/\s+/gu, " ");
+}
+/** Was die App nicht führt : gesagt, mit dem, was geht. */
+function gibtEsNicht({ P, O, t }, q) {
+  if (/(?:^|\s)(?:krankenhaus|klinik|notaufnahme|unfallklinik|durchgangsarzt|d-arzt)(?=\s|[,.?]|$)/u.test(t) && /(?:nächste\S*|in\s+der\s+nähe|wo\s|welche\S*|adresse|weg\s+zum|wie\s+weit)/u.test(t) && !P.length && !/(?:liegt|besuch|war|rechnung)/u.test(t)) return { kopf: "Das nächste Krankenhaus steht nicht in der App", mehr: ["Im Notfall: 112 anrufen."], ...(O.length ? { frage: "Brauchst du die Adresse der Baustelle?", chips: [chip(`Adresse von ${O[0]}`, `Wie ist die Adresse von ${O[0]}?`)] } : {}) };
+  if (/(?:strecke|gleis\S*)/u.test(t) && /(?:befahr\S*|in\s+betrieb|gesperrt|offen\s+für\s+züge)/u.test(t) && /^(?:welche\S*|ist|sind|darf|dürfen|wird|werden|was)\s/u.test(t.trim()) && !/zug\s+kommt/u.test(t)) return { kopf: "Welche Gleise befahren werden, steht nicht in der App", mehr: ["Es gilt nur der Sicherungsplan und die Ansage der Aufsicht vor Ort."], ...(O.length ? { frage: "Soll ich dir die Aufsicht nennen?", chips: [chip("Wer hat die Aufsicht?", `Wer ist heute SA in ${O[0]}?`)] } : {}) };
+  if (/pdfs?(?=\s|[,.]|$)|dateien/u.test(t) && /zusammen(?:fass|füg|führ|leg|mach)\S*|zu\s+eine[mr]\s/u.test(t)) return { kopf: "Dateien zu einer zusammenfügen kann ich nicht", mehr: ["Es ist nichts geändert."], frage: "Soll ich die Dokumente öffnen?", chips: [chip("Dokumente öffnen", "Öffne die Dokumente")] };
+  if (/sperrpausen?(?!\p{L})/u.test(t) && /(?:^|\s)(?:trag|eintrag|leg|anleg|erfass|buch|plan)\S*/u.test(t) && !/\?/u.test(q)) return { kopf: "Eine Sperrpause kann ich nicht eintragen", mehr: ["Im Wochenplan kannst du sie am Tag der Baustelle eintragen.", "Es ist nichts geändert, und der Kunde bekommt nichts."], frage: "Was soll ich tun?", chips: [chip("Wochenplan öffnen", "Öffne den Wochenplan"), aufgabe(roh1(q))] };
+  if (/(?:mitarbeiter|personal|leute|namens)liste/u.test(t) && /(?:exportier\S*|excel|csv|datei|herunterlad\S*|runterlad\S*|schick\S*|mail\S*)/u.test(t) && !/stunden|resturlaub|urlaub|lohn/u.test(t)) { const mit = [["Geburtstag", /geburt/u], ["Telefon", /telefon|handy/u], ["E-Mail", /e-?mail-?adress|mailadress/u], ["Eintritt", /eintritt/u]].filter(([, re]) => re.test(t)).map(([n]) => n); return `Erstell die Mitarbeiterliste als Excel${mit.length ? ` mit ${mit.join(" und ")}` : ""}`; }
+  if (P.length && P.length < 4 && /(?:^|\s)(?:(?:in|aus|zu)\s+(?:die|der|unsere[r]?)|zur)\s+(?:chat-?)?gruppe(?=\s|[,.]|$)/u.test(t) && /(?:^|\s)(?:hol|nimm|nehm|pack|füg|hinzufüg|tu|mach|setz|schmeiß|lade?|bring)\S*/u.test(t) && !/\?/u.test(q)) { const g = txt((/gruppe\s+(.+?)(?:\s+(?:auf(?:nehmen)?|rein|hinzu(?:fügen)?|dazu|nehmen|holen|ein|mit))?[\s.!]*$/iu.exec(q) || [])[1]); if (P.length === 1 && !/(?:^|\s)(?:aus|raus|schmeiß\S*)(?=\s|[,.]|$)/u.test(t)) return `Nimm ${P[0]} in die Gruppe ${/^(?:auf|rein|hinzu\S*|dazu|nehmen|holen|ein|mit|aufnehmen)$/iu.test(g) ? "" : `${g} `}auf`.replace(/\s+/gu, " ");
+    return { kopf: P.length > 1 ? "Das geht nur für eine Person auf einmal" : "Aus einer Gruppe nehme ich niemanden heraus", mehr: ["Das geht im Team unter „Gruppe“."], frage: "Soll ich es öffnen?", chips: [chip("Gruppen öffnen", "Öffne die Gruppen")] }; }
+  return null;
+}
+/** Fragen : der Satz, den ein Leser schon beantwortet. */
+function fragen({ P, O, T, t }, o, drole) {
+  const kurz = t.trim().replace(/[.!?]+$/u, ""), am = T.length === 1 ? ` am ${anzeigeTag(T[0])}` : "";
+  if (P.length === 1 && !/ersatz|genehmig(?!t)|trag\s/u.test(kurz)) { const [n] = P;
+    if (/^(?:ab\s+)?wann\s+(?:fängt|fangt|beginnt|geht|startet)\s.*(?:urlaub|ferien)/u.test(kurz) || /^(?:von\s+)?wann\s+bis\s+wann\s.*urlaub/u.test(kurz)) return `Wann hat ${n} Urlaub?`;
+    if (/^wie\s*lang\S*\s+(?:ist|bleibt|fehlt)\s+(?:der|die|er|sie|§p1)?\s*(?:noch\s+)?(?:weg|nicht\s+da|im\s+urlaub|fort)(?:\s+von\s+§p1)?$/u.test(kurz)) return `Bis wann ist ${n} abwesend?`; if (/^wie\s*lang\S*\s+(?:ist|bleibt|fehlt)\s+(?:denn\s+)?(?:der\s+|die\s+)?§p1\s+(?:denn\s+)?(?:noch\s+)?(?:im\s+urlaub|weg|nicht\s+da)$/u.test(kurz)) return `Bis wann ist ${n} abwesend?`;
+    if (/^(?:ab\s+)?wann\s+hat\s+(?:denn\s+)?(?:der\s+|die\s+)?§p1\s+(?:denn\s+)?(?:wieder\s+|das\s+nächste\s+mal\s+)?urlaub$/u.test(kurz) && /denn|^ab/u.test(kurz)) return `Wann hat ${n} Urlaub?`;
+    if (/urlaub/u.test(kurz) && /(?:ist|sind|wurde|war)\s+(?:schon\s+)?genehmigt(?:\s*,)?\s+(?:ja|oder|ne|gell|richtig|oder\s+nicht)$/u.test(kurz) && !/^(?:ja|ok)/u.test(kurz)) return `Ist der Urlaub von ${n} genehmigt?`;
+    const f = /(?:^|\s)(?:kann|darf)\s.*§p1.*?§f1(?:.*?(?:oder|nur).*?§f2)?/u.exec(kurz); if (f && /oder|nur|überhaupt/u.test(kurz) && !T.length && !O.length) return `Welche Funktionen hat ${n}?`; }
+  if (!P.length && !O.length && /büro/u.test(kurz) && /(?:^|\s)(?:wer|welche\s+leute)(?=\s)/u.test(kurz) && /(?:^|\s)(?:da|anwesend)(?=\s|[,.]|$)/u.test(kurz) && !/zuständig|aufgabe|kunde/u.test(kurz)) return `⇢pers-f13 Büro anwesend${am || " heute"}`;
+  if (P.length < 1 && /überschneid\S*|überlapp\S*|gleichzeitig|zur\s+(?:gleichen|selben)\s+zeit/u.test(kurz) && /urlaub|ferien/u.test(kurz)) { const m = new RegExp(`(?:im\\s+)?(${MON.join("|")})`, "u").exec(kurz); return `⇢plan-f8 Urlaub überschneidet sich${/fahrer/u.test(kurz) ? " Fahrer" : ""}${m ? ` im ${gross(m[1])}` : am}`; }
+  if (O.length === 1 && !P.length && !T.length && drole === "projektmanager" && /^wann\s+(?:ist|is)\s+(?:schluss|ende|fertig|feierabend)\s+(?:in|auf|mit)\s/u.test(kurz)) return { kopf: `${O[0]}: Was meinst du?`, mehr: [], frage: "Die Schicht oder die ganze Baustelle?", chips: [chip("Die Schicht heute", `Wann endet die Schicht in ${O[0]} heute?`), chip("Die ganze Baustelle", `Bis wann läuft die Baustelle ${O[0]}?`)] };
+  if (!P.length && /^wer\s.*(?:ablösen|löst\s+(?:uns|mein\S*\s+team|mich).*\sab|ablösung)(?=\s|[,.]|$)/u.test(kurz)) { const tag = T.length === 1 ? anzeigeTag(T[0]) : anzeigeTag(berlinTag(o.jetzt || new Date())), c = [chip("Wer arbeitet nachts?", `Wer arbeitet am ${tag} nachts?`), chip(O.length === 1 ? `Schichten in ${O[0]}` : "Alle Schichten", `Wer arbeitet am ${tag}${O.length === 1 ? ` in ${O[0]}` : ""}?`)]; return { kopf: "Wer euch ablöst, steht nicht als eigenes Feld im Plan", mehr: ["Ich kann dir zeigen, wer eingeteilt ist."], frage: "Was willst du sehen?", chips: c }; }
+  return null;
+}
+/** « Heizung in der Pension kalt, Leute frieren, mach Meldung » → die Karte « Problem in der Unterkunft ». Nur mit einem Haus, das es gibt. */
+function hausMangel({ P, t }, q) {
+  if (P.length > (/(?:pension|haus|hotel|wohnung|unterkunft)\s+§p1/u.test(t) ? 1 : 0) || /\?/u.test(q) || !/(?:heizung|warmwasser|wasser|strom|dusche|toilette|klo|fenster|schloss|internet|wlan|schimmel)/u.test(t) || !/(?:kalt|kaputt|defekt|ausgefallen|geht\s+nicht|tropft|verstopft|funktioniert\s+nicht|kein\S*)/u.test(t) || !/(?:mach|gib|schreib|schick)\S*\s+(?:mal\s+|bitte\s+|eine?\s+)*meldung|(?:^|\s)meld\S*(?=\s|[,.:]|$)/u.test(t) || /(?:hat|ist|wurde)\s+(?:das\s+)?(?:schon|jemand)/u.test(t)) return null;
+  const m = /(?:^|\s)(?:in|im)\s+(?:der\s+|dem\s+|die\s+)?((pension|haus|hotel|wohnung|unterkunft)(?:\s+(?!(?:ist|sind|geht|ging|kalt|kaputt|defekt|ausgefallen|verstopft|tropft|funktioniert|kein\p{L}*|bitte|mach\p{L}*|meld\p{L}*|schreib\p{L}*|die|der|das|und)(?!\p{L}))\p{L}+)?)(?!\p{L})/iu.exec(q); if (!m) return null;
+  const kern = q.replace(m[0], " ").replace(/^(?:bitte\s+)?(?:meldung(?:\s+machen)?|meld\p{L}*)\s*[:,]?\s*/iu, "").replace(/[,\s]*(?:bitte\s+)?(?:(?:mach|gib|schreib|schick)\p{L}*\s+(?:mal\s+|bitte\s+|eine?\s+)*meldung|(?:bitte\s+)?(?:eine?\s+)?meldung\s+machen|meld\p{L}*(?:\s+(?:das|es|bitte|weiter))*|melden)(?:[\s,]+(?:und\s+sag\s+wer|bitte).*)?[.!\s]*$/iu, "").replace(/\s+/gu, " ").replace(/\s+,/gu, ",").replace(/^[\s,]+|[\s,.]+$/gu, "");
+  return kern.length > 4 ? `Melde ein Problem ${/^h/iu.test(m[2]) ? "im" : "in der"} ${m[1].split(/\s+/u).map(gross).join(" ")}: ${gross(kern)}` : null;
+}
+/** Zwei Fragen, die zusammengehören : sie werden nicht geteilt (« wer löst uns ab und wann ist der da »). */
+export const bleibtGanz = (roh) => /^wer\s.*(?:ablös\S*|löst\s+uns)\s.*und\s+wann\s/iu.test(txt(roh)) || /^(?=.*(?:mitarbeiter|personal)liste)(?=.*(?:exportier|excel|datei)).*\sund\s+(?:schick|mail)\S*\s+(?:sie|die|das|es)\s/iu.test(txt(roh)) || /(?:mach|gib)\s+meldung\s+und\s+sag\s+wer\s/iu.test(txt(roh));
+
+export function fehltNeu(roh, o = {}) {
+  const drole = o.kontext && o.kontext.drole, q = txt(roh).replace(/\s+/gu, " "); if (!drole || q.length < 8 || q.length > 200 || q.startsWith("⇢") || /["„“]/u.test(q) || (/:\s/u.test(q) && !/^(?:umbuchen|eintragen|(?:bitte\s+)?meldung(?:\s+machen)?):/iu.test(q))) return null; const kw = monatsWoche(q, o); if (kw) return kw; const z = zerlegen(q.replace(/(^|\s)morgens(?=\s|[,.]|$)/iu, "$1vormittags"), { jetzt: new Date(), ...o });
+  return (PLANT.test(drole) ? halberTag(z, q, o) || verantwortlich(z, q) || auftragNummer(z, q, o) : null) || stundenUmbuchen(z, q, drole) || hausMangel(z, q) || gibtEsNicht(z, q) || fragen(z, o, drole);
+}

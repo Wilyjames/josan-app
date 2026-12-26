@@ -437,7 +437,7 @@ export default [
   ["master", "welche sprachen kann die app denn alles", "unterwegs"],
   ["master", "neue funktion anlegen, 200, bauhelfer", "unterwegs"],
   ["master", "zwilling komplett aus über die feiertage, bis vierten januar", "unterwegs"],
-  ["master", "Exportier mir die janze Mitarbeiterliste als Excel", "unterwegs"],
+  ["master", "Exportier mir die janze Mitarbeiterliste als Excel", "g:mitarbeiter_excel"],
   ["qm", "streich frage acht, trifft auf uns net zu", "unterwegs"],
   ["qm", "frage 12 mit ja beantworten, nachweis ist die psa liste", "unterwegs"],
   ["qm", "Die Anna soll im Audit mitprüfen, trag sie als zweite Auditorin ein", "unterwegs"],

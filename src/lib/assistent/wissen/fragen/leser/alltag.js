@@ -211,11 +211,15 @@ export const ALLTAG = {
     },
   },
   "pers-f13": {   // le même droit que « Büro-Personal » dans les Stammdaten
-    titel: "Zuständig im Büro", quelle: "Stammdaten (Büro-Personal)", ansicht: "stamm", darf: siehtBueroPersonal, braucht: ["bueroProfile"],
+    titel: "Zuständig im Büro", quelle: "Stammdaten (Büro-Personal)", ansicht: "stamm", darf: siehtBueroPersonal, braucht: ["bueroProfile"], gern: ["antraege"],
     leser(x) {
       const P = dispoProfile(x.q.bueroProfile).filter((p) => p.name && (p.drole !== "master" || /administrator|\bapp\b/i.test(x.f.text))), s = teile(x.f.text).join(" "), fach = (FACHWORT.find(([, re]) => re.test(s)) || [])[0], wer = (d) => P.filter((p) => p.drole === d), tel = (p) => txt((aktive(x).find((m) => gleicherName(m.name, p.name)) || {}).tel);
       const zeile = (p) => ({ text: `${DROLE_LABEL[p.drole] || p.drole}: ${p.name}${tel(p) ? `, ${tel(p)}` : ""}`, ziel: STAMM });
       if (!P.length) return satz("Für das Büro ist noch kein Name eingetragen.", [], { ziel: STAMM });
+      if (/\banwesend\b/i.test(x.f.text)) {   // A1 26.12 : « Montag Büro, wer ist da » : eingetragen im Büro und an dem Tag nicht abwesend gemeldet
+        const tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute, L = x.q.antraege, namen = einmal(P.map((p) => p.name)); if (!Array.isArray(L)) return satz("Die Abwesenheiten sind nicht gelesen, deshalb weiß ich nicht, wer im Büro da ist.", [], { ziel: STAMM });
+        const weg = namen.filter((n) => L.some((a) => lebt(a) && ["urlaub", "krank", "abwesend"].includes(a.typ) && txt(a.status) === "genehmigt" && gleicherName(a.name, n) && beruehrt(a.von, a.bis, { von: tag, bis: tag }))), da = namen.filter((n) => !weg.includes(n)), wt = new Date(`${tag}T12:00:00Z`).getUTCDay();
+        return satz(`${tagWort(tag)}: Im Büro ${da.length === 1 ? "ist 1 Person" : `sind ${da.length} Personen`} nicht abwesend gemeldet.`, [...da.map((n) => ({ text: n, ziel: STAMM })), ...weg.map((n) => ({ text: `${n}: abwesend`, ziel: STAMM }))], { ziel: STAMM, max: 20, grenze: `${wt === 0 || wt === 6 ? "Der Tag liegt am Wochenende. " : ""}Ob jemand wirklich kommt, führt die App nicht.` }); }
       if (!fach) return satz(`Im Büro sind ${zahlWort(P.length, "Person", "Personen")} mit Namen eingetragen.`, P.map(zeile), { ziel: STAMM, max: 20 });
       const l = wer(fach); return satz(l.length ? `${DROLE_LABEL[fach]}: ${einmal(l.map((p) => p.name)).join(", ")}.` : `${DROLE_LABEL[fach]}: Es ist niemand mit Namen eingetragen.`, l.filter(tel).map((p) => ({ text: `${p.name}: ${tel(p)}`, ziel: STAMM })), { ziel: STAMM });
     },
