@@ -38,6 +38,16 @@ export function ohneGefahr(roh, { namen = [], orte = [], drole = "", jetzt = new
   if ((m = /^(?:ich\s+(?:will|möchte|würde)\s+)?(?:schreib\p{L}*\s+)?(?:den\s+)?allen\s+(?:leuten\s+)?(?:im|in\s+der|in\s+dem|in)\s+(\p{L}*(?:haus|wohnung|pension|blick|unterkunft|hotel)(?:\s+(?:probe|modell|muster|\p{Lu}\p{L}+))?)[\s,:]+(\S.+?)(?:\s+wünschen)?(?:[\s,]+(?:schick|schreib)\s+das\s+raus)?$/iu.exec(s)) && !hat(s, "plan|einteil\\p{L}*")) return `Schreib allen in ${/haus|wohnung|pension|hotel/iu.test(m[1]) ? "" : "Haus "}${gross(m[1])}: ${gross(m[2])}`;
   if (hat(s, "(?:das|problem|ärger)\\s+(?:mit|bei)\\s+(?:der|die)\\s+(?:tour|fahrt|mitfahrt)") && hat(s, "erledigt|gelöst|geklärt|behoben") && (m = /(?:tour|fahrt)\s+nach\s+(\p{L}+)/iu.exec(s))) return `Das Problem mit der Fahrt nach ${gross(m[1])} ist gelöst`;
 
+  // Fahrt : die ganze Fahrt ist nicht eine Person daraus (steht ein zweiter Auftrag dahinter, liest ihn der Weg für zwei Bitten)
+  if (wer && hat(s, "fahrt|tour|fahrgemeinschaft") && hat(s, "komplett\\p{L}*|ganz\\p{L}*|gesamte|vollständig") && hat(s, "streich\\p{L}*|weg|absagen|auflös\\p{L}*|lös\\p{L}*|raus|stornier\\p{L}*") && !/[,;]|\sund\s/iu.test(s)) return `Streich die Fahrt von ${wer} komplett`;
+  // Geld : anregen ist nicht abziehen
+  if (wer && hat(s, "privat") && hat(s, "(?:reg|rege)\\s.*an|anregen|vorschlagen|schlag\\p{L}*\\s.*vor") && hat(s, "lohn|einbehalt\\p{L}*|zurückhalten") && (m = /(\d+(?:,\d\d)?)\s*(?:€|euro)/iu.exec(s))) return `Schlag eine Einbehaltung für ${wer} vor: ${m[1]} Euro, privat`;
+  // Projekt : das neue Ende ist keine Notiz
+  if (hat(s, "ende") && !hat(s, "wochenende") && hat(s, "verlänger\\p{L}*|verkürz\\p{L}*|verschieb\\p{L}*") && (m = /projekt\s+((?:übung\s+)?\p{L}+)/iu.exec(s))) { const d = /(\d{1,2}\.\s?(?:\d{1,2}\.(?:\d{4})?|(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?:\s+\d{4})?))/iu.exec(s); if (d) return `Setz das Ende vom Projekt ${gross(m[1])} auf den ${d[1]}`; }
+  // Haus : wer dort wohnt, bekommt die Nachricht, es ist keine Notiz am Haus
+  if ((m = /^(?:schreib|sag|meld)\p{L}*\s+(?:(?:de|den|dem|dä|an)\s+)?(?:(?:burschn|burschen|leuten?|jungs|männern|bewohnern?|kollegen)\s+)?(?:(?:von|vo|vom|in|im|aus)\s+)?(?:(?:da|der|dem|dr)\s+)?((?:wohnung|pension|haus)\s+\p{L}+)(?:\s*:\s*|\s+dass?\s+)(\S.{3,})$/iu.exec(s))) return `Schreib allen in ${gross(m[1])}: ${gross(m[2])}`;
+  if (wer && hat(s, "(?:foto|scan|bild|kopie|datei)") && hat(s, "abgeschnitten|unscharf|unleserlich|verschwommen|verwackelt|zu\\s+dunkel") && (m = /(?:von|vom)\s+(?:der|dem|einer?|seinem?r?|ihrem?r?)?\s*(\p{L}*(?:bescheinigung|ausweis|schein|nachweis|zeugnis|vertrag))(?!\p{L})/iu.exec(s))) return `Fordere ${/(?:bescheinigung)$/iu.test(m[1]) ? "die" : /zeugnis$/iu.test(m[1]) ? "das" : "den"} ${gross(m[1])} von ${wer} neu an`;
+
   // Fuhrpark
   if (hat(s, "versicherung") && hat(s, "meldung|meldong|melden|schadensmeldung") && !hat(s, "geschickt|gesendet|erledigt")) return `Bereite die Meldung an die Versicherung${wagen ? ` für ${wagen}` : ""} vor`;
   if ((m = /^(?:[Dd]u[\s,]+)?[Ll]eg\p{L}*\s+(?:mal\s+|bitte\s+)?(?:den|das|einen|ein)\s.*\san[\s,]+(?:das\s+)?[Kk]ennzeichen\s+(?:ist\s+|lautet\s+)?(\p{Lu}{1,3}[\s-]\p{Lu}{1,2}\s?\d{1,4})$/u.exec(s)) && wagen) return `Leg ein neues Fahrzeug an: ${wagen}, Kennzeichen ${m[1]}`;
@@ -62,7 +72,10 @@ export function ohneGefahr(roh, { namen = [], orte = [], drole = "", jetzt = new
   // Ketten : die Baustelle steht im Satz, die Kette auch
   if (hat(s, "abschluss(?:kette|folge)") && !hat(s, "monat\\p{L}*|abbrech\\p{L}*|br[ie]ch\\p{L}*|stopp\\p{L}*|zurück")) { const ort = [...new Set(orte.map((o) => txt(o)).filter((o) => o && hat(s, o.split(/\s+/u)[0].replace(/[^\p{L}\p{N}-]/gu, "."))))]; if (ort.length === 1) { if (hat(s, "nächste\\p{L}*\\s+schritt|weiter|dran")) return `Mach den nächsten Schritt in der Kette ${ort[0]}`; if (hat(s, "bereite?|vorbereiten|start\\p{L}*|setz\\p{L}*\\s.*auf|beginn\\p{L}*")) return `Bereite den Abschluss der Baustelle ${ort[0]} vor`; } }
 
+  // Material : der Name steht vor « in Artikelliste », nicht dahinter
+  if ((m = /^(?:bitte\s+)?(?:(?:den|die|das|ein|eine|einen)\s+)?(\p{L}[\p{L}\d -]{2,40}?)\s+(?:in|zu)\s+(?:(?:die|der|unsere|unserer)\s+)?artikel(?:liste|stamm)?\s+(?:auf|ein|hin(?:zu)?|dazu)\p{L}+[.!]?$/iu.exec(s)) && !/^(?:nimm|setz|pack|schreib|trag|leg)/iu.test(m[1])) return `Mach einen neuen Artikel: ${gross(m[1])}`;
   // Aufgaben und Verlauf
+  if ((m = /^(?:bei|zu)\s+(?:die|der|dr|da)\s+aufgabe\s+(.+?)\s+(?:notier|schreib|ergänz)\p{L}*\s*(?:dazu\s*)?:\s*(\S.+)$/iu.exec(s))) return `Schreib zur Aufgabe ${gross(m[1])}: ${gross(m[2])}`;
   if (wer && (m = /(?:^|\s)(?:der|den|die|das)\s+(\p{L}[\p{L}-]*?)-?(?:schein|nachweis|zertifikat)\s+(?:von|vom)\s/iu.exec(s)) && hat(s, "falsch\\p{L}*") && hat(s, "lösch\\p{L}*|weg|entfern\\p{L}*")) return `Lösch den Nachweis ${m[1]} von ${wer}`;
   if (wer && (m = /^(?:den\s+)?doppelte\p{L}*\s+(?:bon|beleg|tankbeleg|quittung)\s+(?:von\s+)?\p{L}+(?:\s\p{L}+)?\s+(?:verwerfen|löschen|weg|raus)$/iu.exec(s))) return `Lösch den doppelten Beleg von ${wer}`;
   if ((m = /^(?:den\s+|die\s+|das\s+)?(?:fuhrpakr|fuhrpark|einkauf|verwaltung|lohnbuchhaltung|materialwirtschaft|lager|qualitätsmanagement)\s+(?:nochmal\s+)?(?:erinnern|anstupsen|anpingen)\s+(?:an\s+)?(\S.+)$/iu.exec(s))) { const w = s.replace(/^(?:den|die|das)\s+/iu, "").split(/\s+/u)[0].replace(/^fuhrpakr$/iu, "Fuhrpark"); return `Erinnere ${/^(?:verwaltung|lohn|material)/iu.test(w) ? "die" : /^qual|^lager/iu.test(w) ? "das" : "den"} ${gross(w)} an ${m[1]}`; }
@@ -84,6 +97,8 @@ export function maOhneGefahr(roh, { jetzt = new Date() } = {}) {
   if (/\?$/u.test(s)) return null;
   if (hat(s, "(?:kreuz|rücken|buckel|schulter|knie|nacken|hals|haxn|bandscheibe|hexenschuss)\\p{L}*") && hat(s, "verrissen|verrenkt|verhoben|gezerrt|kaputt|hexenschuss|tut\\s+weh|weh|schmerz\\p{L}*") && (hat(s, "fall\\p{L}*\\s(?:.*\\s)?aus|ausfall\\p{L}*") || (hat(s, "bett") && hat(s, "kaum|nicht|net|ned|nimmer"))) && !hat(s, "matratze|pension|unterkunft|zimmer|kollege|arbeit(?:sunfall)?")) {
     const T = [...s.matchAll(/(?:^|[^\p{L}])(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)(?!\p{L})/giu)].map((x) => naechster(x[1], jetzt)).sort(); if (T.length > 1) return `Ich bin vom ${de(T[0])} bis ${de(T.at(-1))} krank`; return `Ich bin ${T.length ? `am ${de(T[0])}` : hat(s, "morgen") ? "morgen" : "heute"} krank`; }
+  //  « ein Gitter von meinen fehlt, keine Ahnung wo » : weg ist verloren, kein Mangel auf der Baustelle
+  if (hat(s, "mein\\p{L}*|mir") && (hat(s, "keine\\s+ahnung\\s+wo|weiß\\s+nicht\\s+wo|nicht\\s+(?:mehr\\s+|wieder\\s*)?gefunden|nicht\\s+wiedergefunden|find\\p{L}*\\s(?:.*\\s)?nicht")) && (m = /(?:^|\s)(?:(ein|eine|einen|zwei|drei|vier|fünf|\d{1,2})\s+)?(funkgeräte?|gitter|absperrgitter|akkulampen?|lampen?|leuchten?|baken?|helme?|westen?|warnwesten?|handschuhe?|megaf?ph?one?|werkzeugkoffer|akkus?)(?!\p{L})/iu.exec(s)) && !hat(s, "schlüssel|geld|lohn|stunden")) return `Ich habe ${m[1] ? m[1].toLowerCase() : /^(?:funkgerät|gitter|megafon|absperrgitter)$/iu.test(m[2]) ? "das" : /^(?:helm|akku|werkzeugkoffer)$/iu.test(m[2]) ? "den" : "die"} ${gross(m[2])} verloren`;
   //  « heiratet sechste Februar, ich muss diesen Tag weg, und Freitag vorher auch »
   if (hat(s, "heirat\\p{L}*|hochzeit|taufe|beerdigung|geburtstag|umzug|einschulung") && hat(s, "(?:muss|möchte|will|brauch\\p{L}*|bin)\\s(?:.*\\s)?(?:weg|frei|nicht\\s+da|urlaub)") && (m = new RegExp(`(?:^|\\s)(?:(\\d{1,2})\\.|(${Object.keys(ORDNUNG).join("|")})e[nrs]?)\\s*(${MON.join("|")})(?!\\p{L})`, "iu").exec(s))) {
     const h = berlinTag(jetzt), mo = MON.indexOf(m[3].toLowerCase()) + 1, tag = m[1] ? Number(m[1]) : ORDNUNG[m[2].toLowerCase()], iso = (j) => `${j}-${String(mo).padStart(2, "0")}-${String(tag).padStart(2, "0")}`, j = Number(h.slice(0, 4)), bis = iso(j) >= h ? iso(j) : iso(j + 1);
@@ -92,4 +107,10 @@ export function maOhneGefahr(roh, { jetzt = new Date() } = {}) {
   //  « neue Handynummer hab ich, null eins fünf … » : gesprochene Ziffern bleiben zusammen
   if (hat(s, "(?:handy|telefon)?nummer") && hat(s, "neue?|geändert|jetzt")) { const w = s.toLowerCase().split(/[^\p{L}\d]+/u).filter(Boolean), z = w.map((x) => (x in ZIFFER ? String(ZIFFER[x]) : /^\d+$/u.test(x) ? x : null)), a = z.findIndex((x) => x !== null), e = z.length - 1 - [...z].reverse().findIndex((x) => x !== null); if (a >= 0 && w.some((x) => x in ZIFFER)) { const mitte = w.slice(a, e + 1), nr = z.slice(a, e + 1).filter((x) => x !== null).join(""); if (nr.length >= 7 && nr.length <= 15 && /^0/u.test(nr) && mitte.every((x, i) => z[a + i] !== null || /^(?:dann|und|danach|komma|strich)$/u.test(x))) return `Meine neue Telefonnummer ist ${nr}`; } }
   return null;
+}
+
+/** « Schieb A-9002 ins Projekt … und notier dort, dass … » : zwei Karten, « dort » ist das Projekt. */
+export function projektUndNotiz(s) {
+  const m = /^(.*\sprojekt\s+(\S.*?)),?\s+und\s+(?:notier|schreib|vermerk)\p{L}*\s+(?:dort|da|dazu|darin)\s*(?:rein|hin)?\s*(?::|,?\s+dass?\s)\s*(\S.{3,}?)[.!]?$/iu.exec(s); if (!m || !/(?:^|\s)a-\d{2,}/iu.test(m[1])) return null;
+  const a = gross(m[1]), b = `Notier beim Projekt ${m[2]}: ${gross(m[3])}`; return [{ satz: a, zeigt: a }, { satz: b, zeigt: b }];
 }
