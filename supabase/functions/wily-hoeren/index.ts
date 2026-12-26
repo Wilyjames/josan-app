@@ -94,7 +94,7 @@ async function mitCors(req: Request, behandeln: (req: Request) => Promise<Respon
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
-const FUNKTION_VERSION = "wily-hoeren 2026-12-26.1";
+const FUNKTION_VERSION = "wily-hoeren 2026-12-26.2";
 const MODELL = "@cf/openai/whisper-large-v3-turbo";
 const TAKT = 16_000, MAX_S = 30, KOPF = 44;
 const KOERPER_MAX = Math.ceil((KOPF + (MAX_S + 1) * TAKT * 2) / 3) * 4 + 16 * 1024;
@@ -188,6 +188,17 @@ export function guete(segmente: unknown): number | null {
   let s = 0, n = 0; for (const x of Array.isArray(segmente) ? segmente : []) { const p = Number((x as any)?.avg_logprob), l = Math.max(1, String((x as any)?.text ?? "").length); if ((x as any)?.avg_logprob == null || !Number.isFinite(p)) continue; s += p * l; n += l; }
   return n ? Math.round((s / n) * 100) / 100 : null;
 }
+//  26.12. (abends) : versteht Whisper einen starken Akzent nicht, schreibt es gern einen Satz der Hilfe ab (« Ich bin heute Morgen »). Darum hört es dann EINMAL neu, ohne Hilfe.
+//  Gemessen mit demselben Modell, erzeugte Stimmen : von 32 geratenen Sätzen wurden 17 lesbar. Reiner Lärm wird ohne Hilfe zu « Musik », « Okay », « Amen » : erst ab drei Wörtern gilt der Text.
+//  Die App wartet 7 Sekunden : beides zusammen bleibt darunter.
+export const ZWEITES_BIS_MS = 3500, GESAMT_BIS_MS = 6000;
+/** Lohnt das zweite Hören ? */
+export const nochEinmal = (sicher: number | null, sekunden: number, vergangenMs: number): boolean => sicher !== null && sicher < -1 && sekunden >= 0.8 && vergangenMs < ZWEITES_BIS_MS;
+/** Der Text des zweiten Hörens, oder "". Er bleibt unsicher (höchstens -0.7) : die App fragt nach, bevor etwas an das Büro geht. */
+export function zweitesOhr(text: unknown, sicher: number | null): { text: string; guete: number } | null {
+  const t = textPutzen(text); if (!t || sicher === null || sicher < -1 || (t.match(/[\p{L}\d]+/gu) || []).length < 3) return null;
+  return { text: t, guete: Math.min(sicher, -0.7) };
+}
 // ---- /hoeren:rein
 
 const behandeln = async (req: Request): Promise<Response> => {
@@ -220,22 +231,26 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (!(await testFrei(admin, basis, sekunden))) return json({ error: "Kontingent erreicht", grund: "tageskontingent" }, 429);
 
     const hilfe = schreibhilfe(null), gewuenscht = SPRACHEN.includes(String(body?.sprache ?? "")) ? String(body.sprache) : "";
-    const ctl = new AbortController(), uhr = setTimeout(() => ctl.abort(), KI_ZEIT_MS); let rufe = 0;
-    const hoeren = async (sprache: string): Promise<{ status: number; daten: any }> => {
+    const ctl = new AbortController(), uhr = setTimeout(() => ctl.abort(), KI_ZEIT_MS); let rufe = 0; const start = Date.now();
+    const hoeren = async (sprache: string, prompt = hilfe): Promise<{ status: number; daten: any }> => {
       rufe += 1;
       const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${KONTO}/ai/run/${MODELL}`, {
         method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}` },
-        body: JSON.stringify({ audio: ton, task: "transcribe", vad_filter: true, condition_on_previous_text: false, initial_prompt: hilfe, ...(sprache ? { language: sprache } : {}) }),
+        body: JSON.stringify({ audio: ton, task: "transcribe", vad_filter: true, condition_on_previous_text: false, ...(prompt ? { initial_prompt: prompt } : {}), ...(sprache ? { language: sprache } : {}) }),
       });
       if (!r.ok) { try { await r.body?.cancel(); } catch { /* leer */ } return { status: r.status, daten: null }; }
       return { status: r.status, daten: await r.json().catch((e) => { if (ctl.signal.aborted) throw e; return null; }) };
     };
-    let a: { status: number; daten: any };
+    let a: { status: number; daten: any }, zweit: { text: string; guete: number } | null = null;
     try {
       a = await hoeren(gewuenscht);
       //  Eine Sprache, die hier niemand spricht (Niederländisch, Luxemburgisch …) : es war Deutsch, einmal neu.
       const erkannt = spracheKurz(a.daten?.result?.transcription_info?.language);
       if (a.status === 200 && !gewuenscht && erkannt && !SPRACHEN.includes(erkannt) && await testFrei(admin, basis, sekunden)) a = await hoeren("de");
+      if (a.status === 200 && nochEinmal(guete(a.daten?.result?.segments), sekunden, Date.now() - start) && await testFrei(admin, basis, sekunden)) {
+        let ende: any = 0; const genug = new Promise<null>((ok) => { ende = setTimeout(() => ok(null), GESAMT_BIS_MS - (Date.now() - start)); });
+        try { const b = await Promise.race([hoeren(gewuenscht || spracheKurz(a.daten?.result?.transcription_info?.language), ""), genug]); if (b && b.status === 200) zweit = zweitesOhr(b.daten?.result?.text, guete(b.daten?.result?.segments)); } catch { /* Panne : es bleibt beim ersten Hören */ } finally { clearTimeout(ende); }
+      }
     } catch (e) {
       if (ctl.signal.aborted) return json({ error: "Zuhören dauert zu lange" }, 504);
       throw e;
@@ -244,8 +259,8 @@ const behandeln = async (req: Request): Promise<Response> => {
     console.log("wily-hoeren", JSON.stringify({ v: FUNKTION_VERSION, sekunden: Math.round(sekunden * 10) / 10, neuronen: verbraucht, status: a.status }));
     if (a.status === 429) return json({ error: "Kontingent erreicht" }, 429);
     if (a.status !== 200 || !a.daten?.result) return json({ error: "Zuhören nicht erreichbar" }, 502);
-    const sicher = guete(a.daten.result.segments);
-    return json({ text: sicher !== null && sicher < -1 ? "" : textPutzen(a.daten.result.text, hilfe),   // unter -1 geraten : aus Rauschen würde ein Satz der Hilfe
+    const erst = guete(a.daten.result.segments), sicher = zweit ? zweit.guete : erst;
+    return json({ text: zweit ? zweit.text : sicher !== null && sicher < -1 ? "" : textPutzen(a.daten.result.text, hilfe),   // unter -1 geraten : aus Rauschen würde ein Satz der Hilfe
        sprache: spracheKurz(a.daten.result.transcription_info?.language) || null, sekunden: Math.round(sekunden * 10) / 10, neuronen: verbraucht, ...(sicher === null ? {} : { guete: sicher }) });
   } catch (e) {
     console.error("wily-hoeren error:", String((e as Error)?.name || "Fehler"));   // nur der Name, nie ein Inhalt
