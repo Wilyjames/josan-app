@@ -267,6 +267,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const offen = tagId ? rows.find((r) => r.id === tagId) : null;
   // MA-2 (23.12.2026) : Woche und Monat zeigen das Netto OHNE 8-h-Minimum, Kopf und Tag MIT (128:00 oben, 120:00 im Monat). Die Zeile nennt jetzt, was dazukommt ; keine Zahl ändert sich.
   const dazuBoden = (passt) => { const b = rows.reduce((s, r) => s + (passt(r) ? boden.get(r.id) || 0 : 0), 0); return b > 0 ? ` · ${tt("dazu 8-h-Minimum")} +${fmtH(b)}` : ""; };
+  const imGesamt = new Set(teil.imZeitraum);   // SMART-2 (26.12.2026) : auch « Gesamt » und die Balken nennen es, sonst standen 128:00 mit und 465:00 ohne Minimum im selben Bild
   const leer = (t) => <div className="mx-none mx-q-leer">{planFehlt ? NG : tt(t)}</div>;
   const liste = seg === "tag"
     ? (<>
@@ -294,7 +295,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
           <h2>{monFehlt ? "–" : fmtH(mNet)}{" "}<small>Std.</small></h2>
-          <div className="mx-meta"><span>{monFehlt ? NG : <>{done.length} {tt("Einsätze")}</>}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mWartet > 0 && <span data-testid="ma-stunden-konstat">{tt("zählt erst nach Prüfung")} +{fmtH(mWartet)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {planFehlt ? NG : `${fmtH(qNet)} h`}</span></div>
+          <div className="mx-meta"><span>{monFehlt ? NG : <>{done.length} {tt("Einsätze")}</>}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mWartet > 0 && <span data-testid="ma-stunden-konstat">{tt("zählt erst nach Prüfung")} +{fmtH(mWartet)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {planFehlt ? NG : `${fmtH(qNet)} h${dazuBoden((r) => imGesamt.has(r.e))}`}</span></div>
         </section>{planKarte}</>
   );
   const kpis = (
@@ -306,7 +307,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   );
   const balken = ohneZeiten ? null : (
         <section className="mx-card">
-          <div className="mx-sec-h"><h3>{tt("Netto je Woche")}</h3><small>KW {ws[0].kw} – {ws[ws.length - 1].kw}</small></div>
+          <div className="mx-sec-h"><h3>{tt("Netto je Woche")}</h3><small>KW {ws[0].kw} – {ws[ws.length - 1].kw}{dazuBoden((r) => !!wocheFuer(ws, r.e.date))}</small></div>
           <div className="mx-chartw"><WeekChart ws={ws} sollMin={sollWoche} /></div>
         </section>
   );

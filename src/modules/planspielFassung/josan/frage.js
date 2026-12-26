@@ -7,6 +7,7 @@
 import { normalisieren } from '../../../lib/assistent/lesehilfe.js'
 import { BUERO_PROFILE } from '../../../lib/assistent/wissen/szenario.js'
 import { DROLE_LABEL } from '../../../lib/roles.js'
+import { istWert } from './werte1226.js'
 import { zahlFrage } from './zahlen.js'
 
 /** « Wer kann am Do. in Süd-West? » → « wer kann am do in sud west » */
@@ -78,7 +79,7 @@ export function frageLesen(text) {
   if (/^(wer|welche[r]?) /.test(n) && SPRINGT.test(` ${n} `) || ERSATZ.test(n)) return { art: 'einspringen', text: String(text) }
   // « Wer kann am … die 325 in … übernehmen? » : un poste, un lieu ou un jour doit être dit (« diese Aufgabe übernehmen » reste chez Josan) ; sans Schicht ouverte, Josan répond qui est libre
   if (/^(wer|welche[r]?) .* (ubernehmen|ubernimmt)$/.test(n) && / (schicht|posten|dienst|\d{3}|am \d{1,2} \d{1,2}|heute|morgen) /.test(` ${n} `) && !/ (aufgabe|anfrage|antrag|kosten) /.test(` ${n} `)) return { art: 'einspringen', text: String(text), nurOffen: true }
-  const z = zahlFrage(n); return z ? { art: 'zahl', id: z, ...(tageIm(text, '2026-01-01').length || / wochenende /.test(` ${n} `) ? { zeit: String(text) } : {}) } : null
+  const z = zahlFrage(n); return z ? { art: 'zahl', id: z, ...(istWert(z) ? {} : tageIm(text, '2026-01-01').length || / wochenende /.test(` ${n} `) ? { zeit: String(text) } : {}) } : null
 }
 
 /**

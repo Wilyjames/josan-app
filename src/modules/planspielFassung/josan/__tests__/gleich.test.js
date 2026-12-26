@@ -1,6 +1,6 @@
 // Même question, même nombre : chez Josan et À L'ÉCRAN de la ville (lu dans un navigateur, stadt-bildschirm.json). Un test par question à un chiffre. Données INVENTÉES.
 import { describe, it, expect, afterAll } from 'vitest'
-import { FRAGEN, zahlAntwort } from '../zahlen.js'
+import { FRAGEN as ALLE, zahlAntwort } from '../zahlen.js'
 import { frageLesen } from '../frage.js'
 import { faelleVon, beiDir } from '../stadt.js'
 import { zahlenKarte } from '../../../assistent/antwortPremium/zahlen.js'
@@ -8,6 +8,8 @@ import { antwortAus, wegTitel, std } from '../antwort.js'
 import { erfahrungSatz } from '../gedaechtnis.js'
 import { stadt, BILD } from './_stadt.js'
 import { werkNeu } from './_werk.js'
+// les quatre instruments du Leitstand (clé éteinte ici) ont leur épreuve : werte-1226.test.js
+const FRAGEN = Object.fromEntries(Object.entries(ALLE).filter(([, f]) => !f.an))
 
 const B = stadt(), W = werkNeu(), rechne = (f) => W.frage(B, f), HEUTE = B.kern.heute; afterAll(() => W.halt())
 const zimmer = (h, n) => { const z = BILD.raeume[h].find((r) => r[0] === n); if (!z) throw new Error(`${h}: ${n} steht nicht am Bildschirm`); return z[1] }

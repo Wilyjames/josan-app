@@ -6,6 +6,8 @@
 import { zwillingEinsAn } from './schalter.js'
 import { frageLesen, flach } from './frage.js'
 import { THEMEN, themaFrage, themaOhneLage, themaTag } from './thema.js'
+import { istWert } from './werte1226.js'
+import { zahlFrage } from './zahlen.js'
 import { zwillingNeuAn } from '../../zwillingNeu/kern/schalter.js'
 import { stadtZeigen, stadtOeffnen } from './oeffnen.js'
 import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from '../../../lib/roles.js'
@@ -60,7 +62,7 @@ export function zwillingFragt(text, kontext, zuletzt = null) {
   if (/rechnung/i.test(String(text || '')) && /überfällig|offen|verzug/i.test(String(text || '')) && /\s(?:mehr|länger|über|seit)\s+(?:als\s+|wie\s+)?\S+\s+tage/i.test(String(text || ''))) return null   // S2 25.12 (Z0) : eine Zahl von Tagen rechnet der Leser der Rechnungen, das Thema ließ sie weg
   const warum = warumSache(text, kontext, zuletzt); if (warum) return { q: { art: 'warum', frage: warum }, fall: null }
   if (/^⇢(?:(?:frei|sm)-|fuel-f20 |\S+ #)/.test(String(text || ''))) { const fall = darf(kontext) ? fallZeigen() : null; return fall ? { q: null, fall } : null }   // S1 24.12 : la question libre a son lecteur, sans attendre la ville (5 s)
-  if (besterPlanVorSendenAn() && siehtBestenPlan(kontext) && /\b(beste[rnm]?|bessere[rnm]?) (wochen)?plan\b/.test(flach(text))) return { q: { art: 'besterPlan', roh: String(text) }, fall: null }
+  if (besterPlanVorSendenAn() && siehtBestenPlan(kontext) && /\b(beste[rnm]?|bessere[rnm]?) (wochen)?plan\b/.test(flach(text)) && !(darf(kontext) && istWert(zahlFrage(flach(text))))) return { q: { art: 'besterPlan', roh: String(text) }, fall: null }
   const wahl = buero(kontext) ? themaFrage(text) : null, thema = wahl && THEMEN[wahl].nurOhne && (!zwillingNeuAn() || hatAnsicht(kontext.drole, THEMEN[wahl].nurOhne)) ? null : wahl; if (thema && !(darf(kontext) && frageLesen(text)) && (zwillingNeuAn() || themaOhneLage(thema))) return { q: { art: 'thema', thema, tag: themaTag(text, heuteBerlin(Date.now())) }, fall: null }   // une sorte que la Lage de ce profil connaît ; une question à un nombre reste à la ville
   if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && (q.art === 'liegt' || q.art === 'brennt') || (buero(kontext) && ENTSCHEIDEN.test(flach(text))) ? { q: { art: 'liegt' }, fall: null } : q && (q.art === 'wenn' || q.nurOffen) && planer(kontext) ? { q, fall: null, ohneStadt: true } : null }   // LA liste est à chaque profil du bureau, aussi pour « Was brennt heute? » (sans elle, Josan y voyait un ordre) ; le reste, à qui ouvre la ville
   const g = lesen(text), q = g && g.art === 'wenn' ? { ...g, roh: String(text) } : g, fall = fallZeigen(); return q || fall ? { q, fall } : null
@@ -68,7 +70,7 @@ export function zwillingFragt(text, kontext, zuletzt = null) {
 
 /** « Was ist der beste Plan? » und « Wie viele Stunden sind in Gefahr? » : dafür gibt es genau eine Rechnung, die auch Smart und die Stadt zeigen. Kein anderer Leser deutet solche Sätze um (« in Gefahr » wurde sogar als Ort gelesen : « Soll gegen Ist bei Gefahr »)
  *  (26.12.2026, gesehen in Team : rechts « +7,5 Stunden mehr möglich », in der Mitte die Liste der Woche ; für « in Gefahr » die Stunden der Projekte). Rechte und Schalter wie bei zwillingFragt. */
-export const hatEineRechnung = (text, kontext) => { try { const q = (zwillingFragt(text, kontext) || {}).q; return !!q && (q.art === 'besterPlan' || q.art === 'gefahr' || (q.art === 'zahl' && q.id === 'stunden_gefahr')) } catch { return false } }
+export const hatEineRechnung = (text, kontext) => { try { const q = (zwillingFragt(text, kontext) || {}).q; return !!q && (q.art === 'besterPlan' || q.art === 'gefahr' || (q.art === 'zahl' && (q.id === 'stunden_gefahr' || istWert(q.id)))) } catch { return false } }
 
 /** Absences, disponibilités et pièces arrivent après l'écran : on les attend un peu, plutôt que de dire « nicht gelesen » trop tôt. */
 export async function weltMitPlan(plan, maxMs = 8000) {
@@ -104,7 +106,7 @@ async function antwortHolen(v, kontext, { alt, oeffne = stadtOeffnen, pauseMs = 
   // rien de gardé : la ville se lit en 6 à 8 s. La liste que l'app a déjà se montre tout de suite ; la lecture la remplace, jamais l'inverse
   if (v.q && v.q.art === 'brennt' && !v.fall) sofort(kontext.drole).then((f) => { if (nr === 0) zeig(f) }, () => {})
   const bau = async (b0) => {
-    const b = leitstandAn() ? await (await import('./offen1226.js')).mitOffen(v.q, b0, (f) => (werk || M.werk).frage(b0, f)) : b0   // Leitstand : une seule liste « in Gefahr » pour la ville et Wily
+    const b = leitstandAn() ? await (await import('./offen1226.js')).mitOffen(v.q, b0, (f, b1 = b0) => (werk || M.werk).frage(b1, f)) : b0   // Leitstand : une seule liste « in Gefahr » pour la ville et Wily
     const { antwortAus, mitFall, mitStand, mitStadtZeile } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await (v.q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(v.q, b, rechne, { heute, echt: heuteBerlin(jetzt()), fallOffen: v.fall || fallNehmen(jetzt()), liste, uebernehmen: fassungGesteAn() && planer(kontext) }) : null
     const f = await mitFall(stadt || mitWeg(alt(), v.q), v.fall, b, rechne), g = stadt || v.fall ? mitStand(f, b) : f; return schnell ? mitStadtZeile(schnell, g) : g
   }
