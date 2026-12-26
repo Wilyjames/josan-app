@@ -334,3 +334,6 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Nachweis-Paket : cinq endroits réécrivaient la phrase sans la semaine, le mois ni la A-Nummer. Une seule fonction maintenant (`paketSatz`, gefahr1225.js).
 - Les 60 phrases de cette nuit : 48 bien servies (42 avant), 3 cartes fausses (7 avant).
 - Reste : les trois phrases à deux sens, 4 « à côté » et 4 « rien » des 60 phrases.
+
+## 26.12., 10:03 : phrases d'entraînement ma-f*
+- wily-examen/SAETZE-TRAIN-MA-1-1226.tsv : 1777 phrases neuves, les 36 classes ma-f*, au moins 46 par classe (courtes, longues avec détour, téléphone, dialecte ou accent, voisines sous leur vraie classe). Aucune liste d'examen ouverte. Les phrases déjà connues de l'entraînement ou du banc des Redeweisen sont retirées.
