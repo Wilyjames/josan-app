@@ -219,3 +219,46 @@ Vu : `leitstand-vorher-ohne-mit.webp` (CSS-BUERO), `zeitleiste-ohne-zeitfilm-390
 
 Rappel de COORD : les trois chiffres du haut disparaissent et la suite passe derrière « Alle » ; le Chef doit voir l'image avant la production.
 <!-- /MA-TELEFON -->
+
+<!-- MA-TELEFON, 26.12., Zeitleiste corrigée -->
+## La Zeitleiste corrigée (JUMEAU-2, app bf1d44c0220) à 390
+Vu : `zeitleiste-ein-tag-ein-zeichen-390.jpg`, `zeitleiste-liste-ganze-titel-390.jpg`, et le code lu. 360, clair et vrai téléphone : pas vus.
+
+**Verdict : OUI pour la Zeitleiste.** Les points 3 et 4 de la liste au-dessus sont réglés : chaque rond a son jour, les titres sont entiers. 4+4+4+5+6+3 = 26, le même nombre qu'en haut. Le point 5 est mieux (le voile est là). Les points 1 (15 contre 26) et 2 (cinq instruments cachés) restent à juger sur le Leitstand réuni.
+
+Trois petites choses à corriger dans la même partie :
+
+| Où | Ce qu'on voit | Proposition |
+|---|---|---|
+| Liste du jour | le titre dit « 4 Schichten in Gefahr », on n'en voit que trois ; la quatrième (22:00) vient après les Fristen | au téléphone, dans un jour : toutes les Schichten d'abord, puis les Fristen. Cause : le tri se fait sur `x`, et une Frist a son `x` au milieu du reste de la journée, donc avant 22:00 |
+| « Nächste 7 Tage » | huit jours sont dessinés, de « Heute » à « Di » ; le dernier s'arrête à l'heure actuelle, une Schicht du mardi soir n'y est donc pas | dessiner sept jours, ou compter le dernier jour entier |
+| Lignes de Frist | « Heute · » est répété sous un titre qui dit déjà « heute » | l'enlever quand la feuille ne montre qu'un jour |
+
+À vérifier par celui qui tient « Jetzt entscheiden » : Baustelle IL dit « 2 Std. in 1 Schicht zu retten » en haut et « 8 Std. » dans la liste. Les deux peuvent être justes, mais la personne ne sait pas pourquoi.
+<!-- /MA-TELEFON -->
+
+<!-- MA-TELEFON, 26.12., Leitstand réuni -->
+## Le Leitstand réuni (JUMEAU-3, page ff8a64367aa, app 57bc38935be), seconde lecture
+Vu : `prets/bilder-JUMEAU-3/l81-leitstand-chef-390.webp` (avant, après, après un Ja). Pas vus : 360 dans l'app montée, un vrai téléphone, la liste derrière « Alle ».
+
+**Verdict : presque.** Mieux qu'avant : la phrase du haut se lit sur son fond, le cinquième instrument dépasse, la première carte dit où, jusqu'à quand, l'effet et qui, et le résultat d'un Ja a son « Rückgängig ». Avant d'allumer :
+
+| Point | Ce qu'on voit | Proposition |
+|---|---|---|
+| 1. Des bureaux ont disparu de la ville | avant : neuf bureaux nommés (Geschäftsführung, Verwaltung, Materialwirtschaft, Unterkunft, Fuhrpark, Kraftstoff, LN-Management, Einsatzleitung, Teamleiter) ; après : trois ou quatre. La phrase, « Änderungen ansehen » et la feuille plus haute prennent leur place. Rien de visible ne doit disparaître | feuille moins haute à l'ouverture, « Änderungen ansehen » en petit bouton rond avec son nombre, ou la ville recentrée sous la phrase |
+| 2. « Machbarkeit 2 Schichten », point vert | on ne sait pas si deux Schichten vont bien ou vont mal | dire le mot : « 2 knapp » ou « alles machbar » |
+| 3. « Wo » pour 73 Rechnungen | « 13 Baustellen-Wochen ohne Rechnung · Modellingen Hbf » : ce n'est pas un lieu | « Was » pour ces 13, le lieu seul dans « Wo » |
+| 4. Smart et Wily | la seule tâche est coupée (« Eine Rechnung ist ni… ») | deux lignes |
+| 5. Après un Ja | l'heure 15:39 est dite deux fois, puis « geprüft » et « Eingetragen » | une ligne : « Um 15:39 eingetragen und geprüft » |
+
+Le point 1 est le seul qui empêche d'allumer. Le nombre 26 est maintenant expliqué par la liste (dit par JUMEAU-3 ; je ne l'ai pas vu à l'image).
+<!-- /MA-TELEFON -->
+
+<!-- MA-TELEFON, 26.12., SMART-1 refait -->
+## Réponses et questions de Wily refaites (SMART-1, `bilder-smart1`), avec les clés de la production
+Regardées à 360 clair et 390 sombre : k1, k3, k4, k6, k7, n09, n46. Les images à 1440 n'ont pas été regardées ici.
+
+**Verdict : OUI**, une fois les deux réparations de 1eb4b7ceba29 vues à l'image (« Falsch verstanden? » coupé, bouton vide de k6). Deux petites choses :
+- k6 : « Zeit, einen Tankbeleg zu prüfen » n'a pas de titre en gras, les trois autres lignes en ont un.
+- Toutes : entre le champ et le menu du bas, une ligne de texte dépasse d'un ou deux millimètres, coupée. La cacher ou lui laisser sa place.
+<!-- /MA-TELEFON -->

@@ -12,7 +12,7 @@ def lade(d):
             if x.get('q'): r[(x['p'],x['q'])]=x
             else: w.append(x)
     return r,w
-A,wa=lade('n8a'); B,wb=lade('n8b'); n=lambda r:re.sub(r'\W+',' ',re.sub(r'\d\d:\d\d( Uhr)?','',r or '')).strip()
+A,wa=lade(sys.argv[1]); B,wb=lade(sys.argv[2]); n=lambda r:re.sub(r'\W+',' ',re.sub(r'\d\d:\d\d( Uhr)?','',r or '')).strip()
 print(len(A),len(B),collections.Counter(x['art'] for x in A.values()),collections.Counter(x['art'] for x in B.values()),'geschrieben',len(wa),len(wb))
 k=0
 for q in A:

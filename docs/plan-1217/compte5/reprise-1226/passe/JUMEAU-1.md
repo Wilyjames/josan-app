@@ -1,4 +1,17 @@
 # JUMEAU-1
+
+## 0. ÉTAT LE PLUS RÉCENT (26.12., 15:30), il passe avant tout ce qui suit
+| | Branche | Tête poussée |
+|---|---|---|
+| Page réunie du Leitstand | `c4/jumeau1-ruhe-1224` | `bd774fcae30872326f7b1b7afcf5546d532b7eaa` |
+| App réunie | `c4/jumeau1-loesen-1224` | `620c8d0d733c9fea9578642c2720b24ccfea1884` |
+
+- **Fait** : A, B, C, E, G (JUMEAU-3 226683080f3), F (JUMEAU-2 81dd2253f64), D (moi), la voix (FONCTIONS-2 06a3ba16558) et les appuis rapides (4fd709e43b1) dans une seule page. Carte et panneau montrent les mêmes trois affaires (`smart-stadt.js`, `leit()`). Au téléphone, aucun panneau n'en couvre un autre ni la phrase, pour seize profils (`test-81`).
+- **Essais** : 36 passages verts sur cette tête, 390 et 1440 ; `test-77-zeitfilm` 27/27 aux deux tailles sur 7d86a2da022 (joué seul). `test-82` clé allumée 11/11. `test-65` clé du Leitstand allumée est rouge exprès : il exige tous les noms, la partie D n'en montre que ceux des affaires.
+- **Mesure** : page seule, processeur ÷ 4, 390 : appuis au-dessus de 200 ms, 24 sur 38 avant, 2 sur 57 après. App entière avec données : un seul passage (2 sur 54 ; avant 9 à 14). Les trois passages restent à faire sur la page finale.
+- **Reste** : réunir après le 68 avec la base de LOTS-VILLE 10965657f90, SMART-3 (page 840ed51370e, app cfb3016b38f), SMART-2 f1726c40e66, JUMEAU-2 (page 09690d750b3, app bf1d44c0220) et la correction 15/26 de JUMEAU-3 ; puis mesure du film ; image au Chef avant la production ; vrai téléphone jamais essayé.
+- **Pièges** : `kern.js` se rebâtit depuis l'app, jamais à la main. Dans un appui, ne rien mesurer. `--blh` se pose seulement sur #zeit, #meldung, #innen. Une charge forte rougit `test-77-zeitfilm` et des essais de l'app par délai : rejouer seul.
+
 Écrit le 26.12.2026 vers 12:25 (heure de Berlin). Tout est poussé, mes deux arbres sont propres. Il y a deux arbres : l'**app** (dépôt normal) et la **page** (la ville, un programme à part, source dans `docs/plan-1217/planspiel-direkt-1223/seite/`).
 
 | | Branche | Tête (vérifiée sur origin) |
