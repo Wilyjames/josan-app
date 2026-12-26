@@ -410,3 +410,39 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 **Z1 · les dernières cloches seules (24.12.)** — `c4/z1-dok-glocke-ref-1224` @ 56811a18dfe, 015500. Les 146 restantes datent d'avant signale_v2 : leur identifiant est le leur, le papier est dans `ref_id`. Un compte sans droit sur les documents ne reçoit que le nombre, aucun nom.
 
 **Z1 · quatre lectures lentes du Planspiel (24.12.)** — `c4/z1-planspiel-lesen-1224` @ e9e52e65e16, 011900. Au banc : Verlauf du Zwilling 75 → 35 ms, Kommunikation 161 → 82, rappels retirés 24 → 2, Tagesberichte 25 → 5. Mêmes réponses au caractère.
+
+**Z1 · après les poses : lenteur et place, lues en production (26.12., 20:21 à 20:40, train 68 en ligne)** — lecture seule, des nombres. Samedi soir, jour férié : peu de monde. Lundi 28.12., même lecture en journée.
+
+Lenteur, moyenne par appel (avant : du 22.10. au 24.12., 15:06 ; depuis : du 24.12., 15:06 au 26.12., 20:21 ; mêmes requêtes, même compteur) :
+
+| Lecture | Avant | Depuis | Appels depuis |
+|---|---|---|---|
+| `kv_zeilen_lesen` | 103 ms | **31 ms** | 1 837 |
+| `kv_tabellen_lesen` | 148 ms | 103 ms | 3 806 |
+| `kv_tabellen_lesen_versioniert` | 57 ms | **28 ms** | 17 725 |
+| `app_state_eigen_lesen` | 122 ms | **21 ms** | 2 797 |
+| `app_state_eigen_viele_lesen` | 160 ms | 124 ms | 1 507 |
+| `konto_vor_anfrage` (chaque demande) | 2,8 ms | **1,5 ms** | 206 710 |
+| `planspiel_buendel_lesen_1223` | 589 ms | **191 ms** | 6 159 |
+| `planspiel_buendel_teile_1224_lesen` | 972 ms | 627 ms | 1 592 |
+| `oeffnung_buendel_lesen` (ouverture) | 2 044 ms | **827 ms** | 991 |
+
+- **Fichiers temporaires** : 433 Go le 24.12., 434 Go ce soir. Ils ne grossissent presque plus.
+- **Charge** : 26 s de travail en 7 min 26 s, soit environ 6 % d'un cœur. Le temps réel en prend 6,5 s, 7,6 ms par passage (9,4 en moyenne depuis octobre).
+- **Tâches automatiques** : 24 h, aucun échec parmi les quatorze qui coûtent le plus.
+- **À regarder** : `waechter_uhr_ticken` était descendu à 0,5 s le 24.12. au matin ; il est à 1,0 s depuis le 24.12. au soir, 1,1 s aujourd'hui (0,4 % d'un cœur, la personne n'attend pas). Cela tombe le même soir que les listes « Dokument läuft ab » (015000 à 015500, de moi) ; ce lien n'est pas prouvé. À mesurer au banc.
+- **Restent les plus lentes pour la personne** : l'ouverture (827 ms) et le deuxième paquet du Planspiel (627 ms).
+
+Place : base **1 342 Mo**, et 158 Mo de fichiers à part dans le Storage.
+
+| Table | Occupé | Utile | Ce qui se rend |
+|---|---|---|---|
+| `sicherung_*` (3 tables) | 616 Mo | à garder | rien sans le mot du Chef (COORD, 26.12., 13:47) |
+| `app_state` | 178 Mo | **23 Mo** | **environ 150 Mo** avec le vacuum prévu ce soir à 23:30 |
+| `event_log` (octobre à décembre) | 257 Mo | l'historique | rien : aucune ligne ne s'efface |
+| `eventlog_archiv_marken` | 33 Mo | 6,5 Mo plus deux index utilisés | peut-être quelques Mo ; ne presse pas |
+| `notifications` | 25 Mo | index tous utilisés | rien |
+| `papierkorb_verfallen` | 21 Mo | 20 Mo | rien |
+
+- Aucun gros index inutile : le plus grand jamais lu fait 0,5 Mo.
+- Après le vacuum, attendu autour de 1 190 Mo ; à relire demain.

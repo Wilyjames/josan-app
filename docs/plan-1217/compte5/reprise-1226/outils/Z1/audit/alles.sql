@@ -1,0 +1,1 @@
+select now() q0, queryid::text q, toplevel tl, userid::text u, calls c, total_exec_time ms, max_exec_time mx, temp_blks_written tb, left(regexp_replace(query,'\s+',' ','g'),160) t from extensions.pg_stat_statements where calls>0
