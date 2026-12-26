@@ -1,5 +1,5 @@
 /* S1 25.12.2026 — « Das kommt als Nächstes » unter einer ausgeführten Karte. */
-.wily-weiter { box-sizing: border-box; flex: 0 0 100%; margin: .75rem 0 0; padding: 1rem 1.25rem; border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche); }
+.wily-weiter { box-sizing: border-box; flex: 0 0 auto; width: 100%; /* 26.12 : « flex 0 0 100% » nahm im Gespräch (Spalte) die HÖHE : unter dem Kasten stand ein Bildschirm voll Leere */ margin: .75rem 0 0; padding: 1rem 1.25rem; border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche); }
 .wily-weiter h3 { margin: 0 0 .25rem; font-size: var(--fs-lg); font-weight: 600; color: var(--tx-body); }
 .wily-weiter ul { margin: 0; padding: 0; list-style: none; }
 .wily-weiter li { display: flex; align-items: center; gap: 1rem; padding: .625rem 0; border-bottom: 1px solid var(--linie); }
