@@ -1,5 +1,5 @@
 // MA-1 25.12.2026 : keine Angabe geht verloren (voll1224/angaben1225.js). Der Tag samt Woche, der Grund, der Monat, mehrere Tage in einem Auto. Alle Namen erfunden.
-import { describe, it, expect } from "vitest"; import { tageAusschreiben, angabenTreu, grundKommtMit, jederTag } from "../../modules/assistent/voll1224/angaben1225.js"; import { werteKlar, wagenStatt } from "../../modules/assistent/voll1224/werteKlar1225.js"; import { tageIm } from "../../modules/assistent/voll1224/planFrei.js"; import { maReichB } from "../../modules/assistent/voll1224/maReichB1225.js"; import { genannteBaustelle } from "../../modules/assistent/voll1224/ma6.js";
+import { describe, it, expect } from "vitest"; import { tageAusschreiben, angabenTreu, grundKommtMit, jederTag } from "../../modules/assistent/voll1224/angaben1225.js"; import { werteKlar, wagenStatt } from "../../modules/assistent/voll1224/werteKlar1225.js"; import { tageIm } from "../../modules/assistent/voll1224/planFrei.js"; import { maReichB } from "../../modules/assistent/voll1224/maReichB1225.js"; import { genannteBaustelle } from "../../modules/assistent/voll1224/ma6.js"; import { zweiBitten } from "../../modules/assistent/voll1224/zweiAuftraege1225.js"; import { oderNeu } from "../../modules/assistent/trainiert1225.js"; import { angabeFehlt, angabeText, vonAufWeit } from "../../modules/assistent/voll1224/fehltAngabe1225.js";
 const jetzt = new Date("2026-12-24T09:00:00+01:00"), f = (s) => tageAusschreiben(s, jetzt);
 describe("Tag und Woche zusammen sind ein Datum", () => {
   it.each([
@@ -40,4 +40,13 @@ describe("das kranke Kind und die genannte Baustelle (25.12)", () => {
     const x = (tag, baustelle) => ({ tag, e: { baustelle } }), alle = [x("2026-12-24", "Musterstadt Gbf"), x("2026-12-26", "Beispielhausen Bf")];
     expect(genannteBaustelle(alle, "Gitter in beispielhausen sind umgefallen").l).toEqual([alle[1]]); expect(genannteBaustelle(alle, "Gitter in testdorf umgefallen")).toEqual({ wort: "Testdorf" }); expect(genannteBaustelle(alle, "Das Tor ist zu")).toBeNull();
   });
+});
+describe("aus der gebauten App (25.12)", () => {
+  it("« er » nach dem Umsatz ist der Monat", () => expect(zweiBitten("umsatz november und was hat er gekostet", { kontext: { drole: "chefin" }, welt: { data: {} }, jetzt }).map((x) => x.satz)).toEqual(["umsatz november", "kosten november"]));
+  it("ein Knopf steht nie zweimal da", () => { const f = { vorschlaege: [{ text: "Melde Cleo krank", ersetzen: "Melde Cleo krank" }] }; expect(oderNeu(["Melde Cleo krank", "Such einen Ersatz"], f)).toEqual(["Such einen Ersatz"]); expect(oderNeu(["⇢g:x Melde Cleo krank"], f)).toEqual([]); expect(oderNeu(["A"], null)).toEqual(["A"]); });
+});
+describe("eine fehlende Angabe ist kein fehlendes Netz (25.12)", () => {
+  const wurf = (f) => { try { f(); } catch (e) { return e; } return null; };
+  it("Lesefehler im Satz und gefallenes Netz sind zweierlei", () => { expect(angabeFehlt(wurf(() => null.x))).toBe(true); expect(angabeFehlt(new TypeError("null is not an object (evaluating 'a.b')"))).toBe(true); expect(angabeFehlt(new TypeError("Failed to fetch"))).toBe(false); expect(angabeFehlt(new TypeError("Load failed"))).toBe(false); expect(angabeFehlt(new Error("of null"))).toBe(false); expect(angabeText("po_ein")).toMatch(/Mir fehlt noch eine Angabe.*Zum Beispiel: Plane Max Muster/u); });
+  it.each([["Piet Schicht Donnerstag jetzt Mittwoch, bitte", ["Donnerstag", "Mittwoch"]], ["joris nicht montag sondern dienstag", ["montag", "dienstag"]], ["von 28.12.2026 auf 30.12.2026 umplanen", ["28.12.2026", "30.12.2026"]], ["piet montag", null], ["montag, dienstag auf mittwoch", null]])("%s", (s, soll) => expect(vonAufWeit(s)).toEqual(soll));
 });

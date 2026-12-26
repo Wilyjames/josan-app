@@ -17,6 +17,10 @@ const ORDNUNG = "(?:(?:\\p{L}*(?:zigst|zehnt|elft|zwölft)|erst|zweit|dritt|vier
 const REST = (r) => r.replace(/^[\s,;.–-]+/u, (z) => (z.includes(",") || z.trim() === "" ? " " : z));
 /** A4 25.12 : « N-006, nein 007 » → N-007 ; « die Heizung, nein die Dusche » → die Dusche ; « um sechs nein um halb sechs » → um halb sechs. Nur Gleiches gegen Gleiches. */
 const NEIN = "[\\s,]+(?:äh+m?,?\\s+)?(?:nein|nee),?\\s+(?:doch\\s+|lieber\\s+)?", ART = "(?:die|der|das|dem|den|beim|bei\\s+(?:der|dem)|am|zum|zur)";
+/** Z1 26.12 (Z0) : « der Bus fünf äh sechs », « Kombi 3, nee 4 » : die zweite Nummer gilt, das Wort davor bleibt. Auch in einer Frage (lib/assistent/freieSaetze1225.js liest dasselbe). */
+const NUMMER = "(?:\\d{1,3}|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)";
+const FZW = "kombi|bus|kastenwagen|kleinwagen|transporter|sprinter|pritsche|haus|zimmer", ANDERE_NR = new RegExp(`(^|\\s)(${FZW})\\s+${NUMMER}[\\s,]+(?:äh+m?[\\s,]+)?(?:nein|nee|ne|quatsch|äh+m?)[\\s,]+(?:(?:der|den|dem|die)\\s+)?(?:(${FZW})\\s+)?(${NUMMER})(?![\\p{L}\\d.:]|\\s*(?:uhr|euro|€|km|kilometer|liter|stunden|tage))`, "giu");
+export const nummerKlar = (t) => String(t == null ? "" : t).replace(ANDERE_NR, (g, v, a, b, n) => `${v}${b || a} ${n}`);
 const PAAR = [
   [new RegExp(`(^|\\s)([NAP]-?)\\d{1,5}${NEIN}(?:[NAP]-?)?(\\d{1,5})(?![\\d.:]|\\s*(?:euro|€|uhr))`, "giu"), "$1$2$3"],
   [new RegExp(`(^|\\s)um\\s+[^\\s,]+(?:\\s+[^\\s,]+)?${NEIN}um\\s+(?=halb|viertel|dreiviertel)`, "giu"), "$1um "],
@@ -25,7 +29,7 @@ const PAAR = [
 /** « fährt bei, äh, Cleo mit » : nach « bei », « nach », « den » fehlt noch das Wort. Das « äh » verbessert nichts. */
 const LAUT = /((?:^|\s)(?:beim?|nach|vom?|von|am|an|den|dem|der|die|das|zum|zur|im|in|ab|bis|für|mit))[\s,]+äh+m?[\s,]+(?=\S)/giu;
 export function selbstKorrektur(roh, welt = null) {
-  const q0 = txt(roh).replace(LAUT, "$1 "); if (!q0 || q0.length > 400 || /\?\s*$/u.test(q0)) return null; const paar = PAAR.reduce((s, [re, z]) => s.replace(re, z), q0), l = paar !== q0 ? eine(paar, welt) || paar.replace(/[\s,]+äh+m?[\s,]+/giu, " ").replace(/(\bN-\d+),\s+(?=ist\s)/u, "$1 ") : eine(q0, welt); if (l) return l;
+  const q0 = nummerKlar(txt(roh)).replace(LAUT, "$1 "); if (!q0 || q0.length > 400 || /\?\s*$/u.test(q0)) return null; const paar = PAAR.reduce((s, [re, z]) => s.replace(re, z), q0), l = paar !== q0 ? eine(paar, welt) || paar.replace(/[\s,]+äh+m?[\s,]+/giu, " ").replace(/(\bN-\d+),\s+(?=ist\s)/u, "$1 ") : eine(q0, welt); if (l) return l;
   // « das Budget vom Projekt, äh, Übungstal auf 50000, nein 55000 » : ein « äh » ohne Verbesserung ist nur ein Laut
   const ohne = q0.replace(/^äh+m?[\s,]+/iu, "").replace(/[\s,]+äh+m?[\s,]+/giu, " "); return ohne === txt(roh) ? null : eine(ohne, welt) || ohne;
 }

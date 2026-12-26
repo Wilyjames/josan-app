@@ -122,6 +122,14 @@ export function nameFinden(worte, liste, { teil = true, sicher = null } = {}) {
   return null;
 }
 
+/** Z1 25.12 : « Kombi 9 » gibt es nicht, und die Antwort nannte still Kombi 3, den einzigen mit demselben Wort. Hier kommt der gesagte Name zurück, den kein Fahrzeug trägt. Eine Zahl mit einer Einheit (« Kombi 4 Tage ») ist keine Nummer. */
+const FZ_ART = "kastenwagen|kleinwagen|kombi|bus|transporter|sprinter|pritsche|bulli|caddy|lkw|pkw", FZ_NR = new RegExp(`(?:^|[^\\p{L}])(${FZ_ART})\\s*(\\d{1,3})(?![\\d.,:/%])(?!\\s*(?:tage?n?|wochen?|monate?n?|stunden|std|uhr|km|kilometer|liter|l|euro|€|leute|personen|mann|mal|sitze|plätze|fahrten|übergaben)(?!\\p{L}))`, "giu");
+export function fremdeNummer(text, fahrzeuge) {
+  const namen = (fahrzeuge || []).map((n) => flach(n)), l = [...String(text || "").matchAll(FZ_NR)]; if (!namen.length || !l.length) return "";
+  const kennt = (m) => namen.some((n) => new RegExp(`(?:^|[^a-z0-9])${m[1].toLowerCase()} ?0*${+m[2]}(?![0-9])`).test(n) || new RegExp(`[a-z]{1,2} ?${m[2]}[eh]?$`).test(n));
+  return l.some(kennt) ? "" : `${l.at(-1)[1].replace(/^./u, (c) => c.toUpperCase())} ${l.at(-1)[2]}`;
+}
+
 // ------------------------------------------------------------ le temps
 const RE = {
   naechste: /\b(nachste[nrs]? woche|kommende[nr]? woche|semaine prochaine|next week|gelecek hafta|onumuzdeki hafta|przyszl\w+ tygodni\w*|nastepn\w+ tygodni\w*|saptamana viitoare)\b/,
