@@ -88,3 +88,17 @@ App montée, monde inventé, clés de production allumées. 507 phrases libres +
 - **Garde de Z0** : 145 avertissements lus dans l'app montée, environ 100 étaient faux. Au banc il en reste 44, presque tous justes.
 - **Rejeu avec la clé de MA-1** : S1-REJEU-MA1-1225.md.
 - **Reste faux** : ordres sans carte (préparer l'Abrechnung d'une personne, bloquer un client, Umsatzziel, retenir une Abrechnung) ; ordres en dialecte (Z0) ; heures d'un client nommé « Kunde Zwei » ; « Welches Ziel ist nicht erreicht? » ouvre une carte ; repos manquants (« noch keinen freien Tag ») sans réponse.
+
+## 26.12., 00:35 : deux séries de phrases jamais vues, dans l'app montée
+Notées par S1, qui connaît le code : moins sévère que Z0. Le chiffre qui compte reste celui de Z0.
+
+| série | phrases | justes du premier coup | mesurée sur |
+|---|---|---|---|
+| la précédente | 106 | 67 % | avant le train 56 |
+| n111 | 106 | 83, soit 78 % | 0fabb7b6362 |
+| n112 | 106 | 78, soit 74 % | 4ad1d458653 |
+
+- Le chiffre ne monte pas d'une série à l'autre : les phrases réparées restent justes, mais chaque série neuve en trouve d'autres. n112 a plus d'ordres que n111.
+- **Correction du banc** : la première phrase de chaque métier était notée fausse quand c'était un ordre, parce que le banc lisait l'ancienne bulle. Vu sur image, la carte était bonne. Une phrase d'échauffement passe maintenant avant.
+- **Réparé après n112, à rejouer sur c4/s1-sur-vereint-1226** : vertige → 112 dans tous les bureaux, nouveau client avec son nom, projet « bis Ende Februar », Nachtschichten manquantes → Klärung, « Cleo soll am Montag nicht arbeiten » remplissait la carte ouverte avant.
+- **Reste faux** : « Bei welchem Kunden hängen die meisten Zettel? » (pas de liste par client) ; « Setz den Stundensatz für Kunde Zwei auf 45 Euro » (lu comme le Stundensatz d'une personne) ; « Wer hat seine Stunden von gestern noch nicht geschickt? » (LN-Management) ; « Wer darf eigentlich in Testdorf arbeiten? » (l'app n'a pas cette liste) ; « Cleo kommt morgen eine Stunde später » quand Cleo n'est pas au plan ce jour-là.

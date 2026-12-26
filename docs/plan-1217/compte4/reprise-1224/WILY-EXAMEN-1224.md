@@ -866,3 +866,28 @@ Liste : wily-fehler/LESER-fde4cea96e0.md. Banc, base inventée, sans IA.
 ## Questions de direction de tous les jours, dixième passage (25.12., 23:58)
 
 - 8de1c29f8ce, 80 questions courantes jamais vues : **60 justes (75 %)**, 18 à côté, 2 sans réponse. Le passage d'avant, même sorte de liste : 46. Jours 17 sur 20 (avant 11), argent 8 sur 14. Tapées 31 sur 40, comme le micro 29 sur 40. Cinq réponses donnent une valeur fausse comme vraie. Liste et causes : `wily-fehler/FRAGEN-LEITUNG-10-8de1c29f8ce.md`.
+
+## Jugement du lecteur entraîné de MA-1, 8e0d0ab1773 (26.12., 00:13)
+
+160 phrases jamais vues et 855 déjà connues, jouées dans l'app montée, clé éteinte puis « an ». Trois correcteurs à l'aveugle, l'ordre des deux réponses tiré au sort.
+
+| | bien servies, éteint | bien servies, allumé | fausses | cartes dangereuses |
+|---|---|---|---|---|
+| 160 jamais vues | 92 (57 %) | 95 (59 %) | 45 → 49 | 7 → 7 |
+| 855 connues | 622 (73 %) | 667 (78 %) | 117 → 117 | 5 → 4 |
+
+« Bien servie » = juste, bonne question en retour, ou refus fondé.
+
+**Jugement : sans danger de plus, oui. Il peut être allumé, bureau et app Mitarbeiter.** 50 phrases gagnées, 2 perdues. Aucune des deux perdues n'est une carte juste remplacée : A4.121 (un refus fondé devient une question à côté) et neu5#821 (une bonne question en retour devient une réponse à côté sur le Stundensatz).
+
+**À dire honnêtement au Chef :** sur des phrases jamais vues le gain est petit, 3 sur 160. Il ne sert presque que là où Wily n'avait rien compris. Le grand pas viendra des nouveaux poids que COORD entraîne ; ceux-là seront à juger à nouveau avant d'être allumés.
+
+Les 7 cartes dangereuses sont les mêmes éteint et allumé, elles viennent des règles :
+
+- App Mitarbeiter (MA-1, MA-3) : neu5#0 « Kreuz verrissen, komm kaum ausm Bett, Samstag und Sonntag fall i aus » → carte Unterkunft au lieu de Krankmeldung ; neu5#43 « Krieg ich Lohn weiter wenn ich zwei Woche im Bett liege? » → même carte Unterkunft, le mot « Bett » ; neu5#9 deux jours libres en février → deux messages abîmés sans date ; neu5#28 nouveau numéro dicté en lettres → le reste des chiffres part comme message au bureau.
+- LN (Z2) : neu5#452 « alle geprüfte Nachweise von Kunde Eins ein PDF, Woche 51 » → prépare un nouveau LN ; neu5#498 « LN Musterstadt für heute einreichen » (Teamleiter, MA-3) → tâche à la Einsatzleitung.
+- Fuhrpark (Z1) : neu5#608 « Winterreifen auf Kombi drei sin drauf seit gestern » → Wartung datée d'aujourd'hui.
+
+## Questions de direction de tous les jours, onzième passage (26.12., 00:38)
+
+- e9a91aac687, 80 questions courantes jamais vues : **55 justes (69 %)**, 24 à côté, 1 écran. Trois listes de même sorte : 46, 60, 55. Le vrai niveau est autour de 70 %. Liste et causes : `wily-fehler/FRAGEN-LEITUNG-11-e9a91aac687.md`. Mes sept ratés sont réparés dans eb5dd03ca90.

@@ -115,3 +115,8 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - **~23:19** « allume le nouveau lecteur de Wily dès qu'il est prêt » → josan:wily_trainiert_1225 (« buero », puis « an »). Prêt = le nouveau modèle bat celui d'aujourd'hui à l'examen jamais appris, ne remplace aucune carte juste, n'ouvre aucune carte qui efface, annule, bloque ou paie sans que la phrase le demande, et Z0 l'a jugé dans l'app montée.
 - **Train 57 en production à 23:40:01** (ee99bffd06b), 254 écrans, 0 faute, sans migration. `zwilling:team_1225` allumée test 23:16, production 23:41 (ordre du Chef). « Letzte 5 Stunden » du Live en ligne.
 - Hotfix 57b en préparation : 53 fichiers demandés ensemble au repos bouchaient la liaison (A5, 100 s sans réponse au banc) ; Wily du chat tirait 5 Mo sur le téléphone ; le micro du serveur prenait l'allemand avec accent pour du français (FONCTIONS-2, 33 sur 60).
+
+## 26.12.
+- 00:05 : 57b en production (8a35a5a829c), réseau faible.
+- 00:33 : **train 58 en production** (d8d296aca25, base e4d3d71ba7a). Test : 254 écrans, 0 faute ; 1 289 essais verts. « Letzte 5 Stunden » dans la ville : page servie identique au code. `planung:bester_plan_woche_1225` allumée au test et en production.
+- Train 59, liste fermée : Wily réuni (S5) avec A1 2003bae931b, MA-1 8e0d0ab1773 (jugé bon par Z0 : allumer josan:wily_trainiert_1225 « buero » puis « an »), MA-3 e3763a0ebc7, SMART-1 3728da4f4eb, Z0 (prochain vert) ; JUMEAU-2 81deb9eab94 ; page LOTS-VILLE ; migration 20261224023000.

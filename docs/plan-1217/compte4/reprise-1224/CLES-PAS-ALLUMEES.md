@@ -101,3 +101,8 @@ La liste « à allumer » de LOTS-RESTES est faite, relu en production et en tes
 ## 10. Allumer une clé
 
 Regarder l'écran d'abord, avec la clé allumée en test ; puis production ; puis relire l'écran. Une clé qui bouge un écran déjà montré au Chef : comparer avec le 22.12. La commande : P/`05-METHODE.md`, partie « clés ». Essai sans rien écrire : le mot « trocken ».
+
+## Relecture du 25.12., 23:55 (ordre du Chef)
+- `kraftstoff:alarm_server` : ALLUMÉE en production à 23:58. `ks-schaetz-waechter` est posée (test et production, dernière version) ; premier passage « gelaufen », aucune cloche en trop. Pas encore vue avec un vrai dépassement.
+- Migrations : 0 oubliée. 016800 et 017100 attendent l'oui du Chef ; 023000 va avec le lot de Wily ; 20261224023100 (Wörterbuch) ne se pose pas : le Chef a écrit « L'Administrator seul » le 07.10.
+- 57b en production le 26.12. à 00:05 (8a35a5a829c).

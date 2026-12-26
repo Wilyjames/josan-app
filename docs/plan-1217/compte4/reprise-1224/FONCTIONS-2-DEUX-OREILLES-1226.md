@@ -1,0 +1,46 @@
+# Les deux oreilles ensemble : ce que Wily comprend (FONCTIONS-2, 26.12.2026)
+
+Lot `ec937dc84a1d7877a7fa42b5fbd66e679f7326f8` (c4/fonctions-2-server-1225). On compte la phrase COMPRISE PAR WILY : il répond comme si la phrase avait été tapée. App montée, monde inventé, voix de synthèse. **Rien n'est parti chez Cloudflare** : le texte du serveur vient du même modèle (whisper-large-v3-turbo, copie allégée 8 bits) joué ici, sans l'aide des mots du métier, avec 1,2 s d'attente supposée.
+
+## Les 60 phrases (59 comptent ; elles ont servi à régler le lot)
+
+| | train 57 sans mon hotfix : juste | faux | avec le lot : juste | bonne lecture sur un bouton | question à côté | « pas bien compris » | faux |
+|---|---|---|---|---|---|---|---|
+| voix claire | 34 | 25 | 57 | 0 | 0 | 0 | 2 |
+| bruit de chantier | 33 | 26 | 57 | 0 | 0 | 1 | 1 |
+| accent français fabriqué | 9 | 48 (et 2 fois rien) | 49 | 2 | 2 | 4 | 2 |
+
+Fin de la voix → question posée, milieu : 4,9 / 4,9 / 4,4 s avant, 2,5 / 2,3 / 1,9 s avec le lot (plusieurs mesures en même temps sur la machine).
+Une partie des fautes « avant » vient de la copie du modèle jouée ici, qui dit parfois une phrase deux fois.
+
+## Phrases neuves pour ce réglage de l'accent et de la décision (58 comptent, écrites par S5)
+
+| | juste | bouton | à côté | « pas bien compris » | faux |
+|---|---|---|---|---|---|
+| voix claire | 56 | 0 | 0 | 0 | 2 |
+| bruit | 54 | 0 | 0 | 1 | 3 |
+| accent français fabriqué | 42 | 2 | 6 | 6 | 2 |
+| accent turc fabriqué | 48 | 0 | 2 | 1 | 7 |
+| accent polonais fabriqué | 48 | 2 | 1 | 3 | 4 |
+
+Pas tout à fait neuves : leurs textes de départ ont été regardés pendant le réglage. À refaire avec des phrases jamais vues. Ratés connus avec accent : « Ich bin krank », « Ich habe getankt », « Ich brauche neue Handschuhe ».
+
+## L'appareil sûr de lui
+Quand l'appareil reconnaît une phrase entière de la maison, elle est juste 232 fois sur 243. C'est alors lui qui répond, et la voix ne sort pas.
+
+## Réseau faible (réseau freiné, 0,9 s de calcul supposé, ancien envoi → nouveau)
+
+| réseau, envoi | question 2,4 s | 5 s | 10 s |
+|---|---|---|---|
+| 5 Mbit/s | 1,2 → 1,0 | 1,4 → 1,0 | 1,7 → 1,1 |
+| 750 kbit/s | 2,7 → 1,3 | 3,9 → 1,6 | 6,2 → 2,1 |
+| 250 kbit/s | 6,4 → 2,0 | 9,9 → 2,9 | 16,8 → 4,6 |
+| 100 kbit/s | 14,8 → 3,7 | 23,5 → 6,0 | 40,7 → 10,2 |
+
+3 s suffisent donc avec le nouvel envoi jusqu'à 250 kbit/s pour une question courte. Au-delà, la réponse de l'appareil est déjà prête.
+
+## Quota
+46,6 neurones par minute de son, environ 2,5 par question. 38 personnes × 40 questions envoyées = environ 3 800 sur 10 000 par jour. Restent environ 6 200, moins au plus 1 200 pour le TEST : environ 800 appels d'assistent-ki (6 neurones chacun). Sans le lot (silences compris) : environ 4 700. Calculé, pas lu sur le compte.
+
+## Pas prouvé
+L'appel réel à Cloudflare ; une vraie voix d'ici ; un vrai téléphone . Les trois accents sont des voix de synthèse. Pas d'« avant » joué dans l'app pour les phrases neuves.
