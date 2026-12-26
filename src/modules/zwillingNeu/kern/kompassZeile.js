@@ -44,11 +44,19 @@ const ANFORDERUNG = /^anforderung_ueberfaellig_/;
 const sacheVon = (e) => { const r = s(e.regel), vor = s(e.vor).split(":")[0]; return r === VORWARNUNG && vor ? vor : r; };
 export const fertigVon = (e) => { const r = sacheVon(e); return FERTIG[r] || (ANFORDERUNG.test(r) ? "Alle haben geantwortet, oder die Anforderung ist zurückgezogen." : null) || abschlussBedingung(r); };
 
+/** Mehrere Tatsachen in einer Zeile : die früheste Frist zählt ; sind mehrere zuständig, stehen alle da (`draner`). */
+export function zusammen(eintraege) {
+  const l = eintraege, erste = [...l].filter((e) => s(e.bis)).sort((a, b) => faellig(a).localeCompare(faellig(b)))[0], draner = [...new Set(l.map((e) => s(e.dran)))];
+  return l.length < 2 ? l[0] : { ...l[0], bis: erste ? erste.bis : null, seit: erste ? erste.seit : null, tag: erste ? erste.tag : null, vorbei: !!(erste && erste.vorbei), draner };
+}
+const RELATIV = { heute: "1", morgen: "2" };   // bisText : « heute », « morgen », sonst ein Datum ; überfällig zuerst
+const faellig = (e) => { const b = s(e.bis), iso = b.replace(/^(\d\d)\.(\d\d)\.(\d{4}).*$/, "$3-$2-$1"); return e.vorbei ? `0${iso}` : `${RELATIV[b.split(",")[0]] || "3"}${iso}`; };
+
 /** @returns { wer, frist, spaet, fertig } für eine Zeile aus kern/liste.js ; `profil` : wer liest */
 export function kompassAngaben(e, profil) {
   const dran = s(e.dran), name = (p) => DROLE_LABEL[p] || p, spaet = !!e.vorbei || (!!e.seit && e.seit === e.tag);
   return {
-    wer: !dran ? OHNE_VERANTWORTLICHEN : dran === profil ? `Zuständig: du (${name(dran)})` : `Zuständig: ${name(dran)}${e.vertreten ? `, heute ${name(e.vertreten)}` : ""}`,
+    wer: e.draner && e.draner.length > 1 ? `Zuständig: ${e.draner.map((p) => (!p ? "nicht gelesen" : p === profil ? `du (${name(p)})` : name(p))).join(", ")}` : !dran ? OHNE_VERANTWORTLICHEN : dran === profil ? `Zuständig: du (${name(dran)})` : `Zuständig: ${name(dran)}${e.vertreten ? `, heute ${name(e.vertreten)}` : ""}`,
     frist: s(e.bis) ? `${spaet ? "überfällig seit" : "bis"} ${s(e.bis)}` : OHNE_FRIST, spaet,
     fertig: fertigVon(e) || OHNE_ABSCHLUSS,
   };

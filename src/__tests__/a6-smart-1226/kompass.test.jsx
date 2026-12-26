@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { wasLiegtBei } from "../../modules/zwillingNeu/kern/liste.js";
-import { fertigVon, kompassAngaben } from "../../modules/zwillingNeu/kern/kompassZeile.js";
+import { fertigVon, kompassAngaben, zusammen } from "../../modules/zwillingNeu/kern/kompassZeile.js";
 import { kurzTitel } from "../../modules/zwillingNeu/kern/zeile.js";
 import { DROLE_LABEL } from "../../lib/profilWort.js";
 import { ENTSCHEIDUNG_REGELN } from "../../lib/entscheidungen.js";
@@ -39,6 +39,11 @@ describe("Zuständig, Frist, Ende", () => {
     const f = (i, tag, schwere) => ({ id: `rechnung_fehlt:21.09-27.09.26|${i}`, regel: "rechnung_fehlt", schwere, text: "x", tag, frist: tag, baustelle: "Musterstadt Gbf" });
     const k = liste("chefin", [f(1, "2026-12-18", "rot"), f(2, "2026-09-23", "orange")]).karten; expect(k).toHaveLength(1);
     expect(kompassAngaben(k[0], "chefin").frist).toBe("überfällig seit 23.09.2026");
+  });
+  it("eine Zeile aus mehreren Tatsachen : die früheste Frist, alle Zuständigen", () => {
+    const e = (bis, dran, vorbei = false) => ({ regel: "ln_fehlt", bis, dran, vorbei });
+    expect(kompassAngaben(zusammen([e("02.01.2027", "lnb"), e("morgen", "lnb"), e(null, "lnb")]), "chefin")).toMatchObject({ frist: "bis morgen", wer: "Zuständig: LN-Management" });
+    expect(kompassAngaben(zusammen([e("heute, 14:00 Uhr", "lnb"), e("20.12.2026", "qm", true), e("23.09.2026", "qm", true)]), "qm")).toMatchObject({ frist: "überfällig seit 23.09.2026", wer: "Zuständig: LN-Management, du (Qualitätsmanagement)" });
   });
   it("ohne Frist wird keine erfunden", () => { expect(kompassAngaben(liste("chefin", [F.bestand]).eintraege[0], "chefin").frist).toBe("Keine Frist bekannt"); });
   it("jede Regel der App und jedes Wort der Liste hat ihr Ende", () => {

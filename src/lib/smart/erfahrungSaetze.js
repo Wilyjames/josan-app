@@ -56,6 +56,8 @@ export function lektionKurz(s, max = 60) {
 /** Les vues où une leçon a sa place : là où l'on PLANIFIE ou l'on prépare.
  *  Ailleurs, elle arriverait hors de son moment — « au moment de la
  *  planification » est la moitié de la promesse du §3. */
+/** Les chantiers d'une leçon, en un mot : deux noms, puis le nombre des autres. */
+export const lehreOrte = (l) => { const o = (Array.isArray(l.orte) ? l.orte : []).map(txt).filter(Boolean); return o.length ? `${o.slice(0, 2).join(", ")}${o.length > 2 ? ` und ${o.length - 2} weitere` : ""}` : txt(l.baustelle); };
 export const ERFAHRUNG_VIEWS = Object.freeze(["plan", "projekte", "ln", "unterkunft", "material"]);
 
 /**
@@ -82,19 +84,18 @@ export function erfahrungSaetze(lektionen, { view = "", baustellen = null } = {}
   const ziele = new Set((Array.isArray(baustellen) ? baustellen : [])
     .map((b) => txt(b).toLowerCase()).filter(Boolean));
 
-  const passt = (l) => {
-    const b = txt(l && l.baustelle).toLowerCase();
-    // Une leçon qu'aucun chantier n'a fait apparaître n'est rattachée à rien :
-    // elle passe. `lektionenFuerLage` en nomme toujours un, mais cette
-    // fonction est publique et doit tenir sur ce qu'on lui donne.
-    if (!b) return true;
-    // Avec des chantiers nommés, seules celles de ces chantiers entrent.
-    return ziele.size ? ziele.has(b) : false;
-  };
+  // Tous les chantiers de la leçon comptent (26.12) : hier le premier seul, et la bande du second se taisait.
+  const orteVon = (l) => (Array.isArray(l.orte) && l.orte.length ? l.orte : [l.baustelle]).map(txt).filter(Boolean);
+  const hierOrte = (l) => orteVon(l).filter((b) => ziele.has(b.toLowerCase()));
+  // Une leçon qu'aucun chantier n'a fait apparaître n'est rattachée à rien : elle passe. Les autres : seulement avec un des leurs à l'écran.
+  const passt = (l) => !orteVon(l).length || hierOrte(l).length > 0;
+  // AU BON ENDROIT (26.12) : LN, Unterkunft et Material ne rappellent que leur propre domaine ; le Wochenplan dit d'abord les siennes. Hier l'ordre du catalogue passait devant : deux leçons LN cachaient celle du plan, au plan même.
+  const v = txt(view), eigen = (l) => txt(l.bereich) === v || (Array.isArray(l.bereiche) && l.bereiche.includes(v)), NUR = ["ln", "unterkunft", "material"].includes(v);
+  const dabei = (stand) => { const a = lektionen.filter((l) => l && l.stand === stand && passt(l) && (!NUR || !txt(l.bereich) || eigen(l))); return [...a.filter(eigen), ...a.filter((l) => !eigen(l))]; };
 
   // Les certaines d'abord, les incertaines ensuite : l'ordre EST l'information.
-  const treffen = lektionen.filter((l) => l && l.stand === "treffen" && passt(l));
-  const unklar = lektionen.filter((l) => l && l.stand === "unklar" && passt(l));
+  const treffen = dabei("treffen"), unklar = dabei("unklar");
+  const ortWort = (l) => lehreOrte({ ...l, orte: hierOrte(l) });
 
   const satz = (l) => ({
     id: txt(l.id),
@@ -110,7 +111,7 @@ export function erfahrungSaetze(lektionen, { view = "", baustellen = null } = {}
     ursache: null,
     // La phrase de l'homme voyage ICI, jamais dans `text` : elle est écrite
     // dans sa langue et aucune clé ne lui répondrait.
-    namen: [txt(l.baustelle), txt(l.kunde), lektionKurz(l.text)].filter(Boolean),
+    namen: [ortWort(l), txt(l.kunde), lektionKurz(l.text)].filter(Boolean),
     wochentag: null,
     anzahl: null,
     aktion: l.ziel && typeof l.ziel === "object"

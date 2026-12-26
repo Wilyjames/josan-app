@@ -3,6 +3,8 @@
 import { createContext, useContext } from "react";
 
 export const LageBestand = createContext(null);
+/** CSS-BUERO (26.12.2026) : « Keine Kette wartet auf dich » plus haut, « Laufende Abläufe 3 » plus bas. Les Abläufe de la liste commune, { liste, oeffnen } ; null hors de la Lage neuve. */
+export const LageAblaeufe = createContext(null);
 /** JUMEAU-2 (25.12.2026) : oben « zuständig sind andere », darunter « Deine Aufgaben » für dieselben Zeilen. Gehört keine Zeile der Person, heißt die Liste, was sie ist. */
 export const LageFremd = createContext(false);
 /** A6 26.12 : diese Seite zeigt « So denkt Wily mit ». Die sieben Dimensionen der alten Lage zählten daneben anders (Kompass 171 und 108) : dann stehen sie nur einmal da, und nur wenn die neue alles zeigt, was sie zeigten (DimensionFuss.jsx). */

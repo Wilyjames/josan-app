@@ -30,7 +30,7 @@ const tut = (satz, drole, ort) => {
 const sache = (regel, mehr = {}) => ({ regel, anzahl: 1, person: "Max Muster", wo: "Hanau", tag: "2026-12-28", dokument: "Personalausweis", was: "TÜV XX-A 12", ...mehr });
 
 /** Lire un rapport, contrôler un document, décider un échange, une facture, l'accident du travail : ces gestes sont sur l'écran ouvert par le lien. */
-const OHNE = ["aufgabe_blockiert", "aufgabe_ueberfaellig"];   // S2 24.12 : les autres ont maintenant un geste ou une question
+const OHNE = [];   // S2 24.12, SMART-1 26.12 : chaque sorte a maintenant un geste ou une question
 describe("les phrases", () => {
   it("chaque règle, chaque profil qui voit le bouton : Wily comprend, et le droit est là", () => {
     let n = 0;
@@ -55,6 +55,17 @@ describe("les phrases", () => {
     const { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, C2_REGELN, N3_REGELN, Q2_REGELN } = await import("../../../../lib/entscheidungen.js");
     const ohne = [...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN, ...C2_REGELN, ...N3_REGELN, ...Q2_REGELN].filter((r) => !auftragFuer(r.besitzer, sache(r.regel, { meins: true }), { jetzt: JETZT })).map((r) => r.regel).sort();
     expect(ohne).toEqual(OHNE);
+  });
+  it("SMART-1 26.12 : plusieurs personnes, ou personne de nommé : le porteur a quand même un geste", async () => {
+    const { ENTSCHEIDUNG_REGELN } = await import("../../../../lib/entscheidungen.js");
+    const ohne = (mehr) => ENTSCHEIDUNG_REGELN.filter((r) => r.besitzer !== "mitarbeiter" && !auftragFuer(r.besitzer, sache(r.regel, { meins: true, person: null, dokument: null, was: "Sache", ...mehr }), { jetzt: JETZT })).map((r) => r.regel);
+    expect(ohne({ anzahl: 3 })).toEqual([]); expect(ohne({ wo: null, tag: null })).toEqual([]);
+  });
+  it("le nombre et le lieu sont ceux de la ligne ; « zuerst: … » ne nomme que le premier lieu, un objet n'est pas un lieu", () => {
+    const f = (mehr) => auftragFuer("unterkunft", sache("unterkunft_fehlt", { meins: true, person: null, anzahl: 3, ...mehr }), { jetzt: JETZT }).satz;
+    expect(f({ woArt: "baustelle" })).toBe("Frag die Einsatzleitung: Für 3 Schichten in Hanau am 28.12.2026 ist keine Unterkunft gebucht. Wer braucht ein Bett?");
+    expect(f({ wo: "zuerst: Hanau, bis Mo", woArt: "objekt" })).toBe("Frag die Einsatzleitung: Für 3 Schichten, zuerst in Hanau, ist keine Unterkunft gebucht. Wer braucht ein Bett?");
+    expect(f({ wo: "Haus Probe", woArt: "objekt", tag: null })).toBe("Frag die Einsatzleitung: Für 3 Schichten ist keine Unterkunft gebucht. Wer braucht ein Bett?");
   });
 });
 describe("les silences", () => {

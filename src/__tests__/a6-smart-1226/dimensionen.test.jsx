@@ -51,6 +51,6 @@ describe("auf dem Schirm", () => {
   it("zeigt gleiche Zeilen einmal ; die Zahl im Titel bleibt die der Sachen", () => {
     const f = (i) => ({ id: `pflicht_vor_einsatz:n${i}`, regel: "pflicht_vor_einsatz", schwere: "orange", text: "Nachweis fehlt", baustelle: "Beispielhausen Bf", tag: "2026-12-26", stand: "fehlt" });
     const d = dim(liste("chefin", [1, 2, 3].map(f)), "vorschau");
-    expect(d.zahl).toBe(3); expect(d.reihen).toHaveLength(1); expect(d.reihen[0].ids).toHaveLength(3);
+    expect(d.zahl).toBe(3); expect(d.sachen).toHaveLength(1); expect(d.sachen[0].eintraege).toHaveLength(3);
   });
 });
