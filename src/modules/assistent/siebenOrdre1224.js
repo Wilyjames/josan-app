@@ -62,6 +62,7 @@ const LESER = {
     return null;
   },
   material({ t, klar, p, ort, welt }) {
+    if (/\bcheck ?-?in\b/.test(t)) return null;
     const inv = liste((wissen(welt, "r_material") || {}).inventar).filter((a) => a && !a.deletedAt).map((a) => txt(a.name)), a = einer(t, inv), n = a ? menge(t, a) : "", z = zeitWorte(klar);
     if (/\bruckgaben?\b|\bzuruck\w*/.test(t) && p && /\b(?:erinnere?|erinnern|mahne?n?|sag|schreib)\b/.test(t)) return `Erinnere ${p} an die Rückgabe`;
     if (/\b(?:zuruckgebracht|zuruckgegeben|abgegeben|zuruckgeliefert|wieder abgegeben|ruckgabe\b.*\b(?:ver)?buchen)\b|\bzuruck$/.test(t) && !/\bnicht\b/.test(t) && (p || a)) return /^hol|^nimm/.test(t) ? null : fuge("Hol", n, a || "das Material", p ? `von ${p}` : ort ? `von ${ort}` : "", "zurück");
@@ -70,6 +71,7 @@ const LESER = {
       const wort = a || txt(klar.replace(/[.!\s]*$/u, "").replace(/,?\s+(?:das\s+)?bitte\s+(?:melden|eintragen|vermerken|notieren|buchen|aufnehmen)$/iu, "").replace(/\s+(?:ist|sind|wurden?|worden|gerade|jetzt|leider|haben wir|hab ich|habe ich|kaputt|defekt|beschädigt|zerbrochen|gegangen|geklaut|gestohlen|verschwunden|verloren|weg|futsch|hin)(?=\s|$)/giu, "").replace(/^(?:das|die|der|ein|eine|einen|unser|unsere)\s+/iu, "")); if (!wort || wort.split(" ").length > 4) return null;
       const vor = (/(?:^|\s)(ein|eine|der|die|das|unser|unsere)\s/iu.exec(klar) || [])[1]; return `${vor ? `${gross(vor.toLowerCase())} ` : ""}${gross(wort)} ist ${/geklaut|gestohlen|verschwunden|verloren|weg$/.test(schaden) ? "weg" : "kaputt"}`;
     }
+    if (/\b(?:losch\w*|stornier\w*|storno|stopp\w*|streich\w*|abbestell\w*|gestoppt)\b/.test(t)) return null;   // SMART-1 26.12 : « lösch die Aufgabe … nachbestellen » bestellte sonst
     if (/\b(?:bestell\w*|nachbestell\w*|kauf\w*|order\w*|nachkaufen)\b/.test(t) || (/\bbrauche?n?\b/.test(t) && /\b(?:wir|ich)\b/.test(t) && /\b(?:neue\w*|mehr|nachschub)\b/.test(t))) return a ? fuge("Bestell", n, a, "nach") : null;
     if (a && (p || ort) && !/\b(?:hat|hatte|bestand|nicht|bedarf)\b|\bvon .* nach |\b(?:umlager\w*|geklaut|gestohlen|verbraucht|geliefert|lieferung|repariert)\b/.test(t) && (n || /\b(?:gib|gebt|schick\w*|bring\w*|liefer\w*|bekommt|kriegt|braucht|pack\w*|rausgeben|ausgeben|geben)\b/.test(t))) return p ? fuge("Gib", p, n, a, ort ? `für ${ort}` : "", z) : fuge("Gib", n, a, "aus für", ort, z);
     return null;
