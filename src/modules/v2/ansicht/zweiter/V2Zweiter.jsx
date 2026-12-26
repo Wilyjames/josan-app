@@ -8,7 +8,7 @@
 //  exactement ce qu'il rendait. Droit : role_permissions `ansicht.entscheidungen` (hatRecht, union des profils du compte).
 //  Textes allemands ; aucun montant, aucun motif d'absence, aucun nom de Mitarbeiter (comptes du Büro seulement).
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../../../lib/useTabellenRunde.js";
 import { tt } from "../../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung } from "../../../zwillingRegler/premium/Teile.jsx";
 import { meineDossiers, zweiterSetzen } from "../../dossier/zweiter.js";
@@ -32,11 +32,11 @@ export function V2Zweiter({ rpc, karte = undefined, akteur = undefined }) {
   };
   const setzen = (r) => { setListe(r.liste); setKonten(r.konten); };
   const lesen = () => laden().then(setzen);
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^zwilling_entscheidung/); useEffect(() => {
     let aktiv = true;
     laden().then((r) => { if (aktiv) setzen(r); });
     return () => { aktiv = false; };
-  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [tabRunde]);   // eslint-disable-line react-hooks/exhaustive-deps
   const benennen = async (d) => {
     setLaeuft(true);
     try {

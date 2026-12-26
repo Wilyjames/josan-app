@@ -4,7 +4,7 @@
 //  (lié à SON fil), une lecture au montage puis toutes les 30 s, et après
 //  chaque geste (état optimiste, puis la vérité du serveur).
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react"; import { useTabellenRuf } from "../../lib/useTabellenRunde.js";
 import { reaktionenJeNachricht, meineReaktion, naechsteReaktion, reaktionAnwenden, REAKTION_LANG_MS, REAKTION_TAKT_MS } from "./reaktionen.js"; import { reaktionWarten, reaktionenMitWarten, mitWartender } from "./reaktionWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js";   // MA-TELEFON 23.12
 
 const LEER = Object.freeze([]);
@@ -43,7 +43,7 @@ export function useReaktionen(konvId, { aus = false, stand = 0, ichName = "", on
     const t0 = setTimeout(holen, 0);
     const t = setInterval(holen, REAKTION_TAKT_MS);
     return () => { clearTimeout(t0); clearInterval(t); };
-  }, [konvId, aus, stand, holen]);
+  }, [konvId, aus, stand, holen]); useTabellenRuf(/^team_reaktionen$/, holen, !!konvId && !aus);
   const wartend = useWartende(reaktionWarten, holen);   // une réaction est partie : la vérité du serveur
   const von = useCallback((id) => mitWartender((karte && karte.get(id)) || LEER, nurLesen ? null : wartend.find((e) => e.konvId === konvId && e.nachricht === id), ichName), [karte, wartend, konvId, nurLesen, ichName]);
   const waehlen = useCallback(async (id, emoji) => {

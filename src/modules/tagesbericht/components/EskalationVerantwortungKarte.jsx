@@ -9,7 +9,7 @@
 //   · « Eskalationskette » : la partie du lot G2 (EskalationKetteTeil.jsx, inchangée), juge du serveur par étape.
 //  Lecture (verlauf + liste) à l'OUVERTURE seulement — jamais au rendu du Cockpit ; « nicht gelesen » quand elle manque.
 // ============================================================
-import { useEffect, useId, useRef, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
+import { useEffect, useId, useRef, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -58,7 +58,7 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
     let v;
     try { [v] = await Promise.all([verlaufRepo.verlauf(28), lesen()]); } catch { v = null; }
     setVerlauf(v && !istFehler(v) && typeof v === "object" ? v : null);
-  };
+  }; useTabellenRuf(/^netz_eskalation_/, laden, offen && verlauf !== undefined);
   useEffect(() => {
     if (!offen || verlauf !== undefined) return undefined;
     let ab = false;
