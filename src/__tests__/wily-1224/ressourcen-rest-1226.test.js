@@ -1,5 +1,5 @@
 // Z1 (26.12.2026) : die restlichen Sätze von Fuhrpark, Kraftstoff und Material — jede Zeile sagt, was der Mensch sieht : die richtige Karte, eine Rückfrage, oder zwei Karten.
-import { it, describe, expect, beforeAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import * as L from "./_lies1225.js"; import { sachenTreu } from "../../modules/assistent/voll1224/sachenTreu1226.js";
+import { it, describe, expect, beforeAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import * as L from "./_lies1225.js"; import { fordertAn } from "../../modules/assistent/voll1224/sachenFrage1226.js"; import { sachenTreu } from "../../modules/assistent/voll1224/sachenTreu1226.js";
 beforeAll(async () => { const K = { ...L.KARTE, "josan:wissen_voll_1213": "an", "josan:wily_trainiert_1225": "an" }; schalterLeserSetzen(() => K); _readFromFuerBank(K); await L.laden(); L.firmaSetzen(); }, 60000);
 const F = "fuhrpark", K = "kraftstoff", E = "einsatzleiter";
 describe("die Karte trägt, was gesagt wurde", () => { it.each([
@@ -43,3 +43,9 @@ describe("sachenTreu : nie ein Wert weniger, nie eine andere Karte", () => { con
   it("ein leererer nicht", () => expect(t("Trag ein Bußgeld ein: Kombi 4, 45 Euro", "Trag ein Bußgeld ein: Kombi 4")).toContain("45 Euro"));
   it("ein anderer Betrag nicht", () => expect(t("Trag ein Bußgeld ein: Kombi 4, 45 Euro", "Trag ein Bußgeld ein: Kombi 4, 46 Euro, am 18.12.2026")).not.toContain("46"));
   it("eine andere Karte nicht", () => expect(t("A Kombi 4", "B Kombi 4, 45 Euro", (s) => (s[0] === "A" ? "fz_bussgeld" : "fz_schaden"))).toBe("A Kombi 4")); });
+describe("etwas anfordern, das nicht in der Materialliste steht : Bedarf, keine Erinnerung an niemanden", () => { const f = (q, drole = E) => fordertAn(q, { welt: L.weltJetzt(), kontext: { drole } });
+  it.each([[E, "Fordere sechs Klappspaten an"], ["material", "Fordere sechs Klappspaten an"], ["chefin", "Bitte fordere 6 neue Klappspaten an"]])("%s · %s", (d, q) => { const r = L.lies(q, d); expect(r.ziel).toBe("unterwegs"); expect(r.text).toContain("Für welche Baustelle?"); expect(r.knoepfe).toContain("Trag Bedarf ein: 6 Klappspaten für Probeheim Strecke"); });
+  it("mit Baustelle : gleich der Bedarf", () => expect(f("Fordere sechs Klappspaten für Probeheim an").satz).toBe("Trag Bedarf ein: 6 Klappspaten für Probeheim Strecke"));
+  it("eine unbekannte Baustelle wird nicht geraten", () => expect(f("Fordere sechs Klappspaten für Nirgendwo an")).toBeNull());
+  it.each(["Fordere zwei Belege an", "Fordere eine Unterschrift an", "Fordere drei Helfer an", "Fordere eine Vertretung an", "Fordere 50 Euro an", "Fordere das Protokoll von Elif an"])("nicht : %s", (q) => expect(f(q)).toBeNull());
+  it("wer kein Material führt, bekommt das nicht", () => expect(f("Fordere sechs Klappspaten an", "lohn")).toBeNull()); });
