@@ -62,3 +62,17 @@ Dans l'app du Mitarbeiter à 390, son joué dans le vrai chemin du micro, répon
 Temps entre la fin de la phrase et la réponse (milieu, par voix) : 1,8 à 2,6 s après, 1,9 à 3,6 s avant.
 
 Ces 24 phrases et ces voix ont servi au réglage : ce n'est pas une mesure sur des phrases neuves. Les phrases hors sujet (« Der Hund bellt vor der Tür ») se comportent comme avant : elles peuvent encore ouvrir une carte à confirmer. Pas prouvé : vraie voix, vrai Cloudflare, vrai téléphone.
+
+## Bruit de chantier et voix rapide (26.12., après-lot c1cbbc8670a)
+Bruit fabriqué et continu (moteur, marteau, bip de recul), avant et après la phrase. Mêmes 24 phrases courantes, app du Mitarbeiter à 390, réponse du serveur rejouée avec 1,2 s d'attente.
+
+| cas | essais | juste / bon bouton / à côté ou faux / pas compris, train 63 | ce lot |
+|---|---|---|---|
+| téléphone prêt, bruit 5 dB sous la voix (turc, polonais, français) | 72 | 48 / 18 / 3 / 3 | 50 / 17 / 2 / 3 |
+| téléphone prêt, bruit aussi fort que la voix (allemand, turc) | 48 | 26 / 18 / 1 / 3 | 25 / 18 / 2 / 3 |
+| téléphone neuf, bruit 5 dB sous la voix (allemand, polonais) | 48 | 34 / 7 / 7 / 0 | 32 / 13 / 3 / 0 |
+
+Téléphone neuf, temps entre la fin de la phrase et la réponse, milieu : 8,9 s → 4,6 s. Le bruit du banc s'arrête 5 s après la phrase ; sur un vrai chantier, l'ancien aurait attendu plus longtemps, jusqu'à 30 s.
+Voix rapide, mesurée avec ab05a125fdb : 120 essais, 116 justes, 3 boutons, 1 faux.
+Bruit seul, personne ne parle : « Ich habe nichts gehört », aucune carte (8 sons).
+Reste : bruit aussi fort que la voix avec accent, surtout des boutons ; accent français dans le bruit, 3 sur 24 pas compris.
