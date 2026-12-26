@@ -59,7 +59,7 @@ function ziffern(w, l) {
   return aus;
 }
 
-const SCHUTZ = /^(?:nicht|nichts|kein|keine|keiner|mein|meine|dein|sein|eine|einer|ohne|licht|leicht|gestern|leute|heute|worte)$/u;
+const SCHUTZ = /^(?:nicht|nichts|kein|keine|keiner|mein|meine|dein|sein|eine|einer|ohne|licht|leicht|gestern|leute|heute|worte|kleine?[nrms]?)$/u;
 function nah(a, b) {   // ② Damerau, höchstens zwei
   const max = Math.min(a.length, b.length) >= 9 ? 2 : 1; if (Math.abs(a.length - b.length) > max) return false; let v2 = null, v = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i += 1) { const n = [i]; let kl = i; for (let j = 1; j <= b.length; j += 1) { n[j] = Math.min(v[j] + 1, n[j - 1] + 1, v[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (v2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) n[j] = Math.min(n[j], v2[j - 2] + 1); kl = Math.min(kl, n[j]); } if (kl > max) return false; v2 = v; v = n; }
