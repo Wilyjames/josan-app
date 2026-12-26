@@ -35,7 +35,7 @@ function Plan({ p, anders, namen, gewaehlt, onWahl }) {
       {anders ? <p className="zp-anders" data-unterschied="">{tt(anders)}</p> : null}
       <dl className="zp-zeilen">
         <div><dt>{tt("Personen")}</dt><dd>{p.personen} {tt("eigene")}{p.externPosten ? ` · ${p.externPosten} ${tt("Posten extern")}` : ""}</dd></div>
-        <div><dt>{tt("Nachweise")}</dt><dd data-zustand={p.nachweisOffen ? "zu_bestaetigen" : "bereit"}>{nachweisText(p, tt)}{p.nachweisAbgelaufen ? <small data-abgelaufen="">{tt(p.nachweisAbgelaufen.text)}</small> : null}</dd></div>
+        <div><dt>{tt("Nachweise")}</dt><dd data-zustand={p.nachweisOffen ? "zu_bestaetigen" : "bereit"}>{nachweisText(p, tt)}{p.nachweisAbgelaufen ? <small data-abgelaufen="">{tt(p.nachweisAbgelaufen.text)}</small> : null}{p.nachweisUngelesen ? <small data-abgelaufen="">{tt(p.nachweisUngelesen.text)}</small> : null}</dd></div>
         {p.mittel.every((m) => !m.gelesen) ? <div data-mittel="alle"><dt>{p.mittel.map((m) => tt(m.name)).join(", ")}</dt><dd>{tt("nicht gelesen")}</dd></div>
           : p.mittel.map((m) => <div key={m.art} data-mittel={m.art}><dt>{tt(m.name)}</dt><dd data-zustand={m.zustand || undefined}>{tt(m.text.slice(m.name.length + 2))}</dd></div>)}
         <div data-anfahrt=""><dt>{tt("Anfahrt")}</dt><dd>{((l) => <>{tt(l[0])}{l.slice(1).map((x) => <small key={x}>{tt(x)}</small>)}</>)((p.anfahrt ? p.anfahrt.text : "nicht gelesen").split(" · "))}{!p.betraegeVerborgen && p.anfahrt && p.anfahrt.sprit ? <small data-sprit="">{tt(p.anfahrt.sprit.text)}</small> : null}</dd></div>

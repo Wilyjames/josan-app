@@ -6,7 +6,7 @@ import { lnKey } from "../../../../modules/ln/logic.js";
 import { DISPO_ALLOW } from "../../../roles.js";
 import { LOESUNGEN, GELD_TUER, dingTeile } from "../u-geld.js";
 import { dingLesen } from "../u-nachweise.js"; import { knoepfeFuer } from "../register.js";
-import { geldTueren } from "../u-geld-tueren.js";
+import { geldTueren, offeneWochen } from "../u-geld-tueren.js"; import { rechnungFehltAlleWochen } from "../../../../modules/ln/rechnungKreis1213.js";
 
 afterEach(() => F._readFromFuerBank({}));
 const W1 = "30.11-06.12.26", W2 = "07.12-13.12.26", HEUTE = "2026-12-24";
@@ -115,5 +115,13 @@ describe("Der Zwilling löst · Geld", () => {
   it("ohne Recht oder ohne Lesung wird nichts geschrieben", async () => {
     const H = haus({ rechnungen: async () => null, kosten: async () => null }), T = geldTueren(H); for (const [t, a] of [["geldRechnungPassend", {}], ["geldKostenEntscheiden", { status: "bestaetigt" }], ["geldRechnungBezahlt", { datum: "2026-12-23" }]]) expect((await T[t]({ dinge: ["kosten:k1"], ...a }, { drole: "mitarbeiter" })).getan, t).toEqual([]);
     expect((await T.geldRechnungPassend({ dinge: ["ergebnis:b-1"] }, LN)).text).toContain("nichts geändert"); expect(H.tat).toEqual([]);
+  });
+});
+
+describe("offeneWochen rechnet Woche für Woche (26.12.2026)", () => {
+  it("dieselben Wochen wie in einem Zug, und nach jeder Woche bekommt der Bildschirm Luft", async () => {
+    const R = { ...(await haus().rechnungen()), rechnreg: { rows: [] } }; let n = 0;
+    const je = await offeneWochen(R, HEUTE, async () => { n += 1; await new Promise((r) => { setTimeout(r, 0); }); }), alle = rechnungFehltAlleWochen(R.weeks, { lnState: R.lnState, dokumente: R.dokumente, rechnreg: R.rechnreg, heute: HEUTE });
+    expect(alle.length).toBe(2); expect([...je.values()].flat().map((e) => e.key).sort()).toEqual(alle.map((x) => x.key).sort()); expect(n).toBeGreaterThanOrEqual(R.weeks.length * 2);
   });
 });
