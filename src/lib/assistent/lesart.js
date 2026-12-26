@@ -49,7 +49,7 @@ export const BLOCK_TITEL = Object.freeze({
   beispiele: "Beispiele",   // JOSAN VOLL (Z1, 13.12.2026) : « Was kannst du? »
   was_jetzt: "Was jetzt?", loesung: "" /* la question « Soll ich …? » : sans titre, juste au-dessus de son bouton */, zwilling_faelle: "Das kommt zuerst", zwilling_fall: "Der Fall", zwilling_wege: "Mögliche Wege", zwilling_ersatz: "Wer in Frage kommt, wie im Planungsassistenten", zwilling_schichten_schon: "Schon offen, trifft es auch", zwilling_team: "Im Digitalen Zwilling", zwilling_schichten: "Diese Schichten werden offen", zwilling_offen: "Der offene Fall im Digitalen Zwilling", zwilling_entschieden: "Entschieden", zwilling_liegt: "Was jetzt bei dir liegt", zwilling_sieht: "Was im Betrieb offen ist", zwilling_thema: "In deiner Lage", zwilling_warum: "Warum das hier steht", zwilling_drei_plaene: "" /* la phrase de tête dit déjà « Drei Pläne für … » */,   // EIN KOPF (S7-EINS, josan:zwilling_eins_1223)
   bester_plan_funktion: "Funktion fehlt", bester_plan_klaeren: "Noch zu klären",   // part P (24.12.) : le meilleur plan de la semaine, dit par Josan (einsatzsteuerung/besterPlan/josan.js)
-  fakten: "Fakten", leicht: "",   // MA-1 24.12 (leicht1224.js) : ohne Überschrift
+  schreiben: "", fakten: "Fakten", leicht: "",   // MA-1 24.12 (leicht1224.js) : ohne Überschrift
 });
 
 /** Combien de cartes ou de noms un bloc montre avant de se déplier. */

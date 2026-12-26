@@ -36,7 +36,7 @@ function Geste({ x, wort = "", G }) {
     ? <a className={klasse} data-anker={anker} aria-label={name} href={x.href} {...(/^https:/.test(x.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{text}</a>
     : <button type="button" className={klasse} data-anker={anker} aria-label={name} disabled={G.laeuft || !!x.refus} title={x.refus ? tt(x.refus.text) : (x.titelDossier || "")} onClick={() => G.tun(x)}>{text}</button>;
 }
-const Satz = ({ t }) => { if (t.length < 16) return <span className="jr-fest">{mitTelefon(t)}</span>; const l = aufgezaehlt(t); return l ? l.map((x, i) => <span key={i}><span className="jr-fest">{x}{i < l.length - 1 ? "," : ""}</span> </span>) : mitTelefon(t); };
+const Satz = ({ t }) => { if (t.includes("\n\n")) return <span className="jr-blatt" style={{ whiteSpace: "pre-line" }}>{t}</span>; if (t.length < 16) return <span className="jr-fest">{mitTelefon(t)}</span>; const l = aufgezaehlt(t); return l ? l.map((x, i) => <span key={i}><span className="jr-fest">{x}{i < l.length - 1 ? "," : ""}</span> </span>) : mitTelefon(t); };
 
 /** Ein Ding. Ein langer Fall (mehrere Zeilen) zeigt zuerst, was zählt ; der Rest auf Wunsch. */
 function Zeile({ z, n, geld, onTun, gesten, G }) {

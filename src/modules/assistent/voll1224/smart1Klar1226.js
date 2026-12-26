@@ -1,6 +1,6 @@
 // DER SATZ SAGT ES SELBST, NUR OHNE DAS WORT DAFÜR (SMART-1, 26.12.2026, Reihe 2 nach Ursachen) — « A-9002 in den Tagesbericht », « angenommen, die Frist wäre ein Tag »,
 // « Cleo ist zuständig dafür, dass … », « das Angebot ist raus, der Hinweis ist überflüssig ». Jede Regel verlangt zwei Zeichen im Satz, nie nur eines. Rend wie smart1Sinn : { satz } · { frage, wahl } · null.
-import { txt, alsMuster } from "../handelnBueroHilfe.js"; import { chatSatz } from "./chatSaetze1226.js"; import { ganzGemeint } from "./smart1Ganz1226.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js";
+import { arten } from "./smart1Arten1226.js"; import { txt, alsMuster } from "../handelnBueroHilfe.js"; import { chatSatz } from "./chatSaetze1226.js"; import { ganzGemeint } from "./smart1Ganz1226.js"; import { weise } from "./smart1Weise1226.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js";
 const gross = (s) => txt(s).replace(/^\p{Ll}/u, (c) => c.toUpperCase()), putz = (s) => txt(s).replace(/^[\s,:;.–-]+|[\s,:;.!–-]+$/gu, ""), ohneArtikel = (s) => putz(s).replace(/^(?:die|der|das|den|dem|vom|zur|zum|am|mit|wegen|noch|nen|unsere[nr]?|meine[nr]?)\s+/iu, "").replace(/^(?:die|der|das|den|dem)\s+/iu, "");
 const EINZEL = "null:0 ein:1 eins:1 zwei:2 zwo:2 drei:3 vier:4 fünf:5 sechs:6 sieben:7 acht:8 neun:9".split(" ").map((x) => x.split(":")), WERT = Object.fromEntries(EINZEL), Z = EINZEL.map((x) => x[0]).join("|"), ZIG = { zwanzig: 2, dreißig: 3, vierzig: 4, fünfzig: 5, sechzig: 6, siebzig: 7, achtzig: 8, neunzig: 9 };
 /** « A-9001 », « a neun tausend drei », « a neunzig null eins » → « A-9003 ». */
@@ -26,7 +26,7 @@ export function klarGesagt(x, h) {
   const s = x.s, n = x.n, d = h.tag(x), p = h.person(x), o = h.ort(x), T = h.nach(x), hat = x.hat, bis = d ? `, bis ${d.de}` : "", M = (re) => re.exec(s);
   // — Feierabend des Teams, ohne das Wort —
   if (/^(?:einsatzleiter|teamleiter)$/u.test(x.z.drole || "") && !x.frage && teamFeierabend(s)) return { satz: "Feierabend", von: "feierabend" };
-  { const g = ganzGemeint(x, h); if (g) return { ...g, ganz: true }; }
+  { const g = ganzGemeint(x, h) || arten(x, h) || weise(x, h); if (g) return { ...g, ganz: true }; }
   { const c = chatSatz(x, h); if (c) return c; }
   // — Noch nicht entschieden : nie die Karte für eine der beiden Seiten —
   if (!x.frage && (/\sentscheidungsfall(?=\s)/u.test(n) && hat("leg|anlegen|an|mach") || (/\soder\s/u.test(n) && /\sja\soder\snein(?=\s)/u.test(n) && hat("liste|entscheiden|entscheidung")))) { const was = gross(ohneArtikel(s.split(/,/u)[0])); return h.frageNach("Auf die Entscheidungsliste kommt ein Fall von selbst, sobald die App ihn sieht. Ich kann ihn dir so festhalten:", [["Auf meine Liste", `Leg mir eine Aufgabe an: Entscheiden: ${was}`], ["Entscheidungen zeigen", "Welche Entscheidungen sind offen?"]]); }
