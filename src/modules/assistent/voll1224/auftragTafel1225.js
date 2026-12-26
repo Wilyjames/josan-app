@@ -160,7 +160,10 @@ const KANN_ICH = /^(?:kann|könnte|darf)\s+(?:ich|einer|jemand|das|mich)\b|^(?:h
 /** Der Auftrag dieses Satzes, so gesagt, wie seine Karte ihn liest : { id, satz, w } ; `null` : keine Zeile passt ganz. */
 /** « … ist ja oder nein », « arbeit oder frei », « … oder wie », « auch wenn ich … » : gefragt, nicht aufgetragen (S1 25.12, Mitarbeiter). */
 const NUR_GEFRAGT = /(?:^|\s)(?:ja oder nein|oder frei|oder nicht|oder wie|oder was)\s*[?.!]*$|(?:^|\s)(?:wird|werden|zählt|zählen)\s.*\sauch wenn\s/iu;
+/** A4 26.12 : « der Mietvertrag, bis wann können wir da noch kündigen », « wer hat den letzten Mangel aufgeschrieben » : das fragt, auch ohne Fragezeichen und mitten im Satz. */
+const FRAGT_NACH = /(?:bis\s+wann|ab\s+wann|wie\s+lange)\s+(?:könn|kann|müss|muss|darf|dürf)\p{L}*\s+(?:wir|ich|man|der|die|das|da)(?!\p{L})|(?:^|\s)wer\s+hat\s(?:.*\s)?(?:letzte[nrs]?|zuletzt)\s.*(?:aufgeschrieben|gemeldet|eingetragen|erfasst|gemacht)\s*[?.!]*$/iu;
 export function tafelSatz(roh, o = {}) {
+  if (FRAGT_NACH.test(String(roh || ""))) return null;
   const alt = tafelZeile(roh, o), drole = o.kontext && o.kontext.drole; if (o.vorher || !(hausProfil(drole) || (!alt && ["chefin", "master"].includes(drole)))) return alt;
   const f = hausFrei(roh, { welt: o.welt, jetzt: o.jetzt || new Date(), drole }); return !f || (alt && alt.id.split("|").some((id) => gleicheKarte(id, f.id))) ? alt : { id: f.id, satz: f.satz, w: werteImSatz(f.satz, { welt: o.welt, jetzt: o.jetzt || new Date() }) };   // A4 26.12 : frei gesagt, als Frage, mit « mo » oder nur dem Nachnamen (hausFrei1226.js) ; hat die Tafel dieselbe Karte, gilt ihr Satz
 }

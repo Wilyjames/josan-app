@@ -11,7 +11,7 @@ import { nachtMin } from "../../../../../modules/statistik/stundenZeit1224.js";
 import { funktionsCode, funktionsLabel } from "../../../../funktionen.js";
 import { DROLE_LABEL } from "../../../../roles.js";
 import { weekEinsaetze } from "../../../../woche.js";
-import { teile } from "../erkennen.js"; import { flachWorte } from "../../../themaWahl1224.js";
+import { teile } from "../erkennen.js"; import { KUNDEN_STANDARD } from "../../../../stammdaten.js"; import { flachWorte } from "../../../themaWahl1224.js";
 import { isoDay, dayDate } from "../../../../dates.js";
 import { satz, zahlWort, zeitraum, schichtenIn, plusTage, istOrt, datum, tagVon, txt, liste, einmal, zahl, rueckfrage, spanne, euro } from "../werkzeug.js";
 
@@ -216,7 +216,7 @@ export const PROJEKTE = {
         if (!je.has(klein(k))) je.set(klein(k), { name: k, a: new Set(), n: 0 }); const g = je.get(klein(k)); g.n += 1; g.a.add(klein(e.anr) || `ort:${klein(e.baustelle)}`);
       }
       // Der Kunde beim Namen : aus der Frage, sonst der ganze Name im Satz (der längste zuerst).
-      const s = ` ${teile(x.f.text).join(" ")} `, name = txt(x.f.kunde) || ([...je.values()].map((g) => g.name).filter((n) => s.includes(` ${teile(n).join(" ")} `)).sort((a, b) => b.length - a.length)[0] || "");
+      const s = ` ${teile(x.f.text).join(" ")} `, name = txt(x.f.kunde) || ([...je.values()].map((g) => g.name).filter((n) => s.includes(` ${teile(n).join(" ")} `)).sort((a, b) => b.length - a.length)[0] || [...liste(x.sd && x.sd.kunden), ...KUNDEN_STANDARD].map((k) => txt((k && k.name) || k)).filter((n) => n.length > 2 && s.includes(` ${teile(n).join(" ")} `)).sort((a, b) => b.length - a.length)[0] || "");   // A4 26.12 : ein Kunde ohne Schicht im Plan wird beim Namen genannt, statt aller anderen
       const l = [...je.values()].filter((g) => !name || klein(g.name) === klein(name)).sort((a, b) => (x.f.wenig ? a.a.size - b.a.size || a.n - b.n : b.a.size - a.a.size || b.n - a.n) || a.name.localeCompare(b.name)), auf = (g) => zahlWort(g.a.size, "Auftrag", "Aufträge");
       const grenze = `Gezählt sind die A-Nummern mit Schichten im Wochenplan.${ohne ? ` ${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Kunden und zählen nicht mit.` : ""}`;
       if (!l.length) return satz(`${z.wort}: ${name ? `Für ${name} ist keine Schicht` : "Es ist keine Schicht mit Kunde"} geplant.`, [], { ziel: MONAT, grenze });
