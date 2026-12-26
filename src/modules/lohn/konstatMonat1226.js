@@ -10,7 +10,7 @@
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { konstatOffen } from "../../lib/lohn.js";
-import { isoDay } from "../../lib/dates.js";
+import { berlinTagPlus, isoDay } from "../../lib/dates.js";
 import { zaehltMit, normLohnKonfig } from "./logic.js";
 import { karteOder } from "../zeitbefund/leser.js";
 import { dsKey } from "../durchfuehrung/logic.js";
@@ -19,10 +19,10 @@ import { planRefVon } from "../durchfuehrung/planTor.js";
 export const KONSTAT_MONAT_SCHALTER = "lohn:konstat_monat_1226";
 export const konstatMonatAn = () => { try { return schalterAn(KONSTAT_MONAT_SCHALTER) === true; } catch { return false; } };
 
-/** Die Schichten hinter der Zahl `konstatOffenImMonat` : dieselbe Tür, dieselbe Menge. */
-export function konstatOffenListe({ einsaetze = [], konfig = null, ist = {}, befund = null, monat, statusMap = null } = {}) {
+/** Die Schichten hinter der Zahl `konstatOffenImMonat` : dieselbe Tür, dieselbe Menge. Ohne `monat` : alle Monate. */
+export function konstatOffenListe({ einsaetze = [], konfig = null, ist = {}, befund = null, monat = null, statusMap = null } = {}) {
   const K = normLohnKonfig(konfig), karte = karteOder(befund, { ist });
-  return (einsaetze || []).filter((e) => e && e.date && isoDay(e.date).slice(0, 7) === monat && zaehltMit(e, K, statusMap) && konstatOffen(e, karte.istFuer(e), e.date));
+  return (einsaetze || []).filter((e) => e && e.date && (!monat || isoDay(e.date).slice(0, 7) === monat) && zaehltMit(e, K, statusMap) && konstatOffen(e, karte.istFuer(e), e.date));
 }
 
 /** Nach Wochen, älteste zuerst. `abwesend` : (e) => Antrag | null ; diese Schichten stehen getrennt und gehen nie im Griff mit. */
@@ -59,3 +59,13 @@ export async function konstatFeststellen({ wochen, maIdVon = () => null, akteur,
 
 /** Rückgängig : jede Feststellung dieses Griffs wieder offen. Was seither jemand anders geändert hat, bleibt. */
 export async function konstatZuruecknehmen({ posten, akteur, grund, repo }) { const r = await repo.alleZuruecknehmen({ posten, akteur, grund }); return { n: r.anzahl, nicht: r.nicht }; }
+
+/** Welche Monate haben noch bestätigte Schichten ohne Feststellung ? Älteste zuerst, ohne die abgeschlossenen : [{ monat, n }]. */
+export function konstatMonate(liste, abschluesse = {}) {
+  const n = new Map(); for (const e of liste) { const m = isoDay(e.date).slice(0, 7); if (((abschluesse || {})[m] || {}).status !== "geschlossen") n.set(m, (n.get(m) || 0) + 1); }
+  return [...n].map(([monat, k]) => ({ monat, n: k })).sort((a, b) => a.monat.localeCompare(b.monat));
+}
+/** Womit der Lohn-Monat aufgeht : der älteste vergangene Monat, in dem noch etwas festzustellen ist. null : wie bisher. */
+export const startMonat = (monate, jetzt) => (monate.find((m) => m.monat < jetzt) || {}).monat || null;
+/** Die Tür liest eine Woche auf einmal : der Monat in Wochenstücken [{ ab, bis }]. */
+export function wochenStuecke(ab, bis) { const aus = []; for (let a = ab; a <= bis;) { const so = berlinTagPlus(a, (7 - new Date(`${a}T12:00:00Z`).getUTCDay()) % 7), b = so > bis ? bis : so; aus.push({ ab: a, bis: b }); a = berlinTagPlus(b, 1); } return aus; }

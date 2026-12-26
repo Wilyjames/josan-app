@@ -4,6 +4,8 @@
 
 - **AUS** : wie bisher eine Zahl (« … Schichten ohne Durchführungs-Konstat »), ohne Knopf.
 - **AN** : der Prüfassistent nennt Schichten und Stunden, nach Wochen und mit Namen. « Alle … als durchgeführt feststellen » oder je Woche, immer erst nach einem Ja, das die Personen nennt ; danach « Rückgängig ».
+- Der Lohn-Monat geht mit dem ältesten vergangenen, nicht abgeschlossenen Monat auf, in dem noch etwas festzustellen ist ; die anderen offenen Monate stehen als Knopf darunter.
+- Gemeldete Ist-Zeiten, die auf Freigabe warten, stehen darunter mit « Freigeben » (einzeln oder alle, nach Ja, mit « Rückgängig ») ; dieselbe Tür wie die Zeiterfassung.
 
 **Bleibt liegen und wird genannt** : wer laut Antrag abwesend war, wer abgesagt hat (`durchfuehrung:absage_bleibt_1226`), was in einem abgeschlossenen Monat liegt.
 **Profile** : wer die Durchführung feststellen darf ; die anderen sehen die Zahl und die Wochen. **Zurück** : `aus`.

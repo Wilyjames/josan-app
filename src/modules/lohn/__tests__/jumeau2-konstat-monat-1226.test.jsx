@@ -8,7 +8,7 @@ import { setDurchfuehrung } from "../../../lib/woche.js";
 import { durchfuehrungRepository as repo } from "../../durchfuehrung/repository.js";
 import { nachweisMonat } from "../nachweis.js";
 import { konstatOffenImMonat } from "../logic.js";
-import { konstatOffenListe, konstatWochen, konstatFeststellen, konstatZuruecknehmen, namenMitZahl } from "../konstatMonat1226.js";
+import { konstatOffenListe, konstatWochen, konstatFeststellen, konstatZuruecknehmen, namenMitZahl, konstatMonate, startMonat, wochenStuecke } from "../konstatMonat1226.js";
 import KonstatMonat from "../components/KonstatMonat.jsx";
 import { welt, einsaetzeVon, SD, MA_A, MA_B, WOCHE_TAG } from "./e2b-welt.js";
 
@@ -49,5 +49,15 @@ describe("Lohn-Monat : bestätigte Schichten ohne Feststellung", () => {
     expect(bild({ darf: true })).toContain(`${n} bestätigte Schichten ohne Feststellung`); expect(bild({ darf: true })).toContain(`Alle ${n} als durchgeführt feststellen`);
     expect(bild({ darf: false })).not.toContain("als durchgeführt feststellen"); expect(bild({ wochen: [], darf: true })).toBe("");
     expect(namenMitZahl(liste())).toContain(`${MA_A.name} (`);
+  });
+  it("der Lohn-Monat geht mit dem ältesten offenen Monat auf ; abgeschlossene und der laufende Monat ziehen nicht", () => {
+    const e = (d) => ({ date: new Date(d) }), l = [e("2026-11-20T12:00:00"), e("2026-10-05T12:00:00"), e("2026-11-21T12:00:00"), e("2026-12-02T12:00:00")];
+    expect(konstatMonate(l, {})).toEqual([{ monat: "2026-10", n: 1 }, { monat: "2026-11", n: 2 }, { monat: "2026-12", n: 1 }]);
+    expect(startMonat(konstatMonate(l, {}), "2026-12")).toBe("2026-10"); expect(startMonat(konstatMonate(l, { "2026-10": { status: "geschlossen" } }), "2026-12")).toBe("2026-11");
+    expect(startMonat(konstatMonate(l.slice(3), {}), "2026-12")).toBe(null);
+  });
+  it("der Monat in Wochenstücken : lückenlos, nie über eine Woche hinaus", () => {
+    expect(wochenStuecke("2026-12-01", "2026-12-26")).toEqual([{ ab: "2026-12-01", bis: "2026-12-06" }, { ab: "2026-12-07", bis: "2026-12-13" }, { ab: "2026-12-14", bis: "2026-12-20" }, { ab: "2026-12-21", bis: "2026-12-26" }]);
+    expect(wochenStuecke("2026-11-01", "2026-11-02")).toEqual([{ ab: "2026-11-01", bis: "2026-11-01" }, { ab: "2026-11-02", bis: "2026-11-02" }]);
   });
 });
