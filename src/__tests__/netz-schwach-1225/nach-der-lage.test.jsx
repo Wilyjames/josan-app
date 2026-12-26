@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup as bild } from "react-dom/server";
-import { nachDerLage, ladenNachDerLage, lageZeigt, lageSteht, NachDerLage, STEHT_MS, HOECHSTENS_MS, _lageVergessen } from "../../lib/nachDerLage.js";
+import { nachDerLage, ladenNachDerLage, lageZeigt, lageSteht, NachDerLage, STEHT_MS, HOECHSTENS_MS, _lageVergessen, wilyKommt, wilyWartet, wilySteht, ladenNachWily } from "../../lib/nachDerLage.js";
 import { leitungKbit, LANGSAM_KBIT } from "../../lib/faulVorladen.js"; import { zahlenDa, _tempoVergessen } from "../../lib/appTempo1223.js";
 
 beforeEach(() => { vi.useFakeTimers(); _lageVergessen(); _tempoVergessen(); });
@@ -30,6 +30,14 @@ describe("nachDerLage", () => {
   it("la ligne se mesure sur ce qui est déjà arrivé ; une pause ne compte pas ; réserve ou trop peu : inconnu", () => {
     const e = (startTime, responseEnd, n, transferSize = n) => ({ startTime, responseEnd, encodedBodySize: n, transferSize });
     expect(leitungKbit([e(0, 10000, 250000), e(0, 10000, 250000), e(60000, 70000, 500000)])).toBe(400); expect(leitungKbit([e(0, 1000, 900000, 0)])).toBe(null); expect(leitungKbit([e(0, 1000, 1000)])).toBe(null); expect(LANGSAM_KBIT).toBe(4000);
+  });
+  it("« Start » von Wily ist die erste Seite : was die Lage braucht, wartet auf ihn und kommt dann zuerst ; ohne ihn sofort", async () => {
+    const los = []; const f = (n) => async () => { los.push(n); return n; };
+    expect(wilyWartet()).toBe(false); expect(await ladenNachWily(f("lage"))).toBe("lage"); await wilySteht();   // die Lage selbst wartet nie auf sich
+    wilyKommt(); expect(wilyWartet()).toBe(true); nachDerLage(f("spät")); const a = ladenNachWily(f("Fälle")); let steht = false; wilySteht().then(() => { steht = true; });
+    await lauf(60000); expect([los, steht]).toEqual([["lage"], false]);
+    lageZeigt(); await lauf(10); expect(await a).toBe("Fälle"); expect(los).toEqual(["lage", "Fälle", "spät"]); expect([steht, wilyWartet()]).toEqual([true, false]);
+    expect(await ladenNachWily(f("danach"))).toBe("danach");
   });
   it("abbestellt : läuft nicht", async () => { const f = vi.fn(); nachDerLage(f)(); lageZeigt(); await lauf(10); expect(f).not.toHaveBeenCalled(); });
   it("ein Stück : leer bis zur Lage ; auf einem anderen Schirm sofort", () => {
