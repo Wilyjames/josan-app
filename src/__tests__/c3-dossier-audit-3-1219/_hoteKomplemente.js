@@ -56,6 +56,14 @@ export const WILY_KOMM = Object.freeze([
   Object.freeze(["{wilyDa && filter === \"alle\" && wilyPasst(q) && <WilyZeile offen={wilyAuf && !mobil} onOeffnen={() => oeffnen(WILY_ID)} />}", ""]),
   Object.freeze(["{wilyAuf && panel !== \"anfr\" && !(panel === \"post\" && postFaden) ? <WilyPlatz onZurueck={wilyZu} /> : panel === \"anfr\"", "{panel === \"anfr\""]),
 ]);
+// 26.12 (Schalter komm:baustellen_wochen_1226, aus : wie vorher) : die Chats der Baustellen auch aus dieser und der nächsten Woche ; prouvé par dispoteam/__tests__/bs-wochen-1226. LISTE FERMÉE.
+export const BS_WOCHEN_KOMM = Object.freeze([
+  Object.freeze(["vonNameAnzeige, CHAT_ABTEILUNGEN, dispoKanal } from \"../../chat/logic.js\"; import { bsFaedenVon, bsZeilen } from \"./bsWochen1226", "wochenFaeden, vonNameAnzeige, CHAT_ABTEILUNGEN, dispoKanal } from \"../../chat/logic"]),
+  Object.freeze(["Wochen = data && data.weeks, bsFaeden = useMemo(() => bsFaedenVon({ week, weeks: bsWochen, offen: [fokusKonvId, cur] }), [week, bsWochen, fokusKonvId, cur]);   // 26.12 : aussi cette semaine et la suivante, clé komm:baustellen_wochen_1226 (bsWochen1226.js)", "Faeden = useMemo(() => wochenFaeden(week).filter((f) => f && !f.archiviert), [week]);"]),
+  Object.freeze(["n : bsZeilen(bs", "n : bs"]),
+  Object.freeze(["  }))), [bsKomm, b", "  })), [bsKomm, b"]),
+  Object.freeze([".filter((b) => !b.faden.kw)", ""]),
+]);
 // Z5 (24.12, clé fix:team_chats_zahl_1224, éteinte : comme avant) : à côté de « Chats » le nombre des chats seulement, un point pour le reste ;
 //  prouvé par dispoteam/__tests__/chats-zahl-1224.test.js. LISTE FERMÉE.
 export const Z5_KOPFZAHL = Object.freeze([
@@ -138,7 +146,7 @@ export const HOTE = Object.freeze({
       [' if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler");', ""],
       ["() => { if (lebt && dossierAudit3An()) setKontenGefallen(true); }", "() => {}"],
       ['tt(leerText(kontenGefallen || profileGefallen, NICHT_GELESEN.kontakte, "Keine Kontakte"))', 'tt("Keine Kontakte")'],
-      ...netzPaare, ...KOMM_BLOECKE_1225.flatMap(einzelnTeam), ...KOMM_1225, ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
+      ...netzPaare, ...KOMM_BLOECKE_1225.flatMap(einzelnTeam), ...KOMM_1225, ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...BS_WOCHEN_KOMM, ...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
     ].map((p) => Object.freeze(p))),
   }),
   LnDossier: Object.freeze({
