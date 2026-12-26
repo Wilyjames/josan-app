@@ -62,8 +62,6 @@
 @keyframes km-chev-sicht{0%{visibility:hidden}0.001%{visibility:visible}99.999%{visibility:visible}100%{visibility:hidden}}
 @supports (animation-timeline:view()){
   #komm-maquette.teamapp #msgs .chev{animation:km-chev-sicht linear both;animation-timeline:view(block 22px 0px);animation-range:contain 0% contain 100%}
-  /* 26.12.2026 (ZWILLING-SMART-4) : à la souris, la DERNIÈRE bulle d'un fil qui défile, si elle tient sur une ligne, n'avait jamais son ⌄ : la boîte fait 44, la bulle 34, elle dépassait #msgs d'un ou deux pixels. Donc pas de menu (Antworten, Weiterleiten, Wily …) sur le message le plus récent. Douze pixels de jeu en bas, à la souris seulement ; ce qui dépasse est rogné par #msgs, rien n'est couvert. */
-  @media (hover:hover) and (pointer:fine){#komm-maquette.teamapp #msgs .chev{animation-timeline:view(block 22px -12px)}}
 }
 /* KOMM-11 · recette finale APRÈS-A (A 19:58Z) : le menu de la ligne (⌄, .rowmenu, 24 de large) n'apparaît qu'au survol ; au toucher,
    la ligne qu'on vient de toucher le montre à 24 × 44. Au téléphone il fait 44 de large pour de vrai ; la marge gauche de −20 lui garde
@@ -83,4 +81,8 @@
 @media (hover:hover) and (pointer:fine){
   #komm-maquette.teamapp #left>.lh .ib{position:relative}
   #komm-maquette.teamapp #left>.lh .ib::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,var(--tap));height:max(100%,var(--tap));transform:translate(-50%,-50%)}
+}
+/* 26.12.2026 (ZWILLING-SMART-4) : à la souris, la DERNIÈRE bulle d'un fil qui défile, si elle tient sur une ligne, n'avait jamais son ⌄ : la boîte fait 44, la bulle 34, elle dépassait #msgs d'un ou deux pixels. Donc pas de menu (Antworten, Weiterleiten, Wily …) sur le message le plus récent. Douze pixels de jeu en bas, à la souris seulement ; ce qui dépasse est rogné par #msgs, rien n'est couvert. */
+@supports (animation-timeline:view()){
+  @media (hover:hover) and (pointer:fine){#komm-maquette.teamapp #msgs .chev{animation-timeline:view(block 22px -12px)}}
 }
