@@ -34,7 +34,7 @@ it("das ganze Gespräch : erst Menge und Baustelle, dann der Tag ; keine Zahl ge
 it("auch wenn ein anderer Leser die Antwort für einen Auftrag hält ; ein neuer Satz bleibt ein neuer Satz", () => {
   const F = (weiter) => [{ text: "x", f: { kurz: true, saetze: [], weiter } }], k = (w, q) => antwortSache(F(w), q);
   expect(k("Trag Bedarf ein: Absperrgitter ", "20 für Musterstadt")).toBe("Trag Bedarf ein: Absperrgitter: 20 für Musterstadt"); expect(k("Trag Bedarf ein: Absperrgitter ", "zwanzig für Musterstadt")).toBe("Trag Bedarf ein: Absperrgitter: 20 für Musterstadt");
-  expect(k("Schaden mit Foto eintragen an Kombi 3: ", "Kratzer an der Tür")).toBe("Schaden mit Foto eintragen an Kombi 3: Kratzer an der Tür"); expect(k("Tankbeleg mit Foto ablegen, Musterstadt Gbf: ", "65,40")).toBe("Tankbeleg mit Foto ablegen, Musterstadt Gbf: 65,40 Euro");
+  expect(k("Schaden mit Foto eintragen an Kombi 3: ", "Kratzer an der Tür")).toBe("Schaden eintragen an Kombi 3: Kratzer an der Tür, mit Foto"); expect(k("Tankbeleg mit Foto ablegen, Musterstadt Gbf: ", "65,40")).toBe("Tankbeleg mit Foto ablegen, Musterstadt Gbf: 65,40 Euro");
   for (const q of ["Wer hat morgen frei?", "nein", "Zeig mir den Plan", "Schreib Enno, er soll kommen"]) for (const w of ["Trag Bedarf ein: Absperrgitter ", "Schaden mit Foto eintragen an Kombi 3: ", "Tankbeleg mit Foto ablegen, Musterstadt Gbf: "]) expect(k(w, q), q).toBe("");
   expect(antwortSache([], "20")).toBe("");
 });
