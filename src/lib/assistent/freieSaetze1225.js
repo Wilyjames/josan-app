@@ -239,7 +239,8 @@ const ZEILEN = [
   ...ALLTAG_ZEILEN, ...MODUL_ZEILEN.filter((z) => !(z[3] && z[3].zuerst)),
 ].map(zeile), EIGENE = [...HAUS_ZEILEN, ...LEITUNG_ZEILEN].map(zeile);
 function zeile([id, muss, nie, o = {}]) { return { id, muss: muss.map(re), nie: nie ? re(nie) : null, ...o }; }
-function re(q) { return /^\^|\\b/.test(q) ? new RegExp(q) : new RegExp(` (?:${q}) `); }
+/** Der Satz wird ohne Umlaute gelesen : ein Wort der Zeile auch (S1 26.12 : « aufgehört », « gekündigt », « für » trafen nie). */
+function re(q0) { const q = q0.replace(/[äöüß]/gu, (c) => ({ ä: "a", ö: "o", ü: "u" })[c] || "ss"); return /^\^|\\b/.test(q) ? new RegExp(q) : new RegExp(` (?:${q}) `); }
 
 /** Das Büro mischt englische Wörter hinein (« staffing gaps », « overdue invoices kunde drei »). Nur in einem Satz, der sonst deutsch ist ; ein ganzer englischer Satz geht seinen eigenen Weg. */
 const DENGLISCH = Object.entries({ "staffing gaps?": "offene Posten", "open positions?": "offene Posten", "double[- ]booked": "doppelt eingeplant", "overdue": "überfällige", "invoices": "Rechnungen", "invoice": "Rechnung", "billed|invoiced": "abgerechnet", "orders": "Aufträge", "changed": "geändert", "booked": "eingeplant", "incidents?": "Unfall", "reports?": "Bericht", "rental": "Miete", "deadline": "Frist", "shifts": "Schichten", "shift": "Schicht", "schedule": "Plan", "staff": "Leute", "pending": "offen", "approved": "genehmigt", "missing": "fehlt", "expenses": "Spesen", "revenue": "Umsatz", "overtime": "Überstunden", "quotes?": "Angebot", "supplier": "Lieferant", "delivered": "geliefert", "headcount": "Zahl der Mitarbeiter", "sick": "krank", "available": "frei", "clients?": "Kunde", "gaps?": "Lücken" }).map(([w, d]) => [new RegExp(`\\b(?:${w})\\b`, "giu"), d]);
