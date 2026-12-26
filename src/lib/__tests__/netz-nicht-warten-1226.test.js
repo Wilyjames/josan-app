@@ -112,6 +112,11 @@ describe("netz:nicht_warten_1226", () => {
     const z = beobachten(S.gesteFrist(4000).p); await zeit(450); expect(z.wert).toBe("gehalten");   // das Schweigen ist schon bekannt
     karte = {}; const a = beobachten(S.gesteFrist(4000).p); await zeit(3900); expect(a.wert).toBe("offen"); await zeit(200); expect(a.wert).toBe("gehalten");
   });
+  it("④h das Schweigen steht fest : was der Geste nur liest und das Gerät nie hatte, gilt als « gefallen », wie ohne Netz ; seine eigene Liste nicht", async () => {
+    await S.sGet(KEY, []); srv.lesenStumm = true; srv.netzTot = true; const wann = [];
+    const r = S.seriellesRepository(KEY, { async tun(x) { const l = await S.sGet(KEY, []); const t0 = Date.now(); await S.sGet("state:elkontrolle", {}); wann.push(Date.now() - t0); await S.sSet(KEY, [...l, x]); } });
+    beobachten(r.tun({ id: "neu" })); await zeit(3900); expect(wann[0]).toBeLessThan(1000); expect(inDerFile()).toBe(true);
+  });
   it("⑤ ohne datierte Kopie auf dem Gerät : die Grenze von vorher", async () => {
     srv.lesenStumm = true; beobachten(repo.melden({ id: "neu" })); await zeit(10000); expect(inDerFile()).toBe(false);
   });

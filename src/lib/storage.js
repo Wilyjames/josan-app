@@ -3797,8 +3797,8 @@ const GESTE_FRIST_MS=3000,GESTE_LESE_MS=2500,NETZ_STUMM_MS=15000,STUMM_WARTE_MS=
 const nichtWartenAn=()=>schalterWertGemerkt("netz:nicht_warten_1226")==="an";
 function leseFristMs(key){
   const stumm=Date.now()<netzStummBis;
-  if(!gesten.size||!nichtWartenAn()||nachKollision.has(key)||!(key===SPERRE_MONAT()||kopieMitDatum(key)))return SCHREIB_FRIST_MS;   // le mois clos se lit, il ne se réécrit pas ici : sans copie, le doute reste (abschluss/repository.js), mais il ne coûte pas 30 s
-  return stumm?STUMM_WARTE_MS:gesten.has(key)||key===SPERRE_MONAT()?GESTE_LESE_MS:2*GESTE_LESE_MS;   // le geste lit aussi ailleurs avant d'écrire (la Schicht d'un Tausch, dans le plan) : « Wird gesendet … » restait figé 30 s
+  if(!gesten.size||!nichtWartenAn()||nachKollision.has(key)||!(key===SPERRE_MONAT()||kopieMitDatum(key)||(stumm&&!gesten.has(key))))return SCHREIB_FRIST_MS;   // le mois clos se lit, il ne se réécrit pas ici : sans copie, le doute reste (abschluss/repository.js), mais il ne coûte pas 30 s
+  return stumm?STUMM_WARTE_MS:gesten.has(key)||key===SPERRE_MONAT()?GESTE_LESE_MS:2*GESTE_LESE_MS;   // le geste lit aussi ailleurs avant d'écrire (la Schicht d'un Tausch, dans le plan) : « Wird gesendet … » restait figé 30 s ; silence constaté : une clé qu'il ne fait que lire vaut « tombée », comme sans réseau (« Nicht durchgeführt » lisait la Kontrolle, jamais gardée sur cet appareil)
 }
 const SPERRE_MONAT=()=>echteKey("state:monatsabschluss");
 const kopieMitDatum=(key)=>!!spiegelStandLesen(key)&&spiegelLesen(key,undefined)!==undefined;

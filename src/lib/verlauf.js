@@ -23,7 +23,7 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { liveSpurJournal } from "./liveSpur1225.js"; import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus, aufRejeu } from "./storage.js"; import { personOhneWert } from "./verlaufPersonWert.js"; import { pontGemeldet } from "./vernetzung/pontHoerer.js";   /* LOT 56 : le pont (clé vernetzung:pont_1218, AUS : oreille vide) */
+import { liveSpurJournal } from "./liveSpur1225.js"; import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, gesteFrist, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus, aufRejeu } from "./storage.js"; import { schalterWertGemerkt } from "./schalterKarte.js"; import { personOhneWert } from "./verlaufPersonWert.js"; import { pontGemeldet } from "./vernetzung/pontHoerer.js";   /* LOT 56 : le pont (clé vernetzung:pont_1218, AUS : oreille vide) */
 import { queryClient } from "../data/queryClient.js"; import { verlaufGanzAus } from "./verlaufGanzAus.js";   import { verlaufTeilenAnmelden } from "./verlaufTeilen.js"; verlaufTeilenAnmelden(queryClient);   // HOTFIX 15.11 (propriétaire) : le journal entier, éteint par read_from["verlauf:ganz"]
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js"; import { autorAnzeige } from "../modules/anschlaege/autorAnzeige.js";   // AUD-E1 (05.11.2026) : l'auteur du journal n'est jamais une adresse
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, tabelleGezielt, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
@@ -1291,7 +1291,7 @@ function verlaufBeobachten(id, lauf) {
   catch (err) { console.warn("[verlauf] ligne non déposée sur le disque", err); }
   const p = gemerkt && verlaufOffline() ? Promise.reject(verlaufOfflineFehler()) : lauf();   // L-REFUS-7 · BA01-LIB-1 : hors ligne, la ligne attend dans la file DU JOURNAL (verlaufNachholen), jamais dans la file KV de storage (rejouée en écriture directe de state:eventlog → 403 → « abgelehnt … Papierkorb »)
   verlaufBeobachten(id, p).then((ok) => { if (ok) verlaufNachholenBald(); });   // la file suit l'écriture RÉELLE : la ligne reste sur le disque jusqu'au vrai envoi · revue 11.11 (l-revue-d V1) : une écriture qui aboutit prouve réseau ET session — c'est le moment d'emmener ce qui attend
-  return p.catch((err) => { if (gemerkt && (netzFehler((err && err.cause) || err) || serverPanne(err))) return eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }); throw err; });   // revue 11.11 (P084-05) : hors ligne, le geste ne tombe pas pour une trace déjà gardée
+  const q = gemerkt ? nichtLaenger(p, e, id) : p; return q.catch((err) => { if (gemerkt && (netzFehler((err && err.cause) || err) || serverPanne(err))) return eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }); throw err; });   // revue 11.11 (P084-05) : hors ligne, le geste ne tombe pas pour une trace déjà gardée
 }
 
 /** LA PORTE DES DIX-NEUF `spure` : la ligne part, PERSONNE NE L'ATTEND. Rend
@@ -1802,3 +1802,10 @@ function verlaufDran(z) {
 }
 /* Le compte revient (connexion, app rouverte) : sa ligne part sans attendre un « online » ni une autre écriture. */
 aufAkteur(() => { setTimeout(() => { verlaufRejeuSperreBis = 0; verlaufNachholenBald(); }, 3000); }); liveSpurJournal(logEreignis);   // LIVE 25.12.2026 : les gestes sans ligne passent par ici
+/** 26.12.2026 (Z3, netz:nicht_warten_1226) — LA LIGNE EST SUR L'APPAREIL : LE GESTE NE L'ATTEND PAS PLUS DE 3 S. Mesuré : réponse lente à la première ligne de « Nicht durchgeführt »,
+ *  app fermée : la cloche, la note et la seconde ligne, qui viennent après, n'existaient jamais. L'écriture continue ; la file la finit si l'app se ferme. */
+function nichtLaenger(p, e, id) {
+  let frist = null; try { if (schalterWertGemerkt("netz:nicht_warten_1226") === "an") frist = gesteFrist(3000, { kurzMs: 3000, stille: false }); } catch { /* banc sans cette porte */ }
+  if (!frist) return p;
+  return Promise.race([p, frist.p.then(() => eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }))]).finally(() => frist.aus());
+}
