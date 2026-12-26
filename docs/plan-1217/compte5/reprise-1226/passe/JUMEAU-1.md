@@ -204,3 +204,9 @@ Par COORD (texte complet dans `JUMEAU-1-MESSAGES-COORD.md`) :
 - Bâtir la page dans plusieurs fenêtres.
 
 **Ma recommandation** : poser d'abord le film, que le Chef attend depuis le 25.12. Ensuite réunir le Leitstand en un seul écran et le regarder en entier avant d'ajouter quoi que ce soit : le risque est que chaque partie soit bonne seule et que l'ensemble soit de nouveau trop plein.
+
+## 16. Ajout, 26.12., 12:30 : message de JUMEAU-3, lu après l'arrêt (rien n'est encore fait)
+JUMEAU-3 tient `seite/leitstand.js` (la phrase en haut, le panneau). Quand `LST.an` est vrai, `LST.jetzt()` rend les trois affaires à éclairer, dans l'ordre de ses cartes. **Ma carte lit encore `SMARTTAFEL`.** À la réunion :
+1. Dans `leitstand-karte.js` (`fall()`) et `smart-stadt.js` (`faelle()`), prendre `LST.jetzt()` quand il existe. La forme exacte de ce qu'il rend n'est pas vérifiée. Fin : la première carte du panneau et le numéro 1 de la ville sont la même affaire.
+2. JUMEAU-3 signale que la bulle du bas et le lieu allumé montrent encore l'ancien cas (`S.fall`). Ma carte remplace le lieu allumé quand elle connaît le chemin de l'affaire ; la bulle du bas (`#meldung`), je ne l'ai pas changée.
+3. La clé a été branchée deux fois dans l'app : `3abcaf628e4` (JUMEAU-3) et `f4c063d754b` (moi), toutes deux dans `host/buehne.js`, avec le même nom `ZUSATZ.leitstand1226`. N'en garder qu'une.
