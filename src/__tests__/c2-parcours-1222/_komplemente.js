@@ -17,6 +17,12 @@ import { PLANEN_KOMPLEMENTE_APP } from "../../modules/planenSmart/__tests__/_kom
 import { TEXTE_APP } from "../texte-1223/_komplemente.js";   // S2-HANDELN (23.12) : cinq textes corrigés
 import { ASSISTENT_FRAGE } from "../smart-assistent-1223/_komplemente.gen.js";   // S1, S2, S7 (23.12) : AssistentFrage.jsx, liste générée
 import { vorAutomatik } from "../c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates, sa propre liste fermée
+// 26.12.2026 (Z4, echtzeit:tabellen_1226, AUS : tabRunde reste à 0) : ce que le réseau change ailleurs relit le Netz-Cockpit ; trois lignes complétées, aucune ajoutée
+const KLINGEL_COCKPIT = Object.freeze([
+  Object.freeze([' import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";', ""]),
+  Object.freeze(["  const tabRunde = useTabellenRunde(/^netz_|^tagesbericht_(netz|absagen|ablaeufe|funktion|personen|zuordnungen)/); useEffect(() => {", "  useEffect(() => {"]),
+  Object.freeze(["  }, [laden, start, tabRunde]);", "  }, [laden, start]);"]),
+]);
 // 24.12.2026 (gelesen-2) : pendant la première lecture, ou après une lecture tombée, le Netz-Cockpit ne dit ni « 0 », ni « Gerade läuft kein Ablauf », ni « Nichts hängt »
 const GELESEN_COCKPIT = Object.freeze([
   Object.freeze(["import { keinFalschesGruenAn } from \"../../../lib/keinFalschesGruen1219.js\"; ", ""]),
@@ -128,7 +134,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["\nfunction Band({ view", "\nexport default function ZwillingModulBand({ view"],
     ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  const band = <Band {...p} />;\n  return link ? <>{band}<PlanLink view={p.view} /></> : band;\n}\n", ""],
   ].map((p) => Object.freeze(p))),
-  "src/modules/tagesbericht/components/NetzCockpit.jsx": Object.freeze([...RECHTE_COCKPIT, ...GELESEN_COCKPIT, Object.freeze([" import KommAutopilotKarte from \"./KommAutopilotKarte.jsx\";", ""]), Object.freeze(["{sicht.autopilot ? <><AutopilotKarte autopilot={sicht.autopilot} /><KommAutopilotKarte /></> : null}", "{sicht.autopilot ? <AutopilotKarte autopilot={sicht.autopilot} /> : null}"])]),   // Z1 25.12 : die Karte bekommt ihren Schirm
+  "src/modules/tagesbericht/components/NetzCockpit.jsx": Object.freeze([...KLINGEL_COCKPIT, ...RECHTE_COCKPIT, ...GELESEN_COCKPIT, Object.freeze([" import KommAutopilotKarte from \"./KommAutopilotKarte.jsx\";", ""]), Object.freeze(["{sicht.autopilot ? <><AutopilotKarte autopilot={sicht.autopilot} /><KommAutopilotKarte /></> : null}", "{sicht.autopilot ? <AutopilotKarte autopilot={sicht.autopilot} /> : null}"])]),   // Z1 25.12 : die Karte bekommt ihren Schirm
   "src/modules/ln/components/LnManagementView.jsx": Object.freeze([
     [" import ZeitbefundZumLn from \"./ZeitbefundZumLn.jsx\";   // V2 §4.2 [T10] concept:v2_parcours_1222 (AUS : null)", ""],
     ["<ZeitbefundZumLn weeks={data && data.weeks} ist={props.ist} lnState={props.lnState} wi={wi} setWi={props.setWi} setSeg={setSeg} zumLn={(k) => { setSeg(\"offen\"); if (k) zuSchirm(\"ln\", \"tag:\" + k, { extra: { seg: \"offen\" }, aktuelleView: \"ln\" }); }} />", ""],
