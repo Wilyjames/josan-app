@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { wasLiegtBei } from "../../zwillingNeu/kern/liste.js";
 import { BEISPIEL_TEILE, BEISPIEL_JETZT } from "../../zwillingNeu/kern/beispiel.js"; import { zahlenVon } from "../../zwillingNeu/kern/bestand.js";
-import { bandMa, lageListeMa, bandVon, dimensionenVon, horizonteVon, knopfVon, lageListe, lageSatz, lageStart, stellenVon, spaeterFuer, zusatzVon } from "../lageListe.js";
+import { bandMa, lageListeMa, bandVon, dimensionenVon, horizonteVon, knopfVon, lageListe, lageSatz, lageStart, sachenVon, sachenZahl, stellenVon, spaeterFuer, zusatzVon } from "../lageListe.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
 import { AUFSCHUB_KEY, spaeter } from "../../../lib/smart/aufschub.js";
 import LageNeu from "../components/LageNeu.jsx";
@@ -59,9 +59,16 @@ describe("la bande d'un écran", () => {
 
 describe("la Lage", () => {
   it("chaque chose est une seule fois dans les horizons ; le Kompass porte le compte entier", () => {
-    const alle = [...liste.eintraege, ...liste.danach], h = Object.values(horizonteVon(liste, jetzt)).flat();
+    const alle = [...liste.eintraege, ...liste.danach], h = Object.values(horizonteVon(liste, jetzt)).flat().flatMap((x) => x.eintraege);   // 26.12 : des choses (sachenVon), chacune avec ses faits ; aucun ne se perd
     expect(h.map((e) => e.id).sort()).toEqual(alle.map((e) => e.id).sort());
-    expect(dimensionenVon(liste, { auftraege: [], lektionen: [] }).find((d) => d.id === "kompass").zahl).toBe(alle.length);
+    expect(dimensionenVon(liste, { auftraege: [], lektionen: [] }).find((d) => d.id === "kompass").zahl).toBe(zahlenVon(liste).offen);   // 26.12 : le nombre de la phrase du haut, pas celui des faits
+  });
+  it("26.12 : une ligne du Kompass = une chose ; le même nombre en haut, dans « Was kommt » et dans la liste entière", () => {
+    const e = (id, mehr = {}) => ({ ...liste.eintraege[0], id, ids: [id], art: "meldung", regel: "nachweis_laeuft_ab", ...mehr });
+    const l = { ...liste, bestand: undefined, danach: [], eintraege: [e("a1"), e("a2"), e("a3", { person: "Ida Fantasius" }), e("b"), e("c", { ids: ["c1", "c2"] }), e("eigen", { regel: "aufgabe" })], zeilen: [["a1", "a2", "a3"], ["b"], ["c1"], ["c2"]] };
+    const x = sachenVon(l); expect(x.map((y) => [y.id, y.eintraege.length, y.n, y.dazu])).toEqual([["a1", 3, 1, false], ["b", 1, 1, false], ["c", 1, 2, false], ["eigen", 1, 1, true]]);
+    const k = dimensionenVon(l, { auftraege: [], lektionen: [] }).find((d) => d.id === "kompass"); expect([k.zahl, k.dazu]).toEqual([4, 1]); expect(zahlenVon(l).offen).toBe(4);
+    expect(Object.values(horizonteVon(l, jetzt)).reduce((n, y) => n + sachenZahl(y), 0)).toBe(5);
   });
   it("sept dimensions ; ce qui n'est pas lu vaut null et se dit « nicht gelesen », jamais 0", () => {
     const d = Object.fromEntries(dimensionenVon(ungelesen, { auftraege: null, lektionen: undefined }).map((x) => [x.id, x.zahl]));

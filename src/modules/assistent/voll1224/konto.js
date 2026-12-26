@@ -34,7 +34,7 @@ async function rolleLesen(o) {
 }
 async function linkLesen(o) {
   const r = await kontoVon(o, "Zum Beispiel: Setz das Passwort von Max Muster zurück"); if (!r.konto) return r; const { konto: k, name } = r; if (k.aktiv === false) return { halt: `Der Zugang ist gesperrt. Sag zuerst: Öffne den Zugang von ${name} wieder`, zeilen: r.zeilen };
-  return { zeilen: r.zeilen, offen: [`${name} bekommt eine E-Mail mit einem Link und legt damit selbst ein neues Passwort fest. Das alte gilt, bis das neue gesetzt ist.`], schritt: { porte: KONTO_TUER.LINK, args: { email: txt(k.email), bestaetigt: k.confirmed !== false, profil: o.kontext.drole }, text: `Den Link für ein neues Passwort an ${txt(k.email)} senden` } };
+  return { zeilen: r.zeilen, offen: [`${name} bekommt eine E-Mail mit einem Link und legt damit selbst ein neues Passwort fest. Das alte gilt, bis das neue gesetzt ist.`], schritt: { porte: KONTO_TUER.LINK, args: { email: txt(k.email), name, bestaetigt: k.confirmed !== false, profil: o.kontext.drole }, text: `Den Link für ein neues Passwort an ${txt(k.email)} senden` } };
 }
 async function loeschLesen(o) {
   const r = await kontoVon(o, "Zum Beispiel: Lösch das Konto von Max Muster"); if (!r.konto) return r; const { konto: k, name } = r;
@@ -52,14 +52,16 @@ export const KONTO_GESTEN = Object.freeze([
 ]);
 
 const lauf = async (f) => { const r = await f(); try { (await import("../../../lib/kontenCache.js")).kontenVergessen(); } catch { /* die Liste liest sich neu */ } return r && r.refus ? r : { ok: true }; }, darf = (profil) => (istAdmin(profil) ? null : nein("recht", NUR));
+/** SMART-1 26.12 (CSS-BUERO) : der Satz der Anmeldung spricht zur Person des Kontos (« dein Passwort ») ; hier liest ihn, wer den Auftrag gegeben hat. */
+export const passwortFremd = (text, name) => txt(text).replace(/\bdein Passwort\b/gu, txt(name) ? `das Passwort von ${txt(name)}` : "das Passwort der Person");
 export const kontoTueren = () => ({
   [KONTO_TUER.AKTIV]: async ({ userId, email, name, aktiv, profil, von: wer } = {}) => darf(profil) || lauf(async () => { await (await tuer()).zugangAktivSetzen({ userId, email, name, aktiv }, wer); }),
   kontoSperrenZurueck: async ({ userId, email, name, aktiv, profil, von: wer } = {}) => darf(profil) || lauf(async () => { await (await tuer()).zugangAktivSetzen({ userId, email, name, aktiv: !aktiv }, wer); }),
   [KONTO_TUER.ROLLEN]: async ({ userId, email, name, droles, vorher, profil, von: wer } = {}) => darf(profil) || lauf(async () => { await (await tuer()).zugangRollenSetzen({ userId, email, name, droles, vorher }, wer); }),
   kontoRollenZurueck: async ({ userId, email, name, droles, vorher, profil, von: wer } = {}) => darf(profil) || (!(vorher || []).length ? nein("nicht_moeglich", "Zurück auf „Mitarbeiter“ stellst du das Konto unter „Konto“.") : lauf(async () => { await (await tuer()).zugangRollenSetzen({ userId, email, name, droles: vorher, vorher: droles }, wer); })),
-  [KONTO_TUER.LINK]: async ({ email, bestaetigt, profil } = {}) => darf(profil) || lauf(async () => {
+  [KONTO_TUER.LINK]: async ({ email, name, bestaetigt, profil } = {}) => darf(profil) || lauf(async () => {
     const T = await tuer(), redirectTo = typeof location !== "undefined" ? location.origin : undefined; if (!bestaetigt || T.vorfuehrmodus()) { await T.adminAufruf({ action: "reinvite", email, redirectTo }).catch((e) => { if (!T.vorfuehrmodus()) throw e; }); return null; }
-    const { supabase } = await import("../../../supabase.js"), { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo }); if (!error) return null; const { zuruecksetzenFehlerText } = await import("../../rechte/zuruecksetzen.js"); return nein("nicht_gesendet", zuruecksetzenFehlerText(error));
+    const { supabase } = await import("../../../supabase.js"), { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo }); if (!error) return null; const { zuruecksetzenFehlerText } = await import("../../rechte/zuruecksetzen.js"); return nein("nicht_gesendet", passwortFremd(zuruecksetzenFehlerText(error), name));
   }),
   [KONTO_TUER.LOESCHEN]: async ({ userId, email, name, profil, von: wer } = {}) => darf(profil) || lauf(async () => { await (await tuer()).zugangLoeschen({ userId, email, name }, wer); }),
 });

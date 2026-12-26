@@ -119,7 +119,9 @@ describe("531 ① — un seul canal temps réel pour tous les abonnés", () => {
     const corps = SUPA.slice(i, SUPA.indexOf("async aenderungenSeit", i));
     expect(corps).toMatch(/echtzeitHoerer\.add\(onChange\)/);
     expect(corps).toMatch(/if \(!echtzeitKanal\) \{/);
-    expect(corps).toMatch(/for \(const h of \[\.\.\.echtzeitHoerer\]\)/);
+    // A6 26.12 : la boucle porte un nom, l'écho de sa propre écriture (lib/eigenesEcho1226.js) passe par la même
+    expect(corps).toMatch(/echtzeitMelden\(change\);/);
+    expect(SUPA).toMatch(/function echtzeitMelden\(change\) \{.*for \(const h of \[\.\.\.echtzeitHoerer\]\)/);
     // Le canal ne se ferme qu'au départ du DERNIER abonné.
     expect(corps).toMatch(/!echtzeitHoerer\.delete\(onChange\) \|\| echtzeitHoerer\.size \|\| !echtzeitKanal/);
   });

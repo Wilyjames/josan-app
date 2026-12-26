@@ -120,6 +120,7 @@ const NUR_FUER_SICH = ["src/lib/ketten/repository.js", "src/modules/zwillingRegl
   "src/lib/zwilling/loesen/register.js" /* 25.12 : remplit sa propre table des solutions (import.meta.glob), lue par lui seul */,
   // 25.12 (Zug 47) : le premier écran sans la coque ne tire plus Smart ni la ville dans le noyau.
   "src/modules/smart/lageErste.js" /* la première lecture de la Lage part à l'arrivée du morceau du bureau, que l'app attend (⑤) ; seuls speicher.js et lageQuelle.js la prennent, par import */,
+  "src/modules/wilyTeam1224/buero/platz.js" /* 26.12 : retour de la ville vers « Frag Wily » ; seul Team envoie en ville par ce chemin, et Team l'a déjà chargé */,
   "src/modules/planspiel1215/host/schalter.js", "src/modules/planspiel1215/host/schnell1222.js", "src/modules/planspiel1215/host/karteRuhe1222.js" /* posent leurs portes window.PL_… ; seule la ville les lit, et son hôte (PlanspielTor.jsx, appDaten.jsx) les importe avant elle */];
 describe("④ ce qui agit à son chargement", () => {
   it("un module atteint seulement par un morceau sorti et qui s'inscrit quelque part est dans WIRKEN (ou connu)", () => {

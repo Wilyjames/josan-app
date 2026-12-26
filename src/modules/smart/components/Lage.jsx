@@ -41,7 +41,7 @@ import { useContext, useInsertionEffect, useState } from "react"; import { ziele
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
 import { werEntscheidet } from "../../../lib/nurSehen.js"; import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
-import Kompass from "../../../components/Kompass.jsx"; import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { aufgabenTitel, LageFremd, useGleicherBestand } from "../lageBestand1224.js"; import { spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
+import Kompass from "../../../components/Kompass.jsx"; import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { aufgabenTitel, LageFremd, LageNeuDa, useGleicherBestand } from "../lageBestand1224.js"; import { spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
@@ -120,8 +120,8 @@ export function RadarKarte({ r, onGehZu }) {
             <ul className="jd-liste lage-radar-liste">
               {r.schwaechste.map((x) => (
                 <li key={x.ziel_art + ":" + x.ziel_id} data-anker="lage.radar.ziel" data-ziel={x.ziel_id}>
-                  <span>{x.bezeichnung || x.ziel_id}</span>{" "}<b>{x.score} %</b>{" · "}{x.luecken} {tt(x.luecken === 1 ? "Lücke" : "Lücken")}
-                  {onGehZu ? <>{" "}<button type="button" className="jd-g" data-anker="lage.radar.oeffnen" onClick={() => onGehZu({ view: "projekte", anker: null })}>{tt("Öffnen")}</button></> : null}
+                  <span>{x.bezeichnung || x.ziel_id}</span>{" "}<b>{x.score} %</b>{" · "}{x.luecken} {tt(x.luecken === 1 ? "Lücke" : "Lücken")}{(radarZiel(x) || {}).am ? <> · {tt("geprüft am")} {tagWort(radarZiel(x).am, tt)}</> : null}
+                  {onGehZu ? <>{" "}<button type="button" className="jd-g" data-anker="lage.radar.oeffnen" onClick={() => onGehZu({ view: "projekte", anker: null, ...(radarZiel(x) ? { akteVon: radarZiel(x).akteVon } : {}) })}>{tt("Öffnen")}</button></> : null}
                 </li>))}
             </ul>
           </>}
@@ -373,7 +373,7 @@ const SCHWERE_TON = { rot: "rot", hoch: "rot", kritisch: "rot", orange: "gelb", 
  * @param {object}   [p.heute]      design/lage-real : `dispoHeute` (null = Plan nicht gelesen)
  * @param {Array}    [p.erledigen]  design/lage-real : `dispoErledigen` (null = nichts gelesen)
  */
-export default function Lage(p) { useLageSteht(!!(p.lage && p.lage.kompass && p.lage.kompass.gelesen) && !(leitstandAn() && (p.drole === "chefin" || p.drole === "master"))); const k = p.lage && p.lage.kompass, fremd = useContext(LageFremd), wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null); return <LageSchirm {...p} wieOben={wieOben} fremd={fremd} />; } function LageSchirm({ wieOben = null, fremd = false,
+export default function Lage(p) { useLageSteht(!!(p.lage && p.lage.kompass && p.lage.kompass.gelesen) && !(leitstandAn() && (p.drole === "chefin" || p.drole === "master"))); const k = p.lage && p.lage.kompass, fremd = useContext(LageFremd), neuDa = useContext(LageNeuDa), wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null); return <LageSchirm {...p} wieOben={wieOben} fremd={fremd} neuDa={neuDa} />; } function LageSchirm({ wieOben = null, fremd = false, neuDa = false,
   lage, drole, name = "", jetzt = undefined,
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
@@ -384,7 +384,7 @@ export default function Lage(p) { useLageSteht(!!(p.lage && p.lage.kompass && p.
   const radar = useRadarLage(teil === "oben" ? null : drole, { laden: radarLaden });
   const relais = useRelaisLage({ laden: relaisLaden, karte: teil === "oben" ? {} : null });
   useInsertionEffect(() => { zieleStilEinsetzen(); }, []);   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
-  const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
+  const [horizont, setHorizont] = useState(HORIZONT.HEUTE); useVorschauTueren(onSpaeter, onDossier);
   const [alleAuf, setAlleAuf] = useState(false);
   const l = useLageEhrlich(lage);
   if (!l) return null;
@@ -557,12 +557,12 @@ export default function Lage(p) { useLageSteht(!!(p.lage && p.lage.kompass && p.
         </section>
       )}
 
-      <section className="lage-dimensionen" data-anker="lage.dimensionen" aria-label={tt("Die sieben Dimensionen")}>
+      {neuDa ? null : <section className="lage-dimensionen" data-anker="lage.dimensionen" aria-label={tt("Die sieben Dimensionen")}>
         <h3 className="lage-h">{tt("Die sieben Dimensionen")}</h3>
         <ul className="lage-dim-liste">
           {l.dimensionen.map((d) => <Dimension key={d.id} d={d} lage={l} onGehZu={onGehZu} />)}
         </ul>
-      </section>
+      </section>}
 
       {bilanz ? <section className="lage-bilanz" data-anker="lage.bilanz">{bilanz}</section> : null}
 
@@ -595,6 +595,6 @@ export function radarOeffnenErlaubt(drole, karte = null) {
 
 // M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
 function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; } import { heuteBueroDazu } from "../../v2/ansicht/heuteBuero/HeuteBuero.jsx";   // K-HEUTE-BUERO (D9) : concept:v2_heute_buero_1219 + concept:v2_echte_daten_1217 (AUS : l'élément tel quel) — import en bas
-import { orteZahl } from "../../../lib/smart/startTag.js"; import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from "../fallOeffnen1224.js"; import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
+import { useVorschauTueren } from "../useKommt1226.js"; import { orteZahl } from "../../../lib/smart/startTag.js"; import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from "../fallOeffnen1224.js"; import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js"; import { radarZiel } from "../radarRepository.js"; import { tagWort } from "../../../lib/smart/verbundenEins.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
 import ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js"; import EntlastenFalte, { EntlastenGruppe, EntlastenGruss } from "../../../components/EntlastenFalte.jsx";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)
 import Leitstand from "../../zwillingRegler/leitstand/Leitstand.jsx"; import ProfilZieleVoll from "../../zwillingRegler/leitstand/ProfilZieleVoll.jsx"; import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js"; import NachZahlen from "../../../components/NachZahlen.jsx"; import { useLageSteht } from "../../../lib/nachDerLage.js"; import { useLageEhrlich, erledigenEhrlich, heutePlanUngelesen } from "../lageEhrlich.js"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx";   // Z1 corrections après l'audit (13.12) : clé zwilling:leitstand_voll_1213 (AUS : la Lage d'hier) — import en bas
