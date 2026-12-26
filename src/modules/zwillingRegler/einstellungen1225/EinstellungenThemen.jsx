@@ -14,6 +14,7 @@ import { gleich, schritt, wertText, GRUND_MAX } from "../../planspiel1215/host/e
 import { useLage } from "../../planspiel1215/host/einstellen/einfach1222/useLage.js";
 import { ANSICHTEN, LOHN, TEILE, THEMEN, filtern, standardText, standardVon, wirktText, zahlLesen, zeilenBauen } from "./themen1225.js";
 import { EINGESTELLT, quelleBauen, wertRegler } from "./laden1225.js"; import { gemessenText, spurText } from "./gemessen1225.js"; import { einstellungAbonnieren } from "../leitstand/einstellungSofort1225.js";
+import QuerWirkung from "../../planspiel1215/host/plan1222/regler/QuerWirkung.jsx";
 import "./einstellungen1225.css";
 
 const zahlText = (w) => (typeof w === "number" ? String(w).replace(".", ",") : "");
@@ -67,7 +68,7 @@ const FORM = { zahl: Zahl, spanne: Spanne, personen: Mehrere, profile: Mehrere }
 
 function Wirkung({ w }) {
   if (!w) return <p>{tt("Wirkung wird gerechnet …")}</p>;
-  return <><p>{w.satz}{!w.berechenbar && w.grund ? `: ${w.grund}` : ""}</p>{(w.saetze || []).filter((t) => t !== w.satz).slice(0, 3).map((t, i) => <p key={i}>{t}</p>)}{(w.andere || []).slice(0, 2).map((a, i) => <p key={`a${i}`}>{tt("Auch betroffen")}: {a.text}</p>)}</>;
+  return <><p>{w.satz}{!w.berechenbar && w.grund ? `: ${w.grund}` : ""}</p>{(w.saetze || []).filter((t) => t !== w.satz).slice(0, 3).map((t, i) => <p key={i}>{t}</p>)}{w.quer ? <QuerWirkung quer={w.quer} /> : (w.andere || []).slice(0, 2).map((a, i) => <p key={`a${i}`}>{tt("Auch betroffen")}: {a.text}</p>)}</>;
 }
 
 /** La main d'un réglage et ce qui la suit : le brouillon avec son effet, le refus, le retour au standard. */
