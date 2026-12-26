@@ -9460,6 +9460,16 @@
      "Wirkung de la Verteilung dans le réseau, pure : liens validés D1 (draht-entscheidungen-20261128.json), liens Q-E, départs à la main QE7–QE9 ; kaskaden (charge, étapes bloquées), simuliereFenster (absence bornée de l'Einsatzleitung 07–18.12), ausfallWirkung ; verteilungNetzMessen / verteilungNetzWirkung avant/après. Calculé au clic « Durchspielen », rien n'est écrit."
     ]
    ]
+  },
+  "src/modules/projekte/nachtragWartet1226.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Pur (business:nachtrag_wartet_1226, AUS) : les Nachträge « eingereicht » d'un projet vivant dont la date d'envoi dépasse le délai de relance (nachfassenTage du projet ou du Regler), le plus ancien d'abord ; sans date lisible, la ligne manque ; aucun montant, rien n'est écrit."
+    ]
+   ]
   }
  }
 }
