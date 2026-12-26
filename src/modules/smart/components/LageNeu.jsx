@@ -52,7 +52,7 @@ function Ursache({ u, erste, oeffnen, jetzt }) {
           : stellen.length > GLEICH ? <ZnKnopf aria-expanded={alle} onClick={() => setAlle((x) => !x)}>{alle ? tt("Weniger zeigen") : [tt("Alle"), stellen.length, tt(reihenWort(stellen.map((x) => x.e))), tt("zeigen")].filter(Boolean).join(" ")}</ZnKnopf> : null}
         <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger dazu" : "Mehr dazu")}: ${titel}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger dazu" : "Mehr dazu")}</button>
       </div>
-      {mehr ? <><InfoAntworten id={id} punkt={punkt} oeffnen={oeffnen} ohne={["folge"]} />{loesen ? <div className="lgn-tun"><ImZwilling loesen={loesen} titel={titel} ort={ort} /></div> : null}{loesen && n === 1 ? <Weiter von="smart" loesen={loesen} ort={e.wo || ""} ohne={["zwilling"]} /> : null}</> : null}
+      {mehr ? <><InfoAntworten id={id} punkt={punkt} oeffnen={oeffnen} ohne={["folge"]} />{loesen ? <div className="lgn-tun"><ImZwilling loesen={loesen} titel={titel} ort={ort} /></div> : null}{loesen && n === 1 ? <Weiter von="smart" loesen={loesen} ort={e.wo && e.wo !== e.person ? e.wo : ""} person={e.person || ""} titel={titel} tag={e.tag || ""} ohne={["zwilling"]} /> : null}</> : null}
     </li>
   );
 }
