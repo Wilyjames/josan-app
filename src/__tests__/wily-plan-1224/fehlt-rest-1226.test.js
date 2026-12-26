@@ -8,11 +8,12 @@ describe("ein Satz, den Karte oder Leser schon kennt", () => {
     ["schmeiß den joris überall raus, handy geklaut", "master", /^⇢g:konto_sperren Sperr den Zugang von Joris Fernbach$/], ["stell auf dunklen modus", "master", /^Dunkelmodus ein$/], ["Welche Nummer bekommt die nächste Rechnung?", "master", /Rechnungsnummer/],
     ["der aufkleber von Warnleuchte 7 is ab, mach nen neuen, selber code", "material", /^QR-Etiketten drucken: Warnleuchte 7$/], ["wo klemmt's grade, jib mir die drei schlimmsten", "projektmanager", /plan-f31/],
     ["erstell die auswertung überstunden q4", "lohn", /im 4\. Quartal Überstunden/], ["druck mir den von musterstadt heute aus", "lnb", /^Druck den Leistungsnachweis Musterstadt Gbf von heute$/],
+    ["die rückjabe von der elif war falsch, mach dit rückgängig", "material", /^⇢g:mk_rueck Die Rückgabe durch \S+.* war falsch$/], ["Buch vier baken statt vierzehn", "material", /^⇢g:mk_menge Berichtige die Buchung von 14 Baken auf 4$/],
   ])("« %s »", (q, d, re) => { expect(f(q, d)).toMatch(re); });
 });
 describe("was die App nicht kann, wird gesagt ; nie eine Karte, die etwas anderes tut", () => {
   it.each([
-    ["die rückjabe von der elif war falsch, mach dit rückgängig", "material", /nicht zurücknehmen/], ["Buch vier baken statt vierzehn", "material", /vier statt vierzehn/], ["Schieb die Mail an die Fwd nochma an und sach mir wenn se durch is", "master", /Welche E-Mail/],
+    ["Schieb die Mail an die Fwd nochma an und sach mir wenn se durch is", "master", /Welche E-Mail/],
     ["sag die Begehung am Montag ab, da is ja keener", "qm", /nichts abzusagen/], ["sag bescheid wenn n projekt über neunzig prozent budget is", "statistiker", /nicht einrichten/],
     ["Gibt es für die Schicht in Übungstal eine besondere Anweisung vom Kunden?", "teamleiter", /nicht als eigenes Feld/], ["schmeiß die Testbaustelle raus, die heeßt Test 123", "master", /„Test 123“ finde ich/], ["bericht für das projekt bitte bis 31.", "statistiker", /Für welches Projekt/],
   ])("« %s »", (q, d, re) => { expect(kopf(q, d)).toMatch(re); });
