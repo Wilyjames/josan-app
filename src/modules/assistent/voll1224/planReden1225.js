@@ -79,7 +79,7 @@ function lesen(roh, { welt = null, kontext = null, jetzt = new Date(), ordre = n
   const nicht = wort("nicht", "kein\\S*", "nie").test(t);
 
   // Wetter : eine Frage, keine Tür
-  if (!P.length && /(?:^|\s)(?:wetter\S*|frost|schnee|schneit\S*|regnet|stürmt|sturm|glatteis|regenzeug|regen|grad|kalt)(?=\s|[,.?]|$)/u.test(t) && (frage || /^(?:wie\s|wetter|sag\s+mir\s+das\s+wetter|zeig)|(?:^|[\s,])wie\s+wird\s+(?:das\s+|es\s+)?wetter/u.test(t)) && !/(?:nachricht|bescheid|schreib|§u|absag|fällt)/u.test(t) && !FREMD.test(t.replace(/gitter/u, "")) && !/^wer\s/u.test(t)) return `Wie wird das Wetter ${T.length ? am() : "heute"}${inO}?`;
+  if (!P.length && /(?:^|\s)(?:wetter\S*|frost|schnee|schneit\S*|regnet|stürmt|sturm|glatteis|regenzeug|regen|kalt|(?:\d+|viele?|minus|plus)\s+grad)(?=\s|[,.?]|$)/u.test(t) && (frage || /^(?:wie\s|wetter|sag\s+mir\s+das\s+wetter|zeig)|(?:^|[\s,])wie\s+wird\s+(?:das\s+|es\s+)?wetter/u.test(t)) && !/(?:nachricht|bescheid|schreib|§u|absag|fällt)/u.test(t) && !FREMD.test(t.replace(/gitter/u, "")) && !/^wer\s/u.test(t)) return `Wie wird das Wetter ${T.length ? am() : "heute"}${inO}?`;
 
   if (/(?:^|\s)wie\s+viele?\s|(?:^|\s)(?:zeig|öffne)\S*\s/u.test(t) && !/freie/u.test(t)) return null;
   // Wer ist frei?

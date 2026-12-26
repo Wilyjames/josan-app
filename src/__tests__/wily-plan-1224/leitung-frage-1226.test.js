@@ -57,3 +57,15 @@ describe("dritte Runde, und die Fragen zu Abwesenheiten", () => {
   it("Tage ohne Kranke, bis heute", () => { expect(lauf("pers-f32", "Tage ohne Kranke im Dezember", { antraege: [krank("A", "2026-12-01", "2026-12-20")] }).kopf).toMatch(/an 6 von 26 Tagen/); });
   it("abgelehnter Urlaub, nicht der genehmigte", () => { const u = (name, status) => ({ typ: "urlaub", name, von: "2026-12-10", bis: "2026-12-11", status }), r = lauf("pers-f33", "Abgelehnte Urlaubsanträge im Dezember", { antraege: [u("A", "genehmigt"), u("B", "abgelehnt")] }); expect(r.kopf).toMatch(/1 Urlaubsantrag ist abgelehnt/); expect(r.zeilen.map((z) => z.text).join()).toMatch(/^B:/); });
 });
+
+describe("vierte Runde", () => {
+  it("aus einer Frage nach Geschehenem wird keine Karte", () => { expect(f("Der Arvid hat angeblich zwei Paar Sicherheitsschuhe bekommen, kann das sein")).toMatch(/Schutzausrüstung hat Arvid/); expect(f("gibts nachträge die der kunde abgelehnt hat und mit welcher begründung")).toMatch(/abgelehnte Nachträge/); });
+  it.each([
+    ["Hatten wir im Dezember mehr Kranke als im Dezember davor?", /pers-f32 Krank im Vergleich Dezember 2026/], ["wer hat dieses jahr noch gar keinen urlaub genommen", /pers-f34/], ["An welchen Tagen im Januar sind zu viele gleichzeitig weg?", /plan-f8 Abwesende je Tag im Januar/],
+    ["welches projekt frisst grad am meisten leute", /meisten Leute/], ["hängen wir zu sehr an einem kunden? wie viel prozent macht der größte", /wi-f13 .*Prozent/], ["wer von den leuten in probeheim hat nen führerschein", /fz-f4 .*Probeheim Strecke/], ["Hat der Piet seinen Urlaub schon eingereicht oder hat er das nur gesagt", /pers-f33 .*Piet Entwurf/],
+    ["Hab gehört der Piet will aufhören, liegt da was vor?", /Piet Entwurf gekündigt/], ["servus, wer kommt am montag ausm urlaub zruck", /28\.12\.2026 aus dem Urlaub/],
+  ])("« %s »", (q, re) => { expect(f(q)).toMatch(re); });
+  it("kommt sie wieder : Abwesenheit und Plan", () => { expect(f("kommt die gesa am montag wieder oder muss ich ohne sie los", "teamleiter")).toEqual(["⇢plan-f8 Ist Gesa Platzhalter am 28.12.2026 abwesend", "Wo arbeitet Gesa Platzhalter am 28.12.2026?"]); });
+  it.each(["Gib dem Arvid zwei Paar Sicherheitsschuhe", "Arvid hat zwei Paar Sicherheitsschuhe bekommen", "Arvid hat heute einen Helm bekommen, trag das ein", "Enno ist krank bis Freitag", "Nico kommt am Montag wieder", "Piet hat gekündigt zum 31.01.", "Der Kunde hat den Nachtrag abgelehnt"])("Auftrag oder Meldung bleibt : « %s »", (q) => { expect(f(q)).toBe(null); });
+  it("« grad » ist kein Wetter", async () => { const { planReden } = await import("../../modules/assistent/voll1224/planReden1225.js"); expect(String(planReden("Welche Leute fehlen grad?", { welt, jetzt, kontext: { drole: "chefin" } }))).not.toMatch(/Wetter/); });
+});

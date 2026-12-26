@@ -23,6 +23,7 @@ export function dritteRunde(c) {
     if (hat(/am\s+stück|(?:einzelne|mal\s+so\s+ein|immer\s+mal)/u) && hat(/^\s(?:wer|welche)/u) && hat(/häufig|meisten|oft/u) && !hat(/mehr\s+als|wochen/u)) return `⇢pers-f32 Wer war ${zeit("dieses Jahr")} am meisten krank, am Stück oder einzeln`;
   }
   if (!P.length && hat(/lehrgang|schulung|fortbildung|weiterbildung/u) && tag && hat(/(?:^|\s)(?:wer|jemand|einer|welche)(?=\s)/u)) return `⇢pers-f36 Wer ist am ${anzeigeTag(tag)} auf Lehrgang`;
+  if (frei && m && !tag && hat(/lehrgang|schulung|fortbildung/u) && hat(/^\s(?:wer|welche)\s/u) && !hat(/kost|bezahl|nie(?=\s)|ohne/u)) return `⇢pers-f36 Wer ist ${monat()} auf Lehrgang`;
   //  « Der Hanno behauptet, er hätte KW 1 frei, stimmt das ? » : zwei Antworten, nie ein neuer Antrag
   if (P.length === 1 && wann && hat(/(?:^|\s)(?:frei|urlaub)(?!\p{L})/u) && hat(/behaupt|angeblich|stimmt\s+(?:das|des|dat)|meint|sagt/u) && /\?|stimmt/u.test(c.roh)) return [`⇢plan-f8 Ist ${P[0]} ${wann} abwesend`, `Wo arbeitet ${P[0]} ${wann}?`];
   //  ---- Plan
@@ -35,7 +36,7 @@ export function dritteRunde(c) {
   if (!P.length && hat(/leistungsnachweis|(?:^|\s)lns?(?!\p{L})/u) && hat(/unterschr/u) && hat(/(?:^|\s)(?:noch|nicht|fehlt|fehlen|ohne)(?=\s)/u) && !O.length && !J.length && hat(/welche|wie\s*viele?|was\s/u) && (m || T.length)) return `Welche Leistungsnachweise fehlen noch ${wann || monat()}?`;
   //  ---- Geld und Verträge
   if (frei && !m && hat(/umsatz|umgesetzt|eingenommen|einnahmen|gewinn|verdient/u) && hat(/dieses\s+jahr|heuer/u) && hat(/letzte[ns]?(?=\s*(?:jahr|$))|vorjahr|vorige[ns]?/u) && !hat(/person|kunde|warum/u)) return `⇢wi-f35 ${hat(/gewinn|verdient/u) ? "Gewinn" : "Umsatz"} ${jahr} im Vergleich zu ${jahr - 1}`;
-  if (!P.length && !J.length && hat(/kunde|auftraggeber/u) && hat(/(?:wart\p{L}*\s+lassen|läss\p{L}*\s.*wart|längsten|langsam\p{L}*|spätesten|ewig)/u) && hat(/geld|zahl|rechnung/u) && hat(/welche|wer\s/u)) return ["⇢wi-f14 aelteste offene Rechnung", "Welcher Kunde zahlt am langsamsten?"];
+  if (!P.length && !J.length && hat(/kunde|auftraggeber/u) && hat(/(?:wart\p{L}*\s+lassen|läss\p{L}*\s.*wart|längsten|langsam\p{L}*|spätesten|ewig)/u) && hat(/geld|zahl|rechnung/u) && hat(/welche|wer\s/u)) return "⇢wi-f14 aelteste offene Rechnung";
   if (P.length === 1 && hat(/lohn|gehalt|stunde/u) && hat(/kriegt|bekommt|verdient|stundensatz|stundenlohn|(?:^|\s)hat(?=\s)/u) && hat(/zuletzt|letzte\s+(?:mal|erhöhung|änderung)|seit\s+wann|wann\s/u) && hat(/erhöh|dran\s+gemacht|geändert|angepasst|seit\s+wann|aufgestockt/u)) return `Seit wann gilt der Stundensatz von ${P[0]}?`;
   if (!P.length && hat(/nachtr[aä]g/u) && hat(/kunde|auftraggeber/u) && hat(/(?:nicht|nich|nix|kein\p{L}*)(?=\s)|wartet|warten/u) && hat(/meldet|gemeldet|antwort|reagier|rührt|geantwortet|rückmeldung/u)) return "⇢pro-f16 Auf welche Nachträge hat der Kunde nicht geantwortet";
   if (!P.length && hat(/sprit|diesel|benzin|verbrauch|schluckt|säuft/u) && hat(/welche[srn]?\s+(?:auto|wagen|bus|kombi|fahrzeug|karre)/u) && hat(/am\s+(?:meisten|wenigsten)/u) && !hat(/kosten|kostet|€|euro|teuer/u)) return "⇢fz-f15 Welches Fahrzeug verbraucht am meisten";
