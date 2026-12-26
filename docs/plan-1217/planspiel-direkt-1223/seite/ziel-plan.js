@@ -61,8 +61,8 @@ const ZIELP = (() => {
   }
   function fehltT(r) { const e = r.g[0]; if (!e) return ''; const x = e.s[0], wo = `${wann(x.von)} in ${rein(x.bn || 'einer Baustelle')}`; return { t: e.t, wo: e.s.length > 1 ? `${wo} und in ${sch(e.s.length - 1)} mehr` : wo, rolle: e.rolle, s: e.s }; }
   function restH(r, mitSchritten) {
-    if (!r.n) return `<p class="zp-danach gut">${ico('check')}<span>Danach ist das Ziel erreicht${mitSchritten && !mitSchritten.every(x => x.sicher) ? ', sobald alle zusagen' : ''}.</span></p>`;
-    const T = tage(r.l.concat(r.g.flatMap(e => e.s.filter(x => x.ohneFn))).map(x => x.von)), n = r.pers && r.nurPers ? `${r.pers === 1 ? 'fehlt' : 'fehlen'} noch ${zahl(r.pers, 'Person', 'Personen')} ${T}` : `${r.n === 1 ? 'bleibt' : 'bleiben'} noch ${sch(r.n)} offen, ${T}`;
+    if (!r.n) return `<p class="zp-danach gut">${ico('check')}<span>Danach wäre das Ziel erreicht${mitSchritten && !mitSchritten.every(x => x.sicher) ? ', sobald alle zusagen' : ''}.</span></p>`;
+    const T = tage(r.l.concat(r.g.flatMap(e => e.s.filter(x => x.ohneFn))).map(x => x.von)), n = r.pers && r.nurPers ? `${r.pers === 1 ? 'würde' : 'würden'} noch ${zahl(r.pers, 'Person', 'Personen')} fehlen, ${T}` : `${r.n === 1 ? 'bliebe' : 'blieben'} noch ${sch(r.n)} offen, ${T}`;
     return mitSchritten ? `<p class="zp-danach offen">${ico('warn')}<span>Danach ${n}.</span></p>` : '';
   }
   const aufgabeK = r => { const e = fehltT(r); if (!e || !INAPP.geht() || NURLESEN.uebernehmen() || ZUPROF.includes(e.rolle)) return null; const p = PKEY[e.rolle]; return p ? { d: 'zielAuf', t: `Aufgabe an ${PN[p]}` } : null; };

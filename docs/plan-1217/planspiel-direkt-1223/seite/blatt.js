@@ -44,7 +44,7 @@ const BLATT = (() => {
   /* ---------- Die Tafel hat neuen Inhalt ---------- */
   let ort = ''; const tafelAlt = tafelR; tafelR = function (...x) { const o = tafelAlt(...x); RM = null; if (!an()) return o; const h = $('tafelR').querySelector('h2'); g.firstChild.textContent = h ? h.textContent : '';
     const neu = [S.haus, S.einst, S.auto, S.folgen, S.live ? 1 : 0, S.tour ? 1 : 0].join('|'), war = ort; ort = neu; if (!Z) setze(war && war !== neu ? 'halb' : ''); return o; };   /* ein anderer Ort: halb, damit man die Stadt oder das Haus sieht */
-  const um = () => { platzieren(); vergiss(); zuletzt = ''; setze(); }; Q.addEventListener('change', um); KL.addEventListener('change', um); addEventListener('resize', () => { vergiss(); setze(); }); BEW.push(um);
+  const um = () => { platzieren(); vergiss(); zuletzt = ''; setze(); }; Q.addEventListener('change', um); KL.addEventListener('change', um); addEventListener('resize', () => { vergiss(); setze(); });
   { const alt = kopf; kopf = function (...x) { const o = alt(...x); if (window.FERTIG) setze(); return o; }; }
   um(); setTimeout(platzieren);   /* die Fassung kommt erst mit ende.js */ return { an, setze };
 })();
