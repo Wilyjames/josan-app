@@ -94,10 +94,11 @@ export const POSTFACH_TELEFON_CSS = `
 
   /* ---- ligne de contact : elle ne sort jamais de sa pilule ---- */
   html[data-schirm-postfach] .team-pill{max-width:100%;min-width:0;overflow:hidden;flex-wrap:nowrap}
-  html[data-schirm-postfach] .team-pill .bp-name{min-width:0;flex:1 1 auto;overflow-wrap:break-word;white-space:normal}
+  html[data-schirm-postfach] .team-pill .bp-name{min-width:0;flex:1 1 auto;overflow-wrap:break-word;white-space:normal;padding-inline-start:6px}
+  html[data-schirm-postfach] .team-pill .bp-name em{white-space:nowrap}
   html[data-schirm-postfach] .team-pill .kontakt-akt{flex:0 0 auto;display:inline-flex;gap:4px}
   html[data-schirm-postfach] .team-pill .kontakt-akt .contact-actions{display:inline-flex;flex-wrap:nowrap;gap:4px;width:auto}   /* 📞, 💬 et ✉ : trois liens dans UNE enveloppe ; 40 px de large les coupaient (26.12.2026) */
-  html[data-schirm-postfach] .team-pill .kontakt-akt .ca-btn.ca-btn{position:relative;width:44px;height:44px;min-width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-3xl);line-height:1;border-radius:999px}
+  html[data-schirm-postfach] .team-pill .kontakt-akt .ca-btn.ca-btn{position:relative;width:44px;height:44px;min-width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-xl);line-height:1;border-radius:999px}
 
   /* ---- bandeau Ressort : pilule compacte. Le bord dégradé vient de la barre elle-même (data-ueberlauf), dans sa couleur ;
      le masque d'ici le rendait blanc et mangeait la barre (26.12.2026, MA-TELEFON) ---- */
