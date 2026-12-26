@@ -5,7 +5,7 @@
 .wtb #wily-faden .wtb-bank{margin-top:1rem;padding:1.25rem 0 .75rem;border-top:1px solid var(--wtm-haar)}
 .wtb .wtb-teil{min-width:0;margin:0}
 .wtb .wtb-teil:empty{display:none}
-.wtb .wtb-bank .wpl[data-wpl]:not(#_):not(#_):not(#_){min-height:0}   /* « Aufträge » gardait la hauteur d'un écran entier : un grand vide avant « Digitaler Zwilling » */
+.wtb .wtb-bank .wpl[data-wpl]:not(#_):not(#_):not(#_){flex:none;min-height:auto}   /* « Aufträge » gardait la hauteur d'un écran entier : un grand vide avant « Digitaler Zwilling » */
 .wtb .wtb-stadt>h3{margin:0 0 .75rem;color:var(--tinte);font-size:var(--fs-lg);font-weight:650;line-height:1.3;letter-spacing:-.012em}
 .wtb .wtb-stadt>.wtb-orte{margin-bottom:.5rem}
 .wtb .wtb-bank .wpl[data-wpl]:not(#_) .wpl-vorschlag:first-child{margin-top:0}
