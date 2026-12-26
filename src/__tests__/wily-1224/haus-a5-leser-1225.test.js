@@ -23,6 +23,8 @@ describe("neue Leser", () => {
   it("Abweichungen, die einen Namen nennen, nur dieses Jahr", () => {
     const L = bau("qm-f20"), welt = { abweichungen: [{ titel: "Weste vergessen", beschreibung: "Bruno Probst-Probe ohne Weste", erfasstAm: "2026-05-02", baustelle: "Testdorf BÜ" }, { titel: "Alt", beschreibung: "Bruno Probst-Probe", erfasstAm: "2025-05-02" }] };
     const r = alles(L.leser(x("Wie viele Abweichungen nennen Bruno Probst-Probe dieses Jahr #person", { f: { person: { name: "Bruno Probst-Probe" } }, welt }))); expect(r).toMatch(/^2026: (?:1|eine) Abweichung nennt/iu); expect(r).toContain("nicht zu einer Person");
+    // A1 26.12 : in der App kommt keine Person mit (ohnePerson) ; der Name steht nur im Satz. Vorher zählte sie dann alle.
+    const o = (n, z = "dieses Jahr") => alles(L.leser(x(`Wie viele Abweichungen nennen ${n} ${z} #person`, { welt }))); expect(o("Bruno Probst-Probe")).toMatch(/^2026: (?:1|eine) Abweichung nennt/iu); expect(o("Alba Testmann")).toContain("Keine Abweichung nennt Alba Testmann"); expect(o("Bruno Probst-Probe", "diesen Monat")).toContain("Diesen Monat: Keine Abweichung nennt");
   });
   it("wer zuletzt im Zimmer war, und nie geraten", () => {
     const L = bau("unt-f6"), u = (belegungen) => ({ q: { unterkunft: { liste: [{ id: "u1", name: "Pension Probe", belegungen }] } } }), q = "Wer hat zuletzt in Zimmer 4 gewohnt #zimmer 4";

@@ -47,7 +47,9 @@ const FUNKTION = /\b(\d{3}\s+(?:si|sa|sas|büp|bü|sakra|helfer)|si|sa|sas|büp|
 const EINHEIT = "stück|€|euro|uhr|stunden?|std|minuten?|min|tage?n?|wochen?|monate?n?|jahre?n?|km|kilometer|liter|l|prozent|leute|personen|mann|schichten?|betten?|plätze|kw|uhr|nächte|mal|jahr|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|und|bis|statt|nicht|auf|für|von|an|in|nach|ab|am|raus|rein|vom|zu";
 
 /** Alle Werte dieses Satzes. Leere Werte sind "" ; `s` ist der Satz in Schriftdeutsch. */
+const NAME_MONAT = new RegExp(`((?:^|\\s)(?:übung|kunde[n]?|projekt)\\s+(?:eins|zwei|drei|vier|fünf))\\s+(?=(?:${MON})(?!\\p{L}))`, "giu");
 export function werteImSatz(roh, { welt = null, jetzt = new Date(), zurueck = false } = {}) {
+  roh = String(roh ?? "").replace(NAME_MONAT, "$1 im ");   // A1 26.12 : « Projekt Übung eins Dezember » wurde der 01.12. und « Übung 0 »
   const klar = gesprochenKlar(roh), s = schriftdeutsch(gesprochenKlar(schriftdeutsch(selbstKorrektur(klar, welt) || klar, jetzt, zurueck)), jetzt, zurueck).replace(/(\d{1,3})(?:e|er)\s+(?=\p{L})/gu, "$1 ");
   const G = genannte(s, maVon(welt)), P = G.filter((l) => l.length === 1).map((l) => l[0]), O = orteImSatz(s, welt), T = tage(s, jetzt, zurueck), U = uhren(s), heute = berlinTag(jetzt);
   const reihe = (l) => l.sort((a, b) => klein(s).indexOf(klein(a).split(" ")[0]) - klein(s).indexOf(klein(b).split(" ")[0])); reihe(P); reihe(O);
