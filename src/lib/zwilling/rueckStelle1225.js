@@ -8,10 +8,13 @@ const GESTEN = ["wheel", "touchstart", "pointerdown", "keydown"];
 let merk = null;
 
 /** Die Zeile um diesen Knopf, oder null. Vor dem Weg lesen, danach mit `stelleMerken` behalten. */
-export function stelleVon(el) { const z = el && el.closest ? el.closest("[data-eintrag]") : null; return z ? { eintrag: z.getAttribute("data-eintrag"), pfad: window.location.pathname } : null; }
+export function stelleVon(el) { const z = el && el.closest ? el.closest("[data-eintrag]") : null; return z ? { eintrag: z.getAttribute("data-eintrag"), pfad: window.location.pathname, wo: z.closest('[data-anker="lage.liegt"]') ? "liegt" : "" } : null; }
 export function stelleMerken(s) { merk = s && s.eintrag ? { ...s, um: Date.now() } : null; }
 /** Der Fall, zu dem man hier zurückkommt, oder null. Liest nur. */
 export function stelleHier() { return merk && typeof window !== "undefined" && merk.pfad === window.location.pathname && Date.now() - merk.um < STELLE_MS ? merk.eintrag : null; }
+
+/** « liegt » : die Zeile stand in « Bei dir », nicht weiter unten (dieselbe Sache steht in der Lage an zwei Stellen ; SMART-3, 26.12.). */
+export function stelleWo() { return stelleHier() ? merk.wo || "" : ""; }
 
 /** Die Zeile in die Mitte, bis die Seite ruhig ist. → anhalten */
 export function zurStelle(eintrag, { fenster = window, frist = FRIST, ruhe = RUHE } = {}) {
