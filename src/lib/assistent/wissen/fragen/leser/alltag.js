@@ -1,5 +1,5 @@
 // JOSAN · Fragen des Alltags aller Profile (S1-FRAGEN, 24.12.2026) : was die App weiß und Josan nicht sagte. Jede Zahl kommt aus der Rechnung ihres Bildschirms.
-import { artikelStand } from "../../../../../modules/material/logic.js";
+import { verfMit } from "../../../werDaFrei1226.js"; import { artikelStand } from "../../../../../modules/material/logic.js";
 import { materialRueckgabeQuelle } from "../../../../vorschau/material.js";
 import { aufteilungJeBaustelle, unterkunftStatus } from "../../../../../modules/unterkunft/logic.js";
 import { istMedizinisch } from "../../../../../modules/verwaltung/logic.js";
@@ -38,7 +38,7 @@ const FACHWORT = [["lohn", /lohn|gehalt|abrechnung|vorschuss/], ["einsatzleiter"
 
 /** Une absence d'une personne qui touche ces jours : décidée ou signalée soi-même, et celles qui attendent. Jamais le motif. */
 function abwesend(x, z) {
-  const A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: x.q.maVerfuegbar || {}, mitarbeiter: x.leute, heute: `${z.von}T12:00:00` });
+  const A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: verfMit(x.q.maVerfuegbar, x.leute, z.von, z.bis), mitarbeiter: x.leute, heute: `${z.von}T12:00:00` });
   return { fest: [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z) && istPerson(x, a.name, a.maId)).sort((a, b) => txt(a.von).localeCompare(txt(b.von))),
     offen: x.q.antraege.filter((a) => lebt(a) && ["urlaub", "krank", "abwesend"].includes(a.typ) && ["beantragt", "eingereicht", "offen"].includes(txt(a.status)) && beruehrt(a.von, a.bis, z) && istPerson(x, a.name, a.maId || a.mitarbeiterId)) };
 }

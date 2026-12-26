@@ -1,6 +1,6 @@
 // JOSAN · Fragen des Katalogs, wie die Einsatzleitung sie am Telefon stellt (S1-FRAGEN, 24.12.2026) : ohne Sakra, zwei Schichten am Tag, vor Ort gemeldet, wer mit dieser Funktion frei ist, ob der Plan verschickt ist.
 // Jede Regel ist die ihres Bildschirms (isSakraEinsatz, geplanteSchicht, checkinRef, planKopie). Was nicht gelesen ist, heißt « nicht gelesen », nie eine 0.
-import { isSakraEinsatz } from "../../../../lohn.js";
+import { verfMit } from "../../../werDaFrei1226.js"; import { isSakraEinsatz } from "../../../../lohn.js";
 import { kopieVon, personInhalt, inhaltGleich } from "../../../../planKopie.js";
 import { namensSchluessel, gleicherName } from "../../../../format.js";
 import { funktionsLabel, funktionsCode } from "../../../../funktionen.js";
@@ -93,7 +93,7 @@ export const EINSATZ = {
       const wort = funktionsLabel(code), im = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), als = im.filter((e) => [e.funktion, e.zweitfunktion].some((f) => txt(f) && funktionsCode(f) === code)).sort(nachTag);
       if (!/frei(?!tag)|verfügbar/i.test(x.f.text)) return satz(`${z.wort}${ortWort(x)}: ${als.length ? zahlWort(einmal(als.map((e) => e.name)).length, "Person ist", "Personen sind") : "Niemand ist"} als ${wort} eingeplant.`, als.map((e) => ({ text: `${e.name}: ${[z.von === z.bis ? "" : tagWort(e.iso), txt(e.baustelle), uhr(e)].filter(Boolean).join(", ")}`, ziel: PLAN })), { ziel: PLAN, max: 30 });
       if (!Array.isArray(x.q.antraege)) return nichtGelesen("Freie Personen", "Die Abwesenheiten konnten gerade nicht gelesen werden. Ohne sie sage ich nicht, wer frei ist.", PLAN);
-      const alleIm = schichtenIn(x, z), A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: x.q.maVerfuegbar || {}, mitarbeiter: x.leute, heute: `${z.von}T12:00:00` }), weg = [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z));
+      const alleIm = schichtenIn(x, z), A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: verfMit(x.q.maVerfuegbar, x.leute, z.von, z.bis), mitarbeiter: x.leute, heute: `${z.von}T12:00:00` }), weg = [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z));
       const zu = x.q.verwaltung && x.q.verwaltung.maFunktionen, hat = (m) => (zu ? bestaetigteFunktionen(m, zu).codes : liste(m.funktionen)).some((f) => funktionsCode(f) === code), kann = aktive(x).filter((m) => !istBuero(m) && hat(m));
       if (!kann.length) return satz(`Bei niemandem ist ${wort} als Funktion eingetragen.`, [], { ziel: PLAN });
       const frei = kann.filter((m) => !alleIm.some((e) => (txt(e.maId) ? txt(e.maId) === txt(m.id) : gleicherName(e.name, m.name))) && !weg.some((a) => (txt(a.maId) && txt(a.maId) === txt(m.id)) || gleicherName(a.name, m.name))).map((m) => txt(m.name)).sort((a, b) => a.localeCompare(b));
