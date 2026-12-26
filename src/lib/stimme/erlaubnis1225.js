@@ -30,6 +30,11 @@ export function erlauben(speicher, key, ja) {
   return true;
 }
 
+/** Kann dieser Browser wenigstens aufnehmen ? Ein iPhone vor iOS 16.4 kann den Motor nicht auspacken, der Server hört es trotzdem (FONCTIONS-2, 26.12.). */
+export function tonVerfuegbar(w = typeof window === "undefined" ? null : window) {
+  const md = w && w.navigator && w.navigator.mediaDevices; return !!(w && (w.AudioContext || w.webkitAudioContext) && md && typeof md.getUserMedia === "function");
+}
+
 /** Kann dieser Browser den Motor tragen ? `null` = kein Browser (Bank). */
 export function geraetVerfuegbar(w = typeof window === "undefined" ? null : window) {
   if (!w) return null;
