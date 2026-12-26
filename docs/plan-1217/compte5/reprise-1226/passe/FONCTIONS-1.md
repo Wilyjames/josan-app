@@ -159,3 +159,99 @@ Aucune tâche programmée ne m'appartient (liste lue le 26.12. à 12:09). Les de
 - **Wily : compte du soir**, chaque jour à 21:38 (Berlin) : « Compte de Wily du soir, autorisé par l'utilisateur le 25.12.2026. Dans /home/user/bus (branche reprise/plan-1217 ; si le dossier n'existe plus, la récupérer), faire git pull, puis lire docs/plan-1217/compte4/reprise-1224/WILY-COMPTE-1224.md et les nouvelles lignes de S1, S2, MA-1, S5, FONCTIONS-2 et Z0. S'il en manque, demander une fois leur ligne à ces fenêtres. Mettre à jour le tableau et la conclusion : seules les phrases neuves comptent pour le but (95 % justes, zéro fausse) ; les justes s'arrondissent vers le bas, les fausses vers le haut ; « pas mesuré » s'écrit tel quel ; ne jamais additionner des listes différentes. Aucun vrai nom, montant ou jeton. Pousser seulement cette page sur reprise/plan-1217 (pull puis push, jamais force, pas de pull request). Finir par un court résumé en français simple : justes et fausses, avant et maintenant. Ne rien allumer, ne rien mettre en ligne. »
 
 Le rendez-vous à ne pas oublier, sans tâche programmée : lundi 28.12. à 08:00, premier envoi de `ln-mail` (partie 5, point 3).
+
+## 11. Ce que j'ai appris (Erfahrung)
+
+**L'app et le code**
+- Une fonction perdue est rarement effacée. Le bouton est là, mais la suite ne se fait que si un certain profil ouvre un certain écran. Cas vrai : une Reklamation acceptée ne se fermait que si le bureau ouvrait « Abwesenheiten » (`6f391f39e42`). Il faut suivre le geste jusqu'à l'autre personne.
+- La bonne référence compte plus que le nombre de contrôles. L'image du 22.12. était déjà habillée : elle cachait des pertes plus anciennes. Les références justes sont la production du 17.12. (`de7348af1b2d`) et celle du 02.11. (`b75e55d61fa`), pour les onglets regroupés depuis novembre.
+- Deux écrans qui montrent le même nom doivent appeler la même fonction. Corriger chaque écran à part ne tient pas. Cela vaut pour la Statistik, pour les leçons de la Lage et pour les réponses de Wily.
+- Un montant absent n'est pas zéro. Au contrôle du 24.12., les coûts qui manquaient étaient surtout des saisies jamais faites, pas des erreurs de calcul. La réponse utile est un lien vers le champ exact.
+- Une fonction du serveur garde sa propre copie du calcul (`*.gen.js`). Changer l'app sans régénérer et redéployer donne deux nombres.
+- Une tâche donnée à un autre service doit porter la chose elle-même, pas seulement un texte. Sinon ce service lit la demande et n'a aucun bouton.
+- Une erreur de lecture doit se dire « nicht gelesen ». Une liste vide se lit comme « tout va bien ».
+
+**Le Chef**
+- Il juge ce qu'il voit sur son écran, en ligne. Il veut peu de texte, un état vrai, et rien qui s'accumule.
+- « Premium » veut dire calme : une seule carte, un chiffre fort, un seul bouton plein, clair et sombre, bureau et téléphone.
+- « Une proposition par standard » ne veut pas dire « automatique interdit », et ne veut pas dire « enlever le droit ». Lire le dernier mot du Chef avant de coder une règle de plus.
+
+**Ce que j'aurais voulu savoir le premier jour :** lire `INTERDITS.md` et `CHEF-MOT-POUR-MOT.md` d'abord, demander qui tient chaque fichier, et regarder l'app montée avant de croire un essai vert.
+
+## 12. Mes erreurs
+
+| Erreur | Cause | Ce qu'elle a coûté | Pour ne plus la refaire |
+|---|---|---|---|
+| Mon premier audit des écrans disait « rien ne manque » alors que des onglets étaient regroupés | Comparé seulement au 22.12., déjà habillé | Un ordre urgent du Chef le 25.12. et un deuxième relevé | Comparer au 17.12. et au 02.11., à l'œil, onglet par onglet |
+| Première carte « Bester Plan » : deux boîtes, des liens à la place des boutons | J'ai livré le calcul avant de soigner l'écran | Refaite plusieurs fois, avis de deux fenêtres | Image claire et sombre, 390 et 1440, avant de dire « prêt » |
+| La même carte montrait des pas du lundi suivant dans la semaine en cours | Le calcul regardait plus loin que la semaine affichée | Trouvé par MA-TELEFON avant la mise en ligne | Essayer avec une date en fin de semaine |
+| « Rechnungsnummer eintragen » ne menait à rien pour un groupe de 12 semaines | Essayé avec une seule chose, pas un groupe | Trouvé par JUMEAU-2, réparé dans `55ff4d31031` | Appuyer sur chaque bouton pour une chose et pour un groupe |
+| « Reservieren » fermait la tâche de commande : rien n'était commandé | Le lien vers la tâche était posé sur le mauvais geste | Trouvé et réparé par A4 (`da4e728e9f1`) | Après chaque geste, relire la base et la tâche de l'autre service |
+| `484d895a67c` heurtait le lot de Z4 | Deux fenêtres ont lu le même ordre et codé la même règle | Une réunion à la main, `2aed0b52ac6` | Une question = une fenêtre ; demander avant |
+| J'ai annoncé environ 17 heures d'essais répétés pour Lexoffice, c'était environ 13 | Calcul fait de tête | Une fausse information à COORD, corrigée | Calculer avec le code, puis écrire |
+| Mes phrases d'entraînement étaient rangées avec une lecture trop rapide des classes | Des classes voisines disent presque la même chose | Une relecture, 301 lignes de correction | Lire les phrases déjà rangées dans la classe avant d'en écrire |
+| Une variable vide dans une commande a créé un fichier à la racine du disque | Dossier non défini | Une commande bloquée, un fichier vide de trop | `set -u`, ou écrire le chemin entier |
+| Au moment d'écrire ce passé, j'ai contrôlé chaque sha avec `git branch -r --contains` | Très lent ici, environ 20 secondes par sha | Quelques minutes | `git merge-base --is-ancestor <sha> origin/<branche>` répond tout de suite |
+
+**Trouvé ailleurs :** Wirtschaft et Rentabilität donnaient deux nombres sous le même nom ; quatre causes possibles de double compte dans la Statistik ; Wily disait « -930.455 % vom Erlös » faute de borne ; la Lage ne gardait que le premier client de la semaine pour choisir ses leçons.
+
+## 13. Les interdits
+
+La liste entière est dans `docs/plan-1217/compte5/reprise-1226/INTERDITS.md`. Ce qui touche mon travail :
+
+**Mots du Chef**
+- « INTERDIT de te créer des règles, des limites ou des prudences, pour toi, pour tes fenêtres et dans l'app. C'est moi seul qui donne les règles. »
+- « Ne touche ni à l'entête, ni au menu, ni à la navigation, ni aux droits. »
+- « U es normal?????? Pk u le leur enöeve ces droit alors que x est leur travail? » : on n'enlève à personne les droits de son travail.
+- « Lexoffice jamais automatique ». `autopilot:geld_1214` reste éteinte ; ne jamais appuyer sur « An Lexoffice senden » pour essayer.
+
+**À ne pas rallumer, dans mes modules :** `planung:kasten_fluss_1121`, `seite:ein_block_1224`, `css:info_unten_1223`, `ma:platz_1223`, `ressourcen:platz_1223`. Aucun défilement ajouté dans les Kasten du Wochenplan. « Deine Schritte nach Profil » ne revient pas.
+
+**Ce qui casse si on y touche :** les fichiers dont le nombre de lignes est gardé (partie 7) ; `src/styles.js`, `FaulerBildschirm.jsx`, `Leitstand.jsx`, les deux `LeitstandPremium.jsx`, `firmenkosten.js`, `AssistentFrage.jsx` : consigne reçue de ne pas les changer.
+
+**À ne pas prendre, venant de moi :** `484d895a67c` (remplacé par `2aed0b52ac6`), `6f3de539209` et `0dea673aa29` (premières versions de « Bester Plan »), `fcab2bfd052` seul (ancienne tête de `c4/fonctions-1-takt-1225` ; la bonne suite est `2aed0b52ac6`). `6f0e2214a10` seul est juste mais incomplet : prendre `c6319528838`.
+
+**Personnes et base :** aucun vrai nom, montant, plaque ou jeton dans un commit, le bus ou un message ; aucun essai dans la vraie base ; aucun mail à une vraie personne. Un refus de sécurité ne se contourne pas.
+
+## 14. TOUTES les instructions du Chef que j'ai reçues, mot pour mot, avec la date
+
+Le Chef m'a écrit directement une seule fois. Le reste est passé par COORD. Quand COORD n'a pas cité ses mots, je l'écris « résumé par COORD » : les mots exacts sont alors à chercher dans `CHEF-MOT-POUR-MOT.md`.
+
+| Date | Instruction | État |
+|---|---|---|
+| 24.12., 11:36, mission d'ouverture écrite par COORD sur son ordre | Texte en partie 1 : trouver chaque fonction sans écran, la remettre, corriger tout le CSS de mes modules | **Faite** au 25.12., 16:05, puis à reprendre à chaque nouvelle ligne |
+| 24.12. | « il faille peut-être avoir une option de telle en sorte que ça lui soit proposé avant qu'il n'appuie sur plan senden » | **Faite**, train 28 |
+| 24.12. | « Le Chef ne veut rien accumuler » (résumé par COORD) | **Faite** : petits lots |
+| 24.12., 15:45 | « Quand tu ajoutes un écran, tu dois faire attention au CSS. C'est obligatoire. Ce ne sont que des écrans premium qui doivent être à la production. » | **Faite** pour mes écrans, avis CSS-BUERO et MA-TELEFON |
+| 24.12., 16:24 | « c'est interdit de se donner des limites. Là où ils doivent toucher le code, là où ils doivent toucher ou avoir accès à quelque chose qui relève de leur travail, ils doivent le faire. Ils ne doivent pas se mettre des limites ni des règles de prudence. […] Là où ils doivent faire leur travail en profondeur, ils doivent pouvoir le faire en profondeur, sans règles de prudence. » | Consigne permanente |
+| 24.12., 17:15 | « fais attention au CSS » | Consigne permanente |
+| 24.12. | L'assistant s'appelle Wily, voix d'homme (résumé par COORD) | **Faite** dans mes textes ; le renommage général était à S5 |
+| 24.12. | Prouver que tous les coûts réels arrivent dans la Statistik (résumé par COORD) | **Faite** : une même somme aux six endroits, au banc ; tableau dans `AUDIT-STATISTIK-1224.md`. Les prix absents restent à saisir par le bureau |
+| 24.12., 23:08 | Chaque problème du Zwilling a ses boutons, un appui le règle, avec des alternatives (résumé par COORD) | **Faite** pour ma part |
+| 25.12., nuit | Le concept « un dossier, du problème à la preuve », amélioré (résumé par COORD) ; ma part : V7 | **Faite**, trains 45 à 47 |
+| 25.12., vers 09:20 | Les écrans cachés ou cassés par nos habillages reviennent comme avant (résumé par COORD) | **Faite** pour Lage, Wochenplan, Koordination, Durchführung, Projekte, Projektierung, Team (`05d14923718`) |
+| 25.12., 13:18 et 13:30 | Planification et salaire : toujours des propositions, seule l'Einsatzleitung planifie (résumé par COORD) | **Faite**, puis précisée par la ligne suivante |
+| 25.12., 14:52 à 15:20 | 3 est le standard, plus un plafond ; tout se règle, automatique compris ; on n'enlève à personne les droits de son travail (résumé par COORD) | **Faite** : `388cd3ccd8a`, `2aed0b52ac6` |
+| non datée | « continu » (écrit par le Chef dans cette fenêtre) | **Faite** jusqu'à l'arrêt |
+| 26.12., vers 11:20 | Les 7 dimensions de Smart doivent être optimisées (résumé par COORD) ; ma part : Erfahrung | **Faite au banc, pas en ligne** : `c6319528838` |
+| 26.12., 11:48 | « Toutes les fenêtres doivent arrêter et pousser leur travail et donner leur passé. Tout ce qu'ils ont fait, tout ce qu'ils étaient en train de faire et tout ce qu'ils vont faire. Il faut toutes les informations nécessaires parce que tout va continuer dans une autre fenêtre, dans un autre compte. » | **Faite** |
+| 26.12., 12:13 | « Synchronise toi avec ttes lesnfenetres..toutes doivent s aretter et pousser..ecrire leur passé present et futur..parler de tt ce qu ils on appris les erreurs , les interdit , leur erfahrung , ttes mes instructions , les strategies etc..et ca pour ttes les fenetres » | **Faite** : parties 11 à 15 |
+
+## 15. Mes stratégies
+
+**Ce qui marche**
+1. Trouver : ouvrir l'app montée avec un profil précis, appuyer, puis ouvrir l'app avec la personne qui doit recevoir la suite. La faute est presque toujours entre les deux.
+2. Réparer la cause une fois, au centre, puis brancher tous les écrans dessus.
+3. Essayer : écrire d'abord un essai qui échoue sur l'ancien code. Puis le geste dans l'app, l'état relu dans la base du banc, et « Rückgängig ».
+4. Pour l'argent : inventer un mois où chaque source de coût existe une fois, avec une somme connue, et la demander à chaque écran et à Wily.
+5. Mesurer avant de changer, avec le même monde après. Un petit monde ne montre pas la lenteur : 60 chantiers et 400 leçons l'ont montrée.
+6. Livrer : un sujet, une branche, un sha, une image avant et après. Dire quel sha en remplace un autre.
+7. Une autre fenêtre qui relit sans voir ma conclusion trouve ce que je ne vois plus. La contre-épreuve de la Statistik a donné 34 trouvailles.
+
+**Ce qui fait perdre du temps**
+- Lancer deux grosses suites ensemble, ou relancer toute la suite pour un petit changement.
+- Deux fenêtres sur le même fichier sans se parler.
+- Juger un écran sur un essai, ou un nombre sur une seule page.
+
+**Ma recommandation pour la suite**
+Mettre `c6319528838` en ligne et regarder les leçons dans la vraie app. Suivre ensuite la nuit des Lohnkosten et l'envoi du lundi 28.12. Après cela, refaire un tour des modules avec un compte par profil, du geste à la personne qui reçoit.
