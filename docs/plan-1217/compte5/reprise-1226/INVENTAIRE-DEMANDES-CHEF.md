@@ -1,7 +1,7 @@
 # Inventaire de tout ce que le Chef a demandé · 24.12., 11:26 au 26.12., 13:55
 Écrit par l'ancien COORD sur l'ordre du Chef (26.12.) et transmis au nouveau COORD. Les numéros renvoient à `CHEF-MOT-POUR-MOT.md`. Les demandes répétées sont réunies en une ligne.
 
-**64 lignes, relues le 26.12. à 17:20 contre le 67b (3f69a399b1a) : 43 ✅ · 17 🟡 en partie · 4 ❌ pas encore visibles en production.**
+**État du 26.12. à 18:30, après le 68 : 65 lignes avec « Wer ist da? » : 44 ✅ · 16 🟡 en partie · 5 ❌ pas encore visibles en production.** (À 17:20, contre le 67b : 43 · 17 · 4 sur 64.)
 « En ligne » veut dire ici : le commit est dans 3f69a399b1a (`git merge-base --is-ancestor`), et la clé est notée allumée par COORD dans cette page. LOTS-RESTES n'a pas accès à la production et n'a pas rejoué les écrans.
 
 Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tiens cette page à jour après chaque train.**
