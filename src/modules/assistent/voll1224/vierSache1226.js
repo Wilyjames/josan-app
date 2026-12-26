@@ -34,7 +34,8 @@ export function sacheAusSatz(satz, dinge) {
  *  `null` : der Satz will nicht weiter, er geht seinen Weg.
  */
 export function weiterGesagt(satz, { stand = null, welt = {}, tag = null, dinge = dingeMitNamen(welt) } = {}) {
-  const r = andereApp(satz, { namen: dinge.map((d) => d.name) }); if (!r) return null;
+  const m = /^⇢va:(smart|team|zwilling)-(oeffnen|schreiben)-(das|name|nichts)\s+(\S[\s\S]*)$/u.exec(txt(satz)); if (m) satz = m[4];   // der trainierte Leser hat es schon entschieden
+  const r = m ? { app: m[1], tut: m[2], sache: m[3] } : andereApp(satz, { namen: dinge.map((d) => d.name) }); if (!r) return null;
   if (r.sache === "nichts") return { app: r.app, tut: r.tut, sache: null };
   if (r.sache === "das") { const sache = sacheAusStand(stand, dinge); return { app: r.app, tut: r.tut, sache, ...(sache ? {} : { unklar: "das" }) }; }
   const sache = sacheAusSatz(satz, dinge); return { app: r.app, tut: r.tut, sache: sache && tag ? { ...sache, tag } : sache, ...(sache ? {} : { unklar: "name" }) };

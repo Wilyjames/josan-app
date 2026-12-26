@@ -15,7 +15,7 @@ export function angebotFrage(q, { drole = null } = {}) { const s = txt(q); retur
 
 /** « ⇢x:<Klasse> <gesagter Satz> » → ein Satz, den die App schon liest, oder { kopf, mehr, frage, chips } ; `null` : das ist keiner von den dreien. */
 export function xAntwort(ruf, { welt = null, kontext = null, jetzt = new Date() } = {}) {
-  const m = X_RUF.exec(String(ruf || "")), drole = kontext && kontext.drole; if (!m || !drole) return null; const s = txt(m[2]);
+  const m = X_RUF.exec(String(ruf || "")), drole = kontext && kontext.drole; if (!m || !drole || m[1].startsWith("va:")) return null; const s = txt(m[2]);
   if (m[1] === "x:angebot-schreiben") return angebot(s);
   const w = werteImSatz(s, { welt, jetzt }); return m[1] === "x:diagramm-stunden" ? diagrammFrage(w.s || s, w, { drole, jetzt, sicher: true }) : geraetAb(w.s || s, w, { drole, sicher: true });
 }

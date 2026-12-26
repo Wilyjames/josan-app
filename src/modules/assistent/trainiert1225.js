@@ -85,7 +85,7 @@ export const LATTE = { stattAntwort: [0.5, 0.3], stattKarte: [0.62, 0.3], knopf:
 export const FRAGEN = { stattNichts: [0.42, 0.12], stattKarte: [0.45, 0.15], stattWissen: [0.55, 0.2], knopf: 0.6, frag: 0.14 };
 const NOTFALL = /unfall|verletz|blut|112|notarzt|krankenwagen|rettung|bewusstlos|gestürzt|gestuerzt|umgekippt|feuer|brennt|strom(?:schlag|unfall)|überfahren|eingeklemmt|hilfe!/iu;
 /** Was die App nicht führt oder nicht tut, sagen die Regeln schon selbst (koo-f7, « unterwegs ») ; die Werkzeuge der Stadt öffnet « oeffnen ». */
-const EHRLICH = /^(?:(?:ma_)?[wx]|st):/u, EHRLICH_HEUTE = /^(?:koo-f7|unterwegs|oeffnen|g:oeffnen)$/u;
+const EHRLICH = /^(?:(?:ma_)?[wx]|st|va):/u, EHRLICH_HEUTE = /^(?:koo-f7|unterwegs|oeffnen|g:oeffnen)$/u;
 /** Die Regeln suchten einen Namen, der keiner ist (« „Doktor“ finde ich nicht »), oder sagen selbst, dass sie nichts taten : das ist keine Lesart. */
 const KEIN_NAME = /^„(?:[^“]*[^\p{L}“])?(?:doktor|arzt|ärztin|zettel|papier|plan|woche?|schicht|chef|büro|wetter|kunde|auto|\p{L}*(?:leuchten?|lampen?|gitter|baken?|helme?|westen?|nummer|beleg|schein|weg|straße))(?![\p{L}])[^“]*“[^“]*finde\s+ich\s+nicht/iu;
 export const namenlos = (y) => { const k = String((y && y.antwort && y.antwort.kopf) || ""); return /^(?:Das habe ich nicht gemacht|Diese Angabe kenne ich nicht)/u.test(k) || KEIN_NAME.test(k); };

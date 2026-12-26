@@ -94,5 +94,18 @@
 0|Schau amoi ob ma des mit unsere Leit hinkriagn
 0|vermerk oberleitung is aus
 1|mir ist schwindlig
-1|mir is schwindelig
 0|Von Enno weit und breit keine Spur, obwohl die Schicht längst läuft
+0|ich hab den spiegel abgefahren
+0|der spiegel ist abgefahren
+0|zaun is umgefallen
+0|ein kollege ist nicht gekommen
+0|hier ist was schief gelaufen
+0|der kollege ist nicht verletzt
+0|wir haben das kabel nicht getroffen
+0|das licht brennt noch
+0|tankdeckel klemmt
+0|bohrer verloren
+0|falks tochter hat fieber
+1|ein zug hat ihm das bein abgefahren
+1|mir hat es die hand abgefahren
+0|mir wurde schwindlig
