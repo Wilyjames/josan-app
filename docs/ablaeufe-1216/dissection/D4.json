@@ -5982,8 +5982,8 @@
    "appels": [
     "src/modules/chat/components/MaTeamHeld.jsx:75",
     "src/modules/chat/components/MaTeamHeld.jsx:91",
-    "src/modules/maHeute/checkin.js:25",
-    "src/modules/maHeute/checkin.js:29"
+    "src/modules/maHeute/checkin.js:26",
+    "src/modules/maHeute/checkin.js:30"
    ],
    "ecrit": [
     {
@@ -6275,8 +6275,8 @@
    "id": "chat.dispoSenden",
    "titre_de": "Disposition schreibt in den Baustellenfaden",
    "appels": [
-    "src/modules/chat/components/DispoChatFaeden.jsx:363",
-    "src/modules/chat/components/DispoChatFaeden.jsx:458",
+    "src/modules/chat/components/DispoChatFaeden.jsx:364",
+    "src/modules/chat/components/DispoChatFaeden.jsx:476",
     "src/modules/chat/repository.js:1163",
     "src/modules/chat/repository.js:1242",
     "src/modules/chat/repository.js:1256"
@@ -6291,10 +6291,10 @@
      "cible": "nachrichten (mode tables)"
     }
    ],
-   "ecran": "DispoChatFaeden › DispoFaden (src/modules/chat/components/DispoChatFaeden.jsx:279)",
+   "ecran": "DispoChatFaeden › DispoFaden (src/modules/chat/components/DispoChatFaeden.jsx:280)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/modules/chat/logic.js:421 (darfDispoChatSchreiben = plan ∪ material de SCHREIB_BEREICHE, src/lib/roles.js:1095) ; porte src/modules/chat/repository.js:1241 ; écran src/modules/chat/components/DispoChatFaeden.jsx:315",
+   "droit": "src/modules/chat/logic.js:421 (darfDispoChatSchreiben = plan ∪ material de SCHREIB_BEREICHE, src/lib/roles.js:1095) ; porte src/modules/chat/repository.js:1241 ; écran src/modules/chat/components/DispoChatFaeden.jsx:316",
    "lot": "chat"
   },
   {
@@ -6319,7 +6319,7 @@
    "id": "chat.dispoAlsGelesen",
    "titre_de": "Baustellenfaden im Büro als gelesen quittieren",
    "appels": [
-    "src/modules/chat/components/DispoChatFaeden.jsx:353",
+    "src/modules/chat/components/DispoChatFaeden.jsx:354",
     "src/modules/chat/repository.js:1277",
     "src/modules/chat/repository.js:1278"
    ],
@@ -6333,10 +6333,10 @@
      "cible": "konversation_teilnehmer.letzte_lesung_am"
     }
    ],
-   "ecran": "DispoChatFaeden › DispoFaden (src/modules/chat/components/DispoChatFaeden.jsx:351)",
+   "ecran": "DispoChatFaeden › DispoFaden (src/modules/chat/components/DispoChatFaeden.jsx:352)",
    "declencheur": "ouverture d'écran",
    "profil": "einsatzleiter",
-   "droit": "src/modules/chat/logic.js:421 (darfDispoChatSchreiben = plan ∪ material de SCHREIB_BEREICHE, src/lib/roles.js:1095) ; porte src/modules/chat/repository.js:1241 ; écran src/modules/chat/components/DispoChatFaeden.jsx:315 ; jamais en nurLesen (DispoChatFaeden.jsx:352)",
+   "droit": "src/modules/chat/logic.js:421 (darfDispoChatSchreiben = plan ∪ material de SCHREIB_BEREICHE, src/lib/roles.js:1095) ; porte src/modules/chat/repository.js:1241 ; écran src/modules/chat/components/DispoChatFaeden.jsx:316 ; jamais en nurLesen (DispoChatFaeden.jsx:352)",
    "lot": "chat"
   },
   {
@@ -6369,7 +6369,7 @@
    "id": "chat.abteilungAntworten",
    "titre_de": "Abteilung antwortet dem Mitarbeiter im Postfach",
    "appels": [
-    "src/modules/chat/components/DispoChatFaeden.jsx:363",
+    "src/modules/chat/components/DispoChatFaeden.jsx:364",
     "src/modules/chat/pultAntwort.js:97",
     "src/modules/mitteilungen/MsgsView.jsx:78",
     "src/modules/chat/repository.js:1207",
@@ -6385,7 +6385,7 @@
    "ecran": "DispoPosteingang › DispoFaden (src/modules/chat/components/DispoPosteingang.jsx:80) ; MsgsView (src/modules/mitteilungen/MsgsView.jsx:78)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/modules/chat/logic.js:724 (darfAbteilungChat : rôles de CHAT_ABTEILUNGEN l.556-567, master/chefin par sonder.chat_alle_abteilungen l.666) ; porte src/modules/chat/repository.js:1209 ; écran src/modules/chat/components/DispoChatFaeden.jsx:314",
+   "droit": "src/modules/chat/logic.js:724 (darfAbteilungChat : rôles de CHAT_ABTEILUNGEN l.556-567, master/chefin par sonder.chat_alle_abteilungen l.666) ; porte src/modules/chat/repository.js:1209 ; écran src/modules/chat/components/DispoChatFaeden.jsx:315",
    "lot": "chat"
   },
   {
@@ -10619,8 +10619,8 @@
     "src/modules/arbeitsunfall/repository.js:65",
     "src/modules/arbeitsunfall/repository.js:23",
     "src/modules/arbeitsunfall/repository.js:78",
-    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:66",
-    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:126",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:67",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:127",
     "src/modules/arbeitsunfall/foto.js:26"
    ],
    "ecrit": [
@@ -10664,9 +10664,9 @@
    "id": "arbeitsunfall.unfallNachholen",
    "titre_de": "Wartende Unfallmeldungen nachsenden",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:108",
-    "src/modules/arbeitsunfall/repository.js:109",
-    "src/modules/arbeitsunfall/repository.js:108",
+    "src/modules/arbeitsunfall/repository.js:111",
+    "src/modules/arbeitsunfall/repository.js:112",
+    "src/modules/arbeitsunfall/repository.js:111",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:47"
    ],
    "ecrit": [
@@ -10699,7 +10699,7 @@
    "id": "arbeitsunfall.krankVerknuepfen",
    "titre_de": "Krankmeldung mit Unfallmeldung verknüpfen",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:98",
+    "src/modules/arbeitsunfall/repository.js:101",
     "src/modules/ma-einreichen/MaC2Antrag.jsx:90"
    ],
    "ecrit": [
@@ -10723,7 +10723,7 @@
    "id": "arbeitsunfall.verbandbuchBearbeiten",
    "titre_de": "Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige)",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:102",
+    "src/modules/arbeitsunfall/repository.js:105",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:17",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:59",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:62",
@@ -12022,7 +12022,7 @@
      "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
     }
    ],
-   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:900)",
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:901)",
    "bouton": "Assistent KI: an / aus",
    "declencheur": "clic",
    "suivants": [],
@@ -12091,7 +12091,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:806) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:333)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:807) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:333)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -12626,9 +12626,9 @@
    "id": "assistent.entwurfVorbereiten",
    "titre_de": "Auftrag als Entwurf vorbereiten (wartet auf Ja)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:600",
-    "src/modules/assistent/components/AssistentFrage.jsx:600",
-    "src/modules/assistent/components/AssistentFrage.jsx:600",
+    "src/modules/assistent/components/AssistentFrage.jsx:601",
+    "src/modules/assistent/components/AssistentFrage.jsx:601",
+    "src/modules/assistent/components/AssistentFrage.jsx:601",
     "src/modules/assistent/handeln.js:95",
     "src/modules/assistent/handeln.js:197"
    ],
@@ -12668,7 +12668,7 @@
    "id": "assistent.befehlAblehnen",
    "titre_de": "Auftrag ablehnen (Nein)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:670",
+    "src/modules/assistent/components/AssistentFrage.jsx:671",
     "src/modules/assistent/handeln.js:203"
    ],
    "ecrit": [
@@ -12717,8 +12717,8 @@
    "id": "assistent.auftragAusfuehren",
    "titre_de": "Auftrag nach Ja ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:662",
-    "src/modules/assistent/components/AssistentFrage.jsx:664",
+    "src/modules/assistent/components/AssistentFrage.jsx:663",
+    "src/modules/assistent/components/AssistentFrage.jsx:665",
     "src/modules/assistent/handeln.js:281",
     "src/lib/assistent/auftragLauf.js:224"
    ],
@@ -12809,7 +12809,7 @@
    "id": "assistent.auftragZuruecknehmen",
    "titre_de": "Ausgeführten Auftrag rückgängig machen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:675",
+    "src/modules/assistent/components/AssistentFrage.jsx:676",
     "src/modules/assistent/vollHandelnTueren.js:85",
     "src/lib/assistent/auftragLauf.js:328"
    ],
@@ -12838,7 +12838,7 @@
    "appels": [
     "src/modules/assistent/vollHandelnTueren.js:77",
     "src/modules/assistent/vollHandelnTueren.js:94",
-    "src/modules/assistent/components/AssistentFrage.jsx:819"
+    "src/modules/assistent/components/AssistentFrage.jsx:820"
    ],
    "ecrit": [
     {
@@ -12873,7 +12873,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:802",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:803",
      "quoi": "meldung du relais (porte sende)",
      "devrait": false
     },
@@ -12889,8 +12889,8 @@
    "id": "assistent.relaisSenden",
    "titre_de": "Frage an den zuständigen Profil weitergeben (Relais)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:806",
-    "src/modules/assistent/components/AssistentFrage.jsx:806",
+    "src/modules/assistent/components/AssistentFrage.jsx:807",
+    "src/modules/assistent/components/AssistentFrage.jsx:807",
     "src/modules/smart/relaisRepository.js:42"
    ],
    "ecrit": [
@@ -12946,7 +12946,7 @@
    "id": "assistent.gesteAusfuehren",
    "titre_de": "Vorgeschlagene Geste ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:823",
+    "src/modules/assistent/components/AssistentFrage.jsx:824",
     "src/lib/assistent/geste.js:74",
     "src/lib/assistent/geste.js:84"
    ],
@@ -12985,8 +12985,8 @@
    "id": "assistent.auftragAnnehmen",
    "titre_de": "Auftrag aus der Liste annehmen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:838",
-    "src/modules/assistent/components/AssistentFrage.jsx:843"
+    "src/modules/assistent/components/AssistentFrage.jsx:839",
+    "src/modules/assistent/components/AssistentFrage.jsx:844"
    ],
    "ecrit": [
     {
@@ -13027,7 +13027,7 @@
    "id": "assistent.auftragVerwerfen",
    "titre_de": "Auftrag aus der Liste verwerfen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:852"
+    "src/modules/assistent/components/AssistentFrage.jsx:853"
    ],
    "ecrit": [
     {
@@ -13066,8 +13066,8 @@
    "id": "assistent.dauerauftragAnlegen",
    "titre_de": "Dauerauftrag anlegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:707",
-    "src/modules/assistent/components/AssistentFrage.jsx:709"
+    "src/modules/assistent/components/AssistentFrage.jsx:708",
+    "src/modules/assistent/components/AssistentFrage.jsx:710"
    ],
    "ecrit": [
     {
@@ -13103,7 +13103,7 @@
    "id": "assistent.dauerauftragStand",
    "titre_de": "Dauerauftrag pausieren, fortsetzen oder beenden",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:717"
+    "src/modules/assistent/components/AssistentFrage.jsx:718"
    ],
    "ecrit": [
     {
@@ -13139,9 +13139,9 @@
    "id": "assistent.dauerauftragGetan",
    "titre_de": "Dauerauftrag-Termin als erledigt buchen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:654",
-    "src/modules/assistent/components/AssistentFrage.jsx:604",
-    "src/modules/assistent/components/AssistentFrage.jsx:666"
+    "src/modules/assistent/components/AssistentFrage.jsx:655",
+    "src/modules/assistent/components/AssistentFrage.jsx:605",
+    "src/modules/assistent/components/AssistentFrage.jsx:667"
    ],
    "ecrit": [
     {
@@ -13266,8 +13266,8 @@
    "id": "assistent.rueckmeldungGeben",
    "titre_de": "Antwort als hilfreich / nicht hilfreich bewerten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:866",
-    "src/modules/assistent/components/AssistentFrage.jsx:866",
+    "src/modules/assistent/components/AssistentFrage.jsx:867",
+    "src/modules/assistent/components/AssistentFrage.jsx:867",
     "src/modules/assistent/lernenRepository.js:29",
     "src/modules/assistent/lernenRepository.js:68"
    ],
@@ -13310,7 +13310,7 @@
    "id": "assistent.lernenZuruecksetzen",
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:869",
+    "src/modules/assistent/components/AssistentFrage.jsx:870",
     "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
@@ -22855,7 +22855,7 @@
      "soll": false
     }
    ],
-   "endSignal": "src/modules/maHeute/checkin.js:25 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (réponse envoyée)",
+   "endSignal": "src/modules/maHeute/checkin.js:26 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (réponse envoyée)",
    "kette": "les Anforderungen viennent d'un Ablauf Dispo hors lot (anforderungen) ; aucun niveau partagé",
    "schritte": [
     {
@@ -23008,7 +23008,7 @@
     "ou": "src/modules/chat/repository.js:1122"
    },
    "erkennung": {
-    "heute": "src/modules/chat/repository.js:1003 (cloche) ; src/modules/chat/components/DispoChatFaeden.jsx:113 (fokusKonvId ouvre le fil)",
+    "heute": "src/modules/chat/repository.js:1003 (cloche) ; src/modules/chat/components/DispoChatFaeden.jsx:114 (fokusKonvId ouvre le fil)",
     "brancher": "événement Netz « chat.frage_offen » quand un fil de chantier reste sans réponse du bureau au-delà d'un délai"
    },
    "signal_aus": [
@@ -23033,7 +23033,7 @@
      "profil": "einsatzleiter",
      "ecran": "DispoFaden",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/chat/components/DispoChatFaeden.jsx:353 (effet à l'ouverture et à chaque message)",
+     "auto_beleg": "src/modules/chat/components/DispoChatFaeden.jsx:354 (effet à l'ouverture et à chaque message)",
      "stufen": {
       "1": "compter le non-lu",
       "2": "aucun",
@@ -23045,7 +23045,7 @@
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "4": "src/modules/chat/components/DispoChatFaeden.jsx:353 (effet à l'ouverture et à chaque message)",
+      "4": "src/modules/chat/components/DispoChatFaeden.jsx:354 (effet à l'ouverture et à chaque message)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     },
@@ -23071,7 +23071,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/DispoChatFaeden.jsx:363 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/DispoChatFaeden.jsx:364 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
@@ -23149,7 +23149,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/DispoChatFaeden.jsx:363 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/DispoChatFaeden.jsx:364 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
@@ -28468,7 +28468,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:134)",
+      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:135)",
       "schwelle": "écart > 10 min entre les deux horodatages du même pointage",
       "sichtbar": "cloche checkin_korrigiert au MA, Verlauf",
       "zurueck": "nouvelle correction (même porte)"
@@ -28578,7 +28578,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:91)",
+      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:94)",
       "schwelle": "une seule déclaration des 3 derniers jours",
       "sichtbar": "case pré-cochée sur la Krankmeldung",
       "zurueck": "fehlt (pas de déliaison)"
@@ -30402,10 +30402,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:806"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:807"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:806 (écrit avec l'envoi de la cloche)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:807 (écrit avec l'envoi de la cloche)",
     "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
    },
    "signal_aus": [
@@ -30441,7 +30441,7 @@
      "profil": "einsatzleiter",
      "ecran": "AssistentFrage › Relais",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:806",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:807",
      "stufen": {
       "1": "écrire le relais avec la cloche (fait)",
       "2": "proposer le profil cible",
@@ -30450,7 +30450,7 @@
       "5": "apprendre qui répond à quoi"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:806 (automatique avec l'envoi)",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:807 (automatique avec l'envoi)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -30685,7 +30685,7 @@
       ]
      ],
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:600 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:601 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
      "stufen": {
       "1": "Ligne « wartet auf Ja » dans la Lage/Kompass (wartendeEntwuerfe)",
       "2": "Brouillon préparé, l'écran du geste ouvert seulement (niveau de la ligne < requis)",
@@ -30728,7 +30728,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:79",
       "2": "src/lib/assistent/wissen/vollHandeln.js:162",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:662",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:663",
       "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:155)",
       "5": "Regler ohne Wirkung — jaMessen écrit la mesure mais ne règle aucun niveau (vollHandelnTueren.js:16)"
      }
@@ -30755,7 +30755,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftragKarte.jsx:139",
       "2": "src/modules/assistent/components/AuftragKarte.jsx:141",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:675",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:676",
       "4": "Regler ohne Wirkung — aucun retour automatique ; seul l'écran est remis (planBestaetigt.js:144)",
       "5": "Regler ohne Wirkung — la mesure korrigiert n'abaisse aucun niveau"
      }
@@ -30771,10 +30771,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:570"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:571"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:570 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:571 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
     "brancher": "Faire produire l'ordre par le jumeau sur un fait (file zwilling_fakten / Lage) : zustandLesen → auftragAusSatz → entwurfMerken, sans phrase"
    },
    "signal_aus": [
@@ -30932,7 +30932,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/zustaendig.js:95",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:339",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:802",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:803",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucune lecture des réponses pour régler le relais"
      }
@@ -30945,17 +30945,17 @@
    "ereignis": {
     "art": "signal",
     "quoi": "refus de droit dans une réponse de Wily",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:785"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:786"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:783 (relaisFuer au rendu de la réponse)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:784 (relaisFuer au rendu de la réponse)",
     "brancher": null
    },
    "signal_aus": [
     {
      "art": "glocke",
      "typ": "meldung relais (porte sende)",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:802",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:803",
      "soll": false
     },
     {
@@ -31011,7 +31011,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AssistentFrage.jsx:348",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:351",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:823",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:824",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucun apprentissage des gestes"
      }
@@ -31089,7 +31089,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:65",
       "2": "src/modules/assistent/components/AuftraegeListe.jsx:98",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:838",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:839",
       "4": "Regler ohne Wirkung — aucun délai ne déclenche l'exécution",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31154,7 +31154,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:112",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:132",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:709",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:710",
       "4": "Regler ohne Wirkung — aucune création automatique",
       "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
      }
@@ -31164,7 +31164,7 @@
      "profil": "einsatzleiter",
      "ecran": "Wily › Heute → fil",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:654 (dauerGetan appelé après le oui l.532 ou le non l.535)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:655 (dauerGetan appelé après le oui l.532 ou le non l.535)",
      "stufen": {
       "1": "« fällig seit » dans Heute",
       "2": "« Jetzt vorbereiten »",
@@ -31175,7 +31175,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:102",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:105",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:923",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:924",
       "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31341,7 +31341,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/RueckmeldungLeiste.jsx:52",
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:857",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:858",
       "4": "Regler ohne Wirkung — aucun avis implicite",
       "5": "src/modules/assistent/lernenRepository.js:89"
      }
@@ -31366,9 +31366,9 @@
       "5": "Oublier les refus anciens"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:1091",
-      "2": "src/modules/assistent/components/AssistentFrage.jsx:1096",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:869",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:1092",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:1097",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:870",
       "4": "Regler ohne Wirkung — aucune remise automatique",
       "5": "Regler ohne Wirkung — aucun oubli dans le temps"
      }
@@ -31379,10 +31379,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "réponse affichée sous une question",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:1032"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:1033"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:1032 (zeigtRueckmeldung)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:1033 (zeigtRueckmeldung)",
     "brancher": null
    },
    "signal_aus": [
@@ -35673,9 +35673,9 @@
     "src/modules/arbeitsunfall/warteschlange.js:38",
     "src/modules/arbeitsunfall/warteschlange.js:46",
     "src/modules/arbeitsunfall/warteschlange.js:48",
-    "src/modules/arbeitsunfall/warteschlange.js:58",
-    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:98",
-    "src/modules/arbeitsunfall/repository.js:89"
+    "src/modules/arbeitsunfall/warteschlange.js:59",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:99",
+    "src/modules/arbeitsunfall/repository.js:92"
    ],
    "raison": "brouillon local hors ligne (localStorage, clé par uid) : mise en file, retrait après envoi, marque d'erreur, « Verwerfen » par le MA",
    "lot": "antraege"
@@ -35753,7 +35753,7 @@
   {
    "id": "assistent.verlaufMerken",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:642"
+    "src/modules/assistent/components/AssistentFrage.jsx:643"
    ],
    "raison": "Historique des questions sur l'appareil (gedaechtnis.js ; sur le compte sous josan.gedaechtnis) : mémoire d'affichage, pas un geste métier.",
    "lot": "assistent"
@@ -35761,7 +35761,7 @@
   {
    "id": "assistent.favoritUmschalten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:874"
+    "src/modules/assistent/components/AssistentFrage.jsx:875"
    ],
    "raison": "Favori d'une question (étoile), préférence de l'appareil.",
    "lot": "assistent"
@@ -35769,7 +35769,7 @@
   {
    "id": "assistent.verlaufLeeren",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:955"
+    "src/modules/assistent/components/AssistentFrage.jsx:956"
    ],
    "raison": "Effacer l'historique de l'appareil : préférence locale.",
    "lot": "assistent"
@@ -35777,7 +35777,7 @@
   {
    "id": "assistent.diktatErlauben",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:775",
+    "src/modules/assistent/components/AssistentFrage.jsx:776",
     "src/modules/assistent/stimme.js:47"
    ],
    "raison": "Accord du micro stocké en localStorage (josan:assistent:stimme) : préférence de l'appareil.",
@@ -35786,7 +35786,7 @@
   {
    "id": "assistent.planSatzAblegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:959"
+    "src/modules/assistent/components/AssistentFrage.jsx:960"
    ],
    "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:28) ; rien n'est écrit au plan.",
    "lot": "assistent"
@@ -36409,7 +36409,7 @@
   },
   {
    "appels": [
-    "src/modules/antraege/checkinStatus.js:123",
+    "src/modules/antraege/checkinStatus.js:124",
     "src/modules/antraege/hooks.js:23"
    ],
    "raison": "lectures : RPC ma_status_lesen ; requête de la corbeille (papierkorb)",
@@ -37394,12 +37394,12 @@
    "lot": "dateien"
   },
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:98",
+   "ort": "src/modules/arbeitsunfall/repository.js:101",
    "raison": "krankVerknuepfen → rpc() helper : écriture RPC non détectée par le grep (appel via rpc(name, args))",
    "lot": "antraege"
   },
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:102",
+   "ort": "src/modules/arbeitsunfall/repository.js:105",
    "raison": "bearbeiten → RPC verbandbuch_bearbeiten : écriture non détectée",
    "lot": "antraege"
   },
@@ -43735,7 +43735,7 @@
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43743,7 +43743,7 @@
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43751,7 +43751,7 @@
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43759,7 +43759,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43767,7 +43767,7 @@
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43775,7 +43775,7 @@
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43783,7 +43783,7 @@
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43791,7 +43791,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
