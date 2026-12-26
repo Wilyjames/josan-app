@@ -1,0 +1,107 @@
+// « Wer ist da? » · A4, 26.12.2026 — la feuille que l'Einsatzleiter tient chaque semaine : une ligne par personne, deux gros choix.
+//  Un appui enregistre, « Rückgängig » reste au bas de la feuille. Le reste (jours, « bis », mot, « Arbeitet nicht mehr hier ») n'apparaît que si on le demande.
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { tt } from "../../i18n.js";
+import { DAYS_S, berlinDatum } from "../../lib/dates.js";
+import { GRUENDE, gesteZeilen, gruppen, klarDa, kwVon, personLage, plusTage, pruefenZeilen, tageDer, wochentag, zaehlen } from "./form.js";
+import "./blatt.css";
+
+const kurz = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+const kuerzel = (name) => name.split(/[\s-]+/).filter(Boolean).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
+const tageText = (tage) => tage.map((t) => tt(DAYS_S[wochentag(t) - 1])).join(", ");
+
+/** Was unter dem Namen steht : der Grund für den Blick zuerst, sonst eine ruhige Zeile. */
+function Zeile2({ l }) {
+  if (l.stand === "weg") return <span className="wid-w">{tt("Arbeitet nicht mehr hier")} · {tt("die Verwaltung trägt den Austritt ein")}</span>;
+  if (l.nein.length) return <span className="wid-w ist-frage">{tt("Hat selbst Nein gesagt")}: {tageText(l.nein)}</span>;
+  if (l.fort.length) return <span className="wid-w">{tt(l.art === "krank" ? "Krank gemeldet" : "Urlaub")}{l.ganzFort ? "" : `: ${tageText(l.fort)}`}</span>;
+  if (l.lange && l.stand !== "nicht") return <span className="wid-w ist-frage">{l.seit == null ? tt("Noch nie im Plan. Noch da?") : `${tt("Seit")} ${l.seit} ${tt("Wochen keine Schicht. Noch da?")}`}</span>;
+  if (l.stand === "teils") return <span className="wid-w">{tt("Nicht da")}: {l.tageNicht.map((n) => tt(DAYS_S[n - 1])).join(", ")}{l.z.grund ? ` · ${tt(l.z.grund)}` : ""}</span>;
+  if (l.stand === "nicht" && l.z.grund) return <span className="wid-w">{tt(l.z.grund)}</span>;
+  return <span className="wid-w">{l.imPlan ? `${l.imPlan} ${tt(l.imPlan === 1 ? "Schicht in dieser Woche" : "Schichten in dieser Woche")}` : l.funktion ? tt(l.funktion) : tt("Zuletzt im Plan") + ` ${kurz(l.letzte)}`}</span>;
+}
+
+function Genauer({ l, woche, setzen }) {
+  const alle = tageDer(woche), aus = new Set(l.stand === "nicht" ? [1, 2, 3, 4, 5, 6, 7] : l.tageNicht), [bis, setBis] = useState("");
+  const tag = (n) => { const s = new Set(aus); if (s.has(n)) s.delete(n); else s.add(n); setzen(l, s.size ? { stand: "nicht", tage: [...s], grund: l.z && l.z.grund } : { stand: "da" }); };
+  return (
+    <div className="wid-mehr">
+      <p className="wid-t">{tt("An diesen Tagen nicht da")}</p>
+      <div className="wid-tage">{alle.map((t, i) => <button key={t} type="button" aria-pressed={aus.has(i + 1)} onClick={() => tag(i + 1)}><b>{tt(DAYS_S[i])}</b><span>{t.slice(8, 10)}</span></button>)}</div>
+      <p className="wid-t">{tt("Warum? Freiwillig.")}</p>
+      <div className="wid-worte">{GRUENDE.map((g) => { const an = !!(l.z && l.z.grund === g); return <button key={g} type="button" aria-pressed={an} onClick={() => setzen(l, { stand: "nicht", tage: l.tageNicht, grund: an ? null : g })}>{tt(g)}</button>; })}</div>
+      <label className="wid-bis"><span>{tt("Nicht da bis einschließlich")}</span>
+        <input type="date" min={woche} value={bis} onChange={(e) => { setBis(e.target.value); if (e.target.value >= woche) setzen(l, { stand: "nicht", bis: e.target.value, grund: l.z && l.z.grund }); }} /></label>
+      <button type="button" className="wid-weg" onClick={() => setzen(l, { stand: "weg" })}>{tt("Arbeitet nicht mehr hier")}</button>
+      <p className="wid-hin">{tt("Nichts wird gelöscht. Die Person wird nicht mehr vorgeschlagen, und die Verwaltung bekommt die Aufgabe, den Austritt einzutragen.")}</p>
+    </div>);
+}
+
+function Person({ l, woche, setzen, offen, umschalten, darf }) {
+  const wahl = l.stand || (l.start && l.start.stand), vor = !l.stand && !!l.start, da = wahl === "da" || wahl === "teils", nicht = wahl === "nicht";
+  return (
+    <li className="wid-p" data-stand={l.stand || "offen"} data-ma={l.id}>
+      <span className="wid-k" aria-hidden="true">{kuerzel(l.name)}</span>
+      <span className="wid-n"><b>{l.name}</b><Zeile2 l={l} />{vor ? <span className="wid-vor">{tt("wie letzte Woche")}</span> : null}</span>
+      {l.ganzFort ? null : l.stand === "weg"
+        ? darf && <button type="button" className="wid-zur" onClick={() => setzen(l, { stand: "da" })}>{tt("Doch noch hier")}</button>
+        : <>
+          <span className="wid-wahl" role="group" aria-label={l.name} data-vor={vor ? "" : undefined}>
+            <button type="button" className="ist-da" disabled={!darf} aria-pressed={!vor && da} data-an={da ? "" : undefined} onClick={() => setzen(l, { stand: "da" })}>{tt("Verfügbar")}</button>
+            <button type="button" className="ist-nicht" disabled={!darf} aria-pressed={!vor && nicht} data-an={nicht ? "" : undefined} onClick={() => setzen(l, { stand: "nicht" })}>{tt("Nicht verfügbar")}</button>
+          </span>
+          {darf && <button type="button" className="wid-auf" aria-expanded={offen} aria-label={`${tt("Genauer")}: ${l.name}`} onClick={umschalten}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>}
+        </>}
+      {offen && !l.ganzFort && l.stand !== "weg" ? <Genauer l={l} woche={woche} setzen={setzen} /> : null}
+    </li>);
+}
+
+const Gruppe = ({ titel, liste, kinder, still = false }) => (liste.length ? <section className="wid-g" data-still={still ? "" : undefined}><h3>{titel}<span>{liste.length}</span></h3><ul>{liste.map(kinder)}</ul></section> : null);
+
+/** `schreiben(zeilen)` → { ok, vorher } ; `pruefen(woche)` ; `personen` : id, name, funktion, urlaub, krank, selbst, letzte, imPlan. */
+export default function Blatt({ woche, setWoche, heute, personen, zeilen, geprueft = null, darf = false, liest = false, fehler = "", schreiben, pruefen, zu, imDokument = true }) {
+  const [suche, setSuche] = useState(""), [nurOffen, setNurOffen] = useState(false), [offen, setOffen] = useState(null), [leiste, setLeiste] = useState(null), kasten = useRef(null);
+  const lagen = useMemo(() => personen.map((p) => personLage(p, { zeilen, woche, heute })), [personen, zeilen, woche, heute]);
+  const n = useMemo(() => zaehlen(lagen), [lagen]), g = useMemo(() => gruppen(lagen, { suche, nurOffen }), [lagen, suche, nurOffen]), klar = useMemo(() => klarDa(lagen), [lagen]);
+  const vorlage = useMemo(() => pruefenZeilen({ personen: lagen.filter((l) => !l.ganzFort), zeilen, woche }), [lagen, zeilen, woche]);
+  useEffect(() => { const f = (e) => { if (e.key === "Escape") zu(); }; window.addEventListener("keydown", f); if (kasten.current) kasten.current.focus(); return () => window.removeEventListener("keydown", f); }, [zu]);
+  useEffect(() => { if (!leiste) return undefined; const u = setTimeout(() => setLeiste(null), leiste.schlecht ? 12000 : 8000); return () => clearTimeout(u); }, [leiste]);
+  const tun = async (neue, text) => { const r = await schreiben(neue); setLeiste(r && r.ok ? { text, vorher: r.vorher } : { text: (r && r.text) || tt("Nicht gespeichert. Versuche es noch einmal."), schlecht: true }); };
+  const setzen = (l, w) => tun(gesteZeilen({ maId: l.id, woche, ...w }), `${l.name}: ${tt(w.stand === "da" ? "verfügbar" : w.stand === "weg" ? "arbeitet nicht mehr hier" : w.bis ? "nicht verfügbar bis" : (w.tage || []).length && w.tage.length < 7 ? "an einzelnen Tagen nicht da" : "nicht verfügbar")}${w.bis ? ` ${berlinDatum(w.bis)}` : ""}`);
+  const zurueck = async () => { const v = leiste.vorher; setLeiste(null); const r = await schreiben(v); if (!r || !r.ok) setLeiste({ text: (r && r.text) || tt("Nicht zurückgenommen."), schlecht: true }); };
+  const fertig = async () => { if (vorlage.length) await tun(vorlage, `${vorlage.length} ${tt("wie letzte Woche übernommen")}`); await pruefen(woche); };
+  const zeile = (l) => <Person key={l.id} l={l} woche={woche} setzen={setzen} darf={darf} offen={offen === l.id} umschalten={() => setOffen(offen === l.id ? null : l.id)} />;
+  const summe = Math.max(1, lagen.length), leer = !g.ansehen.length && !g.alle.length && !g.fort.length && !g.weg.length;
+  const blatt = (
+    <div className="wid" role="dialog" aria-modal="true" aria-label={tt("Wer ist da?")} data-anker="verfuegbarkeit.blatt" onClick={(e) => { if (e.target === e.currentTarget) zu(); }}>
+      <div className="wid-b" ref={kasten} tabIndex={-1}>
+        <header className="wid-h">
+          <div className="wid-h1"><h2>{tt("Wer ist da?")}</h2><button type="button" className="wid-x" aria-label={tt("Schließen")} onClick={zu}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
+          <div className="wid-wo"><button type="button" aria-label={tt("Vorherige Woche")} onClick={() => setWoche(plusTage(woche, -7))}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+            <span><b>{tt("KW")} {kwVon(woche)}</b><i>{kurz(woche)} – {berlinDatum(plusTage(woche, 6))}</i></span>
+            <button type="button" aria-label={tt("Nächste Woche")} onClick={() => setWoche(plusTage(woche, 7))}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button></div>
+          <div className="wid-z" data-anker="verfuegbarkeit.zahl"><span><b>{n.da}</b>{tt("verfügbar")}</span><span><b>{n.nicht}</b>{tt("nicht")}</span>{n.fort ? <span><b>{n.fort}</b>{tt("Urlaub, krank")}</span> : null}<span className="ist-offen"><b>{n.offen}</b>{tt("nicht geprüft")}</span></div>
+          <div className="wid-bal" aria-hidden="true"><i data-a="da" style={{ width: `${n.da / summe * 100}%` }} /><i data-a="nicht" style={{ width: `${n.nicht / summe * 100}%` }} /><i data-a="fort" style={{ width: `${n.fort / summe * 100}%` }} /></div>
+        </header>
+        <div className="wid-l">
+          <div className="wid-s"><input type="search" value={suche} placeholder={tt("Name suchen")} aria-label={tt("Name suchen")} onChange={(e) => setSuche(e.target.value)} />
+            <button type="button" aria-pressed={nurOffen} onClick={() => setNurOffen(!nurOffen)}>{tt("Nur nicht geprüfte")}</button></div>
+          {fehler ? <p className="wid-f" role="alert">{fehler}</p> : null}
+          {liest ? <p className="wid-leer" role="status">{tt("Wird gelesen …")}</p> : null}
+          {!liest && darf && klar.length > 1 && !suche && <div className="wid-klar"><span><b>{klar.length} {tt("Personen arbeiten gerade")}</b>{tt("Schicht in dieser Woche oder in den letzten vier.")}</span>
+            <button type="button" onClick={() => tun(klar.flatMap((l) => gesteZeilen({ maId: l.id, woche, stand: "da" })), `${klar.length} ${tt("Personen verfügbar")}`)}>{tt("Alle verfügbar")}</button></div>}
+          {!liest && <>
+            <Gruppe titel={tt("Bitte ansehen")} liste={g.ansehen} kinder={zeile} />
+            <Gruppe titel={tt("Alle anderen")} liste={g.alle} kinder={zeile} />
+            <Gruppe titel={tt("Urlaub und krank")} liste={g.fort} kinder={zeile} still />
+            <Gruppe titel={tt("Arbeiten nicht mehr hier")} liste={g.weg} kinder={zeile} still />
+            {leer ? <p className="wid-leer">{suche ? tt("Niemand mit diesem Namen.") : nurOffen ? tt("Alle sind geprüft.") : tt("Keine Mitarbeiter gelesen.")}</p> : null}</>}
+        </div>
+        {leiste ? <div className="wid-u" role={leiste.schlecht ? "alert" : "status"} data-schlecht={leiste.schlecht ? "" : undefined}><span>{leiste.text}</span>{leiste.vorher ? <button type="button" onClick={zurueck}>{tt("Rückgängig")}</button> : null}</div> : null}
+        {darf ? <footer className="wid-fu">{geprueft ? <span className="wid-gut">{tt("Woche geprüft")} · {geprueft.von_name} · {berlinDatum(geprueft.am)}</span> : <span>{vorlage.length ? `${vorlage.length} ${tt("wie letzte Woche")}` : n.offen ? `${n.offen} ${tt("noch nicht geprüft")}` : tt("Alle haben eine Antwort.")}</span>}
+          <button type="button" className="wid-ok" disabled={liest || (!!geprueft && !vorlage.length)} onClick={fertig}>{tt("Woche geprüft")}</button></footer> : <footer className="wid-fu"><span>{tt("Nur ansehen. Eintragen kann die Einsatzleitung.")}</span></footer>}
+      </div>
+    </div>);
+  return imDokument && typeof document !== "undefined" ? createPortal(blatt, document.body) : blatt;
+}
