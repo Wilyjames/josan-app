@@ -95,3 +95,9 @@ Pars de **c4/wily-eins-1225** (elle contient le train 53). Trois fichiers sont �
 - Prêt : écris-moi ton sha (S1), je réunis, je joue tout, COORD reçoit un seul sha.
 
 **Garde planning et paie : retirée** (Chef, 14:56 et 15:20). Un ordre dit à Wily EST la demande : un « Ja » suffit, aussi pour plusieurs cartes. Seuls les droits d'écriture du profil décident. N'écris nulle part « nur die Einsatzleitung » ni « nie von allein ».
+
+## Mesure A4, 26.12., 07:50 (16389497b82)
+- Laboratoire : 3258 phrases sur 3363 mènent à la bonne carte (97 %).
+- Nouveau : `voll1224/nichtsVerloren1226.js` complète la phrase de la carte, quel que soit le lecteur. Valeurs dites et perdues : 307 avant, 106 maintenant ; une grande partie des 106 sont d'anciennes valeurs que la personne corrige elle-même.
+- Ratés de POIDS-27d948a492a, classes B, C, D de A4 : douze réparés, essais avec d'autres phrases que celles de l'examen (`a4-ratees-1226.test.js`).
+- Entraînement : `wily-examen/SAETZE-A4-1226.tsv` (115 phrases), `wily-examen/SAETZE-NEUE-KLASSEN-A4.tsv` (62, classe neuve `x:angebot-schreiben`, titre proposé pour klassen.json : « Erstell ein Angebot für einen Kunden »).
