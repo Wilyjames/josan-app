@@ -44,6 +44,9 @@ export const THEMEN = [
   ["ln-f12", "KB!", "abrechnen|abrechnungsreif|abrechenbar"],
   ["lohn-f16", "P!", "geld|lohn|gehalt bekommen|bezahlt|uberwiesen|ausgezahlt !@tank !vorschuss* !urlaub* !mehr !zuletzt", "bezahlt", "lohn,chefin,master"],
   ["koo-f7", "", "stunde kostet|kosten mann|person|mitarbeiter|leiharbeiter", "stundenkosten"],
+  ["wi-f10", "", "kunde|kunden uberweisen|zahlen|bezahlen|begleichen noch|mussen|insgesamt +uns +was !wer !welche !lang* !tage !schnell* !nachtrag* !stunden"],
+  ["fuel-f9", "", "@tank verweigert|verboten|untersagt|abgelehnt|abgeschlagen|zuruckgewiesen|nicht_erlaubt|nicht_genehmigt|nicht_bewilligt !@beleg !fragen"],   // Z2 26.12 : das Wort für Nein fehlte, « wurde jemandem das Tanken verweigert » bekam die Summe
+  ["fuel-f5", "", "@tank hinschauen|aufpassen|achten|komisch*|seltsam*|merkwurdig*|verdachtig*|faul !geworden"],
   ["fuel-f20", "F!B", "verbraucht|getankt|geschluckt|vertankt !schnitt !kilometer !km +liter"],
   ["fuel-f20", "P!", "tankung*|getankt|tanken|tankgeld @bezahlt|erstattet|ausgezahlt"],
   ["fz-f20", "F!", "vergeben|belegt|besetzt", "angaben"],
@@ -67,7 +70,7 @@ export const THEMEN = [
   ["koo-f7", "", "beworben|bewerbung*|bewerber*", "bewerbung"],
   ["ma-f26", "", "beantragt was|habe|meine"],
   // Z0, dritte Prüfung (25.12.) : das Thema war da, der Satz fand es nicht
-  ["wi-f13", "", "wem|kunde|kunden|auftraggeber @umsatz|geschaft|geld @meist|@wenigst +machen +mit !stunden !@rechnung"],
+  ["wi-f13", "", "wem|kunde|kunden|auftraggeber @umsatz|geschaft|geld|gebracht|eingebracht|bringt @meist|@wenigst +machen +mit !stunden !@rechnung"],
   ["plan-f21", "", "konflikt*|doppelbeleg*|uberschneid*|doppelschicht*|doppelt_eingeteilt|doppelt_verplant +plan +wochenplan +gibt !bett* !@haus !@auto !@beleg !@tank !fahrt*"],
   ["plan-f21", "", "gleichzeitig|gleichen_zeit|selben_zeit zwei|zweimal|mehrere baustellen|orten|schichten|eingeteilt|eingeplant !@auto !@haus !genug !material* !gerat*"],
   ["plan-f6", "B", "engpass*|personalmangel|unterbesetz*|zu_wenig_leute|personalnot +wo +gerade +gibt !@auto !@haus !kette !material* !geld"],
@@ -218,7 +221,7 @@ export const THEMEN = [
   ["pro-f22", "K!", "beanstandet|reklamiert|mangel*|beschwert|beschwerde*"],
   ["wi-f30", "K!", "!auswertung verschickt|raus|gutschrift* !@ln !brief !angebot*"],
   // ---- Kraftstoff
-  ["fuel-f20", "PBFJ", "@tank !oft !frei !anfrage* !anfragen !wochenlohn +viel +monat +gekostet +ausgegeben +euro +mehr +quartal +oktober +november +letzt* +@meist +wo +zuletzt +kosten +geworden +gestiegen +sommerquartal !budget !benziner !tankanfrage* !kraftstoffpreis* !kraftstoffart* !@fehlt !@beleg"],
+  ["fuel-f20", "PBFJ", "@tank !oft !frei !anfrage* !anfragen !wochenlohn +viel +monat +gekostet +ausgegeben +euro +mehr +quartal +oktober +november +letzt* +@meist +wo +zuletzt +kosten +geworden +gestiegen +sommerquartal !budget !benziner !tankanfrage* !kraftstoffpreis* !kraftstoffart* !@fehlt !@beleg !verweigert !verboten !untersagt !abgelehnt !hinschauen !aufpassen !prozent"],
   ["nb-f9", "", "@beleg doppelt*|zweimal !losch* +eingereicht"],
   ["fuel-f20", "PBFJ", "@beleg zugeordnet|prufung|warten|foto|kilometerstand|mehrwertsteuer*|angekommen|bar|karte|uber !@haus +zuordnen +zugeordnet +niemand +prufung +prufen +warten +uber +euro +kilometerstand* +kmstand +foto* +lesbar +fehlt +mehrwertsteuer* +angekommen +doppelt* +eingereicht +montag +betrag +bar +karte +@fehlt +zeig +vierten"],
   ["fuel-f20", "PF", "erstatt*|erstattung* +offen +lohn +dezemberlohn +auszahl*"],
@@ -502,7 +505,7 @@ export const THEMEN = [
   ["pers-f12", "", "kann|darf|konnen wer|jemand|welche bahnubergang*|bahnubergangsposten|sicherungsaufsicht|sicherungsposten|bahnerder machen|arbeiten|ubernehmen|als +noch !morgen !heute !frei"],
   ["plan-f22", "", "nicht gekommen|erschienen|aufgetaucht|angetreten +wer +heute +ist !geld !@rechnung !@beleg !material !post"],
   ["pers-f33", "P!", "urlaub*|urlaubsantrag*|frei gefragt|angefragt|beantragt|gestellt|eingereicht +hat +schon"],
-  ["wi-f30", "", "geld|kohle|summe noch|insgesamt offen|aussen|draussen|aus|steht +wie_viel +ist +haben !@projekt !vorschuss* !@tank !angebot*"],
+  ["wi-f30", "", "geld|kohle|summe noch|insgesamt offen|aussen|draussen|aus|steht +wie_viel +ist +haben !@projekt !vorschuss* !@tank !angebot* !weg !drauf"],
   ["wi-f11", "", "rechnung*|rechnungen noch|muss|mussen schreiben|stellen|rausschicken|geschrieben +was +ich +wir +welche !bezahlt !schick"],
   ["ln-f7", "", "leistungsnachweise|nachweise|lns welche|was|wie_viele muss|soll|mussen prufen|kontrollieren|durchsehen +ich +noch !mitarbeiter* !g25"],
   ["ln-f4", "B!", "@ln fertig|stand|status|durch|weit +ist +schon +von"],
