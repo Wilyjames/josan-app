@@ -679,6 +679,8 @@
 {"schluessel":"lnunterschrift","satz":null,"kopf":"Den Leistungsnachweis unterschreibt der Kunde oder seine Aufsicht auf der Baustelle.","statt":"Wer das an dem Tag ist, steht nicht in deinem Plan. Frag den Sakra."},
 {"schluessel":"stundenpdf","satz":null,"kopf":"Eine Datei oder einen Ausdruck deiner Stunden mache ich hier nicht.","statt":"Du siehst deine Stunden im Bereich „Stunden“. Einen Stundennachweis auf Papier oder als PDF bekommst du vom Büro."},
 {"schluessel":"fremdnachweis","satz":null,"kopf":"Die Nachweise und Scheine von Kollegen siehst du hier nicht, nur deine eigenen.","statt":"Ohne gültigen Schein arbeitet niemand am Gleis. Sag es dem Sakra, bevor ihr anfangt."},
+{"schluessel":"uebersetzung","satz":null,"kopf":"Ein Dokument in deine Sprache übersetzen kann ich nicht.","statt":"Unterschreib erst, wenn du es verstanden hast. Das Büro hilft dir."},
+{"schluessel":"gestempelt","satz":null,"kopf":"Wer sich heute vor Ort gemeldet hat, siehst du hier nicht.","statt":"Das Büro sieht es."},
 {"schluessel":"tankstelle","satz":null,"kopf":"Welche Tankstellen deine Tankkarte nehmen, steht nicht in der App.","statt":"Der Fuhrpark kann es dir sagen."},
 {"schluessel":"buchpflicht","satz":null,"kopf":"Wann genau ein Eintrag im Bautagebuch Pflicht ist, steht nicht in der App.","statt":"Fällt eine Schicht aus, schreib den Grund kurz auf. Das hilft später bei Fragen des Kunden."},
 {"schluessel":"sperrzeit","satz":null,"kopf":"Welche Strecke wie lange gesperrt ist, steht nicht in deinem Plan.","statt":"Verlass dich nur auf die Sicherungsaufsicht vor Ort. Ins Gleis geht ihr erst, wenn sie es freigibt."},
