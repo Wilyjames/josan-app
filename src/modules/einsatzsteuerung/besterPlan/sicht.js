@@ -3,7 +3,7 @@
 //  (optimum/zwillingModell.js : le calcul de « Der beste Plan » du Zwilling). PUR : rien n'est recalculé ici, aucun
 //  deuxième moteur ; les heures et le titre sont ceux du moteur, mot pour mot.
 // ============================================================
-import { funktionsName } from "../../../lib/funktionen.js";
+import { funktionsName } from "../../../lib/funktionen.js"; import { anfahrtSatz } from "./anfahrtZeit1226.js";
 const L = (x) => (Array.isArray(x) ? x : []);
 const txt = (x) => (x == null ? "" : String(x)).trim();
 const gross = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
@@ -81,7 +81,7 @@ export function besterPlanSicht(V, { name = () => "", fahrzeug = () => "", titel
   }
   // le moteur compte aussi le lundi d'après (son monde va jusque-là) : la carte le DIT, « Plan senden » n'envoie que la semaine affichée
   const spaeter = [...je.values()].filter((z) => z.danach), tage = [...new Set(spaeter.map((z) => z.tag).filter(Boolean))];
-  const hinweis = spaeter.length ? `Davon ${spaeter.length === 1 ? "ein Schritt" : `${spaeter.length} Schritte`} nach dieser Woche${tage.length ? ` (${tage.join(", ")})` : ""}. „Plan senden“ sendet nur diese Woche.` : kommend && schritte.some((s) => s.fahrzeugId) ? "Jetzt wechselt noch kein Fahrzeug: Der Fuhrpark bekommt eine Aufgabe für den Tag." : "";
+  const danach = spaeter.length ? `Davon ${spaeter.length === 1 ? "ein Schritt" : `${spaeter.length} Schritte`} nach dieser Woche${tage.length ? ` (${tage.join(", ")})` : ""}. „Plan senden“ sendet nur diese Woche.` : kommend && schritte.some((s) => s.fahrzeugId) ? "Jetzt wechselt noch kein Fahrzeug: Der Fuhrpark bekommt eine Aufgabe für den Tag." : "", hinweis = [anfahrtSatz(o), danach].filter(Boolean).join(" ");
   return { art: "besser", ...(kommend ? { kommend: true } : {}), gerettet: o.stunden.gerettet, zahl: `+${o.stunden.gerettet}`, titel, hinweis, warum: txt(V.ueberblick), satz: `Besserer Plan möglich: ${o.stunden.gerettet} mehr besetzt.${titel ? ` ${titel}.` : ""}`,
     schritte, fehlt, zeilen: [...je.values()], klaeren };
 }

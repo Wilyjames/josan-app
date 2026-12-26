@@ -6,7 +6,7 @@
 //  l'ouverture du Wochenplan ne porte pas ce code.
 // ============================================================
 import { leitstandAn } from "../../planspielFassung/direkt/leitstandSchalter.js";
-import { planAbJetzt } from "./abJetzt1226.js";
+import { planAbJetzt } from "./abJetzt1226.js"; import { planNachAnfahrt } from "./anfahrt1226.js";
 export const WORKER_MAX_MS = 45000;
 let fabrik = () => new Worker(new URL("./rechnen.worker.js", import.meta.url), { type: "module" });
 /** Pour les essais : la fabrique du Worker ; null = pas de Worker. */
@@ -35,11 +35,13 @@ export async function besterPlanRechnen({ jetzt = Date.now(), weeks = null, mont
   try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[bester-plan] Zusatz nicht gelesen", e); }
   const da = await WS.standMitWoche(), stand = da && Array.isArray(weeks) ? { ...da, weeks } : da;   // `weeks` : le plan de la coque, quand le dépôt commun n'a pas pu être relu (comme zwillingNacht/rechnen.js)
   if (!stand) return null;
-  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(await NW.nachweiseFuerPlan(stand, { jetzt, ...(montag ? { montag } : {}) }), jetzt), katalog: KG.default || KG, jetzt, preise: await (await import("../../planspielFassung/direkt/kosten/preiseLesen.js")).preiseLesen(stand.weeks) });
+  const PL = await import("../../planspielFassung/direkt/kosten/preiseLesen.js"), preise = await PL.preiseLesen(stand.weeks), wege = leitstandAn() ? PL.wegeLesen(stand.weeks, { preise }) : null;
+  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(await NW.nachweiseFuerPlan(stand, { jetzt, ...(montag ? { montag } : {}) }), jetzt), katalog: KG.default || KG, jetzt, preise });
   let lang = false, V = await (montag ? imHintergrund(EIN, { montag, zuLang: () => { lang = true; } }) : imHintergrund(EIN));   // hors du fil de l'écran : le téléphone ne se fige pas
   if (lang) return null;   // eine kommende Woche, die nebenan zu lange braucht : die Karte schweigt, der Bildschirm friert nicht ein
   if (!V) { await new Promise((ok) => setTimeout(ok, 0)); V = montag ? OZ.vorschlagenFuer(EIN, montag) : OZ.vorschlagen(EIN); }   // pas de Worker : dans la page, comme le Zwilling
-  if (!montag && leitstandAn()) V = planAbJetzt(V);   // die laufende Woche : was vorbei ist, bleibt nicht « offen » (die Stadt zählt genauso)
+  if (leitstandAn()) V = planNachAnfahrt(V, await wege, montag ? { um: Math.floor(jetzt / 60000) } : {});
+  if (!montag && leitstandAn()) V = planAbJetzt(V);   // die laufende Woche : was niemand mehr erreicht, rettet nichts ; was vorbei ist, bleibt nicht « offen » (die Stadt zählt genauso)
   return { V, stand, titelVon: MO.optionsTitel, ...(montag ? { montag } : {}) };
 }
 /** Dépose le choix pour la feuille « Übernehmen » de l'app et l'ouvre (le chemin des « Entscheidungen »). false : rien n'est déposé. */

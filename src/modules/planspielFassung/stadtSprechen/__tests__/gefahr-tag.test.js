@@ -52,6 +52,11 @@ describe('la phrase', () => {
     expect(sprechenLesen('Zeig mir die Gefahren für übermorgen', HEUTE)).toMatchObject({ tag: '2026-12-25', zeig: true })
     expect(sprechenLesen('Was ist gefährlich?', HEUTE)).toEqual({ art: 'gefahr', tag: null, zeig: false })
   })
+  it('« wenn ich nichts tue » : la liste de la Gefahr, aussi quand la question d’hier la lisait autrement', () => {
+    const an = lesenMit(frageLesen, () => true, () => HEUTE)
+    for (const [s, tag] of [['Was passiert, wenn ich nichts tue?', null], ['Was passiert, wenn wir heute nichts machen?', HEUTE], ['Was ist, wenn niemand etwas tut?', null], ['Was geschieht morgen, wenn ich gar nichts unternehme?', MORGEN]]) { expect(sprechenLesen(s, HEUTE), s).toEqual({ art: 'gefahr', tag, zeig: false }); expect(an(s), s).toMatchObject({ art: 'gefahr' }) }
+    for (const s of ['Was passiert, wenn ich etwas tue?', 'Was passiert, wenn Alba nichts macht?', 'Was passiert, wenn ich krank bin?']) expect(sprechenLesen(s, HEUTE), s).toBe(null)
+  })
   it('ne prend rien d’autre, ni une autre semaine', () => {
     for (const t of ['Guten Tag', 'Was brennt heute?', 'Was droht?', 'Wer arbeitet morgen?', 'Zeig mir den Fuhrpark', 'Was passiert, wenn Ali ausfällt?', 'Was ist nächste Woche gefährlich?', 'Ist Strom gefährlich?', 'Wie viele Stunden sind in Gefahr?']) expect([t, sprechenLesen(t, HEUTE)]).toEqual([t, null])
   })
