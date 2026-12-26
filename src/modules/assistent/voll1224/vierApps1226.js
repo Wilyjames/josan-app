@@ -1,6 +1,7 @@
 // MA-3, 26.12.2026 (Ordre des Chefs, 15:06 : AUFTRAG-VIER-APPS-1226.md) — VON WILY WEITER IN SMART, TEAM UND ZWILLING, auf dieselbe Sache.
 // Hier steht nur, WAS gesagt ist : { app, tut, sache, name }. `sache` "das" : worum es gerade ging ; "name" : was im Satz steht ; "nichts" : nur die Anwendung.
 // Geöffnet wird mit den Türen, die es gibt ; ins Team geht nichts ohne Karte und « Ja ». Eine Frage ÜBER den Zwilling (« was hat er getan ») bleibt eine Frage. PUR.
+import { alsMuster } from "../handelnBueroHilfe.js";
 const txt = (s) => String(s == null ? "" : s).replace(/\s+/gu, " ").trim();
 const W = (l) => new RegExp(`(?:^|\\s)(?:${l})(?![\\p{L}\\d])`, "iu"), flach = (s) => txt(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/gu, "").replace(/ß/gu, "ss");
 /** Die Anwendung, auch vertippt oder im Dialekt gesprochen ; « Team » nur als App, nicht die Leute (« mein Team », « mit dem Team »). */
@@ -29,7 +30,7 @@ export function andereApp(roh, { namen = [] } = {}) {
     const vor = txt(m[1]).toLowerCase(), art = txt(m[2]).toLowerCase(), rest = txt(k.replace(m[0], " ")), befehl = BEFEHL.test(s), n = rest ? rest.split(" ").length : 0;
     if (HART.test(rest) && !(befehl && /(?:^|\s)ich\s+soll(?=\s)/iu.test(rest)) || NEIN.test(k) || AN_AUS.test(k) || KANN_ER.test(k) || /^ich\s+finde?\s+(?:den|die|das)\s/iu.test(k) || WEICH.test(rest) && !befehl && !/^nee?\s+nicht\s+hier|(?:nicht|nich)\s+(?:nur|hier|von\s+vorn|nach|find\p{L}*|in\s+die)|nix\s+schreiben/iu.test(rest)) return null;
     if ((FRAGT.test(k) || GETAN.test(rest)) && !befehl && !/(?:^|\s)(?:wo\s+geht'?s|wo\s+(?:finde|ist|is)\s.*(?:hin|chat|öffnen))/iu.test(k)) return null; if (/(?:^|\s)was\s.*(?:gemacht|getan|gelernt)\s+hat(?=\s|$)/iu.test(k)) return null;
-    if (app === "team" && (/^(?:mein|sein|ihr)/u.test(art) || /^unser/u.test(art) && !/gruppe|chat/iu.test(m[0]) || !vor && /^(?:dem|der)$/u.test(art) || new RegExp(`(?:^|\\s)(?:mit|vom|beim|fürs?|von)\\s+(?:dem\\s+|unserem\\s+|meinem\\s+)?${m[0].trim().split(" ").pop()}`, "iu").test(k))) return null;
+    if (app === "team" && (/^(?:mein|sein|ihr)/u.test(art) || /^unser/u.test(art) && !/gruppe|chat/iu.test(m[0]) || !vor && /^(?:dem|der)$/u.test(art) || new RegExp(`(?:^|\\s)(?:mit|vom|beim|fürs?|von)\\s+(?:dem\\s+|unserem\\s+|meinem\\s+)?${alsMuster(m[0].trim().split(" ").pop())}`, "iu").test(k))) return null;
     if (app === "team" && /(?:^|\s)(?:komplett|vollständig|weitergeben\s+ans?)(?=\s|$)|(?:^|\s)eine?n?\s+team|(?:^|\s)team\s+informieren/iu.test(k)) return null;   // die Leute, nicht die App
     const das = DAS.test(rest.replace(/(?:^|\s)ihn(?=\s)/giu, /\?.*ihn|,\s*mach\s+ihn/iu.test(s) ? " " : "$&")) || SUFFIX.test(k), chatAuf = /(?:^|\s)(?:chats?|gruppe|kanal|unterhaltung|verlauf|gespräch\p{L}*)(?=\s|$)/iu.test(rest) && AUF.test(rest) && !/(?:^|\s)(?:pack|hau|stell|setz|schreib|post)\p{L}*\s+(?:das|es)/iu.test(rest);
     const schreibt = app === "team" && (!!vor || /^\s*(?:wily\s+)?schreib\s+das/iu.test(rest)) && (SCHREIB.test(rest) || /(?:^|\s)gehört(?=\s)/iu.test(rest)) && !chatAuf && !/(?:^|\s)(?:geschrieben|schreven|nix\s+schreiben)|mich\s.*(?:schicken|stellen|stelle)|(?:^|\s)(?:führ|bring|nimm)\s+mich/iu.test(k) && !(befehl && !das);
