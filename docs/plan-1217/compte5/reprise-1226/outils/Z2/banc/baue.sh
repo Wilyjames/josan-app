@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/169143086338/scratchpad/zahl; cp ../bau.mjs scripts/_bau.mjs; node scripts/_bau.mjs ../dist-w > ../bau.log 2>&1; R=$?; rm scripts/_bau.mjs; [ $R = 0 ] && echo GEBAUT || { grep -iE "MISSING|error" ../bau.log | head -5; exit 1; }

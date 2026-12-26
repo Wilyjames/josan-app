@@ -1,0 +1,5 @@
+cd /home/user/josan-app
+export BANK_TMP=/tmp/claude-0/s/419036702540/scratchpad/bank6
+ERST=-ablehnen,-fragen timeout 900 node scripts/zwilling-loest-1224/druecken.mjs /tmp/claude-0/s/419036702540/scratchpad/karte-prod.tsv $PWD/dist-karte /tmp/claude-0/s/419036702540/scratchpad/druck7a chefin ja,antwort > /tmp/claude-0/s/419036702540/scratchpad/druck7a.log 2>&1
+ERST=-betrag timeout 900 node scripts/zwilling-loest-1224/druecken.mjs /tmp/claude-0/s/419036702540/scratchpad/karte-prod.tsv $PWD/dist-karte /tmp/claude-0/s/419036702540/scratchpad/druck7b chefin ja,antwort > /tmp/claude-0/s/419036702540/scratchpad/druck7b.log 2>&1
+for p in einsatzleiter verwaltung lnb material fuhrpark kraftstoff projektmanager unterkunft fahrgemeinschaft qm lohn teamleiter statistiker master; do timeout 2400 node scripts/zwilling-loest-1224/druecken.mjs /tmp/claude-0/s/419036702540/scratchpad/karte-prod.tsv $PWD/dist-karte /tmp/claude-0/s/419036702540/scratchpad/druck7 $p > /tmp/claude-0/s/419036702540/scratchpad/druck7-$p.log 2>&1; done

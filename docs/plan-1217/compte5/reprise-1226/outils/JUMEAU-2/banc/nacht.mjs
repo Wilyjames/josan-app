@@ -1,0 +1,24 @@
+import fs from "node:fs";
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs";
+import { weltFaelle } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/welt-faelle.mjs";
+const S = "/tmp/claude-0/s/419036702540/scratchpad", E = process.env, OUT = S + "/nacht" + (E.TAG || ""); fs.mkdirSync(OUT, { recursive: true });
+const b = await bankStarten({ karte: S + "/karte-prod.tsv", dist: E.DIST, bauen: false, welt: weltFaelle({}) }); const q = async (s, p) => (await b.db.query(s, p)).rows;
+const WER = E.WER || "chefin", ich = (await q("select id from public.profiles where drole = $1 and coalesce(aktiv, true) order by email limit 1", [WER]))[0].id;
+await b.db.exec("set session_replication_role = replica"); await q("delete from public.zwilling_auftraege where status in ('einspruch_frist','faellig') or ausgefuehrt_am is not null");
+const ein = (k, g, a, s, e, st, stand, aus, bis) => q("insert into public.zwilling_auftraege (schluessel, geste, ablauf, schritt, entwurf, stufe, status, erstellt_von, ausgefuehrt_am, einspruch_bis, erstellt_am) values ($1,$2,$3,$4,$5::jsonb,$6,$7,$8,$9,$10, now() - interval '1 day')", [k, g, a, s, JSON.stringify(e), st, stand, ich, aus, bis]);
+const D = ["vw.nachweisAblauf.dokumentAnfordern", "D4.verwaltung.nachweisAblauf", "verwaltung.dokumentAnfordern"], A = ["pl.koordination.aufgabePflegen.aufgabeStatusSetzen", "koordination.aufgabePflegen", "koordination.aufgabeStatusSetzen"], jetzt = Date.now(), iso = (m) => new Date(jetzt + m * 6e4).toISOString();
+for (let i = 0; i < 31; i++) await ein(`j2:h${i}`, ...D, { ma: `p${i % 12}`, typ: "t" }, 4, "ausgefuehrt", iso(-1 - i / 40), null);
+for (let i = 0; i < 8; i++) await ein(`j2:i${i}`, ...A, { id: `x${i}`, status: "erledigt" }, 3, "ausgefuehrt", iso(-1 - i / 40), null);
+for (let i = 0; i < 66; i++) await ein(`j2:n${i}`, ...D, { ma: `p${i % 41}`, typ: "t" }, 4, "einspruch_frist", null, iso(24 + i % 30));
+for (let i = 0; i < 3; i++) await ein(`j2:m${i}`, ...A, { id: `y${i}`, status: "erledigt" }, 4, "einspruch_frist", null, iso(24 + i));
+await b.db.exec("set session_replication_role = origin");
+const stand = async () => JSON.stringify(await q("select geste, status, count(*)::int n from public.zwilling_auftraege where schluessel like 'j2:%' group by 1,2 order by 1,2"));
+console.log("VOR", await stand());
+const s = await b.sitzung({ drole: WER, breite: Number(E.BREITE || 1440), planspiel: false, skala: 2, ...(E.DUNKEL ? { dunkel: true } : {}) }), p = s.page; 
+const frage = async (t, bild) => { await s.geh("/mein_zwilling"); await p.locator('[data-anker="zn.wily"] summary').click({ timeout: 20000 }); await p.locator(".zw-wily-feld input").fill(t); await p.locator('[data-geste="zn-wily-fragen"]').click(); await p.waitForTimeout(3500); await p.getByRole("button", { name: "Fragen", exact: true }).first().click(); await p.waitForTimeout(6500); const x = await p.evaluate(() => document.querySelector("main").innerText); const j = x.lastIndexOf(t); console.log("\nFRAGE", t, "\n→", x.slice(j, j + 900).replace(/\n+/g, " / ")); await p.screenshot({ path: `${OUT}/${bild}.png` }); };
+await frage("Was hat der Zwilling heute allein gemacht?", "1-heute");
+await p.getByRole("button", { name: /Ansehen/ }).last().click().catch((e) => console.log("kein Ansehen", e.message.slice(0, 80))); await p.waitForTimeout(6000); console.log("ANSEHEN →", p.url(), await p.evaluate(() => { const h = document.querySelector('[data-anker="zst.heute"]'), d = h && h.closest("details"); return [d && d.open, d && d.querySelector("summary").innerText, h && h.innerText.slice(0, 200)]; })); await p.screenshot({ path: OUT + "/2-ansehen.png" });
+await frage("Was macht der Zwilling heute Nacht allein?", "3-nacht");
+if (!E.NUR) { await p.locator(".ja-tun").filter({ hasText: "Stoppen" }).last().click(); await p.waitForTimeout(7000); const x = await p.evaluate(() => document.querySelector("main").innerText); console.log("\nNACH STOPPEN", x.slice(-900).replace(/\n+/g, " / ")); await p.screenshot({ path: OUT + "/4-gestoppt.png" }); console.log("BASE", await stand());
+await frage("Was macht der Zwilling heute Nacht allein?", "5-nacht-danach"); }
+console.log("4xx", s.http4.slice(0, 6).join(" || ").slice(0, 500)); await s.zu(); await b.zu(); process.exit(0);

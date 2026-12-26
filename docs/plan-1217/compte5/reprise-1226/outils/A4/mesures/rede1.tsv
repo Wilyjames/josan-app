@@ -1,0 +1,1245 @@
+1	baustelle_adresse	baustelle_adresse	chefin	adresse Testdorf BÜ: Feldweg 8		–	BLOCK	 ## 
+0	baustelle_adresse	nichts	chefin	Gbf jetzt Gleisstraße 14	Musterstadt Gbf jetzt Gleisstraße 14	–	LEER	
+0	baustelle_adresse	nichts	chefin	Probeheim liegt Dammweg 30		–	LEER	
+0	baustelle_adresse	fg_adresse	chefin	du, beim Bahnhof Beispielhausen, da schreibste bitte Lindenring 5 als Anschrift rein	Schick den Fahrern die Adresse von Beispielhausen Bf	fg_adresse>fg_adresse Schick den Fahrern die Adresse von Beispielhausen Bf	BLOCK	 ## 
+0	baustelle_adresse	nichts	chefin	also die Modellingen-Baustelle, die hat noch gar keine Straße drin, das ist Am Güterschuppen 3		–	LEER	
+0	baustelle_adresse	nichts	chefin	ich hab grad mit dem Bauleiter telefoniert, Testdorf läuft unter Kirchgasse 17, trag das so ein		–	LEER	
+0	baustelle_adresse	nichts	chefin	schreibsch beim Übungstal no d Straß nei: Steigle 4		–	LEER	
+0	baustelle_adresse	person_feld	chefin	trag ma für Probeheim de Anschrift ei, Bahndamm 12 is des		–	BLOCK	 ## 
+0	baustelle_adresse	nichts	chefin	schreib ma für Modellingen die Adresse uff: Ringstraße 41, wa	schreib ma für Modellingen die Adresse auf: Ringstraße 41, wa	–	LEER	
+0	baustelle_adresse	nichts	chefin	adrese baustele beispielhausen ist bahnhofplaz 2		–	LEER	
+0	baustelle_adresse	nichts	chefin	testdorf bü hat di adresse am wasserturm 1	testdorf bü hat dienstag adresse am wasserturm 1	–	LEER	
+0	baustelle_adresse	nichts	chefin	Die Leute finden Probeheim nicht, hinterleg da mal Schotterweg 22 als Anfahrt		–	LEER	
+0	baustelle_adresse	pj_soll	chefin	Beim Übungstal Tunnel soll künftig Portalstraße 7, 12345 Übungstal stehen	Setz beim Projekt Übungstal Tunnel die Soll-Stunden auf 12345	pj_soll>pj_soll Setz beim Projekt Übungstal Tunnel die Soll-Stunden auf 12345	BLOCK	 ## 
+0	baustelle_adresse	nichts	chefin	Modellingen Hbf erreicht man über Südring 11, das gehört zur Baustelle gespeichert		–	LEER	
+0	baustelle_adresse	pj_notiz	chefin	Baustelle Testdorf, Straße ist Mühlweg 3, du schreiben	Notier bei Testdorf BÜ: Straße ist Mühlweg 3, du schreiben	pj_notiz>pj_notiz Notier bei Testdorf BÜ: Straße ist Mühlweg 3, du schreiben	BLOCK	 ## 
+0	baustelle_adresse	projektneu	chefin	Musterstadt neu Straße: Brückenstraße 20. Bitte speichern Baustelle	Lege ein Projekt an: Musterstadt Gbf	projektneu>projektneu Lege ein Projekt an: Musterstadt Gbf	BLOCK	 ## 
+0	baustelle_adresse	nichts	chefin	Hinterleg für Beispielhausen Bf die Anschrift Poststraße 8 und notier, dass Zufahrt nur von Norden geht		–	LEER	
+0	baustelle_adresse	nichts	chefin	Probeheim hat die Adresse Haltepunkt 1, und schick die gleich dem Sverre		–	LEER	
+0	baustelle_adresse	nichts	chefin	Ich brauch beim Tunnel Übungstal eine neue Anschrift drin		–	LEER	
+0	baustelle_adresse	nichts	chefin	trag mal Weidenweg 5 als Baustellenadresse ein		–	LEER	
+1	auftrag_projekt	auftrag_projekt	projektmanager	A-9002 zu Projekt Zwei	Ordne den Auftrag A-9002 dem Projekt Zwei zu	auftrag_projekt>auftrag_projekt Ordne den Auftrag A-9002 dem Projekt Zwei zu	BLOCK	 ## 
+0	auftrag_projekt	nichts	projektmanager	A-9005 gehört Übung Eins		–	LEER	
+0	auftrag_projekt	nichts	projektmanager	Projekt Drei bekommt A-9006		–	LEER	
+0	auftrag_projekt	nichts	projektmanager	häng A-9001 an Drei		–	LEER	
+1	auftrag_projekt	auftrag_projekt	projektmanager	pass auf, der Auftrag 9003, der läuft unter Projekt Übung Zwei, pack den da rein	Ordne den Auftrag A-9003 dem Projekt Übung 2 zu	auftrag_projekt>auftrag_projekt Ordne den Auftrag A-9003 dem Projekt Übung 2 zu	BLOCK	 ## 
+0	auftrag_projekt	nichts	projektmanager	du, die A-9004 schwirrt noch ohne Projekt rum, die ist Übung Eins		–	LEER	
+0	auftrag_projekt	nichts	projektmanager	wir haben grad beschlossen, neunzweinull-, also A-9002, das rechnen wir über Projekt Drei ab		–	LEER	
+1	auftrag_projekt	auftrag_projekt	projektmanager	dr A-9001 ghört fei zom Projekt Übung Oins	Ordne den Auftrag A-9001 dem Projekt Übung 1 zu	auftrag_projekt>auftrag_projekt Ordne den Auftrag A-9001 dem Projekt Übung 1 zu	BLOCK	 ## 
+1	auftrag_projekt	auftrag_projekt	projektmanager	tu den A-9005 ins Projekt Zwoa eini	Ordne den Auftrag A-9005 dem Projekt Zwoa zu	auftrag_projekt>auftrag_projekt Ordne den Auftrag A-9005 dem Projekt Zwoa zu	BLOCK	 ## 
+0	auftrag_projekt	nichts	projektmanager	den A-9003 musste beim Projekt Drei dranpappen, woll		–	LEER	
+1	auftrag_projekt	auftrag_projekt	projektmanager	autrag a-9004 projekt übung zwei zuordnen	Ordne den Auftrag A-9004 dem Projekt Übung 2 zu	auftrag_projekt>auftrag_projekt Ordne den Auftrag A-9004 dem Projekt Übung 2 zu	BLOCK	 ## 
+0	auftrag_projekt	nichts	projektmanager	a9006 gehort zu projket eins		–	LEER	
+0	auftrag_projekt	nichts	projektmanager	A-9001 soll in der Auswertung bei Übung Zwei mitzählen		–	LEER	
+0	auftrag_projekt	nichts	projektmanager	Die Stunden von A-9005 laufen ab sofort auf Übung Drei		–	LEER	
+0	auftrag_projekt	nichts	projektmanager	A-9003 haben wir unter Übung Eins zu führen, häng ihn da ein		–	LEER	
+1	auftrag_projekt	auftrag_projekt	projektmanager	Auftrag 9006 in Projekt Zwei rein	Ordne den Auftrag A-9006 dem Projekt Zwei zu	auftrag_projekt>auftrag_projekt Ordne den Auftrag A-9006 dem Projekt Zwei zu	BLOCK	 ## 
+0	auftrag_projekt	pj_notiz	projektmanager	Schieb A-9002 ins Projekt Übung Eins und notier dort, dass Kunde Zwei das so wollte	Notier beim Projekt Übung 1: Kunde Zwei das so wollte	pj_notiz>pj_notiz Notier beim Projekt Übung 1: Kunde Zwei das so wollte	BLOCK	 ## 
+0	auftrag_projekt	nichts	projektmanager	Beim Projekt Übung Zwei fehlt noch ein Auftrag, häng den dran		–	LEER	
+1	unterschrift	unterschrift	lnb	Unterschrift Kunde Eins holen	Fordere die Unterschrift des Kunden an	–	BLOCK	 ## 
+1	unterschrift	unterschrift	lnb	Gbf braucht noch Kundenunterschrift	Fordere die Unterschrift des Kunden an	–	BLOCK	 ## 
+0	unterschrift	nichts	lnb	Testdorf unterschreiben lassen		–	LEER	
+0	unterschrift	nichts	lnb	Kunde Drei soll zeichnen		–	LEER	
+0	unterschrift	ANTWORT Verstanden, ihr seid fertig. Feierabend meldet jeder selbst in seiner App. Im Wochenplan steht heute kein Team, oder er ist nicht gelesen.	lnb	du, in Beispielhausen sind wir fertig, lass den Kunden mal gegenzeichnen		–	LEER	
+0	unterschrift	nichts	lnb	für den Tunnel heute, da muss noch der Kunde seinen Kringel drunter machen, stoß das an	für den Übungstal Tunnel heute, da muss noch der Kunde seinen Kringel drunter machen, stoß das an	–	LEER	
+1	unterschrift	unterschrift	lnb	also Kunde Zwei hat noch nix unterschrieben, schick dem die Anforderung	Fordere die Unterschrift des Kunden an	–	BLOCK	 ## 
+1	unterschrift	unterschrift	lnb	hol dr no d Onderschrift vom Kunde en Modellinge	Fordere die Unterschrift des Kunden für Modellingen Hbf an	–	BLOCK	 ## 
+0	unterschrift	nichts	lnb	der Kunde Eins muaß no unterschreim, schick eahm des	der Kunde Eins muaß noch unterschreiben, schick eahm das	–	LEER	
+0	unterschrift	nichts	lnb	lass dat ma vom Kunde Drei abzeichne, ne		–	LEER	
+1	unterschrift	unterschrift	lnb	unterschirft kunde anfordern beispielhausen	Fordere die Unterschrift des Kunden für Beispielhausen Bf an	–	BLOCK	 ## 
+0	unterschrift	nichts	lnb	kunde zwei untershrift anforden		–	LEER	
+0	unterschrift	nichts	lnb	fordre unerschrift für testdorf an		–	LEER	
+0	unterschrift	nichts	lnb	Ohne das Okay mit Namenszug vom Auftraggeber in Musterstadt können wir nicht abrechnen, hol das ein		–	LEER	
+0	unterschrift	nichts	lnb	Der Kunde in Probeheim soll unsere Leistung auf dem Handy abzeichnen		–	LEER	
+0	unterschrift	nichts	lnb	Kunde muss Name schreiben, Tunnel Übungstal. Du fragen		–	LEER	
+0	unterschrift	kunde_neu	lnb	Chef von Kunde Zwei noch nicht unterschreiben, bitte schicken	Leg den Kunden Kunde Zwei an	–	BLOCK	{"sprache":"de","art":"antwort","kurz":true,"saetze":[{"text":"Gut, das mache ich nicht.","kopf":true},{"text":"„Kunde anlegen“ habe ich nicht ausgeführt. Es ist nichts passiert."}],"gesten":[]} ## 
+0	unterschrift	ZWEI ["Lass Kunde Drei unterschreiben","Schreib dann beim Projekt Drei rein, dass es raus ist"]	lnb	Lass Kunde Drei unterschreiben und schreib dann beim Projekt Drei rein, dass es raus ist		–	LEER	
+1	unterschrift	unterschrift	lnb	Lass den Kunden mal unterschreiben	Fordere die Unterschrift des Kunden an	–	BLOCK	 ## 
+1	unterschrift	unterschrift	lnb	Da fehlt noch eine Kundenunterschrift, hol die bitte	Fordere die Unterschrift des Kunden an	–	BLOCK	 ## 
+0	besatzung	nichts	einsatzleiter	Crew Testdorf: Helm mitnehmen		–	LEER	
+0	besatzung	nichts	einsatzleiter	Gbf-Leute: Tor 2 nehmen		–	LEER	
+0	besatzung	nichts	einsatzleiter	Sag Ennos Kolonne: Westen		–	LEER	
+0	besatzung	nichts	einsatzleiter	du, die Jungs und Mädels in Probeheim, sag denen mal, dass der Zugang hinten rum ist		–	LEER	
+0	besatzung	ANTWORT Bei Linus Tannreich ist keine Nummer eingetragen, die ich anrufen kann. Soll ich Linus Tannreich schreiben?	einsatzleiter	ruf kurz die Truppe von Linus an, also schreib ihnen: Pause erst um eins		–	LEER	
+0	besatzung	nichts	einsatzleiter	die in Modellingen heute Nacht, die sollen wissen, dass das Gleis 4 gesperrt bleibt		–	LEER	
+0	besatzung	uk_bewohner	einsatzleiter	gib bitte allen, die morgen in Beispielhausen stehen, durch: Handlampen nicht vergessen	Schreib den Bewohnern in der Unterkunft am 26.12.2026: Handlampen nicht vergessen	uk_bewohner>uk_bewohner Schreib den Bewohnern in der Unterkunft: Handlampen nicht vergessen	BLOCK	 ## 
+0	besatzung	team	einsatzleiter	gib de Kolonn in Testdorf Bscheid, dass d Brotzeit heit vom Chef kimmt	Gib dem Team in Testdorf BÜ Bescheid: Die Brotzeit heute vom Chef kimmt	–	BLOCK	 ## 
+0	besatzung	nichts	einsatzleiter	sach ma den Kumpels am Gbf, der Bauleiter kommt um zehne	sach ma den Kumpels am Musterstadt Gbf, der Bauleiter kommt um zehne	–	LEER	
+0	besatzung	team	einsatzleiter	info an mannschaft probeheim: rottenwarngerät prüfen	Gib dem Team in Probeheim Strecke Bescheid: Rottenwarngerät prüfen	pj_notiz>∅ Notier bei Probeheim Strecke: Rottenwarngerät prüfen	BLOCK	 ## 
+0	besatzung	nichts	einsatzleiter	sag der besazung von arvid das der zaun offen is	Schick Arvid Brachfeld eine Nachricht: Das der zaun offen is.	–	LEER	
+0	besatzung	nichts	einsatzleiter	mannschft modellingen informiren parken nur hinten		–	LEER	
+0	besatzung	ANTWORT Für diesen Tag ist im Wochenplan keine Baustelle gelesen. Wem soll ich Bescheid geben? Sag mir einen Namen.	einsatzleiter	Alle, die mit Joris am Montag eingeteilt sind, sollen wissen: Beginn eine Stunde später		–	LEER	
+0	besatzung	nichts	einsatzleiter	Die Kollegen in Beispielhausen müssen erfahren, dass heute ein Prüfer vorbeischaut		–	LEER	
+0	besatzung	nichts	einsatzleiter	Schreib dem ganzen Einsatz am Testdorfer Übergang: Funkkanal 3 benutzen		–	LEER	
+0	besatzung	nichts	einsatzleiter	Alle Kollega Tunnel sagen: morgen sechs Uhr da	Schreib allen in Übungstal Tunnel: Morgen sechs Uhr da	–	LEER	
+0	besatzung	uk_schluessel	einsatzleiter	Gib der Besatzung in Probeheim durch, dass der Schlüssel beim Fahrdienstleiter liegt, und Sverre auch	Sverre Morgental hat den Schlüssel der Unterkunft bekommen	uk_schluessel>uk_schluessel Sverre Morgental hat den Schlüssel der Unterkunft bekommen	BLOCK	 ## 
+0	besatzung	ZWEI ["Informier die Crew in Modellingen über Gleiswechsel","Notier beim Projekt Eine: Trag beim Projekt eine Notiz ein"]	einsatzleiter	Informier die Crew in Modellingen über Gleiswechsel und trag beim Projekt eine Notiz ein		pj_notiz>∅ Notier beim Projekt Eine: Informier die Crew in Modellingen über Gleiswechsel und trag beim Projekt eine Notiz ein	LEER	
+0	besatzung	nichts	einsatzleiter	Die Mannschaft in Testdorf braucht eine Nachricht von mir		–	LEER	
+0	fahrt	nichts	einsatzleiter	Tour nach Testdorf steht		–	LEER	
+0	fahrt	fg_dazu	einsatzleiter	Alba fährt sicher mit	Trag Alba Testmann als Mitfahrer ins Auto ein	fg_dazu>fg_dazu Trag Alba Testmann als Mitfahrer ins Auto ein	BLOCK	 ## 
+0	fahrt	nichts	einsatzleiter	Montagsfahrt Gbf bestätigen	Montagsfahrt Musterstadt Gbf bestätigen	–	LEER	
+0	fahrt	nichts	einsatzleiter	du, der Linus hat mir eben zugesagt, mach seine Fahrt morgen fest		–	LEER	
+0	fahrt	nichts	einsatzleiter	die Fahrt nach Probeheim am Dienstag, die geht so klar, kannste abnicken		–	LEER	
+0	fahrt	nichts	einsatzleiter	Arvid ist dabei, hat er grad am Telefon gesagt, also bestätig seine Fahrt		–	LEER	
+0	fahrt	nichts	einsatzleiter	ja also die nach Modellingen, mit Cleo, die bestätige ich hiermit		–	LEER	
+0	fahrt	nichts	einsatzleiter	dem Dario sei Fahrt kannsch feschtmache		–	LEER	
+0	fahrt	nichts	einsatzleiter	die Fuhr noch Beispielhause am Mondaach, die es jebongt	die Fuhr noch Beispielhausen am Mondaach, die es gebongt	–	LEER	
+0	fahrt	nichts	einsatzleiter	de Fahrt zum Tunnel heit, die passt, hak se als bestätigt ab	die Fahrt zum Übungstal Tunnel heute, die passt, hak sie als bestätigt ab	–	LEER	
+0	fahrt	nichts	einsatzleiter	bestätge die fart nach musterstadt am 28.12	bestätge die fart nach musterstadt am 28.12.2026	–	LEER	
+0	fahrt	nichts	einsatzleiter	sverre farht bestetigen		–	LEER	
+0	fahrt	nichts	einsatzleiter	Joris sagt, er sitzt am Mittwoch wie geplant im Wagen, halt das fest		–	LEER	
+0	fahrt	ANTWORT Eine Aufgabe oder eine Nachricht für Bruno Probst-Probe? Tippe an, was du meinst, oder sag es.	einsatzleiter	Bruno übernimmt die Hinreise nach Modellingen wirklich, setz den Haken		–	LEER	
+0	fahrt	nichts	einsatzleiter	Ich sag ja für Auto von Enno nach Probeheim		–	LEER	
+0	fahrt	nichts	einsatzleiter	Alba Fahrt morgen okay, du bestätigen		–	LEER	
+0	fahrt	fg_angaben	einsatzleiter	Die Tour zum Tunnel am Dienstag ist fix, und sag den Leuten den Treffpunkt Lager	Setz den Treffpunkt am 29.12.2026 auf Lager nach Übungstal Tunnel	fg_angaben>fg_angaben Setz den Treffpunkt am 29.12.2026 auf Lager	BLOCK	 ## 
+0	unterweisung	ANTWORT Welche Schulung für Elif Fantasius? Tippe an oder schreib es:	chefin	Unterweisung für Elif anlegen		–	LEER	
+0	unterweisung	nichts	chefin	Piet braucht Pflichtschulung		–	LEER	
+0	unterweisung	ANTWORT Eine Aufgabe oder eine Nachricht für Dario Beispiel? Tippe an, was du meinst, oder sag es.	chefin	Dario muss unterwiesen werden		–	LEER	
+0	unterweisung	ANTWORT Welche Schulung für Sverre Morgental? Tippe an oder schreib es:	chefin	du, der Sverre ist neu, gib dem mal das ganze Pflichtprogramm an Unterweisungen		–	LEER	
+0	unterweisung	ANTWORT Welche Schulung für Alba Testmann? Tippe an oder schreib es:	chefin	die Alba, bei der ist ja alles abgelaufen, hau ihr die Unterweisungen nochmal drauf		–	LEER	
+0	unterweisung	nichts	chefin	bevor der Arvid wieder ans Gleis geht, soll er die Belehrungen machen, teil ihm die zu		–	LEER	
+0	unterweisung	ANTWORT Welche Schulung für Linus Tannreich? Tippe an oder schreib es:	chefin	Linus und Unterweisungen, das steht noch aus, weis ihm die bitte zu		–	LEER	
+0	unterweisung	ANTWORT Welche Schulung für Joris Fernbach? Tippe an oder schreib es:	chefin	gib em Joris die Unterweisunga, der hot no koine		–	LEER	
+0	unterweisung	nichts	chefin	der Bruno braucht fei no seine Belehrunga, schiebs eahm zua		–	LEER	
+0	unterweisung	ANTWORT Welche Schulung für Piet Entwurf? Tippe an oder schreib es:	chefin	unterweisng piet zuweisen		–	LEER	
+0	unterweisung	nichts	chefin	pflichtunerweisung fur elif		–	LEER	
+0	unterweisung	nichts	chefin	weise cleo unterwiesungen zu		–	LEER	
+0	unterweisung	nichts	chefin	Dario darf noch nicht raus, er muss erst die Sicherheitsbelehrungen durchklicken, schick sie ihm		–	LEER	
+0	unterweisung	nichts	chefin	Sverre soll bis Jahresende seine vorgeschriebenen Schulungen auf dem Handy haben		–	LEER	
+0	unterweisung	nichts	chefin	Setz Alba die Arbeitsschutz-Lektionen auf die Liste		–	LEER	
+0	unterweisung	lektion	chefin	Neue Kollege Arvid, muss lernen Sicherheit, du geben	Halt eine Lektion fest für Arvid Brachfeld: Muss lernen Sicherheit, du geben	lektion>lektion Halt eine Lektion fest: Muss lernen Sicherheit, du geben	BLOCK	 ## 
+0	unterweisung	ANTWORT Welche Schulung?	chefin	Joris Schulung Pflicht machen bitte		–	LEER	
+0	unterweisung	ZWEI ["Bruno kriegt die Pflichtunterweisung","Piet Entwurf kriegt die Pflichtunterweisung"]	chefin	Bruno kriegt die Pflichtunterweisung, der Piet auch		–	LEER	
+0	unterweisung	nichts	chefin	Der Neue aus der Kolonne braucht seine Belehrungen		–	LEER	
+0	uk_foto	nichts	einsatzleiter	Zimmerfoto für Pension Probe		–	LEER	
+0	uk_foto	nichts	einsatzleiter	Bild zu Wohnung Modell		–	LEER	
+0	uk_foto	nichts	einsatzleiter	Pension bekommt ein Bild		–	LEER	
+0	uk_foto	nichts	einsatzleiter	warte, ich hab die Küche im Übungsblick geknipst, speicher das beim Haus		–	LEER	
+0	uk_foto	uk_bewohner	einsatzleiter	also ich schick dir gleich was vom Flur, das kommt zu Haus Übungsblick	Schreib den Bewohnern von Haus Übungsblick: Das kommt zu Haus Übungsblick	uk_bewohner>uk_bewohner Schreib den Bewohnern von Haus Übungsblick: Das kommt zu Haus Übungsblick	BLOCK	 ## 
+0	uk_foto	nichts	einsatzleiter	des Bildle vom Zimmer tusch zu de Pension Probe		–	LEER	
+0	uk_foto	nichts	einsatzleiter	foto zur unterkunft wohnug modell		–	LEER	
+0	uk_foto	nichts	einsatzleiter	fotto pension probe hinzufügn		–	LEER	
+0	uk_foto	nichts	einsatzleiter	Ich hab die Dusche aufgenommen, die Aufnahme soll bei der Pension Probe liegen		–	LEER	
+0	uk_foto	nichts	einsatzleiter	Die Kamera läuft, ich will den Zustand vom Schlafraum im Übungsblick dokumentieren		–	LEER	
+0	uk_foto	nichts	einsatzleiter	Nimm diesen Schnappschuss vom Herd zu den Unterlagen der Wohnung Modell		–	LEER	
+0	uk_foto	nichts	einsatzleiter	Bild von Bett, für Pension Probe		–	LEER	
+0	uk_umzug	nichts	einsatzleiter	Linus zieht in Übungsblick		–	LEER	
+0	uk_umzug	nichts	einsatzleiter	Alba in Wohnung Modell		–	LEER	
+0	uk_umzug	uk_buchen	einsatzleiter	Arvid umquartieren: Pension Probe	Bring Arvid Brachfeld ab heute in Pension Probe unter	uk_umzug>uk_umzug Zieh Arvid Brachfeld in Pension Probe um	BLOCK	 ## 
+0	uk_umzug	nichts	einsatzleiter	Dario wechselt ins Übungsblick		–	LEER	
+0	uk_umzug	pl_raus	einsatzleiter	du, der Sverre will raus aus der Pension, pack den ab Montag in die Wohnung Modell	Nimm Sverre Morgental ab 28.12.2026 aus dem Plan	plan-raus>pl_raus Nimm Sverre Morgental ab 28.12.2026 aus dem Plan	BLOCK	 ## 
+0	uk_umzug	person_feld	einsatzleiter	die Cleo, die wohnt jetzt ab morgen im Übungsblick, buch die um	Ändere die Adresse von Cleo Musterfeld: Ab morgen im Übungsblick, buch die um	–	BLOCK	 ## 
+1	uk_umzug	uk_umzug	einsatzleiter	wir verlegen den Joris rüber in die Pension Probe, da ist es ruhiger	Zieh Joris Fernbach in Pension Probe um	uk_umzug>uk_umzug Zieh Joris Fernbach in Pension Probe um	BLOCK	 ## 
+0	uk_umzug	uk_auszug	einsatzleiter	Elif und das Haus, das passt nicht mehr, die geht in die Wohnung Modell	Trag den Auszug von Elif Fantasius ein	uk_auszug>uk_auszug Trag den Auszug von Elif Fantasius ein	BLOCK	 ## 
+0	uk_umzug	nichts	einsatzleiter	tu den Bruno in die Wohnung Modell umsiedln		–	LEER	
+1	uk_umzug	uk_umzug	einsatzleiter	der Enno macht rüber ins Haus Übungsblick, trach dat ein	Zieh Enno Sandmark in Haus Übungsblick um	uk_umzug>uk_umzug Zieh Enno Sandmark in Haus Übungsblick um	BLOCK	 ## 
+1	uk_umzug	uk_umzug	einsatzleiter	umzug linus in pension probe am 29.12	Zieh Linus Tannreich in Pension Probe am 29.12.2026 um	uk_umzug>uk_umzug Zieh Linus Tannreich in Pension Probe um	BLOCK	 ## 
+1	uk_umzug	uk_umzug	einsatzleiter	alba umzihen haus übungsblik	Zieh Alba Testmann in eine andere Unterkunft um	uk_umzug>uk_umzug Zieh Alba Testmann in eine andere Unterkunft um	BLOCK	 ## 
+0	uk_umzug	nichts	einsatzleiter	zih arvid in die wonung modell um		–	LEER	
+0	uk_umzug	nichts	einsatzleiter	Dario schläft ab Dienstag nicht mehr in der Pension, sondern im Übungsblick		–	LEER	
+0	uk_umzug	uk_buchen	einsatzleiter	Sverre braucht ein neues Dach überm Kopf: künftig Pension Probe	Buche Sverre Morgental in Pension Probe	uk_buchen>uk_buchen Buche Sverre Morgental in Pension Probe	BLOCK	 ## 
+0	uk_umzug	nichts	einsatzleiter	Joris neues Haus, jetzt Übungsblick wohnen		–	LEER	
+0	uk_umzug	uk_auszug	einsatzleiter	Elif weg von Modell, gehen Pension Probe	Trag den Auszug von Elif Fantasius ein	uk_auszug>uk_auszug Trag den Auszug von Elif Fantasius ein	BLOCK	 ## 
+0	uk_umzug	nichts	einsatzleiter	Bruno kommt in die Pension Probe, und schreib ihm das auch		–	LEER	
+1	uk_bett_tausch	uk_bett_tausch	einsatzleiter	Bettentausch Arvid, Dario	Tausch die Betten von Arvid Brachfeld und Dario Beispiel	uk_bett_tausch>uk_bett_tausch Tausch die Betten von Arvid Brachfeld und Dario Beispiel	BLOCK	 ## 
+0	uk_bett_tausch	nichts	einsatzleiter	Sverre und Joris wechseln Betten		–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	du, Enno will das Bett vom Arvid und der Arvid seins, dreh das mal		–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	Linus schnarcht neben dem Fenster nicht so, gib ihm Darios Platz und Dario seinen		–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	ja hallo, bei Cleo und Piet bitte die Schlafplätze gegeneinander austauschen		–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	dr Bruno ond dr Sverre sollet d Better tausche	der Bruno und der Sverre sollen die Better tausche	–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	da Joris und da Linus, de zwoa tauschn de Bettn		–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	beten tauschen arvid und sverre		–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	tausch bettn von alba u elif		–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	bruno joris bettentuasch		–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	Piet liegt jetzt da, wo Arvid lag, und Arvid da, wo Piet war		–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	Cleo möchte Elifs Matratzenplatz, Elif bekommt dafür den von Cleo		–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	Linus und Sverre wollen ihre Schlafplätze gegenseitig übernehmen		–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	Enno Bett für Bruno, Bruno Bett für Enno		–	LEER	
+0	uk_bett_tausch	nichts	einsatzleiter	Joris und Dario wechseln schlafen Platz		–	LEER	
+0	uk_bett_tausch	uk_schluessel	einsatzleiter	Piet und Linus Betten wechseln, ab Montag dann auch neue Schlüssel eintragen	Piet Entwurf hat den Schlüssel der Unterkunft bekommen ab 28.12.2026	uk_schluessel>uk_schluessel Piet Entwurf hat den Schlüssel der Unterkunft bekommen	BLOCK	 ## 
+0	uk_bett_tausch	ANTWORT Das ist noch nicht getauscht.	einsatzleiter	Tausch mal bei den beiden die Betten		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	Fahrt-Erinnerung an Linus		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	alle Unbestätigten anstupsen		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	Testdorf-Fahrer erinnern		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	Alba an morgen erinnern		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	du, der Arvid vergisst das doch immer, schick ihm nochmal was wegen der Fahrt am Montag		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	die haben noch nicht alle auf Ja gedrückt für ihre Fahrt, hak da mal nach		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	wegen morgen früh, erinner die Leute nach Probeheim, dass sie mitfahren	Erinner mich am 26.12.2026 an: Wegen früh, erinner die Leute nach Probeheim, dass mitfahren	–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	Cleo hat auf die Tour nicht reagiert, klopf nochmal an		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	sag em Dario nomol, dass er a Fahrt hot	Schick Dario Beispiel eine Nachricht: Nochmal, dass er a Fährt hat.	–	LEER	
+0	fg_erinnern	ANTWORT Verstanden, heute fehlen Leute. Soll ich zeigen, wer frei ist?	einsatzleiter	stups de Leit o, de ihre Fahrt no ned bestätigt ham	Uns fehlen Leute	–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	denk ma dem Piet an seine Fuhre, der pennt sonst		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	erinere alle an di fahrt nach modellingen	erinere alle an dienstag fahrt nach modellingen	–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	fahrerinnerung joris rausschiken		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	Elif hat noch nicht geantwortet, ob sie mitkommt, piek sie nochmal an		–	LEER	
+0	fg_erinnern	ZWEI ["Nicht dass Bruno morgen die Abfahrt verschläft","Meld dich bei Bruno Probst-Probe"]	einsatzleiter	Nicht dass Bruno morgen die Abfahrt verschläft, meld dich bei ihm		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	Wer für Dienstag noch nicht zugesagt hat, soll einen Schubs kriegen		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	Enno vergessen Auto Montag, du sagen ihm nochmal		–	LEER	
+0	fg_erinnern	nichts	einsatzleiter	Alle nicht Ja für Fahrt, bitte nochmal Nachricht		–	LEER	
+0	fg_erinnern	GETEILT ["Erinner Linus an seine Fahrt","setz die Abfahrt eine halbe Stunde später"]	einsatzleiter	Erinner Linus an seine Fahrt und setz die Abfahrt eine halbe Stunde später		fg_versatz>fg_versatz Verschieb die Abfahrt von Linus Tannreich um 30 Minuten später	LEER	
+0	fg_erinnern	nichts	einsatzleiter	Schick mal eine Erinnerung wegen der Fahrt raus		–	LEER	
+0	fg_abholen	nichts	einsatzleiter	Sverre gabelt Cleo auf		–	LEER	
+0	fg_abholen	nichts	einsatzleiter	Piet holt Elif, Testdorf		–	LEER	
+0	fg_abholen	nichts	einsatzleiter	Joris nimmt Dario mit, Abholung		–	LEER	
+0	fg_abholen	fg_angaben	einsatzleiter	du, der Linus steht morgen in Modellingen am Bahnhof, der Bruno soll den da abholen	Setz den Treffpunkt von Linus Tannreich am 26.12.2026 auf Bahnhof nach Modellingen Hbf	fg_angaben>fg_angaben Setz den Treffpunkt von Linus Tannreich am 26.12.2026 auf Bahnhof	BLOCK	 ## 
+0	fg_abholen	nichts	einsatzleiter	also Alba kommt mit dem Zug nach Beispielhausen, Enno liest sie da auf, trag das ein		–	LEER	
+0	fg_abholen	nichts	einsatzleiter	die Cleo wartet Montag in Probeheim an der Kreuzung, Arvid fährt da eh vorbei und packt sie ein		–	LEER	
+0	fg_abholen	fg_weg	einsatzleiter	Dario hat kein Auto bis Musterstadt, Sverre soll ihn auf dem Weg mitschnappen	Nimm Dario Beispiel aus dem Auto von Sverre Morgental nach Musterstadt Gbf	fg_weg>fg_weg Nimm Dario Beispiel aus dem Auto von Sverre Morgental	BLOCK	 ## 
+0	fg_abholen	nichts	einsatzleiter	dr Joris hot dr Elif ufm Weg mitz'nemme in Testdorf	der Joris hat der Elif auf dem Weg mitz'nicht mehr in Testdorf	–	LEER	
+0	fg_abholen	nichts	einsatzleiter	da Piet klaubt an Enno in Modellingen auf		–	LEER	
+0	fg_abholen	nichts	einsatzleiter	der Linus sackt den Bruno unnawegs ein, Dienstach		–	LEER	
+0	fg_abholen	nichts	einsatzleiter	cleo abholn durch dario mi	cleo abholn durch dario mittwoch	–	LEER	
+0	fg_abholen	nichts	einsatzleiter	arvid samelt joris unterwgs ein		–	LEER	
+0	fg_abholen	nichts	einsatzleiter	Elif steigt morgen in Probeheim bei Linus zu		–	LEER	
+0	fg_abholen	nichts	einsatzleiter	Enno macht Montag den Schlenker über Testdorf und lädt Piet ein		–	LEER	
+0	fg_abholen	nichts	einsatzleiter	Sverre kommen Beispielhausen, holen Arvid, morgen		–	LEER	
+0	fg_abholen	fg_weg	einsatzleiter	Ich kein Auto für Dario, Joris ihn holen Weg	Nimm Dario Beispiel aus dem Auto von Joris Fernbach	fg_weg>fg_weg Nimm Dario Beispiel aus dem Auto von Joris Fernbach	BLOCK	 ## 
+0	fg_abholen	nichts	einsatzleiter	Alba muss unterwegs abgeholt werden		–	LEER	
+1	uk_miete_neu	uk_miete_neu	einsatzleiter	Pension Probe Miete 750	Die Miete von Pension Probe ist jetzt 750 Euro	uk_miete_neu>uk_miete_neu Die Miete von Pension Probe ist jetzt 750 Euro	BLOCK	 ## 
+1	uk_miete_neu	uk_miete_neu	einsatzleiter	Übungsblick kostet jetzt 980	Die Miete von Haus Übungsblick ist jetzt 980 Euro	uk_miete_neu>uk_miete_neu Die Miete von Haus Übungsblick ist jetzt 980 Euro	BLOCK	 ## 
+0	uk_miete_neu	nichts	einsatzleiter	Pensionsmiete hoch auf 800		–	LEER	
+0	uk_miete_neu	nichts	einsatzleiter	du, die Vermieterin von der Wohnung Modell will ab Februar 700, pass das an		–	LEER	
+1	uk_miete_neu	uk_miete_neu	einsatzleiter	also der Übungsblick wird teurer, tausendfünfzig im Monat, schreib das um	Die Miete von Haus Übungsblick ist jetzt 1050 Euro	uk_miete_neu>uk_miete_neu Die Miete von Haus Übungsblick ist jetzt 1050 Euro	BLOCK	 ## 
+0	uk_miete_neu	nichts	einsatzleiter	wir haben bei der Pension runtergehandelt, die nehmen nur noch 690, ändern bitte		–	LEER	
+0	uk_miete_neu	nichts	einsatzleiter	bei der Pension Probe zahl ma ab Jänner 770, stell des um		–	LEER	
+1	uk_miete_neu	uk_miete_neu	einsatzleiter	mite haus übungsblick ändern auf 870	Die Miete von Haus Übungsblick ist jetzt 870 Euro	uk_miete_neu>uk_miete_neu Die Miete von Haus Übungsblick ist jetzt 870 Euro	BLOCK	 ## 
+1	uk_miete_neu	uk_miete_neu	einsatzleiter	neue mietpreiss pension probe 810 euro	Die Miete von Pension Probe ist jetzt 810 Euro	uk_miete_neu>uk_miete_neu Die Miete von Pension Probe ist jetzt 810 Euro	BLOCK	 ## 
+1	uk_miete_neu	uk_miete_neu	einsatzleiter	wohnng modell miete ab 1.3. 720	Die Miete von Wohnung Modell ist ab 01.03.2027 720 Euro	uk_miete_neu>uk_miete_neu Die Miete von Wohnung Modell ist ab 01.03.2027 720 Euro	BLOCK	 ## 
+0	uk_miete_neu	nichts	einsatzleiter	Der Übungsblick verlangt ab April monatlich 1100 Euro von uns		–	LEER	
+0	uk_miete_neu	nichts	einsatzleiter	Für die Pension Probe müssen wir künftig jeden Monat 830 hinlegen		–	LEER	
+1	uk_miete_neu	uk_miete_neu	einsatzleiter	Der Vermieter hat erhöht, Wohnung Modell läuft ab Neujahr über 760 monatlich	Die Miete von Wohnung Modell ist ab 01.01.2027 760 Euro	uk_miete_neu>uk_miete_neu Die Miete von Wohnung Modell ist ab 01.01.2027 760 Euro	BLOCK	 ## 
+0	uk_miete_neu	nichts	einsatzleiter	Haus Übungsblick Geld Monat jetzt 950		–	LEER	
+0	uk_miete_neu	nichts	einsatzleiter	Bei der Pension Probe ändert sich die Miete, bitte anpassen		–	LEER	
+1	uk_miete_neu	uk_miete_neu	einsatzleiter	Die Miete ist jetzt 730 Euro, ändere das	Die Miete der Unterkunft ist jetzt 730 Euro	uk_miete_neu>uk_miete_neu Die Miete der Unterkunft ist jetzt 730 Euro	BLOCK	 ## 
+1	uk_betten	uk_betten	einsatzleiter	Pension Probe: nur 3 Betten	Setz die Bettenzahl von Pension Probe auf 3	uk_betten>uk_betten Setz die Bettenzahl von Pension Probe auf 3	BLOCK	 ## 
+1	uk_betten	uk_betten	einsatzleiter	Wohnung Modell jetzt 4 Betten	Setz die Bettenzahl von Wohnung Modell auf 4	uk_betten>uk_betten Setz die Bettenzahl von Wohnung Modell auf 4	BLOCK	 ## 
+0	uk_betten	nichts	einsatzleiter	du, im Übungsblick haben sie ein Stockbett reingestellt, sind jetzt insgesamt 7		–	LEER	
+0	uk_betten	nichts	einsatzleiter	also in der Wohnung Modell passen nur noch zwei Leute schlafen, stell das auf 2		–	LEER	
+1	uk_betten	uk_betten	einsatzleiter	ja, beim Haus Übungsblick stimmt die Anzahl der Schlafplätze nicht, das sind acht	Setz die Bettenzahl von Haus Übungsblick auf 8	uk_betten>uk_betten Setz die Bettenzahl von Haus Übungsblick auf 8	BLOCK	 ## 
+1	uk_betten	uk_betten	einsatzleiter	en dr Pension Probe stehet jetz viar Better	Setz die Bettenzahl von Pension Probe neu	–	BLOCK	 ## 
+1	uk_betten	uk_betten	einsatzleiter	d Wohnung Modell hot fei bloß no drei Bettn	Setz die Bettenzahl von Wohnung Modell auf 3	–	BLOCK	 ## 
+1	uk_betten	uk_betten	einsatzleiter	im Übungsblick sind et jetz neun Betten, ne	Setz die Bettenzahl von Haus Übungsblick auf 9	uk_betten>uk_betten Setz die Bettenzahl von Haus Übungsblick auf 9	BLOCK	 ## 
+0	uk_betten	nichts	einsatzleiter	bettenzal wohnung modell 6		–	LEER	
+0	uk_betten	nichts	einsatzleiter	haus übungsblik beten auf 4 ändrn		–	LEER	
+0	uk_betten	nichts	einsatzleiter	pension porbe hat 8 betn		–	LEER	
+0	uk_betten	nichts	einsatzleiter	Eine Matratze im Übungsblick ist raus, damit bleiben vier Schlafgelegenheiten		–	LEER	
+1	uk_betten	uk_betten	einsatzleiter	Die Kapazität der Pension Probe liegt jetzt bei zwei Personen	Setz die Bettenzahl von Pension Probe neu	uk_betten>uk_betten Setz die Bettenzahl von Pension Probe neu	BLOCK	 ## 
+0	uk_betten	nichts	einsatzleiter	Modell Wohnung, Bett sieben Stück jetzt		–	LEER	
+0	uk_betten	ZWEI ["Änder die Pension Probe auf 6 Betten","Zieh Dario Beispiel in eine andere Unterkunft um"]	einsatzleiter	Änder die Pension Probe auf 6 Betten und zieh Dario da ein		uk_umzug>uk_umzug Zieh Dario Beispiel in Pension Probe um	LEER	
+1	uk_betten	uk_betten	einsatzleiter	Übungsblick hat 5 Schlafplätze und die Miete bleibt gleich, schreib das so	Setz die Bettenzahl von Haus Übungsblick auf 5	uk_betten>uk_betten Setz die Bettenzahl von Haus Übungsblick auf 5	BLOCK	 ## 
+0	uk_betten	nichts	einsatzleiter	Stell die Betten auf 4		–	LEER	
+1	uk_notiz	uk_notiz	einsatzleiter	Pension Probe merken: Ruhezeit	Notier beim Pension Probe: Ruhezeit	uk_notiz>uk_notiz Notier beim Pension Probe: Ruhezeit	BLOCK	 ## 
+0	uk_notiz	nichts	einsatzleiter	bei Pension: Frühstück 6 Uhr		–	LEER	
+0	uk_notiz	nichts	einsatzleiter	du, schreib dir mal zum Übungsblick auf, dass der Vermieter Mittwoch die Zähler abliest		–	LEER	
+0	uk_notiz	uk_vertrag_bis	einsatzleiter	also für die Wohnung Modell, halt fest: Waschmaschine nur bis 22 Uhr	Verlängere den Vertrag von Wohnung Modell	uk_vertrag_bis>uk_vertrag_bis Verlängere den Vertrag von Wohnung Modell	BLOCK	 ## 
+1	uk_notiz	uk_notiz	einsatzleiter	ach, beim Haus Übungsblick vermerken: Parkplatz nur für zwei Wagen	Notier beim Haus Übungsblick: Parkplatz nur für 2 Wagen	uk_notiz>uk_notiz Notier beim Haus Übungsblick: Parkplatz nur für 2 Wagen	BLOCK	 ## 
+0	uk_notiz	nichts	einsatzleiter	schreibsch beim Übungsblick auf, dass mr d Kehrwoch hend		–	LEER	
+1	uk_notiz	uk_notiz	einsatzleiter	merk da zua da Pension Probe: koa Hund erlaubt	Notier beim Pension Probe: Koa Hund erlaubt	uk_notiz>uk_notiz Notier beim Pension Probe: Koa Hund erlaubt	BLOCK	 ## 
+0	uk_notiz	nichts	einsatzleiter	schrieb bei dr Wohnung Modell op: Kölsch im Keller jehört dem Vermieter	schrieb bei der Wohnung Modell op: Kölsch im Keller gehört dem Vermieter	–	LEER	
+0	uk_notiz	nichts	einsatzleiter	notitz pension probe wlan passwort beim empfang		–	LEER	
+1	uk_notiz	uk_notiz	einsatzleiter	wohnung modell notiern heizoel im februar bestelen	Notier beim Wohnung Modell: Notiern heizoel im februar bestelen	uk_notiz>uk_notiz Notier beim Wohnung Modell: Notiern heizoel im februar bestelen	BLOCK	 ## 
+1	uk_notiz	uk_notiz	einsatzleiter	zu haus übungsblik: hintertür klemmt manchmal nur merken	Notier bei der Unterkunft: Hintertür klemmt manchmal nur merken	uk_notiz>uk_notiz Notier bei der Unterkunft: Hintertür klemmt manchmal nur merken	BLOCK	 ## 
+0	uk_notiz	nichts	einsatzleiter	Damit wir's nicht vergessen: die Kaution für die Wohnung Modell waren zwei Monatsmieten		–	LEER	
+0	uk_notiz	oeffnen	einsatzleiter	Halt zum Übungsblick fest, dass die Nachbarin Frau Muster den Ersatzschlüssel hat	Such Ersatz für Max Muster	–	JA	 ## Was: Ersatz suchen · Satz: Such Ersatz für Max Muster
+0	uk_notiz	fahrtunterkunft	einsatzleiter	Für später bei der Pension Probe: Rechnung immer auf die Firma ausstellen lassen	Vergleich Fahrt und Unterkunft	fahrtunterkunft>fahrtunterkunft Vergleich Fahrt und Unterkunft	BLOCK	 ## 
+1	uk_notiz	uk_notiz	einsatzleiter	Schreiben bei Haus Übungsblick: Gelber Sack Freitag	Notier beim Haus Übungsblick: Gelber Sack Freitag	uk_notiz>uk_notiz Notier beim Haus Übungsblick: Gelber Sack Freitag	BLOCK	 ## 
+0	uk_notiz	aufgabe	einsatzleiter	Vermerk bei Wohnung Modell, dass gestrichen wird, und dem Joris Bescheid sagen	Weise der Einsatzleitung eine Aufgabe zu: Notiz zu Joris Fernbach: gestrichen wird, und dem Joris Bescheid sagen	–	BLOCK	 ## 
+0	uk_notiz	nichts	einsatzleiter	Mach mir eine Notiz zur Pension Probe		pj_notiz>∅ Notier beim Projekt: Mir eine Notiz zur Pension Probe	LEER	
+0	uk_notiz	ANTWORT Notiert ist: Kellerschlüssel hängt neben der Tür. Wann soll ich dich daran erinnern?	einsatzleiter	Notier: Kellerschlüssel hängt neben der Tür		–	LEER	
+1	pj_soll	pj_soll	projektmanager	Übung Eins SI-Soll 1800	Setz beim Projekt Übung Eins die Soll-Stunden auf 1800	pj_soll>pj_soll Setz beim Projekt Übung Eins die Soll-Stunden auf 1800	BLOCK	 ## 
+0	pj_soll	nichts	projektmanager	SAS Übung Drei: 320h		–	LEER	
+1	pj_soll	pj_soll	projektmanager	der Kunde hat gekürzt, Projekt Zwei Büp nur noch 200 Stunden	Setz beim Projekt Zwei die Soll-Stunden um minus 200	pj_soll>pj_soll Setz beim Projekt Zwei die Soll-Stunden um minus 200	BLOCK	 ## 
+1	pj_soll	pj_soll	projektmanager	kannst du bei Übung Eins die geplanten Stunden für SI auf zweitausend korrigieren	Setz beim Projekt Übung Eins die Soll-Stunden auf 2000	pj_soll>pj_soll Setz beim Projekt Übung Eins die Soll-Stunden auf 2000	BLOCK	 ## 
+0	pj_soll	nichts	projektmanager	sollstunde projekt eins auf 3100		–	LEER	
+1	pj_soll	pj_soll	projektmanager	soll studen a-9005 ändern 640	Setz die Soll-Stunden vom Auftrag A-9005 auf 640	pj_soll>pj_soll Setz die Soll-Stunden vom Auftrag A-9005 auf 640	BLOCK	 ## 
+1	pj_soll	pj_soll	projektmanager	porjekt zwei sas soll 275	Setz beim Projekt die Soll-Stunden auf 275	pj_soll>pj_soll Setz beim Projekt die Soll-Stunden auf 275	BLOCK	 ## 
+1	pj_soll	pj_soll	projektmanager	Für Sicherungsposten sind bei Übung Drei jetzt 4200 Stunden kalkuliert, zieh das nach	Setz beim Projekt Übung Drei die Soll-Stunden auf 4200	pj_soll>pj_soll Setz beim Projekt Übung Drei die Soll-Stunden auf 4200	BLOCK	 ## 
+1	pj_soll	pj_soll	projektmanager	Das Stundenbudget von A-9006 wurde auf 880 erhöht	Setz die Soll-Stunden vom Auftrag A-9006 auf 880	pj_soll>pj_soll Setz die Soll-Stunden vom Auftrag A-9006 auf 880	BLOCK	 ## 
+0	pj_soll	nichts	projektmanager	Projekt Übung Eins darf statt bisher nun 1650 SA-Stunden verbrauchen		–	LEER	
+1	pj_soll	pj_soll	projektmanager	A-9001 Soll Stunde fünfhundert machen	Setz die Soll-Stunden vom Auftrag A-9001 auf 500	pj_soll>pj_soll Setz die Soll-Stunden vom Auftrag A-9001 auf 500	BLOCK	 ## 
+0	pj_soll	nichts	projektmanager	Die Sollstunden vom Projekt Zwei müssen angepasst werden		–	LEER	
+1	pj_soll	pj_soll	projektmanager	Änder das Soll auf 1500 Stunden	Setz beim Projekt die Soll-Stunden auf 1500	pj_soll>pj_soll Setz beim Projekt die Soll-Stunden auf 1500	BLOCK	 ## 
+0	pj_baustelle	nichts	projektmanager	Testdorf BÜ zu Projekt Zwei		–	LEER	
+0	pj_baustelle	nichts	projektmanager	Projekt Eins: Baustelle Tunnel		–	LEER	
+0	pj_baustelle	nichts	projektmanager	häng Probeheim an Drei		–	LEER	
+0	pj_baustelle	nichts	projektmanager	du, die Strecke in Probeheim, die läuft mit unter Projekt Eins, trag die da ein		–	LEER	
+0	pj_baustelle	nichts	projektmanager	für Übung Zwei fehlt in der Liste der Gbf Musterstadt, pack den rein		–	LEER	
+0	pj_baustelle	abweichung	projektmanager	Kunde hat erweitert, der Tunnel zählt jetzt zu Projekt Drei, nimm ihn auf	Erfasse eine Abweichung zu Übungstal Tunnel: Kunde hat erweitert, der Übungstal Tunnel gezählt jetzt zu Projekt Drei, nimm ihn auf	–	BLOCK	 ## 
+0	pj_baustelle	nichts	projektmanager	dr Bahnübergang Testdorf ghört zom Projekt Oins	der Bahnübergang Testdorf gehört zum Projekt Eins	–	LEER	
+0	pj_baustelle	pj_notiz	projektmanager	schreib Beispielhausen beim Projekt Zwei dabei, wa	Notier bei Beispielhausen Bf: Beispielhausen beim Projekt Zwei dabei, wa	pj_notiz>pj_notiz Notier beim Projekt Zwei: Beispielhausen beim Projekt Zwei dabei, wa	BLOCK	 ## 
+0	pj_baustelle	nichts	projektmanager	baustele gbf zu projkt eins hinzufügen	baustele Musterstadt Gbf zu projkt eins hinzufügen	–	LEER	
+0	pj_baustelle	nichts	projektmanager	projekt drei baustelle testdorf eintrgen		–	LEER	
+0	pj_baustelle	nichts	projektmanager	ubungstal tunel gehört zu projekt zwei	Übungstal tunel gehört zu projekt zwei	–	LEER	
+0	pj_baustelle	nichts	projektmanager	Die Einsätze am Modellinger Hauptbahnhof sollen über Übung Eins laufen, verknüpf den Ort	Die Einsätze am Modellingen Hauptbahnhof sollen über Übung Eins laufen, verknüpf den Ort	–	LEER	
+0	pj_baustelle	nichts	projektmanager	Zum Vorhaben Übung Drei zählt ab jetzt auch der Gbf	Zum Vorhaben Übung Drei zählt ab jetzt auch der Musterstadt Gbf	–	LEER	
+0	pj_baustelle	abweichung	projektmanager	Bei Übung Zwei wird ab Januar zusätzlich in Probeheim gesichert, nimm den Standort mit auf	Erfasse eine Abweichung zu Probeheim Strecke: Bei Übung Zwei wird ab Januar zusätzlich gesichert, nimm den Standort mit auf	–	BLOCK	 ## 
+0	pj_baustelle	projektneu	projektmanager	Projekt Eins neu Ort Beispielhausen, du eintragen	Lege ein Projekt an: Beispielhausen Bf	projektneu>projektneu Lege ein Projekt an: Beispielhausen Bf	BLOCK	 ## 
+0	pj_baustelle	nichts	projektmanager	Testdorf Baustelle, Projekt Drei rein bitte		–	LEER	
+0	pj_baustelle	baustelle_adresse	projektmanager	Trag Probeheim bei Projekt Zwei ein und hinterleg die Adresse Dammweg 30		pj_notiz>pj_notiz Notier beim Projekt Zwei: Trag Probeheim bei Projekt Zwei ein und hinterleg die Adresse Dammweg 30	BLOCK	 ## 
+0	pj_baustelle	nichts	projektmanager	Beim Projekt Drei muss noch eine Baustelle rein		–	LEER	
+0	pj_baustelle	nichts	projektmanager	Trag den Tunnel bei seinem Projekt ein	Trag den Übungstal Tunnel bei seinem Projekt ein	–	LEER	
+0	pj_notiz	kunde_regel	projektmanager	Übung Zwei: Abrechnung monatlich	Setz den Kunden Kunde Zwei auf monatlich	–	BLOCK	 ## 
+1	pj_notiz	pj_notiz	projektmanager	Projekt Drei merken: Verlängerung	Notier beim Projekt Drei: Verlängerung	pj_notiz>pj_notiz Notier beim Projekt Drei: Verlängerung	BLOCK	 ## 
+1	pj_notiz	pj_notiz	projektmanager	Vermerk Übung Eins: Aufmaß fehlt	Notier beim Projekt Übung Eins: Aufmaß fehlt	pj_notiz>pj_notiz Notier beim Projekt Übung Eins: Aufmaß fehlt	BLOCK	 ## 
+1	pj_notiz	pj_notiz	projektmanager	du, schreib beim Projekt Zwei dazu, dass der Bauleiter gewechselt hat	Notier beim Projekt Zwei: Der Bauleiter gewechselt hat	pj_notiz>pj_notiz Notier beim Projekt Zwei: Der Bauleiter gewechselt hat	BLOCK	 ## 
+0	pj_notiz	nichts	projektmanager	also zu Übung Drei, halt mal fest, die wollen Wochenberichte per Mail		–	LEER	
+0	pj_notiz	kundentermin	projektmanager	nach dem Gespräch eben, ins Projekt Eins: Kunde Eins zahlt erst nach Abnahme	Bereite den Kundentermin für Projekt Eins vor	–	BLOCK	 ## 
+1	pj_notiz	pj_notiz	projektmanager	ach ja, bei Projekt Zwei vermerken, Sperrpause ist auf März verschoben	Notier beim Projekt Zwei: Bei Projekt Zwei vermerken, Sperrpause ist auf März verschoben	pj_notiz>pj_notiz Notier beim Projekt Zwei: Bei Projekt Zwei vermerken, Sperrpause ist auf März verschoben	BLOCK	 ## 
+1	pj_notiz	pj_notiz	projektmanager	schreibsch ens Projekt Drei nei, dass dr Kunde nachverhandle will	Notier beim Projekt Drei: Der Kunde nachverhandle will	pj_notiz>pj_notiz Notier beim Projekt Drei: Der Kunde nachverhandle will	BLOCK	 ## 
+1	pj_notiz	pj_notiz	projektmanager	merk da beim Projekt Oans: ohne BÜP geht da nix	Notier beim Projekt Oans: Ohne BÜP geht da nichts	pj_notiz>pj_notiz Notier beim Projekt Oans: Ohne BÜP geht da nichts	BLOCK	 ## 
+0	pj_notiz	nichts	projektmanager	schrieb beim Projekt Zwei op, dat der Kunde emmer spät antwortet	schrieb beim Projekt Zwei op, dat der Kunde immer spät antwortet	–	LEER	
+0	pj_notiz	nichts	projektmanager	projet eins notieren angebot nachreichn		–	LEER	
+0	pj_notiz	kundentermin	projektmanager	zu ubung zwei: termin am 12.1. mit kunde	Bereite den Kundentermin am 12.1. vor	–	BLOCK	 ## 
+0	pj_notiz	nichts	projektmanager	Damit es keiner vergisst: bei Übung Eins spricht man nur mit dem Polier, nicht mit der Zentrale		–	LEER	
+0	pj_notiz	nichts	projektmanager	Halte zu Übung Drei fest, dass die Stundenzettel täglich abgezeichnet werden müssen		–	LEER	
+0	pj_notiz	projektneu	projektmanager	Fürs Protokoll bei Projekt Übung Zwei: Zuschlag für Feiertage mündlich zugesagt	Lege ein neues Projekt an	projektneu>projektneu Lege ein neues Projekt an	BLOCK	 ## 
+0	pj_notiz	nichts	projektmanager	Projekt Drei schreiben: Chef Kunde krank		–	LEER	
+0	pj_notiz	ZWEI ["Ins Projekt Drei kommt der Vermerk Skonto zwei Prozent","Sag's der Chefin"]	projektmanager	Ins Projekt Drei kommt der Vermerk Skonto zwei Prozent, und sag's der Chefin		pj_notiz>pj_notiz Notier beim Projekt Drei: Und sag der Chefin	LEER	
+1	pj_notiz	pj_notiz	projektmanager	Ich will was zum Projekt Eins notieren	Notier beim Projekt Eins: Ich will was zum Projekt Eins notieren	pj_notiz>pj_notiz Notier beim Projekt Eins: Ich will was zum Projekt Eins notieren	BLOCK	 ## 
+0	pj_notiz	kunde_neu	projektmanager	Mach eine Notiz: Kunde möchte Fotos vom Aufbau	Leg einen neuen Kunden an: Kunde möchte Fotos vom Aufbau	kunde_neu>kunde_neu Leg einen neuen Kunden an	BLOCK	 ## 
+0	fg_gefahren	nichts	einsatzleiter	Testdorf-Fahrt ist durch		–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	Ennos Tour gefahren		–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	Gbf-Fuhre erledigt, abhaken		–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	gestern Probeheim: gefahren		–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	du, die sind gut in Modellingen angekommen, trag die Fahrt als gemacht ein		–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	also Sverre ist heute früh tatsächlich gefahren, hak das mal ab		–	LEER	
+0	fg_gefahren	durchfuehrung	einsatzleiter	die Tour zum Tunnel gestern hat stattgefunden, kannst du so vermerken	Die Schicht in Übungstal Tunnel am 24.12.2026 wurde durchgeführt	–	BLOCK	 ## 
+0	fg_gefahren	nichts	einsatzleiter	d Fahrt noch Beispielhause isch gfahre wore	die Fahrt noch Beispielhausen ist gefahren wore	–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	da Arvid is gfahrn, tus eitrogn		–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	fahrt testdorf gestern als gefarhen eintragen		–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	piet seine fart ist gefahrn		–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	modelingen fahrt erledgt heute	Modellingen fahrt erledgt heute	–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	Der Kombi war heute in Probeheim, die Strecke ist also absolviert		–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	Joris hat die Leute gestern wie geplant zum Gbf gebracht	Joris hat die Leute gestern wie geplant zum Musterstadt Gbf gebracht	–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	Ich sehen Cleo ist gefahren, du schreiben		–	LEER	
+0	fg_gefahren	nichts	einsatzleiter	Die Tour nach Testdorf hat geklappt, abhaken		–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	Fahrtproblem Testdorf gelöst		–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	Ennos Fahrt wieder okay		–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	Panne Probeheim erledigt		–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	Fahrerfrage Gbf geklärt	Fahrerfrage Musterstadt Gbf geklärt	–	LEER	
+0	fg_problem_ok	ZWEI ["du, das mit der Tour nach Modellingen hat sich erledigt","Piet fährt jetzt selber"]	einsatzleiter	du, das mit der Tour nach Modellingen hat sich erledigt, Piet fährt jetzt selber		aufgabe_stand>aufgabe_stand Setz die Aufgabe Tour nach Modellingen hat sich auf erledigt	LEER	
+1	fg_problem_ok	fg_problem_ok	einsatzleiter	also wegen Linus seinem Fahrtproblem, alles gut, der hat eine Mitfahrgelegenheit gefunden	Das Problem mit der Fahrt von Linus Tannreich ist geklärt	fg_problem_ok>fg_problem_ok Das Problem mit der Fahrt von Linus Tannreich ist geklärt	BLOCK	 ## 
+0	fg_problem_ok	nichts	einsatzleiter	die Sache mit dem platten Reifen auf dem Weg zum Tunnel ist vom Tisch	die Sache mit dem platten Reifen auf dem Weg zum Übungstal Tunnel ist vom Tisch	–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	Störung bei der Fahrt nach Beispielhausen kannste zumachen, läuft wieder		–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	dem Sverre sei Problem mit da Fuhr is aus da Welt		–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	dat Ding met der Tour noh Modellinge es jeklärt	dat Ding met der Tour noh Modellingen es geklärt	–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	fahrtproblm probeheim geklert		–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	tunnl fahrt problm gelöst batterie getausht		–	LEER	
+0	fg_problem_ok	fz_fahrt	einsatzleiter	Wegen der Fahrt nach Probeheim muss keiner mehr was tun, Ersatzwagen steht da	Gib der Fahrt nach Probeheim Strecke ein anderes Fahrzeug	–	BLOCK	 ## 
+0	fg_problem_ok	nichts	einsatzleiter	Cleo saß fest, jetzt rollt es wieder, setz ihre Fahrtmeldung auf erledigt		–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	Auto Problem Beispielhausen fertig, alles gut		–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	Joris Fahrt kein Problem mehr		–	LEER	
+0	fg_problem_ok	ZWEI ["Hak das Problem bei der Testdorf-Fahrt ab","Schick Elif Fantasius eine Nachricht: Hak das Problem bei der Testdorf-Fahrt ab"]	einsatzleiter	Hak das Problem bei der Testdorf-Fahrt ab und sag Elif Bescheid		–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	Dario seine Fahrtstörung ist geklärt, und morgen fährt er wie gehabt		–	LEER	
+0	fg_problem_ok	nichts	einsatzleiter	Bei Bruno hat sich was geklärt, mach die Fahrtmeldung zu		–	LEER	
+0	uk_klaerung	nichts	einsatzleiter	Pension Probe: Miete prüfen		–	LEER	
+0	uk_klaerung	nichts	einsatzleiter	du, beim Übungsblick ist unklar ob die Dezembermiete rausging, setz das auf Klärung		–	LEER	
+0	uk_klaerung	nichts	einsatzleiter	also die Pension hat gemahnt, obwohl wir meinen wir haben gezahlt, markier das mal zum Klären		–	LEER	
+0	uk_klaerung	nichts	einsatzleiter	wegen der Januarmiete vom Übungsblick gibt's Streit über den Betrag, merk die als ungeklärt		–	LEER	
+1	uk_klaerung	uk_klaerung	einsatzleiter	bei da Wohnung Modell muaß ma de Zahlung no abklärn	Die Mietzahlung von Wohnung Modell ist in Klärung	uk_klaerung>uk_klaerung Die Mietzahlung von Wohnung Modell ist in Klärung	BLOCK	 ## 
+1	uk_klaerung	uk_klaerung	einsatzleiter	mit der Miete vom Übungsblick stimmt wat nich, dat müssen wa klärn	Die Mietzahlung von Haus Übungsblick ist in Klärung	uk_klaerung>uk_klaerung Die Mietzahlung von Haus Übungsblick ist in Klärung	BLOCK	 ## 
+0	uk_klaerung	nichts	einsatzleiter	miete pension probe auf in klerung		–	LEER	
+1	uk_klaerung	uk_klaerung	einsatzleiter	zalung wohnung modell muss noch geklärt werdn	Die Mietzahlung von Wohnung Modell ist in Klärung	uk_klaerung>uk_klaerung Die Mietzahlung von Wohnung Modell ist in Klärung	BLOCK	 ## 
+0	uk_klaerung	nichts	einsatzleiter	übungsblik mietzahlung klärn		–	LEER	
+0	uk_klaerung	nichts	einsatzleiter	Der Vermieter vom Übungsblick behauptet, es sei nichts angekommen, das müssen wir nachprüfen		–	LEER	
+0	uk_klaerung	nichts	einsatzleiter	Die Überweisung an die Pension Probe kam zurück, lass den Monat nicht als erledigt stehen		–	LEER	
+0	uk_klaerung	nichts	einsatzleiter	Bei Wohnung Modell ist wohl doppelt abgebucht worden, setz die Sache auf Prüfung		–	LEER	
+0	uk_klaerung	nichts	einsatzleiter	Geld für Pension nicht sicher, du Klärung machen		–	LEER	
+0	uk_klaerung	nichts	einsatzleiter	Pension Probe Dezember in Klärung, und frag die Chefin danach		–	LEER	
+0	uk_noch_da	uk_verlaengern	einsatzleiter	Alba bleibt in Unterkunft	Verlängere die Unterkunft von Alba Testmann	uk_verlaengern>uk_verlaengern Verlängere die Unterkunft von Alba Testmann	BLOCK	 ## 
+0	uk_noch_da	nichts	einsatzleiter	Piet noch im Übungsblick		–	LEER	
+1	uk_noch_da	uk_noch_da	einsatzleiter	du, hab grad nachgefragt, der Arvid ist weiterhin in der Pension	Arvid Brachfeld ist noch in der Unterkunft	uk_noch_da>uk_noch_da Arvid Brachfeld ist noch in der Unterkunft	BLOCK	 ## 
+0	uk_noch_da	uk_auszug	einsatzleiter	also Sverre ist nicht ausgezogen, der pennt da immer noch, bestätig das	Trag den Auszug von Sverre Morgental ein	uk_auszug>uk_auszug Trag den Auszug von Sverre Morgental ein	BLOCK	 ## 
+0	uk_noch_da	nichts	einsatzleiter	ja, der Joris, der ist nach wie vor einquartiert, mach den Haken		–	LEER	
+1	uk_noch_da	uk_noch_da	einsatzleiter	dr Bruno isch no drin en seim Zimmer	Bruno Probst-Probe ist noch in der Unterkunft	uk_noch_da>uk_noch_da Bruno Probst-Probe ist noch in der Unterkunft	BLOCK	 ## 
+0	uk_noch_da	nichts	einsatzleiter	d Elif wohnt fei allweil no im Übungsblick		–	LEER	
+1	uk_noch_da	uk_noch_da	einsatzleiter	der Enno is noch imma inne Pension, kannste so lassen	Enno Sandmark ist noch in der Unterkunft	uk_noch_da>uk_noch_da Enno Sandmark ist noch in der Unterkunft	BLOCK	 ## 
+0	uk_noch_da	nichts	einsatzleiter	arvid ist noch in der unterkunf		–	LEER	
+0	uk_noch_da	nichts	einsatzleiter	linus aufenhalt bestätign		–	LEER	
+1	uk_noch_da	uk_noch_da	einsatzleiter	alba wont noch in wohnung model	Alba Testmann ist noch in der Unterkunft	uk_noch_da>uk_noch_da Alba Testmann ist noch in der Unterkunft	BLOCK	 ## 
+0	uk_noch_da	uk_buchen	einsatzleiter	Piet hat seine Koffer nicht gepackt, sein Bett in der Pension braucht er weiterhin	Bring Piet Entwurf ab heute in Pension Braucht unter	uk_buchen>uk_buchen Buche eine Unterkunft für Piet Entwurf	BLOCK	 ## 
+0	uk_noch_da	nichts	einsatzleiter	Dario schläft auch diese Nacht wieder im Übungsblick, nichts ändern, nur festhalten		–	LEER	
+0	uk_noch_da	nichts	einsatzleiter	Sverre verlängert nicht und geht nicht, er ist schlicht weiter dort gemeldet und vor Ort		–	LEER	
+1	uk_noch_da	uk_noch_da	einsatzleiter	Cleo immer noch Zimmer, ja	Cleo Musterfeld ist noch in der Unterkunft	uk_noch_da>uk_noch_da Cleo Musterfeld ist noch in der Unterkunft	BLOCK	 ## 
+1	uk_noch_da	uk_noch_da	einsatzleiter	Joris noch da Haus, nicht weg	Joris Fernbach ist noch in der Unterkunft	uk_noch_da>uk_noch_da Joris Fernbach ist noch in der Unterkunft	BLOCK	 ## 
+0	uk_noch_da	ZWEI ["Bestätig, dass Bruno noch in der Unterkunft ist","Trag seine Miete als bezahlt ein"]	einsatzleiter	Bestätig, dass Bruno noch in der Unterkunft ist, und trag seine Miete als bezahlt ein		–	LEER	
+0	uk_noch_da	nichts	einsatzleiter	Im Übungsblick wohnt noch einer von unseren, trag den Aufenthalt ein		–	LEER	
+0	uk_problem_ok	nichts	einsatzleiter	Heizung Übungsblick geht wieder		–	LEER	
+1	uk_problem_ok	uk_problem_ok	einsatzleiter	Pension Probe: Schloss repariert	Die Schloss in der Unterkunft Pension Probe ist wieder repariert	uk_problem_ok>uk_problem_ok Die Schloss in der Unterkunft Pension Probe ist wieder repariert	BLOCK	 ## 
+0	uk_problem_ok	nichts	einsatzleiter	Wohnung Modell, Wasser läuft		–	LEER	
+0	uk_problem_ok	nichts	einsatzleiter	Fensterproblem Pension erledigt		–	LEER	
+0	uk_problem_ok	nichts	einsatzleiter	du, der Klempner war da, das Klo im Übungsblick ist wieder heile		–	LEER	
+1	uk_problem_ok	uk_problem_ok	einsatzleiter	in der Pension haben sie den Herd ausgetauscht, das Problem ist damit durch	Die Herd in der Unterkunft ist wieder repariert	uk_problem_ok>uk_problem_ok Die Herd in der Unterkunft ist wieder repariert	BLOCK	 ## 
+0	uk_problem_ok	nichts	einsatzleiter	hat sich erledigt mit dem Internet im Übungsblick, häkchen dran		–	LEER	
+0	uk_problem_ok	nichts	einsatzleiter	d Waschmaschin en dr Wohnung Modell lauft wieder	die Waschmaschin in der Wohnung Modell läuft wieder	–	LEER	
+1	uk_problem_ok	uk_problem_ok	einsatzleiter	der Boiler in da Pension Probe is wieda ganz	Die Boiler in der Unterkunft Pension Probe ist wieder repariert	uk_problem_ok>uk_problem_ok Die Boiler in der Unterkunft Pension Probe ist wieder repariert	BLOCK	 ## 
+1	uk_problem_ok	uk_problem_ok	einsatzleiter	dusche pension probe repariet	Die Dusche in der Unterkunft Pension Probe ist wieder repariert	uk_problem_ok>uk_problem_ok Die Dusche in der Unterkunft Pension Probe ist wieder repariert	BLOCK	 ## 
+1	uk_problem_ok	uk_problem_ok	einsatzleiter	problem haus übungsblik tür erldigt	Die Tür in der Unterkunft ist wieder repariert	uk_problem_ok>uk_problem_ok Die Tür in der Unterkunft ist wieder repariert	BLOCK	 ## 
+0	uk_problem_ok	nichts	einsatzleiter	Der Handwerker hat die Ritze am Dachfenster vom Übungsblick abgedichtet, nichts tropft mehr		–	LEER	
+1	uk_problem_ok	uk_problem_ok	einsatzleiter	In der Pension Probe gibt's wieder warmes Wasser, Meldung kann weg	Die Wasser in der Unterkunft Pension Probe ist wieder repariert	uk_problem_ok>uk_problem_ok Die Wasser in der Unterkunft Pension Probe ist wieder repariert	BLOCK	 ## 
+0	uk_problem_ok	nichts	einsatzleiter	Die Schimmelecke in der Wohnung Modell wurde gestern beseitigt		–	LEER	
+0	uk_problem_ok	nichts	einsatzleiter	Haus Übungsblick Toilette jetzt gut		–	LEER	
+1	uk_problem_ok	uk_problem_ok	einsatzleiter	Pension Licht wieder an, kein Problem	Die Licht in der Unterkunft Pension Licht ist wieder repariert	uk_problem_ok>uk_problem_ok Die Licht in der Unterkunft Pension Licht ist wieder repariert	BLOCK	 ## 
+0	uk_problem_ok	uk_notiz	einsatzleiter	Der Abfluss in der Wohnung Modell ist frei, und notier die Rechnung dazu	Notier beim Wohnung Modell: Und notier die Rechnung dazu	uk_notiz>uk_notiz Notier beim Wohnung Modell: Und notier die Rechnung dazu	BLOCK	 ## 
+1	uk_problem_ok	uk_problem_ok	einsatzleiter	Das Problem mit der Heizung ist behoben		–	BLOCK	 ## 
+0	uk_problem_ok	nichts	einsatzleiter	In der Pension Probe ist was repariert worden, hak es ab		–	LEER	
+0	uk_schluessel	nichts	einsatzleiter	Alba hat Pensionsschlüssel		–	LEER	
+0	uk_schluessel	nichts	einsatzleiter	Linus: Schlüssel Wohnung Modell		–	LEER	
+1	uk_schluessel	uk_schluessel	einsatzleiter	Cleo Schlüssel ausgehändigt	Cleo Musterfeld hat den Schlüssel der Unterkunft bekommen	uk_schluessel>uk_schluessel Cleo Musterfeld hat den Schlüssel der Unterkunft bekommen	BLOCK	 ## 
+1	uk_schluessel	uk_schluessel	einsatzleiter	du, ich hab eben dem Sverre den Schlüssel vom Übungsblick in die Hand gedrückt	Sverre Morgental hat den Schlüssel von Haus Übungsblick bekommen	uk_schluessel>uk_schluessel Sverre Morgental hat den Schlüssel von Haus Übungsblick bekommen	BLOCK	 ## 
+0	uk_schluessel	nichts	einsatzleiter	also der Joris hat sich den Pensionsschlüssel abgeholt, trag das ein		–	LEER	
+1	uk_schluessel	uk_schluessel	einsatzleiter	Arvid war im Büro und hat den Schlüssel mitgenommen, vermerk das bitte	Arvid Brachfeld hat den Schlüssel der Unterkunft bekommen	uk_schluessel>uk_schluessel Arvid Brachfeld hat den Schlüssel der Unterkunft bekommen	BLOCK	 ## 
+1	uk_schluessel	uk_schluessel	einsatzleiter	dr Piet hot da Schlüssl fürs Übungsblick kriagt	Piet Entwurf hat den Schlüssel von Haus Übungsblick bekommen	–	BLOCK	 ## 
+0	uk_schluessel	nichts	einsatzleiter	em Bruno han i da Schlüssel für d Pension gäbe		–	LEER	
+1	uk_schluessel	uk_schluessel	einsatzleiter	der Enno hat sich den Schlüssel für Modell jeholt	Enno Sandmark hat den Schlüssel von Wohnung Modell bekommen	uk_schluessel>uk_schluessel Enno Sandmark hat den Schlüssel von Wohnung Modell bekommen	BLOCK	 ## 
+0	uk_schluessel	nichts	einsatzleiter	dario hat schlüsel bekomen		–	LEER	
+0	uk_schluessel	nichts	einsatzleiter	schlüssel pension probe linus eintrgen		–	LEER	
+0	uk_schluessel	nichts	einsatzleiter	Cleo kann jetzt selber in die Wohnung Modell rein, ich hab ihr den Bund gegeben		–	LEER	
+0	uk_schluessel	nichts	einsatzleiter	Zum Aufsperren vom Übungsblick ist ab heute Sverre ausgestattet		–	LEER	
+0	uk_schluessel	nichts	einsatzleiter	Joris quittiert mir gerade den Transponder für die Pension Probe		–	LEER	
+1	uk_schluessel	uk_schluessel	einsatzleiter	Elif Schlüssel haben jetzt	Elif Fantasius hat den Schlüssel der Unterkunft bekommen	uk_schluessel>uk_schluessel Elif Fantasius hat den Schlüssel der Unterkunft bekommen	BLOCK	 ## 
+1	uk_schluessel	uk_schluessel	einsatzleiter	Ich geben Arvid Schlüssel Haus Übungsblick	Arvid Brachfeld hat den Schlüssel von Haus Übungsblick bekommen	uk_schluessel>uk_schluessel Arvid Brachfeld hat den Schlüssel von Haus Übungsblick bekommen	BLOCK	 ## 
+0	uk_schluessel	ZWEI ["Trag ein, dass Piet den Schlüssel hat","Schreib Piet Entwurf die Hausregeln"]	einsatzleiter	Trag ein, dass Piet den Schlüssel hat, und schreib ihm die Hausregeln		uk_schluessel>uk_schluessel Piet Entwurf hat den Schlüssel der Unterkunft bekommen	LEER	
+0	uk_schluessel	nichts	einsatzleiter	Jemand hat den Schlüssel bekommen		–	LEER	
+1	uk_miete	uk_miete	einsatzleiter	Pension Dezember bezahlt	Trag die Miete von Pension Dezember für Dezember als bezahlt ein	uk_miete>uk_miete Trag die Miete von Pension Dezember für Dezember als bezahlt ein	BLOCK	 ## 
+1	uk_miete	uk_miete	einsatzleiter	Wohnung Modell ist gezahlt	Trag die Miete von Wohnung Modell als bezahlt ein	uk_miete>uk_miete Trag die Miete von Wohnung Modell als bezahlt ein	BLOCK	 ## 
+0	uk_miete	nichts	einsatzleiter	Mietzahlung Pension abhaken		–	LEER	
+0	uk_miete	nichts	einsatzleiter	du, die Dezembermiete für die Wohnung Modell ist gestern raus, hak ab		–	LEER	
+0	uk_miete	nichts	einsatzleiter	die Pension hat ihr Geld, hab's vorhin bar hingebracht		–	LEER	
+0	uk_miete	nichts	einsatzleiter	Miete Übungsblick, ist durch, die Buchhaltung hat's bestätigt		–	LEER	
+0	uk_miete	nichts	einsatzleiter	d Miete für d Wohnung Modell han i zahlt		–	LEER	
+1	uk_miete	uk_miete	einsatzleiter	de Pension Probe is scho überwiesn fürn Dezember	Trag die Miete von Pension Probe für Dezember als bezahlt ein	uk_miete>uk_miete Trag die Miete von Pension Probe für Dezember als bezahlt ein	BLOCK	 ## 
+1	uk_miete	uk_miete	einsatzleiter	dat Jeld für et Übungsblick es bezahlt	Trag die Miete von Haus Übungsblick als bezahlt ein	–	BLOCK	 ## 
+0	uk_miete	nichts	einsatzleiter	mite pension probe bezalt		–	LEER	
+0	uk_miete	nichts	einsatzleiter	übungsblik miete januar gezalt		–	LEER	
+0	uk_miete	nichts	einsatzleiter	Die Überweisung an den Vermieter vom Übungsblick ist heute durchgegangen		–	LEER	
+0	uk_miete	nichts	einsatzleiter	Für die Pension Probe schulden wir diesen Monat nichts mehr, Geld ist angekommen		–	LEER	
+0	uk_miete	ANTWORT Wie oft soll ich das melden? Tippe an, was du meinst, oder sag es.	einsatzleiter	Der Dauerauftrag für Wohnung Modell ist gelaufen, Monat ist abgegolten		–	LEER	
+0	uk_miete	nichts	einsatzleiter	Geld Haus Übungsblick schon schicken, fertig		–	LEER	
+1	uk_miete	uk_miete	einsatzleiter	Übungsblick Dezember ist bezahlt, und Pension auch gleich	Trag die Miete von Haus Übungsblick für Dezember als bezahlt ein	uk_miete>uk_miete Trag die Miete von Haus Übungsblick für Dezember als bezahlt ein	BLOCK	 ## 
+0	uk_miete	nichts	einsatzleiter	Die Dezembermiete ist überwiesen		–	LEER	
+0	uk_problem	nichts	einsatzleiter	Übungsblick: Fenster kaputt		–	LEER	
+1	uk_problem	uk_problem	einsatzleiter	Wohnung Modell, Schimmel Bad	Melde ein Problem in der Unterkunft Wohnung Modell: Schimmel Bad	uk_problem>uk_problem Melde ein Problem in der Unterkunft Wohnung Modell: Schimmel Bad	BLOCK	 ## 
+1	uk_problem	uk_problem	einsatzleiter	Pension hat keinen Strom	Melde ein Problem in der Unterkunft Pension Probe: Pension hat keinen Strom	uk_problem>uk_problem Melde ein Problem in der Unterkunft Pension Probe: Pension hat keinen Strom	BLOCK	 ## 
+1	uk_problem	uk_problem	einsatzleiter	also die Leute in der Wohnung Modell sagen, der Herd wird nicht mehr heiß	Melde ein Problem in der Unterkunft Wohnung Modell: Also die Leute sagen, der Herd wird nicht mehr heiß	uk_problem>uk_problem Melde ein Problem in der Unterkunft Wohnung Modell: Also die Leute sagen, der Herd wird nicht mehr heiß	BLOCK	 ## 
+0	uk_problem	nichts	einsatzleiter	der Sverre rief an, in der Pension regnet's durchs Dach rein		–	LEER	
+0	uk_problem	nichts	einsatzleiter	ach Mist, beim Übungsblick ist die Haustür nicht mehr abschließbar, meld das		–	LEER	
+0	uk_problem	nichts	einsatzleiter	en dr Wohnung Modell tropft dr Wasserhah	in der Wohnung Modell tropft der Wasserhah	–	LEER	
+1	uk_problem	uk_problem	einsatzleiter	in da Pension Probe geht koa warms Wasser ned	Melde ein Problem in der Unterkunft Pension Probe: In da geht kein warms Wasser nicht	uk_problem>uk_problem Melde ein Problem in der Unterkunft Pension Probe: In da geht kein warms Wasser nicht	BLOCK	 ## 
+0	uk_problem	nichts	einsatzleiter	wohnung modell kulschrank defkt		–	LEER	
+0	uk_problem	nichts	einsatzleiter	haus übungsblik abflus verstopft		–	LEER	
+0	uk_problem	nichts	einsatzleiter	Die Jungs frieren, in der Wohnung Modell bleibt der Heizkörper seit gestern eiskalt		–	LEER	
+0	uk_problem	nichts	einsatzleiter	In der Pension Probe haben wir Mäuse in der Küche, da muss jemand ran		–	LEER	
+0	uk_problem	nichts	einsatzleiter	Zimmer Pension, Bett gebrochen		–	LEER	
+0	uk_problem	ZWEI ["Melde für die Wohnung Modell eine undichte Spüle","Sag den Bewohnern, sie sollen Eimer drunterstellen"]	einsatzleiter	Melde für die Wohnung Modell eine undichte Spüle und sag den Bewohnern, sie sollen Eimer drunterstellen		uk_bewohner>uk_bewohner Schreib den Bewohnern von Wohnung Modell: Sie sollen Eimer drunterstellen	LEER	
+0	uk_problem	ZWEI ["Im Übungsblick fehlt ein Rauchmelder, trag das als Problem ein","Erinner mich Montag"]	einsatzleiter	Im Übungsblick fehlt ein Rauchmelder, trag das als Problem ein und erinner mich Montag		–	LEER	
+0	uk_problem	nichts	einsatzleiter	Die Toilette ist verstopft, meld das		–	LEER	
+0	uk_problem	nichts	einsatzleiter	Aus der Pension Probe kommt eine Beschwerde, leg ein Problem an		–	LEER	
+1	uk_bewohner	uk_bewohner	einsatzleiter	Pension informieren: Handwerker Montag	Schreib den Bewohnern in der Unterkunft: Handwerker Montag	uk_bewohner>uk_bewohner Schreib den Bewohnern in der Unterkunft: Handwerker Montag	BLOCK	 ## 
+0	uk_bewohner	nichts	einsatzleiter	Wohnung Modell: Bitte lüften		–	LEER	
+0	uk_bewohner	nichts	einsatzleiter	an Pensionsgäste: Ruhe halten		–	LEER	
+0	uk_bewohner	nichts	einsatzleiter	also die aus der Wohnung Modell, die sollen wissen, dass der Ableser um neun kommt		–	LEER	
+1	uk_bewohner	uk_bewohner	einsatzleiter	gib denen in der Pension durch, die Haustür bitte immer zuziehen	Schreib den Bewohnern in der Unterkunft: Die Haustür bitte immer zuziehen	uk_bewohner>uk_bewohner Schreib den Bewohnern in der Unterkunft: Die Haustür bitte immer zuziehen	BLOCK	 ## 
+0	uk_bewohner	nichts	einsatzleiter	ich will allen im Übungsblick frohe Feiertage wünschen, schick das raus		–	LEER	
+0	uk_bewohner	uk_notiz	einsatzleiter	schreib de Burschn vo da Wohnung Modell: Schuah auszian	Notier beim Wohnung Modell: Schuah auszian	uk_notiz>uk_notiz Notier beim Wohnung Modell: Schuah auszian	BLOCK	 ## 
+0	uk_bewohner	nichts	einsatzleiter	schrieb dä Lück em Übungsblick, se sulle nit em Flur roche		–	LEER	
+1	uk_bewohner	uk_bewohner	einsatzleiter	nachricht an bewonher pension: heitzung morgen aus	Schreib den Bewohnern von Pension Probe: Heizung morgen aus	uk_bewohner>uk_bewohner Schreib den Bewohnern von Pension Probe: Heizung morgen aus	BLOCK	 ## 
+0	uk_bewohner	uk_notiz	einsatzleiter	schreib wohnung modell das der vermiter kommt	Notier beim Wohnung Modell: Das der vermiter kommt	uk_notiz>uk_notiz Notier beim Wohnung Modell: Das der vermiter kommt	BLOCK	 ## 
+0	uk_bewohner	nichts	einsatzleiter	übungsblik alle: parkplaz freihalten		–	LEER	
+1	uk_bewohner	uk_bewohner	einsatzleiter	Alle, die in der Wohnung Modell schlafen, müssen erfahren, dass Dienstag der Kaminkehrer klingelt	Schreib den Bewohnern von Wohnung Modell: Dienstag der Kaminkehrer klingelt	uk_bewohner>uk_bewohner Schreib den Bewohnern von Wohnung Modell: Dienstag der Kaminkehrer klingelt	BLOCK	 ## 
+0	uk_bewohner	nichts	einsatzleiter	Wer in der Pension Probe wohnt, soll bitte am Freitag sein Zimmer fürs Putzen offen lassen		–	LEER	
+0	uk_bewohner	nichts	einsatzleiter	Die Mitbewohner vom Übungsblick brauchen den Hinweis: Fahrräder nicht ins Treppenhaus		–	LEER	
+0	uk_bewohner	uk_notiz	einsatzleiter	Alle Haus Übungsblick schreiben: Schlüssel nicht vergessen	Notier beim Haus Übungsblick: Schlüssel nicht vergessen	uk_notiz>uk_notiz Notier beim Haus Übungsblick: Schlüssel nicht vergessen	BLOCK	 ## 
+1	uk_bewohner	uk_bewohner	einsatzleiter	Du sagen Leute Pension, morgen Wasser zu	Schreib den Bewohnern von Pension Probe: Morgen Wasser zu	uk_bewohner>uk_bewohner Schreib den Bewohnern von Pension Probe: Morgen Wasser zu	BLOCK	 ## 
+0	uk_bewohner	ZWEI ["Sag den Bewohnern im Übungsblick Bescheid wegen Sperrmüll Montag","Notier beim Projekt: Trag's als Notiz ein"]	einsatzleiter	Sag den Bewohnern im Übungsblick Bescheid wegen Sperrmüll Montag und trag's als Notiz ein		uk_bewohner>uk_bewohner Schreib den Bewohnern von Haus Übungsblick	LEER	
+1	uk_bewohner	uk_bewohner	einsatzleiter	Schick den Bewohnern vom Übungsblick eine Nachricht	Schreib den Bewohnern von Haus Übungsblick	uk_bewohner>uk_bewohner Schreib den Bewohnern von Haus Übungsblick	BLOCK	 ## 
+0	uk_bewohner	nichts	einsatzleiter	Schreib allen dort, dass der Strom kurz weg ist	Schick allen eine Nachricht: Dort, dass der Strom kurz weg ist	–	LEER	
+0	uk_einzug	nichts	einsatzleiter	Ennos Einzug auf Montag		–	LEER	
+0	uk_einzug	nichts	einsatzleiter	Einzug Linus später: Dienstag		–	LEER	
+0	uk_einzug	ANTWORT Das habe ich. Auf welche Baustelle soll Piet Entwurf?	einsatzleiter	Piet kommt erst Mittwoch rein		–	LEER	
+1	uk_einzug	uk_einzug	einsatzleiter	du, der Arvid schafft das morgen nicht mit dem Einziehen, schieb das auf Montag	Verschieb den Einzug von Arvid Brachfeld auf 28.12.2026	uk_einzug>uk_einzug Verschieb den Einzug von Arvid Brachfeld auf 28.12.2026	BLOCK	 ## 
+0	uk_einzug	nichts	einsatzleiter	also Cleo wollte Dienstag ins Übungsblick, das wird jetzt Donnerstag		–	LEER	
+0	uk_einzug	uk_umzug	einsatzleiter	Sverre kommt früher als gebucht in die Pension, schon übermorgen, verleg den Beginn	Zieh Sverre Morgental am 27.12.2026 in Pension Probe um	uk_umzug>uk_umzug Zieh Sverre Morgental am 27.12.2026 in Pension Probe um	BLOCK	 ## 
+0	uk_einzug	nichts	einsatzleiter	dr Joris ziaht erscht am Mittwoch ei	der Joris ziaht erst am Mittwoch ei	–	LEER	
+0	uk_einzug	nichts	einsatzleiter	schiab de Elif ihrn Einzug auf n viertn Januar	schiab den Elif ihren Einzug auf n viertn Januar	–	LEER	
+0	uk_einzug	nichts	einsatzleiter	der Bruno kütt eets am Mondaach en de Wonnung		–	LEER	
+0	uk_einzug	nichts	einsatzleiter	einzug enno verschiebn auf 30.12		–	LEER	
+0	uk_einzug	nichts	einsatzleiter	alba einzug pension ferschieben 5.1.		–	LEER	
+1	uk_einzug	uk_einzug	einsatzleiter	linus zieht sspäter ein am 3.1	Verschieb den Einzug von Linus Tannreich am 03.01.2027	uk_einzug>uk_einzug Verschieb den Einzug von Linus Tannreich	BLOCK	 ## 
+0	uk_einzug	ANTWORT Das habe ich. Auf welche Baustelle soll Piet Entwurf?	einsatzleiter	Piet reist wegen der Feiertage erst am 27. an, sein Bett soll ab dann gebucht sein statt heute		–	LEER	
+0	uk_einzug	uk_buchen	einsatzleiter	Arvid braucht das Zimmer im Übungsblick doch erst ab Neujahr	Buche eine Unterkunft für Arvid Brachfeld ab 01.01.2027	uk_buchen>uk_buchen Buche eine Unterkunft für Arvid Brachfeld ab 01.01.2027	BLOCK	 ## 
+0	uk_einzug	uk_buchen	einsatzleiter	Cleo kann vor Dienstag nicht in die Wohnung Modell, verleg den Start der Buchung	Buche Cleo Musterfeld am 29.12.2026 in Wohnung Modell	uk_buchen>uk_buchen Buche Cleo Musterfeld am 29.12.2026 in Wohnung Modell	BLOCK	 ## 
+0	uk_einzug	nichts	einsatzleiter	Dario nicht heute Haus, kommt Montag		–	LEER	
+0	uk_einzug	nichts	einsatzleiter	Sverre Einzug nicht Dienstag, Freitag besser, Januar eins		–	LEER	
+0	uk_einzug	ANTWORT Eine Aufgabe oder eine Nachricht für Elif Fantasius? Tippe an, was du meinst, oder sag es.	einsatzleiter	Elif zieht einen Tag später ein, also am 30., und die Fahrt muss auch passen		–	LEER	
+0	fg_neu	nichts	einsatzleiter	neue Fahrt Gbf, Montag	neue Fahrt Musterstadt Gbf, Montag	–	LEER	
+0	fg_neu	fg_fahrer	einsatzleiter	Fahrt Tunnel: Fahrer Piet	Mach Piet Entwurf zum Fahrer	fg_fahrer>fg_fahrer Mach Piet Entwurf zum Fahrer	BLOCK	 ## 
+0	fg_neu	nichts	einsatzleiter	Tour Beispielhausen Dienstag anlegen		–	LEER	
+0	fg_neu	nichts	einsatzleiter	du, wir brauchen am Mittwoch einen Wagen nach Modellingen, Alba sitzt am Steuer, leg das an		–	LEER	
+0	fg_neu	nichts	einsatzleiter	also für Testdorf am Silvester, mach da mal eine Fahrt auf		–	LEER	
+0	fg_neu	ZWEI ["der Joris fährt morgen mit dem Bus 5 zum Gbf","Trag die Tour neu ein"]	einsatzleiter	der Joris fährt morgen mit dem Bus 5 zum Gbf, trag die Tour neu ein		fahrzeug>fahrzeug Gib Joris Fernbach den Bus 5 am 26.12.2026	LEER	
+0	fg_neu	nichts	einsatzleiter	neue Runde: Montag früh Tunnel, Kombi 3, erstell das		–	LEER	
+0	fg_neu	nichts	einsatzleiter	leg ma a Fuhr o fürn Montog noch Modellinga	leg ma a Fuhr o fürn Montag noch Modellinga	–	LEER	
+0	fg_neu	aufnahme	einsatzleiter	mach ma ne neue Tour nach Testdorf klar, Dienstach, der Dario kutschiert	Lege einen neuen Mitarbeiter für Dario Beispiel am 29.12.2026 an: Tour Nach Testdorf Klar	–	BLOCK	 ## 
+0	fg_neu	nichts	einsatzleiter	fart zum gbf anlgen morgen	fart zum Musterstadt Gbf anlgen morgen	–	LEER	
+0	fg_neu	nichts	einsatzleiter	leg farht tunnel 4.1. an mit kombi 4		–	LEER	
+0	fg_neu	fahrzeug	einsatzleiter	Am Montag muss die Truppe irgendwie nach Probeheim, Cleo nimmt den Kastenwagen 2, plan das ein	Gib Cleo Musterfeld den Kastenwagen 2 am 28.12.2026	fahrzeug>fahrzeug Gib Cleo Musterfeld den Kastenwagen 2 am 28.12.2026	BLOCK	 ## 
+0	fg_neu	po_ein	einsatzleiter	Elif setzt sich Dienstag hinters Lenkrad Richtung Modellingen, das muss in den Fahrplan	Plane Elif Fantasius am 29.12.2026 in Modellingen Hbf ein	plan-ein>po_ein Plane Elif Fantasius am 29.12.2026 in Modellingen Hbf ein	BLOCK	 ## 
+1	fg_neu	fg_neu	einsatzleiter	Wir müssen Mittwoch Leute nach Testdorf kriegen, richte dafür eine Mitfahrgelegenheit ein	Leg eine Fahrt nach Testdorf BÜ am 30.12.2026 an	fg_neu>fg_neu Leg eine Fahrt nach Testdorf BÜ am 30.12.2026 an	BLOCK	 ## 
+0	fg_neu	fg_fahrer	einsatzleiter	Morgen Auto Tunnel neu, Fahrer Bruno	Mach Bruno Probst-Probe am 26.12.2026 zum Fahrer nach Übungstal Tunnel	fg_fahrer>fg_fahrer Mach Bruno Probst-Probe am 26.12.2026 zum Fahrer	BLOCK	 ## 
+0	fg_neu	nichts	einsatzleiter	Du machen Fahrt Montag Beispielhausen		–	LEER	
+0	fg_neu	nichts	einsatzleiter	Neue Tour nach Probeheim am 31. mit Enno als Fahrer, und schick ihm die Adresse	Neue Tour nach Probeheim am 31.12.2026 mit Enno als Fahrer, und schick ihm die Adresse	–	LEER	
+0	fg_neu	nichts	einsatzleiter	Ich brauch eine Tour nach Modellingen		–	LEER	
+0	fg_verspaetung	nichts	einsatzleiter	Stau, Tunneltour +30		–	LEER	
+0	fg_verspaetung	nichts	einsatzleiter	Enno verspätet sich 10		–	LEER	
+1	fg_verspaetung	fg_verspaetung	einsatzleiter	Testdorf-Wagen kommt 25 Minuten nach	Die Fahrt nach Testdorf BÜ kommt heute 25 Minuten später	fg_verspaetung>fg_verspaetung Die Fahrt nach Testdorf BÜ kommt heute 25 Minuten später	BLOCK	 ## 
+0	fg_verspaetung	po_versatz	einsatzleiter	du, die nach Probeheim stehen auf der Autobahn, das dauert ne halbe Stunde länger		po_laufzeit>po_laufzeit_frage Verlängere die Baustelle Probeheim Strecke	BLOCK	 ## 
+0	fg_verspaetung	nichts	einsatzleiter	also der Linus hat angerufen, der braucht heute zwanzig Minuten mehr		–	LEER	
+0	fg_verspaetung	ANTWORT Für diesen Tag ist im Wochenplan keine Baustelle gelesen. Wem soll ich Bescheid geben? Sag mir einen Namen.	einsatzleiter	Schranke zu, wir kommen in Modellingen erst so vierzig Minuten später an, gib das durch		–	LEER	
+0	fg_verspaetung	ANTWORT Für diesen Tag ist im Wochenplan keine Baustelle gelesen. Wem soll ich Bescheid geben? Sag mir einen Namen.	einsatzleiter	ich glaub Alba schafft es nicht pünktlich, rechne mal eine Viertelstunde drauf		–	LEER	
+0	fg_verspaetung	nichts	einsatzleiter	mir steckat em Stau, d Fahrt noch Testdorf brauch 20 Minuta länger		–	LEER	
+0	fg_verspaetung	nichts	einsatzleiter	da Piet kimmt a Viertlstund später mit seina Fuhr		–	LEER	
+0	fg_verspaetung	nichts	einsatzleiter	die Tour nohm Gbf hängk fass, ne halve Stund späder	die Tour nohm Musterstadt Gbf hängk fass, ne halve Stund späder	–	LEER	
+0	fg_verspaetung	nichts	einsatzleiter	arvid komt 10 minten spätr an		–	LEER	
+0	fg_verspaetung	nichts	einsatzleiter	beispielhausen farht verspetet sich um 35		–	LEER	
+0	fg_verspaetung	nichts	einsatzleiter	Wir hängen hinter einem Traktor, Probeheim erreichen wir erst zwölf Minuten nach Plan		–	LEER	
+1	fg_verspaetung	fg_verspaetung	einsatzleiter	Sverre trudelt wegen Glatteis eine Stunde hinterher ein, die Mitfahrer sollen es wissen	Die Fahrt von Sverre Morgental kommt heute 60 Minuten später	fg_verspaetung>fg_verspaetung Die Fahrt von Sverre Morgental kommt heute 60 Minuten später	BLOCK	 ## 
+0	fg_verspaetung	nichts	einsatzleiter	Der Motor sprang erst beim dritten Mal an, Modellingen packen wir 20 Minuten hinter Zeitplan		–	LEER	
+1	fg_verspaetung	fg_verspaetung	einsatzleiter	Auto Testdorf spät, zehn Minute	Die Fahrt nach Testdorf BÜ kommt heute 10 Minuten später	fg_verspaetung>fg_verspaetung Die Fahrt nach Testdorf BÜ kommt heute 10 Minuten später	BLOCK	 ## 
+0	fg_verspaetung	nichts	einsatzleiter	Joris Stau, kommen halbe Stunde mehr		–	LEER	
+0	fg_verspaetung	nichts	einsatzleiter	Meld 25 Minuten Verzug für die Tunnelfahrt und ruf dem Bauleiter ne Info rein		–	LEER	
+0	fg_verspaetung	nichts	einsatzleiter	Die Fahrt zum Gbf verspätet sich	Die Fahrt zum Musterstadt Gbf verspätet sich	–	LEER	
+0	fg_verspaetung	ANTWORT Für diesen Tag ist im Wochenplan keine Baustelle gelesen. Wem soll ich Bescheid geben? Sag mir einen Namen.	einsatzleiter	Wir sind 20 Minuten später dran, meld das		–	LEER	
+0	fg_versatz	nichts	einsatzleiter	Testdorf Abfahrt 30 früher		–	LEER	
+0	fg_versatz	nichts	einsatzleiter	Gbf-Start eine Stunde später		–	LEER	
+0	fg_versatz	po_zeit	einsatzleiter	Tunnel Montag erst 6:30	Übungstal Tunnel am 28.12.2026 ab 06:30 Uhr	–	BLOCK	 ## 
+0	fg_versatz	nichts	einsatzleiter	Probeheim morgen 15 früher los		–	LEER	
+0	fg_versatz	po_versatz	einsatzleiter	also morgen nach Beispielhausen, lass die mal ne Stunde länger schlafen, Start entsprechend später	Mach die Schicht in Beispielhausen Bf am 26.12.2026 60 Minuten später	po_versatz|po_zeit>po_versatz Mach die Schicht in Beispielhausen Bf am 26.12.2026 60 Minuten später	BLOCK	 ## 
+0	fg_versatz	po_versatz	einsatzleiter	der Einsatz am Gbf beginnt später, rück das Losfahren am Mittwoch um 45 Minuten	Mach die Schicht in Musterstadt Gbf am 30.12.2026 45 Minuten später	–	BLOCK	 ## 
+0	fg_versatz	ANTWORT Eine Aufgabe oder eine Nachricht für Enno Sandmark? Tippe an, was du meinst, oder sag es.	einsatzleiter	Ennos Tour am Montag, die muss 20 Minuten vorgezogen werden		–	LEER	
+1	fg_versatz	fg_versatz	einsatzleiter	mir fahret am Zieschdig a Viertelstond früher noch Testdorf	Verschieb die Abfahrt nach Testdorf BÜ um 15 Minuten früher	–	BLOCK	 ## 
+0	fg_versatz	ANTWORT Für diesen Tag ist im Wochenplan keine Baustelle gelesen. Wem soll ich Bescheid geben? Sag mir einen Namen.	einsatzleiter	morje noh Probeheim fahre mer en Stund späder loss		–	LEER	
+0	fg_versatz	nichts	einsatzleiter	abfart modellingen 15 min spätr am 30.12	abfart modellingen 15 min spätr am 30.12.2026	–	LEER	
+0	fg_versatz	nichts	einsatzleiter	abfahrt gbf vorverlgen um 30	abfahrt Musterstadt Gbf vorverlgen um 30	–	LEER	
+0	fg_versatz	nichts	einsatzleiter	beispielhausn montag losfahrn 20 min früer	Beispielhausen montag losfahrn 20 min früer	–	LEER	
+0	fg_versatz	nichts	einsatzleiter	Die Sperrpause am Tunnel fängt früher an, wir müssen Montag 40 Minuten eher vom Hof rollen	Die Sperrpause am Übungstal Tunnel fängt früher an, wir müssen Montag 40 Minuten eher vom Hof rollen	–	LEER	
+0	fg_versatz	po_zeit	einsatzleiter	Wegen Frost soll am Dienstag nach Probeheim erst um sieben Uhr gestartet werden	Probeheim Strecke am 29.12.2026 ab 07:00 Uhr	–	BLOCK	 ## 
+0	fg_versatz	fg_verspaetung	einsatzleiter	Der Wagen nach Testdorf soll Silvester zehn Minuten länger warten, bevor er losrollt	Die Fahrt nach Testdorf BÜ kommt am 31.12.2026 10 Minuten später	fg_verspaetung>fg_verspaetung Die Fahrt nach Testdorf BÜ kommt heute 10 Minuten später	BLOCK	 ## 
+1	fg_versatz	fg_versatz	einsatzleiter	Montag Gbf fahren später, 30 Minute	Verschieb die Abfahrt am 28.12.2026 um 30 Minuten später nach Musterstadt Gbf	fg_versatz>fg_versatz Verschieb die Abfahrt am 28.12.2026 um 30 Minuten später	BLOCK	 ## 
+0	fg_versatz	nichts	einsatzleiter	Morgen Modellingen Start früh, Stunde eine		–	LEER	
+0	fg_versatz	ZWEI ["Leg den Start nach Beispielhausen am Montag 30 Minuten nach vorn","Informier Arvid"]	einsatzleiter	Leg den Start nach Beispielhausen am Montag 30 Minuten nach vorn und informier Arvid		plan-ein>po_ein Plane Arvid Brachfeld am 28.12.2026 in Beispielhausen Bf ein	LEER	
+1	fg_versatz	fg_versatz	einsatzleiter	Abfahrt Tunnel eine Viertelstunde später, und am Mittwoch genauso	Verschieb die Abfahrt am 30.12.2026 um 15 Minuten später	fg_versatz>fg_versatz Verschieb die Abfahrt am 30.12.2026 um 15 Minuten später	BLOCK	 ## 
+0	fg_versatz	uk_bett	einsatzleiter	Zieh den Start um eine halbe Stunde vor		–	BLOCK	 ## 
+1	fg_treffpunkt_alle	fg_treffpunkt_alle	einsatzleiter	Sammelpunkt überall Hof Büro	Setz den Treffpunkt für alle ab heute auf Büro	fg_treffpunkt_alle>fg_treffpunkt_alle Setz den Treffpunkt für alle ab heute auf Büro	BLOCK	 ## 
+1	fg_treffpunkt_alle	fg_treffpunkt_alle	einsatzleiter	ab Montag treffen: Bauhof	Setz den Treffpunkt für alle ab 28.12.2026 auf Bauhof	fg_treffpunkt_alle>fg_treffpunkt_alle Setz den Treffpunkt für alle ab 28.12.2026 auf Bauhof	BLOCK	 ## 
+1	fg_treffpunkt_alle	fg_treffpunkt_alle	einsatzleiter	du, sämtliche Fahrten starten ab Januar am Supermarktparkplatz, stell das um	Setz den Treffpunkt für alle ab 01.01.2027 auf Supermarktparkplatz	fg_treffpunkt_alle>fg_treffpunkt_alle Setz den Treffpunkt für alle ab 01.01.2027 auf Supermarktparkplatz	BLOCK	 ## 
+1	fg_treffpunkt_alle	fg_treffpunkt_alle	einsatzleiter	also wir treffen uns nicht mehr am Büro, sondern alle am Lager, ab morgen	Setz den Treffpunkt für alle ab 26.12.2026 auf Lager	fg_treffpunkt_alle>fg_treffpunkt_alle Setz den Treffpunkt für alle ab 26.12.2026 auf Lager	BLOCK	 ## 
+1	fg_treffpunkt_alle	fg_treffpunkt_alle	einsatzleiter	der Parkplatz ist gesperrt, jeder Wagen soll ab Dienstag an der Feuerwache sammeln	Setz den Treffpunkt für alle ab 29.12.2026 auf Feuerwache	fg_treffpunkt_alle>fg_treffpunkt_alle Setz den Treffpunkt für alle ab 29.12.2026 auf Feuerwache	BLOCK	 ## 
+0	fg_treffpunkt_alle	nichts	einsatzleiter	für sämtliche Mitfahrer gilt künftig der Bahnhofsvorplatz als Sammelstelle		–	LEER	
+0	fg_treffpunkt_alle	nichts	einsatzleiter	ab Mondag treffet sich älle am Rathaus	ab Montag treffet sich alle am Rathaus	–	LEER	
+0	fg_treffpunkt_alle	nichts	einsatzleiter	alle Fuhrn gehn ab jetz beim Wirtshaus weg		–	LEER	
+0	fg_treffpunkt_alle	nichts	einsatzleiter	trefpunkt alle farten auf lager ändern		–	LEER	
+1	fg_treffpunkt_alle	fg_treffpunkt_alle	einsatzleiter	ab 4.1 treffen sich alle am bahnhof beispilhausen	Setz den Treffpunkt für alle ab 04.01.2027 auf Bahnhof nach Beispielhausen Bf	fg_treffpunkt_alle>fg_treffpunkt_alle Setz den Treffpunkt für alle ab 04.01.2027 auf Bahnhof	BLOCK	 ## 
+0	fg_treffpunkt_alle	nichts	einsatzleiter	neuer trefpunkt für jeden: parkplaz west		–	LEER	
+0	fg_treffpunkt_alle	nichts	einsatzleiter	Egal welche Tour, eingestiegen wird ab Neujahr nur noch vor der Werkstatt		–	LEER	
+0	fg_treffpunkt_alle	nichts	einsatzleiter	Keiner soll mehr zum alten Hof kommen, sämtliche Autos sammeln die Leute am Güterbahnhof ein		–	LEER	
+0	fg_treffpunkt_alle	nichts	einsatzleiter	Ab übermorgen versammelt sich jede Fahrgemeinschaft an der Bushaltestelle Nord		–	LEER	
+0	fg_treffpunkt_alle	nichts	einsatzleiter	Jeder Leute Montag Start Büro, nicht Lager		–	LEER	
+0	fg_treffpunkt_alle	ZWEI ["Ab Montag sammeln alle am Sportplatz","Setz die Abfahrt auf 06:00 Uhr"]	einsatzleiter	Ab Montag sammeln alle am Sportplatz, und die Abfahrt bleibt um sechs		fg_treffpunkt_alle>fg_treffpunkt_alle Setz den Treffpunkt für alle ab 28.12.2026 auf Sportplatz	LEER	
+0	fg_treffpunkt_alle	kundentermin	einsatzleiter	Ab Dienstag treffen sich alle woanders, stell das um	Bereite den Kundentermin ab 29.12.2026 vor	kundentermin>kundentermin Bereite den Kundentermin vor	BLOCK	 ## 
+0	fg_wagen	nichts	einsatzleiter	Gbf-Fahrt nimmt Bus 6		fg_wagen>∅ Die Fahrt bekommt den Bus 6	LEER	
+0	fg_wagen	nichts	einsatzleiter	Tunnel jetzt Kombi 4	Übungstal Tunnel jetzt Kombi 4	–	LEER	
+0	fg_wagen	fahrzeug	einsatzleiter	Piet bekommt Kleinwagen 7	Weise Piet Entwurf das Fahrzeug Kleinwagen 7 zu	fahrzeug>fahrzeug Gib Piet Entwurf den Kleinwagen 7	BLOCK	 ## 
+0	fg_wagen	ZWEI ["du, der Bus 5 ist in der Werkstatt","Gib den Probeheimern den Bus 6"]	einsatzleiter	du, der Bus 5 ist in der Werkstatt, gib den Probeheimern den Bus 6		termin>termin Lege einen Werkstatt-Termin für Bus 5 an	LEER	
+0	fg_wagen	nichts	einsatzleiter	also morgen nach Modellingen, nicht der Kleine, die nehmen den Kombi 3		–	LEER	
+0	fg_wagen	fahrzeug	einsatzleiter	Linus braucht mehr Kofferraum, seine Tour soll mit Kastenwagen 2 laufen	Gib Linus Tannreich den Kastenwagen 2	fahrzeug>fahrzeug Gib Linus Tannreich den Kastenwagen 2	BLOCK	 ## 
+0	fg_wagen	nichts	einsatzleiter	die Montagsfahrt nach Beispielhausen, pack da mal den Kleinwagen 8 rein		–	LEER	
+0	fg_wagen	nichts	einsatzleiter	nemm für Testdorf am Zieschdig da Bus 5	nimm für Testdorf am Ziestig den Bus 5	–	LEER	
+0	fg_wagen	nichts	einsatzleiter	da Arvid soll mim Kombi 3 fohrn statt mim Bus		–	LEER	
+0	fg_wagen	nichts	einsatzleiter	für de Tunneltour nemme mer dr Kastewage 1	für de Tunneltour nicht mehr man der Kastenwagen 1	–	LEER	
+0	fg_wagen	nichts	einsatzleiter	farzeug gbf tauschen auf kombi 4	fahrzeug Musterstadt Gbf tauschen auf kombi 4	–	LEER	
+0	fg_wagen	nichts	einsatzleiter	probeheim fahrt bekomt den kleinwagn 7		–	LEER	
+0	fg_wagen	nichts	einsatzleiter	alba anderes auto bus6	alba anderes auto Bus 6	–	LEER	
+0	fg_wagen	nichts	einsatzleiter	XX-UE 103 soll am Mittwoch die Modellingen-Strecke übernehmen		pj_soll>∅ Setz beim Projekt Modellingen Hbf die Soll-Stunden auf 103	LEER	
+0	fg_wagen	nichts	einsatzleiter	Sverre sitzt Dienstag nicht im Bus, er kriegt den Kastenwagen 2 für dieselbe Tour		fg_wagen>∅ Die Fahrt von Sverre Morgental am 29.12.2026 bekommt den Kastenwagen 2	LEER	
+0	fg_wagen	nichts	einsatzleiter	Nach Testdorf rollt morgen XX-UE 105 anstelle des geplanten Fahrzeugs		–	LEER	
+0	fg_wagen	fz_weg	einsatzleiter	Joris Kombi 3 nehmen, alte Auto kaputt	Nimm Joris Fernbach den Kombi 3 weg	fz_weg>fz_weg Nimm Joris Fernbach den Kombi 3 weg	BLOCK	 ## 
+0	fg_wagen	ZWEI ["Wechsel bei der Tunnelfahrt auf Bus 6","Sag Elif den neuen Wagen"]	einsatzleiter	Wechsel bei der Tunnelfahrt auf Bus 6 und sag Elif den neuen Wagen		–	LEER	
+0	fg_wagen	fahrzeug	einsatzleiter	Gib der Fahrt den Kombi 4		–	BLOCK	 ## 
+1	fg_voll	fg_voll	einsatzleiter	Ennos Wagen: kein Platz	Das Auto von Enno Sandmark ist voll	fg_voll>fg_voll Das Auto von Enno Sandmark ist voll	BLOCK	 ## 
+0	fg_voll	nichts	einsatzleiter	Gbf-Auto komplett besetzt		–	LEER	
+0	fg_voll	nichts	einsatzleiter	Kombi Tunnel nichts frei		–	LEER	
+0	fg_voll	ZWEI ["du, im Auto nach Probeheim passt keiner mehr rein","Mach das dicht"]	einsatzleiter	du, im Auto nach Probeheim passt keiner mehr rein, mach das dicht		fg_voll>fg_voll Das Auto nach Probeheim Strecke ist voll	LEER	
+1	fg_voll	fg_voll	einsatzleiter	also bei Linus sind jetzt alle Sitze weg, trag voll ein	Das Auto von Linus Tannreich ist voll	fg_voll>fg_voll Das Auto von Linus Tannreich ist voll	BLOCK	 ## 
+0	fg_voll	nichts	einsatzleiter	die Modellingen-Fahrt morgen, da brauchste keinen mehr dazusetzen, ist rappelvoll		–	LEER	
+1	fg_voll	fg_voll	einsatzleiter	Alba sagt, bei ihr geht am Montag niemand mehr rein	Das Auto von Alba Testmann am 28.12.2026 ist voll	fg_voll>fg_voll Das Auto von Alba Testmann am 28.12.2026 ist voll	BLOCK	 ## 
+0	fg_voll	nichts	einsatzleiter	des Auto noch Beispielhause isch randvoll	das Auto noch Beispielhausen ist randvoll	–	LEER	
+0	fg_voll	nichts	einsatzleiter	beim Piet is koa Platzerl mehr frei		–	LEER	
+0	fg_voll	nichts	einsatzleiter	de Karre nach Testdorf is proppenvoll, da jeht nix mehr	den Karre nach Testdorf ist proppenvoll, da geht nix mehr	–	LEER	
+0	fg_voll	nichts	einsatzleiter	auto zum tunel voll		–	LEER	
+1	fg_voll	fg_voll	einsatzleiter	fahrt probeheim kein platz mer frei	Das Auto nach Probeheim Strecke ist voll	fg_voll>fg_voll Das Auto nach Probeheim Strecke ist voll	BLOCK	 ## 
+0	fg_voll	nichts	einsatzleiter	sverre sein wagn ist fol		–	LEER	
+0	fg_voll	ANTWORT Verstanden, am Dienstag, 29.12.2026 fehlen Leute. Soll ich zeigen, wer frei ist?	einsatzleiter	Fünf Mann plus Werkzeug nach Modellingen, mehr geht am Dienstag nicht in die Kiste	Uns fehlen Leute am 29.12.2026 in Modellingen Hbf	–	LEER	
+0	fg_voll	nichts	einsatzleiter	Für die Gbf-Tour am Mittwoch sind sämtliche Plätze vergeben		–	LEER	
+1	fg_voll	fg_voll	einsatzleiter	Auto Joris alle Stuhl besetzt	Das Auto von Joris Fernbach ist voll	fg_voll>fg_voll Das Auto von Joris Fernbach ist voll	BLOCK	 ## 
+1	fg_voll	fg_voll	einsatzleiter	Nach Beispielhausen Auto voll, keiner mehr	Das Auto nach Beispielhausen Bf ist voll	fg_voll>fg_voll Das Auto nach Beispielhausen Bf ist voll	BLOCK	 ## 
+0	fg_voll	ZWEI ["Markier die Testdorf-Fahrt als voll","Such Elif einen anderen Wagen"]	einsatzleiter	Markier die Testdorf-Fahrt als voll und such Elif einen anderen Wagen		fg_voll>fg_voll Das Auto von Elif Fantasius ist voll	LEER	
+0	fg_voll	ZWEI ["Cleos Auto ist jetzt besetzt bis auf den letzten Platz","Schick eine Nachricht: Cleos Auto ist jetzt besetzt bis auf den letzten Platz"]	einsatzleiter	Cleos Auto ist jetzt besetzt bis auf den letzten Platz, sag das den anderen		fg_voll>fg_voll Das Auto von Cleo Musterfeld ist voll	LEER	
+0	fg_voll	ZWEI ["Dario hat keinen Sitz mehr frei","Trag's ein"]	einsatzleiter	Dario hat keinen Sitz mehr frei, trag's ein		fg_voll>fg_voll Das Auto von Dario Beispiel ist voll	LEER	
+0	fg_mitnehmen	nichts	einsatzleiter	wer nimmt Dario mit?		–	LEER	
+0	fg_mitnehmen	nichts	einsatzleiter	Platz für Cleo, Tunnel		–	LEER	
+0	fg_mitnehmen	nichts	einsatzleiter	du, der Bruno hat kein Auto für morgen nach Probeheim, guck wer den einpacken kann		–	LEER	
+0	fg_mitnehmen	ANTWORT Eine Aufgabe oder eine Nachricht für Alba Testmann? Tippe an, was du meinst, oder sag es.	einsatzleiter	also Alba muss irgendwie nach Modellingen, find ihr mal wen		–	LEER	
+0	fg_mitnehmen	fg_weg	einsatzleiter	Joris sein Führerschein ist weg, schau bitte, bei wem er am Dienstag mitfahren kann	Nimm Joris Fernbach am 29.12.2026 aus der Fahrgemeinschaft	fg_weg>fg_weg Nimm Joris Fernbach am 29.12.2026 aus der Fahrgemeinschaft	BLOCK	 ## 
+0	fg_mitnehmen	nichts	einsatzleiter	für den Arvid bräuchten wir noch ne Gelegenheit nach Testdorf		–	LEER	
+0	fg_mitnehmen	nichts	einsatzleiter	find mr oin, wo da Piet mit noch Beispielhause nemmt	find man einen, wo den Piet mit noch Beispielhausen nemmt	–	LEER	
+0	fg_mitnehmen	nichts	einsatzleiter	kuck ens, wer dr Linus morje metnemme kann	kuck ins, wer der Linus morgen metnemme kann	–	LEER	
+0	fg_mitnehmen	nichts	einsatzleiter	mitfahrgelegnheit für cleo gesucht modellingen		–	LEER	
+0	fg_mitnehmen	nichts	einsatzleiter	dario brauch jemnd der ihn zum gbf mitnimt	dario brauch gemnd der ihn zum Musterstadt Gbf mitnimt	–	LEER	
+0	fg_mitnehmen	nichts	einsatzleiter	Sverre steht Montag ohne Wagen da und muss trotzdem nach Probeheim kommen, organisier was		–	LEER	
+0	fg_mitnehmen	ANTWORT Eine Aufgabe oder eine Nachricht für Bruno Probst-Probe? Tippe an, was du meinst, oder sag es.	einsatzleiter	Brunos Karre springt nicht an, der Mann muss Dienstag irgendwo zusteigen können		–	LEER	
+0	fg_mitnehmen	nichts	einsatzleiter	Joris kein Auto, wer fahren Gbf mit ihm	Joris kein Auto, wer fahren Musterstadt Gbf mit ihm	–	LEER	
+0	fg_mitnehmen	nichts	einsatzleiter	Arvid Platz suchen Auto morgen bitte		–	LEER	
+0	fg_mitnehmen	ZWEI ["Such für Piet eine Mitfahrt zum Tunnel","Gib Piet Entwurf Bescheid, wenn du eine hast"]	einsatzleiter	Such für Piet eine Mitfahrt zum Tunnel und gib ihm Bescheid, wenn du eine hast		fg_mitnehmen>fg_mitnehmen Such jemanden, der Piet Entwurf mitnimmt	LEER	
+0	fg_mitnehmen	ZWEI ["Enno braucht Montag ein Auto zum Mitfahren","Enno braucht Dienstag ein Auto zum Mitfahren"]	einsatzleiter	Enno braucht Montag ein Auto zum Mitfahren, und Dienstag auch		fg_neu>fg_neu Leg eine neue Fahrt am 29.12.2026 an	LEER	
+0	fg_mitnehmen	nichts	einsatzleiter	Such jemandem einen Platz nach Modellingen		–	LEER	
+0	fg_mitnehmen	nichts	einsatzleiter	Linus muss irgendwo mitfahren, such was		–	LEER	
+0	fg_stopp	nichts	einsatzleiter	Gbf-Fahrer: Halt Tankstelle		–	LEER	
+0	fg_stopp	nichts	einsatzleiter	Testdorf-Tour stoppt beim Bäcker		–	LEER	
+0	fg_stopp	nichts	einsatzleiter	Mitfahrer Tunnel: Pause Baumarkt		–	LEER	
+0	fg_stopp	nichts	einsatzleiter	Ennos Leute: kurz Apotheke		–	LEER	
+0	fg_stopp	nichts	einsatzleiter	also die nach Modellingen, die sollen wissen, dass Linus noch Material beim Händler holt	Schreib Linus Tannreich: Linus noch Material beim Händler holt	–	LEER	
+1	fg_stopp	fg_stopp	einsatzleiter	gib den Mitfahrern morgen durch, erst noch Geldautomat, dann weiter	Sag den Mitfahrern am 26.12.2026: Zwischenstopp	fg_stopp>fg_stopp Sag den Mitfahrern: Zwischenstopp	BLOCK	 ## 
+0	fg_stopp	fz_fahrt	einsatzleiter	bei der Fahrt nach Beispielhausen machen wir nen Schlenker über die Werkstatt, sag's allen im Wagen	Gib der Fahrt nach Beispielhausen Bf ein anderes Fahrzeug	–	BLOCK	 ## 
+0	fg_stopp	ANTWORT Verstanden, ihr seid fertig. Feierabend meldet jeder selbst in seiner App. Im Wochenplan steht heute kein Team, oder er ist nicht gelesen.	einsatzleiter	gib de Leit im Tunnelbus durch: kurz Rast bei da Autobahn		–	LEER	
+0	fg_stopp	nichts	einsatzleiter	sach denen im Wagen zum Gbf, wir halten noch anner Bude	sach denen im Wagen zum Musterstadt Gbf, wir halten noch anner Bude	–	LEER	
+0	fg_stopp	nichts	einsatzleiter	zwischnstop tankstele an mitfahrer probeheim		–	LEER	
+0	fg_stopp	nichts	einsatzleiter	mitfarern modellingen sagen halt am lger		–	LEER	
+1	fg_stopp	fg_stopp	einsatzleiter	albas mitfahrer: kurzer stop beim bäker	Sag den Mitfahrern: Zwischenstopp bei Alba Testmann	fg_stopp>fg_stopp Sag den Mitfahrern: Zwischenstopp bei Alba Testmann	BLOCK	 ## 
+0	fg_stopp	nichts	einsatzleiter	Wer am Montag nach Testdorf mitrollt, soll wissen, dass wir unterwegs zehn Minuten Leitern aufladen		–	LEER	
+0	fg_stopp	nichts	einsatzleiter	Piets Insassen muss gesagt werden, dass er vorher noch bei der Post rausfährt		–	LEER	
+0	fg_stopp	nichts	einsatzleiter	Auf dem Weg zum Tunnel wird an der Raststätte gefrühstückt, die im Auto sollen das vorher hören	Auf dem Weg zum Übungstal Tunnel wird an der Raststätte gefrühstückt, die im Auto sollen das vorher hören	–	LEER	
+0	fg_stopp	nichts	einsatzleiter	Leute Auto Gbf sagen, wir stoppen Tanken	Leute Auto Musterstadt Gbf sagen, wir stoppen Tanken	–	LEER	
+0	fg_stopp	nichts	einsatzleiter	Beispielhausen Fahrt kurz halten Lager, du schreiben		–	LEER	
+1	fg_stopp	fg_stopp	einsatzleiter	Sag den Mitfahrern nach Probeheim, dass wir am Lager halten, und dass Helme mitmüssen	Sag den Mitfahrern nach Probeheim Strecke: Zwischenstopp bei Lager	fg_stopp>fg_stopp Sag den Mitfahrern: Zwischenstopp bei Lager	BLOCK	 ## 
+0	fg_stopp	ZWEI ["Informier Sverres Wagen über einen Stopp beim Getränkemarkt","Verschieb nichts an der Zeit"]	einsatzleiter	Informier Sverres Wagen über einen Stopp beim Getränkemarkt und verschieb nichts an der Zeit		–	LEER	
+1	fg_stopp	fg_stopp	einsatzleiter	Sag den Mitfahrern Bescheid, dass wir kurz am Lager halten	Sag den Mitfahrern: Zwischenstopp bei Lager	fg_stopp>fg_stopp Sag den Mitfahrern: Zwischenstopp bei Lager	BLOCK	 ## 
+1	fg_adresse	fg_adresse	einsatzleiter	Fahrern Testdorf-Anschrift senden	Schick den Fahrern die Adresse von Testdorf BÜ	fg_adresse>fg_adresse Schick den Fahrern die Adresse von Testdorf BÜ	BLOCK	 ## 
+0	fg_adresse	nichts	einsatzleiter	Piet braucht Tunneladresse		–	LEER	
+0	fg_adresse	nichts	einsatzleiter	Kombi 3: Probeheim-Adresse		–	LEER	
+0	fg_adresse	nichts	einsatzleiter	du, der Linus weiß nicht wohin, schick ihm die Anschrift von Modellingen aufs Handy		–	LEER	
+1	fg_adresse	fg_adresse	einsatzleiter	also die, die morgen nach Beispielhausen fahren, die brauchen die genaue Adresse fürs Navi	Schick den Fahrern die Adresse von Beispielhausen Bf am 26.12.2026	fg_adresse>fg_adresse Schick den Fahrern die Adresse von Beispielhausen Bf	BLOCK	 ## 
+0	fg_adresse	nichts	einsatzleiter	leite mal dem Fahrer vom Bus 6 weiter, wo Testdorf genau liegt		–	LEER	
+0	fg_adresse	ANTWORT Dateien und Daten kann ich noch nicht mitschicken. Es ist nichts gesendet. Was soll ich Alba Testmann schreiben?	einsatzleiter	Alba fährt zum ersten Mal zum Gbf, gib ihr die Anschrift durch	Schick dem Fahrer Alba Testmann die Adresse der Baustelle nach Musterstadt Gbf	fg_adresse>fg_adresse Schick dem Fahrer Alba Testmann die Adresse der Baustelle	LEER	
+0	fg_adresse	nichts	einsatzleiter	de Fohrer brauchan de Anschrift vo Probeheim, schicks eana		–	LEER	
+0	fg_adresse	nichts	einsatzleiter	hau dem Dario ma die Adresse von Modellingen rüber		–	LEER	
+0	fg_adresse	nichts	einsatzleiter	adrese beispielhausen an farer schiken		–	LEER	
+0	fg_adresse	nichts	einsatzleiter	arvid die adrsse testdorf sendn		–	LEER	
+0	fg_adresse	nichts	einsatzleiter	schick kastenwagn 2 die anschirft vom gbf	schick kastenwagn 2 die anschirft vom Musterstadt Gbf	–	LEER	
+0	fg_adresse	nichts	einsatzleiter	Joris findet die Einfahrt am Tunnel nicht, leite ihm Straße und Hausnummer weiter	Joris findet die Einfahrt am Übungstal Tunnel nicht, leite ihm Straße und Hausnummer weiter	–	LEER	
+0	fg_adresse	nichts	einsatzleiter	Wer Richtung Probeheim am Steuer sitzt, muss wissen, wohin das Navi führen soll		–	LEER	
+0	fg_adresse	ANTWORT Eine Aufgabe oder eine Nachricht für Cleo Musterfeld? Tippe an, was du meinst, oder sag es.	einsatzleiter	Cleo tippt gleich los nach Modellingen, sie soll den Zielort aufs Telefon bekommen		–	LEER	
+0	fg_adresse	nichts	einsatzleiter	Elif nicht wissen wo Testdorf, du schicken Straße	Schreib Elif Fantasius: Nicht wissen wo Testdorf schicken Straße	–	LEER	
+1	fg_adresse	fg_adresse	einsatzleiter	Fahrer Gbf Adresse geben bitte Handy	Schick den Fahrern die Adresse der Baustelle nach Musterstadt Gbf	fg_adresse>fg_adresse Schick den Fahrern die Adresse der Baustelle	BLOCK	 ## 
+0	fg_adresse	nichts	einsatzleiter	Die Fahrer brauchen die Tunnelanschrift, und häng den Parkhinweis dran		–	LEER	
+0	fg_adresse	ANTWORT Dateien und Daten kann ich noch nicht mitschicken. Es ist nichts gesendet. Was soll ich Piet Entwurf schreiben?	einsatzleiter	Schick dem Piet die Adresse		–	LEER	
+0	fg_adresse	gr_fahrer	einsatzleiter	Die Fahrer sollen die Adresse der Baustelle bekommen	Schreib allen Fahrern: Die Adresse der Baustelle bekommen	–	BLOCK	 ## 
+1	fg_angaben	fg_angaben	einsatzleiter	Gbf Abfahrt 5:45	Setz die Abfahrt auf 05:45 Uhr nach Musterstadt Gbf	fg_angaben>fg_angaben Setz die Abfahrt auf 05:45 Uhr	BLOCK	 ## 
+1	fg_angaben	fg_angaben	einsatzleiter	Treffpunkt Testdorf-Fahrt: Lager	Setz den Treffpunkt nach Testdorf BÜ auf Lager	fg_angaben>fg_angaben Setz den Treffpunkt nach Testdorf BÜ auf Lager	BLOCK	 ## 
+0	fg_angaben	nichts	einsatzleiter	Enno startet um sechs		–	LEER	
+0	fg_angaben	nichts	einsatzleiter	Tunneltour ab Bauhof, Montag		–	LEER	
+0	fg_angaben	nichts	einsatzleiter	du, die Fahrt nach Probeheim morgen, schreib da mal Viertel nach fünf als Start rein	du, die Fahrt nach Probeheim morgen, schreib da mal 5:15 Uhr als Start rein	fg_angaben>fg_angaben Setz die Abfahrt nach Probeheim Strecke am 26.12.2026 auf 05:15 Uhr	LEER	
+0	fg_angaben	ZWEI ["also Linus will seine Leute nicht am Büro treffen sondern an der Tankstelle","Änder das bei seiner Tour"]	einsatzleiter	also Linus will seine Leute nicht am Büro treffen sondern an der Tankstelle, änder das bei seiner Tour		fg_angaben>fg_angaben Setz den Treffpunkt von Linus Tannreich auf Tankstelle	LEER	
+0	fg_angaben	nichts	einsatzleiter	da Sverre sammelt fei am Rathaus, ned am Lager, ändas		–	LEER	
+0	fg_angaben	nichts	einsatzleiter	mach ma bei de Tunnelfahrt sechs Uhr fuffzehn als Losfahrzeit		–	LEER	
+0	fg_angaben	nichts	einsatzleiter	abfart gbf am 30.12 auf 7 uhr setzn	abfart Musterstadt Gbf am 30.12.2026 auf 7 uhr setzn	–	LEER	
+0	fg_angaben	nichts	einsatzleiter	trefpunkt albas fahrt parkplatz west		–	LEER	
+0	fg_angaben	nichts	einsatzleiter	Die Kolonne nach Probeheim soll am Montag um Punkt sechs vom Hof rollen		pj_soll>∅ Setz beim Projekt Probeheim Strecke die Soll-Stunden auf 6	LEER	
+0	fg_angaben	nichts	einsatzleiter	Arvid sammelt seine Mitfahrer künftig vor dem Bahnhof ein statt daheim, hinterleg das		–	LEER	
+1	fg_angaben	fg_angaben	einsatzleiter	Treffen Testdorf Fahrt neu bei Lidl, du ändern	Setz den Treffpunkt nach Testdorf BÜ auf Lidl	fg_angaben>fg_angaben Setz den Treffpunkt nach Testdorf BÜ auf Lidl	BLOCK	 ## 
+0	fg_angaben	nichts	einsatzleiter	Die Abfahrt nach Modellingen muss geändert werden		–	LEER	
+0	fg_aufloesen	nichts	einsatzleiter	Testdorf-Fahrgemeinschaft auflösen		–	LEER	
+0	fg_aufloesen	fg_weg	einsatzleiter	Ennos Fahrt streichen komplett	Nimm Enno Sandmark aus der Fahrgemeinschaft	fg_weg>fg_weg Nimm Enno Sandmark aus der Fahrgemeinschaft	BLOCK	 ## 
+0	fg_aufloesen	nichts	einsatzleiter	Gbf-Tour Montag aufheben		–	LEER	
+0	fg_aufloesen	nichts	einsatzleiter	Tunnelrunde gibt's nicht mehr		–	LEER	
+0	fg_aufloesen	po_storno	einsatzleiter	du, der Einsatz in Probeheim fällt morgen aus, die Fahrt dahin kannste ganz wegnehmen	Sag die Schicht in Probeheim Strecke am 26.12.2026 ab: Der Einsatz in Probeheim fällt morgen aus, die Fahrt dahin kannste ganz wegnehmen	–	BLOCK	 ## 
+0	fg_aufloesen	fg_fahrer	einsatzleiter	also Linus und seine Leute fahren jetzt jeder selber, lös die Gemeinschaft auf	Mach Linus Tannreich zum Fahrer	fg_fahrer>fg_fahrer Mach Linus Tannreich zum Fahrer	BLOCK	 ## 
+0	fg_aufloesen	ZWEI ["die Modellingen-Sache am Dienstag, da fährt keiner mehr zusammen","Mach die Tour zu"]	einsatzleiter	die Modellingen-Sache am Dienstag, da fährt keiner mehr zusammen, mach die Tour zu		fg_voll>fg_voll Das Auto nach Modellingen Hbf am 29.12.2026 ist voll	LEER	
+0	fg_aufloesen	nichts	einsatzleiter	die Fahrgemeinschaft noch Testdorf am Mittwoch kannsch auflöse	die Fahrgemeinschaft noch Testdorf am Mittwoch kannst du auflöse	–	LEER	
+0	fg_aufloesen	nichts	einsatzleiter	dem Arvid sei Fuhr blos ma ab, de findt ned statt		–	LEER	
+0	fg_aufloesen	nichts	einsatzleiter	die Tour nohm Tunnel köste komplett kippe		–	LEER	
+0	fg_aufloesen	nichts	einsatzleiter	fahrgemeinschfat gbf auflösen	fahrgemeinschfat Musterstadt Gbf auflösen	–	LEER	
+0	fg_aufloesen	nichts	einsatzleiter	sverres fahrgmeinschaft löschn		–	LEER	
+0	fg_aufloesen	nichts	einsatzleiter	Die vier nach Modellingen kommen alle mit dem Zug, das gemeinsame Auto braucht es nicht		–	LEER	
+0	fg_aufloesen	fg_weg	einsatzleiter	Alba fällt als Fahrerin weg und niemand fährt stattdessen, die Runde platzt also	Nimm Alba Testmann aus der Fahrgemeinschaft	fg_weg>fg_weg Nimm Alba Testmann aus der Fahrgemeinschaft	BLOCK	 ## 
+0	fg_aufloesen	nichts	einsatzleiter	Fahrt Testdorf alle weg, kaputt machen bitte		–	LEER	
+0	fg_aufloesen	fg_weg	einsatzleiter	Die Fahrt von Cleo fällt ganz weg, leg dafür eine neue mit Dario an	Nimm Cleo Musterfeld aus dem Auto von Dario Beispiel	fg_weg>fg_weg Nimm Cleo Musterfeld aus dem Auto von Dario Beispiel	BLOCK	 ## 
+0	fg_aufloesen	nichts	einsatzleiter	Die Fahrt nach Probeheim könnt ihr auflösen		–	LEER	
+1	uk_vertrag_bis	uk_vertrag_bis	einsatzleiter	Pension Probe verlängern: 31.12.2027	Verlängere den Vertrag von Pension Probe bis 31.12.2027	uk_vertrag_bis>uk_vertrag_bis Verlängere den Vertrag von Pension Probe bis 31.12.2027	BLOCK	 ## 
+1	uk_vertrag_bis	uk_vertrag_bis	einsatzleiter	Wohnung Modell bis März länger	Verlängere den Vertrag von Wohnung Modell bis 31.03.2027	uk_vertrag_bis>uk_vertrag_bis Verlängere den Vertrag von Wohnung Modell bis 31.03.2027	BLOCK	 ## 
+0	uk_vertrag_bis	nichts	einsatzleiter	Mietvertrag Pension: neues Ende September		–	LEER	
+1	uk_vertrag_bis	uk_vertrag_bis	einsatzleiter	du, der Vermieter von der Wohnung Modell macht weiter mit uns, bis Ende 2027, trag das ein	Verlängere den Vertrag von Wohnung Modell bis 31.12.2027	uk_vertrag_bis>uk_vertrag_bis Verlängere den Vertrag von Wohnung Modell bis 31.12.2027	BLOCK	 ## 
+0	uk_vertrag_bis	nichts	einsatzleiter	also den Übungsblick behalten wir noch ein halbes Jahr länger, bis 30. Juni		–	LEER	
+1	uk_vertrag_bis	uk_vertrag_bis	einsatzleiter	die Pension Probe, da haben wir nachverhandelt, Vertrag läuft jetzt bis Ende August	Verlängere den Vertrag von Pension Probe bis 31.08.2027	uk_vertrag_bis>uk_vertrag_bis Verlängere den Vertrag von Pension Probe bis 31.08.2027	BLOCK	 ## 
+0	uk_vertrag_bis	nichts	einsatzleiter	wir brauchen die Wohnung Modell auch im Frühjahr noch, zieh den Vertrag auf den 31. Mai		–	LEER	
+0	uk_vertrag_bis	nichts	einsatzleiter	dr Mietvertrag vom Übungsblick goht jetz bis Oktober	der Mietvertrag vom Übungsblick geht jetzt bis Oktober	–	LEER	
+0	uk_vertrag_bis	uk_notiz	einsatzleiter	mir ham d Pension Probe weida bis zum Juli, schreibs eini	Notier beim Pension Probe: Schreibs eini	uk_notiz>uk_notiz Notier beim Pension Probe: Schreibs eini	BLOCK	 ## 
+1	uk_vertrag_bis	uk_vertrag_bis	einsatzleiter	de Wohnung Modell blieb uns bes Engk Februar, verlänger dat	Verlängere den Vertrag von Wohnung Modell	uk_vertrag_bis>uk_vertrag_bis Verlängere den Vertrag von Wohnung Modell	BLOCK	 ## 
+1	uk_vertrag_bis	uk_vertrag_bis	einsatzleiter	pension probe vertag bis 30.4. verlengern	Verlängere den Vertrag von Pension Probe bis 30.04.2027	uk_vertrag_bis>uk_vertrag_bis Verlängere den Vertrag von Pension Probe bis 30.04.2027	BLOCK	 ## 
+1	uk_vertrag_bis	uk_vertrag_bis	einsatzleiter	wohnung modell länger mieten bis juni	Verlängere den Vertrag von Wohnung Modell bis 30.06.2027	uk_vertrag_bis>uk_vertrag_bis Verlängere den Vertrag von Wohnung Modell bis 30.06.2027	BLOCK	 ## 
+0	uk_vertrag_bis	nichts	einsatzleiter	Die Vermieterin vom Übungsblick ist einverstanden, dass wir bis Jahresende 2027 drinbleiben dürfen		–	LEER	
+1	uk_vertrag_bis	uk_vertrag_bis	einsatzleiter	Unterschrieben ist es, die Wohnung Modell gehört uns jetzt bis 15. September	Verlängere den Vertrag von Wohnung Modell bis 15.09.2027	uk_vertrag_bis>uk_vertrag_bis Verlängere den Vertrag von Wohnung Modell bis 15.09.2027	BLOCK	 ## 
+1	uk_vertrag_bis	uk_vertrag_bis	einsatzleiter	Haus Übungsblick Vertrag mehr lang, bis Mai	Verlängere den Vertrag von Haus Übungsblick bis 31.05.2027	uk_vertrag_bis>uk_vertrag_bis Verlängere den Vertrag von Haus Übungsblick bis 31.05.2027	BLOCK	 ## 
+1	uk_vertrag_bis	uk_vertrag_bis	einsatzleiter	Pension Miete Papier weiter, Ende 2027	Verlängere den Vertrag von Pension Miete bis 31.12.2027	uk_vertrag_bis>uk_vertrag_bis Verlängere den Vertrag von Pension Miete bis 31.12.2027	BLOCK	 ## 
+0	uk_vertrag_bis	ZWEI ["Verlängere die Wohnung Modell bis 30.9","Ändere die Miete von Wohnung Modell auf 700 Euro"]	einsatzleiter	Verlängere die Wohnung Modell bis 30.9. und passe die Miete auf 700 an		uk_miete_neu>uk_miete_neu Ändere die Miete von Wohnung Modell auf 700 Euro	LEER	
+0	uk_vertrag_bis	nichts	einsatzleiter	Der Übungsblick-Vertrag läuft bis Juli weiter, und notier, dass schriftlich bestätigt		–	LEER	
+0	uk_vertrag_bis	nichts	einsatzleiter	Den Vertrag bis 31.08.2027 verlängern		–	LEER	
+0	uk_vertrag_ende	nichts	einsatzleiter	Übungsblick kündigen zum 30.6.		–	LEER	
+0	uk_vertrag_ende	nichts	einsatzleiter	Pension Vertrag Ende Februar		–	LEER	
+0	uk_vertrag_ende	nichts	einsatzleiter	Mietvertrag Übungsblick: Schluss April		–	LEER	
+0	uk_vertrag_ende	nichts	einsatzleiter	also die Wohnung Modell, da steigen wir aus, letzter Tag 31. Mai		–	LEER	
+0	uk_vertrag_ende	nichts	einsatzleiter	der Übungsblick ist auf Dauer zu teuer, mach die Kündigung fertig für Ende September		–	LEER	
+1	uk_vertrag_ende	uk_vertrag_ende	einsatzleiter	Chefin will die Pension loswerden, zum 30. Juni raus aus dem Vertrag	Kündige den Vertrag der Unterkunft zum 30.06.2027	uk_vertrag_ende>uk_vertrag_ende Kündige den Vertrag der Unterkunft zum 30.06.2027	BLOCK	 ## 
+0	uk_vertrag_ende	nichts	einsatzleiter	den Übungsblick gem ma auf, zum letzten März, gell		–	LEER	
+1	uk_vertrag_ende	uk_vertrag_ende	einsatzleiter	mit de Pension mache mer Schluss Engk April	Kündige den Vertrag der Unterkunft	uk_vertrag_ende>uk_vertrag_ende Kündige den Vertrag der Unterkunft	BLOCK	 ## 
+0	uk_vertrag_ende	nichts	einsatzleiter	übungsblik kündign zum jahresend 2027		–	LEER	
+0	uk_vertrag_ende	nichts	einsatzleiter	Ab August wollen wir für die Pension Probe keine Miete mehr schulden, sag dem Vermieter adieu		–	LEER	
+0	uk_vertrag_ende	nichts	einsatzleiter	Die Wohnung Modell geben wir zum 15. April wieder ab, das ganze Mietverhältnis läuft aus		–	LEER	
+0	uk_vertrag_ende	nichts	einsatzleiter	Weil das Tunnelprojekt ausläuft, soll das Haus Übungsblick ab Juli nicht mehr unseres sein		–	LEER	
+0	uk_vertrag_ende	nichts	einsatzleiter	Haus Übungsblick Vertrag stop Mai		–	LEER	
+0	uk_vertrag_ende	nichts	einsatzleiter	Zum 30.04. wird ein Mietvertrag beendet, erledige das		–	LEER	
+0	uk_bett	nichts	einsatzleiter	Linus in Bett 2		–	LEER	
+1	uk_bett	uk_bett	einsatzleiter	Alba anderes Zimmer geben	Gib Alba Testmann ein anderes Zimmer	uk_bett>uk_bett Gib Alba Testmann ein anderes Zimmer	BLOCK	 ## 
+0	uk_bett	nichts	einsatzleiter	Dario jetzt Bett 5		–	LEER	
+1	uk_bett	uk_bett	einsatzleiter	Sverre neues Bett: 3	Gib Sverre Morgental ein anderes Zimmer	uk_bett>uk_bett Gib Sverre Morgental ein anderes Zimmer	BLOCK	 ## 
+0	uk_bett	uk_buchen	einsatzleiter	also die Cleo braucht ein eigenes Zimmer, die ist erkältet, verleg sie im Haus	Buche eine Unterkunft für Cleo Musterfeld	uk_buchen>uk_buchen Buche eine Unterkunft für Cleo Musterfeld	BLOCK	 ## 
+1	uk_bett	uk_bett	einsatzleiter	beim Piet ist der Lattenrost durch, pack den in das freie Bett nebenan	Gib Piet Entwurf ein anderes Zimmer	uk_bett>uk_bett Gib Piet Entwurf ein anderes Zimmer	BLOCK	 ## 
+0	uk_bett	uk_buchen	einsatzleiter	Elif soll im selben Haus ins Zimmer oben rüber, mach das mal	Bring Elif Fantasius ab heute in Haus Ins unter	uk_umzug>uk_umzug Zieh Elif Fantasius in eine andere Unterkunft um	BLOCK	 ## 
+1	uk_bett	uk_bett	einsatzleiter	dr Bruno soll ens kloine Zimmer nom	Gib Bruno Probst-Probe ein anderes Zimmer	uk_bett>uk_bett Gib Bruno Probst-Probe ein anderes Zimmer	BLOCK	 ## 
+0	uk_bett	nichts	einsatzleiter	tu den Enno ma in en anderes Bette		–	LEER	
+0	uk_bett	nichts	einsatzleiter	alba in bet 4 legn	alba in bet 4 legen	–	LEER	
+1	uk_bett	uk_bett	einsatzleiter	linus zimer wechseln	Gib Linus Tannreich ein anderes Zimmer	–	BLOCK	 ## 
+0	uk_bett	uk_buchen	einsatzleiter	dario anders bett in pension	Bring Dario Beispiel ab heute in Pension unter	uk_umzug>uk_umzug Zieh Dario Beispiel in Pension Probe um	BLOCK	 ## 
+0	uk_bett	nichts	einsatzleiter	Arvid braucht wegen dem Knie die untere Koje vom Stockbett		–	LEER	
+1	uk_bett	uk_bett	einsatzleiter	Cleo liegt künftig in Zimmer 2 auf der Matratze an der Wand	Leg Cleo Musterfeld in Zimmer 2	uk_bett>uk_bett Leg Cleo Musterfeld in Zimmer 2	BLOCK	 ## 
+0	uk_bett	nichts	einsatzleiter	Piet Bett schlecht, neu Bett sieben		–	LEER	
+1	uk_bett	uk_bett	einsatzleiter	Elif will anderes Zimmer schlafen bitte	Gib Elif Fantasius ein anderes Zimmer	uk_bett>uk_bett Gib Elif Fantasius ein anderes Zimmer	BLOCK	 ## 
+0	uk_bett	ZWEI ["Bruno bekommt ein anderes Zimmer","Bruno Probst-Probe hat den Schlüssel der Unterkunft bekommen"]	einsatzleiter	Bruno bekommt ein anderes Zimmer, gib ihm auch den passenden Schlüssel		uk_schluessel>uk_schluessel Bruno Probst-Probe hat den Schlüssel der Unterkunft bekommen	LEER	
+0	uk_storno_haus	uk_betten	einsatzleiter	Übungsblick drei Betten stornieren	Setz die Bettenzahl von Haus Übungsblick auf 3	uk_betten>uk_betten Setz die Bettenzahl von Haus Übungsblick auf 3	BLOCK	 ## 
+0	uk_storno_haus	uk_betten	einsatzleiter	Pension Probe minus vier Betten	Setz die Bettenzahl von Pension Probe auf 4	uk_betten>uk_betten Setz die Bettenzahl von Pension Probe auf 4	BLOCK	 ## 
+0	uk_storno_haus	uk_bewohner	einsatzleiter	du, wir kommen mit weniger Leuten, sag in der Pension drei Plätze wieder ab	Schreib den Bewohnern von Pension Probe: Wir kommen mit weniger Leuten, sag in der Pension 3 Plätze wieder ab	uk_bewohner>uk_bewohner Schreib den Bewohnern von Pension Probe: Wir kommen mit weniger Leuten, sag in der Pension 3 Plätze wieder ab	BLOCK	 ## 
+0	uk_storno_haus	nichts	einsatzleiter	in der Wohnung Modell hatten wir vier gebucht, zwei davon kannste streichen		–	LEER	
+0	uk_storno_haus	uk_betten	einsatzleiter	ab Januar reicht uns im Übungsblick ein Bett weniger, sag das ab		–	BLOCK	 ## 
+0	uk_storno_haus	nichts	einsatzleiter	bstell en dr Pension zwoi Better ab	bstell in der Pension zwei Better ab	–	LEER	
+0	uk_storno_haus	nichts	einsatzleiter	beim Übungsblick sagst fünf Bettn wieda ab	beim Übungsblick sagst fünf Bettn wieder ab	–	LEER	
+0	uk_storno_haus	nichts	einsatzleiter	die drei Bedde in de Wohnung Modell köste canceln		–	LEER	
+0	uk_storno_haus	uk_betten	einsatzleiter	2 betten pension probe stornirn	Setz die Bettenzahl von Pension Probe auf 2	uk_betten>uk_betten Setz die Bettenzahl von Pension Probe auf 2	BLOCK	 ## 
+0	uk_storno_haus	nichts	einsatzleiter	übungsblik vier beten absagn		–	LEER	
+0	uk_storno_haus	nichts	einsatzleiter	wohnung modell ein bett weg stornieren ab 4.1	wohnung modell ein bett weg stornieren ab 04.01.2027	–	LEER	
+0	uk_storno_haus	nichts	einsatzleiter	Der Pension Probe melden, dass wir nur sechs statt acht Schlafplätze nehmen, zwei also frei		–	LEER	
+0	uk_storno_haus	nichts	einsatzleiter	Zwei Kollegen kommen gar nicht, ihre Liegen im Übungsblick zahlen wir nicht weiter		–	LEER	
+0	uk_storno_haus	nichts	einsatzleiter	Von unserem Kontingent in der Wohnung Modell geht eine Schlafstelle an den Vermieter zurück		–	LEER	
+0	uk_storno_haus	nichts	einsatzleiter	Pension Bett zwei nicht brauchen, sagen weg		–	LEER	
+0	uk_storno_haus	nichts	einsatzleiter	Übungsblick drei Bett nein, absagen		–	LEER	
+0	uk_storno_haus	nichts	einsatzleiter	Zwei Betten bitte stornieren		–	LEER	
+0	uk_storno	nichts	einsatzleiter	Dario braucht keins, storno		–	LEER	
+0	uk_storno	nichts	einsatzleiter	Linus Buchung raus		–	LEER	
+0	uk_storno	ZWEI ["du, der Piet fährt über die Feiertage doch heim und kommt gar nicht","Trag den Auszug von Piet Entwurf ein"]	einsatzleiter	du, der Piet fährt über die Feiertage doch heim und kommt gar nicht, nimm seine Unterkunft raus		uk_auszug>uk_auszug Trag den Auszug von Piet Entwurf ein	LEER	
+1	uk_storno	uk_storno	einsatzleiter	bei Elif brauchen wir nichts mehr zu reservieren, lösch die Buchung ab Montag	Storniere die Unterkunft von Elif Fantasius ab 28.12.2026	uk_storno>uk_storno Storniere die Unterkunft von Elif Fantasius	BLOCK	 ## 
+0	uk_storno	nichts	einsatzleiter	sag em Arvid sei Zimmer ab, der kommt ned	Schick Arvid Brachfeld eine Nachricht: Sei Zimmer ab, der kommt ned.	–	LEER	
+1	uk_storno	uk_storno	einsatzleiter	dem Sverre sei Übernachtung streichn ma	Storniere die Unterkunft von Sverre Morgental	uk_storno>uk_storno Storniere die Unterkunft von Sverre Morgental	BLOCK	 ## 
+0	uk_storno	uk_bett	einsatzleiter	Enno pendelt jetzt von zu Hause, für ihn soll nirgends mehr ein Bett vorgemerkt sein	Gib Enno Sandmark ein anderes Zimmer	uk_bett>uk_bett Gib Enno Sandmark ein anderes Zimmer	BLOCK	 ## 
+0	uk_storno	nichts	einsatzleiter	Dario reist nun doch nicht an, die reservierten Nächte brauchen wir nicht		–	LEER	
+0	uk_storno	nichts	einsatzleiter	Cleo wurde auf eine Baustelle vor der Haustür versetzt, die Pensionsnächte entfallen alle		–	LEER	
+1	uk_storno	uk_storno	einsatzleiter	Arvid Haus schlafen nein, weg machen Buchung	Storniere die Unterkunft von Arvid Brachfeld	uk_storno>uk_storno Storniere die Unterkunft von Arvid Brachfeld	BLOCK	 ## 
+0	uk_storno	uk_adresse	einsatzleiter	Elifs Unterkunft fällt aus, und schreib dem Teamleiter eine kurze Info	Schreib Elif Fantasius die Adresse der Unterkunft	uk_adresse>uk_adresse Schreib Elif Fantasius die Adresse der Unterkunft	BLOCK	 ## 
+0	uk_storno	nichts	einsatzleiter	Storniere bitte den Aufenthalt		–	LEER	
+0	uk_storno	nichts	einsatzleiter	Einer von der Kolonne kommt nicht, seine Unterkunft absagen		–	LEER	
+0	uk_verlaengern	nichts	einsatzleiter	Enno bleibt bis 8.1.		–	LEER	
+0	uk_verlaengern	nichts	einsatzleiter	Alba verlängern bis Freitag		–	LEER	
+0	uk_verlaengern	nichts	einsatzleiter	Piet eine Woche länger		–	LEER	
+1	uk_verlaengern	uk_verlaengern	einsatzleiter	Linus Zimmer bis Silvester	Verlängere die Unterkunft von Linus Tannreich bis 31.12.2026	uk_verlaengern>uk_verlaengern Verlängere die Unterkunft von Linus Tannreich bis 31.12.2026	BLOCK	 ## 
+1	uk_verlaengern	uk_verlaengern	einsatzleiter	du, der Arvid muss noch bis Mittwoch in der Unterkunft bleiben, häng die Nächte dran	Verlängere die Unterkunft von Arvid Brachfeld bis 30.12.2026	uk_verlaengern>uk_verlaengern Verlängere die Unterkunft von Arvid Brachfeld bis 30.12.2026	BLOCK	 ## 
+0	uk_verlaengern	ANTWORT Das habe ich. Auf welche Baustelle soll Cleo Musterfeld?	einsatzleiter	die Cleo reist doch nicht Montag ab, sondern erst am zweiten, buch nach		–	LEER	
+0	uk_verlaengern	nichts	einsatzleiter	Dario sein Einsatz geht weiter, mach seine Übernachtung bis Ende Januar		–	LEER	
+0	uk_verlaengern	nichts	einsatzleiter	dr Joris bleibt no bis am Diensdag, verlänger des	der Joris bleibt noch bis am Dienstag, verlänger das	–	LEER	
+0	uk_verlaengern	nichts	einsatzleiter	häng da Elif no drei Nächt dro		–	LEER	
+0	uk_verlaengern	nichts	einsatzleiter	dä Bruno bliev bes nöchste Woch Friedach, verlängere	dä Bruno bliev bes nöchste Woche Freitag, verlängere	–	LEER	
+0	uk_verlaengern	nichts	einsatzleiter	aufenthlt enno verlängern bis 5.1	aufenthlt enno verlängern bis 05.01.2027	–	LEER	
+1	uk_verlaengern	uk_verlaengern	einsatzleiter	piet unterkunft bis 30.12 verlengern	Verlängere die Unterkunft von Piet Entwurf bis 30.12.2026	uk_verlaengern>uk_verlaengern Verlängere die Unterkunft von Piet Entwurf bis 30.12.2026	BLOCK	 ## 
+1	uk_verlaengern	uk_verlaengern	einsatzleiter	alba bleib zwei nächte länger	Verlängere die Unterkunft von Alba Testmann um 2 Nächte	uk_verlaengern>uk_verlaengern Verlängere die Unterkunft von Alba Testmann um 2 Nächte	BLOCK	 ## 
+0	uk_verlaengern	uk_auszug	einsatzleiter	Linus fährt nicht wie gedacht heim, er braucht das Bett bis Neujahr weiter	Linus Tannreich zieht am 01.01.2027 aus	uk_auszug>uk_auszug Linus Tannreich zieht am 01.01.2027 aus	BLOCK	{"sprache":"de","art":"antwort","kurz":true,"saetze":[{"text":"Da bin ich nicht sicher. Es ist nichts passiert.","kopf":true},{"text":"Gelesen habe ich „Auszug eintragen“, dein Satz klingt nach „Aufenthalt verlängern“."},{"text":"Was soll ich tun?"}],"gesten":[],"vorschlaege":[{"text":"Aufenthalt verlängern","frage":"⇢g:uk_verlaengern Linus fährt nicht wie gedacht heim, er braucht das Bett bis Neu ## 
+0	uk_verlaengern	ANTWORT Das habe ich. Auf welche Baustelle soll Sverre Morgental?	einsatzleiter	Sverres Abreise rutscht auf den 10. Januar, die Buchung muss mitwandern		–	LEER	
+1	uk_verlaengern	uk_verlaengern	einsatzleiter	Cleo mehr Tage Zimmer, bis Montag	Verlängere die Unterkunft von Cleo Musterfeld bis 28.12.2026	uk_verlaengern>uk_verlaengern Verlängere die Unterkunft von Cleo Musterfeld bis 28.12.2026	BLOCK	 ## 
+1	uk_verlaengern	uk_verlaengern	einsatzleiter	Joris noch eine Woche Haus schlafen	Verlängere die Unterkunft von Joris Fernbach um 1 Woche	uk_verlaengern>uk_verlaengern Verlängere die Unterkunft von Joris Fernbach um 1 Woche	BLOCK	 ## 
+0	uk_verlaengern	nichts	einsatzleiter	Elif bleibt bis zum 9. Januar, und sag dem Vermieter Bescheid		–	LEER	
+1	uk_neu	uk_neu	einsatzleiter	neue Unterkunft: Pension Probe	Lege die Unterkunft Pension Probe an	uk_neu>uk_neu Lege die Unterkunft Pension Probe an	BLOCK	 ## 
+0	uk_neu	nichts	einsatzleiter	Wohnung Modell anlegen, 3 Betten		–	LEER	
+1	uk_neu	uk_neu	einsatzleiter	Haus Übungsblick neu erfassen	Lege die Unterkunft Haus Übungsblick an	uk_neu>uk_neu Lege die Unterkunft Haus Übungsblick an	BLOCK	 ## 
+0	uk_neu	nichts	einsatzleiter	Unterkunft eintragen: Modell, Talweg 5		–	LEER	
+0	uk_neu	uk_betten	einsatzleiter	du, wir haben eine neue Bleibe aufgetan, Haus Übungsblick, Feldweg 2, sechs Betten, leg die an	Setz die Bettenzahl von Haus Übungsblick auf 6	uk_betten>uk_betten Setz die Bettenzahl von Haus Übungsblick auf 6	BLOCK	 ## 
+0	uk_neu	nichts	einsatzleiter	also die Pension Probe gibt's im System noch gar nicht, nimm die mal auf		–	LEER	
+0	uk_neu	nichts	einsatzleiter	ich hab grad für Beispielhausen die Wohnung Modell gefunden, erstell dafür einen Eintrag		–	LEER	
+1	uk_neu	uk_neu	einsatzleiter	mia ham a neis Quartier, Haus Übungsblick, trag des ein	Lege die Unterkunft Haus Übungsblick an	uk_neu>uk_neu Lege die Unterkunft Haus Übungsblick an	BLOCK	 ## 
+0	uk_neu	nichts	einsatzleiter	mach ma die Pension Probe als neue Penne im System		–	LEER	
+1	uk_neu	uk_neu	einsatzleiter	neue unterkunft anlegn haus übungsblik mühlweg 4	Lege die Unterkunft Unterkunft Anlegn an	uk_neu>uk_neu Lege die Unterkunft Unterkunft Anlegn an	BLOCK	 ## 
+1	uk_neu	uk_neu	einsatzleiter	pension porbe neu erfasen 10 betten	Lege die Unterkunft Pension Porbe an: 10 Betten	uk_neu>uk_neu Lege die Unterkunft Pension Porbe an: 10 Betten	BLOCK	 ## 
+0	uk_neu	nichts	einsatzleiter	wohnung modell hinzufügn als untrkunft		–	LEER	
+0	uk_neu	nichts	einsatzleiter	Seit heute mieten wir auch das Haus Übungsblick, das fehlt noch in der Liste der Häuser		–	LEER	
+0	uk_neu	nichts	einsatzleiter	Ich will die Wohnung Modell als weiteren Schlafort im System haben		–	LEER	
+0	uk_neu	ZWEI ["Neu Haus für schlafen","Notier beim Pension Probe: Du schreiben"]	einsatzleiter	Neu Haus für schlafen, Pension Probe, du schreiben		uk_notiz>uk_notiz Notier beim Pension Probe: Pension Probe, du schreiben	LEER	
+1	uk_neu	uk_neu	einsatzleiter	Wir haben neue Wohnung Modell, zwei Bett, bitte machen	Lege die Unterkunft Wohnung Modell an	uk_neu>uk_neu Lege die Unterkunft Wohnung Modell an	BLOCK	 ## 
+0	uk_neu	ZWEI ["Erfass das Haus Übungsblick mit sieben Betten","Notier die Miete 900"]	einsatzleiter	Erfass das Haus Übungsblick mit sieben Betten und notier die Miete 900		uk_betten>uk_betten Setz die Bettenzahl von Haus Übungsblick auf 7	LEER	
+0	uk_adresse	nichts	einsatzleiter	Enno Unterkunftsadresse schicken		–	LEER	
+0	uk_adresse	nichts	einsatzleiter	Alba wo schlafen: senden		–	LEER	
+0	uk_adresse	nichts	einsatzleiter	Piet bekommt Pensionsanschrift		–	LEER	
+0	uk_adresse	nichts	einsatzleiter	Linus Quartieradresse aufs Handy		–	LEER	
+1	uk_adresse	uk_adresse	einsatzleiter	du, der Dario steht am Bahnhof und weiß nicht wo er pennt, schick ihm die Anschrift	Schick Dario Beispiel die Adresse der Unterkunft	uk_adresse>uk_adresse Schick Dario Beispiel die Adresse der Unterkunft	BLOCK	 ## 
+0	uk_adresse	nichts	einsatzleiter	also Cleo reist heute an, gib ihr durch, wie man zu ihrer Unterkunft kommt, mit Straße		–	LEER	
+0	uk_adresse	nichts	einsatzleiter	der Sverre hat die Adresse vom Übungsblick verloren, sende sie ihm nochmal		–	LEER	
+0	uk_adresse	uk_verlaengern	einsatzleiter	Joris braucht fürs Navi die Straße von seiner Wohnung, leite die weiter	Verlängere die Unterkunft von Joris Fernbach	uk_verlaengern>uk_verlaengern Verlängere die Unterkunft von Joris Fernbach	BLOCK	 ## 
+0	uk_adresse	nichts	einsatzleiter	schick em Arvid d Adress von seim Quartier	Schick Arvid Brachfeld eine Nachricht: D Adress von seim Quartier.	–	LEER	
+1	uk_adresse	uk_adresse	einsatzleiter	maach dem Elif sing Adress vum Zimmer op et Handy	Schick Elif Fantasius die Adresse der Unterkunft	uk_adresse>uk_adresse Schick Elif Fantasius die Adresse der Unterkunft	BLOCK	 ## 
+1	uk_adresse	uk_adresse	einsatzleiter	alba die anschrift von pension probe senden	Schick Alba Testmann die Adresse der Unterkunft	uk_adresse>uk_adresse Schick Alba Testmann die Adresse der Unterkunft	BLOCK	 ## 
+1	uk_adresse	uk_adresse	einsatzleiter	piet adrsse wohnung modell	Schick Piet Entwurf die Adresse der Unterkunft	uk_adresse>uk_adresse Schick Piet Entwurf die Adresse der Unterkunft	BLOCK	 ## 
+0	uk_adresse	nichts	einsatzleiter	Linus fragt, in welcher Straße sein Bett steht, lass es ihn wissen	Schreib Linus Tannreich: Fragt in welcher Straße sein Bett steht lass es ihn wissen	–	LEER	
+0	uk_adresse	ANTWORT Dateien und Daten kann ich noch nicht mitschicken. Es ist nichts gesendet. Was soll ich Dario Beispiel schreiben?	einsatzleiter	Dario soll aufs Handy bekommen, wohin er heute Abend mit seinem Koffer fahren muss	Schick dem Fahrer Dario Beispiel die Adresse der Baustelle	fg_adresse>fg_adresse Schick dem Fahrer Dario Beispiel die Adresse der Baustelle	LEER	
+1	uk_adresse	uk_adresse	einsatzleiter	Damit Cleo die Pension findet, gib ihr Straße und Hausnummer durch	Schick Cleo Musterfeld die Adresse der Unterkunft	uk_adresse>uk_adresse Schick Cleo Musterfeld die Adresse der Unterkunft	BLOCK	 ## 
+1	uk_adresse	uk_adresse	einsatzleiter	Joris Zimmer wo, sagen ihm bitte	Schreib Joris Fernbach die Adresse der Unterkunft	uk_adresse>uk_adresse Schreib Joris Fernbach die Adresse der Unterkunft	BLOCK	 ## 
+0	uk_adresse	ZWEI ["Bruno braucht die Anschrift vom Übungsblick","Elif Fantasius braucht die Anschrift vom Übungsblick"]	einsatzleiter	Bruno braucht die Anschrift vom Übungsblick, Elif auch		–	LEER	
+0	uk_adresse	nichts	einsatzleiter	Der Neue will wissen, wo er schläft, schick ihm das		–	LEER	
+0	fg_dazu	nichts	einsatzleiter	Dario ins Tunnelauto		–	LEER	
+0	fg_dazu	nichts	einsatzleiter	Piet Gbf-Fahrt dazusetzen		–	LEER	
+0	fg_dazu	nichts	einsatzleiter	also beim Sverre ist noch ein Platz, pack die Alba da rein		–	LEER	
+0	fg_dazu	ZWEI ["Bruno will Dienstag mit nach Modellingen","Nimm Bruno Probst-Probe in die Liste auf"]	einsatzleiter	Bruno will Dienstag mit nach Modellingen, nimm ihn in die Liste auf		plan-ein>po_ein Plane Bruno Probst-Probe am 29.12.2026 in Modellingen Hbf ein	LEER	
+1	fg_dazu	fg_dazu	einsatzleiter	die Fahrt nach Probeheim, da fehlt der Joris noch als Mitfahrer	Trag Joris Fernbach als Mitfahrer ins Auto nach Probeheim Strecke ein	fg_dazu>fg_dazu Trag Joris Fernbach als Mitfahrer ins Auto ein	BLOCK	 ## 
+0	fg_dazu	nichts	einsatzleiter	hock an Enno mid ins Auto noch Beispielhausen		–	LEER	
+0	fg_dazu	nichts	einsatzleiter	die Elif hüppt bei dä Tour zom Gbf met erenn	die Elif hüppt bei dä Tour zum Musterstadt Gbf met erenn	–	LEER	
+0	fg_dazu	nichts	einsatzleiter	dario mitfaren bei alba		–	LEER	
+0	fg_dazu	nichts	einsatzleiter	piet ins auto von arvd am 30.12	piet ins auto von arvd am 30.12.2026	–	LEER	
+0	fg_dazu	nichts	einsatzleiter	sverre als mitfarer testdorf eintragn		–	LEER	
+0	fg_dazu	nichts	einsatzleiter	Cleo steigt am Montag bei Joris ein, das soll im Plan stehen		–	LEER	
+0	fg_dazu	nichts	einsatzleiter	Für Alba ist auf der Rückbank Richtung Tunnel noch Platz, buch sie dort		–	LEER	
+0	fg_dazu	nichts	einsatzleiter	Bruno darf sich morgen bei Piet auf den Beifahrersitz setzen, vermerk das		–	LEER	
+0	fg_dazu	nichts	einsatzleiter	Arvid auch Auto Gbf, du schreiben Name	Arvid auch Auto Musterstadt Gbf, du schreiben Name	–	LEER	
+1	fg_dazu	fg_dazu	einsatzleiter	Linus mit Enno fahren morgen, machen bitte	Setz Linus Tannreich am 26.12.2026 ins Auto von Enno Sandmark	fg_dazu>fg_dazu Setz Linus Tannreich am 26.12.2026 ins Auto von Enno Sandmark	BLOCK	 ## 
+0	fg_dazu	nichts	einsatzleiter	Trag Cleo als Mitfahrerin ein		–	LEER	
+0	fg_dazu	nichts	einsatzleiter	In Albas Auto soll noch jemand rein		–	LEER	
+1	fg_weg	fg_weg	einsatzleiter	Enno aus Fahrt raus	Nimm Enno Sandmark aus der Fahrgemeinschaft	fg_weg>fg_weg Nimm Enno Sandmark aus der Fahrgemeinschaft	BLOCK	 ## 
+0	fg_weg	fz_weg	einsatzleiter	Dario vom Gbf-Auto streichen	Nimm Dario Beispiel das Auto weg	fz_weg>fz_weg Nimm Dario Beispiel das Auto weg	BLOCK	 ## 
+0	fg_weg	fz_weg	einsatzleiter	du, der Linus hat sich krankgemeldet, nimm den aus dem Auto für morgen	Nimm Linus Tannreich das Auto am 26.12.2026 weg	fz_weg>fz_weg Nimm Linus Tannreich das Auto weg	BLOCK	 ## 
+1	fg_weg	fg_weg	einsatzleiter	also die Cleo fährt doch selber nach Testdorf, die kannste bei den Mitfahrern rausschmeißen	Nimm Cleo Musterfeld aus der Fahrgemeinschaft nach Testdorf BÜ	fg_weg>fg_weg Nimm Cleo Musterfeld aus der Fahrgemeinschaft	BLOCK	 ## 
+0	fg_weg	urlaub_stornieren	einsatzleiter	der Joris hat Urlaub, streich ihn aus der Modellingen-Runde	Storniere den Urlaub von Joris Fernbach	urlaub_stornieren>urlaub_stornieren Storniere den Urlaub von Joris Fernbach	BLOCK	 ## 
+0	fg_weg	nichts	einsatzleiter	dua d Elif aus dr Fahrgmoinschaft raus	dua die Elif aus der Fahrgmoinschaft raus	–	LEER	
+0	fg_weg	nichts	einsatzleiter	da Bruno foahrt fei nimmer mid, nimman runta		–	LEER	
+0	fg_weg	nichts	einsatzleiter	der Sverre es nit mih dobei em Auto, schmieß en erus		–	LEER	
+0	fg_weg	nichts	einsatzleiter	enno rausnemen farht probeheim		–	LEER	
+0	fg_weg	nichts	einsatzleiter	alba aus dem auto entfrnen am 30.12	alba aus dem auto entfrnen am 30.12.2026	–	LEER	
+0	fg_weg	nichts	einsatzleiter	piet nich mer mitfaren streichn		–	LEER	
+0	fg_weg	nichts	einsatzleiter	Dario kommt am Dienstag anders hin, sein Sitz bei Linus wird also frei		–	LEER	
+1	fg_weg	fg_weg	einsatzleiter	Cleo holt morgen ihre Mutter ab und sitzt deshalb nicht bei uns im Wagen	Nimm Cleo Musterfeld am 26.12.2026 aus der Fahrgemeinschaft	fg_weg>fg_weg Nimm Cleo Musterfeld am 26.12.2026 aus der Fahrgemeinschaft	BLOCK	 ## 
+0	fg_weg	ZWEI ["Auf Arvid braucht der Fahrer nach Beispielhausen nicht warten","Lösch Arvid Brachfeld aus der Besetzung"]	einsatzleiter	Auf Arvid braucht der Fahrer nach Beispielhausen nicht warten, lösch ihn aus der Besetzung		fg_fahrer>fg_fahrer Mach Arvid Brachfeld zum Fahrer	LEER	
+0	fg_weg	fz_weg	einsatzleiter	Joris nicht Auto morgen, weg Name	Nimm Joris Fernbach das Auto am 26.12.2026 weg	fz_weg>fz_weg Nimm Joris Fernbach das Auto weg	BLOCK	 ## 
+0	fg_weg	ZWEI ["Sverre fährt nicht mit nach Testdorf","Informiere die Besatzung von Sverre Morgental: Sverre fährt nicht mit nach Testdorf"]	einsatzleiter	Sverre fährt nicht mit nach Testdorf, sag das dem Fahrer		fg_weg>fg_weg Nimm Sverre Morgental aus der Fahrgemeinschaft	LEER	
+0	fg_fahrer	nichts	einsatzleiter	Alba ist neue Fahrerin		–	LEER	
+1	fg_fahrer	fg_fahrer	einsatzleiter	Fahrer Gbf: jetzt Dario	Mach Dario Beispiel zum Fahrer nach Musterstadt Gbf	fg_fahrer>fg_fahrer Mach Dario Beispiel zum Fahrer	BLOCK	 ## 
+1	fg_fahrer	fg_fahrer	einsatzleiter	Sverre ans Steuer, Montag	Mach Sverre Morgental am 28.12.2026 zum Fahrer	fg_fahrer>fg_fahrer Mach Sverre Morgental am 28.12.2026 zum Fahrer	BLOCK	 ## 
+1	fg_fahrer	fg_fahrer	einsatzleiter	du, der Enno hat was getrunken gestern, lass heute den Piet fahren	Mach Piet Entwurf am 25.12.2026 zum Fahrer	fg_fahrer>fg_fahrer Mach Piet Entwurf am 25.12.2026 zum Fahrer	BLOCK	 ## 
+1	fg_fahrer	fg_fahrer	einsatzleiter	also auf der Probeheim-Tour übernimmt die Cleo das Lenkrad, trag das um	Mach Cleo Musterfeld zum Fahrer nach Probeheim Strecke	fg_fahrer>fg_fahrer Mach Cleo Musterfeld zum Fahrer	BLOCK	 ## 
+0	fg_fahrer	⇢fz-f4 Joris hat keinen Führerschein	einsatzleiter	Joris hat keinen Lappen mehr, mach den Arvid bei dem Wagen zum Fahrer	⇢fz-f4 Joris hat keinen Führerschein	–	LEER	
+0	fg_fahrer	nichts	einsatzleiter	bei der Fahrt nach Modellingen morgen wechselt der Fahrer, Elif statt Bruno		–	LEER	
+0	fg_fahrer	nichts	einsatzleiter	dr Bruno soll fahre, ned dr Linus	der Bruno soll fahre, nicht der Linus	–	LEER	
+1	fg_fahrer	fg_fahrer	einsatzleiter	dä Joris fährt jetz die Tunneltour, trach dä als Fahrer en	Mach Joris Fernbach zum Fahrer	fg_fahrer>fg_fahrer Mach Joris Fernbach zum Fahrer	BLOCK	 ## 
+1	fg_fahrer	fg_fahrer	einsatzleiter	fahrer wechsl zu alba	Mach Alba Testmann zum Fahrer	fg_fahrer>fg_fahrer Mach Alba Testmann zum Fahrer	BLOCK	 ## 
+0	fg_fahrer	po_ein	einsatzleiter	piet zum farer machen gbf am 30.12	Plane Piet Entwurf am 30.12.2026 in Musterstadt Gbf ein	–	BLOCK	 ## 
+0	fg_fahrer	nichts	einsatzleiter	neuer faher beispielhausen sverre		–	LEER	
+0	fg_fahrer	po_ein	einsatzleiter	Arvid setzt sich morgen nach Testdorf hinters Lenkrad anstelle von Linus	Plane Arvid Brachfeld und Linus Tannreich am 26.12.2026 in Testdorf BÜ ein	plan-ein>po_ein Plane Arvid Brachfeld und Linus Tannreich am 26.12.2026 in Testdorf BÜ ein	BLOCK	 ## 
+1	fg_fahrer	fg_fahrer	einsatzleiter	Die Kolonne zum Tunnel chauffiert ab jetzt Elif	Mach Elif Fantasius zum Fahrer nach Übungstal Tunnel	fg_fahrer>fg_fahrer Mach Elif Fantasius zum Fahrer	BLOCK	 ## 
+0	fg_fahrer	fg_weg	einsatzleiter	Bruno fahren Auto Probeheim, nicht Enno	Nimm Bruno Probst-Probe aus dem Auto von Enno Sandmark nach Probeheim Strecke	fg_weg>fg_weg Nimm Bruno Probst-Probe aus dem Auto von Enno Sandmark	BLOCK	 ## 
+0	fg_fahrer	nichts	einsatzleiter	Jetzt Linus Chef von Lenkrad morgen		–	LEER	
+0	fg_fahrer	ZWEI ["Sverre übernimmt das Steuer nach Modellingen","Piet fährt nur noch mit"]	einsatzleiter	Sverre übernimmt das Steuer nach Modellingen, und Piet fährt nur noch mit		fg_dazu>fg_dazu Setz Sverre Morgental ins Auto von Piet Entwurf	LEER	
+1	fg_fahrer	fg_fahrer	einsatzleiter	Wechsel den Fahrer auf Dario	Mach Dario Beispiel zum Fahrer	fg_fahrer>fg_fahrer Mach Dario Beispiel zum Fahrer	BLOCK	 ## 
+0	fg_fahrer	nichts	einsatzleiter	Die Fahrt nach Beispielhausen braucht einen anderen Fahrer		–	LEER	
+1	fg_abfahrt	fg_abfahrt	einsatzleiter	Abfahrtszeit Gbf-Leuten mitteilen	Sag den Fahrern die Abfahrt	fg_abfahrt>fg_abfahrt Sag den Fahrern die Abfahrt	BLOCK	 ## 
+0	fg_abfahrt	ANTWORT Eine Aufgabe oder eine Nachricht für Enno Sandmark? Tippe an, was du meinst, oder sag es.	einsatzleiter	Ennos Leute: Startzeit durchgeben		–	LEER	
+0	fg_abfahrt	nichts	einsatzleiter	Tunnelauto Abfahrt Bescheid geben		–	LEER	
+0	fg_abfahrt	nichts	einsatzleiter	du, die nach Probeheim wissen noch nicht, wann's losgeht, schick ihnen das mal		–	LEER	
+1	fg_abfahrt	fg_abfahrt	einsatzleiter	also morgen Modellingen, gib den Leuten im Wagen die Abfahrtszeit durch	Sag den Fahrern nach Modellingen Hbf am 26.12.2026 die Abfahrt	fg_abfahrt>fg_abfahrt Sag den Fahrern nach Modellingen Hbf am 26.12.2026 die Abfahrt	BLOCK	 ## 
+0	fg_abfahrt	nichts	einsatzleiter	bei Linus seinem Auto, informier alle, wann er vom Hof rollt		–	LEER	
+0	fg_abfahrt	nichts	einsatzleiter	die Montagsfahrt nach Beispielhausen, sag den Mitfahrern nochmal die Uhrzeit		–	LEER	
+0	fg_abfahrt	ANTWORT Verstanden, eine Nachricht an ein Team. Im Wochenplan steht heute kein Team, oder er ist nicht gelesen.	einsatzleiter	gib de Leit von da Gbf-Fuhr Bscheid, wann abgfahrn werd		–	LEER	
+0	fg_abfahrt	nichts	einsatzleiter	sach dä Lück, wann mer zom Tunnel affahre	sach dä Lück, wann man zum Übungstal Tunnel affahre	–	LEER	
+0	fg_abfahrt	nichts	einsatzleiter	abfahrtzeit an mitfahrer probeheim schiken		–	LEER	
+0	fg_abfahrt	nichts	einsatzleiter	mitfarer modellingen wan gehts los mitteiln		–	LEER	
+0	fg_abfahrt	ANTWORT Eine Aufgabe oder eine Nachricht für Sverre Morgental? Tippe an, was du meinst, oder sag es.	einsatzleiter	Keiner im Sverre-Wagen soll verschlafen, schreib ihnen die Uhrzeit fürs Losfahren		–	LEER	
+0	fg_abfahrt	nichts	einsatzleiter	Die Leute für Beispielhausen müssen erfahren, um wie viel Uhr der Motor angeht		–	LEER	
+0	fg_abfahrt	nichts	einsatzleiter	Wer am Dienstag zum Gbf mitrollt, soll seine Startzeit aufs Handy kriegen	Wer am Dienstag zum Musterstadt Gbf mitrollt, soll seine Startzeit aufs Handy kriegen	–	LEER	
+0	fg_abfahrt	nichts	einsatzleiter	Leute Auto Testdorf sagen Zeit Start		–	LEER	
+0	fg_abfahrt	nichts	einsatzleiter	Du schreiben alle Tunnel Auto, wann fahren		–	LEER	
+0	fg_abfahrt	fg_adresse	einsatzleiter	Schick die Abfahrtszeit für Modellingen raus, und die Adresse gleich mit	Schick den Fahrern die Adresse von Modellingen Hbf	fg_adresse>fg_adresse Schick den Fahrern die Adresse von Modellingen Hbf	BLOCK	 ## 
+1	fg_abfahrt	fg_abfahrt	einsatzleiter	Die Leute nach Beispielhausen brauchen die Abfahrtsinfo	Sag den Fahrern nach Beispielhausen Bf die Abfahrt	fg_abfahrt>fg_abfahrt Sag den Fahrern nach Beispielhausen Bf die Abfahrt	BLOCK	 ## 
+0	uk_pruefen	nichts	einsatzleiter	Pension: fehlende Angaben anfordern		uk_pruefen>∅ Fordere die fehlenden Angaben an	LEER	
+0	uk_pruefen	nichts	einsatzleiter	Übungsblick Daten nachfordern		–	LEER	
+0	uk_pruefen	nichts	einsatzleiter	Wohnung Modell Lücken abfragen		–	LEER	
+0	uk_pruefen	nichts	einsatzleiter	du, bei der Pension Probe fehlt noch die Hälfte, fordere das beim Vermieter an		–	LEER	
+0	uk_pruefen	nichts	einsatzleiter	also die Fälle, wo man nicht sagen kann ob's passt, die guck dir mal an		–	LEER	
+0	uk_pruefen	nichts	einsatzleiter	beim Übungsblick steht nix zu Kosten und Vertrag, hol die Infos ein		–	LEER	
+0	uk_pruefen	ZWEI ["die Wohnung Modell ist halb leer im System","Frag nach, was fehlt"]	einsatzleiter	die Wohnung Modell ist halb leer im System, frag nach, was fehlt		uk_pruefen>uk_pruefen Prüf die nicht beurteilbaren Unterkünfte	LEER	
+0	uk_pruefen	nichts	einsatzleiter	hol die fehlende Sacha zur Pension Probe ei		uk_pruefen>∅ Fordere die fehlenden Angaben an	LEER	
+0	uk_pruefen	nichts	einsatzleiter	beim Übungsblick fehlt no wos, forder des o		–	LEER	
+1	uk_pruefen	uk_pruefen	einsatzleiter	frach ma die Daten nach, die bei de Wohnung Modell fehlen	Prüf die nicht beurteilbaren Unterkünfte	uk_pruefen>uk_pruefen Prüf die nicht beurteilbaren Unterkünfte	BLOCK	 ## 
+0	uk_pruefen	nichts	einsatzleiter	fehlnde angaben pension probe anfordrn		–	LEER	
+0	uk_pruefen	nichts	einsatzleiter	wohnung modell infos nachforden		–	LEER	
+0	uk_pruefen	nichts	einsatzleiter	Ohne Bettenpreis und Vertragsende vom Übungsblick komm ich nicht weiter, besorg das		–	LEER	
+0	uk_pruefen	nichts	einsatzleiter	Die Pension Probe hat uns nur den Namen geschickt, den Rest müssen die noch liefern		–	LEER	
+0	uk_pruefen	nichts	einsatzleiter	Klopf die Unterkünfte ab, bei denen das Ergebnis mangels Daten offen ist		–	LEER	
+0	uk_pruefen	nichts	einsatzleiter	Pension Probe Papier nicht komplett, du fragen		–	LEER	
+0	uk_pruefen	ZWEI ["Fordere die Angaben zur Wohnung Modell an","Setz mir Montag eine Erinnerung"]	einsatzleiter	Fordere die Angaben zur Wohnung Modell an und setz mir Montag eine Erinnerung		–	LEER	
+0	uk_pruefen	nichts	einsatzleiter	Schau die unklaren Fälle durch und sag mir, welche Häuser betroffen sind		–	LEER	
+0	uk_pruefen	nichts	einsatzleiter	Fordere die fehlenden Angaben an		–	LEER	
+1	uk_pruefen	uk_pruefen	einsatzleiter	Bei einem Haus fehlen uns noch Infos, hol die ein	Prüf die nicht beurteilbaren Unterkünfte	uk_pruefen>uk_pruefen Prüf die nicht beurteilbaren Unterkünfte	BLOCK	 ## 
+0	uk_buchen	nichts	einsatzleiter	Unterkunft Dario, drei Nächte		–	LEER	
+1	uk_buchen	uk_buchen	einsatzleiter	du, der Linus ist nächste Woche in Modellingen, besorg dem was zum Schlafen von Montag bis Mittwoch	Buche eine Unterkunft für Linus Tannreich vom 28.12.2026 bis 30.12.2026	uk_buchen>uk_buchen Buche eine Unterkunft für Linus Tannreich vom 28.12.2026 bis 30.12.2026	BLOCK	 ## 
+0	uk_buchen	nichts	einsatzleiter	also Cleo kommt neu dazu, die brauchen wir im Übungsblick ab dem zweiten Januar	also Cleo kommt neu dazu, die brauchen wir im Übungsblick ab dem 02.01.2027	–	LEER	
+0	uk_buchen	ZWEI ["Sverre braucht vom 4. bis 8. Januar was in der Wohnung Modell","Mach das fest"]	einsatzleiter	Sverre braucht vom 4. bis 8. Januar was in der Wohnung Modell, mach das fest		uk_buchen>uk_buchen Buche Sverre Morgental vom 04.01.2027 bis 08.01.2027 in Wohnung Modell	LEER	
+0	uk_buchen	nichts	einsatzleiter	der Bruno braucht wat zum Pennen am Mittwoch, mach dat klar	der Bruno braucht was zum Pennen am Mittwoch, mach dat klar	–	LEER	
+1	uk_buchen	uk_buchen	einsatzleiter	unterkunft buchen enno 30.12 bis 31.12	Buche eine Unterkunft für Enno Sandmark	uk_buchen>uk_buchen Buche eine Unterkunft für Enno Sandmark	BLOCK	 ## 
+0	uk_buchen	ANTWORT Eine Aufgabe oder eine Nachricht für Dario Beispiel? Tippe an, was du meinst, oder sag es.	einsatzleiter	Dario kann nicht täglich pendeln, ab Montag soll er in Beispielhausen übernachten können		–	LEER	
+0	uk_buchen	uk_auszug	einsatzleiter	Piet schläft ab dem 11. Januar in der Wohnung Modell, halt ihm den Platz frei	Trag den Auszug von Piet Entwurf aus Wohnung Modell am 11.01.2027 ein	uk_auszug>uk_auszug Trag den Auszug von Piet Entwurf aus Wohnung Modell am 11.01.2027 ein	BLOCK	 ## 
+1	uk_buchen	uk_buchen	einsatzleiter	Neu schlafen Platz für Sverre Pension, morgen	Buche eine Unterkunft für Sverre Morgental am 26.12.2026 in Pension Probe	uk_buchen>uk_buchen Buche eine Unterkunft für Sverre Morgental am 26.12.2026 in Pension Probe	BLOCK	 ## 
+1	uk_buchen	uk_buchen	einsatzleiter	Vom 28. bis 30. Dezember brauchen wir ein Zimmer, buch eins	Buche eine Unterkunft vom 28.12.2026 bis 30.12.2026	uk_buchen>uk_buchen Buche eine Unterkunft vom 28.12.2026 bis 30.12.2026	BLOCK	 ## 
+0	uk_auszug	ANTWORT Das habe ich. Auf welche Baustelle soll Alba Testmann?	einsatzleiter	Auszug Alba: Montag		uk_auszug>uk_auszug Alba Testmann zieht am 28.12.2026 aus	LEER	
+0	uk_auszug	pl_raus	einsatzleiter	Linus heute raus, eintragen	Nimm Linus Tannreich am 25.12.2026 aus dem Plan	plan-raus>pl_raus Nimm Linus Tannreich am 25.12.2026 aus dem Plan	BLOCK	 ## 
+0	uk_auszug	ANTWORT Das habe ich. Auf welche Baustelle soll Dario Beispiel?	einsatzleiter	Dario Auszug 31.12.		uk_auszug>uk_auszug Dario Beispiel zieht am 31.12.2026 aus	LEER	
+0	uk_auszug	uk_schluessel	einsatzleiter	du, der Piet hat heute Morgen seine Sachen mitgenommen und den Schlüssel hingelegt, trag das aus	Piet Entwurf hat den Schlüssel der Unterkunft bekommen	uk_schluessel>uk_schluessel Piet Entwurf hat den Schlüssel der Unterkunft bekommen	BLOCK	 ## 
+0	uk_auszug	ANTWORT Das habe ich. Auf welche Baustelle soll Cleo Musterfeld?	einsatzleiter	also Cleo zieht am Dienstag aus dem Übungsblick aus, vermerk das		uk_auszug>uk_auszug Cleo Musterfeld zieht am 29.12.2026 aus	LEER	
+0	uk_auszug	aufgabe	einsatzleiter	Sverre ist fertig auf der Baustelle und räumt Freitag das Zimmer, schreib das auf	Weise der Einsatzleitung eine Aufgabe zu: Notiz zu Sverre Morgental: Sverre ist fertig auf der Baustelle und räumt Freitag das Zimmer	uk_auszug>uk_auszug Trag den Auszug von Sverre Morgental am 25.12.2026 ein	BLOCK	 ## 
+0	uk_auszug	ANTWORT Das habe ich. Auf welche Baustelle soll Joris Fernbach?	einsatzleiter	dr Joris isch am Mittwoch dussa, trag dr Auszug ei		uk_auszug>uk_auszug Joris Fernbach zieht am 30.12.2026 aus	LEER	
+0	uk_auszug	nichts	einsatzleiter	d Elif hot ihrn Kram packt, de is ausgzogn	die Elif hat ihren Kram packt, den ist ausgzogn	–	LEER	
+1	uk_auszug	uk_auszug	einsatzleiter	der Bruno is seit jestern wech aus de Bude, trach dat ein	Trag den Auszug von Bruno Probst-Probe am 24.12.2026 ein	–	BLOCK	 ## 
+0	uk_auszug	nichts	einsatzleiter	alba is heut augezogen	alba is heute augezogen	–	LEER	
+0	uk_auszug	ZWEI ["Dario hat sein Bett geräumt und kommt nicht zurück","Schließ den Aufenthalt ab"]	einsatzleiter	Dario hat sein Bett geräumt und kommt nicht zurück, schließ den Aufenthalt ab		uk_storno>uk_storno Storniere die Unterkunft von Dario Beispiel	LEER	
+1	uk_auszug	uk_auszug	einsatzleiter	Ab Samstag wohnt Piet nicht mehr bei uns im Quartier, er ist dann endgültig abgereist	Trag den Auszug von Piet Entwurf am 26.12.2026 ein	uk_auszug>uk_auszug Trag den Auszug von Piet Entwurf am 26.12.2026 ein	BLOCK	 ## 
+0	uk_auszug	nichts	einsatzleiter	Das Zimmer von Cleo ist leer, sie hat gestern alles abgeholt		–	LEER	
+1	uk_auszug	uk_auszug	einsatzleiter	Arvid weg Zimmer heute, fertig	Trag den Auszug von Arvid Brachfeld am 25.12.2026 ein	uk_auszug>uk_auszug Trag den Auszug von Arvid Brachfeld am 25.12.2026 ein	BLOCK	 ## 
+0	uk_auszug	pl_raus	einsatzleiter	Sverre Koffer raus, nicht mehr Haus Montag	Nimm Sverre Morgental am 28.12.2026 aus dem Plan	plan-raus>pl_raus Nimm Sverre Morgental am 28.12.2026 aus dem Plan	BLOCK	 ## 
+1	uk_auszug	uk_auszug	einsatzleiter	Bruno zieht aus, vermerk das	Trag den Auszug von Bruno Probst-Probe ein	uk_auszug>uk_auszug Trag den Auszug von Bruno Probst-Probe ein	BLOCK	 ## 
+0	fg_autos	nichts	einsatzleiter	Fahrgemeinschaft für morgen bauen		–	LEER	
+0	fg_autos	nichts	einsatzleiter	Dienstag Wagen zusammenstellen		–	LEER	
+1	fg_autos	fg_autos	einsatzleiter	Mitfahrten 30.12. planen	Stell die Autos am 30.12.2026 zusammen	fg_autos>fg_autos Stell die Autos am 30.12.2026 zusammen	BLOCK	 ## 
+0	fg_autos	nichts	einsatzleiter	du, mach mal für morgen die Autos fertig, wer mit wem und so		–	LEER	
+0	fg_autos	nichts	einsatzleiter	also Montag ist viel los, verteil die Leute auf die Wagen		–	LEER	
+0	fg_autos	ANTWORT Welche Frist meinst du? Tippe an, was du meinst, oder sag es.	einsatzleiter	für Silvester brauch ich eine Einteilung, wer bei wem sitzt		–	LEER	
+0	fg_autos	nichts	einsatzleiter	wir haben noch gar keine Gruppen für Mittwoch, bau die bitte		–	LEER	
+0	fg_autos	nichts	einsatzleiter	stell d Fahrgmoinschafta für morga zamma	stell die Fahrgmoinschaften für morgen zusammen	–	LEER	
+0	fg_autos	nichts	einsatzleiter	mach ma für Dienstach die Karren voll verplant, wer wo mitfährt		–	LEER	
+0	fg_autos	nichts	einsatzleiter	fahrgemeinschfat für morgen zusammnstellen		–	LEER	
+0	fg_autos	nichts	einsatzleiter	wer färt mit wem am montag einteilen	Wer ist am 28.12.2026 frei?	–	LEER	
+0	fg_autos	nichts	einsatzleiter	Am Dienstag müssen alle irgendwie rauskommen, sortier sie auf so wenige Wagen wie möglich		–	LEER	
+0	fg_autos	nichts	einsatzleiter	Würfel für morgen die Besetzung der Fahrzeuge zusammen		–	LEER	
+0	fg_autos	nichts	einsatzleiter	Für den 2. Januar soll feststehen, wer bei welchem Fahrer einsteigt, leg das aus		–	LEER	
+0	fg_autos	nichts	einsatzleiter	Morgen Auto machen, alle Leute rein		–	LEER	
+0	fg_autos	nichts	einsatzleiter	Montag wer welche Auto, du machen		–	LEER	
+0	fg_autos	nichts	einsatzleiter	Bau die Autos für morgen, und Dario soll nicht fahren		–	LEER	
+0	fg_woche	nichts	einsatzleiter	KW 53 Touren vorbereiten		–	LEER	
+0	fg_woche	nichts	einsatzleiter	Fahrplan neue Woche richten		–	LEER	
+1	fg_woche	fg_woche	einsatzleiter	du, setz mal die ganzen Fahrten für kommende Woche auf, bevor ich heimgeh	Bereite die Fahrten für nächste Woche vor	fg_woche>fg_woche Bereite die Fahrten für nächste Woche vor	BLOCK	 ## 
+0	fg_woche	ANTWORT Verstanden, ihr seid fertig. Feierabend meldet jeder selbst in seiner App. Im Wochenplan steht heute kein Team, oder er ist nicht gelesen.	einsatzleiter	also die Woche nach Neujahr, da brauchen wir alles an Touren fertig		–	LEER	
+1	fg_woche	fg_woche	einsatzleiter	ich will am Montag nicht anfangen zu basteln, richte jetzt schon die Fahrten der Woche her	Bereite die Fahrten für nächste Woche vor	fg_woche>fg_woche Bereite die Fahrten für nächste Woche vor	BLOCK	 ## 
+0	fg_woche	nichts	einsatzleiter	mach d Fahrte für nächschte Woch parat		–	LEER	
+0	fg_woche	nichts	einsatzleiter	richt de Fuhrn fia de komplette Woch her	richt de Fuhrn fia de komplette Woche her	–	LEER	
+0	fg_woche	nichts	einsatzleiter	farten für nechste woche vorbreiten		–	LEER	
+0	fg_woche	nichts	einsatzleiter	wochn fahrten kw53 vorbeiten		–	LEER	
+0	fg_woche	nichts	einsatzleiter	alle tourn kw 1 fertig machn		–	LEER	
+0	fg_woche	nichts	einsatzleiter	Von Montag bis Freitag der neuen Woche soll jede Anreise schon in den Entwürfen stehen		–	LEER	
+0	fg_woche	nichts	einsatzleiter	Ich möchte, dass die komplette Kalenderwoche 2 transportmäßig steht		–	LEER	
+0	fg_woche	nichts	einsatzleiter	Leg für die fünf Arbeitstage ab dem 4. Januar das Hin und Her der Leute an		–	LEER	
+0	fg_woche	nichts	einsatzleiter	Nächste Woche Auto Fahrt alles machen		–	LEER	
+0	fg_woche	nichts	einsatzleiter	Mach die Touren für nächste Woche fertig, und die Erinnerungen gleich hinterher		–	LEER	
+0	fg_woche	nichts	einsatzleiter	Bereite die Wochenfahrten vor		–	LEER	
+0	fg_woche	nichts	einsatzleiter	Richte mir die Fahrten für die Woche her, du weißt schon welche		–	LEER	
+0	fg_pruefen	nichts	einsatzleiter	Touren mit Dienstplan abgleichen		–	LEER	
+0	fg_pruefen	fg_woche	einsatzleiter	Plan geändert, Autos nachziehen		–	BLOCK	 ## 
+0	fg_pruefen	nichts	einsatzleiter	du, der Einsatzplan hat sich heute früh gedreht, zieh die Fahrten hinterher		–	LEER	
+0	fg_pruefen	ZWEI ["seit dem Umplanen gestern passen die Mitfahrten nicht mehr","Bring das in Ordnung"]	einsatzleiter	seit dem Umplanen gestern passen die Mitfahrten nicht mehr, bring das in Ordnung		fg_pruefen>fg_pruefen Pass die Fahrten dem Plan an	LEER	
+0	fg_pruefen	nichts	einsatzleiter	pass d Fahrte an da neie Plan a	pass die Fahrte an den neue Plan a	–	LEER	
+0	fg_pruefen	nichts	einsatzleiter	schau, dass d Fuhrn zum Plan bassn, mia ham umtauscht		–	LEER	
+0	fg_pruefen	nichts	einsatzleiter	guck ens, ob die Touren noch zom Plan passe, un änder dat	schau ins, ob die Touren noch zum Plan passe, und änder dat	–	LEER	
+0	fg_pruefen	nichts	einsatzleiter	farten dem plan anpasen		–	LEER	
+0	fg_pruefen	ANTWORT Welche Frist meinst du? Tippe an, was du meinst, oder sag es.	einsatzleiter	In den Autos sitzen noch Leute, die laut Einteilung gar nicht arbeiten, räum das gerade		–	LEER	
+0	fg_pruefen	nichts	einsatzleiter	Die Baustellenbesetzung ist neu, sorg dafür, dass die Wagen dieselben Leute bringen		–	LEER	
+0	fg_pruefen	nichts	einsatzleiter	Plan neu, Fahrt auch neu machen bitte		–	LEER	
+0	fg_pruefen	nichts	einsatzleiter	Auto nicht gleich Plan, du richtig machen		–	LEER	
+0	fg_pruefen	ANTWORT Welche Frist meinst du? Tippe an, was du meinst, oder sag es.	einsatzleiter	Pass die Touren an die neue Einteilung an, und zwar auch für nächste Woche		–	LEER	
+0	fg_pruefen	nichts	einsatzleiter	Sverre wurde ersetzt, pass die Fahrt an		–	LEER	
+0	fg_pruefen	nichts	einsatzleiter	Da hat jemand getauscht, bring die Fahrten auf Stand		–	LEER	
+0	zp_ziel	nichts	einsatzleiter	Plan Gbf, 4 Leute, KW 53	Plan Musterstadt Gbf, 4 Leute, KW 53	–	LEER	
+0	zp_ziel	nichts	einsatzleiter	3 Mann Tunnel planen Montag		–	LEER	
+0	zp_ziel	nichts	einsatzleiter	Testdorf, zwei Leute, drei Vorschläge		–	LEER	
+0	zp_ziel	nichts	einsatzleiter	Probeheim 5 Mann KW 1		–	LEER	
+0	zp_ziel	nichts	einsatzleiter	also Beispielhausen am Dienstag, vier Leute, Nachtschicht, rechne mir mal Pläne durch		–	LEER	
+0	zp_ziel	nichts	einsatzleiter	am Gbf wollen sie zwei Posten von sechs bis zwölf, bau mir da was zur Auswahl	am Musterstadt Gbf wollen sie zwei Posten von sechs bis zwölf, bau mir da was zur Auswahl	–	LEER	
+0	zp_ziel	nichts	einsatzleiter	für den Tunnel in KW 2 suchen wir sechs Köpfe, zeig mir Möglichkeiten, wie man die besetzt	für den Übungstal Tunnel in KW 2 suchen wir sechs Köpfe, zeig mir Möglichkeiten, wie man die besetzt	–	LEER	
+0	zp_ziel	nichts	einsatzleiter	mach mr an Plan für drei Leit in Testdorf am Mittwoch		–	LEER	
+0	zp_ziel	nichts	einsatzleiter	stell ma a Planung auf, vier Mo in Probeheim, KW 53	stell ma a Planung auf, vier montag in Probeheim, KW 53	–	LEER	
+0	zp_ziel	po_laufzeit_frage	einsatzleiter	ich brauch für Modellingen zwo Mann von acht bis vier, mach ma wat fertig	Verlängere die Baustelle Modellingen Hbf	po_laufzeit>po_laufzeit_frage Verlängere die Baustelle Modellingen Hbf	BLOCK	 ## 
+0	zp_ziel	nichts	einsatzleiter	plan für 3 leute beispilhausen kw 53	plan für 3 leute Beispielhausen kw 53	–	LEER	
+0	zp_ziel	nichts	einsatzleiter	gbf 5 lute am 4.1 von 7 bis 16 uhr planen	Musterstadt Gbf 5 lute am 04.01.2027 von 7 bis 16 uhr planen	–	LEER	
+0	zp_ziel	nichts	einsatzleiter	drei plene tunnl 2 personn freitag		–	LEER	
+0	zp_ziel	⇢plan-f45 Wie viele Leute sind je Schicht geplant Wir müssen am Donnerstag vier Posten in Testdorf stellen, wer könnte das, gib mir Varianten zur Auswahl	einsatzleiter	Wir müssen am Donnerstag vier Posten in Testdorf stellen, wer könnte das, gib mir Varianten zur Auswahl	⇢plan-f45 Wie viele Leute sind je Schicht geplant Wir müssen am Donnerstag vier Posten in Testdorf stellen, wer könnte das, gib mir Varianten zur Auswahl	–	LEER	
+0	zp_ziel	nichts	einsatzleiter	Probeheim will sechs Mann von 22 bis 6 Uhr, zeig mir verschiedene Besetzungen		–	LEER	
+0	zp_ziel	nichts	einsatzleiter	Ich such für Modellingen in der ersten Januarwoche drei Kräfte, leg mir Alternativen hin	Ich such für Modellingen in KW 1 drei Kräfte, leg mir Alternativen hin	variante>variante Speicher diese Variante für Modellingen Hbf: Ich such für Modellingen in der 01.01.2027 Januarwoche 3 Kräfte	LEER	
+0	zp_ziel	po_posten	einsatzleiter	Brauch drei Mann Gbf Montag, du machen Plan	Leg in Musterstadt Gbf am 28.12.2026 3 SI als Posten an	–	BLOCK	 ## 
+0	zp_ziel	nichts	einsatzleiter	Mach mir einen Plan für 2 Leute in Beispielhausen am Montag und prüf die Fahrt dazu		–	LEER	
+0	zp_ziel	ANTWORT Wie viele Leute braucht Probeheim Strecke? Tippe an, was du meinst, oder sag es.	einsatzleiter	Mach mir einen Plan für Probeheim nächste Woche		–	LEER	
+0	zp_ziel	ANTWORT Verstanden, heute fehlen drei Leute. Soll ich zeigen, wer frei ist?	einsatzleiter	Ich brauch Planvorschläge für drei Leute		–	LEER	
+0	zp_nimm	nichts	einsatzleiter	nimm Plan 2		–	LEER	
+0	zp_nimm	nichts	einsatzleiter	den ersten Vorschlag übernehmen		–	LEER	
+0	zp_nimm	nichts	einsatzleiter	Plan 3 bitte fest		–	LEER	
+0	zp_nimm	nichts	einsatzleiter	günstigsten Plan nehmen		–	LEER	
+0	zp_nimm	nichts	einsatzleiter	du, der zweite Vorschlag von eben gefällt mir, setz den so um		–	LEER	
+0	zp_nimm	nichts	einsatzleiter	ja den dritten, den mit Sverre drin, den übernehmen wir	ja den 03.01.2027, den mit Sverre drin, den übernehmen wir	–	LEER	
+0	zp_nimm	nichts	einsatzleiter	von deinen drei Plänen nehmen wir den ersten, buch die Leute ein	von deinen drei Plänen nehmen wir den 01.01.2027, buch die Leute ein	–	LEER	
+0	zp_nimm	nichts	einsatzleiter	nemm da zwoite Plan, der passt	nimm den zweite Plan, der passt	–	LEER	
+0	zp_nimm	nichts	einsatzleiter	den Plan mit em Linus übernemme mr		–	LEER	
+0	zp_nimm	nichts	einsatzleiter	der Dritte is jut, den mach ma so	der Dritte ist gut, den mach ma so	–	LEER	
+0	zp_nimm	nichts	einsatzleiter	plan eins übernemen		–	LEER	
+0	zp_nimm	nichts	einsatzleiter	nim den zweitn vorschlag		–	LEER	
+0	zp_nimm	nichts	einsatzleiter	plan 3 ubernehmen und einsetzn		–	LEER	
+0	zp_nimm	ZWEI ["Variante B aus deiner Dreierauswahl soll gelten","Trag die Leute so ein"]	einsatzleiter	Variante B aus deiner Dreierauswahl soll gelten, trag die Leute so ein		var_annehmen>var_annehmen Nimm die Variante an	LEER	
+0	zp_nimm	nichts	einsatzleiter	So wie im letzten der drei Entwürfe besetzen wir das	wie im letzten der drei Entwürfe besetzen wir das	–	LEER	
+0	zp_nimm	nichts	einsatzleiter	Ich will Plan zwei, machen		–	LEER	
+0	zp_nimm	nichts	einsatzleiter	Erste Plan gut, du nehmen		–	LEER	
+0	zp_nimm	ZWEI ["Nimm den zweiten Plan","Die Fahrten dazu gleich mit anlegen"]	einsatzleiter	Nimm den zweiten Plan, und die Fahrten dazu gleich mit anlegen		fg_pruefen>fg_pruefen Pass die Fahrten dem Plan an	LEER	
+0	zp_nimm	nichts	einsatzleiter	Übernimm den Plan		–	LEER	
+0	zp_nimm	nichts	einsatzleiter	Nimm einen davon, der passt schon		–	LEER	
+1	nt_bezahlt	nt_bezahlt	projektmanager	N-001 ist bezahlt	Der Nachtrag N-001 ist bezahlt	nt_bezahlt>nt_bezahlt Der Nachtrag N-001 ist bezahlt	BLOCK	 ## 
+1	nt_bezahlt	nt_bezahlt	projektmanager	Zahlung Nachtrag N-004 da	Der Nachtrag N-004 ist bezahlt	nt_bezahlt>nt_bezahlt Der Nachtrag N-004 ist bezahlt	BLOCK	 ## 
+1	nt_bezahlt	nt_bezahlt	projektmanager	N-002 Geld eingegangen	Der Nachtrag N-002 ist bezahlt	nt_bezahlt>nt_bezahlt Der Nachtrag N-002 ist bezahlt	BLOCK	 ## 
+1	nt_bezahlt	nt_bezahlt	projektmanager	Nachtrag N-005 beglichen	Der Nachtrag N-005 ist bezahlt	nt_bezahlt>nt_bezahlt Der Nachtrag N-005 ist bezahlt	BLOCK	 ## 
+1	nt_bezahlt	nt_bezahlt	projektmanager	du, beim N-003 hab ich grad den Zahlungseingang gesehen, trag den ein	Der Nachtrag N-003 ist bezahlt	nt_bezahlt>nt_bezahlt Der Nachtrag N-003 ist bezahlt	BLOCK	 ## 
+1	nt_bezahlt	nt_bezahlt	projektmanager	der N-002, da ist gestern das Geld aufs Konto gekommen	Der Nachtrag N-002 ist am 24.12.2026 bezahlt	nt_bezahlt>nt_bezahlt Der Nachtrag N-002 ist bezahlt	BLOCK	 ## 
+1	nt_bezahlt	nt_bezahlt	projektmanager	die Buchhaltung sagt, N-001 ist durch, kannste als gezahlt markieren	Der Nachtrag N-001 ist bezahlt	nt_bezahlt>nt_bezahlt Der Nachtrag N-001 ist bezahlt	BLOCK	 ## 
+1	nt_bezahlt	nt_bezahlt	projektmanager	beim N-005 is s Geld do, trogs ei	Der Nachtrag N-005 ist bezahlt	nt_bezahlt>nt_bezahlt Der Nachtrag N-005 ist bezahlt	BLOCK	 ## 
+1	nt_bezahlt	nt_bezahlt	projektmanager	der N-006 es bezahlt, maach ne Haken	Der Nachtrag N-006 ist bezahlt	nt_bezahlt>nt_bezahlt Der Nachtrag N-006 ist bezahlt	BLOCK	 ## 
+1	nt_bezahlt	nt_bezahlt	projektmanager	nachtrag n-003 bezhalt eintragen	Der Nachtrag N-003 ist bezahlt	nt_bezahlt>nt_bezahlt Der Nachtrag N-003 ist bezahlt	BLOCK	 ## 
+1	nt_bezahlt	nt_bezahlt	projektmanager	n002 zahlung eingagnen	Der Nachtrag N-002 ist bezahlt	–	BLOCK	 ## 
+0	nt_bezahlt	nichts	projektmanager	n-001 ist gezalt wordn		–	LEER	
+0	nt_bezahlt	nt_angabe	projektmanager	Auf dem Firmenkonto ist die Summe für N-004 gelandet, vermerk das am Vorgang	Änder die Begründung vom Nachtrag N-004: Auf dem Firmenkonto ist die Summe für N-004 gelandet	nt_angabe>nt_angabe Änder die Begründung vom Nachtrag N-004: Auf dem Firmenkonto ist die Summe für N-004 gelandet	BLOCK	 ## 
+1	nt_bezahlt	nt_bezahlt	projektmanager	Offene Forderung aus N-003 kann vom Tisch, das Geld ist vollständig angekommen	Der Nachtrag N-003 ist bezahlt	nt_bezahlt>nt_bezahlt Der Nachtrag N-003 ist bezahlt	BLOCK	 ## 
+1	nt_bezahlt	nt_bezahlt	projektmanager	N-006 Geld da, du schreiben	Der Nachtrag N-006 ist bezahlt	nt_bezahlt>nt_bezahlt Der Nachtrag N-006 ist bezahlt	BLOCK	 ## 
+0	nt_bezahlt	nichts	projektmanager	Kunde bezahlen Nachtrag zwei, fertig		–	LEER	
+0	nt_bezahlt	ZWEI ["Trag N-001 als bezahlt ein","Notier beim Projekt: Beim Projekt"]	projektmanager	Trag N-001 als bezahlt ein und notier das beim Projekt		nt_bezahlt>nt_bezahlt Der Nachtrag N-001 ist bezahlt	LEER	
+0	nt_bezahlt	ZWEI ["N-004 ist bezahlt","Frag beim Kunden nach dem N-005"]	projektmanager	N-004 ist bezahlt, und frag beim Kunden nach dem N-005		nt_bezahlt>nt_bezahlt Der Nachtrag N-004 ist bezahlt	LEER	
+1	nt_angabe	nt_angabe	projektmanager	N-001 Betrag 850 Euro	Setz den Nachtrag N-001 auf 850 Euro	–	BLOCK	 ## 
+0	nt_angabe	nichts	projektmanager	Nachtrag N-002: 14 Stunden		–	LEER	
+1	nt_angabe	nt_angabe	projektmanager	N-005 Summe auf 400	Setz den Nachtrag N-005 auf 400 Euro	nt_angabe>nt_angabe Setz den Nachtrag N-005 auf 400 Euro	BLOCK	 ## 
+1	nt_angabe	nt_angabe	projektmanager	Begründung N-003 ändern: Sturmschaden	Änder die Begründung vom Nachtrag N-003: Sturmschaden	nt_angabe>nt_angabe Änder die Begründung vom Nachtrag N-003: Sturmschaden	BLOCK	 ## 
+1	nt_angabe	nt_angabe	projektmanager	du, beim N-004 hab ich mich vertippt, das sind 960 Euro, nicht 690	Setz den Nachtrag N-004 auf 960 Euro	nt_angabe>nt_angabe Setz den Nachtrag N-004 auf 960 Euro	BLOCK	 ## 
+1	nt_angabe	nt_angabe	projektmanager	also der N-006, da waren's am Ende 18 Stunden, korrigier das	Setz den Nachtrag N-006 auf 18 Euro	nt_angabe>nt_angabe Setz den Nachtrag N-006 auf 18 Euro	BLOCK	 ## 
+0	nt_angabe	nichts	projektmanager	beim Nachtrag N-001 muss die Beschreibung anders, da geht's um Sonntagsarbeit		–	LEER	
+0	nt_angabe	nichts	projektmanager	beim N-005 ghern 7 Stundn eini, ned 5	beim N-005 ghern 7 Stunden eini, ned 5	–	LEER	
+1	nt_angabe	nt_angabe	projektmanager	mach ma beim N-004 die Summe auf dreihundert	Setz den Nachtrag N-004 auf 300 Euro	nt_angabe>nt_angabe Setz den Nachtrag N-004 auf 300 Euro	BLOCK	 ## 
+0	nt_angabe	nichts	projektmanager	n001 stundne korrigirn 9		–	LEER	
+1	nt_angabe	nt_angabe	projektmanager	n-002 begründug ändern kunde hat verlänget	Änder die Begründung vom Nachtrag N-002: N-002 begründug ändern kunde hat verlängert	nt_angabe>nt_angabe Änder die Begründung vom Nachtrag N-002: N-002 begründug ändern kunde hat verlängert	BLOCK	 ## 
+1	nt_angabe	nt_angabe	projektmanager	Der N-005 muss statt 600 jetzt 640 Euro ausweisen	Setz den Nachtrag N-005 auf 640 Euro	nt_angabe>nt_angabe Setz den Nachtrag N-005 auf 640 Euro	BLOCK	 ## 
+0	nt_angabe	nichts	projektmanager	Bei N-003 stimmt der Grund nicht, richtig ist: zweiter Posten wegen Nebel verlangt		–	LEER	
+0	nt_angabe	pj_notiz	projektmanager	Schreib beim N-006 das Projekt Übung Zwei rein, bisher steht da das falsche	Notier beim Projekt: Beim N-006 das Projekt Übung 2 rein, bisher steht da das falsche	pj_notiz>pj_notiz Notier beim Projekt Übung 2: Projekt Übung 2 rein, bisher steht da das falsche	BLOCK	 ## 
+1	nt_angabe	nt_angabe	projektmanager	N-004 Euro falsch, richtig achthundert	Setz den Nachtrag N-004 auf 004 Euro	nt_angabe>nt_angabe Setz den Nachtrag N-004 auf 004 Euro	BLOCK	 ## 
+0	nt_angabe	nachtrag	projektmanager	Nachtrag eins Stunden neu zwölf	Erfasse einen Nachtrag: 1 Stunden neu 12	nachtrag>nachtrag Erfasse einen Nachtrag: 1 Stunden neu 12	BLOCK	 ## 
+1	nt_angabe	nt_angabe	projektmanager	Korrigier N-002 auf 750 Euro und schick ihn danach an den Kunden	Setz den Nachtrag N-002 auf 750 Euro	nt_schritt>nt_schritt Den Nachtrag N-002 einreichen	BLOCK	 ## 
+1	nt_angabe	nt_angabe	projektmanager	Beim N-003 sind es 20 Stunden, und die Begründung ergänzen wir später	Setz den Nachtrag N-003 auf 20 Euro	nt_angabe>nt_angabe Setz den Nachtrag N-003 auf 20 Euro	BLOCK	 ## 
+1	nt_schritt	nt_schritt	lnb	N-002 ist genehmigt	Akzeptier den Nachtrag N-002	–	BLOCK	 ## 
+1	nt_schritt	nt_schritt	lnb	N-005 eingereicht beim Kunden	Reich den Nachtrag N-005 ein	–	BLOCK	 ## 
+1	nt_schritt	nt_schritt	lnb	N-004 jetzt abgerechnet	Rechne den Nachtrag N-004 ab	–	BLOCK	 ## 
+0	nt_schritt	nichts	lnb	du, Kunde Eins hat eben am Telefon zum N-003 Ja gesagt, setz den weiter		–	LEER	
+1	nt_schritt	nt_schritt	lnb	also den N-006 hab ich heute rausgeschickt, stell ihn auf eingereicht	Reich den Nachtrag N-006 ein	–	BLOCK	 ## 
+1	nt_schritt	nt_schritt	lnb	den N-002 wollen die nicht zahlen, markier den als abgelehnt	Lehn den Nachtrag N-002 ab	–	BLOCK	 ## 
+0	nt_schritt	nichts	lnb	N-005, die Rechnung dazu ist geschrieben, schieb den in die nächste Stufe		–	LEER	
+1	nt_schritt	nt_schritt	lnb	dr N-004 isch genehmigt worde	Akzeptier den Nachtrag N-004	–	BLOCK	 ## 
+0	nt_schritt	nichts	lnb	den N-001 ham mia eigreicht, tu eahm weida		–	LEER	
+1	nt_schritt	nt_schritt	lnb	der N-006 es avjelehnt, setz dat so	Lehn den Nachtrag N-006 ab	–	BLOCK	 ## 
+1	nt_schritt	nt_schritt	lnb	n-003 genemigt	Akzeptier den Nachtrag N-003	–	BLOCK	 ## 
+1	nt_schritt	nt_schritt	lnb	n005 wurde abglehnt vom kunden	Lehn den Nachtrag N-005 ab: Von kunden	–	BLOCK	 ## 
+0	nt_schritt	nichts	lnb	Kunde Drei ist mit den Mehrstunden aus N-001 einverstanden, halt den Stand fest		–	LEER	
+0	nt_schritt	nichts	lnb	Vom N-006 ist die Rechnung raus, bring den Vorgang auf den neuen Stand		–	LEER	
+0	nt_schritt	nichts	lnb	N-002 Kunde sagen ja		–	LEER	
+0	nt_schritt	nichts	lnb	Nachtrag drei schicken fertig, du schreiben Status		–	LEER	
+1	nt_schritt	nt_schritt	lnb	Setz N-005 auf genehmigt und leg dafür einen Vermerk beim Projekt an	Akzeptier den Nachtrag N-005	–	BLOCK	 ## 
+1	nt_schritt	nt_schritt	lnb	N-001 ist eingereicht, und erinner mich in einer Woche daran	Reich den Nachtrag N-001 ein	–	BLOCK	 ## 
+1	nt_schritt	nt_schritt	lnb	Der Nachtrag ist genehmigt		–	BLOCK	 ## 
+1	var_annehmen	var_annehmen	chefin	Variante für Übung Eins annehmen	Nimm die Variante für Übung Eins an	var_annehmen>var_annehmen Nimm die Variante für Projekt Übung Eins an	BLOCK	 ## 
+0	var_annehmen	variante	chefin	Variante Projekt Drei gilt	Speicher diese Variante für Projekt Drei	var_annehmen>var_annehmen Nimm die Variante für Projekt Drei an	BLOCK	 ## 
+1	var_annehmen	var_annehmen	chefin	gespeicherte Variante Eins akzeptieren	Nimm die Variante an	–	BLOCK	 ## 
+1	var_annehmen	var_annehmen	chefin	also beim Projekt Drei hat der Kunde zugesagt, setz unsere gemerkte Variante auf angenommen	Nimm die Variante für Projekt Drei an	var_annehmen>var_annehmen Nimm die Variante für Projekt Drei an	BLOCK	 ## 
+0	var_annehmen	nichts	chefin	ich hab's mir überlegt, die günstige Variante von Übung Eins wird's		–	LEER	
+1	var_annehmen	var_annehmen	chefin	die Variante mit drei SI bei Projekt Zwei, die kannste annehmen	Nimm die Variante für Projekt Zwei an, weil die kannste annehmen	var_annehmen>var_annehmen Nimm die Variante für Projekt Zwei an	BLOCK	 ## 
+0	var_annehmen	nichts	chefin	die Variant beim Projekt Drei es jenommen, trach dat en		–	LEER	
+1	var_annehmen	var_annehmen	chefin	variante übung eins anehmen	Nimm die Variante für übung eins an	–	BLOCK	 ## 
+0	var_annehmen	nichts	chefin	projekt zwei varinate akzeptirn		–	LEER	
+0	var_annehmen	pj_soll	chefin	Von den aufgehobenen Besetzungsentwürfen zu Übung Zwei soll der mit 2 SI und 1 SA ab jetzt verbindlich sein	Setz beim Projekt Übung Zwei die Soll-Stunden auf 1	pj_soll>pj_soll Setz beim Projekt Übung Zwei die Soll-Stunden auf 1	BLOCK	 ## 
+0	var_annehmen	ANTWORT Auf die Entscheidungsliste kommt ein Fall von selbst, sobald die App ihn sieht. Ich kann ihn dir so festhalten: Tippe an, was du meinst, oder sag es.	chefin	Für Übung Drei entscheiden wir uns endgültig für den gemerkten Vorschlag mit Nachtschicht		–	LEER	
+0	var_annehmen	nichts	chefin	Der Entwurf, den ich gestern bei Übung Eins gesichert hab, bekommt den Zuschlag		–	LEER	
+1	var_annehmen	var_annehmen	chefin	Variante Projekt Eins gut, ja nehmen	Nimm die Variante für Projekt Eins an, weil ja nehmen	var_annehmen>var_annehmen Nimm die Variante für Projekt Eins an	BLOCK	 ## 
+0	var_annehmen	variante	chefin	Zwei Projekt, Variante ok machen	Speicher diese Variante	var_annehmen>var_annehmen Nimm die Variante an	BLOCK	 ## 
+0	var_annehmen	variante	chefin	Die Variante bei Übung Eins ist angenommen, und notier: Kunde hat zugestimmt	Speicher diese Variante für Übung Eins: Kunde hat zugestimmt	variante>variante Speicher diese Variante für Projekt Übung Eins: Kunde hat zugestimmt	BLOCK	 ## 
+1	var_annehmen	var_annehmen	chefin	Beim Projekt Zwei gibt's mehrere Varianten, nimm eine an	Nimm die Variante für Projekt Zwei an	var_annehmen>var_annehmen Nimm die Variante für Projekt Zwei an	BLOCK	 ## 
+0	pj_feld	nichts	projektmanager	Projekt Eins Ende 30.6.		–	LEER	
+0	pj_feld	nichts	projektmanager	Budget Übung Zwei 5000		–	LEER	
+0	pj_feld	nichts	projektmanager	Kunde Übung Eins: Drei		–	LEER	
+0	pj_feld	pj_notiz	projektmanager	du, das Projekt Zwei verlängert sich, schreib als Ende den 30. April rein	Notier beim Projekt Zwei: Projekt Zwei verlängert sich, schreib als Ende den 30.04.2027 rein	pj_notiz>pj_notiz Notier beim Projekt Zwei: Projekt Zwei verlängert sich, schreib als Ende den 30.04.2027 rein	BLOCK	 ## 
+1	pj_feld	pj_feld	projektmanager	also beim Projekt Drei hat sich der Kunde geändert, ist jetzt Kunde Zwei	Änder den Kunden vom Projekt Drei auf Kunde Zwei	pj_feld>pj_feld Änder den Kunden vom Projekt Drei auf Kunde Zwei	BLOCK	 ## 
+1	pj_feld	pj_feld	projektmanager	wegen der Sperrpause fängt Übung Zwei erst am 15. März an, änder den Beginn	Setz den Beginn vom Projekt Übung Zwei auf 15.03.2027	pj_feld>pj_feld Setz den Beginn vom Projekt Übung Zwei auf 15.03.2027	BLOCK	 ## 
+0	pj_feld	nichts	projektmanager	änder beim Projekt Drei s End uff dr 31. Mai	änder beim Projekt Drei es End auf der 31. Mai	–	LEER	
+1	pj_feld	pj_feld	projektmanager	beim Projekt Zwei is jetz Kunde Eins dran, trach den um	Änder den Kunden vom Projekt Zwei auf Kunde Eins	pj_feld>pj_feld Änder den Kunden vom Projekt Zwei auf Kunde Eins	BLOCK	 ## 
+0	pj_feld	nichts	projektmanager	projekt eins enddatun 31.8.27	projekt eins enddatun 31.08.2027	–	LEER	
+0	pj_feld	nichts	projektmanager	budegt übung drei auf 2500 ändern		–	LEER	
+0	pj_feld	nichts	projektmanager	projet zwei startdatum 11.1.		–	LEER	
+0	pj_feld	kundentermin	projektmanager	Übung Eins läuft nun doch bis in den September, zieh den Termin am Vorhaben nach	Bereite den Kundentermin vor.	–	BLOCK	 ## 
+0	pj_feld	nichts	projektmanager	Auftraggeber von Übung Zwei ist eigentlich Kunde Drei, da steht was Falsches		–	LEER	
+1	pj_feld	pj_feld	projektmanager	Projekt Drei Ende neu, Juni	Setz das Ende vom Projekt Drei auf 30.06.2027	pj_feld>pj_feld Setz das Ende vom Projekt Drei auf 30.06.2027	BLOCK	 ## 
+0	pj_feld	ZWEI ["Setz bei Übung Eins den Kunden auf Kunde Zwei","Leg einen neuen Kunden an"]	projektmanager	Setz bei Übung Eins den Kunden auf Kunde Zwei und gib mir die neuen Daten aus		pj_feld>pj_feld Änder den Kunden vom Projekt Übung Eins auf Kunde Zwei	LEER	
+1	pj_feld	pj_feld	projektmanager	Setz das Projektende auf 31.03.2027	Verlängere die Baustelle bis 31.03.2027	po_laufzeit>pj_feld Verlängere die Baustelle bis 31.03.2027	BLOCK	 ## 
+1	projektab	projektab	projektmanager	Übung Zwei ist fertig	Schließ das Projekt Übung Zwei ab	projektab>projektab Schließ das Projekt Übung Zwei ab	BLOCK	 ## 
+0	projektab	nichts	projektmanager	Drei zumachen, alles erledigt		–	LEER	
+1	projektab	projektab	projektmanager	du, in Probeheim sind wir komplett durch, mach die Baustelle dicht	Schließ die Baustelle Probeheim Strecke ab	projektab>projektab Schließ die Baustelle Probeheim Strecke ab	BLOCK	 ## 
+1	projektab	projektab	projektmanager	also Übung Eins ist abgerechnet und abgenommen, setz das auf abgeschlossen	Schließ das Projekt Übung Eins ab	projektab>projektab Schließ das Projekt Übung Eins ab	BLOCK	 ## 
+0	projektab	nichts	projektmanager	den Tunnel haben wir gestern übergeben, das Ganze kannste schließen	den Übungstal Tunnel haben wir gestern übergeben, das Ganze kannste schließen	–	LEER	
+0	projektab	nichts	projektmanager	Projekt Drei läuft nicht mehr, Chefin sagt Deckel drauf		–	LEER	
+0	projektab	nichts	projektmanager	projekt eins abschlißen		–	LEER	
+0	projektab	nichts	projektmanager	baustele beispielhausen schlißen		–	LEER	
+0	projektab	nichts	projektmanager	ubung drei beendn und archiviren		–	LEER	
+0	projektab	nichts	projektmanager	Am Gbf steht kein Posten mehr und es kommt auch keiner, setz den Haken auf erledigt für das Ganze	Am Musterstadt Gbf steht kein Posten mehr und es kommt auch keiner, setz den Haken auf erledigt für das Ganze	–	LEER	
+0	projektab	nichts	projektmanager	Übung Zwei ist Geschichte, dort soll niemand mehr Stunden buchen können		–	LEER	
+0	projektab	po_laufzeit_frage	projektmanager	Die Sicherung in Probeheim ist zu Ende gebracht, nimm den Ort aus den laufenden Sachen	Verlängere die Baustelle Probeheim Strecke	po_laufzeit>po_laufzeit_frage Verlängere die Baustelle Probeheim Strecke	BLOCK	 ## 
+0	projektab	nichts	projektmanager	Testdorf Arbeit fertig alles, zu machen		–	LEER	
+0	projektab	nichts	projektmanager	Die Baustelle Modellingen ist abzuschließen, und hol vorher die Unterschrift		–	LEER	
+1	projektneu	projektneu	projektmanager	Projekt Übung Drei anlegen	Lege ein neues Projekt an	projektneu>projektneu Lege ein neues Projekt an	BLOCK	 ## 
+1	projektneu	projektneu	projektmanager	Projekt aus A-9003 erstellen	Lege ein Projekt aus dem Auftrag A-9003 an	projektneu>projektneu Lege ein Projekt aus dem Auftrag A-9003 an	BLOCK	 ## 
+1	projektneu	projektneu	projektmanager	wir starten im Januar was in Probeheim für Kunde Drei, erfass das als neues Vorhaben	Lege ein Projekt an: Probeheim Strecke, Kunde Kunde Drei	projektneu>projektneu Lege ein Projekt an: Probeheim Strecke, Kunde Kunde Drei	BLOCK	 ## 
+1	projektneu	projektneu	projektmanager	der Tunnel hat noch kein eigenes Projekt, richte eins ein	Lege ein neues Projekt an	projektneu>projektneu Lege ein neues Projekt an	BLOCK	 ## 
+1	projektneu	projektneu	projektmanager	leg a neis Projekt a, Übung Oins, Kunde Eins	Lege ein Projekt an: A, Kunde Kunde Eins	projektneu>projektneu Lege ein Projekt an: A, Kunde Kunde Eins	BLOCK	 ## 
+1	projektneu	projektneu	projektmanager	mach mr für Modellinge a neie Baustell uff	Erstell ein neues Projekt: Auf, Kunde Modellinge	projektneu>projektneu Lege ein Projekt an: Modellingen Hbf	BLOCK	 ## 
+1	projektneu	projektneu	projektmanager	neus projekt anlgen übung zwei	Lege ein neues Projekt an	projektneu>projektneu Lege ein neues Projekt an	BLOCK	 ## 
+0	projektneu	nichts	projektmanager	baustelle aus auftrg a-9005 erzeugn		–	LEER	
+0	projektneu	kunde_neu	projektmanager	projet für kunde drei neu erfasen	Leg den Kunden Kunde Drei an	kunde_neu>kunde_neu Leg den Kunden Kunde Drei an	BLOCK	 ## 
+0	projektneu	kunde_neu	projektmanager	Kunde Eins will ab Februar in Beispielhausen Posten, dafür gibt's noch nichts im System, richte das ein	Leg den Kunden Eins an	kunde_neu>kunde_neu Leg den Kunden Eins an	BLOCK	 ## 
+0	projektneu	nichts	projektmanager	Aus A-9006 soll eine eigene Akte mit Stunden und Budget werden		–	LEER	
+1	projektneu	projektneu	projektmanager	Wir haben den Zuschlag am Gbf bekommen, eröffne dafür ein Vorhaben	Lege ein neues Projekt an	projektneu>projektneu Lege ein neues Projekt an	BLOCK	 ## 
+1	projektneu	projektneu	projektmanager	Neu Projekt Kunde Zwei, du machen	Lege ein neues Projekt an	projektneu>projektneu Lege ein neues Projekt an	BLOCK	 ## 
+1	nachtrag	nachtrag	projektmanager	Nachtrag Übung Eins: Nachtstunden	Erfasse einen Nachtrag für Projekt Übung Eins: Nachtstunden	nachtrag>nachtrag Erfasse einen Nachtrag für Projekt Übung Eins: Nachtstunden	BLOCK	 ## 
+1	nachtrag	nachtrag	projektmanager	Gbf-Nachtrag, Zaun fehlte	Erfasse einen Nachtrag: Zaun fehlte	nachtrag>nachtrag Erfasse einen Nachtrag: Zaun fehlte	BLOCK	 ## 
+1	nachtrag	nachtrag	projektmanager	neuer Nachtrag Zwei: 300 Euro	Erfasse einen Nachtrag: 2, 300 Euro	–	BLOCK	 ## 
+1	nachtrag	nachtrag	projektmanager	Nachtrag Tunnel, 6 Stunden	Erfasse einen Nachtrag: 6 Stunden	nachtrag>nachtrag Erfasse einen Nachtrag: 6 Stunden	BLOCK	 ## 
+0	nachtrag	po_versatz	projektmanager	Probeheim, die Sperrpause ging drei Stunden länger, erfass das als Nachtrag		nachtrag>nachtrag Erfasse einen Nachtrag für Probeheim Strecke: Als Nachtrag	BLOCK	 ## 
+0	nachtrag	ZWEI ["trach ma en Nachtrag für Beispielhausen ein","Verlängere die Baustelle Beispielhausen Bf"]	projektmanager	trach ma en Nachtrag für Beispielhausen ein, Kunde wollt länger		nachtrag>nachtrag Erfasse einen Nachtrag für Beispielhausen Bf: Kunde wollt länger	LEER	
+1	nachtrag	nachtrag	projektmanager	neuer nachrtag projekt drei 900 euro zusatzposten	Erfasse einen Nachtrag für Projekt Drei: Nachrtag projekt drei 900 euro zusatzposten	nachtrag>nachtrag Erfasse einen Nachtrag für Projekt Drei: Nachrtag projekt drei 900 euro zusatzposten	BLOCK	 ## 
+1	nachtrag	nachtrag	projektmanager	erfas nachtrag testdorf rottenwarngrät	Erfasse einen Nachtrag für Testdorf BÜ: Erfas nachtrag testdorf rottenwarngrät	nachtrag>nachtrag Erfasse einen Nachtrag für Testdorf BÜ: Erfas nachtrag testdorf rottenwarngrät	BLOCK	 ## 
+1	nachtrag	nachtrag	projektmanager	Der Kunde hat mündlich mehr Leute bestellt am Tunnel, das müssen wir extra berechnen, halt es als Forderung fest	Erfasse einen Nachtrag: Der Kunde hat mündlich mehr Leute bestellt am Tunnel, das müssen wir extra berechnen	nachtrag>nachtrag Erfasse einen Nachtrag: Der Kunde hat mündlich mehr Leute bestellt am Tunnel, das müssen wir extra berechnen	BLOCK	 ## 
+0	nachtrag	po_posten	projektmanager	In Probeheim kam eine ungeplante Nachtschicht dazu, die wollen wir zusätzlich bezahlt kriegen	Lege für Probeheim Strecke eine Nachtschicht an	–	BLOCK	 ## 
+1	nachtrag	nachtrag	projektmanager	Nachtrag neu Modellingen, Zaun kaputt	Erfasse einen Nachtrag für Modellingen Hbf: Zaun kaputt	nachtrag>nachtrag Erfasse einen Nachtrag für Modellingen Hbf: Zaun kaputt	BLOCK	 ## 
+0	kundentermin	nichts	lnb	Termin Übung Zwei vorbereiten		–	LEER	
+0	kundentermin	nichts	lnb	Unterlagen für Kunde Drei richten		–	LEER	
+1	kundentermin	kundentermin	lnb	Montag Kundengespräch Testdorf vorbereiten	Bereite den Kundentermin am 28.12.2026 vor	–	BLOCK	 ## 
+0	kundentermin	nichts	lnb	du, ich sitz am 12. Januar um zehn beim Kunden wegen Übung Eins, stell mir was zusammen		–	LEER	
+0	kundentermin	nichts	lnb	also Kunde Zwei kommt Dienstag ins Büro, mach mir bitte die Mappe dafür fertig		–	LEER	
+0	kundentermin	nichts	lnb	nächste Woche Mittwoch treff ich die Bauleitung vom Tunnel, bereit das vor	am 30.12.2026 treff ich die Bauleitung vom Übungstal Tunnel, bereit das vor	–	LEER	
+0	kundentermin	lnbereit	lnb	vor dem Gespräch zu Projekt Drei brauch ich Stand und Zahlen auf einem Blatt	Bereite die Leistungsnachweise für Kunde Drei vor	–	BLOCK	 ## 
+0	kundentermin	nichts	lnb	richt mr da Kundetermin für Modellinge her	richt mr da Kundetermin für Modellingen her	–	LEER	
+0	kundentermin	nichts	lnb	i treff an Kunde Eins am Mondog, bereit des vor	i treff an Kunde Eins am Montag, bereit des vor	–	LEER	
+0	kundentermin	nichts	lnb	mach ma die Sachen für den Termin zu Probeheim klar		–	LEER	
+0	kundentermin	nichts	lnb	kundentermn übung zwei am 7.1. vorbeiten		–	LEER	
+0	kundentermin	nichts	lnb	termin kunde drei vorbreiten 14 uhr		–	LEER	
+0	kundentermin	nichts	lnb	Bevor ich morgen zum Auftraggeber vom Gbf fahre, will ich alles Wichtige beisammen haben	Bevor ich morgen zum Auftraggeber vom Musterstadt Gbf fahre, will ich alles Wichtige beisammen haben	–	LEER	
+1	kundentermin	kundentermin	lnb	Für die Besprechung mit Kunde Zwei zu Übung Zwei pack mir ein Briefing	Bereite den Kundentermin für Projekt Übung Zwei vor	–	BLOCK	 ## 
+0	kundentermin	nichts	lnb	Chef Kunde kommen Freitag, du Papier machen		–	LEER	
+1	kundentermin	kundentermin	lnb	Ich Termin Kunde Testdorf, bitte vorbereiten	Bereite den Kundentermin vor	–	BLOCK	 ## 
+0	kundentermin	ZWEI ["Bereite den Termin für Übung Drei vor","Setz die offenen Nachträge mit drauf"]	lnb	Bereite den Termin für Übung Drei vor und setz die offenen Nachträge mit drauf		–	LEER	
+0	kundentermin	ZWEI ["Mach alles für das Kundentreffen in Modellingen fertig","Such mir eine Fahrt dahin"]	lnb	Mach alles für das Kundentreffen in Modellingen fertig, und such mir eine Fahrt dahin		–	LEER	
+0	kundentermin	nichts	lnb	Am 14. Januar ist Kundengespräch, richte das her		–	LEER	
+0	scanzu	nichts	chefin	Scan zum Gbf ablegen	Scan zum Musterstadt Gbf ablegen	–	LEER	
+0	scanzu	nichts	chefin	Scan gehört Übung Eins		–	LEER	
+0	scanzu	nichts	chefin	den Scan: Testdorf BÜ		–	LEER	
+0	scanzu	fragen	chefin	du, der Zettel, den ich grad eingescannt hab, der gehört zu Probeheim, häng den da dran	Frag die Verwaltung: Ist mein Zettel vom Arzt angekommen?	–	BLOCK	 ## 
+0	scanzu	nichts	chefin	also der Scan von vorhin, das ist der Lieferschein für Modellingen, sortier den ein		–	LEER	
+0	scanzu	projektneu	chefin	ich hab einen gescannten Stundenzettel von Beispielhausen, leg den zur Baustelle	Lege ein Projekt an: Beispielhausen Bf	projektneu>projektneu Lege ein Projekt an: Beispielhausen Bf	BLOCK	 ## 
+0	scanzu	nichts	chefin	das Dokument im Eingang, das gehört zum Auftrag A-9002, ordne es zu		–	LEER	
+0	scanzu	nichts	chefin	den Scan do tusch zu Testdorf	den Scan donnerstag tusch zu Testdorf	–	LEER	
+0	scanzu	nichts	chefin	scan baustele modellingen zuordnen		–	LEER	
+0	scanzu	projektab	chefin	ordne den sacn projekt drei zu	Schließ das Projekt Drei ab	projektab>projektab Schließ das Projekt Drei ab	BLOCK	 ## 
+0	scanzu	nichts	chefin	scann von heut zu probeheim	scann von heute zu probeheim	–	LEER	
+0	scanzu	nichts	chefin	Das eingelesene Blatt mit den Unterschriften soll in der Akte vom Tunnel landen	Das eingelesene Blatt mit den Unterschriften soll in der Akte vom Übungstal Tunnel landen	–	LEER	
+0	scanzu	nichts	chefin	Vom Faxgerät kam gerade eine Seite rein, die ist für Beispielhausen		–	LEER	
+0	scanzu	nichts	chefin	Das abfotografierte Sperrprotokoll liegt noch lose rum, es gehört zum Gbf	Das abfotografierte Sperrprotokoll liegt noch lose rum, es gehört zum Musterstadt Gbf	–	LEER	
+0	scanzu	nichts	chefin	Papier gescannt, ist für Testdorf, du legen		–	LEER	
+0	scanzu	⇢pro-f22 Notiz bei Kunde Eins	chefin	Der Scan gehört zu Übung Eins, und leg gleich eine Notiz dazu an	⇢pro-f22 Notiz bei Kunde Eins	pj_notiz>pj_notiz Notier beim Projekt Übung Eins: Und leg gleich eine Notiz dazu an	LEER	
+0	scanzu	nichts	chefin	Ich hab wieder was eingescannt, sortier das bei der Baustelle ein		–	LEER	
+1	lektion	lektion	chefin	Lektion Tunnel: Funkloch	Schreib eine Lektion: Funkloch	lektion>lektion Halt eine Lektion fest: Funkloch	BLOCK	 ## 
+1	lektion	lektion	chefin	Gelernt Gbf: Schlüssel früher	Schreib eine Lektion: Schlüssel früher	–	BLOCK	 ## 
+1	lektion	lektion	chefin	Lektion Testdorf: Zufahrt eng	Schreib eine Lektion für Testdorf BÜ: Zufahrt eng	lektion>lektion Halt eine Lektion für Testdorf BÜ fest: Zufahrt eng	BLOCK	 ## 
+0	lektion	nichts	chefin	für Probeheim merken: Akkus		–	LEER	
+0	lektion	nichts	chefin	also was wir aus Beispielhausen mitnehmen: Rottenwarngeräte vorher testen, halt das fest	was wir aus Beispielhausen mitnehmen: Rottenwarngeräte vorher testen, das fest	lektion>lektion Halt eine Lektion für Beispielhausen Bf fest: Rottenwarngeräte vorher testen, halt das fest	LEER	
+0	lektion	fg_problem	chefin	nach dem Ärger am Tunnel, merk dir als Erfahrung, immer zweite Handlampe mitnehmen	Melde ein Problem mit der Fahrt nach Übungstal Tunnel: Immer zweite Handlampe mitnehmen	fg_problem>fg_problem Melde ein Problem mit der Fahrt: Immer zweite Handlampe mitnehmen	BLOCK	 ## 
+1	lektion	lektion	chefin	das am Gbf soll uns nicht nochmal passieren, notier: Sperrzeiten schriftlich geben lassen	Halt eine Lektion fest: Sperrzeiten schriftlich geben lassen	lektion>lektion Halt eine Lektion fest: Sperrzeiten schriftlich geben lassen	BLOCK	 ## 
+0	lektion	nichts	chefin	merkts eich für Probeheim: ohne Gummistiefel geht do nix	merkts eich für Probeheim: ohne Gummistiefel geht donnerstag nix	–	LEER	
+1	lektion	lektion	chefin	lektion beispielhausn festhaten warnleuchten laden	Halt eine Lektion fest: Beispielhausn festhaten warnleuchten laden	lektion>lektion Halt eine Lektion fest: Beispielhausn festhaten warnleuchten laden	BLOCK	 ## 
+0	lektion	nichts	chefin	erfahrug tunnel notiren belüftung schlecht		–	LEER	
+0	lektion	team	chefin	Damit die nächste Kolonne in Testdorf nicht reinfällt: der Bäcker hat erst ab sieben auf, schreib's auf	Sag allen in Testdorf BÜ Bescheid: Der Bäcker hat erst ab sieben auf, schreib's auf	–	BLOCK	 ## 
+0	lektion	nichts	chefin	Beim nächsten Mal in Probeheim sollten wir das Material am Vortag bringen, bewahr das als Erkenntnis auf		–	LEER	
+0	lektion	pj_soll	chefin	Wir haben in Modellingen Lehrgeld gezahlt: Bahnsteig 2 nur mit Voranmeldung, das soll keiner vergessen	Setz beim Projekt Modellingen Hbf die Soll-Stunden auf 2	pj_soll>pj_soll Setz beim Projekt Modellingen Hbf die Soll-Stunden auf 2	BLOCK	 ## 
+1	lektion	lektion	chefin	Tunnel lernen: Jacke dick, du schreiben für nächste Mal	Halt eine Lektion fest: Jacke dick, du schreiben für nächste Mal	lektion>lektion Halt eine Lektion fest: Jacke dick, du schreiben für nächste Mal	BLOCK	 ## 
+1	lektion	lektion	chefin	Gbf gelernt, früh kommen, merken	Halt eine Lektion fest: Früh kommen, merken	lektion>lektion Halt eine Lektion fest: Früh kommen, merken	BLOCK	 ## 
+1	lektion	lektion	chefin	Lektion festhalten: Helme immer doppelt dabei	Schreib eine Lektion: Helme immer doppelt dabei	lektion>lektion Halt eine Lektion fest: Helme immer doppelt dabei	BLOCK	 ## 
+1	variante	variante	projektmanager	Variante speichern, Übung Zwei	Speicher diese Variante für Übung Zwei	variante>variante Speicher diese Variante für Projekt Übung Zwei: Übung Zwei	BLOCK	 ## 
+1	variante	variante	projektmanager	merk diese Variante, Eins	Speicher diese Variante	variante>variante Speicher diese Variante: Diese Variante, 1	BLOCK	 ## 
+1	variante	variante	projektmanager	Variante Drei SI sichern	Speicher diese Variante: 3 SI sichern	variante>variante Speicher diese Variante: Variante 3 SI sichern	BLOCK	 ## 
+0	variante	nichts	projektmanager	das als Variante ablegen		–	LEER	
+0	variante	var_annehmen	projektmanager	du, die Rechnung von eben für Übung Drei, speicher die als Variante, vielleicht nehmen wir sie später	Nimm die Variante für Übung Drei an, weil die Rechnung von eben für Übung Drei, speicher die als Variante, vielleicht nehmen wir sie später	–	BLOCK	 ## 
+1	variante	variante	projektmanager	also zwei SI und ein SA von sechs bis vierzehn für Übung Eins, heb das als Variante auf	Speicher diese Variante für Projekt Übung Eins: Als Variante auf	variante>variante Speicher diese Variante für Projekt Übung Eins: Als Variante auf	BLOCK	 ## 
+0	variante	ANTWORT Auf die Entscheidungsliste kommt ein Fall von selbst, sobald die App ihn sieht. Ich kann ihn dir so festhalten: Tippe an, was du meinst, oder sag es.	projektmanager	noch nicht entscheiden, nur festhalten: bei Projekt Zwei die Lösung mit Nachtschicht		–	LEER	
+1	variante	variante	projektmanager	pack die Version mit dem Büp bei Übung Drei in die Varianten, weil sie sicherer ist	Speicher diese Variante für Projekt Übung Drei: Weil sie sicherer ist	variante>variante Speicher diese Variante für Projekt Übung Drei: Weil sie sicherer ist	BLOCK	 ## 
+1	variante	variante	projektmanager	speicher de Variante für Übung Oins ab	Speicher diese Variante für Übung Oins	variante>variante Speicher diese Variante: De Variante für Übung Oins ab	BLOCK	 ## 
+1	variante	variante	projektmanager	merk dir dat als Variante für dat Projekt Drei	Speicher diese Variante für Projekt Drei	variante>variante Speicher diese Variante für Projekt Drei: Als Variante für das Projekt Drei	BLOCK	 ## 
+1	variante	variante	projektmanager	diese variante abspeicher projekt eins	Speicher diese Variante für Projekt Eins: Diese variante speichern projekt eins	variante>variante Speicher diese Variante für Projekt Eins: Diese variante speichern projekt eins	BLOCK	 ## 
+1	variante	variante	projektmanager	variate drei sichern weil billiger	Speicher diese Variante: Variante 3 sichern weil billiger	variante>variante Speicher diese Variante: Variante 3 sichern weil billiger	BLOCK	 ## 
+0	variante	ANTWORT Für diesen Tag ist im Wochenplan keine Baustelle gelesen. Wem soll ich Bescheid geben? Sag mir einen Namen.	projektmanager	Den Entwurf mit 3 SI von 22 bis 6 für Übung Eins will ich später vergleichen können, bewahr ihn auf		–	LEER	
+0	variante	nichts	projektmanager	Leg die jetzige Besetzungsidee zu Übung Zwei beiseite, damit sie nicht verloren geht		–	LEER	
+0	variante	nichts	projektmanager	So wie es gerade durchgerechnet ist, soll es unter Übung Drei als Option stehen bleiben	wie es gerade durchgerechnet ist, soll es unter Übung Drei als Option stehen bleiben	–	LEER	
+0	variante	pj_notiz	projektmanager	Das speichern für Projekt Eins, später gucken	Notier beim Projekt Eins: Später gucken	pj_notiz>pj_notiz Notier beim Projekt Eins: Später gucken	BLOCK	 ## 
+1	variante	variante	projektmanager	Variante Zwei behalten bitte, nicht weg	Speicher diese Variante	variante>variante Speicher diese Variante: Nicht weg	BLOCK	 ## 
+1	variante	variante	projektmanager	Sicher das als Variante bei Projekt Eins, und schreib dazu: Wunsch vom Kunden	Speicher diese Variante für Projekt Eins: Wunsch vom Kunden	variante>variante Speicher diese Variante für Projekt Eins: Wunsch von Kunden	BLOCK	 ## 
+0	machbar	nichts	lnb	Schaffen-wir-Check A-9002		–	LEER	
+0	machbar	nichts	lnb	prüf 4 SI, Montag		–	LEER	
+0	machbar	nichts	lnb	Übung Drei machbar? Prüfen.		–	LEER	
+0	machbar	nichts	lnb	du, Kunde Eins will ab dem 4. Januar drei SI, check mal ob wir das stemmen		–	LEER	
+0	machbar	nichts	lnb	die Anfrage für den Tunnel, rechne durch ob die Leute und Qualifikationen reichen	die Anfrage für den Übungstal Tunnel, rechne durch ob die Leute und Qualifikationen reichen	–	LEER	
+0	machbar	nichts	lnb	ich muss Kunde Drei heut noch antworten, schau ob Probeheim in KW 1 überhaupt geht	ich muss Kunde Drei heute noch antworten, schau ob Probeheim in KW 1 überhaupt geht	–	LEER	
+0	machbar	⇢plan-f50 guck amol, ob mr des in Testdorf am Dienstag schaffet	lnb	guck amol, ob mr des in Testdorf am Dienstag schaffet	⇢plan-f50 guck amol, ob mr des in Testdorf am Dienstag schaffet	–	LEER	
+0	machbar	nichts	lnb	prüf ma, obs mit fünf Leit in Modellingen hihaut		–	LEER	
+0	machbar	nichts	lnb	kuck ens, ob dat bei Übung Eins överhaup machbar es	kuck ins, ob dat bei Übung Eins överhaup machbar es	–	LEER	
+1	machbar	machbar	lnb	machbarkiet prüfen beispielhausen 2 si	Prüf die Machbarkeit in Beispielhausen Bf: 2 si	–	BLOCK	 ## 
+0	machbar	projektneu	lnb	machbakeit projekt zwei nachtschciht checken		–	BLOCK	 ## 
+0	machbar	nichts	lnb	Der Gbf-Kunde fragt nach sechs Posten übermorgen, klär ab, ob wir überhaupt genug Leute mit Schein haben		–	LEER	
+0	machbar	nichts	lnb	Ich will wissen lassen, ob Übung Drei ohne zusätzliche BÜP hinhaut, rechne das nach		–	LEER	
+0	machbar	ANTWORT Verstanden, am Montag, 28.12.2026 fehlen Leute. Im Wochenplan steht am Montag, 28.12.2026 kein Team, oder er ist nicht gelesen.	lnb	Testdorf drei Mann Montag, gehen oder nicht, du prüfen	Uns fehlen Leute am 28.12.2026 in Testdorf BÜ	–	LEER	
+0	machbar	nichts	lnb	Gucken ob wir können Tunnel Arbeit nächste Woche		–	LEER	
+0	machbar	nichts	lnb	Check ob Probeheim mit 4 SI geht, und wenn ja, sag Bescheid an die Chefin		–	LEER	
+0	machbar	nichts	lnb	Check, ob wir das mit drei Mann hinkriegen		–	LEER	
+1	fahrtunterkunft	fahrtunterkunft	chefin	Gbf: Fahrt oder Zimmer	Vergleich Fahrt und Unterkunft	fahrtunterkunft>fahrtunterkunft Vergleich Fahrt und Unterkunft	BLOCK	 ## 
+0	fahrtunterkunft	nichts	chefin	Vergleich 90 km gegen Übernachtung		–	LEER	
+1	fahrtunterkunft	fahrtunterkunft	chefin	Tunnel: pendeln oder schlafen	Vergleich Fahrt und Unterkunft	fahrtunterkunft>fahrtunterkunft Vergleich Fahrt und Unterkunft	BLOCK	 ## 
+1	fahrtunterkunft	fahrtunterkunft	chefin	du, für Modellingen, rechne mal ob sich fahren lohnt oder ob die besser dort pennen	Vergleich Fahrt und Unterkunft für Modellingen Hbf	fahrtunterkunft>fahrtunterkunft Vergleich Fahrt und Unterkunft für Modellingen Hbf	BLOCK	 ## 
+0	fahrtunterkunft	nichts	chefin	also vier Leute, 150 Kilometer, eine Woche, Bett 40 Euro, stell das gegenüber		kundentermin>kundentermin Bereite den Kundentermin vor	LEER	
+1	fahrtunterkunft	fahrtunterkunft	chefin	bei Testdorf bin ich unsicher, täglich heim oder Pension, mach den Vergleich	Vergleich Fahrt und Unterkunft für Testdorf BÜ	fahrtunterkunft>fahrtunterkunft Vergleich Fahrt und Unterkunft für Testdorf BÜ	BLOCK	 ## 
+0	fahrtunterkunft	nichts	chefin	Chefin will Zahlen: Beispielhausen, was kostet Anreise jeden Tag gegenüber Übernachten		–	LEER	
+0	fahrtunterkunft	nichts	chefin	vergleich s Fahre mit em Iebernachte für da Gbf	vergleich s Fahre mit em Iebernachte für da Musterstadt Gbf	–	LEER	
+0	fahrtunterkunft	nichts	chefin	rechn ma aus, obs bei 3 Leit und 80 km gscheida is zum Heimfahrn oda Dobleim		–	LEER	
+0	fahrtunterkunft	fg_stopp	chefin	halt ma Fahren und Pennen für Probeheim nebeneinander	Sag den Mitfahrern: Zwischenstopp in Probeheim Strecke	fg_stopp>fg_stopp Sag den Mitfahrern: Zwischenstopp in Probeheim Strecke	BLOCK	 ## 
+0	fahrtunterkunft	nichts	chefin	fahrt oder unterkuft vergleichen tunnel		–	LEER	
+0	fahrtunterkunft	nichts	chefin	modellingen heimfaren oder übernchten rechnen		–	LEER	
+0	fahrtunterkunft	nichts	chefin	Kommt uns bei 110 km und fünf Tagen ein Zimmer für 45 Euro billiger als jeden Abend zurück, stell das nebeneinander		–	LEER	
+0	fahrtunterkunft	ANTWORT Geld zum Tanken beantragt der Fahrer in seiner App, im Bereich Tank. Soll ich der Kraftstoff-Abteilung Bescheid geben?	chefin	Ich brauch die Gegenrechnung: Sprit und Stunden gegen Pensionspreis für Testdorf		–	LEER	
+0	fahrtunterkunft	nichts	chefin	Zeig mir für Beispielhausen, was günstiger kommt, jeden Morgen anreisen oder vor Ort bleiben		–	LEER	
+1	fahrtunterkunft	fahrtunterkunft	chefin	Gbf fahren oder schlafen dort, was billig, du rechnen	Vergleich Fahrt und Unterkunft	fahrtunterkunft>fahrtunterkunft Vergleich Fahrt und Unterkunft	BLOCK	 ## 
+0	fahrtunterkunft	nichts	chefin	Vergleich Auto und Zimmer, Tunnel, vier Mann		–	LEER	
+0	fahrtunterkunft	ZWEI ["Rechne Pendeln gegen Pension für Modellingen durch","Rechne Pendeln gegen Pension für Testdorf BÜ durch"]	chefin	Rechne Pendeln gegen Pension für Modellingen durch, und auch gleich für Testdorf		–	LEER	

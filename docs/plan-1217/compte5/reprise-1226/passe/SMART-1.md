@@ -15,7 +15,7 @@ Fenêtre de travail sur l'app Josan (dépôt `Wilyjames/josan-app`). COORD me di
 - 25.12., 17:15 : « Tout ce que Smart et Willy peuvent faire, il faut également l'intégrer dans Team [côté Dispo]. »
 - 26.12., 11:17 : « Les 7 dimensions du smart doivent etre optmisées urgemment. meme wily et son motwur doivent etre optimisée ». À moi : la dimension **Assistent** (cartes, gestes, réponses dans Smart).
 - 26.12., 11:48 : arrêt et passation (`ORDRE-ARRET.md`).
-- 26.12., écrit à moi : « continu ».
+- 24.12., 21:10, écrit à moi : « continu ».
 
 **Règles de travail données par COORD, encore valables**
 - Commits sur ma branche, poussés souvent. Jamais de pull request, force-push, rebase, stash, `add -A` à la racine, ni `--no-verify`. Fin de commit : une ligne Co-Authored-By et une ligne Claude-Session, sans autre nom de modèle.
@@ -127,3 +127,105 @@ Tout est dans `docs/plan-1217/compte5/reprise-1226/outils/SMART-1/`. Les scripts
 
 ## 10. Rendez-vous et tâches programmées
 Aucun. Rien n'est à recréer.
+
+## 11. Ce que j'ai appris
+**Le Chef**
+- Il juge en ouvrant l'app, pas en lisant nos nombres. Un écran vide, un mot obscur ou un ton moche efface dix réparations.
+- Il écrit vite et parle souvent au micro. « off-trades », « off-tags » veulent dire « Aufträge » ; « swilling », « feeling » veulent dire « Zwilling » ; « Willy » est Wily. Lire le sens.
+- Il veut un geste qui va au bout, pas une explication ni un lien.
+
+**Wily**
+- Une phrase traverse beaucoup de lecteurs, dans cet ordre : danger, `mundFrueh`, deux demandes à la fois, `unterwegs`, puis la carte ou la réponse. Le premier qui croit comprendre gagne. La plupart des cartes fausses viennent d'un lecteur trop sûr de lui, pas d'une carte absente.
+- Mes propres règles sont dans `src/modules/assistent/voll1224/` : `smart1Sinn1225.js` (sens), `smart1Klar1226.js` (ordre des règles), `smart1Weise1226.js` (façons de parler), `smart1Arten1226.js` (sortes de phrases).
+- `kartenWache.js` et `kartenDeckung1225.js` relisent la carte et la retiennent si un mot de la phrase y manque. Un refus étrange vient souvent de là : « heute » dans une raison bloquait le mot de passe.
+- Un message à un service s'écrit « Frag den Fuhrpark: … ». « Sag dem … » cherche une personne.
+- Le droit de voir un bouton et le droit d'exécuter son ordre sont deux choses. Lohn et QM voyaient « Erinnern » et recevaient un refus.
+
+**Les données**
+- L'app enregistre les clients comme des noms simples ; le banc y met des fiches. Un défaut vu au banc n'est pas toujours un défaut réel : vérifier qui écrit la donnée.
+- Un ordre sans « Ja » reste dans le livre des Aufträge. Pour le rouvrir, donner son `entwurfId`, sinon il en naît un deuxième.
+
+**Ce que j'aurais voulu savoir le premier jour** : un essai vert ne prouve que le chemin qu'il emprunte. Il faut entrer par la même porte que la personne.
+
+## 12. Erreurs
+**Les miennes**
+| Erreur | Cause | Ce qu'elle a coûté | Ne plus la refaire |
+|---|---|---|---|
+| Des règles trop larges prenaient la phrase d'un autre domaine : « Was von … meinst du? » avalait « Ennos Tankbeleg freigeben » ; un rappel de Führerschein devenait une Vorwarnzeit | Règle écrite sur mes phrases, sans chercher ses voisines | Plusieurs tours de réparation et de tests | Écrire d'abord cinq phrases que la règle ne doit PAS prendre |
+| Avoir cru les nombres sur des phrases connues (858 et 879 sur 980) | Je réparais et mesurais les mêmes phrases | À l'aveugle : seulement 7 sur 50 | Toujours finir par des phrases jamais lues, jugées par quelqu'un d'autre |
+| « Schreib in das Ganze Team » sans texte aurait envoyé « Ganze Team » à tous | Le reste de la phrase servait de texte | Trouvé avant l'envoi | Un message sans texte demande le texte |
+| Construction et passe de tests en même temps | Mémoire de la machine | Programme tué, passe perdue | L'un après l'autre |
+| Avoir annoncé à COORD une panne iPhone déjà réparée | Je regardais une copie de la base vieille d'une heure | Une fausse alerte, un conflit à régler | Relire la branche sur GitHub juste avant d'alerter |
+| Fichier de mesure effacé pendant une passe | Deux travaux dans le même arbre | Un faux rouge à expliquer | Un arbre séparé pour les mesures |
+
+**Trouvées chez d'autres**
+- Les essais des boutons de Smart étaient verts pendant que 45 phrases sur 2 350 échouaient : ils sautaient les lecteurs de l'app.
+- `alsVorschlag1226.js` contenait des « (?<! » : illisible pour un ancien iPhone. Le garde-fou de la pose l'a arrêté.
+- Après la réunion du train 65, deux phrases justes étaient devenues fausses, chaque lot étant vert seul. Rejouer les phrases après chaque réunion.
+
+## 13. Interdits qui touchent mon travail
+**Mots du Chef**
+- « N'invente aucune règle, limite ou prudence. Ne touche ni à l'entête, ni au menu, ni à la navigation, ni aux droits. »
+- « Lexoffice jamais automatique ».
+- Planning et salaire : seulement si quelqu'un le demande (texte entier en partie 14).
+- « L'Administrator seul » pour le Wörterbuch.
+
+**Règles de COORD** : partie 1. La liste complète est dans `INTERDITS.md`, à côté.
+
+**Ce qui casse l'app**
+- « (?<! » et « (?<= » dans le code.
+- Des règles CSS « :has(…) » sur les réponses de Wily : lentes à chaque frappe ; poser une classe dans le composant.
+- Relire ou réécrire une phrase posée par un bouton.
+
+**À ne pas prendre**
+- Migration `20261224023100` (Wörterbuch pour la Geschäftsführung).
+- Commit `c0cc6104970` seul : remplacé par `3c10fe54dac`.
+- Clé `team:wily_dispo_1225` : remplacée par `team:wily_buero_1225`.
+
+## 14. Instructions du Chef, mot pour mot, et leur état
+Je n'ai reçu que trois messages directs du Chef ; ils portent « à moi ». Les autres me sont venus par COORD ou sont recopiés de `CHEF-MOT-POUR-MOT.md` parce qu'ils touchent mon travail. Ce recueil contient tous ses autres ordres.
+
+| Date | Ses mots | État |
+|---|---|---|
+| 24.12. | « Je ne suis pas satisfait de cette intégration du smart et du zwilling. Ça peut être plus. On peut faire plus que ça. » | **En cours.** Smart, la ville et Wily partagent la même liste, le même dossier et les mêmes boutons (partie 2). Le Chef n'a pas dit que c'était assez. |
+| 24.12., à moi | « Execute » | **Faite** : le travail a commencé tout de suite. |
+| 24.12., à moi | « Josan s'appelle maintenant Willy. Et fais attention au CSS, c'est trop moche. » | **Faite** pour le nom (« Wily », renommé partout par S5). **En cours** pour le CSS : images envoyées à CSS-BUERO et MA-TELEFON, seul le Chef valide. |
+| 24.12. | « Et u ne doit plus appeler cela josan assistant u va l appeler.. Wily..mon prenom..donc il a interet a etre optimiswr et performant.. » | **En cours.** Le nom est fait. « Performant » ne l'est pas : 16 phrases neuves réussies sur 50. |
+| 24.12. | « dit à toutes tes fenêtres que c'est interdit de se donner des limites. Là où ils doivent toucher le code, là où ils doivent toucher ou avoir accès à quelque chose qui relève de leur travail, ils doivent le faire. Ils ne doivent pas se mettre des limites ni des règles de prudence. C'est interdit et j'ai interdit ça, que ce soit la dernière fois. Dis cela à toutes tes fenêtres. Ils doivent travailler sans des limites, sans limite, et ils ne doivent pas se mettre des limites de prudence. Là où ils doivent faire leur travail en profondeur, ils doivent pouvoir le faire en profondeur, sans règles de prudence. » | **Faite** : je touche tout fichier utile à mon travail. Reste valable. |
+| 24.12. | « Quand tu mets en production, ça doit être avec les clés allumées. Et quand tu mets une clé allumée, tu regardes, tu fais d'abord les tests. Si ça n'a rien cassé, si l'écran est premium. Mais aucune clé ne doit être éteinte. » | **Faite par COORD**, qui allume les clés. Mes derniers lots n'ont pas de clé neuve. |
+| 24.12. | « wily doit etre capable de tout repondre et de faire tout les aufträge il doit etre capable de comprendre tout  les vocabulaire..il doit meme etre trainiert poour pouvoir repondre efficassement a tout dans l app » | **En cours** (parties 5 et 6). |
+| 24.12. | « ici je devais avoir par exemple une action faisable depuis lejumeaux..je devrais pouvoir appuyer sur un bouton pour erriner ceux qui n ont pas encore envoyer les tankbeleg...c est un exemple. le jumeaux numerique doit avoir pour chaque cas tout les boutons necessaire pour pouvoir resoudre les problemes.a chaque probleme poser..le jumeaux devrais avoir des alternative proposer de telle en sorte qu il faut seulment qu il appuis sur un bouton et ca va...c st ca qui manque..on doit pouvoir tout regler du digital zwilling..par exemple appuiyer sur un bouton et tout ceux qui n ont pas encore envoyer leur tankbeleg recoivent un rappel. » | **Faite** pour les réponses de Wily et la Lage (317 réponses sur 317 ont un bouton). « Chaque cas du Zwilling » entier : non vérifié par moi. |
+| 25.12. | « ok fait le concept » | **Faite** pour ma part : contrat du dossier, onglet Smart, « Noch N ». |
+| 25.12. | « pourquoi je ne voit pas l integration de smart et de wily ds le zwilling? » | **Faite** pour ma part : la ville reçoit la liste de Smart et la réponse de Wily. |
+| 25.12. | « et n oublie pas le smart et le zwilling doit etre a 100% ..il doit pouvoir tt comprendre et faire tout les aufträge » | **En cours.** Pas à 100 %. |
+| 25.12. | « mots clairs et professionnels sur chaque bouton » | **En cours** : règle suivie dans mes écrans ; aucun inventaire complet de tous les boutons par moi. |
+| 25.12. | « C'est important pour moi que Willy arrive à faire les off-trades. Toutes sortes de off-trades. Willy doit pouvoir le faire. Il doit aussi pouvoir faire toutes les phrases. Du moins toutes les phrases qui sont dans son répertoire, il doit pouvoir au moins le faire. Et plus, il doit en faire même plus que ça. Il doit faire tous les off-tags qui sont dans son répertoire et bien plus. » | **En cours.** Mes sept domaines sont couverts en série connue (858 et 879 phrases sur 980) ; les phrases neuves restent faibles. |
+| 25.12. | « Je t'ai dit que Willy doit pouvoir faire les aufträges du planning, mais c'est si quelqu'un le lui demande. Il ne touche pas le planning automatiquement. Pareil pour le salaire. Il doit pouvoir faire les off-trades du salaire, sauf si on le lui demande. Mais pas automatiquement. Pareil dans le zwiling. Il doit pouvoir tout faire, du planning et du salaire, mais il faut qu'on le lui demande. Et il faut laisser aussi la possibilité de pouvoir les parametrer dans tous les modes meme automatique. Il ne faut pas fermer cette possibilité. Mais de façon standard, il ne doit pas rien faire automatiquement..mais il doiz pouvoir faire tt mais sur commande » | **Faite** pour mes Aufträge : planning et salaire attendent une demande et un « Ja ». Le réglage automatique n'est pas mon travail, non vérifié. |
+| 25.12. | « Continue de l'entraîner. Il doit être ultra performant. Willy doit être ultra performant. Il doit être ultra performant. Il doit pouvoir faire même des choses qu'on ne lui demande pas. Continue de l'entraîner. » | **En cours.** « Wily denkt weiter » est construit par S1. L'affichage dans Smart et Wily m'était demandé : état non vérifié, à demander au passé de S1. |
+| 25.12. | « Tu dois également inclure Willy dans Team côté dispo. » | **Faite avec CSS-BUERO et SMART-2** (« Frag Wily » dans Team). |
+| 25.12. | « Tu n'as pas besoin de reprendre la même chose forcément. Regarde comment ça existe côté métabyte, hein. Mais côté dispo, ça doit être plus optimisé. Plus poussé. Le concept doit être plus poussé, plus optimisé, plus travaillé, plus premium. Les off-tags, on peut aussi directement donner les off-tags à Willy depuis Team. Tout ce que Team et Smart peuvent faire, il faut le mettre également dans Team. Tout ce que Smart et Willy peuvent faire, il faut également l'intégrer dans Team. » | **En cours** : modifier un message, photo, fichier, groupes, épingler et favoris se font depuis Wily ; SMART-2 tient le reste. |
+| 07.10., rappelé le 26.12. | « L'Administrator seul » | **Faite** : le Wörterbuch ne s'écrit que par l'Administrator. |
+| 26.12. | « Les 7 dimensions du smart doivent etre optmisées urgemment .meme  wily et son motwur doivent etre optimisée » | **En cours** : Assistent, lot 1 poussé, pas en ligne. Restent utile, rapide, relié (partie 5). |
+| 26.12. | « Le zwilling n est vraiment pas optimisée..les infos données ne sont pas structurée et optimiser..l information dans le zwilling doit wtre de qualite superieur..le zwilling doit devenir un veritable poste de pilotage » | **Pas faite par moi** : je n'ai pas reçu cet ordre directement, je l'ai lu dans le recueil. Il touche la même liste que Smart. |
+| 24.12., 21:10, à moi | « continu » | **Faite.** |
+| 26.12., 11:48 | « Toutes les fenêtres doivent arrêter et pousser leur travail et donner leur passé. » | **Faite.** |
+| 26.12., 12:13 | « Synchronise toi avec ttes lesnfenetres..toutes doivent s aretter et pousser..ecrire leur passé present et futur..parler de tt ce qu ils on appris les erreurs , les interdit , leur erfahrung , ttes mes instructions , les strategies etc..et ca pour ttes les fenetres » | **Faite** : parties 11 à 15. |
+
+## 15. Stratégies
+**Ce qui marche**
+1. Mesurer d'abord par la vraie voie, sur tous les profils, et garder le fichier. Il montre où sont les fautes en un seul tour.
+2. Chercher le lecteur qui a pris la phrase, puis réparer là. Une seule cause corrigée règle souvent dix phrases.
+3. Entre une carte devinée et une question à deux boutons, prendre la question.
+4. Vérifier en trois étages : la sonde rapide, les tests voisins, puis l'app construite jusqu'à la base et au « Rückgängig ».
+5. Faire juger les phrases neuves par des aides qui n'ont pas vu mon code, et donner le chiffre brut.
+6. Petits commits, une ligne dans FILE-LOTS, réunion avec la dernière base avant d'annoncer « prêt ».
+
+**Ce qui fait perdre du temps**
+- Ajouter une règle par phrase ratée.
+- Réparer une phrase qu'une autre fenêtre répare aussi.
+- Lancer la passe large avant les tests voisins.
+
+**Ma recommandation**
+1. Mettre en ligne `3c10fe54dac`, puis `47f8d2eb0d4d` après sa passe large.
+2. Finir la dimension Assistent (partie 5).
+3. Pour la compréhension, arrêter d'empiler les règles. Mesurer d'abord Wily avec la vraie KI sur 50 phrases neuves. Ensuite décider entre un meilleur lecteur entraîné et la KI, avec les règles comme garde-fou contre les cartes dangereuses. C'est mon avis, il n'est pas prouvé.

@@ -1,0 +1,1 @@
+cd /home/user/josan-app; S=/tmp/claude-0/s/419036702540/scratchpad; for p in ${PROFILE:-qm lnb verwaltung einsatzleiter fuhrpark kraftstoff material lohn}; do BANK_TMP=$S/bank8 timeout 1500 node scripts/zwilling-loest-1224/drei.mjs $S/karte-prod.tsv $PWD/${DD:-dist-neu} ${AUS:-$S/drei} $p 2>/dev/null; done

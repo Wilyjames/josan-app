@@ -1,0 +1,12 @@
+await p.screenshot({ path: "/tmp/claude-0/s/419036702540/scratchpad/neu/apres-1.png" });
+console.log("bereich", await kl('[data-bereich="res"]')); await p.screenshot({ path: "/tmp/claude-0/s/419036702540/scratchpad/neu/apres-2.png" });
+await p.fill('.abn input[type=search]', "schaden"); await w(600);
+const id = await p.evaluate(() => (document.querySelector("[data-start]") || { dataset: {} }).dataset.start); console.log("choix", id, await kl("[data-start]"));
+await p.fill("#abn-neu-anlass", "Bus Musterbau"); await w(500); await p.screenshot({ path: "/tmp/claude-0/s/419036702540/scratchpad/neu/apres-3.png" });
+console.log((await p.evaluate(() => document.querySelector('[data-anker="abn.neu"]').innerText)).replace(/\n+/g, " / ").slice(0, 900));
+const v = s.schreiben.length; console.log("starten", await kl('[data-geste="abn-neu-starten"]')); await w(3000);
+console.log("écrit", s.schreiben.slice(v).map((x) => x.pfad).join(" ")); console.log((await p.evaluate(() => document.querySelector(".abn-rahmen").innerText)).replace(/\n+/g, " / ").slice(0, 1100));
+await p.screenshot({ path: "/tmp/claude-0/s/419036702540/scratchpad/neu/apres-4.png" });
+await kl('[data-geste="abn-zurueck"]'); console.log("liste", (await p.evaluate(() => document.querySelector(".abn-rahmen").innerText)).replace(/\n+/g, " / ").slice(0, 400));
+await kl('[data-ansicht="mehr"]'); await w(4000); console.log("vorschläge", (await p.evaluate(() => document.querySelector(".abn-rahmen").innerText)).match(/.{0,60}(Läuft gerade|Abläufe \d|Kein Ablauf|Laufende Abläufe).{0,80}/gs));
+await kl('[data-ansicht="neu"]'); await kl('[data-geste="abn-neu-eigen"]'); await w(2500); console.log("eigen", (await p.evaluate(() => document.querySelector(".abn-neu").innerText)).replace(/\n+/g, " / ").slice(0, 700));
