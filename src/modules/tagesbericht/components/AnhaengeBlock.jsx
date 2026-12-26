@@ -8,7 +8,7 @@
 //   · `nurLesen` vrai (Team › Lesen › Tag, la leitung) : la liste seule, avec « Öffnen » (URL signée courte).
 //  Le serveur juge tout (soi, leitung ; limites) ; ce composant ne fait que dire le refus avant l'envoi.
 // ============================================================
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { anhangRepository } from "../anhangRepository.js";
@@ -30,7 +30,7 @@ export default function AnhaengeBlock({ datum, profilId = null, nurLesen = false
   const lauf = useRef(0);
 
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^tagesbericht_anhaenge$/); useEffect(() => {
     let weg = false;
     setLaedt(true); setLesefehler(null);
     Promise.resolve(anhangRepository.lesen({ profil: nurLesen ? profilId : null, von: datum, bis: datum })).then((r) => {
@@ -40,7 +40,7 @@ export default function AnhaengeBlock({ datum, profilId = null, nurLesen = false
       setLaedt(false);
     });
     return () => { weg = true; };
-  }, [datum, profilId, nurLesen]);
+  }, [datum, profilId, nurLesen, tabRunde]);
 
   const laufSetzen = (key, patch) => { if (lebt.current) setLaeufe((alt) => alt.map((l) => (l.key === key ? { ...l, ...patch } : l))); };
   const offeneLaeufe = laeufe.filter((l) => !l.fehler).length;

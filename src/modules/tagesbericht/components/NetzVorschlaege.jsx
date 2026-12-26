@@ -12,7 +12,7 @@
 //  date (la plus ancienne d'abord) ; ouvert, chaque proposition s'y décide comme les autres. `jetzt` (ms) : l'horloge
 //  (bancs, prioritaire) ; sans lui, l'horloge VIVANTE (M9 : relue à chaque lecture + une minuterie au minuit de Berlin où une proposition vieillit). « seit » : jour de Berlin. `startAltOffen` (bancs) : déplié.
 // ============================================================
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { netzRepository as REPO, vorschlagText, annehmen, verwerfen, standText, NETZ_GELESEN_NICHT,
@@ -43,12 +43,12 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
   // M9 (02.12) netz-echt-anwenden : réel ET automatique (netz_echt_status) — seulement sous la clé ; AUS : aucun appel, le texte d'hier (hier : sans)
   const [echt, setEcht] = useState(() => (startEcht && startEcht.echt === true && startEcht.automatisch === true));
   const [alles, setAlles] = useState(() => !!(startEcht && startEcht.alles === true));   // M9 (02.12) netz-echt-alles : la décision « tous les Abläufe » en vigueur (netz_echt_status.alles) (hier : sans)
-  useEffect(() => {
+  const echtRunde = useTabellenRunde(/^netz_echt/); useEffect(() => {
     if (startEcht || !netzEchtAnzeigeAn() || !repo || typeof repo.echtStatus !== "function") return undefined;
     let lebt = true;
     Promise.resolve().then(() => repo.echtStatus()).then((r) => { if (lebt) { setEcht(!istFehler(r) && !!r && r.echt === true && r.automatisch === true); setAlles(!istFehler(r) && !!r && r.alles === true); } }).catch(() => {});
     return () => { lebt = false; };
-  }, [repo, startEcht]);
+  }, [repo, startEcht, echtRunde]);
 
   const laden = useCallback(async () => {
     let r;
@@ -61,23 +61,23 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
     setListe(Array.isArray(r) ? r : []); setUhr(Date.now());   // une lecture relit l'horloge
     return true;
   }, [repo]);
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^tagesbericht_netz|^netz_motor_vorgaenge$/); useEffect(() => {
     if (Array.isArray(start)) return undefined;
     let lebt = true;
     Promise.resolve().then(() => (lebt ? laden() : null));
     return () => { lebt = false; };
-  }, [laden, start]);   const jetztWert = useNetzUhr(jetzt, liste, uhr, setUhr);   // l'horloge vivante (M9) : le hook en fin de fichier
+  }, [laden, start, tabRunde]);   const jetztWert = useNetzUhr(jetzt, liste, uhr, setUhr);   // l'horloge vivante (M9) : le hook en fin de fichier
   const standLaden = useCallback(async () => {
     if (!darfEntscheiden || !repo || typeof repo.stand !== "function") return;
     const r = await Promise.resolve().then(() => repo.stand()).catch(() => null);
     setStand(istFehler(r) ? null : standText(r));
   }, [darfEntscheiden, repo]);
-  useEffect(() => {
+  const standRunde = useTabellenRunde(/^netz_|^tagesbericht_netz/); useEffect(() => {
     if (startStand || !darfEntscheiden) return undefined;
     let lebt = true;
     Promise.resolve().then(() => (lebt ? standLaden() : null));
     return () => { lebt = false; };
-  }, [standLaden, startStand, darfEntscheiden]);
+  }, [standLaden, startStand, darfEntscheiden, standRunde]);
 
   // M9 (02.12) netz-cockpit-1202 r2 (B2, M3) : un geste à la fois — verrou synchrone (deux clics avant le rendu suivant) et
   // « läuft » levé seulement APRÈS les relectures : un second « Annehmen » pendant la relecture ne relance pas gesten.starten

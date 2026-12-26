@@ -25,7 +25,7 @@
 //  où la question part. La mémoire (historique, favoris) et l'accord de la
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
-import { gebrochen } from "../fest1225.js"; import { ganzerAmtSatz } from "../voll1224/auftragAmt1225.js";   // K7 25.12 : ein ganzer neuer Auftrag erbt nicht die Person von davor
+import { gebrochen } from "../fest1225.js"; import { zielWuenschen } from "../../../lib/navigation/zielWunsch1226.js"; import { ganzerAmtSatz } from "../voll1224/auftragAmt1225.js";   // K7 25.12 : ein ganzer neuer Auftrag erbt nicht die Person von davor
 import { nummerKlar } from "../voll1224/selbstKorrektur.js";   // Z1 26.12 : « Kombi 3, nee 4 » meint Kombi 4, vor allen Lesern
 import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { zieleStilEinsetzen } from "../../smart/zieleStil.js";   /* 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien) */ import { usePasstPlatzhalter } from "../../../lib/feldPassung.js"; import { useWissenQuellen } from "../wissen/useWissenQuellen.js"; import { wissenAn } from "../../../lib/assistent/wissen/vertrag.js";   // JOSAN VOLL (Z1, 13.12.2026)
 import { gelerntFragt, gelerntAntwort, GELERNT_WARTET } from "../../gedaechtnisEins1224/wily.js"; import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx"; import { useWilyLernt } from "../lernt1224/useWilyLernt.js"; import { lerntSatz, lerntFaden, trainierenAn } from "../lernt1224/speicher.js"; import LerntFrage from "../lernt1224/LerntFrage.jsx"; import Falsch from "../lernt1224/Falsch1225.jsx"; import { mitGesagt, schirmMerken, schirmHolen } from "../lernt1224/lernWorte1225.js";   // ZWILLING-SMART-4 24.12 : « Das habe ich gelernt » sous les réponses (clé zwilling:ein_gedaechtnis_1224)
@@ -276,13 +276,13 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
       {g.kopf && !g.bloecke.length && g.kopf.quelleText && f.art === "antwort" && !f.nachfrage ? (
         <p className="ja-quelle" data-anker="assistent.quelle">{tt("Quelle")}: {g.kopf.quelleText}</p>
       ) : null}
-      {g.bloecke.length ? <div className="ja-bloecke">{g.bloecke.map((b) => <Block key={b.id} b={b} onTun={(t) => (t.ziel ? typeof gehZu === "function" && gehZu(t.ziel) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }))} />)}</div> : null}
+      {g.bloecke.length ? <div className="ja-bloecke">{g.bloecke.map((b) => <Block key={b.id} b={b} onTun={(t) => (t.ziel ? typeof gehZu === "function" && gehZu(zielWuenschen(t.ziel)) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }))} />)}</div> : null}
       {f.herkunft ? (
         <div className="ja-quelle ja-woher" data-anker="assistent.woher">
           <Herkunft herkunft={f.herkunft} titel="Woher kommt diese Antwort?" />
           {f.herkunft.ansicht && typeof gehZu === "function" ? (
             <button type="button" className="ja-chip" data-anker="assistent.woher-quelle"
-              onClick={() => gehZu({ view: f.herkunft.ansicht })}>{tt("Zur Quelle")}</button>
+              onClick={() => gehZu(zielWuenschen(f.herkunft.ziel || { view: f.herkunft.ansicht }))}>{tt("Zur Quelle")}</button>
           ) : null}
         </div>
       ) : null}
@@ -816,7 +816,7 @@ export default function AssistentFrage({
     try {
       const r = await gesteAusfuehren(g, {
         akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
-        tueren, frage: frageSchluessel(eintrag.e), pannenUrteil,
+        tueren: tueren && typeof tueren.gehZu === "function" ? { ...tueren, gehZu: (z) => tueren.gehZu(zielWuenschen(z)) } : tueren, frage: frageSchluessel(eintrag.e), pannenUrteil,
       });
       setErgebnis(r);
     } finally { setLaeuft(false); }
@@ -831,7 +831,7 @@ export default function AssistentFrage({
     try {
       const r = await gesteAusfuehren(a && a.geste, {
         akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
-        tueren, frage: a && a.frage ? a.frage : null, pannenUrteil,
+        tueren: tueren && typeof tueren.gehZu === "function" ? { ...tueren, gehZu: (z) => tueren.gehZu(zielWuenschen(z)) } : tueren, frage: a && a.frage ? a.frage : null, pannenUrteil,
       });
       setErgebnis(r);
       const fin = auftragSetzen(sp, a.id,

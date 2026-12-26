@@ -14,7 +14,7 @@
 //  AUS → aucun appel, aucune carte, au bit près comme hier.
 //  Trois états : `undefined` = rien à montrer ; `null` = pas lu ; objet = lu.
 // ============================================================
-import { useEffect, useState } from "react";
+import { aufTabellen } from "../../data/tabellenRuf1226.js"; import { useEffect, useState } from "react";
 import { readFromKarte } from "../../data/backendFlag.js";
 
 export const RELAIS_SCHALTER = "smart.staffelstab_lage";
@@ -69,8 +69,8 @@ export function useRelaisLage({ laden = relaisLageLesen, karte = null } = {}) {
     Promise.resolve(lesen()).then((r) => { if (lebt) setStand(r && typeof r === "object" ? r : null); }, () => { if (lebt) setStand(null); });
     if (!josanRelaisAn() || typeof window === "undefined") return () => { lebt = false; };
     const neu = () => { if (document.visibilityState === "hidden") return; Promise.resolve(lesen()).then((r) => { if (lebt && r) setStand(r); }, () => {}); };   // une relecture tombée garde la dernière lecture
-    window.addEventListener(RELAIS_EREIGNIS, neu); document.addEventListener("visibilitychange", neu);
-    return () => { lebt = false; window.removeEventListener(RELAIS_EREIGNIS, neu); document.removeEventListener("visibilitychange", neu); };
+    window.addEventListener(RELAIS_EREIGNIS, neu); document.addEventListener("visibilitychange", neu); const abTab = aufTabellen(/^smart_relais$/, neu);   // 26.12 : la réponse d'une autre Abteilung, tout de suite (echtzeit:tabellen_1226)
+    return () => { lebt = false; abTab(); window.removeEventListener(RELAIS_EREIGNIS, neu); document.removeEventListener("visibilitychange", neu); };
   }, [zeigen, lesen]);
   return zeigen ? (stand === undefined ? null : stand) : undefined;
 }

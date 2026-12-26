@@ -9,7 +9,7 @@
 //  comprise) est un TEXTE ; aucun <a>, aucune vue ouverte depuis ici.
 //  Sans étape ouverte : rien n'est rendu (l'écran d'hier).
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { kontoAktuell } from "../../../lib/storage.js";
@@ -59,11 +59,11 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
   useEffect(() => { if (onGelesen) onGelesen(meineGelesen && !leseFehler ? schritte : null); }, [onGelesen, meineGelesen, leseFehler, schritte]);   /* A2 23.12 : la tête dit les mêmes étapes, sans deuxième lecture */ const heuteP = profilAn ? heute : null;   // PROFIL lot 1 : clé AUS → aucune dépendance de plus (le rechargement d'hier)
   const holen = useCallback(() => gesten.meine(profilAn ? { kontoId: ich.kontoId, rollen: rollenVon(ich), heute: heuteP } : { kontoId: ich.kontoId }), [gesten, ich, profilAn, heuteP]);   // PROFIL lot 1 (hier : { kontoId } seul)
   const uebernehmen = useCallback((r) => { setLeseFehler(!r || (r.fehler !== undefined && !Array.isArray(r.schritte))); setMeineGelesen(!!r && Array.isArray(r.schritte)); setSchritte(r && Array.isArray(r.schritte) ? r.schritte : []); if (profilAn) setImProfil(r && Array.isArray(r.imProfilErledigt) ? r.imProfilErledigt : []); }, [profilAn]);   // PROFIL lot 1 : useCallback (profilAn est constant : l'effet ne se rejoue pas)   // T11 : meineGelesen n'est lu que sous la clé AN (AUS : le rendu d'hier)
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^netz_motor_vorgaenge$|^netz_schritt_teile_erledigt$|^tagesbericht_ablaeufe$/); useEffect(() => {
     let lebt = true;
     Promise.resolve().then(holen).then((r) => { if (lebt) uebernehmen(r); }, () => { if (lebt) { setSchritte([]); setMeineGelesen(false); setLeseFehler(true); } });   // M3 audit-fix 08.12 (9) : une lecture tombée se dit
     return () => { lebt = false; };
-  }, [holen, uebernehmen]);
+  }, [holen, uebernehmen, tabRunde]);
   const laden = async () => { let r; try { r = await holen(); } catch { r = null; } uebernehmen(r); };   // M3 audit-fix 08.12 (9) : un rejet = « nicht gelesen », jamais une exception muette
   const erneut = async () => { setLaeuft(true); try { await laden(); } finally { setLaeuft(false); } };
 

@@ -1,6 +1,6 @@
 // ZWILLING-LOHN 1223 (Z4) — le mois de paie, lu une fois et gardé cinq minutes pour ce compte (en mémoire seulement : rien de la paie sur l'appareil).
 //  Relu dès qu'un magasin de la paie change, ici ou sur un autre appareil ; pendant ce temps le dernier état reste, avec son heure.
-import { useCallback, useEffect, useState } from "react";
+import { aufTabellen } from "../../../data/tabellenRuf1226.js"; import { useCallback, useEffect, useState } from "react";
 import { berlinTag } from "../../../lib/dates.js";
 import { aufSchreiben, kontoAktuell } from "../../../lib/storage.js";
 import { medizinAbonnieren } from "../../verwaltung/medizinUrteil.js";
@@ -26,6 +26,7 @@ function hoeren() {
   // la réponse du serveur sur les documents médicaux arrive après le jugement : qui était « nicht geprüft » se rejuge
   medizinAbonnieren(() => { const D = GEMERKT && GEMERKT.D; if (D && D.ungeprueft && D.ungeprueft.size) lohnGeaendert(); });
   const sp = typeof window === "undefined" ? null : window.storage; if (sp && typeof sp.subscribe === "function") sp.subscribe(lohnGeaendert);
+  aufTabellen(/^lohn_|^material_lohnabzuege$/, () => { lohnGeaendert(); });   // bezahlt, freigegeben, abgezogen : eigene Tabellen (echtzeit:tabellen_1226)
 }
 export const _lohnVergessen = () => { GEMERKT = null; LAEUFT = null; HOERER.clear(); };
 export async function lohnMonatLaden(profil) {
@@ -55,7 +56,7 @@ export function useLohnMonat(profil, { an, bereit, laden = lohnMonatLaden } = {}
     if (!an || !bereit) return undefined;
     let t = null;
     if (!nochFrisch(GEMERKT, profil)) t = setTimeout(neu, 0);
-    const auf = () => { clearTimeout(t); t = setTimeout(neu, 1500); };   // plusieurs écritures de suite : une seule lecture
+    const auf = () => { clearTimeout(t); t = setTimeout(neu, 400); };   // plusieurs écritures de suite : une seule lecture
     HOERER.add(auf);
     return () => { clearTimeout(t); HOERER.delete(auf); };
   }, [an, bereit, profil, neu]);

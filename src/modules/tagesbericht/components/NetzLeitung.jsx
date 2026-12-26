@@ -9,7 +9,7 @@
 //   · personnes : « ich » ou un rôle ; aucun uuid (jetons du serveur, masqués à l'affichage).
 //  Textes en allemand ; aucun lien ; aucune liste native ; classes du module. Bancs : `start` (réponse), `startOffen`.
 // ============================================================
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { leitungRepository as LREPO } from "../netzVorschlaege.js";
@@ -47,7 +47,7 @@ export default function NetzLeitung({ modelle = [], funktionen = [], repo = LREP
     let lebt = true;
     Promise.resolve().then(() => (lebt ? laden() : null));
     return () => { lebt = false; };
-  }, [offen, antwort, start, laden]);
+  }, [offen, antwort, start, laden]); useTabellenRuf(/^netz_|^tagesbericht_netz/, laden, offen && antwort !== null);
 
   /** UNE décision, UN geste : le clic de la Leitung, rien d'autre. */
   const entscheiden = async (ref, wahl) => {

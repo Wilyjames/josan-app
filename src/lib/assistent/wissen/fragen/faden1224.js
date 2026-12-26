@@ -161,6 +161,7 @@ export function folgeLesen(roh, G, o = {}) {
 
   // « und wer fehlt? » : un nouveau sujet au même endroit, le même jour. « Wer fehlt morgen bei Nord? » : une question entière, rien n'est repris.
   const da = DORT.exec(n), dort = da && !ort && /baustelle/iu.test(da[0]) ? null : da; if (!FRAGT.test(n) || !(mitUnd || korrektur || dort || FUERWORT.test(n))) return null;
+  if (!dort && !mitUnd && !korrektur && /^(?:wer|welche\p{L}*)\s.*\s(?:obwohl|weil|wenn|dass|ob|bevor|nachdem)\s+(?:er|sie)(?!\p{L})/iu.test(n)) return null;   // A1 26.12 : « wer ist nicht gekommen, obwohl er im Plan stand » : « er » ist der Gefragte, nicht die Person von eben
   let s = n, neu = false; const eine = wer || (L(G.personen).length === 1 ? G.personen[0] : null);
   if (dort) { s = txt(s.replace(DORT, " ")); neu = true; }
   if (!c.person && !c.offen && FUERWORT.test(s) && !VIELE.test(s)) {
