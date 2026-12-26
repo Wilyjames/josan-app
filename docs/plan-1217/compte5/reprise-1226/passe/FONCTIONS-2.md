@@ -242,3 +242,6 @@ Contrôle du 69 réuni (c5e6bd7248b), part 2/3 : 56 fichiers, 2 707 verts, 0 rou
 
 **À savoir** : la deuxième écoute a été mesurée avec un modèle local plus simple que le vrai serveur ; le nombre de phrases vides y sera différent. À revoir au TEST après la pose.
 **Reste** : régler sur les vraies phrases du Chef ; `nova-3` un jour où le TEST a des demandes libres.
+
+### 19 bis. Correction : vrai serveur du TEST, 20 sons
+Le gain « 32 → 15 vides, 77 → 89 » vient du modèle local et **n'est pas confirmé** au vrai serveur : 9 des 12 sons « vides » y rendent un texte dès la première écoute, 1 reste vide, 2 en 504. La deuxième écoute a servi une fois, sans résultat. 8 claires : 7 justes, 1 en 504. `wily-hoeren` « 2026-12-26.2 » n'est donc pas à poser en production sans nouvelle mesure (ancienne contre nouvelle, autre heure). Données : `echt-v2.json`, `echt-v2b.json`.
