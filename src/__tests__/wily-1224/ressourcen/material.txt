@@ -397,7 +397,7 @@ rükgabe linus buchen
 Das Material von Linus ist wieder im Lager
 Buch die Warnleuchten von Linus wieder ins Lager
 Hol die Warnleuchten von Linus zurück
-@Schaden oder Verlust|Wo ist das passiert
+@Schaden oder Verlust|Verlust buchen|Wo ist das passiert
 Trag 1 Rottenwarngerät von Arvid Brachfeld als defekt ein
 Bei Arvid ist ein Rottenwarngerät kaputt
 Das Rottenwarngerät von Arvid ist defekt

@@ -32,7 +32,7 @@ async function anlegenLesen(o) {
   for (const [k, w] of [["von", "Beginn"], ["bis", "Ende"]]) if (f[k]) { const tag = tagLesen(datumZahlen(f[k]), o.jetzt); if (!tag) return { halt: `${w}: Dieser Tag ist nicht lesbar oder schon vorbei. ${bsp}`, zeilen }; felder.zeitraum = { ...(felder.zeitraum || {}), [k]: tag }; zeilen.push([w, anzeigeTag(tag)]); }
   { const zu = kundeSperreText(sdVon(o.welt), felder.kunde); if (zu) return { halt: zu, zeilen }; }   // S2 25.12 : der Kunde ist für neue Aufträge gesperrt
   const da = gibtEs(projekte, felder); if (da) return { halt: da.archiviert ? "Dieses Projekt gibt es schon, es liegt im Archiv." : "Dieses Projekt gibt es schon.", zeilen: kopfZeilen(da) };
-  return { zeilen, offen: ["Am Wochenplan ändert sich nichts. Budget und Soll trägst du im Projekt ein.", ...(schalterAn(NUR_MIT_NACHTRAG) && !darf(["nachtrag"], o.kontext) ? ["Zurücknehmen kann das nur, wer auch Nachträge bearbeiten darf."] : [])],
+  return { zeilen, offen: [`Am Wochenplan ändert sich nichts. ${felder.budget ? "Die Soll-Stunden" : "Budget und Soll"} trägst du im Projekt ein.`, ...(schalterAn(NUR_MIT_NACHTRAG) && !darf(["nachtrag"], o.kontext) ? ["Zurücknehmen kann das nur, wer auch Nachträge bearbeiten darf."] : [])],
     schritt: { porte: AKTE_TUER.ANLEGEN, args: { felder, profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: "Das Projekt anlegen" } };
 }
 /** Le même numéro, ou le même nom chez le même Kunde : c'est lui. */
@@ -108,11 +108,13 @@ export function akteTueren() {
   return {
     [AKTE_TUER.ANLEGEN]: async ({ felder, von: wer } = {}) => {
       const r = await repo(); const da = gibtEs((await r.liste()) || [], felder); if (da) return nein("schon_da", "Dieses Projekt hat inzwischen jemand angelegt. Es wird kein zweites angelegt.");
-      let p; try { p = await r.anlegen(felder, wer); } catch (e) { if (/für neue Aufträge gesperrt/u.test(txt(e && e.message))) return nein("kunde_gesperrt", txt(e.message)); throw e; } if (felder.zeitraum && !p.schonVorhanden) await r.aendern(p.id, { zeitraum: felder.zeitraum }, wer); return { ok: true, id: p.id, neu: !p.schonVorhanden };
+      let p; try { p = await r.anlegen(felder, wer); } catch (e) { if (/für neue Aufträge gesperrt/u.test(txt(e && e.message))) return nein("kunde_gesperrt", txt(e.message)); throw e; } if (felder.zeitraum && !p.schonVorhanden) await r.aendern(p.id, { zeitraum: felder.zeitraum }, wer);
+      // A4 25.12 : Beginn und Ende kommen in einem zweiten Schritt dazu. Dieser Stand ist unser eigener, « Rückgängig » hält ihn nicht für fremde Arbeit.
+      const stand = felder.zeitraum && !p.schonVorhanden ? (projektBesitz(await r.liste(), p.id) || {}).geaendert || null : null; return { ok: true, id: p.id, neu: !p.schonVorhanden, stand };
     },
     projektAnlegenWeg: async ({ ergebnis, profil, schreibRechte, von: wer } = {}) => {
       const id = (ergebnis || {}).id; if (!id || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: das Projekt gab es schon vorher."); if (schalterAn(NUR_MIT_NACHTRAG) && !darf(["nachtrag"], { drole: profil, schreibRechte })) return nein("keine_berechtigung", "Löschen darf hier nur, wer auch Nachträge bearbeiten darf.");
-      const r = await repo(); const p = projektBesitz(await r.liste(), id); if (!p) return nein("weg", "Dieses Projekt gibt es nicht mehr."); if (p.geaendert || p.archiviert || (p.varianten || []).length || ((await r.nachtraege()) || []).some((n) => n && n.projektId === id)) return nein("geaendert", "An diesem Projekt wurde inzwischen gearbeitet. Es wird nichts gelöscht.");
+      const r = await repo(); const p = projektBesitz(await r.liste(), id); if (!p) return nein("weg", "Dieses Projekt gibt es nicht mehr."); if ((p.geaendert || null) !== (ergebnis.stand || null) || p.archiviert || (p.varianten || []).length || ((await r.nachtraege()) || []).some((n) => n && n.projektId === id)) return nein("geaendert", "An diesem Projekt wurde inzwischen gearbeitet. Es wird nichts gelöscht.");
       await r.loeschen(id, wer, RUECKNAHME); return { ok: true };
     },
     [AKTE_TUER.ABSCHLIESSEN]: async ({ id, stand, von: wer } = {}) => mitHalt(async () => {

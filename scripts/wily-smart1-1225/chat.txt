@@ -1,0 +1,181 @@
+# ZWILLING-SMART-1, 25.12.2026 : zwanzig Arten je Auftrag, Bereich Chat und Nachrichten. Alle Namen erfunden.
+## team|nachricht:team einsatzleiter
+Sag allen in Musterstadt Bescheid: Treffpunkt ist Tor 3
+Sag den Leuten in Musterstadt Bescheid: Treffpunkt ist Tor 3
+Sag allen in Musterstadt, dass der Treffpunkt Tor 3 ist
+Schreib dem Team in Musterstadt: Treffpunkt ist Tor 3
+Schick dem Team in Musterstadt eine Nachricht: Treffpunkt ist Tor 3
+Schreib allen in Musterstadt: Treffpunkt ist Tor 3
+Informier das Team in Musterstadt: Treffpunkt ist Tor 3
+Gib dem Team in Musterstadt Bescheid: Treffpunkt ist Tor 3
+Nachricht an das Team in Musterstadt: Treffpunkt ist Tor 3
+nachricht team musterstadt: treffpunkt tor 3
+an alle in Musterstadt: Treffpunkt ist Tor 3
+Die Leute in Musterstadt sollen wissen: Treffpunkt ist Tor 3
+Das Team in Musterstadt soll zum Tor 3 kommen, sag Bescheid
+Schreib der Kolonne in Musterstadt: Treffpunkt ist Tor 3
+Schreib der Mannschaft in Musterstadt: Treffpunkt ist Tor 3
+Kannst du dem Team in Musterstadt schreiben: Treffpunkt ist Tor 3?
+sag alle in Musterstadt Bscheid: Treffpunkt isch Tor 3
+sag all denne in Musterstadt Bescheid: Treffpunkt is Tor 3
+schrieb dem Team in Musterstadt: Treffpunkt ist Tor 3
+Benachrichtige das Team in Musterstadt: Treffpunkt ist Tor 3
+? Sag allen in Musterstadt Bescheid
+? Schreib dem Team
+## gruppe_schreiben verwaltung
+Schreib allen draußen: Morgen bitte Winterkleidung mitbringen
+Schick allen draußen eine Nachricht: Morgen bitte Winterkleidung mitbringen
+Sag allen draußen: Morgen bitte Winterkleidung mitbringen
+Sag allen draußen Bescheid: Morgen bitte Winterkleidung mitbringen
+Schreib den Leuten draußen: Morgen bitte Winterkleidung mitbringen
+Schreib allen auf den Baustellen: Morgen bitte Winterkleidung mitbringen
+Schreib allen auf Baustellen: Morgen bitte Winterkleidung mitbringen
+Schreib allen im Einsatz: Morgen bitte Winterkleidung mitbringen
+Schick allen im Einsatz: Morgen bitte Winterkleidung mitbringen
+Nachricht an alle draußen: Morgen bitte Winterkleidung mitbringen
+nachricht an alle auf den baustellen: morgen winterkleidung mitbringen
+An alle draußen: Morgen bitte Winterkleidung mitbringen
+An alle im Einsatz: Morgen bitte Winterkleidung mitbringen
+Alle draußen sollen morgen Winterkleidung mitbringen, sag Bescheid
+Informier alle auf den Baustellen: Morgen bitte Winterkleidung mitbringen
+Gib allen draußen Bescheid: Morgen bitte Winterkleidung mitbringen
+Kannst du allen draußen schreiben: Morgen bitte Winterkleidung mitbringen?
+schreib alle draußa: Morga bitte Winterkleidung mitbringa
+schreib alle drauße: Morje bitte Winterkleidung mitbringe
+schreib allen draussen: Morgen bitte Winterkleidung mitbringen
+Benachrichtige alle draußen: Morgen bitte Winterkleidung mitbringen
+? Schreib allen draußen
+## gr_fahrer fahrgemeinschaft
+Schreib allen Fahrern: Morgen bitte Eis kratzen
+Schick allen Fahrern: Morgen bitte Eis kratzen
+Schick allen Fahrern eine Nachricht: Morgen bitte Eis kratzen
+Schreib an alle Fahrer: Morgen bitte Eis kratzen
+Schreib den Fahrern: Morgen bitte Eis kratzen
+Sag allen Fahrern: Morgen bitte Eis kratzen
+Sag allen Fahrern Bescheid: Morgen bitte Eis kratzen
+Sag den Fahrern, sie sollen morgen Eis kratzen
+Nachricht an alle Fahrer: Morgen bitte Eis kratzen
+nachricht fahrer: morgen eis kratzen
+an alle fahrer: morgen eis kratzen
+Alle Fahrer sollen morgen Eis kratzen, sag Bescheid
+Informier alle Fahrer: Morgen bitte Eis kratzen
+Benachrichtige alle Fahrer: Morgen bitte Eis kratzen
+Gib allen Fahrern Bescheid: Morgen bitte Eis kratzen
+Erinnere alle Fahrer: Morgen bitte Eis kratzen
+Kannst du allen Fahrern schreiben: Morgen bitte Eis kratzen?
+schreib alle Fahrer: Morga bitte Eis kratza
+schreib all de Fahrer: Morje bitte Eis kratze
+schreib allen Fahrren: Morgen bitte Eis kratzen
+Schreib jedem Fahrer: Morgen bitte Eis kratzen
+? Schreib allen Fahrern
+## gr_nachweis verwaltung
+Erinnere alle, deren SiPo-Schein in den nächsten 365 Tagen abläuft
+Erinner alle, deren SiPo-Schein bald abläuft
+Erinnere alle, bei denen der SiPo-Schein abläuft
+Schreib allen, deren SiPo-Schein in 60 Tagen abläuft
+Schick allen eine Erinnerung, deren SiPo-Schein abläuft
+Sag allen Bescheid, deren SiPo-Schein bald abläuft
+Erinnere alle mit ablaufendem SiPo-Schein
+Erinnere alle mit abgelaufenem SiPo-Schein
+Erinnere alle, deren Führerschein in den nächsten 90 Tagen abläuft
+Erinnere alle, deren Erste-Hilfe-Schein abläuft
+Erinnere alle, deren G25 in den nächsten 60 Tagen abläuft
+Alle erinnern, deren SiPo-Schein abläuft
+alle erinnern deren sipo schein in 90 tagen abläuft
+Wessen SiPo-Schein läuft bald ab? Erinnere sie
+Mahn alle an, deren SiPo-Schein abgelaufen ist
+Kannst du alle erinnern, deren SiPo-Schein in 60 Tagen abläuft?
+Schreib den Leuten, deren SiPo-Schein bald ausläuft
+erinner älle, wo dr SiPo-Schein abläuft
+erinner all die, wo de SiPo-Schein ablaaft
+erriner alle, deren SiPo-Schein in 60 Tagen abläuft
+## gr_massnahme qm
+Erinnere alle mit überfälligen Maßnahmen
+Erinner alle mit überfälligen Maßnahmen
+Erinnere alle, die überfällige Maßnahmen haben
+Erinnere alle, deren Maßnahme überfällig ist
+Schreib allen mit überfälligen Maßnahmen
+Schick allen mit überfälligen Maßnahmen eine Erinnerung
+Mahn alle mit überfälligen Maßnahmen
+Mahn die überfälligen Maßnahmen an
+Mahne überfällige Maßnahmen an
+Erinnere an die überfälligen Maßnahmen
+Überfällige Maßnahmen anmahnen
+überfällige maßnahmen erinnern
+Überfällige Maßnahmen: alle erinnern
+Sag allen mit überfälligen Maßnahmen Bescheid
+Fass bei den überfälligen Maßnahmen nach
+Hak bei allen überfälligen Maßnahmen nach
+Kannst du alle mit überfälligen Maßnahmen erinnern?
+erinner älle mit überfällige Maßnahma
+erinner all mit iwwerfällige Maßnahme
+Erinnere alle mit überfälligen Massnahmen
+Erinnere alle, die mit ihrer Maßnahme zu spät sind
+## chat_aufgabe einsatzleiter
+Hak die Aufgabe aus den Nachrichten ab
+Hake die Aufgabe aus den Nachrichten ab
+Hak die Aufgabe im Chat ab
+Die Aufgabe aus den Nachrichten ist erledigt
+Die Aufgabe aus dem Chat ist erledigt
+Die Aufgabe im Chat ist fertig
+Die Aufgabe aus dem Chat habe ich gemacht
+Ich habe die Aufgabe aus den Nachrichten erledigt
+Ich bin mit der Aufgabe aus dem Chat fertig
+Setz die Aufgabe aus dem Chat auf erledigt
+Markier die Aufgabe aus dem Chat als erledigt
+Aufgabe aus dem Chat abhaken
+Aufgabe aus dem Chat erledigt
+aufgabe chat erledigt
+aufgabe nachrichten fertig
+Mach einen Haken an die Aufgabe im Chat
+Kannst du die Aufgabe aus dem Chat abhaken?
+hak d Aufgab aus em Chat ab
+die Aufgab ausm Chat is fertig
+hak die Aufgbe aus den Nachrichten ab
+Schließ die Aufgabe aus dem Chat ab
+## uebersetzen einsatzleiter
+Übersetze für Enno Sandmark ins Polnische: Treffpunkt ist Tor 3
+Übersetz für Enno Sandmark ins Polnische: Treffpunkt ist Tor 3
+Übersetze ins Polnische für Enno Sandmark: Treffpunkt ist Tor 3
+Übersetz das für Enno Sandmark ins Polnische: Treffpunkt ist Tor 3
+Schreib Enno Sandmark auf Polnisch: Treffpunkt ist Tor 3
+Schick Enno Sandmark auf Polnisch: Treffpunkt ist Tor 3
+Sag Enno Sandmark auf Polnisch: Treffpunkt ist Tor 3
+Schreib Enno Sandmark in Polnisch: Treffpunkt ist Tor 3
+Schick Enno Sandmark eine Nachricht auf Polnisch: Treffpunkt ist Tor 3
+Nachricht auf Polnisch an Enno Sandmark: Treffpunkt ist Tor 3
+Für Enno Sandmark ins Polnische übersetzen: Treffpunkt ist Tor 3
+übersetzen für enno sandmark polnisch: treffpunkt ist tor 3
+Schreib Enno Sandmark auf Türkisch: Treffpunkt ist Tor 3
+Übersetze für Enno Sandmark ins Rumänische: Treffpunkt ist Tor 3
+Übersetz für Enno Sandmark auf Englisch: Treffpunkt ist Tor 3
+Enno Sandmark spricht Polnisch, schreib ihm: Treffpunkt ist Tor 3
+Kannst du für Enno Sandmark ins Polnische übersetzen: Treffpunkt ist Tor 3?
+übersetz em Enno Sandmark ins Polnische: Treffpunkt isch Tor 3
+iwwersetz fer de Enno Sandmark ins Polnische: Treffpunkt is Tor 3
+übersetz fuer Enno Sandmark ins polnische: Treffpunkt ist Tor 3
+? Übersetze eine Nachricht ins Polnische
+? Übersetze für Enno Sandmark
+## erinnerung_absagen chefin
+Sag die geplante Erinnerung ab
+Sag die Erinnerung ab
+Sag meine Erinnerung ab
+Lösch die Erinnerung
+Lösche die geplante Erinnerung
+Lösch die Erinnerung Kran anrufen
+Sag die Erinnerung Kran anrufen ab
+Storniere die Erinnerung Kran anrufen
+Nimm die Erinnerung zurück
+Nimm die Erinnerung raus
+Die Erinnerung brauche ich nicht mehr
+Die Erinnerung Kran anrufen kann weg
+Erinner mich doch nicht an den Kran
+Du musst mich nicht mehr an den Kran erinnern
+Erinnerung absagen
+erinnerung löschen
+Erinnerung Kran anrufen löschen
+Kannst du die Erinnerung absagen?
+sag d Erinnerung ab
+sach die Erinnerung ab
+sag die Erinerung ab
+Mach die Erinnerung weg

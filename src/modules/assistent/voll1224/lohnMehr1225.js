@@ -98,7 +98,9 @@ export function eigeneStunden(roh, jetzt = new Date()) {
   return RUECKFRAGE("Deine eigenen Stunden kannst du nicht selbst genehmigen.", "Das macht das Büro. Es ist nichts geändert.", "Soll ich dem Büro schreiben?", [{ text: "Ja, dem Büro schreiben", frage: `Schreib dem Büro: Bitte meine Stunden${t ? ` vom ${anzeigeTag(t)}` : ""} prüfen und freigeben` }]);
 }
 /** Klingt nach zwei Bitten, ist aber eine : der Grund gehört zum Vorschuss, die Steuerklasse zur Abrechnung, « schreib denen » zur Frage davor. */
+/** « … kriegt keinen Vorschuss, lehn den ab », « … zu früh freigegeben, nimm die Freigabe zurück » : der zweite Teil sagt nur, was mit dem ersten geschehen soll. */
+const NACHSATZ = /(?:vorschuss[^,]*,\s*(?:also\s+|und\s+)?lehn\p{L}*\s+(?:den|ihn|das|es)\s+(?:bitte\s+|mal\s+)*ab|frei\s?gegeben,\s*(?:und\s+)?(?:nimm|hol|mach|zieh)\p{L}*\s+(?:die\s+freigabe|das|den|die|ihn|es)\s+(?:bitte\s+|mal\s+|wieder\s+)*(?:zurück|rückgängig|weg))(?!\p{L})/iu;
 export function eineBitte(roh, drole) {
-  const s = txt(roh); if (drole) return (/steuerklasse/iu.test(s) && /abrechnung/iu.test(s)) || (/^(?:und\s+)?(?:wer|bei\s+wem)\s.*(?:kein|koin|nicht|net|fehl).*(?:stund|stond|zeiten).*[?,.]\s*(?:und\s+)?(?:schreib|erinner|frag|sag)\p{L}*\s+(?:denen|dene|ihnen|allen|die)(?!\p{L})/iu.test(s));
+  const s = txt(roh); if (drole) return NACHSATZ.test(s) || (/steuerklasse/iu.test(s) && /abrechnung/iu.test(s)) || (/^(?:und\s+)?(?:wer|bei\s+wem)\s.*(?:kein|koin|nicht|net|fehl).*(?:stund|stond|zeiten).*[?,.]\s*(?:und\s+)?(?:schreib|erinner|frag|sag)\p{L}*\s+(?:denen|dene|ihnen|allen|die)(?!\p{L})/iu.test(s));
   const m = /^(.*vorschuss.*?)\s*,\s*([^,]+)$/iu.exec(s); return !!m && /\d|hundert|zig(?!\p{L})/iu.test(m[1]) && m[2].split(/\s+/u).length <= 5 && !hat(m[2], "schreib|sag|meld|melde|und|frag|schick|ich\\s+komme|wo|wann|wie|krank|urlaub|unfall|erinner|bin|firmenwagen|dienstwagen");
 }

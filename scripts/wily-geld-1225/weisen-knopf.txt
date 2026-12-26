@@ -126,3 +126,75 @@ der abgelehnte rechnungsvorschlag soll wieder her || -
 abgelehnten vorschlag der rechnung wieder holen || -
 lösch die ablehnung vom vorschlag für rechnung ue-1 || UE-1
 Bitte den abgelehnten Vorschlag für Rechnung UE-1 wieder als Vorschlag zeigen || UE-1
+== wirt_neu | chefin | Musterstadt Gbf;Fahrten bündeln
+Schlag für Musterstadt Gbf eine Maßnahme vor: Fahrten bündeln, verantwortlich Cleo Musterfeld, spart 300 Euro im Monat, bis 31.01.2027, weil Kosten zu hoch
+schlag ne maßnahme für musterstadt gbf vor: fahrten bündeln, verantwortlich cleo musterfeld, weil zu viele leerfahrten
+Neue Maßnahme für Musterstadt Gbf: Fahrten bündeln, verantwortlich Cleo Musterfeld
+Maßnahme Musterstadt Gbf: Fahrten bündeln
+neue massnahme musterstadt gbf: fahrten bündeln, spart 200 euro
+Ich möchte eine Maßnahme vorschlagen für Musterstadt Gbf: Fahrten bündeln
+Kannst du für Musterstadt Gbf eine Maßnahme vorschlagen: Fahrten bündeln?
+Sparvorschlag für Musterstadt Gbf: Fahrten bündeln, spart 300 Euro im Monat
+Spar-Idee Musterstadt Gbf: Fahrten bündeln, zuständig Dario Beispiel
+Vorschlag für die Rentabilität in Musterstadt Gbf: Fahrten bündeln
+Ähm, schlag mal eine neue Maßnahme vor für Musterstadt Gbf: Fahrten bündeln, verantwortlich ist Cleo Musterfeld
+Leg eine neue Maßnahme für Musterstadt Gbf an: Fahrten bündeln, wegen Kosten zu hoch
+schlag fia musterstadt gbf a maßnahme vor: fahrten bündeln || Musterstadt Gbf;Fahrten bündeln
+Bitte eine Maßnahme vorschlagen für Musterstadt Gbf: Fahrten bündeln, bringt 500 Euro mehr Erlös
+In Musterstadt Gbf Fahrten bündeln als Maßnahme vorschlagen
+Fahrten bündeln in Musterstadt Gbf als Maßnahme vorschlagen, verantwortlich Cleo Musterfeld
+Trag eine neue Wirtschaftsmaßnahme ein für Musterstadt Gbf: Fahrten bündeln
+schlag eine masnahme vor für musterstadt gbf: fahrten bündeln
+Schlag eine Maßnahme vor || -
+Ich will eine Sparmaßnahme vorschlagen für Musterstadt Gbf || Musterstadt Gbf
+Vorschlag für die Wirtschaftlichkeit, Musterstadt Gbf: Fahrten bündeln, verantwortlich Elif Übungsberg
+Schlag eine Maßnahme für Testdorf BÜ vor: Günstigere Unterkunft suchen, verantwortlich Dario Beispiel, weil Kosten zu hoch || Testdorf BÜ;Günstigere Unterkunft suchen;Dario Beispiel;Kosten zu hoch
+== wirt_stand | chefin | Fahrten bündeln
+Setz die Maßnahme „Fahrten bündeln“ auf In Prüfung || Fahrten bündeln;In Prüfung
+Die Maßnahme Fahrten bündeln ist in Prüfung || Fahrten bündeln;In Prüfung
+maßnahme fahrten bündeln prüfen || Fahrten bündeln;In Prüfung
+Die Maßnahme Fahrten bündeln ist entschieden || Fahrten bündeln;Entschieden
+Maßnahme Fahrten bündeln genehmigen || Fahrten bündeln;Entschieden
+die maßnahme fahrten bündeln haben wir beschlossen || Fahrten bündeln;Entschieden
+Die Maßnahme Fahrten bündeln wird jetzt umgesetzt, setz sie auf In Umsetzung || „Fahrten bündeln“ auf In Umsetzung
+Setz die Maßnahme Fahrten bündeln auf In Umsetzung || Fahrten bündeln;In Umsetzung
+starte die maßnahme fahrten bündeln || Fahrten bündeln;In Umsetzung
+Die Maßnahme Fahrten bündeln ist umgesetzt || Fahrten bündeln;Umgesetzt
+maßnahme fahrten bündeln is fertig || „Fahrten bündeln“;Umgesetzt
+Maßnahme Fahrten bündeln erledigt || Fahrten bündeln;Umgesetzt
+Setz die Maßnahme Fahrten bündeln einen Schritt weiter || Fahrten bündeln;weiter
+Bring die Maßnahme Fahrten bündeln weiter || „Fahrten bündeln“;weiter
+Lehn die Maßnahme Fahrten bündeln ab || Fahrten bündeln;Lehn
+Lehn die Maßnahme Fahrten bündeln ab, weil sie zu teuer ist || Fahrten bündeln;ab: Zu teuer
+die maßnahme fahrten bündeln machen wir nicht: zu teuer || Fahrten bündeln;Lehn;teuer
+Maßnahme Fahrten bündeln ablehnen || Fahrten bündeln;Lehn
+Heb die Ablehnung der Maßnahme Fahrten bündeln auf: neue Zahlen || Fahrten bündeln;Heb;neue Zahlen
+nimm die ablehnung von der maßnahme fahrten bündeln zurück || Fahrten bündeln;Heb
+Die abgelehnte Maßnahme Fahrten bündeln wieder aufnehmen || „Fahrten bündeln“;Heb
+Ähm, die Maßnahme Fahrten bündeln, die ist jetzt umgesetzt || Fahrten bündeln;Umgesetzt
+Den Sparvorschlag Fahrten bündeln ablehnen || Fahrten bündeln;Lehn
+Lehn die Maßnahme ab || Lehn
+Setz die Maßnahme auf entschieden || Entschieden
+== wirt_regel | chefin | grün ab 15 Prozent
+Setz die Regel der Wirtschaft: grün ab 15 Prozent
+Marge grün ab 15 Prozent
+Die Ampel der Rentabilität soll ab 15 Prozent grün sein
+ampel rentabilität grün ab 15
+Stell die Marge auf grün ab 15 % und orange ab 6 % || grün ab 15 Prozent;orange ab 6 Prozent
+Grün erst ab 15 Prozent Marge
+Ab 15 Prozent Marge ist grün
+Änder die Regel der Wirtschaftlichkeit: Grün ab fünfzehn Prozent
+mach die marge orange ab 6 prozent || orange ab 6 Prozent
+Marge Orange ab 4,5 Prozent || orange ab 4,5 Prozent
+Datenqualität mindestens 80 Prozent || Datenqualität 80 Prozent
+Setz die Datenqualität in der Rentabilität auf 80 Prozent || Datenqualität 80 Prozent
+die marge soll scho ab 15 prozent grün sei
+Kannst du die Marge auf grün ab 15 Prozent stellen?
+Setz die Regeln der Rentabilität auf Standard zurück || Standard
+Stell die Ampel der Rentabilität wieder auf Standard: war nur ein Versuch || Standard;War nur ein Versuch
+wirtschaftsregeln auf standard || Standard
+Marge-Grenzen wieder auf Standard, weil falsch eingestellt || Standard;Falsch eingestellt
+Änder die Schwellen der Rentabilität || Regel der Wirtschaft
+Stell die Ampel der Rentabilität ein || Regel der Wirtschaft
+Ähm, die Rentabilität, da soll grün erst bei 15 Prozent kommen
+Schwelle Marge gelb ab 6 Prozent || orange ab 6 Prozent
