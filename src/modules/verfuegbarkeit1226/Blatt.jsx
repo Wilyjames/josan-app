@@ -11,6 +11,7 @@ import "./blatt.css";
 const kurz = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
 const kuerzel = (name) => name.split(/[\s-]+/).filter(Boolean).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
 const tageText = (tage) => tage.map((t) => tt(DAYS_S[wochentag(t) - 1])).join(", ");
+const NUR_ANSEHEN = "Nur ansehen. Eintragen kann die Einsatzleitung.";
 
 /** Was unter dem Namen steht : der Grund für den Blick zuerst, sonst eine ruhige Zeile. */
 function Zeile2({ l, woche }) {
@@ -37,7 +38,7 @@ function Genauer({ l, woche, setzen }) {
   return (
     <div className="wid-mehr">
       <p className="wid-t">{tt("An diesen Tagen nicht da")}</p>
-      <div className="wid-tage">{alle.map((t, i) => <button key={t} type="button" data-fort={l.fort.includes(t) ? "" : undefined} disabled={l.fort.includes(t)} aria-pressed={aus.has(i + 1)} onClick={() => tag(i + 1)}><b>{tt(DAYS_S[i])}</b><span>{l.fort.includes(t) ? tt(l.art === "krank" ? "krank" : l.abwesend ? "weg" : "Urlaub") : t.slice(8, 10)}</span></button>)}</div>
+      <div className="wid-tage">{alle.map((t, i) => <button key={t} type="button" data-fort={l.fort.includes(t) ? "" : undefined} disabled={l.fort.includes(t)} title={l.fort.includes(t) ? tt(l.art === "krank" ? "An diesem Tag krank gemeldet." : l.abwesend ? "An diesem Tag abwesend." : "An diesem Tag im Urlaub.") : ""} aria-pressed={aus.has(i + 1)} onClick={() => tag(i + 1)}><b>{tt(DAYS_S[i])}</b><span>{l.fort.includes(t) ? tt(l.art === "krank" ? "krank" : l.abwesend ? "weg" : "Urlaub") : t.slice(8, 10)}</span></button>)}</div>
       <p className="wid-t">{tt("Warum? Freiwillig.")}</p>
       <div className="wid-worte">{GRUENDE.map((g) => { const an = !!(l.z && l.z.grund === g); return <button key={g} type="button" aria-pressed={an} onClick={() => setzen(l, { wort: an ? null : g })}>{tt(g)}</button>; })}</div>
       <Bis key={l.bis || ""} l={l} woche={woche} setzen={setzen} />
@@ -56,8 +57,8 @@ function Person({ l, woche, setzen, offen, umschalten, darf }) {
         ? darf && <button type="button" className="wid-zur" onClick={() => setzen(l, { stand: "da" })}>{tt("Doch noch hier")}</button>
         : <>
           <span className="wid-wahl" role="group" aria-label={l.name} data-vor={vor ? "" : undefined}>
-            <button type="button" className="ist-da" disabled={!darf} aria-pressed={!vor && da} data-an={da ? "" : undefined} onClick={() => setzen(l, { stand: "da" })}>{tt("Verfügbar")}</button>
-            <button type="button" className="ist-nicht" disabled={!darf} aria-pressed={!vor && nicht} data-an={nicht ? "" : undefined} onClick={() => setzen(l, { stand: "nicht" })}>{tt("Nicht verfügbar")}</button>
+            <button type="button" className="ist-da" disabled={!darf} title={!darf ? tt(NUR_ANSEHEN) : ""} aria-pressed={!vor && da} data-an={da ? "" : undefined} onClick={() => setzen(l, { stand: "da" })}>{tt("Verfügbar")}</button>
+            <button type="button" className="ist-nicht" disabled={!darf} title={!darf ? tt(NUR_ANSEHEN) : ""} aria-pressed={!vor && nicht} data-an={nicht ? "" : undefined} onClick={() => setzen(l, { stand: "nicht" })}>{tt("Nicht verfügbar")}</button>
           </span>
           {darf && <button type="button" className="wid-auf" aria-expanded={offen} aria-label={`${tt("Genauer")}: ${l.name}`} onClick={umschalten}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>}
         </>}
@@ -130,7 +131,7 @@ export default function Blatt({ woche, setWoche, heute, personen, zeilen, geprue
         </div>
         {leiste ? <div className="wid-u" role={leiste.schlecht ? "alert" : "status"} data-schlecht={leiste.schlecht ? "" : undefined}><span>{leiste.text}</span>{leiste.vorher ? <button type="button" onClick={zurueck}>{tt("Rückgängig")}</button> : null}</div> : null}
         {darf ? <footer className="wid-fu">{geprueft ? <span className="wid-gut">{tt("Woche geprüft")} · {geprueft.von_name} · {berlinDatum(geprueft.am)}</span> : <span>{vorlage.length ? `${vorlage.length} ${tt("wie letzte Woche")}` : n.offen ? `${n.offen} ${tt("noch nicht geprüft, laut Mitarbeiterliste gezählt")}` : personen.length ? tt("Alle haben eine Antwort.") : ""}</span>}
-          <button type="button" className="wid-ok" disabled={liest || !personen.length || (!!geprueft && !vorlage.length)} onClick={fertig}>{tt("Woche geprüft")}</button></footer> : <footer className="wid-fu"><span>{tt("Nur ansehen. Eintragen kann die Einsatzleitung.")}</span></footer>}
+          <button type="button" className="wid-ok" disabled={liest || !personen.length || (!!geprueft && !vorlage.length)} title={liest ? tt("Die Liste wird noch gelesen.") : !personen.length ? tt("Die Mitarbeiter sind noch nicht gelesen.") : geprueft && !vorlage.length ? tt("Diese Woche ist schon geprüft.") : ""} onClick={fertig}>{tt("Woche geprüft")}</button></footer> : <footer className="wid-fu"><span>{tt(NUR_ANSEHEN)}</span></footer>}
       </div>
     </div>);
   return imDokument && typeof document !== "undefined" ? createPortal(blatt, document.body) : blatt;

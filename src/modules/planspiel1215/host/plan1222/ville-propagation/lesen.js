@@ -8,6 +8,7 @@
 //     (concept §12.1 « Indisponibilité confirmée »), même quand un remplaçant existe : il faut encore le confirmer. Même id, même moteur.
 //  Le gros du calcul passe par laufImHintergrund (Worker, mémorisé). Pas de plan lu → null = « nicht gelesen ».
 // ============================================================
+import { standWirksam } from "../../../../../lib/verfuegbarkeit/wirksam1226.js";
 import { appTorTeil } from "../../../../v2/kern/appTor.js";
 import { appStand, appStandSelbst, appStandTeilMelden } from "../../../../v2/anschluss/appStand.js";
 import { v2Signale } from "../../../../v2/anschluss/signale.js";
@@ -50,10 +51,10 @@ export function standJetzt() {
   const s = appStand(), basis = s || appStandSelbst();
   if (FRISCH && FRISCH.basis !== (s ? s.weeks : null)) FRISCH = null;
   if (!FRISCH) return s && Array.isArray(s.weeks) ? s : null;
-  if (LETZT && LETZT.basis === basis && LETZT.p === FRISCH.p) return LETZT.wert;
+  if (LETZT && LETZT.basis === basis && LETZT.p === FRISCH.p) return standWirksam(LETZT.wert);
   const neu = Object.fromEntries(Object.entries(FRISCH.p).filter(([, v]) => v != null));
   LETZT = { basis, p: FRISCH.p, wert: Object.freeze({ ...(basis || {}), ...neu }) };
-  return LETZT.wert;
+  return standWirksam(LETZT.wert);   // « Wer ist da? » : die frische Karte ist roh, das Wort der Einsatzleitung kommt darüber
 }
 
 const im = (l, m) => (Array.isArray(l) ? l : []).some((s) => s && s.von <= m && m < s.bis);

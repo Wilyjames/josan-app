@@ -182,6 +182,7 @@ export const ECHTZEIT_KARTE = {
   "plan:material_veraltet": [["bestaetigung"],["einsatzsteuerung"],["kraftstoff"]],
   "plan:nicht_gesendet_plan_am": [["durchfuehrung"],["einsatzsteuerung"],["ketten"],["projekte"],["projektierung"]],
   "plan:schreiben_eine_lesung": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["einsatzsteuerung"],["ketten"],["kraftstoff"],["sonstige_antraege"]],
+  "plan:verfuegbarkeit_woche_1226": [["abschluss"],["admin-morgen"],["akten"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["datencenter"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["frisch"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["ln-abruf-dokumente"],["lohn"],["lohn-einstellungen"],["lohnkosten"],["material"],["n3"],["nachweis"],["nichtkonformitaeten"],["notation"],["notifications"],["planungsfaelle"],["postfach"],["projekte"],["smart"],["statistik"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "state:akten": [["akten"],["projekte"],["qm-freigaben"]],
   "state:anschlaege": [["alle-profil"],["anschlaege"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"]],
   "state:anschlag_lesungen": [["alle-profil"],["anschlaege"],["chat-unread"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"]],
