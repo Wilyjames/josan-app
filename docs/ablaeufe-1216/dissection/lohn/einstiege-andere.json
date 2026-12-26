@@ -667,7 +667,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": null,
-  "text": "ort=src/modules/statistik/components/StatistikBereich.jsx:371 | raison=lohnkostenAblegen (écriture paie à l'ouverture) non vue par le grep | lot=statistikA"
+  "text": "ort=src/modules/statistik/components/StatistikBereich.jsx:372 | raison=lohnkostenAblegen (écriture paie à l'ouverture) non vue par le grep | lot=statistikA"
  },
  {
   "quelle": "D4",
@@ -1142,7 +1142,7 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingRegler/q6/HebelRejeu.jsx:27 hebelRejeu kann offene Vorschuss-Anträge messen (nur GF/Lohnbüro, Grund nur_traeger)."
+  "text": "src/modules/zwillingRegler/q6/HebelRejeu.jsx:29 hebelRejeu kann offene Vorschuss-Anträge messen (nur GF/Lohnbüro, Grund nur_traeger)."
  },
  {
   "quelle": "D5bis",

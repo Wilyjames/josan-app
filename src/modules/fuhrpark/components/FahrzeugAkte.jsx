@@ -13,7 +13,7 @@
 //  Kraftstoff-Anfragen que « Fahrten je Fahrzeug » lit déjà.
 // ============================================================
 import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { fzI, fzS, fzSec } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js";
 import { berlinTag, heuteIso } from "../../../lib/dates.js";
 import { verlaufListe } from "../../../lib/verlauf.js"; import { VerlaufFrisch, dazu, istGefallen } from "../../verlauf/frisch.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
@@ -93,7 +93,7 @@ export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, 
       {journalDa && reiter === "journal" ? <AkteJournal f={f} maName={maName} /> : <>
 
       <h4 className="fz-akte-h">{tt("Fahrer im Verlauf")} ({halter.length})</h4>
-      {halter.length ? <div className="table-scroll tbl-karten"><table className="tbl fz-akte-tbl" data-anker="fp.akte-halter"><thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Von")}</th><th>{tt("Bis")}</th><th>{tt("Dauer")}</th><th className="r">km</th></tr></thead>
+      {halter.length ? <div className={"table-scroll" + karten(halter.length)}><table className="tbl fz-akte-tbl" data-anker="fp.akte-halter"><thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Von")}</th><th>{tt("Bis")}</th><th>{tt("Dauer")}</th><th className="r">km</th></tr></thead>
         <tbody>{halter.map((h) => <tr key={(h.vonId || "") + (h.bisId || "")}><td className="b" data-l={tt("Mitarbeiter")}>{h.maName || "—"}{h.hinweis === "ohne_uebernahme" && <span className="kf-chip orange"> {tt("ohne Übernahme")}</span>}</td>
           <td data-l={tt("Von")}>{h.von ? zeitText(h.von) : "—"}</td><td data-l={tt("Bis")}>{h.bis ? zeitText(h.bis) : <span className="kf-chip blau">{tt("hat das Fahrzeug")}</span>}</td>
           <td data-l={tt("Dauer")}>{dauerText(h.dauerMs)}</td><td className="r mono" data-l="km">{h.kmVon ?? "—"} → {h.kmBis ?? "…"}</td></tr>)}</tbody></table></div>
@@ -218,7 +218,7 @@ export function Fahrtenbuch({ fp, maName = (id) => id, onAkte, Eingabe }) {
           <label>{tt("Von")}<F className="inp" value={von} placeholder="TT.MM.JJJJ" onChange={(e) => setVon(e.target.value)} /></label>
           <label>{tt("Bis")}<F className="inp" value={bis} placeholder="TT.MM.JJJJ" onChange={(e) => setBis(e.target.value)} /></label>
         </div>
-        <div className="table-scroll tbl-karten"><table className="tbl fz-akte-tbl">
+        <div className={"table-scroll" + karten(zeilen.length)}><table className="tbl fz-akte-tbl">
           <thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Übernahme")}</th><th>{tt("Rückgabe")}</th><th>{tt("Dauer")}</th><th className="r">km</th></tr></thead>
           <tbody>{zeilen.slice(0, 300).map((h) => { const f = fzVon(h.fahrzeugId); return (
             <tr key={h.fahrzeugId + (h.vonId || "") + (h.bisId || "")} data-anker="fp.fahrtenbuch-zeile">

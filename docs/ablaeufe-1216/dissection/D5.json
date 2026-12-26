@@ -328,8 +328,8 @@
    "wo": [
     "src/modules/planspiel1215/gesten/selbst.js:56",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:51",
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:110",
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:119",
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:111",
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:120",
     "src/modules/zwillingRegler/selbst/selbst.js:83"
    ]
   },
@@ -5084,7 +5084,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Geschäftsführung (d.darf)",
-   "recht": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:100",
+   "recht": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:101",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5092,7 +5092,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:110"
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:111"
    ]
   },
   {
@@ -5187,7 +5187,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/ueberall.js:214"
+    "src/modules/zwillingRegler/ueberall.js:218"
    ]
   },
   {
@@ -9001,7 +9001,7 @@
    "ecran": "src/modules/zwillingRegler/q3/Mitgezogen.jsx:55",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
-   "recht": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+   "recht": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -21819,7 +21819,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Erfolgreiches „Plan an alle senden“ im Wochenplan (PlanSendenKnopf ruft sendungMelden und planGesendetMelden nach ok === true).",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153"
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154"
    },
    "erkennung": {
     "heute": "src/modules/zwillingRegler/q3/mitgezogenStand.js:19 (sendungMelden, nur Schalter zwilling:q3_konzept_1213)",
@@ -21843,7 +21843,7 @@
      "beleg": "src/modules/zwillingRegler/q3/nachziehen.js:23",
      "schreibt": "nur Query-Cache (invalidateQueries), keine Tabelle",
      "auch": [],
-     "rechtZeile": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+     "rechtZeile": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Stufe gelesen; die Invalidierung läuft immer (nur Schalter q3).",
       "2": "Regler ohne Wirkung: keine Stufe gelesen; die Invalidierung läuft immer (nur Schalter q3).",
@@ -24443,7 +24443,7 @@
    "ablauf": "D5.zwillingRegler.planGesendetNachziehen",
    "art": "app_eingabe",
    "text_de": "Erfolgreiches „Plan an alle senden“ im Wochenplan (PlanSendenKnopf ruft sendungMelden und planGesendetMelden nach ok === true).",
-   "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+   "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154",
    "erkennung": {
     "heute": "src/modules/zwillingRegler/q3/mitgezogenStand.js:19 (sendungMelden, nur Schalter zwilling:q3_konzept_1213)",
     "fehlt_de": null
@@ -25996,7 +25996,7 @@
    "id": "lohn_ereignis_start",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/leitstand/simulator.js:394",
+   "beleg": "src/modules/zwillingRegler/leitstand/simulator.js:396",
    "text_de": "Server meldet Ereignis-Ketten mit Lohn als 'nie automatisch'",
    "als_regler_de": "Regler 'Lohn-Ketten' Standard 1, Obergrenze serverseitig",
    "lot": 5
@@ -26239,7 +26239,7 @@
    "id": "S.selbst.lohnStufe1",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:138",
+   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:139",
    "text_de": "Selbstständigkeit: Lohn immer Stufe 1 (im Client nur als Text, kein Bereich lohn wählbar).",
    "als_regler_de": "Als gesperrte Zeile 'Lohn — Stufe 1' im Regler zeigen; Server muss erzwingen (hier nicht belegt).",
    "lot": 8
@@ -26922,7 +26922,7 @@
    "lot": 7
   },
   {
-   "beleg": "src/modules/zwillingRegler/q6/HebelRejeu.jsx:27",
+   "beleg": "src/modules/zwillingRegler/q6/HebelRejeu.jsx:29",
    "text_de": "hebelRejeu kann offene Vorschuss-Anträge messen (nur GF/Lohnbüro, Grund nur_traeger).",
    "marke": "Lohn — D-LOHN",
    "lot": 7

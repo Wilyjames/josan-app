@@ -437,8 +437,8 @@
     },
     {
      "ablauf": "material_ablauf_uebergabe_nachsorge",
-     "nr": 5,
-     "gesteId": "material.stornoAufheben",
+     "nr": 6,
+     "gesteId": "material.bewegungMengeKorrigieren",
      "profil": "material"
     }
    ]

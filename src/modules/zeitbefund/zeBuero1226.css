@@ -1,0 +1,38 @@
+/* 26.12.2026 · CSS-BUERO : Zeiterfassung im Büro (Lohn-Monat › Zeiterfassung). Der Kopf und die Filter stehen auf der Seite, ohne beige Bänder.
+   Eine Person ist eine Karte mit zwei geraden Reihen : die Zeiten in einer Linie, keine Treppe aus Strichen, die drei Knöpfe mit Luft. */
+@media screen and (min-width: 641px) {
+  .shell .content .ze:not(#_) > .ze-kopf, .shell .content .ze:not(#_) > .ze-filter { border: 1px solid var(--linie-weich); border-radius: .75rem; background: var(--flaeche); padding: .75rem 1rem; }
+  .shell .content .ze:not(#_) > .ze-kopf .ze-wo { margin: 0; padding: 0; border: 0; background: none; }
+  .shell .content .ze:not(#_) > .ze-ungesehen { border: 1px solid var(--linie-weich); border-radius: .75rem; background: var(--flaeche); }
+  .shell .content .ze:not(#_) .ze-tbl td.ze-mehr { gap: .5rem; }
+  .shell .content .ze:not(#_) .ze-kasten { border: 0; background: none; box-shadow: none; padding: 0; }
+}
+@container ze-tbl (max-width: 1279px) {
+  .shell .content .ze:not(#_):not(#_) .ze-tbl tr.ze-zeile { gap: .25rem 1.25rem; padding: .5rem 1rem .75rem; border: 1px solid var(--linie-weich); border-radius: .75rem; background: var(--flaeche); box-shadow: none; }
+  .shell .content .ze:not(#_):not(#_) .ze-tbl tr.ze-zeile > :is(td, th) { width: auto; border: 0; background: none; box-shadow: none; padding: .375rem 0; }
+  .shell .content .ze:not(#_):not(#_) .ze-tbl tr.ze-zeile > .ze-person { padding: .5rem 0; border-bottom: 1px solid var(--linie-weich); border-radius: 0; font-size: var(--fs-md); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tinte); }
+  .shell .content .ze:not(#_):not(#_) .ze-tbl tr.ze-zeile > td[data-label]::before { margin-bottom: .25rem; font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+}
+@container ze-tbl (min-width: 60rem) and (max-width: 1279px) {
+  .shell .content .ze:not(#_):not(#_) .ze-tbl tr.ze-zeile { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .shell .content .ze:not(#_):not(#_) .ze-tbl tr.ze-zeile > td { grid-column: span 3; }
+  .shell .content .ze:not(#_):not(#_) .ze-tbl tr.ze-zeile > td.ze-plan { grid-column: span 2; }
+  .shell .content .ze:not(#_):not(#_) .ze-tbl tr.ze-zeile > td:has(+ td.ze-abw) { grid-column: span 6; }
+  .shell .content .ze:not(#_):not(#_) .ze-tbl tr.ze-zeile > td.ze-abw { grid-column: span 2; }
+}
+@container ze-tbl (min-width: 40rem) and (max-width: 1279px) {
+  .shell .content .ze:not(#_):not(#_) .ze-tbl tr.ze-zeile > td.ze-mehr { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: .5rem; }
+  .shell .content .ze:not(#_):not(#_) .ze-tbl tr.ze-zeile > td.ze-mehr::before { flex: 1 0 100%; margin-bottom: 0; }
+  .shell .content .ze:not(#_):not(#_) .ze-tbl tr.ze-zeile > td.ze-mehr > * { margin: 0; }
+}
+/* die Marken in einer Reihe, darunter die drei Auswahlen nebeneinander ; « Uhrzeit wählen » steht ganz im Feld */
+@media screen and (min-width: 641px) {
+  .shell .content .ze:not(#_):not(#_) > .ze-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem .75rem; }
+  .shell .content .ze:not(#_):not(#_) > .ze-filter::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+  .shell .content .ze:not(#_):not(#_) > .ze-filter > .ze-f-feld { order: 2; flex: 0 1 14rem; }
+}
+.shell .content .ze:not(#_):not(#_) .ze-zeit > .zeit-feld.leer .zeit-anzeige { right: 2.25rem; font-size: var(--fs-sm); line-height: 1.15; white-space: normal; }
+@media screen and (max-width: 640px) {
+  .shell .content .ze:not(#_):not(#_) td.ze-ist > .ze-zeit { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .shell .content .ze:not(#_):not(#_) td.ze-ist > .ze-zeit > * { width: auto; min-width: 0; margin: 0; }
+}

@@ -1,0 +1,85 @@
+/* 26.12.2026 · CSS-BUERO : Runde durch den Lohn. Innere Kästen sind weiß wie die Seite, ohne Balken links ; Zahlen und Einheiten stehen zusammen. */
+.shell .content [class*="rf-lohn"]:not(#_) :is(.ln-panel, .uk-karte) { border: 1px solid var(--linie-weich); border-radius: .75rem; background: var(--flaeche); box-shadow: none; }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel { padding: .75rem 1rem 1rem; }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel .ln-panel-t { font-size: var(--fs-md); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tinte); }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel .tbl :is(td, th) { background-color: transparent; }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel .tbl thead th { background-color: var(--flaeche-tief); }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel .tbl :is(td, th):first-child { background-color: var(--flaeche); }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel .tbl thead th:first-child { background-color: var(--flaeche-tief); }
+/* zwanzig gleiche Knöpfe untereinander : ruhig, die Zeile sagt, worum es geht */
+.shell .content .klr-kandidaten:not(#_):not(#_) { gap: 0; }
+.shell .content .klr-kandidaten:not(#_):not(#_) > .klr-kandidat { margin: 0; padding: .375rem 0; border-top: 1px solid var(--linie-weich); align-items: center; }
+.shell .content .klr-kandidaten:not(#_):not(#_) > .klr-kandidat .fns { font-size: var(--fs-md); line-height: 1.25rem; color: var(--tx-body); white-space: normal; }
+.shell .content .klr-kandidaten:not(#_):not(#_) > .klr-kandidat .btn-mini { min-height: 2.25rem; padding: 0 .875rem; border: 1px solid var(--linie); border-radius: .5rem; background: var(--flaeche); color: var(--tinte); font-weight: 600; box-shadow: none; }
+.shell .content .klr-kandidaten:not(#_):not(#_) > .klr-kandidat .btn-mini:hover:not(:disabled) { background: var(--flaeche-tief); }
+.shell .content .klr-kandidaten:not(#_):not(#_) > .btn-ghost { align-self: flex-start; margin-top: .5rem; }
+/* mehrere Stände einer Zahl : je Stand ein Wort Abstand, nie aneinander */
+.shell .content .tbl td > .wchip + .wchip { margin-inline-start: .5rem; }
+/* ein Zustand bricht nicht mitten im Etikett */
+@media screen and (min-width: 641px) {
+  .shell .content [data-anker="lohn.buero-personal"] .tbl td:nth-child(8) { white-space: nowrap; }
+  .shell .content [class*="rf-lohn"] .tbl td:not(:first-child) > :is(.kf-chip, .wchip):only-child { white-space: nowrap; }
+  .shell .content .tbl.loehne :is(td, th):last-child { padding-inline-end: .75rem; }
+}
+/* Stunden, Datum und « Speichern » einer Person stehen in einer Zeile : die Liste ist halb so hoch */
+@media screen and (min-width: 1200px) {
+  .shell .content [data-testid="vws-zeile"] > .kf-lt-akt:not(#_):not(#_) { display: flex; flex-flow: row nowrap; justify-content: flex-start; align-items: center; gap: .75rem; }
+}
+/* « 8 € » und « 8 h » : die Einheit steht neben dem Feld, nicht darunter */
+.shell .content label:has(> [data-anker="lohn.vma.satz"], > [data-anker="lohn.vma.schwelle"]):not(#_) { display: block; }
+.shell .content label:not(#_) > :is(input, .inp)[data-anker^="lohn.vma.s"] { display: inline-block; width: calc(100% - 1.5rem); margin-inline-end: .25rem; }
+/* ein Datum und eine Auswahl stehen ganz da, ohne drei Punkte */
+@media screen and (min-width: 641px) {
+  .shell .content [class*="rf-lohn"] .tbl td > .datum-feld.inp:not(#_) { min-width: 9.25rem; }
+  .shell .content [class*="rf-lohn"] .uk-karte .fgrid:not(#_) { grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); }
+}
+/* der Pfeil am Ende einer Zeile ist lesbar */
+.shell .content .kf-item-z-klick > .kf-spring { color: var(--tx-muted); opacity: 1; }
+.shell .content [class*="rf-lohn"]:not(#_) .ln-panel + .table-scroll { margin-top: .75rem; }
+@media screen and (min-width: 641px) {
+  .shell .content label:not(#_) > :is(input, .inp)[data-anker^="lohn.vma.s"] { margin-top: .3125rem; }
+}
+/* „Aufstockung 8 h —“ bricht nicht mehr zwischen Zahl und Einheit : beide Zeilen gleich lang */
+.shell .content table.tbl:not(#_):not(#_) > tbody > .lm-row > td > .wchip, .shell .content table.tbl:not(#_):not(#_) > tfoot td > .wchip { text-wrap: balance; }
+/* AZK-Einstellungen : jede Gruppe ist ein Absatz ; ihr Titel klebt nicht am Feldnamen, die Felder sind breit genug für eine Zahl */
+.shell .content [data-testid="azk-einstellungen"]:not(#_) .sec-b .ln-panel-t { margin: 1.25rem 0 .5rem !important; padding-top: 1rem; border-top: 1px solid var(--linie-weich); font-size: var(--fs-md); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tinte); }
+.shell .content [data-testid="azk-einstellungen"]:not(#_) .sec-b .kf-lt-akt { gap: .75rem 1rem !important; }
+.shell .content [data-testid="azk-einstellungen"]:not(#_) .sec-b .kf-lt-akt > label { display: flex; flex-direction: column; gap: .25rem; margin: 0; }
+.shell .content [data-testid="azk-einstellungen"]:not(#_) .sec-b .kf-lt-akt > label > .inp.w-menge { width: 9rem; }
+.shell .content [data-testid="azk-einstellungen"]:not(#_) .sec-b .kf-lt-akt + .hint { margin-top: .5rem; }
+/* Lohn-Klärung : das Kästchen steht vor seinem Satz */
+.shell .content .klr-leiste:not(#_):not(#_) > label.chk { display: inline-flex; flex-direction: row; align-items: center; gap: .5rem; width: auto; text-align: start; }
+.shell .content .klr-leiste:not(#_):not(#_) > label.chk > input { flex: none; margin: 0; }
+/* ein Name bricht nicht in der Mitte, solange daneben Platz ist */
+@media screen and (min-width: 641px) {
+  .shell .content [data-testid="azk-entscheid-tabelle"]:not(#_) > tbody > tr > td:first-child { min-width: 9.5rem; white-space: nowrap; }
+  .shell .content [data-anker="lohn-konstat-monat"] + * { margin-top: .75rem; }
+}
+/* Zustände unter einem Monat stehen bündig */
+@media screen and (max-width: 640px) {
+  .shell .content [class*="rf-lohn"] .tbl.gleit-tbl:not(#_) > tbody > tr > td:first-child > .wchip { margin-inline-start: 0 !important; }
+  .shell .content .klr-kandidaten:not(#_):not(#_) > .klr-kandidat { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
+  .shell .content .klr-kandidaten:not(#_):not(#_) > .klr-kandidat > .grow { display: none; }
+  .shell .content .klr-kandidaten:not(#_):not(#_) > .klr-kandidat > .btn-mini { width: auto; min-height: 2.75rem; }
+  /* zwei Knöpfe im Kopf berühren sich nicht */
+  .shell .content [class*="rf-lohn"]:not(#_) .sec-h { row-gap: .5rem; }
+  /* die Einstellungen : der Satz bricht um, Wert und Knopf sind gleich daneben zu schieben */
+  .shell .content [data-anker="lohn.einstellungen"]:not(#_):not(#_) .table-scroll > .tbl > tbody > tr > td { white-space: normal; }
+  .shell .content [data-anker="lohn.einstellungen"]:not(#_):not(#_) .table-scroll > .tbl > tbody > tr > td:nth-child(2) { min-width: 15rem; max-width: 15rem; }
+  .shell .content [data-anker="lohn.einstellungen"]:not(#_):not(#_) .table-scroll > .tbl > tbody > tr > td:nth-child(3) { min-width: 9rem; }
+}
+/* « Zuständig: Lohnbuchhaltung » : ein Satz, eine Grundlinie */
+.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-wer { align-items: baseline; }
+.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-wer > .kf-chip { min-height: 0; margin: 0; padding-block: 0; line-height: 18px; vertical-align: baseline; }
+/* Felder einer Reihe sind gleich hoch ; im Dunkeln hat « Speichern » seine Form */
+.shell .content [class*="rf-lohn"] .uk-karte .fgrid:not(#_):not(#_) > label > .inp:not(textarea) { min-height: 2.75rem; }
+[data-theme="dark"] .shell .content [class*="rf-lohn"] .fakt:not(#_):not(#_) > .btn-mini:not(.red) { border: 1px solid var(--linie-stark, var(--linie)); background: var(--flaeche-tief); color: var(--tinte); }
+/* Lohn-Monat am Telefon : eine Zeile hat einen Grund ; der Name hat Platz für seine Marken und eine Linie zum Rest */
+@media screen and (max-width: 620px) {
+  .shell .content [data-anker="lohnmonat"]:not(#_):not(#_) .table-scroll > .tbl > :is(tbody, tfoot) > tr > td:not([colspan]) { background: var(--flaeche); }
+  .shell .content [data-anker="lohnmonat"]:not(#_):not(#_) .table-scroll > .tbl > :is(thead, tbody, tfoot) > tr > :first-child:not([colspan]) { min-width: 9.25rem; border-inline-end: 1px solid var(--linie-weich); }
+}
+/* Mitarbeiter-Verlauf am Rechner : das Fähnchen steht neben der Baustelle, nicht in einer eigenen Zeile */
+@media screen and (min-width: 1100px) {
+  .shell .content .tbl td > .linkbtn[data-anker="lohn-monat-sonderfall"]:not(#_):not(#_):not(#_) { min-width: 1.25rem; width: 1.25rem; min-height: 1.5rem; margin: 0 !important; padding: 0; }
+}

@@ -20,7 +20,7 @@
 //  Chaque geste laisse sa trace au Verlauf (serveur pour réglages et Freigaben ;
 //  client pour le Wochenkontingent, comme le 19.11). Rien n'écrit la paie.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useTabellenRunde } from "../../lib/useTabellenRunde.js";
 import { tt } from "../../i18n.js";
 import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 import GeduldigesFeld from "../../components/GeduldigesFeld.jsx";
@@ -126,7 +126,7 @@ function WochenKontingentFeld({ ma, darf, mutiere, toast }) {
 }
 
 function Woche({ sd, weeks, drole, mutiere, toast, vonName, freigabenLesen, heute, offenAnfang, wocheAnfang }) {
-  const [offen, setOffen] = useState(!!offenAnfang);
+  const [offen, setOffen] = useState(!!offenAnfang); const tabRunde = useTabellenRunde(/^vertrag_kontingent_freigaben$/);
   const [montag, setMontag] = useState(() => {
     const m = wocheAnfang && montagVonWeekTag(wocheAnfang);
     return m || montagVonDatum(heute ? new Date(heute) : new Date());
@@ -145,7 +145,7 @@ function Woche({ sd, weeks, drole, mutiere, toast, vonName, freigabenLesen, heut
       .catch((e) => { if (lebt) setGelesen({ tag, fehler: tt("Freigaben nicht gelesen") + ": " + fehlerKlartext(e) }); })
       .finally(() => { if (lebt) setStand((x) => x + 1); });
     return () => { lebt = false; };
-  }, [offen, tag, freigabenLesen]);
+  }, [offen, tag, freigabenLesen, tabRunde]);
   const laedt = offen && gelesen.tag !== tag;
   const fehler = gelesen.tag === tag ? gelesen.fehler : "";
   const sr = (sd && sd.schreibrechte) || null;

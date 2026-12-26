@@ -2,7 +2,7 @@
 //  DER TEAMLEITER AM GLEIS (MA-3, 25.12.2026). PUR : seine kurzen Sätze → der Satz, den Wily für dieses Profil schon als Karte kann. Gesendet wird erst nach dem « Ja ».
 //  Gemessen in der App : « ich bin krank » zeigte ihm die Liste der Kranken, « absperrung ist umgefallen » den Bestand im Lager, « funkgerät kaputt » eine Gegenfrage.
 // ============================================================
-import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { teamBau } from "./teamBau1225.js";
+import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { teamBau } from "./teamBau1225.js"; import { satzAus } from "./tlAlltag1225.js";
 const gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), kahl = (q) => String(q || "").trim().replace(/[\s.!]+$/u, "");
 const FRAGE = /\?\s*$|^(?:wer|wie|wo|wann|was|warum|welche\S*|ist|sind|hat|gibt)(?![\p{L}])/iu;
 /** Eine Aufgabe braucht einen Termin : was am Gleis los ist, gilt heute (wie beim Unfall) ; die Karte zeigt ihn vor dem « Ja ». */
@@ -50,7 +50,7 @@ export function teamleiterSatz(q, jetzt = new Date(), namen = [], ich = null) {
   if (wen && (m = /\b(?:krank|grank)\s*(?:ge|g)?(?:schrieben|schriem|meldet)?\s+(?:is(?:t)?\s+)?bis\s+(.{3,30})$/iu.exec(s))) return `${wen[1]} ist krank bis ${gross(m[1])}`;
   if (/^(?:wir|ich)\s+(?:brauchen?|benötigen?)\s+(?:\S+\s+){0,3}(?:handschuhe?|warnwesten?|helme?n?|sicherheitsschuhe|schutzbrillen?|gehörschutz|jacken?|hosen?|arbeitskleidung|psa)$/iu.test(s)) return AN("der Materialwirtschaft", s, jetzt);
   if ((m = /^ich\s+kann\s+(heute|morgen|übermorgen|am\s+\p{L}+tag|am\s+mittwoch)\s+nicht\s+(?:arbeiten|kommen)$/iu.exec(s))) return AN("der Einsatzleitung", `${s}, bitte Ersatz suchen`, jetzt);
-  if ((m = BRIEF.exec(s)) && m[2].trim().length > 3 && !/^(?:er|sie)\s+soll/iu.test(m[2])) return AN(STELLE.find(([re]) => re.test(m[1]))[1], m[2].trim(), jetzt);
+  if ((m = BRIEF.exec(s)) && m[2].trim().length > 3 && !/^(?:er|sie)\s+soll/iu.test(m[2])) return AN(STELLE.find(([re]) => re.test(m[1]))[1], /\bdass\s/iu.test(s) ? satzAus(m[2]) : m[2].trim(), jetzt);
   if (s.length > 200 || /:\s/u.test(s) || FRAGE.test(s)) return null;
   if (/\bfeierabend\b/iu.test(s) && /\b(?:team|wir|bin|sind|fertig|alle)\b/iu.test(s)) return { kopf: "Feierabend meldet jeder selbst in seiner App, auf der Seite „Heute“.", mehr: ["Wer es vergessen hat, trägt seine Zeit dort unter „Stunden“ nach."] };
   if ((m = GERAET.exec(s))) { const neu = `Das ${gross(m[1])} ist kaputt`.replace(/^Das (?=Warnlampe|Lampe|Handlampe|Batterie|Leiter|Bohrmaschine|Schleifmaschine)/u, "Die ").replace(/^Das (?=Akku)/u, "Der "); return neu.toLowerCase() === s.toLowerCase() ? null : neu; }

@@ -52,11 +52,15 @@ export function ohneKommentare(text) {
   return aus;
 }
 
+/** Une liste de NOMS fabriquée (les fonctions du serveur qui ne peuvent rien écrire) : elle nomme la lecture, elle ne la fait pas. Admise seulement si elle n'est que cela. */
+export const NAMENSLISTE = "src/modules/planspielFassung/direkt/arbeiter/leseRufe.gen.js";
+const nurNamen = (text) => /^\s*export const LESE_RUFE = Object\.freeze\(\[(?:"[a-z0-9_]+",?\s*)+\]\);?\s*$/.test(text);
+
 export function statusLesenVerstoesse(dateien) {
   const v = [];
   for (const [pfad, roh] of Object.entries(dateien)) {
     const text = ohneKommentare(roh);
-    if (text.includes("dispo_status_lesen") && pfad !== HUELLE) v.push(`${pfad} : dispo_status_lesen hors de l'enveloppe ${HUELLE}`);
+    if (text.includes("dispo_status_lesen") && pfad !== HUELLE && !(pfad === NAMENSLISTE && nurNamen(text))) v.push(`${pfad} : dispo_status_lesen hors de l'enveloppe ${HUELLE}`);
     if (!/kommServer\.statusLesen\s*\(/.test(text)) continue;
     if (pfad !== AUFRUFER) { v.push(`${pfad} : kommServer.statusLesen appelé hors de ProfilPanel`); continue; }
     const k = koerper(text, "ProfilPanel");

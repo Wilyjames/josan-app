@@ -9,7 +9,7 @@ import { schalterAn } from "../../data/backendFlag.js";
 import { queryClient } from "../../data/queryClient.js";
 import { kommWelt } from "../../lib/demo/kommWelt.js";
 import { DEMO } from "../../lib/storage.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis as logEreignisEcht } from "../../lib/verlauf.js";
 
 export const SAKRA_TUER_SCHALTER = "ln:sakra_schreibt_1226";
 export const NUR_MITLESEN = "Nur lesen · Schreiben ist hier für dieses Konto noch nicht möglich";
@@ -40,11 +40,13 @@ const rpc = async (name, args) => {
   return data || {};
 };
 
-export async function sakraSchreiben({ text, dateien = [], ruf = null }, { ruft = rpc, qk = null, journal = logEreignis } = {}) {
+export async function sakraSchreiben({ text, dateien = [], ruf = null }, { ruft = rpc, qk = null, journal: logEreignis = logEreignisEcht } = {}) {
   const r = await ruft("sakra_kanal_schreiben", { p_ruf: ruf || crypto.randomUUID(), p_text: String(text || "").trim(), p_dateien: (dateien || []).map((d) => ({ id: d.id })) });
   if (r.msg && qk) queryClient.setQueryData(qk, (s) => (s && (s.messages || []).some((m) => m && m.id === r.msg.id) ? s : { ...(s || {}), messages: [...((s && s.messages) || []), r.msg] }));
   // la même ligne au Verlauf que l'envoi du bureau ; le message est déjà parti, un journal muet ne le dit pas « échoué »
-  if (r.msg && !r.doppelt) await Promise.resolve(journal({ domaene: "ln", aktion: "sakra_nachricht", akteur: r.msg.vonName || null, rolle: "sakra", details: { an: "alle", dateien: (r.msg.dateien || []).length, baustelle: null } })).catch(() => {});
+  if (r.msg && !r.doppelt) await Promise.resolve(logEreignis({ domaene: "ln", aktion: "sakra_nachricht", akteur: r.msg.vonName || null, rolle: "sakra", details: { an: "alle", dateien: (r.msg.dateien || []).length, baustelle: null } })).catch(() => {});
   return r;
 }
+/** An wie viele geht eine Nachricht im Kanal, ohne mich (20261226010700) ? null : der Server sagt es (noch) nicht, dann steht keine Zahl da. */
+export async function sakraZahl({ ruft = rpc, demo = DEMO || !!kommWelt() } = {}) { if (demo) return null; try { const r = await ruft("sakra_kanal_zahl", {}), n = Number(r.sakras) + Number(r.buero); return Number.isInteger(n) ? n : null; } catch { return null; } }
 export const sakraGelesen = async ({ ruft = rpc } = {}) => Number((await ruft("sakra_kanal_gelesen", {})).gelesen) || 0;

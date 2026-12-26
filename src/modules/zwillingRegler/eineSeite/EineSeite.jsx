@@ -4,7 +4,7 @@
 //  Clé zwilling:regler_eine_seite_1213 éteinte : jamais monté. La Leitung règle (daten.darf_regeln) ; les autres lisent.
 //  Textes allemands, ni <select> ni date native, refus en allemand simple (refusText), jamais le message brut.
 // ============================================================
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { QUELLE } from "../traeger.js";
@@ -59,7 +59,7 @@ export default function EineSeite({ daten, P, melden = () => {}, neu = async () 
   const [soll, setSoll] = useState({});
   const [laeuft, setLaeuft] = useState(false);
   const [alleZiele, setAlleZiele] = useState(false);
-  const tHolen = useCallback(async () => { const r = await tLesen(); setTraeger(r); return r; }, [tLesen]);
+  const tHolen = useCallback(async () => { const r = await tLesen(); setTraeger(r); return r; }, [tLesen]); useTabellenRuf(/^zwilling_(profil_traeger|vertretung)$/, tHolen, !traegerStart);
   useEffect(() => {
     if (traegerStart) return undefined;
     let lebt = true;

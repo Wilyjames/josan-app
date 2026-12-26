@@ -2030,7 +2030,7 @@
      "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
     }
    ],
-   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:884)",
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:890)",
    "bouton": "Assistent KI: an / aus",
    "declencheur": "clic",
    "suivants": [],
@@ -2097,7 +2097,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:791) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:797) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -3990,10 +3990,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:791"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:797"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:791 (écrit avec l'envoi de la cloche)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:797 (écrit avec l'envoi de la cloche)",
     "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
    },
    "signal_aus": [
@@ -4029,7 +4029,7 @@
      "profil": "einsatzleiter",
      "ecran": "AssistentFrage › Relais",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:791",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:797",
      "stufen": {
       "1": "écrire le relais avec la cloche (fait)",
       "2": "proposer le profil cible",
@@ -4038,7 +4038,7 @@
       "5": "apprendre qui répond à quoi"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:791 (automatique avec l'envoi)",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:797 (automatique avec l'envoi)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",

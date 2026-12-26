@@ -2583,6 +2583,10 @@ const ECRANS = (() => {
         // (a) en arrière : `await`, `= `, `{…} =`, `(await import()).x`
         let k = vorZeichen(n, im.index);
         let [wa, w] = wortVor(n, im.index);
+        // 26.12.2026 : `const {B} = await ladenNachDerLage(() => import("X"))` (src/lib/nachDerLage.js) rend le module tel quel, seulement plus
+        // tard : la liaison se lit AVANT cet emballage. Sans cela le lien citait une fonction que la ligne ne nomme pas.
+        const huelle = /(?<![\w$.])ladenNachDerLage\s*\(\s*\(\s*\)\s*=>\s*$/.exec(n.slice(Math.max(0, im.index - 80), im.index));
+        if (huelle) { const an = im.index - huelle[0].length; k = vorZeichen(n, an); [wa, w] = wortVor(n, an); }
         if (w === "await") { k = vorZeichen(n, wa); }
         const nachZu = nachZeichen(n, zu + 1);
         let gebunden = false;
@@ -2618,6 +2622,18 @@ const ECRANS = (() => {
                 if (b) scoped.push({ a: tAuf, e: tZu, lokal: b[2] || b[1], b: { datei: ziel, name: b[1] } });
               }
             } else if (th[4] || th[5]) scoped.push({ a: tAuf, e: tZu, lokal: th[4] || th[5], b: { datei: ziel, ns: true } });
+            gebunden = true;
+          }
+        }
+        // (b2) 26.12 (MA-TELEFON) : l'import ENVELOPPÉ, `const { A } = await laden(() => import("X"))` : l'enveloppe attend son tour et rend le module tel quel.
+        //  Sans ce cas, il passait pour un composant paresseux : tout le module était lu à la ligne de l'import (ladenNachDerLage, 15ed32a9ab3).
+        if (!gebunden) {
+          const vor = /(?:const|let|var)\s*(?:\{([^{}]*)\}|([\w$]+))\s*=\s*await\s+[\w$.]+\s*\(\s*(?:async\s*)?\(\s*\)\s*=>\s*$/.exec(n.slice(Math.max(0, im.index - 300), im.index));
+          if (vor) {
+            if (vor[1] !== undefined) for (const teil of vor[1].split(",")) {
+              const b = /^\s*([\w$]+)\s*(?::\s*([\w$]+))?/.exec(teil);
+              if (b) scoped.push({ a: zu, e: scopeEnde, lokal: b[2] || b[1], b: { datei: ziel, name: b[1] } });
+            } else scoped.push({ a: zu, e: scopeEnde, lokal: vor[2], b: { datei: ziel, ns: true } });
             gebunden = true;
           }
         }

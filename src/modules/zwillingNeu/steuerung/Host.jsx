@@ -3,7 +3,7 @@
 //  Un geste à la fois ; après chaque geste, relecture. L'écran d'origine (`bisher` : ses onze onglets, Ziele, Glieder, Fristen, Szenarien …) est EN HAUT,
 //  entier et ouvert, sans un clic (ordre du Chef, 25.12.2026, ECRANS-REVENIR-1225.md, cause 4) ; l'état, « Alles anhalten » et les Bereiche sont dessous.
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { pultPorten } from "../../zwillingRegler/vernetzung/pultPorten.js";
 import { zwillingEchtzeit } from "../../zwillingZustand/echtzeit.js";
 import { gesteVon, rueckMoeglich } from "../../../lib/vernetzung/gesten.js";
@@ -14,7 +14,7 @@ import { STOPP_BEREICHE } from "../../planspiel1215/host/pupitre/stopp.js";
 import Steuerung from "./Steuerung.jsx";
 import { simAbsichtDa } from "../../zwillingRegler/q6/simAbsicht.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
-import { stauAn, stauZeilen, STAU_PORTEN } from "../../zwillingRegler/stau/stau.js";   // JUMEAU-3 24.12 (COORD 18:13) : la page calme dit combien de points ne vont pas plus loin, et y mène
+import { stauAn, stauZeilen, STAU_PORTEN, STAU_TABELLEN } from "../../zwillingRegler/stau/stau.js";   // JUMEAU-3 24.12 (COORD 18:13) : la page calme dit combien de points ne vont pas plus loin, et y mène
 import { stauAbsichtNehmen } from "./stauAbsicht1224.js";
 import AngekuendigtHier from "./AngekuendigtHier.jsx";
 import { stelleAnmelden, stelleHolen } from "./stelle1224.js";
@@ -61,8 +61,8 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
   // Wily hat eine Zeile dieser Seite geöffnet (« Zuletzt umgestellt », ein Bereich) : aufklappen und hinbringen, nichts einstellen
   const gelesen = d !== null && !d.fehler; useEffect(stelleAnmelden, []); useEffect(() => (gelesen ? stelleHolen() : undefined), [gelesen]);
   // « N Punkte gehen nicht weiter » : la cloche renvoie ici ; les raisons sont dans l'écran du haut → une ligne y mène
-  const [stauN, setStauN] = useState(null), zumStau = useRef(vonGlocke), stauDa = da && stauAn();
-  useEffect(() => { if (!stauDa) return undefined; let lebt = true; stauZahl(stauPorten).then((n) => { if (lebt) setStauN(n); }); return () => { lebt = false; }; }, [stauDa, stauPorten]);
+  const [stauN, setStauN] = useState(null), zumStau = useRef(vonGlocke), stauDa = da && stauAn(), stauRunde = useTabellenRunde(STAU_TABELLEN);
+  useEffect(() => { if (!stauDa) return undefined; let lebt = true; stauZahl(stauPorten).then((n) => { if (lebt) setStauN(n); }); return () => { lebt = false; }; }, [stauDa, stauPorten, stauRunde]);
   const zuDenGruenden = () => { const e = unten.current && unten.current.querySelector(STAU_ZIEL); (e || unten.current)?.scrollIntoView({ block: "start", behavior: "smooth" }); };
   // l'écran du haut se charge : on attend la carte des raisons (8 s au plus), puis on y va une fois
   useEffect(() => { if (!da || !zumStau.current) return undefined; let n = 0; const t = setInterval(() => { n += 1; const e = unten.current && unten.current.querySelector(STAU_ZIEL); if (!e && n < 40) return; clearInterval(t); zumStau.current = false; if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 200); return () => clearInterval(t); }, [da]);

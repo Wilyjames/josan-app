@@ -1,7 +1,7 @@
 // JOSAN · « Das führt die App nicht » (S1-FRAGEN, 24.12.2026) : koo-f7. Wer nach einer Angabe fragt, für die es kein Feld gibt, bekommt diesen Satz, nie eine Null und nie eine Antwort zu etwas anderem.
 // Jede Zeile ist im Code nachgesehen (kein Feld, keine Tabelle). Kommt das Feld dazu, wird die Zeile gelöscht und die Frage bekommt ihren Leser. PUR.
-import { satz, txt } from "../werkzeug.js";
-import { flachWorte } from "../../../themaWahl1224.js"; import { schalterAn } from "../../../../schalterKarte.js";
+import { satz, schichtenIn, tagWort, txt, wochenIn, zahlWort } from "../werkzeug.js"; import { feiertageJahr } from "../../../../feiertagListe.js";
+import { MA_OHNE } from "../../../maFrageNeu1226.js"; import { flachWorte } from "../../../themaWahl1224.js"; import { schalterAn } from "../../../../schalterKarte.js";
 import { DROLE_LABEL } from "../../../../profilWort.js";
 import { pauseMinFor } from "../../../../lohn.js";
 import { kontoProfile } from "../../../../lohnKontoProfile.js"; import { VERTRAGSARTEN } from "../../../../vertrag.js";
@@ -15,6 +15,8 @@ const pfaendungSatz = (x) => (schalterAn("lohn:pfaendung_1224") !== true ? null 
 
 /** Schlüssel → [der Satz, was es stattdessen gibt]. */
 export const FUEHRT_NICHT = Object.freeze({
+  konkurrenz: ["Ob ein anderer Betrieb einen Auftrag bekommen hat, führt die App nicht.", "Projekte, Angebote und Nachträge von uns sage ich dir. Frag mich: „Welche Projekte laufen?“"],
+  schriftverkehr: ["Briefe von Ämtern und Kassen und ob sie beantwortet sind, führt die App nicht.", "Gescannte Leistungsnachweise und offene Aufgaben sage ich dir. Du kannst dir dazu eine Aufgabe anlegen."],
   pfaendung: ["Pfändungen einer Person führt die App nicht.", "In den Lohn-Einstellungen steht nur die Pfändungsfreigrenze."],
   eingangsrechnung: ["Rechnungen, die wir selbst bezahlen müssen, führt die App nicht.", "Sie stehen in Lexoffice. Hier siehst du nur die Rechnungen an unsere Kunden."],
   zahlungsziel: ["Ein eigenes Zahlungsziel je Kunde führt die App nicht.", "Bei jeder Rechnung steht, wann sie fällig ist. Frag mich: „Welche Rechnungen sind noch offen?“"],
@@ -128,6 +130,7 @@ export const FUEHRT_NICHT = Object.freeze({
   uploadfehler: ["Eine Liste der Fehler beim Hochladen führt die App nicht.", "Ob das System gerade gesund ist, sage ich dir. Neue Dateien auch."],
   bestellungwer: ["Bestellungen für Material führt die App nicht, also auch nicht, wer sie freigegeben hat.", "Letzte Buchungen im Lager sage ich dir."],
   ausbezahlteueber: ["Ob Überstunden ausbezahlt oder gutgeschrieben wurden, führt die App nicht getrennt.", "Der Stand steht im Stundennachweis der Person, in der Zeile „AZK“."],
+  wegweit: ["Wer den weitesten Weg zur Baustelle hat, rechnet die App nicht aus.", "Wie weit eine Unterkunft von ihrer Baustelle weg ist, sage ich dir. Frag mich: „Wie weit ist die Unterkunft von der Baustelle?“"],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
   berichtqm: ["Einen fertigen Prüfbericht je Monat führt die App nicht.", "Was bei Kontrollen aufgefallen ist, steht als Abweichung im Register. Frag mich: „Welche Abweichungen gab es im November?“"],
   unterkunftfoto: ["Ein Foto lege ich auf die Karte der Unterkunft.", "Sag mir das Haus, zum Beispiel: „Leg ein Foto zu Haus Beispiel“. Das Bild wählst du nach deinem Ja aus."],
@@ -192,9 +195,16 @@ export const FUEHRT_NICHT = Object.freeze({
   einweisung: ["Wer auf einer Baustelle oder an einem Gerät eingewiesen ist, führt die App nicht als Liste.", "Nachweise und Schulungen einer Person stehen in ihren Unterlagen."],
   ausruestungort: ["Was man auf eine Baustelle besonders mitnehmen oder anziehen muss, führt die App nicht als Feld.", "Notizen, Treffpunkt und Zeiten sage ich dir, wenn sie eingetragen sind."],
   einschraenkung: ["Ob jemand etwas nicht machen darf, zum Beispiel nachts arbeiten, führt die App nicht als eigenes Feld.", "Funktion, Nachweise und gemeldete Verfügbarkeit sage ich dir."],
-  kmkosten: ["Was ein gefahrener Kilometer kostet, rechnet die App nicht.", "Genehmigtes Tankgeld im Monat und die Kosten der Fahrzeuge sage ich dir."],
+  kmkosten: ["Was ein gefahrener Kilometer insgesamt kostet, rechnet die App nicht.", "Den Sprit je Kilometer, das genehmigte Tankgeld im Monat und die Kosten der Fahrzeuge sage ich dir."],
   alter: ["Alter und Geburtsjahr zeige ich nicht, auch nicht als Zahl.", "Geburtstage mit Tag und Monat sage ich dir, und wer wie lange dabei ist."],
   auftragswert: ["Wie viel Geld für ein kommendes Jahr fest beauftragt ist, zählt die App nicht zusammen.", "Die Auftragssumme steht je Projekt bei den Projektdaten. Laufende Projekte und ihr Ende sage ich dir."],
+  ...MA_OHNE,   // MA-3 26.12 : die Fragen des Mitarbeiters ohne Feld
+  zweitschluessel: ["Wo der Zweitschlüssel eines Fahrzeugs liegt, führt die App nicht.", "Wer das Fahrzeug gerade hat, sage ich dir."],
+  weitesterweg: ["Wer den weitesten Weg zur Baustelle hat, rechnet die App nicht aus.", "Wer wo eingeteilt ist und wer in welcher Unterkunft wohnt, sage ich dir."],
+  kundenwunsch: ["Wie viele Leute ein Kunde später haben will, führt die App nicht als eigenes Feld.", "Welche Posten im Plan stehen und ob sie besetzt sind, sage ich dir."],
+  kundenbesuch: ["Ob jemand vom Kunden auf der Baustelle war, führt die App nicht als eigenes Feld.", "Notizen, Abweichungen und den Ansprechpartner einer Baustelle sage ich dir."],
+  schulungskosten: ["Was Schulungen zusammen kosten: Die Summe ist nicht berechnet.", "Gebuchte Kosten stehen in der Statistik bei den Kosten unter „Ausbildung“, je Monat."],
+  ohnenachweis: ["Eine feste Anweisung für diesen Fall steht nicht in der App.", "Ruf die Einsatzleitung an, bevor die Person arbeitet. Wem ein Nachweis fehlt, sage ich dir. Frag mich: „Welche Nachweise laufen demnächst ab?“"],
   zufriedenheit: ["Zufriedenheit und Stimmung misst die App nicht.", "Reklamationen und offene Anträge sage ich dir."],
 });
 /** S5 25.12 : der trainierte Leser schickt den gesagten Satz (« ⇢ma-f90 mit welcher Frist kann ich kündigen ») : dann sagt das Wort, worum es geht. */
@@ -206,12 +216,19 @@ const antwort = (x) => {
   if (k === "pausenlaenge") { const m = (h) => pauseMinFor(h * 60, x.heute); return satz(`Die Pause richtet sich nach der Länge der Schicht: ${m(8)} Minuten bei 8 Stunden, ${m(10)} Minuten bei 10 Stunden, ${m(12)} Minuten bei 12 Stunden.`, [], { grenze: "Gemessen von Beginn bis Ende. Eine feste Uhrzeit dafür steht nicht im Plan." }); }
   const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;
   if (k === "unterkunftfoto" && txt(x.f.haus)) return satz(`${txt(x.f.haus)}: ${e[0]}`, [], { grenze: e[1] });
+  if (k === "schulungskosten") return satz(e[0], [], { grenze: e[1], ziel: { view: "schulungen", wort: "Schulungen öffnen" } });   // COORD 26.12 : erst das Geld, dann der Weg zur Liste
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };
+const KALENDER = /#kalendertag (\S+) (\d{4}-\d{2}-\d{2})/u;
+/** « Karfreitag ist am Freitag, 26.03.2027. » Feiertag : nach der Liste, mit der der Lohn rechnet. Dazu, was im Plan steht. */
+function kalenderTag(x) {
+  const m = KALENDER.exec(txt(x.f.text)); if (!m) return null; const name = m[1].replace(/_/gu, " "), d = m[2], wochen = x.q.plan ? wochenIn(x, { von: d, bis: d }) : null, l = wochen && wochen.length ? schichtenIn(x, { von: d, bis: d }) : [], F = x.sd ? feiertageJahr(x.sd, +d.slice(0, 4)).tage.some((t) => t.datum === d) : null;
+  return satz(`${name} ${d < x.heute ? "war" : "ist"} am ${tagWort(d)}.`, [...(F == null ? [] : [{ text: F ? "Bei uns ist das ein Feiertag, der Lohn rechnet damit." : "Bei uns ist das kein Feiertag." }]), ...(wochen ? [{ text: !wochen.length ? "Für diesen Tag gibt es noch keinen Wochenplan." : l.length ? `Im Plan stehen ${zahlWort(l.length, "Schicht", "Schichten")}.` : "Im Plan steht keine Schicht." }] : [])], { max: 3 });
+}
 export const FUEHRT = {
   "ma-f90": { titel: "Das führt die App nicht", quelle: "Felder der App", braucht: [], leser: antwort },   // dieselbe Antwort auf dem Telefon des Mitarbeiters
   "koo-f7": {
-    titel: "Das führt die App nicht", quelle: "Felder der App", ansicht: "assistent", nenntSelbst: true, braucht: [],
-    leser: antwort,
+    titel: "Das führt die App nicht", quelle: "Felder der App", ansicht: "assistent", nenntSelbst: true, braucht: [], gern: ["plan", "stammdaten"], gernNicht: (_, f) => !KALENDER.test(txt(f && f.text)),
+    leser: (x) => kalenderTag(x) || antwort(x),
   },
 };

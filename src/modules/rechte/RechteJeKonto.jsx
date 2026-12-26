@@ -16,7 +16,7 @@
 //  · La personne est prévenue (recht_geaendert à konto:<id>).
 //  DATEN : aucune ; tout vient du serveur.
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react"; import { useTabellenRuf } from "../../lib/useTabellenRunde.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : aucun input de date nu
 import { rollenMitRecht, JE_KONTO_GEBBAR, jeKontoGeben, jeKontoBeenden, jeKontoLesen } from "../../lib/rechte.js";
@@ -52,7 +52,7 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
     if (!supabase) return;
     const { data, error } = await supabase.from("rechte_je_konto").select("konto, recht, gegeben_am, bis, grund");
     if (!error && Array.isArray(data)) { setZeilen(data); setZeilenFehler(false); }
-  }, [supabase]);
+  }, [supabase]); useTabellenRuf(/^rechte_je_konto$/, zeilenLesen);
 
   useEffect(() => {
     if (!supabase) return undefined;   // ohne Verbindung : die vorbelegten Konten, Hinweis unten

@@ -101,6 +101,29 @@ export const QUELLEN = {
     const [{ antragGehoertZu }, sd, l] = await Promise.all([import("../../../verwaltung/antragZuordnung.js"), kv("app:stammdaten", null), kv("state:antraege", [])]); if (!sd || !Array.isArray(l)) return null;
     const ma = akte(sd, wer(ctx)); return !ma ? [] : l.filter((a) => a && !a.deletedAt && antragGehoertZu(a, ma)).map((a) => ({ id: a.id, typ: txt(a.typ), status: txt(a.status), von: txt(a.von).slice(0, 10), bis: txt(a.bis).slice(0, 10), erstellt: txt(a.erstellt || a.createdAt) }));
   },
+  /** « Vor Ort » : ses Check-ins (Heute, Team) et ses lignes de présence (Plan). Rien d'un autre (MA-3, 26.12). */
+  async maVorOrt(ctx) {
+    const { id } = wer(ctx); if (!id) return null; const [{ sonstigeAntraegeRepository }, anwesen] = await Promise.all([import("../../../antraege/repository.js"), kv("state:anwesen", {})]), s = await sonstigeAntraegeRepository.uebersicht();
+    if (!s || !Array.isArray(s.checkins) || !anwesen || typeof anwesen !== "object" || leseFehlerFuer("state:sonstige_antraege")) return null;
+    return { checkins: s.checkins.filter((c) => c && txt(c.zuweisungRef).endsWith(`:${id}`)).map((c) => ({ zuweisungRef: c.zuweisungRef, am: c.am || "" })), anwesen };
+  },
+  /** Ses propres « Anliegen » au bureau : son texte, l'état, la réponse du bureau à lui (MA-3, 26.12). */
+  async maMeldungen(ctx) {
+    const [{ antragGehoertZu }, sd, l] = await Promise.all([import("../../../verwaltung/antragZuordnung.js"), kv("app:stammdaten", null), kv("state:antraege", [])]); if (!sd || !Array.isArray(l)) return null;
+    const ma = akte(sd, wer(ctx)); return !ma ? [] : l.filter((a) => a && !a.deletedAt && txt(a.typ) === "sonstige" && antragGehoertZu(a, ma)).map((a) => ({ id: a.id, status: txt(a.status), am: txt(a.erstellt || a.createdAt), text: txt(a.grund || a.detail), antwort: txt(a.entscheidGrund) }));
+  },
+  /** Ses propres Unfallmeldungen par la porte du serveur, et ce qui attend encore sur le téléphone. Rien de médical (MA-3, 26.12). */
+  async maUnfaelle(ctx) {
+    if (!wer(ctx).id) return null; const { arbeitsunfallRepository: R } = await import("../../../arbeitsunfall/repository.js"), [l, w] = await Promise.all([R.eigene(), R.wartende().catch(() => [])]);
+    return Array.isArray(l) ? { liste: l.filter((r) => r && !r.deleted_at).map((r) => ({ am: txt(r.unfall_am), baustelle: txt(r.baustelle), bg: txt(r.bg_anzeige), bgAm: txt(r.bg_anzeige_am) })), wartet: (w || []).length } : null;
+  },
+  /** Teamleiter : pour une Schicht, les minutes nettes, si l'Ist est là, si la personne était absente (MA-3, 26.12). */
+  async teamZeiten() {
+    const [{ befundKarte }, { ZEITBEFUND_KEY }, { spiegelFuer }] = await Promise.all([import("../../../zeitbefund/leser.js"), import("../../../zeitbefund/logic.js"), import("../../../zeitbefund/spiegel.js")]);
+    const z = await Promise.all(["state:anwesen", "state:ist", "state:durchfuehrung", "state:antraege", "state:conf2", ZEITBEFUND_KEY].map((k) => kv(k, k === "state:antraege" ? [] : {}))), [anwesen, ist, durchfuehrung, antraege, conf, zusatz] = z; if ([anwesen, ist, durchfuehrung, antraege, conf].some((y) => y === null)) return null;
+    const karte = befundKarte({ anwesen, ist, durchfuehrung, antraege, conf, zusatz });
+    return { zeit: (e) => { const s = spiegelFuer(e, karte), p = karte.praesenzFuer(e); return { netto: s.echt, ist: !!s.istZeit, weg: !!(p && p.status === "abwesend") || !!karte.abwesenheitFuer(e) }; } };
+  },
   /** Ses propres Schulungen, comme la Verwaltung les tient ; sans coût ni note (MA-1, 24.12). */
   async maSchulungen(ctx) {
     const { id } = wer(ctx); if (!id) return null; const { verwaltungRepository } = await import("../../../verwaltung/repository.js"), v = await verwaltungRepository.uebersicht(); if (!v || !Array.isArray(v.schulungen) || leseFehlerFuer("state:verwaltung")) return null;

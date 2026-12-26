@@ -64,7 +64,8 @@ async function zustandLesen(o, archiv) {
 const posten = (e) => ({ key: e.key0, st: txt(e.rec && e.rec.st), ts: txt(e.rec && e.rec.ts), titel: e.title, iso: e.iso, weekTag: e.week.tag, bi: e.bi, d: e.d, wer: txt(e.sakra) });
 async function erhaltenLesen(o) {
   const bsp = "Zum Beispiel: Der Leistungsnachweis von Hanau vom 22.12. ist per WhatsApp gekommen", E = await eintraege(o, ["angefordert", "abgelehnt"], true); if (E.halt) return E; const heute = berlinTag(o.jetzt), w = waehle(o, E.l.filter((e) => e.iso <= heute && e.nachweisPflichtig !== false), bsp, false); if (w.halt) return { ...w, halt: w.halt.replace("Es wartet gerade kein Leistungsnachweis auf eine Prüfung.", "Es fehlt gerade kein Leistungsnachweis.").replace("Dazu wartet kein Leistungsnachweis.", "Dazu fehlt kein Leistungsnachweis.") };
-  return { zeilen: w.zeilen, offen: ["Der Tag gilt danach als nachgewiesen, auch ohne Datei in der App."], schritt: { porte: "lnErhalten1225", args: { p: posten(w.r[0]), ...rechte(o) }, text: "Als erhalten eintragen" } };
+  const von = (/, geschickt von ([^,.:]+)[.!]?$/u.exec(txt(o.satz)) || [])[1];
+  return { zeilen: [...w.zeilen, ...(von ? [["Geschickt von", von]] : [])], offen: ["Der Tag gilt danach als nachgewiesen, auch ohne Datei in der App."], schritt: { porte: "lnErhalten1225", args: { p: posten(w.r[0]), ...rechte(o) }, text: "Als erhalten eintragen" } };
 }
 const PHASE = [["in_korrektur", "in Korrektur", /\bin\s+(?:der\s+)?korrektur\b/iu], ["archiviert", "archiviert", /\barchiv/iu], ["rueckgabe_erhalten", "Rückgabe erhalten", /\brückgabe\s+erhalten\b|\bunterschrieben\s+zurück/iu], ["entwurf", "Entwurf", /\bentwurf\b/iu]];
 async function phaseLesen(o) {

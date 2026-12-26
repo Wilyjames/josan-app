@@ -1,0 +1,16 @@
+/* JUMEAU-2 26.12.2026 — bestätigte Schichten ohne Feststellung im Lohn-Monat : ein Satz, je Woche eine Zeile, ein Hauptknopf. */
+.km-block { display: grid; gap: 8px; justify-items: start; color: var(--tinte); font-size: 14px; line-height: 21px; }
+.km-block p { margin: 0; }
+.km-neben { color: var(--tinte-2, var(--tinte)); }
+.km-fertig { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.km-liste, .km-liste ul { list-style: none; margin: 0; padding: 0; }
+.km-liste { justify-self: stretch; }
+.km-liste > li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 4px 16px; padding: 6px 0; border-top: 1px solid var(--linie-weich); }
+.km-liste details { flex: 1 1 16rem; min-width: 0; }
+.km-liste summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 0 12px; min-height: 32px; align-items: center; }
+.km-liste details li { padding: 3px 0; font-size: 13px; line-height: 19px; overflow-wrap: anywhere; }
+.km-tun { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) { .km-alle { justify-self: stretch; min-height: 44px; } .km-tun button { min-height: 44px; } }
+.km-liste details li.km-person { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 4px 12px; }
+.km-person > span { flex: 1 1 14rem; min-width: 0; }
+@media (max-width: 640px) { .km-person button { min-height: 44px; } }

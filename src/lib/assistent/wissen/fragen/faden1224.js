@@ -143,6 +143,7 @@ export function folgeLesen(roh, G, o = {}) {
     if (eine && G.stand && /^fg-/.test(G.stand.id || "")) { const tagDa = /(\d{2}\.\d{2}\.\d{4})/.exec(txt(G.kopf)), fs = fahrtImAuftrag(k, eine, zeitText(G.stand.zeit, heute, G.zeitWort) || (tagDa ? `am ${tagDa[1]}` : ""), z.woerter.personen); if (fs) return { satz: fs }; }
     if (G.stand && G.stand.haus && AUFTRAG_VERB.test(k) && !/:/.test(k) && /(^|\s)dort(?=\s|$)/iu.test(k)) return { satz: k.replace(/(^|\s)dort(?=\s|$)/iu, (_, v) => `${v}in ${G.stand.haus}`) };   // « Buche Enno Sandmark dort ein Bett »
     if (eine && G.stand && G.stand.id === "unt-f3" && BIS_WANN.test(k)) return { satz: `Wann zieht ${eine} aus?` }; }
+  if (G && !leer) { const sd = schreibDenen(k, G, z); if (sd) return sd; }
   const an = /\bdass\s|:\s\S/iu.test(k) ? null : SCHICK.exec(k) || SCHICKEN.exec(k); /* S2 25.12 : « Sag der Einsatzleitung Bescheid, dass Enno krank ist » trägt seinen Text selbst */ if (an) return schicken(an[1], G || {}, z, !G ? nichts : leer ? nochNicht() : fehlt);
   if (!G) return null;
 
@@ -161,6 +162,7 @@ export function folgeLesen(roh, G, o = {}) {
 
   // « und wer fehlt? » : un nouveau sujet au même endroit, le même jour. « Wer fehlt morgen bei Nord? » : une question entière, rien n'est repris.
   const da = DORT.exec(n), dort = da && !ort && /baustelle/iu.test(da[0]) ? null : da; if (!FRAGT.test(n) || !(mitUnd || korrektur || dort || FUERWORT.test(n))) return null;
+  if (!dort && !mitUnd && !korrektur && /^(?:wer|welche\p{L}*)\s.*\s(?:obwohl|weil|wenn|dass|ob|bevor|nachdem)\s+(?:er|sie)(?!\p{L})/iu.test(n)) return null;   // A1 26.12 : « wer ist nicht gekommen, obwohl er im Plan stand » : « er » ist der Gefragte, nicht die Person von eben
   let s = n, neu = false; const eine = wer || (L(G.personen).length === 1 ? G.personen[0] : null);
   if (dort) { s = txt(s.replace(DORT, " ")); neu = true; }
   if (!c.person && !c.offen && FUERWORT.test(s) && !VIELE.test(s)) {
@@ -219,6 +221,18 @@ function schicken(rest, G, z, nichtJetzt = null) {
   if (ALLE.test(an)) return p.length ? { satz: satz(p.length === 1 ? p[0] : `${p.slice(0, -1).join(", ")} und ${p.at(-1)}`) } : wahl("In der letzten Antwort steht keine Person.");
   if (!an || EINER.test(an)) { const eine = an ? (G.stand && G.stand.person) || (p.length === 1 ? p[0] : null) : null; return eine ? { satz: satz(eine) } : wahl(p.length ? "In der letzten Antwort stehen mehrere Personen." : "In der letzten Antwort steht keine Person."); }
   const c = cases(an, z); return c.person && !c.rest.length && !c.zeit && !c.ort ? { satz: satz(c.person) } : null;
+}
+
+/** S1 26.12 : « Schreib denen, dass sie Handschuhe mitbringen sollen » nach einer Antwort mit drei Personen ging nur an die erste. Es sind alle aus dieser Antwort ; nennt sie keine, oder passt « die beiden » nicht, fragt Wily. */
+const DENEN = /^(?:bitte\s+|dann\s+)*(?:schreib|sag|schick|send|gib)\p{L}*\s+(?:bitte\s+|mal\s+)*(ihnen|denen|den\s+beiden|beiden|den\s+dreien)(?=[\s,:]|$)(?!\s*,?\s*(?:im|in|vom|von|bei|auf|aus|die|wo|wer)\s)[\s,:]*(?:(?:bitte|mal|auch|noch)\s+(?=dass\s|eine\s))*(.*)$/iu;
+const IHR = { sollen: "sollt", müssen: "müsst", können: "könnt", dürfen: "dürft" }, gross = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+function schreibDenen(k, G, z) {
+  const m = z.drole ? DENEN.exec(k) : null; if (!m) return null; let t = txt(m[2]).replace(/^(?:kurz\s+)?(?:eine?\s+)?(?:nachricht|mitteilung)(?:\s*[,:]\s*|\s+(?=dass\s)|$)/iu, "");
+  if (GEGENSTAND.test(t) || cases(t.split(/\s/u)[0], z).person || (/^(?:bitte\s+)?(?:schick|send|gib)/iu.test(k) && t && !/^dass\s/iu.test(t) && !/:/u.test(k))) return null;   // « Schick denen das » : schicken() ; « Gib ihnen den Bus 6 » ist kein Brief
+  const p = G.refus || G.rueck ? [] : L(G.personen), zwei = /beiden/iu.test(m[1]) ? 2 : /dreien/iu.test(m[1]) ? 3 : 0;
+  if (!p.length || (zwei && p.length !== zwei)) return { f: F(p.length ? `In der letzten Antwort stehen ${p.length === 1 ? "eine Person" : `${p.length} Personen`}: ${p.slice(0, 8).join(", ")}${p.length > 8 ? " und weitere" : ""}.` : "In der letzten Antwort steht keine Person.", { frage: "An wen soll ich schreiben? Nenn mir bitte die Namen." }) };
+  const d = /^dass\s+(.+)$/iu.exec(t); if (d) { const so = /^(?:sie|die)\s+(.+)\s(sollen|müssen|können|dürfen)$/iu.exec(d[1]), sie = so ? null : /^(?:sie|die)\s+(.+)\s(\p{Ll}+)n$/u.exec(d[1]); t = so ? `Ihr ${IHR[so[2].toLowerCase()]} ${so[1]}` : sie ? `Bitte denkt daran, dass ihr ${sie[1]} ${{ sind: "seid", haben: "habt" }[`${sie[2]}n`] || `${sie[2].replace(/([dt])e$/u, "$1e-").replace(/e$/u, "").replace(/-$/u, "")}t`}` : `Bitte denkt daran, dass ${d[1]}`; }
+  return { satz: `Schick ${p.length === 1 ? p[0] : `${p.slice(0, -1).join(", ")} und ${p.at(-1)}`} eine Nachricht${t ? `: ${gross(t)}.` : ""}` };
 }
 
 /** « warum? » : d'où vient la dernière réponse, pour quoi elle compte, et ce qui lui manque. Aucune raison inventée. */

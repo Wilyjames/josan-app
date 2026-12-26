@@ -86,7 +86,7 @@ export async function optionenRechnen(b, ereignisse, rFrei, { rechnen, weiter = 
   const spiel = (eingriff) => durchspielenAsync(b, ereignisse, rechnen, eingriff);
   const out = [], sicht = new Set();
   const dazu = (id, name, satz, r) => { if (!r || r.fehler || out.length >= 3) return false; const f = fingerabdruck(r); if (sicht.has(f)) return false; sicht.add(f); const ids = [...r.roh.je.values()].flatMap((x) => x.ersatz).filter((y) => !String(y).startsWith(FIKTIV)); out.push({ id, name, satz, r, k: kennzahlen(b, r), wer: ids.length ? namenKurz(b, ids) : "" }); return true; };
-  const satzErsatz = (r) => { const ids = [...new Set([...r.roh.je.values()].flatMap((x) => x.ersatz))]; return ids.length ? `Der Plan bleibt. Es ${ids.length === 1 ? "springt" : "springen"} ein: ${namenKurz(b, ids)}.` : "Der Plan bleibt, niemand springt ein."; };
+  const satzErsatz = (r) => { const ids = [...new Set([...r.roh.je.values()].flatMap((x) => x.ersatz))]; return ids.length ? `Der Plan bliebe. Es ${ids.length === 1 ? "könnte" : "könnten"} einspringen: ${namenKurz(b, ids)}.` : "Der Plan bliebe, niemand würde einspringen."; };
   const wege = liste(ereignisse).length === 1 ? liste(ereignisse[0].wege) : [], gewaehlt = [];
   let wegeAb = false;
   for (const w of wege) { if (gewaehlt.length && !weiter()) { wegeAb = true; break; } const r = await spiel({ setzen: [w] }), x = r && !r.fehler && r.roh.je.get(w.eid); if (x && x.ersatz.includes(w.rid)) gewaehlt.push(r); if (gewaehlt.length === (gewaehlt[0] && neuUnmoeglich(gewaehlt[0]).length ? 2 : 3)) break; }
@@ -167,7 +167,7 @@ export function betroffene(b, r) {
   for (const x of r.roh.je.values()) for (const f of Object.keys(m)) for (const rid of x[f]) if (!String(rid).startsWith(FIKTIV)) m[f].set(rid, nameVon(b, rid));
   for (const rid of m.wechselt.keys()) m.ersatz.delete(rid);
   for (const rid of [...m.ersatz.keys(), ...m.weg.keys()]) m.frei.delete(rid);
-  return [["fällt aus", m.weg], ["springt ein", m.ersatz], ["wechselt die Schicht", m.wechselt], ["wird frei", m.frei]].filter(([, x]) => x.size).map(([was, x]) => ({ was, wer: [...x.values()].sort((p, q) => p.localeCompare(q, "de")) }));
+  return [["fällt aus", m.weg], ["könnte einspringen", m.ersatz], ["würde die Schicht wechseln", m.wechselt], ["würde frei", m.frei]].filter(([, x]) => x.size).map(([was, x]) => ({ was, wer: [...x.values()].sort((p, q) => p.localeCompare(q, "de")) }));
 }
 
 // ------------------------------------------------------------

@@ -29,7 +29,7 @@
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { korbArtikel, korbJournal } from "./papierkorb1224.js"; import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag, versionVergessen } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, mitWartenden, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(rgPruefungGlocke(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
+import { korbArtikel, korbJournal } from "./papierkorb1224.js"; import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag, versionVergessen } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeZuerstGelegt, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, mitWartenden, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(rgPruefungGlocke(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
 import { entwurfVeraltet } from "./entwurfVeraltet.js";   // MT-05 · P064-02, sous clé AUS
 import { bestandStrengFehler } from "./bestandStreng.js"; import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js"; import "./stueckJuge.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
 import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-01 (12.11) : interrupteur material.fiche_fassung (fin du fichier)
@@ -1905,7 +1905,13 @@ const kv = {
       nachher: { status: "Rückgabe in Prüfung" }, ts: neu.createdAt,
       daten: { ...neu, artikelName: artikel.name, einheit: artikel.einheit || "Stück" },
     }];
-    const tuer = schonDa ? { gesendet: true, schon: true } : !DEMO && istTeamModus() ? await rueckgabeTuerSenden({ rueckgabe: neu, audit: audit[audit.length - 1] }) : null; if (tuer && tuer.gesendet) nachTuerFrisch(); const wartet = !!(tuer && tuer.netz) && ausstehendMerken(neu, audit[audit.length - 1]); if (!(tuer && tuer.gesendet) && !wartet) await sSet(MATERIAL_KEY, { ...S, rueckgaben: [...S.rueckgaben, neu], audit });   // K1-BAU-MAT3 (M2) : Netzfehler → eigene Ausstandsliste, nie der ganze Schlüssel ;   // K1-MATERIAL-FIX 31.10 (Teil A, #43 6541398645) : la porte étroite (20261031151000) n'écrit que CETTE Rückgabe sur la valeur du serveur ; porte absente ou réseau coupé : le chemin d'avant (clé entière, file)
+    const meldeVerlauf = { domaene: "material", aktion: "rueckgabe_eingereicht",
+      akteur: neu.maName, ref: neu.id,
+      vorher: "bei Mitarbeiter", nachher: "Rückgabe in Prüfung",
+      grund: neu.notiz || null, dateien: neu.fotoId ? [neu.fotoId] : null,
+      details: { artikel: artikel.name, artikelId, menge: m, einheitNr: unit,
+        baustelle: neu.baustelle, zustand: neu.zustand, maId: neu.maId } }; const meldeNotiz = { artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName, ...(rgPruefungGlockeAn() ? { rgId: neu.id } : {}) };
+    const tuer = schonDa ? { gesendet: true, schon: true } : !DEMO && istTeamModus() ? await rueckgabeZuerstGelegt({ rueckgabe: neu, audit: audit[audit.length - 1], meldung: { verlauf: meldeVerlauf, notiz: meldeNotiz } }) : null; if (tuer && tuer.gesendet) nachTuerFrisch(); const wartet = !!(tuer && tuer.netz) && ausstehendMerken(neu, audit[audit.length - 1]); if (!(tuer && tuer.gesendet) && !wartet) await sSet(MATERIAL_KEY, { ...S, rueckgaben: [...S.rueckgaben, neu], audit });   // K1-BAU-MAT3 (M2) : Netzfehler → eigene Ausstandsliste, nie der ganze Schlüssel ;   // K1-MATERIAL-FIX 31.10 (Teil A, #43 6541398645) : la porte étroite (20261031151000) n'écrit que CETTE Rückgabe sur la valeur du serveur ; porte absente ou réseau coupé : le chemin d'avant (clé entière, file)
     // 11.09.2026 — « l'app doit être programmée de telle sorte que TOUT soit
     // documentable ». Le dépôt d'une Rückgabe était l'une des trois écritures
     // de ce module qui n'atteignaient que l'`audit` INTERNE : la décision
@@ -1913,13 +1919,8 @@ const kv = {
     // demande n'en avait aucune. Six mois plus tard, on lisait la réponse sans
     // jamais trouver la question. (Voir l'en-tête l.24 : `audit` sert le
     // module, `logEreignis` sert la maison — les deux, pas l'un OU l'autre.)
-    const meldeVerlauf = { domaene: "material", aktion: "rueckgabe_eingereicht",
-      akteur: neu.maName, ref: neu.id,
-      vorher: "bei Mitarbeiter", nachher: "Rückgabe in Prüfung",
-      grund: neu.notiz || null, dateien: neu.fotoId ? [neu.fotoId] : null,
-      details: { artikel: artikel.name, artikelId, menge: m, einheitNr: unit,
-        baustelle: neu.baustelle, zustand: neu.zustand, maId: neu.maId } }; if (!wartet) await logEreignis({ ...meldeVerlauf, aktion: "rueckgabe_eingereicht" });   // r363.6 (K1-BAU-3636-A) : le code reste LITTÉRAL dans la porte — le balayage du Verlauf (aktionen-balayage.js) ne lit que `aktion:` DANS `logEreignis(…)` ; par la variable seule, le code vivant passait pour mort sans être historique
-    const meldeNotiz = { artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName, ...(rgPruefungGlockeAn() ? { rgId: neu.id } : {}) }; if (wartet) ausstehendMeldungSetzen(neu.id, { verlauf: meldeVerlauf, notiz: meldeNotiz }); else materialMelden(rgPruefungGlocke(meldeNotiz)); if (wartet) return { ...neu, wartetAufNetz: true }; if (!(tuer && tuer.gesendet) && nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)).has(neu.id)) return { ...neu, nichtGesendet: true };   // K1-MATERIAL-FIX-2 : restée sur l'appareil — l'écran ne dit pas « eingereicht »
+    if (!wartet) await logEreignis({ ...meldeVerlauf, aktion: "rueckgabe_eingereicht" });   // r363.6 (K1-BAU-3636-A) : le code reste LITTÉRAL dans la porte — le balayage du Verlauf (aktionen-balayage.js) ne lit que `aktion:` DANS `logEreignis(…)` ; par la variable seule, le code vivant passait pour mort sans être historique
+    if (wartet) ausstehendMeldungSetzen(neu.id, { verlauf: meldeVerlauf, notiz: meldeNotiz }); else materialMelden(rgPruefungGlocke(meldeNotiz)); if (wartet) return { ...neu, wartetAufNetz: true }; if (!(tuer && tuer.gesendet) && nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)).has(neu.id)) return { ...neu, nichtGesendet: true };   // K1-MATERIAL-FIX-2 : restée sur l'appareil — l'écran ne dit pas « eingereicht »
     return neu;
   },
 

@@ -1,0 +1,88 @@
+/* 26.12.2026 · CSS-BUERO : was alle Schirme des Büros teilen (JosanBand steht auf jedem). Stammdaten und Anträge behalten ihre Kästen vom 22.12. */
+@media screen and (min-width: 641px) {
+  /* ein leerer Bereich ist ein Satz, kein Loch von hundert Pixeln */
+  .shell .content .sec:not(.stamm-schirm *, .rf-komm-antr *):not(#_) > .sec-b > .empty { min-height: 0; margin: 0; padding: .25rem 0 .5rem; border: 0; background: none; text-align: start; }
+  /* die Kopfzeile einer Tabelle hat eine Farbe, auch über der festen ersten Spalte */
+  [data-theme="light"] .shell .content :is(.table-scroll, .tbl-wrap):not(.stamm-schirm *) > .tbl:not(#_) > thead > tr > th { background-color: var(--rf-pe-kopf, #FAF8F3); }
+}
+/* das Zeichen über einem leeren Bereich ist zu sehen, nicht nur zu ahnen */
+.shell .content .empty:not(#_) > .empty-ic { opacity: 1; color: var(--tx-muted); }
+/* Lage · « Was bei dir liegt » : die Signale in zwei Spalten, « Vertretung » bleibt rechts daneben ; vorher stand dort eine halbe Seite leer */
+@media screen and (min-width: 1100px) {
+  .shell .content .tb-mzf-neben:not(#_):has(> :nth-child(2)) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: stretch; }
+  .shell .content .tb-mzf-neben:not(#_) > [data-anker="mein-zwilling.signale"] > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+}
+/* Postfach eines Bereichs : jede Sache eine Zeile mit Luft, der Satz links, « Öffnen » rechts, alles auf einer Höhe */
+.shell .content .lnp-liste:not(#_):not(#_):has(> [data-anker="postfach.eintrag"]) { display: flex; flex-direction: column; gap: 0; margin: .75rem 0 0; padding: 0; list-style: none; }
+.shell .content .lnp-liste:not(#_):not(#_) > [data-anker="postfach.eintrag"] { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .75rem; margin: 0; padding: .625rem 0; border: 0; border-top: 1px solid var(--linie-weich); }
+.shell .content .lnp-liste:not(#_):not(#_) > [data-anker="postfach.eintrag"] > * { margin: 0; }
+.shell .content .lnp-liste:not(#_):not(#_) > [data-anker="postfach.eintrag"] > .lnp-label { flex: 0 1 auto; font-size: var(--fs-md); line-height: 1.375rem; font-weight: 550; color: var(--tinte); }
+.shell .content .lnp-liste:not(#_):not(#_) > [data-anker="postfach.eintrag"] > .lnp-hinweis { font-size: var(--fs-sm); line-height: 1.25rem; color: var(--tx-muted); }
+.shell .content .lnp-liste:not(#_):not(#_) > [data-anker="postfach.eintrag"] > .btn-ghost { flex: none; width: auto; margin-inline-start: auto; }
+@media screen and (max-width: 640px) {
+  .shell .content .lnp-liste:not(#_):not(#_) > [data-anker="postfach.eintrag"] > .lnp-label { flex: 1 1 100%; }
+}
+/* Anträge : « Entscheidung: Einsatzleitung · Geschäftsführung » steht in einer Zeile unter dem Antrag, nicht Wort für Wort untereinander */
+@media screen and (min-width: 641px) {
+  .shell .content .rf-komm-antr .antrag-row:not(#_) > [data-anker="einsatzleiter-antr-urlaub-voir"] { grid-column: 2 / -1; align-self: start !important; max-width: none; margin: 0; white-space: normal; }
+}
+/* Abwesenheiten : « 30.12.2026 · 4 Tage · Kalendertage » bleibt ein Satz am rechten Rand */
+@media screen and (max-width: 640px) {
+  .shell .content .tbl-karten:not(#_) > tbody > tr > td:has(> .abw-quelle) { justify-content: flex-end; column-gap: .25rem; flex-wrap: wrap; }
+  .shell .content .tbl-karten:not(#_) > tbody > tr > td:has(> .abw-quelle)::before { margin-inline-end: auto; }
+}
+/* Zweite Runde · Einsatzleitung */
+@media screen and (min-width: 1021px) {
+  /* Ist-Zeiten : Name, Baustelle, Zeiten und Quelle stehen in jeder Zeile an derselben Stelle */
+  .shell .content .drow:not(#_):not(#_):has(> [data-anker="cockpit.ist-quelle"]) { display: grid; grid-template-columns: 9rem minmax(11rem, 1fr) 13.5rem minmax(17.5rem, 1.4fr) auto auto; column-gap: 1rem; align-items: center; justify-content: start; }
+  .shell .content .drow:not(#_):not(#_):has(> [data-anker="cockpit.ist-quelle"]) > * { width: auto; min-width: 0; max-width: none; margin: 0; text-align: start; }
+  .shell .content .drow:not(#_):not(#_):has(> [data-anker="cockpit.ist-quelle"]) > .grow { display: none; }
+  .shell .content [data-anker="datencenter.nachweis-paket"]:not(#_):not(#_) > .akt-akt { justify-content: flex-start; margin-top: 0; padding-top: 0; border-top: 0; }
+}
+@media screen and (max-width: 700px) {
+  /* Wochenbilanz : zwei Kennzahlen je Reihe, wie auf den anderen Schirmen */
+  .shell .content .wb-bilanz:not(#_):not(#_) .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .5rem; }
+  .shell .content .wb-bilanz:not(#_):not(#_) .kpis > .kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* Wochenbilanz : Uhrzeit und Stunden bleiben in einer Zeile */
+  .shell .content .wb-bilanz:not(#_):not(#_) .drow:has(> .tagfn):has(> .pet) > .grow { flex: 1 1 0; min-width: 0; }
+  /* Nachweis-Paket : Wort links, Feld rechts, alle Felder an einer Kante */
+  .shell .content [data-anker="datencenter.nachweis-paket"]:not(#_):not(#_) > .akt-akt { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: .75rem; margin-top: 0; padding-top: 0; border-top: 0; }
+  .shell .content [data-anker="datencenter.nachweis-paket"]:not(#_):not(#_) > .akt-akt > label { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; margin: 0; }
+  .shell .content [data-anker="datencenter.nachweis-paket"]:not(#_):not(#_) > .akt-akt > label > :not(input) { width: 100%; max-width: none; margin: 0; }
+  .shell .content [data-anker="datencenter.nachweis-paket"]:not(#_):not(#_) > .akt-akt > label:has(> input[type="checkbox"]) { grid-template-columns: auto minmax(0, 1fr); column-gap: .625rem; }
+  /* Dokumentation : die drei Häkchen gehören zusammen */
+  .shell .content .dok-check.dok-check:not(#_):not(#_) { min-height: 2.75rem; margin: 0; padding: 0; }
+}
+@media screen and (max-width: 700px) {
+  /* Alle Aufgaben und Projektierung : Kennzahlen zu zweit */
+  .shell .content :is(.ko-aufgaben .kpis:has(> .taa-kpi), [data-anker="projektierung-tafel-kennzahlen"]):not(#_):not(#_) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .5rem; }
+  .shell .content [data-anker="projektierung-tafel-kennzahlen"]:not(#_):not(#_) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* Meine Aufgaben : drei Reiter in zwei Reihen brauchen eine Fläche mit ruhigen Ecken ; der Hinweis hat Luft zum Rand */
+  .shell .content [data-anker="todos"]:not(#_) .seg2.wide:not(#_) { border-radius: .875rem; }
+  .shell .content [data-anker="todos"]:not(#_) .seg2.wide:not(#_) > button { border-radius: .625rem; }
+  .shell .content .hint:not(#_):not(#_):not(#_)[style*="border-left: 3px"] { padding: .5rem .75rem !important; border-radius: 0 .5rem .5rem 0; }
+  /* WhatsApp : Tag, Stand und Knopf in einer Zeile */
+  .shell .content .wax-tagz:not(#_):not(#_) { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: center; gap: .75rem; padding-block: .25rem; }
+  .shell .content .wax-tagz:not(#_):not(#_) > .grow { display: none; }
+  .shell .content .wax-tagz:not(#_):not(#_) > button { width: auto; margin: 0; }
+}
+/* Wirtschaft : der Hinweis und die nächste Überschrift kleben nicht aneinander */
+.shell .content [data-anker="wirtschaft.reihen.ohne-datum"]:not(#_):not(#_) { margin-top: .75rem; }
+.shell .content [data-anker="wirtschaft.budget"]:not(#_):not(#_) { margin-top: 1.25rem; }
+/* Finanzen · Stammdaten : Wort und Feld mit Abstand, « Entfernen » steht frei neben dem Hochladen */
+.shell .content .fin-form > label.lbl:not(#_) { display: inline-flex; flex: 0 0 auto; flex-direction: row; align-items: center; gap: .5rem; width: auto; white-space: nowrap; }
+.shell .content .fin-form > label.lbl:not(#_) > .inp { flex: 0 0 auto; width: 6rem; min-width: 0; margin: 0; }
+.shell .content .btn-dark.filebtn:not(#_) + .btn-ghost { vertical-align: middle; }
+.shell .content .btn-dark.filebtn:not(#_):has(+ .btn-ghost) { vertical-align: middle; }
+@media screen and (max-width: 700px) {
+  .shell .content .fin-form > label.lbl:not(#_) { justify-content: space-between; width: 100%; }
+  .shell .content .btn-dark.filebtn:not(#_) + .btn-ghost { margin: .625rem 0 0 !important; }
+  /* Leistungsnachweise nach Tag : die Marken reihen sich links aneinander */
+  .shell .content .ln-card-h:not(#_):not(#_) > .grow { display: none; }
+  .shell .content .ln-card-h:not(#_):not(#_) { justify-content: flex-start; }
+}
+@media screen and (min-width: 1100px) {
+  /* Baustellen-Pilotage : alle neun Spalten passen in die Karte */
+  .shell .content .tbl.wis-pilot:not(#_) > :is(thead, tbody) > tr > :is(th, td) { padding-inline: 6px; }
+  .shell .content .tbl.wis-pilot:not(#_) > thead > tr > th { letter-spacing: .02em; }
+}

@@ -1,10 +1,10 @@
 // C2-BLOCKADEN (23.12.2026) — la carte « Warum geht es nicht weiter? » de la Zwilling-Steuerung (clé zwilling:warum_stau_1223, AUS : rien).
 // Les causes par nombre, chacune avec sa personne et un bouton. Direction seulement : le serveur refuse les autres, et la carte se tait.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { Zp, ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpAbschnitt, ZpMeldung, ZpFuss } from "../premium/Teile.jsx";
 import { profilName } from "../etape6/kontrolle.js";
-import { stauAn, stauZeilen, tagBerlin, STAU_PORTEN } from "./stau.js";
+import { stauAn, stauZeilen, tagBerlin, STAU_PORTEN, STAU_TABELLEN } from "./stau.js";
 import { ruheAn } from "../../../lib/zwillingRuhe1224.js";   // JUMEAU-3 24.12 (zwilling:ruhe_1224 ; AUS : la carte d'hier) : rien ne bloque → le titre ne demande plus « Warum geht es nicht weiter? »
 
 const ZEIGE = 5;
@@ -15,9 +15,9 @@ function Ursache({ z }) {
 }
 
 export function WarumStauKarte({ porten = STAU_PORTEN }) {
-  const [d, setD] = useState(null), [laeuft, setLaeuft] = useState(false), [fehler, setFehler] = useState(false);
+  const [d, setD] = useState(null), [laeuft, setLaeuft] = useState(false), [fehler, setFehler] = useState(false), runde = useTabellenRunde(STAU_TABELLEN);
   const lesen = useCallback(async () => { setD((await porten.lesen()) || { fehler: true }); }, [porten]);
-  useEffect(() => { let weg = false; porten.lesen().then((r) => { if (!weg) setD(r || { fehler: true }); }); return () => { weg = true; }; }, [porten]);
+  useEffect(() => { let weg = false; porten.lesen().then((r) => { if (!weg) setD(r || { fehler: true }); }); return () => { weg = true; }; }, [porten, runde]);
   if (d && d.fehler && (d.code === "42501" || d.code === "55000")) return null;
   const schliessen = async (id) => {
     setLaeuft(true); setFehler(false);

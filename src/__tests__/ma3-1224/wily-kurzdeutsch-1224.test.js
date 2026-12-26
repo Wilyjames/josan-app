@@ -38,7 +38,7 @@ const SAETZE = [
   ["scheibe vom auto kaputt", "ma_panne"], ["hatte einen kleinen unfall mit dem auto keiner verletzt", "ma_panne"], ["auto ist wieder ganz", "ma_nachricht"], ["bus steht am bahnhof musterstadt, schlüssel im handschuhfach", "ma_nachricht"],
   ["getankt 50 liter", "ma_beleg"], ["60 euro getankt ohne antrag", "ma_tank_notfall"], ["tankkarte geht nicht", "ma_nachricht"], ["brauche tankgeld bis 80 euro", "ma_tankgeld"],
   ["vorschuss bitte", "ma_vorschuss"], ["brauch kohle, 300", "ma_vorschuss"], ["jacke größe L brauch ich", "ma_anliegen"], ["regenhose", "ma_anliegen"],
-  ["funkgerät akku leer", "ma_anliegen"], ["kein funk hier", "ma_problem"], ["warnsignal war zu spät", "ma_problem"], ["lade meinen führerschein hoch", "ma_selbst"],
+  ["funkgerät akku leer", "ma_anliegen"], ["kein funk hier", "ma_problem"], ["warnsignal war zu spät", "112"], ["lade meinen führerschein hoch", "ma_selbst"],
   ["hab neuen führerschein", "ma_selbst"], ["meine adresse ist jetzt musterweg 3, 12345 musterstadt", "ma_daten"], ["neue email max@beispiel.de", "ma_anliegen"], ["heiße jetzt anders, hab geheiratet", "ma_anliegen"],
   ["hab ein kind bekommen", "ma_anliegen"], ["sag allen wir treffen uns um 6", "ma_team_schreiben"], ["sag der kolonne ich bring kaffee mit", "ma_team_schreiben"], ["schreib eva und udo dass ich komme", "ma_kollege"],
   ["antworte eva ja", "ma_kollege"], ["eva hat mich beleidigt", "ma_nachricht"], ["will mit dem teamleiter reden", "ma_nachricht"], ["will kündigen", "ma_anliegen"],

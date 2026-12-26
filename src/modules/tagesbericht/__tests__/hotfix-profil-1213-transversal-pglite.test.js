@@ -60,6 +60,7 @@ const DROLES_ERLAUBT = {
   // revue A5 (24.12.2026) : deux lectures, aucune distribution
   zwilling_schirm_rechte_stand: "207000 : l'empreinte des droits d'UN compte (p.id = p_uid), pour ne pas rendre une réponse gardée d'avant un changement de droits",
   planspiel_freigabe_lesen: "661100 : l'écran de l'Administrator, combien de comptes portent chaque profil (un nombre, sous planspiel_freigabe_garde)",
+  tabellen_klingel_buero: "Z4 024000 (26.12.2026, clé echtzeit:tabellen_1226), revue MA-TELEFON : « ce compte est-il du bureau ? » (drole ou droles) pour écouter le thème « tabellen », qui ne porte que des noms de tables ; aucun profil nommé, aucune distribution",
   smart_relais_meine_profile: "N1 696200 (A6) : branche AUS = corps de 20261113432290 (drole + droles, comme hier) ; AN (netz:eskalation_katalog_1213 + catalogue + eine_verteilung) : zwilling_verteil_profile + Vertretung, la règle unique",
 };
 const N3_APPELANT = ["n3_prognose_ist_darf", "n3_traeger_ohne_recht", "n3_engpass_traeger", "n3_ereignis_starts_lesen"];
@@ -78,6 +79,12 @@ const DROLE_GLEICH_ERLAUBT = {
   // (jamais de signal perdu, jamais de compte ajouté) — témoin ci-dessous
   signale_v2_vor_einfuegen: "SIGNALE v2 (300000) : dédoublonnage dans l'ensemble résolu par glocke_empfaenger, retire une copie, n'en ajoute aucune",
 };
+// MA-TELEFON (26.12.2026) — par DÉFINITION : les lectures de `.drole` admises, et l'appel du Träger résolu qui doit les accompagner
+const DAZU = {
+  "20261226010600_traeger_dazu_1226.sql · zwilling_gespraech_oeffnen": { drole: ["p.drole = any (v_l)"], traeger: "unnest(v_l) d cross join lateral unnest(public.zwilling_hauptprofil_konten(d))" },
+  "20261226010600_traeger_dazu_1226.sql · tagesbericht_frist_erinnern_1225": { drole: ["p.drole = 'chefin'", "p.drole is distinct from 'chefin'"], traeger: "p.id = any (public.zwilling_hauptprofil_konten('chefin'))" },
+};
+const dazuZeuge = ({ drole, traeger }, body) => [...(body.includes(traeger) ? [] : ["le Träger résolu n'est pas demandé"]), ...(/\.drole\s*(=|\bin\b|\bis\b)/.test(drole.reduce((s, d) => s.replaceAll(d, ""), body)) ? ["une autre lecture de .drole"] : [])];
 // les profils d'un compte, seulement en GARDE DE DROIT (« a-t-il un profil du bureau », « est-il chefin / Leitung »)
 const GARDE = [
   /cardinality\(public\.zwilling_konto_profile\((?:\w+|auth\.uid\(\))\)\)\s*(=|>)\s*0/g,
@@ -117,6 +124,11 @@ const KONTO_PROFILE_1223 = {
   "20261223662000_zwilling_ja_nur_zustaendige_1223.sql · zwilling_ja_darf_fuer": ["recht", "qui peut dire Ja : le profil de l'étape, sa Vertretung, son Träger, la Leitung"],
   // Relues par FONCTIONS-2 le 24.12. (COORD, 20:42) :
   "20261224003300_planspiel_qm_woche_1224.sql · planspiel_qm_woche_lesen": ["ich", "GARDE DE DROIT : ich = auth.uid() ; 42501 si l'appelant n'est ni « qm » ni à la Leitung ; ne rend que des nombres, sans personne"],
+  // Relues par MA-TELEFON le 26.12. :
+  "20261224019400_betriebswerte_1225.sql · betriebswerte_lesen": ["ich", "GARDE DE DROIT : 42501 si l'appelant n'a aucun profil du bureau ; rend des réglages, sans personne"],
+  "20261224019800_planung_nur_einsatzleitung_1225.sql · zwilling_ja_darf_fuer": ["recht", "qui peut dire Ja (règle du 25.12) : planification à l'Einsatzleitung et à l'Administrator, sinon comme 662000"],
+  "20261224020800_ja_beim_fach_1225.sql · zwilling_ja_darf_fuer": ["recht", "qui peut dire Ja : le corps de 662000, sans l'exception de la planification"],
+  "20261226010600_traeger_dazu_1226.sql · zwilling_gespraech_gehoert_1226": ["recht", "qui peut ouvrir ou rejoindre la conversation d'un problème : un de ses profils, ou le Träger choisi ; aucune distribution"],
   "20261224009100_planspiel_lesungen_schnell_1224.sql · planspiel_teile_kurz_1224": ["stand", "« ich.profile » de l'appelant, derrière zwilling_buero_garde ou zwilling_regler_garde (auth.uid(), 42501) ; n'écrit que ses empreintes"],
 };
 //  « stand » : comme « ich », où « ich » ne vient QUE des deux gardes du bureau, et où la SEULE écriture admise est la table d'empreintes sans contenu.
@@ -129,7 +141,7 @@ const profilZeuge = (art, body) => {
   const f = [], rufe = [...body.matchAll(/zwilling_konto_profile\(([^()]*(?:\(\))?)\)/g)].map((m) => m[1].trim());
   if (/\b(insert\s+into|update\s+public|delete\s+from)\b|glocke_|notif/i.test(body)) f.push("écrit ou sonne");
   if (!rufe.length || rufe.some((a) => a !== ({ ich: "ich", eigen: "auth.uid()" }[art] || "p_uid"))) f.push("lit les profils d'un autre compte");
-  if (art === "ich" && !/\bich\s+uuid\s*(?::=\s*(?:public\.zwilling_(?:schirm_konto|zustand_garde)|auth\.uid)\(\))?\s*;/.test(body)) f.push("« ich » n'est pas l'appelant");
+  if (art === "ich" && !/\bich\s+uuid\s*(?::=\s*(?:public\.zwilling_(?:schirm_konto|zustand_garde)|auth\.uid)\(\)|:=\s*\(select auth\.uid\(\)\))?\s*;/.test(body)) f.push("« ich » n'est pas l'appelant");
   return f;
 };
 // C8 (rouges pose 1217) : depuis C14 37e3fff1a0 le filtre lit les profils de l'appelant comme le corps, par
@@ -150,6 +162,7 @@ const filtreC14Zeuge = (roh) => {
 // instantané client revu le 13.12 : chaque fichier lit `droles` pour un DROIT, une session, une trace ou une démo — aucune
 // distribution par l'addition (les distributions sont au serveur ; « Meine Schritte » : clé zwilling:mein_fokus_1208, 034100/034200)
 const CLIENT_DROLES = [
+  "src/lib/useTabellenKlingel1226.js",   // revue MA-TELEFON (26.12.2026) : même question que tabellen_klingel_buero, un compte du bureau ou non ; ouvre l'écoute d'un signal sans donnée, le serveur juge
   "src/AuthGate.jsx", "src/legacy/App.jsx", "src/lib/dev-harnisch.js", "src/lib/kvLeseRecht.js", "src/lib/lohnKontoProfile.js", "src/lib/lohnsaetze.js",
   "src/lib/profil-laden.js", "src/lib/rechte.js", "src/lib/reparatur/r8Testkonten.js", "src/lib/roles.js", "src/lib/verlauf.js",
   "src/ma/MaSchlank.jsx", "src/ma/maSchale.js", "src/modules/anschlaege/logic.js", "src/modules/diagnose/sammler.js",
@@ -198,6 +211,7 @@ const CLIENT_DROLES = [
   // revue A5 (24.12.2026) — quinze fichiers arrivés entre le 20 et le 23.12, relus un à un : un DROIT, une VISIBILITÉ, un AFFICHAGE ou une
   // PRÉDICTION de refus, pour les profils du compte connecté ; aucun travail adressé, aucune écriture par l'addition des profils
   "src/lib/vernetzung/wirkung/projekteHinweise1223.js",   // « droles » = la liste de TOUS les profils passée à la règle des Hinweise (comme son écran), pas les profils d'un compte
+  "src/modules/assistent/wissen/fragen-quellen/kommunikation.js",   // revue MA-TELEFON (26.12.2026) : « droles: [] », une liste vide passée au calcul ; aucun profil lu
   "src/modules/assistent/wissen/fragen-quellen/system.js",   // l'assistant : les colonnes lues de profiles (question « wer hat welches Profil »), le serveur juge la lecture
   "src/modules/notifications/andereProfile.js",   // les autres profils du même compte : leurs cloches à montrer (glocke:alle_profile_1223)
   "src/modules/notifications/components/NotificationBell.jsx",   // passe la liste à andereProfile.js ; la pastille compte ce qui est montré
@@ -236,10 +250,14 @@ describe("① garde statique : aucune distribution neuve par l'addition des drol
     expect(fehler).toEqual([]);
   });
   it("lire `.drole =` d'un profil (le principal SANS le Träger choisi) : seulement les fonctions revues", () => {
-    // Z4 (24.12.2026) : le corps de 005100 cherchait « p.drole = 'einsatzleiter' » ; 007400 le remplace par glocke_empfaenger. Le corps qui VIT est le dernier : lui ne doit plus rien chercher seul
-    const ersetzt = (x) => x.datei.startsWith("20261224005100_") && x.name === "team_anforderung_antwort_glocke" && F.filter((y) => y.name === x.name).pop() !== x;
-    const fehler = F.filter((x) => /\.drole\s*(=|\bin\b|\bis\b)/.test(x.body) && !DROLE_GLEICH_ERLAUBT[x.name] && !ersetzt(x)).map((f) => `${f.datei} · ${f.name}`);
+    // Le corps qui VIT est le dernier (Z4, 24.12.) : une définition remplacée depuis n'est plus jugée, celle qui la remplace l'est.
+    // MA-TELEFON (26.12.2026) : lire `.drole` reste permis à côté de zwilling_hauptprofil_konten (Träger choisi → principal → secondaire), qui AJOUTE à ce que le principal reçoit — dazuZeuge.
+    const letzte = new Map(F.map((y) => [y.name, y]));
+    const fehler = F.filter((x) => /\.drole\s*(=|\bin\b|\bis\b)/.test(x.body) && !DROLE_GLEICH_ERLAUBT[x.name] && letzte.get(x.name) === x && !(DAZU[`${x.datei} · ${x.name}`] && !dazuZeuge(DAZU[`${x.datei} · ${x.name}`], x.body).length)).map((f) => `${f.datei} · ${f.name}`);
     expect(fehler, "un profil → ses comptes passe par zwilling_hp_konten / zwilling_profil_konten / glocke_empfaenger").toEqual([]);
+  });
+  it("témoin 1226 : chaque profil lu en principal est aussi demandé à zwilling_hauptprofil_konten ; sans cela, il casse", () => {
+    for (const [k, dazu] of Object.entries(DAZU)) { const f = F.find((x) => `${x.datei} · ${x.name}` === k); expect(f, k).toBeTruthy(); expect(dazuZeuge(dazu, f.body)).toEqual([]); expect(dazuZeuge(dazu, f.body.replaceAll("zwilling_hauptprofil_konten", "x"))).not.toEqual([]); expect(dazuZeuge(dazu, `${f.body} select 1 from public.profiles p where p.drole = 'lohn'`)).not.toEqual([]); }
   });
   // le témoin : chaque `X.drole =` doit suivre `X.id = auth.uid()` (ou `X.id = ich`, ich := auth.uid()) dans LA MÊME requête —
   // aucun `select` ni `from` entre les deux (sinon un alias réutilisé dans une sous-requête voisine passerait ; audit t6 15:03)

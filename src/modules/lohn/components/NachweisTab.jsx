@@ -7,7 +7,7 @@
 // ============================================================
 import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { konfigImMonat } from "../bueroDatiert.js"; import { bueroNachweisEuro } from "../bueroNachweisEuro.js"; import { bueroEinsaetzeFuer } from "../../../lib/lohnSchalter1117b1e.js"; import { useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag, bueroKetteStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
-import { useQuery } from "@tanstack/react-query";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js"; import { nachweisQuellenStand, NACHWEIS_QUELLEN_TEXT, journalArtText, journalDatum, azkKorrekturSperre, nachweisUnlesbarNamen } from "./nachweis/schirmRegeln.js";   // 11.11.2026 · revue lohn2 (N-1..N-3) — EN FIN DE LIGNE : ce fichier est cité par numéro de ligne, rien ne se décale
@@ -378,7 +378,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
 
             {/* ---------- Tableau journalier ---------- */}
             <div className="table-scroll ts-karten" style={{ marginTop: 10, maxHeight: "none" }}>{/* A6 24.12 : der ganze Monat steht da ; im Rollkasten schien er am 19. zu enden */}
-              <table className="tbl tbl-karten lohn-tbl"><thead><tr>
+              <table className={"tbl" + karten(n.zeilen.length) + " lohn-tbl"}><thead><tr>
                 <th>{tt("Tag")}</th><th>{tt("Datum")}</th><th>{tt("als")}</th>
                 <th>{tt("von")}</th><th>{tt("bis")}</th><th className="r">{tt("Pause")}</th>
                 <th className="r">{tt("Std.")}</th><th className="r">{tt("ÜZ")}</th><th className="r">{tt("NZ")}</th>
@@ -519,7 +519,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
               <div className="ln-panel-t">{tt("AZK-Journal — jede Bewegung")}</div>
               {journal.length === 0
                 ? <div className="hint lohn-leer">{tt("Noch keine AZK-Bewegung: kein Monat lag über oder unter dem Vertragsvolumen.")}</div>
-                : <div className="table-scroll ts-karten"><table className="tbl tbl-karten lohn-tbl"><thead><tr>
+                : <div className="table-scroll ts-karten"><table className={"tbl" + karten(journal.length) + " lohn-tbl"}><thead><tr>
                     <th>{tt("Datum")}</th><th>{tt("Bewegung")}</th><th className="r">{tt("Std.")}</th>
                     <th>{tt("Grund")}</th><th>{tt("Schicht")}</th><th>{tt("Autor")}</th>
                     <th className="r">{tt("Saldo davor")}</th><th className="r">{tt("Saldo danach")}</th>

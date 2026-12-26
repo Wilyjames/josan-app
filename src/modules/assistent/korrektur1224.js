@@ -6,9 +6,9 @@
 //  Baustelle, motif, texte) dans l'ordre qui attend encore son « Ja » ; un mot de trop qu'on ne comprend pas, et la phrase suit son chemin
 //  d'hier. L'ordre corrigé repasse par la même porte, avec sa carte et son « Ja ». La mémoire est le fil de l'écran, rien à côté.
 // ============================================================
-import { planAlltag } from "./voll1224/planAlltag1225.js"; import { txt, klein, datumZahlen, maVon, orteIm, TAGWORT } from "./handelnBueroHilfe.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { ersatzFragen } from "./voll1224/planWorte.js"; import { notfallJetzt } from "./unterwegsUnfall.js";
+import { gehoertZusammen } from "./voll1224/smart1Sinn1225.js"; import { planAlltag } from "./voll1224/planAlltag1225.js"; import { txt, klein, datumZahlen, maVon, orteIm, TAGWORT } from "./handelnBueroHilfe.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { ersatzFragen } from "./voll1224/planWorte.js"; import { notfallJetzt } from "./unterwegsUnfall.js"; import { zahlWort } from "../../lib/assistent/namen1224.js";
 
-export const BEGINN = /^(?:nein|nee|nö|doch|halt|stopp|moment|ach|oh|quatsch|falsch|sorry|korrektur|korrigier\S*|änder\S*|ich\s+mein(?:e|te)|lieber|besser|sondern|stattdessen|mach\s+(?:daraus|es)|es\s+(?:ist|war))(?![\p{L}])[\s,.:!-]*/iu;
+export const BEGINN = /^(?:nein|nee|ne|nö|doch|halt|stopp|moment|ach|oh|quatsch|falsch|sorry|korrektur|korrigier\S*|änder\S*|ich\s+mein(?:e|te)|lieber|besser|sondern|stattdessen|mach\s+(?:daraus|es)|es\s+(?:ist|war))(?![\p{L}])[\s,.:!-]*/iu;
 /** MA-3 25.12 : « Warum möchtest du tauschen? » stand offen, « hab strom schlag gekriegt » wurde der Grund des Tauschs. Ein Verletzter, das Ende der Arbeit oder ein Satz über Wily ist nie die fehlende Angabe einer Karte. */
 export const EIGEN = /^es\s+gab\s+einen\s+unfall\b|^(?:du\s+)?verstehst\s+(?:mich|das|es)\b|^(?:rede|sprich)\s+|^(?:ich\s+)?(?:mache?\s+)?feierabend\b|^(?:ich\s+)?bin\s+(?:da|fertig|vor\s+ort)$/iu;
 /** Eine Frage ist nie die Antwort auf die Frage der Karte : « wie viele stunden hatte ich letzte woche » stand als « Was nicht stimmt » in einer Karte, bereit zum Senden. */
@@ -29,6 +29,19 @@ function zerlegen(satz) {
   return { kopf: txt(g ? vorn.slice(0, g.index) : vorn), grund: g ? txt(g[1]) : "", text };
 }
 const fuegen = ({ kopf, grund, text }) => `${txt(kopf)}${grund ? `, ${grund}` : ""}${text ? `: ${text}` : ""}`;
+/** « nein, 150 », « nein, auf 8 », « nein, drei », « nein, der 2er » : nur eine Zahl. Sie ersetzt die Zahl derselben Art im Auftrag ; stehen dort zwei, die passen, wird nicht geraten. S1 26.12 : die Karte über 100 € blieb stehen, und das Ja buchte den alten Betrag. */
+const ZAHL_NUR = /^(?:(auf|um|ab|bis|der|die|das|den|mit|nur|erst|genau|nummer|nr\.?)\s+)*(\d{1,6}(?:[.,:]\d{1,2})?|\p{L}+?)(er|te|ten|ter)?(?:\s+(?:stück|davon|mal|bitte))*$/iu, WAGEN_NR = /((?:^|\s)(?:bus|kombi|kastenwagen|kleinwagen|sprinter|transporter|lkw|pkw|wagen|auto)\s+)(\d{1,3})(?![\d.])/iu;
+function zahlSetzen(alt, r) {
+  const m = ZAHL_NUR.exec(r); if (!m) return null; const zahl = /^\d/u.test(m[2]) ? m[2] : zahlWort(m[2]); if (zahl === null) return null; const vor = klein(m[1] || ""), teil = (feld, re, wert) => (re.test(alt[feld]) ? { ...alt, [feld]: alt[feld].replace(re, wert) } : null);
+  if (m[3] || /^(?:der|die|das|den|nummer|nr\.?)$/u.test(vor)) { const w = teil("kopf", WAGEN_NR, (_, v) => `${v}${zahl}`) || teil("text", WAGEN_NR, (_, v) => `${v}${zahl}`); if (w) return w; if (m[3]) return null; }
+  const uhr = /((?:^|\s)(?:um|auf|ab|bis|gegen)\s+)(\d{1,2}(?:[:.][0-5]\d)?)((?:\s*uhr)?)(?![\d.,]|\s*(?:€|euro|stück|tage?|prozent|%))/iu, geld = /\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?(?=\s*(?:€|euro\b))|\d{1,6}(?:,\d{1,2})?(?=\s*(?:€|euro\b))/iu;
+  if (/^(?:auf|um|ab|bis)$/u.test(vor) || /:/u.test(m[2])) { const w = Number(String(zahl).split(/[:.]/u)[0]) < 25 && (teil("kopf", uhr, (_, a, _b, c) => `${a}${zahl}${c || " Uhr"}`) || teil("text", uhr, (_, a, _b, c) => `${a}${zahl}${c || " Uhr"}`)); if (w) return w; }
+  if (EURO.test(alt.kopf)) return teil("kopf", geld, () => String(zahl)); if (EURO.test(alt.text)) return teil("text", geld, () => String(zahl));
+  const ganz = `${alt.kopf}${alt.text ? `\u0001${alt.text}` : ""}`, l = []; for (const w of ganz.matchAll(/[\p{L}\d][\p{L}\d.:-]*/gu)) { const n = /^\d{1,6}$/u.test(w[0]) ? 1 : /^(?:ein|eine|einen|einer|eins)$/iu.test(w[0]) ? 0 : /^\p{L}+$/u.test(w[0]) && zahlWort(w[0]) !== null; const da = ganz.slice(0, w.index); if (n && !/(?:kw|jahr|20\d\d|von|vom|januar|februar|\d\.)\s*$/iu.test(da) && !WAGEN_NR.test(`${da.slice(-14)}${w[0]}`)) l.push([w.index, w[0]]); }
+  if (l.length !== 1) return null; const [i, w] = l[0], neu = `${ganz.slice(0, i)}${/^\d/u.test(m[2]) ? zahl : m[2]}${ganz.slice(i + w.length)}`.split("\u0001"); return { ...alt, kopf: neu[0], text: neu[1] || "" };
+}
+/** « nein, 4 », und zwei Zahlen stehen im Auftrag : Wily rät nicht und sagt, dass sich nichts geändert hat. */
+export const nurZahl = (q) => { const r = txt(q).replace(/[\s.!]+$/u, ""), n = r.replace(/^(?:(?:nein|nee|ne|nö|doch|quatsch|falsch|sorry|korrektur|lieber|besser|sondern|ach|oh)(?![\p{L}])[\s,.:!-]*)+/iu, ""); return n !== r && /^(?:(?:auf|um|ab|bis|nur|erst|genau)\s+)*\d{1,6}(?:[.,:]\d{1,2})?$/iu.test(n); };
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const wortRe = (w) => new RegExp(`(^|[\\s,])${esc(w)}(?=$|[\\s,.!?])`, "iu");
 const leuteVon = (welt) => (welt && welt.ma && Array.isArray(welt.ma.stamm) ? welt.ma.stamm : maVon(welt)); const orteVon = (welt) => orteIm(welt && welt.ma && Array.isArray(welt.ma.weeks) ? { data: { weeks: welt.ma.weeks } } : welt);
@@ -50,6 +63,7 @@ export function korrigiert(q, x, { welt = null } = {}) {
   const frage = b.blockiert ? txt(((b.pruefungen || []).filter((p) => p && !p.laeuft && /\?/u.test(txt(p.text))).at(-1) || {}).text) : ""; const dazu = !b.blockiert && !!b.auftrag && r.split(/\s+/u).length < 6 && /^(?:nur\s+|erst\s+)?(?:bis|ab|vom|am|um)\s/iu.test(r);   // A5 25.12 : « ich bin krank », dann « bis freitag » : derselbe Auftrag, genauer gesagt
   if (!gesagt && !frage && !dazu) return null;
   const alt = zerlegen((b.buero && b.buero.satz) || (x.text || "")), neu = { ...alt }; if (!alt.kopf) return null; let rest = r;
+  if (gesagt && !frage) { const z = zahlSetzen(alt, r); if (z) { const satz = fuegen(z); return klein(satz) === klein(fuegen(alt)) ? null : { satz }; } }
   const nr = /(?:^|\s)Nummer\s+\d/u.test(frage) ? /^(?:die\s+)?(?:(?:nummer|nr\.?)\s*)?(\d{1,2})$/iu.exec(r) : null, blatt = /^Welcher\s+Scan\b/u.test(frage) && /^\S.*\.(?:pdf|jpe?g|png|heic|tiff?)$/iu.test(r);   // « Nummer 2 », ou le nom du fichier : le choix dans la liste montrée
   if (nr || blatt) { const wort = nr ? `, Nummer ${nr[1]}` : ` ${r}`, NR = /,?\s*\bNummer\s*\d{1,2}\b/iu, wo = neu.text && nr ? "text" : "kopf"; neu[wo] = `${nr ? neu[wo].replace(NR, "") : neu[wo]}${wort}`; return { satz: fuegen(neu) }; }
   const nimm = (re) => { const m = re.exec(rest); if (!m) return null; rest = `${rest.slice(0, m.index)} ${rest.slice(m.index + m[0].length)}`; return m; };
@@ -108,6 +122,7 @@ const tagMit = (l, r) => { const t = RAUS_REIN.test(r) && !TAG_IN.test(r) ? TAG_
 /** Un ordre, puis un autre. Après « : » le texte appartient au message : seule une vraie fin (« . Dann … », « und dann … ») l'arrête. `null` : une seule phrase. */
 export function teileOrdre(q, istOrdre, welt = null) {
   const s = txt(q); if (s.length > 600 || /\?\s*$/u.test(s) || !TUN.test(s) || ersatzFragen(s) || (welt && planAlltag(s, { welt }))) return null;   /* A1 25.12 : « sag … ab und schick die Leute nach … » : der Plan liest den ganzen Satz (voll1224/planAlltag1225.js) */ const c = s.search(/:\s/u);
+  if (gehoertZusammen(s, welt)) return null;   // SMART-1 26.12 (smart1Ganz1226.js) : seine Frage nennt schon beide Teile
   for (const m of s.matchAll(WEICH)) {
     const wort = /^[\p{L}\d]/u.test(m[0]) ? /^[\p{L}\d]+[)“"]?/u.exec(m[0])[0].length : 0, l = txt(s.slice(0, m.index + wort)); let r = txt(s.slice(m.index + m[0].length)); if (c >= 0 && m.index > c && !/und\s+(?:dann|danach|außerdem|anschließend)|[.!;]\s+(?:und|dann|danach|außerdem|anschließend)\s/iu.test(m[0])) continue;
     if (!TUN.test(l) || !TUN.test(r) || !istOrdre(l) || (/\bersatz\b/iu.test(l) && /^(?:plan|setz|trag|teil)\S*\s+(?:ihn|ihm|sie|den|die)\b.*\b(?:ein|rein)[\s.!]*$/iu.test(r))) continue; const p = personenImSatz(l.split(/:\s/u)[0], leuteVon(welt)), kopf = r.split(/:\s/u)[0]; if (p.personen.length === 1 && /\b(?:ihn|ihm|ihr)\b/iu.test(kopf)) r = r.replace(/\b(?:ihn|ihm|ihr)\b/iu, () => p.personen[0].name);

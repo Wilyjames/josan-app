@@ -4,8 +4,8 @@
 //  (vorlesen, kopieren, Quelle, 👍 👎) et l'heure. « Verstanden · Gemeint … », la source et la provenance sont derrière l'icône « Quelle ».
 //  Mêmes données, mêmes gestes, mêmes ancres que la réponse d'hier : seul l'ordre et l'habit changent (ruhig.css). Ce composant n'écrit rien.
 // ============================================================
-import { Fragment, useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { Fragment, useEffect, useRef, useState } from "react"; import { zielWuenschen } from "../../../lib/navigation/zielWunsch1226.js";
+import VorschlagMarke from "../../gemeinsam/VorschlagMarke1226.jsx"; import { tt } from "../../../i18n.js";
 import { BLOCK_SICHTBAR, gliedern } from "../../../lib/assistent/lesart.js";
 import { URTEIL } from "../../../lib/assistent/rueckmeldung.js";
 import Loesungen from "../../../components/loesen/Loesungen.jsx";
@@ -36,7 +36,7 @@ function Geste({ x, wort = "", G }) {
     ? <a className={klasse} data-anker={anker} aria-label={name} href={x.href} {...(/^https:/.test(x.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{text}</a>
     : <button type="button" className={klasse} data-anker={anker} aria-label={name} disabled={G.laeuft || !!x.refus} title={x.refus ? tt(x.refus.text) : (x.titelDossier || "")} onClick={() => G.tun(x)}>{text}</button>;
 }
-const Satz = ({ t }) => { if (t.length < 16) return <span className="jr-fest">{mitTelefon(t)}</span>; const l = aufgezaehlt(t); return l ? l.map((x, i) => <span key={i}><span className="jr-fest">{x}{i < l.length - 1 ? "," : ""}</span> </span>) : mitTelefon(t); };
+const Satz = ({ t }) => { if (t.includes("\n\n")) return <span className="jr-blatt" style={{ whiteSpace: "pre-line" }}>{t}</span>; if (t.length < 16) return <span className="jr-fest">{mitTelefon(t)}</span>; const l = aufgezaehlt(t); return l ? l.map((x, i) => <span key={i}><span className="jr-fest">{x}{i < l.length - 1 ? "," : ""}</span> </span>) : mitTelefon(t); };
 
 /** Ein Ding. Ein langer Fall (mehrere Zeilen) zeigt zuerst, was zählt ; der Rest auf Wunsch. */
 function Zeile({ z, n, geld, onTun, gesten, G }) {
@@ -73,6 +73,10 @@ async function inAblage(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
+/** 26.12. (ordre du Chef) : une réponse qui propose un plan ou un Ersatz porte la même étiquette que la carte de Smart. Rien n'y est inscrit : le Ja vient après. */
+const SCHLAEGT_VOR = new Set(["zwilling_ersatz", "zwilling_wege", "zwilling_drei_plaene"]), VORSATZ = /^Vorschlag, (\p{L})/u;
+const istVorschlag = (f) => f.art === "antwort" && !f.fertig && (f.saetze || []).some((s) => SCHLAEGT_VOR.has(s.block) || (s.kopf && VORSATZ.test(s.text)));
+
 /**
  * @param {object}   p.eintrag    der Eintrag des Gesprächs
  * @param {string}   p.zeit       die Uhrzeit, schon lesbar
@@ -81,10 +85,11 @@ async function inAblage(text) {
  * @param {function} p.onAendern  (satz) : der angenommene Satz kommt ins Feld
  * @param {object}   p.urteil     { wert, geben } oder null (dann keine Daumen)
  */
+const DATEI_KNOPF = new Set(["als-excel", "als-pdf", "schichtliste"]);
 export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste, relais = null, onRelais = null, gehZu = null, verstanden = null, extra = null, onAendern = null, urteil = null, kennzahl = null }) {
   const [quelle, setQuelle] = useState(false), [kopiert, setKopiert] = useState(null), uhr = useRef(0);
   useEffect(() => () => clearTimeout(uhr.current), []);
-  const { f } = eintrag, g = gliedern(f), wartet = !!(eintrag.denkt || f.wartet), annahme = angenommen(eintrag), loest = !g.rueckfrage && !!f.loesen && loestAn();
+  const { f } = eintrag, g = gliedern(f), wartet = !!(eintrag.denkt || f.wartet), vor = istVorschlag(f), annahme = angenommen(eintrag), loest = !g.rueckfrage && !!f.loesen && loestAn();
   const gesten = (f.gesten || []).filter((x) => !(f.loesen && loestAn() && x.art === "auftrag")), vorschlaege = loest && !f.fertig ? [] : f.vorschlaege || [];
   const quellen = [...new Set([g.kopf && g.kopf.quelleText, ...g.bloecke.flatMap((b) => b.quellen)].filter(Boolean))], ansicht = f.herkunft && f.herkunft.ansicht && typeof gehZu === "function" ? f.herkunft.ansicht : null;
   const hatVerstanden = !!(verstanden && eintrag.e && Array.isArray(eintrag.e.verstanden) && eintrag.e.verstanden.length), hatQuelle = !!(quellen.length || f.herkunft || hatVerstanden);
@@ -92,15 +97,17 @@ export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kann
   const G = { laeuft, tun: (x) => onGeste(eintrag, x) };
   const kopieren = async () => { const ok = await inAblage(alsText(g)); setKopiert(ok); clearTimeout(uhr.current); uhr.current = setTimeout(() => setKopiert(null), 2200); };
   const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
-  const zeileTun = (t) => (t.ziel ? typeof gehZu === "function" && gehZu(t.ziel) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }));
-  if (loest && f.uebersicht && f.fertig) return <Vorbereitet f={f} druecken={eintrag.loesenJa || undefined} onVorschlag={(v) => onVorschlag(eintrag, v)} lesen={kannLesen ? { tun: onLesen, an: spricht } : null} />;
+  const zeileTun = (t) => (t.ziel ? typeof gehZu === "function" && gehZu(zielWuenschen(t.ziel)) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }));
+  const datei = gesten.some((x) => DATEI_KNOPF.has(x.id));   // A1 26.12 : wer « als Excel » sagt, bekommt die Antwort mit ihrem Datei-Knopf, nicht nur « Was jetzt? »
+  if (loest && f.uebersicht && f.fertig && !datei) return <Vorbereitet f={f} druecken={eintrag.loesenJa || undefined} onVorschlag={(v) => onVorschlag(eintrag, v)} lesen={kannLesen ? { tun: onLesen, an: spricht } : null} />;
   const leseWort = tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen");
   return (
     <article className="jr" data-anker={anker} data-art={f.art}>
       <span className="jr-w" aria-hidden="true">{tt("W")}</span>
-      <div className="jr-in">
+      <div className="jr-in" data-vorschlag={vor ? "" : undefined}>
+        {vor ? <VorschlagMarke /> : null}
         {annahme ? <p className="jr-annahme" data-anker="assistent.annahme">{tt("Ich habe")} „{annahme}“ {tt("verstanden.")}{onAendern ? <> <button type="button" onClick={() => onAendern(annahme)}>{tt("Ändern")}</button></> : null}</p> : null}
-        {g.kopf ? <p className="jr-kopf" data-anker={g.kopf.grenze ? "assistent.grenze" : "assistent.satz"}>{mitTelefon(g.kopf.text)}</p> : null}
+        {g.kopf ? <p className="jr-kopf" data-anker={g.kopf.grenze ? "assistent.grenze" : "assistent.satz"}>{mitTelefon(vor ? g.kopf.text.replace(VORSATZ, (_, b) => b.toUpperCase()) : g.kopf.text)}</p> : null}
         {bloecke.map((b) => <Zeilen key={b.id} b={b} onTun={zeileTun} inZeile={inZeile} G={G} />)}
         {g.hinweise.length ? <div className="jr-hinweise" data-anker="assistent.hinweise">{g.hinweise.map((s, i) => <p key={i} data-anker="assistent.grenze">{s.text}</p>)}</div> : null}
         {g.rueckfrage ? <p className={g.kopf ? "jr-frage" : "jr-kopf"} data-anker="assistent.rueckfrage">{g.rueckfrage.text}</p> : null}
@@ -135,7 +142,7 @@ export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kann
             {verstanden}
             {f.herkunft ? <Herkunft herkunft={f.herkunft} titel="Woher kommt diese Antwort?" gleichOffen /> : null}
             {kennzahl && kennzahl.anteilHilfreich != null ? <p data-anker="assistent.kennzahl">{kennzahl.anteilHilfreich}% {tt("hilfreich")}. {tt("Diese Zahl zählt dieses Gerät.")}</p> : null}
-            {ansicht ? <button type="button" className="jr-klein" data-anker="assistent.woher-quelle" onClick={() => gehZu({ view: ansicht })}>{tt("Zur Quelle")}</button> : null}
+            {ansicht ? <button type="button" className="jr-klein" data-anker="assistent.woher-quelle" onClick={() => gehZu(zielWuenschen(f.herkunft.ziel || { view: ansicht }))}>{tt("Zur Quelle")}</button> : null}
           </div>
         ) : null}
       </div>

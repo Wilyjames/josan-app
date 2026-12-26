@@ -30,7 +30,7 @@ function useFormularSichtbar(offen) {
 }
 import { tt, ttSatz } from "../../../i18n.js"; import LetzteUebergaben from "./LetzteUebergaben1223.jsx"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; /* ressourcen:info_1223 */ import FuhrparkZwillingPanel from "../../zwillingRegler/verhalten/FuhrparkZwilling.jsx";   /* Z1 F5b (13.12) : Fahrzeug aus dem Plan, TÜV/Führerschein/Versicherung vor der Schicht, Schaden, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx"; import AnfrageZuordnen from "./AnfrageZuordnen.jsx"; import ReparaturFreigabe from "./ReparaturFreigabe.jsx"; import { gf11ReparaturFreigabeAn } from "../reparaturFreigabe.js"; import { fz02An } from "../fz02Schalter.js";   /* FZ-02 */   // 11.11 · Lot E
-import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js"; import { gleichzeitigAn, istGleichzeitig, gleichzeitigAufloesen, GLEICHZEITIG_MELDUNG } from "../gleichzeitig.js"; import GleichzeitigFrage from "./GleichzeitigFrage.jsx";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js"; import { gleichzeitigAn, istGleichzeitig, gleichzeitigAufloesen, GLEICHZEITIG_MELDUNG } from "../gleichzeitig.js"; import GleichzeitigFrage from "./GleichzeitigFrage.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { Erklaerung, Kurz } from "../../gemeinsam/Platz1223.jsx"; import { platzAn } from "../../gemeinsam/platz1223.js";   /* ressourcen:platz_1223 */
 import { herkunftText } from "../../../lib/herkunft.js"; import { baldTage, warnText } from "../../../lib/warnFristen1225.js";
 import { dateLabel, isoDay, dayDate, heuteIso, berlinTag, monthKey as monthKeyLokal } from "../../../lib/dates.js";
@@ -1000,7 +1000,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {   // REV-F
             que la maison emploie deja (Datencenter, Material, LN) : chaque
             cellule dit son en-tete par `data-l`, le tableau du bureau ne
             bouge pas d un pixel. */}
-        <div className="table-scroll tbl-karten"><table className="tbl">
+        <div className={"table-scroll" + karten(liste.length)}><table className="tbl">
           <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Nr.")}</th><th>{tt("Klasse")}</th><th>{tt("Gültig bis")}</th><th>{tt("Status")}</th><th>{tt("Privatauto")}</th><th className="no-print" /></tr></thead>
           <tbody>{liste.map((m) => {
             const f = (fp.fuehrerscheine || {})[m.id];
@@ -1240,7 +1240,7 @@ function ProtokollListe({ kopf = null, fp, toast, drole = "", schreibRechte = nu
           parking : sous 620 px chaque ligne devient une carte nommee, par la
           meme enveloppe `.table-scroll.tbl-karten` que le reste de la maison.
           Au bureau, rien ne change. */}
-      <div className="sec-b"><KopfWocheZeile filter={wf} n={treffer.length} von={gesucht.length} Knopf={LeseKnopf} />{!gesucht.length && <p className="hint" data-anker="fp.protokolle-keine-treffer">{tt("Keine Protokolle zu dieser Suche.")}</p>}<div className="table-scroll tbl-karten" hidden={!liste.length || undefined}><table className="tbl">
+      <div className="sec-b"><KopfWocheZeile filter={wf} n={treffer.length} von={gesucht.length} Knopf={LeseKnopf} />{!gesucht.length && <p className="hint" data-anker="fp.protokolle-keine-treffer">{tt("Keine Protokolle zu dieser Suche.")}</p>}<div className={"table-scroll" + karten(liste.length)} hidden={!liste.length || undefined}><table className="tbl">
         <thead><tr><th>{tt("Datum")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Art")}</th><th>{tt("Mitarbeiter")}</th><th className="r">km</th><th>{tt("Tank")}</th><th>{tt("Ort")}</th><th /><th className="no-print" /></tr></thead>
         <tbody>{liste.map((p) => (<tr key={p.id} data-fuhrpark-key={p.id}>
           <td className="fns" data-l={tt("Datum")} style={{ whiteSpace: "nowrap" }}>{dateLabel(new Date(p.ts))}</td>
@@ -1610,7 +1610,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
               ligne avec son etiquette, tiree de `data-label`). Au bureau,
               rien ne bouge — c'est le meme tableau. */}
           <div className="table-scroll">
-            <table className="tbl tbl-karten">
+            <table className={"tbl" + karten(alle.length)}>
               <thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Status")}</th><th>{tt("TÜV bis")}</th><th>{tt("Erinnerung")}</th></tr></thead>
               <tbody>
                 {alle.map((f) => {
@@ -1977,7 +1977,7 @@ function FahrtenTab({ kopf = null, fp, mitarbeiter, data, drole = "" }) { useIns
                 sur sa ligne avec son etiquette. */}
             {fahrten.length > 0 && (
               <div className="table-scroll">
-                <table className="tbl tbl-karten">
+                <table className={"tbl" + karten(fahrten.length, 2, true)}>
                   <thead><tr><th>{tt("Datum")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Strecke / Zweck")}</th><th className="r">{tt("km")}</th><th className="r">{tt("Betrag")}</th><th>{tt("Quelle")}</th></tr></thead>
                   <tbody>
                     {fahrten.map((fa) => (
@@ -2062,7 +2062,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
       {/* 05.09.2026, vague PREMIUM (loi II) — sept colonnes de contrat : sous
           620 px la ligne devient une carte nommee (`data-l`), au bureau rien
           ne change. */}
-      <div className="table-scroll tbl-karten" style={{marginTop:10}}><table className="tbl"><thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Versicherungsnummer")}</th><th>{tt("Zeitraum")}</th><th className="r">{tt("Beitrag")}</th><th className="r">{tt("Bis Januar")}</th><th>{tt("Status")}</th><th/></tr></thead><tbody>
+      <div className={"table-scroll" + karten(lf.liste.length)} style={{marginTop:10}}><table className="tbl"><thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Versicherungsnummer")}</th><th>{tt("Zeitraum")}</th><th className="r">{tt("Beitrag")}</th><th className="r">{tt("Bis Januar")}</th><th>{tt("Status")}</th><th/></tr></thead><tbody>
         {lf.liste.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id} data-fuhrpark-key={v.id}><td className="b" data-l={tt("Fahrzeug")}><LinienIcon name="auto" size={16} className="zeile-ic" /> {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className={"kf-chip "+(auditFix1208An()?versicherungStatusFarbe(v.status):"gruen")}>{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button aria-label={tt("Bearbeiten")} className="linkbtn" onClick={()=>setForm({...v})}>{fzI("✎", { allein: true })}</button> <button aria-label={tt("Löschen")} className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>{fz4I("🗑", { allein: true })}</button></td></tr>;})}
       </tbody></table></div>
     </div>
@@ -2171,7 +2171,7 @@ function KfzKostenTab({ kopf = null, fp, toast }) {
         {/* 05.09.2026, vague PREMIUM (loi II) — la colonne qu on vient lire
             ici est le MONTANT, et c etait la derniere du glissement. Sous
             620 px chaque position devient une carte nommee. */}
-        <div className="table-scroll tbl-karten" style={{ marginTop: 10 }}>
+        <div className={"table-scroll" + karten(lf.liste.length)} style={{ marginTop: 10 }}>
           <table className="tbl">
             <thead><tr><th>{tt("Kostenart")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Bezeichnung")}</th><th>{tt("Datum")}</th><th className="r">{tt("Betrag")}</th><th /></tr></thead>
             <tbody>

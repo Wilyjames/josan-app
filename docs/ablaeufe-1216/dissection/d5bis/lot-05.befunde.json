@@ -648,7 +648,7 @@
       "id": "lohn_ereignis_start",
       "art": "garde_1",
       "deckel": 1,
-      "beleg": "src/modules/zwillingRegler/leitstand/simulator.js:394",
+      "beleg": "src/modules/zwillingRegler/leitstand/simulator.js:396",
       "text_de": "Server meldet Ereignis-Ketten mit Lohn als 'nie automatisch'",
       "als_regler_de": "Regler 'Lohn-Ketten' Standard 1, Obergrenze serverseitig"
     },

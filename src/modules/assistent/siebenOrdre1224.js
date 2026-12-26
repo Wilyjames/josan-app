@@ -5,7 +5,7 @@
 //  l'impératif écrit en entier. Ici la phrase courte DEVIENT cette phrase ; le geste garde sa carte, son droit, ce qui lui manque et son « Ja ».
 //  RIEN N'EST ÉCRIT ICI. Une question n'est jamais un ordre ; un nom, une date ou une quantité qui n'est pas dit n'est jamais ajouté.
 // ============================================================
-import { hausFahrtOrdre } from "./hausFahrtOrdre1224.js";
+import { hausFrage } from "./voll1224/hausFrei1226.js"; import { allesGesagt } from "./voll1224/nichtsVerloren1226.js"; import { hausFahrtOrdre } from "./hausFahrtOrdre1224.js";
 import { istA5HausOrdre } from "./voll1224/haus-a5b.js";
 import { flachSatz, woerterKlar, istSieben, siebenFrage } from "../../lib/assistent/gesprochenSieben1224.js";
 import { fahrzeugeImSatz, fahrzeugRufname } from "../../lib/assistent/fahrzeugImSatz.js";
@@ -62,6 +62,7 @@ const LESER = {
     return null;
   },
   material({ t, klar, p, ort, welt }) {
+    if (/\bcheck ?-?in\b/.test(t)) return null;
     const inv = liste((wissen(welt, "r_material") || {}).inventar).filter((a) => a && !a.deletedAt).map((a) => txt(a.name)), a = einer(t, inv), n = a ? menge(t, a) : "", z = zeitWorte(klar);
     if (/\bruckgaben?\b|\bzuruck\w*/.test(t) && p && /\b(?:erinnere?|erinnern|mahne?n?|sag|schreib)\b/.test(t)) return `Erinnere ${p} an die Rückgabe`;
     if (/\b(?:zuruckgebracht|zuruckgegeben|abgegeben|zuruckgeliefert|wieder abgegeben|ruckgabe\b.*\b(?:ver)?buchen)\b|\bzuruck$/.test(t) && !/\bnicht\b/.test(t) && (p || a)) return /^hol|^nimm/.test(t) ? null : fuge("Hol", n, a || "das Material", p ? `von ${p}` : ort ? `von ${ort}` : "", "zurück");
@@ -70,6 +71,7 @@ const LESER = {
       const wort = a || txt(klar.replace(/[.!\s]*$/u, "").replace(/,?\s+(?:das\s+)?bitte\s+(?:melden|eintragen|vermerken|notieren|buchen|aufnehmen)$/iu, "").replace(/\s+(?:ist|sind|wurden?|worden|gerade|jetzt|leider|haben wir|hab ich|habe ich|kaputt|defekt|beschädigt|zerbrochen|gegangen|geklaut|gestohlen|verschwunden|verloren|weg|futsch|hin)(?=\s|$)/giu, "").replace(/^(?:das|die|der|ein|eine|einen|unser|unsere)\s+/iu, "")); if (!wort || wort.split(" ").length > 4) return null;
       const vor = (/(?:^|\s)(ein|eine|der|die|das|unser|unsere)\s/iu.exec(klar) || [])[1]; return `${vor ? `${gross(vor.toLowerCase())} ` : ""}${gross(wort)} ist ${/geklaut|gestohlen|verschwunden|verloren|weg$/.test(schaden) ? "weg" : "kaputt"}`;
     }
+    if (/\b(?:losch\w*|stornier\w*|storno|stopp\w*|streich\w*|abbestell\w*|gestoppt)\b/.test(t)) return null;   // SMART-1 26.12 : « lösch die Aufgabe … nachbestellen » bestellte sonst
     if (/\b(?:bestell\w*|nachbestell\w*|kauf\w*|order\w*|nachkaufen)\b/.test(t) || (/\bbrauche?n?\b/.test(t) && /\b(?:wir|ich)\b/.test(t) && /\b(?:neue\w*|mehr|nachschub)\b/.test(t))) return a ? fuge("Bestell", n, a, "nach") : null;
     if (a && (p || ort) && !/\b(?:hat|hatte|bestand|nicht|bedarf)\b|\bvon .* nach |\b(?:umlager\w*|geklaut|gestohlen|verbraucht|geliefert|lieferung|repariert)\b/.test(t) && (n || /\b(?:gib|gebt|schick\w*|bring\w*|liefer\w*|bekommt|kriegt|braucht|pack\w*|rausgeben|ausgeben|geben)\b/.test(t))) return p ? fuge("Gib", p, n, a, ort ? `für ${ort}` : "", z) : fuge("Gib", n, a, "aus für", ort, z);
     return null;
@@ -145,7 +147,10 @@ const LESER = {
 };
 
 /** L'ordre court d'un des sept profils, écrit comme son geste le lit ; `null` : ce n'en est pas un, ou il est déjà écrit ainsi. */
-export function siebenOrdre(q, { welt = null, kontext = null } = {}) {
+/** « Besprechung mit InfraGo am 12.01., trag mir das in den Kalender » : eine Erinnerung für mich, keine Vorbereitung (A4 26.12). */
+const eigenerTermin = (q, o) => { const s = /besprechung|meeting|termin|treffen|gespräch|telefonat|begehung/iu.test(q || "") ? hausFrage(q, { welt: o.welt, jetzt: o.jetzt || new Date(), drole: o.kontext && o.kontext.drole }) : null; return s && s.startsWith("Erinner mich") ? s : null; };
+export const siebenOrdre = (q, o = {}) => eigenerTermin(q, o) || (/^erinner mich am \d\d\.\d\d\.\d{4}.*\san:\s/iu.test(q || "") ? null : allesGesagt(siebenRoh(q, o), q, o));   // A4 26.12 : der Satz nennt alles, was gesagt wurde (nichtsVerloren1226.js)
+function siebenRoh(q, { welt = null, kontext = null } = {}) {
   const drole = kontext && kontext.drole, roh = txt(q); if (!istSieben(drole) || !roh || roh.length > 200 || /\?\s*$/u.test(roh)) return null;
   if (drole === "unterkunft" || drole === "fahrgemeinschaft") { const h = hausFahrtOrdre(roh, { welt, kontext }); if (h) return h === roh ? null : h; }
   if (istA5HausOrdre(roh) || (drole === "fahrgemeinschaft" && /^(?:bitte\s+)?(?:pass|prüf|kontrollier|korrigier|aktualisier|gleich)\S*\s.*\bplan\b/iu.test(roh))) return null;   // « Setz Max morgen in das Auto von Erika » hat seinen eigenen Auftrag (voll1224/haus-a5.js, haus-a5b.js) : der Satz bleibt, wie er gesagt ist (A5, 24.12.)

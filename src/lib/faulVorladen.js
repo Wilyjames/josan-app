@@ -76,7 +76,7 @@ const fensterJetzt = () => (typeof window !== "undefined" ? window : null);
  *  dit « 2g » : pas de départ du tout. L'écran se charge alors à son ouverture, comme tout autre. */
 export const LANGSAM_MS = 4000;
 let reihe = null, langsam = false;
-const zweiG = () => { try { return /2g$/.test(navigator.connection?.effectiveType || ""); } catch { return false; } };
+const zweiG = () => { try { return !!navigator.connection && /2g$/.test(navigator.connection.effectiveType || ""); } catch { return false; } };
 /** 26.12.2026 (A5) : le réseau se mesure sur ce que la page a déjà reçu (octets, divisés par le temps où quelque chose était en route) ; null = trop peu pour le dire. Sous LANGSAM_KBIT, un grand
  *  fichier (l'assistant, 2 Mo) ne tient pas dans LANGSAM_MS : il partait, était lâché, et ce qui était déjà en route bouchait la ligne devant l'appui suivant. */
 export const LANGSAM_KBIT = 4000;

@@ -8,7 +8,7 @@
 //  Lecture (réglages + 4 semaines) à l'OUVERTURE de la carte seulement — jamais au rendu du Cockpit ; « nicht gelesen » quand
 //  elle manque, jamais « in Ordnung ». Les plafonds sont affichés, jamais réglés ici.
 // ============================================================
-import { useEffect, useId, useMemo, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
+import { useEffect, useId, useMemo, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -62,7 +62,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
     let v;
     try { [v] = await Promise.all([verlaufRepo.verlauf(28), lesenK()]); } catch { v = null; }
     setVerlauf(v && !istFehler(v) && typeof v === "object" ? v : null);
-  };
+  }; useTabellenRuf(/^netz_(signal_kanaele|motor_einstellungen)$/, laden, offen && verlauf !== undefined);
   useEffect(() => {
     if (!offen || verlauf !== undefined) return undefined;
     let ab = false;
