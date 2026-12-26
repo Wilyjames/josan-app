@@ -128,10 +128,16 @@ async function leserHier(namen) {
   if (!ohrLeserAn()) return null; const [w, { trainiertLaden }] = await Promise.all([import("../../lib/stimme/anfangWort1226.js"), import("./trainiert1225.js")]), m = await trainiertLaden(); if (!m || typeof m.klassen !== "function") return null;
   return { ...w, liest: (s) => m.klassen(s, { drole: namen ? "buero" : null })[0] || null, gleich: m.gleich };
 }
+/** Ein Name des Plans, nur ähnlich gehört (lib/stimme/namenNah1226.js) : Wily fragt mit dem richtigen Namen. Alles bleibt auf dem Gerät. */
+async function nameHier(u, { T, unsicher, namen }) {
+  if (!ohrLeserAn() || !namen || !(namen.personen || []).length) return u; const [w, { klein }] = await Promise.all([import("../../lib/stimme/namenNah1226.js"), import("../../lib/stimme/fernSatz1225.js")]);
+  gebaut.namen ||= w.namenModell(gebaut.haus, gebaut.worte); return w.namenFragen(u, { text: T, klein: klein(T), modell: gebaut.namen, unsicher });
+}
 /** Der Text des Servers, HIER gerichtet : mit den Namen und Sätzen, die dieses Gerät schon kennt, und mit dem, was es selbst gehört hat (`v`). → { text, mehr }, { schlecht } (beide Ohren hörten Verschiedenes, keines einen Satz) oder null. */
 export async function fernRichten({ t, v = null, namen = null, geraet = null }) {
   const [{ fern, haus }, { textAufbereiten, ordreRichten }, { kernSchreiben }] = await Promise.all([fernBereit(namen, geraet), import("./stimmeGeraet.js"), import("../../lib/stimme/kernSatz1226.js")]);
-  const T = einmal(t), sag = (x) => kernSchreiben(mitKomma(ordreRichten(textAufbereiten(befehl(haus.liste.zurueck(x)))))), u = fern.zusammen(T, v), unsicher = u.unsicher || (!!u.server && zuletzt.guete !== null && zuletzt.guete < UNSICHER && zuletzt.text === String(t).trim());
+  const T = einmal(t), sag = (x) => kernSchreiben(mitKomma(ordreRichten(textAufbereiten(befehl(haus.liste.zurueck(x)))))), u0 = fern.zusammen(T, v), unsicher = u0.unsicher || (!!u0.server && zuletzt.guete !== null && zuletzt.guete < UNSICHER && zuletzt.text === String(t).trim());
+  const u = await nameHier(u0, { T, unsicher, namen }).catch(() => u0);
   const l = (unsicher && !u.vomGeraet) || u.art === "frage" ? await leserHier(namen).catch(() => null) : null;
   const hier = (x) => (l && unsicher && !u.vomGeraet && l.anfangRichten(x, { ...l, kennt: gebaut.worte ? (y) => gebaut.worte.has(y) : null })) || x;   // « Von kommt mein Lohn » → « Wann kommt mein Lohn »
   if (u.art === "gut") return { text: hier(u.vomGeraet ? v.text : u.server ? ordreRichten(T) : sag(u.text)), mehr: { server: true, ...(unsicher ? { unsicher: true } : {}), ...(u.server && !flussAn() ? {} : { sofort: true }) } };
