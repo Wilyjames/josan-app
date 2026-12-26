@@ -1,0 +1,12 @@
+// Abnahme 92 · Der Stil darf die Seite nicht bremsen: Eine Regel mit :has(), deren letztes Glied keinen Namen hat („>*“, „:not(…)“ allein), lässt den Browser bei JEDER Änderung alle rund 2000 Teile neu rechnen. 26.12.2026: eine einzige solche Regel kostete am Telefon etwa 100 ms je Druck.
+//   PS_NUR=390|1440 PS_DIREKT=<ordner> node abnahme/test-92-stil-last.mjs        liest nur den gebauten Stil
+import fs from 'node:fs'; import path from 'node:path';
+const O = process.env.PS_DIREKT, B = process.env.PS_NUR || '1440'; if (!O) { console.log('test-92-stil-last: nur mit PS_DIREKT'); process.exit(2); }
+const teile = (s, tr) => { const o = ['']; let t = 0; for (const c of s) { if ('(['.includes(c)) t++; if (')]'.includes(c)) t--; if (!t && tr.includes(c)) o.push(''); else o[o.length - 1] += c; } return o.map(x => x.trim()).filter(Boolean); };
+/* ohne den Inhalt von :not() und :has(): Was darin steht, benennt das Glied nicht ; :is() und :where() benennen es, wenn jeder Teil einen Namen hat */
+const ohne = s => { let o = '', i = 0; while (i < s.length) { const m = /^:(not|has|nth-[a-z-]+)\(/.exec(s.slice(i)); if (!m) { o += s[i++]; continue; } let t = 0; do { if (s[i] === '(') t++; if (s[i] === ')') t--; i++; } while (t && i < s.length || s[i - 1] !== ')'); } return o; };
+const benannt = g => { const q = ohne(g), w = /:(?:is|where)\((.*)\)/.exec(q); if (w && teile(w[1], ',').every(x => benannt(teile(x, ' >~+').pop()))) return true; return /[#.\[][\w-]|^[a-z]/i.test(q.replace(/:(?:is|where)\(.*\)/, '')); };
+const css = fs.readdirSync(O).filter(f => f.endsWith('.css')).map(f => fs.readFileSync(path.join(O, f), 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, ''), R = [...css.matchAll(/([^{}]+)\{/g)].map(m => m[1].trim()).filter(r => r[0] !== '@' && r.includes(':has(')).flatMap(r => teile(r, ',')).filter(q => q.includes(':has('));
+const schlecht = R.filter(q => { const g = teile(q, ' >~+'); return !benannt(g[g.length - 1]); }), F = []; let n = 0; const pruefe = (t, ok, d) => { n++; if (!ok) F.push(`NICHT ERFÜLLT: ${t}${d ? ` (${d})` : ''}`); };
+pruefe('der gebaute Stil ist gelesen', R.length > 20, String(R.length)); pruefe('die Probe erkennt eine solche Regel', !benannt('*') && !benannt(':not(.a)') && benannt(':is(.a,button)') && benannt('.b:has(>.c)')); pruefe('keine Regel mit :has() endet ohne Namen', !schlecht.length, schlecht.slice(0, 5).join(' | '));
+console.log(`test-92-stil-last ${B} ${n - F.length}/${n} ${F.length ? 'FEHLER ' + JSON.stringify(F) : 'in Ordnung'}`); process.exit(F.length ? 1 : 0);
