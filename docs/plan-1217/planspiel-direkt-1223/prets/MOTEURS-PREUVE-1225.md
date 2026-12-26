@@ -179,3 +179,19 @@ But : 200 ms au bureau, 500 ms au téléphone. Seule Absicherung dépasse encore
 Ce qui a changé : le moteur calcule quatre fois plus vite, réponse pareille à l’octet près sur toutes les questions de la grande semaine (avant les réparations de calcul ci-dessus). La réponse qu’attend la vue ouverte est calculée avant les autres. Une vue qui attend sa première réponse la montre tout de suite ; avant, elle pouvait attendre 0,4 seconde de plus.
 
 **Machbarkeit, réparé le 26.12.** Le temps partait dans le démarrage du calculateur, qui attendait les données. Il démarre maintenant avant. À 1440, trois mesures : avant 366, 404, 379 ms ; après 172, 181, 192 ms. À 390, pas de gain mesuré : 316 à 404 avant, 318 à 419 après. Page ea07e6600ea, pas encore posée.
+
+**Machbarkeit au téléphone, réparé le 26.12.** Au banc, le processeur de la page est freiné quatre fois, pas celui du calculateur : la réponse était déjà là et tout le temps partait dans le dessin. Un vrai téléphone freine aussi le calculateur ; cela reste à mesurer sur un appareil. Une règle CSS écrite dans 95dcb308db4 faisait refaire le style de toute la page à chaque changement. Trois mesures par moteur à 390, même machine, avant puis après, page 6b4dc30c27b, pas encore posée :
+
+| Moteur | Premier appui, ms | Encore une fois, ms |
+|---|---|---|
+| Ziel | 363 → 294 | 260 → 208 |
+| Machbarkeit | 337 → 276 | 245 → 144 |
+| Wirkung | 412 → 332 | 393 → 198 |
+| Empfehlung | 386 → 314 | 324 → 186 |
+| Absicherung | 733 → 545 | 198 → 155 |
+| Fristen | 231 → 178 | 174 → 150 |
+| Mehrkosten | 357 → 274 | 317 → 216 |
+| Erfahrung | 326 → 273 | 269 → 179 |
+| Autopilot | 317 → 261 | 327 → 216 |
+
+Absicherung dépasse encore 500 ms au premier appui ; la page de SMART-3 (fb186782287) s'en occupe.
