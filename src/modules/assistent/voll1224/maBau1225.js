@@ -11,7 +11,7 @@ const chip = (text, frage = text) => ({ text, frage });
 const frageWortAm = (t) => /^(?:darf|wer|wie|was|wo|wann|warum|wieso|ist|gibt)(?![\p{L}])/iu.test(t);
 /** Ein Zug fährt, wo gesperrt sein soll : erst alle raus, dann reden. Gilt für jeden, auch im Büro (unterwegs.js). */
 export function zugGefahr(roh, { melden = true } = {}) {
-  const t = String(roh || "").trim().replace(/[\s.!]+$/u, ""), hat = (x) => R(x).test(t); if (!t || t.length > 200 || /\?$/u.test(t)) return null;
+  const t = String(roh || "").trim().replace(/[\s.!]+$/u, ""), hat = (x) => R(x).test(t); if (!t || t.length > 200 || /\?$|^(?:schreib|trag|notier)\p{L}*\s|planmäßig|letzter?\s+zug|bahnhof/iu.test(t)) return null;
   const faehrt = "(?:kommt|fährt|fahrt|faehrt|kam|gefahren|gekommen|durch\\w*)", sperre = "(?:trotz|obwohl|gesperrt\\w*|sperrung|unser\\w*\\s+gleis|baugleis)";
   const zug = hat(`\\bzug\\b.*\\b${faehrt}`) || hat(`\\b${faehrt}.*\\bzug\\b`); if (!(zug || hat("^achtung[\\s,]+(?:ein\\s+)?zug$")) || hat("\\b(?:mit\\s+dem\\s+zug|mit\\s+zug|verpasst|später|wann|wie|ob|verspätung|falls|wenn|bahnhof|heim|hause|keiner?|nicht\\s+mehr)\\b")) return null;
   if (!hat(`\\b${sperre}\\b`) && !hat("^(?:achtung\\s+)?(?:da\\s+|es\\s+)?(?:kommt|fährt)\\s+(?:gerade\\s+|jetzt\\s+|da\\s+)?(?:ein|n|der|nen)\\s+zug(?:\\s+(?:im|auf\\s+dem)\\s+gleis)?$") && !hat("^achtung[\\s,]+(?:ein\\s+)?zug$") && !hat("^(?:achtung[\\s,]+)?(?:der\\s+|ein\\s+)?zug\\s+(?:kommt|fährt)(?:\\s+(?:gleich|jetzt|gerade|hier|schnell|schon|an|durch))*$")) return null;

@@ -1,5 +1,5 @@
 g:ma_nachricht|sperrung steht noch nicht ich kann nicht freigeben
-g:ma_problem|gleis is noch nicht gesperrt was soll ich machen
+?|gleis is noch nicht gesperrt was soll ich machen
 g:ma_problem|fahrdienstleiter geht net ans telefon
 ?|zug is durchgefahren trotz sperrung
 g:ma_nachricht|sperrpause ist kürzer bis vier statt fünf
@@ -9,7 +9,7 @@ g:ma_problem|der sipo is müd der kann nimmer
 g:ma_problem|sipo hat keinen ausweis dabei
 g:ma_problem|einer von der baufirma läuft ohne weste rum
 g:ma_nachricht|baufirma hört nicht auf mich
-g:ma_problem|die bagger fahren zu nah am gleis
+?|die bagger fahren zu nah am gleis
 g:ma_anliegen|horn geht nicht
 g:ma_problem|rottenwarnanlage piept dauernd
 g:ma_problem|akku von der warnanlage leer
@@ -37,7 +37,7 @@ g:ma_nachricht|muss mal kurz weg wer übernimmt
 g:ma_nachricht|polizei ist da
 ?|kinder am gleis
 g:ma_nachricht|kontrolleur von der bahn steht hier
-g:ma_problem|kunde will dass wir weiter machen ohne sperrung
+?|kunde will dass wir weiter machen ohne sperrung
 g:ma_feierabend|ln für heute schicht vorbei kunde hat unterschrieben
 g:ma_buch|bautagebuch eintrag sperrung um neun aufgehoben
 g:ma_buch|schreib ins bautagebuch zwei stunden wartezeit

@@ -8,7 +8,7 @@
 //   · ein richtiges Wort am falschen Platz (« nacht schickt », « ist hoffen », « am » als Fragewort) nur, wenn die Nachbarn es beweisen.
 //  Was nicht bewiesen ist, bleibt stehen. Der Text einer Nachricht (nach « : » oder in Anführungszeichen) wird nie geändert. Namen richtet namen1224.js.
 // ============================================================
-import { pfaelzisch } from "./pfaelzisch1225.js";
+import { pfaelzisch } from "./pfaelzisch1225.js"; import { mundart as schriftForm } from "./mundart1225.js";
 import { zahlWort } from "./namen1224.js";
 
 const platt = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").toLowerCase();
@@ -52,8 +52,17 @@ const MONAT = /^(?:januar|februar|marz|april|mai|juni|juli|august|september|okto
 const tagZahl = (w) => { const z = zahlWort(w); return z !== null && z >= 1 && z <= 31 && !/^eine?$/.test(platt(w)) ? z : null; };
 
 /** → der Satz, wie er gemeint war (derselbe Text, wenn nichts bewiesen ist). `bezug` : das Gespräch hat schon eine Person, « er » bleibt dann « er ». */
+/** MA-3 26.12 : vier Tafeln kannten je einen Teil der Mundart, keine stand vor allen Lesern. Jetzt wird jeder deutsche Satz EINMAL Schriftdeutsch, hier. Ein Satz einer anderen Sprache und der Text hinter « : » bleiben. */
+const NICHT_DEUTSCH = /(?:^|\s)(?:the|my|if|who|what|where|when|with|about|today|tomorrow|please|can't|don't|je|j'ai|mon|les|une|pour|avec|sunt|pentru|este|unde|cand|când|mâine|jest|nie|gdzie|kiedy|jutro|hoy|puedo|donde|cuando|mañana|bir|için|nerede|yarın|bugün|sono|quando|domani|che)(?=[\s?!.,]|$)/iu;
+const EINDEUTIG = /(?:^|\s)(?:ich|isch|ick|i|nicht|ned|net|der|die|das|dit|de|und|un|mit|auf|uff|für|wer|wo|wann|wie|was|ist|is|hat|hod|hab|bin|kann|muss|mir|ma|von|vo|vom|am|im|in|zum|heute?|heit|heid|morgen|[\p{L}]*tag)(?=[\s?!.,]|$)/iu;
+/** Was erst im ganzen Satz stimmt : « ist net kumma » ist « gekommen », « han i » ist « habe ich », « halb Stunde » ist « halbe Stunde ». */
+const feiner = (s, alt) => (/k[ue]mm?[ae]|komma(?=\s|$)/iu.test(alt) ? s.replace(/((?:^|\s)(?:ist|bin|sind|war|waren)\s(?:[^,.]{0,40}\s)?)kommen(?=\s*(?:$|[,.!?]))/iu, "$1gekommen") : s).replace(/(^|\s)haben ich(?=\s|$)/giu, "$1habe ich").replace(/(^|\s)halb Stunde/gu, "$1halbe Stunde").replace(/(^|\s)brauchen wa(?=\s|$)/giu, "$1brauchen wir").replace(/(^|\s)noch a (?=\p{Lu})/gu, "$1noch ein ").replace(/(^|\s)(kein\p{L}*) an (?=\p{Lu})/gu, "$1$2 einen ").replace(/(^|\s)woischt du(?=\s|$)/giu, "$1weißt du").replace(/(^|\s)mitwoch(?=\s|$)/giu, "$1Mittwoch");
+export function mundartEinmal(text, namen = []) {
+  const t = String(text == null ? "" : text); if (NICHT_DEUTSCH.test(t) || !EINDEUTIG.test(t) || t.length > 300) return t;
+  const m = /:\s+(?=\S)|["„“«]/u.exec(t), i = m ? m.index : t.length; const s = schriftForm(t.slice(0, i), { namen }); return `${feiner(s, t)}${t.slice(i)}`;
+}
 export function gehoertRichten(text, { bezug = false, namen = [] } = {}) {
-  const roh = pfaelzisch(text, namen).replace(/(^|[^\p{L}\p{N}])(mon|diens?t?|donner|donners|frei|sams|sonn)[ -]tag(?![\p{L}])/giu, (g, v, a, i, alles) => (/^frei$/i.test(a) && /\b(?:ein|einen|kein|keinen|mein|meinen)\s*$/iu.test(alles.slice(0, i + v.length)) ? g : `${v}${{ m: "Mon", d: /^di/i.test(a) ? "Diens" : "Donners", f: "Frei", s: /^sa/i.test(a) ? "Sams" : "Sonn" }[a[0].toLowerCase()]}tag`));   /* MA-1 25.12 : « am donners tag » wurde heute */ if (!roh.trim() || roh.length > 300) return roh;
+  const roh = mundartEinmal(pfaelzisch(text, namen), namen).replace(/(^|[^\p{L}\p{N}])(mon|diens?t?|donner|donners|frei|sams|sonn)[ -]tag(?![\p{L}])/giu, (g, v, a, i, alles) => (/^frei$/i.test(a) && /\b(?:ein|einen|kein|keinen|mein|meinen)\s*$/iu.test(alles.slice(0, i + v.length)) ? g : `${v}${{ m: "Mon", d: /^di/i.test(a) ? "Diens" : "Donners", f: "Frei", s: /^sa/i.test(a) ? "Sams" : "Sonn" }[a[0].toLowerCase()]}tag`));   /* MA-1 25.12 : « am donners tag » wurde heute */ if (!roh.trim() || roh.length > 300) return roh;
   const inhalt = /:\s+(?=\S)|["„“«]/u.exec(roh), grenze = inhalt ? inhalt.index : roh.length, kopf = roh.slice(0, grenze), rest = roh.slice(grenze);
   let T = kopf.split(/(\s+)/).filter((x) => x !== "").reduce((l, x) => { if (/^\s+$/.test(x)) { if (l.length) l[l.length - 1].nach = " "; } else { const m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/su.exec(x); l.push({ vor: m[1], w: m[2], hin: m[3], nach: "", f: platt(m[2]) }); } return l; }, []);
   if (!T.length) return roh; let neu = false;
