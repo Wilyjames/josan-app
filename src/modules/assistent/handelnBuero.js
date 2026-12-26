@@ -238,8 +238,10 @@ const planFremd = (titel, satz) => ({ titel, fehlt: [], lesart: { roh: satz }, b
 const planWas = (s) => (ersatzFragen(s) || gibtNicht(s) || /\b(?:kopier|duplizier)\S*\s.*(?:\bln\b|leistungsnachweis|checkliste)/iu.test(s) || /\bleistungszeitr[aä]um/iu.test(s) ? null : (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null);
 /** « Plane Hanau vom 28.12. bis 30.12. … mit einer SA und zwei SI » : une Besetzung comptée, sans nom de personne : le Planungsassistent pose la Baustelle. */
 const bedarfSatz = (s, welt) => { if (!/^(?:bitte\s+)?plan/iu.test(s)) return false; const r = planSatz(s); return !!(r.erkannt && r.werte && r.werte.posten.some((x) => !x.anzahlAngenommen) && !personenImSatz(s, maVon(welt)).personen.length); };
+/** A4 26.12 : « ⇢qm-f20 … wer hat den letzten Mangel aufgeschrieben » ist schon als Frage eines anderen Bereichs erkannt. Hier wurde sie wieder ein Auftrag, und « Abweichung erfassen » stand bereit. */
+const FREMDE_FRAGE = /^\s*⇢(?!g:|plan-)[a-z]+-f\d/u;
 /** Z0 24.12 : « Wer wohnt am nächsten …? », « Warum A und nicht B? » sont des questions, mais c'est le Planungsassistent qui les lit : pour qui écrit le plan, elles ne restent pas chez le catalogue. */
-export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!(kontext && kontext.drole) && (korbFrage(roh) || reglerFrage(roh) || ((!!planWas(txt(roh)) || werFreiFrage(roh)) && (ansichtenVon(kontext.drole) || []).includes("plan") && darf(["plan"], kontext))); } catch { return false; } };
+export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!(kontext && kontext.drole) && (korbFrage(roh) || reglerFrage(roh) || (!FREMDE_FRAGE.test(txt(roh)) && (!!planWas(txt(roh)) || werFreiFrage(roh)) && (ansichtenVon(kontext.drole) || []).includes("plan") && darf(["plan"], kontext))); } catch { return false; } };
 
 /** `auftrag` : la ligne du catalogue d'autonomie (vollHandeln.js) ; `ansichten` : l'un de ces écrans doit être dans le menu du profil ; `recht` : et l'un de ces droits d'écriture. */
 const GESTEN = Object.freeze([

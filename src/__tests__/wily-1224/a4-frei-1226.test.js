@@ -4,7 +4,7 @@ import * as A from "./a4-welt-1225.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const KARTE = { "josan:zwilling_eins_1223": "an", "josan:wissen_voll_1213": "an", "smart.staffelstab_lage": "ein" };
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
-const { unterwegs } = await import("../../modules/assistent/unterwegs.js"), { bueroBefehl } = await import("../../modules/assistent/handelnBuero.js"), { hausFrei } = await import("../../modules/assistent/voll1224/hausFrei1226.js"), { zweiBitten } = await import("../../modules/assistent/voll1224/zweiAuftraege1225.js");
+const { unterwegs } = await import("../../modules/assistent/unterwegs.js"), { bueroBefehl, planFrage } = await import("../../modules/assistent/handelnBuero.js"), { hausFrei } = await import("../../modules/assistent/voll1224/hausFrei1226.js"), { zweiBitten } = await import("../../modules/assistent/voll1224/zweiAuftraege1225.js");
 const { gewacht } = await import("../../modules/assistent/voll1224/kartenWache.js"), { mitRest } = await import("../../modules/assistent/restGesagt1225.js");
 const F = "fahrgemeinschaft", U = "unterkunft", P = "projektmanager";
 schalterLeserSetzen(() => KARTE);
@@ -53,4 +53,18 @@ it("ein Mangel vor dem Auftrag bleibt eine eigene Meldung", () => {
 it("eine echte Frage bekommt keinen Auftrag", () => {
   for (const [d, q] of [[U, "Ist Arvid weiterhin in der Pension oder schon abgereist?"], [U, "Wer wohnt im Haus Muster?"], [U, "Wie lange bleibt Oda noch?"], [U, "Wer zieht am Montag ein?"], [U, "Wo sind noch Betten frei?"], [U, "Wann endet der Vertrag für das Haus Muster?"], [F, "Wer fährt morgen mit wem?"], [F, "Wer fährt nicht mit?"], [F, "Welcher Kombi ist morgen frei?"], [F, "Wann fährt Oda los?"], [F, "Wo ist der Treffpunkt für Hanau?"], [F, "Kommt der Bus später?"], [P, "Hat der Kunde den Nachtrag schon genehmigt?"], [P, "Bis wann läuft Testdorf?"], [P, "Wie hoch ist das Budget von Hanau?"], [P, "Welcher Nachtrag ist noch offen?"], [P, "Wie viele Stunden sind in Hanau noch übrig?"]])
     expect(hausFrei(q, { welt: A.welt, jetzt: A.JETZT, drole: d }), q).toBe(null);
+});
+it("eine schon erkannte Frage wird kein Auftrag mehr, die Frage an den Plan bleibt beim Plan", () => {
+  const o = { drole: "einsatzleiter" }, q = "wer hat denn da den letzten Mangel aufgeschrieben";
+  expect(planFrage(`⇢qm-f20 in Beispielhausen Bf ${q}`, o)).toBe(false); expect(planFrage("⇢unt-f15 Wer hat morgen frei?", o)).toBe(false);
+  expect(planFrage("⇢plan-f2 Wer hat morgen frei?", o)).toBe(planFrage("Wer hat morgen frei?", o));
+});
+it("« A-9002 nach P-9003 verschieben » ist die Zuordnung zum Projekt", () => {
+  const k = { titel: "Auftrag einem Projekt zuordnen", entwurf: { art: "x", zeilen: [["Auftrag", "A-9002"], ["Projekt", "P-9003"]] }, pruefungen: [], auftrag: { id: "oeffnen", titel: "Auftrag einem Projekt zuordnen", schritte: [], vorschau: ["Auftrag einem Projekt zuordnen"] } };
+  expect(gewacht(["A-9002 nach P-9003 verschieben"], k, { welt: A.welt, jetzt: A.JETZT, kontext: { drole: "projektmanager" } })).toBe(k);
+});
+it("steht der Ort vor dem Fragewort, bleibt es eine Frage ; die Meldung bleibt eine Meldung", async () => {
+  const { amtSatz } = await import("../../modules/assistent/voll1224/auftragAmt1225.js"), o = { welt: A.welt, jetzt: A.JETZT, kontext: { drole: "einsatzleiter" } };
+  for (const q of ["in Beispielhausen am Bahnhof wer hat denn da den letzten Mangel aufgeschrieben", "in Beispielhausen, wann war da der letzte Mangel"]) { expect(amtSatz(q, o), q).toBe(null); expect(unterwegs(q, { ...o, ordre: (s) => !!bueroBefehl(s, o) })?.satz || "", q).not.toMatch(/^Erfasse/u); }
+  expect(amtSatz("in Beispielhausen Mangel: Absperrung fehlt", o)).toMatch(/^Erfasse eine Abweichung in Beispielhausen/u);
 });
