@@ -1,0 +1,7 @@
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs"; import { weltUrsachen } from "/home/user/josan-app/scripts/zwilling-loest-1224/welt-ursachen.mjs"; import fs from "node:fs";
+const S = "/tmp/claude-0/s/419036702540/scratchpad"; fs.mkdirSync(S + "/start", { recursive: true });
+const bank = await bankStarten({ karte: S + "/karte-prod.tsv", dist: process.env.DIST, bauen: false, welt: weltUrsachen(), an: ["zwilling:loest_alles_1224"] });
+for (const drole of ["chefin","master","einsatzleiter","verwaltung","lohn","lnb","fuhrpark","kraftstoff","material","unterkunft","qm","projektmanager","statistiker","teamleiter","fahrgemeinschaft","kommunikation","mitarbeiter"]) { try {
+  const s = await bank.sitzung({ drole, breite: 1440, planspiel: false, skala: 1 }), p = s.page, t0 = Date.now(); await s.geh("/"); await s.ruhig(8000); const r = await p.evaluate(() => { const t = document.querySelector("main,#root").innerText; return { pfad: location.pathname, n: t.length, z: [...new Set(t.split("\n").filter((x) => /nicht (gelesen|gemessen|geladen|lesbar)|wird geladen|undefined|NaN|\bnull\b/i.test(x)))].slice(0, 8), quer: document.documentElement.scrollWidth - innerWidth }; });
+  console.log(drole, Date.now() - t0, JSON.stringify(r)); await p.screenshot({ path: `${S}/start/${drole}.png` }); await s.zu(); } catch (e) { console.log(drole, "FEHLER", e.message.slice(0, 160)); } }
+await bank.zu(); process.exit(0);

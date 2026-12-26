@@ -1,0 +1,2 @@
+import fs from "node:fs"; const A=JSON.parse(fs.readFileSync(process.argv[2]));
+for(const p of ["chefin","einsatzleiter"]) for(const x of A[p].aus) if(["zahl:u:baustelle:wartet.person","zahl:u:baustelle:wartet.plan","zahl:u:baustelle:wartet.durch","zahl:u:zwilling:steht.person","zahl:u:mod.bestaetigung:wartet.absage"].includes(x.ruf)||(p==="chefin"&&x.wo==="ursache"&&["plan","durch","person"].includes(x.u)&&x.n<3)) console.log(p,x.ruf,x.n,"|",x.knoepfe.filter(k=>/^loesung/.test(k.d)).map(k=>k.d.split(":").slice(1).join(":")+"="+k.t.slice(0,40)).slice(0,6).join(" ; "));

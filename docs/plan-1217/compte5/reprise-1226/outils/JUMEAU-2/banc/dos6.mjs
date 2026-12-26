@@ -1,0 +1,18 @@
+// JUMEAU-2 (24.12.2026, ordre du Chef 23:08) — LE COMPTE : combien de fenêtres du Zwilling posent un problème sans offrir un bouton qui agit ?
+//   BANK_TMP=<dossier> node scripts/zwilling-loest-1224/zaehlen.mjs <karte.tsv> <dist avec la ville> <dossier de sortie> [profile,profile…]
+// L'app montée, base inventée. Pour chaque profil du bureau : chaque Gebäude, chaque fenêtre de cause, chaque cas (« Das brennt »), la carte d'une chose par cause.
+// Un bouton AGIT s'il exécute dans la ville (loesung-tun, une porte de geste) ; il FÜHRT s'il ouvre l'écran de l'app ; sinon il ne fait que MONTRER ou fermer.
+import fs from "node:fs"; import path from "node:path";
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs"; import { weltUrsachen } from "/home/user/josan-app/scripts/zwilling-loest-1224/welt-ursachen.mjs"; import { SEITE_VON } from "/home/user/josan-app/src/modules/planspielFassung/direkt/ich.js";
+const [, , karte, dist, aus, nur] = process.argv, K = '[data-geste="planspiel-reiter-planspiel"]'; const B = Number(process.env.BREITE || 1440); fs.mkdirSync(aus, { recursive: true });
+const bank = await bankStarten({ karte, dist, bauen: false, welt: weltUrsachen(), an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224", "zwilling:dossier_1225"] });
+for (const drole of nur.split(",")) { const s = await bank.sitzung({ drole, breite: B, planspiel: false }); const p = s.page; await s.geh("/mein_zwilling"); await p.waitForSelector(K, { timeout: 60000, state: "attached" }); await s.ruhig(8000); await p.evaluate((k) => document.querySelector(k).click(), K); await p.waitForSelector('.pfh[data-phase="seite"]', { timeout: 180000 });
+const stadt = async (bis = Date.now() + 120000) => { for (;;) { for (const f of p.frames()) if (/\/stadt(\.html)?$/.test(new URL(f.url(), bank.APP).pathname)) try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === "" && ((m) => m.quelle === "direkt" && !(m.ng || []).some((y) => /wird (gelesen|nachgerechnet)/.test(y.grund || "")))(window.parent.PSBUEHNE.meta(window)))) return f; } catch { /* en échange */ } if (Date.now() > bis) throw new Error("keine direkte Lesung"); await p.waitForTimeout(300); } };
+
+await stadt(); await s.ruhig(12000);
+p.on("pageerror",e=>console.log("## FEHLER",e.message.slice(0,300)));
+const f0=await stadt(); const alle=await f0.evaluate(()=>{const m={}; for(const h in HAUS) if(!HAUS[h].modul&&!/^(bs|ma)\./.test(h)) try{ for(const q of STAU.haus(h).u) if(!m[q.u]){const d=q.l[0], x=LOESEN.dingeU(d,q.u)[0]; if(x) m[q.u]={art:q.u,titel:q.l.length>1?q.l.length+" "+STAU.titel(q.u):STAU.titel(q.u),ort:"",dinge:[x]};}}catch{} return Object.values(m);});
+console.log("## Ursachen",alle.map(x=>x.art).join(","));
+for (const d of alle.filter(x=>!process.env.NUR||new RegExp(process.env.NUR).test(x.art))) { let f=await stadt(); await f.evaluate((d)=>{const F=document.getElementById("fenster"); if(F.open)F.close(); DOSSIER.auf(d);},d).catch(e=>console.log("##",d.art,"ERR",e.message.slice(0,200))); await p.waitForTimeout(6500); f=null; for(const q of p.frames()) if(/stadt/.test(q.url())&&await q.evaluate(()=>window.frameElement.className==="").catch(()=>0)) f=q;
+ const t=await f.evaluate(()=>{const e=document.getElementById("dossier"); return e?[e.innerText.replace(/\s+/g," ").slice(0,520),e.scrollWidth-e.clientWidth,[...e.querySelectorAll("button")].filter(b=>b.getClientRects().length).map(b=>b.innerText.trim()).filter(Boolean).slice(0,9)]:null}); console.log("## DOS",d.art,"|",d.dinge[0].id,"|",d.dinge[0].name,"→",JSON.stringify(t)); await p.screenshot({path:aus+"/dos-"+B+"-"+d.art+".png"}); }
+await s.zu(); } await bank.zu(); process.exit(0);

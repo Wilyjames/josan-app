@@ -1,0 +1,2 @@
+import { probe } from './lib.mjs';
+await probe('zz-opt', process.argv[2], async T => { await T.tu('profil:gf'); await T.tu('fallId:~abgesagt'); await T.tu('modus:2'); await T.tu('sim:0'); await T.rechnet(); console.log(JSON.stringify(await T.js(() => [S.fall, opts().map(o => [o.n, o.x.f, o.std, (o.w || []).slice(0, 3), o.x.wahl && o.x.wahl.map(w => [w.min, JSON.stringify(w.besetzung || '').slice(0, 300)])])]), null, 1).slice(0, 3500)); });
