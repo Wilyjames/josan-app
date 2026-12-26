@@ -30,3 +30,15 @@ Le serveur ouvre « alles lesen » au seul moteur du Planspiel (migration 202612
 
 ## Pas montré par ce banc
 Dans ce monde, la Tafel contenait déjà les 9 Schichten que le calculateur trouve ouvertes. L'effet mesuré par SMART-3 (15 → 26) n'est donc couvert ici que par les essais du code.
+
+## Les quinze profils du bureau (26.12., deuxième mesure, clé allumée, 1440)
+| Nombre | Résultat |
+|---|---|
+| Smart, « blieben offen » | 66 à 66,1 Std. chez les 15 |
+| Wily, « in Gefahr », ville chargée | 12 Schichten, 232,5 Std. chez les 15 |
+| Wily, « Was ist der beste Plan? » | la même proposition que Smart chez les 15 (106,4 à 106,5 Std. de plus) |
+| Ville, page d'avant 6018792f813 | 13 Schichten chez les 15 ; la 13e est lundi 28.12. |
+
+Première question posée avant que la ville soit chargée : Fuhrparkleitung et Projektmanager ont reçu « Mindestens 142,5 Std., 8 Schichten ». C'est une question de temps, pas de profil : tout profil sans la maison « Einsatzleitung » peut le voir. La question suivante a donné 12.
+
+Pas encore comparés : les autres nombres (Fristen, Kosten, Erfahrung, Autopilot), le profil Mitarbeiter, et la page réunie avec `{ sonntag }`.
