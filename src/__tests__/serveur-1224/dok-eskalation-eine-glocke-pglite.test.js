@@ -33,6 +33,7 @@ const stand = async () => JSON.stringify(await q("select oid::regprocedure::text
 
 beforeAll(async () => {
   db = (await weltBauen({ log: () => {} })).db;
+  await db.exec(lies("supabase/rollback/20261226011100_unbeantwortet_drei_einsatzleitung_1226_inverse.sql"));   // 20261226011100 vient après : pour jouer 015100 et son retour, on la défait d'abord
   await q("update public.app_config set value = value || '{\"concept:signale_v2_1216\":\"an\",\"glocke:keine_auferstehung_1064\":\"an\"}' where key = 'read_from'");
   await frei(async () => {
     for (const [i, n] of WER.entries()) await q("insert into public.mitarbeiter (id, name, source_key) values ($1, $2, $3)", [u(9, i), n, `z1-ma${i}`]);
