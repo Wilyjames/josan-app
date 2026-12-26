@@ -41,7 +41,7 @@ button:not(#_):where(.wid *) { font: inherit; color: inherit; box-shadow: none; 
 .wid-k:not(#_) { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--flaeche-tief); color: var(--tx-muted); font-size: .8125rem; font-weight: 700; }
 .wid-p[data-stand="da"] .wid-k:not(#_), .wid-p[data-stand="teils"] .wid-k:not(#_) { background: var(--st-ok-fl); color: var(--st-ok); }
 .wid-p[data-stand="nicht"] .wid-k:not(#_) { background: var(--st-gefahr-fl); color: var(--st-gefahr); }
-.wid-n:not(#_) { min-width: 0; line-height: 1.35; } .wid-n b:not(#_) { display: block; } .wid-n .wid-vor:not(#_) { display: inline-block; } .wid-n .wid-vor:not(#_)::before { content: "· "; white-space: pre; } .wid-vor i:not(#_) { display: none; }
+.wid-n:not(#_) { min-width: 0; line-height: 1.35; } .wid-n b:not(#_) { display: block; } .wid-n:not(#_) { overflow-x: clip; } .wid-n > :not(b):not(#_) { margin-right: .875em; } .wid-n .wid-vor:not(#_) { position: relative; display: inline-block; } .wid-n .wid-vor:not(#_)::before { content: "·"; position: absolute; left: -.625em; } /* am Zeilenanfang fällt der Punkt weg */ .wid-vor i:not(#_) { display: none; }
 .wid-n b:not(#_) { font-size: 1rem; font-weight: 650; color: var(--tinte); overflow-wrap: anywhere; }
 .wid-w:not(#_) { font-size: .875rem; color: var(--tx-muted); overflow-wrap: anywhere; }
 .wid-w.ist-frage:not(#_) { color: var(--st-warn); font-weight: 600; }
