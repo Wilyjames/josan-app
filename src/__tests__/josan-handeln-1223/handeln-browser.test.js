@@ -21,6 +21,8 @@ let db, server, browser, basis, kette = Promise.resolve(), offline = false;
 
 beforeAll(async () => {
   db = await welt();
+  // 26.12 : Wily n'envoie plus rien à qui n'a pas de compte (0b86037e659) ; Max Muster en a donc un, Cem Cakir a un compte éteint
+  const MAX = "00000000-0000-4000-8000-000012230009"; await db.query("insert into auth.users (id, email) values ($1, 'max.muster@t2k.test')", [MAX]); await db.query("insert into public.profiles (id, email, role, mitarbeiter_id, name, aktiv) values ($1, 'max.muster@t2k.test', 'mitarbeiter', 'm1', 'Max Muster', true)", [MAX]);
   await schalter(db, { [KLE]: "an", "smart.dauerauftrag_server": "ein", "smart.auftragsbuch_server": "ein", "josan.gedaechtnis": "ein", "smart.staffelstab_lage": "ein", "glocke:keine_auferstehung_1064": "an" });
   server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
   await server.listen(); basis = "http://127.0.0.1:" + server.httpServer.address().port;
@@ -32,7 +34,7 @@ afterAll(async () => { await browser?.close(); await server?.close(); await db?.
 /** Un appareil : son propre stockage ; les rpc passent un par un au Postgres, comme le ferait un verrou de ligne. */
 async function geraet(wer, { breite = 1440, hoehe = 900, param = "" } = {}) {
   const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe }, deviceScaleFactor: CAPTURES ? 2 : 1, locale: "de-DE", timezoneId: "Europe/Berlin" });
-  const p = await ctx.newPage(); p.setDefaultTimeout(10000);
+  const p = await ctx.newPage(); p.setDefaultTimeout(10000); p.setDefaultNavigationTimeout(180000);
   p.on("pageerror", (e) => fehler.push(String(e.message).slice(0, 300)));
   await p.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
   await p.exposeFunction("__sende", (a) => { gesendet.push(a); });
@@ -58,6 +60,10 @@ it("« Jeden Freitag um 15 Uhr: … » devient un ordre permanent du compte, vis
   await a.waitForSelector(A("assistent.befehl.ja"));
   expect((await rpcAls(db, "tom")("josan_dauer_lage")).auftraege).toEqual([]);   // rien avant le oui
   await ohneDebord(a); await bild(a, "s2-dauer-satz-360");
+  // 26.12 : un ordre permanent dont l'ordre est lui-même un geste connu reste ENTIER (avant : la carte « Leistungsnachweise vorbereiten », une seule fois) ; sans heure, Wily la demande
+  for (const [satz, soll] of [["Jeden Freitag um 15 Uhr: Bereite die LN der Woche vor", /Bereite die LN der Woche vor[\s\S]*Freitag[\s\S]*15:00/], ["Bereite jeden Freitag um 15 Uhr die LN der Woche vor", /Bereite die LN der Woche vor[\s\S]*Freitag/], ["Jeden Freitag: bereite die LN vor", /Uhr/]]) {
+    const b0 = await geraet("tom", { breite: 390, hoehe: 844 }); await frage(b0, satz); await b0.waitForSelector(A("assistent.befehl")); const t0 = await b0.innerText(A("assistent.befehl")); expect(t0, satz).toContain("Dauerauftrag anlegen"); expect(t0, satz).toMatch(soll); await b0.context().close();
+  }
   await a.click(A("assistent.befehl.ja"));
   await a.waitForSelector(A("assistent.befehl.zurueck"));
   const l = (await rpcAls(db, "tom")("josan_dauer_lage")).auftraege;
@@ -115,7 +121,7 @@ it("un brouillon passe d'un appareil à l'autre et ne part qu'une fois ; le reto
 it("le serveur se tait : rien ne part, Wily le dit, et l'ordre reste à donner", async () => {
   const a = await geraet("eva"); await frage(a, "Schick Max Muster eine Nachricht: Hallo");
   await a.waitForSelector(A("assistent.befehl.ja")); await a.waitForTimeout(800);
-  offline = true; await a.click(A("assistent.befehl.ja")); await a.waitForTimeout(600);
+  offline = true; await a.click(A("assistent.befehl.ja")); await a.locator(A("assistent.befehl"), { hasText: "Der Server hat nicht geantwortet" }).waitFor();   // l'app essaie deux fois avant de le dire
   expect(gesendet).toHaveLength(0);
   expect(await a.innerText(A("assistent.befehl"))).toContain("Der Server hat nicht geantwortet");
   offline = false; await a.click(A("assistent.befehl.ja")); await a.waitForTimeout(800);
@@ -153,10 +159,11 @@ it("« Fordere die fehlenden Ist-Zeiten an » : noms et délai avant le oui, une
   const offene = async () => (await rpcAls(db, "eva")("team_anforderungen_lesen", { p_mit_zurueckgezogenen: false })); const zahl = async () => JSON.stringify(await offene()).split("josan-ist-").length - 1;
   for (const [breite, hoehe, param] of [[360, 780, ""], [1440, 900, "&dark=1"]]) {
     const a = await geraet("eva", { breite, hoehe, param }); await frage(a, "Fordere die fehlenden Ist-Zeiten an."); await a.waitForSelector(A("assistent.befehl.ja")).catch(async (e) => { throw new Error((await a.innerText(A("assistent.befehl"))) + e.message); });
-    const t = await a.innerText(A("assistent.befehl")); expect(t).toMatch(/Anna Arndt, Cem Cakir/); expect(t).toContain("Antwort bis"); await ohneDebord(a); await a.locator(A("assistent.befehl")).scrollIntoViewIfNeeded(); await bild(a, `s2-ist-anfordern-${breite}`);
+    const t = await a.innerText(A("assistent.befehl")); expect(t).toMatch(/An \(1\)\s+Anna Arndt/); expect(t).toContain("Ohne Konto in der App, bitte selbst ansprechen: Cem Cakir");   // dit AVANT le oui, depuis 0b86037e659
+     expect(t).toContain("Antwort bis"); await ohneDebord(a); await a.locator(A("assistent.befehl")).scrollIntoViewIfNeeded(); await bild(a, `s2-ist-anfordern-${breite}`);
     if (breite === 360) {
       expect(await zahl()).toBe(0); await a.click(A("assistent.befehl.ja")); await a.waitForSelector(A("assistent.befehl.zurueck")).catch(async (e) => { throw new Error((await a.innerText(A("assistent.befehl"))) + e.message); }); expect(await zahl()).toBeGreaterThan(0);
-      expect(await a.innerText(A("assistent.befehl.bericht"))).toContain("Ohne Konto in der App, nicht erreicht: Cem Cakir"); await ohneDebord(a); await bild(a, "s2-ist-gesendet-360");
+      const br = await a.innerText(A("assistent.befehl.bericht")); expect(br).toContain("Anna Arndt"); expect(br).not.toContain("Cem Cakir"); await ohneDebord(a); await bild(a, "s2-ist-gesendet-360");
       await a.click(A("assistent.befehl.zurueck")); await a.waitForSelector(A("assistent.befehl.zurueck-bericht")); expect(await zahl()).toBe(0);
     }
     await a.context().close();
@@ -175,7 +182,7 @@ it("la même demande en français, en turc et en polonais : la même carte, la m
 
 it("une phrase du plan passe au Planungsassistent ; ce qui n'est pas lu se dit et rien ne part", async () => {
   const a = await geraet("eva", { breite: 768, hoehe: 1024, param: "&ist=0" }); await frage(a, "Kopiere die Woche auf die nächste"); await a.waitForSelector(A("assistent.befehl.ja")); await bild(a, "s2-woche-kopieren-768");
-  await a.click(A("assistent.befehl.ja")); await a.waitForTimeout(400); expect(await a.evaluate(() => [window.__geoeffnet, sessionStorage.getItem("josan:plan-satz")])).toEqual([{ view: "plan" }, "Kopiere die Woche auf die nächste"]);
+  await a.click(A("assistent.befehl.ja")); await a.waitForTimeout(400); expect(await a.evaluate(() => [window.__geoeffnet, sessionStorage.getItem("josan:plan-satz")])).toEqual([{ view: "plan" }, expect.stringMatching(/^Kopier die KW \d+ nach KW \d+$/)]);
   await frage(a, "Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen"); await a.waitForTimeout(500); expect(await a.locator(A("assistent.befehl")).last().innerText()).toContain("ohne Frist");   // A5 24.12 : une Aufgabe sans date se fait, « ohne Frist »
   await a.context().close();
 }, 180000);

@@ -45,8 +45,10 @@ describe("off-l-03 ③ · start_wache_netz_tot se lit sans réseau (dernière va
     //  - ma:klare_worte_1225 (25.12, MA-TELEFON) : des mots seulement ; app rouverte sans carte, les mêmes mots qu'avant la fermeture.
     //  - netz:letzter_stand_1225 (25.12, MA-TELEFON) : la porte de connexion s'ouvre avec la session de l'appareil quand le serveur ne répond pas,
     //    donc avant toute carte ; une valeur gardée après l'extinction n'ouvre rien de plus : un refus du serveur efface la session, et les droits restent au serveur.
+    //  - netz:nicht_warten_1226 (26.12, Z3) : le téléphone rouvert dans le tunnel n'a pas de carte, et c'est là que la saisie doit être déposée sans attendre ;
+    //    gardée après l'extinction, elle ne change que l'attente : l'écriture, la file et les refus du serveur sont les mêmes.
     expect([...GEMERKTE_SCHALTER]).toEqual([
-      "netz:letzter_stand_1225", "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219", "start_wiederholt_1223", "fix:sitzung_haengt_1223", "perf:ma_heute_sofort_1223", "netz:lese_bremse_1224", "kraftstoff:offline_wartet_netz", "tank:beleg_ausgang_1224", "ma:zwei_geraete_1224", "perf:ma_vorlesen_1223", "perf:ma_start_karte_1225", "ma:klare_worte_1225", "lesen:nur_neues_1225", "perf:ma_erstes_bild_1225",   /* Z1 25.12 : elle décide de la lecture de la carte elle-même, donc avant la carte */   // MSK.A : la coque MA lit le bloc avant toute carte
+      "netz:nicht_warten_1226", "netz:letzter_stand_1225", "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219", "start_wiederholt_1223", "fix:sitzung_haengt_1223", "perf:ma_heute_sofort_1223", "netz:lese_bremse_1224", "kraftstoff:offline_wartet_netz", "tank:beleg_ausgang_1224", "ma:zwei_geraete_1224", "perf:ma_vorlesen_1223", "perf:buero_vorlesen_1226", "perf:ma_start_karte_1225", "ma:klare_worte_1225", "lesen:nur_neues_1225", "perf:ma_erstes_bild_1225",   /* Z1 25.12 : elle décide de la lecture de la carte elle-même, donc avant la carte */   // MSK.A : la coque MA lit le bloc avant toute carte
     ]);
   });
   it("carte lue avec « an » → gardé ; page rouverte sans carte (hors ligne) → EIN", () => {

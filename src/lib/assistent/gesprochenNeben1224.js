@@ -7,6 +7,7 @@ const Z = (id, rest = "") => `⇢${id} ${rest}`;
 const MON = "(?:jan(?:uar)?|feb(?:ruar)?|märz|apr(?:il)?|mai|juni?|juli?|aug(?:ust)?|sept?(?:ember)?|okt(?:ober)?|nov(?:ember)?|dez(?:ember)?)(?: 20\\d\\d)?";
 const T = `((?: (?:heute|morgen|übermorgen|gestern|gerade|jetzt|diese woche|nächste woche|letzte woche|diesen monat|nächsten monat|letzten monat|im ${MON}|in kw ?\\d+|kw ?\\d+|am \\S+|(?:für|in der) (?:diese|nächste|letzte|dieser|nächsten|letzten) woche|dieses jahr|bisher))?)`;
 const LEUTE = "(?:leute|mitarbeiter|personen|kollegen|mann)", LN = "(?:ln|lns|leistungsnachweise?|nachweise)", WER = `(?:wer|welcher mitarbeiter|welche ${LEUTE}|welche person)`, DA = "(?: noch| schon| gerade| denn| eigentlich| überhaupt| bisher| alles)*";
+const KENNZ = "[a-zäöü]{1,3}[ -][a-zäöü]{1,2}[ -]?\\d{1,4}";
 const R = (quelle, neu, nur = null, name = 0) => [new RegExp(`^(?:${quelle})$`, "i"), neu, nur, name];
 const HAUS = "(?:haus|hotel|pension|wohnung|unterkunft|ferienwohnung)";
 /** « diese Woche mit letzter Woche » : les deux numéros, le jour de Berlin. */
@@ -32,6 +33,8 @@ const BUERO = [
   // Fahrten
   R(`welche (?:fahrten (?:sind|gibt es|haben wir|stehen)|autos fahren)${T}(?: an| geplant| eingetragen)?`, Z("fg-f1", "$1")),
   R(`wie viele ${LEUTE} (?:sitzen|sind|fahren)${T} (?:im auto|bei|mit|im wagen)(?: von)? (.+?)${T}(?: mit| im auto)?`, Z("nb-f5", "〔$2〕$1$3"), null, 2),
+  R(`(?:wie viele?|gibt es|ist|sind|hat)${T}${DA}(?: ein| einen)?(?: freie[rn]?)? (?:platz|plätze)(?: frei)?(?: gibt es| ist| sind| hat)?${T}${DA} (?:im|in dem|in|beim) (${KENNZ})${T}${DA}(?: frei| übrig)?`, Z("fg-f5", "$3$1$2$4")),
+  R(`(?:ist|sind|gibt es|hat|haben)${T} (?:im|in dem|der|das|dem) (${KENNZ})${T}${DA}(?: ein| einen)?(?: freier| freien| freie)? (?:platz|plätze)${T}(?: frei| übrig)?`, Z("fg-f5", "$2$1$3$4")),
   R(`${WER} (?:ist|sind|war)${T}(?: wieder)? zu spät (?:losgefahren|abgefahren|gestartet)`, Z("koo-f7", "abfahrt")),
   R(`(?:welche|für wen|wem) (?:fahrt|fahrten|mitfahrt)?(?: )?(?:fehlt|fehlen)${DA}${T}(?: eine fahrt| die fahrt)?`, Z("fg-f2", "$1"), ["fahrgemeinschaft"]),
   R(`welche[rs]? (?:fahrgemeinschaft|fahrgemeinschaften|autos?|fahrt|fahrten|wagen) (?:ist|sind)${T}${DA} (?:voll|besetzt|ausgebucht)`, Z("fg-f5", "besetzt$1")),

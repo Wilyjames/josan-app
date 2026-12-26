@@ -16,7 +16,7 @@
 import { istNetzAusfall, rpcPanne } from "../../lib/netzAusfall.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { OHNE_NETZ_TEXT, eintragFehler, behinderungMeldung } from "./logic.js"; import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js";
-import { eintragVereinen, gleicherEintrag } from "./zusammen1224.js"; import { zweiGeraeteAn } from "../../lib/zweiGeraete1224.js";
+import { gesteHoechstens } from "../../lib/storage.js"; import { schalterWertGemerkt } from "../../lib/schalterKarte.js"; import { eintragVereinen, gleicherEintrag } from "./zusammen1224.js"; import { zweiGeraeteAn } from "../../lib/zweiGeraete1224.js";
 
 let bancClient = null;
 export function _bancClientSetzen(c) { bancClient = c || null; }
@@ -107,6 +107,7 @@ export const bautagebuchRepository = Object.freeze({
     const ortK = ortSchluessel(x);   // pas « k » : le relevé des clés locales (praefixliste…) lirait « k » de getItem(k) comme ce template
     const alt = alleAusstehend().find((y) => meins(y) && ortSchluessel(y) === ortK);
     if (alt) { x.vorher = [...(alt.vorher || []), alt.eintrag].slice(-5); if (alt.basis) x.basis = alt.basis; else delete x.basis; }
+    if (vorabAn()) return zuerstGelegt(x, alt);   // Z3 26.12 : d'abord sur l'appareil (fin du fichier)
     try {
       const r = await einmalSenden(x);
       schreibenLager(AUSSTEHEND_LAGER, alleAusstehend().filter((y) => !(meins(y) && ortSchluessel(y) === ortK)));
@@ -120,7 +121,7 @@ export const bautagebuchRepository = Object.freeze({
   /** Le rejeu : chaque brouillon part ; sans réseau on s'arrête ; un refus passe « abgelehnt ». */
   async ausstehendeSenden() {
     let gesendet = 0, abgelehntN = 0;
-    for (const x of ausstehend()) {
+    for (const x of ausstehend()) { if (fliegt.has(x.ts)) continue;   // son propre envoi est encore en route
       try {
         await einmalSenden(x);
         gesendet += 1;
@@ -167,4 +168,37 @@ export async function eintraegeFuerDoku(spanne, { an = null } = {}) {
     if (e && e.code === "42501") return [];
     throw new Error(`Nicht gelesen: Bautagebuch — ${(e && e.message) || "ohne diese Daten wird keine Dokumentation erstellt"}`, { cause: e });
   }
+}
+
+// ---- Z3 26.12.2026 · netz:nicht_warten_1226 — D'ABORD SUR L'APPAREIL. Mesuré : réseau muet (« en ligne », rien ne répond), la feuille disait « Wird gespeichert … »
+//  30 s ; l'app fermée pendant ce temps, la journée écrite n'était nulle part. Ici : la feuille est gardée AVANT l'envoi, sans rien dire ; sans réponse au bout de
+//  2,5 s, la feuille dit la vérité (« wartet ») et l'envoi continue. Un nouvel essai part de temps en temps, même si le téléphone se croit en ligne.
+//  Un refus rend la main comme hier ; arrivé trop tard pour la feuille, il se range parmi les refus, avec son motif.
+const fliegt = new Set();   // `ts` des feuilles dont l'envoi est en route dans CETTE page
+function vorabAn() { try { return schalterWertGemerkt("netz:nicht_warten_1226") === "an"; } catch { return false; } }
+const ohneOrt = (x) => alleAusstehend().filter((y) => !(meins(y) && ortSchluessel(y) === ortSchluessel(x)));
+const nurDiese = (x) => alleAusstehend().filter((y) => !(meins(y) && ortSchluessel(y) === ortSchluessel(x) && y.ts === x.ts));
+const leise = (l) => { try { if (typeof localStorage !== "undefined") localStorage.setItem(AUSSTEHEND_LAGER, JSON.stringify(l)); } catch { /* appareil plein : la feuille garde la saisie */ } };
+async function zuerstGelegt(x, alt) {
+  let zuSpaet = false; leise([...ohneOrt(x), x]); fliegt.add(x.ts);
+  const flug = einmalSenden(x).then(
+    (r) => { schreibenLager(AUSSTEHEND_LAGER, nurDiese(x)); return { gespeichert: true, eintrag: r }; },
+    (e) => {
+      if (e && e.ohneNetz) { schreibenLager(AUSSTEHEND_LAGER, alleAusstehend()); return { gespeichert: false, wartet: true }; }
+      const da = nurDiese(x).length !== alleAusstehend().length;   // une feuille plus récente a pris la place : on n'y touche pas
+      if (da) schreibenLager(AUSSTEHEND_LAGER, zuSpaet || !alt ? nurDiese(x) : [...nurDiese(x), alt]);
+      if (!zuSpaet) throw e;
+      schreibenLager(ABGELEHNT_LAGER, [...alleAbgelehnt().filter((y) => !(meins(y) && y.schluessel === ortSchluessel(x))), { schluessel: ortSchluessel(x), grund: (e && e.message) || "Nicht gespeichert", eintrag: x.eintrag, ts: x.ts, konto: x.konto || null }]);
+      return { gespeichert: false, wartet: false };
+    }).finally(() => fliegt.delete(x.ts));
+  const r = await gesteHoechstens(flug, null);
+  if (r && r.gespeichert) return r;
+  if (!r) { zuSpaet = true; schreibenLager(AUSSTEHEND_LAGER, alleAusstehend()); }
+  wacheStarten(); taktStarten(); return { gespeichert: false, wartet: true };
+}
+let takt = null;
+/** Tant qu'une feuille attend : un essai toutes les 30 s. L'événement « online » n'arrive jamais quand le réseau se tait sans tomber. */
+function taktStarten() {
+  if (takt || !ausstehend().length) return;
+  takt = setTimeout(async () => { takt = null; try { await bautagebuchRepository.ausstehendeSenden(); } catch (e) { console.warn("[bautagebuch] rejeu", e); } taktStarten(); }, 30000);
 }

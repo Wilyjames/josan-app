@@ -81,6 +81,17 @@ export function ohneKommentare(src) {
   return aus;
 }
 
+/** 26.12.2026 (66 falsche Treffer, `F`, `V`, `GELD` …) : heißt etwas nur zufällig wie die Rollenliste einer ANDEREN Datei ? Nur dann true, wenn die Datei den Namen
+ *  selbst festlegt, ihn nicht importiert, und keine seiner Festlegungen einen Rollennamen oder eine bekannte Rollenliste trägt. Im Zweifel zählt die Stelle. */
+export function gleicherNameOhneRollen(quelle, name, konstanten) {
+  const n = name.replace(/\$/g, "\\$");
+  if (new RegExp(String.raw`import\s[^;]*?\{[^}]*(?<![\w$])${n}(?![\w$])[^}]*\}\s*from`).test(quelle)) return false;
+  const werte = [...quelle.matchAll(new RegExp(String.raw`(?:(?:const|let|var)\s+|[,(]\s*)${n}\s*=(?![=>])(?=([\s\S]{0,600}))`, "g"))].map((m) => m[1]);
+  if (!werte.length) return false;
+  const rolle = new RegExp(LIT), liste = new RegExp(String.raw`(?:(?<![\w$.])|\.\.\.)(?:${[...konstanten.keys()].filter((k) => k !== name && k.length > 3).map((k) => k.replace(/\$/g, "\\$")).join("|") || "(?!)"})(?![\w$])`);
+  return werte.every((w) => { const eigen = w.split(/;|,\s*[A-Za-z_$][\w$]*\s*=(?![=>])/)[0]; return !rolle.test(eigen) && !liste.test(eigen); });
+}
+
 /** Alle JS-Stellen : { sig, art, datei, zeile, text, rollen, kategorie, name? }. */
 export function jsStellen(root = process.cwd(), dateien = jsDateien(root)) {
   const stellen = [];
@@ -119,8 +130,10 @@ export function jsStellen(root = process.cwd(), dateien = jsDateien(root)) {
     const namen = [...konstanten.keys()].map((n) => n.replace(/\$/g, "\\$")).join("|");
     const verw = new RegExp(String.raw`(?<![\w$.])(${namen})\s*\.\s*(?:includes|indexOf|some|has)\(\s*[^)]*\)`, "g");
     for (const [f, s] of quellen) {
-      const zaehler = zaehlerVon.get(f);
+      const zaehler = zaehlerVon.get(f), fremd = new Map();
       for (const m of s.matchAll(verw)) {
+        if (!fremd.has(m[1])) fremd.set(m[1], gleicherNameOhneRollen(s, m[1], konstanten));
+        if (fremd.get(m[1])) continue;
         const t = norm(m[0]);
         const k = `verwendung|${t}`;
         const n = (zaehler.get(k) || 0) + 1; zaehler.set(k, n);

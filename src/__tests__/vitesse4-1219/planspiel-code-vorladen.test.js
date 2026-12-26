@@ -136,6 +136,8 @@ describe("quellen.js · quellenVorziehen : la lecture déjà partie, reprise UNE
     expect(a).not.toBe(b); await Promise.all([a, b]);
   }, 30000);
   it("même profil, même jour : la même promesse, une fois ; les mêmes données qu'une lecture neuve", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-19T09:00:00Z") });   // 26.12 : chaque lecture note son heure (leitstand.stand) ; sous charge, les deux tombaient sur deux millisecondes différentes
+    try {
     const vor = quellenVorziehen({ profil: "chefin", heute: "2026-12-19" });
     const erst = quellenLesen({ profil: "chefin", heute: "2026-12-19" });
     const zweit = quellenLesen({ profil: "chefin", heute: "2026-12-19" });
@@ -144,6 +146,7 @@ describe("quellen.js · quellenVorziehen : la lecture déjà partie, reprise UNE
     expect(y).not.toBe(v);   // 2e lecture : neuve
     expect(Object.keys(x).sort()).toEqual(Object.keys(y).sort());
     expect(x).toEqual(y);
+    } finally { vi.useRealTimers(); }
   }, 30000);
   it("autre profil, autre jour, lecteur injecté (bancs, relecture ciblée) : relu, et la lecture anticipée est jetée", async () => {
     quellenVorziehen({ profil: "chefin", heute: "2026-12-19" });

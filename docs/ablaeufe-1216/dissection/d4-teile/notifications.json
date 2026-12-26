@@ -2790,9 +2790,9 @@
     "src/modules/notifications/warteschlange.js:27",
     "src/modules/notifications/warteschlange.js:27",
     "src/modules/notifications/warteschlange.js:52",
-    "src/modules/notifications/warteschlange.js:96",
-    "src/modules/notifications/warteschlange.js:110",
-    "src/modules/notifications/warteschlange.js:140"
+    "src/modules/notifications/warteschlange.js:100",
+    "src/modules/notifications/warteschlange.js:114",
+    "src/modules/notifications/warteschlange.js:144"
    ],
    "raison": "mécanisme partagé : file localStorage des envois glocke_senden échoués pour raison provisoire, rejouée au retour du réseau (24 h max) ; garantit la livraison des signaux de tous les gestes."
   },
@@ -2800,10 +2800,10 @@
    "id": "tech.rueckzugWarteschlange",
    "titre_de": "Warteschlange offline Rückzüge",
    "appels": [
-    "src/modules/notifications/warteschlange.js:188",
-    "src/modules/notifications/warteschlange.js:198",
-    "src/modules/notifications/warteschlange.js:207",
-    "src/modules/notifications/warteschlange.js:228"
+    "src/modules/notifications/warteschlange.js:192",
+    "src/modules/notifications/warteschlange.js:202",
+    "src/modules/notifications/warteschlange.js:211",
+    "src/modules/notifications/warteschlange.js:233"
    ],
    "raison": "mécanisme partagé sous clé notifications:rueckzug_warteschlange_1121 (AUS) : file localStorage des retraits glocke_zurueckziehen échoués."
   },
@@ -2884,7 +2884,7 @@
   },
   {
    "appels": [
-    "src/modules/notifications/warteschlange.js:162"
+    "src/modules/notifications/warteschlange.js:166"
    ],
    "raison": "Map.delete en mémoire (nachgespieltMerk), pas une écriture persistante."
   },
