@@ -337,3 +337,12 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 
 ## 26.12., 10:03 : phrases d'entraînement ma-f*
 - wily-examen/SAETZE-TRAIN-MA-1-1226.tsv : 1777 phrases neuves, les 36 classes ma-f*, au moins 46 par classe (courtes, longues avec détour, téléphone, dialecte ou accent, voisines sous leur vraie classe). Aucune liste d'examen ouverte. Les phrases déjà connues de l'entraînement ou du banc des Redeweisen sont retirées.
+
+## 26.12., 12:05 : fb6948d4811, app Mitarbeiter, le lecteur avant ce que Wily devine
+- Un fichier à moi : `voll1224/maLeser1226.js`, derrière la clé de Z0 `josan:wily_leser_vorn_1226` (éteinte = comme aujourd'hui). `lesarten()` dans trainiert1225.js donne les lectures ; un seul appel dans AssistentFrage.jsx et dans `_lies1225.js`.
+- Mesure sur les 1 777 questions ma-f* (jamais vues par le lecteur au moment de la mesure), clé éteinte → allumée : direct 619 → 970, par bouton 145 → 348, « ce n'est pas ton domaine / je ne connais pas » 127 → 22, cartes fausses 182 → 148 (4 nouvelles : « Kennzeichen bitte », deux « zwischen den Jahren/Feiertagen », « Zahnarzt … Vormittag »), 1 perdue (« Ist meine Schulung verschoben worden? » répond sur la Schicht).
+- 274 ordres du banc Mitarbeiter : aucune bonne carte directe perdue ; plusieurs s'ouvrent maintenant sans passer par « Nachricht an die Disposition ».
+- Le jour dit reste : « Welcher Sakra ist morgen bei uns? » répond pour demain.
+- Rejoué dans l'app construite (schicht), captures relues.
+- Reste, pour MA-3 (garde de sécurité, je n'y touche pas) : fausses alarmes « geht weg, 112 » sur « Was wollt'ch'n grade von dir? », « Löppt bi mi bald wat af? », « Hilfe mit App », « Fallen die Prämien für Nacht und Feiertag zusammen », « liegt da noch ein zettel für mich zum unterschreiben ».
+- Reste chez moi : « fehlt/verloren » ouvre encore le texte de la Materialwirtschaft (« den Faden verloren ») ; environ 40 « Meinst du » sans lecture sûre.
