@@ -661,7 +661,7 @@
 {"schluessel":"einweisung","satz":null,"kopf":"Wer auf einer Baustelle oder an einem Gerät eingewiesen ist, führt die App nicht als Liste.","statt":"Nachweise und Schulungen einer Person stehen in ihren Unterlagen."},
 {"schluessel":"ausruestungort","satz":null,"kopf":"Was man auf eine Baustelle besonders mitnehmen oder anziehen muss, führt die App nicht als Feld.","statt":"Notizen, Treffpunkt und Zeiten sage ich dir, wenn sie eingetragen sind."},
 {"schluessel":"einschraenkung","satz":null,"kopf":"Ob jemand etwas nicht machen darf, zum Beispiel nachts arbeiten, führt die App nicht als eigenes Feld.","statt":"Funktion, Nachweise und gemeldete Verfügbarkeit sage ich dir."},
-{"schluessel":"kmkosten","satz":null,"kopf":"Was ein gefahrener Kilometer kostet, rechnet die App nicht.","statt":"Genehmigtes Tankgeld im Monat und die Kosten der Fahrzeuge sage ich dir."},
+{"schluessel":"kmkosten","satz":null,"kopf":"Was ein gefahrener Kilometer insgesamt kostet, rechnet die App nicht.","statt":"Den Sprit je Kilometer, das genehmigte Tankgeld im Monat und die Kosten der Fahrzeuge sage ich dir."},
 {"schluessel":"alter","satz":null,"kopf":"Alter und Geburtsjahr zeige ich nicht, auch nicht als Zahl.","statt":"Geburtstage mit Tag und Monat sage ich dir, und wer wie lange dabei ist."},
 {"schluessel":"auftragswert","satz":null,"kopf":"Wie viel Geld für ein kommendes Jahr fest beauftragt ist, zählt die App nicht zusammen.","statt":"Die Auftragssumme steht je Projekt bei den Projektdaten. Laufende Projekte und ihr Ende sage ich dir."},
 {"schluessel":"zufriedenheit","satz":null,"kopf":"Zufriedenheit und Stimmung misst die App nicht.","statt":"Reklamationen und offene Anträge sage ich dir."}

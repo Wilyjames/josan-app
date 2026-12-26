@@ -192,7 +192,7 @@ export const FUEHRT_NICHT = Object.freeze({
   einweisung: ["Wer auf einer Baustelle oder an einem Gerät eingewiesen ist, führt die App nicht als Liste.", "Nachweise und Schulungen einer Person stehen in ihren Unterlagen."],
   ausruestungort: ["Was man auf eine Baustelle besonders mitnehmen oder anziehen muss, führt die App nicht als Feld.", "Notizen, Treffpunkt und Zeiten sage ich dir, wenn sie eingetragen sind."],
   einschraenkung: ["Ob jemand etwas nicht machen darf, zum Beispiel nachts arbeiten, führt die App nicht als eigenes Feld.", "Funktion, Nachweise und gemeldete Verfügbarkeit sage ich dir."],
-  kmkosten: ["Was ein gefahrener Kilometer kostet, rechnet die App nicht.", "Genehmigtes Tankgeld im Monat und die Kosten der Fahrzeuge sage ich dir."],
+  kmkosten: ["Was ein gefahrener Kilometer insgesamt kostet, rechnet die App nicht.", "Den Sprit je Kilometer, das genehmigte Tankgeld im Monat und die Kosten der Fahrzeuge sage ich dir."],
   alter: ["Alter und Geburtsjahr zeige ich nicht, auch nicht als Zahl.", "Geburtstage mit Tag und Monat sage ich dir, und wer wie lange dabei ist."],
   auftragswert: ["Wie viel Geld für ein kommendes Jahr fest beauftragt ist, zählt die App nicht zusammen.", "Die Auftragssumme steht je Projekt bei den Projektdaten. Laufende Projekte und ihr Ende sage ich dir."],
   zufriedenheit: ["Zufriedenheit und Stimmung misst die App nicht.", "Reklamationen und offene Anträge sage ich dir."],
