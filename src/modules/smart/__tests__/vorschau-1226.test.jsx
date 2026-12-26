@@ -33,17 +33,23 @@ describe("was noch kommt", () => {
 describe("die Fächer", () => {
   const liste = { gelesen: true, nichtGelesen: [], eintraege: [e("alt", plus(-3), { vorbei: true }), e("ohne", null), e("w1", plus(3)), e("w2", plus(2)), e("w3", plus(2)), e("rot", plus(6), { schwere: "rot", was: "Pflicht fehlt" })], danach: [e("m", plus(20)), e("weit", plus(40))] };
   const F = vorschauFaecher(liste, bei("verwaltung"), jetzt);
-  it("jede Sache genau einmal ; die Zahl zählt Sachen, die Zeile fasst Gleiches zusammen", () => {
+  const faelle = (f) => f.zeilen.flatMap((x) => x.eintraege.map((y) => y.id));
+  it("jede Sache genau einmal ; die Zahl zählt Sachen, Dringendes zuerst, dann der Tag", () => {
     const n = Object.values(F).reduce((x, f) => x + f.anzahl, 0); expect(n).toBe(8 + bei("verwaltung").zeilen.length);
-    expect(F.woche.zeilen[0].id).toBe("rot"); const g = F.woche.zeilen.find((x) => x.glieder); expect(g.glieder.map((x) => x.id)).toEqual(["w2", "w3", "w1"]); expect(F.woche.anzahl).toBe(6);
+    expect(F.woche.zeilen[0].id).toBe("rot"); expect(faelle(F.woche).filter((x) => /^w/.test(x))).toEqual(["w2", "w3", "w1"]); expect(F.woche.anzahl).toBe(6);
   });
-  it("gezählt wie der Satz oben : eine Zeile des Kompass mit drei Fällen ist EINE Sache, an ihrem ersten Tag ; jeder Fall behält seine Zeile", () => {
-    const f = vorschauFaecher({ ...liste, zeilen: [["w1", "w2", "w3"], ["alt"], ["rot"]] }, null, jetzt), alle = (z) => z.flatMap((x) => (x.glieder || [x]).map((y) => y.id));
-    expect(f.woche.anzahl).toBe(2); expect(alle(f.woche.zeilen).sort()).toEqual(["rot", "w1", "w2", "w3"]); expect(f.heute.anzahl).toBe(1); expect(Object.values(f).flatMap((x) => alle(x.zeilen))).toHaveLength(8);
+  it("EINE Sache = EINE Zeile, auch wenn ihre Fälle verschieden heißen (« Fehlende Rechnungen » stand dreimal da) ; ein Titel, eine Zahl, ihre Orte", () => {
+    const r = (id, was, anzahl, wo) => e(id, plus(-3), { regel: "rechnung_fehlt", was, anzahl, wo, person: null, vorbei: true }), l = { gelesen: true, eintraege: [r("r1", "Die Rechnung für diese Woche fehlt", 1, "Musterstadt Gbf"), r("r2", "Fehlende Rechnungen: 6", 6, "Testdorf BÜ"), r("r3", "Fehlende Rechnungen: 5", 5, "Übungstal Tunnel")], danach: [], zeilen: [["r1", "r2", "r3"]], gruppen: [{ regel: "rechnung_fehlt", thema: "Fehlende Rechnungen" }] };
+    const f = vorschauFaecher(l, null, jetzt); expect(f.heute.zeilen).toHaveLength(1); expect(f.heute.anzahl).toBe(1);
+    const h = renderToStaticMarkup(<Vorschau liste={l} kommt={null} jetzt={jetzt} oeffnen={() => {}} />); expect(h.split("Fehlende Rechnungen").length - 1).toBe(1); expect(h).toContain("Fehlende Rechnungen: 12"); expect(h).toContain("Musterstadt Gbf"); expect(h).toMatch(/Heute<b>1<small[^>]*> · 12 Fälle/); expect(h).not.toMatch(/\(\d+\)/);
+  });
+  it("gezählt wie der Satz oben : eine Zeile des Kompass mit drei Fällen ist EINE Sache ; jeder Fall bleibt darin", () => {
+    const f = vorschauFaecher({ ...liste, zeilen: [["w1", "w2", "w3"], ["alt"], ["rot"]] }, null, jetzt);
+    expect(f.woche.anzahl).toBe(2); expect(faelle(f.woche).sort()).toEqual(["rot", "w1", "w2", "w3"]); expect(f.heute.anzahl).toBe(1); expect(Object.values(f).flatMap(faelle)).toHaveLength(8);
   });
   it("eine Sache, die heute und nächste Woche trifft, steht in beiden Fächern, jeder Fall an seinem Tag", () => {
     const f = vorschauFaecher({ eintraege: [e("h", plus(0)), e("x1", plus(3)), e("x2", plus(4)), e("x3", plus(4))], danach: [], zeilen: [["h", "x1", "x2", "x3"]] }, null, jetzt);
-    expect(f.heute.anzahl).toBe(1); expect(f.heute.zeilen.map((x) => x.id)).toEqual(["h"]); expect(f.woche.anzahl).toBe(1); expect(f.woche.zeilen[0].glieder).toHaveLength(3); expect([f.heute.mehrfach, f.woche.mehrfach, f.monat.mehrfach]).toEqual([true, true, false]);
+    expect(f.heute.anzahl).toBe(1); expect(faelle(f.heute)).toEqual(["h"]); expect(f.woche.anzahl).toBe(1); expect(faelle(f.woche)).toHaveLength(3); expect([f.heute.mehrfach, f.woche.mehrfach, f.monat.mehrfach]).toEqual([true, true, false]);
   });
   it("die Dimension trägt nur, was noch kommt : nichts Überfälliges, nichts ohne Datum", () => {
     const d = vorschauDimension(liste, bei("verwaltung"), jetzt).flatMap((x) => x.eintraege.map((y) => y.id)); expect(d).not.toContain("alt"); expect(d).not.toContain("ohne"); expect(d).not.toContain("weit"); expect(d).toContain("w1"); expect(d).toContain("m");
@@ -51,7 +57,7 @@ describe("die Fächer", () => {
   it("die Fenster sagen, von wann bis wann", () => { expect(fensterText("woche", jetzt)).toBe("Do 10.01.2030 bis Di 15.01.2030"); expect(fensterText("monat", jetzt)).toBe("Mi 16.01.2030 bis Do 07.02.2030"); expect(fensterText("heute", jetzt)).toBe(""); });
   it("der Schirm : jede Zeile ist ein Knopf, « Ohne Datum » öffnet sich, was fehlt, wird gesagt", () => {
     const h = renderToStaticMarkup(<Vorschau liste={{ ...liste, nichtGelesen: ["Aufgaben"] }} kommt={bei("verwaltung")} jetzt={jetzt} oeffnen={() => {}} />);
-    expect(h).toContain('data-horizont="ohne_frist"'); expect(h).toContain('data-horizont="spaeter"'); expect(h).toContain("Nicht gelesen: Aufgaben"); expect(h.split(/<li[ >]/).length - 1).toBe(h.split('class="lgn-reihe"').length - 1); expect(h).toContain("seit");
+    expect(h).toMatch(/<details class="lgn-ohne" data-horizont="ohne_frist">/); expect(h).toMatch(/<details class="lgn-ohne" data-horizont="spaeter">/); expect(h).not.toContain("Öffnen"); expect(h).toContain("Nicht gelesen: Aufgaben"); expect(h.split(/<li[ >]/).length - 1).toBe(h.split('class="lgn-reihe"').length - 1); expect(h).toContain("seit");
     const unterwegs = renderToStaticMarkup(<Vorschau liste={{ gelesen: true, nichtGelesen: ["Aufgaben"], laedt: ["Aufgaben"], eintraege: [], danach: [] }} kommt={null} jetzt={jetzt} oeffnen={() => {}} />); expect(unterwegs).toContain("Wird geladen … Aufgaben"); expect(unterwegs).not.toContain("Nicht gelesen"); expect(unterwegs).not.toContain("nichts offen");
     const leer = renderToStaticMarkup(<Vorschau liste={{ gelesen: true, nichtGelesen: ["Aufgaben"], eintraege: [], danach: [] }} kommt={null} jetzt={jetzt} oeffnen={() => {}} />); expect(leer).not.toContain("nichts offen"); expect(leer).toContain("Gerade ist nicht alles geladen");
   });
