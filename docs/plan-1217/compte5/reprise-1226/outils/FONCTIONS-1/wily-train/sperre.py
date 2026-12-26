@@ -20,6 +20,7 @@ for n in('examen','vm'):
     for d,_,fs in os.walk(D5+'outils/Z0/'+n):
         for f in fs:
             if f.endswith(('.json','.jsonl')): Q['Z0-'+n]|={H(x) for x in re.findall(r'"((?:[^"\\\\]|\\\\.){8,400})"',open(d+'/'+f,errors='replace').read()) if len(norm(x).split())>=3}
+Q['richter-nur-z0']={H(x) for f in glob.glob(D5+'saetze-vier-apps/richter-nur-z0/*') for x in felder(open(f).read())}|{H(l.split('|',1)[-1]) for f in glob.glob(D5+'saetze-vier-apps/richter-nur-z0/*') for l in open(f)}
 for n in('pruef.json','pruef-z0.json'):
     Q[n]={H(d['s'] if isinstance(d,dict) else (d[2] if len(d)>2 else d[0])) for d in json.load(open('ml/'+n))}
 # q855, neu0/1/2/o et schwelle-1226 sont en grande partie déjà apprises (vues par l5) : elles ne jugent plus, on garde les phrases connues ; tout le reste de Z0 est interdit

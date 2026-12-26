@@ -39,6 +39,12 @@ for f in sorted(set(F)):
         if t[0].startswith('g:ma_'): t[0]=t[0][2:]
         a+=rein(t[:3])
     je[os.path.basename(f)]=a
+# passages entre Wily, Smart, Team et Zwilling (MA-3) : classes « va:… », pour le maître ; l'élève ne les prend que si l'app sait y répondre. « - » = seulement « pas de passage », sans classe : pas appris
+ok.update({'va:'+x:True for x in ()}); v=0
+for l in open(R+'compte5/reprise-1226/saetze-vier-apps/lernen.txt'):
+    m=re.match(r'(zwilling|smart|team):(oeffnen|schreiben):(das|name|nichts)\|(.+)',l.strip())
+    if m: k='va:'+'-'.join(m.group(1,2,3)); ok[k]=True; v+=rein([k,'ma3',m.group(4)])
+je['vier-apps']=v
 z['neu']=len(out)-alt
 open(sys.argv[1],'w').write('\n'.join('\t'.join(t) for t in out)+'\n')
 print(z,'lignes',len(out),'classes',len({t[0] for t in out})); print('par fichier',{k:v for k,v in je.items() if v}); print('inconnues',unb); print('classes neuves',sorted({t[0] for t in out}-kl))
