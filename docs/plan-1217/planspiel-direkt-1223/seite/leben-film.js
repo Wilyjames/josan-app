@@ -40,8 +40,9 @@ const LEBENFILM = (() => {
   }
   /* Tauscht die Bühne die Seite, trägt der Rahmen bis dahin « kommt » und danach seine Minute (buehne-direkt.js#um). Die Messung zählt erst ab da: erstes = vom Tausch bis zum ersten Bild, lang = die längste Lücke danach */
   let gesehen = false; const sehen = () => { let f = null; try { f = window.frameElement; } catch { /* fremder Rahmen */ } if (f && f.className === 'kommt') return; gesehen = true; W.postMessage({ a: 'gesehen', p: f && f.dataset.ab ? f.dataset.ab - performance.timeOrigin : performance.now() }); };
-  let R = 0; const takt2 = n => {
-    R = requestAnimationFrame(takt2); if (!gesehen && W) sehen(); const s = $('szene'), w = s.clientWidth, h = s.clientHeight; if (!w || !h) return; const K = kamera(), k = [K.x, K.y, K.k, w, h].join(); if (k !== zuletzt) { zuletzt = k; ruheSeit = n; } haften(K); licht();
+  let R = 0, SB = 0, SH = 0; new ResizeObserver(l => { const r = l[l.length - 1].contentRect; SB = Math.round(r.width); SH = Math.round(r.height); }).observe($('szene'));   /* gemessen, wenn sich etwas ändert, nicht bei jedem Bild: das zwang den Browser 60-mal in der Sekunde zum Rechnen */
+  const takt2 = n => {
+    R = requestAnimationFrame(takt2); if (!gesehen && W) sehen(); const w = SB, h = SH; if (!w || !h) return; const K = kamera(), k = [K.x, K.y, K.k, w, h].join(); if (k !== zuletzt) { zuletzt = k; ruheSeit = n; } haften(K); licht();
     if (wartet) return; const f = FL[vorn]; if (!f) { neu(K, w, h); return; } const q = K.k / f.b.k, dx = Math.abs(K.x - q * f.b.x + (f.b.w * q - w) / 2), dy = Math.abs(K.y - q * f.b.y + (f.b.h * q - h) / 2), anders = Math.abs(q - 1) > .0005 || dx > .5 || dy > .5 || f.w !== w || f.h !== h;
     if (anders && (Math.abs(q - 1) > .02 || dx > w * RAND * .45 || dy > h * RAND * .45 || n - ruheSeit > 140 || f.w !== w || f.h !== h)) neu(K, w, h);
   };
@@ -51,7 +52,7 @@ const LEBENFILM = (() => {
     const R = $('szene').getBoundingClientRect(), B = g.map(z => { const x = z.x * K.k + K.x + R.left + (z.reihe || 0) * 36, y = z.y * K.k + K.y + R.top - 39; return [x - 20, y - 20, x + (z.wort ? 32 + z.wort * 7.6 : 20), y + 20]; });
     weich = [...document.querySelectorAll('#schilder button, #filmb .fgr:not(.aus)')].filter(e => { const r = e.getBoundingClientRect(); return r.width && B.some(b => r.left < b[2] && r.right > b[0] && r.top < b[3] && r.bottom > b[1]); }); weich.forEach(e => e.classList.add('weicht'));
   }
-  function von(e) { const m = e.data; if (m.a === 'liste') { letzte = m; weichen(m.g); } else if (m.a === 'mass') massFrage.splice(0).forEach(f => f(m.s)); else if (m.a === 'da' && wartet && m.n === wartet.n) { const a = FL[vorn], f = FL[wartet.f]; f.b = wartet.b; f.w = $('szene').clientWidth; f.h = $('szene').clientHeight; f.e.style.width = f.b.w + 'px'; f.e.style.height = f.b.h + 'px'; vorn = wartet.f; haften(kamera()); f.e.style.visibility = 'visible'; if (a) { a.e.style.visibility = 'hidden'; W.postMessage({ a: 'aus', f: wartet.f ? 0 : 1 }); } wartet = null; document.documentElement.classList.add('leben'); } }
+  function von(e) { const m = e.data; if (m.a === 'liste') { letzte = m; weichen(m.g); } else if (m.a === 'mass') massFrage.splice(0).forEach(f => f(m.s)); else if (m.a === 'da' && wartet && m.n === wartet.n) { const a = FL[vorn], f = FL[wartet.f]; f.b = wartet.b; f.w = SB; f.h = SH; f.e.style.width = f.b.w + 'px'; f.e.style.height = f.b.h + 'px'; vorn = wartet.f; haften(kamera()); f.e.style.visibility = 'visible'; if (a) { a.e.style.visibility = 'hidden'; W.postMessage({ a: 'aus', f: wartet.f ? 0 : 1 }); } wartet = null; document.documentElement.classList.add('leben'); } }
   function weg() { if (W) W.terminate(); if (Z) Z.terminate(); W = Z = null; cancelAnimationFrame(R); R = 0; if (el) el.remove(); weichen([]); document.documentElement.classList.remove('leben'); }
   function los() {
     el = document.createElement('div'); el.id = 'leben'; el.setAttribute('aria-hidden', 'true'); FL = [0, 1].map(() => { const e = document.createElement('canvas'); el.append(e); return { e, b: null }; }); $('welt2').after(el);

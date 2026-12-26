@@ -4,4 +4,14 @@
 .mk-s{margin-top:18px;padding:14px 16px 16px;border-radius:16px;background:var(--p2)}
 #tafelR .zp.mk .mk-n{margin:0 0 14px;display:grid;gap:3px;font-size:15.5px;line-height:21px;color:var(--txt)}.mk-n b{font-weight:600}.mk-n small{font-size:13px;line-height:18px;color:var(--txt3)}
 #tafelR .zp.mk .mk-s .loes{margin:0;padding:0;background:none;border:0}.mk-k{display:grid}
+/* „Heute noch“: jede weitere Gefahr und jede Frist des Tages, sichtbar ohne „Mehr“ */
+#tafelR .zp.mk .mk-h{margin-top:18px}#tafelR .zp.mk .mk-h h3{margin:0 0 4px;font-size:13px;line-height:18px;font-weight:500;color:var(--txt3)}
+#tafelR .mk-z{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:10px 0;border:0;border-top:1px solid var(--haar);background:none;color:var(--txt);font:inherit;font-size:14.5px;line-height:20px;text-align:left;cursor:pointer}#tafelR .mk-z span{min-width:0;overflow-wrap:anywhere}#tafelR .mk-z svg{flex:none;width:16px;height:16px;color:var(--txt3)}
 @media(max-width:950px){#tafelR .zp.mk .mk-a{font-size:16px;line-height:23px}.mk-s{margin-top:14px;padding:12px 14px 14px}}
+/* Telefon: unten steht zuerst der volle Knopf, „Zurück“ ganz darunter (MA-TELEFON, 25.12.2026) */
+@media(max-width:950px){#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;position:sticky;bottom:0;z-index:7;order:99;flex:none;margin:14px 0 0;padding:10px var(--rand) 10px;background:var(--p1)}
+#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt)>*{position:static;order:0;width:100%;margin:0;box-shadow:none}}
+/* Über dem Fuß läuft die Schrift weich aus: Es geht darunter weiter (CSS-BUERO, 26.12.2026). Am Ende bleibt darunter Platz, dort ist nichts blass */
+#tafelR .zp.mk{padding-bottom:28px}
+#rahmen #seite #tafelR#tafelR .tun.zp-fuss>:is(.haupt,.neben:first-child)::before{content:"";position:absolute;left:-1px;right:-1px;bottom:calc(100% + 1px);height:32px;background:linear-gradient(transparent,var(--p1));pointer-events:none}
+@media(max-width:950px){#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt)>.haupt::before{display:none}#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt)::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(transparent,var(--p1));pointer-events:none}}
