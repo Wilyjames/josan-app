@@ -1,0 +1,8 @@
+/* 26.12.2026 · CSS-BUERO : Fahrzeugbedarf am Rechner. Name, Zeitraum und Zustand stehen je in einer Zeile ; der Vorschlag hat seinen Knopf darunter. */
+@media screen and (min-width: 1100px) {
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td:is(:nth-child(1), :nth-child(4)) { white-space: nowrap; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td:nth-child(3) { min-width: 11.5rem; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td:nth-child(6) { min-width: 8rem; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td .kf-chip { white-space: nowrap; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td [data-fahrzeug] { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+}

@@ -105,17 +105,19 @@ beforeAll(async () => {
   O.netzHin = await netzGlocke(3, false, "hinfaellig");
   // A4 : banc_komm2, titulaire VON absent (fenêtre), Vertretung AN ; une Übergabe-Notiz non quittiert
   // A5 : banc_komm3, titulaire qm, fenêtre finie avant-hier, Vertretung material ; aucune Rückgabe
+  // 26.12.2026 : une Vertretung ne porte la fonction qu'un jour OUVRÉ. L'essai regarde donc le prochain (aujourd'hui, si c'en est un) : il ne rougit plus le week-end ni aux fêtes.
+  O.wt = (await H.q("select d::date::text d from generate_series(public.tagesbericht_heute(), public.tagesbericht_heute() + 14, interval '1 day') d where (public.tagesbericht_traeger_am('banc_komm', d::date) ->> 'werktag')::boolean order by 1 limit 1"))[0].d;
   await H.q("insert into public.tagesbericht_funktionen (id, name) values ('banc_komm2', 'Banc Zwei'), ('banc_komm3', 'Banc Drei') on conflict do nothing");
   await H.q(`insert into public.tagesbericht_zuordnungen (id, profil_id, funktion_id, art, gueltig_ab, rang) values
     ('${T}81', $1, 'banc_komm2', 'haupt', date '2026-01-01', null), ('${T}82', $2, 'banc_komm2', 'vertretung', date '2026-01-01', 1),
     ('${T}83', $3, 'banc_komm3', 'haupt', date '2026-01-01', null), ('${T}84', $4, 'banc_komm3', 'vertretung', date '2026-01-01', 1)`,
     [sub(VON), sub(AN), sub("qm"), sub("material")]);
   await H.q(`insert into public.tagesbericht_fenster (id, profil_id, von, bis, quelle) values
-    ('${T}85', $1, ((now() at time zone 'Europe/Berlin')::date) - 1, ((now() at time zone 'Europe/Berlin')::date) + 3, 'leitung'),
-    ('${T}86', $2, ((now() at time zone 'Europe/Berlin')::date) - 6, ((now() at time zone 'Europe/Berlin')::date) - 2, 'leitung')`, [sub(VON), sub("qm")]);
+    ('${T}85', $1, ((now() at time zone 'Europe/Berlin')::date) - 1, $3::date + 3, 'leitung'),
+    ('${T}86', $2, $3::date - 6, $3::date - 2, 'leitung')`, [sub(VON), sub("qm"), O.wt]);
   O.notiz = (await H.q(`insert into public.tagesbericht_uebergaben (fenster_id, funktion_id, profil_id, text) values ('${T}85', 'banc_komm2', $1, 'Banc Notiz') returning id`, [sub(VON)]))[0].id;
-  const a4 = (await H.q(`select public.tagesbericht_traeger_am('banc_komm2', public.tagesbericht_heute()) ->> 'art' = 'vertretung'
-    and public.tagesbericht_heute() = any (public.tagesbericht_uebergabe_tage($1, $2)) r`, [O.notiz, sub(AN)]))[0].r;
+  const a4 = (await H.q(`select public.tagesbericht_traeger_am('banc_komm2', $3::date) ->> 'art' = 'vertretung'
+    and $3::date = any (public.tagesbericht_uebergabe_tage($1, $2)) r`, [O.notiz, sub(AN), O.wt]))[0].r;
   O.a4Erwartet = !!a4;
 }, 600000);
 afterAll(async () => { if (W && W.close) await W.close(); });
@@ -201,7 +203,7 @@ describe("③ ④ ⑤ clés AN", () => {
     expect((await H.glocke(sub(AN), `tb:wg:${O.jung}:konto:${sub(AN)}`)).zurueckgezogen_am).toBeNull();
   });
   it("A4 / A5 : la cloche « Übergabe offen » (komm:uebergabe-erinnerung) ; le rappel du Tagesbericht intact ; l'accusé et le texte restent humains", async () => {
-    const glocke = (k, senden = true) => H.als("service", `select public.komm_autopilot_1214_uebergabe_glocke('${sub(k)}', public.tagesbericht_heute(), ${senden}) r`);
+    const glocke = (k, senden = true) => H.als("service", `select public.komm_autopilot_1214_uebergabe_glocke('${sub(k)}', '${O.wt}', ${senden}) r`);
     const text = async (k, q = "komm:uebergabe-erinnerung") => ((await H.q("select text from public.notifications where empfaenger_id = $1 and quelle_id = $2 and zurueckgezogen_am is null", [sub(k), q]))[0] || {}).text || "";
     expect(O.a4Erwartet).toBe(true);   // la fonction est portée aujourd'hui par la Vertretung et la note lui est lisible
     expect(["gesendet", "unveraendert"]).toContain(await glocke(AN));   // le tic de ③ a pu la poser déjà (jour ouvré, 07–19 h)
@@ -218,12 +220,12 @@ describe("③ ④ ⑤ clés AN", () => {
   });
   it("A5 : Rückgabe écrite → la ligne disparaît et la cloche se retire (plus rien d'ouvert) ; hors heures d'envoi : rien de posé", async () => {
     await H.q(`insert into public.tagesbericht_rueckgaben (fenster_id, funktion_id, profil_id, text) values ('${T}86', 'banc_komm3', $1, 'Banc')`, [sub("material")]);
-    expect(await H.als("service", `select public.komm_autopilot_1214_tb_zusatz('${sub("material")}', public.tagesbericht_heute()) r`)).toEqual([]);
-    expect(await H.als("service", `select public.komm_autopilot_1214_uebergabe_glocke('${sub("material")}', public.tagesbericht_heute(), false) r`)).toBe("zurueckgezogen");
+    expect(await H.als("service", `select public.komm_autopilot_1214_tb_zusatz('${sub("material")}', '${O.wt}') r`)).toEqual([]);
+    expect(await H.als("service", `select public.komm_autopilot_1214_uebergabe_glocke('${sub("material")}', '${O.wt}', false) r`)).toBe("zurueckgezogen");
     expect(await H.q("select 1 from public.notifications where empfaenger_id = $1 and quelle_id = 'komm:uebergabe-erinnerung' and zurueckgezogen_am is null", [sub("material")])).toEqual([]);
     await H.q("update public.notifications set zurueckgezogen_am = now() where empfaenger_id = $1 and quelle_id = 'komm:uebergabe-erinnerung'", [sub(AN)]);
-    expect(await H.als("service", `select public.komm_autopilot_1214_uebergabe_glocke('${sub(AN)}', public.tagesbericht_heute(), false) r`)).toBe("nichts");   // la nuit : ni posée ni rallumée
-    expect(await H.als("service", `select public.komm_autopilot_1214_uebergabe_glocke('${sub(AN)}', public.tagesbericht_heute(), true) r`)).toBe("gesendet");
+    expect(await H.als("service", `select public.komm_autopilot_1214_uebergabe_glocke('${sub(AN)}', '${O.wt}', false) r`)).toBe("nichts");   // la nuit : ni posée ni rallumée
+    expect(await H.als("service", `select public.komm_autopilot_1214_uebergabe_glocke('${sub(AN)}', '${O.wt}', true) r`)).toBe("gesendet");
   });
   it("trace « automatisch » : raison, jamais un nom", async () => {
     const s = await H.q("select art, grund, anzahl, bezug from public.komm_autopilot_1214_spur order by id");

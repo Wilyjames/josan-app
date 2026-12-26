@@ -100,6 +100,8 @@ const TRUPP = /\b(?:kolonne|team|mannschaft|trupp\w*|leuten?|jungs|kollegen|alle
 const ICH_EIN = /^(?:wo|wann|was)\b.*\bich\b.*\b(?:eingesetzt|eingeteilt|eingeplant|arbeite\w*|schicht|dienst)\b|^(?:wo|wann)\s+(?:arbeite|muss)\s+ich\b/iu;
 const JA = /^(?:ja|jawohl|jep|ja bitte|ja gerne?|gerne?|ok|okay|(?:(?:ja|ok|okay) )?mach(?: das| es)?(?: bitte)?|genau|passt|ja ausführen|einverstanden)$/iu;
 const NEIN = /^(?:nein|nein danke|nee|nö|lass(?: es)?|nicht nötig|abbrechen|stopp)$/iu;
+/** Ein Wort, das nur auf etwas Gezeigtes antwortet : « ja », « nein », « rückgängig », « die erste ». Steht das Gespräch verdeckt (« Frag Wily » in Team, Übersicht), zeigt der Wirt es zuerst ; nichts geschieht ungesehen. */
+export const nurAufGezeigtes = (satz) => { const k = String(satz || "").trim().replace(/[.!]+$/u, "").replace(/\s*,\s*/gu, " ").replace(/\s+/gu, " "); return JA.test(k) || NEIN.test(k) || /^(?:mach(?:e)? )?(?:das )?(?:bitte )?(?:rückgängig|zurück(?:nehmen)?)(?: machen)?$/iu.test(k) || /^(?:ja )?(?:nimm |mach )?(?:die|das|den|nummer|nr\.?|alle)? ?(?:erste[nsr]?|zweite[nsr]?|dritte[nsr]?|[123]|eins|zwei|drei|alle)(?: bitte)?$/iu.test(k); };
 
 const vermehrt = (p, q) => F(`Mehrere Personen heißen ${p.mehrdeutig[0]}.`, { frage: "Wen meinst du? Sag bitte Vor- und Nachnamen.", ...(q ? { tag: undefined } : {}) });
 

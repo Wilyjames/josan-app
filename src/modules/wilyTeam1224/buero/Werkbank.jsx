@@ -15,13 +15,15 @@ import { geraeteSpeicher } from "../../smart/speicher.js";
 import { ctxBauen } from "../../wilyPlattform1224/ctx.js";
 import { orteVon } from "../../wilyPlattform1224/daten/orte.js";
 import { useGemeinsameListe } from "../../wilyPlattform1224/daten/liste.js";
+import { HIER_TEAM } from "../../wilyPlattform1224/daten/smartDossier.js";
 import { profilVon } from "../../wilyPlattform1224/daten/quellen.js";
 import { stadtTuer } from "../../wilyPlattform1224/stadtTuer.js";
 import { briefLegen } from "../../wilyPlattform1224/zustand.js";
 import "../../wilyPlattform1224/stil/grund.css";
+import { TEAM_REITER } from "./Leiste.jsx";
 import "./werkbank.css";
 
-const Smart = faul(() => import("../../wilyPlattform1224/SmartReiter.jsx"), { still: true }), Auftraege = faul(() => import("../../wilyPlattform1224/AuftraegeReiter.jsx"), { still: true });
+const Smart = faul(() => import("../../wilyPlattform1224/SmartReiter.jsx"), { still: true }), Auftraege = faul(() => import("../../wilyPlattform1224/AuftraegeReiter.jsx"), { still: true }), Blick = faul(() => import("../../wilyPlattform1224/Start.jsx"), { still: true });
 
 /** Des portes vers le Zwilling, en pastilles ; aucune : rien. */
 export function Links({ l, geh, titel = null, ...p }) {
@@ -44,12 +46,14 @@ function useBuchFolgt(halter) {
   }, [halter]);
 }
 
-export default function Werkbank({ props, stelle, halter, links, geh }) {
+/** `ziehe` (team:wily_alles_1226) : le chat ouvre lui-même « Heute » ; absent : l'écran « Wily », comme hier. */
+export default function Werkbank({ props, stelle, ziehe = null, halter, links, geh }) {
   useBuchFolgt(halter);
-  const ctx = ctxBauen({ props, reiter: "smart", stellen: (satz, mehr) => { if (stelle.current) stelle.current(satz, mehr); },
-    setReiter: (id) => { if (id === "stadt") { stadtTuer(ctx); return; } briefLegen({ reiter: id }); if (props.tueren && props.tueren.gehZu) props.tueren.gehZu({ view: "assistent" }); } });
+  const ctx = { ...ctxBauen({ props, reiter: "smart", stellen: (satz, mehr) => { if (stelle.current) stelle.current(satz, mehr); },
+    setReiter: (id) => { if (id === "stadt") { stadtTuer(ctx); return; } if (ziehe && ziehe.current && TEAM_REITER.includes(id)) { ziehe.current(id); return; } briefLegen({ reiter: id }); if (props.tueren && props.tueren.gehZu) props.tueren.gehZu({ view: "assistent" }); } }), ...(ziehe ? { hier: HIER_TEAM } : {}) };
   return (
     <aside className="wtb-bank" data-anker="team.wily.werkbank" aria-label={tt("Für dich vorbereitet")}>
+      {ziehe ? <div className="wpl wtb-teil" data-wpl="start"><Suspense fallback={null}><Blick {...ctx} reiter="start" /></Suspense></div> : null}
       <div className="wpl wtb-teil" data-wpl="smart"><Suspense fallback={null}><Smart {...ctx} /></Suspense></div>
       <div className="wpl wtb-teil" data-wpl="auftraege"><Suspense fallback={null}><Auftraege {...ctx} reiter="auftraege" /></Suspense></div>
       {links.length ? <section className="wtb-teil wtb-stadt" data-anker="team.wily.stadt" aria-label={tt("Digitaler Zwilling")}><h3>{tt("Digitaler Zwilling")}</h3><Orte ctx={ctx} geh={geh} /><Links l={links} geh={geh} data-ort="start" /></section> : null}
