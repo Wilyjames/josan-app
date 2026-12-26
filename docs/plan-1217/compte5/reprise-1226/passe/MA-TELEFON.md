@@ -234,3 +234,6 @@ Ma recommandation : une petite série de gardes jouée à chaque train avant sa 
 - **Mes erreurs de ce jour** : `messung-schalter-manifest.mjs --check` n'existe pas (c'est `--pruefen`) et réécrit le fichier ; `timeout` sur `jeu.sh` laisse vitest orphelin, qui a mangé la mémoire ; la première récupération de tout l'historique était inutile (clone partiel : 8 secondes).
 - **Partie 5, point 6 : fait.** Verdict dans `PREMIUM-PRUEFUNG-1224.md` ; SMART-1 refait les images des réponses (prises avec `josan:antwort_ruhig_1225` éteinte) et le texte d'erreur du mot de passe.
 - **Suite** : partie 5, points 4 et 7.
+- **Mon arbre** : `git clone --filter=blob:none --single-branch --branch reprise/plan-1217` dans le scratchpad (8 s), puis `git worktree add` (90 s) et `npm ci` (10 s). Ne jamais faire `git fetch` dans `/home/user/josan-app` : il ramène tout l'historique.
+- **Outils neufs** : `m11.py` et `m13.py` écrivent une migration et son inverse depuis le corps vivant (`ri-sql.json`, fait par `ri.mjs`). `jeu.sh`, `pg.mjs`, `js.py`, `ri.mjs`, `bau.mjs` et `mem.sh` ont été rejoués ici et marchent.
+- **Rien en cours.** J'attends de COORD les nombres de production pour 011100.

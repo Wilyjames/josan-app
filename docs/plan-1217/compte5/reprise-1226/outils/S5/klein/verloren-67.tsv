@@ -1,0 +1,33 @@
+datei_neu	mundart	Der Piet soll sei Führerschei nomol fotografiere, ma sieht nix	wer=Piet Entwurf; text=Führerschein
+psa_geliefert	kurz	Lieferung Handlampen da	text=Handlampe
+nachweis_pruefen	rede	ähm, der Führerschein von Elif ist angeschaut und okay, hak die Kontrolle ab	wer=Elif Übungsberg; text=Führerschein, geprüft
+psa_bestellen	mundart	Bschtell mr fuffzehn Absperrbake noch	text=Absperrbake; menge=15
+person_feld	mundart	Em Piet sei Notfallnummer isch jetz 0171 0000044, schreib se nei	wer=Piet Entwurf; text=Notfallnummer 0171 0000044
+nk-frist	mundart	Verlänger d'Frischt z'Probeheim bis Endi Januar	ort=Probeheim Strecke; wann=31.01.2027
+nk-schliessen	ohnewort	Probeheim hat sich endgültig erledigt, ich will den Fall nicht mehr unter den offenen sehen	ort=Probeheim Strecke
+nk-schliessen	zwei	Mach Probeheim zu, und Modellingen auch	ort=Probeheim Strecke, Modellingen Hbf
+ma_psa	fehlt	Quittiere die Schutzausrüstung, aber nur das, was da war	fragt=text
+ma_tausch_nein	rede	Ich lass meine Schicht, wie sie ist, lehn die Anfrage von Elif ab	wer2=Elif Übungsberg
+ma_fahrt_nein	kurz	Sitzplatz wieder freigeben	-
+ma_unsicher	ohnewort	Mein Arzttermin für den 30. steht noch nicht fest, deshalb keine Zu- oder Absage von mir	wann=30.12.2026; text=Arzttermin offen
+vorschlag_neu	rede	Also der Vorschlag von mir, Warnwesten, schreib da orange statt gelb rein.	text=Warnwesten orange
+aufgabe-mir	mundart	Mach mir ne Aufgabe: Absperrgitter zählen, bis Freitach.	wann=25.12.2026; text=Absperrgitter zählen
+lehre-auf	rede	Du, die Lektion zu Probeheim haben wir zu früh zugemacht, hol die zurück.	ort=Probeheim Strecke
+regel-standard	kurz	Standardnoten wiederherstellen	-
+dauerauftrag-anlegen	kurz	wöchentlich freie Wagen sagen	text=freie Wagen wöchentlich
+dauerauftrag-anlegen	ohnewort	Gewöhn dir an, mir an jedem Monatsersten die Stunden vom Team zu nennen.	text=monatlich am 1. Stunden Team
+nachricht-senden	tipp	schik linus: bus steht vor der tür	wer=Linus Tannreich; text=Bus steht vor der Tür
+dokument	wenigdeutsch	Elif Papier SAS fehlt, sie schicken bitte	wer=Elif Übungsberg; text=SAS-Schein
+abweichung	zwei	Abweichung Probeheim wegen fehlender Weste, und Testdorf wegen Handy	ort=Probeheim Strecke, Testdorf BÜ; text=fehlende Weste, Handy
+recht-setzen	ohnewort	Wer Lohn macht, soll ab jetzt die Verträge nicht nur lesen, sondern auch ändern dürfen	text=Lohn, Verträge, schreiben
+sicherung	kurz	Datensicherung laden	-
+fg_abholen	ohnewort	Enno macht Montag den Schlenker über Testdorf und lädt Piet ein	wer=Enno Sandmark; wer2=Piet Entwurf; ort=Testdorf BÜ; wann=28.12.2026
+uk_klaerung	kurz	Pension Probe: Miete prüfen	haus=Pension Probe
+fg_treffpunkt_alle	zwei	Setz für alle den Treffpunkt aufs Lager und schick das gleich als Info rum	text=Lager
+fg_wagen	kurz	Gbf-Fahrt nimmt Bus 6	ort=Musterstadt Gbf; wagen=Bus 6
+fg_wagen	wenigdeutsch	Joris Kombi 3 nehmen, alte Auto kaputt	wer=Joris Fernbach; wagen=Kombi 3
+fg_adresse	rede	Alba fährt zum ersten Mal zum Gbf, gib ihr die Anschrift durch	wer=Alba Testmann; ort=Musterstadt Gbf
+urlaub_eintragen	rede	Du, der Sverre hat mir den Urlaubszettel gegeben, 11. bis 22. Januar, trag den ein.	wer=Sverre Morgental; wann=11.01.2027-22.01.2027
+urlaub_eintragen	ohnewort	Halte fest, dass Sverre vom 25. bis 27. Januar in den Ferien ist.	wer=Sverre Morgental; wann=25.01.2027-27.01.2027
+team	rede	Also die Truppe in Beispielhausen soll wissen, dass morgen der Kunde vorbeischaut.	ort=Beispielhausen Bf; wann=25.12.2026; text=Kunde schaut vorbei
+ohne:Ersatz suchen	mundart	Gugg amol, wer für dr Dario eispringa kaa.	wer=Dario Beispiel

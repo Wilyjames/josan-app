@@ -120,13 +120,15 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 | 🟡 | Smart et Wily dans le Zwilling, concepts à 100 % | SMART-1 (`CONCEPTS-100-1225.md`) | dès que vert |
 | 🟡 | « Vorschlag » visible dans la ville | LOTS-VILLE | 68 |
 | 🟡 | « Nicht gelesen » : lire vraiment | K7 (`fehler:lese_tuer_1226`) ; SMART-2 | 67 |
-| 🟡 | Wily : tous les Aufträge, toutes les questions | A1 (`FEHLT-1225.md`) ; A4 ses modules | 67, puis dès que vert |
+| 🟡 | Wily : tous les Aufträge, toutes les questions | A1 (`FEHLT-1225.md`, lot 1 : 8c75149d723, passage large pas encore fait) ; A4 ses modules | 67, puis dès que vert |
 | 🟡 | Micro, conversation fluide | FONCTIONS-2, vrai serveur au TEST | 67 |
 | 🟡 | CSS premium partout | CSS-BUERO | écran par écran |
 | 🟡 | Audit du serveur | Z1 ; K7 et COORD nettoyage 23:30 | ce soir |
 | 🟡 | Réseau faible | A5 ; Z3 réseau coupé | dès que vert |
 | 🟡 | Clés allumées (9 restantes) | COORD, avec le lot de chacune | 67 à 69 |
 | 🟡 | Aucun lot oublié | LOTS-RESTES, recompte après chaque train | 67 |
+| ❌ | Team, Wily, Smart et Zwilling unifiés (26.12. 15:06) | SMART-3 mène ; JUMEAU-2, MA-3, MA-1, Z3 : `AUFTRAG-VIER-APPS-1226.md` | après la 69 |
+| 🟡 | Wily entraîné sans arrêt (26.12. 15:06) | FONCTIONS-1 ; phrases S1, S2, MA-3 ; juge Z0 | permanent |
 | ✅ à relire | Écrans remis | A4 (`ECRANS-REVENIR-1225.md`) contre le 66 | |
 | ✅ à relire | Fonctions sans écran | MA-3 (`CODES-SANS-ECRAN-1225.md`) contre le 66 | |
 

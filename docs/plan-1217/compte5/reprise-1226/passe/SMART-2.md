@@ -176,3 +176,20 @@ Reçues par COORD, sauf les dernières. Les phrases entre « » sont telles qu'e
 **Ce qui fait perdre du temps** : attendre la grande série après chaque petit lot ; plusieurs programmes lourds ensemble ; réparer un texte au lieu du lecteur ; réunir trop tard avec le train.
 
 **Ma recommandation** : d'abord réunir 453e4b6eadb dans la branche de LOTS-VILLE, puis `eineLage` dans Smart, Team et Wily, puis les 225 heures. Après cela seulement, embellir.
+
+## État du 26.12., 15:15 (nouvelle fenêtre SMART-2)
+**Fait et poussé**
+- Lot 79 réuni et vert : `c82b5daad6ae38e77d23dbe2cd7ffa1fc5f61345` (`c4/smart-2-lot79-vereint-1226`), ligne « À poser » écrite.
+- `eineLage` dans Smart, Team et Wily : `f1726c40e6687e92a1a0623a3f6e0f08eaeb1b9e` (`c4/smart-2-einelage-1226`), **à poser** avec la page 6018792f813 de SMART-3. Base : LOTS-VILLE 6323843515f et SMART-3 ab68ac2010d. Mesures : `../ECARTS-EINELAGE-1226.md`.
+- Le point 2 de la partie 5 (225 Std.) est réglé dedans : Smart comptait les Schichten déjà finies.
+
+**Reste, dans l'ordre**
+1. Série large, rouges comparés à 6323843515f, puis la ligne « À poser » et LOT à COORD.
+2. Page : passer `{ sonntag: RECHNER.stand().sonntag }` à `KERN.eineLage` (demandé à SMART-3), puis `kern.js` à rebâtir.
+3. Vrais formulaires de Team avec date et heure (script prêt), « vérité du Leitstand » (effet net, par profil), Dimension « Zwilling », « Zusagen nachziehen » dans le catalogue, « Ziel → Plan ».
+4. `direkt/teile/zahlen.js` calcule encore sans les Nachweise. Il ne sert qu'à l'épreuve, pas à l'écran.
+
+**Pièges neufs**
+- Un clone `--filter=blob:none` : un essai qui lance `git blame` ou `git log` sur App.jsx télécharge tout l'historique (8 Go). `c2-regles-ecran-app-1219` ne se joue donc pas ici.
+- Wily lit la ville de deux façons : par le moteur de la ville s'il est prêt (nombre entier), sinon seul. Le serveur n'ouvre « alles lesen » qu'au moteur : ne pas copier son en-tête dans la lecture de Wily.
+- Au banc, `faketime` met tout (ville comprise) au mercredi ; l'horloge de Playwright seule n'atteint pas le moteur de la ville.

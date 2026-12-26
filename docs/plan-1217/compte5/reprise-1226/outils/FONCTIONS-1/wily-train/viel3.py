@@ -1,6 +1,6 @@
 # argv: ziel.tsv N  : viele neue Fassungen je Satz mit Nachbarwörtern, vom Lehrer gelesen
 import sys,os,re,random,collections,time
-ZIEL,N=sys.argv[1],int(sys.argv[2]); S='/tmp/claude-0/s/796209285668/scratchpad/train/'; ROH=S+'ml/l5s.tsv'; os.environ['GROSS']='e5b'; LEHR=sys.argv[3]; START=int(os.environ.get('START','0')); BIS=int(os.environ.get('BIS','0')); ns={}; sys.argv=['x',ROH,'x','0']; exec(open('lehrer2.py').read().split("if __name__")[0],ns)
+ZIEL,N=sys.argv[1],int(sys.argv[2]); S='/tmp/claude-0/s/796209285668/scratchpad/train/'; ROH=S+os.environ.get('SAETZE','ml/l5s.tsv'); os.environ['GROSS']='e5b'; LEHR=sys.argv[3]; START=int(os.environ.get('START','0')); BIS=int(os.environ.get('BIS','0')); ns={}; sys.argv=['x',ROH,'x','0']; exec(open('lehrer2.py').read().split("if __name__")[0],ns)
 t=ns['torch']; F=ns['F']; o=t.load(S+LEHR,weights_only=True); KL=ns['KL']; KL[:]=o['kl']; ns['HM']=t.tensor([ns['ma'](k) or k=='nix' for k in KL]); ns['HB']=t.tensor([not ns['ma'](k) for k in KL]); m=ns['M'](); m.load_state_dict(o['m'],strict=False); m.eval(); KL=ns['KL']; HM,HB=ns['HM'],ns['HB']; D=ns['D']; ma=ns['ma']; st=ns['st']; bt=ns['bt']; random.seed(23)
 from wordfreq import top_n_list
 c=collections.Counter(w for _,s in D for w in re.findall(r'[a-zäöüß]{4,}',s.lower())); wl=[w for w in top_n_list('de',45000) if re.fullmatch(r'[a-zäöüß]{4,}',w)]; V=list(dict.fromkeys([w for w,_ in c.most_common()]+wl)); print(len(c),len(V),flush=True)
@@ -43,8 +43,8 @@ for k,s in D:
     for i in range(N if len(s)<160 else 2):
         x=' '.join(neu(s,i).split()); n=(norm(x),h)
         if n[0] and n[0] not in tabu and hh(n[0]) not in geh and n not in seh: seh.add(n); Y.append((x,h))
-random.shuffle(Y); print(len(Y),flush=True); f=open(ZIEL,'w'); t0=time.time()
-for a in range(0,len(Y),4096):
+random.shuffle(Y); print(len(Y),flush=True); DA=(sum(1 for _ in open(ZIEL)) if os.path.exists(ZIEL) else 0)//4096*4096; Y=Y; os.path.exists(ZIEL) and open(ZIEL,'r+').truncate(sum(len(l.encode()) for l in __import__('itertools').islice(open(ZIEL),DA))); print('schon da',DA,flush=True); f=open(ZIEL,'a'); t0=time.time()
+for a in range(DA,len(Y),4096):
     X=Y[a:a+4096]; I=sorted(range(len(X)),key=lambda i:len(X[i][0])); R=[None]*len(X)
     with t.no_grad():
         for b in range(0,len(I),128):
