@@ -1,12 +1,12 @@
 // SMART · KETTE (JUMEAU-2, 26.12.2026, clé smart:kette_klar_1226) — la carte « Ketten » : ce qui m'attend, avec le geste qui fait repartir la chaîne ;
 //  puis qui d'autre bloque, depuis quand, avec « Erinnern ». Les données : `kettenLage` (lib/ketten/ketteKompass.js). Les gestes : modules/ketten/ketteGesten1226.js et KetteJa.
-import { lazy, Suspense, useState } from "react";
+import { Suspense, useState } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { tt } from "../../../i18n.js"; import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { anzeigeTag, isoJahr, isoWeek } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SCHRITT_WORT } from "../../ketten/wortlaut.js"; import { WARTET } from "../../../lib/ketten/ketteKlar1226.js";
 import { KUNDE_FRAGE, KUNDE_JA, KUNDE_NEIN } from "../../ketten/naechster1224.js"; import { pfadOeffnen } from "../fallOeffnen1224.js"; import "../loesen1224.css"; import "../ketten1226.css";
 
-const KetteJa = lazy(() => import("../../zwillingNeu/ablaeufe/KetteJa.jsx"));
+const KetteJa = faul(() => import("../../zwillingNeu/ablaeufe/KetteJa.jsx"), { still: true });
 const gesten = () => import("../../ketten/ketteGesten1226.js");
 const KETTE_NAME = Object.freeze({ abwesenheit: "Ersatz", baustellenende: "Abschluss der Baustelle", neuer_auftrag: "Neuer Auftrag", aufnahme: "Aufnahme", audit_probe: "Audit-Probe", erneuerung_nachweis: "Nachweis erneuern",
   erneuerung_tuev: "TÜV", erneuerung_fuehrerschein: "Führerschein", erneuerung_material: "Material", ersatz_schichten: "Ersatz für Schichten" });
