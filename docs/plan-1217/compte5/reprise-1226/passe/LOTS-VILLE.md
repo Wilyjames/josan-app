@@ -296,3 +296,23 @@ Les consignes de COORD, toutes, mot pour mot : `outils/LOTS-VILLE/mesures/ordres
 2. Puis le Leitstand, partie par partie, dans cet ordre : une seule source pour les nombres (SMART-2, SMART-3), ensuite la phrase et les trois décisions (JUMEAU-3), ensuite la carte (JUMEAU-1), la Zeitleiste (JUMEAU-2) et l'aspect (CSS-BUERO). Sans la source unique, les nouveaux instruments montreraient encore des nombres qui se contredisent.
 3. Montrer au Chef une image à 390 et une à 1440 après chaque partie, avant de bâtir la suivante.
 4. Garder une seule fenêtre qui réunit et bâtit la page.
+
+## 16. État dans le nouveau compte (26.12.2026, 15:05)
+**Train 68 = ville + Leitstand (A, B, C, E, G) + 67 final** : `a56697fdc588288910db1bedac8777006d8c3a12`, branche `c4/leitstand-vereint-1226`. Pas encore vert. Clés `zwilling:leitstand_1226` et `zwilling:zeitfilm_1225` éteintes. Page dedans : `e0bddf8c2dc896ca5ddb76403e38a56c871e8bc2`. zwilling-nacht et zwilling-ersatz à redéployer ; 20261226011200 ne se pose pas.
+Sortie de secours sans Leitstand, pas essayée et sans la fin du 67 : `95aacd4892d7843bf6cec100a3335ef4560fcc26` (`c4/stadt-kontrolle-pm-1224`, page e4a81cc77f7).
+
+**Fait**
+- 6323843515f vert (page 35/35, dix bancs à 0, vitest 14 601 verts et 5 rouges connus). Lot 79 réuni, lecteurs inscrits, `josan:platz:` admis au Diagnose.
+- Page 5f1e78e33e9, série entière à 1440 : 123/124 (`mesures/reihe-5f1e78e33e9-1440.txt`). Rouge : test-91 21/22 (vitesse du film), à rejouer seul.
+- test-23 : 16/16 sur e0bddf8c2dc, bba7a2ce63b et e4a81cc77f7. test-95 clé allumée : 31/31, 5/5 et 4/4, 74/74.
+- Dans l'app a56697fdc58 : team, dossier, zahlung, live-stadt, smart-druck, psa à 0. **orte rouge** : à 390, dans la maison, « Nächster Raum » lu comme deuxième bouton plein. Hypothèse non prouvée : couleur lue pendant sa transition.
+
+**En cours** : fin des bancs, vitest, puis rejeu de page (`outils/LOTS-VILLE/kette2.sh`). À 390 : JUMEAU-2 joue la série entière de 5f1e78e33e9.
+
+**Reste** : orte seul trois fois ; test-91 seul ; résultat de JUMEAU-2 ; donner le vert à COORD.
+**Train d'après** (JUMEAU-1 réunit) : 4fd709e43b1 (D, appuis), F de JUMEAU-2 (42abc514ff5 + 81dd2253f64), voix 06a3ba16558, page réparée de JUMEAU-3, SMART-3 00959d9a316. Là : trois passages du film avec gestes, puis film au TEST. Avant d'allumer le Leitstand : la feuille « Smart » couvre « Jetzt entscheiden », et une image à 390 et 1440 pour le Chef.
+
+**Pièges neufs**
+- `reihe-allein.sh` contient un vieux lanceur `eine.sh` : il ne donne pas la page directe aux essais 61 et 62. Prendre `reihe.sh` de la page, ou copier son `eine.sh`.
+- test-29-leiste et test-33 ont besoin de `JOSAN_APP`.
+- Avant de changer l'app pendant une série : prendre un autre arbre, test-33 lit l'app.
