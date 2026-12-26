@@ -20,17 +20,17 @@ const bereit = (re) => { const i = re.lastIndex; re.lastIndex = 0; re.test("Wily
 const arbeit = (wer) => { const l = regeln(wer), offen = []; let i = 0, runde = 0, n = 0; return () => {
   if (i < l.length) { const re = l[i++]; if (!anfaenge(re) && !stellen(re)) offen.push(re); return true; }
   if (n >= offen.length) { n = 0; runde += 1; } if (runde > 1 || !offen.length) return false; bereit(offen[n++]); return true; }; };
-export const STUECK_MS = 8, LANG_MS = 40, WIEDER_MS = 120000, WARTEN_MS = 300, WARTEN_MAL = 100;
+export const STUECK_MS = 8, LANG_MS = 40, SPAETESTENS_MS = 150, TIPPT_MS = 600, WIEDER_MS = 120000, WARTEN_MS = 300, WARTEN_MAL = 100;
 let laeuft = false, zuletzt = -Infinity, gelesen = 0;
-/** In Ruhe vorbereiten, in Stücken : so lange, wie der Browser Ruhe meldet (höchstens LANG_MS), sonst STUECK_MS. Nach einer Weile wirft der Browser unbenutzte Regeln weg : der nächste Aufruf bereitet sie dann neu vor.
+/** In Ruhe vorbereiten, in Stücken : so lange, wie der Browser Ruhe meldet (höchstens LANG_MS). Am Telefon meldet er nach dem Öffnen lange keine : dann kommt nach SPAETESTENS_MS trotzdem ein Stück dran, beim Schreiben nach TIPPT_MS. Nach einer Weile wirft der Browser unbenutzte Regeln weg : der nächste Aufruf bereitet sie dann neu vor.
  *  `schritte` : danach die Leser (anlaufLeser1226.js), je Ruhe einer, jeder nur einmal, solange die Seite offen ist. `darf()` falsch (der Schirm ist zu) : hier hört es auf, der nächste Aufruf macht dort weiter ; « leicht » (jemand schreibt gerade) : nur die kleinen Schritte, zwischen zwei Buchstaben, die mit `schwer` warten ; « warte » (die Daten sind noch unterwegs) : kein Schritt wird verbraucht, höchstens WARTEN_MAL mal. → fertig (Versprechen) */
 export function anlaufen({ wer = null, schritte = null, darf = () => true, ruhe = null, jetzt = () => performance.now() } = {}) {
   const neu = jetzt() - zuletzt >= WIEDER_MS; if (laeuft || (!neu && (!schritte || gelesen >= schritte.length))) return Promise.resolve(false);
-  const w = typeof window === "undefined" ? null : window, frei = w && typeof w.requestIdleCallback === "function", bald = ruhe || (frei ? (f) => w.requestIdleCallback(f, { timeout: 1000 }) : (f) => setTimeout(f, 16)), still = ruhe || (frei ? (f) => w.requestIdleCallback(f, darf() === true ? { timeout: 400 } : undefined) : (f) => setTimeout(f, 60));
+  const w = typeof window === "undefined" ? null : window, frei = w && typeof w.requestIdleCallback === "function", bald = ruhe || (frei ? (f) => w.requestIdleCallback(f, { timeout: SPAETESTENS_MS }) : (f) => setTimeout(f, 16)), still = ruhe || (frei ? (f) => w.requestIdleCallback(f, { timeout: darf() === true ? SPAETESTENS_MS : TIPPT_MS }) : (f) => setTimeout(f, 60));
   laeuft = true;
   return new Promise((ok) => { let tun = null, warten = 0; const ende = (ganz) => { laeuft = false; ok(ganz); };
     const lesen = () => { if (!schritte || gelesen >= schritte.length) return ende(true); const d = darf(), spaeter = d === "warte" || (d === "leicht" && schritte[gelesen].schwer); if (spaeter && warten++ < WARTEN_MAL) return void setTimeout(() => still(lesen), WARTEN_MS); if (!d || spaeter) return ende(false); const f = schritte[gelesen++]; try { f(); } catch { /* gelesen wird erst, wenn ein Mensch schreibt */ } return still(lesen); };
-    const stueck = (d) => { const lang = d && typeof d.timeRemaining === "function" && !d.didTimeout ? Math.min(LANG_MS, d.timeRemaining()) : 0, bis = jetzt() + Math.max(STUECK_MS, lang); let mehr = true;
+    const stueck = (d) => { const lang = d && typeof d.timeRemaining === "function" ? (d.didTimeout ? LANG_MS : Math.min(LANG_MS, d.timeRemaining())) : 0, bis = jetzt() + Math.max(STUECK_MS, lang); let mehr = true;
       if (!tun) tun = arbeit(wer); else while (mehr && jetzt() < bis) { try { mehr = tun(); } catch { /* die nächste Regel */ } }
       if (mehr) bald(stueck); else { zuletzt = jetzt(); still(lesen); } };
     if (neu) bald(stueck); else still(lesen); });
