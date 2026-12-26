@@ -31,6 +31,15 @@ const SACHEN = [
   ["nachunternehmer", /(?:nach|sub)\s?unternehmer|(?:^|\s)subs?(?=\s)|fremd\s?firm|leiharbeit|zeitarbeits/u, null, /kost|bezahl|zahl|ausgegeben|ausgeben|rechnung|euro|geld/u],
   ["rechnunggekuerzt", /rechnung\p{L}*(?=\s).*(?:gekürzt|kürzung|beanstandet|reklamiert|bemängelt|abgezogen)|(?:gekürzte|beanstandete|reklamierte) rechnung/u, LN],
   ["eingangsrechnung", /(?:eingangs|lieferanten)\s?rechnung|rechnung\p{L}* .*(?:von|vom|der|an) (?:\S+ )?(?:lieferant|vermieter|werkstatt|steuerberater)\p{L}*(?=\s)|(?:müssen|muss|müss|sollen|haben|sind) (?:wir|mir|mer|ich)(?=\s)(?=.*(?:rechnung|(?:^|\s)selbe?r|selbst)).*(?:zu zahlen|zu bezahlen|(?:^|\s)(?:be|über)?(?:zahlen|begleichen|überweisen))(?=\s)|rechnung\p{L}* (?:müssen|sollen|haben) (?:wir|mir|mer) .*(?:bezahlen|zu zahlen|begleichen|überweisen)(?=\s)|(?:^|\s)(?:schulden|schuldn) (?:wir|mir|mer)(?=\s)|rechnungen .*(?:bei uns|bei mir) (?:liegen|rumliegen|eingegangen)/u, /lohn|gehalt|vorschuss|strafe|kunden? .*(?:bezahlt|zahlen)|tank/u],
+  ["endeverschoben", /(?:ende|termin|fertigstellung)(?=\s).*(?:nach hinten|verschoben|geschoben|verlängert|vorgezogen)/u, /schicht|urlaub|miet|vertrag/u],
+  ["sicherungsplan", /sicherungs\s?(?:plan|pläne)(?=\s).*(?:freigegeben|freigabe|genehmigt|hängt|unterschrieben)/u, null],
+  ["einweisung", /(?:einweisung|eingewiesen|unterwiesen).*(?:unterschrieben|gemacht|darf|ran)|(?:unterschrieben|darf).*einweisung/u, /schulung|(?:^|\s)trag/u],
+  ["ausruestungort", /(?:mitnehmen|mitbringen|anziehen).*|besonderes (?:mit|an)/u, /material|(?:^|\s)wer(?=\s)|auto|wagen|bus/u, /(?:baustelle|tunnel|bahnhof|strecke|bahnübergang|gleis).*(?:besonderes|bestimmtes|extra)|(?:besonderes|bestimmtes|extra)/u],
+  ["einschraenkung", /(?:etwas|was|gibt es).*(?:nicht (?:machen|arbeiten|heben|tragen) darf|nicht darf)|einschränkung/u, /auto|schein/u],
+  ["schichtkosten", /(?:kostet|kosten).*(?:eine|pro|je|die) (?:nacht|tag|früh|spät|sonntags)?\s?schicht(?=\s)/u, null],
+  ["kmkosten", /(?:kostet|kosten|preis).*(?:kilometer|km)(?=\s)|(?:kilometer|km)(?=\s).*(?:kostet|kosten)/u, /pauschale|entfernt/u],
+  ["alter", /(?:über|unter|älter als|jünger als) (?:die )?\d\d(?=\s)(?!\s*(?:stunden|std|euro|prozent|km|tage|liter|jahre dabei))|(?:^|\s)(?:geburtstag|geburtsdatum)(?=\s)/u, /stunden|std|euro|prozent|betten|kilometer|schicht|rechnung|jahre dabei|wann hat|geburtstag/u, /leut|personen|mitarbeiter|wer|alt/u],
+  ["auftragswert", /(?:fest )?(?:beauftragt|auftragsbestand|auftragsvolumen)(?=\s)/u, null, /€|euro|geld|wert|auftragsbestand|auftragsvolumen|(?:^|\s)in(?=\s)/u],
   ["zahlungsziel", /zahlungs\s?(?:ziel|frist)|(?:wie lang|wie lange|wie viele tage).*(?:zeit|frist).*(?:zahlen|bezahlen|überweisen)/u, /miete|strafe|lohn|vorschuss/u],
   ["arbeitserlaubnis", /arbeits\s?erlaubnis|aufenthalts\s?(?:titel|erlaubnis|genehmigung)|(?:^|\s)visum(?=\s)/u, null],
   ["appnutzung", /(?:app|äpp)(?=\s).*(?:nie|noch nicht|noch nie|zuletzt).*(?:aufgemacht|geöffnet|benutzt|angemeldet|eingeloggt|genutzt)/u, null],
@@ -59,7 +68,7 @@ const SACHEN = [
 /** Eine Notiz, eine Nachricht, ein Schaden : keine Frage. Wenige Wörter ohne Verb (« dario krankenkasse ») fragen wie ein Telegramm. */
 const MELDET = /:|(?:^|\s)(?:notiz|notitz|hinweis|nachricht|nachicht|bemerkung|merken|vermerk\p{L}*|kaputt|defekt|tot|spinnt|gesperrt|ändern|bereite|beantrag\p{L}*|schreib\p{L}*|sag ihnen|fra[gc]h? den|will wissen|brauch\p{L}*)(?=\s)/u, KURZ = /^ (?:\S+ ){1,8}$/u, KURZ_GILT = new Set(["streckennummer", "zuggeschwindigkeit", "fahrdienstleiter", "abnahme", "krankenkasse", "kontostand", "baujahr", "firmenzertifikat", "abmahnung"]);
 /** Auch ohne Fragezeichen eine Frage : « wie … », « … darf der … », « … hat der … ». */
-const DREHT = /(?:^|\s)(?:wie|von wann|bis wann)(?=\s)|\s(?:darf|hat|haben|gibt|gibts|kann|gilt) (?:der|die|das|er|sie|es|da|man|wir|den|unser\p{L}*|eigentlich)(?=\s)|\s(?:ist|sind|läuft) .* (?:oder|noch gut|noch gültig|schon alt)(?=\s)|(?:^|\s)wie ?viele?(?=\s)/u;
+const DREHT = /(?:^|\s)(?:wie|von wann|bis wann)(?=\s)|\s(?:darf|hat|haben|gibt|gibts|kann|gilt) (?:der|die|das|er|sie|es|da|man|wir|den|unser\p{L}*|eigentlich)(?=\s)|\s(?:ist|is|sind|läuft) .* (?:oder|noch gut|noch gültig|schon alt)(?=\s)|\s(?:müssen|muss) (?:die|wir|sie|ich|er|man) .*(?:mitnehmen|mitbringen|anziehen)(?=\s)|(?:^|\s)wie ?viele?(?=\s)/u;
 /** Der Schlüssel der Sache, nach der gefragt wird, oder leer ; « qm-f10 » : diese Frage hat ihren Leser, nur unter einem anderen Wort. */
 export function feldFrage(satz) {
   const s = ` ${String(satz || "").toLowerCase().replace(/[.,;!?"„“]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `; if (s.length > 170 || MELDET.test(s) || /^ (?:von|bei) \S+(?: \S+)? fehlt mir /u.test(s)) return ""; const fragt = istFrageForm(satz) || (DREHT.test(s) && !/^ (?:bitte |trag|setz|mach|gib|schick)/u.test(s));
