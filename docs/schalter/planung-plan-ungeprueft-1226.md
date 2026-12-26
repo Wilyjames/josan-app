@@ -5,9 +5,9 @@
 
 - **Pourquoi** : pour la même semaine, le Fuhrpark lisait « 157,5 Std. bleiben offen » et l'Einsatzleitung « 225 Std. ». Le serveur envoie pourtant au Fuhrpark les documents non médicaux des Mitarbeiter ; l'app les retenait tous, parce que ce profil ne peut pas demander le oui / non médical. Et l'Einsatzleitung calculait sans la part médicale, sans que l'écran le dise.
 - **AN** : les documents que le serveur donne déjà au profil comptent dans le meilleur plan. Qui a le droit de demander le oui / non médical (Einsatzleitung …) le demande, et le calcul le reçoit : même nombre que la Chefin. Qui ne l'a pas lit : « Medizinische Nachweise sind nicht geprüft. Es können mehr Stunden offen sein. » Si aucun document n'est lu : « Ohne Nachweise gerechnet. … »
-- **Où** : la carte au-dessus de « Plan senden », l'onglet « Smart », la réponse de Wily.
+- **Où** : la carte au-dessus de « Plan senden », l'onglet « Smart », la réponse de Wily ; depuis le lot 75 aussi les Ersatzpläne (bandeau de la Lage et carte d'une panne) et les suites d'un geste : mêmes documents, même phrase.
 - **Pas changé** : les droits, ce que le serveur envoie, la question médicale et ses réponses. Aucune migration.
 - **Décidé (COORD, 26.12.)** : le serveur ne répond pas au Fuhrpark sur la part médicale, même par oui ou non : un « non » laisserait deviner la santé. L'écran dit seulement que cette part manque.
-- **Pas fait** : la page du Zwilling, l'Ersatzplan de la nuit et les suites d'un geste calculent encore comme avant.
+- **Pas fait** : la page du Zwilling calcule encore comme avant. Le calcul de nuit du serveur (`zwilling-nacht`, `zwilling-ersatz`) lit tous les documents d'après son code ; son nombre n'a pas été comparé à celui de la Chefin. Ses paquets ont été régénérés : ils ne valent en ligne qu'une fois déployés.
 
-**Essais** : `src/modules/einsatzsteuerung/besterPlan/__tests__/nachweise-1226.test.js`, `ungeprueft-1226.test.jsx` ; dans l'app construite : `scripts/wily-team-1226/plan-eingang.mjs` (`--medizin 1` : un certificat expiré).
+**Essais** : `src/modules/einsatzsteuerung/besterPlan/__tests__/nachweise-1226.test.js`, `ungeprueft-1226.test.jsx` ; dans l'app construite : `scripts/wily-team-1226/plan-eingang.mjs` (`--medizin 1` : un certificat expiré ; à la fin, GLEICH ou ANDERS pour chaque calcul fait par plusieurs profils), `nacht-satz.mjs` (le bandeau des Ersatzpläne).
