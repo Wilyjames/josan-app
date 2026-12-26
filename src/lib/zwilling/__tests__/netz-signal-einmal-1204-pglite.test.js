@@ -222,6 +222,9 @@ describe("⑤ inverse", () => {
       try { await db.exec(INV); } catch (e) { code = e.code; }
       await db.exec("rollback to savepoint s");
       expect(code).toBe("55000");
+      // 20261224021100 legt auf notifications einen Auslöser, der erst beim Abschluss der Transaktion läuft (trg_96_live_server).
+      // In echt sind Glocken und Umbau zwei Transaktionen : hier wird der Abschluss der ersten nachgestellt.
+      await db.exec("set constraints all immediate");
       const vorher = J(await q("select * from public.notifications where text = 'T3' order by id"));
       await ohne(CLE);
       await db.exec(INV);

@@ -173,12 +173,17 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/rechnen.js": {
-   "lignes": 45,
+   "lignes": 46,
    "tranches": [
     [
      45,
      45,
      "Changement depuis le registre, relu le 25.12 (diff entier) : besterPlanRechnen prend les semaines de la coque quand le dépôt commun n'a pas pu être relu ; standMitWoche fait lire le plan depuis « Start » ; aucune écriture."
+    ],
+    [
+     46,
+     46,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : montag passe au worker et à vorschlagenFuer ; un calcul trop long d'une semaine à venir rend null, l'écran ne se fige pas. Calcul seul, aucune écriture."
     ]
    ]
   },
@@ -604,6 +609,46 @@
      114,
      114,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : kommt das Netz zurück, liest die Gruppe neu ; derselbe Weg wie nach dem Warten, nur Lesen."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx": {
+   "lignes": 177,
+   "tranches": [
+    [
+     176,
+     177,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : wochenMontag vaut la semaine en cours, ou une semaine à venir si planung:bester_plan_woche_1225 est allumée ; un résultat d'une autre semaine est écarté (fuer). Lecture seule, aucune écriture neuve."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/josan.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     54,
+     70,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : wocheImText lit KW, nächste, übernächste, letzte Woche ; la réponse nomme la KW, dit une semaine passée ou sans Wochenplan ; clé éteinte : la phrase d'hier. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/schalter.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     18,
+     25,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : besterPlanWocheAn lit planung:bester_plan_woche_1225, vrai seulement si la première clé l'est aussi ; besterPlanWocheSetzen force la valeur pour les bancs."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/sicht.js": {
+   "lignes": 164,
+   "tranches": [
+    [
+     161,
+     164,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : semaine à venir : un changement de véhicule devient une tâche au Fuhrpark avec le jour, jamais un changement immédiat ; hinweis et phrase sans fonction accordés à la semaine. Prépare la geste, n'écrit pas."
     ]
    ]
   }

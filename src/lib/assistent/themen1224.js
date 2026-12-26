@@ -136,6 +136,7 @@ export const THEMEN = [
   ["pers-f30", "P", "wochenstunden|vertragsstunden|vertragsart|arbeitsvertrag*|vertrag|vertrage*|befristet*|festanstellung|vollzeit|teilzeit|minijob* !@auto !@haus !kunde !kundigung !unterschrieben !laufen !lauft !enden !endet !aus !ende +befristet* +unterschrieben", "vertrag"],
   ["pers-f9", "", "leute|mitarbeiter|personal|personen|beschaftigte* unter_vertrag|angestellt*|fest_angestellt|beschaftigt*|arbeiten_bei_uns|gibt_es_bei_uns !befristet* +fest"],
   ["pers-f31", "P", "arbeitet|arbeiten|eingeplant|eingeteilt|einsatz ohne|abgelaufen* ausweis*|schein*|nachweis*|papiere|sipo +gultig* +sipo +ausweis +abgelaufen*"],
+  ["pers-f31", "P!", "sicherungsaufsicht|sicherungsposten|sipo|sa|sas|bup|hbup|sakra|bahnerder gilt|gultig*|ablauft|lauft_ab|abgelaufen !kosten !stunde !planen"],   // K7 26.12 (Z0, t17)
   ["pers-f14", "", "sakra|sakras|sakra_qualifikation* qualifikation*|qualifiziert*|funktion !abgelaufen +wer"],
   ["pers-f6", "P", "antrag*|antrage warten|wartet|offen|entscheiden|liegen|genehmigen !@tank !urlaubsantrag* !vorschuss* !projekt* +mich +viele"],
   ["fg-f2", "B", "@schicht|leute|personen fahrzeug|auto|fahrer|wagen|fahrt|platz @fehlt !gestorben"],

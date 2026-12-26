@@ -14,7 +14,7 @@ import { funktionsLabel, funktionsCode } from "../../../../funktionen.js";
 import { angabeMehr } from "./verwaltung1224.js"; import { gleicherName } from "../../../../format.js";
 import { teile } from "../erkennen.js";
 import { namensForm, nichtGefunden } from "../personFrage.js";
-import { leuteDer } from "./abfrage1224.js"; import { projektDer } from "./dinge1224.js"; import { mehrAls } from "./einsatz.js"; import { freieNachweise } from "./nachweise1224.js";
+import { leuteDer } from "./abfrage1224.js"; import { projektDer } from "./dinge1224.js"; import { mehrAls } from "./einsatz.js"; import { artSichtbar, freieNachweise, NUR_SCHEINE } from "./nachweise1224.js"; import { nachweisArt, nachweise } from "./leute1224.js";
 import { montagVon, satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne, leerImFeld } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, STAMM = { view: "stamm" }, MAT = { view: "material" }, VER = { view: "matverfolgung" }, UK = { view: "unterkunft" }, PRO = { view: "projekte" }, DOK = { view: "dokumente" };
@@ -191,17 +191,18 @@ export const ALLTAG = {
     },
   },
   "pers-f12": {
-    titel: "Wer hat diesen Nachweis", quelle: "Verwaltung (Nachweise und Schulungen), dazu die selbst eingetragenen", ansicht: "dokumente", braucht: ["verwaltung", "stammdaten"], gern: ["qualis"],
+    titel: "Wer hat diesen Nachweis", quelle: "Verwaltung (Nachweise und Schulungen), dazu die selbst eingetragenen", ansicht: "dokumente", ansichtFrei: NUR_SCHEINE, braucht: ["verwaltung", "stammdaten"], gern: ["qualis"],
     leser(x) {
       const v = x.q.verwaltung, ohneWort = (w) => !["ohne", "wer", "hat", "schein", "nachweis", "einen", "eine", "den", "die", "gultigen", "gultige", "kurs", "lehrgang", "zertifikat", "ersthelfer"].includes(w);
       const roh = teile(x.f.text.replace(/\s*(?:von )?〔[^〕]*〕/g, "").replace(/ersthelfer/gi, "Erste Hilfe")).filter(ohneWort).map((w) => w.replace(/(schein|nachweis|kurs|lehrgang|zertifikat)$/, "")).filter(Boolean);
-      const T = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)), passt = (name) => { const n = teile(name).join(" "); return roh.length > 0 && roh.every((w) => n.includes(w)); }, typen = T.filter((t) => passt(t.name));
+      const T0 = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)), T = T0.filter((t) => artSichtbar(x, t.kategorie)), passt = (name) => { const l = teile(name), n = l.join(" "); return roh.length > 0 && roh.every((w) => (w.length > 3 ? n.includes(w) : l.includes(w))); }, typen = T.filter((t) => passt(t.name)); if (!typen.length && T0.some((t) => passt(t.name))) return { gemessen: false, recht: true, kopf: "Du siehst die Scheine deiner Leute. Dieses Dokument zeigt nur die Verwaltung.", zeilen: [] };
       const da = aktive(x).filter((m) => istPerson(x, m.name, m.id)), ids = new Set(da.map((m) => txt(m.id))), je = new Map(), merke = (id, bis) => { const alt = je.get(id); if (!je.has(id) || (alt && (!bis || bis > alt))) je.set(id, bis || ""); };
       for (const d of liste(v.maDokumente)) if (lebt(d) && ids.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)) merke(txt(d.mitarbeiterId), txt(d.ablaufAm).slice(0, 10));
       const S = liste(v.schulungen).filter((s) => lebt(s) && passt(s.thema));
       for (const s of S) if (ids.has(txt(s.mitarbeiterId)) && txt(s.bisDatum || s.bis || s.datum).slice(0, 10) <= x.heute) merke(txt(s.mitarbeiterId), txt(s.ablaufAm).slice(0, 10));
       const frei = freieNachweise(x).filter((n) => passt(n.name)); for (const n of frei) if (ids.has(n.maId)) merke(n.maId, n.bis);
       if (!typen.length && !S.length && !frei.length && /ausweis|pass\b|aufenthaltstitel|arbeitserlaubnis|kündigung|zeugnis|führerschein/i.test(x.f.text)) { const was = txt(x.f.text.replace(/\s*(?:von )?〔[^〕]*〕/g, "")).split(/\s+/).filter((w) => ohneWort(teile(w)[0] || w.toLowerCase())).join(" ").replace(/^./, (c) => c.toUpperCase()); return leerImFeld(`„${was}“ ist in der Verwaltung nicht als Nachweis angelegt. Deshalb kann ich nicht sagen, ${x.f.person ? `ob von ${x.f.person} etwas da ist` : "wer ihn abgegeben hat"}.`, DOK); }
+      if (!typen.length && !S.length && !frei.length && x.f.person && nachweisArt(` ${txt(x.f.text).toLowerCase()} `)) return nachweise(x);   // « SA-Schein von … », und die App führt keine solche Art : « ist nicht eingetragen », keine Auswahl
       if (!typen.length && !S.length && !frei.length) return rueckfrage("Diesen Nachweis finde ich nicht. Welchen meinst du?", einmal(T.map((t) => t.name)));
       const wort = typen.length ? txt(typen[0].name) : S.length ? txt(S[0].thema) : frei[0].name, name = (id) => txt(da.find((m) => txt(m.id) === id).name), alle = [...je].map(([id, bis]) => ({ n: name(id), bis })).sort((a, b) => a.n.localeCompare(b.n)), gut = alle.filter((e) => !e.bis || e.bis >= x.heute), weg = alle.filter((e) => e.bis && e.bis < x.heute);
       if (x.f.person) { const e = alle[0]; return satz(!da.length ? `${x.f.person} steht nicht bei den aktiven Mitarbeitern.` : `${x.f.person}: ${wort} ${!e ? "ist nicht eingetragen" : weg.length ? `ist am ${datum(e.bis)} abgelaufen` : e.bis ? `gilt bis ${datum(e.bis)}` : "ist eingetragen, ohne Ablaufdatum"}.`, [], { ziel: DOK }); }
@@ -211,11 +212,15 @@ export const ALLTAG = {
     },
   },
   "pers-f13": {   // le même droit que « Büro-Personal » dans les Stammdaten
-    titel: "Zuständig im Büro", quelle: "Stammdaten (Büro-Personal)", ansicht: "stamm", darf: siehtBueroPersonal, braucht: ["bueroProfile"],
+    titel: "Zuständig im Büro", quelle: "Stammdaten (Büro-Personal)", ansicht: "stamm", darf: siehtBueroPersonal, braucht: ["bueroProfile"], gern: ["antraege"],
     leser(x) {
       const P = dispoProfile(x.q.bueroProfile).filter((p) => p.name && (p.drole !== "master" || /administrator|\bapp\b/i.test(x.f.text))), s = teile(x.f.text).join(" "), fach = (FACHWORT.find(([, re]) => re.test(s)) || [])[0], wer = (d) => P.filter((p) => p.drole === d), tel = (p) => txt((aktive(x).find((m) => gleicherName(m.name, p.name)) || {}).tel);
       const zeile = (p) => ({ text: `${DROLE_LABEL[p.drole] || p.drole}: ${p.name}${tel(p) ? `, ${tel(p)}` : ""}`, ziel: STAMM });
       if (!P.length) return satz("Für das Büro ist noch kein Name eingetragen.", [], { ziel: STAMM });
+      if (/\banwesend\b/i.test(x.f.text)) {   // A1 26.12 : « Montag Büro, wer ist da » : eingetragen im Büro und an dem Tag nicht abwesend gemeldet
+        const tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute, L = x.q.antraege, namen = einmal(P.map((p) => p.name)); if (!Array.isArray(L)) return satz("Die Abwesenheiten sind nicht gelesen, deshalb weiß ich nicht, wer im Büro da ist.", [], { ziel: STAMM });
+        const weg = namen.filter((n) => L.some((a) => lebt(a) && ["urlaub", "krank", "abwesend"].includes(a.typ) && txt(a.status) === "genehmigt" && gleicherName(a.name, n) && beruehrt(a.von, a.bis, { von: tag, bis: tag }))), da = namen.filter((n) => !weg.includes(n)), wt = new Date(`${tag}T12:00:00Z`).getUTCDay();
+        return satz(`${tagWort(tag)}: Im Büro ${da.length === 1 ? "ist 1 Person" : `sind ${da.length} Personen`} nicht abwesend gemeldet.`, [...da.map((n) => ({ text: n, ziel: STAMM })), ...weg.map((n) => ({ text: `${n}: abwesend`, ziel: STAMM }))], { ziel: STAMM, max: 20, grenze: `${wt === 0 || wt === 6 ? "Der Tag liegt am Wochenende. " : ""}Ob jemand wirklich kommt, führt die App nicht.` }); }
       if (!fach) return satz(`Im Büro sind ${zahlWort(P.length, "Person", "Personen")} mit Namen eingetragen.`, P.map(zeile), { ziel: STAMM, max: 20 });
       const l = wer(fach); return satz(l.length ? `${DROLE_LABEL[fach]}: ${einmal(l.map((p) => p.name)).join(", ")}.` : `${DROLE_LABEL[fach]}: Es ist niemand mit Namen eingetragen.`, l.filter(tel).map((p) => ({ text: `${p.name}: ${tel(p)}`, ziel: STAMM })), { ziel: STAMM });
     },

@@ -1,7 +1,7 @@
 // S5, 25.12.2026 (dritte Prüfung, 149 Fragen) — FRAGEN, DIE EIN LESER SCHON FAST KONNTE : der längste offene Nachweis, der Anteil zu spät, wie oft zurückgegeben, welche Baustelle fertig ist,
 // die Bemerkung, wie lange ein Mangel offen war, wer ihn geschlossen hat, zwei Häuser im Vergleich. Das erste Wort der Frage (⇢ln-f1 laengste …, klartextMehr1225.js) wählt die Rechnung ; ohne dieses Wort antwortet der Leser von gestern. PUR.
 import { satz, zahlWort, zeitraum, wochenIn, inZeit, datum, tagWort, tagVon, txt, zahl, euro, istOrt } from "../werkzeug.js";
-import { gleicherName } from "../../../../format.js"; import { nkSichtbarFuer, nkSichtbareMassnahmen } from "../../../../audit/nichtkonformitaeten.js"; import { tage } from "./ln.js"; import { ungelesen } from "./qualitaet.js"; import { TEAM_NEU } from "./team1225.js";
+import { gleicherName } from "../../../../format.js"; import { nkSichtbarFuer, nkSichtbareMassnahmen } from "../../../../audit/nichtkonformitaeten.js"; import { tage } from "./ln.js"; import { ungelesen } from "./qualitaet.js"; import { TEAM_NEU } from "./team1225.js"; import { LN_FEHLT } from "./lnFehlt1226.js";
 
 const LNZ = { view: "ln" }, ABW = { view: "abweichungen" }, UK = { view: "unterkunft" }, GELADEN = "Gezählt ist der geladene Plan, je Tag.";
 const wort = (x) => txt(x.f.text).toLowerCase().split(/\s+/u)[0], abstand = (a, b) => Math.max(0, Math.round((Date.parse(b) - Date.parse(a)) / 864e5)), rund = (n) => zahl(n, Number.isInteger(n) ? 0 : 1);
@@ -53,6 +53,6 @@ function vergleich(L, x) {
 }
 /** Legt die neuen Rechnungen vor die Leser, die es schon gibt ; Recht, Quellen und Titel bleiben ihre. */
 export function mitGenau(LESER) {
-  const neu = {}, je = {}; for (const [id, W] of [...NEU, ...TEAM_NEU]) je[id] = { ...je[id], ...W }; for (const [id, W] of Object.entries(je)) if (LESER[id]) neu[id] = { ...LESER[id], leser: (x) => { const k = wort(x); return Object.hasOwn(W, k) ? W[k](x, LESER[id]) : LESER[id].leser(x); } };
+  const neu = {}, je = {}; for (const [id, W] of [...NEU, ...TEAM_NEU, ...LN_FEHLT]) je[id] = { ...je[id], ...W }; for (const [id, W] of Object.entries(je)) if (LESER[id]) neu[id] = { ...LESER[id], leser: (x) => { const k = wort(x); return Object.hasOwn(W, k) ? W[k](x, LESER[id]) : LESER[id].leser(x); } };
   if (LESER["unt-f17"]) neu["unt-f17"] = { ...LESER["unt-f17"], leser: (x) => vergleich(LESER["unt-f17"], x) || LESER["unt-f17"].leser(x) }; return neu;
 }

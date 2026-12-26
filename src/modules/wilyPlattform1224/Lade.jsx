@@ -50,7 +50,7 @@ const ohneSprung = (tun) => {
   tun(); if (da) window.scrollBy({ top: da.getBoundingClientRect().top - vor, behavior: "instant" });
 };
 
-function Fenster({ sitz, gehen, onZu, kontext, beifahrer = null, onGehZu = null, onSpaeter = null, onDossier = null, onGanz = null, onLage = null, stadtFrage = null, chatFrage = null, children }) {
+function Fenster({ sitz, gehen, onZu, onWeicht = onZu, kontext, beifahrer = null, onGehZu = null, onSpaeter = null, onDossier = null, onGanz = null, onLage = null, stadtFrage = null, chatFrage = null, children }) {
   const huelle = useRef(null), kopf = useRef(null), wurzel = useRef(null), offenMarke = useWurzelMarke("data-wpl-lade-auf", null, ".jt-tor");   // tant qu'elle est là, le rond « W » se tait (stil/lade.css)
   const [frage, setFrage] = useState(null), [letzte, setLetzte] = useState(null), [begonnen, setBegonnen] = useState(false), [abbruch, setAbbruch] = useState(0);
   const feld = isValidElement(children) ? children : null, host = feld ? feld.props : {}, redet = !!feld && sitz.ort === GESPRAECH;
@@ -98,7 +98,7 @@ function Fenster({ sitz, gehen, onZu, kontext, beifahrer = null, onGehZu = null,
     return () => { const da = document.activeElement, w = document.querySelector('[data-anker="josan-knopf"]'); if (w && (!da || da === document.body || (el && el.contains(da)))) w.focus({ preventScroll: true }); };
   }, []);
   // Sous 80 rem elle couvre l'écran : qui en ouvre un autre (la barre du bas, « Zurück ») veut le voir.
-  useEffect(() => { if (!sitz.wechsel || !schmal()) return undefined; const t = setTimeout(onZu, 0); return () => clearTimeout(t); }, [sitz.wechsel, onZu]);
+  useEffect(() => { if (!sitz.wechsel || !schmal()) return undefined; const t = setTimeout(onWeicht, 0); return () => clearTimeout(t); }, [sitz.wechsel, onWeicht]);
 
   return (
     <div className="no-print" data-wpl-lade="" data-ueber-stadt={stadtFrage ? "" : undefined} data-theme={stadtFrage ? "dark" : undefined} ref={huelle}>

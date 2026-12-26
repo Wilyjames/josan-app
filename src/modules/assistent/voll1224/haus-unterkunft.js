@@ -15,8 +15,9 @@ export function hausIm(satz, haeuser) {
   const s = ` ${klein(satz).replace(/[^\p{L}\d]+/gu, " ")} `; const w = (u) => klein(u.name).replace(/[^\p{L}\d]+/gu, " ").trim(); const l = lebend(haeuser);
   const ganz = l.filter((u) => s.includes(` ${w(u)} `)).sort((a, b) => w(b).length - w(a).length); const eng = ganz.filter((u) => w(u) === w(ganz[0]));
   if (ganz.length) return ganz.some((u) => !w(ganz[0]).includes(w(u))) ? { viele: ganz } : eng.length > 1 ? { viele: eng } : { haus: eng[0], wort: eng[0].name };
-  const teil = l.filter((u) => w(u).split(" ").some((x) => x.length >= 4 && !ALLGEMEIN.test(x) && s.includes(` ${x} `)));
-  return teil.length > 1 ? { viele: teil } : teil.length ? { haus: teil[0], wort: w(teil[0]).split(" ").find((x) => x.length >= 4 && !ALLGEMEIN.test(x) && s.includes(` ${x} `)) } : fastHaus(s, l, w);
+  const eins = ` ${klein(txt(satz).replace(/\p{L}+(?:-\p{L}+)+/gu, " ")).replace(/[^\p{L}\d]+/gu, " ")} `;   // S5 26.12 : « Bruno Probst-Probe » ist kein Wort für die Pension Probe
+  const teil = l.filter((u) => w(u).split(" ").some((x) => x.length >= 4 && !ALLGEMEIN.test(x) && eins.includes(` ${x} `)));
+  return teil.length > 1 ? { viele: teil } : teil.length ? { haus: teil[0], wort: w(teil[0]).split(" ").find((x) => x.length >= 4 && !ALLGEMEIN.test(x) && eins.includes(` ${x} `)) } : fastHaus(eins, l, w);
 }
 /** A5 25.12 : « in Pension », und nur ein Haus ist eine Pension. */
 function einzige(s, l, w) { const m = / (?:in|im|aus|von|der|dem|die|das) (pension|hotel|gasthof|ferienhaus) (?=$|(?:ab|und|bis|vom|von|am|ein|aus|raus|heute|morgen|für) )/u.exec(s), t = m ? l.filter((u) => w(u).split(" ").includes(m[1])) : []; return t.length === 1 ? { haus: t[0], wort: m[1] } : null; }

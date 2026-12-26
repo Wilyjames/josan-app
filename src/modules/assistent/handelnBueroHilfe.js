@@ -54,8 +54,8 @@ export function mitZitat(satz) {
 }
 /** Un jour dit, en ISO, jamais passé ; sinon `null`. */
 export function tagLesen(wort, jetzt = new Date()) {
-  const z = zeitpunkt(`${txt(wort)} um 23:59`, jetzt);
-  return z.am ? berlinTag(new Date(z.am)) : null;
+  const z = zeitpunkt(`${txt(wort)} um 23:59`, jetzt), iso = z.am ? berlinTag(new Date(z.am)) : null;
+  return iso && iso === berlinTag(jetzt) && /(?:^|\s)(?:nächste|kommende)[nrsm]?\s+(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)/iu.test(txt(wort)) ? berlinTagPlus(iso, 7) : iso;   // « nächsten Freitag », gesagt an einem Freitag : nie heute
 }
 export const kwIm = (s) => { const m = /\bkw\s*(\d{1,2})\b/iu.exec(s); return m ? Number(m[1]) : null; };
 export const kwVon = (w) => { const d = dayDate(w && w.monday, 0); return d ? isoWeek(d) : null; };

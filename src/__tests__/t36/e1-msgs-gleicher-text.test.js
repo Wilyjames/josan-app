@@ -15,6 +15,10 @@ const FIX = new URL("./fixtures/msgs-e1.json", import.meta.url);
 //   · G4.8 (komm:quittung_einmal_1130) : la quittance automatique passe par quittungAuto, qui, AUS, appelle setMsgs tel quel.
 //   · A3-app-T5-03 (komm:nur_eigene_nachrichten) : `frisch` exige en plus eigeneNachricht({from:m.from,von:m.von},drole) — AUS : toujours vrai.
 const RUECKBAU = [
+  // 26.12 (Z3) : eine Nachricht ohne lesbare Zeit zeigt nicht « Invalid Date » ; lesbare Zeiten wie vorher.
+  ['const dayKey=(ts)=>zeitOderLeer(ts,d=>d.toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"}));', 'const dayKey=(ts)=>new Date(ts).toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"});', 'zeitOderLeer'],
+  ['{last&&<time>{zeitOderLeer(last.ts,d=>d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"}))}</time>}', '{last&&<time>{new Date(last.ts).toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"})}</time>}', null],
+  ['</i>{zeitOderLeer(m.ts,d=>d.toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"}))}', '</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}', null],
   // 25.12 (Z3) : chercher ne tombe plus quand une personne n'a pas de nom ; même filtre sinon.
   ['.filter(m=>!q||String(m.name||"").toLowerCase().includes(q.toLowerCase()))', '.filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase()))', null],
   // 25.12 (planung:plan_ersetzt_ungelesen_1225) : sous un plan, ceux qu'il a remplacés sans être lus — AUS ou message d'avant : rien au DOM.
