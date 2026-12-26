@@ -151,6 +151,8 @@ Comment je regarde : l'app de production (h176, 2cb1d990d49) montée dans un vra
 | 141 | Une Schicht plus joignable coûtait 0 € dans la page, un trajet dans le moteur | moi | 3 variantes sur 25 comparées | **corrigé**, règle du moteur (COORD) · page 71561ce0e4c | série en cours |
 | 142 | Essais 09 et 14 rouges avec le nouvel ordre | moi | plus personne n'est demandé à deux endroits dans la semaine d'essai | **les essais sont corrigés** : une absence crée le conflit. 09 : 83/83, 14 : 32/32, aux deux largeurs · page 54356c4c8d3 | — |
 | 143 | Temps d'une tranche de nuit avec les prix | SMART-3 | six lectures de plus | **ouvert** : à mesurer sur le serveur de test | — |
+| 144 | Au téléphone, « Eingestellt » prend 130 px et pousse le plan vers le bas | moi, CSS-BUERO d'accord | essai 79 : 67/67 à 390, 64/64 à 1440 | **corrigé** : une seule ligne de 44 px qui défile au doigt, « Zurücksetzen » fixe à droite, le nouveau réglage vient de lui-même à l'écran. Ziel [390](bilder-JUMEAU-3/l69-regler-ziel-avant-apres-390.webp) · Empfehlung [390](bilder-JUMEAU-3/l69-regler-empf-avant-apres-390.webp) · page 113fd2b4b0f | avec la page réunie |
+| 145 | « … mehr als deine Grenze » se perd en gris | CSS-BUERO | essai 79 | **corrigé** : en jaune d'avertissement. [390](bilder-JUMEAU-3/l69-regler-kosten-avant-apres-390.webp) [1440](bilder-JUMEAU-3/l69-regler-kosten-avant-apres-1440.webp) · page 113fd2b4b0f | avec la page réunie |
 
 ## Les huit moteurs, avant et après
 
