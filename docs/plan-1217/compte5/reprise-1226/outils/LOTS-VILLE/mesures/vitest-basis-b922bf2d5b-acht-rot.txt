@@ -1,0 +1,9 @@
+      Tests  8 failed | 156 passed (164)
+ FAIL  |baenke| src/lib/zwilling/__tests__/motor-id-1217.test.js > ids moteur (C8 lot 4) > ③ le serveur : les mêmes ids moteur ; le fichier = le générateur
+ FAIL  |baenke| src/modules/planspiel1215/host/__tests__/innen-real-1220.test.jsx > AUS : rendu d'avant à l'octet > empreintes écrites sur 3c602da826
+ FAIL  |baenke| src/modules/planspiel1215/host/plan1222/ablaeufe/__tests__/ablaeufe-1222.test.js > (2) jeder Vorgang ist ein Punkt auf seinem Schritt > neuer Katalog: dem Modell zugeordnet, wenn die Entsprechung eindeutig ist ; sonst ehrlic
+ FAIL  |baenke| src/modules/planspiel1215/lesen/__tests__/katalog1217.test.js > D1 · catalogue 1217 pour la ville > table 1216 → 1217 : chaque id 1216 a sa ligne ; « ohne Gegenstück » sans cible inventée
+ FAIL  |baenke| src/modules/planspiel1215/lesen/innen/ansicht/univers/__tests__/univers-nur-bild-aus-1220.test.jsx > nur Bild AUS et Projekte AUS : le rendu de ca35a877e5, à l'octet > référence écrite sur ca35a877e5 ; chaque HTML a la m
+ FAIL  |baenke| src/modules/zwillingRegler/__tests__/band-handeln-1213.test.jsx > ⑥ l'état réel : seul l'écran ln gagne la capacité 9 > aucune ligne du catalogue d'une règle de la bande n'est rattachée à la seule main (kette / mode
+ FAIL  |baenke| src/modules/zwillingRegler/__tests__/modul-band-1213.test.jsx > ① AUS = hier > App.jsx : deux ajouts sur des lignes existantes, rien d'autre
+ FAIL  |baenke| src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-geld-1213.test.jsx > ⑥ AUS = l'écran d'hier ; AN = le panneau ; montage sur des lignes existantes > montage : sur des lignes existantes, nombre de lignes des hôtes

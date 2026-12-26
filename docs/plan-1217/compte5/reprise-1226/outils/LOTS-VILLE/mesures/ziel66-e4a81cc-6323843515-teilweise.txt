@@ -1,0 +1,36 @@
+bau dist16 rc 0 6323843515
+test-15-vollbild@1440 54/54 in Ordnung
+test-09-motoren@1440 83/83 in Ordnung
+test-24-erstes-oeffnen@1440 43/43 in Ordnung
+test-28-geldende@1440 13/13 in Ordnung
+test-50-neun-uhrzeiten@1440 1/1 in Ordnung
+direkt@1440 140/140 erfüllt
+test-28-menues@1440 64/64 in Ordnung
+test-50-wie-frueher@1440 14/14 in Ordnung
+test-50-tausch@1440 13/13 in Ordnung
+test-60-probe-jetzt@1440 10/10 in Ordnung
+test-50-rundgang@1440 52/52 in Ordnung
+test-71-dossier-stadt@1440 30/30 in Ordnung
+test-76-ziel-plan@1440 ohne Zahl, Ausgang 1
+test-94-vorschlag@1440 17/17 in Ordnung
+test-31-blatt@1440 156/156 in Ordnung
+test-77-motoren-klar@1440 56/56 in Ordnung
+test-79-regler@1440 65/65 in Ordnung
+test-77-zeitfilm@1440 ohne Zahl, Ausgang 1
+test-15-vollbild@390 36/36 in Ordnung
+direkt@390 88/88 erfüllt
+test-28-geldende@390 13/13 in Ordnung
+test-09-motoren@390 83/83 in Ordnung
+test-50-neun-uhrzeiten@390 1/1 in Ordnung
+test-28-menues@390 71/71 in Ordnung
+test-24-erstes-oeffnen@390 43/43 in Ordnung
+test-50-wie-frueher@390 14/14 in Ordnung
+test-60-probe-jetzt@390 10/10 in Ordnung
+test-50-tausch@390 13/13 in Ordnung
+test-50-rundgang@390 53/53 in Ordnung
+test-71-dossier-stadt@390 27/27 in Ordnung
+test-76-ziel-plan@390 22/22 in Ordnung
+test-94-vorschlag@390 17/17 in Ordnung
+test-31-blatt@390 156/156 in Ordnung
+
+[killed]
