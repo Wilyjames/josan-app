@@ -13,10 +13,12 @@ const FRISCH_MS = 15 * 60000, MAX = 200; let GEZEIGT = null;
 /** Was Wily gerade zeigt, unter dem Titel, den die Aufgabe bekommt. */
 export function sacheMerken(titel, sachen, jetzt = Date.now()) { GEZEIGT = txt(titel) && L(sachen).length ? { titel: txt(titel), sachen: L(sachen).slice(0, MAX), ms: +jetzt } : null; }
 /** Wörter, die etwas sagen ; « Aufgabe », « bitte », « machen » sagen nichts. */
-const LEER = new Set("aufgabe bitte machen klären prüfen erledigen wegen einen eine einer eines diese dieser dieses noch nicht fehlt fehlen heute morgen woche person personen schicht schichten baustelle offen".split(" "));
+const LEER = new Set("aufgabe bitte machen klären prüfen erledigen wegen einen eine einer eines diese dieser dieses noch nicht fehlt fehlen heute morgen woche person personen schicht schichten baustelle offen eins zwei drei vier fünf sechs sieben acht neun zehn".split(" "));
 const worte = (v) => new Set(flach(v).split(" ").filter((w) => w.length > 2 && !LEER.has(w)));
 /** « stundensatz » und « stundensätze », « leistungsnachweis » und « nachweis » : ein Stamm von fünf Zeichen reicht, kurze Wörter (TÜV) nur ganz. */
 const gleich = (a, b) => a === b || (a.length > 4 && b.length > 4 && (a.startsWith(b.slice(0, Math.max(5, b.length - 3))) || b.startsWith(a.slice(0, Math.max(5, a.length - 3)))));
+/** 26.12 (SMART-1, im Bau gesehen) : « Probe am Tor drei » ist keine Probezeit. Ein einziges Wort, das nur der Anfang eines längeren ist, sagt nicht, welche Sache gemeint ist ; zwei solche Wörter schon. */
+const klar = (a, b, n) => n > 1 || [...a].some((x) => [...b].some((y) => gleich(x, y) && Math.abs(x.length - y.length) <= 3));
 const treffer = (a, b) => [...a].filter((x) => [...b].some((y) => gleich(x, y))).length;
 /** « XX-UE 102 · Kombi 3 (Übung) » → « XX-UE 102 », « Kombi 3 » : jeder Teil nennt die Sache. */
 const namenVon = (d) => [d.name, ...L(d.namen)].flatMap((n) => txt(n).split(/\s·\s|,\s|:\s/u)).map((n) => flach(n.replace(/\([^)]*\)/gu, " "))).filter((n) => n.trim().length > 3 && !LEER.has(n.trim()));
@@ -28,7 +30,7 @@ export function sacheAus(titel, an, zeilen) {
   const alle = (l, feld) => { const u = l[0].u, da = new Map(l.filter((z) => z.u === u).flatMap((z) => z[feld]).map((d) => [d.id, d])); return raus(l[0], [...da.values()]); };   // vier fehlende Nachweise einer Person sind vier Zeilen und eine Aufgabe
   const genannt = je.filter((z) => z.genannt.length).sort((a, b) => b.n - a.n); if (genannt.length) return alle(genannt, "genannt");   // eine Sache in zwei Zeilen : die Zeile, die mehr vom Satz sagt
   if (/\d{1,2}\.\s?\d{1,2}\./u.test(titel)) return [];   // S2 25.12 : « Mach die Schicht in Musterstadt Gbf am 28.12. später » nennt seine Sache selbst ; ein gemeinsames Wort (« Schicht ») macht daraus keinen anderen Ort
-  const thema = je.filter((z) => z.n).sort((a, b) => b.n - a.n), beste = thema.filter((z) => z.n === thema[0].n); return beste.length && beste.every((z) => z.u === beste[0].u) ? alle(beste, "dinge") : [];
+  const thema = je.filter((z) => z.n && klar(w, z.text, z.n)).sort((a, b) => b.n - a.n), beste = thema.filter((z) => z.n === thema[0].n); return beste.length && beste.every((z) => z.u === beste[0].u) ? alle(beste, "dinge") : [];
 }
 
 /** Die Zeilen der Lage dieses Profils, so wie Smart sie zeigt. */

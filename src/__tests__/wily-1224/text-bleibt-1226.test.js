@@ -3,6 +3,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { lies, laden, firmaSetzen, KARTE, weltJetzt } from "./_lies1225.js";
 import { glattDann } from "../../modules/assistent/voll1224/ganzesWort1225.js";
+import { sacheAus } from "../../modules/assistent/aufgabeSache1225.js";
 const O = () => ({ welt: weltJetzt(), kontext: { drole: "chefin", person: { name: "Muster" } }, jetzt: new Date("2026-12-24T09:00:00+01:00") });
 const satz = (t) => { const r = lies(t, "chefin"); return r.b && r.b.buero && r.b.buero.satz; };
 describe("eine Aufgabe mit Text", () => {
@@ -18,4 +19,8 @@ describe("eine Aufgabe mit Text", () => {
     expect(satz("Gib eine Aufgabe an das Material: Handlampen für Brachfeld richten")).toBe("Weise der Materialwirtschaft eine Aufgabe zu: Handlampen für Brachfeld richten");
   });
   it("steht vorn die Person, bekommt sie die Person", () => { expect(satz("Gib eine Aufgabe an Enno Sandmark: Material zählen")).toMatch(/^Weise Enno Sandmark eine Aufgabe zu: Material zählen/); });
+  it("keine geratene Sache : « Probe am Tor drei » meint nicht drei Leute in der Probezeit ; ein genannter Name schon", () => {
+    const Z = [{ ursache: "nachweis", text: "Die Probezeit endet bald, drei Personen", dinge: ["Enno Sandmark", "Alba Testmann"].map((name, i) => ({ id: `kompass:nachweis_probezeit:${i}`, name })) }];
+    expect(sacheAus("Probe am Tor drei", "verwaltung", Z)).toEqual([]); expect(sacheAus("Probezeit klären", "verwaltung", Z)).toHaveLength(2); expect(sacheAus("Probezeit von Enno Sandmark klären", "verwaltung", Z)).toHaveLength(1);
+  });
 });
