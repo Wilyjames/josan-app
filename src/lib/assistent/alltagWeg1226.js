@@ -4,12 +4,12 @@
 //  Nur Fragen, nie ein Auftrag, nie eine Meldung. Was hier nicht steht, geht den Weg von gestern. Rechte prüft der Katalog selbst. PUR.
 // ============================================================
 import { fragtMitten } from "./fragtMitten1226.js";
-import { istFrageForm, normal } from "./planFrage1225.js";
+import { istFrageForm, normal } from "./planFrage1225.js"; import { fachWege } from "./alltagFach1226.js";
 
 const HAUS = "(?:unterkunft|unterkünfte|wohnung|pension|hotel|ferienhaus|haus|häuser|zimmer|apartment)", AUTO = /(?:^|\s)(?:autos?|wagen|bus(?:se)?|kombis?|transporter|sprinter|fahrzeuge?|karren?|kleinwagen|kastenwagen)(?=\s)/u;
 const BISWANN = "(?:bis wann|wie lang\\p{L}*|bis zu welche[mrn]|wann (?:endet|läuft|ist .* (?:zu ende|aus|vorbei)))";
 const HAUS_NAME = / (?:pension|haus|wohnung|hotel|ferienhaus) (?!bis |noch |wir |im |in |von |und |oder |gemietet|gebucht|aus |denn |haben |geht |läuft |endet |kost|pro |am |für )\p{L}{4,}/u;
-const w = (muster) => new RegExp(` (?:${muster})(?= )`, "u"), alles = (...m) => (s) => m.every((x) => x.test(s));
+const w = (muster) => new RegExp(` (?:${muster})(?= )`, "u"), alles = (...m) => (s) => m.every((x) => (typeof x === "function" ? x(s) : x.test(s)));
 const PERSON = (s, o) => (o.personen || []).find((n) => { const T = String(n).toLowerCase().split(/\s+/u); return T.some((x) => x.length > 2 && s.includes(` ${x} `) && !(o.orte || []).some((y) => String(y).toLowerCase().startsWith(x))) || s.replace(/\s/gu, "").includes(T.join("")); }) || "";
 const ORT = (s, o) => (o.orte || []).find((n) => { const x = String(n).toLowerCase().split(/\s+/u)[0]; return x.length > 3 && s.replace(/\s/gu, "").includes(x.length > 9 ? x.slice(0, x.length - 2) : x); }) || "";
 
@@ -20,6 +20,7 @@ const NICHT = / (?:such\p{L}*|(?:muss|müssen|soll|sollen) (?:\p{L}+ )?wissen|an
 const KEINE_QK = /führerschein|fahrzeug|(?:^|\s)(?:autos?|bus|zoll|polizei|bahn)(?=\s)|\p{L}*fahrt|tüv|quittung|beleg|ausweis|zugang|alkohol|lohn|stunden|fehl\p{L}*|(?:^|\s)(?:nicht|kein\p{L}*|ohne|nie)(?=\s)/u;
 /** [Nummer oder (Satz, Welt) → Nummer, was alles im Satz stehen muss, was nicht darin stehen darf] ; das Besondere zuerst. */
 const WEGE = [
+  ...fachWege({ w, alles, PERSON, ORT }),
   ["fz-f20", alles(w("kenn ?zeichen|nummern ?schild"), w("\\d{2,}|(?:ein)?hundert.*"), w("welche\\p{L}*|wer|was für")), /schicht|baustell|strafe|blitz/u],   // « das Kennzeichen mit der hundert eins hinten »
   [(s) => `plan-f50 Wer arbeitet ${(/ (heute|morgen|übermorgen|am \p{L}+tag|am mittwoch)(?= )/u.exec(s) || ["", "heute"])[1]} ${(/ (um \S+(?: uhr)?(?: (?:früh|morgens|vormittags|mittags|nachmittags|abends|nachts))?)(?= )/u.exec(s) || ["", ""])[1]}`.trim(), alles(w("wo"), w("treffe?|find|finde|erwisch\\p{L}*"), w("wen|jemanden?|leute|einen von uns")), /treff ?punkt|kunde|ansprech|arzt/u],   // « wo treff ich um zwei wen an »
   // Was die App nicht führt : der wahre Satz dazu (FUEHRT_NICHT), nie eine Antwort zu etwas anderem

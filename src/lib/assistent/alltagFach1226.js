@@ -1,0 +1,50 @@
+// ============================================================
+//  S2 · 26.12.2026 (101 neue Fragen, jede in dem Profil, das sie stellen würde : « auf welcher Baustelle haben wir am meisten Stunden » nannte Personen, « welche Aufgaben sind diese Woche fällig » gab dem Projektmanager den Gewinn) —
+//  DER GERADE WEG DER FRAGEN AUS DEN FÄCHERN : Lohn, Verwaltung, Fuhrpark, Kraftstoff, Material, Qualität, Statistik, Projekte, Leistungsnachweise. Zeilen wie in alltagWeg1226.js ; Rechte prüft der Katalog selbst. PUR.
+// ============================================================
+const MONAT = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember";
+const EINER = { ein: 1, eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12 }, ZEHNER = { zwanzig: 20, dreißig: 30, dreissig: 30, vierzig: 40, fünfzig: 50, sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90 };
+/** « zweihundert », « hundertfünfzig », « neunzig », « 180 » : die Zahl, oder 0. */
+export function zahlAusWort(wort) {
+  const t = String(wort || "").toLowerCase().replace(/\s/gu, ""); if (/^\d+$/u.test(t)) return +t;
+  const klein = (s) => { if (!s) return 0; if (EINER[s]) return EINER[s]; if (ZEHNER[s]) return ZEHNER[s]; const m = /^(\p{L}+?)und(\p{L}+)$/u.exec(s); return m && EINER[m[1]] && ZEHNER[m[2]] ? EINER[m[1]] + ZEHNER[m[2]] : NaN; };
+  const h = /^(\p{L}*?)hundert(?:und)?(\p{L}*)$/u.exec(t), n = h ? (h[1] ? klein(h[1]) : 1) * 100 + klein(h[2]) : klein(t); return n > 0 ? n : 0;
+}
+/** Die Zeit des Satzes, wie er sie sagt ; leer, wenn er keine nennt. */
+const ZEIT = new RegExp(` ((?:im |vom |für )?(?:${MONAT})(?: \\d{4})?|(?:am )?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|(?:in )?(?:diese[nmrs]?|letzte[nmrs]?|vorige[nmrs]?|nächste[nmrs]?|dies|vergangene[nmrs]?) (?:monat|woche|jahr)|heuer|heute|gestern|morgen)(?= )`, "u");
+const zeit = (s) => (ZEIT.exec(s) || ["", ""])[1];
+
+export const fachWege = ({ w, alles, PERSON, ORT }) => {
+  const STD = "(?:\\d+|\\p{L}*hundert\\p{L}*|(?:\\p{L}+und)?(?:zwanzig|dreißig|dreissig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)|zehn)", MEHR = new RegExp(` (mehr|weniger) (?:wie|als) (${STD}) stunden(?= )`, "u");
+  return [
+    // Stunden und Kosten
+    [(s, o) => (["chefin", "master", "statistiker"].includes(o.drole) ? "wi-f35" : `frei-f1 Welche Baustelle hat ${zeit(s)} die meisten Stunden?`.replace(/ {2}/gu, " ")), alles(w("auf welche[rn]? baustellen?"), w("am meisten|die meisten"), w("stunden")), /(?:^|\s)(?:wer|person|personen|mitarbeiter|leute|überstunden)(?=\s)/u],
+    [(s) => { const m = MEHR.exec(s), n = m ? zahlAusWort(m[2]) : 0; return n ? `plan-f40 Wer hat ${zeit(s) || "diesen Monat"} ${m[1]} als ${n} Stunden?` : ""; }, (s) => MEHR.test(s) && w("wer|wem|welche[rs]?").test(s) && (!/ \d+ stunden/u.test(s) || !!zeit(s) || +MEHR.exec(s)[2] >= 60), /woche|tag |täglich|überstunden|plusstunden|ruhe|fahr|bus|auto|baustelle/u],
+    [(s) => `wi-f34 Wie hoch sind die Arbeitskosten ${zeit(s)}?`, (s, o) => ["statistiker", "projektmanager", "qm"].includes(o.drole) && !PERSON(s, o) && !ORT(s, o) && w("lohnkosten|personalkosten|löhne").test(s) && w("wie viel|wie hoch|was|wieviel").test(s) && !!zeit(s), /prozent|anteil|umsatz|kunde|je |pro |schnitt|vergleich|gegen|mehr|weniger/u],
+    // Aufgaben
+    ["koo-f20", alles(w("aufgaben?|alles|was"), w("fällig"), w("diese woche|nächste woche|heute|morgen|diesen monat|übermorgen")), /rechnung|miete|tüv|zahl|nachweis|nachtrag|schein|prüfung|inspektion|überfällig|nachträge|vorschuss|frist/u],
+    // Verwaltung
+    ["pers-f18", alles(w("vollzeit|teilzeit|mini ?jobs?|minijobber\\p{L}*|werkstudent\\p{L}*"), w("wie viele?|wieviele?|wer|welche")), /stunden|kost|ändern|macht|setz/u],
+    [(s, o) => (PERSON(s, o) ? "pers-f18" : ""), alles(w("arbeitsvertrag|vertrag"), w("unterschrieben|unterzeichnet"), w("hat|ist|schon")), /kunde|miet/u],
+    // Fuhrpark
+    ["fz-f21", alles(w("schäden|schaden|unfallschaden"), w("autos?|fahrzeuge?n?|wagen|bus(?:sen)?|kombis?"), w("gab|gabs|hatten|hatte|passiert|gemeldet"), w("heute|gestern|diese woche|letzte woche|diesen monat|letzten monat|dieses jahr")), /kost|euro|wer |bezahl/u],
+    ["fz-f7", alles(w("autos?|fahrzeuge?|wagen"), w("angefragt|anfragen?|beantragt|angefordert")), /tank|sprit|beleg|kunde/u],
+    ["fz-f25", alles(w("autos?|fahrzeuge?|wagen"), w("welche[snr]?"), w("keiner|niemand|keinen fahrer|ohne fahrer|keinen fahrer"), w("hat|haben|fährt|nutzt|braucht|sind")), /schein|tüv|versicher|schaden/u],
+    ["fz-f4 ohne", alles(w("wer"), w("darf|dürfen"), w("keinen?|nicht|nie"), w("fahren"), w("bus|busse|auto|autos|wagen|fahrzeuge?|transporter|überhaupt"), (s) => !zeit(s)), /klasse|warum|privat/u],
+    [(s) => `fg-f5 In welchem Auto ist ${zeit(s)} noch ein Platz frei?`, alles(w("wie viele?|wieviele?|wieviel"), w("plätze?|plätz|platz|sitze?"), w("autos?|wagen|bus|kombi"), (s) => !!zeit(s)), /geplant|besetzt|baustelle|kostet/u],
+    [(s, o) => (PERSON(s, o) ? "fg-f1" : ""), (s) => /^ (?:und )?(?:wer|mit wem|bei wem) (?:\p{L}+ )*?(?:nimmt|holt|fährt|kann|könnte|bringt) .*(?:mit|mitnehmen|ab|abholen|abholt|mitnimmt|mitfahren)(?: |$)/u.test(s), /(?:^|\s)(?:fährt|fahrt) mit wem|schein|beleg|material|werkzeug|aufgabe|einspring|vertret|arbeite|zusammen|urlaub|krank/u],   // eine Frage nach der Fahrt, kein Auftrag für den Plan
+    // Kraftstoff
+    [(s, o) => (o.drole === "kraftstoff" || w("tankbelege?|tankquittung\\p{L}*").test(s) ? "fuel-f2" : ""), alles(w("belege?|quittung\\p{L}*|tankbelege?|tankquittung\\p{L}*"), w("wer|wem|bei wem|welche[rmn]?"), w("offen|fehlt|fehlen|schuldet|ausstehend|abgegeben|gebracht")), /prüf|bezahl|doppelt|erstatt|genehmig|betrag|geld/u],
+    ["fuel-f20", alles(w("sprit|tanken|kraftstoff|benzin|diesel"), w("schnitt|durchschnitt\\p{L}*"), w("woche|monat|tag")), /baustell|liter|kilometer|verbrauch/u],
+    // Material
+    [(s, o) => (["material", "einsatzleiter", "teamleiter", "chefin", "master", "qm"].includes(o.drole) ? "mat-f1" : ""), alles(w("was"), w("raus ?gegangen|raus ?gegeben|hinaus ?gegangen|ausgegeben worden"), w("heute|gestern")), /geld|euro|nachricht|mail|ln|nachweis/u],
+    [(s, o) => (ORT(s, o) ? "mat-f24" : ""), alles(w("schon|bereits"), w("ausgegeben|raus ?gegangen|draußen"), w("ist|sind|wurde|wurden")), /geld|euro|nachweis|rechnung|budget/u],
+    // Qualität
+    ["qm-f1", alles(w("mängel|abweichungen|fehler"), w("schlimmsten?|schwersten?|dringendsten?|wichtigsten?|kritisch\\p{L}*"), w("welche[rs]?|was")), null],
+    [(s, o) => (ORT(s, o) ? "" : "qm-f14"), alles(w("mängel|abweichungen"), w("wie viele?|wieviele?|wieviel"), w("hatten|gab|gabs|kamen|erfasst|gemeldet|neu\\p{L}*"), (s) => !!zeit(s)), /offen|geschlossen|erledigt|baustelle|kunde|überfällig|behoben/u],
+    // Projekte und Leistungsnachweise
+    ["pro-f11 +#ohneauftrag", alles(w("projekte?n?"), w("auftrags?|auftragsnummer|auftragsnr|nummer"), w("kein\\p{L}*|fehlt|fehlen|ohne|nicht"), w("welche[ms]?|wo|bei welchen|gibt es")), /rechnung|nachtrag|stunden/u],
+    [(s, o) => (["lnb", "chefin", "master"].includes(o.drole) ? "ln-f5" : ""), alles(w("(?:leistungs)?nachweise?|lns?"), w("(?:ver|raus|ab|hinaus)?(?:schicken|senden)|verschickt werden"), w("kann|können|könnten|darf|bereit|fertig")), /rechnung|noch einmal|nochmal|mail/u],
+    [(s, o) => (o.drole === "lnb" || w("(?:leistungs)?nachweise?|lns?").test(s) ? "ln-f10" : ""), alles(w("teamleiter|wer|welche[rn]?"), w("abgegeben|eingereicht|abgeliefert|hochgeladen"), w("nicht|kein\\p{L}*")), /beleg|zettel|stunden|krank|urlaub|dokument|nachweis von|sipo|schein|führerschein/u],
+  ];
+};
