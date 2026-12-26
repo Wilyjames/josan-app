@@ -2,7 +2,7 @@
 import { satz, zahlWort, zeitraum, inZeit, datum, txt, tagVon } from "../werkzeug.js";
 import { nkSichtbarFuer, nkSichtbareMassnahmen, NK_ART_WORT } from "../../../../audit/nichtkonformitaeten.js";
 import { nkFehlendeSchritte, NK_FEHLT_WORT } from "../../../../audit/nichtkonformitaeten.js"; import { qmKontrollen } from "../../../../../modules/audit/qmTeile2.js";
-import { eigene, nurEigene, ungelesen } from "./qualitaet.js"; import { blockDays } from "../../../../woche.js"; import { dayDate, isoDay } from "../../../../dates.js"; import { KONTROLLE_VORLAGE_ID } from "../../../../kontrolle.js"; import { Z_ENTWURF, Z_ZU_ERGAENZEN } from "../../../../dokument/objekt.js";
+import { eigene, nurEigene, ungelesen } from "./qualitaet.js"; import { blockDays } from "../../../../woche.js"; import { dayDate, isoDay } from "../../../../dates.js"; import { KONTROLLE_VORLAGE_ID } from "../../../../kontrolle.js"; import { Z_ENTWURF, Z_ZU_ERGAENZEN } from "../../../../dokument/objekt.js"; import { werKuemmert } from "./abweichung1226.js";
 
 const ABW = { view: "abweichungen" }, klein = (s) => txt(s).toLowerCase();
 const wo = (n) => txt(n.ziel && n.ziel.bezeichnung), name = (n) => txt(n.titel) || "Ohne Titel";
@@ -64,6 +64,7 @@ export const MEHR_QUALITAET = {
   "qm-f12": {
     titel: "Offene Maßnahmen und wer sie macht", quelle: "Register der Abweichungen (Maßnahmen)",
     leser(x) {
+      if (!x.f.person && /kümmert|zuständig|verantwortlich/iu.test(txt(x.f.roh) || txt(x.f.text)) && /abweichung|m[aä]ngel/iu.test(txt(x.f.roh) || txt(x.f.text))) return werKuemmert(x);   // K7 26.12 : auch ohne Maßnahme gibt es eine Antwort
       const R = register(x); if (!R) return ungelesen("Offene Maßnahmen");
       const l = R.filter((n) => !n.abschluss).flatMap((n) => nkSichtbareMassnahmen(n).filter((m) => !m.gemeldetAm).map((m) => ({ n, m }))).filter(({ m }) => !x.f.person || klein(m.verantwortlich) === klein(x.f.person)).sort((a, b) => (txt(a.m.frist) || "9").localeCompare(txt(b.m.frist) || "9"));
       const ohne = l.filter(({ m }) => !txt(m.verantwortlich)).length, wer = new Set(l.map(({ m }) => klein(m.verantwortlich)).filter(Boolean)).size;

@@ -15,9 +15,7 @@
 //  silence.
 // ============================================================
 import { useQuery } from "@tanstack/react-query";
-import {
-  nichtkonformitaetenRepository as REGISTER, NK_QK,
-} from "../../lib/audit/nichtkonformitaeten.js";
+import { NK_QK } from "../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../lib/audit/nkGelesen1226.js";
 
 /** Le registre des écarts pour `welt.abweichungen`, ou `null` : non lu.
  *
@@ -31,7 +29,7 @@ import {
  *  Une erreur de requete rend donc `null`, le mot que la maison lit comme
  *  « non mesure », et jamais une liste. */
 export function useAbweichungenWelt() {
-  const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
+  const frage = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });
   if (frage.isError) return null;
   return Array.isArray(frage.data) ? frage.data : null;
 }
