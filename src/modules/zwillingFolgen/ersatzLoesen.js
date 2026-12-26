@@ -14,7 +14,7 @@ import { effektiveZelle } from "../../lib/schichtKern.js";
 import { gleicherName, parseHM } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { berlinTag, berlinTagPlus, dayDate, isoDay } from "../../lib/dates.js";
-import { schalterAn } from "../../lib/schalterKarte.js"; import { werDaZeichen } from "../../lib/verfuegbarkeit/zeichen1226.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
 import { fristAus, momentVon } from "../../lib/zwilling/dossierLoesungen1225.js";
 import { ohneFunktionLeser } from "../../lib/zwilling/dossierMachbarkeit1225.js";
 import { funktionsCode } from "../../lib/funktionen.js";
