@@ -64,7 +64,7 @@ describe('eine Liste « in Gefahr »', () => {
     const c = await mitOffen(ZAHL, b, async () => ZIEL), l = gefahrVon(c)
     expect(l.map((s) => [s.bn, s.std, s.grund])).toEqual([['Beispielheim', 7.5, 'Auto ohne TÜV'], ['Musterbau', 7.5, 'Person fehlt'], ['Leerhof', null, 'niemand eingeteilt, Funktion fehlt']])   // 7,5 : ein Posten im erfundenen Rechner
     const d = { ...c, offen: c.offen.filter((s) => s.bn !== 'Leerhof') }; expect(gefahrZahl(d).satz).toMatch(/^Mindestens in Gefahr.*15 Std\. Arbeit, 2 Schichten\./); expect(gefahrZahl(d).fehlt[0]).toContain('Einsatzleitung')
-    expect((await gefahrAntwort(Q, d, null, { heute: HEUTE })).saetze.map((s) => s.text).join(' ')).toMatch(/mindestens in Gefahr.*Im Planspiel steht er/)
+    expect((await gefahrAntwort(Q, d, null, { heute: HEUTE })).saetze.map((s) => s.text).join(' ')).toMatch(/mindestens in Gefahr.*Im Digitalen Zwilling steht er/)
     expect(gefahrZahl({ ...c, D2: { f: [] }, offen: [] })).toEqual({ zahl: null, grund: expect.stringContaining('Einsatzleitung') })
     an(false); expect(await mitOffen(ZAHL, b, async () => ZIEL)).toBe(b)
   })
