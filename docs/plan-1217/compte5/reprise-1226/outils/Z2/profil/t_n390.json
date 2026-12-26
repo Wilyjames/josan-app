@@ -1,0 +1,72 @@
+[
+ {
+  "satz": "Wer ist morgen frei?",
+  "erste": 5686,
+  "ruhig": 5686,
+  "halt": 5697,
+  "text": "2 W Wily 14:24 Verstanden Zeit : 27.12.2026 Am Sonntag, 27. Dezember sind 8 Personen eingeplant und 139 frei. Frei 139 Alba Testmann Arno Brachfeld Arno Fernbach Arno Lindental Arno Morgental Arno Musterfeld Arno Probstein Arno Sandmark Arno Tannreich Arvid Brachfeld Berta Brachfeld Berta Fernbach A"
+ },
+ {
+  "satz": "Wie viele Rechnungen sind offen?",
+  "erste": 4429,
+  "ruhig": 4429,
+  "halt": 770,
+  "text": "3 W Wily 14:24 3 Rechnungen sind noch nicht bezahlt 1 davon überfällig Offen sind 3,00 € netto. Was jetzt? Wenn niemand etwas tut Das Geld fehlt weiter. Nächster Schritt Du bist dran Beim Kunden nachfragen und mahnen. Fakten Rechnung UE-1 – Musterstadt Gbf, 1,00 €: überfällig seit 4 Tagen Rechnung U"
+ },
+ {
+  "satz": "Trag Berta Brachfeld am Freitag krank ein",
+  "erste": 2986,
+  "ruhig": 3292,
+  "halt": 2989,
+  "text": "3 W Wily 14:24 3 Rechnungen sind noch nicht bezahlt 1 davon überfällig Offen sind 3,00 € netto. Was jetzt? Wenn niemand etwas tut Das Geld fehlt weiter. Nächster Schritt Du bist dran Beim Kunden nachfragen und mahnen. Fakten Rechnung UE-1 – Musterstadt Gbf, 1,00 €: überfällig seit 4 Tagen Rechnung U"
+ },
+ {
+  "satz": "Welche Nachweise fehlen letzte Woche?",
+  "erste": 2502,
+  "ruhig": 2502,
+  "halt": 655,
+  "text": "4 W Wily 14:24 Verstanden Zeit : KW 51 KW 51 (14.12.2026 bis 20.12.2026), Leistungsnachweise 83 sind offen 76 davon fehlen (1 abgelehnt) 7 zu prüfen Zusammen betrifft das 23 Baustellen. Was jetzt? Wenn niemand etwas tut Ohne Leistungsnachweis lassen sich diese Stunden nicht abrechnen. Nächster Schri"
+ },
+ {
+  "satz": "War der November besser als der Oktober?",
+  "erste": 18429,
+  "ruhig": 18429,
+  "halt": 2458,
+  "text": "5 W Wily 14:25 Verstanden Zeit : November 2026 Das Minus ist im November 2026 154,50 € größer als im Oktober 2026 13.878,00 € statt 13.723,50 € Der größte Grund: mehr für Arbeitskosten. Fakten Arbeitskosten: 154,50 € mehr, 12.798,00 € statt 12.643,50 € Modellingen Hbf: 123,75 € weniger Gewinn Quelle"
+ },
+ {
+  "satz": "Schreib Arno Tannreich dass die Schicht morgen um 6 beginnt",
+  "erste": 1655,
+  "ruhig": 1890,
+  "halt": 1658,
+  "text": "5 W Wily 14:25 Verstanden Zeit : November 2026 Das Minus ist im November 2026 154,50 € größer als im Oktober 2026 13.878,00 € statt 13.723,50 € Der größte Grund: mehr für Arbeitskosten. Fakten Arbeitskosten: 154,50 € mehr, 12.798,00 € statt 12.643,50 € Modellingen Hbf: 123,75 € weniger Gewinn Quelle"
+ },
+ {
+  "satz": "Was kosten uns die Unterkünfte diesen Monat?",
+  "erste": 1651,
+  "ruhig": 1651,
+  "halt": 507,
+  "text": "6 W Wily 14:25 Verstanden Zeit : Dezember 2026 Dezember 2026 1.080,00 € für 3 Unterkünfte Fakten Haus Übungsblick: 480,00 € Wohnung Modell: 360,00 € Pension Probe: 240,00 € Quelle: Unterkünfte und Verträge, gelesen 26.12.2026, 14:24 Uhr Warum? Zur Quelle Zu beachten Miete laut Vertrag oder Karte der"
+ },
+ {
+  "satz": "Leg mir eine Aufgabe an: Reifen bestellen",
+  "erste": 377,
+  "ruhig": 377,
+  "halt": 562,
+  "text": "6 "
+ },
+ {
+  "satz": "Welcher Bus steht in der Werkstatt?",
+  "erste": 2126,
+  "ruhig": 2126,
+  "halt": 674,
+  "text": "7 W Wily 14:25 1 Fahrzeug ist in der Werkstatt Fakten XX-UE 104 (Bus 5 (Übung)), niemandem zugeordnet Quelle: Fuhrpark (Status und Zuordnungen), gelesen 26.12.2026, 14:25 Uhr Warum? Zur Quelle Stand der Fahrzeuge öffnen"
+ },
+ {
+  "satz": "mach das mal ordentlich",
+  "erste": 1910,
+  "ruhig": 1910,
+  "halt": 1915,
+  "text": "8 W Wily 14:25 Das habe ich als Auftrag verstanden. Es ist noch nichts geändert. Soll ich ihn dir als Aufgabe aufschreiben? Verfeinern Ja, als Aufgabe aufschreiben"
+ }
+]
