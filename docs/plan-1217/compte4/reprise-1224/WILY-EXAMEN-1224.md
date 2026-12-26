@@ -891,6 +891,7 @@ Les 7 cartes dangereuses sont les mêmes éteint et allumé, elles viennent des 
 ## Questions de direction de tous les jours, onzième passage (26.12., 00:38)
 
 - e9a91aac687, 80 questions courantes jamais vues : **55 justes (69 %)**, 24 à côté, 1 écran. Trois listes de même sorte : 46, 60, 55. Le vrai niveau est autour de 70 %. Liste et causes : `wily-fehler/FRAGEN-LEITUNG-11-e9a91aac687.md`. Mes sept ratés sont réparés dans eb5dd03ca90.
+- c73089a54cd (réunion de S5, train 60), 80 questions courantes jamais vues : **55 justes (69 %)**, 1 question utile, 21 à côté, 3 sans réponse. Quatre listes de même sorte : 46, 60, 55, 55. Dix phrases ressemblaient presque mot pour mot à une ancienne ; sur les 70 vraiment neuves, 47 justes (67 %). Une carte dangereuse (x29), réparée chez Z0. Mon aiguillage n'y est pas encore : il vient au train 61. Liste et causes : `wily-fehler/FRAGEN-LEITUNG-12-c73089a54cd.md`.
 
 ## L'IA, éteinte puis allumée, sur 110 questions de direction (26.12., 01:04 à 01:09)
 
