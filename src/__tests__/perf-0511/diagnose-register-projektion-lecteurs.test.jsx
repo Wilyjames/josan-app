@@ -1476,6 +1476,8 @@ const IMPORT_BERECHNET = {
   //  build n'en fait aucun module, et ce que leur import() atteint est une vue
   //  de prévisualisation ou le compteur de session d'un module DÉJÀ servi par
   //  le serveur de dev — jamais un registre, jamais un lecteur.
+  "src/lib/depotTuer1225.js : import(/* @vite-ignore */ u)":
+    "26.12 : la porte d'un gros dépôt recharge, après un échec, le MÊME morceau (l'adresse vient de ladeMitNachladen) : repository.js de Kraftstoff, Material, Verwaltung, Unterkunft ou Fuhrpark, jamais un registre ni un lecteur",
   "src/modules/maTeamB1/__vorschau__/monteIn.jsx : import(/* @vite-ignore */ chemin)":
     "le harnais de prévisualisation B1 monte une vue dont le chemin vient de l'outil appelant (werkzeug/coque-team.cjs) : @vite-ignore, le build n'en fait aucun module, et ce chemin désigne un composant de __vorschau__, pas un registre",
   "src/modules/maTeamB1/werkzeug/palette-kein-rpc.cjs : import(u)":
@@ -1487,6 +1489,31 @@ const IMPORT_BERECHNET = {
 };
 /** import.meta hors import.meta.env (Vite remplace import.meta.env.X par sa valeur) : chacun avec sa raison. */
 const IMPORT_META = {
+  // 26.12.2026 (MA-TELEFON) — dix lignes arrivées entre le 23 et le 25.12, relues une à une :
+  "src/modules/einsatzsteuerung/besterPlan/rechnen.js : new URL(\"./rechnen.worker.js\", import.meta.url)":
+    "un Worker dont l'adresse est littérale : le calcul du meilleur plan ; ce fichier est sous src/, donc recensé comme les autres (il ne charge ni registre ni lecteur)",
+  "src/modules/planspielFassung/direkt/hintergrund.js : new URL('./szenen.worker.js', import.meta.url)":
+    "un Worker dont l'adresse est littérale : les scènes du Planspiel en direct ; ce fichier est sous src/, donc recensé comme les autres (il ne charge ni registre ni lecteur)",
+  "src/modules/planspielFassung/host/arbeiter.js : new URL('../direkt/arbeiter/motor.worker.js', import.meta.url)":
+    "un Worker dont l'adresse est littérale : le moteur du Planspiel en direct ; ce fichier est sous src/, donc recensé comme les autres (il ne charge ni registre ni lecteur)",
+  "src/modules/zielPlan1224/hintergrund.js : new URL(\"./dreiPlaene.worker.js\", import.meta.url)":
+    "un Worker dont l'adresse est littérale : les trois plans d'un but ; ce fichier est sous src/, donc recensé comme les autres (il ne charge ni registre ni lecteur)",
+  "src/modules/zwillingFolgen/rechnen.js : new URL(\"./folgen.worker.js\", import.meta.url)":
+    "un Worker dont l'adresse est littérale : les suites d'une décision ; ce fichier est sous src/, donc recensé comme les autres (il ne charge ni registre ni lecteur)",
+  "src/modules/zwillingNacht/rechnen.js : new URL(\"./probe.worker.js\", import.meta.url)":
+    "un Worker dont l'adresse est littérale : l'essai de la nuit ; ce fichier est sous src/, donc recensé comme les autres (il ne charge ni registre ni lecteur)",
+  "src/modules/zwillingNeu/entscheidung/schnell.js : new URL(\"./wegeWorker.js\", import.meta.url)":
+    "un Worker dont l'adresse est littérale : les chemins d'une décision ; ce fichier est sous src/, donc recensé comme les autres (il ne charge ni registre ni lecteur)",
+  "src/modules/zwillingNeu/kern/arbeiter.js : new URL(\"../../planspielFassung/direkt/arbeiter/motor.worker.js\", import.meta.url)":
+    "le même Worker littéral que le Planspiel en direct (motor.worker.js), appelé par le jumeau ; recensé sous src/, ni registre ni lecteur",
+  "src/modules/zwillingNeu/kern/faelle.js : import.meta.glob([\"../../planspielFassung/direkt/teile/{faelle,faelle_a,faelle_b,faelle_werkzeug,bau,quellen,ablaufKatalog,ablaeufe,verlauf,wochenwelt,eingang,appstand,dran,absage_gemeldet,verlaufRoh,woche}.js\"])":
+    "seize fichiers nommés du dossier direkt/teile/, chargés à la demande : aucun registre, aucun lecteur ; chacun est recensé",
+  "src/modules/wilyTeam1224/kugel.js : new URL(\"../wilyPlattform1224/bilder/kugel.webp\", import.meta.url)":
+    "l'adresse de l'image de Wily : un asset copié par le build, pas un module",
+  "src/lib/zwilling/loesen/register.js : import.meta.glob([\"./u-*.js\", \"!./u-*-tueren.js\", \"!./u-aufgabe.js\"], { eager: true })":
+    "les solutions du jumeau, un fichier u-*.js par sujet, dossier loesen/ seul ; « register » est ici la liste des solutions, pas un registre de diagnose ; chacun est recensé",
+  "src/lib/zwilling/loesen/tueren.js : import.meta.glob(\"./u-*-tueren.js\", { eager: true })":
+    "les portes de ces solutions (u-*-tueren.js), même dossier seul : aucun registre",
   // 23.12.2026 (A6-LEITUNG) — les globs du Planspiel. Chaque motif est RELATIF à un dossier du Planspiel et finit en .js :
   //  ni un registre (.json) ni un lecteur de diagnose/ ne peut y répondre ; chaque fichier trouvé est lui-même recensé.
   "src/modules/planspiel1215/host/innenPied1221.js : import.meta.glob(\"./pied1221/*.js\", { eager: true })":
@@ -1529,6 +1556,8 @@ const IMPORT_META = {
 };
 /** 20.12.2026 (n°66, C3 NP-1220) : fichiers hors de src/ ou de bancs qu'un fichier de src/ atteint, chacun avec sa raison (liste EXACTE). */
 const AUSSERHALB = {
+  "src/__tests__/mod-gemeinsam-1111/_teile.js":
+    "26.12 : la suite de _chromium.js (des morceaux séparés, livrés à la demande), importée par lui seul ; même outil de recette, aucun fichier de l'app",
   "src/__tests__/mod-gemeinsam-1111/_chromium.js":
     "l'aide Chromium des bancs, importée par src/modules/v2/recette/cssverdict/buendelnOhnePaie.mjs (verdict CSS R2, 6a6fd767b4, 19.12) : un OUTIL de recette que seuls des bancs importent (aucun fichier de l'app hors __tests__ ne le nomme) ; il ne charge ni registre ni lecteur",
 };
@@ -1610,10 +1639,25 @@ const REQUIRE_NUTZUNG = {
     "le pilote du navigateur, chargé par node quand l'outil tourne",
 };
 /** eval, Function : du code construit à l'exécution, que ni le build ni ce recensement ne lisent. Chacun avec sa raison. */
-const LAUFZEIT = {};
+const LAUFZEIT = {
+  "src/__tests__/mod-gemeinsam-1111/_teile.js : eval":
+    "l'aide des bancs navigateur (elle charge un morceau servi au navigateur du banc) : atteinte par _chromium.js seul, l'outil de recette nommé dans AUSSERHALB ; aucun fichier de l'app",
+};
+/** 26.12.2026 (MA-TELEFON) : les modules qui n'existent QUE pendant le build, chacun écrit par un plugin nommé ici ; le banc lit ce plugin : il ne nomme ni diagnose/ ni un .json. */
+const NUR_IM_BAU = {
+  "src/lib/appStilLaden1223.js : virtual:app-stil-url": "scripts/lib/css-datei-1223.mjs",   // l'adresse de la feuille de l'app, une chaîne
+  "src/legacy/bueroTor.jsx : ./appDispo.gebaut.jsx": "scripts/lib/app-teile.mjs", "src/legacy/bueroTor.jsx : ./appMa.gebaut.jsx": "scripts/lib/app-teile.mjs", "src/legacy/bueroTor.jsx : ./appSpaet.gebaut.jsx": "scripts/lib/app-teile.mjs",   // des morceaux d'App.jsx, elle-même recensée
+  "src/legacy/bueroTor.jsx : ./blaetter.gebaut.js": "scripts/lib/ma-leicht.mjs", "src/legacy/bueroTor.jsx : ./bueroSpaet.gebaut.js": "scripts/lib/ma-leicht.mjs", "src/legacy/bueroTor.jsx : ./bueroTeile.gebaut.js": "scripts/lib/ma-leicht.mjs",   // les imports d'App.jsx, regroupés
+};
 /** Les chaînes et gabarits qui nomment diagnose/ ou un .json, hors des sources d'import : chacun avec sa raison. */
 const PLANSPIEL_PROVENANCE = "la ville générée du Planspiel (concept:planspiel_1215, chunk paresseux, clé AUS : jamais chargée) : citation de PROVENANCE dans ses données ou ses textes (fichier source d une fiche, d un registre, route citée) — du texte, jamais importé ; les .json que la ville lit sont embarqués (PL_DATEI), ses replis fetch de la page autonome ne servent pas dans l app";
+const STIMME_LISTE = "26.12 : la liste des morceaux du modèle de voix qui tourne sur l'appareil (nom, taille, empreinte) : des noms de fichiers servis à part, jamais importés, aucun n'est un registre";
 const PFADE = {
+  "src/lib/stimme/zweit-liste.js : \"config.json\"": STIMME_LISTE,
+  "src/lib/stimme/zweit-liste.js : \"generation_config.json\"": STIMME_LISTE,
+  "src/lib/stimme/zweit-liste.js : \"preprocessor_config.json\"": STIMME_LISTE,
+  "src/lib/stimme/zweit-liste.js : \"tokenizer.json\"": STIMME_LISTE,
+  "src/lib/stimme/zweit-liste.js : \"tokenizer_config.json\"": STIMME_LISTE,
   // 23.12.2026 (A6-LEITUNG) — cinq textes du Planspiel, aucun ne lit un registre :
   "src/modules/planspiel1215/host/plan1222/belege/wege.js : \"diagnose/components/DiagnoseView.jsx\"":
     "la clé d'une table fichier → nom lisible (« Sicherung der App ») ; le chemin n'est jamais importé",
@@ -2341,7 +2385,7 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     expect(r.anNichtLeser, "ce qu'un lecteur passe à un non-lecteur (JosanWahl, tt, clean, berlinZeit) : si rien du registre n'y part, épingle-le dans AN_NICHT_LESER").toEqual([...AN_NICHT_LESER].sort());
     // Les non-lecteurs, et tout ce qu'ils importent : aucune clé retirée nommée, même s'ils recevaient un objet du registre.
     const huelle = nichtLeserHuelle();
-    expect(Object.keys(huelle).sort(), "les non-lecteurs et ce qu'ils importent : un fichier de plus est vérifié ci-dessous ; ajoute-le ici").toEqual(["src/i18n.js", "src/lib/dates.js", "src/lib/format.js", "src/lib/hotfixUhrzeitLesen1215.js", "src/lib/schalterKarte.js", "src/lib/titelV2_1222.js", "src/modules/gemeinsam/JosanWahl.jsx", "src/modules/gemeinsam/josanWahlOptionen.js"]);
+    expect(Object.keys(huelle).sort(), "les non-lecteurs et ce qu'ils importent : un fichier de plus est vérifié ci-dessous ; ajoute-le ici").toEqual(["src/i18n.js", "src/lib/dates.js", "src/lib/format.js", "src/lib/hotfixUhrzeitLesen1215.js", "src/lib/klartext1223.js", "src/lib/maWorte1225.js", "src/lib/schalterKarte.js", "src/lib/titelV2_1222.js", "src/modules/gemeinsam/JosanWahl.jsx", "src/modules/gemeinsam/josanWahlOptionen.js"]);
     expect(Object.entries(huelle).flatMap(([d, code]) => { const x = releve(d, code); return [...x.zugriffe.map((z) => `${z.wo} : ${z.wer}`), ...x.nackt]; }), "un non-lecteur, ou ce qu'il importe, nomme une clé retirée").toEqual([]);
     // clean, la feuille sûre de ⑥ : une chaîne, quoi qu'on lui donne.
     expect([{}, [], null, undefined, 7, "a  b", GATE.tore[0]].map((x) => typeof CLEAN(x))).toEqual(Array(7).fill("string"));
@@ -2397,8 +2441,9 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     expect(c.require, "require : épingle-le dans REQUIRE_NUTZUNG avec sa raison").toEqual(Object.keys(REQUIRE_NUTZUNG).sort());
     expect(c.laufzeit, "eval ou Function : du code construit à l'exécution ; épingle-le dans LAUFZEIT avec sa raison").toEqual(Object.keys(LAUFZEIT).sort());
     expect(c.pfade, "une chaîne ou un gabarit qui nomme diagnose/ ou un .json : épingle-le dans PFADE avec sa raison").toEqual(Object.keys(PFADE).sort());
-    expect(c.unbekannt, "une source nue qui n'est pas un paquet installé (un alias, un module virtuel) : le recensement ne sait pas où elle mène").toEqual([]);
-    expect(c.unaufgeloest, "une source relative qui ne se résout pas").toEqual([]);
+    expect(c.unbekannt, "une source nue qui n'est pas un paquet installé (un alias, un module virtuel) : le recensement ne sait pas où elle mène").toEqual(Object.keys(NUR_IM_BAU).filter((k) => k.includes(" : virtual:")).sort());
+    expect(c.unaufgeloest, "une source relative qui ne se résout pas").toEqual(Object.keys(NUR_IM_BAU).filter((k) => k.includes(" : ./")).sort());
+    for (const [k, plugin] of Object.entries(NUR_IM_BAU)) { const p = lies(plugin); expect(p, k).toContain(k.split(" : ")[1].replace("./", "")); expect(p.split("\n").filter((z) => !/^\s*(\/\/|\*|\/\*)/.test(z)).join("\n"), `${plugin} nomme un registre`).not.toMatch(/diagnose\/|\.json["'`]/); }
     expect(c.ausserhalb, "un fichier hors de src/ (ou d'un dossier de bancs) qu'un import de l'app atteint : épingle-le dans AUSSERHALB avec sa raison").toEqual(Object.keys(AUSSERHALB).sort());
     // 23.12.2026 : ce filtre a été retiré sur ordre du Chef (21.12). Plus rien n'est écarté : chaque fichier de src/ est recensé.
     expect(c.paie, "plus aucun fichier n'échappe au recensement").toEqual([]);

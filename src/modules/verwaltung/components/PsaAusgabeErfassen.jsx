@@ -8,7 +8,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { clean, zahlAusDe } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
@@ -84,7 +84,7 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
   return (
     <section className="sec" data-anker="verwaltung-psa-ausgabe">
       <div className="sec-h">
-        <span className="sec-n">✍</span>
+        <span className="sec-n">{secIkone("✍")}</span>
         <span className="sec-t">{tt("PSA-AUSGABE AN MITARBEITER")} ({offenZahl == null ? "—" : offenZahl} {tt("ohne Unterschrift")})</span>
         {schreibt && !form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-psa-ausgabe-anlegen"
           onClick={() => { setFehler(""); setForm(LEER()); }}>＋ {tt("Ausgabe")}</button>}
