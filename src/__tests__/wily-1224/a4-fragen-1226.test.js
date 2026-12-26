@@ -44,6 +44,9 @@ it.each([
 it("ein Auftrag mit den Wörtern einer Frage bleibt ein Auftrag", () => {
   for (const q of ["war Pension, Problem Geld fertig, Arvid noch wohnen", "Buche Arvid ab Montag ins Haus Übungsblick", "Die Miete für Dezember ist überwiesen, Haus Übungsblick"]) expect(lies(q, "unterkunft").ziel, q).not.toMatch(/^unt-f/u);
 });
+it("Aussage und Bitte bleiben Aufträge, die Frage bekommt den Plan", () => {
+  expect(lies("Der Kunde in Musterstadt will Freitag zwei Mann mehr", "einsatzleiter").ziel).toMatch(/^g:po_posten/u); expect(lies("schreib den Leuten nach Hanau, wann die Fahrt losgeht", "fahrgemeinschaft").ziel).toBe("g:fg_abfahrt"); expect(lies("Will der Kunde in Musterstadt ab Januar mehr Leute haben als jetzt?", "chefin").ziel).toBe("plan-f45");
+});
 it("die Nachbarfragen behalten ihre Antwort", () => {
   const F = [["chefin", "wo arbeitet sverre grad", "plan-f50"], ["chefin", "Welche Geräte sind gemietet?", "mat-f20"], ["chefin", "Wer ist der Ansprechpartner in Testdorf?", "plan-f15"], ["chefin", "Wie steht es um Beispielhausen?", "plan-f47"], ["chefin", "Wer ist im Büro für Rechnungen zuständig?", "pers-f13"], ["chefin", "Wer hat morgen in Testdorf Aufsicht?", "plan-f50"], ["chefin", "wer ist der Kunde in Testdorf", "plan-f19"], ["projektmanager", "welche Projekte sind fertig zum Abrechnen", "ln-f12"]];
   expect(F.map(([d, q]) => lies(q, d).ziel)).toEqual(F.map(([, , z]) => z)); expect(sagt(lies("Wer ist der Ansprechpartner in Testdorf?", "chefin"))).not.toMatch(/Von uns/u);
