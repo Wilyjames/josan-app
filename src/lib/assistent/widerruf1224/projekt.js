@@ -53,6 +53,7 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   pruefungAufheben1225: { porte: "pruefungAufheben1225Zurueck", text: "Die Aufgabe wieder als geprüft setzen" },
   zusageZurueck1225: { porte: "zusageZurueck1225Zurueck", text: "Den Termin wieder zusagen" },
   unterhaltungArchiv1225: { porte: "unterhaltungArchiv1225Zurueck", text: "Die Unterhaltung wieder dorthin legen, wo sie war" },
+  aushangNeu1226: { porte: "aushangNeu1226Zurueck", text: "Den Aushang wieder abnehmen" },
   gruppeSchreiben1225: { porte: "gruppeSchreiben1225Zurueck", text: "Die Nachricht in der Gruppe zurückziehen" },
   gruppeLeute1225: { porte: "gruppeLeute1225Zurueck", text: "Die Mitglieder wieder wie vorher setzen" },
   gruppeName1225: { porte: "gruppeName1225Zurueck", text: "Der Gruppe den alten Namen wieder geben" },
