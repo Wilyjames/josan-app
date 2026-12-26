@@ -62,6 +62,15 @@ export function planBuchstabe(satz) {
   return m ? (m[1] || m[2]).toUpperCase() : null;
 }
 
+const WAHLWORT = "(?:plan|vorschlag|variante|entwurf|lösung|möglichkeit)", WAHL_NR = { eins: 0, zwei: 1, drei: 2, 1: 0, 2: 1, 3: 2, erste: 0, zweite: 1, dritte: 2 };
+/** Der Plan, wie man ihn nennt (A4 26.12) : « der zweite Vorschlag gefällt mir », « Variante C », « Plan drei bitte fest », « den letzten nehmen wir ». `plaene` in der gezeigten Reihenfolge. Zwei verschiedene oder keiner : null, dann fragt Wily. */
+export function planGesagt(satz, plaene = []) {
+  const s = klein(satz).replace(/(?:^|\s)nicht\s+(?:den\s+|die\s+|das\s+)?(?:erste|zweite|dritte|letzte|plan|variante|vorschlag)[nr]?(?:\s+(?:[abc]|[1-3]|eins|zwei|drei))?(?=[\s,.!]|$)/gu, " "), l = new Set(), rein = (i) => { const p = plaene[i]; if (p) l.add(p.buchstabe); };
+  for (const m of s.matchAll(new RegExp(`(?:^|\\s)${WAHLWORT}\\s+(?:nummer\\s+|nr\\.?\\s+)?([abc]|[1-3]|eins|zwei|drei)(?![\\p{L}\\d.:])`, "gu"))) { if (/^[abc]$/u.test(m[1])) l.add(m[1].toUpperCase()); else rein(WAHL_NR[m[1]]); }
+  for (const m of s.matchAll(new RegExp(`(?:^|\\s)(erste|zweite|dritte|mittlere|letzte)[nrms]?(?=\\s*(?:$|[,.!]|\\s(?:${WAHLWORT}|der|von|aus|nehm|nimm|mach|gefällt|passt|ist|so|bitte|um|setz|übernehm|eintrag|trag|wähl)))`, "gu"))) rein(m[1] === "letzte" ? plaene.length - 1 : m[1] === "mittlere" ? (plaene.length === 3 ? 1 : -1) : WAHL_NR[m[1]]);
+  return l.size === 1 ? [...l][0] : null;
+}
+
 // ---- le dernier calcul, par personne --------------------------------------------------
 const LETZTE = new Map();
 /** Bancs seulement. */
@@ -131,8 +140,8 @@ async function zielLesen(o, mit = null) {
 }
 
 async function nimmLesen(o) {
-  const b = planBuchstabe(o.satz), jetzt = o.jetzt || new Date(), x = letztes(o.kontext && o.kontext.person && o.kontext.person.name, jetzt);
-  if (!b) return { halt: "Welchen Plan? Sag zum Beispiel: Nimm Plan B" };
+  const jetzt = o.jetzt || new Date(), x = letztes(o.kontext && o.kontext.person && o.kontext.person.name, jetzt), b = planBuchstabe(o.satz) || planGesagt(o.satz, x ? x.r.plaene : ["A", "B", "C"].map((buchstabe) => ({ buchstabe })));
+  if (!b) return { halt: `Welchen Plan?${x ? ` Es gibt: ${x.r.plaene.map((y) => y.buchstabe).join(", ")}.` : ""} Sag zum Beispiel: Nimm Plan B` };
   if (!x) return { halt: "Ich habe gerade keine Pläne für dich gerechnet. Sag zuerst das Ziel, zum Beispiel: Baustelle Nord, 12 Leute, KW 2" };
   const p = x.r.plaene.find((y) => y.buchstabe === b);
   if (!p) return { halt: `Plan ${b} gibt es in dieser Rechnung nicht. Es gibt: ${x.r.plaene.map((y) => y.buchstabe).join(", ")}.` };
