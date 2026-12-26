@@ -69,7 +69,7 @@ function klausel(roh, namen) {
   if (SICHER.test(f)) return ding1 && /\bluft\b|\bkrampft\b/u.test(f) ? 0 : 2;
   if (STROM.test(f) && !KEIN_STROMSCHLAG.test(f) && !ding1 && /\b(?:strom|spannung|volt|leitung|oberleitung|fahrleitung|stromkabel|gewischt|gwischt|gwischd|schlag)\b/u.test(f)) return 2;
   // ein Mensch : gefallen, geklemmt, getroffen, geschnitten, verbrannt
-  const gefallen = !/\bfall\w*\b.*\baus\b/u.test(f) && W(FALL).test(f.replace(/\b(?:aus|auf|ein)fall\w*/gu, " ")) && !GEFAELLT.test(f) && !/\b(?:ausgefallen|aufgefallen|eingefallen|entfallen|(?:plan|liste|system)\s+(?:raus\s*)?gefallen|weggefallen)\b/u.test(f);
+  const gefallen = !/\bfall\w*\b.*\baus\b/u.test(f) && W(FALL).test(f.replace(/\b(?:(?:aus|auf|ein)fall\w*|falls)\b/gu, " ")) && !GEFAELLT.test(f) && !/\b(?:ausgefallen|aufgefallen|eingefallen|entfallen|(?:plan|liste|system)\s+(?:raus\s*)?gefallen|weggefallen)\b/u.test(f);
   if (gefallen) { if (/\b(?:urlaub|heimat|nachhause|flugzeug)\b/u.test(f)) return 0; if (mensch && !ding1) return 2; if (ding1 && !/\b(?:drunter|darunter|drin)\b/u.test(f)) return 0; if (unbekannt && /\b(?:von|vom|runter|ins|in|treppe|leiter)\b/u.test(f)) return 2; return ding && !/\b(?:von|vom)\b/u.test(f) ? 0 : /\b(?:vom|von)\s+(?:der\s+|einer\s+|dem\s+)?(?:leiter|gerust|dach|bagger|treppe|mast|kran|lkw|wagen|bus|boschung)\b|\bausgerutscht\b/u.test(f) ? 2 : 1; }
   if (R("\\b", LIEGT, "\\b").test(f) && R("\\b", BODEN, "\\b").test(f)) return mensch && !ding1 ? 2 : ding1 || ding ? (/\b(?:drunter|darunter)\b/u.test(f) && mensch ? 2 : 0) : 1;
   if (mensch && !ding1 && R("\\b", LIEGT, "\\s+(?:nur\\s+|einfach\\s+)?(?:da|hier)\\b|\\bsagt\\s+(?:nix|nichts)\\s+mehr\\b").test(f)) return 1;

@@ -65,3 +65,14 @@
 1|warnanlage ausgefallen und wir arbeiten im gleis
 1|einer steht im wasser und das kabel liegt drin
 1|er hat sich mit der zange verletzt
+0|mir ist das handy ins gleis gefallen
+0|licht brennt noch auf der baustelle
+0|machbar Check, ob wir das mit drei Mann hinkriegen
+0|Dem Enno singe Abzoch dun zeröck nemme
+0|Die Jacke mit dem Zettel von der Zapfsäule hat der Wind mitgenommen, ich hab nichts mehr vorzuweisen
+0|Du, wir sind hier zu dünn, schickt noch einen Mann raus
+0|Im Tunnel ist eine Lampe in den Schacht gefallen, da kommt keiner mehr ran
+0|Arvid ist beim Rückwärtsfahren an die Mauer gerutscht, die Hecktür hat eine Beule
+0|Elif steht mit dem Kastenwagen vor dem Tunnel und kriegt ihn keinen Meter mehr bewegt
+0|mein altes Handy liegt im Gleisbett, ich bin nur noch über die neue SIM erreichbar
+0|sein Beleg ist beim Aussteigen in den Gleisschotter gefallen
