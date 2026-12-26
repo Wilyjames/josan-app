@@ -7,7 +7,7 @@
 //  (55000 clé serveur éteinte, réseau) : « nicht gelesen », jamais « rien à faire ». Un refus du serveur est dit en mots.
 //  Libellés (D9) : le nom de l'Ablauf du Stamm ; sans source, l'identifiant tel quel. Styles : classes existantes (tb-ablauf…).
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { meineNetzSchritte, schrittErledigt } from "../zwillingSchrittEnde.js";
 
@@ -37,13 +37,13 @@ export default function NetzSchrittErledigt({ lesen = meineNetzSchritte, erledig
     if (r && Array.isArray(r.schritte)) return r.schritte;
     return r && String(r.code || "") === "42501" ? [] : null;
   };
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^netz_motor_vorgaenge$|^netz_schritt_teile_erledigt$/); useEffect(() => {
     if (Array.isArray(start)) return undefined;
     let lebt = true;
     holen().then((s) => { if (lebt) setSchritte(s); });
     return () => { lebt = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lesen, start]);
+  }, [lesen, start, tabRunde]);
 
   const erledigt = async (z) => {
     if (verrou.current) return;

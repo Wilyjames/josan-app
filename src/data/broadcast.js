@@ -39,9 +39,9 @@ function themaOeffnen(topic) {
       const channel = supabase.channel(topic, {
         config: { private: true, broadcast: { self: false } },
       });
-      channel.on("broadcast", { event: "*" }, () => {
+      channel.on("broadcast", { event: "*" }, (m) => {
         if (topic !== STILLES_THEMA) try { frischEreignis("rpc:"); } catch { /* LOT FRAÎCHEUR : un message temps réel → les portes Team gardées sont oubliées */ }
-        for (const a of [...t.abonnes]) { try { a(); } catch { /* un abonné n'en bloque pas un autre */ } }
+        for (const a of [...t.abonnes]) { try { a(m); } catch { /* un abonné n'en bloque pas un autre */ } }
       });
       // n°342 : le `.catch` ci-dessous n'attrape que l'échec de l'IMPORT. Le
       // refus du canal, lui, arrive plus tard et par un autre chemin — le statut.
@@ -77,14 +77,15 @@ function themaSchliessen(topic, t) {
  * (debouncé à 500 ms par abonné) les queryKeys passées — par défaut [[topic]].
  * Retourne une fonction de désabonnement. No-op en mode démo/local.
  */
-export function subscribeBroadcast(topic, queryKeys, { debounceMs = DEBOUNCE_MS, beiNachricht = null } = {}) {   // HF1 ligne 11 (13.12) : `beiNachricht`, appelé une fois par rafale (facultatif ; absent = hier)
+export function subscribeBroadcast(topic, queryKeys, { debounceMs = DEBOUNCE_MS, beiNachricht = null, beiJeder = null } = {}) {   // HF1 ligne 11 (13.12) : `beiNachricht`, appelé une fois par rafale (facultatif ; absent = hier)
   // Mode démo (tout en mémoire) ou mode local (pas de Supabase) : rien à faire.
   if (DEMO || typeof window === "undefined" || !window.storage) return () => {};
 
   let timer = null;
   let fini = false;
   const keys = queryKeys && queryKeys.length ? queryKeys : [[topic]];
-  const abonne = () => {
+  const abonne = (m) => {
+    if (typeof beiJeder === "function") { try { beiJeder((m && m.payload) || {}); } catch { /* wie unten */ } return; }   // 26.12.2026 (tabellenKlingel1226.js) : chaque message avec son contenu ; l'abonné regroupe lui-même
     clearTimeout(timer);
     timer = setTimeout(() => {
       timer = null;

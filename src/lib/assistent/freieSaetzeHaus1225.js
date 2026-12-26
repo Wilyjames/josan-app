@@ -78,7 +78,7 @@ export const HAUS_ZEILEN = [
   ["pro-f21", ["auftrage|auftrag|projekte|baustellen", "im roten|im minus|uber dem budget|uber budget|rote zahlen|roten zahlen"], "", { nur: PM, frage: true, statt: [/^.*$/u, "Welche Projekte liegen über den Soll-Stunden?"], rest: "#imroten" }],
   ["qm-f1", [P, "abgestellt|behoben|beseitigt|vor sich her", "hat|ist|schiebt|ob"], "unfall|urlaub|auto|fahrt", { nur: ["qm"], frage: true, statt: [/^.*$/u, (g) => `Welche Abweichungen sind offen? ${g}`] }],
   ["plan-f44", ["arbeiten wir|arbeiten mir|wird gearbeitet|haben wir auf", "frei|feiertag|zu|geschlossen"], `${P}|wer`, { nur: null, frage: true }],
-  ["unt-f9", ["rechnung|rechnungen", "gekommen|da|eingegangen|angekommen|eingetroffen", `${HAUS}|pension|hotel|unterkunft|wohnung`], "schick|schreib|melde?", { nur: UK, frage: true, rest: "#rechnungda" }],
+  ["unt-f9", ["rechnung|rechnungen", "gekommen|da|eingegangen|angekommen|eingetroffen|geschickt|gestellt", `${HAUS}|pension|hotel|unterkunft|wohnung`], "schick|schreib|melde?", { nur: UK, frage: true, rest: "#rechnungda" }],
   ["unt-f12", ["liste|ubersicht|aufstellung", "drucken|ausdrucken|druck|ausgedruckt", "wer", "schlaft|wohnt|ubernachtet|wo"], "schicht|fahrt|auto", { nur: UK, frage: true, statt: [/$/u, ", als PDF"] }],
   ["unt-f8", ["neu|neue|neuer|einzieht|zieht|einzug|anreise|anreisen", "kommt|kommen|zieht|ziehen|reist|jemand|wer", `${HAUS}|pension|hotel|haus|wohnung|unterkunft`, TAG], `wann|${P}|buch\\w*`, { nur: UK, frage: true, vorn: "Einzug" }],
   ["kom-f2", ["geschrieben|nachricht geschickt|was geschrieben", "mir|uns", "jemand|wer|einer|irgendwer"], `krank\\w*|${P}|beleg\\w*`, { frage: true }],

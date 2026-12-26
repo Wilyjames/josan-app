@@ -5,7 +5,7 @@
 //  conditions (Soll = heures bloquées admises par semaine, Kraftstoff : Fälle ; Startwert 0).
 //  La Leitung règle ; les autres lisent. Textes allemands, ni <select> ni date native, refus en allemand simple.
 // ============================================================
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { PROFIL_REGELKREISE } from "../etape4/profilRegelkreis.js";
@@ -75,7 +75,7 @@ export default function SollZiele({ daten, melden = () => {}, porten = null, sta
   const holen = useCallback(async () => {
     const [a, b] = await Promise.all([P.profilLesen(), P.bedingungLesen()]);
     setLesung(a); setBLesung(b); profilSollNeu();
-  }, [P]);
+  }, [P]); useTabellenRuf(/^zwilling_(profilziel_)?soll$/, holen, !start);
   useEffect(() => {
     if (start) return undefined;
     let lebt = true;

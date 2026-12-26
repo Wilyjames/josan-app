@@ -11,7 +11,7 @@
 //  Les classes : celles des cartes Abläufe (la feuille du module est gelée). Aucun lien, aucune liste native, aucun nom.
 //  Bancs : `start` (lignes du serveur, aucune lecture), `startOffen`, `startGruppen` (groupes dépliés).
 // ============================================================
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { verbindungenRepository as VREPO } from "../netzVorschlaege.js";
@@ -49,7 +49,7 @@ export default function NetzVerbindungen({ modelle = [], repo = VREPO, start = n
     let lebt = true;
     Promise.resolve().then(() => (lebt ? laden() : null));
     return () => { lebt = false; };
-  }, [offen, zeilen, start, laden]);
+  }, [offen, zeilen, start, laden]); useTabellenRuf(/^tagesbericht_draht/, laden, offen && zeilen !== null);
   useEffect(() => {
     const id = fokus.current;
     if (!id) return;
