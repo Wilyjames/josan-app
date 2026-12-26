@@ -44,8 +44,8 @@ export function gemeint(marken) {
   });
   return { klassen, rest, sel: [...[...klassen.keys()].map((k) => "." + k), ...rest.keys()].join(",") };
 }
-/** Les questions qu'un voisin ou un rang peut changer : elles sont reposées à chaque fois que quelque chose de nommé bouge. */
-const weit = (a) => /[+~,]|:(?:empty|first-child|last-child|only-child|not\()/.test(a);
+/** Les questions que la seule place d’un voisin sans nom peut changer (`:only-child`) : reposées à chaque fois que quelque chose de nommé bouge. Les voisins `+` et `~` passent par le bloc qui les tient. */
+const weit = (a) => /:(?:empty|first-child|last-child|only-child)/.test(a);
 
 export function hatMarkenStarten(doc = document, marken = [BOOT, ...HAT_MARKEN]) {
   if (!doc || !doc.documentElement || typeof MutationObserver === "undefined") return () => {};
