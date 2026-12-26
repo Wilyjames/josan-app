@@ -166,6 +166,7 @@ qm-stadt.js
 lohn-haus.js
 team-stadt.js
 team-brief.js
+vier-apps.js
 von-der-app.js
 auffaellig.js
 bisherige.js

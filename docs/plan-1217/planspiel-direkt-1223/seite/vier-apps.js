@@ -1,0 +1,58 @@
+/* ---------- VIER APPS, die Seite der Stadt (JUMEAU-2, 26.12.2026 ; Vertrag: VIER-APPS-TABELLE-1226.md von SMART-3) ----------
+   Schalter zwilling:vier_apps_1226: Die App schickt ZUSATZ.vierApps1226 = { smart, team, wily } (wohin dieses Profil darf) mit jeder Lesung. Ohne ihn ändert diese Datei nichts.
+   SACHE = { art: person|schicht|baustelle|kunde|fahrzeug|nachweis|beleg|aufgabe, id?, name, tag? (JJJJ-MM-TT), ursache? }
+   Ankommen:  App → Seite  { art: 'josan-ziel', ziel: { sache, von } }. Die Karte dieser Sache geht auf, am genannten Tag ; darüber steht, woher man kommt, und der Weg zurück.
+   Weitergehen: Seite → App { kanal: 'josan-planspiel', v: 1, art: 'weiter-oeffnen', nr, app, sache } · Zurück: { …, art: 'weiter-zurueck', nr }
+   App → Seite: { kanal, v: 1, art: 'weiter-stand', nr, ok }. Hier wird nichts geschrieben und nichts verschickt. */
+const VIER = window.VIER = (() => {
+  const L = x => (Array.isArray(x) ? x : []), Z = (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.vierApps1226) || null, WORT = { smart: 'Smart', team: 'Team', wily: 'Wily' }, BILD = { smart: 'route', team: 'chat', wily: 'chat' };
+  const klar = t => { const e = document.createElement('textarea'); e.innerHTML = String(t == null ? '' : t).replace(/<[^>]*>/g, ''); return e.value.replace(/\s+/g, ' ').trim().slice(0, 200); }, rein = t => klar(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), klein = t => klar(t).toLowerCase();
+  if (!Z || typeof Z !== 'object') return { an: false };
+  const da = () => { try { return !S.live && !S.tour && window.parent !== window && window.parent.location.origin === location.origin; } catch (e) { return false; } };
+  /* ---- Welche Sache steht hinter einer Karte ? Die Nummer der App, sonst nur der Name ; nie eine erfundene Nummer ---- */
+  const VOR = [[/^(mitarbeiter|person):/, 'person'], [/^(schicht|ohne-sakra|sakra):/, 'schicht'], [/^baustelle:/, 'baustelle'], [/^fahrzeug:/, 'fahrzeug'], [/^(ln|ausweis|nachweis|schein|dokument):/, 'nachweis'], [/^(anfrage|beleg|tank):/, 'beleg'], [/^(aufgabe|todo):/, 'aufgabe']], ZEICHEN = { mensch: 'person', helm: 'person', schicht: 'schicht', bau: 'baustelle', wagen: 'fahrzeug', blatt: 'nachweis', ausweis: 'nachweis', beleg: 'beleg' };
+  const Q = () => (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.loesen) || {}, ids = d => { const q = Q(), i = (q.i || {})[d] != null ? q.i[d] : (q.v || {})[d]; return i == null ? [] : Array.isArray(i) ? i : [i]; };
+  const TAG = /^\d{4}-\d\d-\d\d$/, vonF = f => { const m = /^(\d\d)\.(\d\d)\.(\d{4})$/.exec(String(f || '')); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; };
+  const tagVon = (d, art) => (Q().t || {})[d] || (art === 'schicht' ? vonF(OBJ[d].f) : '');
+  const sache = d => { const o = OBJ[d]; if (!o || !klar(o.n)) return null; const l = ids(d), art = (l.length && (VOR.find(([r]) => r.test(l[0])) || [])[1]) || ZEICHEN[o.a]; if (!art) return null; const tag = tagVon(d, art), u = typeof STAU !== 'undefined' && STAU.von(d); return { art, ...(l.length === 1 ? { id: String(l[0]) } : {}), name: klar(o.n), ...(TAG.test(tag) ? { tag } : {}), ...(u && u.u ? { ursache: u.u } : {}) }; };
+  const vomHaus = h => { const m = /^(ma|bs)\.(\d+)$/.exec(h || ''), x = m && (m[1] === 'ma' ? MA : BS)[+m[2]]; return x ? { art: m[1] === 'ma' ? 'person' : 'baustelle', name: klar(x.n) } : null; };
+  /* ---- Weitergehen ---- */
+  const SA = [], NRV = new Map(); let NR = 0, WART = 0;
+  const reihe = (s, ohneTeam) => { if (!s || !da()) return ''; const k = JSON.stringify(s); let n = NRV.get(k); if (n == null) { n = SA.push(s) - 1; NRV.set(k, n); } const l = ['smart', 'team', 'wily'].filter(a => Z[a] === true && !(a === 'team' && ohneTeam)); return l.length ? `<div class="vier" role="group" aria-label="Mit ${rein(s.name)} weiter in"><span>Weiter in</span>${l.map(a => `<button type="button" class="mini" data-do="vier:${n}:${a}">${ico(BILD[a])}${WORT[a]}</button>`).join('')}</div>` : ''; };
+  const senden = (art, mehr, nicht) => { const nr = 'v' + Date.now().toString(36) + (++NR); clearTimeout(WART); WART = setTimeout(() => toast(nicht, null, 'w'), 4000); senden.nr = nr; senden.nicht = nicht; parent.postMessage({ kanal: 'josan-planspiel', v: 1, art, nr, ...mehr }, location.origin); return true; };
+  /* In der Stadt bleibt der Chat neben der Stadt, wo es ihn dafür schon gibt (team-stadt.js) */
+  const inTeam = s => typeof TEAMS !== 'undefined' && TEAMS.da() && /^(person|baustelle)$/.test(s.art) && TEAMS.senden({ art: s.art, name: s.name });
+  Object.assign(ACT, {
+    vier: (n, app) => { const s = SA[n]; if (!s || !WORT[app] || Z[app] !== true) return; if (app === 'team' && inTeam(s)) return; senden('weiter-oeffnen', { app, sache: s }, `${WORT[app]} ließ sich nicht öffnen.`); },
+    vierZu: () => { if (AN) senden('weiter-zurueck', {}, 'Der Weg zurück ließ sich nicht öffnen.'); }, vierWeg: () => { merk(null); malen(); }, vierTag: () => { const s = AN && tagSchicht(); if (s >= 0) act('dingX:' + s); },
+  });
+  addEventListener('message', e => { const d = e.data; if (e.source !== parent || e.origin !== location.origin || !d || d.kanal !== 'josan-planspiel' || d.v !== 1 || d.art !== 'weiter-stand' || d.nr !== senden.nr) return; clearTimeout(WART); if (d.ok !== true) toast(senden.nicht, null, 'w'); });
+  /* ---- Ankommen ---- */
+  const FACH = 'josan-vier-1226', VON = { smart: 'Smart', team: 'Team', wily: 'Wily' }; let AN = null, SUCHT = 0;
+  const merk = x => { AN = x; try { if (x) sessionStorage.setItem(FACH, JSON.stringify(x)); else sessionStorage.removeItem(FACH); } catch (e) { /* ohne Fach: bis zur nächsten Lesung */ } };
+  const ART = d => (sache(d) || {}).art, eins = l => (l.length === 1 ? l[0] : -1);
+  /* Zuerst die Nummer. Ohne Nummer nur, was mit diesem Namen (und Tag) genau einmal da ist: lieber nichts als die falsche Person */
+  function finde(s) {
+    const alle = OBJ.map((o, d) => d); if (s.id) { const l = alle.filter(d => ids(d).map(String).includes(s.id)); if (l.length) return { d: l[0] }; if (/^mitarbeiter:|^baustelle:/.test(s.id) && !s.name) return null; }
+    const n = klein(s.name); if (!n) return null;
+    if (s.art === 'person' || s.art === 'baustelle') { const q = (s.art === 'person' ? MA : BS).map((x, i) => (klein(x.n) === n ? i : -1)).filter(i => i >= 0); if (q.length === 1 && HAUS[(s.art === 'person' ? 'ma.' : 'bs.') + q[0]]) return { h: (s.art === 'person' ? 'ma.' : 'bs.') + q[0] }; if (q.length > 1) return { viele: q.length }; }
+    const l = alle.filter(d => klein(OBJ[d].n) === n && ART(d) === s.art && (!s.tag || s.art !== 'schicht' || tagVon(d, 'schicht') === s.tag)); return l.length === 1 ? { d: l[0] } : l.length ? { viele: l.length } : null;
+  }
+  /* Die Schicht dieser Person oder Baustelle an dem Tag, mit dem man kommt */
+  const tagSchicht = () => { const s = AN && AN.sache; if (!s || !s.tag || s.art === 'schicht') return -1; const n = klein(s.name), f = finde(s) || {}, von = f.d >= 0 ? L(OBJ[f.d].l).filter(Number.isInteger) : f.h ? OBJ.map((o, d) => d).filter(d => L(OBJ[d].l).includes(f.h) || (s.art === 'baustelle' && klein(OBJ[d].n) === n)) : []; return eins([...new Set(von)].filter(d => OBJ[d] && OBJ[d].a === 'schicht' && vonF(OBJ[d].f) === s.tag)); };
+  const tagT = t => { const d = new Date(t + 'T12:00:00Z'); return `${['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getUTCDay()]} ${t.slice(8)}.${t.slice(5, 7)}.`; };
+  const zeile = () => { if (!AN || !da()) return ''; const s = AN.sache, t = tagSchicht(), hier = t >= 0 && S.ding !== t; return `<div class="vier-an" id="vierAn"><p><b>${rein(s.name)}</b><small>${[s.tag ? tagT(s.tag) : '', AN.fehlt ? rein(AN.fehlt) : `aus ${VON[AN.von]}`].filter(Boolean).join(' · ')}</small></p>${hier ? `<button type="button" class="mini" data-do="vierTag">Schicht am ${tagT(s.tag)}</button>` : ''}<button type="button" class="mini" data-do="vierZu">${ico('back')}Zurück zu ${VON[AN.von]}</button><button type="button" class="vier-x" data-do="vierWeg" aria-label="Hinweis schließen">${ico('x')}</button></div>`; };
+  function auf(z) {
+    const s = z.sache; if (!s || typeof s !== 'object' || !klar(s.name || s.id) || !VON[z.von]) return; clearInterval(SUCHT); if (typeof zuF === 'function') zuF(); if (S.modus !== 0) { S.haus = ''; modus(0); }
+    merk({ von: z.von, sache: { art: String(s.art || ''), ...(s.id ? { id: String(s.id).slice(0, 200) } : {}), name: klar(s.name), ...(TAG.test(s.tag || '') ? { tag: s.tag } : {}) } }); let mal = 0;
+    const geh = () => { const f = finde(AN.sache), voll = !(typeof UNGELESEN !== 'undefined' && UNGELESEN.size) || ++mal > 60; if (!f && !voll) return false; clearInterval(SUCHT); if (!f || f.viele) merk({ ...AN, fehlt: f ? `gibt es hier ${f.viele} Mal. Wähle über die Suche.` : 'ist in der Stadt gerade nicht zu sehen' }); else if (f.h) oeffnen(f.h, null); else act('dingX:' + f.d); malen({ alles: true, oben: true }); return true; };
+    if (!geh()) SUCHT = setInterval(geh, 400);
+  }
+  addEventListener('ps-app', e => { const d = e.detail; if (!d || d.art !== 'josan-ziel' || !d.ziel || !d.ziel.sache) return; if (window.FERTIG) auf(d.ziel); else setTimeout(() => auf(d.ziel), 500); });
+  try { const a = JSON.parse(sessionStorage.getItem(FACH) || 'null'); if (a && a.sache && VON[a.von]) AN = a; } catch (e) { /* nichts gemerkt */ }
+  /* ---- Wo es steht: auf der Karte einer Sache vor den geschlossenen Gruppen ; bei einer Person oder Baustelle unter ihrem Namen ; die Ankunft ganz oben ---- */
+  { const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo), r = reihe(sache(d), h.includes('teamk')); if (!r) return h; const i = ['<div class="dkgr">', '<button class="dkmehr"'].map(q => h.indexOf(q)).filter(q => q >= 0).sort((a, b) => a - b)[0]; return i == null ? h + r : h.slice(0, i) + r + h.slice(i); }; }
+  { const alt = pHaus; pHaus = () => { const t = alt(), s = vomHaus(S.haus), r = s && !(S.ding !== '' && S.ding >= 0) ? reihe(s, t.includes('teamk')) : ''; if (!r) return t; const i = t.indexOf('class="teamr"'), j = i >= 0 ? t.indexOf('</div>', i) + 6 : t.indexOf('</h2>') + 5; return j < 6 ? t : t.slice(0, j) + r + t.slice(j); }; }
+  { const alt = tafelR; tafelR = (...a) => { const r = alt(...a), t = document.getElementById('tafelR'), e = document.getElementById('vierAn'), h = zeile(); if (e) e.remove(); if (h && t) t.insertAdjacentHTML('afterbegin', h); return r; }; }
+  return { an: true, sache, finde, auf, get da() { return AN; } };
+})();
