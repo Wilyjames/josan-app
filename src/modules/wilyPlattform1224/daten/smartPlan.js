@@ -11,7 +11,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { ohneFunktionAus } from "../../einsatzsteuerung/besterPlan/josan.js";
-import { besterPlanSicht, fahrzeugeAus, gesteAus, montagHeute, namenAus } from "../../einsatzsteuerung/besterPlan/sicht.js";
+import { besterPlanSicht, fahrzeugeAus, gesteAus, montagHeute, namenAus, ohneNachweise } from "../../einsatzsteuerung/besterPlan/sicht.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 
 export const SCHRITTE_MAX = 3;
@@ -80,12 +80,12 @@ export function planKarte(R, { jetzt = Date.now() } = {}) {
   const V = R && R.V, stand = R && R.stand, basis = { ueber: tt("Smart · Vorschlag für diese Woche"), zahl: null, einheit: "", danach: "", schritte: [], liste: "", sicht: null, ohne: null, uebernehmbar: false };
   if (!V || V.gelesen !== true || !V.lage || !V.lage.danach) return { ...basis, art: "nicht", satz: V && V.grund ? tt(V.grund) : `${tt("Nicht gelesen")}: ${tt("Wochenplan")}` };
   const woche = L(stand && stand.weeks).find((w) => { try { return String(montagVon(w)) === montagHeute(jetzt); } catch { return false; } });
-  const sicht = besterPlanSicht(V, { name: namenAus(stand), fahrzeug: fahrzeugeAus(stand), titelVon: (R && R.titelVon) || ((o) => o.titel), wochenTag: s(woche && woche.tag) }), ohne = ohneFunktionAus(stand, jetzt);
+  const sicht = besterPlanSicht(V, { name: namenAus(stand), fahrzeug: fahrzeugeAus(stand), titelVon: (R && R.titelVon) || ((o) => o.titel), wochenTag: s(woche && woche.tag) }), ohne = ohneFunktionAus(stand, jetzt), ungeprueft = tt(ohneNachweise(V));
   if (sicht && sicht.art === "besser") {
-    const o = V.optionen[0], [zahl, wort] = stundenGross(sicht.zahl), titel = sicht.titel ? `${alsVorschlag(tt(sicht.titel))}.` : "", bleibt = rest(o, ohne);
-    return { ...basis, art: "besser", zahl, einheit: wort ? `${tt(wort)} ${tt("mehr möglich")}` : tt("mehr möglich"), satz: titel || bleibt, danach: titel ? bleibt : "", ...planWeg(V, sicht, { jetzt }), sicht, ohne, uebernehmbar: !!gesteAus(V, sicht, { ruf: "probe" }) };
+    const o = V.optionen[0], [zahl, wort] = stundenGross(sicht.zahl), titel = sicht.titel ? `${alsVorschlag(tt(sicht.titel))}.` : "", dann = [rest(o, ohne), ungeprueft].filter(Boolean).join(" ");
+    return { ...basis, art: "besser", zahl, einheit: wort ? `${tt(wort)} ${tt("mehr möglich")}` : tt("mehr möglich"), satz: titel || dann, danach: titel ? dann : "", ...planWeg(V, sicht, { jetzt }), sicht, ohne, uebernehmbar: !!gesteAus(V, sicht, { ruf: "probe" }) };
   }
-  if (ohne) return { ...basis, art: "ohne", satz: tt(ohne.satz), ohne };   // jamais « der beste » à côté d'un trou que le moteur ne voit pas (josan.js)
-  if (sicht) { const [zahl, wort] = stundenGross(V.lage.danach.stunden && V.lage.danach.stunden.offen); return { ...basis, art: "bester", zahl: wort ? zahl : null, einheit: wort ? `${tt(wort)} ${tt(zahl === "1" ? "bleibt offen" : "bleiben offen")}` : "", satz: tt(sicht.satz) }; }
-  return { ...basis, art: "voll", satz: tt(V.ueberblick || "Diese Woche ist jede Stunde besetzt. Nichts zu tun.") };
+  if (ohne) return { ...basis, art: "ohne", satz: tt(ohne.satz), danach: ungeprueft, ohne };   // jamais « der beste » à côté d'un trou que le moteur ne voit pas (josan.js)
+  if (sicht) { const [zahl, wort] = stundenGross(V.lage.danach.stunden && V.lage.danach.stunden.offen); return { ...basis, art: "bester", zahl: wort ? zahl : null, einheit: wort ? `${tt(wort)} ${tt(zahl === "1" ? "bleibt offen" : "bleiben offen")}` : "", satz: tt(sicht.satz), danach: ungeprueft }; }
+  return { ...basis, art: "voll", satz: tt(V.ueberblick || "Diese Woche ist jede Stunde besetzt. Nichts zu tun."), danach: ungeprueft };
 }
