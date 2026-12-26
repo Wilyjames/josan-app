@@ -62,4 +62,4 @@ it.each([
   [false, "Testdorf geht bis 16.12.", karte("Baustelle verlängern", ["Baustelle", "Testdorf BÜ"], ["Neues Ende", "16.01.2027"])],
   [true, "Die in Probeheim sind erst Mittwoch fertig statt Montag", karte("Baustelle verlängern", ["Baustelle", "Probeheim Strecke"], ["Neues Ende", "30.12.2026"])],
 ])("Wache %s : %s", (passt, satz, b) => { expect(gewacht([satz], b, { welt: A.welt, jetzt: A.JETZT, kontext: { drole: F } }) === b).toBe(passt); });
-it("« bis wann … kündigen » ist eine Frage, keine Kündigung", () => { schalterLeserSetzen(() => KARTE); expect(A.karteVon("bis wann müss mer wohnung modell kündigen", U, { bueroBefehl, unterwegs })).toBe("nichts"); });
+it("« bis wann … kündigen » ist eine Frage, keine Kündigung", () => { schalterLeserSetzen(() => KARTE); expect(A.karteVon("bis wann müss mer wohnung modell kündigen", U, { bueroBefehl, unterwegs })).toBe("Antwort"); });
