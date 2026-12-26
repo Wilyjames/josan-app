@@ -8,7 +8,7 @@ export const bauZeit = (f) => zeitraum(f, "woche");
 const kl = (s) => txt(s).toLowerCase(), nenntSakra = (l) => einmal(l.filter((e) => /sakra|sicherungsaufsicht|(?:^|\s)SA$/i.test(txt(e.funktion))).map((e) => e.name));
 export const BAUTAGEBUCH = {
   "dok-f9": {
-    titel: "Bautagebuch der Baustellen", quelle: "Dokumentation (Bautagebuch-Einträge der Baustellen)", ansicht: "dokumentation", darf: (d) => SCHIRM.includes(d) && rechtOderStandard("baustellen.write", d, SCHIRM), braucht: ["plan", "bautagebuch"],
+    titel: "Bautagebuch der Baustellen", quelle: "Dokumentation (Bautagebuch-Einträge der Baustellen)", ansicht: "dokumentation", darf: (d) => SCHIRM.includes(d) && rechtOderStandard("baustellen.write", d, ["master", "chefin", "teamleiter", "einsatzleiter"]), braucht: ["plan", "bautagebuch"],
     leser(x) {
       const q = x.q.bautagebuch, z = bauZeit(x.f), o = { ziel: DOKU, max: HOECHSTENS, grenze: "Das ist das Bautagebuch der Baustellen. Die Tagesberichte des Büros liest die Geschäftsführung." };
       if (!Array.isArray(q)) return nichtGelesen("Bautagebuch", "", DOKU); if (z.von > x.heute) return satz(`${z.wort}: Diese Zeit kommt erst noch.`, [], o);
