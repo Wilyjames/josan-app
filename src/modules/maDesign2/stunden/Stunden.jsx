@@ -29,7 +29,7 @@ import { spiegelFuer } from "../../zeitbefund/spiegel.js";
 import { istGeprueft } from "../../zeitbefund/maRecht.js"; import { geprueftNichtFrei, maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { maStundenTeilen, wocheImZeitraum, istGeleistet } from "../../zeitbefund/maStundenZeitraum.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { urlaubAnspruchAnzeige, belegteTageAusFakten, urlaubGenommenEffektiv, uebertragGueltig, uebertragWirksam, urlaubRestAnzeige } from "../../verwaltung/logic.js"; import { urlaubMaKonto } from "../../verwaltung/urlaubMaAnzeige.js";   // T41 VW-18
+import { urlaubAnspruchAnzeige, belegteTageAusFakten, urlaubGenommenEffektiv, uebertragGueltig, uebertragWirksam, urlaubRestAnzeige } from "../../verwaltung/logic.js"; import { urlaubMaKonto, uebertragOhneVerfall } from "../../verwaltung/urlaubMaAnzeige.js";   // T41 VW-18
 import { feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung.js"; import { maTagesBoden } from "../../zeitbefund/maTagesBoden.js";
 import { stundenkontoSoll, vertragsWochenstunden } from "../../lohn/vertragsWochen.js";   // vertragsWochenstunden : M9 (02.12) Stundenkonto erklärt (hier : le Soll semaine par semaine, même règle)
 import { stundenkontoGutschrift, abwesenheitsTage } from "../../lohn/stundenkontoGutschrift.js";
@@ -237,7 +237,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const total = anz.wert == null ? 0 : anz.wert;
   // VW-18 : `belegtU` est calculé l.225, avant l'affichage du compte.
   const genU = urlaubGenommenEffektiv(konto, belegtU); const usedThis = genU.effektiv;
-  const uebertrag = uebertragWirksam(konto, now, belegtU); const uebOffen = !(+konto.uebertrag > 0) || uebertragGueltig(konto, now);   // audit2 restes R5 : après le 31.03, la part du report prise avant le 01.04 reste acquise — la ligne montre ce qui compte au Rest
+  const uebertrag = uebertragWirksam(konto, now, belegtU); const uebOffen = !(+konto.uebertrag > 0) || uebertragGueltig(konto, now); const uebBleibt = uebertragOhneVerfall(konto, now);   // audit2 restes R5 : après le 31.03, la part du report prise avant le 01.04 reste acquise — la ligne montre ce qui compte au Rest
   const restA = urlaubRestAnzeige(konto, now, std, belegtU); const rest = restA.wert;
   const verplant = urlaubVerplant(belegtU, isoDay(now), yr);
   const ziel = +sd.zielStunden || 40;
@@ -338,18 +338,18 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
           <div className="mx-sec-h"><h3>{tt("Urlaub & Stundenkonto")}</h3></div>
           <div className="mx-ul">
             <div className="mx-ur"><span>{tt("Urlaubsanspruch")} {yr}</span><b>{vwFehlt || nochNicht ? NG : anz.wert == null ? (urlaubSaisieFestAn() ? tt(URLAUB_NICHT_ERFASST) : "—") : `${total} ${tt("Tage")}`}</b></div>
-            <div className="mx-ur"><span>{tt(uebOffen ? "Übertrag aus Vorjahr (gilt bis 31.03.)" : "Übertrag aus Vorjahr (bis 31.03. genommen)")}</span><b>{vwFehlt || nochNicht ? NG : <>{uebertrag} {tt("Tage")}</>}</b></div>
+            <div className="mx-ur"><span>{tt(uebBleibt ? "Übertrag aus Vorjahr" : uebOffen ? "Übertrag aus Vorjahr (gilt bis 31.03.)" : "Übertrag aus Vorjahr (bis 31.03. genommen)")}</span><b>{vwFehlt || nochNicht ? NG : <>{uebertrag} {tt("Tage")}</>}</b></div>
             <div className="mx-ur mx-q-genommen"><span>{tt("Genommen")} {yr}</span><b>{nichtGelesen ? NG : <>{usedThis} {tt("Tage")}</>}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
             <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{nichtGelesen ? NG : restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>{restA.unbekannt && !nichtGelesen ? <p className="mx-hint2" data-anker="ma-urlaub-anspruch-fehlt">{tt("Dein Urlaubsanspruch ist nicht eingetragen. Frag die Verwaltung im Team.")}</p> : null}
             <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: `${total ? Math.min(100, verplant.tage / total * 100) : 0}%` }} /></div>
-            {erklAn && <p className="mx-hint2" data-testid="urlaub-stand-hinweis">{tt("Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>}{/* M9 (02.12) Stundenkonto erklärt (hier : la phrase ne parle que du congé — sous sa barre, avant le Stundenkonto) */}
+            {erklAn && <p className="mx-hint2" data-testid="urlaub-stand-hinweis">{tt(uebBleibt ? "Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Dein Übertrag aus dem Vorjahr bleibt dir. Er verfällt nur, wenn die Verwaltung dich vor dem 01.04. darauf hinweist." : "Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>}{/* M9 (02.12) Stundenkonto erklärt (hier : la phrase ne parle que du congé — sous sa barre, avant le Stundenkonto) */}
             <div className="mx-ur sep"><span data-testid="stundenkonto-label">{tt("Stundenkonto")} · {zr.label}</span><b className={nichtGelesen ? "" : saldo >= 0 ? "gr" : "mx-q-neg"}>{saldoTx}</b></div>
             <div className="mx-ur"><span>{tt("davon Gutschrift (Urlaub/Krank/Feiertag)")}</span><b data-testid="stundenkonto-gutschrift">{nichtGelesen ? NG : `${fmtH(gs.minuten)} h`}</b></div>
             <div className="mx-ur"><span>{tt("Vertrag")}</span><b>{vertrag}</b></div>
             {sk.fehlt && <p className="mx-hint2" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</p>}
             {erklAn ? <><p className="mx-hint2" data-testid="stundenkonto-erklaerung">{erklaerung || (nichtGelesen ? NG : "")}</p>
               <button className="mx-lnk" data-anker="ma-stunden-konto-wochen" onClick={() => setWochenOffen(true)}>{tt("Welche Wochen?")}</button></>
-              : <p className="mx-hint2">{tt("Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>}
+              : <p className="mx-hint2">{tt(uebBleibt ? "Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Dein Übertrag aus dem Vorjahr bleibt dir. Er verfällt nur, wenn die Verwaltung dich vor dem 01.04. darauf hinweist." : "Stand aus der Urlaubs-Verwaltung, nicht neu berechnet. „Verdrängt“: ein Urlaubstag, an dem du krank gemeldet warst, zählt nicht als Urlaub. Übertrag aus dem Vorjahr verfällt am 31.03., wenn er bis dahin nicht genommen ist.")}</p>}
             {onUrlaub && <button className="mx-btn line full" data-anker="ma-stunden-urlaub" onClick={onUrlaub}>{SONNE}{tt("Urlaub beantragen")}</button>}
             {meldungAn && <button className="mx-btn line full" data-anker="ma-stunden-nachmelden-knopf" onClick={() => setMeldung({ typ: "nachmelden" })}>{KAL}{tt("Tag nachmelden")}</button>}
           </div>

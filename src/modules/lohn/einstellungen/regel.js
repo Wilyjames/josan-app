@@ -39,11 +39,14 @@ export function versionAm(versionen, schluessel, datum) {
   return best;
 }
 
+/** Der Standard am Datum : das Gesetz kann sich ändern (`wertAm`), sonst der eine Wert des Codes. */
+const standardAm = (e, datum) => (!e ? undefined : typeof e.wertAm === "function" ? e.wertAm(datum) : e.wert);
+
 /** Der Wert am Datum : die Version, sonst der Standard des Codes (Katalog). */
 export function einstellungAm(versionen, schluessel, datum) {
   const e = eintragFuer(schluessel);
   const v = versionAm(versionen, schluessel, datum);
-  return v ? v.wert : e ? e.wert : undefined;
+  return v ? v.wert : standardAm(e, datum);
 }
 
 /** Der Verlauf eines Schlüssels : neueste zuerst. */
@@ -93,7 +96,7 @@ export function versionPruefen({ schluessel, wert, gueltigAb, grund, bestaetigt 
     const zu = Object.keys(abschluesse || {}).filter((m) => m >= gueltigAb && abschluesse[m] && abschluesse[m].status === "geschlossen").sort()[0];
     if (zu) fehler.push(`${FEHLER.GESCHLOSSEN} (${zu})`);
     const v = versionAm(versionen, schluessel, gueltigAb);
-    if (!w.fehler && Object.is(v ? v.wert : e.wert, w.wert)) fehler.push(FEHLER.GLEICH);
+    if (!w.fehler && Object.is(v ? v.wert : standardAm(e, gueltigAb), w.wert)) fehler.push(FEHLER.GLEICH);
   }
   return fehler.length ? { fehler } : { version: { schluessel, wert: w.wert, gueltigAb, grund: g } };
 }

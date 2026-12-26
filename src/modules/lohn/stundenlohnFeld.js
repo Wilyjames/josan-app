@@ -13,7 +13,18 @@
 import { createElement, Fragment, useSyncExternalStore } from "react";
 import TarifFeld from "../../components/TarifFeld.jsx";
 import { tt } from "../../i18n.js";
+import { sdZumTag } from "../../lib/lohn.js"; import { euro } from "../../lib/format.js"; import { heuteIso } from "../../lib/dates.js"; import { unterMindestlohn } from "../../lib/mindestlohn1226.js";
 import { stundenlohnWartend, stundenlohnWartendAbo, STUNDENLOHN_WARTET_TEXT } from "./stundenlohnTabelle.js";
+
+/** Der Satz dieses Feldes an einem Tag : eine Kondition mit « gültig ab » zählt schon mit. */
+const satzAm = (maId, feld, wert, heute) => (tag) => { if (tag === heute) return wert; const s = sdZumTag({ loehne: { [maId]: { [feld]: wert } } }, tag), l = s && s.loehne && s.loehne[maId]; return l && l[feld] != null ? l[feld] : wert; };
+/** Z4 26.12 : der Hinweis steht am Satz selbst. Er ändert und sperrt nichts. */
+export function MindestlohnHinweis({ maId, feld, wert }) {
+  const heute = heuteIso(), u = String(feld || "").startsWith("zusatz:") ? null : unterMindestlohn(satzAm(maId, feld, wert, heute), heute);
+  if (!u) return null;
+  const tag = u.ab.split("-").reverse().join("."), ganz = `${tag ? `${tt("ab")} ${tag} ` : ""}${tt("unter Mindestlohn")} (${euro(u.grenze)})`;
+  return createElement("small", { className: "lohn-mindest", role: "note", "data-testid": "unter-mindestlohn", title: ganz, "aria-label": ganz }, [tt("Mindestlohn"), euro(u.grenze), tag ? `${tt("ab")} ${tag}` : ""].filter(Boolean).map((z) => createElement("span", { key: z }, z)));
+}
 
 export default function StundenlohnFeld({ maId, feld, value, ...rest }) {
   const w = useSyncExternalStore(stundenlohnWartendAbo, () => stundenlohnWartend(maId, feld), () => stundenlohnWartend(maId, feld));
@@ -21,5 +32,6 @@ export default function StundenlohnFeld({ maId, feld, value, ...rest }) {
     createElement(TarifFeld, { ...rest, "data-lohnfeld": `${maId}:${feld}`, value: w ? w.wert : value }),
     w && w.ohneNetz
       ? createElement("span", { className: "fns", role: "status", "data-testid": "stundenlohn-wartet" }, "⏳ " + tt(STUNDENLOHN_WARTET_TEXT))
-      : null);
+      : null,
+    createElement(MindestlohnHinweis, { maId, feld, wert: w ? w.wert : value }));
 }

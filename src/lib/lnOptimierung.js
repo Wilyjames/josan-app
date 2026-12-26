@@ -35,7 +35,7 @@
 //  Rein : weder Magazin noch Netz. Kein Import aus lib/lohn.js (lohn.js und vertrag.js lesen diese Datei).
 // ============================================================
 import { clean, parseHM, rund2 } from "./format.js";
-import { lohnEinstellungWert } from "./lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) : F1 Minijob-Grenze, A9 FZ ganze Schicht */ import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "./schalterKarte.js"; import { funktionsCode, funktionsLabel } from "./funktionen.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul   // 11.11.2026 : die Entscheide hinter Schaltern (AUS)   // ⑧ (11.11.2026) : die Lohngruppe ist ein Code des Katalogs
+import { lohnEinstellungWert, monatVonDatum } from "./lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) : F1 Minijob-Grenze, A9 FZ ganze Schicht */ import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "./schalterKarte.js"; import { funktionsCode, funktionsLabel } from "./funktionen.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul   // 11.11.2026 : die Entscheide hinter Schaltern (AUS)   // ⑧ (11.11.2026) : die Lohngruppe ist ein Code des Katalogs
 
 export const LN_OPTIMIERUNG_AB = LN_OPT_AB;
 
@@ -53,7 +53,14 @@ export const WERKSTUDENT_OHNE_ZULAGEN = true;
 export const VMA_AUSSENDIENST_EUR = 8;
 
 // ---------- Die Zahlen dazu ----------
-export const MINIJOB_GRENZE_EUR = 603;
+export const MINIJOB_GRENZE_EUR = 603;   // 2026
+/** Die gesetzliche Grenze, sobald sie sich ändert (« gültig ab » JJJJ-MM). 2027 : Mindestlohn 14,60 € × 130 / 3, aufgerundet (§ 8 Abs. 1a SGB IV ; Minijob-Zentrale, gelesen am 26.12.2026). Schlüssel lohn:minijob_grenze_2027_1226. */
+export const MINIJOB_GRENZE_GESETZ = Object.freeze([Object.freeze({ ab: "2027-01", eur: 633 })]);
+export const MINIJOB_2027_SCHALTER = "lohn:minijob_grenze_2027_1226";
+export function minijobGrenzeGesetz(monat) {
+  const m = monatVonDatum(monat); if (!m) return MINIJOB_GRENZE_EUR; try { if (fzSchalterAn(MINIJOB_2027_SCHALTER) !== true) return MINIJOB_GRENZE_EUR; } catch { return MINIJOB_GRENZE_EUR; }
+  return MINIJOB_GRENZE_GESETZ.filter((x) => x.ab <= m).reduce((_, x) => x.eur, MINIJOB_GRENZE_EUR);
+}
 export const NZ_MAX_STUNDEN = 6;
 export const VMA_AUSSENDIENST_CODE = "999";
 /** Die Schichtmodelle der Nachweise mit IHRER Pause (Minuten), Schlüssel « HH:MM-HH:MM ». */
@@ -104,7 +111,7 @@ export function azkModusSetzen(sd, maId, modus) {
 export const istGeringfuegig = (ma) => /^geringfuegig/.test(String((ma && ma.vertrag) || ""));
 export function minijobGrenze(sd, monat) {   // P1 P49 : `monat` (JJJJ-MM ou date) — la Minijob-Grenze réglée « gültig ab » (F1) ; sans mois ou AUS = comme avant
   const e = lohnEinstellungWert("minijob.grenze", monat, NaN); const n = Number.isFinite(e) && e > 0 ? e : Number(String((sd && sd.minijobGrenze) ?? "").replace(",", "."));   // P1 P49 (relecture a2-droits) : une version illisible ou ≤ 0 retombe sur sd.minijobGrenze, puis 603 — jamais sur 603 en sautant sd
-  return Number.isFinite(n) && n > 0 ? n : MINIJOB_GRENZE_EUR;
+  return Number.isFinite(n) && n > 0 ? n : minijobGrenzeGesetz(monat);
 }
 export function minijobDeckelGilt(sd, ma, monat) {
   return MINIJOB_REST_INS_AZK && istGeringfuegig(ma) && lnOptGilt(sd, "minijobDeckelAb", monat);
