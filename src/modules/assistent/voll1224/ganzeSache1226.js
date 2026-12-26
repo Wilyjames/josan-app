@@ -53,6 +53,7 @@ function meins(s0, namen, jetzt) {
   if (/^(?:schreib|sag|schick|frag|weise|problem|mein\s+anliegen|unfall|melde|erinnere)[^:]{0,60}:\s/iu.test(s0)) return null;   // eine fertige Bitte bleibt
   const s = s0.replace(/^(\p{L}+\s+(?:(?:mal|bitte|dem|der|den|an)\s+){0,3})(\p{Ll}{3,})(?=\s)/u, (g, a, n) => (wer(n, namen) ? `${a}${gross(n)}` : g));
   let m; if ((m = new RegExp(`^(?:bitte\\s+)?(?:schreib|sag|schick)\\p{L}*\\s+${FUELL}*(?:(?:dem|der|den|an)\\s+)*(\\p{Lu}\\p{Ll}+(?:\\s+(?!Bescheid)\\p{Lu}[\\p{L}-]+)?)(?:\\s+[Bb]escheid)?\\s*,?\\s+${FUELL}*(dass\\s+(?:ich|wir|es|der|die|das)\\s+.{3,})$`, "u").exec(s.replace(/^\p{Lu}/u, KLEIN))) && !ABT.test(m[1]) && wer(m[1], namen) && !/\sund\s/iu.test(m[2])) return `Schreib ${m[1]}: ${hauptsatz(/^dass\s+(?:ich|wir)\s/u.test(m[2]) ? m[2].replace(/\bsein(e[nmrs]?)\b/gu, "dein$1") : m[2])}`;
+  if (/\b(?:baustelle|schicht|einsatz|sperrung)\b/iu.test(s) && /\b(?:abgesagt|ausgefallen|gestrichen|abgeblasen)\b/iu.test(s) && /\bwas\s+(?:mach|tu|soll|muss|jetzt|nun)/iu.test(s)) return `Schreib der Disposition: ${gross(s.replace(/\?+$/u, ""))}?`;   // « die Baustelle morgen ist abgesagt, was mach ich »
   //  MA-3b 26.12 : « bestätige schich am 28 » (ohne Punkt nahm die Karte den nächsten Dienst)
   if ((m = /^((?:bestätig\p{L}*|schicht\s+bestätigen)\b.*?)\s+am\s+(\d{1,2})\.?$/iu.exec(s)) && +m[2] > 0 && +m[2] < 32) return `Bestätige meine Schicht am ${anzeigeTag(tagImMonat(+m[2], jetzt))}`;
   //  « gestern sieben bis drei eingetragen, war aber bis halb fünf da » : die zweite Zeit gilt
@@ -213,6 +214,8 @@ function leiter(s, { namen, jetzt }) {
   if ((m = /^(?:die\s+)?aufgabe\s+(?:(?:mit|zu|für|wegen)\s+(?:de[nmr]\s+)?)?([^„“"]{3,40}?)\s+(?:hat\s+sich\s+erledigt|ist\s+(?:erledigt|fertig|durch))(?:[,\s]+(?:die\s+)?(?:kann|darf)\s+(?:jetzt\s+)?(?:weg|raus|zu))?$/iu.exec(s))) return `Markier die Aufgabe „${gross(m[1].replace(/(e[lr])n$/iu, "$1"))}“ als erledigt`;
   //  « meine Karre springt nicht an, steht im Hof noch was für morgen früh »
   if (/\b(?:karre|auto|wagen|bus|kombi|kiste)\s+(?:springt\s+nicht\s+an|ist\s+kaputt|streikt|tut\s+nicht|fährt\s+nicht)\b/iu.test(s) && /\b(?:steht|gibt\s+es|gibts|habt\s+ihr|haben\s+wir|ist)\b.*\b(?:noch\s+)?(?:was|eins|einer|etwas|ein\s+anderes|ein\s+auto|ersatz\p{L}*)\b/iu.test(s)) return an("dem Fuhrpark", s, null);
+  //  « krieg ich heute früher frei » : das entscheidet die Einsatzleitung
+  if (/^(?:krieg|bekomm|kann|darf|könnt|dürft)\p{L}*\s+ich\s.*\b(?:früher|eher|zeitiger)\s+(?:frei|gehen|weg|heim|nach\s+hause|los|raus|schluss|feierabend)(?!\p{L})/iu.test(s)) return an("der Einsatzleitung", s.replace(/\?+$/u, ""), null);
   //  Ein Ersatzauto holt der Fuhrpark, ein Zimmer die Unterkunft
   if (!/^(?:wo|wer|wann|wie|was|welche\p{L}*|gibt|haben|ist|hat)\b|\?$/iu.test(s) && !/:\s|\b(?:keiner|niemand)\s+mehr\b|\b(?:ist|steht)\s+(?:schon\s+)?(?:da|bereit)\b/iu.test(s)) {
     if (/\b(?:ersatz|leih|miet)(?:auto|wagen|bus|fahrzeug|kombi|sprinter)\b/iu.test(s) && /\b(?:brauch\p{L}*|kaputt|steht|defekt|liegen\p{L}*|streikt|benötig\p{L}*|her)\b/iu.test(s)) return an("dem Fuhrpark", s, null);
