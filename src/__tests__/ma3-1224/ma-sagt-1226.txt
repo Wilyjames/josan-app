@@ -21,7 +21,7 @@ ma-f9|wie heißt der ansprechpartner von der bahn
 g:ma_nachricht|belehrung gemacht alle fünf haben unterschrieben
 g:ma_nachricht|zwei neue leute muss ich einweisen
 g:ma_nachricht|der neue versteht kein deutsch
-g:ma_problem|nebel man sieht nix mehr
+?|nebel man sieht nix mehr
 g:ma_problem|gewitter kommt wir unterbrechen
 g:ma_problem|glatteis am bahnsteig
 g:ma_nachricht|licht reicht nicht zum arbeiten

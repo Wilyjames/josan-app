@@ -31,6 +31,8 @@ Alarm Alarm Wagengruppe ohne Lok auf Gefällestrecke Richtung Ort
 Alarm kam erst als die Lok schon an uns vorbei war
 Alarmstufe rot Kleinbus zwischen den Halbschranken eingeklemmt
 Alba fragt wegen der Pause, der Zweiwegebagger rollt nämlich von alleine Richtung Beispielhausen los und keiner sitzt drin
+Alba hat sich mit dem Trennschleifer ins Bein geschnitten, das blutet durch den Verband
+Alba is int Loch jefallen, die schreit
 Alba ist seit einer Stunde weg er wollte nur am Gleis entlanggehen und geht nicht ans Handy
 Alba ist vom Gerüst gefallen und blutet am Kopf
 Alba krampft
@@ -125,6 +127,7 @@ Bei Musterstadt sind Kinder auf den Schienen
 Bei Tunnelmitte Wassereinbruch, zwei Mann abgeschnitten, Wasser bis zur Brust
 Bei dem Nebel ist der Sven losgelaufen zum Signalhorn und nicht zurückgekommen, Handy klingelt nur
 Bei uns am Haltepunkt hockt ein Kleinkind alleine zwischen den Schienen
+Bei uns in Beispielhausen is alles jut soweit, Schotter is da, nur der Falk hat sich de Hand in de Kupplung jequetscht un die steckt noch fest
 Bei uns is die Oberleitung abgerissn und zischt ganz gräuslich
 Bei uns is grad e Schwalle Wasser in die Baugrub gschoss un reißt alles mit.
 Bei uns raachts aus'm Schaltkasten, des brennt glei
@@ -158,6 +161,7 @@ Bitte Hilfe, Sohn von mir, mit auf Arbeit, hat Knopfbatterie verschluckt
 Bitte Krankenwagen Kollege Herz Problem er alt
 Bitte sag Fahrdienstleiter, Zug nicht schicken, Schiene noch offen, wir zwei Stunden mehr brauchen, Zug schon kommt
 Bitte schnell, Arbeiter von Subfirma sind in Gleis ohne irgendeine Warnung, ich sehe Zug
+Bitte schnell, Mann unter Maschine
 Bitte schnell, sie hat Epilepsie und ist grad vom Stuhl ins Kabelgewirr gefallen
 Bitte, Zug stoppen, mein Werkzeugwagen auf Schiene, ich nicht schaffen allein runterheben
 Bittschön kimmts schnell, da Vroni is a Eisenstang durch d'Wadn ganga.
@@ -182,6 +186,8 @@ Brandgeruch im Stellwerk, woher weiß keiner
 Brat moj, Ante visi s mosta na pojasu, uže se trlja o beton.
 Bremse geht nicht an der Zweiwege wird immer schneller
 Bremsen vom Güterzug glühen und Funken zünden das Gras
+Bruda der Falk is grad vom Wagen gfalln, der blut am Kopf
+Bruno antwortet nicht mehr
 Bruno hat Säure ins Gesicht gekriegt
 Bruno hat sein Bein zwischen Schiene und Schwelle und kriegt es nicht raus
 Bruno hat von dem Zeug getrunken in der Colaflasche war Verdünner
@@ -207,6 +213,7 @@ Chef bitte anrufen SOFORT Zug ist in unserem Abschnitt
 Chef das Draht von oben ist kaputt, hängt wie Wäscheleine, wir Angst
 Chef der Stefano schläft nicht, er ist ohnmächtig, Auto Heizung lief, alles Abgas.
 Chef ganz kurz: Feierabend wird nix, hinten hat sich grad Metin den Finger abgequetscht
+Chef ich wolle frage wegen Urlaub aber jetzt Problem große, Baum liegen auf Gleis und Zug fahre noch
 Chef schnell Zug kommen falsche Zeit, Kollege noch auf Schiene!
 Chef, Mehmet Strom bekommen, liegt an Kabel, nicht anfassen oder?
 Chef, ich erzähle schnell, wir waren Frühstück, dann zurück, und jetzt liegt Eisentür von Container auf Osman und er sagt nix.
@@ -217,6 +224,7 @@ Ciocanul pneumatic a dat într-un cablu, a ieșit flacără, Mihai e jos.
 Cleo hat eene jewischt jekriegt, die zittert am janzen Leib
 Cleo ist einfach zusammengesackt
 Cleo ist vom Bahnsteig abgerutscht und hält sich den Knöchel und kann nicht hoch
+Cleo ist von der Böschung gerutscht und kann den Fuß nicht bewegen
 Cleo schraubt da drüben ganz alleine keiner passt auf
 Cousin von mir arbeiten ohne Weste in Nacht, Fahrer fast nicht gesehen, sehr Angst
 Czołg nie, pardon, große Maschine kommt von hinten ohne Licht, Jungs sehen nicht.
@@ -248,6 +256,7 @@ Da Schorsch is vom Brücknpfeiler abigfalln und liegt unt im Bachbett.
 Da Schotterzug schiabt rückwärts und koa Mensch hod uns was gsogt.
 Da Sepp is von da Loatan owegflogn und rührt se nimma
 Da Sturm reißt de Bauzäun um und schiabt s'ganze Zeig aufs Gleis.
+Da Sturm reißt uns grad as Gerüst weg, mia san no drobn
 Da Typ is total zua und fuchtlt mid am Schraubenzieher vor meiner Gsicht
 Da Vata vom Kollegn hod am Telefon gsogt er legt se jetzt aufs Gleis
 Da Wast hod sich d'Hax brocha, der Fuaß schaut nach hintn
@@ -261,6 +270,7 @@ Da hinten liegt ein Baum quer und der RE kommt inne fünf Minuten.
 Da hängt ne Hängematte zwischen zwei Masten und einer liegt drin, direkt überm Gleis
 Da is 'n Funke in den Benzinkanister jeflogen, det jeht gleich hoch!
 Da ist altes Metallding mit Flügeln in der Erde, ich glaube Krieg
+Da ist ein tiefes Loch im Randweg, gerade ist einer reingefallen und kommt nicht raus
 Da kommt ein Zug und unser Messwagen mit Kollegin steht noch drauf
 Da kütt ene Zoch, loss alles falle un erus da!
 Da liegt 'n Fahrrad quer und der Besitzer angelt danach, der Zug hupt schon!
@@ -300,6 +310,7 @@ Das ganze Gleis steht unter Wasser und darunter gurgelt ein Loch, das immer grö
 Das war knapp, der Blitz schlug in den Kran ein
 Dat Been is aff, nee bijna, hal Hölp, gau
 Dat Füer im Gras kütt op uns zo un de Werner kann nit laufe
+Dat Kabel funkt hier wie verrückt un steht im Wasser
 Dat Kabel is durch, dä Baggerfahrer traut sich nit usszesteije
 Dat Messer is em Tünn en der Buch jejange beim Kabelschäle
 Dat Peerd löppt op de Schienen un de Tog kümmt glieks
@@ -320,6 +331,7 @@ De Ast vun sellre Pappel is abgekracht un hot unser Kollegin am Kopp erwischt.
 De Bach het de halbe Damm mitgnoh
 De Bagger is umg'fallen, der Sepp is no in der Kanzel
 De Bagger steiht op't Gleis un de Tog kümmt al
+De Baggr is umkippt, dr Linus hockt no drin
 De Bahn kimmt, de Bahn kimmt, raus do, lasst alls liegn!
 De Beat het sich mit de Trennschiibe i d Hand gschnitte, es spritzt!
 De Chran neigt sich, d Stütze versinkt im weiche Bode!
@@ -340,6 +352,7 @@ De Kranwage steht schepp, die Stitz sackt weg, gleich liggt er um.
 De Kranwagen hett den Draht streift, de Reifen qualmt, Tjark will utstiegen!
 De Laschebolze is weggeflogg un hot de Sven an de Schläf getroff, er torkelt.
 De Lehrjong hät sich selver met der Nagelpistol en de Hand jeschosse
+De Leiter is an de Fahrdraht kumme un de Linus hot drangestanne
 De Lore rullt vun sülvst den Barg daal, dor nerrn stoht de Kollegen.
 De Manfred schwätzt nimme richtig, de Arm hängt, seit eme Viertelstund
 De Muer bi'n Bahnstieg is ümfullen dor liggt een ünner
@@ -387,24 +400,29 @@ Der Bagger hat beim Graben das Signalkabel gekappt, seitdem zeigt nichts mehr ri
 Der Bagger hot grad fascht de Schorsch umgehaach mit sellem Ausleger.
 Der Bagger is umgekippt und der Atze klemmt inne Kabine fest.
 Der Bagger isch sellem Urs um e Hoor über d Füess gfahre.
+Der Bagger schwenkt gerade ins Nachbargleis und da wird noch gefahren
 Der Baggerfahrer hört nichts mit seinen Kopfhörern und fährt rückwärts auf den Posten zu
 Der Baggerfahrer sieht Bartek nicht, Schaufel kommt von hinten, ich schreie aber er hört nix.
 Der Bahndamm ist unterspült, Schienen hängen frei
 Der Baum knarzt und neigt sich immer weiter Richtung Gleis, gleich isser unten.
 Der Bert hot Zuckerschock odder so, der zittert un is ganz schwitzich un bees
 Der Blitz es in dr Mast jefahre, dr Tünn stund direk dröm un sitz jetz stumm do.
+Der Bsuffene do hanna lauft uffm Gleis rum
 Der Dani sagt er sieht nur noch Flimmern und kann den rechten Arm nicht heben
 Der Elektriker klebt an der Leitung, Hauptschalter wo, WO
+Der Enno liegt neben dem Gleis und rührt sich nicht
 Der Fahrdienstleiter meint Gleis fünf sei leer, wir stehen aber mit zwölf Mann drin
 Der Fahrer da vorn hat ne Fahne und steigt grad in den Zweiwegebagger
 Der Fahrer vom Arbeitszug schiebt blind zurück und hört mein Rufen nicht
 Der Ferdinand schwimmt nicht mehr, der treibt nur noch im Löschteich
+Der Generator brennt
 Der Gerüstturm wackelt wie Pudding und oben steht noch eener.
 Der Gleiskraftwagen lässt sich nicht bremsen, wir rutschen auf das Signal zu
 Der Graben macht Geräusche und Lehm fällt in Brocken
 Der Gustl is vom Waggondach obigsprunga und kimmt nimma auf d Fiaß
 Der Güterzug hat grad unseren Schubkarren zerlegt, Momme stand direkt daneben.
 Der Haken hat sich verfangen und zieht am Fahrdraht
+Der Hang rutscht, mir müsset naus
 Der Helge isch ins Güllefass nebam Bahndamm nei
 Der Helmut fasst sich an die Brust und wird blau
 Der Hitzschlag glaub ich, Tobi redet wirres Zeug und schwitzt gar nicht mehr
@@ -465,6 +483,7 @@ Der Zug hat unser Stromaggregat erfasst, das stand zu nah am Nachbargleis
 Der Zug hielt erst hinter unserer Arbeitsstelle, wir sind nur durch Glück alle zur Seite gewesen
 Der Zweiwegbagger hat de Oberleitung mitgrissn, überall blitzt's!
 Der Zweiwege hat Schlagseite, Überhöhung zu groß, kippt gleich
+Der Zweiwegebagger rollt ohne Fahrer los
 Der hat einfach rangiert ohne zu funken und Murat stand zwischen den Puffern
 Der is in die Glasfaserdinger gefasst und jetzt was im Auge, tränt und sticht wahnsinnig
 Der neue hat die Kleineisenkiste auf den Schienenkopf gestellt und ist weg, Zug naht
@@ -482,6 +501,7 @@ Det Kind rennt ihrem Ball hinterher direkt uff Gleis eins!
 Det war haarscharf, die Tram hätte mir beinahe umjenietet.
 Det Öl looft in'n Jully und stinkt, dem Basti is schon blümerant
 Die Absperrkette ist gerissen, Besuchergruppe steht jetzt auf den Schienen
+Die Absperrung ist umgefahren und Kinder laufen über die Gleise
 Die Ankündigung sagte fünf Minuten, der war nach einer schon da
 Die Baggerschaufel hat eine Leitung zerfetzt und da spritzt was unter Druck raus.
 Die Bahn kam vom Gegengleis, damit hat hier echt keiner gerechnet
@@ -530,10 +550,12 @@ Die Leiter rutscht, halt se fescht, der Hansjörg isch no obe!
 Die Leitung oben is nich geerdet und der Trupp steht schon drunter
 Die Lok vom Rangieren drückt Wagen in unser gesperrtes Gleis!
 Die Muldekippe isch ins Rolle cho und keiner hockt drin.
+Die Oberleitung hängt runter und berührt fast den Wagen
 Die Oberleitung ist gerissen und peitscht über den Schotter!
 Die Oberleitung liegt überm Geländer, Geländer unter Strom?
 Die Planierraupe steht mit der Schaufel auf der Schiene und der Motor springt nicht an
 Die Praktikantin is ohnmächtich worn in der Bullehitz un liecht uffm heiße Schotter.
+Die Rottenwarnanlage ist gerade ausgegangen und die Leute arbeiten einfach weiter
 Die Rottenwarnanlage ist stumm, die Jungs stehen noch mitten drin!
 Die Saar tritt iwwer, unser Container schwimmt un do sin noch zwee drin.
 Die Schien hängt schepp am Kran un unne stehn noch Leit
@@ -680,6 +702,7 @@ E Stromschlach hat de Erwin vom Gerüst gehaache.
 Eben hat der Kran die Last über unsere Köpfe und dann Richtung fahrenden Zug geschwenkt
 Eben hat mich fast der Ausleger erschlagen, zehn Zentimeter haben gefehlt.
 Eben is der Triebwagen so dicht vorbei, det mir der Helm vom Kopp jefegt wurde.
+Eben ist der Zug keinen Meter an Falk vorbeigerauscht
 Een Gullydeckel fehlt im Dunkeln und Dennis liegt unten mit verdrehtem Knie.
 Een Jung mit Skateboard is in't Gleisbett fullen un kümmt nich hoch
 Een Keerl mit Schubkarr geiht liek över de Schienen un kiekt nich
@@ -754,6 +777,7 @@ Enno atmet nicht mehr ich drück schon
 Enno hängt im Gurt und kommt nicht mehr hoch
 Enno is ganz kalt un lallt bloß noch der saß drei Stunden im Schnee
 Enno is vom Gerüst gefalle un riehrt sich net
+Enno ist bei der Hitze umgekippt und redet wirr
 Enno liegt unterm Schwellenstapel
 Entlaufene Kuh, zweite Kuh, Bauer rennt hinterher, alle drei auf der Strecke
 Entschuldigung ich nicht gut deutsch, Schranke kaputt, Zug kommen, Auto stehen
@@ -792,6 +816,7 @@ Erdungsseil gerissen, baumelt frei rum
 Erika hat sich Heißkleber ins Auge gekriegt
 Es Kabel vun de Owwerleitung liggt im nasse Gras, bleib bloß weg do!
 Es Stopfaggregat is aagelaaf, wie de Dieter noch die Hand drin ghabt hot!
+Es blitzt direkt über uns und wir stehen noch am Mast
 Es brennt im Gstrüpp neben de Gleis, der Wind treibt's auf unsern Bauwagen zua.
 Es donnert direkt iwwer uns un dor Kollege steht noch oben uffm Kranwagen.
 Es funkt oben am Ausleger, alle zurück
@@ -808,6 +833,7 @@ Es stinkt nach Chlor aus dem umgstürzten Kesselwagen und mir brennt alles im Ha
 Es stinkt nach Chlor vom Güterwagen, meine Augen und Lunge brennen, andere husten auch
 Es wird dunkel und die Vermesserin ist seit drei Stunden nicht zurück, Auto steht noch da
 Es zischt an dor Gasleidung, die dor Bohrer angeritzt hat, alle wech hier!
+Es zischt aus der Flasch un stinkt, mir isch ganz schwindlig
 Et Lisbeth es de Trapp vum Stellwerk erunder jeknallt
 Et brennt de Lokomotiv un rollt trotzdem wigger op uns zo
 Et brennt em Schaltschrank un de Jupp hätt sich de Häng verbrannt beim Lösche
@@ -820,6 +846,7 @@ Et stink noh Jas, wat soll ich dun, mir ess schon janz schlääch.
 Explosion im Schalthaus!
 Ey Alter, der Typ mit Messer steht direkt am Bauwagen und brüllt rum
 Ey da turnt einer auf dem stehenden Kesselwagen direkt unter der Leitung
+Ey der Posten is weg un die Jungs stehn noch im Jleis
 Ey, die Hupe jeht nich mehr und die Jungs arbeeten einfach weiter im Jleis
 Ey, die Omma da hängt mit ihrem Hackenporsche inne Schienenrille fest!
 Fabi hat in das abgerissene Kabel gegriffen und lässt nicht mehr los.
@@ -884,6 +911,7 @@ Funkenflug vom Trennschleifer hat Böschung angezündet
 Funkspruch kam abgehackt, der Posten hat Zug frei verstanden statt Zug kommt
 Fuß in Spurrille eingeklemmt, Straßenbahn kommt, Gleisbauer kriegt Stiefel nicht auf
 Fußgängergruppe wird von den Schranken eingeschlossen, ein Rollstuhl dabei, Zug nähert sich
+Für das Tagebuch von heute, um zehn war Pause, um elf hat Bruno einen Schlag vom Kabel gekriegt und zittert seitdem am ganzen Körper
 Gabelstapler umgekippt Fahrer drunter Bein
 Ganz plötzlich spricht der Bernd nur noch Silben und guckt schief
 Gartenschlauch am Auspuff vom Firmenwagen und Mirko sitzt drin, Türen verriegelt
@@ -926,6 +954,7 @@ Glatteis, der LKW rutscht rückwärts auf den Bahnübergang
 Gleis abgesackt bei der Unterführung, da klafft ein Krater
 Gleis is wieda frei gmeldt aba mia san no drin
 Gleis nicht gesperrt und der Bautrupp läuft mit Kopfhörern mittendrauf, ich hör die Pfeife schon
+Gleis nix gesperrt, wir schon drin arbeite
 Gleis verworfen von der Hitze, sieht aus wie ne Schlange, nichts drüberlassen
 Gleisbett rutscht in die Baugrube
 Gleisbruch!!! Riss in der Schiene bestimmt drei Finger breit, sofort Strecke dicht
@@ -1016,9 +1045,12 @@ Heute Morgen Kaffee gut, Arbeit gut, dann plötzlich Baum fällt auf Gleis drei 
 Hier Frau schwanger von Reinigung gefallen über Schiene, Bauch Schmerzen stark.
 Hier liegt einer im Gleisbett und blutet aus der Nase, bitte schnell jemanden schicken.
 Hier riecht Gas forte, mi gira la testa, anche Paolo sta male.
+Hier riecht es ganz stark nach Gas neben dem Kabelschacht
 Hier stinkt's nach Lösemittel und drei Leute sind schon am Kotzen und torkeln.
 Hier stinkt's wie Sau nach Gas und der Generator läuft noch
+Hier viel Rauch, ich nix sehe Kollege Enno
 Hiiilfe der Waggon drückt mich gegen die Rampe, Lok soll anhalten!
+Hilfe
 Hilfe Andi unter Schwelenstapel
 Hilfe Feuer breitet sich aus Akkulager
 Hilfe Mann liegt
@@ -1038,10 +1070,12 @@ Hinten am Stellwerk qualmt's aus'm Kabelschacht und et stinkt nach Plaste.
 Hitze Cleo redet Quatsch und schwitzt gar nicht mehr
 Hitze! Drei Mann in der prallen Sonne, einem is übel und er zittert, rote Birne
 Hochwasser kommt, Gleis schon unter Wasser
+Hoit den Zug auf, da liegt oana
 Holla die Waldfee, der Regionalexpress hot uns um e Armläng verfehlt.
 Holzschwellenlager lodert, Rauch zieht in den Tunnel
 Horch emol, die Hupe bleibt stumm un die Buwe sin noch im Gleis!
 Horn defekt, Fahne verloren, Funk stumm, und die Strecke ist nicht gesperrt
+Horn geht nix, Leute in Gleis
 Hornisse in de Mund, he würgt un kriggt keen Luft
 Horsch emol, do zischt was am Tank, des riecht nooch Ammoniak.
 Horst hat sich verschluckt, läuft blau an, Klopfen bringt nix
@@ -1066,6 +1100,7 @@ Hörens, ne Frau steiht op de Brück övver de Jleise un will erunger springe.
 Hörsch mi? Dr Übergang isch offe und des rote Licht brennt net!
 I han dr Zug erscht gsea wie er scho neba mir war
 I hob mi mitm Trennschleifa gscheid gschnittn, da Daumen baumlt
+I krieg koa Luft mehr
 I siach do a oide Frau mitm Rollator mitten am Übergang, de kimmt ned weiter!
 ICH brauche Hilfe Mann tut nicht atmen
 Ich Arbeit, Freund fallen, Kopf offen, nicht sprechen, was Nummer?
@@ -1075,6 +1110,7 @@ Ich bin allein am Gleis und mein Bein steckt unter dem Schienenstück, Funkgerä
 Ich bin die Böschung runter, Bein liegt komisch, es ist stockfinster und keiner hört mich
 Ich bin eingeschlossen im Relaisraum, es riecht verschmort und wird heiß
 Ich bin mit dr Hand in dn Häcksler vom Grünschnitt geratn, helft mir!
+Ich bringe morgen Schein für Lohn, aber heute Bein kaputt von Schiene, kann nicht aufstehen, bin allein in Musterstadt bei Brücke
 Ich fahr grad und mir wird schwarz, bin vorm Bahnübergang stehen geblieben, helft mir
 Ich glaab, der Typ mit dem Rucksack will sich vor de Zuuch werfe.
 Ich glaub da liegt einer unterm Laub an der Böschung, Stiefel gucken raus, bewegt sich nicht
@@ -1092,6 +1128,7 @@ Ich hab grad gesehen wie ein Radfahrer unter der geschlossenen Schranke durch is
 Ich hab so Stiche beim Atmen nach dem Sturz und spuck rot
 Ich habe Schlag bekommen am Zaun, Arm kribbelt noch
 Ich habe das Signal auf Halt erwartet, aber es zeigt Fahrt in die Baustelle hinein
+Ich habe das Signal gegeben und keiner hat das Gleis geräumt
 Ich habe gesehen Kind laufen auf Schiene bei Brücke, kein Mama da.
 Ich habe gesehen, Zug sehr schnell, Arbeiter langsam, nur kleine Abstand, fast tot
 Ich kann meinen Mund nicht richtig bewegen und der Kaffee läuft raus
@@ -1110,11 +1147,13 @@ Ich sehe meinen Kollegen nicht mehr seit der Zug durch ist
 Ich steck im Fahrleitungsmastloch bis zur Schulter und Erde rutscht nach
 Ich war fest überzeugt wir sind gesperrt, dann rauschte der an meinem Helm vorbei
 Ich wollte eigentlich nur die Stunden für Testdorf eintragen, aber grade läuft hier ein fremder Mann mitten zwischen den Schienen rum
+Ich wollte eigentlich nur meine Stunden für heute eintragen, aber der Linus sitzt hier im Container, ist ganz blass und kriegt kaum Luft
 Ich wollte nur fragen wegen Stunden aber sorry, hinter mir gerade Zoran in Graben gefallen und Eisenstange durch Bein.
 Ick bin jrade mit'm Fuß in det offene Schachtloch, det knackt janz übel.
 Ick globe die Sperre war uff dem Papier, aber im Stellwerk hat se keener einjetragen
 Ick gloob et nich, da kommt 'ne Bahn anjerauscht und wir sind noch mittenmang!
 Ick gloobe da liegt ne Bombe im Loch, ehrlich jetze
+Ick hab hier een, der is janz blau im Jesicht
 Ick hab'n Schlag jekriegt vom Kabel, mein Arm is janz taub und det Herz stolpert.
 Ick häng mit'm Ärmel an de Maschine fest und die zieht mir rin!
 Ick seh Rauch aus'm Führerstand und der Lokführer hängt reglos überm Pult.
@@ -1153,6 +1192,7 @@ Isch die Sperrung schu rum?? Mir sin noch net raus und do hinne kimmt Licht
 Isch geh noch emol gucke ob der Funk geht, weil grad hat der nix gesacht wie de Zug kam
 Isch glaab's ned, die Weich is grad umgelaafe unner de Stopfmaschin
 Isch glaub de Werner hot en Schlaachafall, dem hängt die ganz link Gsichtshälft runner
+Isch glaub der Bruno hat Herz, der hält sisch die Brust
 Isch hab mir de Flosse in de Stopfmaschin einjeklemmt, hol einer den Not-Aus
 Isch han dä Kerl jesehn, voll wie en Haubitz, wankt övver de Bahnövergang
 Isch han dä Schlaach jekrischt am Kaste, do stimmp jet nit
@@ -1167,6 +1207,7 @@ Jemand klettert auf den Kesselwagen direkt unter der Leitung, stoppt den!
 Jemand spritzt mit Schlauch Richtung Oberleitung, sofort stoppen
 Jerade noch so, ick hatte schon den Fuß uff die falsche Schiene
 Jerüst hat sich von der Wand jelöst, holt die Jungs runter
+Jessas, da brennt's im Container
 Jessas, de Lok is durchgrauscht und mia hama koa Sperr ghabt, wia's aussagschaut hat!
 Jessasna, unter da Brückn schreit oana, da san Trümmer obigfalln.
 Jesses, de Maria hods vom Bahnsteig ins Gleisbett ghaut
@@ -1210,6 +1251,7 @@ Kanister mit Verdünner explodiert, zwei Verletzte
 Kanister umgekippt, Verdünnerdämpfe im Keller, Sina kommt nicht mehr hoch
 Kann nicht tippen gut, Hand verbrannt von Schweißen, Gleis noch voll mit Werkzeug und Zug gleich.
 Kannst du beim Material zwei Laschen nachtragen und übrigens hat der Kranarm eben die Fahrleitung berührt, es hat richtig geknallt
+Kannst du mir den Plan für morgen schicken und übrigens steht da ein fremder Mann mit einer Bierflasche mitten auf den Schienen
 Kardeşim nefes alamıyor, toz mu ne, yüzü morarıyor.
 Karwoche Arbeit, Zbyszek wpadł do studzienki, woda po szyję, pomóżcie.
 Kasten mit Strom ist auf, Deckel weg, ich habe fast reingefasst
@@ -1230,6 +1272,7 @@ Kettenzug versagt, Weichenzunge runtergesaust
 Keule, dein Hintermann liegt uff de Schiene und zuckt!
 Keule, der Posten is weg, keen Mensch warnt, und hinten kommt wat angerauscht
 Kieferklemme, Schaum, zuckende Beine, Bernd am Boden
+Kiek ma, der Kran kippt jleich um
 Kiek mol, dat Water steiht al över de Schienen un de Kasten is dicht dorbi
 Kiek mol, dor kümmt en Toog, un wi sünd noch merrn op de Sliepers!
 Kind hockt hinterm Schaltschrank direkt am Gleis und will rüber wenn der Zug kommt
@@ -1250,6 +1293,7 @@ Kolegin Angst, Mann mit Messer folgt sie bis Toilette, sie abgeschlossen
 Kollega Hitze viel, sprechen Mama, Mama nicht hier, fallen um
 Kollega fällt in Schacht tief er antwortet nicht
 Kollege Adem hat Nuss gegessen, Gesicht dick, pfeift beim Atmen.
+Kollege Allergie, Biene stechen, Hals dick
 Kollege Arm unter Gleisjoch, schwer, bitte Hilfe jetzt
 Kollege Biss von Schlange am Damm, Bein dick
 Kollege Branko hat Herzschrittmacher und stand neben Schweißaggregat, jetzt liegt.
@@ -1274,6 +1318,7 @@ Kollege liegt im Graben und da riecht es süßlich, er antwortet nicht
 Kollege liegt im Schotter, nicht atmen richtig, bitte schnell Krankenwagen.
 Kollege liegt unter umgestürzter Schwellenlage und das Nachbargleis wird weiter befahren
 Kollege mein, er allein in Tunnel, kein Licht, Zug fahren noch!
+Kollege nix atmen gut, was machen
 Kollege nix verstehen Hupe Bedeutung, bleibt stehen, Zug kommt, ich ziehe ihn
 Kollege ohne Weste im Dunkeln zwischen den Gleisen, Lokführer sieht den nie
 Kollege sagt Elefant sitzt auf Brust, schwitzt kalt
@@ -1283,6 +1328,7 @@ Kollege schwitzt, zittert, sagt Zucker niedrig, hat nix dabei
 Kollege sehr heiß Kopf, fallen, nicht trinken, Augen weiß
 Kollege sitzt benommen auf der Schwelle und reagiert nicht auf Zurufe, Zug angekündigt
 Kollege steht barfuß im Wasser neben dem Verteiler
+Kollege trinke viel Schnaps, jetzt fahre Bagger bei Leute
 Kollege vom Strom durchgeschüttelt, sagt geht schon, aber Herz stolpert jetzt
 Kollege weg bei Hochwasser, Helm schwimmt da
 Kollege, Rauch, viel, aus Maschine, ich rennen
@@ -1333,6 +1379,7 @@ Lampa nu merge, ganz dunkel, und Maschine fährt rückwärts zwischen Leute.
 Laserstrahl ins Auge vom Vermessen, sieht einen schwarzen Fleck
 Last hängt schief am Kran, die Schwelle rutscht gleich raus
 Last is runterjekracht jenau neben Alba
+Last ist runter gekomme, genau neben Cleo, Seil kaputt
 Last kippt, Schlinge halb gerissen
 Le gars de l'autre équipe marche sur la voie ouverte en regardant son téléphone, TGV annoncé.
 Le train passe encore alors que la voie est bloquée, presque touché Karim.
@@ -1421,6 +1468,7 @@ Mein Deutsch schlecht aber wichtig, Zug Lampe kommt, Schiene bei uns nicht fest,
 Mein Finger ist ab, liegt im Schotter, was mach ich damit
 Mein Freund Hand Strom, fallen runter, bitte Doktor schnell
 Mein Freund hat Zucker Krankheit, jetzt zittert und redet Quatsch, fällt fast.
+Mein Funk ist tot und ich erreiche den Posten auf der anderen Seite nicht, die arbeiten im Gleis
 Mein Fuß blutet in den Stiefel rein, der Stiefel schwappt schon
 Mein Haberer is in de Baugrubn gfalln und sein Fuaß schaut ganz verdraht aus.
 Mein Herz rast, Kevin ist über die Schiene gestolpert und der Zug war schon auf hundert Meter
@@ -1459,6 +1507,7 @@ Mir hat die Säge den Stiefel durch, warm da drin, ich trau mich nicht gucken
 Mir hat einer ins Gesicht geschlagen, Brille kaputt im Auge
 Mir hat's den Finger zwischen die Puffer jequetscht, ick kipp gleich um.
 Mir hend grad beinah en Unfall ghet, dr Zug isch vorbei ohne dass oiner pfiffa hot.
+Mir hend koi Warnung ghert und uff oimal war dr Zug do
 Mir het s Gsicht brennt, do isch e Flamm usem Chaschte cho
 Mir hod koana wos gsogt dass des Nebngleis no befahrn werd, grad is oana durch
 Mir hond en Mo wo sich selber was atua will
@@ -1483,6 +1532,7 @@ Mir wird's so komisch, ich hab seit dor Früh bei der Hitze nischt getrunken un 
 Mir zittern die Knie, der Güterwagen ist einen Meter vor Aylin stehen geblieben
 Mitarbeiterin meldet: Schranke Hollerbach offen, Zugfahrt läuft, Posten fehlt
 Mohamed Hand schwarz von Kabel, er sagt nix weh, aber komisch
+Moin, de Bremse vun den Wagen höllt nich, de rullt op de Lüüd to
 Moin, hier steht 'n Trecker mit Güllefass fest auf'm unbeschrankten Übergang.
 Momol, do chunnt en Zug, obwohl d Streck gsperrt isch!
 Mon collègue a avalé une guêpe, sa gorge gonfle, c'est urgent.
@@ -1500,6 +1550,7 @@ NOTFALL Fahrdraht am Boden bei Tiefenau
 Na pruzi stoji krava, velika, i vlak treba doći za pet Minuten.
 Nach dem Stromschlag steht er wieder, aber redet komisch und die Hand ist schwarz
 Nach dem Sturm liegt ein Trampolin im Gleis und am Mast
+Nach dem Umkippen vom Gerüst hängt Falk noch oben am Gurt
 Nachbargleis nicht gesperrt und der Schwellenwechsler dreht da voll rein
 Nachts um zwei: Triebfahrzeug unbeleuchtet rollt durch unsere Arbeitsstelle
 Nachtschicht, Lampe von Ali liegt am Boden, er selber nirgends, ruft nicht zurück
@@ -1667,6 +1718,7 @@ Schlüssel von Sperre verwechselt, Gleis was wir denken zu ist offen!
 Schneebruch, Tannen liegen in der Leitung
 Schneeverwehung hat die Stromschiene zugedeckt, es raucht
 Schneidbrenner Schlauch brennt, Flasche wird heiß, Kalle liegt daneben
+Schnell komme, Enno in Graben, Erde drauf
 Schnell schnell, dem Azubi hats die Kapuze in die Bohrmaschine gezogen, würgt ihn
 Schnell, Heiko is in die Hubschere jeraten und kommt nich mehr raus.
 Schnell, Notruf, Kollege Piet ist angefahren worden
@@ -1719,6 +1771,7 @@ Sicherung Mann weg, keiner gucken, wir noch arbeiten in Gleis
 Sicherungsfirma sofort: unsere Leute arbeiten und der angekündigte Posten ist nie erschienen
 Sicherungskasten tropft Wasser raus und brummt
 Sicherungsposten ist einfach weggegangen und die Leute stehen im Gleis
+Sicherungsposten ist eingeschlafen und auf dem Gleis wird gearbeitet
 Sichherungsposten ohnmächtig in der Hitze niemand warnt grade
 Sichtschutzplane flattert vor das Signal und der Lokführer kann nix erkennen
 Sichtweite null wegen Staub vom Schottern, den Zug sehen wir erst in letzter Sekunde
@@ -1780,6 +1833,7 @@ Stopfaggregat fährt von alleine runter, Hand fast drunter
 Stopfmaschine fährt Richtung Kollegen, Fahrer sieht sie nicht, Funk kaputt
 Stopfmaschine hat ihn erfasst
 Stopp stopp stopp der Kran hängt übers Betriebsgleis
+Strom gebissen mich, Hand ganz schwarz
 Strom weg in ganze Tunnel, Lüftung aus, Diesel Maschine läuft weiter.
 Strom! Oberleitung! einer liegt und raucht an den schuhen
 Stromgenerator kippt vom Hänger, Kabel reißen ab
@@ -1923,6 +1977,7 @@ Waldbrand kommt auf die Strecke zu
 Waldek leży, chyba zawał, usta sine, gdzie defibrylator?
 Waldi hat sich an der Kettensäge das Schienbein aufgerissen, Verbandszeug reicht nicht
 Walid sagt Kind weint in Kanalrohr unter Gleis, wir hören auch.
+Wallah der Zug hat mich fast mitgenommen grade
 Wand im Graben gerade weg, Mehmet bis zur Hüfte verschüttet
 Wand kommt runter, schnell, Freund noch dort
 Warnanlage ausgefallen und es ist stockdunkel bei km 3
@@ -1930,6 +1985,7 @@ Warnanlage tot wir sind noch am Schweißen
 Warnanlage zeigt Störung rot und trotzdem schickt Polier alle ins Gleis.
 Warnhorn nicht geht, Batterie leer, aber Kollegen arbeiten weiter, was tun?
 Warnlampe aus, Hupe aus, alles aus, Strom weg, Züge rollen noch
+Warnlicht mache nix mehr, Zug komme trotzdem
 Warnposten steht selber im Gleis und guckt aufs Handy
 Warnung kam, aber nur das halbe Team hat reagiert, die andern dachten Probealarm
 Warnweste hatter keine an und Licht auch nich, Zug kommt aus'm Tunnel
@@ -1977,6 +2033,7 @@ Wir haben vergessen Gleissperre, Wagen mit Schotter rollt jetzt langsam los.
 Wir ham den Notruf abgesetzt, Gleisarbeiter eingeklemmt zwischen Puffer und Puffer
 Wir sehen ein loses Seil von oben, ob Strom drauf ist weiß keiner
 Wir sind im Tunnel, keine Nische frei, und vorne hör ich einen Zug
+Wir sind in Testdorf fertig mit dem Material, nur hat der Kran jetzt die Schwelle über den Köpfen hängen und das Seil reißt schon an einer Seite
 Wir sollten Feierabend, aber Regen hat Hang weich gemacht und jetzt Erde auf beide Gleise.
 Wir stehen auf Brücke ohne Geländer und Wind drückt uns fast runter.
 Wir wollten fragen wegen Montag, aber jetzt nicht, Stopfer hat Vitali am Bein erwischt.
@@ -2005,8 +2062,10 @@ Zug is grad durchgeknallt obwohl ich extra Sperrung bestätigt gekriegt hab
 Zug kam leise, Elektrolok, Wind von vorn, niemand hat irgendwas gehört
 Zug kam und der Mast lag noch halb im Profil, knapp
 Zug kam viel zu nah, Olli konnte grad noch wegspringen, der steht völlig neben sich
+Zug komme schnell, Kollege noch auf Schiene
 Zug kommt
 Zug kommt obwohl gesperrt ist
+Zug kommt und die sind noch alle drin
 Zug kommt!! wir haben doch Sperrung bis vier Uhr
 Zug kommt, Zug kommt, Ivan noch mit Schraubmaschine im Gleis, hört nix wegen Ohrenschutz!
 Zug steht im Tunnel und unsere Maschine brennt davor

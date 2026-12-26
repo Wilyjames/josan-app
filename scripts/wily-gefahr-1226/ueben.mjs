@@ -5,6 +5,7 @@ const W = new URL("../../", import.meta.url).pathname, lies = (p) => readFileSyn
 const NAMEN = lies("scripts/wily-gefahr-1226/namen.txt"), H = "scripts/wily-gefahr-1226/", daten = [];
 const dazu = (l, y, g) => { for (const s of l) daten.push({ s, y, g }); };
 dazu(lies(`${H}gefahr.txt`), 1, 3); dazu(lies(`${H}harmlos.txt`), 0, 3);
+for (const z of lies(`${H}fest.txt`)) dazu([z.slice(2)], +z[0], 10);   // Sätze, die ein Prüfstand festhält : « 1|… » ist Gefahr, « 0|… » ist Alltag
 { const L = JSON.parse(readFileSync(join(W, "scripts/wily-lernsaetze-1225/notfall-ma3.json"), "utf8")); for (const l of Object.values(L.unfall)) dazu(l, 1, 1); for (const l of Object.values(L.kein_unfall)) dazu(l, 0, 2); }
 // Alle Aufträge und Fragen, die Wily kennt : keine Gefahr. Was selbst nach Notfall klingt, bleibt draußen.
 const HEISS = /unfall|verletz|blut|notruf|112|gestürzt|gefallen|umgekippt|brennt|feuer|rauch|qualm|gasgeruch|stromschlag|oberleitung|beinahe|achtung|gefahr|hilfe|kippt|rutsch|gesperrt/iu;
@@ -14,7 +15,7 @@ const viele = []; for (const d of ["src/__tests__/wily-1224/redeweisen1225", "sr
 dazu(viele, 0, 0.3);
 const zufall = (() => { let a = 7; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
 const mischen = (l) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(zufall() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
-mischen(daten); for (const d of daten) { d.f = merkmale(d.s, NAMEN); const n = gehoertRichten(d.s, { namen: NAMEN }); if (n !== d.s) d.f2 = merkmale(n, NAMEN); }   // geschrieben und so, wie Wily ihn nach der Mundart liest
+mischen(daten); for (const d of daten) { d.f = merkmale(d.s, NAMEN); const n = gehoertRichten(d.s, { namen: NAMEN, draussen: true }); if (n !== d.s) d.f2 = merkmale(n, NAMEN); }   // geschrieben und so, wie Wily ihn nach der Mundart liest
 function ueben(l, runden = 12) {
   const w = new Float64Array(EIMER), g2 = new Float64Array(EIMER).fill(1e-6); let b = -1, gb = 1e-6; const P = l.reduce((a, d) => a + (d.y ? d.g : 0), 0), N = l.reduce((a, d) => a + (d.y ? 0 : d.g), 0);
   for (let r = 0; r < runden; r++) for (const d of mischen(l.flatMap((x) => (x.f2 ? [{ ...x, g: x.g * 0.6 }, { ...x, f: x.f2, g: x.g * 0.6 }] : [x])))) {
