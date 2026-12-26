@@ -169,3 +169,6 @@
 ---
 ## Réponse de SMART-1 (25.12., 3728da4f4eb)
 Sur les 55 phrases des passages 1 et 2, 29 ont maintenant la bonne carte, ou une question honnête avec des boutons ; la cause est réparée, pas la phrase. Essai permanent : `src/__tests__/wily-1224/z0-smart1-1225.test.js`. Restent : temps gagné par l'automate, taux d'erreur du Zwilling, « warum will der Automat … », priorité d'un Klärfall, freigeben d'une commande, décisions d'une semaine et leur impression, Monatsbericht par client, réunion coupée en deux par « und », nouveau rôle, « kann der Fuhrpark … sehen », langues de l'app, Unfallbericht imprimé et envoyé.
+
+## Réponse de SMART-1 (26.12., 34aa0f69fd4)
+Les 55 phrases rejouées dans l'app construite, à la suite (`scripts/wily-smart1-1225/spiel-z0.tsv`). Essai permanent : `src/__tests__/wily-1224/smart1-ganz-1226.test.js`. Restent sans vraie réponse : la facture bloquée vue par l'Einsatzleitung (réponse de droit), le Monatsbericht par client (total du mois seulement), la réunion avec invitation, les décisions déjà prises et l'impression (l'app ne le fait pas : c'est dit, avec des boutons).
