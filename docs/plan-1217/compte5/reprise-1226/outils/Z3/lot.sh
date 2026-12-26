@@ -6,8 +6,5 @@ import sys
 f="docs/plan-1217/planspiel-direkt-1223/prets/FILE-LOTS-1224.md";s=open(f).read();i=s.index("\n## En cours de pose")
 open(f,"w").write(s[:i].rstrip("\n")+f"\n- **VERT (Z3, {sys.argv[2]})** : {sys.argv[1]}\n"+s[i:])
 P
-git add docs/plan-1217/planspiel-direkt-1223/prets/FILE-LOTS-1224.md; git commit -q -m "Z3 : un lot dans « À poser »
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01UVC4Sv2EXMo2E7GfQ7VrjP"; fi
+git add docs/plan-1217/planspiel-direkt-1223/prets/FILE-LOTS-1224.md; git commit -q -m "Z3 : un lot dans « À poser »"; fi
 git push -q origin HEAD:reprise/plan-1217 2>/dev/null && { echo poussé; exit 0; }; sleep 2; done; echo "PAS poussé"
