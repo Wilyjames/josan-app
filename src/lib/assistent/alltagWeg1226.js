@@ -16,7 +16,7 @@ const ORT = (s, o) => (o.orte || []).find((n) => { const x = String(n).toLowerCa
 /** Ein Auftrag mit einer Frage darin (« such mal, wer einspringen kann »), eine Berichtigung (« nicht wer, sondern wo ») : nicht dieser Weg. */
 const NICHT = / (?:such\p{L}*|(?:muss|müssen|soll|sollen) (?:\p{L}+ )?wissen|anschreiben|informieren|benachrichtigen|find(?:e|et)?|erinner\p{L}*|excel|erfass|schreib (?:der|dem|die|den|denen|allen)|schreib \p{L}+ (?:wann|zurück)|frag in|halt den|hau|sondern|moment nicht)(?= )|^ (?:fordere?|mahne?|bestell|buch|lösch|storniere?|genehmige?|verschieb|bestätige?|sperr|schreib|mach|schick|frag|fragen|pack|trag|setz|leg|zieh|gib)(?= )/u;
 
-/** [Nummer oder (Satz, Welt) → Nummer, was alles im Satz stehen muss, was nicht darin stehen darf] ; das Besondere zuerst. */
+/** [Nummer oder (Satz, Welt) → Nummer, « … » = der Satz selbst, dahinter die Marke für den Leser (A4), was alles im Satz stehen muss, was nicht darin stehen darf] ; das Besondere zuerst. */
 const WEGE = [
   // Was die App nicht führt : der wahre Satz dazu (FUEHRT_NICHT), nie eine Antwort zu etwas anderem
   ["koo-f7 #groessen", (s, o) => PERSON(s, o) && w("(?:schuh|jacken?|hosen?|kleider|konfektions|helm|handschuh)\\s?grö(?:ß|ss|s)en?").test(s), null],
@@ -25,7 +25,7 @@ const WEGE = [
   ["koo-f7 #inventur", alles(w("inventur"), w("wann|letzte\\p{L}*|nächste\\p{L}*|schon")), null],
   ["koo-f7 #lieferung", alles(w("bestellt|bestellung\\p{L}*|lieferung\\p{L}*"), w("wann"), w("komm\\p{L}*|da|ankunft|geliefert|an")), /schuh|jacke|weste|psa|hose|bus|auto|kunde|bei uns/u],
   ["koo-f7 #mahnung", alles(w("mahnung\\p{L}*|gemahnt|angemahnt"), w("schon|jemals|mal"), w("geschickt|verschickt|rausgeschickt|bekommen|gemahnt|angemahnt|schicken müssen")), /(?:^|\s)wem(?=\s)|lohn|abmahn/u],
-  [(s, o) => (ORT(s, o) ? "koo-f7 #projektleiter" : ""), alles(w("verantwortlich\\p{L}*|zuständig\\p{L}*"), w("von uns|bei uns|unser\\p{L}*"), w("wer")), /kunde|ansprech|mangel|maßnahme/u],
+  [(s, o) => (ORT(s, o) ? "plan-f15 … #vonuns" : ""), alles(w("verantwortlich\\p{L}*|zuständig\\p{L}*"), w("von uns|bei uns|unser\\p{L}*"), w("wer")), /kunde|ansprech|mangel|maßnahme/u],
   // Berichte und Stunden
   ["koo-f22", alles(w("tages ?berichte?|tagesbericht\\p{L}*"), w("fehl\\p{L}*|offen\\p{L}*|nicht|keinen?|aus ?steh\\p{L}*")), null],
   ["lohn-f4", alles(w("stunden|std|zeiten|ist ?zeiten|stundenzettel"), w("(?:noch )?(?:nicht|nich|ned|net|nix|keine?|alle|fehl\\p{L}*|jeder)"), w("ein ?getragen|ab ?gegeben|ein ?gereicht|gemeldet|erfasst|gestempelt|eintragen|abgeben|fehlen|fehlt")), /leistungsnach|kunde|rechnung|unterschr|überstund|satz|beleg|gegenüber|(?:^|\s)(?:ln|soll|meint|sagt|plan|ausgezahlt|konto)(?=\s)/u],
@@ -33,10 +33,10 @@ const WEGE = [
   [(s, o) => (PERSON(s, o) ? "plan-f8" : ""), alles(w(BISWANN), w("krank\\p{L}*|arbeitsunfähig|au")), /insgesamt|gewesen|(?:^|\s)(?:war|schon)(?=\s)|krankenkasse|lohn|geld|zahl|gefeiert|dieses jahr/u],
   // Wo jemand schläft, wie lange das Haus gemietet ist
   [(s, o) => (PERSON(s, o) ? "unt-f3" : ""), alles(w("wohnt|wohnen|schläft|schlafen|pennt|untergebracht|übernachtet|unterkunft"), w("wo|welche[mnrs]?|wer")), /nachricht|adresse|anschrift|straße|(?:^|\s)letzte[ns]?(?=\s|$)|zuletzt|hatten|war|privat|zu ?hause|gemeldet|zusammen|baustelle|kost|euro|bett frei|schick|schreib|senden|wissen lassen|(?:^|\s)(?:sags|nah|sag ihm|sag ihr)(?=\s)|nähe|nachbar|mitnehmen|stammblatt|akte|(?:^|\s)post(?=\s)|(?:^|\s)mit (?:wer|wem|em|dem|der)?/u],
-  [(s, o) => (PERSON(s, o) ? "" : HAUS_NAME.test(s) ? "unt-f20" : "unt-f7"), alles(w(HAUS), w(BISWANN), w("gemietet|mietvertrag|vertrag|haben|geht|läuft|endet|noch|reserviert|gebucht")), new RegExp(`${AUTO.source}|schläft|wohnt|fahr|bagger|gerät|weg(?= )|krank`, "u")],
+  [(s, o) => (PERSON(s, o) ? "" : "unt-f7"), alles(w(HAUS), w(BISWANN), w("gemietet|mietvertrag|vertrag|haben|geht|läuft|endet|noch|reserviert|gebucht")), new RegExp(`${AUTO.source}|schläft|wohnt|fahr|bagger|gerät|weg(?= )|krank|kündig`, "u")],
   // Baustellen und Projekte, die zu Ende gehen
-  ["nb-f17", alles(w("baustellen?|projekte?"), w("welche|wie viele|was"), w("abgeschlossen|fertig ?geworden|sind (?:schon |alle )?fertig|beendet")), /bald|bis |nächst|januar|februar|wird|werden|bericht|abrechnung|zettel|nachweis/u],
-  [(s, o) => (ORT(s, o) ? "" : "pro-f6"), alles(w("baustellen?|projekte?"), w("welche[rs]?|was|wie viele"), w("enden?|endet|fertig|auf ?hör\\p{L}*|hör\\p{L}* .*auf|läuft .*aus|laufen .*aus|aus ?laufen\\p{L}*|zu ende|abgeschlossen|vorbei")), /bericht|abrechnung|zettel|nachweis|vorgang|ruder|stunden|unterschr|schicht|feierabend|heute|uhr|leistungsnach|budget|soll|übrig|mar(?:ge|sche?)|gewinn|am ende (?!januar|februar|dezember|des)/u],
+  ["nb-f17", alles(w("baustellen?|projekte?"), w("welche|wie viele|was"), w("abgeschlossen|fertig ?geworden|sind (?:schon |alle )?fertig|beendet")), /bald|bis |nächst|januar|februar|wird|werden|bericht|abrechn|zettel|nachweis/u],
+  [(s, o) => (ORT(s, o) ? "" : / baustellen? /u.test(s) ? "pro-f6 … #baustellen" : "pro-f6"), alles(w("baustellen?|projekte?"), w("welche[rs]?|was|wie viele"), w("enden?|endet|fertig|auf ?hör\\p{L}*|hör\\p{L}* .*auf|läuft .*aus|laufen .*aus|aus ?laufen\\p{L}*|zu ende|abgeschlossen|vorbei")), /bericht|abrechn|zettel|nachweis|vorgang|ruder|stunden|unterschr|schicht|feierabend|heute|uhr|leistungsnach|budget|soll|übrig|mar(?:ge|sche?)|gewinn|am ende (?!januar|februar|dezember|des)/u],
   // Was kaputt ist
   ["mat-f8", alles(w("geräte?n?|material|werkzeuge?|lampen?|leuchten?"), w("kaputt\\p{L}*|defekte?\\p{L}*|alles hin|schon hin|beschädigt\\p{L}*|verloren")), new RegExp(`${AUTO.source}|vertrag|(?:^|\\s)(?:wen|lohn|zweite)(?=\\s)|(?:^|\\s)hab(?=\\s)`, "u")],
   // Wer nicht zahlt
@@ -128,7 +128,7 @@ export function alltagWeg(satz, o = {}) {
   const kor = roh.replace(/(?:^|\s)(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch)\s+(?:(?:äh|ähm|ach|quatsch|also)\s+)*(?:nein|nee|ne)\s+(?=(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch|\d{1,2}\.)(?=[\s,.]))/iu, " ").trim(); if (kor !== roh.trim()) return alltagWeg(kor, o);   // « morgen äh nee am Montag » : der zweite Tag gilt
   const s = normal(` ${roh.toLowerCase().replace(/(\p{L})-(?=\p{L})/gu, "$1 ").replace(/[.,;:!?"„“]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `).replace(/ (?:äh|ähm|ähem|also|denn|mal|halt|eigentlich|jetzt|jetz|eben|grad|gerade|so) /gu, " ").replace(/ (?:äh|ähm|denn|mal|noch|no) /gu, (x) => (/no/u.test(x) ? " noch " : " "));
   if (NICHT.test(s)) return ""; if (!istFrageForm(roh) && !fragtMitten(roh) && !/ (?:bis wann|ab wann|wann|wie lange?|was|wer|wem|wen|wo|welche[rnms]?|wie viele?) /u.test(s)) return "";
-  for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; let n = typeof id === "function" ? id(s, o) : id; if (o.drole === "teamleiter") n = { "koo-f1": "koo-f20", "pers-f1": "pers-f12" }[n] || n; if (n) return /[# ]/u.test(n) ? `⇢${n}` : `⇢${n} ${roh.trim()}`; }
+  for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; let n = typeof id === "function" ? id(s, o) : id; if (o.drole === "teamleiter") n = { "koo-f1": "koo-f20", "pers-f1": "pers-f12" }[n] || n; if (n && n.includes(" … ")) return `⇢${n.replace("…", () => roh.trim().replace(/[?.!\s]+$/u, ""))}`; if (n) return /[# ]/u.test(n) ? `⇢${n}` : `⇢${n} ${roh.trim()}`; }
   return "";
 }
 
