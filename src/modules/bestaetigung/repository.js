@@ -1110,7 +1110,8 @@ export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRo
     ohneWache: ["uebersicht", "offeneFaelleAlle"],   // F3 C03 : une lecture, comme uebersicht
   }),
 });
-{ const inDerFile = rueckRepository.abwesenheitAbgleichen; rueckRepository.abwesenheitAbgleichen = async (...a) => { await nachLadefenster(); return inDerFile(...a); }; }   // revue 11.11 (D5) : la fenêtre de chargement (≤ 8 s) s'attend DEVANT la file de state:conf2 — dedans, elle retenait toute confirmation et le verrou
+{ const inDerFile = rueckRepository.abwesenheitAbgleichen; rueckRepository.abwesenheitAbgleichen = async (...a) => { if (a[0] && !a[0].nur && !a[0].nurLesen && nurVorschlagAn()) return { faelle: [], notifs: [] };   /* 26.12.2026 (MA-TELEFON) : es geschieht ohnehin nichts ; vor der Wache, sonst schrieb der Verlauf dem Teamleiter bei jedem Öffnen « Zugriff verweigert » */
+  await nachLadefenster(); return inDerFile(...a); }; }   // revue 11.11 (D5) : la fenêtre de chargement (≤ 8 s) s'attend DEVANT la file de state:conf2 — dedans, elle retenait toute confirmation et le verrou
 ausfallRepoAnmelden(rueckRepository);   // rouge-t3 (13.12) : le dépôt s'annonce au pont Ausfall du Zwilling ; rien n'est posé tant que la clé zwilling:ein_zustand_1213 n'a pas demandé le pont (AUS = hier)
 
 // ============================================================

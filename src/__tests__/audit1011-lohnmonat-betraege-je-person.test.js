@@ -1,7 +1,7 @@
 // ============================================================
 //  AUDIT 10.11.2026 · ÉCRANS M1 — le QM lisait le salaire par personne dans
 //  « Lohn-Monat » (Bertil 150,00 €, Dorian 931,06 € …) sous le bandeau 🔒
-//  « diese Ansicht zeigt sie Ihnen nicht ». La règle est déjà écrite
+//  « diese Ansicht zeigt sie dir nicht ». La règle est déjà écrite
 //  (LOHN_JE_PERSON = Admin, GF, Lohn ; `siehtLohnJePerson`) : l'écran la suit.
 //  Aucun droit retiré. ROUGE sur b3166c1009.
 // ============================================================

@@ -33,7 +33,7 @@ import { inZwischenablage } from "../zwischenablage.js";
 
 const HERKUNFT_WORT = Object.freeze({
   sipla: "aus dem Sicherungsplan", vorgabe: "Vorgabe des Hauses", eingabe: "bitte eintragen", konto: "aus Ihrem Konto", eigen: "von Hand geändert",
-  gemerkt: "zuletzt von Ihnen eingetragen",
+  gemerkt: "zuletzt von dir eingetragen",
   heute: "heutiges Datum, änderbar", unterschrift: "Datum der Unterschrift, änderbar",
 });
 /** Ce que le plan ne dit pas et que le formulaire n'exige pas : le système ne le remplit pas, personne n'y est obligé. */

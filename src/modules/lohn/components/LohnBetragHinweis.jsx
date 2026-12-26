@@ -16,7 +16,7 @@ import { tt } from "../../../i18n.js";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import "../lohnAutoZiele.css"; // M3.css-fuhrpark-kw 12.11 : flèches du mois ≥ 44 px (feuille chargée avec l'app, LohnBereich est pris)
 
-export const LOHN_BETRAG_HINWEIS = "Beträge je Person nur für Lohn, Geschäftsführung und Administrator — diese Ansicht zeigt sie Ihnen nicht.";
+export const LOHN_BETRAG_HINWEIS = "Beträge je Person nur für Lohn, Geschäftsführung und Administrator — diese Ansicht zeigt sie dir nicht.";
 
 /** 24.12.2026 — ce que l'écran montre vraiment, par les mêmes juges que lui. Sans les taux, aucun montant n'est calculé. « Lohn (automatisch) » (LohnBereich)
  *  ne cache rien à qui a ses onglets ; sa liste Büro et les autres écrans suivent « Verdienst je Person ». Rend "nein" | "ja" | "ohne_buero". */

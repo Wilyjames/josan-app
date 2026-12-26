@@ -40,7 +40,7 @@ import { Feld, Signatur, Wert } from "./FaAbschnitt1.jsx";
 
 const HERKUNFT_WORT = Object.freeze({
   betra: "aus der Betra", vorgabe: "Vorgabe des Hauses", eingabe: "bitte eintragen", konto: "aus Ihrem Konto", eigen: "von Hand geändert",
-  gemerkt: "zuletzt von Ihnen eingetragen",
+  gemerkt: "zuletzt von dir eingetragen",
   heute: "heutiges Datum, änderbar", unterschrift: "Datum der Unterschrift, änderbar",
 });
 const FREIWILLIG = "freiwillig · steht nicht in der Betra";

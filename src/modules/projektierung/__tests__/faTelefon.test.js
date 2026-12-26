@@ -125,7 +125,7 @@ describe("④ la clé et l'écran", () => {
     const seite = html(fall());
     expect(seite).toContain(`data-anker="projektierung-fa1-feld-telefon" data-lesen="ja">${NUMMER}<`);
     expect(seite).toMatch(/data-anker="projektierung-fa1-zeile-telefon" data-herkunft="gemerkt"/);
-    expect(seite).toContain("zuletzt von Ihnen eingetragen");
+    expect(seite).toContain("zuletzt von dir eingetragen");
     expect(seite).not.toMatch(/<textarea[^>]*data-anker="projektierung-fa1-feld-telefon"/);
     // Un autre compte sur le même appareil ne reçoit pas ce numéro ; sans adresse de compte, personne ne le reçoit.
     expect(html(fall(), { akteurEmail: "buero@banc.example" })).not.toContain(NUMMER);

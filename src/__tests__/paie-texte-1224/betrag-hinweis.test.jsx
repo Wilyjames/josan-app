@@ -1,5 +1,5 @@
 // 24.12.2026 — le bandeau des montants dit ce que l'écran montre. Teamleiter en lecture (lohn:teamleiter_lesen) : /lohnauto montre chaque montant,
-// le bandeau disait « diese Ansicht zeigt sie Ihnen nicht ». Aucun droit ne change. Personnes et montants inventés.
+// le bandeau disait « diese Ansicht zeigt sie dir nicht ». Aucun droit ne change. Personnes et montants inventés.
 import fs from "node:fs";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -11,7 +11,7 @@ import LohnBereich from "../../modules/lohn/components/LohnBereich.jsx";
 import { LOHN_KONFIG_Q } from "../../modules/lohn/hooks.js";
 import { an, sdMit, NAME } from "./_welt.js";
 
-const NICHT = "diese Ansicht zeigt sie Ihnen nicht", ZEIGT = "Diese Ansicht zeigt dir die Beträge je Person", STRICH = "steht dafür ein Strich";
+const NICHT = "diese Ansicht zeigt sie dir nicht", ZEIGT = "Diese Ansicht zeigt dir die Beträge je Person", STRICH = "steht dafür ein Strich";
 /** Les droits de la paie en production (rollenrechte-produktion.json + A11) ; `ohne` en retire. */
 const rechte = (ohne = []) => setRechteZeilen(Object.entries({
   administrator: ["lohn.select", "lohn.betraege_lesen", "lohn.saetze_lesen", "sonder.verdienst_je_person"], lohn: ["lohn.select", "lohn.betraege_lesen", "lohn.saetze_lesen", "sonder.verdienst_je_person"],

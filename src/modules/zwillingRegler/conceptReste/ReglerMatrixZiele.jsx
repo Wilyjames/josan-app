@@ -16,7 +16,7 @@ const CSS = `
 .zrz-herkunft{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
 .zrz-liste{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
 .zrz-liste li{display:flex;flex-direction:column;gap:1px;font-size:var(--tbd-t-sm);line-height:1.4;color:var(--tbd-ink);overflow-wrap:anywhere}
-.zrz-liste small{color:var(--tbd-muted)}
+.zrz-liste small{font-size:var(--tbd-t-xs,.75rem);color:var(--tbd-muted)}
 .zrz-liste li[data-messbar=nein]{color:var(--tbd-muted)}
 .zrz-tz{font-size:var(--tbd-t-sm);color:var(--tbd-body)}
 .zrz-tz b{font-variant-numeric:tabular-nums}
