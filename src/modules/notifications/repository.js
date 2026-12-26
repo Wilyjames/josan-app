@@ -1781,7 +1781,7 @@ function pruefeEmpfaenger(n) {
 //  porte des sentinelles (waechterTor.js).
 // ============================================================
 export const GESENDET_NACHLAUF_MS = 15 * 60_000;
-const zuletztGesendet = new Map();   // id -> { sig, am, r }
+const zuletztGesendet = new Map(), UNTERWEGS = new Map();   // id -> { sig, am, r } ; 25.12.2026 : id -> { sig, p } = parti, pas encore répondu. La mémoire ne se remplit qu'à la RÉPONSE : deux tours rapprochés (la ville relit une source pendant l'envoi) partaient donc deux fois. Le jumeau attend le premier ; s'il a échoué, il part lui-même.
 const sendeSignatur = (n) => {
   const o = { prioritaet: "info", ...n };   // le défaut que `kv.sende` pose
   return JSON.stringify(Object.keys(o).filter((k) => !NICHT_VERGLEICHEN.has(k)).sort().map((k) => [k, o[k]]));
@@ -1792,12 +1792,12 @@ function schonGesendet(n) {
   if (!e || Date.now() - e.am >= GESENDET_NACHLAUF_MS || e.sig !== sendeSignatur(n)) return null;
   return e.r;
 }
-function merkeGesendet(n, r) {
+const unterwegs = (lot) => { const w = lot.map((n) => (n && n.id ? UNTERWEGS.get(String(n.id)) : null)).filter((e, i) => e && e.sig === sendeSignatur(lot[i])); return w.length ? Promise.all(w.map((e) => e.p)) : null; }; function belegen(lot) { let frei; const p = new Promise((ok) => { frei = ok; }), mein = []; for (const n of lot) if (n && n.id) { const id = String(n.id), e = { sig: sendeSignatur(n), p }; UNTERWEGS.set(id, e); mein.push([id, e]); } return () => { for (const [id, e] of mein) if (UNTERWEGS.get(id) === e) UNTERWEGS.delete(id); frei(); }; } function merkeGesendet(n, r) {
   if (n && n.id && r) zuletztGesendet.set(String(n.id), { sig: sendeSignatur(n), am: Date.now(), r });
 }
-/* audit 11.11 (D2) : sous « table seule », une cloche sans id que la file vient de rejouer ne repart pas une 2e fois (warteschlange.js, `nachgespielt`) */ const nachgespieltOhneId = (n) => (n && !n.id && kvAus("notifications") ? warteschlangeNachgespielt({ prioritaet: "info", ...n }) : null); function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) { zuletztGesendet.delete(String(id)); ZUSTELLUNG.delete(String(id)); } }
+/* audit 11.11 (D2) : sous « table seule », une cloche sans id que la file vient de rejouer ne repart pas une 2e fois (warteschlange.js, `nachgespielt`) */ const nachgespieltOhneId = (n) => (n && !n.id && kvAus("notifications") ? warteschlangeNachgespielt({ prioritaet: "info", ...n }) : null); function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) { zuletztGesendet.delete(String(id)); UNTERWEGS.delete(String(id)); ZUSTELLUNG.delete(String(id)); } }
 /** Pour les bancs. */
-export function _gesendetVergessen() { zuletztGesendet.clear(); fehlversuche.clear(); unveraendertTuerFehlt = false; ZUSTELLUNG.clear(); }
+export function _gesendetVergessen() { zuletztGesendet.clear(); UNTERWEGS.clear(); fehlversuche.clear(); unveraendertTuerFehlt = false; ZUSTELLUNG.clear(); }
 // ============================================================
 //  R3.4 · 28.10.2026 (Écran-Test Staging) — UN ENVOI REFUSÉ NE SE REJOUE PAS À
 //  CHAQUE OUVERTURE. Mesuré : unterkunft, 1 à 8 `glocke_senden` à CHAQUE
@@ -2179,7 +2179,7 @@ const _notificationsRepositoryRoh = {
     // foi, et elle pousse d'elle-même), puis la copie du magasin, pour le temps
     // réel des autres navigateurs et les lecteurs directs de `state:notifv2`.
     if (be === "tables") { if (!ALLEIN.delete(n)) return (pausiert(n) ? buendelnPausiert : buendeln)(n);   // 23.12.2026 (A5) : posées ensemble, elles partent ensemble (buendeln.js) ; seule, elle revient ici
-      // 26.10.2026 (perf WP1b) : la réémission IDENTIQUE déjà réussie dans
+      for (let w; (w = unterwegs([n]));) await w; const frei = belegen([n]); try {   // 26.10.2026 (perf WP1b) : la réémission IDENTIQUE déjà réussie dans
       // cette session ne repart pas (ni RPC, ni copie, ni invalidation).
       const schon = schonGesendet(n) || nachgespieltOhneId(n);
       if (schon) return schon;
@@ -2199,7 +2199,7 @@ const _notificationsRepositoryRoh = {
       merkeGesendet(n, r);
       if (etwasGeschrieben(srv, [r])) queryClient.invalidateQueries({ queryKey: ["notifications"] });
       return r;
-    }
+    } finally { frei(); } }
     const r = await backends[be].sende(n);
     const neu = be !== "kv" || FRISCH.has(r);    // kv : une réémission identique n'a rien écrit
     if (be !== "demo" && dualSchreiben()) sammler.senden({ ...n, id: (r && r.id) || n.id }, true);
@@ -2225,7 +2225,7 @@ const _notificationsRepositoryRoh = {
     for (const n of lot) { const m = nichtAvisMotif(n); if (m) throw new Error(m); }
     for (const n of lot) { pruefeEmpfaenger(n); const e1 = zielFehler(n); if (e1) throw new Error(e1); }   /* E1 : ein Refus im Lot refuse das Lot — eine verschwiegene Glocke wäre schlimmer (QCM 30.10.2026) */
     { const w = konfigBereit(); if (w) await w; } if (karteNichtGelesen()) return inDieSchlange(lot); const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite) · 23.12.2026 : idem sende
-    if (be === "tables") {   // Wortlaut 532 : la table d'abord, puis la copie
+    if (be === "tables") { for (let w; (w = unterwegs(lot));) await w; const frei = belegen(lot); try {   // Wortlaut 532 : la table d'abord, puis la copie ; 25.12.2026 : un avis identique déjà en route n'est pas renvoyé
       // 26.10.2026 (perf WP1b) : seuls les avis NEUFS ou CHANGÉS (par rapport
       // au dernier envoi réussi de cette session) partent ; l'ordre du retour
       // reste celui du lot.
@@ -2256,7 +2256,7 @@ const _notificationsRepositoryRoh = {
       if (!unveraendert && etwasGeschrieben(srv, rOffen)) queryClient.invalidateQueries({ queryKey: ["notifications"] });
       let j = 0;
       return mitServerBericht(lot.map((_, i) => schon[i] || rOffen[j++]), srv, lot, offen);
-    }
+    } finally { frei(); } }
     const r = await backends[be].sendeAlle(lot);
     const neu = be !== "kv" || (r || []).some((x) => FRISCH.has(x));
     if (be !== "demo" && dualSchreiben()) lot.forEach((n, i) => sammler.senden({ ...n, id: (r && r[i] && r[i].id) || n.id }, true));

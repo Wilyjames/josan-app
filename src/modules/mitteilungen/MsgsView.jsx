@@ -6,7 +6,7 @@
 // Avatar, Empty, I et SchwarzesBrett restent déclarés dans App.jsx et en sont importés (cycle ESM sain : rien n'est lu à
 // l'évaluation du module). App.jsx importe cet écran à la l.13650 et le réexporte à la l.13651.
 // ============================================================
-import { maNachrichtWeg } from "../notifications/maNachrichtGlocke.js"; import React from "react";
+import { maNachrichtWeg } from "../notifications/maNachrichtGlocke.js"; import { zeitOderLeer } from "../../lib/zeitOderLeer.js"; import React from "react";
 import { activeLocale, tt } from "../../i18n.js";
 import { anrufHref } from "../../lib/kontakt.js";
 import { clean, formatTel, uid } from "../../lib/format.js";
@@ -111,7 +111,7 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
   //  bouton « 📢 An ALLE » (une diffusion dans les fils, pas un Aushang).
   // ============================================================
   const brettRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
-  const dayKey=(ts)=>new Date(ts).toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"});
+  const dayKey=(ts)=>zeitOderLeer(ts,d=>d.toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"}));
   let lastDay="";
   return(<div className="rf-komm rf-komm-msgs"><MsgsZwillingPanel msgs={msgs} mitarbeiter={mas} weeks={data.weeks} sichtbar={vis} oeffnen={(id)=>{setSel(id);setMobV("thread");}}/><AnfrageAufgabenZwilling msgs={msgs} mitarbeiter={mas} weeks={data.weeks} sichtbar={vis} drole={drole} schreibRechte={brettRechte} toast={toast}/>
     {!allTopics&&<div className="mc-themen">
@@ -173,7 +173,7 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
           <span className="mi-body"><b>{m.name}{u>0?" •":""}</b>
             {last&&<em title={last?last.text:undefined}>{last?(last.from==="dispo"?"Du: ":"")+last.text:""}</em>}</span>
           <span className="mi-meta">
-            {last&&<time>{new Date(last.ts).toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"})}</time>}
+            {last&&<time>{zeitOderLeer(last.ts,d=>d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"}))}</time>}
             {last&&<i className="mi-dot" style={{"--tc":TOPIC_C[msgTopic(last)]}}/>}
             {u>0&&<i className="badge">{u}</i>}</span>
         </button>))}
@@ -201,7 +201,7 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
               <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(p=>(p||[]).map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
               <button className="linkbtn" aria-label={tt("Abbrechen")} onClick={()=>setEditId(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}<PlanVorher m={m}/></div>}
-          <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{tt(TOPICS[msgTopic(m)])}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
+          <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{tt(TOPICS[msgTopic(m)])}</i>{zeitOderLeer(m.ts,d=>d.toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"}))}
             {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
               <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
           </div></React.Fragment>);}):<Empty quelle="state:msgs">{tt("Noch keine Nachrichten — schreib die erste.")}</Empty>}

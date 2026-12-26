@@ -36,7 +36,8 @@ const stellen = (q) => frageStellen(q, KONTEXT, s8Welt({ jetzt: JETZT }));
 /** question → la date attendue sous la clé allumée */
 const TAGE = [
   ["Wer arbeitet am Freitag?", "2026-10-02"],
-  ["Wer arbeitet am Mittwoch?", "2026-10-07"],      // dit un mercredi : le mercredi SUIVANT (« heute » dit aujourd'hui) — tranché le 22.11
+  ["Wer arbeitet am Mittwoch?", "2026-09-30"],      // dit un mercredi : aujourd'hui (COORD, 25.12 ; avant, le mercredi suivant)
+  ["Wer arbeitet am nächsten Mittwoch?", "2026-10-07"],
   ["Wer arbeitet am Donnerstag?", "2026-10-01"],
   ["Wer arbeitet am Montag?", "2026-10-05"],         // le lundi qui vient
   ["Wer arbeitet am Dienstag?", "2026-10-06"],

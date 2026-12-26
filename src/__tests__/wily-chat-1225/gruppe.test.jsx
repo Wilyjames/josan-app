@@ -8,3 +8,8 @@ it("« Alle Mitarbeiter » der App : unter der fremden Nachricht, zum Fragen ; o
   const n = (p) => { const h = renderToStaticMarkup(<Alle anfang={anfang} palette server={{ alleLesen: async () => null }} {...p} />); expect(h).toContain("Um sieben"); return (h.match(/ma-team\.wily-beauftragen/g) || []).length; };
   expect(n({ onWily: () => {} })).toBe(1); expect(n({})).toBe(0); expect(n({ onWily: () => {}, nurLesen: true })).toBe(0);
 });
+it("Sakra-Kanal : unter der fremden Nachricht ; ohne Schalter oder in der Ansicht : keiner", async () => {
+  const { default: Sakra } = await import("../../modules/maTeamB2/TeamSakra.jsx"), { maSakraAnsicht } = await import("../../modules/maTeamB2/maSakraAnsicht.js");
+  const m = (id, vonId, text) => ({ id, vonId, vonName: vonId, vonRolle: "sakra", text, ts: "2026-12-25T08:00:00Z", gelesenVon: [] }), ansicht = maSakraAnsicht({ messages: [m("s1", "alba", "Wann ist morgen Beginn?"), m("s2", "ich", "Um sieben")] }, { michId: "ich", michName: "Ich" }); expect(ansicht.nachrichten.map((n) => n.am)).toEqual(["2026-12-25T08:00:00Z", "2026-12-25T08:00:00Z"]);
+  const n = (p) => (renderToStaticMarkup(<Sakra ansicht={ansicht} {...p} />).match(/ma-team\.wily-beauftragen/g) || []).length; expect(n({ onWily: () => {} })).toBe(1); expect(n({})).toBe(0); expect(n({ onWily: () => {}, nurLesen: true })).toBe(0);
+});

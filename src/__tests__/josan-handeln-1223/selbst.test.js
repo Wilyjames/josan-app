@@ -46,7 +46,7 @@ describe("Wörterbuch", () => {
   it("le mot et sa Bedeutung se lisent ; seule l'Administration écrit", async () => {
     const k = await karte("Merk dir das Wort „Musti“ für die Baustelle Musterstadt Gbf", "master"); expect(k.entwurf.zeilen.slice(0, 2)).toEqual([["Wort", "Musti"], ["Bedeutung", "Musterstadt Gbf"]]); expect(k.auftrag.schritte[0].args.bedeutung).toEqual({ art: "baustelle", name: "Musterstadt Gbf" });
     expect((await karte("Merk dir das Wort Maxi für Max Muster", "master")).auftrag.schritte[0].args.bedeutung).toEqual({ art: "person", name: "Max Muster" });
-    expect(halt(await karte("Merk dir das Wort „Musti“ für die Baustelle Musterstadt Gbf"))).toContain("Nur die Administration"); expect(halt(await karte("Merk dir das Wort Blub für Irgendwas", "master"))).toContain("„Irgendwas“ kenne ich nicht");
+    expect(halt(await karte("Merk dir das Wort „Musti“ für die Baustelle Musterstadt Gbf"))).toContain("pflegt der Administrator"); expect(halt(await karte("Merk dir das Wort Blub für Irgendwas", "master"))).toContain("„Irgendwas“ kenne ich nicht");
   });
 });
 describe("les phrases courtes qui deviennent l'ordre connu", () => {

@@ -25,7 +25,7 @@ import { teamZitatVon, zitateEinmischen } from "../teamZitate.js";   // 09.11 KO
 import { zuZitat } from "../msgZitat.js"; import { lesbar } from "../../wilyChat1225/post.js";
 import { alleProfilRepository } from "../alleProfil.js";   // HOTFIX 10.11 : le nom et la photo du groupe dans l'en-tête du fil, comme dans la liste
 import { teamNamen, nameFuer } from "../../dispoteam/komm/teamNamen.js";
-import WaEmoji from "./WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
+import NachrichtFeld from "../../maTeamB1/NachrichtFeld.jsx"; import WaEmoji from "./WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import GeburtstagKarte from "./GeburtstagKarte.jsx";   // 10.11 KOMM-12 (Proprietaire) : l'anniversaire d'un collègue fêté en tête du fil
 import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag, schonGratuliert } from "../geburtstagFeier.js";
 import { glueckwunschSelbstAn, vorschlag, andereVorschlaege, fokusAmEnde, vorschlaegeZeigen } from "../geburtstagSelbst.js";   // 19.11 HOTFIX (Proprietaire) : le vœu s'écrit soi-même, proposition courte et variée (chat:glueckwunsch_selbst_1119, AUS)   // HOTFIX 10.11 : « Vorname Nachname » (112400/112500) au lieu du nom tiré de l'e-mail
@@ -201,7 +201,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
           <button type="button" className="mx-mini" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}>{"✕"}</button></div>}
         <ChatDiktatZeile d={dikt} text={txt} /><div className="mx-comp mx-wa-comp">
           <WaEmoji onWahl={(x) => { setTxt((t) => t + x); if (eingabe.current) eingabe.current.focus(); }} />
-          <input ref={eingabe} data-anker="alle-text" value={txt} onChange={(e) => setTxt(e.target.value)}
+          <NachrichtFeld ref={eingabe} data-anker="alle-text" value={txt} onChange={(e) => setTxt(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}
             placeholder={tt("Nachricht an alle Mitarbeiter …")} aria-label={tt("Nachricht an alle Mitarbeiter …")} /><ChatDiktatKnopf d={dikt} zu={laeuft} />
           <button type="button" className="mx-sendb" data-anker="alle-senden" aria-label={tt("Senden")} disabled={laeuft || !txt.trim()} onClick={senden}><Ik d={P_SENDEN} /></button>

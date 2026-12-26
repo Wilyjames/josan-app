@@ -55,7 +55,11 @@ export function frageHostSetzen(fn) {
  *  place de quelqu'un. Un test qui n'attend pas la réponse n'en reçoit pas.
  */
 export function frage(optionen = {}) { return frageStattGrund(optionen, stellen) || stellen(optionen); }   // 24.12 (fix:monat_ungelesen_1224) : un motif ne se demande pas sur un mois pas lu
-function stellen(optionen) { return new Promise((fertig) => {
+let offen = 0;
+/** Steht gerade eine Frage auf dem Schirm (oder wartet eine)? Wer danach berichtet, wartet so lange (Planungsassistent, 25.12.2026). */
+export const frageOffen = () => offen > 0;
+const stellen = (optionen) => { offen += 1; const p = stellenEine(optionen), zu = () => { offen = Math.max(0, offen - 1); }; p.then(zu, zu); return p; };
+function stellenEine(optionen) { return new Promise((fertig) => {
     // LA FORME DE LA RÉPONSE SE DÉCIDE ICI, pas dans l'hôte.
     //
     // Elle vivait dans `FrageHost.jsx` : le contrat dépendait donc de QUI
@@ -96,7 +100,7 @@ export function wortStimmt(verlangt, eingabe) {
 }
 
 /** Pour les tests : vider la file et l'abonné. */
-export function _frageZuruecksetzen() {
+export function _frageZuruecksetzen() { offen = 0;
   abonnent = null; darunter = [];
   warteschlange.length = 0;
 }
