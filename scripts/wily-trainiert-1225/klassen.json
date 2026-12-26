@@ -1039,5 +1039,18 @@
 "plan-f69": "Wie viele Leute sind im Schnitt draußen?",
 "plan-f70": "Wer hat Nachtschicht?",
 "plan-f71": "Wer war am häufigsten auf {o}?",
-"plan-f72": "Seit wann arbeiten wir auf {o}?"
+"plan-f72": "Seit wann arbeiten wir auf {o}?",
+"ma_w:fahrklasse": "Welche Führerscheinklasse brauche ich für den Transporter?",
+"ma_w:krankimurlaub": "Ich war im Urlaub krank, bekomme ich die Urlaubstage zurück?",
+"ma_w:lnunterschrift": "Wer unterschreibt den Leistungsnachweis?",
+"ma_w:parkplatz": "Wo kann ich parken?",
+"ma_w:stundenpdf": "Kann ich meine Stunden als PDF bekommen?",
+"ma_w:ueberverfall": "Verfallen meine Überstunden?",
+"ma_w:vorschussmax": "Wie hoch darf mein Vorschuss höchstens sein?",
+"ma_w:weihnachtsgeld": "Bekomme ich Weihnachtsgeld?",
+"ma-f44": "Bin ich heute eingecheckt?",
+"ma-f45": "Wann hatte ich zuletzt frei?",
+"ma-f46": "Was ist aus meiner Meldung geworden?",
+"ma-f47": "Ist mein Unfall eingetragen?",
+"plan-f73": "Wie viele Stunden hat mein Team gestern gearbeitet?"
 }

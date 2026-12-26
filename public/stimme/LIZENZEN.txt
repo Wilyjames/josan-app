@@ -18,4 +18,7 @@ Die Stimme von Wily
   espeak-ng (Text zu Lauten): GNU GPL, Version 3 oder später. Ein eigenes Programm in einem
   eigenen Worker, unverändert; Lizenztext und Adressen des Quelltexts liegen daneben.            → espeak-ng-1.0.2/LIZENZ-GPL-3.0.txt, espeak-ng-1.0.2/QUELLE.txt
 
+Wily liest einen Satz (Schlüssel josan:wily_satzleser_1226)
+  multilingual-e5-small: MIT, Microsoft; verkleinert und für Josan neu geübt.                    → satzleser-1/LIZENZ.txt
+
 Kein Ton und kein Text verlässt dabei das Gerät.

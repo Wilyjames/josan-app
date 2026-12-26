@@ -1,0 +1,8 @@
+Der Satzleser von Wily (liest auf dem Gerät, was ein Satz meint)
+Ursprung: multilingual-e5-small, Liang Wang, Nan Yang, Xiaolong Huang, Linjun Yang, Rangan Majumder, Furu Wei (Microsoft), MIT License
+  (https://huggingface.co/intfloat/multilingual-e5-small)
+Geändert: drei der zwölf Schichten, ein kleinerer Wortschatz, 8-Bit-Zahlen, für Josan neu geübt an erfundenen Sätzen.
+Rechnen: eigenes Programm (scripts/wily-satzleser-1226/satzleser.c).
+Der Lizenztext: https://opensource.org/license/mit
+
+Kein Text verlässt dabei das Gerät.

@@ -1,0 +1,9 @@
+// node scripts/wily-satzleser-1226/packen.mjs satz.bin satz.json satz-simd.wasm : die Dateien des Satzlesers unter /stimme/satzleser-1/, geprüft über ihre Summe (satzleser-liste1226.js)
+import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { fileURLToPath } from "node:url";
+const hier = path.dirname(fileURLToPath(import.meta.url)), Z = path.join(hier, "../../public/stimme/satzleser-1"), [bin, json, wasm] = process.argv.slice(2), titel = JSON.parse(fs.readFileSync(path.join(hier, "../wily-trainiert-1225/klassen.json"), "utf8"));
+for (const f of fs.readdirSync(Z)) if (/\.(?:bin|wasm|json)$/u.test(f)) fs.rmSync(path.join(Z, f));
+const lege = (n, e, b) => { const sha = crypto.createHash("sha256").update(b).digest("hex"), datei = `${n}-${sha.slice(0, 12)}.${e}`; fs.writeFileSync(path.join(Z, datei), b); return { datei, bytes: b.length, sha }; };
+const J = JSON.parse(fs.readFileSync(json, "utf8")), ohne = J.klassen.filter((k) => !titel[k]), kopf = { klassen: J.klassen.map((k) => [k, titel[k] || ""]), p: J.p, s: J.s.map((x) => +x.toFixed(4)) }, G = fs.readFileSync(bin), M = 4194304;
+const L = { basis: "/stimme/satzleser-1/", motor: lege("motor", "wasm", fs.readFileSync(wasm)), teile: [lege("kopf", "json", Buffer.from(JSON.stringify(kopf))), ...Array.from({ length: Math.ceil(G.length / M) }, (_, i) => lege(`teil-${String(i).padStart(2, "0")}`, "bin", G.subarray(i * M, (i + 1) * M)))] };
+fs.writeFileSync(path.join(hier, "../../src/lib/assistent/trainiert/satzleser-liste1226.js"), `// Von scripts/wily-satzleser-1226/packen.mjs geschrieben.\nexport const LISTE = Object.freeze(${JSON.stringify(L)});\n`);
+console.log([L.motor, ...L.teile].reduce((n, s) => n + s.bytes, 0) / 1e6, "MB ;", J.klassen.length, "Klassen, ohne Titel", ohne.length, ohne.join(" "));

@@ -18,10 +18,18 @@ export const trainiertAn = (ma = false) => { try { return schalterAn(TRAINIERT_S
 /** Ab hier gilt die beste allein ; ab hier wird sie angeboten. Der Leser darf eigene Werte mitbringen (`SCHWELLEN`). */
 const SCHWELLEN = Object.freeze({ gilt: 0.8, abstand: 0.15, knopf: 0.3 });
 let leser = null, laedt = null;
+/** FONCTIONS-1 26.12 (josan:wily_satzleser_1226) : der Satzleser kommt später, leise, und bleibt auf dem Gerät ; bis dahin, und wo er nicht geht, liest der Leser von heute. */
+export const SATZLESER_SCHALTER = "josan:wily_satzleser_1226"; let satz = null;
+export function satzleserHolen(m, { w = globalThis, nach = 8000 } = {}) {
+  if (satz || schalterAn(SATZLESER_SCHALTER) !== true || typeof m.satzleserSetzen !== "function") return satz; const schlaf = (t) => new Promise((ok) => w.setTimeout(ok, t));
+  satz = (async () => { await schlaf(nach); const { satzlager } = await import("../../lib/assistent/trainiert/satzleser1226.js"), L = satzlager(w), s = await L.stand(); if (!s.kann) return false; if (!s.da && w.navigator?.connection?.saveData) return false;
+    const S = await L.holen({ sanft: { warten: () => schlaf(150), gelesen() {} } }); if (schalterAn(SATZLESER_SCHALTER) !== true) return false; m.satzleserSetzen(S); return true; })().catch(() => { satz = null; return false; });
+  return satz;
+}
 /** Lädt den Leser samt Gewichten einmal, nur wenn der Schlüssel an ist. Eine Panne schweigt : Wily antwortet wie ohne ihn. */
 export function trainiertLaden() {
   if (!trainiertAn()) return Promise.resolve(null);
-  laedt = laedt || import("../../lib/assistent/trainiert/leser1225.js").then(async (m) => { if (typeof m.laden === "function") await m.laden(); leser = m; return m; }).catch(() => { laedt = null; return null; });
+  laedt = laedt || import("../../lib/assistent/trainiert/leser1225.js").then(async (m) => { if (typeof m.laden === "function") await m.laden(); leser = m; satzleserHolen(m); return m; }).catch(() => { laedt = null; return null; });
   return laedt;
 }
 /** MA-1 25.12 : eine Frage liest Wily als « ⇢Nummer gesagter Satz » (nichts geht verloren) ; der Mensch sieht den sauberen Satz. */
