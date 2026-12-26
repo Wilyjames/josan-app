@@ -34,7 +34,7 @@
 //  thèmes. Chaque texte passe par `tt()`.
 // ============================================================
 import LageZuerst from "../../durchfuehrung/components/LageZuerst.jsx"; import { zeitLage, zeitLageAn } from "../zeitLage.js"; import { memo, useEffect, useLayoutEffect, useMemo, useState, useRef } from "react";
-import SichtbarBlock from "../../../components/SichtbarBlock.jsx";
+import "../zeBuero1226.css"; import SichtbarBlock from "../../../components/SichtbarBlock.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { sGet } from "../../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
