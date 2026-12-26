@@ -86,6 +86,10 @@ describe("Anträge", () => {
     await druck("antwort", "antwort-ablehnen", ["abwesenheit:u1"], C, "Zu wenig Leute"); expect(antrag("u1")).toMatchObject({ status: "abgelehnt", grund: "Zu wenig Leute" }); expect((await druck("antwort", "antwort-genehmigen", ["abwesenheit:u1"], C)).text).toBe("Das ist schon entschieden.");
     const f = await druck("ja", "ja-nachfragen", ["abwesenheit:u2"], C, "Vormittag oder ganzer Tag?"); expect(f.text).toBe("1 Frage gesendet, 10:00"); expect(antrag("u2").status).toBe("rueckfrage");
   });
+  it("A6 26.12 : ein Tausch braucht einen Grund, und das Feld sagt es vorher ; beim Urlaub bleibt er freiwillig", async () => {
+    const feld = async (d) => { await wissenLesen({ ursache: "ja", dinge: [d], wer: C }); return knoepfeFuer("ja", [d], C).knoepfe.find((k) => k.id === "ja-ablehnen"); };
+    const t = await feld("antrag:t1"), u = await feld("abwesenheit:u1"); expect(t.eingabe[0].wort).toBe("Grund"); expect(t.wirkung).not.toContain("wenn du"); expect(u.eingabe[0].wort).toBe("Grund, wenn du willst"); expect(u.wirkung).toContain("wenn du einen schreibst");
+  });
   it("der Tausch geht durch seine eigene Tür", async () => { const r = await druck("ja", "ja-genehmigen", ["antrag:t1"], C); expect(r.getan, r.text).toEqual(["antrag:t1"]); expect(MEM["state:sonstige_antraege"].antraege[0].status).toBe("genehmigt"); await zuruecknehmen(r.zurueck, r.getan, C); expect(MEM["state:sonstige_antraege"].antraege[0].status).toBe("pruefung"); });
   it("eine Meldung ohne Person : der Antrag wird gewählt, nie geraten", async () => {
     const M = ["kompass:abwesenheit_offen:gesamt"], w = await wahlLesen({ ursache: "abwesend", loesung: "abwesend-wahl-genehmigen", dinge: M, wer: V }); expect(w.map(([x]) => x)).toEqual(["abwesenheit:u1", "abwesenheit:u2", "abwesenheit:u3"]); expect(w[0][1]).toBe("Alba Testmann, Urlaub, 28.12.2026 bis 29.12.2026");

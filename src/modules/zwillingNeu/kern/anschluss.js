@@ -9,7 +9,6 @@ import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { leiheNeu } from "../../planspielFassung/host/leihe.js";
 import { arbeiterNeu } from "./arbeiter.js";
 import { teileLaden } from "./faelle.js";
-import { geloestHoeren } from "./geloest.js";
 import { konto, werVon } from "./konto.js";
 import { HAEUSER, TAKT } from "./umfang.js";
 import { zwillingEchtzeit } from "../../zwillingZustand/echtzeit.js";
@@ -47,10 +46,6 @@ export function berechnetPorten(profil) {
     wer, gilt: () => konto() === k, ablage: ablage(wer),
     laden, lauf: (o) => (A ? A.lauf(o) : hier(o)), weg: () => { zu = true; if (A) A.weg(); A = null; }, nebenan: () => (A ? A.nebenan : null),
     // sans « uhr » : elle ferait tout relire chaque minute ; horchen.js redemande de lui-même ce qui ne sonne pas, toutes les 5 minutes
-    // A6 26.12 : und ein Knopf hat hier etwas gelöst, die Quelle hat es bestätigt (oder die Person nahm es zurück) : der Fall davon ist alt, er wird gleich neu gerechnet. Ohne das blieb er stehen, bis ein Signal der Base kam
-    horcher: (o) => {
-      const H = horchen({ ...o, tabellen: o.tabellen.filter((t) => t !== "uhr"), speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }), ab = geloestHoeren(() => o.wecken(new Set(["*"])));
-      return { ...H, stop() { ab(); H.stop(); } };
-    },
+    horcher: (o) => horchen({ ...o, tabellen: o.tabellen.filter((t) => t !== "uhr"), speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }),
   };
 }
