@@ -8,6 +8,7 @@
 //  Un nom qui désigne deux personnes n'est pas choisi : il est dit. Une source pas lue n'est pas « personne » : elle est dite, et rien ne
 //  part. Un groupe ne se lit que par qui a l'écran correspondant dans son menu (droits d'aujourd'hui, `ansichtenVon`).
 // ============================================================
+import { merk, wort } from "../../lib/assistent/lauf1226.js";
 import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { kontoHandelnAn, laufIdNeu } from "./handelnKonto.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 import { ansichtenVon, darfSchreiben } from "../../lib/roles.js";
@@ -18,9 +19,9 @@ import { anHaus } from "../../lib/assistent/kolonneSatz1224.js";
 import { satzAufDeutsch } from "../../lib/assistent/handelnSprachen.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
-const klein = (v) => txt(v).toLowerCase();
+const klein = wort((v) => txt(v).toLowerCase());
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
-const worte = (s) => klein(s).split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
+const worteFest = wort((s) => klein(s).split(/[^\p{L}\p{N}-]+/u).filter(Boolean)), worte = (s) => [...worteFest(s)];
 export const GRUPPE = Object.freeze({ PERSONEN: "personen", UNBESTAETIGT: "unbestaetigt", NACHWEIS: "nachweis", TEAM: "team", ALLE: "alle", TAUSCH: "tausch" });
 const ANSICHT = Object.freeze({ unbestaetigt: "unbest", nachweis: "dokumente", team: "plan", alle: "plan" });
 export const ERINNERT_TUER = "bestaetigungErinnert";
@@ -58,7 +59,8 @@ const kopf = (satz) => txt(satz).replace(/:\s+\S.*$/u, "").replace(/(\p{L}\s)an\
  *  Les personnes nommées : le nom entier, sinon un prénom ou un nom de famille qui ne désigne qu'UNE personne.
  *  @returns `{ personen: [{ name, maId }], mehrdeutig: ["Stefan"] }`
  */
-export function personenImSatz(satz, mitarbeiter) {
+export function personenImSatz(...a) { return merk("personenImSatz", a, () => personenImSatzEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function personenImSatzEinmal(satz, mitarbeiter) {
   const liste = (Array.isArray(mitarbeiter) ? mitarbeiter : []).filter((m) => m && txt(m.name) && !m.deletedAt);
   let rest = ` ${worte(kopf(satz)).join(" ")} `;
   const aus = []; const mehrdeutig = [];
@@ -181,7 +183,8 @@ function planBefehl(befehl, satz, welt, jetzt) {
  *  Première passe, synchrone : l'ordre avec son texte, encore BLOQUÉ (les destinataires se lisent ensuite). AUS, ou un ordre qui n'envoie
  *  rien : `befehl` lui-même.
  */
-export function empfaengerBefehl(befehl, satz, { welt = null, jetzt = new Date() } = {}) {
+export function empfaengerBefehl(...a) { return merk("empfaengerBefehl", a, () => empfaengerBefehlEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function empfaengerBefehlEinmal(befehl, satz, { welt = null, jetzt = new Date() } = {}) {
   if (!befehl || !befehl.auftrag || !kontoHandelnAn()) return befehl;
   const id = befehl.auftrag.id;
   if (id === "plan-schreiben") return planBefehl(befehl, satz, welt, jetzt);

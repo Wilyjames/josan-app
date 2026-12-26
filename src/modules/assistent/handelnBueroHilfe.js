@@ -3,12 +3,12 @@
 //  qui reçoit quoi. Rien n'est écrit ici. Les gestes : handelnBuero.js et handelnBueroMehr.js.
 // ============================================================
 import { wocheFinden, leuteVon } from "./handelnEmpfaenger.js"; import { laufIdNeu } from "./handelnKonto.js";
-import { darfSchreiben } from "../../lib/roles.js"; import { merk } from "../../lib/assistent/lauf1226.js";
+import { darfSchreiben } from "../../lib/roles.js"; import { merk, wort } from "../../lib/assistent/lauf1226.js";
 import { zeitpunkt } from "../../lib/assistent/wacheSatz.js";
 import { isoWeek, dayDate, berlinTag, berlinTagPlus } from "../../lib/dates.js";
 
-export const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
-export const klein = (v) => txt(v).toLowerCase();
+export const txt = wort((v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim());
+export const klein = wort((v) => txt(v).toLowerCase());
 export const nurZeichen = (v) => klein(v).replace(/[^a-z0-9äöü]+/g, "");
 /** Une carte, un geste : le double envoi de la même carte est reconnu par la porte. */
 /** Die Nummer des Vorgangs (« josan-1798…-9rq2 ») ist gewürfelt : ihre Ziffern sagen nichts über die Karte (MA-1 26.12). */

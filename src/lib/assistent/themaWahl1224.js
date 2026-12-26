@@ -6,6 +6,7 @@
 //   · un sujet clair est choisi ; deux sujets proches se proposent (« Meinst du … oder …? ») ; sinon null, et rien n'est deviné.
 //  L'ancienne lecture prenait le mot le plus proche (« rechnung » → la liste des factures qui manquent) et répondait à côté.
 // ============================================================
+import { merk } from "./lauf1226.js";
 import { normalisieren, monatVon } from "./lesehilfe.js";
 import { fastGleich } from "./grammatik.js";
 import { THEMEN, IDEEN } from "./themen1224.js";
@@ -51,7 +52,8 @@ const fertig = () => (FERTIG ||= THEMEN.map(([id, dinge, idee, text = "", nur = 
 export const themenFehler = () => { try { FERTIG = null; fertig(); return []; } catch (e) { return [String(e)]; } };
 
 /** Les mots de la phrase, les choses nommées et ce qu'elles expliquent. */
-export function phraseLesen(text, woerter = null) {
+export function phraseLesen(...a) { return merk("phraseLesen", a, () => phraseLesenEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function phraseLesenEinmal(text, woerter = null) {
   const roh = flachWorte(text).split(" ").filter(Boolean), worte = roh.flatMap((w) => (Object.hasOwn(KURZ, w) ? flachWorte(KURZ[w]).split(" ") : [w])), dinge = new Map();
   const namen = (liste, d) => { for (const n of liste || []) { const k = flachWorte(String(n).replace(/\([^)]*\)/g, " ")).split(" ").filter((w) => w.length >= 3); worte.forEach((w, i) => { if (!dinge.has(i) && k.some((x) => (w === x || (x.length >= 4 && w === `${x}s`)) && !LEER.has(x) && !/^(?:gbf|hbf|strecke|tunnel|bahnhof|haus|kunde|kunden|projekt|pension|wohnung|bahn|lager)$/.test(x))) dinge.set(i, d); }); } };
   const satz = ` ${worte.join(" ")} `;

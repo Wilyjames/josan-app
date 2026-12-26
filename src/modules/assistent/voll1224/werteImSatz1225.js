@@ -1,5 +1,6 @@
 // S5, 25.12.2026 (Auftrag von COORD) — DIE WERTE EINES SATZES : WER, WANN, WO, WIE VIEL, WARUM. Ein einziger Leser für alle Aufträge ; er kennt keinen Auftrag, nur Werte.
 // Die Tafel (auftragTafel1225.js) sagt, welcher Auftrag welche Werte braucht. Was nicht gesagt ist, bleibt leer : hier wird nichts erfunden. PUR.
+import { merk } from "../../../lib/assistent/lauf1226.js";
 import { wochenWort } from "../../../lib/assistent/wochenWort1225.js";
 import { txt, klein, maVon, orteImSatz, tagLesen } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 import { schriftdeutsch, zahlwort } from "./klartextWorte.js"; import { genannte } from "./kartenWache.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { euroGesagt } from "../../../lib/format.js";
@@ -47,7 +48,8 @@ const FUNKTION = /\b(\d{3}\s+(?:si|sa|sas|büp|bü|sakra|helfer)|si|sa|sas|büp|
 const EINHEIT = "stück|€|euro|uhr|stunden?|std|minuten?|min|tage?n?|wochen?|monate?n?|jahre?n?|km|kilometer|liter|l|prozent|leute|personen|mann|schichten?|betten?|plätze|kw|uhr|nächte|mal|jahr|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|und|bis|statt|nicht|auf|für|von|an|in|nach|ab|am|raus|rein|vom|zu";
 
 /** Alle Werte dieses Satzes. Leere Werte sind "" ; `s` ist der Satz in Schriftdeutsch. */
-export function werteImSatz(roh, { welt = null, jetzt = new Date(), zurueck = false } = {}) {
+export function werteImSatz(...a) { return merk("werteImSatz", a, () => werteImSatzEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function werteImSatzEinmal(roh, { welt = null, jetzt = new Date(), zurueck = false } = {}) {
   const klar = gesprochenKlar(roh), s = schriftdeutsch(gesprochenKlar(schriftdeutsch(selbstKorrektur(klar, welt) || klar, jetzt, zurueck)), jetzt, zurueck).replace(/(\d{1,3})(?:e|er)\s+(?=\p{L})/gu, "$1 ");
   const G = genannte(s, maVon(welt)), P = G.filter((l) => l.length === 1).map((l) => l[0]), O = orteImSatz(s, welt), T = tage(s, jetzt, zurueck), U = uhren(s), heute = berlinTag(jetzt);
   const reihe = (l) => l.sort((a, b) => klein(s).indexOf(klein(a).split(" ")[0]) - klein(s).indexOf(klein(b).split(" ")[0])); reihe(P); reihe(O);

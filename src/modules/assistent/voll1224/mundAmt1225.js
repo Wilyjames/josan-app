@@ -1,5 +1,6 @@
 // S2, 25.12.2026 (Prüfung von Z0, 187 Sätze) — LOHN, VERWALTUNG, QM, GESCHÄFTSFÜHRUNG, STATISTIK, PROJEKTE, EINSATZLEITUNG : wo bisher die falsche Karte kam oder keine.
 // Die Werte liest werteImSatz1225.js ; hier steht nur, welcher Satz gemeint ist. Zeile : [ Profile, Muster, (w, r) => neuer Satz ] ; w = der nächste Tag, r = der letzte. Tür, Recht und « Ja » bleiben die der Karte.
+import { merk } from "../../../lib/assistent/lauf1226.js";
 import { gebrochen } from "../fest1225.js"; import { euro } from "../../../lib/format.js"; import { diagrammFrage } from "./diagramm1226.js"; import { geraetAb } from "./geraetAb1226.js"; import { angebotFrage } from "./xKlassen1226.js"; import { fragtNur } from "./fragtNur1226.js"; import { nichtsVerloren } from "./nichtsVerloren1226.js"; import { hausFrage, hausFrei } from "./hausFrei1226.js"; import { HAUS_TAFEL } from "./mundHaus1225.js"; import { REST_TAFEL } from "./mundRest1225.js"; import { gross } from "./werteImSatz1225.js"; import { zahlwort } from "./klartextWorte.js"; import { REGEL_TAFEL } from "./mundRegel1225.js"; import { LAGER_TAFEL } from "./mundLager1225.js"; import { werteImSatz } from "./werteImSatz1225.js"; import { txt, orteIm, sdVon } from "../handelnBueroHilfe.js";
 
 const X = (s) => new RegExp(s, "iu"), L = ["lohn", "chefin", "master"], V = ["verwaltung", "chefin", "master"], C = ["chefin", "master"], Q = ["qm"], P = ["projektmanager", "chefin", "master"], E = ["einsatzleiter", "chefin", "master"], S = ["statistiker", "chefin", "master"], alle = null;
@@ -102,7 +103,8 @@ function kundeImSatz(s, welt) { const sd = sdVon(welt) || {}, k = ` ${s.toLowerC
 const ZUERST = /^(?:fg_spaet|fg_dazu|fg_stopp|uk_betten|uk_klaerung|uk_bewohner|uk_problem|uk_problem_ok|uk_einzug)$/u;
 const FRAGT_FREI = /^(?:wer|was|wann|wo|warum|wie|welche[rnsm]?|gibt|ist|sind|war|haben|hat)\s[^,]*\?\s*$/iu;
 /** Der gesagte Satz → der Satz, den die App schon liest, oder { kopf, mehr, frage, chips } ; `null` : keiner von diesen. Nichts wird erfunden : jeder Wert steht im Satz. */
-export function mundAmt(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
+export function mundAmt(...a) { return merk("mundAmt", a, () => mundAmtEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function mundAmtEinmal(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   const drole = kontext && kontext.drole, q = txt(roh); if (!drole || drole === "mitarbeiter" || !q || q.length > 260 || q.startsWith("⇢") || /^leg mir eine aufgabe an:\s/iu.test(q) || /^[^:]{2,60}(?:nachricht|schreib|frag(?!o))[^:]{0,60}:\s/iu.test(q)) return null;
   const w = werteImSatz(q, { welt, jetzt }), r = werteImSatz(q, { welt, jetzt, zurueck: true }), hier = { ...w, alleOrte: orteIm(welt), kunde: w.kunde || kundeImSatz(w.s, welt) };
   { const g = geraetAb(w.s, w, { drole }) || angebotFrage(q, { drole }) || fragtNur(w.s, w, { drole }); if (g) return g; }
