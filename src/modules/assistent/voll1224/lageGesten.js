@@ -6,7 +6,7 @@ import { txt, klein, nein } from "../handelnBueroHilfe.js";
 import { lageListe } from "../../smart/lageListe.js"; import { geraeteSpeicher } from "../../smart/speicher.js";
 
 export const LAGE_TUER = Object.freeze({ SPAETER: "lageSpaeter" });
-const LEER = /^(?:der|die|das|den|dem|des|ein|eine|einen|zu|zum|zur|für|über|von|vom|mit|bei|auf|und|oder|bitte|sache|punkt|fall|zeile|lage|dossier|später|noch|nicht|ist|sind)$/u;
+const LEER = /^(?:der|die|das|den|dem|des|ein|eine|einen|zu|zum|zur|für|über|von|vom|mit|bei|auf|und|oder|bitte|sache|punkt|fall|zeile|lage|dossier|später|noch|nicht|ist|sind|aus|nach|wegen|also|dass|weil|mal|jetzt)$/u;
 const worte = (s) => klein(s).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 3 && !LEER.test(w));
 const zeile = (e) => { const wer = txt(e.wer) || txt(e.person); return [txt(e.was), txt(e.kurz), wer !== txt(e.wo) ? wer : "", txt(e.wo), txt(e.wann)].filter(Boolean).join(" · "); };
 
@@ -20,10 +20,13 @@ export function lageWahl(roh, eintraege) {
   const nr = NUMMER.exec(txt(roh)), rest = txt(roh).replace(NUMMER, ""), r = ohneNummer(rest, eintraege), x = nr && r.mehrere ? r.mehrere[Number(nr[1]) - 1] : null;   // le numéro compte dans la liste que Wily vient de montrer pour les mêmes mots
   return x ? { eintrag: x } : { ...r, rest: rest.replace(/^[\s,:]+|[\s,:]+$/gu, "") };
 }
+/** Z1 26.12 : « die leere Schicht in Testdorf » ist nie die von Beispielhausen. Das Wort nach in, aus, bei, für, zu, von steht in der Zeile, sonst ist es eine andere Sache. */
+const ORT_WORT = /(?:^|\s)(in|aus|bei|für|zu|von|nach)\s+(\p{L}[\p{L}-]{2,})/giu, KEIN_ORT = /^(?:der|die|das|dem|den|des|diese[rmns]?|eine[rmns]?|ein|meine[rm]|unsere[rm]|nummer|später|morgen|heute|fall|sache|vorgang|meldung|problem|baustelle|person|schicht|kunde)$/iu;
+const ortPasst = (rest, e) => { const t = klein(`${zeile(e)} ${txt(e.geste)}`); return [...txt(rest).matchAll(ORT_WORT)].every(([, vor, w]) => KEIN_ORT.test(w) || (/^(?:für|zu|von|nach)$/iu.test(vor) && !/^\p{Lu}/u.test(w)) || t.includes(klein(w))); };
 function ohneNummer(rest, eintraege) {
   const w = worte(rest); if (!w.length) return eintraege.length === 1 ? { eintrag: eintraege[0] } : { mehrere: eintraege };
   const p = eintraege.map((e) => { const t = klein(`${zeile(e)} ${txt(e.geste)}`); return { e, n: w.filter((x) => t.includes(x)).length }; }).filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
-  if (!p.length) return { keine: true }; const beste = p.filter((x) => x.n === p[0].n); return beste.length === 1 ? { eintrag: beste[0].e } : { mehrere: beste.map((x) => x.e) };
+  if (!p.length) return { keine: true }; const beste = p.filter((x) => x.n === p[0].n && ortPasst(rest, x.e)); if (!beste.length) return { keine: true }; return beste.length === 1 ? { eintrag: beste[0].e } : { mehrere: beste.map((x) => x.e) };
 }
 const auswahl = (l, bsp) => `${l.slice(0, 5).map((e, i) => `${i + 1}. ${zeile(e)}`).join(" ")}${l.length > 5 ? ` und ${l.length - 5} weitere.` : ""} Sag zum Beispiel: ${bsp}`;
 
@@ -32,9 +35,9 @@ const DOSSIER = /^(?:bitte\s+)?(?:(?:leg|erstell|eröffne|öffne|mach|zeig)\S*\s
 /** Un Dossier naît d'un fait de la file ; un cas calculé (« fall »), une tâche ou un Ablauf ouvert n'en ont pas (kern/liste.js). */
 const mitDossier = (e) => e.art !== "fall" && e.regel !== "aufgabe" && e.regel !== "ablauf";
 /** Z1 26.12 : la même demande, dite librement (« Neues Dossier für Übungstal », « Mach eine neue Akte für die Baustelle auf »). Une question reste une question ; « Akte » seule est celle d'une personne. */
-const D_NICHT = /^(?:wie|wo|was|wer|wann|warum|wieso|welche\S*|gibt|ist|sind|hat|haben|kann\s+ich|darf|soll|muss)\b|\b(?:ln|lnw|projekt\p{L}*|sipla|personal|fahrzeug)[-\s]?(?:dossier|akte)\b|\b(?:ins|im|in\s+(?:das|dem|die|der)|aus\s+(?:dem|der)|vom)\s+(?:dossier|akte|mappe)\b|\b(?:nicht|kein\p{L}*|lösung|bestätig\p{L}*|verschieb\p{L}*|vertag\p{L}*|weiter|schließ\p{L}*|lösch\p{L}*|häng\p{L}*|lad|lade|gib|schick\p{L}*)\b/iu;
-const D_WORT = /\bdossier\b/iu, D_AKTE = /\b(?:akte|mappe)\b/iu, D_AKTE_SACHE = /\b(?:baustelle|sache|vorgang|fall|auftrag|meldung)\b/iu, D_TUN = /\b(?:leg\p{L}*|anleg\p{L}*|anzulegen|eröffn\p{L}*|aufmach\p{L}*|mach\p{L}*|erstell\p{L}*|starte?|bau|neu\p{L}*|brauch\p{L}*)\b|^öffne\b/iu;
-const D_WEG = /^(?:bitte|mal|mir|uns|doch|kannst|könntest|würdest|du|ich|brauche?|will|möchte|neu|neue|neues|neuen|ein|eine|einen|dossier|akte|mappe|an|auf|auch|gleich|jetzt|dafür|davon|daraus|draus|dazu|wir|müssen|muss|das|die|der|den|eigenes?|eigene|festhalten|baustelle|meldung|vorgang|auftrag|wily|leg\p{L}*|anleg\p{L}*|anzulegen|eröffn\p{L}*|öffne\p{L}*|aufmach\p{L}*|mach\p{L}*|erstell\p{L}*|starte?\p{L}*|bau)$/iu;
+const D_NICHT = /^(?:wie|wo|was|wer|wann|warum|wieso|welche\S*|gibt|ist|sind|hat|haben|kann\s+ich|darf|soll|muss)\b|\b(?:ln|lnw|projekt\p{L}*|sipla|personal|fahrzeug)[-\s]?(?:dossier|akte)\b|\b(?:ins|im|in\s+(?:das|dem|die|der)|aus\s+(?:dem|der)|vom)\s+(?:dossier|akte|mappe)\b|\bkein\p{L}*\s+(?:\p{L}+\s+)?(?:dossier|akte)\b|\b(?:nicht|seh\p{L}*|lesen|lösung|bestätig\p{L}*|verschieb\p{L}*|vertag\p{L}*|weiter|schließ\p{L}*|lösch\p{L}*|häng\p{L}*|lad|lade|gib|schick\p{L}*)\b/iu;
+const D_WORT = /\bdossier\b/iu, D_AKTE = /\b(?:akte|mappe)\b/iu, D_AKTE_SACHE = /\b(?:baustelle|sache|vorgang|fall|auftrag|meldung)\b/iu, D_TUN = /\b(?:leg\p{L}*|anleg\p{L}*|anzulegen|eröffn\p{L}*|aufmach\p{L}*|mach\p{L}*|erstell\p{L}*|starte?|bau|neu\p{L}*|brauch\p{L}*|will|möcht\p{L}*|setz|fang)\b|^öffne\b/iu;
+const D_WEG = /^(?:bitte|mal|mir|uns|doch|kannst|könntest|würdest|du|ich|brauche?|will|möchte|neu|neue|neues|neuen|ein|eine|einen|dossier|akte|mappe|an|auf|auch|gleich|jetzt|dafür|davon|daraus|draus|dazu|wir|müssen|muss|das|die|der|den|eigenes?|eigene|festhalten|baustelle|meldung|vorgang|auftrag|wily|leg\p{L}*|anleg\p{L}*|anzulegen|eröffn\p{L}*|öffne\p{L}*|aufmach\p{L}*|mach\p{L}*|erstell\p{L}*|starte?\p{L}*|bau|setz|fang|möchten|kein|neuer|nein|haben)$/iu;
 export function dossierFrei(q) {
   const t = txt(q).replace(/^(?:kannst|könntest|würdest|könnten|würden)\s+(?:du|sie)\s+(.+?)\??$/iu, "$1"); if (/\?$/u.test(t) || D_NICHT.test(t) || !D_TUN.test(t)) return null;
   if (!D_WORT.test(t) && !(D_AKTE.test(t) && D_AKTE_SACHE.test(t))) return null;
