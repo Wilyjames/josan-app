@@ -1,0 +1,27 @@
+/* ==== Leitstand, F: die Zeitleiste jetzt → 24 Stunden → 7 Tage (leit-zeitleiste.js). Alles nur unter html.leit. ==== */
+html.leit #zeit.zl{flex-wrap:wrap;height:auto;row-gap:6px}
+html.leit #zeit.zl>#leitzl#leitzl:not([hidden]){display:flex!important;align-items:center;gap:16px;flex:0 0 100%;min-width:0;order:-1}
+html.leit #zeit:not(.zl)>#leitzl#leitzl,#leitzl#leitzl[hidden]{display:none!important}
+#leitzl button{margin:0;font:inherit;cursor:pointer}
+#leitzl .zl-kopf{flex:none;display:block;width:226px;min-height:44px;padding:0;border:0;background:none;text-align:left;color:var(--txt)}
+#leitzl .zl-kopf b{display:block;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.1px}#leitzl .zl-kopf small{display:block;font-size:12.5px;line-height:17px;color:var(--txt2)}
+#leitzl .zl-kopf[data-ton=rot] b{color:var(--rot)}#leitzl .zl-kopf[data-ton=gut] b{color:var(--mint)}#leitzl .zl-kopf[data-ton=frage] b{color:var(--gelb)}#leitzl .zl-kopf:hover b{text-decoration:underline;text-underline-offset:3px}
+.zl-bahn{flex:1 1 auto;min-width:0;padding:0 22px 0 18px}
+.zl-gleis{position:relative;height:32px}
+.zl-linie{position:absolute;left:0;right:0;top:15px;height:2px;border-radius:1px;background:linear-gradient(90deg,var(--mint) 0,var(--txt3) 8%,var(--txt3) var(--k),color-mix(in srgb,var(--txt3) 38%,transparent) var(--k))}
+.zl-linie:before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--mint)}.zl-linie:after{content:"";position:absolute;left:var(--k);top:-5px;width:1px;height:12px;background:var(--txt3)}
+/* die Fläche für den Finger ist 44 breit, das Zeichen darin klein */
+#leitzl .zl-p{position:absolute;top:-6px;z-index:1;display:grid;place-items:center;width:44px;height:44px;margin-left:-22px;padding:0;border:0;background:none;color:inherit}
+.zl-p b{display:grid;place-items:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--rot);color:#26090a;font-size:13px;line-height:1;font-weight:650;font-variant-numeric:tabular-nums;box-shadow:0 0 0 3px var(--p1)}
+.zl-p[data-art=frist] b{min-width:22px;height:22px;padding:0 6px;border:1.5px solid var(--gelb);background:var(--p1);color:var(--gelb);font-size:12px}
+.zl-p[data-laeuft] b{box-shadow:0 0 0 3px var(--p1),0 0 0 5px color-mix(in srgb,var(--rot) 45%,transparent)}
+.zl-p[data-fremd] b{opacity:.72}
+.zl-p i{position:absolute;right:1px;top:3px;display:grid;place-items:center;min-width:15px;height:15px;box-sizing:border-box;padding:0 3px;border-radius:8px;background:var(--p1);border:1px solid var(--gelb);color:var(--gelb);font-style:normal;font-size:10.5px;line-height:1;font-weight:600}
+#leitzl .zl-p:hover b{transform:scale(1.1)}#leitzl button:focus-visible{outline:2px solid var(--mode);outline-offset:-2px;border-radius:var(--r1)}
+.zl-marken{position:relative;height:15px;font-size:12px;line-height:15px;color:var(--txt3);font-variant-numeric:tabular-nums}
+.zl-marken span{position:absolute;transform:translateX(-50%);white-space:nowrap}.zl-marken span[data-art=jetzt]{color:var(--mint);transform:translateX(-10px)}.zl-marken span[data-art=knick]{color:var(--txt2)}.zl-t{position:absolute;top:-20px;width:1px;height:7px;background:var(--haar)}
+@media(min-width:951px) and (max-width:1300px){#leitzl .zl-kopf{width:168px}}
+/* Vollbild am Telefon ohne Tafel: Die Leiste steht über den vier Ansichten, nicht darunter */
+@media(max-width:950px){html.leit #rahmen#rahmen.voll:not(.tafel) #zeit.zl{bottom:var(--zlu,64px)}html.leit #zeit.zl{row-gap:4px}html.leit #zeit.zl>#leitzl#leitzl:not([hidden]){flex-direction:column;align-items:stretch;gap:0}#leitzl .zl-kopf{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;white-space:nowrap}#leitzl .zl-kopf b{flex:none;font-size:14px}#leitzl .zl-kopf small{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#leitzl .zl-kopf[data-kurz]{display:none}.zl-marken span:is([data-art=uhr],[data-art=knick]){display:none}#leitzl .zl-p{width:36px;margin-left:-18px}.zl-bahn{padding:0 16px 0 14px}.zl-gleis{height:30px}}
+@media(min-width:951px){html.leit.ruhe #rahmen:not(.voll) #zeit.zl{background:linear-gradient(#06101a00,#06101ad9 26px,#06101af2)}}
+@media(prefers-reduced-motion:no-preference){.zl-p b{transition:transform .15s}}
