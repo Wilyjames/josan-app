@@ -29,7 +29,7 @@ export default function LvWaechter({ drole = null }) {
   const q = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen, enabled: aktiv });
   const gesendet = useRef(new Set());
   const [tor] = useState(() => waechterTor()); useSinnMelden(LV_SINN_NAME, lvWaechterAusCockpit, aktiv && q.isSuccess && q.data ? q.data : null);   /* AUTO-GELD 14.12 concept #133 : le sens LV-Wächter (clé concept:lv_waechter_1214 + alle_sinne + ein_zustand ; AUS : rien n'est bâti, aucun appel) */
-  const gesendetV = useRef(new Set());   // Z1 N3 : la famille lv-verbrauch:* (préfixe propre)
+  const gesendetV = useRef(new Set()); const [torV] = useState(() => waechterTor());   // 25.12.2026 : sa propre porte ; sans elle, deux relectures rapprochées (la ville ouverte) envoyaient « LV fast verbraucht » deux fois. Z1 N3 : la famille lv-verbrauch:* (préfixe propre)
 
   useEffect(() => {
     if (!aktiv || !q.isSuccess || !q.data) return;
@@ -42,8 +42,8 @@ export default function LvWaechter({ drole = null }) {
       }
       await notificationsRepository.raeumeAuf({ praefix: LV_ALARM_PRAEFIX, typen: [LV_ALARM_TYP], sollIds: soll }); gesendetBereinigen(gesendet.current, soll);   // m1/ba-04 (revue H2)
     }).catch((e) => { if (!istVerweigerung(e)) console.warn("[projekte] LV-Alarm", e); });
-    if (n3An(N3_SCHALTER.lvVerbrauch)) verbrauchLauf(q.data, gesendetV.current).catch((e) => { if (!istVerweigerung(e)) console.warn("[projekte] LV-Verbrauch", e); });   // Z1 N3 HAUT 2/3
-  }, [aktiv, q.isSuccess, q.data, tor]);
+    if (n3An(N3_SCHALTER.lvVerbrauch)) verbrauchLauf(q.data, gesendetV.current, { tor: torV }).catch((e) => { if (!istVerweigerung(e)) console.warn("[projekte] LV-Verbrauch", e); });   // Z1 N3 HAUT 2/3
+  }, [aktiv, q.isSuccess, q.data, tor, torV]);
 
   return null;
 }

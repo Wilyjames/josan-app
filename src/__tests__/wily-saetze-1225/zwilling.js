@@ -43,7 +43,7 @@ export default [
   ["chefin", "KI ausschalten", "g:ki-schalten"],
   ["chefin", "KI wieder an", "g:ki-schalten"],
   ["chefin", "Schalt die KI ab", "g:ki-schalten"],
-  ["chefin", "RWG heißt Rottenwarngerät", "g:wort-merken"],
+  ["master", "RWG heißt Rottenwarngerät", "g:wort-merken"],
   ["chefin", "Zwilling heute Nacht aus", "g:zwilling-nacht-stoppen"],
   ["chefin", "Dr Zwilling soll heit Nacht nix mache.", "g:zwilling-nacht-stoppen"],
   ["chefin", "mir Aufgabe: Angebot prüfen", "g:aufgabe-mir"],

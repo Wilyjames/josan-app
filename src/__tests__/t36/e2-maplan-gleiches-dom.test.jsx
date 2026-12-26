@@ -104,6 +104,7 @@ describe("T36 · E2 — MaPlan : même DOM pour les mêmes données (rendu par M
       // MA-1 (23.12, INFO-STANDARD) : la carte dit quand commence la première Schicht sans réponse, et ce qui se passe sinon — cette seule phrase, ramenée à celle d'hier
       const html = nameVorher(await rendern(fall)).replace(/<small>(?:Die erste|Beginn): [A-Z][a-z]\. \d\d\.\d\d\., \d\d:\d\d\. Ohne deine Antwort weiß die Einsatzleitung nicht, ob du kommst\.<\/small>/, "<small>Die Einsatzleitung sieht deine Antwort sofort.</small>")
         .replace(/(data-testid="mc-ln-nachweis") data-ln="[^"]*"/g, "$1")   // 25.12 (e41475fc290) : la marque invisible du jour de la ligne, pour que la photo du Leistungsnachweis aille au bon jour
+        .replace(/(\d)\u00a0(Einsatz|Einsätze) · /g, "$1 $2 · ")   // 26.12 : die Zahl bricht nicht mehr von ihrem Wort ab (geschütztes Leerzeichen), einzige Abweichung
         .replace(/(\d) Std\.<\/small>/g, "$1 h</small>");   // 24.12 (Chef) : « Std. » dans l'en-tête de la semaine, seul écart de mot
       if (process.env.T36_FIXTURE === "schreiben") { neu[name] = { laenge: html.length, sha: sha(html) }; return; }
       const soll = JSON.parse(readFileSync(FIX, "utf8"))[name];

@@ -7,6 +7,12 @@ import { txt, liste, lebt, aktive } from "../werkzeug.js";
 
 const GESUND = /\bg ?\d{1,2}\b|untersuchung|vorsorge|arbeitsmedizin|tauglich|impf|attest|\barzt/i;
 /** [{ maId, maName, name, bis }] : der längste Eintrag je Person und Nachweis, ohne das, was die Verwaltung für diese Person schon führt. `qualis` nicht gelesen : leer. */
+/** Die Einsatzleitung plant mit den Scheinen und sieht genau sie (dieselbe Liste wie die Zeile in der Lage, COORD 24.12., 22:06), kein anderes Dokument. */
+export const NUR_SCHEINE = ["einsatzleiter"];
+/** « Scheine » sind kein Vertrag, kein Aufenthaltstitel und keine Quittung (Z3 24.12). */
+export const KEIN_SCHEIN = new Set(["vertrag", "aufenthalt_arbeit", "psa_quittung", "sonstiges"]);
+/** K7 26.12 (Z0, t17) : darf DIESES Profil diese Art sehen ? Alle anderen wie bisher. */
+export const artSichtbar = (x, kategorie) => !(NUR_SCHEINE.includes(x.drole) && KEIN_SCHEIN.has(kategorie));
 export function freieNachweise(x) {
   const v = x.q.verwaltung || {}, typen = new Map(liste(v.dokumentTypen).map((t) => [t.id, t])), zu = new Set(liste(v.dokumentTypen).filter((t) => istMedizinisch(t.kategorie)).map((t) => nachweisSchluessel(t.name)));
   const da = new Set(liste(v.maDokumente).filter(lebt).map((d) => `${txt(d.mitarbeiterId)}|${nachweisSchluessel((typen.get(d.typId) || {}).name)}`)), leute = new Map(aktive(x).map((m) => [txt(m.id), txt(m.name)])), je = new Map();

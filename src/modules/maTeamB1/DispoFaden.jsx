@@ -6,7 +6,7 @@
 //  `quittiert` (maAnsichtLesequittung(viewAs) : faux en vue empruntée). Nur-Ansicht : rien ne part.
 //  Composants de chat de la palette : .mx-chat, .mx-ch-h, .mx-msgs, .mx-bm, .mx-bb, .mx-comp, .mx-sendb.
 // ============================================================
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react"; import { zeitOderLeer } from "../../lib/zeitOderLeer.js";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from "./dispoFaden.js"; import { erledigtSiebenAn, problemGlockeWeg } from "../notifications/erledigtSieben1223.js"; import { maNachrichtLaeuten, maNachrichtWeg } from "../notifications/maNachrichtGlocke.js";
 import { frage } from "../../lib/frage.js"; import { dossierAuditGefallen } from "../../lib/dossierAudit1219.js";
@@ -16,7 +16,7 @@ import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 const g = abteilungIkone("disposition");
 import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js"; import { wartetInSchlange } from "../../lib/ehrlicheRueckmeldung.js"; import WartetAufNetz from "../../components/WartetAufNetz.jsx"; import { brouillonNachSenden } from "../chat/logic.js";   // Q8 (13.12) : la file dit la vérité quand le réseau tombe sans que le téléphone le sache
 import I from "./Ikon.jsx"; import { activeLocale } from "../../i18n.js";
-import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut
+import NachrichtFeld from "./NachrichtFeld.jsx"; import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut
 import TeamVollbildKnopf from "./TeamVollbild.jsx"; import { useTeamEntwurf } from "./teamEntwurf.js";
 import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
@@ -113,7 +113,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
                   <button type="button" className="mx-mini" data-a="w-dispo-ed-zu" aria-label={tt("Abbrechen")} onClick={() => setEd(null)}>{"✕"}</button>
                 </span>
               ) : <span className="mx-txt">{fadenAnhangVon(m.anhang) && <TeamAnhang ort={fadenOrt(maId)} id={m.anhang.id} a={m.anhang} toast={toast} />}<NachrichtText text={ohneDateiname(m.text, fadenAnhangVon(m.anhang))} tt={tt} />{m.edit && <i>{` (${tt("bearbeitet")})`}</i>}</span>}
-              <span className="mx-tm2">{m.from === "ma" && <WartetAufNetz schluessel="state:msgs" id={m.id} klasse="" />}{tt(TOPICS[msgTopic(m)])} · {new Date(m.ts).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span>
+              <span className="mx-tm2">{m.from === "ma" && <WartetAufNetz schluessel="state:msgs" id={m.id} klasse="" />}{[tt(TOPICS[msgTopic(m)]), zeitOderLeer(m.ts, (d) => d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }))].filter(Boolean).join(" · ")}</span>
               {!nurLesen && setMsgs && !(ed && ed.id === m.id) && msgZitat(m, name) && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === m.id ? "ja" : undefined} data-a="w-dispo-antw" data-v={m.id}
                 onClick={(e) => { e.stopPropagation(); antworten(m); }} data-anker="ma-team-b1.dispo-antworten">{"↩ "}{tt("Antworten")}</button>}
               {onWily && !nurLesen && lesbar(m, m.from === "ma") && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === m.id ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); wily(m, i); }} data-anker="ma-team.wily-beauftragen">{tt("Wily damit beauftragen")}</button>}
@@ -139,7 +139,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
           <JosanWahl className="mx-team-thema" value={topic} onChange={(e) => setTopic(e.target.value)} aria-label={tt("Thema")}>
             {Object.entries(TOPICS).map(([k, l]) => <option key={k} value={k}>{tt(l)}</option>)}
           </JosanWahl>
-          <input ref={eingabe} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") senden(); }} placeholder={tt("Nachricht an die Disposition")} aria-label={tt("Nachricht an die Disposition")} />
+          <NachrichtFeld ref={eingabe} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} placeholder={tt("Nachricht")} aria-label={tt("Nachricht an die Disposition")} />
           <button type="button" className="mx-sendb" onClick={senden} aria-label={tt("Senden")}><I d={SENDEN} /></button>
         </div></>
       )}

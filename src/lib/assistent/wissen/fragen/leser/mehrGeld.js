@@ -14,7 +14,7 @@ import { unterkunftBelegungenAufloesen } from "../../../../../modules/statistik/
 import { KAT_LABEL } from "../../../../../modules/statistik/kostenKategorien.js";
 import { allEinsaetze, weekEinsaetze } from "../../../../woche.js";
 import { projektName, lebend, projektPasst, sollSatz } from "./projekte.js";
-import { OHNE_LOHN } from "./wirtschaft.js"; import { kaestenVon } from "../../../../../modules/ln/rechnungWochen1223.js";
+import { OHNE_LOHN } from "./wirtschaft.js"; import { wochenEinzeln } from "../../../../../modules/ln/rechnungWochen1223.js";
 
 const PRO = { view: "projekte" }, KOSTEN = { view: "statkosten" };
 const klein = (s) => txt(s).toLowerCase(), eng = (s) => teile(s).join(" "), summe = (l) => Math.round(l.reduce((s, n) => s + n, 0) * 100) / 100;
@@ -41,7 +41,7 @@ const offen = (r) => r.stufe === "offen" || r.stufe === "ueberfaellig";
 const nachTag = (feld) => (a, b) => txt(b[feld]).localeCompare(txt(a[feld]));
 /** Kunde oder Baustelle der Frage : { name, l } ; { fehlt } wenn der Name in keiner Rechnung steht. */
 function rechnungenVon(x, R) {
-  const name = gesagt(x); if (!name && !x.f.baustelle) return { name: "", l: R };
+  const name = gesagt(x) || txt(x.f.kunde); if (!name && !x.f.baustelle) return { name: "", l: R };
   const k = finden(name, R.map((r) => r.kunde)); if (k) return { name: k, l: R.filter((r) => r.kunde === k) };
   const ort = x.f.baustelle || finden(name, R.map((r) => r.baustelle)); const l = ort ? R.filter((r) => klein(r.baustelle) === klein(ort)) : [];
   return l.length ? { name: ort, l } : { name: ort || name, l: [], fehlt: true };
@@ -57,7 +57,7 @@ const geldGrenze = (l, mehr = "") => [mehr, l.length && l.every((r) => r.netto =
 
 /** Ist diese Woche abgerechnet? Die Rechnungs-Nr. im Plan, die Leistungszeit der Rechnung und die Liste « Rechnung fehlt » der Lage. */
 function wocheAbgerechnet(x, R, ziel) {
-  const z = zeitraum(x.f), F = x.welt.file && kaestenVon(x.welt.file.rechnungFehlt), alleWochen = (x.menu || []).includes("ln"), diese = zeitraum({ zeit: { ...x.f.zeit, genannt: null, woche: x.f.zeit.woche } });
+  const z = zeitraum(x.f), F = x.welt.file && wochenEinzeln(x.welt.file.rechnungFehlt), alleWochen = (x.menu || []).includes("ln"), diese = zeitraum({ zeit: { ...x.f.zeit, genannt: null, woche: x.f.zeit.woche } });
   const fehlt = Array.isArray(F) ? F.filter((e) => inZeit(e.tag, z)) : null, name = gesagt(x);
   const nr = einmal(wochenIn(x, z).flatMap((w) => liste(w.blocks).filter((b) => txt(b.rechnr) && (!x.f.baustelle || liste(b.titles).some((t) => istOrt(x, t)))).map((b) => b.rechnr)));
   if (name && !x.f.baustelle) return rueckfrage(`„${name}“ finde ich nicht als Baustelle. Welche meinst du?`, einmal(wochenIn(x, z).flatMap((w) => weekEinsaetze(w).map((e) => e.baustelle))));

@@ -23,7 +23,7 @@ import { prepFile, saveFile } from "../../lib/files.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { activeLocale } from "../../i18n.js";
 import I from "./Ikon.jsx";
-import NachrichtText from "./NachrichtText.jsx";   // MA-13 : *gras*, liens courts, longs messages repliés
+import NachrichtFeld from "./NachrichtFeld.jsx"; import NachrichtText from "./NachrichtText.jsx";   // MA-13 : *gras*, liens courts, longs messages repliés
 import TeamVollbildKnopf from "./TeamVollbild.jsx";
 import { namenDesFadens, useChatDiktat } from "../chat/diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../chat/diktat/ChatDiktat.jsx"; import SpracheAufnahme from "../chat/components/ChatSprache.jsx";   // t-mateam · Team point 3 : le vocal côté Mitarbeiter, dans le fil de Team
 import { lesbar } from "../wilyChat1225/post.js"; import SpracheInhalt from "./SpracheInhalt.jsx"; import { teamSpracheSenden } from "./teamSprache.js";
@@ -186,7 +186,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
               onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) { setAnhang(f); anhangRef.current = null; schluesselRef.current = null; } }} />
             {!nimmtAuf && <button type="button" className="mx-ib0 mx-wa-klammer" data-a="w-anhang" aria-label={tt("Anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><I d={KLAMMER} /></button>}
             {!nimmtAuf && !txt.trim() && <button type="button" className="mx-ib0 mx-wa-kamera" data-a="w-kamera" aria-label={tt("Kamera")} onClick={() => kameraRef.current && kameraRef.current.click()}><I d={KAMERA} /></button>}
-            {!nimmtAuf && <input ref={feldRef} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}
+            {!nimmtAuf && <NachrichtFeld ref={feldRef} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}
               placeholder={tt("Nachricht")} aria-label={tt("Nachricht")} />}{!nimmtAuf && <ChatDiktatKnopf d={dikt} zu={busy} />}
             {/* t-mateam · Team point 3 : le micro tant que rien n'est tapé ni joint (un message = un texte OU un vocal) ; pendant la prise, sa barre seule */}
             {(nimmtAuf || (!txt.trim() && !anhang)) && <SpracheAufnahme tt={tt} onSenden={spracheSenden} onPhase={setSprachPhase} />}

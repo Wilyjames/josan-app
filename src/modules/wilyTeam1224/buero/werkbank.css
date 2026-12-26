@@ -13,6 +13,11 @@
 .wtb .wtb-bank .wpl[data-wpl="smart"]:not(#_):not(#_){margin-top:0}
 .wtb .wtb-bank [data-anker="wily.smart"]{display:flex;flex-direction:column;gap:1.5rem;min-width:0}
 .wtb .wtb-bank [data-anker="wily.smart"][data-anker]>:not(#_):not(#_):not(#_){margin-block:0}
+/* une seule carte de Smart : sa grille n'a pas d'écart en hauteur ; et la première pièce commence en haut de la table */
+.wtb .wtb-bank .wpl[data-wpl="smart"] [data-anker="wily.smart"][data-allein]>.wpl-tore:not(:first-child):not(#_):not(#_):not(#_){margin-top:1.5rem}
+.wtb .wtb-bank .wpl[data-wpl="smart"]:not(#_):not(#_):not(#_) .wpl-abschnitt:first-child{margin-top:0}
+/* « Aufträge » a la hauteur de son contenu, pas celle d'un écran entier : le Zwilling reste juste dessous */
+.wtb .wtb-bank .wpl[data-wpl="auftraege"]:not(#_):not(#_){min-height:0}
 @container wtb-bank (max-width:40rem){
 .wtb .wtb-bank .wpl[data-wpl]:not(#_):not(#_):not(#_) .wpl-nacht{gap:1.375rem;min-height:0;padding:1.5rem 1.375rem}
 /* « Aufträge » : une colonne ; ce que c'est, puis dessous l'état à gauche et le geste à droite */

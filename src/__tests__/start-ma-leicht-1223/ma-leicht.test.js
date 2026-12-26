@@ -113,7 +113,7 @@ describe("③ un vrai build, AN", () => {
   });
   it("26.12.2026 (A5) : les écrans du bureau qui partagent les lectures du catalogue ne tirent pas l'assistant (2,1 Mo gz, bureau 181 → 222 s à 400 kbit/s)", () => {
     const A = path.join(dist, "assets"), alle = fs.readdirSync(A), liste = JSON.parse(fs.readFileSync(path.join(dist, "sw.js"), "utf8").match(/MA_VORRAT ?= ?(\[[^;]*?\])/)[1]);
-    for (const n of ["geteilt-lesen", "geteilt-spaet", "KraftstoffLeitstand", "UnterkunftBereich", "ProjekteBereich", "ScheineEnde"]) {
+    for (const n of ["geteilt-lesen", "geteilt-spaet", "KraftstoffLeitstand", "UnterkunftBereich", "ProjekteBereich", "ScheineEnde", "LohnBereich", "LnManagementView", "FahrgemeinschaftBereich", "VerwaltungBereich", "FuhrparkBereich", "faul-klein"]) {
       const f = alle.find((x) => new RegExp(`^${n}-[\\w-]{8}\\.js$`).test(x)); expect(f, n).toBeTruthy();
       expect([...fs.readFileSync(path.join(A, f), "utf8").matchAll(/from\s*["'`]\.\/(geteilt-(?:frage|fragen|spaet-frage))-/g)].map((m) => m[1]), n).toEqual([]);
       if (n === "geteilt-lesen") expect(liste).toContain("/assets/" + f);   // « Frag Wily » sans réseau
