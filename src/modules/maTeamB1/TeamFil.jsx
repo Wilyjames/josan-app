@@ -61,7 +61,7 @@ const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, o
       <div className="mx-bb" onClick={onWily && onWahl && lesbar(m, mine) ? () => onWahl((x) => (x === m.id ? null : m.id)) : undefined}>
         {m.dateiId ? <span className="mx-fatt"><ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={onOpen} /></span>
           : (m.dateiName && <span className="mx-fatt"><I d={KLAMMER} />{m.dateiName}</span>)}
-        <span className="mx-txt">{m.sprache && m.sprache.id ? <SpracheInhalt m={m} tt={tt} /> : m.zurueckgezogen ? tt("Gelöscht")
+        <span className="mx-txt">{m.sprache && m.sprache.id ? <SpracheInhalt m={m} tt={tt} onWily={mine || zu ? null : onWily} /> : m.zurueckgezogen ? tt("Gelöscht")
           : um ? <UmfrageKarte um={um} tt={tt} gesperrt={zu} onWaehlen={gesten.waehlen} onSchliessen={gesten.schliessen} />
           : ter ? <TerminKarte termin={ter} tt={tt} gesperrt={zu} onZusagen={gesten.zusagen} onAbsagen={gesten.absagen} /> : <NachrichtText text={m.text} tt={tt} />}</span>{!zu && onKarte && !um && !ter && (m.umfrageId || m.terminId) ? <button type="button" className="mx-btn line sm" data-anker="ma-team-b1.karte-antworten" onClick={onKarte}>{tt(m.umfrageId ? "Abstimmen" : "Zusagen")}</button> : null}
         <span className="mx-tm2">{mine && <WartetAufNetz schluessel={kvKey} id={m.id} liste="messages" klasse="" />}{zeit(m.ts || m.zeit)}</span>

@@ -337,6 +337,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "chat:alle_entfernen_leitung",
   "chat:diktat_geraet_1225",
   "chat:glueckwunsch_selbst_1119",
+  "chat:sprache_als_text_1226",
   "demo:dispo-dm-stumm",
   "demo:dispogruppe",
   "demo:push",
