@@ -1,0 +1,28 @@
+// Vier Anwendungen, eine (vier-apps.js): dieselbe Sache, derselbe Tag, zurück. Die App spielt hier der Rahmen: sie antwortet wie josan/weiterAnschluss.js.
+// Nichts erscheint, bevor die App sagt, wohin das Profil darf ; kommt eine Sache an, geht genau sie auf ; gibt es sie nicht, steht das da.
+import { probe, mitD3, direktDa } from './lib.mjs';
+if (!direktDa) { console.log('Diese Probe braucht die direkte Seite: PS_DIREKT und PS_APP_DATEN'); process.exit(2); }
+Object.assign(mitD3, { ruhe: true, dossier1225: true, team1225: true, leitstand1226: true });
+await probe('test-97-vier-apps', '', async T => {
+  const { pruefe: P, js } = T, app = f => T.p.mainFrame().evaluate(f), bereit = async apps => { await T.p.waitForFunction(() => MOTV.fertig, null, { timeout: 120000 }); await T.p.waitForTimeout(500);
+    await T.p.mainFrame().evaluate(apps => { window.VP = []; window.addEventListener('message', e => { const d = e.data; if (!d || !/^weiter-/.test(d.art) || d.von === 'josan-app') return; VP.push(d); e.source.postMessage({ von: 'josan-app', nr: d.nr, ...(d.art === 'weiter-darf' ? { art: 'weiter-darf', apps } : { art: 'weiter-antwort', ok: true }) }, location.origin); }); }, apps); };
+  const kommt = async (sache, von = 'smart', haus = '') => { await js(z => dispatchEvent(new CustomEvent('ps-app', { detail: { art: 'josan-ziel', ziel: z } })), { sache, von, haus }); await T.p.waitForTimeout(1500); return js(() => ({ haus: S.haus, ding: VIER.offen(), an: (document.getElementById('vierAn') || {}).innerText || '', reihe: [...document.querySelectorAll('#tafelR .vier button')].map(b => b.innerText.trim()), W: innerWidth, breit: document.documentElement.scrollWidth })); };
+  const post = () => app(() => VP);
+  /* Schalter aus: die App erlaubt nichts */
+  await bereit([]); await js(() => act('haus:ma.0')); await T.p.waitForTimeout(500); P('Ohne Erlaubnis der App steht nichts da', await js(() => !document.querySelector('.vier,#vierAn')));
+  await T.p.reload(); await bereit(['smart', 'team', 'wily']);
+  const D = await js(() => { const nur = l => l.map((x, i) => i).find(i => l.filter(y => y.n === l[i].n).length === 1 && l[i].sch > 1), i = nur(MA), b = nur(BS), s = OBJ.findIndex((o, d) => o.a === 'schicht' && /^\d/.test(o.f) && (o.l || []).includes('ma.' + i)), w = OBJ.findIndex(o => o.a === 'wagen'), t = f => f.split('.').reverse().join('-'); return { i, b, p: klarN(MA[i].n), bn: klarN(BS[b].n), tag: t(OBJ[s].f), s, sn: klarN(OBJ[s].n), w: klarN(OBJ[w].n), doppelt: (MA.map(x => x.n).find((n, k, l) => l.indexOf(n) !== k)) || '' }; function klarN(t) { const e = document.createElement('textarea'); e.innerHTML = t; return e.value; } });
+  let a = await kommt({ art: 'person', id: '', name: D.p, tag: D.tag }); P('Eine Person geht auf', a.haus === 'ma.' + D.i, JSON.stringify([a.haus, a.an])); P('… mit Name, Tag und dem Weg zurück', a.an.includes(D.p) && a.an.includes(D.tag.slice(8) + '.' + D.tag.slice(5, 7)) && /Zurück zu Smart/.test(a.an), a.an); P('… und nichts ragt hinaus', a.breit <= a.W); P('… sie führt weiter zu Smart und Wily, Team steht schon da', a.reihe.join() === 'Smart,Wily' || a.reihe.join() === 'Smart,Team,Wily', a.reihe.join()); await T.bild('person');
+  P('Jeder Knopf ist 44 hoch', await js(() => [...document.querySelectorAll('.vier button,#vierAn button')].every(b => b.getBoundingClientRect().height >= 43.5)));
+  const tagDa = await js(() => !!document.querySelector('[data-do="vierTag"]')); P('Ihre Schicht an diesem Tag ist einen Druck entfernt', tagDa); if (tagDa) { await T.tu('vierTag', 600); P('… und es ist die von diesem Tag', await js(t => VIER.offen() >= 0 && OBJ[VIER.offen()].a === 'schicht' && OBJ[VIER.offen()].f.split('.').reverse().join('-') === t, D.tag)); await T.bild('schicht'); }
+  /* weiter: genau diese Sache */
+  await kommt({ art: 'person', id: '', name: D.p, tag: D.tag }); const n0 = (await post()).length; await js(() => document.querySelector('#tafelR .vier button').click()); await T.p.waitForTimeout(400); const w = (await post()).slice(n0).find(m => m.art === 'weiter-oeffnen'); P('Weiter: die App bekommt genau diese Sache', w && w.app === 'smart' && w.sache.art === 'person' && w.sache.name === D.p, JSON.stringify(w));
+  await T.tu('vierZu', 400); P('Zurück: die App wird gefragt', (await post()).some(m => m.art === 'weiter-zurueck'));
+  await T.tu('vierWeg', 400); P('Schließen nimmt die Zeile weg, die Sache bleibt offen', await js(h => !document.getElementById('vierAn') && S.haus === h, 'ma.' + D.i));
+  a = await kommt({ art: 'baustelle', id: '', name: D.bn }, 'team'); P('Eine Baustelle geht auf', a.haus === 'bs.' + D.b && /Zurück zu Team/.test(a.an), JSON.stringify([a.haus, a.an])); await T.bild('baustelle');
+  a = await kommt({ art: 'fahrzeug', id: '', name: D.w }, 'wily'); P('Ein Fahrzeug geht auf', a.ding >= 0 && await js(d => OBJ[d].a === 'wagen', a.ding), JSON.stringify(a)); P('… und führt in alle drei weiter', a.reihe.join() === 'Smart,Team,Wily', a.reihe.join()); await T.bild('fahrzeug');
+  a = await kommt({ art: 'kunde', id: '', name: 'Gibt es nicht GmbH' }, 'smart', 'projekte'); P('Was die Stadt nicht zeigt, sagt sie, und öffnet das Haus dazu', /nicht zu sehen/.test(a.an) && a.haus === 'projekte', JSON.stringify([a.haus, a.an])); await T.bild('fehlt');
+  if (D.doppelt) { a = await kommt({ art: 'person', id: '', name: D.doppelt }); P('Zwei gleiche Namen: keine wird geraten', /Mal/.test(a.an), a.an); }
+  await kommt({ art: 'person', id: '', name: D.p }); await T.p.reload(); await bereit(['smart']); P('Eine neue Lesung behält den Weg zurück', await js(() => { malen(); return !!document.getElementById('vierAn'); }));
+  await js(() => act('vierWeg'));
+});

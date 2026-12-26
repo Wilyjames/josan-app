@@ -2,7 +2,10 @@
 .vier{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
 .vier>span{font-size:13px;line-height:18px;color:var(--txt2);margin-right:4px}
 .vier .mini{min-height:44px;margin:0}
-.vier-an{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:8px 8px 8px 14px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p2)}
+.vier-an{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 var(--a2);padding:8px 8px 8px 14px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p2)}
 .vier-an p{flex:1 1 150px;min-width:0;margin:0}.vier-an b{display:block;font-size:15px;line-height:20px;font-weight:600;color:var(--txt);overflow-wrap:anywhere}.vier-an small{display:block;font-size:13px;line-height:18px;color:var(--txt2)}
 .vier-an .mini{min-height:44px;margin:0}
 .vier-an .vier-x{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--txt2);cursor:pointer}.vier-an .vier-x .ico{width:16px;height:16px}
+/* Die Zeile der Ankunft: oben der Name und das Kreuz, darunter die Wege */
+.vier-an{position:relative;gap:0 8px;padding:8px 8px 8px 14px}.vier-an p{flex:0 0 100%;box-sizing:border-box;padding:4px 48px 4px 0}.vier-an .vier-x{position:absolute;top:4px;right:4px}
+.vier-an .mini{margin-left:-14px}.vier-an [data-do=vierTag]{margin-left:-8px}.vier-an .mini+.mini{margin-left:0}
