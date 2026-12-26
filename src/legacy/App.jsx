@@ -660,7 +660,7 @@ const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementVie
 // mot pour mot le raisonnement écrit par W7 au pied de `verwaltung/index.js` ;
 // l'export du barrel a donc été retiré au moment du câblage (voir ln/index.js).
 const LnDossier=faul(()=>import("../modules/ln/components/LnDossier.jsx"));
-const MaChatSchichten=faul(()=>import("../modules/chat/components/MaChatSchichten.jsx")); const AlleMitarbeiterKanal=faul(()=>import("../modules/chat/components/AlleMitarbeiterKanal.jsx")); const TeamMaB1=faul(()=>import("../modules/maTeamB1/TeamMaB1.jsx")); import { teamAlt } from "../modules/maTeamB1/teamSchalter.js"; import { wilyFadenAn } from "../modules/wilyTeam1224/schalter.js";   /* 24.12 : « Frag Wily » dans Team (clé team:wily_faden_1224, AUS) */ import { WilyGast } from "../modules/wilyTeam1224/buero/WilyGast.jsx";   /* 25.12 : le même dans le Team du bureau (clé team:wily_buero_1225, AUS) */
+const MaChatSchichten=faul(()=>import("../modules/chat/components/MaChatSchichten.jsx")); const AlleMitarbeiterKanal=faul(()=>import("../modules/chat/components/AlleMitarbeiterKanal.jsx")); const TeamMaB1=faul(()=>import("../modules/maTeamB1/TeamMaB1.jsx")); import { teamAlt } from "../modules/maTeamB1/teamSchalter.js"; import { wilyFadenAn, wilyWelt } from "../modules/wilyTeam1224/schalter.js";   /* 24.12 : « Frag Wily » dans Team (clé team:wily_faden_1224, AUS) */ import { WilyGast } from "../modules/wilyTeam1224/buero/WilyGast.jsx";   /* 25.12 : le même dans le Team du bureau (clé team:wily_buero_1225, AUS) */
 // 04.09.2026, ronde ABC (A ①, S61) — l'autre côté du même fil de chantier.
 const DispoChatFaeden=faul(()=>import("../modules/chat/components/DispoChatFaeden.jsx"));
 // 12.09.2026 — l'écran de réception du courrier des Mitarbeiter (ordre de Proprietaire).
@@ -6161,7 +6161,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
           onDossier={(x)=>{setJosanTiroir(false);setSmartDossier(x&&x.id?x.id:null);}}
           onLage={()=>{setJosanTiroir(false);go("lage");}}
           onGanz={()=>{setJosanTiroir(false);go("assistent");}}>{wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}{view==="showroom"&&<WilyGast wily={wily}/>}</div>);
-      const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki={kiUmschreiben} sprache={LANG} meldungen={smartMeldungen.list}
+      const wily=(mehr=null)=>(<AssistentFrage {...mehr} {...wilyWelt(menueWelt,smartAufschuebe)} ki={kiUmschreiben} sprache={LANG} meldungen={smartMeldungen.list}
             kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},akte:eigeneAkte({mitarbeiterId:props.account?.mitarbeiter_id,email:props.account?.email,mitarbeiter:data?.stammdaten?.mitarbeiter||[]}),kontoId:(props.account&&props.account.id)||null,
               schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
             welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null,bewertungEreignisse:notationAssistent.bewertungEreignisse}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,

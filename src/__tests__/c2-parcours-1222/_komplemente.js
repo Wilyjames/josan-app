@@ -1035,6 +1035,9 @@ export const CSS_BUERO_APP = Object.freeze([
 ]);
 /** ZWILLING-SMART-2 (24.12.2026, T2, clé zwilling:folgen_vor_geste_1224) : la Krankmeldung reçoit la ligne du Zwilling qu'a déjà l'Urlaub ; une condition et une valeur. Clé éteinte : rien de rendu pour « krank ». */
 export const ZS2_APP = Object.freeze([
+  // lot 71 (26.12, clé team:wily_alles_1226, éteinte : rien) : Wily dans Team, dans son tiroir et derrière la ville reçoit la liste du jour de l'écran « Wily »
+  Object.freeze(["import { wilyFadenAn, wilyWelt } from \"../modules/wilyTeam1224/schalter.js\";", "import { wilyFadenAn } from \"../modules/wilyTeam1224/schalter.js\";"]),
+  Object.freeze(["const wily=(mehr=null)=>(<AssistentFrage {...mehr} {...wilyWelt(menueWelt,smartAufschuebe)} ki=", "const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki="]),
   Object.freeze(["{(a.typ===\"urlaub\"||a.typ===\"krank\")&&<ImpaktVorschau geste={a.typ} antrag={a}", "{a.typ===\"urlaub\"&&<ImpaktVorschau geste=\"urlaub\" antrag={a}"]),
   // lot 4 : « Schicht absagen » — la question discrète sous le sélecteur de statut du Kasten ; clé éteinte : FolgenTor rend null, rien n'est chargé.
   Object.freeze([" import FolgenTor from \"../modules/zwillingFolgen/FolgenTor.jsx\";", ""]),

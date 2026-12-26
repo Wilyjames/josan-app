@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createElement as h } from "react"; import { renderToStaticMarkup as r } from "react-dom/server"; import fs from "node:fs";
 import AssistentFrage from "../../assistent/components/AssistentFrage.jsx";
 import WilyFaden from "../WilyFaden.jsx"; import Leiste, { TEAM_REITER } from "../buero/Leiste.jsx"; import { bueroFragen } from "../buero/fragen.js";
-import { WILY_ALLES_SCHALTER, wilyAllesAn, wilyAllesSetzen, wilyBueroSetzen } from "../schalter.js"; import { REITER } from "../../wilyPlattform1224/reiter.js";
+import { WILY_ALLES_SCHALTER, wilyAllesAn, wilyAllesSetzen, wilyBueroSetzen, wilyWelt } from "../schalter.js"; import { REITER } from "../../wilyPlattform1224/reiter.js";
 afterEach(() => { wilyAllesSetzen(null); wilyBueroSetzen(null); });
 const quelle = (f) => fs.readFileSync(new URL(f, import.meta.url), "utf8");
 
@@ -34,5 +34,18 @@ describe("« Frag Wily » : alles im Team", () => {
     const { ausfallVorbei } = await import("../../zwillingNacht/sofortTor.js"), S = await import("../schalter.js"), mit = { querySelector: () => null };
     S.wilyBueroSetzen(true); S.wilyAllesSetzen(false); expect(ausfallVorbei({ id: "a1" }, { querySelector: () => ({}) })).toBe(false); S.wilyAllesSetzen(true); expect(ausfallVorbei({ id: "a1" }, mit)).toBe(false); expect(ausfallVorbei(null, mit)).toBe(false);
     const { sofortVorbei } = await import("../../zwillingNacht/sofortZeigen.jsx"); expect(sofortVorbei({ id: "a1" })).toBe(false); S.wilyBueroSetzen(null); S.wilyAllesSetzen(null);
+  });
+  it("Team bekommt die Tagesliste und die drei Türen des Schirms « Wily » ; Schlüssel aus : nichts davon", async () => {
+    const { mitWilyTueren } = await import("../buero/tueren.js"), file = { a: 1 }, wege = [];
+    wilyBueroSetzen(true); wilyAllesSetzen(false); expect(wilyWelt(file, [])).toEqual({}); wilyAllesSetzen(true); expect(wilyWelt(file, [])).toEqual({ fileWelt: file, aufschuebe: [] });
+    const t = mitWilyTueren({ gehZu: (z) => wege.push(z.view), sende: 1 }); expect(t.sende).toBe(1); expect(t.ketteStarten({ kette: "abwesenheit", person: "Bruno Probe" })).toMatchObject({ ok: true, geoeffnet: "abwesenheiten" }); expect(t.ketteStarten({ kette: "x" })).toMatchObject({ ok: false });
+    expect(t.unterkunftEntscheiden({})).toMatchObject({ ok: true }); expect(wege).toEqual(["abwesenheiten", "unterkunft"]); expect(t.veilleSetzen({})).toMatchObject({ ok: false }); expect(mitWilyTueren(null)).toBe(null);
+    const app = fs.readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8"); expect(app).toContain("{...wilyWelt(menueWelt,smartAufschuebe)}"); for (const n of ["veilleSetzen:", "ketteStarten:", "unterkunftEntscheiden:"]) expect(app.split(n).length, n).toBe(2);
+  });
+  it("« ja » auf der Übersicht führt nichts Verdecktes aus : das Gespräch kommt zuerst nach vorn", async () => {
+    const { nurAufGezeigtes } = await import("../../assistent/unterwegs.js");
+    for (const q of ["ja", "Ja, bitte.", "ok", "mach das", "nein", "rückgängig", "Mach das rückgängig", "die erste", "Nummer 2", "alle"]) expect(nurAufGezeigtes(q), q).toBe(true);
+    for (const q of ["Was ist heute wichtig?", "Ja, trag Bruno Probe krank ein", "Nimm Bruno Probe aus dem Plan", "", "zwei Decken für Bruno Probe"]) expect(nurAufGezeigtes(q), q).toBe(false);
+    expect(quelle("../../assistent/components/AssistentFrage.jsx")).toMatch(/ohneBriefing && reiterWirt != null && reiter !== "gespraech" && faden\.length .{0,120}nurAufGezeigtes\(/);
   });
 });

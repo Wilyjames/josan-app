@@ -22,6 +22,7 @@ import { bueroFragen } from "./fragen.js";
 import { halterFuer } from "./gespraech.js";
 import Leiste from "./Leiste.jsx";
 import { endroitsFuer, linksFuer } from "./metier.js";
+import { mitWilyTueren } from "./tueren.js";
 import { zielDer } from "./ziel.js";
 import "./buero.css"; import "./alles.css";
 
@@ -53,9 +54,9 @@ function useBreit(ref) {
 }
 
 export default function WilyBuero({ wily, onZurueck }) {
-  const { type: Feld, props } = wily, kontext = props.kontext || {}, drole = kontext.drole || null, name = (kontext.person && kontext.person.name) || "";
+  const { type: Feld } = wily, [alles] = useState(wilyAllesAn), props = alles ? { ...wily.props, tueren: mitWilyTueren(wily.props.tueren, wily.props.sprache) } : wily.props, kontext = props.kontext || {}, drole = kontext.drole || null, name = (kontext.person && kontext.person.name) || "";
   const [nein, setNein] = useState(false), ctx = ctxBauen({ props }), jetzt = useRef(ctx); jetzt.current = ctx;
-  const ort = useRef(null), breit = useBreit(ort), stelle = useRef(null), ziehe = useRef(null), [alles] = useState(wilyAllesAn), halter = halterFuer(kontext.kontoId || drole), [vorher] = useState(() => halter.faden().filter((x) => !x.briefing && !x.beginnt));
+  const ort = useRef(null), breit = useBreit(ort), stelle = useRef(null), ziehe = useRef(null), halter = halterFuer(kontext.kontoId || drole), [vorher] = useState(() => halter.faden().filter((x) => !x.briefing && !x.beginnt));
   const zeigen = useCallback((ziel) => setNein(!stadtTuer(jetzt.current, ziel)), []);
   const geh = useCallback((ziel) => { if (ziel) { zeigen(ziel); return; } teilSetzen(UEBERBLICK); const t = jetzt.current.tueren; if (t && t.gehZu) t.gehZu({ view: "mein_zwilling" }); }, [zeigen]);
   useEffect(() => { const w = document.documentElement; if (!alles || breit === null) return undefined; w.setAttribute("data-wily-team", breit ? "breit" : "schmal"); return () => w.removeAttribute("data-wily-team"); }, [alles, breit]);   // die Karte « Ersatzplan für … » (zwillingNacht/Sofort.jsx) weicht dem Feld aus : alles.css
