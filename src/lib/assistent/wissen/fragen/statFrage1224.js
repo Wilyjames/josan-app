@@ -133,7 +133,7 @@ export function statFrage(f, woerter = null) {
   if (spec.wochenende) return null;
   if (keinAuftrag) return uebrigeWorte(t, namen, funktionen).filter((x) => !/^(?:hatten|auftrag|auftrage|einsatz|kunden?|auftraggeber|schicht)$/.test(x)).length ? null : { ...spec, je: "kunde", namen: [], zeiten: warZeit ? zeiten.slice(0, 1) : [jahrP(J)], vergleich: false, keinAuftrag: true, stark: true, warZeit: true };
   if (spec.art.includes("lohn") && (je || namen.length)) return null;   // Arbeitskosten gibt es hier nur für die ganze Firma
-  if (spec.pro) { spec.je = null; spec.schnitt = null; } if (spec.keinUmsatz) spec.je = "baustelle"; if (je === "monat" && spec.auf && massen[0] === "gewinn") spec.auf = /\bschlechtest|\bschwachst|\bwenigst|\bkleinst/.test(t);
+  if (spec.pro) { if (!(spec.pro === "stunde" && massen.length === 1 && massen[0] === "umsatz" && ["baustelle", "kunde", "auftrag"].includes(spec.je))) spec.je = null; spec.schnitt = null; } if (spec.keinUmsatz) spec.je = "baustelle"; if (je === "monat" && spec.auf && massen[0] === "gewinn") spec.auf = /\bschlechtest|\bschwachst|\bwenigst|\bkleinst/.test(t);
   if (quartale && je === "monat") spec.quartale = true;
   const lang = warZeit && zeiten.some((p) => ["quartal", "jahr", "monate"].includes(p.art) || (p.art === "tag" && geld));
   // stark : was der Leser eines einzelnen Wortes nicht kann (lange Zeiten, mehrere Größen oder Namen, Anteil, Schnitt, Datei) ; sonst nur, wenn es keinen solchen Leser gibt
