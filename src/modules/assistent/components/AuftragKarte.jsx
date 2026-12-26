@@ -139,7 +139,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
       {lauf && widerrufbar && stand === "lauf" ? (
         <div className="jab-zurueck" data-anker="assistent.befehl.zurueck-vorschau">
           <p className="jab-sub">{tt("Rückgängig machen hieße:")}</p>
-          <ol className="jab-vorschau">{retour.map((r, i) => <li key={i}>{tt(r.text)}</li>)}</ol>
+          <ol className="jab-vorschau">{[...retour.reduce((m, r) => m.set(r.text, (m.get(r.text) || 0) + 1), new Map())].map(([text, n]) => <li key={text}>{tt(text)}{n > 1 ? ` (${n}×)` : ""}</li>)}</ol>
           {typeof onZurueck === "function"
             ? <button type="button" className="ja-btn" data-anker="assistent.befehl.zurueck" disabled={busy} onClick={onZurueck}>{tt("Ja, rückgängig machen")}</button>
             : null}
