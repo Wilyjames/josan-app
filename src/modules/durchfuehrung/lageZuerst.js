@@ -6,15 +6,19 @@
 //  · UNE CAUSE = UNE LIGNE, et chaque Einsatz ouvert n'est que dans UNE cause : la somme des lignes « à constater »
 //    est le nombre « Noch offen » de l'écran. `eintraege` est la liste exacte derrière le nombre.
 //  · Une réponse que l'app n'a pas se dit ; rien n'est inventé.
-//  Les suites pour la paie sont celles du code d'aujourd'hui : sans constat, une Schicht confirmée compte comme
-//  prévue (lib/woche.js, durchfuehrungStatus) ; non confirmée, elle n'est pas payée ; Krank ET Schicht le même jour
+//  Les suites pour la paie sont celles de la paie elle-même (JUMEAU-2 26.12) : depuis le 01.10.2026, une Schicht confirmée
+//  sans constat NI Ist-Zeit freigegeben n'est PAS payée (lib/lohn.js, konstatOffen, D2) ; avant, comme prévue ; non confirmée, elle n'est pas payée ; Krank ET Schicht le même jour
 //  se paient tous les deux (pruefassistent.js, « abwesend_mit_stunden »), sauf sous lohn:krank_tag_antwort_1224 : une seule fois.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js"; import { krankTagAn } from "../../lib/krankTagAntwort1224.js";
-import { DAYS_S, isoDay } from "../../lib/dates.js";
+import { DAYS_S, isoDay } from "../../lib/dates.js"; import { KONSTAT_PFLICHT_AB, istEinsatz } from "../../lib/lohn.js";
 
 export const LAGE_ZUERST_SCHALTER = "durchfuehrung:lage_zuerst_1223";
 export function lageZuerstAn() { try { return schalterAn(LAGE_ZUERST_SCHALTER) === true; } catch { return false; } }
+
+/** La paie retient-elle cette Schicht tant que personne ne l'a constatée ? La règle D2 (lib/lohn.js), dite aussi pour aujourd'hui. `rec` : son Ist-Zeit. */
+export function wartetAufLohn(z, rec = null) { const t = z && z.datum ? isoDay(z.datum) : ""; return !!t && t >= KONSTAT_PFLICHT_AB && !istEinsatz(z, rec, t).ist; }
+const BIS_FESTGESTELLT = "bis sie festgestellt oder die Ist-Zeit freigegeben ist";
 
 export const zeilenId = (z) => `${z.name}|${z.schichtKey}`;
 const ZWEI = (n) => String(n).padStart(2, "0");
@@ -50,9 +54,11 @@ const einsaetze = (n) => `${n} ${n === 1 ? "Einsatz" : "Einsätze"}`;
  *  @param abwesend   (z) => Antrag | null
  *  @param statusVon  (z) => { st, grund } | undefined — la Zusage
  *  @param gesperrt   (z) => bool — mois clos : jamais dans le geste en lot
+ *  @param istVon     (z) => { st, von, bis, abrechnung } | null — l'Ist-Zeit de la Schicht
  *  @param heute      groupes d'aujourd'hui déjà commencés, pas finis : [{ bi, tag, baustelle, beginn, personen:[{name, da}] }]
  */
-export function durchfuehrungLage({ liste = [], abwesend = () => null, statusVon = () => null, gesperrt = () => false, heute = [] } = {}) {
+export function durchfuehrungLage({ liste = [], abwesend = () => null, statusVon = () => null, gesperrt = () => false, istVon = () => null, heute = [] } = {}) {
+  const wartet = (z) => wartetAufLohn(z, istVon(z)), minVon = (l) => l.reduce((n, z) => n + (Number.isFinite(+z.net) ? +z.net : 0), 0);
   const offen = liste.filter((z) => z.status !== "durchgefuehrt" && z.status !== "nicht_durchgefuehrt");
   const topf = { krank: [], frei: [], abgelehnt: [], ohneAntwort: [], zu: [], rest: [] };
   for (const z of offen) {
@@ -69,14 +75,14 @@ export function durchfuehrungLage({ liste = [], abwesend = () => null, statusVon
     faelle.push({ id, gruppe: "woche", anzahl: zeilen.length, einheit: zeilen.length === 1 ? "Einsatz" : "Einsätze", minuten, eintraege: zeilen.map(zeilenId), posten: zeilen.map((z) => ({ id: zeilenId(z), text: postenText(z) })), bis: "zum Monatsabschluss",
       wen: `${namenText(zeilen)} · ${ortText(zeilen)}`, seit: enden.length ? zeitText(enden[0]) : "", ...x(minuten) });
   };
-  const zugesagt = topf.krank.filter((z) => !z.unbestaetigt), zugesagtMin = zugesagt.reduce((n, z) => n + (Number.isFinite(+z.net) ? +z.net : 0), 0);
+  const zugesagt = topf.krank.filter((z) => !z.unbestaetigt && !wartet(z)), zugesagtMin = zugesagt.reduce((n, z) => n + (Number.isFinite(+z.net) ? +z.net : 0), 0);
   fall("krank", topf.krank, () => ({ was: `${einsaetze(topf.krank.length)} trotz Krankmeldung noch offen`,
     warum: "Krankmeldung angenommen, die Schicht steht noch im Plan",
-    folge: zugesagt.length && krankTagAn() ? "Der Tag wird nur einmal bezahlt; bis zur Antwort lässt sich der Monat nicht abschließen" : zugesagt.length ? `${zugesagt.length < topf.krank.length ? `Bei ${zugesagt.length} von ${topf.krank.length} rechnet der Lohn` : "Der Lohn rechnet"} Krank und Schicht für denselben Tag (${stundenText(zugesagtMin)}), der Monat lässt sich nicht abschließen` : "Die Schicht bleibt ohne Feststellung",
+    folge: krankTagAn() && topf.krank.some((z) => !z.unbestaetigt) ? "Der Tag wird nur einmal bezahlt; bis zur Antwort lässt sich der Monat nicht abschließen" : zugesagt.length ? `${zugesagt.length < topf.krank.length ? `Bei ${zugesagt.length} von ${topf.krank.length} rechnet der Lohn` : "Der Lohn rechnet"} Krank und Schicht für denselben Tag (${stundenText(zugesagtMin)}), der Monat lässt sich nicht abschließen` : "Die Schicht bleibt ohne Feststellung",
     tun: { art: "liste", text: krankTagAn() ? "Öffnen und sagen, ob gearbeitet wurde" : "Öffnen und „Nicht durchgeführt“ wählen", dran: "Einsatzleitung" }, woher: "aus den genehmigten Anträgen" }));
   fall("frei", topf.frei, () => ({ was: `${einsaetze(topf.frei.length)} trotz genehmigtem Frei noch offen`,
     warum: "Urlaub oder Abwesenheit genehmigt, die Schicht steht noch im Plan",
-    folge: "Ohne Klärung zählt der Tag als Arbeit",
+    folge: topf.frei.every((z) => z.unbestaetigt || wartet(z)) ? "Bis zur Klärung zählt der Tag nicht als Arbeit, auch wenn doch gearbeitet wurde" : "Ohne Klärung zählt der Tag als Arbeit",
     tun: { art: "liste", text: "Öffnen und klären, wer da war", dran: "Einsatzleitung" }, woher: "aus den genehmigten Anträgen" }));
   fall("abgelehnt", topf.abgelehnt, (m) => {
     const g = [...new Set(topf.abgelehnt.map((z) => String((statusVon(z) || {}).grund || "").trim()).filter(Boolean))];
@@ -89,7 +95,7 @@ export function durchfuehrungLage({ liste = [], abwesend = () => null, statusVon
     warum: "Die Schicht wurde nie bestätigt", folge: `${stundenText(m)} bleiben ohne Lohn, auch wenn gearbeitet wurde`,
     tun: { art: "liste", text: "Öffnen und feststellen, wer da war", dran: "Einsatzleitung" }, woher: "aus der Bestätigung" }));
   fall("rest", topf.rest, (m) => ({ was: `${einsaetze(topf.rest.length)} beendet, Durchführung nicht festgestellt`,
-    warum: "Zugesagt und beendet, niemand hat sie festgestellt", folge: `${stundenText(m)} zählen wie geplant in den Lohn, auch wenn jemand gefehlt hat`,
+    warum: "Zugesagt und beendet, niemand hat sie festgestellt", folge: ((l) => (!l.length ? `${stundenText(m)} zählen in den Lohn, auch wenn jemand gefehlt hat` : `${l.length < topf.rest.length ? `${stundenText(minVon(l))} von ${stundenText(m)}` : stundenText(m)} bleiben ohne Lohn, ${BIS_FESTGESTELLT}`))(topf.rest.filter(wartet)),
     tun: { art: "alle", text: topf.rest.length === 1 ? "Als durchgeführt bestätigen" : `Alle ${topf.rest.length} als durchgeführt bestätigen`, dran: "Einsatzleitung" }, woher: "aus Plan und Bestätigung" }));
   fall("monat_zu", topf.zu, () => ({ was: `${einsaetze(topf.zu.length)} in einem abgeschlossenen Monat ohne Feststellung`,
     warum: "Der Monat wurde vorher abgeschlossen", folge: "Jede Änderung ist eine Korrektur und braucht einen Grund",

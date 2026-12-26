@@ -5,7 +5,7 @@ import { lnZeitraumEinstellung, lnZeitraumNormieren, lnZeitraumSchluessel } from
 let rpc = async (name, args) => { const { supabase } = await import("../supabase.js"), { data, error } = await supabase.rpc(name, args); if (error) throw error; return data; };
 /** Nur Bänke. */
 export function lnZeitraumRpcErsetzen(fn) { rpc = fn; }
-const GRUND = { 42501: "Den LN-Zeitraum stellt das LN-Management ein.", 40001: "Der LN-Zeitraum wurde inzwischen geändert. Es wird nichts überschrieben.", 22023: "Dieser Zeitraum geht nicht. Bitte Von und Bis prüfen." };
+const GRUND = { 42501: "Den LN-Zeitraum stellt das LN-Management ein.", PT409: "Der LN-Zeitraum wurde inzwischen geändert. Es wird nichts überschrieben.", 40001: "Der LN-Zeitraum wurde inzwischen geändert. Es wird nichts überschrieben.", 22023: "Dieser Zeitraum geht nicht. Bitte Von und Bis prüfen." };
 
 /** Liest dieses Konto die Stammdaten nur zum Teil ? */
 export const lnZeitraumEigeneTuer = () => { try { return !!window.storage.alsTeilGelesen("app:stammdaten"); } catch { return false; } };

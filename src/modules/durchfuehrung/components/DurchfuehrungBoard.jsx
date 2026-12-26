@@ -45,7 +45,7 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js"; import { KRANK_DF_GLOCKE_NICHT_GESENDET } from "../../abwesenheit/krankDfTexte.js";   // N4 (13.12)
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx"; import AblehnungKorrigieren from "../../bestaetigung/components/AblehnungKorrigieren.jsx"; import { useBestaetigung } from "../../bestaetigung/hooks.js";   // HOTFIX 10.11.2026 (Proprietaire) : une Schicht refusée puis travaillée — la ligne où on clique « Durchgeführt » porte aussi le geste qui corrige le refus (même ligne : les numéros de ce fichier sont cités par LAUF-4)
-import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { DURCH_KEY } from "../logic.js"; import { nochOhneLohn, abwesendeNamen, MASSE_ABWESEND_SCHALTER } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { sGet } from "../../../lib/storage.js"; import LageZuerst from "./LageZuerst.jsx"; import { lageZuerstAn, durchfuehrungLage, heuteLaufend } from "../lageZuerst.js"; import { praesenzVergleich } from "../../ln/klaerung.js"; import { dayDate } from "../../../lib/dates.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // T28 (12.11) : la panne n'est pas « rien »
+import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { DURCH_KEY } from "../logic.js"; import { nochOhneLohn, abwesendeNamen, MASSE_ABWESEND_SCHALTER } from "../bestaetigenPruefung.js"; import { befundKarte } from "../../zeitbefund/leser.js"; import { absageBleibtAn, abgesagtSatz, mitAbsageFrage } from "../absageTor1226.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { sGet } from "../../../lib/storage.js"; import LageZuerst from "./LageZuerst.jsx"; import { lageZuerstAn, durchfuehrungLage, heuteLaufend } from "../lageZuerst.js"; import { praesenzVergleich } from "../../ln/klaerung.js"; import { dayDate } from "../../../lib/dates.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // r3638 · K1-BAU-MATUX : die gemeinsame Kachel — `onOpen` macht sie klickbar (Tastatur, Fokus, Zeiger).
 const Kpi = KpiKachel;
@@ -97,7 +97,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const maIdVon = (name) => { const m = maByName(sd, name); return (m && m.id) || null; };
   // §5.2 — les clôtures de mois : lues AVANT le retour anticipé, sinon le
   // hook ne s'appellerait pas au même rang à chaque rendu.
-  const abwQ = useQuery({ queryKey: ["antraege", "durchfuehrung"], queryFn: () => sGet("state:antraege", []) }); const zusatzQ = useQuery({ queryKey: ZEITBEFUND_QK, queryFn: () => zeitbefundRepository.list(), enabled: krankTagAn() }); /* A6 1224 : les décomptes, pour dire ce que la paie compte */ const abschluesse = useQuery({ queryKey: ["abschluss"], queryFn: () => abschlussRepository.list() });
+  const abwQ = useQuery({ queryKey: ["antraege", "durchfuehrung"], queryFn: () => sGet("state:antraege", []) }); const zusatzQ = useQuery({ queryKey: ZEITBEFUND_QK, queryFn: () => zeitbefundRepository.list(), enabled: krankTagAn() || lageZuerstAn() }); /* A6 1224 : les décomptes, pour dire ce que la paie compte */ const abschluesse = useQuery({ queryKey: ["abschluss"], queryFn: () => abschlussRepository.list() });
 
   if (!week) return <div className="empty">{tt("Keine Woche geladen.")}</div>;
 
@@ -227,19 +227,19 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const imAbschluss = (z) => geschlosseneMonate.includes(isoDay(z.datum).slice(0, 7));
   // §5.2 — ce que le geste de masse peut réellement faire : les Schichten
   // d'un mois clos exigent un motif par ligne, elles n'y entrent pas.
-  const ohneAbwesende = (() => { try { return schalterAn(MASSE_ABWESEND_SCHALTER) === true; } catch { return false; } })();   /* A2-TERRAIN 1223 : la même règle que « Situation bestätigen » (deckung.js) */ const keineOffenText = df.liste.some((z) => z.status === "offen" && !imAbschluss(z)) ? "Offen sind nur Schichten von Personen, die laut Antrag abwesend sind — einzeln feststellen." : "Alle offenen Schichten liegen in einem abgeschlossenen Monat — einzeln mit Grund erfassen."; /* A6 1224 : la vraie raison */ const machbareOffene = df.liste.filter((z) => z.status === "offen" && !imAbschluss(z) && !(ohneAbwesende && abwesend(z)));
+  const hatAbgesagt = (z) => absageBleibtAn() && (best.statusMap.get(z.id) || {}).st === "abgelehnt", abgesagtOffen = df.liste.filter((z) => z.status === "offen" && !imAbschluss(z) && hatAbgesagt(z)); const ohneAbwesende = (() => { try { return schalterAn(MASSE_ABWESEND_SCHALTER) === true; } catch { return false; } })();   /* A2-TERRAIN 1223 : la même règle que « Situation bestätigen » (deckung.js) */ const keineOffenText = abgesagtOffen.length ? "Offen sind nur Schichten von Personen, die abgesagt haben oder abwesend sind — einzeln feststellen." : df.liste.some((z) => z.status === "offen" && !imAbschluss(z)) ? "Offen sind nur Schichten von Personen, die laut Antrag abwesend sind — einzeln feststellen." : "Alle offenen Schichten liegen in einem abgeschlossenen Monat — einzeln mit Grund erfassen."; /* A6 1224 : la vraie raison */ const machbareOffene = df.liste.filter((z) => z.status === "offen" && !imAbschluss(z) && !(ohneAbwesende && abwesend(z)) && !hatAbgesagt(z));
 
   const setze = async (z, status, extra = {}) => { const lk = zeilenId(z); if (laeuft.current.has(lk)) return false; laeuft.current.add(lk);   // MOD-DF-1111 ④ : le second tap n'est pas un second geste · ③ : rend `true` quand c'est écrit, `false` quand c'est refusé
     try {
-      const erg = await durchfuehrungAbschliessen({
+      const erg = await mitAbsageFrage(zeileText(z), (mit) => durchfuehrungAbschliessen({
         tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey, planRef: planRefVon(z),
         status, akteur, drole, baustelle: z.baustelle, overrides: schreibRechte || (sd && sd.schreibrechte) || null,   // FAUTE-A2-partiels-26 : les mêmes surcharges que `darf` (lues par la commande sous EIN)
         datumLabel: z.datum ? dateLabel(z.datum) : "",
         // §5.2 : la commande doit pouvoir juger — sans la DATE elle ne sait
         // pas si le mois est clos, sans le PROFIL elle ne sait pas qui écrit.
         schichtDatum: z.datum ? isoDay(z.datum) : "",
-        ...extra,
-      });
+        ...extra, ...mit,
+      }), undefined, status === "durchgefuehrt" && z.status !== status && hatAbgesagt(z)); if (erg && erg.nein) return false;
       toast && toast("✓ " + tt(durchMeta(status).label)); const km = erg && erg.ergebnis && erg.ergebnis.krankmeldung; if (km && km.benachrichtigt === false) toast && toast(tt(KRANK_DF_GLOCKE_NICHT_GESENDET), "warn"); return true;   // N4 (13.12, app-A MOYEN) : la Verwaltung non sonnée (cloche tombée) — l'écran le DIT
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); return false; } finally { laeuft.current.delete(lk); }
   };
@@ -306,7 +306,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     if (!await frage({
       titel: tt("Alle noch offenen Schichten als durchgeführt bestätigen?"), gefahr: false,
       text: `${offene.length} ${tt("Schicht(en)")}`,
-      details: [...new Set(offene.map((o) => o.name).filter(Boolean))].join(", ") + nochOhneLohn(offene, tt("Nicht bestätigt, Lohn erst nach Bestätigung"), (o) => `${tt(DAYS_S[o.tag])} ${o.datum ? dateLabel(o.datum) : ""}`) + abwesendeNamen(offene, abwesend, tt("Laut genehmigtem Antrag abwesend"), (o) => `${tt(DAYS_S[o.tag])} ${o.datum ? dateLabel(o.datum) : ""}`) || undefined,   // A2-TERRAIN 1223 : le oui en lot ne lève pas une Ablehnung ; la boîte nomme qui restera sans paie
+      details: [...new Set(offene.map((o) => o.name).filter(Boolean))].join(", ") + nochOhneLohn(offene, tt("Nicht bestätigt, Lohn erst nach Bestätigung"), (o) => `${tt(DAYS_S[o.tag])} ${o.datum ? dateLabel(o.datum) : ""}`) + abwesendeNamen(offene, abwesend, tt("Laut genehmigtem Antrag abwesend"), (o) => `${tt(DAYS_S[o.tag])} ${o.datum ? dateLabel(o.datum) : ""}`) + (!Array.isArray(nur) && abgesagtOffen.length ? `\n\n⚠ ${abgesagtSatz(abgesagtOffen)}` : "") || undefined,   // A2-TERRAIN 1223 : le oui en lot ne lève pas une Ablehnung ; la boîte nomme qui restera sans paie
       okLabel: tt("Alle bestätigen"),
     })) return;
     try {
@@ -315,7 +315,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       // Schichten non traitées ferait croire que tout est fait.
       const ueber = (res && res.uebersprungen ? res.uebersprungen.length : 0);
       toast && toast("✓ " + tt("Alle als durchgeführt erfasst") + ` (${(res && res.anzahl) || 0})`
-        + (ueber ? ` · ${ueber} ${tt("aus abgeschlossenen Monaten übersprungen")}` : "") + (res && res.geaendert && res.geaendert.length ? ` · ${tt("inzwischen anders festgestellt, nicht überschrieben")}: ${res.geaendert.map((g) => g.name).join(", ")}` : ""));   // FAUTE-A2-partiels-22
+        + (ueber ? ` · ${ueber} ${tt("aus abgeschlossenen Monaten übersprungen")}` : "") + (res && res.geaendert && res.geaendert.length ? ` · ${tt("inzwischen anders festgestellt, nicht überschrieben")}: ${res.geaendert.map((g) => g.name).join(", ")}` : "") + (res && res.abgesagt ? ` · ${abgesagtSatz(res.abgesagt)}` : ""));   // FAUTE-A2-partiels-22
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); }
   };
 
@@ -331,7 +331,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           {" "}{tt("Eine Änderung daran ist eine Korrektur: Grund ist Pflicht, sie wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — und „Alle als durchgeführt“ lässt diese Schichten aus.")}
         </div>}
 
-      {befundeDa && lageZuerstAn() && <LageZuerst darf={darf} busy={df.busy} onListe={(f) => { setFilter({ nur: f.eintraege }); hinZu('[data-anker="df.zeilen"]'); }} onAlle={(f) => alleBestaetigen(f.eintraege)} onPraesenz={(f) => hinZu(`[data-praesenz="${f.ziel.bi}|${f.ziel.tag}"]`)} lage={durchfuehrungLage({ liste: df.liste, abwesend, gesperrt: imAbschluss, statusVon: (z) => best.statusMap.get(z.id), heute: heuteLaufend(praesenzVergleich(week, { ist, anwesen, durchfuehrung: df.state }), (t) => dayDate(week.monday, t)) })} />}{/* §5.2 — LA VUE D'ENSEMBLE. Le chiffre qui compte n'est pas « combien
+      {befundeDa && lageZuerstAn() && <LageZuerst darf={darf} busy={df.busy} onListe={(f) => { setFilter({ nur: f.eintraege }); hinZu('[data-anker="df.zeilen"]'); }} onAlle={(f) => alleBestaetigen(f.eintraege)} onPraesenz={(f) => hinZu(`[data-praesenz="${f.ziel.bi}|${f.ziel.tag}"]`)} lage={durchfuehrungLage({ liste: df.liste, abwesend, gesperrt: imAbschluss, statusVon: (z) => best.statusMap.get(z.id), istVon: ((k) => (z) => k.istFuer({ ...z, date: z.datum, monday: week.monday, weekTag: week.tag }))(befundKarte({ ist: ist || {}, zusatz: zusatzQ.data || {} })), heute: heuteLaufend(praesenzVergleich(week, { ist, anwesen, durchfuehrung: df.state }), (t) => dayDate(week.monday, t)) })} />}{/* §5.2 — LA VUE D'ENSEMBLE. Le chiffre qui compte n'est pas « combien
           sont vertes » mais QUEL MOTIF revient : trente Schichten bloquées
           sur le même point ne sont pas trente oublis, c'est un défaut de
           processus. */}
@@ -492,7 +492,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
               disent, sinon la liste passerait pour complète. */}
           {df.abgesagt.length > 0 && (
             <div className="fns" style={{ marginTop: "var(--sp-2)" }}>
-              🚫 {df.abgesagt.length} {tt("abgesagte Schicht(en) — nicht feststellbar")}
+              🚫 {df.abgesagt.length} {tt(df.abgesagt.length === 1 ? "Schicht storniert oder ausgefallen, hier ist nichts festzustellen" : "Schichten storniert oder ausgefallen, hier ist nichts festzustellen")}
               {": "}{[...new Set(df.abgesagt.map((z) => z.name))].join(", ")}
             </div>
           )}
