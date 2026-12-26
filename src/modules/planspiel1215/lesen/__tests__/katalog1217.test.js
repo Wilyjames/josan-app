@@ -36,7 +36,7 @@ describe("D1 · catalogue 1217 pour la ville", () => {
   });
   it("table 1216 → 1217 : chaque id 1216 a sa ligne ; « ohne Gegenstück » sans cible inventée", () => {
     // KATALOG_1217 = la copie gelée du 22.12. (clé AUS) : elle ne peut pas porter un Ablauf 1216 né depuis ; il est nommé ici, le fichier vivant les a tous
-    const seither = ["d4_verwaltung_einsatz_freigabe"], ids = V2_1216.ablaeufe.map((a) => a.id);
+    const seither = ["d4_verwaltung_einsatz_freigabe", "d6_bestaetigung_zusagen_nachziehen"], ids = V2_1216.ablaeufe.map((a) => a.id);
     for (const [kat, soll] of [[KATALOG_D1_QUELLEN.K1217_NEU, ids], [KATALOG_1217, ids.filter((id) => !seither.includes(id))]]) {
       expect(Object.keys(kat.passage).sort()).toEqual([...soll].sort());
       const ziel = new Set(kat.ablaeufe.map((a) => a.id));
