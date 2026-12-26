@@ -1,0 +1,17 @@
+// WILY · IST DAS EINE FRAGE ? (Z1, 26.12.2026) — drei Fälle, in denen « wer », « was » oder ein allgemeinerer Leser einen Auftrag von Fuhrpark, Kraftstoff oder Material wegnahm. PUR.
+import { orteIm, orteImSatz } from "../handelnBueroHilfe.js";
+/** « Kannst du für den Kleinwagen 8 die Reparatur anmelden, die muss noch wer genehmigen » : « wer » heißt hier « jemand ». */
+export const bittetNur = (q) => /^(?:kannst|könntest|würdest)\s+du\s/iu.test(q) && !/\?\s*$|(?:^|\s)(?:sagen|zeigen|sehen|schauen|nachsehen|erklären|prüfen|wissen|verraten|rausfinden)(?!\p{L})/iu.test(q);
+/** « Was Linus da eingereicht hat, übernehmen wir nicht » : das ist entschieden, nicht gefragt. */
+export const wirNicht = (q) => /^was\s[^,?]+,\s(?:.*\s)?(?:übernehmen|zahlen|bezahlen|nehmen|erstatten|akzeptieren)\s+wir\s+(?:so\s+)?(?:nicht|nich|net|ned)(?!\p{L})/iu.test(q);
+const BEDARF = /^(?:Bedarf|Welcher Artikel)/u, AN = /(?:^|[\s,])(?:forder|frag)\p{L}*\s(?:(?!(?:bei|ob|nach|wer|wann|wie)\s)[^,.])*?(?:an|o)(?=[\s,.!]|$)/iu, LAGER = /(?:^|\s)lager\s+soll\s|^(?:sag|gib|meld|schreib)\p{L}*\s+(?:(?:im|dem|ans|ins|an\s+das|bitte|mal)\s+)*lager(?!\p{L})/iu;
+/** Wily hat schon die richtige Rückfrage : das Material fehlt (« fordere vier Helme an », « sag im Lager, mein Team braucht … ») oder die Miete läuft weiter (« Mietklo Testdorf verlängern » verlängerte die Baustelle). */
+export const anfragt = (q, w) => (w.kopf === "Meldung zum Material erledigen" || /^Beleg von .+: Betrag falsch$/u.test(w.kopf || "") ? true : w.kopf === "Mietmaterial" ? /verläng|länger|bleib/iu.test(q) : BEDARF.test(w.kopf || "") && (AN.test(q) || LAGER.test(q)));
+/** « Fordere vier Helme an », und Helme stehen nicht in der Materialliste : es wurde eine Erinnerung an niemanden. Personen, Papiere und Geld fordert man anders an. */
+const ZAHL = ["ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"], FORDERT = /^(?:[Bb]itte\s+)?(?:[Ff]order|[Ff]rag)\p{L}*\s+(?:(?:mir|uns|bitte|mal|noch|für\s+uns)\s+)*(\d{1,4}|eine?n?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)\s+(?:(?:neue|weitere)n?\s+)?(\p{Lu}[\p{L}-]{3,})(?:\s+(?:für|nach|auf|in)\s+(.{3,40}?))?\s+an(?:\s+(?:für|nach|auf|in)\s+(.{3,40}?))?[\s.!]*$/u;
+const KEIN_DING = /(?:beleg|quittung|protokoll|unterschrift|nachweis|schein|unterlage|dokument|papier|rechnung|krankmeldung|bescheinigung|vertrag|ausweis|zeugnis|rückgabe|zahlung|geld|euro|angebot|mitarbeiter|person|helfer|leute|mann|kollege|sicherungsposten|sipo|aufsicht|vertretung|ersatz|fahrer|fahrzeug|wagen|auto|kombi|bus|stunden|tag|woche|foto|bericht|antwort|freigabe|genehmigung|sperrpause|zugang|schulung|termin|zimmer|bett)(?:e|en|er|n|s|es)?$/iu;
+export function fordertAn(q, { welt, kontext } = {}) {
+  if (!["material", "einsatzleiter", "chefin", "master"].includes((kontext || {}).drole)) return null; const m = FORDERT.exec(String(q || "").trim()); if (!m || KEIN_DING.test(m[2])) return null; const o = orteImSatz(q, welt), alle = [...new Set(orteIm(welt))]; if ((m[3] || m[4]) && o.length !== 1) return null;
+  const n = /^\d/u.test(m[1]) ? Number(m[1]) : /^ein/iu.test(m[1]) ? 1 : ZAHL.indexOf(m[1].toLowerCase()) + 1; if (!n || (!o.length && !alle.length)) return null; const satz = (ort) => `Lege den Bedarf für ${ort} an: ${n} ${m[2]}`;
+  return o.length === 1 ? { satz: satz(o[0]) } : { kopf: "Bedarf anlegen", frage: "Für welche Baustelle?", chips: alle.slice(0, 6).map((ort) => ({ text: ort, frage: satz(ort) })) };
+}

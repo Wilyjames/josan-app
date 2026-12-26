@@ -10,7 +10,7 @@ import { txt, klein } from "../handelnBueroHilfe.js";
 import { tage, funktionen, glatt } from "./planWorte.js"; import { nichtHier } from "./bueroSaetze.js";
 import { leute, orte, teile, schichtenDer, namenDort, planWochen, ohneGrund, FUELL } from "./planOrdres.js";
 
-const FREMD = /\b(?:bescheid|nachricht\p{L}*|adresse|unterkunft|zimmer|bett|bus|auto|fahr\p{L}*|urlaub\p{L}*|krank\p{L}*|rechnung\p{L}*|aufgabe\p{L}*|material\p{L}*|lohn\p{L}*|schulung\p{L}*|projekt\p{L}*|vertrag\p{L}*|mangel|mängel|unfall\p{L}*)(?!\p{L})/iu;
+const FREMD = /\b(?:bescheid|nachricht\p{L}*|\p{L}*beleg\p{L}*|quittung\p{L}*|tank\p{L}*|adresse|unterkunft|zimmer|bett|bus|auto|fahr\p{L}*|urlaub\p{L}*|krank\p{L}*|rechnung\p{L}*|aufgabe\p{L}*|material\p{L}*|lohn\p{L}*|schulung\p{L}*|projekt\p{L}*|vertrag\p{L}*|mangel|mängel|unfall\p{L}*)(?!\p{L})/iu;
 const WT = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"], lang = (iso) => `${WT[new Date(`${iso}T12:00:00Z`).getUTCDay()]}, ${anzeigeTag(iso)}`;
 const und = (l) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} und ${l.at(-1)}`), am = (iso) => `am ${und(iso.map(anzeigeTag))}`;
 
