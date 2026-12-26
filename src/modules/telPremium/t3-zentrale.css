@@ -114,6 +114,8 @@
     color: var(--tp-tinte);
     font-size: max(1rem, var(--tp-fs-text)); /* 1rem : pas de zoom iOS au focus */
   }
+  /* 26.12. : « HH:MM » se lit en entier à 360 (la flèche de la liste prend sa place à droite) */
+  html[data-tel-premium] body:not(:has(.maapp)) .tb-modul .tb-tag-zeit > input.tb-feld-text.tb-feld-text { padding-inline: var(--tp-s1); }
   /* Boutons : pas pleine largeur sans raison, une seule action principale (or) par bloc */
   html[data-tel-premium] body:not(:has(.maapp)) :is(.tb-knopf, .tb-knopf-prim) {
     min-height: var(--tp-ziel);
