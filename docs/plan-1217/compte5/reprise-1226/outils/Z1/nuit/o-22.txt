@@ -1,0 +1,11 @@
+{"aus":false,"schritt":"eingang","pannen":96,"ms":63,"laden":40,"cpu":132,"kb":135}
+{"aus":false,"schritt":"scheibe","ab":0,"bis":9,"von":96,"ms":737,"laden":41,"cpu":1662,"kb":135}
+{"aus":false,"schritt":"scheibe","ab":9,"bis":20,"von":96,"ms":725,"laden":39,"cpu":1707,"kb":135}
+{"aus":false,"schritt":"scheibe","ab":20,"bis":29,"von":96,"ms":738,"laden":39,"cpu":1669,"kb":135}
+{"aus":false,"schritt":"scheibe","ab":29,"bis":39,"von":96,"ms":727,"laden":42,"cpu":1636,"kb":135}
+{"aus":false,"schritt":"scheibe","ab":39,"bis":50,"von":96,"ms":710,"laden":40,"cpu":1640,"kb":135}
+{"aus":false,"schritt":"scheibe","ab":50,"bis":61,"von":96,"ms":735,"laden":39,"cpu":1738,"kb":135}
+{"aus":false,"schritt":"scheibe","ab":61,"bis":72,"von":96,"ms":712,"laden":39,"cpu":1730,"kb":135}
+{"aus":false,"schritt":"scheibe","ab":72,"bis":84,"von":96,"ms":705,"laden":39,"cpu":1548,"kb":135}
+{"aus":false,"schritt":"scheibe","ab":84,"bis":94,"von":96,"ms":707,"laden":39,"cpu":1554,"kb":135}
+{"aus":false,"schritt":"scheibe","ab":94,"bis":96,"von":96,"ms":334,"laden":40,"cpu":757,"kb":135}
