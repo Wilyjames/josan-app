@@ -12,8 +12,9 @@ const LEITI = window.LEITI = (() => {
   let OFFEN = null, lageAlt = null, lageNeu = null;
   const offenLesen = () => { if (AN.zahl()) return false; const z = R.ziel('woche'); if (!z || !z.gelesen) return false; const eo = ZUSATZ.kern.eo || {}, l = [...L(z.stunden).filter(x => x.off > 0).map(x => ({ ...x, gr: x.art === 'fahrzeug' ? 'Fahrzeug fehlt' : 'Person fehlt' })), ...STUNDEN.ohneFn().l.map(x => ({ ...x, gr: 'niemand eingeteilt, Funktion fehlt' }))]
       .map(x => { const d = eo[x.id] == null ? -1 : eo[x.id]; return { d, bn: x.bn, von: x.von, bis: x.bis, tag: KERN.tagVon(x.von), std: d >= 0 && OBJ[d] ? OBJ[d].s : 0, gr: x.gr, f: '' }; }), k = l.map(x => x.d).join(); if (OFFEN && OFFEN.k === k) return false; OFFEN = { k, l }; lageAlt = null; return true; };
-  let gefAlt = null, gefNeu = null, gefO = null; KLAR.gefMit(g => { if (!OFFEN) return g; if (gefAlt !== g || gefO !== OFFEN) { gefAlt = g; gefO = OFFEN; gefNeu = KERN.eineLage({ rot: g, gelb: [], ok: [], n: g.length }, OFFEN.l).rot; } return gefNeu; });
-  UEBER.eineLage(A => { if (!A || !OFFEN) return A; if (lageAlt !== A) { lageAlt = A; lageNeu = KERN.eineLage(A, OFFEN.l); } return lageNeu; });
+  const DIESE = () => ({ sonntag: RECHNER.stand().sonntag });   // eine Schicht nach Sonntag zählt nicht zu dieser Woche, wie in Wilys Antwort (SMART-2, 26.12.)
+  let gefAlt = null, gefNeu = null, gefO = null; KLAR.gefMit(g => { if (!OFFEN) return g; if (gefAlt !== g || gefO !== OFFEN) { gefAlt = g; gefO = OFFEN; gefNeu = KERN.eineLage({ rot: g, gelb: [], ok: [], n: g.length }, OFFEN.l, DIESE()).rot; } return gefNeu; });
+  UEBER.eineLage(A => { if (!A || !OFFEN) return A; if (lageAlt !== A) { lageAlt = A; lageNeu = KERN.eineLage(A, OFFEN.l, DIESE()); } return lageNeu; });
 
   /* ---- die Fakten je Motor: [Fakten, Liste je Maß] ---- */
   const FAKT = [
