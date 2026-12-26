@@ -1,0 +1,38 @@
+oeffnen master chefin einsatzleiter teamleiter
+abwesenheit 1 plan_ersetzen plan - -  fehlt:teamleiter hat:master,chefin,einsatzleiter
+abwesenheit 2 bestaetigung_anfordern meldungen - bestaetigung_erhalten  fehlt: 
+abwesenheit 3 informationen meldungen - -  fehlt: 
+abwesenheit 4 dokumente_pruefen dateien - -  fehlt: 
+abwesenheit 5 unterkunft_fahrt koordination unterkunft unterkunft_geprueft Z fehlt: 
+abwesenheit 6 kundeninformation dokument-senden teamleiter kunde_entschieden Z fehlt: 
+baustellenende 1 ln_abschliessen koordination lnb ln_abgeschlossen Z fehlt: 
+baustellenende 2 material_zuruecknehmen koordination material material_zurueck Z fehlt: 
+baustellenende 3 unterkunft_beenden koordination unterkunft unterkunft_beendet Z fehlt: 
+baustellenende 4 unterlagen_nachfordern koordination verwaltung unterlagen_vollstaendig Z fehlt: 
+baustellenende 5 abschluss_vorbereiten koordination teamleiter abschluss_vorbereitet Z fehlt: 
+neuer_auftrag 1 baustelle_anlegen koordination einsatzleiter baustelle_angelegt Z fehlt: 
+neuer_auftrag 2 machbarkeit_entscheiden koordination projektmanager machbarkeit_entschieden Z fehlt: 
+neuer_auftrag 3 posten_eroeffnen koordination einsatzleiter posten_eroeffnet Z fehlt: 
+neuer_auftrag 4 material_planen koordination material material_geplant Z fehlt: 
+neuer_auftrag 5 unterkunft_pruefen koordination unterkunft unterkunft_geprueft Z fehlt: 
+neuer_auftrag 6 einweisung_vorbereiten koordination einsatzleiter einweisung_vorbereitet Z fehlt: 
+neuer_auftrag 7 fahrzeug_bereitstellen koordination fuhrpark fahrzeug_bereitgestellt Z fehlt: 
+aufnahme 1 stammdaten_anlegen koordination verwaltung stammdaten_angelegt Z fehlt: 
+aufnahme 2 pflichtdokumente_einholen koordination verwaltung pflichtdokumente_vollstaendig Z fehlt: 
+aufnahme 3 unterweisungen_zuweisen koordination verwaltung unterweisungen_zugewiesen Z fehlt: 
+aufnahme 4 konto_einladen koordination master konto_eingeladen Z fehlt: 
+aufnahme 5 planbar_pruefen koordination einsatzleiter planbar Z fehlt: 
+audit_probe 1 probe_ziehen koordination qm probe_gezogen Z fehlt: 
+audit_probe 2 luecken_schliessen koordination verwaltung luecken_geschlossen Z fehlt: 
+audit_probe 3 nachweis_paket_erstellen koordination qm paket_erstellt Z fehlt: 
+audit_probe 4 meldung_vorbereiten koordination qm meldung_vorbereitet Z fehlt: 
+erneuerung_nachweis 1 nachweis_erneuern koordination verwaltung erneuert Z fehlt: 
+erneuerung_nachweis 2 nachweis_einsaetze_sichern koordination einsatzleiter einsaetze_gesichert Z fehlt: 
+erneuerung_tuev 1 tuev_erneuern koordination fuhrpark erneuert Z fehlt: 
+erneuerung_tuev 2 tuev_einsaetze_sichern koordination einsatzleiter einsaetze_gesichert Z fehlt: 
+erneuerung_fuehrerschein 1 fuehrerschein_erneuern koordination fuhrpark erneuert Z fehlt: 
+erneuerung_fuehrerschein 2 fuehrerschein_einsaetze_sichern koordination einsatzleiter einsaetze_gesichert Z fehlt: 
+erneuerung_material 1 materialrueckgabe_erneuern koordination material erneuert Z fehlt: 
+erneuerung_material 2 materialrueckgabe_einsaetze_sichern koordination einsatzleiter einsaetze_gesichert Z fehlt: 
+ersatz_schichten 1 ersatz_schichten_suchen koordination einsatzleiter ersatz_gefunden Z fehlt: 
+ersatz_schichten 2 ersatz_nachweis_pruefen koordination verwaltung nachweis_geprueft Z fehlt: 
