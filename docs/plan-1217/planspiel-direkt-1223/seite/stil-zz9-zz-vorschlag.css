@@ -1,0 +1,5 @@
+/* ==== Das Schild „Vorschlag“ (vorschlag-schild.js): vor dem Ja, über jedem Vorschlag ==== */
+.vs-noch{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 12px;font-size:13px;line-height:18px;color:var(--txt2)}
+:is(#seite,#fenster) .vs-noch.vs-noch>b{flex:none;padding:3px 10px;border-radius:99px;background:#ecd391;color:#101d31;font-weight:650}
+#tafelR .zp-innen>.vs-noch{margin:var(--a4) var(--rand) 0}
+#seite .vor .vs-klein{color:var(--txt2)}

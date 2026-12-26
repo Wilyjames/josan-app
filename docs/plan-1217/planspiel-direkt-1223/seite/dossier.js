@@ -71,7 +71,7 @@ const DOSSIER = (() => {
   }
   /* Drei Pläne rechnet die App für gewählte Schichten (SMART-4, drei-plaene.js) */
   const plan = () => !!D() && D().art === 'person' && an(L(D().dinge)).some(x => /^schicht:/.test(x.id));
-  const bestT = l => { const r = re(l), b = r && r.best ? { wirkung: r.best } : L(D().loesungen).find(q => q.beste && q.wirkung); return b && (frage(l) || {}).eins ? `<p class="do-best">${rein(b.wirkung)}</p>` : ''; };
+  const bestT = l => { const r = re(l), b = r && r.best ? { wirkung: r.best } : L(D().loesungen).find(q => q.beste && q.wirkung); return b && (frage(l) || {}).eins ? `${NOCHV}<p class="do-best">${rein(b.wirkung)}</p>` : ''; };
   /* Der volle Knopf, seine Wirkung und zwei andere Wege: dieselben Lösungen wie überall (loesen.js), je Ursache eine Gruppe */
   function loes(l) {
     if ((beweis(l) || {}).ok) return '';   /* nachgelesen und gelöst: kein Knopf ruft noch einmal */
