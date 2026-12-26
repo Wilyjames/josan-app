@@ -47,7 +47,7 @@ export const ZEITEN = Object.freeze({
   "objektiv:blockiert_2t": Q("ziel", "blockierten Aufgaben", "gelöst", ["objektiv:blockiert_2t/liste"]),
   "objektiv:abwesenheit_tag": Q("ziel", "Abwesenheiten", "geklärt", ["objektiv:abwesenheit_tag/liste"]),
   "objektiv:vorschuss_2t": Q("ziel", "Vorschuss-Anträgen", "entschieden", ["objektiv:vorschuss_2t/vorschuss"]),
-  "objektiv:ln_3t": Q("ziel", "Leistungsnachweisen", "nach dem Ende der Woche da", ["objektiv:ln_3t/ln"]),
+  "objektiv:ln_3t": Q("ziel", "angekommenen Leistungsnachweisen", "nach dem Ende der Woche da", ["objektiv:ln_3t/ln"]),
   "objektiv:ruecklauf_2t": Q("ziel", "Leistungsnachweisen", "geprüft", ["objektiv:ruecklauf_2t/ln_geprueft", "objektiv:ruecklauf_2t/liste"]),
   "objektiv:beleg_48h": Q("ziel", "Tankbelegen", "geprüft", ["objektiv:beleg_48h/tankbelege_geprueft", "objektiv:beleg_48h/liste"]),
   "objektiv:nk_5t": Q("ziel", "Nichtkonformitäten", "bewertet", ["objektiv:nk_5t/liste"]),

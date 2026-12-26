@@ -132,15 +132,23 @@ async function frist(r, wert, { quellen, P }) {
   if ((!a || a.fehler) && !ort) a = await P.rejeu(f.element, w);   // sans la lecture des heures : les cas seuls
   if (!a || a.fehler || a.gemessen === false) return nichts("Die letzten vier Wochen sind gerade nicht lesbar.");
   if (!(a.heute && a.heute.anzahl > 0)) return nichts(ort ? "Auf dieser Baustelle gab es in den letzten vier Wochen keinen solchen Fall." : "In den letzten vier Wochen gab es keinen solchen Fall.");
-  return ausRejeu(a, w, f.einheit, andere, "Fälle der letzten vier Wochen");
+  return ausRejeu(a, w, f.einheit, andere, "Fälle der letzten vier Wochen", f.element);
 }
-function ausRejeu(a, w, einheit, andere, quelle) {
+/** zwilling:quer_wirkung_1226 : ce que la liste compte vraiment (des cas signalés), pour ne pas contredire « Gemessen an … », qui compte ce qui est arrivé. */
+const GEMELDET = Object.freeze({
+  ln_3t: ["gemeldeter fehlender Leistungsnachweis", "gemeldeten fehlenden Leistungsnachweisen", "Gezählt sind nur Leistungsnachweise, die der Zwilling als fehlend gemeldet hat. Nachweise, die von selbst kamen, sind hier nicht dabei."],
+  plan_bestaetigt: ["gemeldete unbestätigte Schicht", "gemeldeten unbestätigten Schichten", "Gezählt sind nur Schichten, die der Zwilling als unbestätigt gemeldet hat."],
+});
+function ausRejeu(a, w, einheit, andere, quelle, element = "") {
   const v = a.heute, n = a.simuliert, d = n.spaet - v.spaet, hv = v.spaet === 0 ? 0 : zahl(v.stunden), hn = n.spaet === 0 ? 0 : zahl(n.stunden), mitH = "stunden" in v && hv != null && hn != null;
   const dh = mitH ? R1(hn - hv) : null, ohne = Math.max(v.ohne_stunden || 0, n.ohne_stunden || 0), gesch = (v.geschaetzt || 0) + (n.geschaetzt || 0) > 0;
-  const saetze = [`Mit ${dauerText(w, einheit).replace(/(tage|Tage)$/, "$1n")} wären in den letzten vier Wochen ${n.spaet} von ${n.anzahl} ${n.anzahl === 1 ? "Fall" : "Fällen"} zu spät gewesen. Heute zählen ${v.spaet}.`];
+  const was = querAn() ? GEMELDET[element] : null, mit = `Mit ${dauerText(w, einheit).replace(/(tage|Tage)$/, "$1n")}`;
+  const saetze = was ? [`${mit} wären in den letzten vier Wochen ${n.spaet} von ${n.anzahl} ${was[n.anzahl === 1 ? 0 : 1]} zu spät gewesen, mit der Frist von heute ${v.spaet}.`]
+    : [`${mit} wären in den letzten vier Wochen ${n.spaet} von ${n.anzahl} ${n.anzahl === 1 ? "Fall" : "Fällen"} zu spät gewesen. Heute zählen ${v.spaet}.`];
   if (mitH && dh !== 0) saetze.push(dh > 0 ? "Diese Stunden sind damit nicht gerettet. Du erfährst nur früher davon." : "Diese Stunden fallen dann später auf.");
   if (mitH && ohne) saetze.push(`${faelle(ohne)} ohne Stundenangabe ${ohne === 1 ? "ist" : "sind"} nicht mitgerechnet.`);
   if (!mitH) saetze.push("Wirkung in Stunden: nicht berechenbar.");
+  if (was) saetze.push(was[2]);
   const satz = d === 0 && !dh ? "In den letzten vier Wochen hätte das nichts geändert."
     : dh ? `${gesch ? "Etwa " : ""}${std(dh)} wären ${dh > 0 ? "früher" : "später"} aufgefallen.` : `${faelle(Math.abs(d))} ${Math.abs(d) === 1 ? "wäre" : "wären"} ${d > 0 ? "früher" : "später"} aufgefallen.`;
   return gut({ satz, saetze, andere, faelle: { vorher: { anzahl: v.anzahl, spaet: v.spaet }, nachher: { anzahl: n.anzahl, spaet: n.spaet }, tage: TAGE, quelle },

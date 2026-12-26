@@ -49,7 +49,7 @@ export function querRechnen({ nr = null, differenz = null, sinn = null, historie
   const q = querwirkungDatiert(anteileGeschlossen(historie, montagHeute), nr, { median, R3 }), mehr = differenz > 0, ziel = sinn === "ziel";
   const zeilen = danach.map((j) => {
     const taux = q[j] ?? null, wochen = taux == null ? 0 : q.wochen[j], h = taux == null ? null : R1(differenz * taux);
-    return { nr: j, ort: `g${j}`, name: name(j), stunden: h, taux, wochen, text: h == null ? "nicht berechenbar, noch keine gemeinsame Woche gemessen" : `${ziel && h > 0 ? "+" : ""}${std(h)} · ${wochenText(wochen)}` };
+    return { nr: j, ort: `g${j}`, name: name(j), stunden: h, taux, wochen, kurz: h == null ? "nicht berechenbar" : `${ziel && h > 0 ? "+" : ""}${std(h)}`, text: h == null ? "nicht berechenbar, noch keine gemeinsame Woche gemessen" : `${ziel && h > 0 ? "+" : ""}${std(h)} · ${wochenText(wochen)}` };
   });
   const titel = ziel ? (mehr ? "Wird das Ziel erreicht, kommen danach dazu" : "Wird nur das neue Ziel erreicht, kommen danach weniger an")
     : `Von diesen ${std(differenz)} kamen bisher so viele weiter`;
@@ -58,9 +58,11 @@ export function querRechnen({ nr = null, differenz = null, sinn = null, historie
 
 /** Le Gesamt-Ziel : chaque Bahnhof a déjà son propre écart, calculé sur l'état de la semaine. */
 export function querAusZielen(je = []) {
-  const zeilen = je.map((x) => ({ nr: x.nr, ort: `g${x.nr}`, name: name(x.nr), stunden: x.differenz, taux: null, wochen: 0, text: x.differenz === 0 ? "bleibt gleich" : `Ziel ${x.differenz > 0 ? "+" : "−"}${std(x.differenz)}` }));
+  const zeilen = je.map((x) => ({ nr: x.nr, ort: `g${x.nr}`, name: name(x.nr), stunden: x.differenz, taux: null, wochen: 0, kurz: "", text: x.differenz === 0 ? "bleibt gleich" : `Ziel ${x.differenz > 0 ? "+" : "−"}${std(x.differenz)}` }));
   return zeilen.length ? { titel: "An den anderen Bahnhöfen", grund: null, zeilen, saetze: [NICHT_VERBUNDEN] } : nicht("Die anderen Bahnhöfe sind diese Woche nicht gemessen.");
 }
 
+/** D'où viennent les lignes : combien de semaines, ou pourquoi rien ; sous « Warum? ». */
+export const querGruende = (q) => (!q ? [] : [...q.zeilen.filter((z) => z.kurz).map((z) => (z.stunden == null ? `${z.name}: noch keine gemeinsame Woche gemessen.` : `${z.name}: ${z.wochen} ${z.wochen === 1 ? "Woche" : "Wochen"} gemessen.`)), ...q.saetze]);
 /** Les mêmes lignes en phrases, pour la ville (sa page ne reçoit que des phrases). */
 export const querSaetze = (q) => (!q ? [] : q.grund ? [`${q.titel}: ${q.grund}`] : [`${q.titel}: ${q.zeilen.map((z) => `${z.name} ${z.text}`).join("; ")}.`]);

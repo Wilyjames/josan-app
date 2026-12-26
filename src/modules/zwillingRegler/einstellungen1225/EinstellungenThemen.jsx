@@ -66,9 +66,10 @@ function Mehrere({ r, wert, waehlen, laeuft }) {
 }
 const FORM = { zahl: Zahl, spanne: Spanne, personen: Mehrere, profile: Mehrere };
 
-function Wirkung({ w }) {
+function Wirkung({ w, beleg = null }) {
   if (!w) return <p>{tt("Wirkung wird gerechnet …")}</p>;
-  return <><p>{w.satz}{!w.berechenbar && w.grund ? `: ${w.grund}` : ""}</p>{(w.saetze || []).filter((t) => t !== w.satz).slice(0, 3).map((t, i) => <p key={i}>{t}</p>)}{w.quer ? <QuerWirkung quer={w.quer} /> : (w.andere || []).slice(0, 2).map((a, i) => <p key={`a${i}`}>{tt("Auch betroffen")}: {a.text}</p>)}</>;
+  if (w.quer) return <><p><b>{w.satz}</b></p><QuerWirkung quer={w.quer} saetze={(w.saetze || []).filter((t) => t !== w.satz)}>{beleg}</QuerWirkung></>;
+  return <><p>{w.satz}{!w.berechenbar && w.grund ? `: ${w.grund}` : ""}</p>{(w.saetze || []).filter((t) => t !== w.satz).slice(0, 3).map((t, i) => <p key={i}>{t}</p>)}{(w.andere || []).slice(0, 2).map((a, i) => <p key={`a${i}`}>{tt("Auch betroffen")}: {a.text}</p>)}</>;
 }
 
 /** La main d'un réglage et ce qui la suit : le brouillon avec son effet, le refus, le retour au standard. */
@@ -78,7 +79,7 @@ function Steller({ lage, r, Z, nurLesen }) {
   return <Form r={r} wert={wert} laeuft={Z.laeuft} waehlen={(v) => lage.waehlen(r, v)} />;
 }
 const zuSatz = (r) => (r.fest ? r.fest.satz : r.darf.ja ? "" : r.darf.warum);
-function Danach({ lage, r, Z, nurLesen, gesagt = "" }) {
+function Danach({ lage, r, Z, nurLesen, gesagt = "", beleg = null }) {
   const neu = Object.prototype.hasOwnProperty.call(Z.entwurf, r.id), id = useId(), frei = !r.fest && !nurLesen && r.darf.ja;
   const s = standardVon(r), vor = r.empfohlen && !gleich(r.empfohlen.wert, r.heute.wert) ? r.empfohlen : null, nimm = (v) => lage.waehlen(r, v);
   const zuStandard = frei && !neu && s && !gleich(s.wert, r.heute.wert) ? s : null, vorschlag = frei && !neu && vor && !(zuStandard && gleich(zuStandard.wert, vor.wert)) ? vor : null;
@@ -86,7 +87,7 @@ function Danach({ lage, r, Z, nurLesen, gesagt = "" }) {
   if (!neu && !Z.fehler[r.id] && !zuStandard && !vorschlag && !zu) return null;
   return (
     <div className="ez-danach">
-      {neu ? <div className="ez-neu" role="status"><p><b>{tt("Heute")}: {tt(r.heute.text)}</b> <button type="button" className="ez-link" disabled={Z.laeuft} onClick={() => lage.verwerfen([r.id])}>{tt("So lassen")}</button></p><Wirkung w={Z.wirkung[r.id]} />
+      {neu ? <div className="ez-neu" role="status"><p><b>{tt("Heute")}: {tt(r.heute.text)}</b> <button type="button" className="ez-link" disabled={Z.laeuft} onClick={() => lage.verwerfen([r.id])}>{tt("So lassen")}</button></p><Wirkung w={Z.wirkung[r.id]} beleg={beleg} />
         {r.grundNoetig ? <label htmlFor={id}>{tt("Grund (freiwillig)")}<input id={id} type="text" autoComplete="off" maxLength={GRUND_MAX} value={Z.grund[r.id] ?? r.grundVorschlag ?? ""} onChange={(e) => lage.grundSetzen(r.id, e.target.value)} /></label> : null}</div> : null}
       {zuStandard ? <button type="button" className="ez-link" disabled={Z.laeuft} onClick={() => nimm(zuStandard.wert)}>{tt("Zurück zum Standard")}: {tt(zuStandard.text)}</button> : null}
       {vorschlag ? <p>{tt("Vorschlag des Zwillings")}: <button type="button" className="ez-link" disabled={Z.laeuft} onClick={() => nimm(vorschlag.wert)}>{tt(vorschlag.text)}</button> {tt(vorschlag.warum)}</p> : null}
@@ -123,12 +124,12 @@ function Zeile({ z, lage, Z, nurLesen, zeigen, gesagt, beleg }) {
       </li>
     );
   }
-  const r = z.regler, w = wirktText(r);
+  const r = z.regler, w = wirktText(r), quer = !!(hatNeu(Z, r.id) && Z.wirkung[r.id] && Z.wirkung[r.id].quer), belegt = <Beleg r={r} beleg={beleg} />;   // pendant le choix, la mesure et la trace passent sous « Warum? »
   return (
     <li className="ez-zeile" data-ez={r.id} data-neu={hatNeu(Z, r.id) || undefined}>
-      <div className="ez-text"><h5>{tt(z.name)}</h5><p>{z.ablauf ? `${tt(z.ablauf)}. ` : ""}{tt(r.satz)}</p><small>{[tt(standardText(r)), w].filter(Boolean).join(" · ")}</small><Beleg r={r} beleg={beleg} /></div>
+      <div className="ez-text"><h5>{tt(z.name)}</h5><p>{z.ablauf ? `${tt(z.ablauf)}. ` : ""}{tt(r.satz)}</p><small>{[tt(standardText(r)), w].filter(Boolean).join(" · ")}</small>{quer ? null : belegt}</div>
       <div className="ez-hand"><Steller lage={lage} r={r} Z={Z} nurLesen={nurLesen} /></div>
-      <Danach lage={lage} r={r} Z={Z} nurLesen={nurLesen} gesagt={gesagt} />
+      <Danach lage={lage} r={r} Z={Z} nurLesen={nurLesen} gesagt={gesagt} beleg={quer ? belegt : null} />
     </li>
   );
 }

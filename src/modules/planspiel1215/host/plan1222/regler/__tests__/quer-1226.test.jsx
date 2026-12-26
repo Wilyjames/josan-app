@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { probeQuellen, RECHTE_ALLE } from "../_probe.js";
 import { probeStand } from "../../stunde/_probe.js";
 import { reglerKatalog, reglerNach, reglerNurFuer, reglerWirkung, querSaetze } from "../index.js";
-import { querRechnen, anteileGeschlossen, QUER_SCHALTER, NICHT_VERBUNDEN, KEINE_ZUSAGE, GANZER_BETRIEB } from "../quer1226.js";
+import { querGruende, querRechnen, anteileGeschlossen, QUER_SCHALTER, NICHT_VERBUNDEN, KEINE_ZUSAGE, GANZER_BETRIEB } from "../quer1226.js";
 import { schalterLeserSetzen } from "../../../../../../lib/schalterKarte.js";
 import { Wirkung } from "../../../einstellen/einfach1222/Regler.jsx";
 
@@ -41,7 +41,7 @@ describe("dans l'aperçu d'un réglage", () => {
   it("une Frist : ses heures, puis les Bahnhöfe d'après ; l'ancienne ligne « Auch betroffen » ne double pas", async () => {
     an(); const x = await w("frist.objektiv.ln_3t", 3);
     expect(x.quer.zeilen.map((z) => [z.nr, z.stunden])).toEqual([[6, null], [7, 9.1]]);
-    const html = renderToStaticMarkup(<Wirkung w={x} />); expect(html).toContain("9,1 Std. · 4 Wochen gemessen"); expect(html).toContain("Freigegeben"); expect(html).not.toContain("Auch betroffen");
+    const html = renderToStaticMarkup(<Wirkung w={x} />); expect(html).toMatch(/<dt>Bilanz<\/dt><dd>9,1 Std\.<\/dd>/); expect(html).toContain("Warum?"); expect(html).not.toContain("gemessen"); expect(querGruende(x.quer).join(" ")).toContain("Bilanz: 4 Wochen gemessen."); expect(x.saetze.join(" ")).toMatch(/gemeldete?n? fehlende\p{L}* Leistungsnachweis/u);   // comment c'est compté : sous « Warum? » expect(html).toContain("Freigegeben"); expect(html).not.toContain("Auch betroffen");
     expect(querSaetze(x.quer)).toHaveLength(1);
   });
   it("une seule Baustelle : la part vient de tout le Betrieb, et c'est dit", async () => {
