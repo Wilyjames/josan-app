@@ -194,6 +194,7 @@ src/modules/ln/repository.js
 src/modules/ln/rueckweg1224.js
 src/modules/ln/sakraLnGruppen.js
 src/modules/ln/sakraLnSuivi.js
+src/modules/ln/sakraTuer1226.js
 src/modules/ln/speicherFreigabe.js
 src/modules/ln/sucheQuellen.js
 src/modules/ln/unterschriftAnfordern.js

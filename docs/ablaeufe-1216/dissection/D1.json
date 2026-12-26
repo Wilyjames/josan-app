@@ -18430,7 +18430,7 @@
    "id": "maTeamB2.sakraKanalSenden",
    "titre_de": "Nachricht im Sakra-Kanal senden",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122"
    ],
    "ecrit": [
     {
@@ -18450,7 +18450,7 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121",
+     "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122",
      "quoi": "message au canal Sakra / LN-Management",
      "devrait": false
     }
@@ -18462,7 +18462,7 @@
    "id": "maTeamB2.aushangBestaetigen",
    "titre_de": "Aushang: Gelesen & verstanden",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:148"
    ],
    "ecrit": [
     {
@@ -18487,7 +18487,7 @@
    "id": "maTeamB2.aushangBestaetigungZuruecknehmen",
    "titre_de": "Lesebestätigung zurücknehmen",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:155"
    ],
    "ecrit": [
     {
@@ -24289,7 +24289,7 @@
   {
    "id": "maTeamB2.sakraKanalGelesen",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:114"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:115"
    ],
    "raison": "quittance de lecture automatique du canal Sakra",
    "teil": "mab"
@@ -26418,7 +26418,7 @@
   },
   {
    "ecran": "Team · sous-écrans (Gruppe, Sakra-Kanal, Schwarzes Brett)",
-   "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:160",
+   "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:161",
    "profils_vue": [
     "mitarbeiter",
     "lnb (Sakra-Kanal via KommTeam)"
@@ -27238,7 +27238,7 @@
   },
   {
    "lot": "mab3",
-   "text": "src/modules/maTeamB1/heldImmer.js:7 — tag0 met minuit dans le fuseau de l'appareil, alors que les dates affichées forcent Europe/Berlin : hors fuseau Berlin, « prochain Einsatz » / « Heute kein Einsatz » peuvent viser le mauvais jour."
+   "text": "src/modules/maTeamB1/heldImmer.js:8 — tag0 met minuit dans le fuseau de l'appareil, alors que les dates affichées forcent Europe/Berlin : hors fuseau Berlin, « prochain Einsatz » / « Heute kein Einsatz » peuvent viser le mauvais jour."
   },
   {
    "lot": "mab3",

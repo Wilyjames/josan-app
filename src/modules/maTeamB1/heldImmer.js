@@ -2,6 +2,7 @@
 // « c'est ce qui rendait Team beau ». Sans Einsatz aujourd'hui : « Heute kein Einsatz », le prochain Einsatz s'il y en a un,
 // et le Chat de la Disposition. Son pied dit toujours où il en est : offene Punkte, sinon Anträge en attente, sinon rien d'ouvert.
 // Pur : aucune lecture, aucune écriture.
+import { traegtLn } from "../ln/logic.js";
 import { schichtFindetStatt } from "../antraege/logic.js"; import { lesbarAn } from "../../lib/lesbarErledigt1215.js";
 
 const tag0 = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
@@ -23,6 +24,9 @@ export function heldOhneEinsatz(naechste, heute = new Date()) {
 
 /** MA-1 (23.12) : le plan n'a pas été lu → jamais « Heute kein Einsatz » ; le dernier plan connu s'il y en a un. */
 export const heldPlanFehlt = (letzter = "") => ({ planFehlt: true, titel: "Plan nicht geladen", ort: letzter || "Du kannst trotzdem eine Schicht haben. Frag die Disposition." });
+
+/** 26.12 (ZWILLING-SMART-4) : la Baustelle où l'on est Sakra AUJOURD'HUI, ou null. Le Sakra-Kanal disait « Du bist Sakra auf Heute kein Einsatz ». */
+export const sakraHeuteAuf = (held) => (held && !held.keinEinsatz && !held.planFehlt && traegtLn(held.ort) && held.titel) || null;
 
 /** Le pied de la carte, toujours présent : { zahl, text, warn }. */
 export function heldFuss({ offen = 0, ueberfaellig = 0, antraegeOffen = 0, unbekannt = null } = {}) {

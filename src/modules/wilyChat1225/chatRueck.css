@@ -5,6 +5,7 @@
 .wch-her small { color: var(--tx-muted); }
 .wch-rueck { margin: 0; padding: var(--sp-3) var(--sp-4); border-top: var(--bd); display: flex; flex-direction: column; gap: var(--sp-3); color: var(--tx-body); }
 .wch-rueck p { margin: 0; }
+.wch-wahl { padding: var(--sp-3) var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-3); color: var(--tx-body); }
 .wch-still { color: var(--tx-muted); font-size: var(--fs-sm); }
 .wch-rueck label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-1) var(--sp-2); align-items: baseline; }
 .wch-rueck label span { color: var(--tx-muted); font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
