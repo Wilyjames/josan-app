@@ -1,0 +1,15 @@
+import { auf, admin } from "./lib.mjs"; await admin("drop database if exists p4"); await admin("create database p4 template leer4"); const c = await auf("p4"); c.removeAllListeners("notice"); const q = async (s, p) => (await c.query(s, p)).rows;
+await q("insert into auth.users(id,email) values ('00000000-0000-4000-8000-000000000001','a@bank.test'),('00000000-0000-4000-8000-000000000002','b@bank.test')");
+await q("insert into profiles(id,email,role,drole,rolle,aktiv) values ('00000000-0000-4000-8000-000000000001','a@bank.test','disposition','master','administrator',true),('00000000-0000-4000-8000-000000000002','b@bank.test','mitarbeiter',null,'mitarbeiter',true) on conflict (id) do nothing");
+await q("insert into app_state(key,value) values ('state:g1','{\"a\":1}')"); await q("insert into notizen_bank values(1)").catch(()=>0); // values ('Kunde Bank')").catch((e) => console.log("kunden:", e.message));
+const t = async (n) => { const [r] = await q("select sicherung_waechter() r"); console.log(n, "→", JSON.stringify(r.r)); };
+await t("aucune photo"); await t("rejoué le même jour"); console.log("glocken:", JSON.stringify(await q("select n.titel, n.text, n.prioritaet, p.rolle from notifications n join profiles p on p.id=n.empfaenger_id where typ='sicherung_nacht'")));
+await q("select sicherung_taeglich()"); await t("photo entière");
+await q("begin"); await q("delete from sicherungen where art='taeglich'").catch(e=>console.log(e.message)); await q("rollback");
+const cas = async (n, vorher) => { await q("begin"); try { await q("update sicherungen set source_key='weg|'||id where art='taeglich'"); await vorher(); const r = await q("select sicherung_taeglich() r"); console.log("  ", JSON.stringify(r[0].r).slice(0, 260)); await t(n); } catch (e) { console.log(n, "ERREUR", e.message); } await q("rollback"); };
+await cas("photo trop grosse (budget 1 ko)", () => q("select set_config('josan.sicherung_schlank_budget','1000',true)"));
+await cas("magasin en erreur", () => q("create or replace function sicherung_kv_schreiben(p_sicherung_id uuid, p_keys text[] default null) returns jsonb language plpgsql as $$begin raise exception 'Bank: kaputt'; end$$"));
+await cas("réglages en erreur", () => q("create or replace function sicherung_einstellungen_schreiben(p_sicherung_id uuid) returns jsonb language plpgsql as $$begin raise exception 'Bank: kaputt'; end$$"));
+await cas("table sans classe", () => q("create table bank_neu(id int primary key); insert into bank_neu values (1)"));
+await cas("copie extérieure arrêtée", () => q("update sicherungen set r2_geprueft_am = now() - interval '5 days', r2_pruefsumme=repeat('a',64)"));
+await cas("tâche tuée (statement_timeout)", async () => { }); await c.end();

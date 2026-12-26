@@ -1,0 +1,18 @@
+{
+ "Tagesbericht · ein Tag geschrieben": {
+  "master": 331
+ },
+ "Lohn · Auszahlung bestätigt (Entscheidungen)": {
+  "master": 790
+ },
+ "Lohn · Auszahlung bestätigt (Mein Zwilling)": {
+  "lohn": 724
+ },
+ "Kraftstoff · Beleg wechselt den Stand": {
+  "kraftstoff": 360,
+  "chefin": 480
+ },
+ "Tagesbericht · Ablauf geändert": {
+  "chefin": 423
+ }
+}

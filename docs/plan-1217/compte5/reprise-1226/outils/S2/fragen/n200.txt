@@ -1,0 +1,108 @@
+lohn::sag mal was kriegt der enno diesen monat raus
+lohn::ähm hat der sverre im november überstunden gemacht
+lohn::welche leute haben noch keinen stundensatz drin
+lohn::wer hat diese woche nachts gearbeitet
+lohn::sind alle stunden vom dezember schon bestätigt
+lohn::kann ich den november zumachen
+lohn::wer hat einen vorschuss gekriegt und noch nicht zurückgezahlt
+lohn::was haben wir im november an zuschlägen bezahlt
+lohn::gibts abzüge beim linus
+lohn::wem hab ich den lohn schon freigegeben
+lohn::wie viel verpflegungsgeld kriegt der arvid
+lohn::wieviele minijobber haben wir und wer hat zu viel stunden
+lohn::was kostet uns eine nachtschicht mehr wie eine tagschicht
+verwaltung::hat jemand morgen urlaub
+verwaltung::welche urlaubsanträge liegen noch rum
+verwaltung::wer war dieses jahr am meisten krank
+verwaltung::hat der piet einen führerschein
+verwaltung::wie lange ist der arvid schon bei uns
+verwaltung::wer hat noch nie urlaub genommen dieses jahr
+verwaltung::wer hat keine telefonnummer drin
+verwaltung::welche dokumente sind abgelaufen
+verwaltung::ist von der alba ein vertrag da
+verwaltung::wer hat seine unterweisung noch nicht gemacht
+verwaltung::wie viele neue haben wir dieses jahr eingestellt
+verwaltung::wer hat gekündigt
+verwaltung::wer kann alles sakra machen
+verwaltung::welche anfragen sind heute reingekommen
+fuhrpark::steht der bus sechs noch in der werkstatt
+fuhrpark::wer ist zuletzt mit dem kastenwagen zwei gefahren
+fuhrpark::wie viel kilometer hat der kombi vier drauf
+fuhrpark::was haben die reparaturen dieses jahr gekostet
+fuhrpark::hat der joris nen gültigen lappen
+fuhrpark::wem kann ich morgen ein auto geben
+fuhrpark::welches auto ist am ältesten
+fuhrpark::braucht irgendein wagen ölwechsel
+fuhrpark::sind morgen genug autos da
+fuhrpark::gibts noch strafzettel offen
+fuhrpark::wer hat den unfall mit dem kombi gehabt
+fuhrpark::wo steht der bus fünf grad
+kraftstoff::hat der falk seinen beleg abgegeben
+kraftstoff::wer hat diese woche getankt
+kraftstoff::wie viel geld ist noch nicht ausgezahlt
+kraftstoff::welche anfrage muss ich noch freigeben
+kraftstoff::was kostet der liter grad
+kraftstoff::hat jemand mehr getankt wie er durfte
+kraftstoff::für welche baustelle geht am meisten sprit drauf
+kraftstoff::wer schuldet uns noch geld vom tanken
+kraftstoff::wie viel hat der arvid dieses jahr vertankt
+material::ist alles für montag fertig gepackt
+material::was braucht probeheim noch an material
+material::wer hat die handlampe
+material::wie viel absperrgitter sind draußen
+material::was ist noch nicht zurückgekommen
+material::was kostet uns der bauzaun
+material::welche sachen sind kaputt
+material::was haben wir diesen monat eingekauft
+material::hat der enno alles zurückgegeben
+material::wie viel ist unser lager wert
+material::was hat die alba ausgeliehen
+qm::welche baustelle macht die meisten probleme
+qm::hat testdorf noch offene mängel
+qm::wer ist an der absperrung schuld
+qm::gab es diese woche einen beinahe unfall
+qm::sind die schutzwesten von allen in ordnung
+qm::welche kontrollen stehen diese woche an
+qm::wer von den leuten hat keinen gültigen sipo schein
+qm::was hat sich der kunde beschwert
+qm::wann war die letzte kontrolle in musterstadt
+qm::sind wir mit den maßnahmen im plan
+statistiker::wie viel umsatz haben wir pro mitarbeiter
+statistiker::welche baustelle läuft am schlechtesten
+statistiker::wie viele stunden macht jeder im schnitt
+statistiker::was geben wir im monat für sprit aus
+statistiker::wie hoch ist unser krankenstand
+statistiker::wie war das dritte quartal
+statistiker::machen wir mehr nachtschichten als letztes jahr
+statistiker::wie viel prozent sind nachtstunden
+projektmanager::liegt übung zwei noch im budget
+projektmanager::wie viel ist bei übung eins schon abgerechnet
+projektmanager::welches projekt endet als nächstes
+projektmanager::wer arbeitet alles an projekt übung eins
+projektmanager::was hat der kunde zwei noch nicht bezahlt
+projektmanager::fehlt uns bei übung zwei noch was
+projektmanager::welcher nachtrag wartet auf den kunden
+projektmanager::wie viele schichten hat übung drei noch
+lnb::ist der nachweis von beispielhausen schon beim kunden
+lnb::welche nachweise sind zurückgekommen
+lnb::für welche tage fehlt der nachweis in testdorf
+lnb::was muss ich heute alles noch prüfen
+lnb::hat kunde zwei schon alles unterschrieben
+lnb::welche scans kann ich nicht zuordnen
+unterkunft::wer wohnt im haus übungsblick
+unterkunft::wie viele betten haben wir insgesamt
+unterkunft::hat der linus ein bett
+unterkunft::welche miete muss ich noch zahlen
+unterkunft::wann läuft der vertrag vom haus übungsblick aus
+unterkunft::steht irgendwo eine wohnung leer
+unterkunft::was zahlen wir im monat für alle wohnungen
+teamleiter::was ist heute auf meiner baustelle los
+teamleiter::wer fehlt heute
+teamleiter::hab ich noch einen nachweis offen
+teamleiter::wie wird morgen das wetter in testdorf
+teamleiter::welches material ist in testdorf
+fahrgemeinschaft::wer fährt am montag alles mit dem enno
+fahrgemeinschaft::wann fährt der linus am montag los
+fahrgemeinschaft::ist im auto vom enno noch platz
+fahrgemeinschaft::wer hat am montag keine mitfahrgelegenheit
+fahrgemeinschaft::wo treffen die sich am montag

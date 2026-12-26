@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/690000890703/scratchpad
+nohup node recette/scripts/recette-c4-1223/offen.mjs --arbre /tmp/claude-0/s/690000890703/scratchpad/basis29 --dist $PWD/bank-bp/dist --karte $PWD/KARTE-PROD.tsv --port 4811 --an planung:bester_plan_vor_senden_1224,statistik:kosten_fehlen_1224,statistik:kosten_voll_1224,statistik:kosten_eintragen_1224,zwilling:stadt_sprechen_1224,statistik:zahl_oeffnet_1224,zwilling:loest_alles_1224,zwilling:dossier_1225 > offen-wg.log 2>&1 &

@@ -1,0 +1,6 @@
+ok    Tagesbericht · ein Tag geschrieben {"master":331}
+ok    Lohn · Auszahlung bestätigt (Entscheidungen) {"master":790}
+ok    Lohn · Auszahlung bestätigt (Mein Zwilling) {"lohn":724}
+ok    Kraftstoff · Beleg wechselt den Stand {"kraftstoff":360,"chefin":480}
+ok    Tagesbericht · Ablauf geändert {"chefin":423}
+alle 5 Zeilen unter 3 s

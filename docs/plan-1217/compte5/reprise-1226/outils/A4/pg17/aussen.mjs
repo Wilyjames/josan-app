@@ -1,0 +1,14 @@
+// Essai B : la base entière est perdue, il ne reste que la copie extérieure (code du Worker) → base neuve.
+import fs from "node:fs"; import { execFileSync } from "node:child_process"; import { W, S, auf, admin, zeit, abdruck, vergleich, fach } from "./lib.mjs";
+const { nachtTabellen } = await import(W + "workers/sicherung/src/tabellen.js"); const { schluesselpaarErzeugen } = await import(W + "scripts/sicherung/hybrid.mjs");
+const quelle = process.argv[2], ziel = process.argv[3]; const c = await auf(quelle), r = await auf(quelle); await r.query("set role sicherung_robot"); await r.query("set statement_timeout='5min'");
+const paar = await schluesselpaarErzeugen(); const f = fach(); console.log("clés:", Object.keys(paar).join(","));
+const abfrage = async (s, p = []) => (await r.query(s, p)).rows; const transaktion = async (fn) => { await r.query("begin isolation level repeatable read read only"); try { const x = await fn(abfrage); await r.query("commit"); return x; } catch (e) { await r.query("rollback"); throw e; } };
+let n; try { n = await zeit("nuit (photo + export + preuve)", () => nachtTabellen({ abfrage, transaktion, fach: f, oeffentlichJwk: paar.oeffentlich, jetzt: new Date() })); } catch (e) { console.log("LA NUIT ÉCHOUE :", e.message); process.exit(1); }
+console.log("  ", JSON.stringify(n).slice(0, 700)); const vor = await abdruck(c); await c.end(); await r.end();
+fs.writeFileSync(S + "k.jwk", JSON.stringify(paar.privat), { mode: 0o600 }); fs.writeFileSync(S + "m.json", f.o.get(n.taeglich.manifest).b); fs.writeFileSync(S + "d.daten", f.o.get(n.taeglich.daten).b); console.log("  copie chiffrée:", (fs.statSync(S + "d.daten").size / 1e6).toFixed(1), "Mo");
+await admin(`drop database if exists ${ziel}`); await admin(`create database ${ziel} template ${process.argv[4] || "leer"}`);
+const lauf = (cmd, a) => { try { const x = execFileSync(cmd, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1e8 }); return x; } catch (e) { console.log("ÉCHEC", cmd, String(e.stderr).slice(0, 1500)); process.exit(1); } };
+await zeit("déchiffrer + écrire le SQL", () => console.log("  ", lauf("node", [W + "scripts/sicherung/wiederherstellen.mjs", "--manifest", S + "m.json", "--datei", S + "d.daten", "--privat", S + "k.jwk", "--sql", S + "restore.sql"]).slice(0, 300))); console.log("  restore.sql:", (fs.statSync(S + "restore.sql").size / 1e6).toFixed(1), "Mo");
+await zeit("remettre (psql)", () => lauf("psql", ["-h", "127.0.0.1", "-p", "5499", "-U", "postgres", "-d", ziel, "-X", "-q", "-o", "/dev/null", "-v", "ON_ERROR_STOP=1", "-f", S + "restore.sql"])); fs.unlinkSync(S + "restore.sql"); fs.unlinkSync(S + "k.jwk");
+const z = await auf(ziel); const d = vergleich(vor, await abdruck(z)); await z.end(); console.log(`\n${Object.keys(vor).length} tables et séquences comparées, ${d.length} différentes`); for (const x of d) console.log("  ≠", x.join(" | "));

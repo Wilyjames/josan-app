@@ -1,0 +1,23 @@
+ok    Team · Nachricht an alle {"mitarbeiter":332}
+ok    Team · neue Gruppe {"einsatzleiter":385,"mitarbeiter":516}
+ok    Team · Nachricht in der Gruppe {"einsatzleiter":401,"mitarbeiter":510}
+ok    Team · Umfrage in der Gruppe {"einsatzleiter":346,"mitarbeiter":451}
+ok    Team · Stimme vom Telefon {"einsatzleiter":361,"mitarbeiter":4}
+ok    Team · Gruppe umbenannt {"einsatzleiter":376,"mitarbeiter":439}
+ok    Team · Nachricht zurückgezogen {"einsatzleiter":342,"mitarbeiter":380}
+ok    Team · Nachricht im Büro-Chat {"einsatzleiter":403}
+ok    Team · Anfrage an die Person {"mitarbeiter":502}
+ok    Team · Antwort der Person {"einsatzleiter":308,"mitarbeiter":451}
+ok    Zwilling · Stufe gestellt (Steuerung) {"chefin":198,"einsatzleiter":450}
+ok    Relais · Frage an eine Abteilung {"einsatzleiter":667}
+ok    Relais · Antwort zurück {"chefin":696}
+ok    Durchführung · Status der Person {"chefin":510,"einsatzleiter":703}
+ok    Personal · PSA ausgegeben {"chefin":339,"verwaltung":756}
+ok    Lohn · Arbeitsunfall im Verbandbuch {"chefin":484,"lohn":648}
+ok    Protokoll · Bautagebuch der Baustelle {"einsatzleiter":508,"chefin":697}
+FEHLT Tagesbericht · ein Tag geschrieben {"fehler":"page.evaluate: Target crashed "}
+FEHLT Lohn · Auszahlung bestätigt (Entscheidungen) {"fehler":"page.evaluate: Target crashed "}
+ok    Lohn · Auszahlung bestätigt (Mein Zwilling) {"lohn":1134}
+FEHLT Kraftstoff · Beleg wechselt den Stand {"fehler":"page.evaluate: Target crashed "}
+FEHLT Tagesbericht · Ablauf geändert {"fehler":"page.evaluate: Target crashed "}
+4 FEHLEN

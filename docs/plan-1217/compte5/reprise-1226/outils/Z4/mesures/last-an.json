@@ -1,0 +1,234 @@
+{
+ "/lage": {
+  "ruhe": {
+   "jeMinute": 8,
+   "signale": 0,
+   "fehler": 0,
+   "meist": [
+    [
+     "zwilling_verteilung_stempel",
+     4
+    ],
+    [
+     "app_state",
+     4
+    ],
+    [
+     "notifications",
+     2
+    ],
+    [
+     "kv_tabellen_lesen_versioniert",
+     2
+    ],
+    [
+     "planspiel_buendel_lesen_1223",
+     1
+    ],
+    [
+     "zwilling_fakten_lesen",
+     1
+    ],
+    [
+     "zwilling_messung_stunden_setzen",
+     1
+    ]
+   ]
+  },
+  "arbeit": {
+   "jeMinute": 184,
+   "signale": 32,
+   "fehler": 0,
+   "meist": [
+    [
+     "app_state",
+     110
+    ],
+    [
+     "kv_tabellen_lesen_versioniert",
+     69
+    ],
+    [
+     "notifications",
+     34
+    ],
+    [
+     "kv_tabellen_lesen",
+     17
+    ],
+    [
+     "planspiel_buendel_lesen_1223",
+     12
+    ],
+    [
+     "planspiel_fassung_fakten",
+     9
+    ],
+    [
+     "unterkunft_entscheidungen",
+     9
+    ],
+    [
+     "unterkunft_kandidaten",
+     9
+    ]
+   ]
+  }
+ },
+ "/plan": {
+  "ruhe": {
+   "jeMinute": 11,
+   "signale": 0,
+   "fehler": 0,
+   "meist": [
+    [
+     "zwilling_verteilung_stempel",
+     4
+    ],
+    [
+     "kv_tabellen_lesen",
+     4
+    ],
+    [
+     "app_state",
+     4
+    ],
+    [
+     "notifications",
+     4
+    ],
+    [
+     "kv_tabellen_lesen_versioniert",
+     3
+    ],
+    [
+     "planspiel_buendel_lesen_1223",
+     1
+    ],
+    [
+     "zwilling_fakten_lesen",
+     1
+    ],
+    [
+     "zwilling_messung_stunden_setzen",
+     1
+    ]
+   ]
+  },
+  "arbeit": {
+   "jeMinute": 158,
+   "signale": 32,
+   "fehler": 0,
+   "meist": [
+    [
+     "app_state",
+     91
+    ],
+    [
+     "kv_tabellen_lesen_versioniert",
+     52
+    ],
+    [
+     "notifications",
+     34
+    ],
+    [
+     "kv_tabellen_lesen",
+     19
+    ],
+    [
+     "planspiel_buendel_lesen_1223",
+     10
+    ],
+    [
+     "planspiel_fassung_fakten",
+     9
+    ],
+    [
+     "unterkunft_entscheidungen",
+     9
+    ],
+    [
+     "unterkunft_kandidaten",
+     9
+    ]
+   ]
+  }
+ },
+ "/zwilling_regler": {
+  "ruhe": {
+   "jeMinute": 10,
+   "signale": 0,
+   "fehler": 0,
+   "meist": [
+    [
+     "zwilling_verteilung_stempel",
+     4
+    ],
+    [
+     "app_state",
+     4
+    ],
+    [
+     "notifications",
+     4
+    ],
+    [
+     "kv_tabellen_lesen_versioniert",
+     3
+    ],
+    [
+     "zwilling_schirm_steuerung_lesen",
+     2
+    ],
+    [
+     "planspiel_buendel_lesen_1223",
+     1
+    ],
+    [
+     "zwilling_fakten_lesen",
+     1
+    ]
+   ]
+  },
+  "arbeit": {
+   "jeMinute": 186,
+   "signale": 32,
+   "fehler": 0,
+   "meist": [
+    [
+     "app_state",
+     106
+    ],
+    [
+     "kv_tabellen_lesen_versioniert",
+     65
+    ],
+    [
+     "notifications",
+     36
+    ],
+    [
+     "kv_tabellen_lesen",
+     17
+    ],
+    [
+     "planspiel_buendel_lesen_1223",
+     13
+    ],
+    [
+     "planspiel_fassung_fakten",
+     10
+    ],
+    [
+     "unterkunft_entscheidungen",
+     10
+    ],
+    [
+     "unterkunft_kandidaten",
+     10
+    ]
+   ]
+  }
+ }
+}

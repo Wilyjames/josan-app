@@ -1,0 +1,16 @@
+[{"name":"Musterstadt","kunde":"Kunde A"},{"name":"Beispielheim","kunde":"Kunde A"},{"name":"Testdorf","kunde":"Kunde B"}]
+a-ln ln treffen Musterstadt  [] Unterschrift gleich vor Ort holen. {"view":"ln","anker":"erfahrung.lehren"}
+dopp unterkunft treffen Musterstadt  [] Unterschrift gleich vor Ort holen. {"view":"unterkunft","anker":"erfahrung.lehren"}
+a-alt material unklar Musterstadt  ["material"] Hörner vorher prüfen. {"view":"material","anker":"erfahrung.lehren"}
+b-mat material unklar Testdorf  ["material"] Zwei Akkus mehr mitgeben. {"view":"material","anker":"erfahrung.lehren"}
+a-plan plan treffen Musterstadt  [] Immer fünf Leute einplanen. {"view":"plan","anker":"erfahrung.lehren"}
+sipo plan unklar Musterstadt  ["funktion"] Erst einweisen, dann Gleis betreten. {"view":"plan","anker":"erfahrung.lehren"}
+plan ["a-ln","dopp"] nur Beispielheim: []
+projekte ["a-ln","dopp"] nur Beispielheim: []
+ln ["a-ln","dopp"] nur Beispielheim: []
+unterkunft ["a-ln","dopp"] nur Beispielheim: []
+material ["a-ln","dopp"] nur Beispielheim: []
+Lage 3 0
+n 280
+ms 143.6 178.7
+orte ms 0.6

@@ -1,0 +1,2 @@
+import { probe } from './lib.mjs';
+await probe('zz-opt2', process.argv[2], async T => { await T.tu('profil:gf'); const ids = await T.js(() => FALL.map(f => f.id)); for (const id of ids) { await T.tu('fallId:' + id); await T.tu('modus:2'); await T.tu('sim:0'); await T.rechnet(); console.log(id, JSON.stringify(await T.js(() => opts().map(o => [o.n, o.x && o.x.f, o.std, o.x && o.x.fp ? 1 : 0])))); } });

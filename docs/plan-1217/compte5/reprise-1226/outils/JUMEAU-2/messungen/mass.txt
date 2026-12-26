@@ -1,0 +1,4 @@
+aus lesen 43 ms, 100 Aufgabenlesungen, rechnen 1.0 ms, 100 Zeilen
+an lesen 26 ms, 1 Aufgabenlesungen, rechnen 2.1 ms, 100 Zeilen
+aus lesen 23 ms, 100 Aufgabenlesungen, rechnen 0.3 ms, 100 Zeilen
+an lesen 20 ms, 1 Aufgabenlesungen, rechnen 1.4 ms, 100 Zeilen

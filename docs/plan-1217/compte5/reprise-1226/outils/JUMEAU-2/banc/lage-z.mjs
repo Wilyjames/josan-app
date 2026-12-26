@@ -1,0 +1,9 @@
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs"; import { weltUrsachen } from "/home/user/josan-app/scripts/zwilling-loest-1224/welt-ursachen.mjs";
+const S = "/tmp/claude-0/s/419036702540/scratchpad";
+const bank = await bankStarten({ karte: S + "/karte-prod.tsv", dist: process.env.DIST, bauen: false, welt: weltUrsachen(), an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224", "zwilling:dossier_1225"] });
+for (const [drole, breite] of [["unterkunft", 1440], ["unterkunft", 390]]) { const s = await bank.sitzung({ drole, breite, planspiel: false, skala: 1 }), p = s.page; p.setDefaultTimeout(9000); try { await s.geh("/"); await s.ruhig(9000); await p.waitForTimeout(6000);
+  console.log(drole, breite, "TITEL:", (await p.locator(".start-aufgaben-kopf").allInnerTexts()).join("|"), "| BAND:", (await p.locator('[data-anker="lage.satz"]').allInnerTexts()).join("|"));
+  await p.locator("button", { hasText: "Mehr zur Lage" }).first().click(); await p.waitForTimeout(3000);
+  const m = p.locator('.lgn-ursache button', { hasText: "Mehr dazu" }); console.log("  Mehr dazu:", await m.count()); if (await m.count()) { await m.first().click(); await p.waitForTimeout(2000); console.log("  Ansehen:", await p.locator('.lgn-ursache [data-dossier="ansehen"]').count()); await p.locator(".lgn-ursache").first().screenshot({ path: `${S}/start/lage-${drole}-${breite}.png` }); const k = p.locator('.lgn-ursache [data-dossier="ansehen"]'); if (await k.count()) { await k.first().click(); await p.waitForTimeout(9000); console.log("  Stadt:", new URL(p.url()).pathname, await p.evaluate(() => !!sessionStorage.getItem("josan-dossier-1225"))); await p.screenshot({ path: `${S}/start/lage-stadt-${drole}-${breite}.png` }); } }
+  } catch (e) { console.log(drole, "FEHLER", e.message.slice(0, 200)); } await s.zu(); }
+await bank.zu(); process.exit(0);

@@ -1,0 +1,6 @@
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs"; import { weltUrsachen } from "/home/user/josan-app/scripts/zwilling-loest-1224/welt-ursachen.mjs";
+const S = "/tmp/claude-0/s/419036702540/scratchpad";
+const bank = await bankStarten({ karte: S + "/karte-prod.tsv", dist: process.env.DIST, bauen: false, welt: weltUrsachen(), an: ["zwilling:loest_alles_1224"] });
+for (const drole of ["lohn","chefin"]) { const s = await bank.sitzung({ drole, breite: 1440, planspiel: false, skala: 1 }), p = s.page; await s.geh("/"); await p.waitForTimeout(25000);
+  console.log(drole, await p.evaluate(() => { const o = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const t = w.currentNode.textContent; if (/nicht gemessen|Gesamtschleife wird|nicht gelesen/.test(t)) { const e = w.currentNode.parentElement; o.push([e.offsetParent !== null, t.trim().slice(0,90), (e.parentElement?.parentElement?.innerText||"").replace(/\n+/g, " · ").slice(0, 160), e.getBoundingClientRect().height>1, e.closest("[data-anker]")?.dataset.anker, e.className].join(" | ")); } } return o.join("\n"); })); await p.screenshot({ path: `${S}/start/${drole}-25.png`, fullPage: true }); await s.zu(); }
+await bank.zu(); process.exit(0);

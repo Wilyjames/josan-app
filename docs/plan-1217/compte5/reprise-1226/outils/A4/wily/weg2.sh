@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/783197278975/scratchpad; cd $S/w2; cp $S/wy/zz-weg.test.js src/__tests__/wily-1224/; EIN=$1 RAUS=$2 timeout 560 npx vitest run src/__tests__/wily-1224/zz-weg 2>&1 | grep -aE "Error|Tests" ; rm src/__tests__/wily-1224/zz-weg.test.js

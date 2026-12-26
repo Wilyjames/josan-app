@@ -1,0 +1,10 @@
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs";
+import { weltFaelle } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/welt-faelle.mjs";
+const S = "/tmp/claude-0/s/419036702540/scratchpad", E = process.env;
+const b = await bankStarten({ karte: S + "/karte-prod.tsv", dist: E.DIST, bauen: false, welt: weltFaelle({}) });
+const s = await b.sitzung({ drole: E.WER, breite: 1440, planspiel: false, skala: 1 }); const p = s.page; const tr = []; const R = new RegExp(E.MUSTER);
+p.on("request", (r) => { const k = (r.postData() || ""); if (R.test(r.url()) || R.test(k)) { const i = k.search(R); tr.push(r.method() + " " + r.url().replace(/^.*\/rest\/v1\//, "").slice(0, 80) + " … " + k.slice(Math.max(0, i - 60), i + 160)); } });
+p.on("worker", (w) => tr.push("worker: " + w.url().slice(-50)));
+await s.geh("/plan"); await s.geh("/" + E.VIEW); await p.waitForTimeout(+(E.WARTE || 15000));
+for (const x of tr.slice(0, 20)) console.log(x); console.log("trouvé:", tr.length);
+await s.zu(); await b.zu(); process.exit(0);

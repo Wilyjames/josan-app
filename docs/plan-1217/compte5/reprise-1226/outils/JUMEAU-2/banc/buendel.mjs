@@ -1,0 +1,11 @@
+import fs from "node:fs";
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs";
+import { weltFaelle } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/welt-faelle.mjs";
+const S = "/tmp/claude-0/s/419036702540/scratchpad", E = process.env;
+const b = await bankStarten({ karte: S + "/karte-prod.tsv", dist: E.DIST, bauen: false, welt: weltFaelle({}) });
+const s = await b.sitzung({ drole: E.WER, breite: 1440, planspiel: false, skala: 1 }); const p = s.page; const alle = [];
+p.on("response", async (r) => { if (!/planspiel_buendel_(lesen_1223|teile_1224_lesen)/.test(r.url())) return; try { const q = JSON.parse(r.request().postData() || "{}").p_rufe || [], a = JSON.parse(await r.text()); q.forEach((x, i) => alle.push({ f: x.f, a: JSON.stringify(x.a), ok: a[i] && a[i].ok, d: JSON.stringify(a[i] && (a[i].d ?? a[i])).slice(0, +(E.LANG || 300)) })); } catch (e) { alle.push({ f: "?", d: String(e).slice(0, 100) }); } });
+await s.geh("/plan"); await s.geh("/" + E.VIEW); await p.waitForTimeout(10000);
+console.log("fonctions du paquet:", [...new Set(alle.map((x) => x.f))].join(", "));
+for (const x of alle.filter((x) => new RegExp(E.MUSTER).test(x.f))) console.log(x.f, x.a, "ok=" + x.ok, x.d);
+await s.zu(); await b.zu(); process.exit(0);
