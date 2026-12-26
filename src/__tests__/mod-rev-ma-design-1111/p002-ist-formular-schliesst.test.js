@@ -28,10 +28,17 @@ describe("Parcours 002 · un refus de saisie d'Ist garde le formulaire ouvert", 
     await form.locator("input").nth(1).fill("16:30");
     await form.getByRole("button", { name: "speichern" }).click();
     await p.waitForTimeout(400);
+    // Depuis le 23.12.2026 (Plan.jsx, saveIst) : l'écran refuse lui-même, en disant quoi faire ; rien ne part vers la porte.
     const spur = await p.evaluate(() => window.__p002);
-    expect(spur.saveIst.length, "la porte a été appelée").toBe(1);
-    expect(spur.toasts).toContain("Zeiten im Format HH:MM");
+    expect(spur.toasts).toEqual(["Bitte Beginn und Ende eintragen"]);
+    expect(spur.saveIst, "une heure vide ne part pas").toEqual([]);
     expect(await form.count(), "le formulaire doit rester ouvert après un refus").toBe(1);
+    expect(await form.locator("input").evaluateAll((l) => l.map((x) => x.value)), "la saisie est conservée").toEqual(["", "16:30"]);
+    // la personne complète l'heure : la porte est appelée une fois, avec les deux heures, et le formulaire se ferme
+    await form.locator("input").nth(0).fill("07:15");
+    await form.getByRole("button", { name: "speichern" }).click();
+    await form.waitFor({ state: "detached", timeout: 10000 });
+    expect((await p.evaluate(() => window.__p002)).saveIst).toEqual([expect.objectContaining({ von: "07:15", bis: "16:30" })]);
     expect(b.fehler).toEqual([]);
   }, 120000);
 });

@@ -1,6 +1,6 @@
 # team:wily_aus_chat_1225 — « Wily damit beauftragen » dans un chat (ZWILLING-SMART-4, 25.12.2026)
 
-**Clé** : `read_from["team:wily_aus_chat_1225"] = "an"`, avec `josan:wily_plattform_1224` = "an" (la fenêtre « Wily »). Aucune migration.
+**Clé** : `read_from["team:wily_aus_chat_1225"] = "an"`, avec `josan:wily_plattform_1224` = "an" (la fenêtre « Wily »). Aucune migration ; avec `20261226010200` (`sakra_kanal_zahl`), le Sakra-Kanal dit aussi à combien de personnes le texte part.
 Modules : `src/modules/wilyChat1225/` ; quelques mots dans `KommTeam.jsx`, `Lade.jsx`, `JosanTiroir.jsx`, `wirt1224.js`.
 
 **Empfehlung: an.**
@@ -17,7 +17,9 @@ Modules : `src/modules/wilyChat1225/` ; quelques mots dans `KommTeam.jsx`, `Lade
 ## Dans l'app Mitarbeiter
 
 Même clé, avec `team:wily_faden_1224` = « an » (le chat « Frag Wily »). Un toucher sur un message reçu montre le bouton : chat de la Disposition, chats de Baustelle et privés, groupes. La question s'ouvre dans « Frag Wily » ; « Zurück » ramène au chat d'où elle vient.
-« Wann arbeitest du morgen? » devient « Wann arbeite ich morgen? », et la réponse part sous le nom de la personne avec « ich ». Là où le « du » ne se tourne pas sûrement, aucun texte n'est proposé. Dans un groupe où la personne ne fait que lire, dans « Alle Mitarbeiter » et dans le Sakra-Kanal, elle peut demander à Wily pour elle seule ; rien n'est proposé pour le chat.
+« Wann arbeitest du morgen? » devient « Wann arbeite ich morgen? », et la réponse part sous le nom de la personne avec « ich ». Là où le « du » ne se tourne pas sûrement, aucun texte n'est proposé. Dans « Alle Mitarbeiter » et dans le Sakra-Kanal (là où la personne peut écrire), Wily propose le texte sans nommer personne d'autre ; avant le « Ja », il est écrit à combien de personnes il part, et le bouton le redit (« Ja, an 42 Personen schreiben »). Un nombre inconnu n'est jamais inventé : « alle in diesem Chat ». Là où elle ne fait que lire (groupe créé à la main), Wily répond pour elle seule et dit pourquoi il ne propose rien.
+« Ich » dans le message d'une collègue, c'est elle : « Ich komme später » d'Alba ne devient jamais mon retard. « Sag dem Büro, dass ich später komme » part avec le nom d'Alba ; le reste se propose seulement comme un mot transmis au Büro. Krankheit et argent : rien, chacun le dit dans sa propre app.
+Le texte dicté (« ja hallo ich wollte mal fragen … », « äh fünf warnwesten ») est lu sans ses mots de remplissage. Une Sprachnachricht enregistrée n'a pas de texte dans l'app : le bouton n'y apparaît pas.
 
 ## Phrases de bureau
 
@@ -37,4 +39,4 @@ Sans la fenêtre « Wily » (profil sans Wily), en Nur-Ansicht, sur ses propres 
 
 ## Essais
 
-`src/__tests__/wily-chat-1225/` ; dans l’app construite : `scripts/wily-chat-1225/spielen.mjs` (bureau et téléphone), `scripts/wily-chat-1225/telefon.mjs` (app Mitarbeiter), `scripts/wily-chat-1225/gruppe.mjs` (groupes créés à la main, bureau et app), `scripts/wily-chat-1225/sakra.mjs` (Sakra-Kanal, bureau et app), `scripts/wily-chat-1225/dreissig.mjs` (trente phrases de bureau, avec Ja et retour).
+`src/__tests__/wily-chat-1225/` ; dans l’app construite : `scripts/wily-chat-1225/spielen.mjs` (bureau et téléphone), `scripts/wily-chat-1225/telefon.mjs` (app Mitarbeiter), `scripts/wily-chat-1225/gruppe.mjs` (groupes créés à la main, bureau et app), `scripts/wily-chat-1225/sakra.mjs` (Sakra-Kanal, bureau et app), `scripts/wily-chat-1225/dreissig.mjs` (trente phrases de bureau, avec Ja et retour), `scripts/wily-chat-1225/dreissig-app.mjs` (trente phrases dans l'app ; `--saetze dreissig-sakra` : trente autres d'un Sakra).

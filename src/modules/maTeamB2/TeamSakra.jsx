@@ -6,7 +6,7 @@
 // ============================================================
 import { Fragment, useRef, useState } from "react"; import { lesbar } from "../wilyChat1225/post.js"; import "../wilyChat1225/sakraKnopf.css";
 import { TeamB2Icon as I } from "./teamB2Icons.jsx"; import TeamAnhang from "../chat/components/TeamAnhang.jsx"; import { FADEN_SAKRA, ohneDateiname } from "../chat/teamAnhang1225.js";   // Z3 25.12. : photo et document dans le canal
-import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
+import NachrichtFeld from "../maTeamB1/NachrichtFeld.jsx"; import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 // MA-13 · 09.11.2026 : le MÊME rendu de message que les autres fils de Team MA
 import NachrichtText from "../maTeamB1/NachrichtText.jsx";
 
@@ -49,7 +49,7 @@ export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinwe
         <button type="button" aria-label="Anhang entfernen" disabled={laeuft} onClick={() => onDatei(null)}>{"✕"}</button></div>}
       <form className="mx-comp mx-wa-comp" onSubmit={(e) => { e.preventDefault(); if ((text.trim() || datei) && !nurLesen) onSenden(text); }}>
         <WaEmoji gesperrt={gesperrt} onWahl={(x) => onText(String(text || "") + x)} />
-        <input type="text" value={text} onChange={(e) => onText(e.target.value)} disabled={gesperrt} aria-label="Nachricht"
+        <NachrichtFeld value={text} onChange={(e) => onText(e.target.value)} disabled={gesperrt} aria-label="Nachricht"
           title={nurLesen ? NUR_LESEN_SENDEN : undefined} placeholder={nurLesen ? "Nur lesen" : "Nachricht"} />
         {onDatei && <><button type="button" className="mx-ib0 mx-wa-klammer" aria-label="Foto oder Dokument anhängen" title="Foto oder Dokument anhängen" disabled={gesperrt} onClick={() => wahl.current && wahl.current.click()} data-anker="team.sakra.anhang"><I id="klammer" /></button>
           <input ref={wahl} type="file" hidden data-anker="team.sakra.datei" onChange={(e) => { const f = e.target.files && e.target.files[0]; if (f) onDatei(f); e.target.value = ""; }} /></>}

@@ -16,7 +16,7 @@ import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 const g = abteilungIkone("disposition");
 import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js"; import { wartetInSchlange } from "../../lib/ehrlicheRueckmeldung.js"; import WartetAufNetz from "../../components/WartetAufNetz.jsx"; import { brouillonNachSenden } from "../chat/logic.js";   // Q8 (13.12) : la file dit la vérité quand le réseau tombe sans que le téléphone le sache
 import I from "./Ikon.jsx"; import { activeLocale } from "../../i18n.js";
-import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut
+import NachrichtFeld from "./NachrichtFeld.jsx"; import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut
 import TeamVollbildKnopf from "./TeamVollbild.jsx"; import { useTeamEntwurf } from "./teamEntwurf.js";
 import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
@@ -139,7 +139,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
           <JosanWahl className="mx-team-thema" value={topic} onChange={(e) => setTopic(e.target.value)} aria-label={tt("Thema")}>
             {Object.entries(TOPICS).map(([k, l]) => <option key={k} value={k}>{tt(l)}</option>)}
           </JosanWahl>
-          <input ref={eingabe} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") senden(); }} placeholder={tt("Nachricht an die Disposition")} aria-label={tt("Nachricht an die Disposition")} />
+          <NachrichtFeld ref={eingabe} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} placeholder={tt("Nachricht")} aria-label={tt("Nachricht an die Disposition")} />
           <button type="button" className="mx-sendb" onClick={senden} aria-label={tt("Senden")}><I d={SENDEN} /></button>
         </div></>
       )}
