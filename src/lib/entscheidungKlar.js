@@ -50,6 +50,7 @@ export const FOLGE = Object.freeze({
   rechnung_fehlt: "Die Leistung bleibt unbezahlt",
   rechnung_ueberfaellig: "Das Geld fehlt weiter",
   stunden_ohne_lv: "Diese Stunden kann niemand abrechnen",
+  nachtrag_wartet: "Die Mehrarbeit bleibt unbezahlt",
   lv_alarm: "Mehrstunden bleiben ohne Nachtrag unbezahlt",
   kraftstoff_offen: "Die Person wartet auf Antwort zum Tanken",
   beleg_fehlt: "Die Tankkosten bleiben ohne Beleg",

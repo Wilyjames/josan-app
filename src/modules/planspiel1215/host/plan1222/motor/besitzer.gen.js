@@ -37,6 +37,7 @@ export const REGEL_BESITZER = Object.freeze({
   material_nicht_bereit: "material",
   material_rueckgabe_ueberfaellig: "material",
   monat_nicht_abschliessbar: "lohn",
+  nachtrag_wartet: "projektmanager",
   nachweis_laeuft_ab: "verwaltung",
   nk_bewertung_offen: "qm",
   nk_frist_ueberschritten: "qm",
