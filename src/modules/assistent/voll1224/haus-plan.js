@@ -4,7 +4,7 @@ import { urteil, ANTWORT_FEHLT } from "../../../lib/assistent/antwortFehlt.js"; 
 import { spurenAnlegen, spurVon, zeileVon, zeilenBilden, SPUREN } from "../../../lib/schichtSpuren.js"; import { tagGeplant } from "../../../lib/tagMarken.js";
 import { anzeigeTag, berlinTag, dayDate, isoDay, monthKey, monthLabel } from "../../../lib/dates.js"; import { uhrzeitAus } from "../../../lib/assistent/lesehilfe.js";
 import { planRueckgabeVorbereiten } from "../../../lib/assistent/planZurueck.js"; import { personenImSatz, wocheFinden } from "../handelnEmpfaenger.js";
-import { txt, klein, nein, maVon, kwIm, kwVon, TAGWORT, orteImSatz, tagLesen } from "../handelnBueroHilfe.js"; import { kurz, leuteIm, fremdesWort } from "./haus-hilfe.js";
+import { txt, klein, nein, maVon, kwIm, kwVon, TAGWORT, orteImSatz, tagLesen, ohneOrte } from "../handelnBueroHilfe.js"; import { kurz, leuteIm, fremdesWort } from "./haus-hilfe.js";
 
 export const PL_TUER = Object.freeze({ SCHICHT: "planSchichtAnlegen", LETZTES: "planLetztesZurueck" });
 const NICHT = "Der Plan ist nicht gelesen. Es wird nichts geändert."; const GEAENDERT = "Im Plan wurde inzwischen etwas geändert. Es wird nichts überschrieben. Frag bitte noch einmal.";
@@ -122,11 +122,11 @@ async function letztesLesen(o) {
 const ANDERS = /\b(?:fahr\p{L}*|auto|bus|unterkunft|bett|zimmer|haus|wohnung|pension|gruppe|chat|verteiler|liste|aufgabe|antrag|urlaub|abwesenheit|krankmeldung|dokument|nachweis|termin|frist|nachricht)\b/iu;
 const RAUS = /^(?!.*\b(?:zugriff|zugang|rechte?|berechtigung)\b)(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*)\s.*\b(?:raus|heraus|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))|(?:streich|entfern|lösch)\S*\s.+)[.!\s]*$/iu;
 const VERSETZE = /^(?:bitte\s+)?(?:verschieb|versetz|verleg|umsetz|setz|schieb|zieh|nimm|plan)\S*\s.*\b(?:nach|auf|zu[rm]?|in)\s+\S/iu, NACH = /\b(?:nach|auf|zu[rm]?|in)\s+(?!(?:heute|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|den|\d))(?=\S)/giu;
-const nurEiner = (s, welt) => !/\?\s*$/u.test(s) && !ANDERS.test(s) && ((p) => p.personen.length === 1 || (!p.personen.length && p.mehrdeutig.length > 0))(personenImSatz(s, maVon(welt)));
+const nurEiner = (s, welt) => !/\?\s*$/u.test(s) && !ANDERS.test(s) && ((p) => p.personen.length === 1 || (!p.personen.length && p.mehrdeutig.length > 0))(personenImSatz(ohneOrte(s, welt), maVon(welt)));
 const zielIn = (s, welt) => { const t = [...s.matchAll(NACH)].at(-1); return t ? orteImSatz(s.slice(t.index + t[0].length), welt) : []; };
 const BSP_RAUS = "Zum Beispiel: Nimm Max Muster morgen aus dem Plan", BSP_NACH = "Zum Beispiel: Verschiebe Max Muster morgen nach Hanau";
 const rausLesen = (was) => async (o) => {
-  const data = (o.welt || {}).data || {}, weeks = data.weeks; if (!Array.isArray(weeks)) return { halt: NICHT }; const { personen, mehrdeutig } = personenImSatz(o.satz, maVon(o.welt)); if (!personen.length) return { halt: `Mehrere Personen heißen ${mehrdeutig[0]}. Bitte Vor- und Nachnamen nennen.` };
+  const data = (o.welt || {}).data || {}, weeks = data.weeks; if (!Array.isArray(weeks)) return { halt: NICHT }; const { personen, mehrdeutig } = personenImSatz(ohneOrte(o.satz, o.welt), maVon(o.welt)); if (!personen.length) return { halt: `Mehrere Personen heißen ${mehrdeutig[0]}. Bitte Vor- und Nachnamen nennen.` };
   const name = personen[0].name, zeilen = [["Person", name]], t = new RegExp(`(?:^|[^\\p{L}\\d.])(${TAGWORT})(?=[\\s,;:.!]|$)`, "iu").exec(o.satz), iso = t ? tagLesen(t[1], o.jetzt) : null; if (!iso) return { halt: `An welchem Tag? ${was === "raus" ? BSP_RAUS : BSP_NACH}`, zeilen };
   zeilen.push(["Wann", anzeigeTag(iso)]); const ziele = was === "versetze" ? zielIn(o.satz, o.welt) : [], hier = was === "raus" ? orteImSatz(o.satz, o.welt) : []; if (was === "versetze" && ziele.length !== 1) return { halt: `Auf welche Baustelle? Schreib den Namen bitte so wie im Plan. ${BSP_NACH}`, zeilen };
   const [{ rausVorbereiten }, { planSchichtVorbereiten, zeileNeuAn, wocheMitZeile }, { darfEingeplantWerden, personDerZelle }] = await Promise.all([import("../../../lib/assistent/planRaus1224.js"), import("../../../lib/assistent/planTuer.js"), import("../../einsatzsteuerung/logic.js")]);

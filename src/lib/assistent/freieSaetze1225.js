@@ -124,7 +124,7 @@ const ZEILEN = [
   ["pers-f9", ["wie ?viele?", "angestellt|beschaftigt|festangestellt"], "kunde|teilzeit|minijob"],
   ["pers-f38", [KLEID, "xs|s|m|l|xl|xxl|xxxl|3xl|4xl|3[6-9]|4\\d|5\\d|grosse", "da|dahaben|haben|gibt|lager|vorratig|noch"], `bekommt|gib|${PERSON}|ausgeben|brauche`, { frage: true }],
   // S1 25.12, in der App gemessen : eine Frage ging an den falschen Leser oder klang wie ein Auftrag
-  ["unt-f10", ["welche\\w*", "haus|unterkunft|pension|wohnung", "teuer\\w*|gunstigste\\w*|billigste\\w*"], "nacht|person|personen|mann|baustelle|leute", { vor: true }],
+  ["unt-f10", ["welche\\w*", "haus|unterkunft|pension|wohnung|zimmer|bett", "teuer\\w*|gunstigste\\w*|billigste\\w*"], "nacht|person|personen|mann|baustelle|leute", { vor: true }],
   ["fg-f1", ["^ wer", "fahrt|fahren", "nach", ORT], "bus|kombi|kastenwagen|kleinwagen|antrag", { vor: true }],
   ["ln-f7", ["ln|lns|leistungsnachweise?", "ungepruft\\w*|nicht gepruft|noch prufen|zu prufen"], ORT, { vor: true }],
   ["qm-f14", ["beina?h\\w*unfall\\w*|beinahe unfall\\w*", "gemeldet|gab|gibt|hatten|war"], "ich|mir", { nur: ["qm", "chefin", "master"], statt: [/^.*?(?=(?:dies|heute|letzte|diese|im |die woche)|$)/iu, "neue Abweichungen "], vor: true, frage: true }],

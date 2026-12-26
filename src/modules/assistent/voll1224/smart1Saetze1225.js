@@ -309,6 +309,8 @@ const LESER = [sache, knoepfe, selbst, planZiel, berichte, verlauf, einstellunge
 /** `null` : kein Satz dieser sieben Bereiche, oder nicht sicher. Sonst `{ satz }`, oder `{ frage, wahl: [[Knopf, Satz]] }`, wenn etwas fehlt. */
 export function smart1Satz(roh, { welt = null, jetzt = new Date() } = {}) {
   const s = txt(roh); if (!s || s.length > 400 || s.startsWith("⇢")) return null; const z = { welt, jetzt }, x = teile(s, jetzt); if (!x.kopf || UNKLAR.test(s)) return null;
+  // « Neue Aufgabe für mich: Angebot schreiben bis Montag » : der Text steht schon da und bleibt ganz ; ein Tag zählt nur am Ende (Z1 26.12)
+  { const m = /^(?:bitte\s+)?(?:eine\s+)?(?:neue\s+)?aufgabe\s+(?:für|an)\s+mich\s*[:,]\s*(\S.{3,}?)[\s.!]*$/iu.exec(s), b = m && /^(.{4,}?),?\s+bis\s+(?:zum\s+)?(\S+(?:\s\S+){0,2})$/iu.exec(m[1]), d = b && tagIm(b[2], jetzt), was = m && (d ? b[1] : m[1]); if (was) return { satz: `Leg mir eine Aufgabe an: ${was[0].toUpperCase()}${was.slice(1)}${d ? `, bis ${d.de}` : ""}`, ganz: true }; }
   for (const l of LESER) { const r = l(l === zwilling ? x : hauptsatz(x), z); if (r) return typeof r === "string" ? { satz: r.replace(/\s+/gu, " ").trim() } : { frage: r.frage, wahl: r.wahl }; } return null;
 }
 

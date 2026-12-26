@@ -3,6 +3,7 @@
 //  Ein Schirm öffnet sich nur, wenn die Person es sagt : « Öffne den Plan », « Zeig mir den Wochenplan », « Geh zum Lohn-Monat ». Auf eine Frage nie : dort kommt die Antwort, der Schirm steht als Knopf darunter.
 //  Diese eine Regel gilt an jeder Tür, die von selbst öffnet : AssistentFrage.jsx (schirmAuf, unterwegsTun, folgeTun) und die Stadt (josanStadt/antworten.js). PUR.
 // ============================================================
+import { fragtMitten } from "./fragtMitten1226.js";
 const E = "(?![\\p{L}])", V = "(?:^|[^\\p{L}])";
 /** Worte, die einen Schirm verlangen. « geh » nur mit einem Ziel (« geh zum … ») : « wie geht es der Firma » verlangt nichts. */
 const AUF = new RegExp(`${V}(?:(?:öffn|oeffn)\\p{L}*|aufmachen|aufrufen|anzeigen|einblenden|hinspringen|(?:mach|ruf)e?\\s+(?:(?!${V}wer${E}).)*\\sauf${E}|(?:geh|spring|wechs(?:e?le?)|navigier)e?\\s+(?:bitte\\s+|mal\\s+|jetzt\\s+)*(?:zu|zum|zur|in|ins|auf|nach|weiter|zurück)${E}|bring\\s+mich|führ\\s+mich|starte?${E}|ouvre\\p{L}*|open${E}|show\\s+me|montre\\p{L}*|otw[oó]rz\\p{L}*|deschide\\p{L}*|aç${E})`, "iu");
@@ -21,4 +22,4 @@ export const willSchirm = (satz) => { const s = String(satz == null ? "" : satz)
 export const schirmVonSelbst = (...gesagt) => { const l = gesagt.map((s) => String(s == null ? "" : s).trim()).filter(Boolean), eigen = l[0]; return !!eigen && !eigen.startsWith("⇢") && (willSchirm(eigen) || !istFrage(eigen)); };
 /** « Hat Enno seinen Urlaub schon genehmigt bekommen » bekam die Karte « Antrag entscheiden ». Ein Satz, der so anfängt, fragt ; mit einem zweiten Teil (« …, dann … », « … : … ») liest ihn wie bisher der Auftrag. */
 export const FRAGT_VORN = new RegExp(`^${ANREDE}(?!ist[\\s-]+zeit|haben\\s+(?:die|den|das)\\s+\\p{L}+\\s+(?:um|er|ab|ge)\\p{L}*t$)(?:hat|haben|hatte|hatten|ist|sind|war|waren|gibt\\s+es|gab\\s+es|wird|wurde|wurden)\\s+(?!(?:repariert|erledigt|fertig|krank|da)(?![\\p{L}])|-?zeit(?:en)?(?![\\p{L}])|(?:die|den)\\s+(?:maßnahme|mangel|abweichung|absperrung|schaden)\\s+\\S+[.!]?$)\\S+\\s+\\S+`, "iu"), ZWEI = /[:;]|,|\s(?:dann|sonst|und\s+(?:trag|setz|schick|mach|schreib|sag|erinner|frag|buch|nimm))(?![\p{L}])/iu;
-export const fragtNur = (satz) => { const s = String(satz == null ? "" : satz).trim(); return FRAGT_VORN.test(s) && !ZWEI.test(s) && !willSchirm(s); };
+export const fragtNur = (satz) => { const s = String(satz == null ? "" : satz).trim(); return (FRAGT_VORN.test(s) || fragtMitten(s)) && !ZWEI.test(s) && !willSchirm(s); };
