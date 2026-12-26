@@ -34,6 +34,9 @@ describe("Der Zwilling löst · die Meldung und ihre Sache", () => {
     expect(await ziel("pruefen", { id: `${K}ln_ruecklauf_zu_pruefen:kl:21.12-27.12.26|1#f-9` })).toEqual([["ln", "ln:2026-12-21:1-2"]]); expect(await ziel("ln", { id: `${K}ln_fehlt:s-1` })).toEqual([["ln", "ln:2026-12-21:1-1"]]); expect(await ziel("ln", { id: "mitarbeiter:x", name: "Test Anna", grund: "Leistungsnachweis offen vom 22.12.2026, 24.12.2026." })).toEqual([["ln", "ln:2026-12-21:1-1"]]); expect(await ziel("ln", { id: "baustelle:Test Nord", grund: "22.12.2026: Leistungsnachweis: abgelehnt." })).toEqual([["ln", "ln:2026-12-21:1-1"]]);
     meldungVergessen(); expect(await meldungLesen("beleg", [{ id: `${K}beleg_fehlt:gesamt` }], { H: { ...H, tanken: async () => { throw new Error("Netz"); } } })).toBe(false); expect(gemeintVon("beleg", { id: `${K}beleg_fehlt:gesamt` })).toEqual([]);
   });
+  it("abwesend an einer Schicht : der Ersatz zuerst, die Aufgabe daneben ; am Antrag bleiben seine Knöpfe", () => {
+    const l = ids("abwesend", { id: "schicht:2026-12-21:4-5", name: "Nord", grund: "Max Muster ist abwesend" }); expect(l[0]).toBe("person-beste-loesung"); expect(l.some((x) => /^aufgabe-/.test(x))).toBe(true); expect(ids("abwesend", { id: "abwesenheit:a1", name: "Urlaub" })).not.toContain("person-beste-loesung");
+  });
   it("wissen : fällt ein Knopf nach der ersten Lesung weg, wird der nachrückende auch gelesen (absage → zusage)", async () => {
     let fehlt = true, offen = true; const l = [], K = { recht: null, einzeln: true, knopf: () => "x", wirkung: () => "w", porte: "p" }, D = [{ id: "mitarbeiter:m1", grund: "Bestätigt: abgelehnt am 22.12.2026." }];
     loesungenSetzen([{ ...K, id: "absage-a", ursache: "absage", wissen: "wa", passt: () => fehlt }, { ...K, id: "zusage-a", ursache: "zusage", wissen: "wz", passt: () => offen }]);

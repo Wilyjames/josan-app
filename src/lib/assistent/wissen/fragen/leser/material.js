@@ -3,7 +3,7 @@ import { materialVerlauf, materialEngpass, artikelStand, traegerAnteile, keinMat
 import { mengeMitEinheit } from "../../../../../modules/material/lagerBedarf.js";
 import { materialBefund } from "../../../../../modules/zwillingRegler/verhalten/materialZwilling.js";
 import { offeneMeldungen } from "../../../../../modules/material/nichterhalten.js";
-import { MEHR_MATERIAL, gesagt } from "./mehrMaterial.js"; import { artikelDer } from "./dinge1224.js"; import { zahlWort as zahlAus } from "../../../namen1224.js";
+import { flach } from "../erkennen.js"; import { MEHR_MATERIAL, gesagt } from "./mehrMaterial.js"; import { artikelDer, zusammen } from "./dinge1224.js"; import { zahlWort as zahlAus } from "../../../namen1224.js";
 const zahlImSatz = (t) => txt(t).split(/[^\p{L}\d]+/u).map((w) => (/^\d+$/.test(w) ? +w : zahlAus(w) || 0)).find((n) => n > 1) || 0;
 import { materialRueckgabeQuelle } from "../../../../vorschau/material.js";
 import { gleicherName } from "../../../../format.js";
@@ -90,6 +90,7 @@ export const MATERIAL = {
       const inv = inventar(x), nah = x.f.artikel || x.f.person || x.f.baustelle || x.f.unbekannt ? null : artikelDer(x); if (nah) x = { ...x, f: { ...x.f, artikel: artName(nah) } };   // « wer hat die handlampen alles » (Z0 25.12)
       const einzel = x.f.artikel ? inv.filter((a) => gleich(artName(a), x.f.artikel)) : [];
       if (!x.f.artikel && !x.f.person && !x.f.baustelle) {
+        const W = /(?:^| )((?:funk|sprechfunk|warn|rottenwarn|hand|stirn|signal|mess)(?:gerat|lampe|leuchte|weste|horn|horner)[a-z]*)(?= |$)/.exec(zusammen(flach(txt(x.f.roh)).trim())); if (W) { const schoen = W[1].replace(/gerat/, "gerät").replace(/horner/, "hörner"), wort = `${schoen[0].toUpperCase()}${schoen.slice(1)}`; return satz(`Einen Artikel „${wort}“ gibt es im Lager nicht.`, [], { ziel: VER, grenze: inv.length ? "Deshalb kann ich auch nicht sagen, wer eines hat." : "" }); }   // Z0 25.12 : genannt, aber nicht angelegt
         const namen = einmal(halter(x, inv).map((h) => artName(h.a)));
         return namen.length ? rueckfrage("Welches Gerät meinst du? Diese sind gerade ausgegeben:", namen) : satz("Es ist gerade kein Material ausgegeben.", [], { ziel: VER });
       }

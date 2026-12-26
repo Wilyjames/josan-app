@@ -5,6 +5,7 @@ const SPERRE = {
   einsatz_freigeben: /\b(?:sicherungsplan|leistungsnachweis|ln|rechnung|bestellung|dokument)\p{L}*/iu,
   verwaltung_zurueckholen: /\bfreigabe\b/iu,
   urlaub_eintragen: /\b(?:maßnahme|aufgabe|beleg|projekt|audit)\b.*(?:\b|\B(?=[äöüÄÖÜ]))(?:weiter|an|übergib|übernimmt)\b/iu,
+  person_name: /vom\s+namen(?!\p{L})/iu,
   person_feld: /\b(?:mahnung|kunden?|rechnung|artikel|fahrzeug|baustelle|unterkunft|vermieter)\b|\bbei\s+(?:fwd|infrago|fsg|db)\b/iu,
   termin: /(?:\b|\B(?=[äöüÄÖÜ]))(?:liste|übersicht|pdf|excel|ausdrucken|sag\S*\s.*\bab|absagen|storn\S*|streich\S*|lösch\S*)\b|\btüv\b.*\b(?:gültig|bis)\b/iu,
   fg_autos: /\b(?:liste|kennzeichen|tüv)\b/iu,
@@ -22,7 +23,9 @@ const SPERRE = {
   pj_feld: /\b(?:neue[nrs]?|einen)\s+(?:auftrag|projekt)\b/iu,
   kundentermin: /\berinner\S*\b/iu,
   "nk-schliessen": /\bdoppelt\S*\b|^(?:bitte\s+)?mach\S*\s.*\bbericht\b/iu,
-  fz_ganz: /\b(?:schaden|spiegel|kratzer)\b.*\b(?:kann|noch|offen)\b/iu,
+  fz_ganz: /^(?:du,?\s+)?(?:bitte\s+)?frag\p{L}*\s|\bob\s+(?:de[rm]|die|das)\s|\b(?:schaden|spiegel|kratzer)\b.*\b(?:kann|noch|offen)\b/iu,
 };
+/** ZWILLING-SMART-1 25.12 : Wilys eigene Sätze mit festem Kopf. Was hinter dem Doppelpunkt steht, ist Text : « Setz das Wochenziel: alle Tankkarten da » ist keine Tankkarte. */
+const KOPF = [[/^Setz\sdas\sWochenziel(?:\sfür\s[^:]{3,40})?:\s/u, /^(?:ziel|zp_)/u], [/^Schreib\szur\sAufgabe(?![\p{L}])[^:]{0,60}:\s/u, /^aufgabe_wort$/u], [/^Weise\s[^:]{3,40}\seine\sAufgabe\szu:\s/u, /^aufgabe$/u], [/^Leg\smir\seine\sAufgabe\san:\s/u, /^aufgabe-mir$/u], [/^Schreib\sin\sdie\sGruppe(?![\p{L}])[^:]{0,90}:\s/u, /^chatgruppe_schreiben$/u]];
 /** Darf dieser Geste den Satz nehmen ? */
-export const gehoertIhm = (id, satz) => !(SPERRE[id] && SPERRE[id].test(satz));
+export const gehoertIhm = (id, satz) => !(SPERRE[id] && SPERRE[id].test(satz)) && KOPF.every(([kopf, wer]) => !kopf.test(satz) || wer.test(id));

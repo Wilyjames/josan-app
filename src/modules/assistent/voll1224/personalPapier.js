@@ -45,7 +45,7 @@ export const fehler = async (e) => { const [{ urteil, ANTWORT_FEHLT }, { spurJet
 const ZAHL = { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, zehn: 10 };
 /** « Hose Größe 48 und Handschuhe, 2 Helme » → [{ menge, was }]. */
 export function sachenIm(text) {
-  return txt(text).replace(/\b(?:gr|größe|grösse|groesse)\.?\s*(?=\p{L}{0,4}\d|x{0,3}[sml]\b)/giu, "Größe ").split(/\s*(?:,|;|\bund\b|\bsowie\b)\s*/iu).map((s) => txt(s.replace(/^(?:die|den|das|der|neue[nrs]?|auch|noch|bitte)\s+/iu, ""))).filter(Boolean).map((s) => {
+  return txt(text).replace(/\s*,\s*(?:in\s+)?(?=(?:gr\.?|größe|grösse|groesse)\s*(?:\d|x{0,3}[sml](?!\p{L})))/giu, " ").replace(/\b(?:gr|größe|grösse|groesse)\.?\s*(?=\p{L}{0,4}\d|x{0,3}[sml]\b)/giu, "Größe ").split(/\s*(?:,|;|\bund\b|\bsowie\b)\s*/iu).map((s) => txt(s.replace(/^(?:die|den|das|der|neue[nrs]?|auch|noch|bitte)\s+/iu, ""))).filter(Boolean).map((s) => {
     const m = /^(\d{1,3}|\p{L}+)\s*(?:x|×|stück|stk\.?|paar)?\s+(.+)$/iu.exec(s), n = m ? (/^\d/u.test(m[1]) ? Number(m[1]) : ZAHL[klein(m[1])]) : null, was = txt((n ? m[2] : s).replace(/^(?:neue[nrs]?|paar)\s+/iu, "").replace(/(\p{L})\s+(\d{2})$/u, "$1 Größe $2")).replace(/Größe Größe/gu, "Größe"); return { menge: n || 1, was: was ? was[0].toUpperCase() + was.slice(1) : "" };
   }).filter((x) => x.was);
 }

@@ -37,6 +37,7 @@ function andereUrsache(u, d) {
   if (u === "zusage" && (m = /^bestaetigung:(.+)$/u.exec(id))) return eins("zusage", `mitarbeiter:${m[1]}`);
   // JUMEAU-2 25.12 (Concept 1 n° 3) : diese drei hatten nur « Aufgabe an … »
   if (u === "absage" && /^mitarbeiter:./u.test(id)) return eins("zusage", id);
+  if (u === "abwesend" && /^schicht:./u.test(id)) return eins("person", id);   // « Sicherungsposten fällt morgen aus » : an der Schicht fehlt jemand, gelöst wird es mit einem Ersatz ; der Antrag selbst hat seine eigene Zeile (JUMEAU-2, 25.12.)
   if (u === "zusage" && (m = /^sakra:(\d{4}-\d\d-\d\d:\d+-[0-6])(?:-\d+)?$/u.exec(id))) return eins(/Abwesend|abgelehnt/u.test(txt(d.grund)) ? "person" : "zusage", `schicht:${m[1]}`);
   if (u === "nachweis" && (m = /^ohne-sakra:(.+)$/u.exec(id))) return eins("nachweis", `schicht:${m[1]}`);
   return [];

@@ -1,12 +1,12 @@
 // S1, 25.12.2026 — SCHWINDEL, KEINE LUFT, ALLERGIE : in jedem Profil steht 112 dabei, für einen selbst und für die Kollegen. PUR.
 // In der App des Mitarbeiters liest es schon maAlltag1225.js ; hier die Büros und der Teamleiter.
 const FREMD = /verschwind|kabel|kasse|preis|zahl|höhe\b|\?\s*$|^(?:wer|wie|was|wann|wo|warum|welche\p{L}*|schreib|sag|schick|frag|trag|melde?)\s/iu;
+/** « Die Absperrung ist umgekippt » : ein Ding, kein Mensch. « Ben ist am Zaun umgekippt » bleibt ein Notfall. */
+const DING = /(?:^|:|\s(?:ist|is|sind|san|dass|und))\s*(?:die|der|das|de|da|ein|eine|unsere?)\s+(?:\p{L}+\s+)?(?:absperr|gitter|bake|bauzaun|zaun|schild|leiter|gerüst|bagger|container|anhänger|wagen|lampe|leuchte|mast|stapel|palette|kiste|kabel|\p{L}*wagen)\p{L}*\s.*umgekippt/iu;
 const WAS = /(?:^|\s)(?:schwind(?:e?l)?i[gc]h?|schwindel|schwarz\s+vor\s+(?:den\s+)?augen|(?:k(?:eine?|aum|oa|ei)|schlecht)\s+luft|umgekippt|kreislauf)(?!\p{L})/iu;
-/** « Die Absperrung ist umgekippt » : ein Ding, kein Mensch. « Mir ist auf der Leiter schwindlig » bleibt immer 112. */
-const DING_UM = /(?:^|\s)(?:die|der|das|eine?|unsere?)\s+(?:absperr\p{L}*|baken?|gitter|schild(?:er)?|zaun|leiter|gerüst|leuchten?|lampen?|\p{L}*wagen|bagger|anhänger|container|stapel|paletten?|kisten?|kabel\p{L}*)\s(?:.*\s)?umgekippt/iu;
 const ICH = /(?:^|\s)(?:mir|ich|mia|i|bin|hab|habe|krieg\p{L}*)(?!\p{L})/iu;
 export function schwindel(roh, { namen = [] } = {}) {
-  const s = String(roh || "").replace(/\s+/gu, " ").trim(); if (!s || s.length > 120 || FREMD.test(s) || !WAS.test(s) || DING_UM.test(s)) return null;
+  const s = String(roh || "").replace(/\s+/gu, " ").trim(); if (!s || s.length > 120 || FREMD.test(s) || !WAS.test(s) || DING.test(s)) return null;
   const wer = namen.find((n) => s.toLowerCase().split(/[^\p{L}-]+/u).includes(String(n).toLowerCase().split(" ")[0]));
   if (!wer && !ICH.test(s) && s.split(" ").length > 2) return null;
   return wer ? { kopf: `${wer} soll sich hinsetzen, weg vom Gleis, und nicht allein bleiben. Wird es schlimmer oder fehlt die Luft: 112 anrufen.`, frage: "Kann die Person nicht weiterarbeiten?", chips: [{ text: "Krank melden", frage: `Melde ${wer} heute krank` }, { text: "Ersatz suchen", frage: `Such Ersatz für ${wer} heute` }] }

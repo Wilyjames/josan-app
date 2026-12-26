@@ -7,6 +7,7 @@
 //   · `verstanden` dit les cases comprises ; `frageStand` porte la question suivante (« und am Samstag? »).
 //  welt.fragen = { nom ou « nom|case » : { wert, stand } }, rempli par modules/assistent/wissen/fragenLaden.js. PUR ici.
 // ============================================================
+import { darfKrankZahl } from "./leser/mehrLohn.js";
 import { istKatalogSatz } from "../../katalogWort1225.js";
 import { aehnlich, aehnlichSicher, zweiNahe } from "../../aehnlich1225.js";
 import { ansichtenVon } from "../../../roles.js";
@@ -16,7 +17,7 @@ import { berlinTag } from "../../../dates.js";
 import { zielFuerId } from "../../../smart/katalogZiel1214.js";
 import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
-import { erkennen, istAuftrag, waereWenn, naechste, nameFinden, teile, flach, FIRMA } from "./erkennen.js";
+import { erkennen, istAuftrag, waereWenn, naechste, nameFinden, fremdeNummer, teile, flach, FIRMA } from "./erkennen.js";
 import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { berichtZeit, vertretungZeit } from "./leser/leitwerk1225.js"; import { auftragAmEnde, rechtSetzen, themaWaehlen, themenNah, lose, sicher } from "../../themaWahl1224.js"; import { themaSatz } from "../../themenSatz1224.js"; import { freiFinden } from "./leser/frei.js";
 import { schreibRollen } from "../../../roles.js"; import { chipFuellen } from "../../chipSatz1225.js"; import { statFrage, statFolge, statSchluessel, brauchtGeld, brauchtStunden } from "./statFrage1224.js"; import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage, datum } from "./werkzeug.js";
 import { bueroZiel } from "../../bueroVerstehen1224.js"; import { nachfrageFuer } from "./nachfrage1224.js"; import { geldSchluessel, geldUmleiten } from "./geldZeit1224.js"; import { betriebFrage, betriebFolge, betriebSchluessel, betriebStark, BETRIEB_STATT } from "./betriebFrage1225.js"; import { betriebRechte } from "../../../../modules/statistik/betriebLesen1225.js"; import { ausweg } from "./ausweg1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; import { nurOffene } from "./leser/zahl1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
@@ -63,6 +64,7 @@ function woerterVon(welt) {
   const fz = fr("fuhrpark") || W.r_fuhrpark, mat = fr("material") || W.r_material, uk = fr("unterkunft") || { liste: W.r_unterkuenfte };
   return {
     baustellen: [...orte], kunden: [...kunden.values()], personen: liste(sd.mitarbeiter).map((m) => txt(m.name)),
+    fahrzeugNamen: liste(fz && fz.fahrzeuge).filter((v) => v && !v.deletedAt).map((v) => txt(v.name) || txt(v.kennzeichen)).filter(Boolean),
     fahrzeuge: liste(fz && fz.fahrzeuge).flatMap((v) => [txt(v.kennzeichen), txt(v.name), txt([v.marke, v.modell].filter(Boolean).join(" "))]).filter(Boolean),
     projekte: liste((fr("projekteListe") || {}).projekte).map((p) => txt(p.titel)).filter(Boolean),
     artikel: liste(mat && mat.inventar).map((a) => txt(a.name || a.bezeichnung)), haeuser: liste(uk && uk.liste).map((u) => txt(u.name)),
@@ -144,9 +146,10 @@ function betriebStatt(f, text, roh, { namen, woerter, jetzt, alt = null }, konte
 /** « Welchen Umsatz haben wir mit <Name>? » */
 const UMSATZ_MIT = /^(?:(?:Welchen|Wie viel) Umsatz (?:haben|machen|hatten) wir mit|Wie viel Umsatz (?:macht|bringt)) (?:dem Kunden |der Kunde |der Firma |die Firma )?(?!(?:Woche|Monat|Jahr|Quartal|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Rechnung|Nachtr|Kunde|Auftr|Material|Baustell|Miet|Steuer|Mehrwert|Personal|Projekt|Leistung|Sicherung)\p{L}*)(\p{Lu}[\p{L}\d-]{2,}(?: \p{Lu}[\p{L}\d-]*)*)\?*$/u;
 export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null, roh = text, anders = false } = {}) {
+  if (kontext && kontext.drole && /^⇢koo-f7 #?krankheit\b/u.test(String(text)) && darfKrankZahl(kontext.drole)) return fragenStellen(`⇢pers-f32 ${String(roh || "").replace(/^⇢\S+\s*/u, "")}`, kontext, welt0, { vorher, tages, roh, anders });   // COORD 26.12 : Wily sagt, was der Schirm dieses Profils zeigt ; wer die Krankmeldungen liest, bekommt die Zahl der Tage
   const welt = welt0 || {}, ma = !(kontext && kontext.drole), jetzt = welt.jetzt ? new Date(welt.jetzt) : new Date();
   const woerter = woerterVon(welt), klammer = (/〔([^〕]*)〕/.exec(text) || [])[1], namen = [...(klammer ? namenImSatz(`hat ${klammer}`, woerter.personen).flatMap((n) => n.worte) : []), ...namenImSatz(text, woerter.personen).flatMap((n) => n.worte)];
-  if (!ma && /^⇢plan-f50\s/u.test(String(text))) { const g = erkennen("⇢plan-f50", { woerter, jetzt, saetze: SAETZE }); return g ? frageAntworten({ ...g, text, roh, personen: woerter.personen }, kontext, welt, jetzt) : null; }   // Z0 25.12 : die Frage an den Plan, Wort für Wort gelesen (lib/assistent/planFrage1225.js) ; ihr Leser liest den Satz selbst
+  if (!ma && /^⇢plan-f(?:5\d|6\d|7[0-2])\s/u.test(String(text))) { const g = erkennen("⇢plan-f50", { woerter, jetzt, saetze: SAETZE }); return g ? frageAntworten({ ...g, text, roh, personen: woerter.personen }, kontext, welt, jetzt) : null; }   // Z0 25.12 : die Frage an den Plan, Wort für Wort gelesen (lib/assistent/planFrage1225.js) ; ihr Leser liest den Satz selbst
   let f = erkennen(text, { namen, woerter, jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
   const direkt = !ma && !!f && /^⇢wi-f3[56]\b/u.test(String(text)); if (direkt) f = null;   // S2 25.12 : « ⇢wi-f35 … » nannte den Leser, aber keine Zahl und keine Zeit ; er sagte dann « nicht gelesen »
   const stat = !ma && !(f && f.offen) ? statistikStatt(f, text, roh, { namen, woerter, jetzt, direkt, alt: direkt ? null : vorher || welt.fragenVorher || null }, kontext) : null; if (stat) f = stat; else if (f && f.suite && f.id === "wi-f35") f = erkennen(text, { namen, woerter, jetzt, ma, saetze: SAETZE });   // Z2 24.12 : ein Satz über die Zahlen der Statistik, jedes Wort verstanden
@@ -154,6 +157,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   const einTag = direkt && namen.length && /\d{1,2}\.\s?\d{1,2}\./u.test(String(text)); if (direkt && !stat && !betrieb) return anders ? null : einTag ? fragenStellen(String(text).replace(/^⇢\S+/u, "⇢lohn-f24"), kontext, welt0, { vorher, tages, roh }) : fragenStellen(String(text).replace(/^⇢\S+\s*/u, ""), kontext, welt0, { vorher, tages, roh, anders: true });
   const alt = vorher || welt.fragenVorher; if (f && !stat && !betrieb && !ma && alt && f.id === alt.id && !/^\s*(?:und|oder|auch)\b/iu.test(text) && !erkennen(text, { namen, woerter, jetzt, ma, saetze: SAETZE }) && bueroZiel(text, woerter, kontext.drole)) f = null;   // « nummer von joris » nach einer Urlaubsfrage : eine neue Frage, nicht die Fortsetzung
   if (!f && !ma && !freiFinden(text, namen)) { const z = bueroZiel(text, woerter, kontext.drole); if (z) { text = z; f = erkennen(z, { namen, woerter, jetzt, ma, saetze: SAETZE }); } }   // MA-1 24.12 : niemand kennt den Satz ; dann nach Ideen (woerterbuch1224.js#BUERO_WORTE)
+  const fremd = !ma && f && f.id !== "koo-f7" ? fremdeNummer(roh || text, woerter.fahrzeuge) : ""; if (fremd && darfFrage(f.id, kontext)) { const art = flach(fremd).split(" ")[0], N = [...new Set(liste(woerter.fahrzeugNamen))], nah = N.filter((n) => flach(n).startsWith(art)), l = nah.length ? nah : N; const r = personAntwort(`„${fremd}“ gibt es im Fuhrpark nicht.${l.length ? " Meinst du eines davon?" : ""}`, l.slice(0, 8).map((n) => ({ text: n, ersetzen: mitName(roh || text, teile(fremd), n) }))); return { ...r, antwort: { ...r.antwort, titel: "Fahrzeug", quelle: "Fuhrpark (Fahrzeuge)" } }; }   // Z1 25.12
   const Lx = f && LESER[f.id]; if (Lx && Lx.ohnePerson) { f.person = null; f.unbekannt = null; if (f.offen && f.offen.feld === "person") f.offen = null; } if (Lx && Lx.mehrere && f.offen && f.offen.feld === "person") { f.mehrere = f.offen.namen; f.offen = null; }   // S1 24.12 : diese Leser filtern mehrere Personen selbst, oder gar keine
   if (Lx && Lx.mehrereOrte && f && f.offen && f.offen.feld === "baustelle") f.offen = null;
   const statt = stat || betrieb || (Lx && Lx.ohnePerson) ? null : ma ? fremdeFrage(text, kontext && kontext.person && kontext.person.name, (f && f.person) || (nameFinden(teile(text), woerter.personen, { teil: false }) || {}).wert, woerter) : ((n) => n && (woerter.personen.length ? nichtGefunden(n) : LISTE_FEHLT(n)))(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))));
