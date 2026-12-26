@@ -34,7 +34,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null, onZu = null }) 
   // le titre d'un cas du Planspiel dit déjà le lieu et le nombre : ils ne s'écrivent pas deux fois
   const [mehr, setMehr] = useState(false), id = useId();   // « Mehr dazu » : wen, seit wann, warum, wer dran ist, woher
   const loesen = loesenVon([e]), stadt = loesen ? <ImZwilling loesen={loesen} titel={tt(e.was)} ort={e.wo || ""} zuerst={onZu} /> : null;
-  const nur = e.nurBekannt ? mehrBekannt(e) : mehrDa(e);   // que du connu ; rien de plus, pas de bouton
+  const nur = [...(e.nurBekannt ? mehrBekannt(e) : mehrDa(e)), ...(e.zusatz || [])];   // que du connu ; rien de plus, pas de bouton
   const ort = [e.wer, e.wo === e.wer ? null : ortVon(e), e.wann].filter(Boolean).join(" · ");
   return (
     <div className="zn-karte" data-ton={tonVon(e)}>

@@ -4,6 +4,19 @@ import { hin } from "../zwillingNeu/kern/Karten.jsx";
 import { sucheVon, zeigen } from "../zwillingNeu/kern/zeigen.js";
 import { berlinJetzt } from "../zwillingNeu/kern/zeit.js";
 import { kommtNoch, vorschauPlanMerken } from "./vorschau1226.js";
+import { abschlussBedingung, OHNE_ABSCHLUSS } from "../../lib/kompass.js";
+import { dimension, dimensionVonRegel } from "../../lib/smart/dimensionen.js";
+import { spaeterFuer } from "./lageListe.js";
+
+/** « Später » und « Dossier öffnen » : dieselben zwei Türen der Schale, die die ältere Vorschau (Lage.jsx, « Mehr ») auf derselben Seite schon bekommt. */
+let TUEREN = {};
+export const useVorschauTueren = (onSpaeter, onDossier) => useEffect(() => { TUEREN = { onSpaeter, onDossier }; });
+/** Eine Zeile mit allem, was die ältere Vorschau zu ihr sagte und konnte : wozu sie gehört, wann sie fertig ist, Später, Dossier. Warum, Frist, wer dran ist und die Lösung trägt die Karte selbst. */
+export function mitAllem(e, t = TUEREN) {
+  const d = dimension(dimensionVonRegel(e.regel).id), fertig = e.art === "meldung" ? abschlussBedingung(e.regel) : null, id = (e.ids || []).at(-1);
+  return { ...e, zusatz: [fertig && fertig !== OHNE_ABSCHLUSS ? { k: "fertig", frage: "Abgeschlossen, wenn", text: fertig, da: true } : null, d ? { k: "dimension", frage: d.wort, text: d.satz, da: true } : null].filter(Boolean),
+    auch: [...(e.auch || []), ...(t.onSpaeter && spaeterFuer(e) ? [{ geste: "Später", tun: () => t.onSpaeter({ id: e.id, eintrag: e }) }] : []), ...(t.onDossier && id && e.art !== "fall" ? [{ geste: "Dossier öffnen", tun: () => t.onDossier({ id }) }] : [])] };
+}
 
 /** Die Karte, die auf derselben Seite steht, wird gezeigt ; alles andere öffnet seinen Schirm. */
 export const vorschauOeffnen = (oeffnen, e) => (e.kommt && e.ziel.view === "lage" ? zeigen([], { stelle: e.ziel.anker }) : hin(oeffnen, e, sucheVon(e)));

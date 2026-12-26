@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Vorschau from "../components/Vorschau1226.jsx";
+import { mitAllem } from "../useKommt1226.js"; import { ZnGrosseKarte } from "../../zwillingNeu/kern/Karten.jsx";
 import { fensterText, kommtNoch, vorschauDimension, vorschauFaecher } from "../vorschau1226.js";
 import { scheineZwischen } from "../../verwaltung/scheineEnde1224.js";
 
@@ -42,9 +43,18 @@ describe("die Fächer", () => {
   it("die Fenster sagen, von wann bis wann", () => { expect(fensterText("woche", jetzt)).toBe("Do 10.01.2030 bis Di 15.01.2030"); expect(fensterText("monat", jetzt)).toBe("Mi 16.01.2030 bis Do 07.02.2030"); expect(fensterText("heute", jetzt)).toBe(""); });
   it("der Schirm : jede Zeile ist ein Knopf, « Ohne Datum » öffnet sich, was fehlt, wird gesagt", () => {
     const h = renderToStaticMarkup(<Vorschau liste={{ ...liste, nichtGelesen: ["Aufgaben"] }} kommt={bei("verwaltung")} jetzt={jetzt} oeffnen={() => {}} />);
-    expect(h).toContain('data-horizont="ohne_frist"'); expect(h).toContain('data-horizont="spaeter"'); expect(h).toContain("Nicht gelesen: Aufgaben"); expect(h.split("<li>").length - 1).toBe(h.split('class="lgn-reihe"').length - 1); expect(h).toContain("seit");
+    expect(h).toContain('data-horizont="ohne_frist"'); expect(h).toContain('data-horizont="spaeter"'); expect(h).toContain("Nicht gelesen: Aufgaben"); expect(h.split(/<li[ >]/).length - 1).toBe(h.split('class="lgn-reihe"').length - 1); expect(h).toContain("seit");
+    const unterwegs = renderToStaticMarkup(<Vorschau liste={{ gelesen: true, nichtGelesen: ["Aufgaben"], laedt: ["Aufgaben"], eintraege: [], danach: [] }} kommt={null} jetzt={jetzt} oeffnen={() => {}} />); expect(unterwegs).toContain("Wird geladen … Aufgaben"); expect(unterwegs).not.toContain("Nicht gelesen"); expect(unterwegs).not.toContain("nichts offen");
     const leer = renderToStaticMarkup(<Vorschau liste={{ gelesen: true, nichtGelesen: ["Aufgaben"], eintraege: [], danach: [] }} kommt={null} jetzt={jetzt} oeffnen={() => {}} />); expect(leer).not.toContain("nichts offen"); expect(leer).toContain("Gerade ist nicht alles geladen");
   });
+});
+
+describe("« Mehr dazu » trägt alles, was die ältere Vorschau zu einer Zeile zeigte", () => {
+  const getan = [], tueren = { onSpaeter: (x) => getan.push(["spaeter", x.eintrag.ids[0]]), onDossier: (x) => getan.push(["dossier", x.id]) };
+  const roh = e("nachweis_laeuft_ab:p1", plus(3), { art: "meldung", warum: "Der Schein endet vor der Schicht.", dran: "verwaltung", spaeter: [{ id: "nachweis_laeuft_ab:p1", stand: "bald" }] }), x = mitAllem(roh, tueren);
+  it("Warum, wer dran ist, « Abgeschlossen, wenn », die Dimension", () => { const h = renderToStaticMarkup(<ZnGrosseKarte eintrag={x} tun={() => {}} tunTeil={() => {}} />); expect(h).toContain("Mehr dazu"); expect(h).toContain("Später"); expect(h).toContain("Dossier öffnen"); expect(x.zusatz.map((z) => z.k)).toEqual(["fertig", "dimension"]); expect(x.zusatz[1].text).toContain("bevor es fehlt"); expect(roh.auch).toBeUndefined(); });
+  it("Später und Dossier gehen durch dieselben Türen der Schale", () => { x.auch.forEach((a) => a.tun()); expect(getan).toEqual([["spaeter", "nachweis_laeuft_ab:p1"], ["dossier", "nachweis_laeuft_ab:p1"]]); });
+  it("ohne Tür kein Knopf ; ein berechneter Fall hat kein Dossier ; was schon ein Auftrag an Wily war, bleibt", () => { expect(mitAllem(roh, {}).auch).toEqual([]); expect(mitAllem({ ...roh, art: "fall" }, tueren).auch.map((a) => a.geste)).toEqual(["Später"]); expect(mitAllem({ ...roh, auch: [{ geste: "Wily: Erinnern" }] }, tueren).auch.map((a) => a.geste)).toEqual(["Wily: Erinnern", "Später", "Dossier öffnen"]); });
 });
 
 describe("Wily sagt dasselbe wie die Lage", () => {

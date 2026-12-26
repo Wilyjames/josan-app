@@ -12,7 +12,8 @@ K7, 26.12.2026. Nur in der App, keine Migration. STANDARD AUS. **Empfehlung: an.
 - Jede Zeile sagt bis wann und öffnet etwas. Ab drei gleichen Sachen: eine Zeile, die sich aufklappt.
 - « Später » und « Ohne Datum » öffnen sich. Was nicht gelesen ist, steht mit Namen da.
 - « Fehlt in den nächsten Tagen » trägt nur, was noch bevorsteht.
-- Die ältere, zweite Vorschau unter « Mehr » steht nicht mehr doppelt da.
+- « Mehr dazu » an jeder Zeile: warum, seit wann, bis wann, wer dran ist, « Abgeschlossen, wenn », die Lösung, « Später », « Dossier öffnen ».
+- Die ältere Vorschau unter « Mehr » bleibt stehen.
 - Wily antwortet aus denselben Fächern: dieselbe Zahl, dieselbe Reihenfolge.
 
 ## Einschalten
