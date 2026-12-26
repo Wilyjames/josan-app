@@ -159,7 +159,7 @@ async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null, w
   const weit = standVon && !fernLaden ? roh : await mitFernenWochen(roh, ereignisse, { laden: fernLaden, heute: new Date(jetzt) });
   if (!weit) return null;
   const { stand, ereignisse: ev0 } = vorherSetzen(weit, ereignisse);
-  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), ev = mitSchichtId(mitPersonId(ev0, stand), stand);
+  const preise = await (await import("../planspielFassung/direkt/kosten/preiseLesen.js")).preiseLesen(stand.weeks), EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt, preise }), ev = mitSchichtId(mitPersonId(ev0, stand), stand);
   let r = await imHintergrund(EIN, ev);                // hors du fil de l'écran : le téléphone ne se fige pas
   if (!r) { await new Promise((ok) => setTimeout(ok, 0)); r = SK.rechnen(EIN, ev); }   // pas de Worker : dans la page, comme le Zwilling
   return { r, stand, titelVon: MO.optionsTitel };
@@ -181,7 +181,7 @@ async function nachherRechnen(roh, { woche, alt, neu, ohne = [] }, offeneIds, je
     import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../planspielFassung/direkt/teile/motoren.js")]);
   // sans événement daté, le moteur s'arrête au dimanche de CETTE semaine : la semaine du geste doit être dans sa fenêtre, sinon « rien ne manque » (vu au banc le 25.12.)
   const { isoDay, dayDate } = await import("../../lib/dates.js"), bis = isoDay(dayDate((neu || alt || {}).monday, 6)), mit = async (w1, umfang = null, ev = []) => { const opt = { ...(ISO.test(bis) ? { bis } : {}), ...umfang };
-    const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke({ ...roh, weeks: roh.weeks.map((w) => (w && txt(w.tag) === woche ? w1 : w)) }, jetzt), katalog: KG.default || KG, jetzt });
+    const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke({ ...roh, weeks: roh.weeks.map((w) => (w && txt(w.tag) === woche ? w1 : w)) }, jetzt), katalog: KG.default || KG, jetzt, preise: await (await import("../planspielFassung/direkt/kosten/preiseLesen.js")).preiseLesen(roh.weeks) });
     const r = await imHintergrund(EIN, ev, { opt }); if (r) return r;
     await new Promise((ok) => setTimeout(ok, 0)); return SK.rechnen(EIN, ev, opt);
   };
@@ -199,7 +199,7 @@ export async function standLesen(standVon) {
 export async function sucheFuer(roh, { ids, ereignisse = [], anzahl = 3, bis = "" }, jetzt) {
   const [EI, SK, TL, KG, MO] = await Promise.all([import("../planspiel1215/host/plan1222/simkern/eingang.js"), import("../planspiel1215/host/plan1222/simkern/index.js"),
     import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../planspielFassung/direkt/teile/motoren.js")]);
-  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(roh, jetzt), katalog: KG.default || KG, jetzt }), ev = mitPersonId(ereignisse, roh), opt = { umfang: ids, anzahl, ...(bis ? { bis } : {}) };   // `bis` : le dernier jour cherché, sinon la fenêtre s'arrête à cette semaine
+  const preise = await (await import("../planspielFassung/direkt/kosten/preiseLesen.js")).preiseLesen(roh.weeks), EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(roh, jetzt), katalog: KG.default || KG, jetzt, preise }), ev = mitPersonId(ereignisse, roh), opt = { umfang: ids, anzahl, ...(bis ? { bis } : {}) };   // `bis` : le dernier jour cherché, sinon la fenêtre s'arrête à cette semaine
   let r = await imHintergrund(EIN, ev, { opt }); if (!r) { await new Promise((ok) => setTimeout(ok, 0)); r = SK.rechnen(EIN, ev, opt); }
   return { r, stand: roh, titelVon: MO.optionsTitel };
 }
