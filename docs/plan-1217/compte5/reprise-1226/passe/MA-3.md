@@ -40,14 +40,14 @@ Le détail de chaque lot (effet, essais, migration éventuelle) est dans `docs/p
   - Danger : 0 raté sur 280 ; fausses alertes 1 sur 200, 4 sur 80, 2 sur 80 (mesuré sur 804c2c706946, un commit avant).
   - App montée en 390 et 1440 : bon.
   - Réunion avec un train plus neuf : pas faite. Points à surveiller : la ligne d'import de maFrage dans `src/modules/assistent/unterwegs.js` (garder « feierabendWann, maFrage ») ; puis refaire le catalogue : `WILY_KATALOG=bauen npx vitest run src/lib/assistent/wissen/fragen/__tests__/katalog-liste-1224.test.js`.
-- 288463be688d, branche `c4/ma3-lohn-verlauf-1224` : « Lohn › Verlauf » plantait, un import manquait. Ce commit n'est pas dans le train 66. Non vérifié : si une autre fenêtre a fait la même réparation. À contrôler avant de le prendre.
+- 288463be688d, branche `c4/ma3-lohn-verlauf-1224` : ne pas prendre. L'import qui manquait dans LohnBereich.jsx est déjà dans le train 66 (vérifié dans le code).
 
 ## 4. À MOITIÉ FAIT
 Rien. Aucune modification locale, aucune branche « halb ».
 
 ## 5. À FAIRE ENSUITE, dans l'ordre
 1. Réunir 90f642626e59 avec le train du moment et le poser. Fini quand josan-handeln-1223, ma3-1224, wily-trainiert-1225, ma-stimme-1224 et ma2-sprache-1224 ont 0 rouge et que le sha est en ligne.
-2. Contrôler 288463be688d : ouvrir Lohn › Verlauf. Fini quand l'écran s'ouvre en production.
+2. Rien à faire pour 288463be688d : déjà réparé dans le train 66.
 3. Une quatrième liste de 50 phrases écrites par quelqu'un qui ne voit pas le code, mesurée AVANT réparation. Fini quand le chiffre est au bus. Repères : environ 25, 30 et 22 bonnes sur 50.
 4. Restes connus de la troisième liste : a) reprendre un Feierabend touché par erreur (Wily montre seulement le bouton) ; b) effacer une photo par une phrase ; c) « krieg ich heute früher frei » répond par l'horaire au lieu de proposer une demande ; d) « bei zwölf Leuten statt sechs, reicht ein Posten » part en simple message ; e) « Baustelle abgesagt » : deux boutons, l'un après l'autre. Fini quand chacun donne la bonne carte ou une question.
 5. Le Bautagebuch par une phrase est fermé pour le Mitarbeiter dans le banc (« noch nicht offen »). À voir avec COORD : est-ce voulu ?
