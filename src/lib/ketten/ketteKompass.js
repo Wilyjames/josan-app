@@ -125,7 +125,7 @@ export function kettenSchritteWartend(ketten, opt = {}) {
     if (!k || !txt(k.id)) continue;
     const def = defs[txt(k.kette)] || null;
     const beob = o.beobachtet && o.beobachtet[k.id] ? o.beobachtet[k.id] : k.beobachtet || null;   // 24.12 : ce que la porte a lu (listeMitBedingungen)
-    const w = ketteWartetAuf(def, k, { beobachtet: beob, todos: o.todos });
+    if (ketteKlarAn()) { for (const y of ketteAttenten(k.definition || def, k, { beobachtet: beob, aufgaben: k.aufgabenStand || null })) out.push(klareZeile(k, y)); continue; } const w = ketteWartetAuf(def, k, { beobachtet: beob, todos: o.todos });
     if (!w) continue;
     out.push({
       id: `${txt(k.id)}#${w.schritt}`,
@@ -160,13 +160,13 @@ export function kettenLage(profil, ketten, opt = {}) {
   const p = txt(profil);
   const w = kettenSchritteGewiss(ketten, opt);   // 24.12 : « wartet auf dich » seulement si c'est lu
   if (!Array.isArray(w)) return { gelesen: false, laeuft: null, wartetAufDich: [], wartetAufAndere: null };
-  const offen = ketten.filter((k) => k && !k.abgebrochen && txt(k.stand) !== "erledigt" && txt(k.stand) !== "abgebrochen"); const nichtLaeuft = vorbereitetNichtLaeuftAn() ? offen.filter(ohneJaUndOhneStart) : [];   // FAUTE-A2-partiels-14 (13.11, OUI M1 …4q8n) : sous EIN, un dossier sans aucun oui ni étape partie ne « läuft » pas
+  const offen = ketten.filter((k) => k && !k.abgebrochen && (txt(k.stand) !== "erledigt" || k.nochOffen === true) && txt(k.stand) !== "abgebrochen"); const nichtLaeuft = vorbereitetNichtLaeuftAn() ? offen.filter(ohneJaUndOhneStart) : [];   // FAUTE-A2-partiels-14 (13.11, OUI M1 …4q8n) : sous EIN, un dossier sans aucun oui ni étape partie ne « läuft » pas
   const mir = w.filter((x) => x.fuer.includes(p));
   return {
     gelesen: true,
     laeuft: offen.length - nichtLaeuft.length, ...(vorbereitetNichtLaeuftAn() ? { vorbereitet: nichtLaeuft.length } : null),   // FAUTE-A2-partiels-14 : compté à part sous EIN ; sous AUS, l'objet d'avant
-    wartetAufDich: mir.map((x) => ({ id: x.id, kette: x.kette, schritt: x.schritt, nr: x.nr, art: x.stand, seit: x.zeit || null, name: x.name, ungelesen: x.ungelesen })),
-    wartetAufAndere: w.length - mir.length, ...(werWartetAn() ? { andereWer: beiWem(w.filter((x) => !x.fuer.includes(p))) } : null),   // A1 24.12 : « warten auf andere Profile » dit chez QUI
+    wartetAufDich: mir.map((x) => ({ id: x.id, kette: x.kette, schritt: x.schritt, nr: x.nr, art: x.stand, seit: x.zeit || null, name: x.name, ungelesen: x.ungelesen, ...(ketteKlarAn() ? klarFelder(x) : null) })),
+    wartetAufAndere: w.length - mir.length, ...(werWartetAn() ? { andereWer: beiWem(w.filter((x) => !x.fuer.includes(p))) } : null), ...(ketteKlarAn() ? { andere: w.filter((x) => !x.fuer.includes(p)).map((x) => ({ id: x.id, kette: x.kette, schritt: x.schritt, nr: x.nr, art: x.stand, seit: x.zeit || null, name: x.name, fuer: x.fuer, ...klarFelder(x) })), nichtGelesen: kettenSchritteWartend(ketten, opt).filter((x) => x.ungelesen).length, laeuft: new Set([...offen.filter((x) => !istAblauf(x) && !nichtLaeuft.includes(x)).map((x) => txt(x.id)), ...w.filter((x) => !nichtLaeuft.some((y) => txt(y.id) === x.ketteId)).map((x) => x.ketteId)]).size, ablaeufe: offen.filter(istAblauf).length, vorbereitet: nichtLaeuft.filter((x) => !istAblauf(x)).length } : null),   // A1 24.12 : « warten auf andere Profile » dit chez QUI
   };
 }
 
@@ -175,3 +175,11 @@ import { ERNEUERUNG_KETTEN } from "./erneuerung.js"; import { schalterAn } from 
 /** [{ profil, zahl }], le plus grand nombre d'abord. */
 const beiWem = (l) => { const m = new Map(); for (const x of l) for (const p of x.fuer) m.set(p, (m.get(p) || 0) + 1); return [...m].map(([profil, zahl]) => ({ profil, zahl })).sort((a, b) => b.zahl - a.zahl || a.profil.localeCompare(b.profil)); };
 function vorbereitetNichtLaeuftAn() { try { return schalterAn(VORBEREITET_NICHT_LAEUFT_SCHALTER); } catch { return false; } } function ohneJaUndOhneStart(k) { const ss = Array.isArray(k && k.schritte) ? k.schritte : []; return ss.every((s) => s && !s.freigabe && !s.ergebnis && (s.stand === "offen" || s.stand === "zu_genehmigen" || !s.stand)); }   // FAUTE-A2-partiels-14 : interrupteur (fiche docs/schalter/) — ajouté sur la dernière ligne, les numéros de ce fichier sont cités
+// SMART · KETTE 26.12 (clé smart:kette_klar_1226) : une ligne par attente, avec qui, depuis quand et pourquoi (ketteKlar1226.js).
+import { ketteAttenten, ketteKlarAn } from "./ketteKlar1226.js";
+function klareZeile(k, y) {
+  return { id: `${txt(k.id)}#${y.schritt}`, name: ketteName(k) || txt(k.id), baustelle: txt(k.kontext && k.kontext.baustelle), person: txt(k.kontext && k.kontext.abwesender), zeit: y.seit || "", stand: y.art, fuer: y.fuer,
+    kette: txt(k.kette), ketteId: txt(k.id), schritt: y.schritt, nr: y.nr, ungelesen: y.ungelesen, von: y.von, bei: y.bei || y.fuer, wartetPerson: y.person || "", grund: y.grund || "", aufgabe: y.aufgabe || "", aufgaben: y.aufgaben || [], frist: y.frist || "", nebenbei: y.nebenbei || null, datum: txt(k.kontext && k.kontext.datum) };
+}
+const klarFelder = (x) => ({ ketteId: x.ketteId, von: x.von, bei: x.bei, wartetPerson: x.wartetPerson, grund: x.grund, aufgabe: x.aufgabe, aufgaben: x.aufgaben, frist: x.frist, nebenbei: x.nebenbei, datum: x.datum, wo: x.baustelle });
+const istAblauf = (k) => txt(k && k.kette) === "funktion_folge";   // un Ablauf du Leitwerk vit dans le même magasin ; la carte ne le montre pas, donc elle ne le compte pas parmi ses chaînes
