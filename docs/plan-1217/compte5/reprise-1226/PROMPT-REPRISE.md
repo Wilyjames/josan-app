@@ -13,6 +13,10 @@ Ses mots, 26.12., 11:57 : « Oui, toutes les fenêtres doivent donner leur pass�
 | D/`INTERDITS.md` | ses interdictions, les clés éteintes, les migrations et les commits à ne pas poser |
 | D/`passe/COORD.md` | mon passé : production, train commencé, décisions, pièges, la chaîne de mise en ligne, rendez-vous |
 | D/`passe/<FENETRE>.md` | le passé de chaque fenêtre : fait, en cours, à faire, pièges, outils |
+| D/`CANAL.md` | **le canal de communication** : qui parle à qui, avec quel outil, forme des messages, le bus |
+| D/`FENETRES.md` | l'annuaire : l'adresse de chaque fenêtre, à remplir |
+| D/`CANAL-COMPTES.md` | les messages entre ce compte et l'ancien |
+| D/`lancer/<FENETRE>.md` | le texte de départ de chaque fenêtre, prêt à donner |
 | D/`outils/<FENETRE>/` | les outils, mesures et essais qui vivaient hors du dépôt |
 | D/`KONZEPT-CHEF-PLANSPIEL-SMART-1225.txt` | le texte du concept que le Chef a donné le 25.12. |
 | `docs/plan-1217/compte4/reprise-1224/` (= **R**) | la reprise d'avant : `PROMPT.md`, `REGLES-ET-ERREURS.md`, les pages de travail de chaque fenêtre, `DEMANDES-CHEF-1225.md` |
@@ -21,12 +25,28 @@ Ses mots, 26.12., 11:57 : « Oui, toutes les fenêtres doivent donner leur pass�
 « INTERDIT de te créer des règles, des limites ou des prudences, pour toi, pour tes fenêtres et dans l'app. C'est moi seul qui donne les règles. » C'est la première phrase du texte que tu donnes à chaque fenêtre. Avant d'écrire une condition : est-ce que le Chef l'a dite ? Non : ne l'écris pas, fais le travail. Un conflit, un essai rouge, une migration qui manque ne sont pas des règles : tu répares et le lot part.
 
 ## 1. Tes premiers gestes, dans cet ordre
-1. `git fetch origin reprise/plan-1217`, puis lire en entier : ce texte, D/`INTERDITS.md`, D/`passe/COORD.md`, D/`CHEF-MOT-POUR-MOT.md`. Le passé de chaque fenêtre : au moins les parties 3, 4, 5 et 9 avant de lui donner son travail.
+1. **Prendre le bus.** Ces fichiers ne sont pas dans la branche principale, il faut les chercher (S = ton dossier scratchpad, chemin complet) :
+```
+cd /home/user/josan-app
+git fetch origin "+refs/heads/reprise/plan-1217:refs/remotes/origin/reprise/plan-1217"
+git show origin/reprise/plan-1217:docs/plan-1217/compte5/reprise-1226/outils/COORD/bus.sh > "$S/bus.sh"
+bash "$S/bus.sh" "$S"
+cd "$S/bus/docs/plan-1217/compte5/reprise-1226"
+```
+   Puis lire en entier : `PROMPT-REPRISE.md`, `CANAL.md`, `INTERDITS.md`, `passe/COORD.md`, `CHEF-MOT-POUR-MOT.md`. Le passé de chaque fenêtre : au moins les parties 3, 4, 5 et 9 avant de lui donner son travail. Écrire une ligne dans `CANAL-COMPTES.md`.
 2. **Contrôler les accès sans afficher aucune valeur.** L'environnement s'appelait « Nya », réseau sans restriction. Variables attendues, par NOM : `CLOUDFLARE_API_TOKEN`, `SUPABASE_ACCESS_TOKEN`, `VITE_SUPABASE_URL_PRODUKTION`, `VITE_SUPABASE_KEY_PRODUKTION`, `VITE_SUPABASE_URL_STAGING`, `VITE_SUPABASE_KEY_STAGING`, `VITE_VAPID_PUBLIC_KEY`, `JOSAN_V10_KAMPAGNE_PASSWORT`, `NODE_OPTIONS`, `TZ` = Europe/Berlin. Script d'installation : D/`outils/COORD/umgebung-setup.sh`. S'il manque une valeur : dire au Chef le NOM à mettre dans les réglages de l'environnement, jamais dans le chat ; une fenêtre déjà ouverte ne voit pas une valeur neuve.
-3. **Refaire le poste** : `bash docs/plan-1217/compte5/reprise-1226/outils/COORD/poste.sh <ton scratchpad>`. Il crée le bus, les deux arbres de pose, l'arbre du train, les outils, et dit quelles variables manquent. Compter 30 Go. Essayé le 26.12. avec des arbres partiels ; la partie npm n'a pas été essayée.
+3. **Refaire le poste** : `bash "$S/bus/docs/plan-1217/compte5/reprise-1226/outils/COORD/poste.sh" "$S"`. Il crée le bus, les deux arbres de pose, l'arbre du train, les outils, et dit quelles variables manquent. Compter 30 Go. Essayé le 26.12. avec des arbres partiels ; la partie npm n'a pas été essayée.
 4. Vérifier la production (partie 3) : elle doit être le train 66. Sinon, quelqu'un a posé après : lire `FILE-LOTS-1224.md`.
-5. Recréer les rendez-vous (partie 8), ouvrir les fenêtres (partie 6), puis reprendre les mises en ligne.
+5. Recréer les rendez-vous (partie 8), ouvrir les fenêtres (partie 6, avec `CANAL.md`), remplir `FENETRES.md`, puis reprendre les mises en ligne.
 6. Dire au Chef, court : ce que tu as lu, l'état vérifié, ce qui part en premier.
+
+## 1 bis. Le canal de communication
+- **Avec le Chef** : cette fenêtre.
+- **Avec tes fenêtres** : tu les ouvres avec `create_session` (texte : D/`lancer/<FENETRE>.md`), tu leur écris avec `send_message`, tu lis avec `ReadNotifications`, tu te réveilles avec `send_later` toutes les 20 minutes. Leurs adresses : D/`FENETRES.md`.
+- **Ce qui doit rester** : le bus, branche `reprise/plan-1217`.
+- **Avec l'ancien compte** : D/`CANAL-COMPTES.md` sur le bus ; `send_message` ne passe pas d'un compte à l'autre. Les adresses `session_…` des passés sont mortes ici.
+- Les commandes exactes et la forme des messages : D/`CANAL.md`.
+- Le Chef a ordonné de pousser sur `c4/…` et `reprise/plan-1217`, sans pull request.
 
 ## 2. Ses ordres qui valent maintenant
 1. **PRIORITÉ 1, 26.12., 11:30** : « Le zwilling n est vraiment pas optimisée..les infos données ne sont pas structurée et optimiser..l information dans le zwilling doit wtre de qualite superieur..le zwilling doit devenir un veritable poste de pilotage ». Plan : R/`ZWILLING-LEITSTAND-1226.md`.
@@ -154,19 +174,8 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | 2 | **Z1** | serveur, vitesse de la base, examens | nuit du 27.12., lecture du 28.12. |
 | 2 | **MAQUETTE** | dessins avec le Chef | seulement quand il l'ouvre |
 
-### Le texte à donner à chaque fenêtre (remplacer <FENETRE> et <PREMIER PAS>)
-```
-INTERDIT de te créer des règles, des limites ou des prudences : seul le Chef en donne.
-Tu es la fenêtre <FENETRE> de l'app Josan (dépôt Wilyjames/josan-app). Tu continues exactement là où l'ancienne fenêtre du même nom s'est arrêtée le 26.12. Rien à zéro, rien perdu.
-1. git fetch origin reprise/plan-1217, puis un arbre partiel : git worktree add --no-checkout <scratchpad>/bus origin/reprise/plan-1217 ; git -C <scratchpad>/bus sparse-checkout set docs/plan-1217 ; git -C <scratchpad>/bus checkout
-2. Lis en entier, sans survoler : docs/plan-1217/compte5/reprise-1226/passe/<FENETRE>.md (et les fichiers du même nom à côté), INTERDITS.md, CHEF-MOT-POUR-MOT.md, puis docs/plan-1217/compte4/reprise-1224/DEMARRAGE-FENETRE.md et ta page <FENETRE>.md. Tes outils : docs/plan-1217/compte5/reprise-1226/outils/<FENETRE>/.
-3. Base de ton travail : la branche que COORD te dit (au départ c4/zug66-stand-1050). Ta branche : celle de ton passé.
-4. Premier pas : <PREMIER PAS>. Ensuite la partie 5 de ton passé, dans l'ordre.
-5. Un lot fini = un sha vert poussé, une ligne dans « À poser » de docs/plan-1217/planspiel-direkt-1223/prets/FILE-LOTS-1224.md, un message court à COORD : ce que la personne voit, clé, migration, essais avec les nombres, rouges et leur cause. COORD seul met en ligne.
-6. Jamais add -A à la racine, stash, --no-verify, force-push, rebase, pull request. Jamais de secret, vrai nom ou montant réel dans un commit ou un message. Les essais n'écrivent jamais dans la vraie base.
-7. Tu tranches toi-même selon ta proposition. App en allemand, premium ; entête, menu et navigation restent. Tout commit fini est poussé tout de suite.
-Réponds d'abord en cinq lignes : ce que tu as lu, où ça s'est arrêté, ton premier pas.
-```
+### Le texte à donner à chaque fenêtre
+Il est prêt, un fichier par fenêtre : D/`lancer/<FENETRE>.md`. Comment l'ouvrir et où noter son adresse : D/`CANAL.md`, partie 2.
 
 ## 7. Ton rythme
 - Toutes les 20 minutes : lire les messages et le bus, répondre à chaque fenêtre, trancher, donner le prochain pas, prendre les lots verts. Aucune fenêtre sans travail.
