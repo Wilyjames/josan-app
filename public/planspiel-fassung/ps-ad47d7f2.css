@@ -784,6 +784,18 @@ html.leit:not(.film) #leitzl#leitzl .zl-kopf{display:block;width:auto;min-height
 html.leit:not(.film) #rahmen#rahmen#rahmen #zeit.zl>#fuenfAlt:not([hidden]){display:block;position:absolute;right:8px;top:4px;min-height:40px;padding:0 12px;background:var(--p2)}}
 /* Schmales Telefon: Der Rand gibt nach, damit acht Tage je 44 breit bleiben */
 @media(max-width:380px){html.leit:not(.film) #rahmen#rahmen#rahmen #zeit.zl:not([hidden]){left:0;right:0;padding-left:0;padding-right:0;border-left:0;border-right:0;border-radius:0}html.leit:not(.film) #leitzl#leitzl .zl-kopf{margin-left:14px}.zl-bahn{padding:0 22px}}
+/* Telefon, beim Öffnen: eine Zeile, 44 hoch (jetzt, das Nächste, groß machen). Der Rest wartet hinter dem Pfeil */
+#leitzl .zl-pf{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;background:none;color:var(--txt2)}
+@media(max-width:950px){html.leit #rahmen#rahmen#rahmen #zeit.zl.zl-tief:not([hidden]){display:block!important;height:auto!important;min-height:0!important;padding:1px 2px 1px 12px!important}html.leit #rahmen#rahmen#rahmen #zeit.zl.zl-tief>:not(#leitzl){display:none!important}
+html.leit #zeit.zl.zl-tief>#leitzl#leitzl:not([hidden]){flex-direction:row;align-items:center;gap:0}
+#leitzl .zl-n{flex:1 1 auto;display:flex;align-items:center;gap:10px;min-width:0;height:44px;padding:0;border:0;background:none;color:var(--txt);text-align:left}
+.zl-n span{display:block;min-width:0}.zl-n .zl-j{flex:none}.zl-n .zl-w{flex:1 1 auto}.zl-n small{display:block;font-size:12px;line-height:16px;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zl-n b{display:block;font-size:14px;line-height:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zl-n .zl-j small{color:var(--mint)}
+.zl-n>i{flex:none;position:relative;width:34px;height:2px;border-radius:1px;background:linear-gradient(90deg,var(--mint),var(--txt3))}.zl-n>i:after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--txt3)}
+.zl-n:is([data-art=schicht],[data-art=rot])>i:after{background:var(--rot)}.zl-n:is([data-art=frist],[data-art=gelb],[data-art=frage])>i:after{box-sizing:border-box;border:2px solid var(--gelb);background:var(--p1)}.zl-n[data-art=gut]>i:after{background:var(--mint)}
+/* groß: der Satz oben, rechts der Pfeil zurück */
+html.leit #zeit.zl:not(.zl-tief)>#leitzl{position:relative}#zeit:not(.zl-tief)>#leitzl .zl-pf{position:absolute;right:-4px;top:0}#zeit#zeit.zl>#leitzl .zl-kopf[data-kurz]{display:flex}#zeit#zeit.zl>#leitzl .zl-kopf{min-height:44px;padding-right:44px}
+html.leit:not(.film) #rahmen#rahmen#rahmen #zeit.zl>#leitzl#leitzl .zl-kopf{display:block;margin-right:136px;padding-right:0}html.leit:not(.film) #rahmen#rahmen#rahmen#rahmen #zeit.zl:not(.zl-tief)>#fuenfAlt:not([hidden]){right:50px;width:min-content;min-width:76px;min-height:44px;padding:0 8px;line-height:16px;white-space:normal}}
+@media(max-width:380px){html.leit:not(.film) #zeit:not(.zl-tief)>#leitzl .zl-pf{right:4px}}
 /* Machbarkeit (nehmen.js): Zusage, Machbarkeit und Abfahrt stehen nebeneinander, die Stunden darunter.
    Farben wie überall: mint = erfüllt oder gesichert · gelb = offen oder angefragt · rot = fehlt, gescheitert, gesperrt · lila = Annahme (Probe) */
 .mz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
