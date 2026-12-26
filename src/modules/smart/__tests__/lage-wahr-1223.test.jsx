@@ -61,3 +61,10 @@ describe("LN", () => {
     expect(lnTageSatz(t, week, { "W|0|0": { st: "hochgeladen", dateien: [{ id: "d" }] }, "W|0|1": { st: "abgelehnt" } }, new Date(2030, 0, 10))).toBe("2 fehlen (1 abgelehnt) · 1 zu prüfen · 1 kommt noch"); expect(lnTageSatz([], week, {})).toBe("");
   });
 });
+
+describe("Karte « Ketten » (CSS-BUERO, 26.12) : jede Zeile hat ihr Zeichen", () => {
+  it("ohne Zeichen fiel der Text in die Spalte des Zeichens (42 px)", () => {
+    const h = html(<LageKetten ketten={{ gelesen: true, laeuft: 1, wartetAufDich: [{ id: "k1", kette: "abwesenheit", schritt: "ersatz", art: "freigabe", name: "Muster", seit: "2026-12-24" }], wartetAufAndere: 0 }} />);
+    expect(h).toContain('class="sx-tun-zeile"><span class="sx-tun-ic');
+  });
+});
