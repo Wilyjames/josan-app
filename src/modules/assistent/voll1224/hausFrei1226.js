@@ -18,7 +18,7 @@ function leute(s, namen) {
 }
 const HAUS = /(?:^|\s)([Hh]aus|[Pp]ension|[Ww]ohnung|[Gg]ästehaus|[Hh]otel)\s+(\p{Lu}[\p{L}-]+|muster|übungsblick|probe|modell)(?!\p{L})/u;
 const minuten = (s) => { const m = /(\d{1,3})\s*min/iu.exec(s); return m ? Number(m[1]) : W("viertelstunde?").test(s) ? 15 : W("(?:halbe|1/2)\\s+stunde").test(s) ? 30 : W("(?:eine|1|ne|a)\\s+stunde").test(s) ? 60 : 0; };
-const uhr = (t) => { const m = /(halb|dreiviertel|viertel\s+(?:nach|vor))?\s*(\d{1,2})(?:[:.](\d{2})|\s*uhr\s+(\d{1,2}))?/iu.exec(t); if (!m) return null; const h = Number(m[2]) * 60, a = (m[1] || "").toLowerCase(); return /halb/u.test(a) ? h - 30 : /drei|vor/u.test(a) ? h - 15 : /nach/u.test(a) ? h + 15 : h + Number(m[3] || m[4] || 0); };
+export const uhr = (t) => { const m = /(halb|dreiviertel|viertel\s+(?:nach|vor))?\s*(\d{1,2})(?:[:.](\d{2})|\s*uhr\s+(\d{1,2}))?/iu.exec(t); if (!m) return null; const h = Number(m[2]) * 60, a = (m[1] || "").toLowerCase(); return /halb/u.test(a) ? h - 30 : /drei|vor/u.test(a) ? h - 15 : /nach/u.test(a) ? h + 15 : h + Number(m[3] || m[4] || 0); };
 const alsUhr = (n) => `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
 
 const F = "fahrgemeinschaft", U = "unterkunft", P = "projekt";

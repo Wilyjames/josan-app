@@ -1,0 +1,21 @@
+// A4, 26.12.2026 — Questions de la direction (mesures de Z0, passages 9 à 11) : où quelqu'un habite, jusqu'à quand une maison est louée, ce qui finit bientôt, qui est responsable chez nous, ce qui s'est passé sur une Baustelle. Lu comme dans l'app ; tout est inventé.
+import { it, expect, beforeAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { lies, laden, fragenFirmaSetzen, KARTE } from "./_lies1225.js";
+beforeAll(async () => { const K = { ...KARTE, "josan:wissen_voll_1213": "an" }; schalterLeserSetzen(() => K); _readFromFuerBank(K); fragenFirmaSetzen(); await laden(); });
+const sagt = (r) => String(r.voll || r.text || "");
+it.each([
+  ["chefin", "wo wohnt sverre grad", "unt-f3", /Sverre Morgental ist am .* in keiner Unterkunft/u],
+  ["einsatzleiter", "der arvid brach feld wo wohnt denn der eigentlich grad", "unt-f3", /Arvid Brachfeld/u],
+  ["unterkunft", "Ist Arvid weiterhin in der Pension oder schon abgereist?", "unt-f3", /Arvid Brachfeld/u],
+  ["chefin", "äh die pension probe bis wann haben wir die denn gemietet", "unt-f7", /Pension Probe/u],
+  ["chefin", "welche baustellen sind denn jetz bald fertig ich sag mal bis ende januar", "pro-f6", /Bis 31\.01\.2027: 3 Projekte enden.*Testdorf BÜ: Projekt Übung Eins endet/u],
+  ["chefin", "was hört denn jetzt im januar alles auf an baustellen", "pro-f6", /Januar 2027: 2 Projekte enden.*Probeheim Strecke: Projekt Übung Drei/u],
+  ["einsatzleiter", "wer hat auf der Baustelle Probeheim den Hut auf", "plan-f15", /Von uns ist Joris Fernbach als Aufsicht eingeteilt.*Ansprechpartner des Kunden/u],
+  ["chefin", "wer ist denn in test dorf am bahnübergang der verantwortliche von uns", "plan-f15", /Von uns ist im Plan keine Aufsicht/u],
+  ["einsatzleiter", "äh was war denn heut in beispiel hausen los gabs da was besonderes", "koo-f21", /Beispielhausen Bf.*kein Vorkommnis eingetragen/u],
+  ["chefin", "Gab es gestern in Testdorf ein Vorkommnis?", "koo-f21", /Testdorf BÜ, Dienstag, 15\.12\.2026/u],
+  ["fahrgemeinschaft", "Wer fährt nicht mit?", "fg-f2", /noch keinen Platz im Auto/u],
+])("%s : %s", (d, q, ziel, text) => { const r = lies(q, d); expect(r.ziel).toBe(ziel); expect(sagt(r).replace(/\s+/gu, " ")).toMatch(text); });
+it("die Nachbarfragen behalten ihre Antwort", () => {
+  const F = [["chefin", "wo arbeitet sverre grad", "plan-f50"], ["chefin", "Welche Geräte sind gemietet?", "mat-f20"], ["chefin", "Wer ist der Ansprechpartner in Testdorf?", "plan-f15"], ["chefin", "Wie steht es um Beispielhausen?", "plan-f47"], ["chefin", "Wer ist im Büro für Rechnungen zuständig?", "pers-f13"], ["chefin", "Wer hat morgen in Testdorf Aufsicht?", "plan-f50"], ["chefin", "wer ist der Kunde in Testdorf", "plan-f19"], ["projektmanager", "welche Projekte sind fertig zum Abrechnen", "ln-f12"]];
+  expect(F.map(([d, q]) => lies(q, d).ziel)).toEqual(F.map(([, , z]) => z)); expect(sagt(lies("Wer ist der Ansprechpartner in Testdorf?", "chefin"))).not.toMatch(/Von uns/u);
+});

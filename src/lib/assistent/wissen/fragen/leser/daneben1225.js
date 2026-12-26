@@ -42,6 +42,17 @@ function aufsicht(x, a) {
   const o = txt(x.f.baustelle), Z = x.f.zeit || {}; if (!o || !x.weeks || !a || !a.kopf || a.gemessen === false || !(Z.genannt || Z.tag || Z.von)) return a; const z = zeitraum(x.f, "tag"); if (z.von !== z.bis) return a;
   const l = schichtenIn(x, z).filter((e) => klein(e.baustelle) === klein(o) && /^(?:150|300)/u.test(txt(funktionsCode(e.funktion)))); return { ...a, kopf: `${o}, ${datum(z.von)}: ${l.length ? `${einmal(l.map((e) => `${txt(e.name)} (${funktionsLabel(funktionsCode(e.funktion))})`)).join(", ")} ${einmal(l.map((e) => txt(e.name))).length === 1 ? "ist" : "sind"} als Aufsicht eingeteilt.` : "Es ist keine Aufsicht eingeteilt."}`, zeilen: [{ text: `Ansprechpartner: ${txt(a.kopf)}`, ziel: { view: "plan" } }, ...liste(a.zeilen)] };
 }
+/** A4 26.12 : « wer ist in X der Verantwortliche von uns » : wer dort als Aufsicht im Plan steht ; der Ansprechpartner des Kunden steht dahinter. */
+function vonUns(x, a) {
+  const o = txt(x.f.baustelle); if (!o || !x.weeks) return a; const l = schichtenIn(x, { von: plusTage(x.heute, -14), bis: plusTage(x.heute, 28) }).filter((e) => klein(e.baustelle) === klein(o) && /^(?:150|175)/u.test(txt(funktionsCode(e.funktion)))).sort((p, q) => p.iso.localeCompare(q.iso)), kommt = l.filter((e) => e.iso >= x.heute), E = kommt.length ? kommt : l.slice().reverse(), namen = einmal(E.map((e) => txt(e.name)));
+  const zeilen = namen.map((n) => { const s = E.filter((e) => txt(e.name) === n); return { text: `${n}, ${funktionsLabel(funktionsCode(s[0].funktion))}: ${kommt.length ? "nächste" : "letzte"} Schicht am ${datum(s[0].iso)}`, ziel: { view: "plan" } }; }), kunde = a && a.gemessen !== false && !a.rueckfrage && a.kopf ? [{ text: /kein Ansprechpartner/u.test(a.kopf) ? "Ansprechpartner des Kunden: keiner eingetragen" : `Ansprechpartner des Kunden: ${txt(a.kopf).replace(`${o}: `, "").replace(/\.$/u, "")}`, ziel: { view: "plan" } }] : [];
+  return satz(namen.length ? `${o}: Von uns ${namen.length === 1 ? "ist" : "sind"} ${namen.slice(0, 3).join(", ")} als Aufsicht ${kommt.length ? "eingeteilt" : "zuletzt eingeteilt gewesen"}.` : `${o}: Von uns ist im Plan keine Aufsicht eingeteilt.`, [...zeilen, ...kunde], { ziel: { view: "plan" }, grenze: "Verantwortlich ist hier, wer im Plan als Sakra steht. Ein eigenes Feld dafür führt die App nicht." });
+}
+/** « welche Baustellen enden im Januar » : hinter jedem Projekt stehen seine Baustellen, aus dem Projekt und aus dem Plan. */
+function mitBaustellen(x, a) {
+  const L = x.q.projekteListe; if (!a || !L) return a; const P = liste(L.projekte).filter(lebt), S = x.weeks ? schichtenIn(x, { von: plusTage(x.heute, -91), bis: plusTage(x.heute, 60) }) : [];
+  return { ...a, zeilen: liste(a.zeilen).map((z) => { const p = P.find((q) => txt(z.text).startsWith(`${txt(q.titel) || txt(q.pnr)} `)); if (!p) return z; const orte = einmal([...liste(p.baustellen).map((b) => txt(b && b.name ? b.name : b)), ...S.filter((e) => gehoertZuProjekt(p, e)).map((e) => txt(e.baustelle))].filter(Boolean)); return orte.length ? { ...z, text: `${orte.join(", ")}: ${z.text}` } : z; }) };
+}
 /** « die pension », « übungsblick » : gibt es nur ein Haus mit diesem Wort, ist es gemeint. */
 function mitHaus(x) { if (txt(x.f.haus)) return x; const s = ` ${klein(roh(x)).replace(/[^\p{L}\d]+/gu, " ")} `, H = liste((x.q.unterkunft || {}).liste).filter((u) => lebt(u) && !u.archiviert), je = H.filter((u) => klein(u.name).split(/\s+/u).some((w) => w.length > 4 && s.includes(` ${w} `) && H.filter((v) => klein(v.name).split(/\s+/u).includes(w)).length === 1)); return je.length === 1 ? { ...x, f: { ...x.f, haus: txt(je[0].name) } } : x; }
 /** Eine ganze Woche : wer dort wann wohnt, nicht nur am ersten Tag. */
@@ -116,7 +127,8 @@ const ZUSATZ = {
   "qm-f20": (x, lies) => (marke(x, "#person") && mitName(x)) || lies(x),
   "unt-f8": (x, lies) => ((marke(x, "#nachfolge") && nachfolge(x)) || (/\bEinzug\b/u.test(roh(x)) && !/ausz(u|ü)g|zieht\s+.*\baus\b/iu.test(roh(x)) ? lies({ ...x, f: { ...x.f, text: `einzug ${txt(x.f.text).replace(/auszug/giu, " ")}` } }) : lies(x))),
   "pro-f21": (x, lies) => { const a = lies(x); if (!marke(x, "#imroten") || !a || !a.kopf) return a; const B = "welche projekte sind über dem budget", b = lies({ ...x, f: { ...x.f, text: ` ${B} `, roh: B } }); return b && b.kopf && b.kopf !== a.kopf ? { ...a, zeilen: [{ text: b.kopf, ziel: { view: "projekte" } }, ...liste(a.zeilen)] } : a; },
-  "plan-f15": (x, lies) => { const a = lies(x); return /aufsicht|sakra/iu.test(roh(x)) ? aufsicht(x, a) : a; },
+  "pro-f6": (x, lies) => (marke(x, "#baustellen") && /baustelle/iu.test(roh(x)) ? mitBaustellen(x, lies(x)) : lies(x)),
+  "plan-f15": (x, lies) => { const a = lies(x); if (marke(x, "#vonuns")) return vonUns(x, a); return /aufsicht|sakra/iu.test(roh(x)) ? aufsicht(x, a) : a; },
   "unt-f13": (x, lies) => { const a = lies(x); return a && a.kopf && /telefon|handy|nummer|anrufen/iu.test(roh(x)) && !/\d[\d\s/-]{5,}/u.test(`${a.kopf} ${liste(a.zeilen).map((z) => txt(z.text)).join(" ")}`) ? { ...a, kopf: `${a.kopf} Eine Telefonnummer ist nicht eingetragen.` } : a; },
   "pro-f20": (x, lies) => lvWort(x, lies(x)),
   "fz-f20": (x, lies) => { const a = lies(x); return marke(x, "#zurueck") && a && a.gemessen !== false && !/zurück|fertig/u.test(txt(a.kopf)) ? davor(a, "Wann das Auto aus der Werkstatt zurückkommt, steht nicht in der App.") : a; },
@@ -133,5 +145,5 @@ const ZUSATZ = {
   "qm-f3": (x, lies) => { const a = lies(x); return marke(x, "#behoben") && a && a.gemessen !== false ? davor(a, /keine Abweichung offen/u.test(txt(a.kopf)) ? "Dazu ist nichts mehr offen." : "Noch nicht als erledigt eingetragen.") : a; },
 };
 let alleLeser = null;
-const GERN = { "unt-f6": ["unterkunft"], "plan-f9": ["projekteListe"], "unt-f22": [], "unt-f10": ["projekteListe", "plan"], "fg-f1": ["unterkunft", "plan"] };
+const GERN = { "pro-f6": ["plan"], "unt-f6": ["unterkunft"], "plan-f9": ["projekteListe"], "unt-f22": [], "unt-f10": ["projekteListe", "plan"], "fg-f1": ["unterkunft", "plan"] };
 export const mitDaneben = (alle) => (alleLeser = alle, Object.fromEntries(Object.entries(ZUSATZ).filter(([id]) => alle[id]).map(([id, z]) => { const L = alle[id]; return [id, { ...L, ...(GERN[id] ? { gern: [...new Set([...(L.gern || []), ...GERN[id]])] } : {}), leser(x) { return z(x, (y) => L.leser.call(L, y)); } }]; })));
