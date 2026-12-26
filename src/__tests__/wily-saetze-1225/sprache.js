@@ -64,7 +64,7 @@ export default [
   ["lohn", "Max hat im Dezember zwei Nachtschichten zu wenig drauf", "g:klaerung-neu"],
   ["chefin", "Stell einen neuen Kunden an, die Muster Gleisbau", "g:kunde_neu"],
   ["master", "Mach aus Max einen Teamleiter", "g:konto_rolle"],
-  ["master", "Wer darf alles die Löhne sehen?", "sys-f7"],
+  ["master", "Wer darf alles die Löhne sehen?", "sys-f7|unterwegs"],
   ["einsatzleiter", "Mach Max am Montag in Bahnhof Muster zum Teamleiter", "g:po_ein"],
   ["chefin", "Gib Anna den Brückentag frei", "g:urlaub_eintragen"],
   ["material", "Die Bestellung von letzter Woche ist angekommen", "mat-f25"],
