@@ -3,6 +3,7 @@
 //  Gemessen am 26.12. : « einer läuft ohne weste rum » wurde « Ich brauche eine neue Weste », « urlaub vom 2. bis 13. februar » begann im Januar, « geld is noch nicht da » suchte einen Kollegen.
 //  → Text des klaren Satzes oder null. Jede Meldung geht mit den Worten des Menschen hinaus.
 // ============================================================
+import { uhrAus } from "./tlSprache1226.js";
 const E = "(?![\\p{L}])", R = (x) => new RegExp(x, "iu"), gross = (t) => { const x = String(t || "").trim(); return x ? x[0].toUpperCase() + x.slice(1) : ""; };
 const MON = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember", WT = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag";
 const TAG = `(?:heute|morgen|übermorgen|nächste\\s+woche|(?:am\\s+|ab\\s+)?(?:${WT}))`, PSA = "(?:warn)?(?:weste|helm|psa|schutzhelm|sicherheitsschuhe|sicherheitsschuh|schutzbrille|gehörschutz|warnkleidung|handschuhe)";
@@ -11,6 +12,7 @@ const rein = (t) => gross(String(t).replace(/(^|\s)is(?=\s|$)/giu, "$1ist").repl
 const dispo = (t) => `Schreib der Disposition: ${rein(t)}`, problem = (t) => `Problem auf der Baustelle: ${rein(t)}`, anliegen = (t) => `Mein Anliegen: ${rein(t)}`;
 /** « vom 2. bis 13. Februar » : der Monat gilt für beide Tage. Der erste Tag bekam sonst den nächsten Monat, der kommt. */
 export const monatBeide = (t) => String(t || "").replace(R(`(^|\\s)(vom|von|ab)\\s+(\\d{1,2})\\.?\\s*(bis(?:\\s+zum)?|-|–)\\s*(\\d{1,2})\\.?\\s*(${MON})${E}`), (g, a, v, x, b, y, m) => (Number(x) <= Number(y) ? `${a}${v} ${x}. ${gross(m)} bis ${y}. ${gross(m)}` : g));
+const ZAHL = { drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, dreizehn: 13, vierzehn: 14 };
 const FRAGE = R(`^(?:wer|wen|wem|wie|wo|wohin|wann|warum|wieso|was|welche\\p{L}*|ist|sind|hat|gibt|(?:bin|hab|habe|darf|muss|soll)\\s+ich)\\s|\\?$`);
 export function maSagt(roh) {
   const s = String(roh || "").replace(/\s+/gu, " ").trim().replace(/[\s.!]+$/u, ""); if (!s || s.length > 160 || /:\s/u.test(s)) return null;
@@ -44,6 +46,10 @@ export function maSagt(roh) {
   if (!fragt && hat("einweisen|einweisung|eingewiesen|belehren|belehrt") && hat("neue\\p{L}*|leute|mann|kollege\\p{L}*")) return dispo(s);
   if (!fragt && geht(`^(?:das\\s+)?gleis(?:\\s+\\p{L}+)?\\s+(?:ist\\s+|is\\s+)?(?:jetzt\\s+|wieder\\s+)*(?:frei|gesperrt|freigegeben|befahrbar)(?:\\s+gemeldet)?$`) && !hat("nicht|net|ned|noch")) return dispo(s);
   if (geht("^(?:ich\\s+)?(?:bin|steh|stehe)\\s+(?:jetzt\\s+)?auf\\s+(?:meinem\\s+)?posten$")) return "Schreib der Disposition: Ich bin auf Posten";
+  //  « bin halb acht da » kündigt an, dass er kommt ; vor Ort ist er noch nicht
+  if (geht("^(?:ich\\s+)?(?:bin|komm|komme)\\s+(?:heute\\s+)?(?:(?:so|erst|ca\\.?|circa|etwa|ungefähr|um|gegen)\\s+)*(?:(?:halb|dreiviertel|viertel\\s+(?:nach|vor))\\s+(?:\\p{L}{3,6}|\\d{1,2})|\\d{1,2}[:.]\\d\\d)(?:\\s*uhr)?(?:\\s+(?:erst|später|da|an))*$") && uhrAus(s) && !hat("morgen|gestern|fertig|weg|gegangen|gekommen|zu\\s+hause")) return hat("erst|später|verspät\\p{L}*") ? `Ich komme heute später, um ${uhrAus(s)} Uhr` : `Schreib der Disposition: Ich bin um ${uhrAus(s)} Uhr da`;
+  //  « gestern waren es zehn Stunden, nicht acht » : die Karte fragt nur noch von wann bis wann
+  if ((m = R(`^(?:am\\s+)?(heute|gestern|vorgestern|${WT})\\s+(?:waren?\\s+(?:es\\s+|das\\s+)?|warens\\s+|hab(?:e)?\\s+ich\\s+)(\\p{L}+|\\d{1,2})\\s+(?:stunden|std)(?:\\s+(?:gemacht|gearbeitet))?[\\s,]+(?:und\\s+)?(?:nicht|net|statt)\\s+(?:\\p{L}+|\\d{1,2})(?:\\s+stunden)?$`).exec(s)) && (ZAHL[m[2].toLowerCase()] || Number(m[2]))) return `Trag ${new RegExp(WT, "iu").test(m[1]) ? `am ${gross(m[1].toLowerCase())}` : m[1].toLowerCase()} ${ZAHL[m[2].toLowerCase()] || Number(m[2])} Stunden ein`;
   //  Er selbst : Lohn, Adresse, Rückkehr, Termin, Unterkunft, Streit, Tankkarte
   if (geht(`^(?:(?:mein|das|der)\\p{L}*\\s+)?(?:geld|lohn|gehalt|vorschuss)\\s+(?:(?:ist|is|war|kam|kommt)\\s+)?(?:(?:immer|noch|schon|wieder|heute|diesen\\s+monat)\\s+)*(?:nicht|net|ned|nich)\\s+(?:da|gekommen|drauf|angekommen|auf\\s+dem\\s+konto|überwiesen)$`)) return `Mein Anliegen: Mein ${hat("vorschuss") ? "Vorschuss" : hat("gehalt") ? "Gehalt" : "Lohn"} ist noch nicht da`;
   if (geht("^(?:bitte\\s+)?(?:(?:die\\s+)?adresse|(?:schick|gib|sag)\\p{L}*\\s+(?:mir\\s+)?(?:bitte\\s+)?(?:nochmal\\s+)?(?:die\\s+)?adresse)(?:\\s+(?:bitte|nochmal|noch\\s+mal|noch\\s+einmal|schicken|senden|geben|morgen|heute|für|von|der|baustelle|mir))*$")) return hat("morgen") ? "Wo arbeite ich morgen?" : "Wie ist die Adresse der Baustelle?";

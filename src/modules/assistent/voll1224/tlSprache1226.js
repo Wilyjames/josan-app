@@ -59,7 +59,7 @@ export function tlSprache(z, { stelle } = {}) {
   //  Woche und Plan
   if (!wer && !ort && nimm("^(?:wochen)?bericht\\s+(?:für\\s+)?(?:diese|die|der)\\s+woche\\s+(.{6,})$") && !hat("(?:\\b|\\B(?=[äöüÄÖÜ]))(?:schicken|senden|zeigen|schreiben|öffnen)$")) return `Schreib den Wochenbericht: ${text(m[1])}`;
   if (!wer && nimm("^(?:schick|zeig|gib)\\p{L}*\\s+(?:mir\\s+)?(?:mal\\s+|bitte\\s+)*(?:den\\s+)?(?:wochen)?plan\\s+(?:von|für|der)\\s+(?:der\\s+|die\\s+)?(diese|nächste)[rn]?\\s+woche$")) return `Wer arbeitet ${m[1].toLowerCase()} Woche?`;
-  if (nimm("^(?:vergiss|lösch|nimm)\\p{L}*\\s+(?:die\\s+)?letzte\\s+nachricht(?:\\s+zurück)?(?:[\\s,]+(?:die\\s+)?war\\s+falsch)?$")) return "Das war falsch, mach das wieder weg";
+  if (nimm("^(?:vergiss|lösch|nimm)\\p{L}*\\s+(?:die\\s+)?letzte\\s+nachricht(?:\\s+zurück)?(?:[\\s,]+(?:die\\s+)?war\\s+falsch)?$")) return { kopf: "Eine gesendete Nachricht bleibt beim Empfänger.", frage: "Was soll ich tun?", chips: [{ text: "Letzten Auftrag zurücknehmen", frage: "Das war falsch, mach das wieder weg" }, { text: "Richtigstellung schreiben", frage: "Schreib eine Nachricht" }] };
   return null;
 }
 /** Zwei Namen im Satz : gemeint ist der erste, der andere steht im Grund (« enno morgen woanders hinschicken, der kann nicht mit linus »). */

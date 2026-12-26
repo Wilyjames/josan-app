@@ -70,7 +70,7 @@ g:ma_nachricht|ich steh am treffpunkt keiner da
 g:ma_feierabend|bin fertig für heute
 g:ma_nachricht|pause vergessen einzutragen
 g:ma_ist|heute eine stunde länger gemacht
-g:ma_nachricht|gestern warens zehn stunden nicht acht
+g:ma_ist|gestern warens zehn stunden nicht acht
 g:ma_zeit_falsch|meine stunden vom november stimmen net
 ma-f13|wo is meine lohnabrechnung
 g:ma_anliegen|geld is noch nicht da

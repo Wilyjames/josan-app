@@ -13,7 +13,7 @@ g:aufgabe|gleis drei is fertig sag das der einsatzleitung
 ?|wir sind heute zwei stunden früher fertig geworden
 g:aufgabe|regen seit zehn uhr wir stehen
 g:aufgabe|der sipo ist nicht gekommen ich kann nicht anfangen
-mat-f12|wo bleibt der material lkw
+g:fragen|wo bleibt der material lkw
 g:aufgabe|ln für heute kann ich noch nicht machen kunde ist weg
 g:aufgabe|kunde hat unterschrieben ln ist fertig
 g:aufgabe|kunde will nicht unterschreiben
@@ -47,7 +47,7 @@ fg-f1|wer fährt morgen nach testdorf
 g:aufgabe|enno soll linus morgen mitnehmen
 ?|zimmer für drei leute in testdorf bis donnerstag
 g:aufgabe|im hotel is keine heizung sagen die jungs
-plan-f1|wochenende arbeiten wer kann
+plan-f2|wochenende arbeiten wer kann
 g:po_runde|frag mal in die runde wer samstag kann
 g:po_zusage|cleo hat samstag zugesagt
 g:aufgabe|linus hat abgesagt für morgen

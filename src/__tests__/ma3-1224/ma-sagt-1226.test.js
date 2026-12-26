@@ -1,6 +1,6 @@
 // MA-3 · 26.12.2026 : 60 Sätze eines Sakra, 60 eines Mitarbeiters, 35 Gegenproben. « ? » : ein Hinweis oder eine Frage mit Knöpfen. Alles erfunden.
 import { readFileSync } from "node:fs"; import { it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";
-import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js"; import { maSagt, monatBeide } from "../../modules/assistent/voll1224/maSagt1226.js"; import { notfallStufe } from "../../modules/assistent/notfall1225.js"; import { ortGefahr } from "../../modules/assistent/voll1224/ortGefahr1225.js"; import { stelleFuer } from "../../modules/assistent/voll1224/aussage1225.js";
+import { istAngabe } from "../../modules/assistent/fehltKnopf1225.js"; import { unterwegs } from "../../modules/assistent/unterwegs.js"; import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js"; import { maSagt, monatBeide } from "../../modules/assistent/voll1224/maSagt1226.js"; import { notfallStufe } from "../../modules/assistent/notfall1225.js"; import { ortGefahr } from "../../modules/assistent/voll1224/ortGefahr1225.js"; import { stelleFuer } from "../../modules/assistent/voll1224/aussage1225.js";
 const K = { ...KARTE, "josan:wissen_voll_1213": "an" }, SAETZE = readFileSync(new URL("./ma-sagt-1226.txt", import.meta.url), "utf8").split("\n").filter((l) => l.includes("|")).map((l) => { const i = l.indexOf("|"); return [l.slice(i + 1), l.slice(0, i)]; });
 beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); }, 60000); afterAll(() => { _readFromFuerBank({}); });
 it.each(SAETZE)("« %s » → %s", (satz, soll) => { expect(lies(satz, "mitarbeiter").ziel).toBe(soll === "?" ? "unterwegs" : soll); });
@@ -9,3 +9,14 @@ it("wer ohne Weste läuft, bestellt keine für mich ; wer selbst keine hat, meld
 it("Nebel nimmt die Sicht, « schwarz vor augen » bleibt ein Notfall", () => { expect(notfallStufe("nebel man sieht nix mehr")).toBe(0); expect(notfallStufe("ich seh nix mehr alles schwarz vor augen")).toBeGreaterThan(0); });
 it("Bagger an der Oberleitung : erst weg und 112", () => { for (const s of ["bagger hat oberleitung berührt", "der bagger is an die oberleitung gekommen", "kabel getroffen beim graben"]) expect(ortGefahr(s).kopf).toMatch(/112/u); expect(ortGefahr("wir haben das kabel nicht getroffen")).toBe(null); });
 it("Heizung im Hotel geht an die Unterkunft", () => { expect(stelleFuer("im hotel ist keine heizung")).toBe("der Unterkunft"); expect(stelleFuer("der zaun ist umgefallen")).toBe("der Einsatzleitung"); });
+it("eine offene Frage verschluckt den nächsten Auftrag nicht, eine Antwort bleibt eine Antwort", () => {
+  const o = { kontext: { drole: "teamleiter", person: { id: "p1", name: "Eva Probe" } }, welt: { ma: { stamm: [] } }, jetzt: new Date("2026-12-24T09:00:00Z"), ordre: () => false, faden: [{ id: "a1", text: "notier gleis drei fertig", f: { kurz: true, art: "praezisierung", saetze: [{ text: "Notiert ist: gleis drei fertig." }, { text: "Wann soll ich dich daran erinnern?" }], weiter: "Erinnere mich: gleis drei fertig " } }] };
+  expect(unterwegs("gleis vier ist fertig sag das der einsatzleitung", o).satz).toMatch(/^Weise der Einsatzleitung eine Aufgabe zu: Gleis vier ist fertig/u);
+  expect(JSON.stringify(unterwegs("morgen um acht uhr", o))).toMatch(/gleis drei fertig/u);
+});
+it("eine offene Karte verschluckt keine Krankmeldung ; der Grund für den Tausch bleibt ein Grund", () => {
+  const x = { stand: "offen", befehl: { titel: "Schicht tauschen", blockiert: true, pruefungen: [{ art: "halt", text: "Warum möchtest du tauschen? Zum Beispiel: Arzttermin" }] } }, welt = { ma: { name: "Max Muster", stamm: [] } };
+  for (const s of ["krank bis freitag schein kommt", "bin wieder da ab montag", "rücken kaputt kann nicht heben", "nummer vom teamleiter"]) expect(istAngabe(s, x, { welt }), s).toBe(false);
+  for (const s of ["arzttermin", "familie", "muss zum amt", "meine tochter hat geburtstag", "hab um drei arzttermin muss früher weg"]) expect(istAngabe(s, x, { welt }), s).toBe(true);
+});
+it("die Uhrzeit behält ihre Minuten", () => { for (const [s, z] of [["bus hat verspätung bin so viertel nach sieben da", "07:15"], ["bin erst halb acht da", "07:30"], ["Ich komme heute später, um 7:15 Uhr", "07:15"]]) expect(lies(s, "mitarbeiter").satz, s).toBe(`Ich komme heute später, um ${z} Uhr`); });

@@ -4,7 +4,7 @@
 //  Ein Knopf trägt den GANZEN Satz mit dem Wert darin. Jeder Satz wird vorher wie ein getippter gelesen (`lies`) : steht nur da, wenn die Karte damit
 //  weiterkommt. Hier wird nichts geschrieben ; nach dem Knopf kommt dieselbe Karte mit ihrem einen « Ja ».
 // ============================================================
-import { weiterKnoepfe } from "./voll1224/werMacht.js"; import { maReich, maZeug } from "./voll1224/maReich1225.js"; import { eigeneMeldung } from "./voll1224/aufgabeWahl1225.js"; import { euroGesagt } from "../../lib/format.js";
+import { maReichB } from "./voll1224/maReichB1225.js"; import { maSagt } from "./voll1224/maSagt1226.js"; import { weiterKnoepfe } from "./voll1224/werMacht.js"; import { maReich, maZeug } from "./voll1224/maReich1225.js"; import { eigeneMeldung } from "./voll1224/aufgabeWahl1225.js"; import { euroGesagt } from "../../lib/format.js";
 import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek } from "../../lib/dates.js";
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { BEGINN, EIGEN, FRAGT, korrigiert } from "./korrektur1224.js"; import { notfallStufe } from "./notfall1225.js"; import { smart1Satz } from "./voll1224/smart1Saetze1225.js"; import { ganzerGeldSatz } from "./voll1224/mundGeld1225.js"; import { ganzerAmtSatz } from "./voll1224/auftragAmt1225.js"; import { ganzerLohnSatz } from "./voll1224/lohnSaetze1225.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { maVon } from "./handelnBueroHilfe.js"; import { fehltWort } from "../../lib/assistent/auftragAusSatz.js";
 
@@ -117,7 +117,10 @@ export function wartetAufAngabe(x) { const b = x && x.befehl; return !!b && x.st
 /** « Wie heißt die neue Adresse? » : « falk und lasse tauschen die betten » ist keine. */
 const keineAdresse = (b, s) => /neue Adresse/u.test(haltText(b)) && !/\d|stra(?:ß|ss)e|str\.|weg\b|platz|allee|gasse|ufer|bahnhof|hof\b|ring\b|damm\b/iu.test(s);
 /** App des Mitarbeiters : ein Satz, der seine eigene Karte hat, ist nie der Rest der Karte davor (« urlaub vom 11.1. bis 15.1. » nach einem Unfall). */
-export const neueBitteMa = (q, welt) => !!(welt && welt.ma) && !!maReich(q, { ...maZeug({ welt }), nurRegel: true });
+export const neueBitteMa = (q, welt) => !!(welt && welt.ma) && (!!maReich(q, { ...maZeug({ welt }), nurRegel: true }) || eigeneSacheMa(q));
+/** MA-3 26.12 (App) : « krank bis freitag schein kommt », « bin wieder da ab montag », « nummer vom teamleiter » hingen am Tausch davor. Ein Grund bleibt ein Grund : « bin krank », « muss zum Arzt ». */
+const KRANK_JETZT = /^(?:ich\s+)?(?:bin\s+)?krank(?:geschrieben)?\s+(?:bis|ab|seit|von|vom|heute|morgen)\s|^(?:ich\s+bin\s+)?(?:mein\s+)?(?:rücken|knie|schulter|fuß|bein|arm|hand)\s+(?:ist\s+)?(?:kaputt|verrenkt|verstaucht)(?!\p{L})/iu;
+const eigeneSacheMa = (q) => { const s = txt(q), w = s.split(/\s+/u).length; if (/^(?:die\s+|meine?\s+)?(?:handy|telefon)?(?:nummer|adresse)\s+(?:vom|von|der|des)\s/iu.test(s) && !/\d/u.test(s)) return true; if (KRANK_JETZT.test(s)) return true; if (w < 4) return false; const b = maReichB(s), g = maSagt(s); return typeof b === "string" && /^Ich bin (?:.*\s)?krank/u.test(b) || !!g && !(/^Schreib der Disposition: /u.test(g) && /(?:arzt|termin|amt|behörde|kita|schule)/iu.test(s)); };
 export function istAngabe(q, x, { welt = null, ordre = null } = {}) {
   if (/(?:^|\s)ich\s+bestätige(?!\p{L})|^(?:ja|jo|ok|okay|passt)[\s,]+(?!(?:weil|wegen|denn|am|um|ab|bis|für|in|mit)(?!\p{L}))\S+(?:\s+\S+){2,}/iu.test(txt(q))) return false;   // MA-1 25.12 (S5) : « ja, den Montag nehme ich » wurde der Grund einer Absage
   if (EIGENER_SATZ(txt(q).replace(/[.!\s]+$/u, "")) && /beginn|tag|wann|betrag|uhr|bis/iu.test(haltText(x && x.befehl))) return false;

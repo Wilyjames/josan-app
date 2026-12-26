@@ -90,6 +90,9 @@ export function tlAlltag(z) {
 /** Fragen des Teamleiters, die kein Leser fand : sie fangen mit einem Fragewort an und kommen darum vor den Aufträgen. */
 export function tlFrageKlar(s, { namen = [], orte = [] } = {}) {
   const R = (x) => new RegExp(x, "iu"), mit = (l) => { const da = l.filter((n) => n && String(n).split(/\s+/u).some((w) => w.length > 3 && R(`(?:^|\\s)${w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?![\\p{L}])`).test(s))); return da.length === 1 ? da[0] : ""; }; let m;
+  //  MA-3 26.12 : die Lieferung ist kein Artikel im Lager ; wer kann, ist wer frei hat
+  if (/^(?:wo\s+(?:bleibt|ist|steckt)|wann\s+kommt)\s+(?:denn\s+|jetzt\s+)*(?:der|die|das|unser\p{L}*)\s+(?:(?:material|schotter|beton|schienen|geräte)[\s-]?(?:lkw|laster|lieferung|wagen|transport)|lieferung)(?:\s+(?:denn|heute|endlich))*$/iu.test(s)) return `Frag die Materialwirtschaft: ${s[0].toUpperCase()}${s.slice(1)}?`;
+  if ((m = /^(?:am\s+)?(wochenende|samstag|sonntag)\s+arbeiten\s+wer\s+(?:kann|könnte|will)$|^wer\s+(?:kann|könnte)\s+(?:am\s+)?(wochenende|samstag|sonntag)\s+(?:arbeiten|kommen|einspringen)$/iu.exec(s))) { const w = (m[1] || m[2]).toLowerCase(); return `Wer ist am ${w[0].toUpperCase()}${w.slice(1)} frei?`; }
   if (/^fehl(?:t|en)\s+(?:noch\s+)?(?:material|werkzeug)(?:\s+(?:für|in|auf|bei|am|heute|morgen)(?![\p{L}]).*)?$/iu.test(s)) return `${s[0].toUpperCase()}${s.slice(1)}?`;   // SMART-1 25.12 : eine Frage ohne Fragezeichen ; « uns fehlt Material » bleibt eine Meldung
   if (/^welche\s+(?:leistungs)?nachweise\s+fehlen\s+(?:noch\s+)?(?:von|bei|in)\s+(?:meinem|unserem|dem)\s+team$/iu.test(s)) return "Welche Leistungsnachweise fehlen diese Woche?";
   if ((m = /^was\s+(?:hat|macht|steht)\b.*\b(diese|nächste)\s+woche\b.*\b(?:vor\s+sich|vor|an|geplant)$/iu.exec(s)) && mit(namen)) return `Was hat ${mit(namen)} ${m[1].toLowerCase()} Woche geplant?`;
