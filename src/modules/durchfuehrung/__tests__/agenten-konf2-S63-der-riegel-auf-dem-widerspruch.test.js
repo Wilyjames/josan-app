@@ -309,7 +309,7 @@ describe("S63 ⑤ LE FAUX ROUGE, dit en toutes lettres : le vrai bouton est aill
     expect(BOARD).toMatch(/✗ \{tt\("Nicht durchgeführt"\)\}/);
     expect(BOARD).toMatch(/onClick=\{\(\) => ausfallSpeichern\(z\)\}/);
     expect(BOARD).toMatch(/await setze\(z, "nicht_durchgefuehrt", \{ grundId, notiz \}\)/);
-    expect(BOARD).toMatch(/durchfuehrungAbschliessen\(\{/);
+    expect(BOARD).toMatch(/befundZuerstLegen\(\{/); expect(BOARD).toMatch(/z\.status, durchfuehrungAbschliessen\)/);   // Z3 26.12 : le constat passe toujours par la commande, rangé d abord sur l appareil (befundWarten1226.js)
     // et le compteur que les deux mesureurs regardaient est celui de CE panneau
     expect(BOARD).toMatch(/<Kpi l="Nicht durchgeführt" v=\{df\.bilanz\.nichtDurchgefuehrt\}/);
   });

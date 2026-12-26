@@ -15,7 +15,7 @@ import { DURCH_KEY, dwKey } from "./logic.js";
 
 export const folgenWartenAn = () => { try { return schalterWertGemerkt("netz:nicht_warten_1226") === "an"; } catch { return false; } };
 const kurz = (s) => { let h = 5381; for (const c of String(s)) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
-const nichtsEntschieden = (e) => istNetzAusfall(e) || istPanne(e) || !!(e && (e.frist || e.kollision)) || /^Kollision|dynamically imported module|Importing a module script failed/.test(String((e && e.message) || "")) || netzStummJetzt() || (typeof navigator !== "undefined" && navigator.onLine === false);
+export const nichtsEntschieden = (e) => istNetzAusfall(e) || istPanne(e) || !!(e && (e.frist || e.kollision)) || /^Kollision|dynamically imported module|Importing a module script failed/.test(String((e && e.message) || "")) || netzStummJetzt() || (typeof navigator !== "undefined" && navigator.onLine === false);
 /** Un refus se note comme avant (console) ; sans réponse, la suite entière attend. */
 async function schritt(was, f) {
   try { return await f(); }

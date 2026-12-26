@@ -17,6 +17,7 @@ export const LISTEN = [
   ["josan:chat:eingang:warten:", () => import("../modules/chat/eingangWarten.js")],   // MA-3 24.12 : l'avis d'arrivée d'une demande faite sans réseau
   ["josan:profil:warten:", () => import("../modules/ma-profil/profilWarten.js")],
   ["josan:zwilling:loesen:warten:", () => import("../modules/planspielFassung/loesen/warten1225.js")],   // JUMEAU-3 25.12 : ein Druck in der Stadt ohne Netz
+  ["josan:durchfuehrung:befund:warten:", () => import("../modules/durchfuehrung/befundWarten1226.js")],
   ["josan:durchfuehrung:folgen:warten:", () => import("../modules/durchfuehrung/folgenWarten1226.js")],   // Z3 26.12 : Note, Krankmeldung, Fahrer nach « Nicht durchgeführt »
   ["josan:arbeitsunfall:warten:", () => import("../modules/arbeitsunfall/repository.js")],
   // MA-2 (23.12) : le Bautagebuch n'était renvoyé que si sa Schicht était rouverte dans le Plan. Sa liste vide s'écrit « [] » : rien à charger.
