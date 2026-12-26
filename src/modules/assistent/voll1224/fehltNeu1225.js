@@ -30,7 +30,7 @@ function auftragImPlan(nr, o) {
 }
 /** « A-9006 stornieren », « A-9005 geht erst am 18. Januar los » : der Auftrag steht als Nummer an seinen Schichten. Wily nennt sie und fragt ; die Absage oder das Verschieben macht die Karte des Plans, Tag für Tag. */
 function auftragNummer({ T, t }, q, o) {
-  const m = /(?:^|[\s(])(a-?\s?\d{3,6})(?![\d])/iu.exec(q); if (!m || /\?\s*$|rechnung|angebot|budget|mahnung|beleg|umsatz|nachweis|kosten|stunden/iu.test(q)) return null; const nr = `A-${m[1].replace(/\D/gu, "")}`;
+  const m = /(?:^|[\s(])(a-?\s?\d{3,6})(?![\d])/iu.exec(q); if (!m || /\?\s*$|rechnung|angebot|budget|mahnung|beleg|umsatz|nachweis|kosten|stunden|projekt|(?:^|\s)p-?\s?\d{3}/iu.test(q)) return null; const nr = `A-${m[1].replace(/\D/gu, "")}`;
   const weg = /storn\S*|abgesagt|(?:^|\s)sag\S*\s.*\sab(?=\s|[,.]|$)|absagen|fällt\s+(?:aus|weg)|streich\S*|gestrichen/u.test(t), schieb = /verschieb\S*|verschob\S*|verleg\S*|(?:^|\s)leg\S*\s.*\sauf\s|(?:geht|fängt|startet|beginnt)\s+(?:erst\s+)?(?:am\s+)?§t|erst\s+am\s+§t/u.test(t); if (weg === schieb) return null;
   const p = auftragImPlan(nr, o); if (!p) return null; const merk = aufgabe(roh1(q)); if (!p.l.length) return { kopf: `Zum Auftrag ${nr} steht ab heute keine Schicht im Plan`, mehr: ["Es ist nichts geändert."], frage: "Was soll ich tun?", chips: [merk] };
   const ort = p.orte.length === 1 ? p.orte[0] : `${p.orte.length} Baustellen`, stand = `${p.l.length === 1 ? "1 Tag" : `${p.l.length} Tage`} im Plan, ${p.l.length === 1 ? `am ${anzeigeTag(p.l[0].tag)}` : `vom ${anzeigeTag(p.l[0].tag)} bis ${anzeigeTag(p.l.at(-1).tag)}`}.`;

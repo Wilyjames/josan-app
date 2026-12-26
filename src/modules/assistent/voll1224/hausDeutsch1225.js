@@ -4,6 +4,7 @@ import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { woerterDer
 
 const L = (l) => l.map(([w, z]) => [new RegExp(`(^|[^\\p{L}])(?:${w})(?!\\p{L})`, "giu"), `$1${z}`]);
 const MUND = L([
+  ["fahrerwechsel", "fahrer wechsel"],
   ["(?:ond|und)\\s+(?:nemme|nimmer|nimma)(?=\\s+(?:dr|der|am|de|die|beim))", "und nicht mehr"],
   ["isch|is", "ist"], ["ned|net|nit|nich|nischt|nech", "nicht"], ["hend|hent|hamma|ham", "haben"], ["hod|hot|hät", "hat"], ["ka|koa|koin|keen|kei", "kein"], ["koiner|koaner|keener|keenen", "keiner"], ["koim", "keinem"],
   ["mir(?=\\s+(?:halt|treff|fahr|komm|brauch|ha|mach|hol|foahr|fohr))|mia|mer|mor|ma(?=\\s+(?:no|treff|halt|fahr))", "wir"], ["nei|nai|rin", "rein"], ["naus|erus|rus", "raus"], ["no|noh(?=\\s+(?:am|bei|beim|da|in))", "noch"], ["noh|na(?=\\s+\\p{Lu})", "nach"], ["uff|uf", "auf"],

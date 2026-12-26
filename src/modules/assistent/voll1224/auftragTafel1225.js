@@ -161,7 +161,7 @@ const KANN_ICH = /^(?:kann|könnte|darf)\s+(?:ich|einer|jemand|das|mich)\b|^(?:h
 /** « … ist ja oder nein », « arbeit oder frei », « … oder wie », « auch wenn ich … » : gefragt, nicht aufgetragen (S1 25.12, Mitarbeiter). */
 const NUR_GEFRAGT = /(?:^|\s)(?:ja oder nein|oder frei|oder nicht|oder wie|oder was)\s*[?.!]*$|(?:^|\s)(?:wird|werden|zählt|zählen)\s.*\sauch wenn\s/iu;
 /** A4 26.12 : « der Mietvertrag, bis wann können wir da noch kündigen », « wer hat den letzten Mangel aufgeschrieben » : das fragt, auch ohne Fragezeichen und mitten im Satz. */
-const FRAGT_NACH = /(?:bis\s+wann|ab\s+wann|wie\s+lange)\s+(?:könn|kann|müss|muss|darf|dürf)\p{L}*\s+(?:wir|ich|man|der|die|das|da)(?!\p{L})|(?:^|\s)wer\s+hat\s(?:.*\s)?(?:letzte[nrs]?|zuletzt)\s.*(?:aufgeschrieben|gemeldet|eingetragen|erfasst|gemacht)\s*[?.!]*$/iu;
+const FRAGT_NACH = /^(?:hammer|hamma|ham\s+wir|haben\s+wir|ist|is|sind|wurden?)\s.*\s(?:schon|bereits|scho|eigentlich)\s+(?:überwiesen|bezahlt|gezahlt|raus|abgegangen)\s*[?.!]*$|^(?:können|könnten|kann|könnt)\s+(?:wir|ich|man|mer)\s.*(?:loswerden|los\s+werden|abstoßen)\s*[?.!]*$|(?:bis\s+wann|ab\s+wann|wie\s+lange)\s+(?:könn|kann|müss|muss|darf|dürf)\p{L}*\s+(?:wir|ich|man|der|die|das|da)(?!\p{L})|(?:^|\s)wer\s+hat\s(?:.*\s)?(?:letzte[nrs]?|zuletzt)\s.*(?:aufgeschrieben|gemeldet|eingetragen|erfasst|gemacht)\s*[?.!]*$/iu;
 export function tafelSatz(roh, o = {}) {
   if (FRAGT_NACH.test(String(roh || ""))) return null;
   const alt = tafelZeile(roh, o), drole = o.kontext && o.kontext.drole; if (o.vorher || !(hausProfil(drole) || (!alt && ["chefin", "master"].includes(drole)))) return alt;
