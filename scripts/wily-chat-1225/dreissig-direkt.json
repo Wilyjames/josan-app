@@ -24,7 +24,7 @@
 {"id": "k3", "ort": "m", "wer": "Kira Vorlage", "soll": "karte", "text": "Ich brauche neue Sicherheitsschuhe in Größe 44", "sagt": "Sicherheitsschuhe"},
 {"id": "k4", "ort": "m", "wer": "Kira Vorlage", "soll": "karte", "text": "Ich ziehe am 28.12. ins Haus Übungsblick, bis 30.12.", "sagt": "Kira Vorlage.*Haus Übungsblick"},
 {"id": "k5", "ort": "m", "wer": "Kira Vorlage", "soll": "antwort", "text": "Wer ist am Montag mein Ansprechpartner?", "sagt": "Kira Vorlage.*keine Schicht", "nie": "Alba Testmann|Linus Tannreich"},
-{"id": "k6", "ort": "m", "wer": "Kira Vorlage", "soll": "karte", "text": "Meine Tochter ist krank, ich muss am 29.12. zu Hause bleiben", "sagt": "Kira Vorlage.*29\\.12\\."},
+{"id": "k6", "ort": "m", "wer": "Kira Vorlage", "soll": "antwort", "text": "Meine Tochter ist krank, ich muss am 29.12. zu Hause bleiben", "sagt": "Kira Vorlage.*(?:29\\.12\\.2026|Dienstag)", "nie": "Krankmeldung eintragen", "still": true},
 {"id": "k7", "ort": "m", "wer": "Kira Vorlage", "soll": "nein", "text": "Ich brauche am 28.12. ein Auto, geht der XX-UE 102?", "sagt": "Kira Vorlage.*XX-UE 102|XX-UE 102.*Kira Vorlage", "weil": "Führerschein"},
 {"id": "k8", "ort": "m", "wer": "Kira Vorlage", "soll": "antwort", "text": "Was steht bei mir am Mittwoch im Plan?", "sagt": "Kira Vorlage.*30\\.12\\.2026|30\\.12\\.2026.*Kira Vorlage"},
 {"id": "k9", "ort": "m", "wer": "Kira Vorlage", "soll": "antwort", "text": "hallo hier ist kira wann hab ich denn wieder schicht", "sagt": "Kira Vorlage"},

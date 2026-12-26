@@ -32,7 +32,7 @@ function fremde(q) {
 /** Wily hat etwas nicht lesen können (wissen/vertrag.js nichtGemessen) : das ist keine Antwort für einen Kollegen. */
 const UNGELESEN = /: noch nicht gelesen\.|noch nicht geladen|nicht gemessen|auf diesem Gerät noch nicht|frage gleich noch einmal|^Das habe ich nicht (?:sicher )?verstanden|^Da bin ich nicht sicher|: nicht freigegeben\.|für dein Profil nicht freigegeben|gibt es in deiner App nicht[,.]|steht nicht in deiner App|^Diese Antwort sagt nichts zu|kann ich das nicht sagen|steht nicht in der App|Schwarze Brett steht|^Das habe ich als Auftrag verstanden|ist nicht eingetragen\.$/iu;
 /** Was Wily nur dir sagt : seine Rückfrage, und was er nicht nennt. Kein Kollege braucht das. */
-const NUR_WILY = /\?$|nenne ich nicht\.?$|^Tippe an|^Fragen zur Unterkunft|^Die Unterkunft teilt/u;
+const NUR_WILY = /\?$|nenne ich nicht\.?$|^Tippe an|^Fragen zur Unterkunft|^Die Unterkunft teilt|^Urlaub und Krankmeldung stehen unter/u;
 /**
  * Was in den Chat gehen könnte. Ein ausgeführter Auftrag : dass er erledigt ist, und zu welcher Nachricht, mehr nicht ; was die Karte noch weiß, bleibt bei dir. Eine Frage : Wilys Antwort, der erste Satz und die ersten Zeilen darunter ; was fehlt, wird gezählt.
  * null : noch nichts zu sagen. { geheim: true } : Lohn, Gesundheit und Personalsachen schreibt Wily nie in einen Chat. { fremd: true } : es geht um andere, und ein Mitarbeiter liest mit.

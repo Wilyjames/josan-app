@@ -14,6 +14,7 @@ describe("sein Wunsch wird der Satz des Büros", () => {
     ["Uns fehlen noch 2 Warnwesten in Musterstadt Gbf", "Weise der Materialwirtschaft eine Aufgabe zu: 2 Warnwesten fehlen in Musterstadt Gbf"],
     ["Kannst du mir die Adresse für Montag schicken?", "Wie ist die Adresse von Musterstadt Gbf?"], ["Wer ist am Montag mein Ansprechpartner?", "Wer ist der Ansprechpartner in Musterstadt Gbf?"],
     ["Wer ist am Montag alles mit mir auf der Baustelle?", "Mit wem arbeitet Enno Sandmark am 28.12.2026?"], ["Habe ich nächste Woche frei?", "Hat Enno Sandmark nächste Woche frei?"],
+    ["Meine Tochter ist krank, ich muss am 29.12. zu Hause bleiben", "Enno Sandmark kann am 29.12.2026 nicht arbeiten"],
   ])("%s → %s", (von, nach) => expect(f(von).satz).toBe(nach));
   it("eine andere Person, ohne Schicht", () => {
     expect(f("Wer ist am Montag mein Ansprechpartner?", "Kira Vorlage").satz).toBe("Hat Kira Vorlage am 28.12.2026 eine Schicht?");
