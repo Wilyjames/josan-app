@@ -140,7 +140,7 @@ const ORDNUNG = [
     titel: "Nachricht senden",
     schritte: (l) => [
       S(TUER.SENDE, { an: l.person || l.ort || null, typ: "mitteilung", betreff: l.roh },
-        "Die Nachricht in der Sprache der Empfänger senden, gelesen auf « abgerechnet als »"),
+        "Die Nachricht in der Sprache der Empfänger senden"),
     ],
   },
   {
