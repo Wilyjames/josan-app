@@ -178,7 +178,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/rechnen.js": {
-   "lignes": 50,
+   "lignes": 46,
    "tranches": [
     [
      45,
@@ -188,12 +188,7 @@
     [
      46,
      46,
-     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : montag passe au worker et à vorschlagenFuer ; un calcul trop long d'une semaine à venir rend null, l'écran ne se fige pas. Calcul seul, aucune écriture."
-    ],
-    [
-     47,
-     50,
-     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : besterPlanRechnen passe par nachweiseFuerPlan quand planung:plan_ungeprueft_1226 est allumée, envoie les réponses médicales au worker et ajoute les sources non vérifiées à nichtGelesen ; éteinte, le calcul d'hier"
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : montag passe au worker et à vorschlagenFuer ; un calcul trop long d'une semaine à venir rend null, l'écran ne se fige pas. Calcul seul, aucune écriture. · Changement depuis le registre, relu le 2026-12-26 (diff entier) : besterPlanRechnen passe par nachweiseFuerPlan quand planung:plan_ungeprueft_1226 est allumée, envoie les réponses médicales au worker et ajoute les sources non vérifiées à nichtGelesen ; éteinte, le calcul d'hier · Raccourci, relu le 2026-12-26 (diff entier) : 26.12 (SMART-2) : besterPlanRechnen lässt die Nachweise über nachweiseFuerPlan in den Stand legen, statt Urteile einzeln an den Worker zu geben ; imHintergrund kennt urteile nicht mehr ; die ungeprüften Quellen kommen aus dem Rechner statt angehängt zu werden. eingangAusApp bekommt zusätzlich preise (preiseLesen der Wochen). Rechnet nur, schreibt nichts."
     ]
    ]
   },
@@ -668,7 +663,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/schalter.js": {
-   "lignes": 30,
+   "lignes": 32,
    "tranches": [
     [
      18,
@@ -679,11 +674,16 @@
      26,
      30,
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Nouvelle clé planung:plan_ungeprueft_1226 lue par planUngeprueftAn, AUS si absente ou illisible ; planUngeprueftSetzen sert aux bancs seulement"
+    ],
+    [
+     31,
+     32,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : 26.12 (SMART-2) : merkWer(wer) hängt « |nachweise » an den Namen des Fachs, wenn planung:plan_ungeprueft_1226 an ist, damit ein gemerktes Ergebnis der Nacht nur für dieselbe Rechnung gilt."
     ]
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/sicht.js": {
-   "lignes": 176,
+   "lignes": 165,
    "tranches": [
     [
      161,
@@ -692,8 +692,8 @@
     ],
     [
      165,
-     176,
-     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : ohneNachweise rend la phrase à côté du nombre : sans Nachweise lus, ou sans les médicaux seulement, « Es können mehr Stunden offen sein » ; clé éteinte ou plan non lu, une phrase vide"
+     165,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : ohneNachweise rend la phrase à côté du nombre : sans Nachweise lus, ou sans les médicaux seulement, « Es können mehr Stunden offen sein » ; clé éteinte ou plan non lu, une phrase vide · Raccourci, relu le 2026-12-26 (diff entier) : 26.12 (SMART-2) : MEDIZIN_QUELLE und ohneNachweise sind nach ungeprueft1226.js gezogen und werden von hier weitergegeben, dazu ohneMedizin ; der Schalter wird hier nicht mehr eingelesen."
     ]
    ]
   },
@@ -738,32 +738,42 @@
    ]
   },
   "src/modules/durchfuehrung/repository.js": {
-   "lignes": 685,
+   "lignes": 700,
    "tranches": [
     [
      667,
      685,
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : alleZuruecknehmen défait un constat en lot en une écriture, seulement ce que ce geste a posé ; mois clos, Kontrolle close ou constat changé reviennent dans « nicht » ; une trace durchfuehrung_offen par Schicht"
+    ],
+    [
+     686,
+     700,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : 26.12 (Z3, netz:nicht_warten_1226) : setzen legt nach anwenden die Folgen mit folgenLegen ab ; mit Schlüssel laufen Krankmeldung, Bewertung und Fahrerausfall über folgen.los() (folgenWarten1226.js), ohne ihn über denselben Weg wie vorher. noteDelta(grund) fasst die Regel des Abzugs zusammen (−5 oder ausfallNoteDelta) ; ist sie 0, wird die Note wie bisher zurückgenommen. Ein anderer Befund als « nicht durchgeführt » verwirft die wartenden Folgen."
     ]
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/nachweise1226.js": {
-   "lignes": 29,
+   "lignes": 37,
    "tranches": [
     [
      1,
      29,
      "Neuf, lu en entier le 2026-12-26 : Rend au calcul les documents que le serveur donne au profil et demande le oui ou non médical s'il en a le droit ; sinon les types médicaux restent dehors et « Medizinische Nachweise » est rendu comme non vérifié"
+    ],
+    [
+     30,
+     37,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : 26.12 (SMART-2, planung:plan_ungeprueft_1226) : nachweiseFuerPlan(stand, { jetzt, montag, medizin, lesen, immer, nurTage }) gibt jetzt den Stand selbst zurück, mit nachweise { urteile, ungeprueft } darin ; wer alles sieht, nichts gelesen hat oder den Schlüssel aus hat, bekommt denselben Stand. tageVon nimmt alle Wochen im Stand mit einem Tag Rand ; ein Tag hinter dem Fenster des Servers macht das Medizinische ungeprüft. S5 : immer und nurTage für « Ein Ziel, drei Pläne », das seinen eigenen Schlüssel hat. Liest state:verwaltung, schreibt nichts, wirft nicht."
     ]
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/rechnen.worker.js": {
-   "lignes": 26,
+   "lignes": 25,
    "tranches": [
     [
      24,
-     26,
-     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Le worker reçoit urteile, pose les réponses médicales du serveur et le juge maPlanbarVerdeckt ; aucune demande ne part du worker lui-même"
+     25,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Le worker reçoit urteile, pose les réponses médicales du serveur et le juge maPlanbarVerdeckt ; aucune demande ne part du worker lui-même · Raccourci, relu le 2026-12-26 (diff entier) : 26.12 (SMART-2) : der Worker ruft nachweiseImWorker(EIN.stand), statt urteile aus der Nachricht zu lesen ; der Rest ist gleich."
     ]
    ]
   },
@@ -899,6 +909,76 @@
      790,
      790,
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : useNichtGelesen : si une lecture est tombée, le champ vide porte ef-warn et, sous le filtre « stumm », dit « Gerade ist nicht alles geladen. Hier kann etwas fehlen. » au lieu de « Alle Quellen haben geantwortet. ». Aucun geste ni droit changé."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/befundWarten1226.js": {
+   "lignes": 79,
+   "tranches": [
+    [
+     1,
+     79,
+     "Neuf, lu en entier le 2026-12-26 : Z3 26.12 (netz:nicht_warten_1226, AUS = tun(args) direkt) : befundZuerstLegen legt den Druck synchron in localStorage unter der Kontonummer, bevor eine Frage an den Server geht, und nimmt ihn weg, wenn der Geste fertig ist oder das Nein am Schirm stand ; war die Seite schon verborgen, bleibt er liegen. befundeNachholen geht je Eintrag durch durchfuehrungAbschliessen, nur wenn der Stand noch der gesehene ist (sonst Fehler « Inzwischen anders festgestellt »), unter einem Web-Lock ; ohne Locks erst nach 35 s. Schreibt selbst nur localStorage."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/components/BefundWartetHinweis.jsx": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 2026-12-26 : Zeigt die nachgeholten Befunde, die abgelehnt wurden (e.fehler), je einen Hinweis mit Befund, Name, Datum, Baustelle und Grund ; ein Knopf « Verwerfen » entfernt den Eintrag vom Gerät (befundVerwerfen). Ohne Ablehnung : null. Kein Schreiben zum Server."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/folgenWarten1226.js": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     60,
+     "Neuf, lu en entier le 2026-12-26 : Z3 26.12 (netz:nicht_warten_1226) : die Folgen von « nicht durchgeführt » (Krankmeldung, Bewertung, Fahrer fehlt) liegen in einer warteliste auf dem Gerät und werden der Reihe nach gemacht : krankAusDurchfuehrung, notationRepository.bewertungEinmalig, fahrerAusgefallen. Beim Nachholen wartet es, solange eine Schreibung dieser Register in der Schlange liegt, und tut nichts, wenn der Befund nicht mehr mit demselben ts steht. Eine Absage wird in der Konsole notiert, ohne Antwort wartet die ganze Folge. folgenVerwerfen löscht sie, wenn der Befund zurückgenommen ist."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/nachweiseWorker1226.js": {
+   "lignes": 9,
+   "tranches": [
+    [
+     1,
+     9,
+     "Neuf, lu en entier le 2026-12-26 : Im Worker : stehen Antworten in stand.nachweise.urteile, werden sie gemerkt und maPlanbarVerdeckt wird der medizinische Richter ; sonst wird der Richter auf null gesetzt. Kein Zugriff aufs Netz, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/ungeprueft1226.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Neuf, lu en entier le 2026-12-26 : 26.12 (SMART-2, planung:plan_ungeprueft_1226) : ohneNachweise(V) gibt den Satz neben der Zahl : fehlen Qualifikationen, Mitarbeiter-Dokumente oder Schulungen, « Ohne Nachweise gerechnet … », fehlt nur das Medizinische, dessen eigener Satz, sonst leer. ohneMedizin nimmt diese Quelle aus der Liste. Rein, schreibt nichts."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/plan/anwesenWarten1226.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Neuf, lu en entier le 2026-12-26 : Z3 26.12 (nichtWarten, netz:nicht_warten_1226) : anwesenZuerstLegen legt den eigenen Stand (Unterwegs, Vor Ort, Feierabend) auf dem Gerät ab, bevor geschrieben wird. Nachgeholt wird er mit sSet auf state:anwesen, in der Reihe (sSeriell), nur wenn frisch gelesen wurde und niemand einen neueren oder denselben Stand gesetzt hat ; geändert wird nur der eigene Eintrag."
+    ]
+   ]
+  },
+  "src/modules/maHeute/checkin.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     35,
+     35,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : 26.12 (Z3) : ausfuehren ruft vor der ersten Schreibung statusVorlegen({ ref, status: vorort }), der Status liegt damit zuerst auf dem Telefon ; scheitert der Check-in, nimmt zurueck() ihn wieder weg."
     ]
    ]
   }

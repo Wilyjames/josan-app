@@ -16785,8 +16785,8 @@
    "id": "maHeute.ichBinVorOrt",
    "titre_de": "Check-in: Ich bin vor Ort",
    "appels": [
-    "src/modules/maHeute/checkin.js:25",
-    "src/modules/maHeute/checkin.js:29",
+    "src/modules/maHeute/checkin.js:26",
+    "src/modules/maHeute/checkin.js:30",
     "src/modules/maHeute/components/HeuteHeld.jsx:31"
    ],
    "ecrit": [
@@ -16818,8 +16818,8 @@
    "titre_de": "Check-in aus Team: Ich bin da",
    "appels": [
     "src/modules/maTeamB1/useTeamMaChats.js:89",
-    "src/modules/maHeute/checkin.js:25",
-    "src/modules/maHeute/checkin.js:29"
+    "src/modules/maHeute/checkin.js:26",
+    "src/modules/maHeute/checkin.js:30"
    ],
    "ecrit": [
     {
@@ -24680,6 +24680,31 @@
    ],
    "raison": "« Rückgängig » d'un constat en lot : seulement ce que ce geste a posé, un mois clos ou un constat changé reste ; inverse de durchfuehrung.alleDurchgefuehrt",
    "teil": "bestdurch"
+  },
+  {
+   "id": "durchfuehrung.befundNachholen",
+   "appels": [
+    "src/modules/durchfuehrung/befundWarten1226.js:50"
+   ],
+   "raison": "un constat resté sur l'appareil (app fermée avant la réponse) repart à l'ouverture suivante par la même porte (durchfuehrungAbschliessen) ; seulement si la Schicht est encore comme la personne l'a vue, sinon « Inzwischen anders festgestellt » ; clé netz:nicht_warten_1226, AUS",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "durchfuehrung.folgenNachholen",
+   "appels": [
+    "src/modules/durchfuehrung/folgenWarten1226.js:42"
+   ],
+   "raison": "suite d'un « Nicht durchgeführt » : la note du Mitarbeiter s'écrit une seule fois (bewertungEinmalig), aussi à la reprise ; rien si le constat a été retiré ou changé ; clé netz:nicht_warten_1226, AUS",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "maDesign2.anwesenNachholen",
+   "appels": [
+    "src/modules/maDesign2/plan/anwesenWarten1226.js:9",
+    "src/modules/maDesign2/plan/anwesenWarten1226.js:13"
+   ],
+   "raison": "« Unterwegs », « Vor Ort », « Feierabend » restés sur l'appareil : state:anwesen est complété pour cette personne, jamais par-dessus une valeur plus récente ni un état non lu ; clé netz:nicht_warten_1226, AUS",
+   "teil": "lecture"
   }
  ],
  "nonEcritures": [
@@ -25286,7 +25311,7 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/besterPlan/sicht.js:113"
+    "src/modules/einsatzsteuerung/besterPlan/sicht.js:112"
    ],
    "raison": "Map.delete (carte de travail des étapes du meilleur plan : un changement de véhicule d'une semaine à venir devient une tâche au Fuhrpark)",
    "teil": "einsatz"
@@ -25297,6 +25322,15 @@
     "src/modules/durchfuehrung/absageTor1226.js:27"
    ],
    "raison": "Map.delete de la valeur forcée d'une clé, pour les bancs : aucune donnée",
+   "teil": "bestdurch"
+  },
+  {
+   "appels": [
+    "src/modules/durchfuehrung/befundWarten1226.js:18",
+    "src/modules/durchfuehrung/befundWarten1226.js:39",
+    "src/modules/durchfuehrung/folgenWarten1226.js:57"
+   ],
+   "raison": "Set.delete et Map.delete en mémoire (abonnés de l'écran, gestes et suites en cours dans cette page) : aucune donnée",
    "teil": "bestdurch"
   }
  ],
