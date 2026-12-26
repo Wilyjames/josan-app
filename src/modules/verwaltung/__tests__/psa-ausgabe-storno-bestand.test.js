@@ -70,7 +70,8 @@ describe("① AUS = aujourd'hui", () => {
     const art = [{ id: "art-1", name: "Warnweste", bestand: 5 }];
     // 24.12.2026 (ordre du Chef) : l'explication suit le contenu ; remise à sa place d'hier, l'écran est celui de la base à l'octet.
     const UNTEN = /<div class="hint" style="margin-top:var\(--sp-3\)">(Wer PSA erhält[^<]*)<\/div><\/div><\/section>$/;
-    const oben = (props) => { const h = renderToStaticMarkup(createElement(PsaAusgabeErfassen, props)); const [ganz, satz] = h.match(UNTEN);
+    // 26.12.2026 : das Zeichen ✍ im Abschnittskopf ist die Linien-Ikone des Hauses (secIkone), wie in den Nachbarabschnitten ; zurückgenommen vor dem Vergleich.
+    const oben = (props) => { const h = renderToStaticMarkup(createElement(PsaAusgabeErfassen, props)).replace(/<span class="sec-n"><span class="sec-ic" aria-hidden="true"><svg.*?<\/svg><\/span><\/span>/, '<span class="sec-n">✍</span>'); const [ganz, satz] = h.match(UNTEN);
       return h.slice(0, -ganz.length).replace('<div class="sec-b">', `<div class="sec-b"><div class="hint">${satz}</div>`) + "</div></section>"; };
     expect(oben({ mitarbeiter: MA, artikel: art, an: true, darfSchreiben: true, start: START })).toBe(BASIS.buero);
     expect(oben({ mitarbeiter: MA, artikel: art, an: true, darfSchreiben: true, start: START, storno: false })).toBe(BASIS.buero);

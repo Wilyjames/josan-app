@@ -17,6 +17,7 @@
 //  BANC_MESS=<fichier> : les mesures. DONNÉES INVENTÉES. Seul ZahlFeld est monté, sans magasin.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, afterEach } from "vitest";
+import { vorKarten } from "../../../__tests__/c4-gardes-1223/_kartenVorher1226.js";   // CSS-BUERO 26.12 : lange Listen gleiten am Telefon
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -180,7 +181,7 @@ describe("la clé et la garde : le balisage reproduit est celui de l'onglet Urla
   it("VerwaltungBereich.jsx : racine, section, sec-b, table, les trois ZahlFeld dans un td.r qui porte style={urlaubZahlZelle()}", () => {
     const L = (z, s) => expect(zeile(VB, z), `${VB}:${z}`).toContain(s);
     L(3101, '<div className="jt-tor rf-personal-root rf-personal-urlaub" data-anker="urlaubverw"><UrlaubTab ');
-    L(1909, '<section className="sec">'); L(1912, '<div className="sec-b">'); L(2041, '<table className="tbl tbl-karten vw-tbl">');
+    L(1909, '<section className="sec">'); L(1912, '<div className="sec-b">'); expect(vorKarten(zeile(VB, 2041))).toContain('<table className="tbl tbl-karten vw-tbl">');
     for (const [z, lbl, k, min] of [[2096, "Anspruch", "anspruch", true], [2097, "Genommen", "genommen", true], [2098, "Übertrag", "uebertrag", false]])   // M9 (01.12) : sur train62, ef-2 (urlaub:nicht_negativ_1201) pose min= sur Anspruch et Genommen (hier : sans min)
       L(z, `<td className="r" data-lbl={tt("${lbl}")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} ${min ? `min={urlaubMinNull((entwurf.basis || {}).${k})} ` : ""}value={entwurf.${k}}`);   // M9 (01.12) : idem (hier : … nachkomma={6} value=…)
     expect(lies(VB).match(/style=\{urlaubZahlZelle\(\)\}/g)).toHaveLength(3);

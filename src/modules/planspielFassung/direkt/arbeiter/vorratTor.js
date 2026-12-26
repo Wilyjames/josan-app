@@ -14,6 +14,7 @@ export const TOR = Object.freeze({
   zwilling_kette_woche_spanne: LEITSTAND, zwilling_ersatz_offene: LEITSTAND, zwilling_vorausblick_fakten: LEITSTAND,
   zwilling_fristen_wirksam: ['zwilling:fristen_wirken_1213'], zwilling_messung_lesen: ['zwilling:messung_alles_1213'], zwilling_fakten_lesen: ['zwilling:ein_zustand_1213'],
   n3_ereignis_starts_lesen: ['n3:q2_reste_1213'], netz_eskalation_lesen: ['zwilling:eskalation_1204'], netz_profil_verteilung_lesen: ['netz:profil_verteilung_1207'], netz_schritt_ende_lesen: ['netz:schritt_ende_1204'],
+  v2_praeferenzen_lesen: ['concept:v2_praeferenzen_1220'], planspiel_prognose_datiert_lesen: ['planspiel:prognose_datiert_1223'],
   netz_dossier_profil_lesen: ['netz:dossier_profil_aktuell_1208'], netz_messung: ['zwilling:messung_1203'], netz_leitung_lesen: ['netz:leitung_entscheid_1201'],
 })
 /** Et par droit : ce que « alles lesen » n'ouvre pas ne part d'avance que si la PERSONNE l'a (lib/refusVorab1218.js). Droits pas encore lus : la direction demande, une autre attend. */
