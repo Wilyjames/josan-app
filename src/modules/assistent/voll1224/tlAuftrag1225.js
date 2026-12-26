@@ -13,7 +13,7 @@ function tagIso(wort, jetzt, zurueck) {
   const m = /^(\d{1,2})\.(\d{1,2})\.?(\d{4})?$/u.exec(w); if (m) { const p = (n) => String(n).padStart(2, "0"), J = Number(heute.slice(0, 4)), bau = (j) => `${j}-${p(m[2])}-${p(m[1])}`; if (m[3]) return bau(m[3]); const hier = bau(J); return zurueck ? (hier > heute ? bau(J - 1) : hier) : hier < heute ? bau(J + 1) : hier; }
   const z = WT.indexOf(w), h = new Date(`${heute}T12:00:00Z`).getUTCDay(); if (z < 0) return null; return berlinTagPlus(heute, zurueck ? -((h - z + 7) % 7 || 7) : (z - h + 7) % 7 || 7);
 }
-const ABT = [["einsatzleitung|disposition|dispo", "die Einsatzleitung"], ["verwaltung", "die Verwaltung"], ["fuhrpark", "den Fuhrpark"], ["materialwirtschaft|lager", "die Materialwirtschaft"], ["lohnabteilung|lohnbuchhaltung|lohn", "die Lohnbuchhaltung"], ["qualitätsmanagement|qm", "das Qualitätsmanagement"], ["ln-?management", "das LN-Management"]];
+const ABT = [["einsatzleitung|disposition|dispo", "die Einsatzleitung"], ["verwaltung|personal(?:büro|abteilung|stelle)", "die Verwaltung"], ["fuhrpark", "den Fuhrpark"], ["materialwirtschaft|lager", "die Materialwirtschaft"], ["lohnabteilung|lohnbuchhaltung|lohn", "die Lohnbuchhaltung"], ["qualitätsmanagement|qm", "das Qualitätsmanagement"], ["ln-?management", "das LN-Management"]];
 const ABT_ALLE = ABT.map(([a]) => a).join("|"), abt = (w) => ABT.find(([a]) => R(`^(?:${a})$`).test(w))[1];
 const TEAM = "(?:team|jungs|leuten?|truppe|mannschaft|kolonne|kollegen)";
 

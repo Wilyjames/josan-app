@@ -1,5 +1,5 @@
 // MA-3, 26.12.2026 : was gesagt ist, steht ganz auf der Karte (voll1224/ganzeSache1226.js). Nach Ursache ; die Sätze sind frei erfunden.
-import { describe, it, expect } from "vitest"; import { ganzeSache } from "../../modules/assistent/voll1224/ganzeSache1226.js"; import { teileOrdre } from "../../modules/assistent/korrektur1224.js";
+import { describe, it, expect } from "vitest"; import { ganzeSache } from "../../modules/assistent/voll1224/ganzeSache1226.js"; import { maFrageNeu } from "../../lib/assistent/maFrageNeu1226.js"; import { tlAuftrag } from "../../modules/assistent/voll1224/tlAuftrag1225.js"; import { gefahrHoeren } from "../../modules/assistent/voll1224/gefahrLage1226.js"; import { teileOrdre } from "../../modules/assistent/korrektur1224.js";
 const namen = ["Bruno Probst-Probe", "Enno Sandmark", "Cleo Musterfeld", "Linus Tannreich"], jetzt = new Date("2026-12-24T08:00:00Z"), ma = (s) => ganzeSache(s, { namen, jetzt }), tl = (s) => ganzeSache(s, { drole: "teamleiter", namen, jetzt });
 describe("die ganze Sache", () => {
   it.each([
@@ -21,4 +21,11 @@ describe("die ganze Sache", () => {
   });
   it.each(["Schreib der Dispo, dass der Zaun fehlt, und trag es ins Bautagebuch ein", "Schreib Bruno, dass der Hof geräumt wird, und dass niemand davor parkt", "Mach einen Eintrag zu vorhin ins Tagebuch", "schick meinem Team eine Nachricht", "Sag Bescheid, dass die Lohnabrechnung da ist", "Ich habe Hunger und gehe heim"])("bleibt, wie es ist : %s", (s) => expect(ma(s)).toBeNull());
   it.each(["Wegen der Fahrt muss keiner mehr was tun, Ersatzwagen steht da", "Genehmige den Urlaub von Enno", "Wo schläft Bruno, im Auto oder im Zimmer?"])("Teamleiter, bleibt : %s", (s) => expect(tl(s)).toBeNull());
+  it("Tankbeleg, Aufsicht, jede Woche", () => {
+    expect(ma("getankt für 61,90 Euro, was mach ich mit dem Bon")).toBe("Lade meinen Tankbeleg hoch: 61,90 Euro"); expect(ma("grad vollgetankt siebenundvierzig euro zehn, wohin mit der Quittung")).toBe("Lade meinen Tankbeleg hoch: 47,10 Euro"); expect(ma("hab nicht getankt, Beleg verloren")).toBeNull();
+    expect(ma("wer macht morgen die Aufsicht")).toBe("Bin ich am 25.12.2026 Sakra?"); expect(ma("erinner mich jeden Montag um 6 Uhr an die Weste").chips[0].frage).toBe("Erinnere mich am 28.12.2026 um 06:00 Uhr: Weste"); expect(ma("erinner mich jeden abend an die schicht vom nächsten tag")).toBeNull();
+  });
+  it.each([["hat der Kollege eigentlich einen gültigen Führerschein", "fremdnachweis"], ["bis wann ist die Strecke gesperrt", "sperrzeit"], ["krieg ich Kilometergeld wenn ich mit dem eigenen Auto komme", "fahrtkosten"], ["habe ich einen gültigen Schein", null], ["Tankgeld bitte, ich hab getankt", null]])("was die App nicht führt : %s", (s, k) => expect(maFrageNeu(s)).toBe(k));
+  it.each([["der Fuhrpark soll mir mal sagen wo der Kombi steht", "Frag den Fuhrpark: Wo steht der Kombi?"], ["kann mir einer vom Lager verraten wie viele Lampen noch da sind", "Frag die Materialwirtschaft: Wie viele Lampen sind noch da?"], ["Das Personalbüro soll mir sagen wann der Vertrag kommt", "Frag die Verwaltung: Wann kommt der Vertrag?"]])("Frag die Stelle : %s", (s, soll) => expect(tlAuftrag(s, { jetzt, namen, orte: ["Musterstadt"], kunden: [] })).toBe(soll));
+  it("das Büro erzählt, was war : kein Alarm ; wer draußen ist, bekommt ihn", () => { const s = "In Musterstadt stand heute einer ohne Weste im Gleis"; expect(gefahrHoeren(s, { rolle: "qm" })).toBeNull(); expect(gefahrHoeren(s, { rolle: null })).toBeTruthy(); });
 });

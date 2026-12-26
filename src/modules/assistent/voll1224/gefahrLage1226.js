@@ -80,10 +80,12 @@ const vorbei = new Set(), kern = (s) => String(s || "").trim().replace(/[\s.!]+$
 /** « Keine Gefahr: … » : der Knopf unter der Frage ; der Satz geht danach seinen gewohnten Weg. */
 export const keineGefahr = (roh) => { const m = /^Keine Gefahr: (.+)$/su.exec(String(roh || "").trim()); if (!m) return null; if (vorbei.size > 50) vorbei.clear(); vorbei.add(kern(m[1])); return m[1]; };
 /** { art, zweifel } oder null. */
+/** Das Büro erzählt, was war (« stand heute einer ohne Weste im Gleis ») : eine Abweichung, kein Alarm. */
+const WAR = /(?:^|\s)(?:stand|standen|war|waren|lief|liefen|lag|lagen|ging|gingen|fuhr|fuhren)\s(?:.*\s)?(?:heute|gestern|vorgestern|vorhin|letzte\p{L}*)(?=\s|$|[,.])/iu;
 export function gefahrHoeren(roh, { rolle = null, namen = [] } = {}) {
   const s = kern(roh); if (!s || vorbei.has(s) || s.length > 400) return null; const ruf = /^Gefahr: (.+)$/su.exec(s); if (ruf) return { art: gefahrLage(ruf[1]) || "allgemein" }; if (FEST.test(s) && !RUF.test(s)) return null;
   if (/(?:keiner|keinem|niemand\p{L}*|nix|nichts|nischt)\s+(?:ist\s+|is\s+)?(?:schlimmes\s+)?(?:verletzt|passiert|kaputt)/iu.test(s) && !/fast|beinah|haar|knapp/iu.test(s) || /^(?:mein|unser|der)?\s*(?:zug|bus|bahn|ice)\s+(?:steht|hängt|fällt|hat|kommt)\s.*(?:stunden?|minuten?|min|verspätung|aus)$/iu.test(s)) return null;
-  const p = klingtNachGefahr(roh, namen), draussen = !rolle || rolle === "teamleiter", lage = gefahrLage(roh); if (lage && p >= OHR.lage) return { art: lage };
+  const p = klingtNachGefahr(roh, namen), draussen = !rolle || rolle === "teamleiter", lage = !draussen && WAR.test(roh) && !/(?:^|\s)(?:jetzt|gerade|immer\s+noch)(?=\s|$)/iu.test(roh) ? null : gefahrLage(roh); if (lage && p >= OHR.lage) return { art: lage };
   if (!draussen) return p >= OHR.buero && !/\?\s*$/u.test(s) ? { art: "allgemein" } : null; const ab = /\?\s*$|^(?:wer|wen|wie|wann|wo|warum|welche\p{L}*|darf|kann|kriegt?|bekomm\p{L}*|muss)\s/iu.test(s) ? 0.15 : s.split(/\s+/u).length < 5 ? 0.12 : 0;   // vier Wörter sagen dem Ohr wenig
   return p >= OHR.ruft + ab ? { art: "allgemein" } : p >= OHR.fragt + ab || lage ? { zweifel: true } : null;
 }
