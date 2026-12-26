@@ -3,7 +3,7 @@
 //  Es zählt der PLAN (dieselbe Regel wie auf dem Schirm : geplanteSchicht) ; ob jemand wirklich da war, sagt die Vor-Ort-Meldung, nicht dieser Leser.
 //  Eine Woche ohne Plan ist nicht « keine Schicht ». Gleichstand wird gesagt, nie einer herausgegriffen. PUR.
 // ============================================================
-import { deutscheFeiertage, netMinutes } from "../../../../lohn.js"; import { funktionsCode, funktionsLabel } from "../../../../funktionen.js"; import { dayDate } from "../../../../dates.js"; import { gleicherName } from "../../../../format.js"; import { istNachtEinsatz, planLesen, planFiltern, planUm, planFahrzeuge } from "../../../../planung/planLeser1225.js"; import { nachtPosten } from "./planung.js"; import { planFrage, planRechnung, nurWerte, kwVon } from "../../../planFrage1225.js";
+import { deutscheFeiertage, netMinutes } from "../../../../lohn.js"; import { funktionsCode, funktionsLabel } from "../../../../funktionen.js"; import { dayDate } from "../../../../dates.js"; import { gleicherName } from "../../../../format.js"; import { istNachtEinsatz, planLesen, planFiltern, planUm, planFahrzeuge } from "../../../../planung/planLeser1225.js"; import { nachtPosten } from "./planung.js"; import { planFrage, planRechnung, nurWerte, kwVon } from "../../../planFrage1225.js"; import { neinSatz, sagtNein } from "../../../werDaFrei1226.js";
 import { satz, zahlWort, zahl, schichtenIn, wochenIn, montagVon, tagWort, datum, uhr, txt, liste, einmal, plusTage, ohnePlan, zeitraum, rueckfrage, nichtGelesen, siehtNicht, offenePostenMit, inZeit, beruehrt, lebt } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, MARKE = /^⇢(plan-f(?:5\d|6\d|7[0-2]))\s+/u, ALLES = { von: "2000-01-01", bis: "2099-12-31" };
@@ -28,7 +28,12 @@ function mitAbwesenden(x, q, r) {
   return { ...r, kopf: `${r.kopf} ${hin}` };
 }
 
-export function planFrageAntwort(x, q0) { return mitQuote(x, q0, mitAbwesenden(x, q0, planFrageRechnen(x, q0))); }
+export function planFrageAntwort(x, q0) { return mitQuote(x, q0, mitWerDa(x, q0, mitAbwesenden(x, q0, planFrageRechnen(x, q0)))); }
+/** « Ist Kira am Freitag frei? » : keine Schicht ist nicht verfügbar, wenn die Einsatzleitung « nicht da » gesagt hat (plan:verfuegbarkeit_woche_1226). */
+function mitWerDa(x, q, r) {
+  const z = q.zeiten.length === 1 ? q.zeiten[0] : null; if (!r || !r.kopf || !q.person || !z || z.rand || z.von === ALLES.von || !["obPerson", "auskunft", "tageFrei"].includes(q.was) || !/ keine /u.test(r.kopf)) return r;
+  const m = x.leute.find((p) => gleicherName(txt(p.name), q.person)), s = m && sagtNein(m, z.von, z.bis) ? neinSatz([m]) : ""; return s ? { ...r, kopf: `${r.kopf} ${s}` } : r;
+}
 /** Z0 26.12 : wie viel Prozent der Leute an diesem Tag eingeteilt sind. Nur ein Tag ; ohne Mitarbeiterliste keine Prozente. */
 function mitQuote(x, q, r) {
   const z = q.zeiten.length === 1 ? q.zeiten[0] : null; if (!q.quote || !r || !r.kopf || r.gemessen === false) return r; const alle = x.leute.filter((m) => m.aktiv !== false && !m.archiviert && !m.ausgetreten).length; if (!z || z.art !== "tag" || z.rand || !alle) return r;
@@ -230,7 +235,7 @@ function mehrere(x, q, z, { feiertage, H, uhrJetzt, S, A, zeile, leerWoche, erst
     return A(`${r.wort}: ${zu.length ? `${zahlWort(new Set(zu.map((p) => wer(p.e))).size, "Person hat", "Personen haben")} weniger als elf Stunden Ruhe, ${kurz(einmal(zu.map((p) => txt(p.e.name))))}` : `Alle haben mindestens elf Stunden Ruhe. Am kürzesten ist sie bei ${kurz(einmal(K.filter((p) => p.min === K[0].min).map((p) => txt(p.e.name))), 4)}, ${stdWort(K[0].min)}`}.`, K.slice(0, 8).map((p) => ({ text: `${txt(p.e.name)}: ${stdWort(p.min)} vor ${tagWort(p.e.iso)}, ${p.e.von} Uhr`, ziel: PLAN })));
   }
   if (q.was === "freiWer") {
-    const da = S(z), weg = abwesendAm(x, z.von, z.bis), F = x.leute.filter((m) => txt(m.name) && !da.some((e) => istDie(e, m.name))), W = weg ? F.filter((m) => istWeg(weg, { maId: m.id, name: m.name })).map((m) => txt(m.name)) : [], N = F.map((m) => txt(m.name)).filter((n) => !W.includes(n)); return A(`${z.wort}: ${N.length ? `${zahlWort(N.length, "Person hat", "Personen haben")} ${keineArt}${bei}, ${kurz(N, 8)}` : W.length ? "Sonst hat niemand frei" : "Alle sind eingeteilt"}.${W.length ? ` Abwesend gemeldet und nicht mitgezählt: ${kurz(W, 5)}.` : ""}`, N.slice(8).map((n) => ({ text: n })), { grenze: weg ? grenze : `${grenze} Abwesenheiten sind gerade nicht gelesen, sie fehlen hier.`, max: 20 });
+    const da = S(z), weg = abwesendAm(x, z.von, z.bis), F = x.leute.filter((m) => txt(m.name) && !da.some((e) => istDie(e, m.name))), W = weg ? F.filter((m) => istWeg(weg, { maId: m.id, name: m.name })).map((m) => txt(m.name)) : [], E = F.filter((m) => !W.includes(txt(m.name)) && sagtNein(m, z.von, z.bis)), N = F.filter((m) => !E.includes(m)).map((m) => txt(m.name)).filter((n) => !W.includes(n)), nein = E.length ? ` ${neinSatz(E)}` : ""; return A(`${z.wort}: ${N.length ? `${zahlWort(N.length, "Person hat", "Personen haben")} ${keineArt}${bei}, ${kurz(N, 8)}` : W.length || nein ? "Sonst hat niemand frei" : "Alle sind eingeteilt"}.${W.length ? ` Abwesend gemeldet und nicht mitgezählt: ${kurz(W, 5)}.` : ""}${nein}`, N.slice(8).map((n) => ({ text: n })), { grenze: weg ? grenze : `${grenze} Abwesenheiten sind gerade nicht gelesen, sie fehlen hier.`, max: 20 });
   }
   if (q.was === "ortNeu") {
     const alle = S({ ...ALLES }), N = []; for (const o of einmal(alle.map((e) => txt(e.baustelle)).filter(Boolean))) { const T = einmal(alle.filter((e) => txt(e.baustelle) === o).map((e) => e.iso)).sort(); T.forEach((t, i) => { if (t >= plusTage(ersteW, 28) || i === 0) if (i === 0 ? t > plusTage(ersteW, 6) : tagNr(t) - tagNr(T[i - 1]) > 28) N.push({ o, t }); }); }

@@ -97,8 +97,8 @@ const PLANUNG = [
       teil("Ersatz", () => ersatz(p, heute)),
       teil("Abdeckung", async () => {
         const [weeks, sd, verf, antraege, qualis, n] = await Promise.all([p.wochen(heute), p.stammdaten(), p.verf(), p.antraege(), p.qualis(), nachweisQuellen(p)]);
-        const [{ bedarfsprognose }, { abdeckung4Wochen }, { abdeckungBefund }] = await Promise.all([import("../../../../../lib/bedarfsprognose.js"), import("../../../../zwillingRegler/etape6/vorausblick.js"), import("../../../../zwillingRegler/verhalten/appZwilling.js")]);
-        return abdeckungBefund({ abdeckung: abdeckung4Wochen(bedarfsprognose({ weeks, sd, verf, antraege, qualis, schulungen: n.schulungen, maDokumente: n.maDokumente, dokumentTypen: n.dokumentTypen, maFunktionen: n.maFunktionen, projekte: null, jetzt })) });
+        const [{ bedarfsprognose }, { abdeckung4Wochen }, { abdeckungBefund }, { mitMangel }] = await Promise.all([import("../../../../../lib/bedarfsprognose.js"), import("../../../../zwillingRegler/etape6/vorausblick.js"), import("../../../../zwillingRegler/verhalten/appZwilling.js"), import("../../../../zwillingRegler/verhalten/mangelSicht1226.js")]);
+        const daten = { abdeckung: abdeckung4Wochen(bedarfsprognose({ weeks, sd, verf, antraege, qualis, schulungen: n.schulungen, maDokumente: n.maDokumente, dokumentTypen: n.dokumentTypen, maFunktionen: n.maFunktionen, projekte: null, jetzt })) }; return mitMangel(abdeckungBefund(daten), daten);
       }),
       teil("Nächste Woche", async () => {
         const b = await bestaetigung(p, heute);

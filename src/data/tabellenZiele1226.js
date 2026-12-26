@@ -26,6 +26,7 @@ export const TABELLEN_ZIELE = Object.freeze([
   [/^lohn_/, [["lohn"], ["nachweis"], ["abschluss"]]],
   [/^material_lohnabzuege$/, [["lohn"], ["material"]]],
   [/^kosten_zuordnungen$/, [["fin"], ["statistik"]]],
+  [/^verfuegbarkeit_woche/, [["verfuegbarkeit-woche"]]],   // A4 26.12 : « Wer ist da? »
   [/^standardwerte$|^betriebswerte_verlauf$/, [["fuhrpark"]]],
   [/^bautagebuch_eintraege$|^projekt_dokumentation$/, [["projekte"]]],
   [/^psa_ausgaben$/, [["verwaltung"]]],

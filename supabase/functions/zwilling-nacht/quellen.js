@@ -10,6 +10,7 @@ import { unpackWeek } from "../../../src/lib/woche.js";
 import { normSd } from "../../../src/lib/lohn.js";
 import { tagEnde } from "../../../src/lib/ladeplan.js";
 import { zusatzLesen } from "../../../src/modules/v2/anschluss/zusatz.js";
+import { WER_DA_SCHALTER, standWirksam, tageDer, werDaSetzen } from "../../../src/lib/verfuegbarkeit/wirksam1226.js";
 import { preiseAus, regelnAus } from "../../../src/modules/planspielFassung/direkt/kosten/preiseAus.js";
 import { karteAus } from "../../../src/modules/planspiel1215/host/innenWege1223.js";
 import { cacheSchluessel, hav } from "../../../src/lib/geo.js";
@@ -40,6 +41,13 @@ export async function planLesen({ db, karte, waehlen }) {
   }
   return aus.filter(Boolean).sort((a, b) => String(a.monday).localeCompare(String(b.monday)));
 }
+/** « Wer ist da? » (plan:verfuegbarkeit_woche_1226) : les lignes des semaines lues, pour la règle unique. Clé éteinte : rien n'est lu. Illisible : lève, comme les autres sources. */
+export async function werDaLesen({ db, karte, weeks }) {
+  werDaSetzen(null); if (karte[WER_DA_SCHALTER] !== "an") return false;
+  const m = weeks.map((w) => tageDer([w])[0]).filter(Boolean).sort(); if (!m.length) return false;
+  const r = await db.werDa(m[0], m[m.length - 1]); if (!objekt(r) || !Array.isArray(r.zeilen)) throw new Error("Verfügbarkeit der Woche nicht lesbar");
+  return werDaSetzen(r);
+}
 /**
  * Les prix connus, comme la page (planspielFassung/direkt/kosten/preiseAus.js) : ils ne servent qu'à départager deux plans égaux. Ils restent dans l'entrée du calcul
  * (zwilling_nacht_lauf, fermée à tous, vidée à la fin) ; le résultat n'en contient aucun. Une lecture tombée : null, la nuit se calcule sans prix.
@@ -61,6 +69,7 @@ export async function standLesen({ db, karte, heute }) {
   if (gefallen) throw new Error("Quelle nicht lesbar", { cause: gefallen });
   if (!objekt(sdRoh) || !Array.isArray(sdRoh.mitarbeiter)) throw new Error("Stammdaten nicht lesbar");
   const sd = { ...normSd(sdRoh) }; for (const k of PAIE_FELDER) delete sd[k];
+  await werDaLesen({ db, karte, weeks });
   const preise = await preiseHolen({ db, karte, sd: sdRoh, weeks });
-  return { ...(preise ? { preise } : {}), weeks, sd, verf: objekt(verf) ? verf : null, antraege: Array.isArray(antraege) ? antraege : null, qualis: Array.isArray(qualis) ? qualis : null, ...teil };
+  return standWirksam({ ...(preise ? { preise } : {}), weeks, sd, verf: objekt(verf) ? verf : null, antraege: Array.isArray(antraege) ? antraege : null, qualis: Array.isArray(qualis) ? qualis : null, ...teil });
 }

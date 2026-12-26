@@ -7,6 +7,7 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   fuhrAbzugVorschlag1225: { porte: "fuhrAbzugVorschlag1225Zurueck", text: "Den Vorschlag an den Lohn zurückziehen" },
   tankBetrag1225: { porte: "tankBetrag1225Zurueck", text: "Den alten Betrag wieder freigeben" },
   tankAusnahme1225: { porte: "tankAusnahme1225Zurueck", text: "Die Ausnahme wieder aufheben" },
+  werDaSetzen1226: { porte: "werDaSetzen1226Zurueck", text: "Den Stand davor wieder eintragen" }, werDaGeprueft1226: { porte: "werDaGeprueft1226Zurueck", text: "„Geprüft“ wieder wegnehmen" },
   baustellenQrNeu: { porte: "baustellenQrNeuZurueck", text: "Den neuen QR-Code wieder sperren; der alte kommt nicht zurück" },
   aufgabeWeiter1226: { porte: "aufgabeWeiter1226Zurueck", text: "Die Aufgabe wieder zurückgeben, wie vorher" },
   rueckgabeFalsch1226: { porte: "rueckgabeFalsch1226Zurueck", text: "Die Rückgabe wieder buchen" },

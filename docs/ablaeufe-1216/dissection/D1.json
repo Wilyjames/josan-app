@@ -7172,7 +7172,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:776",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:777",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -7312,8 +7312,8 @@
    "id": "einsatzsteuerung.vorschlagUebernehmen",
    "titre_de": "Planungsvorschlag übernehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:249",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:297"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:250",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:298"
    ],
    "ecrit": [
     {
@@ -7341,7 +7341,7 @@
    "id": "einsatzsteuerung.vorschlagZuruecknehmen",
    "titre_de": "Übernommenen Vorschlag zurücknehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:255"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:256"
    ],
    "ecrit": [
     {
@@ -7369,7 +7369,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:329"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:330"
    ],
    "ecrit": [
     {
@@ -7388,7 +7388,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -7401,8 +7401,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:356"
    ],
    "ecrit": [
     {
@@ -24942,7 +24942,7 @@
   {
    "appels": [
     "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:224",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:259"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:260"
    ],
    "raison": "« Nicht vorschlagen » / « Nicht so » : état React local (App.jsx:7008 useState), rien de persistant",
    "teil": "einsatz"
@@ -25288,7 +25288,7 @@
   {
    "appels": [
     "src/modules/abwesenheit/trittAn1224.js:26",
-    "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx:174",
+    "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx:175",
     "src/modules/ma-design/planGeoeffnet1224.js:40",
     "src/modules/ma-design/planGeoeffnet1224.js:42"
    ],
@@ -25297,7 +25297,7 @@
   },
   {
    "appels": [
-    "src/modules/abwesenheit/usePersonenLage1224.js:19"
+    "src/modules/abwesenheit/usePersonenLage1224.js:21"
    ],
    "raison": "lecture (verwaltungRepository.einsatzFreigaben)",
    "teil": "abwma"
@@ -27039,15 +27039,15 @@
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:4257 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change."
+   "text": "src/modules/einsatzsteuerung/logic.js:4265 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change."
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:5454 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4."
+   "text": "src/modules/einsatzsteuerung/logic.js:5462 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4."
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:1519 — scoreBeitraege résout le candidat par maByName (premier homonyme) : Stundensatz, note, Scheine et proximité d un homonyme peuvent être prêtés à l autre dans l explication du score."
+   "text": "src/modules/einsatzsteuerung/logic.js:1527 — scoreBeitraege résout le candidat par maByName (premier homonyme) : Stundensatz, note, Scheine et proximité d un homonyme peuvent être prêtés à l autre dans l explication du score."
   },
   {
    "lot": "einsatz3",
@@ -27055,19 +27055,19 @@
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:3817 — benachrichtigungenBuendeln regroupe par nom (wer) et non par maId : deux homonymes touchés reçoivent un seul paquet de changements mêlés."
+   "text": "src/modules/einsatzsteuerung/logic.js:3825 — benachrichtigungenBuendeln regroupe par nom (wer) et non par maId : deux homonymes touchés reçoivent un seul paquet de changements mêlés."
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:4592 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date."
+   "text": "src/modules/einsatzsteuerung/logic.js:4600 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date."
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:3389 — fahrtKostenTeilen : la somme des parts arrondies peut manquer 1–2 centimes (10,00 € / 3 = 9,99 €), non attribués par choix, décision du propriétaire en attente."
+   "text": "src/modules/einsatzsteuerung/logic.js:3397 — fahrtKostenTeilen : la somme des parts arrondies peut manquer 1–2 centimes (10,00 € / 3 = 9,99 €), non attribués par choix, décision du propriétaire en attente."
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:1828 — en-tête S33 contradictoire : la règle ③ dit que la colonne abgerechnet « ne se touche pas », alors que austrittSchichten/austrittZelleLeeren la vident après le Stichtag (révision Wortlaut 378)."
+   "text": "src/modules/einsatzsteuerung/logic.js:1836 — en-tête S33 contradictoire : la règle ③ dit que la colonne abgerechnet « ne se touche pas », alors que austrittSchichten/austrittZelleLeeren la vident après le Stichtag (révision Wortlaut 378)."
   },
   {
    "lot": "einsatz4",

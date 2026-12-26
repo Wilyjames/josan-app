@@ -56,9 +56,9 @@ export function v2WocheLaden() {
       }
       const gelesen = tags.length ? await pl.wochenLesen(tags, { basis: false, werfen: true }) : [];
       const weeks = gelesen.filter(Boolean).sort((a, b) => String(a.monday).localeCompare(String(b.monday)));
-      const i = wo.weekIndexForDate({ weeks }, heute);
+      const i = wo.weekIndexForDate({ weeks }, heute), da1226 = import("./verfuegbarkeit/laden1226.js").then((m) => m.werDaLaden(weeks.map((w) => w.monday))).catch(() => false);   // « Wer ist da? », lu à chaque calcul (clé plan:verfuegbarkeit_woche_1226)
       const lies = (k) => st.sGet(k, null).catch(() => null);
-      const [sd, verf, antraege, qualis] = await Promise.all([lies("app:stammdaten"), lies("state:verf"), lies("state:antraege"), lies("state:qualis")]);
+      const [sd, verf, antraege, qualis] = await Promise.all([lies("app:stammdaten"), lies("state:verf"), lies("state:antraege"), lies("state:qualis"), da1226]);
       return { weeks, week: i >= 0 ? weeks[i] : null, sd: sd && typeof sd === "object" ? sd : null, verf: verf && typeof verf === "object" ? verf : null,
         antraege: Array.isArray(antraege) ? antraege : null, qualis: Array.isArray(qualis) ? qualis : null };
     })
@@ -179,6 +179,7 @@ export function v2HorizontLaden({ tage = 91, heute = null, plan = null } = {}) {
       const tags = [...new Set(idx)].filter((t) => { const e = t && lp.tagEnde(t); return e && e.getTime() >= von && e.getTime() <= bis; });
       const roh = tags.length ? await pl.wochenLesen(tags, { basis: false, werfen: true }) : [];
       const montag = (t) => { const e = lp.tagEnde(t); const d = new Date(e.getFullYear(), e.getMonth(), e.getDate() - 6); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+      await import("./verfuegbarkeit/laden1226.js").then((m) => m.werDaLaden(roh.filter(Boolean).map((w) => w.monday))).catch(() => false);   // plan:verfuegbarkeit_woche_1226
       return { weeks: roh.filter(Boolean), ungelesen: tags.filter((t, i) => !roh[i]).map(montag) };
     })
     .catch(() => null);

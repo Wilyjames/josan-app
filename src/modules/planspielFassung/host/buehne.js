@@ -83,7 +83,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   const puls = () => { if (pulsT !== null) abbrechen(pulsT); pulsT = null; if (weg()) return; pulsT = lebt ? planen(puls, PULS_MS) : null; const z = H && H.zustand(), netz = netzArt(z ? z.netz : 'live'); post('puls', { verbunden: netz !== 'weg', netz, laeuft: liest }) }
   const senden = (x) => {
     if (!x || !bereit) return; const b = {}; for (const k of BLOECKE) if (hat[k] !== x[k]) { b[k] = x[k]; hat[k] = x[k] }
-    post('stand', { gelesen: iso(x.gelesen), quelle: x.quelle, ...b, nichtGelesen: x.nichtGelesen }); if (x.quelle === 'direkt') post('autopilot', { lesung: x.lesung, mensch }); if (dran) post('dran', { dran })
+    post('stand', { gelesen: iso(x.gelesen), quelle: x.quelle, ...b, nichtGelesen: x.nichtGelesen, ...(x.da === undefined ? {} : { da: x.da }) }); if (x.quelle === 'direkt') post('autopilot', { lesung: x.lesung, mensch }); if (dran) post('dran', { dran })
   }
   const dranSenden = (d) => { if (!d) return; dran = { ...d, h: [] }; if (SITZUNG && SITZUNG.wer === werIch()) SITZUNG.dran = dran; post('dran', { dran: d }) }   // une passation se montre une fois ; après un rechargement, seulement chez qui c'est
   /** Réouverture : les maisons viennent d'être lues, le reste est encore l'ancienne lecture et le dit, avec son heure. Rien de cela n'est gardé ni rangé. */
@@ -111,7 +111,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
       const w = werIch(), { d3, ng, rang } = stueckeFuellen({ d1: b.d1, d3: b.d3, ng: p.nichtGelesen, alt: w === recht ? jetzt || letzte : null }); recht = w   // ein anderes Recht seit der letzten Lesung: kein altes Stück
       const ent = p.werte.get('ENTSCHIEDEN')
       b.d3 = { ...mitR(d3), ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
-      jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.erst ? { erst: true } : {}), ...(ohnePlan ? { ohnePlan: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = textVon(b[k])
+      jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.da === undefined ? {} : { da: p.da }), ...(p.erst ? { erst: true } : {}), ...(ohnePlan ? { ohnePlan: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = textVon(b[k])
       if (w && !p.erst && !ohnePlan) SITZUNG = { wer: w, stand: jetzt, von: p, dran }
       if (!p.erst && !ohnePlan) wegeMessenAnstossen({ profile: profileVonSeite(ich.k), weiter: () => lebt })   // N8, 24.12. : les distances qui manquent se mesurent après la lecture (clé éteinte : rien)
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })

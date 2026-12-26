@@ -17,12 +17,12 @@ async function imHintergrund(auftrag, { maxMs = WORKER_MAX_MS } = {}) {
   let w = null, uhr = null;
   try {
     if (!fabrik || typeof Worker === "undefined") return null;
-    const [SK, WT] = await Promise.all([import("../../lib/schalterKarte.js"), import("../v2/anschluss/werkzeugTor.js")]);
+    const [SK, WT, WD] = await Promise.all([import("../../lib/schalterKarte.js"), import("../v2/anschluss/werkzeugTor.js"), import("../../lib/verfuegbarkeit/wirksam1226.js")]);
     return await new Promise((ja) => {
       try {
         w = fabrik(); w.onmessage = (e) => { const d = e.data || {}; if (d.nr === 1) ja(d.fehler || !d.wert ? null : { wert: d.wert, ms: d.ms }); }; w.onerror = () => ja(null); w.onmessageerror = () => ja(null);
         uhr = setTimeout(() => ja(null), maxMs);
-        w.postMessage({ nr: 1, ...auftrag, karte: { ...SK.readFromKarte() }, werkzeuge: Object.keys(WT.v2Werkzeuge()) });
+        w.postMessage({ nr: 1, ...auftrag, karte: { ...SK.readFromKarte() }, ...(WD.werDaPaket() ? { werDa: WD.werDaPaket() } : {}), werkzeuge: Object.keys(WT.v2Werkzeuge()) });
       } catch { ja(null); }
     });
   } catch { return null; } finally { clearTimeout(uhr); if (w) try { w.terminate(); } catch { /* déjà parti */ } }

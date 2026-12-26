@@ -10,6 +10,7 @@ import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { FolgenZeile, rechteJetzt } from "./FolgenVorGeste.jsx";
 import { dossierAn } from "../../components/loesen/schalter.js"; import ImZwilling from "../../components/loesen/ImZwilling.jsx"; import { wegSachen } from "./bleibtImPlan1225.js";
+import { useWerDaZeichen } from "../../lib/verfuegbarkeit/zeichen1226.js";
 import { merken, getanVon, beiGetan, _getanVergessen } from "./getan.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), MONATE = (iso) => iso.split("-").reverse().slice(0, 2).join(".") + ".";
@@ -48,7 +49,7 @@ export async function freigabeTun({ id, weg, frei, freigeben, motor, merken: not
 }
 
 export default function FolgenFreigabe({ f, toast = () => {}, rechte = null, motor = null, freigeben = null, onLoesung = null, entscheidungZurueck = null }) {
-  const id = f.antragId, frei = f.status === "freigegeben", R = rechte || rechteJetzt(), [x, setX] = useState(undefined), [laeuft, setLaeuft] = useState(false), [, neu] = useState(0), getan = getanVon(id);
+  const id = f.antragId, frei = f.status === "freigegeben", R = rechte || rechteJetzt(), [x, setX] = useState(undefined), [laeuft, setLaeuft] = useState(false), [, neu] = useState(0), getan = getanVon(id), wd = useWerDaZeichen();   // wd : « Wer ist da? » a changé (A4 26.12), le remplaçant se recalcule sans recharger
   const M = () => motor || import("./ersatzLoesen.js");
   const lesen = async () => (await M()).freigabeWege(f);
   useEffect(() => beiGetan(() => neu((n) => n + 1)), []);
@@ -57,7 +58,7 @@ export default function FolgenFreigabe({ f, toast = () => {}, rechte = null, mot
     const halt = imLeerlauf(() => lesen().then((r) => { if (lebt) setX(r || null); }, (e) => { console.warn("[freigabe] Ersatz nicht gerechnet", e); if (lebt) setX(null); }), 1500);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, f.status, R.nehmen, !!getan]);
+  }, [id, f.status, R.nehmen, !!getan, wd]);
   const loest = !!(R.nehmen && !getan && freigeben && x && x.wege && x.wege[0]), seit = useRef(0);
   useEffect(() => { seit.current = loest ? Date.now() : 0; if (onLoesung) onLoesung(loest); }, [loest]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (getan) return <>{getan.erg && getan.mitEntscheidung && entscheidungZurueck ? <style>{`[data-fg=${JSON.stringify(String(id))}] [data-anker="einsatzleiter-freigabe-zuruecknehmen"]{display:none}`}</style> : null}<FolgenZeile sicht={{ art: "ruhig", satz: getan.text }} geste="freigabe" onNehmen={getan.erg ? async () => {

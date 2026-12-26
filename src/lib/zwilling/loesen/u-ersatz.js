@@ -3,16 +3,20 @@
 //  Der volle Knopf nennt die beste Lösung beim Namen (« Ida Fantasius einsetzen »), daneben zwei andere Personen. Die Namen kommen von der Tür `ersatzWissen` (sie liest und rechnet nur) :
 //  bis sie da ist, heißt der Knopf « Beste Lösung übernehmen » und tut schon dasselbe. `wissen` : der Name dieser Tür, für empfang.js (ausfuehren.js#wissenLesen).
 // ============================================================
+import { werDaZeichen } from "../../verfuegbarkeit/nummer1226.js";
 /** Jemand verliert dort seinen Platz : das steht im ersten Satz, nie hinter « Einzelheiten » (COORD, 25.12. 17:01). */
 const MACHT_PLATZ = (f) => /dort nicht mehr eingeteilt: Nachweis gilt nicht$/.test(f);
 export const ERSATZ_TUER = Object.freeze({ WISSEN: "ersatzWissen", EINSETZEN: "ersatzEinsetzen", ZURUECK: "ersatzZurueck" });
-const WISSEN = new Map(), k = (ursache, id) => `${ursache}|${id}`;
+const WISSEN = new Map(), k = (ursache, id) => `${ursache}|${id}`; let ZEICHEN = 0;
+/** « Wer ist da? » : was vor der letzten Antwort gerechnet wurde, nennt niemanden mehr. */
+const gewusst = (key) => (ZEICHEN === werDaZeichen() ? WISSEN.get(key) : undefined);
 /** Was die Tür gerechnet hat : { [ding.id]: { wege: [{ kennung, namen, folgen, rest, schichten, bleibt? }], grund? } } ; null : alles vergessen. */
-export function ersatzWissenSetzen(ursache, je) { if (!je) return WISSEN.clear(); for (const [id, w] of Object.entries(je)) WISSEN.set(k(ursache, id), w); }
-export const wegVon = (ursache, id, i = 0) => { const w = WISSEN.get(k(ursache, id)); return (w && w.wege && w.wege[i]) || null; };
+/** `zeichen` : das Zeichen von « Wer ist da? » beim Beginn der Rechnung ; inzwischen ein anderes : das Ergebnis zählt nicht. */
+export function ersatzWissenSetzen(ursache, je, zeichen = werDaZeichen()) { if (!je) return WISSEN.clear(); const jetzt = werDaZeichen(); if (zeichen !== jetzt) return undefined; if (ZEICHEN !== jetzt) { WISSEN.clear(); ZEICHEN = jetzt; } for (const [id, w] of Object.entries(je)) WISSEN.set(k(ursache, id), w); }
+export const wegVon = (ursache, id, i = 0) => { const w = gewusst(k(ursache, id)); return (w && w.wege && w.wege[i]) || null; };
 /** Was hinter den Knöpfen stand, ganz : inzwischen.js vergleicht es mit dem neu gelesenen Plan. */
-export const wissenVon = (ursache, id) => WISSEN.get(k(ursache, id)) || null;
-const grundVon = (ursache, id) => { const w = WISSEN.get(k(ursache, id)); return (w && w.grund) || ""; };
+export const wissenVon = (ursache, id) => gewusst(k(ursache, id)) || null;
+const grundVon = (ursache, id) => { const w = gewusst(k(ursache, id)); return (w && w.grund) || ""; };
 /** Gerechnet, und kein Weg : der eine Grund für alle Dinge, vor dem Druck zu lesen (« Die Schicht … läuft schon seit 08:00 … », « Dafür ist gerade niemand frei. »). Verschiedene Gründe oder keiner : "". */
 export function ersatzGrund(ursache, dinge) {
   const l = [...new Set((dinge || []).map((d) => grundVon(ursache, d.id)))], g = l.length === 1 ? l[0] : ""; if (/ läuft (?:schon )?seit | ist seit \d\d:\d\d vorbei|niemand frei/.test(g)) return g;
@@ -33,7 +37,7 @@ const gemeint = (ursache, d) => !MELDUNG.includes(ursache) || POSTEN.test(d.name
 /** Mehrere Zeilen meinen oft dieselbe Schicht (die Schicht, ihre Baustelle, die Person) : gezählt werden die Schichten, sobald sie bekannt sind. */
 const schichtenZahl = (ursache, dinge) => { const da = dinge.map((d) => wegVon(ursache, d.id)); return da.every(Boolean) ? new Set(da.flatMap((w) => w.schichten || [])).size : 0; };
 /** Dossier (25.12., V1) : für mehrere Dinge zugleich die i-te Lösung des Motors ; `nr` sagt, welche Wege zusammen gerechnet sind, so ist niemand zweimal versprochen. Ein Ding, das dort nichts Eigenes hat, behält seine beste. */
-const wegIn = (ursache, dinge, id, i) => { if (dinge.length === 1 || !i) return wegVon(ursache, id, i); const w = WISSEN.get(k(ursache, id)); return ((w && w.wege) || []).find((x) => (x.nr || []).includes(i)) || null; };
+const wegIn = (ursache, dinge, id, i) => { if (dinge.length === 1 || !i) return wegVon(ursache, id, i); const w = gewusst(k(ursache, id)); return ((w && w.wege) || []).find((x) => (x.nr || []).includes(i)) || null; };
 const gruppe = (ursache, dinge, i) => dinge.map((d) => wegIn(ursache, dinge, d.id, i)), alleNamen = (l) => [...new Set(l.filter(Boolean).flatMap((w) => w.namen))], sorte = (l) => l.map((w) => (w ? w.kennung : "")).join("~");
 /** Mehrere Schichten : der Knopf nennt nur, wer anders ist als bei der besten Lösung (« Lieber Ida statt Hanno »), nicht noch einmal alle. */
 const unterschied = (ursache, dinge, i) => { const b = alleNamen(gruppe(ursache, dinge, 0)), l = alleNamen(gruppe(ursache, dinge, i)), neu = l.filter((n) => !b.includes(n)), weg = b.filter((n) => !l.includes(n)); if (neu.length) return neu.length === 1 && weg.length === 1 ? `${neu[0]} statt ${weg[0]}` : namen(neu);
@@ -44,7 +48,7 @@ const gruppeGeht = (ursache, dinge, i) => { const best = gruppe(ursache, dinge, 
 /** Die Wege hinter einem Knopf (für Wirkung und Frist im Dossier) ; keiner : []. */
 export const wegeHinter = (ursache, loesung, dinge) => { const m = /-(?:beste-loesung|loesung-(\d))$/.exec(loesung); return m ? gruppe(ursache, dinge, m[1] ? Number(m[1]) - 1 : 0).filter(Boolean) : []; };
 /** Combien de Schichten sont ouvertes en tout, aussi celles où personne n'est libre ; 0 : pas calculé. */
-export const offenGesamt = (ursache, dinge) => new Set(dinge.flatMap((d) => (WISSEN.get(k(ursache, d.id)) || {}).ids || [])).size;
+export const offenGesamt = (ursache, dinge) => new Set(dinge.flatMap((d) => (gewusst(k(ursache, d.id)) || {}).ids || [])).size;
 const args = (ursache, i = 0) => (dinge) => ({ ursache, dinge: dinge.map((d) => ({ id: d.id, ...(d.name ? { name: d.name } : {}), ...(d.tag ? { tag: d.tag } : {}), ...(wegIn(ursache, dinge, d.id, i) ? { kennung: wegIn(ursache, dinge, d.id, i).kennung } : {}) })) });
 
 const beste = (ursache) => ({ id: `${ursache}-beste-loesung`, ursache, lernwort: "die beste Lösung", haupt: true, einzeln: true, recht: RECHT, wissen: ERSATZ_TUER.WISSEN, porte: ERSATZ_TUER.EINSETZEN, args: args(ursache),

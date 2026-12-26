@@ -917,22 +917,22 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/lib/zwilling/machbarkeit.js:78 Import netMinutes/statusWirkung aus src/lib/lohn.js (Stunden fuer Erloes, dayStatus zaehlt)."
+  "text": "src/lib/zwilling/machbarkeit.js:79 Import netMinutes/statusWirkung aus src/lib/lohn.js (Stunden fuer Erloes, dayStatus zaehlt)."
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/lib/zwilling/machbarkeit.js:586 statusWirkung(dayStatus).zaehlt filtert Materialverlauf."
+  "text": "src/lib/zwilling/machbarkeit.js:589 statusWirkung(dayStatus).zaehlt filtert Materialverlauf."
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/lib/zwilling/machbarkeit.js:780 netMinutes fuer Erloesstunden."
+  "text": "src/lib/zwilling/machbarkeit.js:783 netMinutes fuer Erloesstunden."
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/lib/zwilling/machbarkeit.js:75 Import weekEinsaetze/geplanteSchicht/emptyBlock aus src/lib/woche.js (Sperrdatei)."
+  "text": "src/lib/zwilling/machbarkeit.js:76 Import weekEinsaetze/geplanteSchicht/emptyBlock aus src/lib/woche.js (Sperrdatei)."
  },
  {
   "quelle": "D5bis",

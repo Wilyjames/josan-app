@@ -32,6 +32,7 @@ export function abdeckung4Wochen(bedarf, wochen = 4) {
   }
   const liste = [...m.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).slice(0, wochen).map(([, w]) => ({ ...w,
     funktionen: w.funktionen.sort((a, b) => b.defizit - a.defizit), ton: w.defizit > 0 ? "gefahr" : w.unsicher > 0 ? "warn" : "ok" }));
+  if (Array.isArray(bedarf.mangel)) for (const w of liste) { const x = bedarf.mangel.find((y) => y.kw === w.kw && (!w.isoJahr || y.isoJahr === w.isoJahr)); if (x) w.mangel = x; }   // plan:verfuegbarkeit_woche_1226
   const fehlend = bedarf.stand && Array.isArray(bedarf.stand.fehlendeQuellen) ? bedarf.stand.fehlendeQuellen : [];
   return { stand: fehlend.length ? "teilweise" : "gemessen", fehlend, wochen: liste };
 }

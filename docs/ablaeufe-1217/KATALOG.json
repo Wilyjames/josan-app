@@ -5427,7 +5427,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:776",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:777",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5435,7 +5435,7 @@
      "geste": "einsatzsteuerung.strategieWaehlen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:776"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:777"
     },
     {
      "geste": "einsatzsteuerung.baremSpeichern",
@@ -5447,12 +5447,12 @@
      "geste": "einsatzsteuerung.relaisSchicken",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen › Prüfen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355"
     }
    ],
    "endSignal": {
     "was": "cloche question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5585,7 +5585,7 @@
      "geste": "einsatzsteuerung.kastenAusSatzAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:329"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:330"
     },
     {
      "geste": "einsatzsteuerung.zelleNameWaehlen",
@@ -22992,19 +22992,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Knopf 'Machbarkeit pruefen' im Projekt.",
-    "beleg": "src/lib/zwilling/machbarkeit.js:333"
+    "beleg": "src/lib/zwilling/machbarkeit.js:334"
    },
    "schritte": [
     {
      "geste": "zwilling.machbarkeit",
      "profil": "projektmanager",
      "ecran": "src/lib/zwilling/anker.js:16",
-     "beleg": "src/lib/zwilling/machbarkeit.js:333"
+     "beleg": "src/lib/zwilling/machbarkeit.js:334"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (schreibt:false) (aucun signal de fin)",
-    "beleg": "src/lib/zwilling/machbarkeit.js:333",
+    "beleg": "src/lib/zwilling/machbarkeit.js:334",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
