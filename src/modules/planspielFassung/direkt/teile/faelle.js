@@ -7,6 +7,7 @@ import { lageBauer } from '../faelle/lage.js'
 import { ohneAdressen } from '../ohneAdresse.js'
 import { FOLGE_SCHALTER, wegeOrdnen } from '../wegeFolge.js'
 import { schalterAn } from '../../../../lib/schalterKarte.js'
+import { alsVorschlag } from '../../vorschlagWort.js'
 
 /** Sorte → [gare du Graph, pont de condition]. L'ordre de cette liste est l'ordre à l'écran. */
 export const LAGE = new Map(Object.entries({
@@ -27,10 +28,10 @@ function option(o) {
   if (!n.titel) {
     const ps = new Set(st.flatMap((s) => L(s.personen).map((q) => q.personId || q.person)).filter(Boolean)), fz = new Set(st.map((s) => s.fahrzeug && s.fahrzeug.neu !== false && (s.fahrzeug.name || s.fahrzeug)).filter(Boolean))   // un véhicule que l'équipe a déjà ne « kommt » pas « dazu »
     const a = [], klaeren = st.map((s) => s.fahrzeug && s.fahrzeug.neu !== false && (/noch zu bestätigen: (.+)$/.exec(s.fahrzeug.text || '') || [])[1]).find(Boolean)
-    if (ps.size) a.push(ps.size === 1 ? '1 Person springt ein' : `${ps.size} Personen springen ein`)
-    if (fz.size) a.push(fz.size === 1 ? `${typeof [...fz][0] === 'string' ? [...fz][0] : '1 Fahrzeug'} kommt dazu${klaeren ? ` (noch zu klären: ${klaeren})` : ''}` : `${fz.size} Fahrzeuge kommen dazu`)
+    if (ps.size) a.push(ps.size === 1 ? '1 Person könnte einspringen' : `${ps.size} Personen könnten einspringen`)
+    if (fz.size) a.push(fz.size === 1 ? `${typeof [...fz][0] === 'string' ? [...fz][0] : '1 Fahrzeug'} käme dazu${klaeren ? ` (noch zu klären: ${klaeren})` : ''}` : `${fz.size} Fahrzeuge kämen dazu`)
     n.titel = a.join(', ') || 'Neu einteilen'
-  }
+  } else n.titel = alsVorschlag(n.titel)
   if (!n.satz) n.satz = o.gerettet != null ? `${komma(o.gerettet)} Std. gerettet, davon ${komma(o.sicher || 0)} Std. sicher und ${komma(runde(o.gerettet - (o.sicher || 0)))} Std. noch zu bestätigen.` : L(o.warum)[0] || null
   return n
 }

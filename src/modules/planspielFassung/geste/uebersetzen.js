@@ -16,6 +16,7 @@ import { fahrzeug as fzGriff } from "../../planspiel1215/host/plan1222/hand/hand
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 import { ort } from "./vertrag.js";
 import { funktionsCode, funktionsName, funktionsLabel } from "../../../lib/funktionen.js"; import { niemandVorOrt } from "../../../lib/woche.js";
+import { alsGetan } from "../vorschlagWort.js";
 
 const klein = (s) => txt(s).toLowerCase().replace(/\s+/g, " "), kennz = (s) => txt(s).toUpperCase().replace(/[^A-Z0-9ÄÖÜ]/g, "");
 /** La fonction dite par la page (code, sigle ou nom) = celle de la ligne ? Sans fonction dite : on ne sait pas → non. */
@@ -32,7 +33,7 @@ export function personFinden(sd, { name, id }) {
  *  l'Aufgabe, et deux Schichten différentes avaient le même titre : la deuxième était refusée (« Diese Aufgabe ist schon offen », vu en Staging le 23.12.2026). */
 function aufgabeTitel(wahl, wochen, eigen, n) {
   const ids = new Set(eigen.flatMap((o) => o.ids || [])), gemeint = wahl.schichten.filter((s) => ids.has(s.id)), l = gemeint.length ? gemeint : wahl.schichten, erste = l[0];
-  if (!erste) return n === 1 && txt(eigen[0].titel) ? txt(eigen[0].titel).slice(0, 160) : `${wahl.titel}: ${n === 1 ? "1 Punkt" : `${n} Punkte`} klären`;
+  if (!erste) return n === 1 && txt(eigen[0].titel) ? txt(eigen[0].titel).slice(0, 160) : `${alsGetan(wahl.titel)}: ${n === 1 ? "1 Punkt" : `${n} Punkte`} klären`;
   const w = wochen.get(erste.weekTag), tag = w ? datum(tagIso(w.monday, erste.tag)).slice(0, 6) : "", wo = `${erste.bau || "Schicht"}, ${TAGE[erste.tag].slice(0, 2)}${tag ? ` ${tag}` : ""}${l.length > 1 ? ` und ${l.length === 2 ? "1 weitere Schicht" : `${l.length - 1} weitere Schichten`}` : ""}`;
   return (n === 1 ? `${wo} · ${txt(eigen[0].titel || eigen[0].text).replace(/\s*\([^()]*→[^()]*\)\s*$/, "")}` : `${wo}: ${n} Punkte klären`).slice(0, 160);
 }

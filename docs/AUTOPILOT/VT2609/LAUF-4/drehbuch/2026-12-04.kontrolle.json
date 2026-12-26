@@ -28307,7 +28307,7 @@
     {
      "profil": "gf",
      "schirm": "lohn",
-     "anker": "lohn",
+     "anker": "lohn-ohne-zusage",
      "ort": "Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
     }
    ],
@@ -28338,7 +28338,10 @@
    "text": "CLOSED MONTH (M2) de zusagenUmzug.antwortenZuruecksetzen : M2 : après la clôture de novembre (03.12), le retour passe encore : la porte ne lit pas le mois ; l'aller, lui, est refusé sur un mois clos (schichtBestaetigen)",
    "rezept": {
     "schirm": "lohn",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
+    "anker": [
+     "lohn-ohne-zusage"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/OhneZusage.jsx:53 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
    }
   },
   {
@@ -37155,7 +37158,7 @@
     "anker": [
      "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:447 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:448 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -37237,7 +37240,7 @@
     "anker": [
      "lohn-abschluss-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:340 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:341 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
    },
    "funktion": [
     "BE|lohn|lohn-abschluss-schliessen",

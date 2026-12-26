@@ -62,6 +62,15 @@ export function planBuchstabe(satz) {
   return m ? (m[1] || m[2]).toUpperCase() : null;
 }
 
+const WAHLWORT = "(?:plan|vorschlag|variante|entwurf|lösung|möglichkeit)", WAHL_NR = { eins: 0, zwei: 1, drei: 2, 1: 0, 2: 1, 3: 2, erste: 0, zweite: 1, dritte: 2 };
+/** Der Plan, wie man ihn nennt (A4 26.12) : « der zweite Vorschlag gefällt mir », « Variante C », « Plan drei bitte fest », « den letzten nehmen wir ». `plaene` in der gezeigten Reihenfolge. Zwei verschiedene oder keiner : null, dann fragt Wily. */
+export function planGesagt(satz, plaene = []) {
+  const s = klein(satz).replace(/(?:^|\s)nicht\s+(?:den\s+|die\s+|das\s+)?(?:erste|zweite|dritte|letzte|plan|variante|vorschlag)[nr]?(?:\s+(?:[abc]|[1-3]|eins|zwei|drei))?(?=[\s,.!]|$)/gu, " "), l = new Set(), rein = (i) => { const p = plaene[i]; if (p) l.add(p.buchstabe); };
+  for (const m of s.matchAll(new RegExp(`(?:^|\\s)${WAHLWORT}\\s+(?:nummer\\s+|nr\\.?\\s+)?([abc]|[1-3]|eins|zwei|drei)(?![\\p{L}\\d.:])`, "gu"))) { if (/^[abc]$/u.test(m[1])) l.add(m[1].toUpperCase()); else rein(WAHL_NR[m[1]]); }
+  for (const m of s.matchAll(new RegExp(`(?:^|\\s)(erste|zweite|dritte|mittlere|letzte)[nrms]?(?=\\s*(?:$|[,.!]|\\s(?:${WAHLWORT}|der|von|aus|nehm|nimm|mach|gefällt|passt|ist|so|bitte|um|setz|übernehm|eintrag|trag|wähl)))`, "gu"))) rein(m[1] === "letzte" ? plaene.length - 1 : m[1] === "mittlere" ? (plaene.length === 3 ? 1 : -1) : WAHL_NR[m[1]]);
+  return l.size === 1 ? [...l][0] : null;
+}
+
 // ---- le dernier calcul, par personne --------------------------------------------------
 const LETZTE = new Map();
 /** Bancs seulement. */
@@ -72,19 +81,33 @@ const letztes = (wer, jetzt) => { const x = LETZTE.get(klein(wer)); return x && 
 const antwortBauen = (kopf, { karten = [], mehr = [], chips = [] } = {}) => ({ sprache: "de", art: "antwort", kurz: true, saetze: [{ text: punkt(kopf), kopf: true }, ...karten, ...mehr.filter(Boolean).map((t) => ({ text: punkt(t) }))], gesten: [], ...(chips.length ? { vorschlaege: chips.map((t) => ({ text: t, frage: t })) } : {}) });
 const heuteVon = (jetzt) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(jetzt);
 
-/** Le plan que l'app tient : l'état entier (15 sources) s'il est là, sinon les semaines et les noms que Wily a déjà. */
-async function standVon(o, mit) {
+const WARTEN_MS = 20000, TEILE = [["antraege", "Abwesenheiten"], ["qualis", "Qualifikationen"]], fehltIm = (s) => TEILE.filter(([k]) => !(s && Array.isArray(s[k]))).map(([, n]) => n);
+const ganz = (s) => (s && Array.isArray(s.weeks) && s.weeks.length && !fehltIm(s).length ? s : null), KNAPP = (l) => `Ich rechne noch keinen Plan: ${l.join(" und ")} sind noch nicht gelesen. Versuch es gleich noch einmal.`;
+/** Le plan que l'app tient : l'état entier (15 sources). S5 26.12 : pas encore entier (l'app vient de s'ouvrir sur Wily), il est lu maintenant, par le même chemin que « Der beste Plan », et
+ *  attendu (20 s au plus). Jamais un plan sur des données à moitié : sans les Anträge, une personne en congé était proposée. Toujours pas là → { knapp: ce qui manque }, Wily le dit. */
+export async function standVon(o, mit, { dazu = null, frist = WARTEN_MS } = {}) {
   if (mit && mit.stand) return mit.stand;
-  try { const s = (await import("../v2/anschluss/appStand.js")).appStand(); if (s && Array.isArray(s.weeks) && s.weeks.length) return s; } catch { /* la lecture de Wily suit */ }
-  const d = (o.welt && o.welt.data) || {};
-  return Array.isArray(d.weeks) ? { weeks: d.weeks, sd: d.stammdaten || null, verf: null } : null;
+  let s = null;
+  try {
+    const { appStand, appStandAbonnieren } = await import("../v2/anschluss/appStand.js"); s = appStand();
+    if (!ganz(s)) {
+      const lesen = dazu || (async () => { const [WS, ZF] = await Promise.all([import("../v2/anschluss/wocheSelbst1221.js"), import("../../lib/v2Zufuhr.js")]); await Promise.all([WS.standMitWoche(), Promise.resolve(ZF.v2ZusatzLaden({ an: () => true, sofort: true })).catch(() => null)]); });
+      await new Promise((ok) => {
+        let gelesen = false, ab = null; const uhr = setTimeout(() => fertig(), frist), fertig = () => { clearTimeout(uhr); if (ab) ab(); ok(); }, schau = () => { if (gelesen && ganz(appStand())) fertig(); };
+        ab = appStandAbonnieren(schau); Promise.resolve().then(lesen).then(() => { gelesen = true; if (appStand()) schau(); else fertig(); }, () => fertig());
+      });
+      s = appStand();
+    }
+    if (ganz(s)) return s;
+  } catch (e) { console.warn("[ziel] der ganze Stand ist nicht gelesen", e); }
+  return ((s && Array.isArray(s.weeks)) || (o.welt && o.welt.data && Array.isArray(o.welt.data.weeks))) && fehltIm(s).length ? { knapp: fehltIm(s) } : null;
 }
 
 /** Une ligne par plan, telle que Wily la dit : le même chiffre que sur la page. */
 export function planSatz(p) {
   const mittel = p.mittel.filter((m) => m.gelesen && !m.leer).map((m) => m.text);
   return `Plan ${p.buchstabe} · ${p.titel}: ${p.stunden} möglich, ${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team, ${p.personen} eigene ${p.personen === 1 ? "Person" : "Personen"}`
-    + `${p.externPosten ? `, ${p.externPosten} Posten extern` : ""}${p.nachweisOffen ? `, ${p.nachweisOffen} ${p.nachweisOffen === 1 ? "Nachweis" : "Nachweise"} zu bestätigen` : ""}`
+    + `${p.externPosten ? `, ${p.externPosten} Posten extern` : ""}${p.nachweisOffen ? `, ${p.nachweisOffen} ${p.nachweisOffen === 1 ? "Nachweis" : "Nachweise"} zu bestätigen` : ""}${p.nachweisAbgelaufen ? `, ${p.nachweisAbgelaufen.text}` : ""}`
     + `${mittel.length ? `. ${mittel.join(". ")}` : ""}${!p.betraegeVerborgen && p.kosten ? `. Kosten: ${p.kosten}` : ""}`;
 }
 
@@ -93,7 +116,7 @@ export function planKarte(p, anders = "") {
   const luecken = p.mittel.filter((m) => m.gelesen && !m.leer && m.zustand && m.zustand !== "bereit").map((m) => m.text);
   const zeile = [anders || p.bevorzugt, `${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team`,
     `${p.personen} eigene ${p.personen === 1 ? "Person" : "Personen"}${p.externPosten ? `, ${p.externPosten} Posten extern` : ""}`,
-    p.nachweisOffen ? `${p.nachweisOffen} ${p.nachweisOffen === 1 ? "Nachweis" : "Nachweise"} zu bestätigen` : "", ...luecken,
+    p.nachweisOffen ? `${p.nachweisOffen} ${p.nachweisOffen === 1 ? "Nachweis" : "Nachweise"} zu bestätigen` : "", p.nachweisAbgelaufen ? p.nachweisAbgelaufen.text : "", ...luecken,
     p.anfahrt && p.anfahrt.gelesen ? `Anfahrt: ${p.anfahrt.text}${!p.betraegeVerborgen && p.anfahrt.sprit ? `, ${p.anfahrt.sprit.text}` : ""}` : "", !p.betraegeVerborgen && p.kosten ? `Kosten: ${p.kosten}` : ""].filter(Boolean);
   return { text: punkt(planSatz(p)), block: "zwilling_drei_plaene", karte: { name: `Plan ${p.buchstabe} · ${p.titel}`, pastille: `${p.stunden} möglich`, zeile: zeile.join("\n"), sprich: `Plan ${p.buchstabe}, ${p.titel}: ${p.stunden} möglich, ${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team` } };
 }
@@ -112,6 +135,7 @@ async function zielLesen(o, mit = null) {
   if (z.fehlt.length) return { halt: `Es fehlt noch: ${z.fehlt.join(", ")}. Zum Beispiel: Baustelle Nord, 12 Leute, KW 2` };
   let stand = await standVon(o, mit);
   if (!stand) return { halt: "Der Plan ist nicht gelesen. Öffne den Wochenplan, dann rechne ich die drei Pläne." };
+  if (stand.knapp) return { halt: KNAPP(stand.knapp) };
   const { dreiPlaene, betragRolleFuer: betragRolle } = await import("./dreiPlaene.js");
   const jetzt = o.jetzt || new Date(), drole = o.kontext && o.kontext.drole;
   const lehren = await (await import("../erfahrung/lehrenVorschlag1224.js")).lehrenHolen(), heute = heuteVon(jetzt), { montagAb } = await import("./montag.js");
@@ -131,8 +155,8 @@ async function zielLesen(o, mit = null) {
 }
 
 async function nimmLesen(o) {
-  const b = planBuchstabe(o.satz), jetzt = o.jetzt || new Date(), x = letztes(o.kontext && o.kontext.person && o.kontext.person.name, jetzt);
-  if (!b) return { halt: "Welchen Plan? Sag zum Beispiel: Nimm Plan B" };
+  const jetzt = o.jetzt || new Date(), x = letztes(o.kontext && o.kontext.person && o.kontext.person.name, jetzt), b = planBuchstabe(o.satz) || planGesagt(o.satz, x ? x.r.plaene : ["A", "B", "C"].map((buchstabe) => ({ buchstabe })));
+  if (!b) return { halt: `Welchen Plan?${x ? ` Es gibt: ${x.r.plaene.map((y) => y.buchstabe).join(", ")}.` : ""} Sag zum Beispiel: Nimm Plan B` };
   if (!x) return { halt: "Ich habe gerade keine Pläne für dich gerechnet. Sag zuerst das Ziel, zum Beispiel: Baustelle Nord, 12 Leute, KW 2" };
   const p = x.r.plaene.find((y) => y.buchstabe === b);
   if (!p) return { halt: `Plan ${b} gibt es in dieser Rechnung nicht. Es gibt: ${x.r.plaene.map((y) => y.buchstabe).join(", ")}.` };

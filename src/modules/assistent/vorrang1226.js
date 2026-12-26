@@ -36,8 +36,14 @@ const KEIN_ZIMMER = /(?:kein\p{L}*|koa|koin\p{L}*|nix|nichts|nicht|net|ned|nit|n
 const SCHLECHT = /schlecht|sauwetter|mies|unwetter|kurzarbeit|sturm|regen|regn|frost|schnee|eis|hitze|gewitter|ausfall|ausgefallen|f[aä]llt|nicht\s+(?:arbeiten|gearbeitet)|heim|trag|eintrag|buch|verregnet/iu;
 const JEDEN_TAG = /^(?:bitte\s+|wily,?\s+)*(?:sag|meld|schick|gib|zeig|schreib|erinner)\p{L}*\s+(?:mir|uns|mich|ma|mer)\s+(?:bitte\s+)?(?:jeden|jede|jedes|täglich|wöchentlich|immer\s+(?:am|um|wenn|montags|freitags))(?!\p{L})/iu;
 const HINAUS = /wie\s?v[iu]\p{L}*\s.*(?:raus|naus|hinaus|weg|verschickt|versendet|versandt|geschickt)(?:\s?g\p{L}*)?(?!\p{L})/iu;
+/** App der Mitarbeiter (gebaute App, 26.12.) : wann Überstunden verfallen, fragt nicht nach ihrer Zahl ; « meld mich zum Kurs an » fragt nicht nach dem nächsten Kurs ; Krankenkasse, Steuer und Bank stehen nicht unter « Meine Daten ». */
+const MA_VERFEHLT = [
+  [/^ma-f5$/u, /verfall|verlier|bevor\s+(?:die|sie|se|des|das)\s+weg|(?:abfeiern|abbauen|nehmen)\p{L}*\s.*\b(?:bevor|bis\s+wann)|bis\s+wann\s.*(?:abfeiern|abbauen|nehmen)/iu],
+  [/^ma-f28$/u, /^(?:bitte\s+)?(?:meld\p{L}*|trag\p{L}*|schreib\p{L}*)\s+(?:mi|mich|ma|mir)(?!\p{L})/iu],
+  [/^(?:g:)?ma_daten$/u, /krankenkass|steuer(?:klass|id|nummer|-)|(?:^|[^\p{L}])(?:bank|iban|konto)\p{L}*/iu],
+];
 export const verfehlt = (id, t, regelLas = false) => (/^(?:g:)?pl_versetze$/u.test(id) && regelLas && !WOANDERS.test(t)) || (id === "ma_unterkunft" && KEIN_ZIMMER.test(t))
-  || (/(?:^|:)motiv_eintragen$/u.test(id) && !SCHLECHT.test(t)) || (/-f\d+$/u.test(id) && JEDEN_TAG.test(t)) || (id === "ln-f11" && HINAUS.test(t));
+  || (/(?:^|:)motiv_eintragen$/u.test(id) && !SCHLECHT.test(t)) || (/-f\d+$/u.test(id) && JEDEN_TAG.test(t)) || (id === "ln-f11" && HINAUS.test(t)) || MA_VERFEHLT.some(([k, re]) => re.test(t) && k.test(id));
 
 /** Eine Antwort ohne Inhalt : « Manches führt die App nicht, zum Beispiel … » nennt die Sache nicht, « Nur für Elif … kann ich das nicht sagen » lässt die Person fallen. Sie nimmt der Regel nie das Wort (26.12., in der gebauten App gesehen). */
 const LEER = /^(?:Manches führt die App nicht, zum Beispiel|Nur für .{2,60} kann ich das nicht sagen\.)/u;

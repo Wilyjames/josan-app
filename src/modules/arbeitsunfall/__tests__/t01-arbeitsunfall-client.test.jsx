@@ -23,6 +23,7 @@ vi.mock("react", () => ({
 }));
 vi.mock("../../../i18n.js", async (orig) => ({ ...(await orig()), tt: (s) => s }));
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => k === "ma:arbeitsunfall" && spy.an }));
+vi.mock("../../../lib/schalterKarte.js", async (orig) => { const o = await orig(); return { ...o, schalterWertGemerkt: (k) => (k === "netz:nicht_warten_1226" && spy.nichtWarten ? "an" : o.schalterWertGemerkt(k)) }; });
 vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...a) => spy.rpc(...a) } }));
 vi.mock("../../notifications/repository.js", () => ({ notificationsRepository: { sende: (...a) => spy.sende(...a) } }));
 vi.mock("../../../lib/verlauf.js", () => ({ logEreignis: (...a) => spy.log(...a), ohneWarten: async (x) => x }));
@@ -37,7 +38,7 @@ const { default: AntragFn } = await import("../../ma-einreichen/MaC2Antrag.jsx")
 const { verbandbuchPdf } = await import("../verbandbuchPdf.js");
 const { OHNE_NETZ_TEXT, FOTO_SPAETER_TEXT } = await import("../logic.js");
 const { unfallFotoSetzen } = await import("../fotoSchalter.js");   /* T44 P65 : la clé `arbeitsunfall:foto`, ÉTEINTE partout sauf où le banc la force */
-const { _bancClientSetzen } = await import("../repository.js");
+const { _bancClientSetzen } = await import("../repository.js"); const { _lagerSetzen, wartende } = await import("../warteschlange.js");
 _bancClientSetzen({ rpc: (...a) => spy.rpc(...a) });
 
 const EIGENE = new Set(["ArbeitsunfallMelden", "C2ProblemWahl", "C2Menu", "C2Krank", "KrankUnfallFeld", "JaNein"]);
@@ -230,5 +231,25 @@ describe("T01 · Arbeitsunfall — client", () => {
     unfallFotoSetzen(null);
     const { unfallFotoAn } = await import("../fotoSchalter.js");
     expect(unfallFotoAn()).toBe(false);
+  });
+
+  it("⑩ Z3 26.12 : la photo est encore en route, la déclaration gardée sur l appareil la NOMME déjà (app fermée ici : pas de photo orpheline)", async () => {
+    spy.an = true; spy.nichtWarten = true; unfallFotoSetzen(true); let weiter; spy.save = vi.fn(() => new Promise((r) => { weiter = r; }));
+    const lager = new Map(); _lagerSetzen({ getItem: (k) => lager.get(k) ?? null, setItem: (k, v) => lager.set(k, v), removeItem: (k) => lager.delete(k) });
+    _bancClientSetzen({ rpc: (...a) => spy.rpc(...a), auth: { getSession: async () => ({ data: { session: { user: { id: "konto-A" } } } }) } });
+    try {
+      const p = { onWahl: vi.fn(), onClose: vi.fn() };
+      await feuilleRemplie(p);
+      await id(blatt(p), "au-foto").props.onChange({ target: { files: [{ name: "knie.jpg", type: "image/jpeg" }] } }); await ruhe();
+      klick(blatt(p), (e) => e.props["data-ja"] === "au-eh");
+      klick(blatt(p), (e) => e.props["data-ja"] === "au-au");
+      const lauf = klick(blatt(p), (e) => e.props["data-anker"] === "arbeitsunfall.senden"); await ruhe();
+      const fid = spy.save.mock.calls[0][0];
+      expect(wartende("konto-A").map((e) => e.fotoDatei), "l app fermée ici : la déclaration rejouée retrouve sa photo").toEqual([fid]);
+      expect(spy.rpc.mock.calls.some((c) => c[0] === "arbeitsunfall_melden"), "rien n est encore parti").toBe(false);
+      weiter({ gespeichert: true }); await lauf; await ruhe();
+      expect(spy.rpc.mock.calls.filter((c) => c[0] === "arbeitsunfall_melden").map((c) => c[1].p_foto_datei)).toEqual([fid]);
+      expect(wartende("konto-A")).toEqual([]);
+    } finally { spy.nichtWarten = false; _lagerSetzen(null); _bancClientSetzen({ rpc: (...a) => spy.rpc(...a) }); }
   });
 });

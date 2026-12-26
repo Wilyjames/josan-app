@@ -9,7 +9,7 @@
 //  Pure et injectable : le banc l'appelle avec des espions.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { statusMelden as statusMeldenEcht, wartetText } from "../antraege/checkinStatus.js";
+import { statusMelden as statusMeldenEcht, wartetText } from "../antraege/checkinStatus.js"; import { statusVorlegen } from "../antraege/statusVorlegen1226.js";
 
 export async function checkinAusfuehren({ sa, me, schicht, nurLesen = false, tagFehler = "", toast = null, statusMelden = statusMeldenEcht }) {
   if (nurLesen || tagFehler || !me || !schicht || !sa) return { ok: false, grund: nurLesen ? "nurLesen" : tagFehler ? "tag" : "fehlt" };
@@ -21,10 +21,11 @@ export async function checkinAusfuehren({ sa, me, schicht, nurLesen = false, tag
 const UNTERWEGS = new Set();
 
 async function ausfuehren({ sa, me, schicht, toast, statusMelden }) {
+  const zurueck = await statusVorlegen({ ref: schicht.ref, status: "vorort" });   // Z3 26.12 : sur le téléphone avant la première écriture
   try {
     await sa.checkinBuchen({ zuweisungRef: schicht.ref, mitarbeiterId: me.id, mitarbeiterName: me.name || "", startIso: schicht.startIso, baustelle: schicht.baustelle });
     toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
-  } catch (e) { toast && toast(tt((e && e.message) || "Check-in fehlgeschlagen"), "err"); return { ok: false, grund: "checkin" }; }
+  } catch (e) { zurueck(); toast && toast(tt((e && e.message) || "Check-in fehlgeschlagen"), "err"); return { ok: false, grund: "checkin" }; }
   let r;
   try { r = await statusMelden({ ref: schicht.ref, status: "vorort", startIso: schicht.startIso, baustelle: schicht.baustelle }); }
   catch (e) { r = { ok: false, fehler: e && e.message }; }

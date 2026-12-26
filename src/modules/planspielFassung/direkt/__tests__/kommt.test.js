@@ -95,7 +95,7 @@ describe('planspielFassung · direkt · der Weg zum Ding', () => {
 describe('planspielFassung · direkt · Worte für die Seite', () => {
   it('Fahrzeuge werden gezählt, nicht Schichten', () => {
     const o = (l) => ({ titel: `${l.length} Fahrzeuge wechseln, 1 Person springt ein`, schritte: l.map((fahrzeugId) => ({ fahrzeugId })) })
-    expect(titelVon(o(['a', 'b', 'a']))).toBe('2 Fahrzeuge wechseln (in 3 Schichten), 1 Person springt ein'); expect(titelVon(o(['a', 'a']))).toBe('1 Fahrzeug wechselt (in 2 Schichten), 1 Person springt ein'); expect(titelVon({ titel: '1 Fahrzeug wechselt (in 2 Schichten)', schritte: [{ fahrzeugId: 'a' }, { fahrzeugId: 'a' }] })).toBe('1 Fahrzeug wechselt (in 2 Schichten)'); expect(titelVon({ titel: 'Neu ordnen' })).toBe('Neu ordnen')
+    expect(titelVon(o(['a', 'b', 'a']))).toBe('2 Fahrzeuge würden wechseln (in 3 Schichten), 1 Person springt ein'); expect(titelVon(o(['a', 'a']))).toBe('1 Fahrzeug würde wechseln (in 2 Schichten), 1 Person springt ein'); expect(titelVon({ titel: '1 Fahrzeug wechselt (in 2 Schichten)', schritte: [{ fahrzeugId: 'a' }, { fahrzeugId: 'a' }] })).toBe('1 Fahrzeug wechselt (in 2 Schichten)'); expect(titelVon({ titel: 'Neu ordnen' })).toBe('Neu ordnen')
   })
   it('Text der Seite: kein fremdes HTML, Datum und Zahl wie im Büro ; die Nacht nach der Zeitumstellung stimmt', () => {
     expect(s('<b>"A|B"</b>  am 2026-03-05')).toBe('&lt;b&gt;&quot;A/B&quot;&lt;/b&gt; am 05.03.2026'); expect(s('12345,5 Std')).toBe('12.345,5 Std'); expect(s(null)).toBe('')

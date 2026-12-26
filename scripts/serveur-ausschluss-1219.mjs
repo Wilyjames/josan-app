@@ -359,7 +359,9 @@ export function startAnalyse(f, src, set, importW = new Map()) {
     const art = l[1] || l[2]; const vor = text.slice(Math.max(0, l.index - 12), l.index + 1);
     { const w0 = l.index + l[0].indexOf(art); if (leer.slice(w0, w0 + art.length) !== art) continue; }   // « fork( » DANS une chaîne ou une regex : pas un appel
     if (/function\s*\*?\s*$/.test(vor)) continue;   // définition « function exec(… », pas un appel
-    const tt = teile(klammer(text, l.index + l[0].length - 1));
+    const innen = klammer(text, l.index + l[0].length - 1);
+    if (/^\s*\{/.test(text.slice(l.index + l[0].length - 1 + innen.length))) continue;   // 26.12 : méthode « exec(satz) { … } » d'une classe (wortAnfang1225.js), une définition, pas un appel ; elle rendait 8 846 bancs « serveur possible »
+    const tt = teile(innen);
     if (!tt.length) continue;
     if (/^[A-Za-z_$][\w$]*$/.test(tt[0]) && lokal.alleParams && lokal.alleParams.has(tt[0])) continue;   // corps d'une fonction : commande = paramètre, suivie à ses appels
     { const wp = new Set([...lokal.values()].flatMap((w) => w.params)); const argsT = (art === "fork" ? tt.slice(0, 2) : tt.slice(1, 2)).join(",");

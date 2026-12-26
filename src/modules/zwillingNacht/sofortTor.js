@@ -22,7 +22,7 @@ export function ausfallSofort(antrag) {
 
 /** Die Abwesenheit ist zurückgenommen (team:wily_alles_1226) : die Karte, die noch dasteht, geht zu. Keine da : nichts wird geladen. */
 export function ausfallVorbei(antrag, d = globalThis.document) {
-  if (!wilyAllesAn() || !antrag || !d || !d.querySelector("[data-zwilling-ersatzplan]")) return false;
+  if (!wilyAllesAn() || !antrag || !darf() || !d || !d.querySelector("[data-zwilling-ersatzplan]")) return false;
   import("./sofortZeigen.jsx").then((m) => m.sofortVorbei(antrag)).catch(() => {}); return true;
 }
 

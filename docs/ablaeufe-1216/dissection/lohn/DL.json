@@ -343,7 +343,7 @@
    8
   ],
   "fichiers": 306,
-  "lignes": 56282
+  "lignes": 56285
  },
  "gestes": [
   {
@@ -3089,7 +3089,7 @@
    "id": "abschluss.monatOeffnen",
    "titel": "Monat mit Grund und Verlaufseintrag wieder oeffnen",
    "schreibt": "app_state state:monatsabschluss (status, wiedergeoeffnetGrund, verlauf)",
-   "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:258",
+   "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:259",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:154 (kein eigenes Recht im Code: Profil des Aufrufers)",
@@ -4154,7 +4154,7 @@
    },
    "signal": {
     "name": "Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx, beim Wieder-Schließen)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:212"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    },
    "endSignal": {
     "name": "keines",
@@ -8862,13 +8862,13 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:211",
-     "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
+     "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:212",
+     "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:214",
      "signal": "après la fermeture : lohnkostenBeimAbschluss"
     },
     {
-     "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:211",
-     "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:212",
+     "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:212",
+     "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
      "signal": "après la fermeture : lohnAusgleich du mois"
     }
    ],
@@ -8933,7 +8933,7 @@
     {
      "geste": "abschluss.monatOeffnen",
      "profil": "lohn",
-     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:258",
+     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:259",
      "nr": 1,
      "titel_de": "Monat mit Grund und Verlaufseintrag wieder oeffnen",
      "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:154",
@@ -11598,7 +11598,7 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS).",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:214"
    },
    "erkennung": {
     "heute": "src/modules/statistik/lohnkosten.js:479",
@@ -11606,17 +11606,17 @@
    },
    "signal": {
     "name": "Monat geschlossen (Promise des Abschlusses)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:214"
    },
    "endSignal": {
     "name": "Invalidierung LOHNKOSTEN_QK",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:214"
    },
    "schritte": [
     {
      "geste": "statistik.lohnkostenBeimAbschluss",
      "profil": "lohn",
-     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
+     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:214",
      "nr": 1,
      "titel_de": "Rentabilität rechnen, Aggregat bilden, über lohnkostenAblegen Monat und Jahr ablegen",
      "beleg": "src/modules/statistik/lohnkosten.js:488",
@@ -11662,7 +11662,7 @@
    ],
    "verkettung_stufe": {
     "art": "geerbt",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:214"
    },
    "katalog_alt": [
     "monatsabschluss_lohn"
@@ -12260,7 +12260,7 @@
    },
    "signal": {
     "name": "Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx, beim Wieder-Schließen)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:212"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    }
   },
   {
@@ -13023,14 +13023,14 @@
    "ablauf": "DL.statistik.lohnkostenBeimAbschluss",
    "art": "signal",
    "text_de": "Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS).",
-   "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
+   "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:214",
    "erkennung": {
     "heute": "src/modules/statistik/lohnkosten.js:479",
     "fehlt_de": null
    },
    "signal": {
     "name": "Monat geschlossen (Promise des Abschlusses)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:214"
    }
   },
   {

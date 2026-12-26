@@ -4,7 +4,9 @@ const CONTROLLING = new Set(["rentab", "statkosten", "statzuord", "monat"]), QUA
 /** Der Reiter, auf dem der Betrag steht (gemessen in der App mit scripts/josan-handeln-1223/geld-schirm.mjs). */
 const REITER = { "unt-f10": ["unterkunft", "vertraege"], "unt-f4": ["unterkunft", "vertraege"], "unt-f17": ["unterkunft", "vertraege"], "unt-f20": ["unterkunft", "vertraege"] };
 /** Ein anderer Schirm zeigt den Betrag : die Kosten je Position stehen in der Zuordnung, die Rechnungen im Leistungsnachweis unter « Rechnung ». Nur, wenn das Profil ihn hat. */
-const SCHIRM = { "wi-f33": { view: "statzuord" }, "wi-f10": { view: "ln", unteransicht: "rechnung" }, "wi-f14": { view: "ln", unteransicht: "rechnung" }, "wi-f30": { view: "ln", unteransicht: "rechnung" }, "mat-f22": { view: "material", matSeg: "bestand" } };
+const SCHIRM = { "wi-f33": { view: "statzuord" }, "wi-f10": { view: "ln", unteransicht: "rechnung" }, "wi-f14": { view: "ln", unteransicht: "rechnung" }, "wi-f30": { view: "ln", unteransicht: "rechnung" }, "pers-f34": { view: "abwesenheiten" }, "mat-f22": { view: "material", matSeg: "bestand" } };
+/** Schirme, die einen Monat zeigen (S2 26.12, die Wahrheit der Zahlen) : sagt Wily November, stand dort Dezember. */
+const MONATSSCHIRM = new Set(["lohn", "lohnmonat", "lohnauto"]);
 const tage = (von, bis) => Math.round((Date.parse(`${bis}T12:00:00Z`) - Date.parse(`${von}T12:00:00Z`)) / 86400000) + 1;
 /** Der Zeitraum der Frage in den Worten des Schirms : {periode, anker}. `null` : die Frage nennt keinen, den der Schirm zeigen kann. */
 export function zeitFein(z, kopf = "") {
@@ -21,6 +23,6 @@ const liste = (l) => (Array.isArray(l) ? l : []);
 /** Dieselbe Antwort, ihre Ziele genauer. Ein Ziel, das schon eine Person, ein Projekt oder einen Reiter nennt, bleibt. */
 export function zieleFein(id, a, f, menu = []) {
   if (!a || a.rueckfrage) return a; const r = REITER[id];
-  const S = SCHIRM[id], fein = (z0) => { let z = z0; if (!z || !z.view || z.tab || z.reiter || z.zeit || z.zahl) return z; if (S && menu.includes(S.view) && Object.keys(z).length === 1) z = S; const reiter = r && r[0] === z.view ? r[1] : null, zeit = CONTROLLING.has(z.view) ? zeitFein(f && f.zeit, a.kopf) : reiter && f && f.zeit && f.zeit.genannt === "monat" ? { periode: "monat", anker: `${f.zeit.monat}-15` } : null; return reiter || zeit ? { ...z, ...(reiter ? { reiter } : {}), ...(zeit ? { zeit } : {}) } : z; };
+  const S = SCHIRM[id], fein = (z0) => { let z = z0; if (!z || !z.view || z.tab || z.reiter || z.zeit || z.zahl) return z; if (S && menu.includes(S.view) && Object.keys(z).length === 1) z = S; if (z.view === "abwesenheiten" && !z.monat && f && f.zeit && f.zeit.genannt === "monat" && liste(f.zeit.monate).length < 2) return { ...z, monat: f.zeit.monat, ...(f.person ? { name: f.person } : {}) }; const reiter = r && r[0] === z.view ? r[1] : null, zeit = CONTROLLING.has(z.view) ? zeitFein(f && f.zeit, a.kopf) : (reiter || MONATSSCHIRM.has(z.view)) && f && f.zeit && f.zeit.genannt === "monat" ? { periode: "monat", anker: `${f.zeit.monat}-15` } : null; return reiter || zeit ? { ...z, ...(reiter ? { reiter } : {}), ...(zeit ? { zeit } : {}) } : z; };
   return { ...a, ...(a.ziel ? { ziel: fein(a.ziel) } : {}), ...(Array.isArray(a.zeilen) ? { zeilen: a.zeilen.map((l) => (l && l.ziel ? { ...l, ziel: fein(l.ziel) } : l)) } : {}) };
 }

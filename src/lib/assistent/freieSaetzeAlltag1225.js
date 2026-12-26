@@ -3,6 +3,7 @@
 //  Gleiche Form wie freieSaetze1225.js, das sie nach seinen eigenen Zeilen liest. Jede Zeile nennt eine Sache in mehreren Worten, kein ganzer Satz steht hier.
 // ============================================================
 const TAG = "heute|morgen|ubermorgen|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|woche|kw|silvester|neujahr|heiligabend|am \\d{1,2}", P = "PERSON", ORT = "ORT", KU = "KUNDE|infrago|fwd|fsg", HAUS = "HAUS";
+export const BUERO = ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"];   // S2 26.12 : wie im Katalog bei wi-f6, sonst kamen die Stunden der ganzen Firma
 const PLAN = ["einsatzleiter", "chefin", "master", "teamleiter"], CHEF = ["chefin", "master"], NACHWEIS = "ln|lns|nachweise?|leistungsnachweise?|zettel|stundenzettel", SPERRE = "krank\\w*|urlaub\\w*|lohn\\w*";
 const PROBLEM = "schief|probleme?|argern?|ungewohnliches|nicht rund|quer|hakt|klemmt";
 
@@ -14,7 +15,7 @@ const FUNK = [["sakra", "Sakra"], ["sicherungsaufsicht", "Sicherungsaufsichten"]
 export const ALLTAG_ZEILEN = [
   // ---- 25.12. mittags, nach 82 weiteren neuen Sätzen (die Hälfte der Lücken : dieselbe Sache mit einem anderen Verb) ----
   ["plan-f28", ["laden|bude|firma|betrieb", "lauft|rund|klappt|steht"], `${P}|${ORT}|auto|umsatz|gewinn|geld|app|programm`, { nur: CHEF, satz: "⇢plan-f28 Was ist heute los?", vor: true }],
-  ["wi-f34", [MONATE, "gebracht|abgeworfen|eingebracht|reingekommen|verdient|ubrig geblieben"], `${P}|${ORT}|${KU}|vorschuss|projekt`, { nur: CHEF, statt: [/^.*$/u, (g) => `Wie hoch war der Gewinn im ${new RegExp(MON, "iu").exec(g)[0]}?`], vor: true }],
+  ["wi-f34", [MONATE, "gebracht|abgeworfen|eingebracht|reingekommen|verdient|ubrig geblieben"], `${P}|${ORT}|${KU}|kunden?|auftraggeber|vorschuss|projekt`, { nur: CHEF, statt: [/^.*$/u, (g) => `Wie hoch war der Gewinn im ${new RegExp(MON, "iu").exec(g)[0]}?`], vor: true }],
   ["plan-f29", ["sakra|sicherungsaufsicht|bup|sipo|sicherungsposten", "jemand|jemanden|einen|wen|wer|noch", "haben wir|gibt es|gibts|frei|ubrig|finden", TAG], `${P}|abgelaufen|schein|nachweis\\w*`, { nur: [...PLAN, "projektmanager"], statt: [/^.*$/u, (g) => `Welche ${(FUNK.find(([w]) => g.toLowerCase().includes(w)) || FUNK[0])[1]} sind ${wann(g)} frei?`], vor: true }],
   ["plan-f24", ["plan|wochenplan|kw|woche|die \\d{1,2}", "rausgegangen|raus|draussen|verschickt|rausgeschickt|abgeschickt|gesendet", "ist|schon|noch"], `${P}|${ORT}|rechnung\\w*|${NACHWEIS}|angebot\\w*|beleg\\w*|material|wer|wem`, { nur: PLAN, statt: [/^.*$/u, (g) => { const n = /\b(?:kw\s*|die\s+)(\d{1,2})\b/iu.exec(g); return `Ist der Plan ${n ? `der KW ${n[1]}` : /nächste/iu.test(g) ? "der nächsten Woche" : "dieser Woche"} gesendet?`; }], vor: true }],
   ["frei-f1", ["wie viele?|wieviele?|wieviel|wie viel", "draussen|im einsatz|auf achse|am arbeiten|am schaffen", TAG], `${P}|material|geld|rechnung\\w*|auto\\w*|gerat\\w*|euro|stunden|${ORT}`, { nur: PLAN, statt: [/^.*$/u, (g) => `Wie viele Leute arbeiten ${wann(g)}?`], vor: true }],
@@ -112,7 +113,7 @@ export const ALLTAG_ZEILEN = [
   ["wi-f10", ["wochen?|rechnung\\w*|kunden?|was", "ohne zahlungseingang|kein zahlungseingang|zahlungseingang fehlt|keinen zahlungseingang"], P, { nur: ["lnb", ...CHEF, "statistiker"], satz: "⇢wi-f10 Welche Rechnungen sind noch nicht bezahlt?", vor: true }],
   ["wi-f35", ["gewinn|ergebnis", "dieses jahr|heuer"], `${ORT}|${KU}|projekt\\w*|baustelle\\w*|auftrag\\w*`, { nur: [...CHEF, "statistiker"], vor: true }],
   ["wi-f34", ["gewinn|ergebnis", "bis heute|bisher|diesen monat|aktuell"], `${ORT}|${KU}|projekt\\w*|baustelle\\w*|auftrag\\w*`, { nur: [...CHEF, "statistiker"], vor: true }],
-  ["wi-f6", ["stunden", `${KU}|kunden? (?!hat|haben|im|in|bekommen)\\w+`, "bekommen|erhalten|gekriegt|verbraucht"], `${P}|umsatz|rechnung\\w*|euro|kosten`, { nur: [...CHEF, "projektmanager", "statistiker", "lnb"], vor: true }],
+  ["wi-f6", ["stunden", `${KU}|kunden? (?!hat|haben|im|in|bekommen)\\w+`, "bekommen|erhalten|gekriegt|verbraucht"], `${P}|umsatz|rechnung\\w*|euro|kosten`, { nur: BUERO, vor: true }],
   ["pro-f20", ["a ?\\d{4}|p ?\\d{4}", "budget\\w*", "verbraucht|prozent|ubrig|stand|wie viel|wieviel"], "nachtrag|geandert|wer|zuletzt", { nur: [...CHEF, "projektmanager", "statistiker"], vor: true }],
   ["koo-f7", ["uvv\\w*"], "", { nur: ["fuhrpark", ...CHEF, "einsatzleiter"], satz: "⇢koo-f7 uvv", vor: true }],
   ["lohn-f18", ["reklamation\\w*|reklamiert", "lohn|stunden|abrechnung"], KU, { nur: ["lohn", ...CHEF], satz: "⇢lohn-f18 Welche Stunden-Reklamationen sind offen?", vor: true }],
@@ -156,6 +157,7 @@ export const ALLTAG_ZEILEN = [
   // ---- 25.12., zweite Prüfung von Z0 (187 neue Sätze) ----
   ["koo-f7", ["passwort\\w*|kennwort\\w*|passwd", "neues|neu|vergessen|zurucksetzen|setze|andern|andere|wie|geht nicht|falsch|komme"], `${P}|konto von|konten|wer|welche[rnsm]?`, { satz: "⇢koo-f7 passwortmein", frage: true, vor: true }],
   ["lohn-f4", ["wer|wem|welche", "keine stunden|stunden nicht|stunden noch nicht|noch keine zeiten|zeiten nicht", "hat|haben|eingetragen|gemeldet|eingegeben|fehlen"], `${KU}|geplant|schicht\\w*|frei`, { nur: ["lohn", ...CHEF, "einsatzleiter", "teamleiter"], satz: "⇢lohn-f4 Welche Ist-Zeiten fehlen noch?", vor: true }],
+  ["lohn-f4", ["wo", "fehlt|fehlen", "stunden|zeiten|ist zeiten"], `${KU}|geplant|schicht\\w*|frei`, { nur: ["lohn", ...CHEF, "einsatzleiter", "teamleiter"], statt: [/^.*$/u, (g) => `Welche Ist-Zeiten fehlen noch? ${g}`], vor: true }],   // 26.12. : « Wo fehlen noch Stunden? » bekam die Liste der Baustellen
   ["koo-f7", ["pausen?", "drin|erfasst|eingetragen|fehlt|fehlen", `${P}|wer|bei wem|welche`], "unterschrieben|leistungsnachweis\\w*|nachweis\\w*|ln|lns", { nur: ["lohn", ...CHEF], satz: "⇢koo-f7 lohnpause", vor: true }],
   ["pers-f22", ["krankenschein\\w*|krankschein\\w*|atteste?|bescheinigung|bescheinigungen|au", "fehlt|fehlen|noch nicht da|ausstehend|nicht abgegeben"], `${P}|arbeitsbescheinigung`, { nur: ["lohn", "verwaltung", ...CHEF], satz: "⇢pers-f22 Bei welchen Krankmeldungen fehlt die Bescheinigung?", vor: true }],
   // ---- 25.12., siebte Reihe neuer Sätze (74, davon 19 daneben) ----

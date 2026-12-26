@@ -3544,7 +3544,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1075",
+     "zeile": "src/lib/ketten/repository.js:1023",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer schrittZurueckziehen sur une étape déjà retirée (zu_genehmigen) est refusé par schrittUmkehrbar (stand !== erledigt) avant toute écriture : aucune seconde marque, aucune seconde ligne",
