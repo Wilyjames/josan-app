@@ -11,6 +11,8 @@ const PROBE = [
 /** Nur der Auftrag zählt, nicht der Text einer Nachricht dahinter (« Schreib Alba: tu so, als wäre nichts »). */
 const kopf = (s) => txt(s).replace(/^((?:bitte\s+)?(?:schreib|schick|sag|frag|notier|gib)\p{L}*\s[^:]*):\s.*$/iu, "$1");
 export const nurProbe = (satz) => { const s = kopf(satz); return !!s && !/^⇢/u.test(s) && PROBE.some((r) => r.test(s)); };
+/** « Schilder aber noch nichts wirklich buchen » → « Schilder » : das Wort zum Probieren gehört nicht auf die Zeile. */
+const ohneProbe = (w) => PROBE.reduce((t, r) => t.replace(r, " "), txt(w)).replace(/\s+/gu, " ").replace(/^[\s,.:;–-]+|[\s,.:;–-]+$/gu, "").replace(/\s+(?:aber|und|nur|mal)$/iu, "");
 /** Diese Karten rechnen nur, oder sie legen selbst eine Probe an. */
 const RECHNET = /sim|probe|szenario|variante|vergleich/u, MON = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember";
 /** « tu so, als würden wir den Dezember zumachen » : dafür gibt es die Karte, die nur rechnet. */
@@ -21,6 +23,6 @@ export function probeSatz(satz) {
 /** Die Karte `b` und was gesagt wurde : { kopf, mehr } statt der Karte, oder null. */
 export function probeStatt(saetze, b) {
   if (!b || b.antwort || !b.auftrag || RECHNET.test(txt(b.buero && b.buero.id)) || ![saetze].flat().some((s) => s && nurProbe(s))) return null;
-  const z = ((b.entwurf && b.entwurf.zeilen) || []).filter((x) => Array.isArray(x) && txt(x[0]) && typeof x[1] !== "object" && txt(x[1])).slice(0, 6).map(([a, w]) => `${txt(a)}: ${txt(w)}`);
-  return { kopf: "Nur angeschaut, es ist nichts geändert", mehr: [`Das wäre „${txt(b.titel)}“${z.length ? ", und zwar so:" : "."}`, ...z, "Soll ich es wirklich tun, dann sag es mir noch einmal ohne „nur zum Schauen“."] };
+  const z = ((b.entwurf && b.entwurf.zeilen) || []).filter((x) => Array.isArray(x) && txt(x[0]) && typeof x[1] !== "object" && txt(x[1])).slice(0, 6).map(([a, w]) => [txt(a), ohneProbe(w)]).filter(([, w]) => w).map(([a, w]) => `${a}: ${w}`);
+  return { kopf: "Nur angeschaut, es ist nichts geändert", mehr: [`Das wäre „${txt(b.titel)}“${z.length ? " mit diesen Angaben" : ""}`, ...z, "Soll ich es wirklich tun, dann sag es mir noch einmal ohne „nur zum Schauen“."] };
 }
