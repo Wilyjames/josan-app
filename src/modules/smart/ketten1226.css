@@ -1,0 +1,15 @@
+/* SMART · KETTE 26.12 : la carte « Ketten » (KettenKlar1226.jsx). Les boutons viennent de loesen1224.css. */
+.kk { list-style: none; margin: 0; padding: 0; display: grid; }
+.kk-z { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 12px 20px; border-top: 1px solid color-mix(in srgb, var(--tinte) 10%, transparent); }
+.kk-z:first-child { border-top: 0; }
+.kk-t { display: grid; gap: 2px; min-width: 0; text-align: left; }
+.kk-t > b { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--tinte); overflow-wrap: anywhere; }
+.kk-t > span { font-size: 13px; line-height: 18px; color: var(--tx-muted); overflow-wrap: anywhere; }
+.kk-t > .kk-warn { color: var(--st-gefahr); }
+.kk-g.kk-g { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 12px; }
+.kk-g .loes.loes { margin: 0; }
+.kk-ja { grid-column: 1 / -1; min-width: 0; }
+.kk-a { margin: 4px 0 8px; }
+.kk-a > summary { padding: 0 20px; min-height: 44px; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--tinte); cursor: pointer; }
+.kk-a > summary::before { content: "▸"; margin-right: 8px; } .kk-a[open] > summary::before { content: "▾"; }
+@media screen and (max-width: 640px) { .kk-z { padding-inline: 16px; } .kk-a > summary { padding-inline: 16px; } .kk-z { grid-template-columns: minmax(0, 1fr); } .kk-g.kk-g { justify-content: flex-start; } }
