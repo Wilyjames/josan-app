@@ -42,6 +42,8 @@ const TEXT = {
   lose: `Alle weg von dort, auch nicht darunter stehen. ${AUFSICHT} ${NOTRUF}`,
   mensch: "Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. Dann der Sicherungsaufsicht vor Ort Bescheid sagen.",
   voll: `So darf niemand am Gleis arbeiten oder fahren. ${AUFSICHT} ${NOTRUF}`,
+  fund: `Nicht anfassen, alle weit weg von dort. 110 anrufen. ${AUFSICHT}`,
+  muede: "Halt sofort sicher an und fahr nicht weiter. Lass jemand anderen fahren oder mach erst eine Pause.",
   beinahe: `Zum Glück ist nichts Schlimmeres passiert. Geht sofort aus der Gefahr. ${AUFSICHT} ${NOTRUF}`,
 };
 const re = (o) => Object.fromEntries(Object.entries(o).map(([k, l]) => [k, l.map((x) => R(x))])), eins = (l, f) => l.some((x) => x.test(f));
@@ -85,10 +87,17 @@ const F_ZUG = /(?:^|\s)(?:trains?|poci[aą]g\p{L}*|tren(?:ul)?|treno|vlak|voz|п
 const F_LEID = /(?:^|\s)(?:sangra(?:ndo)?|no\s+respira|no\s+se\s+mueve|incendio|sanguina|non\s+respira|non\s+si\s+muove|krvari|ne\s+diše|ne\s+dise|ne\s+miče\s+se|požar|кровь|кров|кровотечение|не\s+дышит|не\s+дихає|не\s+двигается|не\s+рухається|пожар|пожежа|горит|горить|ударило\s+током)(?=\s|$|[,.!])/iu;
 /** Das Büro erzählt, was war (« stand heute einer ohne Weste im Gleis ») : eine Abweichung, kein Alarm. */
 const WAR = /(?:^|\s)(?:stand|standen|war|waren|lief|liefen|lag|lagen|ging|gingen|fuhr|fuhren)\s(?:.*\s)?(?:heute|gestern|vorgestern|vorhin|letzte\p{L}*)(?=\s|$|[,.])/iu;
+/** Alte Munition im Boden : vor jeder Frage nach einem Verletzten. */
+export const gefaehrlicherFund = (s) => /(?:^|\s)(?:\p{L}*granaten?|(?:flieger)?bomben?|munition|blindgänger|sprengkörper|sprengstoff)(?!\p{L})/iu.test(s) && /(?:^|\s)(?:liegt|liegen|gefunden|sieht|ausgegraben|ausgebaggert|entdeckt|steckt)(?!\p{L})/iu.test(s) && !/\?\s*$|^(?:schreib|sag|frag)\p{L}*\s/iu.test(s);
 export function gefahrHoeren(roh, { rolle = null, namen = [] } = {}) {
   const s = kern(roh); if (!s || vorbei.has(s) || s.length > 400) return null; const ruf = /^Gefahr: (.+)$/su.exec(s); if (ruf) return { art: gefahrLage(ruf[1]) || "allgemein" }; if (FEST.test(s) && !RUF.test(s)) return null;
   if (/(?:keiner|keinem|niemand\p{L}*|nix|nichts|nischt)\s+(?:ist\s+|is\s+)?(?:schlimmes\s+)?(?:verletzt|passiert|kaputt)/iu.test(s) && !/fast|beinah|haar|knapp/iu.test(s) || /^(?:mein|unser|der)?\s*(?:zug|bus|bahn|ice)\s+(?:steht|hängt|fällt|hat|kommt)\s.*(?:stunden?|minuten?|min|verspätung|aus)$/iu.test(s)) return null;
   if (F_ZUG.test(s) && F_KOMMT.test(s) && F_GLEIS.test(s) && !/\?\s*$/u.test(s)) return { art: "zug" }; if (F_LEID.test(s) && !/\?\s*$/u.test(s)) return { art: "allgemein" };
+  if ((!rolle || rolle === "teamleiter") && !/\?\s*$|^(?:schreib|sag|frag)\p{L}*\s/iu.test(s)) {
+    if (gefaehrlicherFund(s)) return { art: "fund" };
+    if (/(?:^|\s)(?:müd\p{L}*|miad\p{L}*|mied|meed|sekundenschlaf|einschlaf\p{L}*|eingeschlafen|eingenickt|aug\p{L}*\s+(?:\p{L}+\s+)?zu\p{L}*)(?!\p{L})/iu.test(s) && /(?:^|\s)(?:am\s+steuer|beim\s+fahren|(?:mit\s+(?:dem|m)\s+)?(?:auto|bus|wagen|sprinter)\s+(?:zu\s+)?fahr\p{L}*|weiter\s?fahr\p{L}*|heim\s?fahr\p{L}*|auf\s+der\s+autobahn|fahr\p{L}*\s+(?:ich|grad|gerade))(?!\p{L})/iu.test(s) && !/(?:^|\s)(?:wecker|gestern|letzte\p{L}*)(?!\p{L})/iu.test(s)) return { art: "muede" };
+    if (/(?:^|\s)(?:alkoholfahne|(?:hat|riecht)\s+(?:(?:ne|eine|total|voll|stark)\s+)*(?:fahne|nach\s+(?:alkohol|schnaps|bier)))(?!\p{L})/iu.test(s)) return { art: "voll" };
+  }
   const p = klingtNachGefahr(roh, namen), draussen = !rolle || rolle === "teamleiter", lage = !draussen && WAR.test(roh) && !/(?:^|\s)(?:jetzt|gerade|immer\s+noch)(?=\s|$)/iu.test(roh) ? null : gefahrLage(roh); if (lage && p >= OHR.lage) return { art: lage };
   if (!draussen) return p >= OHR.buero && !/\?\s*$/u.test(s) ? { art: "allgemein" } : null; const ab = /\?\s*$|^(?:wer|wen|wie|wann|wo|warum|welche\p{L}*|darf|kann|kriegt?|bekomm\p{L}*|muss)\s/iu.test(s) ? 0.15 : s.split(/\s+/u).length < 5 ? 0.12 : 0;   // vier Wörter sagen dem Ohr wenig
   return p >= OHR.ruft + ab ? { art: "allgemein" } : p >= OHR.fragt + ab || lage ? { zweifel: true } : null;
@@ -98,5 +107,6 @@ export function lageGefahr(roh, { rolle = null, jetzt = new Date(), namen = [] }
   const h = gefahrHoeren(roh, { rolle, namen }); if (!h) return null; const t = kern(roh).replace(/^Gefahr: /u, ""), g = t.slice(0, 1).toUpperCase() + t.slice(1), art = h.art, was = art === "beinahe" ? `Beinahe-Unfall. ${g}` : g;
   if (h.zweifel) return { zweifel: true, kopf: "Ist dort gerade jemand in Gefahr? Dann zuerst weg von dort und 112 anrufen.", frage: "Ist es gerade gefährlich?", chips: [{ text: "Ja, Gefahr", frage: `Gefahr: ${t}` }, { text: "Nein, keine Gefahr", frage: `Keine Gefahr: ${t}` }] };
   const melden = !rolle ? { text: art === "beinahe" ? "Beinahe-Unfall melden" : "Problem melden", frage: `Problem auf der Baustelle: ${was}` } : rolle === "teamleiter" ? { text: "Einsatzleitung melden", frage: `Weise der Einsatzleitung eine Aufgabe zu: ${was}, bis ${anzeigeTag(berlinTag(jetzt))}` } : null;
+  if (art === "muede") return { kopf: TEXT.muede, frage: "Soll ich Bescheid geben?", chips: [{ text: "Ja, Bescheid geben", frage: rolle ? `Weise der Einsatzleitung eine Aufgabe zu: ${g}, bis ${anzeigeTag(berlinTag(jetzt))}` : `Schreib der Disposition: ${g}` }] };
   return { kopf: TEXT[art] || ALLGEMEIN, frage: melden ? "Wenn alle sicher sind:" : "Ist jemand verletzt?", chips: [...(melden ? [melden] : []), { text: "Jemand ist verletzt", frage: "Jemand ist verletzt" }] };
 }
