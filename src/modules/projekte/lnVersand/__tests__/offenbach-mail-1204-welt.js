@@ -98,14 +98,30 @@ export function graphSim() {
   return g;
 }
 
+/** Le stockage simulé, avec les réponses de storage-js : l'objet (Blob), « Object not found » (400 / 404), ou muet
+ *  (a.stumm = statut ou "netz"). a.gelesen : chaque objet demandé. */
+export function ablageSim() {
+  const a = { objekte: new Map(), stumm: null, gelesen: [] };
+  a.lesen = async (eimer, name) => {
+    a.gelesen.push(`${eimer}/${name}`);
+    if (a.stumm === "netz") throw new TypeError("fetch failed");
+    if (a.stumm) return { data: null, error: { message: `HTTP ${a.stumm} error`, status: a.stumm, statusCode: String(a.stumm) } };
+    if (eimer !== "kv-dateien") return { data: null, error: { message: "Bucket not found", status: 400, statusCode: "404" } };
+    return a.objekte.has(name) ? { data: new Blob([a.objekte.get(name)]), error: null }
+      : { data: null, error: { message: "Object not found", status: 400, statusCode: "404" } };
+  };
+  return a;
+}
+
 // ---------------------------------------------------------------- le client Supabase du banc (PGlite)
 const ident = (s) => { if (!/^[a-z_][a-z0-9_]*$/.test(String(s))) throw new Error("banc : identifiant " + s); return `"${s}"`; };
 function clientAufPglite(db, welt) {
   let sp = 0;
-  const lauf = async (fn) => {
+  const lauf = async (fn, was = "") => {   // welt.dbStumm(« rpc:nom » | « tabelle:nom:valeurs ») → la base se tait
     const name = `c3_${(sp += 1)}`;
     await db.exec(`savepoint ${name}`);
-    try { const r = await fn(); await db.exec(`release savepoint ${name}`); return r; }
+    try { if (welt.dbStumm && welt.dbStumm(was)) throw Object.assign(new Error("banc : base muette"), { code: "57014" });
+      const r = await fn(); await db.exec(`release savepoint ${name}`); return r; }
     catch (e) { await db.exec(`rollback to savepoint ${name}`); return { data: null, error: { code: e.code || "banc", message: String(e.message || e) } }; }
   };
   const from = (tabelle) => {
@@ -130,7 +146,7 @@ function clientAufPglite(db, welt) {
         const r = await db.query(`select coalesce(jsonb_agg(to_jsonb(q)), '[]'::jsonb) r from (select ${spalten} from public.${ident(tabelle)} x${wo}${a.limit ? ` limit ${a.limit}` : ""}) q`, a.p);
         const zeilen = r.rows[0].r;
         return { data: a.einzel ? (zeilen[0] ?? null) : zeilen, error: null };
-      }).then(ok, ko); },
+      }, `tabelle:${tabelle}:${a.p.join(",")}`).then(ok, ko); },
     };
     return b;
   };
@@ -143,9 +159,9 @@ function clientAufPglite(db, welt) {
     if (setArt.get(name)) return { data: (await db.query(`select coalesce(jsonb_agg(to_jsonb(q)), '[]'::jsonb) r from (select * from ${ruf} limit 1000) q`, p)).rows[0].r, error: null };   // P5 23.12 : comme l'API, 1000 lignes au plus
     const v = (await db.query(`select ${ruf} r`, p)).rows[0].r;
     return { data: v instanceof Date ? v.toISOString() : v === "" || v === undefined ? null : v, error: null };
-  });
+  }, `rpc:${name}`);
   return { from, rpc,
-    storage: { from: () => ({ download: async () => ({ data: null, error: null }) }) },
+    storage: { from: (eimer) => ({ download: (name) => welt.ablage.lesen(eimer, name) }) },
     auth: { getUser: async (jwt) => (welt.jwts[jwt] ? { data: { user: welt.jwts[jwt] }, error: null } : { data: { user: null }, error: { message: "jwt" } }) } };
 }
 
@@ -184,7 +200,7 @@ export async function weltAufbauen() {
   let edge = { quelle, K };   // M40-CB : la fonction de bord jouée (par défaut celle du dépôt) ; welt.edgeSetzen la remplace (banc AUS contre la prod nue)
 
   const JWTS = Object.fromEntries(["lnb", "chefin", "master", "einsatzleiter"].map((d) => [`jwt-${d}`, { id: KONTEN[d].sub, email: `${d}@example.com` }]));
-  const welt = { db, q, setzen, graph: graphSim(), journal: [], rpcs: [], env: { ...ENV }, jwts: { ...JWTS } };
+  const welt = { db, q, setzen, graph: graphSim(), ablage: ablageSim(), dbStumm: null, journal: [], rpcs: [], env: { ...ENV }, jwts: { ...JWTS } };
   const konsole = { log: (...a) => welt.journal.push(a.join(" ")), warn: (...a) => welt.journal.push(a.join(" ")), error: (...a) => welt.journal.push(a.join(" ")) };
   const handler = () => {
     let h = null;
@@ -216,7 +232,7 @@ export async function weltAufbauen() {
     return r;
   };
   /** Chaque cas dans une transaction annulée ; Graph et jeton remis à neuf. */
-  welt.beginn = async () => { welt.graph = graphSim(); welt.journal.length = 0; welt.rpcs.length = 0; welt.env = { ...ENV }; welt.jwts = { ...JWTS }; graphTokenCacheLeeren(); await db.exec("begin"); };
+  welt.beginn = async () => { welt.graph = graphSim(); welt.ablage = ablageSim(); welt.dbStumm = null; welt.journal.length = 0; welt.rpcs.length = 0; welt.env = { ...ENV }; welt.jwts = { ...JWTS }; graphTokenCacheLeeren(); await db.exec("begin"); };
   welt.ende = async () => { await db.exec("rollback"); };
   welt.glocken = (art) => q("select n.typ, n.titel, n.text, n.zurueckgezogen_am, p.drole from public.notifications n join public.profiles p on p.id = n.empfaenger_id where n.quelle_id like $1 order by p.drole", [`ln-mail:${art || "%"}:%`]);
   welt.versand = () => q("select id, projekt_key, periode_schluessel, art, grund, absender, empfaenger_anzahl, empfaenger_hash, marke, status, versuche, message_id, internet_message_id, conversation_id, fehler, ausgeloest_von, gesendet_am from public.ln_mail_versand order by id");

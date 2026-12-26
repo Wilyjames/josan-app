@@ -116,13 +116,29 @@ async function schalterLesen(sb: SB): Promise<Obj> {
   const { data } = await sb.from("app_config").select("value").eq("key", "read_from").maybeSingle();
   return data && data.value && typeof data.value === "object" ? data.value : {};
 }
-async function dateiLaden(sb: SB, id: string): Promise<Obj | null> {
-  const o = await kvLesen(sb, "file:" + id) as Obj | null;
-  if (o && typeof o.data === "string") return o;
-  const { data: blob } = await sb.storage.from("kv-dateien").download("file:" + id);
-  if (!blob) return null;
-  try { const s = JSON.parse(await blob.text()); return s && typeof s.data === "string" ? s : null; } catch { return null; }
+// FONCTIONS-1 26.12 : les pièces d'un envoi (_shared/anlage.js : renvoi → stockage, empreinte vérifiée). La première qui
+// manque arrête tout. Une Ablage muette ne se redemande pas avant une minute : le passage n'y perd pas son temps.
+const STUMM_MS = 60_000;
+let stummSeit = 0;
+async function anhaengeLesen(sb: SB, lns: Obj[]): Promise<{ stand: string; anhaenge: Obj[] }> {
+  if (Date.now() - stummSeit < STUMM_MS) return { stand: "stumm", anhaenge: [] };
+  const anhaenge: Obj[] = [];
+  for (const l of K.anhangListe(lns)) {   // M3 12.12 : LA liste des pièces, la même que montre la Vorschau complète
+    const { stand, datei } = await K.anlageLesen(sb, l.datei_id);
+    if (stand === "stumm") stummSeit = Date.now();
+    if (stand !== "da") return { stand, anhaenge: [] };
+    const pdf = K.pdfAusDatei(datei);
+    if (!pdf) return { stand: "fehlt", anhaenge: [] };
+    if (pdf.bytes > K.ANHANG_MAX_BYTES) return { stand: "zu_gross", anhaenge: [] };
+    anhaenge.push({ name: l.name, base64: pdf.base64 });
+  }
+  return { stand: "da", anhaenge };
 }
+const ANLAGE_FEHLER: Record<string, [string, string]> = {
+  fehlt: ["pdf_fehlt", "PDF fehlt."], zu_gross: ["anhang_zu_gross", "PDF zu groß."],
+  unstimmig: ["pdf_unstimmig", "Das PDF im Dateispeicher ist nicht das freigegebene. Nichts wurde gesendet."],
+  stumm: ["ablage_stumm", "Der Dateispeicher antwortet gerade nicht. Nichts wurde gesendet, der Versand geht von selbst raus, sobald er wieder antwortet."],
+};
 
 /** Le contexte d'un passage : projets Büro, réglages, Absender. */
 async function kontext(sb: SB) {
@@ -232,6 +248,14 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
   const schluessel = ctx.art === "erneut" ? `${a.schluessel}|erneut|${Date.now()}` : a.schluessel;
   const alle = [...a.empfaenger.an, ...a.empfaenger.cc, ...a.empfaenger.bcc];
   const hashes = await Promise.all(alle.map((x: string) => K.adresseHash(x)));
+  // Une reprise (ou un « Erneut senden ») lit ses pièces AVANT d'ouvrir l'essai : tant que l'Ablage se tait, l'envoi attend
+  // et aucun de ses 6 essais n'est compté. Un premier envoi s'ouvre d'abord : c'est sa ligne qui le fait reprendre.
+  const wartetSchon = ctx.lns.length > 0 && ctx.lns.every((l: Obj) => l.versand === "fehler");
+  let teile = wartetSchon || ctx.art === "erneut" ? await anhaengeLesen(sb, a.lns) : null;
+  if (teile && teile.stand === "stumm") {
+    log({ ereignis: "versand", ok: false, grund: "ablage", wartet: wartetSchon });
+    return { ok: false, grund: wartetSchon ? "ablage" : "ablage_erneut" };
+  }
   const { data: b, error: be } = await sb.rpc("ln_mail_versand_beginnen", { p_projekt_key: ctx.projekt.key,
     p_periode_schluessel: ctx.periode.schluessel, p_von: ctx.periode.von, p_bis: ctx.periode.bis, p_inhalt: schluessel,
     p_art: ctx.art, p_grund: ctx.grund || null, p_absender: a.absender, p_empfaenger_anzahl: alle.length,
@@ -240,21 +264,20 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
   if (be) return { ok: false, grund: be.code === "22023" ? "nicht_freigegeben" : be.code === "23505" ? "schon_gesendet" : be.code === "55000" ? "aus" : "db" };
   if (!b.neu) return { ok: true, versand_id: b.id, schon: true, status: b.status };
   const absender = b.wieder && b.absender ? b.absender : a.absender;   // une reprise part de la MÊME boîte (on y cherche l'envoi)
-  const glocke = (text: string) => sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: String(b.id), p_titel: "LN-Versand fehlgeschlagen",
+  const glocke = (text: string, titel = "LN-Versand fehlgeschlagen") => sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: String(b.id), p_titel: titel,
     p_text: `${ctx.projekt.name} · ${ctx.periode.zeitraum}: ${text}`, p_daten: { versand_id: b.id, projekt: ctx.projekt.key, periode: ctx.periode.schluessel } });
   const fertig = async (ok: boolean, r: Obj) => { await sb.rpc("ln_mail_versand_ergebnis", { p_id: b.id, p_ok: ok,
     p_message_id: r.message_id || null, p_internet_message_id: r.internet_message_id || null,
     p_conversation_id: r.conversation_id || null, p_fehler: r.fehler || null }); };
-  const anhaenge = [];
-  for (const l of K.anhangListe(a.lns)) {   // M3 12.12 : LA liste des pièces, la même que montre la Vorschau complète
-    const pdf = K.pdfAusDatei(await dateiLaden(sb, l.datei_id));
-    if (!pdf || pdf.bytes > K.ANHANG_MAX_BYTES) {
-      await fertig(false, { fehler: pdf ? "anhang_zu_gross" : "pdf_fehlt" });
-      await glocke(`PDF ${pdf ? "zu groß" : "fehlt"}.`);
-      return { ok: false, grund: "pdf", versand_id: b.id };
-    }
-    anhaenge.push({ name: l.name, base64: pdf.base64 });
+  teile = teile || await anhaengeLesen(sb, a.lns);
+  if (teile.stand !== "da") {
+    const [fehler, satz] = ANLAGE_FEHLER[teile.stand];
+    await fertig(false, { fehler });
+    await glocke(satz, teile.stand === "stumm" ? "LN-Versand wartet" : undefined);
+    log({ ereignis: "versand", versand_id: b.id, ok: false, fehler });
+    return { ok: false, grund: teile.stand === "stumm" ? "ablage" : "pdf", versand_id: b.id };
   }
+  const anhaenge = teile.anhaenge;
   const t = await K.graphToken(env, fetch);
   if (!t.ok) { await fertig(false, { fehler: t.fehler }); if (r1204.mailRegeln && t.fehler !== "nicht_eingerichtet") await glocke(`Anmeldung bei Microsoft fehlgeschlagen (${t.fehler}). Im LN-Versand « Erneut senden ».`); return { ok: false, grund: t.fehler === "nicht_eingerichtet" ? "nicht_eingerichtet" : "token", versand_id: b.id }; }
   const r = await K.versandAusfuehren({ token: t.token, fetchFn: fetch, absender, betreff: a.betreff, text: a.text, empfaenger: a.empfaenger,
@@ -390,7 +413,10 @@ async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
         .eq("projekt_key", projekt.key).eq("periode_schluessel", periode.schluessel);
       const e = K.periodeEntscheiden({ index: i, marke: marke.get(periode.schluessel) || null, offen: offen.length,
         nachtrag: plan.nachtrag, terminLauf, schonVersand: !!count });
-      if (e.markieren) await sb.rpc("ln_mail_termin_markieren", { p_projekt_key: projekt.key, p_periode: periode.schluessel, p_art: e.markieren });
+      const frei = offen.filter((l: Obj) => K.jaGilt(projekt, l));   // P4 23.12 : un oui « pour cette liste » n'emmène pas les LN arrivés après lui
+      const markieren = async () => { if (e.markieren) await sb.rpc("ln_mail_termin_markieren", { p_projekt_key: projekt.key, p_periode: periode.schluessel, p_art: e.markieren }); };
+      const geht = e.senden && frei.length > 0;
+      if (!geht) await markieren();   // sinon après l'envoi (26.12) : la base muette avant l'ouverture de sa ligne ne fait pas perdre le Termin
       if (e.terminLauf) terminLauf = true;
       const glSchluessel = `${projekt.key}:${periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200);
       if (e.nachholenGlocke) {
@@ -399,12 +425,12 @@ async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
           p_daten: { projekt: projekt.key, periode: periode.schluessel, von: periode.von } });
         continue;
       }
-      const frei = offen.filter((l: Obj) => K.jaGilt(projekt, l));   // P4 23.12 : un oui « pour cette liste » n'emmène pas les LN arrivés après lui
       if (e.senden && frei.length < offen.length) {   // P5 23.12 : personne n'a encore vu et confirmé — rien ne part, on le dit
         out.push({ projekt: projekt.key, periode: periode.schluessel, ok: false, grund: "bestaetigung" });
       }
-      if (e.senden && frei.length) {
+      if (geht) {
         const r = await versenden(sb, env, { projekt, global, abs, periode, lns: frei, art: e.art, r1204 });
+        if (r.ok || r.grund !== "db") await markieren();
         out.push({ projekt: projekt.key, periode: periode.schluessel, ...r });
         // M10-C5 D-C3-2 (clé ln:mail_regeln_1204, M40-CB ; AUS = hier) : un réglage manquant ne fait plus échouer le Termin en silence — cloche au LN-Management, retirée au prochain envoi réussi
         const einstSchluessel = `einst|${glSchluessel}`.slice(0, 200);
@@ -531,6 +557,9 @@ const MELDUNG: Record<string, string> = {
   stand_geaendert: "Empfänger, Absender oder Termin haben sich geändert. Bitte neu ansehen und dann bestätigen.",   // P4 23.12
   liste_geaendert: "Die Liste hat sich geändert. Bitte neu ansehen und dann bestätigen.",
   nicht_gespeichert: "Die Bestätigung wurde nicht gespeichert.",
+  pdf: "Ein PDF fehlt, ist zu groß oder ist nicht das freigegebene. Nichts wurde gesendet.",
+  ablage: "Der Dateispeicher antwortet gerade nicht. Nichts wurde gesendet, der Versand geht von selbst raus, sobald er wieder antwortet.",
+  ablage_erneut: "Der Dateispeicher antwortet gerade nicht. Nichts wurde gesendet. Bitte in ein paar Minuten noch einmal « Erneut senden ».",
   nichts: "Keine freigegebenen Leistungsnachweise in diesem Zeitraum.",
   text_zu_lang: "Der Text ist zu lang (höchstens 8000 Zeichen).",
   ohne_signatur: "Nicht gesendet: freigegebene LN ohne Unterschrift des LN-Managements. Bitte zuerst unterschreiben.",   // M10-C5 C1-D2
