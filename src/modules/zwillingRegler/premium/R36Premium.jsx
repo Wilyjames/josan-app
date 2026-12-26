@@ -12,7 +12,7 @@
 import { tt } from "../../../i18n.js";
 import { lektionKurz } from "../../../lib/smart/erfahrungSaetze.js";
 import { BEREICH_WORT, gerettetText } from "../r36/gedaechtnis.js";
-import { lueckeText } from "../r36/klassement.js";
+import { lueckeText } from "../r36/klassement.js"; import { tagWort } from "../../../lib/smart/verbundenEins.js";
 import { Zp, ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpLeer, ZpFuss, ZpChips } from "./Teile.jsx";
 
 const std = (x) => String(x).replace(".", ",");
@@ -105,8 +105,9 @@ export function RadarPremium({ k, onGehZu = null }) {
         </div>
         {k.stand === "ungemessen" ? <ZpFuss>{tt("Der Radar hat nicht geantwortet — nichts wird angenommen.")}</ZpFuss> : null}
         {k.stand === "leer" ? <ZpLeer neutral titel={tt("Noch keine Audit-Probe")} text={tt("Sobald eine Baustelle geprüft ist, steht hier ihr Wert.")} /> : null}
+        {s && s.am ? <ZpFuss>{tt("Geprüft am")} {tagWort(s.am, tt)}</ZpFuss> : null}
         {s && typeof onGehZu === "function" ? (
-          <ZpAktion breit data-anker="lage.radar-kurz.oeffnen" onClick={() => onGehZu({ view: "projekte", anker: null })}>{tt("Schwächste Baustelle öffnen")}</ZpAktion>
+          <ZpAktion breit data-anker="lage.radar-kurz.oeffnen" onClick={() => onGehZu({ view: "projekte", anker: null, ...(s.akteVon ? { akteVon: s.akteVon } : {}) })}>{tt("Schwächste Baustelle öffnen")}</ZpAktion>
         ) : null}
       </ZpKarte>
     </Zp>
