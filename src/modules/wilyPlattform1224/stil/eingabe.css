@@ -50,8 +50,8 @@
 .wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja.ja-gross{margin-inline:.5rem;min-height:calc(100svh - 15.5rem)}
 .wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe{bottom:calc(var(--ja-unten,0px) + .625rem);margin-inline:-.25rem}
 .wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>small{flex:1 1 100%;order:-1;padding:.375rem 0 0}
-.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe::before{inset:-1.375rem -1.0625rem -1.25rem;background:linear-gradient(180deg,transparent,var(--grund) 1.25rem)}
-.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-fuss{position:static;margin:.625rem .5rem 1.25rem 1.125rem;line-height:1.45;text-align:start}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe::before{inset:-1.375rem -1.0625rem -.6875rem;background:linear-gradient(180deg,transparent,var(--grund) 1.25rem)}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-fuss{position:static;z-index:auto;margin:.6875rem .5rem 1.25rem 1.125rem;line-height:1.45;text-align:start}
 .wpl[data-wpl="auftraege"]:not(#_){min-height:calc(100svh - 10.125rem)}
 .wpl[data-wpl="auftraege"]:not(#_) .ja>.ja-eingabe{margin-inline:.25rem}
 .wpl[data-wpl="auftraege"]:not(#_) .ja>.ja-fuss{margin-inline:1.625rem 1rem}

@@ -5,6 +5,8 @@ import { lesartSatz } from "../fadenRegeln.js";
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const DANACH = new Set(["was_jetzt", "loesung"]);
 const WORT = /^([^:.!?„“,]{2,60}): (.+)$/s;
+/** « Zeit, einen Tankbeleg zu prüfen: 96 Stunden » : steht nach dem Doppelpunkt eine Zahl, darf der Name ein Komma haben. */
+const WERT = /^([^:.!?„“]{2,60}): (\d[^,]{0,70})$/su;
 /** « Montag, 21.12.2026, Musterstadt Gbf, 07:00–15:00: Enno …, Alba … » : ein Tag, ein Ort, seine Leute, seine Zeit. */
 const SCHICHT = /^((?:Mon|Diens|Donners|Frei|Sams|Sonn)tag|Mittwoch), (\d{2}\.\d{2}\.)\d{4}, ([^:]{2,60}), (\d{2}:\d{2}\s*[–-]\s*\d{2}:\d{2}): (.+)$/su;
 const GELD = /^-?[\d.]+,\d{2} €(?: Minus)?$/u;
@@ -30,7 +32,7 @@ export function zeilenVon(b) {
     return { ...z, teile: [zeile], trenner: "", kurz, mehr: l.filter((t) => !kurz.includes(t)) };
   });
   const namen = (b.liste || []).map((n) => ({ name: txt(n), teile: [], trenner: "", pille: "", tun: null }));
-  const saetze = (b.saetze || []).map((s) => { const w = SCHICHT.exec(txt(s.text)); if (w) return { gruppe: `${w[1]}, ${w[2]}`, name: w[3], teile: [w[5], w[4]], trenner: ", ", pille: "", tun: s.tun || null, ganz: txt(s.text) }; const m = WORT.exec(txt(s.text)); return m ? { name: m[1], ...stuecke(txt(m[2])), pille: "", tun: s.tun || null, wort: true } : { name: "", teile: [txt(s.text)], trenner: "", pille: "", tun: s.tun || null }; });
+  const saetze = (b.saetze || []).map((s) => { const w = SCHICHT.exec(txt(s.text)); if (w) return { gruppe: `${w[1]}, ${w[2]}`, name: w[3], teile: [w[5], w[4]], trenner: ", ", pille: "", tun: s.tun || null, ganz: txt(s.text) }; const m = WORT.exec(txt(s.text)) || WERT.exec(txt(s.text)); return m ? { name: m[1], ...stuecke(txt(m[2])), pille: "", tun: s.tun || null, wort: true } : { name: "", teile: [txt(s.text)], trenner: "", pille: "", tun: s.tun || null }; });
   return [...karten, ...namen, ...saetze];
 }
 /** Wie viele Spalten : zwei oder drei nur, wenn jede Zeile des Blocks gleich viele Stücke hat ; sonst eine, die Stücke mit « · ». */

@@ -46,6 +46,11 @@ describe("die Zeilen", () => {
 
 describe("lange Antworten", () => {
   const b = (saetze, karten = []) => ({ id: "fakten", titel: "Fakten", karten, liste: [], saetze: saetze.map((text) => ({ text })) });
+  it("ein Name mit Komma trägt seinen Wert, wenn nach dem Doppelpunkt eine Zahl steht (26.12.)", () => {
+    const f = (text) => { const [z] = zeilenVon({ karten: [], liste: [], saetze: [{ text }] }); return [z.name, z.teile]; };
+    expect(f("Zeit, einen Tankbeleg zu prüfen: 96 Stunden (Von der Leitung festgelegt).")).toEqual(["Zeit, einen Tankbeleg zu prüfen", ["96 Stunden (Von der Leitung festgelegt)."]]);
+    expect(f("Heute, sagt er: alles gut")[0]).toBe(""); expect(f("Am 3. Tag, sagt er: 5 Leute, 2 Autos")[0]).toBe("");
+  });
   it("eine Woche : der Tag darüber, je Ort eine Zeile mit Leuten und Zeit ; Kopieren behält den Satz", () => {
     const s = "Montag, 21.12.2026, Testdorf BÜ, 07:00–15:00: Beispiel Ben (150 SA), Muster Mia (100 SI)", [z] = zeilenVon(b([s])); expect([z.gruppe, z.name, z.teile]).toEqual(["Montag, 21.12.", "Testdorf BÜ", ["Beispiel Ben (150 SA), Muster Mia (100 SI)", "07:00–15:00"]]);
     expect(alsText({ kopf: null, bloecke: [b([s])], hinweise: [], rueckfrage: null })).toContain(s);
