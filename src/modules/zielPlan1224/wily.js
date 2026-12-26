@@ -76,14 +76,20 @@ const WARTEN_MS = 20000, TEILE = [["antraege", "Abwesenheiten"], ["qualis", "Qua
 const ganz = (s) => (s && Array.isArray(s.weeks) && s.weeks.length && !fehltIm(s).length ? s : null), KNAPP = (l) => `Ich rechne noch keinen Plan: ${l.join(" und ")} sind noch nicht gelesen. Versuch es gleich noch einmal.`;
 /** Le plan que l'app tient : l'état entier (15 sources). S5 26.12 : pas encore entier (l'app vient de s'ouvrir sur Wily), il est lu maintenant, par le même chemin que « Der beste Plan », et
  *  attendu (20 s au plus). Jamais un plan sur des données à moitié : sans les Anträge, une personne en congé était proposée. Toujours pas là → { knapp: ce qui manque }, Wily le dit.
- *  Lu, mais rien reçu : le serveur dit si ce profil a le droit de lire (la réponse vide est la même). Pas le droit → il garde ses plans, `zu` nomme ce qu'il ne voit pas ; le droit, et rien au serveur → liste vide. */
+ *  Lu, mais rien reçu : `rechtFragen` relit la part par la porte de l'app, puis demande le droit. Pas le droit → ce profil garde ses plans, `zu` nomme ce qu'il ne voit pas. */
+/** → la liste (lue maintenant), false (la lecture a abouti, rien n'est venu, et le serveur dit « pas le droit »), true (le droit, et rien au serveur) ou null (pas de réponse : non lu).
+ *  Le « non » du serveur seul ne suffit pas : l'Einsatzleitung lit les Anträge par une vue à elle, `app_state_lesbar` lui répond pourtant non. */
+export async function teilNachlesen(k, { lies = null, darf = null } = {}) {
+  const st = await import("../../lib/storage.js"); if (!lies) st.abwesendVergessen(k);
+  const { wert, gefallen } = await (lies || ((x) => st.sGetStand(x, null)))(k); if (gefallen) return null; if (Array.isArray(wert)) return wert;
+  return (darf || (await import("../../lib/leseAbgelehnt.js")).darfLesen)(k);
+}
 async function rechtFragen(s, darf) {
   if (!s || !Array.isArray(s.weeks) || !s.weeks.length) return null;
-  const frage = darf || (async (k) => { const [{ darfLesen }, { serverLeer }] = await Promise.all([import("../../lib/leseAbgelehnt.js"), import("../../lib/leereAntwort.js")]); const ja = await darfLesen(k); return ja === true && !serverLeer(k) ? null : ja; });
-  const offen = TEILE.filter(([k]) => !Array.isArray(s[k])), antwort = await Promise.all(offen.map(([k]) => Promise.resolve().then(() => frage(`state:${k}`)).catch(() => null)));
-  if (antwort.some((x) => typeof x !== "boolean")) return null;
-  const zu = offen.filter((_, i) => !antwort[i]).map(([, n]) => n);
-  return { ...s, ...Object.fromEntries(offen.filter((_, i) => antwort[i]).map(([k]) => [k, []])), ...(zu.length ? { zu } : {}) };
+  const offen = TEILE.filter(([k]) => !Array.isArray(s[k])), antwort = await Promise.all(offen.map(([k]) => Promise.resolve().then(() => (darf || teilNachlesen)(`state:${k}`)).catch(() => null)));
+  if (antwort.some((x) => !Array.isArray(x) && typeof x !== "boolean")) return null;
+  const zu = offen.filter((_, i) => antwort[i] === false).map(([, n]) => n);
+  return { ...s, ...Object.fromEntries(offen.map(([k], i) => [k, antwort[i]]).filter(([, x]) => x).map(([k, x]) => [k, x === true ? [] : x])), ...(zu.length ? { zu } : {}) };
 }
 export async function standVon(o, mit, { dazu = null, frist = WARTEN_MS, darf = null } = {}) {
   if (mit && mit.stand) return mit.stand;
