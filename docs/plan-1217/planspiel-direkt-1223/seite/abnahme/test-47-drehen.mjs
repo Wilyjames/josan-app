@@ -11,9 +11,11 @@ const wisch = async (x, y0, y1) => { const q = (type, y) => c.send('Input.dispat
 const sehen = () => p.evaluate(() => {
   const s = document.getElementById('seite'), f = document.getElementById('fenster'), r = s.getBoundingClientRect(), T = document.getElementById('tafelR'), kopf = [...T.querySelectorAll('h1,h2')].find(e => e.getBoundingClientRect().width), fe = document.activeElement;
   const z = [...T.querySelectorAll('p,li,dt,dd,button,h2,h3,b')].filter(e => { const q = e.getBoundingClientRect(); return q.width && q.height && e.textContent.trim().length > 3 && !e.closest('.uebnav') /* klebt oben, ist keine Stelle im Text */; }), a = z.find(e => e.getBoundingClientRect().top >= r.top + 24);
-  return { modus: S.modus, motor: S.motor, ding: String(S.ding || ''), karte: S.karte, haus: String(S.haus || ''), fall: S.fall, titel: kopf ? kopf.textContent.trim() : '', fenster: f.open ? (f.querySelector('h1,h2') || f).textContent.trim().slice(0, 60) : '', text: fe && /INPUT|TEXTAREA/.test(fe.tagName) ? fe.value : '', oben: a ? a.textContent.trim().slice(0, 50) : '', roll: Math.round(s.scrollTop), hoehe: document.scrollingElement.scrollHeight - innerHeight };
+  return { modus: S.modus, motor: S.motor, ding: String(S.ding || ''), karte: S.karte, haus: String(S.haus || ''), fall: S.fall, titel: kopf ? kopf.textContent.trim() : '', fenster: f.open ? (f.querySelector('h1,h2') || f).textContent.trim().slice(0, 60) : '', text: fe && /INPUT|TEXTAREA/.test(fe.tagName) ? fe.value : '', oben: a ? a.textContent.trim().slice(0, 50) : '', y: a ? Math.round(a.getBoundingClientRect().top - r.top) : 0, zeilen: z.map(e => [e.textContent.trim().slice(0, 50), Math.round(e.getBoundingClientRect().top - r.top)]), roll: Math.round(s.scrollTop), hoehe: document.scrollingElement.scrollHeight - innerHeight };
 });
 const drehe = async g => { await p.setViewportSize(g); await p.waitForTimeout(1100); };
+/* Dieselbe Stelle: Die oberste Zeile von vorhin steht wieder dort, auf höchstens 24 Punkte. Die Zeile darüber darf dabei in den Rand rutschen, quer sind Zeilen anders hoch */
+const dort = (a, q) => a.oben === q.oben || q.zeilen.some(([t, y]) => t === a.oben && Math.abs(y - a.y) <= 24);
 const gleich = (x, y) => ['modus', 'motor', 'ding', 'karte', 'haus', 'fall', 'titel', 'fenster', 'text'].filter(k => x[k] !== y[k]).map(k => `${k}: ${x[k]} → ${y[k]}`);
 const LAGEN = [
   ['Jetzt', () => { act('zu'); act('modus:0'); }], ['Vorschau', () => { act('zu'); act('modus:3'); }], ['Die Planempfehlung', () => { act('zu'); act('motor:3'); }], ['Autopilot', () => { act('zu'); act('motor:8'); }],
@@ -25,7 +27,7 @@ for (const [name, tun] of LAGEN) {
   await p.evaluate(() => { const s = document.getElementById('seite'); s.scrollTop = Math.min(900, (s.scrollHeight - s.clientHeight) * .5); }); await p.waitForTimeout(300);
   const a = await sehen(); await drehe(QUER); const q = await sehen(); await drehe(HOCH); const z = await sehen();
   pruefe(`${name}: quer steht dasselbe da`, !gleich(a, q).length, gleich(a, q).join(' | ')); pruefe(`${name}: zurück gedreht steht dasselbe da`, !gleich(a, z).length, gleich(a, z).join(' | '));
-  if (a.roll > 40) { pruefe(`${name}: quer steht dieselbe Stelle oben`, a.oben === q.oben, `${a.oben} → ${q.oben} (${a.roll} → ${q.roll})`); pruefe(`${name}: zurück gedreht steht dieselbe Stelle oben`, a.oben === z.oben, `${a.oben} → ${z.oben} (${a.roll} → ${z.roll})`); }
+  if (a.roll > 40) { pruefe(`${name}: quer steht dieselbe Stelle oben`, dort(a, q), `${a.oben} → ${q.oben} (${a.roll} → ${q.roll})`); pruefe(`${name}: zurück gedreht steht dieselbe Stelle oben`, dort(a, z), `${a.oben} → ${z.oben} (${a.roll} → ${z.roll})`); }
   pruefe(`${name}: Die Seite selbst ist nie höher als das Bild`, [a, q, z].every(x => x.hoehe <= 1), [a, q, z].map(x => x.hoehe).join());
 }
 /* Ein angefangener Text */
