@@ -69,3 +69,18 @@ Ce que les boutons (sûreté 0,3) changeraient, seulement là où l'app se tromp
 La partie C annonçait plus, parce qu'elle comptait aussi les phrases que l'app comprend déjà.
 **Pas vérifié** : des phrases neuves ; un vrai Mitarbeiter.
 Outils : `leser2.mjs`, puis `fragen95.test.js` du dépôt, puis `app-zaehl2.mjs`.
+
+## E. Phrases neuves du Mitarbeiter (26.12., mesuré hors serveur)
+20 phrases neuves, 6 voix à accent fort, 120 sons. Bonnes réponses fixées avant de lire les textes entendus. 20 textes vidés, 26 sûrs, 74 pas sûrs. Ces 74 :
+
+| | Lecteur de Wily seul (aujourd'hui) | Avec `josan:wily_leser_vorn_1226` (Z0) |
+|---|---|---|
+| Juste | 39 | 41 |
+| Demande avec le bon bouton | 5 | 11 |
+| Autre réponse ou carte | 25 | 14 |
+| Pas compris | 5 | 8 |
+| Mes boutons en plus : bon / seulement faux | 16 / 6 | 8 / 6 |
+
+**Décision** : ne pas construire de nouveaux boutons. Au bureau ils se trompent plus qu'ils n'aident ; chez le Mitarbeiter, la clé de Z0 pose déjà la question et mes boutons n'apportent ensuite presque rien (8 bons, 6 faux). Les deux mesures vont dans le même sens (partie D, avec la clé de Z0 : de 33 à 38 bonnes sur 55, puis 6 bons et 3 faux).
+**Proposition à COORD** : allumer `josan:wily_leser_vorn_1226` au TEST.
+**Pas vérifié** : la clé de Z0 au bureau sur des textes mal entendus ; un vrai Mitarbeiter ; l'écran lui-même avec cette clé.

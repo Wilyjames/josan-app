@@ -1,0 +1,602 @@
+{
+"a000": {
+"satz": "Wann fängt meine Schicht am Freitag an",
+"jetzt": "Wann fängt meine Schicht am Feitekan?",
+"lp_jetzt": -0.6874644022276998
+},
+"a001": {
+"satz": "Wie viele Stunden habe ich diese Woche gearbeitet",
+"jetzt": "Wie viele Stunden und die diese Verregabe?",
+"lp_jetzt": -1.6810510017002576
+},
+"a002": {
+"satz": "Wo arbeite ich morgen",
+"jetzt": "Vorbeite e-Morgan.",
+"lp_jetzt": -0.523415754309064
+},
+"a003": {
+"satz": "Wie viele Urlaubstage habe ich noch",
+"jetzt": "Wie viele Urlaubste gebe ich noch?",
+"lp_jetzt": -0.4664475495477939
+},
+"a004": {
+"satz": "Wer holt mich morgen früh ab",
+"jetzt": "Wer oldt mit morgen FÜVAP?",
+"lp_jetzt": -0.5793874794069258
+},
+"a005": {
+"satz": "Wann kommt mein Lohn",
+"jetzt": "Von kommt mein Lohn.",
+"lp_jetzt": -0.6906099510449699
+},
+"a006": {
+"satz": "Habe ich am Sonntag frei",
+"jetzt": "Aber ich habe Sonntagfeu.",
+"lp_jetzt": -0.6951972066125414
+},
+"a007": {
+"satz": "Welche Funktion habe ich heute",
+"jetzt": "Welwefunkzion aber I-Hote.",
+"lp_jetzt": -1.0992133229116137
+},
+"a008": {
+"satz": "In welchem Hotel schlafe ich diese Woche",
+"jetzt": "Ich will den Motel schlafen. Ich will den Motel schlafen. Ich will den Motel schlafen. Ich will den Motel schlafen. Ich will den Motel schlafen. Ich will den Motel schlafen. Ich will den Motel sch",
+"lp_jetzt": -0.2991939906475986
+},
+"a009": {
+"satz": "Wer ist heute mein Vorarbeiter",
+"jetzt": "Wer ist mein Vorarbeiter?",
+"lp_jetzt": -0.32107787143606115
+},
+"a010": {
+"satz": "Wann läuft mein Führerschein ab",
+"jetzt": "Vanloftmein für Scheinapp.",
+"lp_jetzt": -0.7071857735688087
+},
+"a011": {
+"satz": "Ich verspäte mich zwanzig Minuten",
+"jetzt": "Ich verschte mich zu einem Sitz Minuten.",
+"lp_jetzt": -1.125316129611994
+},
+"a012": {
+"satz": "Ich brauche neue Sicherheitsschuhe",
+"jetzt": "Ich bin heute Morgen.",
+"lp_jetzt": -1.3102195948753734
+},
+"a013": {
+"satz": "Ich hatte einen kleinen Unfall",
+"jetzt": "Ich hatte einen kleinen Unfall.",
+"lp_jetzt": -0.24298809612460892
+},
+"a014": {
+"satz": "Das Auto hat eine Beule",
+"jetzt": "Das Auto hat eine Bele.",
+"lp_jetzt": -0.4380360636037177
+},
+"a015": {
+"satz": "Ich kann am Mittwoch nicht arbeiten",
+"jetzt": "Ich kann am Mittwoch nicht arbeiten.",
+"lp_jetzt": -0.28185321213349007
+},
+"a016": {
+"satz": "Welches Auto fahre ich morgen",
+"jetzt": "Welbe Sautofor im Morgen?",
+"lp_jetzt": -0.8720804769420669
+},
+"a017": {
+"satz": "Wie viele Überstunden habe ich",
+"jetzt": "Wie viele überstunden, aber ich.",
+"lp_jetzt": -0.8898110492624172
+},
+"a018": {
+"satz": "Ich möchte einen Vorschuss",
+"jetzt": "Ich möchte einen Vorschuss.",
+"lp_jetzt": -0.05181623639030675
+},
+"a019": {
+"satz": "Arbeite ich nächste Woche nachts",
+"jetzt": "Arbeitet, id Neste Worenars.",
+"lp_jetzt": -0.9582405240543891
+},
+"b000": {
+"satz": "Wann fängt meine Schicht am Freitag an",
+"jetzt": "Dann fängt meine Schicht an Faiter Kahn.",
+"lp_jetzt": -0.9864310905264191
+},
+"b001": {
+"satz": "Wie viele Stunden habe ich diese Woche gearbeitet",
+"jetzt": "Wie viele Schichtungen, die sich über die Hände vertreten?",
+"lp_jetzt": -1.7509779617463896
+},
+"b002": {
+"satz": "Wo arbeite ich morgen",
+"jetzt": "Wo arbeite ich morgen?",
+"lp_jetzt": -0.09431288858401185
+},
+"b003": {
+"satz": "Wie viele Urlaubstage habe ich noch",
+"jetzt": "Wie viele Urlaubstöbe am Beheuil, Nor?",
+"lp_jetzt": -1.0703680529066102
+},
+"b004": {
+"satz": "Wer holt mich morgen früh ab",
+"jetzt": "Wer hält mich morgen für ab?",
+"lp_jetzt": -0.6065829733691525
+},
+"b005": {
+"satz": "Wann kommt mein Lohn",
+"jetzt": "Van Compte Mainlohn.",
+"lp_jetzt": -0.6271055054171415
+},
+"b006": {
+"satz": "Habe ich am Sonntag frei",
+"jetzt": "Ich bin heute Morgen.",
+"lp_jetzt": -1.1475729982969152
+},
+"b007": {
+"satz": "Welche Funktion habe ich heute",
+"jetzt": "Ich will den Funktionen be I. O. T.",
+"lp_jetzt": -0.8630053302563506
+},
+"b008": {
+"satz": "In welchem Hotel schlafe ich diese Woche",
+"jetzt": "In welben Hotel Schöpfeid diese Woche.",
+"lp_jetzt": -0.8714694655423525
+},
+"b009": {
+"satz": "Wer ist heute mein Vorarbeiter",
+"jetzt": "Wer ist heute Mainforarbeiter?",
+"lp_jetzt": -0.8045664235846767
+},
+"b010": {
+"satz": "Wann läuft mein Führerschein ab",
+"jetzt": "Wann Luft, Mein Führer, Scheinapp.",
+"lp_jetzt": -0.6402638167348069
+},
+"b011": {
+"satz": "Ich verspäte mich zwanzig Minuten",
+"jetzt": "Ich verschte mich, das sind sie Minuten.",
+"lp_jetzt": -1.0833413297777055
+},
+"b012": {
+"satz": "Ich brauche neue Sicherheitsschuhe",
+"jetzt": "Ich bebran, wenn ich sie.",
+"lp_jetzt": -1.6965253047661633
+},
+"b013": {
+"satz": "Ich hatte einen kleinen Unfall",
+"jetzt": "Ich hatte einen kleinen Unfall.",
+"lp_jetzt": -0.5634161170994195
+},
+"b014": {
+"satz": "Das Auto hat eine Beule",
+"jetzt": "Das Auto hat eine Bolle.",
+"lp_jetzt": -0.22548107949279522
+},
+"b015": {
+"satz": "Ich kann am Mittwoch nicht arbeiten",
+"jetzt": "Ich kann mich vor nie arbeiten.",
+"lp_jetzt": -0.44681793119347435
+},
+"b016": {
+"satz": "Welches Auto fahre ich morgen",
+"jetzt": "Welle, das Auto 4i Morgen.",
+"lp_jetzt": -0.7853066893820002
+},
+"b017": {
+"satz": "Wie viele Überstunden habe ich",
+"jetzt": "Wifil du Beurre, Schüttel, Dunn, ein Böe, I.",
+"lp_jetzt": -1.0284852412679053
+},
+"b018": {
+"satz": "Ich möchte einen Vorschuss",
+"jetzt": "Ich möchte einen Vorschuss.",
+"lp_jetzt": -0.22282388590196922
+},
+"b019": {
+"satz": "Arbeite ich nächste Woche nachts",
+"jetzt": "Arbeitheil, Neste Wrenars.",
+"lp_jetzt": -0.6701837649590927
+},
+"p000": {
+"satz": "Wann fängt meine Schicht am Freitag an",
+"jetzt": "Wann fängt meine Schicht am Freitag an?",
+"lp_jetzt": -0.04655859987703348
+},
+"p001": {
+"satz": "Wie viele Stunden habe ich diese Woche gearbeitet",
+"jetzt": "Wie viele Stunden habe ich diese Woche gearbeitet?",
+"lp_jetzt": -0.0434857793489128
+},
+"p002": {
+"satz": "Wo arbeite ich morgen",
+"jetzt": "We Arbeitte und ich morgen.",
+"lp_jetzt": -0.8616873777066236
+},
+"p003": {
+"satz": "Wie viele Urlaubstage habe ich noch",
+"jetzt": "Wie viele Urlaubstogen, Habe und ich noch.",
+"lp_jetzt": -0.6238355070438367
+},
+"p004": {
+"satz": "Wer holt mich morgen früh ab",
+"jetzt": "Vorholt mich morgen früh,",
+"lp_jetzt": -0.803881519798644
+},
+"p005": {
+"satz": "Wann kommt mein Lohn",
+"jetzt": "Van Compte Meinlen.",
+"lp_jetzt": -0.5282349910360112
+},
+"p006": {
+"satz": "Habe ich am Sonntag frei",
+"jetzt": "Habe ich am Zondag Frey.",
+"lp_jetzt": -0.5777896400748508
+},
+"p007": {
+"satz": "Welche Funktion habe ich heute",
+"jetzt": "Welche Funktionen habe ich heute?",
+"lp_jetzt": -0.3873765545333489
+},
+"p008": {
+"satz": "In welchem Hotel schlafe ich diese Woche",
+"jetzt": "In welchem hetel Schofen, ich diese Woche.",
+"lp_jetzt": -0.6340961728319211
+},
+"p009": {
+"satz": "Wer ist heute mein Vorarbeiter",
+"jetzt": "Vor ist heute mein Verarbeiter.",
+"lp_jetzt": -0.4093775978903999
+},
+"p010": {
+"satz": "Wann läuft mein Führerschein ab",
+"jetzt": "Von Läuft mein Führer Schöne ab.",
+"lp_jetzt": -0.8014401072412616
+},
+"p011": {
+"satz": "Ich verspäte mich zwanzig Minuten",
+"jetzt": "Ich wef spät im 20 Minuten.",
+"lp_jetzt": -0.6911034109961286
+},
+"p012": {
+"satz": "Ich brauche neue Sicherheitsschuhe",
+"jetzt": "Ich brauche neue Sicherheitshalte.",
+"lp_jetzt": -0.46050210518223916
+},
+"p013": {
+"satz": "Ich hatte einen kleinen Unfall",
+"jetzt": "Ich hatte einen kleinen Unfall.",
+"lp_jetzt": -0.026039111465723463
+},
+"p014": {
+"satz": "Das Auto hat eine Beule",
+"jetzt": "Das Auto hat eine Bolle.",
+"lp_jetzt": -0.163958875095004
+},
+"p015": {
+"satz": "Ich kann am Mittwoch nicht arbeiten",
+"jetzt": "Ich kann am Mittwoch nicht arbeiten.",
+"lp_jetzt": -0.01980964852471061
+},
+"p016": {
+"satz": "Welches Auto fahre ich morgen",
+"jetzt": "Welches Auto für ich morgen?",
+"lp_jetzt": -0.28580874937131884
+},
+"p017": {
+"satz": "Wie viele Überstunden habe ich",
+"jetzt": "Wie viele überstunden haben wir?",
+"lp_jetzt": -0.6005158282224908
+},
+"p018": {
+"satz": "Ich möchte einen Vorschuss",
+"jetzt": "Ich möchte einen Vorschuss.",
+"lp_jetzt": -0.13825223661193942
+},
+"p019": {
+"satz": "Arbeite ich nächste Woche nachts",
+"jetzt": "Arbeite ich Neste Woche Nachts.",
+"lp_jetzt": -0.5799794320533006
+},
+"q000": {
+"satz": "Wann fängt meine Schicht am Freitag an",
+"jetzt": "Wann fängt meine Schicht am Freitag an?",
+"lp_jetzt": -0.1745390597903338
+},
+"q001": {
+"satz": "Wie viele Stunden habe ich diese Woche gearbeitet",
+"jetzt": "Wie viele Stunden habe ich diese Woche um die Arbeit?",
+"lp_jetzt": -0.3569040856308124
+},
+"q002": {
+"satz": "Wo arbeite ich morgen",
+"jetzt": "Wo arbeite ich morgen?",
+"lp_jetzt": -0.25304472854215376
+},
+"q003": {
+"satz": "Wie viele Urlaubstage habe ich noch",
+"jetzt": "Wie viele Urlauben? Tögen habe ich noch.",
+"lp_jetzt": -0.8173980038133605
+},
+"q004": {
+"satz": "Wer holt mich morgen früh ab",
+"jetzt": "Wir hot mich morgen für A.",
+"lp_jetzt": -0.7184886620282591
+},
+"q005": {
+"satz": "Wann kommt mein Lohn",
+"jetzt": "Wankommt mein Lohn?",
+"lp_jetzt": -0.44943202580888797
+},
+"q006": {
+"satz": "Habe ich am Sonntag frei",
+"jetzt": "Haber ich am Sonntag Frey.",
+"lp_jetzt": -0.6858997580600437
+},
+"q007": {
+"satz": "Welche Funktion habe ich heute",
+"jetzt": "Werchen Funktionen habe ich heute?",
+"lp_jetzt": -0.5689136049594768
+},
+"q008": {
+"satz": "In welchem Hotel schlafe ich diese Woche",
+"jetzt": "In Verchemchotel schlafen ich diese Woche.",
+"lp_jetzt": -0.5194176704822082
+},
+"q009": {
+"satz": "Wer ist heute mein Vorarbeiter",
+"jetzt": "Wer ist heute mein Vorarbeiter?",
+"lp_jetzt": -0.030759266969730623
+},
+"q010": {
+"satz": "Wann läuft mein Führerschein ab",
+"jetzt": "Van Löft, Mein Führer, Schein, App.",
+"lp_jetzt": -0.6358238097162897
+},
+"q011": {
+"satz": "Ich verspäte mich zwanzig Minuten",
+"jetzt": "Ich verspäte mich 20 Minuten.",
+"lp_jetzt": -0.17860249479996443
+},
+"q012": {
+"satz": "Ich brauche neue Sicherheitsschuhe",
+"jetzt": "Ich brauche ihn auf die Hände.",
+"lp_jetzt": -1.16656143617166
+},
+"q013": {
+"satz": "Ich hatte einen kleinen Unfall",
+"jetzt": "Ich hatte einen kleinen Unfall.",
+"lp_jetzt": -0.020877589532308338
+},
+"q014": {
+"satz": "Das Auto hat eine Beule",
+"jetzt": "Das Auto hat eine Bölle.",
+"lp_jetzt": -0.18753227246636722
+},
+"q015": {
+"satz": "Ich kann am Mittwoch nicht arbeiten",
+"jetzt": "Ich kann am Mittwoch nicht arbeiten.",
+"lp_jetzt": -0.09007540711770883
+},
+"q016": {
+"satz": "Welches Auto fahre ich morgen",
+"jetzt": "Welches Auto fahre ich morgen?",
+"lp_jetzt": -0.04759017138039105
+},
+"q017": {
+"satz": "Wie viele Überstunden habe ich",
+"jetzt": "Wie viele überstunden haben wir?",
+"lp_jetzt": -0.22037906201333612
+},
+"q018": {
+"satz": "Ich möchte einen Vorschuss",
+"jetzt": "Ich möchte einen Vorschuss.",
+"lp_jetzt": -0.0734247317723884
+},
+"q019": {
+"satz": "Arbeite ich nächste Woche nachts",
+"jetzt": "Arbeitte ich nächste Woche Nachts.",
+"lp_jetzt": -0.5691106645415019
+},
+"k000": {
+"satz": "Wann fängt meine Schicht am Freitag an",
+"jetzt": "Wann fängt meine Schicht am Freitag an?",
+"lp_jetzt": -0.01617864862393592
+},
+"k001": {
+"satz": "Wie viele Stunden habe ich diese Woche gearbeitet",
+"jetzt": "Wie viele Stunden haben Sie sich vorhin gearbeitet?",
+"lp_jetzt": -1.0533027396891859
+},
+"k002": {
+"satz": "Wo arbeite ich morgen",
+"jetzt": "Wo arbeite ich morgen?",
+"lp_jetzt": -0.3846081880832032
+},
+"k003": {
+"satz": "Wie viele Urlaubstage habe ich noch",
+"jetzt": "Wie viele Urlaubstage habe ich noch?",
+"lp_jetzt": -0.1636414324269185
+},
+"k004": {
+"satz": "Wer holt mich morgen früh ab",
+"jetzt": "Wer holt mich morgen früh ab?",
+"lp_jetzt": -0.0546084065936498
+},
+"k005": {
+"satz": "Wann kommt mein Lohn",
+"jetzt": "Von Kontmain, Lohn.",
+"lp_jetzt": -0.7420336686510105
+},
+"k006": {
+"satz": "Habe ich am Sonntag frei",
+"jetzt": "Habe ich Am Zontag frei.",
+"lp_jetzt": -0.49775414783124655
+},
+"k007": {
+"satz": "Welche Funktion habe ich heute",
+"jetzt": "Welche Funktion habe ich heute?",
+"lp_jetzt": -0.3313121753136643
+},
+"k008": {
+"satz": "In welchem Hotel schlafe ich diese Woche",
+"jetzt": "Inwiechem, Hote, Schlaf, Echt, Dize, Wai.",
+"lp_jetzt": -0.8359892124724085
+},
+"k009": {
+"satz": "Wer ist heute mein Vorarbeiter",
+"jetzt": "Wer ist heute mein Vorarbeit?",
+"lp_jetzt": -0.1448329457962072
+},
+"k010": {
+"satz": "Wann läuft mein Führerschein ab",
+"jetzt": "One Luftmeine für die Schaden ab.",
+"lp_jetzt": -0.8989907327431808
+},
+"k011": {
+"satz": "Ich verspäte mich zwanzig Minuten",
+"jetzt": "Ich fähre später nicht 20 Minuten.",
+"lp_jetzt": -0.31635561433042536
+},
+"k012": {
+"satz": "Ich brauche neue Sicherheitsschuhe",
+"jetzt": "Ich brauche einen neuen Zischerhaischwe.",
+"lp_jetzt": -1.0372481736960488
+},
+"k013": {
+"satz": "Ich hatte einen kleinen Unfall",
+"jetzt": "Ich hatte einen kleinen Unfall.",
+"lp_jetzt": -0.015332599579731099
+},
+"k014": {
+"satz": "Das Auto hat eine Beule",
+"jetzt": "Das Auto hat eine Bühle.",
+"lp_jetzt": -0.4166153213289212
+},
+"k015": {
+"satz": "Ich kann am Mittwoch nicht arbeiten",
+"jetzt": "Ich kann am Mittwoch nicht arbeiten.",
+"lp_jetzt": -0.1947386452083924
+},
+"k016": {
+"satz": "Welches Auto fahre ich morgen",
+"jetzt": "Welches Auto fahre ich morgen?",
+"lp_jetzt": -0.08077881198949406
+},
+"k017": {
+"satz": "Wie viele Überstunden habe ich",
+"jetzt": "Ich bin viele Übechstunden, habe ich.",
+"lp_jetzt": -1.0476317701808198
+},
+"k018": {
+"satz": "Ich möchte einen Vorschuss",
+"jetzt": "Ich möchte einen Vorschuss.",
+"lp_jetzt": -0.07584201264922585
+},
+"k019": {
+"satz": "Arbeite ich nächste Woche nachts",
+"jetzt": "Arbeitte ich neßte, wohenas.",
+"lp_jetzt": -0.7987671295064734
+},
+"r000": {
+"satz": "Wann fängt meine Schicht am Freitag an",
+"jetzt": "Ich bin ein Schichter.",
+"lp_jetzt": -1.3913500712904887
+},
+"r001": {
+"satz": "Wie viele Stunden habe ich diese Woche gearbeitet",
+"jetzt": "Feefeeleishtundin, Habish, Deezifuheeke, Yerbeite.",
+"lp_jetzt": -0.9596659930630893
+},
+"r002": {
+"satz": "Wo arbeite ich morgen",
+"jetzt": "Für Arbytisch Murkin.",
+"lp_jetzt": -0.8752683661591363
+},
+"r003": {
+"satz": "Wie viele Urlaubstage habe ich noch",
+"jetzt": "Ich habe schon.",
+"lp_jetzt": -1.660767029887321
+},
+"r004": {
+"satz": "Wer holt mich morgen früh ab",
+"jetzt": "Für Hult, nicht Mörken, Freie.",
+"lp_jetzt": -1.0112061477960972
+},
+"r005": {
+"satz": "Wann kommt mein Lohn",
+"jetzt": "Ich bin von Lohn.",
+"lp_jetzt": -0.7774008721426421
+},
+"r006": {
+"satz": "Habe ich am Sonntag frei",
+"jetzt": "Habi, Jan, Zuntak, Fri.",
+"lp_jetzt": -0.7182119557623735
+},
+"r007": {
+"satz": "Welche Funktion habe ich heute",
+"jetzt": "Filschie Funktion, Habie, Schuhuertie.",
+"lp_jetzt": -0.9846013083922404
+},
+"r008": {
+"satz": "In welchem Hotel schlafe ich diese Woche",
+"jetzt": "Ich bin schmhaut, die Schlafen schdee, die sie für.",
+"lp_jetzt": -1.4022914628449847
+},
+"r009": {
+"satz": "Wer ist heute mein Vorarbeiter",
+"jetzt": "Für die Sthüte, Min Fura, Arbit.",
+"lp_jetzt": -1.228479887321114
+},
+"r010": {
+"satz": "Wann läuft mein Führerschein ab",
+"jetzt": "von Luftmann, Führerschen.",
+"lp_jetzt": -0.7839307826269057
+},
+"r011": {
+"satz": "Ich verspäte mich zwanzig Minuten",
+"jetzt": "Ich verschwete mich fünfzig Minuten.",
+"lp_jetzt": -0.2486215492380289
+},
+"r012": {
+"satz": "Ich brauche neue Sicherheitsschuhe",
+"jetzt": "Ich brauche einen E-Z-Z-Shir, Hays-Schuh.",
+"lp_jetzt": -0.9228767304074037
+},
+"r013": {
+"satz": "Ich hatte einen kleinen Unfall",
+"jetzt": "Ich hatte einen kleinen Nunfell.",
+"lp_jetzt": -0.7831394990117683
+},
+"r014": {
+"satz": "Das Auto hat eine Beule",
+"jetzt": "Das so, Tuh, Hatayne, Bily.",
+"lp_jetzt": -0.7996876342131358
+},
+"r015": {
+"satz": "Ich kann am Mittwoch nicht arbeiten",
+"jetzt": "Ich kann mitfuh nicht verbetigen.",
+"lp_jetzt": -0.7659467397260574
+},
+"r016": {
+"satz": "Welches Auto fahre ich morgen",
+"jetzt": "Fürs, Schiss, Auto, Farish, Mürtn.",
+"lp_jetzt": -1.0895966063195937
+},
+"r017": {
+"satz": "Wie viele Überstunden habe ich",
+"jetzt": "Fee Feeley, Birchton, Dinhabisch.",
+"lp_jetzt": -0.8784418032900266
+},
+"r018": {
+"satz": "Ich möchte einen Vorschuss",
+"jetzt": "Ich möchte einen Vorschuss.",
+"lp_jetzt": -0.1387974816875368
+},
+"r019": {
+"satz": "Arbeite ich nächste Woche nachts",
+"jetzt": "Erbeite, ich nicht die Fuhi, Nass.",
+"lp_jetzt": -0.7539826557561854
+}
+}
