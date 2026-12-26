@@ -310,9 +310,9 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .km-kopfzahl:not(.urg){backgr
 /* KOMM-10 · U1 : dans MA bulle (fond --tm-nacht), le sondage héritait de --tm-nacht (1,0:1) et des gris de la bulle claire (2,7:1).
    La couleur du texte de ma bulle (héritée, claire et sombre), le méta et le lien de ma bulle (team.js : .meta, a). */
 #komm-maquette.teamapp .m.me .bub .poll{color:inherit}
-#komm-maquette.teamapp .m.me .bub .poll :is(.h,.opt .c){color:color-mix(in srgb,var(--tx-body) 10%,var(--nacht-dunst))}
-#komm-maquette.teamapp .m.me .bub .poll .opt .r{border-color:color-mix(in srgb,var(--grund) 55%,transparent)}
-#komm-maquette.teamapp .m.me .bub .poll .opt .bar{background:color-mix(in srgb,var(--grund) 18%,transparent)}
+#komm-maquette.teamapp .m.me .bub .poll :is(.h,.opt .c){color:color-mix(in srgb,currentColor 78%,transparent)}
+#komm-maquette.teamapp .m.me .bub .poll .opt .r{border-color:color-mix(in srgb,currentColor 55%,transparent)}
+#komm-maquette.teamapp .m.me .bub .poll .opt .bar{background:color-mix(in srgb,currentColor 14%,transparent)}
 #komm-maquette.teamapp .m.me .bub .qr button{color:color-mix(in srgb,var(--akzent) 75%,var(--akzent-weich));border-top-color:color-mix(in srgb,var(--grund) 15%,transparent)}
 #komm-maquette.teamapp .m.me .bub .qr button:hover{background:color-mix(in srgb,var(--grund) 6%,transparent)}
 /* KOMM-10 · U3 : « Senden » du formulaire Umfrage (123×38) — cible 44. */
