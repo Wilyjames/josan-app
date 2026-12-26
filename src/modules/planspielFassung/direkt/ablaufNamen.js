@@ -9,6 +9,7 @@ import { TITEL_1223 as TITEL } from '../../planspiel1215/host/plan1222/heute/tit
 
 /** « id de l'Ablauf|titre » : le même mot veut dire autre chose ailleurs. */
 const HIER = Object.freeze({
+  'bestaetigung_roh|Roh': 'Zusage zieht mit der Person um',
   // JUMEAU-2 24.12 : quatre noms du catalogue étaient portés par deux ou trois Abläufe (clé : identifiant|nom après klarName)
   'fahrgemeinschaft.ablauf.start|Übung starten': 'Übung starten (Fahrgemeinschaften)', 'fuhrpark.ablauf.start|Übung starten': 'Übung starten (Fuhrpark)', 'unterkunft.ablauf.demo|Übung starten': 'Übung starten (Unterkunft)',
   'material.ablauf.uebergabe_nachsorge.chefin|Übergabe nachbearbeiten (Lager)': 'Übergabe nachbearbeiten (Lager, Geschäftsführung)',
@@ -101,7 +102,7 @@ const FEST = Object.freeze({
   'Backup': 'Daten sichern und wiederherstellen', 'Backup: Tabellen Fotografieren': 'Stand der Daten festhalten', 'Backup: Sicherung Ablegen': 'Sicherung ablegen', 'Backup: Dashboards Zurücksetzen': 'Übersichten zurücksetzen', 'Backup: Backup Wiederherstellen': 'Sicherung wiederherstellen', 'Baustelle Cascade': 'Reste einer gelöschten Baustelle aufräumen', 'Baustelle Cascade: Verwaiste Baustellendaten Bereinigen': 'Daten ohne Baustelle entfernen',
   'Duplikation Schreiben': 'Kasten kopieren', 'Duplikation Schreiben: Duplikation Schreiben': 'Kopie speichern', 'Files': 'Dateien speichern und entfernen', 'Files: Save File': 'Datei speichern', 'Files: Datei Entfernen': 'Datei entfernen', 'Files: Lauf': 'Wartende Dateien hochladen', 'Lösch Geste': 'Löschen und ersetzen', 'Lösch Geste: Ersetzen Mit Lösch Geste': 'Alte Fassung löschen und ersetzen',
   'Rechte': 'Rechte vergeben', 'Rechte: Rechte Setzen': 'Rechte einer Rolle speichern', 'Rechte: Je Konto Geben': 'Recht einer einzelnen Person geben', 'Rechte: Je Konto Beenden': 'Recht einer einzelnen Person beenden', 'Schreib Zeile': 'Änderung speichern', 'Schreib Zeile: Zeile Schreiben': 'Änderung speichern', 'Server Nummer': 'Fortlaufende Nummer vergeben', 'Server Nummer: Nummer Ziehen': 'Nächste Nummer vergeben',
-  'Umbenennen Server': 'Namen überall ändern', 'Umbenennen Server: Umbenennen Am Server': 'Namen überall ändern', 'Zeile Einsatz Nachziehen': 'Einsatz nach einer Planänderung anpassen', 'Zeile Einsatz Nachziehen: Zeile Einsatz Speicher Nachziehen': 'Einsatz an den Plan anpassen', 'Steuerung': 'Verlauf der Steuerung', 'Steuerung: Verlauf': 'Verlauf der Steuerung lesen', 'Roh': 'Vorhersage festhalten', 'Roh: Festhalten': 'Vorhersage festhalten',
+  'Umbenennen Server': 'Namen überall ändern', 'Umbenennen Server: Umbenennen Am Server': 'Namen überall ändern', 'Zeile Einsatz Nachziehen': 'Einsatz nach einer Planänderung anpassen', 'Zeile Einsatz Nachziehen: Zeile Einsatz Speicher Nachziehen': 'Einsatz an den Plan anpassen', 'Steuerung': 'Verlauf der Steuerung', 'Steuerung: Verlauf': 'Verlauf der Steuerung lesen', 'Roh': 'Vorhersage festhalten', 'Roh: Festhalten': 'Vorhersage festhalten', 'Roh: Zusagen Folgen': 'Zusage auf den neuen Platz mitnehmen',
 })
 
 /** Ce que le code ajoute entre parenthèses et que le bureau lit déjà à côté (le profil) ou n'a pas à lire. */
