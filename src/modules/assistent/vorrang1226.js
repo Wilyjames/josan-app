@@ -10,7 +10,7 @@ export const VORRANG_SCHALTER = "josan:wily_leser_vorn_1226";
 export const vorrangAn = () => { try { return schalterAn(VORRANG_SCHALTER) === true; } catch { return false; } };
 export const VORRANG = { ab: 0.9, frage: 0.7, abstand: 0.2, ehrlich: 0.95 };
 
-/** Eine Frage ändert nichts : sie darf früher sprechen als eine Karte. Gemessen gegen 0,90 (26.12.) : 941 nie gelernte Sätze 486 → 552 richtig, 1 verloren ; 735 Fragen 341 → 387, 1 verloren ; bei 0,50 waren es 3 und 5 verlorene. */
+/** Eine Frage ändert nichts : sie darf früher sprechen als eine Karte. Gemessen gegen 0,90 (26.12.) : 941 nie gelernte Sätze 486 → 552 richtig, 1 verloren ; 735 Fragen 341 → 387, 1 verloren ; bei 0,50 waren es 3 und 5 verlorene. In der gebauten App, blind von zweien benotet, 122 Antworten, die sich unterscheiden : 90 richtig bei 0,70, 27 bei 0,90 ; 8 verloren. */
 export const istAuskunft = (id) => /-f\d+$/u.test(id || "");
 export const spricht = (id, sicher, vorn) => sicher >= VORRANG.ab || (istAuskunft(id) && sicher >= VORRANG.frage && vorn >= VORRANG.abstand);
 
@@ -38,6 +38,12 @@ const JEDEN_TAG = /^(?:bitte\s+|wily,?\s+)*(?:sag|meld|schick|gib|zeig|schreib|e
 const HINAUS = /wie\s?v[iu]\p{L}*\s.*(?:raus|naus|hinaus|weg|verschickt|versendet|versandt|geschickt)(?:\s?g\p{L}*)?(?!\p{L})/iu;
 export const verfehlt = (id, t, regelLas = false) => (/^(?:g:)?pl_versetze$/u.test(id) && regelLas && !WOANDERS.test(t)) || (id === "ma_unterkunft" && KEIN_ZIMMER.test(t))
   || (/(?:^|:)motiv_eintragen$/u.test(id) && !SCHLECHT.test(t)) || (/-f\d+$/u.test(id) && JEDEN_TAG.test(t)) || (id === "ln-f11" && HINAUS.test(t));
+
+/** Eine Antwort ohne Inhalt : « Manches führt die App nicht, zum Beispiel … » nennt die Sache nicht, « Nur für Elif … kann ich das nicht sagen » lässt die Person fallen. Sie nimmt der Regel nie das Wort (26.12., in der gebauten App gesehen). */
+const LEER = /^(?:Manches führt die App nicht, zum Beispiel|Nur für .{2,60} kann ich das nicht sagen\.)/u;
+export const mager = (y) => LEER.test(String((y && y.antwort && y.antwort.kopf) || ""));
+/** `h` : was die Regel liest. Hat sie eine Antwort, fällt die magere Lesart weg ; sonst ist sie besser als nichts. */
+export const magerWeg = (x, h) => (x.tuer !== "mager" ? x : { ...x, tuer: h && h !== "offen" && vorrangAn() ? null : "ja" });
 
 /** a : die beste Lesart ; h : was die Regeln lesen ; regel : dieselbe Klasse unter den Lesarten. → { satz } | { auswahl } | null (die Regel behält das Wort). PUR. */
 export function vorrang(a, h, { regel = null, karteDa = false, fragt = false, brief = null, ab = a && a.art === "frage" && istAuskunft(a.id) ? Math.min(VORRANG.ab, VORRANG.frage) : VORRANG.ab, sagt = (x) => x.ruf || x.satz } = {}) {
