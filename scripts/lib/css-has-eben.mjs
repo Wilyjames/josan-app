@@ -22,6 +22,9 @@ export const HAS_EBEN = Object.freeze([
   { alt: ":has(>.tb-zwei-seit:not(:empty))", neu: ":where(:has(>.tb-zwei-seit)):not(:has(>.tb-zwei-seit:empty))", gilt: "une seule case « seit » (MeinTagesbericht.jsx)" },
   { alt: ".mx-kv:has(>b:not(.mx-plak))", neu: ".mx-kv:has(>b:first-of-type)", gilt: "la première valeur d'une grille n'est jamais une plaque (ProfilMaquette.jsx, ses deux grilles)" },
   { alt: ".mx-sh-f:has(>#wferr:not([hidden]))", neu: ".mx-sh-f:where(:has(>#wferr)):not(:has(>#wferr[hidden]))", gilt: "un seul message d'erreur par pied de feuille (MaC2Einreichen.jsx)" },
+  { alt: ":has(>.tbl:not(.zr-regeln)>tbody>tr:nth-child(5))", neu: ":has(>.tbl.tbl>tbody>tr:nth-child(5)):not(:where(:has(>.zr-regeln)))", gilt: "un seul tableau par cadre (gleitTabelle1226.css)" },
+  { alt: ":not(:has(>.tbl>tbody>tr>td:not([colspan]) :is(input,select,textarea)))", neu: ":not(:has(>.tbl>tbody>tr>td:is(:nth-child(n+2),:nth-last-child(n+2)) :is(input,select,textarea)))", gilt: "dans ces tableaux, une cellule colspan est seule dans sa ligne, ou sans saisie (gleitTabelle1226.css)" },
+  { alt: ":not(:has(>tbody>tr>td:not([colspan]) :is(input,select,textarea)))", neu: ":not(:has(>tbody>tr>td:is(:nth-child(n+2),:nth-last-child(n+2)) :is(input,select,textarea)))", gilt: "la même chose, dite depuis le tableau" },
 ]);
 /** Sans les blancs et guillemets que les outils ajoutent ou retirent : `:has(> :not(x))` = `:has(>:not(x))`, `[a="b"]` = `[a=b]`. */
 export const glatt = (s) => s.replace(/\s*([>+~,(])\s*/g, "$1").replace(/\s+\)/g, ")").replace(/=(["'])([-\w]+)\1/g, "=$2").replace(/\s+/g, " ");
