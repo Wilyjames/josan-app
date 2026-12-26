@@ -37,8 +37,12 @@ describe("die Fächer", () => {
     const n = Object.values(F).reduce((x, f) => x + f.anzahl, 0); expect(n).toBe(8 + bei("verwaltung").zeilen.length);
     expect(F.woche.zeilen[0].id).toBe("rot"); const g = F.woche.zeilen.find((x) => x.glieder); expect(g.glieder.map((x) => x.id)).toEqual(["w2", "w3", "w1"]); expect(F.woche.anzahl).toBe(6);
   });
+  it("gezählt wie der Satz oben : eine Zeile des Kompass mit drei Fällen ist EINE Sache, an ihrem ersten Tag ; jeder Fall behält seine Zeile", () => {
+    const f = vorschauFaecher({ ...liste, zeilen: [["w1", "w2", "w3"], ["alt"], ["rot"]] }, null, jetzt), alle = (z) => z.flatMap((x) => (x.glieder || [x]).map((y) => y.id));
+    expect(f.woche.anzahl).toBe(2); expect(alle(f.woche.zeilen).sort()).toEqual(["rot", "w1", "w2", "w3"]); expect(f.heute.anzahl).toBe(1); expect(Object.values(f).flatMap((x) => alle(x.zeilen))).toHaveLength(8);
+  });
   it("die Dimension trägt nur, was noch kommt : nichts Überfälliges, nichts ohne Datum", () => {
-    const d = vorschauDimension(liste, bei("verwaltung"), jetzt).map((x) => x.id); expect(d).not.toContain("alt"); expect(d).not.toContain("ohne"); expect(d).not.toContain("weit"); expect(d).toContain("w1"); expect(d).toContain("m");
+    const d = vorschauDimension(liste, bei("verwaltung"), jetzt).flatMap((x) => x.eintraege.map((y) => y.id)); expect(d).not.toContain("alt"); expect(d).not.toContain("ohne"); expect(d).not.toContain("weit"); expect(d).toContain("w1"); expect(d).toContain("m");
   });
   it("die Fenster sagen, von wann bis wann", () => { expect(fensterText("woche", jetzt)).toBe("Do 10.01.2030 bis Di 15.01.2030"); expect(fensterText("monat", jetzt)).toBe("Mi 16.01.2030 bis Do 07.02.2030"); expect(fensterText("heute", jetzt)).toBe(""); });
   it("der Schirm : jede Zeile ist ein Knopf, « Ohne Datum » öffnet sich, was fehlt, wird gesagt", () => {

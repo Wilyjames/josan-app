@@ -3,6 +3,8 @@
 import { createContext, useContext } from "react";
 
 export const LageBestand = createContext(null);
+/** CSS-BUERO (26.12.2026) : « Keine Kette wartet auf dich » plus haut, « Laufende Abläufe 3 » plus bas. Les Abläufe de la liste commune, { liste, oeffnen } ; null hors de la Lage neuve. */
+export const LageAblaeufe = createContext(null);
 /** JUMEAU-2 (25.12.2026) : oben « zuständig sind andere », darunter « Deine Aufgaben » für dieselben Zeilen. Gehört keine Zeile der Person, heißt die Liste, was sie ist. */
 export const LageFremd = createContext(false);
 export const aufgabenTitel = (fremd) => (fremd ? "Das siehst du mit" : "Deine Aufgaben");

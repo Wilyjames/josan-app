@@ -28,16 +28,16 @@ function Gruppe({ e, oeffnen }) {
   const [offen, setOffen] = useState(false), tage = [...new Set(e.glieder.map((x) => x.bis).filter(Boolean))];
   return (<>
     <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-gruppe={e.glieder.length} aria-expanded={offen} onClick={() => setOffen((x) => !x)}>
-      <span><b>{e.glieder.length} × {tt(e.was)}</b><small>{[tage.length ? `${tt(ueberfaellig(e) ? "seit" : tage.length > 1 ? "zuerst bis" : "bis")} ${tt(e.glieder.find((x) => x.bis).bis)}` : null, tt(offen ? "Weniger zeigen" : "Alle zeigen")].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">{offen ? "⌃" : "⌄"}</i>
+      <span><b>{tt(e.was)}</b><small>{[`${e.glieder.length} ${tt("Fälle")}`, tage.length ? `${tt(ueberfaellig(e) ? "seit" : tage.length > 1 ? "zuerst bis" : "bis")} ${tt(e.glieder.find((x) => x.bis).bis)}` : null, tt(offen ? "Weniger zeigen" : "Alle zeigen")].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">{offen ? "⌃" : "⌄"}</i>
     </button></li>
     {offen ? e.glieder.map((x) => <Zeile key={x.id} e={x} oeffnen={oeffnen} inGruppe />) : null}
   </>);
 }
-function Zeilen({ zeilen, oeffnen }) {
+function Zeilen({ zeilen, zahl, oeffnen }) {
   const [alle, setAlle] = useState(false), sicht = alle ? zeilen : zeilen.slice(0, REIHEN);
   return (<>
     <ul className="lgn-reihen">{sicht.map((e) => (e.glieder ? <Gruppe key={e.id} e={e} oeffnen={oeffnen} /> : <Zeile key={e.id} e={e} oeffnen={oeffnen} />))}</ul>
-    {zeilen.length > sicht.length ? <ZnKnopf onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({zeilen.length})</ZnKnopf> : null}
+    {zeilen.length > sicht.length ? <ZnKnopf onClick={() => setAlle(true)}>{tt("Alle zeigen")}{zahl === zeilen.length ? ` (${zahl})` : ""}</ZnKnopf> : null}
   </>);
 }
 
@@ -49,7 +49,7 @@ export default function Vorschau({ liste, kommt, jetzt, oeffnen }) {
     <ZnAbschnitt titel={tt("Was kommt")} data-anker="lage.horizonte">
       <div className="lgn-reiter" role="tablist">{REITER.map(knopf)}</div>
       {fenster ? <p className="zn-satz" data-anker="lage.horizonte.fenster">{fenster}</p> : null}
-      {!liste.gelesen ? <p className="zn-satz">{tt("nicht gelesen")}</p> : l.length ? <Zeilen key={an} zeilen={l} oeffnen={oeffnen} /> : <p className="zn-satz">{tt(fehlt.length || laedt.length ? LUECKE_TEXT : "Dafür ist nichts offen.")}</p>}
+      {!liste.gelesen ? <p className="zn-satz">{tt("nicht gelesen")}</p> : l.length ? <Zeilen key={an} zeilen={l} zahl={F[an].anzahl} oeffnen={oeffnen} /> : <p className="zn-satz">{tt(fehlt.length || laedt.length ? LUECKE_TEXT : "Dafür ist nichts offen.")}</p>}
       {liste.gelesen && fehlt.length ? <p className="zn-satz" data-anker="lage.horizonte.fehlt">{tt("Nicht gelesen")}: {fehlt.map((x) => tt(x)).join(", ")}</p> : null}
       {liste.gelesen && laedt.length ? <p className="zn-satz" role="status" data-anker="lage.horizonte.laedt">{tt("Wird geladen …")} {laedt.map((x) => tt(x)).join(", ")}</p> : null}
       {NEBEN.some(([id]) => F[id].anzahl) ? <div className="lgn-reiter lgn-reiter-neben">{NEBEN.filter(([id]) => F[id].anzahl).map(knopf)}</div> : null}

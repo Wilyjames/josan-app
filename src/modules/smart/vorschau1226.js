@@ -26,6 +26,7 @@ import { siehtAltAntrag } from "../antraege/logic.js";
 import { berlinJetzt, bisText, tagWort } from "../zwillingNeu/kern/zeit.js";
 import { HORIZONT } from "../../lib/smart/lage.js";
 import { DIMENSION, dimensionVonRegel } from "../../lib/smart/dimensionen.js";
+import { sachenVon, sachenZahl } from "./lageListe.js";
 
 export const VORSCHAU_1226 = "smart:vorschau_1226";
 export function vorschauAn() { try { return schalterAn(VORSCHAU_1226) === true; } catch { return false; } }
@@ -110,7 +111,10 @@ export const vorschauPlanMerken = (profil, plan) => { PLAN = { profil, plan }; }
 export const vorschauPlan = (profil) => (PLAN && PLAN.profil === profil ? PLAN.plan : null);
 
 const abstand = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
-const fach = (e, heute) => { if (!e.tag) return HORIZONT.OHNE; const d = abstand(heute, e.tag); return d <= 0 ? HORIZONT.HEUTE : d <= WOCHE_BIS ? HORIZONT.WOCHE : d <= MONAT_BIS ? HORIZONT.MONAT : HORIZONT.SPAETER; };
+/** Was noch kommt, in derselben Form wie die Sachen der Liste (sachenVon, lageListe.js). */
+const kommtSachen = (kommt) => L(kommt && kommt.zeilen).map((e) => ({ id: e.id, eintraege: [e], n: 1, dazu: true, danach: false }));
+const ersterTag = (x) => x.eintraege.map((e) => s(e.tag)).filter(Boolean).sort()[0] || null;
+const fach = (tag, heute) => { if (!tag) return HORIZONT.OHNE; const d = abstand(heute, tag); return d <= 0 ? HORIZONT.HEUTE : d <= WOCHE_BIS ? HORIZONT.WOCHE : d <= MONAT_BIS ? HORIZONT.MONAT : HORIZONT.SPAETER; };
 const rot = (e) => e.schwere === "rot" || e.dringend;
 
 /**
@@ -120,9 +124,10 @@ const rot = (e) => e.schwere === "rot" || e.dringend;
  */
 export function vorschauFaecher(liste, kommt, jetzt) {
   const heute = berlinJetzt(jetzt).tag, aus = Object.fromEntries(Object.values(HORIZONT).map((h) => [h, []]));
-  for (const e of [...L(liste && liste.eintraege), ...L(liste && liste.danach), ...L(kommt && kommt.zeilen)]) aus[fach(e, heute)].push(e);
-  for (const h of [HORIZONT.WOCHE, HORIZONT.MONAT, HORIZONT.SPAETER]) aus[h] = aus[h].map((e, i) => [e, i]).sort(([a, i], [b, j]) => rot(b) - rot(a) || a.tag.localeCompare(b.tag) || (b.rang || 0) - (a.rang || 0) || i - j).map(([e]) => e);
-  return Object.fromEntries(Object.entries(aus).map(([h, l]) => [h, { anzahl: l.length, zeilen: zusammen(l) }]));
+  // gezählt wie der Satz oben (« Bei dir liegen 34 Sachen ») : eine Sache mit vier Fällen ist eine, an ihrem ersten Tag ; jeder Fall behält seine Zeile
+  const zahl = {}; for (const x of [...sachenVon(liste || {}), ...kommtSachen(kommt)]) { const h = fach(ersterTag(x), heute); aus[h].push(...x.eintraege); (zahl[h] ||= []).push(x); }
+  for (const h of [HORIZONT.WOCHE, HORIZONT.MONAT, HORIZONT.SPAETER]) aus[h] = aus[h].map((e, i) => [e, i]).sort(([a, i], [b, j]) => rot(b) - rot(a) || s(a.tag || "9").localeCompare(s(b.tag || "9")) || (b.rang || 0) - (a.rang || 0) || i - j).map(([e]) => e);
+  return Object.fromEntries(Object.entries(aus).map(([h, l]) => [h, { anzahl: sachenZahl(zahl[h]), zeilen: zusammen(l) }]));
 }
 /** Ab drei gleichen Sachen : eine Zeile mit ihren Gliedern, am Platz der ersten. */
 function zusammen(l) {
@@ -134,6 +139,7 @@ export const fensterText = (h, jetzt) => { const heute = berlinJetzt(jetzt).tag,
 /** Die Dimension « Fehlt in den nächsten Tagen » : was noch bevorsteht, nicht, was schon überfällig ist oder kein Datum hat. */
 export function vorschauDimension(liste, kommt, jetzt) {
   const heute = berlinJetzt(jetzt).tag, bis = berlinTagPlus(heute, MONAT_BIS);
-  return [...L(liste && liste.eintraege), ...L(liste && liste.danach)].filter((e) => e.art !== "ablauf" && dimensionVonRegel(e.regel).id === DIMENSION.VORSCHAU && e.tag && e.tag >= heute && e.tag <= bis)
-    .concat(L(kommt && kommt.zeilen)).sort((a, b) => rot(b) - rot(a) || a.tag.localeCompare(b.tag));
+  const vorn = (e) => e.art !== "ablauf" && dimensionVonRegel(e.regel).id === DIMENSION.VORSCHAU && e.tag && e.tag >= heute && e.tag <= bis, dringend = (x) => x.eintraege.some(rot);
+  return sachenVon(liste || {}).map((x) => ({ ...x, eintraege: x.eintraege.filter(vorn) })).filter((x) => x.eintraege.length).map((x) => ({ ...x, id: x.eintraege[0].id }))
+    .concat(kommtSachen(kommt)).sort((a, b) => dringend(b) - dringend(a) || ersterTag(a).localeCompare(ersterTag(b)));
 }
