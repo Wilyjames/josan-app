@@ -65,7 +65,7 @@ const FIGUR = R("(?:frage|thema|problem\\w*|sorge|zeit|frist|termin\\w*|chef|gel
 /** Welche Lage : « gleis », « zug », « strom » … oder null. */
 export function gefahrLage(roh) {
   const ganz = String(roh || "").trim(); if (!ganz || ganz.length > 300 || /^[^:]{2,90}:\s/u.test(ganz) && !/^\s*(?:hilfe|notfall|achtung|dringend)\s*:/iu.test(ganz)) return null;
-  const f = flach(ganz).replace(/[,;!.]+/gu, " ").replace(/\s+/gu, " ").replace(/(?:und\s+)?(?:was|wat|wos|wo)\s+(?:soll|muss|kann|tun|mach\w*)\s+(?:ich|ick|i|isch|wir|mir|mer|ma)(?:\s+(?:jetzt|da|nun|tun|machen|macha))*$/u, " ").trim(); if (f.split(" ").length < 3 || FRAGT.test(f) || NIE.test(f) || WENN.test(f) || FIGUR.test(f)) return null;
+  const f = flach(ganz).replace(/weit und breit/gu, " ").replace(/[,;!.]+/gu, " ").replace(/\s+/gu, " ").replace(/(?:und\s+)?(?:was|wat|wos|wo)\s+(?:soll|muss|kann|tun|mach\w*)\s+(?:ich|ick|i|isch|wir|mir|mer|ma)(?:\s+(?:jetzt|da|nun|tun|machen|macha))*$/u, " ").trim(); if (f.split(" ").length < 3 || FRAGT.test(f) || NIE.test(f) || WENN.test(f) || FIGUR.test(f)) return null;
   const jetzt = HART.test(f); if (VORBEI.test(f) || (FRUEHER.test(f) && !jetzt) || (SPAETER.test(f) && !R("hilfe|achtung|schnell|obwohl|trotz").test(f) && !(jetzt && BLEIBT.test(f)))) return null;
   for (const art of ["mensch", "gas", "feuer", "strom", "zug", "gleis", "schiene", "lose", "voll", "warnung", "beinahe"]) {
     if (!eins(LAGE[art], f)) continue;
@@ -91,6 +91,8 @@ const WAR = /(?:^|\s)(?:stand|standen|war|waren|lief|liefen|lag|lagen|ging|ginge
 export const gefaehrlicherFund = (s) => /(?:^|\s)(?:\p{L}*granaten?|(?:flieger)?bomben?|munition|blindgänger|sprengkörper|sprengstoff)(?!\p{L})/iu.test(s) && /(?:^|\s)(?:liegt|liegen|gefunden|sieht|ausgegraben|ausgebaggert|entdeckt|steckt)(?!\p{L})/iu.test(s) && !/\?\s*$|^(?:schreib|sag|frag)\p{L}*\s/iu.test(s);
 /** « hat an Kratzer an da Seitn » : ein Schaden am Lack, kein Mensch in Gefahr. */
 const NUR_LACK = /(?:^|\s)(?:kratzer|kratza|delle|beule|schramme)(?!\p{L})(?!.*(?:blut|verletz|unfall|gleis|brems|strom|kopf|arm|bein|hand))/iu;
+/** MA-3b 26.12 : « von Enno weit und breit keine Spur, obwohl die Schicht längst läuft » : er ist nicht zur Schicht gekommen. */
+const NICHT_ERSCHIENEN = /^vo[nm]\s+(?:(?:dem|der)\s+)?\p{L}+(?:\s+\p{L}+)?\s+(?:ist\s+|noch\s+|immer\s+noch\s+|weit\s+und\s+breit\s+)*(?:keine\s+spur|nichts\s+zu\s+(?:sehen|hören))(?:[\s,]+(?:und|obwohl|dabei)\s(?!.*(?:gleis|zug|bagger|kran|grube|loch|wasser|schacht|graben|strom|eingestürzt|verschüttet|gefallen|schreit|blut)).*)?$/iu;
 export function gefahrHoeren(roh, { rolle = null, namen = [] } = {}) {
   const s = kern(roh); if (!s || vorbei.has(s) || s.length > 400) return null; const ruf = /^Gefahr: (.+)$/su.exec(s); if (ruf) return { art: gefahrLage(ruf[1]) || "allgemein" }; if (FEST.test(s) && !RUF.test(s)) return null;
   if (/(?:keiner|keinem|niemand\p{L}*|nix|nichts|nischt)\s+(?:ist\s+|is\s+)?(?:schlimmes\s+)?(?:verletzt|passiert|kaputt)/iu.test(s) && !/fast|beinah|haar|knapp/iu.test(s) || /^(?:mein|unser|der)?\s*(?:zug|bus|bahn|ice)\s+(?:steht|hängt|fällt|hat|kommt)\s.*(?:stunden?|minuten?|min|verspätung|aus)$/iu.test(s)) return null;
@@ -100,6 +102,7 @@ export function gefahrHoeren(roh, { rolle = null, namen = [] } = {}) {
     if (/(?:^|\s)(?:müd\p{L}*|miad\p{L}*|mied|meed|sekundenschlaf|einschlaf\p{L}*|eingeschlafen|eingenickt|aug\p{L}*\s+(?:\p{L}+\s+)?zu\p{L}*)(?!\p{L})/iu.test(s) && /(?:^|\s)(?:am\s+steuer|beim\s+fahren|(?:mit\s+(?:dem|m)\s+)?(?:auto|bus|wagen|sprinter)\s+(?:zu\s+)?fahr\p{L}*|weiter\s?fahr\p{L}*|heim\s?fahr\p{L}*|auf\s+der\s+autobahn|fahr\p{L}*\s+(?:ich|grad|gerade))(?!\p{L})/iu.test(s) && !/(?:^|\s)(?:wecker|gestern|letzte\p{L}*)(?!\p{L})/iu.test(s)) return { art: "muede" };
     if (/(?:^|\s)(?:alkoholfahne|(?:hat|riecht)\s+(?:(?:ne|eine|total|voll|stark)\s+)*(?:fahne|nach\s+(?:alkohol|schnaps|bier)))(?!\p{L})/iu.test(s)) return { art: "voll" };
   }
+  if (NICHT_ERSCHIENEN.test(s) && !gefahrLage(roh) && !F_LEID.test(s)) return null;
   if (NUR_LACK.test(s) && !gefahrLage(roh) && !F_LEID.test(s)) return null;
   const p = klingtNachGefahr(roh, namen), draussen = !rolle || rolle === "teamleiter", lage = !draussen && WAR.test(roh) && !/(?:^|\s)(?:jetzt|gerade|immer\s+noch)(?=\s|$)/iu.test(roh) ? null : gefahrLage(roh); if (lage && p >= OHR.lage) return { art: lage };
   if (!draussen) return p >= OHR.buero && !/\?\s*$/u.test(s) ? { art: "allgemein" } : null; const ab = /\?\s*$|^(?:wer|wen|wie|wann|wo|warum|welche\p{L}*|darf|kann|kriegt?|bekomm\p{L}*|muss)\s/iu.test(s) ? 0.15 : s.split(/\s+/u).length < 5 ? 0.12 : 0;   // vier Wörter sagen dem Ohr wenig
