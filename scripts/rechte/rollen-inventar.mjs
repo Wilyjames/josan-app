@@ -86,7 +86,7 @@ export function ohneKommentare(src) {
 export function gleicherNameOhneRollen(quelle, name, konstanten) {
   const n = name.replace(/\$/g, "\\$");
   if (new RegExp(String.raw`import\s[^;]*?\{[^}]*(?<![\w$])${n}(?![\w$])[^}]*\}\s*from`).test(quelle)) return false;
-  const werte = [...quelle.matchAll(new RegExp(String.raw`(?:(?:const|let|var)\s+|[,(]\s*)${n}\s*=(?![=>])([\s\S]{0,600})`, "g"))].map((m) => m[1]);
+  const werte = [...quelle.matchAll(new RegExp(String.raw`(?:(?:const|let|var)\s+|[,(]\s*)${n}\s*=(?![=>])(?=([\s\S]{0,600}))`, "g"))].map((m) => m[1]);
   if (!werte.length) return false;
   const rolle = new RegExp(LIT), liste = new RegExp(String.raw`(?:(?<![\w$.])|\.\.\.)(?:${[...konstanten.keys()].filter((k) => k !== name && k.length > 3).map((k) => k.replace(/\$/g, "\\$")).join("|") || "(?!)"})(?![\w$])`);
   return werte.every((w) => { const eigen = w.split(/;|,\s*[A-Za-z_$][\w$]*\s*=(?![=>])/)[0]; return !rolle.test(eigen) && !liste.test(eigen); });

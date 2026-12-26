@@ -912,6 +912,7 @@ export const NEXT_APP = Object.freeze([
 export const SPERRE_1223 = Object.freeze({
   // A6 lot 15 (23.12) : l'onglet ouvert reste visible
   "src/modules/unterkunft/components/UnterkunftBereich.jsx": Object.freeze([
+    Object.freeze(["import \"../rundeUk1226.css\"; ", ""]),   // 26.12 (CSS-BUERO, tour des photos) : la feuille de la Runde, rien d'autre
     // 25.12 (Ordre du Chef) : die gewählte Woche ändert jeden Reiter mit Datum ; bewiesen von gemeinsam/__tests__/woche-oben-module-1225
     Object.freeze(["import { kopfWocheVon } from \"../../kraftstoff/kopfWoche1225.js\"; ", ""]),
     Object.freeze(["const MIT_WOCHE = new Set([\"entscheidung\", \"zuordnungen\", \"vertraege\"]); ", ""]),

@@ -33,7 +33,7 @@ export default function KonstatMonat({ wochen = [], monat, darf = false, wer = "
   if (!alle.length && !fertig) return null;
   return (
     <div className="km-block no-print" data-anker="lohn-konstat-monat" aria-busy={laeuft || undefined}>
-      {alle.length > 0 && <p className="km-satz"><b>{alle.length} {tt(alle.length === 1 ? "bestätigte Schicht ohne Feststellung" : "bestätigte Schichten ohne Feststellung")}</b>{", "}{std(alle.reduce((n, e) => n + (+e.net || 0), 0))} {tt("sind deshalb nicht im Lohn.")}</p>}
+      {alle.length > 0 && <p><b>{alle.length} {tt(alle.length === 1 ? "bestätigte Schicht ohne Feststellung" : "bestätigte Schichten ohne Feststellung")}</b>{", "}{std(alle.reduce((n, e) => n + (+e.net || 0), 0))} {tt("sind deshalb nicht im Lohn.")}</p>}
       {fertig && <p className="km-fertig" role="status"><span>{fertig.text}</span>{fertig.posten.length > 0 && <button type="button" className="btn-ghost sm" disabled={laeuft} onClick={zurueck}>{tt("Rückgängig")}</button>}</p>}
       {alle.length > 0 && <ul className="km-liste">{wochen.map((w) => (
         <li key={w.tag}>

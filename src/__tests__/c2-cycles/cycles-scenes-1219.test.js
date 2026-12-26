@@ -66,6 +66,8 @@ const ZYKLEN_BEKANNT = {
   "src/lib/assistent/wissen/fragen/leser/dinge1224.js|src/lib/assistent/wissen/fragen/leser/geld1224.js|src/lib/assistent/wissen/fragen/leser/mehrGeld.js": "compte 4 (Wily, lecteurs des questions)",
   "src/modules/assistent/voll1224/kartenWache.js|src/modules/assistent/voll1224/planFrei.js": "compte 4 (Wily)",
   "src/modules/projekte/components/LvLosePanel.jsx|src/modules/projekte/components/NachtragModellPanel.jsx": "compte 1 (projekte)",
+  // 26.12 (Zug 63) : le chat reconnaît un ordre « für mich », et cette lecture reprend la première phrase ; deux fonctions, appelées à l'exécution (« laden » vide, mesuré ci-dessous).
+  "src/modules/wilyChat1225/fuerMich.js|src/modules/wilyChat1225/satz.js": "compte 4 (Wily im Chat)",
 };
 const VERNETZUNG = "src/lib/vernetzung/";   // zone compte 1 : un cycle entièrement dans lib/vernetzung est nommé par son dossier
 const TAGESBERICHT = "src/modules/tagesbericht/";
@@ -123,7 +125,7 @@ describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au cha
 // Nombre de portes relevé le 19.12 sur pose n c66236039a (+ cette garde) : identique sur reprise/c2-sens-essai-n-1219 @16a26fc6fb.
 const PORTES = {
   "src/legacy/App.jsx|src/modules/dateien/SpeicherView.jsx|src/modules/ma/MaPlan.jsx|src/modules/mitteilungen/MsgsView.jsx|src/modules/stammdaten/StammdatenSchirm.jsx": 1,
-  "src/lib/assistent/wissen/fragen/index.js|src/lib/assistent/wissen/fragen/leser/index.js|src/lib/assistent/wissen/fragen/leser/smart.js": 1,
+  "src/lib/assistent/wissen/fragen/index.js|src/lib/assistent/wissen/fragen/leser/index.js|src/lib/assistent/wissen/fragen/leser/smart.js": 2,   // 26.12 (Zug 63) : 2e porte, un autre écran entre par les lecteurs ; « laden » reste vide
   "src/lib/assistent/wissen/fragen/leser/dinge1224.js|src/lib/assistent/wissen/fragen/leser/geld1224.js|src/lib/assistent/wissen/fragen/leser/mehrGeld.js": 3,
   "src/modules/assistent/voll1224/kartenWache.js|src/modules/assistent/voll1224/planFrei.js": 2,
   "src/modules/projekte/components/LvLosePanel.jsx|src/modules/projekte/components/NachtragModellPanel.jsx": 1,
@@ -142,5 +144,6 @@ const PORTES = {
   "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js|src/modules/planspiel1215/lesen/innen/signale.js": 1,   // 24.12 : comme en production
   "src/modules/planspielFassung/direkt/hilfe/luecke.js|src/modules/planspielFassung/direkt/hilfe/orte.js|src/modules/planspielFassung/direkt/lauf.js": 2,   // 24.12 : comme en production
   "src/modules/abwesenheit/trittAn1224.js|src/modules/bestaetigung/logic.js": 2,
+  "src/modules/wilyChat1225/fuerMich.js|src/modules/wilyChat1225/satz.js": 1,
   "src/modules/zwillingZustand/*": 3,
 };
