@@ -1,0 +1,384 @@
+welche leistungsnachweise sind am montag rausgegangen	ln-f8
+wie viele leistungsnachweise hatten wir im november	ln-f11
+was haben wir gestern an kunden verschickt an ln	ln-f8
+wie viele ln haben wir diesen monat insgesamt	ln-f11
+Welche LN gingen am 14. an den Kunden?	ln-f8
+Wie viele LN gab es letzten Monat?	ln-f11
+sind am freitag nachweise rausgegangen und welche	ln-f8
+wieviel nachweise sind im oktober zusammengekommen	ln-f11
+zeig mir die verschickten vom dienstag	ln-f8
+zeig mir die anzahl nachweise vom dezember	ln-f11
+äh welche nachweise hat der kunde gestern gekriegt	ln-f8
+äh wie viele nachweise waren das im september	ln-f11
+wos is heit an ln nausganga	ln-f8
+wia vui ln san des im november gwesn	ln-f11
+versendete leistungsnachweise letzte woche	ln-f8
+anzahl leistungsnachweise letzter monat	ln-f11
+welchen ln haben wir zuletzt geschickt	ln-f8
+wie viele ln machen wir so im monat	ln-f11
+Ist der Nachweis von Testdorf schon beim Kunden?	ln-f8
+Wie viele Nachweise kamen im Monat aus Testdorf?	ln-f11
+ging am mittwoch einer von den nachweisen raus	ln-f8
+wie viele nachweise waren es im august	ln-f11
+wann ging der ln von übungstal an den kunden	ln-f8
+wie viele ln hat übungstal im ganzen november	ln-f11
+wer will gerade einen vorschuss	lohn-f15
+wer hatte dieses jahr den höchsten vorschuss	lohn-f26
+hat enno nach geld gefragt	lohn-f15
+wie viel vorschuss hat enno dieses jahr bekommen	lohn-f26
+Hat Alba einen Vorschuss beantragt?	lohn-f15
+Was war der größte Vorschuss, den Alba je hatte?	lohn-f26
+liegt ein vorschuss von linus da	lohn-f15
+wie oft hatte linus dieses jahr vorschuss	lohn-f26
+welche vorschüsse muss ich noch entscheiden	lohn-f15
+welche vorschüsse gab es letztes jahr	lohn-f26
+wer wartet aufn vorschuss	lohn-f15
+wer hat am meisten vorschuss kriegt	lohn-f26
+da wollt doch einer geld vorab, wer war das	lohn-f15
+da war doch mal ein ganz hoher vorschuss, wie viel war das	lohn-f26
+vorschuss offen	lohn-f15
+vorschuss höchster 2026	lohn-f26
+is no a vorschuss offn vom jaro	lohn-f15
+wia hoch war da höchste vorschuss vom jaro	lohn-f26
+wie viel möchte ida als vorschuss haben	lohn-f15
+wie viel war idas höchster vorschuss	lohn-f26
+ist der vorschuss von enno schon durch	lohn-f15
+wie viele vorschüsse waren es im sommer	lohn-f26
+wer braucht noch geld vor dem lohn	lohn-f15
+wie viel haben wir letztes jahr an vorschuss gezahlt	lohn-f26
+wie viele stunden hat enno an feiertagen gearbeitet	lohn-f22
+wie viele tage hat enno urlaub genommen	pers-f34
+wer war an weihnachten im einsatz	lohn-f22
+wer hat an weihnachten urlaub genommen	pers-f34
+Hat Alba am Feiertag gearbeitet?	lohn-f22
+Hat Alba schon Urlaub genommen?	pers-f34
+feiertagsstunden von linus	lohn-f22
+urlaubstage von linus bisher	pers-f34
+sonntagsstunden ida november	lohn-f22
+genommener urlaub ida november	pers-f34
+wie oft musste jaro sonntags raus	lohn-f22
+wie oft hatte jaro frei genommen	pers-f34
+äh der enno der hat doch am feiertag geschafft wie lang	lohn-f22
+äh der enno der hat doch urlaub gehabt wie lang	pers-f34
+wer hat am 3 oktober geschafft	lohn-f22
+wer hatte im oktober schon urlaub	pers-f34
+hod da linus am sonntag garbat	lohn-f22
+hod da linus scho urlaub ghabt	pers-f34
+wie viel hat alba an sonn und feiertagen gemacht	lohn-f22
+wie viel urlaub hat alba dieses jahr schon weg	pers-f34
+stunden am ersten mai wer	lohn-f22
+tage urlaub im mai wer	pers-f34
+hat jemand allerheiligen gearbeitet	lohn-f22
+hat jemand allerheiligen urlaub eingetragen gehabt	pers-f34
+wie viele nächte war enno im hotel	nb-f3
+wie voll waren die hotels im november	unt-f19
+wie oft hat alba auswärts geschlafen	nb-f3
+wie gut waren unsere häuser ausgelastet	unt-f19
+hotelnächte von linus letzten monat	nb-f3
+auslastung der unterkünfte letzten monat	unt-f19
+Wie viele Nächte hat Jaro in der Pension Probe geschlafen?	nb-f3
+Wie viele Nächte waren in der Pension Probe insgesamt belegt?	unt-f19
+wie lang war ida in der wohnung	nb-f3
+wie stark war die wohnung belegt	unt-f19
+nächte linus oktober	nb-f3
+nächte gesamt oktober alle häuser	unt-f19
+wia vui nächt war da enno furt	nb-f3
+wia voll war d pension im november	unt-f19
+äh wie viele nächte hatte der jaro denn im hotel jetzt	nb-f3
+äh wie viel prozent waren denn im hotel belegt	unt-f19
+hat alba im november auswärts übernachtet und wie oft	nb-f3
+waren im november viele betten leer	unt-f19
+übernachtungen enno dieses jahr	nb-f3
+belegung häuser dieses jahr	unt-f19
+wie viele nächte steht linus in der unterkunft drin	nb-f3
+wie viel stand in den unterkünften leer	unt-f19
+wie oft musste ida woanders schlafen	nb-f3
+lohnt sich die pension bei der belegung	unt-f19
+was hat enno letzte woche gemacht	frei-f1
+wie viele stunden hat enno diesen monat gemacht	plan-f40
+wo war alba letzte woche überall	frei-f1
+wie viel hat alba im november gearbeitet	plan-f40
+Welche Schichten hatte Linus vorige Woche?	frei-f1
+Wie viele Schichten hatte Linus im November?	plan-f40
+auf welchen baustellen war jaro vergangene woche	frei-f1
+auf wie viele stunden kommt jaro im dezember	plan-f40
+was stand bei ida letzte woche im plan	frei-f1
+was hat ida diesen monat an stunden	plan-f40
+letzte woche enno wo	frei-f1
+dieser monat enno stunden	plan-f40
+wos hod da linus de letzt woch gmacht	frei-f1
+wia vui stund hod da linus den monat	plan-f40
+äh sag mal was hat alba so letzte woche gemacht	frei-f1
+äh sag mal wie viele stunden hat alba so im monat	plan-f40
+wo hat jaro am dienstag gearbeitet	frei-f1
+wie viele stunden hat jaro bis dienstag im monat zusammen	plan-f40
+mit welcher schicht war ida letzte woche dran	frei-f1
+mit wie vielen stunden ist ida diesen monat dran	plan-f40
+hat enno letzte woche in testdorf gearbeitet	frei-f1
+wie viele stunden hat enno im monat in testdorf	plan-f40
+zeig linus seine letzte woche	frei-f1
+zeig linus seine monatsstunden	plan-f40
+welche nachweise liegen schon über zwei wochen	frei-f3
+welche nachweise haben wir vor zwei wochen verschickt	ln-f8
+gibt es alte ln die noch rumliegen	frei-f3
+gibt es ln die schon beim kunden sind	ln-f8
+Welche LN sind älter als 14 Tage?	frei-f3
+Welche LN gingen in den letzten 14 Tagen raus?	ln-f8
+was liegt am längsten bei den leistungsnachweisen	frei-f3
+was ging als letztes an leistungsnachweisen raus	ln-f8
+ln älter als drei wochen	frei-f3
+ln verschickt letzte drei wochen	ln-f8
+die ganz alten nachweise bitte	frei-f3
+die verschickten nachweise bitte	ln-f8
+wos liegt do no an oide ln	frei-f3
+wos is do scho nausgschickt an ln	ln-f8
+äh wer muss den nachweis von testdorf noch schicken	frei-f3
+äh wann wurde der nachweis von testdorf geschickt	ln-f8
+welcher ln hängt seit anfang des monats	frei-f3
+welcher ln ging anfang des monats raus	ln-f8
+wer schuldet uns noch den ln von musterstadt	frei-f3
+wer hat den ln von musterstadt bekommen	ln-f8
+nachweise von vor weihnachten die noch offen sind	frei-f3
+nachweise die vor weihnachten zum kunden gingen	ln-f8
+hängt noch was altes bei den nachweisen	frei-f3
+ist heute was raus bei den nachweisen	ln-f8
+stimmt der betrag auf dem tankbeleg nicht	fuel-f5
+fehlt noch ein tankbeleg für den lohn	lohn-f7
+wo passt beleg und antrag beim tanken nicht zusammen	fuel-f5
+wo fehlt der beleg noch für die abrechnung	lohn-f7
+Welche Tankbelege sind auffällig?	fuel-f5
+Welche Tankbelege fehlen noch?	lohn-f7
+hat enno mehr getankt als auf der quittung steht	fuel-f5
+hat enno die quittung noch nicht abgegeben	lohn-f7
+differenz beim sprit	fuel-f5
+belege fehlen beim lohn	lohn-f7
+wer hat doppelt getankt	fuel-f5
+wer hat noch keinen beleg gebracht	lohn-f7
+äh beim tanken da stimmt doch was nicht	fuel-f5
+äh für die abrechnung da fehlt doch noch was	lohn-f7
+is do beim sprit wos komisch	fuel-f5
+fehlt do beim lohn no a beleg	lohn-f7
+der beleg von linus hat einen anderen betrag	fuel-f5
+der beleg von linus ist nicht da	lohn-f7
+betrag weicht ab beim tankbeleg	fuel-f5
+beleg liegt nicht vor für abrechnung	lohn-f7
+zu viel abgerechnet beim diesel wer	fuel-f5
+zu wenig unterlagen für die abrechnung bei wem	lohn-f7
+gibt es komische tankungen	fuel-f5
+gibt es offene belege vor dem lohnlauf	lohn-f7
+was hätte schon zurück sein müssen	mat-f2
+was ist schon am längsten draußen	mat-f14
+wer hat sein material nicht rechtzeitig gebracht	mat-f2
+wer hat sein material schon am längsten	mat-f14
+Welche Rückgaben sind überfällig?	mat-f2
+Welche Ausgabe ist die älteste?	mat-f14
+ist der wagenheber zu spät dran	mat-f2
+seit wann ist der wagenheber draußen	mat-f14
+rückgabe überfällig testdorf	mat-f2
+längste ausleihe testdorf	mat-f14
+was müsste längst wieder im lager sein	mat-f2
+was ist seit ewigkeiten nicht mehr im lager	mat-f14
+wos ghört scho lang wieda zruck	mat-f2
+wos is am längsten furt	mat-f14
+äh wer ist mit der rückgabe drüber	mat-f2
+äh wer hat denn das älteste teil draußen	mat-f14
+frist fürs zurückbringen vorbei bei wem	mat-f2
+wie lange sind die leuchten schon unterwegs	mat-f14
+material das nicht zurückgekommen ist	mat-f2
+material das am längsten weg ist	mat-f14
+enno hätte den bohrer am freitag bringen sollen, ist er da	mat-f2
+enno hat den bohrer seit wann	mat-f14
+welche sachen sind über der zeit	mat-f2
+welche sachen sind am längsten ausgegeben	mat-f14
+welches material wurde als fehlend gemeldet	mat-f5
+welche mängel sind gemeldet	qm-f1
+was ist nicht angekommen	mat-f5
+was ist nicht in ordnung und noch offen	qm-f1
+Wer hat gemeldet, dass Material fehlt?	mat-f5
+Wer hat eine Abweichung gemeldet?	qm-f1
+hat jemand die handschuhe nicht bekommen	mat-f5
+hat jemand einen mangel aufgeschrieben	qm-f1
+lieferung fehlt testdorf	mat-f5
+mangel offen testdorf	qm-f1
+da hat einer gesagt die sachen sind nie angekommen	mat-f5
+da hat einer gesagt die absperrung ist nicht richtig	qm-f1
+wos is ned okemma	mat-f5
+wos is no offn bei de mängel	qm-f1
+äh welche ausgabe wurde nicht bestätigt weil nichts da war	mat-f5
+äh welche abweichung ist noch nicht bearbeitet	qm-f1
+bei wem fehlt das ausgegebene material	mat-f5
+bei wem liegt noch eine abweichung	qm-f1
+material nicht erhalten	mat-f5
+qualität nicht erfüllt	qm-f1
+enno sagt er hat die jacke nie gekriegt	mat-f5
+enno sagt die sicherung war mangelhaft	qm-f1
+gibt es meldungen über fehlende sachen	mat-f5
+gibt es offene meldungen in der qualität	qm-f1
+was ist letztes mal in testdorf schiefgegangen	sm-f14
+was ist in testdorf noch offen an mängeln	qm-f1
+gab es in musterstadt schon mal ärger	sm-f14
+gibt es in musterstadt gerade einen mangel	qm-f1
+Was lief beim letzten Einsatz in Übungstal falsch?	sm-f14
+Welche Abweichungen sind in Übungstal offen?	qm-f1
+worauf müssen wir in testdorf achten nach dem letzten mal	sm-f14
+was müssen wir in der qualität noch abarbeiten	qm-f1
+probleme letztes mal testdorf	sm-f14
+probleme offen qualität	qm-f1
+was ist da früher schon passiert in musterstadt	sm-f14
+was ist da noch nicht erledigt bei den abweichungen	qm-f1
+wos war letzts moi in übungstal los	sm-f14
+wos is no offn beim qm	qm-f1
+äh in testdorf da war doch mal was	sm-f14
+äh in testdorf da ist doch noch ein mangel offen	qm-f1
+was haben wir aus dem letzten mal in musterstadt gelernt	sm-f14
+was hat die prüfung noch offen gelassen	qm-f1
+ist in übungstal schon mal was passiert	sm-f14
+ist in übungstal noch eine maßnahme offen	qm-f1
+fehler vom letzten einsatz testdorf	sm-f14
+fehler ohne maßnahme	qm-f1
+wie war das letzte mal in musterstadt gab es probleme	sm-f14
+wie viele abweichungen haben wir noch	qm-f1
+bei welchen schichten fehlt der treffpunkt	nb-f14
+bei welcher schicht geht es am frühesten los	nb-f2
+ist der treffpunkt für morgen eingetragen	nb-f14
+wann ist morgen beginn	nb-f2
+Wo ist kein Treffpunkt hinterlegt?	nb-f14
+Wo fangen wir morgen um sechs an?	nb-f2
+fehlt bei testdorf noch der treffpunkt	nb-f14
+wann geht es in testdorf los	nb-f2
+treffpunkt nicht eingetragen welche	nb-f14
+uhrzeit morgen welche	nb-f2
+hat jede baustelle einen treffpunkt drin	nb-f14
+hat jede baustelle die gleiche uhrzeit	nb-f2
+is da treffpunkt fia morgn scho drin	nb-f14
+wann fang ma morgn o	nb-f2
+äh fehlen noch angaben für morgen so treffpunkt und so	nb-f14
+äh von wann bis wann geht das morgen	nb-f2
+welche angaben sind noch leer im plan	nb-f14
+welche schicht geht am längsten	nb-f2
+wurde für montag ein treffpunkt gespeichert	nb-f14
+bis wann geht die schicht am montag	nb-f2
+wo muss ich noch den treffpunkt nachtragen	nb-f14
+wann muss ich morgen fertig sein	nb-f2
+welche daten fehlen noch für übungstal	nb-f14
+welche zeiten gelten in übungstal	nb-f2
+wer macht bei uns den lohn	pers-f13
+seit wann macht ida bei uns mit	pers-f15
+wer ist im büro für den fuhrpark da	pers-f13
+wer ist seit letztem jahr da	pers-f15
+Wer kümmert sich um die Unterkünfte?	pers-f13
+Wie lange ist Jaro schon in der Firma?	pers-f15
+an wen wende ich mich wegen material	pers-f13
+an welchem tag hat linus angefangen	pers-f15
+zuständig rechnungen	pers-f13
+eintritt enno	pers-f15
+was macht alba im büro	pers-f13
+seit wann ist alba im büro	pers-f15
+wer is bei uns fias personal zuständig	pers-f13
+wia lang is da linus scho bei uns	pers-f15
+äh wer war nochmal für die nachweise zuständig	pers-f13
+äh wann war nochmal der erste tag von enno	pers-f15
+wen ruf ich an wenn was mit dem lohn ist	pers-f13
+welchen vertrag hat ida	pers-f15
+wer hat welche aufgabe im büro	pers-f13
+wer hat welches eintrittsdatum	pers-f15
+wofür ist jaro verantwortlich	pers-f13
+wie lange arbeitet jaro schon hier	pers-f15
+ansprechpartner urlaub	pers-f13
+vertragsart linus	pers-f15
+zu welchem kunden gehört testdorf	plan-f19
+zu welchem projekt gehört testdorf	pro-f10
+für wen arbeiten wir in musterstadt	plan-f19
+für welches projekt läuft musterstadt	pro-f10
+Welche A-Nummer hat Übungstal?	plan-f19
+Welche Baustellen hat Projekt Übung Eins?	pro-f10
+kunde von testdorf	plan-f19
+projekt von testdorf	pro-f10
+wer ist der auftraggeber in musterstadt	plan-f19
+was hängt an projekt übung zwei alles dran	pro-f10
+welche baustellen haben wir für kunde eins	plan-f19
+welche baustellen haben wir in projekt eins	pro-f10
+fia wen schaff ma in übungstal	plan-f19
+wos ghört ois zum projekt übung eins	pro-f10
+äh testdorf das war für welchen kunden	plan-f19
+äh testdorf das war in welchem projekt	pro-f10
+wie ist die auftragsnummer von musterstadt	plan-f19
+ist musterstadt teil von einem projekt	pro-f10
+a nummer testdorf	plan-f19
+projektzuordnung testdorf	pro-f10
+welche baustelle ist für kunde zwei	plan-f19
+welche baustelle ist ohne projekt	pro-f10
+wem gehört die baustelle übungstal	plan-f19
+wo gehört die baustelle übungstal dazu	pro-f10
+wem gehört die pension probe	unt-f13
+wo ist die pension probe	unt-f11
+wer vermietet uns das haus	unt-f13
+wo steht das haus	unt-f11
+Wer ist der Vermieter von Haus Übungsblick?	unt-f13
+Wie ist die Adresse von Haus Übungsblick?	unt-f11
+wen ruf ich an wenn die heizung in der wohnung kaputt ist	unt-f13
+wo muss ich hin zur wohnung	unt-f11
+vermieter wohnung modell	unt-f13
+straße wohnung modell	unt-f11
+kontakt vom hausbesitzer pension probe	unt-f13
+hausnummer pension probe	unt-f11
+wem zoin ma des haus	unt-f13
+wo is des haus gnau	unt-f11
+äh mit wem haben wir den vertrag für die wohnung	unt-f13
+äh in welcher straße ist die wohnung	unt-f11
+wie heißt der eigentümer von haus übungsblick	unt-f13
+wie heißt die straße von haus übungsblick	unt-f11
+telefonnummer vom vermieter	unt-f13
+postleitzahl von der unterkunft	unt-f11
+wer hat uns die pension gegeben	unt-f13
+wo liegt die pension	unt-f11
+bei wem beschwere ich mich wegen dem haus	unt-f13
+wohin schicke ich ein paket ins haus	unt-f11
+wann läuft die wohnung aus	unt-f7
+wann ist die schlüsselübergabe	frei-f9
+bis wann haben wir die pension probe	unt-f7
+bis wann muss die pension übergeben sein	frei-f9
+Welcher Mietvertrag endet bald?	unt-f7
+Welche Übergabe steht als Nächstes an?	frei-f9
+endet das haus übungsblick im januar	unt-f7
+ist im januar eine übergabe	frei-f9
+mietende wohnung modell	unt-f7
+übergabetermin wohnung modell	frei-f9
+welche unterkunft fällt nächsten monat weg	unt-f7
+welche unterkunft geben wir nächste woche zurück	frei-f9
+wia lang ham ma de pension no	unt-f7
+wann is d übergabe vo da pension	frei-f9
+äh wann ist denn schluss mit der wohnung	unt-f7
+äh wann ist denn die abnahme von der wohnung	frei-f9
+wie lange läuft der vertrag vom haus noch	unt-f7
+wann treffen wir den vermieter im haus	frei-f9
+gekündigte unterkünfte	unt-f7
+übergaben diese woche	frei-f9
+welche häuser laufen im märz aus	unt-f7
+welche buchung muss verlängert werden	frei-f9
+müssen wir bald aus der pension raus	unt-f7
+wann geben wir die schlüssel von der pension ab	frei-f9
+wer hat das auto umgetragen	dok-f20
+wer hat das auto beschädigt	fz-f21
+wer hat am bus fünf was geändert	dok-f20
+wer hat am bus fünf was kaputt gemacht	fz-f21
+Wer hat die Zuordnung vom Kombi 3 geändert?	dok-f20
+Wer hat den Schaden am Kombi 3 verursacht?	fz-f21
+wer war gestern am fahrzeug dran in der app	dok-f20
+wer hatte gestern einen unfall mit dem fahrzeug	fz-f21
+änderung kastenwagen wer	dok-f20
+schaden kastenwagen wer	fz-f21
+wer hat den tüv termin umgestellt	dok-f20
+wer hat den spiegel abgefahren	fz-f21
+wer hod do wos umgschriebn beim bus	dok-f20
+wer hod do a beuln neigfahrn in den bus	fz-f21
+äh wer hat denn den eintrag gemacht beim kombi	dok-f20
+äh wer hat denn den kratzer gemacht beim kombi	fz-f21
+was wurde heute am fuhrpark geändert	dok-f20
+was ist heute am fuhrpark kaputtgegangen	fz-f21
+seit wann steht das so drin und von wem	dok-f20
+seit wann ist die delle drin und von wem	fz-f21
+wer hat das kennzeichen angepasst	dok-f20
+wer ist mit dem wagen angeeckt	fz-f21
+letzte änderung bus fünf	dok-f20
+letzter schaden bus fünf	fz-f21

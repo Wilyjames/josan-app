@@ -1,7 +1,7 @@
 # Inventaire de tout ce que le Chef a demandé · 24.12., 11:26 au 26.12., 13:55
 Écrit par l'ancien COORD sur l'ordre du Chef (26.12.) et transmis au nouveau COORD. Les numéros renvoient à `CHEF-MOT-POUR-MOT.md`. Les demandes répétées sont réunies en une ligne.
 
-**64 lignes, relues le 26.12. à 17:20 contre le 67b (3f69a399b1a) : 43 ✅ · 17 🟡 en partie · 4 ❌ pas encore visibles en production.**
+**État du 26.12. à 18:30, après le 68 : 65 lignes avec « Wer ist da? » : 44 ✅ · 16 🟡 en partie · 5 ❌ pas encore visibles en production.** (À 17:20, contre le 67b : 43 · 17 · 4 sur 64.)
 « En ligne » veut dire ici : le commit est dans 3f69a399b1a (`git merge-base --is-ancestor`), et la clé est notée allumée par COORD dans cette page. LOTS-RESTES n'a pas accès à la production et n'a pas rejoué les écrans.
 
 Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tiens cette page à jour après chaque train.**
@@ -15,7 +15,7 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 | ✅ | Voir en temps réel tout ce qui se passe, tous les profils | 162 | `zwilling:live_1225` allumée |
 | ✅ | Voir les 5 dernières heures (Live et ville) | 181, 182, 187 | trains 57 et 58 |
 | ✅ | Team intégré dans le Zwilling | 176, 177, 183, 186 | `zwilling:team_1225` allumée |
-| 🟡 | Neuf moteurs précis, optimisés, calibrés | 155, 159, 163 | Calculs corrigés en ligne. Manque : Absicherung 1 120 → 125 ms (dd00a3f7001). **68, LOTS-VILLE** |
+| 🟡 | Neuf moteurs précis, optimisés, calibrés | 155, 159, 163 | Calculs corrigés en ligne. Absicherung plus rapide (dd00a3f7001) **en ligne avec le 68, 17:53**. Manque : contrôle final par SMART-3 et l'arrêt d'une seconde (offeneWochen, JUMEAU-1) |
 | ✅ | Régleur corrigé et calibré ; réglages tous reliés | 127, 135, 163 | 20261224018200 à 018900 en production |
 | ✅ | Moteur « Ziel » compréhensible (avant : « inversé », « Woche ») | 139 à 141 | refait, « Vom Ziel zum Plan » |
 | ✅ | Vollbild de retour | 138 | train 51 |
@@ -23,7 +23,7 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 | ✅ | Nom et couleur sur chaque bâtiment | 80, 81 | train 41 |
 | 🟡 | Un bouton pour régler chaque problème depuis le jumeau (Tankbeleg, LN, tous les profils et Abteilungen) | 78, 79 | En ligne pour beaucoup de cas (`zwilling:loest_alles_1224`). Manque : « Heute nicht da » et « Team: Abwesend » (cfb3016b38f). **Train Leitstand, SMART-3** |
 | 🟡 | Ville et options moins encombrées, premium | 15, 120, 121, 123 | Vue calme en ligne (`zwilling:ruhe_1224`). Manque : la carte de la partie D. **Train Leitstand, JUMEAU-1** |
-| 🟡 | Toutes les fautes du Zwilling réparées, à 100 % | 122, 155, 156 | Corrections finies, pas en ligne (6323843515f et dd00a3f7001). **68, LOTS-VILLE** ; ce que la série du Leitstand trouvera : train Leitstand |
+| 🟡 | Toutes les fautes du Zwilling réparées, à 100 % | 122, 155, 156 | 6323843515f et dd00a3f7001 **en ligne avec le 68, 17:53**. Nachweise non lus : dit par chaque plan, **en ligne avec le 67d, 18:27**. Manque : absences pas encore chargées, Wily peut proposer quelqu'un en Urlaub (**67e**, S5) ; ce que la série du Leitstand trouvera : train Leitstand |
 | ✅ | La nuit calculée sur le serveur, prête le matin | 82, 136 | en ligne |
 
 ## Smart
@@ -32,7 +32,7 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 | 🟡 | Les sept dimensions optimisées, urgent | 202, 203 | **2 sur 7 en ligne** : Erfahrung (67) et Kette (67b, 14ac54f5696, `smart:kette_klar_1226` allumée). Manquent : Assistent (974a15aeb31, SMART-1), Kompass (081d578321d, A6), Vorschau (b60a07f4e58, K7), Radar (9dc341f4f03, Z4) : **train Lage, CSS-BUERO** ; Zwilling (f29db6718a0, SMART-2) : **train Leitstand** |
 | 🟡 | Smart et Wily intégrés à fond dans le Zwilling, les deux concepts à 100 % | 14, 20 à 27, 31, 32, 105, 106, 109, 112 à 119, 152 | En ligne en grande partie. Manque : une fois sur dix à 390, la ville se relit et ferme la fenêtre avec « Rückgängig » (pas rejoué) ; la phrase avant le geste dans la ville. **SMART-1** ; une seule application : **train quatre applications, SMART-3** |
 | ✅ | « Bester Plan » proposé avant « Plan senden » | 22 | en ligne, aussi pour les semaines à venir |
-| 🟡 | Une proposition se voit comme « Vorschlag » | 200 | Fait dans l’app. Manque : la ville (29834fe6a69). **68, LOTS-VILLE** |
+| ✅ | Une proposition se voit comme « Vorschlag » | 200 | Dans l’app et dans la ville (29834fe6a69), **en ligne avec le 68, 26.12. 17:53** |
 | 🟡 | « Nicht gelesen » : lire vraiment les données, pas effacer le mot | 23, 38 | `fehler:lese_tuer_1226` allumée. Manque : la ronde des lectures ratées, profil par profil (K7, après la Vorschau) et le Monatsabschluss vraiment lu dans la Lage (081d578321d, A6, **train Lage**) |
 | ✅ | Maquette de Smart et Wily, puis dans l'app | 49, 76, 107 | construite et en ligne |
 
@@ -74,7 +74,7 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 ## Écrans et aspect
 | | Demande | Messages | État et ce qui manque |
 |---|---|---|---|
-| 🟡 | Remettre les écrans cassés ou masqués, tous les modules | 128 à 133, 142, 145 | 15 profils relus contre le 22.12. par A4 (`ECRANS-REVENIR-1225.md`). **Une vraie perte trouvée** : Teamleiter, Lohn-Monat, « Was den Abschluss aufhält » et les points ouverts, depuis le 24.12. Remis dans 1a851eeda6d. **67d, A4** |
+| 🟡 | Remettre les écrans cassés ou masqués, tous les modules | 128 à 133, 142, 145 | 15 profils relus contre le 22.12. par A4 (`ECRANS-REVENIR-1225.md`). **Une vraie perte trouvée** : Teamleiter, Lohn-Monat, « Was den Abschluss aufhält » et les points ouverts, depuis le 24.12. Remis, **en ligne avec le 67d, 26.12. 18:27**. Manque : Projektmanager, Statistiker et Geschäftsführung à relire contre le 22.12. (**A4**, après « Wer ist da? ») |
 | ✅ | Changer de semaine et de date dans les modules (LN, Material…) | 129, 130 | en ligne |
 | ✅ | Fonctions sans écran : inventaire et correction | 128, 133, 145 | relu contre le 66b par MA-3 (`CODES-SANS-ECRAN-1226.md`) : une seule fonction restait sans écran, la source d’un LN manquant (« Woher weiß Wily das? »), faite, part avec le 70 |
 | 🟡 | CSS ultra premium partout, au téléphone aussi | 25, 123, 125 | Smart, ville, polices faits. Manque : Lage (**train Lage**), puis Anträge, Dokumente, Finanzen, Rechnungen (34536a5ec7e, pas encore vert). **CSS-BUERO, écran par écran, train à fixer** |
@@ -132,12 +132,12 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 | ❌ | Sept dimensions | SMART-1 Assistent, FONCTIONS-1 Erfahrung (déjà dans le 67), JUMEAU-2 Kette, A6 Kompass, SMART-2 Zwilling, K7 Vorschau, Z4 Radar ; CSS-BUERO réunit | prêtes : 68 ou 69 ; le reste dès que vert |
 | ❌ | Entraîner Wily, 95 % | FONCTIONS-1 entraîne ; Z0 juge ; S1 et MA-1 suites ; A1 et Z1 examens | dès que meilleur que l'élève en ligne |
 | ❌ | Moteur de Wily | S5 une seule voie ; Z0 lecteur ; Z2 vitesse ; S2 vérité | 67 en ligne ; suite 69 |
-| 🟡 | Neuf moteurs précis et calibrés | LOTS-VILLE ; SMART-3 contrôle | 68 |
+| 🟡 | Neuf moteurs précis et calibrés | SMART-3 contrôle | 68 en ligne ; reste le contrôle |
 | 🟡 | Un bouton pour chaque problème | SMART-3 | dès que vert |
 | 🟡 | Ville moins encombrée | JUMEAU-1 (partie D) | 69 |
-| 🟡 | Fautes du Zwilling | LOTS-VILLE dd00a3f7001 | 68 |
+| 🟡 | Fautes du Zwilling | LOTS-RESTES | 68 en ligne ; reste le 67e |
 | 🟡 | Smart et Wily dans le Zwilling, concepts à 100 % | SMART-1 (`CONCEPTS-100-1225.md`) | dès que vert |
-| 🟡 | « Vorschlag » visible dans la ville | LOTS-VILLE | 68 |
+| ✅ | « Vorschlag » visible dans la ville | LOTS-VILLE | 68, en ligne 17:53 |
 | 🟡 | « Nicht gelesen » : lire vraiment | K7 (`fehler:lese_tuer_1226`) ; SMART-2 | 67 en ligne, clé allumée |
 | 🟡 | Wily : tous les Aufträge, toutes les questions | A1 (`FEHLT-1225.md`, lot 1 : 8c75149d723, passage large pas encore fait) ; A4 ses modules | 67 en ligne ; suite 69, puis dès que vert |
 | 🟡 | Micro, conversation fluide | FONCTIONS-2, vrai serveur au TEST | `wily-hoeren` en production ; suite après le 69 |
@@ -159,6 +159,10 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 
 **67c EN PRODUCTION 26.12. 17:24** (c120626dc0f, `index-D7sX6rRE.js`, démarrage vu à 1440 et 390 ; 254 écrans, 14 249 essais de Wily verts) : « den Krankenstand » ne devient plus « den Bus 5 » ; carte Ketten au réseau coupé. La vraie réparation suit dans le **67d** (règle réunie d0755daa435, Monatsabschluss du Teamleiter, « Bruno fällt aus » dans un chat, message à tous). **68** (la ville) part au TEST.
 
+**68 EN PRODUCTION 26.12. 17:53** (af7aa2909ed, `index-7YT2tXC5.js`, démarrage vu à 1440 et 390 ; 254 écrans, 0 faute ; Wily 12 578 verts, 0 rouge ; dix bancs de la ville sur dix) : la ville. Fonctions zwilling-ersatz et zwilling-nacht redéployées à 17:54. Leitstand et film éteints.
+
+**67d EN PRODUCTION 26.12. 18:27** (1eda2fa4430, posé 78b417bed54, `index-DCT9k_vO.js`, démarrage vu à 1440 et 390 ; 254 écrans, 0 faute ; gardes 1 785 fichiers, 22 587 verts, les rouges restants sont anciens) : Nachweise non lus dits dans les trois plans, Monatsabschluss du Teamleiter revenu, « Bruno fällt aus » dans un chat, règle réunie de Wily. Aucune fonction, aucune migration, aucune clé.
+
 67 = Wily et Lage ; 67b = accident « kleinen Unfall », Umsatz d'un client, ligne TÜV (S5 040599862e0) ; 68 = la ville ; 69 = poste de pilotage.
 
 ## Ses consignes permanentes (elles ne se terminent pas)
@@ -178,4 +182,4 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 ## Ce qui n'est pas compté ici
 Ses simples questions, les ordres sur les fenêtres et les modèles, et ce qu'il a dit directement dans d'autres fenêtres : partie 14 du passé de chacune, surtout MAQUETTE, CSS-BUERO, A4 et A5.
 
-**Nouvelle demande du Chef, 26.12. 17:15 : ❌ « Wer ist da? »**, une feuille où l'Einsatzleiter dit chaque semaine qui est disponible, simple, et le Zwilling travaille avec elle. A4 mène, avec Z4, SMART-2, JUMEAU-2, A1, Z3. Détail : `AUFTRAG-VERFUEGBARKEIT-1226.md`.
+**Nouvelle demande du Chef, 26.12. 17:15 : ❌ « Wer ist da? »**, une feuille où l'Einsatzleiter dit chaque semaine qui est disponible, simple, et le Zwilling travaille avec elle. A4 mène, avec Z4, SMART-2, JUMEAU-2, A1, Z3. Base posée au TEST et en production à 17:43 (20261226011500) ; écran fait dans l'app construite, pas encore en ligne. Détail : `AUFTRAG-VERFUEGBARKEIT-1226.md`.
