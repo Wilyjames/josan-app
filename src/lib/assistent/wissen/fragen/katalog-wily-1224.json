@@ -644,6 +644,7 @@
 {"schluessel":"streckennummer","satz":null,"kopf":"Streckennummer und Kilometer einer Baustelle führt die App nicht als eigenes Feld.","statt":"Betra und Sicherungsplan stehen am Tag der Baustelle im Wochenplan."},
 {"schluessel":"zuggeschwindigkeit","satz":null,"kopf":"Wie schnell die Züge neben der Baustelle fahren, führt die App nicht bei der Baustelle.","statt":"Das steht in der Betra und im Sicherungsplan."},
 {"schluessel":"sicherungsart","satz":null,"kopf":"Wie eine Baustelle gesichert wird, führt die App nicht als eigenes Feld.","statt":"Das steht im Sicherungsplan. Wer dort eingeteilt ist und mit welcher Funktion, sage ich dir."},
+{"schluessel":"teamleiterplan","satz":null,"kopf":"Teamleiter ist im Wochenplan keine Funktion. Darum kann ich nicht sagen, welcher Schicht einer fehlt.","statt":"Schichten ohne Sicherungsaufsicht oder ohne eine andere Funktion sage ich dir."},
 {"schluessel":"bauarbeiten","satz":null,"kopf":"Welche Arbeiten auf einer Baustelle gemacht werden, führt die App nicht als eigenes Feld.","statt":"Was der Teamleiter notiert hat, steht im Bautagebuch. Kunde, Zeiten und Leute sage ich dir."},
 {"schluessel":"baustelleneinrichtung","satz":null,"kopf":"Container, Toilette oder Pausenraum einer Baustelle führt die App nicht.","statt":"Treffpunkt, Zeiten und Leute sage ich dir."},
 {"schluessel":"fahrdienstleiter","satz":null,"kopf":"Den Fahrdienstleiter und seine Nummer führt die App nicht als eigenes Feld.","statt":"Er steht in der Betra. Den Ansprechpartner auf der Baustelle sage ich dir, wenn er eingetragen ist."},
