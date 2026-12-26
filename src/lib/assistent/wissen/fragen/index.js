@@ -31,10 +31,12 @@ const KATALOG = new Map(ALLE_FRAGEN.map((e) => [e.id, e]));
 /** Les phrases du catalogue, telles que l'écran les envoie (allemand). */
 const SAETZE = ALLE_FRAGEN.map((e) => [e.id, e.satz]);
 
+/** « Überstunden Stand jetzt ? » (A6, 26.12) : les heures d'aujourd'hui sont dans le mois en cours, pas dans le dernier mois fini. */
+const stundenJetzt = (f) => { const t = `${f.roh || ""} ${f.text || ""}`; return /(?:über|ueber|uber)st|(?:stunden|zeit)konto|\bazk\b|(?:plus|minus)stunden/i.test(t) && /\b(?:jetzt|aktuell\w*|heute|derzeit|momentan|im moment|gerade)\b/i.test(t); };
 /** Le mois d'une question de paie : le mois dit ; sinon le dernier mois fini. Et celui d'avant. */
 export function lohnGeldMonate(f) {
   const davor = (m) => { const [j, n] = m.split("-").map(Number); return n === 1 ? `${j - 1}-12` : `${j}-${String(n - 1).padStart(2, "0")}`; };
-  const mk = f.zeit.genannt ? f.zeit.monat : davor(f.zeit.heute.slice(0, 7)); return { mk, vor: davor(mk) };
+  const mk = f.zeit.genannt ? f.zeit.monat : stundenJetzt(f) ? f.zeit.heute.slice(0, 7) : davor(f.zeit.heute.slice(0, 7)); return { mk, vor: davor(mk) };
 }
 
 /** Ab wann die Meldungen « Vor Ort » gelesen werden : der gesagte Tag, der Anfang der gesagten Zeit, sonst der Montag dieser Woche (Z0 25.12 : « diese Woche zu spät » sah nur heute). */
