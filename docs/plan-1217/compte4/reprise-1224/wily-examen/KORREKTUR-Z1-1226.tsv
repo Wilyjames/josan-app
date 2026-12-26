@@ -1,0 +1,447 @@
+koo-f1	-	Zuerst ein Element wählen oder eingeben.
+koo-f1	-	gefragt nach etwas, das es nur für alle gibt : Wily sagt es zuerst
+koo-f1	-	wo Wily nicht so ordnen kann, sagt er es zuerst
+koo-f1	-	ma-f1: heute, morgen, Woche, freier Tag, ungeladene Woche
+koo-f1	-	ma-f7: heute, eine andere Baustelle, keine
+koo-f1	-	Heute: Du fährst mit Beispiel Ben.
+koo-f1	-	Funktion ohne Abteilung — bitte zuerst eine Abteilung zuordnen
+koo-f1	-	Bitte zuerst die Abteilung speichern.
+koo-f1	-	die eigene Liste des Profils zuerst, dann eine Zeile vom Zwilling (COORD 24.12., 20:26)
+koo-f1	-	das Fach zuerst
+koo-f1	-	alle Artikel wählbar, der eigene zuerst
+koo-f1	-	Monat 2026-08 ist abgeschlossen — zuerst den Monat wieder öffnen
+koo-f1	-	ist abgeschlossen — zuerst den Monat wieder öffnen
+koo-f1	-	112 zuerst, im Büro und in der App der Mitarbeiter
+koo-f1	-	mehr als 48 Stunden : eine klare Zahl, die Ist-Zeit zuerst
+koo-f1	-	Beispiel Ben ist heute noch nicht eingetragen.
+koo-f1	-	plan-f4: die ganze Woche wie im Schirm, davon ab heute, ein Nein getrennt, wer kommt zuerst
+koo-f1	-	Heute spricht zuerst
+koo-f1	-	| Profil | Lage complète (EIN) | Heute zuerst | Radar % | Bande : vues | silencieuses | dimensions |
+koo-f1	-	fällige zuerst, mit Anzahl und Knopf
+koo-f1	-	Bitte zuerst „vor Ort“ melden.
+koo-f1	-	Führerschein oder Fahrzeug zuerst, dann die PSA — in beiden Ansichten
+koo-f1	-	Heute: Du fährst, mit dir Ben Beispiel.
+koo-f1	-	⑥ mode neuf : ancre lage-ma.tor gardée autour du nouveau Heute
+koo-f1	-	Ersatz : der Beste zuerst, wer nicht darf wird übersprungen
+koo-f1	-	konnte ich gerade nicht lesen
+koo-f1	-	die Vorbereitung lässt Wily zuerst lesen
+koo-f1	-	Deinen Tagesbericht schreibst du jetzt in „Mein Tagesbericht“.
+koo-f1	-	Zuerst die Aufgabe wählen
+koo-f1	-	Bitte zuerst den hochgeladenen Beleg öffnen
+koo-f1	-	„Helm“ steht nicht im Material. Leg den Artikel dort zuerst an.
+koo-f1	-	mach mich mal fertig für heute
+koo-f1	-	wie lange arbeite ich heute noch bitte
+koo-f1	ma_unfall	mein finger geschnitten bei arbeit heute, nicht schlimm, aber schreib auf
+koo-f1	ma_ist	Ich habe heute von 22 bis 6 gearbeitet mit 45 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von sieben bis halb vier gearbeitet
+koo-f1	ma_ist	Ich habe heute von 7 bis 16:30 gearbeitet
+koo-f1	ma_ist	Ich habe heute von 7 bis 15:30 gearbeitet
+koo-f1	ma_ist	Ich habe heute von 21 bis 5:30 gearbeitet
+koo-f1	ma_ist	Ich habe heute von 21 bis 5:30 gearbeitet mit 45 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von 22 bis 6 gearbeitet
+koo-f1	ma_ist	Ich habe heute von 22 bis 6 gearbeitet mit 30 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von 6 bis 15:30 gearbeitet mit 30 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von 6 bis 15:30 gearbeitet mit 45 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von 7 bis 16 gearbeitet mit 30 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von 6 bis 16 gearbeitet mit 45 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von 7 bis 17 gearbeitet mit 60 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von 21 bis 5:15 gearbeitet mit 30 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von 7 bis 16:15 gearbeitet mit 30 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von 6 bis 15 gearbeitet mit 30 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von 7 bis 17 gearbeitet mit 30 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von 20 bis 4:30 gearbeitet mit 30 Minuten Pause
+koo-f1	ma_ist	Ich habe heute von 6:30 bis 15:30 gearbeitet mit 30 Minuten Pause
+koo-f1	ma_ist	heute ich arbeit 6 bis 14:30
+koo-f1	ma_ist	heute ich keine pause machen
+koo-f1	ma_ist	meine pause heute war eine stunde
+koo-f1	ma_vorort	Ich fange jetzt an
+koo-f1	ma_vorort	ich bin jetzt da auf baustelle
+koo-f1	ma_vorort	ich jetzt da baustelle
+koo-f1	ma_vorort	ich jetzt hier baustelle
+koo-f1	ma_vorort	so bin da, steh am bü und zieh mir grad die stiefel an
+koo-f1	ma_feierabend	Ich mache jetzt Feierabend
+koo-f1	ma_feierabend	ich fertig jetzt feierabend
+koo-f1	ma_feierabend	ich fertig jetzt fahren nach hause
+koo-f1	ma_feierabend	heute fertig ich gehen nach hause
+koo-f1	ma_feierabend	ich fertig arbeit, jetzt nach hause fahren
+koo-f1	-	ich jetzt unterwegs baustelle
+koo-f1	-	ich jetzt fahren baustelle
+koo-f1	-	heute ich nicht gearbeitet
+koo-f1	nb-f6	Was habe ich heute genehmigt?
+koo-f1	nb-f11	Was habe ich heute geprüft?
+koo-f1	ma_absage	Ich komme heute nicht
+koo-f1	ma_absage	Ich komm heute nicht
+koo-f1	ma_absage	Ich kann heute nicht arbeiten
+koo-f1	ma_absage	ich schaff es heute nicht
+koo-f1	ma_absage	Ich bin heute nicht da
+koo-f1	ma_absage	Ich falle heute aus
+koo-f1	ma_krank	mir is kotzübel ich pack das heut nich
+koo-f1	ma_krank	heute kopf und bauch schlecht ich bleibe bett
+koo-f1	ma_krank	ich heute krank kopf viel schmerz nix kommen arbeit
+koo-f1	ma_krank	bauch viel schmerz, heute ich nicht kann arbeit
+koo-f1	ma_krank	mir ist übel, ich pack das heute nicht
+koo-f1	ma-f20	wo ist baustelle heute sag mir adresse
+koo-f1	ma-f18	welche auto ich habe heute
+koo-f1	ma-f18	welche auto heute ich fahren
+koo-f1	ma-f18	sach ma welche karre hab ich heute
+koo-f1	ma-f18	Welches Auto habe ich heute?
+koo-f1	ma-f1	um wieviel uhr ich anfangen heute
+koo-f1	ma-f1	Wann fange ich heute an?
+koo-f1	ma-f1	sach ma muss ich heut nacht eigentlich ran
+koo-f1	ma-f1	ich heute nacht arbeit ja oder nein
+koo-f1	ma-f1	ich nix wissen wann anfangen heute nacht
+koo-f1	ma-f29	heute ich was anziehen für sicherheit
+koo-f1	ma-f29	brauch ich heute die orangene hose und gehörschutz
+koo-f1	ma-f7	in welchem hotel penn ich heute
+koo-f1	ma-f26	is mein urlaub jetz eig durch oder hängt der noch
+koo-f1	ma_w:frueher	Kann ich heute früher gehen?
+koo-f1	ma_daten	meine frau ist jetzt mein notfallkontakt 0151 0000001
+koo-f1	ma_daten	notfallkontakt ist jetzt meine schwester 0151 0000006
+koo-f1	ma-f12	Was muss ich heut noch schicken?
+koo-f2	-	attendu B1 berichte.js : un compte MA ne reçoit rien du Tagesbericht d'un autre
+koo-f2	-	koo-f2: andere Abteilung, und eine bestimmte
+koo-f2	-	3 Aufgaben warten auf eine andere Abteilung.
+koo-f3	-	auf der Baustelle liegen geblieben
+koo-f3	-	ich noch nicht da baustelle
+koo-f3	-	pünktlich ≤ 0, knapp ≤ toleranzMinuten, verspätet +n′
+koo-f3	-	Gegenprobe (Wortlaut 442 bleibt): ohne Pad behält eine lange Liste ihre Grenze
+koo-f3	-	Am meisten hat Geschäftsführung: 3 offene Aufgaben, 1 überfällig.
+koo-f3	-	der zweite Hörer hört lange Sätze nach
+koo-f3	-	Für dich: 2 Sachen offen, 1 davon dringend.
+koo-f3	-	Die Schicht beginnt heute um 14:00 Uhr. Für eine Einspruchsfrist ist es zu spät: Wily setzt hier niemanden allein ein. Bitte jetzt entscheiden.
+koo-f3	-	Das Laden dauert zu lange
+koo-f3	-	Noch nicht fällig
+koo-f3	-	bertil ist noch nicht da
+koo-f3	-	bin noch nicht da
+koo-f3	-	der bagger kommt zu spät
+koo-f3	-	mat-f10 und mat-f11 : die Zahl zuerst, und was davon überfällig ist
+koo-f3	-	was ist überfällig bei den unterkünften
+koo-f3	-	Welche Ablaufschritte sind verspätet?
+koo-f3	koo-f1	Das Wichtigste für heute
+koo-f3	ma_spaeter	Ich hab den Zug verpasst
+koo-f3	qm-f7	Welche Anforderungen sind überfällig?
+koo-f3	ma-f22	Wen rufe ich an, wenn ich mich verspäte?
+koo-f4	-	fachliche Korrektur — braucht eine verantwortliche Freigabe
+koo-f4	-	Was ist nach meiner Entscheidung passiert?
+koo-f4	-	Was ist nach der Entscheidung passiert?
+koo-f4	-	Was haben wir entschieden, und was wurde daraus?
+koo-f4	-	Was ist aus unseren Entscheidungen geworden?
+koo-f4	-	Was steht in der Entscheidungsliste?
+koo-f4	-	von der Geschäftsführung
+koo-f4	-	wer entscheiden darf, steht wie am Schirm (App.jsx, darfEntscheiden)
+koo-f4	-	wartet danach auf die Entscheidung
+koo-f4	-	entscheidet die Einsatzleitung
+koo-f4	-	geschätzt entscheidet nicht
+koo-f4	-	Hier ist nichts zu entscheiden
+koo-f4	-	Entscheidungen: nicht gelesen.
+koo-f4	-	Von Hand gewählt, doch der Kundenname entscheidet
+koo-f4	-	Was zu entscheiden ist
+koo-f4	-	Entscheidungen für die Einsatzleitung
+koo-f4	-	1 Entscheidung wartet in deiner Liste, sie ist kritisch.
+koo-f4	-	2 Entscheidungen warten auf dich
+koo-f4	-	ABNAHME-2 : wer einen Vorschuss nicht entscheidet, hört, wer es tut : Lohnbuchhaltung oder Geschäftsführung, nie die Teamleitung
+koo-f4	-	Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet.
+koo-f4	-	Das entscheidet das Büro
+koo-f4	-	Wie entscheide ich über einen Bericht?
+koo-f4	-	Das LN-Management wartet darauf. Du bist dran: das Blatt als PDF genügt.
+koo-f4	unt-f5	Unterkunft zur Entscheidung
+koo-f4	-	Welche Anfragen muss ich entscheiden?
+koo-f4	sm-f17	Welche Entscheidungen muss ich vor 18 Uhr treffen?
+koo-f4	sm-f17	Welche Entscheidungen muss ich vor 12 Uhr treffen?
+koo-f4	sm-f17	was wartet auf mich
+koo-f6	-	Was ist das Ziel?
+koo-f6	-	Jede Zelle hat ein Ziel gefunden
+koo-f6	-	nur für Arten mit Ziel
+koo-f6	-	Alle Regelkreise: 1 von 15 Profilen haben ein rotes Ziel.
+koo-f6	-	KW 51 (14.12.2026 bis 20.12.2026): 1 von 2 Wochenzielen erreicht, 1 noch offen.
+koo-f6	-	KW 50 (07.12.2026 bis 13.12.2026): 0 von 1 Wochenzielen erreicht, 1 verfehlt
+koo-f6	-	größte Abweichung zum Ziel
+koo-f6	-	MaStunden bekommt die Tür und jede Tageszeile trägt ihr Ziel
+koo-f6	-	Quelle und Ziel sind identisch
+koo-f6	-	das Ziel eines Schritts
+koo-f6	-	kein Ziel im Menü des Verantwortlichen: der Satz nennt trotzdem einen Namen
+koo-f6	-	R35 3.5 — Tablett : Touch-Ziele und Satz-Matrix
+koo-f6	-	④b die Social-Links im Profil (a.soc) sind Ziele (EXT-11, 28.10.2026 : 39 px gemessen)
+koo-f6	-	ein Ziel, das die Seite nicht kennt, wird kein Knopf
+koo-f20	koo-f1	was hab ich heute zu tun
+koo-f20	koo-f1	was hab ich noch auf meiner liste
+koo-f20	koo-f1	Was muss ich heute erledigen?
+koo-f20	koo-f1	Meine Aufgaben heute
+koo-f20	koo-f3	Welche Aufgaben sind überfällig?
+koo-f20	koo-f3	kannst du sagen welche Aufgaben von mir sind schon zu spät
+koo-f20	koo-f3	Welche meiner Aufgaben sind überfällig?
+koo-f20	koo-f3	kannst du sagen welche Aufgaben von mir schon zu spät sind
+koo-f20	zw-f4	Welche Aufgaben sind blockiert?
+koo-f20	ma_ja	ja ich komme montag, sag büro ok
+koo-f20	ma_frage	Frage an das Büro
+koo-f20	ma_frage	Nachricht an das Büro
+koo-f20	-	Was steht am Montag im Büro an
+koo-f20	-	Was steht am Montag im Büro an?
+koo-f20	-	Wer hat am Montag nichts zu tun?
+koo-f20	-	AN : der Mann vor der Frau, auch wenn sie zuerst in der Liste steht
+koo-f20	-	Das steht 2 Mal in deiner Liste.
+koo-f20	-	steht gerade nicht mehr in deiner Liste
+koo-f20	-	Die Aufgabe steht nicht mehr in der Liste
+koo-f20	-	Als Aufgabe für mich
+koo-f20	-	in der eigenen Abteilung wird es die eigene Aufgabe
+koo-f20	-	Erinnerung an eine Aufgabe
+koo-f20	-	Rückmeldung zur Aufgabe
+koo-f20	-	Entwurf: Frage an das Büro
+koo-f20	-	was zu tun ist
+koo-f20	-	Heute sind 2 Aufgaben für dich dran, davon 1 überfällig.
+koo-f20	-	2 Aufgaben warten auf Fuhrpark.
+koo-f20	-	2 Aufgaben sind überfällig.
+koo-f20	-	Warum steht das in meiner Liste?
+koo-f20	-	6 Punkte sind zu erledigen
+koo-f20	-	die echten Aufgaben
+koo-f20	-	Der Qualitätsmanager schlägt vor, er weist keine Aufgabe zu
+koo-f20	-	Aufgabe nicht gefunden
+koo-f20	-	37 Aufgaben sind überfällig
+koo-f20	-	In der App erledigen
+koo-f21	-	Was passiert hier?
+koo-f21	-	wann es war und was passiert ist
+koo-f21	-	Da bin ich nicht sicher. Es ist nichts passiert.
+koo-f21	-	Was ist wirklich passiert?
+koo-f21	plan-f47	Was passiert in Kölln Süd
+koo-f21	plan-f47	Was passiert in Köln Süd
+koo-f21	ma_x:mitteilungen	gibt es was neues vom büro
+kom-f1	kom-f2	Hat jemand geschrieben?
+kom-f1	ma_nachricht	Nachricht an die Disposition
+kom-f1	ma_x:mitteilungen	nachricht von büro heute war eine? handy war aus
+kom-f1	ma_x:mitteilungen	Habe ich neue Nachrichten?
+kom-f1	ma_x:mitteilungen	Was hat mir das Büro geschrieben?
+kom-f1	ma_x:mitteilungen	Lies mir meine Nachrichten vor
+kom-f1	ma_krank	bin seit gestern krank geschrieben bis 2. januar
+kom-f1	ma_krank	war beim arzt bin bis mittwoch krank geschrieben
+kom-f1	ma_krank	krank geschrieben bis 30ten dezember
+kom-f1	ma_daten	mein name ist falsch geschrieben
+kom-f1	ma_abend_aus	Stopp die Nachricht am Abend
+kom-f1	-	P-INNEN-LIEN-MA : Mitarbeiter.nachrichten (state:msgs, maId)
+kom-f1	-	Hat Beispiel Ben eine Nachricht geschrieben?
+kom-f1	-	Wie am Telefon geschrieben (C4-ABNAHME-2, zweite Runde)
+kom-f1	-	ein Wort, das das Modell nicht kennt, wird in Stücken gehört und richtig geschrieben
+kom-f1	-	Am 16.12.2026: 1 neue Nachricht im Chat Bahnhof Muster.
+kom-f1	-	Seit 14.12.2026: 4 neue Nachrichten im Chat Bahnhof Muster.
+kom-f1	-	geschrieben wie in einem Bericht
+kom-f1	-	die Karte : einfache Worte, der Text der Nachricht bleibt Wort für Wort
+kom-f1	-	Nachricht senden. An: 6 Personen. Wann: 24.12.2026, 14:00. Soll ich das machen?
+kom-f1	-	geschrieben wird erst nach der Antwort — ein Nein schreibt nichts
+kom-f1	-	ist der kran krank geschrieben
+kom-f1	-	Nichts wird geschrieben, bevor du bestätigst.
+kom-f1	-	die Nachricht bleibt richtiges Deutsch
+kom-f1	-	Lösch die Nachricht an Max
+kom-f1	-	Ist Max Muster krank geschrieben
+kom-f1	-	Nachricht zum Tankbeleg
+kom-f1	-	Nachricht der Disposition
+kom-f1	-	Telefon, E-Mail, Eintritt : alt und neu auf der Karte, nach dem Ja geschrieben, rückgängig stellt den alten Wert zurück
+kom-f1	-	Alle bekommen eine Nachricht.
+kom-f1	-	lohnabrechnung-da : nur wenn sie abgelegt ist, und als Nachricht an diese Person
+kom-f1	-	Lösch die Nachricht an Bruno
+kom-f1	-	Deine Nachrichten stehen im Bereich Team.
+kom-f1	-	das Komma der Nachricht
+kom-f1	-	zwischen Karte und Zurück hat jemand geschrieben : nichts wird überschrieben
+kom-f1	-	① was der Schirm zeigt, steht wirklich darin : die eigene Schicht, der Kollege, die Nachricht der Dispo
+kom-f1	-	Josan, von Hand geschrieben
+kom-f1	-	zeigt die App beim Öffnen der Nachricht
+kom-f1	-	Beide bekommen eine Nachricht.
+kom-f1	-	msgs : die eigene Nachricht kommt dazu, die Fäden der anderen bleiben
+kom-f1	-	Lösch die Nachricht von Dario Beispiel
+kom-f1	-	Max Muster eine Nachricht schicken
+kom-f1	-	ein Mensch zählt einmal, auch wenn sein Name zweimal anders geschrieben ist
+kom-f1	-	Team-Chat : die Nachrichten-Id muss mit der Konto-Id beginnen
+kom-f2	ma_x:mitteilungen	gibt es neue nachrichten für mich
+kom-f2	-	Sätze aus dem Konzept V5, die Z0 ohne Antwort fand
+kom-f2	-	ein Wort, das niemand kennt : keine Antwort
+kom-f2	-	Wartet auf Antwort: 28.12.2026 bis 29.12.2026
+kom-f2	-	2 Nachrichten warten seit mehr als einer Stunde auf Antwort, die älteste seit 3 Tagen.
+kom-f2	-	Krankmeldung ab 14.12.2026 bis 15.12.2026: angekommen, wartet auf Antwort.
+kom-f2	-	von Hand ohne Antwort geschlossen bleibt geschlossen (kein Rückweg in die Arbeitsliste)
+kom-f2	-	AN, ein Mitarbeiter ohne die Ansicht : kein Recht, keine Antwort
+kom-f2	-	ohne das Recht auf Unterkunft keine Antwort
+kom-f2	-	Von deinem Vorschuss werden noch 200,00 € abgezogen. 1 Antrag wartet auf Antwort.
+kom-f2	-	nur eine Frage
+kom-f2	-	ohne Leserecht, ohne Antwort oder bei einem Fehler: „nein“, die Seite öffnet den Assistenten
+kom-f2	-	nicht schreiben, ich will nur wissen was offen ist
+kom-f3	-	Rechte, Fragen, nicht gelesen : wer den Knopf nicht hat, schreibt nichts
+kom-f20	ma_x:mitteilungen	Habe ich ungelesene Nachrichten?
+kom-f20	ma_x:mitteilungen	ungelesen Mitteilung Büro
+kom-f20	-	Nachrichten nicht gelesen.
+kom-f20	-	③ nicht gelesen
+kom-f20	-	Nicht gelesen: Aufträge
+kom-f20	-	projekte nicht gelesen
+kom-f20	-	Projekte nicht gelesen
+kom-f20	-	nicht als Auftrag gelesen
+kom-f20	-	Methode: nicht gelesen
+kom-f20	-	nicht gelesen: x
+kom-f20	-	schon gelesen : nicht noch einmal
+kom-f20	-	Was bei dir liegt, ist gerade nicht gelesen.
+kom-f20	-	gerade nicht gelesen
+kom-f20	-	Nicht gelesen: Material, Stellungnahmen
+kom-f20	-	V1 (Machbarkeit): nicht gelesen
+sys-f1	-	„peter unbekannt“: Diese Person finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.
+sys-f1	-	in der App steht espeak-ng nirgends im Bündel : nur der Pfad seines Workers
+sys-f1	-	Das System läuft, es gibt Hinweise.
+sys-f1	-	Lohn bezahlt : ohne diese Tür steht es nicht in der App, ungelesen ist kein Nein
+sys-f1	-	nach der Server-Lesung der Warteschlange : frisch
+sys-f1	-	(8) Messung : Bytes der Dokument-Lesung der Warteschlange (ganze Liste gegen Kette)
+sys-f1	-	ma-f22 : nur Nummern, die seine App schon zeigt
+sys-f1	-	ein Ja mit zwei Schritten in derselben Woche : der zweite sieht den ersten, auch wenn die App noch das alte Bild gibt
+sys-f1	-	jspdf und die Datei-Warteschlange stehen im Vorrat
+sys-f1	-	„Xaver Unbekannt“: Diese Person finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.
+sys-f1	-	Welche Funktion ist kaputt
+sys-f2	-	nichtErhalten: dieser Teil wird hier nicht verändert
+sys-f2	-	Für diesen Tag gibt es schon einen Eintrag, zuletzt geändert am 22.12. um 16:20 Uhr. Was du hier änderst, ersetzt ihn.
+sys-f3	-	Teamleiter ohne das Recht auf Sätze : ein Strich, keine 0,00 €, die Stunden bleiben
+sys-f3	-	sys-f3: eine Rolle, oder alle
+sys-f3	-	ohne das Recht : kein Antrag wird gezeigt, Josan gibt es an die richtige Abteilung weiter
+sys-f3	-	die Tür prüft das Recht noch einmal : eine Karte, die ein anderes Profil ausführt, schreibt nichts
+sys-f3	-	Lohn, die Rechte
+sys-f3	-	jede Frage, jedes Profil: wer genannt ist, darf es wirklich sehen
+sys-f3	-	, wer: WER, rolle:
+sys-f3	-	Den Wochenplan dürfen bearbeiten: Administrator, Geschäftsführung, Einsatzleitung.
+sys-f3	-	ein Profil ohne Maßnahmen-Recht bleibt gesperrt
+sys-f3	-	Keine Berechtigung für diese Abteilung.
+sys-f3	-	Dafür fehlt dir das Recht — die Leitung stellt das ein.
+sys-f3	-	④ die rechte Spalte
+sys-f3	-	Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Meldungen“ nicht schreiben
+sys-f3	-	Dafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen.
+sys-f3	-	Keine Berechtigung: nur die Disposition darf das.
+sys-f3	-	die Rechte : wer den Schirm nicht hat, bekommt keine Zahl
+sys-f3	-	Rechte, von Ende zu Ende
+sys-f3	-	Keine Berechtigung: Rolle „Statistik“ darf im Bereich „Plan“ nicht schreiben
+sys-f3	-	jede mit eigenen Rechten
+sys-f3	-	fremde Profile : Konten und Rechte bleiben zu
+sys-f3	sys-f7	Darf der Teamleiter Rechnungen sehen?
+sys-f3	sys-f7	kann der fuhrpark eigentlich die personalakten sehn?
+sys-f3	sys-f7	Kann ein Teamleiter bei uns eigentlich Stundensätze sehen?
+sys-f4	-	Mittwoch, 16.12.2026: 2 Personen haben sich angemeldet.
+sys-f4	-	2 Personen haben sich angemeldet
+sys-f5	sys-f21	Gibt es doppelte Mitarbeiter
+sys-f5	sys-f21	Gibt es jemanden zweimal im System?
+sys-f5	-	M3 ohne Doppel-Garde : ein zweiter offener Tausch auf derselben Schicht
+sys-f5	-	fragt er nicht doppelt
+sys-f5	-	ein Verb allein schickt niemanden in den fremden Bereich : reservieren, tauschen, der doppelte Beleg, Rechte
+sys-f5	-	1 Stelle ist doppelt
+sys-f5	-	⑩ Auflage 6 : die doppelte .cbar-Regel ist bereinigt
+sys-f5	-	Wochentag und Datum widersprechen sich : genannt, nicht still auf den Wochentag gelegt
+sys-f5	-	Nicht doppelt — zweite Schicht
+sys-f5	-	der Vorschlag : zweimal dasselbe zählt, ein anderer verdrängt nur einen schwachen
+sys-f5	-	doppelt zur selben Zeit : sie behält eine Baustelle, die andere bekommt einen Ersatz (ohne den Schalter des Wochenplans)
+sys-f5	-	schon auf einem anderen Gerät beantwortet, oder abgelehnt: nichts doppelt, der Grund kommt an
+sys-f5	-	laufender Monat, erster Monat, Monat davor nicht gelesen, Name doppelt: nie ein halber Vergleich
+sys-f5	-	die Anfragen sind nicht lesbar : Fehler, niemand wird zweimal gefragt
+sys-f5	-	das Datum steht nicht mehr doppelt : die Klassen der Palette
+sys-f5	-	keine Nummer zweimal : weder im Katalog noch bei den Lesern
+sys-f5	-	die miete für die unterkunft wurde doppelt abgezogen
+sys-f5	-	ohne doppelten Namen, oder Schalter aus : wie bisher
+sys-f5	-	3 Stellen sind doppelt
+sys-f6	sys-f20	Welche Benutzer haben kein Konto
+sys-f7	-	Rechte: wer den Lohn-Monat nicht hat, bekommt nichts
+sys-f9	g:regler_stufe	Mach die letzte Stufe vom Zwilling rückgängig
+sys-f9	g:regler_stufe	Nimm die letzte Stufe zurück
+sys-f9	g:regler_stufe	Stell die Planung auf Stufe 4
+sys-f9	g:regler_stufe	Setz die Stufe der Planung hoch
+sys-f20	sys-f7	wer ist admin
+sys-f20	sys-f7	wer hat alles adminrechte
+sys-f20	sys-f7	wer von uns hat Adminrechte
+sys-f20	sys-f4	Wann war Elif das letzte Mal in der App angemeldet
+sys-f20	sys-f4	Wann war Elif das letzte Mal in der App angemeldet?
+sys-f20	sys-f6	Wie viele Konten gibt es?
+sys-f20	g:einladung	Max Muster zur App einladen
+sys-f20	-	Was darf Joris in der App eigentlich sehen
+sys-f20	-	Nur der Administrator (Master) darf das.
+sys-f20	-	ohne Aufgabe für Wily, im Konto eines Mitarbeiters oder ohne Profil : nichts
+sys-f20	-	Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.
+sys-f20	-	4 Konten sind aktiv
+sys-f20	-	2 Mitarbeiter haben kein Konto
+sm-f1	-	1 Dossier ist offen.
+sm-f1	-	Kein Dossier ist offen.
+sm-f1	-	nur, was im Dossier steht
+sm-f3	g:dauer-beenden	Lösch den Dauerauftrag
+sm-f4	-	Was hast du dir gemerkt
+sm-f4	-	Was hast du dir gemerkt?
+sm-f5	zw-f5	Bei wem liegt der Ball?
+sm-f5	zw-f5	Wer muss jetzt als Nächster liefern?
+sm-f5	zw-f5	Staffelstab wo
+sm-f5	zw-f5	bei wem liegt das
+sm-f5	zw-f5	Auf wessen Rückmeldung warten wir im Moment?
+sm-f5	-	Fuhrpark hat noch nicht geantwortet.
+sm-f6	g:ki-schalten	Dreh mal die Intelligenz ab, bitte.
+sm-f6	g:ki-schalten	künstliche Intelligenz ausschalten
+sm-f6	g:ki-schalten	Schoit de KI amoi wieda ei.
+sm-f6	g:ki-schalten	Mach ma die KI aus, wa.
+sm-f6	g:ki-schalten	Du bitte ausmachen die KI.
+sm-f6	g:ki-schalten	ki bitte abschaten
+sm-f6	g:ki-schalten	Schalt sie ein, nein, doch aus, die KI.
+sm-f6	g:ki-schalten	Schalte die KI aus
+sm-f6	g:ki-schalten	Kann ich das KI-Zeug abstellen?
+sm-f6	g:ki-schalten	Wie ich kann KI einschalten?
+sm-f6	-	Schaltet bei Wily die KI
+sm-f7	-	Mach mir eine neue Akte für die Baustelle in Testdorf auf.
+sm-f7	-	Eröffne mal ein Dossier für Übungstal.
+sm-f7	-	neues Dossier anlegen
+sm-f7	-	Leg amol a Akt für Probeheim o.
+sm-f7	-	Du machen neue Dossier für Baustelle Modellingen.
+sm-f7	-	leg dosier für musterstadt an
+sm-f7	-	Wir haben einen neuen Auftrag in Beispielhausen, bau dafür bitte eine Akte.
+sm-f7	-	Wären Sie so gütig, zur Baustelle Testdorf ein neues Dossier zu eröffnen?
+sm-f7	-	Leg ein Dossier zur Baustelle Bahnhof Muster an
+sm-f7	-	Ja, merk dir das
+sm-f7	g:wort-merken	Ab jetzt heißt Kiste bei uns Kasten 1, behalt das.
+sm-f7	g:wort-merken	Lern bitte, dass Gelbweste den Sicherungsposten meint.
+sm-f7	g:wort-merken	Wort beibringen
+sm-f7	g:wort-merken	merk dir Spitzname
+sm-f7	g:wort-merken	Mirk da: Schupfn hoaßt Lager.
+sm-f7	g:wort-merken	Schreib dir uff, Rüssel meent bei uns den Tankschlauch.
+sm-f7	g:wort-merken	Bitte du merken: Haus Blau ist Pension Probe.
+sm-f7	g:wort-merken	merk dir das wrot tröte für signalhorn
+sm-f7	g:wort-merken	Weil hier alle Hütte zum Bauwagen sagen, speicher dir das mal ab.
+sm-f7	g:wort-merken	Äh, kannst du dir, moment, das Wort Flöte für Horn einprägen?
+sm-f7	g:wort-merken	Merk dir das Wort Buddel für Bahnhof
+sm-f7	g:verlauf-leeren	Streich alles aus deinem Kopf, was du dir gemerkt hast.
+sm-f7	g:verlauf-leeren	alles vergessen
+sm-f7	g:verlauf-leeren	Vajiss ma allet, wat de weeßt.
+sm-f7	g:verlauf-leeren	Vergessen alles, bitte löschen Kopf.
+sm-f7	g:verlauf-leeren	vergis alles was ich gesagt hab
+sm-f7	g:verlauf-leeren	Vergiss das, nein, vergiss wirklich alles.
+sm-f7	g:verlauf-leeren	Vergiss alles
+sm-f7	g:fragen	Übergib die Sache an die Einsatzleitung
+sm-f7	wi-f21	Wie kommt der Betrag zustande?
+sm-f8	zw-f1	Welche Aufträge warten auf mein Ja
+sm-f8	zw-f1	Welche Aufträge warten auf mein Ja?
+sm-f8	-	1 heute erledigt
+sm-f11	-	Sonntag, 28.03.2027. Das ist in 94 Tagen.
+sm-f11	-	Samstag, 25.12.2027. Das ist in 366 Tagen.
+sm-f14	-	Was lief am 15. und 16.12.?
+sm-f12	zw-f4	Was blockiert Bahnhof Muster?
+sm-f17	ma-f11	Was muss ich noch bestätigen?
+sm-f17	zw-f1	Wer wartet auf mein Ja?
+zw-f1	sm-f17	was muss ich freigeben
+zw-f1	sm-f17	Was liegt bei mir?
+zw-f1	sm-f17	Was muss ich heute noch abnicken?
+zw-f1	sm-f17	Was muss ich noch abnicken?
+zw-f1	sm-f17	Liegt irgendwas bei mir zum Entscheiden?
+zw-f1	sm-f17	Ich bin grad am Schreibtisch, gib mir alles, wo du meine Unterschrift brauchst
+zw-f1	sm-f17	Wer wartet im Moment auf mich?
+zw-f1	koo-f1	sag ma schnell was heut alles uff mich wartet
+zw-f2	-	Mein digitaler Zwilling, Mitarbeiter (Z1)
+zw-f2	-	Wie aktuell ist der digitale Zwilling?
+zw-f2	-	Wie aktuell ist der Zwilling?
+zw-f2	-	Mein digitaler Zwilling
+zw-f2	-	Wily kennt den Zwilling
+zw-f2	-	Heute hat der Zwilling noch nichts erledigt.
+zw-f2	-	Mein Zwilling (Inhalt)
+zw-f2	-	nur der Digitale Zwilling
+zw-f2	-	Simuliert auf dem Zwilling
+zw-f2	-	Der Zwilling meldet.
+zw-f2	-	Der Zwilling führt selbst aus, mit Einspruch.
+zw-f2	-	kein Lohn im Zwilling
+zw-f2	-	Was hat der Zwilling gelernt?
+zw-f2	-	Der Zwilling prüft
+zw-f2	-	Ein Zwilling läuft noch in
+zw-f2	-	Der Zwilling ist gerade nicht gelesen: Netz.
+zw-f4	-	2 von 3 Abläufen hängen.
+zw-f5	sm-f5	Wer ist jetzt dran?
+pers-f6	sm-f17	was muss ich freigeben
+pers-f6	sm-f17	Was muss ich freigeben?
+wi-f30	koo-f3	überfällig was alles
