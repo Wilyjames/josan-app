@@ -4138,7 +4138,8 @@ html.leit #rahmen #schilder .s.smartn:not(.lk){height:23px;min-height:0;padding-
 html.leit.ruhe #rahmen#rahmen[data-lsu]:not(.voll) #zband.direkt :is(.dwas,.dda){margin-top:5px}}
 html.leit #schilder .lkr>i{font-style:normal}
 /* Über der hellen Stadt am Tag bleibt der kleine Name lesbar */
-@media(max-width:950px){html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible){background:#06131e8f;border-radius:4px;color:#dde7ef}}
+html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible){background:#06131e8f;border-radius:4px;color:#dde7ef}
+@media(min-width:951px){html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible){background:#06131e9c;border-radius:5px;padding:0 5px 0 4px}}
 /* JUMEAU-1 · 25.12.2026 · ULTRA-PREMIUM-1225.md ④ (zwilling:dossier_1225): jedes Fenster mit einer Liste. Vier Größen (28, 17, 14, 12), Abstand statt Linien, ein voller Knopf, alles andere leise. Nur mit .zf (c7-zahlen.js), sonst ändert sich nichts. */
 html.dos #fenster:has(>.zf){width:min(720px,calc(100vw - 48px));padding:32px 32px 24px;border:0;border-radius:var(--jo-r-karte);box-shadow:0 32px 80px -32px #000}
 html.dos #fenster:has(>.zf) .fkopf{align-items:flex-start}
