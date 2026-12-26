@@ -25,12 +25,12 @@ const STIMME = (() => {
     if (!L || d.nr !== L.nr) return; clearTimeout(uhr); const l = L;
     if (d.stand === 'laedt') return l.sagt(d.anteil > 0 ? `Wily lernt hören, einmal auf diesem Gerät: ${Math.round(d.anteil * 100)} %` : 'Einen Moment …');
     if (d.stand === 'hoert') return l.sagt('Ich höre zu …');
-    if (d.stand === 'denkt') { if (d.text) insFeld(d.text); return l.sagt('Ich prüfe, was ich gehört habe …'); }
+    if (d.stand === 'denkt') { if (d.text) insFeld(d.text); return l.sagt(d.hinweis || 'Ich prüfe, was ich gehört habe …'); /* hinweis: Das Kontingent des Servers ist leer, die App hört auf dem Gerät */ }
     if (d.stand === 'teil') { l.text = d.text; return insFeld(d.text); }
     if (d.stand === 'text') { l.text = d.text; insFeld(d.text); l.ganz = true; l.wahl = d.wahl; return; }
     if (d.stand !== 'ende') return; weg();
     if (d.grund || !l.ganz) return l.sagt(GRUND[d.grund] || GRUND.stumm);
-    if (l.wahl) return waehle(l); l.sagt(''); GEFRAGT = Date.now(); l.fertig(l.text);
+    if (l.wahl) return waehle(l); l.sagt(''); S.gefragt = Date.now(); l.fertig(l.text);
   }
   /* Zwei Lesarten: Wily rät nicht, ein Tipp entscheidet */
   let WAHL = null;
@@ -39,7 +39,7 @@ const STIMME = (() => {
     ziel.insertAdjacentHTML('afterend', `<div class="pl wwahl">${l.wahl.map((t, i) => `<button type="button" data-do="wilyWahl:${i}">${ico('chat')}<span>${rein(t)}</span>${ico('next')}</button>`).join('')}</div>`);
   }
   const wahlWeg = () => document.querySelectorAll('.wwahl').forEach(e => e.remove());
-  ACT.wilyWahl = n => { const l = WAHL, t = l && l.wahl[n]; WAHL = null; wahlWeg(); if (!t) return; const f = l.feld(); if (f) f.value = t; l.sagt(''); GEFRAGT = Date.now(); l.fertig(t); };
+  ACT.wilyWahl = n => { const l = WAHL, t = l && l.wahl[n]; WAHL = null; wahlWeg(); if (!t) return; const f = l.feld(); if (f) f.value = t; l.sagt(''); S.gefragt = Date.now(); l.fertig(t); };
   /* ---------- Das Mikrofon in jedem Feld von Wily ---------- */
   const sagtJ = t => { const e = $('josanSagt'); if (e) e.textContent = t || ''; else if (t) toast(t); };
   ACT.wilyMikro = () => { wahlWeg(); if (!$('josanText')) return; hoere({ feld: () => $('josanText'), sagt: sagtJ, fertig: t => JOSAN.schicken(t) }); };
@@ -50,10 +50,10 @@ const STIMME = (() => {
   /* „Zeig mir den Fuhrpark“ im Feld von Wily, getippt oder gesprochen: Heißt ein Haus so, geht die Stadt hin, statt den Assistenten der App zu öffnen */
   if (typeof JOSANHIER !== 'undefined') { const nimm0 = JOSANHIER.nimm; JOSANHIER.nimm = (text, ...x) => {
     const m = /^(?:zeige?|öffne|geh(?:e)? (?:zu|zum|zur|in))\s+(?:mir\s+|uns\s+)?(?:den\s+|die\s+|das\s+|dem\s+|der\s+)?(.+?)[.!?]*$/i.exec(String(text || '').trim()), w = m && JOSANHIER.flach(m[1]), h = w && Object.keys(HAUS).find(k => JOSANHIER.flach(HAUS[k].n) === w);
-    if (h) { GEFRAGT = 0; zuF(); oeffnen(h); return true; } return nimm0(text, ...x);
+    if (h) { S.gefragt = 0; zuF(); oeffnen(h); return true; } return nimm0(text, ...x);
   }; }
   /* ---------- Sprechen: was im Fenster steht, in derselben Reihenfolge; nie Quelle, Knöpfe oder die Frage selbst ---------- */
-  let MN = 0, SP = 0, GEFRAGT = 0, GELESEN = null;
+  let MN = 0, SP = 0, GELESEN = null;   /* S.gefragt: wann zuletzt gesprochen gefragt wurde. In S, damit es einen Tausch der Seite mitten in der Antwort übersteht: Sonst steht die Antwort da, und Wily schweigt (26.12.2026) */
   const satz = t => { const s = String(t || '').replace(/\s*·\s*/g, ', ').replace(/\s+/g, ' ').trim(); return !s ? '' : /[.!?…:]$/.test(s) ? s : s + '.'; };
   const zeile = e => [...e.childNodes].map(n => n.textContent.trim()).filter(Boolean).join(', ');
   function worte(F = $('fenster')) {
@@ -68,16 +68,16 @@ const STIMME = (() => {
   let WO = null; ACT.wilyLaut = () => (SP ? schweig() : lies($('fenster').open ? $('fenster') : WO && WO.isConnected ? WO : $('smartAntwort')));   /* über der Tafel ein Fenster: dessen Antwort */
   const mitKnopf = W => { const s = W.querySelector('.sprich'); if (s && s.querySelector('span') && !s.querySelector('.wlaut')) s.insertAdjacentHTML('beforeend', '<button type="button" class="wlaut" data-do="wilyLaut"></button>'); lautZ(); };
   /** Für ein Feld, dessen Antwort nicht im Fenster steht (Smart und Wily in der Tafel, smart-tafel.js): `W` ihr Platz, `z` ihr Stand (JOSANHIER.stand). Vorgelesen nur, wenn gerade gesprochen gefragt wurde, und erst die fertige Antwort */
-  const antwortet = (W, z) => { if (!W || !W.querySelector) return; WO = W; if (!z || z.stand !== 'da' || (z.a && z.a.wartet)) { schweig(); return; } mitKnopf(W); if (GEFRAGT) { GEFRAGT = 0; lies(W); } };
+  const antwortet = (W, z) => { if (!W || !W.querySelector) return; WO = W; if (!z || z.stand !== 'da' || (z.a && z.a.wartet)) { schweig(); return; } mitKnopf(W); if (S.gefragt) { S.gefragt = 0; lies(W); } };
   /** Gerade gesprochen gefragt: Die Antwort darauf wird vorgelesen, einmal, sobald sie ganz da steht. */
   function antwort() {
     const F = $('fenster'), s = F.querySelector('.sprich'); if (!s || !s.querySelector('span')) return; const st = typeof JOSANHIER !== 'undefined' ? JOSANHIER.stand : null;
     if (F.querySelector('[data-jo="liest"]') || (F.querySelector('[data-jo="da"]') && st && st.a && st.a.wartet)) return;   /* „wird gerade gelesen“ ist noch keine Antwort */
     mitKnopf(F);
-    if (GEFRAGT && F.querySelector('[data-jo="da"],.dtWily .sprich')) { GEFRAGT = 0; lies(); }
+    if (S.gefragt && F.querySelector('[data-jo="da"],.dtWily .sprich')) { S.gefragt = 0; lies(); }
   }
   { const alt = fenster; fenster = function (...x) { still(); schweig(); const o = alt(...x); mikro($('fenster')); setTimeout(() => { mikro($('fenster')); antwort(); }, 0); /* josan.js hängt sein Feld erst danach an */ return o; }; }
-  $('fenster').addEventListener('close', () => { if (!$('fenster').open) { still(); schweig(); GEFRAGT = 0; } });
+  $('fenster').addEventListener('close', () => { if (!$('fenster').open) { still(); schweig(); S.gefragt = 0; } });
   { const alt = tafelR; tafelR = function (...x) { const o = alt(...x); mikro($('tafelR')); return o; }; }
   addEventListener('message', e => {
     const d = e.data; if (e.source !== parent || e.origin !== location.origin || !d || d.von !== 'josan-app') return;
@@ -85,6 +85,6 @@ const STIMME = (() => {
   });
   addEventListener('pagehide', () => { still(); schweig(); });
   return { an, hoert, hoere, still, mikro, worte, sag: lies, schweig, antwortet,
-    /** Eine gesprochene Frage geht jetzt in die App: Dort wird auch die Antwort gesprochen, hier nicht mehr */ dran: () => { const g = !!GEFRAGT; GEFRAGT = 0; return g; }, get laeuft() { return !!L; }, get liest() { return SP; }, get gelesen() { return GELESEN; } };
+    /** Eine gesprochene Frage geht jetzt in die App: Dort wird auch die Antwort gesprochen, hier nicht mehr */ dran: () => { const g = !!S.gefragt; S.gefragt = 0; return g; }, get laeuft() { return !!L; }, get liest() { return SP; }, get gelesen() { return GELESEN; } };
 })();
 window.STIMME = STIMME;   /* für die Prüfung von außen */
