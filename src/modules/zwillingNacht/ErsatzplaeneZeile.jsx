@@ -6,7 +6,7 @@
 //   · « Ansehen » : une ligne par panne qui ouvre des heures : qui tombe, ce que cela ouvre, ce que le plan fait, son état.
 //  Rien n'est écrit, aucun message ne part. Clé éteinte, ou profil sans le Wochenplan : ce composant ne rend rien et ne lit rien.
 // ============================================================
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react"; import { useWerDaZeichen } from "../../lib/verfuegbarkeit/zeichen1226.js";
 import VorschlagMarke from "../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag, NICHT_EINGETRAGEN } from "../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
@@ -106,7 +106,8 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
   // le souvenir de l'appareil, lu une fois à l'ouverture, avec l'heure de cette ouverture
   const [start] = useState(() => { const ms = jetzt == null ? Date.now() : jetzt; return { ms, merk: an ? merkLesen(wer, morgenVon(ms)) : null }; });
   const [geteilt, setGeteilt] = useState(null), [laeuft, setLaeuft] = useState(true);   // laeuft : faux quand cet appareil ne peut pas calculer (l'état du plan n'y est pas)   // lot 4a : le résultat qu'un autre bureau a déjà calculé
-  const [erg, setErg] = useState(null), [auf, setAuf] = useState(offen), [wo, setWo] = useState(null), mitWoche = an && nachtWocheAn(), [woNacht, setWoNacht] = useState(null), [sc, setSc] = useState(null), mitSchon = an && schonAn();
+  const wd = useWerDaZeichen(), giltNoch = (x) => (x && x.wd === wd ? x : null);   // « Wer ist da? » : eine Antwort ändert sich, die Pläne von vorher verschwinden und werden neu gerechnet
+  const [ergRoh, setErg] = useState(null), erg = giltNoch(ergRoh), [auf, setAuf] = useState(offen), [woRoh, setWo] = useState(null), wo = giltNoch(woRoh), mitWoche = an && nachtWocheAn(), [woNacht, setWoNacht] = useState(null), [scRoh, setSc] = useState(null), sc = giltNoch(scRoh), mitSchon = an && schonAn();
   useEffect(() => {
     if (!an) return undefined;
     let lebt = true;
@@ -115,7 +116,7 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
     const rechne = async (T, schon) => {
       const f = holen || (await import("./rechnen.js")).probeHolen, r = await f(jetzt == null ? {} : { jetzt });
       if (!lebt || !r || !r.probe || !r.probe.gelesen) return false;
-      const um = Date.now(), merk = merkAus(r.probe, um); setErg({ ...r, um }); merkSchreiben(wer, merk);
+      const um = Date.now(), merk = merkAus(r.probe, um); setErg({ ...r, um, wd }); merkSchreiben(wer, merk);
       if (T) T.schreiben(merk, { schon }).catch(() => {});   // seulement s'il dit autre chose que le résultat partagé
       return true;
     };
@@ -135,18 +136,18 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
     };
     const halt = imLeerlauf(los, 4000);
     return () => { lebt = false; if (typeof halt === "function") halt(); if (halt2) halt2(); };
-  }, [an, wer, holen, jetzt, teilen, start.ms]);
+  }, [an, wer, holen, jetzt, teilen, start.ms, wd]);
   // lot 3 : la semaine part seulement quand demain est à l'écran, de nouveau au repos
   const da = !!erg;
   useEffect(() => {
     if (!mitWoche || !da) return undefined;
     let lebt = true;
     const los = async () => {
-      try { const f = holenWoche || (await import("./rechnen.js")).wocheHolen, r = await f(jetzt == null ? {} : { jetzt }); if (lebt && r && r.woche && r.woche.gelesen) setWo(r); } catch (e) { console.warn("[nacht-probe] Woche nicht gerechnet", e); }
+      try { const f = holenWoche || (await import("./rechnen.js")).wocheHolen, r = await f(jetzt == null ? {} : { jetzt }); if (lebt && r && r.woche && r.woche.gelesen) setWo({ ...r, wd }); } catch (e) { console.warn("[nacht-probe] Woche nicht gerechnet", e); }
     };
     const halt = imLeerlauf(los, 4000);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
-  }, [mitWoche, da, holenWoche, jetzt]);
+  }, [mitWoche, da, holenWoche, jetzt, wd]);
   // lot 2c : ce qui est déjà tombé, dès que demain est à l'écran ; relu quand la carte « Ersatz jetzt entscheiden » vient de changer le plan (lot 6f)
   const getan = useSyncExternalStore(eiltGetanAbonnieren, eiltGetan, eiltGetan);
   useEffect(() => {
@@ -155,10 +156,10 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
     (async () => { try {
       // après un geste : le plan que la coque tient à cet instant ; l'état commun de la Lage n'est relu que toutes les cinq minutes
       const weeks = getan ? await frischePlan() : null; if (!lebt) return;
-      const f = holenSchon || (await import("./rechnen.js")).schonHolen, r = await f({ ...(jetzt == null ? {} : { jetzt }), ...(weeks ? { weeks } : {}) }); if (lebt && r && r.gelesen) setSc(r);
+      const f = holenSchon || (await import("./rechnen.js")).schonHolen, r = await f({ ...(jetzt == null ? {} : { jetzt }), ...(weeks ? { weeks } : {}) }); if (lebt && r && r.gelesen) setSc({ ...r, wd });
     } catch (e) { console.warn("[nacht-probe] Schon ausgefallen nicht gerechnet", e); } })();
     return () => { lebt = false; };
-  }, [mitSchon, da, holenSchon, jetzt, getan]);
+  }, [mitSchon, da, holenSchon, jetzt, getan, wd]);
   // lot 6c : au niveau 4, ce que Wily ne peut plus annoncer à temps monte devant « Bei dir » ; relu chaque minute, l'heure avance
   useEffect(() => {
     if (!sc) return undefined;
