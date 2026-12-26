@@ -26,7 +26,7 @@ import { echteQuellen } from "../v2/ansicht/inverse/kriseReserve1222.js";
 import { funktionsCode, normFunktion } from "../../lib/funktionen.js"; import { kastenZiel } from "./dossierZiel.js"; import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { daSatz, nochGesucht, schonDaJeTag } from "./platz.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehreOrt1224.js"; import { stundenZeile } from "./planStunden1225.js";
 import { anfahrtDesPlans, spritDesPlans } from "./anfahrt.js"; import { uhrVon } from "./uhr.js";
 import { haeufigsteSchicht } from "../v2/ansicht/inverse/neueBaustelleTermin1224.js";
-import { gesamtRechnen } from "../v2/anschluss/gesamtEcht.js";
+import { gesamtRechnen } from "../v2/anschluss/gesamtEcht.js"; import { mitNachweisen, nachweisSatz } from "./nachweise1226.js";
 import { plusTage, berlinTeile, schichtSegment, isoWoche, istIsoTag, dauer, stundenText } from "../v2/kern/index.js";
 
 export const DREI_PLAENE_SCHALTER = "zwilling:ziel_drei_plaene_1224";
@@ -159,17 +159,22 @@ export function mittelZeilen(je, quellen, schichten) {
  */
 export function dreiPlaene(stand, o = {}) { let r = null; for (const x of dreiPlaeneSchritte(stand, o)) r = x; return r; }
 
+/** La semaine que le but veut dire ; le week-end, sans jour dit : la semaine qui vient. → { montag, jahr } */
+export function wocheDesZiels(z, heute) {
+  return z.montag && istIsoTag(z.montag) ? { montag: isoWoche(z.montag).montag, jahr: Number(plusTage(isoWoche(z.montag).montag, 3).slice(0, 4)) }
+    : Number.isFinite(Number(z.kw)) && Number(z.kw) >= 1 && Number(z.kw) <= 53 ? (z.jahr ? { montag: montagDerKw(z.kw, z.jahr), jahr: Number(z.jahr) } : kwAb(Number(z.kw), heute))
+      : ((m) => ({ montag: m, jahr: Number(plusTage(m, 3).slice(0, 4)) }))(!liste(z.tage).length && heute > plusTage(isoWoche(heute).montag, 4) ? plusTage(isoWoche(heute).montag, 7) : isoWoche(heute).montag);
+}
+
 /**
  * Le même calcul, pas à pas : rend un résultat après chaque plan trouvé (`fertig: false`), puis le résultat entier (`fertig: true`).
  * L'écran en fait un pas par tour : le plan A se voit pendant que B et C se cherchent. Mêmes entrées, même dernier résultat que `dreiPlaene`.
  */
-export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, darfBetraege = betraegeDarf, lehren = null, erfahrung = null } = {}) {
+export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, darfBetraege = betraegeDarf, lehren = null, erfahrung = null, nachweise = null } = {}) {
   const ende1 = (x) => Object.freeze({ ...x, fertig: true }), auftrag = arguments[1] || {};
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const roh = ziel || {}, dos = roh.kaesten ? kastenZiel([...stand.weeks].map(wocheEntpacken).filter(Boolean).find((w) => montagVon(w) === roh.montag), roh, { heute, uhrJetzt }) : null, z = dos ? { ...roh, ...dos.ziel } : roh, baustelle = txt(z.baustelle) || "Neue Baustelle";
-  const wo = z.montag && istIsoTag(z.montag) ? { montag: isoWoche(z.montag).montag, jahr: Number(plusTage(isoWoche(z.montag).montag, 3).slice(0, 4)) }
-    : Number.isFinite(Number(z.kw)) && Number(z.kw) >= 1 && Number(z.kw) <= 53 ? (z.jahr ? { montag: montagDerKw(z.kw, z.jahr), jahr: Number(z.jahr) } : kwAb(Number(z.kw), heute))
-      : ((m) => ({ montag: m, jahr: Number(plusTage(m, 3).slice(0, 4)) }))(!liste(z.tage).length && heute > plusTage(isoWoche(heute).montag, 4) ? plusTage(isoWoche(heute).montag, 7) : isoWoche(heute).montag);   // le week-end, sans jour dit : la semaine qui vient
+  const wo = wocheDesZiels(z, heute);
   const kw = isoWoche(wo.montag).woche, bis = plusTage(wo.montag, 7);
   const wocheText = `KW ${kw} (${datumText(wo.montag)} bis ${datumText(plusTage(wo.montag, 6))})`;
   if (!geladen(stand.weeks).has(wo.montag)) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false, fehlt: [wo.montag], woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText } });
@@ -235,8 +240,10 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   // 3. le mandat : une Schicht par jour, équipe entière ; le plan tenu reste en place (le juge refuse qui est pris ou sans repos)
   const neu = kopf.tage.filter(({ index }) => jeTag.get(index).length).map(({ tag, index }) => ({ engagementId: `neu:${tag}`, baustelle, segment: schichtSegment(tag, sVon, sBis), posten: jeTag.get(index).map((p) => ({ ...p, pflicht: true })), fest: false }));
   const gesucht = new Set(neu.flatMap((e) => e.posten.map((p) => p.funktion)));
-  const personen = rz.zustand.ressourcen.filter((r) => r && r.typ === "person" && !txt(r.id).startsWith("extern:") && r.eigenschaften && r.eigenschaften.funktionen
+  const personen0 = rz.zustand.ressourcen.filter((r) => r && r.typ === "person" && !txt(r.id).startsWith("extern:") && r.eigenschaften && r.eigenschaften.funktionen
     && !Array.isArray(r.eigenschaften.funktionen) && Object.keys(r.eigenschaften.funktionen).some((f) => gesucht.has(f)));
+  //  zwilling:ziel_nachweise_1226 (`nachweise` posé par hintergrund.js) : qui n'a pas le Nachweis exigé ce jour-là n'est pas proposé ; une Schicht de nuit touche aussi le lendemain
+  const NW = nachweise ? mitNachweisen(personen0, stand, { medizin: nachweise.medizin, funktionen: [...gesucht], tage: [...new Set(neu.flatMap((e) => { const t = tagVon(e.engagementId); return sBis <= sVon && sBis !== "00:00" ? [t, plusTage(t, 1)] : [t]; }))] }) : null, personen = NW ? NW.personen : personen0;
   // le levier « externe Verstärkung », comme realZustand le pose pour un poste ouvert : jamais sûr, prix « nicht erfasst »
   const extern = [];
   for (const e of neu) for (const p of e.posten) for (let k = 0; k < p.anzahl; k += 1) extern.push({ typ: "person", id: `extern:${e.engagementId}:${p.funktion}:${k}`, verfuegbar: [{ ...e.segment }],
@@ -308,6 +315,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
     nacht: nacht.angespannt ? { text: nacht.text } : null,
     quellenFehlen: Object.entries(rz.zustand.quellen || {}).filter(([, q]) => q !== "gelesen").map(([n]) => n).sort(),
     hinweise: basis ? liste(basis.hinweise) : [],
+    ...(NW ? { nachweis: nachweisSatz(NW, nachweise.ungeprueft) } : {}),
     grenzen: [...(typeof anfahrt === "function" ? ["Anfahrt: einfache Strecke von der Startadresse jeder Person zur Baustelle, aus früheren genehmigten Tankanfragen, sonst aus der Entfernungs-Matrix. Die Fahrzeit ist geschätzt: 50 km/h im Schnitt."] : ["Anfahrt: die Entfernungs-Matrix ist hier nicht gelesen."]), "Der Wochenplan bleibt unverändert, bis du einen Plan mit Ja übernimmst."] });
   };
   const gesehen = new Set(), plaene = [];

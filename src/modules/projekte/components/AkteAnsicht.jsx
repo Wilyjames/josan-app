@@ -67,7 +67,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // ------------------------------------------------------------
 import { auditProbe, probeMaengel } from "../../../lib/audit/probe.js";
 import { radarAblegen } from "../../smart/radarRepository.js";   // SMART CH6 (12.11)
-import { nichtkonformitaetenRepository, NK_QK, nkFuerBaustellen } from "../../../lib/audit/nichtkonformitaeten.js";
+import { NK_QK, nkFuerBaustellen } from "../../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../../lib/audit/nkGelesen1226.js";
 // K2 (01.10.2026, Wortlaut 330) : le paquet se prépare AVEC sa couverture.
 import { nachweisPaketVorbereiten } from "../../datencenter/nachweisPaketVorbereiten.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à cette
@@ -218,7 +218,7 @@ export default function AkteAnsicht({
   //  veut dire PAS ENCORE LU, et la probe l'écrira « non évalué » plutôt que
   //  de rendre un registre vide (n°450).
   // ------------------------------------------------------------
-  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });
   // LES QUALIFICATIONS À LA DATE DES PRESTATIONS. `undefined` veut dire PAS
   // ENCORE LU, et la probe l'écrira « nicht bewertet » (n°450).
   //

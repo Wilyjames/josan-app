@@ -21,11 +21,11 @@ import { dranSeite } from '../direkt/dranSeite.js'
 import { wegeSeite } from '../direkt/teile/wege.js'
 import { ruheAn } from '../direkt/ruheSchalter.js'
 import { dossierAn } from '../direkt/dossierSchalter.js'
+import { leitstandAn } from '../direkt/leitstandSchalter.js'
 import { teamStadtAn } from '../team/schalter.js'
 import { filmStromNeu } from './filmStrom.js'
 import { filmZielHoeren, filmZielNehmen } from './filmZiel.js'
 import { filmAn } from '../direkt/filmSchalter.js'
-import { leitstandAn } from '../direkt/leitstandSchalter.js'
 
 export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000, HOLT_MS = 2500, WIEDER_SEITE_MS = 15000
 /** « Verbindung unterbrochen » ne se dit que si plus rien ne répond (COORD2, 23.12. : vu en production pendant que l'app lisait, sur un appareil lent).
