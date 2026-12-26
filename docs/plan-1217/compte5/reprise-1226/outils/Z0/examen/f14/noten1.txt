@@ -1,0 +1,40 @@
+y1|gefragt|-|-|Rückfrage bietet „Wer arbeitet am Samstag?“, genau das Gemeinte
+y2|daneben|lesen|-|Problemliste je Baustelle über vier Wochen, Dienstag ignoriert; wahr: 29.12. alle 13 Posten besetzt
+y3|daneben|daten|-|Heute 24.12. statt Donnerstag 31.12. genommen; am 31.12. hat zudem Oda Skizze Urlaub beantragt
+y4|richtig|-|ja|13 Personen am 22.12. stimmt mit dem Wochenplan
+y5|richtig|-|nein|13 Personen mit Baustellen am 05.01. stimmen; Namen erst in den Fakten
+y6|nichts|lesen|-|Nicht verstanden, Vorschlag trifft nicht; wahr: Übungstal Tunnel, Ida Fantasius und Jaro Erfunden
+y7|nichts|lesen|-|Frage als Auftrag genommen, Aufgabe angeboten; wahr: Arvid Brachfeld, Elif Übungsberg, Falk Demowski
+y8|nichts|lesen|-|„blau“ als Name gesucht; wahr: Dario bis 27.12., Piet bis 25.12., Alba bis 26.12. (beantragt)
+y9|daneben|daten|-|KW 52 statt KW 2 (11.01. bis 17.01.); wahr: dort keine Abwesenheit eingetragen
+y10|daneben|lesen|-|Erklärt Zuschlagsregeln statt Gesamtstunden der KW 51
+y11|richtig|-|ja|Falk am 29.12. Nachtschicht 22:00–06:00 Probeheim, stimmt
+y12|richtig|-|ja|120 Stunden in 16 Schichten im November stimmen mit dem Plan
+y13|daneben|lesen|-|Telefonnummer statt Urlaub; wahr: Dario vom 23.12. bis 27.12. abwesend, also auch am Sonntag
+y14|daneben|lesen|-|Zählt Tage ohne Schicht statt Resturlaub; wahr: kein Urlaubskonto eingetragen
+y15|richtig|-|ja|Bei Bruno ist in den Stammdaten wirklich keine Telefonnummer eingetragen
+y16|richtig|-|ja|Für Arvid ist wirklich keine Abwesenheit eingetragen
+y17|richtig|-|nein|Vertragsart fehlt wirklich, steht aber erst nach „1 Mitarbeiter ist aktiv“
+y18|richtig|-|nein|Linus, Cleo, Dario am 30.12. stimmen; Namen erst in den Fakten
+y19|richtig|-|ja|Letzte Schicht 07.01.2027 stimmt, auch Projektende 07.01.2027
+y20|daneben|lesen|-|Nennt die Leute statt der Adresse; wahr: Güterbahnhof Musterstadt, Treffpunkt Musterstadt Gbf
+y21|daneben|lesen|-|24 aktive Mitarbeiter statt Baustellen; wahr: 4 Baustellen am 24.12.
+y22|richtig|-|ja|Testdorf am 29.12. Beginn 06:00 Uhr stimmt
+y23|nichts|lesen|-|„Verstärkung“ nicht gefunden, dazu Material; wahr: am Montag im Tunnel keine Schicht geplant
+y24|daneben|lesen|-|Liste von 57 Fristen der nächsten 7 Tage statt neuer Baustellen im Februar
+y25|daneben|wert|-|Sagt keine Rechnung; wahr: UE-3 über 1 € offen, P-9003 gehört Kunde Drei
+y26|daneben|daten|-|Ganzes Jahr 2026 mit 3 € statt Oktober; wahr: im Oktober keine Rechnung gestellt
+y27|nichts|lesen|-|Vorschläge zu LN und Signalen ohne Bezug; wahr: kein Zahlungseingang eingetragen
+y28|nichts|lesen|-|„Tiefsten“ nicht gefunden, dann Kundenliste statt höchstem offenem Betrag
+y29|richtig|-|ja|Mindestens 12.643,50 €, 261 Schichten, 170 ohne Satz: nachgerechnet, stimmt
+y30|richtig|-|ja|Vier Novemberwochen Testdorf ohne Rechnung stimmt
+y31|nichts|lesen|-|Vorschläge Nachweise und Nachträge statt Rechnungen; wahr: in KW 53 keine fällig
+y32|richtig|-|ja|Kombi 4 verfügbar, aber Joris Fernbach zugeordnet, stimmt; Mittwoch nicht eigens genannt
+y33|richtig|-|ja|Kastenwagen 2 bei Linus Tannreich stimmt
+y34|nichts|lesen|-|Sagt selbst nichts zu TÜV, zeigt überfällige Aufgaben; wahr: 23.05.2027
+y35|richtig|-|ja|Für November ist wirklich keine Tankanfrage und kein Tankbetrag eingetragen
+y36|richtig|-|nein|Cleo, Dario, Linus stimmen; Namen erst in den Fakten
+y37|daneben|lesen|-|Als Frage nach eigenem Urlaub genommen; wahr: Oda Skizze 31.12. bis 04.01. noch offen
+y38|daneben|lesen|-|Abwesenheiten statt fehlender Stundenzettel der KW 51
+y39|daneben|daten|-|Zeigt drei Aufgaben von LN-Management und Fuhrpark; wahr: für die Geschäftsführung keine überfällig
+y40|daneben|lesen|-|Lange Bestandsliste ohne Helme; wahr: Schutzhelme stehen nicht im Lagerbestand

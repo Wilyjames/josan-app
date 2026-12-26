@@ -1,0 +1,40 @@
+chefin|frage|Wie viele Leute haben zwischen Sonntag und Silvester gar keine Schicht?|Wie viele Mitarbeiter haben von Sonntag, 27.12.2026 bis Donnerstag, 31.12.2026 keine einzige Schicht?|tag
+einsatzleiter|frage|wer hat di den weitestn weg zur baustelle|Welche der am Dienstag, 29.12.2026 eingeteilten Personen hat den weitesten Anfahrtsweg zu ihrer Baustelle?|tag
+einsatzleiter|frage|Welche Schichten am Sonntag dauern weniger als sechs Stunden?|Welche Schichten am Sonntag, 27.12.2026 sind kürzer als sechs Stunden, und auf welchen Baustellen?|tag
+chefin|frage|plan nächste woch wer hat den eig gmacht|Wer hat den Einsatzplan der KW 53 (28.12.2026 bis 03.01.2027) erstellt?|tag
+einsatzleiter|frage|Hat heute jemand früher Feierabend gemacht als geplant?|Welche Mitarbeiter haben sich am Donnerstag, 24.12.2026 vor dem geplanten Ende ihrer Schicht abgemeldet, und um wie viel früher?|tag
+chefin|frage|wieviel % der leute sin mo ausgelastet|Wie viel Prozent aller Mitarbeiter sind am Montag, 28.12.2026 zur Arbeit eingeteilt?|tag
+einsatzleiter|frage|mi 30. is da wer auf lehrgang der mir dann fehlt|Welche Mitarbeiter sind am Mittwoch, 30.12.2026 auf einer Schulung und deshalb nicht einsetzbar?|tag
+chefin|frage|An welchem Tag im Januar sind die meisten gleichzeitig im Urlaub?|An welchem Tag im Januar 2027 (01.01. bis 31.01.2027) haben die meisten Mitarbeiter gleichzeitig Urlaub, und wie viele sind es?|tag
+einsatzleiter|frage|hat heut wer std von hand nachgetragn od geändert|Welche Arbeitszeiten wurden am Donnerstag, 24.12.2026 nachträglich von Hand eingetragen oder geändert, und von wem?|tag
+chefin|frage|Wie viele Arbeitstage hat der Januar ohne Wochenenden und Feiertage?|Wie viele Arbeitstage ohne Wochenenden und Feiertage hat der Januar 2027 (01.01. bis 31.01.2027)?|tag
+chefin|frage|Wie viele Stunden fehlen Gesa im Dezember noch bis zu ihrem Soll?|Wie viele Stunden fehlen Gesa Platzhalter im Dezember 2026 (Stand 24.12.2026) noch bis zu den vertraglichen Soll-Stunden?|person
+einsatzleiter|frage|wer darf bei uns alles nen bus fahrn|Welche Mitarbeiter haben laut Personalakte die nötige Fahrerlaubnis, um Bus 5 (XX-UE 104) oder Bus 6 (XX-UE 105) zu fahren?|person
+chefin|frage|Wie viele Urlaubstage hat Enno dieses Jahr schon genommen?|Wie viele Urlaubstage hat Enno Sandmark im Jahr 2026 bis zum 24.12.2026 genommen?|person
+einsatzleiter|frage|fals falk morgen ausfällt wer könnt da einspringen|Welche freien Mitarbeiter mit passender Qualifikation könnten Falk Demowski am Freitag, 25.12.2026 in seiner Schicht vertreten?|person
+chefin|frage|Hat Joris bei uns einen Nebenjob angemeldet?|Ist für Joris Fernbach am Donnerstag, 24.12.2026 eine Nebentätigkeit in der Personalakte eingetragen?|person
+chefin|frage|wieviel leut ham wir die über 60 sin|Wie viele Mitarbeiter sind am Donnerstag, 24.12.2026 älter als 60 Jahre, und welche sind das?|person
+einsatzleiter|frage|Gibt es bei Dario etwas, das er nicht machen darf, zum Beispiel nachts arbeiten?|Ist für Dario Beispiel am Donnerstag, 24.12.2026 eine Einsatzbeschränkung hinterlegt, zum Beispiel keine Nachtarbeit?|person
+einsatzleiter|frage|testdorf mo wer von dene war da no nie|Welche der am Montag, 28.12.2026 auf der Baustelle Testdorf BÜ eingeteilten Leute waren vorher noch nie dort eingesetzt?|baustelle
+chefin|frage|Welche Baustelle hat uns dieses Jahr am meisten Gewinn gebracht?|Welche Baustelle hatte im Jahr 2026 bis zum 24.12.2026 den höchsten Gewinn, also Erlös minus Kosten, und wie hoch war er?|baustelle
+einsatzleiter|frage|Wer hat die Einweisung für Musterstadt noch nicht unterschrieben?|Welche auf der Baustelle Musterstadt Gbf eingeteilten Leute haben die Baustelleneinweisung bis zum 24.12.2026 noch nicht unterschrieben?|baustelle
+chefin|frage|auf welcher bst falln die meisten krank aus im dez|Auf welcher Baustelle sind vom 01.12.2026 bis zum 24.12.2026 die meisten eingeteilten Leute wegen Krankheit ausgefallen, und wie viele?|baustelle
+einsatzleiter|frage|Gibt es für den Tunnel in Übungstal einen Rettungsplan?|Ist für die Baustelle Übungstal Tunnel ein Rettungs- oder Evakuierungsplan hinterlegt?|baustelle
+chefin|frage|modellingen seit wann unfallfrei|Seit welchem Datum gab es auf der Baustelle Modellingen Hbf keinen Unfall mehr (Stand 24.12.2026)?|baustelle
+einsatzleiter|frage|Welche Baustellen haben im Januar eine Gleissperrung am Wochenende?|Für welche Baustellen ist im Januar 2027 (01.01. bis 31.01.2027) eine Gleissperrung an einem Samstag oder Sonntag eingetragen, und an welchen Tagen?|baustelle
+chefin|frage|Wie viel Prozent vom Umsatz gehen dieses Jahr für Löhne drauf?|Wie viel Prozent des Umsatzes machen die Lohnkosten im Jahr 2026 bis zum 24.12.2026 aus?|geld
+chefin|frage|mahngebürn ham wir da heuer überhaupt welche verlangt|Hat die Firma im Jahr 2026 bis zum 24.12.2026 Kunden Mahngebühren berechnet, und wie hoch ist die Summe?|geld
+chefin|frage|Was kostet uns eine Nachtschicht in Testdorf im Schnitt?|Wie hoch sind die durchschnittlichen Kosten einer Nachtschicht auf der Baustelle Testdorf BÜ (Stand 24.12.2026)?|geld
+chefin|frage|welches quartal war heuer des beste|In welchem Quartal des Jahres 2026 (bis zum 24.12.2026) war der Umsatz am höchsten, und wie hoch war er?|geld
+chefin|frage|Wie viel ist das Material in unserem Lager zusammen wert?|Welchen Gesamtwert hat der Lagerbestand am Donnerstag, 24.12.2026?|geld
+chefin|frage|übung eins kalkulirt gegen echte kosten|Wie hoch waren die kalkulierten Kosten des Projekts Übung Eins (P-9001), und wie hoch sind die tatsächlichen Kosten bis zum 24.12.2026?|geld
+chefin|frage|was is für 2027 scho fest beauftragt in €|Welchen Gesamtwert haben die am 24.12.2026 bereits erteilten Aufträge für Leistungen im Jahr 2027 (01.01. bis 31.12.2027)?|geld
+einsatzleiter|frage|welche autos stehn mo in der werkstat|Welche Fahrzeuge sind am Montag, 28.12.2026 in der Werkstatt und nicht verfügbar?|fahrzeug
+chefin|frage|Welches Auto kostet uns im Monat am meisten?|Welches Fahrzeug hat im Jahr 2026 bis zum 24.12.2026 die höchsten durchschnittlichen Gesamtkosten pro Monat, und wie hoch sind sie?|fahrzeug
+einsatzleiter|frage|Ist das Fahrtenbuch vom Kleinwagen 7 für Dezember vollständig?|Ist das Fahrtenbuch von Kleinwagen 7 (XX-UE 106) vom 01.12.2026 bis zum 24.12.2026 lückenlos geführt, und welche Fahrten fehlen?|fahrzeug
+chefin|frage|letztes auto wo wir kauft ham welches u wann|Welches Fahrzeug wurde vor Donnerstag, 24.12.2026 zuletzt angeschafft, und an welchem Datum?|fahrzeug
+chefin|frage|Welche Unterkunft stand im Dezember am meisten leer?|Welche Unterkunft hatte vom 01.12.2026 bis zum 24.12.2026 die niedrigste Belegung, und wie viele Betten waren im Schnitt leer?|gemischt
+einsatzleiter|frage|signalhörner wieviel sin grad draussn|Wie viele Signalhörner sind am Donnerstag, 24.12.2026 aus dem Lager ausgegeben, und auf welchen Baustellen oder bei welchen Leuten sind sie?|gemischt
+chefin|frage|Wie lange dauert es im Schnitt, bis ein Mangel bei uns behoben ist?|Wie viele Tage vergingen im Jahr 2026 bis zum 24.12.2026 durchschnittlich zwischen der Meldung und der Behebung eines Mangels?|gemischt
+einsatzleiter|frage|putzdienst haus übungsblick nä woche wer|Wer ist in der KW 53 (28.12.2026 bis 03.01.2027) für den Putzdienst in der Unterkunft Haus Übungsblick eingetragen?|gemischt
+chefin|frage|unfälle mehr od weniger wie 2025|Wurden im Jahr 2026 bis zum 24.12.2026 mehr oder weniger Unfälle gemeldet als im Jahr 2025 (01.01. bis 31.12.2025), und wie viele jeweils?|gemischt

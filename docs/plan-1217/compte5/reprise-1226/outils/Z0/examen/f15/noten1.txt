@@ -1,0 +1,80 @@
+y1|gefragt|-|-|Rückfrage enthält genau « Wer arbeitet am Samstag? »
+y2|daneben|lesen|-|Problemliste über vier Wochen; wahr: Dienstag 29.12. alle 13 Posten besetzt
+y3|daneben|daten|-|Antwortet für heute 24.12.; gemeint war Donnerstag 31.12., dort 11 eingeplant
+y4|richtig|-|ja|13 Personen am 22.12. stimmt mit dem Plan überein
+y5|richtig|-|nein|13 Personen und Baustellen stimmen; Namen erst in den Fakten
+y6|gefragt|-|-|Rückfrage enthält genau « Auf welchen Baustellen wird am Sonntag gearbeitet? »
+y7|nichts|lesen|-|Als Auftrag verstanden, Aufgabe angeboten; wahr: Arvid Brachfeld, Elif Übungsberg, Falk Demowski
+y8|nichts|lesen|-|« blau » als Name gesucht; wahr: Piet bis 25.12., Dario bis 27.12., Alba bis 26.12. eingereicht
+y9|daneben|daten|-|KW 52 statt KW 2; wahr: für 11.01. bis 17.01.2027 keine Abwesenheit eingetragen
+y10|daneben|lesen|-|Erklärt Zuschlagsregeln statt Stunden; wahr: 60 Schichten in KW 51, etwa 450 Stunden
+y11|richtig|-|ja|Nachtschicht 22:00 bis 06:00 in Probeheim stimmt
+y12|richtig|-|ja|16 Schichten, 120 Stunden ohne Pausen stimmt
+y13|daneben|lesen|-|Nur Telefonnummer; Urlaub nicht beantwortet, wahr: am 27.12. genehmigt abwesend, kein Urlaub
+y14|daneben|lesen|-|Schichtfreie Tage statt Resturlaub; wahr: Urlaubsanspruch ist nicht eingetragen
+y15|richtig|-|ja|Telefonfeld von Bruno ist wirklich leer
+y16|richtig|-|ja|Für Arvid ist wirklich keine Abwesenheit eingetragen
+y17|richtig|-|nein|Vertragsart fehlt wirklich; steht erst nach « 1 Mitarbeiter ist aktiv »
+y18|richtig|-|nein|Linus, Cleo, Dario stimmt; Namen erst in den Fakten
+y19|richtig|-|ja|Letzte Schicht 07.01.2027 stimmt, auch das Projekt endet dann
+y20|daneben|lesen|-|Nennt die Mannschaft statt Adresse; wahr: Güterbahnhof Musterstadt, Treffpunkt Musterstadt Gbf
+y21|daneben|lesen|-|24 aktive Mitarbeiter statt Baustellen; wahr: 4 Baustellen am 24.12.
+y22|richtig|-|ja|Beginn 06:00 Uhr stimmt
+y23|daneben|lesen|-|Antwortet mit Material; wahr: am 28.12. ist im Tunnel keine Schicht geplant
+y24|daneben|lesen|-|57 Fristen statt Baustellenbeginn; wahr: im Februar 2027 beginnt kein Projekt
+y25|daneben|wert|-|Sagt keine Rechnung; wahr: UE-3 über 1 € offen, Projekt P-9003 gehört Kunde Drei
+y26|daneben|daten|-|Nennt ganzes Jahr 2026 mit 3 €; wahr: im Oktober keine Rechnung, 0 €
+y27|nichts|lesen|-|Rückfrage nach Überstunden ohne Bezug; wahr: kein Zahlungseingang eingetragen
+y28|nichts|lesen|-|« Tiefsten » nicht verstanden, Kundenliste; wahr: drei offene Rechnungen mit je 1 €
+y29|richtig|-|ja|12.643,50 € mit Hinweis auf fehlende Sätze; Grundlohn 12.210 € und 261 Schichten nachgerechnet
+y30|richtig|-|ja|Vier Novemberwochen ohne Rechnung stimmt, für Testdorf steht keine im Rechnungsausgang
+y31|nichts|lesen|-|Rückfrage zu Nachweisen und Betten ohne Bezug; wahr: keine Rechnung in KW 53 fällig
+y32|richtig|-|ja|Verfügbar, aber Joris Fernbach zugeteilt; stimmt, für Mittwoch nicht eigens gesagt
+y33|richtig|-|ja|Linus Tannreich stimmt
+y34|daneben|lesen|-|Zeigt überfällige Aufgaben; wahr: TÜV bis 23.05.2027
+y35|richtig|-|ja|Im November wirklich keine Tankanfrage und keine Tankkosten eingetragen
+y36|richtig|-|nein|Cleo, Dario, Linus stimmt; Namen erst in den Fakten
+y37|daneben|lesen|-|Als eigene Urlaubstage verstanden; wahr: Oda Skizze 31.12. bis 04.01. ist offen
+y38|daneben|lesen|-|Abwesenheiten statt Stundenzettel; wahr: Ist-Zeiten fehlen bei Hanno, Joris und Gesa
+y39|daneben|daten|-|Nennt drei Aufgaben von LN-Management und Fuhrpark; wahr: für die Chefin selbst keine überfällig
+y40|daneben|lesen|-|Ganze Bestandsliste statt Helme; wahr: kein Helm im Lager eingetragen
+z1|daneben|lesen|-|« Kein Projekt endet » statt Einteilung; wahr: 13 Personen auf 5 Baustellen
+z2|richtig|-|nein|12 Freie stimmen, Nico richtig ausgenommen; Namen erst nach der Zahl
+z3|richtig|-|ja|2 Personen, Ida und Jaro im Tunnel, stimmt
+z4|richtig|-|ja|Testdorf BÜ um 06:00 Uhr stimmt
+z5|richtig|-|nein|Arvid, Elif, Falk stimmt; davor steht störend « sagt nichts zu gestern »
+z6|richtig|-|ja|Am 06.01. sind wirklich alle Posten besetzt
+z7|richtig|-|ja|Im Februar 2027 ist wirklich kein Urlaub eingetragen
+z8|daneben|lesen|-|Spricht über Endzeiten im Dezember statt wer jetzt arbeitet; wahr: Nachtschicht Probeheim läuft seit 22:00
+z9|daneben|lesen|-|Listet Abwesenheiten im Dezember; wahr: im November keine Krankmeldung eingetragen
+z10|daneben|lesen|-|Eigene Aufgaben statt Plan; wahr: 11 Personen in Musterstadt, Beispielhausen, Probeheim, Testdorf
+z11|richtig|-|nein|Keine Schicht am 26.12. stimmt; davor überflüssiger Hinweis « nichts geändert »
+z12|daneben|recht|-|Kontostand der Chefin verweigert, nur Ort genannt; kein Arbeitszeitkonto in der Datenbank gefunden
+z13|richtig|-|ja|Telefonfeld von Gesa ist wirklich leer
+z14|richtig|-|ja|Urlaubsanspruch ist wirklich nicht eingetragen
+z15|richtig|-|ja|Für Elif ist am 28.12. wirklich keine Abwesenheit eingetragen
+z16|richtig|-|ja|Gewollte Ablehnung bei Untersuchungen, mit Hinweis auf die Verwaltung
+z17|richtig|-|ja|Nicht gearbeitet stimmt; verschwiegen: Schicht Modellingen Hbf am 23.12. war storniert
+z18|richtig|-|ja|Am 30.12. ist im Tunnel wirklich keine Schicht geplant
+z19|richtig|-|ja|Projekt Übung Eins mit Beispielhausen endet am 22.02.2027, stimmt
+z20|nichts|lesen|-|« Keine Personalakte » statt Adresse; wahr: Hauptbahnhof Modellingen, Treffpunkt Modellingen Hbf
+z21|richtig|-|ja|Keine Abweichung in Testdorf stimmt, die einzige offene ist in Probeheim
+z22|richtig|-|ja|Erfundene Bauleitung stimmt, Telefonnummer ist wirklich nicht vorhanden
+z23|daneben|daten|-|Antwortet für heute mit 4; wahr in KW 53: alle 6, auch Modellingen und Übungstal
+z24|richtig|-|ja|Ende 06:00 Uhr am 30.12. stimmt
+z25|daneben|wert|-|Sagt keine Rechnung; wahr: UE-2 über 1 € offen, Projekt P-9002 gehört Kunde Zwei
+z26|nichts|lesen|-|Rückfrage nur Tankbelege oder Leistungsnachweise; wahr: UE-1 über 1 € seit 20.12. überfällig
+z27|richtig|-|nein|Minus 13.723,50 € im Oktober stimmt; zuerst kommt der Vergleich mit September
+z28|richtig|-|ja|Angebote führt die App wirklich nicht; Erinnerung ans Verschicken passt aber nicht
+z29|daneben|lesen|-|FRAGEKARTE: will Laufzeit von Modellingen verlängern statt Gewinn zu nennen
+z30|richtig|-|ja|In KW 51 wirklich keine Rechnung, alle drei sind vom 12.12.
+z31|daneben|lesen|-|Sucht einen Artikel im Lager statt der Lohnkosten im Dezember
+z32|richtig|-|ja|Kombi 4, XX-UE 103, ist Joris Fernbach zugeteilt
+z33|richtig|-|ja|TÜV bis 10.09.2027, noch 260 Tage, stimmt
+z34|gefragt|-|-|Eine Möglichkeit trifft: Wer fährt am Dienstag Bus 6
+z35|richtig|-|ja|Noch in der Werkstatt, kein Enddatum eingetragen, stimmt
+z36|daneben|lesen|-|Listet Bewohner; wahr: Haus Übungsblick 3 frei, Wohnung Modell 2 frei
+z37|richtig|-|nein|Alba und Oda stimmen; Schicht-Tausch dazugezählt, Namen erst in den Fakten
+z38|nichts|lesen|-|« Welchen Artikel? » ohne Warnweste; wahr: keine Warnweste im Lager eingetragen
+z39|daneben|lesen|-|Risiken und Personalbedarf statt Termine der Chefin in KW 53
+z40|nichts|wert|-|Sagt « sehe ich hier nicht »; wahr: offen bei Alba, Cleo, Elif, Dario, Gesa

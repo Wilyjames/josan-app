@@ -1,0 +1,40 @@
+chefin|frage|Wer hatte heute an Heiligabend Urlaub?|Welche Mitarbeiter hatten am Donnerstag, 24.12.2026 (Heiligabend) Urlaub?|tag
+einsatzleiter|frage|wer muss nexte woche zwischen mehreren baustelln wechseln|Welche Leute sind in der KW 53 (28.12.2026 bis 03.01.2027) auf mehr als einer Baustelle eingeteilt?|tag
+chefin|frage|wieviel verschiedene leut ham diese woche gschafft|Wie viele verschiedene Mitarbeiter haben in der KW 52 (ab 21.12.2026, bis heute, 24.12.2026) gearbeitet?|tag
+einsatzleiter|frage|Welche Fahrgemeinschaften gibt es am Dienstag, und wer sitzt wo drin?|Welche Fahrgemeinschaften sind für Dienstag, 29.12.2026 eingetragen, und welche Leute fahren jeweils mit?|tag
+chefin|frage|Hat gestern irgendwo eine Schicht länger gedauert als geplant?|Auf welchen Baustellen dauerte am Mittwoch, 23.12.2026 eine Schicht länger als geplant, und um wie viele Stunden?|tag
+einsatzleiter|frage|gestern pause bei wem nich eingetragn|Bei welchen Leuten fehlt in der Zeiterfassung vom Mittwoch, 23.12.2026 die Pause?|tag
+chefin|frage|Wann ist die nächste Betriebsversammlung eingetragen?|An welchem Datum nach Donnerstag, 24.12.2026 ist die nächste Betriebsversammlung eingetragen?|tag
+einsatzleiter|frage|sa schicht wer hat noch net bestätigt|Welche Leute haben ihre Schicht am Samstag, 26.12.2026 noch nicht bestätigt?|tag
+chefin|frage|wer war an allen 4 adventsonntagen drausen|Welche Mitarbeiter haben an allen vier Adventssonntagen (29.11.2026, 06.12.2026, 13.12.2026 und 20.12.2026) gearbeitet?|tag
+einsatzleiter|frage|Welche Stunden von gestern muss ich noch freigeben?|Welche erfassten Arbeitsstunden vom Mittwoch, 23.12.2026 hat der Einsatzleiter noch nicht freigegeben, und von welchen Leuten sind sie?|tag
+chefin|frage|Welche E-Mail-Adresse haben wir von Cleo?|Welche E-Mail-Adresse ist für Cleo Musterfeld hinterlegt?|person
+chefin|frage|gesa vertrag unterschriebn zurück??|Liegt der unterschriebene Arbeitsvertrag von Gesa Platzhalter am Donnerstag, 24.12.2026 in der Personalakte vor?|person
+einsatzleiter|frage|Welche Führerscheinklassen hat Falk?|Welche Führerscheinklassen sind für Falk Demowski in der Personalakte hinterlegt?|person
+einsatzleiter|frage|wer darf bei uns alles büp machn|Welche Mitarbeiter haben die Qualifikation für die Funktion Bahnübergangsposten (325 BÜP)?|person
+chefin|frage|Wie viele Mitarbeiter haben wir zurzeit überhaupt?|Wie viele Mitarbeiter sind am Donnerstag, 24.12.2026 in der Firma beschäftigt?|person
+chefin|frage|dario welche krankenkase|Bei welcher Krankenkasse ist Dario Beispiel laut Personalakte versichert?|person
+einsatzleiter|frage|Hat Linus für Januar Wunschfrei eingetragen?|Für welche Tage im Januar 2027 (01.01. bis 31.01.2027) hat Linus Tannreich einen Wunsch nach freien Tagen eingetragen?|person
+einsatzleiter|frage|modellingen wo könn die leut parken|Welche Parkmöglichkeit ist für die Baustelle Modellingen Hbf hinterlegt?|baustelle
+chefin|frage|Wie viele Baustellen hatten wir dieses Jahr insgesamt?|Auf wie vielen verschiedenen Baustellen hat die Firma im Jahr 2026 bis zum 24.12.2026 insgesamt gearbeitet?|baustelle
+einsatzleiter|frage|probeheim streckennr u km von bis|Welche Streckennummer und welcher Kilometerbereich sind für die Baustelle Probeheim Strecke hinterlegt?|baustelle
+chefin|frage|Will der Kunde in Musterstadt ab Januar mehr Leute haben als jetzt?|Hat der Kunde der Baustelle Musterstadt Gbf für Januar 2027 (01.01. bis 31.01.2027) mehr Leute angefordert als im Dezember 2026 (01.12. bis 31.12.2026), und wie viele?|baustelle
+einsatzleiter|frage|Wie schnell fahren die Züge auf dem Nachbargleis in Testdorf?|Welche zulässige Geschwindigkeit ist für das Nachbargleis der Baustelle Testdorf BÜ hinterlegt?|baustelle
+einsatzleiter|frage|welche mängel sin über der frist|Welche offenen Mängel auf den Baustellen haben am Donnerstag, 24.12.2026 ihre Frist zur Behebung überschritten?|baustelle
+chefin|frage|tunnel wann is abnahme mitm kunden|An welchem Datum ist die Abnahme der Baustelle Übungstal Tunnel mit dem Kunden geplant?|baustelle
+chefin|frage|Hat Kunde Zwei dieses Jahr Skonto gezogen, und wie viel?|Wie viel Skonto hat Kunde Zwei im Jahr 2026 bis zum 24.12.2026 bei seinen Zahlungen abgezogen?|geld
+chefin|frage|was is im 3. quartal unterm strich übrig bliebn|Wie hoch war der Gewinn, also Umsatz minus alle Kosten, im dritten Quartal 2026 (01.07. bis 30.09.2026)?|geld
+chefin|frage|Wie hoch ist der Auftragswert von A-9004?|Welcher Auftragswert ist für den Auftrag A-9004 vereinbart?|geld
+chefin|frage|wieviel mahnungn sin 2026 raus|Wie viele Mahnungen hat die Firma im Jahr 2026 bis zum 24.12.2026 an alle Kunden zusammen verschickt?|geld
+chefin|frage|Ist der November für Probeheim schon komplett abgerechnet?|Sind alle Leistungen der Baustelle Probeheim Strecke vom November 2026 (01.11. bis 30.11.2026) in Rechnung gestellt?|geld
+chefin|frage|spesen nov wieviel gsamt|Wie hoch waren die Spesen und Auslösen aller Mitarbeiter im November 2026 (01.11. bis 30.11.2026)?|geld
+chefin|frage|Welche Rechnungen wurden nur zum Teil bezahlt?|Welche Rechnungen sind am Donnerstag, 24.12.2026 nur teilweise bezahlt, und welcher Betrag fehlt jeweils noch?|geld
+einsatzleiter|frage|zweitschlüsel kombi 4 wo is der|Wo oder bei wem befindet sich der Zweitschlüssel von Kombi 4 (XX-UE 103)?|fahrzeug
+chefin|frage|Was zahlen wir im Jahr an Versicherung für alle Fahrzeuge?|Wie hoch sind die Versicherungsbeiträge für alle Fahrzeuge zusammen im Jahr 2026 (01.01. bis 31.12.2026)?|fahrzeug
+einsatzleiter|frage|welches auto hat ne anhängerkuplung|Welche Fahrzeuge im Fuhrpark haben eine Anhängerkupplung?|fahrzeug
+chefin|frage|Mit welchem Auto gab es dieses Jahr die meisten Strafzettel?|Für welches Fahrzeug gingen im Jahr 2026 bis zum 24.12.2026 die meisten Bußgeldbescheide ein, und wie viele waren es?|fahrzeug
+einsatzleiter|frage|Wer hat den Schlüssel von der Wohnung Modell?|Welche Person hat am Donnerstag, 24.12.2026 den Schlüssel der Unterkunft Wohnung Modell?|gemischt
+chefin|frage|was is an bestellungn grad no unterwegs|Welche Bestellungen sind am Donnerstag, 24.12.2026 aufgegeben, aber noch nicht geliefert?|gemischt
+chefin|frage|Wann steht das nächste Audit an?|An welchem Datum nach Donnerstag, 24.12.2026 findet das nächste Audit statt?|gemischt
+einsatzleiter|frage|wer war zuletzt am lager u was hat er mitgnommen|Wer hat bis Donnerstag, 24.12.2026 zuletzt Material aus dem Lager entnommen, und welche Artikel in welcher Menge?|gemischt
+chefin|frage|bewerbungen grad welche offen|Welche Bewerbungen sind am Donnerstag, 24.12.2026 noch offen, also weder zugesagt noch abgesagt?|gemischt

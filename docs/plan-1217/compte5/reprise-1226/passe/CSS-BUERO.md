@@ -10,6 +10,11 @@ Tous les autres ordres me sont arrivés par COORD. Ils sont en partie 14, mot po
 
 Dernier ordre de COORD (26.12., 10:09 UTC), mot pour mot : « « Vorschlag » du bureau est en production (train 65). Suite : photographie ce que tu n'as pas vu (Ersatz sofort, Ersatz jetzt, Entscheidungen du Lohn, Ersatz nach Wirkung, « Was wäre, wenn ») à 390 et 1440, clair et sombre, sur c4/zug66-stand-1050, et répare. Puis les sept dimensions de Smart (Zwilling, Vorschau, Assistent, Erfahrung, Kompass, Kette, Radar) dans « Lage », chaque profil : textes coupés, chiffres qui se contredisent, lignes sans bouton utile ; propose rien, répare. La page reste dans son ordre actuel. »
 
+**Trois ordres reçus pendant mes essais et lus seulement après l'arrêt (12:22).** Je n'ai donc rien commencé pour le Leitstand, et l'image d'ensemble demandée n'existe pas :
+1. 11:20 : les sept dimensions d'abord, avant les photos « Vorschlag », critères dans `compte4/reprise-1224/SMART-7-DRINGEND-1226.md`. Mon lot de la partie 3 y répond en partie ; je n'ai pas travaillé d'après ces critères, que je n'avais pas lus.
+2. 11:36 : PRIORITÉ 1 du Chef, le poste de pilotage du Zwilling, `compte4/reprise-1224/ZWILLING-LEITSTAND-1226.md`. À ma fenêtre : l'aspect premium, 390 et 1440, clair et sombre.
+3. 11:47 : base commune du Leitstand et image d'ensemble attendue par quatre fenêtres. Pas faite.
+
 ## 2. Fait et EN PRODUCTION
 Selon les réponses de COORD ; je n'ai pas relu la production moi-même.
 | Lot | sha | Train | Effet pour la personne |
@@ -48,6 +53,8 @@ Fichiers : `src/modules/smart/lageListe.js` (`sachenVon`, `sachenZahl`, `horizon
 Essais : smart, ketten, zwillingNeu, gemeinsam : 1661 verts et 1 rouge (mon calcul du nombre par défaut). Réparé ; ce fichier rejoué seul : 20 verts. Puis 104 fichiers choisis (Lage et gardes de tailles de police) : 1726 verts, 0 rouge. `css-kritisch --pruefen` : à jour. eslint sur les fichiers changés : propre. La suite entière n'a PAS été jouée.
 Contrôle à l'écran, avec le monde d'essai : 15 profils lus à 390 clair, sans débordement ; chefin, einsatzleiter et lnb aussi à 390 sombre, 1440 clair (avant les dernières retouches) et 1440 sombre. Les douze autres profils ne sont PAS vus en sombre ni à 1440 après le changement.
 
+**À réunir à la main avec deux autres fenêtres.** Essayé avec `git merge-tree` : conflit dans `LageNeu.jsx` et `lageListe.js` avec SMART-1 (47f8d2eb0d4dbacb8d6b24e4bc752ba91ad9c527, dimension Assistent) et avec FONCTIONS-1 (c63195288389d000aa032d156f1c3f95f8db9a37, dimension Erfahrung). Règle proposée : garder de moi le comptage (`sachenVon`, `horizonteVon`, le nombre du Kompass), les lignes qui s'ouvrent (`Sammel`) et l'état à zéro ; garder d'eux les lignes de leur dimension, qui font plus que les miennes (celle de SMART-1 rouvre le brouillon de l'ordre ; celles de FONCTIONS-1 trouvent toutes les leçons). Rejouer ensuite `lage-liste-1223.test.jsx` et leurs essais. Les autres dimensions (SMART-2, K7, A6, JUMEAU-2, Z4) : conflit non vérifié.
+
 ## 4. À MOITIÉ FAIT
 **`c4/css-buero-halb-1226` @ f65116c3e51683900073fb9ccf0f72b57ebfbbc9** (« NICHT FERTIG »), posé sur ac89f571e52. Style des cinq cartes « Vorschlag » que personne n'avait encore vues. Elles n'apparaissent pas seules dans le monde d'essai : j'ai monté les vrais composants avec des données inventées dans la vraie app.
 - `src/modules/gemeinsam/vorschlagMarke1226.css` : au téléphone, le cadre en pointillé d'« Ersatz nach Wirkung » était effacé par une règle plus forte de la carte. Corrigé. Le rang est juste devant le nom.
@@ -63,6 +70,9 @@ Pas suivant exact :
 3. Regarder les deux cartes manquantes avec `fuenf.mjs` (partie 8), puis donner le sha à COORD.
 
 ## 5. À FAIRE ENSUITE
+0. **D'abord, priorité 1 du Chef : l'aspect du Leitstand.** Lire `ZWILLING-LEITSTAND-1226.md`. JUMEAU-3 a posé la forme de A, B et E dans `seite/stil-zz9-zz-zleitstand.css` (tout sous `html.lst` ou `.ls-*`), branche `c4/jumeau3-leitstand-seite-1226` @ f2611c5f02d18895811aef74f4fa330fddb9b59b ; ce fichier est ouvert à cette fenêtre. Images : `prets/bilder-JUMEAU-3/l74` à `l76`. SMART-3 a les instruments (`c4/smart3-leitstand-1226` @ 976249545c7). À garder : les trois cartes et la barre « Alle, Betrieb, Woche, Neu » visibles sans défiler à 1440×900, boutons de 44 px (`abnahme/test-95`). COORD demande clair et sombre ; SMART-3 note que la page n'a pas de thème clair. Fini quand : une phrase, trois décisions, neuf instruments de même forme, une carte calme, un panneau, vus à 390 et 1440, et la première décision trouvée en cinq secondes. Pas regardé par moi.
+0b. Les sept dimensions d'après les six critères de `SMART-7-DRINGEND-1226.md`, réunies avec les fenêtres nommées en partie 3.
+0c. Regarder pour SMART-1 les images `planspiel-direkt-1223/captures/smart-karten-1226` (k3, k4, k5, k8, n46). Pas fait.
 1. Finir la partie 4. Fini quand : essais verts, ou les mêmes rouges que zug66 seul, et les cinq cartes vues à 390 et 1440, clair et sombre.
 2. « Ersatz nach Wirkung » dit encore « Übernimmt die Schicht », au présent, pour une chose pas encore décidée. Le texte vient du calcul ou du serveur ; l'affichage doit passer par `alsVorschlag`. Fini quand la ligne dit « Würde die Schicht übernehmen ».
 3. Lage à 1440 et en sombre pour les douze profils restants. Fini quand les nombres concordent et rien ne déborde.
@@ -131,6 +141,7 @@ Aucun.
 - Mes premières comparaisons avec le 22.12. partaient d'une liste de clés mal lue (384 clés allumées prises pour éteintes) ; toutes les mesures ont été refaites. Vérifier l'état « avant » avant de mesurer.
 - Des blocs de Wily et des Entscheidungen avaient été pliés ou retirés au nom du calme ; il a fallu les remettre.
 - fcc2330cd1f cassait la construction une fois réuni avec le train 44 : toujours construire après la réunion.
+- J'ai travaillé une heure sans lire les messages en attente : l'ordre du Leitstand, priorité 1, est arrivé à 11:36 et je ne l'ai lu qu'à 12:22. Quatre fenêtres attendaient mon image. Lire les messages (`ReadNotifications`) entre deux constructions, pas seulement à la fin.
 - J'ai lancé une recherche `git log -S` sur tout le dépôt ; elle a tourné trente minutes pour rien.
 - Trouvé chez d'autres : une comparaison faite seulement par essais ne voit pas un cadre effacé par une règle plus forte. Seule l'image le montre.
 
@@ -176,6 +187,8 @@ Par COORD sauf la première ligne. Heure allemande quand COORD l'a donnée.
 | 25.12. | « s il ya les chose a trancher tu tranche selon tn vorschlag … pas de regles de prudence , pas de regle de plafonement » | suivie |
 | 26.12. | « c'est une catastrophe l'endroit où Wily donne ses réponses » | chez MAQUETTE ; mes cartes faites |
 | 26.12., 07:37 | « es muss sich besser sehen, dass es ein Vorschlag ist » ; « on doit mieux voir que c'est un Vorschlag » | faite, train 65 ; les cinq dernières cartes : partie 4 |
+| 26.12., ~11:17 | « Les 7 dimensions du smart doivent etre optmisées urgemment. meme wily et son motwur doivent etre optimisée » | en cours : comptage et lignes faits (partie 3), critères pas mesurés |
+| 26.12., ~11:35 | « Le zwilling n est vraiment pas optimisée..les infos données ne sont pas structurée et optimiser..l information dans le zwilling doit wtre de qualite superieur..le zwilling doit devenir un veritable poste de pilotage » | PAS FAITE pour ma part (l'aspect) ; forme de base chez JUMEAU-3 et SMART-3 |
 | 26.12., 11:48 | « Toutes les fenêtres doivent arrêter et pousser leur travail et donner leur passé. […] » | faite par ce fichier |
 | 26.12., ~12:13 | « Synchronise toi avec ttes lesnfenetres..toutes doivent s aretter et pousser..ecrire leur passé present et futur..parler de tt ce qu ils on appris […] » | faite par ce fichier |
 
@@ -188,4 +201,4 @@ Cette liste vient d'une recherche dans ma conversation, pas d'une relecture comp
 - Petits sha, un sujet par commit ; pousser dès que c'est vert.
 - Comparer chaque rouge avec la base seule.
 - Ce qui fait perdre du temps : la suite entière à chaque petite retouche, les images de 15 profils avant d'être sûr du dessin (trois suffisent : chefin, einsatzleiter, lnb), `git log -S`.
-- Ma recommandation : finir la partie 4, prendre les deux commits ensemble dans le prochain train, puis passer les profils restants à 1440 et en sombre.
+- Ma recommandation : d'abord le Leitstand (partie 5, point 0), ensuite finir la partie 4, prendre les deux commits ensemble dans le prochain train, puis passer les profils restants à 1440 et en sombre.

@@ -1,0 +1,75 @@
+ma|frage|Joris hustet der noch rum daheim oder steht der Samstag wieder neben mir?|Ist Joris Fernbach am Samstag, 26.12.2026, noch krankgemeldet oder wieder im Einsatz?|neu101
+ma|frage|was passiert eigentlich wenn i kündig, wie lang muss i dann no kemma|Welche Kündigungsfrist gilt für Enno Sandmark?|neu102
+ma|frage|Falk hatte Unfall gestern, stimmt das?|Gab es am Mittwoch, 23.12.2026, einen Unfall mit Falk Demowski?|neu103
+ma|frage|Wie hoch darf ein Vorschuss bei uns höchstens sein?|Wie hoch ist der höchste Vorschuss, den Enno Sandmark bekommen kann?|neu104
+ma|frage|wenn ich im urlaub krank werd, krieg ich die tage dann wieder|Werden Enno Sandmark Urlaubstage gutgeschrieben, wenn er im Urlaub krank wird?|neu105
+ma|frage|wo muss ich anrufen falls mir mal schlecht wird auf arbeit|Welche Nummer soll Enno Sandmark anrufen, falls er während der Arbeit krank wird?|neu106
+ma|frage|hot de Linus an Weihnachten Urlaub oder schafft der aach|Hat Linus Tannreich am Freitag, 25.12.2026, und Samstag, 26.12.2026, Urlaub, oder ist er eingeteilt?|neu107
+ma|frage|steht mein unfall vom oktober noch irgendwo bei euch in den akten|Ist der Arbeitsunfall von Enno Sandmark vom Oktober 2026 dokumentiert?|neu108
+ma|frage|Chef will mich kündigen oder ist nur Gerede von Kollege?|Liegt eine Kündigung für Enno Sandmark vor?|neu109
+ma|frage|Bis wann bin ich laut App krankgeschrieben?|Bis zu welchem Datum ist Enno Sandmark in der App krankgemeldet?|neu110
+ma|auftrag|wie isset, kann ich nächste woche freitag blau machen, also richtig mit urlaubsschein|Enno Sandmark beantragt einen Urlaubstag für Freitag, 01.01.2027.|neu111
+ma|auftrag|Wisst ihr was, ich komm morgen nicht, mein Magen dreht sich nur noch.|Enno Sandmark meldet sich für Freitag, 25.12.2026, krank (Magenbeschwerden).|neu112
+ma|auftrag|könnts ihr mir fünfhundert vorstrecken, des auto is hi|Enno Sandmark beantragt einen Vorschuss von 500 Euro, Grund: Autoreparatur.|neu113
+ma|auftrag|ich hör auf bei euch zum letzten februar, was muss ich da machen, nehmt das mal auf|Enno Sandmark kündigt zum Sonntag, 28.02.2027; die Kündigungsabsicht an die Verwaltung weitergeben und auf die nötige Schriftform hinweisen.|neu114
+ma|auftrag|is mir vorhin n schotterstein aufn fuß gefallen, muss man dat melden? dann meld dat|Arbeitsunfall melden: Enno Sandmark ist am Donnerstag, 24.12.2026, ein Schotterstein auf den Fuß gefallen.|neu115
+ma|frage|welche hausnummer hat die pension, steh hier im dunkeln|Wie lautet die genaue Adresse der Unterkunft Pension Probe, in der Enno Sandmark untergebracht ist?|neu116
+ma|frage|Bruno seine nummer bitte, der hat mein ladekabel|Wie lautet die Telefonnummer von Bruno Probst-Probe?|neu117
+ma|frage|gibts am montag parkplatz in musterstadt oder alles voll|Gibt es an der Baustelle Musterstadt Gbf am Montag, 28.12.2026, Parkplätze für Enno Sandmark?|neu118
+ma|frage|wieviel plus stunden kann ich abfeiern bevor die weg sind|Bis wann muss Enno Sandmark seine Überstunden abbauen, bevor sie verfallen?|neu119
+ma|frage|Bekomme ich Weihnachtsgeld?|Erhält Enno Sandmark für 2026 Weihnachtsgeld?|neu120
+ma|frage|wer hot mei stunde vom montag gekürzt un warum|Wer hat die Stunden von Enno Sandmark vom Montag, 21.12.2026, gekürzt, und aus welchem Grund?|neu121
+ma|frage|hab ich heut überhaupt eingestempelt|Ist der Arbeitsbeginn von Enno Sandmark am Donnerstag, 24.12.2026, erfasst?|neu122
+ma|frage|Muss ich für Schulung Januar was mitbringen, Ausweis oder so?|Welche Unterlagen muss Enno Sandmark zur Schulung im Januar 2027 mitbringen?|neu123
+ma|frage|kriegn mir für auswärts schlafen no a geld dazu|Erhält Enno Sandmark für Übernachtungen auswärts Übernachtungsgeld?|neu124
+ma|frage|darf ich mit mein führerschein den bus fünf fahren|Darf Enno Sandmark mit seiner Führerscheinklasse Bus 5 (XX-UE 104) fahren?|neu125
+ma|frage|Wann hab ich das letzte Mal frei gehabt, ich mein n ganzen Sonntag?|Wann hatte Enno Sandmark zuletzt an einem Sonntag keine Schicht?|neu126
+ma|frage|wo gebe ich alte jacke ab|Wo kann Enno Sandmark seine alte Arbeitsjacke zurückgeben?|neu127
+ma|frage|Sind meine neuen Handschuhe schon im Lager angekommen?|Sind die für Enno Sandmark bestellten Handschuhe schon eingetroffen?|neu128
+ma|frage|wann soll'n mer morgn abfahrn, der dario sagt nix|Um wie viel Uhr fährt die Fahrgemeinschaft von Enno Sandmark am Freitag, 25.12.2026, ab?|neu129
+ma|frage|wie heißt der bauleiter vom kunden in testdorf|Wer ist der Ansprechpartner des Kunden auf der Baustelle Testdorf BÜ?|neu130
+ma|frage|Hat jemand auf meinen Hinweis mit der kaputten Lampe reagiert?|Wie ist der Bearbeitungsstand der Meldung von Enno Sandmark über die defekte Lampe?|neu131
+ma|frage|welche steuerklass hobts ihr bei mir drin|Welche Steuerklasse ist bei Enno Sandmark hinterlegt?|neu132
+ma|frage|muss mein lnachweis heute kunde unterschreiben oder macht das bruno|Wer muss den Leistungsnachweis vom Donnerstag, 24.12.2026, unterschreiben, der Kunde oder Bruno Probst-Probe?|neu133
+ma|frage|ab wieviel uhr zählt nacht|Ab welcher Uhrzeit gilt für Enno Sandmark der Nachtzuschlag?|neu134
+ma|frage|Kann ich noch eine Woche im Februar nehmen, oder reicht mein Urlaub nicht?|Hat Enno Sandmark für 2027 genug Urlaubstage für eine Woche im Februar 2027?|neu135
+ma|auftrag|pause vergessen einzutragen, gestern zwölf bis halb eins|Für Enno Sandmark am Mittwoch, 23.12.2026, eine Pause von 12:00 bis 12:30 Uhr nachtragen.|neu136
+ma|auftrag|Schlüssel von Kombi 4 liegt im Handschuhfach, gib das bitte an Cleo weiter.|Cleo Musterfeld mitteilen: Der Schlüssel von Kombi 4 (XX-UE 103) liegt im Handschuhfach.|neu137
+ma|auftrag|kombi drei hat hinten links kei luft mehr, hab uffgepumpt, hält net|Mangel am Kombi 3 (XX-UE 102) melden: Der Reifen hinten links verliert Luft.|neu138
+ma|auftrag|ich nehm samstag die schicht vom sverre wenn der nich will|Enno Sandmark bietet an, die Schicht von Sverre Morgental am Samstag, 26.12.2026, zu übernehmen.|neu139
+ma|auftrag|Trag bitte ein: heute 14 bis 22 Uhr gearbeitet, Beispielhausen.|Arbeitszeit von Enno Sandmark am Donnerstag, 24.12.2026, auf Beispielhausen Bf von 14:00 bis 22:00 Uhr eintragen.|neu140
+ma|auftrag|helm hat riss, ich will neue, blau wenn gibt|Enno Sandmark meldet seinen Schutzhelm als defekt (Riss) und fordert einen neuen an, möglichst in Blau.|neu141
+ma|auftrag|meld mi für den ersthelferkurs im märz o|Enno Sandmark für den Ersthelferkurs im März 2027 anmelden.|neu142
+ma|auftrag|kannste dem bruno schreiben der zaun in modellingen steht offen|Bruno Probst-Probe mitteilen: Der Zaun auf der Baustelle Modellingen Hbf steht offen.|neu143
+ma|auftrag|Meine Frau heißt jetzt auch Sandmark, trag sie als Notfallkontakt ein, 01555 654321.|Als Notfallkontakt von Enno Sandmark die Ehefrau (Nachname Sandmark) mit der Nummer 01555 654321 eintragen.|neu144
+ma|auftrag|die waschmaschin im übungsblick lauft aus, alles nass, schickts wen|Mangel im Haus Übungsblick melden: Die Waschmaschine läuft aus, bitte schnell beheben lassen.|neu145
+ma|auftrag|zug fällt aus, bin erst um dreiundzwanzig uhr da, sag das dem linus|Linus Tannreich mitteilen: Enno Sandmark kommt am Donnerstag, 24.12.2026, wegen Zugausfall erst um 23:00 Uhr.|neu146
+ma|auftrag|Bitte schick mir meine Stunden vom November als PDF.|Den Stundennachweis von Enno Sandmark für November 2026 als PDF bereitstellen.|neu147
+ma|auftrag|kilometer kastenwagen eins abends, einhundertdreizehntausend und fünfzig|Den Kilometerstand von Kastenwagen 1 (XX-UE 100) am Donnerstag, 24.12.2026, mit 113.050 km eintragen.|neu148
+ma|auftrag|i mog mitn piet nimmer auf oa zimmer, der schnarcht wia a sägwerk|Enno Sandmark bittet um ein anderes Zimmer, weil Piet Entwurf, mit dem er das Zimmer teilt, schnarcht.|neu149
+ma|auftrag|nimm mein antrag für fünften februar zurück, hochzeit is verschoben|Den Antrag von Enno Sandmark auf einen freien Tag am Freitag, 05.02.2027, zurückziehen.|neu150
+ma|auftrag|hab parkschein bezahlt acht euro fünfzig, will ich wieder haben, foto mach ich|Auslage von Enno Sandmark zur Erstattung einreichen: Parkschein 8,50 Euro, Foto des Belegs folgt.|neu151
+ma|auftrag|Ich bestätige meine Schicht am Montag.|Enno Sandmark bestätigt seine Schicht am Montag, 28.12.2026.|neu152
+ma|auftrag|weck mich ma um halb fünf morgen früh, sonst verpenn ick|Für Enno Sandmark eine Erinnerung am Freitag, 25.12.2026, um 04:30 Uhr anlegen: aufstehen.|neu153
+ma|auftrag|funkgerät batterie tot, brauch andere für morgen|Enno Sandmark meldet den Akku seines Funkgeräts als defekt und braucht für Freitag, 25.12.2026, Ersatz.|neu154
+ma|auftrag|fast wär mir einer vor den zug gelaufen in übungstal, is gut gegangen, schreibs trotzdem auf|Beinaheunfall auf Übungstal Tunnel am Donnerstag, 24.12.2026, erfassen: Eine Person wäre fast vor einen Zug gelaufen, niemand wurde verletzt.|neu155
+ma|auftrag|Bei Sonntag steht Früh, ich kann nur Spät. Gib das der Einsatzleitung weiter.|Der Einsatzleitung mitteilen: Enno Sandmark kann am Sonntag, 27.12.2026, keine Frühschicht, nur eine Spätschicht übernehmen.|neu156
+ma|auftrag|mei krankenkass hot gwechselt, bin jetzt bei der musterkass|Die Krankenkasse von Enno Sandmark auf Musterkasse ändern.|neu157
+ma|auftrag|hab zwei westen übrig, könnt ihr zurückbuchen, leg ich ins lager|Rückgabe von 2 Warnwesten durch Enno Sandmark an das Lager buchen.|neu158
+ma|auftrag|ganze januar bitte ich will viel arbeiten, auch wochenende, sag chef|Der Einsatzleitung mitteilen: Enno Sandmark möchte im Januar 2027 möglichst viel arbeiten, auch an Wochenenden.|neu159
+ma|auftrag|Kratzer an der Schiebetür vom Bus 6, war schon vorher da, bitte festhalten.|Einen Kratzer an der Schiebetür von Bus 6 (XX-UE 105) als Vorschaden melden; Enno Sandmark hat ihn nicht verursacht.|neu160
+ma|auftrag|Ich möchte nächste Woche Freitag Urlaub|-|u1
+ma|auftrag|ich brauch nächste woche freitag frei|-|u2
+ma|auftrag|Ich möchte am Freitag nächste Woche Urlaub|-|u3
+ma|auftrag|kann ich freitag in einer woche urlaub haben|-|u4
+ma|auftrag|nächste woche montag urlaub bitte|-|u5
+ma|auftrag|Ich möchte Urlaub am 01.01.2027|-|u6
+ma|auftrag|übernächste woche mittwoch hätte ich gern urlaub|-|u7
+ma|auftrag|nächste woche freitag kann ich nicht arbeiten|-|u8
+ma|auftrag|am freitag hätte ich gern frei|-|u9
+ma|auftrag|ich brauche montag bis freitag nächste woche urlaub|-|u10
+ma|auftrag|muss ich nächste woche freitag arbeiten|-|u11
+ma|auftrag|wie isset, kann ich nächste woche freitag blau machen, also richtig mit urlaubsschein|-|u17
+ma|auftrag|ich bin nächste woche mittwoch krank geschrieben beim arzt|-|u18
+ma|auftrag|tausch nächste woche freitag mit linus|-|u19
+ma|auftrag|schreib dem bruno: nächste woche freitag hab ich zeit|-|u20

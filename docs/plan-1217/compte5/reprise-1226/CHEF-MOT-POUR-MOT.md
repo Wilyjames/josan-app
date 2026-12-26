@@ -674,3 +674,6 @@ Oui, toutes les fenêtres doivent donner leur passé, ce qu'ils ont fait, ce qu'
 ## 207 · 26.12. 12:12
 Synchronise toi avec ttes lesnfenetres..toutes doivent s aretter et pousser..ecrire leur passé present et futur..parler de tt ce qu ils on appris les erreurs , les interdit , leur erfahrung , ttes mes instructions , les strategies etc..et ca pour ttes les fenetres
 
+## 208 · 26.12. 12:15
+Donne moi deja le lien du prompt que u vas toi mm update..je veux deja le lien du prompt
+

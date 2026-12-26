@@ -1,0 +1,40 @@
+chefin|frage|Wie viele Schichten stehen für den Januar insgesamt schon im Plan?|Wie viele Schichten sind für den Januar 2027 (01.01. bis 31.01.2027) insgesamt schon geplant?|tag
+einsatzleiter|frage|mo wer hat noch kein mitfahrplatz|Welche Leute sind am Montag, 28.12.2026 eingeteilt, aber noch keiner Fahrgemeinschaft zugeordnet?|tag
+einsatzleiter|frage|Habe ich am Mittwoch in jeder Schicht eine Sicherungsaufsicht?|Ist am Mittwoch, 30.12.2026 in jeder geplanten Schicht eine Sicherungsaufsicht (150 SA) eingeteilt?|tag
+chefin|frage|letztes jahr am 1. feiertag wieviel leut ham da gschafft|Wie viele Leute haben am Donnerstag, 25.12.2025 (erster Weihnachtstag des Vorjahres) gearbeitet?|tag
+einsatzleiter|frage|Wer ist nächste Woche an mehr als fünf Tagen eingeteilt?|Welche Leute sind in der KW 53 (28.12.2026 bis 03.01.2027) an mehr als fünf Tagen eingeteilt?|tag
+chefin|frage|welche woche im dez war die stärkste von den std her|In welcher Kalenderwoche im Dezember 2026 (01.12. bis 24.12.2026) wurden die meisten Arbeitsstunden geleistet?|tag
+einsatzleiter|frage|sa nacht auf so wer macht da aufsicht|Wer ist in der Nacht von Samstag, 26.12.2026 auf Sonntag, 27.12.2026 als Sicherungsaufsicht (150 SA) eingeteilt?|tag
+chefin|frage|Ist heute irgendwo eine Schicht ausgefallen oder abgesagt worden?|Wurde am Donnerstag, 24.12.2026 eine geplante Schicht abgesagt oder gestrichen, und auf welcher Baustelle?|tag
+einsatzleiter|frage|plan kw1 is der scho raus an die leut??|Wurde der Einsatzplan der KW 1 (04.01. bis 10.01.2027) schon veröffentlicht und an die Mitarbeiter verschickt?|tag
+chefin|frage|Welche Termine habe ich nächste Woche außer den Schichten?|Welche Termine, zum Beispiel Besprechungen oder Abnahmen, hat die Geschäftsführerin in der KW 53 (28.12.2026 bis 03.01.2027)?|tag
+chefin|frage|Hat Bruno diesen Monat mal mehr als zehn Stunden an einem Tag gearbeitet?|An welchen Tagen vom 01.12.2026 bis zum 24.12.2026 hat Bruno Probst-Probe mehr als zehn Stunden gearbeitet?|person
+einsatzleiter|frage|wer kann bei uns polnisch|Welche Mitarbeiter haben Polnisch als Sprache in der Personalakte hinterlegt?|person
+chefin|frage|elif jackengröse?|Welche Jackengröße ist für Elif Übungsberg in den PSA-Daten hinterlegt?|person
+einsatzleiter|frage|Hat Piet überhaupt schon mal eine Nachtschicht mitgemacht?|Hat Piet Entwurf bis Donnerstag, 24.12.2026 schon einmal in einer Nachtschicht gearbeitet, und wann?|person
+chefin|frage|alba wie oft zu spät dies jahr|Wie oft kam Alba Testmann im Jahr 2026 bis zum 24.12.2026 zu spät zur Schicht?|person
+chefin|frage|Welche Unterlagen fehlen noch in der Akte von Linus?|Welche Dokumente fehlen am Donnerstag, 24.12.2026 noch in der Personalakte von Linus Tannreich?|person
+einsatzleiter|frage|is bei irgendwem schon was abgelaufen schein ausweis oder so|Bei welchen Mitarbeitern ist am Donnerstag, 24.12.2026 ein Nachweis, Ausweis oder eine Qualifikation bereits abgelaufen?|person
+einsatzleiter|frage|Gibt es neue Fotos aus Beispielhausen von dieser Woche?|Wurden in der KW 52 (ab 21.12.2026, bis heute, 24.12.2026) Fotos zur Baustelle Beispielhausen Bf hochgeladen?|baustelle
+chefin|frage|was machen wir grad alles für infrago|Welche Baustellen laufen am Donnerstag, 24.12.2026 für den Kunden InfraGo?|baustelle
+einsatzleiter|frage|modellingen mo ab wann is des gleis gsperrt|Von wann bis wann ist das Gleis auf der Baustelle Modellingen Hbf am Montag, 28.12.2026 gesperrt (Sperrpause)?|baustelle
+chefin|frage|Wurde das Ende von Testdorf noch mal nach hinten geschoben?|Wurde das geplante Enddatum der Baustelle Testdorf BÜ geändert, und wie lautet es jetzt?|baustelle
+einsatzleiter|frage|Wie weit ist es von Haus Übungsblick bis nach Musterstadt?|Wie groß ist die Entfernung von der Unterkunft Haus Übungsblick zur Baustelle Musterstadt Gbf?|baustelle
+chefin|frage|wo fallen die meisten nachtstd an im dez|Auf welcher Baustelle wurden im Dezember 2026 bis zum 24.12.2026 die meisten Nachtstunden geleistet?|baustelle
+einsatzleiter|frage|tunnel tagesbericht von gestern da oder fehlt der|Liegt für die Baustelle Übungstal Tunnel der Tagesbericht vom Mittwoch, 23.12.2026 vor?|baustelle
+chefin|frage|Welchen Stundensatz berechnen wir InfraGo für einen Sicherungsposten?|Welcher Verrechnungssatz pro Stunde ist beim Kunden InfraGo für einen Sicherungsposten (100 SI) vereinbart?|geld
+chefin|frage|welche rechnungen werden nächste woch fällig|Welche offenen Rechnungen haben ihr Fälligkeitsdatum in der KW 53 (28.12.2026 bis 03.01.2027), und wie hoch sind sie?|geld
+chefin|frage|Haben wir dieses Jahr Rechnungen storniert?|Welche Rechnungen wurden im Jahr 2026 bis zum 24.12.2026 storniert, und über welche Beträge?|geld
+chefin|frage|was ham uns die kranken im nov gekostet|Wie hoch war die Lohnfortzahlung für kranke Mitarbeiter im November 2026 (01.11. bis 30.11.2026)?|geld
+chefin|frage|Was wären alle Überstunden zusammen wert, wenn ich sie auszahlen müsste?|Welchen Geldwert haben alle Überstunden auf den Arbeitszeitkonten aller Mitarbeiter am Donnerstag, 24.12.2026?|geld
+chefin|frage|übung drei wieviel ham wir da scho abgerechnet|Welcher Betrag wurde beim Projekt Übung Drei (P-9003) bis zum 24.12.2026 schon in Rechnung gestellt?|geld
+chefin|frage|gröster kostenblock nov?|Welche Kostenart (Löhne, Unterkünfte, Fahrzeuge, Material) war im November 2026 (01.11. bis 30.11.2026) die höchste, und wie hoch war sie?|geld
+einsatzleiter|frage|bus 6 wieviel km diese woche gmacht|Wie viele Kilometer ist Bus 6 (XX-UE 105) in der KW 52 (ab 21.12.2026, bis heute, 24.12.2026) gefahren?|fahrzeug
+chefin|frage|Sind beim Kastenwagen 1 die Winterreifen drauf?|Ist für Kastenwagen 1 (XX-UE 100) der Wechsel auf Winterreifen eingetragen, und wann war er?|fahrzeug
+einsatzleiter|frage|mit welche autos fahren die mo nach musterstadt|Welche Fahrzeuge sind am Montag, 28.12.2026 für die Fahrt zur Baustelle Musterstadt Gbf eingeplant?|fahrzeug
+chefin|frage|Gehört uns der Kombi 3 oder ist der geleast?|Ist Kombi 3 (XX-UE 102) Eigentum der Firma oder geleast, und bis wann läuft gegebenenfalls der Leasingvertrag?|fahrzeug
+chefin|frage|Haben alle die jährliche Sicherheitsunterweisung unterschrieben?|Welche Mitarbeiter haben die jährliche Sicherheitsunterweisung 2026 bis zum 24.12.2026 noch nicht unterschrieben?|gemischt
+einsatzleiter|frage|welche rottenwarngeräte sin defekt gmeldet|Welche Rottenwarngeräte sind am Donnerstag, 24.12.2026 als defekt gemeldet, und wie viele sind es?|gemischt
+chefin|frage|wieviel ausschreibungen ham wir 2026 gwonnen|Wie viele Ausschreibungen hat die Firma im Jahr 2026 bis zum 24.12.2026 gewonnen, und welche waren das?|gemischt
+einsatzleiter|frage|Was muss ich im Lager dringend nachbestellen?|Bei welchen Artikeln liegt der Lagerbestand am Donnerstag, 24.12.2026 unter der Mindestmenge?|gemischt
+chefin|frage|welche unterkunft is pro bett die teuerste|Welche Unterkunft hat die höchsten Kosten pro Bett, und wie hoch sind sie?|gemischt

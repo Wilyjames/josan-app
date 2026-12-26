@@ -1,0 +1,40 @@
+chefin|frage|an welchen tagen zwischen weihnachten und neujahr wird bei uns überhaupt gearbeitet|An welchen Tagen von Sonntag, 27.12.2026, bis Donnerstag, 31.12.2026, sind Schichten geplant?|tag
+chefin|frage|wie viele stunden sind denn letzte woche insgesamt zusammen gekommen bei allen|Wie viele Arbeitsstunden haben alle Leute zusammen in der KW 51 (Montag, 14.12.2026, bis Sonntag, 20.12.2026) geleistet?|tag
+einsatzleiter|frage|wann hamma eigentlich die nächste nacht schicht und wo is die|Wann und auf welcher Baustelle ist ab heute, Donnerstag, 24.12.2026, die nächste Nachtschicht geplant?|tag
+chefin|frage|um wie viel uhr geht es am montag los mit der ersten schicht|Um wie viel Uhr beginnt am Montag, 28.12.2026, die früheste geplante Schicht?|tag
+chefin|frage|du wily am vierten advent das war doch der sonntag ähm wer hat da alles schaffen müssen|Welche Leute haben am Sonntag, 20.12.2026 (vierter Advent), gearbeitet?|tag
+einsatzleiter|frage|wer is am elften jänner alles ned da also urlaub krank oder sonst was|Welche Leute sind am Montag, 11.01.2027, abwesend (Urlaub, Krankheit oder anderer Grund)?|tag
+chefin|frage|bei wem fehlen noch die stunden von gestern|Welche Leute waren am Mittwoch, 23.12.2026, eingeteilt, haben für diesen Tag aber noch keine Stunden erfasst?|tag
+chefin|frage|an welchem tag im januar brauchen wir die meisten leute|An welchem Tag im Januar 2027 (01.01.2027 bis 31.01.2027) werden laut Einsatzplanung die meisten Leute gebraucht?|tag
+einsatzleiter|frage|hat da jemand am plan für dienstag was geändert seit äh seit gestern mittag und wenn ja wer war das|Wurde die Einsatzplanung für Dienstag, 29.12.2026, seit Mittwoch, 23.12.2026, mittags geändert, und von wem?|tag
+chefin|frage|was muss ich bis zum siebten nein bis zum 8 januar noch alles erledigen was steht da bei meinen aufgaben|Welche offenen Aufgaben der Chefin sind bis einschließlich Freitag, 08.01.2027, fällig? (Der 07.01. wurde korrigiert.)|tag
+chefin|frage|wie steht das arbeitszeitkonto von dario beispiel|Wie viele Stunden Plus oder Minus hat Dario Beispiel zurzeit auf dem Arbeitszeitkonto (AZK)?|person
+chefin|frage|der sipo aus weis von der alba test mann bis wann ist der noch gültig|Bis zu welchem Datum ist der SiPo-Ausweis von Alba Testmann gültig?|person
+einsatzleiter|frage|hat der linus tannen reich überhaupt an führerschein weil sonst kann ich den nicht als fahrer nehmen|Ist für Linus Tannreich ein gültiger Führerschein hinterlegt, sodass er als Fahrer eingesetzt werden kann?|person
+chefin|frage|wie oft war der joris fernbach im dezember in der nacht draußen|Wie viele Nachtschichten hat Joris Fernbach vom 01.12.2026 bis heute, 24.12.2026, gearbeitet?|person
+chefin|frage|bruno probst probe welche schuh größe hat der|Welche Schuhgröße (Sicherheitsschuhe, PSA) ist für Bruno Probst-Probe hinterlegt?|person
+chefin|frage|sag amal die elif übungs zwerg auf welchen baustellen war die denn heuer schon überall|Auf welchen Baustellen hat Elif Übungsberg im Jahr 2026 (01.01.2026 bis heute, 24.12.2026) gearbeitet?|person
+chefin|frage|wo wohnt der enno sandmark|Welche Wohnadresse ist für Enno Sandmark hinterlegt?|person
+chefin|frage|wie viele baustellen laufen bei uns im moment gleichzeitig|Wie viele Baustellen sind heute, Donnerstag, 24.12.2026, aktiv, und welche sind das?|baustelle
+chefin|frage|test dorf bü sind wir da mit den stunden noch im rahmen oder schon über dem soll|Liegen die auf der Baustelle Testdorf BÜ geleisteten Stunden noch unter den Soll-Stunden oder schon darüber, und um wie viel?|baustelle
+einsatzleiter|frage|wann fangt in beispiel hausen die früh schicht an und wie lang geht die|Von wann bis wann geht die Frühschicht auf der Baustelle Beispielhausen Bf?|baustelle
+chefin|frage|wer ist bei uns für modellingen hbf verantwortlich|Wer ist in der eigenen Firma der Verantwortliche für die Baustelle Modellingen Hbf?|baustelle
+chefin|frage|wann war denn das letzte mal jemand zur kontrolle im übungs teil tunnel ich mein die qualitäts kontrolle und was ist da raus gekommen|Wann war die letzte Qualitätskontrolle auf der Baustelle Übungstal Tunnel, und welches Ergebnis hatte sie?|baustelle
+einsatzleiter|frage|was liegt in musterstadt gbf noch an material von uns|Welches Material der Firma und wie viel davon ist zurzeit auf der Baustelle Musterstadt Gbf?|baustelle
+chefin|frage|alors die probe heim äh strecke zu welche auftrag gehört das nochmal|Zu welchem Auftrag (Auftragsnummer) gehört die Baustelle Probeheim Strecke?|baustelle
+chefin|frage|was haben uns die löhne im november gekostet|Wie hoch waren die gesamten Lohnkosten der Firma im November 2026 (01.11.2026 bis 30.11.2026)?|geld
+chefin|frage|hat der piet ent wurf noch einen vor schuss offen und wenn ja wie viel|Hat Piet Entwurf noch einen nicht verrechneten Vorschuss, und wie hoch ist er?|geld
+chefin|frage|mit welchem kunden haben wir dieses jahr am meisten verdient also äh nicht verdient sondern umsatz mein ich|Mit welchem Kunden hatte die Firma im Jahr 2026 (01.01.2026 bis heute, 24.12.2026) den höchsten Umsatz, und wie hoch war er? (Gemeint ist Umsatz, nicht Gewinn.)|geld
+chefin|frage|wily schau doch bitte mal ob wir heuer besser da stehen wie letztes jahr vom umsatz her mein ich also des ganze jahr|Ist der Umsatz im Jahr 2026 (01.01.2026 bis heute, 24.12.2026) höher als der Umsatz im Jahr 2025, und wie groß ist der Unterschied?|geld
+chefin|frage|welche aufträge sind fertig aber noch nicht abgerechnet|Für welche abgeschlossenen Aufträge wurde noch keine Rechnung gestellt?|geld
+chefin|frage|wann hat der kunde drei die letzte mahnung gekriegt und über welchen betrag war die|An welchem Datum ging die letzte Mahnung an Kunde Drei, und über welchen Betrag?|geld
+chefin|frage|was hat uns das projekt übung bis jetzt gekostet|Rückfrage nötig: Welches Projekt ist gemeint, Übung Eins (P-9001), Übung Zwei (P-9002) oder Übung Drei (P-9003)? Danach: Wie hoch sind die bisherigen Kosten dieses Projekts?|geld
+einsatzleiter|frage|welche autos sind am montag noch zu haben|Welche Fahrzeuge sind am Montag, 28.12.2026, noch frei, also keinem Fahrer oder Einsatz zugeteilt und nicht in der Werkstatt?|fahrzeug
+chefin|frage|wer hat am zehnten dezember den kasten wagen eins gehabt da ist nämlich ein strafzettel gekommen|Wer hat am Donnerstag, 10.12.2026, den Kastenwagen 1 (XX-UE 100) gefahren?|fahrzeug
+chefin|frage|wie viele kilometer hat der bus sex jetzt drauf|Welchen Kilometerstand hat Bus 6 (XX-UE 105)?|fahrzeug
+chefin|frage|was haben wir heuer für den klein wagen acht an repa raturen gezahlt|Wie hoch waren die Reparaturkosten für Kleinwagen 8 (XX-UE 107) im Jahr 2026 (01.01.2026 bis heute, 24.12.2026)?|fahrzeug
+chefin|frage|welche urlaubsanträge warten noch auf meine freigabe|Welche Urlaubsanträge sind noch nicht entschieden und warten auf die Freigabe durch die Chefin?|gemischt
+einsatzleiter|frage|welche leistungs nach weise von letzter woche hat der kunde noch net unterschrieben|Welche Leistungsnachweise der KW 51 (Montag, 14.12.2026, bis Sonntag, 20.12.2026) sind vom Kunden noch nicht unterschrieben?|gemischt
+chefin|frage|bis wann geht denn der miet vertrag von der wohnung model|Bis zu welchem Datum läuft der Mietvertrag der Unterkunft Wohnung Modell?|gemischt
+einsatzleiter|frage|wann müssen wir den übungs bagger wieder zurück geben der ist doch nur gemietet oder|An welchem Datum muss das Mietgerät « Übungs-Bagger » zurückgegeben werden?|gemischt
+einsatzleiter|frage|wie viele krankheitstage hatten wir im november insgesamt|Wie viele Krankheitstage hatten alle Leute zusammen im November 2026 (01.11.2026 bis 30.11.2026)?|gemischt

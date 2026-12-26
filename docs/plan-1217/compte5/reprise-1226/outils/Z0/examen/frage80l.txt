@@ -1,0 +1,40 @@
+einsatzleiter|frage|äh wann müssen denn die autos am montag früh los also wann ist da abfahrt|Um wie viel Uhr fahren die Fahrgemeinschaften am Montag, 28.12.2026 ab?|tag
+chefin|frage|das letzte wochenende wie viel stunden sind denn da so zusammengekommen samstag und sonntag|Wie viele Arbeitsstunden wurden am Samstag, 19.12.2026 und Sonntag, 20.12.2026 zusammen geleistet?|tag
+einsatzleiter|frage|sag mal wer hat denn gestern wieder vergessen sich auszustempeln|Wer hat sich am Mittwoch, 23.12.2026 zur Arbeit angemeldet, aber nicht wieder abgemeldet?|tag
+chefin|frage|an wie viel sonntagen waren wir denn dieses jahr eigentlich draußen so insgesamt|An wie vielen Sonntagen wurde im Jahr 2026 bis zum 24.12.2026 gearbeitet?|tag
+chefin|frage|wer kommt denn am dritten nein am vierten januar wieder ausm urlaub zurück|Welche Mitarbeiter sind am Montag, 04.01.2027 nach ihrem Urlaub wieder da?|tag
+einsatzleiter|frage|am elften äh nee am zwölften januar fangen da alle zur selben zeit an oder is des versetzt|Beginnen am Dienstag, 12.01.2027 alle Schichten zur gleichen Uhrzeit, oder gibt es unterschiedliche Anfangszeiten?|tag
+chefin|frage|der rosen montag nächstes jahr hat da schon einer frei haben wollen|Liegen für Rosenmontag, den 08.02.2027 schon Urlaubsanträge vor, und von wem?|tag
+einsatzleiter|frage|ham mer nächste woch eigentlich mehr nacht schichten oder mehr tag schichten drin|Sind in der KW 53 (28.12.2026 bis 03.01.2027) mehr Nachtschichten oder mehr Tagschichten geplant, und wie viele jeweils?|tag
+einsatzleiter|frage|ja und wenn mir am samstag einer ausfällt wer hat denn da bereitschaft|Wer ist am Samstag, 26.12.2026 für die Bereitschaft eingetragen?|tag
+chefin|frage|bis wohin ist denn der plan überhaupt gemacht ich mein was ist der letzte tag wo noch was drinsteht|Welches ist das späteste Datum nach Donnerstag, 24.12.2026, für das schon eine Schicht geplant ist?|tag
+chefin|frage|der joris fern bach wie viele wochenenden hat der denn im dezember schon durchgearbeitet der arme kerl|An wie vielen Wochenenden hat Joris Fernbach vom 01.12.2026 bis zum 24.12.2026 gearbeitet?|person
+einsatzleiter|frage|kennt der enno sand mark sich in test dorf aus also war der da schon mal|War Enno Sandmark vor Donnerstag, 24.12.2026 schon einmal auf der Baustelle Testdorf BÜ eingesetzt, und wann zuletzt?|person
+chefin|frage|vom bruno dem probst probe haben wir von dem eigentlich die bankverbindung drin|Ist für Bruno Probst-Probe eine Bankverbindung (IBAN) hinterlegt?|person
+einsatzleiter|frage|ähm die elif übungs berg hat die nen erste hilfe kurs und wie alt ist der schon|Hat Elif Übungsberg einen Erste-Hilfe-Kurs absolviert, und an welchem Datum?|person
+chefin|frage|wer ist denn von allen am längsten bei uns der dienstälteste quasi|Welcher Mitarbeiter ist am längsten in der Firma beschäftigt, und seit welchem Datum?|person
+chefin|frage|hat die cleo muster feld für nächstes jahr eigentlich schon urlaub eingereicht und wann will die weg|Hat Cleo Musterfeld für das Jahr 2027 schon Urlaub beantragt, und für welchen Zeitraum?|person
+einsatzleiter|frage|als was steht der arvid brach feld am montag drin als posten oder äh als aufsicht|In welcher Funktion ist Arvid Brachfeld am Montag, 28.12.2026 eingeteilt, als Sicherungsposten (100 SI) oder als Sicherungsaufsicht (150 SA)?|person
+einsatzleiter|frage|in beispiel hausen am bahnhof wer hat denn da den letzten mangel aufgeschrieben|Wer hat den letzten Mangel auf der Baustelle Beispielhausen Bf gemeldet, und wann?|baustelle
+chefin|frage|sag amol welche baustell hat denn bei den kontrollen dieses jahr am schlechtesten abgschnitten|Welche Baustelle hatte im Jahr 2026 bis zum 24.12.2026 das schlechteste Ergebnis bei den Qualitätskontrollen?|baustelle
+einsatzleiter|frage|wenn in probe heim was passiert wo ist denn da das nächste krankenhaus steht das irgendwo|Welches Krankenhaus und welche Notfallnummern sind für die Baustelle Probeheim Strecke hinterlegt?|baustelle
+chefin|frage|äh muster stadt der güterbahnhof was haben wir da diese woche an stunden reingesteckt|Wie viele Arbeitsstunden wurden in der KW 52 (ab 21.12.2026, bis heute, 24.12.2026) auf der Baustelle Musterstadt Gbf geleistet?|baustelle
+einsatzleiter|frage|der sicherungs plan für den tunnel in übungs tal is der jetz endlich freigegeben oder hängt der noch|Ist der Sicherungsplan für die Baustelle Übungstal Tunnel am Donnerstag, 24.12.2026 schon freigegeben?|baustelle
+chefin|frage|haben wir baustellen die sind eigentlich fertig aber der kunde hat die noch nicht abgenommen|Welche beendeten Baustellen wurden bis Donnerstag, 24.12.2026 vom Kunden noch nicht abgenommen?|baustelle
+einsatzleiter|frage|wie viel baustellen laufen denn grad auf mich also wo ich der verantwortliche bin|Für welche laufenden Baustellen ist der fragende Einsatzleiter am Donnerstag, 24.12.2026 als Verantwortlicher eingetragen, und wie viele sind es?|baustelle
+chefin|frage|wie lang hat denn die f s g zeit zum zahlen vierzehn tage oder warens dreißig|Welches Zahlungsziel in Tagen ist für den Kunden FSG vereinbart?|geld
+chefin|frage|mit kunde zwei äh nein kunde drei was haben wir mit dem dieses jahr umgesetzt|Wie hoch ist der Umsatz mit Kunde Drei im Jahr 2026 bis zum 24.12.2026?|geld
+chefin|frage|was kommt denn im januar an geld rein wenn alle brav zahlen|Wie hoch ist die Summe der offenen Rechnungen, die im Januar 2027 (01.01. bis 31.01.2027) fällig werden?|geld
+chefin|frage|ähm was kriegt denn der sverre morgen tal für dezember raus bis jetzt mit allen zulagen|Wie hoch ist der Lohn von Sverre Morgental für Dezember 2026 bis zum 24.12.2026 einschließlich aller Zulagen?|geld
+chefin|frage|die ganzen reparaturen an den autos was hat mich das dieses jahr gekostet lieber nicht fragen oder|Wie hoch sind die Reparaturkosten aller Fahrzeuge im Jahr 2026 bis zum 24.12.2026?|geld
+chefin|frage|was machen wir denn so im schnitt im monat an umsatz dieses jahr|Wie hoch ist der durchschnittliche Monatsumsatz im Jahr 2026 (Januar bis November 2026)?|geld
+chefin|frage|die letzte rechnung die raus ist an wen ging die und äh welche nummer hat die|Welche Rechnungsnummer hat die zuletzt vor oder am Donnerstag, 24.12.2026 verschickte Rechnung, und an welchen Kunden ging sie?|geld
+einsatzleiter|frage|der kasten wagen eins wann muss der denn wieder zur inspektion|Wann ist die nächste Inspektion von Kastenwagen 1 (XX-UE 100) fällig?|fahrzeug
+chefin|frage|wie viel autos haben wir eigentlich alles in allem und wie viele davon fahren überhaupt|Wie viele Fahrzeuge hat die Firma am Donnerstag, 24.12.2026 insgesamt, und wie viele davon sind einsatzbereit?|fahrzeug
+einsatzleiter|frage|ist bei dem kombi vier nein kombi drei eine tank karte dabei und welche|Ist für Kombi 3 (XX-UE 102) eine Tankkarte hinterlegt, und welche Nummer hat sie?|fahrzeug
+chefin|frage|die beule am klein wagen sieben haben wir das der versicherung schon gemeldet|Wurde der Schaden an Kleinwagen 7 (XX-UE 106) schon der Versicherung gemeldet?|fahrzeug
+einsatzleiter|frage|diese rotten warn geräte wann müssen die denn wieder zum prüfen|Wann ist die nächste Prüfung der Rottenwarngeräte fällig?|gemischt
+chefin|frage|wem hab ich denn im dezember den urlaub abgelehnt da war doch einer|Welche Urlaubsanträge hat die Geschäftsführerin vom 01.12.2026 bis zum 24.12.2026 abgelehnt, und von wem waren sie?|gemischt
+einsatzleiter|frage|hat bei mir jetzt eigentlich einer angefragt ob er die schicht tauschen kann nächste woche|Welche Anfragen zum Schichttausch liegen für die KW 53 (28.12.2026 bis 03.01.2027) vor, und von wem?|gemischt
+chefin|frage|in der pension probe wer zieht denn da zum jahres ende aus oder bleiben die alle drin|Welche Bewohner ziehen bis Donnerstag, 31.12.2026 aus der Unterkunft Pension Probe aus?|gemischt
+chefin|frage|ja der letzte unfall ist der denn an die berufs genossenschaft rausgegangen|Wurde der letzte Unfall vor Donnerstag, 24.12.2026 schon an die Berufsgenossenschaft gemeldet?|gemischt

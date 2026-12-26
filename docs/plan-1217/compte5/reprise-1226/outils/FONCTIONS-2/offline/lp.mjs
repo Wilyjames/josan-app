@@ -1,0 +1,10 @@
+import fs from "node:fs"; import * as ort from "/tmp/claude-0/s/242106313833/scratchpad/voix/node_modules/onnxruntime-web/dist/ort.wasm.mjs"; import { melWerte } from "/tmp/claude-0/s/242106313833/scratchpad/wg/src/lib/stimme/ohrMel1225.js";
+ort.env.wasm.numThreads = 1; const V = "/tmp/claude-0/s/242106313833/scratchpad/voix/"; const t0 = Date.now(), ses = await ort.InferenceSession.create(fs.readFileSync(V + (process.env.M || "nemo/de/model.int8.onnx"))); console.log("laden ms", Date.now() - t0, "RSS", process.memoryUsage().rss / 1e6 | 0);
+const tok = fs.readFileSync(V + "nemo/de/tokens.txt", "utf8").split("\n").filter(Boolean).map((l) => l.slice(0, l.lastIndexOf(" ")));
+export const les = (f) => { const b = fs.readFileSync(f); let o = 12; while (b.toString("latin1", o, o + 4) !== "data") o += 8 + b.readUInt32LE(o + 4); const r = b.readUInt32LE(24), n = Math.min(b.readUInt32LE(o + 4), b.length - o - 8) >> 1, x = new Float32Array(n); for (let i = 0; i < n; i++) x[i] = b.readInt16LE(o + 8 + i * 2) / 32768; if (r !== 16000) throw new Error("takt " + r + f); return x; };
+let s = 0, ms = 0;
+for (const d of process.argv.slice(2)) for (const f of fs.readdirSync(V + d).sort()) { if (!/^[a-z]+\d+\.wav$/.test(f) || /^r/.test(f)) continue; let x; try { x = les(V + d + "/" + f); } catch (e) { continue; }
+  const t = Date.now(), { werte, T } = melWerte(x), tm = Date.now() - t; const o = await ses.run({ audio_signal: new ort.Tensor("float32", werte, [1, 80, T]), length: new ort.Tensor("int64", BigInt64Array.from([BigInt(T)]), [1]) }); ms += Date.now() - t; s += x.length / 16000;
+  const l = o.logprobs, n = l.dims[1]; fs.writeFileSync(`${V}lp/${d}_${f.slice(0, -4)}.f32`, Buffer.from(l.data.buffer, l.data.byteOffset, l.data.byteLength));
+  if (process.env.Z) { let v = -1, h = ""; for (let i = 0; i < n; i++) { let b = 0; for (let k = 1; k < 1025; k++) if (l.data[i * 1025 + k] > l.data[i * 1025 + b]) b = k; if (b !== v && b !== 1024) h += tok[b]; v = b; } console.log(f, tm, h.replace(/▁/g, " ")); } }
+console.log("RTF", (ms / 1000 / s).toFixed(3), "RSS", process.memoryUsage().rss / 1e6 | 0);

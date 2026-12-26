@@ -1,0 +1,735 @@
+fz-f6	anders	Hinter welchem Steuer sitzt Enno gerade?	ding=Kastenwagen 1
+fz-f6	mundart	Sach ma, hat de Linus diese Woch nen Wagen oder nich?	ja=ja; ding=Kombi 3
+fz-f6	diktat	welches auto fährt die alba ab freitag	ding=Kastenwagen 1; tag=18.12.2026
+fz-f1	mundart	Is Bus 5 denn nu frei oder nich, wat meinste?	ja=nein
+fz-f1	diktat	welche fahrzeuge sind nächste woche dienstag noch frei	ding=Kleinwagen 7; nicht=Bus 5, Kastenwagen 1
+fz-f1	diktat	ist der kleinwagen sieben heute frei	ja=ja
+fz-f1	wenigdeutsch	Heute welches Auto frei?	ding=Kleinwagen 7
+fz-f8	kurz	was steht Werkstatt	ding=Bus 5
+fz-f8	rede	Bevor ich den Plan mache, gib mir bitte durch, wie viele unserer Wagen momentan in Reparatur stehen	zahl=1; ding=Bus 5
+fz-f8	mundart	Isch der Bus 5 immer no beim Schrauber?	ja=ja
+fz-f3	diktat	wann läuft der tüff vom kombi drei ab	fehlt=ja
+fuel-f1	rede	Linus hat vorhin nachgehakt: wartet von ihm noch ein Tankantrag auf Freigabe?	ja=nein
+fuel-f2	wenigdeutsch	Quittung Tanken wer nicht gegeben?	wer=Linus Tannreich
+fuel-f7	rede	Sag mal, ich sitz grad am Schreibtisch, welche Quittung wartet noch darauf, dass ich sie mir anschaue?	wer=Alba Testmann; betrag=25
+fuel-f7	mundart	Muaß i no an Tankbeleg oschaung?	ja=ja; wer=Alba Testmann
+fuel-f7	diktat	von welchem tag ist der tankbeleg den ich prüfen muss	tag=15.12.2026
+fz-f20	rede	Für die Versicherungsmappe brauch ich das Nummernschild vom Kombi 3, kannst du mir das nennen?	ding=XX-UE 102
+fz-f4	kurz	Führerschein läuft ab	wer=Linus Tannreich, Enno Sandmark
+fz-f4	rede	Ich darf niemanden ohne gültige Fahrerlaubnis losschicken, bei wem ist sie denn schon abgelaufen?	wer=Linus Tannreich; tag=01.12.2026; nicht=Alba Testmann
+fz-f4	diktat	bis wann gilt der führerschein von alba	fehlt=ja
+fz-f23	diktat	hatte jemand vorgestern den kleinwagen sieben	leer=ja
+fz-f7	anders	Wo hängt am Fuhrpark noch eine Sache, die keiner erledigt hat?	ding=Bus 5
+fz-f7	mundart	Gibbet beim Kombi 3 noch wat, wat nich erledigt is?	leer=ja
+fz-f7	diktat	welche ereignisse sind noch offen	ding=Bus 5
+fz-f7	wenigdeutsch	Auto Problem noch nicht fertig welches?	ding=Bus 5
+fuel-f3	rede	Vor dem Monatsabschluss will ich alle anschreiben, die uns beim Sprit noch Geld oder eine Quittung schulden	wer=Linus Tannreich, Enno Sandmark
+fuel-f3	rede	Enno steht grad neben mir, hat er bei uns noch was vom Tanken offen?	ja=ja; betrag=30
+fuel-f3	mundart	Muss de Linus uns noch wat bringen, oder wie?	ja=ja; wer=Linus Tannreich
+fuel-f3	wenigdeutsch	Wer noch Geld zurück geben?	wer=Enno Sandmark; betrag=30
+fz-f5	rede	Für die Kalkulation brauch ich Leasing und Wartung vom Kastenwagen 1 im Dezember zusammengezählt	betrag=420
+fz-f5	mundart	Wat hat uns der Kleinwagen 7 im Dezember jekost?	betrag=50
+fz-f5	diktat	was hat die wartung vom kastenwagen 1 gekostet	betrag=120; tag=02.12.2026
+fz-f10	anders	Wann können wir den Bus 5 wieder abholen?	fehlt=ja
+fz-f10	diktat	um wie viel uhr ist der werkstatt termin für bus fünf	fehlt=ja
+fz-f11	anders	Seit wann hat Linus den Kombi 3 in den Händen?	tag=14.12.2026
+fz-f11	wenigdeutsch	Auto Enno bekommen welcher Tag?	tag=01.12.2026
+fz-f25	rede	Wir haben Zuwachs im Team und ich suche, welchem Fahrzeug noch gar keiner zugeordnet ist	ding=Kleinwagen 7, Bus 5
+fz-f25	anders	Welche Karossen haben momentan keinen Stammpiloten?	ding=Kleinwagen 7, Bus 5
+fz-f25	anders	Wie viele unserer Autos gehören gerade niemandem?	zahl=2
+fz-f25	mundart	Weli Auto hän no kein Fahrer?	ding=Kleinwagen 7, Bus 5
+fz-f25	mundart	Hod da Kloawogn 7 neamdn, der wo'n fahrt?	ja=ja; ding=Kleinwagen 7
+fz-f25	diktat	hat bus fünf einen fahrer	ja=nein
+fz-f2	mundart	Wo fehld denn no da Zeddl vo da Übagab?	ding=Kombi 3; wer=Linus Tannreich
+fuel-f20	anders	Wie steht es bei Linus um Auszahlung und Quittung in diesem Monat?	wer=Linus Tannreich; betrag=30
+fuel-f20	diktat	zeig mir alle tankungen und belege vom dezember	wer=Enno Sandmark, Linus Tannreich, Alba Testmann; zahl=4
+fuel-f10	kurz	eingegangene Tankbelege	zahl=2; wer=Enno Sandmark, Alba Testmann
+fuel-f10	diktat	ist der beleg von enno angekommen	ja=ja
+fuel-f4	diktat	wie viel wurde insgesamt für musterstadt ausgezahlt	betrag=75
+nb-f6	kurz	genehmigte Tankanfragen	zahl=3; wer=Linus Tannreich, Enno Sandmark, Alba Testmann
+nb-f6	anders	Hat Ennos Antrag von heute schon grünes Licht?	ja=nein
+nb-f6	diktat	wann habe ich den antrag von linus genehmigt	fehlt=ja
+nb-f6	diktat	was wurde bei enno für letzte woche frei gegeben	betrag=50
+nb-f8	anders	Wie häufig hat Enno bisher um Benzingeld gebeten?	zahl=2
+nb-f8	diktat	gab es heute schon eine tankanfrage	ja=ja; wer=Enno Sandmark
+fz-f21	wenigdeutsch	Unfall Auto wer gemacht?	fehlt=ja
+fz-f24	rede	Wir müssen die Halterpflicht sauber nachweisen, wann wurde Ennos Fahrerlaubnis zuletzt angeschaut?	fehlt=ja
+fz-f24	diktat	wann ist die nächste führerschein kontrolle	fehlt=ja
+fz-f9	mundart	Wat zeigt der Tacho vom Kleinwagen 7 an?	fehlt=ja
+fuel-f5	rede	Bevor die Chefin draufschaut, gibt es irgendwo beim Tankgeld eine Unstimmigkeit zwischen Auszahlung und Quittung?	wer=Enno Sandmark; betrag=30
+fuel-f5	mundart	Wie groß is die Differenz beim Enno, wa?	betrag=30
+fuel-f5	diktat	gibt es eine beleg differenz die noch offen ist	ja=ja; wer=Enno Sandmark
+fz-f14	rede	Da lag heute ein amtlicher Brief im Fach, haben wir schon irgendwelche Strafzettel erfasst?	leer=ja
+fz-f14	anders	Wurde jemand von uns mit dem Dienstwagen beim Rasen erwischt?	leer=ja
+fz-f14	diktat	was kosten die buss gelder im dezember	leer=ja
+fz-f14	wenigdeutsch	Polizei Strafe Auto Bus 5 gibt?	leer=ja
+fuel-f9	rede	Falls Linus sich beschwert, wurde da je ein Antrag von Linus nicht durchgelassen?	leer=ja
+fuel-f9	anders	Bei wem haben wir Nein zum Benzingeld gesagt?	leer=ja
+fuel-f9	anders	Ist Ennos Antrag von heute etwa schon abgeschmettert worden?	ja=nein
+fuel-f9	mundart	Hamma an Tankantrag zruckgwiesn?	leer=ja
+fuel-f9	diktat	welche tankanfragen wurden im dezember abgelehnt	leer=ja
+nb-f9	wenigdeutsch	Quittung zwei mal gleich gibt?	leer=ja
+nb-f7	kurz	Tankungen ohne Schicht	leer=ja
+nb-f7	mundart	Zu wat für ne Schicht jehört dem Enno sein Tanken von heute?	ort=Musterstadt Gbf; tag=16.12.2026
+fz-f15	anders	Kriege ich im Kleinwagen 7 fünf Personen unter?	fehlt=ja
+fz-f15	diktat	wie viele sitze hat der kasten wagen	fehlt=ja
+fz-f22	mundart	Welche Karre steht sich denn die Reifen platt, wa?	ding=Kleinwagen 7
+fuel-f8	anders	Wie viel Benzin ist mengenmäßig bei Linus in den Tank gewandert?	fehlt=ja
+fuel-f8	diktat	getankte liter pro baustelle	fehlt=ja
+wi-f8	anders	Wie viel haben wir im Oktober eingenommen?	betrag=7000
+wi-f8	mundart	Wat ham wir denn im November in Musterstadt umjesetzt?	betrag=6000; ort=Musterstadt Gbf
+wi-f8	diktat	wie hoch war der um satz in musterstadt im dezember	betrag=5000
+wi-f8	wenigdeutsch	Wie viel Geld Umsatz November Testdorf?	betrag=4000
+wi-f10	kurz	Was ist unbezahlt?	ding=Rechnung R-1, Rechnung R-2; nicht=Rechnung R-3
+wi-f10	rede	Sag mal, ist die Rechnung für Musterstadt inzwischen bezahlt worden?	ja=nein; ding=Rechnung R-1
+wi-f10	anders	Hat der Kunde R-3 schon überwiesen?	ja=ja
+wi-f10	mundart	Welche Rechnunge sin denn bei uns no net zahlt?	ding=Rechnung R-1, Rechnung R-2; nicht=Rechnung R-3
+wi-f10	diktat	ist er drei schon bezahlt	ja=ja
+wi-f34	anders	Wie viel blieb letzte Woche hängen?	betrag=900
+wi-f34	wenigdeutsch	Diese Monat wie viel Kosten, wie viel Gewinn?	betrag=6500, 500
+wi-f9	diktat	kraft stoff kosten im dezember	betrag=1500
+wi-f32	kurz	Wo draufgelegt?	ort=Testdorf BÜ
+wi-f32	diktat	legen wir in test dorf drauf	ja=ja; betrag=1000
+wi-f15	mundart	Wos hod uns Testdorf de letzte Woch kost?	betrag=300
+wi-f15	mundart	Wat hat Musterstadt im Dezember jekostet?	betrag=3000
+wi-f15	wenigdeutsch	Modellingen wie viel Kosten Dezember?	fehlt=ja
+wi-f31	rede	Für den Rückblick bräuchte ich den Umsatz aus dem ganzen Jahr 2025, hast du den?	betrag=42000
+wi-f30	rede	Weißt du, ob bei Kunde Zwei irgendeine Rechnung noch aussteht?	leer=ja
+wi-f30	anders	Wie viele Posten hat Kunde Eins noch zu überweisen?	zahl=2
+wi-f30	wenigdeutsch	Kunde Eins nicht bezahlt wie viel Rechnung?	zahl=2
+wi-f14	anders	Seit wann ist die R-1 eigentlich fällig?	tag=06.12.2026
+wi-f11	anders	Wo müssen wir die Abrechnung noch schreiben?	ort=Beispielhausen Bf
+wi-f11	mundart	Ham wa für Musterstadt schon ne Rechnung jeschrieben?	ja=ja; ding=Rechnung R-1
+wi-f1	rede	Wie viel Prozent bleiben uns denn im November beim Musterstadt-Auftrag hängen?	zahl=50
+wi-f1	anders	Welcher Auftrag wirft dieses Jahr prozentual am meisten ab, Testdorf oder Musterstadt?	ort=Musterstadt Gbf; zahl=40
+wi-f1	mundart	Wie isn die Marge von Testdorf im Dezember?	zahl=-75
+wi-f1	diktat	wie ist die marsche vom auftrag beispielhausen	fehlt=ja
+wi-f2	wenigdeutsch	Musterstadt Marge schlecht, warum?	ja=nein; zahl=40
+wi-f17	anders	Welchen Tagessatz verlangt der Vermieter für den Bagger?	betrag=10
+wi-f17	diktat	wie viele bagger haben wir gemietet	zahl=2
+wi-f17	wenigdeutsch	Miete Lampe Preis wie viel?	fehlt=ja
+wi-f12	rede	Ich will sehen, ob uns die Ausgaben davonlaufen, wie ging es von Oktober bis Dezember?	betrag=5000, 5500, 6500
+wi-f12	anders	In welchem Monat haben wir seit Oktober am meisten ausgegeben?	betrag=6500
+wi-f16	rede	Bevor ich den Jahresabschluss anfange, wo sind bei uns noch Beträge gar nicht eingetragen?	ort=Beispielhausen Bf
+wi-f33	anders	Was kommt im Dezember nach den Löhnen an zweiter Stelle?	ding=Kraftstoff; betrag=1500
+wi-f33	mundart	Wos war die teierste Tankrechnung heier?	betrag=900; tag=10.11.2026
+wi-f33	mundart	Wat war im Oktober det Teuerste bei de Kosten?	ding=Arbeitskosten; betrag=4000
+wi-f4	anders	Welche Buchungen schweben noch frei herum?	ding=Muster-Kabel
+wi-f4	anders	Auf welche Baustelle ist das Porto gebucht?	leer=ja
+wi-f4	mundart	Wos hod des Kabel kost, des wo nirgends zuaghört?	betrag=300
+wi-f4	mundart	Hängt der Sprit vom Dezember an keener Baustelle?	ja=nein; ort=Testdorf BÜ
+wi-f4	diktat	wann war das muster porto	tag=05.10.2026; betrag=120
+wi-f4	wenigdeutsch	Kabel Geld welche Baustelle?	leer=ja
+wi-f5	kurz	Irgendwas Auffälliges?	betrag=900; ort=Testdorf BÜ
+wi-f5	mundart	Is beim Tankn in Testdorf wos komisch?	betrag=900; tag=10.11.2026
+wi-f5	diktat	welche kosten sind auf fällig	betrag=900
+wi-f35	rede	Für die Folie nachher, zeig mir aus der Statistik, wie der Umsatz von Oktober bis Dezember lief	betrag=10500, 11500, 12500
+wi-f35	anders	Was weist die Statistik im dritten Quartal für Unterkunft aus?	betrag=1275
+wi-f35	anders	Wie viele Nachtschichten zählt die Statistik für 2025?	zahl=50
+wi-f36	mundart	Hats heier en Unfall mit eme Wage gä?	ja=ja; ding=Kastenwagen 1; tag=05.05.2026
+wi-f36	diktat	krankenstand im jahr zwei tausend sechs und zwanzig	zahl=1.2
+wi-f36	wenigdeutsch	2025 krank wie viele Tage?	zahl=0
+wi-f19	anders	Welche Belege an den Kunden gehören zum Ergebnis von Testdorf?	ding=Rechnung R-2, Rechnung R-3
+wi-f19	diktat	welche rechnung bei test dorf ist davon schon bezahlt	ding=Rechnung R-3; nicht=Rechnung R-2
+wi-f21	mundart	Wie setze sich die 7000 Euro Umsatz im Dezembr uff die Baustelle zamme?	betrag=5000, 2000
+wi-f7	rede	Mal neugierig gefragt, was hast du uns diese Woche eigentlich an Ärger erspart?	fehlt=ja
+wi-f7	diktat	was hat willi diese woche verhindert	fehlt=ja
+wi-f7	diktat	zeig mir die bilanz von weili	fehlt=ja
+koo-f1	anders	Worum muss ich mich jetzt selber kümmern?	ding=Monatsbericht prüfen, Angebot freigeben
+koo-f3	diktat	was ist alles überfellig beim fuhr park	ding=Fahrzeug abmelden; nicht=Reifen bestellen
+koo-f3	wenigdeutsch	Was zu spät, noch nicht fertig?	ding=Angebot freigeben, Fahrzeug abmelden
+koo-f20	rede	Ich telefonier gleich mit der Verwaltung, was steht bei denen noch auf der Liste?	ding=Nachweis ablegen
+koo-f20	anders	Muss die Lohnabteilung noch die Stunden prüfen?	ja=nein
+koo-f20	diktat	bis wann muss die verwaltung den nach weis ablegen	tag=18.12.2026
+koo-f21	anders	Wer hat gestern am Wagen XX-UE 100 herumgeändert?	wer=Muster Fuhrpark
+koo-f21	mundart	Nu sag ämal, was war'n gestern Ahmd uffm Testdorfer Bahnübergang im Chat los, wer hat da geschrieben?	wer=Linus Tannreich; zeit=21:00
+koo-f21	diktat	wann wurde heute die schicht gelöscht	zeit=08:05
+koo-f6	anders	Was von dem, was wir uns für die KW 51 vorgenommen haben, ist noch nicht geschafft?	ding=Nachweise vollständig
+koo-f6	anders	Haben wir letzte Woche geschafft, was wir wollten?	ja=nein
+koo-f6	diktat	wie viele wochenzile haben wir diese woche	zahl=2
+koo-f2	rede	Beim Urlaubsablauf tut sich nichts mehr, an welchem Schritt hängt es, weil eine andere Stelle noch nichts bekommen hat?	ding=Lohn informieren
+koo-f2	diktat	seit wann wartet linus auf die verwaltung	tag=13.12.2026
+koo-f4	anders	Muss die Leitung der Firma noch irgendeinen Urlaub durchwinken?	ja=nein
+koo-f4	mundart	Wann hätt de Chefin dat Angebot freijeben müssen?	tag=14.12.2026; zeit=10:00
+koo-f5	kurz	wer hat zuviel	zahl=3
+koo-f5	diktat	wer hat zu viele auf gaben	zahl=3
+koo-f23	rede	Ich plane gerade die restliche Woche, gibt es einen Tag, an dem eine Funktion ganz ohne jemanden ist?	ja=ja; ding=Material; tag=17.12.2026
+koo-f23	rede	Weil morgen Lieferung sein könnte: wer kümmert sich da ums Material?	leer=ja
+koo-f23	mundart	Wer macht'n am Freidaach das Material?	wer=Beispiel Leitung
+koo-f24	kurz	laufende Abläufe	ding=Urlaub
+koo-f24	anders	Bei wem liegt der Urlaub gerade zur Bearbeitung?	ding=Einsatzleitung
+koo-f24	diktat	seit wann läuft das baustellen ende testdorf	tag=14.12.2026
+dok-f2	kurz	wo liegt Sipo-Schein	ding=Sipo-Schein.pdf; wer=Enno Sandmark
+dok-f2	diktat	such mir den ln muster stadt montag	ding=LN Musterstadt Gbf Montag.pdf
+dok-f7	rede	Ich hab seit heute früh nicht reingeschaut, ist inzwischen irgendwas Neues hochgeladen worden?	leer=ja
+dok-f3	mundart	Wat hebbt se güstern an'n Plan ännert?	ding=KW51
+dok-f3	diktat	was wurde gestern geendert und von wem	wer=Muster Planerin, Muster Fuhrpark
+dok-f20	rede	Ich such den Verursacher, wer war zuletzt an dem Fahrzeug XX-UE 100 dran?	wer=Muster Fuhrpark
+dok-f20	mundart	Wer hodn heit scho wos ogfasst?	-
+dok-f20	mundart	Wer hat'n do am Sunndach die Woch kopiert?	wer=Muster Planerin
+dok-f8	rede	Nur zur Sicherheit, weil ich mir nicht mehr sicher bin: hab ich heute eine Schicht rausgenommen?	ja=ja; zeit=08:05
+dok-f4	rede	Der Prüfer will wissen, womit wir Ennos Eignung belegen, welche Datei zeig ich ihm da?	ding=Sipo-Schein.pdf
+dok-f4	mundart	Für wos is denn der Sipo-Schein guat, wem sei Sach weist der noch?	wer=Enno Sandmark
+dok-f4	diktat	was be weist der sipo schein	wer=Enno Sandmark
+dok-f5	mundart	Wos hot da Fuhrpark ois an Doku beinand?	ding=DOK-2026-FUH-0002, DOK-2026-FUH-0001
+dok-f5	diktat	welche doku hat die ver waltung	ding=DOK-2026-VER-0001
+dok-f5	diktat	welche version hat fuhr park november	zahl=2
+dok-f6	mundart	Zu wat für'ner Baustelle jehört denn die LN vom Montach?	ort=Musterstadt Gbf
+zw-f1	mundart	Wo muaß i no mei Okay gebn?	-
+zw-f2	kurz	Zwilling heute getan	leer=ja
+zw-f2	anders	Was hat der automatische Helfer seit dem Morgen angepackt?	leer=ja
+zw-f2	anders	Gibt es im Verlauf vom Zwilling überhaupt schon einen Eintrag?	leer=ja
+zw-f2	diktat	was hat der zwilling heute ge tan	leer=ja
+zw-f2	diktat	hat der zwiling heute was geändert	ja=nein
+zw-f3	anders	Was erledigt die Automatik momentan ohne Zutun von jemandem?	-
+zw-f3	diktat	wie viele sachen macht er selbst	zahl=4
+zw-f4	kurz	hängende Abläufe	ding=Lohn informieren
+zw-f4	rede	Damit ich nachhaken kann: auf was wartet der Schritt, bei dem der Lohn informiert werden soll?	ding=Weitergabe
+zw-f4	mundart	Wo hakts denn grad bei de Abläuf?	ding=Lohn informieren
+zw-f5	kurz	nächster Schritt wo	ding=Einsatzleitung
+zw-f6	diktat	was soll ich bei schicht ohne be setzung tun	ort=Musterstadt Gbf, Beispielhausen Bf
+zw-f6	diktat	wann ist die erste schicht ohne besetzung	tag=17.12.2026; ort=Musterstadt Gbf
+zw-f7	anders	Kann ich sicher sein, dass in der Planung bis morgen früh nichts ohne mein Zutun passiert?	ja=ja
+sm-f12	rede	Falls Beispielhausen anruft: ist für Freitag dort noch ein Posten unbesetzt?	ja=ja; ding=SAKRA
+sm-f12	diktat	was ist offen zu test dorf	ding=Absperrung fehlt, Protokoll unvollständig
+sm-f11	rede	Ich will keine böse Überraschung im neuen Jahr, welcher Nachweis verfällt in den nächsten vier Wochen?	ding=Sipo-Schein.pdf; wer=Enno Sandmark
+sm-f13	mundart	Wo isch denn no koiner eiteilt?	ort=Musterstadt Gbf, Beispielhausen Bf
+sm-f14	anders	Gab es in Modellingen je eine Beanstandung?	leer=ja
+sm-f17	kurz	meine Freigaben	ding=Angebot freigeben
+sm-f10	rede	Wenn ich den Wagen XX-UE 100 anschaue, welches Papier gehört da dazu?	ding=Mietvertrag Transporter.pdf
+sm-f10	anders	Welche Leute hängen an der Baustelle Modellingen Hbf?	wer=Arvid Brachfeld, Sverre Morgental
+sm-f10	mundart	Welcher Kunde steckt'n hinter Testdorf?	ding=Kunde Eins
+sm-f5	kurz	wer ist dran	ding=Einsatzleitung
+sm-f5	rede	Falls ich was übersehen hab: welche Anfrage an die Verwaltung wartet noch auf Antwort?	wer=Linus Tannreich
+sm-f8	anders	Was hast du heute für uns abgearbeitet?	-
+sm-f8	anders	Steht irgendeine Bitte an dich noch offen, weil mein Okay fehlt?	-
+sm-f4	anders	Weißt du noch, worüber wir beim vorigen Mal geredet haben?	fehlt=ja
+sm-f4	diktat	was habe ich dich zu letzt gefragt	fehlt=ja
+sm-f1	mundart	Sach mal, hammer noch so Akten rumfliejen, die nich zu sind?	-
+sm-f1	diktat	welche dos siers sind offen	-
+sm-f1	wenigdeutsch	Akte offen, welche?	-
+sm-f2	rede	Die neue Kollegin fragt nach unseren Ausdrücken, hast du ein Wörterbuch von der Firma?	-
+sm-f2	anders	Welche Ausdrücke unseres Hauses sind dir geläufig?	-
+sm-f2	diktat	zeig mir das wörter buch der firma	-
+sm-f9	wenigdeutsch	BÜ Wort, was ist?	-
+sm-f7	anders	Weshalb ist die Quote bei den Tagesberichten nicht voll?	zahl=1
+sm-f6	anders	Ist der schlaue Teil von Wily momentan aktiv?	fehlt=ja
+sm-f16	mundart	Hamm'er die Probeprüfung bestanne odder net?	fehlt=ja
+sm-f16	diktat	wann war die letzte au dit probe	fehlt=ja
+sys-f4	rede	Weil Enno früh raus musste: um welche Uhrzeit war da die letzte Anmeldung?	zeit=05:00
+sys-f1	kurz	Zustand System	ding=warn; zahl=2
+sys-f1	rede	Bevor ich Daten eintippe: hängt noch etwas in der Warteschlange und ist nicht übertragen?	ja=ja; zahl=1
+sys-f1	mundart	Wia geht's dem Kaschte, gibt's Fehler?	zahl=0
+sys-f1	mundart	Wann war'n det die letzte Warnung in der App?	zeit=07:00; tag=16.12.2026
+sys-f1	diktat	wie geht es dem sys tem	ding=warn
+sys-f1	diktat	wie viele warnungen haben wir	zahl=2
+sys-f2	anders	Welche Neuerungen in den Daten gibt es seit dem Dienstag?	ding=KW51, XX-UE 100
+sys-f2	mundart	Was hot sich seit geschtern alles do?	ding=KW51, XX-UE 100
+sys-f2	mundart	Wat hat sich seit jestern am Plan jetan?	ding=KW51
+sys-f20	mundart	Hot d'Cleo a Konto?	ja=nein
+sys-f6	kurz	Anzahl Konten	zahl=4
+sys-f6	rede	Für die Lizenzabrechnung frage ich: wie viele Konten haben wir insgesamt?	zahl=4
+sys-f6	diktat	wie viele kon ten haben wir	zahl=4
+sys-f5	anders	Ist irgendwer zweimal mit einem Zugang angelegt?	wer=Enno Sandmark
+sys-f5	diktat	gibt es wider sprüchliche rollen	wer=Muster Planerin
+sys-f5	wenigdeutsch	Zwei mal gleich Person Konto, wer?	wer=Enno Sandmark
+sys-f3	rede	Ich will jemandem den Teamleiter geben, sag mir vorher, was diese Rolle alles darf.	-
+sys-f7	anders	Wer ist im Büro eigentlich für die Löhne eingetragen?	wer=Beispiel Lohn
+sys-f7	wenigdeutsch	Geld von Arbeit, wer gucken?	-
+sys-f8	rede	Mir ist aufgefallen, dass ich etwas nicht mehr sehe, hat jemand an den Rechten gedreht?	leer=ja
+sys-f8	rede	Für die Revision: wann wurde zuletzt an den Berechtigungen etwas verstellt?	leer=ja
+sys-f8	mundart	Wer hot an de Rechte rumdoktert?	leer=ja
+sys-f9	mundart	Uff welcher Stuf is'n der Zwilling beim Plane?	ding=Er fragt dich vorher
+sys-f9	mundart	Derf der Zwilling im Plan oafach selber wos macha?	ja=nein
+sys-f9	diktat	fragt der zwiling vorher beim planen	ja=ja
+ln-f1	rede	Sag mal, für Modellingen ist doch letzte Woche nichts reingekommen, wie viele Nachweise fehlen da?	zahl=5
+ln-f1	diktat	welche leistungs nachweise fehlen letzte woche in muster stadt	tag=10.12.2026, 11.12.2026
+ln-f4	kurz	Stand LN Testdorf?	ort=Testdorf BÜ; tag=14.12.2026
+ln-f4	mundart	Is da LN vo Musterstadt vom Donnerstag scho do?	ja=nein
+ln-f4	diktat	ist der nachweis vom montag aus muster stadt letzte woche geprüft	ja=ja
+ln-f7	mundart	Wos liegt no zum Prüfn do für Musterstadt?	tag=09.12.2026; wer=Enno Sandmark
+ln-f2	rede	Sag mir mal, wie oft der Zettel von Enno vom Dienstag schon durchgefallen ist	zahl=2
+ln-f2	anders	Warum hat Ennos Nachweis die Kontrolle nicht bestanden?	ding=Unterschrift vom Kunden
+ln-f2	diktat	ist in test dorf ein nachweis abgelehnt worden	leer=ja
+ln-f2	wenigdeutsch	Abgelehnt LN wer?	wer=Enno Sandmark
+ln-f10	mundart	Wer is ma no an LN vo Modellingen schuldig?	wer=Arvid Brachfeld, Sverre Morgental
+ln-f10	diktat	schuldet mir piet noch einen leistungs nachweis	leer=ja
+ln-f8	rede	Sag mir bitte, ob LN-90003 heute früh wirklich rausgegangen ist	ja=nein
+ln-f8	mundart	Wie vui LN san fia de Woch vom 7. Dezember nausganga?	zahl=2
+ln-f8	diktat	wie viele nachweise gingen am zwanzigsten november raus	zahl=3
+ln-f9	mundart	Fehlt beim Linus seim Zettel au d Unterschrift?	leer=ja
+ln-f9	diktat	wo fehlt noch die unter schrift vom kunden	ort=Musterstadt Gbf; tag=08.12.2026
+ln-f9	wenigdeutsch	Kunde nicht unterschreiben welcher Tag?	tag=08.12.2026
+ln-f12	anders	Ist aus Testdorf schon etwas abrechenbar, also geprüft?	ja=nein
+ln-f12	mundart	Wos kon i scho verrechna?	ort=Musterstadt Gbf; tag=07.12.2026
+ln-f12	wenigdeutsch	Rechnung machen, welcher LN fertig?	tag=07.12.2026
+ln-f11	rede	Für die Statistik, wie viele Leistungsnachweise sind in der KW 50 überhaupt bei uns eingegangen?	zahl=3
+ln-f11	diktat	wie viele leistungs nachweise gibt es im dezember	zahl=4
+ln-f3	rede	Ich räum gerade den Eingang auf, hängt da ein Scan rum, der zu keiner Baustelle gehört?	ja=ja; ding=scan1
+ln-f3	diktat	welche scans sind keiner bau stelle zu geordnet	ding=scan1
+ln-f3	diktat	zu welcher baustelle gehört scan eins	leer=ja
+ln-f5	kurz	Offene LN-Entwürfe?	ding=scan1
+ln-f5	rede	Bevor ich Feierabend mache, liegt noch irgendein Entwurf rum, der nicht raus ist?	ja=ja; ding=scan1
+ln-f5	diktat	gibt es einen entwurf vom november	leer=ja
+ln-f6	kurz	Wer lehnt ab?	ding=Kunde Eins
+ln-f6	rede	Sag mir mal, wie viele Ablehnungen bei Kunde Eins zusammengekommen sind	zahl=2
+ln-f6	anders	Welcher Auftraggeber schickt uns die Nachweise am häufigsten zurück?	ding=Kunde Eins
+ln-f13	rede	Die Buchhaltung meckert, gibt es eine Baustelle im Plan, bei der die A-Nummer fehlt?	leer=ja
+ln-f13	rede	Sag mal schnell, welche A-Nummer muss ich für Testdorf eintragen?	ding=A-9001
+frei-f3	rede	Ich hab Sorge, dass was verjährt ist, fehlen uns Nachweise, die älter als zwei Wochen sind?	leer=ja
+frei-f3	anders	Welche verschickten Zettel stammen noch aus dem November?	zahl=3; tag=20.11.2026
+frei-f3	mundart	Von wem müsst de Nachweis von Modellingen letzte Woch komme?	wer=Arvid Brachfeld, Sverre Morgental
+nb-f17	mundart	Ham wa Übung Zwei schon abjeschlossen?	ja=nein
+nb-f10	kurz	Meiste offene LN?	ort=Modellingen Hbf
+nb-f10	rede	Ich will wissen, wo es am meisten hakt, welche Baustelle hat in der KW 50 die meisten Nachweise offen?	ort=Modellingen Hbf; zahl=5
+nb-f10	anders	Wo liegt seit letzter Woche der größte Papierrückstand?	ort=Modellingen Hbf
+nb-f10	mundart	Auf welcha Baustell fehln de meisten LN?	ort=Modellingen Hbf
+nb-f10	diktat	wie viele ln sind in modellingen letzte woche offen	zahl=5
+nb-f11	rede	Ich weiß nicht mehr, ob ich heute früh schon was abgehakt habe, was habe ich heute geprüft?	leer=ja
+nb-f11	mundart	Is vom Linus schon een Nachweis jeprüft?	leer=ja
+nb-f11	diktat	ist vom enno schon was geprüft	ja=ja; tag=07.12.2026
+pro-f11	mundart	Wos is mit de Projekte, wos laft grod?	ding=Projekt Übung Eins
+pro-f6	mundart	Wann fangt Übung Drei o?	tag=11.01.2027
+pro-f6	diktat	endet ein projekt im februar	leer=ja
+frei-f5	kurz	Projektende im Dezember?	ding=Projekt Übung Eins; tag=31.12.2026
+frei-f5	mundart	Für wen mache mer denn des Projekt Übung Zwei?	ding=Kunde Zwei
+pro-f4	rede	Sag mir mal, welcher genehmigte Nachtrag noch abgerechnet werden muss	ding=NT-2; betrag=200
+pro-f4	mundart	Seit wann liegt de NT-1 schon bei uns rum?	tag=20.11.2026
+pro-f4	diktat	welche nach träge sind fällig	ding=NT-1
+pro-f4	wenigdeutsch	Nachtrag NT-3 wie viel Geld?	betrag=100
+pro-f16	rede	Sag mal, hat Kunde Zwei auf den NT-3 schon geantwortet?	ja=nein
+pro-f16	mundart	Wat hat de Kunde Zwei denn noch nich beantwortet?	ding=NT-3
+pro-f5	diktat	wann wurde die kette neuer auftrag eröffnet	tag=15.12.2026
+pro-f9	rede	War ein paar Tage weg, ist eine neue Projektanfrage reingekommen?	ja=ja; ort=Probeheim Strecke
+pro-f9	diktat	welche projekt anfragen sind neu	ort=Probeheim Strecke; ding=Kunde Drei
+pro-f9	wenigdeutsch	Kunde Eins neue Anfrage?	leer=ja
+pro-f1	anders	Reicht unser Bestand an Muster-Signal, wenn jemand zwei davon verlangt?	ja=nein; zahl=1
+pro-f2	rede	Bevor wir zusagen, welches Material reicht für das Projekt Übung Eins nicht aus?	ding=Muster-Signal; zahl=1
+pro-f2	anders	Wie viele Signale müssen wir für P-1 noch besorgen?	zahl=1
+pro-f3	mundart	Wia vui Stund san bei P-1 insgsamt eiplant?	zahl=160
+pro-f3	diktat	soll gegen ist material bei projekt übung eins	zahl=2, 1
+pro-f10	anders	Wo wird für P-2 gearbeitet?	ort=Beispielhausen Bf
+pro-f10	mundart	Zu wos für am Projekt ghert Musterstadt?	ding=Projekt Übung Eins
+pro-f7	anders	Wie oft hat uns Kunde Zwei beauftragt?	zahl=1
+pro-f7	wenigdeutsch	Kunde Zwei wie viel Auftrag?	zahl=1
+pro-f13	diktat	sipla probe heim nächste woche	fehlt=ja
+pro-f14	anders	Wie viel Geld dürfen wir für P-2 höchstens verbrauchen?	fehlt=ja
+pro-f20	mundart	Wos für Nochträg san bei Übung Eins drin?	ding=NT-1, NT-2
+pro-f20	diktat	wer ist der kunde von projekt übung eins	ding=Kunde Eins
+pro-f21	anders	Welche Projekte haben ein hinterlegtes Budget über null?	leer=ja
+pro-f21	diktat	liegt übung zwei über den soll stunden	fehlt=ja
+pro-f22	rede	Sag mal, hast du eine Telefonnummer von Kunde Drei für mich?	fehlt=ja
+pro-f22	diktat	gibt es einen kunde vier	leer=ja
+lohn-f14	kurz	Ennos Lohn November	wer=Enno Sandmark; betrag=1900
+lohn-f14	wenigdeutsch	Linus Geld November wie viel?	wer=Linus Tannreich; betrag=1200
+lohn-f30	rede	Die Chefin fragt mich gerade, was uns der November an Löhnen insgesamt gekostet hat, brutto?	betrag=3100
+lohn-f30	diktat	lohnsume musterstadt november	betrag=2000
+lohn-f16	kurz	Wer noch ungeprüft freigegeben?	wer=Linus Tannreich; nicht=Enno Sandmark
+lohn-f1	anders	Gibt's im Oktober Schichten, die ohne Satz gerechnet wurden?	leer=ja
+lohn-f1	wenigdeutsch	November Lohn Problem wo?	wer=Linus Tannreich
+lohn-f4	kurz	Ennos fehlende Zeiten KW50	wer=Enno Sandmark; zahl=2
+lohn-f4	rede	Weil ich Arvid sowieso anrufe: wie viele Schichten aus der Vorwoche muss er noch nachtragen?	wer=Arvid Brachfeld; zahl=5
+lohn-f31	kurz	Stundensatz von Enno?	betrag=16.5
+lohn-f31	diktat	stunden satz alba testman	fehlt=ja
+lohn-f17	anders	Ist bei Enno eingetragen, wie viel er pro Stunde bekommt?	ja=ja; betrag=16.5
+lohn-f10	mundart	Vo wenn isch d DATEV-Datei für de Dezember?	tag=08.12.2026
+lohn-f10	diktat	wann wurde datev zuletzt erzeugt	tag=08.12.2026
+lohn-f10	wenigdeutsch	DATEV Datei wann gemacht?	tag=08.12.2026
+lohn-f2	anders	Ist der Dezember bereits fertig verbucht und gesperrt?	ja=nein
+lohn-f15	diktat	wie viel vor schuss will linus	betrag=777
+lohn-f21	rede	Weil Enno sich beschwert, sag mir mal die Summe seiner Zuschläge im November	betrag=100
+lohn-f21	diktat	zuschläge gesamt november	betrag=100; wer=Enno Sandmark
+lohn-f21	wenigdeutsch	Enno Extra Geld wie viel?	betrag=100
+lohn-f5	anders	Wie kommen bei Enno die hundert Euro über dem Grundlohn zustande?	betrag=60; betrag=40
+lohn-f5	diktat	feiertag stunden enno november wieviel und was gabs dafür	zahl=8; betrag=40
+lohn-f12	rede	Ich meine, Linus hatte was wegen November, ist das noch offen?	ja=ja; wer=Linus Tannreich
+lohn-f13	diktat	warum hat sich der lon von eno geändert	betrag=1900; betrag=2000
+lohn-f7	rede	Ich will die Tankgeschichten abrechnen, von wem warte ich noch auf eine Quittung?	wer=Linus Tannreich
+lohn-f11	mundart	Für wen hamma im Dezember scho an Stundnnachweis?	wer=Enno Sandmark; nicht=Linus Tannreich
+lohn-f25	kurz	Linus Urlaubstage Dezember?	zahl=3
+lohn-f25	diktat	war alba im dezember krank gemeldet	leer=ja
+lohn-f24	anders	Stimmt das, was Enno wirklich gearbeitet hat, mit der Einteilung überein?	ja=nein
+lohn-f24	anders	Wer hat an Ennos Zeiten nachträglich rumkorrigiert?	fehlt=ja
+lohn-f24	mundart	Wie lang hod da Enno am Mittwoch vor oana Woch garbat?	zahl=6; tag=09.12.2026
+lohn-f24	mundart	Um wie viel Uhr hät de Enno am Mäntig, em siebte, aagfange?	zeit=06:00; tag=07.12.2026
+lohn-f24	diktat	sind ennos stunden vom mitwoch den neunten schon ok	ja=nein
+lohn-f24	wenigdeutsch	Enno Montag letzte Woche Ende wann?	zeit=14:00; tag=07.12.2026
+lohn-f18	mundart	Hod si wer wega de Stundn beschwert, wos no offn is?	wer=Enno Sandmark, Linus Tannreich
+lohn-f8	rede	Linus meint, er hätte im November mehr gemacht als er musste, wie viel ist da zusammengekommen?	zahl=8; wer=Linus Tannreich
+lohn-f8	wenigdeutsch	Linus mehr Stunden wie viel?	zahl=8
+lohn-f22	anders	Wie viele Stunden hat Enno im November an gesetzlich freien Tagen geleistet?	zahl=8
+lohn-f22	anders	Ist für das kommende Wochenende am Sonntag jemand eingeteilt?	leer=ja
+lohn-f23	diktat	wann hat linus zuletzt eine lohn erhöhung bekommen	fehlt=ja
+lohn-f23	diktat	um wieviel wurde ennos satz angehoben von was auf was	betrag=15.8; betrag=16.5
+lohn-f26	rede	Ich will schauen, ob Linus dieses Jahr schon mal Geld vorab hatte, wie viel war das?	betrag=777
+lohn-f26	anders	Wer hat sich in diesem Jahr am meisten im Voraus auszahlen lassen wollen?	wer=Linus Tannreich; betrag=777
+lohn-f27	anders	Welche Lohnzettel haben wir heuer von Linus aufbewahrt?	tag=05.11.2026
+lohn-f27	mundart	Wat jibbet denn dit Jahr von Linus an Abrechnungen?	tag=05.11.2026
+lohn-f32	rede	Das Steuerbüro fragt gerade am Telefon, in welcher Klasse Linus eigentlich versteuert wird	fehlt=ja
+lohn-f32	diktat	welche steuerklase hat dario	fehlt=ja
+lohn-f9	rede	Damit ich es der Chefin erklären kann: worin liegt der Unterschied zwischen den zwei Wegen der Abrechnung?	-
+lohn-f9	mundart	Wos is'n da Unterschied zwischn Büro und Baustöll beim Abrechnen?	-
+ma-f1	diktat	hab ich nechste woche eine schicht	leer=ja
+ma-f2	rede	ich bin neu am Bahnhof und lauf hier rum, an welchem Tor soll ich mich denn melden	ort=Tor Nord
+ma-f2	mundart	wo isch denn heit dr Treffpunkt für mi	ort=Tor Nord
+ma-f2	wenigdeutsch	Treffen wo morgen Arbeit	ort=Tor Nord
+ma-f8	rede	Alba hatte irgendwas gesagt, ist Alba morgen noch dabei bei mir im Auto	ja=nein
+ma-f6	rede	bevor ich mit der Familie was buche, wie viele Tage kann ich dieses Jahr noch nehmen	zahl=4
+ma-f6	rede	ich streit mich gerade mit nem Kollegen, wie viele Urlaubstage stehen mir im Jahr überhaupt zu	zahl=24
+ma-f6	mundart	hann ick fürn 28. Dezember schon wat einjereicht	ja=ja
+ma-f7	rede	ich komm spät an, bei wem melde ich mich denn in der Unterkunft	ding=Empfang
+ma-f7	mundart	wo schlof i denn heit Nacht	ding=Pension Probe
+ma-f7	diktat	ab wann ist die pangsion muster für mich gebucht	tag=04.01.2027
+ma-f3	rede	ich will heute Abend nichts vergessen haben, was muss ich vor morgen noch erledigen	ding=PSA & Kleidung
+ma-f3	anders	hab ich für morgen noch Hausaufgaben offen	ding=PSA & Kleidung
+ma-f3	diktat	hab ich für morgen schon ein auto	ja=ja; ding=XX-UE 100
+ma-f24	anders	bis wie spät hab ich Zeit für die Sache mit der Kleidung	zeit=22:00
+ma-f24	mundart	was steht bei mir no aus	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f24	diktat	wie viele punkte muss ich bei der psa noch ab haken	zahl=8
+ma-f24	wenigdeutsch	was noch offen für ich	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f13	rede	mein Vermieter will was sehen, gibt es für Oktober eigentlich eine Datei zum Runterladen	ja=nein
+ma-f13	mundart	is mei Lohnabrechnung scho do	ja=ja
+ma-f15	mundart	i hob Fieber, wia meld i mi ab	-
+ma-f15	diktat	kann ich mich auch für morgen schon krank melden	-
+ma-f17	kurz	Kollegen heute Baustelle	leer=ja
+ma-f17	anders	bin ich am Freitag ganz alleine am Gbf	ja=ja
+ma-f20	kurz	meine Baustelle heute	ort=Musterstadt Gbf
+ma-f20	anders	unter welcher Auftragsnummer läuft mein Einsatz diese Woche	ding=A-9001
+ma-f20	mundart	wer isch bei mir auf dr Baustell dr Aschprechpartner	fehlt=ja
+ma-f20	diktat	wo ist meine bau stelle und wer ist da der chef	ort=Musterstadt Gbf
+ma-f19	rede	meine Mutter hat Geburtstag und ich will planen, wann ist mein nächster Tag ohne Dienst	tag=19.12.2026
+ma-f19	anders	kann ich Heiligabend ausschlafen, oder steht da was für mich drin	ja=ja
+ma-f19	diktat	habe ich nächsten montag frei	ja=ja
+ma-f30	mundart	hot sich an meim Plan was gändert	fehlt=ja
+ma-f16	kurz	Stand Vorschuss	betrag=300; betrag=50
+ma-f16	rede	wegen der Miete muss ich rechnen, wie viel vom alten Vorschuss zahl ich noch zurück	betrag=200
+ma-f16	diktat	bis wann war der abzug vom vor schuss fällig	tag=15.12.2026
+ma-f27	kurz	Tankgeld heute genehmigt	ja=nein
+ma-f27	rede	damit ich weiß was kommt, wie viel wurde mir für die Fahrt am 7. Dezember bewilligt	betrag=50
+ma-f27	anders	welchen Betrag hab ich für die Spritkosten von heute in Aussicht	betrag=20
+ma-f11	rede	da blinkt so eine Zahl in der App, wo soll ich denn noch auf OK drücken	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f11	anders	wofür wartet die Firma noch auf mein Häkchen	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f11	anders	bis zu welcher Uhrzeit muss ich die Ausrüstung abnicken	zeit=22:00
+ma-f11	wenigdeutsch	ich drücken OK was noch	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f12	kurz	fehlende Belege	tag=14.12.2026
+ma-f12	anders	um wie viel weicht mein Tankzettel von dem ab, was ich bekommen habe	betrag=30
+ma-f12	mundart	is mein Tankbong vom siebten Dezember anjekommen	ja=ja; betrag=20
+ma-f14	mundart	is bei mir wat abjelaufen	ding=Ersthelfer; tag=10.12.2026
+ma-f21	kurz	Material bei mir	ding=Funkgerät, Absperrbake
+ma-f21	rede	ich mach gerade Inventur in meinem Kofferraum, was ist denn alles auf mich gebucht	ding=Funkgerät, Absperrbake
+ma-f21	anders	hängt auch eine Rolle Absperrband an mir	ja=nein
+ma-f23	rede	beim Spind weiß ich nicht mehr was davon von der Firma ist, was haben die mir ausgegeben	ding=Helm, Warnweste
+ma-f23	mundart	hob i scho an Helm griagt	ja=ja; tag=10.12.2026
+ma-f23	diktat	welches teil ist bei meiner aus rüstung noch offen	ding=Helm
+ma-f29	rede	ich pack gerade die Tasche, was genau muss ich morgen am Körper tragen	fehlt=ja
+ma-f29	rede	damit mich der SiGeKo nicht heimschickt, brauch ich heute Gehörschutz	fehlt=ja
+ma-f26	rede	ich warte seit Montag, ist meine Krankmeldung vom 14. inzwischen abgesegnet	ja=nein
+ma-f26	anders	ist das Gesuch über 50 Euro schon entschieden	ja=nein
+ma-f4	rede	bevor ich Feierabend mache, liegt noch irgendein Wisch für meine Unterschrift da	leer=ja
+ma-f4	anders	gibt es Dokumente die ich noch signieren soll	leer=ja
+ma-f22	rede	falls ich verschlafe, welche Telefonnummer sollte ich mir speichern	fehlt=ja
+ma-f22	anders	hat meine Pension eine Durchwahl, die du mir nennen kannst	fehlt=ja
+ma-f22	diktat	welche not ruf nummer gilt auf meiner bau stelle	fehlt=ja
+ma-f25	kurz	meine Leistungsnachweise	-
+ma-f25	anders	wurde das Blatt von diesem Montag bereits durchgesehen	ja=nein
+ma-f25	diktat	habe ich den leistungs nachweis von montag hoch geladen	ja=ja; tag=14.12.2026
+ma-f25	wenigdeutsch	Zettel Arbeit fertig wo sehen	-
+ma-f28	mundart	wann muaß i wieder in d'Schul	tag=11.01.2027
+ma-f28	wenigdeutsch	Kurs lernen wann ich	tag=11.01.2027
+ma-f42	anders	bis einschließlich wann lief meine letzte Krankschreibung	tag=15.12.2026
+ma-f42	wenigdeutsch	krank ich wie viel Tag	zahl=2
+ma-f43	kurz	mein Feiertagszuschlag	fehlt=ja
+ma-f9	mundart	wos bedeit denn Gleissperrung genau	-
+ma-f10	anders	wo stelle ich die Sprache der Anwendung um	-
+ma-f10	diktat	wie kann ich meine psa bestätigen	-
+ma-f90	kurz	Nachtzuschlag wie hoch	fehlt=ja
+ma-f90	mundart	wann kimmt bei uns s'Weihnachtsgeld	fehlt=ja
+ma-f90	diktat	bekomme ich fahr zeit bezahlt	fehlt=ja
+ma-f90	wenigdeutsch	Arzt Zettel wann geben	fehlt=ja
+ma-f91	mundart	wos für Daueraufträg hob i laffa	fehlt=ja
+ma-f91	wenigdeutsch	immer wieder Auftrag was läuft	fehlt=ja
+ma-f92	rede	du hattest mir doch was erklärt, was genau wollte ich da von dir wissen	-
+ma-f93	anders	bist du im Moment im schlauen Modus oder nur mit festen Antworten	-
+mat-f11	diktat	wie viele absperrbaken sind gerade ausgegeben	zahl=6
+mat-f4	kurz	wer hat GSM-R	wer=Linus Tannreich
+mat-f4	wenigdeutsch	Funkgerät wer jetzt?	wer=Linus Tannreich
+mat-f9	rede	Ich will nicht extra runterlaufen, sag mir einfach, was an Absperrbaken auf Lager steht.	zahl=20
+mat-f3	kurz	was fehlt Testdorf	ding=Absperrband
+mat-f3	rede	Gestern Abend kam doch eine Meldung rein, wie viele Rollen haben Linus da in Testdorf gefehlt?	zahl=2; ding=Absperrband
+mat-f3	mundart	Hamm se in Musterstadt heute allet, oder mangelt's an Baken?	ja=ja
+mat-f3	diktat	reicht das absperrband für testdorf morgen	ja=nein; ding=Absperrband
+mat-f7	diktat	wie viele funkgeräte fehlen bis zum mindestbestand	zahl=1; ding=GSM-R 7
+qm-f1	anders	Welche Beanstandungen aus den Kontrollen hängen noch in der Luft?	ding=Absperrung fehlt, Protokoll unvollständig; zahl=3
+qm-f1	mundart	Wos is no ois offn bei de Mängel?	zahl=3
+qm-f2	kurz	Maßnahmen zu spät?	zahl=1; wer=Linus Tannreich
+qm-f2	rede	Ich will keinen Ärger beim nächsten Gespräch, sag mir, wer bei einer Maßnahme die Frist gerissen hat.	wer=Linus Tannreich
+mat-f12	wenigdeutsch	GSM-R wo ist?	ort=Testdorf BÜ
+mat-f5	mundart	Was hot denn in Testdorf gfehlt, wo's gmeldt ham?	ding=Absperrband
+mat-f24	mundart	Ham mir drunt im Übungstal Tunnel überhaupt a Zeig liegn?	leer=ja
+qm-f3	kurz	Mängel in Testdorf	ding=Absperrung fehlt, Protokoll unvollständig; zahl=2
+qm-f3	anders	Was wurde bei den Kontrollen in Modellingen festgestellt?	leer=ja
+qm-f10	anders	Ist die Sache vom dritten November, wo es jemanden erwischt hat, erledigt?	ja=ja
+frei-f4	kurz	schlimmste Abweichung?	ort=Testdorf BÜ; ding=Absperrung fehlt
+frei-f4	rede	Wenn ich heute nur Zeit für eine Sache habe, welche Abweichung wiegt am schwersten?	ding=Absperrung fehlt; ort=Testdorf BÜ
+mat-f20	rede	Da stand doch mal ein Mietzaun rum, haben wir den inzwischen wieder abgegeben?	ja=ja; tag=30.11.2026
+mat-f20	mundart	Wat hat denn die Anlieferung vom Bagger jekostet?	betrag=50
+mat-f20	diktat	was kostet die gemietete lampe am tag	fehlt=ja
+mat-f23	rede	Nur zur Kontrolle, weil die Zahlen komisch sind: wann haben wir Enno die Baken ausgebucht?	tag=14.12.2026
+mat-f10	anders	Was haben wir überhaupt alles im Sortiment da unten?	ding=Absperrbake, GSM-R 7, Absperrband
+mat-f10	mundart	Wat für Krams liegt bi uns in't Lager?	ding=Absperrbake, GSM-R 7, Absperrband
+mat-f13	kurz	Rückgaben heute?	fehlt=ja
+mat-f13	kurz	schon was zurück	leer=ja
+mat-f13	rede	Enno wollte ja bald Feierabend machen, bringt Enno heute die Baken wieder mit?	fehlt=ja
+mat-f13	mundart	Kimmt heit no wos retour ins Lager?	fehlt=ja
+mat-f14	kurz	am längsten weg?	ding=Absperrbake; tag=02.11.2026
+mat-f14	rede	Damit ich die richtige Person anhaue: wer sitzt am längsten auf Material von uns?	wer=Alba Testmann
+mat-f15	rede	Für die Verteilung nächste Woche wär gut zu wissen, welche Baustelle gerade das meiste ausgegebene Material hat.	ort=Musterstadt Gbf; zahl=4
+mat-f15	mundart	Wo hamma am meisten Zeig draußn?	ort=Musterstadt Gbf
+mat-f25	rede	Die Kollegen fragen dauernd nach Ausrüstung, was haben wir bestellt und noch nicht bekommen?	ding=Helm; betrag=100
+mat-f25	rede	Ich will die Rechnung abhaken, ist der Helm vom November mittlerweile eingetroffen?	ja=nein
+mat-f25	wenigdeutsch	Bestellt und nicht da, was?	ding=Helm
+qm-f12	diktat	welche maßnahmen hat linus tannreich	zahl=2; ort=Testdorf BÜ, Musterstadt Gbf
+qm-f14	mundart	Wos is des Neiste bei de Mängel?	tag=10.12.2026; ort=Testdorf BÜ
+qm-f14	mundart	Wat is denn dat öllste, wat noch open is?	ort=Musterstadt Gbf
+qm-f14	wenigdeutsch	Neu Fehler wann und wo?	tag=10.12.2026; ort=Testdorf BÜ
+qm-f16	kurz	Testdorf schließen, Hindernis?	ding=Absperrung fehlt
+qm-f20	rede	Nur so aus Neugier, wie viele offene Punkte hat Testdorf eigentlich?	zahl=2
+qm-f6	mundart	Wo ham die de Absperrung denn noch verjessen außer in Testdorf?	ort=Musterstadt Gbf
+qm-f5	kurz	Audit-Risiko Musterstadt?	ding=Absperrung fehlt
+qm-f5	wenigdeutsch	Kontrolle kommt Testdorf, was schlecht?	ding=Absperrung fehlt
+nb-f16	wenigdeutsch	Gelernt für Kunde Eins, was?	ding=Leistungsnachweis
+qm-f8	anders	Gibt es von Kunde Zwei eine unerledigte Mängelrüge?	leer=ja
+qm-f8	diktat	wie viele reklamationen sind offen	zahl=0
+mat-f2	anders	Welche Ausleihe ist inzwischen viel zu lange nicht wiedergekommen?	ding=Absperrbake; tag=02.11.2026
+mat-f6	rede	Nur als Anhaltspunkt: wie viele Baken waren am Montag der Vorwoche dort eingeplant?	zahl=4
+mat-f8	kurz	etwas verloren gemeldet?	leer=ja
+mat-f8	diktat	wie viele teile sind defekt	zahl=0
+mat-f8	wenigdeutsch	Material kaputt, welches?	leer=ja
+mat-f16	kurz	Bedarf ohne Plan?	fehlt=ja
+mat-f21	kurz	Regalplatz Absperrbake?	fehlt=ja
+mat-f21	rede	Damit der Azubi nicht alles durchwühlt: welches Fach haben die Funkgeräte?	fehlt=ja
+mat-f21	wenigdeutsch	Band wo im Regal?	fehlt=ja
+qm-f9	kurz	nächstes Audit wann	fehlt=ja
+qm-f11	kurz	wirkungslose Maßnahmen?	leer=ja
+qm-f11	rede	Linus hat doch zwei Sachen abzuarbeiten, wurde eine davon schon als unwirksam bewertet?	ja=nein
+qm-f11	mundart	Wos hod ned gholfa von de Maßnahmen?	leer=ja
+qm-f13	rede	Weil Testdorf so oft auftaucht, stammt irgendeine der Sachen dort aus einem Audit?	ja=nein
+qm-f13	anders	Wie viele unserer Beanstandungen gehen auf eine Zertifizierungsprüfung zurück?	zahl=0
+qm-f13	wenigdeutsch	Audit Fehler gefunden, welche?	leer=ja
+qm-f15	kurz	fehlende Kontrollen?	fehlt=ja
+pers-f33	rede	Linus hat mich im Flur angesprochen, ist der Urlaub vor Weihnachten eigentlich schon bewilligt?	ja=ja; tag=21.12.2026
+pers-f34	rede	Für die Abrechnung bräuchte ich kurz, wie viel Urlaub Linus dieses Jahr schon verbraten hat	zahl=24
+pers-f34	anders	Wer von Enno und Linus war länger in den Ferien?	wer=Linus Tannreich
+pers-f19	diktat	wie viele kranken tage hatten wir im dezember	zahl=10; wer=Linus Tannreich
+pers-f32	mundart	Wie lang war dr Linus im Dezember krank gwä?	zahl=10
+pers-f31	mundart	Hod de Alba wos, wos boid ausläuft?	ding=Kettensägen-Schein; tag=28.12.2026
+pers-f31	diktat	welche nachweise von linus sind schon abgelaufen	ding=Sipo-Schein; tag=01.12.2026
+pers-f2	anders	Darf Linus so, wie es aussieht, als Sipo raus?	ja=nein; ding=Sipo-Schein
+pers-f2	wenigdeutsch	Wer nicht arbeiten darf? Warum?	wer=Linus Tannreich; ding=Sipo-Schein
+pers-f3	rede	Ich würde Linus gern wieder sauber im Plan haben, was muss er dafür noch nachreichen?	ding=Sipo-Schein
+pers-f3	rede	Dario soll künftig öfter mit, liegt von dem überhaupt der Pflichtschein vor oder fehlt der noch?	ding=Sipo-Schein
+pers-f3	diktat	was muss bruno noch bringen damit er planbar ist	ding=Sipo-Schein
+pers-f9	anders	Wie groß ist unsere Truppe?	zahl=11
+pers-f9	mundart	Wie vill Lück simmer eijentlich?	zahl=11
+pers-f9	diktat	wie viele minijobber haben wir	zahl=2
+pers-f14	rede	Nur damit ich nicht wieder falsch zähle, wer kann bei uns eigentlich BÜP?	wer=Cleo Musterfeld; zahl=1
+pers-f14	diktat	ist dario auch sakra oder nur sipo	ja=nein
+pers-f15	mundart	Seit wann isch dr Arvid eigentlich bei eis?	fehlt=ja
+pers-f15	diktat	seit wann ist sverre in der firma	fehlt=ja
+pers-f36	kurz	anstehende Schulungen	ding=Erste Hilfe
+pers-f36	anders	Hat Enno demnächst einen Lehrgang?	leer=ja
+pers-f36	mundart	Muaß da Linus boid auf a Schulung, is wos eitrogn?	leer=ja
+pers-f36	diktat	welche schulungen sind diese woche	ding=Erste Hilfe; wer=Alba Testmann
+pers-f36	diktat	steht im januar eine schulung an	leer=ja
+pers-f8	mundart	Wann isch dr Alba ihr Kurs fertig?	tag=18.12.2026
+pers-f37	kurz	wer ohne Unterweisung	wer=Linus Tannreich
+pers-f37	mundart	Wer hod sei Unterweisung no ned gmacht?	wer=Linus Tannreich
+pers-f4	anders	Gibt es für den Übungstal Tunnel eine eigene Einweisung, die verlangt wird?	fehlt=ja
+pers-f4	mundart	Fehlt denne in Testdorf no e Unterweisung?	wer=Linus Tannreich
+pers-f4	diktat	braucht man in modellingen eine spezielle unterweisung	fehlt=ja
+pers-f7	rede	Die Buchhaltung hat nachgehakt, was haben uns eigentlich die Helme in diesem Jahr gekostet?	betrag=100
+pers-f7	anders	Wie viel Geld ging 2026 für Westen und Helme drauf?	betrag=440
+pers-f17	rede	Ich räum gerade das Lager auf, sag mir mal, was Enno alles von uns bekommen hat	ding=Warnweste, Helm
+pers-f38	diktat	welche helme sind noch im bestand	fehlt=ja
+pers-f35	anders	Ist bei Alba der Pflichtnachweis vorhanden?	ja=ja
+pers-f35	diktat	fehlt in der akte von cleo ein pflicht nachweis	ja=ja; ding=Sipo-Schein
+pers-f23	rede	Ich meine, Alba hätte nie eins hochgeladen, stimmt es, dass da noch kein Bild ist?	ja=ja
+pers-f23	diktat	wie viele haben schon ein profilbild	zahl=1; wer=Enno Sandmark
+pers-f13	rede	Ich hab eine Frage zu meiner Abrechnung weitergereicht bekommen, an wen im Büro schicke ich die?	wer=Beispiel Lohn
+pers-f13	anders	Welche Aufgabe hat Beispiel Lohn bei uns?	ding=Lohn
+pers-f13	wenigdeutsch	Chef Plan wer ist?	wer=Muster Planerin
+pers-f20	anders	Hat sich jemand freistellen lassen, ohne Geld zu bekommen?	leer=ja
+pers-f20	diktat	wie viele unbezahlte tage gab es dieses jahr	zahl=0
+pers-f22	mundart	Hätt dr Linus sing Attest jescheck?	fehlt=ja
+pers-f11	rede	Der Kunde steht schon am Tor und wartet, gib mir schnell die Nummer von Enno	fehlt=ja
+pers-f11	diktat	wie ist die handy nummer von elif	fehlt=ja
+pers-f11	wenigdeutsch	Piet Telefon Nummer bitte?	fehlt=ja
+pers-f30	rede	Ich will Linus eine Genesungskarte schicken, wohin muss die denn?	fehlt=ja
+pers-f30	anders	Welche Kontaktperson für den Ernstfall steht bei Alba drin?	fehlt=ja
+pers-f30	mundart	Wo wohnt denn dr Sverre?	fehlt=ja
+frei-f7	anders	Sind alle Leute mit einer Handynummer erfasst?	fehlt=ja
+frei-f7	diktat	fehlt bei piet die handynummer	fehlt=ja
+pers-f16	anders	Wie alt wird Enno demnächst?	fehlt=ja
+pers-f16	mundart	Hätt eine diese Woch Jebootsdaach?	fehlt=ja
+pers-f16	diktat	hat diesen monat jemand geburtstag	fehlt=ja
+pers-f16	wenigdeutsch	Geburtstag wer kommt?	fehlt=ja
+pers-f10	anders	Wer hat zuletzt bei uns angefangen?	fehlt=ja
+pers-f10	diktat	wer ist seit diesem monat neu dabei	fehlt=ja
+pers-f21	kurz	wer ist ausgeschieden	fehlt=ja
+pers-f21	mundart	Hätt eine bei uns opjehürt?	fehlt=ja
+nb-f13	wenigdeutsch	Plan ändern wer darf?	-
+nb-f14	anders	Ist für Testdorf BÜ hinterlegt, wo man sich trifft?	ja=ja; ort=Tor Nord
+nb-f14	mundart	Wo fehlt denn no dr Treffpunkt?	ding=Übungstal Tunnel
+nb-f14	mundart	Wat is am Freitag in Beispielhausen noch nich besetzt?	ding=SAKRA
+plan-f1	mundart	Wer is'n heid im Übungstal auf d'Nacht eiteilt?	wer=Joris Fernbach, Bruno Probst-Probe
+plan-f1	mundart	Wer tut denn am Mittwoch nägschde Woch z Modellinge schaffe?	wer=Arvid Brachfeld; nicht=Sverre Morgental
+plan-f17	kurz	wo steckt Cleo	ort=Beispielhausen Bf
+plan-f17	diktat	was macht enno am zwei und zwanzigsten	ding=krank; tag=22.12.2026
+plan-f6	diktat	wie viele offene sie po stellen gibt es diese woche	zahl=1
+plan-f44	mundart	Wo wird'n am Samschtig gschafft?	leer=ja
+plan-f44	wenigdeutsch	Heute wie viel Baustelle?	zahl=5
+nb-f2	rede	der Dario fragt mich grad am Telefon, ab wann er morgen antreten muss	zeit=08:00; ort=Beispielhausen Bf
+nb-f2	wenigdeutsch	Morgen Modellingen Start wann?	zeit=07:00
+plan-f32	rede	falls der Arvid am Montag ausfällt, wer von den Sakras könnte da rein	wer=Elif Übungsberg, Enno Sandmark; nicht=Joris Fernbach
+plan-f32	mundart	Wen könnt mer dann heit Nacht noch als Sakra nach Testdorf schicke?	wer=Elif Übungsberg
+plan-f3	mundart	Wer derf denn bei uns ois BÜP naus?	wer=Cleo Musterfeld
+plan-f8	kurz	Urlaub nächste Woche	wer=Linus Tannreich; tag=21.12.2026, 23.12.2026
+plan-f8	rede	bevor ich den Plan für nach dem Wochenende anfasse, wer fehlt uns da eigentlich	wer=Linus Tannreich, Enno Sandmark
+plan-f8	rede	ich hab da was von einer Krankmeldung läuten hören, wen betrifft das kommende Woche	wer=Enno Sandmark; tag=22.12.2026
+plan-f8	mundart	Wer is nächste Woch ned do?	wer=Linus Tannreich, Enno Sandmark
+plan-f8	mundart	Is Alba nächste Woche im Urlaub oder wat?	ja=nein
+plan-f8	diktat	wie lange ist der linus weg	tag=21.12.2026, 23.12.2026
+plan-f8	diktat	sind die ab wesenheiten nächste woche alle genehmigt	ja=nein; wer=Enno Sandmark
+plan-f4	kurz	unbestätigte Schichten Linus	zahl=3; wer=Linus Tannreich
+plan-f4	rede	schau bitte mal nach, von wem ich diese Woche noch gar keine Rückmeldung zum Dienst hab	wer=Arvid Brachfeld, Sverre Morgental, Joris Fernbach, Bruno Probst-Probe, Cleo Musterfeld, Dario Beispiel
+plan-f10	rede	da sieht irgendwas anders aus als vorher, wer hat denn zuletzt am Plan gedreht	wer=Muster Planerin
+plan-f16	mundart	Mit wem is da Joris letzte Woch im Tunnel gstandn?	leer=ja
+frei-f1	anders	Unter welcher Auftragsnummer läuft Linus' Nachtdienst?	ding=A-9001
+frei-f1	mundart	Wat hat der Sverre letzte Woche jemacht?	ort=Modellingen Hbf; ding=Kunde Drei
+plan-f19	anders	Welche Orte laufen für Kunde Eins?	ort=Musterstadt Gbf, Testdorf BÜ
+plan-f19	diktat	a nummer und kunde von probe heim strecke	ding=A-9003, Kunde Drei
+plan-f22	anders	Liegt von Cleo eine Ankunftsmeldung vor?	ja=nein
+plan-f23	rede	ich müsste eventuell eine Aufsicht nachbesetzen, welcher Sakra hängt am Montag noch in der Luft	wer=Enno Sandmark, Elif Übungsberg; nicht=Arvid Brachfeld, Joris Fernbach
+plan-f23	diktat	wie viele sipos sind morgen noch frei	zahl=3
+plan-f20	mundart	War letzte Woch irgendwo koin Sakra dabei?	leer=ja
+plan-f21	anders	Muss irgendwer nächste Woche an einem Tag auf zwei Baustellen?	leer=ja
+plan-f21	diktat	gab es letzte woche doppel schichten am gleichen tag	leer=ja
+frei-f2	rede	bevor der Plan rausgeht, sind bei allen Diensten Anfangs- und Endzeiten drin	ja=ja
+frei-f2	anders	Wo steht noch nicht, an welcher Stelle sich die Leute sammeln?	ort=Übungstal Tunnel
+frei-f2	diktat	wie viele bau stellen haben keinen treff punkt	zahl=1
+frei-f8	mundart	Wie viel Leit brauchet mer am Freitag z Beispielhause?	zahl=2
+frei-f8	diktat	welche funktion fehlt nächste woche	leer=ja
+kom-f1	diktat	hat die einsatz leitung in muster stadt was geschrieben	ja=ja; tag=15.12.2026; zeit=09:00
+kom-f2	rede	mir ist so, als wartet noch jemand auf Antwort vom Büro, wer ist das	wer=Linus Tannreich
+kom-f20	rede	kannst du prüfen, ob Linus meine letzte Mitteilung überhaupt geöffnet hat	fehlt=ja
+kom-f20	anders	Bei wem fehlt noch der Lesehaken?	fehlt=ja
+nb-f1	kurz	lange nicht eingeplant	wer=Elif Übungsberg, Piet Entwurf
+nb-f1	rede	die Elif hat sich beschwert, stimmt es, dass da in den letzten zwei Wochen gar nichts drin war	ja=ja; wer=Elif Übungsberg
+nb-f1	anders	Hatte Piet seit Anfang letzter Woche überhaupt einen Einsatz?	ja=nein
+nb-f4	kurz	Neulinge in Modellingen	nicht=Arvid Brachfeld, Sverre Morgental
+nb-f4	mundart	Wer war denn no nie z Testdorf, dr Linus oder dr Sverre?	wer=Sverre Morgental
+plan-f5	diktat	wie viele leute unter schreiten die ruhezeit in ka we einundfünfzig	zahl=0
+plan-f43	kurz	Ruhezeit Linus okay	ja=ja
+plan-f7	kurz	unvollständige Schichten	ort=Musterstadt Gbf, Beispielhausen Bf
+plan-f7	rede	bevor ich den Plan abzeichne, welche Dienste sind noch nicht komplett besetzt	ort=Musterstadt Gbf, Beispielhausen Bf; tag=17.12.2026, 18.12.2026
+plan-f7	wenigdeutsch	Welche Arbeit nicht voll diese Woche?	ort=Musterstadt Gbf, Beispielhausen Bf
+plan-f9	kurz	Nachtdienste Joris Dezember	zahl=7
+plan-f9	anders	Wer hat im Dezember am öfteren die Spätestschicht über Mitternacht, also die meisten Nächte?	wer=Joris Fernbach; zahl=7
+plan-f9	mundart	Wia vui Nächt hod da Joris de Woch?	zahl=4
+plan-f9	wenigdeutsch	Cleo Nacht Arbeit wie viel Dezember?	zahl=0
+plan-f11	kurz	Baustellenzahl KW51	zahl=5
+plan-f11	rede	ich brauch für die Besprechung eine Zahl, wie viele Leute sind diese Woche überhaupt draußen	zahl=8
+plan-f13	anders	Wie viele Einsätze hat Joris im Dezember insgesamt?	zahl=9
+plan-f13	mundart	Wia vui Schichtn hod da Enno vo Montog bis Mittwoch?	zahl=3
+plan-f14	rede	der Lieferwagen muss da hin, gib mir mal Straße und Hausnummer von Beispielhausen	fehlt=ja
+plan-f14	rede	ich sitz schon im Auto, was soll ich für die Baustelle in Modellingen ins Navi tippen	fehlt=ja
+plan-f14	mundart	Haste die Straße von dem Bahnübergang in Testdorf?	fehlt=ja
+plan-f14	diktat	gib mir die anschrift von muster stadt güter bahnhof	fehlt=ja
+plan-f15	kurz	Ansprechpartner Modellingen	fehlt=ja
+plan-f15	mundart	Wen muss de Cleo denn do drauße arufe?	fehlt=ja
+plan-f18	anders	Wer führt letzte und diese Woche zusammen die Rangliste beim Arbeitspensum an?	wer=Arvid Brachfeld, Sverre Morgental, Enno Sandmark; zahl=80
+plan-f25	rede	für die Brotzeitbestellung, wie viele Nasen stehen heute am Güterbahnhof	zahl=1
+plan-f26	kurz	Besetzungsquote KW51	zahl=94
+plan-f26	anders	Wie hoch ist der Besetzungsgrad am Donnerstag?	zahl=89
+plan-f26	diktat	wie viel prozent der posten sind am güter bahnhof diese woche besetzt	zahl=83
+plan-f27	rede	irgendwas wurde doch abgeblasen, wann ist das im Plan gelöscht worden	tag=15.12.2026; zeit=13:05
+plan-f27	anders	Hat ein Auftraggeber in letzter Zeit etwas abgesagt?	fehlt=ja
+plan-f27	diktat	wie viele aus fälle haben wir nächste woche durch urlaub und krank	zahl=2
+plan-f27	wenigdeutsch	Wer krank nächste Woche?	wer=Enno Sandmark
+plan-f28	anders	Was ist für Freitag noch nicht in trockenen Tüchern?	ort=Beispielhausen Bf; ding=SAKRA
+plan-f30	mundart	Muss de Sverre sich kaputtschaffe die Woch, mehr wie fünf Dag?	ja=nein
+plan-f31	rede	ich will wissen, wo es qualitativ am meisten brennt, welche Baustelle ist das	ort=Testdorf BÜ; zahl=2
+plan-f31	anders	Wo sind die meisten Mängel noch nicht abgeschlossen?	ort=Testdorf BÜ; zahl=2
+plan-f24	mundart	Habta den Plan schon rumjeschickt?	fehlt=ja
+plan-f46	anders	Hat sich Enno heute Morgen verschlafen?	ja=nein; zeit=05:12
+plan-f46	mundart	Is oana de Woch z spät kemma?	leer=ja
+plan-f47	mundart	Wia schaugt's aus mit Probeheim?	tag=21.12.2026; wer=Joris Fernbach
+plan-f48	kurz	maximale Wochenstunden	fehlt=ja
+plan-f48	rede	weil Dario ja nur Minijob hat, bis wohin darf ich den im Monat verplanen	fehlt=ja
+plan-f48	wenigdeutsch	Wie viel Stunde Maximum Sverre?	fehlt=ja
+unt-f12	rede	Ich will gleich die Handtücher rumbringen, wer ist denn im Moment in unseren Quartieren drin?	wer=Enno Sandmark; ding=Haus Übungsblick
+unt-f12	rede	Sag mal, weil der Vermieter fragt: Wer pennt gerade alles im Haus Übungsblick?	wer=Enno Sandmark
+unt-f12	anders	Welche Kollegen übernachten zur Zeit auf Firmenkosten?	wer=Enno Sandmark
+unt-f12	mundart	Wer hockt denn grad in de Unterkünft drin?	wer=Enno Sandmark
+unt-f12	mundart	Wer wohnt'n jetz in dat Haus Übungsblick, sach ma?	wer=Enno Sandmark
+unt-f12	wenigdeutsch	Wer jetzt schlafen in Haus von Firma?	wer=Enno Sandmark
+unt-f1	kurz	Bettenbedarf nächste Woche?	wer=Alba Testmann
+unt-f1	rede	Ich bin gerade am Planen für nach dem Wochenende, für wen muss ich in KW 52 noch eine Übernachtung besorgen?	wer=Alba Testmann
+unt-f1	rede	Bevor ich Feierabend mache: Braucht diese Woche noch irgendwer einen Schlafplatz wegen der weiten Strecke?	wer=Linus Tannreich
+unt-f9	mundart	Wat is denn bei die Miete noch offen, Kollege?	betrag=1600
+unt-f3	diktat	wo wohnt der enno gerade	ding=Haus Übungsblick
+unt-f7	mundart	Wann isch denn beim Haus Übungsblick Feierobend?	tag=22.12.2026
+unt-f8	rede	Ich will die Endreinigung bestellen, wann räumt Enno denn sein Bett im Haus Übungsblick?	tag=18.12.2026
+unt-f8	anders	Wann packt Sandmark in Musterstadt die Koffer?	tag=18.12.2026
+unt-f8	mundart	Wer ziagt denn die Woch aus?	wer=Enno Sandmark
+unt-f22	kurz	Jeder mit Bett?	ja=nein
+unt-f22	rede	Weil nächste Woche Alba in Musterstadt anfängt, ist für Alba dort schon ein Zimmer eingetragen?	ja=nein; wer=Alba Testmann
+unt-f22	mundart	Hat der Linus in Testdorf wat zum Pennen oder nich?	ja=nein
+unt-f22	wenigdeutsch	Linus hat Bett in Testdorf?	ja=nein
+fg-f1	rede	Alba hat mich eben gefragt, wo morgen früh der Platz zum Einsteigen ist, was sag ich?	ort=Tor Nord; zeit=05:15; wer=Enno Sandmark
+unt-f5	anders	Warum wurde bei Linus ein Zimmer vorgeschlagen?	zahl=180
+unt-f5	wenigdeutsch	Was ich muss entscheiden für Bett?	wer=Linus Tannreich, Alba Testmann
+unt-f6	diktat	wo war linus das letzte mal untergebracht	ding=Pension Muster
+fg-f10	mundart	Wann geht's morge als erschtes los?	zeit=05:15
+fg-f10	mundart	Is die Fahrt vom Enno morjen schon durch?	ja=nein
+fg-f4	rede	Für den Monatsbericht brauch ich das: Wie viel Strecke sparen uns die Fahrgemeinschaften in KW 51?	zahl=72
+fg-f8	wenigdeutsch	Wer viel Auto fahren?	wer=Enno Sandmark
+fg-f23	rede	Ich plane die Parkplätze, wie viele Wagen kommen morgen als Fahrgemeinschaft nach Musterstadt?	zahl=1
+fg-f23	rede	Rein interessehalber für diese Woche, wie viele gemeinsame Touren stehen denn insgesamt drin?	zahl=2
+fg-f23	mundart	Wie vill Audos fahre morge nach Musterstadt?	zahl=1
+fg-f9	rede	Falls sich spontan noch einer dranhängt, hätte Enno am Donnerstag für drei Personen insgesamt Platz?	ja=ja
+fg-f9	mundart	Gehn die zwoi morge in oi Auto nei?	ja=ja
+fg-f20	rede	Damit Alba morgen nicht sucht, steht bei der Tour überhaupt drin, wo man sich trifft?	ja=ja; ort=Tor Nord
+fg-f20	anders	Fehlt bei der Fahrt am 08.12. eine Abfahrtszeit?	ja=ja
+fg-f20	mundart	Bei welche Fahrt von letzte Woche fehlt denn dat Treffen?	tag=08.12.2026; wer=Enno Sandmark
+fg-f3	anders	Steht Alba morgen überhaupt in Musterstadt im Dienst, so dass die Mitfahrt Sinn ergibt?	ja=nein
+fg-f3	diktat	arbeitet alba morgen da wo sie mitfährt	ja=nein
+fg-f6	anders	Hat Ennos Tour am Donnerstag schon den Haken dran?	ja=ja
+fg-f6	mundart	Isch die Fahrt morge scho fescht?	ja=ja
+fg-f7	kurz	Ausfallende Fahrten?	leer=ja
+fg-f22	kurz	Entfernung nach Testdorf?	zahl=180
+fg-f22	mundart	Wie weit isch's für de Linus nach Testdorf nüber?	zahl=180
+frei-f6	diktat	ist die fahrt nach beispielhausen bestätigt	leer=ja
+nb-f3	kurz	Ennos Nächte Dezember?	zahl=11
+nb-f3	anders	Wie oft hat Enno Anfang Oktober auswärts geschlafen?	zahl=4
+nb-f3	mundart	Wie viel Nächte war der Sverre im November wech?	leer=ja
+nb-f5	kurz	Personen bei Enno?	zahl=2
+nb-f5	wenigdeutsch	Auto Enno morgen wie viel Mensch?	zahl=2
+unt-f4	rede	Zum Vergleichen: Was haben wir bei Linus im November für die Pension statt der Fahrerei bezahlt?	betrag=200
+unt-f13	mundart	Wie heeßt der Wirt von die Pension Probe?	fehlt=ja
+unt-f13	wenigdeutsch	Chef von Haus wer?	fehlt=ja
+unt-f15	anders	Kann ich den Mietvertrag in Musterstadt zum Jahresende einfach auslaufen lassen, wann endet er?	tag=22.12.2026
+unt-f16	rede	Weil Enno ohne Auto dasteht, wie weit hat er denn vom Haus Übungsblick bis zum Güterbahnhof?	fehlt=ja
+unt-f17	mundart	Was koschtet oi Nacht in dr Pension Probe?	fehlt=ja
+unt-f18	kurz	Waschmaschine im Haus?	fehlt=ja
+unt-f18	anders	Welches Bett hat Enno dort zugeteilt bekommen?	ding=B1
+unt-f18	mundart	Is bei dat Haus Übungsblick ne Küche bei?	fehlt=ja
+unt-f19	anders	Wie viele Nächte bringt die aktuelle Belegung im Dezember in Musterstadt zusammen?	zahl=11
+unt-f19	anders	Wurde die Pension Probe diese Woche auch nur eine Nacht genutzt?	ja=nein
+unt-f19	diktat	wie viele nächte war linus im november auswärts	zahl=4
+unt-f19	wenigdeutsch	Enno Dezember wie viel Nacht in Haus?	zahl=11
+unt-f21	mundart	Wie voll isch's Haus Übungsblick grad?	zahl=1
+unt-f23	anders	Lebt Linus zusammen mit Enno unter einem Dach?	ja=nein
+unt-f23	diktat	wer wohnt mit enno zusammen	leer=ja
+unt-f24	kurz	Welche Pension günstiger?	fehlt=ja
+unt-f24	mundart	Wat is günstjer, dat Hotel Beispiel oder die Pension Probe?	fehlt=ja

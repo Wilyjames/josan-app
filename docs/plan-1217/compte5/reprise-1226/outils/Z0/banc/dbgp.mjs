@@ -1,0 +1,1 @@
+const m=await import(process.argv[2]+"/src/lib/assistent/planFrage1225.js");for(const s of process.argv.slice(3)){const l={};const r=m.planFrage(s,{dbg:l,orte:["Musterstadt Gbf","Modellingen Hbf"],personen:["Dario Beispiel"]});console.log(s,"|",JSON.stringify(l),"|",r&&r.was)}
