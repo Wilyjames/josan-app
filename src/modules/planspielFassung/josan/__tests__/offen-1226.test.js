@@ -1,5 +1,6 @@
 // Leitstand : Wily (bureau, Team, ville) et la page comptent la même liste « in Gefahr ». Monde INVENTÉ.
 import { describe, it, expect, afterEach, vi } from 'vitest'
+import fs from 'node:fs'
 vi.mock('../../../planspiel1215/host/schalter.js', async (o) => ({ ...(await o()), fassungAn: () => true }))
 import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 import { berlinMinuten } from '../../../v2/kern/zeit.js'
@@ -51,6 +52,7 @@ describe('eine Liste « in Gefahr »', () => {
   it('« bester Plan » und « in Gefahr » haben eine Rechnung : der trainierte Leser deutet sie nicht um', () => {
     schalterLeserSetzen(() => ({ 'josan:zwilling_eins_1223': 'an', 'planung:bester_plan_vor_senden_1224': 'an', 'zwilling:stadt_sprechen_1224': 'an' })); const k = { drole: 'chefin' }
     for (const t of ['Was ist der beste Plan für diese Woche?', 'Wie viele Stunden sind in Gefahr?', 'Welche Schichten sind in Gefahr?']) expect(hatEineRechnung(t, k), t).toBe(true)
+    expect(fs.readFileSync('src/modules/assistent/components/AssistentFrage.jsx', 'utf8').match(/hatEineRechnung\(q, kontext\)/g)).toHaveLength(2)   // vor der Gegenprobe und vor dem Umschreiben (« bei Gefahr »)
     for (const t of ['Zeig mir den Plan dieser Woche', 'Wie viele Stunden hat Projekt Zwei?', 'Was liegt bei mir?']) expect(hatEineRechnung(t, k), t).toBe(false)
     expect(hatEineRechnung('Was ist der beste Plan für diese Woche?', { drole: null })).toBe(false); an(false); expect(hatEineRechnung('Wie viele Stunden sind in Gefahr?', k)).toBe(false)
   })
