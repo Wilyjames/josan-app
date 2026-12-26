@@ -6,7 +6,7 @@
 //  (zwilling_entscheidungen_lesen, la lecture de l'écran d'exécution), client serveur injecté (`rpc`). Rien au démarrage.
 //  Aucune classe nouvelle (v2e- et data-), aucun px hors 1px, aucun select ; dates TT.MM.JJJJ HH:MM (Berlin), « Std. ».
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { useTabellenRunde } from "../../../../lib/useTabellenRunde.js";
 import { tt } from "../../../../i18n.js";
 import { dossierLesen, dossierGardeAn } from "../ausfuehrung/phasen1220.js";
 import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js";
@@ -47,14 +47,14 @@ export function FaelleListeAnsicht({ modell }) {
 
 /** Le chargeur : `porten.dossiers()` (bancs) sinon dossierLesen par `rpc` ; `fenster` = { von, bis, tage }. */
 export function FaelleListe1220({ porten = null, rpc = null, fenster = {} }) {
-  const [roh, setRoh] = useState(null);
+  const [roh, setRoh] = useState(null), runde = useTabellenRunde(/^zwilling_entscheidung/);   // 26.12 (echtzeit:tabellen_1226)
   useEffect(() => {
     let lebt = true;
     const lesen = porten && typeof porten.dossiers === "function" ? porten.dossiers
       : () => dossierLesen(null, { rpc, buero: dossierGardeAn() ? zwillingBuero : undefined, bueroProfile: BUERO_PROFILE });
     Promise.resolve().then(lesen).then((r) => { if (lebt) setRoh(r || { lief: false }); }, () => { if (lebt) setRoh({ lief: false, grund: "server" }); });
     return () => { lebt = false; };
-  }, [porten, rpc]);
+  }, [porten, rpc, runde]);
   const { von = null, bis = null, tage = 1 } = fenster || {};
   const modell = useMemo(() => (roh ? faelleListe(roh, zeitraum({ von, bis, tage })) : null), [roh, von, bis, tage]);
   return <FaelleListeAnsicht modell={modell} />;
