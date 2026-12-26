@@ -57,9 +57,9 @@ describe("les trois plans dans un Worker", () => {
     const da = (r) => r.plaene.some((p) => p.zuteilungen.some((z) => z.ressourceId === wer)); schalterLeserSetzen(() => ({ "zwilling:ziel_nachweise_1226": "an" }));
     try {
       medizinProfilSetzen("einsatzleiter"); medizinRpcSetzen(async (l) => l.map((x) => (JSON.stringify(x).includes(`"${wer}"`) ? { planbar: false, gruende: [{ motiv: "abgelaufen", funktionen: ["100", "150", "200", "300"] }] } : { planbar: true, gruende: [] })));
-      const r = await dreiPlaeneHinten(stand, { ...O, rolle: "einsatzleiter" }); expect(s.bekam.o.nachweise.medizin.every((x) => x.startsWith(`${wer}|`))).toBe(true); expect(s.bekam.stand.dokumentTypen).toEqual([]); expect(da(r)).toBe(false); expect(r.nachweis).toBe("Nachweise geprüft: Eine Person ist deshalb an mindestens einem Tag nicht eingeplant.");
+      const r = await dreiPlaeneHinten(stand, { ...O, rolle: "einsatzleiter" }); expect(s.bekam.o.nachweise.medizin.every((x) => x.startsWith(`${wer}|`))).toBe(true); expect(s.bekam.stand.dokumentTypen).toEqual([]); expect(da(r)).toBe(false); expect(r.nachweis).toBe("Nachweise geprüft: Eine Person ist wegen einer eingeschalteten Sperre an mindestens einem Tag nicht eingeplant.");
       medizinZuruecksetzen(); medizinProfilSetzen("fuhrpark"); medizinRpcSetzen(async () => { throw Object.assign(new Error("nein"), { code: "42501" }); });
-      const f = await dreiPlaeneHinten(stand, { ...O, rolle: "fuhrpark" }); expect(s.bekam.o.nachweise.medizin).toEqual([]); expect(f.nachweis).toBe("Nachweise geprüft: deshalb fällt niemand weg. Medizinische Nachweise sind nicht geprüft.");
+      const f = await dreiPlaeneHinten(stand, { ...O, rolle: "fuhrpark" }); expect(s.bekam.o.nachweise.medizin).toEqual([]); expect(f.nachweis).toBe("Nachweise geprüft: keine eingeschaltete Sperre nimmt jemanden heraus. Medizinische Nachweise sind nicht geprüft.");
     } finally { medizinZuruecksetzen(); medizinProfilSetzen(null); medizinRpcSetzen(null); }
   }, 90000);
   it("les distances : une liste, sans fonction ; matrice pas lue : null", () => {

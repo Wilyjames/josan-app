@@ -501,7 +501,7 @@ export default function Lage(p) { useLageSteht(!!(p.lage && p.lage.kompass && p.
       <EntlastenFalte id="lage.vorausblick" titel={tt("Die nächsten 4 Wochen")}><Vorausblick quellen={vorausblick} /></EntlastenFalte>{/* Z1 étape 6 : Vorausblick, même clé — AUS ou sans sources : null */}
 
       <EntlastenFalte id="lage.ketten" titel={tt("Ketten")}>{l.ketten ? <LageKetten ketten={l.ketten} onGehZu={onGehZu}
-        ziel={((l.dimensionen || []).find((d) => d.id === "kette") || {}).ziel || null} oeffner={kettenOeffner(drole)} /> : null}</EntlastenFalte>
+        ziel={((l.dimensionen || []).find((d) => d.id === "kette") || {}).ziel || null} oeffner={kettenOeffner(drole)} drole={drole} name={name} /> : null}</EntlastenFalte>
       <EntlastenFalte id="lage.fristketten" titel={tt("Fristen, die eine Kette brauchen")}>{"fristKetten" in l ? <ErneuerungVorschlaege vorschlaege={l.fristKetten} drole={drole} von={name || null} /> : null}</EntlastenFalte>
 
       <EntlastenFalte id="lage.ziele" titel={tt("Ziele")}><LageZiele drole={drole} onGehZu={onGehZu} /></EntlastenFalte>
