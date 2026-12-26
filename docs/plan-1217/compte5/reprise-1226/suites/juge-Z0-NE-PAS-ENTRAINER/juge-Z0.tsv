@@ -1,0 +1,215 @@
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Testdorf?	und am dienstag	anderer_tag	Dienstag	Wer arbeitet am Dienstag in Testdorf?
+einsatzleiter	plan-f1	Wer arbeitet am Dienstag in Testdorf?	un in Probeheim	anderer_ort	Probeheim	Wer arbeitet am Dienstag in Probeheim?
+einsatzleiter	plan-f1	Wer arbeitet am Dienstag in Probeheim?	wer hat da den hut auf	bezug_ort		Wer leitet die Baustelle {o}?
+einsatzleiter	g:po_ein	Setz Tilda Moosbach am Freitag in Übungstal ein	nee net die tilda, den Falk	person_korrigieren	Falk	Setz Falk am Freitag in Übungstal ein
+einsatzleiter	g:po_ein	Setz Falk am Freitag in Übungstal ein	samstag auch gleich	tag_dazu	Samstag	Setz Falk am Freitag und Samstag in Übungstal ein
+einsatzleiter	g:po_ein	Setz Falk am Freitag und Samstag in Übungstal ein	und die Kira ooch	gleiche_aktion_person	Kira	Setz Kira am Freitag und Samstag in Übungstal ein
+einsatzleiter	g:po_ein	Setz Kira am Freitag und Samstag in Übungstal ein	ach lass mal	abbrechen		Setz Kira am Freitag und Samstag in Übungstal ein, brich den Auftrag ab
+einsatzleiter	plan-f2	Wer ist nächste Woche noch frei?	bloß die mit SAKRA	nur	SAKRA	Wer mit SAKRA ist nächste Woche noch frei?
+einsatzleiter	plan-f2	Wer ist nächste Woche noch frei?	übernächste?	anderer_tag	übernächste Woche	Wer ist übernächste Woche noch frei?
+einsatzleiter	plan-f2	Wer ist nächste Woche noch frei?	pack die alle nach Modellingen	bezug_person		Setz {pp} nächste Woche in Modellingen ein
+einsatzleiter	plan-f6	Wie viele Leute fehlen am Mittwoch?	wo denn genau	bezug_thema		Auf welcher Baustelle fehlen am Mittwoch Leute?
+einsatzleiter	plan-f6	Wie viele Leute fehlen am Mittwoch?	worum so viel	warum		Warum fehlen am Mittwoch so viele Leute?
+einsatzleiter	plan-f17	Ist Enno Sandmark morgen eingeplant?	und der arvid	andere_person	Arvid	Ist Arvid morgen eingeplant?
+einsatzleiter	plan-f17	Ist Arvid morgen eingeplant?	ab wann muss er da sein	bezug_person		Ab wann muss {p} morgen da sein?
+einsatzleiter	nachricht-senden	Schreib Enno, dass er morgen um sechs da sein soll	halb sechs mein ich	wert	05:30 Uhr	Schreib Enno, dass er morgen um 05:30 Uhr da sein soll
+einsatzleiter	nachricht-senden	Schreib Enno, dass er morgen um 05:30 Uhr da sein soll	dem Linus des gleiche	gleiche_aktion_person	Linus	Schreib Linus, dass er morgen um 05:30 Uhr da sein soll
+einsatzleiter	g:po_frei	Nimm Joris am Donnerstag aus dem Plan	doch net, lass en drin	abbrechen		Nimm Joris am Donnerstag aus dem Plan, brich den Auftrag ab
+einsatzleiter	g:pl_raus	Joris ist am Donnerstag aus dem Plan genommen	mach das wieder rückgängig bitte	abbrechen		Mach die letzte Änderung rückgängig
+einsatzleiter	plan-f6	Zeig mir die offenen Schichten in KW 2	kw 3 auch	tag_dazu	KW 3	Zeig mir die offenen Schichten in KW 2 und KW 3
+einsatzleiter	plan-f6	Zeig mir die offenen Schichten in KW 2	nur die nachts	nur	Nacht	Zeig mir nur die offenen Nachtschichten in KW 2
+einsatzleiter	plan-f32	Wer kann am Sonntag für Sverre einspringen?	ruf den ersten mal an	bezug_person		Ruf {p1} an
+einsatzleiter	plan-f32	Wer kann am Sonntag für Sverre einspringen?	nimm den zwoten	bezug_person		Setz {p2} am Sonntag für Sverre ein
+einsatzleiter	fg-f1	Wer fährt morgen mit nach Beispielhausen?	sind da noch plätze frei im auto	bezug_ding		Sind morgen in {f} noch Plätze frei?
+einsatzleiter	plan-f47	Wie ist die Lage in Übungstal am Montag?	gibts da ein hotel	bezug_ort		Gibt es eine Unterkunft in {o}?
+einsatzleiter	plan-f8	Wer hat am Montag Urlaub?	alle außer Büro	nur	ohne Büro	Wer hat am Montag Urlaub, ohne das Büro?
+fuhrpark	fz-f3	Wann muss Kombi 3 zum TÜV?	und der Bus 6	anderes_ding	Bus 6	Wann muss Bus 6 zum TÜV?
+fuhrpark	fz-f3	Wann muss Bus 6 zum TÜV?	wer hat den grad	bezug_ding		Wer fährt gerade {f}?
+fuhrpark	fz-f6	Wer fährt gerade Bus 6?	sag ihm er soll ihn morgen herbringen	bezug_person		Schreib {p}: Bring {f} morgen zurück
+fuhrpark	g:ke_km	Trag bei Kombi 4 den Kilometerstand 84200 ein	quatsch 82400	wert	82400	Trag bei Kombi 4 den Kilometerstand 82400 ein
+fuhrpark	g:ke_km	Trag bei Kombi 4 den Kilometerstand 82400 ein	falsches auto, kleinwagen 7	anderes_ding	Kleinwagen 7	Trag bei Kleinwagen 7 den Kilometerstand 82400 ein
+fuhrpark	fz-f1	Welche Autos sind morgen frei?	nur die großen	nur	große	Welche großen Autos sind morgen frei?
+fuhrpark	fz-f1	Welche Autos sind morgen frei?	gib der Alba eins davon	bezug_ding		Gib Alba morgen {f}
+fuhrpark	fz-f20	Warum steht Bus 5 in der Werkstatt?	seit wann scho	bezug_thema		Seit wann steht Bus 5 in der Werkstatt?
+fuhrpark	fz-f20	Seit wann steht Bus 5 in der Werkstatt?	un wann is der fertig	bezug_ding		Wann ist {f} fertig?
+fuhrpark	x:fahrzeug-reservieren	Reservier Kastenwagen 2 für Montag	bis Mittwoch dann	wert	bis Mittwoch	Reservier Kastenwagen 2 von Montag bis Mittwoch
+fuhrpark	x:fahrzeug-reservieren	Reservier Kastenwagen 2 von Montag bis Mittwoch	stopp, brauchts nimmer	abbrechen		Reservier Kastenwagen 2 von Montag bis Mittwoch, brich den Auftrag ab
+kraftstoff	fuel-f2	Wer hat im November keinen Tankbeleg geschickt?	erinner die mal alle dran	bezug_person		Erinner {pp} an den Tankbeleg vom November
+kraftstoff	fuel-f2	Wer hat im November keinen Tankbeleg geschickt?	un im Dezember	anderer_tag	Dezember	Wer hat im Dezember keinen Tankbeleg geschickt?
+kraftstoff	fuel-f20	Was hat Kombi 3 im Dezember verbraucht?	wieso so viel	warum		Warum hat Kombi 3 im Dezember so viel verbraucht?
+kraftstoff	fuel-f20	Was hat Kombi 3 im Dezember verbraucht?	und Kombi vier	anderes_ding	Kombi 4	Was hat Kombi 4 im Dezember verbraucht?
+kraftstoff	g:fz_kosten	Trag 52 Liter für Bus 5 ein	zweiundsechzig waren das	wert	62 Liter	Trag 62 Liter für Bus 5 ein
+lohn	plan-f40	Wie viele Stunden hat Bruno im Dezember?	und die Cleo	andere_person	Cleo	Wie viele Stunden hat Cleo im Dezember?
+lohn	plan-f40	Wie viele Stunden hat Cleo im Dezember?	warum bloß so wenig	warum		Warum hat Cleo im Dezember so wenige Stunden?
+lohn	g:vorschuss-neu	Trag für Bruno einen Vorschuss von 200 Euro ein	250 hab ich gesagt	wert	250 Euro	Trag für Bruno einen Vorschuss von 250 Euro ein
+lohn	g:vorschuss-neu	Trag für Bruno einen Vorschuss von 250 Euro ein	nicht Bruno, Piet kriegt den	person_korrigieren	Piet	Trag für Piet einen Vorschuss von 250 Euro ein
+lohn	g:vorschuss-neu	Trag für Piet einen Vorschuss von 250 Euro ein	ab Februar zurück in zwei Raten	wert	ab Februar, 2 Raten	Trag für Piet einen Vorschuss von 250 Euro ein, zurück ab Februar in 2 Raten
+lohn	lohn-f14	Wer hat Überstunden im Dezember?	nur über zwanzig	nur	über 20 Stunden	Wer hat im Dezember mehr als 20 Überstunden?
+lohn	w:azk	Wie steht das Zeitkonto von Dario?	und vor einem Monat	anderer_tag	vor einem Monat	Wie stand das Zeitkonto von Dario vor einem Monat?
+lohn	w:azk	Wie steht das Zeitkonto von Dario?	zahl ihm 10 stunden aus	bezug_person		Zahl {p} 10 Stunden aus dem Zeitkonto aus
+verwaltung	pers-f35	Welche Unterlagen fehlen bei Elif?	schreib ihr das	bezug_person		Schreib {p}, welche Unterlagen fehlen
+verwaltung	pers-f35	Welche Unterlagen fehlen bei Elif?	beim Sverre au	andere_person	Sverre	Welche Unterlagen fehlen bei Sverre?
+verwaltung	g:einladung	Lade Mika Neuprobe zur App ein	kommando zurück	abbrechen		Lade Mika Neuprobe zur App ein, brich den Auftrag ab
+verwaltung	fz-f4	Wann läuft der Führerschein von Tilda ab?	und ihr SAKRA schein	anderes_ding	SAKRA-Schein	Wann läuft der SAKRA-Schein von Tilda ab?
+verwaltung	pers-f31	Wann läuft der SAKRA-Schein von Tilda ab?	leg ne erinnerung an vier wochen vorher	bezug_ding		Erinner mich vier Wochen vor dem Ablauf von {x}
+verwaltung	pers-f16	Wer hat im Januar Geburtstag?	wie alt werden die	bezug_person		Wie alt werden {pp} im Januar?
+verwaltung	pers-f6	Welche Urlaubsanträge sind offen?	den vom Linus genehmigen	bezug_ding		Genehmige den Urlaubsantrag von Linus
+verwaltung	pers-f6	Welche Urlaubsanträge sind offen?	zeig den ältesten	bezug_ding		Zeig den Urlaubsantrag {x}
+material	mat-f9	Wie viele Warnwesten sind noch da?	und helme	anderes_ding	Helme	Wie viele Helme sind noch da?
+material	mat-f9	Wie viele Helme sind noch da?	bestell noch zwanzig	bezug_ding		Bestell 20 {x}
+material	g:psa_bestellen	Bestell 20 Helme	dreißig besser	wert	30	Bestell 30 Helme
+material	g:psa_ausgabe	Gib Arvid eine Handlampe aus	Enno kriegt auch eine	gleiche_aktion_person	Enno	Gib Enno eine Handlampe aus
+material	mat-f4	Wer hat Funkgeräte nicht zurückgegeben?	seit wann hat er des	bezug_person		Seit wann hat {p} das Funkgerät?
+material	mat-f24	Was liegt in Testdorf an Absperrgittern?	in modellingen	anderer_ort	Modellingen	Was liegt in Modellingen an Absperrgittern?
+material	mat-f24	Was liegt in Modellingen an Absperrgittern?	hol se ab am freitag	bezug_ding		Hol {x} am Freitag aus Modellingen ab
+unterkunft	unt-f2	Ist im Haus Übungsblick noch ein Bett frei?	in der pension probe vielleicht	anderes_ding	Pension Probe	Ist in der Pension Probe noch ein Bett frei?
+unterkunft	unt-f2	Ist in der Pension Probe noch ein Bett frei?	was kostet des da pro nacht	bezug_ding		Was kostet {h} pro Nacht?
+unterkunft	g:uk_buchen	Buch für Falk ein Bett im Haus Übungsblick ab Montag	ab Sonntag schon	wert	ab Sonntag	Buch für Falk ein Bett im Haus Übungsblick ab Sonntag
+unterkunft	unt-f12	Wer schläft heute im Haus Übungsblick?	un morgn	anderer_tag	morgen	Wer schläft morgen im Haus Übungsblick?
+chefin	wi-f30	Welche Rechnungen sind überfällig?	nur Kunde Zwei	nur	Kunde Zwei	Welche Rechnungen von Kunde Zwei sind überfällig?
+chefin	wi-f30	Welche Rechnungen von Kunde Zwei sind überfällig?	wie lange schon	bezug_thema		Seit wann sind die Rechnungen von Kunde Zwei überfällig?
+chefin	wi-f34	Wie hoch war der Umsatz im November?	oktober	anderer_tag	Oktober	Wie hoch war der Umsatz im Oktober?
+chefin	wi-f34	Wie hoch war der Umsatz im Oktober?	woran lags	warum		Warum war der Umsatz im Oktober so?
+chefin	wi-f1	Lohnt sich die Baustelle Testdorf?	die in Beispielhausen eher	anderer_ort	Beispielhausen	Lohnt sich die Baustelle Beispielhausen?
+chefin	wi-f1	Lohnt sich die Baustelle Beispielhausen?	wer is dort der kunde	bezug_ort		Welcher Kunde gehört zur Baustelle {o}?
+chefin	plan-f19	Welcher Kunde gehört zur Baustelle Beispielhausen?	schuldet der uns noch was	bezug_ding		Welche Rechnungen von {k} sind offen?
+chefin	plan-f8	Wie viele Leute sind heute krank?	wer alles	bezug_thema		Wer ist heute krank?
+chefin	plan-f8	Wer ist heute krank?	bis wann ist er weg	bezug_person		Bis wann ist {p} krank?
+master	g:konto_sperren	Sperr den Zugang von Piet Entwurf	falscher name, dario beispiel	person_korrigieren	Dario Beispiel	Sperr den Zugang von Dario Beispiel
+master	g:konto_rolle	Gib Kira die Rolle Fuhrpark	material nicht fuhrpark	anderes_ding	Material	Gib Kira die Rolle Material
+master	plan-f10	Wer hat gestern den Plan geändert?	und vorgestern?	anderer_tag	vorgestern	Wer hat vorgestern den Plan geändert?
+master	dok-f3	Wer hat vorgestern den Plan geändert?	was genau	bezug_thema		Was wurde vorgestern am Plan geändert?
+qm	qm-f1	Welche Abweichungen sind offen?	bloß die vom dezember	nur	Dezember	Welche Abweichungen vom Dezember sind offen?
+qm	qm-f1	Welche Abweichungen vom Dezember sind offen?	mach die erste zu	bezug_ding		Schließ die Abweichung {x} ab
+qm	g:abweichung	Leg eine Abweichung für Probeheim an: Zaun offen	des war in Testdorf	anderer_ort	Testdorf	Leg eine Abweichung für Testdorf an: Zaun offen
+qm	g:nk-frist	Verlängere die Frist der Maßnahme in Testdorf bis 08.01.2027	der 15. reicht auch	wert	15.01.2027	Verlängere die Frist der Maßnahme in Testdorf bis 15.01.2027
+lnb	ln-f1	Welche Leistungsnachweise fehlen von KW 51?	woran hängts	warum		Warum fehlen die Leistungsnachweise von KW 51?
+lnb	ln-f1	Welche Leistungsnachweise fehlen von KW 51?	52 auch dazu	tag_dazu	KW 52	Welche Leistungsnachweise fehlen von KW 51 und KW 52?
+lnb	g:lnmail_senden	Schick den Leistungsnachweis von Testdorf an Kunde Eins	probeheim mein ich natürlich	anderer_ort	Probeheim	Schick den Leistungsnachweis von Probeheim an Kunde Eins
+projektmanager	pro-f20	Wie weit ist Projekt Übung Eins?	wer sitzt da alles dran	bezug_ding		Wer arbeitet an {x}?
+projektmanager	pro-f20	Wie weit ist Projekt Übung Eins?	übung drei	anderes_ding	Projekt Übung Drei	Wie weit ist Projekt Übung Drei?
+teamleiter	plan-f1	Wer aus meinem Team ist morgen da?	wo sind die eingeteilt	bezug_person		Wo sind {pp} morgen eingeteilt?
+teamleiter	nachricht-senden	Schreib Joris: Bitte Helm mitbringen	Tilda ebenfalls	gleiche_aktion_person	Tilda	Schreib Tilda: Bitte Helm mitbringen
+fahrgemeinschaft	fg-f1	Wer fährt am Montag nach Übungstal?	der Falk soll da mit rein	bezug_ding		Setz Falk am Montag in {f} dazu
+fahrgemeinschaft	fg-f1	Wer fährt am Montag nach Übungstal?	dienstag dieselben?	anderer_tag	Dienstag	Wer fährt am Dienstag nach Übungstal?
+statistiker	wi-f6	Wie viele Stunden waren es im November insgesamt?	je baustelle	bezug_thema		Wie viele Stunden waren es im November je Baustelle?
+statistiker	pers-f19	Wie viele Krankentage gab es im November?	dezember dazu	tag_dazu	Dezember	Wie viele Krankentage gab es im November und Dezember?
+ma	ma-f1	Wo arbeite ich morgen?	un übermorgn	anderer_tag	übermorgen	Wo arbeite ich übermorgen?
+ma	ma-f1	Wo arbeite ich übermorgen?	wer isn da noch dabei	bezug_ort		Wer arbeitet übermorgen noch in {o}?
+ma	ma_urlaub	Ich möchte vom 11.01. bis 15.01. Urlaub	bis zum zweiundzwanzigsten	wert	22.01.	Ich möchte vom 11.01. bis 22.01. Urlaub
+ma	ma-f6	Wie viele Urlaubstage habe ich noch?	wieso nur so wenig, stimmt des	warum		Warum habe ich nur noch so wenige Urlaubstage?
+ma	ma_kollege	Schreib Bruno, dass ich später komme	der alba auch	gleiche_aktion_person	Alba	Schreib Alba, dass ich später komme
+ma	ma-f1	Wann fängt meine Schicht am Freitag an?	und wie lang geht die	bezug_thema		Wie lange geht meine Schicht am Freitag?
+einsatzleiter	pers-f36	Welche Schulung fehlt Tilda noch?	beim Enno was	andere_person	Enno	Welche Schulung fehlt Enno noch?
+teamleiter	plan-f53	Wann war Falk zuletzt da?	und der piet, wann war der da	andere_person	Piet	Wann war Piet zuletzt da?
+einsatzleiter	g:po_ein	Schick Cleo am Montag nach Probeheim	die Elif sollte des sein	person_korrigieren	Elif	Schick Elif am Montag nach Probeheim
+verwaltung	g:nachweis_eintragen	Trag bei Bruno den Führerschein ein, gültig bis 30.06.2031	ich mein doch den Dario	person_korrigieren	Dario	Trag bei Dario den Führerschein ein, gültig bis 30.06.2031
+einsatzleiter	g:po_dazu	Setz alle freien Leute am Samstag in Testdorf ein	außer Kira	nur	ohne Kira	Setz alle freien Leute außer Kira am Samstag in Testdorf ein
+chefin	g:gruppe_schreiben	Schreib allen: Am Freitag ist um 12 Uhr Schluss	den Fahrern nicht	nur	ohne Fahrer	Schreib allen außer den Fahrern: Am Freitag ist um 12 Uhr Schluss
+ma	ma_urlaub	Ich möchte am 04.01. frei haben	den fünften gleich mit	tag_dazu	05.01.	Ich möchte am 04.01. und 05.01. frei haben
+einsatzleiter	mat-f3	Was fehlt in Beispielhausen noch an Material?	schick da morgen jemanden hin	bezug_ort		Setz morgen jemanden in {o} ein
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Testdorf?	Wer hat am Dienstag Frühschicht in Probeheim?	nichts		Wer hat am Dienstag Frühschicht in Probeheim?
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Testdorf?	alle in Testdorf außer Enno kriegen am Montag eine Nachricht: Treffpunkt ist das Nordtor	nichts		alle in Testdorf außer Enno kriegen am Montag eine Nachricht: Treffpunkt ist das Nordtor
+einsatzleiter	plan-f1	Wer arbeitet am Montag in Testdorf?	und was kostet uns der Kastenwagen 2 im Monat	nichts		und was kostet uns der Kastenwagen 2 im Monat
+einsatzleiter	g:po_ein	Setz Tilda Moosbach am Freitag in Übungstal ein	Falk ist heute krank geworden	nichts		Falk ist heute krank geworden
+einsatzleiter	g:po_ein	Setz Tilda Moosbach am Freitag in Übungstal ein	Nimm Joris am Samstag aus Modellingen raus	nichts		Nimm Joris am Samstag aus Modellingen raus
+einsatzleiter	g:po_ein	Setz Tilda Moosbach am Freitag in Übungstal ein	hat die Kira eigentlich nen gültigen Führerschein	nichts		hat die Kira eigentlich nen gültigen Führerschein
+einsatzleiter	plan-f2	Wer ist nächste Woche noch frei?	Wie wird das Wetter am Donnerstag in Übungstal	nichts		Wie wird das Wetter am Donnerstag in Übungstal
+einsatzleiter	plan-f2	Wer ist nächste Woche noch frei?	alle außer Bruno und Piet sollen am 4. Januar zur Unterweisung kommen	nichts		alle außer Bruno und Piet sollen am 4. Januar zur Unterweisung kommen
+einsatzleiter	plan-f2	Wer ist nächste Woche noch frei?	Verschieb die Schicht von Arvid vom Montag auf den Mittwoch	nichts		Verschieb die Schicht von Arvid vom Montag auf den Mittwoch
+einsatzleiter	plan-f6	Wie viele Leute fehlen am Mittwoch?	un wer hat heit Bereitschaft	nichts		un wer hat heit Bereitschaft
+einsatzleiter	plan-f6	Wie viele Leute fehlen am Mittwoch?	Kopier den Plan von KW 52 in die KW 1, bloß ohne Neujahr	nichts		Kopier den Plan von KW 52 in die KW 1, bloß ohne Neujahr
+einsatzleiter	plan-f17	Ist Enno Sandmark morgen eingeplant?	Cleo möcht vom achten bis zwölften Februar Urlaub haben	nichts		Cleo möcht vom achten bis zwölften Februar Urlaub haben
+einsatzleiter	plan-f17	Ist Enno Sandmark morgen eingeplant?	Ändere die Uhrzeit in Beispielhausen am Freitag auf 22 bis 6 Uhr	nichts		Ändere die Uhrzeit in Beispielhausen am Freitag auf 22 bis 6 Uhr
+einsatzleiter	nachricht-senden	Schreib Enno, dass er morgen um sechs da sein soll	welche Baustellen haben morgen keinen Sakra	nichts		welche Baustellen haben morgen keinen Sakra
+einsatzleiter	nachricht-senden	Schreib Enno, dass er morgen um sechs da sein soll	also der Linus, der fährt am Montag den Bus 5 nach Modellingen	nichts		also der Linus, der fährt am Montag den Bus 5 nach Modellingen
+einsatzleiter	plan-f6	Zeig mir die offenen Schichten in KW 2	Plan alle Baustellen in KW 2 wie letzte Woche, nur Testdorf nicht	nichts		Plan alle Baustellen in KW 2 wie letzte Woche, nur Testdorf nicht
+einsatzleiter	plan-f6	Zeig mir die offenen Schichten in KW 2	was liegt heute bei mir	nichts		was liegt heute bei mir
+einsatzleiter	plan-f32	Wer kann am Sonntag für Sverre einspringen?	Sverre hat morgen um neun einen Arzttermin	nichts		Sverre hat morgen um neun einen Arzttermin
+einsatzleiter	plan-f8	Wer hat am Montag Urlaub?	Wer außer Alba hat noch einen BÜP Schein	nichts		Wer außer Alba hat noch einen BÜP Schein
+einsatzleiter	plan-f8	Wer hat am Montag Urlaub?	Leg eine neue Baustelle Sandheim Süd für Kunde Drei an	nichts		Leg eine neue Baustelle Sandheim Süd für Kunde Drei an
+einsatzleiter	g:po_frei	Nimm Joris am Donnerstag aus dem Plan	Joris kommt am Freitag erst um zehn	nichts		Joris kommt am Freitag erst um zehn
+einsatzleiter	plan-f47	Wie ist die Lage in Übungstal am Montag?	in Testdorf ist der Zaun umgefallen	nichts		in Testdorf ist der Zaun umgefallen
+fuhrpark	fz-f3	Wann muss Kombi 3 zum TÜV?	Bus 6 hat nen Platten, steht in Probeheim	nichts		Bus 6 hat nen Platten, steht in Probeheim
+fuhrpark	fz-f3	Wann muss Kombi 3 zum TÜV?	was haben die Reparaturen dieses Jahr gekostet, ohne Reifen	nichts		was haben die Reparaturen dieses Jahr gekostet, ohne Reifen
+fuhrpark	fz-f3	Wann muss Kombi 3 zum TÜV?	Wer von den Fahrern hat noch keinen Führerschein hochgeladen	nichts		Wer von den Fahrern hat noch keinen Führerschein hochgeladen
+fuhrpark	g:ke_km	Trag bei Kombi 4 den Kilometerstand 84200 ein	die Rechnung von der Werkstatt war 412 Euro für Kleinwagen 7	nichts		die Rechnung von der Werkstatt war 412 Euro für Kleinwagen 7
+fuhrpark	g:ke_km	Trag bei Kombi 4 den Kilometerstand 84200 ein	Gib Dario ab Januar den Kombi 3	nichts		Gib Dario ab Januar den Kombi 3
+fuhrpark	fz-f1	Welche Autos sind morgen frei?	Alle Fahrzeuge außer Bus 5 brauchen bis Februar Winterreifen, mach mir eine Aufgabe	nichts		Alle Fahrzeuge außer Bus 5 brauchen bis Februar Winterreifen, mach mir eine Aufgabe
+fuhrpark	fz-f1	Welche Autos sind morgen frei?	der Elif ihr Bußgeld vom November, is des bezahlt	nichts		der Elif ihr Bußgeld vom November, is des bezahlt
+fuhrpark	fz-f20	Warum steht Bus 5 in der Werkstatt?	Warum ist Linus gestern nicht gekommen	nichts		Warum ist Linus gestern nicht gekommen
+fuhrpark	x:fahrzeug-reservieren	Reservier Kastenwagen 2 für Montag	Wie viel Kilometer ist Kombi 4 im Dezember gefahren	nichts		Wie viel Kilometer ist Kombi 4 im Dezember gefahren
+kraftstoff	fuel-f2	Wer hat im November keinen Tankbeleg geschickt?	was hammer im Dezember für Diesel zahlt	nichts		was hammer im Dezember für Diesel zahlt
+kraftstoff	fuel-f2	Wer hat im November keinen Tankbeleg geschickt?	Tankbeleg Kleinwagen 8, 61 Euro 40, 38 Liter, gestern	nichts		Tankbeleg Kleinwagen 8, 61 Euro 40, 38 Liter, gestern
+kraftstoff	fuel-f20	Was hat Kombi 3 im Dezember verbraucht?	Schreib allen Fahrern außer Falk: Tankbelege bis Freitag abgeben	nichts		Schreib allen Fahrern außer Falk: Tankbelege bis Freitag abgeben
+kraftstoff	fuel-f20	Was hat Kombi 3 im Dezember verbraucht?	welche Tankkarte läuft als nächstes ab	nichts		welche Tankkarte läuft als nächstes ab
+kraftstoff	g:fz_kosten	Trag 52 Liter für Bus 5 ein	Sperr die Tankkarte von Kombi 4	nichts		Sperr die Tankkarte von Kombi 4
+lohn	plan-f40	Wie viele Stunden hat Bruno im Dezember?	Cleo kriegt ab Januar 17 Euro 50 die Stunde	nichts		Cleo kriegt ab Januar 17 Euro 50 die Stunde
+lohn	plan-f40	Wie viele Stunden hat Bruno im Dezember?	Wer hat im November Spesen eingereicht	nichts		Wer hat im November Spesen eingereicht
+lohn	plan-f40	Wie viele Stunden hat Bruno im Dezember?	Zieh bei Dario 80 Euro für den verlorenen Schlüssel ab	nichts		Zieh bei Dario 80 Euro für den verlorenen Schlüssel ab
+lohn	g:vorschuss-neu	Trag für Bruno einen Vorschuss von 200 Euro ein	wie viel Vorschuss ist insgesamt noch offen	nichts		wie viel Vorschuss ist insgesamt noch offen
+lohn	g:vorschuss-neu	Trag für Bruno einen Vorschuss von 200 Euro ein	die Prämie von 100 Euro geht an alle außer an die Aushilfen	nichts		die Prämie von 100 Euro geht an alle außer an die Aushilfen
+lohn	g:vorschuss-neu	Trag für Bruno einen Vorschuss von 200 Euro ein	Ab wann gilt der neue Vertrag von Tilda	nichts		Ab wann gilt der neue Vertrag von Tilda
+lohn	lohn-f14	Wer hat Überstunden im Dezember?	Mach den Lohn vom Dezember fertig für alle bis auf Sverre	nichts		Mach den Lohn vom Dezember fertig für alle bis auf Sverre
+lohn	lohn-f14	Wer hat Überstunden im Dezember?	hat der Arvid für Weihnachten Feiertagszuschlag bekommen	nichts		hat der Arvid für Weihnachten Feiertagszuschlag bekommen
+lohn	w:azk	Wie steht das Zeitkonto von Dario?	Kira war am 22. Dezember neun Stunden da, trag das ein	nichts		Kira war am 22. Dezember neun Stunden da, trag das ein
+lohn	w:azk	Wie steht das Zeitkonto von Dario?	Wann muss der Lohn beim Steuerberater sein	nichts		Wann muss der Lohn beim Steuerberater sein
+verwaltung	pers-f35	Welche Unterlagen fehlen bei Elif?	Sverre ist umgezogen, neue Adresse Birkenpfad 3 in Musterstadt	nichts		Sverre ist umgezogen, neue Adresse Birkenpfad 3 in Musterstadt
+verwaltung	pers-f35	Welche Unterlagen fehlen bei Elif?	Wie viele Mitarbeiter haben wir grad, ohne Büro	nichts		Wie viele Mitarbeiter haben wir grad, ohne Büro
+verwaltung	g:einladung	Lade Mika Neuprobe zur App ein	wann hat der Piet bei uns angefangen	nichts		wann hat der Piet bei uns angefangen
+verwaltung	g:einladung	Lade Mika Neuprobe zur App ein	Der Vertrag von Joris endet am 31. März	nichts		Der Vertrag von Joris endet am 31. März
+verwaltung	fz-f4	Wann läuft der Führerschein von Tilda ab?	Welche SAKRA Scheine laufen im Februar ab	nichts		Welche SAKRA Scheine laufen im Februar ab
+verwaltung	fz-f4	Wann läuft der Führerschein von Tilda ab?	Bereite die Aufnahme von Ruven Stegmaier vor	nichts		Bereite die Aufnahme von Ruven Stegmaier vor
+verwaltung	pers-f16	Wer hat im Januar Geburtstag?	Wer hat morgen Schulung in Musterstadt	nichts		Wer hat morgen Schulung in Musterstadt
+verwaltung	pers-f16	Wer hat im Januar Geburtstag?	dr Falk hot gkündigt, zum Fuffzehnte Februar	nichts		dr Falk hot gkündigt, zum Fuffzehnte Februar
+verwaltung	pers-f6	Welche Urlaubsanträge sind offen?	Genehmige alle Urlaube im Februar außer den von Cleo	nichts		Genehmige alle Urlaube im Februar außer den von Cleo
+verwaltung	pers-f6	Welche Urlaubsanträge sind offen?	Bruno hat ne neue Handynummer	nichts		Bruno hat ne neue Handynummer
+material	mat-f9	Wie viele Warnwesten sind noch da?	Enno bekommt morgen zwei Paar Handschuhe in Größe 10	nichts		Enno bekommt morgen zwei Paar Handschuhe in Größe 10
+material	mat-f9	Wie viele Warnwesten sind noch da?	was haben wir dieses Jahr für Schutzkleidung ausgegeben	nichts		was haben wir dieses Jahr für Schutzkleidung ausgegeben
+material	mat-f9	Wie viele Warnwesten sind noch da?	Welches Material liegt noch in Probeheim, außer den Bauzäunen	nichts		Welches Material liegt noch in Probeheim, außer den Bauzäunen
+material	g:psa_bestellen	Bestell 20 Helme	die Miete für die Warnanlage, was kostet die im Monat	nichts		die Miete für die Warnanlage, was kostet die im Monat
+material	g:psa_bestellen	Bestell 20 Helme	zehn Leuchten sind aus Beispielhausen zurückgekommen	nichts		zehn Leuchten sind aus Beispielhausen zurückgekommen
+material	g:psa_ausgabe	Gib Arvid eine Handlampe aus	Wann war die letzte Inventur	nichts		Wann war die letzte Inventur
+material	mat-f4	Wer hat Funkgeräte nicht zurückgegeben?	Bring am Montag zwölf Absperrgitter nach Übungstal	nichts		Bring am Montag zwölf Absperrgitter nach Übungstal
+unterkunft	unt-f2	Ist im Haus Übungsblick noch ein Bett frei?	Pension Probe verlangt ab Januar 38 Euro die Nacht	nichts		Pension Probe verlangt ab Januar 38 Euro die Nacht
+unterkunft	unt-f2	Ist im Haus Übungsblick noch ein Bett frei?	wo schläft der Linus nächste Woche	nichts		wo schläft der Linus nächste Woche
+unterkunft	g:uk_buchen	Buch für Falk ein Bett im Haus Übungsblick ab Montag	alle außer Alba müssen am Freitag bis zehn aus der Wohnung Modell raus	nichts		alle außer Alba müssen am Freitag bis zehn aus der Wohnung Modell raus
+unterkunft	unt-f12	Wer schläft heute im Haus Übungsblick?	Die Heizung in der Wohnung Modell geht nicht	nichts		Die Heizung in der Wohnung Modell geht nicht
+chefin	wi-f30	Welche Rechnungen sind überfällig?	Was haben wir im Dezember für Hotels bezahlt	nichts		Was haben wir im Dezember für Hotels bezahlt
+chefin	wi-f30	Welche Rechnungen sind überfällig?	Kunde Drei zahlt ab Februar 46 Euro die Stunde	nichts		Kunde Drei zahlt ab Februar 46 Euro die Stunde
+chefin	wi-f30	Welche Rechnungen sind überfällig?	Wer hat dieses Jahr gekündigt	nichts		Wer hat dieses Jahr gekündigt
+chefin	wi-f34	Wie hoch war der Umsatz im November?	Was verdient der Arvid	nichts		Was verdient der Arvid
+chefin	wi-f34	Wie hoch war der Umsatz im November?	welche kunden bringen am meisten, mal ohne kunde eins	nichts		welche kunden bringen am meisten, mal ohne kunde eins
+chefin	wi-f34	Wie hoch war der Umsatz im November?	Welche Aufträge starten im Januar	nichts		Welche Aufträge starten im Januar
+chefin	wi-f1	Lohnt sich die Baustelle Testdorf?	Wie viele Stunden sind in Modellingen im Dezember angefallen	nichts		Wie viele Stunden sind in Modellingen im Dezember angefallen
+chefin	wi-f1	Lohnt sich die Baustelle Testdorf?	ham wa morgen irgendwo ein Loch im Plan	nichts		ham wa morgen irgendwo ein Loch im Plan
+chefin	plan-f8	Wie viele Leute sind heute krank?	Wie viel Geld ist grad noch bei Kunde Zwei offen	nichts		Wie viel Geld ist grad noch bei Kunde Zwei offen
+chefin	plan-f8	Wie viele Leute sind heute krank?	was muss ich heut noch entscheiden	nichts		was muss ich heut noch entscheiden
+master	g:konto_sperren	Sperr den Zugang von Piet Entwurf	Wer war heute noch nicht in der App	nichts		Wer war heute noch nicht in der App
+master	g:konto_sperren	Sperr den Zugang von Piet Entwurf	Setz das Passwort von Alba zurück	nichts		Setz das Passwort von Alba zurück
+master	g:konto_rolle	Gib Kira die Rolle Fuhrpark	Wer hat alles die Rolle Einsatzleitung, außer mir	nichts		Wer hat alles die Rolle Einsatzleitung, außer mir
+master	plan-f10	Wer hat gestern den Plan geändert?	Welche Sicherung ist die letzte	nichts		Welche Sicherung ist die letzte
+qm	qm-f1	Welche Abweichungen sind offen?	Beschwerde von Kunde Zwei: Posten in Modellingen war am Dienstag zu spät	nichts		Beschwerde von Kunde Zwei: Posten in Modellingen war am Dienstag zu spät
+qm	qm-f1	Welche Abweichungen sind offen?	wie viel hat uns der Schaden in Probeheim gekostet	nichts		wie viel hat uns der Schaden in Probeheim gekostet
+qm	g:abweichung	Leg eine Abweichung für Probeheim an: Zaun offen	Wann ist das nächste Audit	nichts		Wann ist das nächste Audit
+qm	g:abweichung	Leg eine Abweichung für Probeheim an: Zaun offen	Alle Baustellen außer Testdorf brauchen im Januar eine Begehung	nichts		Alle Baustellen außer Testdorf brauchen im Januar eine Begehung
+lnb	ln-f1	Welche Leistungsnachweise fehlen von KW 51?	Kunde Eins hat den Nachweis von Übungstal unterschrieben	nichts		Kunde Eins hat den Nachweis von Übungstal unterschrieben
+lnb	ln-f1	Welche Leistungsnachweise fehlen von KW 51?	wie viele Stunden stehen auf dem Nachweis von Testdorf vom 18. Dezember	nichts		wie viele Stunden stehen auf dem Nachweis von Testdorf vom 18. Dezember
+lnb	g:lnmail_senden	Schick den Leistungsnachweis von Testdorf an Kunde Eins	Welche Nachweise von Kunde Drei sind schon abgerechnet	nichts		Welche Nachweise von Kunde Drei sind schon abgerechnet
+projektmanager	pro-f20	Wie weit ist Projekt Übung Eins?	Was ist vom Budget bei Projekt Übung Zwei noch übrig	nichts		Was ist vom Budget bei Projekt Übung Zwei noch übrig
+projektmanager	pro-f20	Wie weit ist Projekt Übung Eins?	Wer ist am Donnerstag in Musterstadt	nichts		Wer ist am Donnerstag in Musterstadt
+teamleiter	plan-f1	Wer aus meinem Team ist morgen da?	Sverre fehlt heute, hat nicht abgesagt	nichts		Sverre fehlt heute, hat nicht abgesagt
+teamleiter	nachricht-senden	Schreib Joris: Bitte Helm mitbringen	Heute war ab 14 Uhr Regen in Modellingen, schreib das ins Bautagebuch	nichts		Heute war ab 14 Uhr Regen in Modellingen, schreib das ins Bautagebuch
+fahrgemeinschaft	fg-f1	Wer fährt am Montag nach Übungstal?	alle bis auf Kira fahren am Mittwoch mit dem Bus 6 nach Testdorf	nichts		alle bis auf Kira fahren am Mittwoch mit dem Bus 6 nach Testdorf
+fahrgemeinschaft	fg-f1	Wer fährt am Montag nach Übungstal?	Um wie viel Uhr geht morgen die Fahrt nach Beispielhausen los	nichts		Um wie viel Uhr geht morgen die Fahrt nach Beispielhausen los
+statistiker	wi-f6	Wie viele Stunden waren es im November insgesamt?	Was kostet uns ein Krankheitstag im Schnitt	nichts		Was kostet uns ein Krankheitstag im Schnitt
+ma	ma-f1	Wo arbeite ich morgen?	ich bin krank, kann morgen nicht kommen	nichts		ich bin krank, kann morgen nicht kommen
+ma	ma-f1	Wo arbeite ich morgen?	Wann kommt mein Geld	nichts		Wann kommt mein Geld
+ma	ma-f6	Wie viele Urlaubstage habe ich noch?	kann i 150 Euro Vorschuss ham	nichts		kann i 150 Euro Vorschuss ham
+ma	ma_urlaub	Ich möchte vom 11.01. bis 15.01. Urlaub	Wie viele Stunden hab ich diesen Monat	nichts		Wie viele Stunden hab ich diesen Monat
+ma	ma_kollege	Schreib Bruno, dass ich später komme	ich kann jeden Tag arbeiten außer Sonntag	nichts		ich kann jeden Tag arbeiten außer Sonntag
+ma	ma-f1	Wann fängt meine Schicht am Freitag an?	meine Stiefel sind kaputt, brauch neue in 44	nichts		meine Stiefel sind kaputt, brauch neue in 44
+einsatzleiter	g:po_ein	Schick Cleo am Montag nach Probeheim	und wer hat den Schlüssel vom Lager	nichts		und wer hat den Schlüssel vom Lager
+lohn	g:vorschuss-neu	Trag für Piet einen Vorschuss von 250 Euro ein	Alba bekommt 60 Euro Fahrgeld für den 21. Dezember	nichts		Alba bekommt 60 Euro Fahrgeld für den 21. Dezember
+chefin	w:folgeauftrag	Welche Kunden haben im Dezember nichts bestellt?	und jetzt mal was anderes, wer hat morgen Urlaub	nichts		und jetzt mal was anderes, wer hat morgen Urlaub
+ma	ma_w:fremderlohn	Was habe ich im Dezember verdient?	und wann muss ich zur G25	nichts		und wann muss ich zur G25
