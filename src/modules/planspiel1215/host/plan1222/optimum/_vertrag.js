@@ -57,6 +57,8 @@
 //  `kosten` (par option) : le vecteur des critères, dans l'ordre de KRITERIEN. La comparaison avec une recherche exhaustive est au banc.
 //  Ordre des options, critère après critère (KRITERIEN) : heures protégées perdues, heures perdues, Schichten réarrangées,
 //  heures encore à confirmer, lits à chercher, lits libres à réserver, véhicules à remettre, trajets non lus, minutes de trajet.
+//  À critères égaux (décision du 26.12.2026) : moins de points à confirmer, moins cher (`opt.preis`, seulement si le prix est connu des deux côtés), moins de personnes, moins de trajets.
+//  `mass` (par option) : { punkte, personen, fahrten, gleich, gegen: { rang: texte } }.
 //  Les textes ne portent JAMAIS un nom ni un id : la personne est dans `personId`, l'écran applique sa règle des noms.
 //  Les minutes sont partout SANS la Pause (lib/pauseRegel.js), comme SIMKERN et la chaîne de la semaine.
 //  Pour jouer une option dans la copie : `optionAnwenden(welt, stoerung, option)` → un nouveau `welt` pour gesamtPruefen.

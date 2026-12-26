@@ -39,3 +39,21 @@ html[data-wily-team="schmal"]:has(.zes) .wtb #wily-faden .ja-faden:not(#_){paddi
 .wtb #wily-faden>.ja>.ja-liste .ja-zeile-t{font-size:var(--wtm-16);font-weight:550}
 .wtb #wily-faden .jah .zn-zeile-text>small:not(#_)>b{margin-inline-end:.25rem}
 .wtb #wily-faden .jah .loes-haupt:not(#_){margin:0;padding:0}
+/* « Das entscheidet: … » am Telefon : eine eigene Zeile unter dem Text, links wie er (sonst 9,75rem breit, rechtsbündig, mitten in der Zeile) */
+@media (max-width:40rem){.wtb #wily-faden .jah .zn-zeile>.zn-entscheidet:not(#_){flex:1 1 100%;max-width:none;padding:0;font-size:var(--wtm-14);line-height:1.4;text-align:start}}
+/* 26.12. (Schirm für Schirm geprüft) : « Heute vertritt dich … » berührte die erste Zeile ; die Knöpfe einer Liste enden an derselben Kante ; in « Neu anlegen » klebte der Tag am Rahmen und die Uhrzeit schnitt ihren Fokusrahmen ab */
+.wtb #wily-faden .jah .zn-hinweis:not(#_){margin:0 0 .75rem}
+@media (min-width:40.01rem){.wtb #wily-faden .jah .zn-zeile>.loes:has(>.loes-haupt:only-child):not(#_)>.loes-haupt{justify-content:flex-end}}
+.wtb #wily-faden .jah-neu .jw-knopf:not(#_){padding-inline:.75rem}
+.wtb #wily-faden .jah-neu .zeit-feld:not(#_){overflow:visible}
+/* « Dein Tag » : der Text einer Zeile berührte die Linie darüber */
+.wtb #wily-faden .jah .pt li>.pt-z:not(#_){padding-block:.625rem}
+/* « Nach Thema » und « Dein Tag » : die Karten berührten sich */
+.wtb #wily-faden .jah .zn-gruppe+.zn-gruppe:not(#_){margin-top:.5rem}
+.wtb #wily-faden .jah .pt:not(:first-child):not(#_){margin-top:1rem}
+@media (min-width:40.01rem){.wtb #wily-faden .jah .zn-zeile>.zn-entscheidet:not(#_){max-width:16rem;padding-inline-end:0}}
+.wtb #wily-faden .jah .pt+*:not(#_){margin-top:.5rem}
+.wtb #wily-faden .jah .pt-knoepfe:not(#_){margin-top:.5rem}
+/* « Neu anlegen » : das Formular berührte den Satz darüber, der Text den Rahmen seines Feldes */
+.wtb #wily-faden .jah-neu:not(#_){margin-top:.75rem}
+.wtb #wily-faden .jah-neu :is(input.inp,.zeit-feld):not(#_){padding-inline:.75rem}

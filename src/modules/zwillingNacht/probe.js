@@ -87,12 +87,14 @@ export function einePanne(EIN, { art, id }, tag, merk = null, bis = tag, anzahl 
   if (!r.gelesen || liste(r.abgelehnt).length) {
     return { plan: null, key, art, id, grund: r.gelesen ? txt(r.abgelehnt[0] && r.abgelehnt[0].grund) || "Dieser Ausfall lässt sich nicht rechnen." : r.grund, nichtGelesen: liste(r.nichtGelesen) };
   }
+  // le prix a choisi : qui ne voit pas les montants calcule sans lui et trouve l'autre plan ; l'empreinte garde les deux (merken.js, planMarke)
+  const rOhne = r.preisZaehlt ? rechnen({ ...EIN, preise: null }, [ereignis], { anzahl: 1, ...(bis ? { bis } : {}), ...(merk ? { merk } : {}) }) : null;
   const vorher = r.lage.vorher.minutenOffen, verlust = Math.max(0, r.lage.danach.minutenOffen - vorher), o = r.optionen[0] || null;
   const rest = o ? Math.max(0, o.lage.minutenOffen - vorher) : verlust;
   const zustand = !verlust ? "ruhig" : !o || rest >= verlust ? "ohne" : rest ? "teil" : liste(o.aktionen).length ? "bereit" : "hand";
   const option = o && zustand !== "ruhig" ? { id: o.id, titel: o.titel, satz: o.satz, stunden: o.stunden, schritte: o.schritte, aktionen: o.aktionen, handarbeit: o.handarbeit, warum: o.warum } : null;
   return { plan: { key, art, id, tag, ...(bis !== tag ? { bis } : {}), ereignis, zustand, schichten: liste(r.schichten).filter((s) => s.danach !== s.vorher).length, minutenVerlust: verlust, minutenRest: rest,
-    bestaetigungOffen: !!o && o.minutenSicher < o.minutenGerettet, option, ohneOption: zustand === "ohne" || zustand === "teil" ? r.ohneOption || null : null, abdruck: abdruckVon(option), ...(option && anzahl > 1 ? { andere: andereWege(art, r.optionen) } : {}) },
+    bestaetigungOffen: !!o && o.minutenSicher < o.minutenGerettet, option, ohneOption: zustand === "ohne" || zustand === "teil" ? r.ohneOption || null : null, abdruck: abdruckVon(option), ...(rOhne && rOhne.optionen[0] && option ? { abdruckOhne: abdruckVon(rOhne.optionen[0]) } : {}), ...(option && anzahl > 1 ? { andere: andereWege(art, r.optionen) } : {}) },
   key, art, id, grund: null, nichtGelesen: liste(r.nichtGelesen), ergebnis: r };
 }
 

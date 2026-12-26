@@ -575,10 +575,10 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   mitRue
     //  Une tâche sans poseur (`selbst`, `auto_vorschlag`) ne réveille
     //  personne : on ne diffuse pas.
     // ------------------------------------------------------------
-    const poseur = aufgabePoseur(t); const glocke = neueGlocke();
+    const kr = status === "erledigt" || status === "blockiert" ? await ketteRueckmeldung(t, S.todos.map((x) => (x.id === id ? neu : x))) : null, poseur = kr ? kr.an : aufgabePoseur(t); const glocke = neueGlocke();   // SMART · KETTE 26.12 : une tâche de chaîne porte un NOM comme poseur ; la cloche va au profil qui a ouvert la chaîne
     if (status === "erledigt" && poseur)
       await melde(aufgabeRueckmeldungNotif(poseur, { aufgabeId: id, titel: t.titel,
-        rolle: t.besitzerRolle || null, deadline: t.deadline || null }), glocke); if (status === "blockiert" && poseur && poseur !== t.besitzerRolle && schalterAn("zwilling:dossier_1225") === true) await melde(aufgabeRueckmeldungNotif(poseur, { aufgabeId: id, titel: t.titel, rolle: t.besitzerRolle || null, blockiert: blockG }), glocke);   // V7 25.12. : wer sie gegeben hat, erfährt auch, dass sie steht, und warum
+        rolle: t.besitzerRolle || null, deadline: t.deadline || null, notiz: (kr && kr.notiz) || null }), glocke); if (status === "blockiert" && poseur && poseur !== t.besitzerRolle && (kr || schalterAn("zwilling:dossier_1225") === true)) await melde(aufgabeRueckmeldungNotif(poseur, { aufgabeId: id, titel: t.titel, rolle: t.besitzerRolle || null, blockiert: blockG }), glocke);   // V7 25.12. : wer sie gegeben hat, erfährt auch, dass sie steht, und warum
     if ((status === "geprueft" || status === "unzureichend") && t.besitzerRolle)
       await melde(aufgabeUrteilNotif(t.besitzerRolle, { aufgabeId: id, titel: t.titel,
         status, nachbesserung: nb || null, wer: wer || null }), glocke);
@@ -2261,3 +2261,4 @@ async function sammelGesehen({ fakten, tag, ungelesen }) {
 // JUMEAU-2 (24.12.2026) — Rückgängig : la porte de retour de tout ce magasin, corps dans rueckweg1224.js.
 import { rueckTueren } from "./rueckweg1224.js";
 const rueckweg = rueckTueren({ kv, jetzt, spure, ziehZurueck, lesen: async () => norm(await sGet(KOORD_KEY, null)), schreiben: (S) => sSet(KOORD_KEY, S), danach: () => { queryClient.invalidateQueries({ queryKey: ["koordination"] }); } });
+import { ketteRueckmeldung } from "../../lib/ketten/ketteGlocken1226.js";   // SMART · KETTE 26.12 (clé smart:kette_klar_1226 ; AUS : null, la cloche d'hier)

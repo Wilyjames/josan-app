@@ -14,7 +14,7 @@ export async function buendel() {
     plugins: [{ name: "zwilling-nacht", resolveId(id, von) {
       if (id === VIDE) return id;
       const voll = id.startsWith(".") && von ? path.resolve(path.dirname(von), id) : id, rel = path.relative(RACINE, voll).split(path.sep).join("/");
-      if (rel === "src/lib/storage.js" || rel === "src/supabase.js" || rel === "src/data/queryClient.js"
+      if (rel === "src/lib/storage.js" || rel === "src/supabase.js" || rel === "src/data/queryClient.js" || rel === "src/lib/verlauf.js"   // verlauf.js : le journal s’inscrit au chargement ; la nuit n’en écrit pas (26.12.)
         || (!id.startsWith(".") && !path.isAbsolute(id)) || /\.(jsx|css|png|svg)(\?|$)/.test(id) || /\?/.test(id)) return VIDE;
       return null;
     }, resolveDynamicImport() { return VIDE; }, load(id) { return id === VIDE ? "export default undefined;" : null; } }],

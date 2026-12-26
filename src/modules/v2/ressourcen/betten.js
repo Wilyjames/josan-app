@@ -85,7 +85,8 @@ export function bettenPruefen({ bedarfe = [], unterkuenfte = null, werkzeuge = {
   const reserviertGenutzt = new Set();   // `${belegungId}|${nacht}`
   const ergebnis = new Map(); const einmal = bettAbzugAn(), jePersonNacht = new Map();   // 7.8 AN : `${personne}|${nuit}` → le lit déjà pris pour elle
 
-  const belegungenAm = (u, n) => (u.belegungen || []).filter((b) => belegungGueltig(b) && belegungDeckt(b, n) && (!einmal || nichtStorniert(b)));
+  const jeNacht = new Map();   // Haus → Nacht → Belegungen : dieselbe Frage kommt je Person und je Bedarf wieder
+  const belegungenAm = (u, n) => { let m = jeNacht.get(u); if (!m) jeNacht.set(u, m = new Map()); let l = m.get(n); if (!l) m.set(n, l = (u.belegungen || []).filter((b) => belegungGueltig(b) && belegungDeckt(b, n) && (!einmal || nichtStorniert(b)))); return l; };
 
   for (const b of ordnung) {
     const naechte = bedarfNaechte(b);
