@@ -27,7 +27,7 @@ const WEGE = [
   ["koo-f7 #mahnung", alles(w("mahnung\\p{L}*|gemahnt|angemahnt"), w("schon|jemals|mal"), w("geschickt|verschickt|rausgeschickt|bekommen|gemahnt|angemahnt|schicken müssen")), /(?:^|\s)wem(?=\s)|lohn|abmahn/u],
   [(s, o) => (ORT(s, o) ? "koo-f7 #projektleiter" : ""), alles(w("verantwortlich\\p{L}*|zuständig\\p{L}*"), w("von uns|bei uns|unser\\p{L}*"), w("wer")), /kunde|ansprech|mangel|maßnahme/u],
   // Berichte und Stunden
-  ["koo-f22", alles(w("tages ?berichte?|tagesbericht\\p{L}*"), w("fehl\\p{L}*|offen\\p{L}*|nicht|keinen?|aus ?steh\\p{L}*")), null],
+  [(s, o) => (o.drole === "einsatzleiter" || (["chefin", "master"].includes(o.drole) && ORT(s, o)) ? "dok-f9" : "koo-f22"), alles(w("tages ?berichte?|tagesbericht\\p{L}*"), w("fehl\\p{L}*|offen\\p{L}*|nicht|keinen?|aus ?steh\\p{L}*")), null],
   ["lohn-f4", alles(w("stunden|std|zeiten|ist ?zeiten|stundenzettel"), w("(?:noch )?(?:nicht|nich|ned|net|nix|keine?|alle|fehl\\p{L}*|jeder)"), w("ein ?getragen|ab ?gegeben|ein ?gereicht|gemeldet|erfasst|gestempelt|eintragen|abgeben|fehlen|fehlt")), /leistungsnach|kunde|rechnung|unterschr|überstund|satz|beleg|gegenüber|(?:^|\s)(?:ln|soll|meint|sagt|plan|ausgezahlt|konto)(?=\s)/u],
   // Krank, Urlaub : bis wann, wer
   [(s, o) => (PERSON(s, o) ? "plan-f8" : ""), alles(w(BISWANN), w("krank\\p{L}*|arbeitsunfähig|au")), /insgesamt|gewesen|(?:^|\s)(?:war|schon)(?=\s)|krankenkasse|lohn|geld|zahl|gefeiert|dieses jahr/u],

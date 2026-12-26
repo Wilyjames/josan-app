@@ -15,3 +15,7 @@ describe("ein Tag mit Namen", () => {
   it("wer an dem Tag arbeitet oder frei hat, ist eine andere Frage", () => { for (const q of ["Wer arbeitet an Karfreitag?", "der rosen montag nächstes jahr hat da schon einer frei haben wollen", "Trag Karfreitag als frei ein", "Wann ist die nächste Schicht nach Silvester?"]) expect(kalenderFrage(q, jetzt), q).toBe(""); });
   it("die Antwort nennt Tag, Feiertag und Plan", () => { const e = lauf("der karfreitag nächstes jahr wann ist denn der", "chefin", W); expect(e.text).toMatch(/Karfreitag ist am Freitag, 26\.03\.2027/u); expect(e.text).toContain("Feiertag"); });
 });
+describe("der Tagesbericht der Baustelle", () => {
+  it.each([["einsatzleiter", "Musterstadt tagesbericht von gestern da oder fehlt der"], ["einsatzleiter", "welche tages berichte fehlen mir denn noch von dieser woche"], ["einsatzleiter", "wo fehlen mir denn noch tages berichte von dieser woche"]])("%s : %s", (d, q) => expect(satz(q, d)).toContain("dok-f9"));
+  it.each([["chefin", "Welche Tagesberichte fehlen diese Woche?"], ["qm", "Welche Tagesberichte fehlen diese Woche?"]])("%s : %s bleibt der Bericht des Büros", (d, q) => expect(satz(q, d)).toContain("koo-f22"));
+});
