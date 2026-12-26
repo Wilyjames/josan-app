@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { BUERO, APP_LADER, TEILE, NACH_APP, umschreiben, ladenUmschreiben, spaeterUmschreiben, schluessel, maLeichtPlugin, MA_LEICHT_AN } from "../../../scripts/lib/ma-leicht.mjs";
-import { bootPlan, chunkPlan } from "../../../scripts/lib/chunk-plan.mjs";
+import { bootPlan, chunkPlan, SCHIRME } from "../../../scripts/lib/chunk-plan.mjs";
 
 const RACINE = path.resolve(import.meta.dirname, "../../.."), lies = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
 const klein = (code, module = ["./b.jsx"], gross) => umschreiben(code, "/src/x/a.jsx", [{ module, gross }], "./tor.jsx");
@@ -122,9 +122,14 @@ describe("③ un vrai build, AN", () => {
       expect([...fs.readFileSync(path.join(A, f), "utf8").matchAll(/from\s*["'`]\.\/(geteilt-(?:app-spaet|beginn|buero|spaet|spaet-frage|mz)|faul-ville)-/g)].map((m) => m[1]), n).toEqual([]);
     }
   });
+  const ECRANS = [...new Set(SCHIRME.map((s) => "schirm-" + s.split("/")[3]))];   // un morceau par écran du menu (chunk-plan.mjs)
+  it("26.12.2026 (A5) : l'assistant ne tire aucun morceau d'écran du bureau, même par un autre", () => {
+    const A = path.join(dist, "assets"), alle = fs.readdirSync(A), zieht = (f, s = new Set()) => { if (s.has(f)) return s; s.add(f); for (const m of fs.readFileSync(path.join(A, f), "utf8").matchAll(/(?:from|import)\s*["'`]\.\/([\w-]+\.js)["'`]/g)) if (alle.includes(m[1])) zieht(m[1], s); return s; };
+    const h = [...zieht(alle.find((x) => /^geteilt-frage-[\w-]{8}\.js$/.test(x)))]; expect(h.length).toBeGreaterThan(5); expect(h.filter((f) => /^(schirm-|geteilt-(schirme|buero|spaet|mz|app-spaet|beginn)-)/.test(f))).toEqual([]);
+  });
   it("26.12.2026 (A5) : les écrans du bureau qui partagent les lectures du catalogue ne tirent pas l'assistant (2,1 Mo gz, bureau 181 → 222 s à 400 kbit/s)", () => {
     const A = path.join(dist, "assets"), alle = fs.readdirSync(A), liste = JSON.parse(fs.readFileSync(path.join(dist, "sw.js"), "utf8").match(/MA_VORRAT ?= ?(\[[^;]*?\])/)[1]);
-    for (const n of ["geteilt-lesen", "geteilt-spaet", "KraftstoffLeitstand", "UnterkunftBereich", "ProjekteBereich", "ScheineEnde", "LohnBereich", "LnManagementView", "FahrgemeinschaftBereich", "VerwaltungBereich", "FuhrparkBereich", "faul-klein"]) {
+    for (const n of ["geteilt-lesen", "geteilt-spaet", "KraftstoffLeitstand", "ScheineEnde", "geteilt-schirm-ma", "geteilt-schirm-ma-zwei", "geteilt-schirme", "geteilt-schirm-lauf", "geteilt-schirm-frage", ...ECRANS, "faul-klein"]) {
       const f = alle.find((x) => new RegExp(`^${n}-[\\w-]{8}\\.js$`).test(x)); expect(f, n).toBeTruthy();
       expect([...fs.readFileSync(path.join(A, f), "utf8").matchAll(/from\s*["'`]\.\/(geteilt-(?:frage|fragen|spaet-frage))-/g)].map((m) => m[1]), n).toEqual([]);
       if (n === "geteilt-lesen") expect(liste).toContain("/assets/" + f);   // « Frag Wily » sans réseau
