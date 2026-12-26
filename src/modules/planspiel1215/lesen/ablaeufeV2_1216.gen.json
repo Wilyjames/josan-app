@@ -1355,7 +1355,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.planAnAlleSenden",
-     "geste": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150",
+     "geste": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:151",
      "schirm": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:73",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -1366,13 +1366,13 @@
        "art": "nachricht",
        "typ": "Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/planSenden.js:907"
+       "beleg": "src/modules/einsatzsteuerung/planSenden.js:914"
       },
       {
        "art": "cloche",
        "typ": "cloche schicht_zuweisung « N Schichten, bitte bestätigen » (un avis par maId, zuweisungAvise planStille.js:68), en lot",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/planSenden.js:963"
+       "beleg": "src/modules/einsatzsteuerung/planSenden.js:970"
       },
       {
        "art": "cloche",
@@ -3410,7 +3410,7 @@
        "art": "nachricht",
        "typ": "Plan-Nachricht par Mitarbeiter (setMsgs)",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/planSenden.js:907"
+       "beleg": "src/modules/einsatzsteuerung/planSenden.js:914"
       },
       {
        "art": "notification",
@@ -51851,7 +51851,7 @@
      "gesteId": "q3.vorschlaegeNachziehen",
      "geste": "src/modules/zwillingRegler/q3/nachziehen.js:23",
      "schirm": "src/modules/zwillingRegler/q3/Mitgezogen.jsx:55",
-     "rechtZeile": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+     "rechtZeile": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -51886,6 +51886,35 @@
       "art": "klick"
      },
      "quelle": "D6"
+    }
+   ]
+  },
+  {
+   "id": "bestaetigung_roh",
+   "name": "Roh",
+   "profil": "einsatzleiter",
+   "ausloeser": "Ein Geste im Schirm ZusagenNachziehen.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Roh: Zusagen Folgen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Roh: Zusagen Folgen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "gesteId": "scan.src/modules/bestaetigung/zusagenUmzug1226.js:40",
+     "geste": "src/modules/bestaetigung/zusagenUmzug1226.js:40",
+     "schirm": "src/modules/einsatzsteuerung/components/ZusagenNachziehen.jsx:38",
+     "bereich": "bestaetigung",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1101",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
     }
    ]
   },

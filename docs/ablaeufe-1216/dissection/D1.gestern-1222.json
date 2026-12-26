@@ -3390,7 +3390,7 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:907",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:914",
      "quoi": "Plan-Nachricht par Mitarbeiter (setMsgs)",
      "devrait": false
     },
@@ -6825,13 +6825,13 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:907",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:914",
      "quoi": "Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:963",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:970",
      "quoi": "cloche schicht_zuweisung « N Schichten, bitte bestätigen » (un avis par maId, zuweisungAvise planStille.js:68), en lot",
      "devrait": false
     },
@@ -6878,16 +6878,16 @@
    "id": "einsatzsteuerung.planAnAlleSenden",
    "titre_de": "Plan an alle Eingeplanten senden",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150",
-    "src/modules/einsatzsteuerung/planSenden.js:907",
-    "src/modules/einsatzsteuerung/planSenden.js:909",
-    "src/modules/einsatzsteuerung/planSenden.js:921",
+    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:151",
+    "src/modules/einsatzsteuerung/planSenden.js:914",
+    "src/modules/einsatzsteuerung/planSenden.js:916",
     "src/modules/einsatzsteuerung/planSenden.js:928",
+    "src/modules/einsatzsteuerung/planSenden.js:935",
     "src/modules/einsatzsteuerung/planSenden.js:686",
-    "src/modules/einsatzsteuerung/planSenden.js:937",
-    "src/modules/einsatzsteuerung/planSenden.js:1013",
+    "src/modules/einsatzsteuerung/planSenden.js:944",
+    "src/modules/einsatzsteuerung/planSenden.js:1020",
     "src/modules/einsatzsteuerung/planSenden.js:848",
-    "src/modules/einsatzsteuerung/planSenden.js:963"
+    "src/modules/einsatzsteuerung/planSenden.js:970"
    ],
    "ecrit": [
     {
@@ -24441,8 +24441,8 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/planSenden.js:932",
-    "src/modules/einsatzsteuerung/planSenden.js:971"
+    "src/modules/einsatzsteuerung/planSenden.js:939",
+    "src/modules/einsatzsteuerung/planSenden.js:978"
    ],
    "raison": "Map/Set.delete d'un état mémoire (envoi incomplet, verrou du double clic)",
    "teil": "einsatz"
@@ -24473,7 +24473,7 @@
    "appels": [
     "src/modules/einsatzsteuerung/planSendenGespeichert.js:52",
     "src/modules/einsatzsteuerung/aviseNurOffen.js:54",
-    "src/modules/einsatzsteuerung/planSenden.js:1001"
+    "src/modules/einsatzsteuerung/planSenden.js:1008"
    ],
    "raison": "lectures (readWeek, bestaetigungRepository.list)",
    "teil": "einsatz"
@@ -26365,7 +26365,7 @@
   },
   {
    "lot": "einsatz4",
-   "text": "src/modules/einsatzsteuerung/planSenden.js:909 — chemin AUS (mae:client éteint) : setWaState n'est ni attendu ni lu ; un refus de state:wa laisse waOk=true, le toast dit « Plan an N Mitarbeiter gesendet » et la Bestätigung reste verrouillée chez l'homme (le défaut que D2 a corrigé seulement sous mae:client)."
+   "text": "src/modules/einsatzsteuerung/planSenden.js:916 — chemin AUS (mae:client éteint) : setWaState n'est ni attendu ni lu ; un refus de state:wa laisse waOk=true, le toast dit « Plan an N Mitarbeiter gesendet » et la Bestätigung reste verrouillée chez l'homme (le défaut que D2 a corrigé seulement sous mae:client)."
   },
   {
    "lot": "einsatz4",
@@ -26373,7 +26373,7 @@
   },
   {
    "lot": "einsatz4",
-   "text": "src/modules/einsatzsteuerung/planSenden.js:893 — le toast « Kein Plan gesendet … Abwesenheit genehmigt oder Schicht abgelehnt » n'évoque pas l'exclusion par nachweisSperre (l.877-878) : motif faux quand c'est un Nachweis échu qui bloque."
+   "text": "src/modules/einsatzsteuerung/planSenden.js:900 — le toast « Kein Plan gesendet … Abwesenheit genehmigt oder Schicht abgelehnt » n'évoque pas l'exclusion par nachweisSperre (l.877-878) : motif faux quand c'est un Nachweis échu qui bloque."
   },
   {
    "lot": "einsatz4",

@@ -45826,9 +45826,164 @@
    }
   },
   {
-   "id": "2026-11-26|mitarbeiter|passage|chatRepository.lesungZuruecknehmen#kontrolle",
+   "id": "2026-11-26|gf|passage|zusagenUmzug.antwortenZuruecksetzen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:18",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#zusagenUmzug.antwortenZuruecksetzen (src/modules/bestaetigung/zusagenUmzug1226.js:24)",
+   "tor": "zusagenUmzug.antwortenZuruecksetzen",
+   "torOrt": "src/modules/bestaetigung/zusagenUmzug1226.js:24",
+   "eingabe": {
+    "tag": "23.11-29.11.26",
+    "posten": [
+     {
+      "wk": "23.11-29.11.26_mitarbeiter 3",
+      "sk": "b0:t3:p0",
+      "ts": "2026-11-28T10:00:00.000Z",
+      "alt": null
+     }
+    ],
+    "grund": "LAUF 4, essai : Zusage nachgetragen, repris",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:conf2"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "lohn",
+     "anker": "lohn",
+     "ort": "Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "bestaetigung_zurueckgenommen"
+    },
+    {
+     "profil": "gf",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "zusagenUmzug.antwortenZuruecksetzen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/bestaetigung/zusagenUmzug1226.js:55",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "zusagenUmzug.antwortenZuruecksetzen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/bestaetigung/zusagenUmzug1226.js:29",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "une seule ligne bestaetigung_zurueckgenommen : le second appel ne trouve plus la réponse à cette heure, rend anzahl 0 et la compte dans `nicht`"
+    },
+    {
+     "porte": "zusagenUmzug.antwortenZuruecksetzen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/bestaetigung/zusagenUmzug1226.js:30",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée, la porte n'écrit rien : la réponse n'a plus l'horodatage du geste, elle est comptée dans `nicht`",
+     "quelle": "src/modules/bestaetigung/zusagenUmzug1226.js:29"
+    },
+    {
+     "porte": "zusagenUmzug.antwortenZuruecksetzen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/bestaetigung/zusagenUmzug1226.js:33",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "bestaetigung_zurueckgenommen",
+     "quelle": "src/modules/bestaetigung/zusagenUmzug1226.js:33"
+    },
+    {
+     "porte": "zusagenUmzug.antwortenZuruecksetzen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucun avis ne part de cette porte"
+    },
+    {
+     "porte": "zusagenUmzug.antwortenZuruecksetzen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R0",
+     "bedeutung": "Dieses Tor IST ein Rückweg",
+     "ergebnis": "ok",
+     "erwartung": "ohne R0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:zusagenUmzug.antwortenZuruecksetzen|GOOD ACTOR",
+    "kontrolle:zusagenUmzug.antwortenZuruecksetzen|DOUBLE CLICK",
+    "kontrolle:zusagenUmzug.antwortenZuruecksetzen|IDEMPOTENCE",
+    "kontrolle:zusagenUmzug.antwortenZuruecksetzen|AUDIT",
+    "kontrolle:zusagenUmzug.antwortenZuruecksetzen|NOTIFICATION",
+    "kontrolle:zusagenUmzug.antwortenZuruecksetzen|RÜCKWEG",
+    "tor:zusagenUmzug.antwortenZuruecksetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Geschäftsführung : « Rückgängig » d'une Zusage nachgetragen dans le Lohn-Monat : la réponse d'avant revient, ou rien s'il n'y en avait pas (state:conf2) (zusagenUmzug.antwortenZuruecksetzen), passage du geste",
+   "rezept": {
+    "schirm": "lohn",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
+   },
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|passage|chatRepository.lesungZuruecknehmen#kontrolle",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T20:19",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m07"
@@ -46179,7 +46334,7 @@
   {
    "id": "2026-11-26|mitarbeiter|ohne-grund|chatRepository.nachrichtZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:19",
+   "uhr": "2026-11-26T20:20",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m07"
@@ -46509,7 +46664,7 @@
   {
    "id": "2026-11-26|mitarbeiter|veraltet|chatRepository.nachrichtZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:20",
+   "uhr": "2026-11-26T20:21",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m07"
@@ -46845,7 +47000,7 @@
   {
    "id": "2026-11-26|statistiker|falscher-akteur|faelleRepository.antwortZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:21",
+   "uhr": "2026-11-26T20:22",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -47091,7 +47246,7 @@
   {
    "id": "2026-11-26|master|passage|faelleRepository.entfernenWo#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:22",
+   "uhr": "2026-11-26T20:23",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -47414,7 +47569,7 @@
   {
    "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:23",
+   "uhr": "2026-11-26T20:24",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -47951,7 +48106,7 @@
   {
    "id": "2026-11-26|einsatzleiter|passage|fahrgemeinschaftenRepository.stornoKaskade#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:24",
+   "uhr": "2026-11-26T20:25",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -48338,7 +48493,7 @@
   {
    "id": "2026-11-26|statistiker|falscher-akteur|fgVorschlagRepository.entfernen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:25",
+   "uhr": "2026-11-26T20:26",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -48625,7 +48780,7 @@
   {
    "id": "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:26",
+   "uhr": "2026-11-26T20:27",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -49135,7 +49290,7 @@
   {
    "id": "2026-11-26|gf|passage|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:27",
+   "uhr": "2026-11-26T20:28",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -49537,7 +49692,7 @@
   {
    "id": "2026-11-26|kraftstoff|passage|kraftstoffRepository.ablehnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:28",
+   "uhr": "2026-11-26T20:29",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -49878,7 +50033,7 @@
   {
    "id": "2026-11-26|kraftstoff|passage|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:29",
+   "uhr": "2026-11-26T20:30",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -50287,7 +50442,7 @@
   {
    "id": "2026-11-26|qm|falscher-akteur|kraftstoffRepository.freigabeKorrigieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:30",
+   "uhr": "2026-11-26T20:31",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -50648,7 +50803,7 @@
   {
    "id": "2026-11-26|statistiker|falscher-akteur|maNachtraeglichRepository.anfrageKorrigieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:31",
+   "uhr": "2026-11-26T20:32",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -51006,7 +51161,7 @@
   {
    "id": "2026-11-26|statistiker|falscher-akteur|maNachtraeglichRepository.anfrageZurueckziehen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:32",
+   "uhr": "2026-11-26T20:33",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -51342,7 +51497,7 @@
   {
    "id": "2026-11-26|lnb|ohne-grund|lnDossierRepository.phaseZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:33",
+   "uhr": "2026-11-26T20:34",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -51660,7 +51815,7 @@
   {
    "id": "2026-11-26|gf|veraltet|lnDossierRepository.phaseZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:34",
+   "uhr": "2026-11-26T20:35",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -52002,7 +52157,7 @@
   {
    "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.ablehnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:35",
+   "uhr": "2026-11-26T20:36",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -52265,7 +52420,7 @@
   {
    "id": "2026-11-26|lnb|passage|rechnungRepository.aufheben#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:36",
+   "uhr": "2026-11-26T20:37",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -52608,7 +52763,7 @@
   {
    "id": "2026-11-26|lnb|ohne-grund|rechnungRepository.zuruecksetzen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:37",
+   "uhr": "2026-11-26T20:38",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -52939,7 +53094,7 @@
   {
    "id": "2026-11-26|gf|veraltet|rechnungRepository.zuruecksetzen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:38",
+   "uhr": "2026-11-26T20:39",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -53267,7 +53422,7 @@
   {
    "id": "2026-11-26|qm|falscher-akteur|azkEinstellungenRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:39",
+   "uhr": "2026-11-26T20:40",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -53516,7 +53671,7 @@
   {
    "id": "2026-11-26|lohn|passage|azkKorrekturRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:40",
+   "uhr": "2026-11-26T20:41",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -53859,7 +54014,7 @@
   {
    "id": "2026-11-26|lohn|ohne-grund|bueroRepository.konditionEntfernen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:41",
+   "uhr": "2026-11-26T20:42",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -54188,7 +54343,7 @@
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.konditionEntfernen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:42",
+   "uhr": "2026-11-26T20:43",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -54537,7 +54692,7 @@
   {
    "id": "2026-11-26|qm|falscher-akteur|bueroRepository.loeschen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:43",
+   "uhr": "2026-11-26T20:44",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -54798,7 +54953,7 @@
   {
    "id": "2026-11-26|lohn|passage|bueroRepository.monatOeffnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:44",
+   "uhr": "2026-11-26T20:45",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -55169,7 +55324,7 @@
   {
    "id": "2026-11-26|lohn|ohne-grund|bueroRepository.pruefungAufheben#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:45",
+   "uhr": "2026-11-26T20:46",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -55509,7 +55664,7 @@
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.pruefungAufheben#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:46",
+   "uhr": "2026-11-26T20:47",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -55845,7 +56000,7 @@
   {
    "id": "2026-11-26|qm|falscher-akteur|lohnRepository.freigabenZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:47",
+   "uhr": "2026-11-26T20:48",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -56112,7 +56267,7 @@
   {
    "id": "2026-11-26|lohn|passage|lohnRepository.freigabeZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:48",
+   "uhr": "2026-11-26T20:49",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -56486,7 +56641,7 @@
   {
    "id": "2026-11-26|lohn|ohne-grund|lohnSammelRepository.sammelZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:49",
+   "uhr": "2026-11-26T20:50",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -56843,7 +56998,7 @@
   {
    "id": "2026-11-26|lohn|ohne-grund|sonderfallRepository.aufheben#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:50",
+   "uhr": "2026-11-26T20:51",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -57151,7 +57306,7 @@
   {
    "id": "2026-11-26|gf|veraltet|sonderfallRepository.aufheben#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:51",
+   "uhr": "2026-11-26T20:52",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -57459,7 +57614,7 @@
   {
    "id": "2026-11-26|qm|falscher-akteur|urlaubKuerzungRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:52",
+   "uhr": "2026-11-26T20:53",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -57804,7 +57959,7 @@
   {
    "id": "2026-11-26|gf|ohne-grund|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:53",
+   "uhr": "2026-11-26T20:54",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -58127,7 +58282,7 @@
   {
    "id": "2026-11-26|einsatzleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:54",
+   "uhr": "2026-11-26T20:55",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -58471,7 +58626,7 @@
   {
    "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungLoeschen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:55",
+   "uhr": "2026-11-26T20:56",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -58734,7 +58889,7 @@
   {
    "id": "2026-11-26|material|passage|materialRepository.bewegungMengeKorrigieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:56",
+   "uhr": "2026-11-26T20:57",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -59090,7 +59245,7 @@
   {
    "id": "2026-11-26|material|ohne-grund|materialRepository.fehlschlagAufheben#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:57",
+   "uhr": "2026-11-26T20:58",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -59423,7 +59578,7 @@
   {
    "id": "2026-11-26|gf|veraltet|materialRepository.fehlschlagAufheben#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:58",
+   "uhr": "2026-11-26T20:59",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -59727,7 +59882,7 @@
   {
    "id": "2026-11-26|material|passage|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:59",
+   "uhr": "2026-11-26T21:00",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -60031,7 +60186,7 @@
   {
    "id": "2026-11-26|material|ohne-grund|materialRepository.verlustNachtraeglichStornieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:00",
+   "uhr": "2026-11-26T21:01",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -60342,7 +60497,7 @@
   {
    "id": "2026-11-26|gf|veraltet|materialRepository.verlustNachtraeglichStornieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:01",
+   "uhr": "2026-11-26T21:02",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -60745,7 +60900,7 @@
   {
    "id": "2026-11-26|gf|veraltet|notationRepository.puenktlichkeitStornieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:02",
+   "uhr": "2026-11-26T21:03",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -60957,7 +61112,7 @@
   {
    "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:03",
+   "uhr": "2026-11-26T21:04",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -61313,7 +61468,7 @@
   {
    "id": "2026-11-26|verwaltung|passage|notificationsRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:04",
+   "uhr": "2026-11-26T21:05",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -61699,7 +61854,7 @@
   {
    "id": "2026-11-26|gf|veraltet|notificationsRepository.zurueckziehen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:05",
+   "uhr": "2026-11-26T21:06",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -62003,7 +62158,7 @@
   {
    "id": "2026-11-26|gf|veraltet|notificationsRepository.zurueckziehenAlle#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:06",
+   "uhr": "2026-11-26T21:07",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -62326,7 +62481,7 @@
   {
    "id": "2026-11-26|statistiker|falscher-akteur|projektierungRepository.loeschen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:07",
+   "uhr": "2026-11-26T21:08",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -62584,7 +62739,7 @@
   {
    "id": "2026-11-26|einsatzleiter|passage|projektierungRepository.regelwerkZuruecksetzen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:08",
+   "uhr": "2026-11-26T21:09",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -62936,7 +63091,7 @@
   {
    "id": "2026-11-26|statistiker|ohne-grund|entscheidungRepository.korrigieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:09",
+   "uhr": "2026-11-26T21:10",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -63283,7 +63438,7 @@
   {
    "id": "2026-11-26|gf|veraltet|entscheidungRepository.korrigieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:10",
+   "uhr": "2026-11-26T21:11",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -63627,7 +63782,7 @@
   {
    "id": "2026-11-26|qm|falscher-akteur|statistikRepository.eigeneKostenLoeschen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:11",
+   "uhr": "2026-11-26T21:12",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -63884,7 +64039,7 @@
   {
    "id": "2026-11-26|statistiker|passage|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:12",
+   "uhr": "2026-11-26T21:13",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -64224,7 +64379,7 @@
   {
    "id": "2026-11-26|statistiker|ohne-i0|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:13",
+   "uhr": "2026-11-26T21:14",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -64560,7 +64715,7 @@
   {
    "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentLoeschen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:14",
+   "uhr": "2026-11-26T21:15",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -64819,7 +64974,7 @@
   {
    "id": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypLoeschen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:15",
+   "uhr": "2026-11-26T21:16",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -65184,7 +65339,7 @@
   {
    "id": "2026-11-26|master|passage|verwaltungRepository.personalakteTrennen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:16",
+   "uhr": "2026-11-26T21:17",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -65549,7 +65704,7 @@
   {
    "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.psaArtikelLoeschen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:17",
+   "uhr": "2026-11-26T21:18",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -65805,7 +65960,7 @@
   {
    "id": "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungLoeschen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:18",
+   "uhr": "2026-11-26T21:19",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -66140,7 +66295,7 @@
   {
    "id": "2026-11-26|verwaltung|ohne-grund|verwaltungRepository.psaLieferungStornieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:19",
+   "uhr": "2026-11-26T21:20",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -66546,7 +66701,7 @@
   {
    "id": "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:21",
+   "uhr": "2026-11-26T21:22",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -66952,7 +67107,7 @@
   {
    "id": "2026-11-26|qm|falscher-akteur|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:22",
+   "uhr": "2026-11-26T21:23",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -67329,7 +67484,7 @@
   {
    "id": "2026-11-26|kraftstoff|ohne-grund|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:23",
+   "uhr": "2026-11-26T21:24",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -67652,7 +67807,7 @@
   {
    "id": "2026-11-26|gf|veraltet|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:24",
+   "uhr": "2026-11-26T21:25",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -68009,7 +68164,7 @@
   {
    "id": "2026-11-26|gf|veraltet|rechnungRepository.vorschlagWiederherstellen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:25",
+   "uhr": "2026-11-26T21:26",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -68365,7 +68520,7 @@
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.wiederherstellen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:26",
+   "uhr": "2026-11-26T21:27",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -68706,7 +68861,7 @@
   {
    "id": "2026-11-26|statistiker|passage|statistikRepository.eigeneKostenWiederherstellen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:27",
+   "uhr": "2026-11-26T21:28",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -69061,7 +69216,7 @@
   {
    "id": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:28",
+   "uhr": "2026-11-26T21:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -69464,7 +69619,7 @@
   {
    "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:29",
+   "uhr": "2026-11-26T21:30",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -69727,7 +69882,7 @@
   {
    "id": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypWiederherstellen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:30",
+   "uhr": "2026-11-26T21:31",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -70082,7 +70237,7 @@
   {
    "id": "2026-11-26|verwaltung|ohne-grund|verwaltungRepository.dokumentWiederherstellen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:31",
+   "uhr": "2026-11-26T21:32",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -70429,7 +70584,7 @@
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.dokumentWiederherstellen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:32",
+   "uhr": "2026-11-26T21:33",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -70755,7 +70910,7 @@
   {
    "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:33",
+   "uhr": "2026-11-26T21:34",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -70839,342 +70994,6 @@
      }
     }
    }
-  },
-  {
-   "id": "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle",
-   "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:34",
-   "akteur": {
-    "profil": "verwaltung",
-    "konto": "p-rolle-verwaltung"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
-   "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3587",
-   "eingabe": {
-    "id": "vt2609-psa-best-lief",
-    "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
-    "akteur": "Verwaltung",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "écritures après deux appels en vol",
-      "wert": 1
-     },
-     {
-      "was": "écritures après la répétition du geste",
-      "wert": 1
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-livraison",
-     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
-    },
-    {
-     "profil": "master",
-     "schirm": "verlauf",
-     "anker": "verlauf-zeile",
-     "wert": "psa_lieferung_storniert"
-    },
-    {
-     "profil": "verwaltung",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "psa_lieferung_storniert"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
-   ],
-   "pruefungen": [
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "GOOD ACTOR",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3607",
-     "erwartung": "la porte écrit pour le bon rôle",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3269",
-     "erwartung": "deux appels en vol : une seule écriture",
-     "ergebnis": "ok",
-     "zaehlt": "une seule écriture",
-     "zweiterAufruf": {
-      "ergebnis": "refus",
-      "motif": "Nicht geliefert — nichts zurückzunehmen",
-      "quelle": "src/modules/verwaltung/repository.js:3269"
-     },
-     "gelesen": "un seul retrait de stock, une seule Kostenposition retirée, une seule ligne psa_lieferung_storniert ; le second appel trouve la Bestellung déjà revenue à bestellt"
-    },
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3267",
-     "erwartung": "le geste rejoué ne double rien",
-     "ergebnis": "ok",
-     "gelesen": "répétée, la Bestellung n'est plus geliefert : la porte refuse, aucun second retrait de stock, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:3046"
-    },
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "AUDIT",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3283",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
-     "ergebnis": "ok",
-     "aktion": "psa_lieferung_storniert",
-     "quelle": "src/modules/verwaltung/repository.js:3060"
-    },
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3289",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:verwaltung"
-     ]
-    }
-   ],
-   "deckt": [
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|GOOD ACTOR",
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|DOUBLE CLICK",
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|IDEMPOTENCE",
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|AUDIT",
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|NOTIFICATION",
-    "tor:verwaltungRepository.psaLieferungStornieren"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Verwaltung : la livraison d'une Bestellung PSA défaite : statut revenu à bestellt, stock repris, Kostenposition retirée (verwaltungRepository.psaLieferungStornieren), passage du geste",
-   "rezept": {
-    "schirm": "psakleidung",
-    "anker": [
-     "verwaltung-psa-livraison"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
-   },
-   "funktion": [
-    "BE|verwaltung|verwaltung-psa-livraison"
-   ],
-   "nach": [
-    "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungLiefern#kontrolle",
-    "2026-11-26|verwaltung|ohne-grund|verwaltungRepository.psaLieferungStornieren#kontrolle",
-    "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungWiederherstellen#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.psaLieferungStornieren#kontrolle",
-   "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:34",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
-   "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3587",
-   "eingabe": {
-    "id": "vt2609-psa-best-lief",
-    "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
-    "akteur": "Qualitätsmanagement",
-    "drole": "qm",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-livraison",
-     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
-    }
-   ],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3607",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
-     "bereich": "verwaltung"
-    }
-   ],
-   "deckt": [
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|WRONG ACTOR",
-    "tor:verwaltungRepository.psaLieferungStornieren"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.psaLieferungStornieren : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "psakleidung",
-    "anker": [
-     "verwaltung-psa-livraison"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
-   },
-   "funktion": [
-    "BE|verwaltung|verwaltung-psa-livraison"
-   ],
-   "nach": [
-    "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "qm"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaLieferungStornieren#kontrolle",
-   "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:34",
-   "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
-   "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3587",
-   "eingabe": {
-    "id": "vt2609-psa-best-lief3",
-    "grund": "second onglet, autre Lieferung",
-    "akteur": "Geschäftsführung",
-    "drole": "chefin",
-    "_zweitesOnglet": {
-     "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "collision du magasin",
-      "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3281"
-     },
-     {
-      "was": "état final",
-      "wert": "05.11.2026 : le second onglet reprend la livraison d'une AUTRE Bestellung (vt2609-psa-best-lief3, livrée par le second onglet de la livraison) : les deux reprises tiennent, chaque stock et chaque Kostenposition repris une fois ; la seconde écriture, rejouée sur l'état frais, ne touche que SA Bestellung"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-livraison",
-     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
-    },
-    {
-     "profil": "gf",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-livraison",
-     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
-    }
-   ],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "verwaltungRepository.psaLieferungStornieren",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3281",
-     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
-     "ergebnis": "ok",
-     "kollision": {
-      "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3281"
-     },
-     "endzustand": "05.11.2026 : le second onglet reprend la livraison d'une AUTRE Bestellung (vt2609-psa-best-lief3, livrée par le second onglet de la livraison) : les deux reprises tiennent, chaque stock et chaque Kostenposition repris une fois ; la seconde écriture, rejouée sur l'état frais, ne touche que SA Bestellung"
-    }
-   ],
-   "deckt": [
-    "kontrolle:verwaltungRepository.psaLieferungStornieren|STALE VERSION/CAS",
-    "tor:verwaltungRepository.psaLieferungStornieren"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.psaLieferungStornieren depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "psakleidung",
-    "anker": [
-     "verwaltung-psa-livraison"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
-   },
-   "funktion": [
-    "BE|verwaltung|verwaltung-psa-livraison"
-   ],
-   "nach": [
-    "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
-   ]
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
@@ -71352,9 +71171,345 @@
    ]
   },
   {
+   "id": "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T21:35",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
+   "tor": "verwaltungRepository.psaLieferungStornieren",
+   "torOrt": "src/modules/verwaltung/repository.js:3587",
+   "eingabe": {
+    "id": "vt2609-psa-best-lief",
+    "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
+    "akteur": "Verwaltung",
+    "drole": "verwaltung",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "psakleidung",
+     "anker": "verwaltung-psa-livraison",
+     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "psa_lieferung_storniert"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "psa_lieferung_storniert"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3269",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Nicht geliefert — nichts zurückzunehmen",
+      "quelle": "src/modules/verwaltung/repository.js:3269"
+     },
+     "gelesen": "un seul retrait de stock, une seule Kostenposition retirée, une seule ligne psa_lieferung_storniert ; le second appel trouve la Bestellung déjà revenue à bestellt"
+    },
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3267",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "répétée, la Bestellung n'est plus geliefert : la porte refuse, aucun second retrait de stock, aucune seconde ligne de Verlauf, aucune seconde cloche",
+     "quelle": "src/modules/verwaltung/repository.js:3046"
+    },
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3283",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "psa_lieferung_storniert",
+     "quelle": "src/modules/verwaltung/repository.js:3060"
+    },
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3289",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "dispo:verwaltung"
+     ]
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|GOOD ACTOR",
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|DOUBLE CLICK",
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|IDEMPOTENCE",
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|AUDIT",
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|NOTIFICATION",
+    "tor:verwaltungRepository.psaLieferungStornieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Verwaltung : la livraison d'une Bestellung PSA défaite : statut revenu à bestellt, stock repris, Kostenposition retirée (verwaltungRepository.psaLieferungStornieren), passage du geste",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-livraison"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
+   },
+   "funktion": [
+    "BE|verwaltung|verwaltung-psa-livraison"
+   ],
+   "nach": [
+    "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungLiefern#kontrolle",
+    "2026-11-26|verwaltung|ohne-grund|verwaltungRepository.psaLieferungStornieren#kontrolle",
+    "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungWiederherstellen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.psaLieferungStornieren#kontrolle",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T21:35",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
+   "tor": "verwaltungRepository.psaLieferungStornieren",
+   "torOrt": "src/modules/verwaltung/repository.js:3587",
+   "eingabe": {
+    "id": "vt2609-psa-best-lief",
+    "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "psakleidung",
+     "anker": "verwaltung-psa-livraison",
+     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "verwaltung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|WRONG ACTOR",
+    "tor:verwaltungRepository.psaLieferungStornieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.psaLieferungStornieren : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-livraison"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
+   },
+   "funktion": [
+    "BE|verwaltung|verwaltung-psa-livraison"
+   ],
+   "nach": [
+    "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaLieferungStornieren#kontrolle",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T21:35",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
+   "tor": "verwaltungRepository.psaLieferungStornieren",
+   "torOrt": "src/modules/verwaltung/repository.js:3587",
+   "eingabe": {
+    "id": "vt2609-psa-best-lief3",
+    "grund": "second onglet, autre Lieferung",
+    "akteur": "Geschäftsführung",
+    "drole": "chefin",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:verwaltung",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/modules/verwaltung/repository.js:3281"
+     },
+     {
+      "was": "état final",
+      "wert": "05.11.2026 : le second onglet reprend la livraison d'une AUTRE Bestellung (vt2609-psa-best-lief3, livrée par le second onglet de la livraison) : les deux reprises tiennent, chaque stock et chaque Kostenposition repris une fois ; la seconde écriture, rejouée sur l'état frais, ne touche que SA Bestellung"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "psakleidung",
+     "anker": "verwaltung-psa-livraison",
+     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "psakleidung",
+     "anker": "verwaltung-psa-livraison",
+     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.psaLieferungStornieren",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3281",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: state:verwaltung",
+      "clefQuelle": "src/modules/verwaltung/repository.js:3281"
+     },
+     "endzustand": "05.11.2026 : le second onglet reprend la livraison d'une AUTRE Bestellung (vt2609-psa-best-lief3, livrée par le second onglet de la livraison) : les deux reprises tiennent, chaque stock et chaque Kostenposition repris une fois ; la seconde écriture, rejouée sur l'état frais, ne touche que SA Bestellung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.psaLieferungStornieren|STALE VERSION/CAS",
+    "tor:verwaltungRepository.psaLieferungStornieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.psaLieferungStornieren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "psakleidung",
+    "anker": [
+     "verwaltung-psa-livraison"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
+   },
+   "funktion": [
+    "BE|verwaltung|verwaltung-psa-livraison"
+   ],
+   "nach": [
+    "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
+   ]
+  },
+  {
    "id": "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:34",
+   "uhr": "2026-11-26T21:35",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -71693,7 +71848,7 @@
   {
    "id": "2026-11-26|projektmanager|ohne-r2|anschlaegeRepository.aendern#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:35",
+   "uhr": "2026-11-26T21:36",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -71926,7 +72081,7 @@
   {
    "id": "2026-11-26|gf|ohne-r2|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:36",
+   "uhr": "2026-11-26T21:37",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -72148,7 +72303,7 @@
   {
    "id": "2026-11-26|mitarbeiter|ohne-r2|chatRepository.senden#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:37",
+   "uhr": "2026-11-26T21:38",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m07"
@@ -72404,7 +72559,7 @@
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.praesenzVerlassen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:38",
+   "uhr": "2026-11-26T21:39",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -72639,7 +72794,7 @@
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeek#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:39",
+   "uhr": "2026-11-26T21:40",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -72915,7 +73070,7 @@
   {
    "id": "2026-11-26|master|ohne-r2|global.globalDemoDeaktivieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:40",
+   "uhr": "2026-11-26T21:41",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -73186,7 +73341,7 @@
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|baremRepository.wechseln#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:41",
+   "uhr": "2026-11-26T21:42",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -73466,7 +73621,7 @@
   {
    "id": "2026-11-26|fuhrpark|ohne-r2|fuhrparkRepository.zuordnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:42",
+   "uhr": "2026-11-26T21:43",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -73716,7 +73871,7 @@
   {
    "id": "2026-11-26|teamleiter|ohne-r2|kanalRepository.pinnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:43",
+   "uhr": "2026-11-26T21:44",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -73965,7 +74120,7 @@
   {
    "id": "2026-11-26|lohn|ohne-r2|bueroRepository.bearbeiten#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:44",
+   "uhr": "2026-11-26T21:45",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -74228,7 +74383,7 @@
   {
    "id": "2026-11-26|lohn|ohne-r2|lohnEinstellungenRepository.setzen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:45",
+   "uhr": "2026-11-26T21:46",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -74474,7 +74629,7 @@
   {
    "id": "2026-11-26|verwaltung|ohne-r2|notificationsRepository.ablaufGesagt#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:46",
+   "uhr": "2026-11-26T21:47",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -74709,7 +74864,7 @@
   {
    "id": "2026-11-26|master|ohne-r2|bilanzRepository.wochenbildVormerken#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:47",
+   "uhr": "2026-11-26T21:48",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -74970,7 +75125,7 @@
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|unterkunftRepository.tagSetzen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:48",
+   "uhr": "2026-11-26T21:49",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -75209,7 +75364,7 @@
   {
    "id": "2026-11-26|teamleiter|ohne-r2|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:49",
+   "uhr": "2026-11-26T21:50",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -75473,7 +75628,7 @@
   {
    "id": "2026-11-26|master|ohne-r2|zeitbefundNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:50",
+   "uhr": "2026-11-26T21:51",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -75731,7 +75886,7 @@
   {
    "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.ablehnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:51",
+   "uhr": "2026-11-26T21:52",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -75971,7 +76126,7 @@
   {
    "id": "2026-11-26|teamleiter|ohne-r0|kanalRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:52",
+   "uhr": "2026-11-26T21:53",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -76184,7 +76339,7 @@
   {
    "id": "2026-11-26|verwaltung|ohne-r2|verwaltungRepository.psaArtikelAusgabeBuchen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:53",
+   "uhr": "2026-11-26T21:54",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -76431,7 +76586,7 @@
   {
    "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaLieferungStornieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:54",
+   "uhr": "2026-11-26T21:55",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -76667,7 +76822,7 @@
   {
    "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:55",
+   "uhr": "2026-11-26T21:56",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -76902,7 +77057,7 @@
   {
    "id": "2026-11-26|master|rueckweg|global.globalDemoAktivieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:56",
+   "uhr": "2026-11-26T21:57",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -77107,7 +77262,7 @@
   {
    "id": "2026-11-26|teamleiter|rueckweg|koordinationRepository.berichtGelesen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:57",
+   "uhr": "2026-11-26T21:58",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -77313,7 +77468,7 @@
   {
    "id": "2026-11-26|lohn|rueckweg|azkEinstellungenRepository.entscheiden#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:58",
+   "uhr": "2026-11-26T21:59",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -77521,7 +77676,7 @@
   {
    "id": "2026-11-26|material|rueckweg|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T21:59",
+   "uhr": "2026-11-26T22:00",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -77722,7 +77877,7 @@
   {
    "id": "2026-11-26|projektmanager|rueckweg|projekteRepository.nachtragErfassen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T22:00",
+   "uhr": "2026-11-26T22:01",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
