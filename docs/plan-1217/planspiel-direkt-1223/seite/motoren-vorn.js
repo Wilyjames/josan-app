@@ -100,7 +100,7 @@ const MOTV = (() => {
   K.forEach((_, i) => zeige(i));
   let haltNr = -1, ruhe = false, sig = '', akt = -2, reihe = [], lauf = 0;
   const pause = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 250 }) : f => setTimeout(f, 60);
-  const merk = () => [echtV(), AN.nr, R.laeuft, R.datenStand, S.fall, S.opt, S.zi, S.zh, S.zk, S.profil, AN.kmh, AN.ohnePreis, JSON.stringify(AN.geld), offen() === 4, typeof AUTO === 'undefined' ? '' : AUTO.st.z + '.' + AUTO.st.log.length + '.' + AUTO.st.lauf].join('|');
+  const merk = () => [echtV(), AN.nr, R.laeuft, R.datenStand, S.fall, S.opt, S.zi, S.zh, S.zd, S.zk, S.profil, AN.kmh, AN.ohnePreis, JSON.stringify(AN.geld), offen() === 4, typeof AUTO === 'undefined' ? '' : AUTO.st.z + '.' + AUTO.st.log.length + '.' + AUTO.st.lauf].join('|');
   /* „Jetzt“ und „Verlauf“ zeigen den echten Stand (R32) : Dort stehen die Zahlen, die ohne deine Annahmen gerechnet wurden. Mit ihnen gerechnet wird nur in Simulation und Vorschau.
      Kam während der Probe eine neue Lesung, gibt es für sie noch kein Ergebnis ohne Annahmen: Dann sagt das Schild, dass deine Probe darin steckt. Vorgänge, Fristen und Autopilot hängen nicht an Annahmen. */
   const MITAN = new Set([0, 1, 3, 4, 6, 7]), echtV = () => S.modus < 2 && !S.bezug; let echt = {}, echtD = null;

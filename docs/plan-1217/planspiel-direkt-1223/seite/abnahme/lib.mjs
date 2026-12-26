@@ -120,3 +120,8 @@ export async function bezugKern(T, weg, um, N) {
     return { wer: o.schritte[0].personId === wer, minuten: N, ankunft: b.fahrt.ankunft == null ? null : KERN.berlinTeile(b.fahrt.ankunft).uhr, spaet: w.beginn - e.segment.von, gerettet: o.minutenGerettet, verloren: D.zeit.minuten - o.minutenGerettet, gedeckt: o.lage.minutenGedeckt };
   }, [weg, um, N]);
 }
+/* Eine Welt, in der zwei Baustellen dieselbe Person verlangen: Seit bei Gleichstand die Person mit weniger offenen Punkten vorgeht, streitet sich in der Musterwoche niemand mehr.
+   Die Probe sucht dann einen Ausfall, der den Streit schafft, und setzt ihn als Annahme. Gibt die Nummer der Person zurück, oder -1. */
+export const streitSetzen = async (T) => { const n = 120;
+  for (let i = 0; i < n; i++) { let q = null; for (let k = 0; k < 200 && !q; k++) { q = await T.js(i => { const e = R.hole({ art: 'einzeln' }, { ...AN.s(), aus: [i] }, 1); return e ? { dp: e.l && e.doppelt ? e.doppelt.length : 0, weg: e.naiv ? e.naiv.weg : 0, mehr: e.naiv ? e.zusammen > e.naiv.summe : false } : null; }, i); if (!q) await T.p.waitForTimeout(40); }
+    if (q && q.dp && q.weg && q.mehr) { await T.js(i => act('anSetz:aus:' + i), i); await T.rechnet(240000); return i; } } return -1; };
