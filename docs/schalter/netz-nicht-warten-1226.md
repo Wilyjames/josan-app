@@ -1,0 +1,34 @@
+# netz:nicht_warten_1226 — un geste n'attend pas le réseau, et rien ne se perd en le fermant (Z3, 26.12.2026)
+
+**Clé** : `read_from["netz:nicht_warten_1226"] = "an"` — **livrée AUS** (absente). Client seulement ; aucune migration.
+**Empfehlung: an.**
+
+**Retour / Rückweg** : « aus » ou absente → l'attente d'hier (30 secondes).
+
+## Mesuré au banc (`scripts/netz-1226`, téléphone 390)
+
+- Tunnel, « Abweichung » meldée, app fermée après 4 secondes : **la saisie disparaissait**. Le geste relit d'abord sa liste ; cette lecture restait 30 secondes sans réponse, et rien n'était encore gardé.
+- La même fois, la cloche à la Qualitätsstelle se perdait aussi.
+- Réponse lente : le dialogue restait ouvert et figé jusqu'à 30 secondes.
+
+## Clé AN
+
+- La lecture d'un geste attend 2,5 secondes, puis prend la copie datée du téléphone, comme hors ligne. La date part avec l'écriture : si un collègue a écrit entre-temps, le serveur refuse, l'app relit et rejoue. Sa ligne reste.
+- L'écran est rendu après 3 secondes ; l'envoi continue derrière et l'écran dit « Noch nicht gesendet ».
+- Une cloche est gardée sur le téléphone avant de partir, et oubliée quand le serveur l'a. Rejouée, elle redemande qui doit l'entendre : une Panne dite sans réseau ne sonnait que chez une personne sur deux.
+- Dans un tunnel, le mois clos se juge comme sans réseau : la copie datée de l'appareil, et le mois en cours (il ne ferme qu'après sa fin) est ouvert. Avant, une Panne était refusée après 30 secondes, « Monatsabschluss nicht gelesen », et le texte écrit était perdu. Un mois passé sans copie reste fermé.
+
+- La personne ferme l'app pendant une réponse lente : au moment où l'app passe en arrière-plan, la suite du geste (cloche, ligne du Verlauf) se dépose sur l'appareil. Avant, la demande arrivait et personne n'était prévenu.
+
+## Sans la clé, corrigé tout de suite
+
+- Une réponse après 30 secondes ne dit plus « Nicht gespeichert » alors que la saisie est arrivée ou attend dans la file.
+- « Meine Meldungen » ne dit plus « Gesendet am … » tant que la demande est encore sur le téléphone.
+- Une ligne du Verlauf gardée dans le tunnel repart dès que la saisie est passée, et non à la prochaine ouverture.
+- Le dialogue « Abweichung melden » n'attend plus le rechargement de la liste pour se fermer.
+
+## Ce que la clé ne change pas
+
+Sans copie datée sur le téléphone, ou après un refus pour collision : l'attente d'avant (on n'écrit jamais une liste vide par-dessus). Les photos et documents suivent leur propre file.
+
+Bancs : `src/lib/__tests__/netz-nicht-warten-1226.test.js`, `src/modules/notifications/__tests__/vorab-depot-1226.test.js`.

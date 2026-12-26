@@ -23,7 +23,7 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { liveSpurJournal } from "./liveSpur1225.js"; import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js"; import { personOhneWert } from "./verlaufPersonWert.js"; import { pontGemeldet } from "./vernetzung/pontHoerer.js";   /* LOT 56 : le pont (clé vernetzung:pont_1218, AUS : oreille vide) */
+import { liveSpurJournal } from "./liveSpur1225.js"; import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus, aufRejeu } from "./storage.js"; import { personOhneWert } from "./verlaufPersonWert.js"; import { pontGemeldet } from "./vernetzung/pontHoerer.js";   /* LOT 56 : le pont (clé vernetzung:pont_1218, AUS : oreille vide) */
 import { queryClient } from "../data/queryClient.js"; import { verlaufGanzAus } from "./verlaufGanzAus.js";   import { verlaufTeilenAnmelden } from "./verlaufTeilen.js"; verlaufTeilenAnmelden(queryClient);   // HOTFIX 15.11 (propriétaire) : le journal entier, éteint par read_from["verlauf:ganz"]
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js"; import { autorAnzeige } from "../modules/anschlaege/autorAnzeige.js";   // AUD-E1 (05.11.2026) : l'auteur du journal n'est jamais une adresse
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, tabelleGezielt, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
@@ -1346,7 +1346,7 @@ function verlaufNachholenBald() {
   verlaufNachholen().then((n) => { if (!n) verlaufRejeuSperreBis = Date.now() + VERLAUF_REJEU_PAUSE_MS; },
     () => { verlaufRejeuSperreBis = Date.now() + VERLAUF_REJEU_PAUSE_MS; }).finally(() => { verlaufRejeuLaeuft = false; });
 }
-try { if (typeof window !== "undefined" && window && typeof window.addEventListener === "function") window.addEventListener("online", () => { verlaufRejeuSperreBis = 0; verlaufNachholenBald(); }); } catch { /* hors navigateur */ }
+try { if (typeof window !== "undefined" && window && typeof window.addEventListener === "function") window.addEventListener("online", () => { verlaufRejeuSperreBis = 0; verlaufNachholenBald(); }); } catch { /* hors navigateur */ } try { if (typeof aufRejeu === "function") aufRejeu(() => { setTimeout(() => { verlaufRejeuSperreBis = 0; verlaufNachholenBald(); }, 2000); }); } catch { /* banc sans cette porte */ }   // Z3 26.12 : nach dem Tunnel meldet das Telefon kein « online » ; die Eingabe war angekommen, ihre Zeile wartete bis zum nächsten Öffnen
 
 /** Ce qui attend encore d'être écrit au journal — pour le dire, et pour les
  *  bancs. Jamais pour décider : le Verlauf ne commande rien. */

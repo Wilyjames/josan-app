@@ -61,6 +61,7 @@ export async function abspielen({ uid, senden, jetzt = Date.now() } = {}) {
   const bleibt = [], dran = [];
   for (const e of alle) {
     if (e.uid !== uid) { bleibt.push(e); continue; }
+    if (e.vorab && (VORAB_LEBT.has(e.vorab) || jetzt - Number(e.am || 0) < VORAB_RUHE_MS)) { bleibt.push(e); aus.offen++; continue; }   // Z3 26.12 : ihr eigenes Senden läuft noch (hier oder in einem anderen Fenster)
     if (jetzt - Number(e.am || 0) > WS_FRIST_MS) { aus.verworfen++; continue; }
     dran.push(e);
   }
@@ -71,7 +72,7 @@ export async function abspielen({ uid, senden, jetzt = Date.now() } = {}) {
   const spielen = async (lot) => {
     if (panne) { aus.offen += lot.length; bleibt.push(...lot); return; }
     let r;
-    try { const l = lot.flatMap((e) => e.liste); r = await (lot[0].karte ? senden(l, lot[0]) : senden(l)); }
+    try { const l = lot.flatMap((e) => e.liste); r = await (lot[0].karte || lot[0].vorab ? senden(l, lot[0]) : senden(l)); }
     catch (err) { r = { error: { message: String((err && err.message) || err) } }; }
     if (!r || !r.error) {
       aus.gesendet += lot.length;
@@ -88,12 +89,13 @@ export async function abspielen({ uid, senden, jetzt = Date.now() } = {}) {
   };
   for (let i = 0; i < dran.length;) {
     const lot = [dran[i++]]; let zahl = lot[0].liste.length;
-    while (i < dran.length && !dran[i].karte === !lot[0].karte && zahl + dran[i].liste.length <= WS_LOT) { zahl += dran[i].liste.length; lot.push(dran[i++]); }
+    while (i < dran.length && !dran[i].karte === !lot[0].karte && !dran[i].vorab === !lot[0].vorab && zahl + dran[i].liste.length <= WS_LOT) { zahl += dran[i].liste.length; lot.push(dran[i++]); }
     await spielen(lot);
   }
   // Was während des Nachspielens neu gemerkt wurde, bleibt erhalten.
   const neu = lesen().filter((e) => !alle.some((a) => a.uid === e.uid && a.am === e.am && JSON.stringify(a.liste) === JSON.stringify(e.liste)));
-  schreiben([...bleibt, ...neu].slice(-WS_MAX));
+  const nochDa = new Set(lesen().map((e) => e.vorab).filter(Boolean));   // eine vorgemerkte, die inzwischen angekommen ist, steht nicht wieder auf
+  schreiben([...bleibt.filter((e) => !e.vorab || nochDa.has(e.vorab)), ...neu].slice(-WS_MAX));
   return aus;
 }
 
@@ -215,6 +217,7 @@ export async function rueckzugAbspielen({ uid, ruecknehmen, jetzt = Date.now() }
   const bleibt = []; let probe = WS_TEILEN;   // 23.12.2026 (A5) : une panne arrête le passage ; un 500, après huit
   for (const e of alle) {
     if (e.uid !== uid) { bleibt.push(e); continue; }
+    if (e.vorab && (VORAB_LEBT.has(e.vorab) || jetzt - Number(e.am || 0) < VORAB_RUHE_MS)) { bleibt.push(e); aus.offen++; continue; }   // Z3 26.12 : ihr eigenes Senden läuft noch (hier oder in einem anderen Fenster)
     if (jetzt - Number(e.am || 0) > WS_FRIST_MS) { aus.verworfen++; continue; }
     if (probe <= 0) { aus.offen++; bleibt.push(e); continue; }
     let r;
@@ -258,3 +261,21 @@ export function gestenRueckzugVergessen(ids) {
   const neu = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String)); const alle = gestenLesen(); if (!neu.size || !alle.some(istRueckzug)) return;
   gestenSchreiben(alle.map((e) => (e.geste.startsWith("zurueckziehen") ? { ...e, geste: "zurueckziehenAlle", args: [[].concat(e.args[0]).filter((i) => !neu.has(String(i)))] } : e)).filter((e) => !e.geste.startsWith("zurueckziehen") || e.args[0].length));
 }
+
+// ------------------------------------------------------------
+//  26.12.2026 (Z3, netz:nicht_warten_1226) — VORGEMERKT : die Glocke liegt hier, WÄHREND sie gesendet wird (vorabDepot1226.js). Kommt ihr Senden zu einem Ende,
+//  geht sie ; ist die App vorher zu, spielt das nächste Öffnen sie nach. Bis VORAB_RUHE_MS lässt das Nachspielen sie in Ruhe : ihr Senden läuft vielleicht noch in einem anderen Fenster (doppelt gesendet schriebe der Server trotzdem nur eine Zeile).
+// ------------------------------------------------------------
+export const VORAB_RUHE_MS = 5_000;
+const VORAB_LEBT = new Set();
+/** → die Marke, oder null (Gerät ohne Speicher, Warteschlange halb voll : die Wartenden gehen vor). */
+export function vorabMerken(uid, liste, jetzt = Date.now()) {
+  const alle = lesen(); if (!uid || !liste.length || alle.length >= WS_MAX / 2) return null;
+  const vorab = `${jetzt.toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  const ids = new Set(liste.map((n) => String(n.id))); // dieselbe Glocke, die schon wartet : die neue Fassung tritt an ihre Stelle
+  schreiben([...alle.filter((e) => !(e.uid === uid && e.vorab && !VORAB_LEBT.has(e.vorab) && e.liste.every((n) => ids.has(String(n.id))))), { uid, am: jetzt, liste, vorab }]); VORAB_LEBT.add(vorab); return vorab;
+}
+/** Das Senden ist zu Ende. `bleibt` : das Netz fehlte ; die Glocke wartet, und nur das Nachspielen fasst sie noch an. */
+export function vorabWeg(vorab, bleibt = false) { if (!vorab) return; VORAB_LEBT.delete(vorab); if (bleibt) return; const alle = lesen(), neu = alle.filter((e) => e.vorab !== vorab); if (neu.length !== alle.length) schreiben(neu); }
+/** Nur für Bancs : die App wurde geschlossen (der Speicher bleibt, das laufende Senden nicht). */
+export function _vorabAppZu() { VORAB_LEBT.clear(); }
