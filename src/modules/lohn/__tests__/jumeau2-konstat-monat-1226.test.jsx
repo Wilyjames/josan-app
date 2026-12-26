@@ -8,7 +8,7 @@ import { setDurchfuehrung } from "../../../lib/woche.js";
 import { durchfuehrungRepository as repo } from "../../durchfuehrung/repository.js";
 import { nachweisMonat } from "../nachweis.js";
 import { konstatOffenImMonat } from "../logic.js";
-import { konstatOffenListe, konstatWochen, konstatFeststellen, konstatZuruecknehmen, namenMitZahl, konstatMonate, startMonat, wochenStuecke } from "../konstatMonat1226.js";
+import { konstatOffenListe, konstatWochen, konstatFeststellen, konstatZuruecknehmen, namenMitZahl, konstatMonate, startMonat, wochenStuecke, ohneZusageWochen, ohneZusageAlle } from "../konstatMonat1226.js";
 import KonstatMonat from "../components/KonstatMonat.jsx";
 import { welt, einsaetzeVon, SD, MA_A, MA_B, WOCHE_TAG } from "./e2b-welt.js";
 
@@ -52,9 +52,17 @@ describe("Lohn-Monat : bestätigte Schichten ohne Feststellung", () => {
   });
   it("der Lohn-Monat geht mit dem ältesten offenen Monat auf ; abgeschlossene und der laufende Monat ziehen nicht", () => {
     const e = (d) => ({ date: new Date(d) }), l = [e("2026-11-20T12:00:00"), e("2026-10-05T12:00:00"), e("2026-11-21T12:00:00"), e("2026-12-02T12:00:00")];
-    expect(konstatMonate(l, {})).toEqual([{ monat: "2026-10", n: 1 }, { monat: "2026-11", n: 2 }, { monat: "2026-12", n: 1 }]);
+    expect(konstatMonate(l, {})).toEqual([{ monat: "2026-10", n: 1, k: 1 }, { monat: "2026-11", n: 2, k: 2 }, { monat: "2026-12", n: 1, k: 1 }]);
     expect(startMonat(konstatMonate(l, {}), "2026-12")).toBe("2026-10"); expect(startMonat(konstatMonate(l, { "2026-10": { status: "geschlossen" } }), "2026-12")).toBe("2026-11");
     expect(startMonat(konstatMonate(l.slice(3), {}), "2026-12")).toBe(null);
+  });
+  it("Schichten ohne Zusage : Vergangenes je Woche und Person, Absagen getrennt ; sie zählen im Monat mit, bestimmen aber nicht den Einstieg", () => {
+    const e = (id, d, x = {}) => ({ id, name: MA_A.name, maId: MA_A.id, weekTag: "w1", unbestaetigt: true, date: new Date(`${d}T12:00:00`), ...x });
+    const l = [e("a", "2026-11-20"), e("b", "2026-11-19"), e("c", "2026-11-19", { name: MA_B.name, maId: MA_B.id }), e("d", "2026-11-18", { unbestaetigt: false }), e("f", "2026-12-28"), e("g", "2026-10-02")], statusMap = new Map([["c", { st: "abgelehnt" }]]);
+    const r = ohneZusageWochen({ einsaetze: l, monat: "2026-11", statusMap, heute: "2026-12-26" });
+    expect(r.nein.map((x) => x.id)).toEqual(["c"]); expect(r.wochen).toHaveLength(1); expect(r.wochen[0].personen).toHaveLength(1); expect(r.wochen[0].personen[0].l).toHaveLength(2);
+    expect(ohneZusageWochen({ einsaetze: l, monat: "2026-12", statusMap, heute: "2026-12-26" }).wochen).toEqual([]);
+    const m = konstatMonate([l[0]], {}, ohneZusageAlle({ einsaetze: l, statusMap, heute: "2026-12-26" })); expect(m).toEqual([{ monat: "2026-10", n: 1, k: 0 }, { monat: "2026-11", n: 3, k: 1 }]); expect(startMonat(m, "2026-12")).toBe("2026-11");
   });
   it("der Monat in Wochenstücken : lückenlos, nie über eine Woche hinaus", () => {
     expect(wochenStuecke("2026-12-01", "2026-12-26")).toEqual([{ ab: "2026-12-01", bis: "2026-12-06" }, { ab: "2026-12-07", bis: "2026-12-13" }, { ab: "2026-12-14", bis: "2026-12-20" }, { ab: "2026-12-21", bis: "2026-12-26" }]);
