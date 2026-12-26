@@ -47,3 +47,5 @@
 .shell .content .kf-effizienz:not(#_):not(#_)>.fns{margin-top:.25rem}
 /* Akte im Dunkeln : « Audit-Probe » ist der Hauptknopf und bleibt golden wie im Hellen ; die Nebenknöpfe sind ruhig */
 [data-theme=dark] .akt-mehr[data-anker="akte.audit-probe-starten"]:not(:disabled){border-color:var(--akzent);background:var(--akzent);color:var(--akzent-tinte)}
+/* Mein Zwilling : « Vertretung » neben den Signalen ist so hoch wie ihr Inhalt */
+.shell .content .tb-mzf .tb-mzf-neben{align-items:start}
