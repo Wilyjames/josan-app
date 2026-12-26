@@ -51890,35 +51890,6 @@
    ]
   },
   {
-   "id": "bestaetigung_roh",
-   "name": "Roh",
-   "profil": "einsatzleiter",
-   "ausloeser": "Ein Geste im Schirm ZusagenNachziehen.jsx",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Roh: Zusagen Folgen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Roh: Zusagen Folgen"
-      }
-     ],
-     "profil": "einsatzleiter",
-     "gesteId": "scan.src/modules/bestaetigung/zusagenUmzug1226.js:40",
-     "geste": "src/modules/bestaetigung/zusagenUmzug1226.js:40",
-     "schirm": "src/modules/einsatzsteuerung/components/ZusagenNachziehen.jsx:38",
-     "bereich": "bestaetigung",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1101",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    }
-   ]
-  },
-  {
    "id": "data_planungrepositoryroh",
    "name": "planung Repository Roh",
    "profil": "einsatzleiter",
