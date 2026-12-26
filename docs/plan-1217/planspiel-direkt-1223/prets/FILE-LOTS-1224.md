@@ -1393,3 +1393,4 @@ b8e6ff4b51fbd06900583a3766d620c25dbb9e5d | c4/stadt-kontrolle-pm-1224 (LOTS-VILL
 | 17:24 | c120626dc0f | zug67c-artikel-1226 = Zug 67c : Wily hält der/die/das vor einem Wort nicht mehr für ein Fürwort, eine ganze Frage bleibt ganz @ ecda50f5356 |
 
 - **À poser** · **Z4** · `2f53282b010e739cbe4ba993ef0a9fc05c82524d` (`c4/z4-verfuegbarkeit-1226`, sur ecda50f5356) · **« Wer ist da? », la partie serveur.** Migration `20261226011500_verfuegbarkeit_woche_1226` avec son inverse : deux tables, trois portes, tâche « Austritt eintragen », Verlauf, temps réel. À rejouer au TEST (elle remplace la version de 17:38), puis en production. Clé de l'app : `plan:verfuegbarkeit_woche_1226`, éteinte. PGlite 17 sur 17, gardes des migrations 881 verts.
+| 17:53 | 2ccb194f224 | zug68-stadt-1226 = Zug 68 : die Stadt @ af7aa2909ed |
