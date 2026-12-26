@@ -930,7 +930,7 @@
      "cible": "team_anforderung_antworten (team_anforderung_empfaenger.antwort/status/beantwortet_am, verlauf)"
     }
    ],
-   "ecran": "MA-App › Heute › Für dich (src/modules/maHeute/components/FuerDichPlatz.jsx:15) ; MA-Chat (src/modules/chat/components/MaChatSchichten.jsx:865)",
+   "ecran": "MA-App › Heute › Für dich (src/modules/maHeute/components/FuerDichPlatz.jsx:15) ; MA-Chat (src/modules/chat/components/MaChatSchichten.jsx:863)",
    "bouton": "Senden / Gesehen / Bestätigen / Ablehnen / Gelesen & verstanden",
    "declencheur": "clic",
    "suivants": [],

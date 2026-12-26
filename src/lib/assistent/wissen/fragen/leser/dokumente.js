@@ -7,6 +7,7 @@ import { ketteFuer, MAILLON_STAND } from "../../../../audit/auditMappe.js";
 import { zeigerBeweisend, zeigerOffen } from "../../../../dokument/register.js";
 import { ABTEILUNGEN, abteilungenFuer } from "../../../../../modules/dokumentation/logic.js";
 import { satz, zahlWort, datum, txt, liste, tagVon, einmal, zeitraum, inZeit, istOrt, rueckfrage, nichtGelesen, wochenIn, wochenJeBaustelle, plusTage } from "../werkzeug.js";
+import { postfachLn } from "../../../../../modules/dateien/logic.js"; import { isoDay } from "../../../../dates.js";
 import { verlaufZeile, istAenderung } from "./planung.js";
 import { abteilungIn } from "./koordination.js";
 import { imBereichVerwaltung } from "../../verlaufVerwaltung1224.js";
@@ -50,10 +51,24 @@ const KENNUNG = /^[a-z0-9:_-]*(?:\d|[-_:])[a-z0-9:_-]*$|^[a-z]{2,}[a-z0-9_]*:\S|
 const vwZeile = (x, e) => { const n = betroffen(x, e), ref = n || (KENNUNG.test(txt(e.ref)) && !/^kw ?\d+$/i.test(txt(e.ref)) ? "" : txt(e.ref)); return verlaufZeile({ ...e, ref: [ref, e.von ? `Urlaub ${datum(e.von)}${e.bis && e.bis !== e.von ? ` bis ${datum(e.bis)}` : ""}` : ""].filter(Boolean).join(", ") }); };
 const VW_THEMA = [[/urlaub/i, "Urlaub"], [/schulung|unterweisung/i, "Schulungen"], [/psa|schutzkleidung|schutzausrüstung/i, "PSA"], [/unterkunft|quartier/i, "Unterkunft"], [/dokument|nachweis|unterlage|papier/i, "Dokumente"]];
 
+/** K7 26.12 (Z0, r24 ; COORD : Wily sagt, was der Schirm der Person zeigt, nicht mehr) : die Einsatzleitung hat die Audit-Mappe nicht, aber das Baustellen-Postfach. Dieselbe Rechnung wie dort (postfachLn) : je Einsatztag der Leistungsnachweis. */
+function ausPostfach(x) {
+  const ziel = { view: "postfach" }, M = x.q.lnMagazin, z = x.f.baustelle && !x.f.zeit.genannt ? null : zeitraum(x.f), je = new Map();
+  for (const w of z ? wochenIn(x, z) : x.weeks) liste(w && w.blocks).forEach((b, bi) => {
+    const ort = liste(b && b.titles).map(txt).find((t) => t && istOrt(x, t)); if (!ort) return;
+    for (const t of postfachLn(w, bi, M.lnState, M.dokumente).tage) { const iso = t.dd ? isoDay(t.dd) : ""; if (!iso || t.storniert || iso >= x.heute || (z && !inZeit(iso, z))) continue; const e = je.get(ort) || { ort, n: 0, ln: [] }; e.n += 1; if (!t.ln) e.ln.push(iso); je.set(ort, e); }
+  });
+  const l = [...je.values()].sort((a, b) => b.ln.length - a.ln.length || a.ort.localeCompare(b.ort)), fehlt = l.filter((e) => e.ln.length), wo = [z ? z.wort : "", x.f.baustelle || ""].filter(Boolean).join(", "), grenze = "So steht es im Baustellen-Postfach, für Tage bis gestern. Weitere Unterlagen prüft das Qualitätsmanagement.";
+  if (!l.length) return satz(`${wo}: Bis gestern war dort kein Einsatztag, für den ein Papier fehlen kann.`, [], { ziel, grenze });
+  const tage = (e) => { const t = [...e.ln].sort(); return `${t.slice(-6).map(datum).join(", ")}${t.length > 6 ? ` und ${zahlWort(t.length - 6, "früherer Tag", "frühere Tage")}` : ""}`; }, n = fehlt.reduce((s, e) => s + e.ln.length, 0);
+  return satz(n ? `${wo}: ${zahlWort(n, "Leistungsnachweis fehlt", "Leistungsnachweise fehlen")}.` : `${wo}: Kein Leistungsnachweis fehlt.`, fehlt.map((e) => ({ text: `${e.ort}: ${tage(e)}`, ziel })), { ziel, grenze });
+}
+
 export const DOKUMENTE = {
   "dok-f1": {
-    titel: "Fehlende Dokumente", quelle: "Audit-Mappe (Nachweise je Baustelle)", braucht: ["dokMappe", "plan"], auch: ["auditmappe"],
+    titel: "Fehlende Dokumente", quelle: "Audit-Mappe (Nachweise je Baustelle)", braucht: ["dokMappe", "plan"], auch: ["auditmappe"], ansichtFrei: ["einsatzleiter"], brauchtFuer: { einsatzleiter: ["lnMagazin", "plan"] },
     leser(x) {
+      if (x.drole === "einsatzleiter") return ausPostfach(x);
       const Q = x.q.dokMappe, ziel = { view: "auditmappe" }, alle = liste(baustellenAusWochen(Q.weeks));
       const wochen = wochenJeBaustelle(Q.weeks, (l) => liste(baustellenAusWochen(l)).map((b) => b.aNummer)), kette = (b) => ketteFuer(b, wochenBefunde({ ...Q, weeks: wochen(b.aNummer), aNummer: b.aNummer, stichtag: x.heute, jetzt: x.jetzt }));
       const fehlend = (k) => k.glieder.filter((g) => g.stand === MAILLON_STAND.FEHLT), offen = (k) => k.glieder.filter((g) => g.stand === MAILLON_STAND.UNGEMESSEN).map((g) => g.wort);

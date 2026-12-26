@@ -5,6 +5,7 @@ export const quellen = () => ({
     { baustelle: "Bahnhof Muster", weekTag: "KW51", nachrichten: [m("2026-12-14T08:00:00Z", "Max Muster"), m("2026-12-15T08:00:00Z", "Max Muster"), m("2026-12-15T09:00:00Z", "planung@beispiel.invalid", "einsatzleiter"), m("2026-12-16T07:30:00Z", "Max Muster")] },
     { baustelle: "Gleis Beispiel", weekTag: "KW51", nachrichten: [m("2026-12-15T21:00:00Z", "Beispiel Ben")] },
   ],
+  planWa: {}, aushang: null,   // S2 25.12 : Versand per WhatsApp und Schwarzes Brett, hier leer
   maNachrichten: [],   // Z0 24.12 : die Mitarbeiter-Nachrichten, hier keine ungelesen
   chatFaeden: { abteilungen: ["lohn", "verwaltung"], faeden: [
     { konvId: "a_lohn_1", abteilungId: "lohn", abteilung: "Lohnbuchhaltung", wer: "Max Muster", maId: "m1", letzteTs: "2026-12-16T05:00:00.000Z", vomBuero: false, letzterText: "GEHEIM" },

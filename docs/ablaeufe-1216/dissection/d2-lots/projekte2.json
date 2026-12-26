@@ -32,12 +32,17 @@
    ]
   },
   "src/modules/projekte/lvVerbrauchLauf1213.js": {
-   "lignes": 22,
+   "lignes": 29,
    "tranches": [
     [
      1,
      22,
      "Passage navigateur de la famille lv-verbrauch (appelé par LvWaechter.jsx:45 sous business:lv_verbrauch_alarm_1213) : si business:lv_alarm_server_1213 AN et waechter_uhr aktiv → rend la main au job serveur n3_lv_verbrauch_ticken (pg_cron 05:23 UTC) ; sinon sendeAlle des cloches nouvelles (l.19) et raeumeAuf de celles qui ne sont plus dues (l.20). Écriture de cloches automatique, sans niveau d'autonomie lu."
+    ],
+    [
+     23,
+     29,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : verbrauchLauf reçoit `tor` (waechterTor) ; le lot restant se calcule DANS le passage, un seul passage à la fois ; sans tor, le chemin d'hier. Aucune écriture nouvelle."
     ]
    ]
   },
@@ -461,10 +466,10 @@
   {
    "id": "projekte.lvVerbrauchGlocke",
    "titre_de": "LV-Verbrauch-Glocke senden und aufräumen (geleistet + LN + offene RE ≥ Schwelle)",
-   "fichier_ligne": "src/modules/projekte/lvVerbrauchLauf1213.js:19",
+   "fichier_ligne": "src/modules/projekte/lvVerbrauchLauf1213.js:23",
    "appels": [
-    "src/modules/projekte/lvVerbrauchLauf1213.js:19",
-    "src/modules/projekte/lvVerbrauchLauf1213.js:20"
+    "src/modules/projekte/lvVerbrauchLauf1213.js:23",
+    "src/modules/projekte/lvVerbrauchLauf1213.js:24"
    ],
    "autres_lieux": [
     "src/modules/projekte/components/LvWaechter.jsx:45",
@@ -495,7 +500,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/lvVerbrauchLauf1213.js:19",
+     "ou": "src/modules/projekte/lvVerbrauchLauf1213.js:23",
      "quoi": "« LV fast verbraucht — Nachtrag prüfen » (wichtig) / « Leistung über dem LV — Nachtrag beantragen » (kritisch)",
      "devrait": false
     }
@@ -515,7 +520,7 @@
    "stufen": {
     "1": {
      "tut": "Cloche lv_alarm (wichtig/kritisch) au projektmanager et à la chefin",
-     "pfad": "src/modules/projekte/lvVerbrauchLauf1213.js:19"
+     "pfad": "src/modules/projekte/lvVerbrauchLauf1213.js:23"
     },
     "2": {
      "tut": "Proposer le Nachtrag chiffré (nachtragVorschlagAusLos, lvLose.js:220) dans Mein Zwilling",
@@ -2640,7 +2645,7 @@
    "weiter_ausloesung": [
     {
      "ablauf": "projekte.ablauf.nachtragBeantragen",
-     "wie": "automatisch src/modules/projekte/lvVerbrauchLauf1213.js:19 (cloche, ziel view projekte) — l'Antrag lui-même reste un clic",
+     "wie": "automatisch src/modules/projekte/lvVerbrauchLauf1213.js:23 (cloche, ziel view projekte) — l'Antrag lui-même reste un clic",
      "brancher": "à niveau ≥ 4, poser le Nachtrag erfasst chiffré (lvLose.js:220 nachtragVorschlagAusLos ; nachtragModell.js:242 ntVorschlag) sous projekte.ablauf.nachtragBeantragen"
     }
    ],
@@ -2662,7 +2667,7 @@
    ],
    "endSignal": {
     "was": "cloche lv-verbrauch:<projekt>:<los>:<rôle> (wichtig/kritisch) au projektmanager et à la chefin",
-    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:19",
+    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:23",
     "soll": ""
    }
   },
@@ -2813,7 +2818,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloches lv_alarm / lv-verbrauch / mehrleistung_gemeldet / mehrleistung_bestaetigt",
-    "erkannt": "src/modules/projekte/lvVerbrauchLauf1213.js:19 ; src/modules/projekte/nachtragTerrainRepository.js:61 ; src/modules/projekte/nachtragTerrainRepository.js:149",
+    "erkannt": "src/modules/projekte/lvVerbrauchLauf1213.js:23 ; src/modules/projekte/nachtragTerrainRepository.js:61 ; src/modules/projekte/nachtragTerrainRepository.js:149",
     "brancher": ""
    },
    "schritte": [
@@ -3337,7 +3342,7 @@
   },
   {
    "was": "Cloche lv-verbrauch : le navigateur se tait quand le job serveur mène (pas de double émission) ; plafond 500 cloches par passage serveur",
-   "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:13-15 ; supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:18"
+   "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:15-17 ; supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:18"
   },
   {
    "was": "Variante acceptée : seulement nachtrag_entscheiden (GF) ; plan réel inchangé par l'acceptation",

@@ -32,7 +32,7 @@ export function maSakraAnsicht(store, { michId = null, michName = "", baustelle 
     const mein = m.vonId ? !!(michId && m.vonId === michId) : !!(michName && m.vonName === michName);
     const ref = m.schichtRef || m.baustelleRef;
     return {
-      id: m.id, mein, erste, tag: neuerTag ? tag : null, zeit: uhrzeit(m.ts),
+      id: m.id, mein, erste, tag: neuerTag ? tag : null, zeit: uhrzeit(m.ts), am: m.ts || null,
       wer: mein ? "Du" : m.vonName, rolle: rolleLabel(m.vonRolle), farbe: senderFarbe(m.vonRolle),
       text: m.text, anhaenge: (Array.isArray(m.dateien) ? m.dateien : []).map(fadenAnhangVon).filter(Boolean), bezug: ref && ref.baustelle ? String(ref.baustelle) : null,
     };

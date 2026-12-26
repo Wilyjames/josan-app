@@ -22,6 +22,7 @@ export function bueroIch(roh, { drole = null, ich = null, bekannt = false } = {}
   if (hat("\\b(?:team|leute|mitarbeiter|kolleg\\w*|kunden?|baustellen?|abteilung|alle|jeder|aufgaben?|termine?|anfragen|nachrichten|chat|passwort|profil|rolle|rechte)\\b") || hat("(?:^|\\s)(?:trag|setz|lösch|änder|plan|schick|schreib|sende|zeig\\s+mir\\s+(?:alle|die))\\p{L}*(?![\\p{L}])")) return null;
   if (drole === "lnb" && hat("\\b(?:nachweise?|leistungsnachweise?|lns?|zettel)\\b")) return null;   // S1 25.12 : beim LN-Management sind « meine Nachweise » die Leistungsnachweise
   if (hat("\\b(?:ge|be|un\\w*)antwortet\\w*|\\b(?:entschieden|bearbeitet|freigegeben|freigeben|genehmigen)\\b")) return null;   // A6 : « welche urlaub ich noch nicht geantwortet » : die Anträge auf dem eigenen Tisch, nicht der eigene Urlaub
+  if (hat("\\burlaubs\\s?antr\\w*") && hat("\\b(?:entscheid\\w*|genehmig\\w*|warte\\w*)\\b")) return null;   // Z0 s36 : « welche Urlaubsanträge warten auf meine Entscheidung » : die der anderen
   if (hat("\\bsoll[\\s/-]*(?:und\\s+)?ist\\b")) return null;   // A5 : « stunden soll ist probeheim, wo steh ick » : das Projekt, nicht die eigenen Stunden
   const z = (m = R(`(?:^|\\s)(${ZEIT})(?![\\p{L}])`).exec(t)) ? schoen(m[1]) : "", dort = dortHin(drole);
   const keine = (frage) => ({ kopf: "Zu deinem Konto finde ich keine Personalakte. Deshalb zeige ich dir hier keine eigenen Stunden, Schichten oder Urlaubstage.", frage: `Soll ich ${dort} fragen?`, chips: [chip("Ja, fragen", `Frag ${dort}: ${frage}`)] });

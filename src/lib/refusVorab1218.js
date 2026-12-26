@@ -95,11 +95,14 @@ export const REGEL = Object.freeze({
     if (k && typeof k === "object" && Object.keys(k).length && k[BAUTAGEBUCH_KARTE] !== "an") return false;   // carte lue, module éteint
     return recht(alsPerson(q), "baustellen.write");
   },
-  MA_KONTO: (q) => { const a = q.akteur(); return a ? maSitzung(a) : null; },
+  // 26.12.2026 (prod, 01:05 : un 403 sur arbeitsunfaelle_eigene) : un compte du BUREAU ouvre l'app du Mitarbeiter. La session y est « mitarbeiter », le
+  // compte non, et le serveur juge le compte (profiles.role). `kontoRolle` (App.jsx) le dit ; absente = la session, comme avant.
+  MA_KONTO: (q) => { const a = q.akteur(); return a ? maSitzung(a) && (!a.kontoRolle || a.kontoRolle === "mitarbeiter") : null; },
   // SRV1 : verbandbuch_lesen = arbeitsunfall_an ET hat_recht_fuer(ich, 'lesen.verbandbuch') (20261113432240)
   VERBANDBUCH: (q) => (karteAus(q, UNFALL_KARTE) ? false : recht(alsPerson(q), "lesen.verbandbuch")),
   // SRV1 : arbeitsunfaelle_eigene = arbeitsunfall_ich : arbeitsunfall_an ET team_ma_konto (20261113432240)
-  UNFALL_EIGEN: (q) => (karteAus(q, UNFALL_KARTE) ? false : REGEL.MA_KONTO(q)),
+  //   … et une fiche liée au compte (mitarbeiter_id) : sans elle, `kontoOhneAkte` (App.jsx)
+  UNFALL_EIGEN: (q) => (karteAus(q, UNFALL_KARTE) || (q.akteur() || {}).kontoOhneAkte === true ? false : REGEL.MA_KONTO(q)),
   // SRV1 : zwilling_regler_garde / zwilling_leitstand_garde = zwilling_konto_profile non vide (bueroKonto, leserRpc.js)
   BUERO: (q) => (typeof q.buero === "function" ? q.buero() : null),
   // C2-PROFILE13 (23.12.2026) : planbar_medizinisch_berechtigt() (20261106120500) — UN de ces droits suffit
