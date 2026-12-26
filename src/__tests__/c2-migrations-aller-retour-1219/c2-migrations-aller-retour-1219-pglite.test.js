@@ -148,6 +148,13 @@ async function garde570000(d) {
   const r = await d.query("select pg_get_functiondef('public.zwilling_entscheidung_zweiter_setzen(text,uuid)'::regprocedure) d");
   return GARDE_570000.test(r.rows[0].d);
 }
+/** Les migrations qui redéfinissent une fonction de `f` après elle, et ainsi de suite pour chacune d'elles (leurs gardes comparent les corps en place). */
+const spaeterDefiniert = (f) => {
+  const namen = (x) => new Set([...fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", x), "utf8").matchAll(/create or replace function public\.(\w+)\s*\(/gi)].map((m) => m[1]));
+  const raus = new Set([f]);
+  for (const x of raus) { const meine = namen(x); for (const y of ALLE) if (y > x && !raus.has(y) && [...namen(y)].some((n) => meine.has(n))) raus.add(y); }
+  raus.delete(f); return [...raus].sort();
+};
 let db;
 
 beforeAll(async () => {
@@ -171,13 +178,19 @@ beforeAll(async () => {
   GEGEN.gardeKette = await garde570000(db);
   for (const [f, korrektur] of Object.entries(ABANDONNE)) {
     const g = (GEGEN[f] = {});
+    const kopf = await schnappschuss(db);
+    // 26.12.2026 : la tête a grandi (24.12 : 005500, 005800, 007600 redéfinissent les mêmes fonctions). L'essai se fait sous elles : leurs inverses d'abord,
+    // du plus récent au plus ancien ; puis elles sont rejouées, et c'est la tête ENTIÈRE qui doit revenir à l'octet.
+    g.spaeter = spaeterDefiniert(korrektur);
+    for (const x of [...g.spaeter].reverse()) await db.exec(lesen(inverseVon(x)));
     const s = await schnappschuss(db);
     g.aller = await versuch(() => db.exec(gegen(f)));
     g.retour = await versuch(() => db.exec(gegen(inverseVon(f))));
     g.nachInverse = unterschiede(s, await schnappschuss(db));
     g.garde = await garde570000(db);
     await spielen(db, korrektur);
-    g.wiederhergestellt = unterschiede(s, await schnappschuss(db));
+    for (const x of g.spaeter) await spielen(db, x);
+    g.wiederhergestellt = unterschiede(kopf, await schnappschuss(db));
     g.gardeDanach = await garde570000(db);
   }
   // l'inventaire, lisible dans la sortie du banc

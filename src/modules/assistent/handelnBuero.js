@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { fest } from "./fest1225.js"; import { angabeFehlt, angabeText } from "./voll1224/fehltAngabe1225.js"; import { zweiteChance } from "./voll1224/zweiteChance1225.js"; import { glattDann } from "./voll1224/ganzesWort1225.js";
+import { bleibtSatz } from "../../lib/assistent/widerruf1224/ma.js"; import { fest } from "./fest1225.js"; import { angabeFehlt, angabeText } from "./voll1224/fehltAngabe1225.js"; import { zweiteChance } from "./voll1224/zweiteChance1225.js"; import { glattDann } from "./voll1224/ganzesWort1225.js";
 import { FESTE_KARTEN, festeFormen } from "./voll1224/fuhrWortKarten1225.js"; import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
 import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
@@ -363,7 +363,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   if (nurVorbereitet) return { ...befehl, blockiert: !befehl.auftrag || b.fremd, entwurf, pruefungen, ...(r.weiter ? { antwort: r.weiter } : {}) };
   if (r.weiter) return { ...befehl, blockiert: true, entwurf, pruefungen, antwort: r.weiter };
   const schritte = r.schritte || (r.schritt ? [r.schritt] : []);
-  if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen };
+  if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen }; { const text = bleibtSatz(schritte, r.offen); if (text) pruefungen.push({ art: "offen", stand: "offen", text }); }
   return nurMitKonto({ ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } }, { welt, ...(lesen && lesen.konto ? { konto: lesen.konto } : {}) });   // 25.12. : wer kein Konto hat, liest nichts
 }
 const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE, ...HAUS_LESEN, ...PROJEKT_LESEN, ...GELD_LESEN, ...MA_LESEN, ...RESSOURCEN_LESEN,

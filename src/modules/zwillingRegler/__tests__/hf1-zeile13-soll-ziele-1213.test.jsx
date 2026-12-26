@@ -67,8 +67,19 @@ describe("②③ les portes (PGlite, arbre entier)", () => {
   const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
     on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
   const ohne = (k) => q("update public.app_config set value = value - $1 where key = 'read_from'", [k]);
-  beforeAll(async () => { W = await weltAufbauen(); }, 600000);
+  // 23.12.2026 (20261223150300) : la base porte des valeurs de départ (« Empfehlung der App »). L'essai part d'une table vide ; qu'elles ne sont que des
+  // valeurs de départ (standard, sans personne) est vérifié d'abord.
+  let START = [];
+  beforeAll(async () => {
+    W = await weltAufbauen(); START = (await q("select to_jsonb(s) z from public.zwilling_profilziel_soll s")).map((r) => r.z);
+    await W.exec("set session_replication_role = replica; delete from public.zwilling_profilziel_soll; delete from public.zwilling_regler_verlauf where ziel like 'profilziel:%'; set session_replication_role = origin");
+  }, 600000);
   afterAll(async () => { if (W) await W.close(); });
+
+  it("les valeurs de départ de la base : 0 partout, posées par personne (LN : 21 Tage, gemessen, 20261224018300)", () => {
+    expect(START.length).toBeGreaterThan(0);
+    for (const z of START) expect([z.profil, z.ziel, Number(z.wert), z.aktiv, z.geaendert_von]).toEqual([z.profil, z.ziel, z.ziel === "ln_3t" ? 21 : 0, true, null]);
+  });
 
   it("② clé du Regler éteinte : 55000 ; hors Leitung : 42501 ; valeur fausse : 22023", async () => {
     await ohne("zwilling:regler_1213");

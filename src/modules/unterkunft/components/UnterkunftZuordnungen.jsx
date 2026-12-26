@@ -7,7 +7,7 @@
 //  Dépasser la capacité ALERTE, ne bloque pas (règle 15) — le repository
 //  s'en charge.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { spanneInWoche } from "../wocheOben1225.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useUkFehlt } from "../ungelesen.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { rufFuerInhalt } from "../schirmRegeln.js"; import { datumDe } from "../logic.js";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useMemo, useRef, useState } from "react"; import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { spanneInWoche } from "../wocheOben1225.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useUkFehlt } from "../ungelesen.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { rufFuerInhalt } from "../schirmRegeln.js"; import { datumDe } from "../logic.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { unterkunftZuordnungRepository } from "../repository.js";
@@ -165,7 +165,7 @@ export default function UnterkunftZuordnungen({ kopf = null, planWoche = null, u
               etiquette (`data-label`). Au bureau, le tableau est inchange. */}
           {bedarf.length > 0 &&
             <div className="table-scroll" style={{ marginTop: 8 }}>
-              <table className="tbl tbl-karten"><thead><tr>
+              <table className={"tbl" + karten(bedarf.length, 3)}><thead><tr>
                 <th>{tt("Baustelle")}</th><th className="r">{tt("geplant")}</th>
                 <th className="r">{tt("Bedarf wahrscheinlich")}</th><th className="r">{tt("prüfen")}</th>
                 <th className="r">{tt("gedeckt")}</th><th className="r">{tt("frei gesamt")}</th><th>{tt("Stand")}</th>
@@ -239,7 +239,7 @@ export default function UnterkunftZuordnungen({ kopf = null, planWoche = null, u
                       COLONNES DONT DEUX CHAMPS DE NOMBRE. Sous 620 px la
                       Zuordnung devient une carte nommee (`.tbl-karten`,
                       `data-label`) ; au bureau le tableau ne bouge pas. */}
-                  <table className="tbl tbl-karten"><thead><tr>
+                  <table className={"tbl" + karten(eigene.length)}><thead><tr>
                     <th>{tt("Baustelle")}</th><th>{tt("von")}</th><th>{tt("bis")}</th>
                     <th className="r">{tt("geplant")}</th><th className="r">{tt("tatsächlich")}</th><th className="no-print" />
                   </tr></thead><tbody>
@@ -300,7 +300,7 @@ export default function UnterkunftZuordnungen({ kopf = null, planWoche = null, u
               <div className="table-scroll" style={{ marginTop: 8 }}>
                 {/* 05.09.2026, ronde PREMIUM : meme grammaire que les deux
                     tableaux au-dessus — une carte nommee sous 620 px. */}
-                <table className="tbl tbl-karten"><thead><tr>
+                <table className={"tbl" + karten(beendete.length)}><thead><tr>
                   <th>{tt("Unterkunft")}</th><th>{tt("Baustelle")}</th><th>{tt("von")}</th>
                   <th>{tt("beendet zum")}</th><th className="r">{tt("geplant")}</th><th className="no-print" />
                 </tr></thead><tbody>

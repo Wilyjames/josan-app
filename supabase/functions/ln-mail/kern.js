@@ -22,6 +22,8 @@ import { GRAPH_BASIS, LOGIN_BASIS, ZEITLIMIT_MS, MARKE_PROP, MARKE_KOPF, fehlerT
   graphToken, graphSendMail } from "../_shared/graph.js";
 // le noyau Graph est PARTAGÉ (OF-3, invitations) : ré-exporté tel quel, l'API de ce fichier ne change pas
 export { GRAPH_BASIS, LOGIN_BASIS, ZEITLIMIT_MS, MARKE_PROP, MARKE_KOPF, fehlerText, fehlerKlasse, graphBereit, graphToken, graphSendMail };
+import { anlageLesen } from "../_shared/anlage.js";   // la pièce d'un envoi : base ou stockage, empreinte vérifiée
+export { anlageLesen };
 
 // les règles pures (texte, adresses, calendrier Berlin, Zeitplan) vivent dans src/ (lues aussi par l'écran) ; ré-exportées telles quelles
 import { FUNKTION_VERSION, SCHALTER, ZEITZONE, TEIL_MAX_B64, ANHANG_MAX_BYTES, TEXT_MAX, VARIABLEN, STANDARD_BETREFF, STANDARD_TEXT, emailGueltig, adressenLesen, variablenFuellen, betreffBauen, berlin, tagPlus, isoWoche, periodeFuer, periodeTagAusSchluessel, periodeVonTag, planNormal, letzterTermin, naechsterTermin, werktageZwischen } from "../../../src/modules/projekte/lnVersand/lnMailRegeln.js";
