@@ -11,7 +11,7 @@
 //
 //  CE QUI N'EST *PAS* LE DEFAUT : le champ « bis » de la ligne d'occupation
 //  EXISTE (UnterkunftHaeuser.jsx, colonne `bis`, un `DatumFeld` sous
-//  `darfIchSchreiben`), et `↩ zieht heute aus` borne le sejour du jour. La
+//  `darfIchSchreiben`), et `↩ auszieht heute` borne le sejour du jour. La
 //  porte du raccourcissement etait la. Le banc ne construit donc pas une
 //  porte de plus : ⑦ grave qu'elle existe et qu'elle repare le doublon.
 //
@@ -276,7 +276,7 @@ describe("S53 · la meme tete dans deux maisons : la maison le DIT, elle ne le r
       .toHaveLength(0);
   });
 
-  it("⑦c « ↩ zieht heute aus » eteint le meme avis — les deux portes s'accordent", async () => {
+  it("⑦c « ↩ auszieht heute » eteint le meme avis — les deux portes s'accordent", async () => {
     const { l, bL } = await derDoppelteGriff();
     await unterkunftRepository.freigeben(l.id, bL.id, "2026-09-13", AKTEUR); await _ukGlockenRuhe();
     expect((await glockeUnterkunft())
