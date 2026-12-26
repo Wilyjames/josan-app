@@ -14,6 +14,7 @@ const STUECK = "\\d{1,6}\\s*(?:stück|stk)", T = {
   karte: re(`((?:.*\\s)?\\p{L}+s\\s+tankkarte\\s+(sperren|bestellen|zurücknehmen))${UND}die\\s+(vom|von)\\s+(.+?)\\s+${AUCH}`),
   bedarf: re(`(bedarf\\s[^:]+:\\s*(?:\\d+|\\p{L}+)\\s+(\\p{L}{4,}).*?)${UND}bestell\\p{L}*\\s+(\\p{L}+|\\d{1,3})\\s+(?:(?:gleich|noch|bitte)\\s+)*nach`),
   betrag: re(`(.*(?:beleg|quittung).*?)${UND}(?:änder|setz|korrigier)\\p{L}*\\s+den\\s+betrag\\s+auf\\s+(\\d{1,4}(?:,\\d{2})?)\\s*(?:€|euro)`),
+  papier: re(`(.+?)${UND}(?:leg|häng|heft|pack|füg)\\p{L}*\\s+(?:(?:auch|noch|gleich|bitte)\\s+)*(die|den)\\s+(\\p{L}*rechnung|tüv-?\\s?bericht)\\s+(?:(?:gleich|bitte|mit|noch)\\s+)*(?:dazu|an|dran|bei|ab|hinzu)`),
   zurueck: re(`(.+?)${UND}erinner\\p{L}*\\s+(?:sie|ihn)\\s+(?:auch\\s+)?an(?:s|\\s+das|\\s+die)\\s+(?:zurück(?:bringen|geben)|rückgabe)`),
 };
 const zwei = (links, satz, zeigt) => [{ satz: links, zeigt: links }, { satz, zeigt }];
@@ -32,6 +33,7 @@ export function zweiSachen(q, o = {}) {
   if ((m = T.karte.exec(s))) return zwei(m[1], `Tankkarte ${m[3]} ${m[4]} ${m[2]}`, `Tankkarte ${m[3]} ${m[4]}`);
   if ((m = T.bedarf.exec(s))) return zahl(m[3]) ? zwei(m[1], `Bestell ${zahl(m[3])} ${m[2]} nach`, `${zahl(m[3])} ${m[2]} nachbestellen`) : null;
   if ((m = T.betrag.exec(s))) { const p = ein(D(m[1]).personen); return p ? zwei(m[1], `Der Beleg von ${p} ist falsch, es waren ${m[2]} Euro`, `Betrag ${m[2]} Euro`) : null; }
+  if ((m = T.papier.exec(s))) { const w = ein(D(m[1]).autos); return w ? zwei(m[1], `Leg ${m[2].toLowerCase()} ${/rechnung/iu.test(m[3]) ? "Rechnung" : "TÜV-Bericht"} zu ${w.wort} ab`, `${gross(m[3])} ablegen`) : null; }
   if ((m = T.zurueck.exec(s))) { const p = ein(D(m[1]).personen); return p ? zwei(m[1], `Schick ${p} eine Nachricht: Bitte denk an die Rückgabe`, `${p} erinnern`) : null; }
   return null;
 }

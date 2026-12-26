@@ -12,6 +12,8 @@ export const HAUS_WIDERRUF = Object.freeze({
   autoTausch1225: { porte: "autoTausch1225Zurueck", text: "Beide wieder in ihr altes Auto setzen" }, bettTausch1225: { porte: "bettTausch1225Zurueck", text: "Die Betten wieder zurücktauschen" },
   unterkunftFoto1225: { porte: "unterkunftFoto1225Zurueck", text: "Das Foto wieder von der Unterkunft nehmen" },
   lnPapierFoto1225: { porte: "lnPapierFoto1225Zurueck", text: "Den abgelegten Leistungsnachweis ins Archiv legen" },
+  fahrzeugPapier1226: { porte: "fahrzeugPapier1226Zurueck", text: "Das Papier wieder aus dem Fahrzeugpostfach nehmen" },
+  lieferscheinFoto1226: { porte: "lieferscheinFoto1226Zurueck", text: "Den Lieferschein wieder aus dem Baustellen-Postfach nehmen" },
   unterkunftAuszug: { porte: "unterkunftAuszugZurueck", text: "Den Auszug zurücknehmen" },
   unterkunftAnlegen: { porte: "unterkunftAnlegenZurueck", text: "Die neue Unterkunft wieder entfernen" },
   unterkunftVerlaengern: { porte: "unterkunftVerlaengernZurueck", text: "Den Aufenthalt wieder auf das alte Ende setzen" },

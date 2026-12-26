@@ -1,6 +1,6 @@
 // ZWILLING-SMART-4, 25.12.2026 (ordre de COORD : « bien compris, mais la fonction manque ») — ZWEI FOTOS : das Zimmer zur Unterkunft, der unterschriebene Leistungsnachweis zur Baustelle. Clé `josan:zwilling_eins_1223`, appelé par haus.js.
 // Wily kann kein Bild aus der Unterhaltung nehmen : nach « Ja » fragt FotoNehmen1225.jsx danach. Dann laufen die Türen, die es schon gibt : die Dateien der Unterkunft (`dateien`, auf der Hauskarte zu sehen), und « Papier-Leistungsnachweis erfassen » aus dem LN-Postfach, mit derselben PDF-Prüfung und demselben QR-Abgleich.
-import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js"; import { txt, nein, orteImSatz, darf, RUECKNAHME } from "../handelnBueroHilfe.js"; import { recht, ohneRecht, schreiben, GEAENDERT } from "./rsLesen.js"; import { hausIm } from "./haus-unterkunft.js"; import { kurz } from "./haus-hilfe.js"; import { wocheDit, kwVonTag } from "./projektHilfe.js";
+import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js"; import { txt, nein, orteImSatz, darf, RUECKNAHME } from "../handelnBueroHilfe.js"; import { recht, ohneRecht, schreiben, GEAENDERT } from "./rsLesen.js"; import { hausIm } from "./haus-unterkunft.js"; import { kurz } from "./haus-hilfe.js"; import { wocheDit, kwVonTag } from "./projektHilfe.js"; import { PAPIER_GESTEN, papierTueren } from "./papierFoto1226.js";
 
 const FOTO = /\b(?:fotos?|bild(?:er)?|scans?|aufnahmen?)\b/iu, FRAGE = /\?\s*$|^(?:bitte\s+)?(?:wer|wie\p{L}*|was|wann|wo|warum|welche\p{L}*|ist|sind|hat|haben|zeig\p{L}*|gibt|such\p{L}*|lösch\p{L}*)(?!\p{L})/iu, HAUS = /\b(?:haus|zimmer|unterkunft|wohnung|pension|hotel|ferienhaus|gasthof|bett)\b/iu, LN = /\b(?:leistungsnachweis\p{L}*|lns?|lnws?|papier|zettel|blatt|schein|nachweis)\b/iu;
 const wort = (r) => txt(r && r.refus && (r.refus.text || r.refus.grund)) || "Das wurde nicht angenommen.";
@@ -15,13 +15,14 @@ export async function lnFotoLesen(o) {
   return { zeilen: [["Baustelle", orte[0]], ...((t) => (t ? [["Tag", t[0]]] : []))(/\d{2}\.\d{2}\.\d{4}/u.exec(txt(o.satz))), ["Woche", mo ? `KW ${kwVonTag(mo)}, ${anzeigeTag(mo)} bis ${anzeigeTag(so)}` : "trägst du im LN-Postfach ein"], [P.lnFotoPdfAn() ? "Foto" : "PDF", "nimmst du gleich auf oder wählst es aus"], ["Kommt an als", "Papier-Leistungsnachweis, zurück erhalten"]],
     offen: ["Wily liest die Unterschrift nicht. Annehmen tut ihn, wer die Leistungsnachweise prüft.", ...(weg ? [] : ["Zurücknehmen kann ihn danach nur, wer Leistungsnachweise archivieren darf."])], schritt: { porte: "lnPapierFoto1225", args: { baustelle: orte[0], zeitraum: mo ? { von: mo, bis: so } : null, ...(weg ? {} : { ohneZurueck: true }), ...recht(o) }, text: `Den unterschriebenen Leistungsnachweis zu ${orte[0]} ablegen` } };
 }
-export const FOTO_GESTEN = Object.freeze([
+export const FOTO_GESTEN = Object.freeze([...PAPIER_GESTEN,   // Z1 26.12 : Rechnung zum Fahrzeug, Lieferschein zur Baustelle
   { id: "ln_foto", titel: "Unterschriebenen Leistungsnachweis ablegen", auftrag: "aufgabe-zuweisen", ansichten: ["ln", "postfach"], recht: ["dateien"], re: /\b(?:unterschrieben\p{L}*|unterschrift)\b/iu, passt: (s, w) => LN.test(s) && !FRAGE.test(s) && !/\bLN-?\s?\d/iu.test(s) && (FOTO.test(s) || /^(?:bitte\s+)?leg\p{L}*\s/iu.test(s)) && orteImSatz(s, w).length === 1, lesen: lnFotoLesen },
   { id: "uk_foto", titel: "Foto zur Unterkunft", auftrag: "unterkunft-buchen", ansichten: ["unterkunft"], recht: ["unterkunft"], re: FOTO, passt: (s) => HAUS.test(s) && !FRAGE.test(s) && !/\b(?:kaputt|defekt|schimmel|schaden|mangel|problem|rechnung|vertrag|protokoll|nicht)\b/iu.test(s) && /\b(?:leg\p{L}*|speicher\p{L}*|häng\p{L}*|pack\p{L}*|tu|füg\p{L}*|lad\p{L}*|hochlad\p{L}*|ablegen)(?!\p{L})/iu.test(s), lesen: zimmerFotoLesen },
 ]);
 
 const ukRepo = async () => (await import("../../unterkunft/repository.js")).unterkunftRepository, hausVon = async (R, id) => (await R.liste()).find((u) => u && u.id === id && lebt(u)), neueId = (i) => `ukfoto-${Date.now().toString(36)}${i}${Math.random().toString(36).slice(2, 7)}`;
 export const fotoTueren = ({ holen = nehmen } = {}) => ({
+  ...papierTueren({ holen }),
   unterkunftFoto1225: async ({ unterkunftId, haus, von: wer, ...p } = {}) => {
     const zu = ohneRecht("unterkunft", p); if (zu) return zu; const R = await ukRepo(); if (!(await hausVon(R, unterkunftId))) return nein("weg", "Diese Unterkunft gibt es nicht mehr."); const bilder = await holen({ titel: `Foto für ${haus}`, text: "Nimm ein Foto auf oder wähl eins aus. Es kommt auf die Karte der Unterkunft.", okLabel: "Ablegen", mehrere: true }); if (!bilder) return KEINS();
     const F = await import("../../../lib/files.js"), neu = []; return schreiben(async () => {
