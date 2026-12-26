@@ -19,11 +19,7 @@ export async function imHintergrund(EIN, { maxMs = WORKER_MAX_MS, montag = null,
       try {
         w = fabrik(); w.onmessage = (e) => { const d = e.data || {}; if (d.nr === 1) ja(d.fehler || !d.wert ? null : d.wert); }; w.onerror = () => ja(null); w.onmessageerror = () => ja(null);
         uhr = setTimeout(() => { if (zuLang) zuLang(); ja(null); }, maxMs);
-<<<<<<< HEAD
-        w.postMessage({ nr: 1, EIN, ...(montag ? { montag } : {}), ...(urteile ? { urteile } : {}), karte: { ...SK.readFromKarte() }, ...(WD.werDaPaket() ? { werDa: WD.werDaPaket() } : {}), werkzeuge: Object.keys(WT.v2Werkzeuge()) });
-=======
-        w.postMessage({ nr: 1, EIN, ...(montag ? { montag } : {}), karte: { ...SK.readFromKarte() }, werkzeuge: Object.keys(WT.v2Werkzeuge()) });
->>>>>>> af7aa2909ed
+        w.postMessage({ nr: 1, EIN, ...(montag ? { montag } : {}), karte: { ...SK.readFromKarte() }, ...(WD.werDaPaket() ? { werDa: WD.werDaPaket() } : {}), werkzeuge: Object.keys(WT.v2Werkzeuge()) });
       } catch { ja(null); }
     });
   } catch { return null; } finally { clearTimeout(uhr); if (w) try { w.terminate(); } catch { /* déjà parti */ } }

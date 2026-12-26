@@ -16,11 +16,7 @@ import { vorschlagen, vorschlagenFuer } from '../../planspiel1215/host/plan1222/
 
 const WERKZEUGE = { fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche }
 self.onmessage = (e) => {
-<<<<<<< HEAD
-  const { nr, EIN, karte, werDa, werkzeuge, montag, urteile } = e.data || {}
-=======
-  const { nr, EIN, karte, werkzeuge, montag } = e.data || {}
->>>>>>> af7aa2909ed
+  const { nr, EIN, karte, werDa, werkzeuge, montag } = e.data || {}
   try {
     schalterLeserSetzen(() => karte || {}); werDaSetzen(werDa || null)
     v2WerkzeugeSetzen(Object.fromEntries(Object.entries(WERKZEUGE).filter(([n]) => (werkzeuge || []).includes(n))))
