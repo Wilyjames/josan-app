@@ -64,3 +64,5 @@ Les phrases neuves ne sont donc pas mieux comprises, seulement moins mal transmi
 - **Nettoyer le son avant l'envoi** (filtre des graves, réduction de bruit) : essayé sur 74 sons, aucun gain, pas construit.
 
 Mesuré hors serveur avec le même modèle et des voix fabriquées. Pas prouvé : le vrai serveur, une vraie voix.
+
+**Vrai serveur du TEST, 26.12., 20:00, version « 2026-12-26.2 », 20 sons : le gain sur les phrases vides n'est pas confirmé.** 12 sons vides en local : 9 rendent un texte dès la première écoute (aucun juste mot à mot), 1 reste vide, 2 dépassent 8 s (504). La deuxième écoute n'a servi qu'une fois, sans résultat. 8 phrases claires : 7 justes, une seule écoute, de 1,0 à 4,3 s ; 1 en 504. Pas posée en production.
