@@ -107,3 +107,15 @@ describe("les deux gestes", () => {
 });
 
 it("« 12 zusätzliche Leute » : en plus de ceux qui sont là", () => { expect(zielAusSatz("Baustelle Nord, 12 zusätzliche Leute, KW 2")).toMatchObject({ baustelle: "Nord", anzahl: 12, kw: 2, zusaetzlich: true }); expect(zielAusSatz("Baustelle Nord, 12 Leute, KW 2").zusaetzlich).toBeUndefined(); });
+// S5 26.12 : in der echten App rechnete Wily (Geschäftsführung, erste Seite) nur mit Wochen und Namen, weil der ganze Stand noch nicht da war
+describe("Wily wartet auf den ganzen Stand", () => {
+  it("nicht da : er wird gelesen ; kommt er nicht, sagt die Antwort, was fehlt", async () => {
+    const { standVon } = await import("../wily.js"), AS = await import("../../v2/anschluss/appStand.js"), welt = { data: { weeks: STAND.weeks, stammdaten: STAND.sd } }; AS._appStandLeeren();
+    let n = 0; const s = await standVon({ welt }, null, { dazu: async () => { n += 1; AS.appStandMelden({ weeks: STAND.weeks, sd: STAND.sd, verf: null, antraege: [{ id: "u1" }], qualis: [] }, { an: () => true }); } });
+    expect(n).toBe(1); expect(s.antraege).toEqual([{ id: "u1" }]); expect(s.knapp).toBeUndefined();
+    await standVon({ welt }, null, { dazu: async () => { n += 1; } }); expect(n).toBe(1);   // schon da : keine zweite Lesung
+    AS._appStandLeeren(); expect((await standVon({ welt }, null, { dazu: () => new Promise(() => {}), frist: 20 })).knapp).toBe(true);
+    const r = await _zielLesenMit(O("Baustelle X, 3 Leute, KW 49"), { stand: { ...STAND, knapp: true } }); expect(JSON.stringify(r.antwort)).toMatch(/Ohne Abwesenheiten und Qualifikationen gerechnet/);
+    expect(JSON.stringify((await _zielLesenMit(O("Baustelle X, 3 Leute, KW 49"), { stand: STAND })).antwort)).not.toMatch(/Ohne Abwesenheiten/);
+  }, 60000);
+});
