@@ -10,6 +10,11 @@ const zu = async (T, t) => { await T.js((t) => { const h = [...document.querySel
 /* vor jedem Teil: kein Fenster, keine Übernahme, keine Annahme, keine Kostengrenze */
 const sauber = async (T) => { await T.js(() => { try { act('zu'); } catch (e) { /* kein Fenster offen */ } let n = 0; while (AN.genommen.length && n++ < 6) act('rueck'); if (AN.zahl()) act('anleer'); S.zd = null; }); await T.p.waitForTimeout(300); await T.rechnet(LANG); };
 
+/* Eine Welt, in der zwei Baustellen dieselbe Person verlangen: Seit bei Gleichstand die Person mit weniger offenen Punkten vorgeht, streitet sich in der Musterwoche niemand mehr.
+   Die Probe sucht dann einen Ausfall, der den Streit schafft, und setzt ihn als Annahme. Gibt die Nummer der Person zurück, oder -1. */
+const streitSetzen = async (T) => { const n = 120;
+  for (let i = 0; i < n; i++) { let q = null; for (let k = 0; k < 200 && !q; k++) { q = await T.js(i => { const e = R.hole({ art: 'einzeln' }, { ...AN.s(), aus: [i] }, 1); return e ? { dp: e.l && e.doppelt ? e.doppelt.length : 0, weg: e.naiv ? e.naiv.weg : 0, mehr: e.naiv ? e.zusammen > e.naiv.summe : false } : null; }, i); if (!q) await T.p.waitForTimeout(40); }
+    if (q && q.dp && q.weg && q.mehr) { await T.js(i => act('anSetz:aus:' + i), i); await T.rechnet(LANG); return i; } } return -1; };
 /* ---------- Motor 2 · einzeln gegen zusammen ---------- */
 const lies2 = (T) => T.js(() => {
   const e = R.einzeln(), w = R.woche(); if (!e || !e.l || !w || !w.gelesen) return null;
@@ -26,8 +31,8 @@ const lies2 = (T) => T.js(() => {
     verl: nv ? nv.l.filter(x => x.weg).map(x => x.bn + ' verliert ' + stdM(x.weg)) : [], reihe: e.nach.l.map(x => x.bn).join(', dann '), off: w.lage.d.off, an: AN.zahl(), t };
 });
 const stimmt2 = (X) => { if (!X) return ['nicht gelesen']; const t = X.t, f = [];
-  if (!(X.dp >= 1 && X.dpIn2 && X.dpText)) f.push('doppelte Person');
-  if (!(X.dfz ? X.dfzText : /Kein Fahrzeug wird von zwei Baustellen zugleich gebraucht/.test(t))) f.push('Fahrzeug');
+  if (!(X.dp ? X.dpIn2 && X.dpText : /Keine Person (und kein Fahrzeug )?wird von zwei Baustellen zugleich gebraucht/.test(t))) f.push('doppelte Person');
+  if (!(X.dfz ? X.dfzText : /[Kk]ein Fahrzeug wird von zwei Baustellen zugleich gebraucht/.test(t))) f.push('Fahrzeug');
   if (!(X.zd === 0 && X.zugleich === 0)) f.push('Gesamtplan');
   if (X.naivW > 0 ? !(t.includes('stehen ' + X.s.weg + ' nur auf dem Papier') && X.verl.length > 0 && X.verl.every(v => t.includes(v)) && t.includes('Wirklich gerettet wären so ' + X.s.naiv) && t.includes('Zusammen gesucht sind es ' + X.s.zus + ': ' + X.s.mehr + ' mehr (' + X.s.mehrMin + ')')) : !/überschneidet sich nichts/.test(t)) f.push('erster Zugriff');
   if (!(t.includes('neu gerechnet (' + X.reihe + '): ' + X.s.nach) && (X.nach < X.zus ? t.includes('Zusammen gerechnet sind es ' + X.s.nachMehr + ' mehr (' + X.s.nachMehrMin + ')') : t.includes('Zusammen gerechnet kommt dasselbe heraus (' + X.s.zusMin + ' auf beiden Wegen)')))) f.push('nacheinander');
@@ -124,9 +129,10 @@ await probe('test-09', process.argv[2], async (T) => {
 
   // ===================== Motor 2 · Machbarkeit =====================
   await teil('M2', async () => {
-    await T.tu('profil:gf'); await T.tu('modus:2'); await rechne(T, 'sim:2'); A = await lies2(T); const f = stimmt2(A);
+    await T.tu('profil:gf'); await T.tu('modus:2'); await rechne(T, 'sim:2'); A = await lies2(T); let f = stimmt2(A); const A0 = A;
+    if (A && !A.dp) { T.pruefe('M2 · Verlangt niemand dieselbe Person, steht genau das da, und jede Zahl stimmt', !f.length && A.naivW === 0 && A.naivS === A.summe, f.join(', ')); await streitSetzen(T); await rechne(T, 'sim:2'); A = await lies2(T); f = stimmt2(A); }
     T.pruefe('M2 · Mindestens zwei Baustellen sind für sich allein lösbar', !!A && A.loesbar >= 2, A ? A.loesbar + ' von ' + A.n + ' offenen Baustellen' : 'nicht gelesen');
-    T.pruefe('M2 · Einzeln gerechnet braucht dieselbe Person mehrere Baustellen zur selben Zeit: Die Tafel nennt sie', !f.includes('doppelte Person'), A.dp + ' Person(en)');
+    T.pruefe('M2 · Einzeln gerechnet braucht dieselbe Person mehrere Baustellen zur selben Zeit: Die Tafel nennt sie', A.dp >= 1 && !f.includes('doppelte Person'), A.dp + ' Person(en)');
     T.pruefe('M2 · Fahrzeuge: ' + (A.dfz ? 'Das doppelt gebrauchte Fahrzeug ist benannt' : 'Keines wird doppelt gebraucht, und so steht es da'), !f.includes('Fahrzeug'));
     T.pruefe('M2 · Der Gesamtplan ordnet neu: Im Plan steht niemand und kein Fahrzeug doppelt (nachgezählt)', !f.includes('Gesamtplan') && /Niemand steht doppelt/.test(A.t), 'Überschneidungen im Plan: ' + A.zugleich);
     T.pruefe('M2 · Greift jede Baustelle nur für sich zu, geht ein Teil verloren: benannt, mit Stunden, und die Summe stimmt', A.naivW > 0 && !f.includes('erster Zugriff') && A.naivS + A.naivW === A.summe, A.s.naiv + ' wirklich gerettet statt ' + A.s.summe + ' auf dem Papier');
@@ -134,6 +140,7 @@ await probe('test-09', process.argv[2], async (T) => {
     T.pruefe('M2 · „Nacheinander entschieden“ gegen „zusammen“: beide Zahlen, der Abstand in Minuten', !f.includes('nacheinander'), A.s.nach + ' gegen ' + A.s.zus + ' (' + A.s.zusMin + ')');
     T.pruefe('M2 · Die Grenze der Suche ist gesagt', !f.includes('Suchgrenze'), A.s.kn + ' Kombinationen, ' + (A.voll ? 'vollständig' : 'begrenzt'));
     await zu(T, 'Einzeln möglich, zusammen auch?'); await T.bild('m2-einzeln-und-zusammen');
+    if (A !== A0) { await sauber(T); await rechne(T, 'sim:2'); A = A0; }   // weiter mit dem Ausgangsplan
     // --- der Nachweis für die Disposition
     await T.tu('dispoNachweis', 700);
     const N = await T.js((direkt) => { const D = NACHWEIS.daten(), f = document.getElementById('fenster'), t = f ? f.innerText : '', w = R.woche(); if (!D) return null; const jetzt = ZUSATZ.kern.jetzt, naechste = w.woche.filter(z => z.off > 0).sort((a, b) => a.von - b.von).find(z => z.von > jetzt);
@@ -153,12 +160,14 @@ await probe('test-09', process.argv[2], async (T) => {
 
   // ===================== Motor 4 · Die Planempfehlung =====================
   await teil('M4', async () => {
-    await T.tu('profil:gf'); await T.tu('modus:2'); await rechne(T, 'sim:3'); B = await lies4(T);
+    await T.tu('profil:gf'); await T.tu('modus:2'); await rechne(T, 'sim:3'); B = await lies4(T); const B0 = B;
+    if (B && !B.naivW) { T.pruefe('M4 · Nimmt der erste Zugriff niemandem etwas, steht genau das da', /überschneidet sich nichts/.test(B.t) && B.naivS === B.zus); await streitSetzen(T); await rechne(T, 'sim:3'); B = await lies4(T); }
     T.pruefe('M4 · Der erste Zugriff je Baustelle nimmt einer anderen Baustelle ihre Wahl: benannt und mit Stunden', !!B && B.naivW > 0 && B.verl.length > 0 && B.verl.every(v => B.t.includes(v)) && B.t.includes('stehen ' + B.s.weg + ' nur auf dem Papier'), B ? B.verl.length + ' Baustelle(n) verlieren zusammen ' + B.s.weg : 'nicht gelesen');
     T.pruefe('M4 · Die gemeinsame Kombination wird vorgezogen: Sie ist der empfohlene Plan, mit dem Abstand in Stunden und Minuten', B.n >= 1 && Math.abs(B.erst - B.zus) <= 1 && B.stds.every(s => s <= B.erst + 1) && B.empf >= 1 && B.t.includes('Alle zusammen gesucht: ' + B.s.zus) && B.t.includes('Zusammen gesucht sind es ' + B.s.zus + ': ' + B.s.mehr + ' mehr (' + B.s.mehrMin + ')'), B.s.zus + ' zusammen: ' + B.s.mehr + ' (' + B.s.mehrMin + ') mehr als der erste Zugriff');
     T.pruefe('M4 · „Baustelle für Baustelle“ und „alle zusammen“ stehen nebeneinander, bis auf die Minute', B.t.includes('Baustelle für Baustelle entschieden und nach jeder Baustelle neu gerechnet: ' + B.s.nach) && (B.nach < B.zus ? B.t.includes('das sind ' + B.s.nachMehr + ' mehr (' + B.s.nachMehrMin + ')') : B.t.includes('dasselbe (' + B.s.zusMin + ')')), B.s.nach + ' gegen ' + B.s.zus);
     T.pruefe('M4 · Die Grenze der Suche ist gesagt', B.t.includes(B.kn + ' Kombinationen geprüft') && (B.voll ? /Kombinationen geprüft, alle/ : /Die Suche wurde begrenzt/).test(B.t), B.kn + ' Kombinationen, ' + (B.voll ? 'alle' : 'begrenzt'));
     await zu(T, 'Baustelle für Baustelle entschieden'); await T.bild('m4-bester-plan');
+    if (B !== B0) { await sauber(T); B = B0; }
     // --- je Weg eines Falls: was er der ganzen Woche nimmt
     await rechne(T, 'fallId:~abgesagt'); await T.tu('modus:2'); await rechne(T, 'sim:0'); const G = await lies40(T);
     T.pruefe('M4 · Jeder Vorschlag eines Falls sagt, was er der ganzen Woche nimmt und welche Baustelle dadurch offen bliebe', !!G && G.n >= 2 && G.karten.every(k => k.ok), G ? G.karten.filter(k => k.nimmt).length + ' von ' + G.n + ' Wegen nehmen der Woche etwas' : 'nicht gelesen');
