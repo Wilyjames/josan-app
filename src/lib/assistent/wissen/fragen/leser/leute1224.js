@@ -1,4 +1,5 @@
 // JOSAN · les questions neuves sur LES GENS (S1, 24.12.2026) : chaque champ de la fiche, les preuves, les maladies, les demandes, la Ruhezeit. Lecture seule ; les droits sont ceux de l'écran.
+import { vertragsart } from "../../../../vertrag.js";
 import { gleicherName } from "../../../../format.js";
 import { hatRecht } from "../../../../rechte.js"; import { ansichtenVon } from "../../../../roles.js"; import { BUERO_PROFILE } from "../../szenario.js";
 import { istMedizinisch } from "../../../../../modules/verwaltung/logic.js";
@@ -20,7 +21,7 @@ const FELD = {
   sprache: { wort: "Sprache der App", wert: (m) => SPRACHE[txt(m.sprache)] || txt(m.sprache), kein: "keine Sprache" },
   personalnummer: { wort: "Personalnummer", wert: (m) => txt(m.personalnr || m.pnr), kein: "keine Personalnummer" },
   steuerklasse: { wort: "Steuerklasse", wert: (m) => txt(m.steuerklasse), kein: "keine Steuerklasse", privat: true, sicht: "loehne" },
-  vertrag: { wort: "Vertrag", wert: (m) => [txt(m.vertrag && typeof m.vertrag === "object" ? m.vertrag.label || m.vertrag.art : m.vertrag || m.vertragsart), m.vertragStunden ? `${zahl(+m.vertragStunden, 0)} Stunden je Woche` : ""].filter(Boolean).join(", "), kein: "kein Vertrag" },
+  vertrag: { wort: "Vertrag", wert: (m) => [txt(m.vertrag && typeof m.vertrag === "object" ? m.vertrag.label || m.vertrag.art : (vertragsart(m.vertrag) || {}).label || m.vertrag || m.vertragsart), m.vertragStunden ? `${zahl(+m.vertragStunden, 0)} Stunden je Woche` : ""].filter(Boolean).join(", "), kein: "kein Vertrag" },
 };
 const naechsterGeburtstag = (iso, heute) => { const md = txt(iso).slice(5, 10); if (!/^\d\d-\d\d$/.test(md)) return ""; const j = +heute.slice(0, 4); return `${j}-${md}` >= heute ? `${j}-${md}` : `${j + 1}-${md}`; };
 

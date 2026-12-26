@@ -58,6 +58,7 @@ export const FUEHRT_NICHT = Object.freeze({
   stundenkosten: ["Was eine Stunde kostet, sage ich nicht.", "Sätze je Stunde nenne ich nie. Kosten und Marge einer Baustelle sage ich dir, wenn du sie sehen darfst."],
   kundenpreis: ["Preise je Funktion sage ich nicht.", "Sätze je Stunde nenne ich nie. Sie stehen im Projekt und im Katalog des Kunden."],
   einkauf: ["Was eingekauft wurde, führt die App nicht.", "Offene Bestellungen und was unter dem Mindestbestand liegt, sage ich dir. Frag mich: „Was muss ich nachbestellen?“"],
+  notruf: ["Bei einer schweren Verletzung sofort 112 anrufen.", "Danach melde den Unfall hier: Sag mir, wer verletzt ist und wo. Eine eigene Notrufnummer je Baustelle führt die App nicht."],
   psazustand: ["Ob ausgegebene Schutzausrüstung noch in Ordnung ist, führt die App nicht.", "Was wer bekommen hat und wo die Unterschrift fehlt, sage ich dir. Frag mich: „Welche Schutzausrüstung ist ausgegeben?“"],
   umsatzperson: ["Umsatz je Mitarbeiter rechnet die App nicht.", "Umsatz gibt es je Baustelle und je Kunde. Frag mich: „Welcher Kunde bringt am meisten Umsatz?“"],
   probezeit: ["Das Ende einer Probezeit führt die App nicht.", "Ich kenne den Tag des Eintritts. Frag mich: „Wer ist neu bei uns?“"],
