@@ -498,3 +498,503 @@ plan-f24	a6	Haben die Leute den Wochenplan schon bekommen?
 ln-f8	a6	Welche Leistungsnachweise sind schon raus?
 lohn-f7	a6	Welche Unterlagen brauchen wir noch, bevor wir den Mai abrechnen?
 lohn-f1	a6	Sieh dir die Löhne im Mai an, was fällt dir auf?
+lohn-f11	a6	Stundennachweis nicht unterschrieben?
+lohn-f11	a6	Wessen Nachweis steht aus?
+lohn-f11	a6	Monatszettel ohne Unterschrift?
+lohn-f11	a6	Nachweise Oktober vollständig?
+lohn-f11	a6	Fehlende Stundenbögen September
+lohn-f11	a6	Wer hat nicht unterzeichnet?
+lohn-f11	a6	Unterschriften für Mai komplett?
+lohn-f11	a6	Monatsnachweise noch ausstehend
+lohn-f11	a6	Kein Bogen von wem?
+lohn-f11	a6	Signierte Stundenblätter alle da?
+lohn-f11	a6	Für die Prüfung vom Zoll müssen die Monatsbögen lückenlos sein, von welchen Leuten habe ich noch keinen?
+lohn-f11	a6	Ich hefte gerade die unterschriebenen Zettel vom August ab und habe das Gefühl, dass ein paar fehlen, wer ist das?
+lohn-f11	a6	Ohne Unterschrift gilt der Bogen nicht, also zeig mir bitte alle, die ihren für September noch nicht unterzeichnet haben.
+lohn-f11	a6	Die Hälfte der Leute hat den Zettel am Monatsende zurückgegeben, wie sieht es mit dem Rest aus?
+lohn-f11	a6	Der Prüfer kommt nächste Woche und will die Arbeitszeitnachweise sehen, bei wem ist da noch eine Lücke?
+lohn-f11	a6	Hedda hat ihren schon gebracht, aber von den anderen weiß ich es nicht, wer hat den Bogen für Juni noch nicht abgegeben?
+lohn-f11	a6	Damit ich eine Erinnerung schicken kann, brauche ich die Namen ohne gültigen Monatsnachweis für KW 40 und davor.
+lohn-f11	a6	Mir reicht eine einfache Liste, nämlich alle Kollegen, deren Stundenblatt vom letzten Monat nicht vorliegt.
+lohn-f11	a6	Haben wir für den Juli von jedem den Zettel mit den geleisteten Stunden, oder muss ich noch jemanden ansprechen?
+lohn-f11	a6	Ich möchte die Mappe für März endlich schließen, welche unterschriebenen Blätter müssen dafür noch reinkommen?
+lohn-f11	a6	äh von wem fehlt noch der stundennachweis
+lohn-f11	a6	wer hat den zettel mit den stunden noch nich unterschrieben
+lohn-f11	a6	sag ma sind die nachweise für oktober alle da
+lohn-f11	a6	hallo ja ich brauch die leute ohne monatszettel
+lohn-f11	a6	wessen bogen für august fehlt noch
+lohn-f11	a6	bei wem is keine unterschrift drauf also aufm nachweis
+lohn-f11	a6	hat jeder seinen stu äh stundennachweis abgegeben
+lohn-f11	a6	wer muss für mai noch unterschreiben
+lohn-f11	a6	gibts noch leute ohne nachweis im juni
+lohn-f11	a6	äh die unterschriebenen blätter vom september wer fehlt da
+lohn-f11	a6	Vo wem fehlt no da Stundnzettl mit Unterschrift?
+lohn-f11	a6	Wer hat'n seinen Stundennachweis noch nich unterschrieben?
+lohn-f11	a6	Vo wem fehlt no de Stundenachwis?
+lohn-f11	a6	Wer hot de Stunnezettel noch net unnerschriwwe?
+lohn-f11	a6	Bei wem Papier von Stunden nicht unterschrieben?
+lohn-f11	a6	San de Nachweis vom September olle do?
+lohn-f11	a6	Hömma, wer hat den Stundenbogen noch nich abgegeben?
+lohn-f11	a6	Von wem isch dr Stundanachweis no et do?
+lohn-f11	a6	Wokeen mutt sien Stünnenzettel noch ünnerschrieven?
+lohn-f11	a6	Welche Leute noch keine Nachweis von Monat?
+lohn-f4	a6	Welche Schichten haben noch keine erfassten Arbeitszeiten?
+ln-f9	a6	Auf welchen Leistungsnachweisen hat der Kunde noch nicht unterschrieben?
+ln-f10	a6	Welcher Bauleiter hat mir seinen Leistungsnachweis noch nicht geschickt?
+pers-f18	a6	Von wem liegt noch kein unterschriebener Arbeitsvertrag vor?
+pers-f37	a6	Wer muss seine Unterweisung noch erledigen?
+ma-f4	a6	Welche Papiere warten auf meine Unterschrift?
+ma-f25	a6	Wo liegen die Leistungsnachweise, die ich gemacht habe?
+lohn-f20	a6	Wem haben wir den Lohnzettel schon zugestellt?
+pers-f1	a6	Bei welchen Leuten laufen bald Bescheinigungen aus?
+lohn-f7	a6	Welche Belege müssen vor dem Abrechnen noch reinkommen?
+lohn-f12	a6	Ungeklärte Lohnpunkte?
+lohn-f12	a6	Rückfragen zum Gehalt offen?
+lohn-f12	a6	Was ist beim Lohn strittig?
+lohn-f12	a6	Lohnfragen ohne Antwort
+lohn-f12	a6	Klärfälle September
+lohn-f12	a6	Noch was zu klären, Payroll?
+lohn-f12	a6	Schwebende Fälle im Lohnbüro
+lohn-f12	a6	Unbeantwortete Gehaltsfragen
+lohn-f12	a6	Liste der Lohnklärungen
+lohn-f12	a6	Was müssen wir noch klären?
+lohn-f12	a6	Im Lohnbüro stapeln sich die Fragen, kannst du mir zeigen, welche davon noch keiner beantwortet hat?
+lohn-f12	a6	Vor meinem Termin mit der Steuerberaterin hätte ich gern eine Übersicht, was beim Lohn noch zu klären ist.
+lohn-f12	a6	Letzten Monat hatten wir ein paar strittige Fälle beim Gehalt, sind die inzwischen erledigt oder noch in Arbeit?
+lohn-f12	a6	Ich war zwei Wochen weg und möchte wissen, welche Klärfälle in der Zeit beim Lohn aufgelaufen sind.
+lohn-f12	a6	Es gibt doch diese Liste mit Dingen, die beim Lohn erst besprochen werden müssen, was steht da gerade noch drauf?
+lohn-f12	a6	Bevor wir uns am Montag zusammensetzen, nenn mir alle Punkte in der Gehaltsabrechnung, bei denen eine Entscheidung fehlt.
+lohn-f12	a6	Die Kollegin hat mir gesagt, sie hätte drei Sachen im Lohn zur Klärung hinterlegt, sind die noch unerledigt?
+lohn-f12	a6	Manche Fragen zum Lohn liegen seit August herum, welche sind das und an wem hängen sie?
+lohn-f12	a6	Ich möchte heute alles wegarbeiten, was beim Thema Gehalt noch ungeklärt ist, womit soll ich anfangen?
+lohn-f12	a6	Sind für den Oktober noch Lohnfragen auf dem Tisch, bei denen jemand auf eine Antwort von uns wartet?
+lohn-f12	a6	äh welche klärungen sind beim lohn noch offen
+lohn-f12	a6	gibts noch fragen zum gehalt die keiner beantwortet hat
+lohn-f12	a6	sag ma was müssen wir beim lohn noch klären
+lohn-f12	a6	hallo ja die offenen punkte vom lohnbüro bitte
+lohn-f12	a6	sind die klärfälle vom august schon durch
+lohn-f12	a6	wieviel sachen sind im lohn noch unge äh ungeklärt
+lohn-f12	a6	was liegt da noch rum an lohnfragen
+lohn-f12	a6	is beim lohn noch was strittig
+lohn-f12	a6	zeig ma die liste mit den klärungen
+lohn-f12	a6	äh wo wartet noch wer auf antwort wegen seim geld
+lohn-f12	a6	Wos is'n beim Lohn no zum Klärn?
+lohn-f12	a6	Wat is'n da noch ungeklärt mit de Löhne?
+lohn-f12	a6	Was isch bim Lohn no offe zum Kläre?
+lohn-f12	a6	Was misse mer beim Lohn noch klärn?
+lohn-f12	a6	Lohn Fragen, welche noch nicht fertig?
+lohn-f12	a6	Gibt's no Lohnsachan, de koana beantwort hod?
+lohn-f12	a6	Hömma, liegen beim Lohn noch Fragen rum?
+lohn-f12	a6	Welche Lohnfraga send no et klärt?
+lohn-f12	a6	Wat mutt bi'n Lohn noch klort warrn?
+lohn-f12	a6	Bitte zeigen alle offene Problem mit Gehalt
+lohn-f18	a6	Wer hat seinen Stunden widersprochen und wartet noch?
+lohn-f2	a6	Was muss weg, damit der August zugemacht werden kann?
+pers-f6	a6	Welche Anträge von Mitarbeitern liegen noch da?
+qm-f8	a6	Welche Reklamationen vom Kunden sind noch nicht abgeschlossen?
+fuel-f1	a6	Welche Tankanfragen warten noch auf eine Antwort?
+pers-f33	a6	Über welche Urlaubsanträge wurde noch nicht entschieden?
+lohn-f15	a6	Bei wem ist noch ein Vorschuss nicht verrechnet?
+pro-f8	a6	Auf welche Angebote haben wir noch keine Zusage?
+lohn-f1	a6	Kontrollier den Juni beim Lohn und nenn mir die Merkwürdigkeiten
+lohn-f13	a6	Wieso hat Ivo im Oktober einen kleineren Betrag als im September?
+lohn-f13	a6	Warum hat Kuno weniger?
+lohn-f13	a6	Hedda plötzlich mehr Geld, wieso?
+lohn-f13	a6	Abweichung zum Vormonat, Gero?
+lohn-f13	a6	Fenjas Netto gesunken, Grund?
+lohn-f13	a6	Lohnsprung bei Ivo erklären
+lohn-f13	a6	Jella verdient anders, warum?
+lohn-f13	a6	Differenz Mai zu Juni, Bodo
+lohn-f13	a6	Lale: Auszahlung kleiner?
+lohn-f13	a6	Wieso schwankt Maltes Gehalt?
+lohn-f13	a6	Adas Betrag anders als sonst
+lohn-f13	a6	Fenja war gerade hier und war ganz aufgeregt, weil sie im September deutlich weniger bekommen hat, woran liegt das?
+lohn-f13	a6	Kuno arbeitet doch immer gleich viel, trotzdem ist sein Auszahlungsbetrag im Oktober ein anderer als vorher, wie kommt das?
+lohn-f13	a6	Ich habe die beiden letzten Zettel von Hedda Probst nebeneinander gelegt und verstehe die Differenz nicht, hilf mir mal.
+lohn-f13	a6	Bei Gero ist das Netto von einem Monat auf den anderen um einiges gestiegen, was war da der Auslöser?
+lohn-f13	a6	Kannst du mir sagen, was sich zwischen Mai und Juni bei Ivo Übung getan hat, dass am Ende ein anderer Betrag steht?
+lohn-f13	a6	Jella meint, wir hätten ihr etwas abgezogen, denn letzten Monat war es noch mehr, stimmt das und warum?
+lohn-f13	a6	Mich wundert, dass Lale trotz weniger Schichten mehr auf dem Konto hat als im Vormonat, wie erklärt sich das?
+lohn-f13	a6	Bevor ich Malte zurückrufe, möchte ich den Grund kennen, weshalb seine Zahlung diesmal niedriger ausgefallen ist.
+lohn-f13	a6	Beim Vergleich der letzten beiden Monate fällt Bodo Beispiel aus der Reihe, was hat sich bei seinem Geld verschoben?
+lohn-f13	a6	Ada bekommt seit August einen anderen Betrag überwiesen, liegt das am Stundensatz, an den Zuschlägen oder woran sonst?
+lohn-f13	a6	äh warum hat der kuno diesmal weniger gekriegt
+lohn-f13	a6	die hedda fragt wieso ihr geld anders is als letzten monat
+lohn-f13	a6	was is bei gero anders als im juli also beim lohn
+lohn-f13	a6	sag ma warum kriegt fenja jetz mehr
+lohn-f13	a6	hallo ja der ivo hat hundert euro weniger wieso das
+lohn-f13	a6	netto von jella is gesunken warum äh warum is das so
+lohn-f13	a6	woran liegts dass lale nich dasselbe hat wie vorher
+lohn-f13	a6	der malte beschwert sich es wär weniger geworden stimmt das und wieso
+lohn-f13	a6	vergleich ma bodo sein lohn mit dem vormo äh vormonat
+lohn-f13	a6	warum schwankt das bei der ada so
+lohn-f13	a6	Warum hod da Kuno des Moi weniger kriagt?
+lohn-f13	a6	Wieso hat'n Hedda diesmal weniger Kohle?
+lohn-f13	a6	Warum het de Gero weniger übercho als letscht Monet?
+lohn-f13	a6	Worum hot de Fenja uff äämol mehr Geld?
+lohn-f13	a6	Warum Ivo weniger Geld als letzte Monat?
+lohn-f13	a6	Wia kimmt's, dass d'Jella jetzt mehra hod?
+lohn-f13	a6	Hömma, warum is bei Malte dat Netto geschrumpft?
+lohn-f13	a6	Worom hot dr Bodo dismol weniger rausgriegt?
+lohn-f13	a6	Worüm hett Lale düsse Maand minner Geld kregen?
+lohn-f13	a6	Ada Lohn anders als vorher, was ist passiert?
+lohn-f14	a6	Was steht bei Kuno im Oktober als Auszahlungsbetrag?
+lohn-f3	a6	Wieso lässt sich Fenjas Abrechnung nicht fertigstellen?
+lohn-f5	a6	Wofür genau hat Hedda im August Zulagen bekommen?
+lohn-f1	a6	Welche Auffälligkeiten gibt es im Juli über alle Löhne hinweg?
+lohn-f27	a6	Ich brauche alle Lohnzettel von Gero aus diesem Jahr
+plan-f10	a6	Welche Änderungen gab es seit gestern im Einsatzplan?
+wi-f12	a6	Wie haben sich unsere Ausgaben über die Monate verändert?
+wi-f3	a6	Vergleich die Mietkosten im Juni mit denen im Juli
+lohn-f31	a6	Wie viel bekommt Jella pro Stunde?
+ma-f30	a6	Ist an meinem Plan etwas anders geworden?
+lohn-f14	a6	Heddas Auszahlung im September?
+lohn-f14	a6	Netto Gero Testmann
+lohn-f14	a6	Kunos Bruttolohn August?
+lohn-f14	a6	Was kriegt Fenja überwiesen?
+lohn-f14	a6	Betrag auf Ivos Lohnzettel
+lohn-f14	a6	Verdienst Jella letzten Monat
+lohn-f14	a6	Abzüge bei Lale Beispiel?
+lohn-f14	a6	Malte, Summe Oktober?
+lohn-f14	a6	Bodos Monatsgehalt?
+lohn-f14	a6	Endbetrag Ada im Juni
+lohn-f14	a6	Hedda will einen Kredit beantragen und braucht die Zahl, was hat sie im September unterm Strich verdient?
+lohn-f14	a6	Ich muss Gero gleich zurückrufen, sag mir doch schnell, welcher Betrag auf seinem Zettel vom August steht.
+lohn-f14	a6	Bei Kuno wurde etwas für Sprit einbehalten, wie viel ist im Oktober insgesamt von seinem Lohn abgegangen?
+lohn-f14	a6	Weißt du, wie hoch das Brutto von Fenja Muster im Mai war, bevor Steuer und alles andere runterging?
+lohn-f14	a6	Der Chefin ist die Summe wichtig und nicht der Rechenweg, also was bekommt Ivo Übung für den Juli?
+lohn-f14	a6	Jella arbeitet seit Kurzem mehr, deshalb interessiert mich, was bei ihr im letzten Monat an Geld herausgekommen ist.
+lohn-f14	a6	Rechne bitte nichts neu, ich will nur wissen, was für Lale im März als Endbetrag dasteht.
+lohn-f14	a6	Malte Probe hat ein paar Mehrstunden ausbezahlt bekommen, wie hoch war der Teil davon im September?
+lohn-f14	a6	Könntest du mir bei Bodo aufsagen, was an Grundlohn, Zuschlägen und Abzügen im Juni auf der Abrechnung steht?
+lohn-f14	a6	Falls Ada nachfragt, möchte ich die Zahl parat haben, wie viel ihr für den April überwiesen wurde.
+lohn-f14	a6	äh was kriegt die hedda für september raus
+lohn-f14	a6	wie viel hat der gero letzten monat verdient
+lohn-f14	a6	sag ma was steht beim kuno unten drauf also als summe
+lohn-f14	a6	hallo ja das netto von fenja im mai bitte
+lohn-f14	a6	was wurde dem ivo alles abgezogen
+lohn-f14	a6	wie hoch is das brutto von jella
+lohn-f14	a6	lale beispiel wie viel geld im äh im märz
+lohn-f14	a6	was hat malte im sommer im juli so gekriegt
+lohn-f14	a6	ich brauch die summe vom bodo für oktober
+lohn-f14	a6	wieviel überweisen wir der ada diesen mon äh monat
+lohn-f14	a6	Wos kriagt'n d'Hedda im September raus?
+lohn-f14	a6	Wat hat'n Gero im Aujust verdient?
+lohn-f14	a6	Was het de Kuno im Oktober übercho?
+lohn-f14	a6	Was hot die Fenja im Mai rauskriggt?
+lohn-f14	a6	Wie viel Geld Ivo bekommen im Juli?
+lohn-f14	a6	Wos bleibt'm Bodo netto über?
+lohn-f14	a6	Hömma, wat hat Malte im September aufm Zettel?
+lohn-f14	a6	Was verdient d'Jella em Monat?
+lohn-f14	a6	Wat kriggt Lale in'n März uttahlt?
+lohn-f14	a6	Ada, wie viel Abzug von Lohn?
+lohn-f31	a6	Zu welchem Stundensatz arbeitet Hedda Probst?
+lohn-f13	a6	Weshalb ist Kunos Auszahlung im Oktober gesunken?
+lohn-f30	a6	Wie groß ist unsere gesamte Lohnsumme pro Monat?
+lohn-f15	a6	Hat Gero noch einen Vorschuss, der nicht zurückgezahlt ist?
+lohn-f8	a6	Wie viele Plusstunden hat Fenja auf dem Arbeitszeitkonto?
+wi-f15	a6	Wie teuer war Probeheim im August für uns?
+lohn-f20	a6	Hat Bodo die Abrechnung vom Juni schon erhalten?
+lohn-f19	a6	Welche Summe an Auslöse fällt im Mai an?
+plan-f40	a6	Wie lange hat Malte im September insgesamt gearbeitet?
+lohn-f3	a6	Was fehlt noch, damit wir Ada abrechnen können?
+lohn-f15	a6	Vorschüsse noch nicht verrechnet?
+lohn-f15	a6	Wer schuldet noch Vorschuss?
+lohn-f15	a6	Ausstehende Vorauszahlungen
+lohn-f15	a6	Vorschuss Kuno zurückgezahlt?
+lohn-f15	a6	Vorab gezahltes Geld offen?
+lohn-f15	a6	Vorschussanträge ohne Entscheidung?
+lohn-f15	a6	Restbetrag Vorschuss Hedda
+lohn-f15	a6	Gehaltsvorauszahlungen noch da?
+lohn-f15	a6	Nicht getilgte Vorschüsse
+lohn-f15	a6	Laufende Abschläge auf Lohn?
+lohn-f15	a6	Wir haben im Sommer mehreren Leuten Geld vorab gegeben, bei wem ist davon noch etwas zurückzuzahlen?
+lohn-f15	a6	Kuno wollte im August einen Teil vom Lohn früher haben, ist das inzwischen abgezogen oder steht das noch aus?
+lohn-f15	a6	Bevor ich den Oktober abrechne, muss ich wissen, welche Vorauszahlungen wir noch einbehalten müssen.
+lohn-f15	a6	Hat eigentlich jemand einen Vorschuss beantragt, über den wir noch gar nicht entschieden haben?
+lohn-f15	a6	Die Chefin hat gefragt, wie viel Geld gerade als Vorschuss bei den Leuten draußen ist, zeig mir das mal.
+lohn-f15	a6	Bei Gero Testmann waren drei Raten ausgemacht, wie viel ist von seinem Vorschuss jetzt noch übrig?
+lohn-f15	a6	Ich habe den Überblick verloren, wem wir schon etwas vom nächsten Gehalt ausgezahlt haben und wer es noch nicht ausgeglichen hat.
+lohn-f15	a6	Falls noch Abschläge auf den Lohn laufen, dann nenn mir bitte die Namen und die Beträge dazu.
+lohn-f15	a6	Mir geht es um die Vorschüsse aus dem Frühjahr, sind die alle erledigt oder hängt da noch einer?
+lohn-f15	a6	Fenja kündigt zum Monatsende, müssen wir vorher noch einen Vorschuss mit ihr verrechnen?
+lohn-f15	a6	äh welche vorschüsse sind noch offen
+lohn-f15	a6	hat der kuno sein vorschuss schon zurück gezahlt
+lohn-f15	a6	sag ma wem haben wir geld vorgestreckt
+lohn-f15	a6	hallo ja läuft bei gero noch ein vorschuss
+lohn-f15	a6	wie viel is noch offen von den vorau äh vorauszahlungen
+lohn-f15	a6	wer hat vorab lohn gekriegt und noch nich verrechnet
+lohn-f15	a6	gibts noch vorschussanträge die liegen
+lohn-f15	a6	muss ich bei hedda noch was abziehn wegen vorschuss
+lohn-f15	a6	äh die abschläge vom mai sind die alle weg
+lohn-f15	a6	wer steht noch bei uns in der kreide mit vorschuss
+lohn-f15	a6	Wer hod no an Vorschuss offn?
+lohn-f15	a6	Wem ham wa'n noch Vorschuss jejeben, der nich zurück is?
+lohn-f15	a6	Weli Vorschüss sind no nöd zruggzahlt?
+lohn-f15	a6	Wer hot'n noch en Vorschuss laafe?
+lohn-f15	a6	Welche Vorschuss noch nicht bezahlt zurück?
+lohn-f15	a6	Hod da Kuno sein Vorschuss scho zruckzoit?
+lohn-f15	a6	Hömma, wer is noch wat schuldig vom Vorschuss?
+lohn-f15	a6	Wem hemmer no en Vorschuss, wo offa isch?
+lohn-f15	a6	Wokeen hett noch'n Vörschuss apen?
+lohn-f15	a6	Gero hat genommen Geld vorher, ist noch offen?
+ma-f16	a6	Habe ich noch einen Vorschuss, den ich abzahlen muss?
+fuel-f3	a6	Wer hat Tankgeld bekommen und den Zettel nie abgegeben?
+unt-f14	a6	Welche Kautionen haben wir für die Wohnungen hinterlegt?
+unt-f9	a6	Für welche Wohnung ist die Miete noch nicht bezahlt?
+lohn-f16	a6	Welche Gehälter warten noch auf das Okay?
+lohn-f12	a6	Was ist in Sachen Lohn noch zu klären?
+lohn-f14	a6	Wie viel wurde Kuno im August vom Lohn einbehalten?
+ma-f91	a6	Welche regelmäßigen Aufträge habe ich bei dir laufen?
+pers-f6	a6	Welche Anträge hat noch niemand bearbeitet?
+lohn-f26	a6	Was war der größte Vorschuss, den dieses Jahr einer bekommen hat?
+lohn-f16	a6	Gehälter noch ohne Okay?
+lohn-f16	a6	Ungenehmigte Löhne Oktober
+lohn-f16	a6	Wer wartet auf Lohnfreigabe?
+lohn-f16	a6	Heddas Gehalt schon abgesegnet?
+lohn-f16	a6	Freigabestand Löhne
+lohn-f16	a6	Noch nicht durchgewunken?
+lohn-f16	a6	Welche Abrechnungen ungeprüft?
+lohn-f16	a6	Kuno freigegeben?
+lohn-f16	a6	Lohnfreigaben Mai vollständig?
+lohn-f16	a6	Restliche Freigaben August
+lohn-f16	a6	Ich habe gestern Abend ungefähr die Hälfte der Löhne abgehakt, welche Leute muss ich noch durchgehen?
+lohn-f16	a6	Bevor das Geld rausgeht, muss ja jede Abrechnung ein Okay haben, bei wem fehlt das noch im September?
+lohn-f16	a6	Die Chefin sagt, sie hätte alles genehmigt, ich sehe aber noch graue Einträge, wer steht denn noch aus?
+lohn-f16	a6	Kannst du nachsehen, ob der Lohn von Gero Testmann schon abgesegnet ist oder ob er noch bei mir liegt?
+lohn-f16	a6	Morgen sollen die Überweisungen raus, sind denn wirklich alle Gehälter vom Oktober freigegeben?
+lohn-f16	a6	Zeig mir einfach die Namen, bei denen ich im Lohn noch auf Freigeben drücken muss, mehr brauche ich nicht.
+lohn-f16	a6	Ivo fragt nach seinem Geld, und ich weiß nicht, ob seine Abrechnung überhaupt schon bestätigt wurde.
+lohn-f16	a6	Von fünfzig Leuten sind angeblich achtundvierzig fertig, wer sind die beiden, die noch kein grünes Licht haben?
+lohn-f16	a6	Ich will heute noch alle Löhne vom Juni durchwinken, wie viele und wessen liegen da noch?
+lohn-f16	a6	Falls bei jemandem die Genehmigung für das Gehalt noch aussteht, schreib mir bitte die Namen untereinander.
+lohn-f16	a6	äh wessen lohn muss ich noch freigeben
+lohn-f16	a6	sind die gehälter vom august alle durch
+lohn-f16	a6	sag ma is der kuno schon freigegeben
+lohn-f16	a6	hallo ja wer hat noch kein okay beim lohn
+lohn-f16	a6	wie viele abrechnungen warten noch auf mein haken
+lohn-f16	a6	der lohn von hedda is der abge äh abgesegnet
+lohn-f16	a6	welche löhne sind noch nich genehmigt
+lohn-f16	a6	hab ich bei fenja schon freigegeben oder nich
+lohn-f16	a6	äh für oktober wer fehlt noch bei der freigabe
+lohn-f16	a6	die restlichen löhne zum freigeben wer is das
+lohn-f16	a6	Wem sei Lohn is no ned freigebn?
+lohn-f16	a6	Wem sein Lohn is'n noch nich abjesegnet?
+lohn-f16	a6	Wem sin Lohn isch no nöd freigäh?
+lohn-f16	a6	Wem soi Lohn is noch net freigewwe?
+lohn-f16	a6	Welche Lohn noch nicht Freigabe?
+lohn-f16	a6	San de Löhne vom Mai scho olle gnehmigt?
+lohn-f16	a6	Hömma, wer hat beim Lohn noch kein grünes Licht?
+lohn-f16	a6	Welche Löhn send no et freigeba?
+lohn-f16	a6	Wokeen sien Lohn is noch nich freegeven?
+lohn-f16	a6	Lohn von Gero schon okay gemacht oder nein?
+lohn-f20	a6	Wer hat seinen Lohnzettel vom Mai schon bekommen?
+lohn-f2	a6	Warum kann ich den Juli nicht schließen?
+lohn-f3	a6	Woran scheitert die Abrechnung von Lale im Oktober?
+lohn-f15	a6	Wer hat seinen Vorschuss noch nicht ausgeglichen?
+pers-f33	a6	Welche Urlaubsanträge brauchen noch eine Entscheidung?
+fuel-f1	a6	Welche Tankanfragen muss ich noch bearbeiten?
+ln-f7	a6	Welche Leistungsnachweise liegen bei mir zur Prüfung?
+nb-f6	a6	Welche Tankanfragen habe ich heute schon durchgewunken?
+plan-f4	a6	Von wem fehlt noch die Zusage für die Schicht?
+lohn-f4	a6	Welche Stunden aus KW 41 wurden noch nicht geprüft?
+lohn-f17	a6	Kein Stundenlohn hinterlegt?
+lohn-f17	a6	Leute ohne Satz
+lohn-f17	a6	Stundensatz leer bei wem?
+lohn-f17	a6	Wo fehlt der Stundenlohn?
+lohn-f17	a6	Lohnsatz nicht eingetragen
+lohn-f17	a6	Mitarbeiter mit null Euro?
+lohn-f17	a6	Satz pro Stunde vergessen?
+lohn-f17	a6	Neue ohne Stundenlohn?
+lohn-f17	a6	Lücken bei den Lohnsätzen
+lohn-f17	a6	Bei wem steht nichts drin?
+lohn-f17	a6	Wir haben letzte Woche vier Neue angelegt, haben die alle schon einen Stundenlohn oder wurde das bei jemandem vergessen?
+lohn-f17	a6	Mir werden bei manchen Schichten null Euro berechnet, wahrscheinlich ist kein Satz hinterlegt, bei welchen Leuten ist das so?
+lohn-f17	a6	Ohne Satz kann ich nicht abrechnen, also gib mir bitte alle Namen, bei denen das Feld noch leer ist.
+lohn-f17	a6	Bevor der September losgeht, möchte ich prüfen, ob wirklich für jeden eingetragen ist, was er pro Stunde bekommt.
+lohn-f17	a6	Die Kollegin hat die Stammdaten übernommen und dabei sind Lohnsätze verloren gegangen, wen betrifft das?
+lohn-f17	a6	Kannst du alle aktiven Leute durchgehen und mir die nennen, deren Stundenlohn noch niemand eingetragen hat?
+lohn-f17	a6	Es wäre peinlich, wenn jemand ohne Bezahlung durchläuft, gibt es Mitarbeiter, bei denen kein Lohnsatz gespeichert ist?
+lohn-f17	a6	Bei einigen steht ein Vertrag, aber kein Betrag pro Stunde, welche Personen muss ich da noch ergänzen?
+lohn-f17	a6	Ich pflege heute die Stammdaten und suche alle, denen im Lohn noch der Satz fehlt, wer ist das?
+lohn-f17	a6	Das Steuerbüro hat gemeldet, dass uns bei mehreren Leuten der Lohn pro Stunde fehlt, kannst du die raussuchen?
+lohn-f17	a6	äh bei wem is kein stundensatz drin
+lohn-f17	a6	wer hat noch gar kein stundenlohn eingetragen
+lohn-f17	a6	sag ma haben die neuen alle einen satz
+lohn-f17	a6	hallo ja bei welchen leuten steht da null euro
+lohn-f17	a6	wo fehlt noch was die pro stunde kriegen
+lohn-f17	a6	gibts leute ohne lohnsatz bei uns
+lohn-f17	a6	der satz is leer bei wem äh bei wem denn alles
+lohn-f17	a6	ich muss die stundenlöhne nachtragen wer fehlt da
+lohn-f17	a6	hat jeder einen stun äh stundensatz oder fehlt wer
+lohn-f17	a6	wer läuft ohne satz durch die abrechnung
+lohn-f17	a6	Bei wem is no koa Stundnlohn drin?
+lohn-f17	a6	Bei wem fehlt'n noch der Stundensatz?
+lohn-f17	a6	Bi wem isch no kei Stundelohn iträit?
+lohn-f17	a6	Wer hot'n noch kän Stunnelohn drin stehe?
+lohn-f17	a6	Wer keine Stundenlohn im System?
+lohn-f17	a6	Hod vo de Neia scho jeda sein Stundnsatz?
+lohn-f17	a6	Hömma, bei wem steht kein Satz drin?
+lohn-f17	a6	Bei wem isch dr Stundasatz no leer?
+lohn-f17	a6	Bi wokeen fehlt de Stünnenlohn noch?
+lohn-f17	a6	Welche Mitarbeiter ohne Geld pro Stunde eingetragen?
+lohn-f31	a6	Wie viel verdient Kuno Beispiel in der Stunde?
+pers-f18	a6	Welche Leute arbeiten noch ohne Vertrag?
+lohn-f23	a6	Welcher Prozentsatz gilt für Nachtstunden?
+lohn-f14	a6	Was ist bei Hedda im Mai netto übrig geblieben?
+lohn-f4	a6	Für welche Schichten hat noch niemand Zeiten gemeldet?
+pers-f35	a6	Was ist in Fenjas Akte noch nicht vollständig?
+pers-f23	a6	Bei wem ist noch kein Bild im Profil?
+lohn-f3	a6	Weshalb können wir Ivo nicht abrechnen?
+lohn-f13	a6	Warum ist Jellas Lohn plötzlich niedriger?
+pers-f10	a6	Welche Leute haben erst kürzlich bei uns angefangen?
+lohn-f18	a6	Wer widerspricht seinen Stunden?
+lohn-f18	a6	Stundenbeschwerden noch ungelöst?
+lohn-f18	a6	Einsprüche gegen Arbeitszeit?
+lohn-f18	a6	Offene Stundenstreitigkeiten
+lohn-f18	a6	Zeitkorrekturen von Leuten gewünscht?
+lohn-f18	a6	Reklamierte Zeiten August
+lohn-f18	a6	Falsche Stunden gemeldet, unbearbeitet?
+lohn-f18	a6	Wer beschwert sich übers Zeitkonto?
+lohn-f18	a6	Einwände KW 39 erledigt?
+lohn-f18	a6	Beanstandete Arbeitszeiten?
+lohn-f18	a6	Ein paar Leute haben gesagt, dass ihre Zeiten nicht stimmen, welche dieser Beschwerden haben wir noch nicht bearbeitet?
+lohn-f18	a6	Hedda hat ihren Stunden vom Dienstag widersprochen, und ich glaube, sie war nicht die Einzige, wer wartet da noch?
+lohn-f18	a6	Bevor ich den Lohn fertig mache, will ich alle Einsprüche gegen erfasste Arbeitszeiten vom Tisch haben, was liegt noch an?
+lohn-f18	a6	Wenn jemand meint, ihm fehlen Stunden, kann er das ja melden, sind aus dem September noch solche Meldungen offen?
+lohn-f18	a6	Die Leute werden ungeduldig, wenn wir auf ihre Beanstandungen nicht reagieren, welche zu den Arbeitszeiten stehen noch aus?
+lohn-f18	a6	Kuno hat behauptet, er habe zwei Stunden länger gearbeitet, ist seine Reklamation inzwischen entschieden?
+lohn-f18	a6	Zeig mir bitte alles, wo ein Mitarbeiter mit der eingetragenen Zeit nicht einverstanden ist und noch keine Antwort hat.
+lohn-f18	a6	Ich habe am Freitag mehrere Einwände zu Stunden abgearbeitet, sind danach noch neue dazugekommen?
+lohn-f18	a6	Gibt es bei der Baustelle in Musterau noch Streit darüber, wie lange die Leute wirklich da waren?
+lohn-f18	a6	Mich interessiert, wer seine Stundenzahl beanstandet hat und seit mehr als einer Woche auf Klärung wartet.
+lohn-f18	a6	äh wer hat sich über seine stunden beschwert
+lohn-f18	a6	sind noch reklamationen offen wegen den stunden
+lohn-f18	a6	sag ma wer sagt dass seine zeiten falsch sind
+lohn-f18	a6	hallo ja die hedda hat ihre stunden rekla äh reklamiert is das durch
+lohn-f18	a6	welche einsprüche gegen die zeiten liegen noch rum
+lohn-f18	a6	wer is nich einverstanden mit seinen stunden
+lohn-f18	a6	stundenreklamationen von august was is noch offen
+lohn-f18	a6	hat noch wer gemeldet dass ihm stunden fehlen
+lohn-f18	a6	äh wer wartet noch auf antwort wegen falscher zeit
+lohn-f18	a6	gibts noch streit um arbeitszeiten
+lohn-f18	a6	Wer hod si wega seine Stundn beschwert und wart no?
+lohn-f18	a6	Wer meckert'n noch über seine Stunden?
+lohn-f18	a6	Wer het sini Stunde reklamiert, wo no offe isch?
+lohn-f18	a6	Wer hot sei Stunne noch reklamiert un wart?
+lohn-f18	a6	Wer sagen, Stunden sind falsch, noch nicht gemacht?
+lohn-f18	a6	San no Beschwerdn über d'Stundn offn?
+lohn-f18	a6	Hömma, wer is mit seine Stunden nich einverstanden?
+lohn-f18	a6	Wer hot sich wega seine Stunda beschwert?
+lohn-f18	a6	Wokeen hett sik över sien Stünnen beswert?
+lohn-f18	a6	Kollege sagt, zu wenig Stunden, wer noch offen?
+qm-f8	a6	Welche Mängelrügen vom Auftraggeber sind noch offen?
+lohn-f12	a6	Welche Gehaltsfragen hat noch keiner beantwortet?
+lohn-f6	a6	Wer war weniger da als geplant, ohne einen Grund anzugeben?
+lohn-f4	a6	Wer hat seine Arbeitszeit für den Mai noch nicht gemeldet?
+ln-f2	a6	Welche Leistungsnachweise hat der Kunde zurückgewiesen und weshalb?
+lohn-f8	a6	Wie viele Plusstunden hat die Mannschaft angesammelt?
+fuel-f9	a6	Bei welchen Tankanfragen haben wir Nein gesagt?
+lohn-f5	a6	Wie ist der Sonntagsaufschlag bei Gero entstanden?
+plan-f31	a6	Mit welchem Auftraggeber haben wir den meisten Ärger?
+lohn-f15	a6	Welche Vorauszahlungen sind noch nicht zurück?
+lohn-f19	a6	Auslöse September gesamt?
+lohn-f19	a6	VMA Summe Mai
+lohn-f19	a6	Verpflegungsgeld diesen Monat?
+lohn-f19	a6	Reisespesen Oktober, Höhe?
+lohn-f19	a6	Was kosten uns Spesen?
+lohn-f19	a6	Tagegelder August
+lohn-f19	a6	Verpflegungsmehraufwand letzter Monat?
+lohn-f19	a6	Summe aller Auslösen?
+lohn-f19	a6	Spesenbetrag Kuno
+lohn-f19	a6	Verpflegungspauschalen im Juni
+lohn-f19	a6	Durch die vielen auswärtigen Einsätze ist das Tagegeld bestimmt gestiegen, wie viel war es im September insgesamt?
+lohn-f19	a6	Die Buchhaltung braucht noch eine Zahl von mir, nämlich was wir im August an Verpflegungspauschalen gezahlt haben.
+lohn-f19	a6	Zwei Trupps waren den ganzen Monat in Übungstal unterwegs, welche Auslöse kommt dabei zusammen?
+lohn-f19	a6	Ich vergleiche gerade die Nebenkosten vom Lohn, sag mir bitte, wie hoch die Spesen im Mai ausgefallen sind.
+lohn-f19	a6	Kuno war drei Wochen auswärts, mit welchem Betrag schlägt seine Verpflegung im Oktober zu Buche?
+lohn-f19	a6	Mich würde interessieren, was uns der Verpflegungsmehraufwand für alle Leute im letzten Monat gekostet hat.
+lohn-f19	a6	Vor dem Gespräch mit der Steuerberaterin brauche ich die Summe der steuerfreien Tagegelder für den Juli.
+lohn-f19	a6	Seit wir mehr Fernbaustellen haben, zahlen wir auch mehr Auslöse, auf welche Höhe kommen wir im Juni?
+lohn-f19	a6	Hedda hat nach ihren Spesen gefragt, was ist da für sie im September zusammengekommen?
+lohn-f19	a6	Kannst du mir das Essensgeld für die Leute auswärts einmal für den ganzen April zusammenrechnen?
+lohn-f19	a6	äh wie viel spesen haben wir im september
+lohn-f19	a6	was zahlen wir an auslöse diesen monat
+lohn-f19	a6	sag ma die vma vom mai wie hoch is die
+lohn-f19	a6	hallo ja das verpflegungsgeld insgesamt für august bitte
+lohn-f19	a6	was kommt da zusammen an tagegeld im juni
+lohn-f19	a6	wie viel auslöse kriegt der kuno
+lohn-f19	a6	äh verpflegungsmehr äh mehraufwand für oktober was macht das
+lohn-f19	a6	die spesen für die leute auswärts wie viel is das
+lohn-f19	a6	summe spesen letzter monat
+lohn-f19	a6	was kostet uns das essensgeld im monat
+lohn-f19	a6	Wos hamma'n im September an Spesn zoit?
+lohn-f19	a6	Wat hamwa'n im Mai für Auslöse jezahlt?
+lohn-f19	a6	Wie höch sind d'Spese im August gsi?
+lohn-f19	a6	Was hot's im Juni an Auslös gewwe?
+lohn-f19	a6	Spesen für Monat Oktober, wie viel Geld?
+lohn-f19	a6	Wia vui Vapflegungsgeld is'n zammkemma?
+lohn-f19	a6	Hömma, wat zahlen wir an Auslöse im Monat?
+lohn-f19	a6	Wia hoch send d'Spesa vom letzschta Monat?
+lohn-f19	a6	Wo hooch sünd de Spesen in'n Juli ween?
+lohn-f19	a6	Geld für Essen alle Leute August, wie viel?
+wi-f9	a6	Was geben wir im Monat insgesamt für den Betrieb aus?
+unt-f10	a6	Wie viel zahlen wir monatlich für alle Wohnungen?
+lohn-f30	a6	Wie hoch ist die Summe aller Gehälter im Monat?
+fuel-f20	a6	Was kam diesen Monat an Tankkosten zusammen?
+lohn-f14	a6	Welchen Endbetrag hat Kunos Abrechnung vom Mai?
+lohn-f21	a6	Wer kriegt im Juni einen Nachtaufschlag?
+nb-f3	a6	Wie oft hat Hedda im September auswärts übernachtet?
+unt-f4	a6	Ist Übernachten oder Pendeln für Probeheim günstiger?
+wi-f15	a6	Welche Kosten hat Musterau im Juli verursacht?
+lohn-f15	a6	Bei welchen Leuten läuft noch ein Gehaltsvorschuss?
+lohn-f20	a6	Lohnzettel schon verteilt?
+lohn-f20	a6	Abrechnungen zugestellt, an wen?
+lohn-f20	a6	Kuno Abrechnung erhalten?
+lohn-f20	a6	Versandstand Lohnabrechnungen
+lohn-f20	a6	Wer hat den Zettel?
+lohn-f20	a6	Gehaltsnachweise raus?
+lohn-f20	a6	Verdienstabrechnung Mai angekommen?
+lohn-f20	a6	Zustellung Lohnzettel August
+lohn-f20	a6	Bei wem liegt sie vor?
+lohn-f20	a6	Hedda schon informiert, Lohnzettel?
+lohn-f20	a6	Wir haben heute Mittag angefangen, die Lohnzettel zu verschicken, bei welchen Leuten sind sie schon angekommen?
+lohn-f20	a6	Drei Kollegen haben gefragt, wo ihre Abrechnung bleibt, kannst du mir zeigen, wer seine für Oktober bereits hat?
+lohn-f20	a6	Ich möchte niemandem den Zettel doppelt schicken, deshalb sag mir bitte, an wen er im September schon rausging.
+lohn-f20	a6	Gero behauptet, er habe seit Juni nichts bekommen, wurde ihm die Verdienstabrechnung denn zugestellt?
+lohn-f20	a6	Kannst du nachsehen, welche Mitarbeiter ihre Gehaltsabrechnung schon in der App stehen haben und welche nicht?
+lohn-f20	a6	Die Kollegin hat die Umschläge vom August verteilt und dann aufgehört, wer hat denn seinen schon?
+lohn-f20	a6	Für die Rückfrage vom Steuerbüro muss ich wissen, ob alle Leute ihren Lohnnachweis vom Mai empfangen haben.
+lohn-f20	a6	Mich interessiert der Stand vom Versand, also bei wem die Abrechnung vom letzten Monat schon eingegangen ist.
+lohn-f20	a6	Fenja zieht gerade um, ist ihr Zettel vom Juli noch angekommen oder ging der daneben?
+lohn-f20	a6	Bevor ich die Rundmail schreibe: Haben die Leute in Testdorf ihre Lohnabrechnung schon vorliegen?
+lohn-f20	a6	äh wer hat seine abrechnung schon gekriegt
+lohn-f20	a6	sind die lohnzettel schon raus
+lohn-f20	a6	sag ma hat der kuno sein zettel schon
+lohn-f20	a6	hallo ja an wen haben wir die abrechnungen schon verschickt
+lohn-f20	a6	wer hat den lohnzettel vom mai schon in der hand
+lohn-f20	a6	die hedda hat die ihre abrech äh abrechnung schon bekommen
+lohn-f20	a6	haben alle leute ihren gehaltszettel
+lohn-f20	a6	bei wem is der zettel schon angekommen
+lohn-f20	a6	äh lohnabrechnung oktober wem hab ich die schon geschickt
+lohn-f20	a6	wurde fenja der lohnzettel schon zugestellt
+lohn-f20	a6	Wer hod'n sein Lohnzettl scho kriagt?
+lohn-f20	a6	Wer hat'n seine Abrechnung schon jekriegt?
+lohn-f20	a6	Wer het sini Lohnabrechnig scho übercho?
+lohn-f20	a6	Wer hot sein Lohnzettel schunn kriggt?
+lohn-f20	a6	Wer schon bekommen Papier von Lohn?
+lohn-f20	a6	San de Abrechnungen scho olle draußn?
+lohn-f20	a6	Hömma, wer hat den Lohnzettel denn schon?
+lohn-f20	a6	Hot dr Kuno sein Lohnzettel scho?
+lohn-f20	a6	Wokeen hett sien Lohnzedel al kregen?
+lohn-f20	a6	Kollegen alle haben Abrechnung oder manche nicht?
+ma-f13	a6	Kann ich meine Abrechnung vom Mai schon anschauen?
+lohn-f16	a6	Wessen Gehalt ist noch nicht genehmigt?
+lohn-f11	a6	Wer hat seinen Stundennachweis noch nicht abgegeben?
+lohn-f27	a6	Such mir alle Abrechnungen von Hedda aus diesem Jahr raus
+plan-f24	a6	Ging der Wochenplan schon an die Leute raus?
+ln-f8	a6	An wen haben wir Leistungsnachweise bereits geschickt?
+lohn-f14	a6	Wie viel steht auf Geros Lohnzettel vom August?
+lohn-f3	a6	Wieso ist die Abrechnung von Bodo noch nicht fertig?
+lohn-f10	a6	Ist der Export für die Buchhaltung noch auf dem jetzigen Stand?
+pers-f17	a6	Welche Schutzkleidung haben wir schon ausgegeben?
