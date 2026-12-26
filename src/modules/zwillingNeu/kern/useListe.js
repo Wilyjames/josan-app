@@ -1,5 +1,6 @@
 // ZWILLING NEU — le crochet des écrans : const liste = useListe(profil). La file de l'app tout de suite, les cas calculés dès qu'ils sont là, puis en direct.
 import { useEffect, useMemo, useReducer, useState } from "react";
+import { ladenNachWily } from "../../../lib/nachDerLage.js";
 import { useLadephase } from "../../../lib/ladephase.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { KONTO_EREIGNIS } from "../../smart/auftragRepository.js";
@@ -14,7 +15,7 @@ import { listeAusApp } from "./teile.js";
 import { zuwachs } from "./zuwachs.js";
 
 /** Le moteur et le client de l'app arrivent dans leur propre morceau, après l'écran : la première image n'attend pas ce code. */
-const ausDerApp = (profil) => import("./anschluss.js").then((m) => m.berechnetPorten(profil));
+const ausDerApp = (profil) => ladenNachWily(() => import("./anschluss.js")).then((m) => m.berechnetPorten(profil));
 const WARTET = Object.freeze({ FAELLE: null, DRAN: null, gelesen: null, frisch: false, rechnet: true });
 
 /** `dazu` : ce que l'écran donne lui-même (MA, SPAETER), stable d'un rendu à l'autre ; `porten` : les bancs. */

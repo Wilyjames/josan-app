@@ -100,6 +100,13 @@ describe("③ la salle d'attente : la place exacte de l'écran qui vient", () =>
     expect(html.replace(/<style>[\s\S]*?<\/style>/, "").replace(/<[^>]+>/g, " ")).not.toMatch(/\d/);
     expect(html).not.toMatch(/<button|<img|<a /);
   });
+  it("avec le champ de la porte (26.12.2026) : on écrit et on envoie avant que Wily soit là ; ce qui est écrit y est, une question envoyée le dit et ne part pas deux fois", () => {
+    const mit = (v) => r(h(Warten, { vorfeld: { text: "", gesendet: false, fokus: false, ...v } })).replace(/<style>[\s\S]*?<\/style>/, ""), knopfAn = (x) => !/<button[^>]*disabled/.test(x), stand = (x) => x.match(/vorfeld-stand"[^>]*>([^<]*)</)[1];
+    const leer = mit({}), halb = mit({ text: "Wer fehlt mor" }), weg = mit({ text: "Wer fehlt morgen?", gesendet: true });
+    for (const x of [leer, halb, weg]) { expect(x.match(/<input/g)).toHaveLength(1); expect(x).toContain('aria-label="Frage an Wily"'); expect(x).toContain('aria-label="Fragen"'); expect(x.replace(/<[^>]+>/g, " ")).not.toMatch(/\d/); }
+    expect([leer, halb, weg].map(knopfAn)).toEqual([false, true, false]); expect(knopfAn(mit({ text: "   " }))).toBe(false);
+    expect(halb).toContain('value="Wer fehlt mor"'); expect([leer, halb, weg].map(stand)).toEqual(["Wird geladen …", "Wird geladen …", "Deine Frage ist notiert. Wily antwortet, sobald er da ist."]);
+  });
   it("la barre, la nuit et le champ ont les mesures des feuilles", () => {
     const L = regeln(blatt("leiste.css")), B = regeln(blatt("buehne.css")), F = regeln(blatt("feld.css")), feld = '.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_)>.skel-lade', TEL = "@media (max-width:40rem)";
     const paare = [
