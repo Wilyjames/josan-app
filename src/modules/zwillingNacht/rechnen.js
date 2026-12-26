@@ -36,8 +36,9 @@ export async function eingangHolen({ jetzt = Date.now(), ohne = null, weeks = nu
   try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[nacht-probe] Zusatz nicht gelesen", e); }
   const da = (await WS.standMitWoche()) || AS.appStand(), roh = da && Array.isArray(weeks) ? { ...da, weeks } : da;   // `weeks` : le plan de la coque, plus frais que l'état commun juste après un geste (lot 6f)
   if (!roh || !Array.isArray(roh.weeks)) return null;
+  const preise = await (await import("../planspielFassung/direkt/kosten/preiseLesen.js")).preiseLesen(roh.weeks);
   // `ohne` : une panne de personne dont l'absence est déjà dans l'état → l'entrée d'avant cette absence (sofort.js, standOhne) ; sans relire le serveur
-  const aus = (panne) => { const stand = panne ? SO.standOhne(roh, panne) : roh; return { EIN: EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), stand }; };
+  const aus = (panne) => { const stand = panne ? SO.standOhne(roh, panne) : roh; return { EIN: EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt, preise }), stand }; };
   return { ...aus(ohne), ohne: (panne) => aus(panne) };
 }
 

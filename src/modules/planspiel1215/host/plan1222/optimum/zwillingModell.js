@@ -24,7 +24,7 @@ export function wocheHolen(eingang, merk = null) {
   const montag = montagDes(E.heute), stand = mitWochen(E.stand, [montag]), w = weltGemerkt(stand, [montag], merk);
   if (!w.gelesen) return { gelesen: false, grund: w.grund };
   const bis = berlinMinuten(plusTage(montag, 7), "00:00"), jetzt = Number.isInteger(E.jetzt) ? E.jetzt : berlinMinuten(E.heute, "00:00");
-  return { gelesen: true, grund: null, welt: w.welt, bis, jetzt, namen: w.namen, opt: { jetzt, wege: E.wege || null, gruppen: E.gruppen || [], fuehrerscheine: scheinVon(stand, bis) } };
+  return { gelesen: true, grund: null, welt: w.welt, bis, jetzt, namen: w.namen, opt: { jetzt, preise: E.preise || null, wege: E.wege || null, gruppen: E.gruppen || [], fuehrerscheine: scheinVon(stand, bis) } };
 }
 
 /** Les personnes inscrites sur une Schicht à venir pendant leur propre absence lue : des Ausfälle déjà là.

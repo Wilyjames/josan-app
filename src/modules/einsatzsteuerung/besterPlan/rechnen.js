@@ -33,7 +33,7 @@ export async function besterPlanRechnen({ jetzt = Date.now(), weeks = null, mont
   try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[bester-plan] Zusatz nicht gelesen", e); }
   const da = await WS.standMitWoche(), stand = da && Array.isArray(weeks) ? { ...da, weeks } : da;   // `weeks` : le plan de la coque, quand le dépôt commun n'a pas pu être relu (comme zwillingNacht/rechnen.js)
   if (!stand) return null;
-  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt });
+  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt, preise: await (await import("../../planspielFassung/direkt/kosten/preiseLesen.js")).preiseLesen(stand.weeks) });
   let lang = false, V = await (montag ? imHintergrund(EIN, { montag, zuLang: () => { lang = true; } }) : imHintergrund(EIN));   // hors du fil de l'écran : le téléphone ne se fige pas
   if (lang) return null;   // eine kommende Woche, die nebenan zu lange braucht : die Karte schweigt, der Bildschirm friert nicht ein
   if (!V) { await new Promise((ok) => setTimeout(ok, 0)); V = montag ? OZ.vorschlagenFuer(EIN, montag) : OZ.vorschlagen(EIN); }   // pas de Worker : dans la page, comme le Zwilling
