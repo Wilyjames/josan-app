@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-12-26T18:55:46.706Z",
+  "erzeugtAm": "2026-12-26T19:23:04.492Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -49369,7 +49369,7 @@
     "orte": [
      {
       "datei": "src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js",
-      "zeile": 79,
+      "zeile": 80,
       "einheit": "bueroRpc"
      },
      {
@@ -53745,8 +53745,8 @@
     {"modul":"planspiel1215","fonction":"stellenAuf","datei":"src/modules/planspiel1215/host/plan1222/ville-passation/teil.js","zeile":127,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository","src/modules/planspiel1215/host/quellen.js#LESER","src/modules/planspiel1215/host/plan1222/ville-passation/teil.js#neuLesen"]},
     {"modul":"planspiel1215","ecran":"Leiste","datei":"src/modules/planspiel1215/host/plan1222/ville-prognose/Leiste.jsx","zeile":15,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/netzVorschlaege.js#steuerungRepository","src/modules/planspiel1215/host/plan1222/motor/lesen.js#MOTOR_LESER","src/modules/planspiel1215/host/plan1222/motor/speicher.js#motorSpeicher","src/modules/planspiel1215/host/plan1222/motor/speicher.js#MOTOR_SPEICHER"],"als":"MOTOR_SPEICHER.stand"},
     {"modul":"planspiel1215","ecran":"Bedarf","datei":"src/modules/planspiel1215/host/plan1222/ville-prognose/Vorausschau.jsx","zeile":57,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/netzVorschlaege.js#steuerungRepository","src/modules/planspiel1215/host/plan1222/motor/lesen.js#MOTOR_LESER","src/modules/planspiel1215/host/plan1222/motor/speicher.js#motorSpeicher","src/modules/planspiel1215/host/plan1222/motor/speicher.js#MOTOR_SPEICHER"],"als":"MOTOR_SPEICHER.abonnieren"},
-    {"modul":"planspiel1215","fonction":"bueroRpc","datei":"src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js","zeile":79,"profile":[],"weg":"rpc","rpc":"zwilling_buero_offen_lesen"},
-    {"modul":"planspiel1215","fonction":"bueroFaktenLesen","datei":"src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js","zeile":80,"profile":[],"weg":"aufruf","via":["src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js#bueroRpc"]},
+    {"modul":"planspiel1215","fonction":"bueroRpc","datei":"src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js","zeile":80,"profile":[],"weg":"rpc","rpc":"zwilling_buero_offen_lesen"},
+    {"modul":"planspiel1215","fonction":"bueroFaktenLesen","datei":"src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js","zeile":81,"profile":[],"weg":"aufruf","via":["src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js#bueroRpc"]},
     {"modul":"planspiel1215","fonction":"bueroNeu","datei":"src/modules/planspiel1215/host/plan1222/ville-propagation/stadt.js","zeile":181,"profile":[],"weg":"aufruf","via":["src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js#bueroRpc","src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js#bueroFaktenLesen"]},
     {"modul":"planspiel1215","fonction":"anbinden","datei":"src/modules/planspiel1215/host/plan1222/ville-propagation/stadt.js","zeile":252,"profile":[],"weg":"aufruf","via":["src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js#bueroRpc","src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js#bueroFaktenLesen","src/modules/planspiel1215/host/plan1222/ville-propagation/stadt.js#bueroNeu"]},
     {"modul":"planspiel1215","fonction":"LESUNGEN","datei":"src/modules/planspiel1215/host/plan1222/ville-terrain/lesen.js","zeile":54,"profile":[],"weg":"aufruf","via":["src/modules/fuhrpark/reglerSeuils.js#seuilsLaden","src/modules/fuhrpark/reglerSeuils.js#mitSeuils","fuhrparkRepository.uebersicht"]},
@@ -61910,8 +61910,8 @@
     {"modul":"lib","datei":"src/lib/zwilling/loesen/u-verwaltung-tueren.js","zeile":176,"unite":"verwLoesenTueren","appelants":1,"appelantsEcran":0,"chemin":"aufruf"},
     {"modul":"lib","datei":"src/lib/zwilling/loesen/u-verwaltung-tueren.js","zeile":182,"unite":"TUEREN","appelants":0,"appelantsEcran":0,"chemin":"aufruf"},
     {"modul":"assistent","datei":"src/modules/assistent/wissen/fragen-quellen/koordination.js","zeile":51,"unite":"QUELLEN","appelants":1,"appelantsEcran":0,"chemin":"rpc"},
-    {"modul":"planspiel1215","datei":"src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js","zeile":79,"unite":"bueroRpc","appelants":1,"appelantsEcran":0,"chemin":"rpc"},
-    {"modul":"planspiel1215","datei":"src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js","zeile":80,"unite":"bueroFaktenLesen","appelants":2,"appelantsEcran":0,"chemin":"aufruf"},
+    {"modul":"planspiel1215","datei":"src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js","zeile":80,"unite":"bueroRpc","appelants":1,"appelantsEcran":0,"chemin":"rpc"},
+    {"modul":"planspiel1215","datei":"src/modules/planspiel1215/host/plan1222/ville-propagation/lesen.js","zeile":81,"unite":"bueroFaktenLesen","appelants":2,"appelantsEcran":0,"chemin":"aufruf"},
     {"modul":"planspiel1215","datei":"src/modules/planspiel1215/host/plan1222/ville-propagation/stadt.js","zeile":181,"unite":"bueroNeu","appelants":2,"appelantsEcran":0,"chemin":"aufruf"},
     {"modul":"planspiel1215","datei":"src/modules/planspiel1215/host/plan1222/ville-propagation/stadt.js","zeile":252,"unite":"anbinden","appelants":2,"appelantsEcran":0,"chemin":"aufruf"},
     {"modul":"planspielFassung","datei":"src/modules/planspielFassung/direkt/bauer/kom.js","zeile":111,"unite":"teil","appelants":0,"appelantsEcran":0,"chemin":"rpc"},
