@@ -166,6 +166,7 @@ export const FUEHRT_NICHT = Object.freeze({
   streckennummer: ["Streckennummer und Kilometer einer Baustelle führt die App nicht als eigenes Feld.", "Betra und Sicherungsplan stehen am Tag der Baustelle im Wochenplan."],
   zuggeschwindigkeit: ["Wie schnell die Züge neben der Baustelle fahren, führt die App nicht bei der Baustelle.", "Das steht in der Betra und im Sicherungsplan."],
   sicherungsart: ["Wie eine Baustelle gesichert wird, führt die App nicht als eigenes Feld.", "Das steht im Sicherungsplan. Wer dort eingeteilt ist und mit welcher Funktion, sage ich dir."],
+  teamleiterplan: ["Teamleiter ist im Wochenplan keine Funktion. Darum kann ich nicht sagen, welcher Schicht einer fehlt.", "Schichten ohne Sicherungsaufsicht oder ohne eine andere Funktion sage ich dir."],
   bauarbeiten: ["Welche Arbeiten auf einer Baustelle gemacht werden, führt die App nicht als eigenes Feld.", "Was der Teamleiter notiert hat, steht im Bautagebuch. Kunde, Zeiten und Leute sage ich dir."],
   baustelleneinrichtung: ["Container, Toilette oder Pausenraum einer Baustelle führt die App nicht.", "Treffpunkt, Zeiten und Leute sage ich dir."],
   fahrdienstleiter: ["Den Fahrdienstleiter und seine Nummer führt die App nicht als eigenes Feld.", "Er steht in der Betra. Den Ansprechpartner auf der Baustelle sage ich dir, wenn er eingetragen ist."],
