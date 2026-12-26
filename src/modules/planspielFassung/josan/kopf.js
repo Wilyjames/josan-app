@@ -62,6 +62,10 @@ export function zwillingFragt(text, kontext, zuletzt = null) {
   const g = lesen(text), q = g && g.art === 'wenn' ? { ...g, roh: String(text) } : g, fall = fallZeigen(); return q || fall ? { q, fall } : null
 }
 
+/** « Was ist der beste Plan? » und « Wie viele Stunden sind in Gefahr? » : dafür gibt es genau eine Rechnung, die auch Smart und die Stadt zeigen. Kein anderer Leser deutet solche Sätze um
+ *  (26.12.2026, gesehen in Team : rechts « +7,5 Stunden mehr möglich », in der Mitte die Liste der Woche ; für « in Gefahr » die Stunden der Projekte). Rechte und Schalter wie bei zwillingFragt. */
+export const hatEineRechnung = (text, kontext) => { try { const q = (zwillingFragt(text, kontext) || {}).q; return !!q && (q.art === 'besterPlan' || q.art === 'gefahr' || (q.art === 'zahl' && q.id === 'stunden_gefahr')) } catch { return false } }
+
 /** Absences, disponibilités et pièces arrivent après l'écran : on les attend un peu, plutôt que de dire « nicht gelesen » trop tôt. */
 export async function weltMitPlan(plan, maxMs = 8000) {
   for (let t = 0; ; t += 400) { const w = plan(); if ((w && typeof w.ctxFuer === 'function') || t >= maxMs) return w; await new Promise((r) => setTimeout(r, 400)) }
