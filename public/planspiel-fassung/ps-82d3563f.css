@@ -4066,11 +4066,11 @@ html.film #szene:is([data-hat~=teamweg],.ff[data-id^="team:"]>[data-z=unterwegs]
 .ff:is(.ff-nachricht,.ff-anforderung,.ff-aufgabe) .ffk[data-z=unterwegs]{transform:scale(calc(var(--fs,1)*2.7))}
 #filmk .bk-h:hover{filter:brightness(1.07)}#filmk :is(.bk-h,.bk-z):focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* Der Leitstand auf der Karte (leitstand-karte.js, Teil D). Alles nur unter html.leit: Ohne Schalter ändert sich nichts. */
-html.leit #rahmen #schilder .s.still:not(:hover):not(:focus-visible){min-width:0;padding:4px;background:none;border-color:transparent;box-shadow:none}
-html.leit #rahmen #schilder .s.still:not(:hover):not(:focus-visible) .n{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.leit #rahmen #schilder .s.still:not(.sn):not(:hover):not(:focus-visible){min-width:0;padding:4px;background:none;border-color:transparent;box-shadow:none}
+html.leit #rahmen #schilder .s.still:not(.sn):not(:hover):not(:focus-visible) .n{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html.leit #rahmen #schilder .s.still:is(:hover,:focus-visible){z-index:41}
 /* Der Stand bleibt als kleiner Punkt an der Scheibe */
-html.leit #rahmen #schilder .s.still:not(:hover):not(:focus-visible)>:is(.oz,.zs){position:absolute;right:1px;top:1px;width:7px;height:7px;box-shadow:0 0 0 1.5px #081521}
+html.leit #rahmen #schilder .s.still:not(.sn):not(:hover):not(:focus-visible)>:is(.oz,.zs){position:absolute;right:1px;top:1px;width:7px;height:7px;box-shadow:0 0 0 1.5px #081521}
 html.leit #rahmen #schilder .s.lk.lk{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;align-items:center;justify-content:start;column-gap:6px;height:auto;min-height:40px;padding:4px 10px 4px 6px}
 html.leit #rahmen #schilder.smartda button.s.s.s.s.lk{opacity:1}
 html.leit #rahmen #schilder .s.lk>:is(.ico,.snr){grid-row:1/3}
@@ -4080,7 +4080,7 @@ html.leit #rahmen #schilder .s.lk>.n{display:block!important;justify-self:start;
 html.leit #rahmen #schilder .s.lk>:is(.oz,.zs){display:none!important}
 html.leit #schilder .lkr{grid-row:2;font-size:11.5px;line-height:14px;font-weight:560;white-space:nowrap;text-align:left;color:var(--rot,#ff8a75)}
 html.leit #schilder .lkw .lkr{color:var(--mint,#61ebc5)}
-@media(max-width:950px){html.leit #rahmen #schilder .s.still>:is(.oz,.zs){right:-1px;top:-1px;width:6px;height:6px}html.leit #rahmen #schilder .s.lk>.ico{color:var(--p)}}
+@media(max-width:950px){html.leit #rahmen #schilder .s.still:not(.sn)>:is(.oz,.zs){right:-1px;top:-1px;width:6px;height:6px}html.leit #rahmen #schilder .s.lk>.ico{color:var(--p)}}
 /* Zahlen an Häusern ohne offenen Fall treten zurück und kommen beim Zeigen */
 html.leit .fgr.still:not(.zeig):not(.frisch){opacity:0;pointer-events:none}
 /* Der Name steht schon am Schild daneben: Die Zahl sagt ihn nicht noch einmal */
@@ -4089,10 +4089,44 @@ html.leit .fgr{transition:opacity .16s}
 @media(prefers-reduced-motion:reduce){/* Der Name steht schon am Schild daneben: Die Zahl sagt ihn nicht noch einmal */
 html.leit .fgr.genannt i{display:none}
 html.leit .fgr{transition:none}}
-/* Telefon: Dein eigener Platz sagt nur, was du tust. Den Namen kennst du, die Vorlesung nennt ihn weiter */
-@media(max-width:950px){html.leit #rahmen #schilder .s.lk.lkw.ich{min-height:30px}html.leit #rahmen #schilder .s.lk.lkw.ich>.n:has(~.lkr){display:none!important}html.leit #schilder .s.lk.lkw.ich>.lkr{grid-row:1/3;align-self:center;font-size:12.5px}}
 /* Vollbild am Telefon: Der Satz endet vor dem Knopf rechts oben */
 @media(max-width:950px){html.leit #rahmen#rahmen.voll #werte .ls-s span{max-width:calc(100% - 52px)}html.leit #rahmen#rahmen.voll #werte .ls-s b{padding-right:52px}}
+/* Jedes Haus behält seinen Namen (Ordre du Chef, 24.12., 23:16). Ohne offenen Fall steht er klein und ohne Kasten da ; die Häuser des Falls treten hervor */
+html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible){height:20px;min-width:0;min-height:0;padding:0 3px;gap:4px;background:none;border-color:transparent;box-shadow:none;font-size:11.5px;font-weight:500;color:#c3d1dc;text-shadow:0 0 3px #04101a,0 0 3px #04101a,0 1px 6px #04101a}
+html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible)>.ico{width:14px;height:14px;min-width:0;flex:none;padding:0;background:none;border:0;box-shadow:none;color:var(--p)}
+html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible)>.ico svg{width:14px;height:14px}
+html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible)>:is(.oz,.zs){position:static;width:5px;height:5px;min-width:0;padding:0;border-radius:50%;flex:none;box-shadow:none}
+html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible):after{opacity:.5}
+@media(max-width:950px){html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible){height:15px;padding:0 1px;gap:2px;font-size:10.5px;line-height:15px}html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible)>.ico,html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible)>.ico svg{width:11px;height:11px}}
+html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible) .n{position:static!important;display:block!important;width:auto;height:auto;overflow:visible;clip-path:none}
+/* Telefon: Die Stadt ist dort nur ein Streifen. Satz, Schilder und der Knopf „Änderungen“ nehmen so wenig davon wie möglich, damit die Häuser ihre Namen tragen können */
+@media(max-width:950px){html.leit.ruhe #rahmen#rahmen#rahmen #werte .ls-s:not(.imfall){min-height:0;padding:3px 10px 5px}
+html.leit.ruhe #rahmen#rahmen#rahmen:not(.voll) #werte:has(>.ls-s){padding:0;top:4px}
+html.leit #rahmen#rahmen#rahmen #werte .ls-s b{font-size:16px;line-height:20px}
+html.leit #rahmen#rahmen#rahmen #werte .ls-s span{font-size:12.5px;line-height:16px;padding-left:0;text-wrap:pretty}
+html.leit #rahmen #schilder .s.lk.lk{min-height:34px;padding:2px 8px 2px 5px}
+html.leit #rahmen #schilder .s.lk>.n{font-size:12px;line-height:15px}html.leit #schilder .lkr{font-size:10.5px;line-height:13px}
+html.leit.ruhe #rahmen#rahmen[data-lsu]:not(.voll) #zband.direkt :is(.dwas,.dda){min-height:26px;padding:0 9px;font-size:12px}
+html.leit.ruhe #rahmen#rahmen[data-lsu]:not(.voll) #zband.direkt :is(.dwas,.dda):before{content:"";position:absolute;inset:-9px 0}}
+/* Telefon: Film und Zeitleiste stehen enger, damit die Stadt mehr Platz hat. Jeder Knopf bleibt da und 44 hoch ; beide Sätze haben jetzt die ganze Breite */
+@media(max-width:950px){html.leit #rahmen #zeit.film.zl{padding:5px 8px 6px!important;row-gap:0}
+html.leit #rahmen #zeit.film.zl #filmz{grid-template-columns:40px minmax(60px,1fr) auto auto auto;grid-template-rows:22px 22px auto auto;gap:0 6px}
+html.leit #zeit.film.zl #filmz .fz-los{grid-area:1/1/3/2}
+html.leit #zeit.film.zl #filmz .fz-uhr{grid-area:1/2;display:flex;align-items:baseline;gap:5px;min-width:0;width:auto;overflow:hidden;white-space:nowrap}
+html.leit #zeit.film.zl #filmz .fz-uhr b{order:-1;font-size:14.5px;line-height:20px}html.leit #zeit.film.zl #filmz .fz-uhr small{max-width:none;font-size:11.5px;line-height:20px;text-overflow:ellipsis}
+html.leit #zeit.film.zl #filmz .fz-gleis{grid-area:2/2}
+html.leit #zeit.film.zl #filmz .fz-fuenf{grid-area:1/3/3/4;width:min-content;min-width:68px;padding:0 7px;line-height:15px;white-space:normal}
+html.leit #zeit.film.zl #filmz .fz-tempo{grid-area:1/4/3/5}html.leit #zeit.film.zl #filmz .fz-live{grid-area:1/5/3/6}
+html.leit #zeit.film.zl #filmz .fz-satz{grid-area:4/1/5/6;font-size:12px;line-height:15px}
+html.leit #zeit.film.zl #filmz .fz-geste{grid-area:3/1/4/6;position:relative;margin-top:3px;font-size:12px;line-height:15px}
+html.leit #zeit.film.zl #filmz .fz-geste:before{content:"";position:absolute;inset:-2px 0 -14px}}
+#schilder .ost.leis{opacity:.28}
+@media(max-width:950px){html.leit #schilder .lkr>i{display:none}
+html.leit #rahmen #schilder .s.smartn:not(.lk){height:23px;min-height:0;padding-top:0;padding-bottom:0}html.leit #rahmen #schilder .s.smartn:not(.lk)>.snr{height:17px;min-height:0;line-height:17px;padding-top:0;padding-bottom:0}
+html.leit.ruhe #rahmen#rahmen[data-lsu]:not(.voll) #zband.direkt :is(.dwas,.dda){margin-top:5px}}
+html.leit #schilder .lkr>i{font-style:normal}
+/* Über der hellen Stadt am Tag bleibt der kleine Name lesbar */
+@media(max-width:950px){html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible){background:#06131e8f;border-radius:4px;color:#dde7ef}}
 /* JUMEAU-1 · 25.12.2026 · ULTRA-PREMIUM-1225.md ④ (zwilling:dossier_1225): jedes Fenster mit einer Liste. Vier Größen (28, 17, 14, 12), Abstand statt Linien, ein voller Knopf, alles andere leise. Nur mit .zf (c7-zahlen.js), sonst ändert sich nichts. */
 html.dos #fenster:has(>.zf){width:min(720px,calc(100vw - 48px));padding:32px 32px 24px;border:0;border-radius:var(--jo-r-karte);box-shadow:0 32px 80px -32px #000}
 html.dos #fenster:has(>.zf) .fkopf{align-items:flex-start}

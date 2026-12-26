@@ -38,6 +38,7 @@ function ohne1058c(rel, s) { s = vorMa3Zeilen(rel, s); s = ohneVerbunden(s, rel.
     s = s.replace(/ import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*?\*\//, "");
   }
   if (rel.endsWith("Lage.jsx")) {
+    s = s.replace("oeffner={kettenOeffner(drole)} drole={drole} name={name} />", "oeffner={kettenOeffner(drole)} />");   // 26.12, clé smart:kette_klar_1226 : la Kette sait qui la lit — pas de 1058-c : retiré aussi (paire exacte)
     s = s.replaceAll("Vorschau, Dossiers, Wily", "Vorschau, Dossiers, Josan").replaceAll("Deine Aufträge an Wily", "Deine Aufträge an Josan");   // 24.12 : l'assistant s'appelle Wily (F/WILY-1224.md) — pas de 1058-c
     s = ohneS5(s, LAGE_JSX_S5);   // S5-LAGE (23.12, ordre du Chef, 19:40), liste fermée
     // S5-LAGE (23.12, clé josan:zwilling_eins_1223, AUS : la porte du plan comme hier) : « Tagesplan öffnen » ouvre le jour — pas de 1058-c : retiré d'abord (paires exactes).

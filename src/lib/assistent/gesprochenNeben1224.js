@@ -42,7 +42,7 @@ const BUERO = [
   // Kraftstoff
   R(`(?:was|welche (?:anfragen|tankanfragen)) habe ich${T}${DA} (?:genehmigt|freigegeben|bezahlt|ausgezahlt)`, Z("nb-f6", "$1"), ["kraftstoff"]),
   R(`welche (?:tankungen|tankanfragen|tankbelege) (?:sind|waren|haben|gibt es) (?:ohne|keine) (?:schicht|einsatz)`, Z("nb-f7"), ["kraftstoff", "chefin", "master"]),
-  R(`wie viele (?:tankanfragen|kraftstoffanfragen|anfragen) (?:gab|gibt|hatten|haben|kamen|sind)(?: es| wir)?${T}(?: gekommen| gestellt| eingegangen)?`, Z("nb-f8", "$1"), ["kraftstoff", "chefin", "master"]),
+  R(`wie viele (?:tankanfragen|kraftstoffanfragen|anfragen) (?:gab|gibt|hatten|haben|kamen|sind)(?: es| wir)?${T}(?: gekommen| gestellt| eingegangen)?`, Z("nb-f8", "$1"), ["kraftstoff", "chefin", "master", "teamleiter", "lohn", "qm"]),
   R(`${WER} (?:bekommt|kriegt|wartet auf|bekommen)${DA} (?:geld|auszahlung)(?: für)?(?: den| das)? ?(?:sprit|benzin|kraftstoff|diesel|tanken)?`, Z("fuel-f1", "auszahlung"), ["kraftstoff"]),
   R(`(?:welche (?:tank)?belege|welche tankbelege) (?:sind|wurden|gibt es)${DA} doppelt(?: eingereicht| abgegeben| vorhanden)?|gibt es doppelte (?:tank)?belege`, Z("nb-f9"), ["kraftstoff", "chefin", "master"]),
   // Leistungsnachweise
