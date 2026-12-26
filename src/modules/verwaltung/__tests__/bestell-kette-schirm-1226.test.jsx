@@ -1,0 +1,9 @@
+// Z1 (26.12.2026) : die Kette unter jeder Bestellung, wie der Schirm sie zeigt.
+import { it, expect } from "vitest"; import { createElement as h } from "react"; import { renderToStaticMarkup } from "react-dom/server"; import BestellKette from "../components/BestellKette.jsx"; import { readFileSync } from "node:fs";
+const B = { id: "b1", artikelName: "Sicherheitsschuhe S3", menge: 10, datum: "2026-12-12", status: "offen" }, zeig = (b, p = {}) => renderToStaticMarkup(h(BestellKette, { b, name: "x", ...p })), da = (t) => [...t.matchAll(/data-schritt="(\w+)" data-da="(\d)"/gu)].map((m) => m[2]).join("");
+it("drei Schritte in ihrer Reihenfolge, nur was eingetragen ist, ist erledigt", () => {
+  expect(da(zeig(B))).toBe("000"); expect(zeig(B)).toMatch(/noch nicht bestellt/u); expect(da(zeig({ ...B, status: "bestellt" }))).toBe("100"); const v = zeig({ ...B, status: "geliefert", geliefertAm: "2026-12-15T09:00:00.000Z", betrag: 450, papiere: [{ art: "rechnung", dateiId: "d1", name: "r.pdf", am: "2026-12-16T09:00:00.000Z" }] }, { darf: true });
+  expect(da(v)).toBe("111"); expect(v).toMatch(/15\.12\.2026/u); expect(v).toMatch(/psa\.papier-rechnung/u); expect(v).toMatch(/psa\.papier-dazu-lieferschein/u); expect(v).not.toMatch(/psa\.papier-dazu-rechnung/u);
+});
+it("wer nur liest, sieht den Stand und das Papier, aber keinen Knopf zum Ändern", () => { const v = zeig({ ...B, papiere: [{ art: "lieferschein", dateiId: "d1", am: "2026-12-16T09:00:00.000Z" }] }); expect(v).toMatch(/psa\.papier-lieferschein/u); expect(v).not.toMatch(/papier-dazu|psa\.bestellt"|✕|type="file"/u); });
+it("am Telefon ist jeder Knopf groß genug für den Finger", () => { const c = readFileSync(new URL("../components/bestellKette1226.css", import.meta.url), "utf8"); expect(c).toMatch(/max-width: 620px[\s\S]*\.bk-s button \{ min-height: 44px; min-width: 44px; \}/u); });

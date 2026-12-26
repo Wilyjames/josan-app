@@ -153,6 +153,8 @@ export function useVerwaltung({ buero = false } = {}) {
       psaArtikelWiederherstellen: aktion((a) => verwaltungRepository.psaArtikelWiederherstellen(a)),
       psaBestellungSpeichern: aktion((b) => verwaltungRepository.psaBestellungSpeichern(b)),
       psaBestellungLiefern: aktion((id) => verwaltungRepository.psaBestellungLiefern(id)),
+      psaBestellungStand: aktion((a) => verwaltungRepository.psaBestellungStand(a)),
+      psaBestellungPapier: aktion((a) => verwaltungRepository.psaBestellungPapier(a)),
       psaBestellungLoeschen: aktion((id, opts) => verwaltungRepository.psaBestellungLoeschen(id, opts)),
       psaBestellungWiederherstellen: aktion((a) => verwaltungRepository.psaBestellungWiederherstellen(a)),
       psaLieferungStornieren: aktion((a) => verwaltungRepository.psaLieferungStornieren(a)),

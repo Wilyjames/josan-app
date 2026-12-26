@@ -4,7 +4,7 @@
 //  Nur Fragen, nie ein Auftrag, nie eine Meldung. Was hier nicht steht, geht den Weg von gestern. Rechte prüft der Katalog selbst. PUR.
 // ============================================================
 import { fragtMitten } from "./fragtMitten1226.js";
-import { fragtReichtBis } from "./reichtBis1226.js"; import { istFrageForm, normal } from "./planFrage1225.js"; import { fachWege } from "./alltagFach1226.js"; import { PRAESENZ_WEGE } from "./praesenzWeg1226.js";
+import { fragtKette } from "./bestellKette1226.js"; import { fragtReichtBis } from "./reichtBis1226.js"; import { istFrageForm, normal } from "./planFrage1225.js"; import { fachWege } from "./alltagFach1226.js"; import { PRAESENZ_WEGE } from "./praesenzWeg1226.js";
 
 const HAUS = "(?:unterkunft|unterkünfte|wohnung|pension|hotel|ferienhaus|haus|häuser|zimmer|apartment)", AUTO = /(?:^|\s)(?:autos?|wagen|bus(?:se)?|kombis?|transporter|sprinter|fahrzeuge?|karren?|kleinwagen|kastenwagen)(?=\s)/u;
 const BISWANN = "(?:bis wann|wie lang\\p{L}*|bis zu welche[mrn]|wann (?:endet|läuft|ist .* (?:zu ende|aus|vorbei)))";
@@ -20,6 +20,7 @@ const NICHT = / (?:such\p{L}*|(?:muss|müssen|soll|sollen) (?:\p{L}+ )?wissen|an
 const KEINE_QK = /führerschein|fahrzeug|(?:^|\s)(?:autos?|bus|zoll|polizei|bahn)(?=\s)|\p{L}*fahrt|tüv|quittung|beleg|ausweis|zugang|alkohol|lohn|stunden|fehl\p{L}*|(?:^|\s)(?:nicht|kein\p{L}*|ohne|nie)(?=\s)/u;
 /** [Nummer oder (Satz, Welt) → Nummer, was alles im Satz stehen muss, was nicht darin stehen darf] ; das Besondere zuerst. */
 const WEGE = [
+  [(s, o) => (fragtKette(s, o.drole) ? `pers-f7 bestellkette ${s.trim()}` : ""), (s) => /bestell|liefer|rechnung|wann/u.test(s), null],   // Z1 26.12 : bestellt, geliefert, Rechnung (bestellKette1226.js)
   ["mat-f3", (s) => (fragtReichtBis(s.trim()) || / (?:reicht|reichen|langt|langen) (?:.* )?bis (?:zum |nächsten )?(?:\p{L}+tag|mittwoch|morgen|übermorgen|monatsende|\d)/u.test(s)) && w("\\p{L}*material|lager|\\p{L}*(?:gitter|bake|baken|leuchten?|lampen?|geräte?|zäune?|schilder|hörner|horn|flaggen?|kabel|trommeln?|helme?|westen|handschuhe|artikel)").test(s), /geld|euro|budget|urlaub|sprit|diesel|tank|fahrzeug|leute|personal/u],   // Z1 26.12 : bis wann das Lager den Plan deckt
   ...fachWege({ w, alles, PERSON, ORT }),
   ["fz-f20", alles(w("kenn ?zeichen|nummern ?schild"), w("\\d{2,}|(?:ein)?hundert.*"), w("welche\\p{L}*|wer|was für")), /schicht|baustell|strafe|blitz/u],   // « das Kennzeichen mit der hundert eins hinten »
@@ -138,7 +139,7 @@ export function alltagWeg(satz, o = {}) {
   const nr = roh.replace(/((?:^|\s)(?:bus|kombi|kastenwagen|kleinwagen|haus|projekt|kunde))\s+äh+m?\s+(?=(?:\d+|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)(?=\s|$))/giu, "$1 "); if (nr !== roh) return alltagWeg(nr, o);   // « der Bus äh sechs »
   const kor = roh.replace(/(?:^|\s)(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch)\s+(?:(?:äh|ähm|ach|quatsch|also)\s+)*(?:nein|nee|ne)\s+(?=(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch|\d{1,2}\.)(?=[\s,.]))/iu, " ").trim(); if (kor !== roh.trim()) return alltagWeg(kor, o);   // « morgen äh nee am Montag » : der zweite Tag gilt
   const s = normal(` ${roh.toLowerCase().replace(/(\p{L})-(?=\p{L})/gu, "$1 ").replace(/[.,;:!?"„“]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `).replace(/ (?:äh|ähm|ähem|also|denn|mal|halt|eigentlich|jetzt|jetz|eben|grad|gerade|so) /gu, " ").replace(/ (?:äh|ähm|denn|mal|noch|no) /gu, (x) => (/no/u.test(x) ? " noch " : " "));
-  if (NICHT.test(s)) return ""; if (!istFrageForm(roh) && !fragtMitten(roh) && !/^ vergleich\p{L}* /u.test(s) && !/^ (?:braucht|brauchen) (?:irgend\p{L}*|eine?[rs]?|das|der|die|jemand|welche[rs]?) /u.test(s) && !/ (?:bis wann|ab wann|wann|wie lange?|was|wer|wem|wen|wo|welche[rnms]?|wie viele?|wie (?:war|ist|lief|läuft)) /u.test(s)) return "";
+  if (["verwaltung"].includes(o.drole) && /^ (?:(?:unsere |offene )?bestellungen|bestell(?:status|stand)(?: \p{L}+){0,2}) $/u.test(s)) return `⇢pers-f7 bestellkette ${s.trim()}`; if (NICHT.test(s)) return ""; if (!istFrageForm(roh) && !fragtMitten(roh) && !/^ vergleich\p{L}* /u.test(s) && !/^ (?:braucht|brauchen) (?:irgend\p{L}*|eine?[rs]?|das|der|die|jemand|welche[rs]?) /u.test(s) && !/ (?:bis wann|ab wann|wann|wie lange?|was|wer|wem|wen|wo|welche[rnms]?|wie viele?|wie (?:war|ist|lief|läuft)) /u.test(s)) return "";
   for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; let n = typeof id === "function" ? id(s, o) : id; if (o.drole === "teamleiter") n = { "koo-f1": "koo-f20", "pers-f1": "pers-f12" }[n] || n; { const mit = /^(\S+) \+(#\S+)$/u.exec(n || ""); if (mit) return `⇢${mit[1]} ${roh.trim()} ${mit[2]}`; }   /* A4 26.12 : der Satz und seine Marke, für die genauere Antwort (daneben1225.js) */ if (n) return /[# ]/u.test(n) ? `⇢${n}` : `⇢${n} ${roh.trim()}`; }
   return "";
 }

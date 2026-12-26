@@ -13,6 +13,8 @@ export const HAUS_WIDERRUF = Object.freeze({
   unterkunftFoto1225: { porte: "unterkunftFoto1225Zurueck", text: "Das Foto wieder von der Unterkunft nehmen" },
   lnPapierFoto1225: { porte: "lnPapierFoto1225Zurueck", text: "Den abgelegten Leistungsnachweis ins Archiv legen" },
   fahrzeugPapier1226: { porte: "fahrzeugPapier1226Zurueck", text: "Das Papier wieder aus dem Fahrzeugpostfach nehmen" },
+  bestellPapier1226: { porte: "bestellPapier1226Zurueck", text: "Das Papier wieder von der Bestellung nehmen" },
+  bestellStand1226: { porte: "bestellStand1226Zurueck", text: "Den bisherigen Stand der Bestellung wieder eintragen" },
   tankbelegFoto1226: { porte: "tankbelegFoto1226Zurueck", text: "Den Tankbeleg wieder aus dem Baustellen-Postfach nehmen" },
   lieferscheinFoto1226: { porte: "lieferscheinFoto1226Zurueck", text: "Den Lieferschein wieder aus dem Baustellen-Postfach nehmen" },
   unterkunftAuszug: { porte: "unterkunftAuszugZurueck", text: "Den Auszug zurücknehmen" },

@@ -1,0 +1,61 @@
+// WILY · LIEFERSCHEIN UND RECHNUNG ZUR BESTELLUNG (Z1, 26.12.2026, Auftrag COORD : Bestellung → Lieferung → Rechnung, eine Kette) — « Häng die Rechnung an die Bestellung Sicherheitsschuhe », « Rechnung für die Warnwesten ist da, 450 Euro »,
+// « Ich habe die Sicherheitsschuhe bestellt ». Vorher : « Wie viele Sicherheitsschuhe? » oder « gehört nicht zu deinem Bereich ». Dieselbe Kette wie unter PSA & Kleidung (verwaltung/bestellKette1226.js). Nach « Ja » fragt FotoNehmen1225.jsx nach dem Bild.
+import { txt, nein, RUECKNAHME } from "../handelnBueroHilfe.js"; import { schreiben, GEAENDERT } from "./rsLesen.js"; import { euro } from "./geldHilfe.js"; import { bestellKette, papiereVon, PAPIER_NAME } from "../../verwaltung/bestellKette1226.js";
+const BUERO = ["verwaltung", "chefin", "master"];
+/** Was eine Bestellung hier sein kann : Schutzkleidung. Alles andere (Auto, Unterkunft, Kunde) hat seinen eigenen Weg. */
+export const PSA_DING = /(?:^|\s)(\p{L}*(?:schuhe?n?|stiefeln?|helme?n?|westen?|jacken?|hosen?|handschuhe?n?|brillen?|gehörschutz|schutzkleidung|arbeitskleidung|schutzausrüstung|regenkleidung|latzhosen?))(?:\s+(s\d\p{L}?|(?:größe|gr\.?)\s*\S+))?(?=[\s,.:!?]|$)/iu;
+const RE = /(?:^|\s)(?:\p{L}*rechnung|lieferscheine?s?|lieferzettel)(?!\p{L})/iu, FREMD = /lexoffice|kunden?|fahrzeug|kombi|(?:^|\s)bus(?!\p{L})|auto|werkstatt|unterkunft|miete|projekt|auftrag|leistungsnachweis|lohn|mahnung|aufgabe|nachricht|(?:^|\s)(?:schreib|sag|frag|erinner)\p{L}*|erstell|gutschrift|(?:^|\s)(?:nicht|kein\p{L}*)(?!\p{L})/iu;
+const FRAGE = /\?\s*$|^(?:bitte\s+)?(?:wer|wie\p{L}*|was|wann|wo|warum|welche\p{L}*|ist|sind|hat|haben|zeig\p{L}*|gibt|such\p{L}*|lösch\p{L}*|druck\p{L}*|zu\s+welche\p{L}*)(?!\p{L})/iu;
+const LEGEN = /(?:^|\s)(?:leg|häng|heft|speicher|pack|füg|lad|tu|ablegen|anhängen|hochladen|abspeichern|dazulegen)\p{L}*(?!\p{L})|(?:^|\s)(?:fotos?|bild)(?!\p{L})/iu, DA = /(?:^|\s)(?:ist|sind|liegt|kam|hier\s+ist)(?!\p{L})(?:.*\s)?(?:da|gekommen|angekommen|vor|eingegangen|rechnung)(?!\p{L})/iu;
+const betrag = (s) => { const m = /(\d{1,3}(?:\.\d{3})+|\d{1,6})(?:,(\d{1,2}))?\s*(?:€|euro(?!\p{L}))/iu.exec(s); return m ? Number(m[1].replace(/\./gu, "")) + (m[2] ? Number(m[2].padEnd(2, "0")) / 100 : 0) : 0; };
+export const BPAPIER_FORM = /^Leg (?:die Rechnung|den Lieferschein) zur Bestellung .{3,80} ab(?:: [\d.]+,\d{2} Euro)?$/u, BESTELLT_FORM = /^Trag die Bestellung .{3,80} als (?:noch nicht )?bestellt ein$/u;
+/** Der Name hinter « Bestellung » : « Bestellung Sicherheitsschuhe S3 », « Bestellung vom 12.12.2026 ». */
+const nameIm = (s) => { const p = PSA_DING.exec(s); if (p) return txt(`${p[1]} ${p[2] || ""}`); const b = /(?:^|\s)bestellung\s+(?:(?:der|von|für|mit|den|die)\s+)*(\p{Lu}[\p{L}\d-]{2,}(?:\s+\p{Lu}[\p{L}\d-]+)?)/u.exec(s); return b ? txt(b[1]) : ""; };
+/** → { satz } | { frage … } | null. PUR. */
+export function bestellSatz(q, o = {}) {
+  const s = txt(q).replace(/[\s.!]+$/u, ""), drole = ((o || {}).kontext || {}).drole; if (!s || s.length > 160 || s.startsWith("⇢") || !BUERO.includes(drole) || BPAPIER_FORM.test(s) || BESTELLT_FORM.test(s) || FRAGE.test(s) || FREMD.test(s)) return null;
+  const name = nameIm(s), B = /(?:^|\s)bestellung(?!\p{L})/iu.test(s);
+  if (RE.test(s) && (name || B)) {
+    const re = /rechnung/iu.test(s), g = betrag(s); if (!(LEGEN.test(s) || (re && (DA.test(s) || g)))) return null; const wort = re ? "die Rechnung" : "den Lieferschein", satz = (n) => `Leg ${wort} zur Bestellung ${n} ab${g ? `: ${euro(g).replace(/\s*€/u, "")} Euro` : ""}`;
+    return name ? { satz: satz(name) } : { kopf: `${re ? "Rechnung" : "Lieferschein"} ablegen`, frage: `Zu welcher Bestellung gehört ${re ? "die Rechnung" : "der Lieferschein"}? Zum Beispiel: Sicherheitsschuhe`, weiter: `Leg ${wort} ab zur Bestellung `, fest: true };
+  }
+  if (!name || RE.test(s) || /\d+\s*(?:x|×|stück|stk|paar)?\s*\p{L}*(?:schuh|stiefel|helm|weste|jacke|hose|brille)/iu.test(s)) return null;   // mit einer Menge ist es eine neue Bestellung
+  return /(?:^|\s)(?:ich\s+hab|habe?|haben\s+wir|hab\s+ich|wir\s+haben|(?:die|der|das)\s.*(?:ist|sind))(?:\s.*)?\sbestellt$/iu.test(s) || /(?:^|\s)(?:setz|stell|trag|markier|änder)\p{L}*\s.*(?:auf|als)\s+bestellt(?:\s+ein)?$/iu.test(s) ? { satz: `Trag die Bestellung ${name} als bestellt ein` } : null;
+}
+/** Wort für Wort : « Sicherheitsschuhe » findet « Sicherheitsschuhe S3 ». Mehrere : die, der das Papier noch fehlt ; dann die neueste offene. */
+const stamm = (w) => w.toLowerCase().replace(/ß/gu, "ss").replace(/(?:en|er|e|n|s)$/u, ""), worte = (s) => (txt(s).match(/[\p{L}\d]+/gu) || []).filter((w) => w.length > 2 || /\d/u.test(w)).map(stamm);
+export function bestellungFinden(l, name) { const W = worte(name); return W.length ? (l || []).filter((b) => b && !b.deletedAt).filter((b) => { const A = worte(b.artikelName); return W.every((w) => A.some((a) => a === w || (w.length > 4 && a.includes(w)))); }) : []; }
+const heisst = (b) => `${b.menge ? `${b.menge} × ` : ""}${txt(b.artikelName) || "ohne Namen"}`, vom = (b) => { const [x] = bestellKette({ ...b, status: "bestellt" }); return x.text ? ` vom ${x.text}` : ""; };
+async function lage(o) { const { darf, nichtMein, verwaltungLesen, PANNE } = await import("./personalPapier.js"); if (!darf(o)) return nichtMein("Bestellungen bearbeiten"); const v = await verwaltungLesen(o); return v && Array.isArray(v.psaBestellungen) ? { l: v.psaBestellungen } : v ? { l: [] } : { halt: PANNE }; }
+const eine = (l, name, passt) => { const A = bestellungFinden(l, name); if (!A.length) return { halt: l.length ? `Eine Bestellung „${name}“ finde ich nicht. Eingetragen sind: ${[...new Set(l.filter((b) => b && !b.deletedAt).map((b) => txt(b.artikelName)))].slice(0, 5).join(", ")}.` : "Es ist noch keine Bestellung eingetragen." }; const P = A.filter(passt), w = P.length ? P : A; return { b: [...w].sort((x, y) => txt(y.datum || y.createdAt).localeCompare(txt(x.datum || x.createdAt)))[0], viele: w.length }; };
+export async function bestellPapierLesen(o) {
+  const r = await lage(o); if (r.halt) return r; const art = /Rechnung/u.test(o.satz) ? "rechnung" : "lieferschein", name = txt((/zur Bestellung (.+?) ab(?:$|:)/u.exec(o.satz) || [])[1]), g = betrag(o.satz), f = eine(r.l, name, (b) => !papiereVon(b, art).length); if (f.halt) return f; const b = f.b, da = papiereVon(b, art).length, alt = +b.betrag || 0, setzt = art === "rechnung" && g > 0 && !alt;
+  const zeilen = [["Bestellung", `${heisst(b)}${vom(b)}`], ["Papier", PAPIER_NAME[art]], ["Datei", "nimmst du gleich auf oder wählst sie aus"], ...(setzt ? [["Betrag", euro(g)]] : alt ? [["Betrag", `${euro(alt)}, steht schon da`]] : []), ...(da ? [["Schon da", `${da} ${da === 1 ? "Papier" : "Papiere"}`]] : [])];
+  if (g > 0 && alt && Math.abs(g - alt) > 0.004 && art === "rechnung") return { zeilen, halt: `An dieser Bestellung stehen ${euro(alt)}, du sagst ${euro(g)}. Wily überschreibt das nicht. Ohne Betrag geht es: Leg die Rechnung zur Bestellung ${name} ab` };
+  return { zeilen, offen: [`Das Papier liegt danach unter der Bestellung in „PSA & Kleidung“.${b.status === "geliefert" ? "" : ` Die Ware ist noch nicht als geliefert eingetragen. Ist sie da, sag: Die ${name} sind geliefert.`}`, ...(setzt ? [b.status === "geliefert" ? "Der Betrag zählt dann in der Statistik." : "Der Betrag zählt in der Statistik, sobald die Ware geliefert ist."] : [])], schritt: { porte: "bestellPapier1226", args: { id: b.id, art, name: heisst(b), betrag: setzt ? g : 0, profil: o.kontext.drole }, text: `${art === "rechnung" ? "Die Rechnung" : "Den Lieferschein"} zur Bestellung legen` } };
+}
+export async function bestelltLesen(o) {
+  const r = await lage(o); if (r.halt) return r; const zurueck = /noch nicht bestellt/u.test(o.satz), name = txt((/^Trag die Bestellung (.+?) als /u.exec(o.satz) || [])[1]), f = eine(r.l, name, (b) => b.status === (zurueck ? "bestellt" : "offen")); if (f.halt) return zurueck ? f : { ...f, halt: `${f.halt} Neu eintragen: Bestell 10 ${name} nach` }; const b = f.b, zeilen = [["Bestellung", `${heisst(b)}${vom(b)}`], ["Stand", `${b.status === "offen" ? "offen" : b.status} → ${zurueck ? "offen" : "bestellt"}`]];
+  if (b.status !== (zurueck ? "bestellt" : "offen")) return { zeilen: zeilen.slice(0, 1), halt: b.status === "geliefert" ? "Diese Bestellung ist schon geliefert." : "Das steht schon so da." };
+  return { zeilen, offen: ["Beim Lieferanten bestellst du selbst. Hier ändert sich nur der Stand."], schritt: { porte: "bestellStand1226", args: { id: b.id, stand: zurueck ? "offen" : "bestellt", profil: o.kontext.drole }, text: zurueck ? "Die Bestellung wieder auf offen setzen" : "Die Bestellung als bestellt eintragen" } };
+}
+export const BESTELL_GESTEN = Object.freeze([
+  { id: "psa_papier", titel: "Papier zur Bestellung", auftrag: "aufgabe-zuweisen", ansichten: null, schirme: ["psakleidung"], re: BPAPIER_FORM, passt: (s, w, k) => !!k && BUERO.includes(k.drole), lesen: bestellPapierLesen },
+  { id: "psa_bestellt", titel: "Bestellung aufgegeben", auftrag: "aufgabe-zuweisen", ansichten: null, schirme: ["psakleidung"], re: BESTELLT_FORM, passt: (s, w, k) => !!k && BUERO.includes(k.drole), lesen: bestelltLesen },
+]);
+const repo = async () => (await import("../../verwaltung/repository.js")).verwaltungRepository, finden = async (R, id) => (((await R.uebersicht()) || {}).psaBestellungen || []).find((b) => b && b.id === id && !b.deletedAt), nehmen = async (p) => (await import("./FotoNehmen1225.jsx")).fotoNehmen(p), hilfe = () => import("./personalPapier.js");
+const betragSetzen = (R, b, betrag) => R.psaBestellungSpeichern({ ...b, betrag, ...(b.status === "geliefert" ? { betragNachtrag: true } : {}) });
+async function standSetzen({ id, stand, profil }) { const { darfTun, nachlesen } = await tun(profil); if (darfTun) return darfTun; const R = await repo(), b = await finden(R, id); if (!b || b.status !== (stand === "offen" ? "bestellt" : "offen")) return nein("geaendert", GEAENDERT); return schreiben(async () => { await R.psaBestellungStand({ id, status: stand }); await nachlesen(); return { ok: true }; }); }
+async function tun(profil) { const { nachlesen, wer } = await hilfe(); return { darfTun: BUERO.includes(profil) ? null : nein("kein_recht", "Bestellungen bearbeitet die Verwaltung."), nachlesen, wer }; }
+export const bestellTueren = ({ holen: bild = nehmen } = {}) => ({
+  bestellPapier1226: async ({ id, art, name, betrag = 0, profil } = {}) => {
+    const { darfTun, nachlesen, wer } = await tun(profil); if (darfTun) return darfTun; const R = await repo(); if (!(await finden(R, id))) return nein("geaendert", GEAENDERT);
+    const l = await bild({ titel: `${PAPIER_NAME[art]} ${name}`, text: "Fotografier das ganze Blatt, gerade und ohne Schatten, oder wähl ein PDF aus.", okLabel: "Ablegen", accept: "image/*,application/pdf" }); if (!l) return nein("nicht_bestaetigt", "Keine Datei gewählt. Es wurde nichts geändert."); const akteur = await wer(profil), { mitDatei } = await import("./papierFoto1226.js");
+    return schreiben(() => mitDatei(l[0], 1600, async (dateiId, datei) => { let b = await finden(R, id); if (betrag > 0) { if (+b.betrag > 0) throw new Error(GEAENDERT); await betragSetzen(R, b, betrag); } try { b = await R.psaBestellungPapier({ id, art, dateiId, name: datei, akteur }); } catch (e) { if (betrag > 0) await betragSetzen(R, await finden(R, id), 0).catch(() => {}); throw e; } await nachlesen(); return { ok: true, id: dateiId }; }));
+  },
+  bestellPapier1226Zurueck: async ({ id, art, betrag = 0, profil, ergebnis } = {}) => {
+    const { darfTun, nachlesen, wer } = await tun(profil); if (darfTun) return darfTun; const R = await repo(), b = await finden(R, id), dateiId = (ergebnis || {}).id; if (!b || !papiereVon(b, art).some((p) => p.dateiId === dateiId) || (betrag > 0 && +b.betrag !== betrag)) return nein("geaendert", GEAENDERT);
+    return schreiben(async () => { await R.psaBestellungPapier({ id, art, dateiId, weg: true, grund: RUECKNAHME, akteur: await wer(profil) }); if (betrag > 0) await betragSetzen(R, await finden(R, id), 0); await nachlesen(); return { ok: true }; });
+  },
+  bestellStand1226: standSetzen, bestellStand1226Zurueck: ({ id, stand, profil }) => standSetzen({ id, stand: stand === "offen" ? "bestellt" : "offen", profil }),
+});

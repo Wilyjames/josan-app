@@ -8,7 +8,7 @@ import { einweisungFehltListe } from "../../../../smart/qmQuellen.js";
 import { unterweisungStand } from "../../../../unterweisung-stand.js";
 import { funktionsLabel } from "../../../../funktionen.js";
 import { ding, satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, zaehlen, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit, leerImFeld } from "../werkzeug.js";
-import { BUERO_PROFILE } from "../../szenario.js"; import { darfKrankZahl } from "./mehrLohn.js"; import { berlinTag } from "../../../../dates.js";
+import { ketteAntwort } from "../../../bestellKette1226.js"; import { BUERO_PROFILE } from "../../szenario.js"; import { darfKrankZahl } from "./mehrLohn.js"; import { berlinTag } from "../../../../dates.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { kontaktVon } from "./alltag.js"; import { freieNachweise, KEIN_SCHEIN, NUR_SCHEINE } from "./nachweise1224.js";
 import { vorsorge, standUrlaub, psaBestand } from "./verwaltung1224.js"; import { gleicherName } from "../../../../format.js";
@@ -194,6 +194,7 @@ export const PERSONEN = {
       const jahr = (/^\d{4}/.exec(x.f.zeit.genannt === "monat" ? x.f.zeit.monat : x.heute) || [])[0], ziel = { view: "psakleidung" };
       const z = x.f.zeit.genannt === "monat" ? zeitraum(x.f) : { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` };
       if (!Array.isArray(x.q.verwaltung.psaBestellungen)) return leerImFeld("Es ist noch keine Bestellung für Kleidung und Schutzausrüstung eingetragen.", ziel);
+      if (/bestellkette/.test(x.f.text || "")) { const k = ketteAntwort(x.q.verwaltung.psaBestellungen.filter(lebt), txt(x.f.text).replace(/^.*?bestellkette\s*/, ""), { zahl }); return satz(k.kopf, k.zeilen.map((r) => ({ text: r.text, ziel })), { ziel, max: 15, grenze: "Gezählt sind die Bestellungen unter „PSA & Kleidung“. Einen Liefertag führt die App nicht." }); }   // Z1 26.12
       if (/bestellliste/.test(x.f.text || "")) {   // was bestellt wurde, mit Stand : der Betrag steht in der Frage nach den Kosten
         const l = x.q.verwaltung.psaBestellungen.filter((b) => lebt(b) && b.status !== "offen" && inZeit(b.datum || b.bestelltAm || b.createdAt, z)).sort((a, b) => txt(b.datum || b.createdAt).localeCompare(txt(a.datum || a.createdAt)));
         return satz(`${z.wort.replace(/^./, (c) => c.toUpperCase())} ${l.length ? `${l.length === 1 ? "ist eine Bestellung" : `sind ${l.length} Bestellungen`}` : "ist keine Bestellung"} für Kleidung und Schutzausrüstung eingetragen.`, l.map((b) => ({ text: `${txt(b.artikelName) || "ohne Namen"}${+b.menge ? `, ${zahl(+b.menge)} Stück` : ""}, vom ${datum(b.datum || b.bestelltAm || b.createdAt)}: ${b.status === "geliefert" ? "geliefert" : "noch nicht geliefert"}`, ziel })), { ziel });

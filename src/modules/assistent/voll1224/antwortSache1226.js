@@ -9,5 +9,6 @@ export function antwortSache(faden, roh) {
   if (/^(?:Trag Bedarf ein|Lege den Bedarf)/u.test(w)) { const s = `${w}${/:$/u.test(w) ? "" : ":"} ${/, bis:$/u.test(w) ? q : ziffern(q)}`; return bedarfForm(s) && (/, bis:$/u.test(w) ? !/, bis:/u.test(bedarfForm(s).bis || "") : /\d/u.test(ziffern(q))) ? s : ""; }
   if (/^Schaden mit Foto eintragen an /u.test(w)) return SCHADEN.test(q) || q.split(" ").length <= 6 ? `${w.replace("Schaden mit Foto eintragen", "Schaden eintragen")} ${q.replace(/^./u, (c) => c.toUpperCase())}, mit Foto` : "";   // gleich in der Form seiner Karte
   if (/^Tankbeleg .*mit Foto ablegen/u.test(w)) return /^\D{0,20}\d{1,4}(?:[.,]\d{1,2})?\D{0,20}$/u.test(q) ? `${w} ${/€|euro/iu.test(q) ? q : `${q} Euro`}` : "";
+  if (/^Leg (?:die Rechnung|den Lieferschein) ab zur Bestellung$/u.test(w)) return q.split(" ").length <= 5 ? `${w.replace(" ab zur", " zur")} ${q.replace(/^(?:für\s+)?(?:die|der|den|das)\s+/iu, "").replace(/^./u, (c) => c.toUpperCase())} ab` : "";
   return "";
 }

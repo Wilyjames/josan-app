@@ -16,7 +16,7 @@ import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from 
 import { frage } from "../../../lib/frage.js"; import { FolgenBueroTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js"; import ZwillingHier from "../../../components/loesen/ZwillingHier.jsx"; import KostenOffenHier from "./KostenOffenHier.jsx"; import { loestAn } from "../../../components/loesen/schalter.js"; import ZahlTeile, { Zahl, ZahlTeileZeile } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { kostenTabTeile, schulungTeile } from "../kostenTeile1225.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js"; import { urlaubZahlZelle } from "../urlaubZahlZelle.js";   // M9 (01.12) : hint-rot-latent ④, repli des trois cellules ZahlFeld de l'onglet Urlaub sous ui:fuenf_maengel_1201 (hier : la seule ligne d'import de format.js)
-import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import { prepFile, saveFile, dateiEntfernen } from "../../../lib/files.js"; import BestellKette from "./BestellKette.jsx"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { sGetStand, ausstehendeSchreibungen } from "../../../lib/storage.js"; import { useIstFuerUrlaub } from "../../abwesenheit/useIstFuerUrlaub.js"; import { anspruchZumSpeichern, anspruchHinweis } from "../urlaubAnspruch.js"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "../urlaubSaisieFest.js"; import { feiertageFuerKonto } from "../../abwesenheit/wirkung.js"; import { urlaubUnterMinimum, UNTER_MINIMUM_CHIP } from "../urlaubMinimum.js";   /* T45 : le Hinweis « sous le minimum legal », cle AUS — il DIT, il ne change rien */
 import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { kostenArchivAn, archivierteKostenZiele } from "../kostenArchiv.js"; import { istBaustelleArchiviert } from "../../../lib/baustellenArchiv.js";   // T09
 import { useVerwaltung } from "../hooks.js"; import { useAbgelehnt } from "../../../lib/leseAbgelehnt.js"; import PersonalLeseFehler from "./PersonalLeseFehler.jsx"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { SchulungGueltig } from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz, schulungKonfliktMelden } from "../schulungPose.js";
@@ -2743,6 +2743,10 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
     const vorher = stempelNehmen(); try { const r = await vw.psaBestellungLiefern(b.id); if (psaZweiteLieferungAn() && r && r.schonGeliefert) { toast && toast(tt("Schon geliefert — nichts erneut gebucht")); } else ehrlichMelden(vorher, toast, "✓ " + tt("Geliefert — Bestand & Kosten gebucht")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
+  const papierSicht = useDateiAnsicht({ toast });   // Z1 26.12 (bestellKette1226.js) : Lieferschein und Rechnung an der Bestellung
+  const papierDazu = async (b, art, datei) => { const vorher = stempelNehmen(), dateiId = "psa-papier-" + neuerRuf(); try { const f = await prepFile(datei, 1600); await saveFile(dateiId, f); try { await vw.psaBestellungPapier({ id: b.id, art, dateiId, name: f.name || datei.name, akteur }); } catch (e) { await dateiEntfernen(dateiId).catch(() => {}); throw e; } ehrlichMelden(vorher, toast, "✓ " + tt(art === "rechnung" ? "Rechnung abgelegt" : "Lieferschein abgelegt")); } catch (e) { toast && toast(tt(e.message), "err"); } };
+  const bestelltSetzen = async (b) => { const vorher = stempelNehmen(); try { await vw.psaBestellungStand({ id: b.id, status: "bestellt" }); ehrlichMelden(vorher, toast, "✓ " + tt("Als bestellt eingetragen")); } catch (e) { toast && toast(tt(e.message), "err"); } };
+  const papierWeg = async (b, p, grund) => { const vorher = stempelNehmen(); try { await vw.psaBestellungPapier({ id: b.id, art: p.art, dateiId: p.dateiId, weg: true, grund, akteur }); ehrlichMelden(vorher, toast, tt("Papier entfernt, der Grund steht im Verlauf")); } catch (e) { toast && toast(tt(e.message), "err"); } };
   const bestLoeschen = async (id) => {
     // n°360 : la cible est nommée (article · quantité · fournisseur).
     // 04.09.2026, ronde ABC : une commande porte un montant et une date — une
@@ -2894,7 +2898,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
               </div>
             </div>
           )}
-          {!bestRows.length && <VwLeer ic="🛒" text="Noch keine Bestellung." />}
+          {!bestRows.length && <VwLeer ic="🛒" text="Noch keine Bestellung." />}{papierSicht.datei && <DateiVorschau file={papierSicht.datei} name={papierSicht.datei.name} onClose={papierSicht.schliessen} />}
           {/* 05.09.2026, premium — sept colonnes, dont un montant et une date :
               en cartes nommees sous 620 px, le montant garde sa chasse fixe. */}
           <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
@@ -2906,7 +2910,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                   const name = b.artikelName || (artById.get(b.artikelId) || {}).name || "—";
                   return (
                     <tr key={b.id} data-verwaltung-key={b.id} data-such-key={"psa:" + b.id}>
-                      <td className="b" data-lbl={tt("Artikel")}>🛒 {name}</td>
+                      <td className="b" data-lbl={tt("Artikel")}>🛒 {name}<BestellKette b={b} name={name} darf={!wacheBestellung} onOeffnen={(p) => papierSicht.oeffnen(p.dateiId, p.name)} onDazu={papierDazu} onWeg={papierWeg} onBestellt={bestelltSetzen} /></td>
                       <td className="r mono" data-lbl={tt("Menge")}>{b.menge}</td>
                       <td data-lbl={tt("Lieferant")}>{b.lieferant || "—"}</td>
                       <td className="kos-datum" data-lbl={tt("Datum")}>{tag(b.datum)}</td>
