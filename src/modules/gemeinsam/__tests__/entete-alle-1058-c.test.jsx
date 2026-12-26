@@ -67,6 +67,8 @@ function ohne1058c(rel, s) { s = vorMa3Zeilen(rel, s); s = ohneVerbunden(s, rel.
     ]) { if (s.split(neu).length !== 2) throw new Error(`A1 Lage.jsx : ${neu.slice(0, 30)}`); s = s.replace(neu, () => alt); }
     // A2-TERRAIN (23.12, n° 63) : « entscheidet: … » sous un fait que le profil voit sans le trancher — pas de 1058-c : retiré aussi (paires exactes).
     for (const neu of ["import { werEntscheidet } from \"../../../lib/nurSehen.js\"; ", "{e.nurSehen ? <span className=\"sx-tun-sub\"><span>{werEntscheidet(e, tt).slice(3)}</span></span> : null}"]) { if (s.split(neu).length !== 2) throw new Error(`A2 Lage.jsx : ${neu.slice(0, 30)}`); s = s.replace(neu, () => ""); }
+    // K7 (26.12, smart:vorschau_1226) : la Lage prête ses deux portes « Später » et « Dossier » à « Was kommt » — pas de 1058-c : retiré aussi (paires exactes).
+    for (const neu of [" useVorschauTueren(onSpaeter, onDossier);", "import { useVorschauTueren } from \"../useKommt1226.js\"; "]) { if (s.split(neu).length !== 2) throw new Error(`K7 Lage.jsx : ${neu.slice(0, 30)}`); s = s.replace(neu, () => ""); }
     // S2-HANDELN (23.12, josan:zwilling_eins_1223, AUS : RelaisKarte comme hier) : le relais des deux côtés n'est pas de 1058-c ; retiré aussi (paires exactes).
     for (const [neu, alt] of [
       ["relaisLageLesen, josanRelaisAn } from \"../relaisRepository.js\"; import RelaisVoll from \"./RelaisVoll.jsx\";", "relaisLageLesen } from \"../relaisRepository.js\";"],

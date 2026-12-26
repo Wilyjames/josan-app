@@ -17,7 +17,7 @@ import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwill
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, sachenZahl, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
-import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import LageAngekuendigt from "./LageAngekuendigt.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
+import Vorschau from "./Vorschau1226.jsx"; import { useKommt, vorschauOeffnen } from "../useKommt1226.js"; import { vorschauAn, vorschauDimension } from "../vorschau1226.js"; import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import LageAngekuendigt from "./LageAngekuendigt.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
 
 const THEMEN = 4, REIHEN = 5, GLEICH = 2;
 const HORIZONTE = [[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"], [HORIZONT.MONAT, "Dieser Monat"]];
@@ -73,7 +73,7 @@ const hierGeste = (x) => (x.ziel && x.ziel.view === "lage" && x.geste === "Zur L
 const mitJosan = (x, profil, onAssistent) => { const a = onAssistent && profil && !x.auch && !tatVon(x, profil) ? auftragFuer(profil, x) : null; return a ? { ...x, auch: [{ geste: `Wily: ${tt(a.wort)}`, tun: () => { auftragLegen(a); onAssistent(); } }] } : x; };
 const inDerLage = (l, onAssistent) => ({ ...l, ...Object.fromEntries(["eintraege", "vorn", "karten", "gruppen", "andere"].map((k) => [k, l[k] && l[k].map((x) => (k === "gruppen" ? hierGeste(x) : mitJosan(hierGeste(x), l.profil, onAssistent)))])) });
 // « 6 Leistungsnachweise … (7) » : le titre porte déjà son nombre, un second à côté se lisait comme une erreur (CSS-BUERO, 26.12)
-const wasMitZahl = (e) => `${tt(e.was)}${e.anzahl > 1 && !/\d/.test(e.was) ? ` (${e.anzahl})` : ""}`;
+const wasMitZahl = (e) => `${tt(e.was)}${e.anzahl > 1 && !e.kommt && !/\d/.test(e.was) ? ` (${e.anzahl})` : ""}`;
 const fest = (x) => (x ? String(tt(x)).replace(/ /g, "\u00a0") : null);   // « Mo 28.12.2026 » reste d'un bloc, la ligne passe avant
 /** Un titre pour plusieurs faits : leur état commun, leur phrase commune, sinon le thème de la liste. */
 function sammelTitel(x, liste) {
@@ -89,7 +89,7 @@ function Reihe({ e, n = 1, titel = null, was = true, oeffnen, profil = null }) {
   const innen = <span><b>{titel || (e.roh ? e.was : wasMitZahl(e))}</b>{sub ? <small>{sub}</small> : null}{profil ? <KompassAngaben eintraege={[e]} profil={profil} /> : null}</span>;   // `roh` : la phrase d'une personne, jamais traduite (FONCTIONS-1)
   if (e.art === "lehre" && !(e.ziel && e.ziel.view)) return <li><div className="lgn-reihe" data-still="" data-eintrag={e.id}>{innen}</div></li>;   // aucun écran de ce profil n'y mène : la leçon se lit, sans fausse porte
   return (
-    <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}>
+    <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-eintrag={e.id} onClick={() => (e.kommt ? vorschauOeffnen(oeffnen, e) : hin(oeffnen, e, sucheVon(e)))}>
       {innen}<i aria-hidden="true">›</i>
     </button></li>
   );
@@ -215,6 +215,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
   const rest = da ? l.eintraege.length - l.vorn.length : 0, bestand = bestandVon(l), dringend = bestand ? bestand.rot : 0;   // null : la lecture n'est pas entière, aucun nombre ne bouge sous les yeux (kern/bestand.js)
   // les causes, rangées par urgence, et la phrase du jour : calculées seulement quand « Mehr zur Lage » est ouvert
   const start = useMemo(() => (nochNicht || !mehr ? [] : lageStart(l, jetzt)), [l, nochNicht, mehr, jetzt]), satz = nochNicht || !mehr ? "" : lageSatz(start, tagVon(plan, zeit));
+  const neuV = vorschauAn(), kommt = useKommt({ an: neuV && (zahlen || mehr), liste: l, plan, jetzt: zeit });   // K7 26.12 (smart:vorschau_1226)
   // ouverte : les mots de « Was jetzt bei dir liegt » (MeinZwillingNeu.jsx) ; fermée : ce qui presse
   const zeilen = da && auf && !alle && karten.length > l.vorn.length ? `${l.vorn.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null;
   const stand = standSatz(l, { zeilen }), mit = mitlesenStand(karten, !(l && l.laedt && l.laedt.length)); const einfach = zwillingEinsAn() && da && !nochNicht && bestand && bestand.offen ? einfachSatz(bestand, mit) : "", fremd = mit.mitlesen || mit.offen;   // Z0 24.12 (COORD) : die einfache Phrase ersetzt die Zahlenzeile, nichts kommt oben dazu
@@ -260,8 +261,8 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
       </Block>
       {/* 24.12. : « Josan denkt mit » se lit sans clic, tout en bas de la page (jamais en haut, ordre 556) ; posé avec le reste, après le premier dessin. */}
       {zahlen || mehr ? <div className="lgn-raster lgn-denkt" data-anker="lage.denkt">
-        {l ? <Horizonte liste={l} jetzt={jetzt} oeffnen={oeffnen} /> : null}
-        {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen, offen: bestand ? bestand.offen : null })} liste={l} lage={lage} gelesen={!!l.gelesen} oeffnen={oeffnen} zurListe={() => { setAuf(true); zeigen([], { stelle: "lage.liegt" }); }} onAssistent={onAssistent} /> : null}
+        {l ? neuV ? <Vorschau liste={l} kommt={kommt} jetzt={zeit} oeffnen={oeffnen} /> : <Horizonte liste={l} jetzt={jetzt} oeffnen={oeffnen} /> : null}
+        {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen, offen: bestand ? bestand.offen : null, vorschau: neuV && kommt ? vorschauDimension(l, kommt, zeit) : null })} liste={l} lage={lage} gelesen={!!l.gelesen} oeffnen={oeffnen} zurListe={() => { setAuf(true); zeigen([], { stelle: "lage.liegt" }); }} onAssistent={onAssistent} /> : null}
         <div className="lgn-spalte"><Auftraege auftraege={auftraege} onAssistent={onAssistent} />{messung}</div>
       </div> : null}
     </Zn>

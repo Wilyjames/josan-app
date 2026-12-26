@@ -384,7 +384,7 @@ export default function Lage(p) { useLageSteht(!!(p.lage && p.lage.kompass && p.
   const radar = useRadarLage(teil === "oben" ? null : drole, { laden: radarLaden });
   const relais = useRelaisLage({ laden: relaisLaden, karte: teil === "oben" ? {} : null });
   useInsertionEffect(() => { zieleStilEinsetzen(); }, []);   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
-  const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
+  const [horizont, setHorizont] = useState(HORIZONT.HEUTE); useVorschauTueren(onSpaeter, onDossier);
   const [alleAuf, setAlleAuf] = useState(false);
   const l = useLageEhrlich(lage);
   if (!l) return null;
@@ -595,6 +595,6 @@ export function radarOeffnenErlaubt(drole, karte = null) {
 
 // M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
 function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; } import { heuteBueroDazu } from "../../v2/ansicht/heuteBuero/HeuteBuero.jsx";   // K-HEUTE-BUERO (D9) : concept:v2_heute_buero_1219 + concept:v2_echte_daten_1217 (AUS : l'élément tel quel) — import en bas
-import { orteZahl } from "../../../lib/smart/startTag.js"; import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from "../fallOeffnen1224.js"; import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
+import { useVorschauTueren } from "../useKommt1226.js"; import { orteZahl } from "../../../lib/smart/startTag.js"; import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from "../fallOeffnen1224.js"; import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
 import ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js"; import EntlastenFalte, { EntlastenGruppe, EntlastenGruss } from "../../../components/EntlastenFalte.jsx";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)
 import Leitstand from "../../zwillingRegler/leitstand/Leitstand.jsx"; import ProfilZieleVoll from "../../zwillingRegler/leitstand/ProfilZieleVoll.jsx"; import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js"; import NachZahlen from "../../../components/NachZahlen.jsx"; import { useLageSteht } from "../../../lib/nachDerLage.js"; import { useLageEhrlich, erledigenEhrlich, heutePlanUngelesen } from "../lageEhrlich.js"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx";   // Z1 corrections après l'audit (13.12) : clé zwilling:leitstand_voll_1213 (AUS : la Lage d'hier) — import en bas

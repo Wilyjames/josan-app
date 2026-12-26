@@ -137,10 +137,10 @@ const DIMENSION_SATZ = Object.freeze({ vorschau: "Auch was schon abgelaufen ist,
  *  LES SEPT DIMENSIONS, chacune avec son compte : tiré de la même liste, jamais d'un second calcul.
  *  `zahl` null = nicht gelesen. Le Kompass porte le nombre de la phrase du haut (`offen`, kern/bestand.js) ; `dazu` = ce que ce nombre ne compte pas, dit à part.
  */
-export function dimensionenVon(liste, { auftraege, lektionen, offen = null } = {}) {
+export function dimensionenVon(liste, { auftraege, lektionen, offen = null, vorschau = null } = {}) {
   const alle = sachenVon(liste), ohne = (w) => L(liste.nichtGelesen).some((x) => s(x) === w);
   const nur = (f) => alle.map((x) => ({ ...x, eintraege: x.eintraege.filter(f) })).filter((x) => x.eintraege.length).map((x) => ({ ...x, id: x.eintraege[0].id }));
-  const je = (id) => nur((e) => dimensionVon(e) === id), faelle = nur((e) => e.art === "fall"), kette = je(DIMENSION.KETTE), vor = je(DIMENSION.VORSCHAU), radar = je(DIMENSION.RADAR);
+  const je = (id) => nur((e) => dimensionVon(e) === id), faelle = nur((e) => e.art === "fall"), kette = je(DIMENSION.KETTE), vor = vorschau || je(DIMENSION.VORSCHAU), radar = je(DIMENSION.RADAR);
   const auf = Array.isArray(auftraege) ? auftraege.filter((a) => a && s(a.stand) === "offen") : null, lehren = Array.isArray(lektionen) ? lehrenZeilen(lektionen, liste.profil).map((e) => ({ id: e.id, eintraege: [e], n: 1, dazu: false, danach: false })) : null;
   const eigen = alle.filter((x) => !x.dazu && !x.danach);
   // A6 26.12 : une règle que personne n'a lue n'est pas un 0. Ce qui manque se nomme, avec le geste qui le fait lire.
@@ -155,7 +155,7 @@ export function dimensionenVon(liste, { auftraege, lektionen, offen = null } = {
     [DIMENSION.ASSISTENT]: [auf ? auf.length : null, []],   // seine Zeilen stehen in `auftraege` : kein Fall der Liste, sondern ein Entwurf, der auf das Ja wartet (SMART-1)
     [DIMENSION.ERFAHRUNG]: [lehren ? lehren.length : null, lehren || []],
   };
-  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, name: d.wort, ic: d.ic, satz: d.satz, zusatz: DIMENSION_SATZ[d.id] || null, zahl: zahl[d.id][0], sachen: gleicheEinmal(zahl[d.id][1]), eintraege: zahl[d.id][1].flatMap((x) => x.eintraege),
+  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, name: d.wort, ic: d.ic, satz: d.satz, zusatz: (vorschau && d.id === DIMENSION.VORSCHAU ? null : DIMENSION_SATZ[d.id]) || null, zahl: zahl[d.id][0], sachen: gleicheEinmal(zahl[d.id][1]), eintraege: zahl[d.id][1].flatMap((x) => x.eintraege),
     dazu: d.id === DIMENSION.KOMPASS ? alle.length - eigen.length : 0, auftraege: d.id === DIMENSION.ASSISTENT ? auf || [] : [],
     ungelesen: d.id === DIMENSION.KOMPASS ? [] : ungelesen(d.id), schirm: d.id === DIMENSION.KOMPASS || d.id === DIMENSION.ASSISTENT ? null : dimensionZiel(d.id, ansichtenVon(liste.profil)) }));
 }
