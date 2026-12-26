@@ -131,9 +131,10 @@ const WEGE = [
   [(s, o) => (o.drole === "fuhrpark" ? "" : "qm-f10"), alles(w("(?:arbeits)?unfall|(?:arbeits)?unfälle"), w("hatten|gab|gabs|wie viele?|welche|letzte\\p{L}*")), /auto|wagen|bus|kombi|fahrzeug|krankenhaus|verletzt|gerade|jetzt/u],
 ];
 
+const AUFGABE_GENANNT = /^(?:und\s+)?(?:was\s+(?:ist|war)\s+(?:mit|bei)|wie\s+(?:weit\s+)?(?:ist|steht)|wer|bis\s+wann|wann|ist|zeig\p{L}*)\s[^„“"»«]*aufgabe\s*[„“"»«][^„“”"»«]{3,}/iu;   // MA-3 26.12 : der Titel zwischen den Zeichen ist ein Name, keine Frage (vierApps/sache.js#frageFuer)
 /** Die Frage als « ⇢Nummer Satz », oder leer. */
 export function alltagWeg(satz, o = {}) {
-  const roh = String(satz || ""); if (!roh.trim() || roh.length > 220 || roh.includes("⇢")) return "";
+  const roh = String(satz || ""); if (AUFGABE_GENANNT.test(roh.trim()) && !roh.includes("⇢")) return `⇢koo-f20 ${roh.trim()}`; if (!roh.trim() || roh.length > 220 || roh.includes("⇢")) return "";
   const nr = roh.replace(/((?:^|\s)(?:bus|kombi|kastenwagen|kleinwagen|haus|projekt|kunde))\s+äh+m?\s+(?=(?:\d+|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)(?=\s|$))/giu, "$1 "); if (nr !== roh) return alltagWeg(nr, o);   // « der Bus äh sechs »
   const kor = roh.replace(/(?:^|\s)(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch)\s+(?:(?:äh|ähm|ach|quatsch|also)\s+)*(?:nein|nee|ne)\s+(?=(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch|\d{1,2}\.)(?=[\s,.]))/iu, " ").trim(); if (kor !== roh.trim()) return alltagWeg(kor, o);   // « morgen äh nee am Montag » : der zweite Tag gilt
   const s = normal(` ${roh.toLowerCase().replace(/(\p{L})-(?=\p{L})/gu, "$1 ").replace(/[.,;:!?"„“]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `).replace(/ (?:äh|ähm|ähem|also|denn|mal|halt|eigentlich|jetzt|jetz|eben|grad|gerade|so) /gu, " ").replace(/ (?:äh|ähm|denn|mal|noch|no) /gu, (x) => (/no/u.test(x) ? " noch " : " "));
