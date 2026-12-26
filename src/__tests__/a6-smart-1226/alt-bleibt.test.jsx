@@ -59,6 +59,7 @@ describe("zwei Zahlen, jede mit ihrem Wort", () => {
   it("die eigene Quelle steht immer da, dieselbe Liste nur bei Unterschied", () => {
     expect(zweiteZahl({ id: "kompass", zahl: 108 }, { zahl: 171 })).toMatchObject({ wort: "Fälle", zahl: 171 });
     expect(zweiteZahl({ id: "kompass", zahl: 7 }, { zahl: 7 })).toBeNull();
+    expect(zweiteZahl({ id: "radar", zahl: 3 }, { zahl: 1 })).toBeNull();
     expect(zweiteZahl({ id: "kette", zahl: 3 }, { zahl: 3 })).toMatchObject({ zahl: 3 });
     expect(zweiteZahl({ id: "vorschau", zahl: null }, { zahl: 0 })).toBeNull();
     expect(zweiteZahl({ id: "assistent", zahl: 1 }, { zahl: 2 })).toBeNull();

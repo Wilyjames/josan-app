@@ -23,7 +23,8 @@ export function zweiteZahl(d, alt) {
   const wort = ZWEITE[d.id][alt.zahl === 1 ? 0 : 1];
   if (leer(alt.zahl)) return EIGEN.has(d.id) ? { wort, zahl: null, grund: alt.grund || null } : null;
   if (!EIGEN.has(d.id) && leer(d.zahl)) return null;   // « nicht gelesen » oben : die alte 0 darunter wäre eine falsche Entwarnung
-  return !EIGEN.has(d.id) && alt.zahl === d.zahl ? null : { wort, zahl: alt.zahl, grund: null };
+  return !EIGEN.has(d.id) && !leer(d.zahl) && alt.zahl <= d.zahl ? null :   // weniger Fälle als Sachen gibt es nicht : dann zählt die alte Lage etwas anderes (Radar mit smart:radar_1226)
+    { wort, zahl: alt.zahl, grund: null };
 }
 
 const FILE = new Set([DIMENSION.KOMPASS, DIMENSION.VORSCHAU, DIMENSION.RADAR]);
