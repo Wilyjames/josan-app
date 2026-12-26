@@ -32,7 +32,7 @@
 {"id": "g31", "drole": "chefin", "satz": "Wie hoch ist das Budget von Projekt Übung Eins?", "weg": "pro-f20"},
 {"id": "g32", "drole": "chefin", "satz": "Was hat Projekt Übung Drei bisher gekostet?", "auch": ["/rentab"], "weg": "pro-f20"},
 {"id": "g33", "drole": "chefin", "satz": "Was ist für 2027 beauftragt?", "weg": "koo-f7"},
-{"id": "g34", "drole": "chefin", "satz": "Was haben Schulungen dieses Jahr gekostet?", "weg": "pers-f8"},
+{"id": "g34", "drole": "chefin", "satz": "Was haben Schulungen dieses Jahr gekostet?", "weg": "koo-f7"},
 {"id": "g35", "drole": "chefin", "satz": "Was haben wir für Schutzausrüstung ausgegeben?", "weg": "pers-f17"},
 {"id": "g36", "drole": "chefin", "satz": "Wie viel Vorschuss ist noch offen?", "auch": ["/lohnauto", "/antraege"], "weg": "lohn-f15"},
 {"id": "g37", "drole": "chefin", "satz": "Welche Nachträge sind offen und wie hoch sind sie?", "weg": "pro-f16"},
