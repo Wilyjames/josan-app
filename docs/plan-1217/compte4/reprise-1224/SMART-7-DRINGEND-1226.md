@@ -50,4 +50,26 @@ Monde inventé : 5 Kästen, 8 leçons. Vitesse : 60 chantiers, 400 leçons, sur 
 | Bouton vers un écran fermé au profil | possible (LN pour l'Einsatzleitung) | 0, vérifié pour les 15 profils |
 | Calcul | 144 ms, à chaque dessin | 4,5 ms (11 ms la première fois), seulement quand quelque chose change |
 
-Reste ouvert : le contrôle dans l'app en ligne.
+#### Erfahrung, lot 2 — c6319528838
+| Mesure | Avant | Après |
+|---|---|---|
+| Leçons dites par Wily = lignes de la Lage (texte, chantiers, bouton) | un seul chantier nommé, bouton « Lage » si l'écran du domaine est fermé au profil | égal, vérifié pour les 15 profils |
+| Fermer une leçon fausse au Wochenplan | impossible sur place | un appui, un motif, la ligne part sans recharger, « Rückgängig » la ramène (joué dans Chromium à 1440 et 390) |
+| Calcul au téléphone (processeur ÷4, 60 chantiers, 400 leçons) | 726 ms la première fois, 519 ms à chaque dessin | 96 ms la première fois, 25 ms ensuite |
+
+Reste ouvert (Erfahrung) : le contrôle dans l'app en ligne.
+
+### Assistent (ZWILLING-SMART-1)
+**Lot 1 · 47f8d2eb0d4dbacb8d6b24e4bc752ba91ad9c527** (base c4/zug66-stand-1050). Mesure : chaque phrase des boutons « Wily: … » de Smart, lue par la voie entière de l'app (et non par le seul lecteur du bureau) ; 15 profils, 2 350 phrases, monde inventé.
+
+| | avant | après |
+|---|---|---|
+| Mauvaise carte | 7 | 0 |
+| Aucune carte (refus ou autre réponse) | 38 | 0 |
+| Carte juste | 2 305 | 2 350 |
+| dont carte juste, sans rien à traiter dans le monde d'essai | 105 | 112 |
+| Ordres en attente dans la dimension « Assistent » | un nombre, aucune ligne | une ligne par ordre, qui rouvre son brouillon |
+
+Causes : une phrase de bouton était relue comme une phrase dite, et réécrite ; « Frag die Verwaltung: … nicht planbar … » passait pour une question ; « Erinnern » était offert à Lohn et QM sans le droit du plan (ils envoient maintenant le même rappel comme message).
+Joué dans l'app construite, 390 et 1440, chefin : ordre posé sans « Ja », Lage, clic : la même carte revient, toujours un seul ordre dans le livre. Images : captures/smart-assistent-1226 (avant l'ajout de la phrase dite sous le titre).
+PAS ENCORE MESURÉ : 2 utile (affaires de plusieurs personnes ou sans personne : seul l'écran s'ouvre pour Einweisung, Unterkunft, Führerschein), 5 rapide, 6 relié (Zwilling, Team).
