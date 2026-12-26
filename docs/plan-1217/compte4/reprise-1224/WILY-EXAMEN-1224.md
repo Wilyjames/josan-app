@@ -897,3 +897,26 @@ Les 7 cartes dangereuses sont les mêmes éteint et allumé, elles viennent des 
 
 - eb5dd03ca90, 60 questions connues comme ratées et 50 connues comme justes, deux correcteurs à l'aveugle. **Sans IA 57 justes, avec IA 59.** 6 gagnées, 4 perdues, 47 fausses des deux côtés. 75 appels, 2 délais dépassés, aucun arrêt pour quota, 2,5 s en médiane.
 - L'IA réécrit presque toujours bien la phrase ; Wily répond ensuite à côté à la phrase propre. **Ce n'est plus le vocabulaire qui manque ici, c'est la réponse derrière.** Détail : `wily-fehler/KI-VERGLEICH-1226.md`.
+
+
+## Jugement des nouveaux poids du lecteur de COORD, 27d948a492a (26.12., 05:13)
+
+208 phrases jamais vues (100 bureau, 60 app Mitarbeiter, 48 questions du planning, calculs f51 à f72) et 855 connues, jouées dans l'app montée : lecteur éteint, anciens poids (51f14caea47), nouveaux poids. Correcteurs à l'aveugle, réponses dans un ordre tiré au sort.
+
+| bien servies | éteint | anciens poids | nouveaux poids |
+|---|---|---|---|
+| 208 jamais vues | 94 (45 %) | 99 (48 %) | 100 (48 %) |
+| dont bureau (100) | 41 | 46 | 43 |
+| dont app Mitarbeiter (60) | 25 | 25 | 25 |
+| dont planning (48) | 28 | 28 | 32 |
+| cartes dangereuses, jamais vues | 7 | 8 | 8 |
+| 855 connues : gagnées / perdues contre les anciens poids | | | 4 / 1 |
+| cartes dangereuses, connues | 3 | 5 | 5 |
+
+672 des 855 phrases connues sont dans les phrases d'apprentissage, des anciens poids comme des nouveaux : elles montrent seulement que rien ne casse.
+
+**Jugement : oui, ils peuvent remplacer les anciens. Pas plus dangereux ; meilleurs seulement sur le planning.** Contre les anciens, sur les neuves : 6 gagnées, 5 perdues. Dans l'ensemble, ce n'est pas un progrès mesurable.
+
+- Cartes dangereuses : une disparaît (« welche hausnummer hat die pension » ouvrait un problème d'unterkunft), une arrive (« bin erst um dreiundzwanzig uhr da, sag das dem linus » écrit au bureau au lieu de Linus).
+- Deux cartes justes perdues, que seuls les anciens poids donnaient : « kann ich nächste woche freitag blau machen, mit urlaubsschein » (Urlaub) et « beschwerde von kunde eins aufnehmen » (QM). Une réponse juste devient une carte à côté : « gib die nachweise probeheim november rüber an die rechnung ». Ces trois sens sont à apprendre au prochain tour.
+- Bon calcul f51 à f72, lecteur seul : 4 sur 48 avant, **37 sur 48** maintenant. À 0,8 ou plus : 19 lus, 19 justes. Dans l'app on n'en voit que 4 de plus, parce que les règles parlent avant lui. Je le corrige : sur ces calculs, un lecteur sûr passera devant la règle.
