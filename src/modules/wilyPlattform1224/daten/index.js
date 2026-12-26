@@ -8,7 +8,7 @@
 //  Chaque nombre ouvre ce qu'il compte : l'onglet « Heute », l'écran où cela se règle, la question à Wily, la ville.
 // ============================================================
 import { useEffect, useMemo, useRef } from "react";
-import { auftraegeLesen } from "../../../lib/assistent/auftraege.js";
+import { auftraegeLesen, auftraegeMein } from "../../../lib/assistent/auftraege.js";
 import { geraeteSpeicher } from "../../smart/speicher.js";
 import { stadtTuer } from "../stadtTuer.js";
 import { blickKarten } from "./blick.js";
@@ -38,8 +38,8 @@ export function tatAus(tat, ref) {
 
 /** Les ordres donnés à Wily, gardés sur l'appareil : la même lecture qu'AssistentFrage ; relus quand l'onglet ou la réponse change. */
 function useGeraetAuftraege(ctx) {
-  const reiter = ctx && ctx.reiter, antwort = ctx && ctx.letzteAntwort;
-  return useMemo(() => { void reiter; void antwort; try { return auftraegeLesen(geraeteSpeicher()); } catch { return null; } }, [reiter, antwort]);
+  const reiter = ctx && ctx.reiter, antwort = ctx && ctx.letzteAntwort, name = (ctx && ctx.kontext && ctx.kontext.person && ctx.kontext.person.name) || "";
+  return useMemo(() => { void reiter; void antwort; try { return auftraegeMein(auftraegeLesen(geraeteSpeicher()), name); } catch { return null; } }, [reiter, antwort, name]);
 }
 const minuteVon = (ctx) => Math.floor(zeitVon(ctx).getTime() / 6e4);
 

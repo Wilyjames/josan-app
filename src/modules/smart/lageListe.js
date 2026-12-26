@@ -149,7 +149,7 @@ export function dimensionenVon(liste, { auftraege, lektionen, offen = null } = {
     [DIMENSION.RADAR]: [liste.gelesen ? radar.length : null, radar],
     [DIMENSION.KETTE]: [ohne("Laufende Abläufe") && !kette.length ? null : kette.length, kette],
     [DIMENSION.ZWILLING]: [ohne("Berechnete Fälle der Woche") ? null : faelle.length, faelle],
-    [DIMENSION.ASSISTENT]: [auf ? auf.length : null, []],
+    [DIMENSION.ASSISTENT]: [auf ? auf.length : null, []],   // seine Zeilen stehen in `auftraege` : kein Fall der Liste, sondern ein Entwurf, der auf das Ja wartet (SMART-1)
     [DIMENSION.ERFAHRUNG]: [lehren ? lehren.length : null, lehren || []],
   };
   return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, satz: DIMENSION_SATZ[d.id] || d.satz, zahl: zahl[d.id][0], sachen: zahl[d.id][1], eintraege: zahl[d.id][1].flatMap((x) => x.eintraege),
