@@ -112,3 +112,10 @@ export function tagDe(iso) {
   const m = String(iso == null ? "" : iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
   return m ? `${m[3]}.${m[2]}.${m[1]}` : (iso == null ? "" : String(iso));
 }
+
+/** 26.12.2026 (Z3) : une ligne vide ou un Mitfahrer vide dans la liste gardée faisait tomber la page entière. Une liste sans défaut revient telle quelle (même objet). */
+export function ganzeZeilen(l) {
+  if (!Array.isArray(l)) return [];
+  const krank = (x) => !x || typeof x !== "object" || (x.mitfahrer != null && (!Array.isArray(x.mitfahrer) || x.mitfahrer.some((m) => !m)));
+  return l.some(krank) ? l.filter((x) => x && typeof x === "object").map((x) => (krank(x) ? { ...x, mitfahrer: Array.isArray(x.mitfahrer) ? x.mitfahrer.filter(Boolean) : [] } : x)) : l;
+}

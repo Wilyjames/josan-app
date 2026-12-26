@@ -6,7 +6,7 @@
 // ============================================================
 import { klartextBreit } from "../../lib/klartextBreit.js"; import { useEffect, useMemo, useRef, useState } from "react";
 // HOTFIX 13.11 : team-b2.css (palette MA + ce qu'elle ne dit pas) est importée par les CONTENEURS (TeamMaB1, harnais __vorschau__) — le Team bureau (KommTeam) monte ce sous-écran sans créer de feuille partagée de plus (MAX_ASSETS 140)
-import TeamGruppe from "./TeamGruppe.jsx";
+import TeamGruppe from "./TeamGruppe.jsx"; import { chatFensterDa, chatFrageStellen } from "../wilyChat1225/post.js";
 import { TeamB2Icon } from "./teamB2Icons.jsx";
 import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";
 import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFIX 10.11 (Proprietaire : « chez les Mitarbeiter, ça prend toujours l'e-mail ») : noms complets (112400/112500)
@@ -98,7 +98,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck, onWily = null })
   );
 }
 
-function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck }) {
+function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck, onWily = null }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
   const drole = (buero && buero.drole) || ""; const name = (drole ? buero.name : me && me.name) || ""; const meId = drole ? "drole:" + drole : (me && me.id) || null;
   const mich = useMemo(() => (drole ? { name, drole } : { name, id: meId, istSakra: true }), [name, meId, drole]);   // HOTFIX 13.11 : `buero` = { name, drole } — le Team du bureau (KommTeam) lit et écrit le canal comme LN-Management ; sans lui, le MA Sakra comme avant
@@ -123,7 +123,10 @@ function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck }
       });
     } catch (e) { setHinweis((datei && anhangFehlerText(e)) || "Senden fehlgeschlagen. Bitte erneut versuchen."); }
   };
-  return <TeamSakra datei={datei} onDatei={setDatei} ansicht={ansicht} text={text} laeuft={laeuft} hinweis={hinweis} nurLesen={nurLesen}
+  // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : im Büro das Fenster « Wily », ohne Namen anderer (Sakras lesen mit) ; in der App fragt die Person nur für sich, für alle wird nichts vorgeschlagen
+  const fragen = drole ? (chatFensterDa() ? chatFrageStellen : null) : onWily;
+  const wily = !fragen || nurLesen ? null : (n) => { const l = ansicht.nachrichten, i = l.indexOf(n); fragen({ text: n.text, von: n.wer || "", am: n.am, vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).filter((x) => x.text).map((x) => ({ text: x.text, von: x.wer || "", am: x.am })), chat: ansicht.name, ...(drole ? { mitarbeiter: "" } : {}), senden: drole ? async (t) => { await k.senden(t); return true; } : null }); };
+  return <TeamSakra onWily={wily} datei={datei} onDatei={setDatei} ansicht={ansicht} text={text} laeuft={laeuft} hinweis={hinweis} nurLesen={nurLesen}
     onText={setText} onSenden={onSenden} onZurueck={onZurueck} />;
 }
 
@@ -161,6 +164,6 @@ export default function MaTeamUnterSchirm({ art, id, me = null, buero = null, is
   if (art === "brett") return <BrettSchirm me={me} istSakra={istSakra} nurLesen={nurLesen} jetzt={jetzt} onZurueck={onZurueck} />;
   // viewAs : le canal Sakra ne se lit pas non plus (le hook ne monte jamais) ; le motif à la place.
   if (art === "sakra" && nurLesen) return <NichtInAnsicht onZurueck={onZurueck} titel="Sakra-Kanal" />;
-  if (art === "sakra") return <SakraSchirm me={me} buero={buero} nurLesen={nurLesen} baustelle={baustelle} jetzt={jetzt} onZurueck={onZurueck} />;
+  if (art === "sakra") return <SakraSchirm me={me} buero={buero} nurLesen={nurLesen} baustelle={baustelle} jetzt={jetzt} onZurueck={onZurueck} onWily={onWily} />;
   return null;
 }

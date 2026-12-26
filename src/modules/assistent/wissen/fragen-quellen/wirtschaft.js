@@ -24,7 +24,7 @@ export const QUELLEN = {
   },
   /** Z2 24.12 : was der Satz an Zahlen der Statistik braucht (wi-f35) ; Geld mit dem Recht der Beträge, Stunden mit « Monat & Statistik ». */
   async statistikZahlen(ctx, f) {
-    const drole = ctx && ctx.drole, [{ statFrage, statZeiten, brauchtGeld, brauchtStunden }, { siehtLohnJePerson, ansichtenVon }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/statFrage1224.js"), import("../../../../lib/roles.js")]), spec = f.stat || statFrage(f); if (!spec) return null;
+    const drole = ctx && ctx.drole, [{ statFrage, statZeiten, brauchtGeld, brauchtStunden }, { siehtLohnJePerson, ansichtenVon }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/statFrage1224.js"), import("../../../../lib/roles.js")]), spec = f.stat || statFrage(f); if (!spec) return { unklar: true };   // nicht verstanden ist kein stummer Server : der Leser fragt dann nach (Z2, 26.12.2026)
     const heute = f.zeit.heute, zeiten = statZeiten(spec, heute), menue = ansichtenVon(drole) || [], geldJa = brauchtGeld(spec), stdJa = brauchtStunden(spec), s = geldJa ? await geldSicht(drole) : { darf: true };
     if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" }; if (stdJa && !menue.includes("monat")) return { verborgen: true, hinweis: "" };
     const [geld, stunden] = await Promise.all([geldJa ? import("../../../statistik/zeitraumLesen1224.js").then((m) => m.zeitraeumeLesen({ zeiten, jePerson: siehtLohnJePerson(drole), positionen: spec.je === "art" })) : {}, stdJa ? import("../../../statistik/stundenZeit1224.js").then((m) => m.stundenLesen({ zeiten, heute })) : {}]);
@@ -32,7 +32,7 @@ export const QUELLEN = {
   },
   /** Z2 25.12 : Krankenstand, Unfälle, Kosten je Fahrzeug, Zahlungsdauer oder Schichtliste (wi-f36) ; die Rechte prüft die Tür der Statistik. */
   async betriebZahlen(ctx, f) {
-    const { betriebFrage, betriebZeiten } = await import("../../../../lib/assistent/wissen/fragen/betriebFrage1225.js"), s = f.betrieb || betriebFrage(f); if (!s) return null; const { betriebLesen } = await import("../../../statistik/betriebLesen1225.js"), n = (art) => (s.namen.find((x) => x.art === art) || {}).n || null;
+    const { betriebFrage, betriebZeiten } = await import("../../../../lib/assistent/wissen/fragen/betriebFrage1225.js"), s = f.betrieb || betriebFrage(f); if (!s) return { unklar: true }; const { betriebLesen } = await import("../../../statistik/betriebLesen1225.js"), n = (art) => (s.namen.find((x) => x.art === art) || {}).n || null;
     return (await betriebLesen({ drole: ctx && ctx.drole, themen: [s.thema], zeiten: betriebZeiten(s, f.zeit.heute), heute: f.zeit.heute, wer: s.thema === "schichten" ? { person: s.person, baustelle: n("baustelle"), kunde: n("kunde") } : {} }))[s.thema];
   },
   /** Z0 24.12 (Recht 9) : die Mieten mit den Preisen, die der Server DIESEM Konto gibt (mietpreise1224.js) ; ohne Kaution, ohne Vermieter, ohne Mietschein. */

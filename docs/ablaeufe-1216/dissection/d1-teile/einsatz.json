@@ -2180,6 +2180,12 @@
     "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:25"
    ],
    "raison": "lectures (projekteRepository.kataloge, projektierungRepository.auflisten) de la carte de la Baustelle, clé baustelle:karte_1223 AUS"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/besterPlan/sicht.js:112"
+   ],
+   "raison": "Map.delete (carte de travail des étapes du meilleur plan : un changement de véhicule d'une semaine à venir devient une tâche au Fuhrpark)"
   }
  ],
  "ecrans": [

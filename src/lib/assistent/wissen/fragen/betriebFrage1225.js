@@ -13,8 +13,10 @@ const EIGEN = new Set("krankenstand krankenquote krankheitsquote krankentage kra
 const je = (t) => (/\b(?:pro|je|nach|per) monat\w*\b|\bmonat (?:fur|um) monat\b|\bmonatlich\w*\b|\bmonatsweise\b|\bwelche[rnms]? monat\w*\b/.test(t) ? "monat" : /\b(?:pro|je|nach|per) (?:kunde\w*|auftraggeber)\b|\bwelche[rnms]? (?:kunden?|auftraggeber)\b/.test(t) ? "kunde" : null);
 
 /** → null | { thema, zeiten, je, vergleich, auf, namen, person, nur, fahrzeug, warZeit } */
-export function betriebFrage(f, woerter = null) {
-  if (!f || !f.zeit) return null; const t = satzVon(f), w = woerter || {}, worte = teile(t); if (/\b(?:warum|wieso|weshalb|wann|wo)\b/.test(t) && !/\bbis wann\b/.test(t)) return null;
+/** « Kastenwagen 1 », wo das Profil die Liste der Fahrzeuge nicht liest : der Name aus dem Satz reicht, die Kosten stehen unter ihm. */
+const GERUFEN = /\b(kastenwagen|kleinbus|kombi|bus|transporter|sprinter) (\d{1,2})\b/;
+export function betriebFrage(f0, woerter = null) {
+  if (!f0 || !f0.zeit) return null; const t = satzVon(f0), g0 = f0.fahrzeug ? null : GERUFEN.exec(t), f = g0 ? { ...f0, fahrzeug: `${g0[1][0].toUpperCase()}${g0[1].slice(1)} ${g0[2]}` } : f0, w = woerter || {}, worte = teile(t); if (/\b(?:warum|wieso|weshalb|wann|wo)\b/.test(t) && !/\bbis wann\b/.test(t)) return null;
   const thema = KRANK.test(t) ? "krank" : UNFALL.test(t) && ZAEHLT.test(t) && !KOSTET.test(t) ? "unfall" : (SCHICHT.test(t) || (SCHICHTEN.test(t) && DATEI.test(t))) && !NICHT_LISTE.test(t) ? "schichten" : DAUER.test(t) && !/\b(?:lohn\w*|miete\w*|vorschuss\w*|vermieter\w*)\b/.test(t) ? "zahlung" : (WAGEN.test(t) || f.fahrzeug) && KOSTET.test(t) && !NICHT_WAGEN.test(t) ? "fahrzeug" : null; if (!thema) return null;
   if (thema !== "schichten" && f.person && teile(f.person).some((p) => worte.includes(p))) return null;   // eine Person nennt ein anderer Leser
   if (thema === "krank" && /\b(?:heute|gerade|wer|bezahlt)\b/.test(t)) return null; const person = thema === "schichten" ? f.person || null : null;
