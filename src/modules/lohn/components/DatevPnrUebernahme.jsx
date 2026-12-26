@@ -13,7 +13,7 @@
 //  session). Le bouton ne se montre qu'à qui écrit déjà ce champ : la
 //  lohnSperre du schirm (`gesperrt`) et le droit `lohn.write` (datevPnrSperre).
 // ============================================================
-import { useMemo, useState } from "react";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { pnrVorschau, uebernahmeAusfuehren, uebernahmeSperre, STATUS } from "../datevPnrUebernahme.js";
@@ -61,7 +61,7 @@ export default function DatevPnrUebernahme({ sd, setStammdaten, gesperrt = false
           <div className="hint" role="note">{tt("Nichts wird geschrieben, bevor du „Übernehmen“ drückst — und dann nur die angekreuzten Zeilen. Zeilen ohne eindeutige Person werden nie übernommen.")}</div>
           {fehler && <div className="hint rot" role="alert" data-testid="pnr-uebernahme-fehler">{fehler}</div>}
           {zeilen.length > 0 && (
-            <div className="table-scroll"><table className="tbl tbl-karten loehne" data-testid="pnr-uebernahme-tabelle">
+            <div className="table-scroll"><table className={"tbl" + karten(zeilen.length) + " loehne"} data-testid="pnr-uebernahme-tabelle">
               <thead><tr>
                 <th className="no-print" aria-label={tt("Übernehmen")} />
                 <th>{tt("Name in Datei")}</th><th>{tt("Person in JOSAN")}</th>

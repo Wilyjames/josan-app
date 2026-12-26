@@ -52,7 +52,7 @@ describe("Wily denkt mit", () => {
   const b = { gelesen: true, grund: "anderswo", saetze: [], weitere: 0, anderswo: 2 };
   it("noch nicht alles da : kein « nichts zu entscheiden »", () => {
     Q.lesung = [{ state: { status: "pending", fetchStatus: "fetching" } }]; const h = bild(<JosanBand beifahrer={b} onLage={() => {}} />); expect(h).not.toContain("nichts zu entscheiden"); expect(h).toContain("nicht alles geladen");
-    Q.lesung = []; expect(bild(<JosanBand beifahrer={b} onLage={() => {}} />)).toContain("Hier ist nichts zu entscheiden");
+    Q.lesung = []; expect(bild(<JosanBand beifahrer={b} onLage={() => {}} />)).toContain("Wily hat hier gerade keinen Vorschlag");
   });
   it("nur die erste Lesung zählt, ein Nachlesen nicht", () => {
     expect([ersteLesung({ state: { status: "pending", fetchStatus: "fetching" } }), ersteLesung({ state: { status: "success", fetchStatus: "fetching" } }), ersteLesung(null)]).toEqual([true, false, false]);

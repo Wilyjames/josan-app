@@ -12,7 +12,7 @@
 //  Interrupteur `plansperre.je_funktion` AUS : l'écran se LIT (c'est le
 //  diagnostic : on voit que Helfer n'a rien qui bloque), il ne s'écrit pas.
 // ============================================================
-import { FolgenBueroTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { FolgenBueroTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js";
 import { useMemo, useRef, useState } from "react";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -129,7 +129,7 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
         <div className="fns" style={{ marginTop: "var(--sp-2)" }} data-testid="plansperre-lage">
           {f.code} {f.kuerzel}: {lage.gesperrt.length} {tt("gesperrt")} · {lage.hinweis.length} {tt("mit Hinweis")}</div>
         <div className="table-scroll ts-karten" style={{ marginTop: "var(--sp-2)" }}>
-          <table className="tbl tbl-karten vw-tbl"><thead><tr>
+          <table className={"tbl" + karten(typen.length) + " vw-tbl"}><thead><tr>
             <th>{tt("Dokumenttyp")}</th><th>{tt("Für")} {f.code} {f.kuerzel}</th>
           </tr></thead><tbody>
             {typen.map((t) => {

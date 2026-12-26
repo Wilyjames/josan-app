@@ -39,6 +39,7 @@
 //      L'AFFAIBLIR : c'est la seule chose qui dise si le geste a abouti.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { vorKarten } from "../../../__tests__/c4-gardes-1223/_kartenVorher1226.js";   // CSS-BUERO 26.12 : lange Listen gleiten am Telefon
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -68,7 +69,7 @@ const ohneKommentar = (src) => src
   .replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g, "")
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .replace(/^[ \t]*\/\/.*$/gm, "");
-const QUELLEN = TERRITOIRE.map((rel) => [rel, ohneKommentar(lies(rel))]);
+const QUELLEN = TERRITOIRE.map((rel) => [rel, vorKarten(ohneKommentar(lies(rel)))]);
 const STYLES = readFileSync(new URL("../../../styles.js", import.meta.url), "utf8");
 
 // ============================================================

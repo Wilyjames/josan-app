@@ -92,7 +92,7 @@ describe("④ ligne à ligne contre 5ad3b1a410", () => {
     const n = fs.readFileSync(path.join(WURZEL, DATEI), "utf8").split("\n");
     expect(n.length).toBe(a.length);
     const anders = n.map((l, i) => [i + 1, l, a[i]]).filter(([, l, x]) => l !== x);
-    expect(anders.length).toBe(7);   // 20.12 (K-CORR-PREEX-A) : 8 → 7, la ligne « Widersprüche » du panneau Durchführung (quelleFehlt hors portée, no-undef) rendue à la prod
-    for (const [k, l] of anders) expect(/keinFalschesGruen|quelleFehlt/.test(l), `${DATEI}:${k}`).toBe(true);
+    expect(anders.length).toBe(9);   // 26.12 (JUMEAU-2) : + 2 lignes « hat abgesagt, bleibt offen » (absageTor1226) · 20.12 (K-CORR-PREEX-A) : 8 → 7, la ligne « Widersprüche » du panneau Durchführung (quelleFehlt hors portée, no-undef) rendue à la prod
+    for (const [k, l] of anders) expect(/keinFalschesGruen|quelleFehlt|abgesagtSatz/.test(l), `${DATEI}:${k}`).toBe(true);
   });
 });

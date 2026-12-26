@@ -1,0 +1,61 @@
+// ============================================================
+//  26.12.2026 · JUMEAU-2 — BESTÄTIGTE SCHICHTEN, DIE DER LOHN NICHT ZAHLT : NENNEN UND IN EINEM GRIFF FESTSTELLEN.
+//
+//  Seit dem 01.10. zahlt der Lohn eine vergangene Schicht nur mit Feststellung oder freigegebener Ist-Zeit (lib/lohn.js,
+//  konstatOffen). Der Lohn-Monat nannte nur die Zahl ; der Weg führte in die Durchführung der gerade offenen Woche.
+//  Hier : dieselbe Tür wie die Zahl (zaehltMit, konstatOffen), nach Wochen, und das Feststellen in einem Griff.
+//  Nichts läuft von selbst. Wer laut Antrag abwesend war, wird nie mitgenommen ; was in einem abgeschlossenen Monat liegt
+//  oder abgesagt ist, lässt das Repository der Durchführung liegen und sagt es.
+//  Schlüssel `lohn:konstat_monat_1226`, AUS. Fiche : docs/schalter/lohn-konstat-monat-1226.md
+// ============================================================
+import { schalterAn } from "../../lib/schalterKarte.js";
+import { konstatOffen } from "../../lib/lohn.js";
+import { isoDay } from "../../lib/dates.js";
+import { zaehltMit, normLohnKonfig } from "./logic.js";
+import { karteOder } from "../zeitbefund/leser.js";
+import { dsKey } from "../durchfuehrung/logic.js";
+import { planRefVon } from "../durchfuehrung/planTor.js";
+
+export const KONSTAT_MONAT_SCHALTER = "lohn:konstat_monat_1226";
+export const konstatMonatAn = () => { try { return schalterAn(KONSTAT_MONAT_SCHALTER) === true; } catch { return false; } };
+
+/** Die Schichten hinter der Zahl `konstatOffenImMonat` : dieselbe Tür, dieselbe Menge. */
+export function konstatOffenListe({ einsaetze = [], konfig = null, ist = {}, befund = null, monat, statusMap = null } = {}) {
+  const K = normLohnKonfig(konfig), karte = karteOder(befund, { ist });
+  return (einsaetze || []).filter((e) => e && e.date && isoDay(e.date).slice(0, 7) === monat && zaehltMit(e, K, statusMap) && konstatOffen(e, karte.istFuer(e), e.date));
+}
+
+/** Nach Wochen, älteste zuerst. `abwesend` : (e) => Antrag | null ; diese Schichten stehen getrennt und gehen nie im Griff mit. */
+export function konstatWochen(liste, abwesend = () => null) {
+  const w = new Map();
+  for (const e of liste) {
+    if (!w.has(e.weekTag)) w.set(e.weekTag, { tag: e.weekTag, monday: e.monday, da: [], weg: [], minuten: 0 });
+    const x = w.get(e.weekTag); (abwesend(e) ? x.weg : x.da).push(e); x.minuten += Number.isFinite(+e.net) ? +e.net : 0;
+  }
+  return [...w.values()].sort((a, b) => Math.min(...[...a.da, ...a.weg].map((e) => +new Date(e.date))) - Math.min(...[...b.da, ...b.weg].map((e) => +new Date(e.date))));
+}
+
+/** « Alba Testmann (4), Bruno Probe (2) » */
+export function namenMitZahl(l) {
+  const n = new Map(); for (const e of l) n.set(e.name, (n.get(e.name) || 0) + 1);
+  return [...n].sort((a, b) => String(a[0]).localeCompare(String(b[0]), "de")).map(([k, v]) => `${k} (${v})`).join(", ");
+}
+
+/** Schreibt Woche für Woche durch die Tür der Durchführung. Rendert, was wirklich steht : gelesen, nicht gezählt. */
+export async function konstatFeststellen({ wochen, maIdVon = () => null, akteur, repo }) {
+  const posten = [], zu = [], abgesagt = [], geaendert = []; let fehler = "";
+  for (const w of wochen) {
+    if (!w.da.length) continue;
+    const eintraege = w.da.map((e) => ({ name: e.name, maId: e.maId || maIdVon(e.name), schichtKey: dsKey(e), datum: e.date, baustelle: e.baustelle, planRef: planRefVon({ ...e, datum: e.date }), gesehen: "offen" }));
+    try {
+      const r = await repo.alleDurchgefuehrt({ tag: w.tag, eintraege, akteur });
+      zu.push(...(r.uebersprungen || [])); abgesagt.push(...(r.abgesagt || [])); geaendert.push(...(r.geaendert || []));
+      const liegt = new Set([...(r.uebersprungen || []), ...(r.abgesagt || []), ...(r.geaendert || [])].map((z) => `${z.name}|${z.schichtKey}`));
+      posten.push(...eintraege.filter((z) => !liegt.has(`${z.name}|${z.schichtKey}`)).map((z) => ({ ...z, tag: w.tag })));
+    } catch (e) { fehler = (e && e.message) || "Fehlgeschlagen"; break; }
+  }
+  return { posten, zu, abgesagt, geaendert, fehler };
+}
+
+/** Rückgängig : jede Feststellung dieses Griffs wieder offen. Was seither jemand anders geändert hat, bleibt. */
+export async function konstatZuruecknehmen({ posten, akteur, grund, repo }) { const r = await repo.alleZuruecknehmen({ posten, akteur, grund }); return { n: r.anzahl, nicht: r.nicht }; }

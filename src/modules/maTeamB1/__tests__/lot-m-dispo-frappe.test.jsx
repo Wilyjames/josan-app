@@ -9,6 +9,7 @@
 //  Rouge avant : la liste était refaite à chaque rendu.
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import NachrichtFeld from "../NachrichtFeld.jsx";   // 26.12 : das Schreibfeld der Fäden
 
 const rt = { hooks: [], i: 0 };
 vi.mock("react", async (orig) => {
@@ -35,7 +36,7 @@ function elemente(k, aus = []) {
 }
 function rendern() { rt.i = 0; return elemente(DispoFaden({ me: ME, name: "MA-13", msgs, setMsgs, toast, tt })); }
 const liste = (baum) => baum.find((e) => e.props.className === "mx-msgs").props.children;
-const feld = (baum) => baum.find((e) => e.type === "input" && e.props.placeholder === "Nachricht an die Disposition");
+const feld = (baum) => baum.find((e) => e.type === NachrichtFeld && e.props["aria-label"] === "Nachricht an die Disposition");
 
 beforeEach(() => {
   rt.hooks = []; rt.i = 0; WELT.sprache = "de-DE";

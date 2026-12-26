@@ -8,7 +8,7 @@
 //  · Regeln : les seuils du module, réglés ICI, jamais codés en dur (§17).
 // ============================================================
 import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js";   // JUMEAU-2 25.12 : was die Geste auslöst, und die Lösung
-import { useRef, useState } from "react"; import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { spanneInWoche } from "../wocheOben1225.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useRef, useState } from "react"; import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { spanneInWoche } from "../wocheOben1225.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import KautionSchluessel from "./KautionSchluessel.jsx"; import { ukKautionSchluesselAn } from "../kautionSchluessel.js";   // M1.ba-01 12.11 · T10
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -320,7 +320,7 @@ export default function UnterkunftVertraege({ kopf = null, unterkuenfte = [], ve
                         l'echeance devient une carte par mois
                         (`.tbl-karten`), chaque montant nomme par son
                         `data-label` ; au bureau le tableau ne bouge pas. */}
-                    <table className="tbl tbl-karten"><thead><tr>
+                    <table className={"tbl" + karten(eigene.length, 1, true)}><thead><tr>
                       <th>{tt("Monat")}</th><th className="r">{tt("Soll")}</th><th className="r">{tt("Ist")}</th>
                       <th className="r">{tt("Differenz")}</th><th>{tt("Stand")}</th><th className="no-print" />
                     </tr></thead><tbody>
