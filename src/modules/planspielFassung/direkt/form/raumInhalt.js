@@ -23,9 +23,12 @@ const NAMEN = {
 }
 const wort = (o, h) => NAMEN[h + '|' + vorsilbe(o)] || NAMEN[vorsilbe(o)] || 'Eintrag|Einträge'
 const reihe = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} und ${l.at(-1)}`)
+/** Wie viele Dinge eine Karte ist: eine gebündelte Kostenkarte ist jeder ihrer Posten (A6, 26.12.2026: der Satz sagte 4, der Knopf 11). */
+export const dingzahl = (o) => (vorsilbe(o) === 'kosten-gruppe' && L(o.bedingungen).filter((b) => /^k:/.test(b.id)).length) || 1
+export const dinge = (l) => l.reduce((n, o) => n + dingzahl(o), 0)
 /** « 6 Schichten und 9 Personen » : jede Sorte mit ihrer Zahl, die Reihenfolge des Raums. */
 export function zaehlt(l, h) {
-  const je = new Map(); for (const o of l) { const w = wort(o, h), e = je.get(w) || { n: 0, wer: new Set() }; e.n++; e.wer.add(zu(o).find((x) => /^mitarbeiter:/.test(x)) || s(o.name).toLowerCase() || o.id); je.set(w, e) }
+  const je = new Map(); for (const o of l) { const w = wort(o, h), e = je.get(w) || { n: 0, wer: new Set() }; e.n += dingzahl(o); e.wer.add(zu(o).find((x) => /^mitarbeiter:/.test(x)) || s(o.name).toLowerCase() || o.id); je.set(w, e) }
   // dieselbe Person auf zwei Baustellen ist eine Person mit zwei Fällen : « 21 Fälle bei 19 Personen », dieselbe 19 wie im Satz des Hauses
   return reihe([...je].map(([w, { n, wer }]) => (w === 'Person|Personen' && wer.size < n ? `${n} Fälle bei ${wer.size} ${wer.size === 1 ? 'Person' : 'Personen'}` : `${n} ${w.split('|')[n === 1 ? 0 : 1]}`)))
 }

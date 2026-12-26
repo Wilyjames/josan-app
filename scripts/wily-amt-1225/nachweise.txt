@@ -1,0 +1,526 @@
+# K7, 25.12.2026 : Nachweise, Dokumente, Schulungen, Schutzausrüstung.
+## nachweis_eintragen verwaltung
+Trag für Cleo Musterfeld Erste Hilfe ein, gültig bis 15.12.2028
+Cleo hat jetzt Erste Hilfe bis 15.12.2028
+Erste Hilfe von Cleo gilt bis 15.12.2028
+Der SiPo-Schein von Cleo ist neu, gültig bis 15.12.2028
+Cleos neuer SiPo-Schein läuft am 15.12.2028 ab
+Cleo hot da SiPo-Schein verlängert bis 15. Dezember 2028
+Trag den neuen Führungszeugnis-Nachweis von Cleo ein bis 15.12.2028
+Nachweis Erste Hilfe Cleo Musterfeld bis 15.12.2028 eintragen
+Cleo hat die Erste Hilfe aufgefrischt, neu bis 15.12.2028
+Verlänger den SiPo-Schein von Cleo bis 15.12.2028
+Neuer BÜP-Schein für Cleo bis 15.12.2028
+SiPo-Schein Cleo neu 15.12.2028
+? Cleos Tauglichkeit gilt jetzt bis 15.12.2028
+? G25 von Cleo ist gültig bis 15.12.2028
+setz bei cleo sipo schein gültig bis 15.12.2028
+trag cleo erste hilfe ein bis fünfzehnten zwölften zwanzig achtundzwanzig
+Bei Cleo Erste Hilfe eintragen, läuft bis 15.12.2028
+cleo hat die ersthelfer ausbildung bis 15.12.2028
+? Trag für Cleo einen Nachweis ein
+? Trag bei Cleo Erste Hilfe ein
+## nachweis_pruefen verwaltung
+Markier den Nachweis BÜP-Schein von Joris Fernbach als unklar: schlecht lesbar
+Der BÜP-Schein von Joris ist geprüft
+Der BÜP-Schein von Joris ist in Ordnung
+Bestätige den BÜP-Schein von Joris
+Ich habe den BÜP-Schein von Joris geprüft, passt
+BÜP-Schein von Joris abhaken
+Der BÜP-Schein von Joris ist nicht lesbar, setz ihn auf unklar
+dr BÜP-Schein vom Joris passt
+Gib den BÜP-Schein von Joris frei
+Prüf den BÜP-Schein von Joris: gültig
+Nachweis BÜP-Schein Joris Fernbach bestätigen
+? Der Nachweis von Joris ist okay
+büp schein joris geprüft
+Lehn den BÜP-Schein von Joris ab: falsches Datum
+Der BÜP-Schein von Joris ist falsch, bitte zurückweisen
+BÜP-Schein vom Joris is ok
+Nimm den BÜP-Schein von Joris an
+Erkenn den BÜP-Schein von Joris an
+? Prüf den Nachweis von Joris
+? Nachweis prüfen
+## verwaltung_loeschen verwaltung
+Lösch den SiPo-Schein von Linus Tannreich: doppelt eingetragen
+Der SiPo-Schein von Linus ist doppelt, lösch einen
+Nimm den SiPo-Schein von Linus raus, falsch eingetragen
+Entfern den Nachweis SiPo-Schein bei Linus
+SiPo-Schein von Linus löschen
+Wirf den SiPo-Schein von Linus in den Papierkorb
+Leg den SiPo-Schein von Linus in den Papierkorb
+den sipo-schein vom linus kannsch lösche, isch doppelt
+Lösch die Erste Hilfe von Linus: falsche Person
+Der Nachweis Erste Hilfe bei Linus ist falsch, weg damit
+Erste-Hilfe-Nachweis von Linus entfernen
+Streich den SiPo-Schein bei Linus
+bei Linus den doppelten SiPo-Schein rausnehmen
+sipo schein linus lösche
+Lösch das Dokument SiPo-Schein von Linus Tannreich
+Der BÜP-Schein von Linus gehört da nicht hin, lösch ihn
+Lösch den BÜP Schein von Linus, war ein Versehen
+Nachweis von Linus löschen, SiPo-Schein
+? Lösch einen Nachweis
+? Lösch den Nachweis von Linus
+## verwaltung_zurueckholen verwaltung
+Hol den Nachweis BÜP-Schein von Joris Fernbach aus dem Papierkorb: versehentlich gelöscht
+Stell den gelöschten BÜP-Schein von Joris wieder her
+Ich habe den BÜP-Schein von Joris aus Versehen gelöscht, hol ihn zurück
+BÜP-Schein von Joris wiederherstellen
+Hol den BÜP-Schein von Joris zurück
+? Gib mir den gelöschten Nachweis von Joris zurück
+Den BÜP-Schein von Joris wieder aus dem Papierkorb nehmen
+hol em joris sein büp-schein wieder aus em papierkorb
+Der gelöschte SiPo-Schein von Linus soll wieder rein
+SiPo-Schein von Linus aus dem Papierkorb
+Mach das Löschen vom BÜP-Schein von Joris rückgängig
+Stelle den Nachweis Erste Hilfe von Linus wieder her
+den nachweis von linus wieder zurückholen erste hilfe
+Papierkorb: SiPo-Schein von Linus zurück
+Nachweis BÜP-Schein Joris Fernbach wiederherstelln
+Bring den SiPo-Schein von Linus zurück, der war richtig
+Der BÜP-Schein von Joris war doch richtig, stell ihn wieder her
+Linus' SiPo-Schein zurückholen
+? Hol einen Nachweis aus dem Papierkorb
+? Stell einen gelöschten Nachweis wieder her
+## dokument verwaltung
+Fordere von Falk Demowski den SiPo-Schein an
+Dario soll seinen SiPo-Schein schicken
+Von Dario fehlt noch der SiPo-Schein, fordere ihn an
+Frag Dario nach dem SiPo-Schein
+Ich brauche von Dario den Führerschein
+Dario soll das Führungszeugnis nachreichen
+SiPo-Schein bei Dario anfordern
+Schreib Dario, er soll den Erste-Hilfe-Nachweis hochladen
+i brauch vom Dario no da SiPo-Schein
+Dario muss seinen Ausweis abgeben, erinner ihn
+Bitte Dario um den BÜP-Schein
+Lass dir von Dario den Personalausweis geben
+hol dir vom dario den sipo schein
+fordere bei dario die erste hilfe bescheinigung an
+Dario hat den Mietvertrag noch nicht geschickt, fordere ihn an
+Dokument von Dario anfordern: Führungszeugnis
+sipo schein dario anforden
+Dario Beispiel: Steuer-ID anfordern
+? Fordere ein Dokument von Dario an
+? Fordere ein Dokument an
+## datei_neu verwaltung|lnb
+Fordere das Dokument Erste Hilfe von Hanno Scheinbar neu an: der Scan ist unscharf
+Der Scan vom SiPo-Schein von Dario ist unscharf, er soll ihn neu schicken
+Dario soll den SiPo-Schein nochmal hochladen, man kann nichts lesen
+Fordere von Dario ein neues Dokument an: der Scan ist unscharf
+Das Foto vom SiPo-Schein bei Dario ist verwackelt, neu anfordern
+SiPo-Schein Dario neu anfordern, unlesbar
+? dem Dario sein Scan isch nix, er soll en nomol schicka
+Bitte Dario um ein besseres Foto vom SiPo-Schein
+Das Dokument Erste Hilfe von Dario ist unleserlich, bitte neu
+Dario hat die falsche Seite geschickt, SiPo-Schein neu anfordern
+? Neues Dokument von Dario verlangen, Scan unscharf
+? Der Scan von Dario ist abgeschnitten, fordere ihn neu an
+sipo schein von dario nochma neu, is unscharf
+Weise das Dokument SiPo-Schein von Dario zurück: unscharf
+Lass Dario den Erste-Hilfe-Schein neu einscannen
+? Die Datei von Dario ist kaputt, neu anfordern
+Dario Beispiel, Dokument SiPo-Schein: Seite 2 fehlt, neu anfordern
+Fordere Darios SiPo-Schein noch einmal an, das Bild ist zu dunkel
+? Fordere ein neues Dokument an
+? Der Scan von Dario ist schlecht
+## datei_stand lnb|lohn
+Setz das Dokument ln_uebung_A_2026-12-21.pdf auf in Bearbeitung
+Ich bearbeite gerade das Dokument ln_uebung_A_2026-12-21.pdf
+Das Dokument ln_uebung_A_2026-12-21.pdf ist fertig bearbeitet
+Markier ln_uebung_A_2026-12-21.pdf als erledigt
+ln_uebung_A_2026-12-21.pdf ist noch offen
+Stand vom Dokument ln_uebung_A_2026-12-21.pdf: in Bearbeitung
+Dokument ln_uebung_A_2026-12-21.pdf auf erledigt setzen
+Setz die Datei ln_uebung_A_2026-12-21.pdf auf offen
+Datei ln_uebung_A_2026-12-21.pdf in Bearbeitung nehmen
+ln_uebung_A_2026-12-21.pdf bin ich dran
+Mach das Dokument ln_uebung_A_2026-12-21.pdf fertig
+setz dokument ln_uebung_A_2026-12-21.pdf in bearbeitug
+Der Stand von ln_uebung_A_2026-12-21.pdf ist erledigt
+Hak das Dokument ln_uebung_A_2026-12-21.pdf ab
+Nimm ln_uebung_A_2026-12-21.pdf in Arbeit
+Änder den Bearbeitungsstand von ln_uebung_A_2026-12-21.pdf auf offen
+Dokument ln_uebung_A_2026-12-21.pdf ist bearbeitet
+Trag beim Dokument ln_uebung_A_2026-12-21.pdf ein: in Bearbeitung
+? Setz ein Dokument auf erledigt
+? Änder den Stand vom Dokument
+## datei_stand_weg lnb|lohn
+Entferne den Bearbeitungsstand vom Dokument ln_uebung_A_2026-12-21.pdf
+Nimm den Stand vom Dokument ln_uebung_A_2026-12-21.pdf weg
+Lösch den Bearbeitungsstand bei ln_uebung_A_2026-12-21.pdf
+Der Stand bei ln_uebung_A_2026-12-21.pdf soll weg
+Bearbeitungsstand ln_uebung_A_2026-12-21.pdf entfernen
+Setz den Bearbeitungsstand von ln_uebung_A_2026-12-21.pdf zurück
+Kein Stand mehr beim Dokument ln_uebung_A_2026-12-21.pdf
+Mach den Stand vom Dokument ln_uebung_A_2026-12-21.pdf raus
+stand von ln_uebung_A_2026-12-21.pdf löschen
+Streich den Bearbeitungsstand bei der Datei ln_uebung_A_2026-12-21.pdf
+Das Dokument ln_uebung_A_2026-12-21.pdf braucht keinen Stand
+Nimm die Markierung vom Dokument ln_uebung_A_2026-12-21.pdf weg
+Entfern die Markierung in Bearbeitung bei ln_uebung_A_2026-12-21.pdf
+bearbeitungsstant bei ln_uebung_A_2026-12-21.pdf wegmachen
+Heb den Bearbeitungsstand von ln_uebung_A_2026-12-21.pdf auf
+Ich bearbeite ln_uebung_A_2026-12-21.pdf doch nicht, nimm den Stand raus
+Den Stand der Datei ln_uebung_A_2026-12-21.pdf bitte entfernen
+Stand ln_uebung_A_2026-12-21.pdf weg
+? Entferne den Bearbeitungsstand
+? Nimm den Stand vom Dokument weg
+## dokument_pflicht verwaltung
+Mach das Dokument Erste Hilfe zur Pflicht
+Erste Hilfe ist ab jetzt Pflicht für alle
+Der SiPo-Schein soll Pflicht sein
+Jeder muss ab jetzt Erste Hilfe haben, mach das zur Pflicht
+Das Führungszeugnis ist keine Pflicht mehr
+Setz den Dokumenttyp Erste Hilfe auf Pflicht
+Erste Hilfe als Pflichtdokument
+Nimm die Pflicht beim Führungszeugnis weg
+Führungszeugnis nicht mehr Pflicht
+Erschte Hilfe isch jetzt Pflicht
+Mach Führungszeugnis freiwillig
+Der BÜP-Schein muss Pflicht werden
+Pflicht für Erste Hilfe einschalten
+Pflicht für Erste Hilfe ausschalten
+dokument erste hilfe pflicht machen
+Das Dokument SiPo-Schein bitte verpflichtend machen
+Führungszeugnis wird optional
+Stell Erste Hilfe auf Pflichtdokument
+? Mach ein Dokument zur Pflicht
+? Welches Dokument soll Pflicht werden, mach eins zur Pflicht
+## dokumenttyp_neu verwaltung
+Leg den Dokumenttyp Kranschein an
+Wir brauchen einen neuen Dokumenttyp Kranschein
+Neuer Dokumenttyp: Kranschein
+Füg Kranschein als Dokumentart hinzu
+Leg eine neue Dokumentart Kranschein an
+Ich will künftig den Kranschein erfassen, leg den Dokumenttyp an
+Dokumenttyp Kranschein erstellen
+mach en neia Dokumenttyp, Kranschein
+Neue Art von Nachweis: Kranschein
+Nachweisart Kranschein anlegen
+Erstell die Nachweisart Kranschein, gültig 3 Jahre
+Trag Kranschein als neuen Dokumenttyp ein
+Kranschein soll es als Dokumenttyp geben
+Dokumententyp Kranschein anlegn
+Leg bei den Dokumenten den Typ Kranschein an
+Neuen Nachweistyp Kranschein bitte
+Kannst du den Dokumenttyp Kranschein anlegen
+Füge den Nachweistyp Kranschein hinzu
+? Leg einen neuen Dokumenttyp an
+? Neue Nachweisart
+## gr_nachweis verwaltung
+Erinnere alle, deren SiPo-Schein in den nächsten 365 Tagen abläuft
+Erinnere alle, bei denen der SiPo-Schein bald abläuft
+Schreib allen, deren Erste Hilfe abgelaufen ist
+Alle mit abgelaufenem SiPo-Schein erinnern
+Wessen SiPo-Schein bald abläuft, den erinnern
+Schick allen eine Erinnerung, bei denen Nachweise ablaufen
+? Mahn alle an, denen ein Nachweis fehlt
+alle anschreiben wo der sipo schein abläuft
+Erinner alle, wo d Erste Hilfe ausläuft
+? Erinnere alle mit fehlenden Nachweisen
+Alle an ihre ablaufenden Nachweise erinnern
+Sag allen Bescheid, deren BÜP-Schein in 30 Tagen abläuft
+? Bitte alle, deren Führungszeugnis fehlt, es zu schicken
+Erinnerung an alle mit abgelaufener Erster Hilfe
+Schreib jedem, dessen SiPo-Schein im Januar abläuft
+Allen mit ablaufenden Nachweisen eine Erinnerung schicken
+erinnere alle deren nachweise ablaufn
+? Wer keinen gültigen SiPo-Schein hat, soll eine Erinnerung bekommen
+? Erinnere alle an ihren Nachweis
+? Nachweise anmahnen
+## nachweispaket chefin
+Erstell das Nachweis-Paket für Musterstadt Gbf
+Mach das Nachweispaket für Musterstadt fertig
+Ich brauche alle Nachweise für Musterstadt als Paket
+Stell die Nachweise für Musterstadt zusammen
+Pack alle Nachweise für Musterstadt zusammen
+Der Kunde will die Nachweise der Leute auf Musterstadt, mach ein Paket
+Nachweispaket Musterstadt
+mach mol s Nachweis-Paket für Musterstadt
+Nachweis Paket für Baustelle Musterstadt Gbf erstellen
+Sammle alle Nachweise für die Baustelle Musterstadt
+Nachweismappe für Musterstadt
+Alle Scheine der Leute in Musterstadt in ein Paket
+Nachweis-Paket für Musterstadt bitte
+Bereite das Nachweis-Paket für Musterstadt vor
+Für Musterstadt brauch ich das Nachweispaket als PDF
+Gib mir die Nachweise für Musterstadt in einer Datei
+nachweispaket fur musterstadt erstelln
+Erzeuge das Nachweispaket für Testdorf
+? Erstell ein Nachweis-Paket
+? Nachweispaket
+## dokumonat chefin
+Erstell die Dokumentation der Einsatzleitung für November
+Mach die Dokumentation für November
+Dokumentation November erstellen
+Die Doku für November bitte
+Ich brauche die Monatsdokumentation vom November
+Einsatzleitung Doku November
+Stell die Dokumentation vom November zusammen
+mach mol d Doku fürn November
+Bereite die Dokumentation der Einsatzleitung vom November vor
+Dokumentation des Monats November als PDF
+Gib mir die Dokumentation für letzten Monat
+Monatsdoku November fertig machen
+Erstelle die Einsatzleitungs-Dokumentation November
+Doku der Einsatzleitung für den November erzeugen
+dokumentation novmber erstellen
+November-Dokumentation der Einsatzleitung
+Leg die Dokumentation für November an
+Mach die Dokumentation vom letzten Monat
+? Erstell die Dokumentation
+? Dokumentation der Einsatzleitung
+## psa_artikel_neu verwaltung
+Leg den Artikel Regenhose neu an
+Neuer Artikel in der Schutzausrüstung: Regenhose
+Wir brauchen Regenhosen als neuen Artikel
+Schutzausrüstung Regenhose anlegen
+Füg Regenhose zur Schutzausrüstung hinzu
+Leg bei der PSA Regenhose an
+PSA-Artikel Regenhose anlegen
+mach en neia Artikel, Regenhos
+Neuen Artikel Kniepolster anlegen
+Trag Kniepolster als neue Schutzausrüstung ein
+Kniepolster soll es als Schutzausrüstung geben
+Erstell den Artikel Gehörschutz
+Gehörschutz neu in die PSA aufnehmen
+Neue Schutzausrüstung: Gehörschutz
+Artikel Gehörschutz erstelln
+Leg Schutzbrillen als Artikel an
+Artikel Schutzbrille anlegen, Bestand 20
+Kannst du Gehörschutz als Artikel anlegen
+? Leg einen neuen Artikel an
+? Neue Schutzausrüstung anlegen
+## psa_bestand verwaltung
+Setz den Bestand von Regenhose auf 40
+Wir haben 40 Regenhosen
+Es sind noch 40 Warnwesten da
+Warnwesten Bestand 40
+Bestand Warnweste auf 40
+Im Lager liegen 40 Warnwesten
+Ich habe gezählt: 40 Warnwesten
+Warnwesten gezählt, 40 Stück
+mir hen no vierzig Warnweste
+Korrigier den Bestand der Warnwesten auf 40
+Trag 40 Warnwesten als Bestand ein
+Der Bestand an Helmen ist 12
+Helme sind nur noch 12 da
+Zieh den Bestand der Helme auf 12
+bestand helm 12
+Zählung: Helme 12
+Bei den Helmen sind es jetzt 12
+helme bestnad auf 12 setzen
+? Änder den Bestand der Warnwesten
+? Setz den Bestand
+## psa_geliefert verwaltung
+Trag die Bestellung Warnweste als geliefert ein
+Die Warnwesten sind da
+Die Warnwesten sind angekommen
+Warnwesten geliefert
+Die Bestellung Warnwesten ist eingetroffen
+Lieferung Warnwesten ist da
+d Warnweste sen komma
+Die bestellten Warnwesten sind heute gekommen
+Bestellung Warnweste erhalten
+Setz die Bestellung der Warnwesten auf geliefert
+Die Schutzausrüstung ist geliefert worden
+Hak die Bestellung der Warnwesten ab
+Wareneingang Warnwesten
+Warnwesten sind einjetroffen
+Die Bestellung ist da: Warnwesten
+Buch die Lieferung Warnwesten ein
+warnwesten bestelung geliefert
+Paket mit den Warnwesten ist angekommen
+? Eine Bestellung ist geliefert
+? Trag eine Lieferung ein
+## psa_ausgabe verwaltung
+Trag die Ausgabe von Schutzausrüstung an Alba Testmann ein: 1 Regenhose
+Gib Alba eine Warnweste
+Alba hat eine Warnweste bekommen
+Alba bekommt 2 Warnwesten
+Alba hat heute einen Helm gekriegt
+Ausgabe an Alba: 1 Helm
+Schutzausrüstung für Alba: Helm und Warnweste
+Hab der Alba grad en Helm gebe
+Alba kriegt neue Sicherheitsschuhe
+Buch einen Helm auf Alba
+1 Helm an Alba ausgegeben
+Alba nimmt eine Warnweste mit
+Alba Testmann 2 Warnwesten ausgehändigt
+Notier: Alba hat einen Helm mitgenommen
+Trag ein, dass Alba eine Warnweste bekommen hat
+helm für alba ausgeben
+PSA Ausgabe Alba 1 Warnweste
+Gib der Alba bitte Handschuhe raus
+? Gib Alba Schutzausrüstung
+? Trag eine Ausgabe von Schutzausrüstung ein
+## psa_rueckgabe verwaltung
+Trag ein, dass Alba Testmann 1 Helm zurückgegeben hat
+Alba hat ihren Helm zurückgegeben
+Alba hat den Helm abgegeben
+Rückgabe Alba 1 Helm
+Alba bringt die Warnweste zurück
+Nimm den Helm von Alba zurück
+Helm von Alba ist wieder da
+d Alba hot dr Helm zurickbrocht
+Buch den Helm von Alba zurück
+Alba gibt 2 Warnwesten zurück
+Alba hat Warnweste und Helm zurückgebracht
+Rückgabe Schutzausrüstung Alba: Helm
+Der Helm von Alba ist zurück im Lager
+Alba Testmann hat die Schuhe abgegeben
+helm alba zurückgegebn
+Schutzausrüstung von Alba zurück: 1 Helm
+Habe von Alba den Helm wieder bekommen
+Alba hat ihre Warnweste wieder abgegeben
+? Alba hat Schutzausrüstung zurückgegeben
+? Trag eine Rückgabe ein
+## psa_bestellen verwaltung
+Bestell 5 Warnwesten nach
+Wir brauchen 5 neue Warnwesten
+Bestell Warnwesten, 5 Stück
+Order 5 Warnwesten
+Kauf 5 Helme nach
+Es fehlen 5 Helme, bestell sie
+Nachbestellung: 5 Warnwesten
+bstell mol fünf Warnweschta
+Bitte 5 Warnwesten bestellen
+Bestellung 5 Helme aufgeben
+Besorg uns 5 Helme
+10 Paar Handschuhe bestellen
+Handschuhe gehen aus, bestell 10
+5 warnwestn bestellen
+Schutzausrüstung bestellen: 5 Helme
+Ich brauche noch 5 Warnwesten für die Neuen
+Helme sind fast leer, bestell 5 nach
+Bestell mir bitte fünf Helme
+? Bestell Warnwesten
+? Bestell Schutzausrüstung nach
+## schulung verwaltung
+Lege eine Schulung für Cleo Musterfeld an: Erste Hilfe am 14.01.2027
+Cleo macht am 14.01.2027 Erste Hilfe
+Meld Cleo zur Schulung Erste Hilfe an, 14.01.2027
+Cleo hat am 14. Januar Schulung Erste Hilfe
+Schulung Erste Hilfe für Cleo am 14.01.2027
+Plan für Cleo die Schulung Erste Hilfe am 14.01.2027
+Schick Cleo zum Erste-Hilfe-Kurs am 14.01.2027
+Cleo geht am 14. Januar zum Kurs Erste Hilfe
+Trag für Cleo die Schulung Ladungssicherung am 14.01.2027 ein
+d Cleo hot am 14. Januar Schulung, Erschte Hilfe
+Cleo zum Lehrgang Ladungssicherung am 14.01.2027 anmelden
+Leg einen Kurs an für Cleo, Ladungssicherung, 14.01.2027
+Neue Schulung: Cleo, Brandschutz, 14.01.2027
+Cleo braucht die Schulung Brandschutz, Termin 14.01.2027
+Cleo muss am 14.01.2027 zur Unterweisung Brandschutz
+cleo schulng brandschutz 14.01.2027
+Schulungstermin für Cleo: Brandschutz am 14.01.2027
+Buch Cleo in den Lehrgang Brandschutz am 14.01.2027 ein
+? Leg eine Schulung für Cleo an
+? Neue Schulung anlegen
+## sch-weg verwaltung
+Lösch die Schulung Brandschutz von Falk Demowski: doppelt
+Nimm die Schulung Brandschutz bei Cleo raus
+Cleo macht die Schulung Brandschutz doch nicht
+Schulung Brandschutz von Cleo löschen
+Entfern den Brandschutz-Kurs von Cleo
+Die Schulung Brandschutz von Cleo ist doppelt eingetragen, lösch sie
+Streich die Schulung Brandschutz bei Cleo
+dr Kurs Brandschutz bei dr Cleo ka weg
+Schulung Brandschutz für Cleo entfernen: abgesagt
+Cleo geht nicht zum Brandschutz-Lehrgang, nimm die Schulung raus
+Storniere die Schulung Brandschutz von Cleo
+Sag die Schulung Brandschutz von Cleo ab
+Die Schulung Brandschutz bei Cleo war ein Fehler, weg damit
+schulung brandschuz cleo löschen
+Leg die Schulung Brandschutz von Cleo in den Papierkorb
+Cleos Schulung Brandschutz bitte löschen
+Den Lehrgang Brandschutz von Cleo rausnehmen
+Schulung von Cleo löschen, Brandschutz
+? Lösch eine Schulung
+? Lösch die Schulung von Cleo
+## sch-hol verwaltung
+Hol die Schulung Brandschutz von Cleo aus dem Papierkorb
+Stell die Schulung Brandschutz von Cleo wieder her
+Die Schulung Brandschutz von Cleo war richtig, hol sie zurück
+Schulung Brandschutz von Cleo wiederherstellen
+Hol die gelöschte Schulung von Cleo zurück, Brandschutz
+Bring die Schulung Brandschutz von Cleo zurück
+hol d Schulung Brandschutz von dr Cleo wieder zrück
+Ich habe die Schulung Brandschutz von Cleo aus Versehen gelöscht, hol sie zurück
+Gelöschte Schulung Brandschutz bei Cleo wieder rein
+Den Brandschutz-Kurs von Cleo wiederherstellen
+Mach das Löschen der Schulung Brandschutz von Cleo rückgängig
+schulung brandschutz cleo zurückholn
+Schulung Brandschutz von Cleo zurückholen: war doch richtig
+Papierkorb Schulung Brandschutz Cleo zurück
+Cleos gelöschten Lehrgang Brandschutz zurückholen
+Nimm die Schulung Brandschutz von Cleo wieder auf
+Die Schulung Brandschutz für Cleo soll wieder da sein
+Stelle Cleos Schulung Brandschutz wieder her
+? Hol eine Schulung zurück
+? Stell die Schulung von Cleo wieder her
+## sch-pflicht verwaltung
+Mach die Schulung Erste Hilfe von Falk Demowski zur Pflicht
+Die Schulung Brandschutz ist für Cleo Pflicht
+Brandschutz-Schulung für Cleo ist Pflicht
+Cleo muss die Schulung Brandschutz machen, Pflicht
+Setz die Schulung Brandschutz von Cleo auf Pflicht
+Schulung Brandschutz von Cleo ist keine Pflicht
+Mach die Schulung Brandschutz von Cleo freiwillig
+Schulung Brandschutz Cleo Pflicht
+d Schulung Brandschutz isch für d Cleo Pflicht
+Markier die Schulung Brandschutz bei Cleo als Pflicht
+Für Cleo ist die Schulung Brandschutz verpflichtend
+Der Kurs Brandschutz von Cleo ist Pflicht
+Nimm die Pflicht bei der Schulung Brandschutz von Cleo raus
+schulung brandschutz von cleo pflich machen
+Die Schulung Brandschutz von Cleo ist nicht mehr Pflicht
+Pflicht setzen: Schulung Brandschutz, Cleo
+Cleos Schulung Brandschutz zur Pflicht machen
+Lehrgang Brandschutz für Cleo als Pflicht
+? Mach eine Schulung zur Pflicht
+? Mach die Schulung von Cleo zur Pflicht
+## sch-gilt verwaltung
+Die Schulung Erste Hilfe von Falk Demowski ist gültig bis 14.01.2029
+Schulung Brandschutz von Cleo gilt bis 14.01.2029
+Setz die Schulung Brandschutz von Cleo auf gültig bis 14.01.2029
+Verlänger die Schulung Brandschutz von Cleo bis 14.01.2029
+Die Schulung Brandschutz bei Cleo läuft am 14.01.2029 ab
+Schulung Brandschutz Cleo gültig bis 14.01.2029
+Der Kurs Brandschutz von Cleo gilt bis 14.01.2029
+d Schulung Brandschutz von dr Cleo gilt bis 14. Januar 2029
+Trag bei der Schulung Brandschutz von Cleo ein: gültig bis 14.01.2029
+Cleos Schulung Brandschutz ist gut bis 14.01.2029
+Gültigkeit Schulung Brandschutz Cleo bis 14.01.2029
+Ablauf der Schulung Brandschutz von Cleo ist der 14.01.2029
+Cleo Schulung Brandschutz bis 14.01.2029 gültig
+schulung brandschutz cleo gültich bis 14.01.2029
+Die Schulung Brandschutz für Cleo muss am 14.01.2029 wieder gemacht werden
+Setz das Ablaufdatum der Schulung Brandschutz von Cleo auf 14.01.2029
+Lehrgang Brandschutz Cleo gültig bis 14.01.2029
+Änder die Gültigkeit der Schulung Brandschutz von Cleo auf 14.01.2029
+? Änder die Gültigkeit der Schulung von Cleo
+? Bis wann gilt die Schulung, trag es bei Cleo ein
+## sch-bezahlt verwaltung
+Die Schulung Erste Hilfe von Falk Demowski ist bezahlt
+Schulung Brandschutz von Cleo ist bezahlt
+Wir haben die Schulung Brandschutz von Cleo bezahlt
+Setz die Schulung Brandschutz von Cleo auf bezahlt
+Der Kurs Brandschutz von Cleo ist überwiesen
+Schulung Brandschutz Cleo bezahlt
+Die Rechnung für die Schulung Brandschutz von Cleo ist bezahlt
+d Schulung Brandschutz von dr Cleo isch zahlt
+Hak die Bezahlung der Schulung Brandschutz von Cleo ab
+Markier die Schulung Brandschutz von Cleo als bezahlt
+Cleos Schulung Brandschutz haben wir überwiesen
+Die Kosten der Schulung Brandschutz von Cleo sind beglichen
+Trag ein, dass die Schulung Brandschutz von Cleo bezahlt ist
+schulung brandschutz cleo bezalt
+Schulung Brandschutz von Cleo doch nicht bezahlt
+Zahlung für die Schulung Brandschutz von Cleo ist raus
+Lehrgang Brandschutz von Cleo ist bezahlt
+Bezahlt: Schulung Brandschutz von Cleo
+? Eine Schulung ist bezahlt
+? Die Schulung von Cleo ist bezahlt

@@ -35,7 +35,7 @@ const FESTE_FORM = /^(?:Panne eintragen für|Schaden eintragen an|Wartung eintra
 /** A5 25.12 : « Sag Alba: morgen ist frei » ist eine Nachricht. Was nach dem Doppelpunkt steht, ist ihr Text, keine Frage an Wily. */
 export const NACHRICHT = /^\s*(?:bitte\s+)?(?:sag|sage|schreib|schreibe|schick|schicke|informiere?|benachrichtige?|teile?|richte?|frage?)\s+(?!(?:mir|mich|uns)(?![\p{L}]))[^:?]{2,80}:\s*\S/iu;
 /** « ⇢g:<Karte> … » nennt einen Auftrag, « ⇢<Frage> … » eine Frage (S5 25.12 : in der App ging keine Karte des Büros auf, die der trainierte Leser nannte). */
-export const nurFrage = (text, drole) => planbarFrageAn() && !FESTE_FORM.test(String(text)) && !/^\s*⇢g:/u.test(String(text)) && (/^\s*⇢/u.test(String(text)) || istFrageSatz(text) || (drole !== null && !NACHRICHT.test(String(text)) && (fragtNur(text) || istFreieFrage(text))) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
+export const nurFrage = (text, drole) => planbarFrageAn() && !/^\s*⇢g:/u.test(String(text)) && !FESTE_FORM.test(String(text)) && (/^\s*⇢/u.test(String(text)) || istFrageSatz(text) || (drole !== null && !NACHRICHT.test(String(text)) && (fragtNur(text) || istFreieFrage(text))) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
 
 const s = (v) => String(v == null ? "" : v).trim();
 const eins = (l) => [...new Set(l.filter(Boolean))];

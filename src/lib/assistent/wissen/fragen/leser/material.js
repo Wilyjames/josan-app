@@ -3,7 +3,7 @@ import { materialVerlauf, materialEngpass, artikelStand, traegerAnteile, keinMat
 import { mengeMitEinheit } from "../../../../../modules/material/lagerBedarf.js";
 import { materialBefund } from "../../../../../modules/zwillingRegler/verhalten/materialZwilling.js";
 import { offeneMeldungen } from "../../../../../modules/material/nichterhalten.js";
-import { MEHR_MATERIAL, gesagt } from "./mehrMaterial.js"; import { artikelDer } from "./dinge1224.js"; import { zahlWort as zahlAus } from "../../../namen1224.js";
+import { flach } from "../erkennen.js"; import { MEHR_MATERIAL, gesagt } from "./mehrMaterial.js"; import { artikelDer, zusammen } from "./dinge1224.js"; import { zahlWort as zahlAus } from "../../../namen1224.js";
 const zahlImSatz = (t) => txt(t).split(/[^\p{L}\d]+/u).map((w) => (/^\d+$/.test(w) ? +w : zahlAus(w) || 0)).find((n) => n > 1) || 0;
 import { materialRueckgabeQuelle } from "../../../../vorschau/material.js";
 import { gleicherName } from "../../../../format.js";
@@ -70,9 +70,10 @@ export const MATERIAL = {
   "mat-f3": {
     titel: "Fehlendes Material", quelle: "Wochenplan (Material je Schicht) und Lager (Bestand)", braucht: ["plan", "material"],
     leser(x) {
+      if (!x.f.artikel && /(?:^|\s)(?:reich\p{L}*|genug|genügend|ausreichend|langt|langen)(?:\s|$)/iu.test(txt(x.f.roh))) { const a = artikelDer(x); if (a) x = { ...x, f: { ...x.f, artikel: artName(a) } }; else { const w = /(?:^|\s)(\p{L}*(?:westen?|helme?|handschuhe?|lampen?|leuchten?|gitter|baken?|geräte?|zäune?|schilder|hörner|horn|bagger))(?!\p{L})/iu.exec(txt(x.f.roh)); if (w) return satz(`${w[1].replace(/^\p{L}/u, (c) => c.toUpperCase())}: steht nicht als Artikel im Lager. Ob es reicht, lässt sich so nicht sagen.`, [], { ziel: MAT, grenze: /west|helm|schuh/iu.test(w[1]) ? "Schutzkleidung steht im Bereich Personal, nicht im Lager." : `Zum Anlegen sag: Leg den Artikel ${w[1]} an.` }); } }   // Z1 25.12 : « reichen die Warnwesten für morgen » fragt nur nach den Warnwesten
       const z = x.f.zeit.genannt ? zeitraum(x.f) : null, wo = `${z ? z.wort : "Ab heute"}${ORT(x)}`;
       const plan = planZeilen(x, z ? wochenIn(x, z) : x.weeks).filter((r) => (z ? inZeit(r.dateIso, z) : r.dateIso >= x.heute) && istOrt(x, r.baustelle) && istArtikel(x, r.name));
-      if (!plan.length) return satz(`${wo}: Im Plan steht kein Material. Ob etwas fehlt, lässt sich so nicht sagen.`, [], { ziel: MAT });
+      if (!plan.length) { const nah = x.f.artikel ? inventar(x).filter((a) => artName(a) === x.f.artikel) : [artikelDer(x)].filter(Boolean); return satz(`${wo}: Im Plan steht kein Material. Ob etwas fehlt, lässt sich so nicht sagen.`, nah.slice(0, 3).map((a) => ({ text: `${artName(a)}: ${stueck(artikelStand(a, x.q.material.bewegungen).imLager, a.einheit)} im Lager`, ziel: MAT })), { ziel: MAT }); }
       const im = (p) => plan.some((r) => gleich(r.baustelle, p.baustelle) && ((p.artikelId && r.artikelId === p.artikelId) || gleich(r.name, p.name) || liste(p.planNamen).some((n) => gleich(n, r.name))));
       const l = materialEngpass(x.q.material.inventar, x.q.material.bewegungen, x.weeks, { now: x.jetzt }).filter(im);
       return satz(l.length ? `${wo}: ${zahlWort(l.length, "Artikel fehlt", "Artikel fehlen")}.` : `${wo}: Das geplante Material ist da (${zahlWort(plan.length, "Position", "Positionen")}).`,
@@ -89,6 +90,7 @@ export const MATERIAL = {
       const inv = inventar(x), nah = x.f.artikel || x.f.person || x.f.baustelle || x.f.unbekannt ? null : artikelDer(x); if (nah) x = { ...x, f: { ...x.f, artikel: artName(nah) } };   // « wer hat die handlampen alles » (Z0 25.12)
       const einzel = x.f.artikel ? inv.filter((a) => gleich(artName(a), x.f.artikel)) : [];
       if (!x.f.artikel && !x.f.person && !x.f.baustelle) {
+        const W = /(?:^| )((?:funk|sprechfunk|warn|rottenwarn|hand|stirn|signal|mess)(?:gerat|lampe|leuchte|weste|horn|horner)[a-z]*)(?= |$)/.exec(zusammen(flach(txt(x.f.roh)).trim())); if (W) { const schoen = W[1].replace(/gerat/, "gerät").replace(/horner/, "hörner"), wort = `${schoen[0].toUpperCase()}${schoen.slice(1)}`; return satz(`Einen Artikel „${wort}“ gibt es im Lager nicht.`, [], { ziel: VER, grenze: inv.length ? "Deshalb kann ich auch nicht sagen, wer eines hat." : "" }); }   // Z0 25.12 : genannt, aber nicht angelegt
         const namen = einmal(halter(x, inv).map((h) => artName(h.a)));
         return namen.length ? rueckfrage("Welches Gerät meinst du? Diese sind gerade ausgegeben:", namen) : satz("Es ist gerade kein Material ausgegeben.", [], { ziel: VER });
       }

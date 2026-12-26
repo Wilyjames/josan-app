@@ -21,7 +21,7 @@ function vertragsPapiere(x, ids) {
 }
 function vertragsEnde(x, da, V) {
   const ziel = { view: "dokumente" }, name = (id) => txt((da.find((m) => txt(m.id) === id) || {}).name);
-  if (!V) return x.menu.includes("dokumente") ? { gemessen: false, kopf: "Arbeitsverträge: nicht gelesen.", zeilen: [], ziel } : { gemessen: false, recht: true, kopf: "Das Ende der Arbeitsverträge siehst du mit deinem Profil nicht.", zeilen: [], grenze: sehenKann(BUERO_PROFILE.filter((p) => ansichtenVon(p).includes("dokumente")), x.drole, "pers-f18") };
+  if (!V) return x.menu.includes("dokumente") ? { gemessen: false, kopf: "Arbeitsverträge: nicht gelesen.", zeilen: [], ziel } : { gemessen: false, recht: true, nur: BUERO_PROFILE.filter((p) => ansichtenVon(p).includes("dokumente")), kopf: "Das Ende der Arbeitsverträge siehst du mit deinem Profil nicht.", zeilen: [], grenze: sehenKann(BUERO_PROFILE.filter((p) => ansichtenVon(p).includes("dokumente")), x.drole, "pers-f18") };
   const ohne = da.length - V.length, rest = ohne ? `Bei ${zahlWort(ohne, "Person", "Personen")} liegt kein Arbeitsvertrag in der Verwaltung.` : "";
   if (x.f.person) { const e = V[0], n = txt(da[0].name); return !e ? leerImFeld(`Von ${n} liegt kein Arbeitsvertrag in der Verwaltung, deshalb kenne ich kein Ende.`, ziel) : satz(e.bis ? `Der Vertrag von ${n} ${e.bis < x.heute ? "ist am" : "läuft bis"} ${datum(e.bis)}${e.bis < x.heute ? " abgelaufen" : ""}.` : `Der Vertrag von ${n} hat kein Enddatum, er ist unbefristet eingetragen.`, [], { ziel }); }
   if (!V.length) return leerImFeld("In der Verwaltung liegt noch kein Arbeitsvertrag, deshalb kenne ich kein Vertragsende.", ziel);

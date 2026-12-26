@@ -1,4 +1,4 @@
-g:team|sag der truppe in musterstadt morgen geht es um 6 los
+nachricht-senden|sag der truppe in musterstadt morgen geht es um 6 los
 g:team|leute in probeheim sollen warnwesten mitbringen, gib das weiter
 g:team|treffpunkt beispielhausen ist jetzt der parkplatz, team informieren
 g:aufgabe|die einsatzleitung soll den zaun bestellen
