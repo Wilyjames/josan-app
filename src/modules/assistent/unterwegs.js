@@ -368,7 +368,7 @@ const nurGefragt = (roh, satz) => fragtNur(txt(roh)) && !GESAGT.test(txt(roh)) &
 /** Welche Karte der Satz bekäme. Der Schirm gibt `ordre` als Ja/Nein und `karte` als Name ; ein Auftrag ohne Bürokarte (Katalog, Nachricht) zählt als allgemein. */
 const kartenId = (z, s) => { const b = z.ordre(s); return b && b !== true ? (b.buero && b.buero.id) || b.titel || "" : (z.karte && z.karte(s)) || (b ? "wissen" : ""); };
 /** S5 26.12 : zu Haus, Projektende und Aufsicht hat A4 eine genauere Antwort (mit Baustelle, Vertrag, wer von uns da ist). Kennt der Faktenraum den Satz selbst, geht er unverändert dorthin. */
-const GENAUER = new Set(["unt-f7", "unt-f15", "plan-f15", "pro-f6", "ln-f12"]), genauerGelesen = (aw, q, o) => /^⇢(?:pro-f6|nb-f17|unt-f20|koo-f7 #projektleiter)(?=\s|$)/u.test(aw) && !!o.kennt && GENAUER.has(o.kennt(q));
+const GENAUER = new Set(["plan-f15"]), genauerGelesen = (aw, q, o) => /^⇢(?:koo-f7 #projektleiter)(?=\s|$)/u.test(aw) && !!o.kennt && GENAUER.has(o.kennt(q));
 /** Ein Auftrag mitten im Satz : « …, schick ihm eine Anforderung », « Ist-Zeiten KW 51 freigeben, und danach schau … », « …, notier: … ». Kein Leser der Fragen nimmt ihn. */
 const TUT_MITTEN = /[,;.]\s*(?:und\s+)?(?:bitte\s+)?(?:schick\p{L}*|notiere?|trage?|fordere?|mahne?|erinnere?)(?=\s)(?!\s+(?:er|sie|wir|ich)\s)|^(?!(?:wer|wie|was|wann|wo|welche\p{L}*|kann|darf|soll)\s)[^?,]*\s(?:freigeben|erfassen|anfordern|eintragen)\s*,|notier:\s|(?:^|\s)(?:kommt|findet|läuft)\s.*nun\s+doch(?!\p{L})/iu;
 /** Fängt der Satz mit dem Tun an (« Leg … an »), liest ihn seine Karte selbst ; sonst (« neuer Artikel: Kniepolster ») bekommt sie den ganzen Satz. */
