@@ -1,0 +1,4 @@
+// Zeitanteile OHNE KI-Anfrage : 401 (nur Start), 400 (Anmeldung + Profil), leere Aufnahme < 0,3 s (dasselbe, 200). Zählt nicht ins Kontingent.
+import { anmelden, hoeren } from "./echt.mjs"; const t = await anmelden(), leer = Buffer.alloc(1000).toString("base64");
+for (const reg of ["", "eu-central-1"]) { process.env.REGION = reg; for (const [n, tk, b] of [["401 falscher Schein", "x.y.z", {}], ["400 ohne Ton", t, {}], ["200 zu kurz", t, { ton: leer, art: "adpcm", werte: 2000 }]]) { const l = []; let r; for (let i = 0; i < 4; i++) { r = await hoeren(tk, b); l.push(r.ms); } console.log(reg || "ohne Region", r.region, n, r.status, l.join(" ")); } }
+const U = process.env.VITE_SUPABASE_URL_STAGING, a = []; for (let i = 0; i < 4; i++) { const z = Date.now(); await fetch(U + "/auth/v1/health", { headers: { apikey: process.env.VITE_SUPABASE_KEY_STAGING } }); a.push(Date.now() - z); } console.log("dieser Container → Auth in Frankfurt", a.join(" "));
