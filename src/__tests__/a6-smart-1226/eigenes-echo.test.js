@@ -1,4 +1,5 @@
 // A6 · 26.12.2026 — die App hört ihre eigene Schreibung, auch wenn der Server schweigt.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ECHO_MS, eigenesEcho } from "../../lib/eigenesEcho1226.js";
 const welt = (o = {}) => {
@@ -11,4 +12,5 @@ describe("eigenes Echo", () => {
   it("der Server meldet sich : nichts dazu ; ein anderer Schlüssel wartet weiter", () => { const w = welt(); w.schreibt("state:x"); w.schreibt("state:y"); w.E.da("state:x"); w.zeit(); expect(w.ruf).toEqual(["state:y"]); });
   it("ohne Netz erst, wenn es zurück ist", () => { const w = welt(); w.W.netz = false; w.schreibt("state:x"); w.zeit(); expect(w.ruf).toEqual([]); w.W.netz = true; w.netz.online(); expect(w.ruf).toEqual(["state:x"]); });
   it("Schlüssel aus : nichts ; Ende : keine Uhr, kein Hörer", () => { const w = welt(); w.W.an = false; w.schreibt("state:x"); expect(w.uhr.size).toBe(0); w.W.an = true; w.schreibt("state:x"); w.E.stop(); expect(w.uhr.size).toBe(0); expect(w.W.ab).toBe(true); expect(w.netz.online).toBe(undefined); });
+  it("supabase.js lädt es wirklich : der Import steht nicht hinter einem Kommentar", () => { const z = readFileSync("src/supabase.js", "utf8").split("\n").find((x) => x.includes("eigenesEcho1226.js\"")); expect(z.slice(0, z.indexOf("eigenesEcho1226.js")).replace(/\/\*.*?\*\//g, "")).not.toMatch(/\/\/|\/\*/); });
 });
