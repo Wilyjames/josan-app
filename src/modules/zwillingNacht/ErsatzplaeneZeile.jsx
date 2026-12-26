@@ -12,9 +12,10 @@ import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { aktuellerLeser } from "../v2/anschluss/sicht.js";
-import { namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
+import { namenAus, fahrzeugeAus, ohneNachweise } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { nachtProbeAn, nachtWocheAn, schonAn, nachtTeilenAn } from "./schalter.js";
 import { merkAus, merkLesen, merkSchreiben, umWort, morgenVon } from "./merken.js";
+import { merkWer } from "../einsatzsteuerung/besterPlan/schalter.js";
 import { probeSicht, wocheSicht, schonSicht, haeuserAus } from "./sicht.js";
 import { schonSatz } from "./schon.js";
 import { eiltGetan, eiltGetanAbonnieren } from "./eilt.js";
@@ -55,7 +56,7 @@ const CSS = `.zep{margin:12px 0 0;padding:10px 16px;border:1px solid var(--linie
 @media (max-width:620px){.zep{padding:12px 14px}.zep-kopf button{flex:1 1 100%;min-height:44px;justify-content:center}}`;
 
 /** Ce qui se voit, sans état. `sicht` : probeSicht(…) | null ; `merk` : le souvenir de l'appareil | null. */
-export function ErsatzplaeneBild({ sicht, merk = null, um = null, jetzt = 0, auf = false, onAuf = null, woche = null, schon = null, onPlan = null, laeuft = true }) {
+export function ErsatzplaeneBild({ sicht, merk = null, um = null, jetzt = 0, auf = false, onAuf = null, woche = null, schon = null, onPlan = null, laeuft = true, ungeprueft = "" }) {
   const satz = sicht ? sicht.satz : merk ? merk.satz : "";
   if (!satz) return null;
   const alt = !sicht && merk, zeilen = sicht ? sicht.zeilen : [];
@@ -64,7 +65,7 @@ export function ErsatzplaeneBild({ sicht, merk = null, um = null, jetzt = 0, auf
     <section className="zep no-print" data-anker="lage.ersatzplaene" aria-label={tt("Ersatzpläne")}>
       <div className="zep-kopf">
         <LinienIcon name="schild" size={18} />
-        <p className="zep-satz" role="status">{sicht && schon ? <span className="zep-schon" data-anker="lage.ersatzplaene-schon">{tt(schonSatz(schon.zeilen))}</span> : null}{tt(satz)}{woche ? <span className="zep-woche" data-anker="lage.ersatzplaene-woche">{tt(woche.satz)}</span> : null}
+        <p className="zep-satz" role="status">{sicht && schon ? <span className="zep-schon" data-anker="lage.ersatzplaene-schon">{tt(schonSatz(schon.zeilen))}</span> : null}{tt(satz)}{woche ? <span className="zep-woche" data-anker="lage.ersatzplaene-woche">{tt(woche.satz)}</span> : null}{sicht && ungeprueft ? <span className="zep-woche" data-anker="lage.ersatzplaene-ungeprueft">{tt(ungeprueft)}</span> : null}
           <span className="zep-um">{alt ? `${tt("Gerechnet")} ${tt(umWort(merk.um, jetzt))}.${laeuft ? ` ${tt("Wird gerade neu gerechnet.")}` : ""}` : um ? `${tt("Gerechnet")} ${tt(umWort(um, jetzt))}.` : ""}</span></p>
         {sicht && (zeilen.length > 0 || sicht.fuss) && onAuf ? <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="ersatzplaene-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt(zeilen.length === 1 ? "Ersatzplan ansehen" : "Ersatzpläne ansehen")}</button> : null}
       </div>
@@ -103,7 +104,7 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
   const an = nachtProbeAn() && (darf == null ? !!aktuellerLeser().darf.plan : !!darf);
   const wer = useMemo(() => { const a = verlaufAkteur() || {}; return `${a.drole || ""}|${a.email || a.id || a.name || ""}`; }, []);
   // le souvenir de l'appareil, lu une fois à l'ouverture, avec l'heure de cette ouverture
-  const [start] = useState(() => { const ms = jetzt == null ? Date.now() : jetzt; return { ms, merk: an ? merkLesen(wer, morgenVon(ms)) : null }; });
+  const [start] = useState(() => { const ms = jetzt == null ? Date.now() : jetzt; return { ms, merk: an ? merkLesen(merkWer(wer), morgenVon(ms)) : null }; });
   const [geteilt, setGeteilt] = useState(null), [laeuft, setLaeuft] = useState(true);   // laeuft : faux quand cet appareil ne peut pas calculer (l'état du plan n'y est pas)   // lot 4a : le résultat qu'un autre bureau a déjà calculé
   const [erg, setErg] = useState(null), [auf, setAuf] = useState(offen), [wo, setWo] = useState(null), mitWoche = an && nachtWocheAn(), [woNacht, setWoNacht] = useState(null), [sc, setSc] = useState(null), mitSchon = an && schonAn();
   useEffect(() => {
@@ -114,7 +115,7 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
     const rechne = async (T, schon) => {
       const f = holen || (await import("./rechnen.js")).probeHolen, r = await f(jetzt == null ? {} : { jetzt });
       if (!lebt || !r || !r.probe || !r.probe.gelesen) return false;
-      const um = Date.now(), merk = merkAus(r.probe, um); setErg({ ...r, um }); merkSchreiben(wer, merk);
+      const um = Date.now(), merk = merkAus(r.probe, um); setErg({ ...r, um }); merkSchreiben(merkWer(wer), merk);
       if (T) T.schreiben(merk, { schon }).catch(() => {});   // seulement s'il dit autre chose que le résultat partagé
       return true;
     };
@@ -172,5 +173,5 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
   const woche = useMemo(() => (wo ? wocheSicht(wo.woche, { name: namenAus(wo.stand), fahrzeug: fahrzeugeAus(wo.stand), haus: haeuserAus(wo.stand) }) : wocheSicht(woNacht)), [wo, woNacht]);
   const sicht = useMemo(() => (erg ? probeSicht(erg.probe, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), haus: haeuserAus(erg.stand) }) : null), [erg]);
   if (!an) return null;
-  return <ErsatzplaeneBild sicht={sicht} merk={start.merk || geteilt} um={erg ? erg.um : null} jetzt={erg ? Math.max(start.ms, erg.um) : start.ms} auf={auf} onAuf={() => setAuf(!auf)} woche={woche} schon={schon} onPlan={onPlan} laeuft={laeuft} />;
+  return <ErsatzplaeneBild sicht={sicht} merk={start.merk || geteilt} um={erg ? erg.um : null} jetzt={erg ? Math.max(start.ms, erg.um) : start.ms} auf={auf} onAuf={() => setAuf(!auf)} woche={woche} schon={schon} onPlan={onPlan} laeuft={laeuft} ungeprueft={erg ? ohneNachweise(erg.probe) : ""} />;
 }

@@ -70,7 +70,7 @@ export function weltLesen(stand, montage) {
   const tag = (seg) => tagVon(seg.von);
   return { gelesen: true, welt: fahrerSetzen(welt, stand), von, bis, mehrdeutig: p.mehrdeutig, idVon: p.idVon, fremd: fremd.map((r) => r.id), inFenster: (seg) => tag(seg) >= von && tag(seg) <= bis,
     namen: new Map(liste(stand.sd && stand.sd.mitarbeiter).filter((m) => m && m.id).map((m) => [String(m.id), txt(m.name)])),   // les « name:… » n'y sont pas : leur nom est lu dans la case
-    nichtGelesen: Object.entries(welt.personal.quellen || {}).filter(([, q]) => q !== "gelesen").map(([q]) => q) };
+    nichtGelesen: Object.entries(welt.personal.quellen || {}).filter(([, q]) => q !== "gelesen").map(([q]) => q).concat((stand && stand.nachweise && stand.nachweise.ungeprueft) || []) };   // 26.12. (planung:plan_ungeprueft_1226) : « Medizinische Nachweise », wo dieses Profil kein Ja / Nein bekommt
 }
 
 /**
