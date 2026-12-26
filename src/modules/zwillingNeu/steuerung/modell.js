@@ -49,20 +49,23 @@ export function tutSatz(selbst, alle) {
   const t = [selbst[4] ? `macht ${selbst[4]} von ${alle} allein` : "", selbst[3] ? `fragt dich bei ${selbst[3]}${selbst[4] ? "" : ` von ${alle}`}` : "", selbst[2] ? `schlägt ${selbst[2]}${selbst[4] || selbst[3] ? "" : ` von ${alle}`} vor` : ""].filter(Boolean).join(", ");
   return t ? t[0].toUpperCase() + t.slice(1) : "Er meldet hier nur";
 }
-/** Une ligne par Bereich, dans l'ordre de l'écran. */
-export function bereiche({ pult, stopp, woche, netzMotor } = {}) {
+/** Une ligne par Bereich, dans l'ordre de l'écran.
+ *  `wartend` : tout ce qui attend encore un Ja, comme le nombre du haut (`heute.wartet_je`), pas seulement ce qui est né cette semaine : 18 en haut faisaient 15 dessous (JUMEAU-2, 26.12.). Le jour du serveur est sans le Lohn. */
+export function bereiche({ pult, stopp, woche, heute, netzMotor } = {}) {
+  const jeAblauf = heute && heute.wartet_je && typeof heute.wartet_je === "object" ? heute.wartet_je : null;
   return REIHENFOLGE.map((id) => {
     const g = gruppeVon(pult, id); if (!g) return null;
     const gestoppt = !!(stopp && stopp.gelesen && stopp.gestoppt.has(id)), aus = g.wirkungAn === false;
     const selbst = { 1: 0, 2: 0, 3: 0, 4: 0 }; let ungelesen = 0, nicht = 0;
     for (const a of g.ablaeufe) { const n = selbstVon(a, pult.schluessel, aus); if (n == null) ungelesen += 1; else if (!n) nicht += 1; else selbst[n] += 1; }
     const stufe = Number.isInteger(g.autopilot) ? g.autopilot : null, eigene = g.ablaeufe.filter((a) => a.quelle && a.quelle !== "domaene" && a.quelle !== "standard").length;
-    const faelle = faelleVon(woche, g);
+    const faelle = faelleVon(woche, g), warten = faelle ? summe(faelle.filter((f) => f.status === "wartet_ja")) : null;
+    const alle = jeAblauf && id !== "lohn" ? g.ablaeufe.reduce((n, a) => n + (Number(jeAblauf[a.id]) || 0), 0) : null;
     const zustand = gestoppt ? "gestoppt" : aus ? "aus" : stufe == null ? "einzeln" : "laeuft";
     const satz = gestoppt ? "Angehalten: er beginnt hier nichts Neues" : aus ? "Er meldet hier nur: das Ausführen ist für diesen Bereich ausgeschaltet"
       : ungelesen || (stufe == null && BEREICH_VON[id]) ? "nicht gelesen" : `${tutSatz(selbst, g.ablaeufe.length)}${id === "netz" && netzMotor ? ". Tages-Abläufe beginnen von selbst" : ""}`;
     return { id, name: BEREICH_NAME[id], stufe, zustand, satz, seit: gestoppt ? stopp.seit[id] : null, selbst, nicht, ungelesen, eigene, ablaeufe: g.ablaeufe.length,
-      faelle: faelle ? summe(faelle) : null, wartend: faelle ? summe(faelle.filter((f) => f.status === "wartet_ja")) : null, einstellbar: !!BEREICH_VON[id] && stufe != null, stoppbar: STOPP_BEREICHE.includes(id) && !!(stopp && stopp.gelesen) };
+      faelle: faelle ? summe(faelle) : null, wartend: alle == null ? warten : alle, aelter: alle != null && warten != null ? Math.max(0, alle - warten) : 0, einstellbar: !!BEREICH_VON[id] && stufe != null, stoppbar: STOPP_BEREICHE.includes(id) && !!(stopp && stopp.gelesen) };
   }).filter(Boolean);
 }
 
