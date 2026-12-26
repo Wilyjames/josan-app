@@ -127,7 +127,7 @@ export function alltagWeg(satz, o = {}) {
   const kor = roh.replace(/(?:^|\s)(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch)\s+(?:(?:äh|ähm|ach|quatsch|also)\s+)*(?:nein|nee|ne)\s+(?=(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch|\d{1,2}\.)(?=[\s,.]))/iu, " ").trim(); if (kor !== roh.trim()) return alltagWeg(kor, o);   // « morgen äh nee am Montag » : der zweite Tag gilt
   const s = normal(` ${roh.toLowerCase().replace(/(\p{L})-(?=\p{L})/gu, "$1 ").replace(/[.,;:!?"„“]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `).replace(/ (?:äh|ähm|ähem|also|denn|mal|halt|eigentlich|jetzt|jetz|eben|grad|gerade|so) /gu, " ").replace(/ (?:äh|ähm|denn|mal|noch|no) /gu, (x) => (/no/u.test(x) ? " noch " : " "));
   if (NICHT.test(s)) return ""; if (!istFrageForm(roh) && !fragtMitten(roh) && !/ (?:bis wann|ab wann|wann|wie lange?|was|wer|wem|wen|wo|welche[rnms]?|wie viele?) /u.test(s)) return "";
-  for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; const n = typeof id === "function" ? id(s, o) : id; if (n) return n.includes("#") ? `⇢${n}` : `⇢${n} ${roh.trim()}`; }
+  for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; let n = typeof id === "function" ? id(s, o) : id; if (o.drole === "teamleiter") n = { "koo-f1": "koo-f20", "pers-f1": "pers-f12" }[n] || n; if (n) return n.includes("#") ? `⇢${n}` : `⇢${n} ${roh.trim()}`; }
   return "";
 }
 

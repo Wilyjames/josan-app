@@ -285,7 +285,7 @@ function nachricht(x) {
   const t = nach(x) || zitat(x) || dassSatz(x) || putz((/nachricht\s+an\s+\S+,\s*(.+)$/iu.exec(x.s) || [])[1] || "") || rest(x, `${v} schreib schreiben nachricht sag sagen info funk schick an du was`, { klein: false }); return { satz: `Schreib ${p}${t && !/^(?:was|an)$/iu.test(t) ? `: ${t}` : ""}` };
 }
 function wirkung(x) {
-  const h = x.hat("maßnahme|wirkung|lösung|aktion"), o = ort(x); if (x.frage || (x.hat("erledigt") && !x.hat("hilft|geholfen|wirkt")) || !(h || (o && x.hat("ergebnis|gebracht|eingeführt"))) || !(x.hat("geholfen|gebracht|wirkt|wirkung|bringt|geändert|funktioniert|funktionieren|hilft|helfen|geklappt|ergebnis|beschwerde|problem|super|dazu")) || /\d+\s*(?:€|euro)/iu.test(x.s)) return null; const wo = o || null, nichts = x.hat("nichts|nicht") && x.hat("gebracht|geholfen|geändert|helfen");
+  const h = x.hat("maßnahme|wirkung|lösung|aktion"), o = ort(x); if (x.frage || (x.z.drole === "qm" && x.hat("geholfen|hilft|gewirkt|wirkt")) || (x.hat("erledigt") && !x.hat("hilft|geholfen|wirkt")) || !(h || (o && x.hat("ergebnis|gebracht|eingeführt"))) || !(x.hat("geholfen|gebracht|wirkt|wirkung|bringt|geändert|funktioniert|funktionieren|hilft|helfen|geklappt|ergebnis|beschwerde|problem|super|dazu")) || /\d+\s*(?:€|euro)/iu.test(x.s)) return null; const wo = o || null, nichts = x.hat("nichts|nicht") && x.hat("gebracht|geholfen|geändert|helfen");
   if (nichts && wo) return { satz: `Die Maßnahme ${wo} hat nichts gebracht` }; return frageNach(`Die Wirkung einer Maßnahme steht in Euro im Monat. Sag zum Beispiel: Die Maßnahme ${wo || "Absperrung"} hat 300 Euro gebracht`, [["Nichts gebracht", `Die Maßnahme${wo ? ` ${wo}` : ""} hat nichts gebracht`]]);
 }
 
