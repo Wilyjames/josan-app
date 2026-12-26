@@ -423,6 +423,9 @@ Méthode : trois apps construites (17.12. de7348af1b2, 22.12. au soir c38833ce6b
 - Lage : le choix de la semaine est de nouveau au-dessus de la chaîne, 576 px à 1440 et 852 px à 390 (c4/a4-lage-woche-1226 @ 491bc5a93d5).
 - Noms des boutons : NOMS-BOUTONS-A4-1226.md (compte5/reprise-1226).
 
-**Profils Fuhrpark, Unterkunft, Kraftstoff, Fahrgemeinschaft, 22.12. contre aujourd'hui** : 727 écrans du 22.12. ouverts, 0 faute. Les différences sont relevées, leur tri n'est pas fini.
+**Profils Fuhrpark, Unterkunft, Kraftstoff, Fahrgemeinschaft, 22.12. contre aujourd'hui** : 727 écrans du 22.12. ouverts, 0 faute. Rien de perdu. Trois absences expliquées :
+- « Mein Tagesbericht », étapes avec « Erledigt melden » (Fuhrpark, Unterkunft) : elles venaient des anciens Abläufe, effacés sur l'ordre de la Chefin (17.12., hotfix:alt_weg_1217). Une étape d'un Ablauf actuel garde ses boutons.
+- « Matrix füllen » (Wochenplan) et « Noch aktuell » (Unterkunft) chez Fahrgemeinschaft : ce profil n'a pas le droit d'écrire là, le geste était refusé. Aucun droit n'a changé (75d1e1b860a pour le premier).
+- « Krank (bestätigt) » dans Abwesenheiten chez Fahrgemeinschaft : une seule liste « Abwesend (Grund für dein Profil nicht sichtbar) ».
 
 **Limites** : l'outil compte comme visible ce qu'on atteint en glissant de côté. Les autres profils n'ont pas été rejoués aujourd'hui.
