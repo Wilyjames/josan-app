@@ -39,7 +39,7 @@ const WEG = (() => {
   let ich = S.profil; SIGX.push(() => { if (ich !== S.profil) { ich = S.profil; ende(); } return ''; });
   /* In der App: Nachricht { art: 'wege', wege }. Solange eine Figur unterwegs ist (höchstens rund 4,5 Sekunden), wartet der Tausch der Daten. */
   addEventListener('ps-app', e => { if (e.detail && e.detail.art === 'wege') nimm(e.detail.wege); });
-  if (window.PSDIREKT) { const frei = PSDIREKT.frei; PSDIREKT.frei = () => frei() || (gang ? 'hand' : ''); }
+  if (window.PSDIREKT) { const frei = PSDIREKT.frei; PSDIREKT.frei = (...a) => frei(...a) || (gang ? 'hand' : ''); }
   setTimeout(schau, 1500);
   return { nimm, unterwegs: () => (gang ? 1 : 0), offen: () => M.offen.length, ende };
 })(); window.WEG = WEG;
