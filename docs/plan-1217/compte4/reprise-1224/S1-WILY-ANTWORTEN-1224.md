@@ -122,3 +122,28 @@ Le vrai chiffre est celui de la troisième colonne. La quatrième n'est qu'un co
 - **Autres séries, phrases seules** : n113 = 61 %, n114 = 68 % du premier coup.
 
 **Reste faux dans une conversation** : « woran liegt das? » après une comparaison ; « bring mir ein neues » après un appareil cassé ; « wer könnte die mitnehmen? » (le jour se perd) ; « hat davon einer den SAS-Schein? » (Wily ne croise pas avec la liste d'avant) ; « ab wann? » pour les lits libres ; « und am Mittwoch wieder raus » (Werkstatt) ; projets dictés « ab Februar ».
+
+## 26.12., 11:00 : les conversations, le vrai chiffre et ce que j'en conclus
+Mêmes règles qu'à 06:20 : app montée, sans IA, monde inventé, notées par S1 qui connaît le code.
+
+| série | suites justes, jamais vues |
+|---|---|
+| 1re mesurée | 23 sur 76, soit 30 % |
+| 2e | 29 sur 73, soit 40 % |
+| 3e | 24 sur 75, soit 32 % |
+| 4e | 30 sur 78, soit 38 % |
+| 5e | 21 sur 79, soit 27 % |
+| 6e | 26 sur 77, soit 34 % |
+| 7e | 22 sur 76, soit 29 % |
+| 8e | 18 sur 70, soit 26 % |
+
+- **Le chiffre ne monte pas.** Après réparation, les phrases déjà vues sont justes à 55 à 77 %, mais chaque série neuve retombe à environ 3 sur 10. Réparer famille par famille aide les phrases connues, pas les nouvelles.
+- **Ma recommandation** : changer de moyen pour les suites. Soit un petit lecteur entraîné (la question d'avant + la phrase d'aujourd'hui → la phrase entière), avec MA-1 ; mes 600 suites environ, déjà notées, peuvent servir d'exemples. Soit l'IA pour les seules suites que Wily ne lit pas sûrement. Rien de cela n'est commencé.
+
+**Faute d'argent, livrée à part (1f26faf1283)** : « nein, 150 » change le montant de la carte ; « Schreib denen … » va à toutes les personnes ; « ne, 80 » n'ouvre plus le plan.
+
+**Autre faute d'argent, dans le grand lot** : « die Hälfte der Überstunden auszahlen » préparait le paiement de toutes les heures ; la carte garde maintenant la moitié.
+
+**Compris en plus dans le grand lot** : un ordre auquel il manque la personne, le jour, le lieu ou la voiture prend ce qui manque dans la réponse d'avant ; une carte reste ouverte après une phrase non comprise ; « Dazu gibt es nichts » au lieu d'une autre réponse ; un lieu inconnu ne veut plus dire « à tous ».
+
+**Reste faux** : « wer davon ist Fahrer? », « besetz die mit Kira », « nur für einen Tag », « hat er da einen Tag frei? », « gib ihm den Freitag auch », « wie viel ist da offen? » (client), « ruf da mal an », « darf das Gesa auch? », « trag für alle 15 Euro ein, außer Hanno », « und für Jaro 8 », « mach einen (Vertrag) für Oda », « wie viel Prozent sind das? », « mach daraus eine Nachtschicht », « zieh das im Februar ab », « was haben die? » (Werkstatt). Et « schreib denen » deux réponses plus loin : Wily demande à qui.
