@@ -1,7 +1,7 @@
 {
  "meta": {
   "dissection": "D1",
-  "stand": "2026-12-26",
+  "stand": "2026-12-23",
   "perimetre": "src/legacy/App.jsx, src/lib/befehle.js, src/lib/befehle.metier.js, modules einsatzsteuerung, wochenplan, dispoteam, koordination, bestaetigung, durchfuehrung, abwesenheit (sans AbwesenheitenView.jsx), ma*, ma-*, maTeam*",
   "regle_profil": "profil = le profil métier le plus spécifique de la liste standard du droit (roles.js / garde locale / droit serveur) ; master et chefin en peutAussi sauf s'ils sont seuls (→ chefin).",
   "regle_ablauf": "un Ablauf ne contient que les pas d'UN profil ; quand le profil change, l'Ablauf suivant est cité dans weiter.",
@@ -26,7 +26,7 @@
   },
   "n_gestes": 488,
   "n_ablaeufe": 190,
-  "n_techniques": 142
+  "n_techniques": 135
  },
  "gestes": [
   {
@@ -3535,7 +3535,9 @@
     "src/legacy/App.jsx:13314",
     "src/legacy/App.jsx:13321",
     "src/legacy/App.jsx:13324",
-    "src/legacy/App.jsx:13179"
+    "src/legacy/App.jsx:13179",
+    "src/modules/abwesenheit/ohneSchirm1224.js:62",
+    "src/modules/abwesenheit/ohneSchirm1224.js:63"
    ],
    "ecrit": [
     {
@@ -3596,7 +3598,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Vaut « genehmigt » tout de suite si darfEntscheiden(typ) (App.jsx:13300), sinon « eingereicht ». unterkunft/fahrgemeinschaft ont le droit mais pas la vue antr (DISPO_ALLOW).",
+   "doutes": "Vaut « genehmigt » tout de suite si darfEntscheiden(typ) (App.jsx:13300), sinon « eingereicht ». unterkunft/fahrgemeinschaft ont le droit mais pas la vue antr (DISPO_ALLOW). Même geste, sans l'écran, par Josan après le « Ja » de la personne : abwesenheit/ohneSchirm1224.js (mêmes droit, statut vu, verrou du mois, portes et suites).",
    "teil": "app3"
   },
   {
@@ -3656,7 +3658,10 @@
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13437",
     "src/legacy/App.jsx:13447",
-    "src/legacy/App.jsx:13179"
+    "src/legacy/App.jsx:13179",
+    "src/modules/abwesenheit/ohneSchirm1224.js:62",
+    "src/modules/abwesenheit/ohneSchirm1224.js:63",
+    "src/modules/abwesenheit/ohneSchirm1224.js:99"
    ],
    "ecrit": [
     {
@@ -3711,7 +3716,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Pour un Antrag « sonstige/gespraech » le droit est sonder.antrag_sonstige [chefin, teamleiter, master] (App.jsx:13171), mais teamleiter n'a plus `abwesenheit` → profil effectif chefin. Tausch/Vorschuss sortis de cette liste (module P5). Chevauchement → retombe en « rueckfrage » (App.jsx:13400/13414).",
+   "doutes": "Pour un Antrag « sonstige/gespraech » le droit est sonder.antrag_sonstige [chefin, teamleiter, master] (App.jsx:13171), mais teamleiter n'a plus `abwesenheit` → profil effectif chefin. Tausch/Vorschuss sortis de cette liste (module P5). Chevauchement → retombe en « rueckfrage » (App.jsx:13400/13414). Même geste, sans l'écran, par Josan après le « Ja » de la personne : abwesenheit/ohneSchirm1224.js (mêmes droit, statut vu, verrou du mois, portes et suites).",
    "teil": "app3"
   },
   {
@@ -3721,7 +3726,10 @@
     "src/legacy/App.jsx:13595",
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13437",
-    "src/legacy/App.jsx:13447"
+    "src/legacy/App.jsx:13447",
+    "src/modules/abwesenheit/ohneSchirm1224.js:62",
+    "src/modules/abwesenheit/ohneSchirm1224.js:63",
+    "src/modules/abwesenheit/ohneSchirm1224.js:99"
    ],
    "ecrit": [
     {
@@ -3765,7 +3773,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Les Ist déjà saisis ces jours-là repassent à « offen » (setIst, état relu par sGet avant).",
+   "doutes": "Les Ist déjà saisis ces jours-là repassent à « offen » (setIst, état relu par sGet avant). Même geste, sans l'écran, par Josan après le « Ja » de la personne : abwesenheit/ohneSchirm1224.js (mêmes droit, statut vu, verrou du mois, portes et suites).",
    "teil": "app3"
   },
   {
@@ -3774,7 +3782,10 @@
    "appels": [
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13447",
-    "src/legacy/App.jsx:13458"
+    "src/legacy/App.jsx:13458",
+    "src/modules/abwesenheit/ohneSchirm1224.js:62",
+    "src/modules/abwesenheit/ohneSchirm1224.js:63",
+    "src/modules/abwesenheit/ohneSchirm1224.js:89"
    ],
    "ecrit": [
     {
@@ -3820,7 +3831,8 @@
      "devrait": false
     }
    ],
-   "teil": "app3"
+   "teil": "app3",
+   "doutes": "Même geste, sans l'écran, par Josan après le « Ja » de la personne : abwesenheit/ohneSchirm1224.js (mêmes droit, statut vu, verrou du mois, portes et suites)."
   },
   {
    "id": "app.antragStornieren",
@@ -3828,7 +3840,9 @@
    "appels": [
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13437",
-    "src/legacy/App.jsx:13447"
+    "src/legacy/App.jsx:13447",
+    "src/modules/abwesenheit/ohneSchirm1224.js:62",
+    "src/modules/abwesenheit/ohneSchirm1224.js:63"
    ],
    "ecrit": [
     {
@@ -3872,7 +3886,8 @@
      "devrait": true
     }
    ],
-   "teil": "app3"
+   "teil": "app3",
+   "doutes": "Même geste, sans l'écran, par Josan après le « Ja » de la personne : abwesenheit/ohneSchirm1224.js (mêmes droit, statut vu, verrou du mois, portes et suites)."
   },
   {
    "id": "app.antragWiederOeffnen",
@@ -3880,7 +3895,9 @@
    "appels": [
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13437",
-    "src/legacy/App.jsx:13447"
+    "src/legacy/App.jsx:13447",
+    "src/modules/abwesenheit/ohneSchirm1224.js:62",
+    "src/modules/abwesenheit/ohneSchirm1224.js:63"
    ],
    "ecrit": [
     {
@@ -3911,7 +3928,8 @@
      "devrait": false
     }
    ],
-   "teil": "app3"
+   "teil": "app3",
+   "doutes": "Même geste, sans l'écran, par Josan après le « Ja » de la personne : abwesenheit/ohneSchirm1224.js (mêmes droit, statut vu, verrou du mois, portes et suites)."
   },
   {
    "id": "app.lnPerWhatsappErhalten",
@@ -6879,7 +6897,7 @@
    "id": "einsatzsteuerung.planAnAlleSenden",
    "titre_de": "Plan an alle Eingeplanten senden",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:151",
+    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136",
     "src/modules/bestaetigung/zusagenUmzug1226.js:45",
     "src/modules/einsatzsteuerung/planSenden.js:914",
     "src/modules/einsatzsteuerung/planSenden.js:916",
@@ -6922,7 +6940,7 @@
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; garde PlanSendenKnopf.jsx:45 darfSchreiben(\"plan\") ; serveur : state:wa = schreiben.bestaetigung|schreiben.plan|plan.write|schreiben.verwaltung|sonder.wa_bestaetigen (supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:152), state:msgs = schreiben.nachrichten|schreiben.plan (même migration :158), state:wa_ohne = même droit que state:wa (20261113432940_lauf4_wa_ohne_schluessel.sql:16)",
-   "doutes": "Deux surfaces, un corps : le libellé devient « Nicht gesendete Schichten senden » quand la semaine est déjà partie (PlanSendenKnopf.jsx:154, sous mae:client). L'écran WhatsApp (sendAll) n'est montré que si darfConf (App.jsx:13067) — droit bestaetigung, pas plan : deux gardes différentes pour le même geste. Le suivant côté MA (confirmer/refuser) est dans la part bestdurch : ids devinés.",
+   "doutes": "Deux surfaces, un corps : le libellé devient « Nicht gesendete Schichten senden » quand la semaine est déjà partie (PlanSendenKnopf.jsx:155, sous mae:client). L'écran WhatsApp (sendAll) n'est montré que si darfConf (App.jsx:13067) — droit bestaetigung, pas plan : deux gardes différentes pour le même geste. Le suivant côté MA (confirmer/refuser) est dans la part bestdurch : ids devinés.",
    "teil": "einsatz"
   },
   {
@@ -13295,7 +13313,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Derrière koordination:befund_wiederkehr (AUS). Appelée depuis le 23.12 par wiederkehrMelden1223.js (koordination:wiederkehr_melden_1223, AUS) ; depuis le 24.12 une seule Aufgabe groupée, que la porte ferme elle-même, signée « Automatisch » (sammelGesehen).",
+   "doutes": "Derrière l'interrupteur koordination:befund_wiederkehr (AUS) ; ko.faktenGesehen n'a aucun appelant dans src. Le profil de l'appelant est déduit (digest GF).",
    "teil": "koordination"
   },
   {
@@ -14002,6 +14020,7 @@
    "appels": [
     "src/modules/bestaetigung/repository.js:1067",
     "src/modules/bestaetigung/repository.js:1069",
+    "src/modules/bestaetigung/repository.js:1077",
     "src/modules/bestaetigung/repository.js:1077",
     "src/modules/bestaetigung/repository.js:1085"
    ],
@@ -15126,7 +15145,7 @@
    "id": "abwesenheit.entscheidMaBenachrichtigen",
    "titre_de": "Mitarbeiter über die Entscheidung benachrichtigen (Chat + Glocke)",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:279",
+    "src/modules/abwesenheit/wirkung.js:280",
     "src/modules/abwesenheit/wirkung.js:338"
    ],
    "ecrit": [
@@ -15158,7 +15177,7 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:279",
+     "ou": "src/modules/abwesenheit/wirkung.js:280",
      "quoi": "Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)",
      "devrait": false
     },
@@ -16386,7 +16405,7 @@
    "id": "ma-profil.nachweisHinzufuegen",
    "titre_de": "Nachweis hinterlegen (Sehtest, Tauglichkeit …)",
    "appels": [
-    "src/modules/ma-profil/ProfilMaquette.jsx:290",
+    "src/modules/ma-profil/ProfilMaquette.jsx:291",
     "src/modules/ma-profil/ProfilMaquette.jsx:291",
     "src/modules/ma-profil/ProfilMaquette.jsx:292"
    ],
@@ -16798,7 +16817,7 @@
    "id": "maTeamB1.ichBinDa",
    "titre_de": "Check-in aus Team: Ich bin da",
    "appels": [
-    "src/modules/maTeamB1/useTeamMaChats.js:220",
+    "src/modules/maTeamB1/useTeamMaChats.js:89",
     "src/modules/maHeute/checkin.js:26",
     "src/modules/maHeute/checkin.js:30"
    ],
@@ -17226,7 +17245,7 @@
    "id": "maB3.tankAnfrageKorrigieren",
    "titre_de": "Anfrage-Betrag korrigieren",
    "appels": [
-    "src/modules/maB3/TankNachtraeglich.jsx:115",
+    "src/modules/maB3/TankNachtraeglich.jsx:122",
     "src/modules/kraftstoff/maNachtraeglich.js:132"
    ],
    "ecrit": [
@@ -17259,7 +17278,7 @@
    "id": "maB3.tankAnfrageZurueckziehen",
    "titre_de": "Kraftstoff-Anfrage zurückziehen",
    "appels": [
-    "src/modules/maB3/TankNachtraeglich.jsx:122",
+    "src/modules/maB3/TankNachtraeglich.jsx:129",
     "src/modules/kraftstoff/maNachtraeglich.js:149"
    ],
    "ecrit": [
@@ -17290,7 +17309,7 @@
    "id": "maB3.tankBelegVerlorenMelden",
    "titre_de": "Tankbeleg als verloren melden",
    "appels": [
-    "src/modules/maB3/TankNachtraeglich.jsx:128",
+    "src/modules/maB3/TankNachtraeglich.jsx:135",
     "src/modules/kraftstoff/maNachtraeglich.js:168"
    ],
    "ecrit": [
@@ -18068,7 +18087,7 @@
    "titre_de": "Sprachnachricht senden",
    "appels": [
     "src/modules/maTeamB1/teamSprache.js:30",
-    "src/modules/maTeamB1/teamSprache.js:37",
+    "src/modules/maTeamB1/teamSprache.js:36",
     "src/modules/maTeamB1/TeamFil.jsx:94"
    ],
    "ecrit": [
@@ -18333,7 +18352,7 @@
    "id": "maTeamB2.unterweisungBestaetigen",
    "titre_de": "Unterweisung: Gelesen & verstanden",
    "appels": [
-    "src/modules/maTeamB2/useMaGruppe.js:195",
+    "src/modules/maTeamB2/useMaGruppe.js:25",
     "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:69"
    ],
    "ecrit": [
@@ -18357,7 +18376,7 @@
    "id": "maTeamB2.gruppeNachrichtSenden",
    "titre_de": "Nachricht in Gruppe senden",
    "appels": [
-    "src/modules/maTeamB2/useMaGruppe.js:228",
+    "src/modules/maTeamB2/useMaGruppe.js:60",
     "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:81"
    ],
    "ecrit": [
@@ -18376,7 +18395,7 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/maTeamB2/useMaGruppe.js:228",
+     "ou": "src/modules/maTeamB2/useMaGruppe.js:60",
      "quoi": "message dans le groupe",
      "devrait": false
     }
@@ -18388,7 +18407,7 @@
    "id": "maTeamB2.gruppeVerlassen",
    "titre_de": "Gruppe verlassen",
    "appels": [
-    "src/modules/maTeamB2/useMaGruppe.js:210",
+    "src/modules/maTeamB2/useMaGruppe.js:40",
     "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:96"
    ],
    "ecrit": [
@@ -18662,7 +18681,7 @@
    "id": "projekte.planLvGlockeSenden",
    "titre_de": "Geplante Stunden gegen Rest-LV an den Projektmanager melden",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154"
+    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:139"
    ],
    "ecrit": [
     {
@@ -23788,7 +23807,7 @@
    "id": "app.josanVorschlagSpaeter",
    "appels": [
     "src/legacy/App.jsx:6140",
-    "src/legacy/App.jsx:6173"
+    "src/legacy/App.jsx:6160"
    ],
    "raison": "report personnel d'une phrase Wily (smartSpaeter, lib/smart/aufschub.js)",
    "teil": "app2"
@@ -23986,14 +24005,6 @@
    "teil": "einsatz"
   },
   {
-   "id": "einsatzsteuerung.antwortWiederherstellen",
-   "appels": [
-    "src/modules/einsatzsteuerung/repository.js:462"
-   ],
-   "raison": "« Rückgängig » d'une réponse retirée dans un fil de cas : elle redevient valable, le Verlauf garde les deux pas",
-   "teil": "einsatz"
-  },
-  {
    "id": "dispoteam.praesenzKanal",
    "appels": [
     "src/modules/dispoteam/hooks.js:103",
@@ -24089,40 +24100,6 @@
    "teil": "koordination"
   },
   {
-   "id": "koordination.rueckweg1224",
-   "appels": [
-    "src/modules/koordination/repository.js:2263"
-   ],
-   "raison": "« Rückgängig » des tâches, objectifs, rapports, décisions et reports : l'image d'avant se remet si rien n'a changé depuis (rueckweg1224.js)",
-   "teil": "koordination"
-  },
-  {
-   "id": "bestaetigung.zusagenNachziehen",
-   "appels": [
-    "src/modules/bestaetigung/zusagenUmzug1226.js:45",
-    "src/modules/bestaetigung/zusagenUmzug1226.js:49",
-    "src/modules/bestaetigung/zusageFolgt1226.js:123"
-   ],
-   "raison": "le oui suit la personne à sa place neuve, ses retours et ses cas avec lui ; qui est sorti du plan reçoit sa cloche ; le geste et son Ablauf sont dans D6 (bestaetigung.zusagen.nachziehen)",
-   "teil": "bestdurch"
-  },
-  {
-   "id": "bestaetigung.antwortenZuruecksetzen",
-   "appels": [
-    "src/modules/bestaetigung/zusagenUmzug1226.js:33"
-   ],
-   "raison": "« Rückgängig » d'une Zusage nachgetragen dans le Lohn-Monat : la réponse d'avant se remet si rien n'est arrivé depuis ; motif et Verlauf",
-   "teil": "bestdurch"
-  },
-  {
-   "id": "durchfuehrung.alleZuruecknehmen",
-   "appels": [
-    "src/modules/durchfuehrung/repository.js:633"
-   ],
-   "raison": "« Rückgängig » d'un constat en lot : seulement ce que ce geste a posé, un mois clos ou un constat changé reste ; inverse de durchfuehrung.alleDurchgefuehrt",
-   "teil": "bestdurch"
-  },
-  {
    "id": "bestaetigung.uhrzeitMarkeQuittieren",
    "appels": [
     "src/modules/bestaetigung/logic.js:514",
@@ -24167,44 +24144,6 @@
    ],
    "raison": "pose d'une feuille de style dans <head> (présentation)",
    "teil": "bestdurch"
-  },
-  {
-   "id": "durchfuehrung.krankTagGlocke",
-   "appels": [
-    "src/modules/durchfuehrung/krankTag1224.js:10",
-    "src/modules/durchfuehrung/krankTag1224.js:11"
-   ],
-   "raison": "Dérivée du constat « Durchgeführt » avec la réponse sur le jour Krank (lohn:krank_tag_antwort_1224, AUS) : une cloche à la Verwaltung (krank_tag_gearbeitet), reprise quand la réponse est retirée ; l'Antrag n'est jamais réécrit",
-   "teil": "bestdurch"
-  },
-  {
-   "id": "bestaetigung.erinnerungZurueck",
-   "appels": [
-    "src/modules/bestaetigung/alleErinnern1225.js:14",
-    "src/modules/bestaetigung/repository.js:801"
-   ],
-   "raison": "retour d'un rappel (« Rückgängig » du Zwilling) : l'heure de ce geste sort du compteur des rappels ; suite des gestes « erinnern »",
-   "teil": "bestdurch"
-  },
-  {
-   "id": "bestaetigung.rueckweg1224",
-   "appels": [
-    "src/modules/bestaetigung/rueckweg1224.js:42",
-    "src/modules/bestaetigung/rueckweg1224.js:59",
-    "src/modules/bestaetigung/rueckweg1224.js:60",
-    "src/modules/bestaetigung/rueckweg1224.js:74",
-    "src/modules/bestaetigung/rueckweg1224.js:90"
-   ],
-   "raison": "« Rückgängig » d'une reprise de semaine, d'un retour WhatsApp, d'une Zusage levée pour absence ou d'un cas clos : l'image d'avant se remet si rien n'a changé depuis ; motif et Verlauf ; inverse des gestes de toujours",
-   "teil": "bestdurch"
-  },
-  {
-   "id": "abwesenheit.datumVorschlagBeantworten",
-   "appels": [
-    "src/modules/abwesenheit/repository.js:497"
-   ],
-   "raison": "« Neue Tage » : la personne répond Ja ou Nein aux jours que le bureau propose (sa ligne d'Antrag, Verlauf, cloche à qui décide) ; réponse à une Rückfrage, encore sans Ablauf comme toute Rückfrage",
-   "teil": "abwma"
   },
   {
    "id": "ma.confProjektion",
@@ -24254,7 +24193,7 @@
   {
    "id": "ma-profil.anzeige",
    "appels": [
-    "src/modules/ma-profil/ProfilMaquette.jsx:370",
+    "src/modules/ma-profil/ProfilMaquette.jsx:371",
     "src/modules/ma-profil/ProfilMaquette.jsx:371",
     "src/modules/ma-profil/ProfilMaquette.jsx:648",
     "src/modules/ma-profil/ProfilMaquette.jsx:655",
@@ -24281,14 +24220,6 @@
    "teil": "abwma"
   },
   {
-   "id": "abwesenheit.aenderungGlocke",
-   "appels": [
-    "src/modules/abwesenheit/aenderungGlocke.js:43"
-   ],
-   "raison": "Cloche dérivée des gestes « Änderung beantragen » et « Änderung ablehnen » (abwesenheit:aenderung_glocke_1223, AUS) ; aucune donnée métier écrite",
-   "teil": "abwma"
-  },
-  {
    "id": "ma-design.glockePalette",
    "appels": [
     "src/modules/ma-design/paletteKopf.js:29"
@@ -24304,14 +24235,6 @@
    ],
    "raison": "Lese-Cache der Gesprächstermine vergessen",
    "teil": "abwma"
-  },
-  {
-   "id": "maDesign2.dochKommenGlockeZurueck",
-   "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:47"
-   ],
-   "raison": "Dérivée de « Ich kann doch kommen » (dochKommen) : retire la cloche de l'Absage après l'envoi du message neuf ; refusée, la cloche reste. Le geste lui-même (un message dans state:msgs et maMeldungSenden) n'est pas encore un geste de D1 : à inscrire au prochain relevé",
-   "teil": "mab"
   },
   {
    "id": "maTeamB1.vollbildMerken",
@@ -24645,6 +24568,143 @@
    ],
    "raison": "Beispielwelt Team: Unterweisung und Schicht-Chat vorbelegen (relecture intégrale, lot mab3)",
    "teil": "lecture"
+  },
+  {
+   "id": "abwesenheit.aenderungGlocke",
+   "appels": [
+    "src/modules/abwesenheit/aenderungGlocke.js:43"
+   ],
+   "raison": "Cloche dérivée des gestes « Änderung beantragen » et « Änderung ablehnen » (abwesenheit:aenderung_glocke_1223, AUS) ; aucune donnée métier écrite",
+   "teil": "abwma"
+  },
+  {
+   "id": "maDesign2.dochKommenGlockeZurueck",
+   "appels": [
+    "src/modules/maDesign2/plan/planGesten.js:47"
+   ],
+   "raison": "Dérivée de « Ich kann doch kommen » (dochKommen) : retire la cloche de l'Absage après l'envoi du message neuf ; refusée, la cloche reste. Le geste lui-même (un message dans state:msgs et maMeldungSenden) n'est pas encore un geste de D1 : à inscrire au prochain relevé",
+   "teil": "mab"
+  },
+  {
+   "id": "maDesign2.dochKommenGlocke",
+   "appels": [
+    "src/modules/maDesign2/plan/planGesten.js:47"
+   ],
+   "raison": "« Ich kann doch kommen » : retire la cloche de l'Absage devenue fausse ; le message lui-même part par setMsgs de l'hôte et maMeldungSenden (notifications.maMeldungSenden). Une panne laisse la cloche.",
+   "teil": "mab"
+  },
+  {
+   "id": "durchfuehrung.krankTagGlocke",
+   "appels": [
+    "src/modules/durchfuehrung/krankTag1224.js:10",
+    "src/modules/durchfuehrung/krankTag1224.js:11"
+   ],
+   "raison": "Dérivée du constat « Durchgeführt » avec la réponse sur le jour Krank (lohn:krank_tag_antwort_1224, AUS) : une cloche à la Verwaltung (krank_tag_gearbeitet), reprise quand la réponse est retirée ; l'Antrag n'est jamais réécrit",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "ma-design.planGeoeffnetMelden",
+   "appels": [
+    "src/modules/ma-design/planGeoeffnet1224.js:31"
+   ],
+   "raison": "trace technique automatique à l'ouverture de Heute / Woche (rpc ma_plan_geoeffnet_melden, au plus une par heure ; clé ma:plan_geoeffnet_1224, éteinte) — aucun geste de la personne",
+   "teil": "app4"
+  },
+  {
+   "id": "abwesenheit.datumVorschlagBeantworten",
+   "appels": [
+    "src/modules/abwesenheit/repository.js:497"
+   ],
+   "raison": "« Neue Tage » : la personne répond Ja ou Nein aux jours que le bureau propose (sa ligne d'Antrag, Verlauf, cloche à qui décide) ; réponse à une Rückfrage, encore sans Ablauf comme toute Rückfrage",
+   "teil": "abwma"
+  },
+  {
+   "id": "bestaetigung.erinnerungZurueck",
+   "appels": [
+    "src/modules/bestaetigung/alleErinnern1225.js:14",
+    "src/modules/bestaetigung/repository.js:801"
+   ],
+   "raison": "retour d'un rappel (« Rückgängig » du Zwilling) : l'heure de ce geste sort du compteur des rappels ; suite des gestes « erinnern »",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "bestaetigung.rueckweg1224",
+   "appels": [
+    "src/modules/bestaetigung/rueckweg1224.js:42",
+    "src/modules/bestaetigung/rueckweg1224.js:59",
+    "src/modules/bestaetigung/rueckweg1224.js:60",
+    "src/modules/bestaetigung/rueckweg1224.js:74",
+    "src/modules/bestaetigung/rueckweg1224.js:90"
+   ],
+   "raison": "« Rückgängig » d'une reprise de semaine, d'un retour WhatsApp, d'une Zusage levée pour absence ou d'un cas clos : l'image d'avant se remet si rien n'a changé depuis ; motif et Verlauf ; inverse des gestes de toujours",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "einsatzsteuerung.antwortWiederherstellen",
+   "appels": [
+    "src/modules/einsatzsteuerung/repository.js:462"
+   ],
+   "raison": "« Rückgängig » d'une réponse retirée dans un fil de cas : elle redevient valable, le Verlauf garde les deux pas",
+   "teil": "einsatz"
+  },
+  {
+   "id": "koordination.rueckweg1224",
+   "appels": [
+    "src/modules/koordination/repository.js:2263"
+   ],
+   "raison": "« Rückgängig » des tâches, objectifs, rapports, décisions et reports : l'image d'avant se remet si rien n'a changé depuis (rueckweg1224.js)",
+   "teil": "koordination"
+  },
+  {
+   "id": "bestaetigung.zusagenNachziehen",
+   "appels": [
+    "src/modules/bestaetigung/zusagenUmzug1226.js:45",
+    "src/modules/bestaetigung/zusagenUmzug1226.js:49",
+    "src/modules/bestaetigung/zusageFolgt1226.js:123"
+   ],
+   "raison": "le oui suit la personne à sa place neuve, ses retours et ses cas avec lui ; qui est sorti du plan reçoit sa cloche ; le geste et son Ablauf sont dans D6 (bestaetigung.zusagen.nachziehen)",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "bestaetigung.antwortenZuruecksetzen",
+   "appels": [
+    "src/modules/bestaetigung/zusagenUmzug1226.js:33"
+   ],
+   "raison": "« Rückgängig » d'une Zusage nachgetragen dans le Lohn-Monat : la réponse d'avant se remet si rien n'est arrivé depuis ; motif et Verlauf",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "durchfuehrung.alleZuruecknehmen",
+   "appels": [
+    "src/modules/durchfuehrung/repository.js:633"
+   ],
+   "raison": "« Rückgängig » d'un constat en lot : seulement ce que ce geste a posé, un mois clos ou un constat changé reste ; inverse de durchfuehrung.alleDurchgefuehrt",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "durchfuehrung.befundNachholen",
+   "appels": [
+    "src/modules/durchfuehrung/befundWarten1226.js:50"
+   ],
+   "raison": "un constat resté sur l'appareil (app fermée avant la réponse) repart à l'ouverture suivante par la même porte (durchfuehrungAbschliessen) ; seulement si la Schicht est encore comme la personne l'a vue, sinon « Inzwischen anders festgestellt » ; clé netz:nicht_warten_1226, AUS",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "durchfuehrung.folgenNachholen",
+   "appels": [
+    "src/modules/durchfuehrung/folgenWarten1226.js:42"
+   ],
+   "raison": "suite d'un « Nicht durchgeführt » : la note du Mitarbeiter s'écrit une seule fois (bewertungEinmalig), aussi à la reprise ; rien si le constat a été retiré ou changé ; clé netz:nicht_warten_1226, AUS",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "maDesign2.anwesenNachholen",
+   "appels": [
+    "src/modules/maDesign2/plan/anwesenWarten1226.js:9",
+    "src/modules/maDesign2/plan/anwesenWarten1226.js:13"
+   ],
+   "raison": "« Unterwegs », « Vor Ort », « Feierabend » restés sur l'appareil : state:anwesen est complété pour cette personne, jamais par-dessus une valeur plus récente ni un état non lu ; clé netz:nicht_warten_1226, AUS",
+   "teil": "lecture"
   }
  ],
  "nonEcritures": [
@@ -24725,13 +24785,6 @@
     "src/legacy/App.jsx:11295"
    ],
    "raison": "commentaire (mention de updateWeek)",
-   "teil": "app2"
-  },
-  {
-   "appels": [
-    "src/legacy/App.jsx:8215"
-   ],
-   "raison": "Map en mémoire : la marque « geändert » de « auf alle Tage übernehmen » s'efface quand tous les autres jours l'ont",
    "teil": "app2"
   },
   {
@@ -24905,21 +24958,6 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:24",
-    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:25"
-   ],
-   "raison": "lectures (projekteRepository.kataloge, projektierungRepository.auflisten) de la carte de la Baustelle, clé baustelle:karte_1223 AUS",
-   "teil": "einsatz"
-  },
-  {
-   "appels": [
-    "src/modules/einsatzsteuerung/besterPlan/sicht.js:112"
-   ],
-   "raison": "Map.delete (carte de travail des étapes du meilleur plan : un changement de véhicule d'une semaine à venir devient une tâche au Fuhrpark)",
-   "teil": "einsatz"
-  },
-  {
-   "appels": [
     "src/modules/dispoteam/audio/wiedergabe.js:48",
     "src/modules/dispoteam/audio/wiedergabe.js:51"
    ],
@@ -25002,13 +25040,6 @@
   },
   {
    "appels": [
-    "src/modules/dispoteam/komm/ohneAntwort.js:36"
-   ],
-   "raison": "Map.delete en mémoire : un fil auquel le bureau a répondu n'attend plus (komm:ohne_antwort_1223)",
-   "teil": "dispoteam"
-  },
-  {
-   "appels": [
     "src/modules/koordination/repository.js:121",
     "src/modules/koordination/repository.js:129"
    ],
@@ -25050,21 +25081,6 @@
    ],
    "raison": "Map.set en mémoire (calcul)",
    "teil": "koordination"
-  },
-  {
-   "appels": [
-    "src/modules/koordination/wiederkehrMelden1223.js:76"
-   ],
-   "raison": "Set.delete en mémoire : un fait dont la note a échoué se redit au tour suivant (koordination:wiederkehr_melden_1223 AUS)",
-   "teil": "koordination"
-  },
-  {
-   "appels": [
-    "src/modules/bestaetigung/zusageFolgt1226.js:29",
-    "src/modules/durchfuehrung/absageTor1226.js:27"
-   ],
-   "raison": "Map.delete de la valeur forcée d'une clé, pour les bancs : aucune donnée",
-   "teil": "bestdurch"
   },
   {
    "appels": [
@@ -25126,20 +25142,6 @@
    ],
    "raison": "paie — hors dissection (ABL garde les titres existants)",
    "teil": "bestdurch"
-  },
-  {
-   "appels": [
-    "src/modules/bestaetigung/components/PlanGeoeffnetZeile.jsx:7"
-   ],
-   "raison": "ma_plan_geoeffnet_lesen : lecture de qui a ouvert son plan",
-   "teil": "bestdurch"
-  },
-  {
-   "appels": [
-    "src/modules/abwesenheit/urlaubNachholen1224.js:34"
-   ],
-   "raison": "Note locale de l'appareil (ausstand:urlaub_abzug) : l'identifiant d'un Urlaub dont le décompte attend le retour du serveur ; le décompte lui-même passe par la porte existante (wirkung.js), une seule fois (fix:urlaub_nachholen_1224)",
-   "teil": "abwma"
   },
   {
    "appels": [
@@ -25246,6 +25248,90 @@
    ],
    "raison": "paie — hors dissection (Ist-Zeit nach Monatsabschluss → dispo:lohn, lohn_klaerung) ; ABL garde les titres existants",
    "teil": "abwma"
+  },
+  {
+   "appels": [
+    "src/legacy/App.jsx:8215"
+   ],
+   "raison": "Map en mémoire : la marque « geändert » de « auf alle Tage übernehmen » s'efface quand tous les autres jours l'ont",
+   "teil": "app2"
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/komm/ohneAntwort.js:36"
+   ],
+   "raison": "Map.delete en mémoire : un fil auquel le bureau a répondu n'attend plus (komm:ohne_antwort_1223)",
+   "teil": "dispoteam"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:24",
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:25"
+   ],
+   "raison": "lectures (projekteRepository.kataloge, projektierungRepository.auflisten) de la carte de la Baustelle, clé baustelle:karte_1223 AUS",
+   "teil": "einsatz"
+  },
+  {
+   "appels": [
+    "src/modules/koordination/wiederkehrMelden1223.js:76"
+   ],
+   "raison": "Set.delete en mémoire : un fait dont la note a échoué se redit au tour suivant (koordination:wiederkehr_melden_1223 AUS)",
+   "teil": "koordination"
+  },
+  {
+   "appels": [
+    "src/modules/abwesenheit/urlaubNachholen1224.js:34"
+   ],
+   "raison": "Note locale de l'appareil (ausstand:urlaub_abzug) : l'identifiant d'un Urlaub dont le décompte attend le retour du serveur ; le décompte lui-même passe par la porte existante (wirkung.js), une seule fois (fix:urlaub_nachholen_1224)",
+   "teil": "abwma"
+  },
+  {
+   "appels": [
+    "src/modules/abwesenheit/trittAn1224.js:26",
+    "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx:175",
+    "src/modules/ma-design/planGeoeffnet1224.js:40",
+    "src/modules/ma-design/planGeoeffnet1224.js:42"
+   ],
+   "raison": "retrait d'un élément d'un Set ou d'une Map en mémoire (abonné, ligne décochée, trace d'envoi) — rien n'est écrit",
+   "teil": "abwma"
+  },
+  {
+   "appels": [
+    "src/modules/abwesenheit/usePersonenLage1224.js:21"
+   ],
+   "raison": "lecture (verwaltungRepository.einsatzFreigaben)",
+   "teil": "abwma"
+  },
+  {
+   "appels": [
+    "src/modules/bestaetigung/components/PlanGeoeffnetZeile.jsx:7"
+   ],
+   "raison": "ma_plan_geoeffnet_lesen : lecture de qui a ouvert son plan",
+   "teil": "bestdurch"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/besterPlan/sicht.js:112"
+   ],
+   "raison": "Map.delete (carte de travail des étapes du meilleur plan : un changement de véhicule d'une semaine à venir devient une tâche au Fuhrpark)",
+   "teil": "einsatz"
+  },
+  {
+   "appels": [
+    "src/modules/bestaetigung/zusageFolgt1226.js:29",
+    "src/modules/durchfuehrung/absageTor1226.js:27"
+   ],
+   "raison": "Map.delete de la valeur forcée d'une clé, pour les bancs : aucune donnée",
+   "teil": "bestdurch"
+  },
+  {
+   "appels": [
+    "src/modules/durchfuehrung/befundWarten1226.js:18",
+    "src/modules/durchfuehrung/befundWarten1226.js:39",
+    "src/modules/durchfuehrung/folgenWarten1226.js:57"
+   ],
+   "raison": "Set.delete et Map.delete en mémoire (abonnés de l'écran, gestes et suites en cours dans cette page) : aucune donnée",
+   "teil": "bestdurch"
   }
  ],
  "ecrans": [
@@ -27001,7 +27087,7 @@
   },
   {
    "lot": "einsatz4",
-   "text": "src/modules/einsatzsteuerung/zusatz.js:513 — eigentumSetzen(feld=\"massnahme\", wert=\"josan\") ne vérifie pas eigentum.firma : poser la firme puis passer la Maßnahme à Josan recrée le contresens que S130-8 (l.505) prétend refuser."
+   "text": "src/modules/einsatzsteuerung/zusatz.js:513 — eigentumSetzen(feld=\"massnahme\", wert=\"josan\") ne vérifie pas eigentum.firma : poser la firme puis passer la Maßnahme à Wily recrée le contresens que S130-8 (l.505) prétend refuser."
   },
   {
    "lot": "einsatz4",
