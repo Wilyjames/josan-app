@@ -8,7 +8,7 @@ import { berechnetGeteilt } from "../kern/faelle.js";
 import { EntscheidungDossier } from "../entscheidung/Anschluss.jsx";
 import { entscheidungAus } from "../entscheidung/modell.js";
 
-const teilen = (profil) => berechnetGeteilt(berechnetPorten(profil));
+const teilen = (profil) => berechnetGeteilt(berechnetPorten(profil), { vorn: true });
 /** Ce cas est-il un choix à faire ? Un cas sans Weg possible n'en est pas un : son bouton d'avant règle mieux. */
 // eslint-disable-next-line react-refresh/only-export-components
 export function istEntscheidung(fallId, profil, geteilt = teilen) {

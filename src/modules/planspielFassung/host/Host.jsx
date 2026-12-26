@@ -20,6 +20,7 @@ import { updateBegleiten } from '../../pwa/rueckkehr.js'
 import { durch } from '../../../lib/appRuht.js'
 import { ruheHalten } from './ruhe.js'
 import { PORTEN } from './porten.js'
+import { stadtKommt } from '../../../lib/einRechner.js'
 import { zielMerken } from './zielMerken.js'
 import { zwillingModulAn } from '../../../lib/zwillingModul1224.js'
 
@@ -59,6 +60,7 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
   useEffect(() => { zu.current = onZu }, [onZu])
   const konto = porten.wer()   // un autre compte, même profil : une scène neuve, rien de l'ancienne
   useLayoutEffect(() => bandFolgen(dach.current), [])   // vor dem ersten Bild: die Zeile der drei Reiter bleibt oben stehen, ohne Sprung
+  useEffect(() => stadtKommt(), [])   // am Telefon ruht jetzt der Rechner der Liste
   useEffect(() => updateBegleiten(), [])   // eine neue Fassung der App: nie mitten in einer Simulation, und danach wieder hier
   useEffect(() => {
     zielMerken()   // « Im Leitwerk zeigen » : la page ouvre la maison de cet écran

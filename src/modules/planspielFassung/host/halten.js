@@ -4,8 +4,9 @@
 //   · un passage déjà parti va jusqu'au bout, sa lecture attend ; aucun NOUVEAU passage ne part d'une sonnette : elles sont notées ;
 //   · au retour, la bühne reçoit le dernier état (`weiter`), puis seulement ce qui a sonné entre-temps est relu.
 //  Un seul moteur à la fois. Un autre compte, un autre profil, une déconnexion : arrêté tout de suite. Un moteur retombé sur le fil de l'écran n'attend pas :
-//  il gênerait les autres écrans (arbeiter.js#kannWarten).
+//  il gênerait les autres écrans (arbeiter.js#kannWarten). Au téléphone il n'attend pas non plus : un seul calculateur à la fois (lib/einRechner.js).
 // ============================================================
+import { nurEiner, stadtLiestVor } from '../../../lib/einRechner.js'
 import { ALLES } from './horchen.js'
 import { WIRD, GRUND_NEU } from '../direkt/oeffnen.js'
 
@@ -16,11 +17,11 @@ export const MIT_MS = 8000
 const ganz = (p) => !!p && !p.erst && !p.halb && !p.weg && p.gelesen != null && !(p.nichtGelesen || []).some((x) => x.grund === WIRD || x.grund === GRUND_NEU)
 const RUFE = ['gib', 'gibAusfall', 'gibDran', 'gibWege', 'arbeitet', 'fortschritt']
 
-export function halterNeu({ planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t), ms = HALTE_MS } = {}) {
+export function halterNeu({ planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t), ms = HALTE_MS, einer = nurEiner } = {}) {
   let M = null   // le moteur gardé, ou en service
-  const weg = (m = M) => { if (!m || m.tot) return; m.tot = true; m.ziel = null; for (const f of [...m.mit]) f(null); if (m.uhr !== null) abbrechen(m.uhr); m.uhr = null; if (m.H) m.H.stop(); m.A.stop(); if (M === m) M = null }
+  const weg = (m = M) => { if (!m || m.tot) return; m.tot = true; m.ziel = null; if (m.vor) m.vor(); m.vor = null; for (const f of [...m.mit]) f(null); if (m.uhr !== null) abbrechen(m.uhr); m.uhr = null; if (m.H) m.H.stop(); m.A.stop(); if (M === m) M = null }
   const neu = (schluessel, antrieb) => {
-    const m = { schluessel, ziel: null, A: null, H: null, hoert: null, tot: false, uhr: null, gestartet: false, offen: new Set(), still: false, erst: null, ausfall: null, dran: null, liest: false, anteil: null, mit: new Set() }
+    const m = { schluessel, ziel: null, A: null, H: null, hoert: null, tot: false, uhr: null, gestartet: false, offen: new Set(), still: false, erst: null, ausfall: null, dran: null, liest: false, anteil: null, mit: new Set(), vor: null }
     const merken = {
       gib: ([p]) => { if (p.erst) m.erst = p; else { m.erst = null; m.ausfall = null } },
       gibAusfall: ([x]) => { m.ausfall = x },
@@ -29,7 +30,7 @@ export function halterNeu({ planen = (f, ms) => setTimeout(f, ms), abbrechen = (
       fortschritt: (a) => { m.anteil = a },
     }
     const o = { inZweiZeiten: () => (m.ziel && m.ziel.inZweiZeiten ? m.ziel.inZweiZeiten() : true) }
-    for (const n of RUFE) o[n] = (...a) => { if (m.tot) return; if (merken[n]) merken[n](a); if (m.ziel && m.ziel[n]) m.ziel[n](...a); if (n === 'gib' && ganz(a[0])) for (const f of [...m.mit]) f(a[0]) }
+    for (const n of RUFE) o[n] = (...a) => { if (m.tot) return; if (merken[n]) merken[n](a); if (m.ziel && m.ziel[n]) m.ziel[n](...a); if (n === 'gib' && ganz(a[0])) { for (const f of [...m.mit]) f(a[0]); if (m.vor) planen(() => { if (m.vor) weg(m) }, 0) } }   // m.vor : am Telefon ist nach der Lesung im Voraus Schluss
     m.A = antrieb(o); return m
   }
   return {
@@ -57,7 +58,7 @@ export function halterNeu({ planen = (f, ms) => setTimeout(f, ms), abbrechen = (
         antrieb(ziel) {
           if (M && ((M.ziel && !M.still) || !schluessel || M.schluessel !== schluessel)) weg()
           warm = !!M; if (M) { if (M.uhr !== null) abbrechen(M.uhr); M.uhr = null } else M = neu(schluessel, antrieb)
-          m = M; m.ziel = meins = ziel; m.still = still; dran = true; const mein = () => dran && m.ziel === ziel
+          m = M; m.ziel = meins = ziel; m.still = still; if (m.vor) m.vor(); m.vor = null; dran = true; const mein = () => dran && m.ziel === ziel
           return {
             /** Ce qui s'est lu avant, ou sans personne : redit à la bühne neuve. true : le moteur était là. */
             weiter() {
@@ -74,6 +75,7 @@ export function halterNeu({ planen = (f, ms) => setTimeout(f, ms), abbrechen = (
             stop() {
               if (!mein()) return; dran = false; m.ziel = null; m.still = false; m.hoert = null
               if (!schluessel || !(m.A.kannWarten && m.A.kannWarten())) return weg(m)
+              if (einer()) { if (!still || ganz(m.A.stand())) return weg(m); m.vor = stadtLiestVor() }   // im Voraus gelesen: dieser eine Durchgang geht zu Ende, dann Schluss
               m.uhr = planen(() => { m.uhr = null; weg(m) }, ms)
             },
           }

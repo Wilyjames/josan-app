@@ -29,7 +29,7 @@ export const sitzungVergessen = () => { SITZUNG = null; };
 
 const PORTEN = {
   konto: () => { try { return window.storage.kontoId() || null; } catch { return null; } }, geld: (profil) => ichVon(profil).geld,
-  rechnung: async (profil) => berechnetGeteilt((await import("../kern/anschluss.js")).berechnetPorten(profil)),
+  rechnung: async (profil) => berechnetGeteilt((await import("../kern/anschluss.js")).berechnetPorten(profil), { vorn: true }),   // auch über der offenen Stadt
   schnell: schnellNeu, dossiers: () => schirmLesen("entscheidungen"), entschieden: entschiedenLaden, ausgang: ausgangLaden, kosten: kostenLaden, tabellen: aufTabellen,
   kontext: async (profil, alt) => { const { supabase } = await import("../../../supabase.js"); return kontextNeu({ sb: supabase, profil, alt }); },
   horcher: async (o) => { const { zwillingEchtzeit } = await import("../../zwillingZustand/echtzeit.js"); return horchen({ ...o, speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }); },

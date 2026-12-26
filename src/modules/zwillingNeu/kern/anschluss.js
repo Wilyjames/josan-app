@@ -12,6 +12,7 @@ import { teileLaden } from "./faelle.js";
 import { konto, werVon } from "./konto.js";
 import { HAEUSER, TAKT } from "./umfang.js";
 import { zwillingEchtzeit } from "../../zwillingZustand/echtzeit.js";
+import { listeRechnet, nurEiner, stadtVorAbwarten } from "../../../lib/einRechner.js";
 import { nachDerStadt } from "../../planspielFassung/vorbereiten/vorrang.js";
 import { leihgabe, vorherHolen } from "./oeffnungsFenster.js";
 
@@ -32,9 +33,10 @@ export function berechnetPorten(profil) {
   const k = konto(), wer = werVon(profil);
   let A = null, hier = null;
   // d'abord le Worker : il dit quelles tables le concernent, l'écran ne charge pas le moteur. Il ne démarre pas : le moteur ici
-  let zu = false;
+  let zu = false, lauf = 0, fertig = null;
+  const ruhen = () => { lauf++; const w = A; A = null; hier = null; if (w) w.weg(); if (fertig) fertig(); fertig = null; };
   const laden = async () => {
-    await nachDerStadt(); if (zu) return { teile: [] };   // Z1 24.12 : die offene Stadt deckt diese Liste ganz ; ihre Seite und ihre Lesung gehen vor
+    const l0 = ++lauf; await (nurEiner() ? stadtVorAbwarten() : nachDerStadt()); if (zu || l0 !== lauf) return { teile: [] }; fertig = listeRechnet();   // Z1 24.12 : die offene Stadt deckt diese Liste ganz ; ihre Seite und ihre Lesung gehen vor
     const w = arbeiterNeu({ profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), vorrat: leihgabe, rechte: () => (schalterAn("zwilling:rechte_geliehen_1223") ? rechteLeihgabe() : null), gelesen: gelesenLeihen, huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
       sitzung: async () => { const { data } = await supabase.auth.getSession(); return data ? data.session : null; },
       aufSitzung: (f) => { const { data } = supabase.auth.onAuthStateChange((_e, s) => f(s)); return () => data.subscription.unsubscribe(); } });
@@ -44,7 +46,7 @@ export function berechnetPorten(profil) {
   };
   return {
     wer, gilt: () => konto() === k, ablage: ablage(wer),
-    laden, lauf: (o) => (A ? A.lauf(o) : hier(o)), weg: () => { zu = true; if (A) A.weg(); A = null; }, nebenan: () => (A ? A.nebenan : null),
+    laden, lauf: (o) => (A ? A.lauf(o) : hier(o)), ruhen, weg: () => { zu = true; ruhen(); }, nebenan: () => (A ? A.nebenan : null),
     // sans « uhr » : elle ferait tout relire chaque minute ; horchen.js redemande de lui-même ce qui ne sonne pas, toutes les 5 minutes
     horcher: (o) => horchen({ ...o, tabellen: o.tabellen.filter((t) => t !== "uhr"), speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }),
   };

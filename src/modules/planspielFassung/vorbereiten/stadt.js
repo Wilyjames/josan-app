@@ -4,6 +4,7 @@
 //  während die App ruht, und die Lesung wird aufgehoben wie beim Öffnen: dieselbe Bühne (ohne Seite), derselbe Filter für das Profil, dieselbe Ablage, dieselben Rechte.
 //  Öffnet jemand die Stadt mitten darin, übernimmt sie den laufenden Motor (host/halten.js); dann hebt sie selbst auf und hier geschieht nichts mehr.
 // ============================================================
+import { listeDa, nurEiner } from '../../../lib/einRechner.js'
 import { supabase } from '../../../supabase.js'
 import { PORTEN } from '../host/porten.js'
 import { buehneNeu, sitzungDa } from '../host/buehne.js'
@@ -30,7 +31,7 @@ function aufheben(p, { profil, konto, porten, ablage }) {
 }
 /** true: der Motor ist losgelaufen. `gelesen`: Uhrzeit der aufgehobenen Lesung; jünger als `alt`: nichts zu tun. */
 export async function stadtVorbereiten({ profil, gelesen = null, alt = 300000, porten = PORTEN, ablage = null, jetzt = Date.now() }) {
-  const konto = porten.wer(); if (!konto || !darfAbgelegte(profil) || (gelesen && jetzt - gelesen < alt) || porten.wartet() || sitzungDa(konto)) return false
+  const konto = porten.wer(); if (!konto || !darfAbgelegte(profil) || (gelesen && jetzt - gelesen < alt) || porten.wartet() || sitzungDa(konto) || (nurEiner() && listeDa())) return false
   const wohin = ablage || letzteNeu(supabase)
   const antrieb = (o) => porten.antrieb({ ...o, gib: (p) => { o.gib(p); if (p.erst || p.halb || p.gelesen == null || porten.wer() !== konto || sitzungDa(konto)) return; try { aufheben(p, { profil, konto, porten, ablage: wohin }) } catch (e) { console.warn('[planspiel-fassung] nicht aufgehoben', e) } } }, profil)
   const M = porten.halten({ schluessel: `${konto}|${profil}`, antrieb, horcher: porten.horcher, still: true })
