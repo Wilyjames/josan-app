@@ -1,7 +1,7 @@
 // WILY · WAS IN DER LISTE FEHLT-1225 NOCH FEHLTE (A1, 26.12.2026) — 222 Sätze neu gespielt auf Zug 67. Clé `josan:zwilling_eins_1223`, gerufen nur von unterwegs.js, vor den anderen Lesern. PUR, schreibt nichts.
 // Zwei Arten : ein Satz, dessen Karte oder Leser es schon gibt, bekommt die Form, die sie lesen ; was die App nicht kann, wird gesagt, mit dem nächsten Schritt als Knopf. Nie eine Karte, die etwas anderes tut.
 // → null · Text (der Satz, den Karte oder Leser kennt) · { kopf, mehr, frage, chips }
-import { txt, maVon, orteIm } from "../handelnBueroHilfe.js"; import { PREIS_DAZU } from "./preisDazu1226.js"; import { preisIm, funktionDer } from "./kundenPreis1226.js"; import { weiterSatz } from "./aufgabeWeiter1226.js"; import { RUECK_FORM, zerlegen } from "./materialKorr1226.js";
+import { txt, maVon, orteIm, darf } from "../handelnBueroHilfe.js"; import { PREIS_DAZU } from "./preisDazu1226.js"; import { preisIm, funktionDer, preisSatz } from "./kundenPreis1226.js"; import { weiterSatz } from "./aufgabeWeiter1226.js"; import { RUECK_FORM, zerlegen } from "./materialKorr1226.js";
 
 const chip = (text, frage) => ({ text, frage }), gross = (s) => { const t = txt(s); return t ? t[0].toUpperCase() + t.slice(1) : t; }, NICHTS = "Es ist nichts geändert.";
 const aufgabe = (t) => chip("Als Aufgabe merken", `Leg mir eine Aufgabe an: ${gross(t)}`);
@@ -32,6 +32,8 @@ const SACHE_ZURUECK = /rückgabe\s+(?:(?:vom|von|der|des|dem|den)\s+)*(?!war\s|i
 /** Das Büro. w : { P, O, drole, projekte } */
 const BUERO = [
   // Preise eines Kunden : der Name muss mit (vorher blieb nur « Welche Preise hat der Kunde? » übrig)
+  // ein Preis mit Betrag ist ein Auftrag : die Karte (sie fragt nach, wenn sie den Kunden nicht kennt), bevor ein anderer Leser den Satz umschreibt
+  (s, w) => { const m = w.kunde ? null : /(?:^|\s)kunden?\s+(?!(?:ab|für|den|die|das|je|pro|auf|ist|hat|zahlt)\s)(\p{L}[\p{L}-]+)/iu.exec(s), kd = w.kunde || (m ? `Kunde ${gross(m[1])}` : ""), k = kd && !FRAGE.test(s) && darf(["projekte"], { drole: w.drole }) && betragDrin(s, kd) ? preisSatz(s, kd) : null; return k ? `⇢g:kunde_preis ${k}` : null; },
   (s, w) => (/(?:^|\s)(?:preise?n?|preisliste|preiskatalog|stundens[aä]tze?n?|verrechnungss[aä]tze?n?)(?!\p{L})/iu.test(s) && (/(?:^|\s)kunden?(?!\p{L})/iu.test(s) || w.kunde) && (FRAGE.test(s) || /^(?:zeig|nenn|sag)\p{L}*\s|^(?:die\s+)?(?:preis|stundens|verrechnungss)/iu.test(s)) && !/material|artikel|einkauf|sprit|diesel|liter|tank|rechnung|nachtrag|unterkunft|hotel|pension|miet|lohn|mitarbeiter|\d\s*(?:€|euro)|(?:^|\s)(?:auf|änder\p{L}*|erhöh\p{L}*|setz\p{L}*|trag)(?!\p{L})/iu.test(s) && !betragDrin(s, w.kunde) ? `⇢koo-f7 #kundenpreis ${s}` : null),
   // eine Aufgabe weitergeben (vorher : « kann ich nicht in einem Schritt »)
   (s, k) => { const w = weiterSatz(s), linie = k.P && /^(?:bitte\s+)?(?:gib|geb|leit|reich)/iu.test(s); return w && !linie ? `⇢g:aufgabe_weiter ${w}` : null; },   // « gib die Aufgabe Zaun an Linus weiter » : wer draußen arbeitet, bekommt eine Nachricht
