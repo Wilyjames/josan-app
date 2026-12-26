@@ -23,7 +23,7 @@ const FELDER = ["ic", "text", "ursache", "baustelle", "sid", "tag", "wochentag",
 let STAND = null;   // { fakten: [...], ich: [profils], gelesenAm }
 let VERSION = 0;
 const HOERER = new Set();
-export function zustandSetzen(neu) {
+export function zustandSetzen(roh) { const neu = ohneErledigte(roh);
   STAND = neu && Array.isArray(neu.fakten) ? Object.freeze({ fakten: radarEinmal(neu.fakten), roh: neu.fakten.filter((f) => !radarVonGestern(f)), ich: Array.isArray(neu.ich) ? neu.ich : [], gelesenAm: neu.gelesenAm || null, vertreten: Array.isArray(neu.vertreten) ? neu.vertreten : [] }) : null;
   VERSION += 1; if (GEMELDET && !wartend) { MELDUNG = "ruhig"; GEMELDET = false; }   // P1 23.12 : relu après notre publication
   HOERER.forEach((f) => { try { f(); } catch { /* rien */ } });
@@ -161,7 +161,7 @@ export async function zustandJetztMelden() {
   } catch { MELDUNG = "fehler"; abgleichFehler(); nochEinmal(m); return null; }
 }
 /** Bancs : remet la publication à zéro. */
-export function _zustandZuruecksetzen() { gesteBis = 0; clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; GESAGT.clear(); letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
+export function _zustandZuruecksetzen() { ERLEDIGT.clear(); gesteBis = 0; clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; GESAGT.clear(); letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
 // K-R8 (C3, 19.12) — le pouls (utilisé par zustandBeobachten, plus haut) : sous concept:v2_ueberwachung_server_1219 AN, une mesure INCHANGÉE est republiée au plus toutes les 30 min,
 // pour que le gardien serveur (20261219691900) distingue « ohne Messung » d'une situation stable. AUS : seulement quand la mesure change, comme hier.
 export const PULS_MS = 30 * 60 * 1000;
@@ -293,3 +293,21 @@ export function meldungNachholen({ jetzt = Date.now(), planen = setTimeout } = {
 const GESAGT = new Map();   // règle → ses faits, tels que publiés en dernier
 function jeRegel(m) { const x = new Map(m.gemessen.map((k) => [k, []])); for (const f of m.fakten) { const k = x.has(f.regel) ? f.regel : "?"; if (!x.has(k)) x.set(k, []); x.get(k).push([f.id, f.titel, f.frist, f.schwere, f.daten.anzahl]); } return new Map([...x].map(([k, l]) => [k, JSON.stringify(l)])); }
 function schonGesagt(m) { return GESAGT.size > 0 && [...jeRegel(m)].every(([k, w]) => GESAGT.get(k) === w); }
+/** A6 26.12 — CE QUE LA PERSONNE VIENT DE RÉGLER ICI QUITTE SA LISTE AU MÊME INSTANT (mesuré : 15 à 17 s, le temps que la mesure parte et que la file soit relue).
+ *  Le fait (et sa pré-alerte) sort de l'état lu ; une relecture partie avant notre publication ne le ramène pas. Une minute au plus : si le serveur le dit encore
+ *  après, il a raison et la ligne revient. `offen` : la personne est revenue en arrière, la ligne a de nouveau le droit d'être là. Les autres postes suivent par
+ *  la publication, qui part tout de suite (zustandNachGeste). */
+const ERLEDIGT = new Map(), ERLEDIGT_MS = 60 * 1000;
+function ohneErledigte(neu) {
+  if (!ERLEDIGT.size || !neu || !Array.isArray(neu.fakten)) return neu;
+  const t = Date.now(); for (const [k, bis] of ERLEDIGT) if (bis <= t) ERLEDIGT.delete(k);
+  const weg = (x) => ERLEDIGT.has(String(x || "").toLowerCase().replace(/^kompass:/, ""));
+  return { ...neu, fakten: neu.fakten.filter((f) => !f || !(weg(f.id) || weg(f.daten && f.daten.quelle_fakt))) };
+}
+export function zustandErledigt(id, { offen = false } = {}) {
+  const k = String(id || "").toLowerCase().replace(/^kompass:/, ""); if (!k) return;
+  zustandNachGeste(); if (offen) { ERLEDIGT.delete(k); return; }
+  ERLEDIGT.set(k, Date.now() + ERLEDIGT_MS); if (!STAND) return;
+  STAND = Object.freeze({ ...STAND, fakten: ohneErledigte(STAND).fakten, roh: ohneErledigte({ fakten: STAND.roh }).fakten }); VERSION += 1;
+  HOERER.forEach((f) => { try { f(); } catch { /* rien */ } });
+}

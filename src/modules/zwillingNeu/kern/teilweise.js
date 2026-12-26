@@ -3,7 +3,7 @@
 // n'étaient ni le vrai nombre, ni un minimum. Il ne mesure plus et ne publie plus ; il lit le nombre complet qu'un autre a mesuré, sans « mindestens ». Personne n'a
 // mesuré : « nicht gelesen », jamais un 0 ni un chargement sans fin. Aucun droit n'est élargi : le serveur choisit les faits qu'il donne. PUR.
 import { ansichtenVon } from "../../../lib/roles.js";
-import { fuerAlle } from "./nachweisName.js"; import { LOHN_ABSCHLUSS_AB_TAG } from "../../../lib/vorschau/lohn.js"; import { berlinJetzt } from "./zeit.js"; import { regelFuer } from "../../zwillingZustand/werKann1224.js";
+import { fuerAlle } from "./nachweisName.js"; import { berlinJetzt } from "./zeit.js"; import { regelFuer } from "../../zwillingZustand/werKann1224.js";
 
 /** Wie zwillingZustand/zustand.js#GESCHUETZT : solche Fakten gibt der Katalog nie weiter (der Test vergleicht). */
 export const SCHUTZ = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen", "lohn_pruefung", "krankmeldung"]);
@@ -34,8 +34,8 @@ export function eigeneSicht(profil, roh, messung, { alleWochen = false, jetzt = 
 }
 /** A6 26.12 : la clôture du mois n'est contrôlée que par l'écran « Lohn (automatisch) ». Tant qu'il n'a pas été ouvert, la Lohnbuchhaltung lisait « 0 » dès le 25, comme si le mois pouvait se fermer.
  *  Avant le 25 la règle n'a rien à dire (lib/vorschau/lohn.js) ; rien de mesuré du tout : on lit encore. */
-export const MONAT_REGEL = "monat_nicht_abschliessbar";
-export const monatUngeprueft = (profil, messung, jetzt = new Date()) => (profil === "lohn" && messung && messung.gemessen.length && +berlinJetzt(+jetzt).tag.slice(8, 10) >= LOHN_ABSCHLUSS_AB_TAG && !messung.gemessen.includes(MONAT_REGEL) ? [MONAT_REGEL] : []);
+export const MONAT_REGEL = "monat_nicht_abschliessbar", MONAT_AB_TAG = 25;   // = lib/vorschau/lohn.js#LOHN_ABSCHLUSS_AB_TAG (der Test vergleicht) : jeder Bildschirm liest diese Datei, die Lohnrechnung lädt sie nicht mit
+export const monatUngeprueft = (profil, messung, jetzt = new Date()) => (profil === "lohn" && messung && messung.gemessen.length && +berlinJetzt(+jetzt).tag.slice(8, 10) >= MONAT_AB_TAG && !messung.gemessen.includes(MONAT_REGEL) ? [MONAT_REGEL] : []);
 
 /**
  * WAS DIESES GERÄT GEMESSEN HAT, STEHT SOFORT IN DER LISTE (23.12.2026). Es geht an den Server und kommt von dort zurück ; das waren zwei Wege nacheinander, in denen die

@@ -717,7 +717,7 @@ const _projekteRepositoryRoh = {
       alle[i] = n;
       await sSet(NACHTRAG_KEY, alle);
     });
-    if (gleich) return n; await logEreignis({ domaene: "projekte", aktion: "nachtrag_" + status, akteur,
+    if (gleich) return n; nachtragWartetSofort(id, status); await logEreignis({ domaene: "projekte", aktion: "nachtrag_" + status, akteur,
       vorher: undefined, nachher: status, grund: clean(notiz) || undefined,
       ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag, ...(n.rechnungNr ? { rechnungNr: n.rechnungNr } : {}), ...(status === "genehmigt" && mengenGenehmigt && Array.isArray(n.positionen) ? { mengen: Object.fromEntries(n.positionen.map((p) => [p.nr, p.mengeGenehmigt])) } : {}) } });
     // La cloche : eingereicht → la GF sait ; la décision → le Projektmanager sait.
@@ -971,7 +971,7 @@ aufRejeu((key) => (key === NACHTRAG_KEY ? nachtragNummernKlaeren() : null));
 //  l'inverse le remet et l'écrit au verlauf du Nachtrag. Refusé si le Nachtrag a avancé depuis (p. ex. déjà abgerechnet). Reprendre une
 //  décision demande le même droit que décider. Les cloches de ce pas s'éteignent.
 // ============================================================
-import { bildVon, zurueckAus, sagbar } from "../../lib/rueckBild1224.js";
+import { bildVon, zurueckAus, sagbar } from "../../lib/rueckBild1224.js"; import { NACHTRAG_WARTET_SCHALTER } from "./nachtragWartet1226.js";
 import { darfSchreiben as darf1224, schreibRechteAktuell as rechte1224 } from "../../lib/roles.js";
 const nachtragLesen1224 = async (id) => { const l = await sGet(NACHTRAG_KEY, []); return (Array.isArray(l) ? l : []).find((x) => x && x.id === id) || null; };
 /** Le Nachtrag tel quel, pour le bild d'avant un pas. */
@@ -988,9 +988,15 @@ async function nachtragZurueckstellen({ id, bild, akteur = null, grund } = {}) {
     n = { ...alt, verlauf: [...(jetzt.verlauf || []), { von: jetzt.status, nach: alt.status, akteur: akteurPerson(akteur), notiz: clean(grund), ts }] };
     await sSet(NACHTRAG_KEY, alle.map((x, j) => (j === i ? n : x)));
   });
+  nachtragWartetSofort(id, n.status);
   await logEreignis({ domaene: "projekte", aktion: "nachtrag_zurueckgestellt", akteur, vorher, nachher: n.status, grund: clean(grund), ref: { nachtragId: id, nr: n.nr, projektId: n.projektId } });
   try { await notificationsRepository.zurueckziehenAlle([...NACHTRAG_EINGEREICHT_EMPFAENGER.map((d) => `nt-ein:${d}:${id}`), ...NACHTRAG_ABRECHENBAR_EMPFAENGER.map((d) => `nt-abr:${d}:${id}`), `nt-ent:${id}`, `nt-ent-autor:${id}`]); } catch (e) { console.warn("[projekte] Nachtrag-Glocke", e); }
   queryClient.invalidateQueries({ queryKey: ["projekte"] });
   return n;
 }
 projekteRepository.nachtragZurueckstellen = mitWache({ nachtragZurueckstellen }, torWache("nachtrag")).nachtragZurueckstellen;
+/** A6 26.12 — le pas est écrit : la ligne « Nachtrag ohne Antwort beim Kunden » quitte tout de suite la liste de cette personne ; revenu sur « eingereicht », elle peut revenir. Jamais un frein au pas. */
+async function nachtragWartetSofort(id, status) {
+  if (!schalterAn(NACHTRAG_WARTET_SCHALTER)) return;
+  try { (await import("../zwillingZustand/zustand.js")).zustandErledigt(`nachtrag_wartet:${id}`, { offen: status === "eingereicht" }); } catch { /* sans elle : à la relecture suivante, comme avant */ }
+}
