@@ -12,11 +12,15 @@
 **La question reste** quand un nom de la maison est en jeu, quand il y a une négation, ou quand le téléphone a entendu autre chose.
 **Le premier mot** n'est changé que si le son a été entendu sans certitude, si le téléphone connaît au moins la moitié des autres mots, et si le lecteur comprend le nouveau début à 0,7 ou plus. Un vrai début (« Von der Leiter … », « Wir haben … ») reste.
 
-**Mesuré** le 26.12., hors serveur, voix fabriquées à fort accent, 456 sons, le téléphone supposé muet :
-- questions en retour supprimées : 25 sur 114 ; 24 réponses justes, 1 fausse (là, aucun des deux boutons n'était bon non plus). Sur les seules phrases neuves : 9 supprimées, 8 justes ;
-- premier mot : 8 réponses de plus justes chez le Mitarbeiter, aucune perdue. Mais 7 viennent de phrases qui ont servi à écrire la liste ; sur les phrases neuves, 1 seule.
+**Mesuré** le 26.12. dans l'app construite du Mitarbeiter à 390, téléphone à l'écoute, réponses du serveur préparées d'avance, voix fabriquées à fort accent. 30 sons, choisis parce que la clé devait y changer quelque chose (ce n'est donc pas le gain sur toutes les phrases) :
+- « Meinst du … ? » remplacé par la bonne carte, qui attend « Ja » : 10 ;
+- mauvaise réponse ou « Stimmt das? » de trop remplacés par la bonne réponse : 7 ;
+- bonne réponse perdue : 0 ; pareil ou presque : 8 ;
+- « Ich hatte einen kleinen Unfall » : 5. Avec la réparation de l'accident (e011abb450c), « Zuerst helfen … 112 » vient tout de suite (3 rejoués).
+« Ich brauche eine neue Veste » pose toujours la question « Meinst du … ? ».
 
-**Pas prouvé** : une vraie voix ; un vrai téléphone ; les cas où le téléphone a lui aussi entendu quelque chose (essais seulement).
+**À savoir** : « Ich komme sen Minuten zu spät » ouvre la carte sans le nombre de minutes ; la personne le voit avant son « Ja ».
+**Pas prouvé** : une vraie voix, un vrai téléphone, le vrai serveur ; le bureau dans l'app (essais seulement). Le premier mot corrigé : la liste a été écrite d'après une partie de ces phrases.
 
 Fichiers : `src/lib/stimme/anfangWort1226.js`, `src/modules/assistent/ohrServer.js`. **Banc** : `src/__tests__/ohr-server-1225/ohr-leser-1226.test.js`.
 
