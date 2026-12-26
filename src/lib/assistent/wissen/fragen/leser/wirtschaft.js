@@ -26,6 +26,7 @@ function baustellenDerFrage(x) {
   return [...new Set(allEinsaetze({ weeks: x.weeks }).filter((e) => klein(e.anr) === nr).map((e) => txt(e.baustelle)).filter(Boolean))];
 }
 export function karten(x) {
+  if (!x.f.baustelle && !x.f.kunde && !x.f.auftrag) { const s = ` ${klein(x.f.roh || x.f.text)} `, l = liste(x.q.wirtschaftBild.baustellen).filter((k) => txt(k.titel).length > 4 && s.includes(klein(k.titel))); if (l.length === 1) x.f = { ...x.f, baustelle: l[0].titel }; }   // Z2 26.12 : eine Baustelle, die nur noch in der Statistik steht, wird trotzdem erkannt
   const alle = liste(x.q.wirtschaftBild.baustellen);
   const orte = baustellenDerFrage(x).map(klein);
   return { alle, meine: alle.filter((k) => orte.includes(klein(k.titel)) || (x.f.kunde && klein(k.kunde) === klein(x.f.kunde))) };

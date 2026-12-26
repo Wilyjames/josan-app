@@ -15,6 +15,7 @@ it("den Monat nur probeweise zumachen heißt : simulieren", () => {
 });
 it("ein echter Auftrag bleibt ein Auftrag", () => {
   for (const s of ["Schließ den Dezember", "Stell Enno probeweise ein", "Der Nachweis ist angenommen", "Angenommen am Montag, Leistungsnachweis Testdorf", "Schreib Alba: tu so, als wäre nichts gewesen", "Schick die Testmail", "Trag nichts ein für Montag", "Schau mal, ob Bus 5 frei ist", "Nimm den Leistungsnachweis Testdorf an"]) expect(nurProbe(s), s).toBe(false);
+  expect(probeStatt(["Trag Kosten ein: 45 Euro für Schilder, aber noch nichts wirklich buchen"], { titel: "Kosten eintragen", auftrag: {}, entwurf: { zeilen: [["Wofür", "Schilder aber noch nichts wirklich buchen"], ["Betrag", "45,00 €"]] } }).mehr.slice(0, 3)).toEqual(["Das wäre „Kosten eintragen“ mit diesen Angaben", "Wofür: Schilder", "Betrag: 45,00 €"]);
   expect(probeSatz("Was käme raus, wenn wir diesen Monat jetzt zumachen würden?")).toBe("Simuliere den Abschluss"); for (const s of ["Halt den Lagerraum trocken", "Was kommt bei der Prüfung raus?", "Die Leute sind trocken untergebracht"]) expect(nurProbe(s), s).toBe(false);
   expect(probeSatz("Was wäre, wenn wir die Baustelle Testdorf schließen")).toBe(null); expect(probeStatt(["nur zum Gucken"], { titel: "Abschluss simulieren", auftrag: {}, buero: { id: "abschlusssim" } })).toBe(null);
 });

@@ -20,7 +20,7 @@ const statusWort = (s) => STATUS[s] || `hat den Stand „${txt(s).replaceAll("_"
 const ORT = (x) => (x.f.baustelle ? ` für ${x.f.baustelle}` : "");
 const passt = (x, e) => istOrt(x, e.title) && (!x.f.kunde || txt(e.kunde).toLowerCase() === x.f.kunde.toLowerCase()) && (!x.f.auftrag || txt(e.anr).toUpperCase() === x.f.auftrag.toUpperCase());
 /** Wer das LN-Management nicht hat, aber die Projekte, sieht dort den Stand der Leistungsnachweise (LnStandKarte) : Wily sagt genau diese, nicht mehr (Z0, 25.12. : „gehört nicht zu deinem Bereich“ auf die eigene Arbeit). */
-const ausProjekt = (x, e) => !x.menu || x.menu.includes("ln") || liste((x.q.projekteListe || {}).projekte).some((p) => gehoertZuProjekt(p, { baustelle: e.title, anr: e.anr, pnr: e.pnr }));
+const ausProjekt = (x, e) => x.nurProjekt ? gehoertZuProjekt(x.nurProjekt, { baustelle: e.title, anr: e.anr, pnr: e.pnr }) : !x.menu || x.menu.includes("ln") || liste((x.q.projekteListe || {}).projekte).some((p) => gehoertZuProjekt(p, { baustelle: e.title, anr: e.anr, pnr: e.pnr }));
 export const auchImProjekt = (L) => ({ ...L, ansicht: ["ln", "projekte"], gern: [...(L.gern || []), "projekteListe"], gernNur: { ...L.gernNur, projekteListe: ["projektmanager", "statistiker"] }, leser(x) {
   if (!x.menu || x.menu.includes("ln")) return L.leser(x);
   const ziel = { view: "projekte" }; if (!x.q.projekteListe) return { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], ziel, grenze: "Die Projekte konnten gerade nicht gelesen werden. Das ist keine Null." };

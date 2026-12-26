@@ -1,7 +1,7 @@
 // JOSAN · DER ZWILLING, BEI WILY ERFRAGT (JUMEAU-2, 24.12.2026 ; ordre du Chef : Wily auf jeder Seite des Zwillings). PUR.
 // zw-f1 was auf mein Ja wartet · zw-f2 was der Zwilling heute getan hat · zw-f3 was er von selbst tut · zw-f4 was hängt · zw-f5 bei wem der nächste Schritt liegt · zw-f6 was ich bei EINER Sache tun soll · zw-f7 was er heute Nacht allein tut.
 // Die Zahlen sind die der Seiten « Mein digitaler Zwilling » und « Abläufe » (fragen-quellen/zwilling.js). Nicht gelesen : gesagt, nie eine Null. Der Lohn nennt keinen Namen und keinen Betrag.
-import { satz, zahlWort, txt, liste, nichtGelesen } from "../werkzeug.js";
+import { satz, zahlWort, txt, liste, nichtGelesen, plusTage } from "../werkzeug.js"; import { zeitDer } from "./abfrage1224.js"; import { zeitLesen } from "../erkennen.js";
 
 const MEIN = { view: "mein_zwilling" }, LEITUNG = { view: "tagesberichte_team" };
 const summe = (l) => l.reduce((n, g) => n + (Number(g.anzahl) || 0), 0);
@@ -30,6 +30,15 @@ export function sacheAus(satzText, l) {
   return m.filter(([, w]) => w === best).map(([e]) => e);
 }
 
+/** SMART-1 26.12 : ein anderer Tag als heute, eine Woche, ein Monat ; und was er vorgeschlagen hat. « gestern » bekam die Antwort von heute. */
+function zwRueck(x, T, z, vorschlag) {
+  const ziel = { ...MEIN, wort: "Ansehen" }, w = z.von === x.heute && z.bis === x.heute ? "Heute" : z.von === z.bis && z.von === plusTage(x.heute, -1) ? "Gestern" : txt(z.wort) ? `${{ tag: "Am", monat: "Im", woche: "In", quartal: "Im", jahr: "Im Jahr" }[z.art] || ""} ${z.wort}`.trim() : "In dieser Zeit", fuer = T.ganz ? "" : " für dich", l = liste(T.zeilen).filter((a) => a.tag >= z.von && a.tag <= z.bis), da = l.filter((a) => (vorschlag ? a.art === "vorschlag" : a.art === "allein" || a.art === "nachJa"));
+  if (z.von > x.heute) return satz("Das liegt noch vor uns. Ich zeige dir, was der Zwilling schon getan hat.", [], { ziel });
+  const m = new Map(); for (const a of da) { const g = m.get(a.thema) || { thema: a.thema, anzahl: 0, p: new Set() }; g.anzahl += 1; if (a.person) g.p.add(a.person); m.set(a.thema, g); }
+  const S = [...m.values()].sort((a, b) => b.anzahl - a.anzahl || a.thema.localeCompare(b.thema, "de")).map((g) => ({ text: `${g.thema}: ${g.anzahl}${personenWort({ personen: g.p.size })}`, ziel: MEIN })), n = da.length, ja = da.filter((a) => a.art === "nachJa").length, zur = l.filter((a) => a.art === "zurueck").length, f = l.filter((a) => a.art === "fehler").length;
+  const grenze = [!vorschlag && zur ? `${zahlWort(zur, "Schritt wurde", "Schritte wurden")} zurückgenommen.` : "", !vorschlag && f ? `${zahlWort(f, "Schritt hat", "Schritte haben")} nicht geklappt.` : "", T.gekuerzt ? "Die ältesten Aufträge sind nicht gelesen, es können mehr sein." : "", z.von < plusTage(x.heute, -61) ? "Ich lese die letzten zwei Monate." : "", T.ganz ? "Schritte der Lohnabrechnung zählen hier nicht mit." : ""].filter(Boolean).join(" ");
+  return satz(vorschlag ? (n ? `${w} hat der Zwilling${fuer} ${zahlWort(n, "Schritt", "Schritte")} vorgeschlagen.` : `${w} hat der Zwilling${fuer} nichts vorgeschlagen.`) : n ? `${w} hat der Zwilling ${zahlWort(n, "Schritt", "Schritte")}${fuer} erledigt: ${ja === n ? (n === 1 ? "nach einem Ja" : "alle nach einem Ja") : ja ? `${n - ja} allein, ${ja} nach einem Ja` : n === 1 ? "allein" : "alle allein"}.` : `${w} hat der Zwilling${fuer} nichts erledigt.`, S, { ziel, max: 12, ...(grenze ? { grenze } : {}) });
+}
 /** Die eine Zeile unter der eigenen Liste eines Profils. Nicht gelesen : gesagt, nie « nichts ». */
 export function zwillingZeile(id, q) {
   if (id === "zw-f1") {
@@ -54,9 +63,10 @@ export const ZWILLING = {
     },
   },
   "zw-f2": {
-    titel: "Was der Zwilling heute getan hat", quelle: "Aufträge des Zwillings", ansicht: "assistent", braucht: ["zwTag"],
+    titel: "Was der Zwilling getan hat", quelle: "Aufträge des Zwillings", ansicht: "assistent", braucht: ["zwTag"],
     leser(x) {
       const T = x.q.zwTag; if (!T) return nichtGelesen("Was der Zwilling heute getan hat", "Was heute erledigt wurde, konnte gerade nicht gelesen werden.", MEIN);
+      { const t = klein(x.f && (x.f.roh || x.f.text)), vor = /(?:^| )vor(?:geschlagen|schläge|schlägt)(?= |$)/u.test(t), Z = x.f && x.f.zeit && x.f.zeit.genannt ? x.f.zeit : zeitLesen(txt(x.f && (x.f.roh || x.f.text)), x.jetzt || new Date(`${x.heute}T12:00:00Z`)), z = Z && Z.genannt ? zeitDer({ ...x, f: { ...x.f, zeit: Z } }, "tag") : { von: x.heute, bis: x.heute }; if (Array.isArray(T.zeilen) && (vor || z.von !== x.heute || z.bis !== x.heute)) return zwRueck(x, T, z.bis > x.heute && z.von <= x.heute ? { ...z, bis: x.heute } : z, vor); }
       const h = T.heute, ziel = T.ganz ? HEUTE : MEIN, ansehen = { ...ziel, wort: "Ansehen" }, fuer = T.ganz ? "" : " für dich", nachJa = h.nachJa ? `${h.allein} allein, ${h.nachJa} nach einem Ja` : "alle allein";
       const grenze = [h.zurueck ? `${zahlWort(h.zurueck, "Schritt wurde", "Schritte wurden")} zurückgenommen.` : "", h.fehler ? `${zahlWort(h.fehler, "Schritt hat", "Schritte haben")} nicht geklappt.` : "", T.gekuerzt ? "Die ältesten Aufträge sind nicht gelesen, es können mehr sein." : "", T.ganz ? "Schritte der Lohnabrechnung zählen hier nicht mit." : ""].filter(Boolean).join(" ");
       return satz(h.zahl ? `Heute hat der Zwilling ${zahlWort(h.zahl, "Schritt", "Schritte")}${fuer} erledigt${h.zahl > 1 || h.nachJa ? `: ${h.zahl === 1 ? "nach einem Ja" : nachJa}` : ""}.` : `Heute hat der Zwilling${fuer} noch nichts erledigt.`,

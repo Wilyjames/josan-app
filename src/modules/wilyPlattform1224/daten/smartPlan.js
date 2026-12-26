@@ -9,7 +9,7 @@
 //   · voll   : « Diese Woche ist jede Stunde besetzt. Nichts zu tun. » ;
 //   · nicht  : pas lu — la raison du moteur, jamais un 0.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { alsVorschlag } from "../../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../../i18n.js";
 import { ohneFunktionAus } from "../../einsatzsteuerung/besterPlan/josan.js";
 import { besterPlanSicht, fahrzeugeAus, gesteAus, MEDIZIN_QUELLE, montagHeute, namenAus, ohneNachweise } from "../../einsatzsteuerung/besterPlan/sicht.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
@@ -40,7 +40,7 @@ export function tageWort(tage, jetzt = Date.now()) {
 }
 
 /** 26.12 (le Chef, capture de 07:37 : « es muss sich besser sehen, dass es ein Vorschlag ist ») : rien n'est inscrit, donc rien ne se dit comme déjà fait. « 5 Personen springen ein, 1 Fahrzeug wechselt » → « 5 Personen könnten einspringen, 1 Fahrzeug würde wechseln ». */
-export const alsVorschlag = (t) => s(t).replace(/(\d+ Person(en)?) spring(?:t|en) ein/g, (m, w, n) => `${w} ${n ? "könnten" : "könnte"} einspringen`).replace(/(\d+ Fahrzeug(e)?) wechsel(?:t|n)(?!\p{L})/gu, (m, w, n) => `${w} ${n ? "würden" : "würde"} wechseln`);
+export { alsVorschlag };
 /** Une ligne du plan (sicht.js : une par personne et par jour) → le geste en gras, le reste dessous. Un lit à chercher à côté d'un « springt ein » se lit sous « Noch zu klären », avec son geste. */
 function geste(z) {
   const tut = L(z.tut), ein = tut.map((t) => /^springt ein als (.+)$/.exec(t)).find(Boolean), fahrt = tut.find((t) => /^(fährt|Fahrzeug) \S/.test(t)) || "", bett = tut.find((t) => /^Bett /.test(t)) || "", rest = tut.filter((t) => t !== fahrt && t !== bett && !/^springt ein als /.test(t));

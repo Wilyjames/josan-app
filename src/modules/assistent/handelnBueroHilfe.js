@@ -11,6 +11,8 @@ export const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim()
 export const klein = (v) => txt(v).toLowerCase();
 export const nurZeichen = (v) => klein(v).replace(/[^a-z0-9äöü]+/g, "");
 /** Une carte, un geste : le double envoi de la même carte est reconnu par la porte. */
+/** Die Nummer des Vorgangs (« josan-1798…-9rq2 ») ist gewürfelt : ihre Ziffern sagen nichts über die Karte (MA-1 26.12). */
+export const RUF = /^josan-\d{10,}-[a-z\d]+$/u;
 export const rufNeu = () => `josan-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 export const VERLAUF = "Den Vorgang im Verlauf eintragen";
 export const homonym = (l) => `Mehrere Personen heißen so: ${l.join(", ")}. Bitte Vor- und Nachnamen nennen.`;
@@ -138,3 +140,5 @@ export function nachrichten(leute, { kontext, welt, erinnern = false, zeilen, mi
 
 /** Der Punkt am Satzende geht weg, der eines Datums bleibt : « … am 28.12. » */
 export const ohneEndpunkt = (s) => { const t = txt(s).replace(/[\s!]+$/u, ""); return /(?:^|\D)\d{1,2}\.\d{1,2}\.$/u.test(t) ? t : t.replace(/[\s.!]+$/u, ""); };
+/** Was erst nach dem « Ja » gewählt wird (Foto, Datei). */
+export const GLEICH_WAHL = "wählst du gleich aus";
