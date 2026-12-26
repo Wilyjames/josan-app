@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/265598599156/scratchpad; rm -f $S/dist.stand; cd $S/leicht; TMPDIR=$S/bank BANK_TMP=$S/bank WUR=$S/leicht DIST=$S/dist TZ=Europe/Berlin timeout 500 node $S/bau.mjs 2>&1 | grep -iE 'error|dist$' | tail -3

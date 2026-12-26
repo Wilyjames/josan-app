@@ -1,0 +1,99 @@
+plan-f44|welche Baustellen sind das diese Woche
+plan-f13|wie viele Schichten auf allen Baustellen zusammen
+pro-f10|wie viele Baustellen gehören zu dem Projekt
+pro-f11|wie läuft es bei unseren Projekten
+pers-f9|wie viele Köpfe sind wir inzwischen
+fg-f23|wie viele Wagen fahren am Montag nach Testdorf
+plan-f25|auf welcher Baustelle stehen die meisten
+fz-f8|wie viele Autos stehen in der Werkstatt
+pro-f7|von welchem Kunden haben wir die meisten Baustellen
+unt-f12|wie viele wohnen in den Häusern
+plan-f40|wie viele Stunden hat der Enno letzten Monat gemacht
+lohn-f8|wie viele Überstunden hat die Mannschaft gesammelt
+w:azk|wie viele Stunden hat der Falk auf dem Konto
+plan-f30|wer liegt nächste Woche über seinem Soll
+pro-f3|wie viele Stunden sind vom Auftrag schon weg
+wi-f6|wie viele Stunden haben wir für die InfraGo gearbeitet
+plan-f9|wie viele Nächte sind für den Lasse vorgesehen
+pers-f5|wie viele Tage hat die Elif noch zu gut
+lohn-f4|bei wem fehlen Stunden im Dezember
+plan-f11|wie viele Baustellen haben am Samstag offen
+plan-f27|wie viele Schichten sind geplatzt im Dezember
+ln-f11|wie viele Nachweise kamen im November
+fuel-f8|wie viele Liter sind im Dezember durchgelaufen
+plan-f26|wie viel Prozent haben wir besetzt nächste Woche
+nb-f8|wie viele Tankanfragen kamen im Dezember rein
+pers-f19|wie viele Krankheitstage hatten wir im Herbst
+plan-f6|wie viele Plätze sind am Montag nicht besetzt
+lohn-f22|wer hat am Sonntag Dienst gehabt
+plan-f2|wie viele Leute sind Samstag nicht eingeteilt
+plan-f45|wo sammeln sich die Leute in Übungstal
+unt-f20|welche Adresse hat das Haus in Musterstadt
+unt-f16|wie weit ist es vom Hotel zur Baustelle
+fg-f22|wie viele Kilometer sind es von der Pension nach Testdorf
+pers-f30|wo wohnt der Bruno laut Akte
+mat-f21|in welchem Regal liegen die Lampen
+dok-f2|wo liegt der Vertrag von Probeheim
+plan-f1|wer ist morgen in Übungstal
+fg-f20|bei welcher Fahrt steht kein Treffpunkt
+plan-f47|wie sieht es in Übungstal gerade aus
+pro-f22|wen haben wir beim Kunden für Rechnungen
+pers-f13|wer kümmert sich bei uns um den Lohn
+qm-f12|wer muss die Maßnahme erledigen
+w:projektleiter|wer führt bei uns das Projekt
+pers-f11|gib mir die Handynummer von der Elif
+unt-f13|wem gehört die Wohnung Modell
+plan-f23|welche Aufsicht hätte morgen Luft
+koo-f5|bei wem stapeln sich die Aufgaben
+zw-f5|wer ist als Nächstes dran bei dem Ablauf
+sys-f7|wer kann die Löhne einsehen
+fg-f1|mit wem fährt der Joris am Montag
+unt-f23|mit wem teilt sich der Bruno das Zimmer
+nb-f5|wie viele sitzen beim Hanno im Auto
+plan-f1|wer ist alles in der Nachtschicht am Freitag
+pro-f12|wer arbeitet gerade am Projekt in Hanau
+pers-f15|seit wann arbeitet der Falk schon hier
+plan-f12|was ist beim Hanno an Stunden eingeplant nächsten Monat
+sm-f10|was hängt alles an der Cleo
+unt-f3|wo schläft der Linus gerade
+fz-f23|wer hatte am Freitag den Bus
+plan-f2|gib mir alle, die am Samstag nichts haben
+plan-f8|hat die Oda im Februar Urlaub
+plan-f43|kann der Falk nach der Nacht am Mittag wieder anfangen
+plan-f21|ist der Dario am Montag zweimal eingeteilt
+pers-f2|warum kann ich den Hanno nicht einplanen
+plan-f4|hat der Arvid für Montag schon zugesagt
+plan-f22|ist der Enno heute schon angekommen
+fz-f1|ist der Kombi am Montag frei
+unt-f2|ist die Pension im Januar frei
+plan-f12|wie viele Stunden hat die Gesa in der Woche vom 11. Januar
+plan-f30|wer macht zu viel
+lohn-f14|wer hat die höchste Abrechnung
+fuel-f6|wer tankt am meisten
+fg-f8|wer sitzt am häufigsten am Steuer
+lohn-f24|wer hat letzte Woche mehr als erlaubt gearbeitet
+nb-f1|wer wurde am längsten nicht eingeteilt
+pers-f32|wer war am häufigsten krank
+wi-f13|welcher Kunde bringt das meiste Geld
+plan-f25|wo ist die größte Truppe
+pers-f34|wer hat die meisten Urlaubstage genommen
+pro-f15|welche Aufträge laufen für die InfraGo
+frei-f1|für wen sind wir am Montag unterwegs
+ln-f13|bei welchem Leistungsnachweis fehlt die A-Nummer
+wi-f30|welche Rechnungen von Spitzke sind noch nicht bezahlt
+pro-f9|welche neuen Anfragen gibt es
+pro-f22|mit wem reden wir bei der InfraGo
+plan-f14|wo ist die Baustelle vom Kunden Spitzke
+pro-f20|wie viel Geld ist bei Hanau noch übrig
+wi-f8|was haben wir mit Spitzke umgesetzt
+sm-f12|was ist bei Neustadt alles offen
+plan-f23|hätte morgen ein Sakra Zeit
+plan-f3|wer darf in Neustadt den Sakra machen
+pers-f14|wie viele haben Sakra als Funktion
+pers-f31|welche Sakra-Scheine laufen aus
+sm-f9|was heißt eigentlich Sakra
+plan-f6|welche Aufsicht fehlt noch im Plan am Donnerstag
+frei-f8|fehlt am Montag ein Büp
+qm-f15|wo wurde noch nicht kontrolliert
+plan-f7|welche Schicht ist nicht fertig eingegeben
+w:satzfunktion|was verdient ein Sakra in der Stunde

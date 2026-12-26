@@ -1,0 +1,5 @@
+ROH (Stand 243df446bb, 1440, vor jeder Reparatur der Runde 2): 14 richtig, 7 halb, 19 falsch von 40, eine unpassende Karte (b26, fragt nach dem Projekt, nichts geschrieben)
+richtig: b05 b09 b11 b12 b16 b17 b18 b21 b22 b24 b32 b34 b35 b38
+halb: b01 b02 b08 b20 b28 b36 b39
+falsch: b03 b04 b06 b07 b10 b13 b14 b15 b19 b23 b25 b26 b27 b29 b30 b31 b33 b37 b40
+b31 kommt von meiner neuen Regel (« mein Team »).

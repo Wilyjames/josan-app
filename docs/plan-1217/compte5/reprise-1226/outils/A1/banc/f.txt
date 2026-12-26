@@ -1,0 +1,1 @@
+src/__tests__/josan-handeln-1223/kraftstoff-fragen-1224.test.js src/__tests__/josan-handeln-1223/lohn-saetze-1225.test.js src/__tests__/josan-handeln-1223/smart1-sinn-1225.test.js src/__tests__/wily-1224/daneben-a5-1225.test.js src/__tests__/wily-1224/fuhrpark-fragen-1225.test.js src/__tests__/wily-saetze-1225 src/__tests__/wily-plan-1224

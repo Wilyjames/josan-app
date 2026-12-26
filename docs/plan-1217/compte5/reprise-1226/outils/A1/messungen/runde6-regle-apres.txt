@@ -1,0 +1,60 @@
+Wer hat gestern gearbeitet?
+     => null
+Der Steuerberater hat mir vor den Feiertagen noch geschrieben, der wil
+     => ["⇢lohn-f2 Was blockiert den Abschluss Dezember","Welche Leistungen vom Dezember sind noch nicht abgerechnet?"]
+äh wily wieviele schichten hamma denn für januar scho fest drin und wa
+     => ["Wie viele Schichten sind im Januar 2027 geplant?","⇢koo-f7 #umsatzvoraus"]
+Was kosten uns die Subunternehmer?
+     => null
+Ich hab das Gefühl, bei uns ist dieses Jahr ein ständiges Kommen und G
+     => ["⇢pers-f10 Wer ist dieses Jahr neu","⇢pers-f21 Wer ist dieses Jahr ausgetreten"]
+Wer ist heute Nacht draußen?
+     => null
+sag ma zahlen wir den leuten eigentlich mehr stunden als wir nachher d
+     => ["⇢koo-f7 #stundenvergleich","Welche Leistungen sind noch nicht abgerechnet?"]
+Was kriegen wir nächste Woche rein?
+     => "⇢wi-f30 Welche Rechnungen sind nächste woche fällig"
+Kunde Eins hat kurz vor Weihnachten angedeutet, dass er ab dem elften 
+     => null
+Wer hat Minusstunden?
+     => null
+du die ganzen vorschüsse wo mir de leut gebn ham wieviel is da insgesa
+     => null
+Was haben uns Kranke 2026 gekostet?
+     => ["⇢pers-f19 Wie viele Krankheitstage gab es dieses Jahr","⇢koo-f7 #krankkosten"]
+Ich mach mir ja bissl Sorgen, dass es immer dieselben trifft und dann 
+     => "⇢plan-f50 Beide Male im Einsatz: 24.12.2026 25.12.2026 und 31.12.2026 01.01.2027"
+Wann ist Übung Eins fertig?
+     => null
+wie viel mann warn denn letzte woche so am tag draußen also im schnitt
+     => ["Wie viele Leute waren letzte woche im Schnitt am Tag im Einsatz?","⇢plan-f50 An welchem Tag waren letzte woche die meisten Leute draußen"]
+Mein Mann sagt immer, ich soll endlich mal die Preise anziehen, und be
+     => "⇢koo-f7 #kundenpreis"
+Neue Leute ab Januar?
+     => null
+hör ma wie viele von unsern ham denn überhaupt den büp schein und reic
+     => ["Wie viele Personen haben BÜP?","⇢plan-f6 Welche Posten BÜP sind im Januar 2027 offen"]
+Teuerste Baustelle diesen Monat?
+     => "⇢wi-f35 Kosten je Baustelle diesen monat"
+Ich zahl ja die Leute auch, wenn sie daheim auf dem Sofa sitzen, das i
+     => ["Wer hat im Januar 2027 keine Schicht?","⇢koo-f7 #umsatzvoraus"]
+ähm sind die novemberlöhne eigentlich bei allen raus oder hängt da noc
+     => ["⇢lohn-f16 Wessen Lohn ist im November noch nicht freigegeben","⇢lohn-f20 Wer hat seine Abrechnung für November schon bekommen"]
+Schon Stornos dieses Jahr?
+     => ["⇢koo-f7 #stornorechnung","⇢plan-f27 Ausfälle dieses jahr"]
+Nächste Woche ruf ich reihum die Kunden an und wünsch ein gutes neues 
+     => ["⇢plan-f50 Schichten für Kunde Drei dieses Jahr","⇢plan-f50 Schichten für Kunde Drei im Januar 2027"]
+was gebma eigentlich für hotels und pensionen aus obwohl in unsre eign
+     => ["⇢unt-f10 Was kosten die Unterkünfte im Monat","⇢unt-f2 Welche Betten sind frei"]
+Beim Abschluss kommt ja jedes Mal die leidige Sache mit dem Urlaub, de
+     => ["⇢pers-f5 Wie viel Resturlaub haben alle zusammen","⇢koo-f7 #urlaubswert"]
+Hat Montag jede Schicht eine Aufsicht?
+     => null
+wat ham wir denn dies jahr an strafzetteln gehabt blitzer falsch parke
+     => "⇢fz-f14 Wer hatte dieses Jahr die meisten Bußgelder"
+Kurz nach Neujahr will ich mir das mal in Ruhe anschauen, wo uns die Z
+     => "Auf welchen Baustellen haben die Leute dieses Jahr am häufigsten länger gemacht als geplant, und haben wir das dem Kunden dann auch berechnet?"
+also der sverre und der enno die ham doch beide den sas schein nee was
+     => ["Welchen Stundensatz hat Sverre Morgental?","Welchen Stundensatz hat Enno Sandmark?","Welche Leute haben SAS?"]
+Moment, ich hab hier ein Zettelchen liegen, da steht nur drauf Probehe
+     => ["⇢plan-f6 Welche Posten sind im Januar 2027 in Probeheim Strecke offen","⇢koo-f7 #umsatzvoraus"]
