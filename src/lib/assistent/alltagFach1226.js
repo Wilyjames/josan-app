@@ -55,7 +55,7 @@ export const fachWege = ({ w, alles, PERSON, ORT }) => {
     ["sys-f3 Welche Rollen gibt es?", (s, o) => o.drole === "master" && w("profile|rollen").test(s) && w("welche|was für|wie viele").test(s) && w("gibt es|gibts|haben wir").test(s), /foto|bild/u],
     // Kraftstoff
     [(s, o) => (o.drole === "kraftstoff" ? "fuel-f20 Welches Geld ist noch nicht erstattet?" : ""), alles(w("geld|tankgeld|beträge|betrag|summe"), w("ausgezahlt|auszahlen|aus ?gezahlt|auszuzahlen|überwiesen|überweisen"), w("nicht|noch|offen|muss|müssen")), /schuldet|zurück|beleg/u],
-    [(s, o) => (PERSON(s, o) && ["kraftstoff", "chefin", "master"].includes(o.drole) ? "fuel-f20" : ""), alles(w("vertankt|getankt"), w("wie viel|wieviel|was|für wie viel")), /liter|baustell/u],
+    [(s, o) => (PERSON(s, o) && ["kraftstoff", "chefin", "master"].includes(o.drole) ? "fuel-f20" : ""), alles(w("vertankt|getankt"), w("wie viel|wieviel|was|für wie viel")), /liter|baustell|projekt|kostenstelle| (?:soll|sollen|muss|müssen|gehört|gehören|buch\p{L}*|verbuch\p{L}*|zuordne\p{L}*|eintragen) /u],
     ["fuel-f5", (s) => w("wer|hat jemand|jemand|hat einer").test(s) && / (?:mehr|zu viel) (?:\p{L}+ )?(?:ge)?tank\p{L}* (?:wie|als) (?:\p{L}+ )*(?:durfte|darf|genehmigt|erlaubt)/u.test(s), null],
     [(s, o) => (o.drole === "kraftstoff" || w("tankbelege?|tankquittung\\p{L}*").test(s) ? "fuel-f2" : ""), alles(w("belege?|quittung\\p{L}*|tankbelege?|tankquittung\\p{L}*"), w("wer|wem|bei wem|welche[rmn]?"), w("offen|fehlt|fehlen|schuldet|ausstehend|abgegeben|gebracht")), /prüf|bezahl|doppelt|erstatt|genehmig|betrag|geld/u],
     ["fuel-f20", alles(w("sprit|tanken|kraftstoff|benzin|diesel"), w("schnitt|durchschnitt\\p{L}*"), w("woche|monat|tag")), /baustell|liter|kilometer|verbrauch/u],
