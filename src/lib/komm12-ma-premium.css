@@ -194,6 +194,7 @@
 .maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow.arch{min-height:52px}
 /* — la recherche, le bandeau, le bouton d'action — */
 .maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-team-suche{height:40px;min-height:40px;border:0;border-radius:999px;background:var(--km-feld);box-shadow:none}
+@media (max-width:430px){.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-team-suche>input::placeholder{font-size:13px}}/* 26.12 : « Baustelle, Kolleg:in oder Abteilung suchen » ganz zu lesen, auch bei 360 */
 .maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-team-push{border:0;border-radius:12px;box-shadow:none;background:color-mix(in srgb,#00a884 7%,transparent)}
 .maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-team-push .mx-btn.pri{background:var(--wa-knopf);background-image:none;box-shadow:none;color:#fff}
 .maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-team-fab{background:var(--wa-knopf);background-image:none;border-radius:16px;box-shadow:0 4px 12px rgb(11 20 26 / .22)}
@@ -246,3 +247,8 @@
 .maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp{min-width:0;max-width:100%;box-sizing:border-box;flex-wrap:nowrap}
 .maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>input:not([type="file"]){flex:1 1 0;min-width:0;box-sizing:border-box;font-size:16px}
 .maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>:is(.mx-wa-emo-w,.mx-wa-klammer,.mx-wa-kamera,.mx-sendb,.mx-team-thema){flex:0 0 auto}
+/* §22 · 26.12.2026 · MA-TELEFON — das wachsende Schreibfeld (maTeamB1/NachrichtFeld.jsx) : dieselbe Pille wie das <input> aus §20 und §21, nur mehrzeilig. */
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>textarea.mx-nfeld{order:2;flex:1 1 0;min-width:0;box-sizing:border-box;height:48px;min-height:48px;margin:0;padding:13px 12px 13px 48px;border:0;border-radius:24px;outline:none;resize:none;overflow-y:auto;background:var(--wa-feld);box-shadow:var(--wa-schatten);color:var(--wa-tx);font:inherit;font-size:16px;line-height:22px}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>textarea.mx-nfeld::placeholder{color:var(--wa-meta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp:has(.mx-wa-klammer)>textarea.mx-nfeld{padding-right:48px}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp:has(.mx-wa-klammer):has(.mx-wa-kamera)>textarea.mx-nfeld{padding-right:88px}

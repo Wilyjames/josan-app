@@ -106,6 +106,13 @@ export const GEWOLLT = Object.freeze({
   ],
   // MA-TELEFON (23.12, ordre du Chef 19:40) : ma:platz_1223, l'information descend
   "src/modules/ma-design/MaHeute.jsx": [
+    // 26.12 (MA-TELEFON) : das Schreibfeld wächst mit dem Text ; « Schicht-Chat » öffnet den Faden der Schicht — das jüngste zuerst
+    [["  const schichtChatUngelesen = schichtFaden ? Number(fadenUngelesen[schichtFaden.id]) || 0 : (q && q.teamUngelesen) || 0; const zumChat = !q || !q.onChat ? null : () => (schichtFaden && q.onTeamFaden ? q.onTeamFaden({ konvId: schichtFaden.id }) : q.onChat(s0));   // 26.12 : « Schicht-Chat » öffnet den Faden dieser Schicht, nicht die Liste"],
+      ["  const schichtChatUngelesen = schichtFaden ? Number(fadenUngelesen[schichtFaden.id]) || 0 : (q && q.teamUngelesen) || 0;"]],
+    [["      onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={zumChat} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : \"\"} />"],
+      ["      onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : \"\"} />"]],
+    [["  const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={zumChat} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} nurLesen={nurLesen} /> : null;"],
+      ["  const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} nurLesen={nurLesen} /> : null;"]],
     ...MA_KNOEPFE_PAARE.map(([neu, alt]) => [[neu], [alt]]),   // MA-TELEFON (24.12, ordre du Chef 23:08) : le bouton de chaque chose qui attend
     [["  const breit = useBreit(), platz = !breit && maPlatzAn(), [standUnten, setStandUnten] = useState(null), [nachOffen, setNachOffen] = useState(null);   // ma:platz_1223 : l'information en bas"],
       ["  const breit = useBreit();"]],
@@ -207,6 +214,9 @@ export const GEWOLLT = Object.freeze({
   ],
   // A5 (9983052f36e) : on vote et on dit oui dans le fil de tous les jours
   "src/modules/maTeamB1/TeamFil.jsx": [
+    // 26.12 (MA-TELEFON) : das Schreibfeld wächst mit dem Text ; « Schicht-Chat » öffnet den Faden der Schicht — das jüngste zuerst
+    [["import NachrichtFeld from \"./NachrichtFeld.jsx\"; import NachrichtText from \"./NachrichtText.jsx\";   // MA-13 : *gras*, liens courts, longs messages repliés"],
+      ["import NachrichtText from \"./NachrichtText.jsx\";   // MA-13 : *gras*, liens courts, longs messages repliés"]],
     // SMART-4 (460f0a749a8, 25.12, team:wily_aus_chat_1225 éteinte) : « Wily damit beauftragen » sous la bulle choisie. En premier : ces lignes en complètent d'autres de la liste
     [["import { lesbar } from \"../wilyChat1225/post.js\"; import SpracheInhalt from \"./SpracheInhalt.jsx\"; import { teamSpracheSenden } from \"./teamSprache.js\";"],
       ["import SpracheInhalt from \"./SpracheInhalt.jsx\"; import { teamSpracheSenden } from \"./teamSprache.js\";"]],
@@ -239,6 +249,11 @@ export const GEWOLLT = Object.freeze({
   ],
   // A5 lot 9 (69db723a635) : la cloche à l'Einsatzleitung ; lot 12 (01c36446730) : une cloche se ferme quand son affaire est réglée. Clés éteintes
   "src/modules/maTeamB1/DispoFaden.jsx": [
+    // 26.12 (MA-TELEFON) : das Schreibfeld wächst mit dem Text ; « Schicht-Chat » öffnet den Faden der Schicht — das jüngste zuerst
+    [["import NachrichtFeld from \"./NachrichtFeld.jsx\"; import NachrichtText from \"./NachrichtText.jsx\";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut"],
+      ["import NachrichtText from \"./NachrichtText.jsx\";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut"]],
+    [["          <NachrichtFeld ref={eingabe} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === \"Enter\" && !e.shiftKey) { e.preventDefault(); senden(); } }} placeholder={tt(\"Nachricht\")} aria-label={tt(\"Nachricht an die Disposition\")} />"],
+      ["          <input ref={eingabe} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === \"Enter\") senden(); }} placeholder={tt(\"Nachricht an die Disposition\")} aria-label={tt(\"Nachricht an die Disposition\")} />"]],
     // SMART-4 (460f0a749a8, 25.12, team:wily_aus_chat_1225 éteinte), le même bouton, et Z3 (f1b1893a325) : la photo du bureau dans la bulle. En premier
     [["import JosanWahl from \"../gemeinsam/JosanWahl.jsx\";   // Wortlaut 459 : pas de <select> natif", "import { fadenAnhangVon, fadenOrt, ohneDateiname } from \"../chat/teamAnhang1225.js\"; import TeamAnhang from \"../chat/components/TeamAnhang.jsx\";   // Z3 25.12. : la photo ou le document que le bureau a envoyé"],
       ["import JosanWahl from \"../gemeinsam/JosanWahl.jsx\";   // Wortlaut 459 : pas de <select> natif"]],
