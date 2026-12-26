@@ -1,0 +1,1 @@
+import {pathToFileURL} from "node:url"; const m=await import(pathToFileURL(process.argv[2]+"/scripts/planspiel-abnahme-1222/bank.mjs").href); console.log("BAU",m.appBauen({dist:process.argv[3]})); process.exit(0);

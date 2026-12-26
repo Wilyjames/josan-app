@@ -671,3 +671,6 @@ Ecrit un prompt de reprise.. Dans le prompt de reprise, il doit avoir toutes les
 ## 206 · 26.12. 11:57
 Oui, toutes les fenêtres doivent donner leur passé, ce qu'ils ont fait, ce qu'ils faisaient et ce qu'ils comptent faire dans le futur. Et toutes les informations nécessaires pour la reprise, pour que l'autre compte puisse reprendre là où tout s'est arrêté. C'est très urgent.
 
+## 207 · 26.12. 12:12
+Synchronise toi avec ttes lesnfenetres..toutes doivent s aretter et pousser..ecrire leur passé present et futur..parler de tt ce qu ils on appris les erreurs , les interdit , leur erfahrung , ttes mes instructions , les strategies etc..et ca pour ttes les fenetres
+

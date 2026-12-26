@@ -1,0 +1,28 @@
+## tests/ablaeufe-1216/d1-dissection.test.js > DISSECTION-1 · D1.json couvre le code réel CHAQUE appel d'écriture trouvé par grep figure dans D1.json 
+    AssertionError: expected [ …(7) ] to deeply equal []
+## tests/ablaeufe-1216/d1-dissection.test.js > DISSECTION-1 · lecture intégrale prouvée (docs/LECTURE-INTEGRALE.md) le registre couvre chaque fichier du périmètre de la ligne 1 à la dernière, avec un constat réel par tranche — RESTE D1 connu (d1-reste.json) : ceci n'est pas une preuve de lecture complète d 
+    AssertionError: expected [ …(42) ] to deeply equal []
+## tests/ablaeufe-1216/d2-banc.test.mjs > chaque appel d'écriture trouvé par grep figure dans D2.json 
+    AssertionError [ERR_ASSERTION]: 2 appel(s) absent(s) de D2.json
++ actual - expected
+
++ [
++   'src/modules/ln/sakraTuer1226.js:38',
++   'src/modules/ln/sakraTuer1226.js:47'
++ ]
+- []
+
+## tests/ablaeufe-1216/d2-banc.test.mjs > lecture intégrale prouvée sur tout le périmètre D2 (hors tests, paie exclue) 
+    Error: Command failed: node scripts/lecture/registre-pruefen.mjs docs/ablaeufe-1216/dissection/registre-lecture.json src/modules/anschlaege/anforderungAusAushang.js src/modules/anschlaege/anforderungSchliessen.js src/modules/anschlaege/autorAnzeige.js src/modules/anschlaege/brettKanal.js src/modules/anschlaege/components/AushangWarnung.jsx src/modules/anschlaege/components/MaAnschlaege.jsx src/modules/anschlaege/components/MappeAushaenge.jsx src/modules/anschlaege/components/SchwarzesBrett.jsx src/modules/anschlaege/glockeHintergrund.js src/modules/anschlaege/hooks.js src/modules/anschlaeg
+## tests/ablaeufe-1216/dlohn-banc.test.mjs > lecture intégrale prouvée sur tout le périmètre de la paie 
+    Error: Command failed: node scripts/lecture/registre-pruefen.mjs docs/ablaeufe-1216/dissection/lohn/registre-lecture.json src/components/lohnAusgleichSaetze.js src/lib/lohn.js src/lib/lohnEinstellungenWirkung.js src/lib/lohnEntscheide1111.js src/lib/lohnKontoProfile.js src/lib/lohnMineurs.js src/lib/lohnPauseDeklariert.js src/lib/lohnSchalter1114.js src/lib/lohnSchalter1117.js src/lib/lohnSchalter1117b1.js src/lib/lohnSchalter1117b1e.js src/lib/lohnWocheSchaetzung.js src/lib/lohnarten.js src/lib/lohnsaetze.js src/lib/tutorial/kapitel/lohn.js src/lib/vorschau/lohn.js src/lib/woche.js src/mo
+## src/lib/__tests__/w4-rechte-listen-gleich-katalog.test.js > W4 — die Rückfall-Listen des Codes sind der Standard des Katalogs baustellen.write in lib/assistent/wissen/fragen/leser/bautagebuch1226.js 
+    AssertionError: le droit est au catalogue: expected undefined to be truthy
+## src/__tests__/josan-handeln-1223/smart1-sinn-1225.test.js > haus, wie die App liest jeder Satz kommt an seinem Ziel an 
+    Error: STACK_TRACE_ERROR
+## src/__tests__/wily-1224/smart1-sechs-1226.test.js > der Artikel steht im Satz, auch ohne Doppelpunkt 
+    AssertionError: expected [ …(6) ] to deeply equal [ …(6) ]
+## src/__tests__/wily-plan-1224/plan-satz-1225.test.js > die Schulung und der freie Tag : beide Bitten werden genannt 
+    TypeError: Cannot read properties of undefined (reading 'saetze')
+## src/lib/assistent/__tests__/kein-lookbehind-1225.test.js > kein Lookbehind in src 
+    AssertionError: expected [ Array(1) ] to deeply equal []
