@@ -1,0 +1,9 @@
+### unfall · gutes Netz : {"notifications":5,"event_idempotenz":1,"event_log":1,"event_log_2026_12":1,"arbeitsunfaelle":1}
+gut  weg      31 s
+gut  stumm    44 s
+gut  spaet    51 s · zweites Drücken : ging nicht
+gut  verloren 29 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+GRÜN : 0 von 8
