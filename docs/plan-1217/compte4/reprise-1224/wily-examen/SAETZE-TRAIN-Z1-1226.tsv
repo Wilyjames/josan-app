@@ -498,3 +498,503 @@ pro-f8	Z1	Welcher Kunde hat auf unser Angebot noch nicht reagiert?
 pers-f6	Z1	Welcher Antrag ist noch nicht bearbeitet?
 kom-f3	Z1	Wer hat die neue Uhrzeit noch nicht gesehen?
 lohn-f18	Z1	Welche Beschwerden über Stunden sind noch offen?
+kom-f3	Z1	Wer kennt die Änderung nicht?
+kom-f3	Z1	Umplanung angekommen?
+kom-f3	Z1	Neue Zeiten gesehen?
+kom-f3	Z1	Planänderung ungelesen bei wem
+kom-f3	Z1	Wer weiß es noch nicht
+kom-f3	Z1	Alle über Verschiebung informiert?
+kom-f3	Z1	Geänderte Schicht, wer fehlt
+kom-f3	Z1	Hat Piet die Umplanung mitbekommen
+kom-f3	Z1	Änderung noch unbekannt?
+kom-f3	Z1	Schichttausch bei allen angekommen
+kom-f3	Z1	Die Schicht in Probeheim fängt jetzt zwei Stunden früher an, bei wem ist das noch nicht durchgedrungen?
+kom-f3	Z1	Ich hab gestern Abend drei Leute umgesetzt und will nicht, dass morgen jemand am falschen Ort steht, wer hat es nicht geöffnet?
+kom-f3	Z1	Letztes Mal ist einer umsonst hingefahren, weil er die Verlegung nicht gesehen hatte, wer ist diesmal noch ahnungslos?
+kom-f3	Z1	Wir haben die Nachtschicht gestrichen, haben das wirklich alle Betroffenen wahrgenommen?
+kom-f3	Z1	Bevor ich alle einzeln abtelefoniere, bei wem ist der neue Einsatz noch als ungelesen markiert?
+kom-f3	Z1	Der Treffpunkt ist ein anderer als gestern, wer hat sich das noch nicht angeschaut?
+kom-f3	Z1	Elif sagt, sie hätte nichts bekommen, wer hat denn sonst noch nicht in den geänderten Plan geguckt?
+kom-f3	Z1	Seit heute Mittag gilt der neue Einsatzplan, welche Mitarbeiter haben davon noch keine Notiz genommen?
+kom-f3	Z1	Wir haben das Wochenende umgebaut, wen muss ich deswegen noch persönlich anrufen?
+kom-f3	Z1	Es hat sich kurzfristig was verschoben, und ich brauche die Namen von denen, die es nicht gelesen haben.
+kom-f3	Z1	äh der plan is ja anders jetzt wer hats noch nich gesehen
+kom-f3	Z1	sag ma wissen das alle mit der neuen uhrzeit
+kom-f3	Z1	du die schicht is verschoben wer hat das noch nich gelesen
+kom-f3	Z1	ja ähm von den fünf leuten wie viele ham die änderung gesehen
+kom-f3	Z1	also wir ham umgeplant und wer weiß da noch nix von
+kom-f3	Z1	moment der dario hat der das mitgekriegt dass er woanders hin muss
+kom-f3	Z1	wer steht morgen falsch da weil ers nich gelesen hat
+kom-f3	Z1	äh neue schichtzeit sieben uhr wer hat das noch nich auf
+kom-f3	Z1	ham das jetzt alle gelesen mit samstag oder fehlt noch wer
+kom-f3	Z1	die umstellung vom plan ähm bei wem is die noch nich angekommen
+kom-f3	Z1	Wokeen hett de Planännern noch nich leest?
+kom-f3	Z1	Wer hod de Planänderung no ned gseng?
+kom-f3	Z1	Wer hot die Planänderung no net g'läsa?
+kom-f3	Z1	Wä hät dä neue Plan noch nit jesinn?
+kom-f3	Z1	Wer hat'n die Umplanung noch nich jeseh'n?
+kom-f3	Z1	Wer hot dann die Änderung vum Plan noch net gelese?
+kom-f3	Z1	Wer hat'n den geänderten Plan noch ni gelesen?
+kom-f3	Z1	Plan geändert, wer nicht gelesen hat?
+kom-f3	Z1	Neue Schicht, welche Leute nicht wissen?
+kom-f3	Z1	Wer hat nicht gesehen Schicht ist anders?
+kom-f20	Z1	Wer hat meine Rundmail an die Kolonne noch nicht geöffnet?
+kom-f20	Z1	Hat Oda meine Mitteilung von heute früh schon gelesen?
+plan-f4	Z1	Wer hat für morgen noch nicht zugesagt?
+plan-f10	Z1	Was ist seit gestern am Plan anders?
+plan-f24	Z1	Ist der Plan für nächste Woche schon bei den Leuten?
+ma-f30	Z1	Hat sich an meinem Plan etwas geändert?
+fg-f3	Z1	Welche Fahrt muss ich nach der Umplanung noch einmal prüfen?
+plan-f22	Z1	Wer hat sich heute auf der Baustelle gemeldet?
+kom-f2	Z1	Wer wartet seit heute früh auf eine Rückmeldung?
+kom-f1	Z1	Was gibt es seit gestern Neues in der Gruppe Musterstadt?
+kom-f20	Z1	Nachricht angekommen?
+kom-f20	Z1	Noch nicht angeklickt?
+kom-f20	Z1	Lesebestätigung fehlt noch?
+kom-f20	Z1	Hat Joris reingeschaut
+kom-f20	Z1	Mitteilung schon geöffnet?
+kom-f20	Z1	Wer reagiert nicht aufs Rundschreiben
+kom-f20	Z1	Aushang gelesen von allen?
+kom-f20	Z1	Lesestand meiner Info
+kom-f20	Z1	Wer schaut nie rein
+kom-f20	Z1	Info zur Sicherheit gelesen?
+kom-f20	Z1	Ich habe heute Vormittag allen geschrieben, dass die Helme getauscht werden, wer hat das noch nicht aufgemacht?
+kom-f20	Z1	Es geht um eine wichtige Sicherheitsinfo, deshalb brauche ich eine Liste derer, die sie noch nicht angesehen haben.
+kom-f20	Z1	Bruno behauptet immer, er hätte nichts gekriegt, hat er meine Info wirklich nicht geöffnet?
+kom-f20	Z1	Wir müssen beweisen können, dass alle die Mitteilung kennen, bei wem fehlt der Haken noch?
+kom-f20	Z1	Gestern hab ich an achtzig Leute geschrieben, wie viele davon haben noch nicht draufgeklickt?
+kom-f20	Z1	Bevor ich noch einmal erinnere, will ich nur die erwischen, die meine Ansage ignoriert haben.
+kom-f20	Z1	Die Einladung zum Sommerfest ist raus, wer hat sie sich noch gar nicht angeschaut?
+kom-f20	Z1	Ida ist immer schnell, aber die anderen, wer von denen hat den Text von mir noch nicht gelesen?
+kom-f20	Z1	Ich hab was ans ganze Team rausgegeben, an wem ist das bis jetzt vorbeigegangen?
+kom-f20	Z1	Manche haben ihr Handy ständig aus, bei wem hängt meine Mitteilung noch ungeöffnet?
+kom-f20	Z1	äh hat der piet das gelesen was ich geschrieben hab
+kom-f20	Z1	sag ma wer hat meine nachricht noch nich aufgemacht
+kom-f20	Z1	du ich hab doch allen geschrieben wer hats nich gelesen
+kom-f20	Z1	ja ähm von den dreißig leuten wie viele ham das gelesen
+kom-f20	Z1	also das rundschreiben von gestern wer hat da noch nich reingeguckt
+kom-f20	Z1	moment hat die oda das schon gesehen was ich ihr geschickt hab
+kom-f20	Z1	wer hat die info mit den warnwesten noch nich gelesen
+kom-f20	Z1	äh is meine nachricht beim arvid angekommen
+kom-f20	Z1	bei wem steht da noch ungelesen
+kom-f20	Z1	wer hat da noch keinen haken dran bei der mitteilung
+kom-f20	Z1	Wokeen hett mien Naricht noch nich leest?
+kom-f20	Z1	Wer hod mei Nachricht no ned glesn?
+kom-f20	Z1	Wer hot mei Nochricht no net uffgmacht?
+kom-f20	Z1	Wä hät ming Nohreech noch nit jelese?
+kom-f20	Z1	Wer hat'n meene Nachricht noch nich jelesen?
+kom-f20	Z1	Wer hot mei Nachricht noch net gelese?
+kom-f20	Z1	Wer hat'n meine Nachricht noch ni gelesen, nu?
+kom-f20	Z1	Ich Nachricht geschickt, wer nicht lesen?
+kom-f20	Z1	Wer hat nicht aufgemacht meine Info?
+kom-f20	Z1	Alle gelesen meine Nachricht oder wer nicht?
+kom-f3	Z1	Wer weiß noch nicht, dass die Schicht verlegt wurde?
+kom-f3	Z1	Hat Linus die Umplanung für Freitag schon gesehen?
+kom-f2	Z1	Welche Frage aus dem Team liegt noch ohne Antwort da?
+plan-f4	Z1	Wer hat seinen Einsatz noch nicht bestätigt?
+pers-f37	Z1	Wer hat die Unterweisung noch nicht gemacht?
+lohn-f20	Z1	Bei wem ist die Lohnabrechnung schon angekommen?
+sys-f4	Z1	Wer war heute noch gar nicht im System drin?
+kom-f1	Z1	Wer hat gestern im Chat von Übungstal geschrieben?
+sm-f5	Z1	Hat die Einsatzleitung sich zu meiner Anfrage gemeldet?
+fg-f6	Z1	Welcher Fahrer hat die Fahrt noch nicht bestätigt?
+sys-f1	Z1	Läuft alles rund?
+sys-f1	Z1	Systemzustand
+sys-f1	Z1	Irgendwelche Störungen?
+sys-f1	Z1	Server ok
+sys-f1	Z1	Technik in Ordnung?
+sys-f1	Z1	App gesund?
+sys-f1	Z1	Klappt die Sicherung
+sys-f1	Z1	Fehlermeldungen heute?
+sys-f1	Z1	Verbindung zur Datenbank gut?
+sys-f1	Z1	Alles grün bei der Technik
+sys-f1	Z1	Bei mir lädt seit zehn Minuten nichts mehr, liegt das an meinem Handy oder hat das System ein Problem?
+sys-f1	Z1	Drei Leute haben angerufen, dass die App bei ihnen abstürzt, ist da gerade etwas kaputt?
+sys-f1	Z1	Bevor ich die Lohnabrechnung anstoße, will ich wissen, ob technisch alles in Ordnung ist.
+sys-f1	Z1	Letzte Nacht war Stromausfall im Rechenzentrum, haben wir davon etwas abbekommen?
+sys-f1	Z1	Der Bildschirm ruckelt so komisch, gibt es irgendwo Fehler im Hintergrund?
+sys-f1	Z1	Ich bin kein Techniker, sag mir einfach, ob unsere Software gerade sauber läuft oder nicht.
+sys-f1	Z1	Seit dem Update traue ich dem Ganzen nicht, wie steht es um die Stabilität?
+sys-f1	Z1	Wenn etwas hängt, will ich es vor den Mitarbeitern wissen, also gibt es aktuell Ausfälle?
+sys-f1	Z1	Die Seite brauchte eben ewig, ist der Server überlastet oder was ist da los?
+sys-f1	Z1	Muss ich mir um die Technik Sorgen machen oder ist alles im grünen Bereich?
+sys-f1	Z1	äh is das system grade kaputt oder was
+sys-f1	Z1	sag ma läuft die app bei allen oder nur bei mir nich
+sys-f1	Z1	du da kommt dauernd n fehler is da was
+sys-f1	Z1	ja ähm gehts dem server gut
+sys-f1	Z1	also bei mir dreht sich nur so n kreis is was ausgefallen
+sys-f1	Z1	moment is das internet oder is das die app
+sys-f1	Z1	hat die technik heute schon fehler gemeldet
+sys-f1	Z1	äh funktioniert alles seit dem update
+sys-f1	Z1	wie viele fehler hats heute gegeben im system
+sys-f1	Z1	läuft das programm sauber will ich nur wissen
+sys-f1	Z1	Löppt dat System orrer is wat twei?
+sys-f1	Z1	Laaft's System oder is wos hi?
+sys-f1	Z1	Lauft's System oder isch ebbes hee?
+sys-f1	Z1	Läuf dat System ov es jet kapott?
+sys-f1	Z1	Looft det System oder is wat im Eimer?
+sys-f1	Z1	Laaft es System oder is ebbes kabutt?
+sys-f1	Z1	Läuft'n das System oder is was hinüber?
+sys-f1	Z1	System gut oder kaputt?
+sys-f1	Z1	App bei uns funktioniert, ja?
+sys-f1	Z1	Computer Problem heute, was ist?
+sys-f2	Z1	Was wurde beim letzten Update alles umgestellt?
+sys-f4	Z1	Wer ist gerade im System angemeldet?
+sm-f6	Z1	Ist die künstliche Intelligenz eingeschaltet?
+zw-f4	Z1	Welcher Ablauf steht seit Tagen still?
+sys-f5	Z1	Wo passen unsere Daten nicht zusammen?
+sys-f20	Z1	Warum kommt Bruno nicht in die App, hat er ein Konto?
+koo-f21	Z1	Gab es heute irgendeinen Zwischenfall im Betrieb?
+fz-f8	Z1	Welche Autos sind gerade kaputt in der Werkstatt?
+mat-f8	Z1	Welche Geräte sind kaputt gemeldet?
+zw-f3	Z1	Was macht der Zwilling gerade von selbst?
+sys-f2	Z1	Was ist neu hier
+sys-f2	Z1	Letzte Umstellungen?
+sys-f2	Z1	Änderungen am System
+sys-f2	Z1	Seit gestern anders?
+sys-f2	Z1	Update gelaufen?
+sys-f2	Z1	Was wurde umgestellt
+sys-f2	Z1	Neue Einstellungen seit gestern
+sys-f2	Z1	Systemprotokoll von gestern
+sys-f2	Z1	Hat jemand was verstellt?
+sys-f2	Z1	Was sieht anders aus
+sys-f2	Z1	Gestern sah die Startseite noch anders aus, was habt ihr denn über Nacht verändert?
+sys-f2	Z1	Ich finde einen Knopf nicht mehr, was ist seit gestern alles umgebaut worden?
+sys-f2	Z1	Bevor ich die Kollegen einweise, möchte ich wissen, was sich in der Software seit gestern getan hat.
+sys-f2	Z1	Einer hat an den Einstellungen gedreht, da bin ich mir sicher, was wurde denn seit gestern verändert?
+sys-f2	Z1	Für die Dokumentation brauche ich alle Systemänderungen der letzten vierundzwanzig Stunden.
+sys-f2	Z1	Ich war gestern nicht da, was muss ich über Neuerungen im Programm wissen?
+sys-f2	Z1	Plötzlich fragt die App nach Dingen, die sie früher nie gefragt hat, was ist da passiert seit gestern?
+sys-f2	Z1	Kannst du mir auflisten, welche Werte in der Verwaltung des Systems seit gestern anders gesetzt sind?
+sys-f2	Z1	Die Leute rufen an und sagen, es sieht alles neu aus, was genau ist denn neu?
+sys-f2	Z1	Unser Administrator hat gestern Abend noch gearbeitet, was hat er im System angepasst?
+sys-f2	Z1	äh was habt ihr n da geändert seit gestern
+sys-f2	Z1	sag ma war da n update oder warum is das anders
+sys-f2	Z1	du gestern gings noch was is jetzt anders
+sys-f2	Z1	ja ähm was wurde umgestellt in der app
+sys-f2	Z1	also irgendwas is anders seit gestern was denn
+sys-f2	Z1	moment wo is das menü hin habt ihr was geändert
+sys-f2	Z1	gabs was neues im programm seit gestern
+sys-f2	Z1	äh wer hat da was verändert an der app und was
+sys-f2	Z1	was habt ihr gestern abend da noch gemacht am system
+sys-f2	Z1	seit achtzehn uhr gestern was is da anders geworden
+sys-f2	Z1	Wat hett sik siet güstern in't System ännert?
+sys-f2	Z1	Wos hod si seit gestern im System g'ändert?
+sys-f2	Z1	Was hot sich seit geschdern em System g'ändert?
+sys-f2	Z1	Wat hät sich zick jestere em System jeändert?
+sys-f2	Z1	Wat hat sich'n seit jestern im System jeändert?
+sys-f2	Z1	Was hot sich dann seit gestern im System geännert?
+sys-f2	Z1	Was hat'n sich seit gestern im System geändert, nu?
+sys-f2	Z1	Seit gestern App ist anders, warum?
+sys-f2	Z1	Was neu gemacht in Programm gestern?
+sys-f2	Z1	System geändert, was genau bitte?
+sys-f8	Z1	Wer hat gestern an den Berechtigungen gedreht?
+dok-f3	Z1	Welche Dateien hat gestern jemand bearbeitet?
+dok-f20	Z1	Wer hat heute Daten geändert?
+plan-f10	Z1	Welche Schicht ist seit gestern verschoben?
+sys-f1	Z1	Funktioniert nach dem Update noch alles?
+zw-f2	Z1	Was hat der Zwilling heute von allein geändert?
+koo-f21	Z1	Was ist heute Wichtiges passiert?
+kom-f1	Z1	Was haben die Leute seit gestern in den Chat geschrieben?
+mat-f23	Z1	Was wurde im Lager zuletzt eingebucht?
+lohn-f13	Z1	Warum ist der Lohn von Joris anders als letzten Monat?
+sys-f3	Z1	Teamleiter, was darf der?
+sys-f3	Z1	Befugnisse der Rollen
+sys-f3	Z1	Darf Büro Daten löschen?
+sys-f3	Z1	Rollenübersicht bitte
+sys-f3	Z1	Was sieht der Fuhrpark
+sys-f3	Z1	Berechtigungen Einsatzleitung
+sys-f3	Z1	Kann QM bearbeiten?
+sys-f3	Z1	Zugriff vom Materiallager
+sys-f3	Z1	Rechte je Profil
+sys-f3	Z1	Was kann ein Mitarbeiter sehen
+sys-f3	Z1	Wir stellen jemanden fürs Büro ein, und ich will wissen, was er mit diesem Profil alles machen könnte.
+sys-f3	Z1	Der Datenschutzbeauftragte fragt, welche Rolle bei uns was einsehen und ändern darf.
+sys-f3	Z1	Ein Einsatzleiter hat sich beschwert, dass er etwas nicht öffnen kann, wozu ist er denn überhaupt berechtigt?
+sys-f3	Z1	Bevor ich Oda zur Teamleiterin mache, erklär mir, welche Möglichkeiten sie dann im System bekommt.
+sys-f3	Z1	Ich bringe die Profile immer durcheinander, was unterscheidet die Verwaltung von der Lohnabteilung beim Zugriff?
+sys-f3	Z1	Soll der Praktikant das Büroprofil bekommen, oder kann er damit schon zu viel anstellen?
+sys-f3	Z1	Kann jemand vom Materiallager eigentlich auch Pläne ansehen oder nur seine Artikel?
+sys-f3	Z1	Für unser Handbuch brauche ich eine Aufstellung, welches Profil welche Bereiche öffnen darf.
+sys-f3	Z1	Mir ist nicht klar, ob ein Fuhrparkleiter auch Führerscheine eintragen darf, was gehört zu seiner Rolle?
+sys-f3	Z1	Der Chef sieht natürlich alles, aber was bekommt denn ein normaler Teamleiter zu Gesicht?
+sys-f3	Z1	äh was darf n so n teamleiter eigentlich
+sys-f3	Z1	sag ma kann der vom lager auch in den plan reingucken
+sys-f3	Z1	du welche rolle darf was hier drin
+sys-f3	Z1	ja ähm die einsatzleitung was kann die alles machen
+sys-f3	Z1	also wenn ich jemand büro gebe was kann der dann
+sys-f3	Z1	moment darf das qm auch sachen löschen oder nur lesen
+sys-f3	Z1	was sieht n ein einfacher mitarbeiter in der app
+sys-f3	Z1	äh der fuhrpark was hat der für rechte
+sys-f3	Z1	welche drei rollen dürfen denn am meisten
+sys-f3	Z1	kann n teamleiter die telefonnummern sehen oder nich
+sys-f3	Z1	Wat dröff een Teamleiter allens?
+sys-f3	Z1	Wos derf a Teamleiter ois?
+sys-f3	Z1	Was derf en Teamleiter älles?
+sys-f3	Z1	Wat darf ene Einsatzleiter all?
+sys-f3	Z1	Wat darf'n so'n Teamleiter allet?
+sys-f3	Z1	Was derf dann en Einsatzleiter alles?
+sys-f3	Z1	Was darf'n das Büro alles machen, nu?
+sys-f3	Z1	Teamleiter darf machen was?
+sys-f3	Z1	Welche Rolle kann was sehen?
+sys-f3	Z1	Büro Profil hat welche Erlaubnis?
+sys-f7	Z1	Wer kann bei uns die Gehälter einsehen?
+sys-f8	Z1	Wer hat Dario mehr Zugriff gegeben?
+sys-f20	Z1	Welche Rolle hat Dario im System?
+nb-f13	Z1	Welche Rolle darf den Dienstplan ändern?
+pers-f13	Z1	Wer im Büro kümmert sich um die Schulungen?
+sys-f6	Z1	Wie viele Leute haben bei uns einen Zugang?
+sys-f9	Z1	Wie selbstständig darf der Zwilling beim Planen sein?
+pers-f14	Z1	Wie viele Leute haben den Sakra-Schein?
+zw-f3	Z1	Was darf der Zwilling gerade ohne Rückfrage tun?
+pers-f12	Z1	Welche Mitarbeiter sind Ersthelfer?
+sys-f4	Z1	Wer war drin
+sys-f4	Z1	Logins heute
+sys-f4	Z1	Ist Elif online
+sys-f4	Z1	Anmeldungen des Tages
+sys-f4	Z1	Wer nutzt die App
+sys-f4	Z1	Zuletzt aktiv wer?
+sys-f4	Z1	Hat sich Piet eingeloggt
+sys-f4	Z1	Heute schon jemand da?
+sys-f4	Z1	Besucher im System
+sys-f4	Z1	Wer hängt gerade am Rechner
+sys-f4	Z1	Ich vermute, dass einige die App seit Tagen nicht aufmachen, wer hat sich denn heute überhaupt blicken lassen?
+sys-f4	Z1	Der Datenschutz will eine Liste, welche Benutzer sich heute eingewählt haben.
+sys-f4	Z1	Gegen Mitternacht war angeblich jemand im System, wer könnte das gewesen sein?
+sys-f4	Z1	Bruno sagt, er arbeitet von zu Hause, war er heute denn auch wirklich angemeldet?
+sys-f4	Z1	Bevor wir den Server neu starten, will ich wissen, wer gerade noch damit arbeitet.
+sys-f4	Z1	Wir haben die App letzte Woche eingeführt, welche Leute haben sie heute benutzt?
+sys-f4	Z1	Ich kann Oda telefonisch nicht erreichen, war sie heute schon im Programm?
+sys-f4	Z1	Früher haben sich morgens immer zwanzig Leute eingewählt, wer war es denn heute?
+sys-f4	Z1	Mich interessiert, ob die Teamleiter heute reingeschaut haben, wer von ihnen war eingeloggt?
+sys-f4	Z1	Wenn heute Feiertag ist, dürfte ja keiner drin gewesen sein, oder wer war es doch?
+sys-f4	Z1	äh wer war n heute so alles eingeloggt
+sys-f4	Z1	sag ma war der linus heute schon drin
+sys-f4	Z1	du wer is n jetzt grade online
+sys-f4	Z1	ja ähm wie viele ham sich heute angemeldet und wer
+sys-f4	Z1	also wer hat heute die app aufgemacht
+sys-f4	Z1	moment die ida war die heute im system
+sys-f4	Z1	wann hat sich der joris das letzte mal angemeldet
+sys-f4	Z1	äh wer war als letztes drin
+sys-f4	Z1	hat sich heut überhaupt schon wer eingewählt
+sys-f4	Z1	seit sieben uhr früh wer war da alles angemeldet
+sys-f4	Z1	Wokeen weer hüüt anmellt?
+sys-f4	Z1	Wer hod si heid ois o'gmeldt?
+sys-f4	Z1	Wer isch heit alles drin gwä?
+sys-f4	Z1	Wä wor hück all enjelogg?
+sys-f4	Z1	Wer war'n heute allet drinne im System?
+sys-f4	Z1	Wer hot sich dann heit all aagemeldt?
+sys-f4	Z1	Wer war'n heide so alles drinne?
+sys-f4	Z1	Wer heute angemeldet, zeigen?
+sys-f4	Z1	Heute wer war in App?
+sys-f4	Z1	Letzte Mal Login von Arvid wann?
+plan-f22	Z1	Wer hat sich heute auf der Baustelle zum Dienst gemeldet?
+sys-f20	Z1	Hat Ida überhaupt ein Benutzerkonto?
+sys-f6	Z1	Wie viele Benutzer haben wir insgesamt?
+plan-f1	Z1	Wer arbeitet heute draußen?
+dok-f20	Z1	Wer hat heute an einem Dokument gearbeitet?
+sys-f8	Z1	Wer hat dem Neuen die Berechtigung gegeben?
+kom-f20	Z1	Wer hat meine Mitteilung noch nicht angeklickt?
+pers-f10	Z1	Wer hat neu bei uns angefangen?
+plan-f46	Z1	Wer war diese Woche zu spät auf der Baustelle?
+sys-f1	Z1	Gab es heute Ausfälle in der App?
+sys-f5	Z1	Stimmen die Daten?
+sys-f5	Z1	Angaben, die sich beißen
+sys-f5	Z1	Was passt nicht zusammen
+sys-f5	Z1	Datenmüll zeigen
+sys-f5	Z1	Doppelte Einträge irgendwo?
+sys-f5	Z1	Unstimmige Angaben
+sys-f5	Z1	Datenqualität prüfen
+sys-f5	Z1	Karteileichen vorhanden?
+sys-f5	Z1	Verschiedene Werte für dasselbe?
+sys-f5	Z1	Fehlerhafte Stammdaten
+sys-f5	Z1	Auf dem Papier steht eine andere Hausnummer als im Programm, gibt es noch mehr solche Unterschiede?
+sys-f5	Z1	Bevor wir die Daten an den Steuerberater geben, will ich wissen, wo sich etwas widerspricht.
+sys-f5	Z1	Zwei Baustellen haben fast denselben Namen, sind da vielleicht noch andere Sachen zweimal angelegt?
+sys-f5	Z1	Mir ist aufgefallen, dass ein Vertrag vor dem Eintritt endet, wo sind sonst noch so unlogische Angaben?
+sys-f5	Z1	Beim Umzug von der alten Tabelle ist bestimmt etwas schiefgegangen, welche Einträge sind unstimmig?
+sys-f5	Z1	Ich will den Datenbestand aufräumen, wo fange ich an, also was ist mehrfach vorhanden oder falsch?
+sys-f5	Z1	An der einen Stelle steht aktiv und an der anderen ausgeschieden, wo gibt es solche Fälle?
+sys-f5	Z1	Damit die Auswertung stimmt, darf nichts zweimal drinstehen, ist das so oder findest du etwas?
+sys-f5	Z1	Die Prüfer mögen es gar nicht, wenn Angaben voneinander abweichen, wo ist das bei uns der Fall?
+sys-f5	Z1	Ich trau den Stammdaten nicht so recht, zeig mir bitte alles, was sich gegenseitig ausschließt.
+sys-f5	Z1	äh sind da daten doppelt drin
+sys-f5	Z1	sag ma passt das alles zusammen was da drinsteht
+sys-f5	Z1	du da steht was anderes als hier gibts das öfter
+sys-f5	Z1	ja ähm wo sind denn widersprüche in den daten
+sys-f5	Z1	also irgendwas is zweimal angelegt glaub ich was denn
+sys-f5	Z1	moment hier steht mai und da steht juni wo is das noch so
+sys-f5	Z1	gibts falsche oder doppelte sachen im system
+sys-f5	Z1	äh wie viele datenfehler ham wir
+sys-f5	Z1	was müssen wir da aufräumen bei den daten
+sys-f5	Z1	stimmen die stammdaten oder is da was faul
+sys-f5	Z1	Wat passt in uns Daten nich tosamen?
+sys-f5	Z1	Wo san Daten doppelt oder passn ned zam?
+sys-f5	Z1	Wo passet d'Date net zamma?
+sys-f5	Z1	Wo passe de Date nit zesamme?
+sys-f5	Z1	Wo beißt sich'n wat in unsre Daten?
+sys-f5	Z1	Wo stimme dann die Date net iwwerei?
+sys-f5	Z1	Wo passen'n die Daten ni zusamm?
+sys-f5	Z1	Daten falsch oder zwei Mal, wo?
+sys-f5	Z1	Information nicht gleich, zeigen wo?
+sys-f5	Z1	Gleiche Sache zwei Mal gespeichert, welche?
+sys-f21	Z1	Ist ein Mitarbeiter bei uns zweimal angelegt?
+sys-f21	Z1	Steht Linus Tannreich doppelt in der Liste?
+nb-f9	Z1	Welcher Tankbeleg wurde zweimal eingereicht?
+nb-f14	Z1	Welche Angaben fehlen bei uns noch?
+plan-f21	Z1	Wer ist am selben Tag zweimal eingeplant?
+sm-f13	Z1	Welche Sachen gehören noch zu keiner Baustelle?
+sys-f2	Z1	Welche Einstellungen wurden seit gestern geändert?
+qm-f1	Z1	Welche Abweichungen sind noch nicht erledigt?
+fuel-f5	Z1	Was kommt dir beim Kraftstoff komisch vor?
+pers-f35	Z1	Welche Angaben fehlen in der Akte von Arvid?
+sys-f6	Z1	Kontenzahl?
+sys-f6	Z1	Anzahl Zugänge
+sys-f6	Z1	Benutzer insgesamt
+sys-f6	Z1	Wie viele Accounts
+sys-f6	Z1	Summe aller Nutzer
+sys-f6	Z1	Wie groß ist unsere Nutzerliste
+sys-f6	Z1	Zugänge zählen
+sys-f6	Z1	Aktive Konten, Anzahl
+sys-f6	Z1	Menge der Logins
+sys-f6	Z1	Wie viele dürfen rein
+sys-f6	Z1	Wir zahlen den Vertrag pro Person, die sich einloggen kann, wie viele sind das bei uns?
+sys-f6	Z1	Für die Statistik an die Zentrale brauche ich die Zahl der eingerichteten Benutzer.
+sys-f6	Z1	Beim letzten Zählen waren es vierzig Zugänge, wie viele sind es inzwischen?
+sys-f6	Z1	Nicht jeder Mitarbeiter hat einen Zugang, aber wie viele haben denn einen?
+sys-f6	Z1	Bevor ich neue Lizenzen kaufe, will ich wissen, wie viele Benutzerkonten es schon gibt.
+sys-f6	Z1	Ein paar Zugänge haben wir stillgelegt, wie viele sind danach noch übrig?
+sys-f6	Z1	Der Prüfer will nur eine Zahl hören, nämlich wie viele Leute Zugriff auf das Programm haben.
+sys-f6	Z1	Mich würde interessieren, ob wir schon über hundert Nutzer sind oder noch darunter.
+sys-f6	Z1	Wie viele Benutzer sind in der Verwaltung des Systems aktuell angelegt, Aushilfen eingerechnet?
+sys-f6	Z1	Das ist jetzt nicht dringend, aber wie viele Personen haben wir eigentlich freigeschaltet?
+sys-f6	Z1	äh wie viele konten ham wir n
+sys-f6	Z1	sag ma wie viele leute können sich da anmelden
+sys-f6	Z1	du wie viele zugänge sind das insgesamt
+sys-f6	Z1	ja ähm zahl der benutzer hätt ich gern
+sys-f6	Z1	also sind das jetzt fünfzig accounts oder mehr
+sys-f6	Z1	moment wie viele leute ham bei uns so n login
+sys-f6	Z1	wie viele ham wir freigeschaltet bis jetzt
+sys-f6	Z1	äh wie viele nutzer sind da angelegt
+sys-f6	Z1	zähl ma die konten durch wie viele sinds
+sys-f6	Z1	gibts mehr als sechzig benutzer bei uns
+sys-f6	Z1	Wo veel Konten hebbt wi?
+sys-f6	Z1	Wia vui Leit ham bei uns an Zugang?
+sys-f6	Z1	Wia viel Zugäng hemmer eigentlich?
+sys-f6	Z1	Wie vill Konte han mer dann?
+sys-f6	Z1	Wie ville Konten ham wa'n?
+sys-f6	Z1	Wie viel Konte hawwe mer dann?
+sys-f6	Z1	Wie viele Zugänge ham'n mir eigentlich?
+sys-f6	Z1	Wie viel Benutzer gibt in System?
+sys-f6	Z1	Zahl von Konto, bitte sagen?
+sys-f6	Z1	Wie viele Leute haben Passwort bei uns?
+pers-f9	Z1	Wie viele Mitarbeiter arbeiten bei uns?
+sys-f20	Z1	Hat Joris einen eigenen Zugang?
+sys-f4	Z1	Wer hat sich seit heute früh eingeloggt?
+sys-f3	Z1	Welche Rechte bringt das Büroprofil mit?
+sys-f7	Z1	Welche Leute kommen an die Lohndaten ran?
+plan-f11	Z1	Auf wie vielen Baustellen sind wir diese Woche?
+pro-f7	Z1	Welcher Kunde gibt uns die meisten Aufträge?
+mat-f10	Z1	Wie viele Artikel stehen im Lager?
+pers-f14	Z1	Wie viele Leute können als SIPO arbeiten?
+sys-f21	Z1	Sind Leute zweimal erfasst?
+sys-f7	Z1	Wer sieht Gehälter
+sys-f7	Z1	Lohnzugriff bei wem?
+sys-f7	Z1	Einsicht in Löhne
+sys-f7	Z1	Wer kommt ans Geld ran
+sys-f7	Z1	Kann Bruno Lohn sehen
+sys-f7	Z1	Lohnabteilung, wer hat Zutritt?
+sys-f7	Z1	Vertrauliche Zahlen, für wen sichtbar?
+sys-f7	Z1	Gehaltsliste, wer darf ran
+sys-f7	Z1	Wer liest die Abrechnungen
+sys-f7	Z1	Zugriff auf Lohndaten
+sys-f7	Z1	Im Aufenthaltsraum wurde über einen Stundensatz geredet, wer kann so etwas bei uns überhaupt nachschauen?
+sys-f7	Z1	Der Betriebsrat will wissen, welche Personen Einblick in die Abrechnungen der Kollegen haben.
+sys-f7	Z1	Ich möchte nicht, dass jeder im Büro mein Gehalt kennt, wer kann es sich denn anzeigen lassen?
+sys-f7	Z1	Bevor ich die Lohnzahlen hochlade, sag mir, wer sie danach öffnen könnte.
+sys-f7	Z1	Wir haben einen neuen Kollegen in der Verwaltung, kommt der jetzt auch an die Löhne?
+sys-f7	Z1	Datenschutz ist bei uns ein großes Thema, wer hat denn Zugang zu dem, was die Leute verdienen?
+sys-f7	Z1	Früher konnte jeder Teamleiter die Verdienste sehen, ist das immer noch so oder wer darf das heute?
+sys-f7	Z1	Elif hat mich gestern auf eine Gehaltszahl angesprochen, darf sie so etwas überhaupt einsehen?
+sys-f7	Z1	Außer dem Chef und dem Lohnbüro sollte da niemand reinkommen, stimmt das?
+sys-f7	Z1	Zeig mir die Namen aller, für die der Bereich mit den Löhnen offen steht.
+sys-f7	Z1	äh wer kann n da die löhne sehen
+sys-f7	Z1	sag ma sieht der teamleiter was ich verdien
+sys-f7	Z1	du wer hat n zugriff auf den lohn bei uns
+sys-f7	Z1	ja ähm die abrechnungen wer darf da reingucken
+sys-f7	Z1	also darf die einsatzleitung das gehalt sehen ja oder nein
+sys-f7	Z1	moment wie viele leute können da an die löhne ran
+sys-f7	Z1	wer außer der lohnabteilung sieht das noch
+sys-f7	Z1	äh kann die ida meine abrechnung aufmachen
+sys-f7	Z1	die gehälter ähm für wen sind die sichtbar
+sys-f7	Z1	wer darf wissen was einer kriegt bei uns
+sys-f7	Z1	Wokeen dröff de Löhn sehn?
+sys-f7	Z1	Wer derf bei uns an Lohn ooschaugn?
+sys-f7	Z1	Wer derf dr Lohn vo de Leit agucka?
+sys-f7	Z1	Wä darf sich dä Lohn aanluure?
+sys-f7	Z1	Wer darf'n sich die Löhne ankieken?
+sys-f7	Z1	Wer derf dann de Lohn sehe?
+sys-f7	Z1	Wer darf'n sich'n Lohn angucken bei uns?
+sys-f7	Z1	Lohn sehen darf wer?
+sys-f7	Z1	Wer hat Erlaubnis für Gehalt gucken?
+sys-f7	Z1	Mein Geld Information, wer kann sehen?
+sys-f3	Z1	Was darf jemand aus der Lohnabteilung alles?
+sys-f8	Z1	Wer hat dem Teamleiter den Zugriff auf den Lohn gegeben?
+lohn-f31	Z1	Welchen Stundensatz bekommt Bruno?
+lohn-f30	Z1	Was zahlen wir insgesamt an Löhnen im Monat?
+lohn-f20	Z1	Wer hat seine Lohnabrechnung schon erhalten?
+nb-f13	Z1	Welches Profil darf am Plan schreiben?
+lohn-f16	Z1	Wessen Lohn wartet noch auf die Freigabe?
+sys-f20	Z1	Welches Konto hat die neue Kollegin Oda?
+lohn-f14	Z1	Wie viel steht auf der Abrechnung von Enno?
+pers-f13	Z1	Wer ist bei uns für die Lohnfragen zuständig?
+sys-f8	Z1	Rechte geändert, von wem?
+sys-f8	Z1	Wer gab Zugriff
+sys-f8	Z1	Berechtigung erteilt durch?
+sys-f8	Z1	Protokoll der Rechte
+sys-f8	Z1	Wer nahm Dario die Rechte
+sys-f8	Z1	Freischaltung von wem
+sys-f8	Z1	Letzte Rechteänderung?
+sys-f8	Z1	Wer war an den Rollen
+sys-f8	Z1	Zugriff entzogen, wer war's
+sys-f8	Z1	Wer machte ihn zum Admin
+sys-f8	Z1	Linus konnte gestern noch alles öffnen und heute nicht mehr, wer hat ihm das weggenommen?
+sys-f8	Z1	Auf einmal hat ein Teamleiter viel mehr Knöpfe als vorher, wer hat das veranlasst?
+sys-f8	Z1	Für die Revision muss ich belegen, welcher Administrator zuletzt Zugriffe vergeben hat.
+sys-f8	Z1	Ich hab das nicht genehmigt, also wer hat dem Aushilfsfahrer die Berechtigung gegeben?
+sys-f8	Z1	Jemand hat das Profil der Verwaltung umgestellt, ohne mich zu fragen, wer war das und wann?
+sys-f8	Z1	Bevor ich jemanden beschuldige, will ich schwarz auf weiß sehen, wer die Zugriffe angepasst hat.
+sys-f8	Z1	Oda darf plötzlich Rechnungen ansehen, und keiner will es gewesen sein, wer steht im Protokoll?
+sys-f8	Z1	Letzte Woche wurden angeblich drei Leute heraufgestuft, von wem denn eigentlich?
+sys-f8	Z1	Der Datenschutz fragt nach der Historie, wer hat wem wann etwas freigegeben im System?
+sys-f8	Z1	Seit Montag komm ich nicht mehr in den Fuhrpark, wer hat mich da ausgesperrt?
+sys-f8	Z1	äh wer hat n mir die rechte weggenommen
+sys-f8	Z1	sag ma wer hat da was umgestellt bei den berechtigungen
+sys-f8	Z1	du der bruno darf jetzt alles wer hat das gemacht
+sys-f8	Z1	ja ähm die rollen wer hat die zuletzt geändert
+sys-f8	Z1	also ich wars nich wer hat ihm das freigegeben
+sys-f8	Z1	moment seit wann darf die das und wer hats erlaubt
+sys-f8	Z1	wer hat da gestern an den zugriffen was gemacht
+sys-f8	Z1	äh wer hat den enno zum admin gemacht
+sys-f8	Z1	kann man sehen wer die rechte vergeben hat
+sys-f8	Z1	da hat einer dran rumgespielt an den rechten wer
+sys-f8	Z1	Wokeen hett de Rechten ännert?
+sys-f8	Z1	Wer hod de Rechte umgstellt?
+sys-f8	Z1	Wer hot an dene Recht rumgschraubt?
+sys-f8	Z1	Wä hät de Räächte jeändert?
+sys-f8	Z1	Wer hat'n an den Rechten rumjefummelt?
+sys-f8	Z1	Wer hot dann die Rechte geännert?
+sys-f8	Z1	Wer hat'n da an den Rechten gedreht?
+sys-f8	Z1	Rechte weg, wer hat gemacht?
+sys-f8	Z1	Wer hat Erlaubnis geben zu Piet?
+sys-f8	Z1	Zugang geändert, welche Person?
+sys-f3	Z1	Was darf die Rolle Verwaltung überhaupt?
+sys-f7	Z1	Welche Personen können Lohndaten öffnen?
+sys-f2	Z1	Was wurde seit gestern am System umgebaut?
+dok-f20	Z1	Wer hat heute in den Daten etwas angefasst?
+sys-f4	Z1	Wann war der Administrator zuletzt eingeloggt?
+plan-f10	Z1	Was wurde seit gestern am Einsatzplan geändert?
+dok-f3	Z1	Wer hat gestern die Akte geändert?
+sys-f20	Z1	Welche Rolle ist bei Piet eingetragen?
+nb-f6	Z1	Welche Anträge habe ich heute genehmigt?
+sys-f9	Z1	Auf welche Stufe ist der Zwilling bei der Planung gestellt?
