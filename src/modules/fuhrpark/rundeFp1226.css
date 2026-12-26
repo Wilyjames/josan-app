@@ -14,3 +14,10 @@
 @media screen and (max-width: 700px) {
   .shell .content [data-anker="fzbedarf"]:not(#_) .kf-lt-betraege > .kf-lt-b > b { font-size: var(--fs-md); line-height: 1.375rem; white-space: nowrap; }
 }
+/* 26.12. · COORD : am Telefon steht der Vorschlag neben dem Namen ; Kennzeichen, Grund und « Zuordnen » untereinander, ganz im Bild. */
+@media screen and (max-width: 620px) {
+  .shell .content [data-anker="fzbedarf-woche"] .tbl.gleit-tbl:not(#_):not(#_) > tbody > tr > td[data-vorn] { width: 10.5rem; min-width: 10.5rem; max-width: 10.5rem; white-space: normal; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl.gleit-tbl:not(#_):not(#_) td[data-vorn] [data-fahrzeug] { display: flex; flex-direction: column; align-items: flex-start; gap: .375rem; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl.gleit-tbl:not(#_):not(#_) td[data-vorn] [data-fahrzeug] + [data-fahrzeug] { margin-top: .625rem; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl.gleit-tbl:not(#_):not(#_) td[data-vorn] [data-fahrzeug] > button { min-height: 2.75rem; }
+}
