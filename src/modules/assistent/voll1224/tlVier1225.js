@@ -88,6 +88,8 @@ export function tlVier(z) {
   if (ort && !wer && nimm(`^(?:vielen\\s+)?danke?\\s+(?:ans?|an\\s+das|an\\s+die)\\s+(?:ganze\\s+)?(?:team|leute|jungs|alle)\\s+(?:in|von|auf)\\s+${ortRe}(?:\\s+(für\\s+.{3,}))?$`)) return `Gib dem Team in ${ort} Bescheid: Danke${m[1] ? ` ${m[1]}` : ""}`;
   if (!wer && nimm("^(?:wir\\s+)?brauchen?\\s+(?:dringend\\s+|noch\\s+)*(diesel|benzin|kraftstoff|sprit)\\s+für\\s+(?:den|die|das)\\s+(\\p{L}{4,}(?:\\s+\\d+)?)$")) return EL(`${gross(m[1].toLowerCase())} für ${/^(?:bagger|kran|kombi|bus|generator|radlader|stapler|wagen)/iu.test(m[2]) ? "den " : ""}${gross(m[2])} fehlt`, "der Kraftstoffabteilung");
 
+  if (!wer && !ort && nimm("^(?:(?:das|der|die|ein|eine|mein|unser)\\s+)?(?:funkgerät|bohrmaschine|leiter|handlampe|warnleuchte|rottenwarngerät|akku|kabel|aggregat)\\s+(?:ist|geht)\\s+(?:kaputt|defekt|hin)$")) return EL(gross(s), "der Materialwirtschaft");
+
   //  Fahren oder übernachten
   if (nimm("^(?:vergleich\\p{L}*\\s+|was\\s+ist\\s+billiger\\s*[,:]?\\s*)?(?:fahren|fahrt|pendeln)\\s+(?:oder|und|gegen)\\s+(?:hotel|unterkunft|übernachten|zimmer|pension)\\b[\\s,:]*(.*)$")) {
     const w = m[1], L = /(\d+)\s*(?:leute|personen|mann)/iu.exec(w), K = /(\d+)\s*(?:km|kilometer)/iu.exec(w), T = /(\d+)\s*(?:tage?|nächte?)/iu.exec(w), P = /(\d+(?:,\d\d)?)\s*(?:euro|€)/iu.exec(w);
