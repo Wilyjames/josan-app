@@ -74,6 +74,9 @@ export const ZEILEN = [
   // S2 26.12 (335 Fragen der Leitung noch einmal gespielt)
   ["koo-f7", ["plusstunden|minusstunden|plus stunden|minus stunden|uberstundenkonto", "meisten|bei uns|bei den leuten"], "PERSON|lass\\w*|buch\\w*|trag|ausgleichen|auszahlen", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #azk" }],
   ["koo-f7", ["zweitschlussel|zweitschlusel|ersatzschlussel|zweiter schlussel|zweiten schlussel"], "HAUS|haus|wohnung|pension|unterkunft|zimmer", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #zweitschluessel" }],
+  ["koo-f7", ["wer", "wohnt|wohnen|wohnd", "weitesten|weitestn|weiteste"], "HAUS|haus|unterkunft|pension", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #weitesterweg" }],
+  // S2 26.12 : die Leitung bekommt den Betrag der Statistik ; das Lager (mat-f22) nannte nur, was hinausging (16 statt 1.128)
+  ["wi-f35", ["material\\w*|materialkosten", "kostet|gekostet|kosten|ausgegeben|materialkosten"], "PERSON|ORT|KUNDE|wie viel material|wieviel material|lager\\w*|wert|stuck|artikel|leih\\w*|miet\\w*|verlust\\w*|verloren|psa|projekt\\w*|bestell\\w*", { nur: ["chefin", "master", "qm", "teamleiter"], frage: true, zuerst: true, vor: true, statt: [/^.*$/u, (g) => `Wie hoch sind die Kosten für Material ${zeitTeil(g)}?`] }],
   ["koo-f7", ["wer", "weitesten|weitestn|weiteste|langsten|langste", "weg|anfahrt|anreise"], "HAUS|haus|unterkunft|wohnt", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #weitesterweg" }],
   ["koo-f7", ["kunde|kunden", "will|mochte|wollen|wunscht|verlangt", "mehr leute|mehr personal|mehr mann|mehr leut|mehr posten"], "", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #kundenwunsch" }],
   ["koo-f7", ["jemand vom kunden|einer vom kunden|kunde da|kundschaft da|kundenbesuch", "war|gewesen"], "rechnung\\w*|angebot\\w*|bezahlt", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #kundenbesuch" }],

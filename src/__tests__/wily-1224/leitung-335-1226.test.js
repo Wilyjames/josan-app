@@ -32,3 +32,9 @@ describe("zwei Fragen, und eine Berichtigung in der Antwort", () => {
   it("« und ist das bei uns ein Feiertag » bleibt bei der ersten", () => expect(zweiBitten("sag mir mal auf welchen wochentag fällt der dreikönigstag und ist das bei uns ein feiertag", o)).toBeNull());
   it("der falsche Name und der falsche Tag fehlen der Antwort nicht", () => { const l = (q, a) => (antwortLuecke(q, a, { welt: W, jetzt }) || {}).text || ""; expect(l("am siebten äh am achten januar brauchen wir da mehr leute", "Freitag, 08.01.2027: Es fehlt niemand.")).toBe(""); expect(l("bei test dorf nein quatsch muster stadt wie viel schichten kommen da noch", "Ab morgen auf Musterstadt Gbf 11 Schichten")).toBe(""); expect(l("hat sich der kunde von testdorf dieses jahr beschwert", "Es ist keine Reklamation offen.")).toBe(""); expect(l("wie viele leute sind in testdorf", "Heute arbeiten 11 Personen.")).toContain("Testdorf"); });
 });
+
+describe("dieselbe Frage, dieselbe Rechnung in jedem Profil", () => {
+  const ALLE = ["chefin", "teamleiter", "einsatzleiter", "projektmanager", "qm", "lohn", "verwaltung", "fuhrpark", "material", "statistiker", "lnb", "unterkunft", "kraftstoff"];
+  it.each(["wie viele nächte hat Alba gearbeitet", "was hat Enno letzte woche gemacht", "wer hat zwei schichten hintereinander", "wie viele schichten hatte Alba im november", "welche schicht ist die längste"])("%s", (q) => { for (const d of ALLE) expect(satz(q, d), d).toContain("plan-f50"); });
+  it.each([["fuhrpark", "Wer fährt am Montag den Kombi 3?"], ["material", "Was hat Enno an Material?"], ["unterkunft", "Wer wohnt am Montag in der Pension?"]])("%s : %s bleibt im eigenen Fach", (d, q) => expect(satz(q, d)).not.toContain("plan-f50"));
+});
