@@ -125,6 +125,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:ist_gilt_bestaetigt_1117": [["abschluss"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:ist_schritte_schreiben_1117": [["bestaetigung"],["planungsfaelle"],["unbestaetigt"],["zeitbefund"]],
   "lohn:klaerung_monat_real": [["lohn"]],
+  "lohn:konstat_monat_1226": [["abschluss"]],
   "lohn:krank_tag_antwort_1224": [["abschluss"],["antraege"],["bestaetigung"],["durchfuehrung"],["lohn"],["nachweis"],["planungsfaelle"],["unbestaetigt"],["zeitbefund"]],
   "lohn:ln_versionen_uez_schutz_1117": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["projekte"],["statistik"],["team-gruppen-meine"],["unterkunft"],["verwaltung"],["zeitbefund"],["zwilling-ma"]],
   "lohn:lnw_bis_2400": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["projekte"],["statistik"],["team-gruppen-meine"],["unterkunft"],["verwaltung"],["zeitbefund"],["zwilling-ma"]],

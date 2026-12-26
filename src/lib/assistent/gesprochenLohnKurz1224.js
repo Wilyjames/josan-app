@@ -14,7 +14,7 @@ const REGELN = [
   r("lohn-f22", /\bfeiertag\w*\b/, { vorn: "feiertag", wenn: (t) => /\bwer\b.*\b(?:arbeitet|arbeiten|schicht|dienst|eingeplant)\b/.test(t) }),
   r("lohn-f22", /\bsonntag\w*\b/, { vorn: "sonntag", wenn: (t) => /\bwer\b/.test(t) && /\b(?:gearbeitet|arbeitet|geschafft)\b/.test(t) }),
   r("lohn-f25", /\b(?:lohnfortzahlung|entgeltfortzahlung|fortzahlung|krankenkasse|sechs wochen|6 wochen)\b/, { rest: "#fortzahlung", wenn: (t, da) => da.person }),
-  r("lohn-f23", /\b(?:nacht|sonntags?|feiertags?|samstags?|uberstunden)?(?:zuschlag\w*|zulagen?)\b/, { rest: "#prozent", wenn: (t, da) => !da.person && /\b(?:prozent\w*|wie viel|wie hoch|was macht|satz|satze|hoehe)\b/.test(t) && !/\b(?:zusammen|insgesamt|bekommen|gezahlt|bezahlt|ausgezahlt|kosten|januar|februar|marz|april|juni|juli|august|september|oktober|november)\b/.test(t) }),
+  r("lohn-f23", /\b(?:nacht|sonntags?|feiertags?|samstags?|uberstunden)?(?:zuschlag\w*|zulagen?)\b/, { rest: "#prozent", wenn: (t, da) => !da.person && /\b(?:prozent\w*|wie viel|wie hoch|was macht|satz|satze|hoehe)\b/.test(t) && (/\bprozent/.test(t) || !/\b(?:zusammen|insgesamt|bekommen|gezahlt|bezahlt|ausgezahlt|kosten|zahlen wir|januar|februar|marz|april|mai|juni|juli|august|september|oktober|november|dezember)\b/.test(t)) }),
   r("koo-f7", /\b(?:fahrgeld\w*|fahrtgeld\w*|fahrkostenzuschuss)\b/, { rest: "fahrgeld", exakt: 1 }),
   r("koo-f7", /\b(?:weihnachtsgeld|einmalzahlung\w*|sonderzahlung\w*|bonus|pramie\w*|13 gehalt)\b/, { rest: "einmalzahlung", exakt: 1 }),
   r("lohn-f23", /\b(?:verpflegung\w*|vma|spesen\w*)\b/, { rest: "#vmatage", monat: 1, wenn: (t) => /\btage?n?\b/.test(t) }),

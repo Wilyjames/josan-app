@@ -8,7 +8,7 @@
 //  Monté par V2Selbst.jsx quand concept:v2_ecran_selbst_1217 ET concept:v2_selbst_faelle_1217 sont « an » (sinon : rien).
 //  Übung (nurLesen) : lecture seule, aucun bouton.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useTabellenRuf } from "../../../../lib/useTabellenRunde.js";
 import { tt } from "../../../../i18n.js";
 import { selbstPorten } from "../../../zwillingRegler/selbst/selbst.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
@@ -49,7 +49,7 @@ function Inhalt({ porten, nurLesen }) {
   const [meldung, setMeldung] = useState(null);   // { text, fehler?, rueck?: { bereich, stufe, name } }
   const listeRef = useRef(null);
 
-  const seiteLesen = async () => { try { setSeite(await P.lesen()); } catch { setSeite({ fehler: true }); } };
+  const seiteLesen = async () => { try { setSeite(await P.lesen()); } catch { setSeite({ fehler: true }); } }; useTabellenRuf(/^zwilling_(selbststaendigkeit|autonomie)$/, seiteLesen);
   useEffect(() => {
     let lebt = true;
     Promise.resolve(P.lesen()).then((r) => { if (lebt) setSeite(r); }, () => { if (lebt) setSeite({ fehler: true }); });

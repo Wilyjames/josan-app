@@ -1,0 +1,6 @@
+/* JUMEAU-2 26.12.2026 — Zusagen, die den Platz gewechselt haben oder nicht mehr im Plan stehen : ein Satz, ein Knopf. */
+.zn-block { display: grid; gap: 0; margin: 8px 0; color: var(--tinte); font-size: 14px; line-height: 21px; }
+.zn-zeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 16px; padding: 8px 0; border-top: 1px solid var(--linie-weich); }
+.zn-zeile > div { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; }
+.zn-zeile p { margin: 2px 0 0; color: var(--tinte-2, var(--tinte)); font-size: 13px; line-height: 19px; }
+@media (max-width: 640px) { .zn-zeile button { min-height: 44px; } }

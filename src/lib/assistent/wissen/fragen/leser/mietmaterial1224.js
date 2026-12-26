@@ -12,7 +12,7 @@ export const MIETMATERIAL = {
   "wi-f17": {
     titel: "Kosten des Mietmaterials", quelle: "Material (Mietmaterial: Preis und Nebenkosten, ohne Kaution)", braucht: ["mietmaterial"], darf: (d) => DARF.has(d), ansichtFrei: [...DARF],
     leser(x) {
-      const ziel = x.menu.includes("material") ? { view: "material" } : x.menu.includes("rentab") ? { view: "rentab" } : undefined;
+      const ziel = x.menu.includes("material") ? { view: "material", matSeg: "miete" } : x.menu.includes("rentab") ? { view: "rentab" } : undefined;
       const alle = liste(x.q.mietmaterial).filter((m) => !m.deletedAt && !(istArchiviert(m) && m.archiv.art === "storniert"));
       if (!alle.length) return satz("Es ist kein Mietmaterial eingetragen.", [], { ziel });
       const g = x.f.zeit.genannt, monat = g ? txt(zeitraum(x.f).von).slice(0, 7) : "", mitPreis = alle.filter((m) => Number(m.preis) > 0), ohne = alle.length - mitPreis.length;

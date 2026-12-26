@@ -6,7 +6,7 @@
 //  Stufe 0). « Zu den Vorschlägen » ouvre l'onglet Abläufe, où la Leitung dit Ja ou Nein — rien n'est décidé ici.
 //  Pièces premium du Zwilling (jetons de la maison, clair et sombre), de 390 à 2560 px ; aucun <select>, aucun champ date.
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { zuSchirm } from "../../suche/ziel.js";
@@ -42,7 +42,7 @@ export default function EreignisStartKarte({ lesen = ereignisStartsLesen, start 
   const darf = ereignisStartDarf(rolle);
   const [d, setD] = useState(start);
   const [alle, setAlle] = useState(false);
-  const laden = useCallback(async () => { setD(await lesen({ drole: rolle })); }, [lesen, rolle]);
+  const laden = useCallback(async () => { setD(await lesen({ drole: rolle })); }, [lesen, rolle]); useTabellenRuf(/^(netz_motor_|tagesbericht_netz_vorschlaege$|zwilling_ablauf_stufe$)/, laden, !!darf && !start);
   useEffect(() => {
     if (!darf || start) return undefined;
     let lebt = true;

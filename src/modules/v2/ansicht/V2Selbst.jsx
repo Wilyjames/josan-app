@@ -6,7 +6,7 @@
 //  Lectures et geste : les portes EXISTANTES de la page (selbst/selbst.js `selbstPorten` : lesen, heute, setzen) ; aucun
 //  geste nouveau. Stopp : Geschäftsführung seule (darf, vérifié aussi par le serveur). Données RÉELLES (pas une copie).
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { selbstPorten } from "../../zwillingRegler/selbst/selbst.js";
 import { v2SelbstAn } from "./schalter.js";
@@ -21,14 +21,14 @@ function Inhalt({ porten, nurLesen }) {
   const [heute, setHeute] = useState(null);
   const [vorher, setVorher] = useState({});
   const [laeuft, setLaeuft] = useState(null);
-  const [meldung, setMeldung] = useState(null);
+  const [meldung, setMeldung] = useState(null); const runde = useTabellenRunde(/^(zwilling_(selbststaendigkeit|auftraege)$|netz_motor_|tagesbericht_netz_vorschlaege$)/);   // 26.12 (echtzeit:tabellen_1226)
   const lesen = async () => { try { setD(await P.lesen()); } catch { setD({ fehler: true }); } };
   useEffect(() => {
     let lebt = true;
     Promise.resolve(P.lesen()).then((r) => { if (lebt) setD(r); }, () => { if (lebt) setD({ fehler: true }); });
     if (typeof P.heute === "function") Promise.resolve(P.heute()).then((r) => { if (lebt) setHeute(r); }, () => {});
     return () => { lebt = false; };
-  }, [P]);
+  }, [P, runde]);
   const m0 = useMemo(() => selbstZeilen(d, heute), [d, heute]);
   const m = m0 && nurLesen ? { ...m0, darf: false } : m0;   // Übung : lecture seule, aucun geste
   if (!d) return null;

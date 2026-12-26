@@ -5,7 +5,7 @@
 //  Réponses : Checkliste → team_anforderung_antworten ; Tausch an mich → team_tausch_antworten ;
 //  TS-02 (Antrag TS-1 « kollege ») → tauschKollegeAntwort, un refus exige son motif (n°220 : frage pflicht).
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react"; import { useTabellenRuf } from "../../lib/useTabellenRunde.js";
 import { anforderungenRepository } from "../anforderungen/anforderungen.js";
 import { tauschRepository } from "../anforderungen/tauschRepository.js";
 import { sonstigeAntraegeRepository } from "../antraege/repository.js";
@@ -59,7 +59,7 @@ export function useTeamFuerDich({ me = null, nurLesen = false, toast = null, tt 
       if (!tot) { setDaten(fuerDichStand([f, t, a], meId)); setSonstige(wert(a)); }   // rev-mateam P005-03 : la même lecture sert à Gesendet
     });
     return () => { tot = true; };
-  }, [nurLesen, meId, nach]);
+  }, [nurLesen, meId, nach]); useTabellenRuf(/^team_(anforderung|tausch)/, () => setNach((n) => n + 1), !nurLesen);
 
   const sperre = useCallback(async (id, fn) => {
     if (nurLesen || laufend.current.has(id)) return;

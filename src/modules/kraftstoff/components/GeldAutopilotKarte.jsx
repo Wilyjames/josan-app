@@ -5,7 +5,7 @@
 //  au style des en-têtes de groupe de l'onglet ; ni compteurs, ni seconde liste (la liste « Bereit zum Senden » de l'onglet suffit).
 //  Monté seulement sous les deux clés (geldAutopilotAn) ; sinon rien. Feuille bornée sous [data-geld-auto="1214"].
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { anzeigeTag, berlinZeit } from "../../../lib/dates.js";
 import { geldAutopilotAn, geldAutopilotLaden, geldLexofficeEinspruch } from "../geldAutopilot1214.js";
@@ -17,12 +17,12 @@ export default function GeldAutopilotKarte({ laden = geldAutopilotLaden, einspru
   const [busy, setBusy] = useState("");
   const [fehler, setFehler] = useState(false);
   const neu = useCallback(() => laden().then((x) => setK(x)).catch(() => {}), [laden]);
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^geld_|^kraftstoff_lexoffice_belege$/); useEffect(() => {
     if (!an) return undefined;
     let lebt = true;
     laden().then((x) => { if (lebt) setK(x); }).catch(() => {});
     return () => { lebt = false; };
-  }, [an, laden]);
+  }, [an, laden, tabRunde]);
   if (!an || !k) return null;
   const umschalten = async (z) => {
     setBusy(z.belegId + ":" + (z.teilId || "")); setFehler(false);
