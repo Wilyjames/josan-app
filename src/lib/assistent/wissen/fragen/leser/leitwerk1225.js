@@ -4,7 +4,9 @@
 import { satz, txt, einmal, datum, tagWort, zahl, zahlWort, zeitraum, nichtGelesen } from "../werkzeug.js";
 import { kontingentAn, kontingentSperreAn, kontingentToleranz, kontingentBasis, KONTINGENT_TOLERANZ_PROZENT } from "../../../../planung/vertragsKontingent.js";
 
-const LEITWERK = { view: "tagesberichte_team" }, STAMM = { view: "stamm" };
+import { rechtOderStandard } from "../../../../rechteSpeicher.js"; import { schalterAn } from "../../../../schalterKarte.js";
+const darfStand = (d) => { try { return schalterAn("tagesbericht:modul") && schalterAn("tagesbericht:erinnerung") && rechtOderStandard("sonder.tagesbericht_stand", d, ["master", "chefin", "qm"]); } catch { return false; } };
+const LEITWERK = { view: "tagesberichte_team" }, LW = LEITWERK, STAMM = { view: "stamm" };
 const klein = (s) => txt(s).toLowerCase(), LEER = new Set("wer wen wem was welche welcher welches welchen vertritt vertreten vertretung funktion funktionen tragt tragen trägt hat haben die der das den dem fur für ist sind nicht gedeckt ungedeckt offen niemand heute morgen gestern diese dieser nachste nächste nachster nächster woche am im in von montag dienstag mittwoch donnerstag freitag".split(" "));
 /** Die Zeit der Vertretung : ein Tag oder eine Woche ; ohne Angabe die Woche des Plans. */
 export const vertretungZeit = (f) => { const z = zeitraum(f, "woche"); return z.art === "monat" || z.art === "jahr" ? zeitraum({ ...f, zeit: { ...f.zeit, genannt: null, jahrSpanne: null } }, "woche") : z; };
@@ -15,17 +17,18 @@ export const berichtZeit = (f) => zeitraum(f, /quote|prozent/i.test(txt(f.roh ||
 const BASIS = { woche: "nach der Woche", monat: "nach dem Monat", beide: "nach Woche und Monat, das strengere zählt", vertrag: "Monatsvertrag nach dem Monat, Wochenvertrag nach der Woche" };
 
 export const LEITWERK_FRAGEN = {
-  "koo-f22": {
-    titel: "Fehlende Tagesberichte", quelle: "Leitwerk (Tagesberichte des Teams)", ansicht: "todosall", darf: (d) => d === "chefin" || d === "master", braucht: ["tagesberichte"], nenntSelbst: true,
+  "koo-f22": {   // S2 26.12 : das QM hat « Tagesbericht · Stand » und bekommt dessen Zahl (Tage bis gestern)
+    titel: "Fehlende Tagesberichte", quelle: "Leitwerk (Tagesberichte des Teams)", ansicht: "todosall", darf: (d) => d === "chefin" || d === "master" || (d === "qm" && darfStand(d)), braucht: ["tagesberichte"], nenntSelbst: true,
     leser(x) {
+      const LEITWERK = x.drole === "qm" ? { view: "tagesbericht_stand" } : LW, bisGestern = x.drole === "qm" ? "Gezählt sind die Arbeitstage bis gestern, wie auf « Tagesbericht · Stand »." : "";
       const q = x.q.tagesberichte, z = berichtZeit(x.f); if (!q || !Array.isArray(q.personen) || !q.gesamt) return nichtGelesen("Tagesberichte", "", LEITWERK);
-      const eins = z.von === z.bis, g = q.gesamt, o = { ziel: LEITWERK, max: 20 }, hd = g.heuteOffen || 0;
+      const eins = z.von === z.bis, g = q.gesamt, o = { ziel: LEITWERK, max: 20, ...(bisGestern ? { grenze: bisGestern } : {}) }, hd = g.heuteOffen || 0;
       if (z.von > x.heute) return satz(`${z.wort}: Diese Zeit kommt erst noch.`, [], o);
       const l = q.personen.filter((p) => p.offen > 0).sort((a, b) => b.offen - a.offen || txt(a.name).localeCompare(txt(b.name), "de")), quote = g.quote == null ? "" : `${zahl(Math.round(g.quote * 100))} %`;
       if (!g.offen) return satz(g.soll || g.erfasst ? `${z.wort}: Alle Tagesberichte sind geschrieben.` : `${z.wort}: Es ist kein Tagesbericht fällig.`, [], o);
       if (eins) return satz(`${z.wort}: Bei ${zahlWort(l.length, "Person", "Personen")} fehlt der Tagesbericht${z.von === x.heute ? " noch" : ""}.`, l.map((p) => ({ text: p.name, ziel: LEITWERK })), o);
       return satz(`${z.wort}: ${zahlWort(g.offen, "Tagesbericht fehlt", "Tagesberichte fehlen")}, bei ${zahlWort(l.length, "Person", "Personen")}.${hd && hd < g.offen ? ` ${g.offen - hd} davon ${g.offen - hd === 1 ? "ist" : "sind"} überfällig, ${hd} noch von heute.` : ""}${quote ? ` Erfassungsquote: ${quote}.` : ""}`,
-        l.map((p) => ({ text: `${p.name}: ${zahlWort(p.offen, "Tag offen", "Tage offen")}${p.offeneTage.length ? `, zuletzt ${datum([...p.offeneTage].sort().pop())}` : ""}`, ziel: LEITWERK })), { ...o, grenze: "Gezählt sind Arbeitstage bis heute. Abwesenheit, Feiertag und Wochenende zählen nicht." });
+        l.map((p) => ({ text: `${p.name}: ${zahlWort(p.offen, "Tag offen", "Tage offen")}${p.offeneTage.length ? `, zuletzt ${datum([...p.offeneTage].sort().pop())}` : ""}`, ziel: LEITWERK })), { ...o, grenze: bisGestern || "Gezählt sind Arbeitstage bis heute. Abwesenheit, Feiertag und Wochenende zählen nicht." });
     },
   },
   "koo-f23": {

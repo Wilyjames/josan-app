@@ -47,4 +47,6 @@ export async function sakraSchreiben({ text, dateien = [], ruf = null }, { ruft 
   if (r.msg && !r.doppelt) await Promise.resolve(logEreignis({ domaene: "ln", aktion: "sakra_nachricht", akteur: r.msg.vonName || null, rolle: "sakra", details: { an: "alle", dateien: (r.msg.dateien || []).length, baustelle: null } })).catch(() => {});
   return r;
 }
+/** An wie viele geht eine Nachricht im Kanal, ohne mich (20261226010700) ? null : der Server sagt es (noch) nicht, dann steht keine Zahl da. */
+export async function sakraZahl({ ruft = rpc, demo = DEMO || !!kommWelt() } = {}) { if (demo) return null; try { const r = await ruft("sakra_kanal_zahl", {}), n = Number(r.sakras) + Number(r.buero); return Number.isInteger(n) ? n : null; } catch { return null; } }
 export const sakraGelesen = async ({ ruft = rpc } = {}) => Number((await ruft("sakra_kanal_gelesen", {})).gelesen) || 0;

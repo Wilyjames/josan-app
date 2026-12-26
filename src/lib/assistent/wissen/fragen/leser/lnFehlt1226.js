@@ -25,7 +25,7 @@ function nummer(x) {
 }
 /** « Welche Wochen sind bei den Nachweisen noch offen », « Welche fehlen im Dezember » : Woche für Woche, nur was fehlt oder abgelehnt ist (nicht, was noch kommt). */
 function wochen(x) {
-  const z = x.f.zeit.genannt ? zeitraum(x.f) : null, l = tage(x, z ? wochenIn(x, z) : x.weeks).filter((e) => e.needsLn && e.lnStand === "fehlt" && (!z || inZeit(e.iso, z)) && (!x.f.baustelle || istOrt(x, txt(e.title)))), wo = `${z ? z.wort : "Im geladenen Plan"}${x.f.baustelle ? `, ${x.f.baustelle}` : ""}`, je = new Map();
+  const z = x.f.zeit.genannt ? zeitraum(x.f) : null, l = tage(x, z ? wochenIn(x, z) : x.weeks).filter((e) => e.needsLn && e.lnStand === "fehlt" && (!z || inZeit(e.iso, z)) && (!x.f.baustelle || istOrt(x, txt(e.title))) && (!x.f.kunde || txt(e.kunde).toLowerCase() === x.f.kunde.toLowerCase())), wo = `${z ? z.wort : "Im geladenen Plan"}${x.f.baustelle || x.f.kunde ? `, ${x.f.baustelle || x.f.kunde}` : ""}`, je = new Map();
   for (const e of [...l].sort((a, b) => a.iso.localeCompare(b.iso))) { const k = isoWeek(new Date(`${e.iso}T12:00:00`)); je.set(k, [...(je.get(k) || []), e]); } if (!l.length) return satz(`${wo}: Es fehlt kein Leistungsnachweis.`, [], { ziel: LNZ });
   return satz(`${wo}: ${zahlWort(l.length, "Leistungsnachweis fehlt", "Leistungsnachweise fehlen")}, in ${zahlWort(je.size, "Woche", "Wochen")}.`, [...je].map(([k, a]) => ({ text: `KW ${k}: ${a.length}, ${[...new Set(a.map((e) => txt(e.title)))].join(", ")}`, ziel: LNZ })), { ziel: LNZ, max: 12, grenze: "Gezählt ist je Tag, bis heute. Abgelehnte ohne Ersatz zählen mit." });
 }

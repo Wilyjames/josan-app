@@ -4,7 +4,7 @@
 //  décide, le meilleur Weg et son bouton, puis les autres Wege et les suites. Ce qui informe (pas lu, dossiers, déjà décidé) est dans UN bloc fermé, tout en bas.
 // ============================================================
 import { useInsertionEffect, useState } from "react";
-import { tt } from "../../../i18n.js";
+import VorschlagMarke from "../../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag } from "../../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../../i18n.js";
 import { stilSetzen } from "./stil.js";
 import { std, NICHT } from "./modell.js";
 import { fkt } from "./worte.js";
@@ -21,7 +21,7 @@ const gerettet = (w) => (w.gerettet == null ? `${tt("Gerettete Stunden")}: ${tt(
 function Weg({ w, erst, onNehmen, gesagt = "" }) {
   return (
     <section className="zne-weg" data-weg={w.nr} data-erst={erst ? "" : undefined}>
-      <header className="zne-weg-kopf"><h4>{w.titel}</h4><b data-nicht={w.gerettet == null ? "" : undefined} data-huerde={w.huerde ? "" : undefined}>{gerettet(w)}</b></header>
+      <header className="zne-weg-kopf"><h4>{alsVorschlag(w.titel)}</h4><b data-nicht={w.gerettet == null ? "" : undefined} data-huerde={w.huerde ? "" : undefined}>{gerettet(w)}</b></header>
       <dl className="zne-werte">
         <Wert name="Person" wert={w.personen.map((p) => `${p.name}${p.funktion ? ` (${fkt(p.funktion)})` : ""}${p.wann ? `, ${p.wann}` : ""}`).join("; ")} klein={w.offen.length ? `${tt("noch zu klären")}: ${w.offen.map(fkt).join(", ")}` : ""} />
         <Wert name="Fahrzeug" wert={w.fahrzeug} /><Wert name="Fahrt" wert={w.fahrt} /><Wert name="Bett" wert={w.bett} /><Wert name="Mehrkosten" wert={w.kosten} klein={w.kostenDazu} ruhig />
@@ -50,7 +50,7 @@ export function Fall({ e, auf, onAuf, onNehmen, onZiel, um = "" }) {
           <p className="zne-oben"><span className="zne-bis">{tt(e.bisWort)}</span>{e.antworten.seit ? <span>{tt(e.antworten.seit)}</span> : null}</p>
           <p className="zne-kurz">{[tt(e.antworten.kurz), `${tt("Entscheidet")}: ${tt(e.profilName)}`].filter(Boolean).join(" · ")}</p>
           <p className="zne-satz">{e.was}</p>
-          {erst ? <p className="zne-vorschlag" data-anker="zne.vorschlag"><small>{tt(e.vorschlag)}</small><b>{erst.titel}</b><span data-nicht={erst.gerettet == null ? "" : undefined} data-huerde={erst.huerde ? "" : undefined}>{gerettet(erst)}</span>{erst.bedingung ? <em data-anker="zne.bedingung">{tt(erst.bedingung)}</em> : null}</p> : e.sucht ? <p className="zne-satz" role="status" data-anker="zne.sucht">{tt("Ein Vorschlag wird gesucht …")}</p> : <div className="zne-nicht" data-anker="zne.kein-weg"><b>{tt(e.ohneWeg.text)}</b>
+          {erst ? <p className="zne-vorschlag" data-anker="zne.vorschlag" data-vorschlag=""><VorschlagMarke falls={String(e.vorschlag || "").replace(/^Vorschlag,? ?/, "")} /><b>{alsVorschlag(erst.titel)}</b><span data-nicht={erst.gerettet == null ? "" : undefined} data-huerde={erst.huerde ? "" : undefined}>{gerettet(erst)}</span>{erst.bedingung ? <em data-anker="zne.bedingung">{tt(erst.bedingung)}</em> : null}</p> : e.sucht ? <p className="zne-satz" role="status" data-anker="zne.sucht">{tt("Ein Vorschlag wird gesucht …")}</p> : <div className="zne-nicht" data-anker="zne.kein-weg"><b>{tt(e.ohneWeg.text)}</b>
             {e.ohneWeg.gruende.length ? <ul>{e.ohneWeg.gruende.map((t) => <li key={t}>{t}</li>)}</ul> : <p>{tt("Warum")}: {tt(NICHT)}</p>}
             <p>{tt("Das hilft jetzt")}: {e.meine ? tt(e.ziele.length ? "selbst weitermachen" : "selbst klären") : `${tt(e.ziele.length ? "selbst weitermachen, oder klären mit" : "klären mit")} ${tt(e.profilKurz)}`}.</p></div>}
           {hand ? <p className="zne-satz" data-anker="zne.von-hand">{tt(hand)}</p> : null}

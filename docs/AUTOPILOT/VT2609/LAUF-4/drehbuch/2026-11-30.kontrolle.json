@@ -38540,7 +38540,7 @@
     "anker": [
      "assistent.befehl.ja"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
@@ -38713,7 +38713,7 @@
     "anker": [
      "assistent.befehl.ja"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",
@@ -38795,7 +38795,7 @@
     "anker": [
      "assistent.befehl.ja"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
@@ -38900,7 +38900,7 @@
     "anker": [
      "assistent.befehl.ja"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",

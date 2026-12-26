@@ -32,15 +32,30 @@ const zeile = (t, dazu = t.st) => ({ text: `${tagWort(t.iso)}, ${t.ort}: ${dazu}
 const wer = (t) => (t.elk && FERTIG.includes(t.st) ? `${t.st}${txt(t.elk.wer) ? ` von ${txt(t.elk.wer)}` : ""}${t.elk.ts ? `, ${zeitpunkt(t.elk.ts)}` : ""}` : t.st);
 const war = (n) => (n === 1 ? "ist" : "sind");
 
+/** Eine Person an ihren Tagen : was eingetragen ist, und was geplant war. */
+function einePerson(x, z, tage) {
+  const l = tage.flatMap((t) => t.personen.map((p) => ({ t, p }))), wer = x.f.person; if (!l.length) return satz(`${wer}, ${z.wort}${hier(x)}: nicht eingeteilt.`, [], { ziel: ORT });
+  const stand = ({ t, p }) => { const a = p.real ? istAbweichung({ plan: p.geplant, ist: p.real, datum: t.iso }) : null, plan = p.geplant.von && p.geplant.bis ? `, geplant ${p.geplant.von}–${p.geplant.bis}` : "";
+    return `${p.nichtDurchgefuehrt || p.anwesend === "abwesend" || p.befund === "nicht_durchgefuehrt" ? "als nicht da eingetragen" : p.real ? `von ${p.real.von} bis ${p.real.bis} da${a && a.minuten ? ` (${a.text})` : ""}` : p.anwesend === "anwesend" || p.befund === "durchgefuehrt" ? "war da, die Ist-Zeit fehlt noch" : "noch nichts eingetragen"}${plan}, ${t.ort}`; };
+  return satz(l.length === 1 ? `${wer}, ${tagWort(l[0].t.iso)}: ${stand(l[0])}.` : `${wer}, ${z.wort}: ${zahlWort(l.length, "Einsatz", "Einsätze")}.`, l.length === 1 ? [] : l.map((e) => ({ text: `${tagWort(e.t.iso)}: ${stand(e)}`, ziel: ORT })), { ziel: ORT });
+}
+/** Wer für jemand anderen da war : gemeldet und abgerechnet sind zwei Namen, wie am Schirm. */
+function ersatz(x, z, tage) {
+  const l = tage.flatMap((t) => t.personen.filter((p) => p.ersatz).map((p) => ({ t, p })));
+  return satz(l.length ? `${z.wort}${hier(x)}: ${zahlWort(l.length, "Ersatz ist", "Ersatz-Einsätze sind")} eingetragen.` : `${z.wort}${hier(x)}: Es ist kein Ersatz eingetragen.`, l.map(({ t, p }) => ({ text: `${tagWort(t.iso)}, ${t.ort}: ${p.gemeldet} → ${p.abgerechnet}`, ziel: ORT })), { ziel: ORT, grenze: l.length ? "Links steht, wer gemeldet ist, rechts, wer abgerechnet wird." : "Ein Ersatz steht nur da, wenn die gemeldete und die abgerechnete Person verschieden sind." });
+}
+
+const zeitZeile = (e) => ({ text: `${e.p.name}: ${e.a.text} Stunden, ${datum(e.t.iso)}, ${e.t.ort} (geplant ${e.p.geplant.von}–${e.p.geplant.bis}, Ist ${e.p.real.von}–${e.p.real.bis})`, ziel: ORT });
 /** Mehr oder weniger Zeit als geplant, nur wo beide Zeiten dastehen. */
 function zeiten(x, z, tage) {
-  const kuerzer = marke(x, "#kuerzer"), alle = tage.flatMap((t) => t.personen.filter((p) => p.beendet).map((p) => ({ t, p, a: p.real ? istAbweichung({ plan: p.geplant, ist: p.real, datum: t.iso }) : null })));
+  const anders = marke(x, "#anders"), kuerzer = marke(x, "#kuerzer"), alle = tage.flatMap((t) => t.personen.filter((p) => p.beendet).map((p) => ({ t, p, a: p.real ? istAbweichung({ plan: p.geplant, ist: p.real, datum: t.iso }) : null })));
   if (!alle.length) return satz(`${z.wort}${hier(x)}: Es gibt noch keine beendete Schicht.`, [], { ziel: ORT });
-  const mit = alle.filter((e) => e.a), l = mit.filter((e) => (kuerzer ? e.a.minuten < 0 : e.a.minuten > 0)).sort((a, b) => Math.abs(b.a.minuten) - Math.abs(a.a.minuten)), ohne = alle.length - mit.length, leute = einmal(l.map((e) => e.p.name)).length;
+  const mit = alle.filter((e) => e.a), l = mit.filter((e) => (anders ? e.a.minuten !== 0 : kuerzer ? e.a.minuten < 0 : e.a.minuten > 0)).sort((a, b) => Math.abs(b.a.minuten) - Math.abs(a.a.minuten)), ohne = alle.length - mit.length, leute = einmal(l.map((e) => e.p.name)).length;
   const grenze = ohne ? `Bei ${zahlWort(ohne, "Einsatz", "Einsätzen")} fehlt noch die Ist-Zeit oder die geplante Zeit. Dort weiß ich es nicht.` : "";
   if (!mit.length) return satz(`${z.wort}${hier(x)}: Das kann ich noch nicht sagen. Bei keinem beendeten Einsatz steht eine Ist-Zeit.`, [], { ziel: ORT, grenze });
+  if (anders) return satz(l.length ? `${z.wort}${hier(x)}: Bei ${zahlWort(l.length, "Einsatz weicht", "Einsätzen weicht")} die Ist-Zeit vom Plan ab.` : `${z.wort}${hier(x)}: Alle eingetragenen Ist-Zeiten passen zum Plan.`, l.map(zeitZeile), { ziel: ORT, grenze });
   return satz(l.length ? `${z.wort}${hier(x)}: ${zahlWort(leute, "Person hat", "Personen haben")} ${kuerzer ? "kürzer" : "länger"} gearbeitet als geplant.` : `${z.wort}${hier(x)}: Bei den eingetragenen Ist-Zeiten hat niemand ${kuerzer ? "kürzer" : "länger"} gearbeitet als geplant.`,
-    l.map((e) => ({ text: `${e.p.name}: ${e.a.text} Stunden, ${datum(e.t.iso)}, ${e.t.ort} (geplant ${e.p.geplant.von}–${e.p.geplant.bis}, Ist ${e.p.real.von}–${e.p.real.bis})`, ziel: ORT })), { ziel: ORT, grenze });
+    l.map(zeitZeile), { ziel: ORT, grenze });
 }
 
 /** Wer da war, wer nicht : das Eingetragene, und wo noch nichts steht. */
@@ -58,8 +73,9 @@ function anwesenheit(x, z, tage) {
 
 /** Was in der Durchführung noch festzustellen ist, dieselbe Liste wie dort. */
 function feststellung(x, z) {
-  const l = wochenIn(x, z).flatMap((w) => arbeitsliste(w, x.q.praesenz.durchfuehrung, x.jetzt, weekEinsaetze(w))).filter((e) => e.datum && inZeit(isoDay(e.datum), z) && istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)), offen = l.filter((e) => !["durchgefuehrt", "nicht_durchgefuehrt"].includes(e.status)), nicht = l.filter((e) => e.status === "nicht_durchgefuehrt").length;
+  const l = wochenIn(x, z).flatMap((w) => arbeitsliste(w, x.q.praesenz.durchfuehrung, x.jetzt, weekEinsaetze(w))).filter((e) => e.datum && inZeit(isoDay(e.datum), z) && istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)), offen = l.filter((e) => !["durchgefuehrt", "nicht_durchgefuehrt"].includes(e.status)), weg = l.filter((e) => e.status === "nicht_durchgefuehrt"), nicht = weg.length;
   if (!l.length) return satz(`${z.wort}${hier(x)}: Es gibt noch keinen beendeten Einsatz.`, [], { ziel: ORT });
+  if (marke(x, "#nichtdurch")) return satz(nicht ? `${z.wort}${hier(x)}: ${zahlWort(nicht, "Einsatz ist", "Einsätze sind")} als nicht durchgeführt eingetragen.` : `${z.wort}${hier(x)}: Kein Einsatz ist als nicht durchgeführt eingetragen.`, weg.map((e) => ({ text: `${e.name}: ${tagWort(isoDay(e.datum))}, ${txt(e.baustelle) || "ohne Namen"}`, ziel: ORT })), { ziel: ORT, grenze: offen.length ? `Bei ${zahlWort(offen.length, "Einsatz", "Einsätzen")} ist noch nichts festgestellt.` : "" });
   return satz(`${z.wort}${hier(x)}: ${offen.length ? `Bei ${offen.length} von ${zahlWort(l.length, "beendeten Einsatz", "beendeten Einsätzen")} ist die Durchführung noch nicht festgestellt.` : `Die Durchführung ist bei ${l.length === 1 ? "dem beendeten Einsatz" : `allen ${l.length} beendeten Einsätzen`} festgestellt.`}`,
     offen.map((e) => ({ text: `${e.name}: ${tagWort(isoDay(e.datum))}, ${txt(e.baustelle) || "ohne Namen"}`, ziel: ORT })), { ziel: ORT, grenze: `Schon festgestellt: ${l.length - offen.length - nicht} durchgeführt und ${nicht} nicht durchgeführt.` });
 }
@@ -89,11 +105,12 @@ export const PRAESENZ = {
   "plan-f49": {
     titel: "Präsenz-Kontrolle", quelle: "Durchführung (Präsenz-Kontrolle)", ansicht: "durchfuehrung", braucht: ["plan", "stammdaten", "praesenz"],
     leser(x) {
-      const letzte = marke(x, "#letzte") && !x.f.zeit.genannt, da = marke(x, "#da") || marke(x, "#nichtda"), tage0 = liste(x.weeks).filter((w) => w.monday).map(montagVon).sort();
+      const letzte = marke(x, "#letzte") && !x.f.zeit.genannt, da = marke(x, "#da") || marke(x, "#nichtda") || marke(x, "#person"), tage0 = liste(x.weeks).filter((w) => w.monday).map(montagVon).sort();
       const z = letzte && tage0.length ? { von: tage0[0], bis: x.heute, wort: `Seit ${datum(tage0[0])}` } : zeitraum(x.f, da ? "tag" : "woche"); if (!wochenIn(x, z).length) return ohnePlan(x, "Präsenz-Kontrolle", z, ORT);
-      if (marke(x, "#konstat")) return feststellung(x, z);
+      if (marke(x, "#konstat") || marke(x, "#nichtdurch")) return feststellung(x, z);
       const tage = schichtTage(x, z);
-      if (da) return anwesenheit(x, z, tage); if (marke(x, "#laenger") || marke(x, "#kuerzer")) return zeiten(x, z, tage); if (marke(x, "#kontrolle")) return kontrollen(x, z, tage);
+      if (da && x.f.person) return einePerson(x, z, tage); if (marke(x, "#ersatz")) return ersatz(x, z, tage);
+      if (da) return anwesenheit(x, z, tage); if (marke(x, "#laenger") || marke(x, "#kuerzer") || marke(x, "#anders")) return zeiten(x, z, tage); if (marke(x, "#kontrolle")) return kontrollen(x, z, tage);
       const S = STAND.find(([m]) => marke(x, m));
       if (S) { const l = tage.filter(S[1]); return satz(`${z.wort}${hier(x)}: ${l.length ? `${zahlWort(l.length, S[2], S[3])}.` : S[4]}`, l.map((t) => zeile(t, S[0] === "#abweichung" ? abweichungWort(t) : S[0] === "#klaerung" ? "in Klärung" : wer(t))), { ziel: ORT, grenze: l.length ? JE : "" }); }
       const um = tage.filter((t) => t.beendet || t.st !== "noch nicht gemeldet"), je = new Map(); for (const t of um) je.set(t.st, (je.get(t.st) || 0) + 1);

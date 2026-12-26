@@ -139,10 +139,13 @@ export const FRAGEN_NEU = Object.freeze([
   E("dok-f6", "dokumente", "Welche Dateien sind nicht zugeordnet?", "datencenter"),
   E("dok-f7", "dokumente", "Was wurde heute hochgeladen?", "datencenter"),
   E("dok-f8", "dokumente", "Was habe ich heute gemacht?", "verlauf"),
+  E("dok-f9", "dokumente", "Ist das Bautagebuch von gestern da?", "dokumentation"),   // S2 26.12 : der Tagesbericht der Baustelle
   E("koo-f22", "koordination", "Wer hat den Tagesbericht noch nicht geschrieben?", "todosall"),   // Z1 25.12 : dieselbe Zahl wie das Leitwerk
   E("koo-f23", "koordination", "Welche Funktion ist nicht gedeckt?", "todosall"),
   E("koo-f24", "koordination", "Welche Abläufe laufen gerade?", "todosall"),
   E("plan-f49", "planung", "Wie steht die Präsenz-Kontrolle?", "durchfuehrung"),   // K7 26.12
+  E("pers-f40", "personen", "Wer ist gerade auf Schulung?", "plan"),   // K7 26.12
+  E("qm-f23", "qualitaet", "Wer kümmert sich um die Abweichungen?", "abweichungen"),   // K7 26.12
   E("plan-f48", "planung", "Wie viele Stunden darf ich jemanden höchstens planen?", "stamm"),
   // Fragen über das Ganze (24.12., « Fragen ohne Grenze ») : leser/ueberblick.js.
   E("plan-f28", "planung", "Ist diese Woche alles bereit?", "plan"),

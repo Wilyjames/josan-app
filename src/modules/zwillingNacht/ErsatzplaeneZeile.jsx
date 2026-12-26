@@ -7,7 +7,7 @@
 //  Rien n'est écrit, aucun message ne part. Clé éteinte, ou profil sans le Wochenplan : ce composant ne rend rien et ne lit rien.
 // ============================================================
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { tt } from "../../i18n.js";
+import VorschlagMarke from "../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag, NICHT_EINGETRAGEN } from "../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
@@ -61,7 +61,8 @@ export function ErsatzplaeneBild({ sicht, merk = null, um = null, jetzt = 0, auf
   const alt = !sicht && merk, zeilen = sicht ? sicht.zeilen : [];
   return (<>
     <style>{CSS}</style>
-    <section className="zep no-print" data-anker="lage.ersatzplaene" aria-label={tt("Ersatzpläne")}>
+    <section className="zep no-print" data-anker="lage.ersatzplaene" data-vorschlag={zeilen.length ? "" : undefined} aria-label={tt("Ersatzpläne")}>
+      {zeilen.length ? <VorschlagMarke noch={NICHT_EINGETRAGEN} /> : null}
       <div className="zep-kopf">
         <LinienIcon name="schild" size={18} />
         <p className="zep-satz" role="status">{sicht && schon ? <span className="zep-schon" data-anker="lage.ersatzplaene-schon">{tt(schonSatz(schon.zeilen))}</span> : null}{tt(satz)}{woche ? <span className="zep-woche" data-anker="lage.ersatzplaene-woche">{tt(woche.satz)}</span> : null}
@@ -73,18 +74,18 @@ export function ErsatzplaeneBild({ sicht, merk = null, um = null, jetzt = 0, auf
           <ul className="zep-liste">{schon.zeilen.map((z) => (
             <li key={z.key} data-zustand={z.zustand}>
               <span className="zep-wer">{z.wer}</span><span className="zep-wann">{z.wann}</span><span className="zep-offen">{z.offen}</span><span className="zep-wort">{tt(z.wort)}</span>
-              <span className="zep-weg">{tt(z.weg)}</span>
+              <span className="zep-weg">{tt(alsVorschlag(z.weg))}</span>
               {onPlan ? <button type="button" className="btn-ghost" data-geste="ersatzplan-oeffnen" onClick={() => onPlan(z.plan)}>{tt("Ersatzplan öffnen")}</button> : null}
             </li>))}</ul></div> : null}
         {zeilen.length > 0 ? <ul className="zep-liste" data-anker="lage.ersatzplaene-liste">{zeilen.map((z) => (
           <li key={z.key} data-zustand={z.zustand}>
             <span className="zep-wer">{tt("Fällt aus")}: {z.wer}</span><span className="zep-offen">{z.offen}</span><span className="zep-wort">{tt(z.wort)}</span>
-            <span className="zep-weg">{tt(z.weg)}</span>
+            <span className="zep-weg">{tt(alsVorschlag(z.weg))}</span>
           </li>))}</ul> : null}
         {woche ? <div className="zep-wtage" data-anker="lage.ersatzplaene-wochentage"><h4>{tt("Die Tage danach")}</h4>
           <ul>{woche.tage.map((t) => (
             <li key={t.tag} data-ton={t.ton}><span className="zep-wtag">{t.wort}</span><span className="zep-wtext">{tt(t.text)}</span>
-              {t.schwer.map((x) => <span key={x.key} className="zep-wschwer"><b>{tt(x.wort)}</b>: {x.wer}, {x.offen}. {tt(x.weg)}</span>)}</li>))}</ul></div> : null}
+              {t.schwer.map((x) => <span key={x.key} className="zep-wschwer"><b>{tt(x.wort)}</b>: {x.wer}, {x.offen}. {tt(alsVorschlag(x.weg))}</span>)}</li>))}</ul></div> : null}
         {sicht.fuss ? <p className="zep-fuss">{tt(sicht.fuss)}</p> : null}
       </> : null}
     </section>

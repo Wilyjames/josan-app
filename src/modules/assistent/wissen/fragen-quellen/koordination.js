@@ -4,6 +4,12 @@ import { verlaufAkteur } from "../../../../lib/verlauf.js";
 export const QUELLEN = {
   /** Z1 25.12 : die Tagesberichte des Teams, mit der Rechnung des Leitwerks (teamKennzahlen) ; nur die Leitung, der Server hält die Grenze. */
   async tagesberichte(ctx, f) {
+    if (ctx && ctx.drole === "qm") {   // S2 26.12 : das QM liest seinen Schirm « Tagesbericht · Stand » ; der Server hält die Grenze (höchstens 62 Tage)
+      const [{ tagesberichtRepository, istFehler }, { standListe }, { kontenNamenLesen }, { berichtZeit }] = await Promise.all([import("../../../tagesbericht/repository.js"), import("../../../tagesbericht/erinnerung.js"), import("../../../tagesbericht/kontenNamen.js"), import("../../../../lib/assistent/wissen/fragen/leser/leitwerk1225.js")]);
+      const z = berichtZeit(f), [st, namen] = await Promise.all([tagesberichtRepository.standLesen({ von: z.von, bis: z.bis }), kontenNamenLesen()]); if (!st || istFehler(st) || !Array.isArray(st.personen)) return null;
+      const g = standListe(st, namen || {}), alle = [...g.verzug, ...g.aktuell], sum = (k) => alle.reduce((n, p) => n + (k === "offen" ? p.offen.length : p[k]), 0), soll = sum("soll");
+      return { gesamt: { offen: sum("offen"), soll, erfasst: sum("erfasst"), quote: soll ? sum("erfasst") / soll : null }, personen: alle.map((p) => ({ name: p.name, offen: p.offen.length, offeneTage: p.offen })) };
+    }
     if (!ctx || !["chefin", "master"].includes(ctx.drole)) return null;
     const [{ tagesberichtRepository, istFehler }, { teamKennzahlen }, { kontenNamenLesen }, { nameAusEmail }, { berlinTag }, { berichtZeit }] = await Promise.all([import("../../../tagesbericht/repository.js"), import("../../../tagesbericht/logic.js"), import("../../../tagesbericht/kontenNamen.js"),
       import("../../../../lib/roles.js"), import("../../../../lib/dates.js"), import("../../../../lib/assistent/wissen/fragen/leser/leitwerk1225.js")]);
