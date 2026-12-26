@@ -153,6 +153,7 @@ function nomsEcrits() {
     for (const m of s.matchAll(/(?:^|[\s{,])([a-zA-Z_$][\w$]*)\s*:/gm)) S.add(m[1]);
     for (const m of s.matchAll(/["']([a-zA-Z_$][\w$]*)["']\s*:/g)) S.add(m[1]);
     for (const m of s.matchAll(/\.\s*([a-zA-Z_$][\w$]*)\s*=[^=]/g)) S.add(m[1]);
+    for (const m of s.matchAll(/(?:^|[\s{,])async\s+([a-zA-Z_$][\w$]*)\s*\([^)]*\)\s*\{/gm)) S.add(m[1]);   // la forme courte `{ async planWa() { … } }` écrit aussi son champ (26.12 : fragen-quellen/grund.js)
     for (const m of s.matchAll(/\[\s*["']([a-zA-Z_$][\w$]*)["']\s*\]\s*=/g)) S.add(m[1]);
     for (const m of s.matchAll(/(?:const|let|var|function)\s+([a-zA-Z_$][\w$]*)/g)) S.add(m[1]);
   }

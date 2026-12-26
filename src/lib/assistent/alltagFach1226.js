@@ -51,7 +51,7 @@ export const fachWege = ({ w, alles, PERSON, ORT }) => {
     [(s, o) => (["material", "einsatzleiter", "teamleiter", "chefin", "master", "qm"].includes(o.drole) ? "mat-f1" : ""), alles(w("was"), w("raus ?gegangen|raus ?gegeben|hinaus ?gegangen|ausgegeben worden"), w("heute|gestern")), /geld|euro|nachricht|mail|ln|nachweis/u],
     [(s, o) => (ORT(s, o) ? "mat-f24" : ""), alles(w("schon|bereits"), w("ausgegeben|raus ?gegangen|draußen"), w("ist|sind|wurde|wurden")), /geld|euro|nachweis|rechnung|budget/u],
     [(s, o) => (ORT(s, o) ? "mat-f3" : ""), alles(w("was|welches material"), w("braucht|brauchen|fehlt"), w("material|zeug|geräte\\p{L}*")), /wer |person|leute|zettel|nachweis|papier/u],
-    ["koo-f7 #einkauf", alles(w("was|wie viel|welche[rs]?"), w("eingekauft|ein ?gekauft|gekauft|angeschafft|neu gekauft"), (s) => !/auto|wagen|bus|kombi|fahrzeug|sprit/u.test(s)), /haus|wohnung|kunde/u],
+    ["koo-f7 #einkauf", alles(w("was|wie viel|welche[rs]?"), w("eingekauft|ein ?gekauft|gekauft|angeschafft|neu gekauft"), (s) => !/auto|wagen|bus|kombi|fahrzeug|sprit/u.test(s)), /haus|wohnung|kunde|adblue|öl|benzin|diesel|(?:^|\s)da(?=\s)/u],
     // Qualität
     [(s, o) => (["qm", "chefin", "master", "verwaltung"].includes(o.drole) ? "koo-f7 #psazustand" : ""), alles(w("schutzwesten?|warnwesten?|helme?|schutzhelme?|schutzausrüstung|psa|sicherheitsschuhe"), w("in ordnung|ok|okay|noch gut|abgelaufen|zu alt|kaputt|geprüft")), /wer hat|lager/u],
     [(s, o) => (ORT(s, o) ? "" : "qm-f12"), alles(w("maßnahmen?"), w("im plan|in der zeit|im zeitplan|pünktlich|wie weit|wie steht\\p{L}*")), /wirk/u],

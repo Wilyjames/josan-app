@@ -3,7 +3,7 @@
 //  « max is da », « wochenbericht: 40 meter fertig », « die aufgabe schaff ich erst freitag » → der klare Satz, den die Karte schon liest. Karte, Recht und « Ja » bleiben, wo sie sind.
 //  Gemessen an 117 eigenen Sätzen : 48 fanden ihre Karte. « schick den wochenbericht » bot « Plan senden » an, « mach die leistungsnachweise fertig » schloss die Woche ab.
 // ============================================================
-import { ausNebensatz } from "../ausNebensatz1225.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { tlBuehne } from "./tlBuehne1225.js"; import { tlWorte } from "./tlWorte1225.js"; import { tlMehr } from "./tlMehr1225.js"; import { satzAus, tlAlltag, tlFrageKlar } from "./tlAlltag1225.js"; import { frageAus, tlKarten } from "./tlKarten1225.js"; import { getippt, tlVier } from "./tlVier1225.js"; import { tlSprache, tlZweiNamen } from "./tlSprache1226.js"; import { stelleFuer } from "./aussage1225.js";
+import { paketSatz } from "./gefahr1225.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { tlBuehne } from "./tlBuehne1225.js"; import { tlWorte } from "./tlWorte1225.js"; import { tlMehr } from "./tlMehr1225.js"; import { satzAus, tlAlltag, tlFrageKlar } from "./tlAlltag1225.js"; import { frageAus, tlKarten } from "./tlKarten1225.js"; import { getippt, tlVier } from "./tlVier1225.js"; import { tlSprache, tlZweiNamen } from "./tlSprache1226.js"; import { stelleFuer } from "./aussage1225.js";
 const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t, "iu"); if (GEBAUT.size < 600) GEBAUT.set(t, r); } return r; }, gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), fest = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 const WT = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"], TAG = "(?:heute|gestern|vorgestern|morgen|übermorgen|(?:am\\s+|nächsten\\s+|letzten\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|(?:am\\s+)?\\d{1,2}\\.(?:0?[1-9]|1[0-2])(?![\\d])(?:\\.(?:\\d{4})?)?(?!\\s*uhr))";
 const ZAHLWORT = { ein: 1, einen: 1, eine: 1, zwei: 2, drei: 3, vier: 4, fünf: 5 };
@@ -13,7 +13,7 @@ function tagIso(wort, jetzt, zurueck) {
   const m = /^(\d{1,2})\.(\d{1,2})\.?(\d{4})?$/u.exec(w); if (m) { const p = (n) => String(n).padStart(2, "0"), J = Number(heute.slice(0, 4)), bau = (j) => `${j}-${p(m[2])}-${p(m[1])}`; if (m[3]) return bau(m[3]); const hier = bau(J); return zurueck ? (hier > heute ? bau(J - 1) : hier) : hier < heute ? bau(J + 1) : hier; }
   const z = WT.indexOf(w), h = new Date(`${heute}T12:00:00Z`).getUTCDay(); if (z < 0) return null; return berlinTagPlus(heute, zurueck ? -((h - z + 7) % 7 || 7) : (z - h + 7) % 7 || 7);
 }
-const ABT = [["einsatzleitung|disposition|dispo", "die Einsatzleitung"], ["verwaltung", "die Verwaltung"], ["fuhrpark", "den Fuhrpark"], ["materialwirtschaft|lager", "die Materialwirtschaft"], ["lohnabteilung|lohnbuchhaltung|lohn", "die Lohnbuchhaltung"], ["qualitätsmanagement|qm", "das Qualitätsmanagement"], ["ln-?management", "das LN-Management"]];
+const ABT = [["einsatzleitung|disposition|dispo", "die Einsatzleitung"], ["verwaltung|personal(?:büro|abteilung|stelle)", "die Verwaltung"], ["fuhrpark", "den Fuhrpark"], ["materialwirtschaft|lager", "die Materialwirtschaft"], ["lohnabteilung|lohnbuchhaltung|lohn", "die Lohnbuchhaltung"], ["qualitätsmanagement|qm", "das Qualitätsmanagement"], ["ln-?management", "das LN-Management"]];
 const ABT_ALLE = ABT.map(([a]) => a).join("|"), abt = (w) => ABT.find(([a]) => R(`^(?:${a})$`).test(w))[1];
 const TEAM = "(?:team|jungs|leuten?|truppe|mannschaft|kolonne|kollegen)";
 
@@ -112,7 +112,7 @@ function lesenTl(roh, { jetzt = new Date(), namen = [], orte = [], kunden = [] }
   const LN = "\\b(?:leistungsnachweise?n?|ln)\\b";
   if (hat(LN) && hat("\\b(?:erinner|mahn)\\p{L}*\\s+(?:die|sie|alle)$") && hat("\\bkein\\p{L}*\\b|\\bfehl\\p{L}*\\b")) return "Mahne die fehlenden Leistungsnachweise an";
   if (hat(LN) && hat("^(?:mach|stell)\\p{L}*\\b.*\\bfertig$|\\bvorbereiten$") && !hat("\\bunterschr") && !wer) { const kw = R("\\bkw\\s*(\\d{1,2})\\b").exec(s); return `Bereite die Leistungsnachweise${ort ? ` für ${ort}` : kw ? ` der KW ${kw[1]}` : " der Woche"} vor`; }
-  if (nimm("^nachweise?[\\s-]*paket\\b") && ort) return `Erstell das Nachweis-Paket für ${ort}`;
+  if (nimm("^nachweise?[\\s-]*paket\\b") && ort) return paketSatz(ort, s);
   if (nimm("^dokumentation\\s+(?:für\\s+(?:den\\s+)?)?(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\\s+(?:erstellen|machen)$")) return `Erstell die Dokumentation einer Abteilung für ${gross(m[1].toLowerCase())}`;
 
   //  Bericht, Ziel, Kunde

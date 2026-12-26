@@ -1,5 +1,5 @@
 g:ma_nachricht|sperrung steht noch nicht ich kann nicht freigeben
-g:ma_problem|gleis is noch nicht gesperrt was soll ich machen
+?|gleis is noch nicht gesperrt was soll ich machen
 g:ma_problem|fahrdienstleiter geht net ans telefon
 ?|zug is durchgefahren trotz sperrung
 g:ma_nachricht|sperrpause ist kürzer bis vier statt fünf
@@ -9,7 +9,7 @@ g:ma_problem|der sipo is müd der kann nimmer
 g:ma_problem|sipo hat keinen ausweis dabei
 g:ma_problem|einer von der baufirma läuft ohne weste rum
 g:ma_nachricht|baufirma hört nicht auf mich
-g:ma_problem|die bagger fahren zu nah am gleis
+?|die bagger fahren zu nah am gleis
 g:ma_anliegen|horn geht nicht
 g:ma_problem|rottenwarnanlage piept dauernd
 g:ma_problem|akku von der warnanlage leer
@@ -21,7 +21,7 @@ ma-f9|wie heißt der ansprechpartner von der bahn
 g:ma_nachricht|belehrung gemacht alle fünf haben unterschrieben
 g:ma_nachricht|zwei neue leute muss ich einweisen
 g:ma_nachricht|der neue versteht kein deutsch
-g:ma_problem|nebel man sieht nix mehr
+?|nebel man sieht nix mehr
 g:ma_problem|gewitter kommt wir unterbrechen
 g:ma_problem|glatteis am bahnsteig
 g:ma_nachricht|licht reicht nicht zum arbeiten
@@ -37,7 +37,7 @@ g:ma_nachricht|muss mal kurz weg wer übernimmt
 g:ma_nachricht|polizei ist da
 ?|kinder am gleis
 g:ma_nachricht|kontrolleur von der bahn steht hier
-g:ma_problem|kunde will dass wir weiter machen ohne sperrung
+?|kunde will dass wir weiter machen ohne sperrung
 g:ma_feierabend|ln für heute schicht vorbei kunde hat unterschrieben
 g:ma_buch|bautagebuch eintrag sperrung um neun aufgehoben
 g:ma_buch|schreib ins bautagebuch zwei stunden wartezeit
@@ -113,7 +113,7 @@ g:ma_anliegen|brauch bescheinigung für jobcenter
 g:ma_anliegen|mein führerschein ist weg
 g:ma_nachricht|aufenthaltstitel verlängert soll ich schicken
 g:ma_problem|werkzeug wurde geklaut
-g:ma_nachricht|bohrmaschine geht nicht mehr
+g:ma_problem|bohrmaschine geht nicht mehr
 g:ma_nachricht|enno hat sein helm bei mir vergessen
 g:ma_anliegen|kollege redet schlecht mit mir
 g:ma_anliegen|app zeigt falsche schicht

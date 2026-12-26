@@ -1,7 +1,7 @@
 // ZWILLING NACH PLANSPIEL 1223 · Z3 — LES DÉCISIONS DU LOHN À L'ÉCRAN. Rendu PUR : faelle.js range, l'hôte lit et ouvre. Une ligne par décision ; la toucher montre
 // ce qui s'est passé, la proposition, l'effet et UN bouton, qui ouvre l'écran où la personne décide. Rien n'est écrit ici. Sans le droit à l'écran Lohn : rien.
 import { useInsertionEffect, useState } from "react";
-import { tt } from "../../../../i18n.js";
+import VorschlagMarke from "../../../gemeinsam/VorschlagMarke1226.jsx"; import { NICHTS_GETAN } from "../../../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../../../i18n.js";
 import { PROFIL_NAME } from "../modell.js";
 import { stilSetzen } from "../stil.js";
 import { lohnSicht } from "./faelle.js";
@@ -18,7 +18,7 @@ function Zeile({ f, auf, onAuf, onZiel, offen }) {
       </button>
       {auf ? <div className="zne-innen" id={id}>
         <p className="zne-satz">{tt(f.geschehen)}</p>
-        <p className="zne-vorschlag"><small>{tt("Vorschlag")}</small><b>{tt(f.vorschlag)}</b></p>
+        <p className="zne-vorschlag" data-vorschlag=""><VorschlagMarke noch={NICHTS_GETAN} /><b>{tt(f.vorschlag)}</b></p>
         {f.geste && offen(f.geste.ziel) ? <button type="button" className="zne-knopf" data-art="prim" data-geste="zne-lohn" onClick={() => onZiel(f.geste.ziel, f)}>{tt(f.geste.name)}</button> : null}
         <dl className="zne-werte zne-fragen"><Wert name="Entscheidet" wert={PROFIL_NAME[f.dran] || ""} /><Wert name="Danach" wert={f.wirkung} /><Wert name="Sonst" wert={f.sonst} /></dl>
       </div> : null}

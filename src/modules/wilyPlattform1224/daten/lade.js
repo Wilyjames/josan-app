@@ -74,7 +74,7 @@ export function planBild(wert, { kontext, profil = "", schreibRechte = null, jet
   const karte = wert && wert.karte, stand = wert && wert.roh && wert.roh.stand;
   if (!karte || karte.art !== "besser" || !karte.uebernehmbar || !planOrt({ kontext, weeks: stand && stand.weeks, profil, schreibRechte, jetzt })) return null;
   const zahl = txt(karte.zahl).replace(/^\+/, "");
-  return { ueber: tt("Vorschlag, bevor du sendest"), titel: `${tt(zahl === "1" ? "So wäre" : "So wären")} ${[zahl, txt(karte.einheit).replace(/möglich$/, "besetzt")].filter(Boolean).join(" ")}.`, rest: karte.danach || karte.satz, liste: karte.liste,
+  return { ueber: tt("Bevor du sendest"), titel: `${tt(zahl === "1" ? "So wäre" : "So wären")} ${[zahl, txt(karte.einheit).replace(/möglich$/, "besetzt")].filter(Boolean).join(" ")}.`, rest: karte.danach || karte.satz, liste: karte.liste,
     fakten: L(karte.schritte).map((s) => (s.gut ? [s.wann, s.was] : [s.was, [s.wann, s.wo].filter(Boolean).join(" · ")])) };
 }
 

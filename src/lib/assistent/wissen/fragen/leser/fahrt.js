@@ -39,6 +39,15 @@ export function leuteImAuto(x) {
   return satz(l.length === 1 ? `${wann}: ${zahlWort(n(l[0]), "Person sitzt", "Personen sitzen")} im Auto ${istPerson(x, l[0].fahrerName, l[0].fahrerId) ? `von ${x.f.person}` : `mit ${x.f.person}`}, der Fahrer zählt mit.` : `${wann}: ${x.f.person} hat ${l.length} Fahrten.`, l.map(zeile), { ziel: FG });
 }
 
+/** « Wie viele Plätze sind am Montag im XX-UE 100 frei? » : nur dieses Auto, nach seinen Fahrten ; ohne Fahrt sagt Wily das, er rechnet keine leeren Sitze aus. */
+export function platzImWagen(x) {
+  const F = x.q.fuhrpark ? liste(x.q.fuhrpark.fahrzeuge).filter(lebt) : [], eng = (s) => txt(s).toLowerCase().replace(/[^\p{L}\d]/gu, ""), roh = eng(x.f.roh), w = F.filter((f) => eng(f.kennzeichen).length > 4 && roh.includes(eng(f.kennzeichen))); if (w.length !== 1) return null;
+  const name = txt(w[0].kennzeichen), l = tageDer(x).flatMap((t) => fahrten(x, t)).filter((f) => f.fahrzeugId && f.fahrzeugId === w[0].id);
+  if (!l.length) return satz(`${wort(x)}: Mit ${name} ist keine Fahrt eingetragen.`, [], { ziel: FG, grenze: "Freie Plätze zähle ich nur bei einer eingetragenen Fahrt." });
+  const platz = (f) => (f.plaetze == null || f.plaetze === "" ? "die Plätze sind nicht eingetragen" : freiePlaetze(f) > 0 ? zahlWort(freiePlaetze(f), "Platz ist frei", "Plätze sind frei") : "kein Platz ist frei");
+  return satz(l.length === 1 ? `${wort(x)}: Im ${name} ${platz(l[0]).replace(/^(.*?) (ist|sind) (.*)$/u, "$2 $1 $3")}.` : `${wort(x)}: ${name} hat ${l.length} Fahrten.`, l.map((f) => ({ text: `${mehrere(x) ? `${tagWort(f.datum)}: ` : ""}${txt(f.fahrerName) || "Fahrer offen"} nach ${txt(f.baustelle) || txt(f.zielOrt)}${l.length > 1 ? `, ${platz(f)}` : ""}${autoVon(x, f)}`, ziel: FG })), { ziel: FG });
+}
+
 export const FAHRT = {
   "fg-f1": {
     titel: "Fahrten", quelle: "Fahrgemeinschaften (bestätigte und eingetragene Fahrten)", braucht: ["fahrtListe"], gern: ["fuhrpark"],
@@ -120,8 +129,9 @@ export const FAHRT = {
     },
   },
   "fg-f5": {   // S2 26.12 : « ist im Auto von Enno noch Platz » : nur sein Auto
-    titel: "Freie Plätze im Auto", quelle: "Fahrgemeinschaften (Plätze und Mitfahrer)", ansicht: "fahrgemeinschaft", braucht: ["fahrtListe"],
+    titel: "Freie Plätze im Auto", quelle: "Fahrgemeinschaften (Plätze und Mitfahrer)", ansicht: "fahrgemeinschaft", braucht: ["fahrtListe"], gern: ["fuhrpark"],
     leser(x) {
+      const wagen = platzImWagen(x); if (wagen) return wagen;
       const l = tageDer(x).flatMap((t) => fahrten(x, t)).filter((f) => istOrt(x, f.baustelle) && (!x.f.person || istPerson(x, f.fahrerName, f.fahrerId) || liste(f.mitfahrer).some((m) => istPerson(x, m.name, m.maId)))).map((f) => ({ f, frei: f.plaetze == null || f.plaetze === "" ? null : freiePlaetze(f) })), mehr = x.f.zeit.genannt === "woche";
       if (!l.length) return satz(x.f.person ? `${wort(x)}: Für ${x.f.person} ist keine Fahrt eingetragen.` : `${wort(x)}: Es ist keine Fahrt eingetragen.`, [], { ziel: FG });
       const da = l.filter((e) => e.frei > 0), offen = l.filter((e) => e.frei == null).length, n = da.reduce((s, e) => s + e.frei, 0);

@@ -11,6 +11,8 @@ import AssistentFrage from "../../components/AssistentFrage.jsx";
 
 let loesen = null;
 window.__kiLoesen = (satz) => { if (loesen) loesen(satz ? { satz, gesendet: satz } : null); loesen = null; };
+//  La question en cours, tenue à part : elle se résout plus tard, après une autre.
+window.__kiSpaeter = () => { const l = loesen; loesen = null; return (satz) => l(satz ? { satz, gesendet: satz } : null); };
 const ki = () => new Promise((r) => { loesen = r; });
 const WELT = { jetzt: new Date(2026, 10, 11, 9), data: { stammdaten: { mitarbeiter: [{ name: "Testperson Eins" }], kunden: ["Kunde A"] }, weeks: [] } };
 const such = new URLSearchParams(location.search);

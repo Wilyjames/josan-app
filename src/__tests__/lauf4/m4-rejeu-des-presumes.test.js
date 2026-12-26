@@ -149,6 +149,8 @@ const BESTAETIGUNG_RUECKWEG_28_11 = ["wocheZurueckstellen", "rueckmeldungZurueck
   .concat("2026-11-28|master|ohne-g0|koordinationRepository.entscheidungSchliessen#kontrolle");
 /** 25.12.2026 (Z4) : la porte abwesenheitZurueckstellen, quatre gestes le 28.11 avant ketteVermerken (584 → 588) ; verdict et écart inchangés. */
 const ABWESENHEIT_28_11 = ["einsatzleiter|passage", "einsatzleiter|ohne-grund", "statistiker|falscher-akteur", "gf|veraltet"].map((x) => `2026-11-28|${x}|bestaetigungRueckweg.abwesenheitZurueckstellen#kontrolle`);
+/** 26.12.2026 (JUMEAU-2) : les deux portes de zusagenUmzug1226.js, trois de leurs gestes du 28.11 avant ketteVermerken (588 → 591) ; verdict et écart inchangés. */
+const ZUSAGENUMZUG_28_11 = ["einsatzleiter|passage", "statistiker|falscher-akteur", "gf|veraltet"].map((x) => `2026-11-28|${x}|zusagenUmzug.zusagenFolgen#kontrolle`);
 const STILLE_26_11 = ["unterkunft|passage|unterkunftRepository.stilleMelden", "verwaltung|passage|notificationsRepository.ablaufGesagt"].map((x) => `2026-11-26|${x}#kontrolle`);
 const REMESURE_05_11 = [
   { id: "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle", famille: "DOUBLE CLICK",
@@ -176,6 +178,7 @@ const REMESURE_05_11 = [
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK", avant: { chaine: 569 }, apres: { chaine: 572 }, siGestes: FAKTVORSCHLAGEN_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK", avant: { chaine: 572 }, apres: { chaine: 584 }, siGestes: BESTAETIGUNG_RUECKWEG_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK", avant: { chaine: 584 }, apres: { chaine: 588 }, siGestes: ABWESENHEIT_28_11 },
+  { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK", avant: { chaine: 588 }, apres: { chaine: 591 }, siGestes: ZUSAGENUMZUG_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
     avant: { chaine: 533 }, apres: { chaine: 539 }, siGestes: VERBRAUCHSART_28_11.concat(DOKUMENTSETZEN_28_11) },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
@@ -186,6 +189,7 @@ const REMESURE_05_11 = [
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE", avant: { chaine: 569 }, apres: { chaine: 572 }, siGestes: FAKTVORSCHLAGEN_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE", avant: { chaine: 572 }, apres: { chaine: 584 }, siGestes: BESTAETIGUNG_RUECKWEG_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE", avant: { chaine: 584 }, apres: { chaine: 588 }, siGestes: ABWESENHEIT_28_11 },
+  { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE", avant: { chaine: 588 }, apres: { chaine: 591 }, siGestes: ZUSAGENUMZUG_28_11 },
 ];
 /** 05.11.2026 (relecture de 88529a6ca) — SANS GRAINE, LE DOUBLE CLICK DU 06.12
  *  N'EST PAS MESURABLE. Rejoué sur le train 18 (instantanés du train), `senden`

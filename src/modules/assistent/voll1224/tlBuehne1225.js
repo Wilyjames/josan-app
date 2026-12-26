@@ -3,6 +3,7 @@
 //  Viele Aufträge wurden eine Aufgabe für die Einsatzleitung oder das QM. Hier : die Karte, die es dafür gibt ; fehlt Person, Tag oder Baustelle, eine Frage mit Knöpfen, nie eine geratene Karte.
 //  → null · Text des klaren Satzes · { kopf, mehr, frage, chips } : eine Rückfrage
 // ============================================================
+import { paketSatz } from "./gefahr1225.js";
 const FRAGWORT = "(ob|wer|wann|wie|wo|was|warum|welche\\p{L}*)";
 export function tlBuehne(z) {
   const { s, hat, R, ort, ortRe, orte, wer, WER, namen, kunde, tag, vor, nach, heute, D, text, gross, abt, ABT_ALLE, TEAM, TAG, jetzt, tagIso } = z; let m; const nimm = (x) => (m = R(x).exec(s)), nein = hat("(?:^|\\s)(?:nicht|nich|net|ned|kein\\p{L}*|nie)(?![\\p{L}])"), vorTag = vor && vor <= heute ? vor : heute;
@@ -27,7 +28,7 @@ export function tlBuehne(z) {
     if (hat("^(?:die\\s+)?(?:leistungsnachweise?n?|ln)\\b.*\\bvorbereiten$")) return "Bereite die Leistungsnachweise der Woche vor";
   }
   if (!wer && !nein && hat("\\b(?:anwesenheits|unterschriften|teilnehmer)liste\\p{L}*\\b") && !hat("\\?|\\bfehlt\\b")) return { kopf: "Eine Anwesenheitsliste zum Ausdrucken gibt es in der App nicht.", mehr: ["Wer gearbeitet hat, steht im Wochenplan und in den Ist-Zeiten. Der Kunde unterschreibt auf dem Leistungsnachweis."], frage: "Was möchtest du?", chips: [{ text: "Wer hat gearbeitet?", frage: "Wer war diese Woche da?" }, { text: "Leistungsnachweise öffnen", frage: "Öffne die Leistungsnachweise" }] };
-  if (hat("\\bnachweise?[\\s-]*paket\\b") && !nein && hat("\\b(?:brauch|erstell|mach|schnür)\\p{L}*\\b")) return ort ? `Erstell das Nachweis-Paket für ${ort}` : { kopf: "Das Nachweis-Paket gehört zu einer Baustelle.", frage: "Für welche Baustelle?", chips: wo((o) => `Erstell das Nachweis-Paket für ${o}`) };
+  if (hat("\\bnachweise?[\\s-]*paket\\b") && !nein && hat("\\b(?:brauch|erstell|mach|schnür)\\p{L}*\\b")) return ort ? paketSatz(ort, s) : { kopf: "Das Nachweis-Paket gehört zu einer Baustelle.", frage: "Für welche Baustelle?", chips: wo((o) => `Erstell das Nachweis-Paket für ${o}`) };
   if (ort && !nein && hat("\\bscan\\b") && hat("\\bzuordnen$")) return `Ordne den Scan der Baustelle ${ort} zu`;
 
   //  Etwas steht im Weg, ein Mangel : eine Abweichung, nie eine Aufgabe für das QM, nie « schließen »

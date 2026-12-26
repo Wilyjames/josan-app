@@ -16,7 +16,7 @@
 //  un rollback d'équipe se propage donc sans action utilisateur.
 // ============================================================
 import { DEMO, schreibQuittungTeamSetzen, offlineSensibelSetzen } from "../lib/storage.js"; import { betriebswerteMerken, BETRIEBSWERT_KEYS } from "../lib/betriebswerte1225.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js"; import { fehlerZaehlerSetzen } from "../lib/fehlerZaehler.js"; import { autopilotKarteGekommen } from "../lib/autopilot/autopilot.js"; import { vernetzungKarteGekommen } from "../lib/vernetzung/leser.js"; import "../lib/vernetzung/leserRpc.js";   // C21   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
-import { vorLesenNachKarte, vorLesenVorKarte } from "./vorLesenKarte1223.js"; import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import { sitzungsPoll, sitzungDa } from "./sitzungsPoll.js";   // 30.10 K1-ABGEMELDET-POLL (ligne neutre)
+import { vorLesenNachKarte, vorLesenVorKarte } from "./vorLesenKarte1223.js"; import { vorLesenSchalter } from "../lib/vorLesen1223.js"; import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import { sitzungsPoll, sitzungDa } from "./sitzungsPoll.js";   // 30.10 K1-ABGEMELDET-POLL (ligne neutre)
 import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js"; import { setRollenSchalter } from "../lib/roles.js"; setRollenSchalter(readFromKarte); import { schalterLeserSetzen, schalterWertGemerkt } from "../lib/schalterKarte.js"; schalterLeserSetzen(readFromKarte);   /* T40 B : la règle lit la MÊME carte par le lecteur pur */ import { setMenueSchalterLeser } from "../lib/rechteSpeicher.js"; setMenueSchalterLeser((d) => schalterAn(d) === true);   /* A2-droits-04 : rechte:menue_erst_nach_tabelle (AUS) */ import { perfStartLeserSetzen } from "../lib/imLeerlauf.js"; perfStartLeserSetzen((d) => schalterAn(d) === true);   /* H4 + H6 (41, PERF) : UN SEUL lecteur pour tous les interrupteurs perf:* (perf:start_nach_laden, perf:ma_heute_wartet) — fiches docs/schalter/perf-start-nach-laden.md et perf-ma-heute-wartet.md ; AUS tant que la carte ne dit pas « an » */   // 28.10 EXT-33 A04 : le cache suit la source ; 11.11 U-ROLES-D1 : roles.js reçoit le lecteur de la carte (stammdaten.schreiben_ohne_plan, AUS par défaut)
 
 let konfig = null;
@@ -55,7 +55,7 @@ function ladeKonfig() {
   geladen = true; karteNachFrist();   // 25.12 : la dernière carte de l'appareil, si le serveur se tait (fin du fichier)
   const lesen = async (darf) => {   // 30.10 K1-ABGEMELDET-POLL : `darf` (./sitzungsPoll.js) — sans session, pas de requête
     try {
-      const supabase = await sb(); if (darf && !(await darf(supabase.auth))) return "aus"; if (!konfig) vorLesenVorKarte(supabase, schalterWertGemerkt("perf:ma_vorlesen_1223"));   // Z1 24.12 : le téléphone du Mitarbeiter n'attend plus la carte pour relancer ses lectures
+      const supabase = await sb(); if (darf && !(await darf(supabase.auth))) return "aus"; if (!konfig) vorLesenVorKarte(supabase, schalterWertGemerkt(vorLesenSchalter()));   // Z1 24.12 : le téléphone du Mitarbeiter n'attend plus la carte pour relancer ses lectures
       // R3.3 · Perf P2 : `kv_spiegel` vient dans la MÊME lecture — le
       // rapprochement à la lecture suit l'état des copies serveur
       // (quellenRegister.abgleichBeimLesen), sans aller-retour de plus.
@@ -385,7 +385,7 @@ export function konfigZuletzt() { return letzteKarte; }
 //  `schalterAnGemerkt` la rend quand la carte n'a pas pu être lue. Le serveur reste la source : chaque
 //  lecture réussie réécrit (ou efface) la mémoire. Aucun autre interrupteur ne change de lecture.
 // ============================================================
-export const GEMERKTE_SCHALTER = Object.freeze(["netz:letzter_stand_1225", "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219", "start_wiederholt_1223", "fix:sitzung_haengt_1223", "perf:ma_heute_sofort_1223", "netz:lese_bremse_1224", "kraftstoff:offline_wartet_netz", "tank:beleg_ausgang_1224", "ma:zwei_geraete_1224", "perf:ma_vorlesen_1223", "perf:ma_start_karte_1225", "ma:klare_worte_1225", "lesen:nur_neues_1225", "perf:ma_erstes_bild_1225"]);   // + MSK.A (19.12) : lu par la coque MA AVANT la carte (ma/maSchale.js heuteBlockAn)   // C5 : lu sur l'ECRAN DE CONNEXION, avant toute carte du serveur
+export const GEMERKTE_SCHALTER = Object.freeze(["netz:nicht_warten_1226", "netz:letzter_stand_1225", "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219", "start_wiederholt_1223", "fix:sitzung_haengt_1223", "perf:ma_heute_sofort_1223", "netz:lese_bremse_1224", "kraftstoff:offline_wartet_netz", "tank:beleg_ausgang_1224", "ma:zwei_geraete_1224", "perf:ma_vorlesen_1223", "perf:buero_vorlesen_1226", "perf:ma_start_karte_1225", "ma:klare_worte_1225", "lesen:nur_neues_1225", "perf:ma_erstes_bild_1225"]);   // + MSK.A (19.12) : lu par la coque MA AVANT la carte (ma/maSchale.js heuteBlockAn)   // C5 : lu sur l'ECRAN DE CONNEXION, avant toute carte du serveur
 const GEMERKT_KEY = "v2:schalter_gemerkt";
 export function schalterMerken(karte) {
   karteBehalten(karte);

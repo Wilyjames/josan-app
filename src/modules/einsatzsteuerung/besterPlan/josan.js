@@ -7,7 +7,7 @@
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, ohneNachweise, montagHeute, heuteBerlin } from "./sicht.js";
 import { schichtenOhneFunktion } from "../../../lib/planung/wochenVorschlag.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
-import { berlinTagPlus, isoWeek } from "../../../lib/dates.js";
+import { alsVorschlag } from "../../../lib/zwilling/alsVorschlag1226.js"; import { berlinTagPlus, isoWeek } from "../../../lib/dates.js";
 import { besterPlanWocheAn } from "./schalter.js";
 
 const flach = (t) => String(t || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim();
@@ -50,8 +50,8 @@ export function besterPlanAntwortAus(R, { text = "", ruf = `josan-bester-plan-${
   if (sicht.art === "bester") return fertig([kopf(`Der Plan ${der} ist schon der beste, den ich finde.`), ...nur], [ZUM]);
   const geste = gesteAus(R.V, sicht, { ruf });
   return fertig([
-    kopf(`Ein besserer Plan für ${fuer}: ${String(sicht.zahl).replace(/^\+/, "")} mehr besetzt, ${sicht.titel}.`),   // « Titel: chiffre + ce qu'il compte, … » : la réponse premium en fait ses tuiles (antwortPremium/zahlen.js)
-    ...sicht.zeilen.map((z) => zeile([[z.tag, z.zeit].filter(Boolean).join(" · "), z.ort, `${z.wer} ${z.tut.join(" · ")}`.trim()].filter(Boolean).join(" · "))),
+    kopf(`Vorschlag, ein besserer Plan für ${fuer}: ${String(sicht.zahl).replace(/^\+/, "")} mehr möglich, ${alsVorschlag(sicht.titel)}.`),   // « Titel: chiffre + ce qu'il compte, … » : la réponse premium en fait ses tuiles (antwortPremium/zahlen.js)
+    ...sicht.zeilen.map((z) => zeile([[z.tag, z.zeit].filter(Boolean).join(" · "), z.ort, `${z.wer} ${z.tut.map(alsVorschlag).join(" · ")}`.trim()].filter(Boolean).join(" · "))),
     ...(sicht.hinweis ? [zeile(sicht.hinweis)] : []),
     ...sicht.klaeren.map((k) => ({ text: k.text, block: "bester_plan_klaeren" })),
     ...ohneSaetze,
