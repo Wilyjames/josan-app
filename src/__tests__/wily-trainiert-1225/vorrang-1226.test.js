@@ -1,10 +1,14 @@
 // Z0 26.12.2026 (Auftrag von COORD) : der sehr sichere Leser spricht vor der Regel (Schlüssel josan:wily_leser_vorn_1226). Alle Namen und Orte erfunden.
-import { describe, it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { gefaehrlich, taglos, verfehlt, vorrang, VORRANG } from "../../modules/assistent/vorrang1226.js"; import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js";
+import { describe, it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { gefaehrlich, spricht, taglos, verfehlt, vorrang, VORRANG } from "../../modules/assistent/vorrang1226.js"; import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js";
 const L = (id, sicher, art = "auftrag", mehr = {}) => ({ id, sicher, art, ruf: `⇢${id} x`, satz: id, passt: "ja", ...mehr });
 describe("vorrang", () => {
   it("spricht erst ab der Schwelle, und nur gegen eine Lesart der Regel", () => {
-    expect(vorrang(L("plan-f5", 0.91, "frage"), "plan-f1")).toEqual({ satz: "⇢plan-f5 x" }); expect(vorrang(L("plan-f5", 0.89, "frage"), "plan-f1")).toBeNull();
+    expect(vorrang(L("plan-f5", 0.91, "frage"), "plan-f1")).toEqual({ satz: "⇢plan-f5 x" }); expect(vorrang(L("plan-f5", 0.7, "frage"), "plan-f1")).toEqual({ satz: "⇢plan-f5 x" }); expect(vorrang(L("plan-f5", 0.69, "frage"), "plan-f1")).toBeNull(); expect(vorrang(L("g:fz_notiz", 0.89), "plan-f1")).toBeNull(); expect(vorrang(L("g:fz_notiz", 0.9), "plan-f1")).toEqual({ satz: "⇢g:fz_notiz x" });
     for (const h of [null, "offen"]) expect(vorrang(L("plan-f5", 0.99, "frage"), h)).toBeNull(); expect(vorrang(L("plan-f5", 0.99, "frage", { passt: "knopf" }), "plan-f1")).toBeNull(); expect(VORRANG.ab).toBe(0.9);
+  });
+  it("eine Frage spricht ab 0,70 mit Abstand zur zweiten Lesart, eine Karte erst ab 0,90", () => {
+    expect([spricht("plan-f5", 0.7, 0.2), spricht("plan-f5", 0.7, 0.19), spricht("plan-f5", 0.69, 0.5), spricht("plan-f5", 0.9, 0)]).toEqual([true, false, false, true]);
+    for (const id of ["g:fz_notiz", "ma_kollege", "st:person", "auftrag"]) expect([spricht(id, 0.89, 0.8), spricht(id, 0.9, 0.8)], id).toEqual([false, true]);
   });
   it("zwei verschiedene Karten : der Mensch wählt", () => expect(vorrang(L("g:fg_dazu", 0.99), "g:fg_wagen", { karteDa: true, regel: L("g:fg_wagen", 0.05) })).toEqual({ auswahl: ["⇢g:fg_dazu x", "⇢g:fg_wagen x"] }));
   it("eine gefährliche Karte öffnet nie gegen die Regel, eine Frage öffnet keine Karte", () => {
