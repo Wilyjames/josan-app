@@ -15,6 +15,7 @@ describe("Lage : die Zeile einer Baustelle", () => {
   it("die Schale reicht die Karte an das Tor der App weiter, in der alten und in der neuen Lage", () => {   // f73658eae6d : un seul geste, `lageGeh`, pour les deux
     const app = readFileSync("src/legacy/App.jsx", "utf8");
     expect(app).toContain("lageGeh=(z)=>z.bi!=null||(lageNeu&&z.unteransicht)?oeffneZiel(z):go(z.view,");
-    expect(app.split("onGehZu={lageGeh}").length - 1).toBe(2);
+    expect(app.split("onGehZu={lageGeh}").length - 1).toBe(1);
+    expect(app).toMatch(/onGehZu=\{\(z\)=>z\.akteVon\?import\([^\n]*:lageGeh\(z\)\}/);   // Z4 26.12 : le Compliance-Radar ouvre d'abord le dossier de sa Baustelle ; tout le reste passe par lageGeh
   });
 });

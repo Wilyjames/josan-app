@@ -8,9 +8,9 @@ import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx";
 import { blattAuf } from "./blattWeg.js";
 import { mehrBekannt, mehrDa, punktVon } from "./info.js";
 import { tonVon } from "./ton.js";
-import { bisKopf } from "./zeit.js";
+import { bisKopf } from "./zeit.js"; import { fertigVon } from "./kompassZeile.js";
 import { sucheVon, zeigen } from "./zeigen.js";
-import { genauer } from "./zielOrt.js";
+import { genauer } from "./zielOrt.js"; import { projektZielMerken } from "../../projekte/projektZiel1223.js";   // 26.12 (A6) : jede Tür verlor das Projekt ; hier gehen alle Zeilen durch
 import { faltenOeffnenFuer } from "../../../lib/hotfixEntlasten1215.js";
 import { kurzGeste, kurzTag, kurzTitel, ortVon } from "./zeile.js";
 import { ortWort } from "./gruppe.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
@@ -18,7 +18,7 @@ import { bildVon } from "./bild.js"; import LnStand from "../mein/LnStand1225.js
 import "./stil.css"; import JosanTat from "../../smart/components/JosanTat.jsx";
 
 // une adresse avec un Kasten : l'app s'y pose elle-même ; avec un ancrage : la ligne se cherche à cet endroit. Un ancrage que l'écran ne porte pas (il y en a) : les mots de la carte. « Fall öffnen » pose le dossier sur la Lage : rien à chercher derrière. `such` : la carte connaît l'objet, c'est lui qui vient sous les yeux.
-export const hin = (oeffnen, ding, mote) => { const x = genauer(ding), von = globalThis.location ? globalThis.location.pathname : null, r = oeffnen(x.ziel, x), such = x.such || [], selbst = !such.length && !!x.ziel && /\/kasten-/.test(x.ziel.pfad || ""); zeigen(selbst || (x.ziel && x.ziel.view === "lage") ? [] : mote, { anker: selbst, ort: (x.ziel && x.ziel.anker) || null, falten: faltenOeffnenFuer, von, such }); return r; };
+export const hin = (oeffnen, ding, mote) => { const x = genauer(ding), von = globalThis.location ? globalThis.location.pathname : null, r = (x.ziel && x.ziel.projektId && projektZielMerken(x.ziel.projektId), oeffnen(x.ziel, x)), such = x.such || [], selbst = !such.length && !!x.ziel && /\/kasten-/.test(x.ziel.pfad || ""); zeigen(selbst || (x.ziel && x.ziel.view === "lage") ? [] : mote, { anker: selbst, ort: (x.ziel && x.ziel.anker) || null, falten: faltenOeffnenFuer, von, such }); return r; };
 export const Zn = ({ children, ...p }) => { useRueckStelle(); return <section className="zn" {...p}>{children}</section>; };
 export const ZnTitel = ({ children }) => <h2 className="zn-titel">{children}</h2>;
 export const ZnAbschnitt = ({ titel, neben = null, children, ...p }) => <div className="zn-abschnitt" {...p}><h3>{titel}{neben ? <small>{neben}</small> : null}</h3>{children}</div>;
@@ -34,7 +34,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null, onZu = null }) 
   // le titre d'un cas du Planspiel dit déjà le lieu et le nombre : ils ne s'écrivent pas deux fois
   const [mehr, setMehr] = useState(false), id = useId();   // « Mehr dazu » : wen, seit wann, warum, wer dran ist, woher
   const loesen = loesenVon([e]), stadt = loesen ? <ImZwilling loesen={loesen} titel={tt(e.was)} ort={e.wo || ""} zuerst={onZu} /> : null;
-  const nur = e.nurBekannt ? mehrBekannt(e) : mehrDa(e);   // que du connu ; rien de plus, pas de bouton
+  const nur = [...(e.nurBekannt ? mehrBekannt(e) : mehrDa(e)), ...(e.zusatz || [])];   // que du connu ; rien de plus, pas de bouton
   const ort = [e.wer, e.wo === e.wer ? null : ortVon(e), e.wann].filter(Boolean).join(" · ");
   return (
     <div className="zn-karte" data-ton={tonVon(e)}>
@@ -44,6 +44,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null, onZu = null }) 
         {ort ? <p className="zn-ort">{ort}</p> : null}
         {e.folge ? <p className="zn-satz"><b>{tt("Sonst:")}</b> {tt(e.folge)}</p> : null}
         {e.bis ? <p className="zn-satz"><b>{tt(bisKopf(e))}</b> {e.bis}</p> : null}
+        {!e.nurBekannt && fertigVon(e) ? <p className="zn-satz" data-fertig=""><b>{tt("Fertig, wenn:")}</b> {tt(fertigVon(e))}</p> : null}
         <LnStand loesen={loesen} klasse="zn-satz" />
         <p className="zn-satz">{tt(e.warumDu)}</p>
         {!nur.length ? null : <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger zeigen" : "Mehr dazu")}: ${tt(e.was)}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger zeigen" : "Mehr dazu")}</button>}

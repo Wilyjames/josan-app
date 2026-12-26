@@ -28,6 +28,7 @@ export const WORTE = Object.freeze({
   rechnung_fehlt: w("Fehlende Rechnungen", "Die Rechnung für diese Woche fehlt", "Die geleistete Arbeit ist nicht abgerechnet.", "Woche öffnen"),
   rechnung_ueberfaellig: w("Überfällige Rechnungen", "Eine Rechnung ist nicht bezahlt", "Das Geld fehlt weiter.", "Rechnung öffnen"),
   stunden_ohne_lv: w("Stunden ohne LV-Position", "Geleistete Stunden haben keine Position im Leistungsverzeichnis", "Diese Stunden lassen sich so nicht abrechnen.", "Projekt öffnen"),
+  nachtrag_wartet: w("Nachträge ohne Antwort", "Ein Nachtrag liegt ohne Antwort beim Kunden", "Die Mehrarbeit bleibt unbezahlt.", "Nachtrag öffnen"),
   lv_alarm: w("Projekte fast ausgeschöpft", "Das bestellte Budget ist fast verbraucht", "Weitere Stunden sind nicht mehr gedeckt.", "Projekt öffnen"),
   lv_waechter: w("Projekte fast ausgeschöpft", "Bei einem Projekt ist fast alles abgerufen", "Weitere Stunden sind nicht mehr gedeckt.", "Nachtrag prüfen"),
   kraftstoff_offen: w("Tankanfragen", "Eine Tankanfrage wartet auf deine Antwort", "Die Person kann nicht tanken.", "Anfrage öffnen"),
@@ -50,6 +51,7 @@ export const WORTE = Object.freeze({
   nk_wirksamkeit_offen: w("Korrekturen zu prüfen", "Ob eine Korrektur gewirkt hat, ist nicht geprüft", "Der Mangel kann wieder auftreten.", "Abweichung öffnen"),
   nk_frist_ueberschritten: w("Überfällige Maßnahmen", "Eine Maßnahme zu einem Mangel ist überfällig", "Der Mangel besteht weiter.", "Abweichung öffnen"),
   nk_bewertung_offen: w("Neue Abweichungen", "Eine Abweichung ist noch nicht bewertet", "Vorher beginnt keine Maßnahme.", "Bewerten"),
+  nk_massnahme_fehlt: w("Abweichungen ohne Maßnahme", "Zu einer Abweichung fehlt eine Maßnahme", "Der Mangel bleibt bestehen.", "Abweichung öffnen"),
   aufgabe_ueberfaellig: w("Überfällige Aufgaben", "Eine Aufgabe ist überfällig", "Wer darauf wartet, kommt nicht weiter.", "Aufgabe öffnen"),
   aufgabe_blockiert: w("Blockierte Aufgaben", "Eine Aufgabe ist blockiert", "Sie bleibt stehen, bis jemand entscheidet.", "Aufgabe öffnen"),
   kette_schritt_wartet: w("Schritte in Abläufen", "Ein Schritt wartet auf dich", "Der Ablauf bleibt bei dir stehen.", "Schritt öffnen"),
@@ -101,12 +103,21 @@ export function lvSatz(titel) {
 /** Une échéance dépassée n'est plus « bientôt » ni « fällig » : « ist abgelaufen », comme l'écran Entscheidungen. Avant : « läuft bald ab ». */
 const ABLAUF = Object.freeze({ fahrzeug_tuev_laeuft_ab: "Der TÜV eines Fahrzeugs" });
 export const ablaufWort = (regel, frist, heute, zustand = null) => (ABLAUF[regel] && zustand === "ohne" ? "Das TÜV-Datum eines Fahrzeugs fehlt" : ABLAUF[regel] && frist ? `${ABLAUF[regel]} ${frist < heute ? "ist abgelaufen" : "läuft bald ab"}` : null);
+/** La suite d'un délai passé : « läuft ab » serait faux à côté de « Überfällig seit ». (RADAR 26.12) */
+const UNGUELTIG = "Der Nachweis ist ungültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist.";
+const FOLGE_VORBEI = Object.freeze({ nachweis_laeuft_ab: UNGUELTIG, nachweis_ablauf: UNGUELTIG, bg_anzeige_frist: "Die gesetzliche Frist von drei Tagen ist vorbei.", arbeitsunfall: "Die gesetzliche Frist von drei Tagen ist vorbei." });
+export const folgeVon = (regel, frist, heute, sonst) => (frist && frist < heute && FOLGE_VORBEI[regel]) || sonst;
 export const wortVon = (regel) => (Object.prototype.hasOwnProperty.call(WORTE, regel) ? WORTE[regel] : LEER);
 /** Une cause pour tous les Kästen (ln/rechnungWochen1223.js) : ses propres mots. */
 const REGISTER = w("Rechnungsregister", "Rechnungsregister ist leer", "Die App sieht nicht, was schon abgerechnet ist.", "Rechnungen öffnen");
+/** A6 26.12 : « wartet auf deine Entscheidung » stand auch bei sechs Profilen, die nichts entscheiden. Wer nur mitliest, liest, was offen ist. */
+const FREMD = Object.freeze({ tausch_offen: "Ein Schichttausch ist noch nicht entschieden", ln_ruecklauf_zu_pruefen: "Ein Leistungsnachweis ist zurück und noch nicht geprüft", kraftstoff_offen: "Eine Tankanfrage ist noch nicht beantwortet" });
+export const fremdWort = (regel, was) => (FREMD[regel] && was === WORTE[regel].was ? FREMD[regel] : was);
 /** Une règle, deux mesures (lib/entscheidungen.js, `quellen`) : le compte de la semaine (« …:gesamt ») d'abord, puis, une fois le Postfach-Radar lu, les Schichten confirmées sans LN, par Baustelle. 16 puis 4 : ce ne sont pas les mêmes choses, les mots le disent. */
 const RADAR = Object.freeze({ ln_fehlt: w("Bestätigte Schichten ohne Leistungsnachweis", "Für eine bestätigte Schicht fehlt der Leistungsnachweis", WORTE.ln_fehlt.folge, WORTE.ln_fehlt.geste) });
-export const wortZu = (f, regel = f.regel) => (regel === "rechnung_fehlt" && istRegisterLeer(f) ? REGISTER : RADAR[regel] && (f.baustelle || f.wo || /:baustelle:/.test(String(f.id))) ? RADAR[regel] : wortVon(regel));
+/** Eine Regel, drei Lücken : die Worte sagen, welche. */
+const NK_LUECKE = Object.freeze({ frist: w("Maßnahmen ohne Frist", "Eine Maßnahme zu einem Mangel hat keine Frist", "Niemand merkt, wenn sie liegen bleibt.", "Abweichung öffnen"), wirkung: w("Korrekturen ohne Wirkung", "Eine Korrektur hat nicht gewirkt, eine neue Maßnahme fehlt", "Der Mangel besteht weiter.", "Abweichung öffnen") });
+export const wortZu = (f, regel = f.regel) => (regel === "nk_massnahme_fehlt" && NK_LUECKE[f.stand] ? NK_LUECKE[f.stand] : regel === "rechnung_fehlt" && istRegisterLeer(f) ? REGISTER : RADAR[regel] && (f.baustelle || f.wo || /:baustelle:/.test(String(f.id))) ? RADAR[regel] : wortVon(regel));
 
 /** Un cas du Planspiel (sa sorte) → la règle de la Lage qui dit la même chose, et s'il en porte TOUS les faits (`alle`) ou un seul. Sans ligne ici : un cas que seul le Planspiel calcule. */
 export const SORTE = Object.freeze({
