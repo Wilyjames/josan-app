@@ -656,7 +656,7 @@
    "titel_de": "Einplanung über Wily",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:120",
+    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:121",
     "beleg": "src/legacy/App.jsx:5989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },

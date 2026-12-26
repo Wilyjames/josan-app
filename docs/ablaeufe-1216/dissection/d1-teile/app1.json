@@ -415,7 +415,7 @@
       "ecrit": [
         {"art": "repository", "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"}
       ],
-      "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:120",
+      "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:121",
       "bouton": "Ja, ausführen",
       "declencheur": "clic",
       "suivants": ["app.assistentPlanZuruecknehmen", "bestdurch.schichtBestaetigen"],
@@ -435,7 +435,7 @@
       "ecrit": [
         {"art": "repository", "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"}
       ],
-      "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:142",
+      "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:144",
       "bouton": "Ja, rückgängig machen",
       "declencheur": "clic",
       "suivants": [],
