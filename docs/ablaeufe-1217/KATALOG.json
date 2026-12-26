@@ -7391,7 +7391,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Gelesen & verstanden » — Team · Schwarzes Brett (TeamBrett) — src/modules/maTeamB2/TeamBrett.jsx:38",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7399,18 +7399,18 @@
      "geste": "maTeamB2.aushangBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147"
     },
     {
      "geste": "maTeamB2.aushangBestaetigungZuruecknehmen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:anschlaegeRepository.lesungZuruecknehmen (aucun signal hors écran)",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -15351,8 +15351,8 @@
     }
    ],
    "endSignal": {
-    "was": "stand angenommen/abgelehnt dans state:woerterbuch (src/modules/smart/woerterbuchRepository.js:104)",
-    "beleg": "src/modules/smart/woerterbuchRepository.js:104"
+    "was": "stand angenommen/abgelehnt dans state:woerterbuch (src/modules/smart/woerterbuchRepository.js:108)",
+    "beleg": "src/modules/smart/woerterbuchRepository.js:108"
    },
    "weiter": [],
    "suite_hors": [],

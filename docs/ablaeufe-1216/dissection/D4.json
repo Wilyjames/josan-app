@@ -9862,7 +9862,7 @@
      "cible": "team_anforderung_antworten (team_anforderung_empfaenger.antwort/status/beantwortet_am, verlauf)"
     }
    ],
-   "ecran": "MA-App › Heute › Für dich (src/modules/maHeute/components/FuerDichPlatz.jsx:15) ; MA-Chat (src/modules/chat/components/MaChatSchichten.jsx:865)",
+   "ecran": "MA-App › Heute › Für dich (src/modules/maHeute/components/FuerDichPlatz.jsx:15) ; MA-Chat (src/modules/chat/components/MaChatSchichten.jsx:863)",
    "bouton": "Senden / Gesehen / Bestätigen / Ablehnen / Gelesen & verstanden",
    "declencheur": "clic",
    "suivants": [],
@@ -12173,8 +12173,8 @@
     "src/modules/smart/components/WoerterbuchSchirm.jsx:64",
     "src/legacy/App.jsx:6009",
     "src/modules/smart/hooks.js:31",
-    "src/modules/smart/woerterbuchRepository.js:104",
-    "src/modules/smart/woerterbuchRepository.js:64"
+    "src/modules/smart/woerterbuchRepository.js:108",
+    "src/modules/smart/woerterbuchRepository.js:68"
    ],
    "ecrit": [
     {
@@ -12187,20 +12187,20 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "master",
-   "droit": "src/lib/roles.js:832 (istAdmin = sonder.vollzugriff, standard master/chefin) ; garde src/modules/smart/woerterbuchRepository.js:56",
+   "droit": "src/lib/roles.js:832 (istAdmin = sonder.vollzugriff, standard master/chefin) ; garde src/modules/smart/woerterbuchRepository.js:60",
    "peutAussi": [
     "chefin"
    ],
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/smart/woerterbuchRepository.js:108",
+     "ou": "src/modules/smart/woerterbuchRepository.js:112",
      "quoi": "woerterbuch_entschieden wb-angenommen:<id> an dispo",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/smart/woerterbuchRepository.js:105",
+     "ou": "src/modules/smart/woerterbuchRepository.js:109",
      "quoi": "woerterbuch_angenommen",
      "devrait": false
     }
@@ -12215,7 +12215,7 @@
     "src/modules/smart/components/WoerterbuchSchirm.jsx:75",
     "src/legacy/App.jsx:6010",
     "src/modules/smart/hooks.js:32",
-    "src/modules/smart/woerterbuchRepository.js:125"
+    "src/modules/smart/woerterbuchRepository.js:129"
    ],
    "ecrit": [
     {
@@ -12228,20 +12228,20 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "master",
-   "droit": "src/lib/roles.js:832 (istAdmin) ; garde src/modules/smart/woerterbuchRepository.js:117",
+   "droit": "src/lib/roles.js:832 (istAdmin) ; garde src/modules/smart/woerterbuchRepository.js:121",
    "peutAussi": [
     "chefin"
    ],
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/smart/woerterbuchRepository.js:130",
+     "ou": "src/modules/smart/woerterbuchRepository.js:134",
      "quoi": "woerterbuch_entschieden wb-abgelehnt:<id>",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/smart/woerterbuchRepository.js:126",
+     "ou": "src/modules/smart/woerterbuchRepository.js:130",
      "quoi": "woerterbuch_abgelehnt",
      "devrait": false
     }
@@ -30607,17 +30607,17 @@
    },
    "erkennung": {
     "heute": null,
-    "brancher": "brancher vorschlagen (src/modules/smart/woerterbuchRepository.js:88) sur les questions non comprises de l'assistant"
+    "brancher": "brancher vorschlagen (src/modules/smart/woerterbuchRepository.js:92) sur les questions non comprises de l'assistant"
    },
    "signal_aus": [
     {
      "art": "glocke",
      "typ": "woerterbuch_entschieden",
-     "ou": "src/modules/smart/woerterbuchRepository.js:108",
+     "ou": "src/modules/smart/woerterbuchRepository.js:112",
      "soll": false
     }
    ],
-   "endSignal": "stand angenommen/abgelehnt dans state:woerterbuch (src/modules/smart/woerterbuchRepository.js:104)",
+   "endSignal": "stand angenommen/abgelehnt dans state:woerterbuch (src/modules/smart/woerterbuchRepository.js:108)",
    "domaene": "verw",
    "regler": {
     "wo": [],
@@ -30626,7 +30626,7 @@
    "kette": "aucune : sans vorschlagen appelé, la liste reste vide",
    "schutz": [
     {
-     "ou": "src/modules/smart/woerterbuchRepository.js:56",
+     "ou": "src/modules/smart/woerterbuchRepository.js:60",
      "plafond": "garde-fou 2",
      "quoi": "istAdmin requis"
     }
@@ -35788,7 +35788,7 @@
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:948"
    ],
-   "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:27) ; rien n'est écrit au plan.",
+   "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:28) ; rien n'est écrit au plan.",
    "lot": "assistent"
   },
   {
@@ -36461,7 +36461,7 @@
   },
   {
    "appels": [
-    "src/modules/smart/woerterbuchRepository.js:88",
+    "src/modules/smart/woerterbuchRepository.js:92",
     "src/modules/smart/hooks.js:30"
    ],
    "raison": "vorschlagen : écriture définie mais sans appelant dans l'app (seulement le jeu de démo src/lib/demo/smart.demodata.js:185) ; aucun bouton ne propose un mot",

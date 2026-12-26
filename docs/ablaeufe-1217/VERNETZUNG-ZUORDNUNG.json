@@ -41314,6 +41314,9 @@
    "id": "eingangsrechnung",
    "dateien": [
     "src/lib/altWeg1217.gen.json",
+    "src/lib/assistent/feldFrage1225.js",
+    "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
+    "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
@@ -41344,6 +41347,7 @@
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",
+    "src/lib/assistent/regeln/rest.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/themenSatz1224.js",
@@ -41647,8 +41651,10 @@
    "id": "strafzettel",
    "dateien": [
     "src/lib/altWeg1217.gen.json",
+    "src/lib/assistent/diktatWorte1225.js",
     "src/lib/assistent/gesprochenMehr.js",
     "src/lib/assistent/gesprochenSieben1224.js",
+    "src/lib/assistent/regeln/rest.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/woerterbuch1224.js",
