@@ -63,3 +63,14 @@ it("umgezogen, Frist beim Anmahnen, Nachweis für einen Tag", () => {
   const g = sag("erinner alle die noch nix abgegeben ham, bis montag mittag"); expect(g.id).toBe("ln_frist"); expect(g.f.kopf).toContain("bis montag"); expect(g.f.chips[0].frage).toContain("Mahne die fehlenden Leistungsnachweise");
   expect(sag("erinner alle die noch nix abgegeben ham").satz).toBe("Mahne die fehlenden Leistungsnachweise an");
 });
+it.each([
+  ["wer darf hier eigentlich alles rechnungen sehn", "wer_sieht", "Geschäftsführung"], ["Bitte das Angebot an den Kunden Zwei heute noch per Mail verschicken.", "angebot_mail", "Angebote führt die App nicht"], ["buch mir d Auslag", "auslage", "führt die App nicht"],
+  ["nimm kunde drei ma raus aus der auswertung", "stat_ohne_kunde", "rechnet die App nicht"], ["ablage neu ordner für bewerbung zweitausendsiebenundzwanzig", "ordner_neu", "gibt es in der App nicht"], ["des Dokument is im falschn Ordner, ghört zu InfraGo und ned zu Fwd", "ordner_falsch", "nichts geändert"],
+  ["Einschreiben an Kunde Zwei im Postausgang eintragen, Sendungsnummer kommt noch", "postausgang", "Postbuch"], ["Leit den Brief von der Versicherung an die Chefin weiter", "brief_weiter", "leite ich nicht weiter"],
+])("zweites Paket : %s", (s, id, drin) => { const g = sag(s); expect(g.id).toBe(id); expect(g.f.kopf).toContain(drin); expect(g.f.chips.length).toBeGreaterThan(0); });
+it("der Text einer Nachricht ist kein Auftrag", () => { for (const s of ["Schreib der Lohnbuchhaltung: Ich habe eine Auslage selbst bezahlt, bitte buch sie", "Schreib Alba Testmann: Bitte neuen Ordner anlegen"]) expect((sag(s) || {}).id || "").not.toMatch(/auslage|ordner/); });
+it("Nummernfolge : die Lücke zwischen zwei Rechnungen, je Reihe", async () => {
+  const { nummernFolge } = await import("../../lib/assistent/wissen/fragen/leser/geld1224.js"), l = (...n) => n.map((nr) => ({ nr }));
+  const a = nummernFolge(l("RE-2026-0007", "RE-2026-0010", "RE-2026-0011", "G-1"), {}); expect(a.kopf).toContain("2 Rechnungsnummern fehlen"); expect(a.zeilen[0].text).toBe("RE-2026-0008 bis RE-2026-0009");
+  expect(nummernFolge(l("A1", "A2"), {}).kopf).toContain("fehlt keine"); expect(nummernFolge(l("A1", "B2"), {}).kopf).toContain("lässt sich nicht sagen");
+});

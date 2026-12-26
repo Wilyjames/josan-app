@@ -12,6 +12,14 @@ import { flachWorte } from "../../../themaWahl1224.js";
 const rund = (n) => Math.round(n * 100) / 100;
 // ------------------------------------------------------------ les factures
 const STUFE = { ueberfaellig: "überfällig", offen: "offen", bezahlt: "bezahlt", abgeschlossen: "bezahlt", entwurf: "Entwurf" };
+/** « Fehlt eine Rechnungsnummer? » : je Reihe (alles vor den letzten Ziffern) die Nummern zwischen der kleinsten und der größten. Geschrieben und vergeben wird in Lexoffice. */
+export function nummernFolge(alle, ziel) {
+  const R = new Map(); for (const r of alle) { const m = /^(.*?)(\d+)$/u.exec(txt(r.nr)); if (m && m[2].length < 10) R.set(m[1], [...(R.get(m[1]) || []), { n: +m[2], b: m[2].length }]); } const fehlt = [], reihen = [...R].filter(([, l]) => l.length > 1);
+  for (const [vorn, l] of reihen) { const da = new Set(l.map((x) => x.n)), zahlen = [...da].sort((a, b) => a - b), b = Math.max(...l.map((x) => x.b)); for (let i = 1; i < zahlen.length; i++) { const [von, bis] = [zahlen[i - 1] + 1, zahlen[i] - 1], w = (n) => `${vorn}${String(n).padStart(b, "0")}`; if (von <= bis) fehlt.push({ n: bis - von + 1, text: von === bis ? w(von) : `${w(von)} bis ${w(bis)}` }); } }
+  const n = fehlt.reduce((a, f) => a + f.n, 0), o = { ziel, max: 20, grenze: "Geprüft sind nur die Rechnungen im Rechnungsausgang der App. Die Nummern vergibt Lexoffice, dort kann eine auch storniert sein." };
+  if (!reihen.length) return satz("Ob eine Nummer fehlt, lässt sich nicht sagen: Es gibt keine zwei Rechnungen derselben Reihe.", [], o);
+  return satz(n ? `${zahlWort(n, "Rechnungsnummer fehlt", "Rechnungsnummern fehlen")} in der Reihe.` : "In der Reihe fehlt keine Rechnungsnummer.", fehlt.map((f) => ({ text: f.text, ziel })), o);
+}
 export function rechnungen(x) {
   const t = ` ${wortlaut(x)} `, alle = x.q.rechnungen, ziel = { view: x.menu.includes("finanzen") ? "finanzen" : "ln" }, Z = (r) => ["bezahlt", "abgeschlossen"].includes(r.stufe), name = x.f.kunde || (/\b(infrago|fwd|fsg)\b/.exec(t) || [])[1] || (/\b(kunden? (?:eins|zwei|drei|vier|\w+\d))\b/.exec(t) || [])[1] || "";
   const p = name || x.f.baustelle || x.f.auftrag ? projektDer({ ...x, q: { ...x.q, projekteListe: x.q.projekteListe || { projekte: [] } } }) : null, kundeOrte = name && x.q.projekteListe ? liste(x.q.projekteListe.projekte).filter((k) => flachWorte(k.kunde) === flachWorte(name)).flatMap((k) => liste(k.baustellen)) : [], orte = x.f.baustelle ? [x.f.baustelle] : p && (x.f.auftrag || / p ?\d/.test(t)) ? liste(p.baustellen) : kundeOrte;
@@ -20,6 +28,7 @@ export function rechnungen(x) {
   if (!alle.length) return satz("Es ist noch keine Rechnung im Rechnungsausgang eingetragen.", [], { ziel });
   if (gefiltert && !L.length) return satz(`Zu ${wer} steht keine Rechnung im Rechnungsausgang.`, alle.filter((r) => !Z(r)).map(zeile), { ...ende, grenze: "Das hier sind die offenen Rechnungen aller Kunden." });
   const offen = L.filter((r) => !Z(r)), nachTag = (k) => (a, b) => txt(a[k]).localeCompare(txt(b[k])), kopf = wer ? `${wer}: ` : "";
+  if (/nummernfolge|nummernkreis|nummernlucke|luckenlos|lucken? /.test(t)) return nummernFolge(alle, ziel);
   if (/entwurf/.test(t)) { const l = L.filter((r) => r.stufe === "entwurf" || r.unklar); return satz(l.length ? `${zahlWort(l.length, "Rechnung ist", "Rechnungen sind")} noch ein Entwurf oder ohne klaren Stand.` : "Keine Rechnung ist ein Entwurf. Alle im Rechnungsausgang sind geschrieben.", l.map(zeile), ende); }
   if (/verschickt| raus |rausgeschickt/.test(t) && !/letzte/.test(t)) { const r = [...L].sort(nachTag("gestellt")).pop(); return satz(`${kopf}Die letzte Rechnung ist ${r.nr} vom ${datum(r.gestellt)}. Sie ist ${stand(r)}.`, L.map(zeile), { ...ende, grenze: "Wann eine Rechnung verschickt wurde, führt die App nicht. Sie kennt das Datum der Rechnung und die Zahlung." }); }
   if (/(?:letzte|letzten|neueste|zuletzt)/.test(t) && /(?:nummer| nr |rechnung|gezahlt|bezahlt)/.test(t) && !/letzten? (?:monat|jahr|woche|quartal)/.test(t)) { const r = [...L].sort(nachTag("gestellt")).pop(), gleich = L.filter((k) => k.gestellt === r.gestellt); return satz(`${kopf}${gleich.length > 1 ? `Vom ${datum(r.gestellt)} sind ${gleich.length} Rechnungen: ${gleich.map((k) => k.nr).join(", ")}` : `Die letzte Rechnung ist ${r.nr} vom ${datum(r.gestellt)}, ${stand(r)}`}.`, gleich.map(zeile), ende); }
