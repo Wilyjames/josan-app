@@ -10,6 +10,7 @@
 //         IndexedDB, service worker) + toute requête réseau → aucune.
 //  DONNÉES INVENTÉES (monde tranche172 et hotfix-regler-1213). À lancer en TZ=UTC et TZ=Europe/Berlin.
 // ============================================================
+import { readFileSync } from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { css } from "../../../../styles.js";
 import { chromiumOeffnen, buendeln } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
@@ -304,7 +305,10 @@ describe("§17.2 · première tranche de bout en bout sur les écrans", () => {
   it("§17.2 · étape 7 (source) : le calcul de la tranche ne touche ni réseau, ni stockage, ni base, ni paquet", () => {
     const r = reinheit(join(HIER, "../../ansicht/tranche172.js"));
     expect(r.verboten).toEqual([]);
-    expect(r.dateien.every((f) => f.includes("/src/modules/v2/"))).toBe(true);
+    // 25.12.2026 : hors de la V2, un seul fichier, nommé : la pause légale de la maison (personal/ruhe1225.js, 42b537e5aee ; même exception que
+    // ziel/__tests__/reinheit.test.js). Il n'importe rien, et cela se vérifie ici.
+    expect(r.dateien.filter((f) => !f.includes("/src/modules/v2/")).map((f) => f.slice(f.indexOf("/src/")))).toEqual(["/src/lib/pauseRegel.js"]);
+    expect(readFileSync(join(HIER, "../../../../lib/pauseRegel.js"), "utf8")).not.toMatch(/^\s*import\b|\bimport\s*\(|\brequire\s*\(/m);
   });
 
   it("§17.2 · contre-épreuve : les espions voient bien une écriture quand il y en a une", async (ctx) => {
