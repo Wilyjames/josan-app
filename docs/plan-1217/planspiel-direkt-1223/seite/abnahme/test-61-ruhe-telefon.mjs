@@ -21,7 +21,7 @@ const ok = await probe('test-61-ruhe-telefon', null, async T => {
   mitD3.ruhe = true; await p.reload(); await p.waitForTimeout(1500);
   const neu = await js(ZAEHLE);
   pruefe('höchstens 20 Knöpfe beim Öffnen', neu.k <= 20, `${alt.k} → ${neu.k}`); pruefe('höchstens 50 Wörter beim Öffnen', neu.w <= 50, `${alt.w} → ${neu.w}`); pruefe('die Stadt hat mindestens 45 % des Bildschirms', neu.stadt >= .449, neu.stadt.toFixed(3)); pruefe('jeder Knopf misst mindestens 44 mal 44', !neu.klein.length, JSON.stringify(neu.klein));
-  pruefe('keine Blase und keine Zahl auf der Stadt', !(await sicht('#meldung')) && !(await sicht('#rgEin')) && !(await sicht('#folgK')) && !(await sicht('#werte')) && !(await sicht('#zeit')));
+  pruefe('keine Blase und keine Zahl auf der Stadt', !(await sicht('#meldung')) && !(await sicht('#rgEin')) && !(await sicht('#folgK')) && !(await sicht('#werte')) && !(await sicht('#zug')));
   await T.bild('oeffnen');
   /* drei Höhen */
   const taste = k => js(k => document.getElementById('griff').dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })), k);
@@ -30,7 +30,7 @@ const ok = await probe('test-61-ruhe-telefon', null, async T => {
   await taste('ArrowUp'); await p.waitForTimeout(350); pruefe('Höhe Alles: die drei Zahlen und die Liste', (await hoehe()) === 'gross' && (await sicht('#tafelR .uebd3')) && (await sicht('#tafelR .uebf'))); await T.bild('alles'); await taste('ArrowDown'); await p.waitForTimeout(350);
   /* „Mehr“ hat alles, was im alten Menü stand, offen und mit einem Tipp */
   await klick('#ruheMehr'); const mehr = await js(() => [...document.querySelectorAll('#fenster [data-do]')].filter(e => e.checkVisibility()).map(b => b.dataset.do)), soll = [...menue, 'tour', 'legende', 'tourStadt', 'motoren', 'ebenen', 'voll', 'gefahr'], fehlt = soll.filter(d => !mehr.includes(d)); pruefe('„Mehr“ hat alles aus dem alten Menü, zwei Tipps entfernt', !fehlt.length, fehlt.join(' ')); await T.bild('mehr');
-  await klick('#fenster [data-do="zeitAuf"]', 500); pruefe('die Zeitleiste kommt auf Wunsch', (await sicht('#zeit')) && !(await js(() => document.getElementById('fenster').open))); await klick('#ruheMehr'); await klick('#fenster [data-do="zeitAuf"]', 500); pruefe('und geht wieder', !(await sicht('#zeit')));
+  await klick('#fenster [data-do="zeitAuf"]', 500); pruefe('die Zeitleiste kommt auf Wunsch', (await sicht('#zug')) && !(await js(() => document.getElementById('fenster').open))); await klick('#ruheMehr'); await klick('#fenster [data-do="zeitAuf"]', 500); pruefe('und geht wieder', !(await sicht('#zug')));
   await klick('#ruheMehr'); await klick('#fenster [data-do="ebenen"]', 900); pruefe('„Ebenen“ geht aus „Mehr“ auf', await sicht('#ebenen [data-eb]')); await js(() => { document.getElementById('ebenen').hidden = true; });
   /* eine Suche */
   const tippe = t => js(t => { const f = document.getElementById('suche'); f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); }, t), erste = () => js(() => { const b = [...document.querySelectorAll('#treffer button')]; return { erst: !!b[0] && b[0].matches('.rfrag'), letzt: b.length > 1 && b[b.length - 1].matches('.rfrag'), n: b.length }; });
