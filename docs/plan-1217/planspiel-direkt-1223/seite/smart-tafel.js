@@ -49,6 +49,8 @@ const SMARTTAFEL = (() => {
   function fragWily(t) { t = String(t || '').trim(); if (!t) { const e = $('smartFrage'); if (e) e.focus(); return; } TEXT = ''; const e = $('smartFrage'); if (e) e.value = ''; JOSANHIER.hierher(platz); JOSAN.schicken(t); }
   /* ---------- Die Tafel ---------- */
   const nochT = () => { const m = M(); return m.stand === 'laedt' && !m.titel ? 'Deine Liste wird gelesen …' : m.stand === 'nicht_gelesen' && !m.titel ? 'Deine Liste ist gerade nicht gelesen.' : m.titel; };
+  /* In der einen Zeile über „Jetzt entscheiden“ steht, wovon die Zahl spricht: Smarts Liste ist kürzer als „3 von 12“ daneben */
+  const zeileT = () => { const m = M(), n = m.noch, f = faelle()[0]; return m.stand === 'da' && n > 0 && f && f.titel ? `Noch ${n} bei Smart${n > 1 ? ', zuerst' : ''}: ${f.titel}` : nochT(); };
   const kopfT = () => { const m = M(), n = Number.isFinite(m.noch) ? m.noch : null; return `<button class="sm-tafelkopf" data-do="smartZu" aria-expanded="${!ZU}" aria-label="Smart ${ZU ? 'aufklappen' : 'zuklappen'}"><span><b>Smart</b>${ZU && n ? `<small>${n} offen</small>` : ''}</span>${ico('next')}</button>${ZU ? '' : `<h2>${rein(nochT())}</h2>${m.neben ? `<p class="sm-neben">${rein(m.neben)}</p>` : ''}`}`; };
   function tafel(ohne) {
     if (vorL() && zu() && ohne !== true) return pJetzt();
@@ -93,6 +95,6 @@ const SMARTTAFEL = (() => {
     if (!f) return { titel: [m.titel, m.neben, ...L(m.dann)].filter(Boolean).map(punkt).join(' '), quelle: 'deine Liste in Smart' };
     const wo = f.ort ? f.ort.split(' · ').filter(x => !f.titel.includes(x)).join(' · ') : '', was = punkt(f.titel + (wo ? ', ' + wo : '')), hilfe = /helfen/.test(m.titel);
     return { titel: hilfe ? `${m.neben ? punkt(m.neben) + ' ' : ''}${m.titel}: ${was}` : `${punkt(m.titel)} Zuerst: ${was}${m.neben ? ' ' + punkt(m.neben) : ''}`, zone: zone(f), tun: f.dossier ? 'smartAuf:0' : stadtF(f) ? 'fallId:' + stadtF(f).id : '', wort: 'Fall ansehen', quelle: 'deine Liste in Smart' }; };
-  return { erste, faelle: () => faelle().map(f => ({ id: f.id, titel: f.titel, dinge: L(f.dossier && f.dossier.dinge).map(x => ({ id: x.id, tag: x.tag })) })), gewaehlt: () => (S.dos && S.dos.hier) || null, da, offen: () => hier() && !zu(), lesen, zeile: () => (da() && zu() ? { t: nochT(), n: Number.isFinite(M().noch) ? M().noch : 0 } : null) };
+  return { erste, faelle: () => faelle().map(f => ({ id: f.id, titel: f.titel, dinge: L(f.dossier && f.dossier.dinge).map(x => ({ id: x.id, tag: x.tag })) })), gewaehlt: () => (S.dos && S.dos.hier) || null, da, offen: () => hier() && !zu(), lesen, zeile: () => (da() && zu() ? { t: zeileT(), n: Number.isFinite(M().noch) ? M().noch : 0 } : null) };
 })();
 window.SMARTTAFEL = SMARTTAFEL;
