@@ -1,0 +1,2030 @@
+frei-f1	z3	Auftraggeber morgen?
+frei-f1	z3	Morgen für wen?
+frei-f1	z3	Kunden am Dienstag
+frei-f1	z3	Welche Firma zahlt morgen?
+frei-f1	z3	Wer hat uns gebucht?
+frei-f1	z3	Einsätze nach Auftraggeber
+frei-f1	z3	Bei wem Samstag?
+frei-f1	z3	Kundenliste für übermorgen
+frei-f1	z3	Für welche Bahnfirma morgen?
+frei-f1	z3	Wessen Baustellen morgen?
+frei-f1	z3	Ich schreibe gerade die Mail an den Chef und brauche dafür nur eins: welche Auftraggeber bedienen wir morgen eigentlich?
+frei-f1	z3	Bevor ich das Telefon übernehme, sag mir bitte noch, wer morgen alles unser Kunde ist, damit ich niemanden falsch begrüße.
+frei-f1	z3	Gestern waren es drei Auftraggeber, heute sind es vier, und wie viele verschiedene sind es dann am Mittwoch und wie heißen sie?
+frei-f1	z3	Wenn der Prüfer morgen fragt, in wessen Auftrag unsere Leute draußen stehen, was antworte ich ihm dann?
+frei-f1	z3	Ich habe den Plan nur nach Orten vor mir, mich interessiert aber, welche Firma jeweils dahintersteht, und zwar für morgen früh.
+frei-f1	z3	Falls die Leitung wissen will, für wen am Wochenende Schichten laufen, brauche ich die Namen der Besteller.
+frei-f1	z3	Wir haben so viele Baustellen, dass ich den Überblick verliere, also bitte einmal für Donnerstag: welche Kunden stecken dahinter?
+frei-f1	z3	Mir geht es nicht um die Leute und nicht um die Uhrzeiten, sondern nur darum, wer morgen die Rechnung von uns bekommt.
+frei-f1	z3	Für die Begrüßungsrunde am Montag möchte ich wissen, bei welchen Auftraggebern wir an dem Tag im Einsatz sind.
+frei-f1	z3	Weil die Hotline morgen dünn besetzt ist, sag mir schon mal, welche Kunden sich überhaupt melden könnten, also für wen wir arbeiten.
+frei-f1	z3	ja hallo äh für wen sind wir morgen draußen also welche firma
+frei-f1	z3	du sag mal ähm wer is morgen der auftraggeber bei den ganzen baustellen
+frei-f1	z3	hör mal kurz für welche kunden laufen am freitag die schichten
+frei-f1	z3	äh moment welche firmen ham uns für morgen bestellt
+frei-f1	z3	ich steh grad im auto sag mir ma eben wer morgen kunde is
+frei-f1	z3	also ähm für wen machen wir das morgen eigentlich alles
+frei-f1	z3	ja genau und dann noch welche kunden sind übermorgen dran zwei oder drei
+frei-f1	z3	kannste ma gucken in wessen auftrag wir am sonntag arbeiten
+frei-f1	z3	äh der chef fragt für welchen kunden morgen die leute rausgehn
+frei-f1	z3	sach ma schnell welche auftraggeber ham wir morgen im plan
+frei-f1	z3	Bei wäm simmer morn am Schaffe?
+frei-f1	z3	Für wen san mia morgn unterwegs?
+frei-f1	z3	Wer isn morschn unser Kunde?
+frei-f1	z3	Für wen malochen wa morjen denn?
+frei-f1	z3	Morgen arbeiten für welche Firma wir?
+frei-f1	z3	Kunde von morgen wie heißt?
+frei-f1	z3	Wat für'n Kunde hebbt wi morgen?
+frei-f1	z3	Für wen buckeln mir morje?
+frei-f1	z3	Morgen Baustelle, Chef von Baustelle welche Firma ist?
+plan-f44	z3	Auf welchen Baustellen sind wir morgen?
+plan-f1	z3	Wer von uns arbeitet morgen?
+plan-f19	z3	Zu welchem Kunden gehört die Baustelle Testdorf?
+pro-f7	z3	Welcher Auftraggeber gibt uns die meisten Aufträge?
+wi-f13	z3	Mit wem machen wir den größten Umsatz?
+plan-f31	z3	Welcher Auftraggeber macht uns dauernd Ärger?
+pro-f22	z3	Wen rufe ich bei Kunde Eins an?
+pro-f15	z3	Was haben wir alles von Kunde Zwei an Aufträgen?
+wi-f6	z3	Wie viele Stunden haben wir für Kunde Eins geleistet?
+frei-f2	z3	Treffpunkt fehlt wo?
+frei-f2	z3	Baustellen ohne Treffpunkt
+frei-f2	z3	Kein Sammelplatz eingetragen
+frei-f2	z3	Treffpunkte noch leer?
+frei-f2	z3	Wo kein Treff?
+frei-f2	z3	Sammelstelle nicht gepflegt
+frei-f2	z3	Ort zum Treffen fehlt
+frei-f2	z3	Lücken bei Treffpunkten
+frei-f2	z3	Welche ohne Treff?
+frei-f2	z3	Bevor die Nachricht an alle rausgeht, möchte ich sehen, bei welchen Baustellen noch niemand hingeschrieben hat, wo man sich trifft.
+frei-f2	z3	Gestern rief mich einer an, weil er nicht wusste, wo er hin soll, und jetzt will ich wissen, wo das sonst noch passieren kann, weil der Sammelplatz fehlt.
+frei-f2	z3	Für nächste Woche brauche ich die Liste der Einsätze, bei denen das Feld mit dem Treffpunkt noch leer ist.
+frei-f2	z3	Mich interessiert nicht die Adresse, die ist überall da, sondern wo die Leute keinen Platz zum Sammeln genannt bekommen.
+frei-f2	z3	Wenn ich heute noch zehn Minuten habe, welche Einsatzorte muss ich ergänzen, damit jeder weiß, wo er morgens stehen soll?
+frei-f2	z3	Der Disponent war krank und hat bestimmt nicht alles eingetragen, also schau bitte, wo die Angabe zum Zusammenkommen fehlt.
+frei-f2	z3	Auf wie vielen Baustellen wissen die Leute nicht, wo sie sich morgens einfinden sollen, und welche sind das genau?
+frei-f2	z3	Ich drucke gleich die Einsatzzettel und will vermeiden, dass irgendwo statt des Sammelplatzes nur ein Strich steht, wo wäre das?
+frei-f2	z3	Kannst du einmal alle Orte durchgehen und mir die nennen, bei denen keiner hinterlegt hat, wo das Team zusammenkommt?
+frei-f2	z3	Bevor ich Feierabend mache, sag mir noch, für welche Einsätze ich den Treff nachtragen muss.
+frei-f2	z3	äh sag mal bei welchen baustellen steht noch kein treffpunkt drin
+frei-f2	z3	ja hallo wo ham wir denn den sammelplatz vergessen
+frei-f2	z3	du ähm bei welchen fehlt noch wo die sich treffen
+frei-f2	z3	also äh ich brauch die ohne treffpunkt für kw zweiundfünfzig
+frei-f2	z3	moment noch äh wo is der treff nich eingetragen
+frei-f2	z3	hör ma welche baustellen ham kein ort zum treffen
+frei-f2	z3	ja und dann ähm wo weiß keiner wo er morgens hin soll
+frei-f2	z3	guck ma eben ob überall n treffpunkt steht und wo nich
+frei-f2	z3	äh drei oder vier baustellen warn das ohne treffpunkt welche warn das
+frei-f2	z3	sach ma wo muss ich den treff noch reinschreiben
+frei-f2	z3	Bei wellane Baustella fehlt dr Treffpunkt?
+frei-f2	z3	Wo hots no koan Treffpunkt ned?
+frei-f2	z3	Wo steiht de Treffpunkt noch nich in?
+frei-f2	z3	Bei wat für Baustellen hamse keen Treffpunkt?
+frei-f2	z3	Wo fählt dann de Treffpunkt noch?
+frei-f2	z3	Baustelle haben nicht Platz für treffen, welche?
+frei-f2	z3	Welche Baustelle ich nicht sehen wo Leute treffen?
+frei-f2	z3	Wo han mer noch kei Treffpunkt?
+frei-f2	z3	Uf wellere Baustell fählt dr Sammelplatz?
+frei-f2	z3	Bei wellche Baustell is noch keen Dreffpunkt drinne?
+plan-f45	z3	Wo treffen wir uns in Probeheim?
+ma-f2	z3	Wo muss ich morgen früh stehen?
+fg-f20	z3	Welche Fahrgemeinschaft hat noch keinen Abholort?
+plan-f14	z3	Wie lautet die Anschrift von der Baustelle Modellingen?
+ln-f13	z3	Bei welchen Baustellen fehlt noch die A-Nummer?
+plan-f20	z3	Auf welcher Schicht ist kein Sakra eingeteilt?
+plan-f15	z3	Wer empfängt uns vor Ort in Testdorf?
+plan-f7	z3	Bei welchen Schichten fehlen noch Leute?
+fg-f1	z3	Wer startet morgen von welchem Ort aus?
+frei-f3	z3	Uralte LN?
+frei-f3	z3	LN über vierzehn Tage
+frei-f3	z3	Welche Nachweise liegen ewig?
+frei-f3	z3	Alte Leistungsnachweise zeigen
+frei-f3	z3	Was gammelt bei den LN?
+frei-f3	z3	LN von vorletzter Woche
+frei-f3	z3	Überalterte Stundenzettel vom Kunden
+frei-f3	z3	Älteste LN zuerst
+frei-f3	z3	Mehr als zwei Wochen offen
+frei-f3	z3	Leistungsnachweise mit Staub drauf
+frei-f3	z3	Ich will heute einmal ausmisten und brauche dafür alle Leistungsnachweise, die schon länger als vierzehn Tage herumliegen.
+frei-f3	z3	Die Buchhaltung schimpft wieder, weil Papiere zu spät kommen, also zeig mir, welche Leistungsnachweise schon über zwei Wochen alt sind.
+frei-f3	z3	Bei den frischen mache ich mir keine Sorgen, mich interessieren nur die LN, die seit mehr als drei Wochen keiner angefasst hat.
+frei-f3	z3	Nach dem Urlaub muss ich wissen, was an Leistungsnachweisen liegen geblieben ist und schon richtig Bart angesetzt hat.
+frei-f3	z3	Könntest du mir die Leistungsnachweise nach Alter sortieren und alles nennen, was vor Mitte des Monats ausgestellt wurde?
+frei-f3	z3	Vor dem Monatsabschluss gehe ich gern die Ladenhüter durch, also die LN, die am längsten warten.
+frei-f3	z3	Der Kunde meint, wir hätten noch Zettel vom Vormonat, die nie bei ihm angekommen sind, gibt es solche alten LN?
+frei-f3	z3	Wenn ein Leistungsnachweis nach zwei Wochen nicht erledigt ist, ruft bei uns einer an, bei welchen wäre das jetzt fällig?
+frei-f3	z3	Mir fehlt der Überblick, was da alles schon vor zwei Wochen hätte weg sein müssen, ich meine die Leistungsnachweise.
+frei-f3	z3	Heute räume ich den Stapel auf und fange hinten an, welche Leistungsnachweise sind denn die ältesten?
+frei-f3	z3	äh welche ln liegen schon länger als zwei wochen
+frei-f3	z3	ja sag mal ähm was ham wir an ganz alten leistungsnachweisen
+frei-f3	z3	du die lns die schon ewig da sind so ab vierzehn tage welche sind das
+frei-f3	z3	hör mal sind da noch leistungsnachweise von vor drei wochen
+frei-f3	z3	also äh ich such die zettel die am längsten warten
+frei-f3	z3	moment äh gibts lns die älter sind wie ein halber monat
+frei-f3	z3	ja und bei den nachweisen was is da schon richtig alt
+frei-f3	z3	kannste ma gucken welche ln vom november noch rumliegen
+frei-f3	z3	äh wie viele ln sind denn über zwei wochen alt und welche
+frei-f3	z3	sach ma die ältesten leistungsnachweise bitte so fünf stück
+frei-f3	z3	Welle LN send scho älter wia zwoa Wocha?
+frei-f3	z3	Wos fia LN liegn scho länger ois zwoa Wochn?
+frei-f3	z3	Wat för LN liggt al länger as twee Weken?
+frei-f3	z3	Welche LNs jammeln schon über zwee Wochen rum?
+frei-f3	z3	Leistungsnachweis zwei Woche alt oder mehr, welche?
+frei-f3	z3	LN alt, viel Tag warten, welche ist?
+frei-f3	z3	Welli LN sin älter as zwei Wuche?
+frei-f3	z3	Wat sin dat für LN, die älder als zwei Woche sin?
+frei-f3	z3	Papier von Leistung, schon lange liegen, zeigen bitte
+frei-f3	z3	Welche LN sin'n schon ieber zwee Wochen alt?
+ln-f1	z3	Welche Leistungsnachweise fehlen uns für KW 51?
+ln-f7	z3	Welche LN muss ich heute noch durchsehen?
+ln-f8	z3	Welche Leistungsnachweise sind schon beim Kunden?
+wi-f14	z3	Welche Rechnung wartet am längsten auf Geld?
+ln-f10	z3	Welcher Sakra hat seinen LN noch nicht abgegeben?
+ln-f2	z3	Welche LN kamen zurück und mit welchem Grund?
+mat-f14	z3	Welches Gerät steht schon am längsten draußen?
+ln-f9	z3	Auf welchem LN fehlt noch der Haken vom Kunden, also die Unterschrift?
+koo-f3	z3	Was hätte ich schon längst machen müssen?
+frei-f4	z3	Schlimmste Abweichung?
+frei-f4	z3	Übelster Mangel gerade
+frei-f4	z3	Größtes Problem im QM
+frei-f4	z3	Welche Abweichung zuerst?
+frei-f4	z3	Dickster Hund?
+frei-f4	z3	Kritischste offene Abweichung
+frei-f4	z3	Was brennt am meisten?
+frei-f4	z3	Schwerster Verstoß
+frei-f4	z3	Abweichung mit höchstem Risiko
+frei-f4	z3	Wo ist's am gefährlichsten?
+frei-f4	z3	Ich kann heute nur eine einzige Abweichung bearbeiten, welche davon darf auf keinen Fall liegen bleiben?
+frei-f4	z3	In der Runde mit der Geschäftsführung habe ich zwei Minuten, da nenne ich nur den schwersten Fall aus dem Qualitätsmanagement, welcher ist das?
+frei-f4	z3	Von allen gemeldeten Mängeln interessiert mich der, der uns am meisten schaden kann, wenn der Prüfer ihn sieht.
+frei-f4	z3	Es sind bestimmt zwanzig Meldungen offen, aber eine davon wird ja wohl die gravierendste sein, oder?
+frei-f4	z3	Wenn du die Abweichungen nach Schwere sortierst, welche steht dann ganz oben?
+frei-f4	z3	Mir wird schlecht, wenn ich die ganze Liste sehe, darum bitte nur der ärgste Fall und wo er passiert ist.
+frei-f4	z3	Bevor das Audit kommt, muss das Heikelste vom Tisch, was wäre das bei unseren Abweichungen?
+frei-f4	z3	Der Chef sagt, ich soll beim Wichtigsten anfangen, also welche Abweichung hat die höchste Einstufung?
+frei-f4	z3	Gibt es unter den offenen Fällen einen, bei dem jemand hätte verletzt werden können, also den ernstesten?
+frei-f4	z3	Welcher von den Mängeln macht dir am meisten Sorgen, wenn du alles nebeneinander legst?
+frei-f4	z3	äh welche abweichung is denn die schlimmste grad
+frei-f4	z3	ja hallo ähm was is das dickste ding bei den mängeln
+frei-f4	z3	du sag ma welche von den abweichungen is richtig ernst
+frei-f4	z3	also äh nur eine nenn mir die schlimmste
+frei-f4	z3	hör ma was is am kritischsten im qm
+frei-f4	z3	moment äh welche meldung hat die höchste stufe
+frei-f4	z3	ja und was is da der größte bock den wir geschossen ham
+frei-f4	z3	ähm welcher mangel muss als erstes weg weil gefährlich
+frei-f4	z3	sach ma was is schlimmer die in testdorf oder ne andere welche is ganz oben
+frei-f4	z3	äh die schwerste abweichung wie heißt die und wo is die
+frei-f4	z3	Was isch 's Schlemmschte bei de Abweichunga?
+frei-f4	z3	Wos is'n des Ärgste, wos ma grad ham?
+frei-f4	z3	Wat is dat Slimmste, wat wi an Mängel hebbt?
+frei-f4	z3	Wat is'n die schlimmste Abweichung jrade?
+frei-f4	z3	Problem ganz schlimm Nummer eins welche?
+frei-f4	z3	Fehler mit größte Gefahr, welche Baustelle?
+frei-f4	z3	Weller Fähler isch dr schlimmscht?
+frei-f4	z3	Wat es dann et Schlimmste bei de Mängel?
+frei-f4	z3	Welche Abweichung am meisten schlecht für Firma?
+frei-f4	z3	Was isn da de schlimmste Sache bei'n Abweichungen?
+qm-f1	z3	Welche Abweichungen sind noch nicht erledigt?
+qm-f20	z3	Wo gibt es die meisten Mängel?
+qm-f14	z3	Welche Abweichungen kamen heute dazu?
+qm-f2	z3	Bei welcher Maßnahme ist die Frist vorbei?
+qm-f3	z3	Was für Abweichungen gibt es in Testdorf?
+qm-f10	z3	Ist jemand bei der Arbeit verletzt worden?
+wi-f33	z3	Welche Kosten schlagen am stärksten rein?
+plan-f31	z3	Welcher Kunde beschwert sich am häufigsten?
+qm-f16	z3	Was muss noch passieren, damit die Abweichung zu ist?
+qm-f8	z3	Welche Beschwerden vom Kunden sind offen?
+frei-f5	z3	Welcher Auftrag läuft aus?
+frei-f5	z3	Auftragsende diesen Monat
+frei-f5	z3	Was endet im Dezember?
+frei-f5	z3	Bald fertige Aufträge
+frei-f5	z3	Wo ist Monatsende Schluss?
+frei-f5	z3	Letzter Einsatztag diesen Monat?
+frei-f5	z3	Aufträge kurz vor Ende
+frei-f5	z3	Was wird diesen Monat fertig?
+frei-f5	z3	Auslaufende Aufträge zeigen
+frei-f5	z3	Wo sind wir bald raus?
+frei-f5	z3	Ich plane gerade die Leute für den nächsten Monat und muss wissen, welche Aufträge bis dahin zu Ende sind.
+frei-f5	z3	Bevor ich neue Anfragen annehme, will ich sehen, wo in diesem Monat Kapazität frei wird, weil der Auftrag endet.
+frei-f5	z3	Ein paar Verträge laufen ja nur bis zum Einunddreißigsten, welche Aufträge betrifft das genau?
+frei-f5	z3	Für die Schlussrechnungen brauche ich die Liste der Aufträge, die noch in diesem Monat abgeschlossen werden.
+frei-f5	z3	Der Kunde fragt, ob wir danach etwas Neues für ihn machen, deshalb möchte ich wissen, welcher Auftrag jetzt gerade zu Ende geht.
+frei-f5	z3	Wenn wir Ende des Monats irgendwo abbauen, muss das Material zurück, bei welchen Aufträgen ist das so?
+frei-f5	z3	Mir geht es um das Enddatum: Welche Vorhaben haben eines, das noch in diesen Monat fällt?
+frei-f5	z3	Sag mir bitte, von welchen Aufträgen wir uns in den nächsten Wochen verabschieden, also bis Monatsende.
+frei-f5	z3	Auf der Tafel steht nur, was anfängt, ich brauche aber, was in diesem Monat aufhört.
+frei-f5	z3	Falls ein Auftrag verlängert werden soll, müssen wir das vorher klären, welche enden denn in Kürze?
+frei-f5	z3	äh welcher auftrag is diesen monat zu ende
+frei-f5	z3	ja sag ma ähm wo hörn wir jetz bald auf
+frei-f5	z3	du welche aufträge laufen bis zum einunddreißigsten
+frei-f5	z3	hör ma was wird diesen monat noch fertig von den aufträgen
+frei-f5	z3	also äh ich brauch die aufträge die jetz enden
+frei-f5	z3	moment ähm is der auftrag probeheim diesen monat vorbei und welche noch
+frei-f5	z3	ja und wo is dann schluss ende dezember
+frei-f5	z3	kannste ma gucken welche aufträge auslaufen
+frei-f5	z3	äh zwei aufträge enden glaub ich diesen monat welche warn das
+frei-f5	z3	sach ma wo ham wir bald nix mehr zu tun weil fertig
+frei-f5	z3	Weller Auftrag goht den Monat z'End?
+frei-f5	z3	Wos fia a Auftrag is des Monat aus?
+frei-f5	z3	Welk Opdrag löppt dissen Maand ut?
+frei-f5	z3	Welcher Uftrach is'n diesen Monat zu Ende?
+frei-f5	z3	Auftrag fertig dieser Monat, welche?
+frei-f5	z3	Arbeit bei Kunde Ende Monat vorbei, wo?
+frei-f5	z3	Weller Uftrag hört dä Monat uf?
+frei-f5	z3	Wat för'n Auftrach es dä Mond am Eng?
+frei-f5	z3	Welche Baustelle letzte Tag in diese Monat?
+frei-f5	z3	Welche Uffträche hörn'n diesen Monat uff?
+pro-f6	z3	Welches Projekt ist als nächstes dran mit Ende?
+nb-f17	z3	Welche Projekte haben wir schon abgeschlossen?
+unt-f7	z3	Welche Wohnung läuft demnächst aus?
+pro-f14	z3	Bei welchem LV sind die Mengen fast weg?
+pro-f11	z3	Wie steht es insgesamt um unsere Projekte?
+pro-f9	z3	Welche neuen Anfragen für Projekte kamen rein?
+pers-f21	z3	Wer hat uns verlassen?
+sm-f11	z3	Was läuft in den nächsten dreißig Tagen alles ab?
+pro-f8	z3	Auf welche Angebote warten wir noch?
+wi-f11	z3	Für welche Baustellen haben wir noch keine Rechnung geschrieben?
+frei-f6	z3	Fahrten alles okay?
+frei-f6	z3	Ärger mit den Touren?
+frei-f6	z3	Klemmt's bei den Fahrten?
+frei-f6	z3	Fahrprobleme heute?
+frei-f6	z3	Stimmt was nicht beim Fahren?
+frei-f6	z3	Fahrgemeinschaften mit Fehlern
+frei-f6	z3	Fahrten mit Warnung
+frei-f6	z3	Läuft der Transport?
+frei-f6	z3	Probleme auf dem Weg?
+frei-f6	z3	Haken bei den Autos morgen?
+frei-f6	z3	Bevor ich nach Hause gehe, möchte ich sicher sein, dass morgen früh jeder abgeholt wird und bei den Fahrten nichts klemmt.
+frei-f6	z3	Gestern stand wieder einer allein am Bahnhof, deshalb frage ich heute vorher, ob mit den Fahrten irgendwas nicht passt.
+frei-f6	z3	Du siehst ja alle Fahrgemeinschaften auf einmal, fällt dir da irgendetwas auf, was schiefgehen könnte?
+frei-f6	z3	Der Plan steht, die Leute stehen, bleibt nur noch der Weg dorthin, gibt es da irgendwelche Schwierigkeiten?
+frei-f6	z3	Mir hat jemand erzählt, dass bei den Autos etwas durcheinander ist, was ist da los?
+frei-f6	z3	Einmal bitte die Fahrten durchgehen und mir alles nennen, was rot oder gelb ist.
+frei-f6	z3	Falls irgendwo ein Fahrer fehlt oder ein Auto nicht reicht, will ich das jetzt hören und nicht um fünf Uhr morgens.
+frei-f6	z3	Kannst du mir kurz sagen, ob die Leute morgen gut zur Baustelle kommen oder ob es irgendwo hakt?
+frei-f6	z3	Wenn beim Hinkommen etwas nicht passt, muss ich noch telefonieren, also gibt es Auffälligkeiten bei den Touren?
+frei-f6	z3	Nach der ganzen Umplanerei traue ich den Fahrgemeinschaften nicht mehr, sind da Fehler drin?
+frei-f6	z3	äh is mit den fahrten alles klar oder gibts was
+frei-f6	z3	ja hallo ähm gibts stress bei den fahrgemeinschaften
+frei-f6	z3	du sag ma läuft das morgen mit dem fahren
+frei-f6	z3	also äh irgendwelche probleme bei den autos und wer wen mitnimmt
+frei-f6	z3	hör ma kommt morgen jeder hin oder hakts wo
+frei-f6	z3	moment äh bei den touren is da was rot
+frei-f6	z3	ja und fahrtechnisch alles gut oder nich
+frei-f6	z3	ähm ich hab gehört da stimmt was nich mit de fahrten
+frei-f6	z3	sach ma gibts bei den drei fahrten morgen probleme
+frei-f6	z3	äh guck ma ob beim fahren irgendwas fehlt
+frei-f6	z3	Geit's Ärger mit de Fahrta?
+frei-f6	z3	Gibt's a Gfrett mit die Fahrtn?
+frei-f6	z3	Gifft dat Malöör mit de Fohrten?
+frei-f6	z3	Is wat faul mit de Fahrten, wa?
+frei-f6	z3	Fahrt Problem haben oder alles gut?
+frei-f6	z3	Auto fahren Leute, etwas nicht richtig?
+frei-f6	z3	Git's Problem bi de Fahrte?
+frei-f6	z3	Jitt et Brassel met de Fahrte?
+frei-f6	z3	Hot's Hänger bei die Fahrte?
+frei-f6	z3	Is'n bei de Fahrten irchendwas ne in Ordnung?
+fg-f3	z3	Welche Tour muss ich wegen der Umplanung noch mal ansehen?
+fg-f2	z3	Wer hat noch keinen Sitzplatz für morgen?
+fz-f8	z3	Welche Wagen stehen gerade in der Werkstatt?
+fg-f21	z3	In welchem Auto sitzen zu viele Leute?
+fz-f7	z3	Welche Schäden an den Autos sind noch nicht geklärt?
+sys-f1	z3	Läuft die App rund oder klemmt etwas?
+fg-f6	z3	Welche Fahrt hat der Fahrer noch nicht zugesagt?
+zw-f4	z3	Welcher Ablauf steckt fest?
+frei-f7	z3	Mitarbeiter ohne Handynummer
+frei-f7	z3	Wen kann ich nicht anrufen?
+frei-f7	z3	Telefonnummer fehlt bei wem?
+frei-f7	z3	Keine Nummer hinterlegt
+frei-f7	z3	Leere Telefonfelder
+frei-f7	z3	Wer ist nicht erreichbar?
+frei-f7	z3	Fehlende Rufnummern
+frei-f7	z3	Handynummern unvollständig?
+frei-f7	z3	Von wem keine Mobilnummer?
+frei-f7	z3	Nummern nachtragen bei wem?
+frei-f7	z3	Für den Notfallplan muss jeder anrufbar sein, bei welchen Leuten haben wir gar keine Nummer hinterlegt?
+frei-f7	z3	Ich wollte gestern jemanden anrufen und fand nichts, und jetzt will ich wissen, bei wem das noch so ist.
+frei-f7	z3	Bevor wir die SMS an alle schicken, zeig mir bitte die, bei denen kein Handy eingetragen ist.
+frei-f7	z3	Die Personalakte soll bis Freitag vollständig sein, wo fehlt denn noch der Telefonkontakt?
+frei-f7	z3	Ein paar von den Neuen haben ihr Handy noch nicht angegeben, kannst du mir die Namen nennen?
+frei-f7	z3	Mir geht es nicht um eine bestimmte Nummer, sondern darum, bei welchen Mitarbeitern das Feld leer ist.
+frei-f7	z3	Wenn heute Nacht etwas passiert, wen könnte ich telefonisch gar nicht erreichen, weil wir nichts gespeichert haben?
+frei-f7	z3	Schau einmal die Stammdaten durch und sag mir, wer ohne Rufnummer drinsteht.
+frei-f7	z3	Die Dispo braucht für jeden einen Draht, darum die Frage, von welchen Kollegen uns die Nummer noch fehlt.
+frei-f7	z3	Kannst du zählen, wie viele Leute keine Telefonnummer haben, und mir gleich sagen, wer das ist?
+frei-f7	z3	äh bei wem ham wir denn keine nummer
+frei-f7	z3	ja hallo ähm welche leute kann ich nich anrufen weil nix drin steht
+frei-f7	z3	du sag ma wer hat keine handynummer im system
+frei-f7	z3	also äh die ohne telefon bitte einmal
+frei-f7	z3	hör ma bei welchen kollegen fehlt die nummer noch
+frei-f7	z3	moment ähm warn das fünf oder sechs ohne nummer welche sind das
+frei-f7	z3	ja und telefonnummern ham wir die von allen oder fehlt wer
+frei-f7	z3	guck ma eben bei wem ich die nummer noch erfragen muss
+frei-f7	z3	äh von wem ham wir nix zum anrufen
+frei-f7	z3	sach ma wer hat uns sein handy noch nich gegeben
+frei-f7	z3	Bei wem fehlt d'Telefonnummer?
+frei-f7	z3	Vo wem hamma koa Nummer ned?
+frei-f7	z3	Vun wen hebbt wi keen Telefoonnummer?
+frei-f7	z3	Von wem hamwa keene Nummer?
+frei-f7	z3	Telefon nicht haben welche Leute?
+frei-f7	z3	Kollege ohne Handy Nummer, wer?
+frei-f7	z3	Vo wem hämmer kei Nummer?
+frei-f7	z3	Vun wem han mer kein Telefonnummer?
+frei-f7	z3	Welche Arbeiter nix Nummer in System?
+frei-f7	z3	Von wem ham mer'n keene Telefonnummer?
+ma-f22	z3	Wen kann ich im Büro anrufen?
+pers-f23	z3	Bei wem ist kein Bild im Profil?
+pers-f35	z3	Was fehlt bei Alba noch in der Personalakte?
+pers-f18	z3	Von wem haben wir keinen unterschriebenen Vertrag?
+nb-f14	z3	Welche Angaben fehlen uns noch im System?
+sys-f20	z3	Mit welchem Konto meldet sich Enno an?
+pers-f30	z3	Wo wohnt Cleo?
+kom-f20	z3	Wer hat meine Nachricht noch nicht geöffnet?
+plan-f15	z3	Welche Nummer hat der Bauleiter vor Ort?
+frei-f8	z3	Wen brauchen wir Freitag noch?
+frei-f8	z3	Freitag fehlt was?
+frei-f8	z3	Lücken am Mittwoch, welche Funktion?
+frei-f8	z3	Fehlt Sonntag ein BüP?
+frei-f8	z3	Welche Rolle unbesetzt am Freitag?
+frei-f8	z3	Donnerstag genug Sakras?
+frei-f8	z3	Fehlende Funktion Samstag
+frei-f8	z3	Was fehlt Freitag an Personal?
+frei-f8	z3	Freitag noch SIPO nötig?
+frei-f8	z3	Funktionen offen am Dienstag
+frei-f8	z3	Für Freitag sieht der Plan fast voll aus, aber irgendeine Funktion ist noch nicht besetzt, welche ist das?
+frei-f8	z3	Ich telefoniere gleich mit der Fremdfirma und muss wissen, was für Leute ich für Freitag bestellen soll.
+frei-f8	z3	Wenn ich nur noch einen Mann bekommen kann, welche Qualifikation müsste der am Donnerstag haben?
+frei-f8	z3	Am Samstag laufen zwei Baustellen gleichzeitig, fehlt uns da eher ein Sakra oder eher ein Sicherungsposten?
+frei-f8	z3	Mir reicht eine kurze Antwort: Welche Aufgabe hat am kommenden Freitag noch niemanden?
+frei-f8	z3	Wir haben für Montag schon elf Leute, trotzdem steht da eine Lücke, für welche Tätigkeit denn?
+frei-f8	z3	Bevor ich den Freitag freigebe, sag mir bitte, ob noch eine Aufsicht oder ein Bahnübergangsposten gesucht wird.
+frei-f8	z3	Der Kunde hat für Freitag nachbestellt, welche Funktion bekommen wir jetzt nicht mehr abgedeckt?
+frei-f8	z3	Schau dir den Mittwoch an und sag mir, was für eine Fachkraft dort noch gebraucht wird.
+frei-f8	z3	Bei den Namen kenne ich mich aus, aber welche Funktion bleibt am Freitag leer?
+frei-f8	z3	äh was fehlt uns am freitag noch für ne funktion
+frei-f8	z3	ja hallo brauchen wir freitag noch n sakra oder was
+frei-f8	z3	du sag ma welche leute fehlen freitag also von der funktion her
+frei-f8	z3	also ähm dienstag da fehlt doch einer als was denn
+frei-f8	z3	hör ma was für einen such ich noch für samstag
+frei-f8	z3	moment äh freitag is da n posten offen und welcher
+frei-f8	z3	ja und am siebenundzwanzigsten was fehlt da für ne rolle
+frei-f8	z3	ähm mir fehlt freitag einer aber was muss der können
+frei-f8	z3	sach ma ham wir freitag genug büps
+frei-f8	z3	äh welche funktion is donnerstag noch leer
+frei-f8	z3	Welle Funktion fehlt am Freitag no?
+frei-f8	z3	Wos fia oana geht uns am Freitag no ab?
+frei-f8	z3	Wat för een Funkschoon fehlt Freedag noch?
+frei-f8	z3	Wat fehlt'n Freitach noch für eener?
+frei-f8	z3	Freitag welche Arbeiter fehlen, Sakra oder Sipo?
+frei-f8	z3	Am Freitag nicht genug Leute für was?
+frei-f8	z3	Welli Funktion fählt am Fritig?
+frei-f8	z3	Wat fählt uns dann noch am Friedach för eine?
+frei-f8	z3	Was fir eener fehlt'n am Freitach noch?
+frei-f8	z3	Freitag Posten leer, was für Beruf brauchen?
+plan-f6	z3	Was ist in KW 52 noch alles unbesetzt?
+plan-f3	z3	Wer könnte in Testdorf den Sakra machen?
+plan-f20	z3	Wo haben wir keinen Sakra?
+plan-f23	z3	Welcher Sakra hätte am Freitag Zeit?
+plan-f32	z3	Wer springt morgen ein, wenn einer ausfällt?
+plan-f29	z3	Kommen wir nächste Woche mit den Leuten hin?
+pers-f14	z3	Wie viele Sakras haben wir überhaupt?
+plan-f2	z3	Wer hat am Freitag nichts zu tun?
+plan-f26	z3	Zu wie viel Prozent ist der Plan voll?
+pro-f2	z3	Was brauchen wir noch, damit wir den Auftrag machen können?
+frei-f9	z3	Nächste Übergabe wann?
+frei-f9	z3	Wohnungsübergabe Termin
+frei-f9	z3	Wann Schlüsselübergabe?
+frei-f9	z3	Nächster Übergabetermin bitte
+frei-f9	z3	Übergabe Pension?
+frei-f9	z3	Wann Wohnung abgeben?
+frei-f9	z3	Termin für die Abnahme der Wohnung
+frei-f9	z3	Schlüssel zurück wann?
+frei-f9	z3	Nächste Zimmerübergabe
+frei-f9	z3	Wann treffen wir den Vermieter?
+frei-f9	z3	Ich muss jemanden hinschicken, der den Schlüssel übergibt, wann steht denn so ein Termin als Nächstes an?
+frei-f9	z3	Für das Protokoll mit dem Vermieter brauche ich das Datum, wann übergeben wir die nächste Unterkunft?
+frei-f9	z3	Die eine Wohnung in Beispielhausen geben wir ja bald ab, an welchem Tag ist die Übergabe eingetragen?
+frei-f9	z3	Falls in dieser Woche noch eine Unterkunft übergeben wird, sag mir Bescheid, sonst nenne mir einfach die nächste.
+frei-f9	z3	Bevor ich die Reinigung bestelle, will ich wissen, wann die Wohnung das nächste Mal an den Vermieter geht.
+frei-f9	z3	Letzten Monat haben wir einen Termin für die Schlüssel verschlafen, wann ist der kommende?
+frei-f9	z3	Kannst du nachsehen, wann wieder eine Unterkunft den Besitzer oder die Bewohner wechselt und wir dabei sein müssen?
+frei-f9	z3	Mein Kalender ist voll, also sag mir bitte rechtzeitig, wann die nächste Übergabe einer Wohnung ist.
+frei-f9	z3	Der Vermieter hat angerufen und nach dem Termin gefragt, wann ist denn die Übergabe geplant?
+frei-f9	z3	Wer auch immer hinfährt, ich brauche Tag und Uhrzeit der nächsten Wohnungsübergabe.
+frei-f9	z3	äh wann is denn die nächste übergabe
+frei-f9	z3	ja hallo ähm wann müssen wir den schlüssel abgeben
+frei-f9	z3	du sag ma wann is wohnungsübergabe das nächste mal
+frei-f9	z3	also äh übergabe der pension is die diese woche oder wann
+frei-f9	z3	hör ma wann trifft sich einer mit dem vermieter wegen schlüssel
+frei-f9	z3	moment ähm steht ne übergabe an und wann
+frei-f9	z3	ja und die übergabe war die am achtundzwanzigsten oder später
+frei-f9	z3	guck ma eben wann wir das nächste zimmer übergeben
+frei-f9	z3	äh wann geben wir die wohnung zurück welcher tag
+frei-f9	z3	sach ma übergabe wann genau wieviel uhr
+frei-f9	z3	Wann isch d'nägschte Übergab?
+frei-f9	z3	Wann is'n de nächste Übergab vo da Wohnung?
+frei-f9	z3	Wannehr is de nächste Övergaav?
+frei-f9	z3	Wann is'n die nächste Überjabe?
+frei-f9	z3	Schlüssel geben zurück welche Tag?
+frei-f9	z3	Wohnung Übergabe nächste Mal wann ist?
+frei-f9	z3	Wenn isch di nächscht Übergab?
+frei-f9	z3	Wann es dann de nächste Övverjab?
+frei-f9	z3	Wann mis mer'n die Wohnung iebergeben?
+frei-f9	z3	Übergabe Haus mit Chef von Haus wann?
+fz-f11	z3	Wann haben wir den Transporter übergeben?
+fz-f2	z3	Bei welchem Auto fehlt das Übergabeprotokoll?
+unt-f7	z3	Welche Unterkunft endet demnächst?
+fz-f10	z3	Wann muss das nächste Auto in die Werkstatt?
+unt-f15	z3	Welche Wohnung könnten wir kündigen?
+qm-f9	z3	Wann kommt der nächste Prüfer?
+mat-f13	z3	Welche Geräte kommen heute ins Lager zurück?
+unt-f13	z3	Wem gehört die Wohnung in Modellingen?
+ma-f28	z3	Wann habe ich meinen nächsten Kurs?
+pers-f1	z3	Welche Zertifikate enden bald?
+pers-f1	z3	Nachweise mit Frist
+pers-f1	z3	Was läuft im Januar ab?
+pers-f1	z3	Bald ungültige Papiere
+pers-f1	z3	Befähigungen kurz vor Ablauf
+pers-f1	z3	Wer muss verlängern?
+pers-f1	z3	Tauglichkeiten demnächst fällig?
+pers-f1	z3	Ausweise bald tot
+pers-f1	z3	Ablaufliste Personal
+pers-f1	z3	Bevor mir wieder einer am Tor stehen bleibt, zeig mir bitte, bei welchen Leuten in den nächsten Wochen ein Papier ungültig wird.
+pers-f1	z3	Ich möchte die Termine beim Betriebsarzt früh genug buchen, wessen Untersuchung läuft denn als Nächstes aus?
+pers-f1	z3	Für das neue Quartal will ich wissen, welche Scheine wir erneuern müssen, damit niemand gesperrt wird.
+pers-f1	z3	Die Fahrdienstleitung lässt keinen ohne gültige Karte rein, also welche Karten verfallen in Kürze?
+pers-f1	z3	Mir ist egal, was schon abgelaufen ist, ich will nur sehen, was in den nächsten dreißig Tagen verfällt.
+pers-f1	z3	Letztes Jahr haben wir drei Erneuerungen verschwitzt, darum bitte einmal alle Bescheinigungen mit nahem Enddatum.
+pers-f1	z3	Kannst du mir sagen, welche Qualifikationen unserer Leute nicht mehr lange gelten, sortiert nach Datum?
+pers-f1	z3	Wenn der Prüfer im Februar kommt, welche Unterlagen der Mitarbeiter wären bis dahin verfallen?
+pers-f1	z3	Ich sitze an der Schulungsplanung und frage mich, wessen Befähigung als Erste ausläuft.
+pers-f1	z3	Einmal quer durch alle Akten: Wo steht ein Gültigkeitsdatum, das bald erreicht ist?
+pers-f1	z3	äh welche nachweise laufen denn bald ab
+pers-f1	z3	ja hallo ähm bei wem wird was ungültig jetz demnächst
+pers-f1	z3	du sag ma wessen schein is als nächstes dran
+pers-f1	z3	also äh ich brauch die die im januar oder februar ablaufen
+pers-f1	z3	hör ma sipo scheine welche sind bald rum
+pers-f1	z3	moment ähm welche untersuchungen müssen wir neu machen
+pers-f1	z3	ja und bei den papieren was hält nich mehr lang
+pers-f1	z3	guck ma eben wer bald nich mehr gültig is
+pers-f1	z3	äh vier wochen noch oder weniger bei welchen nachweisen
+pers-f1	z3	sach ma welche sachen müssen wir verlängern bei den leuten
+pers-f1	z3	Welle Schei laufet bald ab?
+pers-f1	z3	Wos laaft'n bald o bei de Leit?
+pers-f1	z3	Wat för Papieren loopt bald ut?
+pers-f1	z3	Bei wem looft'n demnächst wat ab?
+pers-f1	z3	Papier von Kollege bald kaputt Datum, welche?
+pers-f1	z3	Welche Ausweis nur noch kurz gut?
+pers-f1	z3	Welli Nochwies laufe bald ab?
+pers-f1	z3	Wat läuf dann bei de Lück bald av?
+pers-f1	z3	Welche Scheine sin'n bald ieber'n Termin?
+pers-f1	z3	Bescheinigung Ende bald, wer neue machen?
+fz-f4	z3	Wer muss seinen Führerschein bald verlängern?
+fz-f3	z3	Bei welchem Wagen ist der TÜV bald fällig?
+pers-f31	z3	Was läuft bei Oda demnächst aus?
+ma-f14	z3	Muss ich bald einen Schein erneuern?
+sm-f11	z3	Was wird im nächsten Monat überall fällig?
+pers-f8	z3	Bis wann geht der Lehrgang von Joris?
+unt-f7	z3	Welcher Mietvertrag für Unterkünfte ist bald vorbei?
+qm-f2	z3	Welche Maßnahme hätte schon fertig sein sollen?
+fz-f12	z3	Welcher Wagen hat keine Versicherung?
+frei-f5	z3	Welche Aufträge sind Ende des Monats vorbei?
+pers-f2	z3	Gesperrte Leute?
+pers-f2	z3	Wer darf nicht rein?
+pers-f2	z3	Nicht einsetzbar wer?
+pers-f2	z3	Sperrliste mit Grund
+pers-f2	z3	Wen lässt das System nicht zu?
+pers-f2	z3	Rote Mitarbeiter
+pers-f2	z3	Wer fällt für die Planung weg?
+pers-f2	z3	Einsatzverbot für wen?
+pers-f2	z3	Unplanbare Kollegen und Ursache
+pers-f2	z3	Wer steht auf Stopp?
+pers-f2	z3	Ich ziehe Namen in den Plan und einige werden abgewiesen, wer gehört alles dazu und aus welchem Grund?
+pers-f2	z3	Bevor ich mit der Besetzung anfange, sag mir gleich, welche Leute ich gar nicht erst versuchen muss.
+pers-f2	z3	Es gibt ja immer ein paar, die wegen fehlender Papiere draußen bleiben, wer ist das im Moment?
+pers-f2	z3	Der Disponent behauptet, wir hätten genug Personal, aber wie viele davon sind blockiert und woran liegt es?
+pers-f2	z3	Für die Runde um neun brauche ich alle, die zurzeit nicht eingesetzt werden dürfen, mit jeweils einem Satz dazu.
+pers-f2	z3	Wenn ich die Verfügbaren abziehe, bleiben die übrig, die nicht dürfen, und genau die will ich samt Begründung sehen.
+pers-f2	z3	Ein Kollege rief an und fragte, warum er keine Schichten bekommt, das betrifft bestimmt noch andere, welche denn?
+pers-f2	z3	Kannst du alle auflisten, die im Augenblick wegen Untersuchung, Unterweisung oder Vertrag nicht auf die Baustelle dürfen?
+pers-f2	z3	Nicht die Urlauber und nicht die Kranken, ich meine die, bei denen die App sagt, dass sie nicht eingeplant werden können.
+pers-f2	z3	Mich würde interessieren, wer im Moment auf der Bank sitzt, weil ihm etwas fehlt.
+pers-f2	z3	äh wen darf ich denn grad nich einplanen
+pers-f2	z3	ja hallo ähm welche leute sind gesperrt und wieso
+pers-f2	z3	du sag ma warum sind da welche rot und wer is das
+pers-f2	z3	also äh bei wem sagt der nein beim planen
+pers-f2	z3	hör ma wer is nich einsetzbar im moment
+pers-f2	z3	moment ähm fünf leute sind da blockiert glaub ich welche
+pers-f2	z3	ja und warum gehn die nich in den plan rein also wer alles
+pers-f2	z3	guck ma wer nich darf und was da los is
+pers-f2	z3	äh die liste mit den gesperrten bitte
+pers-f2	z3	sach ma wen kann ich vergessen für die planung und warum
+pers-f2	z3	Wen derf i net eiplana ond worom?
+pers-f2	z3	Wen derf i ned eiteiln und warum ned?
+pers-f2	z3	Wokeen dörf ik nich inplanen?
+pers-f2	z3	Wen darf ick'n nich einplanen und wieso?
+pers-f2	z3	Welche Leute verboten arbeiten und warum?
+pers-f2	z3	Kollege nicht gehen in Plan, wer alles?
+pers-f2	z3	Wär darf nit yplant wärde?
+pers-f2	z3	Wen darf ich dann nit enplane un woröm?
+pers-f2	z3	Wer darf'n ne eingeplant wer'n?
+pers-f2	z3	System sagt nein für welche Person?
+pers-f3	z3	Was muss Arvid noch bringen, damit er arbeiten darf?
+plan-f2	z3	Wer hat am Dienstag keine Schicht?
+plan-f5	z3	Wer hatte zu wenig Pause zwischen den Schichten?
+pers-f37	z3	Wer hat die Belehrung noch vor sich?
+plan-f30	z3	Wer hat diese Woche schon zu viele Stunden?
+nb-f1	z3	Wen haben wir schon ewig nicht mehr eingesetzt?
+pers-f18	z3	Wer arbeitet hier ohne Vertrag?
+lohn-f3	z3	Woran hängt die Abrechnung von Linus?
+pers-f1	z3	Welche Untersuchungen müssen demnächst neu gemacht werden?
+pers-f3	z3	Was braucht Joris noch?
+pers-f3	z3	Warum ist Cleo gesperrt?
+pers-f3	z3	Dario fehlt welches Papier?
+pers-f3	z3	Was hält Enno auf?
+pers-f3	z3	Wie kriege ich Alba frei?
+pers-f3	z3	Linus einsetzbar machen
+pers-f3	z3	Woran scheitert Oda?
+pers-f3	z3	Bens Sperre, wieso?
+pers-f3	z3	Fehlende Voraussetzung bei Arvid
+pers-f3	z3	Was muss Piet nachreichen?
+pers-f3	z3	Ich wollte Cleo für Samstag einteilen und bekam eine Absage, was genau steht ihr im Weg?
+pers-f3	z3	Der Neue heißt Joris und soll am Montag anfangen, was müssen wir bis dahin noch erledigen, damit er in den Plan darf?
+pers-f3	z3	Alba steht in der Nähe und hätte Zeit, aber die App sagt nein, welche Bescheinigung fehlt ihr denn?
+pers-f3	z3	Bevor ich Dario anrufe, will ich wissen, was er mitbringen muss, damit seine Sperre verschwindet.
+pers-f3	z3	Mit Oda war doch alles in Ordnung, wieso lässt sie sich auf einmal nicht mehr zuweisen?
+pers-f3	z3	Wenn ich Linus noch diese Woche brauche, welche Schritte sind bei ihm offen?
+pers-f3	z3	Sag mir bitte bei Enno Punkt für Punkt, was fehlt, bis er wieder als einsetzbar gilt.
+pers-f3	z3	Ben sagt, er hätte alles abgegeben, trotzdem ist er blockiert, woran liegt es bei ihm?
+pers-f3	z3	Für Arvid hat der Betriebsarzt schon grünes Licht gegeben, was hindert ihn jetzt noch?
+pers-f3	z3	Damit Piet am Freitag auf die Baustelle kann, muss ich was besorgen?
+pers-f3	z3	äh was fehlt dem piet noch damit er rein darf
+pers-f3	z3	ja hallo ähm warum geht der joris nich in den plan
+pers-f3	z3	du sag ma was is bei der alba los wieso is die gesperrt
+pers-f3	z3	also äh der dario was brauch der noch
+pers-f3	z3	hör ma der ben kann nich eingeplant werden woran liegts
+pers-f3	z3	moment ähm enno sandmark was muss der noch vorlegen
+pers-f3	z3	ja und bei linus fehlt da nur eins oder mehr damit er arbeiten kann
+pers-f3	z3	guck ma eben warum die oda rot is
+pers-f3	z3	äh cleo soll morgen los was fehlt da noch
+pers-f3	z3	sach ma was muss ich machen dass der arvid wieder geht
+pers-f3	z3	Was braucht dr Piet no, dass er schaffa derf?
+pers-f3	z3	Wos fehlt'n am Ben no, dass er eiteilt wern ko?
+pers-f3	z3	Wat fehlt Enno noch, dat he mit kann?
+pers-f3	z3	Wat braucht'n der Joris noch, damit er rin darf?
+pers-f3	z3	Warum Dario nicht darf arbeiten, was fehlt?
+pers-f3	z3	Alba nicht gehen in Plan, welche Papier noch?
+pers-f3	z3	Was fählt em Linus no zum Schaffe?
+pers-f3	z3	Wat brucht dä Arvid noch, domet hä darf?
+pers-f3	z3	Was fehlt'n der Oda noch, dass'se eingeplant wer'n kann?
+pers-f3	z3	Cleo gesperrt, was machen für gut?
+pers-f35	z3	Welche Unterlagen fehlen in Ennos Akte?
+pers-f2	z3	Wer ist zurzeit überhaupt gesperrt?
+plan-f17	z3	Hat Piet am Donnerstag Zeit?
+plan-f43	z3	Hat Ben genug Ruhe bis zur nächsten Schicht?
+pers-f31	z3	Welche Papiere von Dario verfallen bald?
+lohn-f3	z3	Warum kann ich Cleo noch nicht abrechnen?
+ma-f3	z3	Was brauche ich noch, um morgen starten zu dürfen?
+pro-f2	z3	Was fehlt uns noch, um den Auftrag Probeheim zu schaffen?
+plan-f12	z3	Mit wie vielen Stunden steht Oda im Plan?
+sm-f10	z3	Was hängt alles an Joris?
+pers-f4	z3	Unterweisung Testdorf vollständig?
+pers-f4	z3	Baustellenunterweisung offen, wer?
+pers-f4	z3	Einweisungen Probeheim fehlen?
+pers-f4	z3	Belehrung Musterstadt komplett?
+pers-f4	z3	Unterschrift Unterweisung Modellingen
+pers-f4	z3	Ortskunde fehlt wem?
+pers-f4	z3	Wer ohne Einweisung in Beispielhausen?
+pers-f4	z3	Sicherheitsunterweisung Übungstal Lücken
+pers-f4	z3	Fehlende Unterweisungen je Baustelle
+pers-f4	z3	Darf das Team in Testdorf anfangen?
+pers-f4	z3	In Probeheim geht es am Montag los, hat dort jeder die Einweisung für diese Baustelle bekommen oder fehlen noch welche?
+pers-f4	z3	Der Kunde verlangt, dass alle vor dem ersten Einsatz unterwiesen sind, wie sieht das für Modellingen aus?
+pers-f4	z3	Ich stehe gleich in Musterstadt vor dem Team und muss wissen, wen ich dort noch belehren muss.
+pers-f4	z3	Bei der Kontrolle auf der Baustelle Übungstal wird als Erstes nach den Unterweisungen gefragt, was würde da fehlen?
+pers-f4	z3	Zwei von der Mannschaft in Beispielhausen sind neu dazugekommen, haben die den Zettel mit den örtlichen Gefahren unterschrieben?
+pers-f4	z3	Bevor wir in Testdorf das Gleis betreten, brauche ich Gewissheit über die Sicherheitsunterweisung der ganzen Truppe.
+pers-f4	z3	Mir geht es nicht um die Jahresunterweisung, sondern um die für die Baustelle Probeheim, bei wem ist die offen?
+pers-f4	z3	Zeig mir für die Baustelle Gleis Beispiel, welche Themen noch nicht unterwiesen wurden.
+pers-f4	z3	Wenn heute der Sicherheitsmann nach Modellingen kommt, welche Unterschriften kann ich ihm nicht zeigen?
+pers-f4	z3	Auf welcher Baustelle hapert es gerade mit den Einweisungen und welche sind das?
+pers-f4	z3	äh in testdorf wer hat da noch keine unterweisung
+pers-f4	z3	ja hallo ähm die einweisung für probeheim ham die alle
+pers-f4	z3	du sag ma was fehlt noch an unterweisungen für musterstadt
+pers-f4	z3	also äh baustelle modellingen sind da alle belehrt
+pers-f4	z3	hör ma für übungstal die unterweisung is die durch
+pers-f4	z3	moment ähm acht leute in beispielhausen und wie viele sind unterwiesen
+pers-f4	z3	ja und die neue baustelle ham die da alle unterschrieben
+pers-f4	z3	guck ma eben welche unterweisung in testdorf noch offen is
+pers-f4	z3	äh gleis beispiel sicherheitsunterweisung fehlt da was
+pers-f4	z3	sach ma können die in probeheim schon rein oder fehlt die belehrung
+pers-f4	z3	Hend die en Testdorf älle ihr Unterweisung?
+pers-f4	z3	Hom de in Modellingen scho olle de Unterweisung?
+pers-f4	z3	Hebbt de in Probeheim al ehr Ünnerwiesen?
+pers-f4	z3	Ham die in Musterstadt schon alle ihre Unterweisung?
+pers-f4	z3	Baustelle Testdorf, Leute noch nicht Sicherheit erklärt?
+pers-f4	z3	Probeheim welche Unterweisung nicht gemacht für Baustelle?
+pers-f4	z3	Händ die in Übungstal scho d'Unterwysig gha?
+pers-f4	z3	Han die in Beispielhausen ald all ehr Ungerwiesung?
+pers-f4	z3	Ham'n die in Modellingen de Unterweisung schon alle?
+pers-f4	z3	Neue Baustelle, wer nicht unterschrieben Papier Sicherheit?
+pers-f37	z3	Wer muss die jährliche Unterweisung noch machen?
+pers-f36	z3	Was für Kurse kommen als Nächstes?
+dok-f1	z3	Welche Unterlagen brauchen wir noch für Testdorf?
+qm-f15	z3	Welche Kontrollen wurden noch nicht gemacht?
+qm-f5	z3	Was würde der Prüfer in Musterstadt bemängeln?
+mat-f3	z3	Fehlt der Schicht in Probeheim noch Material?
+ma-f9	z3	Was heißt Sperrpause in meiner Unterweisung?
+ma-f4	z3	Muss ich noch irgendwas unterschreiben?
+ln-f9	z3	Wo hat der Kunde den LN noch nicht unterschrieben?
+plan-f28	z3	Ist für diese Woche alles fertig vorbereitet?
+pers-f5	z3	Resturlaub Piet?
+pers-f5	z3	Alba Urlaub übrig?
+pers-f5	z3	Urlaubskonto von Linus
+pers-f5	z3	Wie viel frei bleibt Oda?
+pers-f5	z3	Hat Ben noch Urlaub?
+pers-f5	z3	Ennos verbleibende Tage
+pers-f5	z3	Rest bei Cleo?
+pers-f5	z3	Urlaubsstand Dario
+pers-f5	z3	Joris, noch Tage da?
+pers-f5	z3	Arvids Urlaubsguthaben
+pers-f5	z3	Alba will im Februar zwei Wochen weg, reicht ihr Guthaben dafür überhaupt noch aus?
+pers-f5	z3	Bevor ich den Antrag von Piet unterschreibe, muss ich wissen, wie viele Tage ihm dieses Jahr noch zustehen.
+pers-f5	z3	Der Dario hat im Sommer schon lange gefehlt, was ist denn von seinem Jahresurlaub noch übrig?
+pers-f5	z3	Ich habe Linus am Telefon, er will wissen, was auf seinem Urlaubskonto steht, kannst du mir das sagen?
+pers-f5	z3	Bis Ende März muss der alte Urlaub weg sein, wie viele Tage schleppt Enno noch mit?
+pers-f5	z3	Cleo hat heute gefragt, ob noch was geht vor Silvester, also welcher Rest steht bei ihr drin?
+pers-f5	z3	Wenn ich Joris jetzt drei Tage gebe, wie viel bleibt ihm danach noch für den Rest des Jahres?
+pers-f5	z3	Laut Oda sind es noch elf Tage, laut meiner Liste neun, was sagt denn die App?
+pers-f5	z3	Beim Austritt müssen wir die offenen Tage auszahlen, wie viele wären das bei Arvid?
+pers-f5	z3	Nicht wie viel Ben schon hatte, sondern wie viel er noch nehmen kann, möchte ich wissen.
+pers-f5	z3	äh wie viel urlaub hat denn der piet noch
+pers-f5	z3	ja hallo ähm die oda will frei hat die noch tage
+pers-f5	z3	du sag ma beim enno was is da noch übrig an urlaub
+pers-f5	z3	also äh linus resturlaub bitte
+pers-f5	z3	hör ma wie viele tage kann die cleo noch nehmen
+pers-f5	z3	moment ähm sinds bei ben noch zwölf oder dreizehn tage
+pers-f5	z3	ja und der dario wie viel steht dem noch zu
+pers-f5	z3	guck ma eben was der joris noch hat an freien tagen
+pers-f5	z3	äh alba resturlaub dieses jahr wie viel
+pers-f5	z3	sach ma hat der arvid sein urlaub schon alle verbraucht oder is da noch was
+pers-f5	z3	Wia viel Urlaub hot dr Linus no?
+pers-f5	z3	Wia vui Urlaub hod'n da Ben no?
+pers-f5	z3	Woveel Urlaub hett Enno noch?
+pers-f5	z3	Wie ville Urlaub hat'n Oda noch?
+pers-f5	z3	Dario noch wie viel Tage frei nehmen kann?
+pers-f5	z3	Piet Urlaub Rest wie viel Tag?
+pers-f5	z3	Wie vil Ferie hät d'Alba no?
+pers-f5	z3	Wie vill Urlaub hät dann dä Arvid noch?
+pers-f5	z3	Wie viel Urlaub hat'n der Joris noch iebrig?
+pers-f5	z3	Cleo Urlaub bleiben noch, Zahl bitte?
+pers-f34	z3	Wie viele Urlaubstage hat Piet schon verbraucht?
+ma-f6	z3	Wie viele freie Tage stehen mir noch zu?
+pers-f33	z3	Welche Urlaubswünsche muss ich noch entscheiden?
+plan-f17	z3	Ist Ben am Montag verfügbar?
+pers-f32	z3	Wie oft hat Alba dieses Jahr krank gefehlt?
+plan-f12	z3	Wie viele Stunden steht Linus nächste Woche drin?
+pers-f20	z3	Wer ist gerade auf unbezahltem Urlaub?
+lohn-f15	z3	Hat Dario noch einen Vorschuss offen?
+lohn-f8	z3	Wie viele Überstunden hat das Team von Oda?
+pers-f6	z3	Was muss ich genehmigen?
+pers-f6	z3	Anträge im Korb?
+pers-f6	z3	Welche Gesuche warten?
+pers-f6	z3	Unbeantwortete Anträge der Leute
+pers-f6	z3	Was liegt zur Freigabe da?
+pers-f6	z3	Noch nicht entschiedene Anträge
+pers-f6	z3	Wer hat was beantragt?
+pers-f6	z3	Antragsstapel zeigen
+pers-f6	z3	Wünsche vom Personal offen?
+pers-f6	z3	Nach drei Tagen Abwesenheit schaue ich zuerst, welche Anträge der Mitarbeiter in der Zwischenzeit hereingekommen und noch nicht beantwortet sind.
+pers-f6	z3	Mehrere haben sich beschwert, dass sie keine Antwort bekommen, auf welche Anträge haben wir denn noch nicht reagiert?
+pers-f6	z3	Egal ob Vorschuss, Tausch oder Urlaub, zeig mir bitte alles, was die Leute beantragt haben und noch auf ein Ja oder Nein wartet.
+pers-f6	z3	Bevor ich ins Wochenende gehe, will ich den Eingang mit den Anträgen leer haben, was ist da noch drin?
+pers-f6	z3	Die Verwaltung fragt, wie viele Anträge noch unbearbeitet sind und von wem sie stammen.
+pers-f6	z3	Ich möchte nur die sehen, bei denen noch keine Entscheidung gefallen ist, also keine genehmigten und keine abgelehnten Anträge.
+pers-f6	z3	Sag mir bitte, von wem gerade ein Antrag wartet und worum es darin geht.
+pers-f6	z3	Heute früh stand da eine rote Zahl bei den Anträgen, was steckt denn dahinter?
+pers-f6	z3	Kannst du mir die Anträge der Reihe nach vorlesen, die noch keiner angefasst hat?
+pers-f6	z3	Wenn ich jetzt eine halbe Stunde Zeit habe, welche Anträge vom Personal kann ich abarbeiten?
+pers-f6	z3	äh welche anträge sind denn noch offen
+pers-f6	z3	ja hallo ähm liegt da noch was zum genehmigen
+pers-f6	z3	du sag ma wer wartet auf ne antwort von uns wegen antrag
+pers-f6	z3	also äh anträge alle die noch nich entschieden sind
+pers-f6	z3	hör ma ham wir noch anträge rumliegen
+pers-f6	z3	moment ähm sieben anträge oder acht was is da offen
+pers-f6	z3	ja und die anträge von letzter woche sind die durch oder welche nich
+pers-f6	z3	guck ma eben was die leute alles beantragt ham
+pers-f6	z3	äh was muss ich noch absegnen an anträgen
+pers-f6	z3	sach ma is im antragskorb noch was drin
+pers-f6	z3	Was fir Anträg send no offa?
+pers-f6	z3	Wos fia Anträg san no do?
+pers-f6	z3	Wat för Andrääg liggt noch open?
+pers-f6	z3	Wat liecht'n noch an Anträjen rum?
+pers-f6	z3	Antrag von Leute, noch nicht ja oder nein, welche?
+pers-f6	z3	Papier Antrag warten, wie viele und wer?
+pers-f6	z3	Welli Aträg sind no offe?
+pers-f6	z3	Wat sin dann noch för Aandräg offe?
+pers-f6	z3	Was sin'n noch fir Anträge offen?
+pers-f6	z3	Leute fragen etwas mit Antrag, ich noch nicht antworten, zeigen?
+pers-f33	z3	Von wem liegt noch ein Urlaubsantrag da?
+fuel-f1	z3	Welche Anfragen für Tankgeld sind noch offen?
+ma-f26	z3	Ist mein Antrag durch?
+lohn-f15	z3	Wer hat noch einen Vorschuss zurückzuzahlen?
+sm-f17	z3	Was brauche ich heute alles freizugeben?
+koo-f1	z3	Was steht heute bei mir auf dem Zettel?
+zw-f1	z3	Wo wartet Wily auf mein Einverständnis?
+lohn-f18	z3	Wer hat seine Stunden beanstandet und noch keine Antwort?
+koo-f4	z3	Was muss die Geschäftsführung noch entscheiden?
+nb-f6	z3	Welche Sachen habe ich heute schon genehmigt?
+pers-f7	z3	PSA Jahreskosten?
+pers-f7	z3	Ausgaben für Arbeitsschuhe
+pers-f7	z3	Was zahlen wir für Helme?
+pers-f7	z3	Schutzkleidung Summe dieses Jahr
+pers-f7	z3	Westenkosten insgesamt
+pers-f7	z3	Geld für PSA 2026
+pers-f7	z3	Teuerste Schutzausrüstung?
+pers-f7	z3	Wie teuer war die Schutzkleidung?
+pers-f7	z3	PSA Budget verbraucht?
+pers-f7	z3	Kosten Sicherheitsschuhe
+pers-f7	z3	Für die Jahresplanung brauche ich eine Zahl: Wie viel Geld ist für Helme, Schuhe und Westen zusammen weggegangen?
+pers-f7	z3	Der Lieferant hat die Preise erhöht, darum will ich wissen, was uns die Schutzkleidung dieses Jahr gekostet hat.
+pers-f7	z3	Jeder Neue bekommt ja die komplette Ausstattung, was kommt da übers Jahr an Euro zusammen?
+pers-f7	z3	Die Geschäftsführung findet, dass wir zu viel für Arbeitsschutzkleidung ausgeben, stimmt das und um welche Summe geht es?
+pers-f7	z3	Kannst du mir ausrechnen, was wir pro Kopf für Schutzausrüstung bezahlt haben?
+pers-f7	z3	Ich vergleiche gerade mit dem Vorjahr, wie hoch liegen die Kosten für PSA denn bisher?
+pers-f7	z3	Mir reicht der Betrag, keine Liste, wie viel haben wir in Schutzausrüstung gesteckt?
+pers-f7	z3	Bevor wir noch einmal zwanzig Paar Schuhe bestellen, sag mir, was wir dafür schon ausgegeben haben.
+pers-f7	z3	Beim Steuerberater wird nach den Aufwendungen für Schutzkleidung gefragt, welchen Wert soll ich nennen?
+pers-f7	z3	Was hat uns die ganze Sicherheitsausstattung der Mannschaft seit Januar gekostet?
+pers-f7	z3	äh was kostet uns denn die psa im jahr
+pers-f7	z3	ja hallo ähm wie viel geld is für schuhe und helme weg
+pers-f7	z3	du sag ma schutzkleidung was ham wir da ausgegeben
+pers-f7	z3	also äh die summe für die ganzen westen und so
+pers-f7	z3	hör ma warn das mehr wie zweitausend euro für psa
+pers-f7	z3	moment ähm schutzausrüstung kosten dieses jahr bitte
+pers-f7	z3	ja und die sicherheitsschuhe was ham die gekostet
+pers-f7	z3	guck ma eben was wir für arbeitsschutzsachen bezahlt ham
+pers-f7	z3	äh is die psa teurer geworden wie viel is es jetz
+pers-f7	z3	sach ma was geht da an geld raus für die klamotten
+pers-f7	z3	Was koschtet ons d'Schutzausrüschtung em Johr?
+pers-f7	z3	Wos kost uns'n de Schutzausrüstung heia?
+pers-f7	z3	Wat kost uns de Schuulkledaasch in't Johr?
+pers-f7	z3	Wat kost'n uns die Schutzkleidung ditt Jahr?
+pers-f7	z3	Helm und Schuhe Preis alles zusammen Jahr?
+pers-f7	z3	Wie viel Geld Firma bezahlt für Sicherheit Kleidung?
+pers-f7	z3	Was choschtet üs d'Schutzusrüschtig?
+pers-f7	z3	Wat kost uns dann de Schutzkleidung em Johr?
+pers-f7	z3	Was kosten'n uns de Schutzsachen dieses Jahr?
+pers-f7	z3	Weste, Helm, Schuh, wie viel Euro dieses Jahr?
+pers-f17	z3	Wer hat welche Schutzsachen bekommen?
+pers-f38	z3	Wie viele Warnwesten sind noch da?
+mat-f22	z3	Wie viel Geld steckt in unserem Lager?
+wi-f9	z3	Was geben wir im Monat insgesamt aus?
+unt-f10	z3	Wie viel geben wir im Monat für Pensionen aus?
+ma-f29	z3	Brauche ich morgen einen Helm?
+lohn-f19	z3	Was haben wir diesen Monat an Spesen?
+pers-f8	z3	Lehrgang Ende wann?
+pers-f8	z3	Kurs von Piet bis wann?
+pers-f8	z3	Schulungsende Januar
+pers-f8	z3	Wann ist die Fortbildung vorbei?
+pers-f8	z3	Enddatum der Schulungen
+pers-f8	z3	Welche Kurse laufen noch?
+pers-f8	z3	Seminar zu Ende wann?
+pers-f8	z3	Wann kommt Linus vom Lehrgang?
+pers-f8	z3	Laufende Schulungen mit Schluss
+pers-f8	z3	Letzter Kurstag?
+pers-f8	z3	Zwei unserer Leute sitzen gerade im Lehrgang, wann sind die fertig und wieder auf der Baustelle?
+pers-f8	z3	Damit ich sie wieder einplanen kann, brauche ich das Enddatum von jeder laufenden Schulung.
+pers-f8	z3	Alba macht doch gerade den Kurs zum Sicherungsposten, bis wann geht der noch?
+pers-f8	z3	Die Schule hat die Termine verschoben, was steht jetzt bei uns als Ende der einzelnen Lehrgänge?
+pers-f8	z3	Wenn die Fortbildung in dieser Woche aufhört, könnte Joris am Montag fahren, stimmt das Datum?
+pers-f8	z3	Ich sehe nur, wann die Kurse angefangen haben, mir fehlt aber, wann sie jeweils aufhören.
+pers-f8	z3	Welche von den Schulungen ist als Erste durch und welche zieht sich am längsten hin?
+pers-f8	z3	Für die Planung im Januar muss ich wissen, welche Teilnehmer bis dahin ihren Lehrgang beendet haben.
+pers-f8	z3	Kannst du bei allen laufenden Kursen dazuschreiben, an welchem Tag Schluss ist?
+pers-f8	z3	Ben ist seit zwei Wochen auf Lehrgang, wie lange fehlt er uns noch?
+pers-f8	z3	äh wann is die schulung von der alba fertig
+pers-f8	z3	ja hallo ähm welcher kurs geht bis wann
+pers-f8	z3	du sag ma der lehrgang is der am freitag rum
+pers-f8	z3	also äh die schulungen die grad laufen wann enden die
+pers-f8	z3	hör ma wann ham die ausgelernt mit dem sipo kurs
+pers-f8	z3	moment ähm endet der kurs am dreißigsten oder später
+pers-f8	z3	ja und die fortbildung in testdorf bis wann is die
+pers-f8	z3	guck ma eben wann der ben mit der schule durch is
+pers-f8	z3	äh schulung ende datum bitte von allen
+pers-f8	z3	sach ma wie lang sitzen die noch im kurs
+pers-f8	z3	Wann isch dia Schulung rom?
+pers-f8	z3	Wann is'n da Kurs gar?
+pers-f8	z3	Wannehr is de Schoolung to Enn?
+pers-f8	z3	Wann is'n der Lehrgang vorbei?
+pers-f8	z3	Kurs fertig welche Tag für welche Leute?
+pers-f8	z3	Lernen Sipo, bis wann Kollege in Schule?
+pers-f8	z3	Wenn isch dä Kurs fertig?
+pers-f8	z3	Wann es dann dä Lehrgang am Eng?
+pers-f8	z3	Wann is'n die Schulung alle?
+pers-f8	z3	Schule für Arbeit letzte Tag wann ist?
+pers-f36	z3	Welche Kurse sind als Nächstes geplant?
+ma-f28	z3	Wann muss ich zur nächsten Schulung?
+pers-f1	z3	Welche Qualifikationen gelten nicht mehr lange?
+pers-f37	z3	Wer war noch nicht bei der Belehrung?
+frei-f5	z3	Welcher Auftrag ist in diesem Monat fertig?
+pers-f12	z3	Wer hat einen Ersthelferkurs gemacht?
+plan-f10	z3	Was ist im Plan neu seit gestern?
+plan-f8	z3	Wer fehlt nächste Woche alles?
+nb-f2	z3	Von wann bis wann geht die Schicht in Probeheim?
+pers-f9	z3	Mitarbeiterzahl?
+pers-f9	z3	Wie viele Köpfe?
+pers-f9	z3	Personalstärke heute
+pers-f9	z3	Belegschaft gesamt
+pers-f9	z3	Wie groß ist die Truppe?
+pers-f9	z3	Anzahl Beschäftigte
+pers-f9	z3	Leute insgesamt?
+pers-f9	z3	Kopfzahl bitte
+pers-f9	z3	Aktive Mitarbeiter, Anzahl
+pers-f9	z3	Für den Antrag bei der Versicherung muss ich eintragen, wie viele Leute bei uns angestellt sind.
+pers-f9	z3	Die Berufsgenossenschaft will zum Jahresende eine Kopfzahl haben, mit welcher rechnen wir?
+pers-f9	z3	Ich bestelle Kalender für die ganze Mannschaft, für wie viele Personen muss ich da rechnen?
+pers-f9	z3	Vor zwei Jahren waren wir knapp dreißig, wie viele Beschäftigte stehen heute in der Liste?
+pers-f9	z3	Ohne die Ausgetretenen gezählt, wie viele Menschen arbeiten im Moment für uns?
+pers-f9	z3	Bei der Bank fragen sie nach der Größe des Unternehmens, wie viele Angestellte darf ich angeben?
+pers-f9	z3	Mir geht es um alle zusammen, Büro und Baustelle, wie viele sind das?
+pers-f9	z3	Sag mir bitte kurz, wie viel Personal wir derzeit haben, ich brauche nur die Zahl.
+pers-f9	z3	Ich will die Weihnachtsfeier planen und wüsste gern, wie viele Kollegen wir mittlerweile sind.
+pers-f9	z3	Wenn du jeden aktiven Mitarbeiter einmal zählst, auf welche Summe kommst du?
+pers-f9	z3	äh wie viele leute ham wir eigentlich
+pers-f9	z3	ja hallo ähm wie viele sind wir denn jetz im ganzen
+pers-f9	z3	du sag ma die anzahl von unsern mitarbeitern
+pers-f9	z3	also äh personal wie viele köpfe sind das
+pers-f9	z3	hör ma sind wir schon über vierzig leute oder nich
+pers-f9	z3	moment ähm mitarbeiter gesamt also mit büro
+pers-f9	z3	ja und wie viele arbeiten jetz bei uns grad
+pers-f9	z3	guck ma eben wie viele angestellt sind
+pers-f9	z3	äh zahl der mitarbeiter bitte ohne die alten
+pers-f9	z3	sach ma wie viel mann sind wir jetz
+pers-f9	z3	Wia viel Leit hen mr eigentlich?
+pers-f9	z3	Wia vui Leit hamma jetzt?
+pers-f9	z3	Woveel Lüüd sünd wi egens?
+pers-f9	z3	Wie ville Leute sin wa'n jetze?
+pers-f9	z3	Firma wie viel Arbeiter hat?
+pers-f9	z3	Wie viel Mensch arbeiten bei uns alle zusammen?
+pers-f9	z3	Wie vil Lüt simmer?
+pers-f9	z3	Wie vill Lück sin mer dann?
+pers-f9	z3	Wie viele Leite sin mer'n insgesamt?
+pers-f9	z3	Alle Kollege zählen, wie viel ist?
+sys-f6	z3	Wie viele Benutzerkonten gibt es?
+pers-f14	z3	Wie viele von uns sind Sipo?
+pers-f10	z3	Wer hat gerade erst angefangen?
+plan-f1	z3	Wer ist heute alles auf der Baustelle?
+plan-f11	z3	Auf wie vielen Baustellen sind wir diese Woche?
+plan-f13	z3	Wie viele Schichten hatten wir im November?
+sys-f21	z3	Steht jemand zweimal in der Mitarbeiterliste?
+plan-f29	z3	Haben wir für nächste Woche genügend Personal?
+unt-f12	z3	Wer schläft gerade in den Unterkünften?
+plan-f25	z3	Auf welcher Baustelle stehen die meisten Leute?
+pers-f10	z3	Wer fing diesen Monat an?
+pers-f10	z3	Neuzugänge zeigen
+pers-f10	z3	Eintritte im Dezember
+pers-f10	z3	Wer ist dazugekommen?
+pers-f10	z3	Neue Gesichter
+pers-f10	z3	Anfänger bei uns?
+pers-f10	z3	Wen haben wir neu?
+pers-f10	z3	Ich kenne die halbe Mannschaft nicht mehr, wer hat denn in den letzten Wochen alles bei uns angefangen?
+pers-f10	z3	Für den Rundgang am Montag möchte ich die begrüßen, die seit Kurzem dabei sind, wie heißen sie?
+pers-f10	z3	Die Schutzkleidung muss für jeden Einsteiger bestellt werden, also wen haben wir im letzten Monat eingestellt?
+pers-f10	z3	Bevor ich die Zugänge für die App verschicke, brauche ich die Namen der neuen Leute.
+pers-f10	z3	Beim Mittagessen saß einer, den ich nicht kannte, welche Kollegen sind denn erst kürzlich zu uns gestoßen?
+pers-f10	z3	Die Verwaltung hat drei Verträge unterschrieben, wer sind die drei Neuen?
+pers-f10	z3	Sortier mir bitte die Leute nach Eintrittsdatum, die jüngsten Einstellungen zuerst.
+pers-f10	z3	Wer noch in der Probezeit steckt, bekommt einen Paten, um welche Personen geht es da?
+pers-f10	z3	Kannst du mir sagen, wen wir seit dem Sommer dazugewonnen haben?
+pers-f10	z3	Mich interessiert, ob in dieser Woche jemand seinen ersten Arbeitstag hatte.
+pers-f10	z3	äh wer is denn neu bei uns
+pers-f10	z3	ja hallo ähm welche leute ham jetz frisch angefangen
+pers-f10	z3	du sag ma die neuen wie heißen die nochma
+pers-f10	z3	also äh wer is im november dazugekommen
+pers-f10	z3	hör ma ham wir neue eingestellt und wen
+pers-f10	z3	moment ähm zwei neue sinds glaub ich wer is das
+pers-f10	z3	ja und seit letztem monat wer is da neu dabei
+pers-f10	z3	guck ma eben wer als letztes eingestellt worden is
+pers-f10	z3	äh neuzugänge dieses quartal bitte
+pers-f10	z3	sach ma wer hat denn am ersten angefangen
+pers-f10	z3	Wer isch nei bei ons?
+pers-f10	z3	Wer is'n nei bei uns?
+pers-f10	z3	Wokeen is nee bi uns?
+pers-f10	z3	Wer is'n neu bei uns dazujekommen?
+pers-f10	z3	Neue Leute in Firma, Name bitte?
+pers-f10	z3	Wer kommen neu arbeiten letzte Monat?
+pers-f10	z3	Wär isch neu bi üs?
+pers-f10	z3	Wä es dann neu bei uns?
+pers-f10	z3	Wer is'n neu bei uns angefang'n?
+pers-f10	z3	Kollege ganz frisch in Firma, welche?
+pers-f15	z3	Wann hat Oda bei uns angefangen?
+pers-f21	z3	Wer ist nicht mehr bei uns?
+pro-f9	z3	Welche Projektanfragen kamen frisch rein?
+qm-f14	z3	Was ist an Abweichungen neu gemeldet worden?
+pers-f9	z3	Wie viele Angestellte zählt die Firma?
+sys-f2	z3	Was ist seit gestern neu im System?
+pers-f18	z3	Welcher Neue hat noch nichts unterschrieben, also keinen Arbeitsvertrag?
+nb-f4	z3	Wer war noch nie auf der Baustelle Testdorf?
+dok-f7	z3	Was wurde heute an Dateien hochgeladen?
+pers-f11	z3	Handy von Enno?
+pers-f11	z3	Piets Nummer?
+pers-f11	z3	Wie erreiche ich Alba?
+pers-f11	z3	Durchwahl Oda bitte
+pers-f11	z3	Telefon Linus
+pers-f11	z3	Mobilnummer Cleo
+pers-f11	z3	Rufnummer von Dario
+pers-f11	z3	Ben anrufen, welche Nummer?
+pers-f11	z3	Joris Kontakt?
+pers-f11	z3	Nummer Arvid, schnell
+pers-f11	z3	Ich stehe vor dem Tor und Enno macht nicht auf, unter welcher Nummer bekomme ich ihn?
+pers-f11	z3	Der Bauleiter möchte Oda direkt sprechen, welche Handynummer darf ich ihm geben?
+pers-f11	z3	Mein altes Telefon ist kaputt und alle Kontakte sind weg, kannst du mir bitte die von Linus noch einmal nennen?
+pers-f11	z3	Piet hat sich nicht gemeldet, ich will es selbst versuchen, was steht bei ihm als Telefon?
+pers-f11	z3	Bevor ich eine Nachricht an die falsche Person schicke: Welche Handynummer gehört zu Cleo?
+pers-f11	z3	Dario ist nicht über die App erreichbar, habe ich irgendwo eine Nummer von ihm?
+pers-f11	z3	Für die Notfallliste brauche ich noch die private Nummer von Alba, falls sie eingetragen ist.
+pers-f11	z3	Könntest du mir sagen, wie ich Joris am schnellsten ans Telefon kriege?
+pers-f11	z3	Auf dem Zettel ist die letzte Ziffer verwischt, wie lautet die vollständige Nummer von Ben?
+pers-f11	z3	Arvid hat eine neue Karte, welche Rufnummer ist jetzt bei ihm hinterlegt?
+pers-f11	z3	äh gib mir ma die nummer vom enno
+pers-f11	z3	ja hallo ähm wie is denn die handynummer von der alba
+pers-f11	z3	du sag ma hast du die nummer vom piet
+pers-f11	z3	also äh telefon linus bitte ich schreib mit
+pers-f11	z3	hör ma unter was erreich ich die cleo
+pers-f11	z3	moment ähm fängt die von joris mit null eins sieben an wie geht die weiter
+pers-f11	z3	ja und vom dario die nummer auch noch
+pers-f11	z3	guck ma eben was bei oda als telefon drinsteht
+pers-f11	z3	äh ich muss den ben anrufen welche nummer
+pers-f11	z3	sach ma arvid sein handy wie war das
+pers-f11	z3	Wia isch d'Nommer vom Piet?
+pers-f11	z3	Wia is'n de Nummer vo da Alba?
+pers-f11	z3	Wat is de Telefoonnummer vun Enno?
+pers-f11	z3	Haste ma die Nummer von Cleo?
+pers-f11	z3	Telefon von Dario geben bitte?
+pers-f11	z3	Ich anrufen Linus, Nummer ist was?
+pers-f11	z3	Was isch d'Nummere vom Ben?
+pers-f11	z3	Wie es dann de Nummer vum Joris?
+pers-f11	z3	Wie is'n die Nummer von der Oda?
+pers-f11	z3	Arvid Handy Zahl wie?
+frei-f7	z3	Von welchen Kollegen haben wir keine Handynummer?
+plan-f15	z3	Wen rufe ich auf der Baustelle Probeheim an?
+ma-f22	z3	Unter welcher Nummer erreiche ich die Dispo?
+pro-f22	z3	Mit wem spreche ich bei Kunde Zwei?
+unt-f13	z3	Wer vermietet uns die Wohnung in Testdorf?
+sys-f20	z3	Welchen Zugang benutzt Cleo?
+pers-f13	z3	Wer im Büro kümmert sich um die Tankbelege?
+fuel-f3	z3	Wer hat noch einen Beleg offen?
+pers-f15	z3	Wie lange ist Arvid schon dabei?
+pers-f12	z3	Ersthelfer?
+pers-f12	z3	Wer kann verbinden?
+pers-f12	z3	Sanitäter unter uns?
+pers-f12	z3	Erste-Hilfe-Kurs, wer?
+pers-f12	z3	Betriebliche Ersthelfer zeigen
+pers-f12	z3	Wer hilft im Notfall?
+pers-f12	z3	EH-Schein bei wem?
+pers-f12	z3	Ersthelfer Baustelle Testdorf?
+pers-f12	z3	Ausgebildete Helfer
+pers-f12	z3	Wer darf Erstversorgung?
+pers-f12	z3	In jeder Schicht muss mindestens einer sein, der bei einem Unfall helfen kann, wer von uns ist dafür ausgebildet?
+pers-f12	z3	Am Aushang steht noch ein Name von jemandem, der längst weg ist, welche Ersthelfer haben wir denn jetzt?
+pers-f12	z3	Falls sich morgen einer schneidet, möchte ich wissen, wer von den Leuten das Verbandszeug bedienen kann.
+pers-f12	z3	Die Berufsgenossenschaft fragt nach der Zahl der Ersthelfer und nach den Namen, was kann ich antworten?
+pers-f12	z3	Bevor ich den Kurs beim Roten Kreuz buche, will ich sehen, wer ihn schon gemacht hat.
+pers-f12	z3	Bei der Kontrolle wurde gefragt, wer auf der Baustelle Erste Hilfe leisten darf, und ich wusste es nicht.
+pers-f12	z3	Gibt es im Nachtteam jemanden mit einem gültigen Erste-Hilfe-Nachweis?
+pers-f12	z3	Wir brauchen für den Aushang drei Personen, die bei Unfällen zuerst gerufen werden, wer kommt infrage?
+pers-f12	z3	Ich weiß, dass Oda den Kurs hat, aber wer hat ihn außerdem noch?
+pers-f12	z3	Kannst du mir alle nennen, die eine Ausbildung als Ersthelfer eingetragen haben?
+pers-f12	z3	äh wer hat denn bei uns erste hilfe
+pers-f12	z3	ja hallo ähm welche leute sind ersthelfer
+pers-f12	z3	du sag ma wenn was passiert wer kann da helfen
+pers-f12	z3	also äh ersthelfer brauch ich zwei namen
+pers-f12	z3	hör ma hat einer von denen den erste hilfe schein
+pers-f12	z3	moment ähm der piet hat den kurs glaub ich und wer noch
+pers-f12	z3	ja und auf der nachtschicht is da n ersthelfer dabei
+pers-f12	z3	guck ma eben wer den ersthelferkurs hat
+pers-f12	z3	äh liste mit ersthelfern bitte
+pers-f12	z3	sach ma wer kann pflaster kleben also richtig mit schein
+pers-f12	z3	Wer hot bei ons Erschte Hilf?
+pers-f12	z3	Wer ko'n bei uns Erste Hilfe?
+pers-f12	z3	Wokeen hett Eerste Hülp lehrt?
+pers-f12	z3	Wer hat'n hier Erste Hilfe jemacht?
+pers-f12	z3	Kollege helfen wenn Unfall, wer hat Papier?
+pers-f12	z3	Wer kann erste Hilfe von Leute?
+pers-f12	z3	Wär het bi üs dr Nothelferkurs?
+pers-f12	z3	Wä hät dann Eetste Hölf jemaat?
+pers-f12	z3	Wer hat'n von uns de Erste Hilfe?
+pers-f12	z3	Blut, Unfall, welche Kollege gelernt dafür?
+qm-f10	z3	Gab es diesen Monat einen Unfall?
+pers-f14	z3	Wie viele Ersthelfer haben wir?
+pers-f36	z3	Wann ist der nächste Erste-Hilfe-Kurs?
+pers-f1	z3	Wessen Erste-Hilfe-Schein läuft bald aus?
+plan-f3	z3	Wer darf in Musterstadt als Bahnübergangsposten arbeiten?
+pers-f38	z3	Haben wir noch Verbandskästen auf Vorrat?
+pers-f13	z3	Wer ist bei uns für Arbeitssicherheit zuständig?
+plan-f32	z3	Wer kann heute Abend noch aushelfen?
+mat-f4	z3	Wer hat den Notfallkoffer?
+ma-f22	z3	Wen rufe ich an, wenn auf der Baustelle was passiert?
+pers-f13	z3	Wer macht Lohn?
+pers-f13	z3	Ansprechpartner Fuhrpark im Büro?
+pers-f13	z3	Zuständig für Urlaub?
+pers-f13	z3	Wer betreut das Lager?
+pers-f13	z3	Büroaufteilung zeigen
+pers-f13	z3	Wer kümmert sich um Rechnungen?
+pers-f13	z3	Aufgaben im Büro
+pers-f13	z3	Wer macht QM bei uns?
+pers-f13	z3	Verantwortlich für Personal?
+pers-f13	z3	An wen wegen Unterkunft?
+pers-f13	z3	Ich bin neu hier und weiß nicht, wen ich wofür fragen soll, wie sind die Aufgaben im Büro verteilt?
+pers-f13	z3	Mir fehlt ein Zimmer in Beispielhausen, bei welcher Kollegin im Büro bin ich damit richtig?
+pers-f13	z3	Der Kunde möchte wissen, wer bei uns die Rechnungen schreibt, wen darf ich nennen?
+pers-f13	z3	Bevor ich fünf Leute umsonst anrufe: Wer in der Verwaltung bearbeitet die Krankmeldungen?
+pers-f13	z3	Seit dem Umbau der Abteilungen blicke ich nicht mehr durch, wer hat jetzt den Fuhrpark unter sich?
+pers-f13	z3	Wenn mein Lohn nicht stimmt, an welche Person im Büro wende ich mich dann?
+pers-f13	z3	Eine Schutzbrille ist kaputt und ich brauche eine neue, wer im Büro gibt so etwas aus?
+pers-f13	z3	Kannst du mir eine kleine Übersicht machen, wer im Büro welches Thema betreut?
+pers-f13	z3	Die Leistungsnachweise macht doch jemand Bestimmtes, wer war das noch mal?
+pers-f13	z3	Oda ist im Urlaub, und wer erledigt normalerweise die Anträge der Mitarbeiter?
+pers-f13	z3	äh wer macht denn bei euch im büro den lohn
+pers-f13	z3	ja hallo ähm an wen muss ich mich wenden wegen dem auto
+pers-f13	z3	du sag ma wer is für die unterkünfte zuständig
+pers-f13	z3	also äh ich such die person die die tankbelege macht
+pers-f13	z3	hör ma wer kümmert sich um die arbeitskleidung im büro
+pers-f13	z3	moment ähm die frau vom personal wer war das
+pers-f13	z3	ja und für rechnungen wer sitzt da
+pers-f13	z3	guck ma eben wer im büro für was da is
+pers-f13	z3	äh wer entscheidet denn über urlaub bei uns
+pers-f13	z3	sach ma wer macht das qualitätszeug
+pers-f13	z3	Wer isch em Büro fir was do?
+pers-f13	z3	Wer is'n im Büro fia'n Lohn zuaständig?
+pers-f13	z3	Wokeen maakt in't Kontoor de Lohnafreken?
+pers-f13	z3	Wer macht'n bei euch im Büro die Autos?
+pers-f13	z3	Büro, welche Person für Geld?
+pers-f13	z3	Ich haben Problem mit Zimmer, wen fragen in Büro?
+pers-f13	z3	Wär isch im Büro für was zueständig?
+pers-f13	z3	Wä mäht dann em Büro de Rechnunge?
+pers-f13	z3	Wer macht'n im Büro de Urlaubssachen?
+pers-f13	z3	Chef für Auto in Büro wer ist?
+koo-f5	z3	Wer im Büro hat zu viel auf dem Tisch?
+sys-f3	z3	Was darf ein Disponent alles in der App?
+sys-f7	z3	Wer kann die Gehälter einsehen?
+qm-f12	z3	Wer muss sich um diese Maßnahme kümmern?
+plan-f15	z3	Wer ist mein Kontakt auf der Baustelle Übungstal?
+ma-f22	z3	Welche Büronummer wähle ich?
+koo-f20	z3	Was hat Alba noch auf ihrer Aufgabenliste?
+sys-f4	z3	Wer aus dem Büro ist gerade angemeldet?
+zw-f5	z3	Bei wem hängt die Sache gerade?
+pers-f14	z3	Anzahl Sakras?
+pers-f14	z3	Wie viele Sipos gesamt?
+pers-f14	z3	Büps zählen
+pers-f14	z3	Kranführer, wie viele?
+pers-f14	z3	Zahl der Sicherungsposten
+pers-f14	z3	Wie viele mit Kettensägenschein?
+pers-f14	z3	Aufsichten, Anzahl
+pers-f14	z3	Bestand je Funktion
+pers-f14	z3	Wie viele können BüP?
+pers-f14	z3	Verteilung der Funktionen
+pers-f14	z3	Der Auftrag verlangt vier Aufsichten pro Nacht, haben wir insgesamt überhaupt so viele Leute mit dieser Ausbildung?
+pers-f14	z3	Für das Angebot muss ich angeben, wie viele ausgebildete Sicherungsposten in der Firma sind.
+pers-f14	z3	Ich will wissen, ob wir breiter ausbilden müssen, also wie verteilen sich unsere Leute auf die einzelnen Funktionen?
+pers-f14	z3	Mir reicht eine Zahl, keine Namen, wie viele unserer Mitarbeiter dürfen als Sakra arbeiten?
+pers-f14	z3	Wenn drei Bahnübergangsposten krank sind, wie viele bleiben uns dann im ganzen Betrieb noch?
+pers-f14	z3	Im letzten Jahr hatten sechs Mann die Berechtigung für den Bagger, wie viele sind es heute?
+pers-f14	z3	Welche Funktion haben bei uns die meisten und welche nur ein oder zwei Personen?
+pers-f14	z3	Kannst du mir zu jeder Funktion dazuschreiben, wie viele Personen sie ausüben können?
+pers-f14	z3	Der Kunde fragt nach unserer Stärke bei den Gleisbauern, welche Anzahl steht bei uns drin?
+pers-f14	z3	Bevor wir neue Leute suchen, zähle bitte durch, wie viele Sipos wir schon beschäftigen.
+pers-f14	z3	äh wie viele sakras ham wir eigentlich
+pers-f14	z3	ja hallo ähm die anzahl von den sipos bitte
+pers-f14	z3	du sag ma büps wie viele sind das bei uns
+pers-f14	z3	also äh leute mit sakra ausbildung nur die zahl
+pers-f14	z3	hör ma ham wir mehr wie zehn sipos
+pers-f14	z3	moment ähm wie viele können bagger fahren
+pers-f14	z3	ja und aufsichten ham wir da drei oder vier
+pers-f14	z3	guck ma eben wie viele leute welche funktion ham
+pers-f14	z3	äh wie viele gleisbauer sind bei uns
+pers-f14	z3	sach ma wie viel ham den sipo schein
+pers-f14	z3	Wia viel Sipo hen mir?
+pers-f14	z3	Wia vui Sakra hamma'n?
+pers-f14	z3	Woveel Büps hebbt wi?
+pers-f14	z3	Wie ville Sipos ham wa'n?
+pers-f14	z3	Leute mit Sakra, wie viel Stück?
+pers-f14	z3	Wie viele Kollege können Posten machen?
+pers-f14	z3	Wie vil Sakra hämmer?
+pers-f14	z3	Wie vill Sipos han mer dann?
+pers-f14	z3	Wie viele Büps ham mer'n?
+pers-f14	z3	Zahl von Mann mit Schein für Bagger?
+pers-f9	z3	Wie viele Leute sind wir in der Firma?
+plan-f3	z3	Wer von uns kann am Dienstag den Sipo in Testdorf machen?
+frei-f8	z3	Was für ein Mann fehlt uns am Freitag noch?
+pers-f12	z3	Welche Kollegen sind Ersthelfer?
+plan-f23	z3	Welcher Sakra hat noch Luft?
+plan-f26	z3	Wie viel Prozent der Plätze sind belegt?
+fz-f15	z3	Wie viele Leute passen in den Transporter?
+mat-f9	z3	Wie viele Warnleuchten haben wir?
+fg-f23	z3	Wie viele Wagen fahren morgen nach Probeheim?
+plan-f20	z3	Welcher Schicht fehlt die Aufsicht, also der Sakra?
+pers-f15	z3	Odas Eintrittsdatum?
+pers-f15	z3	Wie lange ist Piet dabei?
+pers-f15	z3	Einstellung von Cleo wann?
+pers-f15	z3	Betriebszugehörigkeit Enno
+pers-f15	z3	Joris angefangen wann?
+pers-f15	z3	Erster Arbeitstag Ben?
+pers-f15	z3	Dienstjahre Alba?
+pers-f15	z3	Vertragsbeginn Linus
+pers-f15	z3	Wann kam Arvid?
+pers-f15	z3	Dario, seit wann hier?
+pers-f15	z3	Ich möchte Enno zum Jubiläum gratulieren, wie viele Jahre arbeitet er denn schon bei uns?
+pers-f15	z3	Für das Arbeitszeugnis von Cleo brauche ich das genaue Datum, an dem sie bei uns begonnen hat.
+pers-f15	z3	Linus fragt nach einer Prämie für langjährige Mitarbeiter, wie lange gehört er schon dazu?
+pers-f15	z3	Die Probezeit von Joris müsste bald vorbei sein, wann war sein erster Tag?
+pers-f15	z3	Bei der Kündigungsfrist kommt es auf die Dauer an, wann wurde Dario eingestellt?
+pers-f15	z3	Piet behauptet, er sei länger da als Oda, wann hat er denn angefangen?
+pers-f15	z3	Auf dem Formular steht ein Feld für das Eintrittsdatum, was trage ich bei Alba ein?
+pers-f15	z3	Arvid kommt mir vor, als wäre er schon immer hier, seit welchem Jahr ist er angestellt?
+pers-f15	z3	Damit ich den Urlaub anteilig rechnen kann, muss ich wissen, ab wann Ben bei uns war.
+pers-f15	z3	Kannst du nachsehen, wann genau Oda ihren Vertrag bei uns begonnen hat?
+pers-f15	z3	äh seit wann is denn der piet bei uns
+pers-f15	z3	ja hallo ähm wann hat die alba angefangen
+pers-f15	z3	du sag ma der enno wie lang is der schon da
+pers-f15	z3	also äh eintritt linus das datum
+pers-f15	z3	hör ma is der joris schon ein jahr hier oder noch nich
+pers-f15	z3	moment ähm cleo war das zweitausenddreiundzwanzig wo die kam
+pers-f15	z3	ja und der ben seit wann arbeitet der hier
+pers-f15	z3	guck ma eben wann der dario eingestellt worden is
+pers-f15	z3	äh erster tag von arvid wann war das
+pers-f15	z3	sach ma wie lange is oda schon im betrieb
+pers-f15	z3	Seit wann isch dr Enno bei ons?
+pers-f15	z3	Seit wann is'n da Linus bei uns?
+pers-f15	z3	Siet wannehr is Piet bi uns?
+pers-f15	z3	Seit wann is'n Alba hier?
+pers-f15	z3	Cleo arbeiten hier seit welche Jahr?
+pers-f15	z3	Dario kommen in Firma wann erste Mal?
+pers-f15	z3	Sit wenn isch dr Ben bi üs?
+pers-f15	z3	Zick wann es dann dä Joris bei uns?
+pers-f15	z3	Seit wann is'n die Oda bei uns?
+pers-f15	z3	Arvid wie lang schon Kollege?
+pers-f10	z3	Welche Leute haben zuletzt bei uns angefangen?
+pers-f21	z3	Welche Kollegen sind inzwischen gegangen?
+pers-f16	z3	Wann hat Enno Geburtstag?
+pers-f18	z3	Hat Joris schon einen Vertrag?
+plan-f12	z3	Wie lange arbeitet Piet nächste Woche?
+nb-f1	z3	Wer wartet am längsten auf einen Einsatz?
+lohn-f31	z3	Was verdient Alba in der Stunde?
+pers-f5	z3	Wie viele Tage kann Cleo noch frei nehmen?
+plan-f40	z3	Wie viele Stunden hat Linus im Dezember schon geleistet?
+fz-f11	z3	Seit wann hat Dario den Transporter?
+pers-f16	z3	Nächstes Geburtstagskind?
+pers-f16	z3	Runder Geburtstag bald?
+pers-f16	z3	Wem gratulieren?
+pers-f16	z3	Hat morgen einer Geburtstag?
+pers-f16	z3	Wer feiert demnächst?
+pers-f16	z3	Wer wird fünfzig?
+pers-f16	z3	Ich will nächste Woche einen Kuchen mitbringen, für wen von den Kollegen lohnt sich das?
+pers-f16	z3	Letztes Mal haben wir den Geburtstag von Alba vergessen, und das soll nicht wieder passieren, wer ist als Nächstes dran?
+pers-f16	z3	Für den Aushang in der Küche brauche ich alle, die im nächsten Monat ihren Ehrentag haben.
+pers-f16	z3	Der Chef verschickt gern eine Karte, welche Mitarbeiter haben in den kommenden vierzehn Tagen Geburtstag?
+pers-f16	z3	Wird in diesem Winter jemand sechzig oder hat einen anderen runden Geburtstag?
+pers-f16	z3	Bevor ich eine Runde ausgebe: Wer von uns hat zwischen den Jahren Geburtstag?
+pers-f16	z3	Kannst du mir sagen, wem ich diese Woche die Hand schütteln und alles Gute wünschen sollte?
+pers-f16	z3	Ich sammle Geld für ein Geschenk, wer aus dem Team wird demnächst ein Jahr älter?
+pers-f16	z3	Sag mir bitte Bescheid, wenn am Wochenende einer der Leute Geburtstag hat.
+pers-f16	z3	Im Januar haben bei uns gefühlt alle Geburtstag, wer ist das denn genau?
+pers-f16	z3	äh wer hat denn demnächst geburtstag
+pers-f16	z3	ja hallo ähm hat diese woche einer geburtstag
+pers-f16	z3	du sag ma die geburtstage im januar
+pers-f16	z3	also äh wem muss ich gratulieren bald
+pers-f16	z3	hör ma wird da einer vierzig oder so
+pers-f16	z3	moment ähm am dritten januar da hatte doch wer geburtstag
+pers-f16	z3	ja und wer hat als nächstes
+pers-f16	z3	guck ma eben ob morgen einer geburtstag hat
+pers-f16	z3	äh geburtstagskinder nächsten monat bitte
+pers-f16	z3	sach ma wer schmeißt die nächste runde wegen geburtstag
+pers-f16	z3	Wer hot bald Geburtstag?
+pers-f16	z3	Wer hod'n boid Geburtstog?
+pers-f16	z3	Wokeen hett bald Geburtsdag?
+pers-f16	z3	Wer hat'n bald Jeburtstach?
+pers-f16	z3	Kollege Geburtstag bald, wer ist?
+pers-f16	z3	Welche Leute haben Party Geburtstag nächste Woche?
+pers-f16	z3	Wär het bald Geburtstag?
+pers-f16	z3	Wä hät dann bald Jebootsdaach?
+pers-f16	z3	Wer hat'n demnächst Geburtstach?
+pers-f16	z3	Ich will sagen alles Gute, wer hat Geburtstag?
+pers-f15	z3	Wie viele Jahre ist Oda schon im Betrieb?
+pers-f10	z3	Wen dürfen wir neu begrüßen?
+plan-f8	z3	Wer ist kommende Woche nicht im Haus?
+sm-f11	z3	Welche Fristen enden in den nächsten dreißig Tagen?
+pers-f1	z3	Welche Scheine werden demnächst ungültig?
+qm-f9	z3	Wann haben wir das nächste Audit?
+pers-f36	z3	Welche Lehrgänge stehen nächsten Monat an?
+pers-f9	z3	Aus wie vielen Personen besteht unser Betrieb?
+koo-f21	z3	Was war heute alles los?
+pers-f13	z3	Wer organisiert im Büro die Schulungen?
+pers-f17	z3	PSA wer hat was?
+pers-f17	z3	Ausgegebene Helme
+pers-f17	z3	Wer bekam Schuhe?
+pers-f17	z3	Weste bei wem?
+pers-f17	z3	Ausgabeliste Schutzkleidung
+pers-f17	z3	Hat Piet einen Gehörschutz?
+pers-f17	z3	Empfänger der Schutzbrillen
+pers-f17	z3	Schutzausrüstung von Alba?
+pers-f17	z3	Quittierte PSA
+pers-f17	z3	Wer trägt Größe 44?
+pers-f17	z3	Beim Ausscheiden muss alles zurückgegeben werden, was haben wir Dario an Schutzausrüstung mitgegeben?
+pers-f17	z3	Auf der Baustelle lief gestern einer ohne Helm herum, hat Enno denn jemals einen bekommen?
+pers-f17	z3	Für den Nachweis bei der Kontrolle brauche ich, welche Schutzsachen an welche Mitarbeiter gegangen sind.
+pers-f17	z3	Oda sagt, sie habe nie Sicherheitsschuhe erhalten, was steht bei uns dazu drin?
+pers-f17	z3	Bevor ich neue Westen verteile, will ich sehen, wer schon eine hat.
+pers-f17	z3	Die alten Helme müssen eingesammelt werden, welche Kollegen haben noch so einen?
+pers-f17	z3	Kannst du mir die Liste geben, was in diesem Jahr an Schutzkleidung ausgehändigt worden ist?
+pers-f17	z3	Mich interessiert nicht der Preis und auch nicht der Vorrat, sondern wer welche Ausrüstung in Händen hat.
+pers-f17	z3	Joris fängt morgen an, wurde ihm seine Schutzausrüstung schon übergeben?
+pers-f17	z3	Wem haben wir im Herbst die warmen Jacken gegeben und in welcher Größe?
+pers-f17	z3	äh wer hat denn alles schon n helm gekriegt
+pers-f17	z3	ja hallo ähm was ham wir dem piet an schutzsachen gegeben
+pers-f17	z3	du sag ma die psa von der cleo was hat die bekommen
+pers-f17	z3	also äh ausgegebene schuhe an wen
+pers-f17	z3	hör ma hat der ben ne warnweste von uns
+pers-f17	z3	moment ähm fünf westen sind raus wer hat die
+pers-f17	z3	ja und gehörschutz wer hat da einen
+pers-f17	z3	guck ma eben was der linus alles an ausrüstung hat
+pers-f17	z3	äh schutzkleidung ausgegeben liste bitte
+pers-f17	z3	sach ma hat der joris schon schuhe gekriegt
+pers-f17	z3	Wer hot älles an Helm kriagt?
+pers-f17	z3	Wer hod'n scho Sicherheitsschuah griagt?
+pers-f17	z3	Wokeen hett al en Helm kregen?
+pers-f17	z3	Wer hat'n von uns 'ne Weste jekriegt?
+pers-f17	z3	Welche Leute haben bekommen Schuhe Sicherheit?
+pers-f17	z3	Arvid hat Helm von Firma oder nicht?
+pers-f17	z3	Wär het scho ä Helm übercho?
+pers-f17	z3	Wä hät dann ald en Weste kräje?
+pers-f17	z3	Wer hat'n schon Schutzsachen gekricht?
+pers-f17	z3	Kleidung für Sicherheit, wer hat bekommen was?
+pers-f38	z3	Liegen noch Handschuhe im Regal?
+ma-f23	z3	Was habe ich an Schutzkleidung bekommen?
+ma-f29	z3	Welche Ausrüstung muss ich morgen anziehen?
+pers-f7	z3	Wie viel haben wir für Schutzkleidung bezahlt?
+mat-f11	z3	Welches Werkzeug ist gerade draußen?
+mat-f4	z3	Wer hat die Bohrmaschine?
+pers-f3	z3	Was fehlt Linus, damit er raus darf?
+mat-f5	z3	Was wurde bestellt, kam aber nie an?
+pers-f35	z3	Was ist in der Akte von Cleo noch lückenhaft?
+mat-f8	z3	Welche Geräte sind kaputt?
+pers-f18	z3	Vertrag fehlt bei wem?
+pers-f18	z3	Verträge nicht unterschrieben
+pers-f18	z3	Wer hat nichts unterzeichnet?
+pers-f18	z3	Lücken bei Arbeitsverträgen
+pers-f18	z3	Fehlende Verträge Personal
+pers-f18	z3	Arbeitsvertrag von Joris da?
+pers-f18	z3	Wer arbeitet ohne Papier?
+pers-f18	z3	Vertragsstand der Leute
+pers-f18	z3	Unterschrift unterm Vertrag offen
+pers-f18	z3	Der Zoll kontrolliert morgen vielleicht, bei welchen Mitarbeitern könnten wir keinen Arbeitsvertrag vorzeigen?
+pers-f18	z3	Drei Leute haben schon angefangen, obwohl noch nichts unterschrieben war, ist das inzwischen erledigt?
+pers-f18	z3	Ich gehe die Personalakten durch und suche die, in denen der Arbeitsvertrag nicht liegt.
+pers-f18	z3	Vor der ersten Lohnabrechnung muss der Vertrag da sein, bei wem ist das noch nicht so?
+pers-f18	z3	Die Verträge wurden verschickt, aber nicht alle kamen zurück, wer hat noch nicht unterschrieben?
+pers-f18	z3	Kannst du nachsehen, welche Beschäftigten bei uns noch keinen schriftlichen Vertrag haben?
+pers-f18	z3	Beim letzten Audit fehlten zwei Verträge, ist das jetzt vollständig oder gibt es noch Lücken?
+pers-f18	z3	Mir geht es nur um die Arbeitsverträge, nicht um die anderen Unterlagen, bei wem fehlen sie?
+pers-f18	z3	Wenn einer kündigen will, brauchen wir seinen Vertrag, haben wir den wirklich von allen?
+pers-f18	z3	Wie viele Leute beschäftigen wir gerade, ohne dass etwas Schriftliches vorliegt, und wer ist das?
+pers-f18	z3	äh wer hat denn noch kein vertrag
+pers-f18	z3	ja hallo ähm bei welchen leuten fehlt der arbeitsvertrag
+pers-f18	z3	du sag ma die verträge sind die alle zurück
+pers-f18	z3	also äh ohne vertrag wer is das
+pers-f18	z3	hör ma hat die alba schon unterschrieben also den arbeitsvertrag und wer noch nich
+pers-f18	z3	moment ähm zwei verträge fehlen noch glaub ich von wem
+pers-f18	z3	ja und der neue hat der schon n vertrag
+pers-f18	z3	guck ma eben bei wem kein vertrag in der akte is
+pers-f18	z3	äh arbeitsverträge die fehlen bitte
+pers-f18	z3	sach ma arbeitet da einer schwarz oder ham alle n vertrag
+pers-f18	z3	Bei wem fehlt dr Vertrag no?
+pers-f18	z3	Wer hod'n no koan Vertrag ned?
+pers-f18	z3	Wokeen hett noch keen Verdrag?
+pers-f18	z3	Wer hat'n noch keen Vertrach?
+pers-f18	z3	Vertrag nicht da von welche Leute?
+pers-f18	z3	Kollege arbeiten, aber nicht unterschreiben Vertrag, wer?
+pers-f18	z3	Wär het no kei Vertrag?
+pers-f18	z3	Wä hät dann noch keine Verdraach?
+pers-f18	z3	Wer hat'n noch keen Vertrag bei uns?
+pers-f18	z3	Papier von Arbeit mit Firma, wer hat nicht?
+pers-f35	z3	Welche Dokumente fehlen Piet noch in der Personalakte?
+pers-f10	z3	Wen haben wir letzten Monat eingestellt?
+lohn-f17	z3	Bei wem ist kein Stundenlohn eingetragen?
+dok-f2	z3	Wo finde ich den Mietvertrag von Testdorf?
+pers-f22	z3	Wer hat uns noch keinen Krankenschein gegeben?
+frei-f7	z3	Bei wem steht kein Telefon drin?
+pers-f15	z3	Ab wann gilt der Vertrag von Oda, also seit wann ist sie hier?
+pers-f2	z3	Wer ist wegen fehlender Papiere blockiert?
+fz-f12	z3	Haben alle Autos eine Versicherung?
+pers-f23	z3	Wessen Bild fehlt in der App?
+pers-f19	z3	Krankenstand diesen Monat
+pers-f19	z3	Krankheitstage gesamt?
+pers-f19	z3	Wie viele Tage krank insgesamt?
+pers-f19	z3	Fehltage der Belegschaft
+pers-f19	z3	Krankentage Dezember
+pers-f19	z3	Kranktage 2026 bitte
+pers-f19	z3	Summe aller Krankmeldungstage
+pers-f19	z3	Krankheitsquote?
+pers-f19	z3	Wie oft krank im Team?
+pers-f19	z3	Ausgefallene Tage durch Krankheit
+pers-f19	z3	Es fühlt sich so an, als wäre ständig jemand krank, wie viele Tage sind uns dadurch in diesem Jahr verloren gegangen?
+pers-f19	z3	Für die Statistik der Geschäftsführung brauche ich alle Krankheitstage der Firma im letzten Quartal zusammengezählt.
+pers-f19	z3	War der November wirklich so schlimm mit der Grippe, oder täuscht das, wie viele Fehltage hatten wir?
+pers-f19	z3	Bitte keine Namen, mir reicht die Gesamtzahl der Tage, an denen Leute krank waren.
+pers-f19	z3	Ich möchte dieses Jahr mit dem letzten vergleichen, wie viele Krankentage sind es bis jetzt?
+pers-f19	z3	Die Krankenkasse bietet ein Programm an und fragt, wie hoch unser Krankenstand ist, was sage ich?
+pers-f19	z3	Wenn man alle Mitarbeiter zusammennimmt, auf wie viele kranke Tage kommen wir im Schnitt?
+pers-f19	z3	Wie stark hat uns die Erkältungswelle getroffen, also wie viele Arbeitstage fielen wegen Krankheit aus?
+pers-f19	z3	Sag mir bitte, wie viele Tage die gesamte Mannschaft seit Januar krankgeschrieben war.
+pers-f19	z3	Bevor ich über Ersatzleute rede, will ich wissen, wie viele Krankheitstage wir üblicherweise im Monat haben.
+pers-f19	z3	äh wie viele kranktage hatten wir denn diesen monat
+pers-f19	z3	ja hallo ähm der krankenstand wie is der
+pers-f19	z3	du sag ma warn das viele kranke tage im november
+pers-f19	z3	also äh krankheitstage zusammen alle leute
+pers-f19	z3	hör ma wie viel tage sind ausgefallen wegen krank
+pers-f19	z3	moment ähm über hundert tage krank dieses jahr oder weniger
+pers-f19	z3	ja und im letzten quartal wie viele kranke tage
+pers-f19	z3	guck ma eben wie viel krank war insgesamt
+pers-f19	z3	äh fehltage wegen krankheit die summe
+pers-f19	z3	sach ma wie krank sind wir eigentlich als firma
+pers-f19	z3	Wia viel Kranketag hen mr ghet?
+pers-f19	z3	Wia vui Krankheitstog hamma'n ghabt?
+pers-f19	z3	Woveel Krankendaag harrn wi?
+pers-f19	z3	Wie ville Krankentage hatten wa'n?
+pers-f19	z3	Alle Leute krank wie viel Tage zusammen?
+pers-f19	z3	Diese Monat viel krank, wie viele Tag?
+pers-f19	z3	Wie vil Chranktäg hämmer gha?
+pers-f19	z3	Wie vill Krankheitsdäch hatte mer dann?
+pers-f19	z3	Wie viele Krankheitstage hatten mer'n?
+pers-f19	z3	Krank Tage Firma Zahl bitte?
+pers-f32	z3	Wie lange war Piet dieses Jahr krank?
+wi-f36	z3	Wie hat sich der Krankenstand Monat für Monat entwickelt?
+plan-f27	z3	Wie viele Schichten sind bei uns ausgefallen?
+pers-f22	z3	Von wem fehlt uns noch das Attest?
+ma-f42	z3	Wie viele Tage habe ich dieses Jahr krank gemacht?
+pers-f34	z3	Wie viel Urlaub hatte Alba schon?
+lohn-f25	z3	Muss bei Enno jetzt schon die Krankenkasse zahlen?
+plan-f8	z3	Wer ist nächste Woche krank oder im Urlaub?
+qm-f10	z3	Hatten wir Arbeitsunfälle?
+plan-f13	z3	Wie viele Schichten waren es letzten Monat?
+pers-f20	z3	Unbezahlter Urlaub bei wem?
+pers-f20	z3	Freistellung ohne Lohn?
+pers-f20	z3	Wer pausiert unbezahlt?
+pers-f20	z3	Unbezahlt frei, Liste
+pers-f20	z3	Freigestellt ohne Geld
+pers-f20	z3	Wer bekommt gerade nichts?
+pers-f20	z3	Sonderurlaub ohne Bezahlung
+pers-f20	z3	Unbezahlte Tage Dezember
+pers-f20	z3	Wer ist auf eigene Kosten weg?
+pers-f20	z3	Ohne Entgelt freigestellt
+pers-f20	z3	Beim Lohnlauf darf ich für diese Tage nichts zahlen, also sag mir bitte, wer unbezahlt freigestellt ist.
+pers-f20	z3	Einer hat gefragt, ob er drei Monate ohne Bezahlung aussetzen kann, gibt es bei uns schon solche Fälle?
+pers-f20	z3	Mir geht es nicht um den normalen Urlaub, sondern um die Leute, die in der Zeit kein Geld bekommen.
+pers-f20	z3	Bevor ich die Krankenkasse informiere, muss ich wissen, wer länger als einen Monat unbezahlt frei hat.
+pers-f20	z3	Alba hatte ihren Urlaub schon aufgebraucht und ist trotzdem weg, läuft das bei ihr unbezahlt und bei wem noch?
+pers-f20	z3	Für die Meldung zur Sozialversicherung brauche ich alle mit unbezahlter Freistellung.
+pers-f20	z3	Kannst du mir die Abwesenheiten zeigen, bei denen kein Lohn gezahlt wird?
+pers-f20	z3	Wer von den Kollegen hat sich eine Auszeit genommen, ohne dass wir weiterzahlen?
+pers-f20	z3	Ich sehe viele Abwesende, aber welche davon haben eine Freistellung ohne Entgelt?
+pers-f20	z3	Gibt es in diesem Monat jemanden, dem wir freie Tage nicht vergüten?
+pers-f20	z3	äh wer hat denn grad unbezahlt frei
+pers-f20	z3	ja hallo ähm unbezahlter urlaub wer is das im moment
+pers-f20	z3	du sag ma wer is weg und kriegt kein geld dafür
+pers-f20	z3	also äh freistellung ohne lohn die namen
+pers-f20	z3	hör ma hat da einer unbezahlt genommen
+pers-f20	z3	moment ähm zwei leute sind unbezahlt daheim wer war das
+pers-f20	z3	ja und im januar is da wer unbezahlt weg
+pers-f20	z3	guck ma eben welche tage nich bezahlt werden bei wem
+pers-f20	z3	äh unbezahlte freistellungen bitte alle
+pers-f20	z3	sach ma wer macht grad pause ohne bezahlung
+pers-f20	z3	Wer hot ohbezahlt frei?
+pers-f20	z3	Wer hod'n unbezoid frei?
+pers-f20	z3	Wokeen hett frie ahn Geld?
+pers-f20	z3	Wer hat'n unbezahlt frei jenommen?
+pers-f20	z3	Kollege frei aber kein Geld, wer?
+pers-f20	z3	Welche Leute Urlaub ohne bezahlen?
+pers-f20	z3	Wär het unbezahlt frei?
+pers-f20	z3	Wä hät dann unbezahlt frei?
+pers-f20	z3	Wer hat'n grade unbezahlten Urlaub?
+pers-f20	z3	Nicht arbeiten, nicht Lohn, welche Person?
+plan-f2	z3	Wer hat am Mittwoch frei?
+pers-f33	z3	Wer wartet auf eine Antwort zu seinem Urlaub?
+ma-f19	z3	Wann habe ich das nächste Mal frei?
+pers-f5	z3	Wie viele Urlaubstage bleiben Joris?
+lohn-f16	z3	Wessen Abrechnung ist noch nicht freigegeben?
+plan-f8	z3	Welche Leute sind nächste Woche weg?
+lohn-f3	z3	Warum bekommt Ben noch keine Abrechnung?
+nb-f1	z3	Wer hat am längsten keine Schicht mehr gehabt?
+pers-f21	z3	Ausgetretene Mitarbeiter?
+pers-f21	z3	Kündigungen 2026
+pers-f21	z3	Ehemalige zeigen
+pers-f21	z3	Abgänge im Herbst
+pers-f21	z3	Wer hat aufgehört?
+pers-f21	z3	Austritte dieses Quartal
+pers-f21	z3	Wen haben wir verloren?
+pers-f21	z3	Nicht mehr bei uns
+pers-f21	z3	Letzte Austritte bitte
+pers-f21	z3	Bevor ich die Zugänge sperre, brauche ich alle Personen, die seit dem Sommer nicht mehr für uns arbeiten.
+pers-f21	z3	Im Plan taucht noch ein Name auf, den keiner mehr kennt, ist der überhaupt noch beschäftigt und wer ist sonst noch gegangen?
+pers-f21	z3	Für die Arbeitszeugnisse muss ich wissen, wer uns in den letzten drei Monaten verlassen hat.
+pers-f21	z3	Die Fluktuation interessiert die Geschäftsführung, welche Mitarbeiter sind dieses Jahr ausgeschieden?
+pers-f21	z3	Kannst du mir die nennen, deren Arbeitsverhältnis schon beendet ist?
+pers-f21	z3	Ich will die Schutzkleidung zurückfordern, dafür brauche ich die Namen der Leute, die aufgehört haben.
+pers-f21	z3	Mir fehlt der Überblick, wer inzwischen gekündigt wurde und wer von selbst gegangen ist.
+pers-f21	z3	Vor Weihnachten sollen alle Ehemaligen eine Karte bekommen, wer gehört da dazu?
+pers-f21	z3	Wer steht zwar noch in den alten Listen, ist aber längst nicht mehr angestellt?
+pers-f21	z3	Das Lohnbüro meldet die Abgänge am Monatsende, wen betrifft das diesmal?
+pers-f21	z3	äh wer is denn alles nich mehr bei uns
+pers-f21	z3	ja hallo ähm wer hat gekündigt in letzter zeit
+pers-f21	z3	du sag ma die leute die gegangen sind wie heißen die
+pers-f21	z3	also äh austritte dieses jahr bitte
+pers-f21	z3	hör ma arbeitet der noch hier oder is der raus und wer noch
+pers-f21	z3	moment ähm drei leute sind weg glaub ich welche warn das
+pers-f21	z3	ja und im oktober wer hat da aufgehört
+pers-f21	z3	guck ma eben wer ausgetreten is
+pers-f21	z3	äh liste mit den ehemaligen
+pers-f21	z3	sach ma wer hat denn alles hingeschmissen
+pers-f21	z3	Wer isch nemme bei ons?
+pers-f21	z3	Wer is'n nimma bei uns?
+pers-f21	z3	Wokeen is nich mehr bi uns?
+pers-f21	z3	Wer is'n nich mehr bei uns, wa?
+pers-f21	z3	Welche Kollege weg aus Firma?
+pers-f21	z3	Leute fertig mit Arbeit hier, wer?
+pers-f21	z3	Wär isch nümme bi üs?
+pers-f21	z3	Wä es dann nit mih bei uns?
+pers-f21	z3	Wer is'n ni mehr bei uns?
+pers-f21	z3	Kollege nicht mehr arbeiten, Name geben?
+pers-f10	z3	Welche Leute sind neu dazugekommen?
+pers-f15	z3	In welchem Jahr hat Linus bei uns begonnen?
+pers-f2	z3	Wer ist im Moment für Einsätze gesperrt?
+nb-f1	z3	Wer hatte schon am längsten keinen Einsatz?
+unt-f8	z3	Wer verlässt diese Woche seine Unterkunft?
+sys-f6	z3	Wie viele Leute haben ein Konto in der App?
+pers-f20	z3	Wer hat gerade eine unbezahlte Auszeit?
+pers-f18	z3	Von wem fehlt die Unterschrift auf dem Arbeitsvertrag?
+frei-f5	z3	Bei welchem Auftrag sind wir Ende des Monats raus?
+pers-f22	z3	Krankenschein fehlt von wem?
+pers-f22	z3	Attest noch offen
+pers-f22	z3	Ohne AU krank?
+pers-f22	z3	Fehlende Krankschreibungen
+pers-f22	z3	Wer schuldet uns ein Attest?
+pers-f22	z3	AU nicht eingereicht
+pers-f22	z3	Bescheinigung vom Arzt offen
+pers-f22	z3	Krank ohne Nachweis
+pers-f22	z3	Krankmeldung ohne Schein
+pers-f22	z3	Welche Atteste fehlen?
+pers-f22	z3	Vier Leute waren letzte Woche krank, aber auf meinem Tisch liegen nur zwei Bescheinigungen, wer hat keine abgegeben?
+pers-f22	z3	Ohne ärztlichen Nachweis zahlen wir nicht weiter, also bei welchen Krankmeldungen fehlt er noch?
+pers-f22	z3	Bevor ich die Leute anschreibe, sag mir bitte, wer krank war und keinen Zettel vom Doktor geschickt hat.
+pers-f22	z3	Ab dem dritten Tag muss etwas Schriftliches da sein, bei wem ist diese Frist überschritten?
+pers-f22	z3	Das Lohnbüro wartet auf die Atteste vom Dezember, welche sind noch nicht da?
+pers-f22	z3	Mir geht es nur um die Kranken ohne Bescheinigung, die anderen habe ich schon abgelegt.
+pers-f22	z3	Kannst du die Krankmeldungen durchsehen und mir sagen, wo der Nachweis vom Arzt fehlt?
+pers-f22	z3	Einer hat am Telefon gesagt, er schickt das Attest nach, ist es gekommen, und bei wem fehlt es noch?
+pers-f22	z3	Der Prüfer möchte zu jeder Krankheit einen Beleg sehen, wo können wir keinen vorlegen?
+pers-f22	z3	Wen muss ich noch daran erinnern, seine Krankschreibung hochzuladen?
+pers-f22	z3	äh wer hat denn seinen krankenschein noch nich geschickt
+pers-f22	z3	ja hallo ähm bei wem fehlt das attest
+pers-f22	z3	du sag ma wer war krank und hat nix abgegeben
+pers-f22	z3	also äh au fehlt bei welchen leuten
+pers-f22	z3	hör ma der dario war doch krank is da n zettel da und bei wem nich
+pers-f22	z3	moment ähm drei krankmeldungen ohne schein welche sind das
+pers-f22	z3	ja und vom arzt die sachen ham wir da alle
+pers-f22	z3	guck ma eben wer noch ne krankschreibung nachreichen muss
+pers-f22	z3	äh fehlende atteste bitte
+pers-f22	z3	sach ma wer hat sich krankgemeldet ohne schein
+pers-f22	z3	Bei wem fehlt dr Krankeschei?
+pers-f22	z3	Wer hod'n sein Krankenschein no ned brocht?
+pers-f22	z3	Wokeen hett den Krankenschien noch nich schickt?
+pers-f22	z3	Von wem fehlt'n der jelbe Schein?
+pers-f22	z3	Kollege krank, aber kein Papier Doktor, wer?
+pers-f22	z3	Welche Leute nicht geben Krankenschein?
+pers-f22	z3	Wär het s'Arztzügnis no nid brocht?
+pers-f22	z3	Wä hät dann singe Krankesching noch nit jescheck?
+pers-f22	z3	Von wem fehlt'n noch der Krankenschein?
+pers-f22	z3	Papier von Arzt fehlt, welche Person?
+ma-f90	z3	Wann muss mein Attest spätestens bei euch sein?
+ma-f15	z3	Ich bin krank und kann heute nicht kommen
+pers-f32	z3	Wie viele Krankheitstage hat Dario?
+pers-f19	z3	Wie viele Krankentage hatten wir im November zusammen?
+pers-f1	z3	Welche Arztuntersuchungen laufen demnächst ab?
+pers-f35	z3	Welche Zettel fehlen noch in Enno seiner Akte?
+fuel-f2	z3	Welche Tankquittungen fehlen uns noch?
+lohn-f7	z3	Welche Belege braucht der Lohn noch, bevor abgerechnet wird?
+lohn-f25	z3	Bekommt Piet noch Lohnfortzahlung?
+ln-f10	z3	Wer muss mir noch den Leistungsnachweis schicken?
+pers-f23	z3	Profilbild fehlt?
+pers-f23	z3	Ohne Foto wer?
+pers-f23	z3	Graue Köpfe im Profil
+pers-f23	z3	Fehlende Mitarbeiterfotos
+pers-f23	z3	Bild fehlt bei wem?
+pers-f23	z3	Wer ist nur Initialen?
+pers-f23	z3	Leere Profilbilder
+pers-f23	z3	Kein Passbild hochgeladen
+pers-f23	z3	Fotos unvollständig?
+pers-f23	z3	Mitarbeiter ohne Bild
+pers-f23	z3	Für die neuen Firmenausweise brauche ich von jedem ein Bild, bei welchen Leuten haben wir noch keines?
+pers-f23	z3	In der Liste sehe ich bei manchen nur Buchstaben statt eines Gesichts, wer ist das alles?
+pers-f23	z3	Der Fotograf kommt am Dienstag, wen soll ich zu ihm schicken, weil noch kein Foto hinterlegt ist?
+pers-f23	z3	Wenn der Kunde die Leute am Tor am Bild erkennen soll, müssen alle eins haben, wer hat noch keins?
+pers-f23	z3	Kannst du nachsehen, welche Kollegen ihr Porträt noch nicht hochgeladen haben?
+pers-f23	z3	Ich finde es schöner, wenn man die Gesichter sieht, bei wem fehlt das denn noch?
+pers-f23	z3	Bevor ich die Teamseite freigebe, sollen alle ein Bild haben, also wer muss noch eines schicken?
+pers-f23	z3	Mir hat Cleo eben ihr Foto gegeben, von wem brauchen wir sonst noch eins?
+pers-f23	z3	Bei den Neuen ist das Bild oft leer, wie sieht es im ganzen Betrieb aus und wer ist betroffen?
+pers-f23	z3	Sag mir bitte alle, die im System ohne Gesicht dastehen.
+pers-f23	z3	äh wer hat denn noch kein foto drin
+pers-f23	z3	ja hallo ähm bei wem fehlt das bild im profil
+pers-f23	z3	du sag ma welche leute ham da nur so n grauen kreis
+pers-f23	z3	also äh profilfotos die fehlen
+pers-f23	z3	hör ma von wem brauch ich noch n foto
+pers-f23	z3	moment ähm sieben ohne bild wer is das
+pers-f23	z3	ja und die bilder sind die jetz alle da oder fehlt noch wer
+pers-f23	z3	guck ma eben wer kein gesicht hat in der app
+pers-f23	z3	äh fotos von mitarbeitern wo fehlts
+pers-f23	z3	sach ma wer hat sein bild noch nich hochgeladen
+pers-f23	z3	Wer hot no koi Bild em Profil?
+pers-f23	z3	Wer hod'n no koa Foto drin?
+pers-f23	z3	Wokeen hett noch keen Bild in't Profil?
+pers-f23	z3	Wer hat'n noch keen Foto drinne?
+pers-f23	z3	Kollege ohne Foto in App, wer?
+pers-f23	z3	Bild von Gesicht nicht da, welche Leute?
+pers-f23	z3	Wär het no kes Foto im Profil?
+pers-f23	z3	Wä hät dann noch kein Foto em Profil?
+pers-f23	z3	Wer hat'n noch keen Bild drin?
+pers-f23	z3	Foto nicht geben, welche Person?
+frei-f7	z3	Bei wem ist das Telefonfeld leer?
+dok-f6	z3	Welche Bilder sind noch nirgends zugeordnet?
+dok-f7	z3	Welche Fotos wurden heute hochgeladen?
+pers-f35	z3	Was muss in Dario seine Akte noch rein?
+sys-f20	z3	Hat Oda ein eigenes Konto?
+pers-f18	z3	Wer hat seinen Arbeitsvertrag nicht zurückgeschickt?
+pers-f10	z3	Wer ist seit diesem Monat dabei?
+ma-f10	z3	Wie lade ich mein Bild in der App hoch?
+dok-f2	z3	Wo finde ich das Foto von der Baustelle Testdorf?
+nb-f14	z3	Welche Felder sind noch leer?
+pers-f30	z3	Wo wohnt Enno?
+pers-f30	z3	Anschrift Alba
+pers-f30	z3	Adresse von Linus bitte
+pers-f30	z3	Piets Postleitzahl?
+pers-f30	z3	Wohnort Cleo
+pers-f30	z3	Hausnummer von Dario?
+pers-f30	z3	Joris, welche Straße?
+pers-f30	z3	Bens Zuhause?
+pers-f30	z3	Postanschrift Oda
+pers-f30	z3	Heimatadresse Arvid
+pers-f30	z3	Ich schicke Alba die Lohnunterlagen per Post, wohin genau muss der Umschlag?
+pers-f30	z3	Piet hat sein Auto nicht da und ich hole ihn morgen ab, zu welchem Haus muss ich fahren?
+pers-f30	z3	Linus ist umgezogen, steht bei uns schon die neue Anschrift oder noch die alte?
+pers-f30	z3	Für die Fahrgemeinschaft will ich wissen, aus welchem Ort Joris morgens losfährt, also wo er gemeldet ist.
+pers-f30	z3	Der Blumenstrauß für Cleo soll heute noch raus, wie lautet ihre Adresse?
+pers-f30	z3	Auf dem Vertrag von Dario fehlt die Straße, kannst du mir seine vollständige Anschrift geben?
+pers-f30	z3	Oda fragt, ob wir ihre richtige Adresse haben, was steht denn bei ihr drin?
+pers-f30	z3	Enno bekommt ein Einschreiben, dafür brauche ich Straße, Hausnummer und Ort.
+pers-f30	z3	Ben wohnt doch irgendwo in der Nähe von Musterstadt, wo genau?
+pers-f30	z3	Kannst du mir sagen, in welcher Stadt Arvid lebt und welche Straße eingetragen ist?
+pers-f30	z3	äh wo wohnt denn der enno
+pers-f30	z3	ja hallo ähm die adresse von der cleo bitte
+pers-f30	z3	du sag ma welche straße war das beim linus
+pers-f30	z3	also äh anschrift piet mit postleitzahl
+pers-f30	z3	hör ma wo muss ich hin wenn ich den joris abhole
+pers-f30	z3	moment ähm die alba wohnt die noch in testdorf
+pers-f30	z3	ja und vom dario die adresse auch
+pers-f30	z3	guck ma eben was bei oda als adresse drinsteht
+pers-f30	z3	äh ben hausnummer sieben oder siebzehn wie war das
+pers-f30	z3	sach ma wo is der arvid zu hause
+pers-f30	z3	Wo wohnt'n dr Linus?
+pers-f30	z3	Wo wohnt'n da Ben?
+pers-f30	z3	Wo wahnt Enno?
+pers-f30	z3	Wo wohnt'n die Oda eijentlich?
+pers-f30	z3	Haus von Dario wo ist?
+pers-f30	z3	Ich bringen Papier zu Cleo, welche Straße?
+pers-f30	z3	Wo wohnt dr Joris?
+pers-f30	z3	Wo wonnt dann dä Piet?
+pers-f30	z3	Wo wohnt'n der Arvid?
+pers-f30	z3	Alba Adresse geben bitte?
+pers-f11	z3	Wie lautet die Telefonnummer von Linus?
+unt-f3	z3	In welcher Unterkunft ist Enno gerade?
+plan-f14	z3	Wie heißt die Straße der Baustelle Beispielhausen?
+unt-f11	z3	Welche Anschrift hat die Pension in Probeheim?
+fg-f1	z3	Von welchem Ort startet morgen welcher Fahrer?
+fg-f22	z3	Wie viele Kilometer sind es von Testdorf bis zur Baustelle?
+unt-f23	z3	Mit wem teilt sich Piet das Zimmer?
+ma-f7	z3	In welchem Haus schlafe ich nächste Woche?
+unt-f20	z3	Wo genau liegt das Haus in Modellingen?
+plan-f45	z3	An welcher Stelle sammeln wir uns in Übungstal?
+pers-f31	z3	Was läuft bei Piet ab?
+pers-f31	z3	Albas Scheine, bald fällig?
+pers-f31	z3	Linus Befähigungen gültig bis?
+pers-f31	z3	Ennos Untersuchung noch lange?
+pers-f31	z3	Odas Papiere bald alt?
+pers-f31	z3	Ben, was verfällt?
+pers-f31	z3	Cleo Verlängerung nötig?
+pers-f31	z3	Fristen von Dario
+pers-f31	z3	Joris, welche Ausweise enden?
+pers-f31	z3	Arvids Nachweise mit Datum
+pers-f31	z3	Piet soll im Februar auf die große Baustelle, ist bis dahin bei ihm noch alles gültig oder verfällt etwas?
+pers-f31	z3	Bevor ich Alba für drei Monate einplane, will ich wissen, welche ihrer Bescheinigungen in der Zeit auslaufen.
+pers-f31	z3	Dario hat letztes Jahr alles auf einmal gemacht, läuft bei ihm jetzt auch alles auf einmal aus?
+pers-f31	z3	Ich sitze mit Linus zusammen und wir gehen seine Papiere durch, welche muss er demnächst erneuern?
+pers-f31	z3	Die Untersuchung beim Betriebsarzt von Enno war doch vor drei Jahren, wann ist die nächste fällig?
+pers-f31	z3	Cleo hat nach ihrem Sipo-Schein gefragt, wie lange hat sie den noch und was endet sonst bei ihr?
+pers-f31	z3	Kannst du mir für Ben alle Nachweise mit nahem Ablaufdatum nennen?
+pers-f31	z3	Joris möchte wissen, um welche seiner Scheine er sich im neuen Jahr kümmern muss.
+pers-f31	z3	Damit Oda nicht wieder gesperrt wird: Welche von ihren Unterlagen werden bald ungültig?
+pers-f31	z3	Nur für Arvid bitte, nicht für alle: Was ist bei ihm in den nächsten Wochen dran?
+pers-f31	z3	äh was läuft denn beim piet bald ab
+pers-f31	z3	ja hallo ähm die alba welche scheine muss die neu machen
+pers-f31	z3	du sag ma beim enno is da was bald ungültig
+pers-f31	z3	also äh nachweise von linus die demnächst enden
+pers-f31	z3	hör ma hat der ben seinen schein noch lang
+pers-f31	z3	moment ähm die oda der ihre untersuchung läuft die im januar aus
+pers-f31	z3	ja und beim dario was steht da an zum verlängern
+pers-f31	z3	guck ma eben was bei cleo bald abläuft
+pers-f31	z3	äh joris seine papiere welche werden schlecht
+pers-f31	z3	sach ma muss der arvid bald irgendwas erneuern
+pers-f31	z3	Was lauft beim Piet bald ab?
+pers-f31	z3	Wos laaft'n bei da Oda boid o?
+pers-f31	z3	Wat löppt bi Enno bald ut?
+pers-f31	z3	Wat looft'n bei Alba demnächst ab?
+pers-f31	z3	Dario welche Papier bald nicht mehr gut?
+pers-f31	z3	Linus Ausweis Ende wann, neu machen was?
+pers-f31	z3	Was lauft bim Ben bald ab?
+pers-f31	z3	Wat läuf dann beim Joris bald av?
+pers-f31	z3	Was läuft'n bei der Cleo bald ab?
+pers-f31	z3	Arvid Schein bald alt, welche?
+pers-f1	z3	Bei wem läuft in nächster Zeit etwas aus?
+pers-f3	z3	Warum darf Joris nicht eingeplant werden?
+pers-f35	z3	Welche Papiere hat Cleo nie abgegeben?
+fz-f4	z3	Bei wem wird der Führerschein demnächst ungültig?
+ma-f14	z3	Welcher von meinen Nachweisen endet bald?
+pers-f8	z3	Wann hat Piet seinen Lehrgang hinter sich?
+pers-f15	z3	Wann war Bens erster Arbeitstag?
+pers-f5	z3	Verfällt bei Oda Urlaub, also wie viel hat sie noch übrig?
+fz-f3	z3	Welches Auto muss demnächst zum TÜV?
+pers-f37	z3	Hat Arvid seine Jahresunterweisung schon hinter sich?
+pers-f32	z3	Albas Krankentage?
+pers-f32	z3	Wie lange war Ben krank?
+pers-f32	z3	Fehltage von Joris wegen Krankheit
+pers-f32	z3	Dario, wie oft krank?
+pers-f32	z3	Ennos Krankheitstage 2026
+pers-f32	z3	Piet krank, Anzahl Tage?
+pers-f32	z3	Krankheitszeit von Cleo
+pers-f32	z3	Oda dieses Jahr krank?
+pers-f32	z3	Linus Ausfalltage krank
+pers-f32	z3	Arvid krank seit wann?
+pers-f32	z3	Für das Gespräch mit Ben nächste Woche brauche ich die Zahl seiner Krankheitstage in diesem Jahr.
+pers-f32	z3	Oda war im Herbst länger weg, wie viele Tage sind bei ihr wegen Krankheit eingetragen?
+pers-f32	z3	Ab sechs Wochen müssen wir ein Gespräch anbieten, hat Dario diese Grenze mit seinen Krankentagen erreicht?
+pers-f32	z3	Ich habe das Gefühl, dass Joris jeden Monat einmal krank ist, stimmt das, wie viele Tage waren es?
+pers-f32	z3	Die Krankenkasse fragt nach Enno, von wann bis wann und wie lange war er arbeitsunfähig?
+pers-f32	z3	Bei Alba kommt mir die Zahl zu hoch vor, wie viele kranke Tage hat sie wirklich?
+pers-f32	z3	Kannst du mir für Linus zusammenrechnen, wie viele Tage er seit Januar krankgeschrieben war?
+pers-f32	z3	Piet meint, er sei dieses Jahr nur zweimal krank gewesen, was steht bei uns?
+pers-f32	z3	Bevor ich Cleo die Prämie zusage, möchte ich sehen, wie viele Tage sie krank gefehlt hat.
+pers-f32	z3	Nicht der Urlaub, nur die Krankheit: Wie viele Tage kommen bei Arvid zusammen?
+pers-f32	z3	äh wie viele tage war denn der ben krank
+pers-f32	z3	ja hallo ähm die oda wie lang war die krank dieses jahr
+pers-f32	z3	du sag ma kranktage vom enno bitte
+pers-f32	z3	also äh joris wie oft hat der gefehlt wegen krank
+pers-f32	z3	hör ma war der dario mehr wie zehn tage krank
+pers-f32	z3	moment ähm bei alba sinds zwölf oder dreizehn kranke tage
+pers-f32	z3	ja und die cleo wie viele tage krank im dezember
+pers-f32	z3	guck ma eben wie lange der linus krank war
+pers-f32	z3	äh piet krankheitstage im ganzen jahr
+pers-f32	z3	sach ma wie viel war der arvid eigentlich krank
+pers-f32	z3	Wia viel Däg war dr Ben krank?
+pers-f32	z3	Wia vui Dog war'n da Joris krank?
+pers-f32	z3	Woveel Daag weer Enno krank?
+pers-f32	z3	Wie ville Tage war'n die Alba krank?
+pers-f32	z3	Dario krank wie viel Tage bis jetzt?
+pers-f32	z3	Oda viel krank dieses Jahr, Zahl?
+pers-f32	z3	Wie vil Täg isch dr Piet chrank gsi?
+pers-f32	z3	Wie vill Dach wor dann dat Cleo krank?
+pers-f32	z3	Wie viele Tage war'n der Linus krank?
+pers-f32	z3	Arvid nicht arbeiten weil krank, wie viel Tag?
+pers-f19	z3	Wie viele Krankheitstage gab es in der ganzen Firma?
+pers-f34	z3	Wie viele Tage Urlaub hatte Ben in diesem Jahr schon?
+pers-f22	z3	Fehlt von jemandem noch die Krankschreibung?
+ma-f42	z3	Wie lange war ich dieses Jahr krankgeschrieben?
+lohn-f25	z3	Ist Dario schon aus der Lohnfortzahlung raus?
+plan-f9	z3	Wie oft hatte Enno diesen Monat Nachtschicht?
+pers-f5	z3	Was hat Alba noch an Urlaub gut?
+nb-f3	z3	Wie oft hat Joris im Hotel geschlafen?
+plan-f40	z3	Wie viele Stunden hat Cleo im November geschafft?
+wi-f36	z3	In welchem Monat war der Krankenstand am höchsten?
+pers-f33	z3	Urlaub noch nicht genehmigt
+pers-f33	z3	Ferienwünsche ohne Antwort
+pers-f33	z3	Urlaubsgesuche im Januar?
+pers-f33	z3	Unentschiedene Urlaube
+pers-f33	z3	Welche Urlaube genehmigen?
+pers-f33	z3	Urlaubsantrag von wem?
+pers-f33	z3	Wartende Urlaubsanträge
+pers-f33	z3	Urlaub Sommer, Anträge?
+pers-f33	z3	Bevor ich den Plan für Februar anfange, muss ich über die Urlaubsanträge entscheiden, welche liegen denn noch da?
+pers-f33	z3	Einer hat mich im Flur gefragt, was aus seinem Urlaub wird, wessen Anträge sind noch nicht beantwortet?
+pers-f33	z3	Zwischen den Jahren wollen bestimmt viele frei haben, welche Anträge dafür warten noch auf mich?
+pers-f33	z3	Zeig mir nur die Urlaubssachen, keine Vorschüsse und keinen Tausch, soweit sie noch nicht entschieden sind.
+pers-f33	z3	Mein Stellvertreter hat einen Teil der Urlaube schon freigegeben, welche sind noch übrig?
+pers-f33	z3	Wenn zwei am selben Tag weg wollen, muss ich einen ablehnen, also welche Urlaubswünsche stehen im Raum?
+pers-f33	z3	Kannst du mir sagen, wer Urlaub beantragt hat und noch nichts von uns gehört hat?
+pers-f33	z3	Ich möchte heute alle Urlaubsanträge abschließen, wie viele sind es und von wem?
+pers-f33	z3	Bei den Osterferien wird es eng, wer hat dafür schon einen Antrag gestellt, der noch offen ist?
+pers-f33	z3	Die Leute wollen ihre Flüge buchen, darum sag mir, bei welchen Urlaubsanträgen meine Entscheidung fehlt.
+pers-f33	z3	äh welche urlaubsanträge sind denn noch offen
+pers-f33	z3	ja hallo ähm wer will urlaub und wartet noch auf antwort
+pers-f33	z3	du sag ma muss ich noch urlaub genehmigen
+pers-f33	z3	also äh urlaub beantragt aber nich entschieden wer
+pers-f33	z3	hör ma liegt da noch urlaub rum von den leuten
+pers-f33	z3	moment ähm fünf urlaubsanträge warns gestern und heute
+pers-f33	z3	ja und für august ham da schon welche urlaub eingereicht der offen is
+pers-f33	z3	guck ma eben wessen urlaub noch nich durch is
+pers-f33	z3	äh urlaubsanträge die noch auf ja oder nein warten
+pers-f33	z3	sach ma wer hat seinen urlaub noch nich bestätigt gekriegt
+pers-f33	z3	Welle Urlaubsanträg send no offa?
+pers-f33	z3	Wer mecht'n Urlaub und wart no?
+pers-f33	z3	Wat för Urlaubsandrääg sünd noch open?
+pers-f33	z3	Wer hat'n Urlaub beantragt und noch nischt jehört?
+pers-f33	z3	Kollege möchte Urlaub, ich noch nicht sagen ja, wer?
+pers-f33	z3	Antrag für Ferien warten welche?
+pers-f33	z3	Welli Ferieaträg sind no offe?
+pers-f33	z3	Wat sin dann noch för Urlaubsandräg offe?
+pers-f33	z3	Welche Urlaubsanträge sin'n noch offen?
+pers-f33	z3	Leute fragen Urlaub, keine Antwort, zeigen bitte?
+pers-f6	z3	Welche Anträge aller Art warten noch auf eine Entscheidung?
+ma-f26	z3	Hat jemand meinen Urlaub schon genehmigt?
+plan-f8	z3	Wer hat nächste Woche frei genommen?
+pers-f5	z3	Reichen Albas Tage noch für zwei Wochen?
+pers-f34	z3	Wie viele Tage Urlaub sind bei Dario schon weg?
+pers-f20	z3	Wer macht gerade unbezahlt Pause?
+fuel-f1	z3	Welche Tankanfragen warten auf mich?
+sm-f17	z3	Welche Sachen warten auf meine Freigabe?
+zw-f1	z3	Was hat Wily vorbereitet und wartet auf mein Okay?
+nb-f6	z3	Wie viele Anträge habe ich heute freigegeben?
+pers-f34	z3	Bens verbrauchte Tage
+pers-f34	z3	Urlaub bisher bei Enno
+pers-f34	z3	Wie viel hatte Cleo schon?
+pers-f34	z3	Joris Urlaubstage weg?
+pers-f34	z3	Piet schon im Urlaub gewesen?
+pers-f34	z3	Verbrauchter Urlaub Linus
+pers-f34	z3	Albas Urlaub bis heute
+pers-f34	z3	Dario, Tage genommen?
+pers-f34	z3	Arvid Urlaub 2026 genutzt?
+pers-f34	z3	Joris sagt, er hätte dieses Jahr kaum frei gehabt, wie viele Urlaubstage hat er tatsächlich genommen?
+pers-f34	z3	Für die Abrechnung beim Austritt brauche ich, wie viele Tage Linus seit Januar im Urlaub war.
+pers-f34	z3	Cleo war im Mai und im August weg, wie viele Tage macht das zusammen?
+pers-f34	z3	Nicht der Rest, sondern das, was schon weg ist: Wie viele Tage hat Alba verbraucht?
+pers-f34	z3	Bei Enno passen die Zahlen nicht zusammen, wie viele Urlaubstage sind bei ihm bis heute gebucht und genommen?
+pers-f34	z3	Bevor ich mit Piet über den Winter rede, will ich sehen, wie viel Urlaub er in diesem Jahr schon gemacht hat.
+pers-f34	z3	Der gesetzliche Mindesturlaub muss genommen sein, wie weit ist Oda damit?
+pers-f34	z3	Kannst du mir aufzählen, wann Ben Urlaub hatte und auf wie viele Tage er damit kommt?
+pers-f34	z3	Dario hat schon dreimal frei bekommen, wie viele Urlaubstage waren das insgesamt?
+pers-f34	z3	Ich vergleiche die Kollegen miteinander, wie viele Tage war Arvid dieses Jahr in Urlaub?
+pers-f34	z3	äh wie viel urlaub hat denn die oda schon genommen
+pers-f34	z3	ja hallo ähm beim ben wie viele tage sind da weg
+pers-f34	z3	du sag ma war der enno dies jahr schon im urlaub und wie lang
+pers-f34	z3	also äh genommene tage vom linus
+pers-f34	z3	hör ma hat der joris schon zwanzig tage gehabt
+pers-f34	z3	moment ähm cleo warn das zehn oder elf urlaubstage bis jetz
+pers-f34	z3	ja und der piet wie viel hat der schon verbraucht
+pers-f34	z3	guck ma eben wie viel urlaub die alba schon hatte
+pers-f34	z3	äh dario urlaub genommen wie viel dieses jahr
+pers-f34	z3	sach ma wie oft war der arvid schon im urlaub also tage
+pers-f34	z3	Wia viel Urlaub hot d'Oda scho gnomma?
+pers-f34	z3	Wia vui Urlaub hod'n da Piet scho ghabt?
+pers-f34	z3	Woveel Urlaubsdaag hett Enno al nahmen?
+pers-f34	z3	Wie ville Urlaubstage hat'n Ben schon jenommen?
+pers-f34	z3	Dario schon wie viel Tage Urlaub gemacht?
+pers-f34	z3	Cleo Urlaub fertig, wie viele Tag war?
+pers-f34	z3	Wie vil Ferietäg het dr Linus scho bezoge?
+pers-f34	z3	Wie vill Urlaub hät dann dä Joris ald jehat?
+pers-f34	z3	Wie viel Urlaub hat'n die Alba schon genomm'n?
+pers-f34	z3	Arvid war weg Urlaub, zusammen wie viel Tage?
+pers-f5	z3	Was bleibt Linus noch an Urlaubstagen?
+pers-f32	z3	Wie viele Tage hat Joris krank gefehlt?
+ma-f6	z3	Was habe ich noch an Resturlaub?
+pers-f33	z3	Über welche Urlaube muss ich noch entscheiden?
+pers-f20	z3	Bei wem sind die freien Tage unbezahlt?
+plan-f9	z3	Wie viele Nachtschichten hatte Cleo im Dezember?
+pers-f19	z3	Wie viele Tage fiel die Mannschaft krank aus?
+plan-f17	z3	Ist Dario am Freitag im Urlaub oder frei für eine Schicht?
+ma-f26	z3	Ist mein Urlaub durchgegangen?
+pers-f15	z3	Wie lange ist Piet schon angestellt?
+pers-f35	z3	Akte Alba vollständig?
+pers-f35	z3	Ennos Unterlagen lückenhaft?
+pers-f35	z3	Was fehlt von Oda?
+pers-f35	z3	Personalakte Joris prüfen
+pers-f35	z3	Dokumente Cleo offen
+pers-f35	z3	Bens Ordner komplett?
+pers-f35	z3	Linus, welche Papiere fehlen?
+pers-f35	z3	Fehlende Unterlagen Dario
+pers-f35	z3	Arvids Akte, was noch?
+pers-f35	z3	Piet Zettel vergessen?
+pers-f35	z3	Bei der letzten Prüfung war die Akte von Alba unvollständig, haben wir inzwischen alles beisammen?
+pers-f35	z3	Ich lege gerade den Ordner von Joris an, welche Dokumente muss ich von ihm noch anfordern?
+pers-f35	z3	Oda hat gestern einen Stapel Papier abgegeben, was brauchen wir danach noch von ihr?
+pers-f35	z3	Vor dem Gespräch mit Dario möchte ich wissen, welche Unterlagen er uns noch schuldet.
+pers-f35	z3	Kannst du die Personalakte von Linus durchsehen und mir sagen, wo etwas fehlt?
+pers-f35	z3	Enno arbeitet seit Jahren hier, aber seine Akte ist angeblich dünn, was ist nicht drin?
+pers-f35	z3	Der Steuerberater will die Papiere von Cleo sehen, kann ich ihm alles geben oder fehlt ein Dokument?
+pers-f35	z3	Ben zieht in eine andere Abteilung und nimmt seine Akte mit, ist sie vollständig?
+pers-f35	z3	Bei Arvid blinkt ein Ausrufezeichen an der Akte, was stimmt da nicht?
+pers-f35	z3	Sag mir bitte, welche Nachweise und Verträge in Piets Unterlagen noch nicht abgelegt sind.
+pers-f35	z3	äh was fehlt denn noch in der akte von der alba
+pers-f35	z3	ja hallo ähm beim joris sind da alle papiere da
+pers-f35	z3	du sag ma was muss mir der enno noch bringen für die akte
+pers-f35	z3	also äh personalakte linus was is da offen
+pers-f35	z3	hör ma die oda hat die alles abgegeben für ihre akte
+pers-f35	z3	moment ähm zwei dokumente fehlen bei ben welche
+pers-f35	z3	ja und beim dario is die akte fertig
+pers-f35	z3	guck ma eben was bei cleo noch nich abgelegt is
+pers-f35	z3	äh arvid akte fehlt da der ausweis oder was
+pers-f35	z3	sach ma was brauch ich noch vom piet an unterlagen
+pers-f35	z3	Was fehlt en dr Akt vom Ben?
+pers-f35	z3	Wos fehlt'n in da Akte vo da Oda?
+pers-f35	z3	Wat fehlt in Enno sien Akte?
+pers-f35	z3	Wat fehlt'n in Albas Akte noch allet?
+pers-f35	z3	Papier von Dario alle da in Ordner?
+pers-f35	z3	Joris Akte nicht komplett, was bringen?
+pers-f35	z3	Was fählt i dr Akte vom Piet?
+pers-f35	z3	Wat fählt dann en däm Linus singer Akt?
+pers-f35	z3	Was fehlt'n in der Cleo ihrer Akte?
+pers-f35	z3	Arvid Dokument fehlt welche für Personal?
+pers-f3	z3	Was fehlt Alba, um wieder eingesetzt zu werden?
+pers-f31	z3	Welche Bescheinigung von Joris wird bald ungültig?
+dok-f1	z3	Welche Dokumente brauchen wir noch für die Baustelle Modellingen?
+pers-f18	z3	Bei welchen Leuten fehlt der unterschriebene Arbeitsvertrag?
+dok-f2	z3	Wo liegt der Ausweis von Linus?
+ma-f24	z3	Was muss ich noch alles abgeben?
+pers-f22	z3	Welche Krankschreibungen sind nicht gekommen?
+lohn-f3	z3	Was fehlt, damit ich Oda abrechnen kann?
+frei-f7	z3	Wo ist keine Rufnummer gespeichert?
+pers-f30	z3	Welche Postadresse hat Enno?
+pers-f36	z3	Nächste Schulungen?
+pers-f36	z3	Was für Kurse kommen?
+pers-f36	z3	Lehrgänge im Februar
+pers-f36	z3	Geplante Fortbildungen
+pers-f36	z3	Schulungskalender
+pers-f36	z3	Wer muss zum Kurs?
+pers-f36	z3	Anstehende Seminare
+pers-f36	z3	Schulungstermine 2027
+pers-f36	z3	Kommt bald ein Lehrgang?
+pers-f36	z3	Weiterbildung geplant?
+pers-f36	z3	Ich muss Leute aus dem Plan nehmen, wenn sie zum Lehrgang sollen, welche Kurse sind in den nächsten Wochen angesetzt?
+pers-f36	z3	Beim Bildungsträger läuft im Januar ein neuer Kurs an, haben wir dafür schon jemanden angemeldet und was steht sonst noch an?
+pers-f36	z3	Die Geschäftsführung will wissen, was wir im ersten Quartal an Weiterbildung vorhaben.
+pers-f36	z3	Bevor ich den Schulungsraum vergebe, sag mir bitte, welche Termine für Schulungen schon feststehen.
+pers-f36	z3	Zwei Kollegen haben nach einer Fortbildung gefragt, welche Angebote sind denn bei uns gerade geplant?
+pers-f36	z3	Kannst du mir die kommenden Schulungen mit Datum und Teilnehmern zeigen?
+pers-f36	z3	Wenn nächste Woche jemand auf Lehrgang ist, brauche ich Ersatz, steht da etwas im Kalender?
+pers-f36	z3	Mich interessieren nicht die laufenden Kurse, sondern die, die erst noch kommen.
+pers-f36	z3	Für das Budget brauche ich eine Übersicht, was im neuen Jahr an Schulungen auf uns zukommt.
+pers-f36	z3	Wann werden unsere Sipos das nächste Mal geschult und wer ist dafür vorgesehen?
+pers-f36	z3	äh was stehn denn für schulungen an
+pers-f36	z3	ja hallo ähm welche kurse kommen als nächstes
+pers-f36	z3	du sag ma wann is wieder ne schulung bei uns
+pers-f36	z3	also äh lehrgänge im januar welche und wer
+pers-f36	z3	hör ma muss da einer von uns auf fortbildung demnächst
+pers-f36	z3	moment ähm am zwölften is doch n kurs oder und danach
+pers-f36	z3	ja und schulungen im frühjahr ham wir da was
+pers-f36	z3	guck ma eben was an weiterbildung geplant is
+pers-f36	z3	äh die nächsten drei schulungen bitte
+pers-f36	z3	sach ma wer geht als nächstes auf lehrgang
+pers-f36	z3	Was fir Schulunga stehat a?
+pers-f36	z3	Wos fia Kurse kemman'n boid?
+pers-f36	z3	Wat för Schoolungen staht an?
+pers-f36	z3	Wat steht'n so an Schulungen an?
+pers-f36	z3	Kurs kommt bald, welche und wann?
+pers-f36	z3	Lernen für Arbeit nächste Monat, was gibt?
+pers-f36	z3	Was für Kürs chöme als Nächschts?
+pers-f36	z3	Wat steiht dann an Schulunge aan?
+pers-f36	z3	Was steh'n'n fir Schulungen an?
+pers-f36	z3	Welche Schule für Kollege kommen bald?
+pers-f8	z3	Wann ist der Kurs, der gerade läuft, zu Ende?
+ma-f28	z3	Wann ist mein Schulungstermin?
+pers-f37	z3	Wer hat die Unterweisung für dieses Jahr noch offen?
+pers-f4	z3	Welche Unterweisung fehlt noch für die Baustelle Musterstadt?
+qm-f9	z3	An welchem Tag kommt das nächste Audit?
+pers-f1	z3	Wer muss bald zur Auffrischung, weil sein Schein endet?
+pers-f12	z3	Wer hat den Erste-Hilfe-Lehrgang schon hinter sich?
+frei-f9	z3	Wann übergeben wir die nächste Wohnung?
+fz-f10	z3	Welcher Werkstatttermin kommt als Nächstes?
+pers-f13	z3	Wer im Büro meldet die Leute zu Kursen an?
+pers-f37	z3	Unterweisung noch offen, wer?
+pers-f37	z3	Jahresunterweisung säumig?
+pers-f37	z3	Wer hat nicht unterschrieben?
+pers-f37	z3	Belehrung 2026 fehlt bei wem?
+pers-f37	z3	Nicht unterwiesene Kollegen
+pers-f37	z3	Unterweisung überfällig?
+pers-f37	z3	Säumige bei der Unterweisung
+pers-f37	z3	Wer muss noch belehrt werden?
+pers-f37	z3	Unterweisungsstand gesamt
+pers-f37	z3	Hat Dario die Unterweisung gemacht?
+pers-f37	z3	Bis zum Jahresende muss jeder die Sicherheitsunterweisung bestätigt haben, wer hängt noch hinterher?
+pers-f37	z3	Ich habe die Unterweisung vor zwei Wochen verschickt, und einige haben sie bestimmt noch nicht geöffnet, wer ist das?
+pers-f37	z3	Der Sicherheitsbeauftragte will von mir die Namen derer, die noch keine Unterweisung für dieses Jahr haben.
+pers-f37	z3	Bevor ich eine Erinnerung losschicke, möchte ich sehen, wer seine Unterweisung noch machen muss.
+pers-f37	z3	Alle reden sich damit heraus, sie hätten schon unterschrieben, aber bei wem steht das Häkchen wirklich noch aus?
+pers-f37	z3	Kannst du mir auflisten, welche Mitarbeiter die Belehrung zum Arbeitsschutz noch nicht abgeschlossen haben?
+pers-f37	z3	Bei einem Unfall fragt die Berufsgenossenschaft als Erstes nach der Unterweisung, bei wem hätten wir ein Problem?
+pers-f37	z3	Wie viele der Leute sind schon durch mit der Unterweisung, und wer fehlt noch?
+pers-f37	z3	Oda und Piet haben gestern bestätigt, wer ist jetzt noch übrig?
+pers-f37	z3	Mir reicht die Liste der Namen, die sich noch nicht durch die jährliche Unterweisung geklickt haben.
+pers-f37	z3	äh wer hat denn die unterweisung noch nich gemacht
+pers-f37	z3	ja hallo ähm bei wem steht die belehrung noch aus
+pers-f37	z3	du sag ma ham jetz alle unterschrieben bei der unterweisung
+pers-f37	z3	also äh jahresunterweisung wer fehlt da noch
+pers-f37	z3	hör ma hat der joris die unterweisung schon durch und wer nich
+pers-f37	z3	moment ähm sechs leute fehlen noch bei der unterweisung wer
+pers-f37	z3	ja und die sicherheitsbelehrung sind da alle fertig
+pers-f37	z3	guck ma eben wen ich noch erinnern muss wegen unterweisung
+pers-f37	z3	äh nich unterwiesen wer is das alles
+pers-f37	z3	sach ma wer drückt sich noch vor der unterweisung
+pers-f37	z3	Wer hot sei Onterweisong no net gmacht?
+pers-f37	z3	Wer hod'n de Unterweisung no ned gmocht?
+pers-f37	z3	Wokeen hett de Ünnerwiesen noch nich maakt?
+pers-f37	z3	Wer hat'n seine Belehrung noch nich jemacht?
+pers-f37	z3	Kollege noch nicht Unterweisung machen, wer?
+pers-f37	z3	Wer nicht klicken fertig bei Sicherheit Papier?
+pers-f37	z3	Wär het d'Unterwysig no nid gmacht?
+pers-f37	z3	Wä hät dann sing Ungerwiesung noch nit jemaat?
+pers-f37	z3	Wer hat'n de Unterweisung noch ni gemacht?
+pers-f37	z3	Sicherheit lernen, welche Leute noch nicht?
+pers-f4	z3	Welche Unterweisungen brauchen wir für Probeheim noch?
+pers-f36	z3	Welche Schulungstermine kommen im Januar?
+ma-f4	z3	Welche Unterweisung muss ich noch unterschreiben?
+pers-f2	z3	Wen kann ich gerade nicht einsetzen und wieso nicht?
+kom-f3	z3	Wer hat die Änderung am Plan noch nicht gelesen?
+plan-f4	z3	Wer hat seine Schicht noch nicht zugesagt?
+kom-f20	z3	Wer hat die Mitteilung noch nicht angeklickt?
+pers-f3	z3	Was muss Ben noch nachholen, damit er arbeiten darf?
+ma-f9	z3	Was bedeutet Rotte in der Unterweisung?
+qm-f15	z3	Welche Prüfungen stehen noch aus?
+pers-f38	z3	Schutzhelme auf Lager?
+pers-f38	z3	Wie viele Westen noch?
+pers-f38	z3	Handschuhe Bestand
+pers-f38	z3	Reichen die Schutzbrillen?
+pers-f38	z3	Schuhe Größe 43 da?
+pers-f38	z3	PSA-Vorrat zeigen
+pers-f38	z3	Gehörschutz noch vorrätig?
+pers-f38	z3	Regenjacken übrig?
+pers-f38	z3	Bestand Schutzausrüstung
+pers-f38	z3	Helme alle?
+pers-f38	z3	Morgen fangen zwei Neue an und brauchen einen Helm, liegt noch etwas im Regal?
+pers-f38	z3	Bevor ich beim Lieferanten anrufe, will ich wissen, welche Schutzkleidung knapp wird und wie viel jeweils noch da ist.
+pers-f38	z3	Joris hat seine Brille zerbrochen, haben wir noch eine auf Vorrat, die ich ihm geben kann?
+pers-f38	z3	Für den Winter brauchen wir warme Jacken, wie viele davon sind in welcher Größe noch vorhanden?
+pers-f38	z3	Kannst du mir den Bestand an Sicherheitsschuhen nach Größen sagen?
+pers-f38	z3	Letzte Woche waren es noch zehn Warnwesten, wie viele sind es nach der Ausgabe gestern?
+pers-f38	z3	Mir geht es nicht darum, wer einen Helm hat, sondern wie viele wir noch zum Ausgeben haben.
+pers-f38	z3	Ich stehe im Lager vor dem leeren Fach mit den Handschuhen, gibt es woanders noch welche?
+pers-f38	z3	Wenn der Kunde zusätzlich Gehörschutz verlangt, könnten wir sofort zwanzig Leute ausstatten?
+pers-f38	z3	Welche Schutzsachen sind ganz ausgegangen und welche haben wir reichlich?
+pers-f38	z3	äh ham wir noch helme da
+pers-f38	z3	ja hallo ähm wie viele warnwesten liegen noch im lager
+pers-f38	z3	du sag ma schuhe in vierundvierzig sind da noch welche
+pers-f38	z3	also äh bestand schutzbrillen bitte
+pers-f38	z3	hör ma sind noch handschuhe da oder alle weg
+pers-f38	z3	moment ähm drei helme oder dreizehn wie viele ham wir noch
+pers-f38	z3	ja und gehörschutz is da noch was
+pers-f38	z3	guck ma eben was an schutzkleidung noch da is
+pers-f38	z3	äh westen in xl gibts die noch
+pers-f38	z3	sach ma muss ich neue helme bestellen oder reichts
+pers-f38	z3	Hen mr no Helm em Lager?
+pers-f38	z3	Hamma no Handschuah do?
+pers-f38	z3	Hebbt wi noch Warnwesten liggen?
+pers-f38	z3	Ham wa noch Schutzbrillen da?
+pers-f38	z3	Helm noch da für neue Mann?
+pers-f38	z3	Schuhe Sicherheit Größe 42 geben oder leer?
+pers-f38	z3	Hämmer no Schutzbrülle?
+pers-f38	z3	Han mer dann noch Helme em Lager?
+pers-f38	z3	Ham mer'n noch Westen da?
+pers-f38	z3	Wie viel Handschuh liegen in Lager?
+pers-f17	z3	Wem haben wir eine Warnweste gegeben?
+pers-f7	z3	Was haben uns die Sicherheitsschuhe dieses Jahr gekostet?
+mat-f9	z3	Wie viele Absperrgitter haben wir noch?
+mat-f7	z3	Welche Artikel gehen im Lager zur Neige?
+mat-f12	z3	Wo ist die große Pumpe?
+mat-f25	z3	Welche Bestellungen sind noch nicht geliefert?
+ma-f23	z3	Welche Schutzsachen stehen auf meinem Namen?
+mat-f21	z3	In welchem Regal liegen die Leuchten?
+mat-f10	z3	Wie viele verschiedene Artikel führen wir im Lager?
+ma-f29	z3	Muss ich morgen Gehörschutz tragen?
+frei-f1	z3	Fir wen gemmer morga nach draußa?
+frei-f2	z3	Einsatzorte, bei denen der Sammelpunkt leer ist
+pers-f1	z3	Papiere mit nahem Ende
+pers-f6	z3	Anträge ohne Entscheidung
+pers-f9	z3	Unsere Mannschaftsstärke?
+pers-f10	z3	Jüngste Zugänge im Team
+pers-f10	z3	Wer ist noch grün hinter den Ohren?
+pers-f10	z3	Dezember-Einsteiger
+pers-f16	z3	Januarkinder im Team?
+pers-f16	z3	Wen lassen wir hochleben?
+pers-f16	z3	Ehrentage im Februar
+pers-f16	z3	Nächste Woche Torte für wen?
+pers-f18	z3	Angestellt ohne Unterschrift?
+pers-f11	z3	Welche Ziffern tippe ich für Piet ein?
+pers-f30	z3	Sag mir mal Piets Zuhause mit Straße
+pers-f21	z3	Wer hat das Handtuch geworfen?
