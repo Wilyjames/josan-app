@@ -189,3 +189,50 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Ersatzpläne : semaine, véhicule (SMART-3) | 1440 clair | **OUI** |
 | Papierkorb Kfz-Kosten (042e286783a) | 1440 clair | **OUI** |
 <!-- /Büro, soir -->
+
+<!-- MA-TELEFON, 26.12., après-midi -->
+## Les 88 images `smart-karten-1226` (SMART-1), 390 et 1440, clair et sombre
+Regardées toutes, sur image ; aucune à 360, aucun vrai téléphone.
+
+| Écran | Verdict | Ce qui manque |
+|---|---|---|
+| Cartes à « Ja » : photo dans le chat, message au « Ganzes Team », Betten tauschen, Andere Abteilung fragen, Neues Passwort (k2, k5, k8, k9, n46), avant, après et retour | **OUI** | rien dans la mise en page |
+| Feuille « Foto für Ganzes Team » | **OUI** | rien |
+| Réponses et questions de Wily (k1, k3, k4, k6, k7, n09) | **À REFAIRE EN IMAGE** | prises avec `josan:antwort_ruhig_1225` éteinte ; elle est allumée en production (`outils/COORD/karte-66.tsv`), donc ce n'est pas ce que la personne voit |
+| Rangée de propositions au-dessus du champ, à 390 | **elle glisse au doigt** (lu dans `gespraech.css`, `overflow:auto hidden`, pas essayé au doigt) | rien ne le montre : la phrase s'arrête net au bord. Un fondu à droite suffirait |
+| Texte d'erreur du mot de passe (n46-2) | **NON** | il dit à l'Administrator « setzt der Administrator … **dein** Passwort zurück », alors qu'il s'agit d'une autre personne. Le texte vient de l'écran « Passwort vergessen » (`rechte/zuruecksetzen.js`), repris par `voll1224/konto.js` |
+<!-- /MA-TELEFON -->
+
+<!-- MA-TELEFON, 26.12., Leitstand au téléphone -->
+## Le nouveau Leitstand (`zwilling:leitstand_1226`) à 390, sur les images du bus
+Vu : `leitstand-vorher-ohne-mit.webp` (CSS-BUERO), `zeitleiste-ohne-zeitfilm-390`, `zeitleiste-liste-390`, `instrumente-vorher-nachher-390` (JUMEAU-2, SMART-3), `leit-nach-390-echt` (JUMEAU-1). Des parties séparées : la version réunie, 360 et un vrai téléphone n'ont pas été vus.
+
+**Verdict : pas encore.** L'aspect est premium (« Jetzt entscheiden », la feuille, les boutons) ; cinq points avant d'allumer :
+
+| Point | Ce qu'on voit | Proposition |
+|---|---|---|
+| 1. Le nombre se contredit | même heure (14:03), même banc : l'ancien haut dit **15** Schichten in Gefahr et 29 ohne Zusage, le nouveau dit **26** in Gefahr et 27 ohne Zusage | un seul calcul, ou dire ce que 26 compte |
+| 2. Cinq instruments sur neuf ne se devinent plus | la bande montre exactement quatre instruments ; avant, « Empfehlu… » coupé montrait qu'il y en a d'autres | laisser le cinquième dépasser, ou un fondu à droite |
+| 3. Titres coupés dans la liste | « 2 Nachweise sind abgelaufen, gebraucht he… », « Prüfungsschein Bahnerder ist abgelaufen, g… » | deux lignes, comme l'ancienne liste |
+| 4. Zeitleiste : ronds sans jour | deux ronds entre « Mi » et « Do » n'ont pas de nom | nommer l'heure ou le jour, ou les grouper |
+| 5. Phrase du haut sur la ville | « 26 Schichten in Gefahr » est posée sur les lignes de la carte, une ligne traverse le « 26 » | un voile sombre derrière, comme à 1440 |
+
+Rappel de COORD : les trois chiffres du haut disparaissent et la suite passe derrière « Alle » ; le Chef doit voir l'image avant la production.
+<!-- /MA-TELEFON -->
+
+<!-- MA-TELEFON, 26.12., Zeitleiste corrigée -->
+## La Zeitleiste corrigée (JUMEAU-2, app bf1d44c0220) à 390
+Vu : `zeitleiste-ein-tag-ein-zeichen-390.jpg`, `zeitleiste-liste-ganze-titel-390.jpg`, et le code lu. 360, clair et vrai téléphone : pas vus.
+
+**Verdict : OUI pour la Zeitleiste.** Les points 3 et 4 de la liste au-dessus sont réglés : chaque rond a son jour, les titres sont entiers. 4+4+4+5+6+3 = 26, le même nombre qu'en haut. Le point 5 est mieux (le voile est là). Les points 1 (15 contre 26) et 2 (cinq instruments cachés) restent à juger sur le Leitstand réuni.
+
+Trois petites choses à corriger dans la même partie :
+
+| Où | Ce qu'on voit | Proposition |
+|---|---|---|
+| Liste du jour | le titre dit « 4 Schichten in Gefahr », on n'en voit que trois ; la quatrième (22:00) vient après les Fristen | au téléphone, dans un jour : toutes les Schichten d'abord, puis les Fristen. Cause : le tri se fait sur `x`, et une Frist a son `x` au milieu du reste de la journée, donc avant 22:00 |
+| « Nächste 7 Tage » | huit jours sont dessinés, de « Heute » à « Di » ; le dernier s'arrête à l'heure actuelle, une Schicht du mardi soir n'y est donc pas | dessiner sept jours, ou compter le dernier jour entier |
+| Lignes de Frist | « Heute · » est répété sous un titre qui dit déjà « heute » | l'enlever quand la feuille ne montre qu'un jour |
+
+À vérifier par celui qui tient « Jetzt entscheiden » : Baustelle IL dit « 2 Std. in 1 Schicht zu retten » en haut et « 8 Std. » dans la liste. Les deux peuvent être justes, mais la personne ne sait pas pourquoi.
+<!-- /MA-TELEFON -->

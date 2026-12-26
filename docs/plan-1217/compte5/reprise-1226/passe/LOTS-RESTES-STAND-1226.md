@@ -1,0 +1,70 @@
+# LOTS-RESTES · état dans le nouveau compte
+26.12.2026, 15:45. Complète `LOTS-RESTES.md` (ancien compte) et `LOTS-RESTES-MIGRATIONS.md`.
+
+## Poussé
+| sha | branche | quoi |
+|---|---|---|
+| a98f9bd5a93 | c4/restes-migr-67-1226 | « Files: Lauf » hors du relevé, 20261226011200 et son inverse ; fichiers de K7 (010200, 010300), 001700, 003200, 004100 |
+| 311a25f1aa6 | c4/zug67-restes-1226 | S5, Lage, 290d35dc3c1, a98f9bd5a93, 368ca7d80a1 réunis ; registres, catalogue, quatre paquets |
+
+Tête à poser, donnée par COORD : **2f647c0561a** (c4/zug67-stand-1355) = 311a25f1aa6 + S5 36cbfc4f58e + S1 « außer ».
+**20261226011200 : ne pas poser sans le mot du Chef** (elle retire une ligne du catalogue).
+
+## Contrôlé
+- 2f647c0561a : construction bonne (faite par S1) ; quatre paquets à jour ; tout est lu et inscrit.
+- 2f647c0561a : 163 phrases, même résultat qu'avant (152 comme attendu), aucune carte dangereuse.
+
+## Grande série (12 parties ; les listes 06 à 11 et `teil.sh` : `outils/LOTS-RESTES/serie67/`)
+| Partie | Sur | Demandés = rendus | Verts | Rouges |
+|---|---|---|---|---|
+| 00 | 311a25f1aa6 | 1 045 | 10 047 | c2-sicht-ma-tete/inventar (ancien) |
+| 01 | 311a25f1aa6 | 1 045 | 10 104 | n91-euro ① (réparé par 36cbfc4f58e) ; c2-allumage-post-pose, maPlan (ancien, mêmes empreintes sur le 66) |
+| 02 | 311a25f1aa6 | 1 045 | 9 187 | css-seitenweit (ancien, fichiers CSS identiques au 66) ; leser-anker ⑪ (ancien) ; simulation-n (navigateur tué, mémoire pleine ; **rejoué seul sur 2f647c0561a : vert**) |
+| 03 | 311a25f1aa6 | 1 044 | 11 753 | ueberwachung-datum : **neuf**, l'essai seul (empreinte + le nom « dateien-nacht », prouvé) ; réparé b046d96fdc5, dans le 67b |
+| 04, 05 | 311a25f1aa6 | en cours ici | | |
+| 06 | 2f647c0561a (S1) | 1 044 | 9 569 | serveur-ausschluss ①② (ancien) ; praefixliste (ancien, clé josan:platz:) ; einstellungen-1225 (vert rejoué seul) |
+| 07, 08 | 2f647c0561a | chez S1 | | |
+| 09 | 2f647c0561a (A1) | 1 044 | 9 756 | m3-fix-tranche1 (3, ancien) ; css-has-eben (ancien) |
+| 10, 11 | 2f647c0561a | chez A1 | | |
+
+## Reste
+1. Rassembler les parties, rejouer chaque rouge seul sur 2f647c0561a, puis « vert » à COORD.
+2. (fait) 163 phrases.
+3. Rouges anciens à réparer après le 67 : inventar (compter 2 chargements de `sofortZeigen.jsx` dans `scripts/c2-sicht-ma/pruefen.mjs`, avec la preuve pour le Mitarbeiter) ; maPlan (chercher ce qui a changé à l'écran avant de changer la référence) ; css-seitenweit (réécrire trois sélecteurs de gleitTabelle1226.css et rundeBuero1226.css, même rendu) ; et la liste 5 e du prompt.
+4. Lots oubliés : recomptés, voir ci-dessous.
+
+## Pièges
+- `npx vitest … $(cat liste)` échoue sans rien dire (rc 249) avec plus de 1 500 fichiers environ : appeler `node node_modules/vitest/vitest.mjs`.
+- vitest saute les bancs PGlite listés dans `scripts/pglite-ausschluss-1219.json` sans le dire : comparer demandés et rendus.
+- Un travailleur prend jusqu'à 9 Go par moments : pas de construction ni de second essai lourd pendant la série.
+- `git branch --contains` et un grep sur tout l'arbre durent des minutes.
+
+## Lots oubliés, recomptés contre 2f647c0561a (26.12., 15:20)
+Mesure : pour chaque branche c4/ et c2/ pas entrée dans le 67, les lignes de code ajoutées par ses commits et absentes du code du 67.
+Limites : essais, listes générées et textes .md pas comptés ; un commit de réunion n'est pas mesuré ; une ligne absente peut avoir été récrite.
+
+**Résultat : aucun lot fini n'est oublié.** 403 branches : 291 avaient déjà un jugement écrit ou datent d'aujourd'hui (des lots en cours de leurs fenêtres), 112 n'en avaient pas. Aucune de ces 112 n'apporte une clé qui manque au 67, côté c2/.
+
+| Branche | Jugement |
+|---|---|
+| 28 branches de page de la ville (seite-…, jumeau1/2/3-…, buero-…, smart3-absicherung-tempo…) | dans le train 68 (c4/seite-kontrolle-pm-1224, c4/leitstand-vereint-1226) : rien à faire |
+| jumeau3-vorschlag-motor, -wort, -reunion, jumeau3-gleichwertig (1226) | dans le train 68 |
+| z3-wily-qm-1224 @ a3dc760c314 | **à moitié fait, chez Z3** : « Vor Ort », Unterwegs, Feierabend et accident gardés sans réseau. La suite est c4/z3-halb-1226 @ 9fe6d718edb. Pas dans le 67. Seul vrai travail en attente. |
+| smart3-halb-1226 @ 8b20ddeeb47 | mesure pas finie, chez SMART-3 |
+| s1-vereint-57 @ 3e28c414072, a4-wily-auftraege @ 35c639d8b2d, josan-neu-sieben-h98 @ f2616ac9197, restes-gefahr @ 764d48c9635 | version plus neuve dans le 67 |
+| z1-worte @ 530c362e66f | remplacé par f122cdf4b2f, dans le 67 |
+| z1-halb @ e141a4f7a8f, leben-vorlauf @ 7b3119ac973 | essais abandonnés, ne pas poser |
+| ma-bester-plan @ 64c57cf15a6, -b @ b4d287022b9 | remplacés ; pour 64c57cf15a6, la carte a été refaite depuis (jugement du prompt, pas comparé à l'écran) |
+| ma-ruhe-schluessel, ma-ruhe-mein, ruhe-app (1224) | remplacés par la clé unique de JUMEAU-1 |
+| bau-speicher-zug34 @ f88aa6b056f | même réparation dans le 67 sous le nom `unterkunft/stilleSicht.js` |
+| paie-lot3, wenn-zahl, suche-panne, s1-panne-suche, ma-lohn-wege, dossier-tuer, blatt-fuss, ma3-lohn-verlauf, paie-leitstand-…, coord-leser, s5-coupe | 1 à 8 lignes récrites depuis ; ne pas poser |
+| c2/zug66b-1226 @ 726861db082 | même code dans le 67 (Unfall, rappel) : rien ne se perd |
+| 56 branches c2/ du 21. au 26.12. | anciens trains et vieux lots : 0 ligne absente pour 42, 2 à 19 lignes récrites pour 14 |
+
+## Rouges anciens réparés, pour le 68 (c4/restes-rouges-1226, registres pas encore refaits)
+css-seitenweit, css-has-eben (877 éléments comparés à 390 et 1280 : même rendu), inventar (la carte « Ersatzplan » se ferme derrière la même porte de rôle, prouvé), praefixliste, m3-fix-tranche1, app-teile ④, ukn-bedarf ⑧, modul-band-1213, serveur-ausschluss ①②, un-trou-de-motif ④, leser-anker ⑪ (fiche corrigée, essai pas rejoué).
+**Ne pas régénérer la liste serveur-ausschluss sans ce lot** : une méthode `exec()` de wortAnfang1225.js était prise pour un lancement de programme, 8 891 bancs auraient été exclus.
+Reste : maPlan (c2-allumage-post-pose).
+
+## 67b (c4/zug67b-restes-1226, en cours)
+2f647c0561a + b046d96fdc5 + 95f724c79cd (SMART-1) + 040599862e0 (S5) + 69525690bfe (SMART-4), réunis sans conflit. Attendus : FONCTIONS-2 (accident), S2 (Umsatz), JUMEAU-2 (Ketten). Clé zwilling:ziel_nachweise_1226 : COORD l'allume.

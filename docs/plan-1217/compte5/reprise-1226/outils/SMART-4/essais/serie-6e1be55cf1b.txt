@@ -1,0 +1,6 @@
+groupe 2 :  Test Files 1 failed | 66 passed (67); Tests 1 failed | 600 passed (601);
+groupe 3 :  Test Files 252 passed (252); Tests 4607 passed (4607);
+groupe 4 :  Test Files 197 passed (197); Tests 1737 passed (1737);
+groupe 5 :  Test Files 261 passed (261); Tests 2011 passed (2011);
+groupe 6 :  Test Files 79 passed (79); Tests 4669 passed (4669);
+josan-handeln 1719 verts ; groupe 7 : 4978 verts ; groupe 8 : 7878 verts, 14 rouges (ancien commit absent de la copie), verts rejoués ; groupe 9 : 8464 verts, 15 rouges (idem), verts rejoués avec l'histoire complète

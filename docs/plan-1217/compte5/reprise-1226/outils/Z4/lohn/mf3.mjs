@@ -1,5 +1,5 @@
 import fs from "node:fs"; const L = await import("./mflib.mjs"); const bank = await L.start(); const s = await L.lohn(bank); const p = s.page; 
-const AUS = "../mf-dateien"; fs.rmSync(AUS, { recursive: true, force: true }); fs.mkdirSync(AUS, { recursive: true });
+const AUS = (process.env.AUS || "../mf-dateien"); fs.rmSync(AUS, { recursive: true, force: true }); fs.mkdirSync(AUS, { recursive: true });
 const dlg = async (titel) => { const m = p.locator(".frage-bg").last(); if (await m.count()) { console.log(`[Frage ${titel}]`, (await m.innerText()).replace(/\n+/g, " | ").slice(0, 900)); return m; } return null; };
 const toasts = async () => (await p.evaluate(() => [...document.querySelectorAll(".toast,.toasts,[role=alert]")].map((x) => x.innerText).join(" || "))).slice(0, 400);
 await p.locator("button", { hasText: /Alle prüfbaren freigeben/ }).click(); await p.waitForTimeout(1500); let m = await dlg("Sammelfreigabe"); if (m) { await m.locator("button").last().click(); await s.ruhig(20000, 2000); await p.waitForTimeout(2500); m = await dlg("nach"); }
@@ -9,4 +9,4 @@ const t = await L.text(s); console.log(t.slice(t.indexOf("MONATSABSCHLUSS"), t.i
 const k = p.locator('[data-anker="lohn-abschluss-schliessen"],[data-anker="lohn-abschluss-erzwungen"]').first(); if (await k.count()) { await k.click(); await p.waitForTimeout(1500); m = await dlg("Schließen"); if (m) { await m.locator("input").last().fill("SCHLIESSEN"); await m.locator("button").last().click(); } await s.ruhig(20000, 2500); await p.waitForTimeout(3000); m = await dlg("danach"); }
 const u = await L.text(s); console.log("NACH DEM SCHLIESSEN\n", u.slice(u.indexOf("MONATSABSCHLUSS"), u.indexOf("Wily denkt")), await toasts());
 await p.screenshot({ path: "../mf3.png", fullPage: true }); const ab = await L.J.holen(bank.db, "state:monatsabschluss", {}); console.log(JSON.stringify(ab).slice(0, 5000)); fs.writeFileSync("../mf3-ab.json", JSON.stringify(ab, null, 1));
-console.log(s.http4, s.konsole.slice(0, 6)); fs.writeFileSync("../jw-zu.tar", Buffer.from(await (await bank.db.dumpDataDir("none")).arrayBuffer())); await bank.zu(); process.exit(0);
+console.log(s.http4, s.konsole.slice(0, 6)); fs.writeFileSync("../mf-zu.tar", Buffer.from(await (await bank.db.dumpDataDir("none")).arrayBuffer())); await bank.zu(); process.exit(0);

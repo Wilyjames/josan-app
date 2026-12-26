@@ -1,0 +1,24 @@
+zw-f2|Wie viele Aufgaben hat der Zwilling gestern allein erledigt?
+zw-f2|Wat hett de Zwilling vondaag allens maakt?
+zw-f2|Wat hät dä Zwilling jestern jedonn?
+zw-f3|is der zwilling grad aktiv
+g:zwilling-nacht-stoppen|Der Zwilling soll heute nichts mehr alleine machen.
+nix|Ich hab einen Zwillingsbruder, der arbeitet auch auf der Baustelle
+nix|enno ist sternzeichen zwilling glaub ich
+nix|Ich finde den Zwilling richtig gut gelungen.
+nix|gestern war ich im zwilling, das hat ewig geladen
+nix|wir sind ein super team wily
+nix|Teamarbeit läuft bei uns gerade nicht so gut
+nix|Gestern hat in Team keiner geantwortet.
+nix|Das war ja smart von dir
+nix|Bruno fährt privat einen Smart
+nix|parkt da ein smart vor dem tor in probeheim
+nix|in der stadt is heut alles gesperrt wegen demo
+nix|Mir san grad in da Stadt beim Tanken
+nix|Die Stadt Musterstadt hat uns die Genehmigung geschickt.
+nix|Das hat der Zwilling mir gestern schon gezeigt, danke
+nix|Bitte nicht in Team posten, das bleibt unter uns.
+nix|Nein, ich will jetzt nicht in den Zwilling wechseln
+ma_team|Mein Team ist heute komplett
+ma_team|team ist da, wir fangen an
+ma_team|Mien Team is al in Testdorf

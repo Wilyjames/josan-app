@@ -1,0 +1,2 @@
+# spur.sh <breite> <cpu> <name> [baum] [dist] [mehr…]
+cd /tmp/claude-0/s/890408487201/scratchpad/${4:-zahl}; BANK_TMP=/tmp/claude-0/s/890408487201/scratchpad/bt node scripts/srv2-schnell/wily-tempo-1226.mjs --karte /tmp/claude-0/s/890408487201/scratchpad/karte-neu2.tsv --dist /tmp/claude-0/s/890408487201/scratchpad/${5:-dist-lang} --breite $1 --cpu $2 --aus /tmp/claude-0/s/890408487201/scratchpad/t_$3.json "${@:6}" > /tmp/claude-0/s/890408487201/scratchpad/t_$3.log 2>&1; echo "exit $?" >> /tmp/claude-0/s/890408487201/scratchpad/t_$3.log

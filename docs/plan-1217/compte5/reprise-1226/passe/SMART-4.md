@@ -177,3 +177,22 @@ Je n'ai reçu directement du Chef que « Execute » et « continu ». Le reste m
 - Laisser la boîte non lue pendant deux heures.
 
 **Ma recommandation** : poser d'abord `cff7a170feb` dans le 67, faire la preuve de la partie 4 (une à deux constructions du banc), puis reprendre l'épreuve des 30 phrases, lieu par lieu. C'est elle qui a trouvé le plus de vrais défauts par heure.
+
+
+---
+# SUITE, nouveau compte (26.12.2026, 15:05)
+**Tête : `69525690bfe978b908064e53f24cfb48fe683ac0`** sur `c4/zwilling-smart-4-1224`, réunie avec la tête du 67 (`5066799f4a2`), poussée. VERT (15:35) : josan-handeln 1 719, groupes 2 à 9 sans vrai rouge. Aucune migration, aucune clé neuve.
+
+**Fait** (la partie 4 ci-dessus est finie, ses affirmations sont corrigées ici)
+- Preuve à l'écran des Nachweise, 1440 et 390 : banc réécrit `scripts/planspiel-direkt-1223/ziel-nachweise-1226.mjs --profil chefin|einsatzleiter|fuhrpark`, avec contre-preuve clé éteinte. Clé éteinte, l'Einsatzleitung place et écrit une personne à la pièce échue ; clé allumée, non.
+- Vraie cause : chez l'Einsatzleitung, les dossiers ne sont pas en mémoire au moment du calcul (pas « sans titre au registre »).
+- Fuhrpark : Wily ne lui fait aucun plan (« Das macht die Einsatzleitung »). La phrase « Medizinische Nachweise sind nicht geprüft » n'a donc pas été vue à l'écran.
+- Ohne Sperre kein Blockieren : échu AVEC Sperre = hors des plans ; échu SANS Sperre ou titre échu au registre = possible, « Nachweis abgelaufen » à côté du nom, « … mit abgelaufenem Nachweis, keine Sperre » chez Wily et avant le Ja.
+- `sofort-1224.test.js` : le grand module se charge avant l'essai.
+
+**Essais** sur `6e1be55cf1b` (la tête n'ajoute que l'essai sofort) : 5 bancs verts ; groupes 2 à 6 : 13 624 verts, 1 dépassement de temps (sofort, réparé depuis, vert seul).
+**Fin de la série** : groupe 7 : 4 978 verts ; groupe 8 : 7 878 verts et 14 rouges, groupe 9 : 8 464 verts et 15 rouges, tous parce que l'ancien git manquait dans la copie courte ; les fichiers rejoués avec l'histoire complète sont verts.
+**Reste** : 1) COORD allume la clé ; 2) 30 phrases neuves : au bureau, le fil direct avec un Mitarbeiter (jamais éprouvé), notées avant de réparer ; 3) vraie voix, vrai iPhone.
+**Histoire complète en 80 Mo** : `git clone --filter=blob:none --no-checkout --no-tags --single-branch -b <branche>` ; les gardes qui lisent d'anciens commits passent là (`/home/user/wt/voll`).
+**Chez SMART-2** : `zwillingNeu/entscheidung/woche.js` et `direkt/teile/zahlen.js` (même trou possible).
+**Pièges** : un essai pur sans la carte des clés de production peut dire faux (fix:krise_reserve_echt_1222) ; `git fetch` du bus toujours avec `--depth=1 --no-tags` la première fois ; l'arbre `/home/user/wt/zs4b` prend ses node_modules dans `/home/user/wt/zs4`.

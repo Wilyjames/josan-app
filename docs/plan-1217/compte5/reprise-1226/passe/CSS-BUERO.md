@@ -202,3 +202,11 @@ Cette liste vient d'une recherche dans ma conversation, pas d'une relecture comp
 - Comparer chaque rouge avec la base seule.
 - Ce qui fait perdre du temps : la suite entière à chaque petite retouche, les images de 15 profils avant d'être sûr du dessin (trois suffisent : chefin, einsatzleiter, lnb), `git log -S`.
 - Ma recommandation : d'abord le Leitstand (partie 5, point 0), ensuite finir la partie 4, prendre les deux commits ensemble dans le prochain train, puis passer les profils restants à 1440 et en sombre.
+
+## État du 26.12., 15:05
+- Leitstand : poussé, ea677b9cc sur c4/css-buero-leitstand-1226 (série complète de la page pas jouée : LOTS-VILLE).
+- Lage : tête réunie 7abbc426421 sur c4/css-buero-lage-1226 = 67 5066799f4a2 + SMART-1 c73f74be8ef + A6 d24b169e558 + Kette cb11da7454f (clé smart:kette_klar_1226 éteinte), aucune migration. PAS ENCORE VERT.
+- Essais en cours : 2 722 fichiers voisins, par paquets de 150 ; ensuite 974 fichiers qui lisent App.jsx ; comparer les rouges avec le 67 seul.
+- Images avant/après : bilder-CSS-BUERO/lage-*.webp ; outil outils/CSS-BUERO/lageteil.mjs.
+- Reste : ligne « À poser », sha vert à COORD ; puis K7 (smart:vorschau_1226), Z4 (smart:radar_1226), A6 Kompass et « Monatsabschluss » vraiment lu, Kette-Wily ; cartes de JUMEAU-3 à rejuger ; partie 5 (cinq cartes « Vorschlag » à 390 clair, « Würde die Schicht übernehmen »).
+- Pièges : clone superficiel, fetch avec --no-tags --shallow-since=2026-12-25T18:00 ; jamais bâtir pendant vitest ; une Lage se photographie dans une fenêtre haute, page stable.
