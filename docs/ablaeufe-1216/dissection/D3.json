@@ -8665,7 +8665,7 @@
    ],
    "id": "unterkunft.kautionBuchen",
    "titel_de": "Kaution buchen",
-   "definition": "src/modules/unterkunft/kautionSchluessel.js:176",
+   "definition": "src/modules/unterkunft/kautionSchluessel.js:192",
    "schreibt": [
     {
      "art": "kv",
@@ -8717,7 +8717,7 @@
    ],
    "id": "unterkunft.schluesselAusgeben",
    "titel_de": "Schlüssel ausgeben",
-   "definition": "src/modules/unterkunft/kautionSchluessel.js:177",
+   "definition": "src/modules/unterkunft/kautionSchluessel.js:194",
    "schreibt": [
     {
      "art": "kv",
@@ -8740,12 +8740,12 @@
      "art": "verlauf",
      "typ": "logEreignis",
      "an": [],
-     "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:133"
+     "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:149"
     }
    ],
    "fundstellen": [
     "src/modules/unterkunft/kautionSchluessel.js:77",
-    "src/modules/unterkunft/kautionSchluessel.js:133"
+    "src/modules/unterkunft/kautionSchluessel.js:149"
    ],
    "modul": "unterkunft",
    "quelle": "ukKautionSchluesselRepository.schluesselAusgeben"
@@ -8760,7 +8760,7 @@
    ],
    "id": "unterkunft.schluesselZurueck",
    "titel_de": "Schlüssel zurück",
-   "definition": "src/modules/unterkunft/kautionSchluessel.js:178",
+   "definition": "src/modules/unterkunft/kautionSchluessel.js:195",
    "schreibt": [
     {
      "art": "kv",
@@ -8781,12 +8781,12 @@
      "art": "verlauf",
      "typ": "logEreignis",
      "an": [],
-     "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:149"
+     "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:165"
     }
    ],
    "fundstellen": [
     "src/modules/unterkunft/kautionSchluessel.js:77",
-    "src/modules/unterkunft/kautionSchluessel.js:149"
+    "src/modules/unterkunft/kautionSchluessel.js:165"
    ],
    "modul": "unterkunft",
    "quelle": "ukKautionSchluesselRepository.schluesselZurueck"
@@ -8801,7 +8801,7 @@
    ],
    "id": "unterkunft.protokollAnlegen",
    "titel_de": "Protokoll speichern (Einzug / Auszug)",
-   "definition": "src/modules/unterkunft/kautionSchluessel.js:179",
+   "definition": "src/modules/unterkunft/kautionSchluessel.js:196",
    "schreibt": [
     {
      "art": "datei",
@@ -8827,13 +8827,13 @@
      "art": "verlauf",
      "typ": "logEreignis",
      "an": [],
-     "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:165"
+     "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:181"
     }
    ],
    "fundstellen": [
     "src/modules/unterkunft/components/KautionSchluessel.jsx:60",
     "src/modules/unterkunft/kautionSchluessel.js:77",
-    "src/modules/unterkunft/kautionSchluessel.js:165"
+    "src/modules/unterkunft/kautionSchluessel.js:181"
    ],
    "zweifel": "Les photos sont écrites (saveFile, hors porte sérialisée) AVANT le contrôle de droit de protokollAnlegen : un refus laisse des fichiers orphelins.",
    "modul": "unterkunft",

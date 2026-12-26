@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:557"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:560"
    },
    "schritte": [
     {
@@ -11668,7 +11668,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse de Wily portant un geste",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:344"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:346"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1018"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1021"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:772"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:775"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:793"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:796"
    },
    "schritte": [
     {
@@ -30609,7 +30609,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Buchen » — src/modules/unterkunft/components/KautionSchluessel.jsx:53",
-    "beleg": "src/modules/unterkunft/kautionSchluessel.js:176",
+    "beleg": "src/modules/unterkunft/kautionSchluessel.js:192",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -30617,31 +30617,31 @@
      "geste": "unterkunft.kautionBuchen",
      "profil": "unterkunft",
      "ecran": "KautionSchluessel",
-     "beleg": "src/modules/unterkunft/kautionSchluessel.js:176"
+     "beleg": "src/modules/unterkunft/kautionSchluessel.js:192"
     },
     {
      "geste": "unterkunft.schluesselAusgeben",
      "profil": "unterkunft",
      "ecran": "KautionSchluessel",
-     "beleg": "src/modules/unterkunft/kautionSchluessel.js:177"
+     "beleg": "src/modules/unterkunft/kautionSchluessel.js:194"
     },
     {
      "geste": "unterkunft.protokollAnlegen",
      "profil": "unterkunft",
      "ecran": "KautionSchluessel",
-     "beleg": "src/modules/unterkunft/kautionSchluessel.js:179"
+     "beleg": "src/modules/unterkunft/kautionSchluessel.js:196"
     },
     {
      "geste": "unterkunft.schluesselZurueck",
      "profil": "unterkunft",
      "ecran": "KautionSchluessel",
-     "beleg": "src/modules/unterkunft/kautionSchluessel.js:178"
+     "beleg": "src/modules/unterkunft/kautionSchluessel.js:195"
     },
     {
      "geste": "unterkunft.kautionBuchen",
      "profil": "unterkunft",
      "ecran": "KautionSchluessel",
-     "beleg": "src/modules/unterkunft/kautionSchluessel.js:176"
+     "beleg": "src/modules/unterkunft/kautionSchluessel.js:192"
     }
    ],
    "endSignal": {
@@ -31257,6 +31257,7 @@
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/assistent/voll1224/haus-plan.js",
+    "src/modules/assistent/voll1224/maBitten1225.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
@@ -31762,13 +31763,17 @@
    "spuren": [
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
+    "src/lib/assistent/regeln/fuhrpark.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/themenSatz1224.js",
     "src/lib/assistent/trainiert/gewichte1225.js",
     "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
     "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
+    "src/modules/assistent/ausNebensatz1225.js",
     "src/modules/assistent/kurzBuero1225.js",
+    "src/modules/assistent/voll1224/amtZu1225.js",
+    "src/modules/assistent/voll1224/freiMaterial1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/materialWort1225.js",
     "src/modules/assistent/voll1224/projektAkte.js",
@@ -32708,6 +32713,7 @@
     "src/modules/assistent/voll1224/antwortTraegt1225.js",
     "src/modules/assistent/voll1224/auftragTafelMa1225.js",
     "src/modules/assistent/voll1224/bussgeld1225.js",
+    "src/modules/assistent/voll1224/freiFuhr1225.js",
     "src/modules/assistent/voll1224/fuhrWort1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/lohnSaetze1225.js",
@@ -33264,6 +33270,7 @@
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/assistent/voll1224/haus-plan.js",
+    "src/modules/assistent/voll1224/maBitten1225.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
@@ -33367,13 +33374,17 @@
    "dateien": [
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
+    "src/lib/assistent/regeln/fuhrpark.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/themenSatz1224.js",
     "src/lib/assistent/trainiert/gewichte1225.js",
     "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
     "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
+    "src/modules/assistent/ausNebensatz1225.js",
     "src/modules/assistent/kurzBuero1225.js",
+    "src/modules/assistent/voll1224/amtZu1225.js",
+    "src/modules/assistent/voll1224/freiMaterial1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/materialWort1225.js",
     "src/modules/assistent/voll1224/projektAkte.js",
@@ -33673,6 +33684,7 @@
     "src/modules/assistent/voll1224/antwortTraegt1225.js",
     "src/modules/assistent/voll1224/auftragTafelMa1225.js",
     "src/modules/assistent/voll1224/bussgeld1225.js",
+    "src/modules/assistent/voll1224/freiFuhr1225.js",
     "src/modules/assistent/voll1224/fuhrWort1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/lohnSaetze1225.js",
