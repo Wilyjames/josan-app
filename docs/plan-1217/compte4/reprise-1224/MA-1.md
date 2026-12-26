@@ -319,3 +319,10 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
   - Essayé puis retiré : une attente avant de charger le lecteur. Elle ne gagnait rien et le faisait arriver plus tard.
 - À voir par d'autres : au tout premier chargement à 400 kbit/s, l'app attend 80 s puis Wily encore 83 s, même sans lecteur. Ce sont les gros morceaux communs.
 - Reste : A4.121 (la deuxième moitié d'une phrase coupée reçoit une question à côté) ; « Tunnel-Maßnahme … hilft, und … erledigt » ouvre une carte au nom faux.
+
+## 26.12., 06:58 : 03c54f63bc6, « Meinst du … oder … ? » mesuré sur 60 phrases neuves
+- Les phrases : écrites par un assistant qui n'a vu que les titres de 60 cartes tirées au hasard. Liste et résultats : wily-fehler/NEU60-MA-1.md.
+- Premier passage, sur ef5ffe63983, avant toute réparation : 39 bien servies sur 60, 10 cartes fausses. Wily montrait des boutons dans 23 cas sans ouvrir la bonne carte : la bonne y était 15 fois.
+- Après réparation : 42 sur 60, 7 cartes fausses ; bonne carte dans les boutons 19 fois sur 27. Ces 60 phrases sont maintenant vues : ce second chiffre n'est plus un examen.
+- Le prix : sur le banc de 1 756 phrases du bureau, 24 cartes justes de moins s'ouvrent directement (1 217 → 1 193), presque toutes demandent un appui de plus. Total bien servi 1 544 (1 542 avant), dangereuses 33, inchangé.
+- Reste : les 33 du banc, par cause ; 7 cartes fausses des 60 phrases.
