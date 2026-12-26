@@ -54,8 +54,8 @@ const KOSTEN = (() => {
   /* ---------- Mehrkosten eines Weges ---------- */
   function von(x) {
     const grp = new Map(), wagen = new Set(); let wechselS = 0;
-    /* Eine Schicht, die nicht mehr zu erreichen ist (ANFAHRT.zuSpaet), kostet nichts: Niemand fährt hin. Dieselbe Regel in schnell(). */
-    for (const s of x.wahl) { if (ANFAHRT.zuSpaet(s)) continue; for (const q of s.bes) { const k = q.p + '|' + s.b; if (!grp.has(k)) grp.set(k, { p: q.p, b: s.b, bn: s.bn, n: 0, erst: s.von }); grp.get(k).n++; } if (s.fz && s.fz.art !== 'bleibt') { wechselS++; wagen.add(s.fz.f); } }
+    /* Auch eine Schicht, die kaum noch zu erreichen ist, hat ihren Fahrpreis: dieselbe Regel wie im Rechenkern der App (optimum/preise.js, entschieden am 26.12.). Dieselbe in schnell(). */
+    for (const s of x.wahl) { for (const q of s.bes) { const k = q.p + '|' + s.b; if (!grp.has(k)) grp.set(k, { p: q.p, b: s.b, bn: s.bn, n: 0, erst: s.von }); grp.get(k).n++; } if (s.fz && s.fz.art !== 'bleibt') { wechselS++; wagen.add(s.fz.f); } }
     /* Ein Fahrzeugwechsel hat in der App keinen Preis. Nimmst du einen an (Probe), zählt er einmal je Fahrzeug, das wechselt. Ohne ihn bleibt der Posten offen, nie 0 €. */
     const wechsel = wagen.size, wp = wechselPreis(), wechselEur = wechsel && wp != null ? r2(wechsel * wp) : null, wechselOhne = wp == null ? wechsel : 0;
     const z = []; let sprit = 0, km = 0, ohneKm = 0, gesch = 0, eigenA = 0, naechte = 0, ohnePreis = 0, bettSumme = 0, ohneBett = 0, bettAnnahme = 0, bettStd = 0;
@@ -71,8 +71,8 @@ const KOSTEN = (() => {
   /* schnelle Fassung für die Suche unter einer Kostengrenze, für eine Auswahl von Schritten (Nummern in s): die bekannten Beträge (die Funktion selbst) und die Zahl der Posten ohne Preis (.offen).
      Beides zählt genau wie von(): Fahrten, Nächte, Fahrzeugwechsel. */
   function schnell(s) {
-    const gid = new Map(), G = [], tot = s.map(ANFAHRT.zuSpaet), je = s.map((x, i) => (tot[i] ? [] : x.bes).map(q => { const k = q.p + '|' + x.b; if (!gid.has(k)) { const w = strecke(q.p, x.b), zeit = reise(q.p, x.b).min, bett = bettNoetig(w.km, zeit), e = w.km == null ? null : betrag(w.km * 2), np = bett ? bettPreis(x.b).eur : 0; gid.set(k, G.length); G.push({ e: e || 0, bett, nacht: np || 0, ohne: e == null ? 1 : 0, ohneN: np == null ? 1 : 0 }); } return gid.get(k); }));
-    const n = new Array(G.length), fz = s.map((x, i) => (!tot[i] && x.fz && x.fz.art !== 'bleibt' ? x.fz.f : null)), wp = wechselPreis(), wagen = l => { const m = new Set(); for (const i of l) if (fz[i] != null) m.add(fz[i]); return m.size; }, zaehl = l => { n.fill(0); for (const i of l) for (const g of je[i]) n[g]++; };
+    const gid = new Map(), G = [], je = s.map(x => x.bes.map(q => { const k = q.p + '|' + x.b; if (!gid.has(k)) { const w = strecke(q.p, x.b), zeit = reise(q.p, x.b).min, bett = bettNoetig(w.km, zeit), e = w.km == null ? null : betrag(w.km * 2), np = bett ? bettPreis(x.b).eur : 0; gid.set(k, G.length); G.push({ e: e || 0, bett, nacht: np || 0, ohne: e == null ? 1 : 0, ohneN: np == null ? 1 : 0 }); } return gid.get(k); }));
+    const n = new Array(G.length), fz = s.map(x => (x.fz && x.fz.art !== 'bleibt' ? x.fz.f : null)), wp = wechselPreis(), wagen = l => { const m = new Set(); for (const i of l) if (fz[i] != null) m.add(fz[i]); return m.size; }, zaehl = l => { n.fill(0); for (const i of l) for (const g of je[i]) n[g]++; };
     const kost = l => { zaehl(l); let c = 0; for (let g = 0; g < G.length; g++) if (n[g]) c += (G[g].bett ? 1 : n[g]) * G[g].e + n[g] * G[g].nacht; return wp ? c + wagen(l) * wp : c; };
     kost.offen = l => { zaehl(l); let c = 0; for (let g = 0; g < G.length; g++) if (n[g]) c += (G[g].bett ? 1 : n[g]) * G[g].ohne + n[g] * G[g].ohneN; return wp == null ? c + wagen(l) : c; };
     /* dasselbe Schritt für Schritt (rein / raus), damit die Suche nicht jedes Mal von vorn zählt */
