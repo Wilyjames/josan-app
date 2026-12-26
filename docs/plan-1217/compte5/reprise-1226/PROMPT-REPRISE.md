@@ -58,11 +58,106 @@ Ses mots, 26.12., 11:57 : « Oui, toutes les fenêtres doivent donner leur pass�
 ## 4. Jamais
 D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot:geld_1214` ne s'allume jamais ; aucun envoi à Lexoffice ; la sauvegarde reste éteinte ; aucun secret ni vrai nom dans un commit, le bus ou un message ; jamais `--no-verify`, force-push, rebase, pull request.
 
-## 5. Les lots prêts et commencés
-(La liste triée arrive ici dans la prochaine version. Déjà complet : parties 3 et 4 de chaque D/`passe/<FENETRE>.md`.)
+## 5. Tous les lots pas encore en ligne
+Écrit à l'arrêt, d'après les passés. Base de tout : `c4/zug66-stand-1050` @ be458bc4b7d. Le détail, les essais et les rouges : partie 3 et 4 du passé de la fenêtre.
+
+### 5 a. Deux fautes en ligne, à réparer en premier
+1. **Accident pas reconnu (A4, sécurité)** : « … ist mit dem Finger im Türschloss eingeklemmt » n'est plus lu comme accident dans les trains 65 et 66 (règle trop large dans `notfallHarmlos1225.js`). Réparé dans A4 6fd15144838. Si le lot entier d'A4 n'est pas vert, en sortir cette réparation seule.
+2. **Rappel TÜV (MA-TELEFON)** : « Erinnere mich in 3 Tagen um 8 an den TÜV » ouvre « Einstellung ändern » au bureau. Voir son passé.
+
+### 5 b. Verts ou presque, à poser d'abord (train 67)
+| Fenêtre | sha complet, branche | Ce que la personne voit | Clé, migration | Ce qui manque |
+|---|---|---|---|---|
+| COORD | 7e0a3c55edb18e3d3614bc91ef11da3d7af8447e `c4/zug67-halb-1148` | réunion : Z3, SMART-4, Z0, MA-3, Z1, S2 8c93a9b5e0d, K7 | voir D/`passe/COORD.md` 4 | listes, Katalog, essais |
+| Z3 | 1585f780c5511e70b8429182b908ca6526f70404 (dans le 67) | Sakra-Kanal sans réseau : le mot part tout seul plus tard | allumées | rien |
+| MA-3 | 90f642626e59b1c2c4c24c2ce847ac7557c9819a (dans le 67) | « wegen Kran » n'est plus « krank », dangers mieux lus | — | rien |
+| Z1 | 4585b5b9a62e41b529d542db835ca13aaed23b8d (dans le 67) | « Leg ein Dossier an » ouvre le bon Dossier | — | le voir dans l'app |
+| Z0 | 85e8f3a92183b05633ce944c6093ae1127c43d6b (dans le 67) | le lecteur entraîné parle avant la règle | `josan:wily_leser_vorn_1226`, TEST d'abord | son mot : passé Z0 |
+| MA-1 | fb6948d48119720a56ec5e2d764d45f6d705a3b7 `c4/wily-trainiert-1225` | app Mitarbeiter : réponses directes 619 → 970 sur 1 777 | la même clé | réunion : conflits connus avec LOTS-RESTES (`unterwegs.js`, `AssistentFrage.jsx`) |
+| SMART-1 | 3c10fe54dac0ae9fa967ff1f8be860299ac65456 `c4/zwilling-smart-1-1224` | cartes justes ; répare le rouge « Winterjacke » du 66 | — | **vert, prêt** |
+| S1 | c23698ba533167264329dc9834f9d60b0c2f99bd `c4/s1-gespraech-1226` | Wily suit une conversation ; « die Hälfte der Überstunden » reste la moitié | — | prêt (rouge motor-id-1217 du 66) |
+| FONCTIONS-1 | c63195288389d000aa032d156f1c3f95f8db9a37 `c4/fonctions-1-erfahrung-1226` | leçons justes pour toute la semaine, « Stimmt nicht mehr » | — | prêt |
+| A1 | 938f2d10d2021d8154e4c08021a0c9bd56b94557 `c4/a1-fragen-1226` | questions doubles et longues de la direction | — | passage large (28 min) |
+| Z2 | 14d44b7d327c576459d0552449a7d4ca3d3548ce `c4/z2-tempo-1226` | calcul d'une phrase 660 → 401 ms, 0 réponse changée | — | prêt ; l'app montée non jouée |
+| A4 | 6fd15144838b52393146bf61f1c42a8124fdb87a `c4/a4-zug66-1226` | trois classes neuves (Angebot, Diagramm, Gerät abmelden), accident | — | deux tiers de la série ; suite 2396425d6dd `c4/a4-halb-1226` |
+| S5 | 5e1e887674ebfa7869ae2f83193d7390c8179114 `c4/s5-zug65` | 117 fausses cartes connues → 18 | — | grande suite, 10 060 phrases |
+| LOTS-RESTES | 290d35dc3c11de7b8de4fdc622537d5ab27151b8 `c4/restes-65-1226` | registres de lecture propres, réunit MA-3 | — | grande série et construction sur ce sha |
+
+### 5 c. La ville (un seul train, par LOTS-VILLE)
+| Fenêtre | sha | Quoi | Ce qui manque |
+|---|---|---|---|
+| LOTS-VILLE, app | 6323843515f7a30fc47fb4950d776828ffde3ef8 `c4/stadt-kontrolle-pm-1224` (avec SMART-3 289b399bab4, SMART-2, JUMEAU-3) | la ville ne se rebâtit plus à chaque heure, fenêtres deux fois plus rapides, « Vorschlag » clair, Absicherung 1 120 → 125 ms | essais de page restants, six bancs, vitest ; **avec elle : fonctions zwilling-nacht et zwilling-ersatz** ; TEST : 7 nuits « fertig » |
+| LOTS-VILLE, page | bba7a2ce63b1d247918d2edb37ebca68563ec657 `c4/seite-kontrolle-pm-1224` | page suivante, base du Leitstand | série entière |
+| JUMEAU-1 | f4c063d754bdee2322cd9e906d48a7f3c20c8769 `c4/jumeau1-loesen-1224` | clé `zwilling:leitstand_1226` | base des parties |
+| SMART-3 | app ab68ac2010d `c4/zwilling-smart-3b-1224`, page 976249545c7 `c4/smart3-leitstand-1226` | Leitstand C et G ; une seule liste de Schichten in Gefahr (26, pas 15) | un seul drapeau avec JUMEAU-3 (`LEIT.an` / `LST.an`) |
+| JUMEAU-3 | app 3abcaf628e4 `c4/jumeau3-leitstand-1226`, page `c4/jumeau3-leitstand-seite-1226` | Leitstand A, B, E | son passé |
+| Film | clé `zwilling:zeitfilm_1225`, éteinte | animation continue | mesure avec gestes, trois fois |
+
+### 5 d. Les autres lots, à finir
+| Fenêtre | sha | Quoi | Ce qui manque |
+|---|---|---|---|
+| SMART-1 | 47f8d2eb0d4dbacb8d6b24e4bc752ba91ad9c527 | Smart, Assistent : 0 mauvaise carte sur 2 350 boutons | passe large |
+| JUMEAU-2 | 491292804869b072ffbdf7498ee19eb09f8160e5 `c4/jumeau2-suite-1224` | Smart, Kette ; clé `smart:kette_klar_1226` | série large, gestes à 390 |
+| S2 | 1047b379b1111543506d6dad9217b33079bc3a87 `c4/wily-antwort-zuerst-1225` | 40 réponses de plus | 1 rouge (Lieferschein), app |
+| Z3 | f1c80666b5a90390623978c1bac551d865c6b3d1 `c4/z3-halb-1226` | « Ich bin vor Ort » et accident gardés sans réseau | banc `checkin`, `unfall`, 20 répétitions |
+| MA-1 | f1c484a1529548c8e50c95f7fe9ed633819a417f `c4/ma-1-halb-1226` | un seul mot ne fait pas une Meldung | grande suite |
+| A5 | bac7baefb75 `c4/a5-halb-1226` | champ de Wily : 258 → 63 s à 400 kbit/s | rechargement plus lent, essais, images |
+| A5 | 961cf139716 | `josan:oeffnung_spaet_1226` | son passé 4b |
+| Z2 | c0cf4af6af4291ae5e984a3da6cd948a416e6b0d `c4/z2-halb-1226`, f4894e87135a43af76f8de1bc99db4410e51b12b `c4/z2-fragen-halb-1226` | vitesse étape 2 ; questions d'argent | but 300 ms pas atteint ; réunion avec le 66 |
+| Z4 | 631bad5ebd4d75eaa379fb879d012059ae382696 `c4/z4-halb-1226` | Smart, Radar : toutes les affaires avec délai et geste ; clé `smart:radar_1226` | essais, 390, disparition en 7 s au lieu de 3 |
+| K7 | 6a13899bde9 (dans le 67) | clé `fehler:lese_tuer_1226`, TEST d'abord | son passé |
+
+### 5 e. Rouges déjà dans le 66 (ce n'est pas ton lot)
+`motor-id-1217` ③ (migration 20261226011200 à donner à LOTS-RESTES) ; `smart1-sechs-1226` « Winterjacke » (réparé par SMART-1 3c10fe54dac et LOTS-RESTES) ; `m3-fix-tranche1-1208` (3) ; `lauf4/leser-anker-uebertragen` ⑪ ; `lauf4/un-trou-de-motif…` ④ ; `start-app-teile-1224/app-teile` ④ ; `modul-band-1213` ; `band-handeln-1213` ; `ukn-bedarf` ⑧ (essai vieux).
 
 ## 6. Les fenêtres à ouvrir
-(Le tableau arrive ici dans la prochaine version. Chaque fenêtre a son passé dans D/`passe/`.)
+29 fenêtres travaillaient. Le nombre permis en même temps a déjà été atteint une fois (24.12., 16:12) : ouvrir dans l'ordre du tableau, les suivantes dès qu'une place est libre. Le Chef choisit lui-même le modèle. Titre de la fenêtre = son nom.
+
+| Vague | Fenêtre | Mission | Premier pas |
+|---|---|---|---|
+| 1 | **LOTS-VILLE** | réunit la ville (page et app), un seul sha | finir les essais de 6323843515, donner le « vert » |
+| 1 | **S5** | réunit Wily, une seule voie de choix dans `unterwegs.js` | aider au 67, puis étape A de son plan |
+| 1 | **Z0** | juge de Wily, le lecteur avant la règle | juger lehrerE et l'élève, seuil |
+| 1 | **MA-TELEFON** | app du Mitarbeiter, téléphone, migrations de l'app | la faute TÜV |
+| 1 | **LOTS-RESTES** | registres, lots oubliés, rouges anciens | registres sur le 67, motor-id-1217 (011200) |
+| 1 | **JUMEAU-3** | Leitstand A, B, E | un seul drapeau avec SMART-3 |
+| 1 | **SMART-3** | Leitstand C, G ; nuit du serveur | idem ; deuxième partie des données lente |
+| 1 | **SMART-2** | dimension Zwilling ; mêmes nombres partout | `eineLage` dans Smart, Team et Wily |
+| 1 | **JUMEAU-1** | film, Leitstand D, base du Leitstand | mesure avec gestes, trois fois |
+| 1 | **JUMEAU-2** | dimension Kette ; Leitstand F (Zeitleiste) | série large de la Kette, puis Zeitleiste |
+| 1 | **CSS-BUERO** | aspect premium, Leitstand et sept dimensions | son passé, partie 5 |
+| 1 | **A5** | démarrage au réseau faible | finir `c4/a5-halb-1226` |
+| 1 | **SMART-1** | dimension Assistent | passe large sur 47f8d2eb0d4 |
+| 1 | **SMART-4** | Ziel, plans, nachweise | réparation Material/PSA |
+| 2 | **K7** | dimension Vorschau ; fichiers, base, place | vacuum de ce soir, puis Vorschau |
+| 2 | **A6** | dimension Kompass ; Urlaub, Lohn | son passé, partie 5 |
+| 2 | **Z4** | dimension Radar ; temps réel | finir `c4/z4-halb-1226` |
+| 2 | **FONCTIONS-1** | dimension Erfahrung ; serveur Lohn et mails | contrôle en ligne après la pose |
+| 2 | **FONCTIONS-2** | voix et micro | essai sur un vrai téléphone avec le Chef |
+| 2 | **MA-1** | lecteur de l'app Mitarbeiter ; suites de conversation | fonction « ce qui change » |
+| 2 | **S1** | Wily suit une conversation | fichier d'exemples des suites |
+| 2 | **S2** | vérité des réponses et des montants | rouge du Lieferschein, puis « la vérité des chiffres » |
+| 2 | **Z2** | vitesse de Wily, questions d'argent | trouver l'arrêt de 5 s |
+| 2 | **A4** | Fuhrpark, Kraftstoff, Unterkunft, trajets | finir la série de son lot |
+| 2 | **A1** | plan, demandes, questions de la direction | passage large |
+| 2 | **Z3** | réseau coupé ou faible, QM, Sakra | bancs `checkin`, `unfall` |
+| 2 | **MA-3** | Teamleiter, dangers, phrases du chantier | quatrième série neuve |
+| 2 | **Z1** | serveur, vitesse de la base, examens | nuit du 27.12., lecture du 28.12. |
+| 2 | **MAQUETTE** | dessins avec le Chef | seulement quand il l'ouvre |
+
+### Le texte à donner à chaque fenêtre (remplacer <FENETRE> et <PREMIER PAS>)
+```
+INTERDIT de te créer des règles, des limites ou des prudences : seul le Chef en donne.
+Tu es la fenêtre <FENETRE> de l'app Josan (dépôt Wilyjames/josan-app). Tu continues exactement là où l'ancienne fenêtre du même nom s'est arrêtée le 26.12. Rien à zéro, rien perdu.
+1. git fetch origin reprise/plan-1217, puis un arbre partiel : git worktree add --no-checkout <scratchpad>/bus origin/reprise/plan-1217 ; git -C <scratchpad>/bus sparse-checkout set docs/plan-1217 ; git -C <scratchpad>/bus checkout
+2. Lis en entier, sans survoler : docs/plan-1217/compte5/reprise-1226/passe/<FENETRE>.md (et les fichiers du même nom à côté), INTERDITS.md, CHEF-MOT-POUR-MOT.md, puis docs/plan-1217/compte4/reprise-1224/DEMARRAGE-FENETRE.md et ta page <FENETRE>.md. Tes outils : docs/plan-1217/compte5/reprise-1226/outils/<FENETRE>/.
+3. Base de ton travail : la branche que COORD te dit (au départ c4/zug66-stand-1050). Ta branche : celle de ton passé.
+4. Premier pas : <PREMIER PAS>. Ensuite la partie 5 de ton passé, dans l'ordre.
+5. Un lot fini = un sha vert poussé, une ligne dans « À poser » de docs/plan-1217/planspiel-direkt-1223/prets/FILE-LOTS-1224.md, un message court à COORD : ce que la personne voit, clé, migration, essais avec les nombres, rouges et leur cause. COORD seul met en ligne.
+6. Jamais add -A à la racine, stash, --no-verify, force-push, rebase, pull request. Jamais de secret, vrai nom ou montant réel dans un commit ou un message. Les essais n'écrivent jamais dans la vraie base.
+7. Tu tranches toi-même selon ta proposition. App en allemand, premium ; entête, menu et navigation restent. Tout commit fini est poussé tout de suite.
+Réponds d'abord en cinq lignes : ce que tu as lu, où ça s'est arrêté, ton premier pas.
+```
 
 ## 7. Ton rythme
 - Toutes les 20 minutes : lire les messages et le bus, répondre à chaque fenêtre, trancher, donner le prochain pas, prendre les lots verts. Aucune fenêtre sans travail.

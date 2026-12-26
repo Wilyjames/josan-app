@@ -1,0 +1,39 @@
+// node runde.mjs R dist karte out breite views(komma) rollen…  → out/<rolle>-<schirm>-<b>-<theme>.jpg + out/<rolle>-<b>.json
+import fs from "node:fs";
+const [,,R,dist,karte,out,b,vs,...rollen]=process.argv;const H0=+b<700?844:900;process.chdir(R);process.env.TZ="Europe/Berlin";
+const {bankStarten}=await import(R+"/scripts/planspiel-abnahme-1222/bank.mjs"),{weltFaelle}=await import(R+"/scripts/planspiel-abnahme-1222/welt-faelle.mjs");
+const bank=await bankStarten({karte,dist,bauen:false,welt:weltFaelle({})}),TS=".content [role=tab],.content .mod-tab,.content .seg2 button,.content .pg-tab,.content .subtab,.content .uk-reiter button";
+const FEHLER=()=>{
+ const o=[],W=innerWidth,S=e=>e.checkVisibility({visibilityProperty:true,opacityProperty:true}),T=e=>(e.innerText||e.textContent||e.ariaLabel||"").replace(/\s+/g," ").trim().slice(0,60),N=e=>{let s="";for(let c=e,i=0;c&&i<3;c=c.parentElement,i++){const k=typeof c.className==="string"?c.className.trim().split(/\s+/).slice(0,2).join("."):"";s=c.tagName.toLowerCase()+(k?"."+k:"")+(c.dataset&&c.dataset.anker?"@"+c.dataset.anker:"")+(s?">"+s:"")}return s};
+ const P=(art,e,x="")=>o.push({art,wo:N(e),t:T(e),x});const alle=[...document.body.querySelectorAll("*")].filter(e=>!e.closest(".toast,.fristglocke,svg,[data-anker='staging'],.staging-marke")&&S(e));
+ const roll=e=>{for(let c=e.parentElement;c;c=c.parentElement){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowX)&&c.scrollWidth>c.clientWidth+1)return c}return null},eig=e=>[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim());
+ const rgb=s=>{const m=s.match(/[\d.]+/g);if(!m)return null;let v=m.map(Number);if(/^color\(srgb/.test(s))v=[v[0]*255,v[1]*255,v[2]*255,v[3]??1];return /oklab|oklch|lab\(/.test(s)?null:[v[0],v[1],v[2],v[3]??1]},lum=c=>{const f=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+ for(const e of alle){const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(r.width<2||r.height<2)continue;const t=eig(e);
+  if(t&&/(hidden|clip)/.test(s.overflowX)&&e.scrollWidth>e.clientWidth+2)P("schnitt-x",e,`${e.clientWidth}/${e.scrollWidth} ${s.textOverflow}`);
+  if(t&&/(hidden|clip)/.test(s.overflowY)&&e.scrollHeight>e.clientHeight+4)P("schnitt-y",e,`${e.clientHeight}/${e.scrollHeight}`);
+  if(t&&!roll(e)&&r.right>W+1&&s.position!=="fixed")P("draussen",e,`${Math.round(r.right)}`);
+  if(t){for(let c=e.parentElement,i=0;c&&i<6;c=c.parentElement,i++){const cs=getComputedStyle(c),q=c.getBoundingClientRect();if(/(hidden|clip)/.test(cs.overflowX)&&(r.right>q.right+3||r.left<q.left-3)&&c!==document.body){P("beschnitten",e,`${Math.round(r.right-q.right)}`);break}if(/(auto|scroll)/.test(cs.overflowX))break}
+   const f=rgb(s.color);let g=null,bild=false,a=1;for(let c=e;c;c=c.parentElement){const cs=getComputedStyle(c);a*=+cs.opacity;if(cs.backgroundImage!=="none"){bild=true;break}const x=rgb(cs.backgroundColor);if(!x&&cs.backgroundColor!=="rgba(0, 0, 0, 0)"){bild=true;break}if(x&&x[3]>.95){g=x;break}if(x&&x[3]>.05){bild=true;break}}
+   if(f&&g&&!bild&&!e.closest("[disabled],[aria-disabled=true]")){const k=f[3]*a,m=[0,1,2].map(i=>f[i]*k+g[i]*(1-k)),A=lum(m),B=lum(g),v=(Math.max(A,B)+.05)/(Math.min(A,B)+.05),px=parseFloat(s.fontSize),gross=px>=24||(px>=18.6&&+s.fontWeight>=700);if(v<(gross?3:4.5)-.05)P("kontrast",e,v.toFixed(2))}}
+  if(e.tagName==="BUTTON"&&(s.borderStyle==="outset"||s.backgroundColor==="rgb(239, 239, 239)"||s.backgroundColor==="buttonface"||/^(13\.3333px Arial|400 13\.3333px Arial)/.test(s.font)))P("nackt",e,s.font.slice(0,40));
+  if((e.tagName==="SELECT"||e.tagName==="INPUT"&&/text|search|number|date|time/.test(e.type))&&(s.borderStyle==="inset"||s.fontFamily==="Arial"))P("nackt",e);}
+ const K=alle.filter(e=>e.matches("button,a[href],input,select,textarea,[role=button],[role=tab]")&&e.getBoundingClientRect().width>6),R0=K.map(e=>e.getBoundingClientRect());
+ const fest=e=>{for(let c=e;c;c=c.parentElement)if(/fixed|sticky/.test(getComputedStyle(c).position))return true;return false},da=(e,x,y)=>{const z=document.elementFromPoint(x,y);return z&&(e.contains(z)||z.contains(e))};
+ for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length&&K.length<900;j++){const p=R0[i],q=R0[j];if(p.bottom<=q.top+4||q.bottom<=p.top+4||p.right<=q.left+4||q.right<=p.left+4)continue;if(K[i].contains(K[j])||K[j].contains(K[i])||fest(K[i])||fest(K[j])||roll(K[i])!==roll(K[j]))continue;if(K[i].closest("label")&&K[i].closest("label")===K[j].closest("label"))continue;P("ueber",K[i],"× "+N(K[j])+" «"+T(K[j]).slice(0,30)+"» "+[Math.round(Math.min(p.right,q.right)-Math.max(p.left,q.left)),Math.round(Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top))])}
+ for(const e of alle){const s=getComputedStyle(e);if(/(auto|scroll)/.test(s.overflowY)&&e.scrollHeight>e.clientHeight+12&&e.closest(".content")&&!e.matches(".content,textarea,select"))P("rollkasten",e,`${e.clientHeight}/${e.scrollHeight}`)}
+ const c=document.querySelector(".content");if(c){const z=[...c.querySelectorAll("*")].filter(e=>S(e)&&(eig(e)||e.matches("img,svg,canvas,input,button"))).map(e=>e.getBoundingClientRect()).filter(r=>r.height>2&&r.width>2).sort((x,y)=>x.top-y.top);let u=null;for(const r of z){if(u!==null&&r.top-u>(W<700?160:220))o.push({art:"leer",wo:`y ${Math.round(u)}`,t:"",x:Math.round(r.top-u)});u=Math.max(u??0,r.bottom)}}
+ if(document.documentElement.scrollWidth>W+1)o.push({art:"quer",wo:"html",t:"",x:document.documentElement.scrollWidth-W});
+ return o};
+for(const r of rollen){const alles={};let s;try{s=await bank.sitzung({drole:r,breite:+b,planspiel:false,dunkel:false})}catch(e){console.log("PAS",r,String(e).slice(0,200));continue}
+ const p=s.page,w=ms=>p.waitForTimeout(ms);p.setDefaultTimeout(20000);await p.setViewportSize({width:+b,height:H0});p.on("pageerror",e=>console.log("ERREUR",r,b,String(e).slice(0,160)));
+ const ruhig=async()=>{for(let z=0;z<9&&await p.evaluate(()=>/wird geladen|lädt …|Wird gelesen|wird gerechnet/i.test((document.querySelector(".content,.macontent")||document.body).innerText));z++)await w(700)};
+ const foto=async n=>{await ruhig();const hoch=await p.evaluate(()=>Math.max(0,...[...document.querySelectorAll(".content,.main,.macontent")].map(e=>e.scrollHeight)));const H=/^showroom/.test(n)?H0:Math.min(7000,Math.max(H0,hoch+150));await p.setViewportSize({width:+b,height:H});await w(700);
+  for(const t of ["hell","dunkel"]){await p.evaluate(t=>{document.documentElement.dataset.theme=t==="dunkel"?"dark":"light"},t);await w(900);alles[`${n}|${t}`]=await p.evaluate(FEHLER);await p.screenshot({path:`${out}/${r}-${n}-${b}-${t}.jpg`,type:"jpeg",quality:62,timeout:60000})}
+  await p.evaluate(()=>{document.documentElement.dataset.theme="light"});await p.setViewportSize({width:+b,height:H0})};
+ for(const v of vs.split(",")){try{await s.geh("/"+v);await w(2600);const ort=await p.evaluate(()=>location.pathname);if(!ort.startsWith("/"+v)){alles[v]=[{art:"weg",wo:ort}];continue}
+  await foto(v);if(/^(showroom|mein_zwilling|assistent)$/.test(v))continue;
+  const l=await p.evaluate(q=>[...new Set([...document.querySelectorAll(q)].filter(e=>e.checkVisibility()&&e.getAttribute("aria-selected")!=="true").map(e=>e.innerText.replace(/\d+/g,"").replace(/\s+/g," ").trim()).filter(Boolean))].slice(0,12),TS);
+  for(const n of l){const h=(await p.evaluateHandle(([q,n])=>[...document.querySelectorAll(q)].find(e=>e.checkVisibility()&&e.innerText.replace(/\d+/g,"").replace(/\s+/g," ").trim()===n),[TS,n])).asElement();if(!h)continue;await h.click({timeout:5000}).catch(()=>{});await w(1600);await foto(v+"_"+n.replace(/[^\wäöüÄÖÜß]+/g,"-").slice(0,28))}
+ }catch(e){console.log("PAS",r,b,v,String(e).slice(0,160))}}
+ fs.writeFileSync(`${out}/${r}-${b}.json`,JSON.stringify(alles,null,1));console.log("FERTIG",r,b,Object.keys(alles).length);await s.zu()}
+await bank.zu();process.exit(0);

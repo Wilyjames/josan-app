@@ -1,0 +1,7 @@
+39× abgeschnitten hart · - · b. · « Heute » · 40px · zwilling@390/fahrgemeinschaft zwilling-fristen@390/fahrgemeinschaft zwilling-wirkung@390/fahrgemeinschaft zwilling-machbarkeit@390/fahrgemeinschaft zwilling-ziel@390/fahrgemeinschaft
+6× klebt am Rahmen  · assistent.dauer.konto-neu · button.jw-knopf · « Freitag » · 1/95px · wily-heute@390/fahrgemeinschaft wily-heute@1440/fahrgemeinschaft wily-heute@390/lohn wily-heute@1440/lohn wily-heute@390/master
+6× Fokusrahmen abgeschnitten  · assistent.dauer.konto-neu · input. · « Uhrzeit » · 4px · wily-heute@390/fahrgemeinschaft wily-heute@1440/fahrgemeinschaft wily-heute@390/lohn wily-heute@1440/lohn wily-heute@390/master
+6× abgeschnitten … · - · span. · « Mitteilungen gesendet: 6 Meldungen » · 14px · zwilling@390/lohn zwilling-wirkung@390/lohn zwilling-autopilot@390/lohn zwilling@390/master zwilling-wirkung@390/master
+2× abgeschnitten … · - · small. · « 5 Konten laufen nach der eingestellten Regel » · 16px · zwilling@1440/lohn zwilling-wirkung@1440/lohn
+1× abgeschnitten hart · - · em. · « rechnet … » · 61px · zwilling-erfahrung@390/fahrgemeinschaft
+1× abgeschnitten hart · ma-team.wily · span. · « für die Lohnbuchhaltung » · 2px · wily-gespraech@390/lohn

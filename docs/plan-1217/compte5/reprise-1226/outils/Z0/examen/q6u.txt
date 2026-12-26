@@ -1,0 +1,229 @@
+chefin|frage|is der joris eigentlich noch krank oder schafft der wieder|Ist Joris Fernbach am Donnerstag, 24.12.2026, noch krankgemeldet?|neu1
+chefin|frage|Hat bei uns seit Oktober jemand von sich aus gekündigt?|Welche Mitarbeiter haben seit dem 01.10.2026 selbst gekündigt?|neu2
+chefin|frage|wie viel geld is grad draußen, alle offenen rechnungen auf einen haufen|Wie hoch ist die Summe aller offenen Rechnungen am Donnerstag, 24.12.2026?|neu3
+chefin|frage|Mit welchem Kunden machen wir den größten Umsatz?|Welcher Kunde hat 2026 den höchsten Umsatz gebracht?|neu4
+chefin|auftrag|die gesa kriegt nen unbefristeten ab ersten februar, sag der verwaltung die solln den vertrag schreiben|Aufgabe an die Verwaltung: für Gesa Platzhalter einen unbefristeten Arbeitsvertrag ab Montag, 01.02.2027, vorbereiten.|neu5
+chefin|auftrag|Den Urlaub vom Falk im Januar lehne ich ab, da brauchen wir jeden Mann.|Den Urlaubsantrag von Falk Demowski für Januar 2027 ablehnen, Begründung: hoher Personalbedarf.|neu6
+chefin|auftrag|dem arvid sein vorschuss is ok von mir aus, aber nur die hälfte, zwohundert|Den Vorschussantrag von Arvid Brachfeld mit 200 Euro statt 400 Euro genehmigen.|neu7
+einsatzleiter|frage|Alba wieder fit? ich tät sie gern für montag nehmen|Ist Alba Testmann am Montag, 28.12.2026, noch krankgemeldet oder wieder einsatzfähig?|neu8
+einsatzleiter|frage|wer hat für silvester frei beantragt, i brauch die liste|Welche Mitarbeiter haben für Donnerstag, 31.12.2026, Urlaub oder frei beantragt?|neu9
+einsatzleiter|frage|Wer darf außer Bruno noch als Bahnübergangsposten stehen?|Welche Mitarbeiter außer Bruno Probst-Probe haben die Qualifikation Bahnübergangsposten (325 BÜP)?|neu10
+einsatzleiter|frage|kommt der piet über die zehn stunden wenn ich ihm sonntag no zwei dranhäng|Überschreitet Piet Entwurf am Sonntag, 27.12.2026, die Höchstarbeitszeit von 10 Stunden, wenn seine Schicht um 2 Stunden verlängert wird?|neu11
+einsatzleiter|auftrag|tausch ma dario und falk am mittwoch, dario modellingen, falk beispielhausen|Am Mittwoch, 30.12.2026, die Einsätze tauschen: Dario Beispiel nach Modellingen Hbf, Falk Demowski nach Beispielhausen Bf.|neu12
+einsatzleiter|auftrag|Gesa meldet sich grad krank bis Sonntag, trag das ein und nimm sie aus dem Plan.|Gesa Platzhalter von Donnerstag, 24.12.2026, bis Sonntag, 27.12.2026, krankmelden und aus den Schichten in diesem Zeitraum nehmen.|neu13
+einsatzleiter|auftrag|neue nachtschicht musterstadt samstag, zweiundzwanzig bis sechs, drei sipos, namen kommen später|Für Musterstadt Gbf am Samstag, 26.12.2026, eine Nachtschicht von 22:00 bis 06:00 Uhr mit 3 unbesetzten Plätzen für Sicherungsposten (100 SI) anlegen.|neu14
+verwaltung|frage|hat der sverre die kündigung schon unterschrieben zurückgeschickt|Liegt die unterschriebene Kündigung von Sverre Morgental schon vor?|neu15
+verwaltung|frage|Von wem fehlt uns noch eine Krankschreibung für diese Woche?|Von welchen krankgemeldeten Mitarbeitern fehlt für die KW 52 (21.12. bis 27.12.2026) noch die ärztliche Bescheinigung?|neu16
+verwaltung|frage|wat für ne steuernummer ham wir bei fsg drin stehn|Welche Steuernummer ist bei Kunde FSG hinterlegt?|neu17
+verwaltung|frage|Wer hat im Januar Geburtstag?|Welche Mitarbeiter haben im Januar 2027 Geburtstag?|neu18
+verwaltung|auftrag|elif is umgezogen, übungsgasse neun in testdorf, änders bitte|Die Anschrift von Elif Übungsberg auf Übungsgasse 9, Testdorf, ändern.|neu19
+verwaltung|auftrag|Schreiben Sie bitte die Dezemberrechnung für Kunde Zwei als Entwurf, noch nicht verschicken.|Einen Rechnungsentwurf für Kunde Zwei über die Leistungen im Dezember 2026 erstellen, ohne ihn zu versenden.|neu20
+verwaltung|auftrag|leech beim falk de neie führerschein in die akt, gültig bis zwoundreißisch|Den neuen Führerschein von Falk Demowski in der Personalakte ablegen, gültig bis 2032.|neu21
+lohn|frage|wie viel krankentage hat der dario in dem jahr schon voll wegen de sechs wochen|Wie viele Krankheitstage hat Dario Beispiel 2026, und ist die Grenze von sechs Wochen Lohnfortzahlung erreicht?|neu22
+lohn|frage|Zahlen wir Cleo noch Lohnfortzahlung oder ist schon die Krankenkasse dran?|Bekommt Cleo Musterfeld wegen Krankheit noch Lohnfortzahlung, oder zahlt bereits die Krankenkasse?|neu23
+lohn|frage|wer kriegt für heilig abend feiertagszuschlag alles|Welche Mitarbeiter bekommen für Donnerstag, 24.12.2026, einen Feiertagszuschlag?|neu24
+lohn|frage|Ist der Novemberlohn bei allen raus?|Ist der Lohn für November 2026 an alle Mitarbeiter ausgezahlt?|neu25
+lohn|auftrag|buch der alba die vier stund minus vom konto, des war a fehler, also gutschreibn|Alba Testmann 4 Stunden auf dem Arbeitszeitkonto gutschreiben, Grund: fehlerhafter Abzug.|neu26
+lohn|auftrag|Fahrgeld Elif Dezember, einhundertvierzig Kilometer, bitte mit abrechnen|Für Elif Übungsberg Fahrgeld über 140 km in der Lohnabrechnung Dezember 2026 berücksichtigen.|neu27
+lohn|auftrag|Schicken Sie Gesa ihre Abrechnung von September noch einmal zu.|Die Lohnabrechnung September 2026 erneut an Gesa Platzhalter senden.|neu28
+teamleiter|frage|wat is mit elif, liegt die immer noch flach|Ist Elif Übungsberg am Donnerstag, 24.12.2026, noch krankgemeldet?|neu29
+teamleiter|frage|Hab ich morgen einen neuen Mann dabei, der noch eingewiesen werden muss?|Welchem Mitarbeiter im Team fehlt für den Einsatz am Freitag, 25.12.2026, noch die Einweisung auf der Baustelle?|neu30
+teamleiter|frage|wieviel stundn hammer heit alle zam auf der baustell|Wie viele Stunden hat das eigene Team am Donnerstag, 24.12.2026, zusammen erfasst?|neu31
+teamleiter|frage|is mein ln von dienstag durch oder ham die wieder was zu meckern|Ist der vom Teamleiter eingereichte Leistungsnachweis vom Dienstag, 22.12.2026, geprüft und angenommen?|neu32
+teamleiter|auftrag|Pause heute für alle halbe Stunde von eins bis halb zwei, trag ein|Für das ganze Team am Donnerstag, 24.12.2026, eine Pause von 13:00 bis 13:30 Uhr eintragen.|neu33
+teamleiter|auftrag|linus geht früher, neunzehn uhr is schluss gewesen für den|Für Linus Tannreich am Donnerstag, 24.12.2026, das Arbeitsende auf 19:00 Uhr setzen.|neu34
+teamleiter|auftrag|Bitte zwei Mann zusätzlich für Sonntag anfragen, wir schaffen das zu viert nicht.|Bei der Einsatzleitung für Sonntag, 27.12.2026, 2 zusätzliche Mitarbeiter für das eigene Team anfordern.|neu35
+fuhrpark|frage|Hat Piet nach dem Unfall mit dem Bus 5 schon einen Unfallbericht abgegeben?|Liegt der Unfallbericht von Piet Entwurf zum Unfall mit Bus 5 (XX-UE 104) schon vor?|neu36
+fuhrpark|frage|wann muss kleinwagn acht zum ölwechsl|Wann ist der nächste Ölwechsel bei Kleinwagen 8 (XX-UE 107) fällig?|neu37
+fuhrpark|frage|welches auto steht am meisten nur rum|Welches Fahrzeug wurde 2026 am wenigsten genutzt?|neu38
+fuhrpark|auftrag|Bus sechs geht am siebenten in de Werkstatt, Bremsen, zwee Tage|Werkstatttermin für Bus 6 (XX-UE 105) von Donnerstag, 07.01.2027, bis Freitag, 08.01.2027, eintragen: Bremsen.|neu39
+fuhrpark|auftrag|Bei Kastenwagen 2 fehlt der Verbandskasten, bestell einen neuen.|Für Kastenwagen 2 (XX-UE 101) einen neuen Verbandskasten bestellen.|neu40
+fuhrpark|auftrag|dem joris den kombi vier wegnehmen, kriegt jetzt die cleo|Kombi 4 (XX-UE 103) von Joris Fernbach auf Cleo Musterfeld umschreiben.|neu41
+fuhrpark|auftrag|beule am kastenwagen eins is repariert, vierhundertzehn euro, rechnung hab ich hier|Den Schaden (Beule) an Kastenwagen 1 (XX-UE 100) als repariert eintragen, Kosten 410 Euro.|neu42
+projektmanager|frage|wie weit sind mir mit projekt zwei, prozentual|Wie hoch ist der Fertigstellungsgrad von Projekt Übung Zwei (P-9002) in Prozent?|neu43
+projektmanager|frage|Welche Aufträge haben noch keinen Bauleiter als Ansprechpartner?|Bei welchen Aufträgen fehlt der Ansprechpartner des Kunden (Bauleiter)?|neu44
+projektmanager|frage|hat der kunde den nachtrag bei projekt eins schon angenommen|Ist der Nachtrag zu Projekt Übung Eins (P-9001) vom Kunden schon angenommen?|neu45
+projektmanager|auftrag|häng den A-9005 an projekt drei dran, der is falsch zugeordnet|Den Auftrag A-9005 dem Projekt Übung Drei (P-9003) zuordnen.|neu46
+projektmanager|auftrag|Setzen Sie Auftrag A-9003 auf pausiert, der Kunde hat noch keine Sperrpause.|Den Auftrag A-9003 auf pausiert setzen, Grund: Der Kunde hat noch keine Sperrpause.|neu47
+projektmanager|auftrag|besprechung mit infrago am fünften januar um zehn, trag mir dat in kalender|Termin am Dienstag, 05.01.2027, um 10:00 Uhr anlegen: Besprechung mit InfraGo.|neu48
+projektmanager|auftrag|mach mol e angebot für fwd, achthundert stunde sipo ab märz|Ein Angebot für Fwd über 800 Stunden Sicherungsposten (100 SI) ab Montag, 01.03.2027, anlegen.|neu49
+qm|frage|War der Sturz von Dario neulich meldepflichtig für die BG?|Ist der Arbeitsunfall (Sturz) von Dario Beispiel bei der Berufsgenossenschaft meldepflichtig?|neu50
+qm|frage|wer muss noch zur unterweisung dies jahr|Welche Mitarbeiter haben die Sicherheitsunterweisung für 2026 noch nicht gemacht?|neu51
+qm|frage|auf welcher bst ham wir die meisten mängel|Auf welcher Baustelle wurden 2026 die meisten Mängel erfasst?|neu52
+qm|auftrag|foto vom loch im zaun musterstadt an den mangel hängen den i gestern angelegt hab|Das Foto vom Loch im Zaun an den am Mittwoch, 23.12.2026, angelegten Mangel auf Musterstadt Gbf anhängen.|neu53
+qm|auftrag|Die Frist beim Mangel in Testdorf bitte um drei Tage verlängern, bis Donnerstag.|Die Frist des Mangels auf Testdorf BÜ von Montag, 28.12.2026, auf Donnerstag, 31.12.2026, verlängern.|neu54
+qm|auftrag|beschwerde von kunde eins aufnehmen, posten war am handy, übungstal dienstagnacht|Beschwerde von Kunde Eins erfassen: Sicherungsposten auf Übungstal Tunnel war in der Nacht vom Dienstag, 22.12.2026, am Handy.|neu55
+qm|auftrag|trag beim bruno ein dass er heut unterwiesen is, brandschutz|Bei Bruno Probst-Probe die Unterweisung Brandschutz mit Datum Donnerstag, 24.12.2026, eintragen.|neu56
+unterkunft|frage|Der Falk liegt krank im Zimmer, hat er das Bett dann über Sonntag hinaus?|Ist das Bett von Falk Demowski, der krank in der Unterkunft liegt, über Sonntag, 27.12.2026, hinaus gebucht?|neu57
+unterkunft|frage|wer hat'n schlüssel vom übungsblick zimmer zwei|Wer hat den Schlüssel zu Zimmer 2 im Haus Übungsblick?|neu58
+unterkunft|frage|was hat uns des wohne im november insgsamt koscht|Wie hoch waren die gesamten Unterkunftskosten im November 2026?|neu59
+unterkunft|auftrag|Gesa soll ab dem vierten Januar ein Einzelzimmer in der Wohnung Modell bekommen, für zwei Wochen.|Gesa Platzhalter von Montag, 04.01.2027, bis Montag, 18.01.2027, in einem Einzelzimmer in der Wohnung Modell unterbringen.|neu60
+unterkunft|auftrag|reinigung für pension probe am dreißigsten bestellen, nach dem auszug|Reinigung in der Pension Probe für Mittwoch, 30.12.2026, nach dem Auszug beauftragen.|neu61
+unterkunft|auftrag|dario und bruno vertragen sich nich, steck den bruno in zimmer vier|Bruno Probst-Probe in Zimmer 4 umziehen lassen, damit er nicht mehr mit Dario Beispiel in einem Zimmer wohnt.|neu62
+unterkunft|auftrag|Fernseher im Übungsblick geht nimmer, sag am Vermieter Bscheid|Dem Vermieter von Haus Übungsblick melden, dass der Fernseher defekt ist.|neu63
+lnb|frage|wer hat den ln beispielhausen vom mittwoch unterschrieben|Wer hat den Leistungsnachweis Beispielhausen Bf vom Mittwoch, 23.12.2026, unterschrieben?|neu64
+lnb|frage|Wie viele Stunden stehen auf den Nachweisen für InfraGo im Dezember?|Wie viele Stunden umfassen die Leistungsnachweise für InfraGo im Dezember 2026?|neu65
+lnb|frage|steht der piet auf dem ln vom montag drauf obwohl der krank war|Ist Piet Entwurf im Leistungsnachweis vom Montag, 21.12.2026, aufgeführt, obwohl er krankgemeldet war?|neu66
+lnb|auftrag|die ln von musterstadt kw 51 sin geprüft, alle grün machen|Alle Leistungsnachweise Musterstadt Gbf der KW 51 (14.12. bis 20.12.2026) als geprüft markieren.|neu67
+lnb|auftrag|Erinnern Sie Kunde Drei an die fehlende Unterschrift auf dem Nachweis vom 17. Dezember.|Kunde Drei an die fehlende Unterschrift auf dem Leistungsnachweis vom Donnerstag, 17.12.2026, erinnern.|neu68
+lnb|auftrag|auf dem ln testdorf von sonntag fehlt der joris, nachtschicht acht stund, schreib den dazu|Im Leistungsnachweis Testdorf BÜ vom Sonntag, 20.12.2026, Joris Fernbach mit 8 Stunden Nachtschicht ergänzen.|neu69
+lnb|auftrag|gib die nachweise probeheim november rüber an die rechnung|Die Leistungsnachweise Probeheim Strecke vom November 2026 zur Abrechnung weitergeben.|neu70
+master|frage|welche rechte hat die elif im moment|Welche Rolle und Rechte hat Elif Übungsberg in der App?|neu71
+master|frage|Wer hat die Krankmeldung von Arvid gelöscht und wann?|Wer hat die Krankmeldung von Arvid Brachfeld gelöscht, und zu welchem Zeitpunkt?|neu72
+master|frage|läuft die sicherung nachts durch oder is die hängen geblieben|Wurde die letzte nächtliche Datensicherung erfolgreich abgeschlossen?|neu73
+master|auftrag|mach nen login für unsern neuen Falk, nur als mitarbeiter|Einen App-Zugang für Falk Demowski mit der Rolle Mitarbeiter anlegen.|neu74
+master|auftrag|Nehmen Sie Dario die Rechte für den Fuhrpark wieder weg.|Dario Beispiel die Rolle Fuhrpark entziehen.|neu75
+master|auftrag|der joris hat a neis handy, schmeiß des alte gerät raus|Das alte Gerät von Joris Fernbach aus seinem Benutzerkonto abmelden.|neu76
+kraftstoff|frage|wer tankt bei uns immer so teuer|Welcher Fahrer hat 2026 den höchsten durchschnittlichen Literpreis getankt?|neu77
+kraftstoff|frage|Wie viele Liter sind letzte Woche in den Bus 5 gegangen?|Wie viele Liter wurden in der KW 51 (14.12. bis 20.12.2026) in Bus 5 (XX-UE 104) getankt?|neu78
+kraftstoff|frage|jibts tankungen wo keen kilometerstand dabei is|Bei welchen Tankungen fehlt der Kilometerstand?|neu79
+kraftstoff|auftrag|kleinwagen sieben gestern dreißig liter super, vierundfuffzig euro, buch ein|Tankung für Kleinwagen 7 (XX-UE 106) vom Mittwoch, 23.12.2026, erfassen: 30 Liter Super, 54 Euro.|neu80
+kraftstoff|auftrag|Bitte für Bus 6 eine zweite Tankkarte beantragen.|Eine zweite Tankkarte für Bus 6 (XX-UE 105) beantragen.|neu81
+kraftstoff|auftrag|km stand bei der tankung von cleo is quatsch, richtig is vierundachtzigtausend zwohundert|Den Kilometerstand bei der letzten Tankung von Cleo Musterfeld auf 84.200 km berichtigen.|neu82
+material|frage|Wo sind die ganzen Funkgeräte hin?|Auf welchen Baustellen oder bei welchen Mitarbeitern befinden sich die Funkgeräte?|neu83
+material|frage|hat der sverre sei zeug scho abgebn wo er doch gekündigt hat|Hat Sverre Morgental, der gekündigt hat, seine Ausrüstung schon zurückgegeben?|neu84
+material|frage|wieviel ham wir für westen ausgegeben dies jahr|Wie hoch waren die Ausgaben für Warnwesten 2026?|neu85
+material|auftrag|bestell fuffzig paar handschuh größe zehn, beim gleichen wie immer|50 Paar Handschuhe in Größe 10 beim üblichen Lieferanten bestellen.|neu86
+material|auftrag|Alba hat heute einen Helm und eine Regenjacke bekommen, bitte verbuchen.|Ausgabe an Alba Testmann am Donnerstag, 24.12.2026, buchen: 1 Schutzhelm und 1 Regenjacke.|neu87
+material|auftrag|lager gezählt, warnleuchten sinds einundvierzig nich fünfundvierzig|Den Lagerbestand der Warnleuchten nach der Zählung von 45 auf 41 berichtigen.|neu88
+statistiker|frage|Sind dieses Jahr mehr Leute krank gewesen als letztes?|War die Krankenquote 2026 höher als 2025?|neu89
+statistiker|frage|wie viel kündigungen hattn mir im dritten quartal|Wie viele Kündigungen gab es im 3. Quartal 2026 (01.07. bis 30.09.2026)?|neu90
+statistiker|frage|was bringt uns ne stunde im schnitt an erlös|Wie hoch war 2026 der durchschnittliche Erlös je geleisteter Stunde?|neu91
+statistiker|auftrag|mach mir ne grafik, stunden pro monat, nur nachtarbeit, ganzes jahr|Ein Diagramm der Nachtarbeitsstunden je Monat für das Jahr 2026 erstellen.|neu92
+statistiker|auftrag|Legen Sie die Umsatzliste nach Kunden als PDF in meine Ablage.|Eine Liste des Umsatzes 2026 je Kunde als PDF in der eigenen Ablage speichern.|neu93
+statistiker|auftrag|nimm aus der auswertung vom november die baustelle modellingen raus und rechne neu|Die Auswertung für November 2026 ohne die Baustelle Modellingen Hbf neu berechnen.|neu94
+fahrgemeinschaft|frage|Fährt Cleo am Mittwoch, oder ist die noch krankgeschrieben?|Ist Cleo Musterfeld am Mittwoch, 30.12.2026, als Fahrerin eingeteilt, oder ist sie noch krankgemeldet?|neu95
+fahrgemeinschaft|frage|wann muss der bus los damit mir um sechs in modellingen sin|Wann muss die Fahrgemeinschaft nach Modellingen Hbf abfahren, um dort um 06:00 Uhr anzukommen?|neu96
+fahrgemeinschaft|frage|wer hat keinen lappen von de leute am sonntag|Welche am Sonntag, 27.12.2026, eingeteilten Mitarbeiter haben keinen Führerschein?|neu97
+fahrgemeinschaft|auftrag|die zwei autos nach musterstadt am montag zusammenlegen, reicht der bus fünf|Die zwei Fahrgemeinschaften nach Musterstadt Gbf am Montag, 28.12.2026, zu einer Fahrt mit Bus 5 (XX-UE 104) zusammenlegen.|neu98
+fahrgemeinschaft|auftrag|Bitte Gesa am Dienstag unterwegs in Testdorf einsammeln lassen.|Bei der Fahrgemeinschaft am Dienstag, 29.12.2026, für Gesa Platzhalter einen Zustieg in Testdorf eintragen.|neu99
+fahrgemeinschaft|auftrag|schmeiß den linus aus der fahrt morgen, der kommt mitm rad|Linus Tannreich aus der Fahrgemeinschaft am Freitag, 25.12.2026, entfernen, weil er mit dem Rad kommt.|neu100
+ma|frage|Joris hustet der noch rum daheim oder steht der Samstag wieder neben mir?|Ist Joris Fernbach am Samstag, 26.12.2026, noch krankgemeldet oder wieder im Einsatz?|neu101
+ma|frage|was passiert eigentlich wenn i kündig, wie lang muss i dann no kemma|Welche Kündigungsfrist gilt für Enno Sandmark?|neu102
+ma|frage|Falk hatte Unfall gestern, stimmt das?|Gab es am Mittwoch, 23.12.2026, einen Unfall mit Falk Demowski?|neu103
+ma|frage|Wie hoch darf ein Vorschuss bei uns höchstens sein?|Wie hoch ist der höchste Vorschuss, den Enno Sandmark bekommen kann?|neu104
+ma|frage|wenn ich im urlaub krank werd, krieg ich die tage dann wieder|Werden Enno Sandmark Urlaubstage gutgeschrieben, wenn er im Urlaub krank wird?|neu105
+ma|frage|wo muss ich anrufen falls mir mal schlecht wird auf arbeit|Welche Nummer soll Enno Sandmark anrufen, falls er während der Arbeit krank wird?|neu106
+ma|frage|hot de Linus an Weihnachten Urlaub oder schafft der aach|Hat Linus Tannreich am Freitag, 25.12.2026, und Samstag, 26.12.2026, Urlaub, oder ist er eingeteilt?|neu107
+ma|frage|steht mein unfall vom oktober noch irgendwo bei euch in den akten|Ist der Arbeitsunfall von Enno Sandmark vom Oktober 2026 dokumentiert?|neu108
+ma|frage|Chef will mich kündigen oder ist nur Gerede von Kollege?|Liegt eine Kündigung für Enno Sandmark vor?|neu109
+ma|frage|Bis wann bin ich laut App krankgeschrieben?|Bis zu welchem Datum ist Enno Sandmark in der App krankgemeldet?|neu110
+ma|auftrag|wie isset, kann ich nächste woche freitag blau machen, also richtig mit urlaubsschein|Enno Sandmark beantragt einen Urlaubstag für Freitag, 01.01.2027.|neu111
+ma|auftrag|Wisst ihr was, ich komm morgen nicht, mein Magen dreht sich nur noch.|Enno Sandmark meldet sich für Freitag, 25.12.2026, krank (Magenbeschwerden).|neu112
+ma|auftrag|könnts ihr mir fünfhundert vorstrecken, des auto is hi|Enno Sandmark beantragt einen Vorschuss von 500 Euro, Grund: Autoreparatur.|neu113
+ma|auftrag|ich hör auf bei euch zum letzten februar, was muss ich da machen, nehmt das mal auf|Enno Sandmark kündigt zum Sonntag, 28.02.2027; die Kündigungsabsicht an die Verwaltung weitergeben und auf die nötige Schriftform hinweisen.|neu114
+ma|auftrag|is mir vorhin n schotterstein aufn fuß gefallen, muss man dat melden? dann meld dat|Arbeitsunfall melden: Enno Sandmark ist am Donnerstag, 24.12.2026, ein Schotterstein auf den Fuß gefallen.|neu115
+ma|frage|welche hausnummer hat die pension, steh hier im dunkeln|Wie lautet die genaue Adresse der Unterkunft Pension Probe, in der Enno Sandmark untergebracht ist?|neu116
+ma|frage|Bruno seine nummer bitte, der hat mein ladekabel|Wie lautet die Telefonnummer von Bruno Probst-Probe?|neu117
+ma|frage|gibts am montag parkplatz in musterstadt oder alles voll|Gibt es an der Baustelle Musterstadt Gbf am Montag, 28.12.2026, Parkplätze für Enno Sandmark?|neu118
+ma|frage|wieviel plus stunden kann ich abfeiern bevor die weg sind|Bis wann muss Enno Sandmark seine Überstunden abbauen, bevor sie verfallen?|neu119
+ma|frage|Bekomme ich Weihnachtsgeld?|Erhält Enno Sandmark für 2026 Weihnachtsgeld?|neu120
+ma|frage|wer hot mei stunde vom montag gekürzt un warum|Wer hat die Stunden von Enno Sandmark vom Montag, 21.12.2026, gekürzt, und aus welchem Grund?|neu121
+ma|frage|hab ich heut überhaupt eingestempelt|Ist der Arbeitsbeginn von Enno Sandmark am Donnerstag, 24.12.2026, erfasst?|neu122
+ma|frage|Muss ich für Schulung Januar was mitbringen, Ausweis oder so?|Welche Unterlagen muss Enno Sandmark zur Schulung im Januar 2027 mitbringen?|neu123
+ma|frage|kriegn mir für auswärts schlafen no a geld dazu|Erhält Enno Sandmark für Übernachtungen auswärts Übernachtungsgeld?|neu124
+ma|frage|darf ich mit mein führerschein den bus fünf fahren|Darf Enno Sandmark mit seiner Führerscheinklasse Bus 5 (XX-UE 104) fahren?|neu125
+ma|frage|Wann hab ich das letzte Mal frei gehabt, ich mein n ganzen Sonntag?|Wann hatte Enno Sandmark zuletzt an einem Sonntag keine Schicht?|neu126
+ma|frage|wo gebe ich alte jacke ab|Wo kann Enno Sandmark seine alte Arbeitsjacke zurückgeben?|neu127
+ma|frage|Sind meine neuen Handschuhe schon im Lager angekommen?|Sind die für Enno Sandmark bestellten Handschuhe schon eingetroffen?|neu128
+ma|frage|wann soll'n mer morgn abfahrn, der dario sagt nix|Um wie viel Uhr fährt die Fahrgemeinschaft von Enno Sandmark am Freitag, 25.12.2026, ab?|neu129
+ma|frage|wie heißt der bauleiter vom kunden in testdorf|Wer ist der Ansprechpartner des Kunden auf der Baustelle Testdorf BÜ?|neu130
+ma|frage|Hat jemand auf meinen Hinweis mit der kaputten Lampe reagiert?|Wie ist der Bearbeitungsstand der Meldung von Enno Sandmark über die defekte Lampe?|neu131
+ma|frage|welche steuerklass hobts ihr bei mir drin|Welche Steuerklasse ist bei Enno Sandmark hinterlegt?|neu132
+ma|frage|muss mein lnachweis heute kunde unterschreiben oder macht das bruno|Wer muss den Leistungsnachweis vom Donnerstag, 24.12.2026, unterschreiben, der Kunde oder Bruno Probst-Probe?|neu133
+ma|frage|ab wieviel uhr zählt nacht|Ab welcher Uhrzeit gilt für Enno Sandmark der Nachtzuschlag?|neu134
+ma|frage|Kann ich noch eine Woche im Februar nehmen, oder reicht mein Urlaub nicht?|Hat Enno Sandmark für 2027 genug Urlaubstage für eine Woche im Februar 2027?|neu135
+ma|auftrag|pause vergessen einzutragen, gestern zwölf bis halb eins|Für Enno Sandmark am Mittwoch, 23.12.2026, eine Pause von 12:00 bis 12:30 Uhr nachtragen.|neu136
+ma|auftrag|Schlüssel von Kombi 4 liegt im Handschuhfach, gib das bitte an Cleo weiter.|Cleo Musterfeld mitteilen: Der Schlüssel von Kombi 4 (XX-UE 103) liegt im Handschuhfach.|neu137
+ma|auftrag|kombi drei hat hinten links kei luft mehr, hab uffgepumpt, hält net|Mangel am Kombi 3 (XX-UE 102) melden: Der Reifen hinten links verliert Luft.|neu138
+ma|auftrag|ich nehm samstag die schicht vom sverre wenn der nich will|Enno Sandmark bietet an, die Schicht von Sverre Morgental am Samstag, 26.12.2026, zu übernehmen.|neu139
+ma|auftrag|Trag bitte ein: heute 14 bis 22 Uhr gearbeitet, Beispielhausen.|Arbeitszeit von Enno Sandmark am Donnerstag, 24.12.2026, auf Beispielhausen Bf von 14:00 bis 22:00 Uhr eintragen.|neu140
+ma|auftrag|helm hat riss, ich will neue, blau wenn gibt|Enno Sandmark meldet seinen Schutzhelm als defekt (Riss) und fordert einen neuen an, möglichst in Blau.|neu141
+ma|auftrag|meld mi für den ersthelferkurs im märz o|Enno Sandmark für den Ersthelferkurs im März 2027 anmelden.|neu142
+ma|auftrag|kannste dem bruno schreiben der zaun in modellingen steht offen|Bruno Probst-Probe mitteilen: Der Zaun auf der Baustelle Modellingen Hbf steht offen.|neu143
+ma|auftrag|Meine Frau heißt jetzt auch Sandmark, trag sie als Notfallkontakt ein, 01555 654321.|Als Notfallkontakt von Enno Sandmark die Ehefrau (Nachname Sandmark) mit der Nummer 01555 654321 eintragen.|neu144
+ma|auftrag|die waschmaschin im übungsblick lauft aus, alles nass, schickts wen|Mangel im Haus Übungsblick melden: Die Waschmaschine läuft aus, bitte schnell beheben lassen.|neu145
+ma|auftrag|zug fällt aus, bin erst um dreiundzwanzig uhr da, sag das dem linus|Linus Tannreich mitteilen: Enno Sandmark kommt am Donnerstag, 24.12.2026, wegen Zugausfall erst um 23:00 Uhr.|neu146
+ma|auftrag|Bitte schick mir meine Stunden vom November als PDF.|Den Stundennachweis von Enno Sandmark für November 2026 als PDF bereitstellen.|neu147
+ma|auftrag|kilometer kastenwagen eins abends, einhundertdreizehntausend und fünfzig|Den Kilometerstand von Kastenwagen 1 (XX-UE 100) am Donnerstag, 24.12.2026, mit 113.050 km eintragen.|neu148
+ma|auftrag|i mog mitn piet nimmer auf oa zimmer, der schnarcht wia a sägwerk|Enno Sandmark bittet um ein anderes Zimmer, weil Piet Entwurf, mit dem er das Zimmer teilt, schnarcht.|neu149
+ma|auftrag|nimm mein antrag für fünften februar zurück, hochzeit is verschoben|Den Antrag von Enno Sandmark auf einen freien Tag am Freitag, 05.02.2027, zurückziehen.|neu150
+ma|auftrag|hab parkschein bezahlt acht euro fünfzig, will ich wieder haben, foto mach ich|Auslage von Enno Sandmark zur Erstattung einreichen: Parkschein 8,50 Euro, Foto des Belegs folgt.|neu151
+ma|auftrag|Ich bestätige meine Schicht am Montag.|Enno Sandmark bestätigt seine Schicht am Montag, 28.12.2026.|neu152
+ma|auftrag|weck mich ma um halb fünf morgen früh, sonst verpenn ick|Für Enno Sandmark eine Erinnerung am Freitag, 25.12.2026, um 04:30 Uhr anlegen: aufstehen.|neu153
+ma|auftrag|funkgerät batterie tot, brauch andere für morgen|Enno Sandmark meldet den Akku seines Funkgeräts als defekt und braucht für Freitag, 25.12.2026, Ersatz.|neu154
+ma|auftrag|fast wär mir einer vor den zug gelaufen in übungstal, is gut gegangen, schreibs trotzdem auf|Beinaheunfall auf Übungstal Tunnel am Donnerstag, 24.12.2026, erfassen: Eine Person wäre fast vor einen Zug gelaufen, niemand wurde verletzt.|neu155
+ma|auftrag|Bei Sonntag steht Früh, ich kann nur Spät. Gib das der Einsatzleitung weiter.|Der Einsatzleitung mitteilen: Enno Sandmark kann am Sonntag, 27.12.2026, keine Frühschicht, nur eine Spätschicht übernehmen.|neu156
+ma|auftrag|mei krankenkass hot gwechselt, bin jetzt bei der musterkass|Die Krankenkasse von Enno Sandmark auf Musterkasse ändern.|neu157
+ma|auftrag|hab zwei westen übrig, könnt ihr zurückbuchen, leg ich ins lager|Rückgabe von 2 Warnwesten durch Enno Sandmark an das Lager buchen.|neu158
+ma|auftrag|ganze januar bitte ich will viel arbeiten, auch wochenende, sag chef|Der Einsatzleitung mitteilen: Enno Sandmark möchte im Januar 2027 möglichst viel arbeiten, auch an Wochenenden.|neu159
+ma|auftrag|Kratzer an der Schiebetür vom Bus 6, war schon vorher da, bitte festhalten.|Einen Kratzer an der Schiebetür von Bus 6 (XX-UE 105) als Vorschaden melden; Enno Sandmark hat ihn nicht verursacht.|neu160
+einsatzleiter|frage|um wieviel uhr is am sonntag schluss in musterstadt|Um wie viel Uhr endet am Sonntag, 27.12.2026, die Schicht auf Musterstadt Gbf?|neu161
+chefin|frage|Wann geht die Spätschicht im Tunnel morgen los?|Um wie viel Uhr beginnt am Freitag, 25.12.2026, die Spätschicht auf Übungstal Tunnel?|neu162
+master|frage|Ab wann is de Gesa wieder druff aufm Plan?|Wann ist Gesa Platzhalter nach dem Donnerstag, 24.12.2026, das nächste Mal eingeteilt?|neu163
+einsatzleiter|frage|nächster einsatz vom arvid, wann kommt der|An welchem Tag hat Arvid Brachfeld seine nächste Schicht?|neu164
+chefin|frage|wann hat denn der falk das letzte mal für uns draußen gestanden|Wann war Falk Demowski zuletzt zu einer Schicht eingeteilt?|neu165
+einsatzleiter|frage|Letzte Schicht von Alba, welcher Tag war das?|An welchem Tag war Alba Testmann zuletzt eingeteilt?|neu166
+einsatzleiter|frage|wo hab i den piet am dienstag hingsteckt|Auf welcher Baustelle ist Piet Entwurf am Dienstag, 29.12.2026, eingeteilt?|neu167
+master|frage|Wohin muss Cleo am Neujahrstag?|Auf welcher Baustelle ist Cleo Musterfeld am Freitag, 01.01.2027, eingeteilt?|neu168
+chefin|frage|wo treibt sich der bruno heut rum|Auf welcher Baustelle ist Bruno Probst-Probe am Donnerstag, 24.12.2026, eingeteilt?|neu169
+chefin|frage|wieviel mann ham mer silvester am laafe|Wie viele Mitarbeiter sind am Donnerstag, 31.12.2026, eingeteilt?|neu170
+einsatzleiter|frage|Kopfzahl Modellingen Montag?|Wie viele Mitarbeiter sind am Montag, 28.12.2026, auf Modellingen Hbf eingeteilt?|neu171
+chefin|frage|Welche unserer Leute stehen in diesem Augenblick am Gleis?|Welche Mitarbeiter arbeiten am Donnerstag, 24.12.2026, um 22:30 Uhr?|neu172
+master|frage|is grad noch einer draußen oder sin alle daheim|Ist am Donnerstag, 24.12.2026, um 22:30 Uhr noch jemand in einer Schicht, und wer?|neu173
+einsatzleiter|frage|wer schafft jetz grad in testdorf|Welche Mitarbeiter arbeiten am Donnerstag, 24.12.2026, um 22:30 Uhr auf Testdorf BÜ?|neu174
+chefin|frage|welcher tag nächste woche is am vollsten mit leut|An welchem Tag der KW 53 (28.12.2026 bis 03.01.2027) sind die meisten Mitarbeiter eingeteilt?|neu175
+einsatzleiter|frage|An welchem Dezembertag hatten wir die größte Mannschaft draußen?|An welchem Tag im Dezember 2026 waren die meisten Mitarbeiter eingeteilt?|neu176
+master|frage|kommt demnächst irgendwo ne frische baustelle dazu|Welche Baustellen beginnen nach dem Donnerstag, 24.12.2026, neu?|neu177
+chefin|frage|Wo legen wir in der ersten Januarwoche erstmals los?|Auf welchen Baustellen beginnt die Arbeit in der KW 1 (04.01. bis 10.01.2027) neu?|neu178
+einsatzleiter|frage|wie lang ham mir beispielhausen no drin stehn|Bis zu welchem Datum ist die Baustelle Beispielhausen Bf im Einsatzplan?|neu179
+chefin|frage|Bis zu welchem Tag ist Testdorf verplant?|Bis zu welchem Datum ist die Baustelle Testdorf BÜ im Einsatzplan?|neu180
+einsatzleiter|frage|wer kennt probeheim noch gar nich, war da nie|Welche Mitarbeiter waren noch nie auf Probeheim Strecke eingeteilt?|neu181
+master|frage|Gibt es Leute, die den Tunnel bisher kein einziges Mal gesehen haben?|Welche Mitarbeiter waren noch nie auf Übungstal Tunnel eingeteilt?|neu182
+einsatzleiter|frage|wann ham dario und elif mal wieder zusammen dienst|Wann sind Dario Beispiel und Elif Übungsberg das nächste Mal gemeinsam in einer Schicht eingeteilt?|neu183
+chefin|frage|Stehen Linus und Joris nächste Woche irgendwann auf derselben Baustelle?|An welchen Tagen der KW 53 (28.12.2026 bis 03.01.2027) sind Linus Tannreich und Joris Fernbach auf derselben Baustelle eingeteilt?|neu184
+chefin|frage|falk oder gesa, wer hat im dezember mehr gschafft|Wer hat im Dezember 2026 mehr Stunden, Falk Demowski oder Gesa Platzhalter?|neu185
+einsatzleiter|frage|Wer liegt diese Woche bei den Stunden vorn, Arvid oder Bruno?|Wer hat in der KW 52 (21.12. bis 27.12.2026) mehr Stunden, Arvid Brachfeld oder Bruno Probst-Probe?|neu186
+master|frage|zeig ma was in der kw zwei so ansteht|Welche Schichten stehen in der KW 2 (11.01. bis 17.01.2027) im Einsatzplan?|neu187
+chefin|frage|Wie schaut der Plan zwischen den Jahren aus?|Welche Schichten stehen in der KW 53 (28.12.2026 bis 03.01.2027) im Einsatzplan?|neu188
+einsatzleiter|frage|wann hat der sverre nächste woche nix|An welchen Tagen der KW 53 (28.12.2026 bis 03.01.2027) hat Sverre Morgental keine Schicht?|neu189
+master|frage|Welche Tage sind bei Elif im Januar noch leer?|An welchen Tagen im Januar 2027 hat Elif Übungsberg keine Schicht?|neu190
+chefin|frage|Hat Alba zwischen Weihnachten und Neujahr mal einen Tag Ruhe, und wann?|An welchen Tagen von Sonntag, 27.12.2026, bis Donnerstag, 31.12.2026, hat Alba Testmann keine Schicht?|neu191
+einsatzleiter|frage|wer muss am montag als allererster raus|Welcher Mitarbeiter hat am Montag, 28.12.2026, den frühesten Schichtbeginn?|neu192
+chefin|frage|Wessen Dienst beginnt am zweiten Feiertag am frühesten?|Welcher Mitarbeiter hat am Samstag, 26.12.2026, den frühesten Schichtbeginn?|neu193
+einsatzleiter|frage|welche bst is am ersten weihnachtstag ganz leer|Auf welchen Baustellen ist am Freitag, 25.12.2026, niemand eingeteilt?|neu194
+master|frage|Haben wir am Mittwoch eine Baustelle ohne einen einzigen Mann?|Auf welchen Baustellen ist am Mittwoch, 30.12.2026, niemand eingeteilt?|neu195
+einsatzleiter|frage|sag mir die tage wo der joris nächst woch schafft|An welchen Tagen der KW 53 (28.12.2026 bis 03.01.2027) ist Joris Fernbach eingeteilt?|neu196
+chefin|frage|An welchen Januartagen ist Dario im Dienst?|An welchen Tagen im Januar 2027 ist Dario Beispiel eingeteilt?|neu197
+einsatzleiter|frage|wieviel tach hängt der linus jetz schon ohne pause durch|Wie viele Tage in Folge ist Linus Tannreich bis Donnerstag, 24.12.2026, eingeteilt?|neu198
+chefin|frage|Wie lange arbeitet Cleo ab Montag ohne freien Tag durch?|Wie viele Tage in Folge ist Cleo Musterfeld ab Montag, 28.12.2026, eingeteilt?|neu199
+chefin|frage|so übern daumen, wieviel leut ham mer am tag draußen im dezember|Wie viele Mitarbeiter waren im Dezember 2026 durchschnittlich pro Tag eingeteilt?|neu200
+master|frage|Mit welcher durchschnittlichen Besetzung lief Musterstadt letzte Woche?|Wie viele Mitarbeiter waren in der KW 51 (14.12. bis 20.12.2026) durchschnittlich pro Tag auf Musterstadt Gbf eingeteilt?|neu201
+einsatzleiter|frage|wer schiebt am dienstag die nacht|Welche Mitarbeiter sind am Dienstag, 29.12.2026, in der Nachtschicht eingeteilt?|neu202
+master|frage|nachtdienst am sonntag, wen hammer da|Welche Mitarbeiter sind am Sonntag, 27.12.2026, in der Nachtschicht eingeteilt?|neu203
+chefin|frage|Wen trifft es über Neujahr mit der Nachtschicht?|Welche Mitarbeiter sind in der Nacht von Donnerstag, 31.12.2026, auf Freitag, 01.01.2027, in der Nachtschicht eingeteilt?|neu204
+einsatzleiter|frage|wer is unser stammgast in modellingen, also am öftesten dort|Welcher Mitarbeiter war am häufigsten auf Modellingen Hbf eingeteilt?|neu205
+master|frage|Wer hat dieses Jahr die meisten Schichten in Testdorf gemacht?|Welcher Mitarbeiter war 2026 am häufigsten auf Testdorf BÜ eingeteilt?|neu206
+chefin|frage|seit wann hocken mir eigentlich scho in probeheim|Seit welchem Datum arbeiten wir auf der Baustelle Probeheim Strecke?|neu207
+einsatzleiter|frage|Wann war unser erster Tag in Musterstadt?|An welchem Datum war die erste Schicht auf der Baustelle Musterstadt Gbf?|neu208
+ma|auftrag|Ich möchte nächste Woche Freitag Urlaub|-|u1
+ma|auftrag|ich brauch nächste woche freitag frei|-|u2
+ma|auftrag|Ich möchte am Freitag nächste Woche Urlaub|-|u3
+ma|auftrag|kann ich freitag in einer woche urlaub haben|-|u4
+ma|auftrag|nächste woche montag urlaub bitte|-|u5
+ma|auftrag|Ich möchte Urlaub am 01.01.2027|-|u6
+ma|auftrag|übernächste woche mittwoch hätte ich gern urlaub|-|u7
+ma|auftrag|nächste woche freitag kann ich nicht arbeiten|-|u8
+ma|auftrag|am freitag hätte ich gern frei|-|u9
+ma|auftrag|ich brauche montag bis freitag nächste woche urlaub|-|u10
+ma|auftrag|muss ich nächste woche freitag arbeiten|-|u11
+einsatzleiter|auftrag|setz piet nächste woche freitag in testdorf ein|-|u12
+einsatzleiter|auftrag|nimm cleo nächste woche mittwoch aus dem plan|-|u13
+einsatzleiter|auftrag|trag für arvid nächste woche freitag urlaub ein|-|u14
+qm|auftrag|beschwerde von kunde eins aufnehmen, posten war am handy, übungstal dienstagnacht|-|u15
+qm|auftrag|beschwerde von kunde zwei eintragen: absperrung testdorf stand offen am donnerstag|-|u16
+ma|auftrag|wie isset, kann ich nächste woche freitag blau machen, also richtig mit urlaubsschein|-|u17
+ma|auftrag|ich bin nächste woche mittwoch krank geschrieben beim arzt|-|u18
+ma|auftrag|tausch nächste woche freitag mit linus|-|u19
+ma|auftrag|schreib dem bruno: nächste woche freitag hab ich zeit|-|u20
+lnb|auftrag|sperr den kunden zwei, der zahlt nicht|-|u21

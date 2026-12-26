@@ -1,0 +1,40 @@
+einsatzleiter|frage|also von denen die am samstag schaffen wer hat denn da am sonntag dann frei|Welche Leute sind am Samstag, 26.12.2026 eingeteilt, haben aber am Sonntag, 27.12.2026 frei?|tag
+chefin|frage|die zweite kalender woche im januar wie viel stunden sind denn da äh schon eingeplant so alles zusammen|Wie viele Arbeitsstunden sind für die KW 2 (11.01. bis 17.01.2027) insgesamt eingeplant?|tag
+chefin|frage|ist denn heut früh eigentlich wieder einer zu spät gekommen|Welche Mitarbeiter sind am Donnerstag, 24.12.2026 zu spät zur Schicht gekommen, und um wie viele Minuten?|tag
+einsatzleiter|frage|sag mal wann hab ich denn nächste woche meine baustellen begehung drin stehen|An welchem Tag und um wie viel Uhr ist in der KW 53 (28.12.2026 bis 03.01.2027) eine Baustellenbegehung des fragenden Einsatzleiters eingetragen?|tag
+chefin|frage|gibts im februar tage wo mir mehr wie zwei leut gleichzeitig im urlaub haben|An welchen Tagen im Februar 2027 (01.02. bis 28.02.2027) haben mehr als zwei Mitarbeiter gleichzeitig Urlaub?|tag
+einsatzleiter|frage|am montag nee am dienstag war das wer ist denn da für wen eingesprungen|Wer ist am Dienstag, 22.12.2026 für welchen Kollegen in einer Schicht eingesprungen?|tag
+chefin|frage|ähm zwischen den jahren wer hockt denn da am dreißigsten im büro|Wer ist am Mittwoch, 30.12.2026 für den Bürodienst eingetragen?|tag
+einsatzleiter|frage|am siebten äh am achten januar brauchen wir da mehr leute als wir überhaupt da haben|Ist am Freitag, 08.01.2027 der Personalbedarf aller Baustellen höher als die Zahl der verfügbaren Mitarbeiter, und um wie viele?|tag
+chefin|frage|an welchem wochen tag melden sich die leut denn am meisten krank ist das wirklich immer der montag|An welchem Wochentag gingen im Jahr 2026 bis zum 24.12.2026 die meisten Krankmeldungen ein?|tag
+einsatzleiter|frage|hat sich für morgen eigentlich schon einer krank gemeldet oder äh bleibts ruhig|Welche Mitarbeiter sind für Freitag, 25.12.2026 krankgemeldet?|tag
+chefin|frage|die gesa platz halter wie viel nächte hat die denn dieses jahr auswärts geschlafen also in den unterkünften|Wie viele Nächte war Gesa Platzhalter im Jahr 2026 bis zum 24.12.2026 in Unterkünften der Firma untergebracht?|person
+einsatzleiter|frage|der falk demo ski hat der seinen hör test und den seh test noch gültig|Sind der Hörtest und der Sehtest von Falk Demowski am Donnerstag, 24.12.2026 noch gültig, und bis wann?|person
+chefin|frage|haben wir der cleo muster feld eigentlich mal ne abmahnung geschrieben|Ist in der Personalakte von Cleo Musterfeld eine Abmahnung hinterlegt, und von welchem Datum?|person
+einsatzleiter|frage|wer wohnt denn von unsere leut am nächsten an test dorf dran falls da mal schnell einer hin muss|Welcher Mitarbeiter wohnt laut hinterlegter Adresse am nächsten an der Baustelle Testdorf BÜ?|person
+chefin|frage|ja und nächstes jahr hat da einer jubiläum also fünf jahre oder zehn jahre bei uns|Welche Mitarbeiter haben im Jahr 2027 (01.01. bis 31.12.2027) ein Dienstjubiläum von fünf oder zehn Jahren, und an welchem Datum?|person
+chefin|frage|mit dem bruno probst äh probe wann hab ich mich da das letzte mal hingesetzt zum mitarbeiter gespräch|An welchem Datum fand das letzte Mitarbeitergespräch mit Bruno Probst-Probe statt?|person
+einsatzleiter|frage|der joris fern bach sein helm wie lang ist der denn noch gut|Bis zu welchem Datum darf der an Joris Fernbach ausgegebene Schutzhelm verwendet werden?|person
+einsatzleiter|frage|in beispiel hausen haben die da eigentlich nen container zum aufwärmen und ähm ein klo|Sind für die Baustelle Beispielhausen Bf ein Aufenthaltscontainer und eine Toilette hinterlegt?|baustelle
+chefin|frage|welche baustell hängt denn grad hinterm zeit plan her|Welche laufenden Baustellen liegen am Donnerstag, 24.12.2026 hinter dem Zeitplan, und um wie viele Tage?|baustelle
+einsatzleiter|frage|modell ingen am haupt bahnhof wie erreich ich denn da den fahr dienst leiter|Welche Telefonnummer des zuständigen Fahrdienstleiters ist für die Baustelle Modellingen Hbf hinterlegt?|baustelle
+chefin|frage|hat sich der kunde vom übungs tal tunnel dieses jahr mal beschwert bei uns|Welche Beschwerden des Kunden zur Baustelle Übungstal Tunnel sind im Jahr 2026 bis zum 24.12.2026 eingetragen?|baustelle
+einsatzleiter|frage|was bauen die denn da in probe heim grad überhaupt schienen oder äh ober leitung|Welche Bauarbeiten sind für die Baustelle Probeheim Strecke am Donnerstag, 24.12.2026 eingetragen?|baustelle
+einsatzleiter|frage|test dorf nein muster stadt mein ich wie wird denn da gesichert mit absperrung oder mit posten|Welches Sicherungsverfahren ist für die Baustelle Musterstadt Gbf festgelegt, feste Absperrung oder Sicherungsposten?|baustelle
+chefin|frage|von denen die grad laufen welche baustelle ham mer denn da schon am allerlängsten|Welche am Donnerstag, 24.12.2026 laufende Baustelle hat das früheste Beginndatum, und wann war das?|baustelle
+chefin|frage|die fremd firmen also die sub unternehmer was haben wir denen dieses jahr bezahlt|Wie hoch sind die Kosten für Nachunternehmer im Jahr 2026 bis zum 24.12.2026?|geld
+chefin|frage|ähm wann geht denn der lohn für dezember raus an die leut|An welchem Datum werden die Löhne für Dezember 2026 ausgezahlt?|geld
+chefin|frage|was nehmen wir denn so ein pro arbeits stunde sagen wir oktober nee november|Wie hoch war der Umsatz pro geleisteter Arbeitsstunde im November 2026 (01.11. bis 30.11.2026)?|geld
+chefin|frage|die angebote wo die kunden nein gesagt haben was wär das denn an geld gewesen dieses jahr|Wie hoch ist der Gesamtwert der Angebote, die Kunden im Jahr 2026 bis zum 24.12.2026 abgelehnt haben?|geld
+chefin|frage|sag amol das weihnachts geld was hat mich das jetz insgesamt gekostet|Wie hoch ist die Summe des im Jahr 2026 bis zum 24.12.2026 an alle Mitarbeiter gezahlten Weihnachtsgeldes?|geld
+chefin|frage|hat uns eigentlich ein kunde mal ne rechnung gekürzt oder äh reklamiert dieses jahr|Welche Rechnungen wurden im Jahr 2026 bis zum 24.12.2026 von Kunden gekürzt oder beanstandet, und um welche Beträge geht es?|geld
+chefin|frage|schuhe jacken helme das ganze zeug was haben wir da dieses jahr ausgegeben|Wie hoch sind die Ausgaben für Schutzkleidung (PSA) im Jahr 2026 bis zum 24.12.2026?|geld
+einsatzleiter|frage|im kombi drei äh im kombi vier ist da der verbands kasten noch gut oder abgelaufen|Bis zu welchem Datum ist der Verbandskasten in Kombi 4 (XX-UE 103) haltbar?|fahrzeug
+chefin|frage|der klein wagen acht darf der eigentlich auch privat gefahren werden|Ist für Kleinwagen 8 (XX-UE 107) die private Nutzung erlaubt?|fahrzeug
+einsatzleiter|frage|haben wir für den bus fünf jetz nen leih wagen solang der in der werkstatt steht|Ist für Bus 5 (XX-UE 104) am Donnerstag, 24.12.2026 ein Ersatzfahrzeug gemietet, und welches?|fahrzeug
+chefin|frage|wie alt ist denn der kasten wagen zwei eigentlich schon die alte kiste|Welches Baujahr beziehungsweise welche Erstzulassung hat Kastenwagen 2 (XX-UE 101)?|fahrzeug
+chefin|frage|für die wohnung modell was haben wir da denn an kaution hinterlegt|Wie hoch ist die Kaution, die für die Unterkunft Wohnung Modell hinterlegt ist?|gemischt
+einsatzleiter|frage|der linus tann reich mit wem liegt der denn auf dem zimmer|Mit wem teilt sich Linus Tannreich am Donnerstag, 24.12.2026 das Zimmer in seiner Unterkunft?|gemischt
+chefin|frage|so sachen wo beinah was passiert wär wie viel haben die leut da dieses jahr gemeldet|Wie viele Beinaheunfälle wurden im Jahr 2026 bis zum 24.12.2026 gemeldet?|gemischt
+einsatzleiter|frage|warn westen in l nein in x l wie viel liegen denn da noch im lager|Wie viele Warnwesten in Größe XL sind am Donnerstag, 24.12.2026 im Lager vorhanden?|gemischt
+chefin|frage|unser zertifikat vom qualitäts management wie lang gilt das denn noch|Bis zu welchem Datum ist das Zertifikat der Firma für das Qualitätsmanagement gültig?|gemischt

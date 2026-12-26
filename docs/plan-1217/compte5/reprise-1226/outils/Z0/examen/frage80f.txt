@@ -1,0 +1,40 @@
+chefin|frage|du wily der arwied brach felt wann muss der denn das nächste mal wieder raus|An welchem Tag ab Freitag, 25.12.2026, und auf welcher Baustelle hat Arvid Brachfeld seine nächste geplante Schicht?|tag
+chefin|frage|wann haben wir das letzte mal an einem sonntag gearbeitet|Welches ist der letzte Sonntag vor heute, Donnerstag, 24.12.2026, an dem Leute gearbeitet haben?|tag
+einsatzleiter|frage|die kleo muster feld wann isch die s nächschte mal in test dorf eideilt|An welchem Tag ab Freitag, 25.12.2026, ist Cleo Musterfeld das nächste Mal auf der Baustelle Testdorf BÜ eingeteilt?|tag
+chefin|frage|an welchem tag war letzte woche am wenigsten los also ich mein wo waren die wenigsten leute auf schicht|An welchem Tag der KW 51 (Montag, 14.12.2026, bis Sonntag, 20.12.2026) haben die wenigsten Leute gearbeitet, und wie viele waren es?|tag
+chefin|frage|ab wann ist der piet entwurf wieder aus dem urlaub zurück|An welchem Tag ist Piet Entwurf nach seinem laufenden oder nächsten Urlaub (Stand 24.12.2026) wieder da?|tag
+chefin|frage|sag mal um wie viel uhr hat denn gestern der letzte feier abend gemacht|Um wie viel Uhr endete am Mittwoch, 23.12.2026, die letzte erfasste Arbeitszeit, und bei wem?|tag
+einsatzleiter|frage|der enno sand mark an welche tage könnt ich den nächste woche noch irgendwo hin stecken|An welchen Tagen der KW 53 (Montag, 28.12.2026, bis Sonntag, 03.01.2027) ist Enno Sandmark noch frei, also nicht eingeteilt und nicht abwesend?|tag
+chefin|frage|was liegt am vierzehnten januar bei uns an|Was ist am Donnerstag, 14.01.2027, geplant, also welche Einsätze, auf welchen Baustellen und mit welchen Leuten?|tag
+chefin|frage|welcher tag war beim swerre morgen thal der längste im dezember wo hat der die meisten stunden gehabt|An welchem Tag vom 01.12.2026 bis heute, 24.12.2026, hat Sverre Morgental die meisten Stunden gearbeitet, und wie viele?|tag
+einsatzleiter|frage|wann ist die nächste schulung und wer muss da hin|An welchem Tag ab heute, Donnerstag, 24.12.2026, findet die nächste Schulung statt, und welche Leute nehmen teil?|tag
+chefin|frage|alors äh was ist heute seit mittag alles passiert in die app ich war nämlich nicht im büro|Welche Änderungen und Ereignisse stehen für heute, Donnerstag, 24.12.2026, ab 12:00 Uhr im Verlauf der App?|tag
+einsatzleiter|frage|bis wie viel uhr müssen die leute am 30 in bei spiel hausen bleiben|Um wie viel Uhr endet am Mittwoch, 30.12.2026, die Schicht auf der Baustelle Beispielhausen Bf?|tag
+chefin|frage|nu welcher tag is denn im neuen jahr der erste wo wir wieder raus machen auf de baustelle|Welches ist ab Freitag, 01.01.2027, der erste Tag, an dem Leute auf einer Baustelle eingeteilt sind?|tag
+einsatzleiter|frage|an welchen tagen in ka we eins hab ich in modelling hbf noch keine sicherungs auf sicht stehen|An welchen Tagen der KW 1 (Montag, 04.01.2027, bis Sonntag, 10.01.2027) ist auf der Baustelle Modellingen Hbf noch keine Sicherungsaufsicht (150 SA) eingeteilt?|tag
+chefin|frage|sind am samstag den 9 januar mehr leute im einsatz als am samstag davor|Sind am Samstag, 09.01.2027, mehr Leute eingeplant als am Samstag, 02.01.2027, und wie viele sind es jeweils?|tag
+chefin|frage|wer hat sich denn am sechzehnten äh quatsch am siebzehnten krank gemeldet|Welche Leute haben sich am Donnerstag, 17.12.2026, krankgemeldet? (Der 16.12. wurde korrigiert.)|tag
+chefin|frage|wie viele tage am stück hat der joris fern bach jetzt eigentlich schon durch gearbeitet ohne einen tag pause|Wie viele Tage hintereinander hat Joris Fernbach bis heute, Donnerstag, 24.12.2026, ohne freien Tag gearbeitet?|person
+chefin|frage|welche schulungen hat dario beispiel schon gemacht|Welche Schulungen sind für Dario Beispiel als absolviert hinterlegt?|person
+chefin|frage|der bruno propst probe hat der einen befristeten vertrag und wenn ja wann ist da schluss|Ist der Arbeitsvertrag von Bruno Probst-Probe befristet, und wenn ja, an welchem Datum endet er?|person
+einsatzleiter|frage|mit wem war die elif übungsberg am dienstag zusammen auf schicht|Welche Leute haben am Dienstag, 22.12.2026, zusammen mit Elif Übungsberg in derselben Schicht gearbeitet?|person
+chefin|frage|was hat die alba test mann von uns an schutz kleidung gekriegt helm jacke und so weiter|Welche Schutzkleidung (PSA) wurde an Alba Testmann ausgegeben?|person
+chefin|frage|welche baustelle wird als nächstes fertig|Welche aktive Baustelle hat ab heute, 24.12.2026, das nächste geplante Enddatum, und wann ist das?|baustelle
+chefin|frage|wie viel verschiedene leute waren diesen monat in modell ingen hauptbahnhof ich mein nicht die stunden sondern die köpfe|Wie viele verschiedene Personen haben vom 01.12.2026 bis heute, 24.12.2026, auf der Baustelle Modellingen Hbf gearbeitet?|baustelle
+einsatzleiter|frage|wer von unsre leit war scho am öftesten im übungs dahl tunnel der sich da auskennt|Welche Leute hatten bisher die meisten Einsätze auf der Baustelle Übungstal Tunnel?|baustelle
+chefin|frage|wie viele unfälle hatten wir dieses jahr und auf welchen baustellen|Wie viele Unfälle wurden im Jahr 2026 (01.01.2026 bis heute, 24.12.2026) gemeldet, und auf welchen Baustellen?|baustelle
+chefin|frage|gibt es eine bau stelle wo jetzt den ganzen januar noch gar keiner drauf geplant ist|Für welche aktiven oder geplanten Baustellen ist vom 01.01.2027 bis 31.01.2027 noch niemand eingeteilt?|baustelle
+einsatzleiter|frage|die leute von der probe heimstrecke in welcher unter kunft schlafen die eigentlich|In welcher Unterkunft sind die Leute untergebracht, die zurzeit (Stand 24.12.2026) auf der Baustelle Probeheim Strecke eingeteilt sind?|baustelle
+chefin|frage|wie viel geld ist im dezember schon rein gekommen von den kunden|Wie hoch ist die Summe der Zahlungen, die vom 01.12.2026 bis heute, 24.12.2026, von Kunden eingegangen sind?|geld
+chefin|frage|welche rechnungen haben wir diese woche raus geschickt und was macht das zusammen|Welche Rechnungen wurden in KW 52 (Montag, 21.12.2026, bis heute, Donnerstag, 24.12.2026) verschickt, und wie hoch ist ihre Summe?|geld
+chefin|frage|dieser gemietete übungs backer was zahlen wir da am tag für miete|Wie hoch ist der Mietpreis pro Tag für das Mietgerät « Übungs-Bagger »?|geld
+chefin|frage|bei welchen angeboten warten wir noch auf antwort und um wie viel geld geht es da|Welche verschickten Angebote sind vom Kunden noch nicht entschieden, und wie hoch ist ihr Wert?|geld
+chefin|frage|die zuschläge also die zu lagen für nacht und sonntag was hat uns das im november aus gemacht alles in allem|Wie hoch war die Summe der gezahlten Nacht- und Sonntagszulagen im November 2026 (01.11.2026 bis 30.11.2026)?|geld
+chefin|frage|haben wir bei projekt übung drei einen nach trag gestellt und wie hoch ist der|Gibt es beim Projekt Übung Drei (P-9003) einen Nachtrag, und wie hoch ist sein Betrag?|geld
+chefin|frage|wann war der kombi vier das letzte mal in der werkstatt und was wurde da gemacht|An welchem Datum war Kombi 4 (XX-UE 103) zuletzt in der Werkstatt, und welche Arbeiten wurden gemacht?|fahrzeug
+einsatzleiter|frage|wie viele leut bring ich in den bus sechs nei|Wie viele Sitzplätze hat Bus 6 (XX-UE 105)?|fahrzeug
+chefin|frage|welches auto ist im dezember am wenigsten gefahren worden|Welches Fahrzeug hat vom 01.12.2026 bis heute, 24.12.2026, die wenigsten Kilometer zurückgelegt?|fahrzeug
+chefin|frage|wer hat dem linus tannen reich eigentlich den urlaub genehmigt war ich das|Wer hat den letzten genehmigten Urlaubsantrag von Linus Tannreich freigegeben, und wann?|gemischt
+einsatzleiter|frage|die absperr backen die wir bestellt haben wann sollen die denn kommen|An welchem Datum sollen die bestellten Absperrbaken geliefert werden?|gemischt
+chefin|frage|wer hat meine letzte mitteilung noch nicht gelesen|Welche Empfänger haben die zuletzt von der Geschäftsführung verschickte Mitteilung noch nicht gelesen?|gemischt
+chefin|frage|die aus schreibung von der infra goh bis wann müssen wir da das angebot abgeben|Bis zu welchem Datum muss das Angebot für die Ausschreibung von InfraGo abgegeben werden?|gemischt
