@@ -5,13 +5,14 @@ import { txt, datum, plusTage, zeitraum, liste, aktive, zahl, monatWort } from "
 
 export const wortlaut = (x) => flachWorte(x.f.roh || x.f.text);
 export const hat = (x, re) => re.test(` ${wortlaut(x)} `);
-const ORD = { ersten: 1, erste: 1, erstes: 1, zweiten: 2, zweites: 2, dritten: 3, drittes: 3, vierten: 4, viertes: 4 };
+const ORD = { 1: 1, 2: 2, 3: 3, 4: 4, zweite: 2, dritte: 3, vierte: 4, ersten: 1, erste: 1, erstes: 1, zweiten: 2, zweites: 2, dritten: 3, drittes: 3, vierten: 4, viertes: 4 };
 const zwei = (n) => String(n).padStart(2, "0"), monatsEnde = (j, m) => new Date(j, m, 0, 12).getDate();
 /** La période dite, en entier : année, trimestre, « bis jetzt », « seit Montag », « bis Ende Februar », « ab dem 4.1. », sinon celle de la phrase, sinon `sonst` (« jahr », « monat », « woche », « tag », « alles »). */
 export function zeitDer(x, sonst = "monat") {
   const t = ` ${wortlaut(x)} `, h = x.heute, [J, M] = h.split("-").map(Number), z = x.f.zeit; let r = null;
-  const q = /(?:(\w+) quartal|\bq([1-4])\b)/.exec(t);
+  const q = /(?:(\w+)\.? quartal|\bq([1-4])\b)/.exec(t);
   if (q) { let n = q[2] ? +q[2] : ORD[q[1]] || 0, j = J; if (!n) { n = Math.ceil(M / 3); if (/letzt|vorig|vergangen/.test(q[1])) { n -= 1; if (!n) { n = 4; j -= 1; } } else if (/nachst|kommend/.test(q[1])) { n += 1; if (n > 4) { n = 1; j += 1; } } } else if (/\bim ersten quartal\b/.test(t) && n < Math.ceil(M / 3) && /auslauf|laufen|ablauf|befrist|anste|geplant|kommend/.test(t)) j += 1;
+    { const jahr = (/\b(20[2-3]\d)\b/.exec(t) || [])[1]; if (jahr) j = +jahr; else if (ORD[q[1]] && (/\b(?:letzte[sn]?|vorige[sn]?|vergangene[sn]?) jahr|vorjahr/.test(t) || (n > Math.ceil(M / 3) && /\b(?:war|waren|hatten|gab|lief)\b/.test(t)))) j = J - 1; }   // S2 26.12 : « im 3. Quartal » gab das laufende
     r = { art: "quartal", von: `${j}-${zwei(n * 3 - 2)}-01`, bis: `${j}-${zwei(n * 3)}-${monatsEnde(j, n * 3)}`, wort: `${n}. Quartal ${j}` }; }
   else if (/halbjahr/.test(t)) r = { art: "halbjahr", von: M > 6 ? `${J}-07-01` : `${J}-01-01`, bis: M > 6 ? `${J}-12-31` : `${J}-06-30`, wort: `${M > 6 ? "2." : "1."} Halbjahr ${J}` };
   else if (!z.genannt || (z.genannt === "monat" && !z.monate.length)) { const j = /\bletztes jahr|voriges jahr|im letzten jahr|vergangenes jahr/.test(t) ? J - 1 : /\bjahr\b|\bjahres\b/.test(t) ? J : +(/\b(20\d{2})\b/.exec(t) || [])[1] || (/\b(2[4-9])\b/.exec(/\b(?:unfalle|jahr|in) (2[4-9])\b/.exec(t)?.[0] || "") ? 2000 + +/(2[4-9])/.exec(t)[1] : 0); if (j) r = { art: "jahr", von: `${j}-01-01`, bis: `${j}-12-31`, wort: String(j) }; }
