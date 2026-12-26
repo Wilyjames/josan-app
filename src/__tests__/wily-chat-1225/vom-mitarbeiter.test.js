@@ -39,7 +39,8 @@ describe("die Antwort spricht ihn an", () => {
 });
 it("der Wegweiser zu den Abwesenheiten ist keine Gesundheit ; eine Krankheit bleibt draußen", () => {
   const q = { text: "Habe ich nächste Woche frei?", mitarbeiter: "Kira Vorlage", personen: ["Kira Vorlage", "Enno Sandmark"] };
-  expect(ergebnisText(q, { art: "antwort", text: "Kira Vorlage hat an 7 Tagen keine Schicht.", weitere: ["Gerechnet aus dem Wochenplan. Urlaub und Krankmeldung stehen unter Abwesenheiten."] })).toEqual({ text: "Du hast an 7 Tagen keine Schicht.\nGerechnet aus dem Wochenplan." });
+  expect(ergebnisText(q, { art: "antwort", text: "Kira Vorlage hat an 7 Tagen keine Schicht.", weitere: ["Gerechnet aus dem Wochenplan. Urlaub und Krankmeldung stehen unter Abwesenheiten."] })).toEqual({ text: "Du hast an 7 Tagen keine Schicht." });
+  expect(ergebnisText(q, { art: "antwort", text: "Ja, Kira Vorlage ist eingeteilt. Montag, 28.12.2026: Musterstadt Gbf, 07:00–15:00.", weitere: ["Montag, 28.12.2026: Musterstadt Gbf, 07:00–15:00, 150 SA", "Gerechnet aus dem Wochenplan."] })).toEqual({ text: "Ja, du bist eingeteilt. Montag, 28.12.2026: Musterstadt Gbf, 07:00–15:00." });   // nichts zweimal
   expect(ergebnisText(q, { art: "antwort", text: "Kira Vorlage ist krank bis 30.12.2026.", weitere: [] })).toEqual({ geheim: true });
 });
 it("wo jemand eingeplant ist : aus der gelesenen Woche, sonst null", () => { expect(orteVon(null, "Enno Sandmark", "2026-12-28")).toBe(null); expect(orteVon({ data: { weeks: [] } }, "Enno Sandmark", "2026-12-28")).toBe(null); });
