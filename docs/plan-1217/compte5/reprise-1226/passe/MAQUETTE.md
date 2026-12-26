@@ -66,6 +66,9 @@ Les trains sont dits « en production » d'après `docs/plan-1217/compte4/repris
 | « Frag Wily » dans Team du bureau, liens vers le Zwilling | 7c9f1ec8131ad844d9d6f3eeef3db916621c89ea | 55 (25.12., 21:01) | `team:wily_buero_1225`, allumée avec le 55 | Le même chat pour chaque profil du bureau ; la ville s'ouvre au bon endroit |
 | Le grand écran à trois colonnes | travail de CSS-BUERO sur ma base | 56 et suivants | la même | Smart, Aufträge et Zwilling à côté de la conversation |
 | Finition : liens du Zwilling visibles tout de suite, une ligne par détail, « Warum? » aligné | dea47103023252df18ea3241bbbb775ad3e666e8, puis CSS-BUERO 3a097dfcee59246d49f35346807fe47e8f61fd9d | 62 (26.12., 05:06) pour le mien ; le suivant est dans le 64 | aucune | Avant, un vide d'environ 580 px cachait les liens au grand écran |
+| La réponse calme de Wily (l'endroit où il répond, refait) | `f405d5e0cddf213945fabf019a35b6507d6c3ed3` | 43 (25.12., 03:00, dit par COORD) | `josan:antwort_ruhig_1225`, allumée | Une colonne, une phrase forte, des lignes, un bouton |
+| Boutons « Der Zwilling löst », pièce commune `src/components/loesen/`, le cas du problème à la preuve | dans les trains 43 à 45 | 43 à 45 | `zwilling:loest_alles_1224` | Un appui règle le cas, l'état reste à la même place |
+| Police et variables ultra premium, Smart et la fenêtre de cause refaits | dans le train 47 (b9574c660923, 33e1f9a4bf4e, dit par COORD) | 47 | aucune | Même police et mêmes mesures partout |
 
 Aucune migration de ma part.
 
@@ -132,8 +135,125 @@ Images plus anciennes : `docs/plan-1217/planspiel-direkt-1223/prets/bilder-MAQUE
 
 ## 9. Questions ouvertes ; non vérifié
 **Aucune question en attente au Chef.**
-Non vérifié : rien n'a été essayé sur un vrai téléphone ; la série complète de l'app n'a pas été jouée par moi ; la clé `josan:antwort_ruhig_1225` (réponse calme de Wily) : état en production non relu par moi ; dans le Team de la ville, le message écrit tout seul après un « Ja » n'a pas été essayé par moi (dans les images du concept, je l'avais posé à la main).
+Non vérifié : rien n'a été essayé sur un vrai téléphone ; la série complète de l'app n'a pas été jouée par moi ; dans le Team de la ville, le message écrit tout seul après un « Ja » n'a pas été essayé par moi (dans les images du concept, je l'avais posé à la main).
 La maquette est un artefact privé du compte du Chef : https://claude.ai/artifact/CsDzcA6XvkCDQvy2p6qLtQ . Un autre compte ne pourra peut-être pas l'ouvrir : la source est dans `maquette-source/`.
 
 ## 10. Rendez-vous et tâches programmées
 Aucun.
+
+## 11. Ce que j'ai appris (Erfahrung)
+**Le Chef et ses goûts pour l'écran**
+- « Premium » veut dire pour lui : raffiné, calme, beaucoup d'ordre, peu d'images. Il a refusé un écran avec trois images en une phrase. Une scène forte à l'accueil, puis des écrans fins.
+- Il aime « Start » : la ville de nuit, la sphère, le fil d'or, le prénom doré, trois grands chiffres. On n'y touche pas.
+- Il voit tout de suite : une police qui ne va pas (une police à empattement en italique a été refusée), une réponse étalée avec des vides, un mot trop petit (« Stadt »), des colonnes qui ne sont pas au même bord.
+- Il juge dans l'app, sur la page complète et avec de vraies données, pas sur un dessin seul. Montrer une image, puis construire directement.
+- Il dit une chose une fois et attend qu'elle soit appliquée partout (« tout les profil » veut dire chaque métier du bureau, puis Mitarbeiter et Sakra).
+- Il veut que chaque chose soit reliée : Wily, Smart et le Zwilling se renvoient l'un à l'autre, avec un bouton qui agit.
+- L'animation doit raconter un vrai événement. Un décor qui bouge pour faire joli est une faute pour lui.
+- Il écrit vite, avec des fautes : lire l'intention et relire l'image jointe. « cote dispo » = bureau, « cote mitarbeiter » = l'app du Mitarbeiter au téléphone.
+
+**L'app et le code**
+- `AssistentFrage.jsx` est le vrai cœur de Wily ; ma plateforme et « Frag Wily » sont des cadres autour. Ne jamais refaire un second Wily.
+- Les styles généraux passent partout : une règle prévue pour un écran entier (hauteur `100dvh`) casse une colonne étroite. C'est ainsi que les liens du Zwilling ont disparu.
+- Des détails se perdent sans bruit : un texte écrit avec des retours à la ligne s'affiche collé si le style ne le dit pas (`white-space: pre-line`).
+- La ville est une page à part, construite puis copiée dans l'app. Elle prépare la page suivante en caché, puis l'échange.
+- Le journal ne dit pas toujours ce que son nom fait croire. Vérifier les noms des actions sur la liste réelle avant de les brancher.
+
+**Ce que j'aurais voulu savoir le premier jour** : lire `ORDRES-CHEF-1224.md` et `DEMANDES-CHEF-1225.md` d'abord ; regarder l'app bâtie à 1440 et 390 avant de dessiner ; qu'un écran vert aux essais peut être laid ou vide.
+
+## 12. Mes erreurs
+| Erreur | Cause | Coût | Comment l'éviter |
+|---|---|---|---|
+| Premier intérieur de « Frag Wily » refusé (« trop moche ») | montré trop tôt, trop plat | une version refaite | se demander d'abord si c'est au niveau de « Start » |
+| Conversation avec trois images refusée | j'avais compris « haut de gamme » comme « plus d'images » | refaite sans image | images à l'accueil seulement |
+| Police à empattement et italique | choix de style à moi | changée partout | la police de l'app, droite |
+| Passants, pelleteuse et bus de décor dans la ville | j'ai inventé du mouvement | tout enlevé, gestes refaits | une figure seulement si une ligne réelle la donne |
+| Mes étiquettes couvraient les panneaux de la ville | dessin posé au-dessus des noms | corrigé | le dessin passe sous les noms |
+| « Feierabend » et « Unterwegs » branchés sur des noms qui n'existent pas | deviné au lieu de lu | les gestes n'auraient jamais joué ; trouvé par JUMEAU-1 | lire la porte du serveur et la liste réelle |
+| Essai « vorlauf » contre un arrêt | j'ai réparé avant de bien mesurer ; le compteur comptait une attente invisible | un lot inutile | d'abord prouver la mesure |
+| Vide de 580 px au grand écran, en production une nuit | travail d'une autre fenêtre sur ma base, et je n'avais pas regardé l'écran après la réunion | les liens demandés par le Chef étaient cachés | regarder l'app réunie, chaque profil, avant la pose |
+| Gardes rouges restées après une réunion | la branche reçue n'avait pas déclaré ses lignes ; j'avais dit « rouge aussi chez elle » au lieu de réparer | réparé au train 55 | comparer avec le train seul, pas avec la branche reçue |
+| Deux séries d'essais en même temps | mémoire pleine | processus tués, faux rouges | une série après l'autre |
+
+Chez d'autres : une branche réunie sans déclarer ses lignes dans les listes fermées (JUMEAU-2) ; un lien d'ordre annoncé avant que la copie locale soit à jour (moi aussi : une lecture interrompue m'a montré un état ancien). Toujours comparer avec `git ls-remote`.
+
+## 13. Les interdits
+**Mots du Chef**
+- « on ne touche ni à l'entête, ni au menu, ni à la navigation, ni aux droits. » Exceptions ordonnées par lui : « Start » première page du bureau, l'onglet « Digitaler Zwilling ».
+- « Interdit d'inventer des règles, des plafonds ou des prudences. »
+- « Lexoffice jamais automatique. »
+- « Seul le Chef valide : n'écris jamais « validé ». »
+- « non ne change rien sur le start »
+- « trop de photo et d image ca fait trop »
+- « Ça ne doit pas être des animations inventées. »
+- « il ne faut pas un ecran supplementaire » (chez le Mitarbeiter)
+- « ne repren pas forcement mon ebauhe »
+
+**Données** : que des données inventées dans les images, le banc et le bus : jamais un vrai nom, une plaque, un montant, une adresse, une clé. L'ébauche du Chef ne va jamais sur GitHub ni en ligne.
+
+**Ce qui casse l'app** : un lookbehind dans `src/` (l'app ne s'ouvre plus sur certains iPhone ; garde `src/__tests__/hf-ios/garde-statique.test.js`) ; ajouter des lignes à `App.jsx` au lieu d'en compléter ; `!important` et les `:has()` chers dans `wilyTeam1224/stil/` ; alourdir le premier paquet (la plateforme reste dans `geteilt-wily`).
+
+**À ne pas prendre** : `7b3119ac973e5aac4d3bc3c91233e0a9e13a0a5b` (`c4/leben-vorlauf-1225`). La clé `team:wily_dispo_1225` n'existe plus. `zwilling:zeitfilm_1225` ne s'allume qu'avec la mesure de la partie 3. Aucune migration à moi.
+
+**Mots définitifs des moteurs** : d'après COORD, 25.12., 07:46 : Fristen · Wirkung · Machbarkeit | Woche · Empfehlung · Absicherung | Mehrkosten · Autopilot · Erfahrung. Le document du Leitstand (26.12.), plus récent, écrit **Ziel** à la place de Woche : suivre le Leitstand.
+
+## 14. TOUTES les instructions du Chef, avec la date et l'état
+Heures de Berlin, prises dans l'historique de la session ; pour les lignes « COORD », l'heure donnée par COORD. « ~ » : heure approchée. Les phrases complètes sont dans la partie 1 quand elles sont coupées ici.
+
+| Date | Mot pour mot | État |
+|---|---|---|
+| 24.12., 18:28 (COORD) | « tu va ouvrir une autre fenetre … une maquette pour smart et wily. ensuite on va integrer la maquette en prod » | faite, en production |
+| 24.12., 18:43 | « il faut des ecrans haut de games … une meme plateforme qui regroupe tout … connecter au digital zwilling directement..et ce pour tout les profil … cote mitarbeiter … directement integrer dans team … lance dabord 3 agent … rien ne doit etre oublier » | faite pour la plateforme, Team et les agents ; « rien oublier » : le tableau `notes/ABDECKUNG.md` date du 24.12., pas relu depuis |
+| 24.12., 18:45 | « je t ai eja envoyer tout..regarde » | faite |
+| 24.12., 18:50 | « les 3 agent doivent etre des sous-agent locaux invisibles » | faite |
+| 24.12., 19:10 | « ne repren pas forcement mon ebauhe ..ce que tu fait dois etre infiniment plus beau et raffinee..+ premium » | faite ; règle qui reste |
+| 24.12., 19:24 | « pour le telefone cote mitarbeiter..l assistant doit etre integrer dans team mitarbeiter » | faite, en production |
+| 24.12., 19:29 | « je valide deja..pour ne pasperdre le temps continue la construction directement dans l app » | faite |
+| 24.12., 19:30 | « relance les agent interrompu..mais integre tout deja dans l app.. » | faite |
+| 24.12., 19:36 | « tu dois integrer avec tout les donnes reel..smart et team … tout cela doit etre brancher au nouvel ecran » | faite pour les écrans livrés |
+| 24.12., 19:36 | « syncrhonise toi avec le coordinateur … » | faite |
+| 24.12., 19:54 à 19:58 | « et lintegration cote mitarbeiter? dans team mitarbeiter? » ; « donne moi les schreenshot » ; « oui ca c est cote dispo tes images..mais je teparle cote mitarbeiter » | faites |
+| 24.12., 19:58 | « il doit avoir peut etre un chat extra … fragt wily..( avec l explication qu il sagut de l assistant cockpit) » | faite, en production |
+| 24.12., 20:01 | « les 3 agents fabie sont tjrs actifs? » | répondu |
+| 24.12., 20:04 | « l interieur ci est trop moche ..c est pas premium » | refait ; il n'a pas dit ensuite que c'était bon |
+| 24.12., 20:06 | « la limite de fabie est atteinte...bascule tout les agents sur opus5.6 » | faite |
+| 24.12., 20:37 | « suis pas daccord..trop de photo et d image … je veux quelque chose de raffinee » | faite ; règle qui reste |
+| 24.12., 20:39 | « non ne change rien sur le start..j aime bcp le start..change juste sur l image de la photo rien que ca » ; « juste ici ... » | faites ; règle qui reste |
+| 24.12., 20:39 | « relance les agent que j ai couper » | faite |
+| 24.12., 20:50 | « … au lieu de stadt tu vas mettre le nom Digital zwilling » | faite : « Digitaler Zwilling » |
+| 24.12., 20:52 | « cette page de start sera l ecran d acceuil de l app » | faite, profils du bureau ; le Mitarbeiter garde son accueil |
+| 24.12., 20:53 | « attention a la police d ecriture » ; « il faut la changer cette police » | faites |
+| 24.12., 22:51 | « QUEL ESt ta question? j veux que tu me montre la maquette du smart sur la disposition » | faite |
+| 24.12., 22:56 | « wily auf den wochenplan je veux voir ca sur les donner reel avec la page complete » | faite sur le banc, données inventées, page entière |
+| 24.12., 23:08 (COORD) | dans le Zwilling, chaque problème se règle avec un bouton (résumé de COORD, pas mot pour mot) | faite dans Smart, Heute et la fenêtre de Wily ; « Start » inchangé |
+| 25.12., 01:07 (COORD) | « c'est une catastrophe l'endroit où Wily donne ses réponses, une véritable catastrophe » | refait, en production depuis 03:00 |
+| 25.12., ~06:56 (COORD) | « pourquoi je ne vois pas Smart et Wily dans le Zwilling ? » | dessiné par moi (`prets/smart-wily-stadt-1225/`), programmé par LOTS-VILLE |
+| 25.12., ~07:02 (COORD) | « tout est horrible en terme de css, les menus, les polices … rends-moi tout ça ultra premium et plus raffiné » | ma part faite (police, variables, Smart, fenêtre de cause, modèle téléphone) ; le reste de l'app est chez CSS-BUERO et les autres : en cours |
+| 25.12., ~08:18 (COORD) | Wily aussi raffiné au téléphone : une phrase au plus, le bouton sur une ligne, pas de grand vide (résumé, pas mot pour mot) | modèle donné à MA-TELEFON ; suite chez cette fenêtre, non vérifiée par moi |
+| 25.12., 15:30 (COORD) | « Que le feeling ressemble à un feeling réel. […] Les animations doivent aller en temps réel. […] on a juste des semblants d'animation. » | construite, clé éteinte : en cours |
+| 25.12., 16:17 (COORD) | « L'animation doit représenter un événement réel qui se passe en temps réel sur l'application. Ça ne doit pas être des animations inventées. » | faite dans le code, clé éteinte |
+| 25.12., 17:13 | « branche les deux points manquants sur les donnees reel » | faite |
+| 25.12., 17:14 | « Tu dois également inclure Willy dans Team côté dispo. » | faite, en production |
+| 25.12., 17:15 | « Un p3u comme tu las fait cote mitarbeiter telefone..un truck du genre frag wily avec des lien egalement vers le zwiling pour tt les profil dispo » | faite, en production ; je l'ai regardée avec Einsatzleitung, Fuhrpark et Chefin, pas avec chaque autre profil |
+| 25.12., 17:18 (COORD) | « Il faut aussi regarder un concept, comment intégrer Team dans le Zwilling. » | concept fait ; Team dans la ville construit par JUMEAU-2 |
+| 25.12., ~23:18 (COORD) | « allume l'animation dès qu'elle ne saccade plus au téléphone » | en cours, chez JUMEAU-1 et LOTS-VILLE |
+| 26.12., 03:13 | « Continu » | faite : écrans regardés, finition livrée |
+| 26.12., 11:33 (COORD, pour toutes) | « le zwilling doit devenir un veritable poste de pilotage » | pas commencée par moi |
+| 26.12., 11:48 (COORD) | « Toutes les fenêtres doivent arrêter et pousser leur travail et donner leur passé. … » | faite |
+| 26.12., 12:13 (COORD) | « … parler de tt ce qu ils on appris les erreurs , les interdit , leur erfahrung , ttes mes instructions , les strategies etc..et ca pour ttes les fenetres » | faite par ce fichier |
+
+## 15. Mes stratégies
+**Ce qui marche**
+1. Regarder l'image de l'app bâtie avant et après chaque changement, à 1440 et 390, clair et sombre. Les pires défauts étaient visibles d'un coup d'œil et invisibles aux essais.
+2. Pour un défaut de place : faire écrire au navigateur la position et la hauteur de chaque bloc (`outils/spalte.mjs`). Le vide de 580 px s'est montré tout de suite.
+3. Essayer un style en l'injectant dans l'app déjà bâtie, puis l'écrire dans le fichier : une minute au lieu de trois.
+4. Pour un rouge après une réunion : jouer le même fichier sur le train seul. Vert là-bas = c'est à nous.
+5. Une garde qui tombe : déclarer la ligne exacte, avec la date et la clé. Ne jamais assouplir la garde.
+6. Pour l'animation : des fonctions pures (temps, état) → dessin. En arrière comme en avant, la même image.
+7. Petits lots, un sha, une phrase « ce que la personne voit », les nombres des essais, et ce qui n'est pas vérifié.
+8. Dire aux autres fenêtres quel fichier on tient, et leur rendre quand c'est fini.
+
+**Ce qui fait perdre du temps** : construire avant de lire les noms réels ; réparer une mesure fausse ; deux séries lourdes à la fois ; `git fetch` complet ; copier le dépôt entier plusieurs fois (le disque se remplit) ; montrer au Chef un dessin qui n'est pas encore beau.
+
+**Ma recommandation** : pour le Leitstand, dessiner d'abord UN seul écran complet (la phrase d'état, trois décisions, les neuf instruments) à 1440 et 390 avec le monde inventé, le comparer à « Start », puis seulement partager le travail. Un seul endroit pour les variables de style. Et avant chaque pose, une personne regarde l'app réunie avec trois métiers différents.
+

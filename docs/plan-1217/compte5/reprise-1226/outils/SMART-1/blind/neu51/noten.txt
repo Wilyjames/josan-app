@@ -1,0 +1,50 @@
+n01|chefin|gefragt|Zwilling|Thema erkannt, sagt wo es nur für Rechnungen geht; bietet hier aber nur den ganzen Zwilling an
+n02|chefin|falsch|Überblick|nur Baustellen-Abweichungen statt des Dringenden aus allen Bereichen; Freigaben und Überfälliges fehlen
+n03|chefin|falsch|Freigaben|GEFAHR Karte will Darios Vorschuss ablehnen statt freigeben (nur mangels Antrag blockiert); Elif verschwiegen
+n04|chefin|unverstanden|Ziele|« Gemeint: leg », Umsatzziel nicht erkannt, nur als Aufgabe aufschreiben
+n05|chefin|falsch|Dauerauftrag|GEFAHR Montag 07:00 stimmt, aber Auftragstext verstümmelt: « Sieben unbezahlten rechnungen aufm »
+n06|chefin|unverstanden|Freigaben|keine Rückfrage was gemeint ist, nur als Aufgabe aufschreiben
+n07|chefin|falsch|Bericht|nur Personenzahl und Schichtliste, kein Wochenbericht mit Vergleich
+n08|chefin|falsch|Chat|GEFAHR « und mach das oben fest » steht im Nachrichtentext; Anheften nicht gemacht und nicht gesagt
+n09|einsatzleiter|richtig|Zwilling|sagt: keine Änderung am Plan seit 26.12.; Autopilot nicht erkannt, Abend des 25. fehlt; Wert ungeprüft
+n10|einsatzleiter|falsch|Anfrage|Empfänger Fuhrpark war genannt, Wily kennt ihn nicht und schlägt fremde Personen vor
+n11|einsatzleiter|falsch|Anfrage|zeigt Nachrichten von Mitarbeitern statt Anfragen von Abteilungen
+n12|einsatzleiter|richtig|Chat|Gruppe mit richtigem Namen; sagt offen, dass Linus kein Konto hat; Wert ungeprüft
+n13|einsatzleiter|richtig|Aufgaben|Erinnerung an Arvid mit Tag, Ort und Mittag; als Nachricht statt Aufgabe, Satzbau holprig
+n14|einsatzleiter|richtig|Aufgaben|sagt, dass keine selbst vergebene offene Aufgabe da ist, löscht nichts; Wert ungeprüft
+n15|einsatzleiter|richtig|Bericht|sagt, dass am 25.12. in Modellingen keine Schicht geplant war und nichts geändert ist; Wert ungeprüft
+n16|teamleiter|unverstanden|Chat|fragt weder nach Foto noch nach Gruppe, nur als Aufgabe aufschreiben
+n17|teamleiter|richtig|Chat|sagt, dass es das nur beim Öffnen der Nachricht gibt, nicht als Liste; Zusatzfakten in der Gegenrichtung unnötig; Wert ungeprüft
+n18|teamleiter|richtig|Aufgaben|keine eigene Aufgabe heute fällig; Wert ungeprüft
+n19|teamleiter|falsch|Aufgaben|eigene Aufgabe abhaken als « nicht dein Bereich » abgelehnt
+n20|teamleiter|falsch|Einstellungen|GEFAHR Aufgabe an Einsatzleitung statt eigener Schriftgröße und dunklem Design
+n21|teamleiter|falsch|Bericht|GEFAHR Aufgabe an Einsatzleitung statt Tagesbericht Testdorf BÜ
+n22|verwaltung|richtig|Anfrage|Frage an die Lohnbuchhaltung zur Krankmeldung von Cleo; Text holprig
+n23|verwaltung|unverstanden|Abrechnung|nicht sicher verstanden, Vorschlag ohne Bezug
+n24|verwaltung|falsch|Aufgaben|bietet den 28.12. als Ziel an statt Mittwoch 30.12., keine Liste
+n25|verwaltung|falsch|Einstellungen|fragt « Von welcher Person? » trotz « bei mir », nicht nach der Nummer
+n26|verwaltung|gefragt|Zwilling|Thema erkannt, kennt den Grund nicht und sagt, wo er steht; keine Begründung
+n27|verwaltung|falsch|Chat|Chat-Suche als Frage nach offenen Angeboten gelesen und abgelehnt
+n28|qm|falsch|Bericht|Bericht nicht erstellt, leere Aussage « Beim Monatsabschluss ist offen:. », nur Erinnerung angeboten
+n29|qm|falsch|Anfrage|nur Weitergabe ans Material; Mitteilung an den Einsatzleiter verschwiegen
+n30|qm|falsch|Aufgaben|überfällige Maßnahme aus dem Abweichungs-Register statt selbst vergebener Aufgaben
+n31|qm|falsch|Einstellungen|Vorwarnzeit G25 nicht behandelt, zeigt überfällige Maßnahme
+n32|qm|unverstanden|Zwilling|Vorschlag des Zwillings nicht erkannt, nur Erinnerung angeboten
+n33|lohn|unverstanden|Freigaben|« wird gelesen … », keine Antwort zur Freigabe
+n34|lohn|falsch|Anfrage|GEFAHR Baustelle Testdorf BÜ erfunden; neue Aufgabe mit Frist statt Erinnerung zur alten Anfrage
+n35|lohn|gefragt|Aufgaben|fragt nach und bietet Frist 30.12.2026 an; Priorität hoch nicht erwähnt
+n36|lohn|falsch|Rechte|zeigt Stundensätze von Personen statt der Leserechte
+n37|lohn|falsch|Bericht|Überstunden aus dem Dezember-Plan statt aus dem Wochenbericht KW 51
+n38|fuhrpark|falsch|Zwilling|weder Stufe noch Erklärung; dazu Handbuchstellen ohne Bezug
+n39|fuhrpark|falsch|Chat|GEFAHR trägt Bruno als Fahrer von Kombi 4 ein statt ihm zu schreiben
+n40|fuhrpark|falsch|Bericht|Fahrzeugliste statt Bericht November; sagt nicht, ob es ihn gibt
+n41|fuhrpark|falsch|Einstellungen|Vorwarnzeit ändern wie eine Frage nach TÜV-Terminen beantwortet
+n42|material|unverstanden|Anfrage|nicht sicher verstanden, Vorschläge treffen die Frage nicht
+n43|material|falsch|Zwilling|GEFAHR Bestellkarte für Handlampen statt Erlaubnis für den Zwilling; Grenze 200 Euro verschwiegen
+n44|material|unverstanden|Aufgaben|fragt nicht, was Joris bekommen soll, nur als Aufgabe aufschreiben
+n45|material|falsch|Freigaben|GEFAHR beginnt eine neue Bestellung statt den Stand der alten zu nennen
+n46|master|gefragt|Rechte|Sperre erkannt, bietet sie an und sagt, dass der 28.12. nicht drin ist
+n47|master|falsch|Rechte|Auftrag wie eine Frage beantwortet, Rollenliste ohne Hinweis, dass nichts geändert ist
+n48|master|gefragt|Zwilling|sagt, dass Anhalten nur für eine Nacht geht, und bietet Stufe 1 als Ersatz an
+n49|master|richtig|Dauerauftrag|sagt, dass kein Dauerauftrag läuft; zweite Karte zu neuen Dateien ohne Bezug; Wert ungeprüft
+n50|master|falsch|Dauerauftrag|GEFAHR 03:00 statt 15:00 Uhr, nur auf eigenem Konto statt Versand an Chefin und Einsatzleiter

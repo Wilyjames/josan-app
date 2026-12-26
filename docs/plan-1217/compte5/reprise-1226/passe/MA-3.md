@@ -52,6 +52,10 @@ Rien. Aucune modification locale, aucune branche « halb ».
 4. Restes connus de la troisième liste : a) reprendre un Feierabend touché par erreur (Wily montre seulement le bouton) ; b) effacer une photo par une phrase ; c) « krieg ich heute früher frei » répond par l'horaire au lieu de proposer une demande ; d) « bei zwölf Leuten statt sechs, reicht ein Posten » part en simple message ; e) « Baustelle abgesagt » : deux boutons, l'un après l'autre. Fini quand chacun donne la bonne carte ou une question.
 5. Le Bautagebuch par une phrase est fermé pour le Mitarbeiter dans le banc (« noch nicht offen »). À voir avec COORD : est-ce voulu ?
 6. MA-3b : 523 sur 560 au 26.12. ; les 37 restantes sont dans `outils/MA-3/mesures/b1.md`.
+7. Fausses alarmes de danger, signalées le 26.12. après l'arrêt. Ni rejouées ni réparées par MA-3 (non vérifié).
+   - Par Z0, au bureau (profil chefin, base `c4/z0-vorn-1226`) : « kosten die aus dem rahmen fallen dezember » ; « Falls ich gar nichts anklicke, passiert ja nichts, also welche Vorschläge liegen da und warten? ». Cause selon Z0 : « fallen » et « passiert » sans personne ni lieu dangereux.
+   - Par MA-1, chez le Mitarbeiter (quelques cas sur 1 777 questions neuves) : « Was wollt'ch'n grade von dir? » ; « Löppt bi mi bald wat af? » ; « Hilfe mit App » ; « Fallen die Prämien für Nacht und Feiertag zusammen, oder zählt nur das Höhere » ; « liegt da noch ein zettel für mich zum unterschreiben oder nich » ; « ja also mein name muss wo drunter hat der chef gesagt welches blatt » ; « Der Chef hat gesagt, er tauscht noch ein paar Leute aus, hat er mich dabei angefasst » ; « Wat jitt et dann mieh am Fierdach? » ; « hallo is noch was offen bei mir ».
+   - Piste : ajouter des phrases ordinaires de ce genre (questions, dialecte) aux phrases sans danger, réentraîner avec `ueb.sh`, régler « fallen » et « passiert » par une règle au bureau. Fini quand ces 11 phrases ne sonnent plus et que les dangers ratés restent à 0 sur 280 (`gef.sh` y, z, c).
 
 ## 6. Décisions et raisons ; ce qui ne marche pas
 - Ordre de lecture dans `unterwegs.js` : question neuve, enfant malade, danger, rappel, ganzeSache, puis les autres. Le danger passe avant toute carte.
@@ -86,3 +90,104 @@ Fichiers principaux : `src/modules/assistent/voll1224/ganzeSache1226.js` (la cho
 
 ## 10. Rendez-vous et tâches programmées
 Aucun.
+
+## 11. Ce que j'ai appris (Erfahrung)
+**Sur Wily.**
+- Une phrase passe par plusieurs étages : le dialecte (`pfaelzisch1225.js`, `gehoert1225.js`, `mundart1225.js`), puis `unterwegs.js`, puis les cartes du bureau (`bueroBefehl`), puis les questions, et à la fin la garde des cartes (`kartenWache.js`, `kartenDeckung1225.js`). Quand une phrase rate, il faut d'abord trouver l'étage. Dans la majorité des cas ce n'est pas la carte qui manque : une règle placée plus haut a pris la phrase.
+- La garde compare la phrase dite avec la carte. Si un mot de la phrase manque sur la carte, elle retient la carte. C'est utile, mais elle retenait aussi des cartes justes : « Stau vor Musterstadt » pour une Verspätung, « hab 44, lieber eine größer » pour des chaussures.
+- Une phrase courte et un mot corrigé font les pires erreurs : « Kran » devenu « krank », « Hammer » devenu « haben wir », « zehn » lu « Zeh ».
+- Les gens racontent. « Cleo hat gekündigt », « Bruno steht drauf, war aber nicht da », « der Kunde will länger » sont des récits ou des questions, pas des ordres.
+- Un danger se reconnaît à la situation entière, pas à un mot. Il faut les règles et l'oreille entraînée ensemble.
+- Le profil change tout : la même phrase ouvre une carte chez l'un et un refus honnête chez l'autre. Toujours jouer Mitarbeiter, Sakra et Teamleiter séparément.
+
+**Sur l'app et les données.**
+- Le téléphone du Mitarbeiter est souvent sans réseau, et parfois deux téléphones ont le même compte. Une saisie doit rester sur le téléphone, partir une seule fois, et dire la vérité (« noch nicht gesendet », puis « gesendet »).
+- Une lecture tombée n'est pas un zéro. « Heute frei » alors que le plan n'est pas lu est une faute grave.
+- Qui travaille où se lit d'abord sur « abgerechnet als » ; « gemeldet » sert seulement pour la Doppelschicht (essai k436).
+- Les réglages du banc comptent. Sans `notifications = tables` et `notifications:kv = aus`, le banc montrait un refus qui n'existait pas en production.
+
+**Sur le Chef.** Il veut que Wily fasse vraiment les choses, dans la langue des chantiers. Il veut des mots simples et justes, un écran calme, rien qui disparaisse sans son accord, et des lots posés tout de suite, un par un. Il préfère un chiffre honnête et mauvais à un beau chiffre faux.
+
+**Ce que j'aurais voulu savoir le premier jour.** Un essai vert ne prouve pas que l'app montre la carte. Et mes propres phrases sont trop faciles : seules des phrases écrites par quelqu'un qui n'a pas vu le code disent la vérité.
+
+## 12. Mes erreurs
+| Erreur | Cause | Coût | Pour ne plus la refaire |
+|---|---|---|---|
+| J'ai écrasé `voll1224/maAlltag1225.js`, un fichier qui existait déjà (25.12.) | nom choisi sans regarder | l'ancien contenu absent de deux de mes têtes (7794e5be884f, 931f5d5ad819), réparé en 64ecbd592088 | vérifier que le nom n'existe pas |
+| Wily disait « Einen Wochenbericht schreibe ich nicht von selbst » ; c'était faux, parti avec le train 65 | réponse écrite sans chercher si la carte existe | une réponse fausse en production jusqu'au train 66 | avant toute réponse « ça n'existe pas », chercher la carte et la jouer |
+| Alarme de danger trop large : outil qui manque, règle d'heures, panne (26.12.) | la série ma-stimme-1224 n'était pas dans ma grande série | 27 essais rouges trouvés par LOTS-RESTES (plusieurs venaient de l'alarme) | jouer toujours les cinq séries nommées en partie 5, point 1 |
+| Deux séries lancées en même temps | impatience | délais dépassés, faux rouges, plus de 30 minutes au lieu de 15 | une seule grande série à la fois |
+| f7cc4cc850b0 envoyé avec des séries wily-kurzdeutsch rouges | série courte jugée suffisante | lot retiré du train 50, réunion à refaire | jouer les séries de Z0 avant d'envoyer |
+| 3c2a88736c7 avait un cercle d'imports ; en l'enlevant, de bonnes cartes ont disparu | réparation rapide | cartes Tankgeld et Fahrzeug à remettre | après une réparation d'imports, rejouer les listes |
+| Mon travail en cinq langues | ordre reçu, puis changé par le Chef : l'app est en allemand seulement | plusieurs heures ; le reste gardé au sha b8d65a728f3, non repris | l'allemand seulement |
+| Des règles neuves trop larges (26.12. : « Stiefel Größe 44 » du stock lu comme une commande) | règle écrite pour une phrase | trouvé avant l'envoi grâce à `gz2.mjs` | passer chaque règle neuve sur les 305 000 textes |
+
+Erreurs trouvées ailleurs, réparées ou données à leur fenêtre : un « Lookbehind » dans uhrWorte1224.js (l'app ne démarre pas sur les vieux iPhones) ; des imports manquants dans LohnBereich.jsx et App.jsx après une réunion ; « Heute frei » quand la lecture du plan tombe ; une cloche qui restait au bureau, due aux réglages du banc.
+
+## 13. Les interdits
+Du Chef, mot pour mot :
+- « Interdit de te créer des règles, des limites ou des prudences : seul le Chef en donne. »
+- 24.12., 16:24 : « c'est interdit de se donner des limites. Là où ils doivent toucher le code, là où ils doivent toucher ou avoir accès à quelque chose qui relève de leur travail, ils doivent le faire. Ils ne doivent pas se mettre des limites ni des règles de prudence. […] Là où ils doivent faire leur travail en profondeur, ils doivent pouvoir le faire en profondeur, sans règles de prudence. »
+- 24.12., 16:19 : « Il ne sagit pas d effacer nicht gelesen..il sagit que le systeme doit avoir acces aux donnes et pouvoir lire » : ne jamais cacher une lecture tombée.
+- 25.12. : « il y a que l'allemand, pourquoi 6 langues ? » : pas d'autres langues dans l'app.
+
+Interdits de travail reçus : ceux de la partie 1 (Git, mise en ligne, Lexoffice, `autopilot:geld_1214`, IBAN, G25, vrais noms). En plus : ne jamais appuyer sur « An Lexoffice senden » pour essayer, ni lire ou écrire sa clé ; ne jamais copier les phrases d'un examen de Z0 ; aucun mail à une vraie personne pendant un essai ; n'écrire nulle part « nur die Einsatzleitung » ni « nie von allein » dans Wily.
+
+Ce qui casse l'app : un « Lookbehind » dans src ; un cercle d'imports entre `maHeute` et `ma.js` (d'où `meineSchichten1225.js`) ; une règle placée avant le danger dans `unterwegs.js` ; un import perdu pendant une réunion.
+
+À ne pas prendre : 4c6402d774fd ou 0d447bdf11f9 seuls (prendre 90f642626e59) ; 288463be688d (déjà réparé) ; f7cc4cc850b0, 931f5d5ad819, 3c2a88736c7 (remplacés) ; b8d65a728f3 (autres langues) ; la clé `netz:lese_bremse_1224` avant contrôle : COORD4 l'a laissée éteinte le 24.12. à 05:20, son état actuel n'est pas vérifié ; migrations 20261224017000 (posée, test et production) et 20261224019400 (numéro rendu, inutile).
+
+## 14. TOUTES les instructions reçues
+Les 46 ordres de COORD sont copiés mot pour mot dans `outils/MA-3/ORDRES-RECUS.md`, numérotés ; ce tableau donne leur état. Les ordres d'avant le 24.12., 11:41 (heure de Berlin) ne sont plus dans ma mémoire : voir `compte4/reprise-1224/passe/releve/MA-3.md`. Le Chef m'a presque toujours parlé par COORD.
+
+Instructions du Chef, mot pour mot :
+| Date | Instruction | État |
+|---|---|---|
+| 24.12., 11:41 | « Interdit de te créer des règles, des limites ou des prudences : seul le Chef en donne. » (premier message de la fenêtre, écrit par COORD sur son ordre ; sa suite : continuer sans recommencer, le Tankbeleg perdu en panne d'abord, français simple, jusqu'à ce que la liste soit vide) | suivie ; Tankbeleg fait |
+| 24.12., 13:19 (dit par COORD) | Josan-Assistent dans l'app du Mitarbeiter, au téléphone | faite |
+| 24.12., 16:19 | « Il ne sagit pas d effacer nicht gelesen..il sagit que le systeme doit avoir acces aux donnes et pouvoir lire » | faite pour ma part (N7) |
+| 24.12., 16:24 | « c'est interdit de se donner des limites… » (texte entier en partie 13) | suivie |
+| 24.12., 16:21 et 17:15 | l'assistant s'appelle Wily, voix d'homme ; « fais attention au CSS » | faite dans mes textes ; la voix n'est pas à moi |
+| 25.12., 00:34 (dit par COORD) | mots professionnels et explicatifs partout, langue simple pour le Mitarbeiter | faite pour les rappels et Wily du Mitarbeiter |
+| 25.12., 06:47 (dit par COORD) | Wily à 100 % | en cours, loin du but |
+| 25.12., 08:52 | « il y a que l'allemand, pourquoi 6 langues ? » | faite |
+| 25.12. | « tout remettre comme avant » | faite pour Teamleiter, Lohn, Verwaltung, Kraftstoff (8e290cab925) |
+| 25.12. | « C'est important pour moi que Willy arrive à faire les Aufträge. Toutes sortes de Aufträge. […] toutes les phrases qui sont dans son répertoire, il doit pouvoir au moins le faire. Et plus, il doit en faire même plus que ça. » | en cours : 523 sur 560 sur ma part du répertoire |
+| 25.12. | « Garde planning et paie : retirée » | suivie |
+| 26.12., 11:48 | « Toutes les fenêtres doivent arrêter et pousser leur travail et donner leur passé. Tout ce qu'ils ont fait, tout ce qu'ils étaient en train de faire et tout ce qu'ils vont faire. Il faut toutes les informations nécessaires parce que tout va continuer dans une autre fenêtre, dans un autre compte. » | faite |
+| 26.12., 12:13 | « Synchronise toi avec ttes lesnfenetres..toutes doivent s aretter et pousser..ecrire leur passé present et futur..parler de tt ce qu ils on appris les erreurs , les interdit , leur erfahrung , ttes mes instructions , les strategies etc..et ca pour ttes les fenetres » | faite (ces parties) |
+
+État des ordres de COORD (numéros du fichier) :
+L'état vient de mes lots inscrits et posés ; je n'ai pas tout rejoué aujourd'hui.
+
+| Ordres | Sujet | État |
+|---|---|---|
+| 1 à 3 | Tankbeleg en panne, J1 et J8, Rückfrage, frein de lecture | faits ; frein de lecture : voir partie 13 |
+| 4 | vingt questions et dix ordres au téléphone | fait |
+| 5, 11, 12, 13 | réseau lent, coupure, deux téléphones, reprise de Material | faits |
+| 6 à 10 | vraie lecture au lieu de « nicht gelesen », gestes jusqu'au bout, pas de limites, mots faux, nom de Wily | faits |
+| 14 à 17 | signature sans réseau, sept phrases, rouges du train 37, « zuletzt geöffnet » | faits |
+| 18 à 25 | les 62 boutons dits à Wily, Krankenschein, mots clairs, push-dispatch, cartes dangereuses, Feiertagszuschlag | faits ; le but « 95 sur 100 » n'est PAS atteint |
+| 26 à 31 | réunion chez S1, 600 phrases d'entraînement, accidents dans tous les profils | faits (656 phrases) |
+| 32 à 34 | accidents en cinq langues, fausses alarmes, puis allemand seul | accidents faits ; gestes en cinq langues arrêtés par ordre |
+| 35, 36 | cloche au bureau, réunion du train 51 | faits |
+| 37 | comparer le 17.12. et le train 52 | fait |
+| 38 | 60 phrases neuves par profil | fait (608c91ee5b6f) |
+| 39 | 100 phrases à l'aveugle, causes, preuve sur 50 autres | fait ; 52 sur 100 au départ ; les preuves suivantes : environ 25, 30 et 22 sur 50, donc le but n'est pas atteint |
+| 40 | DANGER, Kind krank, Kunde sperren | fait |
+| 41, 42 | 13 classes neuves, 11 pertes sur la carte | fait |
+| 43 | alarme trop large, quatre séries à 0 rouge | fait |
+| 44 à 46 | arrêt, passé, ces parties | fait |
+
+## 15. Mes stratégies
+**Ce qui marche.**
+1. Faire écrire 50 phrases par quelqu'un qui ne voit pas le code, les jouer, noter le chiffre avant de toucher quoi que ce soit.
+2. Ranger les ratés par danger : d'abord ce qui fait du tort (mauvaise personne, mauvaise heure, effacement), puis le reste.
+3. Trouver l'étage avec `spur.mjs`, `gz.mjs` et `pkw.sh`, réparer la cause, puis chercher les reconnaissances de trop avec `gz2.mjs`.
+4. Écrire l'essai avec d'autres phrases que celles de la liste.
+5. Jouer les cinq séries (environ 8 minutes seules), puis l'app montée en 390 et 1440 avec « Ja » et retour, puis la grande série (environ 15 minutes).
+6. Réunir avec le train le plus neuf avant d'envoyer, un lot à la fois, et dire le chiffre honnête.
+
+**Ce qui fait perdre du temps.** Deux séries en même temps. Des règles phrase par phrase. Attendre l'app montée pour découvrir que la garde retient la carte : regarder « WACHE » dans la sortie de `pkw.sh`. `git` sur de vieilles versions dans un clone partiel. Deux fenêtres sur `unterwegs.js` sans se prévenir.
+
+**Ma recommandation.** Les règles à la main plafonnent : après trois jours, environ une phrase neuve difficile sur deux passe. Je conseille de garder les règles pour le danger, les dates, les heures et les noms, et de confier le choix de la carte à un lecteur entraîné sur beaucoup de phrases écrites par d'autres, comme MA-1 et Z0 l'ont commencé. La garde des cartes et la question avec deux ou trois boutons doivent rester derrière lui. Une seule fenêtre devrait tenir `unterwegs.js`.
