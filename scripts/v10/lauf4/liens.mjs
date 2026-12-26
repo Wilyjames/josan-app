@@ -2621,6 +2621,18 @@ const ECRANS = (() => {
             gebunden = true;
           }
         }
+        // (b2) 26.12 (MA-TELEFON) : l'import ENVELOPPÉ, `const { A } = await laden(() => import("X"))` : l'enveloppe attend son tour et rend le module tel quel.
+        //  Sans ce cas, il passait pour un composant paresseux : tout le module était lu à la ligne de l'import (ladenNachDerLage, 15ed32a9ab3).
+        if (!gebunden) {
+          const vor = /(?:const|let|var)\s*(?:\{([^{}]*)\}|([\w$]+))\s*=\s*await\s+[\w$.]+\s*\(\s*(?:async\s*)?\(\s*\)\s*=>\s*$/.exec(n.slice(Math.max(0, im.index - 300), im.index));
+          if (vor) {
+            if (vor[1] !== undefined) for (const teil of vor[1].split(",")) {
+              const b = /^\s*([\w$]+)\s*(?::\s*([\w$]+))?/.exec(teil);
+              if (b) scoped.push({ a: zu, e: scopeEnde, lokal: b[2] || b[1], b: { datei: ziel, name: b[1] } });
+            } else scoped.push({ a: zu, e: scopeEnde, lokal: vor[2], b: { datei: ziel, ns: true } });
+            gebunden = true;
+          }
+        }
         // (c) `()=>import("X")` nu : le composant paresseux, l'export par défaut.
         if (!gebunden) {
           const kk = vorZeichen(n, im.index);

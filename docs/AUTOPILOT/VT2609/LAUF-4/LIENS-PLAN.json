@@ -1,10 +1,10 @@
 {
- "erzeugtAm": "2026-12-25T21:25:04.234Z",
+ "erzeugtAm": "2026-12-26T06:46:38.737Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
    "fichier": "scripts/v10/lauf4/liens.mjs",
-   "empreinte": "ef76063c07be"
+   "empreinte": "62d77d3ea148"
   },
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
@@ -68652,6 +68652,14 @@
      ]
     },
     {
+     "id": "2026-11-29|kraftstoff|falscher-akteur|fuhrparkPapierkorb.wiederherstellen#kontrolle",
+     "tor": "fuhrparkPapierkorb.wiederherstellen",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:fuhrparkPapierkorb.wiederherstellen>kv:state:fuhrpark"
+     ]
+    },
+    {
      "id": "2026-11-29|kraftstoff|falscher-akteur|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
      "tor": "fuhrparkRepository.kfzKostenLoeschen",
      "akteur": "kraftstoff",
@@ -72475,14 +72483,6 @@
       "lien:durchfuehrungRepository.sakraMeldung>tabelle:role_permissions",
       "lien:durchfuehrungRepository.sakraMeldung>tabelle:tagesbericht_netz_vorschlaege",
       "lien:durchfuehrungRepository.sakraMeldung>tabelle:zwilling_fakten"
-     ]
-    },
-    {
-     "id": "2026-11-29|statistiker|falscher-akteur|fuhrparkPapierkorb.wiederherstellen#kontrolle",
-     "tor": "fuhrparkPapierkorb.wiederherstellen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:fuhrparkPapierkorb.wiederherstellen>kv:state:fuhrpark"
      ]
     },
     {
