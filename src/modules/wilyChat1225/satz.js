@@ -1,7 +1,7 @@
 // 25.12.2026 · « WILY DAMIT BEAUFTRAGEN » (ZWILLING-SMART-4 ; clé team:wily_aus_chat_1225) — aus der Nachricht eines Kollegen wird der Satz, den man selbst zu Wily sagen würde. PUR.
 //  « ich brauch am Montag ein Auto » (Linus) → « Linus Tannreich braucht am Montag ein Auto ». « gib ihm den Bus » → « ihm » ist, wer im Verlauf davor als Einziger genannt war.
 //  « morgen » gilt vom Tag der Nachricht aus, nicht von heute. Was nicht sicher ist, bleibt stehen, wie es geschrieben wurde : Wily fragt dann selbst.
-import { berlinTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js"; import { alsAuftragFuerMich, naechster } from "./fuerMich.js"; import { entfuellt, ihrIch } from "./gesagt.js"; import { gelesen, bueroAuftrag, vomBuero, ohnePunkt } from "./buero1226.js";
+import { berlinTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js"; import { alsAuftragFuerMich, naechster } from "./fuerMich.js"; import { entfuellt, ihrIch } from "./gesagt.js"; import { gelesen, bueroAuftrag, vomBuero, ohnePunkt } from "./buero1226.js"; import { vomMitarbeiter } from "./vomMa1226.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/gu, " ").trim(), L = (x) => (Array.isArray(x) ? x : []), klein = (x) => txt(x).toLowerCase();
 const wort = (s) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"), RAND = "(?=$|[^\\p{L}\\d])", VOR = "(^|[^\\p{L}\\d])";
@@ -9,9 +9,10 @@ const wort = (s) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"), RAND = "(?=$|[^\\
 const GRUSS = /^(?:(?:hallo|hi|hey|moin(?:\s+moin)?|servus|gude|na|guten\s+(?:morgen|tag|abend))(?:\s+(?:zusammen|leute|chef|chefin|ihr|kollegen|team|@?\p{Lu}[\p{L}-]*))*\s*[,!.:–-]+\s*|@\p{L}[\p{L}-]*(?:\s+\p{Lu}[\p{L}-]*)?\s*[,:]?\s+)/iu;
 const DRITTE = { bin: "ist", habe: "hat", hab: "hat", kann: "kann", muss: "muss", will: "will", darf: "darf", soll: "soll", möchte: "möchte", moechte: "möchte", hätte: "hätte", würde: "würde", könnte: "könnte", werde: "wird", weiß: "weiß", fahre: "fährt", fahr: "fährt", nehme: "nimmt", nehm: "nimmt", schlafe: "schläft", schlaf: "schläft", gebe: "gibt", geb: "gibt", war: "war", konnte: "konnte", musste: "musste", wollte: "wollte", hatte: "hatte", brauch: "braucht", krieg: "kriegt", komm: "kommt", such: "sucht", steh: "steht", mach: "macht", arbeite: "arbeitet" };
 const drittes = (v) => { const k = v.toLowerCase(); return DRITTE[k] || (/[dt]e$/u.test(k) ? `${v}t` : /e$/u.test(k) ? `${v.slice(0, -1)}t` : null); };
+const VORNE = /^(?:bin|habe?|kann|muss|soll|darf|will|möchte|könnte|werde|fahre?|komme?|nehme?|schlafe?|arbeite|brauche?|bekomme|kriege?|gebe?|fange|gehe?|stehe?|war|hatte)$/iu;
 /** « ich » eines anderen wird sein Name. Ein Verb, das wir nicht beugen können, lässt den Satz, wie er ist. */
 export function andereSicht(satz, name) {
-  if (!name) return satz; let s = satz;
+  if (!name) return satz; let s = satz.replace(new RegExp(`${VOR}(\\p{L}+)\\s+ich${RAND}`, "giu"), (g, v, verb) => { const d = VORNE.test(verb) ? drittes(verb) : null; return d ? `${v}${/^\p{Lu}/u.test(verb) ? d[0].toUpperCase() + d.slice(1) : d} ${name}` : g; });   // « Habe ich nächste Woche » : das Verb steht vorn, « nächste » ist keines
   s = s.replace(new RegExp(`${VOR}ich\\s+(\\p{L}+)${RAND}`, "giu"), (g, v, verb) => { const d = drittes(verb); return d ? `${v}${name} ${d}` : g; });
   s = s.replace(new RegExp(`${VOR}(\\p{L}+)\\s+ich${RAND}`, "giu"), (g, v, verb) => { const d = drittes(verb); return d ? `${v}${/^\p{Lu}/u.test(verb) ? d[0].toUpperCase() + d.slice(1) : d} ${name}` : g; });
   if (new RegExp(`${VOR}ich${RAND}`, "iu").test(s)) return satz;
@@ -61,9 +62,10 @@ export function alsAuftrag(satz, W) {
  * @param q { text, von, am, mein, vorher: [{ text, von, am }], woerter, jetzt } — `vorher` : die Nachrichten davor, die älteste zuerst
  * @returns { satz, dazu: [Wort] } | null (nichts zu lesen) ; `dazu` : was aus dem Verlauf kam, damit man es sieht
  */
-export function satzAusNachricht({ text, von = "", am = null, mein = false, vorher = [], woerter = null, jetzt = new Date(), mitarbeiter = "" } = {}) {
+export function satzAusNachricht({ text, von = "", am = null, mein = false, vorher = [], woerter = null, jetzt = new Date(), mitarbeiter = "", orte = null } = {}) {
   let s = txt(String(text || "").replace(/^↪\s*Weitergeleitet\s*/u, "").replace(/\*(\S[^*]*)\*/gu, "$1").replace(/([^\s.!?,:;])\s*\n+\s*/gu, "$1. ")), alt; do { alt = s; s = s.replace(GRUSS, ""); } while (s !== alt); if (s.length < 3) return null;
   s = mitTag(s, am, jetzt); if (woerter) { s = gelesen(s, woerter); const b = mein || mitarbeiter ? null : vomBuero(s, { von, woerter }); if (b) return { satz: null, wahl: [], ...b, dazu: [] }; }   // 26.12 : was das Büro schreibt oder diktiert (buero1226.js)
+  if (!mein && mitarbeiter && woerter) { const b = vomMitarbeiter(s, { name: txt(mitarbeiter), woerter: { ...woerter, beugen: drittes }, orte: orte || (() => null), jetzt }); if (b) return { satz: null, ...b, dazu: [] }; }   // 26.12 : was ein Mitarbeiter dem Büro schreibt (vomMa1226.js)
   if (!mein) s = andereSicht(s, txt(von)); const W = woerter || {}, dazu = [], davor = L(vorher).slice(-10);
   if (/(^|[^\p{L}])(?:er|ihn|ihm)(?=$|[^\p{L}])/iu.test(s) && !genannt(s, W.personen).length) { const n = zuletzt(davor, W.personen); if (n) { s = s.replace(/(^|[^\p{L}])(?:er|ihn|ihm)(?=$|[^\p{L}])/iu, `$1${n}`); dazu.push(n); } }
   if (/(^|[^\p{L}])(?:dort|dorthin|dahin)(?=$|[^\p{L}])/iu.test(s) && !genannt(s, W.baustellen).length) { const n = zuletzt(davor, W.baustellen); if (n) { s = s.replace(/(^|[^\p{L}])(dort|dorthin|dahin)(?=$|[^\p{L}])/iu, (_, v, d) => `${v}${/hin$/iu.test(d) ? "nach" : "in"} ${n}`); dazu.push(n); } }
@@ -88,10 +90,10 @@ export function satzFuerMich(q) {
 }
 
 /** Wilys Antwort geht an die Person selbst : « Enno Sandmark ist am Montag in … » wird « Du bist am Montag in … ». Was sich nicht sicher drehen lässt, behält den Namen. */
-const ZWEITE = { ist: "bist", war: "warst", hat: "hast", fährt: "fährst", arbeitet: "arbeitest", wohnt: "wohnst", schläft: "schläfst", kommt: "kommst" };
+const ZWEITE = { ist: "bist", war: "warst", hat: "hast", fährt: "fährst", arbeitet: "arbeitest", wohnt: "wohnst", schläft: "schläfst", kommt: "kommst", fängt: "fängst", muss: "musst", kann: "kannst", soll: "sollst", braucht: "brauchst", hatte: "hattest", nimmt: "nimmst" };
 export function duStattName(satz, name) {
   const t = String(satz || ""), n = txt(name); if (!n || !t.includes(n)) return t; const N = wort(n), V = Object.keys(ZWEITE).join("|");
-  const s = t.replace(new RegExp(`(^|: )${N} (${V})${RAND}`, "gu"), (g, v, verb) => `${v}Du ${ZWEITE[verb]}`).replace(new RegExp(` für ${N}${RAND}`, "gu"), " für dich").replace(new RegExp(`, ${N}: `, "gu"), ": ").replace(new RegExp(`: ${N}, `, "gu"), ": ");
+  const s = t.replace(new RegExp(`(^|: |^(?:Ja|Nein), )${N} (${V})${RAND}`, "gu"), (g, v, verb) => `${v}${/, $/u.test(v) ? "du" : "Du"} ${ZWEITE[verb]}`).replace(new RegExp(`(^|\\s)([Ff])ür ${N}${RAND}`, "gu"), "$1$2ür dich").replace(new RegExp(`^${N}: (?=[\\p{Lu}\\d])`, "u"), "").replace(new RegExp(`: ${N} (?=\\d)`, "gu"), ": ").replace(new RegExp(`, ${N}: `, "gu"), ": ").replace(new RegExp(`: ${N}, `, "gu"), ": ");
   return s.includes(n) || (s.includes("Du ") && new RegExp(` und (?:${V})${RAND}`, "u").test(s)) ? t : s;   // « … und hat frei » : das zweite Verb bliebe stehen
 }
 /** « Jaro fährt um 06:00 Uhr mit Ida nach … », an Jaro : wer fährt, bleibt ungenannt. Nur diese eine Stelle, nur in seinem eigenen Satz. */

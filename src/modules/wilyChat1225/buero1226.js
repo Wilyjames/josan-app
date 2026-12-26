@@ -11,7 +11,7 @@ export function geschrieben(satz, W = {}) {
   s = s.replace(/(^|\s)(bus|kombi|kastenwagen|kleinwagen|transporter|sprinter)\s+(\p{L}{3,}|\d{1,2})(?![\p{L}\d])/giu, (g, v, a, z) => { const n = /^\d/u.test(z) ? z : zahlWert(z); return n ? `${v}${gross(a.toLowerCase())} ${n}` : g; });
   return s.replace(new RegExp(`(^|\\s)(${TAGNAME})(?![\\p{L}])`, "gu"), (_, v, t) => `${v}${gross(t)}`);
 }
-const VERB = "ist|sind|hat|haben|kann|können|fehlt|fehlen|kommt|kommen|fährt|fahren|arbeitet|arbeiten|braucht|brauchen|gibt|war|steht|passt|reicht";
+const VERB = "ist|sind|hat|haben|habe|bin|muss|müssen|soll|sollen|darf|dürfen|kann|können|fehlt|fehlen|kommt|kommen|fährt|fahren|arbeitet|arbeiten|braucht|brauchen|gibt|war|steht|passt|reicht";
 /** « ob die Baustelle X am Montag voll besetzt ist » → « Ist die Baustelle X am Montag voll besetzt? » ; « wie sieht es aus mit dem Bus 5, ist der wieder da » → « Ist der Bus 5 wieder da? ». */
 function gefragt(s) {
   let m = new RegExp(`^ob\\s+([^.!?;:]+?)\\s+(${VERB})\\s*[?.!]*$`, "iu").exec(s); if (m && !/,/u.test(m[1])) return `${gross(m[2].toLowerCase())} ${m[1]}?`;
