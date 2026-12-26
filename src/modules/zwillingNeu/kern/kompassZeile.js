@@ -20,6 +20,7 @@ export const FERTIG = Object.freeze({
   schicht_offen: "Die Schicht ist beendet oder als nicht durchgeführt vermerkt.",
   planaenderung: "Fahrt, Unterkunft und Material passen wieder zum Plan.",
   krankmeldung: "Über die Krankmeldung ist entschieden und die Schichten sind versorgt.",
+  nachtrag_wartet: "Der Kunde hat geantwortet, oder der Nachtrag ist zurückgezogen.",
   lv_waechter: "Ein Nachtrag ist erfasst, oder das Los ist wieder im Rahmen.",
   ausfall: "Die Schicht ist wieder besetzt oder abgesagt.",
   panne: "Das Fahrzeug fährt wieder, oder ein Ersatz ist zugeordnet.",

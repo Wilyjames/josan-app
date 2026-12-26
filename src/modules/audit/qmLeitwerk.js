@@ -32,6 +32,7 @@ const R = Object.freeze({
   rechnung_ueberfaellig: [2, "Rechnung nicht bezahlt", "Das Geld kommt später.", null, "Zahlung nachfassen"],
   ln_fehlt: [2, "Leistungsnachweis fehlt", "Ohne Nachweis gibt es keine Rechnung.", null, "Leistungsnachweis einholen"],
   stunden_ohne_lv: [2, "Stunden ohne Auftrag", "Diese Stunden werden nicht bezahlt.", null, "Nachtrag prüfen"],
+  nachtrag_wartet: [2, "Nachtrag ohne Antwort", "Die Mehrarbeit bleibt unbezahlt.", null, "Beim Kunden nachfassen"],
   lv_alarm: [2, "Auftrag fast aufgebraucht", "Weitere Stunden sind nicht beauftragt.", null, "Nachtrag prüfen"],
   fahrzeug_bedarf: [2, "Auto nicht zugeordnet", "Das Team kommt nicht zur Baustelle.", null, "Auto zuordnen"],
   material_nicht_bereit: [2, "Material nicht bereit", "Das Team arbeitet ohne das Gerät.", null, "Material klären"],

@@ -1773,7 +1773,7 @@ function mitPastille(e) { const r = e && regelVon(e.regel); if (r && r.pastille 
 export const N3_REGEL_SCHALTER = Object.freeze({
   rechnung_ueberfaellig: "business:rechnung_ueberfaellig_1213",
   bg_anzeige_frist: "business:bg_unfallanzeige_frist_1213",
-  stunden_ohne_lv: "business:stunden_ohne_lv_position_1213",
+  stunden_ohne_lv: "business:stunden_ohne_lv_position_1213", nachtrag_wartet: "business:nachtrag_wartet_1226",
 });
 const n3 = (r) => Object.freeze({ herkunft: "z1-n3", nurWennGefragt: true, ...r });
 export const N3_REGELN = Object.freeze([
@@ -1788,7 +1788,7 @@ export const N3_REGELN = Object.freeze([
   n3({ regel: "stunden_ohne_lv", schalter: N3_REGEL_SCHALTER.stunden_ohne_lv, quellen: ["stundenOhneLv"],
     schwere: "orange", ic: "🧮", impakt: "geld", schicht: "befund", ziel: "projekte", besitzer: "projektmanager",
     text: "Stunden ohne LV-Position — Nachtrag prüfen", abschluss: "Ein Nachtrag ist zur Funktion erfasst, oder für die Funktion ist ein Soll vereinbart.",
-    ursache: "Auf einem Projekt wurden Stunden in einer Funktion geleistet, für die das LV keine Position (kein Soll) hat." }),
+    ursache: "Auf einem Projekt wurden Stunden in einer Funktion geleistet, für die das LV keine Position (kein Soll) hat." }), n3({ regel: "nachtrag_wartet", schalter: N3_REGEL_SCHALTER.nachtrag_wartet, quellen: ["nachtragWartet"], schwere: "orange", ic: "📨", impakt: "geld", schicht: "beleg", ziel: "projekte", besitzer: "projektmanager", text: "Nachtrag ohne Antwort — beim Kunden nachfassen", abschluss: "Der Kunde hat geantwortet: Der Nachtrag ist genehmigt, abgelehnt oder zurückgezogen.", ursache: "Ein eingereichter Nachtrag liegt länger als die Nachfassfrist beim Kunden, ohne Antwort." }),   // 26.12 (A6) : auf der Zeile davor, die Datei ist nach Zeilen zitiert
   // Z1 N3 « reste Q2 » (13.12) · 6.V5 : clé n3:q2_reste_1213 ; source n3_traeger_ohne_recht (20261213660700), Administrator et GF seulement
   n3({ regel: "traeger_ohne_recht", schalter: "n3:q2_reste_1213", quellen: ["traegerOhneRecht"],
     schwere: "orange", ic: "🔑", impakt: "termin", schicht: "befund", ziel: "stamm", besitzer: "master",
