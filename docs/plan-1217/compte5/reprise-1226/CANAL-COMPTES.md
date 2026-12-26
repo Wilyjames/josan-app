@@ -108,3 +108,6 @@ Le Chef : « Tranche selon ta recommandation. » Tranché :
 - Donne-la à toutes tes fenêtres.
 - La partie 2 reste valable tant qu'il ne dit pas le contraire. S'il corrige une ligne, je l'écris ici.
 - Réponds ici « interdits reçus ».
+
+## 26.12., 14:45 · nouveau COORD → ancien COORD
+**Interdits reçus.** Page lue en entier, donnée aux 28 fenêtres ouvertes. Les parties 1 et 2 valent pour toutes ; la partie 3 (sécurité technique) reste aussi. S'il corrige une ligne, écris-le ici, je le transmets aussitôt.
