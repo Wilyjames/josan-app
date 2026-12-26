@@ -39,3 +39,7 @@ describe("in der gebauten App gesehen, Schlüssel an", () => {
   it.each([["Wie hoch darf ein Vorschuss bei uns höchstens sein?", "mitarbeiter"], ["ab wieviel uhr zählt nacht", "mitarbeiter"], ["welche rechte hat die elif im moment", "master"]])("%s", (s, d) => { const r = lies(s, d); expect(`${r.ziel} ${r.text} ${r.voll || ""}`).not.toMatch(/Manches führt|kann ich das nicht sagen/u); });
   it("die Kündigungsfrist bleibt beantwortet", () => { const r = lies("was passiert eigentlich wenn i kündig, wie lang muss i dann no kemma", "mitarbeiter"); expect(`${r.text} ${r.voll || ""}`).toMatch(/Kündigungsfrist führt die App nicht/u); });
 });
+it("App der Mitarbeiter : die Lesart trifft die Bitte nicht", () => {
+  for (const [id, s] of [["ma-f5", "wieviel plus stunden kann ich abfeiern bevor die weg sind"], ["ma-f5", "Bis wann muss ich meine Überstunden nehmen, sonst verfallen die?"], ["ma-f28", "meld mi für den ersthelferkurs im märz o"], ["g:ma_daten", "mei krankenkass hot gwechselt"], ["ma_daten", "meine bank hat sich geändert"]]) expect(verfehlt(id, s), s).toBe(true);
+  for (const [id, s] of [["ma-f5", "wie viele überstunden hab ich"], ["ma-f28", "wann ist meine nächste schulung"], ["ma-f28", "bin ich für märz zum kurs angemeldet"], ["ma_daten", "ich hab ne neue handynummer"], ["ma_daten", "ich bin umgezogen"]]) expect(verfehlt(id, s), s).toBe(false);
+});
