@@ -52,6 +52,8 @@ Conflits avec `c4/zug67-halb-1148`, mesurés : `LIENS-PLAN.json` (fabriqué, à 
 
 ## 4. À MOITIÉ FAIT
 
+COORD demandait en priorité un petit sha avec la seule réparation du rappel, posé sur `be458bc4b7d`. Il n'existe pas. `0105f8f8b42` part de ce même train et contient en plus les points 2 à 4 de la partie 3.
+
 Rien n'est à moitié écrit : tout est dans `0105f8f8b42`, il manque seulement son contrôle. Je n'ai donc pas fait de branche « halb ».
 
 Pas suivant exact :
@@ -63,11 +65,13 @@ Pas suivant exact :
 ## 5. À FAIRE ENSUITE
 
 1. **Mettre `0105f8f8b42` en ligne** (partie 4). Fini quand le rappel « Erinnere mich in 3 Tagen um 8 an den TÜV » montre « Dich erinnern » avec « Ja » dans l'app construite.
-2. **Alertes « Unbeantwortet » encore envoyées à personne.** La fonction serveur `erinnerungen_verarbeiten` appelle `benachrichtige_rolle('einsatzplaner', …)` pour la Schicht-Bestätigung, le Tankbeleg et le Leistungsnachweis. COORD a compté 0 profil « einsatzplaner » dans les deux bases. J'ai proposé l'Einsatzleitung et demandé un numéro ; pas de réponse avant l'arrêt. Le texte de production est dans R`Z1-FUNKTION-erinnerungen_verarbeiten-PROD.sql`. Modèle à suivre : `20261226010900_unbeantwortet_einsatzleitung_1226.sql`. Fini quand un essai PGlite montre la cloche chez l'Einsatzleitung, une seule fois.
+2. **Alertes « Unbeantwortet » encore envoyées à personne.** La fonction serveur `erinnerungen_verarbeiten` appelle `benachrichtige_rolle('einsatzplaner', …)` pour la Schicht-Bestätigung, le Tankbeleg et le Leistungsnachweis. COORD a compté 0 profil « einsatzplaner » dans les deux bases. **Tranché par COORD le 26.12. : oui, les trois vont aussi à l'Einsatzleitung, numéro de migration 20261226011100.** J'ai lu cette réponse après l'arrêt : la migration n'est PAS commencée, aucun fichier n'existe. Le texte de production est dans R`Z1-FUNKTION-erinnerungen_verarbeiten-PROD.sql`. Modèle à suivre : `20261226010900_unbeantwortet_einsatzleitung_1226.sql`. Fini quand un essai PGlite montre la cloche chez l'Einsatzleitung, une seule fois.
 3. **Classer les endroits neufs de l'inventaire à chaque train**, sinon `rollen-inventar-wache` devient rouge. Fini quand `ri.mjs` écrit « n 0 ».
 4. **Juger au téléphone** ce que les autres livrent, 390 et 360, clair et sombre, d'abord le nouveau Leitstand du Zwilling (R`ZWILLING-LEITSTAND-1226.md`). Fini quand F`PREMIUM-PRUEFUNG-1224.md` porte un oui par écran.
 5. **Portes liées à un nom de rôle** : 227 portes de l'inventaire tiennent encore à un nom de rôle ; chacune a son droit proposé (`recht`). Aucune n'a été changée ; le classement n'enlève de droit à personne.
-6. Ouvert depuis le 24.12. : « Aufgabe erledigt » et « Aushang gelesen » en un appui depuis « Heute ». Aujourd'hui le bouton mène au texte à lire.
+6. **Images de ZWILLING-SMART-1 à juger** : F`captures/smart-karten-1226` (88 images, 390 et 1440, clair et sombre), refaites après mes remarques. Pas encore regardées. Sa question : à 390, la rangée de propositions au-dessus du champ dépasse le bord droit (images k1, k4) ; personne n'a vérifié si elle glisse au doigt. Fini quand F`PREMIUM-PRUEFUNG-1224.md` porte le verdict.
+7. **LN-Zeitraum** : regarder si la Geschäftsführung a le bouton (partie 9, point 2).
+8. Ouvert depuis le 24.12. : « Aufgabe erledigt » et « Aushang gelesen » en un appui depuis « Heute ». Aujourd'hui le bouton mène au texte à lire.
 
 ## 6. Décisions et raisons ; ce qui ne marche pas
 
@@ -123,9 +127,9 @@ for g in kontrollen ecran/leseplan joubar profil-tage liens; do node scripts/v10
 
 ## 9. Questions ouvertes ; non vérifié
 
-Questions (à COORD ou au Chef) :
-1. Les alertes « Unbeantwortet » de la Schicht, du Tankbeleg et du Leistungsnachweis vont-elles aussi à l'Einsatzleitung ? Je recommande oui.
-2. La phrase de Wily sur le LN-Zeitraum doit-elle aussi nommer la Geschäftsführung ?
+Questions : aucune n'attend le Chef. COORD a répondu aux deux miennes le 26.12. :
+1. Les trois autres alertes « Unbeantwortet » vont à l'Einsatzleitung : oui, numéro 20261226011100 (partie 5, point 2).
+2. Phrase de Wily sur le LN-Zeitraum : ajouter « Geschäftsführung » seulement si la voie par les Stammdaten est vraiment un bouton visible pour elle ; sinon laisser la phrase. Pas encore regardé à l'écran.
 
 Non vérifié :
 - Aucun vrai téléphone, aucun Safari : tout est mesuré dans Chromium simulé.
