@@ -1,8 +1,8 @@
 // JOSAN · Fragen des Katalogs, die ohne Antwort blieben (S1-FRAGEN, 24.12.2026) : Kilometerstand, Werkstatt, ausgegebene Schutzausrüstung, verschickte Leistungsnachweise, Verpflegung, abgelegte Abrechnung,
 // unwirksame Maßnahme, Kosten eines Monats ; und für den Mitarbeiter sein Material, seine Schutzausrüstung und seine Nummern. Was die App nicht führt, sagt die Antwort: nie eine 0 dafür.
-import { rechnungen } from "./geld1224.js";
+import { kmStandAus } from "../../../kmStand1226.js"; import { rechnungen } from "./geld1224.js";
 import { KEINE_RECHNUNG } from "./mehrGeld.js";
-import { letztesProtokoll, ereignisTypLabel, statusInfo } from "../../../../../modules/fuhrpark/logic.js";
+import { ereignisTypLabel, statusInfo } from "../../../../../modules/fuhrpark/logic.js";
 import { nkSichtbarFuer, nkStatus } from "../../../../audit/nichtkonformitaeten.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { hatRecht } from "../../../../rechte.js";
@@ -14,7 +14,7 @@ import { meineNummern } from "./mitarbeiter.js"; import { wochenEinzeln } from "
 
 const PSA = { view: "psakleidung" }, LNZ = { view: "ln" }, LOHNZ = { view: "lohn" }, ABW = { view: "abweichungen" }, MAT = { tab: "material" }, PROFIL = { tab: "profil" };
 const AUS_PSA = "In der App ist nicht eingeschaltet, dass die Ausgabe von Schutzausrüstung festgehalten wird.";
-const kmVon = (x, v) => { const p = letztesProtokoll(x.q.fuhrpark.protokolle, v.id), km = p && p.km != null && p.km !== "" ? Number(p.km) : NaN; return Number.isFinite(km) ? { v, km, am: tagVon(p.zeitpunkt || p.ts || p.createdAt) } : { v, km: null, am: "" }; };
+const kmVon = (x, v) => { const e = kmStandAus(x.q.fuhrpark, v.id); return e ? { v, km: e.km, am: e.am, eintrag: e.eintrag } : { v, km: null, am: "" }; };
 /** Ohne Protokoll : der Stand vom letzten Tankbeleg dieses Fahrzeugs (S2 25.12). */
 const kmBeleg = (x, v) => { const l = liste((x.q.kraftstoff || {}).anfragen).filter((a) => a && !a.deletedAt && txt(a.fahrzeugId) === txt(v.id)).map((a) => ({ km: +((a.beleg || {}).kmStand || a.kmStand || 0), am: tagVon((a.beleg || {}).createdAt || a.createdAt) })).filter((e) => e.km > 0).sort((a, b) => b.am.localeCompare(a.am)); return l.length ? { v, ...l[0], beleg: true } : null; };
 const eintrag = (e) => `${ereignisTypLabel(e.typ)} am ${datum(e.datum)}${txt(e.beschreibung) ? `: ${txt(e.beschreibung)}` : ""}`;
@@ -24,7 +24,7 @@ export const REST = {
     titel: "Kilometerstand", quelle: "Fuhrpark (letztes Übergabe-Protokoll je Fahrzeug)", braucht: ["fuhrpark"], gern: ["kraftstoff"],
     leser(x) {
       const ziel = { view: "fzprotokoll" }, alle = wagen(x).filter((v) => x.f.fahrzeug || v.status !== "stillgelegt").map((v) => { const e = kmVon(x, v); return e.km == null ? kmBeleg(x, v) || e : e; }), da = alle.filter((e) => e.km != null).sort((a, b) => (x.f.wenig ? a.km - b.km : b.km - a.km)), ohne = alle.length - da.length;
-      const zeile = (e) => `${zahl(e.km)} km${e.am ? `, Stand vom ${datum(e.am)}` : ""}${e.beleg ? ", vom Tankbeleg" : ""}`, stand = `Das ist der Stand aus dem letzten ${da.length && da.every((e) => e.beleg) ? "Tankbeleg" : "Übergabe-Protokoll"}, heute können es mehr sein.${x.f.zeit.genannt ? " Wie viele Kilometer in einem Zeitraum gefahren wurden, misst die App nicht." : ""}`;
+      const zeile = (e) => `${zahl(e.km)} km${e.am ? `, Stand vom ${datum(e.am)}` : ""}${e.beleg ? ", vom Tankbeleg" : e.eintrag ? ", eingetragen" : ""}`, stand = `Das ist der ${da.length && da.every((e) => e.eintrag) ? "zuletzt eingetragene Stand" : `Stand aus dem letzten ${da.length && da.every((e) => e.beleg) ? "Tankbeleg" : "Übergabe-Protokoll"}`}, heute können es mehr sein.${x.f.zeit.genannt ? " Wie viele Kilometer in einem Zeitraum gefahren wurden, misst die App nicht." : ""}`;
       if (!alle.length) return satz("Im Fuhrpark ist kein Fahrzeug angelegt.", [], { ziel });
       if (x.f.fahrzeug && alle.length === 1) return satz(da.length ? `${fzName(da[0].v)}: ${zeile(da[0])}.` : `${fzName(alle[0].v)}: Es ist kein Kilometerstand eingetragen.`, [], { ziel, grenze: da.length ? stand : "Der Kilometerstand kommt mit dem Übergabe-Protokoll oder dem Tankbeleg. Sag mir die Zahl, dann trage ich sie ein." });
       if (!da.length) return satz("Bei keinem Fahrzeug ist ein Kilometerstand eingetragen.", [], { ziel, grenze: "Der Kilometerstand kommt mit dem Übergabe-Protokoll." });

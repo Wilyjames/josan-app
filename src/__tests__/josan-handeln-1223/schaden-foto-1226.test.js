@@ -41,3 +41,10 @@ it("der Satz : die Karte zeigt Fahrzeug, Schaden und Foto ; nach « Ja » hängt
 });
 it("kein Bild gewählt : nichts ist eingetragen", async () => { const b = await karte(SATZ, F), vor = JSON.stringify(fuhr().ereignisse), lauf = await mit(b, async () => null); expect(lauf.ok).toBe(false); expect(JSON.stringify(fuhr().ereignisse)).toBe(vor); });
 it("ohne Foto bleibt alles, wie es war", async () => { const { b, lauf } = await gut("Schaden eintragen an Kombi 4: Beule hinten", F); expect(zeile(b, "Foto")).toBeUndefined(); expect(fuhr().ereignisse.at(-1).dateiId || null).toBe(null); await weg(lauf); });
+
+it("Kilometerstand : eingetragen, wieder gelesen, zurückgenommen ; weniger als zuletzt wird nicht eingetragen", async () => {
+  const { kmStandAus } = await import("../../lib/assistent/kmStand1226.js"), S = "Trag bei Kombi 4 den Kilometerstand 45200 ein"; WELT.wissen = { r_fuhrpark: { fahrzeuge: fuhr().fahrzeuge } };
+  const { b, lauf } = await gut(S, F); expect(zeile(b, "Kilometerstand")).toBe("45.200 km"); expect(fuhr().ereignisse.at(-1)).toMatchObject({ fahrzeugId: "f4", typ: "sonstiges", beschreibung: "Kilometerstand 45.200 km" }); expect(kmStandAus(fuhr(), "f4").km).toBe(45200);
+  const w = await karte("Trag bei Kombi 4 den Kilometerstand 44000 ein", F); expect(w.blockiert).toBe(true); expect(grund(w)).toContain("kleiner als der letzte"); await weg(lauf); expect(kmStandAus(fuhr(), "f4")).toBe(null);
+  const k = await karte(S, K("kraftstoff")); expect(k.auftrag.schritte[0].porte).toBe("gehZu"); WELT.wissen = {};
+});
