@@ -3838,3 +3838,13 @@ function gehenMelden(){
  *  alors que personne n'avait répondu ; la saisie partait plus tard, sa cloche et sa ligne du Verlauf jamais. Sans réseau, ce doute n'est pas un refus : la saisie est
  *  dans la file (« kollision » : elle se fusionne avec l'état du serveur au retour, jamais par-dessus), et le geste finit comme toute saisie hors ligne. */
 function veraltetOhneNetz(){return nichtWartenAn()&&(ohneNetzJetzt()||Date.now()<netzStummBis);}
+/** Une borne posée par un module dans un geste (la porte du plan, bestaetigung/planTor.js) : même règle que les lectures d'ici. Mesuré : « Nicht durchgeführt » dans un
+ *  tunnel attendait le plan 4 s AVANT de déposer quoi que ce soit ; l'app fermée pendant ce temps, le constat n'existait nulle part.
+ *  → { p, aus } : `p` se résout à la borne, ou dès que la personne s'en va. AUS : la borne d'avant, rien d'autre. */
+export function gesteFrist(ms){
+  const kurz=nichtWartenAn();let uhr=null,weg=null;
+  const p=new Promise((ok)=>{const los=()=>{if(uhr==null)return;aus();if(kurz)netzStummBis=Date.now()+NETZ_STUMM_MS;ok();};
+    uhr=setTimeout(los,kurz?(Date.now()<netzStummBis?STUMM_WARTE_MS:Math.min(ms,GESTE_LESE_MS)):ms);if(kurz)weg=beimGehen(los);});
+  function aus(){if(uhr!=null){clearTimeout(uhr);uhr=null;}if(weg){weg();weg=null;}}
+  return {p,aus};
+}

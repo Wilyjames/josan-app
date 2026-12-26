@@ -107,6 +107,11 @@ describe("netz:nicht_warten_1226", () => {
     const r = S.seriellesRepository(KEY, { async tausch(x) { const w = await S.sGet(P, null); const l = await S.sGet(KEY, []); await S.sSet(KEY, [...l, { ...x, w: w && w.tag }]); } });
     const e = beobachten(r.tausch({ id: "neu" })); await zeit(6500); expect(e.wert).toBe("gehalten"); expect(inDerFile()).toBe(true);
   });
+  it("④g die Tür des Plans vor « Nicht durchgeführt » wartet im Tunnel nicht ihre vollen 4 s, und gar nicht, wenn die Person geht", async () => {
+    const e = beobachten(S.gesteFrist(4000).p); await zeit(2400); expect(e.wert).toBe("offen"); await zeit(200); expect(e.wert).toBe("gehalten");
+    const z = beobachten(S.gesteFrist(4000).p); await zeit(450); expect(z.wert).toBe("gehalten");   // das Schweigen ist schon bekannt
+    karte = {}; const a = beobachten(S.gesteFrist(4000).p); await zeit(3900); expect(a.wert).toBe("offen"); await zeit(200); expect(a.wert).toBe("gehalten");
+  });
   it("⑤ ohne datierte Kopie auf dem Gerät : die Grenze von vorher", async () => {
     srv.lesenStumm = true; beobachten(repo.melden({ id: "neu" })); await zeit(10000); expect(inDerFile()).toBe(false);
   });

@@ -116,7 +116,7 @@ import ZeitWahl from "./ZeitWahl.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
 import { istLeer } from "../textFormat.js";
 import { frage } from "../../../lib/frage.js";
-import { entwurfSchluessel, entwurfLesen, entwurfSchreiben, entwurfLoeschen, entwuerfeAufraeumen, entwurfWacheStarten } from "../entwurfAblage.js";
+import { entwurfSchluessel, entwurfLesen, entwurfSchreiben, entwurfLoeschen, entwuerfeAufraeumen, entwurfWacheStarten, nachsendenAn, editorOffen } from "../entwurfAblage.js";
 import { tagesberichtSchnellAn } from "../schalter.js";
 import { zuletztStatus, themenStand, naechsterOffen, anhaengen, STATUS_OHNE_ZEIT } from "../schnell.js";
 import { berlinTeile } from "../../../lib/dates.js";
@@ -612,12 +612,20 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (z.nochmal) { z.nochmal = false; z.speichern(); }
   };
 
+  /** Ce que `speichern` enverrait de ce jour, ou null (heure incomplète, conflit, jour futur sans choix). */
+  const paketVon = (z) => {
+    const voraus = String(z.datum) > String(heute);
+    if (!z.dirty || z.konflikt || (voraus ? !z.entwurf.status : zeitProblem(z.entwurf.von, z.entwurf.bis))) return null;
+    return { datum: z.datum, tag: voraus ? { status: z.entwurf.status, von: null, bis: null, eintraege: [] } : pTagAus(z.entwurf, themaIds, z.geschrieben) };
+  };
+
   /** Le brouillon local, sur la version LUE (jamais en lecture seule). */
   const ablegen = (sauber = null) => {
     const z = box.current;
     if (nurLesen) return;
+    const senden = !sauber && nachsendenAn() ? paketVon(z) : null;   // Z3 26.12 : fermé avant l'envoi, il part à la réouverture, sans attendre qu'on rouvre CE jour
     ablageSchreiben(z.schluessel, { version: z.version, entwurf: z.entwurf, beruehrt: [...z.beruehrt], am: Date.now(),
-      ...(z.unklar && z.unklar.length ? { unklar: z.unklar } : {}),
+      ...(senden ? { senden } : {}), ...(z.unklar && z.unklar.length ? { unklar: z.unklar } : {}),
       ...(offenMerken && z.offen ? { offen: z.offen, ...(sauber || {}) } : {}) });
   };
 
@@ -730,6 +738,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       entwuerfeAufraeumen({ profil: (bericht && bericht.profil_id) || null });
       entwurfWacheStarten();
     }
+    const zu = nurLesen ? () => {} : editorOffen();
     const jetzt = () => { if (z.timer) { clearTimeout(z.timer); z.timer = null; if (z.dirty && !z.konflikt && z.speichern) z.speichern(); } };
     const sicht = () => { if (typeof document !== "undefined" && document.visibilityState === "hidden") jetzt(); };
     const wieder = () => { if (z.dirty && !z.konflikt && !z.laeuft && z.speichern && !zeitProblem(z.entwurf.von, z.entwurf.bis)) z.speichern(); };
@@ -741,7 +750,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     return () => {
       if (w) { w.removeEventListener("pagehide", jetzt); w.removeEventListener("online", wieder); }
       if (d) d.removeEventListener("visibilitychange", sicht);
-      jetzt();
+      jetzt(); zu();
     };
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps -- une fois au montage : le profil et la lecture seule du premier rendu
 

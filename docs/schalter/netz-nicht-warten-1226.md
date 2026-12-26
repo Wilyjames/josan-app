@@ -27,8 +27,15 @@
 - Une ligne du Verlauf gardée dans le tunnel repart dès que la saisie est passée, et non à la prochaine ouverture.
 - Le dialogue « Abweichung melden » n'attend plus le rechargement de la liste pour se fermer.
 
+## Ajouté le 26.12. au matin, sous la même clé
+
+- « Nicht durchgeführt » (et toute porte du plan) : la relecture du plan avant l'écriture ne coûte plus 4 s muettes ; si la personne ferme l'app, le constat est déjà déposé.
+- Schicht-Tausch, Vorschuss : le bouton « Wird gesendet … » ne reste plus figé 30 s quand le geste lit d'abord autre chose.
+- Sans réseau, un doute de version ne dit plus « Abgelehnt … zwischenzeitlich geändert » : la saisie attend, sa cloche et sa ligne du Verlauf aussi.
+- Tagesbericht tapé sans réseau, app fermée : il part à la prochaine ouverture de l'app, sans qu'on rouvre ce jour. Si le jour a changé au serveur, rien n'est écrasé : l'éditeur propose la saisie.
+
 ## Ce que la clé ne change pas
 
 Sans copie datée sur le téléphone, ou après un refus pour collision : l'attente d'avant (on n'écrit jamais une liste vide par-dessus). Les photos et documents suivent leur propre file.
 
-Bancs : `src/lib/__tests__/netz-nicht-warten-1226.test.js`, `src/modules/notifications/__tests__/vorab-depot-1226.test.js`.
+Bancs : `src/modules/tagesbericht/__tests__/entwurf-senden-1226.test.js`, `src/lib/__tests__/netz-nicht-warten-1226.test.js`, `src/modules/notifications/__tests__/vorab-depot-1226.test.js`.
