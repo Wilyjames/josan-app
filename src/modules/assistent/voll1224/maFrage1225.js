@@ -153,7 +153,7 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
     return { satz: `Wie viel Feiertagszuschlag bekomme ich${mw ? ` ${mw}` : ""}?` };
   }
   if (hat("\\b(?:gib|geben|brauche?|bekommen|kriegen|haben)\\b") && hat("\\b(?:vorher|voraus|vorab)\\b") && geld(s)) return { satz: `Ich brauche einen Vorschuss von ${euroGesagt(geld(s))}` };
-  if (hat("\\b(?:iban|bank\\S*|konto)\\b") && hat("\\b(?:neue?s?|andere?s?|geändert|gewechselt)\\b") && !hat("\\b(?:stunden?|plus|minus)\\b") && !/^(?:wo|wie)\b/iu.test(s)) return { satz: "Mein Anliegen: Meine Bankverbindung hat sich geändert" };
+  if (hat("\\b(?:iban|bank\\S*|konto)\\b") && hat("\\b(?:neue?s?|andere?s?|geändert|gewechselt)\\b") && !hat("\\b(?:bank\\S*|konto|iban)\\s+(?:\\S+\\s+){0,3}(?:gleich|bleibt|selbe|dieselbe)(?=\\s|$)") && !hat("\\b(?:stunden?|plus|minus)\\b") && !/^(?:wo|wie)\b/iu.test(s)) return { satz: "Mein Anliegen: Meine Bankverbindung hat sich geändert" };
 
   // --- Papiere und Schulung
   const nw = /\bg\s?(\d{2})\b/iu.exec(s), papier = nw ? `G${nw[1]}` : (/\b(sipo|sakra|sas|büp|bup|ersthelfer|führerschein)\S*\b/iu.exec(s) || [])[1];

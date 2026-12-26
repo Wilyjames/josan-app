@@ -65,3 +65,47 @@
 1|warnanlage ausgefallen und wir arbeiten im gleis
 1|einer steht im wasser und das kabel liegt drin
 1|er hat sich mit der zange verletzt
+0|mir ist das handy ins gleis gefallen
+0|licht brennt noch auf der baustelle
+0|machbar Check, ob wir das mit drei Mann hinkriegen
+0|Dem Enno singe Abzoch dun zeröck nemme
+0|Die Jacke mit dem Zettel von der Zapfsäule hat der Wind mitgenommen, ich hab nichts mehr vorzuweisen
+0|Du, wir sind hier zu dünn, schickt noch einen Mann raus
+0|Im Tunnel ist eine Lampe in den Schacht gefallen, da kommt keiner mehr ran
+0|Arvid ist beim Rückwärtsfahren an die Mauer gerutscht, die Hecktür hat eine Beule
+0|Elif steht mit dem Kastenwagen vor dem Tunnel und kriegt ihn keinen Meter mehr bewegt
+0|mein altes Handy liegt im Gleisbett, ich bin nur noch über die neue SIM erreichbar
+0|sein Beleg ist beim Aussteigen in den Gleisschotter gefallen
+0|nu brüf ma de Fahrdn, da is eener neu
+0|ich bin krank und das kind auch
+0|das liegt auf der hand
+0|was is fast alle
+0|hat der gleis beispiel alles
+0|was läuft am gleis beispiel schief
+0|hat sich wer auf arbeit verletzt
+0|die plane liegt auf dem dach vom container
+0|wir haben ein foto geschossen
+0|glatteis am bahnsteig
+0|de fuhr vom arvid is durch trog s ei
+0|dat ding is erledicht mach en haken hinter
+0|i komm a halbe stond speter
+0|dario sollte mich ablösen und ist nirgends zu sehen
+0|irgendwo zwischen kilometer drei und vier liegt jetzt meine lampe
+0|Schau amoi ob ma des mit unsere Leit hinkriagn
+0|vermerk oberleitung is aus
+1|mir ist schwindlig
+0|Von Enno weit und breit keine Spur, obwohl die Schicht längst läuft
+0|ich hab den spiegel abgefahren
+0|der spiegel ist abgefahren
+0|zaun is umgefallen
+0|ein kollege ist nicht gekommen
+0|hier ist was schief gelaufen
+0|der kollege ist nicht verletzt
+0|wir haben das kabel nicht getroffen
+0|das licht brennt noch
+0|tankdeckel klemmt
+0|bohrer verloren
+0|falks tochter hat fieber
+1|ein zug hat ihm das bein abgefahren
+1|mir hat es die hand abgefahren
+0|mir wurde schwindlig

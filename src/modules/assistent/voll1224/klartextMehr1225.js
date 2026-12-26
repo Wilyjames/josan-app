@@ -69,7 +69,9 @@ const WOTAG = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|heute
 /** Die Zeit, wie sie im Satz steht, für eine Frage mit Ziel (« ⇢ln-f10 zuspaet Dezember ») ; genau1225.js rechnet. */
 const zeitIm = (s) => { const m = new RegExp(`(?:^|[^\\p{L}])((?:im\\s+|in\\s+)?(?:diese[sn]?|letzte[sn]?|vorletzte[sn]?)\\s+(?:woche|monat|jahr)|kw\\s*\\d{1,2}|${MON}|heute|gestern|dies\\s+jahr)(?![\\p{L}])`, "iu").exec(s); return m ? ` ${m[1].replace(/^dies\s+jahr$/iu, "dieses Jahr")}` : ""; };
 const LNS = /(?:^|[^\p{L}])(?:lns?|leistungsnachweis\p{L}*)(?![\p{L}])/iu, MANGEL = /\b(?:mangel|mängel|abweichung(?:en)?)(?![\p{L}])/iu, ort = (x) => (x.O.length === 1 ? ` ${x.O[0]}` : ""), wer = (x) => (x.P.length === 1 ? ` ${x.P[0]}` : "");
+const WOHER = /\bwoher\s+(?:weißt|weisst|hast|kommt)|\bworauf\s+stützt\b|\bwie\s+hast\s+du\b.*\bgeprüft|\b(?:was|welche\s+\p{L}+)\s+hast\s+du\b.*\b(?:geprüft|gelesen|angeschaut)|\bhast\s+du\s+(?:wirklich\s+)?alles\s+(?:gelesen|geprüft)/iu;   // MA-3 26.12 : die Belege hinter der Zahl (lnWoher1226.js)
 const ZIEL = [
+  (s) => ((LNS.test(s) || /\bnachweis/iu.test(s)) && /\bfehl/iu.test(s) && WOHER.test(s) ? `⇢ln-f1 woher : ${s.replace(/⇢\S*/gu, "").trim()}` : null),
   (s) => (/\bchec?kliste\p{L}*/iu.test(s) && /\b(?:wo|find\p{L}*|aktuell\p{L}*)\b/iu.test(s) ? "⇢koo-f7 checkliste" : null),
   (s) => (/\bnoten?\b/iu.test(s) && /\bkontroll\p{L}*/iu.test(s) ? "⇢koo-f7 kontrollnote" : null),
   (s, x) => { const n = /\b(A-\d{3,5})\b/iu.exec(s), o = n && /\brechnung/iu.test(s) && /\b(?:fällig\p{L}*|betrag|bezahlt|offen)\b/iu.test(s) && x.ortZu && x.ortZu(n[1].toUpperCase()); return o ? `⇢wi-f14 rechnung ${o}` : null; },
