@@ -136,6 +136,8 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 
 **67 EN PRODUCTION 26.12. 16:29** (f36ca79085a, `index-nNG0V_xY.js` servi par josan-cockpit.de, démarrage vu à 1440 et 390 ; au TEST avant : 254 écrans, 124 878 essais verts). Fonctions en production (401 sans clé) : wily-hoeren, ks-schaetz-waechter, lohnkosten-rechnen, zwilling-ersatz, zwilling-nacht. Clé `fehler:lese_tuer_1226` allumée.
 
+**67b EN PRODUCTION 26.12. 17:00** (3f69a399b1a, `index-B-psAuoz.js` servi par josan-cockpit.de, démarrage vu à 1440 et 390 ; au TEST avant : 254 écrans, 15 511 essais verts). Fonctions zwilling-ersatz et zwilling-nacht, clés `zwilling:ziel_nachweise_1226` et `smart:kette_klar_1226` allumées. **67c** (Wily prend « den » pour un pronom, faute du 67) au TEST. 28 fenêtres sur 28 : interdits reçus et nettoyage faits (16:51).
+
 67 = Wily et Lage ; 67b = accident « kleinen Unfall », Umsatz d'un client, ligne TÜV (S5 040599862e0) ; 68 = la ville ; 69 = poste de pilotage.
 
 ## Ses consignes permanentes (elles ne se terminent pas)

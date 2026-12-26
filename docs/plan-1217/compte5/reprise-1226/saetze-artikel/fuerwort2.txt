@@ -1,0 +1,30 @@
+bus|Wer fährt den heute?
+bus|wo parkt der gerade
+bus|Wann muss der in die Werkstatt?
+bus|wie viele kilometer hat der
+bus|wer hat den zuletzt geputzt
+bus|ist der frei am samstag
+bus|kann der noch bis januar fahren
+bus|was fehlt dem
+bus|Ist der kaputt?
+bus|wann wurde der gekauft
+bus|wie alt ist der
+bus|darf ich den nehmen
+bus|wer hat den gemeldet
+bus|steht der noch da
+bus|Hat der Winterreifen?
+alba|Hat die morgen frei?
+alba|wo wohnt die
+alba|wie heißt die mit nachnamen
+alba|ist die heute gekommen
+alba|wann war die zuletzt krank
+alba|Fährt die mit dem Bus?
+alba|kann die auch samstag
+alba|wen vertritt die
+alba|hat die ihre stunden abgegeben
+alba|wie viele überstunden hat die
+alba|ist die erreichbar
+alba|darf die allein arbeiten
+alba|wann fängt die an
+alba|Was macht die am Montag?
+alba|hat die schon unterschrieben
