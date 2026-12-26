@@ -40,32 +40,60 @@ const txt = (v) => (v == null ? "" : String(v)).trim();
 const eig = (r) => (r && r.eigenschaften) || {};
 const sortiert = (a) => [...a].sort();
 
-function bewerten(loesung, ctx) {
-  const ids = loesung.zuteilungen.map((z) => z.ressourceId);
-  const benutzt = new Set(ids);
-  const jeEng = new Map();                                  // index engagement → zuteilungen (16.4 : jamais de filtre O(n²))
-  for (const z of loesung.zuteilungen) { const l = jeEng.get(z.engagementId); if (l) l.push(z); else jeEng.set(z.engagementId, [z]); }
-  const abgedeckt = sortiert(jeEng.keys());
-  const minuten = abgedeckt.reduce((s, id) => s + serviceMinuten(ctx.eng.get(id)), 0);
-  const geschuetztOk = [...ctx.gSet].every((g) => jeEng.has(g));
-  const reserve = sortiert([...ctx.reservePool].filter((id) => !benutzt.has(id)));
-  const kosten = kostenVon(ids, ctx.rid);
-  // dépendance ouverte : ressource non confirmée (devis, location, lit…) ou personne que le juge R-B laisse « à confirmer »
-  const offen = new Set();
-  for (const z of loesung.zuteilungen) { const r = ctx.rid.get(z.ressourceId); if (z.unsicher || (!istRbPerson(r) && eig(r).bestaetigt !== true)) offen.add(z.ressourceId); }
-  const abh = sortiert(offen);
-  const paare = new Set(loesung.zuteilungen.map((z) => `${z.ressourceId}|${z.engagementId}`));
-  const aenderungen = ctx.bestehend.filter((b) => jeEng.has(b.engagementId) && !paare.has(`${b.ressourceId}|${b.engagementId}`)).length;
-  const signatur = `${abgedeckt.join(",")}|${kosten.summe == null ? `?${kosten.bekannt}/${kosten.fehlt.length}` : kosten.summe}|${abh.join(",")}`;
-  const voll = sortiert(loesung.zuteilungen.map((z) => `${z.engagementId}:${z.rolle}:${z.ressourceId}`)).join(";");
-  return { loesung, ids: sortiert(benutzt), abgedeckt, jeEng, minuten, geschuetztOk, reserve, kosten, abh, aenderungen, signatur, voll };
+// JUMEAU-3, 26.12.2026 : une grande semaine donne des centaines de milliers de solutions. Ce que le classement ne lit que pour départager, ou jamais (réserve, textes,
+// signature), se calcule à la première demande ; ce qui ne change pas d'une solution à l'autre, une fois par recherche. Mêmes valeurs qu'avant (banc varianten-schnell-1226).
+const MERK = new WeakMap();
+/** Une fois par recherche (clé : son cache de verdicts) : la réserve triée, les ressources qui ont un coût, les heures et les postes déjà tenus par engagement. */
+function merkVon(ctx) {
+  let m = MERK.get(ctx.verdiktCache);
+  if (!m) {
+    m = { reserve: sortiert(ctx.reservePool), minuten: new Map(), bestehend: new Map(), mitKosten: new Set([...ctx.rid].filter(([, r]) => eig(r).kosten).map(([id]) => id)), ohneKosten: kostenVon([], ctx.rid) };
+    for (const b of ctx.bestehend) { const l = m.bestehend.get(b.engagementId); if (l) l.push(b); else m.bestehend.set(b.engagementId, [b]); }
+    MERK.set(ctx.verdiktCache, m);
+  }
+  return m;
 }
+const minutenVon = (id, ctx, m) => { let n = m.minuten.get(id); if (n === undefined) { n = serviceMinuten(ctx.eng.get(id)); m.minuten.set(id, n); } return n; };
+
+class Bewertung {
+  constructor(loesung, ctx) {
+    const m = merkVon(ctx), benutzt = new Set(), offen = new Set(), jeEng = new Map();
+    let reserveZahl = m.reserve.length, kosten = null;
+    for (const z of loesung.zuteilungen) {                    // index engagement → zuteilungen (16.4 : jamais de filtre O(n²))
+      const l = jeEng.get(z.engagementId); if (l) l.push(z); else jeEng.set(z.engagementId, [z]);
+      if (!benutzt.has(z.ressourceId)) { benutzt.add(z.ressourceId); if (ctx.reservePool.has(z.ressourceId)) reserveZahl -= 1; if (m.mitKosten.has(z.ressourceId)) (kosten = kosten || []).push(z.ressourceId); }
+      // dépendance ouverte : ressource non confirmée (devis, location, lit…) ou personne que le juge R-B laisse « à confirmer »
+      const r = ctx.rid.get(z.ressourceId); if (z.unsicher || (!istRbPerson(r) && eig(r).bestaetigt !== true)) offen.add(z.ressourceId);
+    }
+    this.loesung = loesung; this.jeEng = jeEng; this.benutzt = benutzt; this.reserveZahl = reserveZahl; this.reserveAlle = m.reserve;
+    this.abgedeckt = sortiert(jeEng.keys());
+    this.minuten = this.abgedeckt.reduce((s, id) => s + minutenVon(id, ctx, m), 0);
+    this.geschuetztOk = true; for (const g of ctx.gSet) if (!jeEng.has(g)) { this.geschuetztOk = false; break; }
+    this.kosten = kosten ? kostenVon(kosten, ctx.rid) : m.ohneKosten;   // une ressource sans coût ne compte pas (kosten.js)
+    this.abh = offen.size ? sortiert(offen) : [];
+    let aenderungen = 0; for (const [id, l] of jeEng) for (const b of m.bestehend.get(id) || []) if (!l.some((z) => z.ressourceId === b.ressourceId)) aenderungen += 1;
+    this.aenderungen = aenderungen;
+    this.m = {};
+  }
+  get ids() { return this.m.ids || (this.m.ids = sortiert(this.benutzt)); }
+  get reserve() { return this.m.reserve || (this.m.reserve = this.reserveAlle.filter((id) => !this.benutzt.has(id))); }
+  get signatur() {
+    if (this.m.signatur === undefined) { const k = this.kosten; this.m.signatur = `${this.abgedeckt.join(",")}|${k.summe == null ? `?${k.bekannt}/${k.fehlt.length}` : k.summe}|${this.abh.join(",")}`; }
+    return this.m.signatur;
+  }
+  get voll() {
+    if (this.m.voll === undefined) this.m.voll = sortiert(this.loesung.zuteilungen.map((z) => `${z.engagementId}:${z.rolle}:${z.ressourceId}`)).join(";");
+    return this.m.voll;
+  }
+}
+const bewerten = (loesung, ctx) => new Bewertung(loesung, ctx);
+const reserveZahl = (x) => (x.reserveZahl === undefined ? x.reserve.length : x.reserveZahl);
 
 /** Comparateur 8.2 : négatif si `a` passe avant `b`. */
 export function rang(a, b) {
   if (a.geschuetztOk !== b.geschuetztOk) return a.geschuetztOk ? -1 : 1;
   if (a.minuten !== b.minuten) return b.minuten - a.minuten;
-  if (a.reserve.length !== b.reserve.length) return b.reserve.length - a.reserve.length;
+  const ra = reserveZahl(a), rb = reserveZahl(b); if (ra !== rb) return rb - ra;
   const ka = a.kosten.vollstaendig ? 0 : 1, kb = b.kosten.vollstaendig ? 0 : 1;
   if (a.kosten.bekannt !== b.kosten.bekannt) return a.kosten.bekannt - b.kosten.bekannt;
   if (ka !== kb) return ka - kb;
@@ -184,27 +212,37 @@ function komponenteSuchen(ids, globalCtx) {
     const sparBw = voll.geschuetztOk && voll.minuten > refBw.minuten ? voll : null;
     return { ids, gIds, alle: [voll, refBw].filter(Boolean), refBw, sparBw, robBw: null, top: sparBw ? [sparBw] : [], gueltig: [refBw, sparBw].filter((b) => b && b.geschuetztOk), refMin: refBw.minuten, vollstaendig: false, gierig: true };
   }
-  let vollstaendig = true;
-  const alle = [];
-  const n = ids.length;
-  for (let mask = 1; mask < 1 << n; mask += 1) {
-    const sub = ids.filter((_, i) => mask & (1 << i)).map((id) => eng.get(id));
-    const r = alleLoesungen(sub, ctx.ressourcen, { ...ctx.opt, limit: ctx.limitJeTeilmenge });
+  let vollstaendig = true, geprueft = 0, maxGueltig = -1;
+  const n = ids.length, R = globalCtx.rang || rang, gSort = sortiert(gIds), gruppen = [], m = merkVon(ctx);
+  // Toutes les solutions d'un même sous-ensemble couvrent les mêmes engagements, donc les mêmes heures, connues d'avance : le plus grand d'abord. Entières, on ne garde que
+  // celles qui servent plus bas (la référence, la meilleure couverture admissible) ; d'un sous-ensemble qui viole une promesse, seulement la première selon `R` (le motif
+  // d'un refus n'en montre pas d'autre) ; un sous-ensemble admissible plus petit est compté, pas jugé.
+  const masken = Array.from({ length: (1 << n) - 1 }, (_, k) => k + 1).map((mask) => { const l = ids.filter((_, i) => mask & (1 << i)); return { mask, l, minuten: l.reduce((s, id) => s + minutenVon(id, ctx, m), 0) }; }).sort((a, b) => b.minuten - a.minuten || a.mask - b.mask);
+  for (const { mask, l: sub, minuten } of masken) {
+    const nurZahl = maxGueltig >= 0 && minuten < maxGueltig && gIds.every((g) => sub.includes(g)) && sub.some((id) => !ctx.gSet.has(id) && slotsVon(eng.get(id)).length > 0);
+    const r = alleLoesungen(sub.map((id) => eng.get(id)), ctx.ressourcen, { ...ctx.opt, limit: ctx.limitJeTeilmenge, nurZahl });
     if (!r.vollstaendig) vollstaendig = false;
-    for (const l of r.loesungen) alle.push(bewerten(l, ctx));
+    geprueft += r.anzahl ?? r.loesungen.length;
+    if (!r.loesungen.length) continue;
+    const erste = bewerten(r.loesungen[0], ctx), gueltig = gIds.every((g) => erste.jeEng.has(g));
+    if (gueltig && maxGueltig < 0) maxGueltig = minuten;
+    if (istGenau(erste, gSort) || (gueltig && minuten === maxGueltig)) { gruppen.push({ mask, l: r.loesungen.map((l, i) => (i ? bewerten(l, ctx) : erste)) }); continue; }
+    if (gueltig) continue;
+    let best = erste; for (let i = 1; i < r.loesungen.length; i += 1) { const bw = bewerten(r.loesungen[i], ctx); if (R(bw, best) < 0) best = bw; }
+    gruppen.push({ mask, l: [best] });
   }
-  const R = globalCtx.rang || rang;
+  const alle = gruppen.sort((a, b) => a.mask - b.mask).flatMap((g) => g.l);
   alle.sort(R);
-  let refBw = gIds.length ? alle.find((bw) => istGenau(bw, sortiert(gIds))) || null : bewerten({ zuteilungen: [] }, ctx);
+  let refBw = gIds.length ? alle.find((bw) => istGenau(bw, gSort)) || null : bewerten({ zuteilungen: [] }, ctx);
   if (!refBw && gIds.length) refBw = alle.filter((bw) => bw.abgedeckt.every((x) => gIds.includes(x))).sort((a, b) => b.minuten - a.minuten || R(a, b))[0] || null;
   const gueltig = alle.filter((bw) => gIds.every((g) => bw.jeEng.has(g)));
-  const maxMin = gueltig.length ? Math.max(...gueltig.map((x) => x.minuten)) : 0;
+  const maxMin = gueltig.reduce((m, x) => Math.max(m, x.minuten), 0);   // jamais Math.max(...liste) : au-delà de cent mille solutions, il levait et le jumeau restait « nicht gelesen »
   const refMin = refBw ? refBw.minuten : 0;
   const top = gueltig.filter((bw) => bw.minuten === maxMin);
   const sparBw = maxMin > refMin ? top[0] : null;
   let robBw = null;
   if (sparBw && M.robustheit.length) robBw = [...top].sort((a, b) => M.robustheit.filter((s) => uebersteht(b, s)).length - M.robustheit.filter((s) => uebersteht(a, s)).length || R(a, b))[0];
-  return { ids, gIds, alle, refBw, sparBw, robBw, top, gueltig, refMin, vollstaendig, gierig: false };
+  return { ids, gIds, alle, refBw, sparBw, robBw, top, gueltig, refMin, vollstaendig, gierig: false, geprueft };
 }
 
 const vereinen = (teile, ctx) => (teile.some(Boolean) ? bewerten({ zuteilungen: teile.filter(Boolean).flatMap((b) => b.loesung.zuteilungen) }, ctx) : null);
@@ -415,7 +453,7 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true, limitJ
     referenz, sparsam, robust, varianten,
     abgelehnt, offenePosten, maximum, suchAuftraege,
     entscheidendeAnnahmen: entscheidend,
-    vollstaendig, geprueft: teile.reduce((s, t) => s + t.alle.length, 0),
+    vollstaendig, geprueft: teile.reduce((s, t) => s + (t.geprueft ?? t.alle.length), 0),
     gruppen: teile.map((t) => ({ engagements: t.ids.length, exakt: !t.gierig, vollstaendig: t.vollstaendig })),
     zielMinuten: zielMin,
     quellen, hinweise,

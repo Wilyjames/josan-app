@@ -88,7 +88,7 @@ export function saisieRang(liste, zustand = {}, basis) {
   const t = (bw) => { if (!cache.has(bw)) cache.set(bw, gehalten(bw.loesung && bw.loesung.zuteilungen, index, baustelleVon)); return cache.get(bw); };
   return (a, b) => {
     const r = basis(a, b);
-    if (r === 0 || basis(a, { ...b, voll: a.voll }) !== 0) return r;   // le comparateur en place départage avant `voll` : il décide
+    if (r === 0 || basis(a, Object.create(b, { voll: { value: a.voll } })) !== 0) return r;   // le comparateur en place départage avant `voll` : il décide
     if (a.abgedeckt.join("|") !== b.abgedeckt.join("|")) return r;     // quel engagement couvrir reste une décision (8.2), jamais une préférence
     const d = t(b) - t(a);
     return d !== 0 ? d : r;

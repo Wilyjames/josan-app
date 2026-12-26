@@ -60,7 +60,7 @@ export function praeferenzRang(p = {}, zustand = {}, rang) {
   };
   return (a, b) => {
     const r = rang(a, b);
-    if (r === 0 || rang(a, { ...b, voll: a.voll }) !== 0) return r;      // `rang` départage avant `voll` : il décide
+    if (r === 0 || rang(a, Object.create(b, { voll: { value: a.voll } })) !== 0) return r;      // `rang` départage avant `voll` : il décide
     if (a.abgedeckt.join("|") !== b.abgedeckt.join("|")) return r;     // quel engagement couvrir reste une décision (8.2), jamais une préférence
     const pa = pref(a), pb = pref(b);
     for (const k of PRAEFERENZ_REIHE) {

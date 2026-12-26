@@ -261,7 +261,12 @@ describe("⑤ sources", () => {
       ],
     };
     const zeilen = (d) => (d == null ? d : d.split("\n").filter((l) => /^[-+]/.test(l) && !/^(\+\+\+|---) /.test(l)));
-    for (const p of ["src/modules/v2/versprechen/versprechen.js", "src/modules/v2/ziel/varianten.js"]) expect(zeilen(essaiDiff(p, NUR_IMPORT[p][1].slice(1))), p).toEqual(NUR_IMPORT[p]);
+    expect(zeilen(essaiDiff("src/modules/v2/versprechen/versprechen.js", NUR_IMPORT["src/modules/v2/versprechen/versprechen.js"][1].slice(1)))).toEqual(NUR_IMPORT["src/modules/v2/versprechen/versprechen.js"]);
+    // JUMEAU-3 26.12 (große Woche: 350 000 solutions, `Math.max(...liste)` levait) : le même résultat, calculé plus vite. Les lignes changées, à l'octet, dans le fichier à côté ;
+    // l'égalité avec l'ancien calcul : ziel/__tests__/praeferenz-rang-1219 et praeferenzen-1220 (témoin figé), varianten-schnell-1226. Les différences admises avant y sont toutes.
+    const jetzt = zeilen(essaiDiff("src/modules/v2/ziel/varianten.js", NUR_IMPORT["src/modules/v2/ziel/varianten.js"][1].slice(1))), schnell = lies("src/modules/v2/ansicht/inverse/__tests__/varianten-schnell-1226.diff.txt").replace(/\n$/, "").split("\n");
+    expect(jetzt, "src/modules/v2/ziel/varianten.js").toEqual(schnell);
+    expect(NUR_IMPORT["src/modules/v2/ziel/varianten.js"].filter((l) => !schnell.includes(l))).toEqual([]);
   });
 });
 

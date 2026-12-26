@@ -160,7 +160,7 @@ export function alleLoesungen(engagements, ressourcen, opt = {}) {
   const belegt = new Map();                 // ressourceId → [segment]
   for (const z of reserviert) { const l = belegt.get(z.ressourceId) || []; l.push(z.segment); belegt.set(z.ressourceId, l); }
   const wahl = new Array(slots.length);
-  const loesungen = [];
+  const loesungen = []; let anzahl = 0;      // `nurZahl` (varianten.js, 26.12.2026) : même parcours, même borne, les solutions sont comptées sans être bâties
   let vollstaendig = true;
   const kollidiert = (l, seg, ruhe) => !!l && l.some((x) => ueberlappt(x, seg) || (ruhe > 0 && abstand(x, seg) < ruhe));
   const frei = (r, seg, eigenerPosten = false) => {          // trois couches : base (plan tenu), pas à pas (glouton), recherche
@@ -180,12 +180,13 @@ export function alleLoesungen(engagements, ressourcen, opt = {}) {
     loesen: (k, c) => { belegt.get(c.r.id).pop(); },
     blatt: () => {
       if (opt.fahrerRegel === true && !fahrerDa(slots, wahl)) return;   // C2-BANC-CROISE : règle du conducteur de R-C (clé AUS)
+      anzahl += 1; if (opt.nurZahl === true) return;
       loesungen.push({ zuteilungen: slots.map(({ s }, i) => ({ ressourceId: wahl[i].r.id, engagementId: s.engagementId, segment: s.segment, rolle: s.art === "person" ? s.funktion : s.art, slot: s, unsicher: wahl[i].p.unsicher })) });
     },
-    stopp: () => loesungen.length >= limit,
+    stopp: () => anzahl >= limit,
   });
   if (abgebrochen) vollstaendig = false;
-  return { loesungen, vollstaendig, kandidaten: slots.map(({ s }, i) => ({ slot: s, ids: kand[i].map((x) => x.r.id) })) };
+  return { loesungen, ...(opt.nurZahl === true ? { anzahl } : {}), vollstaendig, kandidaten: slots.map(({ s }, i) => ({ slot: s, ids: kand[i].map((x) => x.r.id) })) };
 }
 
 /** C2-BANC-CROISE (concept 8.1, clé concept:v2_banc_croise_1219 AUS, seulement si `opt.fahrerRegel`) : la règle du conducteur
