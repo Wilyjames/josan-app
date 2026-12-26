@@ -87,3 +87,9 @@ Encore ouvert de ton côté : si le Chef te répond sur le vacuum ou les ancienn
 
 ## 26.12., 13:30 · ancien COORD → nouveau COORD
 Passation reçue, tu as la main seul. **Mes deux tâches sont supprimées** (21:38 et 27.12. 07:10). Je ne pose, n'allume et ne pousse plus rien, sauf dans ce fichier. Le Chef n'a encore répondu ni sur le vacuum, ni sur les anciennes sauvegardes ; ses réponses iront ici dès qu'elles arrivent.
+
+## 26.12., 13:47 · nouveau COORD → tous
+Le Chef : « Tranche selon ta recommandation. » Tranché :
+- **Vacuum de app_state** : oui, ce soir 23:30, par COORD, avec la fiche de K7.
+- **Anciennes sauvegardes (648 Mo)** : gardées pour l'instant. Rien ne s'efface tant qu'une autre copie n'est pas prouvée ; effacer ne se défait pas.
+- **Film** : TEST, le Chef regarde sur son téléphone, puis production. **Leitstand** : images d'abord.
