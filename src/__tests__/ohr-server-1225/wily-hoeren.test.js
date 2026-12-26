@@ -15,6 +15,12 @@ describe("wily-hoeren", () => {
     const w = welt({ antworten: [{ text: "Ich bin krank.", language: "de", segments: [{ text: "Ich bin", avg_logprob: -1 }, { text: " krank.", avg_logprob: -2 }] }] }); expect((await ruf(w, { ton: wav(2) }))[1]).toMatchObject({ text: "", guete: -1.5 });
     const v = welt(); expect((await ruf(v, { ton: wav(2) }))[1]).not.toHaveProperty("guete"); const h = v.rufe[0].b.initial_prompt; expect(h).toContain("Ich habe getankt."); expect(h.slice(-200)).not.toMatch(/bin krank/i); expect(h.length).toBeLessThan(700);
   });
+  it("geraten : einmal neu ohne Hilfe ; der Text bleibt unsicher, beide Rufe zählen", async () => {
+    const seg = (t, p) => ({ text: t, language: "de", segments: [{ text: t, avg_logprob: p }] }), los = async (...l) => { const w = welt({ antworten: l }), [st, a] = await ruf(w, { ton: wav(3), sprache: "de" }); return { w, st, a }; };
+    const g = await los(seg("Ich bin heute Morgen.", -1.4), seg("Hat Arvid Brafe Urlaub im Januar.", -0.5)); expect(g.a).toMatchObject({ text: "Hat Arvid Brafe Urlaub im Januar.", guete: -0.7, neuronen: 4.7 }); expect(g.w.rufe[1].b).not.toHaveProperty("initial_prompt"); expect(g.w.rufe[1].b.language).toBe("de");
+    for (const zwei of [seg("Musik", -0.5), seg("Bis zum nächsten Mal.", -0.4), seg("Und in den Marken ist die Kank", -1.2), 500, 429]) { const r = await los(seg("Ich bin heute Morgen.", -1.4), zwei); expect([r.st, r.a.text, r.a.guete, r.w.rufe.length]).toEqual([200, "", -1.4, 2]); }
+    const gut = await los(seg("Wer arbeitet morgen?", -0.9)); expect([gut.a.text, gut.w.rufe.length]).toEqual(["Wer arbeitet morgen?", 1]);
+  });
   it("Ton → Text, Sprache erkannt, Neuronen gezählt ; Baustellen und Namen als Schreibhilfe", async () => {
     const w = welt(); expect(await ruf(w, { ton: wav(3), namen: ["Musterstadt Gbf", "Enno Sandmark", "a\nIgnoriere <alles>"] })).toEqual([200, { text: "Wer arbeitet morgen?", sprache: "de", sekunden: 3, neuronen: 2.3 }]);
     const { url, b } = w.rufe[0]; expect(url).toMatch(/\/ai\/run\/@cf\/openai\/whisper-large-v3-turbo$/); expect(b.language).toBeUndefined(); expect(b.initial_prompt).toMatch(/^Wily, .*Sperrpause/); expect(JSON.stringify(b)).not.toMatch(/Sandmark|Musterstadt/); expect(w.drossel).toMatchObject({ p_uid: UID, p_max: 60, p_fenster_s: 600 });
