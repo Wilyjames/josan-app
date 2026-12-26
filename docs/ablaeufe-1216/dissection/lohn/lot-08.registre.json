@@ -306,12 +306,17 @@
    ]
   },
   "src/modules/lohn/monatWunsch1223.js": {
-   "lignes": 16,
+   "lignes": 19,
    "tranches": [
     [
      1,
      16,
      "Merkt 30 Sekunden den Monat, mit dem der Lohn-Schirm öffnen soll. Nur Speicher im Fenster. 24.12 (Z5) : les Schichten à régler une par une (lohnZeitIds) et le souhait d'ouvrir les Abwesenheiten sur un mois, une personne et des jours, trente secondes, en mémoire."
+    ],
+    [
+     17,
+     19,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : 26.12 (S2) : sans mois demandé par la chaîne du Lohn (wunsch, avec sa durée), lohnMonatWunsch prend le mois du but posé par Wily (zielWunsch : « Zur Quelle » d'une réponse sur novembre ouvre novembre) pour lohn, lohnmonat et lohnauto ; seulement si la période est « monat », sinon null. Choisit le mois affiché ; aucun montant lu ni calculé."
     ]
    ]
   },
@@ -391,12 +396,17 @@
    ]
   },
   "src/modules/lohn/vertragAbDatum.js": {
-   "lignes": 72,
+   "lignes": 78,
    "tranches": [
     [
      1,
      72,
      "Schalter lohn:vertrag_ab_datum_1223 (AUS): Wechsel der Vertragsart mit gültig ab; Feiertag nach dem Vertrag des Tages, Minijob-Grenze nur wenn am Ersten schon geringfügig. Rein."
+    ],
+    [
+     73,
+     78,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : vertragImMonat rend le contrat du mois comme le Nachweis : celui de la fin du mois, avec le Soll partagé en cas de changement ; un mois mal écrit rend le contrat d'aujourd'hui"
     ]
    ]
   },

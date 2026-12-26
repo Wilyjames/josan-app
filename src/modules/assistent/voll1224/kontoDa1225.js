@@ -47,9 +47,11 @@ export async function ohneKontoSatz(namen, welt, konto = ohneKontoLesen) {
 
 /** Eine Karte, die verspricht « X bekommt eine Nachricht » (Antrag, Absage, Beleg, Bett …) : das Versprechen gilt nur mit Konto. Die Personen sind die, die auf der Karte oder im Schritt stehen ; wer nur « Gleichzeitig abwesend » ist, bekommt nichts und wird nicht angerufen (A1, 26.12.). */
 const VERSPRICHT = /\bbekomm(?:t|en)\b[^.]*?\b(?:Nachricht|Mitteilung|Bescheid|Absage|Grund)\b/u;
+/** S1 26.12 : wer ausgenommen ist, bekommt nichts ; eine Nachricht nur an die Leitung verspricht der Person nichts. Beide wurden zum Anrufen genannt. */
+const UNBETEILIGT = /^Gleichzeitig abwesend$|^Nicht dabei$|, bleibt$|^Hat (?:dann|diesen Betrag) schon/u, NUR_LEITUNG = /^Geschäftsführung und Lohnbuchhaltung bekommen\b/u;
 async function mitSatz(befehl, welt, konto) {
-  const texte = [...(befehl.pruefungen || []).map((p) => txt(p && p.text)), ...((befehl.auftrag || {}).schritte || []).map((s) => txt(s && s.text))]; if (!texte.some((t) => VERSPRICHT.test(t))) return befehl;
-  const karte = [...texte, ...((befehl.entwurf || {}).zeilen || []).filter((z) => !/^Gleichzeitig abwesend$/u.test(txt((z || [])[0]))).map((z) => (z || []).map(txt).join(" "))].join(" \n "), ids = new Set(((befehl.auftrag || {}).schritte || []).map((s) => txt(s && s.args && s.args.maId)).filter(Boolean));
+  const texte = [...(befehl.pruefungen || []).map((p) => txt(p && p.text)), ...((befehl.auftrag || {}).schritte || []).map((s) => txt(s && s.text))]; if (!texte.some((t) => VERSPRICHT.test(t) && !NUR_LEITUNG.test(t))) return befehl;
+  const karte = [...texte, ...((befehl.entwurf || {}).zeilen || []).filter((z) => !UNBETEILIGT.test(txt((z || [])[0]))).map((z) => (z || []).map(txt).join(" "))].join(" \n "), ids = new Set(((befehl.auftrag || {}).schritte || []).map((s) => txt(s && s.args && s.args.maId)).filter(Boolean));
   const namen = ((((welt || {}).data || {}).stammdaten || {}).mitarbeiter || []).filter((m) => m && txt(m.name).includes(" ") && (ids.has(txt(m.id)) || karte.includes(txt(m.name)))).map((m) => m.name);
   const text = namen.length ? await ohneKontoSatz([...new Set(namen)], welt, konto) : ""; return text && text !== NICHT_GELESEN.text ? { ...befehl, pruefungen: [...(befehl.pruefungen || []), { art: "konto", stand: "offen", text }] } : befehl;
 }

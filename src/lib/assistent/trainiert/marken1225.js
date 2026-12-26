@@ -60,3 +60,6 @@ export function frageZeigen(satz, M) {
 }
 /** Klassen ohne Tür : « w: » und « x: » = wonach oft gefragt wird und was die App nicht führt oder nicht tut ; « st: » = die neun Werkzeuge der Stadt. Ihr Satz ist fest ; Wily antwortet darauf mit seinem eigenen ehrlichen Satz. */
 export const EHRLICH = /^(?:(?:ma_)?[wx]|st):/u;
+/** A4 26.12 : diese « x: » haben ihre eigene Antwort (voll1224/xKlassen1226.js) ; gerufen wird sie mit dem gesagten Satz, damit Person, Monat und Ort nicht verloren gehen. */
+export const X_RUF = /^\s*⇢(x:(?:angebot-schreiben|diagramm-stunden|geraet-abmelden))\s+(\S[\s\S]*)$/u;
+export const xRuf = (id, roh) => { const r = `⇢${id} ${String(roh == null ? "" : roh).trim()}`; return X_RUF.test(r) ? r : ""; };

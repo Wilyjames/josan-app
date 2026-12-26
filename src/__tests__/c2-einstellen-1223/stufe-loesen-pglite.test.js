@@ -111,4 +111,16 @@ describe("Rückgängig bei einer Stufe, die dem Bereich folgt", () => {
     expect(await code("chefin", { ...p, p_ziel: "ablauf:gibt_es_nicht" })).toBe("22023");
     await schalter(false); expect(await code("chefin")).toBe("55000");
   }, 120000);
+  it("Rechte des Planspiels an: der Administrator löst, die Geschäftsführung nicht mehr (20261224004100)", async () => {
+    await schalter(true); const rechte = (an) => W.query("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [J({ "planspiel:rechte_1223": an ? "an" : "aus" })]);
+    const id = ids[1].slice(7), wer = async (d, n, a) => { WER = d; try { await S.rpc(n, a); return "ok"; } catch (e) { return e.code; } finally { WER = "chefin"; } };
+    const zurueck = (d) => wer(d, "zwilling_stufe_loesen", { p_ziel: `ablauf:${id}`, p_grund: "Rückgängig: Prüfung" }), folgt = (d) => wer(d, "zwilling_autonomie_folgt_bereich", { p_id: zeile.slice(10), p_grund: "Prüfung" });
+    await rechte(true);
+    expect(await wer("master", "zwilling_ablauf_stufe_setzen", { p_ablauf: id, p_stufe: 1, p_grund: "Prüfung" })).toBe("ok");
+    for (const d of ["chefin", "einsatzleiter"]) { expect(await zurueck(d), d).toBe("42501"); expect(await folgt(d), d).toBe("42501"); }
+    expect(await zurueck("master")).toBe("ok"); expect(await folgt("master")).toBe("ok");
+    expect(await q1("select count(*)::int from public.zwilling_ablauf_stufe where ablauf_id = $1", [id])).toBe(0);
+    expect(await q1("select von_profil from public.zwilling_regler_verlauf where ziel = $1 order by ctid desc limit 1", [`ablauf:${id}`])).toBe("master");
+    await rechte(false); expect(await zurueck("master")).toBe("42501"); expect(await folgt("chefin")).toBe("ok");
+  }, 120000);
 });

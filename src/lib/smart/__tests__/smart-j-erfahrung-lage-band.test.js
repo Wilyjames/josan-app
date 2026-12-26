@@ -181,7 +181,7 @@ describe("SMART · J ② — ce qui entre dans la liste, et ce qui n'entre pas",
       { titles: ["Leerstadt", "", "", "", "", "", ""], days: [{}, {}, {}, {}, {}, {}, {}] },
       { titles: ["Stornostadt", "", "", "", "", "", ""], days: [{ uhrzeit: "08:00-16:00", kunde: "Musterbahn", status: "Storniert" }, {}, {}, {}, {}, {}, {}] },
     ] };
-    expect(baustellenDerWoche(week)).toEqual([
+    expect(baustellenDerWoche(week).map(({ name, kunde }) => ({ name, kunde }))).toEqual([
       { name: "Musterstadt Nord", kunde: "Musterbahn" },
       { name: "Beispielstadt", kunde: "" },
     ]);

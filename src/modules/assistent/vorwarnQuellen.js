@@ -25,7 +25,7 @@
 //  Clé AUS, ou profil que la sorte ne vise pas : rien n'est lu, rien n'est demandé.
 // ============================================================
 import { queryClient } from "../../data/queryClient.js";
-import { nichtkonformitaetenRepository as REGISTER, NK_QK } from "../../lib/audit/nichtkonformitaeten.js";
+import { NK_QK } from "../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../lib/audit/nkGelesen1226.js";
 import { kennzahlenQuellen as nkKennzahlenQuellen } from "../audit/parcours.js";
 import { VORWARN_ART, zielFuer } from "./vorwarnen.js";
 import { JOSAN_SCHALTER, josanSchalterAn } from "./josanSchalter.js";
@@ -45,7 +45,7 @@ export function vorwarnQuellen({ drole = null, jetzt = Date.now() } = {}) {
     }
     const laeuft = st && st.fetchStatus === "fetching";
     const kuerzlichFehler = st && st.status === "error" && jetzt - (st.errorUpdatedAt || 0) < VORWARN_NEU_LESEN_MS;
-    if (!laeuft && !kuerzlichFehler) void queryClient.prefetchQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() }).catch(() => {});
+    if (!laeuft && !kuerzlichFehler) void queryClient.prefetchQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() }).catch(() => {});
   } catch { /* une source illisible reste « non lue » */ }
   return quellen;
 }

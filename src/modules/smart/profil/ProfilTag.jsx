@@ -105,7 +105,7 @@ export default function ProfilTag({ drole, lage, plan = null, radar, jetzt, onGe
     auftraege: auftraege && auftraege.gelesen ? auftraege.liste : null }, { jetzt: new Date(minute * 6e4), erlaubt, liste: listeSicher(drole, minute * 6e4) }),
   // la coque refait `kompass`, `ketten`… à chaque rendu : on recalcule quand le monde, le plan ou le nombre de tâches change
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  [q, welt, weeks, sd, antraege, erlaubt, drole, minute, radar && radar.score, offen, Array.isArray(ketten) ? ketten.length : -1, auftraege && auftraege.offen, Array.isArray(lektionen) ? lektionen.length : -1]);
+  [q, welt, weeks, sd, antraege, erlaubt, drole, minute, radar && radar.score, offen, Array.isArray(ketten) ? ketten.length : -1, auftraege && auftraege.offen, lektionen]);
   const auftrag = onAuftrag || (onGehZu && erlaubt.includes("assistent") ? (a) => { auftragLegen(a); onGehZu({ view: "assistent", anker: null }); } : null);
   return <ProfilTagAnsicht t={t} onGehZu={onGehZu} onAuftrag={auftrag} oben={!unterListe && drole !== "chefin" && drole !== "master"} unterListe={unterListe} profil={drole} />;
 }

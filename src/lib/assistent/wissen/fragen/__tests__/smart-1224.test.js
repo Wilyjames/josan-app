@@ -39,7 +39,7 @@ describe("Smart bei Josan : jede Funktion hat ihren Satz", () => {
     ["Was bedeutet Sakra?", "sm-f9", "Sakra:"],
     ["Zeig mir alles zu Bahnhof Muster", "sm-f10", "Bahnhof Muster:", "Kunde: Muster AG"],
     ["Was ist mit Max Muster verbunden?", "sm-f10", "Max Muster:", "Nächste Schicht:"],
-    ["Leg ein Dossier zur Baustelle Bahnhof Muster an", "sm-f7", "lege ich per Satz noch nicht an"],
+    ["Leg ein Dossier zur Baustelle Bahnhof Muster an", "sm-f7", "gehört zu einer Meldung in deiner Lage"],
     ["Merk dir das Wort Buddel für Bahnhof", "sm-f7", "Wörterbuch"],
     ["Vergiss alles", "sm-f7", "Verlauf leeren"],
     ["Warum ist diese Zahl so hoch?", "sm-f7", "Welche Zahl meinst du?"],

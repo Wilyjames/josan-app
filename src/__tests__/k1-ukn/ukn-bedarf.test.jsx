@@ -138,7 +138,7 @@ describe("K1-UNTERKUNFT-NAVI · Schirm « Bedarf »", () => {
     expect(src).toMatch(/seg === "bedarf" && <UnterkunftBedarf /);
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     // Das Atterrissage bleibt bei « Entscheidung » (Décision 51) : nichts verschoben.
-    expect(src).toMatch(/useState\("entscheidung"\)/);
+    expect(src).toMatch(/useState\(\(\) => \(zielWunsch\("unterkunft"\) \|\| \{\}\)\.reiter \|\| "entscheidung"\)/);   // 26.12 : ein Ziel aus einer Meldung darf einen anderen Reiter nennen ; ohne Ziel bleibt es « Entscheidung »
     const css = fs.readFileSync(path.resolve(process.cwd(), "src/styles.js"), "utf8");
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(css).toMatch(/\$\{UK_BEDARF_CSS\}/);

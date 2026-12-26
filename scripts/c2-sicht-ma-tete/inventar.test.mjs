@@ -11,8 +11,8 @@ import { describe, it, expect, vi } from "vitest";
 import { erreichbar, estPaie, HINTER_TUER, MA_WURZELN, kette } from "../c2-sicht-ma/pruefen.mjs";
 
 vi.mock("../../src/lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => ["josan:zwilling_eins_1223", "planspiel:fassung_1223", "planung:bester_plan_vor_senden_1224", "zwilling:stadt_sprechen_1224", "zwilling:nacht_probe_1224"].includes(k) }));
-const { ersatzplanGezeigt } = vi.hoisted(() => ({ ersatzplanGezeigt: vi.fn() }));
-vi.mock("../../src/modules/zwillingNacht/sofortZeigen.jsx", () => ({ sofortZeigen: ersatzplanGezeigt }));
+const { ersatzplanGezeigt, ersatzplanZu } = vi.hoisted(() => ({ ersatzplanGezeigt: vi.fn(), ersatzplanZu: vi.fn() }));
+vi.mock("../../src/modules/zwillingNacht/sofortZeigen.jsx", () => ({ sofortZeigen: ersatzplanGezeigt, sofortVorbei: ersatzplanZu }));
 const { markenTorGeladen } = vi.hoisted(() => ({ markenTorGeladen: vi.fn(async () => false) }));
 vi.mock("../../src/modules/v2/anschluss/SignalMarken.jsx", () => ({ torLaden: markenTorGeladen }));
 vi.mock("../../src/modules/planspiel1215/host/schalter.js", async (o) => ({ ...(await o()), fassungAn: () => true }));
@@ -107,7 +107,13 @@ describe("C2-SICHT-MA-TETE · inventaire des écrans V2 de l'app Mitarbeiter", (
     for (const drole of ["mitarbeiter", "", null]) { akteurLeserSetzen(() => ({ drole })); ausfallSofort({ maId: "p1" }); fahrzeugSofort("F1"); }
     akteurLeserSetzen(() => ({ drole: "chefin" })); ausfallSofort({ maId: "p1" });
     await vi.waitFor(() => expect(ersatzplanGezeigt).toHaveBeenCalled()); await new Promise((r) => setTimeout(r, 50));
-    expect(ersatzplanGezeigt.mock.calls).toEqual([[{ antrag: { maId: "p1" } }]]); akteurLeserSetzen(null); setRechteZeilen([]);
+    expect(ersatzplanGezeigt.mock.calls).toEqual([[{ antrag: { maId: "p1" } }]]); 
+    // 26.12 : « die Karte geht zu » (ausfallVorbei) charge la même feuille ; même porte, même avec une carte à l'écran ; contre-épreuve : la cheffe
+    const { ausfallVorbei } = await import("../../src/modules/zwillingNacht/sofortTor.js"), W = await import("../../src/modules/wilyTeam1224/schalter.js"), karteDa = { querySelector: () => ({}) };
+    W.wilyBueroSetzen(true); W.wilyAllesSetzen(true);
+    for (const drole of ["mitarbeiter", "", null]) { akteurLeserSetzen(() => ({ drole })); expect(ausfallVorbei({ id: "a1" }, karteDa)).toBe(false); }
+    akteurLeserSetzen(() => ({ drole: "chefin" })); expect(ausfallVorbei({ id: "a1" }, karteDa)).toBe(true); await vi.waitFor(() => expect(ersatzplanZu).toHaveBeenCalledTimes(1));
+    W.wilyBueroSetzen(null); W.wilyAllesSetzen(null); akteurLeserSetzen(null); setRechteZeilen([]);
     // 25.12 : la maison quittée passe par la même porte ; le dossier sous les boutons et la mémoire de la ville ont la leur ; contre-épreuve : la cheffe
     const { hausSofortVor } = await import("../../src/modules/zwillingNacht/sofortTor.js");
     akteurLeserSetzen(() => ({ drole: "mitarbeiter" })); expect((await hausSofortVor("H1"))()).toBe(false); akteurLeserSetzen(null);

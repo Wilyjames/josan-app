@@ -14,7 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { darfSchreiben } from "../../../lib/roles.js";
-import { NK_QK, nichtkonformitaetenRepository, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
+import { NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../../lib/audit/nkGelesen1226.js";
 import { entscheidungenFuerOhneVeroeffentlichung, entscheidungAbgleich, ENTSCHEIDUNG_REF_TABELLE } from "../../../lib/entscheidungen.js";
 import { useKoordination } from "../../koordination/hooks.js";
 import { KOORD_ROLLEN, istUeberfaellig, massgeblicheFrist } from "../../koordination/logic.js";
@@ -31,7 +31,7 @@ const ein = (an) => (an === undefined ? modulVerhaltenAn() : !!an);
 //  todos
 // ------------------------------------------------------------------------------------------------
 function MeineAufgabenInnen({ ko, drole, kontoId }) {
-  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });
   const nks = nkQ.data !== undefined && !nkQ.isError && Array.isArray(nkQ.data) ? nkQ.data : null;
   const gelesen = !!(ko && ko.gelesen);
   const alle = gelesen ? ko.todos : null;

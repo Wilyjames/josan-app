@@ -46,6 +46,7 @@ beforeAll(async () => {
     for (const [k, n, kat] of [["frei", "Staplerschein", "sonstiges"], ["med", "Impfbuch", "medizinisch"], ["fremd", "Unbekanntes", "sonstiges"]])
       await q("insert into public.dokument_typen (id, name, kategorie, warnung_tage, source_key) values ($1, $2, $3::public.dokument_kategorie, '{30,7}', $4)", [TYP[k], n, kat, KV[k]]);
   });
+  await db.exec(lies("supabase/rollback/20261226011100_unbeantwortet_drei_einsatzleitung_1226_inverse.sql"));   // 20261226011100 vient après 015100 : défaite d'abord
   await db.exec(lies("supabase/rollback/20261224015100_dok_eskalation_eine_glocke_1224_inverse.sql"));   // le lot suivant a son propre essai
   tag7 = (await q(`select to_char(${HEUTE} + 7, 'DD.MM.YYYY') d, 'dok-ablauf-liste:' || ${HEUTE} l`))[0];
 }, 300000);

@@ -5991,7 +5991,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Übernehmen » — GfCockpit › Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:482, monté src/modules/koordination/components/GfCockpit.jsx:1235)",
-    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
+    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:591",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5999,12 +5999,12 @@
      "geste": "koordination.entscheidungUebernehmen",
      "profil": "chefin",
      "ecran": "Entscheidungen",
-     "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:590"
+     "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:591"
     }
    ],
    "endSignal": {
     "was": "verlauf entscheidung_uebernommen (logEreignis à l'écran)",
-    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
+    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:610",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:566"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:570"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1027"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1032"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:781"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:785"
    },
    "schritte": [
     {
@@ -12467,7 +12467,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Délégation d'un fait depuis Entscheidungsfeld (koordination)",
-    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:622"
+    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:623"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:802"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:806"
    },
    "schritte": [
     {
@@ -32726,6 +32726,7 @@
     "src/modules/assistent/voll1224/fuhrWort1225.js",
     "src/modules/assistent/voll1224/gefahr1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
+    "src/modules/assistent/voll1224/leitungFuenf1226.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",
     "src/modules/assistent/voll1224/mehrWort1225.js",
@@ -33706,6 +33707,7 @@
     "src/modules/assistent/voll1224/fuhrWort1225.js",
     "src/modules/assistent/voll1224/gefahr1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
+    "src/modules/assistent/voll1224/leitungFuenf1226.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",
     "src/modules/assistent/voll1224/mehrWort1225.js",

@@ -18,7 +18,7 @@ import { zustandStand } from "../zwillingZustand/zustand.js";
 import { orteZahl, wocheMitTag } from "../../lib/smart/startTag.js";
 import { DIMENSION, DIMENSIONEN, dimensionVonRegel } from "../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND, BEIFAHRER_MAX, fremderSatz, gleicheZusammen } from "../../lib/smart/beifahrer.js";
-import { erfahrungSaetze } from "../../lib/smart/erfahrungSaetze.js";
+import { erfahrungSaetze, lehreOrte } from "../../lib/smart/erfahrungSaetze.js"; import { tagWort } from "../zwillingNeu/kern/zeit.js";
 import { HORIZONT, horizontVon } from "../../lib/smart/lage.js";
 import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
 
@@ -100,6 +100,13 @@ export function horizonteVon(liste, jetzt) {
 
 /** S5, 24.12 : un titre replié dit ce qu'il contient (« Zwilling 3 », « Kette 2 » ne disaient rien au téléphone). La phrase dessous reste. */
 export const DIMENSION_TITEL = Object.freeze({ zwilling: "Berechnete Fälle", vorschau: "Fehlt in den nächsten Tagen", assistent: "Deine offenen Aufträge an Wily", erfahrung: "Aus früheren Fehlern", kompass: "Deine ganze Liste", kette: "Laufende Abläufe", radar: "Für die nächste Prüfung" });
+/** Une leçon, dans la forme d'une ligne de la Lage : la phrase entière de la personne (`roh`, jamais traduite), ses chantiers, le jour où l'un d'eux revient. Le domaine du profil d'abord. 26.12 : hier un nombre, sans une seule phrase à lire. */
+const EIGEN = Object.freeze({ lnb: "ln", unterkunft: "unterkunft", material: "material", einsatzleiter: "plan" });
+export function lehrenZeilen(lektionen, profil = "") {
+  const mein = (x) => [x.bereich, ...L(x.bereiche)].includes(EIGEN[profil]);
+  const l = L(lektionen).filter((x) => x && x.stand === "treffen" && s(x.text));
+  return [...l.filter(mein), ...l.filter((x) => !mein(x))].map((x) => ({ id: `lehre:${x.id}`, art: "lehre", was: x.text, roh: true, wo: lehreOrte(x), wann: x.tag ? tagWort(x.tag) : null, schwere: "info", ids: [], anzahl: 1, ziel: x.ziel || { view: null }, geste: "Zur Lehre" }));
+}
 /**
  *  LES SEPT DIMENSIONS, chacune avec son compte : tiré de la même liste, jamais d'un second calcul.
  *  `zahl` null = nicht gelesen. Le Kompass porte le compte de toute la liste.
@@ -114,7 +121,7 @@ export function dimensionenVon(liste, { auftraege, lektionen } = {}) {
     [DIMENSION.KETTE]: [ohne("Laufende Abläufe") && !je(DIMENSION.KETTE).length ? null : je(DIMENSION.KETTE).length, je(DIMENSION.KETTE)],
     [DIMENSION.ZWILLING]: [ohne("Berechnete Fälle der Woche") ? null : alle.filter((e) => e.art === "fall").length, alle.filter((e) => e.art === "fall")],
     [DIMENSION.ASSISTENT]: [Array.isArray(auftraege) ? auftraege.filter((a) => a && s(a.stand) === "offen").length : null, []],
-    [DIMENSION.ERFAHRUNG]: [Array.isArray(lektionen) ? lektionen.filter((x) => x && x.stand === "treffen").length : null, []],
+    [DIMENSION.ERFAHRUNG]: [Array.isArray(lektionen) ? lehrenZeilen(lektionen).length : null, lehrenZeilen(lektionen, liste.profil)],
   };
   return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, satz: d.satz, zahl: zahl[d.id][0], eintraege: zahl[d.id][1] }));
 }

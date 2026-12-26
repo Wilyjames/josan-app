@@ -66,6 +66,7 @@ beforeAll(async () => {
   W = await weltAufbauen();
   // clé allumée en production : elle réécrit elle-même une ligne de netz_cockpit_teil
   await W.exec("insert into public.app_config (key, value) values ('read_from', '{\"concept:jumeau_ablaeufe_1216\":\"an\"}'::jsonb) on conflict (key) do update set value = app_config.value || excluded.value; select public.jumeau_nr_filter_setzen(true)");
+  await her("20261224001700_ja_recht_zuerst_1224");   // posée le 24.12. à 18:44, après la lecture des empreintes (zwilling_auftrag_ja : le droit d'abord)
   await her("20261224001900_dossier_phase_erste_note_1224");   // posée le 24.12. à 08:30, après la lecture des empreintes
   await her("20261224006400_kv_politik_einmal_1224");   // posée après la lecture des empreintes (AUDIT-SERVEUR V6)
   await her("20261224015800_plaene_behalten_zwei_1224");   // de même (AUDIT-SERVEUR, Z1)

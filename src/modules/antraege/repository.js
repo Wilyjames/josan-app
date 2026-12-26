@@ -502,7 +502,7 @@ const kv = {
   },
 
   /** Côté Dispo : traiter (genehmigt/abgelehnt + documentation). */
-  async antragBearbeiten({ id, status, notiz, bearbeitetVon, darfEntscheiden = true, einweisungBestaetigt = false }) {
+  async antragBearbeiten({ id, status, notiz, bearbeitetVon, darfEntscheiden = true, einweisungBestaetigt = false, abzugMonat = null }) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
@@ -589,9 +589,11 @@ const kv = {
     // l'échéance déplace la barrière elle-même, et le Mitarbeiter est coupé un
     // mois plus tôt ou plus tard que la date que la notification lui a
     // annoncée. Une échéance déjà fixée est un fait : elle ne se rejoue pas.
-    if (a.typ === "vorschuss" && status === "genehmigt" && (!neu.abzugFaellig || neueFaelligkeitNoetig(a))) {   // lohn:vorschuss_neue_faelligkeit_1223 : repris puis accordé de nouveau = une nouvelle échéance
+    if (a.typ === "vorschuss" && status === "genehmigt" && (!neu.abzugFaellig || neueFaelligkeitNoetig(a) || (/^\d{4}-\d{2}$/.test(abzugMonat || "") && `${abzugMonat}-15` > neu.abzugFaellig))) {   // lohn:vorschuss_neue_faelligkeit_1223 : repris puis accordé de nouveau = une nouvelle échéance
       neu.entschiedenAm = jetztIso;
       neu.abzugFaellig = abzugFaelligkeit(jetztIso);
+      // S1 26.12 : wer genehmigt, kann einen SPÄTEREN Lohnmonat nennen (« Abzug im Februar »), nie einen früheren.
+      if (/^\d{4}-\d{2}$/.test(abzugMonat || "") && `${abzugMonat}-15` > neu.abzugFaellig) neu.abzugFaellig = `${abzugMonat}-15`;
     }
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) }); if (status === "genehmigt" || status === "abgelehnt") await zieheGlockenZurueck(antragGlockenIds(id));   // P065-G1 (11.11.2026) : la décision est prise — la cloche « Neuer …-Antrag » n'a plus d'objet (§11.1, comme tauschUmsetzen)
     await spure({ aktion: "antrag_" + status, akteur: bearbeitetVon || null,

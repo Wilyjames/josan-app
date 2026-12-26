@@ -2,7 +2,7 @@
 //  « Ich brauch nächste Woche Freitag frei », dit le jeudi 24.12. : la carte prenait vendredi 25.12., le lendemain. Le jour dit et la semaine dite deviennent une date, avant tout autre lecteur.
 //  « Kommenden Montag », dit un lundi, est le lundi d'après, jamais aujourd'hui ; au bureau, « wer arbeitet kommenden Montag » cherchait une personne « kommenden ».
 //  « am Freitag », « Montag bis Freitag nächste Woche » : rien ne change ici.
-import { txt } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js";
+import { txt } from "../handelnBueroHilfe.js"; import { tageGesagt, zahlGanz } from "./ganzesWort1225.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js";
 const FRAGT = /\?\s*$|^(?:wer|wen|wem|wie|was|wann|wo|wohin|warum|welche\p{L}*|ist|sind|hat|haben|habe|hab|bin|muss|gibt)(?!\p{L})/iu;
 const WT = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], WTG = WT.join("|"), WOCHE = "((?:über)?nächste[rn]?|kommende[rn]?)\\s+woche";
 const VOR = new RegExp(`(^|\\s)(?:in\\s+der\\s+)?${WOCHE}\\s+(?:am\\s+|den\\s+)?(${WTG})(?!\\p{L})`, "iu"), NACH = new RegExp(`(^|\\s)(?:am\\s+|den\\s+)?(${WTG})\\s+(?:in\\s+der\\s+)?${WOCHE}(?!\\p{L})`, "iu");
@@ -17,4 +17,12 @@ const KOMMEND = new RegExp(`(^|\\s)(?:am\\s+|den\\s+|für\\s+(?:den\\s+)?)?(?:ko
 export function kommenderTag(roh, jetzt = new Date()) {
   const s = txt(roh), m = KOMMEND.exec(s); if (!m || s.startsWith("⇢") || (s.match(new RegExp(`(?:${WTG})(?!\\p{L})`, "giu")) || []).length !== 1) return null;
   const heute = berlinTag(jetzt), n = (WT.indexOf(m[2].toLowerCase()) - ((new Date(`${heute}T12:00:00Z`).getUTCDay() + 6) % 7) + 7) % 7 || 7; return s.replace(m[0], `${m[1]}am ${anzeigeTag(berlinTagPlus(heute, n))}`);
+}
+const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"], z2 = (n) => String(n).padStart(2, "0");
+const VON_BIS = new RegExp(`(^|[^\\d.])(\\d{1,2})\\.?(\\s*(?:bis|-|–)\\s*(?:zum\\s+)?)(\\d{1,2})\\.?\\s+(${MON.join("|")}|jänner|feber)(?!\\p{L})`, "iu");
+/** « Urlaub vom 2. bis 13. Februar » → « vom 02.02. bis 13.02. » : der Monat gilt für beide Tage. Die Karte nahm den 2. Januar. « vom 28. bis 3. Januar » : der erste Tag liegt im Monat davor. Auch gesagt : « vom elften bis fünf zehnten Januar ». */
+export function zeitraumKlar(roh) {
+  const q = txt(roh); if (!q || q.startsWith("⇢") || !/(?:bis|\d\.?\s*[-–]\s*\d)/iu.test(q)) return null; const s = tageGesagt(zahlGanz(q)), m = VON_BIS.exec(s); let t = s;
+  if (m) { const [a, b] = [Number(m[2]), Number(m[4])], wort = m[5].toLowerCase(), i = wort === "jänner" ? 1 : wort === "feber" ? 2 : MON.indexOf(wort) + 1; if (!a || !b || a > 31 || b > 31 || a === b) return null; t = s.replace(m[0], `${m[1]}${z2(a)}.${z2(a > b ? (i + 10) % 12 + 1 : i)}.${m[3]}${z2(b)}.${z2(i)}.`); }
+  return t !== q && /\d{2}\.\d{2}\.\s*(?:bis|-|–)\s*(?:zum\s+)?\d{2}\.\d{2}\./iu.test(t) ? t.replace(/(\d{2}\.\d{2}\.)\s+(20\d\d)(?!\d)/gu, "$1$2") : null;
 }

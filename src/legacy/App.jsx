@@ -12555,7 +12555,7 @@ function MonatView({data,drole,toast,goto,
   const monateMitDaten=useMemo(()=>[...new Set(monatsQuelle.map(e=>monthKey(e.date)))].sort(),[monatsQuelle]);
   const monatJetzt=ft3Monat(ft3());
   const months=useMemo(()=>monateMitDaten.includes(monatJetzt)?monateMitDaten:[...monateMitDaten,monatJetzt].sort(),[monateMitDaten,monatJetzt]);
-  const[mk,setMk]=useState(()=>monateMitDaten.includes(monatJetzt)?monatJetzt:(monateMitDaten[0]||monatJetzt));
+  const[mk,setMk]=useState(()=>monateMitDaten.includes(wilyMonat("monat"))?wilyMonat("monat"):monateMitDaten.includes(monatJetzt)?monatJetzt:(monateMitDaten[0]||monatJetzt));
   const[mode,setMode]=useState("monat");
   useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[0]);},[months.join("|")]);
   const list=mode==="quartal"?all:all.filter(e=>monthKey(e.date)===mk);
@@ -16135,7 +16135,7 @@ function printEinsatzplan(week,sagen,wochen=null){
 // contredirait l'écran qui l'a ouvert. `null` = l'appelant n'en a pas passé,
 // et `karteOder` retombe alors sur le seul magasin `ist`, ce qui EST le
 // comportement d'hier, nommé et non deviné.
-import { ft3Lesen, maEindeutig, maVonId, einsatzGehoert, gewaehlteFiche, lohnAbZusammen, ft3Heute, ft3Monat, ft3InTagen } from "../lib/fixTranche3_1208.js"; import { lohnMonatWunsch, lohnZeitWunsch, abwesenheitWuenschen } from "../modules/lohn/monatWunsch1223.js"; import { abrechnungMonat } from "../modules/lohn/abrechnungMonat.js"; import { useZuschlagMonatSchutz, regelSpurWartet } from "../modules/lohn/zuschlagMonatSchutz.js"; function ft3(){return ft3Lesen(schalterAn);}   /* M3 08.12 · read_from["app:fix_tranche3_1208"] (AUS = hier) : fiche docs/schalter/app-fix-tranche3-1208.md */ import { zaehltMit as zaehltMitBulletin } from "../modules/lohn/logic.js"; import { ohneDoppelzeilen as ohneDoppelzeilenBulletin } from "../modules/lohn/doppelzeile.js"; import { lohnMonatKonfig as lohnMonatKonfigBulletin } from "../modules/lohn/lohnMonatQuelle.js";   /* AUDIT3 A3-app-T6-01 (13.11) : la borne du jour du Lohn-Monat (zaehltMit/bisTag), import au niveau module sur la ligne de la fonction (remplacement, pas d'insertion) */ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null,maId3=null){
+import { ft3Lesen, maEindeutig, maVonId, einsatzGehoert, gewaehlteFiche, lohnAbZusammen, ft3Heute, ft3Monat, ft3InTagen } from "../lib/fixTranche3_1208.js"; import { lohnMonatWunsch, lohnZeitWunsch, abwesenheitWuenschen, wilyMonat } from "../modules/lohn/monatWunsch1223.js"; import { abrechnungMonat } from "../modules/lohn/abrechnungMonat.js"; import { useZuschlagMonatSchutz, regelSpurWartet } from "../modules/lohn/zuschlagMonatSchutz.js"; function ft3(){return ft3Lesen(schalterAn);}   /* M3 08.12 · read_from["app:fix_tranche3_1208"] (AUS = hier) : fiche docs/schalter/app-fix-tranche3-1208.md */ import { zaehltMit as zaehltMitBulletin } from "../modules/lohn/logic.js"; import { ohneDoppelzeilen as ohneDoppelzeilenBulletin } from "../modules/lohn/doppelzeile.js"; import { lohnMonatKonfig as lohnMonatKonfigBulletin } from "../modules/lohn/lohnMonatQuelle.js";   /* AUDIT3 A3-app-T6-01 (13.11) : la borne du jour du Lohn-Monat (zaehltMit/bisTag), import au niveau module sur la ligne de la fonction (remplacement, pas d'insertion) */ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null,maId3=null){
   const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
   const bef=karteOder(befund,{ist});
   // n°320 — LE BULLETIN DE PAIE. Une espace surnuméraire et le PDF sortait
@@ -17425,7 +17425,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               <span className="fns">{r.wtag} · {dateLabel(r.von)}–{dateLabel(r.bis)} · {[...r.kunden].join(", ")||"—"} · {anrArr.join(", ")||tt("ohne A-Nr.")} · {stunden(r.net/60)}</span>
               <span className="grow"/>
               <span className={"wchip "+(r.ein>0?"green":"amber")}>
-                {r.ein>0?<Zahl za={za} k={`kasten:${r.wi}|${r.bi}`} s="ein">{`⬇ ${euro(r.ein)}`}</Zahl>:tt("noch nichts eingegangen")}</span>
+                {r.ein>0?<Zahl za={za} k={`kasten:${r.wi}|${r.bi}`} s="ein">{`⬇ ${euro(r.ein)}`}</Zahl>:tt(nichtAllesGeladen("state:rechnreg")?"nicht gelesen":"noch nichts eingegangen")}</span>
               {zurStatistik&&<button className="linkbtn" data-testid="bst-renta-statistik"
                 onClick={zurStatistik}>{tt("Kosten & Gewinn")}
                 {" → "}{tt("Statistik")}</button>}

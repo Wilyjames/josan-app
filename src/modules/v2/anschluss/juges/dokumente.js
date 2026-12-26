@@ -113,10 +113,10 @@ export function maPlanbarLokal(maDokumente, dokumentTypen, funktionen, now = new
 
 let MEDIZIN = null;   // (docs, typen, funktionen, now, einstellungen, opt, h) → urteil, ou null : rien n'est masqué, ou pas de réponse du serveur
 export function medizinRichterSetzen(f) { MEDIZIN = typeof f === "function" ? f : null; }
-const HILFEN = { maPlanbar: (a, b, c, d, e) => maPlanbarLokal(a, b, c, d, e), istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, ausnahmeSchluessel };
+export const maPlanbarHilfen = { maPlanbar: (a, b, c, d, e) => maPlanbarLokal(a, b, c, d, e), istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, ausnahmeSchluessel };
 
 const SIPO = sipoPlanbarBauen({
-  maPlanbarRoh: (docs, typen, fn, now, e, opt) => (MEDIZIN && MEDIZIN(docs, typen, fn, now, e, opt, HILFEN)) || maPlanbarLokal(docs, typen, fn, now, e),
+  maPlanbarRoh: (docs, typen, fn, now, e, opt) => (MEDIZIN && MEDIZIN(docs, typen, fn, now, e, opt, maPlanbarHilfen)) || maPlanbarLokal(docs, typen, fn, now, e),
   maPlanbarFuerEinsaetzeRoh: () => null, voraussetzungsFunktionen, tageBis, dokumentPruefung, funktionsLabel, funktionenVon: () => [],
 });
 /** `maPlanbar` sans paie : la règle locale + l'enveloppe Sipo⇒425 de la maison. Même signature que la maison. */

@@ -6,7 +6,7 @@
 //  `belegungAendern` wieder — ohne Pflicht-Grund, ohne Verlauf-Eintrag
 //  « wieder geöffnet », ohne Nachricht an den Mitarbeiter. Genau das, was
 //  `belegungWiederOeffnen` (« ↺ Auszug zurücknehmen ») verlangt.
-//  Dazu zeigten die Datumszellen nach « ↩ zieht heute aus » / « ↺ » das alte
+//  Dazu zeigten die Datumszellen nach « ↩ auszieht heute » / « ↺ » das alte
 //  Datum weiter (DatumFeld liest `defaultValue` nur beim Einhängen).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";

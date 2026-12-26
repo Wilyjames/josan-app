@@ -101,6 +101,11 @@ describe("mitStandardStammdaten — les clients oui, les personnes non", () => {
     expect(sd.kunden).toEqual(expect.arrayContaining([...KUNDEN_STANDARD, "Eigenkunde"]));
   });
 
+  it("un client enregistré comme fiche garde son nom, jamais « [object Object] »", () => {
+    const sd = mitStandardStammdaten({ kunden: [{ id: "k1", name: "Eigenkunde" }, "Eigenkunde", { id: "k2" }] });
+    expect(sd.kunden).toEqual([...KUNDEN_STANDARD, "Eigenkunde"]);
+  });
+
   it("n'invente AUCUN Mitarbeiter", () => {
     expect(mitStandardStammdaten({}).mitarbeiter).toEqual([]);
     expect(mitStandardStammdaten().mitarbeiter).toEqual([]);

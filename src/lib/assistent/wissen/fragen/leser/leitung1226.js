@@ -1,7 +1,7 @@
 // WILY · WAS DIE LEITUNG NOCH DAZU GEFRAGT HAT (A1, 26.12.2026, nach sechzig neuen Fragen ohne Blick in den Code) — Zusätze zu Lesern, die es schon gibt, wie genauer1225.js.
 // Es fehlten : der Gewinn je Kunde (gesagt wurde der Umsatz), das Geld der Nachträge, zwei Projekte nebeneinander, die Schichten eines Projekts, die Leute ohne das Büro, die früheren Vorschüsse, der Grund einer Absage, der Ort beim Einspringen.
 // Ohne dieses Wort antwortet der Leser wie bisher. Was die App nicht weiß, sagt sie. PUR.
-import { satz, zahlWort, datum, txt, liste, lebt, euro, zahl, aktive, schichtenIn, plusTage, istPerson, tagVon, tagWort } from "../werkzeug.js";
+import { satz, zahlWort, datum, txt, liste, lebt, euro, zahl, aktive, schichtenIn, plusTage, istPerson, tagVon, tagWort, monatWort } from "../werkzeug.js";
 import { istBuero } from "../../../../einsatzbereich.js"; import { vorschussBetragSichtbar } from "../../../../../modules/antraege/logic.js"; import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js"; import { NACHTRAG_STATUS_WORT } from "../../../../../modules/projekte/nachtrag.js";
 import { zeitDer } from "./abfrage1224.js"; import { karten, verborgen } from "./wirtschaft.js"; import { lebend, projektName, sollIst, sollSatz } from "./projekte.js"; import { projektDer } from "./dinge1224.js"; import { flachWorte } from "../../../themaWahl1224.js"; import { gleicherName } from "../../../../format.js";
 
@@ -107,6 +107,20 @@ function fuerKunde(x, lies) {
   const M = P.filter((p) => flachWorte(p.kunde) === flachWorte(name)), L = schichtenIn(x, z).filter((e) => flachWorte(e.kunde) === flachWorte(name) || (!txt(e.kunde) && M.some((p) => gehoertZuProjekt(p, e))) || M.some((p) => gehoertZuProjekt(p, e))), wer = [...new Set(L.map((e) => txt(e.name)))];
   return satz(`${z.wort}, ${name}: ${wer.length ? `${zahlWort(wer.length, "Person", "Personen")} im Plan, ${wer.slice(0, 8).join(", ")}${wer.length > 8 ? ` und ${wer.length - 8} weitere` : ""}` : "Niemand steht im Plan"}.`, L.map((e) => ({ text: [txt(e.name), txt(e.baustelle), txt(e.fn || e.funktion)].filter(Boolean).join(", "), ziel: { view: "plan" } })), { ziel: { view: "plan" }, max: 20, grenze: "Gerechnet aus dem Wochenplan. Wie viele Leute der Kunde bestellt hat, steht nicht in der App." });
 }
+/** « Wer musste Heiligabend ran und ist Silvester wieder dran » : wer an beiden Zeiten im Plan steht. */
+function beideMale(x) {
+  const w = /^(?:⇢\S+\s+)?beide male im einsatz:\s+(.+?)\s+und\s+(.+)$/iu.exec(txt(x.f.text)); if (!w) return null; const tage = (s) => [...s.matchAll(/(\d{2})\.(\d{2})\.(20\d{2})/gu)].map((d) => `${d[3]}-${d[2]}-${d[1]}`), je = (l) => { const m = new Map(); for (const d of l) for (const e of schichtenIn(x, { von: d, bis: d })) m.set(txt(e.name), [...(m.get(txt(e.name)) || []), `${datum(d)} ${txt(e.baustelle)}`]); return m; };
+  const A = tage(w[1]), B = tage(w[2]); if (!A.length || !B.length) return null; const a = je(A), b = je(B), l = [...a.keys()].filter((n) => b.has(n)).sort((p, q) => p.localeCompare(q)), wort = (t) => t.map((d) => datum(d)).join(" oder ");
+  if (!b.size) return satz(`Für ${wort(B)} steht noch niemand im Plan.`, [], { ziel: { view: "plan" }, grenze: "Gerechnet aus dem Wochenplan." });
+  return satz(`${l.length ? `${zahlWort(l.length, "Person ist", "Personen sind")}` : "Niemand ist"} beide Male eingeteilt: ${wort(A)} und dann ${wort(B)}.`, l.map((n) => ({ text: `${n}: ${a.get(n).join(", ")}, danach ${b.get(n).join(", ")}`, ziel: { view: "plan" } })), { ziel: { view: "plan" }, max: 30, grenze: "Gerechnet aus dem Wochenplan. Ob jemand wirklich da war, steht bei den Ist-Zeiten." });
+}
+const monatAus = (s) => { const m = /(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\s+(20\d{2})/iu.exec(s), n = m ? ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"].indexOf(m[1].toLowerCase()) + 1 : 0; return n ? `${m[2]}-${String(n).padStart(2, "0")}` : ""; };
+/** « Wie viele Schichten für Kunde Drei dieses Jahr » : bis heute und was noch geplant ist, je Baustelle. */
+function schichtenFuerKunde(x) {
+  const roh = txt(x.f.text), w = /schichten\s+für\s+kunde\s+([\p{L}\d&.-]+)/iu.exec(roh); if (!w) return null; const ziel = { view: "plan" }; if (!x.q.projekteListe) return { gemessen: false, kopf: "Die Projekte sind nicht gelesen.", zeilen: [], ziel, grenze: "Ohne sie weiß ich nicht, welche Baustelle zu welchem Kunden gehört." };
+  const P = lebend(x.q.projekteListe.projekte), name = P.map((p) => txt(p.kunde)).find((k) => flachWorte(k).split(" ").includes(flachWorte(w[1]).trim())) || `Kunde ${w[1]}`, M = P.filter((p) => flachWorte(p.kunde) === flachWorte(name)), mo = /(\d{4})-(\d{2})/u.exec(monatAus(roh)), z = mo ? { von: `${mo[0]}-01`, bis: `${mo[0]}-${new Date(Date.UTC(+mo[1], +mo[2], 0)).getUTCDate()}`, wort: monatWort(mo[0]) } : zeitDer(x, "monat"), L = schichtenIn(x, z).filter((e) => flachWorte(e.kunde) === flachWorte(name) || M.some((p) => gehoertZuProjekt(p, e))), bis = L.filter((e) => e.iso <= x.heute).length, noch = L.length - bis, je = new Map(); for (const e of L) je.set(txt(e.baustelle), (je.get(txt(e.baustelle)) || 0) + 1);
+  return satz(`${name}, ${z.wort}: ${!L.length ? "Keine Schicht steht im Plan" : z.von > x.heute ? `${zahlWort(L.length, "Schicht", "Schichten")} geplant` : `${zahlWort(bis, "Schicht", "Schichten")} bis heute${noch ? `, ${noch} noch geplant` : ""}`}.`, [...je].sort((a, b) => b[1] - a[1]).map(([o, n]) => ({ text: `${o}: ${zahlWort(n, "Schicht", "Schichten")}`, ziel })), { ziel, max: 20, grenze: "Eine Schicht heißt hier: eine Person an einem Tag. Gerechnet aus dem Wochenplan." });
+}
 /** « … noch SAS, wenn Sverre ausfällt » : dieselbe Liste ohne die Person, die fehlt. */
 function ausserPerson(x, lies) {
   const w = /\saußer\s+(.+)$/iu.exec(txt(x.f.text)); if (!w) return lies(x); const a = lies({ ...x, f: { ...x.f, person: null, personen: [], text: txt(x.f.text).replace(/\saußer\s.+$/iu, "") } }), n = txt(w[1]).replace(/[?.!]+$/u, ""); if (!a || a.gemessen === false) return a;
@@ -156,7 +170,7 @@ function nurMaterial(x, a) {
 const ZUSATZ = {
   "wi-f9": (x, lies) => nurMaterial(x, lies(x)),
   "pers-f34": ohneUrlaub, "plan-f8": abwesendJeTag, "pro-f16": nachtragFrage, "fz-f4": scheinDort,
-  "pers-f32": krankGenau, "pers-f33": urlaubMitStand, "pers-f36": aufLehrgang, "plan-f50": fuerKunde, "pers-f14": ausserPerson, "ln-f1": nurProjekt,
+  "pers-f32": krankGenau, "pers-f33": urlaubMitStand, "pers-f36": aufLehrgang, "plan-f50": (x, lies) => beideMale(x) || schichtenFuerKunde(x) || fuerKunde(x, lies), "pers-f14": ausserPerson, "ln-f1": nurProjekt,
   "wi-f13": (x, lies) => kundeAnteil(x) || gewinnJeKunde(x) || lies(x),
   "pro-f3": projekteDazu,
   "pro-f4": (x, lies) => nachtragGeld(x, lies(x)),

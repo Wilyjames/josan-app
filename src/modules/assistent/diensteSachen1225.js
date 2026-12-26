@@ -26,7 +26,7 @@ export const zeilenAus = (objekte, an) => L(objekte).filter((o) => OFFEN.has(o.z
 
 const NK = Object.freeze({ erfasst: "Noch nicht bewertet" });
 async function qm() {
-  const l = await (await import("../../lib/audit/nichtkonformitaeten.js")).nichtkonformitaetenRepository.liste();
+  const l = await (await import("../../lib/audit/nkGelesen1226.js")).nkListeGelesen();
   return L(l).filter((n) => n.status !== "geschlossen").map((n) => { const d = { id: `abweichung:${txt(n.id)}`, name: ["Abweichung", txt(n.titel) || txt(n.baustelle)].filter(Boolean).join(" – "), grund: NK[txt(n.status)] || "Noch nicht geschlossen" }; return { ursache: "abweichung", dinge: [d], text: `${d.name} ${txt(n.id)} Nichtkonformität ${d.grund} ${txt(n.baustelle)}` }; });
 }
 /** Welche Worte einen Schritt meinen, neben dem Grund, den er selbst nennt. */

@@ -104,11 +104,13 @@ export function fremdeFrage(text, selbst, gefunden, woerter = {}) {
   if (VON_MIR.test(t)) return null;
   return `${name && !eigen(name) ? `Zu ${name}` : "Zu anderen Personen"} kann ich dir nichts sagen. Ich antworte dir nur zu dir selbst.`;
 }
+const KEIN_KOLLEGE = /^(?:kunde|kundin|fahrer|fahrerin|chef|chefin|teamleiter|kollege|kollegin|mitarbeiter|vermieter|lieferant|verwaltung|einsatzleiter|einsatzleitung|firma|bus|kombi|wagen|kastenwagen|neue|letzte|andere|projektleiter|bauleiter|prüfer|teamleiterin|auftraggeber|baustelle|nachweis|bahn|mann|frau|junge|leute|team|schicht|gruppe|geschäftsführung|lohnbuchhaltung)$/iu;
 /** Un nom du bureau inconnu de la maison ; `f` : ce qu'erkennen() a compris (un lieu, un client ou une voiture reconnus ne sont pas une personne). */
 export function unbekannteFrage(text, woerter, person = null, erkannt = !!person) {
-  if (String(text).startsWith("⇢")) { const b = (/〔([^〕]*)〕/.exec(text) || [])[1]; return b && person && !kenntPerson([person], b.replace(TITEL, "")) ? b : null; }   // « Karl Muster » n'est pas « Max Muster »
+  const mitArtikel = /^\s*(?:und\s+)?(?:hat|hatte)\s+(?:der|die)\s+(\p{L}{3,})\s+(?:schon\s+)?(?:seinen?|ihren?)\s/iu.exec(String(text).replace(/^⇢\S+\s+/u, "")), gemeint = mitArtikel && !KEIN_KOLLEGE.test(mitArtikel[1]) ? mitArtikel[1].replace(/^./u, (c) => c.toUpperCase()) : "";   // S2 26.12 : « hat der falk seinen Beleg abgegeben » nannte die Belege aller
+  if (String(text).startsWith("⇢")) { const b = (/〔([^〕]*)〕/.exec(text) || [])[1]; return b && person && !kenntPerson([person], b.replace(TITEL, "")) ? b : gemeint && !person && !kenntPerson(woerter.personen, gemeint) && !kenntOrt(woerter, gemeint) ? gemeint : null; }   // « Karl Muster » n'est pas « Max Muster »
   if (istAuftrag(text)) return null;
-  const roh = nameImSatz(text, woerter.personen) || ersatzName(text), name = roh && !kenntPerson(woerter.personen, roh) ? nurName(roh) : roh; if (!name) return null;   // MA-1 24.12 : « gern », « quatsch », « allen » sind keine Personen
+  const roh = nameImSatz(text, woerter.personen) || ersatzName(text) || gemeint, name = roh && !kenntPerson(woerter.personen, roh) ? nurName(roh) : roh; if (!name) return null;   // MA-1 24.12 : « gern », « quatsch », « allen » sind keine Personen
   if (kenntOrt(woerter, name)) return null;
   return kenntPerson(woerter.personen, name) && (erkannt || teile(name).some((w) => inNamen(w, woerter.personen))) ? null : name;   // « fernbch » ressemble à quelqu'un, mais personne n'a été reconnu : le nom possible se propose
 }

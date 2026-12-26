@@ -458,8 +458,8 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
     const josan = readFileSync(join(SRC, "lib", "assistent", "wissen", "gruppe-zwilling.js"), "utf8");
     const josanImporte = [...josan.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)]
       .flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean));
-    expect(josanImporte, "la voix du Zwilling n'importe que les deux fonctions pures de la Lage")
-      .toEqual(["lektionenFuerLage", "baustellenDerWoche"]);
+    expect(josanImporte, "la voix du Zwilling n'importe que les fonctions pures de la Lage (26.12 : + le nom des chantiers, erfahrungSaetze.js)")
+      .toEqual(["lektionenFuerLage", "baustellenDerWoche", "lehreOrte"]);
     expect(josan, "et rien d'autre de la mémoire : ni le dépôt des leçons, ni un import en bloc ou dynamique")
       .not.toMatch(/lehrenRepository|import\s+(\*\s+as\s+\w+|\w+)\s+from\s*["'][^"']*erfahrung|import\(\s*["'][^"']*erfahrung/);
     const katalog = readFileSync(join(SRC, "lib", "assistent", "wissen", "fragen", "leser", "qualitaet.js"), "utf8");

@@ -26,7 +26,7 @@ const lehre = (kunde, text) => ({
 
 describe("rev-erfahrung F17 — les chantiers de la semaine pour la Lage", () => {
   it("un Kasten vide ou tout storniert n'est pas un chantier ; le client se lit sur un jour non storniert", () => {
-    expect(baustellenDerWoche(WOCHE)).toEqual([
+    expect(baustellenDerWoche(WOCHE).map(({ name, kunde }) => ({ name, kunde }))).toEqual([
       { name: "Aktivhausen", kunde: "Bahn Alpha" },
       { name: "Mischtal", kunde: "Bahn Delta" },
       { name: "Personenfeld", kunde: "" },
@@ -48,7 +48,7 @@ describe("rev-erfahrung F17 — les chantiers de la semaine pour la Lage", () =>
 
   it("un Kasten frère du même nom fournit le client manquant ; réexport depuis hooks.js", () => {
     const w = { blocks: [kasten("Zwilling", tage({ uhrzeit: "07:00" })), kasten("zwilling", tage({ uhrzeit: "07:00", kunde: "Bahn Epsilon" }))] };
-    expect(baustellenDerWoche(w)).toEqual([{ name: "Zwilling", kunde: "Bahn Epsilon" }]);
+    expect(baustellenDerWoche(w).map(({ name, kunde }) => ({ name, kunde }))).toEqual([{ name: "Zwilling", kunde: "Bahn Epsilon" }]);
     expect(ausHooks).toBe(baustellenDerWoche);
     expect(baustellenDerWoche({ blocks: [null, {}, { titles: null }] })).toEqual([]);
   });

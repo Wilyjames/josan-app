@@ -42,3 +42,7 @@ it("Umzug : das Ende geht mit ; wer schon dort wohnt oder nirgends, wird gesagt 
   expect(grund(await karte("Zieh Max Muster heute in die Pension Linde um"))).toContain("wohnt schon in Pension Linde"); expect(grund(await karte("Zieh Max Muster heute in die Pension Nirgends um"))).toContain("In welches Haus?");
   const neu = await karte("Zieh Erika Beispiel heute in das Haus Rose um"); expect(zeile(neu, "Bisher")).toBe("in keiner Unterkunft"); expect(neu.blockiert, grund(neu)).toBe(false); expect(neu.auftrag.schritte).toHaveLength(1);
 });
+it("S1 26.12 : alle aus einem Haus : Wily liest, wer dort wohnt, und bereitet erst nach dem Ja für jeden den Umzug vor", async () => {
+  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-20), bis: "" }, { id: "b2", maId: "m2", name: "Erika Beispiel", von: T(-5), bis: "" }, { id: "b3", maId: "m4", name: "Stefan Probe", von: T(-30), bis: T(-10) }]);
+  const b = await karte(`Zieh alle aus Pension Linde am ${de(DI)} in Haus Rose um`), f = JSON.stringify(b); expect(f).toMatch(/wohnen 2 Personen: Max Muster, Erika Beispiel/); expect(f).toContain(`Zieh Max Muster am ${de(DI)} in Haus Rose um. Dann zieh Erika Beispiel am ${de(DI)} in Haus Rose um`); expect(betten()).toHaveLength(3); expect(betten("u2")).toHaveLength(0);
+});

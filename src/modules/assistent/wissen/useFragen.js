@@ -41,6 +41,7 @@ export function rueckkehrWache({ hoeren = aufLeseWiederDa, fenster = typeof wind
 const GEMEINSAM = new Map();
 const leute = (kontext) => { const k = kontext || {}, p = k.person || {}; return (k.kontoId ? [k.kontoId, k.drole] : [k.drole, p.maId, p.name]).map((x) => String(x || "")).join("|"); };
 
+let GESPRAECH = null; const gespraechLaden = () => import("../gespraech1226.js").then((m) => { GESPRAECH = m.gespraech; });
 export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtnis = new Map(), wer = () => "", rueck = rueckkehrWache() } = {}) {
   const runden = new Map(); let davor = null, wartet = null, stand = null;
   const G = () => gedaechtnis.get(wer()) || null, setzen = (g) => { if (g) gedaechtnis.set(wer(), g); else gedaechtnis.delete(wer()); };
@@ -50,6 +51,8 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtni
     /** La suite d'une conversation → { satz } | { f } | { geste } | null (une phrase entière, ou la clé éteinte). */
     folge: (q, o) => { if (!an() || !fragenTuer()) return null; const uk = vorrat.welt && vorrat.welt.unterkunft && vorrat.welt.unterkunft.wert, haeuser = uk && Array.isArray(uk.liste) ? uk.liste.map((u) => String((u && u.name) || "").trim()).filter(Boolean) : [];   // A5 24.12 : « Und in Haus Rose? » : les maisons lues comptent aussi dans une suite
       return fragenTuer().folgeLesen(q, G(), haeuser.length && o ? { ...o, woerter: { ...(o.woerter || {}), haeuser } } : o); },
+    /** S1 26.12 : der Satz, der nur mit dem davor einen Sinn hat (gespraech1226.js, geladen mit der ersten Frage). */
+    gespraech: (q, o) => { if (!an() || !GESPRAECH) return null; const uk = vorrat.welt && vorrat.welt.unterkunft && vorrat.welt.unterkunft.wert, haeuser = uk && Array.isArray(uk.liste) ? uk.liste.map((u) => String((u && u.name) || "").trim()).filter(Boolean) : []; return GESPRAECH(q, haeuser.length ? { ...o, woerter: { ...(o.woerter || {}), haeuser } } : o); },
     /** Une phrase part : la question d'avant ne vaut plus, sa réponse à elle arrive. `vergessen` la rend si la phrase n'était pas une question (un ordre) ou n'a pas été comprise. */
     beginnt(q, statt = null) { if (rueck.satz() !== q) rueck.ab(); if (!an() || !fragenTuer() || (statt && G() && G().satz !== statt)) return; if (!wartet || G() !== wartet) davor = G(); stand = null; wartet = fragenTuer().gemerkt(q, null, null); setzen(wartet); },
     vergessen() { if (an() && wartet && G() === wartet) setzen(davor); wartet = null; },
@@ -75,6 +78,6 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtni
 }
 export function useFragen(kontext = null) {
   const wer = leute(kontext), vorrat = useMemo(() => fragenVorrat(), []);
-  useEffect(() => { if (fragenAn()) { fragenTuerLaden().catch(() => {}); import("./fragen.css").catch(() => {}); } }, []);
+  useEffect(() => { if (fragenAn()) { fragenTuerLaden().then(gespraechLaden).catch(() => {}); import("./fragen.css").catch(() => {}); } }, []);
   return useMemo(() => fragenFaden({ vorrat, gedaechtnis: GEMEINSAM, wer: () => wer }), [vorrat, wer]);
 }

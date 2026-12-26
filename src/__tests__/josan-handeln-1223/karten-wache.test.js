@@ -63,3 +63,4 @@ it("« dem Fahrer » est une personne, pas trois", () => {
   const b = karte("Abfahrt mitteilen", "nachricht-senden", []); b.auftrag.schritte = ["ma:1", "ma:2", "ma:3"].map((an) => ({ porte: "sende", args: { an }, text: "Senden" }));
   expect(art("Schicke dem Fahrer von Bus 6 die Adresse von Probeheim Strecke.", b)).toBe("empfaenger");
 });
+it("« seit heute » beim Passwort ist ein Grund, kein Termin", () => { expect(art("setz das passwort von piet zurück, er kommt seit heute früh nicht rein", karte("Neues Passwort", "konto_passwort", [["Konto", "Piet Entwurf"]]))).toBe(null); });

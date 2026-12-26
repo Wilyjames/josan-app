@@ -7,9 +7,10 @@ import { berlinTag } from "../../../lib/dates.js";
 import ReicheTafel from "../../gemeinsam/ReicheTafel.jsx"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx";
 import { projekteLage } from "../lage1223.js";
 import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx";
-import { planWochenFehlen } from "../../../lib/planUngelesen.js";
-import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
+import { LUECKE_TEXT, planWochenFehlen } from "../../../lib/planUngelesen.js";
+import { useNichtGelesen, usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
 
+const QUELLEN = ["state:projekte"];
 /** Qui fait défiler lui-même garde la main. */
 let handBewegt = false;
 const wache = () => { handBewegt = false; const f = () => { handBewegt = true; }; for (const a of ["wheel", "touchmove", "keydown"]) window.addEventListener(a, f, { once: true, passive: true }); };
@@ -30,12 +31,12 @@ export default function ProjekteLage({ projekte, nachtraege, weeks, kataloge, un
   const q = useQuery({ queryKey: ABRUF_DOK_QK, queryFn: dokumenteLesen, enabled: mitLv }), roh = q.data;
   const dokumente = Array.isArray(roh) ? roh : roh && Array.isArray(roh.doks) ? roh.doks : null, tot = mitLv && (q.isError || !!(roh && roh.gefallen));
   const l = useMemo(() => projekteLage({ projekte, nachtraege, weeks, kataloge, heute, unbekannt, dokumente }), [projekte, nachtraege, weeks, kataloge, heute, unbekannt, dokumente]);
-  usePlanUngelesen(); const planFehlt = planWochenFehlen(weeks || []);
+  usePlanUngelesen(); const ohneProjekte = useNichtGelesen(QUELLEN) && !(projekte || []).length; const planFehlt = planWochenFehlen(weeks || []);
   const hinweis = [planLaedt ? "Der Wochenplan wird noch geladen, die Stunden können noch steigen." : "", tot ? "Leistungsnachweise nicht neu gelesen: Ob Abrufe fehlen, ist gerade nicht sicher." : ""].filter(Boolean).join(" ");
   // ohne den Plan ist « Alle Projekte bleiben bei den bestellten Stunden » nicht gemessen : kein Satz, keine Punkte, der Hinweis
   if (planFehlt) return <GanzUnten anker="projekte.lage" titel="Lage der Projekte" satz="Der Wochenplan ist nicht ganz gelesen."><PlanNichtGelesen weeks={weeks || []} /></GanzUnten>;
   const punkte = l.punkte.map((p) => ({ ...p, los: p.ziel === "register" ? register : () => { wache(); oeffnen(p.projekt); hin(p.ziel); } }));
   // seite:ein_block_1224 : un projet au-dessus de ses heures commandées dit déjà, avec le même geste (Nachtrag), son LV épuisé et ses heures sans position.
   const ueber = l.punkte.filter((p) => p.ton === "rot" && p.key === `${p.projekt}|mehr`).map((p) => p.projekt), deckt = ueber.length ? { lv_alarm: { ids: ueber.map((id) => `lv-ursache:${id}:`) }, stunden_ohne_lv: { ids: ueber.map((id) => `ohne-lv:${id}:`) } } : undefined;
-  return <ReicheTafel titel="Lage der Projekte" satz={l.satz} punkte={punkte} hinweis={hinweis} leer={l.punkte.length ? "" : "Hier ist gerade nichts zu tun."} anker="projekte.lage" deckt={deckt} />;
+  return <ReicheTafel titel="Lage der Projekte" satz={ohneProjekte ? LUECKE_TEXT : l.satz} punkte={punkte} hinweis={hinweis} leer={l.punkte.length || ohneProjekte ? "" : "Hier ist gerade nichts zu tun."} anker="projekte.lage" deckt={deckt} />;
 }

@@ -65,3 +65,7 @@ export function glatt(satz, o) {
 }
 /** Zuerst die eigenen Wörter der Firma, dann das allgemeine Ohr (gesprochen.js). */
 export function glattDann(satz, o) { const a = glatt(satz, o); let b = a; try { b = txt(schriftlich(a, woerterDerWelt(o.welt), o.kontext && o.kontext.drole)); } catch { /* bleibt a */ } return [...new Set([a, b])].filter((x) => x && x !== txt(satz) && !/^⇢/u.test(x)); }
+const ZEHN_ZWEITEILIG = /(^|[^\p{L}])(drei|vier|fünf|sech|sieb|acht|neun)\s+(zehn(?:t\p{L}{1,2})?)(?!\p{L})/giu, HUNDERT = /(^|[^\p{L}])(ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zwölf|fünfzehn)\s+(hundert)(?!\p{L})/giu, VON_BIS_MUND = /(^|\s)(von\s+)(\p{L}{3,})(\s+bis\s+(?:um\s+)?)(\p{L}{3,})(?!\p{L})/giu;
+/** Z0 26.12 : das Diktat zerlegt die Zahl (« acht und zwanzigster », « fünf zehnten », « sechs hundert »), die Mundart beugt die Uhrzeit (« von achte bis um sechse »). Nur zusammengefügt, sonst bleibt der Satz. */
+export const zahlGanz = (satz) => String(satz == null ? "" : satz).replace(ZAHL_ZWEITEILIG, (_, v, a, b) => `${v}${a}und${b}`).replace(ZEHN_ZWEITEILIG, (_, v, a, b) => `${v}${a}${b}`).replace(HUNDERT, (_, v, a, b) => `${v}${a}${b}`)
+  .replace(VON_BIS_MUND, (g, v, von, a, bis, b) => { const x = MUNDZAHL[a.toLowerCase()], y = MUNDZAHL[b.toLowerCase()]; return x && y ? `${v}${von}${x}${bis}${y} Uhr` : g; });

@@ -50,7 +50,7 @@ import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 // 07.10.2026 · Q5 — la logique PURE du fil attache au fait delegue.
-import { faktFadenEroeffnung } from "../../chat/faktFaden.js";
+import { faktFadenEroeffnung } from "../../chat/faktFaden.js"; import { useNichtGelesen } from "../../../lib/planUngelesenHook.js";
 // `KOORD_UEBER` vit chez la coordination depuis le 04.09 (« le décideur ou
 // plus haut ») : on cite la table, on n'en écrit pas une seconde.
 import { KOORD_UEBER } from "../logic.js";
@@ -520,6 +520,7 @@ export default function Entscheidungsfeld({
   const stand = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);
   const liste = useMemo(() => entscheidungenFuer(profil, welt), [profil, welt, stand]);   // eslint-disable-line react-hooks/exhaustive-deps
   const unterwegs = useMemo(() => fileUnterwegs(profil, welt), [profil, welt, stand]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const gefallen = useNichtGelesen();   // K7 26.12 : eine gefallene Lesung liefert hier [], nicht « stumm »
   const unvollstaendig = useMemo(() => zaehlerUnvollstaendig(profil, welt), [profil, welt]);   /* SUCHE-MODULE L5 : la recherche lit la file ENTIÈRE ; arrivée, elle ouvre le filtre où la carte vit. */ const suchQuellen = useMemo(() => entscheidungSuchQuellen({ faelle: liste, label: { text: tt, besitzer: (r) => tt(DROLE_LABEL[r] || r), schwere: (e) => (e.nichtGemessen ? tt("nicht gemessen") : e.schwere === "rot" ? tt("kritisch") : "") }, oeffnen: (k, e) => zuSchirm("entscheidungen", k, { extra: { stumm: !!e.nichtGemessen }, aktuelleView: "entscheidungen" }) }), [liste]);
 
   const zaehler = useMemo(() => ({
@@ -736,12 +737,12 @@ export default function Entscheidungsfeld({
           rassurant que si aucune source ne s'est tue. */}
       {sichtbar.length === 0
         ? (
-          <div className={`ef-leer${filter !== "stumm" && zaehler.stumm > 0 ? " ef-warn" : ""}`}>
+          <div className={`ef-leer${(filter !== "stumm" && zaehler.stumm > 0) || gefallen ? " ef-warn" : ""}`}>
             {filter === "stumm"
-              ? tt("Alle Quellen haben geantwortet.")
+              ? tt(gefallen ? "Gerade ist nicht alles geladen. Hier kann etwas fehlen." : "Alle Quellen haben geantwortet.")
               : filter !== "alle" && zaehler.alle > 0
                 ? `${tt("Hier steht nichts. Unter „Alle“:")} ${zaehler.alle}`
-              : zaehler.stumm > 0
+              : zaehler.stumm > 0 || gefallen
                 ? tt("Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.")
                 : tt("Nichts wartet auf eine Entscheidung — und jede Quelle hat geantwortet.")}
           </div>

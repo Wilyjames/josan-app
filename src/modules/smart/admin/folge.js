@@ -21,6 +21,7 @@ const REGELN = Object.freeze([
   [/^l2-fristen-glocken$/, "Fristen für Rückgabe, Kaution und Stellungnahme werden nicht gemeldet."],
   [/^(au-fehlt-server|n3-bg-frist|ma-fristen-glocken|dokumente-ablauf)$/, "Fristen und fehlende Dokumente der Mitarbeiter werden nicht gemeldet."],
   [/^dokumente-blob-nachzug$/, "Neue Dateien werden später abgelegt."],
+  [/^dateien-nacht$/, "Ältere Dateien bleiben länger in der Datenbank."],
   [/^s2-profil-austritt$/, "Konten ausgetretener Personen bleiben länger offen."],
   [/^(bestaetigung-ep-erinnern|planungsfall-offen-erinnern|l1-abgelehnt-ohne-ersatz)$/, "Offene Schichten und Absagen werden nicht angemahnt."],
   [/^abwesenheit-abgleich-server$/, "Wer abwesend ist, bleibt länger im Plan."],

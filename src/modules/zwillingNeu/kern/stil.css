@@ -35,7 +35,7 @@ html[data-theme=dark] .zn{--zn-grund:#07121d;--zn-flaeche:#0c1a28;--zn-kasten:#1
 .zn-faelle button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.625rem;align-items:center;width:100%;min-height:2.75rem;padding:.5rem 0;border:0;background:none;color:var(--zn-tinte);font:inherit;text-align:left;cursor:pointer}
 .zn-faelle b{display:block;font-size:var(--fs-md);font-weight:600;overflow-wrap:anywhere}.zn-faelle i{font-style:normal;color:var(--zn-leise)}
 .zn-hinweis{margin:0;padding:.625rem .75rem;border:1px dashed var(--zn-linie);border-radius:.625rem;font-size:var(--fs-sm);line-height:1.45;color:var(--zn-leise);overflow-wrap:anywhere}
-@container zn (max-width:34rem){.zn-karte{grid-template-columns:minmax(0,1fr);gap:.5rem}.zn-karte>.zn-knopf{width:100%}.zn-gruppe{grid-template-columns:auto minmax(0,1fr);gap:.375rem .75rem}.zn-gruppe>.zn-knopf{grid-column:1/-1}}
+@container zn (max-width:34rem){.zn-karte{grid-template-columns:minmax(0,1fr);gap:.5rem}.zn-karte>.zn-knopf{width:100%}.zn-gruppe{grid-template-columns:auto minmax(0,1fr);gap:.375rem .75rem}.zn-gruppe>.zn-knopf{grid-column:1/-1}.zn-gruppe>.zn-entscheidet{grid-column:2/-1;max-width:none;text-align:start}}
 @media(max-width:40rem){.zn{padding:.625rem;border-radius:.75rem}}
 .zn-mehrdazu{align-self:flex-start;min-height:2.75rem;margin:-.25rem 0 -.5rem;padding:0;border:0;background:none;color:var(--zn-blau);font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer}
 .zn-mehrdazu:focus-visible{outline:.125rem solid var(--zn-blau);outline-offset:.125rem}

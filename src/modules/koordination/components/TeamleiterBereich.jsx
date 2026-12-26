@@ -89,7 +89,7 @@ import BerichtLeser from "./BerichtLeser.jsx";
 // LA FILE. Deux règles de `lib/entscheidungen.js` lisent ces deux sources ; une
 // règle que personne n'alimente dirait « nicht gemessen » pour toujours, et ce
 // serait le défaut qu'elle vient de fermer, une marche plus haut.
-import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { KOORD_KEY } from "../repository.js"; import GeleseneZahl from "../../gemeinsam/GeleseneZahl.jsx"; import { glockeToast } from "../glockeVerdikt.js";   // T28 (12.11) : la panne n'est pas « rien »
+import { NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../../lib/audit/nkGelesen1226.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { KOORD_KEY } from "../repository.js"; import GeleseneZahl from "../../gemeinsam/GeleseneZahl.jsx"; import { glockeToast } from "../glockeVerdikt.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -1815,7 +1815,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   // ============================================================
   // `undefined` tant que la lecture n'a pas eu lieu : la file dira « nicht
   // gemessen », jamais zéro.
-  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });
   const nkOffen = useMemo(
     () => (nkQ.data === undefined ? null : nkOffeneSchritte(nkQ.data || [], { jetzt: new Date().toISOString() })),
     [nkQ.data]);

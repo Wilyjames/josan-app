@@ -26748,7 +26748,7 @@
    "lot": 3
   },
   {
-   "beleg": "src/modules/erfahrung/lageQuellen.js:31",
+   "beleg": "src/modules/erfahrung/lageQuellen.js:32",
    "text_de": "Import blockHatEinsatz aus lib/woche.js (gesperrte Datei) fuer baustellenDerWoche.",
    "marke": "Lohn — D-LOHN",
    "lot": 3

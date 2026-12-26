@@ -16,4 +16,8 @@ describe("fünf Fragen der Leitung", () => {
   });
   it.each([["das kennzeichen mit der hundert eins hinten welcher wagen is das nochmal", "⇢fz-f20 "], ["ich fahr morgen so um zwei nachmittags mal raus wo treff ich denn da überhaupt wen an", "⇢plan-f50 Wer arbeitet morgen um zwei nachmittags"], ["wo treffe ich heute jemanden an", "⇢plan-f50 Wer arbeitet heute"]])("Weg : %s", (q, soll) => { expect(alltagWeg(q, { drole: "chefin" }).startsWith(soll), alltagWeg(q, { drole: "chefin" })).toBe(true); });
   it("ein Durchschnitt ist nicht die Summe", () => { expect(alltagWeg("was machen wir denn so im schnitt im monat an umsatz dieses jahr", { drole: "chefin" })).not.toMatch(/^⇢wi-f31/u); });
+  it("ohne fertigen Monat steht die Zahl des laufenden da", () => {
+    const w = mit("statistikZahlen", { geld: new Proxy({}, { get: (_, k) => ({ erloes: String(k) === "monat:2026-12" ? 3 : 0, kosten: 0, gewinn: 0, posten: [], zeilen: [] }) }), stunden: {} });
+    expect(text(frag("chefin", "⇢wi-f35 Wie viel Umsatz im Schnitt pro Monat 2026?", w))).toMatch(/keinen Durchschnitt\. Bisher im Dezember 2026: 3,00\s€/u);
+  });
 });

@@ -10,7 +10,7 @@
 //  material, notation, anschläge). Accessible depuis le Baustellenkasten (modal)
 //  et comme vue autonome avec sélecteur de chantier pour les profils habilités.
 // ============================================================
-import { QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import "../postfachBreite.css";   /* HOTFIX 17.11 : toute la largeur, pas de boîte de 560 px (retour au style prévu) */
+import { QUELLE } from "../../../lib/planUngelesen.js"; import { LeereListeOderFehler } from "../../gemeinsam/LeereListeOderFehler.jsx"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import "../postfachBreite.css";   /* HOTFIX 17.11 : toute la largeur, pas de boîte de 560 px (retour au style prévu) */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
@@ -28,7 +28,7 @@ import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../..
 import { DROLE_LABEL, schreibRechteAktuell, darfSchreiben } from "../../../lib/roles.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { lnPostfachDatei, lnPapierErhaltenDarf, lnPapierOhnePlantagGilt, lnPapierOhnePlantagAblegen, LN_PAPIER_OHNE_PLANTAG, LN_PAPIER_SCHON_ERFASST } from "../../../lib/lnPapier.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
 import ContactActions from "../../../components/ContactActions.jsx"; import LohnSperrenBaustelle from "../../lohn/components/LohnSperrenBaustelle.jsx";   // QCM C10 (30.10.2026) : Lohnsperren je Baustelle, ohne Beträge
 import LnDateiVorschau from "../../ln/components/LnDrehAnsicht.jsx";   // HF22 : outil « LN drehen » (clé ln:drehen)
-import { NOTATION_KEY } from "../../notation/repository.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
+import { NOTATION_KEY } from "../../notation/repository.js"; import { NK_QK } from "../../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../../lib/audit/nkGelesen1226.js";   // EXT-04 · PF2
 import { stellungnahmenFuerBaustelle } from "../../notation/logic.js";
 import { ANSCHLAEGE_KEY, ANSCHLAEGE_QK } from "../../anschlaege/repository.js";
 // Bloc 8 — les messages du canal Sakra rattaches a cette Baustelle.
@@ -760,7 +760,7 @@ export default function BaustellenPostfach(props) {
   const week = kasten ? weeks[kasten.wi] : null;
 
   const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars();   // K4-NOTATION-BAU (ROT 6531963988 B2) : kein Riegel — der Server liefert ganz oder die Projektion
-  const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }) }); const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });   // PF2 : lecture seule
+  const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }) }); const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });   // PF2 : lecture seule
   const anschlaegeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => sGet(ANSCHLAEGE_KEY, { items: [] }) });
 
   const einsaetze = useMemo(() => (week ? weekEinsaetze(week) : []), [week]);
@@ -1440,9 +1440,9 @@ export default function BaustellenPostfach(props) {
                   {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
                   {dmit.length > 0 && <span className="wchip red">⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {dmit.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>}
                 </div>);})
-            : !manuelleRechnungen.length && <div className="fns">{kasten.rechnr
+            : !manuelleRechnungen.length && <LeereListeOderFehler quelle={["state:rechnreg", "state:finanzen"]} className="fns"><div className="fns">{kasten.rechnr
                 ? tt("Rechnungs-Nr. am Kasten hinterlegt — keine Registerzeile gefunden.")
-                : tt("Noch keine Rechnung zugeordnet.")}</div>}
+                : tt("Noch keine Rechnung zugeordnet.")}</div></LeereListeOderFehler>}
           {/* n°278 : les recettes saisies à la main — même bloc, même page. */}
           {manuelleRechnungen.map((r, i) => {
             const hk = reHerkunftFuer(r.nr);
@@ -1493,7 +1493,7 @@ export default function BaustellenPostfach(props) {
                       </button>))}
                   {canTank && kannSchreiben && <button aria-label={tt("Tankbeleg entfernen")} className="linkbtn" style={{ color: "var(--st-gefahr)" }} data-anker="kraftstoff-postfach-entfernen" title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
                 </div>))
-            : <div className="fns">{tt("Keine Tankbelege diesem Kasten zugeordnet.")}</div>}
+            : <LeereListeOderFehler quelle={["state:fuelreq", "state:tankbelegzuordnung"]} className="fns"><div className="fns">{tt("Keine Tankbelege diesem Kasten zugeordnet.")}</div></LeereListeOderFehler>}
         </Sec>
 
         {/* ---------- Material ---------- */}
@@ -1572,7 +1572,7 @@ export default function BaustellenPostfach(props) {
                       </div>)}
                   </div>))}
               </div>
-            : <div className="fns">{tt("Noch keine Fotos.")}</div>}
+            : <LeereListeOderFehler quelle={"state:baustellenfotos"} className="fns"><div className="fns">{tt("Noch keine Fotos.")}</div></LeereListeOderFehler>}
           {/* 04.09.2026, ronde 7 — le Papierkorb, replié, à l'endroit exact où
               la photo a disparu. Une corbeille qu'aucun écran ne liste est une
               pièce perdue avec une cérémonie en plus. */}

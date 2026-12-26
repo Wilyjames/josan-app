@@ -33,7 +33,7 @@
 //  Les styles vivent dans le bloc nommé « ANKER-D4-ENTSCHEIDUNGSSICHT » de
 //  `src/styles.js`, sur les jetons de P0 (`docs/DESIGN-PREMIUM.md`).
 // ============================================================
-import { tt } from "../../../i18n.js"; import { faktZeichen } from "../faktZeichen.js";
+import { tt } from "../../../i18n.js"; import { useNichtGelesen } from "../../../lib/planUngelesenHook.js"; import { faktZeichen } from "../faktZeichen.js";
 import { clean } from "../../../lib/format.js"; import { folgeVon, fristWorte, regelFuerKarte, titelJetzt, woherWorte } from "../../../lib/entscheidungKlar.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -217,6 +217,7 @@ export default function EntscheidungsSicht({
   zeigeStumm = true,
   minuten = null,
 }) {
+  const gefallen = useNichtGelesen();   // K7 26.12 : eine gefallene Lesung liefert hier [], nicht « stumm »
   if (!gelesen) {
     return (
       <div className="warnrow d4-warn" data-anker={ankerBasis ? `${ankerBasis}-ungelesen` : undefined}>
@@ -232,14 +233,14 @@ export default function EntscheidungsSicht({
     <>
       {fakten.length === 0
         ? (
-          <div className={`okrow${stummListe.length ? " d4-leer-warn" : ""}`}
+          <div className={`okrow${stummListe.length || gefallen ? " d4-leer-warn" : ""}`}
             data-anker={ankerBasis ? `${ankerBasis}-leer` : undefined}>
             {/* UN VIDE N'A LE DROIT DE SE DIRE RASSURANT QUE SI AUCUNE SOURCE
                 NE S'EST TUE. Le premier jet du champ de décision écrivait
                 « tout va bien » sur un monde dont toutes les sources se
                 taisaient ; le banc de chaîne de D1 l'a trouvé, et la leçon
                 vaut ici mot pour mot. */}
-            {stummListe.length
+            {stummListe.length || gefallen
               ? tt("Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.")
               : (clean(leerText) ? tt(leerText) : tt("Nichts wartet auf eine Entscheidung — und jede Quelle hat geantwortet."))}
           </div>

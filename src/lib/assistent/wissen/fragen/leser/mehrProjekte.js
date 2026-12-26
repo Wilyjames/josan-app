@@ -15,6 +15,7 @@ export const MEHR_PROJEKTE = {
     titel: "Überblick der Projekte", quelle: "Projekte (Zeitraum, Soll-Stunden) und Wochenplan (geleistete Stunden)", ansicht: "projekte", braucht: ["projekteListe", "plan"],
     leser(x) {
       const P = lebend(x.q.projekteListe.projekte), t = txt(x.f.text); if (!P.length) return satz("Es ist kein Projekt angelegt.", [], { ziel: PRO });
+      if (/#ohneauftrag/.test(`${t} ${txt(x.f.roh)}`)) { const l = P.filter((p) => { const b = am(p, "bis"); return (!b || b >= x.heute) && !(p.anrs || []).some((a) => txt(a)); }); return satz(l.length ? `Bei ${zahlWort(l.length, "Projekt", "Projekten")} ist keine Auftragsnummer eingetragen.` : "Bei allen laufenden und kommenden Projekten ist eine Auftragsnummer eingetragen.", l.map((p) => ({ text: `${projektName(p)}${txt(p.kunde) ? `, Kunde: ${txt(p.kunde)}` : ""}`, ziel: PRO })), { ziel: PRO, max: 30, grenze: "Projekte, die schon zu Ende sind, zählen hier nicht." }); }
       if (/^neu\b/.test(t)) {
         const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -30), bis: x.heute, wort: "In den letzten 30 Tagen" }, l = P.filter((p) => { const d = tagVon(p.angelegt); return d && d >= z.von && d <= z.bis; }).sort((a, b) => txt(b.angelegt).localeCompare(txt(a.angelegt))), ohne = P.filter((p) => !tagVon(p.angelegt)).length;
         if (ohne === P.length) return { gemessen: true, leer: true, kopf: "Bei keinem Projekt steht, wann es angelegt wurde.", zeilen: [], ziel: PRO, grenze: "Deshalb kann ich nicht sagen, welche neu sind." };

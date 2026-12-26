@@ -12923,7 +12923,7 @@
    "id": "koordination.entscheidungUebernehmen",
    "titre_de": "Entscheidung übernehmen (Aufgabe zum Fakt)",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:591",
     "src/modules/koordination/components/GfCockpit.jsx:1240",
     "src/modules/koordination/hooks.js:89",
     "src/modules/koordination/repository.js:397"
@@ -12953,7 +12953,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
+     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:610",
      "quoi": "entscheidung_uebernommen (logEreignis à l'écran)",
      "devrait": false
     },
@@ -12970,8 +12970,8 @@
    "id": "koordination.entscheidungDelegieren",
    "titre_de": "Entscheidung an eine Abteilung delegieren (mit Gesprächsfaden)",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:624",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:591",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:625",
     "src/modules/koordination/components/GfCockpit.jsx:1240",
     "src/modules/koordination/components/GfCockpit.jsx:1241",
     "src/modules/koordination/hooks.js:89",
@@ -13019,7 +13019,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
+     "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:610",
      "quoi": "entscheidung_delegiert",
      "devrait": false
     }
@@ -13030,7 +13030,7 @@
    "id": "koordination.entscheidungSchliessen",
    "titre_de": "Fakt mit Grund schließen",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:658",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:659",
     "src/modules/koordination/components/GfCockpit.jsx:1240",
     "src/modules/koordination/hooks.js:131",
     "src/modules/koordination/repository.js:1789"
@@ -24654,6 +24654,32 @@
    ],
    "raison": "« Rückgängig » des tâches, objectifs, rapports, décisions et reports : l'image d'avant se remet si rien n'a changé depuis (rueckweg1224.js)",
    "teil": "koordination"
+  },
+  {
+   "id": "bestaetigung.zusagenNachziehen",
+   "appels": [
+    "src/modules/bestaetigung/zusagenUmzug1226.js:45",
+    "src/modules/bestaetigung/zusagenUmzug1226.js:49",
+    "src/modules/bestaetigung/zusageFolgt1226.js:123"
+   ],
+   "raison": "le oui suit la personne à sa place neuve, ses retours et ses cas avec lui ; qui est sorti du plan reçoit sa cloche ; le geste et son Ablauf sont dans D6 (bestaetigung.zusagen.nachziehen)",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "bestaetigung.antwortenZuruecksetzen",
+   "appels": [
+    "src/modules/bestaetigung/zusagenUmzug1226.js:33"
+   ],
+   "raison": "« Rückgängig » d'une Zusage nachgetragen dans le Lohn-Monat : la réponse d'avant se remet si rien n'est arrivé depuis ; motif et Verlauf",
+   "teil": "bestdurch"
+  },
+  {
+   "id": "durchfuehrung.alleZuruecknehmen",
+   "appels": [
+    "src/modules/durchfuehrung/repository.js:633"
+   ],
+   "raison": "« Rückgängig » d'un constat en lot : seulement ce que ce geste a posé, un mois clos ou un constat changé reste ; inverse de durchfuehrung.alleDurchgefuehrt",
+   "teil": "bestdurch"
   }
  ],
  "nonEcritures": [
@@ -25264,6 +25290,14 @@
    ],
    "raison": "Map.delete (carte de travail des étapes du meilleur plan : un changement de véhicule d'une semaine à venir devient une tâche au Fuhrpark)",
    "teil": "einsatz"
+  },
+  {
+   "appels": [
+    "src/modules/bestaetigung/zusageFolgt1226.js:29",
+    "src/modules/durchfuehrung/absageTor1226.js:27"
+   ],
+   "raison": "Map.delete de la valeur forcée d'une clé, pour les bancs : aucune donnée",
+   "teil": "bestdurch"
   }
  ],
  "ecrans": [

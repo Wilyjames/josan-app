@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 592, via une aide : 1358, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 594, via une aide : 1369, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -477,6 +477,8 @@ src/__tests__/w2/s0x-korrektur-pglite.test.js
 src/__tests__/w4/antraege-kraftstoff-ma-pglite.test.js
 src/__tests__/w4/dateien-auslagern-1225-pglite.test.js
 src/__tests__/w4/dateien-lauf-1225-pglite.test.js
+src/__tests__/w4/dateien-leser-1226-pglite.test.js
+src/__tests__/w4/dateien-nacht-1226-pglite.test.js
 src/__tests__/w4/dateien-register-pglite.test.js
 src/__tests__/w4/dateien-stand-pglite.test.js
 src/__tests__/w4/dispo-praesenz-kanal-pglite.test.js
@@ -764,6 +766,7 @@ src/__tests__/c2-patchs-sql/f44-ereignis-frist-pglite.test.js
 src/__tests__/c2-patchs-sql/r33-ereignis-frist-tor-pglite.test.js
 src/__tests__/c2-plafonds-1223/alarm-vertretung-pglite.test.js
 src/__tests__/c2-plafonds-1223/fenster-server-pglite.test.js
+src/__tests__/c2-plafonds-1223/nachweis-glocke-gesundheit-pglite.test.js
 src/__tests__/c2-plafonds-1223/plafonds-pglite.test.js
 src/__tests__/c2-plan-fakten-1223/plan-fakten-gemerkt-pglite.test.js
 src/__tests__/c2-relecture-m/relecture-migrations-m-pglite.test.js
@@ -932,6 +935,7 @@ src/__tests__/k2-mein-zwilling-ma-1205/rechte-ma-pglite.test.js
 src/__tests__/k3-rechte-w3/pruefung-aufheben-recht-pglite.test.js
 src/__tests__/k3-w1h/plan-woche-gleichstand-pglite.test.js
 src/__tests__/k3-zuschlag/zuschlaege-recht-pglite.test.js
+src/__tests__/kein-40001-1226/kein-40001-pglite.test.js
 src/__tests__/ketten-medizin-1224/ketten-medizin-pglite.test.js
 src/__tests__/kollision-0311/schichten-nur-geaenderte-pglite.test.js
 src/__tests__/komm-12/alle-geburtstage-pglite.test.js
@@ -1309,6 +1313,9 @@ src/__tests__/s2/s2-profil-austritt-pglite.test.js
 src/__tests__/s2/s2-rechte-pglite.test.js
 src/__tests__/sakra-conf2-1122/sakra-conf2-projektion-pglite.test.js
 src/__tests__/sakra-grund-neutral-1122/sakra-grund-neutral-pglite.test.js
+src/__tests__/sakra-schreibt-1226/sakra-geburt-pglite.test.js
+src/__tests__/sakra-schreibt-1226/sakra-schreibt-pglite.test.js
+src/__tests__/sakra-schreibt-1226/sakra-zahl-pglite.test.js
 src/__tests__/sans-collision/sc1-ma-eigene-zeile-pglite.test.js
 src/__tests__/schalter/d2-egress.test.js
 src/__tests__/serveur-1224/ablauf-faecher-pglite.test.js
@@ -1377,6 +1384,7 @@ src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js
 src/__tests__/srv2-schnell2-1223/fassung-platz-einmal.test.js
 src/__tests__/srv2-schnell2-1223/fuenf-tabellen-klasse-1224.test.js
 src/__tests__/srv2-schnell2-1223/ich-komme-zurueck.test.js
+src/__tests__/srv2-schnell2-1223/ja-recht-zuerst-1224.test.js
 src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js
 src/__tests__/srv2-schnell2-1223/lese-sicht-eine-zeile.test.js
 src/__tests__/srv2-schnell2-1223/ln-mail-aus-koepfen.test.js
@@ -1473,6 +1481,7 @@ src/__tests__/team-t2k/anforderungen-fuite-pglite.test.js
 src/__tests__/team-t2k/anforderungen-pglite.test.js
 src/__tests__/team-t2k/zurueckziehen-genau-pglite.test.js
 src/__tests__/team-t2k/zwilling-team-1225-pglite.test.js
+src/__tests__/traeger-dazu-1226/traeger-dazu-pglite.test.js
 src/__tests__/u-roles-1111/r6-koordination-ein-rollenname-je-entscheid.test.js
 src/__tests__/uebung-1223/absage-einmal-server-pglite.test.js
 src/__tests__/ultra-uploads-1214/uploads-zwilling-pglite.test.js
@@ -1499,6 +1508,7 @@ src/__tests__/umzug-u8/u8-nachsenden-pglite.test.js
 src/__tests__/umzug-u8/u8-write-skew-pglite.test.js
 src/__tests__/umzug-u8/u8-zeilen-pglite.test.js
 src/__tests__/umzug/verlauf-seite-skalar-pglite.test.js
+src/__tests__/unbeantwortet-1226/unbeantwortet-pglite.test.js
 src/__tests__/urlaub-land-vertrag-1128/hausfeiertage-lesen-pglite.test.js
 src/__tests__/v2/v2f2-plansperre-geste-pglite.test.js
 src/__tests__/v3-f1/eskalation-traeger-pglite.test.js
@@ -1588,6 +1598,7 @@ src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-stopp-haelt-1223-pglite.test.js
 src/__tests__/zwilling-tag-vorbei-1224/tag-vorbei-nachholen-pglite.test.js
 src/__tests__/zwilling-tag-vorbei-1224/tag-vorbei-pglite.test.js
+src/data/__tests__/tabellen-klingel-1226-pglite.test.js
 src/lib/__tests__/adressen-server-1224-pglite.test.js
 src/lib/__tests__/alt-weg-1217-pglite.test.js
 src/lib/__tests__/frist-kunde-1224-pglite.test.js
@@ -1618,6 +1629,7 @@ src/lib/zwilling/__tests__/a16c-ausfuehren-marken-1204-pglite.test.js
 src/lib/zwilling/__tests__/a16c-inverse-gardes-1204-pglite.test.js
 src/lib/zwilling/__tests__/a16c-ordre-de-pose-1204-pglite.test.js
 src/lib/zwilling/__tests__/g6-inverse-gardes-1204-pglite.test.js
+src/lib/zwilling/__tests__/jumeau-files-lauf-1226-pglite.test.js
 src/lib/zwilling/__tests__/jumeau-katalog-waisen-1217-pglite.test.js
 src/lib/zwilling/__tests__/jumeau-motor-ids-1217-pglite.test.js
 src/lib/zwilling/__tests__/jumeau-server-1216-pglite.test.js
@@ -1690,6 +1702,7 @@ src/modules/abwesenheit/__tests__/fremd-maid-1218-pglite.test.js
 src/modules/anforderungen/__tests__/glocke-einspringen-1224-pglite.test.js
 src/modules/arbeitsunfall/__tests__/fix-au01-foto-nur-verbandbuch-pglite.test.js
 src/modules/arbeitsunfall/__tests__/t01-arbeitsunfall-pglite.test.js
+src/modules/arbeitsunfall/__tests__/unfall-eigene-buero-1226-pglite.test.js
 src/modules/assistent/__tests__/j3-ja-messung-baustelle-pglite.test.js
 src/modules/assistent/__tests__/kein-modell-netz-16.test.js
 src/modules/audit/__tests__/qm-vergleich-1224-pglite.test.js

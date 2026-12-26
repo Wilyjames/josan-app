@@ -28,7 +28,7 @@ function lage(week) {
 describe("LOT C · F10a — la Lage juge les leçons avec le client du chantier", () => {
   it("la leçon du client de la semaine « trifft » ; celle d'un Kasten storniert non", () => {
     const { erfahrungLage } = lage(WOCHE);
-    expect(erfahrungLage.baustellen).toEqual([{ name: "Aktivhausen", kunde: "Bahn Alpha" }]);
+    expect(erfahrungLage.baustellen.map(({ name, kunde }) => ({ name, kunde }))).toEqual([{ name: "Aktivhausen", kunde: "Bahn Alpha" }]);
     expect(erfahrungLage.lektionen.filter((l) => l.stand === "treffen").map((l) => l.text)).toEqual(["Alpha früh anrufen"]);
   });
   it("les noms de la semaine restent ce qu'ils étaient (Beifahrer) ; sans semaine : rien", () => {

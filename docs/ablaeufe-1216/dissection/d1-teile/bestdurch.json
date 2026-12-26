@@ -1742,6 +1742,9 @@
     }
   ],
   "techniques": [
+    {"id": "bestaetigung.zusagenNachziehen", "appels": ["src/modules/bestaetigung/zusagenUmzug1226.js:45", "src/modules/bestaetigung/zusagenUmzug1226.js:49", "src/modules/bestaetigung/zusageFolgt1226.js:123"], "raison": "le oui suit la personne à sa place neuve, ses retours et ses cas avec lui ; qui est sorti du plan reçoit sa cloche ; le geste et son Ablauf sont dans D6 (bestaetigung.zusagen.nachziehen)"},
+    {"id": "bestaetigung.antwortenZuruecksetzen", "appels": ["src/modules/bestaetigung/zusagenUmzug1226.js:33"], "raison": "« Rückgängig » d'une Zusage nachgetragen dans le Lohn-Monat : la réponse d'avant se remet si rien n'est arrivé depuis ; motif et Verlauf"},
+    {"id": "durchfuehrung.alleZuruecknehmen", "appels": ["src/modules/durchfuehrung/repository.js:633"], "raison": "« Rückgängig » d'un constat en lot : seulement ce que ce geste a posé, un mois clos ou un constat changé reste ; inverse de durchfuehrung.alleDurchgefuehrt"},
     {
       "id": "bestaetigung.uhrzeitMarkeQuittieren",
       "appels": [
@@ -1812,6 +1815,7 @@
     }
   ],
   "nonEcritures": [
+    {"appels": ["src/modules/bestaetigung/zusageFolgt1226.js:29", "src/modules/durchfuehrung/absageTor1226.js:27"], "raison": "Map.delete de la valeur forcée d'une clé, pour les bancs : aucune donnée"},
     {
       "appels": [
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:383",

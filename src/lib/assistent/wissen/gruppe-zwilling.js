@@ -33,7 +33,7 @@ import { meinZwillingAn } from "../../../modules/tagesbericht/schalter.js";
 import { VORRAT_STANDARD } from "../../../modules/tagesbericht/vorrat.js";
 import { kettenLage, kettenSchritteWartend } from "../../ketten/ketteKompass.js";
 import { SCHRITT_WORT } from "../../../modules/ketten/wortlaut.js";
-import { lektionenFuerLage, baustellenDerWoche } from "../../../modules/erfahrung/lageQuellen.js";
+import { lektionenFuerLage, baustellenDerWoche } from "../../../modules/erfahrung/lageQuellen.js"; import { lehreOrte } from "../../smart/erfahrungSaetze.js";
 import { bilanzZeitraeume, bilanzDerWoche } from "../../smart/bilanzWoche.js"; import { vorausblickZusatz, teilweiseText, ablaufZeile } from "./vorausblickVoll.js";   // Z1 josan:voll_handeln_1213 (AUS : rien de plus)
 
 // ------------------------------------------------------------
@@ -309,11 +309,11 @@ export function leseErfahrung(p, welt) {
   const n = woerter(p.text).join(" ");
   const genannt = liste(orte).filter((b) => { const name = woerter(typeof b === "string" ? b : b && b.name).join(" "); return name && n.includes(name); });
   if (genannt.length) orte = genannt;
-  const treffer = lektionenFuerLage(lehren, { baustellen: orte }) || [];
-  const menu = new Set(ansichtenVon(p.drole) || []);
+  // 26.12 : derselbe Tag, dieselben Baustellen und derselbe Knopf wie in der Lage (hier fiel der Knopf oft auf die Lage selbst zurück)
+  const heute = heuteVon(welt), treffer = lektionenFuerLage(lehren, { baustellen: orte, ...(heute ? { heute } : {}), erlaubt: ansichtenVon(p.drole) || [] }) || [];
   const zeile = (l) => ({
-    text: `${txt(l.text)}${l.baustelle ? ` · ${l.baustelle}` : ""}${l.stand === "unklar" ? ` · gilt vielleicht${l.fehlt.length ? ` (unbekannt: ${l.fehlt.join(", ")})` : ""}` : ""}`,
-    ziel: l.ziel && l.ziel.view && menu.has(l.ziel.view) ? l.ziel : LAGE,
+    text: `${txt(l.text)}${l.baustelle ? ` · ${lehreOrte(l)}` : ""}${l.stand === "unklar" ? ` · gilt vielleicht${l.fehlt.length ? ` (unbekannt: ${l.fehlt.join(", ")})` : ""}` : ""}`,
+    ziel: l.ziel && l.ziel.view ? l.ziel : LAGE,
   });
   const sicher = treffer.filter((l) => l.stand === "treffen");
   if (p.ueberblick) return antwort(sicher.length ? `Erfahrung: ${zahlWort(sicher.length, "Lehre gilt", "Lehren gelten")} diese Woche` : "Erfahrung: keine Lehre für diese Woche", sicher.slice(0, 3).map(zeile), { ziel: LAGE });

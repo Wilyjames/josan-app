@@ -14,6 +14,8 @@ export const MA_OHNE = Object.freeze({
   lnunterschrift: ["Den Leistungsnachweis unterschreibt der Kunde oder seine Aufsicht auf der Baustelle.", "Wer das an dem Tag ist, steht nicht in deinem Plan. Frag den Sakra."],
   stundenpdf: ["Eine Datei oder einen Ausdruck deiner Stunden mache ich hier nicht.", "Du siehst deine Stunden im Bereich „Stunden“. Einen Stundennachweis auf Papier oder als PDF bekommst du vom Büro."],
   fremdnachweis: ["Die Nachweise und Scheine von Kollegen siehst du hier nicht, nur deine eigenen.", "Ohne gültigen Schein arbeitet niemand am Gleis. Sag es dem Sakra, bevor ihr anfangt."],
+  uebersetzung: ["Ein Dokument in deine Sprache übersetzen kann ich nicht.", "Unterschreib erst, wenn du es verstanden hast. Das Büro hilft dir."],
+  gestempelt: ["Wer sich heute vor Ort gemeldet hat, siehst du hier nicht.", "Das Büro sieht es."],
   tankstelle: ["Welche Tankstellen deine Tankkarte nehmen, steht nicht in der App.", "Der Fuhrpark kann es dir sagen."],
   buchpflicht: ["Wann genau ein Eintrag im Bautagebuch Pflicht ist, steht nicht in der App.", "Fällt eine Schicht aus, schreib den Grund kurz auf. Das hilft später bei Fragen des Kunden."],
   sperrzeit: ["Welche Strecke wie lange gesperrt ist, steht nicht in deinem Plan.", "Verlass dich nur auf die Sicherungsaufsicht vor Ort. Ins Gleis geht ihr erst, wenn sie es freigibt."],
@@ -54,6 +56,8 @@ export function maFrageNeu(s0) {
   if (/(?:^|\s)(?:mein\p{L}*|ich|der|die)\s.*(?:knie|hand|fuß|arm|finger|bein|rücken|kopf|schnitt|verletz\p{L}*|umgeknickt).*(?:festgehalten|notiert|aufgeschrieben|irgendwo drin|gemeldet steht)/u.test(s) && fragt) return "ma-f47";
   if (fragt && /(?:^|\s)(?:kollege\p{L}*|der \p{L}+|die \p{L}+|er|sie|bruno|max|jeder|alle)(?=\s)/u.test(s) && /(?:^|\s)(?:hat|haben|hot|besitzt)\s(?:\S+\s){0,6}(?:gültig\p{L}*\s)(?:\S+\s){0,2}(?:schein\p{L}*|nachweis\p{L}*|ausweis|führerschein|lehrgang|unterweisung)(?=\s)/u.test(s) && !/(?:^|\s)(?:ich|mein\p{L}*|mir|krank\p{L}*)(?=\s)/u.test(s)) return "fremdnachweis";
   if (/^ (?:sag mal )?hat (?:der|die|unser) \p{L}+ (?:überhaupt|eigentlich|schon|denn|auch)? ?(?:die|den|eine?n?|das) (?:\p{L}+ )?(?:unterweisung|schein|lehrgang|ausbildung|führerschein|kranschein|nachweis)(?= )/u.test(s)) return "fremdnachweis";
+  if (/(?:unterschreib|dokument|vertrag|unterweisung|zettel)/u.test(s) && /(?:auf|in|ins) (?:polnisch|türkisch|rumänisch|englisch|französisch|russisch|arabisch|kroatisch|bulgarisch|ukrainisch|meiner sprache|meine sprache)/u.test(s) && !/^ (?:schreib|sag) (?:dem|der)/u.test(s)) return "uebersetzung";
+  if (/(?:^| )(?:wer|welcher)(?= ).*(?:noch nicht|schon|nicht) (?:ein)?gestempelt/u.test(s)) return "gestempelt";
   if (/^ (?:wo|welche tankstelle\p{L}*|an welcher|bei welcher) .*(?:tanken|tankstelle\p{L}*)(?= )/u.test(s) && /tankkarte|karte|nähe|hier/u.test(s) && !/beleg|quittung/u.test(s)) return "tankstelle";
   if (/^ (?:muss|soll|darf) (?:ich|man|wir) .*(?:bautagebuch|tagebuch)(?= )/u.test(s)) return "buchpflicht";
   if (fragt && /(?:^|\s)(?:strecke|gleis\p{L}*|abschnitt|bahnlinie|linie)(?=\s)/u.test(s) && /(?:^|\s)(?:gesperrt|sperrpause|sperrung|streckensperrung|zu)(?=\s)/u.test(s) && /(?:^|\s)(?:bis wann|wie lange|von wann|ab wann|welche strecke|welches gleis|wann)(?=\s)/u.test(s) && !/(?:^|\s)(?:unfall|zug kommt|nicht gesperrt|trotzdem|arbeiten wir|fange|fangen|schicht)(?=\s)/u.test(s)) return "sperrzeit";

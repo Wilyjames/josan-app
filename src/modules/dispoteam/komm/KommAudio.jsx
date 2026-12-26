@@ -2,7 +2,7 @@
 // Mêmes composants que l'ancien Dispo-Team (audio/AudioAufnahme, audio/AudioBlase : prise, réécoute, envoi, lecture
 // depuis le Storage par getFile). Pendant la prise, la barre couvre la ligne de saisie (kommAudio.css), comme l'ancien
 // panneau cachait la saisie (nimmtAuf).
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
 import { BlaseAnsicht } from "../audio/AudioBlase.jsx";
 import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";   // 18.11 lenteur : pièce AFFICHÉE au montage (perf:datei_ansicht_merken, AUS = getFile tel quel)
@@ -11,7 +11,11 @@ import { umschalten, springen, naechsteGeschwindigkeit, geschwindigkeitSetzen, b
 import { audioStilEinhaengen } from "../audio/audioStil.js";
 import { abspielUrl, urlFreigeben } from "./abspielQuelle.js";
 import { tt } from "../../../i18n.js";
+import { dataUrlZuBlob } from "../../../lib/data-url.js"; import { alsTextAn } from "../../chat/sprache/alsText1226.js"; import SpracheText from "../../maTeamB1/SpracheText.jsx"; import { chatFensterDa } from "../../wilyChat1225/post.js";
 import "./kommAudio.css";
+
+/** 26.12 (ZWILLING-SMART-4, chat:sprache_als_text_1226, AUS) : was mit dem mitgeschriebenen Text einer empfangenen Nachricht geschehen kann (« Wily damit beauftragen ») ; null : nur lesen. */
+export const TonZuWily = createContext(null);
 
 export function KommAudioAufnahme({ onAufnahme }) {
   const [phase, setPhase] = useState("bereit");
@@ -34,7 +38,7 @@ export function KommAudioBlase({ audio, ladeDatei = dateiFuerAnsicht }) {
   const [spielt, setSpielt] = useState(false);
   const [positionMs, setPositionMs] = useState(0);
   const [tempo, setTempo] = useState(1);
-  const [el, setEl] = useState(null);
+  const [el, setEl] = useState(null), zuWily = useContext(TonZuWily);
   const dauerMs = Number(audio && audio.dauerMs) || 0;
   const datei = !dateiId || !welleOk ? null : geladen.key === dateiId ? geladen.datei : undefined;
 
@@ -60,6 +64,7 @@ export function KommAudioBlase({ audio, ladeDatei = dateiFuerAnsicht }) {
         onSpringen={(a) => { if (el) setPositionMs(Math.round(springen(el, a, dauerMs) * 1000)); }}
         onTempo={() => setTempo(naechsteGeschwindigkeit(tempo))} />
       {datei && datei.url ? <audio ref={setEl} src={datei.url} preload="metadata" hidden /> : null}
+      {zustand === "bereit" && alsTextAn() ? <SpracheText id={dateiId} tt={tt} repo={{ ton: async (id) => { const b = dataUrlZuBlob((await ladeDatei(id)).data); if (!b) throw new Error("Ton nicht lesbar"); return b; } }} onWily={zuWily && chatFensterDa() ? zuWily : null} buero /> : null}
     </div>
   );
 }

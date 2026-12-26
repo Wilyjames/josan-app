@@ -3,7 +3,7 @@
 //  und kommen erst mit laden(). Er sagt nur, WAS gemeint ist (Klasse und Sicherheit) ; Namen, Tage und Zahlen kommen aus dem gesagten Satz (marken1225.js) ;
 //  Rechte, Karten und « Ja » bleiben hinter ihm (src/modules/assistent/trainiert1225.js). Neu üben : node scripts/wily-trainiert-1225/ueben.mjs
 // ============================================================
-import { worte, merkmale } from "./merkmale1225.js"; import { marken, auftragSatz, frageZeigen, tafel, EHRLICH } from "./marken1225.js"; import { GLEICH } from "./gleich1225.js";
+import { worte, merkmale } from "./merkmale1225.js"; import { marken, auftragSatz, frageZeigen, tafel, EHRLICH, xRuf } from "./marken1225.js"; import { GLEICH } from "./gleich1225.js";
 export { tafel };
 export const SCHWELLEN = Object.freeze({ gilt: 0.7, abstand: 0.3, knopf: 0.08, frag: 0.25 });
 let M = null;
@@ -35,7 +35,7 @@ export function trainiert(satz, { drole = null, woerter = null, klar = null, daz
   for (const x of L) {
     if (x.id === "nix" || x.sicher < 0.04) continue;
     if (/^[a-z]+-f\d+$/u.test(x.id)) aus.push({ id: x.id, art: "frage", sicher: x.sicher, ...frage(x, m, roh, drole) });
-    else if (EHRLICH.test(x.id)) { if (M.satz[x.c]) aus.push({ id: x.id, art: "frage", sicher: x.sicher, satz: frageZeigen(M.satz[x.c], m), ...(drole && x.id.startsWith("w:") ? { ruf: `⇢koo-f7 ${x.id.slice(2)}` } : {}) }); }
+    else if (EHRLICH.test(x.id)) { if (M.satz[x.c]) aus.push({ id: x.id, art: "frage", sicher: x.sicher, satz: frageZeigen(M.satz[x.c], m), ...(drole && x.id.startsWith("w:") ? { ruf: `⇢koo-f7 ${x.id.slice(2)}` } : drole && xRuf(x.id, roh) ? { ruf: xRuf(x.id, roh) } : {}) }); }
     else {
       // COORD 25.12 : die Karte liest den gesagten Satz selbst (« ⇢g:<Karte> … », handelnBuero.js) ; der saubere Satz oder der Titel ist nur, was der Mensch sieht
       /* K7 : `zu` kennt den ganzen Satz (amtZu1225.js), den liest die Karte sicherer als den gesagten */

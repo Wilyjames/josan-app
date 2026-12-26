@@ -5,6 +5,7 @@
 //   · un lieu ou un nom abrégé devient le mot entier seulement si un seul mot de la maison commence ainsi : jamais deviné ;
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
+import { merk } from "./lauf1226.js";   // Z2 26.12
 import { wochenWort } from "./wochenWort1225.js";
 import { mitZeitstueck, nameMitZeit } from "./wissen/fragen/zeitStueck1225.js";
 import { katalogFest } from "./katalogWort1225.js"; import { freieFrage, eigeneFrage, geglaettet } from "./freieSaetze1225.js"; import { satzKern } from "./satzKern1225.js"; import { lohnKurzFrage } from "./gesprochenLohnKurz1224.js"; import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
@@ -373,12 +374,14 @@ function zusammen(text, woerter) {
   return t;
 }
 /** S1 25.12 : Mundart → Schriftdeutsch, dann der Kern des Satzes. Ein Satz des Katalogs und ein Auftrag bleiben, wie sie sind. Auch der Faktenraum liest diesen Satz : was in der Klammer stand, darf keine Zeit setzen. */
-export function reinerSatz(roh, woerter = null) {
+export function reinerSatz(roh, woerter = null) { return merk("rein", [roh, woerter], () => reinerSatzLesen(roh, woerter)); }
+function reinerSatzLesen(roh, woerter) {
   const text = wochenWort(roh), t = String(text == null ? "" : text); if (!t.trim() || t.startsWith("⇢") || KATALOGSATZ().has(flach(t).replace(/[^a-z0-9]+/g, " ").trim())) return text;
   const m = zusammen(geglaettet(t, woerter), woerter); return BEFEHL.test(` ${flach(m).replace(/[^a-z0-9]+/g, " ").trim()} `) && !/\?/.test(m) && !/^\s*ich (?:möchte|will|habe|hätte) (?:gern\w* )?(?:wissen|gewusst)/iu.test(m) ? m : satzKern(m, woerter);
 }
 /** Les règles d'abord ; puis le sujet lu par idées (themaWahl1224.js) quand il est sûr : aucune règle n'a parlé, ou elle n'a fait que recopier la phrase. Un ordre n'est jamais lu ici. */
-export function schriftlich(gesagt0, woerter = null, drole = null) { const s = schriftlichFrei(gesagt0, woerter, drole); return drole ? katalogFest(gesagt0, s, drole) : s; }   // S5 25.12 : der Satz des Katalogs, Wort für Wort, bleibt in seinem Bereich
+export function schriftlich(gesagt0, woerter = null, drole = null) { return merk("schriftlich", [gesagt0, woerter, drole], () => schriftlichEinmal(gesagt0, woerter, drole)); }
+function schriftlichEinmal(gesagt0, woerter, drole) { const s = schriftlichFrei(gesagt0, woerter, drole); return drole ? katalogFest(gesagt0, s, drole) : s; }   // S5 25.12 : der Satz des Katalogs, Wort für Wort, bleibt in seinem Bereich
 function schriftlichFrei(gesagt0, woerter = null, drole = null) {
   let text = String(wochenWort(gesagt0) ?? "").replace(/(^|\s)sicherungs\s+(aufsicht|posten)(?!\p{L})/giu, "$1Sicherungs$2");   // « einundfünfzigste Kalenderwoche » → KW 51
   if (/^⇢[a-z]+-f\d+ /.test(String(text || ""))) return text;   // A5 25.12 : schon gelesen ; ein zweites Mal gelesen bekam « ⇢unt-f2 doppelt … » eine andere Frage davor

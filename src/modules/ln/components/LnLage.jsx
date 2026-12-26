@@ -3,9 +3,9 @@ import { useMemo } from "react";
 import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import { faelleZahl } from "../../../lib/entscheidungZeilen.js";   // Chef, 23.12, 23:05 : tout en bas de la page, fermée
 import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx"; import { erster } from "../../gemeinsam/info/info.js";
 import { lnLage } from "../lnLage1223.js";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { useNichtGelesen } from "../../../lib/planUngelesenHook.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 
-const FRIST = 3000;
+const FRIST = 3000, QUELLEN = ["state:ln", "state:lnanfragen"];
 /** L'onglet s'ouvre, puis la ligne du jour : dépliée si elle est pliée, sous les yeux. La personne touche la page : on n'insiste pas. */
 function lnZeigen(ziel, onSeg, doc = document) {
   if (!ziel || !ziel.seg) return; onSeg(ziel.seg);
@@ -19,8 +19,9 @@ function lnZeigen(ziel, onSeg, doc = document) {
   setTimeout(such, 0);
 }
 export default function LnLage({ liste, file, gelesen, onSeg }) {
-  const l = useMemo(() => lnLage({ liste, file, gelesen }), [liste, file, gelesen]);
-  if (!l) return null;
+  const roh = useMemo(() => lnLage({ liste, file, gelesen }), [liste, file, gelesen]), gefallen = useNichtGelesen(QUELLEN);
+  if (!roh) return null;
+  const l = gefallen ? { ...roh, satz: LUECKE_TEXT, punkte: [], deckt: undefined, menue: [] } : roh;   // K7 26.12 : « 20 fehlen » war nicht gelesen, nicht gezählt
   return (
     <GanzUnten anker="ln.lage-zuerst" satz={l.satz} zahl={l.punkte.length} faelle={faelleZahl(l.punkte)} zuerst={erster(l.punkte)} deckt={l.deckt} menue={l.menue}><section className="ln-lage">
       <p data-testid="ln-lage-satz"><b>{tt(l.satz)}</b></p>

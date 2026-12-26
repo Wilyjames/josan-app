@@ -31,7 +31,7 @@ import { plausibilitaet, plausiUmfeldAus } from "../../kraftstoff/plausibilitaet
 import { lvCockpitStand } from "../../projekte/lvCockpit.js";
 import { bereichName } from "../../verlauf/bereiche.js";
 import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
-import { kundeEntscheidung } from "../../../lib/kunden.js";
+import { kundeEntscheidung } from "../../../lib/kunden.js"; import { lehreOrte } from "../../../lib/smart/erfahrungSaetze.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const L = (v) => (Array.isArray(v) ? v : []);
@@ -421,7 +421,7 @@ function seitGestern(k, f) {
 /** Les leçons gardées qui valent pour les chantiers de la semaine : la liste que la Lage compte déjà (`lektionen` de la coque). */
 function lektionen(k) {
   if (!Array.isArray(k.lektionen)) return null;
-  return mehrzahl(k.lektionen.filter((x) => x && x.stand === "treffen" && (k.profil !== "lnb" || x.bereich === "ln")).map((x) => satz(x.baustelle, x.text)), "info");
+  return mehrzahl(k.lektionen.filter((x) => x && x.stand === "treffen" && (k.profil !== "lnb" || [x.bereich, ...(x.bereiche || [])].includes("ln"))).map((x) => satz(lehreOrte(x), x.text)), "info");
 }
 
 /** Clients au plan des sept derniers jours et des quatorze prochains, sans modèle de Leistungsnachweis choisi (la règle de la LN, `kundeEntscheidung`). */

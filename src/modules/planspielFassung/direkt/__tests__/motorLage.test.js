@@ -16,5 +16,5 @@ describe('Lage der Motoren', () => {
     const l = mandatLage({ u }, { wann: (s) => 'Di ' + s.von, um: '10:00' }); voll(l); expect(l).toMatchObject({ was: '8,5 Std. dieser Woche sind noch nicht besetzt', wen: '2 Schichten · Nord, Süd', bis: 'bis Di 1: die erste Schicht', warum: 'Es fehlt ein Bahnerder.', folge: 'Ohne diese Schritte bleiben 8,5 Std. offen. Auch mit ihnen fehlen noch 0,5 Std.', tun: 'Zwei Personen einteilen', wer: 'Einsatzleitung' })
     voll(mandatLage({ u: { satz: 's', minuten: { offen: 0 } } })); expect(mandatLage(null)).toBeNull()
   })
-  it('beide kommen im Teil an', async () => { const { K, schlecht } = await spiele([teil]); expect(schlecht).toEqual([]); voll(K.MOTTEIL.ziel.ergebnis.woche.lage); expect(K.MOTTEIL.plan.ergebnis.krise.lage).toMatchObject({ was: K.MOTTEIL.plan.ergebnis.krise.titel, tun: '1 Fahrzeug wechselt (in 3 Schichten)' }) })
+  it('beide kommen im Teil an', async () => { const { K, schlecht } = await spiele([teil]); expect(schlecht).toEqual([]); voll(K.MOTTEIL.ziel.ergebnis.woche.lage); expect(K.MOTTEIL.plan.ergebnis.krise.lage).toMatchObject({ was: K.MOTTEIL.plan.ergebnis.krise.titel, tun: '1 Fahrzeug würde wechseln (in 3 Schichten)' }) })
 })

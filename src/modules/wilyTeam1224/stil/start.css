@@ -22,7 +22,7 @@
 #wily-faden .wtm-blatt{position:relative;flex:none;margin:0;padding:.9rem max(1.25rem,calc(var(--wtm-luft) + .25rem)) 0;border-radius:1.875rem 1.875rem 0 0;background:var(--wtm-blatt);box-shadow:0 -1.1rem 2.75rem -1.1rem #02080f8c}
 #wily-faden .wtm-blatt::before{content:"";position:absolute;left:0;right:0;top:0;height:1.875rem;border-top:.094rem solid #d9be7c;border-radius:1.875rem 1.875rem 0 0;-webkit-mask:linear-gradient(90deg,transparent 3%,#000 26%,#000 74%,transparent 97%);mask:linear-gradient(90deg,transparent 3%,#000 26%,#000 74%,transparent 97%);pointer-events:none}
 #wily-faden .wtm-blatt h3{margin:0;font-size:var(--wtm-13);font-weight:600;line-height:1.3;letter-spacing:-.005em;color:var(--wtm-blass)}
-#wily-faden .wtm-bsp{position:relative;display:flex;align-items:center;gap:.875rem;width:100%;min-height:3.25rem;margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--wtm-16);font-weight:550;line-height:1.25;letter-spacing:-.012em;color:var(--wtm-tinte);text-align:left;cursor:pointer}
+#wily-faden .wtm-bsp{position:relative;display:flex;align-items:center;gap:.875rem;width:100%;min-height:3.25rem;margin:0;padding:.5rem 0;box-sizing:border-box;border:0;background:none;font:inherit;font-size:var(--wtm-16);font-weight:550;line-height:1.25;letter-spacing:-.012em;color:var(--wtm-tinte);text-align:left;cursor:pointer}
 #wily-faden .wtm-bsp+.wtm-bsp::before{content:"";position:absolute;top:0;left:2.25rem;right:0;height:1px;background:var(--wtm-haar)}
 #wily-faden .wtm-bsp>span{flex:1 1 0;min-width:0}
 #wily-faden .wtm-bsp>svg{flex:none;display:block;width:1.375rem;height:1.375rem;color:var(--wtm-gold)}

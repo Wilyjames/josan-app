@@ -4,7 +4,7 @@
 //  le Provider est monté dans main.jsx, rien d'autre ne change.
 // ============================================================
 import { QueryClient } from "@tanstack/react-query"; import { geteiltVergessen, geteiltAnGlocke } from "./leseGeteilt.js";   // LOT M (11.11) : les lectures partagées suivent le compte et la cloche
-import { leseBremseVergessen } from "./leseBremse.js"; import { kanalAnschliessen } from "../lib/lesefehlerKanal.js";   // T44 I2 : une requête tombée est nommée dans « Quelle fehlt » (fehler:lesefehler_kanal, AUS : rien)
+import { leseBremseVergessen } from "./leseBremse.js"; import { leseTuerEinsetzen } from "./leseTuer1226.js"; import { kanalAnschliessen } from "../lib/lesefehlerKanal.js";   // T44 I2 : une requête tombée est nommée dans « Quelle fehlt » (fehler:lesefehler_kanal, AUS : rien)
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -30,7 +30,7 @@ export const queryClient = new QueryClient({
       retry: 0,
     },
   },
-}); geteiltAnGlocke(queryClient); kanalAnschliessen(queryClient);
+}); geteiltAnGlocke(queryClient); leseTuerEinsetzen(queryClient); kanalAnschliessen(queryClient);   // K7 26.12 : gefallen ohne Kopie → isError, nie eine erfundene leere Liste (fehler:lese_tuer_1226, AUS : wie vorher)
 
 // ============================================================
 //  26.10.2026 · W2 A04 — LE CACHE APPARTIENT À UNE IDENTITÉ.

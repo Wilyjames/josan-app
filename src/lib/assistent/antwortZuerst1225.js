@@ -16,8 +16,10 @@ const FRAGE = new RegExp(`^${ANREDE}(?:(?:(?:auf|bis|seit|ab|in|an|bei|für|mit|
 
 /** Fragt der Satz etwas ? (Er kann trotzdem einen Schirm verlangen : « Kannst du den Plan öffnen? ») */
 export const istFrage = (satz) => { const s = String(satz == null ? "" : satz).trim(); return FRAGE.test(s) || ZEIG_FRAGE.test(s) || /\?\s*$/u.test(s); };
+/** « Kannst du zu Nummer 1 ein Dossier anlegen? » : die höfliche Bitte öffnet das Dossier wie « Leg … an » (Z1 26.12). */
+const DOSSIER_BITTE = /^(?:(?:hallo|wily|bitte)[\s,]+)*(?:kannste|(?:kannst|könntest|würdest|magst)\s+du|(?:können|könnten|würden)\s+sie)\s.*\bdossier\s+(?:\S+\s+){0,4}?(?:an|er|auf)?(?:legen|öffnen|machen|stellen)\s*[?.!]*$/iu;
 /** Verlangt die Person einen Schirm ? */
-export const willSchirm = (satz) => { const s = String(satz == null ? "" : satz).trim(); return !!s && (AUF.test(s) || HIN.test(s) || (ZEIG.test(s) && !ZEIG_FRAGE.test(s))); };
+export const willSchirm = (satz) => { const s = String(satz == null ? "" : satz).trim(); return !!s && (DOSSIER_BITTE.test(s) || AUF.test(s) || HIN.test(s) || (ZEIG.test(s) && !ZEIG_FRAGE.test(s))); };
 /** Darf sich nach diesen Worten ein Schirm von selbst öffnen ? `gesagt` : die Sätze der Person, der eigene zuerst (der umgeschriebene Satz der App zählt nicht mit). */
 export const schirmVonSelbst = (...gesagt) => { const l = gesagt.map((s) => String(s == null ? "" : s).trim()).filter(Boolean), eigen = l[0]; return !!eigen && !eigen.startsWith("⇢") && (willSchirm(eigen) || !istFrage(eigen)); };
 /** « Hat Enno seinen Urlaub schon genehmigt bekommen » bekam die Karte « Antrag entscheiden ». Ein Satz, der so anfängt, fragt ; mit einem zweiten Teil (« …, dann … », « … : … ») liest ihn wie bisher der Auftrag. */

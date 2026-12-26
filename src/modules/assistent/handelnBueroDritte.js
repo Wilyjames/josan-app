@@ -189,7 +189,7 @@ const koord = async () => (await import("../koordination/repository.js")).koordi
 export const LESEN_DRITTE = Object.freeze({
   fahrtVorschlaege: async () => { const { FAHRG_VORSCHLAG_KEY } = await import("../fahrgemeinschaft/repository.js"); const { sGetStand } = await import("../../lib/storage.js"); const x = await sGetStand(FAHRG_VORSCHLAG_KEY, null); return !x || x.gefallen ? null : Array.isArray((x.wert || {}).vorschlaege) ? x.wert.vorschlaege : []; },
   koordination: async (drole) => { const s = await (await koord()).uebersicht({ drole }); return s && !s.leseFehler ? s : null; },
-  abweichungen: async () => (await import("../../lib/audit/nichtkonformitaeten.js")).nichtkonformitaetenRepository.liste(),
+  abweichungen: async () => (await import("../../lib/audit/nkGelesen1226.js")).nkListeGelesen().catch(() => null),
   gruppen: async () => (await chat()).meine(), kandidaten: async (g) => (await chat()).kandidaten(g),
   konten: async () => { const r = await (await import("../../lib/adminTuer.js")).adminAufruf({ action: "list" }); return r && Array.isArray(r.profiles) ? r.profiles : null; },
 });

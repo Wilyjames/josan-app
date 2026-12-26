@@ -37,7 +37,8 @@ const ROH = {
 // 24.12 (COORD) : les deux ensemble, « glocken-rest-geregelt » (007100) et « ks-schaetz-waechter » (008400) ; avant : f273876b78322b37 et 9d7ba87512067202
 // 25.12 (Z1) : « zwilling-nacht » (015900) ; avant : bd1a7d526b84b719 et d7304ab7cf00ea75
 // 25.12 (FONCTIONS-1) : quatre tâches de plus, « tagesbericht-frist-erinnern » (019200), « zwilling-ersatz » (016200), « zwilling-geprueft-weg » (017800), « zwilling-vorwarnung » (019100) ; avant : cb2347aca7d7f81b et 581ad27f1621d277
-const AUS_SHA = { lu: "162768e4b6322161", ohneJobs: "f89c67068c5d0ab3" };
+// 26.12 (LOTS-RESTES) : « dateien-nacht » (20261226010300, K7) ; avant : 162768e4b6322161 et f89c67068c5d0ab3
+const AUS_SHA = { lu: "a6f09b46172a8472", ohneJobs: "e6b4e89817b277a4" };
 const sichtbar = (html) => html.replace(/<[^>]*>/g, " ");   // le texte seul : les attributs data-* gardent l'id, c'est voulu
 
 describe("clé AUS : l'écran à l'octet", () => {

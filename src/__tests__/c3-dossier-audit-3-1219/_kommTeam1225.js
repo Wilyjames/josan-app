@@ -96,6 +96,10 @@ export const KOMM_1225 = Object.freeze([
   Object.freeze(["(onAnheften && !m.event) || onWily) &&", "(onAnheften && !m.event)) &&"]),
   Object.freeze(["{onWily && kannWily(m, mein) && <button type=\"button\" className=\"mi\" onClick={() => { onWily(m); onReaktMenu(); }} data-anker=\"team.wily-beauftragen\"><JosanMarke />{tt(\"Wily damit beauftragen\")}</button>}", ""]),
   Object.freeze([" onWily={nurLesen ? null : wilyBeauftragen}", ""]),
+  // 26.12 (ZWILLING-SMART-4, chat:sprache_als_text_1226) : le texte d'une Sprachnachricht va à Wily par ce contexte ; la bulle elle-même ne change pas
+  Object.freeze([", TonZuWily } from \"./KommAudio.jsx\"", " } from \"./KommAudio.jsx\""]),
+  Object.freeze(["<TonZuWily.Provider value={onWily && !mein ? (text) => onWily({ ...m, roh: {}, text }) : null}>", ""]),
+  Object.freeze(["<KommAudioBlase audio={m.roh.audio} />}</TonZuWily.Provider>", "<KommAudioBlase audio={m.roh.audio} />}"]),
   // Team à côté de la ville (JUMEAU-2, zwilling:team_1225) ; sans faden, comme avant
   Object.freeze([", faden: fadenVonAussen = \"\" }) {", " }) {"]),
   Object.freeze(["fadenVonAussen (JUMEAU-2, 25.12, zwilling:team_1225) : Team steht neben der Stadt und zeigt gleich diesen Faden ; ", ""]),

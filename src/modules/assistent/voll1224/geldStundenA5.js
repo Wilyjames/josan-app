@@ -1,5 +1,6 @@
 // WILY HANDELN (A5, 25.12.2026) — vier Aufträge des Lohns, die der Schirm schon kann : eine Ist-Zeit oder Pause korrigieren, die Ist-Zeiten einer Woche freigeben, einen Vorschuss eintragen, einen Vorschuss löschen.
 // Jede Tür ist die des Moduls (Zeiterfassung, Anträge) : sie prüft das Recht, den abgeschlossenen Monat und ob inzwischen jemand anderes etwas geändert hat. Nichts geschieht ohne « Ja ».
+import { abzugTeil, monatPasst } from "./abzugMonat1226.js";
 import { txt, klein, nein, stand, kwIm, rufNeu, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { eine, euro, betragIm, monatText, kurz, wer, tagWort } from "./geldHilfe.js";
 import { berlinTag, berlinTagPlus, isoDay, dayDate } from "../../../lib/dates.js";
@@ -98,8 +99,9 @@ export async function vorNeuLesen(o) {
   if (b > 5000) return { zeilen, halt: "Das ist ein ungewöhnlich hoher Vorschuss. Bitte prüf den Betrag." }; const alle = await vorschuesse(o); if (!alle) return { zeilen, halt: VOR_NICHT };
   const l = seine(alle, p.person).filter(lebend), warten = l.filter((a) => ["beantragt", "kollege", "pruefung", "rueckfrage"].includes(a.status)); if (warten.length) return { zeilen: [...zeilen, ["Wartet auf Antwort", warten.map((a) => euro(a.betrag)).join(", ")]], halt: `Von ${p.person.name} wartet schon ein Antrag. Das geht: Genehmige den Vorschuss von ${p.person.name}` };
   const bar = /\bbar\b/iu.test(o.satz), tag = tagVorbei(o.satz, o.jetzt) || berlinTag(o.jetzt), grund = `Vom Büro eingetragen${bar ? `, bar ausgezahlt am ${tagWort(tag)}` : ""}`, gleich = l.find((a) => cent(a.betrag) === cent(b) && a.status === "genehmigt");
-  return { zeilen: [...zeilen, ["Betrag", euro(b)], ["Notiz", grund]], offen: [...(gleich ? [`Achtung: Ein Vorschuss über ${euro(b)} vom ${wannText(gleich)} steht schon drin.`] : []), "Wily überweist kein Geld. Der Betrag wird später vom Lohn abgezogen.", `${p.person.name} bekommt eine Nachricht.`],
-    schritt: { porte: STUNDEN_TUER.VOR, args: { ruf: `wily-${rufNeu()}`, maId: p.person.maId, name: p.person.name, betrag: b, grund, ...wer(o) }, text: `Einen Vorschuss von ${euro(b)} für ${p.person.name} eintragen und genehmigen` } };
+  const ab = abzugTeil(o.satz, o.jetzt), mp = ab && monatPasst(ab, (await import("../../antraege/logic.js")).abzugFaelligkeit(o.jetzt.toISOString()).slice(0, 7), "Abzug im"); if (mp && mp.halt) return { zeilen: [...zeilen, ["Betrag", euro(b)]], halt: mp.halt };   // S1 26.12 : « Abzug im Februar » (abzugMonat1226.js)
+  return { zeilen: [...zeilen, ["Betrag", euro(b)], ...(mp ? [["Abzug vom Lohn", monatText(mp.monat)]] : []), ["Notiz", grund]], offen: [...(gleich ? [`Achtung: Ein Vorschuss über ${euro(b)} vom ${wannText(gleich)} steht schon drin.`] : []), "Wily überweist kein Geld. Der Betrag wird später vom Lohn abgezogen.", `${p.person.name} bekommt eine Nachricht.`],
+    schritt: { porte: STUNDEN_TUER.VOR, args: { ruf: `wily-${rufNeu()}`, maId: p.person.maId, name: p.person.name, betrag: b, grund, ...(mp ? { abzugMonat: mp.monat } : {}), ...wer(o) }, text: `Einen Vorschuss von ${euro(b)} für ${p.person.name} eintragen und genehmigen${mp ? `, Abzug im Lohn ${monatText(mp.monat)}` : ""}` } };
 }
 async function vorWegLesen(o) {
   if (!(await darfVor(o.kontext.drole))) return { halt: "Einen Vorschuss löscht die Lohnbuchhaltung oder die Geschäftsführung." }; const p = eine(o.satz, o, { muss: "Von wem? Zum Beispiel: Lösch den Vorschuss von Max Muster: doppelt eingetragen" }); if (p.halt) return p;
@@ -140,11 +142,11 @@ export const stundenTueren = () => ({
     const l = ((ergebnis && ergebnis.neu) || []).map((i) => liste[i]).filter(Boolean); if (!l.length) return nein("nichts", "Hier ist nichts zurückzunehmen."); const R = await zbRepo(); let n = 0, letzter = "";
     for (const z of l) { try { await R.istSetzen({ sid: z.sid, tag: z.tag, person: z.person, ort: z.ort, von: z.von, bis: z.bis, pause: z.pause, abgleich: z.abgleich || "offen", planNetto: z.planNetto, akteur: von || profil, rolle: profil, kanal: "lohn", grund: RUECKNAHME, langBestaetigt: true, erwartet: { von: z.von, bis: z.bis, pause: z.pause } }); n += 1; } catch (e) { letzter = fehler(e); } } return n === l.length ? { ok: true } : nein("teilweise", `${n} von ${l.length} sind wieder offen. ${letzter}`);
   },
-  [STUNDEN_TUER.VOR]: async ({ ruf, maId, name, betrag, grund, profil } = {}) => {
+  [STUNDEN_TUER.VOR]: async ({ ruf, maId, name, betrag, grund, abzugMonat = null, profil } = {}) => {
     if (!(await darfVor(profil))) return nein("recht", "Einen Vorschuss trägt die Lohnbuchhaltung oder die Geschäftsführung ein."); const R = await antragRepo(); let a;
     try { a = await R.antragStellen({ typ: "vorschuss", id: ruf, mitarbeiterId: maId, name, betrag, grund, schichtRef: null, zielMitarbeiterId: null, dateiId: null, fname: null }); } catch (e) { return nein("abgelehnt", fehler(e)); }
     if (a.id !== ruf) return nein("schon_da", "Ein gleicher Antrag ist gerade eben schon eingegangen. Es wurde kein zweiter eingetragen."); if (a.status === "genehmigt") return { ok: true, neu: false, id: a.id };
-    try { const r = await R.antragBearbeiten({ id: a.id, status: "genehmigt", notiz: "", bearbeitetVon: profil }); return { ok: true, neu: true, id: a.id, am: (r && r.updatedAt) || null }; } catch (e) { return { ok: true, neu: true, id: a.id, hinweis: `Eingetragen, aber noch nicht genehmigt: ${fehler(e)}` }; }
+    try { const r = await R.antragBearbeiten({ id: a.id, status: "genehmigt", notiz: "", bearbeitetVon: profil, ...(abzugMonat ? { abzugMonat } : {}) }); return { ok: true, neu: true, id: a.id, am: (r && r.updatedAt) || null }; } catch (e) { return { ok: true, neu: true, id: a.id, hinweis: `Eingetragen, aber noch nicht genehmigt: ${fehler(e)}` }; }
   },
   vorschussEintragenZurueck: async ({ profil, ergebnis } = {}) => {
     if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen."); const l = await vorschuesse(null), a = l && l.find((x) => x && x.id === ergebnis.id); if (!l) return nein("nicht_gelesen", VOR_NICHT); if (!a || a.geloescht) return { ok: true, hinweis: "Der Eintrag ist schon weg." };

@@ -19,11 +19,11 @@
 import { wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { nichtkonformitaetenRepository, NK_QK, erklaerungenFuer } from "../../../lib/audit/nichtkonformitaeten.js";
+import { nichtkonformitaetenRepository, NK_QK, erklaerungenFuer } from "../../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../../lib/audit/nkGelesen1226.js";
 
 export default function MaNkErklaerungen({ me = null, toast = null, nurLesen = false }) {
   const qc = useQueryClient();
-  const q = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const q = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });
   const [text, setText] = useState({});
   const [laeuft, setLaeuft] = useState("");
   const [refus, setRefus] = useState("");

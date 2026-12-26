@@ -20,7 +20,7 @@ export const smartSaetze = ({ B: b, Z }, B = ganz(b)) => [
   // Dossier
   B(`welche dossiers (?:sind|gibt es|haben wir|habe ich)(?: gerade| noch| schon)*( offen| aufgeschoben| erledigt| abgeschlossen)?|wie viele dossiers (?:sind|gibt es|haben wir|habe ich)(?: gerade| noch| schon)*( offen| aufgeschoben| erledigt| abgeschlossen)?`, Z("sm-f1", "$1$2")),
   B(`(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)?(?: die| meine| alle| unsere)?( offenen| aufgeschobenen| erledigten)? dossiers`, Z("sm-f1", "$1")),
-  B(`(?:leg|lege|eröffne|mach|mache|erstell|erstelle)(?: mir)?(?: bitte)? ein(?: neues)? dossier(?: .+)?`, Z("sm-f7", "dossieranlegen")),
+  B(`(?:leg|lege|eröffne|mach|mache|erstell|erstelle)(?: mir)?(?: bitte)? ein(?: neues)? dossier(?: .+)?|wie (?:leg|lege|eröffne|mache|erstelle|öffne|bekomme) ich ein(?: neues)? dossier(?: an| auf)?|wie (?:legt|eröffnet|macht|erstellt) man ein(?: neues)? dossier(?: an| auf)?|kann ich ein(?: neues)? dossier (?:anlegen|eröffnen|erstellen)`, Z("sm-f7", "dossieranlegen")),
   // Wörterbuch
   B(`welche (?:wörter|worte|begriffe|abkürzungen|spitznamen) kennst du|(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)? (?:das|unser) wörterbuch(?: der firma)?|was steht im wörterbuch(?: der firma)?`, Z("sm-f2", "")),
   B(`(?:merk|merke) dir(?: bitte)? (?:das wort|den namen|die abkürzung|den begriff) .+|(?:nimm|trag|trage|schreib|schreibe) .+ (?:ins|in das) wörterbuch(?: auf| ein)?`, Z("sm-f7", "wortmerken")),

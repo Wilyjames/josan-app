@@ -41,7 +41,7 @@ import { berlinDatum, isoTageLesbar } from "../../../lib/dates.js";
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
   NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, nkFehlendeSchritte, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
-} from "../../../lib/audit/nichtkonformitaeten.js";
+} from "../../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../../lib/audit/nkGelesen1226.js";
 import { NK_BEREICH } from "../rechte.js"; import { nkHinzeigen } from "../nkHinzeigen1225.js"; import HierWennNah from "../../../components/loesen/HierWennNah.jsx";
 import { stilEinsetzen as nkInfoZielStil } from "./nkInfoZielStil.js";   // M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ », posée dans <head> (aucun fichier de plus dans dist/assets)
 import { nkVerantwortlichArg } from "../../../lib/audit/nkMassnahmeMa.js"; import { fixGros3An, verantwortlichNachId } from "../../../lib/fixGros31208.js";   // L7 v2 (C38) : la cloche au Mitarbeiter responsable (clé AUS) · M3 08.12 gros-3 n°6/n°44 (projekte:fix_gros3_1208, AUS = comme avant)
@@ -138,7 +138,7 @@ export default function NkRegister({
 }) {
   useInsertionEffect(() => { nkInfoZielStil(); }, []);   // M3.css-cibles-2 (12.11.2026, wagon W5c) : posée avant la mise en page, une seule fois (patron de gemeinsam/ModulSuche.jsx)
   const qc = useQueryClient();
-  const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
+  const frage = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });
   const [filter, setFilter] = useState("offen");
   const [panel, setPanel] = useState(() => (vorlageSehen() ? { geste: "erfassen", vorlage: vorlageSehen() } : null)); useEffect(vorlageWeg, []);     // { geste, id, massnahmeId }
   const [refus, setRefus] = useState(null);

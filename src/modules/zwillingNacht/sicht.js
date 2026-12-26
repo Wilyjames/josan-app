@@ -4,6 +4,7 @@
 //  du calcul. Les pannes qui n'ouvrent rien ne font pas de ligne : elles sont comptées dans la phrase du bas.
 // ============================================================
 import { stundenText } from "../v2/kern/zeit.js";
+import { ohneMedizin } from "../einsatzsteuerung/besterPlan/ungeprueft1226.js";
 
 const L = (v) => (Array.isArray(v) ? v : []), txt = (v) => (v == null ? "" : String(v)).trim();
 export const ZUSTAND_WORT = Object.freeze({ bereit: "Ersatzplan bereit", hand: "Von Hand zu regeln", teil: "Teillösung", ohne: "Keine Lösung" });
@@ -31,7 +32,7 @@ export function probeSicht(probe, { name = () => "", fahrzeug = () => "", haus =
   const teile = [g.person ? `${g.person} ${g.person === 1 ? "Person" : "Personen"}` : "", g.fahrzeug ? `${g.fahrzeug} ${g.fahrzeug === 1 ? "Fahrzeug" : "Fahrzeuge"}` : "", g.haus ? `${g.haus} ${g.haus === 1 ? "Unterkunft" : "Unterkünfte"}` : ""].filter(Boolean);
   const mehr = [n ? `Durchgespielt: ${teile.join(", ")}.` : "", probe.zahl.ruhig ? `${probe.zahl.ruhig === 1 ? "1 Ausfall öffnet" : `${probe.zahl.ruhig} Ausfälle öffnen`} keine Schicht.` : "",
     L(probe.ohneRechnung).length ? `${probe.ohneRechnung.length === 1 ? "1 Ausfall ließ" : `${probe.ohneRechnung.length} Ausfälle ließen`} sich nicht rechnen.` : "",
-    L(probe.nichtGelesen).length ? `Nicht gelesen: ${probe.nichtGelesen.join(", ")}.` : ""].filter(Boolean);
+    ohneMedizin(probe.nichtGelesen).length ? `Nicht gelesen: ${ohneMedizin(probe.nichtGelesen).join(", ")}.` : ""].filter(Boolean);
   return { satz: probe.satz, tag: probe.tag, zeilen, fuss: mehr.join(" ") };
 }
 

@@ -4,7 +4,6 @@
 //  deuxième moteur ; les heures et le titre sont ceux du moteur, mot pour mot.
 // ============================================================
 import { funktionsName } from "../../../lib/funktionen.js";
-import { planUngeprueftAn } from "./schalter.js";
 const L = (x) => (Array.isArray(x) ? x : []);
 const txt = (x) => (x == null ? "" : String(x)).trim();
 const gross = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
@@ -135,7 +134,7 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
   // Ein Teil abgewählt (24.12., Fahrzeug allein gespielt) : was nur zu den abgewählten Schritten gehört, wird keine Aufgabe ; Titel und « Warum » sagen, was wirklich übernommen wird.
   const raus = (s) => aus.has(s.nr) || weg.has(s.nr), teil = sicht.schritte.some(raus), wo = (t) => (/„[^“]+“, [^:]*\d{4}, \d\d:\d\d–\d\d:\d\d/.exec(t) || [""])[0], bleibtWo = new Set(sicht.schritte.filter((s) => !raus(s)).map((s) => wo(s.text)).filter(Boolean)), menschen = new Set([...je.values()].flatMap((e) => e.personen.map((p) => p.name))), autos = new Set([...[...je.values()].filter((e) => e.fahrzeug).map((e) => e.fahrzeug.id), ...[...spaeterFz.values()].map((x) => x.s.fahrzeugId)]);
   const gehoert = (h) => !teil || (h.profil === "unterkunft" || /^Zuerst die Abwesenheit/.test(h.text) ? menschen.size > 0 : !wo(h.text) || bleibtWo.has(wo(h.text)));
-  const titel = teil ? [menschen.size && `${menschen.size} ${menschen.size === 1 ? "Person springt" : "Personen springen"} ein`, autos.size && `${autos.size} ${autos.size === 1 ? "Fahrzeug wechselt" : "Fahrzeuge wechseln"}`].filter(Boolean).join(", ") || sicht.titel : sicht.titel;
+  const titel = teil ? [menschen.size && `${menschen.size} ${menschen.size === 1 ? "Person könnte" : "Personen könnten"} einspringen`, autos.size && `${autos.size} ${autos.size === 1 ? "Fahrzeug würde" : "Fahrzeuge würden"} wechseln`].filter(Boolean).join(", ") || sicht.titel : sicht.titel;
   for (const h of sicht.fehlt) if (PROFILE.includes(h.profil) && gehoert(h)) offen.push({ profil: h.profil, text: (fuerWen && /^Zuerst die Abwesenheit eintragen/.test(h.text) ? fuerWen : h.text).replace(/\.$/, "") });   // la feuille met elle-même le point
   const schichten = [...je.values()].filter((s) => s.personen.length || s.fahrzeug), da = new Set(schichten.map((s) => s.id));
   const bleibt = offen.filter((x) => !Array.isArray(x.ids) || x.ids.some((i) => da.has(i)));   // rien d'annoncé pour une Schicht qui ne part pas
@@ -162,15 +161,5 @@ export function ohneFunktionSicht(posten, { heute = heuteBerlin(), kommend = fal
   return { zahl: l.length, satz: `${l.length === 1 ? "1 Schicht hat" : `${l.length} Schichten haben`} ${kommend ? "in dieser Woche" : "ab heute"} niemanden und keine Funktion. Erst die Funktion eintragen, dann kann die App sie besetzen.`,
     zeilen: l.map((p) => [p.datum ? tag(p.datum) : "", txt(p.uhrzeit), txt(p.baustelle) || "ohne Titel"].filter(Boolean).join(" · ")) };
 }
-/**
- *  26.12.2026 · Was der Rechner nicht prüfen konnte, steht neben der Zahl : ohne Dokumente hält er eine Schicht für besetzt, der ein Nachweis fehlt.
- *  Die medizinischen allein (nachweise1226.js) : ihr eigener Satz. → "" | Satz
- */
-export const MEDIZIN_QUELLE = "Medizinische Nachweise";
-const NACHWEIS_QUELLEN = ["Qualifikationen", "Mitarbeiter-Dokumente", "Schulungen"];
-export function ohneNachweise(V) {
-  if (!planUngeprueftAn() || !V || V.gelesen !== true) return "";
-  const fehlt = L(V.nichtGelesen).map(txt);
-  return fehlt.some((q) => NACHWEIS_QUELLEN.includes(q)) ? "Ohne Nachweise gerechnet. Es können mehr Stunden offen sein."
-    : fehlt.includes(MEDIZIN_QUELLE) ? "Medizinische Nachweise sind nicht geprüft. Es können mehr Stunden offen sein." : "";
-}
+// Was der Rechner nicht prüfen konnte, als Satz neben der Zahl : ungeprueft1226.js
+export { MEDIZIN_QUELLE, ohneMedizin, ohneNachweise } from "./ungeprueft1226.js";

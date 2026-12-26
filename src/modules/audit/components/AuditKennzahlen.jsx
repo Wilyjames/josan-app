@@ -24,7 +24,7 @@ import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js";
 import { koordinationRepository } from "../../koordination/repository.js";
 import { lnRepository } from "../../ln/repository.js";
 import { lnDeckungAus, vorschlaegeAus } from "../../kennzahlenSchirm/quellen1221.jsx";
-import { nichtkonformitaetenRepository as REGISTER, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";
+import { NK_QK } from "../../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../../lib/audit/nkGelesen1226.js";
 import { auditMappeRepository, AUDIT_MAPPE_KEY } from "../../../data/repositories/auditMappe.js";
 import { kennzahlZeile, paketLaeufeAus, parcoursKennzahlen, qmZeitraum } from "../parcours.js";
 
@@ -65,7 +65,7 @@ export function KennzahlenListe({ bericht, art = "amp", gesucht = false }) {
 /** La carte de la QM-Übersicht : les quatre-vingt-dix derniers jours du
  *  registre. Une lecture qui n'a pas répondu se dit. */
 export default function AuditKennzahlenKarte({ jetzt = null }) {
-  const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
+  const frage = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });
   const zeitraum = useMemo(() => qmZeitraum(jetzt ? String(jetzt).slice(0, 10) : null), [jetzt]);
   const nks = frage.isError ? null : (Array.isArray(frage.data) ? frage.data : null);
   // N6 24.12 : Leistungsnachweise und vertagte oder abgelehnte Vorschläge stehen in der App ; die Karte holt sie selbst, zweimal wenn nötig.

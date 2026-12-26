@@ -926,7 +926,7 @@ function lektionenFuer(welt, kontext) {
     const r = lehrenFuer({ lehren: welt.lehren, bereich, kontext });
     if (r == null) continue;
     gelesen = true;
-    const ziel = { view: LEHRE_ZIEL[bereich] || null, anker: "erfahrung.lehren" };
+    const ziel = { view: LEHRE_ZIEL[bereich] || null, anker: bereich === "plan" ? "planung.lehren" : "erfahrung.lehren" };
     for (const t of r.treffen) {
       eintraege.push(eintrag("Lektion gilt hier", {
         namen: [bereich, txt(t.lehre && t.lehre.text)].filter(Boolean), ziel }));

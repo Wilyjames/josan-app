@@ -94,7 +94,7 @@ async function mitCors(req: Request, behandeln: (req: Request) => Promise<Respon
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
-const FUNKTION_VERSION = "wily-hoeren 2026-12-25.3";
+const FUNKTION_VERSION = "wily-hoeren 2026-12-26.1";
 const MODELL = "@cf/openai/whisper-large-v3-turbo";
 const TAKT = 16_000, MAX_S = 30, KOPF = 44;
 const KOERPER_MAX = Math.ceil((KOPF + (MAX_S + 1) * TAKT * 2) / 3) * 4 + 16 * 1024;
@@ -164,7 +164,9 @@ export function auspacken(b: Uint8Array, werte: number): Uint8Array | null {
   return aus;
 }
 const zuBase64 = (b: Uint8Array): string => { let s = ""; for (let i = 0; i < b.length; i += 8190) s += btoa(String.fromCharCode(...b.subarray(i, i + 8190))); return s; };
-const FACH = "Wily, wer arbeitet morgen? Wo arbeite ich heute? Baustelle, Schicht, Sakra, Sicherungsposten, Bahnerder, Bahnübergangsposten, Sperrpause, Leistungsnachweis, Kalenderwoche, Urlaub, Krankmeldung, Vorschuss, Lohnabrechnung, Überstunden, Unterkunft, Tankbeleg.";
+//  26.12. : dazu die häufigsten kurzen Sätze der Mitarbeiter. Gemessen mit demselben Modell, französischer Klang im Baustellenlärm : 2 → 12 von 24 Sätzen richtig (« Ich habe getankt », « Ich will den Tankbeleg hochladen ») ; die Fragen des Büros bleiben gleich.
+//  Die Reihenfolge zählt : der letzte Satz zieht am stärksten, darum steht « krank » nie am Ende. Reines Rauschen wird damit leichter zu einem Satz : siehe `guete`.
+const FACH = "Wily, wer arbeitet morgen? Ich bin krank. Ich habe getankt. Ich möchte Urlaub. Es fehlt Material. Ich hatte einen Unfall. Das Auto ist kaputt. Ich komme zu spät. Ich bin heute krank. Ich kann morgen nicht kommen. Ich bestätige meine Schicht. Ich brauche neue Handschuhe. Ich brauche einen Vorschuss. Ich will den Tankbeleg hochladen. Ich will einen Schaden melden. Baustelle, Sakra, Sicherungsposten, Bahnerder, Bahnübergangsposten, Sperrpause, Leistungsnachweis, Kalenderwoche, Krankmeldung, Lohnabrechnung, Überstunden, Unterkunft.";
 /** Whisper liest nur die letzten 224 Stücke : die Namen bekommen 500 Zeichen, die Wörter des Berufs den Rest. */
 export function schreibhilfe(namen: unknown): string {
   const aus: string[] = []; let n = 0;
@@ -180,6 +182,11 @@ export function textPutzen(roh: unknown, hilfe = ""): string {
   const t = String(roh ?? "").replace(/\s+/g, " ").trim();
   if (!/[\p{L}\d]/u.test(t) || STILLE.test(t) || (t.length > 60 && hilfe.includes(t))) return "";
   return t.slice(0, 2000);
+}
+/** Wie sicher sich Whisper war : der Mittelwert über alle Stücke (0 : ganz sicher, unter -1 : geraten) ; null, wenn der Dienst nichts dazu sagt. */
+export function guete(segmente: unknown): number | null {
+  let s = 0, n = 0; for (const x of Array.isArray(segmente) ? segmente : []) { const p = Number((x as any)?.avg_logprob), l = Math.max(1, String((x as any)?.text ?? "").length); if ((x as any)?.avg_logprob == null || !Number.isFinite(p)) continue; s += p * l; n += l; }
+  return n ? Math.round((s / n) * 100) / 100 : null;
 }
 // ---- /hoeren:rein
 
@@ -237,7 +244,9 @@ const behandeln = async (req: Request): Promise<Response> => {
     console.log("wily-hoeren", JSON.stringify({ v: FUNKTION_VERSION, sekunden: Math.round(sekunden * 10) / 10, neuronen: verbraucht, status: a.status }));
     if (a.status === 429) return json({ error: "Kontingent erreicht" }, 429);
     if (a.status !== 200 || !a.daten?.result) return json({ error: "Zuhören nicht erreichbar" }, 502);
-    return json({ text: textPutzen(a.daten.result.text, hilfe), sprache: spracheKurz(a.daten.result.transcription_info?.language) || null, sekunden: Math.round(sekunden * 10) / 10, neuronen: verbraucht });
+    const sicher = guete(a.daten.result.segments);
+    return json({ text: sicher !== null && sicher < -1 ? "" : textPutzen(a.daten.result.text, hilfe),   // unter -1 geraten : aus Rauschen würde ein Satz der Hilfe
+       sprache: spracheKurz(a.daten.result.transcription_info?.language) || null, sekunden: Math.round(sekunden * 10) / 10, neuronen: verbraucht, ...(sicher === null ? {} : { guete: sicher }) });
   } catch (e) {
     console.error("wily-hoeren error:", String((e as Error)?.name || "Fehler"));   // nur der Name, nie ein Inhalt
     return json({ error: "Fehler beim Zuhören" }, 500);

@@ -65,7 +65,7 @@ export function mitarbeiterAlphabetisch(mitarbeiter = []) {
 /** Complète les Stammdaten avec les clients standard. Les Mitarbeiter
  *  viennent de la base, et d'elle seule. */
 export function mitStandardStammdaten(sd = {}) {
-  const kunden = [...new Set([...KUNDEN_STANDARD, ...((sd && sd.kunden) || [])].map(clean).filter(Boolean))];
+  const kunden = [...new Set([...KUNDEN_STANDARD, ...((sd && sd.kunden) || [])].map((k) => clean(k && typeof k === "object" ? k.name : k)).filter(Boolean))];
   return { ...(sd || {}), kunden,
     mitarbeiter: mitarbeiterAlphabetisch((sd && sd.mitarbeiter) || []) };
 }

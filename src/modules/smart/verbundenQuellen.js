@@ -34,7 +34,7 @@ export const QUELLEN = Object.freeze([
   { id: "ketten", key: ["ketten"], kv: "state:ketten", views: ["plan", "entscheidungen"], fuer: ["ketten"],
     lies: () => import("../../lib/ketten/repository.js").then((m) => m.kettenRepository.liste()), gibt: (d) => ({ ketten: arr(d) }) },
   { id: "nk", key: ["nichtkonformitaeten"], kv: "state:nichtkonformitaeten", views: ["abweichungen", "qmcockpit"], fuer: ["nichtkonformitaeten"],
-    lies: () => import("../../lib/audit/nichtkonformitaeten.js").then((m) => m.nichtkonformitaetenRepository.liste()), gibt: (d) => ({ nichtkonformitaeten: arr(d) }) },
+    lies: () => import("../../lib/audit/nkGelesen1226.js").then((m) => m.nkListeGelesen()), gibt: (d) => ({ nichtkonformitaeten: arr(d) }) },
   { id: "lehren", key: ["lehren"], kv: "state:lehren", views: ["assistent", "lage", "projekte"], fuer: ["lehren"],
     lies: () => import("../../lib/erfahrung/repository.js").then((m) => m.lehrenRepository.liste()), gibt: (d) => ({ lehren: d }) },
   { id: "projekte", key: ["projekte"], kv: "state:projekte", views: ["projekte"], fuer: ["varianten", "projekte"],

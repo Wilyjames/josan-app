@@ -15,19 +15,29 @@ function felderAus(text) {
   const f = { titel: "" }; for (const roh of text.split(/,\s+/u).map(ohneEnde).filter(Boolean)) { const t = FELD.find(([, re]) => re.test(roh)); if (t) f[t[0]] = ohneEnde(t[1].exec(roh)[1]); else if (!f.titel) f.titel = roh; else return { fremd: roh }; }
   return f;
 }
+/** « Leg das Projekt Hanau Nord für Muster Bau an, ab Februar » : Name, Kunde und Zeit ohne Doppelpunkt gesagt (S1 26.12). Der erste oder letzte Tag des Monats steht auf der Karte. */
+const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
+const monatsTag = (w, ende, jetzt) => { const m = /^(?:(anfang|mitte|ende)\s+)?(\p{L}+)(?:\s+(20\d{2}))?$/iu.exec(txt(w)), i = m ? MON.indexOf(klein(m[2])) : -1; if (i < 0) return txt(w); const h = berlinTag(jetzt), j = m[3] ? Number(m[3]) : Number(h.slice(0, 4)) + (i + 1 < Number(h.slice(5, 7)) || (i + 1 === Number(h.slice(5, 7)) && !ende) ? 1 : 0), t = /mitte/iu.test(m[1] || "") ? 15 : /ende/iu.test(m[1] || "") || (ende && !m[1]) ? new Date(Date.UTC(j, i + 1, 0)).getUTCDate() : 1; return `${String(t).padStart(2, "0")}.${String(i + 1).padStart(2, "0")}.${j}`; };
+export function projektGesagt(kopf, jetzt = new Date()) {
+  let s = ohneEnde(kopf).replace(/\s+anlegen(?=\s+(?:für|ab|von)\s)/iu, "").replace(/^(?:bitte\s+)?(?:leg|erstell|eröffne|mach)\S*\s+(?:mir\s+|uns\s+|bitte\s+)*/iu, ""), von = "", bis = ""; const ZT = "((?:(?:anfang|mitte|ende)\\s+)?(?:" + MON.join("|") + ")(?:\\s+20\\d{2})?|\\d{1,2}\\.\\s?(?:\\d{1,2}\\.(?:\\d{4})?|(?:" + MON.join("|") + ")(?:\\s+20\\d{2})?))";
+  s = s.replace(new RegExp(`,?\\s*(?:bis)\\s+(?:zum\\s+)?${ZT}(?=$|[\\s,])`, "iu"), (_, t) => { bis = monatsTag(t, true, jetzt); return ""; }).replace(new RegExp(`,?\\s*(?:ab|von|vom|beginn|start|zum|beginnt(?:\\s+(?:am|im))?)\\s+(?:dem\\s+)?${ZT}(?=$|[\\s,])`, "iu"), (_, t) => { von = monatsTag(t, false, jetzt); return ""; });
+  const m = /^(?:das\s+|ein\s+|eine\s+|die\s+)?(?:neue[sn]?\s+)?projekt\s+(?:namens\s+|mit\s+(?:dem\s+)?namen\s+)?["„]?(\p{L}[^,:"“]*?)["“]?(?:\s+(?:für|von|beim?)\s+(?:de[nmr]\s+|die\s+)?([^,:]+?))?\s*,?\s+an(?:legen)?\s*,?$/iu.exec(`${s.trim()}${/\san(?:legen)?\s*,?$/iu.test(s.trim()) ? "" : " an"}`);
+  return m && !/^(?:aus|für|von|mit|an|in|auf|dem|der)(?=\s|$)/iu.test(m[1]) ? { titel: txt(m[1]), ...(m[2] ? { kunde: txt(m[2]).replace(/^kunden\s+/iu, "").replace(/^kunde\s+(?=\p{L}+\s+\p{L}|\p{L}+(?:bau|bahn)$)/iu, "") } : {}), ...(von ? { von } : {}), ...(bis ? { bis } : {}) } : null;
+}
 async function anlegenLesen(o) {
   const bsp = "Zum Beispiel: Lege die Baustelle Hanau aus dem Auftrag an. Oder: Lege ein Projekt an: Hanau Nord, Kunde Muster Bau, Nummer P-77";
   const projekte = await o.lesen.pjProjekte(); if (!projekte) return { halt: "Die Projekte sind nicht gelesen. Es wird nichts angelegt." }; const { kopf, text } = teilen(o.satz); let f;
   if (text) { f = felderAus(text); if (f.fremd) return { halt: `„${f.fremd}“ versteht Wily nicht. ${bsp}` }; if (!f.titel && !f.pnr) return { halt: `Es fehlt der Name des Projekts. ${bsp}` }; if (f.budget != null && zahlAusDe(f.budget) == null) return { halt: `Das Budget ist nicht lesbar. ${bsp}` }; }
   else {
-    const nurKunde = /\bneue[sn]?\s+projekt\s+(?:für|von)\s+(?:de[nm]\s+)?(kunden?\s+\p{Lu}\p{L}*)\s+(?:an|auf)$/iu.exec(ohneEnde(kopf)); if (nurKunde) return { halt: `Wie soll das Projekt heißen? Zum Beispiel: Lege ein Projekt an: Hanau Nord, ${nurKunde[1]}`, zeilen: [["Name", "fehlt"], ["Kunde", nurKunde[1]]] };   // S1 26.12 : ein Kunde ist kein Name
+    const nurKunde = /\bprojekt\s+(?:für|von)\s+(?:de[nm]\s+)?(kunden?\s+\p{Lu}\p{L}*)\s+(?:an|auf)$/iu.exec(ohneEnde(kopf)); if (nurKunde) return { halt: `Wie soll das Projekt heißen? Zum Beispiel: Lege ein Projekt an: Hanau Nord, ${nurKunde[1]}`, zeilen: [["Name", "fehlt"], ["Kunde", nurKunde[1]]] };   // S1 26.12 : ein Kunde ist kein Name
     const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT }; const { unbekannteNummern } = await import("../../projekte/logic.js"); const offen = unbekannteNummern({ weeks, projekte }); const nenn = (v) => [txt(v.baustelle) || "ohne Namen", txt(v.pnr) || txt(v.anr), txt(v.kunde)].filter(Boolean).join(", ");
     const dits = offen.filter((v) => [v.pnr, v.anr].some((x) => txt(x) && enthaelt(kopf, x))); const l = dits.length ? dits : offen.filter((v) => txt(v.baustelle) && enthaelt(kopf, v.baustelle));
     if (!l.length) { const da = projektFinden(kopf, projekte); if (da.projekt) return { halt: "Dieses Projekt gibt es schon.", zeilen: kopfZeilen(da.projekt) }; }
+    const gesagt = l.length ? null : projektGesagt(kopf, o.jetzt); if (gesagt) f = gesagt; else {
     if (!offen.length) return { halt: `Im Plan steht kein Auftrag, der noch ohne Projekt ist. ${bsp}` };
     const nurEiner = !l.length && offen.length === 1 && !/\b(?:baustelle|projekt)\s+(?!aus\b|an\b)["„]?\p{L}/iu.test(kopf); const v = l.length === 1 ? l[0] : nurEiner ? offen[0] : null;
     if (!v) return { halt: `${l.length ? "Mehrere Aufträge passen. Nenn bitte die Nummer." : "Aus welchem Auftrag?"} ${bsp}`, zeilen: [["Im Plan noch ohne Projekt", kurz((l.length ? l : offen).map(nenn))]] };
-    f = { titel: txt(v.baustelle), kunde: txt(v.kunde), pnr: txt(v.pnr), anr: txt(v.anr) };
+    f = { titel: txt(v.baustelle), kunde: txt(v.kunde), pnr: txt(v.pnr), anr: txt(v.anr) }; }
   }
   const felder = { titel: f.titel || "", kunde: f.kunde || "", pnr: f.pnr || "", anrs: f.anr ? [f.anr] : [], ...(f.budget != null ? { budget: zahlAusDe(f.budget) } : {}) }; const zeilen = [["Name", felder.titel || "ohne Namen"], ["Kunde", felder.kunde || "nicht genannt"], ["Projekt-Nr.", felder.pnr || "nicht genannt"], ...(felder.anrs.length ? [["A-Nummer", felder.anrs[0]]] : []), ["Budget", felder.budget ? euro(felder.budget) : "noch keins"]];
   for (const [k, w] of [["von", "Beginn"], ["bis", "Ende"]]) if (f[k]) { const tag = tagLesen(datumZahlen(f[k]), o.jetzt); if (!tag) return { halt: `${w}: Dieser Tag ist nicht lesbar oder schon vorbei. ${bsp}`, zeilen }; felder.zeitraum = { ...(felder.zeitraum || {}), [k]: tag }; zeilen.push([w, anzeigeTag(tag)]); }

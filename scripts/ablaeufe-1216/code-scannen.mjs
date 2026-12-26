@@ -147,8 +147,10 @@ const PRIMITIVE = /^src\/(lib\/storage\.js|supabase\.js)$/;
  *  (concept 17.4, table v2_los_stand, clé planspiel:konzept_auftrag_daten_1222 livrée AUS). Une porte du pilote, pas un pas métier. */
 const KEIN_ABLAUF = /^src\/modules\/v2\/(anschluss\/SignalMarken\.jsx|pilot\/passage1220\.js|ansicht\/pilot\/losStand1222\.jsx)$/;
 /** 23.12.2026 : le RENVOI d'un geste déjà fait. wartendeStatusSenden envoie, au retour du réseau, le statut que la personne a donné elle-même
- *  (statusMelden, qui reste au catalogue) ; aucun clic ne la lance. Nommée fonction par fonction : tout autre geste du fichier reste scanné. */
-const NACHSENDEN = new Set(["src/modules/antraege/checkinStatus.js#wartendeStatusSenden"]);
+ *  (statusMelden, qui reste au catalogue) ; aucun clic ne la lance. Nommée fonction par fonction : tout autre geste du fichier reste scanné.
+ *  LOTS-RESTES 26.12.2026 : les deux « lauf » de lib/files.js. L'un renvoie seul les fichiers en attente (dateiWarteschlangeNachholen), l'autre est l'envoi
+ *  à l'intérieur de saveFile (dateiMitDepot, réseau faible). Le geste de la personne est « Files: Save File », qui reste au catalogue (delta 20261226011200). */
+const NACHSENDEN = new Set(["src/modules/antraege/checkinStatus.js#wartendeStatusSenden", "src/lib/files.js#lauf"]);
 /** Écrans réservés à l'Administrator par DISPO_ALLOW (« diagnose » exclusif master) ou montés seulement dans son menu. */
 const NUR_MASTER = /^src\/modules\/(diagnose|rechte|zwillingRegler\/verhalten)\//;
 /** La matrice des Schreibrechte dans App.jsx : les lignes de `function rechteGesten`, trouvées par son nom (un numéro écrit en dur glisse à chaque ajout au-dessus). */

@@ -835,7 +835,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             </div>);
           })}
         </div> : <div className="hint">{/* AUD-D05-G2-004 (04.11.2026) : « Noch nichts entschieden » sous « Bestätigt: 1 · Abgelehnt: 2 » — les réponses ne sont pas des décisions de l'Einsatzleitung : on le dit */}{stand.bestaetigt.length + stand.abgelehnt.length
-          ? tt("Die Einsatzleitung hat noch nichts entschieden — oben stehen die Antworten der Mitarbeiter.") : tt(oderLuecke("Noch nichts entschieden.", [RUECK_KEY, ...BEST_QUELLEN]))}</div>}
+          ? tt(oderLuecke("Die Einsatzleitung hat noch nichts entschieden — oben stehen die Antworten der Mitarbeiter.", [RUECK_KEY])) : tt(oderLuecke("Noch nichts entschieden.", [RUECK_KEY, ...BEST_QUELLEN]))}</div>}
       </div>
     </section>
 
@@ -863,7 +863,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             <button className="bst-nein" data-anker="bestaetigung.rueck-verwerfen" data-id={r.id} disabled={busy} onClick={() => verwerfe(r)}>✕ {tt("Verwerfen")}</button>
           </div>}
         </div>);
-      })}</div> : <div className="hint">{tt("Keine offenen Rückmeldungen.")}</div>}
+      })}</div> : <div className="hint">{tt(oderLuecke("Keine offenen Rückmeldungen.", [RUECK_KEY]))}</div>}
       </div>
     </section>
 

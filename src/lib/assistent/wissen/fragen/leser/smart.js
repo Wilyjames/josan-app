@@ -4,7 +4,7 @@
 import { dossierListe } from "../../../../smart/dossierBestand.js";
 import { WB_STAND, BEDEUTUNG_ART_TEXT } from "../../../../smart/woerterbuch.js";
 import { dauerauftraegeLage } from "../../../dauerauftraege.js";
-import { DROLE_LABEL } from "../../../../roles.js";
+import { ansichtenVon, DROLE_LABEL } from "../../../../roles.js";
 import { MITARBEITER } from "./mitarbeiter.js";
 import { PERSONEN } from "./personen.js"; import { FUHRPARK } from "./fuhrpark.js"; import { PLANUNG } from "./planung.js"; import { LN } from "./ln.js"; import { QUALITAET } from "./qualitaet.js";
 import { KRAFTSTOFF } from "./kraftstoff.js"; import { KOORDINATION } from "./koordination.js"; import { ZWILLING } from "./zwilling.js"; import { WIRTSCHAFT } from "./wirtschaft.js"; import { DOKUMENTE } from "./dokumente.js";
@@ -25,7 +25,7 @@ const aus = (was, wo) => ({ gemessen: true, leer: true, kopf: `${was} ist in die
 
 /** Was Josan per Satz noch nicht selbst tut : der ehrliche Satz und die Tür dorthin. */
 const WO = {
-  dossieranlegen: ["Ein Dossier lege ich per Satz noch nicht an.", "Es entsteht in deiner Lage: Öffne dort die Sache und wähle „Dossier“.",LAGE, "Lage"],
+  dossieranlegen: ["Ein Dossier gehört zu einer Meldung in deiner Lage.", "Sag zum Beispiel: „Leg ein Dossier an zu Nummer 1“. Oder öffne die Lage, dort die Sache, und wähle „Dossier“.",LAGE, "Lage"],
   wortmerken: ["Ein Wort ins Wörterbuch nehme ich per Satz noch nicht auf.", "Das Wörterbuch pflegt die Administration, unten auf diesem Bildschirm.",WB, "Wörterbuch"],
   vergessen: ["Den Verlauf lösche ich per Satz nicht.", "Unter „Verlauf“ auf diesem Bildschirm steht „Verlauf leeren“.", null, ""],
   fragemerken: ["Eine Frage merke ich mir per Satz noch nicht.", "Tippe im Verlauf auf den Stern neben der Frage: Dann steht sie bei deinen Favoriten.", null, ""],
@@ -192,13 +192,13 @@ export const SMART = {
     leser(x) {
       const ort = x.f.baustelle; if (!ort) return rueckfrage("Auf welcher Baustelle?", einmal(schichtenIn(x, { von: plusTage(x.heute, -28), bis: plusTage(x.heute, 13) }).map((e) => txt(e.baustelle))).slice(0, 6));
       const R = Array.isArray(x.welt.abweichungen) ? nkSichtbarFuer(x.welt.abweichungen, { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }) : null;
-      const L = darfFrage("qm-f6", x.kontext) ? x.q.qualitaetLehren : undefined, kunde = txt((schichtenIn(x, { von: plusTage(x.heute, -90), bis: plusTage(x.heute, 28) }).find((e) => istOrt(x, e.baustelle)) || {}).kunde);
+      const L = darfFrage("qm-f6", x.kontext) ? x.q.qualitaetLehren : undefined, dort = schichtenIn(x, { von: plusTage(x.heute, -90), bis: plusTage(x.heute, 28) }).filter((e) => istOrt(x, e.baustelle)), kunden = einmal(dort.map((e) => txt(e.kunde)).filter(Boolean)), funktionen = einmal(dort.map((e) => txt(e.funktion)).filter(Boolean));
       if (!R && !L) return nichtGelesen("Beim letzten Mal", "Weder die Abweichungen noch die Lehren konnten gelesen werden. Das ist keine Null.", LAGE);
       const abw = liste(R).filter((n) => istOrt(x, txt(n.ziel && n.ziel.bezeichnung))).sort((a, b) => txt(b.erfasstAm).localeCompare(txt(a.erfasstAm)));
-      const lehren = L ? liste(lektionenFuerLage(L, { baustellen: [{ name: ort, kunde }] })).filter((l) => l.stand === "treffen") : [];
+      const lehren = L ? liste(lektionenFuerLage(L, { baustellen: [{ name: ort, kunde: kunden[0] || "", kunden, funktionen }], erlaubt: ansichtenVon(x.drole) })).filter((l) => l.stand === "treffen") : [];
       const fehlen = [R ? "" : "Abweichungen", L === null ? "Lehren" : ""].filter(Boolean), grenze = [fehlen.length ? `Gerade nicht gelesen: ${fehlen.join(", ")}. Das ist keine Null.` : "", L === undefined ? "Die Lehren gehören nicht zu deinem Profil." : "", "Wily nennt, was erfasst und aufgeschrieben wurde. Was niemand eingetragen hat, steht hier nicht."].filter(Boolean).join(" ");
       const kopf = abw.length || lehren.length ? `${ort}: ${[abw.length ? zahlWort(abw.length, "Abweichung", "Abweichungen") : "", lehren.length ? zahlWort(lehren.length, "Lehre", "Lehren") : ""].filter(Boolean).join(" und ")} aus früheren Einsätzen.` : `${ort}: Aus früheren Einsätzen ist keine Abweichung erfasst${L ? " und keine Lehre aufgeschrieben" : ""}.`;
-      return satz(kopf, [...abw.slice(0, 6).map((n) => ({ text: `${txt(n.titel) || "Abweichung"}: ${NK_STATUS_WORT[nkStatus(n)] || "Stand nicht eingetragen"}${n.erfasstAm ? `, erfasst am ${datum(tagVon(n.erfasstAm))}` : ""}`, ziel: { view: "abweichungen" } })), ...lehren.slice(0, 4).map((l) => ({ text: `Lehre: ${txt(l.text)}` }))], { grenze, ...(abw.length ? { ziel: { view: "abweichungen" } } : {}), ...(fehlen.length ? { nochmal: true } : {}) });
+      return satz(kopf, [...abw.slice(0, 6).map((n) => ({ text: `${txt(n.titel) || "Abweichung"}: ${NK_STATUS_WORT[nkStatus(n)] || "Stand nicht eingetragen"}${n.erfasstAm ? `, erfasst am ${datum(tagVon(n.erfasstAm))}` : ""}`, ziel: { view: "abweichungen" } })), ...lehren.slice(0, 4).map((l) => ({ text: `Lehre: ${txt(l.text)}`, ...(l.ziel.view ? { ziel: l.ziel } : {}) }))], { grenze, ...(abw.length ? { ziel: { view: "abweichungen" } } : {}), ...(fehlen.length ? { nochmal: true } : {}) });
     },
   },
   "sm-f15": {   // « Was fehlt bei den 26 Fällen? » (Z0, V5 §8) : die Fälle der Prüfung Unterkunft ohne Urteil, nach dem, was fehlt, mit dem Profil, das es hält. Die Zahl im Satz zählt nicht : Wily zählt selbst.
