@@ -433,8 +433,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
                       <span className="mono">{fmtZeit(m.ts)}</span>
                       {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
                     </div>
-                    <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={!darf || !!m.zurueckgezogen} />
-                    {gewaehlt === m.id && <WeiterNachricht m={m} data={data} />}
+                    <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={!darf || !!m.zurueckgezogen} />{gewaehlt === m.id && <WeiterNachricht m={m} data={data} />}
                   </div>
                 );
               })}

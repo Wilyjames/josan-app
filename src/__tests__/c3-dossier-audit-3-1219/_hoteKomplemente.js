@@ -138,7 +138,7 @@ export const HOTE = Object.freeze({
       [' if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler");', ""],
       ["() => { if (lebt && dossierAudit3An()) setKontenGefallen(true); }", "() => {}"],
       ['tt(leerText(kontenGefallen || profileGefallen, NICHT_GELESEN.kontakte, "Keine Kontakte"))', 'tt("Keine Kontakte")'],
-      ...netzPaare, ...KOMM_BLOECKE_1225.flatMap(einzelnTeam), ...KOMM_1225, ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
+      ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...netzPaare, ...KOMM_BLOECKE_1225.flatMap(einzelnTeam), ...KOMM_1225, ...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
     ].map((p) => Object.freeze(p))),
   }),
   LnDossier: Object.freeze({
