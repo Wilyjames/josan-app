@@ -20,4 +20,4 @@ export function xAntwort(ruf, { welt = null, kontext = null, jetzt = new Date() 
   const w = werteImSatz(s, { welt, jetzt }); return m[1] === "x:diagramm-stunden" ? diagrammFrage(w.s || s, w, { drole, jetzt, sicher: true }) : geraetAb(w.s || s, w, { drole, sicher: true });
 }
 /** Die Form der Antwort im Gespräch (wie in unterwegs.js) : der Kopf, was dazu gehört, die Frage und die Knöpfe. */
-export const antwortForm = ({ kopf, mehr = [], frage = "", chips = [] }) => ({ sprache: "de", art: "antwort", kurz: true, saetze: [{ text: kopf, kopf: true }, ...mehr.filter(Boolean).map((text) => ({ text })), ...(frage ? [{ text: frage }] : [])], gesten: [], ...(chips.length ? { vorschlaege: chips } : {}) });
+export const antwortForm = ({ kopf, mehr = [], frage = "", chips = [] }) => ({ sprache: "de", art: frage ? "praezisierung" : "antwort", kurz: true, saetze: [{ text: kopf, kopf: true }, ...mehr.filter(Boolean).map((text) => ({ text })), ...(frage ? [{ text: frage }] : [])], gesten: [], ...(chips.length ? { vorschlaege: chips } : {}) });
