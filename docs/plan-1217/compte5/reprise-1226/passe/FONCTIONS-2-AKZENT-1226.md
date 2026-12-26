@@ -83,4 +83,5 @@ Outils : `leser2.mjs`, puis `fragen95.test.js` du dépôt, puis `app-zaehl2.mjs`
 
 **Décision** : ne pas construire de nouveaux boutons. Au bureau ils se trompent plus qu'ils n'aident ; chez le Mitarbeiter, la clé de Z0 pose déjà la question et mes boutons n'apportent ensuite presque rien (8 bons, 6 faux). Les deux mesures vont dans le même sens (partie D, avec la clé de Z0 : de 33 à 38 bonnes sur 55, puis 6 bons et 3 faux).
 **Proposition à COORD** : allumer `josan:wily_leser_vorn_1226` au TEST.
-**Pas vérifié** : la clé de Z0 au bureau sur des textes mal entendus ; un vrai Mitarbeiter ; l'écran lui-même avec cette clé.
+**Au bureau, la clé de Z0 ne change rien** à ces textes mal entendus (30 sur 57 avec et sans).
+**Pas vérifié** : un vrai Mitarbeiter ; l'écran lui-même avec cette clé.
