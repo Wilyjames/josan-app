@@ -39,6 +39,7 @@ const zoomKlein = () => { const M = lageMass(); return Math.max(.9, randlos(M.mx
 /* Ein Weg bleibt auf jedem Bildschirm sichtbar: --wz macht den Strich in der ganzen Stadt breiter (sonst war er am Telefon keinen Punkt breit), --wr ist der dunkle Saum, der ihn von den Häusern trennt (stil-w5-a5-stadt.css). */
 const wegMass = () => { const w = $('boden').style, z = Math.max(1, Math.min(4.4, .77 / S.scale)).toFixed(2), r = (5 / S.scale).toFixed(1) + 'px'; if (wegMass.v === z + r) return; wegMass.v = z + r; w.setProperty('--wz', z); w.setProperty('--wr', r); };   /* am Boden, nicht an der ganzen Welt: Sonst rechnet der Browser beim Zoomen jedes Haus neu */
 function lage() {
+  if (MAL.wartet) return;
   const M = lageMass(), { w, h, kl, k } = M; if (!w || !h) return; S.scale = k * S.zoom;
   const [mx, my] = lageGrenze(M); S.px = Math.max(-mx, Math.min(mx, S.px)); S.py = Math.max(-my, Math.min(my, S.py));
   S.ox = M.mx - KARTE.x * S.scale + S.px; S.oy = M.my - KARTE.y * S.scale + S.py; weltStellen(`translate(${S.ox}px,${S.oy}px) scale(${S.scale})`); wegMass(); LAGE0 = [S.ox, S.oy]; $('schilder').style.transform = ''; folgKnopf(); schilder(w, h, kl, M);
