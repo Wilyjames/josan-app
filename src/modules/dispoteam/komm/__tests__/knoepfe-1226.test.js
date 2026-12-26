@@ -22,4 +22,9 @@ describe("Knöpfe in Team", () => {
     const f = (text, ts = "2026-12-26T09:00:00Z") => fristAus({ text, ts }, new Date("2026-12-26T12:00:00Z"));
     expect(f("Morgen Plan prüfen")).toBe("2026-12-27"); expect(f("bis 30.12. Schlüssel holen")).toBe("2026-12-30"); expect(f("Morgen Plan prüfen", "2026-12-20T09:00:00Z")).toBe("2027-01-02"); expect(f("Gestern fehlte einer")).toBe("2027-01-02");
   });
+  it("« Frage » : die Antwortfelder teilen ihre Klasse mit dem Knopf « Antworten » der Mitarbeiter ; nur der Knopf darf bis zum Zeigen fehlen", () => {
+    const css = readFileSync("src/modules/dispoteam/komm/kommRahmen.css", "utf8").replace(/\/\*[^]*?\*\//g, "");
+    const zu = [...css.matchAll(/([^{}]*\.km-antw[^{}]*)\{([^{}]*)\}/g)].filter((m) => /display:none/.test(m[2])).map((m) => m[1].trim());
+    expect(zu).toEqual(["#komm-maquette.teamapp button.km-antw"]); expect(S).toContain('<label key={i} className="sel km-antw">');
+  });
 });
