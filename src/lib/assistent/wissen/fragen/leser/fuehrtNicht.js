@@ -15,6 +15,8 @@ const pfaendungSatz = (x) => (schalterAn("lohn:pfaendung_1224") !== true ? null 
 
 /** Schlüssel → [der Satz, was es stattdessen gibt]. */
 export const FUEHRT_NICHT = Object.freeze({
+  konkurrenz: ["Ob ein anderer Betrieb einen Auftrag bekommen hat, führt die App nicht.", "Projekte, Angebote und Nachträge von uns sage ich dir. Frag mich: „Welche Projekte laufen?“"],
+  schriftverkehr: ["Briefe von Ämtern und Kassen und ob sie beantwortet sind, führt die App nicht.", "Gescannte Leistungsnachweise und offene Aufgaben sage ich dir. Du kannst dir dazu eine Aufgabe anlegen."],
   pfaendung: ["Pfändungen einer Person führt die App nicht.", "In den Lohn-Einstellungen steht nur die Pfändungsfreigrenze."],
   eingangsrechnung: ["Rechnungen, die wir selbst bezahlen müssen, führt die App nicht.", "Sie stehen in Lexoffice. Hier siehst du nur die Rechnungen an unsere Kunden."],
   zahlungsziel: ["Ein eigenes Zahlungsziel je Kunde führt die App nicht.", "Bei jeder Rechnung steht, wann sie fällig ist. Frag mich: „Welche Rechnungen sind noch offen?“"],

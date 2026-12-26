@@ -40,3 +40,20 @@ describe("die Zusätze der Leser", () => {
   it("ohne das Wort bleibt die Antwort", () => { expect(nimm("wi-f13", { f: { ...fz, text: "Welcher Kunde macht am meisten Umsatz" }, q: {} }).kopf).toBe("alt"); expect(nimm("pro-f4", { f: { ...fz, text: "Welche Nachträge sind fällig" }, q: {} }).kopf).toBe("alt"); });
   it("das Geld der Nachträge, und was keinen Betrag hat", () => { const r = nimm("pro-f4", { f: { ...fz, text: "offen, mit Betrag" }, q: { projekteListe: { projekte: [{ id: "p", titel: "P1" }], nachtraege: [{ status: "eingereicht", betrag: 200, betreff: "Zaun", projektId: "p" }, { status: "erfasst", betreff: "Tor", projektId: "p" }, { status: "genehmigt", betrag: 900 }] } } }); expect(r.kopf).toBe("2 Nachträge sind noch nicht vom Kunden genehmigt, zusammen 200,00 €. Bei 1 steht kein Betrag."); });
 });
+
+describe("dritte Runde, und die Fragen zu Abwesenheiten", () => {
+  it.each([
+    ["Sag mal, haben wir dieses Jahr mehr umgesetzt als letztes?", /wi-f35 Umsatz 2026 im Vergleich zu 2025/], ["Mir fällt noch was ein: ist über die Feiertage was schiefgelaufen auf den Baustellen?", /plan-f31 .*an den Feiertagen/],
+    ["welches auto säuft am meisten sprit", /fz-f15/], ["bei welchen nachträgen meldet sich der kunde nicht", /pro-f16/], ["bei wem läuft im ersten quartal ein schein ab", /vom 01\.01\.2027 bis 31\.03\.2027 ab/],
+    ["der rosenmontag nächstes jahr, hat da schon jemand frei haben wollen", /pers-f33 .*08\.02\.2027 .*Stand/], ["wem hab ich im dezember den urlaub abgelehnt", /pers-f33 Abgelehnte .*Dezember/], ["an welchem wochentag melden sich die leute am meisten krank", /pers-f32 Krank je Wochentag/],
+    ["auf welcher baustelle fallen im dez die meisten krank aus", /pers-f32 Krank je Baustelle im Dezember/], ["gab es im dezember einen tag wo keiner krank war", /pers-f32 Tage ohne Kranke im Dezember/], ["mi 30. ist da wer auf lehrgang", /pers-f36 .*30\.12\.2026/], ["Kunde Zwei meckert wegen dem 17. Wer war da wirklich vor Ort?", /17\.12\.2026 für Kunde Zwei/],
+    ["Enno fällt aus, wen haben wir noch als SAS?", /pers-f14 .*SAS außer Enno Sandmark/],
+  ])("« %s »", (q, re) => { expect(f(q)).toMatch(re); });
+  it("« er hätte frei, stimmt das » : zwei Antworten, kein Antrag", () => { expect(f("Der Nico behauptet, er hätte KW 1 frei, stimmt das?")).toEqual(["⇢plan-f8 Ist Nico Versuch in KW 1 abwesend", "Wo arbeitet Nico Versuch in KW 1?"]); });
+  it.each(["Trag dem Nico KW 1 Urlaub ein", "Lehn den Urlaub von Enno im Dezember ab", "Sag mal dem Nico, dass er am Montag frei hat", "Ich brauch was: schreib Enno dass er kommt", "Nico ist krank", "Setz am 17. noch einen Mann für Kunde Zwei ein"])("Auftrag bleibt Auftrag : « %s »", (q) => { expect(f(q)).toBe(null); });
+  const lauf = (id, text, q, a = { kopf: "alt", zeilen: [] }, gernNicht) => mitLeitung({ [id]: { leser: () => a, gernNicht } })[id].leser({ f: { text, roh: text, zeit: { heute: "2026-12-26", genannt: "monat", monat: "2026-12", monate: ["2026-12"] } }, q, heute: "2026-12-26", leute: [], menu: [] });
+  const krank = (name, von, bis, status = "genehmigt") => ({ typ: "krank", name, von, bis, status });
+  it("krank je Wochentag : der erste Tag zählt", () => { const r = lauf("pers-f32", "Krank je Wochentag im Dezember", { antraege: [krank("A", "2026-12-07", "2026-12-09"), krank("B", "2026-12-14", "2026-12-14"), krank("C", "2026-12-09", "2026-12-09"), krank("D", "2026-12-10", "2026-12-10", "abgelehnt")] }); expect(r.kopf).toMatch(/am Montag, 2 von 3/); expect(r.grenze).toMatch(/noch wenige/); });
+  it("Tage ohne Kranke, bis heute", () => { expect(lauf("pers-f32", "Tage ohne Kranke im Dezember", { antraege: [krank("A", "2026-12-01", "2026-12-20")] }).kopf).toMatch(/an 6 von 26 Tagen/); });
+  it("abgelehnter Urlaub, nicht der genehmigte", () => { const u = (name, status) => ({ typ: "urlaub", name, von: "2026-12-10", bis: "2026-12-11", status }), r = lauf("pers-f33", "Abgelehnte Urlaubsanträge im Dezember", { antraege: [u("A", "genehmigt"), u("B", "abgelehnt")] }); expect(r.kopf).toMatch(/1 Urlaubsantrag ist abgelehnt/); expect(r.zeilen.map((z) => z.text).join()).toMatch(/^B:/); });
+});
