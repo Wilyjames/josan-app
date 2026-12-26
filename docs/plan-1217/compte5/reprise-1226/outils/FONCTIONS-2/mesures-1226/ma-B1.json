@@ -1,0 +1,38 @@
+[
+ {
+  "id": "4000",
+  "datei": "4000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "E-T-B-Mechanik",
+  "bulle": "E-T-B-Mechanik",
+  "antwort": "W Wily 12:11 Dazu habe ich in der App nichts gefunden. Fakten Sag es mir mit anderen Worten, oder nenn den Namen und den Tag dazu. Verfeinern Was muss ich heute tun? Was kannst du alles?",
+  "rufe": 5,
+  "ms": 12316,
+  "nachSprechen": 9756
+ },
+ {
+  "id": "4010",
+  "datei": "4010.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin Ronne Hanchua.",
+  "bulle": "Ich bin Ronne Hanchua.",
+  "antwort": "Nachricht an die Disposition Entwurf — wartet auf dein Ja An Disposition Text Ich bin Ronne Hanchua. Eine gesendete Nachricht lässt sich nicht zurückholen. Das passiert nach deinem Ja: Die Nachricht im Chat an die Disposition senden Ja, ausführen Nein",
+  "rufe": 7,
+  "ms": 7123,
+  "nachSprechen": 4621
+ },
+ {
+  "id": "4001",
+  "datei": "4001.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "E obvizente.",
+  "bulle": "E obvizente.",
+  "antwort": "W Wily 12:11 Dazu habe ich in der App nichts gefunden. Fakten Sag es mir mit anderen Worten, oder nenn den Namen und den Tag dazu. Verfeinern Was muss ich heute tun? Was kannst du alles?",
+  "rufe": 12,
+  "ms": 11529,
+  "nachSprechen": 8945
+ }
+]

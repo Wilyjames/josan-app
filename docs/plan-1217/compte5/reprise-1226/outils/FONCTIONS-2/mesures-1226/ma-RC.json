@@ -1,0 +1,98 @@
+[
+ {
+  "id": "n000",
+  "datei": "n000.wav",
+  "fehlt": "Ich habe nichts gehört. Bitte auf das Mikrofon tippen und gleich danach sprechen. (no-speech)",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Das Wichtigste für heute W Wily 11:57 Verstanden Gemeint: fehlt Thema: schicht Heute ist keine Schicht für dich geplant. Quelle: Wochenplan Zu beachten Diese Antwort zeigt nur deine Schicht und das, was dein Zugang sehen darf. War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 2,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "n001",
+  "datei": "n001.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Das Wichtigste für heute W Wily 11:57 Verstanden Gemeint: fehlt Thema: schicht Heute ist keine Schicht für dich geplant. Quelle: Wochenplan Zu beachten Diese Antwort zeigt nur deine Schicht und das, was dein Zugang sehen darf. War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 6,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "n002",
+  "datei": "n002.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Das Wichtigste für heute W Wily 11:57 Verstanden Gemeint: fehlt Thema: schicht Heute ist keine Schicht für dich geplant. Quelle: Wochenplan Zu beachten Diese Antwort zeigt nur deine Schicht und das, was dein Zugang sehen darf. War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 10,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "n003",
+  "datei": "n003.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Das Wichtigste für heute W Wily 11:57 Verstanden Gemeint: fehlt Thema: schicht Heute ist keine Schicht für dich geplant. Quelle: Wochenplan Zu beachten Diese Antwort zeigt nur deine Schicht und das, was dein Zugang sehen darf. War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 14,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "n004",
+  "datei": "n004.wav",
+  "fehlt": "Ich habe nichts gehört. Bitte auf das Mikrofon tippen und gleich danach sprechen. (no-speech)",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Das Wichtigste für heute W Wily 11:57 Verstanden Gemeint: fehlt Thema: schicht Heute ist keine Schicht für dich geplant. Quelle: Wochenplan Zu beachten Diese Antwort zeigt nur deine Schicht und das, was dein Zugang sehen darf. War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 14,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "n005",
+  "datei": "n005.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Das Wichtigste für heute W Wily 11:57 Verstanden Gemeint: fehlt Thema: schicht Heute ist keine Schicht für dich geplant. Quelle: Wochenplan Zu beachten Diese Antwort zeigt nur deine Schicht und das, was dein Zugang sehen darf. War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 15,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "n006",
+  "datei": "n006.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Das Wichtigste für heute W Wily 11:57 Verstanden Gemeint: fehlt Thema: schicht Heute ist keine Schicht für dich geplant. Quelle: Wochenplan Zu beachten Diese Antwort zeigt nur deine Schicht und das, was dein Zugang sehen darf. War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 16,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "n007",
+  "datei": "n007.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin heute krank.",
+  "bulle": "Ich bin heute krank.",
+  "antwort": "Krank melden Entwurf — wartet auf dein Ja Antrag Krankmeldung Zeitraum 26.12.2026 Deine Schichten in dieser Zeit keine geplant Die Krankmeldung vom Arzt reichst du unter Anträge nach. Das passiert nach deinem Ja: Die Krankmeldung senden; die Einsatzleitung bekommt sofort Bescheid Ja, ausführen Nein",
+  "rufe": 17,
+  "ms": 11328,
+  "nachSprechen": 3928
+ }
+]

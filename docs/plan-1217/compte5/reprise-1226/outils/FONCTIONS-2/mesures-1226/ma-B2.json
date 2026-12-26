@@ -1,0 +1,56 @@
+[
+ {
+  "id": "4000",
+  "datei": "4000.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ja, stimmt",
+   "Nein, noch einmal"
+  ],
+  "text": "Ich bin Mechanik.",
+  "bulle": "Ich bin Mechanik.",
+  "antwort": "W Wily 12:14 Ich habe gehört: „Ich bin Mechanik“ Stimmt das? Ja, stimmt Nein, noch einmal",
+  "rufe": 2,
+  "ms": 8242,
+  "nachSprechen": 5682
+ },
+ {
+  "id": "4010",
+  "datei": "4010.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ja, stimmt",
+   "Nein, noch einmal"
+  ],
+  "text": "Ich bin Ronne Hanchua.",
+  "bulle": "Ich bin Ronne Hanchua.",
+  "antwort": "W Wily 12:14 Ich habe gehört: „Ich bin Ronne Hanchua“ Stimmt das? Ja, stimmt Nein, noch einmal",
+  "rufe": 4,
+  "ms": 7044,
+  "nachSprechen": 4542
+ },
+ {
+  "id": "4001",
+  "datei": "4001.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich habe getankt.",
+  "bulle": "Ich habe getankt.",
+  "antwort": "W Wily 12:14 Den Beleg reichst du im Bereich Tank ein, mit Foto. Das geht auch, wenn du vorher kein Geld beantragt hast. Tank öffnen",
+  "rufe": 6,
+  "ms": 6993,
+  "nachSprechen": 4409
+ },
+ {
+  "id": "n007",
+  "datei": "n007.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 12:14 Den Beleg reichst du im Bereich Tank ein, mit Foto. Das geht auch, wenn du vorher kein Geld beantragt hast. Tank öffnen",
+  "rufe": 7,
+  "ms": null,
+  "nachSprechen": null
+ }
+]
