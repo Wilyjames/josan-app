@@ -92,3 +92,10 @@ describe("sonst nichts verstanden : dieselben Worte mit dem, wovon die Rede ist"
   it("was allein schon eine Frage ist, bleibt, wie sie ist", () => expect(mit([PENSION], "Welche Rechnungen sind offen?", [], ["Welche Rechnungen sind offen?", "Welche Rechnungen sind offen in Pension Probe?"])).toBe(null));
   it("kennt auch so niemand : nichts erfunden", () => expect(mit([WAGEN], "Wie schmeckt der Kaffee dort?", [], [])).toBe(null));
 });
+describe("wer davon : die neue Frage, nur für die Leute von eben", () => {
+  const frag = (q, antwort, faden = [FREI]) => { const g = []; const r = gespraech(q, { faden, welt, kontext: { drole: "einsatzleiter" }, jetzt, woerter, kennt: () => false, antworte: (s) => { g.push(s); return antwort; } }); return [g[0], r && r.f ? r.f.saetze[0].text : null]; };
+  it("schneidet mit der Liste", () => expect(frag("wer davon hat einen Führerschein?", { kopf: "3 Personen haben einen gültigen Führerschein.", zeilen: ["Ida Fantasius: bis 01.02.2027", "Enno Sandmark: bis 01.03.2027", "Alba Testmann: bis 01.04.2027"] })).toEqual(["Wer hat einen Führerschein?", "Davon 1 Person: Ida Fantasius."]));
+  it("hat von denen einer …", () => expect(frag("hat von denen einer einen Führerschein?", { kopf: "Ida Fantasius und Joris Fernbach.", zeilen: [] })).toEqual(["Wer hat einen Führerschein?", "Davon 2 Personen: Ida Fantasius und Joris Fernbach."]));
+  it("frei an einem Tag", () => expect(frag("wer davon ist am Dienstag frei?", { kopf: "Dienstag, 29.12.2026: 1 Person hat keine Schicht, Enno Sandmark.", zeilen: [] })).toEqual(["⇢plan-f50 Wer hat am Dienstag Zeit?", "Von diesen 3 Personen niemand."]));
+  it("die Antwort nennt keine Menschen : nichts geschnitten", () => expect(frag("wer davon spricht Polnisch?", { kopf: "Welche Sprachen jemand spricht, führt die App nicht." })[1]).toBe(null));
+});

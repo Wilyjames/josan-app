@@ -238,6 +238,19 @@ function ergaenzt(k, l, z, { fragt, ordre }) {
 }
 const FRAGEWORT = /^(?:und\s+)?(?:wer|wen|wem|wessen|was|wie|wo|wohin|woher|wann|welche[rsnm]?|warum|ist|sind|hat|haben|kann|muss|darf|gibt|reicht|fehlt|braucht)(?=\s)/iu;
 
+/**
+ *  « wer davon ist am Dienstag frei? », « hat von denen einer den Führerschein? » : dieselbe Frage an alle, und davon nur die Leute, die eben dastanden.
+ *  Die Zeilen der neuen Antwort bleiben, wie sie sind ; Wily zählt nichts dazu.
+ */
+const DAVON = "(?:davon|von\\s+(?:denen|ihnen|diesen|den\\s+(?:beiden|dreien|vieren|leuten)))", D1 = new RegExp(`^(?:und\\s+)?(?:wer|welche[rs]?)\\s+${DAVON}\\s+(.+)$`, "iu"), D2 = new RegExp(`^(?:und\\s+)?(hat|haben|ist|sind|kann|können|darf|dürfen|war|waren|kommt|wohnt)\\s+(?:${DAVON}\\s+(?:einer|jemand|welche|wer)|(?:einer|jemand|welche|wer)\\s+${DAVON})\\s+(.+)$`, "iu"), D3 = new RegExp(`^(?:und\\s+)?(?:wer|welche[rs]?)\\s+(hat|haben|ist|sind|kann|können|darf|dürfen|war|waren|kommt|wohnt)\\s+${DAVON}\\s+(.+)$`, "iu");
+function werDavon(k, l, z) {
+  if (!z.antworte) return null; const d1 = D1.exec(k), d2 = d1 ? null : D2.exec(k) || D3.exec(k); if (!d1 && !d2) return null; const P = [...l].reverse().find((y) => y.personen.length > 1); if (!P) return null;
+  const rest = (d1 ? d1[1] : `${d2[1]} ${d2[2]}`).replace(/^haben\s/iu, "hat ").replace(/^sind\s/iu, "ist ").replace(/^können\s/iu, "kann ").replace(/^dürfen\s/iu, "darf "), tag = !HAT_TAG.test(rest) && wannVon(P, z.heute, z.jetzt), frei = /(?:^|\s)(?:frei|zeit|verfügbar)$/iu.test(rest), wann = frei ? rest.replace(/^(?:hat|ist|war)\s+/iu, "").replace(/\s*(?:noch\s+)?(?:frei|zeit|verfügbar)$/iu, "") || tag || "heute" : "";
+  const frage = frei ? `⇢plan-f50 Wer hat ${wann} Zeit?` : `Wer ${rest}?`, a = z.antworte(frage); if (!a || !txt(a.kopf)) return null; const T = [txt(a.kopf), ...L(a.zeilen).map(txt)].filter(Boolean), da = P.personen.filter((p) => T.some((t) => t.includes(p)));
+  if (!da.length && !drin(z.woerter.personen, T.join(" \u0001 ")).length && !/^(?:niemand|kein)|(?:^|\s)(?:niemand|keine?r?)(?=\s)/iu.test(T[0])) return null;   // die Antwort nennt keine Menschen : dann wird nicht geschnitten
+  const zeilen = T.slice(1).filter((t) => da.some((p) => t.includes(p))); return F(da.length ? `Davon ${da.length === 1 ? "1 Person" : `${da.length} Personen`}: ${aufzaehlen(da)}.` : `Von diesen ${P.personen.length} Personen niemand.`, [...zeilen, `Gefragt habe ich: „${frage.replace(/^⇢\S+\s/u, "")}“, für die ${P.personen.length} Personen von eben.`]);
+}
+
 // ---- der Eingang -----------------------------------------------------------------------------------------
 const ZURUECK = /^(?:(?:nein|ach|oh|ups|halt|stopp|quatsch)[\s,.!]+)*(?:(?:doch\s+)?(?:wieder\s+)?(?:zurück(?:\s+damit)?|rückgängig|raus damit|weg damit)|(?:mach|nimm|setz)\p{L}*\s+(?:(?:das|es|doch|wieder|bitte)\s+)*zurück|(?:doch\s+wieder|doch|wieder)\s+(?:rein|raus|zurück|weg|nicht|lieber nicht)(?:\s+(?:damit|bitte))?|(?:mach|nimm|hol|setz)\p{L}*\s+(?:das|es|ihn|sie|den|die)\s+(?:doch\s+|bitte\s+)*(?:wieder\s+)(?:rein|raus|zurück|weg|rückgängig)|(?:mach|nimm)\p{L}*\s+(?:das|es)\s+(?:bitte\s+|wieder\s+|doch\s+)*(?:rückgängig|zurück)(?:\s+bitte)?|(?:das\s+)?war\s+(?:doch\s+|wohl\s+)?(?:falsch|ein\s+fehler|ein\s+versehen|quatsch)(?:[\s,.]+(?:mach|nimm|setz)\p{L}*\s+(?:(?:das|es|bitte|wieder)\s+)*(?:zurück|rückgängig|weg))?|wie\s+vorher(?:\s+bitte)?|alles\s+zurück|lieber\s+(?:doch\s+)?nicht)$/iu;
 const AUCH_TAG = new RegExp(`^(?:und\\s+|dann\\s+)*(?:auch\\s+|noch\\s+|das\\s+gleiche\\s+|dasselbe\\s+|genauso\\s+)*(?:auch\\s+)?(?:am\\s+|den\\s+|für\\s+(?:den\\s+)?)?(${TAGWORT})(?:\\s+(?:auch|genauso|ebenso|noch|bitte))*$`, "iu"), AUCH_WORT = /(?:^|\s)(?:auch|noch|gleiche|dasselbe|genauso|ebenso)(?=\s|$)/iu;
@@ -276,9 +289,9 @@ function anderer(q, x, alle, z) {
   if (!/^(?:(?:nein|nee|ne)[\s,.!]+)?(?:lieber\s+)?(?:den|die|der)\s+(?:andere|zweite|dritte|nächste)[nr]?$/iu.test(q)) return null; const satz = karteVon(x), wer = drin(z.woerter.personen, satz)[0], liste = wer && [...alle.slice(0, -1)].reverse().find((y) => !y.befehl && y.personen.includes(wer) && y.personen.length > 1); if (!liste) return null;
   const and = liste.personen.filter((p) => p !== wer), setz = (n) => satz.replace(new RegExp(esc(wer), "iu"), () => n), st = x.befehl ? { statt: x } : {}, i = /zweite/iu.test(q) ? 1 : /dritte/iu.test(q) ? 2 : -1; if (i > 0 && liste.personen[i] && liste.personen[i] !== wer) return { satz: setz(liste.personen[i]), ...st }; return and.length === 1 ? { satz: setz(and[0]), ...st } : welche("Wen meinst du?", and, setz);
 }
-export function gespraech(roh, { faden = [], welt = null, kontext = null, jetzt = new Date(), woerter = {}, ordre = null, kennt = null, folgt = null } = {}) {
+export function gespraech(roh, { faden = [], welt = null, kontext = null, jetzt = new Date(), woerter = {}, ordre = null, kennt = null, folgt = null, antworte = null } = {}) {
   const q0 = txt(roh).replace(/[?.!\s]+$/u, ""), q = alsNein(q0); if (q !== q0) roh = q; const fragt = /\?\s*$/u.test(txt(roh)); if (!q || q.length > 140 || q.split(/\s+/u).length > 16) return null; const f = L(faden).filter((x) => x && !x.briefing && !x.denkt), x = f.at(-1); if (!x || (x.f && x.f.weiter)) return null;
-  const drole = (kontext && kontext.drole) || null, z = { woerter: { personen: [], baustellen: [], haeuser: [], projekte: [], ...woerter }, jetzt, heute: berlinTag(jetzt), drole, kennt, folgt: () => !!folgt && !!folgt(txt(roh)) }, k = q.replace(VORN, "").trim() || q;
+  const drole = (kontext && kontext.drole) || null, z = { woerter: { personen: [], baustellen: [], haeuser: [], projekte: [], ...woerter }, jetzt, heute: berlinTag(jetzt), drole, kennt, antworte, folgt: () => !!folgt && !!folgt(txt(roh)) }, k = q.replace(VORN, "").trim() || q;
   const alle = erbt(f.slice(-8).map((y) => lesen(y, z.woerter))), offen = x.befehl && x.stand === "offen" ? x : null, kart = f.map((y) => !!y.befehl).lastIndexOf(true), getan = !offen && kart >= f.length - 3 && kart >= 0 && f[kart].stand === "lauf" && f[kart].lauf && f[kart].lauf.ok && !f.slice(kart + 1).some((y) => TUN.test(satzVon(y))) ? f[kart] : null;
   // ① die Karte, die noch auf ihr « Ja » wartet
   if (offen) {
@@ -323,7 +336,7 @@ export function gespraech(roh, { faden = [], welt = null, kontext = null, jetzt 
   if (!fragt && getan === null && V1(k, l)) return { satz: `Bring ${V1(k, l)} ${k}` };
   { const m = /^(er|sie)\s+((?:soll|ist|hat|kommt|fehlt|war|bleibt|kann|will)\s.+)$/iu.exec(k), P = [...l].reverse().find((y) => y.personen.length); if (m && !fragt && P && /^soll\s.*zurück/iu.test(m[2]) && l.at(-1).artikel.length) return P.personen.length === 1 ? { satz: `Erinnere ${P.personen[0]} an die Rückgabe` } : welche("Wen meinst du?", P.personen, (n) => `Erinnere ${n} an die Rückgabe`); if (m && !fragt && P && P === l.at(-1) && P.personen.length === 1) return { satz: `${P.personen[0]} ${m[2]}` }; }
   // ⑤ die kurze Frage
-  if (!fragen.length || l.at(-1).befehl) return null; return naechsteZeile(k, fragen) || ausDerAntwort(k, fragen, z) || kurzeFrage(k, fragen, z) || ergaenzt(k, fragen, z, { fragt: true, ordre });
+  if (!fragen.length || l.at(-1).befehl) return null; return werDavon(k, fragen, z) || naechsteZeile(k, fragen) || ausDerAntwort(k, fragen, z) || kurzeFrage(k, fragen, z) || ergaenzt(k, fragen, z, { fragt: true, ordre });
 }
 /** « bis Mittwoch in die Werkstatt » nach einem Satz über ein Auto. */
 const V1 = (k, l) => (/^(?:(?:ab|bis|am|für)\s+.+\s+)?(?:in|zur|zum)\s+(?:die\s+)?(?:werkstatt|tüv)(?:\s+(?:ab|bis|am|für)\s+.+)?(?:\s+damit)?$/iu.test(k) && l.at(-1).wagen.length === 1 ? l.at(-1).wagen[0] : null);
