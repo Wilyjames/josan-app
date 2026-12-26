@@ -18,7 +18,7 @@ import { schirmLesen } from "../server/schirm.js";
 import { schnellNeu } from "./schnell.js";
 import { ausgangLaden, kostenLaden, lade, NACH } from "./laden.js";
 import { gruppeNeu } from "./arbeiter.js";
-import { dossiersOhne, ohneMedizin } from "./privat.js";
+import { dossiersOhne, ohneMedizin } from "./privat.js"; import { aufTabellen } from "../../../data/tabellenKlingel1226.js";
 
 /** Ce qui a été décidé : petit, donc ici. Le reste (laden.js) va au Worker. */
 export const entschiedenLaden = () => lade([import("../../planspielFassung/direkt/teile/entschieden.js")]);
@@ -30,7 +30,7 @@ export const sitzungVergessen = () => { SITZUNG = null; };
 const PORTEN = {
   konto: () => { try { return window.storage.kontoId() || null; } catch { return null; } }, geld: (profil) => ichVon(profil).geld,
   rechnung: async (profil) => berechnetGeteilt((await import("../kern/anschluss.js")).berechnetPorten(profil)),
-  schnell: schnellNeu, dossiers: () => schirmLesen("entscheidungen"), entschieden: entschiedenLaden, ausgang: ausgangLaden, kosten: kostenLaden,
+  schnell: schnellNeu, dossiers: () => schirmLesen("entscheidungen"), entschieden: entschiedenLaden, ausgang: ausgangLaden, kosten: kostenLaden, tabellen: aufTabellen,
   kontext: async (profil, alt) => { const { supabase } = await import("../../../supabase.js"); return kontextNeu({ sb: supabase, profil, alt }); },
   horcher: async (o) => { const { zwillingEchtzeit } = await import("../../zwillingZustand/echtzeit.js"); return horchen({ ...o, speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }); },
 };
@@ -83,6 +83,7 @@ export function quelleNeu({ profil, zeige, porten = {}, dauer = {} }) {
     if (geld) try { await motor(p.kosten, gibKosten, "kosten"); } catch (e) { melde(e); setz({ KOSTEN: B.KOSTEN || null }); }
     if (lebt && B.ENTSCHIEDEN && (B.ENTSCHIEDEN.wahlen || []).length) try { const M = await motor(p.ausgang, (w, s) => { if (w.get("ENTSCHIEDEN")) gibEntschieden(w, s); }, "ausgang"); if (M) { if (E) E.halt(); E = M; } } catch (e) { melde(e); }
   })();
+  const abTab = p.tabellen ? p.tabellen(/^zwilling_(entscheidung|bereich_stopp$)/, () => { if (lebt) dossiers(); }) : null;   // ④ aussi quand un dossier est décidé ailleurs (echtzeit:tabellen_1226)
   if (SITZUNG) zeige(B);
-  return { fertig: los, neu: () => (E ? E.D.start() : los), stop() { lebt = false; if (S) S.stop(); if (R) R.halt(); for (const M of [...zu]) M.halt(); } };
+  return { fertig: los, neu: () => (E ? E.D.start() : los), stop() { lebt = false; if (abTab) abTab(); if (S) S.stop(); if (R) R.halt(); for (const M of [...zu]) M.halt(); } };
 }

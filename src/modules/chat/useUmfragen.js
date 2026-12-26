@@ -48,5 +48,5 @@ export function useUmfragen(konvId, { aus = false, stand = 0, ichName = "", onFe
     try { await repo.schliessen(id); } catch (e) { if (onFehler) onFehler(e); } finally { holen(); }
   }, [onFehler, holen, repo, nurLesen]);
   const anlegen = useCallback((id, u) => repo.anlegen(konvId, id, u).finally(() => { holen(); }), [konvId, holen, repo]);
-  return { von, waehlen, schliessen, anlegen, holen, aus };
+  return { karte, von, waehlen, schliessen, anlegen, holen, aus };
 }

@@ -27,9 +27,11 @@ export const KANAL = 'app_state_rt', ANLAUF_MS = 10000
 export const ZWILLING_TABELLEN = Object.freeze(['zwilling_fakten', 'zwilling_katalog', 'zwilling_regler_soll', 'zwilling_soll', 'zwilling_frist', 'zwilling_profil_traeger', 'zwilling_vertretung'])
 export const ALLES = '*'
 export const EINGESTELLT = 'josan:einstellung-gespeichert'
-/** Les tables où vivent les réglages ; aucune autre n'est relue pour un réglage. */
 /** Ces tables peuvent être écrites pendant qu'on les lit (faits, propositions, étapes du réseau) : au plus une relecture par ZWILLING_MS. */
 export const EIGENES = /^(netz_motor_(aktionen|vorgaenge)|tagesbericht_netz_vorschlaege|papierkorb|zwilling_szenario)$/
+/** Ihre Zeilen liest das Haus Lohn über lohnKetteLesen, nicht über eine eigene Tabelle des Teils : sie wecken es wie der Monatsabschluss. */
+const LOHN = /^(lohn_(auszahlungen|freigaben|klaerungsfaelle)|material_lohnabzuege)$/
+/** Les tables où vivent les réglages ; aucune autre n'est relue pour un réglage. */
 export const istEinstellung = (t) => /^(zwilling_|netz_|app_config$)/.test(t) && t !== 'zwilling_fakten'
 /** Un Teil qui dépend de l'heure le déclare ainsi : relu chaque minute. */
 export const UHR = 'uhr'
@@ -73,7 +75,8 @@ export function horchen({ tabellen, wecken, zustand = () => {}, speicher = null,
     try { weg.push(zwilling(() => { if (lebt && zTimer === null) zTimer = planen(los, Math.max(0, zAm + ZWILLING_MS - jetzt())) })) } catch (e) { console.error(e) }
   }
   const eigenAm = new Map()   // ⑦
-  if (tabellenRuf) weg.push(tabellenRuf(/^/, (namen) => { for (const t of namen) { if (!teil.stumm.includes(t) && !teil.zwilling.includes(t)) continue; if (!EIGENES.test(t)) { klingel(t); continue }
+  if (tabellenRuf) weg.push(tabellenRuf(/^/, (namen) => { for (const t of namen) { if (LOHN.test(t)) for (const n of namenAus({ key: 'state:monatsabschluss' })) if (teil.schluessel.some((x) => trifft(x, n))) klingel(n)
+    if (!teil.stumm.includes(t) && !teil.zwilling.includes(t)) continue; if (!EIGENES.test(t)) { klingel(t); continue }
     const n = jetzt(), wann = Math.max(n, (eigenAm.get(t) ?? -ZWILLING_MS) + ZWILLING_MS); if ((eigenAm.get(t) ?? 0) > n) continue; eigenAm.set(t, wann); if (wann === n) klingel(t); else planen(() => klingel(t), wann - n) } }))
   const hoer = (z, typ, f) => { if (!z || !z.addEventListener) return; z.addEventListener(typ, f); weg.push(() => z.removeEventListener(typ, f)) }
   hoer(fenster, 'online', () => { klingel(ALLES, 0); melden() }); hoer(fenster, 'offline', melden)

@@ -18,6 +18,8 @@ export const TABELLEN_ZIELE = Object.freeze([
   [/^zuweisungen$/, [["bestaetigung"], ["unbestaetigt"]]],
   [/^planungs_faelle$/, [["planungsfaelle"], ["einsatzsteuerung", "faelle"]]],
   [/^arbzg_ausnahmen$|^vertrag_kontingent_freigaben$/, [["einsatzsteuerung"]]],
+  [/^netz_signal_regler$|^zwilling_frist$/, [["zwilling-ma"], ["fuhrpark"]]],
+  [/^zwilling_vertretung$|^tagesbericht_(funktionen|zuordnungen|ablaeufe)$/, [["tagesbericht"], ["zwilling-ma"], ["n3", "traegerOhneRecht"]]],
   [/^tagesbericht_/, [["tagesbericht"], ["zwilling-ma"]]],
   [/^netz_|^zwilling_/, [["zwilling-ma"]]],
   [/^kraftstoff_|^tankbelege$|^geld_/, [["kraftstoff"], ["ln", "tankbelegzuordnung"]]],

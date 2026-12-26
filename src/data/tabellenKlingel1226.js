@@ -23,7 +23,7 @@ export function tabellenMelden(namen, alles = false) {
   for (const h of [...HOERER]) { try { if (alles || [...namen].some((n) => h.muster.test(n))) h.f(new Set(namen)); } catch (e) { console.warn("[tabellen]", e && e.message); } }
 }
 
-const einstellungEcht = () => import("../modules/zwillingRegler/leitstand/einstellungSofort1225.js").then((m) => m.einstellungGeaendert()).catch(() => { /* les minuteries restent */ });
+const einstellungEcht = () => import("../modules/zwillingRegler/leitstand/einstellungSofort1225.js").then((m) => m.einstellungGeaendert({ an: () => true })).catch(() => { /* les minuteries restent */ });
 /** Une rafale de noms → une relecture. Pur : tout s'injecte. */
 export function tabellenRafale({ invalidieren, melden = tabellenMelden, einstellung = einstellungEcht, versteckt = () => typeof document !== "undefined" && document.hidden, zufall = Math.random,
   jetzt = () => Date.now(), planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) } = {}) {

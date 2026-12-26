@@ -9,19 +9,20 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { teamZitatVon } from "../chat/teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message précis
 import { zuZitat } from "../chat/msgZitat.js";
-import { TeamB2Icon as I } from "./teamB2Icons.jsx";
+import { TeamB2Icon as I } from "./teamB2Icons.jsx"; import { UmfrageKarte } from "../chat/components/ChatUmfrage.jsx"; import { umfragenEinordnen } from "./gruppeUmfragen1226.js"; import { uhrzeit } from "./maGruppeAnsicht.js";
 import WartendeBlasen from "../chat/components/WartendeBlasen.jsx"; import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 
 export const SCHREIBEN_GRUND = "In einer Unterweisung schreibt nur die Disposition. Du liest und bestätigst."; const SCHREIBEN_VERWALTER = "In dieser Gruppe schreibt die Gruppenverwaltung. Du liest mit.";
 
 export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = null, hinweis = null,
   onZurueck = undefined, onInfo = undefined, onInfoZu = undefined, onBestaetigen = () => {},
-  verlassenHinweis = null, onVerlassen = undefined, nurLesen = false, text = "", onText = null, onSenden = null, sendet = false, zitat = null, onZitat = null, wartend = [], onWily = null }) {
+  verlassenHinweis = null, onVerlassen = undefined, nurLesen = false, text = "", onText = null, onSenden = null, sendet = false, zitat = null, onZitat = null, wartend = [], onWily = null, umfragen = null, onWaehlen = null }) {
   const box = useRef(null); const eingabe = useRef(null); const [gewaehlt, setGewaehlt] = useState(null);
   // 18.11 1129i (c) (M6) : la cloche ouvrait le groupe en HAUT (messages anciens). Comme le fil à deux (TeamFil.jsx), la
   // liste défile d'elle-même jusqu'au dernier message — à l'ouverture et à chaque nouveau ; la liste seule, pas la page.
-  const anzahl = a ? a.nachrichten.length + wartend.length : 0; const gid = a ? a.id : null;
-  useEffect(() => { const e = box.current; if (e) e.scrollTop = e.scrollHeight; }, [anzahl, gid]);
+  const anzahl = a ? a.nachrichten.length + wartend.length : 0; const gid = a ? a.id : null; const ordnung = umfragenEinordnen(a ? a.nachrichten : [], umfragen), uZahl = umfragen instanceof Map ? umfragen.size : 0;
+  const umfrage = (u) => <div key={"u" + u.id} className="mx-bm mx-b2-umf" data-anker="team.ma.gruppe.umfrage">{u.vonName && !u.eigene && <div className="mx-who">{u.vonName}</div>}<div className="mx-bb"><UmfrageKarte um={u} gesperrt={nurLesen} onWaehlen={onWaehlen} /><span className="mx-tm2">{uhrzeit(u.am)}</span></div></div>;
+  useEffect(() => { const e = box.current; if (e) e.scrollTop = e.scrollHeight; }, [anzahl, gid, uZahl]);
   if (!a) return null;
   const kann = !!(onZitat && a.schreiben && onSenden && !nurLesen);
   return (
@@ -39,6 +40,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
           <Fragment key={n.id}>
             {n.tag && <div className="mx-sysm">{n.tag}</div>}
             {i === 0 && a.beitritt && <div className="mx-sysm"><I id="info" />{a.beitritt}</div>}
+            {(ordnung.vor.get(n.id) || []).map(umfrage)}
             {(() => { const zv = kann && !n.unterweisung ? teamZitatVon({ id: n.id, wer: n.name, text: n.text, zurueckgezogen: n.zurueckgezogen }) : null, wz = !!onWily && !nurLesen && n.wer !== "Du" && !n.unterweisung && !n.zurueckgezogen && !!String(n.text || "").trim();   /* 25.12 (ZWILLING-SMART-4) : Wily fragen geht auch, wo man nur liest ; zurückschreiben nicht (senden : null) */ return (
             <div className={"mx-bm" + (n.wer === "Du" ? " me mx-me" : "")} data-mid={n.id} data-m={n.id}>
               {n.wer !== "Du" && <div className="mx-who">{n.wer}</div>}
@@ -68,6 +70,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
             </div>); })()}
           </Fragment>
         ))}
+        {ordnung.ende.map(umfrage)}
         <WartendeBlasen zeilen={wartend} />
         {hinweis && <div className="mx-b2-grund" role="status">{hinweis}</div>}
       </div>

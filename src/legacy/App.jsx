@@ -1655,11 +1655,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       }
     });}
     })();},[]);
-
-  // 26.12.2026 (echtzeit:tabellen_1226, AUS : aucun canal) : les tables que app_state n'annonce pas (cloches, groupes, échanges, Tagesbericht, ordres du Zwilling…)
-  const kontoId=(account&&account.id)||null,istBuero=!!(account&&(account.drole||(Array.isArray(account.droles)&&account.droles.length)));
-  useEffect(()=>{if(!istTeamModus()||DEMO||!kontoId)return undefined;return tabellenKlingelStarten({konto:kontoId,buero:istBuero});},[kontoId,istBuero]);
-
+  const kontoId=(account&&account.id)||null,istBuero=!!(account&&(account.drole||(Array.isArray(account.droles)&&account.droles.length)));useEffect(()=>{if(!istTeamModus()||DEMO||!kontoId)return undefined;return tabellenKlingelStarten({konto:kontoId,buero:istBuero});},[kontoId,istBuero]);   // 26.12.2026 (echtzeit:tabellen_1226, AUS : aucun canal) : les tables que app_state n'annonce pas (cloches, groupes, échanges, Tagesbericht, ordres du Zwilling…)
   useEffect(()=>{if(!istTeamModus()||DEMO)return;   // pas de sync temps réel en mode démo (sinon écrase les données de démonstration)
     let rtTimer=null;
     // Wortlaut 531 ① : `refresh` reçoit TOUTES les clés d'une rafale

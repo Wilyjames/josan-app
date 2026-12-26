@@ -8,7 +8,7 @@ import { klartextBreit } from "../../lib/klartextBreit.js"; import { useEffect, 
 // HOTFIX 13.11 : team-b2.css (palette MA + ce qu'elle ne dit pas) est importée par les CONTENEURS (TeamMaB1, harnais __vorschau__) — le Team bureau (KommTeam) monte ce sous-écran sans créer de feuille partagée de plus (MAX_ASSETS 140)
 import TeamGruppe from "./TeamGruppe.jsx";
 import { TeamB2Icon } from "./teamB2Icons.jsx";
-import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";
+import { useGruppenUmfragen } from "./gruppeUmfragen1226.js"; import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";
 import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFIX 10.11 (Proprietaire : « chez les Mitarbeiter, ça prend toujours l'e-mail ») : noms complets (112400/112500)
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
 import { maSakraAnsicht } from "./maSakraAnsicht.js";
@@ -38,9 +38,10 @@ export function NichtInAnsicht({ onZurueck, titel = "Gruppe" }) {
 function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck, onWily = null }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
   const { ansicht: ansicht0, fehler, bestaetigen, verlassen: verlassenGeste, senden, wartend } = useMaGruppe(id, { server, nurLesen, jetzt: uhr });
-  const [volle, setVolle] = useState(null);
+  const [volle, setVolle] = useState(null); const [umFehler, setUmFehler] = useState(null);
   const zahl = ansicht0 && Array.isArray(ansicht0.nachrichten) ? ansicht0.nachrichten.length : 0;
   useEffect(() => { if (nurLesen || !id || !zahl) return undefined; let aus = false; teamNamen.lesen("gruppe", id).then((r) => { if (!aus && r) setVolle(r.nachrichten); }); return () => { aus = true; }; }, [id, zahl, nurLesen]);
+  const umfragen = useGruppenUmfragen(id, { nurLesen, stand: zahl, onFehler: () => setUmFehler("Stimme nicht gespeichert. Bitte erneut versuchen.") });   // 26.12 (echtzeit:tabellen_1226) : les sondages du groupe
   const ansicht = useMemo(() => (ansicht0 && volle ? { ...ansicht0, nachrichten: ansicht0.nachrichten.map((n) => (n.wer === "Du" || !volle[n.id] ? n : { ...n, wer: nameFuer(volle, n.id, n.wer), name: nameFuer(volle, n.id, n.name) })) } : ansicht0), [ansicht0, volle]);
   // FIX-TEAM 09.11 (audit B2) : la saisie du groupe — un brouillon, un id d'envoi gardé jusqu'au succès (pas de doublon au réessai)
   const [txt, setTxt] = useTeamEntwurf(nurLesen || !id ? null : "gruppe:" + id); const [zitat, setZitat] = useState(null);   // t-mateam PR-ma-c-06   // 09.11 KOMM-12 · lot ② : la réponse en cours
@@ -84,7 +85,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck, onWily = null })
   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : das Ergebnis geht als Antwort auf diese Nachricht in dieselbe Gruppe ; ein Entwurf, der dasteht, bleibt
   const wily = !onWily || nurLesen ? null : (n) => { const l = ansicht.nachrichten, i = l.indexOf(n), kennung = neueGruppenNachrichtId(); onWily({ text: n.text, von: n.name || n.wer, am: n.am || null, vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).map((x) => ({ text: x.text, von: x.name || "", am: x.am || null })), chat: ansicht.name, senden: ansicht.schreiben ? async (t) => (await senden(kennung, t, n.id)).ok === true : null }); };
   return (
-    <TeamGruppe ansicht={ansicht} wartend={wartend} nurLesen={nurLesen} infoOffen={info} laeuft={laeuft} hinweis={grund}
+    <TeamGruppe ansicht={ansicht} wartend={wartend} nurLesen={nurLesen} infoOffen={info} laeuft={laeuft} hinweis={grund || umFehler} umfragen={umfragen.karte} onWaehlen={(uid, i) => { setUmFehler(null); return umfragen.waehlen(uid, i); }}
       text={txt} onText={setTxt} onSenden={onSenden} sendet={sendet} onWily={wily} zitat={zitat} onZitat={nurLesen ? null : setZitat}
       onZurueck={onZurueck} onInfo={() => setInfo(true)} onInfoZu={() => { setInfo(false); setVerlassen(null); }} onBestaetigen={onBestaetigen}
       verlassenHinweis={verlassen} onVerlassen={async () => {
