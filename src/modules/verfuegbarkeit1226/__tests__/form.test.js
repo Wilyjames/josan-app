@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { anwenden, bisVon, bisZeilen, gesteZeilen, gruppen, klarDa, kwVon, montagVon, personLage, pruefenZeilen, wegSeit, wegZeilen, zaehlen } from "../form.js";
+import { anwenden, bisVon, bisZeilen, daZeilen, gesteZeilen, grundZeilen, gruppen, klarDa, kwVon, montagVon, personLage, pruefenZeilen, wegSeit, wegZeilen, zaehlen } from "../form.js";
 
 const W = "2026-12-28", V = "2026-12-21", heute = "2026-12-26";
 const p = (id, x = {}) => ({ id, name: id, letzte: "2026-12-22", ...x }), lage = (x, zeilen = [], woche = W) => personLage(x, { zeilen, woche, heute });
@@ -20,6 +20,11 @@ describe("Wer ist da? : die Woche", () => {
     const eins = anwenden([{ ma_id: "a", woche: "2027-02-01", stand: "nicht", tage: null, grund: null }], bisZeilen([], { maId: "a", woche: W, bis: "2027-01-13" })).zeilen; expect(bisVon(eins, "a", W)).toBe("2027-01-13");
     const kurz = anwenden(eins, bisZeilen(eins, { maId: "a", woche: W, bis: "2026-12-30" })); expect(kurz.zeilen.map((z) => [z.woche, z.tage]).sort()).toEqual([[W, [1, 2, 3]], ["2027-02-01", null]]); expect(bisVon(kurz.zeilen, "a", W)).toBe("2026-12-30");
     expect(bisVon(anwenden(kurz.zeilen, kurz.vorher).zeilen, "a", W)).toBe("2027-01-13"); expect(bisVon(anwenden(eins, bisZeilen(eins, { maId: "a", woche: W, bis: "2027-01-24" })).zeilen, "a", W)).toBe("2027-01-24");
+  });
+  it("« Verfügbar » nach « bis » nimmt die ganze Reihe zurück ; eine spätere, eigene Abwesenheit bleibt ; das Wort gilt für alle Wochen", () => {
+    const alt = anwenden([{ ma_id: "a", woche: "2027-02-01", stand: "nicht", tage: null, grund: null }], bisZeilen([], { maId: "a", woche: W, bis: "2027-01-13" })).zeilen, r = anwenden(alt, daZeilen(alt, "a", W));
+    expect(r.zeilen.map((z) => [z.woche, z.stand]).sort()).toEqual([[W, "da"], ["2027-02-01", "nicht"]]); expect(anwenden(r.zeilen, r.vorher).zeilen).toHaveLength(4); expect(daZeilen(r.zeilen, "a", W)).toHaveLength(1);
+    expect(grundZeilen(alt, "a", W, "Schule").map((z) => [z.woche, z.tage, z.grund])).toEqual([[W, null, "Schule"], ["2027-01-04", null, "Schule"], ["2027-01-11", [1, 2, 3], "Schule"]]); expect(grundZeilen([], "a", W, "Privat")[0].stand).toBe("nicht");
   });
   it("« bis » zeigt nichts bei einzelnen Tagen ; eine ganze Woche geht bis Sonntag", () => { const z = (tage) => [{ ma_id: "a", woche: W, stand: "nicht", tage }]; expect(bisVon(z([4, 5]), "a", W)).toBeNull(); expect(bisVon(z(null), "a", W)).toBe("2027-01-03"); expect(bisVon([], "a", W)).toBeNull(); });
   it("« Arbeitet nicht mehr hier » nimmt mit, was für später gesagt war ; Rückgängig bringt es wieder", () => {

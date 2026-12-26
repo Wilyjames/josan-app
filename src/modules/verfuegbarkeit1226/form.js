@@ -44,6 +44,10 @@ export function bisZeilen(zeilen, { maId, woche, grund = null, bis }) {
   const neu = gesteZeilen({ maId, woche, stand: "nicht", grund, bis }), ende = neu[neu.length - 1].woche;
   return [...neu, ...reihe(zeilen, maId, woche).filter((z) => z.woche > ende).map(leer)];
 }
+/** « Verfügbar » nach einem « bis » : auch die Wochen, die das « bis » dahinter geschrieben hat, gehen weg. */
+export const daZeilen = (zeilen, maId, woche) => [rein({ ma_id: maId, woche, stand: "da" }), ...reihe(zeilen, maId, woche).slice(1).map(leer)];
+/** Das Wort (Schule, privat …) gilt für die ganze Reihe, nicht nur für die erste Woche. */
+export const grundZeilen = (zeilen, maId, woche, grund) => { const r = reihe(zeilen, maId, woche); return r.length ? r.map((z) => rein({ ...z, grund })) : [rein({ ma_id: maId, woche, stand: "nicht", grund })]; };
 /** « Arbeitet nicht mehr hier » enlève aussi ce qui était dit pour plus tard : une ligne plus récente y mettrait fin, et la Verwaltung n'aurait pas sa tâche. */
 export const wegZeilen = (zeilen, maId, woche) => [rein({ ma_id: maId, woche, stand: "weg" }), ...L(zeilen).filter((z) => z && z.ma_id === maId && z.woche > woche).map(leer)];
 /** Les lignes posées dans la liste ; `vorher` = ce qui était là, à renvoyer tel quel pour « Rückgängig ». */

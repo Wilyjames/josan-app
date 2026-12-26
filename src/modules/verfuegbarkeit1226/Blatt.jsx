@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { DAYS_S, berlinDatum } from "../../lib/dates.js";
-import { GRUENDE, bisZeilen, gesteZeilen, gruppen, klarDa, kwVon, personLage, plusTage, pruefenZeilen, tageDer, wegZeilen, wochentag, zaehlen } from "./form.js";
+import { GRUENDE, bisZeilen, daZeilen, gesteZeilen, grundZeilen, gruppen, klarDa, kwVon, personLage, plusTage, pruefenZeilen, tageDer, wegZeilen, wochentag, zaehlen } from "./form.js";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import "./blatt.css";
 
@@ -39,7 +39,7 @@ function Genauer({ l, woche, setzen }) {
       <p className="wid-t">{tt("An diesen Tagen nicht da")}</p>
       <div className="wid-tage">{alle.map((t, i) => <button key={t} type="button" data-fort={l.fort.includes(t) ? "" : undefined} disabled={l.fort.includes(t)} aria-pressed={aus.has(i + 1)} onClick={() => tag(i + 1)}><b>{tt(DAYS_S[i])}</b><span>{l.fort.includes(t) ? tt(l.art === "krank" ? "krank" : l.abwesend ? "weg" : "Urlaub") : t.slice(8, 10)}</span></button>)}</div>
       <p className="wid-t">{tt("Warum? Freiwillig.")}</p>
-      <div className="wid-worte">{GRUENDE.map((g) => { const an = !!(l.z && l.z.grund === g); return <button key={g} type="button" aria-pressed={an} onClick={() => setzen(l, { stand: "nicht", tage: l.tageNicht, grund: an ? null : g })}>{tt(g)}</button>; })}</div>
+      <div className="wid-worte">{GRUENDE.map((g) => { const an = !!(l.z && l.z.grund === g); return <button key={g} type="button" aria-pressed={an} onClick={() => setzen(l, { wort: an ? null : g })}>{tt(g)}</button>; })}</div>
       <Bis key={l.bis || ""} l={l} woche={woche} setzen={setzen} />
       <button type="button" className="wid-weg" onClick={() => setzen(l, { stand: "weg" })}>{tt("Arbeitet nicht mehr hier")}</button>
       <p className="wid-hin">{tt("Nichts wird gelöscht. Die Person wird nicht mehr vorgeschlagen, und die Verwaltung bekommt die Aufgabe, den Austritt einzutragen.")}</p>
@@ -87,12 +87,17 @@ export default function Blatt({ woche, setWoche, heute, personen, zeilen, geprue
   const lagen = useMemo(() => personen.map((p) => personLage(p, { zeilen, woche, heute })), [personen, zeilen, woche, heute]);
   const n = useMemo(() => zaehlen(lagen), [lagen]), g = useMemo(() => gruppen(lagen, { suche, nurOffen }), [lagen, suche, nurOffen]), klar = useMemo(() => klarDa(lagen), [lagen]);
   const vorlage = useMemo(() => pruefenZeilen({ personen: lagen.filter((l) => !l.ganzFort), zeilen, woche }), [lagen, zeilen, woche]);
-  useEffect(() => { const f = (e) => { if (e.key === "Escape") zu(); else rollen(lauf.current, e); }; window.addEventListener("keydown", f); if (lauf.current) lauf.current.focus({ preventScroll: true }); return () => window.removeEventListener("keydown", f); }, [zu]);
+  const schliessen = useRef(zu); useEffect(() => { schliessen.current = zu; }, [zu]);
+  useEffect(() => { const f = (e) => { if (e.key === "Escape") schliessen.current(); else rollen(lauf.current, e); }; window.addEventListener("keydown", f); if (lauf.current) lauf.current.focus({ preventScroll: true }); return () => window.removeEventListener("keydown", f); }, []);   // einmal, beim Öffnen : eine neue Antwort nimmt niemandem das Feld aus der Hand
   const zeileMehr = !!mangel;
   useEffect(() => { const p = leiste && leiste.ma && lauf.current && [...lauf.current.querySelectorAll("[data-ma]")].find((e) => e.dataset.ma === leiste.ma); if (p) p.scrollIntoView({ block: "nearest" }); }, [leiste, zeileMehr]);   // die Leiste unten verdeckt die gedrückte Person nie
   useEffect(() => { if (!leiste) return undefined; const u = setTimeout(() => setLeiste(null), leiste.schlecht ? 12000 : 8000); return () => clearTimeout(u); }, [leiste]);
   const tun = async (neue, text, ma = null) => { const r = await schreiben(neue); setLeiste(r && r.ok ? { ma, text: r.wartet ? `${text} · ${tt("wartet auf Netz")}` : r.hinweis ? `${text}. ${r.hinweis}` : text, vorher: r.vorher } : { text: (r && r.text) || tt("Nicht gespeichert. Versuche es noch einmal."), schlecht: true }); };
-  const setzen = (l, w) => tun(w.stand === "weg" ? wegZeilen(zeilen, l.id, woche) : w.bis ? bisZeilen(zeilen, { maId: l.id, woche, grund: w.grund, bis: w.bis }) : gesteZeilen({ maId: l.id, woche, ...w }), `${l.name}: ${tt(w.stand === "da" ? "verfügbar" : w.stand === "weg" ? "arbeitet nicht mehr hier" : w.bis ? "nicht verfügbar bis" : (w.tage || []).length && w.tage.length < 7 ? "an einzelnen Tagen nicht da" : "nicht verfügbar")}${w.bis ? ` ${berlinDatum(w.bis)}` : ""}`, l.id);
+  const setzen = (l, w) => {
+    const z = w.stand === "weg" ? wegZeilen(zeilen, l.id, woche) : w.bis ? bisZeilen(zeilen, { maId: l.id, woche, grund: w.grund, bis: w.bis }) : w.wort !== undefined ? grundZeilen(zeilen, l.id, woche, w.wort) : w.stand === "da" ? daZeilen(zeilen, l.id, woche) : gesteZeilen({ maId: l.id, woche, ...w });
+    const text = w.stand === "da" ? `${tt("verfügbar")}${z.length > 1 ? `, ${tt("auch ab")} ${kurz(z[1].woche)}` : ""}` : w.stand === "weg" ? tt("arbeitet nicht mehr hier") : w.bis ? `${tt("nicht verfügbar bis")} ${berlinDatum(w.bis)}` : w.wort !== undefined ? tt(w.wort || "ohne Grund") : tt((w.tage || []).length && w.tage.length < 7 ? "an einzelnen Tagen nicht da" : "nicht verfügbar");
+    return tun(z, `${l.name}: ${text}`, l.id);
+  };
   const zurueck = async () => { const v = leiste.vorher; setLeiste(null); const r = await schreiben(v); if (!r || !r.ok) setLeiste({ text: (r && r.text) || tt("Nicht zurückgenommen."), schlecht: true }); };
   const fertig = async () => { if (vorlage.length) await tun(vorlage, `${vorlage.length} ${tt("wie letzte Woche übernommen")}`); await pruefen(woche); };
   const zeile = (l) => <Person key={l.id} l={l} woche={woche} setzen={setzen} darf={darf} offen={offen === l.id} umschalten={() => setOffen(offen === l.id ? null : l.id)} />;
