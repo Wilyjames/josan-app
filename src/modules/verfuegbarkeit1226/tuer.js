@@ -19,4 +19,4 @@ export async function senden(e, { nachgeholt = false } = {}, tuer = ruf) {
   if (nachgeholt && z.length) { const w = z.map((x) => x.woche).sort(); z = nochGueltig(z, (await lesen(w[0], w[w.length - 1], { tuer })).zeilen); if (!z.length) return { zeilen: [], vorher: [] }; z = z.map(nurZeile); }
   return tuer("verfuegbarkeit_woche_setzen", { p_zeilen: z.map(mitErwartet) });
 }
-export const warten = warteliste({ vor: "josan:plan:wer-ist-da:warten:", takt: true, senden: (e, wie) => senden(e, wie) });
+export const warten = warteliste({ vor: "josan:plan:wer-ist-da:warten:", takt: true, sofort: true, senden: (e, wie) => senden(e, wie) });

@@ -52,7 +52,7 @@ export async function schreiben(neue, stand) {
     if (r && r.konflikt && r.konflikt.length) { inAllen((d) => ({ ...d, zeilen: anwenden(anwenden(d.zeilen, vorher).zeilen, r.konflikt).zeilen })); return { ok: false, konflikt: r.konflikt, text: tt("Inzwischen hat jemand anders geantwortet. Nichts gespeichert, bitte noch einmal ansehen.") }; }
     if (r && r.wartet) return { ok: true, vorher: vorher.map(nurZeile), wartet: true };
     if (ich === lauf) { if (r && r.zeilen) inAllen((d) => ({ ...d, zeilen: anwenden(d.zeilen, r.zeilen).zeilen })); queryClient.invalidateQueries({ queryKey: [WURZEL] }); }
-    return { ok: true, vorher: ((r && r.vorher && r.vorher.length ? r.vorher : vorher)).map(nurZeile) };
+    return { ok: true, vorher: vorher.map(nurZeile), hinweis: r && r.aufgabe_fehlt ? tt("Die Aufgabe für die Verwaltung konnte nicht angelegt werden. Bitte sag dort selbst Bescheid.") : "" };   // `vorher` von hier : nach einer verlorenen Antwort wäre das des Servers schon das neue
   } catch (e) {
     inAllen((d) => ({ ...d, zeilen: anwenden(d.zeilen, vorher).zeilen })); queryClient.invalidateQueries({ queryKey: [WURZEL] });
     return { ok: false, text: satz(e) };
