@@ -106,3 +106,5 @@ Regarder l'écran d'abord, avec la clé allumée en test ; puis production ; pui
 - `kraftstoff:alarm_server` : ALLUMÉE en production à 23:58. `ks-schaetz-waechter` est posée (test et production, dernière version) ; premier passage « gelaufen », aucune cloche en trop. Pas encore vue avec un vrai dépassement.
 - Migrations : 0 oubliée. 016800 et 017100 attendent l'oui du Chef ; 023000 va avec le lot de Wily ; 20261224023100 (Wörterbuch) ne se pose pas : le Chef a écrit « L'Administrator seul » le 07.10.
 - 57b en production le 26.12. à 00:05 (8a35a5a829c).
+
+- 26.12., ~03:25, le Chef : **non** à `notifications:purge_gelesen_1216` et à `verlauf:personendaten_ohne_wert_1223`. Refusées, ne plus redemander.

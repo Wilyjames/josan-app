@@ -164,3 +164,4 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 | Z4 | temps réel, tous profils |
 | CSS-BUERO | ronde de photos |
 | LOTS-RESTES | Arbeitsunfall du bureau (20261226010000) |
+- ~03:25 : le Chef dit NON : `notifications:purge_gelesen_1216` et `verlauf:personendaten_ohne_wert_1223` restent éteintes. Refusées, ne plus redemander.
