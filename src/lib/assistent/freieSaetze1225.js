@@ -5,7 +5,7 @@
 //  Ein neues Wort für dieselbe Sache kommt in die Gruppe, nicht in eine neue Zeile.
 // ============================================================
 import { normalisieren } from "./lesehilfe.js";
-import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js"; import { ALLTAG_ZEILEN } from "./freieSaetzeAlltag1225.js"; import { LEITUNG_ZEILEN } from "./freieSaetzeLeitung1225.js"; import { MODUL_ZEILEN } from "./regeln/index.js";
+import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js"; import { ALLTAG_ZEILEN, BUERO } from "./freieSaetzeAlltag1225.js"; import { LEITUNG_ZEILEN } from "./freieSaetzeLeitung1225.js"; import { MODUL_ZEILEN } from "./regeln/index.js";
 
 const flach = (t) => ` ${normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss")).replace(/[^a-z0-9]+/g, " ").trim()} `;
 const TAG = "heute|morgen|ubermorgen|gestern|vorgestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende|woche", WER = "wer|jemand|einer|irgendwer|irgendjemand|leute|welche", AUTO = "(?:bus|kombi|kasten|kastenwagen|kleinwagen|transporter|sprinter|wagen|auto|fahrzeug) \\d+";
@@ -31,8 +31,8 @@ const ZEILEN = [
   ["wi-f30", ["offene posten|offenen posten", "summe|euro|betrag|geld|rechnung\\w*"], "schicht\\w*|leute", { nur: ["statistiker", "chefin", "master", "lohn", "projektmanager"], vor: true }],
   // S1 25.12 (die Sätze aus dem Lauf durch die App) : Vergangenes, Stunden eines Kunden, Zahlung, Eingang, Kosten
   ["plan-f1", ["wer", "war|waren", "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag", `vor ort|da|dabei|draussen|dort|${ORT}`], "krank\\w*|urlaub|chef|nicht|noch nie|fahrer|gefahren|unterschrieben|zu spat|vorher|sonst", { statt: [/^(.*?)\bwar(?:en)?\b(.*?)[?.\s]*$/iu, "$1hat$2 gearbeitet"], vor: true }],
-  ["wi-f6", ["stunden|arbeitsstunden", "kunden?|auftraggeber", `${KUNDE}|infrago|fwd|fsg`], `${PERSON}|umsatz|rechnung\\w*|euro|kosten|geplant|mindest\\w*`, { nur: ["chefin", "master", "projektmanager", "statistiker"], vor: true }],
-  ["wi-f6", ["stunden|arbeitsstunden", `${KUNDE}|infrago|fwd|fsg`, "fur|bei", "gearbeitet|geleistet|gemacht|hatten|haben wir"], `${PERSON}|umsatz|rechnung\\w*|euro|kosten|geplant`, { nur: ["chefin", "master", "projektmanager", "statistiker"], vor: true }],
+  ["wi-f6", ["stunden|arbeitsstunden", "kunden?|auftraggeber", `${KUNDE}|infrago|fwd|fsg`], `${PERSON}|umsatz|rechnung\\w*|euro|kosten|geplant|mindest\\w*`, { nur: BUERO, vor: true }],
+  ["wi-f6", ["stunden|arbeitsstunden", `${KUNDE}|infrago|fwd|fsg`, "fur|bei", "gearbeitet|geleistet|gemacht|hatten|haben wir"], `${PERSON}|umsatz|rechnung\\w*|euro|kosten|geplant`, { nur: BUERO, vor: true }],
   ["wi-f36", ["wie lange|wie viele tage|wieviele tage", "zahlt|bezahlt|zahlen|bezahlen|zahlung", "infrago|fwd|fsg"], `lohn|gehalt|vorschuss|miete|krank\\w*|offen|${KUNDE}`, { satz: "⇢wi-f36 Zahlungsdauer je Kunde", nur: ["chefin", "master", "statistiker"], vor: true }],
   ["wi-f30", ["rechnung|rechnungen", "storniert\\w*|storno\\w*|gutschriften?"], "stornier|material", { satz: "⇢koo-f7 stornorechnung", nur: ["lnb", "chefin", "master", "statistiker", "lohn"], vor: true }],
   ["ln-f7", ["lns?|leistungsnachweise?n?", "eingereichte?n?r?|reingekommen\\w*|abgegebene?n?", "heute|gestern|neue?|diese woche"], "nicht|fehl\\w*|noch|verschickt|geschickt|gesendet", { statt: [/^.*?(gestern|diese woche|heute|$).*$/iu, "Welche Leistungsnachweise sind $1 eingegangen"], nur: ["lnb", "chefin", "master"], vor: true }],

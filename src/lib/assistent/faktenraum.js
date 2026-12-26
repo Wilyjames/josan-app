@@ -1234,15 +1234,16 @@ function projektNamen(welt) { const e = welt && welt.fragen && welt.fragen.proje
 export function woerterDerWelt(welt) {
   const sd = welt && welt.data ? welt.data.stammdaten : null;
   const weeks = wochenVon(welt) || [];
-  const baustellen = new Set();
+  const baustellen = new Set(), kunden = new Set([...(sd && Array.isArray(sd.kunden) ? sd.kunden : []), ...(sd && Array.isArray(sd.kundenStammdaten) ? sd.kundenStammdaten : [])].map((k) => txt(k && k.name ? k.name : k)).filter((n) => n && !/^kunde$/iu.test(n)));   // S2 26.12 : auch die Kundenkartei und der Plan ; fehlte der Name, bekam « Umsatz von Kunde X » die Zahl der ganzen Firma
   for (const w of weeks) {
     for (const b of (Array.isArray(w && w.blocks) ? w.blocks : [])) {
+      for (const d of (Array.isArray(b && b.days) ? b.days : [])) if (d && txt(d.kunde) && !/^kunde$/iu.test(txt(d.kunde))) kunden.add(txt(d.kunde));
       for (const t of (Array.isArray(b && b.titles) ? b.titles : [])) if (txt(t)) baustellen.add(txt(t));
     }
   }
   return {
     baustellen: [...baustellen],
-    kunden: sd && Array.isArray(sd.kunden) ? sd.kunden.map((k) => txt(k && k.name ? k.name : k)).filter(Boolean) : [],
+    kunden: [...kunden],
     personen: sd && Array.isArray(sd.mitarbeiter)
       ? sd.mitarbeiter.map((m) => txt(m && m.name)).filter(Boolean) : [],
     funktionen: FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel)).filter(Boolean),
