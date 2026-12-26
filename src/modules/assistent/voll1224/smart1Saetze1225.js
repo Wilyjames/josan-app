@@ -1,7 +1,7 @@
 // ZWILLING-SMART-1, 25.12.2026 (ordre du Chef : « toutes les phrases, il doit pouvoir le faire ») — AUFGABEN, ZWILLING, KOORDINATION, BERICHTE, NACHRICHTEN UND EINSTELLUNGEN, WIE MAN SIE SAGT.
 // Die Karten gibt es alle schon ; sie lasen nur ihren einen Satz. Hier steht, in welcher Wendung derselbe Auftrag noch gesagt wird : das DING (Aufgabe, Lektion, Kette …) und was damit GETAN wird, in beliebiger Folge. Heraus kommt der Satz, den die Karte liest.
 // Regeln : nur Wörter dieser sieben Bereiche ; was nach dem Doppelpunkt steht, bleibt, wie es gesagt ist ; fehlt etwas, fragt die Karte oder diese Datei, mit Knöpfen ; im Zweifel `null`, dann liest, wer bisher las. PUR : nichts wird geschrieben.
-import { euroGesagt } from "../../../lib/format.js";
+import { allesGesagt } from "./nichtsVerloren1226.js"; import { euroGesagt } from "../../../lib/format.js";
 import { txt, alsMuster, klein, maVon, orteIm, abteilungIm, tagLesen, datumZahlen, TAGWORT, ABTEILUNG } from "../handelnBueroHilfe.js"; import { WORT as WORT_VOLL } from "./schickDas.js"; import { schriftdeutsch } from "./klartextWorte.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
 import { korbOrdre } from "./korb1224.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 
@@ -307,7 +307,8 @@ function knoepfe(x0, z) {
 const UNKLAR = /^an\s+alle\s.*schreiben\s+und\s|^(?:der|die)\s+\p{L}+\s+will\s(?!ich)|^sag\p{L}*\s+(?:mal\s+|mir\s+)*(?:wer|wie|was|wann|wo|ob)\s|(?:^|[\s,])äh+m?(?![\p{L}])|,\s*(?:nein|moment|quatsch|halt)(?!\p{L})|^moment|dafür\s+fehlt\s+deinem|^(?:der\s+|die\s+)?(?:chef|chefin|tankstelle|kunde)\s+(?:will|möchte)\s+wissen|,\s*also\s|^(?:weil|sobald|falls)\s|„?meine\s+aufgaben“|als\s+bericht/iu;
 const LESER = [sache, knoepfe, selbst, planZiel, berichte, verlauf, einstellungen, zwilling, nachrichten, aufgaben, koordination];
 /** `null` : kein Satz dieser sieben Bereiche, oder nicht sicher. Sonst `{ satz }`, oder `{ frage, wahl: [[Knopf, Satz]] }`, wenn etwas fehlt. */
-export function smart1Satz(roh, { welt = null, jetzt = new Date() } = {}) {
+export function smart1Satz(roh, o = {}) { const r = satzRoh(roh, o); return r && r.satz ? { ...r, satz: allesGesagt(r.satz, roh, o) } : r; }   // A4 26.12 : auch der Ort bleibt im Satz (nichtsVerloren1226.js)
+function satzRoh(roh, { welt = null, jetzt = new Date() } = {}) {
   const s = txt(roh); if (!s || s.length > 400 || s.startsWith("⇢")) return null; const z = { welt, jetzt }, x = teile(s, jetzt); if (!x.kopf || UNKLAR.test(s)) return null;
   // « Neue Aufgabe für mich: Angebot schreiben bis Montag » : der Text steht schon da und bleibt ganz ; ein Tag zählt nur am Ende (Z1 26.12)
   { const m = /^(?:bitte\s+)?(?:eine\s+)?(?:neue\s+)?aufgabe\s+(?:für|an)\s+mich\s*[:,]\s*(\S.{3,}?)[\s.!]*$/iu.exec(s), b = m && /^(.{4,}?),?\s+bis\s+(?:zum\s+)?(\S+(?:\s\S+){0,2})$/iu.exec(m[1]), d = b && tagIm(b[2], jetzt), was = m && (d ? b[1] : m[1]); if (was) return { satz: `Leg mir eine Aufgabe an: ${was[0].toUpperCase()}${was.slice(1)}${d ? `, bis ${d.de}` : ""}`, ganz: true }; }

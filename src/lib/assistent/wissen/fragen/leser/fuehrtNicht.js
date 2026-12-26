@@ -128,6 +128,7 @@ export const FUEHRT_NICHT = Object.freeze({
   uploadfehler: ["Eine Liste der Fehler beim Hochladen führt die App nicht.", "Ob das System gerade gesund ist, sage ich dir. Neue Dateien auch."],
   bestellungwer: ["Bestellungen für Material führt die App nicht, also auch nicht, wer sie freigegeben hat.", "Letzte Buchungen im Lager sage ich dir."],
   ausbezahlteueber: ["Ob Überstunden ausbezahlt oder gutgeschrieben wurden, führt die App nicht getrennt.", "Der Stand steht im Stundennachweis der Person, in der Zeile „AZK“."],
+  wegweit: ["Wer den weitesten Weg zur Baustelle hat, rechnet die App nicht aus.", "Wie weit eine Unterkunft von ihrer Baustelle weg ist, sage ich dir. Frag mich: „Wie weit ist die Unterkunft von der Baustelle?“"],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
   berichtqm: ["Einen fertigen Prüfbericht je Monat führt die App nicht.", "Was bei Kontrollen aufgefallen ist, steht als Abweichung im Register. Frag mich: „Welche Abweichungen gab es im November?“"],
   unterkunftfoto: ["Ein Foto lege ich auf die Karte der Unterkunft.", "Sag mir das Haus, zum Beispiel: „Leg ein Foto zu Haus Beispiel“. Das Bild wählst du nach deinem Ja aus."],
