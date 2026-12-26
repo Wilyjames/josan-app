@@ -1342,10 +1342,13 @@ function ohneAuftraegeMein(quelle) {
   if (n.some((x, i) => x !== AUFTRAEGE_MEIN_APP[i][2])) throw new Error(`NON PROUVÉ : App.jsx : complément « Aufträge dieser Person » trouvé ${n.join(", ")} fois`);
   return AUFTRAEGE_MEIN_APP.reduce((t, [neu, alt]) => t.split(neu).join(alt), quelle);
 }
+/** SMART-2 (26.12, d6f0253cb52, trains 67b et 68) : « Monat » s'ouvre au mois que Wily vient de nommer. [aujourd'hui, avant] */
+const WILY_MONAT_APP = Object.freeze([['monateMitDaten.includes(wilyMonat("monat"))?wilyMonat("monat"):', ""], [' import { lohnMonatWunsch, lohnZeitWunsch, abwesenheitWuenschen, wilyMonat } from "../modules/lohn/monatWunsch1223.js";', ""]]);
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   // 26.12 (MA-TELEFON) : ohne lesbare Zeit steht keine Zeit, nie « Invalid Date »
   if (pfad === "src/modules/chat/components/DispoChatFaeden.jsx") quelle = quelle.replace(' import { zeitOderLeer } from "../../../lib/zeitOderLeer.js";', "").replace('return zeitOderLeer(ts, (d) => d.toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" }));', 'return new Date(ts).toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" });');
-  if (pfad === "src/legacy/App.jsx") quelle = ohneAuftraegeMein(quelle);   // le plus récent d'abord
+  if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of WILY_MONAT_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // le plus récent d'abord
+  if (pfad === "src/legacy/App.jsx") quelle = ohneAuftraegeMein(quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of REUNION_1226_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // das jüngste zuerst
   quelle = ohneKopfWoche(pfad, quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt, n] of EIGENE_AKTE_APP) if (quelle.split(neu).length - 1 === n) quelle = quelle.split(neu).join(alt);   // das jüngste zuerst
