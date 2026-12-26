@@ -82,7 +82,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck, onWily = null })
     } catch { setGrund("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setSendet(false); }
   };
   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : das Ergebnis geht als Antwort auf diese Nachricht in dieselbe Gruppe ; ein Entwurf, der dasteht, bleibt
-  const wily = !onWily || nurLesen ? null : (n) => { const l = ansicht.nachrichten, i = l.indexOf(n), kennung = neueGruppenNachrichtId(); onWily({ text: n.text, von: n.name || n.wer, am: n.am || null, vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).map((x) => ({ text: x.text, von: x.name || "", am: x.am || null })), chat: ansicht.name, mitarbeiter: "", an: ansicht.an, warumNicht: ansicht.schreiben ? null : "In dieser Gruppe schreibt nur, wer sie verwaltet.", senden: ansicht.schreiben ? async (t) => (await senden(kennung, t, n.id)).ok === true : null }); };
+  const wily = !onWily || nurLesen ? null : (n) => { const l = ansicht.nachrichten, i = l.indexOf(n), kennung = neueGruppenNachrichtId(); onWily({ text: n.text, von: n.name || n.wer, am: n.am || null, vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).map((x) => ({ text: x.text, von: x.name || "", am: x.am || null })), chat: ansicht.name, mitarbeiter: "", an: ansicht.an, warumNicht: ansicht.schreiben ? null : "Nur lesen. In dieser Gruppe schreibt die Gruppenverwaltung.", senden: ansicht.schreiben ? async (t) => (await senden(kennung, t, n.id)).ok === true : null }); };
   return (
     <TeamGruppe ansicht={ansicht} wartend={wartend} nurLesen={nurLesen} infoOffen={info} laeuft={laeuft} hinweis={grund}
       text={txt} onText={setTxt} onSenden={onSenden} sendet={sendet} onWily={wily} zitat={zitat} onZitat={nurLesen ? null : setZitat}

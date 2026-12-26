@@ -19,7 +19,7 @@ export default function ChatRueck({ q, letzte }) {
   const viele = !an ? undefined : typeof an.laden === "function" ? zahl : an.zahl === undefined ? null : an.zahl, zaehltNoch = !!an && viele === undefined;   // 26.12 : in einer Gruppe steht vor dem Ja, an wie viele es geht
   if (!e) return null;
   if (e.geheim) return <p className="wch-rueck wch-still" data-anker="wily-chat.geheim">{tt("Lohn, Gesundheit und Personalsachen schreibt Wily nicht in einen Chat.")}</p>;
-  if (e.fremd) return <p className="wch-rueck wch-still" data-anker="wily-chat.fremd">{tt("Die Antwort nennt andere Personen. In den Chat eines Mitarbeiters schreibt Wily sie nicht.")}</p>;
+  if (e.fremd) return <p className="wch-rueck wch-still" data-anker="wily-chat.fremd">{tt(q.an ? "Die Antwort nennt andere Personen. In einen Chat, den alle lesen, schreibt Wily sie nicht." : "Die Antwort nennt andere Personen. In den Chat eines Mitarbeiters schreibt Wily sie nicht.")}</p>;
   if (typeof q.senden !== "function" && q.warumNicht) return <p className="wch-rueck wch-still" data-anker="wily-chat.nur-lesen">{tt(q.warumNicht)}</p>;
   if (typeof q.senden !== "function" || z.stand === "nein") return null;
   if (z.stand === "da") return <p className="wch-rueck wch-still" role="status" data-anker="wily-chat.gesendet">{tt("Steht im Chat")} „{q.chat}“.</p>;

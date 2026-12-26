@@ -1,7 +1,7 @@
 // ZWILLING-SMART-4 · 26.12.2026 — was jemand spricht, und wer « ich » ist ; und vor dem Ja : an wie viele es geht. Alles ERFUNDEN.
 import { describe, expect, it } from "vitest"; import { renderToStaticMarkup } from "react-dom/server";
 import { entfuellt, ihrSatz } from "../../modules/wilyChat1225/gesagt.js"; import { satzFuerMich } from "../../modules/wilyChat1225/satz.js"; import { ergebnisText } from "../../modules/wilyChat1225/post.js";
-import { andere, andereImZaehler, anWen, jaWort, namenIm } from "../../modules/wilyChat1225/empfaenger.js"; import ChatRueck, { ChatWahl } from "../../modules/wilyChat1225/ChatRueck.jsx"; import { maFrage } from "../../modules/assistent/voll1224/maFrage1225.js"; import { sakraZahl } from "../../modules/ln/sakraTuer1226.js";
+import { andere, andereImZaehler, anWen, jaWort, namenIm } from "../../modules/wilyChat1225/empfaenger.js"; import ChatRueck, { ChatWahl } from "../../modules/wilyChat1225/ChatRueck.jsx"; import { schildIm } from "../../modules/assistent/voll1224/schild1226.js"; import { maFrage } from "../../modules/assistent/voll1224/maFrage1225.js"; import { sakraZahl } from "../../modules/ln/sakraTuer1226.js";
 const jetzt = new Date("2026-12-26T09:00:00Z"), am = "2026-12-26T08:00:00Z", s = (text, von = "Alba Testmann", mehr = {}) => satzFuerMich({ text, von, am, jetzt, ...mehr });
 describe("so spricht man", () => {
   it.each([["ja hallo ich wollte mal fragen wann wir am montag anfangen", "wann wir am montag anfangen"], ["also wir brauchen noch äh fünf warnwesten", "wir brauchen noch 5 Warnwesten"], ["du sag mal bitte dem büro dass es brennt", "sag mal bitte dem büro dass es brennt"], ["kannst du mir bitte sagen wo der treffpunkt ist", "wo der treffpunkt ist"], ["weißt du wann wir losfahren", "wann wir losfahren"], ["ähm wo müssen wir hin", "wo müssen wir hin"], ["Du bist am Montag dran", "Du bist am Montag dran"], ["Wir brauchen zwei Stunden", "Wir brauchen zwei Stunden"], ["Hans hat ein Auto", "Hans hat ein Auto"]])("%s", (roh, soll) => expect(entfuellt(roh)).toBe(soll));
@@ -29,8 +29,16 @@ describe("an alle Sakras gefragt", () => {
 });
 describe("die App sagt, was sie nicht hat", () => {
   const f = (t) => maFrage(t, { welt: { ma: {} }, jetzt });
-  it("Tagesbericht, Bestätigung der anderen", () => { expect(f("Habe ich den Tagesbericht von gestern schon geschickt?").f.kopf).toBe("Einen Tagesbericht gibt es in deiner App nicht."); expect(f("Sind bei mir am Montag alle bestätigt?").f.kopf).toMatch(/^Ob deine Kollegen/u); expect((f("Sind alle meine Schichten bestätigt?") || {}).f).toBeUndefined(); });
+  it("Tagesbericht, Bestätigung der anderen", () => { expect(f("Habe ich den Tagesbericht von gestern schon geschickt?").f.kopf).toBe("Einen Tagesbericht gibt es in deiner App nicht, auch nicht für gestern."); expect(f("Sind bei mir am Montag alle bestätigt?").f.kopf).toMatch(/^Ob deine Kollegen/u); expect((f("Sind alle meine Schichten bestätigt?") || {}).f).toBeUndefined(); });
   it("« haben wir frei » ist eine Frage, kein Urlaubsantrag ; der Feiertag ist ein Tag", () => { expect(f("Haben wir am Neujahrstag frei?")).toEqual({ satz: "Was arbeite ich am 1.1.?" }); expect(f("Haben wir am Montag frei?")).toEqual({ satz: "Arbeite ich am Montag?" }); expect(f("Wir brauchen noch 5 Warnwesten")).toEqual({ satz: "Uns fehlen noch 5 Warnwesten" }); expect((f("Wir brauchen noch 2 Leute") || {}).satz).not.toBe("Uns fehlen noch 2 Leute"); });
+});
+describe("ein genanntes Kennzeichen", () => {
+  it.each([["Am XX-UE 107 ist der Spiegel kaputt", "XX-UE 107"], ["am bus xx ue hundertsieben ist der reifen platt", "XX-UE 107"], ["am auto xx ue hundert", "XX-UE 100"], ["Am Auto ist die Tür kaputt", null], ["am bus ist da zwei mal was dran", null], ["der bus hat zu acht leuten platz", null], ["Bus 7 ist kaputt", null]])("%s", (t, soll) => expect(schildIm(t)).toBe(soll));
+  it("der Schaden am anderen Auto geht nie auf das eigene : Nachricht an die Disposition", async () => {
+    const { MA6_HINTEN, MA6_VORNE } = await import("../../modules/assistent/voll1224/ma6.js"), g = [...MA6_VORNE, ...MA6_HINTEN].find((x) => x.id === "ma_panne"), lies = (satz) => g.lesen({ satz, jetzt, welt: { ma: { maId: "enno-sandmark", name: "Enno Sandmark" } }, lesen: { maFahrzeuge: async () => [{ id: "f1", name: "Kastenwagen 1", kennzeichen: "XX-UE 100" }] } });
+    for (const t of ["Am XX-UE 107 ist der Spiegel kaputt", "am bus xx ue hundertsieben ist der reifen platt"]) { const k = await lies(t); expect((k.offen || [])[0], t).toBe("„XX-UE 107“ steht nicht auf deinem Namen. Darum geht es als Nachricht an die Disposition."); expect((k.schritt || {}).text || "", t).not.toBe("Dem Fuhrpark melden"); }
+    for (const t of ["Am XX-UE 100 ist der Spiegel kaputt", "am bus xx ue hundert ist der reifen platt", "Am Auto ist der Spiegel kaputt"]) expect((await lies(t)).schritt.args.fahrzeugId, t).toBe("f1");
+  });
 });
 describe("vor dem Ja : an wie viele", () => {
   it("die Zahl ist die der anderen ; unbekannt wird nie geraten", () => {
@@ -41,7 +49,7 @@ describe("vor dem Ja : an wie viele", () => {
   it("steht im Vorschlag und auf der Taste ; solange gezählt wird, geht nichts ; zu zweit steht keine Zahl", () => {
     expect(html({ an: { zahl: 42 } })).toMatch(/Geht an 42 Personen\..*Ja, an 42 Personen schreiben/su); expect(html({ an: { laden: async () => 3 } })).toMatch(/Wird gezählt ….*disabled/su); expect(html({})).not.toMatch(/Geht an|Personen/u);
   });
-  it("wo man nur liest, steht warum", () => expect(html({ senden: null, warumNicht: "In dieser Gruppe schreibt nur, wer sie verwaltet.", an: { zahl: 2 } })).toMatch(/schreibt nur, wer sie verwaltet/u));
+  it("wo man nur liest, steht warum", () => expect(html({ senden: null, warumNicht: "Nur lesen. In dieser Gruppe schreibt die Gruppenverwaltung.", an: { zahl: 2 } })).toMatch(/schreibt die Gruppenverwaltung/u));
   it("für alle bleibt draußen, was einen anderen nennt ; ohne die Namen ist nichts sicher ; Wilys Unsicherheit ist keine Antwort", () => {
     const e = (text, mehr = {}) => ergebnisText({ ...q, ...mehr }, { ...letzte, text }); expect(e("Am Montag arbeitest du mit Alba Testmann.")).toEqual({ fremd: true }); expect(e(letzte.text)).toEqual({ text: "Am Montag arbeite ich in Musterstadt." }); expect(e(letzte.text, { personen: [] })).toEqual({ fremd: true });
     for (const t of ["Da bin ich nicht sicher. Es ist nichts passiert.", "Abwesenheiten anderer: nicht freigegeben.", "Einen Tagesbericht gibt es in deiner App nicht."]) expect(e(t), t).toBeNull();
