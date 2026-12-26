@@ -399,8 +399,8 @@ qm-f13	k7	Was hat der Auditor beanstandet?
 qm-f14	k7	Welche Meldungen kamen heute im Register dazu?
 qm-f12	k7	Wer bearbeitet die Beanstandung in Moorfeld?
 qm-f9	k7	Nächstes Audit wann?
-qm-f9	k7	Audittermin?
-qm-f9	k7	Wann werden wir geprüft?
+qm-f9	k7	Zertifizierung, welches Datum?
+qm-f9	k7	Prüfer im Haus, welcher Tag?
 qm-f9	k7	Prüfer kommt wann?
 qm-f9	k7	Datum vom Audit
 qm-f9	k7	Steht eine Prüfung an?
@@ -426,7 +426,7 @@ qm-f9	k7	also ich hab kein datum fürs audit gibts da eins
 qm-f9	k7	wann war das nochmal mit dem auditor nächsten monat
 qm-f9	k7	äh is dieses jahr noch audit oder nich
 qm-f9	k7	wann kommen die vom zertifikat wieder
-qm-f9	k7	ich brauch ma den termin vom nächsten audit
+qm-f9	k7	ich brauch ma den tag wo die prüfer kommen
 qm-f9	k7	ja moin prüfung wann is die
 qm-f9	k7	Wann is'n dat nächste Audit?
 qm-f9	k7	Wann kimmtn da Auditor wieda?
@@ -1900,14 +1900,14 @@ wi-f11	k7	Welche Projekte sind noch gar nicht abgerechnet?
 lohn-f2	k7	Was fehlt noch, damit wir den Lohnmonat schließen können?
 ln-f13	k7	Fehlende A-Nummern?
 ln-f13	k7	LN ohne A-Nummer
-ln-f13	k7	Auftragsnummer leer, wo?
+ln-f13	k7	Auftragskennung leer?
 ln-f13	k7	A-Nummer nachtragen, bei welchen?
-ln-f13	k7	Wo steht keine Auftragsnummer?
+ln-f13	k7	LN ohne Auftragskennung
 ln-f13	k7	Nachweise ohne Kundennummer vom Auftrag
 ln-f13	k7	Nummernlücken bei den LN
 ln-f13	k7	A-Nummer Moorfeld fehlt?
 ln-f13	k7	Unnummerierte Aufträge zeigen
-ln-f13	k7	Bestellnummer noch offen?
+ln-f13	k7	Kennzeichen vom Auftraggeber offen?
 ln-f13	k7	Der Kunde bezahlt nur, wenn seine Auftragsnummer auf dem Nachweis steht, bei welchen haben wir sie noch nicht?
 ln-f13	k7	Ich rufe heute bei den Auftraggebern an und frage die Nummern ab, für welche Baustellen brauche ich noch eine?
 ln-f13	k7	Bei Kaltenbrück kam die Rechnung zurück, weil die A-Nummer nicht drinstand, wo passiert uns das noch?
@@ -1916,7 +1916,7 @@ ln-f13	k7	Es gibt Einsätze, die wir auf Zuruf begonnen haben, für welche haben
 ln-f13	k7	Bevor die Nachweise in die Buchhaltung wandern, muss überall die Nummer mit dem A davor stehen, wo fehlt sie?
 ln-f13	k7	Wie viele Baustellen laufen bei uns gerade ohne Nummer vom Kunden?
 ln-f13	k7	Lindenau und Eichhagen habe ich gestern nachgetragen, wo ist die Auftragsnummer weiterhin leer?
-ln-f13	k7	Welche Zettel kann ich nicht zuordnen, weil die Kennung des Auftrags nicht eingetragen wurde?
+ln-f13	k7	Bei welchen Zetteln hat uns der Kunde die Kennung des Auftrags noch nicht gegeben?
 ln-f13	k7	Sag mir bitte jede Stelle, an der statt der A-Nummer nur ein leeres Feld steht.
 ln-f13	k7	äh wo fehlt denn noch die a nummer
 ln-f13	k7	sag ma welche ln haben keine auftragsnummer
@@ -1927,7 +1927,7 @@ ln-f13	k7	also der kunde muss uns noch nummern geben für welche denn
 ln-f13	k7	wieviele nachweise sind ohne a nummer
 ln-f13	k7	äh das feld mit der auftragsnummer wo is das noch leer
 ln-f13	k7	gib ma die baustellen wo die a nummer nich drinsteht
-ln-f13	k7	wo muss ich noch ne a nummer eintragen
+ln-f13	k7	bei welchem ln is das a feld noch leer
 ln-f13	k7	Wo fehlt'n noch de A-Nummer?
 ln-f13	k7	Wo fehlt'n no d'A-Nummer?
 ln-f13	k7	Wo fehlt no die A-Nummer, sag amol?
