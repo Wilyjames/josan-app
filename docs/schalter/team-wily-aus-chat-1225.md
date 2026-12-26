@@ -29,6 +29,14 @@ Un Ersatz demandé à Wily attend que les confirmations de la semaine soient lue
 Au téléphone, la fenêtre s'écarte devant le plan ; rouverte, « In den Chat schreiben? » est encore là. Un geste repris dans le plan par « ↶ Rückgängig » n'est plus proposé comme « Erledigt ».
 La première question venue d'un chat attend que Wily ait fini de lire (au plus six secondes) : posée trop tôt, elle recevait un morceau de manuel.
 
+## Un Mitarbeiter écrit au bureau, à deux (26.12.2026)
+
+« Ich » est lui. « Ich bin krank und kann am Montag nicht kommen » prépare sa Krankmeldung pour ce jour ; « Kann ich vom … bis … Urlaub haben? » la carte Urlaub ; « Ich möchte am Mittwoch mit … tauschen » l'échange des Schichten, plus celui des voitures ; « Uns fehlen noch 2 Warnwesten in … » une tâche à la Materialwirtschaft avec le nombre et le lieu ; « Ich ziehe am … ins Haus … » la réservation.
+« Die Adresse für Montag », « mein Ansprechpartner am Montag » : Wily regarde d'abord dans le plan où il est ; deux Baustellen ce jour-là ou semaine non lue : il ne devine pas.
+« Ich kann am Mittwoch arbeiten » : rien n'est planifié ; deux boutons, voir les places libres ou l'inscrire, et la carte demande encore.
+Un enfant malade n'est pas une Krankmeldung à son nom, et le rendez-vous chez l'Arzt n'est pas répété : « … kann am … nicht arbeiten ».
+La réponse proposée lui parle toujours : « Ja, du bist eingeteilt ».
+
 ## Ce qui ne part jamais tout seul
 
 Rien n'est écrit dans un chat sans ce deuxième « Ja ». D'un ordre, le texte proposé dit seulement qu'il est fait et cite le message ; ce que la carte sait de plus reste chez la personne. Lohn, Gesundheit et Personalsachen : Wily ne propose jamais de les écrire.
@@ -39,4 +47,4 @@ Sans la fenêtre « Wily » (profil sans Wily), en Nur-Ansicht, sur ses propres 
 
 ## Essais
 
-`src/__tests__/wily-chat-1225/` ; dans l’app construite : `scripts/wily-chat-1225/spielen.mjs` (bureau et téléphone), `scripts/wily-chat-1225/telefon.mjs` (app Mitarbeiter), `scripts/wily-chat-1225/gruppe.mjs` (groupes créés à la main, bureau et app), `scripts/wily-chat-1225/sakra.mjs` (Sakra-Kanal, bureau et app), `scripts/wily-chat-1225/dreissig.mjs` (trente phrases de bureau, avec Ja et retour), `scripts/wily-chat-1225/dreissig-app.mjs` (trente phrases dans l'app ; `--saetze dreissig-sakra` : trente autres d'un Sakra).
+`src/__tests__/wily-chat-1225/` ; dans l’app construite : `scripts/wily-chat-1225/spielen.mjs` (bureau et téléphone), `scripts/wily-chat-1225/telefon.mjs` (app Mitarbeiter), `scripts/wily-chat-1225/gruppe.mjs` (groupes créés à la main, bureau et app), `scripts/wily-chat-1225/sakra.mjs` (Sakra-Kanal, bureau et app), `scripts/wily-chat-1225/dreissig.mjs` (trente phrases de bureau, avec Ja et retour), `scripts/wily-chat-1225/dreissig-app.mjs` (trente phrases dans l'app ; `--saetze dreissig-sakra` : trente autres d'un Sakra ; `--saetze dreissig-direkt` au bureau : trente messages d'un Mitarbeiter à deux).
