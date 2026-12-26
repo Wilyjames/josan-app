@@ -377,15 +377,15 @@ sm-f6	g:ki-schalten	Schalte die KI aus
 sm-f6	g:ki-schalten	Kann ich das KI-Zeug abstellen?
 sm-f6	g:ki-schalten	Wie ich kann KI einschalten?
 sm-f6	-	Schaltet bei Wily die KI
-sm-f7	-	Mach mir eine neue Akte für die Baustelle in Testdorf auf.
-sm-f7	-	Eröffne mal ein Dossier für Übungstal.
-sm-f7	-	neues Dossier anlegen
-sm-f7	-	Leg amol a Akt für Probeheim o.
-sm-f7	-	Du machen neue Dossier für Baustelle Modellingen.
-sm-f7	-	leg dosier für musterstadt an
-sm-f7	-	Wir haben einen neuen Auftrag in Beispielhausen, bau dafür bitte eine Akte.
-sm-f7	-	Wären Sie so gütig, zur Baustelle Testdorf ein neues Dossier zu eröffnen?
-sm-f7	-	Leg ein Dossier zur Baustelle Bahnhof Muster an
+sm-f7	dossier-anlegen	Mach mir eine neue Akte für die Baustelle in Testdorf auf.
+sm-f7	dossier-anlegen	Eröffne mal ein Dossier für Übungstal.
+sm-f7	dossier-anlegen	neues Dossier anlegen
+sm-f7	dossier-anlegen	Leg amol a Akt für Probeheim o.
+sm-f7	dossier-anlegen	Du machen neue Dossier für Baustelle Modellingen.
+sm-f7	dossier-anlegen	leg dosier für musterstadt an
+sm-f7	dossier-anlegen	Wir haben einen neuen Auftrag in Beispielhausen, bau dafür bitte eine Akte.
+sm-f7	dossier-anlegen	Wären Sie so gütig, zur Baustelle Testdorf ein neues Dossier zu eröffnen?
+sm-f7	dossier-anlegen	Leg ein Dossier zur Baustelle Bahnhof Muster an
 sm-f7	-	Ja, merk dir das
 sm-f7	g:wort-merken	Ab jetzt heißt Kiste bei uns Kasten 1, behalt das.
 sm-f7	g:wort-merken	Lern bitte, dass Gelbweste den Sicherungsposten meint.
