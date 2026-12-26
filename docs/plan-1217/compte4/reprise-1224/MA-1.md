@@ -326,3 +326,14 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Après réparation : 42 sur 60, 7 cartes fausses ; bonne carte dans les boutons 19 fois sur 27. Ces 60 phrases sont maintenant vues : ce second chiffre n'est plus un examen.
 - Le prix : sur le banc de 1 756 phrases du bureau, 24 cartes justes de moins s'ouvrent directement (1 217 → 1 193), presque toutes demandent un appui de plus. Total bien servi 1 544 (1 542 avant), dangereuses 33, inchangé.
 - Reste : les 33 du banc, par cause ; 7 cartes fausses des 60 phrases.
+
+## 26.12., 09:56 : 7e54ac2f9ec, les 33 cartes dangereuses par cause
+- 33 → 19 sur le banc du bureau (1 756 phrases), 0 dans l'app Mitarbeiter (274). Bien servies : 1 561 (avant 1 544), dont 1 220 par la bonne carte ouverte directement (avant 1 193). Ces phrases sont connues : ce n'est pas un examen.
+- Les 19 qui restent sont surtout des jumelles : « Versetz Bruno » ouvre « Im Plan einplanen », qui déplace bien la personne ; « Vorschuss ablehnen », « Woche kopieren », « An alle Fahrer schreiben » sont la bonne action sous un autre nom. Vraiment ouvertes à deux sens : « Tunnel Montag erst 6:30 » (poste ou départ), « Linus heute raus » (plan ou logement), « Fahrt Tunnel: Fahrer Piet ».
+- Les 24 appuis de plus (demande de COORD) : 48 questions viennent d'un désaccord entre la règle et le lecteur. La règle a raison 20 fois, le lecteur 19, aucun des deux 9. Aucun seuil ne les départage : la question reste quand la carte de la règle est grave ; sinon la carte s'ouvre et l'autre est en bouton.
+- Nachweis-Paket : cinq endroits réécrivaient la phrase sans la semaine, le mois ni la A-Nummer. Une seule fonction maintenant (`paketSatz`, gefahr1225.js).
+- Les 60 phrases de cette nuit : 48 bien servies (42 avant), 3 cartes fausses (7 avant).
+- Reste : les trois phrases à deux sens, 4 « à côté » et 4 « rien » des 60 phrases.
+
+## 26.12., 10:03 : phrases d'entraînement ma-f*
+- wily-examen/SAETZE-TRAIN-MA-1-1226.tsv : 1777 phrases neuves, les 36 classes ma-f*, au moins 46 par classe (courtes, longues avec détour, téléphone, dialecte ou accent, voisines sous leur vraie classe). Aucune liste d'examen ouverte. Les phrases déjà connues de l'entraînement ou du banc des Redeweisen sont retirées.

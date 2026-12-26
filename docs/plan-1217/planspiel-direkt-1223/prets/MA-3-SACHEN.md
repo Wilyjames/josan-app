@@ -501,3 +501,23 @@ Restes : AZK (l'app ne calcule pas le solde) ; numéro de l'Aufsicht (pas dans l
 **26.12., 02:55** 9227fd364f6d (c4/ma3-smart1-1226) : mon lot et celui de SMART-1 réunis, la règle « Freitag » et les mots coupés par la dictée passent avec mes phrases.
 
 **26.12., 05:50** 608c91ee5b6f (c4/ma3-saetze-1226) : les 60 phrases neuves par profil (Teamleiter, Sakra, Mitarbeiter) sont jouées et réparées, déposées dans wily-examen/SAETZE-MA3-1226.tsv. Reste : « rücken kaputt » juste après « Warum möchtest du tauschen? » peut encore être lu comme la raison ; 37 phrases de MA-3b.
+
+**26.12., 09:00** bff217842fb8 (c4/ma3-gefahr-1226) : lot DANGER, Kind krank, Kunde sperren, 13 classes, rappels, réuni sur zug63c. Vieux essais dont l'attendu a changé : ma-sagt-1226.txt (4 lignes, danger au lieu de « Problem »), tl-karten4-1225.txt (2 lignes), wily-kurzdeutsch-1224 (1) et wily-kurzdeutsch2-1224 (23 lignes, 112 d'abord), notfall-1225 (le texte commence par le 112 au lieu d'être égal), ma-reich (accepte aussi l'avertissement), buehne-werte-1225 (option « draussen »). En cours : les 11 pertes sur la carte (voll1224/ganzeSache1226.js).
+
+**26.12., 09:20** 4c6402d774fd (c4/ma3-gefahr-1226 et c4/ma3-ganze-sache-1226) remplace bff217842fb8 : réuni avec zug64. Alarme : ni outil qui manque, ni panne, ni langue étrangère ; les 11 pertes sur la carte (voll1224/ganzeSache1226.js) ; réponses honnêtes (maFrageNeu1226.js : fremdnachweis, sperrzeit, fahrtkosten). Reste : les fautes des 50 phrases aveugles, par cause.
+
+**26.12., 10:30** 0d447bdf11f9 (c4/ma3-ganze-sache-1226, sur zug65-stand-0940). Mesure à l'aveugle, phrases écrites par un autre, avant réparation : 1re liste environ 25 bonnes sur 50, 2e liste environ 30 sur 50. Réparées ensuite, par cause :
+
+| Cause | Avant | Maintenant |
+|---|---|---|
+| Heure corrigée dans la phrase | 4:30 au lieu de 16:30 | la bonne heure, le bon jour |
+| Nom dans un récit | personne absente aujourd'hui | message au Büro, phrase entière |
+| Deux souhaits d'Urlaub | Storno proposé | une question |
+| Une chose dite en deux morceaux | coupée en deux | une seule carte |
+| Question prise pour un ordre | heures en plus, mahnung | réponse ou question |
+| Fête sans date | lue comme aujourd'hui | la date |
+| Sans nom (« den Neuen ») | Feierabend | « Wen meinst du? » |
+| Mots de dialecte | non lus | erinner mi, um achte, aufdaucht, san hi, inner Werkstatt |
+
+Reste connu : « fast vom Zug erfasst, schon gemeldet? » donne d'abord le 112 ; « erinner mich nach Feierabend » sans Schicht ce jour-là demande l'heure ; un nom inconnu du Teamleiter dans une phrase de plan reçoit « kann ich noch nicht ».
+Grande série sur 4c6402d774fd : 11 964 verts, 9 rouges : 6 de a4-fragen-1226, rouges aussi sur zug64 sans mon travail ; 1 fichier du catalogue, refait dans ce sha ; 1 délai dépassé (deux séries en même temps) ; 1 connu (manuel absent chez moi).

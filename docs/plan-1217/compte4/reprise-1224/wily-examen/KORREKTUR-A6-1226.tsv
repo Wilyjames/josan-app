@@ -1,0 +1,345 @@
+lohn-f1	-	Meine Lohnabrechnung stimmt nicht
+lohn-f1	-	wi-f5: auffällig gegen die sechs Monate, zu wenig Monate wird gesagt
+lohn-f1	-	Wie prüfe ich den Lohn des Monats?
+lohn-f1	-	lohn-f1: was im Monat auffällt
+lohn-f1	lohn-f2	ist der dezember schon komplett für den lohn
+lohn-f1	lohn-f2	was fehlt mir noch für den november
+lohn-f2	-	Ja, deine letzte Tankung (01.12.2026) ist abgeschlossen.
+lohn-f2	-	abgeschlossener Monat : mit Grund oder gar nicht
+lohn-f2	-	Der Monat ist abgeschlossen
+lohn-f2	-	Ja, November 2026 ist geschlossen, seit 05.12.2026.
+lohn-f2	-	Diese Anfrage ist schon geschlossen
+lohn-f2	-	November 2026: 225 h in 30 Schichten abgerechnet, für 2 Personen
+lohn-f2	-	November 2026 ist geschlossen, seit 05.12.2026
+lohn-f2	-	Der Monat ist geschlossen.
+lohn-f2	-	blockiert den Monatsabschluss nicht mehr
+lohn-f2	-	noch nicht fertig
+lohn-f2	-	Wo ist der Monatsbericht?
+lohn-f2	-	der Abschluss geht ab 01.01.2027
+lohn-f2	-	November 2026 ist schon geschlossen, seit 05.12.2026.
+lohn-f2	-	bin fertig für heute
+lohn-f2	-	Monat 2026-12 ist abgeschlossen — keine Änderung mehr möglich.
+lohn-f2	-	nichts wird geschrieben : ohne Ja, Monat zu, Plan geändert, ein anderer abgerechnet, Zeile inzwischen belegt
+lohn-f2	-	Der Abgleich ist fertig
+lohn-f3	-	bei ein oder zwei Personen steht ihr Lohn nicht da
+lohn-f3	-	lohn-f3: eine Person, ohne Gesundheit
+lohn-f3	lohn-f7	Welche Belege fehlen für den Lohn von Anna Musterfrau?
+lohn-f3	lohn-f7	fehlen bei Max noch Belege für die Abrechnung
+lohn-f3	lohn-f14	zeig mir die abrechnung von alba november
+lohn-f4	-	Keine Ist-Zeiten für zwei Personen
+lohn-f4	-	Ist-Zeiten fehlen — die Schicht zählt sonst 0 Stunden
+lohn-f4	-	nicht geprüfte Zeiten, und wo die Zeit vom Plan abweicht
+lohn-f4	-	lohn-f4: fehlende Ist-Zeiten der Woche
+lohn-f4	-	2 Ist-Zeiten fehlen von 1 Person, 1 ist noch nicht entschieden
+lohn-f4	-	: sind alle Zeiten da?
+lohn-f4	g:ist	die Ist-Zeiten von Max Muster anfordern
+lohn-f4	lohn-f11	stundenzettel fehlen
+lohn-f4	lohn-f11	Wer hat seinen Stundenzettel noch nicht abgeliefert?
+lohn-f5	-	Lohnzettel und Zuschläge?
+lohn-f5	-	nachtzuschlag is der auf der rechnung an fwd mit drauf
+lohn-f5	-	100,00 € Zuschläge für 1 Person
+lohn-f5	-	Zuschläge einer Person, und ohne Lesung keine Null
+lohn-f5	-	Niemand hat Sonntagszuschlag bekommen
+lohn-f5	-	Premium: statt des Knopfes steht, wer zuständig ist
+lohn-f5	lohn-f23	Wie werden Nachtzuschläge berechnet?
+lohn-f5	lohn-f23	Was gibt es für Sonntagsarbeit extra?
+lohn-f5	lohn-f23	wat gibts eigentlich an nachtzuschlach
+lohn-f5	ma-f5	wieviel stunden hab ich diesen monat scho zam
+lohn-f5	lohn-f21	sind bei allen die nachtzuschläge drin
+lohn-f6	-	Arbeitszeit aus dem Plan, Urlaub im genannten Monat, Wert vor dem Grund
+lohn-f6	-	Dezember 2026: Bei 1 Person liegt die Ist-Zeit ohne Entscheidung unter dem Plan
+lohn-f6	-	weicht die Ist-Zeit ohne Entscheidung vom Plan ab
+lohn-f6	-	1 Schicht liegt unter dem Plan, ohne Grund
+lohn-f6	-	lohn-f6: Ist unter Plan ohne Entscheidung
+lohn-f6	lohn-f13	Wer bekommt weniger als im letzten Monat?
+lohn-f6	lohn-f8	Wer liegt unter seinen Sollstunden?
+lohn-f6	lohn-f8	minusstunden dezember
+lohn-f8	-	Niemand hat bezahlte Überstunden
+lohn-f8	-	Mein Team ist da
+lohn-f8	-	Ist mein Team da?
+lohn-f8	-	Überstundenzuschlag (ÜZ): 25 %, ab 8 Stunden am Tag
+lohn-f8	-	Bei 1 Person weicht das Arbeitszeitkonto mehr als 20 Stunden ab
+lohn-f8	-	2 Personen haben Stunden auf dem Arbeitszeitkonto
+lohn-f8	-	Max Muster hat keine bezahlten Überstunden
+lohn-f8	-	Wie ist der AZK-Abbau eingestellt?
+lohn-f8	-	diese monat ich habe wieviel überstunde
+lohn-f8	-	lohn-f8: Überstunden eines Teams aus dem Plan, keine Person
+lohn-f8	-	ORDRE PAIE n°4 ⑦ l AZK se clot a 360 minutes
+lohn-f8	-	eine Stunde länger, zwei Überstunden
+lohn-f8	-	wer hat zu viele stunden diesen monat
+lohn-f8	w:azk	was hab ich grad so aufm stundenkonto liegen
+lohn-f8	ma_ist	heute zwei überstunden gemacht
+lohn-f9	-	Wer war gestern im Büro?
+lohn-f9	plan-f40	wie viel stunden waren büro und wie viel draußen bei mira
+lohn-f10	-	lohn-f10: die DATEV-Datei
+lohn-f11	-	Dezember 2026: Für Max Muster ist ein Stundennachweis abgelegt.
+lohn-f11	lohn-f4	Wer hat seine Stunden nicht eingereicht?
+lohn-f13	-	Im November 2026 sind es 250,00 € weniger als im Oktober 2026
+lohn-f13	-	1 Person bekommt weniger als im Oktober 2026
+lohn-f13	-	Warum ist Max Muster nicht da?
+lohn-f13	-	Warum habe ich weniger bekommen?
+lohn-f13	-	warum meine lohn weniger diese monat, wo papier sehen
+lohn-f14	-	Verdienst und Lohnsumme berechnet nur der Lohn
+lohn-f14	-	Der Lohn von Max Muster ist
+lohn-f14	-	wie hoch ist mein lohn
+lohn-f14	-	mach die abrechnung von linus neu
+lohn-f14	-	, brutto: 1990, von:
+lohn-f14	-	Lohn und Kosten
+lohn-f14	-	lohn-f11 und lohn-f12
+lohn-f14	-	lohn-f9: Büro und Baustelle
+lohn-f14	lohn-f8	Wer hat Überstunden
+lohn-f14	lohn-f8	Wer hat Überstunden im November
+lohn-f14	lohn-f8	Wie viele Überstunden hat Max Muster
+lohn-f14	lohn-f8	Hat Max Muster Überstunden
+lohn-f14	lohn-f8	Wer hat die meisten Überstunden?
+lohn-f14	lohn-f8	Wie viele Überstunden hat Cleo angesammelt?
+lohn-f14	lohn-f8	Wer hat Überstunden?
+lohn-f14	lohn-f8	Wer hat Überstunden im November?
+lohn-f14	lohn-f8	Wer hat im November Überstunden gemacht?
+lohn-f14	lohn-f8	Wer hat Überstunden im Dezember?
+lohn-f14	lohn-f8	Wie viele Überstunden hat Max Muster?
+lohn-f14	lohn-f8	Hat Max Muster Überstunden?
+lohn-f14	lohn-f30	Wie viel zahlen wir im November aus
+lohn-f14	lohn-f30	wieviel zahlen wir im dezember an löhnen insgesamt bis jetzt
+lohn-f14	lohn-f30	Wie hoch sind die Lohnkosten im November
+lohn-f14	lohn-f30	Was kostet uns der November an Lohn
+lohn-f14	lohn-f30	Was ist die Summe der Löhne im November
+lohn-f14	lohn-f30	Wie viel haben wir im November an Löhnen gezahlt
+lohn-f14	lohn-f30	Wie hoch ist die Lohnsumme im November?
+lohn-f14	lohn-f30	Was kostet uns der November an Lohn?
+lohn-f14	lohn-f30	Was ist die Summe der Löhne im November?
+lohn-f14	lohn-f30	Wie viel haben wir im November an Löhnen gezahlt?
+lohn-f14	lohn-f30	Wie hoch sind die Lohnkosten im November?
+lohn-f14	lohn-f30	Wie viel zahlen wir im November aus?
+lohn-f14	lohn-f30	Wie hoch ist die Lohnsumme?
+lohn-f14	lohn-f30	Wie war der Lohn im Vormonat?
+lohn-f14	lohn-f30	Wie war der Lohn im November 2026?
+lohn-f14	plan-f2	Wer hat am Mittwoch nichts?
+lohn-f14	lohn-f31	was verdient der arvid in stunde
+lohn-f14	lohn-f20	hat enno die abrechnung
+lohn-f14	lohn-f25	Wer war im November krank und bekommt Lohnfortzahlung
+lohn-f14	lohn-f25	Wer war im November krank und bekommt Lohnfortzahlung?
+lohn-f14	lohn-f27	Gesamtsumme Lohn Max 2026
+lohn-f14	lohn-f21	Zuschläge von Oda, wie viel Euro
+lohn-f15	-	Von deinem Vorschuss
+lohn-f15	-	ein Profil ohne Lohn trägt keinen Vorschuss ein
+lohn-f15	-	Abzüge : der Vorschuss der ausgetretenen zählt nicht, ihrer und einer ohne Nummer schon
+lohn-f15	-	Vorschuss und Tausch
+lohn-f15	-	abgelehnter Vorschuss : Grund oder dass keiner da ist
+lohn-f15	-	pers-f6: ein Vorschuss ist Lohn : nicht mitgezählt, ohne Namen, aber gesagt
+lohn-f15	-	Rückfrage zu Vorschuss und Tausch
+lohn-f15	-	Einen Vorschuss beantragst du im Bereich Team.
+lohn-f15	-	Anna Musterfrau: Kein Vorschuss ist offen.
+lohn-f15	-	kollege fragen vorschuss, nicht ich, ich brauche keine geld
+lohn-f15	-	Ich habe einen Vorschuss bekommen
+lohn-f15	-	Wie viel ist bei Sverre noch offen?
+lohn-f15	lohn-f26	Wie hoch ist der höchste Vorschuss, den wir dieses Jahr ausgezahlt haben
+lohn-f15	lohn-f26	Wie hoch ist der höchste Vorschuss, den wir dieses Jahr ausgezahlt haben?
+lohn-f15	lohn-f26	wie viel vorschuss hat dario bekommen
+lohn-f15	ma-f16	Habe ich einen Vorschuss offen?
+lohn-f15	ma-f16	Wie viel Vorschuss habe ich bekommen?
+lohn-f15	ma_vorschuss	Ich brauche einen Vorschuss von 200 Euro
+lohn-f15	ma_vorschuss	Ich brauche einen Vorschuss von 300 Euro
+lohn-f15	ma_vorschuss	Ich brauche einen Vorschuss
+lohn-f15	ma_vorschuss	Ich brauche einen Vorschuss 200 Euro
+lohn-f15	ma_vorschuss	am nevoie de avans
+lohn-f15	ma_vorschuss	ich brauche vorschuss 200 euro bitte
+lohn-f15	ma_vorschuss	ich brauchen vorschuss 300 euro
+lohn-f15	ma_vorschuss	am nevoie de un avans de 300 de euro
+lohn-f15	ma_vorschuss	ich brauchen vorschuss 150 euro
+lohn-f15	ma_vorschuss	am nevoie de un avans de 150 de euro
+lohn-f15	ma_vorschuss	kann ich dreihundert euro vorschuss ham
+lohn-f15	ma_vorschuss	bräucht 300 euro vorschuss geht da was
+lohn-f15	ma_vorschuss	könnt ich 300 euro vorab kriegen, waschmaschine is verreckt
+lohn-f15	ma_vorschuss	kann ich 150 euro vorschuss haben
+lohn-f15	ma_vorschuss	kann ich abschlag haben
+lohn-f15	ma_vorschuss	kann ich vorschuss bekommen
+lohn-f15	ma_vorschuss	vorschuss 300 euro bitte bis freitag
+lohn-f15	ma_vorschuss	vorschuss von 100 euro für reparatur
+lohn-f15	ma_vorschuss	200 euro vorschuss geht das
+lohn-f15	ma_vorschuss	kann ich 200 euro bekommen vorab
+lohn-f15	ma_vorschuss	Ich brauche einen Vorschuss von 1.250,50 €
+lohn-f15	ma_vorschuss	Ich brauche einen Vorschuss von 999 Euro
+lohn-f15	ma_antrag_weg	vorschuss nicht mehr brauchen danke
+lohn-f15	ma_antrag_weg	vorschuss brauch ich doch nich mehr lass ma
+lohn-f15	ma_antrag_weg	vorschuss doch nicht
+lohn-f15	g:vorschuss-neu	Vorschuss 500 Euro für ⟦P1⟧
+lohn-f15	g:vorschuss-neu	enno braucht noch einen vorschuss bis montag
+lohn-f15	ma-f10	Wie bekomme ich einen Vorschuss?
+lohn-f15	ma-f10	Wo beantrage ich einen Vorschuss?
+lohn-f16	-	0 von 2 Zeiten freigegeben
+lohn-f16	-	für Lohn freigegeben
+lohn-f16	-	noch nicht freigegeben
+lohn-f16	-	Betrag nicht freigegeben
+lohn-f16	-	dass sein Lohn freigegeben ist
+lohn-f16	-	dein Lohn ist freigegeben
+lohn-f16	-	noch kein Lohn freigegeben
+lohn-f16	-	lohn-freigeben : wer den Lohn nicht hat, bekommt keinen Betrag
+lohn-f16	-	Prüfung wie im Fachbildschirm: nicht freigegeben
+lohn-f16	-	Prüfung wie im Fachbildschirm: freigegeben
+lohn-f16	-	Lohn wird nicht gelesen und nicht freigegeben
+lohn-f16	-	noch nicht freigeschaltet
+lohn-f16	lohn-f3	Was fehlt noch bei Beispiel Ben im November
+lohn-f16	lohn-f3	Was fehlt noch bei Beispiel Ben im November?
+lohn-f17	-	satz pro stunde
+lohn-f17	-	sa zulage kriegt die joris schon
+lohn-f17	-	der Satz, den Wily vorschlägt, führt nie ins Leere
+lohn-f17	-	schalte ich per Satz nicht um
+lohn-f17	-	2 Schichten zählen mit 0 €
+lohn-f17	-	mehr als im Monat davor : ohne Stundensatz wird niemand verglichen
+lohn-f17	-	den Stundensatz nennt Wily nur Lohn, Geschäftsführung und Administrator, so wie der Schirm (Chef, 24.12., 21:39)
+lohn-f17	-	⇢lohn-f23 Wann hat Max Muster zuletzt mehr Geld bekommen #erhoehung
+lohn-f17	-	geplante Schichten zählen mit
+lohn-f17	-	nicht sicher : der Satz bleibt, und eine Frage bleibt eine Frage
+lohn-f17	-	Muster Mia: Sie ist da. Das ist ein Satz, kein Datensatz
+lohn-f17	-	November 2026: Bei 1 Person fehlt der Stundensatz, 2 Schichten zählen mit 0 €.
+lohn-f17	-	fehlende Stundensätze zählen mit, wie im Lohn-Monat und in der Kette
+lohn-f17	-	Ob Stundensätze fehlen, ist hier nicht geprüft.
+lohn-f17	-	Ein Satz ohne Schlagwort
+lohn-f17	-	nicht alles gelesen: „Mindestens“ steht im Satz, und die Quelle mit Namen darunter
+lohn-f17	-	Verlauf der Änderungen am Stundensatz von Alba Testmann: Person, neuer Wert.
+lohn-f17	lohn-f31	stundenlohn von dario
+lohn-f17	lohn-f31	was kriegt cleo die stunde
+lohn-f17	lohn-f31	Welchen Stundenlohn hat Max Muster
+lohn-f17	lohn-f31	was verdient der max die stunde
+lohn-f17	lohn-f31	was verdient der enno die stunde
+lohn-f17	lohn-f31	Welchen Stundenlohn hat Max Muster?
+lohn-f17	lohn-f31	Welchen Stundenlohn hat Beispiel Ben?
+lohn-f17	lohn-f31	was kriegt der max die stunde
+lohn-f17	lohn-f31	was kriegt max die stunde
+lohn-f17	lohn-f31	Wie hoch ist der Stundensatz von Max Muster?
+lohn-f17	lohn-f31	Was kostet Max Muster pro Stunde?
+lohn-f17	lohn-f31	wie hoch ist der stundensatz von elif
+lohn-f17	lohn-f31	Wie viel kostet eine Stunde von Max Muster?
+lohn-f17	lohn-f23	Wann hat Sverre zuletzt mehr Geld bekommen
+lohn-f17	lohn-f23	Wann hat Sverre zuletzt mehr Geld bekommen?
+lohn-f17	lohn-f23	Wann hat Max Muster zuletzt mehr Geld bekommen?
+lohn-f17	g:stundensatz	Den Stundensatz von ⟦P1⟧ ändern.
+lohn-f17	g:stundensatz	gib Dario mehr Geld
+lohn-f17	ma_w:fremderlohn	wieviel geld bekommt piet pro stunde mehr als ich
+lohn-f18	-	reklamationen vom dezember
+lohn-f18	lohn-f24	cleo sagt ihr fehlen 6 std auf der abrechnung november, kannst du das nachvollziehen
+lohn-f18	lohn-f24	Alba meint, bei ihr fehlen vier Stunden im Oktober, stimmt da was nicht?
+lohn-f18	lohn-f24	Dr Linus sagt, em fehlet acht Stonda uff dr Abrechnong, isch des so
+lohn-f19	-	verpflegungspauschale
+lohn-f19	-	spesen für dezember nicht drauf
+lohn-f19	lohn-f23	verpflegungspauschale für die leute in übungstal wie viele tage je mann
+lohn-f20	-	Bitte schick mir den Lohnzettel vom Oktober nochmal.
+lohn-f20	-	Frage zur Abrechnung
+lohn-f20	-	ma-f13: ob die Lohnabrechnung da ist, nie ein Betrag
+lohn-f20	-	Ja, deine Lohnabrechnung November 2026 ist da.
+lohn-f20	-	Nein, deine Lohnabrechnung Dezember 2026 ist noch nicht da.
+lohn-f20	-	Deine Lohnabrechnung ist noch nicht da.
+lohn-f20	-	fehlen die Löhne, steht das da
+lohn-f20	-	⇢lohn-f27 alle Abrechnungen von Max Muster dieses Jahr #jahr
+lohn-f20	-	⇢lohn-f27 alle Abrechnungen von Max Muster #jahr
+lohn-f20	-	lohnabrechnung-da, allen : ein Monat, jede Person einmal
+lohn-f20	-	Mein Lohn fehlt
+lohn-f20	-	lohn nicht da
+lohn-f20	-	hab kein lohn bekommen
+lohn-f20	-	lohn für november fehlt
+lohn-f20	-	Wie exportiere ich die Lohnabrechnung?
+lohn-f20	lohn-f27	zeig ma alle abrechnungen von cleo dies jahr
+lohn-f20	ma-f13	Ist meine Abrechnung schon da?
+lohn-f20	ma-f13	is die lohnabrechung für letzten monat schon da
+lohn-f20	ma-f13	lohnzettel von november is der schon da
+lohn-f20	w:abrechnunggelesen	Ob jemand seine Lohnabrechnung gelesen hat
+lohn-f20	ma_tag_fehlt	mir fehlt der mittwoch in der abrechnung
+lohn-f21	lohn-f5	Welche Zuschläge hat Max Muster?
+lohn-f22	-	Sonntag und Feiertag : der Kalender der Abrechnung
+lohn-f22	-	Dezember 2026 bis gestern: 67,5 h gearbeitet
+lohn-f22	ma-f43	bekomm ich den feiertag bezahlt
+lohn-f22	lohn-f21	Wer hat am Wochenende den Sonntagszuschlag verdient?
+lohn-f23	-	wer die Beträge nicht sieht, bekommt keinen Betrag und keinen Stundensatz-Hinweis
+lohn-f23	-	Zuschläge und Schnitt : nur mit dem Recht auf Beträge, nie ein Satz je Stunde
+lohn-f23	-	⇢lohn-f23 Was verdienen Max Muster und Beispiel Ben?
+lohn-f23	-	31.12. von 7,5 auf 8 h : der Tag bekommt 8 € VMA, Januar zahlt sie dazu
+lohn-f23	w:mindestlohn	mindestlohn aktuell
+lohn-f23	w:mindestlohn	was ist grad der mindestlohn
+lohn-f23	lohn-f17	bei wem hab ich gar kein stundensatz drin
+lohn-f23	lohn-f17	Bei wem ist kein Stundensatz eingetragen
+lohn-f23	lohn-f31	stundensatz unter 16 euro hat das noch jemand
+lohn-f23	lohn-f31	Hat noch jemand einen Stundensatz unter 16 Euro
+lohn-f23	w:satzfunktion	Der Stundensatz für einen SIPO, wie hoch ist der?
+lohn-f24	-	⇢lohn-f24 Wer hat mehr als 48 Stunden in KW 51 gemacht #ueberstd
+lohn-f24	-	⇢lohn-f24 Wer hat mehr als 1 Stunden in KW 51 gemacht #ueberstd
+lohn-f24	-	⇢lohn-f24 passen bei Max Muster die Stunden im Dezember #vergleich
+lohn-f24	-	Mehr Stunden im Oktober oder November?
+lohn-f24	plan-f5	Wer hatte zwischen zwei Schichten nicht genug Ruhe?
+lohn-f24	plan-f5	Ruhezeit verletzt?
+lohn-f24	plan-f5	Wär hätt de Ruhezigg nit enjehalde?
+lohn-f24	plan-f5	Wer nicht genug schlafen zwischen Schicht
+lohn-f24	plan-f5	ruhe zeit verstos
+lohn-f24	plan-f40	wie viele stunden hat jaron im dezember
+lohn-f25	-	Hat Max Muster schon bezahlt?
+lohn-f25	-	arvid montag krank oder frei ohne geld, was steht für lohn
+lohn-f25	pers-f20	hat linus am 9. gearbeitet oder war das der unbezahlte tag
+lohn-f25	pers-f20	War Alba am 11. da oder hatte sie unbezahlt frei?
+lohn-f25	pers-f20	Piet 16.12. unbezahlt?
+lohn-f25	pers-f20	Sach ma, hat der Enno am Dritten unbezahlten jehabt oder nich
+lohn-f26	-	der höchste Vorschuss des Jahres (lohn-f26)
+lohn-f26	-	am höchsten im Dezember 2026 mit 20,8 %
+lohn-f30	-	3 sind insgesamt offen
+lohn-f30	-	wieviel prozent vom umsatz geht für löhne drauf
+lohn-f30	-	November 2026: die höchste Auszahlung haben Beispiel Ben und Max Muster gleich, 1.000,00 €.
+lohn-f30	-	November 2026: Der Lohn von Max Muster ist
+lohn-f30	-	⇢lohn-f26 alle Vorschüsse dieses Jahr von Max Muster #alle
+lohn-f30	-	Beispiel Ben hat erst ab November 2026 eine Abrechnung: 1.200,00 €.
+lohn-f30	-	November 2026: Der Lohn von Max Muster ist schon freigegeben.
+lohn-f30	-	habe zu viel lohn bekommen
+lohn-f30	lohn-f14	arvid brutto november
+lohn-f30	lohn-f14	Wie setzt sich der Lohn von Alba im November zusammen
+lohn-f30	lohn-f14	was hat enno letzten monat gekostet mit allem
+lohn-f30	lohn-f14	Wie setzt sich der Lohn von Alba im November zusammen?
+lohn-f30	lohn-f14	wie viel lohn kostet uns probeheim
+lohn-f30	lohn-f14	Wie hoch ist der Lohn von Max Muster?
+lohn-f30	lohn-f14	Wie hoch ist der Lohn von Beispiel Ben?
+lohn-f30	lohn-f1	Passt beim Lohn im November alles?
+lohn-f31	-	, satz: 16.5, ab:
+lohn-f31	-	was verdiene ich diesen monat
+lohn-f31	-	AUS : der Satz von gestern
+lohn-f31	-	, satz: 16.5, geerbt: false, ab:
+lohn-f31	-	, satz: 16.5, geerbt: true, ab:
+lohn-f31	-	, satz: 19, geerbt: false, ab:
+lohn-f31	-	bruno verdient montag zu viel
+lohn-f31	-	Wie hoch ist mein Stundenlohn?
+lohn-f31	-	Was verdiene ich?
+lohn-f31	-	zwei Hörer, ein Satz
+lohn-f31	-	ein Satz, den Vosk nie abschließt, bleibt nicht stehen
+lohn-f31	-	nie auf einen Satz hin
+lohn-f31	-	der Tag des Satzes
+lohn-f31	lohn-f13	Wer verdient mehr als im letzten Monat?
+lohn-f31	ma_w:fremderlohn	linus verdienen mehr wie ich? wieviel er kriegen stunde
+nb-f1	-	Am längsten ohne Schicht: Anna Musterfrau
+nb-f2	-	Wann fahren die Autos morgen los?
+nb-f2	-	Von wann bis wann hast du gearbeitet?
+nb-f2	-	Von wann bis wann hast du gearbeitet? …
+nb-f2	-	noch 4 Std. bis Schichtbeginn
+nb-f2	-	wann musst du arbeiten
+nb-f2	ma-f1	Wann hab ich Feierabend?
+nb-f2	ma-f1	Wann hab ich morgen Feierabend?
+nb-f2	ma-f1	Wann habe ich Feierabend?
+nb-f2	ma-f1	wan muss ich morgen anfangn
+nb-f3	-	⇢unt-f19 Wie viele Nächte war Max Muster im Dezember auswärts #naechte
+nb-f3	plan-f9	Wie viele Nächte hat Max Muster diesen Monat gemacht?
+nb-f3	plan-f9	Wie viele Nächte hat Muster im Dezember?
+nb-f3	plan-f9	Wie viele Nächte hat Beispiel Ben in diesem Monat?
+nb-f3	plan-f9	Wie viele Nächte hat Beispiel Ben im November?
+nb-f5	-	wer ist heute im weißen bus
+nb-f9	-	Kein Tankbeleg ist doppelt, geprüft sind 2.
+nb-f13	sys-f7	Mit welcher Berechtigung kommt man an die Lohndaten?
+nb-f13	sys-f7	Berechtigungen Lohn
+dok-f20	lohn-f24	wer hat an den stunden von elif rumgemacht
+fg-f1	nb-f2	Wann geht's morgen los
+frei-f1	lohn-f22	sonntag gearbeitet wer am 20
+frei-f1	lohn-f22	sonntag gearbeitet wer am 20.
+g:ist	lohn-f4	wer hat nicht gestempelt
+koo-f1	nb-f11	Was habe ich heute geprüft?
+koo-f1	nb-f6	Was habe ich heute genehmigt?
+mat-f4	lohn-f31	was hat dario fürn stundenlohn
+pers-f32	lohn-f25	piet krank gewesen wie lange, geht der noch über uns oder schon krankenkasse
+pers-f34	lohn-f25	der joris wie viel urlaubstage bezahlt im dez
+plan-f40	lohn-f24	Wer hat mehr als 48 Stunden in der letzten Woche gemacht
+plan-f40	lohn-f24	Wer hat mehr als 48 Stunden in der letzten Woche gemacht?
+plan-f40	lohn-f4	Wer hat seine Stunden noch nicht eingetragen?
+plan-f8	lohn-f25	piet krank gewesen wie lange, geht der noch über uns oder schon krankenkasse
