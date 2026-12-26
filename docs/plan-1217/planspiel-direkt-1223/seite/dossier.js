@@ -5,7 +5,7 @@
      DOSSIER.auf(d, spaet?)   öffnen      DOSSIER.jetzt()   das Dossier oder null (JUMEAU-1: Motoren)      DOSSIER.zu()   schließen
    Tafel: <section id="dossier" data-modus> mit .do-kopf (.do-ort .do-tag .do-modus), .do-posten, .do-mach, .do-loes, .do-wily (Telefon: JUMEAU-3, dossier-telefon.js) */
 const DOSSIER = (() => {
-  const MODI = ['jetzt', 'verlauf', 'simulation', 'vorschau'], WORT = { jetzt: 'Jetzt', verlauf: 'Verlauf', simulation: 'Simulation', vorschau: 'Vorschau' }, WOHER = { smart: 'Smart', assistent: 'Wily', wily: 'Wily', start: 'Start', wochenplan: 'Wochenplan' };
+  const MODI = ['jetzt', 'verlauf', 'simulation', 'vorschau'], WORT = { jetzt: 'Jetzt', verlauf: 'Verlauf', simulation: 'Simulation', vorschau: 'Vorschau' }, WOHER = { showroom: 'Team', smart: 'Smart', assistent: 'Wily', wily: 'Wily', start: 'Start', wochenplan: 'Wochenplan' };
   const L = x => (Array.isArray(x) ? x : []), rein = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const D = () => S.dos || null, jetzt = () => { const d = D(); if (!d) return null; const { auf, spaet, re, machbar, hier, ...r } = d; return { ...r, modus: MODI[S.modus] || 'jetzt' }; };
   /* Die Kennung der App → die Nummer der Seite. Nur offene Dinge haben eine (Bauer „loesen“ der App) */
