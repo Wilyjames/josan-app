@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-12-26T01:33:30.849Z",
+  "erzeugtAm": "2026-12-26T02:44:25.740Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -60758,7 +60758,7 @@
     {"modul":"zeitbefund","fonction":"_roh.abwesenheitEintragen","datei":"src/modules/zeitbefund/repository.js","zeile":614,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
     {"modul":"zeitbefund","fonction":"_roh.abwesenheitZuruecknehmen","datei":"src/modules/zeitbefund/repository.js","zeile":1308,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
     {"modul":"zwillingNeu","ecran":"tabVerlangt","datei":"src/modules/zwillingNeu/steuerung/Host.jsx","zeile":28,"profile":[],"weg":"aufruf","via":["src/modules/zwillingRegler/q6/simAbsicht.js#simAbsichtDa"]},
-    {"modul":"zwillingRegler","ecran":"Vorausblick","datei":"src/modules/zwillingRegler/etape6/components/Vorausblick.jsx","zeile":123,"profile":[],"weg":"aufruf","via":["src/modules/zwillingRegler/q2rest/prognoseIstLaden.js#schonGemerkt"]},
+    {"modul":"zwillingRegler","ecran":"Vorausblick","datei":"src/modules/zwillingRegler/etape6/components/Vorausblick.jsx","zeile":123,"profile":[],"weg":"aufruf","via":["src/modules/zwillingRegler/q2rest/prognoseIstLaden.js#schonGemerkt","src/modules/zwillingRegler/q2rest/prognoseIstLaden.js#prognoseFotoMerken","src/modules/zwillingRegler/q2rest/prognoseIstLaden.js#prognoseIstNachziehen"]},
     {"modul":"zwillingRegler","fonction":"SCHRITTE.foto","datei":"src/modules/zwillingRegler/leitstand/tagesLauf1225.js","zeile":46,"profile":[],"weg":"aufruf","via":["src/modules/zwillingRegler/q2rest/prognoseIstLaden.js#schonGemerkt"]},
     {"modul":"zwillingRegler","ecran":"RegelSchleife","datei":"src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx","zeile":50,"profile":[],"weg":"aufruf","via":["src/modules/zwillingRegler/q1Konzept/regelschleife.js#schleifeLesen"]},
     {"modul":"zwillingRegler","fonction":"schleifeLesen","datei":"src/modules/zwillingRegler/q1Konzept/regelschleife.js","zeile":92,"profile":[],"weg":"direkt"},
