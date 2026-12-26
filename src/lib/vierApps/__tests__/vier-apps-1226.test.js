@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ARTEN, frageFuer, platzVon, sacheAus, sacheRein, sacheWort, teamZiel, verbundenObjekt } from "../sache.js";
 import { reiseFuer, reiseLegen, reiseWeg, REISE_MS, stelleJetzt, zurueckGehen } from "../reise.js";
 import { fadenWaehlen, heim, weiterBereit, weiterDarf, weiterOeffnen, wocheMit } from "../oeffnen.js";
-import { kundeOrte } from "../kunde.js";
+import { kundeOrte, sacheEcht } from "../kunde.js";
 import { zielRein } from "../../../modules/planspielFassung/josan/post.js";
 import { dtAusstehendNehmen, dtZielFaden, dispoTeamOeffnen } from "../../../modules/dispoteam/logic.js";
 import { weiterAnschliessen } from "../../../modules/planspielFassung/josan/weiterAnschluss.js";
@@ -48,6 +48,11 @@ describe("die Sache", () => {
     expect(verbundenObjekt({ art: "beleg", id: "tank:1", name: "x" }, w)).toBeNull();
   });
   it("der Kunde findet seine Baustellen im Plan", () => { expect(kundeOrte({ art: "kunde", name: "muster bahn", tag: TAG }, [WOCHE])).toEqual([ORT]); expect(kundeOrte({ name: "Fremd" }, [WOCHE])).toEqual([]); });
+  it("nur was der Plan und die Stammdaten wirklich kennen, ist eine Sache", () => {
+    const h = { weeks: [WOCHE], stammdaten: { mitarbeiter: [{ id: "m1", name: "Falk Muster" }] } }, S = (art, name) => sacheEcht({ art, id: "", name, tag: "" }, h);
+    expect(S("person", "falk muster")).toBeTruthy(); expect(S("person", "Ein Schichttausch wartet auf deine Entscheidung")).toBeNull(); expect(S("baustelle", ORT)).toBeTruthy(); expect(S("baustelle", `${ORT} und 5 weitere Baustellen`)).toBeNull();
+    expect(S("kunde", "Muster Bahn").art).toBe("kunde"); expect(S("kunde", ORT).art).toBe("baustelle"); expect(S("kunde", "Niemand")).toBeNull(); expect(S("fahrzeug", "XX-UE 1")).toBeTruthy(); expect(sacheEcht({ art: "person", id: "", name: "Wer" }, {})).toBeTruthy();
+  });
   it("die Woche des Tages", () => { expect(wocheMit([WOCHE], "2026-12-27")).toBe(WOCHE); expect(wocheMit([WOCHE], "2026-12-28")).toBeNull(); expect(wocheMit([WOCHE], "")).toBeNull(); });
 });
 

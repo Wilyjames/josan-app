@@ -9,11 +9,12 @@ import { tt } from "../../i18n.js";
 import LinienIcon from "../../modules/gemeinsam/LinienIcon.jsx";
 import { HAUS_TUEREN, weiterBereit, weiterDarf, weiterOeffnen } from "../../lib/vierApps/oeffnen.js";
 import { APPS, sacheAus, sacheRein, sacheWort } from "../../lib/vierApps/sache.js";
+import { sacheEcht } from "../../lib/vierApps/kunde.js";
 import "./vierApps.css";
 
 const BILD = { smart: "ziel", team: "chat", wily: "stern", zwilling: "baustelle" };
 export default function Weiter({ von, sache = null, loesen = null, ort = "", person = "", titel = "", tag = "", ohne = [], vorher = null, tueren = HAUS_TUEREN }) {
-  const s = sacheRein(sache) || (loesen ? sacheAus({ ...loesen, ort, person, titel, tag }) : null), an = tueren.an(), [bereit, setBereit] = useState(false), [geht, setGeht] = useState(""), [nein, setNein] = useState("");
+  const s = sacheRein(sache) || (loesen && tueren.an() ? sacheEcht(sacheAus({ ...loesen, ort, person, titel, tag }), tueren.host() || {}) : null), an = tueren.an(), [bereit, setBereit] = useState(false), [geht, setGeht] = useState(""), [nein, setNein] = useState("");
   useEffect(() => { if (!an) return undefined; let da = true; weiterBereit(tueren).then(() => { if (da) setBereit(true); }, () => {}); return () => { da = false; }; }, [an, tueren]);
   if (!an || !s || !bereit) return null;
   const l = Object.keys(APPS).filter((a) => a !== von && !ohne.includes(a) && weiterDarf(a, s, tueren)); if (!l.length) return null;
