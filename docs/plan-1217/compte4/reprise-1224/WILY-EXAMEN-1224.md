@@ -891,3 +891,8 @@ Les 7 cartes dangereuses sont les mêmes éteint et allumé, elles viennent des 
 ## Questions de direction de tous les jours, onzième passage (26.12., 00:38)
 
 - e9a91aac687, 80 questions courantes jamais vues : **55 justes (69 %)**, 24 à côté, 1 écran. Trois listes de même sorte : 46, 60, 55. Le vrai niveau est autour de 70 %. Liste et causes : `wily-fehler/FRAGEN-LEITUNG-11-e9a91aac687.md`. Mes sept ratés sont réparés dans eb5dd03ca90.
+
+## L'IA, éteinte puis allumée, sur 110 questions de direction (26.12., 01:04 à 01:09)
+
+- eb5dd03ca90, 60 questions connues comme ratées et 50 connues comme justes, deux correcteurs à l'aveugle. **Sans IA 57 justes, avec IA 59.** 6 gagnées, 4 perdues, 47 fausses des deux côtés. 75 appels, 2 délais dépassés, aucun arrêt pour quota, 2,5 s en médiane.
+- L'IA réécrit presque toujours bien la phrase ; Wily répond ensuite à côté à la phrase propre. **Ce n'est plus le vocabulaire qui manque ici, c'est la réponse derrière.** Détail : `wily-fehler/KI-VERGLEICH-1226.md`.
