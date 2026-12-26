@@ -12,7 +12,7 @@ import LageGruss from "./LageGruss.jsx";
 import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZWILLING-SMART-4 24.12 : « 12 Sachen gelernt » sous « Bei dir » (clé zwilling:ein_gedaechtnis_1224)
 import { HORIZONT } from "../../../lib/smart/lage.js";
 import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
-import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { useWiederOben } from "../../zwillingNeu/kern/wiederOben.js"; import Geloest from "../../../components/loesen/Geloest.jsx"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageBestand, LageFremd } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
+import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { useWiederOben } from "../../zwillingNeu/kern/wiederOben.js"; import Geloest from "../../../components/loesen/Geloest.jsx"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageBestand, LageFremd } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { auftragTitel } from "../../../lib/assistent/auftraege.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
 import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { stelleHier } from "../../../lib/zwilling/rueckStelle1225.js"; import { loesenVon } from "../../zwillingNeu/kern/loesen1225.js"; import LnStand from "../../zwillingNeu/mein/LnStand1225.jsx";
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js";
@@ -21,7 +21,7 @@ import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile fro
 
 const THEMEN = 4, REIHEN = 5, GLEICH = 2;
 const HORIZONTE = [[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"], [HORIZONT.MONAT, "Dieser Monat"]];
-const AUFTRAG = { offen: ["Wartet auf dein Ja", "gelb"], erledigt: ["Erledigt", "gut"], verworfen: ["Verworfen", "ruhig"], gescheitert: ["Nicht ausgeführt", "rot"] };
+const AUFTRAG = { offen: ["Wartet auf dein Ja", "gelb"], erledigt: ["Erledigt", "gut"], verworfen: ["Verworfen", "ruhig"], gescheitert: ["Nicht ausgeführt", "rot"], zurueck: ["Zurückgenommen", "ruhig"] };
 
 // ici, le premier groupe ne tient que des échéances dépassées : une facture impayée depuis samedi ne « passiert » pas « gerade »
 const TITEL = Object.freeze({ jetzt: "Schon überfällig" });
@@ -107,10 +107,10 @@ function Horizonte({ liste, jetzt, oeffnen }) {
 /** SMART-1 26.12 : ein Auftrag, der wartet, öffnet sich hier mit SEINEM Entwurf (dieselbe Tür wie « Ansehen » bei Wily), nie ein zweiter. Ohne Satz oder ohne Wily : nur die Zeile. */
 const weiterMit = (a, onAssistent) => (onAssistent && a.stand === "offen" && typeof a.frage === "string" && a.frage.trim() ? () => { auftragLegen({ satz: a.frage, entwurfId: a.id }); onAssistent(); } : null);
 function AuftragReihe({ a, onAssistent }) {
-  const tun = weiterMit(a, onAssistent), [wort, ton] = AUFTRAG[a.stand] || [a.stand, "ruhig"];
+  const tun = weiterMit(a, onAssistent), titel = auftragTitel(a), [wort, ton] = AUFTRAG[a.zurueck === true ? "zurueck" : a.stand] || [a.stand, "ruhig"];
   return tun
-    ? <li data-auftrag={a.id}><button type="button" className="lgn-reihe" data-ton={ton} onClick={tun}><span><b>{a.titel}</b><small>{a.frage}</small><small>{tt(wort)}</small></span><i aria-hidden="true">›</i></button></li>
-    : <li className="lgn-auftrag" data-auftrag={a.id}><b>{a.titel}</b><span className="zn-stand" data-ton={ton}>{tt(wort)}</span>{a.grund ? <small>{a.grund}</small> : null}</li>;
+    ? <li data-auftrag={a.id}><button type="button" className="lgn-reihe" data-ton={ton} onClick={tun}><span><b>{titel}</b><small>{a.frage}</small><small>{tt(wort)}</small></span><i aria-hidden="true">›</i></button></li>
+    : <li className="lgn-auftrag" data-auftrag={a.id}><b>{titel}</b><span className="zn-stand" data-ton={ton}>{tt(wort)}</span>{a.grund ? <small>{a.grund}</small> : null}</li>;
 }
 
 function Dimensionen({ dimensionen, oeffnen, onAssistent }) {

@@ -1,8 +1,8 @@
 // S2 24.12 — CE QUE WILY A FAIT : la porte de l'onglet « Aufträge » (écran neuf de Wily, MAQUETTE). Elle lit le livre des ordres, dit ce qui se défait
 // encore, et le défait par les MÊMES portes que le bouton de la carte. Elle n'affiche rien et ne décide rien.
-import { auftraegeLesen, schonAlsAuftrag, STAND } from "../../lib/assistent/auftraege.js"; import { rueckgaengigPlan, rueckgaengigAusfuehren, gefallenerSchritt } from "../../lib/assistent/auftragLauf.js"; import { laufFinden } from "../../lib/assistent/laufSpeicher1224.js";
+import { auftraegeLesen, auftraegeMein, auftragTitel, STAND } from "../../lib/assistent/auftraege.js"; import { rueckgaengigPlan, rueckgaengigAusfuehren, gefallenerSchritt } from "../../lib/assistent/auftragLauf.js"; import { laufFinden } from "../../lib/assistent/laufSpeicher1224.js";
 import { geraeteSpeicher } from "../smart/speicher.js"; import { mitBueroTueren } from "./handelnBuero.js"; import { mitKontoTueren, gegenAuftrag } from "./handelnKonto.js"; import { mitVollTueren } from "./vollHandelnTueren.js";
-import { ENTWURF_PRAEFIX } from "./handeln.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";
+import { ausstehendeSchreibungen } from "../../lib/storage.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 export const WILY_STAND = Object.freeze({ [STAND.OFFEN]: "Wartet auf dein Ja", [STAND.ERLEDIGT]: "Ausgeführt", [STAND.VERWORFEN]: "Verworfen", [STAND.GESCHEITERT]: "Nicht ausgeführt", zurueck: "Zurückgenommen" });
@@ -10,9 +10,9 @@ export const WILY_STAND = Object.freeze({ [STAND.OFFEN]: "Wartet auf dein Ja", [
 /** Les ordres, le plus récent d'abord ; `null` : le livre n'est pas lu (à dire, jamais « aucun »). Une ligne :
  *  `{ id, titel, frage, zeit, stand, standText, grund, zurueck: [phrases de ce que le retour ferait] }` ; `zurueck` vide : rien à défaire d'ici. */
 export function wilyAuftraege({ person, speicher = geraeteSpeicher() } = {}) {
-  const l = auftraegeLesen(speicher); if (!Array.isArray(l)) return null; const name = txt(person && typeof person === "object" ? person.name : person), doppelt = schonAlsAuftrag(l);
-  return l.filter((a) => a && txt(a.person) === name && !doppelt(a)).map((a) => { const g = laufFinden(a.id, name), weg = a.zurueck === true || !!(g && g.zurueck), stand = weg ? "zurueck" : txt(a.stand);
-    return { id: a.id, titel: txt(a.titel).startsWith(ENTWURF_PRAEFIX) ? txt(a.titel).slice(ENTWURF_PRAEFIX.length) : txt(a.titel), frage: a.frage || null, zeit: a.geaendert || a.zeit, stand, standText: WILY_STAND[stand] || stand, grund: a.grund || null,
+  const l = auftraegeLesen(speicher); if (!Array.isArray(l)) return null; const name = txt(person && typeof person === "object" ? person.name : person);
+  return auftraegeMein(l, name).filter((a) => txt(a.person) === name).map((a) => { const g = laufFinden(a.id, name), weg = a.zurueck === true || !!(g && g.zurueck), stand = weg ? "zurueck" : txt(a.stand);
+    return { id: a.id, titel: auftragTitel(a), frage: a.frage || null, zeit: a.geaendert || a.zeit, stand, standText: WILY_STAND[stand] || stand, grund: a.grund || null,
       zurueck: g && !weg ? rueckgaengigPlan(g).filter((p) => p.art === "widerruf").map((p) => p.text) : [] }; });
 }
 
