@@ -179,4 +179,5 @@ bild-fein.js
 tafel-finger.js
 haus-deckt.js
 doppelknopf.js
+hat.js
 ende.js

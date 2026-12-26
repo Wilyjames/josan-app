@@ -1,0 +1,7 @@
+/* Kein :has() an body, html, header, #rahmen oder #szene (hat.js sagt, warum): Sonst rechnet der Browser bei jeder kleinen Änderung die Stile der ganzen Stadt neu.   node abnahme/test-93-has.mjs muster.html */
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const S = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); let gut = 0, alle = 0; const ok = (n, w, m = '') => { alle++; if (w) gut++; else console.log('ROT', n, m); };
+const GROSS = /^(html|body|header|#rahmen|#szene|#stadt|#welt2?|#flaeche|:root|\*)(?![\w-])/;
+for (const f of fs.readdirSync(S).filter(x => x.endsWith('.css'))) { const t = fs.readFileSync(path.join(S, f), 'utf8').replace(/\/\*[^]*?\*\//g, ''), schlecht = []; for (const m of t.matchAll(/[^{}\s>+~,]*:has\(/g)) { const e = m[0]; if (GROSS.test(e)) schlecht.push(e); } ok(f, !schlecht.length, schlecht.join(' ')); }
+const js = fs.readFileSync(path.join(S, 'hat.js'), 'utf8'), css = fs.readdirSync(S).filter(x => x.endsWith('.css')).map(f => fs.readFileSync(path.join(S, f), 'utf8')).join('\n'), worte = new Set([...css.matchAll(/data-hat~=([\w-]+)/g)].map(m => m[1])); for (const w of worte) ok('Wort ' + w + ' wird gesetzt', new RegExp(`\\b${w}\\b[:,} ]`).test(js.slice(js.indexOf('function hatStand'))));
+console.log(`${gut}/${alle} ${gut === alle ? 'in Ordnung' : 'FEHLER'}`); process.exit(gut === alle ? 0 : 1);

@@ -1,9 +1,9 @@
-// Abnahme 93 · Ein Vorschlag ist sofort als Vorschlag zu sehen: Schild, „Im Plan ist noch nichts geändert.“, „könnte einspringen“ statt „springt ein“. Nach dem Ja hält die App es als geschehen fest. Chef über COORD, 26.12.2026.
-//   PS_NUR=390|1440 PS_DIREKT=<ordner> PS_APP_DATEN=<daten.json> node abnahme/test-93-vorschlag.mjs        Daten: erfundene Musterwoche.
+// Abnahme 94 · Ein Vorschlag ist sofort als Vorschlag zu sehen: Schild, „Im Plan ist noch nichts geändert.“, „könnte einspringen“ statt „springt ein“. Nach dem Ja hält die App es als geschehen fest. Chef über COORD, 26.12.2026.
+//   PS_NUR=390|1440 PS_DIREKT=<ordner> PS_APP_DATEN=<daten.json> node abnahme/test-94-vorschlag.mjs        Daten: erfundene Musterwoche.
 import { direktDa, mitD3, probe } from './lib.mjs';
-if (!direktDa) { console.log('test-93-vorschlag: nur mit PS_DIREKT'); process.exit(2); }
+if (!direktDa) { console.log('test-94-vorschlag: nur mit PS_DIREKT'); process.exit(2); }
 mitD3.dossier1225 = true;
-await probe('test-93-vorschlag', null, async T => {
+await probe('test-94-vorschlag', null, async T => {
   const { js, pruefe, p } = T, SCHON = '\\bspring(?:t|en) (?!nicht|niemand)(?:[^.]{0,90} )?ein\\b|Fahrzeuge? wechsel(?:t|n)\\b';
   const ruhig = async () => { let v = null; for (let k = 0; k < 80; k++) { await p.waitForTimeout(200); const t = await js(() => (R.laeuft ? '…' : '') + document.querySelector('#tafelR').textContent); if (t === v && t[0] !== '…' && !/kürzesten Weg …/.test(t) && k > 2) return; v = t; } };
   /* oben: das Schild über der Überschrift, ohne Rollen zu sehen ; schon: Sätze, die einen Vorschlag als geschehen erzählen */

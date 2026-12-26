@@ -36,7 +36,9 @@ const DIREKTKERN = (() => {
   /* Dieselbe Uhr steht auch in fertigen Sätzen: „noch 6 Min.“, „gerechnet um 05:54 Uhr“. Deshalb baute sich bis 26.12.2026 jede Minute die ganze Stadt neu auf, sobald eine Schicht nah war.
      uhrtext sagt: Sonst ist alles gleich. Dann bleibt die Stadt stehen, und die Seite schreibt nur diese Sätze um (uhrsaetze). Wird aus „noch 1 Min.“ ein anderes Wort, ist es kein Uhrtext mehr. */
   const satzOhne = t => t.replace(/\bnoch \d+ (?=(?:Min|Std)\b)/g, 'noch 0 ').replace(/\bgerechnet um \d\d:\d\d(?= Uhr)/g, 'gerechnet um 0');
-  const gleich = (a, b) => BLOECKE.every(k => a[k] === b[k] || ohneUhr(a[k]) === ohneUhr(b[k])), uhrtext = (a, b) => a.d1 === b.d1 && ['d2', 'd3'].every(k => a[k] === b[k] || satzOhne(ohneUhr(a[k])) === satzOhne(ohneUhr(b[k])));
+  /* '' = etwas ist anders · 'uhr' = nur die Uhr lief weiter · 'satz' = dazu Sätze mit der Uhr ; jeder Text wird nur einmal durchgesehen (1,7 MB: am Telefon 30 ms statt 60) */
+  function gang(a, b) { let g = 'uhr'; for (const k of BLOECKE) { if (a[k] === b[k]) continue; const x = ohneUhr(a[k]), y = ohneUhr(b[k]); if (x === y) continue; if (k === 'd1' || satzOhne(x) !== satzOhne(y)) return ''; g = 'satz'; } return g; }
+  const gleich = (a, b) => gang(a, b) === 'uhr', uhrtext = (a, b) => gang(a, b) !== '';
   /* alt, neu: dieselbe Lesung vorher und nachher ; hier: die Gegenstände, mit denen die Seite lebt. Umgeschrieben wird ein Satz (oder eine Uhrzeit für sich) nur, wo die Seite ihn noch so stehen hat, wie er kam. Antwort: wie viele. */
   function uhrsaetze(alt, neu, hier) {
     let n = 0; const geh = (a, b, h) => { if (!a || !b || !h || typeof a !== 'object' || typeof b !== 'object' || typeof h !== 'object') return; for (const k in b) { const x = a[k], y = b[k]; if (y && typeof y === 'object') geh(x, y, h[k]); else if (x !== y && typeof y === 'string' && typeof x === 'string' && h[k] === x && (satzOhne(x) === satzOhne(y) || (/^\d\d:\d\d$/.test(x) && /^\d\d:\d\d$/.test(y)))) { h[k] = y; n++; } } };
@@ -72,5 +74,5 @@ const DIREKTKERN = (() => {
   /* Den gleichen Platz in der neuen Lesung finden: Personen, Baustellen und Dinge haben nur eine Stelle in der Liste, und die kann sich verschieben. */
   const SCH = /^schicht\|/, UHRZ = /, \d\d:\d\d(–\d\d:\d\d)?/, weich = k => String(k).replace(/#\d+$/, '').replace(UHRZ, '').replace(/(, | · )(Früh|Tag|Spät|Nacht)(schicht)?$/, '');   // aus der Früh- wird mit der Uhrzeit die Spätschicht: noch dieselbe
   function schluessel(l, f) { const n = new Map(); return l.map(q => { const k = f(q), i = n.get(k) || 0; n.set(k, i + 1); return k + (i ? '#' + i : ''); }); }
-  return { NACH, nach, ohneNach, BLOECKE, STUMM, ARBEIT, ms, uhr, tag, stand, nachricht, gleich, uhrtext, uhrsaetze, lage, unterschied, schluessel, weich };
+  return { NACH, nach, ohneNach, BLOECKE, STUMM, ARBEIT, ms, uhr, tag, stand, nachricht, ohneUhr, satzOhne, gleich, uhrtext, uhrsaetze, lage, unterschied, schluessel, weich };
 })();
