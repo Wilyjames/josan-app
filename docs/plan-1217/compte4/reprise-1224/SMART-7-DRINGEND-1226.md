@@ -50,4 +50,11 @@ Monde inventé : 5 Kästen, 8 leçons. Vitesse : 60 chantiers, 400 leçons, sur 
 | Bouton vers un écran fermé au profil | possible (LN pour l'Einsatzleitung) | 0, vérifié pour les 15 profils |
 | Calcul | 144 ms, à chaque dessin | 4,5 ms (11 ms la première fois), seulement quand quelque chose change |
 
-Reste ouvert : le contrôle dans l'app en ligne.
+#### Erfahrung, lot 2 — c6319528838
+| Mesure | Avant | Après |
+|---|---|---|
+| Leçons dites par Wily = lignes de la Lage (texte, chantiers, bouton) | un seul chantier nommé, bouton « Lage » si l'écran du domaine est fermé au profil | égal, vérifié pour les 15 profils |
+| Fermer une leçon fausse au Wochenplan | impossible sur place | un appui, un motif, la ligne part sans recharger, « Rückgängig » la ramène (joué dans Chromium à 1440 et 390) |
+| Calcul au téléphone (processeur ÷4, 60 chantiers, 400 leçons) | 726 ms la première fois, 519 ms à chaque dessin | 96 ms la première fois, 25 ms ensuite |
+
+Reste ouvert (Erfahrung) : le contrôle dans l'app en ligne.
