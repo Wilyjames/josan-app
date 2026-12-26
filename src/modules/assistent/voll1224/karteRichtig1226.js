@@ -53,6 +53,7 @@ const BUERO = [
   (s) => { const m = R("schwarz auf weiß").test(s) && /liefer/iu.test(s) && /(Kunde\s+\p{L}+)/u.exec(s); return m || (R("schwarz auf weiß").test(s) && R("was wir .*liefern").test(s)) ? `Druck den Lieferschein${m ? ` für ${m[1]}` : ""}` : null; },
   // Material für die Baustelle
   (s) => { const m = R("^wir brauchen (?:dringend |unbedingt )?(.{3,40}?),? (?:bitte )?frag (?:die|das|den|sie) an[.!]*$").exec(s); return m && !/leute|personal|mann|kräfte|helfer|sipo|büp/iu.test(m[1]) ? MATERIAL(m[1]) : null; },
+  (s, w) => { const m = !w.O && w.d !== "material" && R("^(?:bitte )?forder\\p{L}* (?:bitte )?((?:\\d{1,4}|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|zwanzig|fünfzig|hundert) \\p{L}{4,}(?: \\p{L}+)?) an[.!]*$").exec(s); return m && !/leute|personal|mann|männer|kräfte|helfer|sipo|büp|nachweis|bericht|unterlage|schein|liste/iu.test(m[1]) ? MATERIAL(m[1]) : null; },
   (s, w) => { const m = R("^sag (?:im|dem|bitte im) lager,? .*?(?:braucht|brauchen) (?:noch )?(.{3,60})$").exec(s); return m ? MATERIAL(ohnePunkt(m[1]), w.O || ortWort(s)) : null; },
   (s, w) => { const m = R("^uns (?:fehlen|fehlt) (?:hier )?(?:(?:in|am|im|auf) (?:der |dem )?\\p{L}+ )?(.{3,40}?),? (?:bitte )?frag (?:die|das|den|sie|welche) an[.!]*$").exec(s); return m && !/leute|personal|mann|kräfte|helfer|sipo|büp/iu.test(m[1]) ? MATERIAL(m[1], w.O || ortWort(s)) : null; },
   // mehr Leute
@@ -99,6 +100,6 @@ export function karteRichtig(roh, { welt = null, drole = null } = {}) {
   const s = txt(roh).replace(/\s+/gu, " "); if (s.length < 8 || s.length > 220 || s.startsWith("⇢")) return null;
   if (!drole || drole === "mitarbeiter") { for (const z of LEUTE) { const r = z(s); if (r && r !== s) return r; } return null; }
   const worte = new Set(s.toLowerCase().split(/[^\p{L}\d]+/gu)), hat = (v) => worte.has(v) || worte.has(`${v}s`), P = maVon(welt).map((m) => txt(m && m.name)).filter((n) => hat(n.split(" ")[0].toLowerCase())), O = orteIm(welt).filter((o) => { const v = txt(o).split(/[\s/]+/u)[0].toLowerCase(); return v.length > 3 && [...worte].some((x) => x === v || x === `${v}er`); });
-  const w = { P: P.length === 1 ? P[0] : "", O: O.length === 1 ? O[0] : "" }; for (const z of BUERO) { const r = z(s, w); if (r && r !== s) return r; }
+  const w = { P: P.length === 1 ? P[0] : "", O: O.length === 1 ? O[0] : "", d: drole }; for (const z of BUERO) { const r = z(s, w); if (r && r !== s) return r; }
   return null;
 }

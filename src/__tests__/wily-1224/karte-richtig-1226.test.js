@@ -45,3 +45,7 @@ it("Zug 69 : was nach dem Zug 65 verloren ging, und jedes Mal das Gegenteil", ()
   expect(m("Ich lass meine Schicht, wie sie ist, lehn die Anfrage von Elif ab")).toBe("Ich lehne den Tausch mit Elif ab"); expect(m("Sitzplatz wieder freigeben")).toBe("Ich fahre nicht mit");
   for (const s of ["Ich sage die Schicht am 30.12. ab", "Ich nehme die Anfrage von Elif an", "Sitzplatz im Bus behalten"]) expect(m(s), s).toBe(null);
 });
+it("« Fordere vier Helme an » geht an die Materialwirtschaft ; Leute und Nachweise nicht", () => {
+  expect(k("Fordere vier Helme an", "einsatzleiter")).toBe("Weise der Materialwirtschaft eine Aufgabe zu: Vier Helme bereitstellen, bis heute");
+  for (const s of ["Fordere vier Helfer an", "Fordere drei Nachweise an"]) expect(k(s, "einsatzleiter"), s).toBe(null); expect(k("Fordere vier Helme an", "material")).toBe(null);
+});
