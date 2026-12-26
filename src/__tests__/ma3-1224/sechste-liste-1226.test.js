@@ -20,6 +20,8 @@ describe("Mitarbeiter", () => {
     ["mit Cleo war es gestern lustig, schick ihr mal guten Rutsch von mir", "Schreib Cleo Musterfeld: Guten Rutsch"],
     ["kannst du dem Büro sagen dass ich eine neue Nummer habe, und ach ja, der Lohnzettel vom Oktober fehlt mir", "Schreib der Disposition: Ich habe eine neue Nummer. Der Lohnzettel vom Oktober fehlt mir"],
   ])("%s", (s, soll) => { expect(ma(s)).toBe(soll); });
+  it.each(["Öffne das Bautagebuch", "Bautagebuch", "Wo finde ich das Bautagebuch?", "Ich möchte das Bautagebuch ausfüllen", "zeig mir das Bautagebuch von gestern"])("%s : wer es schreibt und wo der Knopf steht", (s) => { expect(ma(s).kopf).toBe("Das Bautagebuch schreibt der Sakra der Schicht."); });
+  it.each(["Schreib ins Bautagebuch: Zwei Stunden gewartet", "muss ich ins Bautagebuch was schreiben", "Schreib ins Bautagebuch, dass der Bagger nicht kam"])("%s : keine Erklärung", (s) => { expect((ma(s) || {}).kopf).toBeUndefined(); });
   it("Jacke und Stiefel stehen beide drauf", () => { expect(ma("meine Jacke ist durch und die Stiefel lassen Wasser, Größe 43")).toMatch(/^Mein Anliegen: .*Jacke.*Stiefel.*43/u); });
 });
 describe("Teamleiter", () => {
