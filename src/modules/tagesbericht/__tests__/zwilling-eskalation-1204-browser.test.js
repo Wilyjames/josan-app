@@ -66,7 +66,7 @@ async function ausParcours(extra) {
   const z = {};
   z.geladen = await abdruck(page);
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.locator("[data-lern-zeile='eskalation']", { hasText: "Baustelle vorbereiten" }).locator("[data-lern-geste='eskalation']").click();
+  await page.locator("[data-lern-zeile='eskalation']", { hasText: "Baustelle vorbereiten · 1." }).locator("[data-lern-geste='eskalation']").click();
   await page.waitForSelector(`${R} [data-regel-kette]`);
   await page.waitForTimeout(800);
   z.entwurf = await abdruck(page);
@@ -169,7 +169,7 @@ describe("lot G2 — ② AN : L → R → Simulieren → diff → Verwerfen / Ü
       };
       const lAuf = async () => {
         await page.evaluate(() => window.scrollTo(0, 0));
-        const z = page.locator("[data-lern-zeile='eskalation']", { hasText: "Baustelle vorbereiten" });
+        const z = page.locator("[data-lern-zeile='eskalation']", { hasText: "Baustelle vorbereiten · 1." });
         expect(await z.innerText()).toContain("Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4");
         await z.locator("[data-lern-geste='eskalation']").click();
         await page.waitForSelector(`${R} [data-kette-gilt]`, { timeout: 30000 });
