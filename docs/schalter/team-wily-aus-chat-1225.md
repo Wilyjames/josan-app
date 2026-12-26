@@ -37,6 +37,9 @@ La première question venue d'un chat attend que Wily ait fini de lire (au plus 
 Un enfant malade n'est pas une Krankmeldung à son nom, et le rendez-vous chez l'Arzt n'est pas répété : « … kann am … nicht arbeiten ».
 La réponse proposée lui parle toujours : « Ja, du bist eingeteilt ».
 
+Dans le chat d'une Baustelle et dans le Postfach d'une Abteilung (26.12.), le bouton « Wily damit beauftragen » est sous le message. « Hier » et une question sans lieu veulent dire cette Baustelle : « Wer kommt am Montag alles? », « Hier fehlen noch 4 Warnwesten » (tâche à la Materialwirtschaft), « Die Absperrung ist kaputt » (Abweichung).
+Le bureau y voit les Baustellen de la semaine ouverte dans le Wochenplan, comme avant.
+
 ## Ce qui ne part jamais tout seul
 
 Rien n'est écrit dans un chat sans ce deuxième « Ja ». D'un ordre, le texte proposé dit seulement qu'il est fait et cite le message ; ce que la carte sait de plus reste chez la personne. Lohn, Gesundheit et Personalsachen : Wily ne propose jamais de les écrire.
@@ -47,4 +50,4 @@ Sans la fenêtre « Wily » (profil sans Wily), en Nur-Ansicht, sur ses propres 
 
 ## Essais
 
-`src/__tests__/wily-chat-1225/` ; dans l’app construite : `scripts/wily-chat-1225/spielen.mjs` (bureau et téléphone), `scripts/wily-chat-1225/telefon.mjs` (app Mitarbeiter), `scripts/wily-chat-1225/gruppe.mjs` (groupes créés à la main, bureau et app), `scripts/wily-chat-1225/sakra.mjs` (Sakra-Kanal, bureau et app), `scripts/wily-chat-1225/dreissig.mjs` (trente phrases de bureau, avec Ja et retour), `scripts/wily-chat-1225/dreissig-app.mjs` (trente phrases dans l'app ; `--saetze dreissig-sakra` : trente autres d'un Sakra ; `--saetze dreissig-direkt` au bureau : trente messages d'un Mitarbeiter à deux).
+`src/__tests__/wily-chat-1225/` ; dans l’app construite : `scripts/wily-chat-1225/spielen.mjs` (bureau et téléphone), `scripts/wily-chat-1225/telefon.mjs` (app Mitarbeiter), `scripts/wily-chat-1225/gruppe.mjs` (groupes créés à la main, bureau et app), `scripts/wily-chat-1225/sakra.mjs` (Sakra-Kanal, bureau et app), `scripts/wily-chat-1225/dreissig.mjs` (trente phrases de bureau, avec Ja et retour), `scripts/wily-chat-1225/dreissig-app.mjs` (trente phrases dans l'app ; `--saetze dreissig-sakra` : trente autres d'un Sakra ; `--saetze dreissig-direkt` au bureau : trente messages d'un Mitarbeiter à deux ; `--saetze dreissig-kanal` : quinze du Sakra-Kanal, quinze du chat d'une Baustelle).
