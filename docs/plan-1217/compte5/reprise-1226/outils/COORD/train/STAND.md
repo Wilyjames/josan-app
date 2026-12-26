@@ -16,3 +16,5 @@ E comprend mieux les questions et connaît plus de classes ; il est un peu moins
 4. L'élève : recette dans l'app, `scripts/wily-trainiert-1225/ENTRAINEMENT-RECETTE.md`, `ueben.mjs`. Résultat : `schueler-*.js`.
 5. **Z0 juge** (examen 208 et 80 questions), puis A1 (40 fermées) et l'examen de Z1 (150). En ligne seulement s'il est meilleur que l'élève d'aujourd'hui sur des phrases neuves.
 6. l6 : `neu5.py` avec SAETZE-TRAIN-K7, Z3, MA-1, Z2b, Z1, SAETZE-DOSSIER-Z1, KORREKTUR-Z1 et le fichier « suites » de S1. Départ lehrerE : `GROSS=e5b FAEDEN=4 v/bin/python lehrer2.py ml/l6.tsv ml/lehrerF.pt 2 ml/lehrerE.pt`. Durée : environ 1 h 30 sur une machine calme, 2 h 45 aujourd'hui. `waechter.sh` met l'entraînement en pause pendant une construction.
+
+- 26.12. 12:20 : A4 a donné 364 phrases neuves, SAETZE-TRAIN-A4b-1226.tsv, pas encore dans l entraînement.

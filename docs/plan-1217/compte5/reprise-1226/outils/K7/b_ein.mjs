@@ -1,0 +1,1 @@
+const S="/tmp/claude-0/s/832450327367/scratchpad";process.env.BANK_TMP=S+"/gwein";const {appBauen}=await import("/home/user/k7-sp/scripts/planspiel-abnahme-1222/bank.mjs");console.log(appBauen({neu:true}));

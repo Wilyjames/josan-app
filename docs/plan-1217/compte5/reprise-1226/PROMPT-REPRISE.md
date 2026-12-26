@@ -63,7 +63,7 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 
 ### 5 a. Deux fautes en ligne, à réparer en premier
 1. **Accident pas reconnu (A4, sécurité)** : « … ist mit dem Finger im Türschloss eingeklemmt » n'est plus lu comme accident dans les trains 65 et 66 (règle trop large dans `notfallHarmlos1225.js`). Réparé dans A4 6fd15144838. Si le lot entier d'A4 n'est pas vert, en sortir cette réparation seule.
-2. **Rappel TÜV (MA-TELEFON)** : « Erinnere mich in 3 Tagen um 8 an den TÜV » ouvre « Einstellung ändern » au bureau. Voir son passé.
+2. **Rappel TÜV (MA-TELEFON)** : « Erinnere mich in 3 Tagen um 8 an den TÜV » ouvre « Einstellung ändern » au bureau. Réparé dans 0105f8f8b42 (`c4/ma-telefon-rouges-1226`), dernier contrôle à faire.
 
 ### 5 b. Verts ou presque, à poser d'abord (train 67)
 | Fenêtre | sha complet, branche | Ce que la personne voit | Clé, migration | Ce qui manque |
@@ -72,7 +72,7 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | Z3 | 1585f780c5511e70b8429182b908ca6526f70404 (dans le 67) | Sakra-Kanal sans réseau : le mot part tout seul plus tard | allumées | rien |
 | MA-3 | 90f642626e59b1c2c4c24c2ce847ac7557c9819a (dans le 67) | « wegen Kran » n'est plus « krank », dangers mieux lus | — | rien |
 | Z1 | 4585b5b9a62e41b529d542db835ca13aaed23b8d (dans le 67) | « Leg ein Dossier an » ouvre le bon Dossier | — | le voir dans l'app |
-| Z0 | 85e8f3a92183b05633ce944c6093ae1127c43d6b (dans le 67) | le lecteur entraîné parle avant la règle | `josan:wily_leser_vorn_1226`, TEST d'abord | son mot : passé Z0 |
+| Z0 | 85e8f3a92183b05633ce944c6093ae1127c43d6b (dans le 67) | le lecteur entraîné parle avant la règle | `josan:wily_leser_vorn_1226`, TEST d'abord | **vert : 16 964, 0 rouge** ; aussi contenu dans MA-1 fb6948d4811, ne pas poser deux fois |
 | MA-1 | fb6948d48119720a56ec5e2d764d45f6d705a3b7 `c4/wily-trainiert-1225` | app Mitarbeiter : réponses directes 619 → 970 sur 1 777 | la même clé | réunion : conflits connus avec LOTS-RESTES (`unterwegs.js`, `AssistentFrage.jsx`) |
 | SMART-1 | 3c10fe54dac0ae9fa967ff1f8be860299ac65456 `c4/zwilling-smart-1-1224` | cartes justes ; répare le rouge « Winterjacke » du 66 | — | **vert, prêt** |
 | S1 | c23698ba533167264329dc9834f9d60b0c2f99bd `c4/s1-gespraech-1226` | Wily suit une conversation ; « die Hälfte der Überstunden » reste la moitié | — | prêt (rouge motor-id-1217 du 66) |
@@ -82,6 +82,13 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | A4 | 6fd15144838b52393146bf61f1c42a8124fdb87a `c4/a4-zug66-1226` | trois classes neuves (Angebot, Diagramm, Gerät abmelden), accident | — | deux tiers de la série ; suite 2396425d6dd `c4/a4-halb-1226` |
 | S5 | 5e1e887674ebfa7869ae2f83193d7390c8179114 `c4/s5-zug65` | 117 fausses cartes connues → 18 | — | grande suite, 10 060 phrases |
 | LOTS-RESTES | 290d35dc3c11de7b8de4fdc622537d5ab27151b8 `c4/restes-65-1226` | registres de lecture propres, réunit MA-3 | — | grande série et construction sur ce sha |
+| **MA-TELEFON, faute en ligne** | 0105f8f8b4228cfbd121197eaab029db3e4091da `c4/ma-telefon-rouges-1226` | le rappel « in 3 Tagen um 8 an den TÜV » redevient un rappel ; article Winterjacke | — | dernière série coupée, construction ; conflits avec le 67 : `LIENS-PLAN.json`, `personalMehr1224.js` (son passé, partie 4) |
+| SMART-2 | 453e4b6eadbff5cfd01b274fc45558bf30ae4b4b `c4/zwilling-smart-2-1224` | lot 79 : dans Team, toucher « Uhrzeit » couvrait tout l'écran, réparé ; nombres justes dans Smart | — | grande série non rejouée ; se réunit avec LOTS-VILLE 6323843515f sans conflit, 4 conflits contre le 66 seul (passé, partie 7) |
+| CSS-BUERO | ac89f571e5205280e1506f469a1b5dbe75410320 `c4/buero-lage7-1226` | Lage : les sept dimensions comptent pareil partout | — | **conflit avec SMART-1 47f8d2eb0d4 et FONCTIONS-1 c6319528838** (`LageNeu.jsx`, `lageListe.js`) : réunir à la main, règle dans son passé partie 3 ; suite entière non jouée |
+| **K7, urgent** | 7f800341b4274ea636960888e2f3380f30ffdd63 `c4/k7-kvdatei-leser-1226` | les fichiers des migrations 20261226010200 et 010300, **déjà posées en production** mais absentes du code | déjà posées, ne pas les rejouer | rejouer ses deux bancs PGlite, réunir |
+| SMART-4 | cff7a170febc6ff10b33d3964c4dcffb8755596d `c4/zwilling-smart-4-1224` (**remplace 056b9262312 qui est dans le 67**) | vocaux du bureau lus en texte ; « zehn Warnwesten » = matériel ; répare deux rouges Material/PSA | `chat:sprache_als_text_1226` déjà an ; `zwilling:ziel_nachweise_1226` éteinte, preuve à faire | réunion avec le 66 ; groupes 2 à 8 |
+| A6 | 532c0d7a46cedfc036dfe90959c3853f899d0b9e `c4/a6-smart-1226` | Lohn : « noch nicht geprüft » au lieu d'un faux « 0 / erreicht » ; Geschäftsführung 61 et 108 lignes → 7 et 24 | — | relancer smart, zwillingRegler, smart-lage-1223 ; touche les mêmes écrans que CSS-BUERO et SMART-1 |
+| FONCTIONS-2 | 4715f9ee3f0a917fc2afb6ed16b3dd10e0be6a3c `c4/fonctions-2-sicher-1226` | voix dans le bruit : 18 → 31 justes sur 48, 9 → 1 fausse ; « Stimmt das? ». Aucun progrès sur les phrases neuves | **fonction `wily-hoeren` à reposer** | grande série ; conflit `unterwegs.js`, solution dans son passé partie 3 |
 
 ### 5 c. La ville (un seul train, par LOTS-VILLE)
 | Fenêtre | sha | Quoi | Ce qui manque |
@@ -105,7 +112,9 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | A5 | 961cf139716 | `josan:oeffnung_spaet_1226` | son passé 4b |
 | Z2 | c0cf4af6af4291ae5e984a3da6cd948a416e6b0d `c4/z2-halb-1226`, f4894e87135a43af76f8de1bc99db4410e51b12b `c4/z2-fragen-halb-1226` | vitesse étape 2 ; questions d'argent | but 300 ms pas atteint ; réunion avec le 66 |
 | Z4 | 631bad5ebd4d75eaa379fb879d012059ae382696 `c4/z4-halb-1226` | Smart, Radar : toutes les affaires avec délai et geste ; clé `smart:radar_1226` | essais, 390, disparition en 7 s au lieu de 3 |
-| K7 | 6a13899bde9 (dans le 67) | clé `fehler:lese_tuer_1226`, TEST d'abord | son passé |
+| K7 | e5003fdb8da545e9d272abff2400aa406f12030a `c4/k7-halb-1226` | Vorschau de Smart ; clé `smart:vorschau_1226` ; contient 6a13899bde9 (dans le 67, clé `fehler:lese_tuer_1226`, TEST d'abord) | essais, regarder 1440 et 390, Wily |
+| CSS-BUERO | f65116c3e51683900073fb9ccf0f72b57ebfbbc9 `c4/css-buero-halb-1226` | style des cinq cartes « Vorschlag » | essais, css-kritisch, deux cartes à voir |
+| Z0 | 632115677291aeb4e1e0d8295481d45740efb05c `c4/z0-halb-1226` | une question parle dès 0,70 : 486 → 552 justes sur 941 | un essai à adapter, 735 questions, grande série |
 
 ### 5 e. Rouges déjà dans le 66 (ce n'est pas ton lot)
 `motor-id-1217` ③ (migration 20261226011200 à donner à LOTS-RESTES) ; `smart1-sechs-1226` « Winterjacke » (réparé par SMART-1 3c10fe54dac et LOTS-RESTES) ; `m3-fix-tranche1-1208` (3) ; `lauf4/leser-anker-uebertragen` ⑪ ; `lauf4/un-trou-de-motif…` ④ ; `start-app-teile-1224/app-teile` ④ ; `modul-band-1213` ; `band-handeln-1213` ; `ukn-bedarf` ⑧ (essai vieux).
@@ -118,22 +127,22 @@ D/`INTERDITS.md`, en entier, avant la première pose. Le plus grave : `autopilot
 | 1 | **LOTS-VILLE** | réunit la ville (page et app), un seul sha | finir les essais de 6323843515, donner le « vert » |
 | 1 | **S5** | réunit Wily, une seule voie de choix dans `unterwegs.js` | aider au 67, puis étape A de son plan |
 | 1 | **Z0** | juge de Wily, le lecteur avant la règle | juger lehrerE et l'élève, seuil |
-| 1 | **MA-TELEFON** | app du Mitarbeiter, téléphone, migrations de l'app | la faute TÜV |
+| 1 | **MA-TELEFON** | app du Mitarbeiter, téléphone, migrations de l'app | contrôler et donner 0105f8f8b42 (rappel TÜV), puis les alertes envoyées à personne |
 | 1 | **LOTS-RESTES** | registres, lots oubliés, rouges anciens | registres sur le 67, motor-id-1217 (011200) |
 | 1 | **JUMEAU-3** | Leitstand A, B, E | un seul drapeau avec SMART-3 |
 | 1 | **SMART-3** | Leitstand C, G ; nuit du serveur | idem ; deuxième partie des données lente |
 | 1 | **SMART-2** | dimension Zwilling ; mêmes nombres partout | `eineLage` dans Smart, Team et Wily |
 | 1 | **JUMEAU-1** | film, Leitstand D, base du Leitstand | mesure avec gestes, trois fois |
 | 1 | **JUMEAU-2** | dimension Kette ; Leitstand F (Zeitleiste) | série large de la Kette, puis Zeitleiste |
-| 1 | **CSS-BUERO** | aspect premium, Leitstand et sept dimensions | son passé, partie 5 |
+| 1 | **CSS-BUERO** | aspect premium, Leitstand et sept dimensions | image d'ensemble du Leitstand (ordre du 26.12., pas commencé), puis réunir la Lage |
 | 1 | **A5** | démarrage au réseau faible | finir `c4/a5-halb-1226` |
 | 1 | **SMART-1** | dimension Assistent | passe large sur 47f8d2eb0d4 |
-| 1 | **SMART-4** | Ziel, plans, nachweise | réparation Material/PSA |
+| 1 | **SMART-4** | Ziel, plans, nachweise | cff7a170feb à la place de 056b9262312 dans le 67, puis la preuve des Nachweise à l'écran |
 | 2 | **K7** | dimension Vorschau ; fichiers, base, place | vacuum de ce soir, puis Vorschau |
-| 2 | **A6** | dimension Kompass ; Urlaub, Lohn | son passé, partie 5 |
+| 2 | **A6** | dimension Kompass ; Urlaub, Lohn | le Kompass pour tous les profils (ordre du 26.12. 11:20, pas commencé), puis 532c0d7a46c |
 | 2 | **Z4** | dimension Radar ; temps réel | finir `c4/z4-halb-1226` |
 | 2 | **FONCTIONS-1** | dimension Erfahrung ; serveur Lohn et mails | contrôle en ligne après la pose |
-| 2 | **FONCTIONS-2** | voix et micro | essai sur un vrai téléphone avec le Chef |
+| 2 | **FONCTIONS-2** | voix et micro | la preuve du micro avec le VRAI serveur, au TEST (ordre du 26.12. 11:09, pas fait) |
 | 2 | **MA-1** | lecteur de l'app Mitarbeiter ; suites de conversation | fonction « ce qui change » |
 | 2 | **S1** | Wily suit une conversation | fichier d'exemples des suites |
 | 2 | **S2** | vérité des réponses et des montants | rouge du Lieferschein, puis « la vérité des chiffres » |
@@ -169,7 +178,9 @@ Réponds d'abord en cinq lignes : ce que tu as lu, où ça s'est arrêté, ton p
 Les heures et les gestes : D/`passe/COORD.md`, partie 10, et D/`passe/K7.md`, partie 10 (textes complets). En court : tour toutes les 20 minutes ; **ce soir 23:30 à Berlin le vacuum de `app_state`** ; la nuit : 00:00 UTC Lohn, vers 02:20 UTC Zwilling, 03:53 UTC fichiers (relire à 06:10 UTC) ; 06:41 rapport de nuit ; 21:38 compte de Wily ; 28.12. 08:00 premier mail LN, 11:00 contrôle SRV2.
 
 ## 9. Les questions
-**Chez le Chef** (ne pas en faire une liste, une phrase quand l'une bloque) : garder ou effacer les anciennes sauvegardes (648 Mo ; posée par K7) ; taux par kilomètre d'un vrai Fahrgeld, avec le salaire ou à part (A4) ; agrandir la liste des mots que la voix connaît (FONCTIONS-2) ; offre payante Cloudflare. Le reste : D/`passe/COORD.md`, partie 9.
+**Chez le Chef** (ne pas en faire une liste, une phrase quand l'une bloque) : garder ou effacer les anciennes sauvegardes (648 Mo ; posée par K7) ; taux par kilomètre d'un vrai Fahrgeld, avec le salaire ou à part (A4) ; un Nachtrag qui attend chez le client doit-il apparaître chez la Geschäftsführung (A6) ; durée de conservation par catégorie (FONCTIONS-2) ; offre payante Cloudflare. Le reste : D/`passe/COORD.md`, partie 9.
+**À vérifier** : K7 lit `kraftstoff:alarm_server` « an » en production, la dernière note de COORD la disait éteinte (regarder avec `ks-schaetz-waechter`). Le micro n'est pas prouvé avec le vrai serveur : ne pas dire qu'il est réglé.
+**Pour toi** : MA-TELEFON demande si les alertes « Unbeantwortet » de la Schicht, du Tankbeleg et du Leistungsnachweis vont à l'Einsatzleitung ; aujourd'hui elles n'arrivent chez personne. Il recommande oui ; pas encore répondu.
 **Entre fenêtres** : partie 9 de chaque passé.
 
 ## 10. Preuve de lecture

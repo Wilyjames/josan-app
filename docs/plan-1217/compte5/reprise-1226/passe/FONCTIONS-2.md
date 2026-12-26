@@ -82,6 +82,9 @@ Aucun code à moitié fait : il n'y a donc pas de commit « NICHT FERTIG ». Le 
 6. La troisième phrase dans la ville (« Was ist heute wichtig? ») : mon banc n'a pas vu la réponse, au moment où la page de la ville se renouvelait. La page attend pendant l'écoute ; l'instant juste après n'est pas vérifié. Fini quand : dix questions de suite répondues.
 7. Un essai avec un vrai téléphone Android, un iPhone installé et une vraie personne.
 
+**Ordre de COORD du 26.12., 11:09, PAS FAIT (lu seulement à 12:24, après l'arrêt). À faire juste après le point 1.** « Le Chef demande si le micro est vraiment réglé : il manque la preuve avec le VRAI serveur. Joue au TEST (jamais en production, compte de test, voix fabriquée, 200 demandes/jour partagées : reste sous 40) : 1) 20 phrases de voix homme/femme, calme et bruit de chantier, accents, par wily-hoeren de TEST ; mots justes, temps de réponse ; 2) la phrase « Was ist heute wichtig? » pendant le renouvellement de la page de la ville : la réponse ne doit pas se perdre ; 3) quota vide (429) : l'appareil prend le relais et le dit. Donne les chiffres bruts et répare la cause. »
+Les sons se refont avec `synthG.py` et `laut2.py`. Fini quand : les trois points ont des chiffres bruts du vrai serveur de test.
+
 ## 6. Décisions et raisons ; ce qui ne marche pas
 - **Le serveur seul est moins bon que l'appareil en voix claire** (27 justes sur 60 contre environ 53). Donc : l'appareil d'abord s'il est sûr, le serveur ensuite, les deux jugés ensemble (`fernSatz1225.js`).
 - **Whisper small sur l'appareil en premier** : 1 phrase juste sur 30 avec accent (5 avec les mots de la maison), 4 à 5 secondes par phrase. Écarté.
@@ -124,6 +127,7 @@ Les scripts portent en dur `S=/tmp/claude-0/s/242106313833/scratchpad` : remplac
 - Ma question « est-ce que j'agrandis cette liste ? » est **close** : COORD a dit oui le 26.12., c'est fait (231), et cela n'aide pas les phrases neuves.
 - Non vérifié : vraie voix, vrai Cloudflare avec du son réel, vrai téléphone, iPhone, beauté de la voix à l'oreille, quota réel, coût exact avec un texte d'aide plus long.
 - Que Cloudflare rende bien `avg_logprob` : écrit dans sa documentation, pas vu dans une vraie réponse. S'il manque, tout marche comme avant, sans le rejet : regarder alors le bruit de près.
+- **Le micro avec le vrai serveur, en clair.** Prouvé : la fonction `wily-hoeren` est posée au test et en production et refuse sans clé (401), dit par COORD. **Pas prouvé :** qu'une phrase dite revient juste du vrai Cloudflare, en combien de temps, et ce que la personne voit quand le quota est vide. Tous mes chiffres viennent du même modèle joué au banc, avec un serveur simulé. On ne peut donc pas encore dire au Chef que le micro est réglé.
 
 ## 10. Rendez-vous et tâches programmées
 Aucun. Je n'ai rien programmé et plus aucun de mes programmes ne tourne.
