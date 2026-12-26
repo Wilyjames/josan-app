@@ -212,7 +212,7 @@ const antwort = (x) => {
   if (k === "pausenlaenge") { const m = (h) => pauseMinFor(h * 60, x.heute); return satz(`Die Pause richtet sich nach der Länge der Schicht: ${m(8)} Minuten bei 8 Stunden, ${m(10)} Minuten bei 10 Stunden, ${m(12)} Minuten bei 12 Stunden.`, [], { grenze: "Gemessen von Beginn bis Ende. Eine feste Uhrzeit dafür steht nicht im Plan." }); }
   const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;
   if (k === "unterkunftfoto" && txt(x.f.haus)) return satz(`${txt(x.f.haus)}: ${e[0]}`, [], { grenze: e[1] });
-  if (k === "schulungskosten") return satz(e[0], [{ text: "Liste der Schulungen", ziel: { view: "schulungen" } }], { grenze: e[1], ziel: { view: "schulungen" } });   // COORD 26.12 : erst das Geld, dann der Weg zur Liste
+  if (k === "schulungskosten") return satz(e[0], [{ text: "Liste der Schulungen", ziel: { view: "schulungen" } }], { grenze: e[1] });   // COORD 26.12 : erst das Geld, dann der Weg zur Liste
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };
 export const FUEHRT = {
