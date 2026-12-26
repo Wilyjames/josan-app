@@ -316,3 +316,8 @@ Sortie de secours sans Leitstand, pas essayée et sans la fin du 67 : `95aacd489
 - `reihe-allein.sh` contient un vieux lanceur `eine.sh` : il ne donne pas la page directe aux essais 61 et 62. Prendre `reihe.sh` de la page, ou copier son `eine.sh`.
 - test-29-leiste et test-33 ont besoin de `JOSAN_APP`.
 - Avant de changer l'app pendant une série : prendre un autre arbre, test-33 lit l'app.
+
+### 16:10 · Train 68 vert
+`ce4c3c802306ab856145490825f56d9116697ae2`, donné à COORD. orte, tafel-finger, test-62 et test-93 n'ont rougi que sous charge ; verts seuls trois fois sur trois (les deux bancs aussi avec deux files). Une moitié de vitest avait perdu des processus par manque de mémoire : rejouée entière.
+**Train d'après** : app `55eb08226631f9f3a380f335038fb6b440672e81` (`c4/stadt-naechster-1226`), page `e0827a2772a0a7be45e2a65ab95d552b7672a07d` (`c4/seite-kontrolle-pm-1224`). Pas essayé. Manque : les noms des bâtiments (JUMEAU-1), puis série à 1440 (moi), 390 (JUMEAU-2), film trois passages (JUMEAU-1), nombres pour 15 profils (SMART-2).
+Pour ajouter un lot : fusionner sans commettre dans l'arbre de l'app et celui de la page, puis `outils/LOTS-VILLE/vereinen.sh "<titre>"`.
