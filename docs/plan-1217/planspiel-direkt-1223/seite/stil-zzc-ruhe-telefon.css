@@ -27,6 +27,8 @@ html.ruhe #ebAn{display:none}   /* steht in „Mehr“ */
 /* Ein Ort auf der Karte: der Finger trifft 44 Punkte, auch wenn das Zeichen klein ist */
 html.ruhe #rahmen #schilder .s:before{content:"";padding:0;background:none;position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
 html.ruhe #rahmen #zband.direkt :is(.dwas,.dda){top:calc(var(--ob) + var(--a2))}
+/* Steht das Blatt ganz oben, liegt dort die Suche: Der Hinweis steht dann unten, über den vier Knöpfen */
+html.ruhe #rahmen#rahmen#rahmen[data-blatt=gross] #zband.direkt :is(.dwas,.dda){top:auto;bottom:calc(var(--nav) + var(--a2))}
 }
 @media(max-width:950px) and (min-height:521px){
 /* Das Blatt: Griff, Suche, dann die Tafel */
