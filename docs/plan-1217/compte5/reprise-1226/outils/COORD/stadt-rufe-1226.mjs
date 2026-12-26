@@ -1,0 +1,19 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const APP='https://josan-app-staging.josan-cockpit.workers.dev',[W,cpu,konto]=[+process.argv[2]||1440,+process.argv[3]||1,process.argv[4]||'p-rolle-chefin'];
+const px=process.env.HTTPS_PROXY,b=await chromium.launch({...(px?{proxy:{server:px}}:{}),args:['--js-flags=--expose-gc']});
+const c=await b.newContext({viewport:{width:W,height:W>800?900:844},locale:'de-DE',timezoneId:'Europe/Berlin'}),p=await c.newPage();
+const t0=Date.now(),s=(...a)=>console.log(((Date.now()-t0)/1000).toFixed(1),...a);
+p.on('pageerror',e=>s('PAGEERROR',String(e.message).slice(0,200)));p.on('crash',()=>s('CRASH'));let kast=0;p.on('console',m=>{if(/KASTEN-01/.test(m.text())){kast++;return}if(m.type()==='error')s('console',m.text().slice(0,200))});p.on('framenavigated',f=>s('nav',f===p.mainFrame()?'HAUPT':'rahmen',f.url().slice(0,110)));
+const lang=new Map(),zahl=new Map();let n=0,offen=0,maxo=0;setInterval(()=>{if(n)s('Rufe/5s',n,'gleichzeitig',maxo);n=0;maxo=offen},5000);p.on('request',r=>{lang.set(r,Date.now());if(/supabase/.test(r.url())){n++;offen++;maxo=Math.max(maxo,offen);const u=r.url().replace(/.*\/(rest|functions)\/v1\//,'');const k=/app_state|app_config|notif/.test(u)?u.slice(0,90):u.replace(/\?.*/,'');zahl.set(k,(zahl.get(k)||0)+1)}});p.on('requestfinished',r=>{if(/supabase/.test(r.url()))offen--});p.on('requestfailed',r=>{if(/supabase/.test(r.url()))offen--;s('fehlt',r.failure()?.errorText,r.url().slice(0,100))});
+await p.addInitScript(()=>{window.__lt=[];new PerformanceObserver(l=>{for(const e of l.getEntries())window.__lt.push([Math.round(e.startTime),Math.round(e.duration)])}).observe({type:'longtask',buffered:true})});
+const cdp=await c.newCDPSession(p);if(cpu>1)await cdp.send('Emulation.setCPUThrottlingRate',{rate:cpu});
+const lt=async n=>{for(const f of p.frames()){const x=await f.evaluate(()=>{const a=window.__lt||[];window.__lt=[];return{n:a.length,max:Math.max(0,...a.map(y=>y[1])),sum:a.reduce((q,y)=>q+y[1],0),mb:Math.round((performance.memory?.usedJSHeapSize||0)/1e6)}}).catch(()=>null);if(x)s(n,f===p.mainFrame()?'app':'stadt',JSON.stringify(x))}};
+await p.goto(APP,{waitUntil:'domcontentloaded',timeout:90000});await p.waitForSelector('form input[type=email]',{timeout:60000});s('Anmeldung da');
+await p.getByText('Disposition',{exact:true}).first().click();await p.waitForTimeout(300);
+await p.fill('form input[type=email]',konto+'@josan-test.invalid');try{await p.fill('form input[type=password]',process.env.JOSAN_V10_KAMPAGNE_PASSWORT)}catch{throw new Error('Feld')}
+await p.click('form button[type=submit]');await p.waitForSelector('form input[type=password]',{state:'detached',timeout:60000});s('angemeldet');await p.waitForTimeout(8000);await lt('nach Start');
+await p.evaluate(()=>[...document.querySelectorAll('span')].filter(x=>/^(Mein digitaler Zwilling|Mein Überblick)$/.test(x.textContent.trim())).map(x=>x.closest('button,a,[role=button]')||x).filter(x=>x.offsetParent)[0]?.click());s('Menü',p.url().slice(APP.length));const TOR=':is([data-anker="zentrale.zwilling.mein_zwilling.stadt"], [data-geste="planspiel-reiter-planspiel"]):visible';
+await p.waitForSelector(TOR,{timeout:60000}).catch(async e=>{s('kein Tor',p.url(),(await p.evaluate(()=>document.body.innerText)).replace(/\s+/g,' ').slice(0,500));await p.screenshot({path:'x.png'});process.exit(2)});s('Zwilling da');await lt('Zwilling');await p.click(TOR);
+let f=null;for(let i=0;i<240&&!f;i++){for(const x of p.frames())if(/stadt/.test(x.url())&&await x.evaluate(()=>!!window.FERTIG).catch(()=>false))f=x;await p.waitForTimeout(500)}s('Stadt fertig',!!f);await lt('Stadt');
+for(let i=0;i<9;i++){await p.waitForTimeout(5000);await lt('Ruhe '+i)}
+console.log([...zahl].sort((a,b)=>b[1]-a[1]).slice(0,40).map(x=>x[1]+' '+x[0]).join('\n'));await b.close();process.exit(0)
