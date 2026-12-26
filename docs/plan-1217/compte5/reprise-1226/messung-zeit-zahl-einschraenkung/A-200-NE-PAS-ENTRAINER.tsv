@@ -1,0 +1,200 @@
+einsatzleiter	Wer ist für Testdorf über alles verantwortlich?	-	-	einzel	-	-
+material	Welche Artikel sind unter 5 Stück?	-	-	liste	unter	5 Stück
+qm	Welche Maßnahmen sind noch nicht erledigt?	-	-	liste	noch-nicht	erledigt
+projektmanager	Wie viele Stunden stecken in allen Projekten zusammen?	-	-	summe	-	-
+verwaltung	Wie viele Krankmeldungen kamen diese Woche?	2026-12-14	2026-12-20	anzahl	-	-
+unterkunft	Wie viele Betten haben wir insgesamt?	-	-	anzahl	-	-
+teamleiter	Wer kommt morgen nach 8 Uhr?	2026-12-17	2026-12-17	liste	ueber	8 Uhr
+lohn	Wie viele Stunden hat Enno im November?	2026-11-01	2026-11-30	summe	-	-
+fuhrpark	Welche Fahrzeuge hatten noch keinen Schaden?	-	-	liste	noch-nicht	Schaden
+lnb	Nur zur Sicherheit: hat Testdorf eine A-Nummer?	-	-	ja-nein	-	-
+verwaltung	anträge offen aber bloß urlaub	-	-	liste	nur	urlaub
+kraftstoff	Welche Tankungen waren über 80 Euro?	-	-	liste	ueber	80 Euro
+einsatzleiter	wer is morgn frei aber ned da linus	2026-12-17	2026-12-17	liste	ohne	linus
+lnb	Hat Testdorf eine A-Nummer?	-	-	ja-nein	-	-
+verwaltung	Wer hat dieses Jahr angefangen?	2026-01-01	2026-12-31	liste	-	-
+unterkunft	Über wen läuft die Wohnung Modell?	-	-	einzel	-	-
+verwaltung	Wann hat Joris Geburtstag?	-	-	einzel	-	-
+verwaltung	Wie viele Urlaubstage hatte Enno im August?	2026-08-01	2026-08-31	anzahl	-	-
+qm	Wie viele Abweichungen sind offen?	-	-	anzahl	-	-
+einsatzleiter	Wie viele Leute fehlen am Donnerstag?	2026-12-17	2026-12-17	anzahl	-	-
+lohn	Ohne Umschweife: welchen Stundensatz hat Alba?	-	-	einzel	-	-
+verwaltung	Hatte Dario schon mal Elternzeit?	-	-	ja-nein	schon-mal	Elternzeit
+verwaltung	unter uns, hat Joris einen Vertrag?	-	-	ja-nein	-	-
+unterkunft	Mieten im Dezember ohne Pension Probe	2026-12-01	2026-12-31	summe	ohne	Pension Probe
+kraftstoff	wer tankt weniger wie 30 liter	-	-	liste	unter	30 liter
+projektmanager	Welche Projekte sind über 90 Prozent verbraucht?	-	-	liste	ueber	90 Prozent
+material	Haben wir noch Handlampen?	-	-	ja-nein	-	-
+einsatzleiter	Wer arbeitet am Freitag bis 22 Uhr?	2026-12-18	2026-12-18	liste	bis	22 Uhr
+fuhrpark	Welche Pannen gab es letzte Woche?	2026-12-07	2026-12-13	liste	-	-
+unterkunft	wer schloft heit in da pension	2026-12-16	2026-12-16	liste	-	-
+verwaltung	Welche Führerscheine laufen bis Ende Januar ab?	2026-12-16	2027-01-31	liste	-	-
+lnb	Welche Nachweise fehlen in KW 50?	2026-12-07	2026-12-13	liste	-	-
+verwaltung	Ist Alba nächste Woche im Urlaub?	2026-12-21	2026-12-27	ja-nein	-	-
+chefin	Welcher Kunde bringt am meisten Umsatz?	-	-	hoechste	-	-
+lnb	Ist der LN von Testdorf vom 9. Dezember da?	2026-12-09	2026-12-09	ja-nein	-	-
+chefin	Wer hat im November mehr als 200 Stunden gemacht?	2026-11-01	2026-11-30	liste	ueber	200 Stunden
+einsatzleiter	auf jeden fall mal alle baustellen zeigen	-	-	liste	-	-
+unterkunft	Welche Verträge enden im Januar?	2027-01-01	2027-01-31	liste	-	-
+fuhrpark	Alle Schäden dieses Jahr ohne den Kastenwagen 1	2026-01-01	2026-12-31	liste	ohne	Kastenwagen 1
+projektmanager	Stunden im November ohne Projekt Übung Zwei	2026-11-01	2026-11-30	summe	ohne	Projekt Übung Zwei
+einsatzleiter	Wer leitet Testdorf?	-	-	einzel	-	-
+chefin	Welche Rechnungen sind noch nicht bezahlt?	-	-	liste	noch-nicht	bezahlt
+statistiker	Stunden im Oktober ohne Wochenende	2026-10-01	2026-10-31	summe	ohne	Wochenende
+einsatzleiter	Wann fängt Enno morgen an?	2026-12-17	2026-12-17	einzel	-	-
+lnb	Welcher Kunde lehnt am häufigsten ab?	-	-	hoechste	-	-
+lohn	wie viel nachtzuschlag gab es letzten monat insgesamt	2026-11-01	2026-11-30	summe	-	-
+unterkunft	Wer kommt nächste Woche an?	2026-12-21	2026-12-27	liste	-	-
+chefin	Welche Rechnungen haben wir seit dem 1. Dezember gestellt?	2026-12-01	2026-12-16	liste	-	-
+lohn	Hat Dario im Oktober einen Vorschuss bekommen?	2026-10-01	2026-10-31	ja-nein	-	-
+einsatzleiter	Wer ist am Freitag frei, nur Sakra bitte	2026-12-18	2026-12-18	liste	nur	Sakra
+statistiker	Umsatz im ersten Halbjahr	2026-01-01	2026-06-30	summe	-	-
+einsatzleiter	Wer fängt morgen vor 7 Uhr an?	2026-12-17	2026-12-17	liste	unter	7 Uhr
+lohn	Welchen Stundensatz hat Enno?	-	-	einzel	-	-
+qm	Abweichungen im November ohne Übungstal	2026-11-01	2026-11-30	liste	ohne	Übungstal
+chefin	Welche Rechnungen werden bis Freitag fällig?	2026-12-16	2026-12-18	liste	-	-
+material	Bis auf Weiteres: wo liegen die Handlampen?	-	-	einzel	-	-
+material	Wo ist der Wagenheber?	-	-	einzel	-	-
+unterkunft	Welche Adresse hat Haus Übungsblick?	-	-	einzel	-	-
+lnb	Welche LN sind noch nicht unterschrieben?	-	-	liste	noch-nicht	unterschrieben
+einsatzleiter	Wer hat vom 21. bis 23. Dezember Schicht?	2026-12-21	2026-12-23	liste	-	-
+material	Von welchem Artikel haben wir am meisten?	-	-	hoechste	-	-
+chefin	Übrigens, wer betreut Kunde Zwei?	-	-	einzel	-	-
+chefin	Umsatz 2025	2025-01-01	2025-12-31	summe	-	-
+material	Welches Material kommt diese Woche zurück?	2026-12-14	2026-12-20	liste	-	-
+chefin	Wer war gestern krank?	2026-12-15	2026-12-15	liste	-	-
+kraftstoff	sprit kosten kw 51	2026-12-14	2026-12-20	summe	-	-
+qm	Wie viele Audits sind im Januar?	2027-01-01	2027-01-31	anzahl	-	-
+lnb	Wie viele Nachweise liegen zur Prüfung?	-	-	anzahl	-	-
+chefin	Wie viele Leute sind morgen auf Baustelle?	2026-12-17	2026-12-17	anzahl	-	-
+lohn	spesen vom oktober zusammen	2026-10-01	2026-10-31	summe	-	-
+material	Hatte Linus schon mal einen Wagenheber?	-	-	ja-nein	schon-mal	Wagenheber
+verwaltung	Wie viele Leute sind 2025 gegangen?	2025-01-01	2025-12-31	anzahl	-	-
+verwaltung	Wie viele Mitarbeiter haben wir?	-	-	anzahl	-	-
+lnb	Wie viele LN hat Kunde Eins im November abgelehnt, ohne Testdorf?	2026-11-01	2026-11-30	anzahl	ohne	Testdorf
+einsatzleiter	Welche Baustellen starten im Januar?	2027-01-01	2027-01-31	liste	-	-
+chefin	Kosten im dritten Quartal	2026-07-01	2026-09-30	summe	-	-
+chefin	Welche Projekte enden im Januar?	2027-01-01	2027-01-31	liste	-	-
+einsatzleiter	Welche Leute haben nächste Woche mehr als vier Schichten?	2026-12-21	2026-12-27	liste	ueber	vier Schichten
+lohn	Unter welcher Nummer erreiche ich Enno?	-	-	einzel	-	-
+statistiker	Wie viele Schichten hatten wir 2025?	2025-01-01	2025-12-31	anzahl	-	-
+unterkunft	Morgen, sag mal, welche Häuser haben wir?	-	-	liste	-	-
+fuhrpark	autos am freitag frei ab 16 uhr	2026-12-18	2026-12-18	liste	ab	16 uhr
+lohn	Wer hat am 6. Dezember gearbeitet?	2026-12-06	2026-12-06	liste	-	-
+fuhrpark	Welche Autos brauchen unter 7 Liter?	-	-	liste	unter	7 Liter
+chefin	Wie viele Fahrzeuge haben wir?	-	-	anzahl	-	-
+teamleiter	Wer hat für Freitag zugesagt?	2026-12-18	2026-12-18	liste	-	-
+einsatzleiter	Was weißt du über Enno?	-	-	einzel	-	-
+verwaltung	Hat Ida einen Vertrag?	-	-	ja-nein	-	-
+fuhrpark	Welches Auto hat die wenigsten Kilometer?	-	-	hoechste	-	-
+lohn	überhaupt, wer verdient am meisten	-	-	hoechste	-	-
+projektmanager	Wie viele Stunden liefen im November auf Projekt Übung Eins?	2026-11-01	2026-11-30	summe	-	-
+einsatzleiter	sin am 22.12. alle posten besetzt	2026-12-22	2026-12-22	ja-nein	-	-
+lnb	Welche LN wurden schon mal abgelehnt?	-	-	liste	schon-mal	abgelehnt
+teamleiter	wer hot si heit no ned gmeldt	2026-12-16	2026-12-16	liste	noch-nicht	gmeldt
+lnb	Fehlende Nachweise letzte Woche, nur Musterstadt	2026-12-07	2026-12-13	liste	nur	Musterstadt
+chefin	Offene Rechnungen, aber nur Kunde Zwei	-	-	liste	nur	Kunde Zwei
+chefin	Sag bloß, wir haben noch offene Mahnungen?	-	-	ja-nein	-	-
+lnb	Ohne Frage nervig, aber welcher Kunde lehnt am meisten ab?	-	-	hoechste	-	-
+fahrgemeinschaft	Wer fährt morgen vor 5 Uhr los?	2026-12-17	2026-12-17	liste	unter	5 Uhr
+chefin	Gab es am 8. Dezember einen Unfall?	2026-12-08	2026-12-08	ja-nein	-	-
+lnb	Wie viele LN haben wir im Dezember schon?	2026-12-01	2026-12-31	anzahl	-	-
+lnb	ln die im november abgelehnt wurden	2026-11-01	2026-11-30	liste	-	-
+chefin	Gewinn im Oktober nur Musterstadt	2026-10-01	2026-10-31	summe	nur	Musterstadt
+einsatzleiter	Welche Schichten sind ab Montag geplant?	2026-12-21	offen	liste	-	-
+verwaltung	Ich frag dich das schon wieder: wie viele Minijobber haben wir?	-	-	anzahl	-	-
+chefin	Wie viele Schichten gibt es am Samstag?	2026-12-19	2026-12-19	anzahl	-	-
+verwaltung	Wer ist im Dezember im Urlaub außer Ida?	2026-12-01	2026-12-31	liste	ohne	Ida
+chefin	nur mal so, wie viele Leute sind wir eigentlich?	-	-	anzahl	-	-
+chefin	Wie hoch war der Gewinn im Oktober?	2026-10-01	2026-10-31	summe	-	-
+material	Was ist noch nicht zurück?	-	-	liste	noch-nicht	zurück
+einsatzleiter	Wer war noch nie in Testdorf?	-	-	liste	noch-nicht	Testdorf
+statistiker	Wie hoch waren die Kosten von Oktober bis November?	2026-10-01	2026-11-30	summe	-	-
+lohn	Wer verdient am meisten?	-	-	hoechste	-	-
+material	Wer nimmt das Material ab?	-	-	einzel	-	-
+chefin	Guten Morgen Wily, welche Projekte laufen?	-	-	liste	-	-
+einsatzleiter	Welche Schichten waren gestern in Modellingen?	2026-12-15	2026-12-15	liste	-	-
+verwaltung	Wer war dieses Jahr noch nicht krank?	2026-01-01	2026-12-31	liste	noch-nicht	krank
+teamleiter	Welche Schichten haben wir am Wochenende?	2026-12-19	2026-12-20	liste	-	-
+fuhrpark	Wer fuhr den Kombi 3 am 10. Dezember?	2026-12-10	2026-12-10	einzel	-	-
+kraftstoff	Welche Tankungen gab es seit dem 10. Dezember?	2026-12-10	2026-12-16	liste	-	-
+material	Zeig den Bestand, nur Absperrgitter	-	-	einzel	nur	Absperrgitter
+lnb	Welche LN gingen am Montag raus?	2026-12-14	2026-12-14	liste	-	-
+fahrgemeinschaft	Wie viele Fahrten gab es im November?	2026-11-01	2026-11-30	anzahl	-	-
+teamleiter	wer war gestern do	2026-12-15	2026-12-15	liste	-	-
+lohn	Wer hat im November über 170 Stunden?	2026-11-01	2026-11-30	liste	ueber	170 Stunden
+projektmanager	Welche Nachträge kamen diesen Monat?	2026-12-01	2026-12-31	liste	-	-
+unterkunft	Wie viele Nächte war Enno im November auswärts?	2026-11-01	2026-11-30	anzahl	-	-
+lohn	erzähl mir was über den nachtzuschlag	-	-	einzel	-	-
+einsatzleiter	wer is am freitag no frei	2026-12-18	2026-12-18	liste	-	-
+qm	Welche Baustelle hat die meisten Mängel?	-	-	hoechste	-	-
+fuhrpark	Wie viele Schäden gab es dieses Jahr?	2026-01-01	2026-12-31	anzahl	-	-
+fuhrpark	Über welche Firma ist der Kombi 3 versichert?	-	-	einzel	-	-
+einsatzleiter	Ich will nur wissen ob Alba einen Führerschein hat	-	-	ja-nein	-	-
+lohn	Wie viele Überstunden hatte Joris letzten Monat?	2026-11-01	2026-11-30	summe	-	-
+einsatzleiter	Welche Schichten sind morgen nur nachts?	2026-12-17	2026-12-17	liste	nur	nachts
+statistiker	Stunden im November	2026-11-01	2026-11-30	summe	-	-
+unterkunft	Welche Häuser haben mehr als drei Betten frei?	-	-	liste	ueber	drei Betten
+verwaltung	Wer ist unter 25 Jahre alt?	-	-	liste	unter	25 Jahre
+material	Wie viel ist das ganze Lager wert?	-	-	summe	-	-
+kraftstoff	Was hat das Tanken letzte Woche gekostet?	2026-12-07	2026-12-13	summe	-	-
+unterkunft	Was haben die Unterkünfte im November gekostet?	2026-11-01	2026-11-30	summe	-	-
+chefin	Welche Baustellen liegen unter 10 Prozent Marge?	-	-	liste	unter	10 Prozent Marge
+einsatzleiter	Wer hat zwischen dem 7. und dem 11. Dezember nachgemeldet?	2026-12-07	2026-12-11	liste	-	-
+verwaltung	Wer ist am längsten bei uns?	-	-	hoechste	-	-
+einsatzleiter	wer hat morgen noch nicht zugesagt	2026-12-17	2026-12-17	liste	noch-nicht	zugesagt
+fuhrpark	Wie viele Autos stehen in der Werkstatt?	-	-	anzahl	-	-
+unterkunft	wer is no ned eizogn	-	-	liste	noch-nicht	eizogn
+fahrgemeinschaft	Wer fährt morgen nach Testdorf?	2026-12-17	2026-12-17	einzel	-	-
+lohn	Wie viele Überstunden haben alle zusammen?	-	-	summe	-	-
+chefin	Wie viele Stunden wurden letzte Woche gearbeitet?	2026-12-07	2026-12-13	summe	-	-
+lohn	Lohnsumme November ohne das Büro	2026-11-01	2026-11-30	summe	ohne	das Büro
+lohn	Welche Abrechnungen sind noch nicht freigegeben?	-	-	liste	noch-nicht	freigegeben
+chefin	alle Autos außer den Bussen	-	-	liste	ohne	Bussen
+lohn	Zuschläge im Oktober nur für Nachtarbeit	2026-10-01	2026-10-31	summe	nur	Nachtarbeit
+einsatzleiter	Wie viele Schichten hatte Joris letzte Woche?	2026-12-07	2026-12-13	anzahl	-	-
+chefin	Ab und an frag ich mich, wer unser bester Kunde ist	-	-	hoechste	-	-
+kraftstoff	Tankkosten im November ohne Enno	2026-11-01	2026-11-30	summe	ohne	Enno
+verwaltung	telefonnummer vom linus	-	-	einzel	-	-
+kraftstoff	Wie viele Liter wurden im November getankt?	2026-11-01	2026-11-30	summe	-	-
+fuhrpark	Ist der Kastenwagen 1 am Wochenende frei?	2026-12-19	2026-12-20	ja-nein	-	-
+verwaltung	wer hod im november urlaub ghabt	2026-11-01	2026-11-30	liste	-	-
+einsatzleiter	Wer kann am Montag ab 6 Uhr, ohne Alba?	2026-12-21	2026-12-21	liste	ab;ohne	6 Uhr;Alba
+chefin	kosten letzten monat ohne löhne	2026-11-01	2026-11-30	summe	ohne	löhne
+chefin	wer hod letzte woch über 48 stund gmacht	2026-12-07	2026-12-13	liste	ueber	48 stund
+chefin	wer ist nächste woche im urlaub	2026-12-21	2026-12-27	liste	-	-
+chefin	Welcher Kunde hat schon mal zu spät gezahlt?	-	-	liste	schon-mal	zu spät gezahlt
+projektmanager	Welche Projekte starten nächsten Monat?	2027-01-01	2027-01-31	liste	-	-
+kraftstoff	schreib mir nur auf wer am meisten tankt	-	-	hoechste	-	-
+qm	Welche Abweichungen sind länger als 30 Tage offen?	-	-	liste	ueber	30 Tage
+einsatzleiter	Wer hat vorgestern in Testdorf gearbeitet?	2026-12-14	2026-12-14	liste	-	-
+chefin	wos für baustelln laffa de woch	2026-12-14	2026-12-20	liste	-	-
+kraftstoff	Welche Tankbelege fehlen aus dem November?	2026-11-01	2026-11-30	liste	-	-
+chefin	Haben wir offene Mahnungen?	-	-	ja-nein	-	-
+chefin	Welche Projekte haben weniger als 100 Stunden übrig?	-	-	liste	unter	100 Stunden
+lohn	Welche Vorschüsse sind über 300 Euro?	-	-	liste	ueber	300 Euro
+lnb	Welche Nachweise sind älter als zwei Wochen?	-	-	liste	ueber	zwei Wochen
+qm	Offene Abweichungen, nur schwere	-	-	liste	nur	schwere
+einsatzleiter	wer fehlt heut	2026-12-16	2026-12-16	liste	-	-
+verwaltung	Welche Nachweise laufen im Januar ab, nur Führerscheine	2027-01-01	2027-01-31	liste	nur	Führerscheine
+einsatzleiter	Sag mal nur kurz, wer leitet Musterstadt?	-	-	einzel	-	-
+unterkunft	Welche Unterkunft ist am teuersten?	-	-	hoechste	-	-
+einsatzleiter	Welche Schichten beginnen heute ab 14 Uhr?	2026-12-16	2026-12-16	liste	ab	14 Uhr
+qm	abweichungen im zweiten quartal wie viele	2026-04-01	2026-06-30	anzahl	-	-
+lohn	Wer hat mehr als 20 Überstunden?	-	-	liste	ueber	20 Überstunden
+einsatzleiter	bloß die nachtschichten von nächster woche	2026-12-21	2026-12-27	liste	nur	nachtschichten
+material	Was muss bis zum 20. Dezember zurück sein?	2026-12-16	2026-12-20	liste	-	-
+fuhrpark	Bei welchen Autos läuft im Januar der TÜV ab?	2027-01-01	2027-01-31	liste	-	-
+kraftstoff	Wie viele Tankanfragen kamen heute?	2026-12-16	2026-12-16	anzahl	-	-
+lohn	nur die teilzeitleute, wer hat zu viele stunden	-	-	liste	nur	teilzeitleute
+lnb	Welche Leistungsnachweise fehlen von letzter Woche?	2026-12-07	2026-12-13	liste	-	-
+einsatzleiter	wer kann heute noch einspringen	2026-12-16	2026-12-16	liste	-	-
+chefin	Umsatz im November ohne Kunde Eins	2026-11-01	2026-11-30	summe	ohne	Kunde Eins
+lohn	Welche Vorschüsse wurden diesen Monat ausgezahlt?	2026-12-01	2026-12-31	liste	-	-
+kraftstoff	Hat Linus gestern getankt?	2026-12-15	2026-12-15	ja-nein	-	-
+fuhrpark	Wo gebe ich den Bus 5 ab?	-	-	einzel	-	-
+einsatzleiter	Zeig alle Baustellen von heute bis auf Musterstadt	2026-12-16	2026-12-16	liste	ohne	Musterstadt
+teamleiter	Wer ist heute dabei?	2026-12-16	2026-12-16	liste	-	-
+teamleiter	Wer ist heute dabei außer Alba?	2026-12-16	2026-12-16	liste	ohne	Alba
+fuhrpark	Welche Autos haben mehr als 200000 Kilometer?	-	-	liste	ueber	200000 Kilometer
+material	bestellungen vom dezember zeigen	2026-12-01	2026-12-31	liste	-	-

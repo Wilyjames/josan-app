@@ -1,0 +1,100 @@
+chefin	Welche Rechnungen sind über 5000 Euro?	-	-	liste	ueber	5000 Euro
+chefin	Was haben wir im November an Sprit bezahlt?	2026-11-01	2026-11-30	summe	-	-
+einsatzleiter	Welche Posten sind noch nicht besetzt?	-	-	liste	noch-nicht	besetzt
+verwaltung	Wer hat im Dezember Geburtstag?	2026-12-01	2026-12-31	liste	-	-
+chefin	Umsatz letzten Monat	2026-11-01	2026-11-30	summe	-	-
+chefin	was is de größte offene rechnung	-	-	hoechste	-	-
+qm	Gab es in Testdorf schon mal einen Unfall?	-	-	ja-nein	schon-mal	Unfall
+lohn	Was verdient Alba im Dezember?	2026-12-01	2026-12-31	summe	-	-
+einsatzleiter	Ist Linus übermorgen eingeteilt?	2026-12-18	2026-12-18	ja-nein	-	-
+projektmanager	Nachträge, nur die genehmigten	-	-	liste	nur	genehmigten
+verwaltung	Schau nur schnell nach der Nummer von Ida	-	-	einzel	-	-
+statistiker	umsatz vom letzten quartal	2026-07-01	2026-09-30	summe	-	-
+lohn	Lohnsumme September	2026-09-01	2026-09-30	summe	-	-
+statistiker	Schichten im November nur tagsüber	2026-11-01	2026-11-30	anzahl	nur	tagsüber
+verwaltung	Wie viele Anträge sind gestern eingegangen?	2026-12-15	2026-12-15	anzahl	-	-
+einsatzleiter	Wer hat diese Woche weniger als drei Schichten?	2026-12-14	2026-12-20	liste	unter	drei Schichten
+kraftstoff	Wer hat seinen Beleg noch nicht geschickt?	-	-	liste	noch-nicht	geschickt
+einsatzleiter	Wie viele BÜP brauchen wir morgen, nur Testdorf?	2026-12-17	2026-12-17	anzahl	nur	Testdorf
+chefin	Heute hab ich viel Zeit. Wie viele Fahrzeuge haben wir?	-	-	anzahl	-	-
+chefin	Wie heißt der Vermieter von der Pension Probe?	-	-	einzel	-	-
+material	Was ist draußen außer den Lampen?	-	-	liste	ohne	Lampen
+fuhrpark	Welche Autos sind morgen frei, nur Kombis?	2026-12-17	2026-12-17	liste	nur	Kombis
+projektmanager	Endet Projekt Übung Zwei im Dezember?	2026-12-01	2026-12-31	ja-nein	-	-
+lohn	Wer liegt im Dezember unter 100 Stunden?	2026-12-01	2026-12-31	liste	unter	100 Stunden
+lohn	wia vui stund hod da linus letzte woch	2026-12-07	2026-12-13	summe	-	-
+lohn	Wer war in KW 49 auf Montage?	2026-11-30	2026-12-06	liste	-	-
+chefin	Welche Baustelle macht am wenigsten Gewinn?	-	-	hoechste	-	-
+fuhrpark	sag mir einfach nur den kilometerstand vom kombi 3	-	-	einzel	-	-
+unterkunft	Wer zieht am Freitag aus?	2026-12-18	2026-12-18	liste	-	-
+lohn	Wer hat im November Zuschläge bekommen?	2026-11-01	2026-11-30	liste	-	-
+lnb	was is seit freitag an ln reinkemma	2026-12-11	2026-12-16	liste	-	-
+fuhrpark	Welche Autos sind morgen frei?	2026-12-17	2026-12-17	liste	-	-
+verwaltung	Wer war letzten Monat länger als fünf Tage krank?	2026-11-01	2026-11-30	liste	ueber	fünf Tage
+qm	Welche Abweichungen gab es im November?	2026-11-01	2026-11-30	liste	-	-
+kraftstoff	Wer tankt am meisten?	-	-	hoechste	-	-
+material	Wie viele Absperrbaken gingen im November raus?	2026-11-01	2026-11-30	anzahl	-	-
+chefin	wie viel lohn ham mir im september zahlt	2026-09-01	2026-09-30	summe	-	-
+einsatzleiter	Wie viele sind heute draußen ohne die vom Büro?	2026-12-16	2026-12-16	anzahl	ohne	vom Büro
+lnb	welche ln fehln no aber ned de vo gestern	-	-	liste	ohne	gestern
+chefin	Wer arbeitet am Wochenende?	2026-12-19	2026-12-20	liste	-	-
+einsatzleiter	Wer ist übermorgen frei?	2026-12-18	2026-12-18	liste	-	-
+qm	Gab es letzte Woche einen Mangel in Testdorf?	2026-12-07	2026-12-13	ja-nein	-	-
+verwaltung	Welche Nachweise laufen im Januar ab?	2027-01-01	2027-01-31	liste	-	-
+fuhrpark	wer hot am freitag den bus 5	2026-12-18	2026-12-18	einzel	-	-
+einsatzleiter	Wer fährt ab und zu den Kombi 3?	-	-	liste	-	-
+material	Was wird am Montag in Musterstadt gebraucht?	2026-12-21	2026-12-21	liste	-	-
+fuhrpark	Wie viel Kilometer hat der Kombi 3?	-	-	einzel	-	-
+verwaltung	Ohne Witz, wie heißt der Hausarzt vom Büro?	-	-	einzel	-	-
+einsatzleiter	Hat Cleo schon mal in Modellingen gearbeitet?	-	-	ja-nein	schon-mal	Modellingen
+einsatzleiter	Welche Funktionen hat Alba?	-	-	liste	-	-
+lohn	Liste der Leute ohne Stundensatz	-	-	liste	ohne	Stundensatz
+einsatzleiter	Wer hat die meisten Schichten?	-	-	hoechste	-	-
+kraftstoff	Was macht das Tankgeld alles zusammen?	-	-	summe	-	-
+qm	ganz ohne stress, wie viele mängel sind offen	-	-	anzahl	-	-
+lohn	Wie viele Stunden hat Enno im November, ohne Testdorf?	2026-11-01	2026-11-30	summe	ohne	Testdorf
+lohn	Welche Ist-Zeiten fehlen von gestern?	2026-12-15	2026-12-15	liste	-	-
+einsatzleiter	Wer arbeitet morgen in Musterstadt?	2026-12-17	2026-12-17	liste	-	-
+unterkunft	Welche Unterkünfte kosten unter 20 Euro die Nacht?	-	-	liste	unter	20 Euro
+material	Welches Material ist schon länger als zwei Wochen draußen?	-	-	liste	ueber	zwei Wochen
+fahrgemeinschaft	Welche Fahrten gibt es am Montag?	2026-12-21	2026-12-21	liste	-	-
+kraftstoff	Tankbelege von letzter Woche, nur Diesel	2026-12-07	2026-12-13	liste	nur	Diesel
+teamleiter	Nur keine Eile, aber wer ist mein Ansprechpartner im Büro?	-	-	einzel	-	-
+verwaltung	Wer hat mehr als 20 Urlaubstage übrig?	-	-	liste	ueber	20 Urlaubstage
+qm	Ab wann gilt eine Abweichung als schwer?	-	-	einzel	-	-
+lohn	spesen letzten monat aber ohne den linus	2026-11-01	2026-11-30	summe	ohne	linus
+chefin	Bis dann, aber sag noch: welche Rechnungen sind offen?	-	-	liste	-	-
+fuhrpark	Welche Termine hat die Werkstatt nächste Woche?	2026-12-21	2026-12-27	liste	-	-
+kraftstoff	Hat noch wer eine Tankkarte?	-	-	liste	-	-
+lohn	Wer hatte schon mal eine Pfändung?	-	-	liste	schon-mal	Pfändung
+teamleiter	Wann ist morgen Beginn?	2026-12-17	2026-12-17	einzel	-	-
+einsatzleiter	Wer arbeitet morgen außer Enno?	2026-12-17	2026-12-17	liste	ohne	Enno
+teamleiter	Welche Leute sind morgen da, nur die mit Führerschein	2026-12-17	2026-12-17	liste	nur	mit Führerschein
+einsatzleiter	äh wer war denn in kw 50 in übungstal	2026-12-07	2026-12-13	liste	-	-
+lnb	Alle LN von KW 50 außer Modellingen	2026-12-07	2026-12-13	liste	ohne	Modellingen
+fuhrpark	bei wem is der führerschein no ned geprüft	-	-	liste	noch-nicht	geprüft
+einsatzleiter	Wer kann Samstag, aber nicht Joris?	2026-12-19	2026-12-19	liste	ohne	Joris
+einsatzleiter	Hat Enno einen Führerschein?	-	-	ja-nein	-	-
+fuhrpark	Ist der Bus 5 versichert?	-	-	ja-nein	-	-
+material	ausgaben gestern ohne musterstadt	2026-12-15	2026-12-15	liste	ohne	musterstadt
+lnb	wer schickt die ln ab	-	-	einzel	-	-
+fuhrpark	Wer ist schon mal mit dem Bus 5 gefahren?	-	-	liste	schon-mal	Bus 5
+projektmanager	Wer leitet Projekt Übung Eins?	-	-	einzel	-	-
+unterkunft	Wie viele Betten sind morgen frei?	2026-12-17	2026-12-17	anzahl	-	-
+einsatzleiter	Wer war schon mal in Übungstal?	-	-	liste	schon-mal	Übungstal
+material	Was wurde gestern ausgegeben?	2026-12-15	2026-12-15	liste	-	-
+einsatzleiter	Welche Posten sind nächste Woche unbesetzt?	2026-12-21	2026-12-27	liste	-	-
+verwaltung	Wer ist seit Montag krank?	2026-12-14	2026-12-16	liste	-	-
+verwaltung	krankheitstage oktober gesamt	2026-10-01	2026-10-31	summe	-	-
+unterkunft	Freie Betten morgen nur in Haus Übungsblick	2026-12-17	2026-12-17	anzahl	nur	Haus Übungsblick
+einsatzleiter	Welche Schichten laufen in KW 52?	2026-12-21	2026-12-27	liste	-	-
+fuhrpark	Schon gut, aber wem gehört der Kastenwagen 1?	-	-	einzel	-	-
+kraftstoff	wie viele belege fehlen	-	-	anzahl	-	-
+material	hab nur eine frage, wie viele absperrgitter haben wir	-	-	anzahl	-	-
+chefin	Welche Aufgaben sind heute fällig?	2026-12-16	2026-12-16	liste	-	-
+chefin	Wie viele Mitarbeiter haben wir ohne Minijobber?	-	-	anzahl	ohne	Minijobber
+einsatzleiter	Wo arbeitet Alba am Freitag?	2026-12-18	2026-12-18	einzel	-	-
+lnb	Wie viele Nachweise kamen gestern rein?	2026-12-15	2026-12-15	anzahl	-	-
+unterkunft	Wer war schon mal in der Wohnung Modell?	-	-	liste	schon-mal	Wohnung Modell
+qm	Welche Maßnahmen sind bis Montag fällig?	2026-12-16	2026-12-21	liste	-	-
+verwaltung	Hat der Herr Sonntag einen Führerschein?	-	-	ja-nein	-	-
