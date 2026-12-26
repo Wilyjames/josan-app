@@ -15,6 +15,7 @@ import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie garde
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { klassenOrt, regeln } from "./_klassenOrt.js";
 import { css } from "../styles.js"; import { PW_STIL } from "../components/profilWahlStil.js"; import { SUIVI_STIL } from "../modules/ln/sakraLnSuivi.js"; import { LN_DREH_STIL } from "../modules/ln/lnDrehenStil.js"; /* HF21 (17.11.2026) : la feuille propre au suivi LN du Mitarbeiter, posée en <style> par SakraLnSuivi.jsx */ // design-profil : feuille propre à l'écran, posée en <style> (App.jsx:3535)
 
 const SRC = path.resolve(process.cwd(), "src");
@@ -103,18 +104,21 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
 const STYLE_1221 = ["host/innenSchicht.jsx", "host/KonzeptKrise1221.jsx", "host/QuartiereTeamBlock1221.jsx", "host/planspiel.gen.js", "host/versucheWenn1222.js"]
   .map((f) => lesen("src/modules/planspiel1215/" + f)).join("") + lesen("src/modules/v2/ansicht/zeit/V2ZeitBand.jsx");
 
-// 23.12.2026 (K1) : les écrans du Planspiel posent leurs feuilles à l'exécution, chacun la sienne (plan1222, page du direct, app MA) — absentes de `css`.
-// Seules comptent les classes nommées dans un sélecteur (avant « { ») : un querySelector ne vaut pas une règle.
-const REGELN_1223 = new Set();
-const regelnLesen = (d) => {
-  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-    const f = path.join(d, e.name);
-    if (e.isDirectory()) { if (e.name !== "__tests__") regelnLesen(f); continue; }
-    if (!/\.(jsx?|css)$/.test(e.name)) continue;
-    for (const m of fs.readFileSync(f, "utf8").matchAll(/([^{}`;"']*)\{/g)) if (!/=>|\bif\b|\bfunction\b|\$$|=\s*$/.test(m[1])) for (const k of m[1].matchAll(/\.([a-z][a-z0-9-]*)/g)) REGELN_1223.add(k[1]);
-  }
+// 26.12.2026 (MA-TELEFON) : plus de liste de feuilles à tenir à la main pour ce contrôle. _klassenOrt.js lit tout src/, dit quel fichier définit une
+// classe (un sélecteur, juste avant « { ») et si ce fichier est chargé quand l'écran s'affiche. Deux questions, plus strictes qu'avant :
+//   ① la classe existe-t-elle ?   ② sa feuille est-elle là ? (sinon l'écran s'affiche nu, comme le bouton « Im Zwilling » jusqu'au 26.12.)
+const ORT = klassenOrt(SRC, (f) => istPaieName(path.relative(process.cwd(), f)));
+// Relus un par un : la feuille arrive autrement qu'en important le fichier. Une entrée de trop rougit aussi.
+const FEUILLE_ANDERSWO = {
+  "modules/dispoteam/audio/AudioIcon.jsx: .dta-ic": "un <svg> qui porte sa taille ; la feuille ne fait que display:block",
+  "modules/gemeinsam/ImBlock.jsx: .gu-kopf": "ne paraît que dans <EinBlock>, qui charge ganzUnten.css", "modules/gemeinsam/ImBlock.jsx: .gu-innen": "idem", "modules/gemeinsam/ImBlock.jsx: .eb-woher": "idem",
+  "modules/kraftstoff/components/KraftstoffDossier.jsx: .tkp-zeile": "seulement demandé par TankMa.jsx (karte, leerZeile), qui charge tank-premium-1214.css",
+  "modules/ma/PsaAusgabeUnterschreiben.jsx: .mx-prof-sm": "dans le Profil de l'app MA, qui pose PROFIL_STIL",
+  "modules/wilyPlattform1224/teile/Marke.jsx: .wpl-w": "un <svg> qui porte sa taille ; Warten.jsx la règle elle-même (.wpl-warten-leiste svg)",
+  "modules/wilyTeam1224/WilyFaden.jsx: .wtb-leiste": "seulement au bureau : buero.leiste arrive avec buero/buero.css",
 };
-for (const d of ["planspiel1215/host", "planspiel1215/lesen", "planspielFassung", "zwillingMa"]) regelnLesen(path.join(SRC, "modules", d));
+// Les pièces de l'ancien Planspiel et de l'ancienne V2 : la page qui les tient pose la feuille (WennEins1222.jsx, altbau.css.js, v2/ansicht/stil.js, zeit/V2ZeitBand.jsx).
+const FEUILLE_VOM_WIRT = [[/^modules\/planspiel1215\/host\//, /^(?:we|pl)-/], [/^modules\/v2\//, /^v2[ez]-/]];
 
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -131,11 +135,13 @@ function jsx(dir) {
 const FREMD = new Set(["grow", "on", "sm", "big", "wrap",
   // 23.12.2026 (K1), relus : un simple paragraphe ou une enveloppe, sans mise en forme voulue ; le parent donne la police et la couleur
   "pab-weg-ganz", "pab-ohne", "p22-leer", "pdg-ersatz", "pm-std", "vf-andere", "zp-leise",
+  // 26.12.2026 (MA-TELEFON), relus : une enveloppe ; ce qu'elle contient ou ce qui la tient (`.ts-kopf button`, `.abn-liste>li`, `.sch-ende h3`) est mis en forme
+  "ln-lage", "ts-zu", "ts-an-wily", "lgn-h-schienen", "aufb", "sch-ende-text", "abn-buendel", "ez-zahl-huelle", "ez-mehrere",
   "pu-quartier-bild"]);   // ancre du <svg> : mis en forme par `.pu-quartier .pu-bild svg` (nurBild.jsx)
 
 describe("chaque classe écrite en clair existe dans la feuille de style", () => {
   it("aucun écran n'utilise une classe qui n'a jamais été définie", () => {
-    const fehlend = [];
+    const fehlend = [], gebraucht = [];
     for (const f of jsx(SRC)) {
       const src = fs.readFileSync(f, "utf8");
       const rel = path.relative(SRC, f).replace(/\\/g, "/");
@@ -163,13 +169,30 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
         // Certains écrans portent leur propre <style> (AuthGate, fenêtres
         // d'impression) : la définition peut vivre dans le fichier lui-même.
         const re = new RegExp(`\\.${k}(?![a-z0-9-])`);
-        if (!re.test(STYLE) && !re.test(STYLE_MA) && !re.test(STYLE_1221) && !REGELN_1223.has(k) && !re.test(src)) fehlend.push(`${rel}: .${k}`);
+        if (ORT.wo.has(k)) gebraucht.push([f, rel, k]);
+        if (!re.test(STYLE) && !re.test(STYLE_MA) && !re.test(STYLE_1221) && !ORT.wo.has(k) && !re.test(src)) fehlend.push(`${rel}: .${k}`);
       }
     }
     expect([...new Set(fehlend)],
       "ces classes n'existent pas : le texte s'affiche sans mise en forme, sans erreur")
       .toEqual([]);
+    // ② la feuille est-elle chargée avec l'écran ? `css` (styles.js) l'est toujours.
+    const start = path.join(SRC, "main.jsx"), sicher = ORT.sicher(start), immer = ORT.mit(path.join(SRC, "styles.js")), nach = new Map(), nackt = [];
+    const spaeter = (f) => { if (!nach.has(f)) { const s = new Set(); for (const g of ORT.mit(f)) for (const y of ORT.faul.get(g)) for (const z of ORT.mit(y)) s.add(z); nach.set(f, s); } return nach.get(f); };   // la feuille vient avec la pièce que cet écran charge lui-même
+    for (const [f, rel, k] of gebraucht) {
+      const da = sicher.get(f); if (!da) continue;   // aucun écran ne mène à ce fichier
+      if (FEUILLE_VOM_WIRT.some(([wo, was]) => wo.test(rel) && was.test(k))) continue;
+      const wo = [...ORT.wo.get(k)]; if (wo.some((x) => da.has(x) || immer.has(x)) || wo.some((x) => spaeter(f).has(x))) continue;
+      nackt.push(`${rel}: .${k}`);
+    }
+    expect([...new Set(nackt)].sort(), "la classe existe, mais l'écran ne charge pas sa feuille : il s'affiche nu").toEqual(Object.keys(FEUILLE_ANDERSWO).sort());
   }, 120000);   // parcourt tout src/ : plus de 20 s sous charge
+
+  it("TÉMOIN · une règle, pas un simple mot : querySelector, commentaire de code et objet JS ne définissent rien", () => {
+    expect([...regeln(".a-eins,.b-zwei>i{color:red}@media (max-width:1px){.c-drei:hover{top:0}}", true)]).toEqual(["a-eins", "b-zwei", "c-drei"]);
+    expect([...regeln("const S = `.d-vier{top:0}`; el.querySelector('.e-fuenf'); for (const x of o.liste) { y = { a: o.wert }; } if (o.da) { }", false)]).toEqual(["d-vier"]);
+    expect(ORT.wo.has("kf-zahlen-die-es-nie-gab")).toBe(false);
+  });
 
   it("TÉMOIN · le banc lit zwillingRegler/r36/stil.js : sans cette feuille, .z36-kopf est signalée ; retirer sa règle la fait rougir", () => {
     const Z36 = lesen("src/modules/zwillingRegler/r36/stil.js");
