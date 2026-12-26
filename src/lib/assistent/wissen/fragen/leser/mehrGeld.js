@@ -1,7 +1,7 @@
 // JOSAN · Rechnungen, Kosten einer Baustelle, LV und Budget, Aufträge und Nachträge (P1, 24.12.2026) : Fragen des Büros, die vorher eine andere Antwort bekamen.
 // Die Zahlen sind die der Bildschirme : Rechnungsausgang (rechnungObjekt), Zahlungseingang (rechnungBezahlt.js), Kosten-Zuordnung (statistik), LV (lvVerbrauch1213.js), Projekt (pjpZahlen).
 // Ein Betrag kommt nur, wenn die Quelle ihn mitgibt : dieselbe Regel wie bei Marge und Umsatz (betraegeSicht). Nie ein Satz je Stunde. PUR.
-import { rechnungen } from "./geld1224.js";
+import { eineRechnung, rechnungen } from "./geld1224.js";
 import { satz, zahlWort, zeitraum, wochenIn, istOrt, datum, spanne, txt, liste, einmal, euro, zahl, inZeit, beruehrt, rueckfrage, nichtGelesen, plusTage, spitze } from "../werkzeug.js";
 import { teile } from "../erkennen.js";
 import { gehoertZuProjekt, projektIstGemerkt } from "../../../../../modules/projekte/logic.js";
@@ -75,6 +75,7 @@ function wocheAbgerechnet(x, R, ziel) {
   return satz(`Nein, für ${ort} finde ich in ${z.wort} keine Rechnung.`, [], { ziel, grenze: nurDiese || (fehlt ? "Ein angenommener Leistungsnachweis, der auf eine Rechnung wartet, ist auch nicht da." : "Ob der Leistungsnachweis schon angenommen ist, konnte ich gerade nicht lesen.") });
 }
 function rechnungAntwort(x) {
+  { const e = eineRechnung(x); if (e) return e; }
   const ziel = { view: (x.menu || []).includes("finanzen") ? "finanzen" : "ln" }, R = liste(x.q.rechnungen).filter((r) => r.stufe !== "abgeschlossen"), art = was(x);
   if (art === "woche") return wocheAbgerechnet(x, R, ziel);
   if (!liste(x.q.rechnungen).length) return KEINE_RECHNUNG(ziel);

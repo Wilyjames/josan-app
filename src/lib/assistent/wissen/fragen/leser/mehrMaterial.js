@@ -19,7 +19,7 @@ export function artikelWie(inv, gesagt) {
 }
 /** « wie viele Baken » : das Wort ist das Ende eines Artikels (« Absperrbake »), wenn sonst kein Artikel genannt ist. */
 const kurz = (w) => w.replace(/(?:en|n|e|s)$/, ""), endet = (a, w) => name(a).toLowerCase().split(/[^a-zäöüß]+/).some((n) => n.length > 4 && kurz(n).endsWith(w));
-const amEnde = (x) => { const W = String(x.f.roh || x.f.text || "").toLowerCase().split(/[^a-zäöüß]+/).filter((w) => w.length > 3).map(kurz).filter((w) => w.length > 2); return W.find((w) => inventar(x).some((a) => endet(a, w))) || ""; };
+const amEnde = (x) => { const W = String(x.f.roh || x.f.text || "").toLowerCase().split(/[^a-zäöüß]+/).filter((w) => w.length > 3 && !NIE_ARTIKEL.test(w)).map(kurz).filter((w) => w.length > 2); return W.find((w) => inventar(x).some((a) => endet(a, w))) || ""; };
 /** « signalhörner, wie viele sind draußen » : auch ein Wort, das kein Artikel ist, wird gesagt, sonst fragt Wily nach etwas ganz anderem (Z1 25.12). */
 const NIE_ARTIKEL = /^(?:davon|noch|schon|grad|gerade|denn|jetzt|aktuell|stück|artikel|sachen|teile|positionen|material|geräte?|leute|personen|baustellen|wochen|tage|von|sind|haben|die|der|das|es)$/iu;
 const vieleWort = (x) => { const r = txt(x.f.roh); const m = /wie\s*viele?\s+(\p{L}{4,}(?:\s+\p{L}{4,})?)\s+(?:sind|sin|san|haben|ham|hat|liegen)(?!\p{L})/iu.exec(r) || /(?:^|\s)(\p{L}{4,}),?\s+wie\s*viele?(?!\p{L})/iu.exec(r); return m && !m[1].split(/\s+/u).some((w) => NIE_ARTIKEL.test(w)) ? m[1] : ""; };
@@ -77,8 +77,9 @@ export const MEHR_MATERIAL = {
   "mat-f14": {
     titel: "Seit wann draußen", quelle: "Lager (älteste offene Ausgabe)", ansicht: "matverfolgung", braucht: ["material", "plan"],
     leser(x) {
-      const l = draussen(x).filter((r) => txt(r.seit)).map((r) => ({ ...r, tag: tagVon(r.seit) })).sort((a, b) => a.tag.localeCompare(b.tag) || txt(a.name).localeCompare(txt(b.name)));
-      if (!l.length) return satz("Es ist gerade kein Material ausgegeben.", [], { ziel: VER });
+      const A14 = gesagt(x) ? artikelWie(inventar(x), gesagt(x)) : [], nur = A14.length === 1 ? A14[0] : null, l = draussen(x).filter((r) => txt(r.seit) && (!nur || r.artikelId === nur.id)).map((r) => ({ ...r, tag: tagVon(r.seit) })).sort((a, b) => a.tag.localeCompare(b.tag) || txt(a.name).localeCompare(txt(b.name)));
+      if (!l.length) return satz(nur ? `${name(nur)}: Es ist nichts ausgegeben.` : "Es ist gerade kein Material ausgegeben.", [], { ziel: VER });
+      if (nur) return satz(`${name(nur)} ist seit ${datum(l[0].tag)} draußen: ${stueck(l[0].menge, einheit(x, l[0]))}, ${wo(l[0])}.`, l.slice(1).map((r) => ({ text: `${wo(r)}: ${stueck(r.menge, einheit(x, r))}, seit ${datum(r.tag)}`, ziel: VER })), { ziel: VER, grenze: "Gezählt ab der ältesten Ausgabe, die noch nicht zurück ist." });   // S2 26.12 : « seit wann ist der da » nach dem Wagenheber : nur dieser Artikel
       const lang = l.filter((r) => r.tag <= plusTage(x.heute, -14));
       return satz(lang.length ? `${zahlWort(lang.length, "Position ist", "Positionen sind")} seit mehr als zwei Wochen draußen.` : "Keine Position ist länger als zwei Wochen draußen.", l.map((r) => ({ text: `${txt(r.name)}, ${wo(r)}: ${stueck(r.menge, einheit(x, r))}, seit ${datum(r.tag)}`, ziel: VER })), { ziel: VER, max: 20, grenze: "Gezählt ab der ältesten Ausgabe, die noch nicht zurück ist." });
     },
