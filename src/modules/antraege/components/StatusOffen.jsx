@@ -17,6 +17,6 @@ export default function StatusNichtAngekommen({ meId }) {
   useEffect(() => { if (meId) wartendeStatusSenden(); }, [meId]);   // MA-RECETTE : reconnexion sans recharger — ce qui attend pour ce compte part
   const l = useStatusWartende().filter((y) => meId && y.abgelehnt && String(y.ref || "").endsWith(`:${meId}`));
   const zeigen = l.filter((y) => y.status === "feierabend" || !l.some((z) => z.ref === y.ref && z.status === "feierabend"));
-  return zeigen.length ? <div className="mx-card" role="alert" data-anker="heute.status-abgelehnt">{zeigen.map((y) => <p key={y.ref + y.status} style={{ margin: 0 }}>
-    <b>{tt(y.status === "feierabend" ? "Dein Feierabend" : "Dein „Vor Ort“")} {wann(y.am)} {tt("ist nicht angekommen.")}</b> {tt(fehlerWort(y.abgelehnt) || "Er wurde nicht angenommen.")} {tt("Sag bitte der Einsatzleitung Bescheid.")}</p>)}</div> : null;
+  return zeigen.length ? <div className="mx-card" role="alert" data-anker="heute.status-abgelehnt" style={{ padding: "var(--sp-3) var(--sp-4)" }}>{zeigen.map((y) => <p key={y.ref + y.status} style={{ margin: 0 }}>
+    <b>{tt(y.status === "feierabend" ? "Dein Feierabend" : "Dein „Vor Ort“")} {wann(y.am)} {tt("ist nicht angekommen.")}</b> {tt(fehlerWort(y.abgelehnt) || "Er wurde nicht angenommen.")} {/Bescheid/.test(fehlerWort(y.abgelehnt)) ? null : tt("Sag bitte der Einsatzleitung Bescheid.")}</p>)}</div> : null;
 }

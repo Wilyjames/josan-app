@@ -34,7 +34,7 @@ describe("qmLeitwerk", () => {
   it("sécurité : ce qu'on peut encore empêcher d'abord, le passé ensuite", () => {
     const p = (id, tag) => e("pflicht_vor_einsatz", id, { tag, frist: tag, sid: id });
     const l = teil(qmLeitwerk([p("alt", "2026-12-14"), p("spaet", "2026-12-27"), p("morgen", "2026-12-24"), p("heute", HEUTE)], { heute: HEUTE, abweichungen: [] }), 1).faelle;
-    expect(l.map((f) => f.id.split(":")[1])).toEqual(["heute", "morgen", "spaet", "alt"]); expect(l[3].sonst).toMatch(/vorbei/); expect(l[0].sonst).toBe("Die Schicht darf so nicht starten.");
+    expect(l.map((f) => f.id.split(":")[1])).toEqual(["heute", "morgen", "spaet", "alt"]); expect(l[3].sonst).toMatch(/vorbei/); expect(l[0].sonst).toBe("Mit Sperre darf die Person diese Schicht nicht arbeiten, ohne Sperre ist es eine Erinnerung.");
   });
   it("le nombre est celui des lignes ; stueck reste sur la ligne", () => {
     const q = qmLeitwerk([e("schicht_unbestaetigt", "gesamt", { anzahl: 7 })], { heute: HEUTE, abweichungen: [] });

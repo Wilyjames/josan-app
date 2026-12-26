@@ -66,7 +66,7 @@ Le scan voit 458 gestes. **376** sont repris par une dissection (une ligne de le
 | `src/modules/anschlaege/repository.js:441` | migriereVomLegacy | D2 | Migration unique et idempotente de state:brett/state:brettack vers les Anschläge au démarrage (src/legacy/App.jsx:1517 bootVorab, après le profil par aufAkteur l.465) avec Verlauf legacy_migriert : a… |
 | `src/modules/antraege/repository.js:1248` | antragLoeschen | D4 | porte sans appelant : aucun écran n'appelle sa.antragLoeschen (git grep) — écriture morte, la corbeille ne se remplit jamais |
 | `src/modules/antraege/repository.js:1855` | seedeDemoSonstigeAntraege | D4 | semis démo de state:sonstige_antraege (src/legacy/App.jsx:1475 et :3011, mode démo seulement) |
-| `src/modules/bestaetigung/repository.js:1127` | vor | D1 | semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner |
+| `src/modules/bestaetigung/repository.js:1128` | vor | D1 | semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner |
 | `src/modules/dateien/repository.js:743` | seedeDemoDateien | D4 | seedeDemoDateien : binaires, photos et statuts de DÉMO (idempotent), pas un geste métier. |
 | `src/modules/datencenter/registerRepository.js:230` | ablegen | D4 | porte partagée du registre ; son seul appelant d'app est hors lot (src/modules/projektierung/ablage.js:264) |
 | `src/modules/einsatzsteuerung/repository.js:255` | entfernenWo | D1 | démo/prüfdaten : purge du semis (faelleRepository.entfernenWo, distanzRepository.entfernenWo : seuls appelants) (mot tapé PURGIEREN), master seul |

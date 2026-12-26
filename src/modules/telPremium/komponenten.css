@@ -181,7 +181,7 @@
   html[data-tel-premium] :is(.kpi .kl, .mx-kpi > small, .mx-kpi > span) {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 4; /* 26.12. : « … · 5 kommen noch » se lit en entier à 360 */
     overflow: hidden;
     font-size: var(--tp-fs-notiz);
     line-height: var(--tp-lh-notiz);
