@@ -17,7 +17,7 @@ import { dreiPlaene } from "../../../modules/zielPlan1224/dreiPlaene.js";
 import { welt4Wochen } from "../../../modules/v2/ziel/__tests__/_welt4wochen.js";
 import { wochenVorschlag } from "../../planung/wochenVorschlag.js";
 import { woche, welt, MITARBEITER } from "../../assistent/__tests__/s8-welt.js";
-import { WER_DA_SCHALTER, _werDaLeeren, standWirksam, tageDer, werDaSetzen } from "../wirksam1226.js";
+import { WER_DA_SCHALTER, _werDaLeeren, standWirksam, tageDer, werDaSetzen, wortAm } from "../wirksam1226.js";
 import { werDaLaden } from "../laden1226.js";
 
 const AUS = { ...KARTE, "hotfix:abdeckung_1214": "an", "hotfix:machbarkeit_paar_1215": "an" }, AN = { ...AUS, [WER_DA_SCHALTER]: "an" }, flach = (x) => JSON.parse(JSON.stringify(x ?? null));
@@ -59,5 +59,10 @@ describe.each(Object.entries(ORTE))("%s", (_, O) => {
 describe("die Lesung trifft jede Woche des Plans", () => {
   it("der Montag des Plans ist Mitternacht in Berlin : « 2026-12-27T23:00:00.000Z » ist die Woche vom 28.12., nicht die davor", async () => {
     _readFromFuerBank(AN); let p = null; await werDaLaden(["2026-12-20T23:00:00.000Z", "2026-12-27T23:00:00.000Z"], { rpc: async (_, x) => { p = x; return { data: { zeilen: [], geprueft: [] } }; } }); expect(p).toEqual({ p_von: "2026-12-21", p_bis: "2026-12-28" });
+  });
+  it("« weg » am 21.12., wieder da ab 28.12. : wer danach nur den Januar liest, vergisst die Woche vom 21.12. nicht (SMART-2)", () => {
+    _readFromFuerBank(AN); const z = (woche, stand) => ({ ma_id: "p1", woche, stand, tage: null }), am = (t) => (wortAm("p1", t) || {}).wort || null; werDaSetzen({ zeilen: [z("2026-12-21", "weg"), z("2026-12-28", "da")], geprueft: [], von: "2026-12-21", bis: "2026-12-28" });
+    expect([am("2026-12-23"), am("2026-12-30")]).toEqual(["nein", "ja"]); werDaSetzen({ zeilen: [], geprueft: [], von: "2027-01-04", bis: "2027-01-11" }); expect([am("2026-12-23"), am("2026-12-30")]).toEqual(["nein", "ja"]);
+    werDaSetzen({ zeilen: [z("2026-12-21", "weg")], geprueft: [] }); werDaSetzen({ zeilen: [], geprueft: [], von: "2027-01-04", bis: "2027-01-11" }); expect(am("2027-01-05")).toBe(null);   // zurückgenommen
   });
 });
