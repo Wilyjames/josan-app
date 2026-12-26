@@ -7,7 +7,7 @@ import { ART } from "../_vertrag.js";
 import { txt, HandNein, gescheitert, neinWenn, RUECK_GRUND, eingeplantUrteil, urteilGefragt } from "../form.js";
 import { wocheStellen, wocheNachziehen } from "./plan.js";
 
-const LOHN = /lohn/i, PLAN = "plan_ersetzen", NEU = [["ketten"], ["koordination"]], ZIEL = { ziel: () => ({ view: "lage" }), zielName: "Lage" };
+const LOHN = /lohn/i, PLAN = "plan_ersetzen", KUNDE = "kundeninformation", NEU = [["ketten"], ["koordination"]], ZIEL = { ziel: () => ({ view: "lage" }), zielName: "Lage" };
 const RUECK = { [PLAN]: "Rückgängig möglich, solange niemand die Schicht danach ändert.", bestaetigung_anfordern: "Rückgängig möglich: die Nachricht wird zurückgezogen." };
 const finden = async (w, p) => { const m = await p.ketten(), l = await m.liste(); return l ? { m, k: l.find((x) => x && x.id === w.ketteId) || null } : null; };
 const wocheVon = (k, p) => { const x = k.kontext || {}; return k.kette === "abwesenheit" && x.weekTag ? p.woche(x.weekTag) : null; };
@@ -47,7 +47,7 @@ export const ketteSchritt = {
     if (!s.freigabe) { const r = neinWenn(await m.repo.freigeben({ ...wo, schritte: [w.schritt] })); if (!(r.gegeben || []).length && !(r.schon || []).length) throw new HandNein("Dein Profil darf diesen Schritt nicht freigeben."); }
     const woche = await wocheVon(k, p), darf = plan ? { darfEingeplant: (y) => eingeplantUrteil(p.fenster() || f, y, x.weekTag).ok } : {}, art = s.stand === "fehlgeschlagen" ? "schrittWiederholen" : "schrittAusfuehren";
     if (plan) await urteilGefragt(p, () => eingeplantUrteil(p.fenster() || f, { name: x.ersatz, maId: x.ersatzMaId, datum: x.datum, funktion: x.funktion }, x.weekTag));   // la porte juge avec la réponse du serveur
-    const r = sicher(await m.repo[art]({ ...wo, schritt: w.schritt, ...(woche ? { woche } : {}), ...darf }));
+    const r = sicher(await m.repo[art]({ ...wo, schritt: w.schritt, ...(woche ? { woche } : {}), ...darf, ...(w.schritt === KUNDE ? { kundenregelGeprueft: true } : {}) }));   // JUMEAU-2 26.12 : ce Ja EST la réponse à « Muss der Kunde informiert werden? » ; sans elle, l'étape refusait toujours
     if (plan && r.woche) await wocheNachziehen(p, f, ortVon(x), r, x.ersatz);
     return { merk: { ketteId: k.id }, hinweis: plan ? "Bescheid, Fahrt und Unterkunft brauchen je ein eigenes Ja." : "" };
   },
