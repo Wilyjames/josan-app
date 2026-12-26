@@ -1,0 +1,8 @@
+import fs from "node:fs"; import { stueckeLesen, modellBauen, suchen, gemeint, verstehen, EINST } from "/tmp/claude-0/s/242106313833/scratchpad/wg/src/lib/stimme/ohrSuche1225.js"; import { ohrHaus } from "/tmp/claude-0/s/242106313833/scratchpad/voix/nm/hs.mjs"; import { HAUS } from "/tmp/claude-0/s/242106313833/scratchpad/voix/gg/listen.mjs";
+const V = "/tmp/claude-0/s/242106313833/scratchpad/voix/"; const tok = stueckeLesen(fs.readFileSync(V + "nemo/de/tokens.txt", "utf8").split("\n").filter(Boolean).map((l) => l.slice(0, l.lastIndexOf(" "))));
+const vok = JSON.parse(fs.readFileSync(V + "vokabel.json")).filter((w) => /^[a-zäöüß]+$/.test(w)).sort((a, b) => (a < b ? -1 : 1));
+let t0 = Date.now(); const L = ohrHaus({ personen: HAUS.personen, baustellen: HAUS.orte }); console.log("Liste", L.saetze.length, Date.now() - t0); t0 = Date.now(); const M = modellBauen(L.saetze, vok, new Map(L.klassen)); console.log("Modell", Date.now() - t0);
+const norm = (t) => t.toLowerCase().replace(/kalender woche/g, "kalenderwoche").replace(/\bhabe?\b/g, "habe").replace(/\bok\b/g, "okay").replace(/\b20\b/g, "zwanzig").replace(/\b6 uhr/g, "sechs uhr").replace(/ß/g, "ss").replace(/[^a-zäöü0-9 ]/g, " ").split(" ").filter(Boolean);
+const dist = (a, b) => { let d = [...Array(b.length + 1).keys()]; a.forEach((x, i) => { let p = d[0]; d[0] = i + 1; b.forEach((y, j) => { const q = Math.min(d[j + 1] + 1, d[j] + 1, p + (x !== y)); p = d[j + 1]; d[j + 1] = q; }); }); return d.at(-1); };
+
+export { tok, M, L, suchen, gemeint, verstehen };

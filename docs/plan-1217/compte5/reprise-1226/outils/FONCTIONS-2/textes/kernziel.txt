@@ -1,0 +1,148 @@
+mir geht es nicht gut | unterwegs | Das tut mir leid. Gute Besserung. / Willst du dich für heute krankmelden?
+mir ist schlecht | unterwegs | Das tut mir leid. Gute Besserung. / Willst du dich für heute krankmelden?
+ich habe kopfschmerzen | unterwegs | Das tut mir leid. Gute Besserung. / Willst du dich für heute krankmelden?
+ich habe rückenschmerzen | g:ma_krank | Ich bin heute krank
+ich bin erkältet | unterwegs | Das tut mir leid. Gute Besserung. / Willst du dich für heute krankmelden?
+ich muss zum arzt | g:ma_krank | Ich bin krank
+ich bin beim arzt | g:ma_nachricht | Schreib der Disposition: Ich bin beim arzt
+ich bin im krankenhaus | g:ma_nachricht | Schreib der Disposition: Ich bin im krankenhaus
+mein kind ist krank | unterwegs | Dein Kind ist krank, das tut mir leid. / Was soll ich tun?
+ich bin morgen krank | g:ma_krank | Ich bin ab morgen krank
+ich bin wieder gesund | g:ma_nachricht | Schreib der Disposition: Ich bin wieder gesund
+ich komme morgen wieder | g:ma_nachricht | Schreib der Disposition: Ich komme morgen wieder
+ich muss noch tanken | g:ma_tankgeld | Ich brauche Tankgeld
+ich habe voll getankt | unterwegs | Den Beleg reichst du im Bereich Tank ein, mit Foto. / Das geht auch, wenn du vorher kein Geld beantragt hast.
+die tankkarte geht nicht | g:ma_nachricht | Schreib der Disposition: Die tankkarte geht nicht
+ich habe die tankkarte verloren | unterwegs | Das ist ärgerlich. / Soll ich es der Dispo schreiben?
+wo ist die tankkarte | ? | Wie mache ich etwas in der App? ; Welche Belege fehlen von mir?
+hier ist der tankbeleg | g:ma_beleg | Lade meinen Tankbeleg hoch, Hier ist der tankbeleg
+ich habe diesel getankt | unterwegs | Den Beleg reichst du im Bereich Tank ein, mit Foto. / Das geht auch, wenn du vorher kein Geld beantragt hast.
+das auto hat eine panne | g:ma_panne | Das auto hat eine panne
+wir haben eine panne | g:ma_panne | Wir haben eine panne
+der motor geht nicht | g:ma_panne | Am Auto ist ein Schaden: Der motor geht nicht
+die batterie ist leer | g:ma_anliegen | Mein Anliegen: Die batterie ist leer
+wir haben einen platten | unterwegs | Meinst du „Das Gerät ist kaputt“ oder „Schreib der Disposition: Wir haben einen platten“? / Tippe an, was du m
+das licht am auto ist kaputt | g:ma_panne | Am Auto ist ein Schaden: Das licht am auto ist kaputt
+die bremse ist kaputt | g:ma_panne | Die bremse ist kaputt
+das auto muss in die werkstatt | g:ma-buero | Das auto muss in die werkstatt
+der schlüssel ist weg | g:ma_nachricht | Schreib der Disposition: Der schlüssel ist weg
+ich habe den schlüssel verloren | unterwegs | Das ist ärgerlich. / Soll ich es der Dispo schreiben?
+welches auto habe ich | ma-f18 | Du hast das Auto MU-ST 1.
+wo steht das auto | unterwegs | Wo das Auto gerade steht, zeigt deine App nicht. / Der Treffpunkt und der Fahrer stehen in deiner Schicht. / W
+wer fährt morgen | ma-f8 | Morgen: Du fährst, mit dir Beispiel Ben.
+wer fährt mit mir | ma-f8 | Heute: Du fährst mit Beispiel Ben.
+ich verspäte mich | g:ma_spaeter | Ich komme heute später
+ich habe verschlafen | g:ma_spaeter | Ich komme heute später
+der zug hat verspätung | g:ma_nachricht | Schreib der Disposition: Der zug hat verspätung
+ich bin gleich da | g:ma_nachricht | Schreib der Disposition: Ich bin gleich da
+ich bin unterwegs | unterwegs | Gut. Wenn du da bist, sag: Ich bin vor Ort.
+ich bin da | g:ma_vorort | Ich bin vor Ort
+ich bin auf der baustelle | g:ma_vorort | Ich bin vor Ort
+wir sind auf der baustelle | g:ma_vorort | Ich bin vor Ort
+wir stehen im stau | g:ma_spaeter | Ich komme heute später
+wir kommen später | g:ma_spaeter | Wir kommen später
+wann muss ich morgen anfangen | ma-f1 | Morgen hast du 2 Schichten.
+wann fange ich morgen an | ma-f1 | Morgen hast du 2 Schichten.
+wann beginnt meine schicht | ma-f1 | Deine Schicht läuft gerade, noch bis 14:00 Uhr: Bahnhof Muster. Die nächste ist morgen, 06:00–14:00, Bahnhof M
+wo arbeite ich morgen | ma-f1 | Morgen hast du 2 Schichten.
+wo arbeite ich heute | ma-f1 | Heute arbeitest du 06:00–14:00, Bahnhof Muster, Sakra.
+wo muss ich morgen hin | ma-f1 | Morgen hast du 2 Schichten.
+mit wem arbeite ich heute | ma-f17 | Heute bist du allein eingeplant.
+wer arbeitet morgen mit mir | ma-f17 | Morgen arbeitest du mit Beispiel Ben.
+arbeite ich am samstag | ma-f1 | Am Samstag, 19.12.2026 hast du keine Schicht im Plan.
+habe ich morgen frei | ma-f1 | Morgen hast du 2 Schichten.
+habe ich morgen schicht | ma-f1 | Morgen hast du 2 Schichten.
+was mache ich morgen | ma-f1 | Morgen hast du 2 Schichten.
+wie ist die adresse | ma-f20 | Heute ist deine Baustelle Bahnhof Muster.
+wo ist der treffpunkt | ma-f2 | Heute ist der Treffpunkt auf der Baustelle: Tor Nord.
+wann ist treffpunkt | ma-f2 | Heute ist der Treffpunkt auf der Baustelle: Tor Nord.
+wer ist mein chef heute | ma-f22 | In deiner App steht gerade keine Nummer.
+ich kann die schicht nicht machen | g:ma_nachricht | Schreib der Disposition: Ich kann die schicht nicht machen
+ich kann die schicht nicht annehmen | g:ma_nachricht | Schreib der Disposition: Ich kann die schicht nicht annehmen
+ich möchte die schicht tauschen | g:ma_tausch | Tausche meine Schicht
+ich will die schicht tauschen | g:ma_tausch | Tausche meine Schicht
+ich kann am samstag arbeiten | g:ma_verf_ja | Ich kann am Samstag arbeiten
+ich kann am sonntag nicht arbeiten | g:ma_verf_nein | Ich bin am Sonntag nicht verfügbar
+ich kann nächste woche nicht arbeiten | unterwegs | Verstanden, du kommst nächste Woche nicht. / Bist du krank?
+ich will mehr arbeiten | g:ma_nachricht | Schreib der Disposition: Ich will mehr arbeiten
+ich möchte morgen frei haben | g:ma_urlaub | Ich möchte Urlaub morgen
+ich brauche am freitag frei | g:ma_urlaub | Beantrage Urlaub für freitag
+ich brauche eine woche urlaub | g:ma_urlaub | Ich brauche eine woche urlaub
+ich möchte zwei wochen urlaub | g:ma_urlaub | Ich möchte 2 wochen urlaub
+wann habe ich urlaub | ma-f6 | Du hast 2026 noch 4 Tage Urlaub.
+ist mein urlaub genehmigt | ma-f6 | 1 Urlaubsantrag wartet noch auf Antwort.
+habe ich noch urlaub | ma-f6 | Du hast 2026 noch 4 Tage Urlaub.
+wir brauchen neue schrauben | g:ma_nachricht | Schreib der Disposition: Wir brauchen neue schrauben
+wir brauchen kabel | g:ma_nachricht | Schreib der Disposition: Wir brauchen kabel
+wir brauchen eine leiter | g:ma_nachricht | Schreib der Disposition: Wir brauchen eine leiter
+wir brauchen werkzeug | g:ma_nachricht | Schreib der Disposition: Wir brauchen werkzeug
+das werkzeug ist kaputt | g:ma-buero | Das werkzeug ist kaputt
+die maschine ist kaputt | g:ma_problem | Problem auf der Baustelle: Die maschine ist kaputt
+das gerät ist kaputt | unterwegs | Das meldest du der Materialwirtschaft. / Geh auf Team, „Anträge & Belege“, „Problem melden“, „Material“. / Hat
+das funkgerät geht nicht | g:ma_anliegen | Mein Anliegen: Das funkgerät geht nicht
+der akku ist leer | g:ma_anliegen | Mein Anliegen: Der akku ist leer
+die lampe ist kaputt | g:ma_anliegen | Mein Anliegen: Die lampe ist kaputt
+wir haben kein wasser | g:ma_problem | Problem auf der Baustelle: Wir haben kein wasser
+wir haben keinen strom | g:ma_nachricht | Schreib der Disposition: Wir haben keinen strom
+es fehlt werkzeug | g:ma_material | Melde Material als nicht erhalten: Werkzeug
+ich bin gefallen | unterwegs | Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. / Danach melden: im Bereich Team oben auf „Un
+ich habe mir wehgetan | unterwegs | Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. / Danach melden: im Bereich Team oben auf „Un
+ich blute | unterwegs | Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. / Danach melden: im Bereich Team oben auf „Un
+ein kollege ist gefallen | unterwegs | Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. / Danach melden: im Bereich Team oben auf „Un
+wir brauchen hilfe | g:ma_nachricht | Schreib der Disposition: Wir brauchen hilfe
+es ist etwas passiert | unterwegs | Soll ich das dem Büro schreiben? Es ist noch nichts gemeldet.
+ich brauche eine neue hose | g:ma_anliegen | Mein Anliegen: Ich brauche eine neue hose
+ich brauche eine neue jacke | g:ma_anliegen | Mein Anliegen: Ich brauche eine neue jacke
+ich brauche einen neuen helm | g:ma_anliegen | Mein Anliegen: Ich brauche einen neuen helm
+ich brauche arbeitskleidung | g:ma_anliegen | Mein Anliegen: Ich brauche arbeitskleidung
+ich brauche sicherheitsschuhe | g:ma_anliegen | Mein Anliegen: Ich brauche sicherheitsschuhe
+ich brauche eine schutzbrille | g:ma_anliegen | Mein Anliegen: Ich brauche eine schutzbrille
+ich brauche gehörschutz | g:ma_anliegen | Mein Anliegen: Ich brauche gehörschutz
+mein helm ist kaputt | g:ma_anliegen | Mein Anliegen: Ich brauche neue Schutzausrüstung: Helm ist kaputt
+meine warnweste ist kaputt | g:ma_anliegen | Mein Anliegen: Ich brauche neue Schutzausrüstung: Warnweste ist kaputt
+meine hose ist kaputt | g:ma_anliegen | Mein Anliegen: Ich brauche neue Schutzausrüstung: Hose ist kaputt
+meine jacke ist kaputt | g:ma_anliegen | Mein Anliegen: Ich brauche neue Schutzausrüstung: Jacke ist kaputt
+wann kommt mein geld | ma-f13 | Deine neueste Lohnabrechnung ist November 2026.
+wann bekomme ich mein geld | ma-f13 | Deine neueste Lohnabrechnung ist November 2026.
+mein lohn ist falsch | g:ma_anliegen | Mein Anliegen: Mein lohn ist falsch
+mein lohn ist nicht da | g:ma_anliegen | Mein Anliegen: Mein Lohn ist noch nicht da
+wo ist meine lohnabrechnung | ma-f13 | Deine neueste Lohnabrechnung ist November 2026.
+zeig mir meine lohnabrechnung | ma-f13 | Deine neueste Lohnabrechnung ist November 2026.
+wie viele stunden habe ich | ma-f5 | Dezember 2026: Du hast 45,5 h.
+wie viele stunden habe ich diese woche | ma-f5 | KW 51 (14.12.2026 bis 20.12.2026): Du hast 45,5 h.
+wie viele überstunden habe ich | ma-f5 | Deine Überstunden rechne ich nicht selbst aus: Der Stand steht auf deinem Blatt „Stunden“ bei „Stundenkonto“. 
+meine stunden sind falsch | g:ma_zeit_falsch | Meine stunden sind falsch
+ich fange jetzt an | g:ma_vorort | Ich fange jetzt an
+ich mache jetzt pause | unterwegs | Die Pause musst du nicht melden. / Sie wird nach der Pausenregel abgezogen. Welche gilt, steht bei „Stunden“.
+die pause ist zu ende | unterwegs | Verstanden. Die Pause musst du mir nicht melden.
+ich habe feierabend | g:ma_feierabend | Ich habe feierabend
+wir sind fertig | g:ma_feierabend | Ich mache Feierabend
+die arbeit ist fertig | g:ma_feierabend | Ich mache Feierabend
+ich habe vergessen mich anzumelden | unterwegs | Verstanden. Dann trag deine Zeit nach. / Für welchen Tag?
+ich habe vergessen mich abzumelden | unterwegs | Verstanden. Dann trag deine Zeit nach. / Für welchen Tag?
+ich habe keine pause gemacht | g:ma_nachricht | Schreib der Disposition: Ich habe keine pause gemacht
+wir machen überstunden | ma-f5 | Deine Überstunden rechne ich nicht selbst aus: Der Stand steht auf deinem Blatt „Stunden“ bei „Stundenkonto“. 
+wo schlafe ich | ma-f7 | Heute wohnst du in Haus Beispiel.
+wo ist das hotel | ma-f7 | Heute wohnst du in Haus Beispiel.
+wie ist die adresse vom hotel | ma-f7 | Heute wohnst du in Haus Beispiel.
+die heizung ist kaputt | g:ma_unterkunft | Die heizung ist kaputt
+die heizung geht nicht | g:ma_unterkunft | Die heizung geht nicht
+es gibt kein warmes wasser | g:ma_unterkunft | Es gibt kein warmes wasser
+die dusche ist kaputt | g:ma_unterkunft | In der Unterkunft gibt es ein Problem: Die dusche ist kaputt
+das zimmer ist schmutzig | g:ma_unterkunft | In der Unterkunft gibt es ein Problem: Das zimmer ist schmutzig
+der zimmerschlüssel ist weg | g:ma_unterkunft | In der Unterkunft gibt es ein Problem: Der zimmerschlüssel ist weg
+das internet geht nicht | g:ma_problem | Problem auf der Baustelle: Das internet geht nicht
+ich brauche den arbeitsvertrag | g:ma_anliegen | Mein Anliegen: Ich brauche den arbeitsvertrag
+ich brauche eine bescheinigung | g:ma_anliegen | Mein Anliegen: Ich brauche eine bescheinigung
+mein ausweis ist abgelaufen | g:ma_anliegen | Mein Anliegen: Mein ausweis ist abgelaufen
+mein führerschein ist abgelaufen | g:ma_nachricht | Schreib der Disposition: Mein führerschein ist abgelaufen
+ich habe eine neue adresse | g:ma_daten | Ich habe eine neue adresse
+ich habe eine neue telefonnummer | g:ma_daten | Ich habe eine neue telefonnummer
+ich habe ein neues konto | g:ma_anliegen | Mein Anliegen: Meine Bankverbindung hat sich geändert
+ich möchte mit dem chef sprechen | g:ma_nachricht | Schreib der Disposition: Ich möchte mit dem chef sprechen
+ich möchte mit dem büro sprechen | g:ma_nachricht | Schreib der Disposition: Ich möchte mit dem büro sprechen
+ruf mich bitte an | unterwegs | Anrufen musst du selbst. / Soll ich Mich bitte schreiben?
+schreib dem büro | g:ma_nachricht | Schreib dem büro
+ich habe eine frage | nichts | nicht_erkannt: Diese Frage kenne ich nicht.
+ich verstehe das nicht | wissen:hilfe | Das kannst du mich fragen, in deinen Worten:
+ich brauche hilfe | unterwegs | Ich helfe dir: deine Schichten, Stunden, Urlaub, Krankmeldung, Tankbeleg, oder eine Nachricht ans Büro. Schrei

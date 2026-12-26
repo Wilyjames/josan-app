@@ -1,0 +1,1060 @@
+{
+ "master": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 31",
+    "zeilen": [
+     {
+      "t": "7 × Für eine bestätigte Schicht fehlt der Leistungsnachweis seit 22.12.2026 · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "8 × Ein Nachweis fehlt vor einer geplanten Schicht bis heute · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101 · seit 20.12.2026 · Fahrzeug öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Die Rechnung für diese Woche fehlt Musterstadt Gbf · seit 18.12.2026 · Woche öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Eine Rechnung ist nicht bezahlt Musterstadt Gbf · seit 22.12.2026 · Rechnung öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": []
+   },
+   "woche": {
+    "kopf": "Diese Woche 50",
+    "zeilen": [
+     {
+      "t": "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Falk Demowski · Probeheim Strecke · seit 21.12.2026 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Falk Demowski · Probeheim Strecke · bis 28.12.2026 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "46 × Ein Nachweis fehlt vor einer geplanten Schicht zuerst bis 28.12.2026 · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "Für einen Einsatz fehlt ein passendes Fahrzeug Beispielhausen Bf · bis 28.12.2026 · Fahrzeug zuordnen",
+      "knopf": true
+     },
+     {
+      "t": "Feiertag: Neujahr 8 Schichten geplant · am 01.01.2027 · Wochenplan öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 7",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Bruno Probst-Probe · Musterstadt Gbf · bis 05.01.2027 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach · bis 07.01.2027 · Führerschein öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102 · bis 02.01.2027 · Fahrzeug öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Urlaubsantrag wartet auf Antwort, er beginnt bald Oda Skizze · am 02.01.2027 · Antrag öffnen",
+      "knopf": true
+     },
+     {
+      "t": "SiPo-Schein (Übung) endet Bruno Probst-Probe · am 04.01.2027 · Dokumente öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 52,
+   "woche": 86,
+   "monat": 202
+  },
+  "dimension": "Fehlt in den nächsten Tagen64",
+  "lang": [
+   92,
+   78,
+   54,
+   55,
+   260,
+   73,
+   154,
+   91,
+   55,
+   282,
+   223,
+   209
+  ],
+  "fehler": []
+ },
+ "chefin": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 31",
+    "zeilen": [
+     {
+      "t": "7 × Für eine bestätigte Schicht fehlt der Leistungsnachweis seit 22.12.2026 · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "8 × Ein Nachweis fehlt vor einer geplanten Schicht bis heute · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101 · seit 20.12.2026 · Fahrzeug öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Die Rechnung für diese Woche fehlt Musterstadt Gbf · seit 18.12.2026 · Woche öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Eine Rechnung ist nicht bezahlt Musterstadt Gbf · seit 22.12.2026 · Rechnung öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": []
+   },
+   "woche": {
+    "kopf": "Diese Woche 50",
+    "zeilen": [
+     {
+      "t": "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Falk Demowski · Probeheim Strecke · seit 21.12.2026 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Falk Demowski · Probeheim Strecke · bis 28.12.2026 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "46 × Ein Nachweis fehlt vor einer geplanten Schicht zuerst bis 28.12.2026 · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "Für einen Einsatz fehlt ein passendes Fahrzeug Beispielhausen Bf · bis 28.12.2026 · Fahrzeug zuordnen",
+      "knopf": true
+     },
+     {
+      "t": "Feiertag: Neujahr 8 Schichten geplant · am 01.01.2027 · Wochenplan öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 7",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Bruno Probst-Probe · Musterstadt Gbf · bis 05.01.2027 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach · bis 07.01.2027 · Führerschein öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102 · bis 02.01.2027 · Fahrzeug öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Urlaubsantrag wartet auf Antwort, er beginnt bald Oda Skizze · am 02.01.2027 · Antrag öffnen",
+      "knopf": true
+     },
+     {
+      "t": "SiPo-Schein (Übung) endet Bruno Probst-Probe · am 04.01.2027 · Dokumente öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 4,
+   "woche": 101,
+   "monat": 95
+  },
+  "dimension": "Fehlt in den nächsten Tagen64",
+  "lang": [
+   89,
+   75,
+   889,
+   586,
+   411,
+   174
+  ],
+  "fehler": []
+ },
+ "teamleiter": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 18",
+    "zeilen": [
+     {
+      "t": "7 × Für eine bestätigte Schicht fehlt der Leistungsnachweis seit 22.12.2026 · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "8 × Ein Nachweis fehlt vor einer geplanten Schicht bis heute · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "Eine Rechnung ist nicht bezahlt Musterstadt Gbf · seit 22.12.2026 · Rechnung öffnen",
+      "knopf": true
+     },
+     {
+      "t": "2 Aufgaben sind überfällig seit 24.12.2026 · Status der Aufgabe setzen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Schichttausch wartet auf deine Entscheidung seit 25.12.2026 · Antrag öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": []
+   },
+   "woche": {
+    "kopf": "Diese Woche 48",
+    "zeilen": [
+     {
+      "t": "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Falk Demowski · Probeheim Strecke · seit 21.12.2026 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Falk Demowski · Probeheim Strecke · bis 28.12.2026 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "46 × Ein Nachweis fehlt vor einer geplanten Schicht zuerst bis 28.12.2026 · Alle zeigen ⌄",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 3",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Bruno Probst-Probe · Musterstadt Gbf · bis 05.01.2027 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Urlaubsantrag wartet auf Antwort, er beginnt bald Oda Skizze · am 02.01.2027 · Antrag öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis läuft vor einer geplanten Schicht ab Bruno Probst-Probe · Musterstadt Gbf · bis 04.01.2027 · Nachweis öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 7,
+   "woche": 27,
+   "monat": 47
+  },
+  "dimension": "Fehlt in den nächsten Tagen59",
+  "lang": [
+   200,
+   169,
+   99
+  ],
+  "fehler": []
+ },
+ "einsatzleiter": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 11",
+    "zeilen": [
+     {
+      "t": "8 × Betroffene Schichten bis zur Erneuerung absichern bis heute · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101 · seit 20.12.2026 · Ansehen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Schichttausch wartet auf deine Entscheidung seit 25.12.2026 · Antrag öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Frist heute: Fahrzeugausfall in der Einsatzplanung berücksichtigen Panne, Schaden oder Unfall mit einem Fahrzeug · bis heute · Schritt öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": []
+   },
+   "woche": {
+    "kopf": "Diese Woche 52",
+    "zeilen": [
+     {
+      "t": "Betroffene Schichten bis zur Erneuerung absichern Falk Demowski · Probeheim Strecke · seit 21.12.2026 · Schicht prüfen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Falk Demowski · Probeheim Strecke · bis 28.12.2026 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Posten für Testdorf finden bis morgen · Aufgabe öffnen",
+      "knopf": true
+     },
+     {
+      "t": "46 × Betroffene Schichten bis zur Erneuerung absichern zuerst bis 28.12.2026 · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "Für einen Einsatz fehlt ein passendes Fahrzeug Beispielhausen Bf · bis 28.12.2026 · Ansehen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 7",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Bruno Probst-Probe · Musterstadt Gbf · bis 05.01.2027 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach · bis 07.01.2027 · Ansehen",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102 · bis 02.01.2027 · Ansehen",
+      "knopf": true
+     },
+     {
+      "t": "Urlaubsantrag wartet auf Antwort, er beginnt bald Oda Skizze · am 02.01.2027 · Antrag öffnen",
+      "knopf": true
+     },
+     {
+      "t": "SiPo-Schein (Übung) endet Bruno Probst-Probe · am 04.01.2027 · Ansehen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 8,
+   "woche": 33,
+   "monat": 81
+  },
+  "dimension": "Fehlt in den nächsten Tagen64",
+  "lang": [
+   78,
+   105,
+   210
+  ],
+  "fehler": []
+ },
+ "statistiker": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 14",
+    "zeilen": [
+     {
+      "t": "Die Rechnung für diese Woche fehlt Musterstadt Gbf · seit 18.12.2026 · Woche öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Eine Rechnung ist nicht bezahlt Musterstadt Gbf · seit 22.12.2026 · Baustelle ansehen",
+      "knopf": true
+     },
+     {
+      "t": "10 × Fehlende Rechnungen: 6 seit 23.09.2026 · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "Fehlende Rechnungen: 5 (5) Übungstal Tunnel · seit 27.09.2026 · Woche öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Fehlende Rechnungen: 7 (7) Übungstal Tunnel · seit 01.11.2026 · Woche öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": []
+   },
+   "woche": {
+    "kopf": "Diese Woche 1",
+    "zeilen": [
+     {
+      "t": "Fahrzeugbedarf der neuen Baustelle decken Neuer Auftrag: vom Angebot bis zum Baustellenstart · bis 29.12.2026 · Schritt öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 0",
+    "zeilen": [],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027",
+     "Dafür ist nichts offen."
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 7,
+   "woche": 23,
+   "monat": 200
+  },
+  "dimension": "Fehlt in den nächsten Tagen0",
+  "lang": [
+   70,
+   146,
+   132
+  ],
+  "fehler": []
+ },
+ "kraftstoff": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 1",
+    "zeilen": [
+     {
+      "t": "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101 · seit 20.12.2026 · Ansehen",
+      "knopf": true
+     }
+    ],
+    "saetze": []
+   },
+   "woche": {
+    "kopf": "Diese Woche 1",
+    "zeilen": [
+     {
+      "t": "Für einen Einsatz fehlt ein passendes Fahrzeug Beispielhausen Bf · bis 28.12.2026 · Ansehen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 2",
+    "zeilen": [
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach · bis 07.01.2027 · Ansehen",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102 · bis 02.01.2027 · Ansehen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 1,
+   "woche": 22,
+   "monat": 23
+  },
+  "dimension": "Fehlt in den nächsten Tagen2",
+  "lang": [],
+  "fehler": []
+ },
+ "fuhrpark": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 2",
+    "zeilen": [
+     {
+      "t": "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101 · seit 20.12.2026 · Fahrzeug öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Frist heute: Fahrzeugausfall in der Einsatzplanung berücksichtigen Panne, Schaden oder Unfall mit einem Fahrzeug · bis heute · Schritt öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": []
+   },
+   "woche": {
+    "kopf": "Diese Woche 2",
+    "zeilen": [
+     {
+      "t": "Für einen Einsatz fehlt ein passendes Fahrzeug Beispielhausen Bf · bis 28.12.2026 · Fahrzeug zuordnen",
+      "knopf": true
+     },
+     {
+      "t": "Fahrzeugbedarf der neuen Baustelle decken Neuer Auftrag: vom Angebot bis zum Baustellenstart · bis 29.12.2026 · Schritt öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 2",
+    "zeilen": [
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach · bis 07.01.2027 · Führerschein öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102 · bis 02.01.2027 · Fahrzeug öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 1,
+   "woche": 22,
+   "monat": 22
+  },
+  "dimension": "Fehlt in den nächsten Tagen2",
+  "lang": [],
+  "fehler": []
+ },
+ "verwaltung": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 11",
+    "zeilen": [
+     {
+      "t": "8 × Ein Nachweis fehlt vor einer geplanten Schicht bis heute · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "Abwesenheit ohne Antwort Jaro Erfunden · bis heute · Abwesenheit entscheiden",
+      "knopf": true
+     },
+     {
+      "t": "Abgelaufen: Erste Hilfe (Übung) Cleo Musterfeld · seit 06.12.2026 · Neuen Nachweis hinterlegen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Schichttausch wartet auf deine Entscheidung seit 25.12.2026 · Antrag öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": []
+   },
+   "woche": {
+    "kopf": "Diese Woche 51",
+    "zeilen": [
+     {
+      "t": "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Falk Demowski · Probeheim Strecke · seit 21.12.2026 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Falk Demowski · Probeheim Strecke · bis 28.12.2026 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "46 × Ein Nachweis fehlt vor einer geplanten Schicht zuerst bis 28.12.2026 · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "Nachweise des Ersatzes prüfen (Führerschein, Schulungen) Krankmeldung oder Absage: Ersatz und Folgen · bis 28.12.2026 · Schritt öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Lagerbestand verfolgen: Material bestellen Material- und PSA-Bestellung · bis 28.12.2026 · Schritt öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 4",
+    "zeilen": [
+     {
+      "t": "Musterstadt Gbf: SiPo-Schein (Übung) ist abgelaufen Bruno Probst-Probe · Musterstadt Gbf · bis 05.01.2027 · Neuen Nachweis hinterlegen",
+      "knopf": true
+     },
+     {
+      "t": "Urlaubsantrag wartet auf Antwort, er beginnt bald Oda Skizze · am 02.01.2027 · Antrag öffnen",
+      "knopf": true
+     },
+     {
+      "t": "SiPo-Schein (Übung) endet Bruno Probst-Probe · am 04.01.2027 · Dokumente öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis läuft vor einer geplanten Schicht ab Bruno Probst-Probe · Musterstadt Gbf · bis 04.01.2027 · Nachweis öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 13,
+   "woche": 40,
+   "monat": 260
+  },
+  "dimension": "Fehlt in den nächsten Tagen60",
+  "lang": [
+   103,
+   256,
+   320
+  ],
+  "fehler": []
+ },
+ "lohn": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 1",
+    "zeilen": [
+     {
+      "t": "Ein Schichttausch wartet auf deine Entscheidung seit 25.12.2026 · Antrag öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": []
+   },
+   "woche": {
+    "kopf": "Diese Woche 2",
+    "zeilen": [
+     {
+      "t": "Nachweise des Ersatzes prüfen (Führerschein, Schulungen) Krankmeldung oder Absage: Ersatz und Folgen · bis 28.12.2026 · Schritt öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Feiertag: Neujahr 8 Schichten geplant · am 01.01.2027 · Wochenplan öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 1",
+    "zeilen": [
+     {
+      "t": "Urlaubsantrag wartet auf Antwort, er beginnt bald Oda Skizze · am 02.01.2027 · Antrag öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 2,
+   "woche": 49,
+   "monat": 26
+  },
+  "dimension": "Fehlt in den nächsten Tagen2",
+  "lang": [
+   204,
+   218
+  ],
+  "fehler": []
+ },
+ "material": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 3",
+    "zeilen": [
+     {
+      "t": "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101 · seit 20.12.2026 · Fall öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Frist heute: Fahrzeugausfall in der Einsatzplanung berücksichtigen Panne, Schaden oder Unfall mit einem Fahrzeug · bis heute · Schritt öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Ersatz für Bus 5 stellen bis heute · Meine Aufgaben öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": []
+   },
+   "woche": {
+    "kopf": "Diese Woche 3",
+    "zeilen": [
+     {
+      "t": "Für einen Einsatz fehlt ein passendes Fahrzeug Beispielhausen Bf · bis 28.12.2026 · Fall öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Lagerbestand verfolgen: Material bestellen Material- und PSA-Bestellung · bis 28.12.2026 · Schritt öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Fahrzeugbedarf der neuen Baustelle decken Neuer Auftrag: vom Angebot bis zum Baustellenstart · bis 29.12.2026 · Schritt öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 2",
+    "zeilen": [
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach · bis 07.01.2027 · Fall öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102 · bis 02.01.2027 · Fall öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 2,
+   "woche": 28,
+   "monat": 35
+  },
+  "dimension": "Fehlt in den nächsten Tagen2",
+  "lang": [
+   179,
+   142
+  ],
+  "fehler": []
+ },
+ "lnb": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 4",
+    "zeilen": [
+     {
+      "t": "Für 73 Baustellen-Wochen fehlt die Rechnung (73) Modellingen Hbf · seit 23.09.2026 · Rechnung für den Tag abhaken (RE)",
+      "knopf": true
+     },
+     {
+      "t": "6 Leistungsnachweise dieser Woche fehlen (7) Beispielhausen Bf · seit 24.12.2026 · Leistungsnachweis anfordern",
+      "knopf": true
+     },
+     {
+      "t": "LN Beispielhausen nachfordern seit 25.12.2026 · Meine Aufgaben öffnen",
+      "knopf": true
+     },
+     {
+      "t": "LN anmahnen und Unterschrift des Kunden einholen Leistungsnachweis: Anforderung bis Eingang · seit 24.12.2026 · Schritt öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": []
+   },
+   "woche": {
+    "kopf": "Diese Woche 0",
+    "zeilen": [],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027",
+     "Dafür ist nichts offen."
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 0",
+    "zeilen": [],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027",
+     "Dafür ist nichts offen."
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 2,
+   "woche": 25,
+   "monat": 146
+  },
+  "dimension": "Fehlt in den nächsten Tagen0",
+  "lang": [],
+  "fehler": []
+ },
+ "projektmanager": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 0",
+    "zeilen": [],
+    "saetze": [
+     "Dafür ist nichts offen."
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 1",
+    "zeilen": [
+     {
+      "t": "Fahrzeugbedarf der neuen Baustelle decken Neuer Auftrag: vom Angebot bis zum Baustellenstart · bis 29.12.2026 · Schritt öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 0",
+    "zeilen": [],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027",
+     "Dafür ist nichts offen."
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 10,
+   "woche": 28,
+   "monat": 17
+  },
+  "dimension": "Fehlt in den nächsten Tagen0",
+  "lang": [
+   150,
+   149
+  ],
+  "fehler": []
+ },
+ "unterkunft": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 0",
+    "zeilen": [],
+    "saetze": [
+     "Dafür ist nichts offen."
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 1",
+    "zeilen": [
+     {
+      "t": "Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären Problem in der Unterkunft (Meldung eines Mitarbeiters) · bis 28.12.2026 · Schritt öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 0",
+    "zeilen": [],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027",
+     "Dafür ist nichts offen."
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 2,
+   "woche": 26,
+   "monat": 48
+  },
+  "dimension": "Fehlt in den nächsten Tagen0",
+  "lang": [
+   172,
+   233
+  ],
+  "fehler": []
+ },
+ "fahrgemeinschaft": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 0",
+    "zeilen": [],
+    "saetze": [
+     "Gerade ist nicht alles geladen. Hier kann etwas fehlen.",
+     "Nicht gelesen: Abgleich mit dem Wochenplan"
+    ]
+   },
+   "woche": {
+    "kopf": "Diese Woche 1",
+    "zeilen": [
+     {
+      "t": "Für einen Einsatz fehlt ein passendes Fahrzeug Beispielhausen Bf · bis 28.12.2026 · Ansehen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027",
+     "Nicht gelesen: Abgleich mit dem Wochenplan"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 0",
+    "zeilen": [],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027",
+     "Gerade ist nicht alles geladen. Hier kann etwas fehlen.",
+     "Nicht gelesen: Abgleich mit dem Wochenplan"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 17,
+   "woche": 21,
+   "monat": 44
+  },
+  "dimension": "Fehlt in den nächsten Tagen0",
+  "lang": [
+   197,
+   144
+  ],
+  "fehler": []
+ },
+ "qm": {
+  "reiter": {
+   "heute": {
+    "kopf": "Heute 18",
+    "zeilen": [
+     {
+      "t": "7 × Für eine bestätigte Schicht fehlt der Leistungsnachweis seit 22.12.2026 · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "8 × Ein Nachweis fehlt vor einer geplanten Schicht bis heute · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101 · seit 20.12.2026 · Ansehen",
+      "knopf": true
+     },
+     {
+      "t": "Eine Rechnung ist nicht bezahlt Musterstadt Gbf · seit 22.12.2026 · Rechnung öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Schichttausch wartet auf deine Entscheidung seit 25.12.2026 · Antrag öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": []
+   },
+   "woche": {
+    "kopf": "Diese Woche 50",
+    "zeilen": [
+     {
+      "t": "Ein Nachweis ist abgelaufen, eine Schicht ist geplant Falk Demowski · Probeheim Strecke · seit 21.12.2026 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Falk Demowski · Probeheim Strecke · bis 28.12.2026 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "46 × Ein Nachweis fehlt vor einer geplanten Schicht zuerst bis 28.12.2026 · Alle zeigen ⌄",
+      "knopf": true
+     },
+     {
+      "t": "Für einen Einsatz fehlt ein passendes Fahrzeug Beispielhausen Bf · bis 28.12.2026 · Ansehen",
+      "knopf": true
+     },
+     {
+      "t": "Einweisung Tunnel vorbereiten bis 29.12.2026 · Aufgabe öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "So 27.12.2026 bis Fr 01.01.2027"
+    ]
+   },
+   "monat": {
+    "kopf": "Dieser Monat 5",
+    "zeilen": [
+     {
+      "t": "Ein Pflicht-Nachweis läuft vor dem Einsatz ab Bruno Probst-Probe · Musterstadt Gbf · bis 05.01.2027 · Nachweis öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach · bis 07.01.2027 · Ansehen",
+      "knopf": true
+     },
+     {
+      "t": "Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102 · bis 02.01.2027 · Ansehen",
+      "knopf": true
+     },
+     {
+      "t": "Urlaubsantrag wartet auf Antwort, er beginnt bald Oda Skizze · am 02.01.2027 · Antrag öffnen",
+      "knopf": true
+     },
+     {
+      "t": "Ein Nachweis läuft vor einer geplanten Schicht ab Bruno Probst-Probe · Musterstadt Gbf · bis 04.01.2027 · Nachweis öffnen",
+      "knopf": true
+     }
+    ],
+    "saetze": [
+     "Sa 02.01.2027 bis So 24.01.2027"
+    ]
+   }
+  },
+  "neben": [],
+  "ms": {
+   "heute": 10,
+   "woche": 63,
+   "monat": 60
+  },
+  "dimension": "Fehlt in den nächsten Tagen61",
+  "lang": [
+   52,
+   183,
+   184
+  ],
+  "fehler": []
+ }
+}

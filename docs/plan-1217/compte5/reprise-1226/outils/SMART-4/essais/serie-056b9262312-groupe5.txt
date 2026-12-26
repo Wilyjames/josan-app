@@ -1,0 +1,27 @@
+
+ RUN  v4.1.11 /home/user/wt/zs4
+
+ ❯ |baenke| src/modules/smart/__tests__/lage-schnell2-1220.test.jsx (12 tests | 1 failed) 42078ms
+     × chefin · réglage 0 20011ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |baenke| src/modules/smart/__tests__/lage-schnell2-1220.test.jsx > ③ la Lage rendue : AN = AUS à l'octet > chefin · réglage 0
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/smart/__tests__/lage-schnell2-1220.test.jsx:114:5
+    112|   const LEIT = [{}, { "zwilling:leitstand_voll_1213": "an" }, { "zwill…
+    113|   for (const drole of ["chefin", "einsatzleiter", "disposition"]) for …
+    114|     it(`${drole} · réglage ${i}`, async () => {
+       |     ^
+    115|       const aus = await lageHtml({ ...extra }, drole);
+    116|       const an = await lageHtml({ ...extra, [LAGE_SCHNELL2_SCHALTER]: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 260 passed (261)
+      Tests  1 failed | 2010 passed (2011)
+   Start at  11:13:02
+   Duration  170.57s (transform 132.95s, setup 50.93s, import 445.42s, tests 142.92s, environment 26ms)
+
