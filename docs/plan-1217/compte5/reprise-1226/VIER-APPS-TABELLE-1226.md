@@ -88,7 +88,7 @@ Ce qui s'ajoute au contrat :
 - **SMART-3 (Smart)** : `<Weiter von="smart">` dans la Lage, et l'arrivée dans la Lage avec « Verbunden ».
 - **Z3** : ce tableau est la liste du banc.
 
-## 5. Vu dans l'app montée, 16:20 (réunion `4a33a0aa37cb0b35e194504cca43c7d1f71880f4`, page `5f8fcbc9841449411b634d040b621509946574ba`)
+## 5. Vu dans l’app montée, vers 16:10 (réunion `4a33a0aa37cb0b35e194504cca43c7d1f71880f4`, page `5f8fcbc9841449411b634d040b621509946574ba`)
 
 Smart, Wily (MA-3) et Zwilling (JUMEAU-2) réunis sur le train 67. Profil Einsatzleitung, 1440 et 390, monde du banc. Images : `bilder-vier-apps/`.
 
