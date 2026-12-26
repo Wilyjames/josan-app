@@ -1,0 +1,28 @@
+// Der Leitstand spricht von EINEM Plan (JUMEAU-1, 26.12., Abstände von SMART-2): Bei „Mehrkosten“ nennen das Instrument, die Zahlen über der Stadt, der Satz „Danach“ und die Wege auf der Karte den Plan der Woche.
+// Und ein Bett wird nur verlangt, wenn die Strecke lang ist oder niemand sie kennt: dieselbe Regel wie bei den Kosten. Personen, Strecken und Fälle sind erfunden.
+//   PS_NUR=1440 PS_DIREKT=… PS_APP_DATEN=… node abnahme/test-97-leitstand-plan.mjs
+import { mitD3, probe } from './lib.mjs';
+if (!process.env.PS_DIREKT) { console.log('Diese Probe läuft an der direkten Seite: PS_DIREKT und PS_APP_DATEN setzen'); process.exit(2); }
+const ok = await probe('test-97-leitstand-plan', null, async T => {
+  const { p, js, pruefe } = T, w = ms => p.waitForTimeout(ms), bis = async f => { for (let i = 0; i < 240; i++) { const x = await js(f); if (x) return x; await w(250); } return null; };
+  const auf = async () => { await js(() => { act('profil:gf'); act('modus:2'); act('sim:5'); }); await bis(() => R.woche() && R.woche().gelesen && KOMB().length && (!hatFall() || !GERECHNET(S.fall) || RF())); await w(900); await js(() => { malen({ alles: true }); }); await w(200); };
+  const lies = () => js(() => { const o = KOMB()[0], k = KOSTEN.von(o.x), W = [...document.querySelectorAll('#werte .wert')].map(b => [b.querySelector('small').textContent, b.querySelector('b').textContent]), d = DANACH.weg(), q = DANACH.orte(o); return { W, soll: KOSTEN.zahlE(k.eur), unvoll: k.unvoll, eins: d === o, satz: (document.querySelector('#wandel p') || {}).textContent, leute: q.p.length ? zahl(q.p.length, "Person", "Personen") : "", instr: window.LEITI && LEITI.an ? LEITI.instrumente[6].zahl : null, eur: k.eur, erster: (opts()[0] || {}).x === o.x }; });
+  mitD3.ruhe = mitD3.dossier1225 = true; delete mitD3.leitstand1226; await p.reload(); await w(1500); await auf(); const A = await lies();
+  pruefe('ohne Schalter: Die Summe heißt „Mehrkosten“, nicht „Fahrt“', A.W[0][0] === 'Mehrkosten' && !A.W.some(x => x[0] === 'Fahrt'), JSON.stringify(A.W.map(x => x[0])));
+  mitD3.leitstand1226 = true; await p.reload(); await w(1500); await auf(); const B = await lies();
+  pruefe('mit Leitstand: Die Zahl über der Stadt ist der Plan der Woche', B.W[0][0] === 'Mehrkosten' && B.W[0][1] === (B.eur || !B.unvoll ? B.soll : 'Betrag fehlt') && B.W[1][1] === (B.unvoll ? 'unvollständig' : 'vollständig'), JSON.stringify([B.W.length, B.unvoll]));
+  pruefe('das Instrument nennt denselben Betrag', B.instr != null && Math.abs(B.instr - B.eur) < 1, String(B.instr != null)); pruefe('Karte und Satz „Danach“ zeigen denselben Plan', B.eins && (!B.leute || String(B.satz).includes(B.leute)), JSON.stringify([B.eins, B.satz, B.leute]));
+  const andere = await js(() => { const n = opts().length; let gut = 0; for (let i = 0; i < n; i++) { S.opt = i; malen({ alles: true }); if (DANACH.weg() === KOMB()[0]) gut++; } S.opt = 0; malen({ alles: true }); return [n, gut]; }); pruefe('auch mit einem anderen Vorschlag des Falls bleibt es der Plan der Woche', andere[0] === andere[1], andere.join(' / '));
+  const F = await js(() => { act('sim:0'); const alt = DANACH.weg(); const l = opts(); return !l.length || !alt || alt === l[S.opt] || alt !== KOMB()[0]; }); pruefe('beim Fall selbst zeigt die Karte weiter den Vorschlag des Falls', F);
+  /* das Bett */
+  const U = await js(() => {
+    const o0 = [...KOMB(), ...opts()].find(o => o.x && !o.x.statisch && (o.x.wahl || []).some(s => s.b >= 0 && s.bes.some(q => q.p >= 0))); if (!o0) return null; const s0 = o0.x.wahl.find(s => s.b >= 0 && s.bes.some(q => q.p >= 0)), q0 = s0.bes.find(q => q.p >= 0), key = q0.p + '|' + s0.b, war = AN.geld.km[key], aus = {};
+    const mit = (art, km, min) => { if (km == null) delete AN.geld.km[key]; else AN.geld.km[key] = km; const q = { ...q0, fahrt: min == null ? { art: 'nicht_gelesen', min: null } : { art: 'team', min }, uk: art ? { art, text: art === 'belegt' ? 'Bett schon auf die Person belegt' : 'kein Bett frei: Unterkunft suchen' } : null }, o = { ...o0, x: { ...o0.x, wahl: [{ ...s0, bes: [q] }] } }, c = NEHMEN.bedingungen(o, null).find(c => c.name === 'Unterkunft'); return [c.z, c.naechte, /suchen/.test(c.text), !!art && art !== 'belegt' && !KOSTEN.bettUnnoetig(q, s0.b)].join(); };
+    aus.kurz = mit('suchen', 100); aus.lang = mit('suchen', 400); aus.langRegel = mit(null, 400); aus.kurzRegel = mit(null, 100); aus.belegt = mit('belegt', 100); aus.frei = mit('frei', 100); aus.gelesenLang = mit('suchen', 100, 180); aus.gelesenKurz = mit('suchen', 100, 60);
+    const b1 = AN.geld.km[key]; if (war == null) delete AN.geld.km[key]; else AN.geld.km[key] = war; const alt = KOSTEN.strecke; aus.grenze = [KOSTEN.bettNoetig(399, 179), KOSTEN.bettNoetig(400, 0), KOSTEN.bettNoetig(0, 180), KOSTEN.bettNoetig(null, null)].join(); aus.unbekannt = KOSTEN.bettUnnoetig({ p: -99, fahrt: null }, -99); return aus; });
+  pruefe('kurze Strecke: kein Bett, auch wenn der Rechenkern vorsorglich eines sucht', U && U.kurz === 'ok,0,false,false' && U.frei === 'ok,0,false,false' && U.gelesenKurz === 'ok,0,false,false' && U.kurzRegel === 'ok,0,false,false', JSON.stringify(U));
+  pruefe('ab 400 km oder 180 Min. bleibt „Unterkunft suchen“', U && U.lang === 'f,1,true,true' && U.gelesenLang === 'f,1,true,true' && U.langRegel === 'f,1,false,false' && U.grenze === 'false,true,true,false', JSON.stringify(U));
+  pruefe('ein vergebenes Bett bleibt vergeben ; ohne bekannte Strecke gilt weiter der Rechenkern', U && U.belegt === 'ok,1,false,false' && U.unbekannt === false, JSON.stringify(U));
+  delete mitD3.ruhe; delete mitD3.dossier1225; delete mitD3.leitstand1226;
+});
+process.exit(ok ? 0 : 1);

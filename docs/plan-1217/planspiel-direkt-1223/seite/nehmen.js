@@ -57,7 +57,6 @@ const NEHMEN = (() => {
     }
     /* 4 · je Person und Baustelle: der Weg (Anreise), der Platz für die Fahrt und das Bett */
     const grp = new Map(); for (const s of W) for (const q of s.bes) { if (q.p < 0) continue; const k = q.p + '|' + s.b, e = grp.get(k) || { k, p: q.p, b: s.b, bn: s.bn || 'Baustelle', S: [], fahrt: [], uk: [] }; e.S.push(s); e.fahrt.push(q.fahrt); e.uk.push(q.uk); grp.set(k, e); }
-    const regel = KOSTEN.bettRegel();
     for (const e of grp.values()) {
       e.S.sort((a, c) => a.beginn - c.beginn); const gel = (e.fahrt.find(q => q && q.min != null) || {}).min, re = KOSTEN.reise(e.p, e.b, gel == null ? null : gel), w = re.w, bekannt = re.art === 'angabe' || re.art === 'gelesen', wer = NM(e.p) + ' → ' + e.bn, ids = e.S.map(s => s.id), fz = re.min, hW = hyp['weg:' + e.k], n = e.S.length;
       const sigW = bekannt ? 'fest' : w.art === 'fehlt' ? 'fehlt' : w.art === 'geschaetzt' ? 'g:' + w.km : 'fest', angen = !!hW && hW.sig === sigW && !bekannt && w.art === 'geschaetzt', rechnet = fz != null && (bekannt || w.art !== 'geschaetzt' || angen);
@@ -83,8 +82,10 @@ const NEHMEN = (() => {
       dazu({ key: 'platz:' + e.k, name: 'Fahrzeug und Plätze', wer, p: e.p, b: e.b, z: ohne ? 'w' : 'ok', ids, sig: 'ng', hebel: ['ab', e.p], grund: 'kein Platz, keine Fahrt', ja: 'Fahrt ist geregelt (Probe)', nein: 'Kein Platz, keine Fahrt (Probe)', los: 'Annahme lösen', kurz: ohne ? 'Fahrt nicht gelesen' : '',
         text: ohne ? 'Womit die Person fährt, ist nicht gelesen: kein Teamfahrzeug in der Schicht, kein Platz in einer Fahrgemeinschaft, keine eigene Anreise.' : ft.join(' · ') || 'Die Fahrt ist geregelt.', probeText: 'Fahrt nicht gelesen. Angenommen (Probe): Die Fahrt ist geregelt.' });
       /* das Bett: Die App vergibt es (belegt), kennt ein freies (noch zu belegen) oder keines (suchen). Liest sie keinen Bedarf, gilt die Regel der Betriebswerte (Entfernung oder Fahrzeit). */
-      const ua = e.uk.map(u => (u ? u.art : 'nicht_noetig')), kern = ['suchen', 'nicht_gelesen', 'frei', 'belegt'].find(a => ua.includes(a)) || 'nicht_noetig', ut = (e.uk.find(u => u && u.art === kern) || {}).text || '';
-      const nachRegel = (w.km != null && w.km >= regel.km) || (fz != null && fz >= regel.min), noetig = kern !== 'nicht_noetig' || nachRegel, unklar = kern === 'nicht_noetig' && w.km == null && fz == null;
+      const nachRegel = KOSTEN.bettNoetig(w.km, fz), kurzWeg = !nachRegel && (w.km != null || fz != null);
+      /* Der Rechenkern kennt die Strecke oft nicht und verlangt dann vorsorglich ein Bett. Ist sie hier bekannt und kurz, gilt dieselbe Regel wie bei den Kosten: kein Bett. Ein schon vergebenes bleibt stehen. */
+      const ua = e.uk.map(u => (u && !(kurzWeg && u.art !== 'belegt') ? u.art : 'nicht_noetig')), kern = ['suchen', 'nicht_gelesen', 'frei', 'belegt'].find(a => ua.includes(a)) || 'nicht_noetig', ut = (e.uk.find(u => u && u.art === kern) || {}).text || '';
+      const noetig = kern !== 'nicht_noetig' || nachRegel, unklar = kern === 'nicht_noetig' && w.km == null && fz == null;
       dazu({ key: 'uk:' + e.k, name: 'Unterkunft', wer, p: e.p, b: e.b, z: kern === 'belegt' ? 'ok' : kern === 'frei' || kern === 'nicht_gelesen' ? 'w' : kern === 'suchen' || nachRegel ? 'f' : unklar ? 'w' : 'ok', ids, sig: 'bett', naechte: noetig ? n : 0, gilt: h => (h.n || 0) >= (noetig ? n : 0), hebel: ['ab', e.p], grund: 'kein Bett',
         ja: unklar ? 'Kein Bett nötig (Probe)' : 'Bett ist vergeben (Probe)', nein: 'Kein Bett zu bekommen (Probe)', los: unklar ? 'Annahme lösen' : 'Bett fällt weg (Probe)', kurz: noetig ? zahl(n, 'Nacht', 'Nächte') : unklar ? 'Bedarf unbekannt' : '',
         text: kern !== 'nicht_noetig' ? (ut || 'Bett nötig') + ' · ' + zahl(n, 'Nacht', 'Nächte') + '.' : nachRegel ? 'Bett nötig für ' + zahl(n, 'Nacht', 'Nächte') + ' (' + KOSTEN.bettKurz() + (w.art === 'geschaetzt' ? '; die Entfernung ist geschätzt' : '') + '). In der App ist dafür kein Bett vergeben.'

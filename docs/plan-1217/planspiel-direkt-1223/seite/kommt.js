@@ -343,7 +343,7 @@ function planSchritt(oi) {
   const w = r.opt[0].wahl.find(x => x.o === oi); return w && !ANFAHRT.zuSpaet(w) ? { art: 'weg', w } : null;
 }
 /* was zu tun ist, mit den Worten der App, aus dem gerechneten Schritt */
-const stundeTun = w => [w.bes.length ? 'Ersatz einteilen (' + w.bes.map(b => b.fn).join(', ') + ')' : '', w.fz && ['uebergabe', 'neu'].includes(w.fz.art) ? w.fz.text : '', w.bes.some(b => b.uk && ['frei', 'suchen'].includes(b.uk.art)) ? 'Bett klären' : ''].filter(Boolean).join('; ');
+const stundeTun = w => [w.bes.length ? 'Ersatz einteilen (' + w.bes.map(b => b.fn).join(', ') + ')' : '', w.fz && ['uebergabe', 'neu'].includes(w.fz.art) ? w.fz.text : '', w.bes.some(b => b.uk && ['frei', 'suchen'].includes(b.uk.art) && !KOSTEN.bettUnnoetig(b, w.b)) ? 'Bett klären' : ''].filter(Boolean).join('; ');
 /* Fahrzeit nicht gelesen: weder von der App noch aus der Entfernung noch von dir (dieselbe Regel wie in der Simulation, anfahrt.js) */
 const fahrtOffen = w => ANFAHRT.schicht(w).wartet > 0;
 

@@ -20,7 +20,7 @@ const DANACH = (() => {
     const D = DOS.dossier(), vi = D && D.variante ? 'ABC'.indexOf(D.variante) : -1, T = DOS.tage(), nur = o => { if (!T || !hatWeg(o)) return o; const w = o.x.wahl.filter(s => T.has(KERN.tagVon(s.von))); return w.length === o.x.wahl.length ? o : w.length ? { ...o, std: null, teil: 1, x: { ...o.x, wahl: w } } : null; };
     const fall = () => { if (hier()) return ausDossier(vi); const l = opts(); return nur(l[vi >= 0 && l[vi] ? vi : S.opt] || l[0] || null); }, woche = () => { const l = KOMB(); return l[S.wert] || l[0] || null; };
     if (S.modus === 0) { if (hier()) return ausDossier(vi); if (!DOS.fall()) return null; const l = opts(); o = nur(l[vi >= 0 && l[vi] ? vi : AN.gewaehlt[S.fall] || Math.max(0, rat())] || l[0]); }
-    else if (S.sim === 0) o = fall(); else if (S.sim === 1) { const q = zielSchritte(); o = q && q.n.length ? { x: { wahl: q.n } } : null; } else if (S.sim === 3) o = woche(); else if (S.sim === 5) o = hatWeg(fall()) ? fall() : woche();
+    else if (S.sim === 0) o = fall(); else if (S.sim === 1) { const q = zielSchritte(); o = q && q.n.length ? { x: { wahl: q.n } } : null; } else if (S.sim === 3) o = woche(); else if (S.sim === 5) o = KOSTEN.leitPlan() || (hatWeg(fall()) ? fall() : woche());
     return hatWeg(o) ? o : null;
   }
   const stand = () => { const s = [S.modus, S.sim, S.fall, S.opt, S.wert, S.zi, (DOS.dossier() || {}).variante || '', hier() ? 'dos' : ''].join('|'); if (s !== fuer) { fuer = s; wahl = null; } return wahl == null ? (S.modus === 2 ? 1 : 0) : wahl; };
