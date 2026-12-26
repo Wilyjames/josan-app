@@ -12,7 +12,13 @@
 Mon tableau complet, point par point (155 points) : `docs/plan-1217/planspiel-direkt-1223/prets/AUDIT-JUMEAU-3.md`. Mes images : `prets/bilder-JUMEAU-3/`.
 
 ## 0. État du 26.12.2026, 15:55 (fenêtre JUMEAU-3 du nouveau compte) : à lire d'abord
-**DERNIER ÉTAT, 17:12** : page `31226be6bf3f361989768a2b96413c12b505c7c4` (`c4/jumeau3-naechster4-seite-1226`), deux commits de style sur la page 5e347dae6bc de LOTS-VILLE (Zeitleiste basse réunie). App : rien de plus que 862b282bf67, page à rebâtir.
+**DERNIER ÉTAT, 17:32** : page `1bd2d090415510f48e16b36e5dbdb3ad4d00c600` (`c4/jumeau3-naechster5-seite-1226`) et app `baba9442530b8c0e6b5b156fc09c0c2e9eadb2e9` (`c4/jumeau3-naechster5-app-1226`), ensemble, un commit chacun sur 234d4ab0ac7 et 5a13cfe067e de LOTS-VILLE. Page à rebâtir dans l'app.
+- Sans Sperre, un Nachweis est « Erinnerung, Person bleibt einsetzbar » ; avec Sperre « nicht einsetzbar als … ». Lu dans `verwaltung.js#sperreVon` et `hilfe.js#gesperrt`, champ `sp` du cas. Vaut aussi clé éteinte : une « Pflicht » sans Sperre ne compte plus « in Gefahr ». Relecture demandée à SMART-4 (Nachweis médical non lisible : pas joué).
+- Carte au téléphone : 8 points d'air, aucun nom ne touche l'autre. Images `l87` à `l90`.
+- test-95-leitstand 40/40 (1440), 41/41 (390, 360) ; test-81 20/20 aux trois largeurs. Vitest : 7070 sur 7071 ; le rouge (`innen-real-1220`, empreintes) l'est aussi sans mon commit.
+- Reste : série clé éteinte sur cette page (en cours), puis partie 5, points 6 à 15 (13 fait).
+
+**État de 17:12**  : page `31226be6bf3f361989768a2b96413c12b505c7c4` (`c4/jumeau3-naechster4-seite-1226`), deux commits de style sur la page 5e347dae6bc de LOTS-VILLE (Zeitleiste basse réunie). App : rien de plus que 862b282bf67, page à rebâtir.
 - Téléphone : quand l'app propose une solution, son bouton est juste sous le titre. À 360 il est entier au-dessus du bord (Geschäftsführung, Fuhrpark, Einsatzleitung, app montée). Images : `prets/bilder-JUMEAU-3/l84` à `l86`.
 - Règle avec :has() sans nom corrigée (test-92 était rouge).
 - Clé allumée, sur 31226be6bf3 : test-95-leitstand 39/39 à 1440, 390, 360 ; test-92 3/3 et test-93-has 180/180 à 1440 et 390 ; karte 20/20, instrumente 74/74, leit-fein 4/4 à 390.
