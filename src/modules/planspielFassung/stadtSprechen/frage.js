@@ -28,6 +28,8 @@ const SATZ = [
   `(?:was|wo) brennt(?: es)? (?:morgen|ubermorgen|am \\w+(?: \\d{1,2})?(?: \\d{2,4})?)`,
   // « was kann morgen schiefgehen / ausfallen »
   `was (?:kann|konnte|koennte)${ZEIT} (?:schiefgehen|schief gehen|ausfallen|platzen|passieren)`,
+  // « was passiert, wenn ich nichts tue » : was dann nicht stattfindet, ist genau die Liste der Gefahr (26.12 : darauf kam die ganze Woche, 58 Zeilen)
+  `was (?:passiert|geschieht|ist|ware|waere)${ZEIT} wenn (?:(?:ich|wir|man)${ZEIT} (?:gar )?nichts|(?:niemand|keiner)${ZEIT} (?:etwas|was)) (?:tue|tu|tun|tut|mache|machen|macht|unternehme|unternehmen|unternimmt|entscheide|entscheiden|entscheidet)`,
   // « die Gefahr für morgen », « die Gefahren am Freitag »
   `(?:die |alle )?gefahr(?:en)?(?: (?:fur|von))?${ZEIT}`,
 ]

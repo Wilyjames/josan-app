@@ -10,7 +10,7 @@
 //   · nicht  : pas lu — la raison du moteur, jamais un 0.
 // ============================================================
 import { alsVorschlag } from "../../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../../i18n.js";
-import { ohneFunktionAus } from "../../einsatzsteuerung/besterPlan/josan.js";
+import { ohneFunktionAus } from "../../einsatzsteuerung/besterPlan/josan.js"; import { anfahrtSatz } from "../../einsatzsteuerung/besterPlan/anfahrtZeit1226.js";
 import { besterPlanSicht, fahrzeugeAus, gesteAus, MEDIZIN_QUELLE, montagHeute, namenAus, ohneNachweise } from "../../einsatzsteuerung/besterPlan/sicht.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 
@@ -82,7 +82,7 @@ export function planKarte(R, { jetzt = Date.now() } = {}) {
   const woche = L(stand && stand.weeks).find((w) => { try { return String(montagVon(w)) === montagHeute(jetzt); } catch { return false; } });
   const sicht = besterPlanSicht(V, { name: namenAus(stand), fahrzeug: fahrzeugeAus(stand), titelVon: (R && R.titelVon) || ((o) => o.titel), wochenTag: s(woche && woche.tag) }), ohne = ohneFunktionAus(stand, jetzt), ungeprueft = tt(ohneNachweise(V));
   if (sicht && sicht.art === "besser") {
-    const o = V.optionen[0], [zahl, wort] = stundenGross(sicht.zahl), titel = sicht.titel ? `${alsVorschlag(tt(sicht.titel))}.` : "", dann = [rest(o, ohne), ungeprueft].filter(Boolean).join(" ");
+    const o = V.optionen[0], [zahl, wort] = stundenGross(sicht.zahl), titel = sicht.titel ? `${alsVorschlag(tt(sicht.titel))}.` : "", dann = [rest(o, ohne), tt(anfahrtSatz(o)), ungeprueft].filter(Boolean).join(" ");
     return { ...basis, art: "besser", zahl, einheit: wort ? `${tt(wort)} ${tt("mehr möglich")}` : tt("mehr möglich"), satz: titel || dann, danach: titel ? dann : "", ...planWeg(V, sicht, { jetzt }), sicht, ohne, uebernehmbar: !!gesteAus(V, sicht, { ruf: "probe" }) };
   }
   if (ohne) return { ...basis, art: "ohne", satz: tt(ohne.satz), danach: ungeprueft, ohne };   // jamais « der beste » à côté d'un trou que le moteur ne voit pas (josan.js)

@@ -4,7 +4,7 @@
 //  __tests__/werte-1226.test.js legt beide Rechnungen nebeneinander. Fehlt ein Teil der Lesung, gibt es keine Zahl und den Grund, nie eine Null.
 import { instrument } from '../leitstand/instrumente1226.js'
 import { berlinMinuten, berlinTeile } from '../../v2/kern/zeit.js'
-import { arbzgArbeitsMinuten } from '../../../lib/pauseRegel.js'
+import { ankunft, arbeitAb } from '../../einsatzsteuerung/besterPlan/anfahrtZeit1226.js'
 import { ichVonSeite } from '../direkt/ich.js'
 import { fkt } from './gefahr.js'
 
@@ -28,11 +28,10 @@ function streckeVon(Z) {
   }
   return (p, b) => { const k = p + '|' + b; return eigen.has(k) ? eigen.get(k) : gemessen.has(k) ? gemessen.get(k) : je.has(b) ? mitte(je.get(b)) : null }
 }
-const arbeitAb = (von, bis, an) => { const d = bis - von, rest = Math.max(0, d - Math.max(0, an - von)); return Math.min(arbzgArbeitsMinuten(rest), ...[361, 541, 600].filter((x) => x > rest && x <= d).map(arbzgArbeitsMinuten)) }
 /** Die Empfehlung ohne die Schichten, zu denen niemand mehr rechtzeitig käme. Fehlt eine Fahrzeit, wird nichts gestrichen. */
 function erreichbar(wahl, { jetzt, fahrMin, puffer }) {
   const zuSpaet = (s) => {
-    const l = L(s.bes).filter((q) => q.p >= 0).map((q) => { const m = q.fahrt ? q.fahrt.min : fahrMin(q.p, s.b); return m == null ? null : (m ? Math.max(jetzt, s.von - m - puffer) : Math.max(s.von, jetzt)) + m }); if (!l.length || l.includes(null)) return false
+    const l = L(s.bes).filter((q) => q.p >= 0).map((q) => { const m = (q.fahrt && q.fahrt.min) ?? fahrMin(q.p, s.b); return m == null ? null : ankunft(s.von, jetzt, m, puffer) }); if (!l.length || l.includes(null)) return false
     const an = Math.max(...l), ganz = arbeitAb(s.von, s.bis, s.beginn), pl = ganz > 0 ? s.min / ganz : 1; return Math.min(s.min, Math.round(pl * (an >= s.bis ? 0 : arbeitAb(s.von, s.bis, an)))) === 0
   }
   const da = wahl.filter((s) => !zuSpaet(s)); return da.length ? da : wahl

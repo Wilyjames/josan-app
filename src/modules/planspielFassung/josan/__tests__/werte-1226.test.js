@@ -42,6 +42,8 @@ const wieSeite = (b) => { const X = seite(b), k = X.KOSTEN.von(X.ANFAHRT.nurErre
 describe('Fristen, Mehrkosten, Erfahrung, Autopilot : die Zahl der Stadt', () => {
   it('Mehrkosten : jede Rechnung wie die Seite, auch mit Lücken, Bett, Standardpreis und einem Weg, der zu weit ist', () => {
     for (const kern of [KERN0, { ...KERN0, km: [], kmMatrix: [] }, { ...KERN0, standard: {}, nacht: [] }, { ...KERN0, tarif: { regel: 'km_satz', kmSatz: 0.3 } }, { ...KERN0, tarif: {} }, { ...KERN0, geldSicht: false }, { ...KERN0, km: [], naechste: { kern: { p: [0, 1, 2, 3], km: [['P2', 1, 90]], kmMatrix: [['P0', 0, 12]], nacht: [[0, 70]] } } }]) { const b = welt({ kern }); expect(kostenVon(woche.opt[0].wahl, b)).toEqual(wieSeite(b)) }
+    // so kommt es wirklich an : die Person trägt eine Fahrt ohne Fahrzeit ({ min: null }) ; dann zählt die Entfernung, wie auf der Seite
+    for (const min of [null, 0, 40, 900]) { const w = { ...woche, opt: [{ ...woche.opt[0], wahl: WAHL.map((x) => ({ ...x, bes: x.bes.map((q) => ({ ...q, fahrt: { min } })) })) }] }, b = welt({ woche: w }); expect(kostenVon(w.opt[0].wahl, b), String(min)).toEqual(wieSeite(b)); if (min == null) expect(kostenVon(w.opt[0].wahl, b).km).toBe(560) }
     const b = welt(); expect(kostenVon(woche.opt[0].wahl, b)).toMatchObject({ km: 560, ohneKm: 0, ohneBett: 1 })   // Ada zweimal 2 × 30 km, Bo mit Bett 220 km ; Cy käme erst nach dem Ende (700 km) : nicht gerechnet
   })
   it('Fristen : dieselbe Zahl für heute und für 7 Tage', () => {
