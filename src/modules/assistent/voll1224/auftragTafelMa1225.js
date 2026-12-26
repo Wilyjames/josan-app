@@ -65,7 +65,7 @@ export const MA_TAFEL = Object.freeze([
   ["ma_auto", W("brauch\\p{L}*|haben|bitte|nehmen|möchte|will"), W("auto|transporter|bus|firmenwagen|wagen|sprinter|kombi"), { frage: true, nie: W(`${NEIN}|${KAPUTT}|fahrer|foto|tank\\p{L}*|schlüssel|wer|wo|wann|welche\\p{L}*|unfall|werkstatt`), wenn: (w) => !!w.wannMa && !w.wer }, "Ich brauche {wannMa} ein Auto"],
   // Schäden : was genau, in den Worten der Person
   ["ma_unterkunft", W(`${KAPUTT}|nicht|nix|kein\\p{L}*|laut|stinkt|voll|andere[snr]?|wissen`), W(HAUS), { nie: W("baustelle|adresse|wann|wer|quittung|tankzettel|krankenhaus|hause|nach\\s+hause|frei|auszieh\\p{L}*") }, "In der Unterkunft gibt es ein Problem: {alles}"],
-  ["ma_panne", W(KAPUTT), W(AUTO), { nie: W("nicht\\s+mehr|repariert|wieder|unterkunft|wann|wer|tank|geld|komm\\p{L}*|bestell\\p{L}*") }, "Am Auto ist ein Schaden: {alles}"],
+  ["ma_panne", W(KAPUTT), W(AUTO), { nie: W("nicht\\s+mehr|repariert|wieder|unterkunft|wann|wer|tank|geld|euro|vorschuss|vorstreck\\p{L}*|vorschie\\p{L}*|leih\\p{L}*|komm\\p{L}*|bestell\\p{L}*") }, "Am Auto ist ein Schaden: {alles}"],
   ["ma_abweichung", W("meld\\p{L}*|eintragen|trag\\p{L}*|schreib\\p{L}*"), W("abweichung"), {}, "Melde eine Abweichung: {nachDing}", "Melde eine Abweichung"],
   ["ma_problem", W(`${KAPUTT}|nicht|kein\\p{L}*|niemand|steht|fehlt|fast|beinahe`), W(PLATZ), { nie: W("noch\\s+nicht|wann|wer|wo|wie|pause|auto|unterkunft|zimmer|plan|nachricht\\p{L}*|pünktlich|verpasst|bahnhof|komm\\p{L}*|ich\\s+(?:weiß|find\\p{L}*)|arbeit\\p{L}*|gearbeitet|strafzettel|parken|adresse"), wenn: (w) => !w.wer && !/^(?:sag|schreib)/u.test(w.k) }, "Problem auf der Baustelle: {alles}"],
   // Team, Bautagebuch, Aufgabe

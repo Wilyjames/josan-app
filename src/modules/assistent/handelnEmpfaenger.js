@@ -14,7 +14,7 @@ import { STUFE } from "../../lib/assistent/auftraege.js";
 import { ansichtenVon, darfSchreiben } from "../../lib/roles.js";
 import { isoWeek, isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
-import { tauschPlaetze } from "../../lib/assistent/planTausch.js";
+import { tauschPlaetze } from "../../lib/assistent/planTausch.js"; import { orteImSatz } from "./handelnBueroHilfe.js";
 import { anHaus } from "../../lib/assistent/kolonneSatz1224.js";
 import { satzAufDeutsch } from "../../lib/assistent/handelnSprachen.js";
 
@@ -76,6 +76,7 @@ function personenImSatzEinmal(satz, mitarbeiter) {
   for (const w of new Set(rest.trim().split(" ").filter((x) => x.length >= 3))) {
     let wer = liste.filter((m) => worte(m.name).includes(w));
     if (!wer.length && w.length >= 4 && w.endsWith("s")) wer = liste.filter((m) => worte(m.name).includes(w.slice(0, -1)));   // Z0 24.12 : le génitif, « Cleos Ausweis », « Brunos Betrag »
+    if (wer.length && new RegExp(` (?:als|im|zum|eine?[nmr]?|keine?[nmr]?) ${w} `, "u").test(rest)) wer = wer.filter((m) => worte(m.name)[0] === w);   // Z0 26.12 : « die Rechnung als Entwurf » meint nicht Piet Entwurf ; der Vorname (« mehr als Bruno ») bleibt
     if (wer.length === 1) dazu(wer[0]); else if (wer.length > 1) mehrdeutig.push(gross(w));
   }
   return { personen: aus, mehrdeutig: [...new Set(mehrdeutig)] };
@@ -159,6 +160,12 @@ const nein = (text) => ({ art: "empfaenger", stand: "verweigert", text });
  *  « Tausche Max und Erika am Montag » : les deux noms, la date écrite, et qui va où, AVANT le oui (planTausch.js écrit).
  *  « Kopiere die Woche … » : l'écran du plan a son geste, avec son contrôle et son retour ; Josan y mène au lieu d'offrir un oui qui échoue.
  */
+/** « tausch dario und falk am Mittwoch, dario modellingen, falk beispielhausen » : wer wohin soll, ist gesagt. → { Name : Baustelle } oder null (Z0 26.12 : die Karte schickte Dario nach Probeheim). */
+function zielJe(satz, namen, welt) {
+  const l = txt(satz).split(/[,;.]|\s+und\s+/iu).map(txt).filter(Boolean), aus = {};
+  for (const n of namen) { const teile = n.toLowerCase().split(/[\s-]+/u), s = l.find((x) => { const w = x.toLowerCase().split(/\s+/u), i = w.findIndex((y) => teile.includes(y)); return i >= 0 && i < 2 && w.length <= i + 5 && orteImSatz(w.slice(i + 1).join(" "), welt).length === 1; }); if (s) aus[n] = txt(orteImSatz(s, welt)[0]); }
+  return Object.keys(aus).length ? aus : null;
+}
 function planBefehl(befehl, satz, welt, jetzt) {
   const s0 = befehl.auftrag.schritte[0]; const was = /^(?:bitte\s+)?(?:kopier|duplizier)/iu.test(txt(satz)) ? "dupliziere" : s0 && s0.args && s0.args.was;   // « Kopiere … im Plan » : le mot « Plan » ne fait pas un « plane »
   if (was === "dupliziere") {
@@ -171,7 +178,7 @@ function planBefehl(befehl, satz, welt, jetzt) {
   const titel = "Im Plan tauschen"; const iso = tagIso(befehl.lesart && befehl.lesart.zeit, welt, jetzt);
   const fehlt = [...(personen.length !== 2 || mehrdeutig.length ? ["tausch_namen"] : []), ...(!iso ? ["zeit"] : [])];
   if (fehlt.length) return { ...befehl, auftrag: null, titel, fehlt };
-  const namen = personen.map((p) => p.name); const args = { was, personen: namen, iso, person: namen.join(" und "), ort: null, zeit: { datum: { jahr: Number(iso.slice(0, 4)), monat: Number(iso.slice(5, 7)), tag: Number(iso.slice(8, 10)) } }, funktion: null };
+  const namen = personen.map((p) => p.name), ziel = zielJe(satz, namen, welt); const args = { was, personen: namen, ...(ziel ? { ziel } : {}), iso, person: namen.join(" und "), ort: null, zeit: { datum: { jahr: Number(iso.slice(0, 4)), monat: Number(iso.slice(5, 7)), tag: Number(iso.slice(8, 10)) } }, funktion: null };
   const r = tauschPlaetze({ weeks: wochenVon(welt), args, stammdaten: sd });
   const wohin = r.ok ? [[r.a.name, r.pb], [r.b.name, r.pa]].map(([n, p]) => `${n}: ${p.baustelle} (${txt(p.z.funktion) || "ohne Funktion"})`) : [];
   return { ...befehl, titel, gruppe: { art: GRUPPE.TAUSCH, args }, wartetAufJa: true, blockiert: true, entwurf: { art: "schicht", zeilen: [["Person", namen.join(" und ")], ["Wann", anzeigeTag(iso)]] }, pruefungen: [{ art: "tausch", stand: "offen", laeuft: true, text: "Der Tausch wird geprüft …" }],
