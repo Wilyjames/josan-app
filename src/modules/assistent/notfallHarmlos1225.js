@@ -38,7 +38,7 @@ const DING = "(?:helme?|\\w*leuchten?|\\w*lampen?|\\w*karten?|handy|telefon|\\w*
 const AUFTRAG = teile([
   "(?:ubung|probe|schulung|test)\\w*\\s+(?:\\w+\\s+){0,3}(?:notruf|unfall|rettung|feuer|brand)\\w*",
   "(?:drucker|rechner|computer|laptop|tablet|handy|app|programm|system|server|excel|seite)\\s+(?:\\w+\\s+){0,3}(?:ab)?gesturzt", "(?:mit\\s+\\w+\\s+(?:ideen|planen|fragen|wunschen|papier\\w*)\\s+(?:\\w+\\s+)?uberfahren|uberfahren\\s+mit\\s+(?:\\w+\\s+)?(?:ideen|planen|fragen|wunschen|papier\\w*))", "(?:spind|schrank|schloss|tor|tur|koffer|fenster|deckel|klappe)\\s+(?:geht|gehd|get)\\s+(?:\\w+\\s+)?(?:nicht|net|ned|nit|nich)\\s+(?:mehr\\s+)?(?:auf|zu)",
-  "(?:mir\\s+|uns\\s+)?brennt\\s+(?:mir\\s+)?(?:die\\s+|eine\\s+|so\\s+)*(?:frage|sache|thema)(?:\\s+unter\\s+den\\s+nageln)?", "(?:unter|auf)\\s+(?:den\\s+nageln|der\\s+seele)\\s+brennt", "\\w*(?:kaffeemaschine|schublade|fach|schloss|reissverschluss)\\s+(?:im\\s+\\w+\\s+)?(?:ist\\s+|is\\s+)?(?:ein|ver)?ge?klemmt",   // MA-3 26.12
+  "(?:mir\\s+|uns\\s+)?brennt\\s+(?:mir\\s+)?(?:die\\s+|eine\\s+|so\\s+)*(?:frage|sache|thema)(?:\\s+unter\\s+den\\s+nageln)?", "(?:unter|auf)\\s+(?:den\\s+nageln|der\\s+seele)\\s+brennt",   // MA-3 26.12
   "nebel\\w*\\s+(?:\\w+\\s+){0,4}(?:sieht|seh|sehe|sehen|sieh)\\s+(?:\\w+\\s+){0,2}(?:nix|nichts|kaum|nimmer)(?:\\s+(?:mehr|was))?",   // MA-3 26.12 : Nebel nimmt die Sicht, kein Auge ist verletzt
   "(?:die\\s+)?kupplung(?:\\s+(?:vom|von|am|im)\\s+\\w+(?:\\s+\\w+)?)?\\s+rutscht\\w*(?:\\s+durch)?", "brennt\\s+(?:\\w+\\s+){0,4}(?:\\w*lamp\\w*|\\w*licht\\w*|\\w*leuchte\\w*)", "qualmt?\\s+aus\\s+der\\s+haube(?=.{0,60}\\bpanne\\w*)",
   "(?:\\w*(?:abreise|anreise|start|termin|beginn|ende|sperrpause|frist|baustelle|schicht)\\w*\\s+(?:\\w+\\s+){0,4})rutsch\\w*(?:\\s+(?:am|im)\\s+\\w+)?(?=\\s+(?:auf\\s+(?:den|die|das)?\\s*(?:\\d|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|kw|\\w+ber|januar|februar|marz)|um\\s+\\w+\\s+(?:stunde|tag|woche|minute)|nach\\s+(?:hinten|vorn)))", "wir\\s+rutschen\\s+mit",
@@ -50,6 +50,8 @@ const AUFTRAG = teile([
   "(?:fast|beinah\\w*)\\s+(?:gesturzt|hingefallen|gefallen|umgeknickt|ausgerutscht)", "(?:die\\s+)?ganze\\s+nacht\\s+gebrochen(?:\\s+und\\s+steht\\s+(?:heute\\s+)?nicht\\s+auf)?", "fieber\\s+ist\\s+weg", "(?:sanitater|arzt|notarzt|retter|rettung)\\w*\\s+(?:soll\\w*|kann|konnen)\\s+(?:\\w+\\s+){0,6}erreichen", "gschafft\\s+(?:hend|hen|hand)", "(?:hot|hat)\\s+s?\\s*gsagt",
   "falls\\s+(?:\\w+\\s+){1,6}(?:umkippt|passiert|verletzt)(?=.{0,60}\\b(?:erreich\\w*|anruf\\w*|speicher\\w*)\\b)", "(?:notfall\\W+(?:\\w+\\s+){0,3}getankt|getankt\\W+(?:war\\s+)?(?:ein\\s+)?notfall)", "not\\s+fall\\s?(?:partner|kontakt|nummer|person)\\w*", "brand\\s+schutz",
 ]);
+/** Das Schloss klemmt : harmlos. Steht ein Körperteil im Satz (« mit dem Finger im Türschloss eingeklemmt »), bleibt es ein Unfall (A4 26.12). */
+const KLEMMT_NUR = teile(["\\w*(?:kaffeemaschine|schublade|fach|schloss|reissverschluss)\\s+(?:im\\s+\\w+\\s+)?(?:ist\\s+|is\\s+)?(?:ein|ver)?(?:ge?)?klemmt"]), KOERPERTEIL = /(?:^|\s)(?:finger\w*|daumen|handen?|hande|hand|pfote\w*|flossen?|arme?n?|ellbogen|fuss|fusse\w*|zehe?n?|beine?n?|knie|kopf|nase|haare?n?|haut)(?!\w)/u;
 const FREMD_AUFTRAG = teile(["not\\s+fall\\s?(?:partner|kontakt|nummer|person)\\w*", "vor\\s+fall", "brand\\s+schutz"]);
 /** Kölsch « dä Piet singe Schein, donn dat enndrage » : « singe » ist « sein », kein rumänisches « sânge » (Blut). */
 const KOELSCH = /(?:^|\s)(?:da|dat|donn|et|hat|es|us|zo|ens)\s/u, SINGE = /(^|\s)sing(?:e|em|en|er)(?=\s|$)/gu;
@@ -57,4 +59,4 @@ const KOELSCH = /(?:^|\s)(?:da|dat|donn|et|hat|es|us|zo|ens)\s/u, SINGE = /(^|\s
 export const beimArzt = (f) => /\b(?:laut\s+arzt|arzt\s+sagt|vom\s+arzt|krank\s?geschrieben)\b|\bfallt\s+(?:\w+\s+){0,2}bis\s+(?:\w+\s+){1,3}aus\b/u.test(f);
 const ohne = (f, L) => L.reduce((s, re) => s.replace(re, "$1 "), f).replace(/\s+/gu, " ").trim();
 /** « … und hat Arvid am Kopf getroffen » : bleibt nur der zweite Teil, so ist « und hat … » keine Frage. */
-export const ohneHarmlos = (f) => { const x = ohne(ohne(f, DE), AUFTRAG); return x === f ? f : x.replace(/^(?:und|aber|da)\s+(?=(?:hat|hot|ist|is)\s)/u, "es "); }, ohneHarmlosFremd = (f) => ohne(ohne(KOELSCH.test(f) ? f.replace(SINGE, "$1sein") : f, FREMD), FREMD_AUFTRAG);
+export const ohneHarmlos = (f) => { const x = ohne(ohne(KOERPERTEIL.test(f) ? f : ohne(f, KLEMMT_NUR), DE), AUFTRAG); return x === f ? f : x.replace(/^(?:und|aber|da)\s+(?=(?:hat|hot|ist|is)\s)/u, "es "); }, ohneHarmlosFremd = (f) => ohne(ohne(KOELSCH.test(f) ? f.replace(SINGE, "$1sein") : f, FREMD), FREMD_AUFTRAG);
