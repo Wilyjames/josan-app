@@ -85,13 +85,15 @@ export function dossierInHand(faden, gemerkt = null) {
   const aus = (x) => (x && x.f && x.f.dossier ? dossierRein(x.f.dossier) : x && x.f && x.f.loesen ? dossierOeffnen({ art: x.f.loesen.ursache, titel: txt(((x.f.saetze || [])[0] || {}).text), dinge: x.f.loesen.dinge, loesungen: x.f.loesen.haupt ? [{ ...x.f.loesen.haupt, beste: true }] : [] }) : null);
   return aus(L(faden).at(-1)) || (gemerkt && dossierRein(gemerkt)) || [...L(faden).slice(-4)].reverse().map(aus).find(Boolean) || null;
 }
+const druckSatz = (r) => (r.beweis && r.beweis.stand !== "liest" ? r.beweis.satz : r.beweis ? "Ich lese gerade nach." : `${txt(r.text).replace(/[.\s]+$/u, "")}. Nachgelesen habe ich das nicht.`);
+const punkt = (t) => (/[.!?…]$/u.test(t) ? t : `${t}.`);
 /** SMART-1 26.12 (Concept 2, n° 10) : was nach dem Druck in der Quelle nachgelesen wurde, hier, in Smart oder in der Stadt. Vorher sagte Wily nach einem Druck « Nein, das ist noch offen » : das Dossier in der Hand kennt den Druck nicht.
  *  → null (nichts gedrückt : das Dossier selbst antwortet) | { kopf, mehr }. Der Satz ist der des Beweises (« Person eingeteilt · geprüft. Fahrt fehlt noch. »), kein zweites Urteil. */
 export function druckStand(d, alle, gedrueckt) {
   const id = (u, x) => wiederId(u, x), mein = new Set(alle.map((x) => id(d.art, x.id))), je = new Map();
   for (const g of L(gedrueckt)) { if (!g || !g.stand || g.stand.zurueckgenommen) continue; const ok = new Set(L(g.stand.getan).map(String)); for (const x of L(g.ids)) if (ok.has(String(x)) && mein.has(id(g.ursache, x))) je.set(id(g.ursache, x), g.stand); }
   if (!je.size) return null; const rest = alle.filter((x) => !je.has(id(d.art, x.id))), b = [...new Set(je.values())];
-  const satz = (r) => (r.beweis && r.beweis.stand !== "liest" ? r.beweis.satz : r.beweis ? "Ich lese gerade nach." : `${txt(r.text).replace(/[.\s]+$/u, "")}. Nachgelesen habe ich das nicht.`), saetze = [...new Set(b.map(satz))], ganz = !rest.length && b.every((r) => r.beweis && r.beweis.stand === "geprueft" && !r.beweis.rest);
+  const saetze = [...new Set(b.map(druckSatz))], ganz = !rest.length && b.every((r) => r.beweis && r.beweis.stand === "geprueft" && !r.beweis.rest);
   return { kopf: ganz ? STAND.geprueft : rest.length ? `${je.size} von ${alle.length} Sachen sind angestoßen.` : b.some((r) => r.beweis && r.beweis.stand === "offen") ? STAND.offen : "Noch nicht ganz.", mehr: [...saetze.slice(0, 4).map((s) => (/[.!?…]$/u.test(s) ? s : `${s}.`)), ...rest.slice(0, 4).map((x) => `Noch offen: ${wort(x) || d.titel}.`), rest.length > 4 ? `Und ${rest.length - 4} weitere.` : ""] };
 }
 /** `null` : keine Frage zum Dossier, oder dazu weiß ein anderer Leser mehr. { f } · { satz } : die Frage, die der Plan schon beantwortet. dienst(d) : wer es in der Hand hat, in Worten. */
@@ -124,6 +126,17 @@ function ohneDossier(q, faden) {
   if (/^was\s+fehlt(?:\s+(?:noch|denn|heute))*$/iu.test(k)) return { satz: "Was ist heute wichtig?" };
   return SPAETER.test(k) || /^(?:und\s+)?weiter$/iu.test(k) ? { f: F(SPAETER.test(k) ? "Gut. Es wartet gerade nichts auf dein Ja." : "Es wartet gerade nichts. Frag mich, was heute bei dir liegt.", { chips: [chip("Was ist heute wichtig?")] }) } : null;
 }
+/** SMART-1 26.12 : « Ist das erledigt? » gleich nach einem Druck, ohne Dossier (ein Fenster der Stadt) : gemeint ist der letzte Druck. Vorher bot Wily drei fremde Fragen an.
+ *  Nur, wenn seitdem nichts anderes gesagt oder geöffnet wurde, höchstens eine halbe Stunde. */
+export function letzterDruck(q, { faden = [], jetzt = new Date(), dossier = null, gedrueckt = [] } = {}) {
+  const m = fragtDossier(q); if (!m || m.art !== "stand" || m.tag) return null; const p = L(gedrueckt).filter((x) => x && x.am && x.stand && !x.stand.zurueckgenommen).sort((a, b) => b.am - a.am)[0]; if (!p || jetzt.getTime() - p.am > 18e5) return null;
+  const x = L(faden).filter((y) => y && !y.briefing).at(-1), ms = (t) => { const n = Date.parse(t || ""); return Number.isNaN(n) ? 0 : n; }; if ((x && ms(x.zeit) > p.am && !(x.f && x.f.druck === p.am)) || (dossier && (ms(dossier.gelesenAm) > p.am || L(dossier.dinge).some((d) => L(p.ids).includes(String(d.id)))))) return null;
+  const r = p.stand, offen = L(r.nicht), b = r.beweis, ganz = !offen.length && b && b.stand === "geprueft" && !b.rest, was = txt(r.text);
+  return { f: F(ganz ? STAND.geprueft : b && b.stand === "offen" ? STAND.offen : "Noch nicht ganz.", { mehr: [...new Set([was && punkt(was), b ? punkt(druckSatz(r)) : "Nachgelesen habe ich das nicht.", offen.length ? `${offen.length === 1 ? "Eine Sache ist" : `${offen.length} Sachen sind`} noch offen.` : ""])], druck: p.am }) };
+}
 const meineDrucke = () => { try { return gedrucktVon(werJetzt()); } catch { return []; } };
 /** Alles zusammen, für unterwegs.js : null | { f, spaeter? } | { satz }. */
-export function dossierSagt(q, { faden = [], jetzt = new Date(), dossier = undefined, dienst = null, gedrueckt = undefined } = {}) { return dossierWort(q, faden) || dossierFrage(q, fragtDossier(q) ? dossierInHand(faden, dossier === undefined ? gemerkt(jetzt) : dossier) : null, { jetzt, dienst, gedrueckt: gedrueckt === undefined ? meineDrucke() : gedrueckt }) || ohneDossier(q, faden); }
+export function dossierSagt(q, { faden = [], jetzt = new Date(), dossier = undefined, dienst = null, gedrueckt = undefined } = {}) {
+  const w = dossierWort(q, faden); if (w) return w; const d = fragtDossier(q) ? dossierInHand(faden, dossier === undefined ? gemerkt(jetzt) : dossier) : null, g = gedrueckt === undefined ? meineDrucke() : gedrueckt;
+  return letzterDruck(q, { faden, jetzt, dossier: d, gedrueckt: g }) || dossierFrage(q, d, { jetzt, dienst, gedrueckt: g }) || ohneDossier(q, faden);
+}
