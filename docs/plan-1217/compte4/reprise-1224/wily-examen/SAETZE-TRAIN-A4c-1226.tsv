@@ -1,0 +1,426 @@
+g:fg_abholen	A4	Piet nimmt Oda an der Tankstelle auf
+g:fg_abholen	A4	Lasse steigt bei Joris in Hanau zu, trag das als Abholung ein
+g:fg_abholen	A4	der Nico wohnt an der Strecke, Hanno soll am Mittwoch bei ihm halten und ihn mitbringen
+g:fg_abholen	A4	Kira wartet um halb fünf vorm Bäcker, Falk hält da kurz
+g:fg_abholen	A4	Zustieg Mila: Parkplatz Hanau, Fahrer Enno
+g:fg_abholen	A4	äh der jaro steht dann am kreisel und der max nimmt ihn da auf
+g:fg_abholen	A4	Gesa holt morgen früh erst Nico und dann Lasse
+g:fg_abholen	A4	Bruno fährt bei Kira vorbei, die steigt dann ein
+g:fg_abholen	A4	Trag bei Hannos Tour einen Halt für Oda ein
+g:fg_abholen	A4	unterwegs noch den Falk aufnehmen, Fahrer ist Jaro
+g:fg_abholen	A4	der Lasse muss am Freitag eingsammelt werdn, macht der Hanno
+g:fg_abholen	A4	Mia bitte vom Bahnhof mitbringen, Tom fährt
+g:fg_abholen	A4	dr Enno soll dr Kira onderwegs aufgabla
+g:fg_abholen	A4	Max macht einen Umweg für Oda, sie steigt an der Kirche zu
+g:fg_abholen	A4	kannst du eintragen dass die gesa den nico daheim abholt so um fünf
+g:fg_abholen	A4	Zwischenstopp für Mila bei der Fahrt von Joris
+g:fg_abholen	A4	wenn der Hanno eh durch Fulda kommt, soll er dort den Jaro reinsetzen
+g:fg_abholen	A4	Joris pickt Falk auf, Sonntag
+g:fg_abholen	A4	Oda soll bei Tom unterwegs zusteigen
+g:fg_wagen	A4	die Fahrt nach Hanau machen wir mit dem Bus 2
+g:fg_wagen	A4	Nimm für die Tour von Kira den anderen Kombi
+g:fg_wagen	A4	Hannos Fahrt am Freitag läuft mit dem Sprinter
+g:fg_wagen	A4	statt Kombi 1 fährt die Gruppe nach Kassel mit Bus 4
+g:fg_wagen	A4	Fahrgemeinschaft Fulda: Wagen ist der Kastenwagen 3
+g:fg_wagen	A4	die Leute um Nico kriegen für die Fahrt den großen Bus
+g:fg_wagen	A4	anderer Wagen für die Fahrt nach Köln, nämlich Bus 1
+g:fg_wagen	A4	äh für die tour morgen nach hanau da nehmen die den kombi zwo
+g:fg_wagen	A4	Setz bei der Mitfahrt nach Kassel den Sprinter als Fahrzeug ein
+g:fg_wagen	A4	Der Kombi 4 ist zu klein für Lasses Tour, gib der Fahrt den Bus 3
+g:fg_wagen	A4	die von Gesa ihre Tour, da soll der Kastenwagen hin
+g:fg_wagen	A4	Wechsel das Auto bei der Fahrgemeinschaft nach Fulda auf Kombi 5
+g:fg_wagen	A4	Mit welchem Wagen die Kasseler fahren steht fest: Bus 2, trag ein
+g:fg_wagen	A4	fir die Tour uff Köln nemme mer dr Bus
+g:fg_wagen	A4	Montagsfahrt Hanau mit Sprinter 1
+g:fg_wagen	A4	Trag bei Falks Mitfahrern das Auto ein, Kombi 2
+g:fg_wagen	A4	der Bus 3 steht beim TÜV, die Tour nach Fulda soll derweil Bus 1 nehmen
+g:fg_wagen	A4	Fahrt am Samstag, da ist jetzt ein anderes Fahrzeug dran: Kombi 1
+g:fg_mitnehmen	A4	Such für Nico einen Platz in einem Auto nach Hanau
+g:fg_mitnehmen	A4	Bei wem könnte Mila am Freitag mitfahren? Setz sie dazu
+g:fg_mitnehmen	A4	Kira hat keinen Wagen, finde ihr eine Mitfahrt nach Kassel
+g:fg_mitnehmen	A4	wer kann Lasse mitnehmen nach Fulda, such mal
+g:fg_mitnehmen	A4	äh der falk kommt nicht hin morgen kannst du ihm ne mitfahrgelegenheit suchen
+g:fg_mitnehmen	A4	Hanno braucht eine Mitfahrgelegenheit für Donnerstag
+g:fg_mitnehmen	A4	Finde ein Auto mit freiem Sitz für Oda
+g:fg_mitnehmen	A4	der Jaro steht ohne Fahrer da, such ihm jemanden
+g:fg_mitnehmen	A4	Mitfahrt gesucht: Gesa, Köln, Mittwoch
+g:fg_mitnehmen	A4	s Kira hot koi Auto, such ra oin wo se mitnemmt
+g:fg_mitnehmen	A4	Tom muss am Sonntag zur Schicht und hat kein Auto, organisier ihm eine Mitfahrt
+g:fg_mitnehmen	A4	Bring Mia bei irgendwem im Auto unter
+g:fg_mitnehmen	A4	Lasse kommt allein nicht nach Hanau, wer fährt eh hin und hat Platz? bitte zuordnen
+g:fg_mitnehmen	A4	Mitfahrplatz für Nico suchen
+g:fg_mitnehmen	A4	Mein Kollege Falk hat den Bus verpasst, schau dass ihn wer mitnimmt
+g:fg_mitnehmen	A4	kannste für den enno wen auftreiben der ihn mitnimmt am montag
+g:fg_mitnehmen	A4	Für Oda fehlt noch ein Fahrer, such einen
+g:besatzung	A4	Schreib allen auf der Baustelle Hanau, dass das Tor heute zu bleibt
+g:besatzung	A4	Sag der Mannschaft in Kassel: Treffen am Container
+g:besatzung	A4	die Schicht in Fulda soll wissen, dass es glatt ist
+g:besatzung	A4	Nachricht an alle, die heute in Köln arbeiten: Warnweste an
+g:besatzung	A4	Gib der Kolonne von Kira weiter, dass später angefangen wird
+g:besatzung	A4	an die truppe von hanno äh parken nur hinten
+g:besatzung	A4	Teil den Eingeteilten von Freitag mit, dass der Zug eher kommt
+g:besatzung	A4	Alle in Kleinfelde kurz informieren, Funkkanal ist jetzt drei
+g:besatzung	A4	schreib der Besatzung von heute Nacht, dass der Strom weg ist
+g:besatzung	A4	De Leit in Hanau sagst, dass d Pause später is
+g:besatzung	A4	Info an die Leute, die mit Nico auf Schicht sind: Schlüssel liegt im Kasten
+g:besatzung	A4	Schick der ganzen Gruppe auf der Baustelle Fulda: Regenzeug mitbringen
+g:besatzung	A4	Unsere Leute vor Ort in Kassel müssen erfahren, dass Gleis 2 wieder frei ist
+g:besatzung	A4	Mannschaft Köln: bitte Listen ausfüllen, schick das raus
+g:besatzung	A4	Joris' Leute sollen Handschuhe anziehen, schreib ihnen
+g:besatzung	A4	kannst du alle die morgen auf der baustelle stehen anschreiben dass die einfahrt gesperrt ist
+nachricht-senden	A4	Schreib Kira, dass das Tor offen ist
+nachricht-senden	A4	Sag dem Hanno, er soll mich anrufen
+nachricht-senden	A4	Nachricht an Nico: Schlüssel liegt im Kasten
+nachricht-senden	A4	schick der Gesa kurz, dass Falk später kommt
+g:pj_feld	A4	Projekt Hanau endet erst am 15. Mai, ändere das
+g:pj_feld	A4	Bei Projekt Vier stimmt der Kunde nicht, richtig ist Musterbahn
+g:pj_feld	A4	Setz den Beginn von Übung Vier auf den 3. Februar
+g:pj_feld	A4	Projekt Fünf bekommt ein neues Enddatum: 30.6.
+g:pj_feld	A4	Ansprechpartner bei Projekt Vier ist jetzt Falk
+g:pj_feld	A4	projekt vier anfang erster märz
+g:pj_feld	A4	äh beim projekt fünf da is der auftraggeber falsch das is gleisbau muster
+g:pj_feld	A4	Trag bei Projekt Kassel als Projektleiterin Gesa ein
+g:pj_feld	A4	Der Projektname von Übung Fünf soll Nordkurve heißen
+g:pj_feld	A4	Das Ende vom Projekt Hanau rückt auf Ende September
+g:pj_feld	A4	Projekt Vier: Startdatum korrigieren auf 12.1.
+g:pj_feld	A4	's Projekt Fünf hot an andera Kunda, schreib FWD nei
+g:pj_feld	A4	Im Projekt Kassel den Kunden auf FWD ändern
+g:pj_feld	A4	Laufzeitende Projekt Vier im System anpassen, 31. Oktober
+g:pj_feld	A4	Projektleiter wechselt bei Übung Vier, neu ist Hanno
+g:pj_notiz	A4	Projekt Vier: Rechnung geht immer zum Quartalsende raus, bitte notieren
+g:pj_notiz	A4	Schreib zum Projekt Hanau auf, dass der Kunde nur vormittags erreichbar ist
+g:pj_notiz	A4	Notiz Übung Fünf: Zufahrt nur mit Ausweis
+g:pj_notiz	A4	Halt bei Projekt Kassel fest, dass zwei Sperrpausen gewünscht sind
+g:pj_notiz	A4	zu projekt vier merken der herr will alles per mail
+g:pj_notiz	A4	Vermerk im Projekt Fünf, die Pläne kommen später
+g:pj_notiz	A4	Projekt Hanau: am 4.2. war Begehung mit dem Kunden, als Notiz ablegen
+g:pj_notiz	A4	äh schreib mal rein bei übung vier dass der ansprechpartner im urlaub ist
+g:pj_notiz	A4	Beim Projekt Kassel dazuschreiben: Abrechnung nach Stunden
+g:pj_notiz	A4	Merkzettel für Projekt Vier: Lärmschutz beachten
+g:pj_notiz	A4	Projekt Fünf, neue Notiz: Angebot wurde mündlich zugesagt
+g:pj_notiz	A4	notier beim Projekt Hanau: Gespräch am 9.3. lief gut
+g:kundentermin	A4	Mach mit dem Kunden Musterbahn einen Termin am 9.3. um zehn
+g:kundentermin	A4	Termin mit FWD am Donnerstag vorbereiten
+g:pj_baustelle	A4	Nimm die Baustelle Hanau in Projekt Vier auf
+g:pj_baustelle	A4	Kassel gehört ab jetzt zum Projekt Fünf
+g:pj_baustelle	A4	Projekt Vier hat noch einen Ort: Fulda
+g:pj_baustelle	A4	Bei Übung Vier fehlt die Baustelle Köln, ergänz sie
+g:pj_baustelle	A4	Ordne Kleinfelde dem Projekt Fünf zu
+g:pj_baustelle	A4	fulda läuft unter projekt vier trag das ein
+g:pj_baustelle	A4	Zweite Baustelle für Projekt Hanau ist der Mustertal Tunnel
+g:pj_baustelle	A4	äh die baustelle in köln die muss noch zum projekt fünf dazu
+g:pj_baustelle	A4	Verknüpf Bad Muster mit Projekt Vier
+g:pj_baustelle	A4	Projekt Fünf umfasst jetzt auch den Bahnhof in Kassel
+g:pj_baustelle	A4	Hanau kommt als weiterer Ort in Übung Fünf rein
+g:pj_baustelle	A4	Die Kleinfelder Baustelle bitte bei Projekt Kassel einsortieren
+g:pj_baustelle	A4	Neuer Einsatzort im Projekt Vier, nämlich Köln
+g:pj_baustelle	A4	D'Baustell en Fulda ghert zom Projekt Vier
+g:auftrag_projekt	A4	Auftrag A-7001 gehört zu Projekt Vier
+g:auftrag_projekt	A4	Häng A-7002 an Übung Fünf
+g:auftrag_projekt	A4	Buch den Auftrag A-7003 künftig auf Projekt Hanau
+g:auftrag_projekt	A4	der A-7004 ist beim falschen Projekt, der muss zu Kassel
+g:auftrag_projekt	A4	Ordne den Auftrag A-7005 dem Projekt Fünf zu
+g:auftrag_projekt	A4	äh auftrag siebentausendsechs der läuft über projekt vier
+g:auftrag_projekt	A4	A-7007 unter Projekt Hanau führen
+g:auftrag_projekt	A4	Verschieb Auftrag A-7008 von Projekt Vier nach Projekt Fünf
+g:auftrag_projekt	A4	Auf welches Projekt A-7009 geht, ist klar: Übung Vier, trag ein
+g:auftrag_projekt	A4	A-7010 → Projekt Kassel
+g:auftrag_projekt	A4	Kunde möchte A-7001 auf Projekt Fünf haben, stell um
+g:auftrag_projekt	A4	Leg den Auftrag A-7002 zum Projekt Hanau dazu
+g:projektab	A4	Projekt Vier ist abgeschlossen
+g:projektab	A4	Schließ das Projekt Hanau ab
+g:projektab	A4	Mit Übung Fünf sind wir fertig, mach das Projekt zu
+g:projektab	A4	Projekt Kassel kann beendet werden
+g:projektab	A4	bei projekt vier is alles durch kannst zumachen
+g:projektab	A4	Unter Projekt Fünf ziehen wir den Schlussstrich
+g:projektab	A4	Projekt Hanau: erledigt, abschließen
+g:projektab	A4	Der Kunde hat alles abgenommen, beende Übung Vier
+g:projektab	A4	's Projekt Kassel isch rom, mach's zu
+g:projektab	A4	äh das projekt fünf das ist jetzt vorbei das kannst du schließen
+g:baustelle_adresse	A4	Adresse der Baustelle Hanau ist Lindenweg 4
+g:baustelle_adresse	A4	Trag für die Baustelle Kassel Hafenstraße 9 als Anschrift ein
+g:baustelle_adresse	A4	Zufahrt nach Fulda geht jetzt über Birkenweg 2, ändere die Adresse
+g:baustelle_adresse	A4	bei köln stimmt die straße nicht das ist der ahornweg 17
+g:baustelle_adresse	A4	Kleinfelde: neue Anschrift Bahnhofstraße 3
+g:baustelle_adresse	A4	Hinterleg bei Hanau die Adresse Am Damm 11
+g:baustelle_adresse	A4	Die Baustelle Fulda findet keiner, richtige Straße ist Kieselweg 8
+g:baustelle_adresse	A4	äh für die baustelle in kassel gib mal ein gartenstraße zwölf
+g:baustelle_adresse	A4	Baustellenadresse Köln korrigieren, Hausnummer 21
+g:baustelle_adresse	A4	Bad Muster liegt in der Schulstraße 6, bitte speichern
+g:baustelle_adresse	A4	Navi schickt alle falsch, setz für Kleinfelde Sandweg 1
+g:fg_adresse	A4	Schick Kira die Adresse von der Baustelle Hanau
+g:fg_adresse	A4	Hanno braucht für die Fahrt die Anschrift von Kassel
+g:fg_adresse	A4	Wo muss Nico hin? Schick ihm die Straße in Fulda aufs Handy
+g:fg_adresse	A4	Fahrer nach Köln, Adresse bitte an alle
+g:fg_adresse	A4	Allen im Bus 2 die Zieladresse schicken
+g:fg_adresse	A4	gesa fährt morgen nach kleinfelde schick ihr mal wo das ist
+g:fg_adresse	A4	Der Falk hat kein Ziel im Navi, gib ihm die Baustellenadresse
+g:fg_adresse	A4	äh der jaro fragt nach der straße in hanau schick die ihm
+g:fg_adresse	A4	Zieladresse Fulda an den Fahrer Lasse
+g:fg_adresse	A4	Damit Mila morgen hinfindet, sende ihr die Anschrift der Baustelle
+g:uk_adresse	A4	Schick Kira die Adresse von der Pension Linde
+g:uk_adresse	A4	Nico weiß nicht, wo er schläft, schick ihm die Anschrift vom Haus Birke
+g:fg_versatz	A4	Fahrt nach Hanau zwanzig Minuten früher
+g:fg_versatz	A4	Die Tour nach Kassel startet am Freitag eine Stunde später
+g:fg_versatz	A4	Kiras Auto fährt erst um sieben los
+g:fg_versatz	A4	Verschieb die Abfahrt nach Fulda um eine halbe Stunde nach hinten
+g:fg_versatz	A4	abfahrt köln 10 minuten eher
+g:fg_versatz	A4	Wir fahren morgen später los nach Hanau, erst 5:45
+g:fg_versatz	A4	äh die fahrt von hanno die geht ne viertelstunde früher
+g:fg_versatz	A4	Bus 2 rollt am Sonntag eine Stunde eher vom Hof
+g:fg_versatz	A4	Losfahren nach Kleinfelde verschieben auf 4:30
+g:fg_versatz	A4	Wegen Glatteis fahren alle eine halbe Stunde früher
+g:fg_versatz	A4	De Fahrt noch Kassel goht a Stond spädr los
+g:fg_versatz	A4	Fahrgemeinschaft Fulda: Abfahrt plus 15 Minuten
+g:po_versatz	A4	Posten in Hanau fängt am Freitag eine Stunde später an
+g:po_versatz	A4	Schichtbeginn Kassel auf 7 Uhr verschieben
+g:fg_angaben	A4	Treffpunkt für die Fahrt nach Hanau ist der Bauhof
+g:fg_angaben	A4	Die Fahrt nach Kassel startet an der Halle um 4:50
+g:fg_angaben	A4	Trag bei Kiras Tour ein: Treffen am Parkplatz Süd
+g:fg_angaben	A4	Fulda-Fahrt: Abfahrt 5:10, Treffpunkt Tankstelle
+g:fg_angaben	A4	tour köln treffen am lager
+g:fg_angaben	A4	Bei Hannos Fahrgemeinschaft fehlt die Uhrzeit, es sind fünf Uhr zwanzig
+g:fg_angaben	A4	Als Abfahrtsort nach Kleinfelde den Bahnhof Muster eintragen
+g:fg_angaben	A4	äh für die montagsfahrt da treffen die sich am hof um vier uhr vierzig
+g:fg_angaben	A4	Gesas Wagen: Start am Büro
+g:fg_angaben	A4	Die Hanauer sammeln sich an der Ampel, schreib das in die Fahrt
+g:uk_vertrag_bis	A4	Mietvertrag Pension Linde läuft bis 30. Juni
+g:uk_vertrag_bis	A4	Haus Birke haben wir bis Ende Oktober
+g:uk_vertrag_bis	A4	Vertrag für Haus Ahorn geht jetzt bis 31.3.2028
+g:uk_vertrag_bis	A4	Wir dürfen in der Wohnung Modell bis Sommer 2027 bleiben, trag das Vertragsende ein
+g:uk_vertrag_bis	A4	Haus Rose: Vertrag verlängert bis 15. August
+g:uk_vertrag_bis	A4	der vermieter vom haus birke sagt bis ende mai is ok schreib das vertragsende rein
+g:uk_vertrag_bis	A4	Vertragslaufzeit Pension Linde auf Ende Dezember setzen
+g:uk_vertrag_bis	A4	äh haus ahorn der vertrag der geht bis zum ersten april
+g:uk_vertrag_bis	A4	Neues Vertragsende Haus Muster: 28. Februar
+g:uk_vertrag_bis	A4	Die Miete für Haus Rose ist bis November fest zugesagt, so lange läuft der Vertrag
+g:uk_vertrag_ende	A4	Haus Birke kündigen zum 30. Juni
+g:uk_vertrag_ende	A4	Wir geben die Pension Linde Ende Mai ab
+g:uk_vertrag_ende	A4	Kündig den Mietvertrag vom Haus Ahorn
+g:uk_vertrag_ende	A4	Haus Rose brauchen wir ab August nicht mehr, Vertrag beenden
+g:uk_vertrag_ende	A4	die wohnung modell geben wir auf zum monatsende
+g:uk_vertrag_ende	A4	Mietverhältnis Haus Muster auflösen, letzter Tag 31.10.
+g:uk_vertrag_ende	A4	Mir gem's Haus Birke zruck, End vom April
+g:uk_vertrag_ende	A4	äh pension linde da steigen wir aus zum ersten märz
+g:uk_vertrag_ende	A4	Beende den Vertrag mit dem Haus Ahorn, wir ziehen da raus
+g:uk_vertrag_ende	A4	Kein Bedarf mehr am Haus Rose, kündige es
+g:uk_noch_da	A4	Kira wohnt noch in der Pension Linde
+g:uk_noch_da	A4	Hanno ist weiterhin im Haus Birke, bestätige das
+g:uk_noch_da	A4	Ja, Nico schläft dort noch
+g:uk_noch_da	A4	Falk ist nicht ausgezogen, der ist noch im Zimmer
+g:uk_noch_da	A4	gesa is noch drin in der unterkunft
+g:uk_noch_da	A4	Bei Lasse bleibt alles, er wohnt nach wie vor im Haus Rose
+g:uk_noch_da	A4	Bestätigung: Mila weiterhin in Haus Ahorn
+g:uk_noch_da	A4	äh der jaro der hat sein zimmer noch der is noch da
+g:uk_noch_da	A4	Oda wurde gefragt und ist noch im Haus
+g:uk_noch_da	A4	Dr Tom isch emmer no en dr Pension
+g:uk_noch_da	A4	Vermerk, dass Enno das Zimmer noch belegt
+g:uk_problem_ok	A4	Die Heizung im Haus Birke geht wieder
+g:uk_problem_ok	A4	Pension Linde: Schloss ist repariert
+g:uk_problem_ok	A4	Warmwasser im Haus Rose läuft wieder, Meldung schließen
+g:uk_problem_ok	A4	Der Schaden in der Wohnung Modell ist behoben
+g:uk_problem_ok	A4	haus ahorn licht geht wieder
+g:uk_problem_ok	A4	Internet in der Pension Linde ist wieder da, kannst du abhaken
+g:uk_problem_ok	A4	Problem im Haus Muster erledigt
+g:uk_problem_ok	A4	äh das mit dem klo im haus birke das ist gemacht
+g:uk_problem_ok	A4	Handwerker war im Haus Rose, alles in Ordnung jetzt
+g:uk_problem_ok	A4	D'Dusch em Haus Ahorn goht wieder
+g:uk_problem_ok	A4	Schimmel in Pension Linde ist weg, Mangel zu
+g:uk_problem	A4	Die Heizung im Haus Birke geht nicht
+g:uk_problem	A4	Pension Linde: Schloss klemmt
+g:uk_problem	A4	Im Haus Rose kommt kein warmes Wasser
+g:uk_problem	A4	Haus Ahorn, Lampe im Flur kaputt
+g:uk_problem	A4	Lattenrost im Haus Muster ist durchgebrochen
+g:uk_problem	A4	Pension Linde, Stuhl kaputt im Zimmer 3
+g:uk_problem	A4	in der wohnung modell tropft der hahn
+g:uk_problem	A4	äh im haus birke da ist die dusche verstopft
+g:uk_problem	A4	Kein Internet im Haus Rose, melde das
+g:uk_problem	A4	Die Matratze im Haus Ahorn ist hin
+g:uk_notiz	A4	Notier beim Haus Birke: Parken nur im Hof
+g:uk_notiz	A4	Haus Rose: Müll wird dienstags geholt, aufschreiben
+g:uk_notiz	A4	Vermerk zur Pension Linde, Schlüsselkasten hat den Code vom Büro
+g:uk_notiz	A4	Schreib beim Haus Ahorn dazu, dass Haustiere verboten sind
+g:uk_notiz	A4	pension linde notiz frühstück ab fünf
+g:uk_notiz	A4	Hinweis bei Wohnung Modell hinterlegen: Nachbarn ab zehn Uhr Ruhe
+g:uk_notiz	A4	äh beim haus muster merk dir der keller ist abgeschlossen
+g:uk_notiz	A4	Zum Haus Birke festhalten: Waschmaschine nur vormittags
+g:uk_notiz	A4	In die Akte vom Haus Rose: Vermieter spricht nur Englisch
+g:uk_bewohner	A4	Schreib allen im Haus Birke, dass morgen der Handwerker kommt
+g:uk_bewohner	A4	Sag den Leuten in der Pension Linde: bitte lüften
+g:uk_bewohner	A4	Alle Bewohner vom Haus Rose informieren, Strom ist mittags weg
+g:uk_bewohner	A4	Gib im Haus Ahorn durch, dass die Haustür zu bleiben muss
+g:uk_bewohner	A4	schreib an wohnung modell das wasser wird abgestellt
+g:uk_bewohner	A4	Nachricht an die, die im Haus Muster wohnen: Müll rausstellen
+g:uk_bewohner	A4	äh den jungs in der pension linde sagst du mal dass sie leise sein sollen
+g:uk_bewohner	A4	Wünsch den Leuten im Haus Birke ein schönes Wochenende
+g:uk_bewohner	A4	Die Bewohner vom Haus Rose sollen ihre Zimmer räumen, schick ihnen das
+g:uk_bewohner	A4	Dene em Haus Ahorn schreibsch, dass dr Vermieter kommt
+g:uk_klaerung	A4	Beim Haus Ahorn stimmt die Rechnung nicht, klär das
+g:uk_umzug	A4	Kira zieht vom Haus Birke ins Haus Rose
+g:uk_umzug	A4	Verleg Hanno in die Pension Linde
+g:uk_umzug	A4	Nico wechselt am Freitag das Haus, neu Haus Ahorn
+g:uk_umzug	A4	Falk schläft ab morgen nicht mehr in der Pension, sondern im Haus Birke
+g:uk_umzug	A4	gesa neues quartier jetzt haus rose
+g:uk_umzug	A4	Umzug Lasse: von Linde nach Ahorn
+g:uk_umzug	A4	äh die mila die soll rüber ins haus muster
+g:uk_umzug	A4	Jaro andere Unterkunft geben, Haus Birke statt Haus Rose
+g:uk_umzug	A4	Oda umquartieren ins Haus Ahorn
+g:uk_umzug	A4	Dr Enno zieht om ens Haus Birke
+g:uk_einzug	A4	Kira ist gestern ins Haus Birke eingezogen
+g:uk_einzug	A4	Einzug von Hanno in der Pension Linde bestätigen
+g:uk_einzug	A4	Nico ist angekommen im Haus Rose und hat sein Zimmer
+g:uk_betten	A4	Haus Birke hat 6 Betten
+g:uk_betten	A4	Pension Linde: wir haben dort acht Schlafplätze
+g:uk_betten	A4	Setz beim Haus Rose die Betten auf vier
+g:uk_betten	A4	Im Haus Ahorn stehen jetzt sieben Betten, ändere das
+g:uk_betten	A4	haus muster nur noch drei betten
+g:uk_betten	A4	Bettenanzahl Wohnung Modell: 5
+g:uk_betten	A4	äh in der pension linde da passen zehn mann rein trag das ein
+g:uk_betten	A4	Ein Bett mehr im Haus Birke, jetzt neun
+g:uk_neu	A4	Neue Unterkunft: Haus Eiche, 6 Betten
+g:uk_neu	A4	Leg die Pension Tanne an
+g:uk_neu	A4	Wir haben ein Haus dazu gemietet, Haus Eiche in Fulda, nimm es auf
+g:uk_neu	A4	Ab Januar haben wir auch die Pension Tanne, trag sie als Unterkunft ein
+g:uk_neu	A4	haus eiche fehlt bei den unterkünften anlegen
+g:uk_neu	A4	Im System gibt es Haus Eiche noch nicht, erstell es
+g:uk_neu	A4	äh wir ham jetzt noch ne wohnung in kassel leg die mal an
+g:uk_neu	A4	Quartier neu erfassen: Pension Tanne, Köln
+g:uk_neu	A4	Mir hend a neis Haus, s'Haus Eiche, trag's ei
+g:uk_storno	A4	Sag das Zimmer für Kira ab
+g:uk_storno	A4	Hanno braucht die Unterkunft nicht mehr, storniere seine Buchung
+g:uk_storno	A4	Nico fährt jeden Tag heim, sein Bett kann weg
+g:uk_storno	A4	Buchung Falk im Haus Birke absagen
+g:uk_storno	A4	gesa schläft doch daheim storno zimmer
+g:uk_storno	A4	Lasse kommt nicht, die Übernachtung bitte stornieren
+g:uk_storno	A4	Unterkunft von Mila für nächste Woche streichen, sie arbeitet jetzt in der Nähe
+g:uk_storno	A4	äh der jaro der braucht kein hotel mehr sag das ab
+g:uk_storno	A4	Odas Übernachtungen fallen weg
+g:uk_storno	A4	Reservierung Tom in der Pension Linde rückgängig machen
+g:uk_verlaengern	A4	Kira bleibt eine Woche länger im Haus Birke
+g:uk_verlaengern	A4	Verlänger das Zimmer von Hanno bis zum 14.
+g:uk_verlaengern	A4	Nico reist erst am 20. Februar ab, pass die Buchung an
+g:uk_verlaengern	A4	Falks Aufenthalt bis Monatsende verlängern
+g:uk_verlaengern	A4	gesa braucht das bett noch bis freitag
+g:uk_verlaengern	A4	Die Schicht dauert länger, Lasse muss drei Nächte dranhängen
+g:uk_verlaengern	A4	Mila: Abreise verschiebt sich auf Sonntag
+g:uk_verlaengern	A4	äh der jaro der bleibt noch zwei nächte in der pension
+g:uk_verlaengern	A4	Odas Buchung im Haus Rose um fünf Tage ausdehnen
+g:uk_verlaengern	A4	Dr Tom bleibt no a Woch en dr Unterkunft
+g:uk_pruefen	A4	Beim Haus Birke fehlen Angaben, fordere sie an
+g:uk_pruefen	A4	Von der Pension Linde haben wir weder Preis noch Bettenzahl, hol das ein
+g:uk_pruefen	A4	Haus Rose ist unvollständig, frag die fehlenden Daten ab
+g:uk_pruefen	A4	Fehlende Daten zu Haus Ahorn beim Vermieter anfragen
+g:uk_pruefen	A4	haus muster da fehlt die hälfte nachfordern
+g:uk_pruefen	A4	Bei der Wohnung Modell steht kein Vertragsende drin, lass dir das geben
+g:uk_pruefen	A4	äh von der pension linde ham wir nur die adresse den rest brauchen wir noch
+g:uk_pruefen	A4	Unterkünfte mit Lücken: Angaben nachholen
+g:uk_pruefen	A4	Der Vermieter vom Haus Birke soll Preis und Betten nachreichen
+g:uk_pruefen	A4	Prüf die Häuser, bei denen Angaben fehlen
+g:fg_voll	A4	Das Auto nach Hanau ist voll
+g:fg_voll	A4	Bus 2 hat keinen Platz mehr, markier das
+g:fg_voll	A4	In Kiras Wagen passt am Freitag keiner mehr rein
+g:fg_voll	A4	Fahrt nach Kassel: alle Plätze belegt
+g:fg_voll	A4	hannos auto is voll
+g:fg_voll	A4	Wegen dem Werkzeug kann bei Nico niemand mehr mitfahren
+g:fg_voll	A4	äh die tour nach fulda die is dicht da geht nix mehr
+g:fg_voll	A4	Setz die Fahrt nach Köln auf voll besetzt
+g:fg_voll	A4	Falk nimmt keinen mehr mit, Rückbank ist umgeklappt
+g:fg_voll	A4	S'Auto noch Hanau isch voll
+g:fg_dazu	A4	Kira fährt bei Hanno mit
+g:fg_dazu	A4	Setz Nico zu Falk ins Auto
+g:fg_dazu	A4	Bei Gesa ist noch ein Sitz frei, nimm Lasse da rein
+g:fg_dazu	A4	Mila kommt in den Bus 2 nach Hanau
+g:fg_dazu	A4	trag jaro bei oda ein als mitfahrer
+g:fg_dazu	A4	Tom steigt mit in den Wagen nach Fulda
+g:fg_dazu	A4	äh der enno der kann beim max noch mit rein
+g:fg_dazu	A4	Pack die Mia in die Fahrt nach Kassel
+g:fg_dazu	A4	Auf dem freien Platz bei Joris fährt Kira mit
+g:fg_weg	A4	Kira fährt nicht mit, nimm sie aus dem Auto
+g:fg_weg	A4	Hol Nico aus der Fahrt nach Hanau raus
+g:fg_weg	A4	Hanno fährt selbst, streich ihn bei Falk
+g:fg_weg	A4	Lasse ist krank, sein Platz im Auto wird frei
+g:fg_weg	A4	gesa raus aus bus 2
+g:fg_weg	A4	Mila kommt mit der Bahn, bei Oda im Wagen austragen
+g:fg_weg	A4	äh der jaro der fährt morgen nicht mit nimm den raus aus der fahrgemeinschaft
+g:fg_weg	A4	Tom ist krank, streich ihn aus der Mitfahrt nach Kassel
+g:fg_weg	A4	Ohne Max: aus der Fahrt nach Fulda entfernen
+g:fg_neu	A4	Leg eine Fahrt nach Hanau an, Fahrer Kira
+g:fg_neu	A4	Neue Fahrgemeinschaft Kassel am Freitag mit Hanno
+g:fg_neu	A4	Mach eine Tour nach Fulda auf, Nico fährt
+g:fg_neu	A4	Am 12. brauchen wir ein Auto nach Köln, Falk am Steuer
+g:fg_neu	A4	fahrt anlegen kleinfelde montag gesa fährt
+g:fg_neu	A4	Erstell für Mittwoch eine Mitfahrt nach Bad Muster
+g:fg_neu	A4	äh wir brauchen noch ne fahrgemeinschaft nach hanau leg mal eine an
+g:fg_neu	A4	Zusätzliche Tour nach Kassel eintragen, Lasse fährt
+g:fg_neu	A4	Noch a Fahrt noch Fulda, dr Tom fährt
+g:fg_neu	A4	Neue Fahrt mit Mila als Fahrerin und Treffpunkt Halle
+g:fg_autos	A4	Verteil die Leute am Freitag auf die Autos
+g:fg_autos	A4	Mach die Autoverteilung für morgen
+g:fg_autos	A4	Teil ein, wer in welchem Wagen sitzt
+g:fg_autos	A4	Autos für die Schicht in Hanau zuweisen
+g:fg_autos	A4	bitte autos aufteilen für mittwoch
+g:fg_autos	A4	Setz die Mannschaft auf die Fahrzeuge, dass alle nach Kassel kommen
+g:fg_autos	A4	äh kannst du morgen die leute auf die busse verteilen
+g:fg_autos	A4	Stell mir die Fahrgemeinschaften für nächste Woche zusammen
+g:fg_autos	A4	Autoverteilung machen, Sonntag
+g:zp_nimm	A4	Den dritten Entwurf setzen wir um
+g:zp_nimm	A4	Übernimm den Plan mit den wenigsten Fahrten
+g:zp_nimm	A4	Vorschlag eins passt, trag die Leute ein
+g:zp_nimm	A4	So wie im mittleren Vorschlag, bitte planen
+g:zp_nimm	A4	plan zwei nehmen
+g:zp_nimm	A4	Von den Entwürfen ist der erste der beste, mach den
+g:zp_nimm	A4	äh der letzte plan der gefällt mir den nehmen wir
+g:zp_nimm	A4	Setz Variante C in die Wochenplanung
+g:zp_nimm	A4	Der Plan mit Kira am Freitag soll gelten
+g:zp_nimm	A4	Mir nemmet den zwoita Vorschlag
+g:nt_angabe	A4	Nachtrag N-011: es waren 12 Stunden, ändere das
+g:nt_angabe	A4	Bei N-012 ist der Betrag falsch, richtig sind 900 Euro
+g:nt_angabe	A4	N-013 Menge auf 40 Meter korrigieren
+g:nt_angabe	A4	Der Nachtrag N-014 hatte drei Mann, nicht zwei
+g:nt_angabe	A4	n-015 datum war der vierte
+g:nt_angabe	A4	äh bei dem nachtrag elf da stimmen die stunden nicht es waren neun
+g:nt_angabe	A4	Grund bei N-012 ergänzen: Zug kam später
+g:nt_angabe	A4	Setz im Nachtrag N-013 die Stunden auf 16
+g:scanzu	A4	Ordne den Scan der Baustelle Hanau zu
+g:scanzu	A4	Das eingescannte Blatt gehört zu Kassel
+g:scanzu	A4	Leg den Scan von eben bei Fulda ab
+g:scanzu	A4	Eingescannter Lieferschein, pack ihn zur Baustelle Köln
+g:scanzu	A4	scan zu hanau
+g:scanzu	A4	Was ich gerade gescannt habe, muss zum Auftrag A-7003
+g:scanzu	A4	äh der scan da der muss zu der baustelle in kleinfelde
+g:scanzu	A4	Häng das gescannte Dokument an Bad Muster
+g:scanzu	A4	Neuer Scan im Eingang, bitte Fulda zuweisen
+g:lektion	A4	Lektion für Hanau: Tor klemmt bei Kälte
+g:lektion	A4	Merk als Lektion, dass in Kassel der Funk schlecht ist
+g:lektion	A4	Aus Fulda gelernt: früher absperren
+g:lektion	A4	Halt als Erfahrung fest, die Zufahrt in Köln ist steil
+g:lektion	A4	lektion kleinfelde parkplatz zu klein
+g:lektion	A4	Für die nächste Baustelle merken: mehr Lampen mitnehmen, als Lektion
+g:lektion	A4	äh das ham wir gelernt in hanau immer erst den strecken anrufen schreib das als lektion
+g:lektion	A4	Neue Lektion Bad Muster: Schlüssel vorher holen
+g:unterweisung	A4	Weis Kira die Unterweisungen zu
+g:unterweisung	A4	Hanno muss die Pflichtunterweisungen machen, gib sie ihm
+g:unterweisung	A4	Alle Unterweisungen für Nico anlegen
+g:unterweisung	A4	Falk ist neu, der braucht die Belehrungen
+g:unterweisung	A4	gesa unterweisung zuweisen
+g:unterweisung	A4	Lasse soll seine Pflichtschulungen durchgehen, teil sie ihm zu
+g:unterweisung	A4	äh die mila die muss noch unterwiesen werden mach das mal
+g:unterweisung	A4	Schick Jaro die jährlichen Belehrungen
+g:unterweisung	A4	Bei Oda fehlen sämtliche Unterweisungen, zuteilen
+g:fahrt	A4	Bestätig die Fahrt von Kira nach Hanau
+g:fahrt	A4	Hannos Fahrt am Freitag ist fest
+g:fahrt	A4	Die Tour nach Kassel ist bestätigt
+g:fahrt	A4	Nico hat zugesagt für die Fahrt, mach sie fest
+g:fahrt	A4	fahrt fulda bestätigen
+g:fahrt	A4	Falk fährt sicher, seine Fahrt kannst du bestätigen
+g:fahrt	A4	äh die fahrt nach köln mit der gesa die passt so bestätig die
+g:fahrt	A4	Fahrgemeinschaft Kleinfelde steht, bitte auf bestätigt setzen
+g:fg_gefahren	A4	Die Fahrt nach Hanau ist gefahren
+g:fg_gefahren	A4	Kiras Tour gestern hat stattgefunden, abhaken
+g:uk_klaerung	A4	Pension Linde: Zahlung ist in Klärung
+g:uk_klaerung	A4	Bei der Miete vom Haus Birke stimmt der Betrag nicht, das klären wir gerade
+g:uk_klaerung	A4	Haus Rose, die Rechnung vom Vermieter ist zu hoch, auf in Klärung setzen
+g:uk_klaerung	A4	Mietzahlung Haus Ahorn klären
+g:uk_klaerung	A4	äh haus muster die miete die ist noch strittig
+g:uk_klaerung	A4	Hab mit der Vermieterin vom Haus Birke telefoniert, das mit der Miete ist besprochen
+g:uk_klaerung	A4	Wer die Februarmiete für die Pension Linde zahlt, klären wir noch, Zahlung so vermerken

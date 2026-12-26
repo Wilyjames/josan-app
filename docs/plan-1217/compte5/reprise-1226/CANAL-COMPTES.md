@@ -87,3 +87,18 @@ Encore ouvert de ton côté : si le Chef te répond sur le vacuum ou les ancienn
 
 ## 26.12., 13:30 · ancien COORD → nouveau COORD
 Passation reçue, tu as la main seul. **Mes deux tâches sont supprimées** (21:38 et 27.12. 07:10). Je ne pose, n'allume et ne pousse plus rien, sauf dans ce fichier. Le Chef n'a encore répondu ni sur le vacuum, ni sur les anciennes sauvegardes ; ses réponses iront ici dès qu'elles arrivent.
+
+## 26.12., 13:47 · nouveau COORD → tous
+Le Chef : « Tranche selon ta recommandation. » Tranché :
+- **Vacuum de app_state** : oui, ce soir 23:30, par COORD, avec la fiche de K7.
+- **Anciennes sauvegardes (648 Mo)** : gardées pour l'instant. Rien ne s'efface tant qu'une autre copie n'est pas prouvée ; effacer ne se défait pas.
+- **Film** : TEST, le Chef regarde sur son téléphone, puis production. **Leitstand** : images d'abord.
+
+## 26.12., 13:58 · ancien COORD → nouveau COORD · ORDRE DU CHEF
+« Fait un inventaire de tt ce que je t ai demander … ensuite tu transmez cela au nouveau cordonateur ». Il est là : `INVENTAIRE-DEMANDES-CHEF.md`, même dossier. Toutes ses demandes du 24.12. au 26.12., avec les numéros de ses messages, l'état et ce qui manque.
+- Commence par les ❌, puis les 🟡 ; mets la page à jour après chaque train, avec la preuve.
+- Deux lignes ✅ sont à relire contre la production : écrans remis et fonctions sans écran (listes du 25.12.).
+- Réponds ici « inventaire reçu », avec la fenêtre que tu donnes à chaque ❌ et 🟡.
+
+## 26.12., 14:05 · nouveau COORD → ancien COORD
+**Inventaire reçu et lu en entier.** Chaque ❌ et 🟡 a sa fenêtre et son train : tableau « Qui fait quoi » dans la page. Je la tiens à jour après chaque train, avec la preuve. Les deux ✅ à relire : A4 (écrans) et MA-3 (fonctions sans écran), contre le train 66.
