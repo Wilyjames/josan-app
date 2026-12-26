@@ -22,13 +22,16 @@ export function lageQuelle(profil, { porten = ausDerApp, speicher = geraeteSpeic
   let S = null, m = null, B = null, b = WARTET, laeuft = false;
   const hoerer = new Set();
   const rechne = () => { try { return liste({ drole: profil, speicher: speicher(), dazu: { ...(b.FAELLE ? { FAELLE: b.FAELLE } : {}), ...(b.DRAN ? { DRAN: b.DRAN } : {}), BERECHNET: { gelesen: b.gelesen, frisch: b.frisch, rechnet: b.rechnet } } }); } catch (e) { console.error("[lage]", e); return S; } };
-  let wartet = null;
-  const neu = () => { clearTimeout(wartet); wartet = null; const l = rechne(), x = merkmal(l); if (S && x === m) return; S = l; m = x; for (const f of [...hoerer]) f(); };
+  let wartet = null, zweiter = null;
+  const zeig = (l) => { const x = merkmal(l); if (S && x === m) return; S = l; m = x; for (const f of [...hoerer]) f(); };
+  const neu = () => { clearTimeout(wartet); clearTimeout(zweiter); wartet = zweiter = null; zeig(rechne()); };
+  /** Steht schon eine Liste da, in zwei Zügen : rechnen, dann vergleichen und ansagen. Dazwischen malt der Bildschirm (am langsamen Telefon sonst ein Halt von 0,16 s mitten im Film der Stadt). */
+  const sanft = () => { if (!S) return neu(); clearTimeout(wartet); clearTimeout(zweiter); wartet = null; const l = rechne(); zweiter = setTimeout(() => { zweiter = null; zeig(l); }, 0); };
   /** K11 23.12 : à l'ouverture, la file, les « Später » et le calcul s'annoncent l'un après l'autre ; la liste se refait une fois pour tous, au plus `sammeln` ms plus tard. */
-  const bald = () => { if (wartet == null) wartet = setTimeout(neu, sammeln); };
+  const bald = () => { if (wartet == null) wartet = setTimeout(sanft, sammeln); };
   function start() {
     laeuft = true; if (S) bald();   // la file a pu arriver entre le premier dessin et l'abonnement
-    const weg = zustandAbonnieren(bald), uhr = setInterval(neu, takt), fenster = typeof window === "undefined" ? null : window;
+    const weg = zustandAbonnieren(bald), uhr = setInterval(sanft, takt), fenster = typeof window === "undefined" ? null : window;
     if (fenster) fenster.addEventListener(KONTO_EREIGNIS, bald);   // les « Später » du compte arrivent après la première image
     const vorab = Promise.resolve().then(() => erste.direkt(profil)).catch(() => null);
     vorab.then((d) => { const w = d && d.wert; if (!laeuft || !w || b.gelesen != null || Date.now() - w.gelesen >= ALT_MS) return; b = { ...w, frisch: false, rechnet: b.rechnet }; neu(); });
@@ -38,7 +41,7 @@ export function lageQuelle(profil, { porten = ausDerApp, speicher = geraeteSpeic
       // le calcul n'a encore rien : les cas gardés restent, avec leur heure
       B = berechnetGeteilt(p); const nimm = (sofort) => { const s = B.stand(), war = b.gelesen != null && b.frisch; b = s.gelesen == null && b.gelesen != null ? { ...b, rechnet: s.rechnet } : s; if (sofort === false || (war && s.gelesen != null)) bald(); else neu(); };   /* eine frische Liste steht schon da : die nächste kommt gleich danach, nicht im selben Zug wie der Empfang (ein Halt von 0,3 s am langsamen Telefon) */ B.abonnieren(() => nimm()); nimm(false);
     }).catch((e) => { console.warn("[lage] berechnete Fälle:", String((e && e.message) || e).slice(0, 200)); b = { ...b, rechnet: false }; neu(); });
-    return () => { laeuft = false; clearTimeout(wartet); wartet = null; weg(); clearInterval(uhr); if (fenster) fenster.removeEventListener(KONTO_EREIGNIS, bald); if (B) B.halt(); B = null; };
+    return () => { laeuft = false; clearTimeout(wartet); clearTimeout(zweiter); wartet = zweiter = null; weg(); clearInterval(uhr); if (fenster) fenster.removeEventListener(KONTO_EREIGNIS, bald); if (B) B.halt(); B = null; };
   }
   let halt = null;
   return {
