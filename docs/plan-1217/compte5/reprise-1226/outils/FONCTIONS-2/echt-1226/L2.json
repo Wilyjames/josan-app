@@ -1,0 +1,86 @@
+[
+ {
+  "id": "xa01",
+  "datei": "xa013.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich hatte einen kleinen Unfall.",
+  "bulle": "Ich hatte einen kleinen Unfall.",
+  "antwort": "W Wily 17:10 Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. Danach melden: im Bereich Team oben auf „Unfall“. Verfeinern Unfall melden Team öffnen",
+  "rufe": 0,
+  "ms": 2834,
+  "nachSprechen": -219
+ },
+ {
+  "id": "xb01",
+  "datei": "xb013.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:10 Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. Danach melden: im Bereich Team oben auf „Unfall“. Verfeinern Unfall melden Team öffnen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xp01",
+  "datei": "xp013.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:11 Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. Danach melden: im Bereich Team oben auf „Unfall“. Verfeinern Unfall melden Team öffnen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xk01",
+  "datei": "xk013.wav",
+  "fehlt": "Ich habe nichts gehört. Bitte auf das Mikrofon tippen und gleich danach sprechen. (no-speech)",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:11 Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. Danach melden: im Bereich Team oben auf „Unfall“. Verfeinern Unfall melden Team öffnen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "xa01",
+  "datei": "xa014.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Fahrzeug melden Noch nicht gesendet. Drück auf „Ja“. Fahrzeug Kastenwagen 1 (Übung) · XX-UE 100 Art Schaden Beschreibung Das Auto hat eine Bele Das lässt sich nicht zurücknehmen. Nach deinem „Ja“: Dem Fuhrpark melden Ja Nein",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "db01",
+  "datei": "db012.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "Verspätung melden Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Ich komme heute 10 Minuten später. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "dk01",
+  "datei": "dk011.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:11 Morgen ist noch keine Mitfahrt für dich eingetragen.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ }
+]
