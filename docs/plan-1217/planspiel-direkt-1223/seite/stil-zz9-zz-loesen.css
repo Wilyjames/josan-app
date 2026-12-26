@@ -87,7 +87,7 @@
 .loes.fertig:has(.loes-m){grid-template-columns:8px minmax(0,1fr);align-items:start}.loes.fertig:has(.loes-m)>i{margin-top:6px}.loes.fertig:has(.loes-m)>.loes-weg{grid-column:2;justify-self:start;margin-top:var(--a2,8px)}
 }
 /* „Zurück zu …“ und „Ganze Stadt“ stehen mit Abstand nebeneinander ; ohne Netz ist auch der Punkt am Stand im Haus gelb (JUMEAU-3, 25.12.2026) */
-.teil>.mini+.mini{margin-inline-start:16px}body:has(#zband.d-aus){--standf:#ffcf80}
+.teil>.mini+.mini{margin-inline-start:16px}body:is([data-hat~=aus],#zband.d-aus){--standf:#ffcf80}
 /* Am Telefon steht „Rückgängig“ rechts neben dem Satz wie „Abbrechen“: darunter verdeckte ihn „Nächster Raum“ */
 @media(max-width:740px){.loes.fertig:has(.loes-m){grid-template-columns:8px minmax(0,1fr) auto}.loes.fertig:has(.loes-m)>.loes-weg{grid-column:3;grid-row:1;align-self:center}}
 /* Nachgelesen und noch offen: kein grüner Punkt (A4, 25.12.2026). „Vergessen“ ist ein leiser Verweis (SMART-3) */

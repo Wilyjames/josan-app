@@ -22,10 +22,10 @@ html.ruhe #rahmen>#motoren button>:is(.mvz,.mvt){display:none}
 #mvblase[hidden]{display:none}
 #mvblase p{margin:0}#mvblase .mvbw{display:flex;align-items:center;gap:7px}#mvblase .mvbw b{font-weight:600;color:var(--txt)}#mvblase .mvbw .pkt{flex:none;background:var(--t);color:var(--t)}#mvblase .mvbe{color:var(--txt);margin-bottom:var(--a2)}#mvblase .mvbe:first-letter{text-transform:uppercase}
 /* CSS-BUERO, 24.12. : solange das Feld offen ist, steht die Meldung oben darunter. */
-@media(min-width:641px){html.ruhe #toast{transition:translate .16s ease-out}html.ruhe #rahmen:has(>#mvblase:not([hidden])) #toast{translate:0 120px}}
+@media(min-width:641px){html.ruhe #toast{transition:translate .16s ease-out}html.ruhe #rahmen:is([data-hat~=blase],#mvblase:not([hidden])) #toast{translate:0 120px}}
 /* 2 · Die Namen auf der Stadt : Jedes Gebäude trägt seinen Namen, in seiner Farbe (Ordre du Chef, 24.12., 23:16). Das Aussehen : stil-zz9-zz-schilder.css. */
 /* 3 · Eine Zahl, ein Platz : in « Jetzt » stehen die drei Werte rechts in der Tafel, links oben ruhen sie. Die Legende wohnt in « Ebenen ». */
-html.ruhe #rahmen:has(#modi [data-do="modus:0"].an) #werte{display:none}
+html.ruhe #rahmen:is([data-hat~=m0],#modi [data-do="modus:0"].an) #werte{display:none}
 html.ruhe #legL{display:none}
 /* Die Blase unten : Sie nennt im Verlauf und in der Wiedergabe den Eintrag, bei dem die Zeit gerade steht. Sonst sagt die Tafel rechts dasselbe, und Neues steht an der Glocke. */
 html.ruhe #rahmen:not([data-modus="1"]):not([data-modus="live"]) #meldung{display:none}
@@ -56,7 +56,7 @@ html.ruhe #zband .dwas{display:none}
 html.ruhe #rahmen:not(.voll) #zeit{left:var(--a4);right:var(--a4);bottom:var(--a2);padding:var(--a1) var(--a2);border-color:transparent;background:linear-gradient(#06101a00,#06101acc 55%);box-shadow:none;backdrop-filter:none}
 html.ruhe #rahmen:not(.voll) #zeit #los{width:36px;height:36px}
 html.ruhe #rahmen:not(.voll) #zeit .uhr b{font-size:15px;line-height:22px}
-html.ruhe #rahmen:not(:has(#modi [data-do="modus:1"].an)) #zeit:not(:hover):not(:focus-within) .marken button:not(.an){opacity:0}
+html.ruhe #rahmen:not(:is([data-hat~=m1],#modi [data-do="modus:1"].an)) #zeit:not(:hover):not(:focus-within) .marken button:not(.an){opacity:0}
 html.ruhe #zeit .marken button{transition:opacity var(--ruhig)}
 /* 6 · Die Tafel rechts : ein Satz, der Balken, der dringendste Fall mit seinem Grund, dann zwei Fälle auf je einer Zeile. Der Rest liegt hinter « Alle Fälle » (ruhe.js setzt data-ruhe-liste="alle" auf body). */
 html.ruhe #tafelR .uebkopf .uebeins{display:none}

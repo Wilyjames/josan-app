@@ -26,7 +26,8 @@ const MEN = (() => {
     const l = [...f.querySelectorAll('[data-absatz]')], y = f.scrollTop + kopfHoch(f) + 24, ende = f.scrollTop + f.clientHeight >= f.scrollHeight - 4; let n = 0; l.forEach((e, i) => { if (e.offsetTop <= y) n = i; }); if (ende) n = Math.max(n, l.length - 1);
     [...v.children].forEach((b, i) => { if (b.classList.toggle('an', i === n)) { b.setAttribute('aria-current', 'true'); if (klein()) { const x = b.offsetLeft - (v.clientWidth - b.offsetWidth) / 2; if (Math.abs(v.scrollLeft - x) > 4) v.scrollLeft = x; } else if (b.offsetTop < v.scrollTop) v.scrollTop = b.offsetTop; else if (b.offsetTop + b.offsetHeight > v.scrollTop + v.clientHeight) v.scrollTop = b.offsetTop + b.offsetHeight - v.clientHeight; } else b.removeAttribute('aria-current'); });
   }
-  function ort(f, art) { ART = art; f.className = art.split(':')[0]; f.style.cssText = ''; if (art === 'breit') verzeichnis(f); lege(f); }
+  /* Erst die Form (Art, Verzeichnis), dann aufmachen, dann hinlegen: Ändert sich die Form nach dem Aufmachen, rechnet der Browser den ganzen Inhalt zweimal (LOTS-VILLE, 26.12.2026: am Telefon 350 ms) */
+  function form(f, art) { ART = art; f.className = art.split(':')[0]; f.style.cssText = ''; if (art === 'breit') verzeichnis(f); }
   /* Ebenen: auf, zu, und der Fokus kehrt zum Knopf zurück */
   function ebenen(auf, zurueck) {
     const e = $('ebenen'), war = !e.hidden, k = document.querySelector('#werkzeug [data-do="ebenen"]'); e.hidden = !auf; e.scrollTop = 0; if (k) k.setAttribute('aria-expanded', !!auf);
@@ -62,5 +63,5 @@ const MEN = (() => {
   const sorte = ([, u, d]) => { const [a, h = ''] = d.split(':'); return !h ? 'Direkt öffnen' : a === 'fallId' ? 'Fälle' : a === 'ding' ? 'Schichten, Dokumente und Dinge' : /^Kette/.test(u) ? 'Ketten' : /^Wer bekommt|^alter Weg/.test(u) ? 'Verteilung' : /^Aufgabe · /.test(u) ? 'Aufgaben' : /^Prüf-Assistent/.test(u) ? 'Prüf-Assistenten' : /^Funktion/.test(u) ? 'Funktionen' : /^führt zu/.test(u) ? 'Andere Namen' : /^bs\./.test(h) ? 'Baustellen' : /^ma\./.test(h) ? 'Mitarbeiter' : HAUS[h] && HAUS[h].modul ? 'Module' : 'Gebäude'; };
   /* Der Kopf kann noch rücken (Schrift, Stand der Rechnung): Ein offenes Menü bleibt 8 unter seinem Knopf */
   if (window.ResizeObserver) { const r = new ResizeObserver(() => { const f = $('fenster'); if (f.open) lege(f); }); [document.querySelector('header'), $('rechts'), $('werkzeug')].forEach(e => { if (e) r.observe(e); }); }
-  return { ort, ebenen, sorte };
+  return { form, lege, ebenen, sorte };
 })();

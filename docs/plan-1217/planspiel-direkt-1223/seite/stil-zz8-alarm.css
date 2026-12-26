@@ -7,4 +7,4 @@
 .alarmk .paar{margin-top:var(--a3)}
 @media (max-width:950px){#alarmb{top:100px}}
 /* Ein offener Unfall geht vor: Die Einladung zum Rundgang verdeckt ihn nicht (Handy) */
-body:has(#alarmb) #rgEin{display:none}
+body:is([data-hat~=alarm],#alarmb) #rgEin{display:none}
