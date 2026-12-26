@@ -1,0 +1,122 @@
+funktion_aendern	tipp	cleo musterfled zusatzlich bup eintargen	wer=Cleo Musterfeld; text=BÜP
+datei_neu	ohnewort	Linus' Foto von der Bescheinigung ist abgeschnitten, er muss es wiederholen	wer=Linus Tannreich; text=Bescheinigung
+gr_vorarbeiter	ohnewort	Alle, die draußen eine Truppe leiten, sollen wissen: Sicherungspläne liegen neu im Fach	text=neue Sicherungspläne im Fach
+psa_artikel_neu	kurz	neuer Artikel: Gehörschutz	text=Gehörschutz
+psa_artikel_neu	kurz	Winterjacke als Artikel anlegen	text=Winterjacke
+psa_artikel_neu	kurz	Artikel Sicherheitsschuhe neu	text=Sicherheitsschuhe
+psa_artikel_neu	kurz	Schutzbrille in Artikelliste aufnehmen	text=Schutzbrille
+psa_artikel_neu	mundart	Mir brauchn an neia Artikel, Fleecemütze, hau den rei	text=Fleecemütze
+psa_artikel_neu	tipp	artikl warnschutz softshell anlgen	text=Warnschutz-Softshell
+psa_artikel_neu	tipp	neuen artikel gehorschutzstopsel anlegen	text=Gehörschutzstöpsel
+psa_artikel_neu	tipp	leg den atrikel kinnriemen an	text=Kinnriemen
+psa_artikel_neu	zwei	Neuer Artikel Trinkflasche, und Thermokanne auch	text=Trinkflasche, Thermokanne
+psa_artikel_neu	fehlt	Da fehlt ein Teil in der Artikelliste, nimm es auf	fragt=text
+psa_bestand	kurz	Bestand Helm: 12	text=Helm; menge=12
+psa_bestand	kurz	Handlampen Bestand auf 8	text=Handlampe; menge=8
+psa_bestand	rede	du, ich hab grad durchgezählt, es sind 17 Helme im Regal, schreib das so rein	text=Helm; menge=17
+psa_bestand	mundart	Setz den Bestand von de Westen uff fuffzich	text=Warnweste; menge=50
+psa_bestand	tipp	bestadn helme 25	text=Helm; menge=25
+psa_bestand	tipp	setz warnwseten auf 18	text=Warnweste; menge=18
+psa_bestand	ohnewort	Im Regal liegen tatsächlich nur 4 Rottenwarngeräte, passe die Zahl an	text=Rottenwarngerät; menge=4
+psa_bestand	wenigdeutsch	Ich zählen Weste, ist 28 in Raum	text=Warnweste; menge=28
+nk-m-zurueck	wenigdeutsch	Musterstadt Aufgabe nicht machen mehr, bitte weg	ort=Musterstadt Gbf
+nk-schliessen	kurz	Probeheim Fall abschließen	ort=Probeheim Strecke
+mt_lieferschein	ohnewort	Kunde Drei will schwarz auf weiß haben, was wir denen liefern, druck das mal aus	kunde=Kunde Drei
+fz_schein	kurz	Führerscheinkontrolle für Bruno	wer=Bruno Probst-Probe
+rr_beleg_weg	kurz	Doppelten Bon Alba verwerfen	wer=Alba Testmann
+ma_schein_da	rede	Ich wollt nur kurz wissen, ob das Attest von gestern durchgegangen ist	wann=23.12.2026
+ma_schein_da	mundart	Isch mei Krankezettel bei euch akomme?	-
+ma_schein_da	tipp	krankschreibung da? hab sie gestern geschikt	wann=23.12.2026
+ma_panne	mundart	Der Kastnwong oans hat an Kratzer an da Seitn	wagen=Kastenwagen 1; text=Kratzer an der Seite
+ma_daten	wenigdeutsch	Ich neue Haus, Straße anders	text=neue Adresse
+ma_tausch_ja	wenigdeutsch	Schicht wechseln okay für mich	-
+ma_doch	tipp	ich kom doch noch	-
+ma_material_verlust	rede	Ähm, ein Gitter von meinen fehlt beim Abbau, keine Ahnung wo	menge=1; text=Absperrgitter
+ma_material_verlust	ohnewort	Mir ist das Funkgerät vom Bahnsteig ins Gleisbett gefallen und wir haben es nicht wiedergefunden	text=Funkgerät
+ma_vorort	kurz	In Testdorf eingetroffen	ort=Testdorf BÜ
+wirkung	wenigdeutsch	Maßnahme Bahnhof Musterstadt nicht helfen, immer noch Problem.	ort=Musterstadt Gbf; text=Problem besteht
+vorschlag_neu	kurz	Vorschlag umschreiben: Westen gelb	text=Westen gelb
+gruppe_schreiben	rede	Wily, die Jungs vom Tunnel, alle zusammen, sollen wissen, dass um sieben Start ist.	ort=Übungstal Tunnel; text=Start 7 Uhr
+gruppe_schreiben	ohnewort	Trommel die Fahrer zusammen: Tanken vor der Rückgabe.	text=vor Rückgabe tanken
+gruppe_schreiben	zwei	An alle in Testdorf: Zaun fehlt, und bitte Rückmeldung bis Mittag.	ort=Testdorf BÜ; text=Zaun fehlt
+abteilung-erinnern	rede	Ähm, Einkauf, die Warnwesten, ping die Abteilung bitte an.	text=Warnwesten (Einkauf)
+abteilung-erinnern	tipp	fuhrpakr erinnern bus 6 werkstatt	wagen=Bus 6; text=Werkstatt (Fuhrpark)
+aufgabe	wenigdeutsch	Enno machen Absperrgitter holen, du geben Arbeit.	wer=Enno Sandmark; text=Absperrgitter holen
+frist	ohnewort	Reifenwechsel Kombi 3 ziehen wir vor, schon morgen fällig.	wagen=Kombi 3; text=Reifenwechsel; wann=25.12.2026
+frist-das	kurz	die eine Woche später	wann=+1 Woche
+frist-das	tipp	leg das aufn 5.1.	wann=05.01.2027
+fg_angaben	kurz	Enno startet um sechs	wer=Enno Sandmark; text=Abfahrt 06:00
+fg_aufloesen	kurz	Ennos Fahrt streichen komplett	wer=Enno Sandmark
+fg_aufloesen	ohnewort	Alba fällt als Fahrerin weg und niemand fährt stattdessen, die Runde platzt also	wer=Alba Testmann
+fg_aufloesen	zwei	Die Fahrt von Cleo fällt ganz weg, leg dafür eine neue mit Dario an	wer=Cleo Musterfeld; wer2=Dario Beispiel
+uk_storno_haus	kurz	Pension Probe minus vier Betten	haus=Pension Probe; menge=4
+uk_storno	ohnewort	Enno pendelt jetzt von zu Hause, für ihn soll nirgends mehr ein Bett vorgemerkt sein	wer=Enno Sandmark; text=pendelt von zu Hause
+uk_auszug	kurz	Linus heute raus, eintragen	wer=Linus Tannreich; wann=24.12.2026
+nt_angabe	fehlt	Setz den Nachtrag auf 450 Euro	betrag=450; fragt=text
+pj_feld	rede	du, das Projekt Zwei verlängert sich, schreib als Ende den 30. April rein	text=Projekt Übung Zwei, Ende; wann=30.04.2027
+variante	wenigdeutsch	Das speichern für Projekt Eins, später gucken	text=Projekt Übung Eins
+konto_passwort	mundart	Schick am Enno a neichs Kennwort, der hat's vagessn	wer=Enno Sandmark
+einsatz_freigeben	kurz	Gib Piet Urlaub frei	wer=Piet Entwurf
+po_frei	rede	Piet hat sich für Samstag abgemeldet, trag Piet da aus, Ersatz braucht's nicht.	wer=Piet Entwurf; wann=26.12.2026
+po_wieder	ohnewort	Modellingen Montag: Kommando zurück, alle sollen antreten.	ort=Modellingen Hbf; wann=28.12.2026
+po_zeit	kurz	Tunnel Dienstag Nachtschicht 22–6	ort=Übungstal Tunnel; wann=29.12.2026; text=22:00-06:00
+po_laufzeit	rede	Die Testdorfer werden nicht fertig, mach das Enddatum auf den 12. Februar.	ort=Testdorf BÜ; wann=12.02.2027
+urlaub_aenderung	rede	Also beim Joris die geänderten Urlaubstage, sorry, das muss ich ablehnen, in der Woche brennt's.	wer=Joris Fernbach; text=ablehnen
+klaerung-fragen	ohnewort	Bei Joris ist mir was unklar, schreib ihm: Hast du die Schicht getauscht?	wer=Joris Fernbach; text=Hast du die Schicht getauscht?
+einbehaltung	ohnewort	Die Tankquittung von Joris über 80 Euro war privat, reg an, dass wir das vom Lohn zurückhalten	wer=Joris Fernbach; betrag=80; text=private Tankquittung
+mm_korr	kurz	Cleo bekam zwei Helme	wer=Cleo Musterfeld; menge=2; text=Helm
+material-anfragen	rede	Sag im Lager, mein Team in Musterstadt braucht ein zweites Rottenwarngerät.	menge=1; text=Rottenwarngerät; ort=Musterstadt Gbf
+material-anfragen	fehlt	Wir brauchen dringend Absperrgitter, frag die an.	fragt=menge; text=Absperrgitter
+auftrag_projekt	zwei	Schieb A-9002 ins Projekt Übung Eins und notier dort, dass Kunde Zwei das so wollte	text=A-9002, Projekt Übung Eins
+besatzung	mundart	gib de Kolonn in Testdorf Bscheid, dass d Brotzeit heit vom Chef kimmt	ort=Testdorf BÜ; wann=24.12.2026; text=Brotzeit kommt vom Chef
+besatzung	tipp	info an mannschaft probeheim: rottenwarngerät prüfen	ort=Probeheim Strecke; text=Rottenwarngerät prüfen
+besatzung	tipp	sag der besazung von arvid das der zaun offen is	wer=Arvid Brachfeld; text=Zaun ist offen
+besatzung	wenigdeutsch	Alle Kollega Tunnel sagen: morgen sechs Uhr da	ort=Übungstal Tunnel; wann=25.12.2026; text=6 Uhr da sein
+pj_baustelle	mundart	schreib Beispielhausen beim Projekt Zwei dabei, wa	text=Projekt Übung Zwei; ort=Beispielhausen Bf
+pj_baustelle	wenigdeutsch	Projekt Eins neu Ort Beispielhausen, du eintragen	text=Projekt Übung Eins; ort=Beispielhausen Bf
+pj_notiz	tipp	zu ubung zwei: termin am 12.1. mit kunde	text=Projekt Übung Zwei: Termin am 12.01.2027 mit Kunde
+fg_problem_ok	rede	du, das mit der Tour nach Modellingen hat sich erledigt, Piet fährt jetzt selber	ort=Modellingen Hbf; text=Piet fährt selbst
+uk_bewohner	rede	ich will allen im Übungsblick frohe Feiertage wünschen, schick das raus	haus=Haus Übungsblick; text=Frohe Feiertage
+uk_bewohner	mundart	schreib de Burschn vo da Wohnung Modell: Schuah auszian	haus=Wohnung Modell; text=Schuhe ausziehen
+uk_bewohner	tipp	schreib wohnung modell das der vermiter kommt	haus=Wohnung Modell; text=Der Vermieter kommt
+uk_einzug	ohnewort	Arvid braucht das Zimmer im Übungsblick doch erst ab Neujahr	wer=Arvid Brachfeld; haus=Haus Übungsblick; wann=01.01.2027
+fg_neu	kurz	Fahrt Tunnel: Fahrer Piet	ort=Übungstal Tunnel; wer=Piet Entwurf
+fg_neu	wenigdeutsch	Morgen Auto Tunnel neu, Fahrer Bruno	ort=Übungstal Tunnel; wann=25.12.2026; wer=Bruno Probst-Probe
+fg_versatz	kurz	Tunnel Montag erst 6:30	ort=Übungstal Tunnel; wann=28.12.2026; text=Abfahrt 6:30
+urlaub_oeffnen	ohnewort	Cleos Absage für die Februarwoche war voreilig, die Sache ist wieder in der Schwebe.	wer=Cleo Musterfeld; wann=Februar 2027
+antrag_entscheiden	kurz	Linus' Vorschuss ablehnen	wer=Linus Tannreich; text=ablehnen
+antrag_entscheiden	rede	Du, der Sverre will den Vorschuss, den kannst du bewilligen.	wer=Sverre Morgental; text=genehmigen
+antrag_entscheiden	mundart	Dem Dario sein Vorschuss lehnsch ab, des hatte mer erscht.	wer=Dario Beispiel; text=ablehnen
+antrag_entscheiden	tipp	lehn linus vorschus ab	wer=Linus Tannreich; text=ablehnen
+antrag_entscheiden	ohnewort	Arvid möchte 200 Euro vom nächsten Lohn früher haben – kriegt Arvid.	wer=Arvid Brachfeld; betrag=200; text=genehmigen
+antrag_entscheiden	wenigdeutsch	Joris Geld früher wollen, ich sagen ja.	wer=Joris Fernbach; text=genehmigen
+antrag_wieder_pruefen	kurz	Linus' Tausch neu prüfen	wer=Linus Tannreich
+team	rede	Sag mal der Testdorf-Kolonne, Pause machen die heute im Bus 5.	ort=Testdorf BÜ; wann=24.12.2026; text=Pause im Bus 5
+team	mundart	Sag de Leit z'Probeheim, dass se Handlampa mitbrenga sollet.	ort=Probeheim Strecke; text=Handlampen mitbringen
+team	ohnewort	Alle, die im Übungstal stehen, sollen lesen: Ausweise nicht vergessen.	ort=Übungstal Tunnel; text=Ausweise nicht vergessen
+team	ohnewort	Funk an die Kollegen in Modellingen, dass heute eine Stunde länger Sperrung ist.	ort=Modellingen Hbf; wann=24.12.2026; text=Sperrung eine Stunde länger
+team	wenigdeutsch	Testdorf Gruppe Nachricht: Auto neu Platz.	ort=Testdorf BÜ; text=Auto hat neuen Platz
+pl_versetze	kurz	Enno Montag nach Modellingen	wer=Enno Sandmark; ort=Modellingen Hbf; wann=28.12.2026
+pl_versetze	kurz	Versetz Alba, Tunnel, Dienstag	wer=Alba Testmann; ort=Übungstal Tunnel; wann=29.12.2026
+pl_versetze	ohnewort	Cleo arbeitet am 2.1. woanders, nämlich in Beispielhausen.	wer=Cleo Musterfeld; ort=Beispielhausen Bf; wann=02.01.2027
+pl_versetze	zwei	Elif am Montag nach Probeheim umsetzen, und am Dienstag wieder zurück.	wer=Elif Übungsberg; ort=Probeheim Strecke; wann=28.12.2026
+pl_versetze	fehlt	Versetz Bruno nach Testdorf.	wer=Bruno Probst-Probe; ort=Testdorf BÜ; fragt=wann
+pl_schicht	mundart	Tu in Modellingen am Mittwoch noch ne Nachtschicht rein, woll.	ort=Modellingen Hbf; wann=30.12.2026; text=Nachtschicht
+pl_letztes	ohnewort	Einmal Strg+Z für die Planung, bitte.	-
+ohne:Nach der Verfügbarkeit fragen	kurz	Frag Enno wegen Montag	wer=Enno Sandmark; wann=28.12.2026
+ohne:Nach der Verfügbarkeit fragen	kurz	Kann Linus Samstag? Anfragen	wer=Linus Tannreich; wann=26.12.2026
+ohne:Nach der Verfügbarkeit fragen	kurz	Anfrage an Arvid, Dienstag	wer=Arvid Brachfeld; wann=29.12.2026
+ohne:Nach der Verfügbarkeit fragen	rede	Du, schreib mal den Sverre an, ob der am Mittwoch Zeit hätte.	wer=Sverre Morgental; wann=30.12.2026
+ohne:Nach der Verfügbarkeit fragen	rede	Also bei der Cleo weiß ich nicht, ob die morgen kann, frag sie bitte.	wer=Cleo Musterfeld; wann=25.12.2026
+ohne:Nach der Verfügbarkeit fragen	rede	Kannst du beim Joris nachhorchen wegen dem 4., ob Joris arbeiten würde?	wer=Joris Fernbach; wann=04.01.2027
+ohne:Nach der Verfügbarkeit fragen	mundart	Frog dr Dario, ob r am Mentig schaffa kaa.	wer=Dario Beispiel; wann=28.12.2026
+ohne:Nach der Verfügbarkeit fragen	tipp	frge alba ob verfügbar mitwoch	wer=Alba Testmann; wann=30.12.2026
+ohne:Nach der Verfügbarkeit fragen	ohnewort	Ich würde Arvid gern am Samstag einsetzen, hol erst Arvids Antwort ein, ob das passt.	wer=Arvid Brachfeld; wann=26.12.2026
+ohne:Nach der Verfügbarkeit fragen	ohnewort	Hätte Sverre am 6.1. Luft für eine Schicht? Klopf an.	wer=Sverre Morgental; wann=06.01.2027
+ohne:Nach der Verfügbarkeit fragen	zwei	Schreib Elif wegen Donnerstag an und erwähn, dass es eine Nachtschicht wäre.	wer=Elif Übungsberg; wann=31.12.2026; text=Nachtschicht
+ohne:Nach der Verfügbarkeit fragen	fehlt	Frag Bruno, ob er arbeiten kann.	wer=Bruno Probst-Probe; fragt=wann
+leute-anfragen	mundart	Mir hend am Zeischtig z'wenig Leit, frog no mehr a.	wann=29.12.2026
+leute-anfragen	zwei	Frag für Dienstag zusätzliche Leute an, und vier Warnwesten brauchen wir auch.	wann=29.12.2026
+plan-a10	kurz	KW 53 auf KW 1	wann=28.12.2026-03.01.2027; text=auf KW 1
+plan-a10	rede	Also diese Woche, die kannste komplett auf die nächste draufsetzen.	wann=21.12.2026-27.12.2026; text=auf KW 53
+wetter	rede	Kannste mir sagen, ob es Silvester am Gbf stürmt?	ort=Musterstadt Gbf; wann=31.12.2026

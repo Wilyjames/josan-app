@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/169228805995/scratchpad; cd ${1:-$S/basis}; rm -f $S/klein.md; LESER=an SAETZE=$S/klein WILY_REDEWEISEN=an BERICHT=$S/klein.md env -u NODE_USE_ENV_PROXY timeout 550 npx vitest run src/__tests__/wily-1224/redeweisen-1225.test.js > $S/klein.log 2>&1; grep "^##" $S/klein.md; grep -E "\| (gefahr|daneben|nichts|gehalten|gefangen) \|" $S/klein.md | cut -c1-330
