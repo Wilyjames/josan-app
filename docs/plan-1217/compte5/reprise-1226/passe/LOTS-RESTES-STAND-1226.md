@@ -1,5 +1,5 @@
 # LOTS-RESTES · état dans le nouveau compte
-26.12.2026, 15:25. Complète `LOTS-RESTES.md` (ancien compte) et `LOTS-RESTES-MIGRATIONS.md`.
+26.12.2026, 15:45. Complète `LOTS-RESTES.md` (ancien compte) et `LOTS-RESTES-MIGRATIONS.md`.
 
 ## Poussé
 | sha | branche | quoi |
@@ -20,9 +20,12 @@ Tête à poser, donnée par COORD : **2f647c0561a** (c4/zug67-stand-1355) = 311a
 | 00 | 311a25f1aa6 | 1 045 | 10 047 | c2-sicht-ma-tete/inventar (ancien) |
 | 01 | 311a25f1aa6 | 1 045 | 10 104 | n91-euro ① (réparé par 36cbfc4f58e) ; c2-allumage-post-pose, maPlan (ancien, mêmes empreintes sur le 66) |
 | 02 | 311a25f1aa6 | 1 045 | 9 187 | css-seitenweit (ancien, fichiers CSS identiques au 66) ; leser-anker ⑪ (ancien) ; simulation-n (navigateur tué, mémoire pleine ; **rejoué seul sur 2f647c0561a : vert**) |
-| 03 à 05 | 311a25f1aa6 | en cours ici | | |
-| 06 à 08 | 2f647c0561a | chez S1 | | |
-| 09 à 11 | 2f647c0561a | chez A1 | | |
+| 03 | 311a25f1aa6 | 1 044 | 11 753 | ueberwachung-datum : **neuf**, l'essai seul (empreinte + le nom « dateien-nacht », prouvé) ; réparé b046d96fdc5, dans le 67b |
+| 04, 05 | 311a25f1aa6 | en cours ici | | |
+| 06 | 2f647c0561a (S1) | 1 044 | 9 569 | serveur-ausschluss ①② (ancien) ; praefixliste (ancien, clé josan:platz:) ; einstellungen-1225 (vert rejoué seul) |
+| 07, 08 | 2f647c0561a | chez S1 | | |
+| 09 | 2f647c0561a (A1) | 1 044 | 9 756 | m3-fix-tranche1 (3, ancien) ; css-has-eben (ancien) |
+| 10, 11 | 2f647c0561a | chez A1 | | |
 
 ## Reste
 1. Rassembler les parties, rejouer chaque rouge seul sur 2f647c0561a, puis « vert » à COORD.
@@ -57,3 +60,11 @@ Limites : essais, listes générées et textes .md pas comptés ; un commit de r
 | paie-lot3, wenn-zahl, suche-panne, s1-panne-suche, ma-lohn-wege, dossier-tuer, blatt-fuss, ma3-lohn-verlauf, paie-leitstand-…, coord-leser, s5-coupe | 1 à 8 lignes récrites depuis ; ne pas poser |
 | c2/zug66b-1226 @ 726861db082 | même code dans le 67 (Unfall, rappel) : rien ne se perd |
 | 56 branches c2/ du 21. au 26.12. | anciens trains et vieux lots : 0 ligne absente pour 42, 2 à 19 lignes récrites pour 14 |
+
+## Rouges anciens réparés, pour le 68 (c4/restes-rouges-1226, registres pas encore refaits)
+css-seitenweit, css-has-eben (877 éléments comparés à 390 et 1280 : même rendu), inventar (la carte « Ersatzplan » se ferme derrière la même porte de rôle, prouvé), praefixliste, m3-fix-tranche1, app-teile ④, ukn-bedarf ⑧, modul-band-1213, serveur-ausschluss ①②, un-trou-de-motif ④, leser-anker ⑪ (fiche corrigée, essai pas rejoué).
+**Ne pas régénérer la liste serveur-ausschluss sans ce lot** : une méthode `exec()` de wortAnfang1225.js était prise pour un lancement de programme, 8 891 bancs auraient été exclus.
+Reste : maPlan (c2-allumage-post-pose).
+
+## 67b (c4/zug67b-restes-1226, en cours)
+2f647c0561a + b046d96fdc5 + 95f724c79cd (SMART-1) + 040599862e0 (S5) + 69525690bfe (SMART-4), réunis sans conflit. Attendus : FONCTIONS-2 (accident), S2 (Umsatz), JUMEAU-2 (Ketten). Clé zwilling:ziel_nachweise_1226 : COORD l'allume.
