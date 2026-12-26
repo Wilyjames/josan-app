@@ -206,4 +206,4 @@ Ce qui a changé : le moteur calcule quatre fois plus vite, réponse pareille à
 | Erfahrung | 326 → 273 | 269 → 179 |
 | Autopilot | 317 → 261 | 327 → 216 |
 
-Absicherung dépasse encore 500 ms au premier appui ; la page de SMART-3 (fb186782287) s'en occupe.
+Absicherung est réglée par SMART-3 : avec sa page 6593fd79071 réunie à la mienne (bd63ac8395e), elle met 208 à 241 ms à 390 et 129 à 180 à 1440 au premier appui. Au téléphone, les neuf moteurs sont alors sous 500 ms.
