@@ -2026,13 +2026,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     const a=anwesenAuftrag({wochen:zbWochen(),id,wert,
       akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session),...(kontext||{})});
     if(a.fehlt){console.info("[zeitbefund] state:anwesen bleibt beim alten Schreiber —",a.fehlt,"·",id);return null;}
-    return zeitbefundZuerstLegen(a.befehl,a.args,()=>zeitbefundRepository[a.befehl](a.args));
+    return zeitbefundZuerstLegen(a.befehl,a.args,(x)=>zeitbefundRepository[a.befehl]({...a.args,...x}));
   };
   /** L'ordre d'une case d'heures réelles, joué par sa porte. */
   const istDurchZeitbefund=(id,wert,grund)=>{
     const a=istAuftrag({wochen:zbWochen(),id,wert,akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session),grund:grund||""});
     if(a.fehlt){console.info("[zeitbefund] state:ist bleibt beim alten Schreiber —",a.fehlt,"·",id);return null;}
-    return zeitbefundZuerstLegen("istSetzen",a.args,()=>zeitbefundRepository.istSetzen(a.args));
+    return zeitbefundZuerstLegen("istSetzen",a.args,(x)=>zeitbefundRepository.istSetzen({...a.args,...x}));
   };
   /** Le refus d'une porte : l'écran reprend ce que le magasin porte VRAIMENT,
    *  et la phrase de la porte est celle qu'on montre — jamais une phrase de
@@ -2147,7 +2147,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       rolle:(session&&session.drole)||null,...(kontext||{})});
     if(!auftrag.fehlt){
       setAnwesenS(a=>({...(a||{}),[k]:wert}));
-      return zeitbefundZuerstLegen(auftrag.befehl,auftrag.args,()=>zeitbefundRepository[auftrag.befehl](auftrag.args))
+      return zeitbefundZuerstLegen(auftrag.befehl,auftrag.args,(x)=>zeitbefundRepository[auftrag.befehl]({...auftrag.args,...x}))
         .then(async()=>{
           // La porte a reposé UNE case dans le magasin ; l'écran reprend ce
           // qu'il porte VRAIMENT, parce que `melden` peut avoir reconduit un

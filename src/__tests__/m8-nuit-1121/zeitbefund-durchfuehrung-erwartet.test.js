@@ -73,7 +73,7 @@ describe("NUIT 21.11 · n°237 (a) — `erwartet` dans durchfuehrungSetzen", () 
     const z = readFileSync(join(RACINE, "src/modules/zeitbefund/components/Zeiterfassung.jsx"), "utf8"), i = z.indexOf('tuer("durchfuehrungSetzen", {'), j = z.indexOf('zeitbefundReiheLegen("durchfuehrungSetzen",');
     expect(i).toBeGreaterThan(0); expect(j).toBeGreaterThan(0); const direkt = z.slice(i, i + 700), kasten = z.slice(j, j + 300);
     expect(direkt, "la ligne : erwartet = le statut que la ligne montre").toMatch(/erwartet:\s*\(z\.durchfuehrung && z\.durchfuehrung\.status\) \|\| "offen"/);
-    expect(kasten, "le Kasten : les ordres de kastenDurchfuehrungAuftrag").toMatch(/spaet\.grund \? auftraege\.map\(\(a\) => \(\{ \.\.\.a, notiz: spaet\.grund \}\)\) : auftraege, \(a\) => zeitbefundRepository\.durchfuehrungSetzen\(a\)/);
+    expect(kasten, "le Kasten : les ordres de kastenDurchfuehrungAuftrag").toMatch(/spaet\.grund \? auftraege\.map\(\(a\) => \(\{ \.\.\.a, notiz: spaet\.grund \}\)\) : auftraege, \(a, x\) => zeitbefundRepository\.durchfuehrungSetzen\(\{ \.\.\.a, \.\.\.x \}\)/);
     // La voie dynamique d'App.jsx (`zeitbefundRepository[a.befehl]`) ne porte que les ordres d'anwesenAuftrag.
     const einb = readFileSync(join(RACINE, "src/modules/zeitbefund/einbindung.js"), "utf8");
     expect([...einb.matchAll(/befehl:\s*"([^"]+)"/g)].map((m) => m[1]).sort()).toEqual(["istSetzen", "melden", "qualifizieren"]);

@@ -16,9 +16,10 @@ async function eines(uid, e) {
   const key = ZIEL[e.befehl], { args } = e; if (!key) return true;
   if (ausstehendeSchreibungen().some((x) => !x.wartetAufBestaetigung && /state:(anwesen|ist|durchfuehrung|zeitbefunde)$/.test(String(x.key)))) return false;   // er kann schon in der Schlange liegen : sie zuerst
   const alle = (await sGet(key, {})) || {}, da = alle[ortSchluessel(args.ort)], um = da && (da.ts || da.am); if (!frischGelesen(key)) return false;
-  if (um && new Date(um) > new Date(e.am)) return true;
+  const txt = (x) => String(x ?? "").trim(), meins = !!da && (key === "state:ist" ? txt(da.von) === txt(args.von) && txt(da.bis) === txt(args.bis) && txt(da.st) === txt(args.abgleich) : txt(da.st) === txt(args.status) && (e.befehl === "melden" || txt(da.grund) === (args.status === "abwesend" ? txt(args.grund) : "")));
+  if (um && new Date(um) > new Date(e.am) && !(meins && e.nr)) return true;   // jemand hat inzwischen entschieden. Steht dort aber dieser Druck selbst (die Schlange war schneller), fehlen vielleicht noch Verlauf und Glocke : dieselbe Tür holt sie nach, mit seiner Nummer nie doppelt
   const { zeitbefundRepository } = await import("./repository.js");
-  try { await zeitbefundRepository[e.befehl](args); return true; }
+  try { await zeitbefundRepository[e.befehl](e.nr ? { ...args, druck: { id: e.nr, nachtrag: true } } : args); return true; }
   catch (x) {
     if (nichtsEntschieden(x)) return false; const grund = String((x && x.message) || "").slice(0, 200), name = String((args.person && args.person.name) || "");
     try { const { notificationsRepository } = await import("../notifications/repository.js"); await notificationsRepository.sende({ an: "dispo:einsatzleiter", typ: "zeitbefund_gemeldet", prioritaet: "wichtig", id: `zeitbefund-spaet:${e.id}:${e.am}`, titel: tt("Meldung ohne Netz nicht übernommen, bitte prüfen"), text: [name, args.tag ? tagDeutsch(args.tag) : "", args.status || "", grund].filter(Boolean).join(" · ") }); return true; }
@@ -27,16 +28,16 @@ async function eines(uid, e) {
 }
 const L = zuerstGelegt({ vorn: ZEITBEFUND_WARTET, eines });
 export const zeitbefundeHier = L.hier, zeitbefundeNachholen = L.nachholen;
-/** `tun` : die Tür selbst (App.jsx). Ein neuerer Druck auf dieselbe Person und Schicht ersetzt den älteren. */
+/** `tun(x)` : die Tür selbst (App.jsx, Zeiterfassung.jsx) ; `x` = { druck } geht mit in ihre Angaben, damit der Verlauf die Nummer des Drucks trägt. Ein neuerer Druck auf dieselbe Person und Schicht ersetzt den älteren. */
 export function zeitbefundZuerstLegen(befehl, args, tun) {
-  const uid = !DEMO && args && nichtWarten() ? kontoHier() : null, ort = uid && ortSchluessel(args.ort); if (!ort) return tun();
-  return L.legen(uid, { id: `${ZIEL[befehl]}|${ort}`, am: new Date().toISOString(), befehl, args }, () => tun());
+  const uid = !DEMO && args && nichtWarten() ? kontoHier() : null, ort = uid && ortSchluessel(args.ort); if (!ort) return tun({});
+  return L.legen(uid, { id: `${ZIEL[befehl]}|${ort}`, am: new Date().toISOString(), befehl, args, nr: `zb-${globalThis.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)}` }, (e) => tun(e ? { druck: { id: e.nr } } : {}));
 }
 /** « Alle anwesend », « nachgetragen » : JEDE Zeile liegt, bevor die erste geht ; dann eine nach der anderen durch dieselbe Tür, wie bisher. `beiFehler(e, args)` → true : diese Zeile überspringen.
  *  Bricht die Reihe ab, warten die übrigen nicht im Verborgenen weiter : das Nein steht am Schirm, und was gesetzt ist, sagt `gelegt`. */
 export async function zeitbefundReiheLegen(befehl, reihe, tun, beiFehler = () => false) {
   const gelegt = []; let vorher = Promise.resolve(), halt = null;
-  const alle = reihe.map((args) => { const dran = vorher; const p = zeitbefundZuerstLegen(befehl, args, async () => { await dran; if (halt) throw halt; const r = await tun(args); gelegt.push(args); return r; });
+  const alle = reihe.map((args) => { const dran = vorher; const p = zeitbefundZuerstLegen(befehl, args, async (x) => { await dran; if (halt) throw halt; const r = await tun(args, x); gelegt.push(args); return r; });
     vorher = p.catch((e) => { if (e !== halt && !beiFehler(e, args)) halt = e; }); return p.catch(() => null); });
   await Promise.all(alle); await vorher; return { gelegt, fehler: halt };
 }

@@ -357,7 +357,7 @@ export default function Zeiterfassung({
   //  le Sakra MELDE (sa propre équipe, le jour même, sans qualifier), les
   //  autres QUALIFIENT (motif obligatoire pour une absence).
   // ------------------------------------------------------------
-  const tuer = (befehl, args) => zeitbefundZuerstLegen(befehl, args, () => zeitbefundRepository[befehl](args));   // Z3 26.12 (netz:nicht_warten_1226) : der Druck liegt auf dem Gerät, bevor etwas gelesen wird
+  const tuer = (befehl, args) => zeitbefundZuerstLegen(befehl, args, (x) => zeitbefundRepository[befehl]({ ...args, ...x }));   // Z3 26.12 (netz:nicht_warten_1226) : der Druck liegt auf dem Gerät, bevor etwas gelesen wird
   const praesenzSetzen = (z, status, grund) => mitLauf(async () => {
     if (sicht === "sakra") {
       await tuer("melden", { sid: z.sid, tag: z.tag, person: z.person,
@@ -577,7 +577,7 @@ export default function Zeiterfassung({
     // le pose a la pile dans tous les cas.
     let gelegt = []; const verpasst = [];   // REV-ZB-19 : les lignes qualifiées par un autre depuis l'écran
     try {
-      const r = await zeitbefundReiheLegen("qualifizieren", auftraege, (a) => zeitbefundRepository.qualifizieren(a), (e, a) => { if (!e || e.message !== tt(PRAESENZ_INZWISCHEN)) return false; verpasst.push(a.person.name); return true; });
+      const r = await zeitbefundReiheLegen("qualifizieren", auftraege, (a, x) => zeitbefundRepository.qualifizieren({ ...a, ...x }), (e, a) => { if (!e || e.message !== tt(PRAESENZ_INZWISCHEN)) return false; verpasst.push(a.person.name); return true; });
       gelegt = r.gelegt; if (r.fehler) throw r.fehler;
     } finally {
       // Ce qui part à la pile, ce sont les ORDRES PASSÉS — pas les lignes de
@@ -624,7 +624,7 @@ export default function Zeiterfassung({
     if (!await bestaetige(tt("Kasten als durchgeführt befunden"),
       tt("Jede noch offene Zeile dieses Kastens wird als durchgeführt befundet."),
       auftraege, uebersprungen, tt("Befunden"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return;
-    const verpasst = [], abgesagt = [], r = await zeitbefundReiheLegen("durchfuehrungSetzen", spaet.grund ? auftraege.map((a) => ({ ...a, notiz: spaet.grund })) : auftraege, (a) => zeitbefundRepository.durchfuehrungSetzen(a), (e, a) => { if (e && e.message === tt(DURCHFUEHRUNG_INZWISCHEN)) { verpasst.push(a.person.name); return true; } if (e && e.absage) { abgesagt.push(a.person); return true; } return false; }); if (r.fehler) throw r.fehler;   // REV-ZB-19 : une ligne constatée par un autre depuis l'écran reste telle quelle
+    const verpasst = [], abgesagt = [], r = await zeitbefundReiheLegen("durchfuehrungSetzen", spaet.grund ? auftraege.map((a) => ({ ...a, notiz: spaet.grund })) : auftraege, (a, x) => zeitbefundRepository.durchfuehrungSetzen({ ...a, ...x }), (e, a) => { if (e && e.message === tt(DURCHFUEHRUNG_INZWISCHEN)) { verpasst.push(a.person.name); return true; } if (e && e.absage) { abgesagt.push(a.person); return true; } return false; }); if (r.fehler) throw r.fehler;   // REV-ZB-19 : une ligne constatée par un autre depuis l'écran reste telle quelle
     sage(`${tt("Befundet")}: ${auftraege.length - verpasst.length - abgesagt.length}` + (verpasst.length ? ` · ${tt("inzwischen von jemand anderem gesetzt, nicht geändert")}: ${verpasst.join(", ")}` : "") + (abgesagt.length ? ` · ${abgesagtSatz(abgesagt)}` : ""), verpasst.length || abgesagt.length ? "err" : undefined);
   });
 

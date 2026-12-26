@@ -35,6 +35,12 @@ describe("Sakra meldet sein Team : zuerst auf dem Gerät", () => {
   it("Schlüssel aus, oder ein anderes Konto : nichts gelegt, nichts geschickt", async () => {
     alt(); h.konto = "B"; await zeitbefundeNachholen(); expect(h.melden).not.toHaveBeenCalled(); h.an = "aus"; h.konto = "C"; await zeitbefundZuerstLegen("melden", A, async () => { expect(zeitbefundeHier()).toEqual([]); });
   });
+  it("jeder Druck hat eine Nummer für den Verlauf ; steht der Zustand schon (die Schlange war schneller), holt dieselbe Tür nur nach, was fehlt", async () => {
+    let x; await zeitbefundZuerstLegen("melden", A, async (y) => { x = y; expect(zeitbefundeHier()[0].nr).toBe(y.druck.id); }); expect(x.druck.id).toMatch(/^zb-/); expect(x.druck.nachtrag).toBeUndefined();
+    const mitNr = () => localStorage.setItem(ZEITBEFUND_WARTET + "A", JSON.stringify([{ id: "x", am: AM, befehl: "melden", args: A, nr: "zb-1" }]));
+    mitNr(); h.magasin = { [K]: { st: "abwesend", ts: "2026-12-23T08:00:04.000Z" } }; await zeitbefundeNachholen(); expect(h.melden.mock.calls).toEqual([[{ ...A, druck: { id: "zb-1", nachtrag: true } }]]); expect(zeitbefundeHier()).toEqual([]);
+    mitNr(); h.magasin = { [K]: { st: "anwesend", ts: "2026-12-23T08:00:04.000Z" } }; await zeitbefundeNachholen(); expect(h.melden).toHaveBeenCalledTimes(1); expect(zeitbefundeHier()).toEqual([]);
+  });
   it("eine Reihe (« Alle anwesend ») : alle liegen vor der ersten, sie gehen der Reihe nach ; Überspringen und Abbruch wie bisher", async () => {
     const B = (pi) => ({ ...A, ort: { ...A.ort, pi } }), reihe = [B(1), B(2), B(3)]; let los; const erste = new Promise((r) => { los = r; }), folge = [];
     const lauf = zeitbefundReiheLegen("qualifizieren", reihe, async (a) => { folge.push(a.ort.pi); if (a.ort.pi === 1) await erste; }); expect(zeitbefundeHier()).toHaveLength(3); await Promise.resolve(); await new Promise((r) => setTimeout(r)); expect(folge).toEqual([1]); los();

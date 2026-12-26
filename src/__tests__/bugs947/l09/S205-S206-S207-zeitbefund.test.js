@@ -303,7 +303,7 @@ describe("S206-2 — ce qui a été posé reste reprenable même si la boucle ca
   it("les ordres RÉELLEMENT passés sont collectés", () => {
     expect(k, "kastenAnwesend introuvable").not.toBe("");
     // Z3 26.12 : la boucle vit dans zeitbefundReiheLegen, qui rend les lignes passées même quand elle casse (zeitbefund-zuerst-gelegt-1226)
-    expect(k).toMatch(/const r = await zeitbefundReiheLegen\("qualifizieren", auftraege, \(a\) => zeitbefundRepository\.qualifizieren\(a\)/);
+    expect(k).toMatch(/const r = await zeitbefundReiheLegen\("qualifizieren", auftraege, \(a, x\) => zeitbefundRepository\.qualifizieren\(\{ \.\.\.a, \.\.\.x \}\)/);
     expect(k).toMatch(/gelegt = r\.gelegt; if \(r\.fehler\) throw r\.fehler;\s*\n\s*\} finally \{/);
   });
 
