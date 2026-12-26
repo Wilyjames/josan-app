@@ -26,7 +26,6 @@ export async function imHintergrund(EIN, ereignisse, { maxMs = WORKER_MAX_MS, op
   } catch { return null; } finally { clearTimeout(uhr); if (w) try { w.terminate(); } catch { /* déjà parti */ } }
 }
 
-import { werDaNr } from "../../lib/verfuegbarkeit/wirksam1226.js";   // « Wer ist da? » : ein neues Wort der Einsatzleitung, eine neue Rechnung
 const txt = (x) => (x == null ? "" : String(x)).trim();
 /** « name:… » → l'id de la fiche, si UNE seule personne active porte ce nom ; sinon l'événement reste tel quel et le moteur le refuse en mots. */
 export function mitPersonId(ereignisse, stand) {
@@ -76,7 +75,7 @@ export function vorherSetzen(stand, ereignisse) {
  */
 export async function folgenRechnen(ereignisse, o = {}) {
   if (o.standVon) return rechnenJetzt(ereignisse, o);
-  const k = `${werDaNr()}|${JSON.stringify(ereignisse)}`, da = GEMERKT.get(k);
+  const { werDaZeichen } = await import("../../lib/verfuegbarkeit/zeichen1226.js"), k = `${werDaZeichen()}|${JSON.stringify(ereignisse)}`, da = GEMERKT.get(k);   // A4 26.12 : une réponse de « Wer ist da? » change le résultat, pas les événements
   if (da && Date.now() - da.am < MERK_MS) return da.p;
   const p = (REIHE = REIHE.then(() => rechnenJetzt(ereignisse, o), () => rechnenJetzt(ereignisse, o)));   // un seul calcul à la fois, dans l'ordre des demandes
   GEMERKT.set(k, { am: Date.now(), p }); p.then((x) => { if (!x) GEMERKT.delete(k); }, () => GEMERKT.delete(k));

@@ -13,13 +13,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import VorschlagMarke from "../../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag } from "../../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../../i18n.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { imLeerlauf } from "../../../lib/imLeerlauf.js"; import { useWerDaNr } from "../../../lib/verfuegbarkeit/useWerDa1226.js";
+import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 import { besterPlanVorSendenAn, besterPlanWocheAn } from "./schalter.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, ohneNachweise, montagHeute, heuteBerlin } from "./sicht.js";
 import { schichtenOhneFunktion } from "../../../lib/planung/wochenVorschlag.js";
 import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js";
-import { sendenSicht } from "../../zwillingFolgen/sicht.js";
+import { sendenSicht } from "../../zwillingFolgen/sicht.js"; import { useWerDaZeichen } from "../../../lib/verfuegbarkeit/zeichen1226.js";
 import { planSendenImpakt } from "../../zwillingRegler/etape5/impakt.js";
 
 // Habillage (MA-TELEFON, 24.12., « des écrans premium seulement », porté sur le modèle de sicht.js ; ordre COORD 16:53) : UNE carte de la maison,
@@ -145,19 +145,20 @@ export default function BesterPlanVorSenden({ week, darf, lage = null, onSoSende
   const [beimStart] = useState(() => Date.now()), nun = jetzt == null ? beimStart : jetzt;   // l'heure se lit une fois, au montage : le rendu reste pur
   const wochenMontag = useMemo(() => { try { const m = an ? String(montagVon(week)) : "", h = montagHeute(nun); return m && (m === h || (m > h && besterPlanWocheAn())) ? m : ""; } catch { return ""; } }, [an, week, nun]);
   const dieseWoche = !!wochenMontag, kommend = dieseWoche && wochenMontag !== montagHeute(nun);
-  const [ergRoh, setErg] = useState(null), erg = ergRoh && ergRoh.fuer === wochenMontag ? ergRoh : null, [auf, setAuf] = useState(false), [aus, setAus] = useState(() => new Set()), lauf = useRef(0), da1226 = useWerDaNr();
+  const wd = useWerDaZeichen();   // « Wer ist da? » : eine Antwort ändert sich, der Vorschlag von vorher verschwindet und wird neu gerechnet
+  const [ergRoh, setErg] = useState(null), erg = ergRoh && ergRoh.fuer === wochenMontag && ergRoh.wd === wd ? ergRoh : null, [auf, setAuf] = useState(false), [aus, setAus] = useState(() => new Set()), lauf = useRef(0);
   useEffect(() => {
     if (!dieseWoche) return undefined;   // une autre semaine : rien ne se montre (plus bas), rien n'est à effacer
     const nr = ++lauf.current; let lebt = true;
     const los = async () => {
       try {
         const f = rechnen || (await import("./rechnen.js")).besterPlanRechnen, r = await f({ ...(jetzt == null ? {} : { jetzt }), ...(kommend ? { montag: wochenMontag } : {}) });
-        if (lebt && nr === lauf.current) { setErg(r ? { ...r, fuer: wochenMontag } : null); setAus(new Set()); }
+        if (lebt && nr === lauf.current) { setErg(r ? { ...r, fuer: wochenMontag, wd } : null); setAus(new Set()); }
       } catch (e) { console.warn("[bester-plan] nicht gerechnet", e); if (lebt && nr === lauf.current) setErg(null); }
     };
     const halt = imLeerlauf(los, 2500);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
-  }, [dieseWoche, kommend, wochenMontag, week, rechnen, jetzt, da1226]);
+  }, [dieseWoche, kommend, wochenMontag, week, rechnen, jetzt, wd]);
   const sicht = useMemo(() => (erg && erg.V ? besterPlanSicht(erg.V, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), titelVon: erg.titelVon || ((o) => o.titel), wochenTag: (week && week.tag) || "", kommend }) : null), [erg, week, kommend]);
   const ohne = useMemo(() => { try { return dieseWoche ? ohneFunktionSicht(schichtenOhneFunktion(week), { heute: heuteBerlin(nun), kommend }) : null; } catch { return null; } }, [dieseWoche, kommend, week, nun]);
   const senden = useMemo(() => { try { return dieseWoche && erg && lage && folgenVorGesteAn() ? sendenSicht(erg.V, planSendenImpakt({ lage })) : null; } catch { return null; } }, [dieseWoche, erg, lage]);

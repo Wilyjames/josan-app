@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { wocheLadenFuer } from "./wocheLaden.js";
 import { useAppStand } from "../v2/anschluss/QuellenBand.jsx";
-import { standWirksam } from "../../lib/verfuegbarkeit/wirksam1226.js"; import { useWerDaNr } from "../../lib/verfuegbarkeit/useWerDa1226.js";
+import { standWirksam } from "../../lib/verfuegbarkeit/wirksam1226.js"; import { useWerDaZeichen } from "../../lib/verfuegbarkeit/zeichen1226.js";
 import { betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { dossierAn } from "./nachJa.js"; import { dreiPlaeneAn } from "./dreiPlaene.js";
@@ -34,7 +34,7 @@ function Innen({ mitDossier, offene, ziel, stand: standVon, heute: heuteVon }) {
   const [neuer, setNeuer] = useState(null);
   const stand0 = useMemo(() => (basis && Array.isArray(basis.weeks) && dazu.length ? { ...basis, weeks: [...basis.weeks, ...dazu.filter((w) => !basis.weeks.some((x) => x && x.tag === w.tag))] } : basis), [basis, dazu]);
   const stand1 = useMemo(() => (neuer && neuer.basis === basis && stand0 ? { ...stand0, weeks: stand0.weeks.map((w) => (w && w.tag === neuer.woche.tag ? neuer.woche : w)) } : stand0), [stand0, neuer, basis]);
-  const da1226 = useWerDaNr(), stand = useMemo(() => { const w = standWirksam(stand1); return da1226 && w && w === stand1 ? { ...w } : w; }, [stand1, da1226]);   // « Wer ist da? » : auch in den nachgelesenen Wochen ; ein neues Wort, neue Pläne
+  const da1226 = useWerDaZeichen(), stand = useMemo(() => { const w = standWirksam(stand1); return da1226 && w && w === stand1 ? { ...w } : w; }, [stand1, da1226]);   // « Wer ist da? » : auch in den nachgelesenen Wochen ; ein neues Wort, neue Pläne
   const neuLesen = useCallback(async (montag) => { const r = await wocheLadenFuer(montag); if (r.ok) setNeuer({ basis, woche: r.woche }); return r; }, [basis]);
   const laden = useCallback(async (montag) => { const r = await wocheLadenFuer(montag); if (r.ok) setDazu((l) => [...l.filter((w) => w.tag !== r.woche.tag), r.woche]); return r; }, []);
   //  l'Anfahrt : la matrice des distances et LA lecture du Wochenplan, chargées une fois ; pas lues : la ligne dit « nicht gelesen »

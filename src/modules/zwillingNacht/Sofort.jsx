@@ -4,7 +4,7 @@
 //  personne et par jour, ce qui reste à régler, UN bouton plein « Übernehmen » → la feuille existante de l'app (Ja, Rückgängig), « Später ».
 //  Rien n'est écrit ni envoyé ici. Seul le profil qui voit le Wochenplan la reçoit.
 // ============================================================
-import { useEffect, useRef, useState } from "react"; import { useWerDaNr } from "../../lib/verfuegbarkeit/useWerDa1226.js";
+import { useEffect, useRef, useState } from "react"; import { useWerDaZeichen } from "../../lib/verfuegbarkeit/zeichen1226.js";
 import VorschlagMarke from "../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag, NICHT_EINGETRAGEN } from "../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
@@ -84,7 +84,7 @@ export function SofortBild({ sicht, onNehmen, onSpaeter, onUnterkunft = null, on
 
 /** @param quelle { antrag } (une absence accordée) | { fahrzeugId } (un véhicule tombé) | { hausId, vorher } (une maison quittée ; `vorher` = l'entrée lue AVANT l'écriture) | { panne } (une personne déjà tombée, lot 2c) */
 export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt = null, stufe = null }) {
-  const [lage, setLage] = useState(null), [fehler, setFehler] = useState(""), [an, setAn] = useState(null), [eilt, setEilt] = useState(""), [aufgabe, setAufgabe] = useState(""), [abgesagt, setAbgesagt] = useState(false), [getan, setGetan] = useState(null), da1226 = useWerDaNr(), daErst = useRef(da1226);
+  const [lage, setLage] = useState(null), [fehler, setFehler] = useState(""), [an, setAn] = useState(null), [eilt, setEilt] = useState(""), [aufgabe, setAufgabe] = useState(""), [abgesagt, setAbgesagt] = useState(false), [getan, setGetan] = useState(null), da1226 = useWerDaZeichen(), daErst = useRef(da1226);
   useEffect(() => {
     let lebt = true;
     (async () => {

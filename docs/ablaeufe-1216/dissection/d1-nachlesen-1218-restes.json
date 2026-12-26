@@ -178,7 +178,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/rechnen.js": {
-   "lignes": 50,
+   "lignes": 46,
    "tranches": [
     [
      45,
@@ -188,12 +188,7 @@
     [
      46,
      46,
-     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : montag passe au worker et à vorschlagenFuer ; un calcul trop long d'une semaine à venir rend null, l'écran ne se fige pas. Calcul seul, aucune écriture."
-    ],
-    [
-     47,
-     50,
-     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : besterPlanRechnen passe par nachweiseFuerPlan quand planung:plan_ungeprueft_1226 est allumée, envoie les réponses médicales au worker et ajoute les sources non vérifiées à nichtGelesen ; éteinte, le calcul d'hier"
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : montag passe au worker et à vorschlagenFuer ; un calcul trop long d'une semaine à venir rend null, l'écran ne se fige pas. Calcul seul, aucune écriture. · Changement depuis le registre, relu le 2026-12-26 (diff entier) : besterPlanRechnen passe par nachweiseFuerPlan quand planung:plan_ungeprueft_1226 est allumée, envoie les réponses médicales au worker et ajoute les sources non vérifiées à nichtGelesen ; éteinte, le calcul d'hier · Raccourci, relu le 2026-12-26 (diff entier) : Les réponses médicales voyagent dans EIN.stand au lieu d'un paramètre urteile ; nachweiseFuerPlan est appelé toujours et juge lui-même sa clé ; preiseLesen(stand.weeks) entre dans eingangAusApp ; nichtGelesen n'est plus complété ici. Calcul seul."
     ]
    ]
   },
@@ -668,7 +663,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/schalter.js": {
-   "lignes": 30,
+   "lignes": 32,
    "tranches": [
     [
      18,
@@ -679,11 +674,16 @@
      26,
      30,
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Nouvelle clé planung:plan_ungeprueft_1226 lue par planUngeprueftAn, AUS si absente ou illisible ; planUngeprueftSetzen sert aux bancs seulement"
+    ],
+    [
+     31,
+     32,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : merkWer(wer) ajoute « |nachweise » au nom du casier quand planung:plan_ungeprueft_1226 est allumée : un résultat de nuit gardé ne sert que pour le même calcul ; clé éteinte, le nom d'hier."
     ]
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/sicht.js": {
-   "lignes": 176,
+   "lignes": 165,
    "tranches": [
     [
      161,
@@ -692,8 +692,8 @@
     ],
     [
      165,
-     176,
-     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : ohneNachweise rend la phrase à côté du nombre : sans Nachweise lus, ou sans les médicaux seulement, « Es können mehr Stunden offen sein » ; clé éteinte ou plan non lu, une phrase vide"
+     165,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : ohneNachweise rend la phrase à côté du nombre : sans Nachweise lus, ou sans les médicaux seulement, « Es können mehr Stunden offen sein » ; clé éteinte ou plan non lu, une phrase vide · Raccourci, relu le 2026-12-26 (diff entier) : MEDIZIN_QUELLE et ohneNachweise sont partis dans ungeprueft1226.js et sont seulement redonnés d'ici, avec ohneMedizin ; le fichier ne lit plus la clé planUngeprueftAn. Aucune autre ligne changée."
     ]
    ]
   },
@@ -748,22 +748,27 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/nachweise1226.js": {
-   "lignes": 29,
+   "lignes": 37,
    "tranches": [
     [
      1,
      29,
      "Neuf, lu en entier le 2026-12-26 : Rend au calcul les documents que le serveur donne au profil et demande le oui ou non médical s'il en a le droit ; sinon les types médicaux restent dehors et « Medizinische Nachweise » est rendu comme non vérifié"
+    ],
+    [
+     30,
+     37,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : nachweiseFuerPlan rend le stand lui-même avec nachweise { urteile, ungeprueft } ; tageVon demande chaque semaine du stand avec un jour de marge ; un jour au-delà de la fenêtre du serveur : tout le médical reste dehors et la source est nommée ; ne jette jamais, n'écrit rien."
     ]
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/rechnen.worker.js": {
-   "lignes": 26,
+   "lignes": 25,
    "tranches": [
     [
      24,
-     26,
-     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Le worker reçoit urteile, pose les réponses médicales du serveur et le juge maPlanbarVerdeckt ; aucune demande ne part du worker lui-même"
+     25,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Le worker reçoit urteile, pose les réponses médicales du serveur et le juge maPlanbarVerdeckt ; aucune demande ne part du worker lui-même · Raccourci, relu le 2026-12-26 (diff entier) : Le worker lit les réponses médicales par nachweiseImWorker(EIN.stand) avant le calcul, plus par le champ urteile du message ; sans réponses le juge médical est vidé. Rien ne sort du worker."
     ]
    ]
   },
@@ -899,6 +904,26 @@
      790,
      790,
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : useNichtGelesen : si une lecture est tombée, le champ vide porte ef-warn et, sous le filtre « stumm », dit « Gerade ist nicht alles geladen. Hier kann etwas fehlen. » au lieu de « Alle Quellen haben geantwortet. ». Aucun geste ni droit changé."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/nachweiseWorker1226.js": {
+   "lignes": 9,
+   "tranches": [
+    [
+     1,
+     9,
+     "Neuf, lu en entier le 2026-12-26 : Dans un worker : les réponses de stand.nachweise.urteile sont retenues et maPlanbarVerdeckt devient le juge médical ; sans réponses, le juge est remis à null. Aucun appel au serveur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/ungeprueft1226.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Neuf, lu en entier le 2026-12-26 : ohneNachweise(V) donne la phrase à côté du nombre : une source de Nachweise manque, ou le médical seul, sinon phrase vide ; clé éteinte ou plan non lu : vide. ohneMedizin ôte cette source de la liste. Pur, n'écrit rien."
     ]
    ]
   }
