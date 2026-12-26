@@ -171,3 +171,4 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - 20261226010200 (K7) : lue, attend le « oui » du Chef ; aucune pièce ne sort de la base en production avant.
 - Lecteur neuf 27d948a492a (c4/coord-leser-1226) : 77,0 → 81,2 % en premier ; attend le jugement de Z0.
 - 04:05 : train 62 RETENU, ni au test ni en production. Z2 a compté 25 mauvaises cartes sur 800 phrases dans e18c2a09b3c et les corrige. Réparé en attendant : « Frag Wily » sans réseau garde ses lectures (ma-leicht 20/20). Ajouté : FONCTIONS-2 ab05a125fdb (accents, 159 essais verts). Tête e29d64ed632. S2 b69e3b2dc25 est prêt pour le 63.
+- 04:05 : migration 20261226010000 (le bureau meldet SES Arbeitsunfälle) lue, posée test + production, contrôlée (anonyme : non). La page qui s'en sert (LOTS-RESTES a77995d471e) part avec le 63.
