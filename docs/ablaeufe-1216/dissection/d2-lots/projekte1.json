@@ -1255,6 +1255,16 @@
      "Neuf, lu en entier le 2026-12-25 : JUMEAU-3 (25.12) : ein genehmigter Nachtrag, der den Auftrag ändert (Regel aus v2/propagation/geldAuftrag.js), läutet je einmal bei Einsatzleitung, Fahrgemeinschaft und Unterkunft, feste Kennung je Profil und Nachtrag, ohne Betrag ; schreibt selbst nichts."
     ]
    ]
+  },
+  "src/modules/projekte/nachtragWartet1226.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Neuf, lu en entier le 2026-12-26 : nachtragWartetListe : Nachträge « eingereicht » de projets vivants, restés chez le client au-delà de nachfassenTage (modellParameter, portée q1Portee), triés du plus ancien ; sans date d'envoi lisible : absents ; aucun montant. Clé business:nachtrag_wartet_1226. Pur, n'écrit rien."
+    ]
+   ]
   }
  },
  "gestes": [

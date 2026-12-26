@@ -213,12 +213,17 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx": {
-   "lignes": 848,
+   "lignes": 849,
    "tranches": [
     [
      847,
      848,
      "Changement depuis le registre, relu le 25.12 (diff entier) : la même personne sur deux Baustellen à la même heure devient un point à régler (zweiOrtePunkte) avec ses suites (FolgenZweiOrte) ; clé éteinte : rien."
+    ],
+    [
+     849,
+     849,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Quand le signe de « Wer ist da? » change et qu'une proposition de cette semaine est ouverte, vorschlagen(umfang, true) la recalcule sans vider l'écran ; ce qui est déjà repris reste annulable. Rien n'est posé au plan sans la main."
     ]
    ]
   },
@@ -275,7 +280,11 @@
   "src/modules/koordination/repository.js": {
    "lignes": 2264,
    "tranches": [
-    [2264, 2264, "26.12 : import de ketteRueckmeldung (lib/ketten/ketteGlocken1226.js) ; la cloche d une tâche de chaîne va au profil qui a ouvert la chaîne ; clé smart:kette_klar_1226, AUS : null, la cloche d hier"],
+    [
+     2264,
+     2264,
+     "26.12 : import de ketteRueckmeldung (lib/ketten/ketteGlocken1226.js) ; la cloche d une tâche de chaîne va au profil qui a ouvert la chaîne ; clé smart:kette_klar_1226, AUS : null, la cloche d hier"
+    ],
     [
      2258,
      2263,
@@ -639,7 +648,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx": {
-   "lignes": 179,
+   "lignes": 180,
    "tranches": [
     [
      176,
@@ -650,6 +659,11 @@
      178,
      179,
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : La carte porte la marque Vorschlag et ses gestes sont dits comme propositions ; le nombre se lit « mehr möglich » ; la phrase ungeprueft dit les Nachweise que le calcul n'a pas pu vérifier"
+    ],
+    [
+     180,
+     180,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Le résultat calculé porte le signe wd de « Wer ist da? » (useWerDaZeichen) : si une réponse change, l'ancien résultat n'est plus montré et l'effet recalcule. N'envoie et n'écrit rien de plus."
     ]
    ]
   },
@@ -764,12 +778,17 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/rechnen.worker.js": {
-   "lignes": 25,
+   "lignes": 26,
    "tranches": [
     [
      24,
      25,
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Le worker reçoit urteile, pose les réponses médicales du serveur et le juge maPlanbarVerdeckt ; aucune demande ne part du worker lui-même · Raccourci, relu le 2026-12-26 (diff entier) : Le worker lit les réponses médicales par nachweiseImWorker(EIN.stand) avant le calcul, plus par le champ urteile du message ; sans réponses le juge médical est vidé. Rien ne sort du worker."
+    ],
+    [
+     26,
+     26,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Le worker reçoit werDa avec le message et le pose par werDaSetzen avant de calculer (null quand rien n'est dit), à côté de la carte des clés ; même calcul sinon. N'écrit rien."
     ]
    ]
   },
@@ -925,6 +944,26 @@
      1,
      17,
      "Neuf, lu en entier le 2026-12-26 : ohneNachweise(V) donne la phrase à côté du nombre : une source de Nachweise manque, ou le médical seul, sinon phrase vide ; clé éteinte ou plan non lu : vide. ohneMedizin ôte cette source de la liste. Pur, n'écrit rien."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/usePersonenLage1224.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     24,
+     25,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : usePersonenLageMelden appelle useWerIstDaQuelle : le mot de l'Einsatzleitung (plan:verfuegbarkeit_woche_1226) est lu une fois pour tous les calculs du bureau ; clé éteinte : aucune requête. N'écrit rien."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/logic.js": {
+   "lignes": 5480,
+   "tranches": [
+    [
+     5473,
+     5480,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : darfEingeplantWerden : wortAm (mot de l'Einsatzleitung) passe devant la déclaration de la personne, NICHT_VERFUEGBAR porte son texte ; rien de dit : comme avant. vonHand retire ce seul motif pour la pose à la main et le rend en hinweis ; clé éteinte : verdict inchangé."
     ]
    ]
   }
