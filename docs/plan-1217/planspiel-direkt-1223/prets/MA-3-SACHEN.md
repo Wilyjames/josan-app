@@ -521,3 +521,5 @@ Restes : AZK (l'app ne calcule pas le solde) ; numéro de l'Aufsicht (pas dans l
 
 Reste connu : « fast vom Zug erfasst, schon gemeldet? » donne d'abord le 112 ; « erinner mich nach Feierabend » sans Schicht ce jour-là demande l'heure ; un nom inconnu du Teamleiter dans une phrase de plan reçoit « kann ich noch nicht ».
 Grande série sur 4c6402d774fd : 11 964 verts, 9 rouges : 6 de a4-fragen-1226, rouges aussi sur zug64 sans mon travail ; 1 fichier du catalogue, refait dans ce sha ; 1 délai dépassé (deux séries en même temps) ; 1 connu (manuel absent chez moi).
+
+**26.12., 11:15** 90f642626e59 (c4/ma3-ganze-sache-1226), à la place de 0d447bdf11f9. Troisième liste à l'aveugle, plus dure que les deux premières : environ 22 bonnes sur 50 avant réparation. Appris : un résultat juste dans l'essai peut encore être retenu par la garde des cartes dans l'app ; jouer dans l'app montée. Reste connu : reprendre un Feierabend touché par erreur (Wily montre le bouton), effacer une photo par une phrase, « heute früher frei » répond par l'horaire.
