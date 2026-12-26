@@ -27,6 +27,8 @@ function leute(s) {
 
 /** Das Büro. w : { P, O, drole, projekte } */
 const BUERO = [
+  // Preise eines Kunden : der Name muss mit (vorher blieb nur « Welche Preise hat der Kunde? » übrig)
+  (s, w) => (/(?:^|\s)(?:preise?n?|preisliste|preiskatalog|stundens[aä]tze?n?|verrechnungss[aä]tze?n?)(?!\p{L})/iu.test(s) && (/(?:^|\s)kunden?(?!\p{L})/iu.test(s) || w.kunde) && (FRAGE.test(s) || /^(?:zeig|nenn|sag)\p{L}*\s|^(?:die\s+)?(?:preis|stundens|verrechnungss)/iu.test(s)) && !/material|artikel|einkauf|sprit|diesel|liter|tank|rechnung|nachtrag|unterkunft|hotel|pension|miet|lohn|mitarbeiter|\d\s*(?:€|euro)|(?:^|\s)(?:auf|änder\p{L}*|erhöh\p{L}*|setz\p{L}*|trag)(?!\p{L})/iu.test(s) ? `⇢koo-f7 #kundenpreis ${s}` : null),
   // eine Aufgabe weitergeben (vorher : « kann ich nicht in einem Schritt »)
   (s) => { const w = weiterSatz(s); return w ? `⇢g:aufgabe_weiter ${w}` : null; },
   // Gerät gestohlen : der Zugang muss zu, nichts anderes (vorher : « Lösch den Vorfall »)
@@ -40,7 +42,7 @@ const BUERO = [
   // eine falsche Rückgabe : sie wird zurückgenommen, nie noch einmal angenommen
   (s, w) => (!FRAGE.test(s) && /rück[gj]abe(?!\p{L}*(?:frist|termin|datum))/iu.test(s) && /falsch|rückgängig|stornier|(?:^|\s)stimmt\s+n/iu.test(s) && !/miet|(?:^|\s)(?:ab)?lehn|fahrzeug|wagen|(?:^|\s)(?:kombi|bus|auto|transporter|sprinter)(?!\p{L})|schlüssel/iu.test(s) ? (RUECK_FORM.test(zerlegen(s)[0]) ? `⇢g:mk_rueck ${s}` : `⇢g:mk_rueck Die Rückgabe${w.P ? ` durch ${w.P}` : ""} war falsch`) : null),
   // « buch vier Baken statt vierzehn » berichtigt eine Buchung, es ist kein Verbrauch
-  (s) => { const m = /^(?:bitte\s+)?buch\p{L}*\s+(?:(?:mal|bitte|nur)\s+)*(\S+)\s+(\p{L}{3,})\s+(?:statt|anstatt|nicht)\s+(\S+?)[\s.!]*$/iu.exec(s); const n = m && zahlWort(m[1]), alt = m && zahlWort(m[3]); return n && alt ? `⇢g:mk_menge Berichtige die Buchung von ${alt} ${gross(m[2])} auf ${n}` : null; },
+  (s) => { const m = /^(?:bitte\s+)?buch\p{L}*\s+(?:(?:mal|bitte|nur)\s+)*(\S+)\s+(\p{L}{3,})\s+(?:statt|anstatt|nicht)\s+([^\s:,.!]+)(?:\s*[:,]\s*(?:weil\s+)?(\S.*?))?[\s.!]*$/iu.exec(s); const n = m && zahlWort(m[1]), alt = m && zahlWort(m[3]); return n && alt ? `⇢g:mk_menge Berichtige die Buchung von ${alt} ${gross(m[2])} auf ${n}${m[4] ? `: ${gross(m[4])}` : ""}` : null; },
   // die drei schlimmsten Stellen
   (s) => (/(?:^|\s)wo\s+(?:klemmt|hakt|brennt|drückt)(?:'?s|\s+es)?(?!\p{L})/iu.test(s) && /schlimmste|dringendste|wichtigste|größte|(?:^|\s)drei(?!\p{L})/iu.test(s) ? "⇢plan-f31 Welche Baustellen haben die meisten Probleme" : null),
   (s) => (/abweichung(?:en)?(?!\p{L})/iu.test(s) && /(?:zwei|2|mehrere)\s+jahre?\s+(?:hintereinander|nacheinander|in\s+folge)|(?:beiden|zwei)\s+jahren/iu.test(s) ? "⇢qm-f6 Welche Abweichungen wiederholen sich" : null),
@@ -69,6 +71,7 @@ export function fehltRest(roh, { welt = null, drole = null } = {}) {
   const s = txt(roh).replace(/\s+/gu, " "); if (s.length < 8 || s.length > 220 || s.startsWith("⇢")) return null;
   if (!drole || drole === "mitarbeiter") return leute(s);
   const worte = new Set(s.toLowerCase().split(/[^\p{L}\d]+/gu)), hat = (v) => worte.has(v) || worte.has(`${v}s`), P = [...new Set(maVon(welt).map((m) => txt(m && m.name)))].filter((n) => n && hat(n.split(" ")[0].toLowerCase())), O = orteIm(welt).filter((o) => { const v = txt(o).split(/[\s/]+/u)[0].toLowerCase(); return v.length > 3 && [...worte].some((x) => x === v || x === `${v}er`); });
-  const w = { P: P.length === 1 ? P[0] : "", viele: P.length > 1 && new Set(P.map((n) => n.split(" ")[0])).size === 1 ? P : [], O: O.length === 1 ? O[0] : "", drole, projekte: projekteVon(welt) };
+  const sd = ((welt && welt.data) || {}).stammdaten || {}, flachS = ` ${s.toLowerCase().replace(/[^\p{L}\d]+/gu, " ")} `, kunde = [...(sd.kunden || []), ...(sd.kundenStammdaten || [])].some((k) => { const n = txt(k && typeof k === "object" ? k.name : k).toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim(); return n.length > 3 && flachS.includes(` ${n} `); });
+  const w = { P: P.length === 1 ? P[0] : "", viele: P.length > 1 && new Set(P.map((n) => n.split(" ")[0])).size === 1 ? P : [], O: O.length === 1 ? O[0] : "", drole, kunde, projekte: projekteVon(welt) };
   for (const z of BUERO) { const r = z(s, w); if (r && r !== s) return r; } return null;
 }
