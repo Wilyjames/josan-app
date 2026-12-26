@@ -68,7 +68,7 @@ import { torWache } from "../../../lib/torwache.js"; import { sinnAbgleichen, un
 
 /** Le préfixe des cloches de ce veilleur : il émet ET il retire, et il ne
  *  touche qu'à ses propres avis (§11.1 de la maison). */
-export const UK_PRUEFUNG_PRAEFIX = "uk-pruefung:"; const BEDARF_RUHE_MS = 4000;   // länger als das Nachlesen der Woche (zielPlan1224/uebernehmenTuer.js, 1,8 s)
+export const UK_PRUEFUNG_PRAEFIX = "uk-pruefung:"; const PRUEFUNG_RUHE_MS = 800, BEDARF_RUHE_MS = 4000;   // länger als das Nachlesen der Woche (zielPlan1224/uebernehmenTuer.js, 1,8 s)
 
 function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter: mitarbeiterRoh = null,   // eslint-disable-line react-refresh/only-export-components -- exporté en bas, par nachAnzeige
   baustellenAdr = null, kraftstoffWerte = null }) { const gelesen = useQuellenGelesen({ weeks: weeksRoh || [], mitarbeiter: mitarbeiterRoh }), weeks = gelesen.plan ? weeksRoh : null, mitarbeiter = gelesen.stamm ? mitarbeiterRoh : null;   // A4 23.12 : non lu = `null`, jamais une liste vide (le tour le sait déjà : « nicht gelesen »)
@@ -114,7 +114,8 @@ function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter:
     bedarf: waechterTor(), freigabe: waechterTor() }));
 
   useEffect(() => {
-    if (!aktiv) return;
+    if (!aktiv) return undefined;
+    const warte = setTimeout(() => {   // Z2 26.12 : beim Öffnen kommen acht Lesungen kurz nacheinander, und jede ließ die ganze Prüfung neu rechnen (bis 1 s Stillstand der Seite). Sie rechnet einmal, wenn es ruhig ist
     // `null` TANT QUE LA LECTURE N'A PAS ABOUTI, jamais `[]` : une liste vide
     // inventée ferait dire au tour « personne n'a besoin de rien », et
     // `praemissenLesen` ne pourrait plus distinguer les deux.
@@ -215,6 +216,7 @@ function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter:
           typen: ["unterkunft_pruefung_kandidat"], sollIds: lot.map((n) => n.id) });
       });
     })().catch((e) => console.warn("[unterkunft] Prüfung im Hintergrund", e));
+    }, PRUEFUNG_RUHE_MS); return () => clearTimeout(warte);
   }, [qc, aktiv, weeks, mitarbeiter, baustellenAdr, kraftstoffWerte, verbrauch,
     qU.isSuccess, qU.data, qZ.isSuccess, qZ.data, qK.isSuccess, qK.data,
     qR.isSuccess, qR.data, qLt.isSuccess, qLt.data, qD.isSuccess, qD.data,
