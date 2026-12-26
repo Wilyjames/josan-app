@@ -1,0 +1,138 @@
+
+ RUN  v4.1.11 /home/user/wt/zs4
+
+ ❯ |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js (40 tests | 6 failed) 14736ms
+   × chefin : äh die pension probe bis wann haben wir die denn gemietet 34ms
+   × chefin : welche baustellen sind denn jetz bald fertig ich sag mal bis ende januar 28ms
+   × chefin : was hört denn jetzt im januar alles auf an baustellen 21ms
+   × chefin : wer ist denn in test dorf am bahnübergang der verantwortliche von uns 39ms
+   × chefin : der mietvertrag von der wohnung modell bis wann können wir da eigentlich noch kündigen 23ms
+   × die Nachbarfragen behalten ihre Antwort 1100ms
+ ❯ |baenke| src/__tests__/wily-1224/auftrag-amt-1225.test.js (125 tests | 1 failed) 120670ms
+     × psa_bestellen, gesagt von verwaltung 993ms
+ ❯ |baenke| src/__tests__/wily-1224/ressourcen/material.test.js (9 tests | 1 failed) 144788ms
+   × jeder Satz findet seine Karte, bei Material, Chefin und Administrator 53897ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js > chefin : äh die pension probe bis wann haben wir die denn gemietet
+AssertionError: expected 'unt-f20' to be 'unt-f7' // Object.is equality
+
+Expected: "unt-f7"
+Received: "unt-f20"
+
+ ❯ src/__tests__/wily-1224/a4-fragen-1226.test.js:43:76
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js > chefin : welche baustellen sind denn jetz bald fertig ich sag mal bis ende januar
+AssertionError: expected 'Bis 31.01.2027: 3 Projekte enden. · P…' to match /Bis 31\.01\.2027: 3 Projekte enden.*…/u
+
+- Expected:
+/Bis 31\.01\.2027: 3 Projekte enden.*Testdorf BÜ: Projekt Übung Eins endet/u
+
++ Received:
+"Bis 31.01.2027: 3 Projekte enden. · Projekt Übung Eins endet am 31.12.2026, in 15 Tagen · Projekt Übung Zwei endet am 08.01.2027, in 23 Tagen · Projekt Übung Drei endet am 12.01.2027, in 27 Tagen"
+
+ ❯ src/__tests__/wily-1224/a4-fragen-1226.test.js:43:126
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js > chefin : was hört denn jetzt im januar alles auf an baustellen
+AssertionError: expected 'Januar 2027: 2 Projekte enden. · Proj…' to match /Januar 2027: 2 Projekte enden.*Probe…/u
+
+- Expected:
+/Januar 2027: 2 Projekte enden.*Probeheim Strecke: Projekt Übung Drei/u
+
++ Received:
+"Januar 2027: 2 Projekte enden. · Projekt Übung Zwei endet am 08.01.2027, in 23 Tagen · Projekt Übung Drei endet am 12.01.2027, in 27 Tagen"
+
+ ❯ src/__tests__/wily-1224/a4-fragen-1226.test.js:43:126
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js > chefin : wer ist denn in test dorf am bahnübergang der verantwortliche von uns
+AssertionError: expected 'koo-f7' to be 'plan-f15' // Object.is equality
+
+Expected: "plan-f15"
+Received: "koo-f7"
+
+ ❯ src/__tests__/wily-1224/a4-fragen-1226.test.js:43:76
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js > chefin : der mietvertrag von der wohnung modell bis wann können wir da eigentlich noch kündigen
+AssertionError: expected 'unt-f20' to be 'unt-f15' // Object.is equality
+
+Expected: "unt-f15"
+Received: "unt-f20"
+
+ ❯ src/__tests__/wily-1224/a4-fragen-1226.test.js:43:76
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/a4-fragen-1226.test.js > die Nachbarfragen behalten ihre Antwort
+AssertionError: expected [ 'plan-f50', 'mat-f20', …(6) ] to deeply equal [ 'plan-f50', 'mat-f20', …(6) ]
+
+- Expected
++ Received
+
+@@ -4,7 +4,7 @@
+    "plan-f15",
+    "plan-f47",
+    "pers-f13",
+    "plan-f50",
+    "plan-f19",
+-   "ln-f12",
++   "nb-f17",
+  ]
+
+ ❯ src/__tests__/wily-1224/a4-fragen-1226.test.js:52:46
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/auftrag-amt-1225.test.js > ① jede Wendung trifft ihre Karte > psa_bestellen, gesagt von verwaltung
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Wir brauchen 5 neue Warnwesten → Frage",
++ ]
+
+ ❯ src/__tests__/wily-1224/auftrag-amt-1225.test.js:17:265
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |baenke| src/__tests__/wily-1224/ressourcen/material.test.js > jeder Satz findet seine Karte, bei Material, Chefin und Administrator
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "material Lieferschein drucken ← Für Musterstadt brauchen wir einen Lieferschein → Lege den Bedarf für Musterstadt Gbf an: 1 Lieferschein [Bedarf anlegen]",
++   "material Verlust buchen ← In Musterstadt fehlt 1 Absperrgitter → Lege den Bedarf für Musterstadt Gbf an: 1 Absperrgitter [Bedarf anlegen]",
++ ]
+
+ ❯ src/__tests__/wily-1224/ressourcen/material.test.js:8:459
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  3 failed | 120 passed | 1 skipped (124)
+      Tests  8 failed | 4229 passed | 38 skipped (4275)
+   Start at  11:21:25
+   Duration  513.64s (transform 57.18s, setup 18.27s, import 372.11s, tests 1638.85s, environment 11ms)
+

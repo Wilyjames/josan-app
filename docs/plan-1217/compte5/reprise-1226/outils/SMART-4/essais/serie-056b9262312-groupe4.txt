@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/user/wt/zs4
+
+[r3638-tempo-archiv ①] Aufrufe 3, Archiv-Lesungen 0, Bytes 0, davon Archiv 0
+
+ Test Files  197 passed (197)
+      Tests  1737 passed (1737)
+   Start at  11:09:40
+   Duration  199.88s (transform 70.60s, setup 72.90s, import 498.51s, tests 163.86s, environment 46ms)
+
