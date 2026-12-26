@@ -52,8 +52,8 @@ export function personLage(p, { zeilen, woche, heute }) {
   return { ...p, z, stand, start, fort, ganzFort, nein, seit, lange, fragen, art: fort.length ? (L(p.krank).some((t) => fort.includes(t)) ? "krank" : "urlaub") : null, tageNicht: z && z.stand === "nicht" ? L(z.tage) : [] };
 }
 export function zaehlen(lagen) {
-  const a = { da: 0, nicht: 0, offen: 0, fort: 0 };
-  for (const l of L(lagen)) if (l.stand === "weg" || l.stand === "nicht") a.nicht++; else if (l.ganzFort) a.fort++; else if (l.stand) a.da++; else a.offen++;
+  const a = { da: 0, teils: 0, nicht: 0, offen: 0, fort: 0 };
+  for (const l of L(lagen)) if (l.stand === "weg" || l.stand === "nicht") a.nicht++; else if (l.ganzFort) a.fort++; else if (l.stand === "teils") a.teils++; else if (l.stand) a.da++; else a.offen++;
   return a;
 }
 /** Les groupes de la feuille : ce qui demande un regard d'abord, puis tout le monde de A à Z, puis Urlaub et krank, puis ceux qui ne travaillent plus ici. */
