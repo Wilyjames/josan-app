@@ -90,10 +90,12 @@ async function mZurueckLesen(o) {
   return { zeilen, offen: [BLEIBT], schritt: schritt(o, NK_TUER.M_ZURUECK, { id: v.n.id, massnahmeId: w.m.id, grund }, "Die Maßnahme zurückziehen") };
 }
 const BIS = new RegExp(`\\b(?:bis|auf)\\s+(?:zum\\s+|den\\s+)?(${TAGWORT})(?=[\\s,;.:]|$)`, "iu"), UM = /\bum\s+(\d{1,2}|eine|einen|zwei|drei|vier)\s+(tage?|wochen?)\b/iu, ZAHL = { eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4 };
+/** « verlängern bis Donnerstag », gesagt an einem Donnerstag : der nächste (Z0, 26.12.2026). */
+export const fristTag = (wort, jetzt) => { const iso = tagLesen(wort, jetzt); return iso && iso === berlinTag(jetzt) && /^\p{L}+tag$|^mittwoch$/iu.test(txt(wort)) ? berlinTagPlus(iso, 7) : iso; };
 async function fristLesen(o) {
   const bsp = "Zum Beispiel: Verlängere die Frist der Maßnahme in Hanau um eine Woche"; const { kopf, text } = teilen(o.satz), leer = "Hier wartet keine Maßnahme mehr auf „erledigt“.", ohne = kopf.replace(BIS, " ").replace(UM, " ").replace(/\b(?:frist|verlänger\S*|verschieb\S*|spanne|termin)\b/giu, " ");
   const v = await vorgang(o, ohne, bsp, { passt: (n) => lebend(n).some((m) => !m.gemeldetAm), leer }); if (v.halt) return v; const w = massnahmeWahl(ohne, v.n, (m) => !m.gemeldetAm, bsp, leer); if (w.halt) return w;
-  const heute = berlinTag(o.jetzt), alt = txt(w.m.frist), b = BIS.exec(o.satz), u = UM.exec(o.satz), z = u ? (ZAHL[klein(u[1])] || Number(u[1])) * (/^w/iu.test(u[2]) ? 7 : 1) : 0, frist = b ? tagLesen(b[1], o.jetzt) : z ? berlinTagPlus(alt > heute ? alt : heute, z) : null;
+  const heute = berlinTag(o.jetzt), alt = txt(w.m.frist), b = BIS.exec(o.satz), u = UM.exec(o.satz), z = u ? (ZAHL[klein(u[1])] || Number(u[1])) * (/^w/iu.test(u[2]) ? 7 : 1) : 0, frist = b ? fristTag(b[1], o.jetzt) : z ? berlinTagPlus(alt > heute ? alt : heute, z) : null;
   const zeilen = [["Abweichung", nenn(v.n)], ["Maßnahme", txt(w.m.text)], ["Bisher bis", alt ? anzeigeTag(alt) : "nicht eingetragen"], ["Neu bis", frist ? anzeigeTag(frist) : "fehlt"], ...(text ? [["Grund", ohneEnde(text)]] : [])]; if (!frist) return { halt: b ? "Dieser Tag ist schon vorbei, oder es gibt ihn nicht." : `Bis wann? ${bsp}`, zeilen }; if (frist < heute) return { halt: "Dieser Tag ist schon vorbei.", zeilen }; if (frist === alt) return { halt: "Diese Frist steht schon da.", zeilen };
   return { zeilen, schritt: schritt(o, NK_TUER.FRIST, { id: v.n.id, massnahmeId: w.m.id, frist, vorher: alt, grund: ohneEnde(text) }, "Die neue Frist an der Maßnahme eintragen") };
 }
