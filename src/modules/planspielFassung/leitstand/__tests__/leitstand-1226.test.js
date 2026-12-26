@@ -42,7 +42,8 @@ describe("A · die Lage in einem Satz", () => {
     expect(lageSatz({ eigene: { n: 2, was: "Bett fehlt", frist: "bis heute, 17:00 Uhr" }, gefahr: [s(M, "06:00", "14:30")], jetzt: J })).toMatchObject({ kopf: "2 Entscheidungen warten auf dich", folge: "Zuerst: Bett fehlt, bis heute, 17:00 Uhr. Im Betrieb ist 1 Schicht in Gefahr." });
     expect(lageSatz({ eigene: { n: 1, was: "37 Aufgaben sind überfällig", frist: "überfällig seit Mi 21.10." }, jetzt: J }).folge).toBe("Zuerst: 37 Aufgaben sind überfällig. Im Betrieb ist keine Schicht in Gefahr.");
     expect(lageSatz({ eigene: { n: 1, was: "Bett fehlt", frist: "überfällig seit Mi 21.10." }, betrieb: false, gefahr: [s(M, "06:00", "14:30")], jetzt: J })).toMatchObject({ ton: "gelb", folge: "Zuerst: Bett fehlt, überfällig seit Mi 21.10." });
-    expect(lageSatz({ eigene: { n: 0 }, jetzt: J }).kopf).toBe("Bei dir ist nichts zu entscheiden");
+    expect(lageSatz({ eigene: { n: 0 }, jetzt: J }).kopf).toBe("Kein Fall wartet auf dich");
+    expect(lageSatz({ eigene: { n: 0, liste: true }, jetzt: J })).toMatchObject({ ton: "gut", kopf: "Keine Schicht ist in Gefahr", folge: "Was bei dir ansteht, steht in deiner Liste." });
   });
 });
 
