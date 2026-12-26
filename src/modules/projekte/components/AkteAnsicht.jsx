@@ -65,7 +65,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 //  reconstruire la grappe une seconde fois, et deux écrans qui parlent du même
 //  objet ne peuvent pas avoir deux règles.
 // ------------------------------------------------------------
-import { auditProbe, probeMaengel } from "../../../lib/audit/probe.js";
+import { auditProbe, probeMaengel } from "../../../lib/audit/probe.js"; import { auditMeldungAn } from "../../../lib/audit/meldung1226.js"; import AuditMeldung from "./AuditMeldung.jsx";
 import { radarAblegen } from "../../smart/radarRepository.js";   // SMART CH6 (12.11)
 import { NK_QK, nkFuerBaustellen } from "../../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../../lib/audit/nkGelesen1226.js";
 // K2 (01.10.2026, Wortlaut 330) : le paquet se prépare AVEC sa couverture.
@@ -861,6 +861,7 @@ export default function AkteAnsicht({
             </div>
           </div>
         )}
+        {auditMeldungAn() && <AuditMeldung probe={probe} paket={paket} ziehen={probeLaufen} laeuft={laeuft === "probe"} />}{/* die letzte Stufe der Kette (audit:meldung_1226) */}
       </section>
 
       {/* 02.10.2026 · CONCEPT SMART v1, §6 — « LA MÊME LOGIQUE S APPLIQUE À UNE
