@@ -8,6 +8,7 @@
 //  Aucune horloge lue ici (« jetzt » est passé par l'écran), aucune écriture.
 // ============================================================
 
+import { andere } from "../wilyChat1225/empfaenger.js";
 export const VERLASSEN_FEHLT = "Gruppe verlassen ist noch nicht freigeschaltet.";
 export const VERLASSEN_UNTERWEISUNG = "Aus einer Unterweisung kannst du nicht austreten.";
 /** Test de présence : le client du serveur porte-t-il le geste (team_gruppe_verlassen, 260200) ? */
@@ -99,7 +100,7 @@ export function maGruppeAnsicht(g, { jetzt = null, verlassenDa = false } = {}) {
     mitgliederZahl: `${zahl} ${zahl === 1 ? "Mitglied" : "Mitglieder"}`,
     nachrichten,
     offen: nachrichten.filter((n) => n.knopf).length,
-    schreiben: darfSchreiben(g),
+    schreiben: darfSchreiben(g), an: andere(g.mitglieder),
     mitglieder: infoMitglieder(g),
     verlassen: g.typ === "unterweisung" ? { aktiv: false, grund: VERLASSEN_UNTERWEISUNG }
       : verlassenDa ? { aktiv: true, grund: null } : { aktiv: false, grund: VERLASSEN_FEHLT },
