@@ -1,0 +1,40 @@
+einsatzleiter|Wer arbeitet am Mittwoch in Testdorf? >> reicht das? >> dann gib noch Silas dazu
+einsatzleiter|Wer ist am Dienstag frei? >> hat davon einer den SAS-Schein? >> den nehm ich, setz ihn in Probeheim ein
+einsatzleiter|Tausch Alba und Cleo am Montag >> ach ne, erst am Dienstag >> [Ja, ausführen] >> war doch falsch, mach zurück
+einsatzleiter|Was ist morgen los? >> und am Wochenende? >> wer hat da Dienst?
+einsatzleiter|Wer hat seine Schicht für Montag noch nicht bestätigt? >> erinner die mal >> [Ja, ausführen]
+einsatzleiter|Meld Elif für Montag krank >> nein, nur vormittags kann sie nicht >> doch, den ganzen Tag
+chefin|Wie steht es um das Geld? >> was ist der größte Posten? >> und letzten Monat?
+chefin|Wer war diesen Monat am häufigsten krank? >> wie oft genau? >> und Dario?
+chefin|Stimmt es dass Joris einen Vorschuss will? >> wie viel denn? >> okay, genehmigen >> [Ja, ausführen]
+chefin|Wie viele Stunden haben wir im Dezember gearbeitet? >> im Vergleich zum November? >> woran liegt das?
+chefin|Schreib Sverre dass er mich anrufen soll >> heute noch >> und Enno genauso
+teamleiter|Wie viele sind wir morgen? >> wer genau denn? >> hat jeder eine Unterkunft?
+teamleiter|Mir fehlt morgen einer >> am besten ein SI >> für Übungstal
+teamleiter|Das Rottenwarngerät ist kaputt >> bring mir ein neues >> bis Montag früh
+lohn|Zeig mir den Lohn von Enno für November >> und Oktober? >> warum ist das anders?
+lohn|Wer bekommt am meisten die Stunde? >> und wer am wenigsten? >> gib dem 50 Cent mehr
+lohn|Welche Ist-Zeiten sind noch offen? >> die von Alba >> stimmt so, bestätigen
+verwaltung|Wer hat bald Geburtstag? >> wann? >> erinner mich dran
+verwaltung|Welche Unterlagen fehlen bei Falk? >> und bei Gesa? >> schreib den beiden dass sie die schicken sollen
+verwaltung|Trag für Kira am 7. Januar Urlaub ein >> nicht Kira, Oda >> und den 8. auch
+verwaltung|Wer ist heute krank gemeldet? >> seit wann ist der krank? >> hat er einen Schein geschickt?
+fuhrpark|Welche Fahrzeuge sind in der Werkstatt? >> wann kommt das wieder? >> wer hatte es vorher?
+fuhrpark|Wie viele Kilometer hat Kombi 4? >> und Kombi 3? >> wer von den beiden muss eher zur Inspektion?
+fuhrpark|Gib Kira den Kleinwagen 8 >> ab 2. Januar >> bis zum 10. >> [Ja, ausführen]
+material|Was haben wir an Absperrbaken? >> wo liegen die? >> bestell 20 neue >> ach, 25
+material|Wer hat das Rottenwarngerät? >> seit wann? >> er soll es zurückgeben
+unterkunft|Sind in Haus Übungsblick noch Betten frei? >> ab wann? >> tu Kira da rein
+unterkunft|Welche Verträge enden im Januar? >> was kostet das im Monat? >> kündige das
+fahrgemeinschaft|Wer fährt am Sonntag nach Übungstal? >> wann geht es los? >> nimmt der noch jemanden mit?
+fahrgemeinschaft|Wer hat kein Auto für Montag? >> wer könnte die mitnehmen? >> teil das bitte ein
+lnb|Welche Leistungsnachweise wurden abgelehnt? >> warum? >> fordere den neu an
+lnb|Wie viele Nachweise sind diesen Monat schon da? >> und wie viele fehlen? >> von wem?
+qm|Zeig mir die offene Abweichung >> wo war das? >> setz eine Frist bis 10. Januar
+qm|Was wurde letzte Woche geprüft? >> und diese? >> wann ist das nächste Audit?
+projektmanager|Welches Projekt ist über dem Soll? >> um wie viel? >> und Projekt Übung Drei?
+projektmanager|Leg ein Projekt für Kunde Zwei an >> es heißt Gleisbau Nord >> ab Februar
+statistiker|Wie viele Leute waren im November krank? >> und im Dezember? >> welcher Monat war schlimmer?
+statistiker|Wie ist die Auslastung diese Woche? >> und nächste? >> wo ist noch Luft?
+kraftstoff|Welche Tankanfragen sind offen? >> die von Joris >> ist genehmigt
+master|Welche Schalter sind aus? >> wie viele sind an? >> mach den ersten an

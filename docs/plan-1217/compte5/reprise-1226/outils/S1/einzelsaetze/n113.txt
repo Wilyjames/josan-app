@@ -1,0 +1,105 @@
+ma|Wann hab ich morgen Schluss?
+ma|Ich schaff es heute nicht, hab Durchfall
+ma|Wer holt mich morgen ab?
+ma|Ich hab meinen Helm verloren
+ma|Wieviel Urlaub hab ich noch?
+ma|Kann ich am 5. Januar frei haben?
+ma|Meine Stunden von Dienstag stimmen nicht, ich war bis 17 Uhr da
+ma|Wo muss ich am Montag hin?
+ma|Ich will nicht mehr nachts arbeiten
+ma|Hier hat sich einer in den Finger geschnitten
+ma|Wann kommt mein Geld?
+ma|Ich hab eine neue Telefonnummer
+einsatzleiter|Wen hab ich am Mittwoch noch übrig?
+einsatzleiter|Pack Bruno am Dienstag statt Gesa nach Testdorf
+einsatzleiter|Modellingen braucht am Freitag zwei Leute weniger
+einsatzleiter|Wer war schon mal in Beispielhausen?
+einsatzleiter|Lösch Kira aus der ganzen nächsten Woche
+einsatzleiter|Hat Elif für Montag schon ja gesagt?
+einsatzleiter|Die Nachtschicht in Probeheim geht am Dienstag bis 7
+einsatzleiter|Wie sieht der Donnerstag aus?
+einsatzleiter|Ruf mal alle an die noch nicht zugesagt haben
+einsatzleiter|Ist jemand doppelt eingeteilt?
+teamleiter|Falk ist eine halbe Stunde zu spät gekommen
+teamleiter|Hier fehlen zwei Absperrbaken
+teamleiter|Kannst du dem Büro sagen dass der Bauleiter nicht da ist?
+teamleiter|Wer hat hier den Schein für die Aufsicht?
+teamleiter|Wir machen heute eine Stunde länger
+teamleiter|Es regnet zu stark, wir hören auf
+teamleiter|Mach ein Foto vom Schaden in die Akte
+teamleiter|Welche Nummer hat der Bauleiter?
+chefin|Wieviel hat uns Beispielhausen im Dezember gekostet?
+chefin|Gib Dario eine Verwarnung
+chefin|Was machen die anderen gerade?
+chefin|Wir nehmen ab Januar keine Aufträge mehr von Kunde Drei an
+chefin|Zeig mir wer am meisten krank war
+chefin|Hat die Einsatzleitung alles im Griff?
+chefin|Kunde Eins will einen Preis für vier Leute im Februar
+chefin|Wie viele Leute bräuchten wir mehr?
+chefin|Schieb das Gespräch mit Ida auf Donnerstag
+chefin|welche Fristen laufen nächste Woche ab?
+verwaltung|Arvid braucht einen Termin beim Betriebsarzt
+verwaltung|Wer hat noch keinen unterschriebenen Vertrag?
+verwaltung|Linus wohnt nicht mehr in Musterstadt
+verwaltung|Schick Elif die Unterlagen für den neuen Schein
+verwaltung|Welche Papiere fehlen bei Jaro?
+verwaltung|Joris ist jetzt verheiratet
+verwaltung|wer hat gestern die Datei Übergabeprotokoll geändert?
+verwaltung|Was läuft im Januar alles ab?
+lohn|Bei Alba sind zwei Tage doppelt drin
+lohn|Wer hat im Dezember nachts gearbeitet?
+lohn|Kira kriegt diesen Monat keinen Zuschlag
+lohn|Zieh Enno 50 Euro ab, er hat den Schlüssel verloren
+lohn|Was fehlt noch damit ich den Dezember abschließen kann?
+lohn|Gib mir die Stunden von allen als Liste
+lohn|Hat Falk seinen Vorschuss schon zurückgezahlt?
+fuhrpark|Wer fährt eigentlich den Kleinwagen 8?
+fuhrpark|Beim Kombi 4 sind die Reifen abgefahren
+fuhrpark|Meld den Bus 6 zum TÜV an
+fuhrpark|Kastenwagen 2 stand gestern im Halteverbot, 25 Euro
+fuhrpark|Wie viele Kilometer hat der Bus 5?
+fuhrpark|Für nächste Woche brauch ich noch ein Auto
+fuhrpark|Der Kombi 3 ist wieder da
+material|Wer hat noch was von uns?
+material|Enno gibt seine Handlampe morgen zurück
+material|Pack 20 Absperrbaken dazu, die sind heute gekommen
+material|Was kostet uns eine Warnleuchte?
+material|Schick das Megafon nach Probeheim
+material|Wovon haben wir zu wenig?
+lnb|Der Kunde will den Nachweis von Modellingen nochmal
+lnb|Wer hat den Zettel von Beispielhausen unterschrieben?
+lnb|Mach die Woche 51 fertig
+lnb|welche Dokumente fehlen noch beim Auftrag A-9002?
+lnb|Warum wurde Musterstadt abgelehnt?
+qm|welche Abweichungen kamen zwei Jahre hintereinander vor?
+qm|Schreib Falk eine Unterweisung zu
+qm|Ist die Maßnahme in Musterstadt schon umgesetzt?
+qm|In Testdorf stand heute einer ohne Weste im Gleis
+qm|Druck mir den Bericht vom November
+qm|Wer war beim letzten Unfall dabei?
+projektmanager|Leg bei Übung Zwei zehn Tage drauf
+projektmanager|Was kommt im Februar an Projekten?
+projektmanager|Übung Drei ist fertig
+projektmanager|Haben wir für Übung Eins genug Leute?
+projektmanager|Der Bauleiter bei Übung Zwei heißt jetzt Herr Probst
+unterkunft|Ist in Haus Übungsblick noch ein Bett frei?
+unterkunft|Bring Bruno ab Montag in der Nähe von Testdorf unter
+unterkunft|Was zahlen wir für die Pension Probe?
+unterkunft|Linus zieht am Freitag aus
+unterkunft|Wer hat den Schlüssel von der Wohnung Modell?
+fahrgemeinschaft|Falk nimmt morgen keinen mit
+fahrgemeinschaft|Das Auto von Enno ist kaputt, wie kommen die anderen hin?
+fahrgemeinschaft|Um wieviel Uhr geht es am Montag nach Modellingen los?
+fahrgemeinschaft|Tausch die Fahrer von Montag
+kraftstoff|Wer hat im Dezember am meisten getankt?
+kraftstoff|Auf dem Beleg von Linus steht das falsche Auto
+kraftstoff|Wie teuer war der Liter im Schnitt?
+kraftstoff|Kann Cleo noch 60 Euro tanken?
+statistiker|Auf welcher Baustelle verdienen wir am besten?
+statistiker|Wie viele Leute sind dieses Jahr gegangen?
+statistiker|Vergleich Kunde Eins mit Kunde Zwei
+statistiker|Wie viele Stunden waren es im Dezember insgesamt?
+master|Wer hat heute was geändert?
+master|Nimm Hanno die Rechte für den Lohn weg
+master|Mach die Wartung für heute Nacht an
+master|Welche Nutzer waren lange nicht drin?

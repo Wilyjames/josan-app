@@ -1,0 +1,40 @@
+einsatzleiter|Wer arbeitet am Montag in Beispielhausen? >> und wer leitet das? >> schreib dem er soll die Leute um halb sechs abholen
+einsatzleiter|Ist die nächste Woche komplett? >> wo hakt es? >> such mir da jemanden
+einsatzleiter|Plan Oda am Dienstag in Testdorf ein >> nee, Mittwoch >> und als SI >> [Ja, ausführen]
+einsatzleiter|Wer hat noch nicht zugesagt? >> erinner die mal >> [Ja, ausführen]
+einsatzleiter|Bruno ist ab Montag krank >> bis Mittwoch >> wer springt ein? >> nimm Gesa
+einsatzleiter|Was ist morgen los? >> und am Montag? >> gibt es da Probleme?
+einsatzleiter|Setz Hanno am Mittwoch in Probeheim ein >> [Ja, ausführen] >> hat er da einen Schlafplatz? >> dann besorg ihm einen
+einsatzleiter|Wie viele Stunden hat Cleo diesen Monat? >> ist das zu viel? >> und wie sieht es bei Alba aus?
+einsatzleiter|Sag Linus dass er am Montag den Bus nehmen soll >> nein, den Kombi 4 >> [Ja, ausführen]
+chefin|Wie steht es um die Firma? >> was macht dir Sorgen? >> kümmer dich darum
+chefin|Wer ist unser größter Kunde? >> wie viel Umsatz ist das? >> und der zweitgrößte?
+chefin|Welche Rechnungen sind überfällig? >> seit wann? >> mahn die an
+chefin|Was kostet uns die Unterkunft im Monat? >> welches Haus ist das teuerste? >> kündige das zum Ende Januar
+chefin|Gib Alba frei am 4. Januar >> und am 5. auch >> [Ja, ausführen]
+chefin|Wie viele Leute haben wir? >> wie viele davon sind krank? >> wer genau?
+teamleiter|Wer ist am Montag bei mir? >> haben alle zugesagt? >> dann schreib ihnen Treffpunkt 5 Uhr 30 am Lager
+teamleiter|Uns fehlt ein Rottenwarngerät >> bis Montag brauch ich das >> eigentlich zwei >> [Ja, ausführen]
+teamleiter|Wann fangen wir am Montag an? >> und wie lange? >> wer fährt?
+lohn|Wer hat im November am meisten verdient? >> und am wenigsten? >> warum so wenig?
+lohn|Wer hat einen Vorschuss beantragt? >> wie viel will er? >> gib ihm die Hälfte
+lohn|Hat Elif alle Stunden bestätigt? >> welche fehlen? >> trag die nach
+lohn|Setz bei Hanno 14,80 die Stunde >> gilt ab sofort >> [Ja, ausführen] >> war falsch
+verwaltung|Welche Scheine laufen bald ab? >> bei wem zuerst? >> schreib ihm dass er ihn verlängern muss
+verwaltung|Wie erreiche ich Kira? >> und wo wohnt sie? >> die ist umgezogen, Musterweg 5 in Hanau
+verwaltung|Wer hat im Januar Geburtstag? >> wann genau? >> erinner mich am Tag vorher
+fuhrpark|Welche Autos sind frei? >> gib das erste Kira >> ab Montag >> [Ja, ausführen]
+fuhrpark|Bus 5 ist kaputt >> der Motor >> wann ist er wieder da?
+fuhrpark|Wer fährt Kastenwagen 2? >> seit wann? >> nimm ihm den weg
+material|Wie viele Handlampen haben wir? >> sind welche draußen? >> bei wem?
+material|Was fehlt für Montag? >> bestell das >> doppelt so viel
+unterkunft|Wer wohnt in der Pension Probe? >> bis wann bleiben die? >> verlänger das bis Ende Januar
+unterkunft|Bring Oda im Haus Übungsblick unter >> ab dem 28. >> für zehn Tage >> [Ja, ausführen]
+fahrgemeinschaft|Wer hat am Montag keine Mitfahrt? >> wer fährt in die Richtung? >> setz die da rein
+lnb|Was muss ich heute prüfen? >> zeig mir den ältesten >> der ist gut >> [Ja, ausführen]
+lnb|Welche Baustelle hat die meisten offenen Nachweise? >> wer ist da zuständig? >> mahn den an
+qm|Was ist noch offen? >> welche davon ist am ältesten? >> wer kümmert sich darum?
+projektmanager|Welche Projekte enden bald? >> welches zuerst? >> wie viele Stunden haben wir da noch?
+statistiker|Wie viele Nachtschichten hatten wir im Dezember? >> und im November? >> wie viel Prozent sind das?
+kraftstoff|Welche Tankanfragen sind offen? >> von wem ist die? >> gib sie frei
+master|Hat Mila einen Zugang? >> welche Rolle hat sie? >> sperr sie bis Montag

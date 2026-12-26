@@ -1,0 +1,6 @@
+§ die baustelle in musterstadt is für montag abgesagt sag den leuten bescheid und das hotel auch
+    KARTE ☆ ¦ W ¦ Wily ¦ 11:09 ¦ Das sind zwei Nachrichten. ¦ Womit soll ich anfangen? ¦ Den Leuten ¦ Der Unterkunft
+    JA ☆ ¦ W ¦ Wily ¦ 11:09 ¦ Das sind zwei Nachrichten. ¦ Womit soll ich anfangen? ¦ Den Leuten ¦ Der Unterkunft
+    BASIS kv:state:notifv2 b390d0bf2→ca3b664c5 ; event_idempotenz 11:83e2a1→12:77c571 ; event_log 10901:882→10902:0a3 ; event_log_2026_12 10901:882→10902:0a3 ; app_state_signal 162:bc6
+    (kein Zurück)
+    ENDE

@@ -1,0 +1,113 @@
+chefin|Was muss ich heute noch entscheiden?
+chefin|Läuft morgen alles?
+chefin|Wieviel haben wir diesen Monat verdient?
+chefin|Wer war heute auf der Baustelle?
+chefin|Mach dem Enno für Montag frei, der Alba soll das machen
+chefin|Ich will wissen was gestern schiefgegangen ist
+chefin|Wer hat zu viele Stunden diese Woche?
+chefin|Gibt es Kunden die noch nicht bezahlt haben?
+chefin|Schreib allen: Montag bitte Warnweste mitbringen
+chefin|Was kostet uns ein Tag in Testdorf?
+chefin|Wer ist am 31. noch da?
+chefin|Setz Dario und Linus zusammen am Montag nach Musterstadt
+chefin|Wieviel Leute brauchen wir nächste Woche?
+chefin|Genehmige alles was offen ist beim Urlaub
+einsatzleiter|Sverre kann Montag doch arbeiten, wo brauchst du ihn
+einsatzleiter|Linus soll am Dienstag statt Beispielhausen nach Testdorf
+einsatzleiter|Der Bruno fällt morgen aus wegen Magen
+einsatzleiter|Welche Baustelle hat Montag keinen SiPo?
+einsatzleiter|Mach Musterstadt am Mittwoch leer
+einsatzleiter|Die Schicht in Testdorf geht Montag bis 18 Uhr
+einsatzleiter|Schick den Plan für nächste Woche raus
+einsatzleiter|Wer von den Leuten hat den Schein als BÜP?
+einsatzleiter|Kopier den Montag auf Dienstag für Beispielhausen
+einsatzleiter|Wer hat seine Schicht abgelehnt?
+einsatzleiter|Piet ist wieder gesund, plan ihn ab Dienstag ein
+einsatzleiter|Frag Oda ob sie am Samstag kann
+einsatzleiter|Sag Musterstadt am 30. ab, der Kunde will nicht
+einsatzleiter|Wer war letzte Woche am meisten unterwegs?
+teamleiter|Meine Leute stehen vorm Tor, keiner da
+teamleiter|Ich brauch morgen noch einen Mann mehr
+teamleiter|Wann muss ich morgen los?
+teamleiter|Trag die Stunden von heute ein, 7 bis 15 Uhr mit halber Stunde Pause
+teamleiter|Wer aus meinem Team fehlt heute?
+teamleiter|Der Leistungsnachweis ist unterschrieben, wo kommt der hin
+teamleiter|Lampe kaputt, brauche bis morgen eine neue
+teamleiter|Wie ist die Nummer vom Kunden in Beispielhausen?
+verwaltung|Schick Kira ihren Vertrag nochmal
+verwaltung|Von wem fehlt noch die Steuernummer?
+verwaltung|Cleo ist umgezogen, neue Adresse Lindenweg 4 in Erfurt
+verwaltung|Oda hat geheiratet, heißt jetzt Musterfrau
+verwaltung|Welche Verträge laufen im Januar aus?
+verwaltung|Enno kriegt 3 Tage Sonderurlaub wegen Umzug
+verwaltung|Wer hat bald Geburtstag?
+verwaltung|Leg für Falk den Führerschein ab, gültig bis 03.2031
+verwaltung|Wieviel Urlaub hat die Alba noch über?
+verwaltung|Mail an alle mit abgelaufenem Schein
+verwaltung|Lasse kündigt zum 31.01.
+fuhrpark|Wo steht der Kombi 4?
+fuhrpark|Joris fährt ab Montag den Kleinwagen 8
+fuhrpark|XX-UE 104 springt nicht an
+fuhrpark|Wieviel Kilometer hat der XX-UE 103 drauf?
+fuhrpark|Kilometerstand XX-UE 107 ist 84210
+fuhrpark|Welches Auto muss als nächstes zum Service?
+fuhrpark|Wer hat den Schlüssel vom XX-UE 104?
+fuhrpark|XX-UE 103 kommt morgen aus der Werkstatt
+fuhrpark|Was hat uns der XX-UE 104 dieses Jahr gekostet?
+fuhrpark|Haben wir am Montag noch ein Auto frei?
+kraftstoff|Wer hat diese Woche getankt?
+kraftstoff|Enno hat 60 Liter getankt für 98 Euro
+kraftstoff|Welche Belege sind komisch?
+kraftstoff|Gib Linus 80 Euro zum Tanken
+kraftstoff|Welches Auto säuft am meisten?
+unterkunft|Wieviel Betten sind heute leer?
+unterkunft|Bruno und Alba ziehen am Sonntag aus
+unterkunft|Wer schläft in der Pension Probe?
+unterkunft|Such für drei Leute was in Beispielhausen ab Montag
+unterkunft|In der Wohnung Modell geht die Heizung nicht
+unterkunft|Was zahlen wir für Haus Übungsblick?
+unterkunft|Dario will ein Einzelzimmer
+unterkunft|Wann läuft die Wohnung Modell aus?
+fahrgemeinschaft|Wer nimmt Cleo am Montag mit?
+fahrgemeinschaft|Die Abfahrt nach Testdorf ist morgen erst um 6
+fahrgemeinschaft|Wieviel Plätze sind Montag noch frei?
+fahrgemeinschaft|Linus fährt nicht mehr selber
+fahrgemeinschaft|Treffpunkt ist ab jetzt am Bahnhof
+fahrgemeinschaft|Wer steht morgen ohne Auto da?
+material|Haben wir noch Handschuhe?
+material|Gib 5 Lampen nach Testdorf raus
+material|Was ist gerade in Musterstadt an Material?
+material|Bestell Absperrband nach, 20 Rollen
+material|Wer hat noch was nicht zurückgebracht?
+material|Zwei Lampen sind kaputt, nimm sie raus
+material|Kira braucht Schuhe Größe 39
+lnb|Welche Nachweise hab ich diese Woche noch nicht?
+lnb|Der Zettel von Testdorf vom Dienstag ist da
+lnb|Schick dem Joris eine Erinnerung wegen dem LN
+lnb|Auf dem LN Beispielhausen fehlt die Unterschrift
+lnb|Mach den Leistungsnachweis für Musterstadt KW 51 fertig
+lnb|Kann ich Beispielhausen abrechnen?
+lohn|Wieviel kriegt Enno für Dezember?
+lohn|Gib Alba 200 Euro Vorschuss
+lohn|Wer hat Nachtschicht gemacht diese Woche?
+lohn|Sind alle Stunden für Dezember da?
+lohn|Zieh Dario 50 Euro ab für die Strafe
+lohn|Wann müssen die Löhne raus?
+lohn|Warum hat Linus weniger als im November?
+qm|Welche Mängel sind älter als zwei Wochen?
+qm|In Testdorf fehlt die Absperrung am Gleis 2
+qm|Wer ist schuld am Mangel in Beispielhausen?
+qm|Mach die Unterweisung für alle bis Freitag
+qm|Wann war das letzte Audit?
+qm|Was steht im Sicherheitsplan von Musterstadt?
+statistiker|Wieviel Stunden haben wir im Dezember gemacht?
+statistiker|Welche Baustelle hat am meisten Stunden?
+statistiker|Vergleich mal dieses Jahr mit letztem
+projektmanager|Wie steht das Projekt Übung Eins?
+projektmanager|Wieviel Budget ist noch da bei Projekt Zwei?
+projektmanager|Verlängere das Projekt Eins bis Ende Februar
+projektmanager|Wer ist Ansprechpartner bei Kunde Eins?
+master|Stell den Fuhrpark auf Stufe 3
+master|Wer hat heute was geändert?
+master|Kann Kira sich anmelden?
+master|Mach Gesa zur Teamleiterin

@@ -1,0 +1,6 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 } }); await p.goto('file://' + process.argv[2]); await p.waitForFunction(() => window.FERTIG === 1);
+const r = await p.evaluate(async () => { act('profil:gf'); const aus = []; for (const f of faelle()) { if (!GERECHNET(f.id)) continue; act('fallId:' + f.id); const R0 = R.fall(f.id); if (!R0 || !R0.gelesen) { aus.push([f.id.length, 'nicht gelesen']); continue; } const l = ALT(R0);
+  const e0 = KOSTEN.erloes({ wahl: (R0.schichten || []).filter(s => R0.ids.includes(s.id)).map(s => ({ id: s.id, b: s.b, bn: s.bn, min: s.off, bes: [] })) });
+  aus.push({ st: R0.st, ids: R0.ids.length, sch: (R0.schichten || []).length, e0: { minMit: e0.minMit, minOhne: e0.minOhne, unvoll: e0.unvoll, fehltN: e0.fehlt.length }, wege: l.map(o => { const B = KOSTEN.bilanz(o.x); return { n: o.x.wahl.length, eigene: o.x.wahl.filter(s => R0.ids.includes(s.id)).length, minMit: B.e.minMit, minOhne: B.e.minOhne, unvoll: B.e.unvoll, fehltN: B.e.fehlt.length, sicher: B.sicher }; }) }); } return aus; });
+for (const x of r) console.log(JSON.stringify(x)); await b.close();

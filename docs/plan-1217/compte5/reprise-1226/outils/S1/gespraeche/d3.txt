@@ -1,0 +1,40 @@
+einsatzleiter|Wer ist nächste Woche im Urlaub? >> und die Woche drauf? >> wer ersetzt den?
+einsatzleiter|Wo arbeitet Bruno morgen? >> und übermorgen? >> wer ist noch mit dabei?
+einsatzleiter|Plan Kira am Mittwoch in Musterstadt ein >> ach nee, lieber Oda >> [Ja, ausführen] >> ups, wieder raus
+einsatzleiter|Wer hat am Dienstag Nachtschicht? >> wie lange geht die? >> schreib denen dass sie Handschuhe mitbringen sollen
+einsatzleiter|Welche Schichten sind am Montag noch offen? >> und am Tag danach? >> wer könnte das machen?
+einsatzleiter|Setz Joris am Freitag nach Modellingen >> nicht Freitag, Donnerstag >> und Kira auch
+chefin|Was haben wir im November verdient? >> und davor? >> welcher Monat war besser?
+chefin|Wie viele Leute haben wir? >> wie viele davon sind heute da? >> und wer fehlt?
+chefin|Gib Bruno 200 Euro Vorschuss >> das ist zu viel, mach 120 >> [Ja, ausführen]
+chefin|Welcher Kunde zahlt am schlechtesten? >> was schuldet der uns noch? >> mahn ihn an
+chefin|Welche Verträge laufen aus? >> der erste, wann genau? >> verlängere den um ein Jahr
+teamleiter|Wo muss ich morgen hin? >> wer kommt mit? >> wann treffen wir uns?
+teamleiter|Ida kommt heute später >> so um neun >> sag das auch der Einsatzleitung
+teamleiter|Wir brauchen noch Handschuhe >> zehn Paar >> am besten bis Montag
+lohn|Was verdient Enno die Stunde? >> und Joris? >> erhöh den auf 18
+lohn|Wie viele Stunden hat Falk im November gemacht? >> wie viele davon nachts? >> und Elif?
+lohn|Gib Joris 80 Euro Bonus >> doch lieber 100 >> [Ja, ausführen] >> mach es rückgängig bitte
+verwaltung|Wer hat keinen Führerschein hinterlegt? >> wie viele sind das? >> schreib allen eine Erinnerung
+verwaltung|Meld Kira ab morgen krank >> bis wann ist egal, sagen wir Freitag >> [Ja, ausführen]
+verwaltung|Welche Anträge sind offen? >> der von Jaro, was will der? >> genehmige den
+fuhrpark|Wo ist Bus 6? >> wer fährt den? >> wann muss der zum TÜV?
+fuhrpark|Bring Kombi 4 am Montag in die Werkstatt >> nein, Kombi 3 >> und am Mittwoch wieder raus
+fuhrpark|Welches Auto braucht als nächstes TÜV? >> und danach? >> mach da einen Termin für den 4. Januar
+material|Wie viele Handlampen haben wir? >> reicht das für nächste Woche? >> dann bestell noch 10
+material|Wer hat noch Material von uns? >> was genau? >> er soll es bis Montag zurückbringen
+unterkunft|Wo schläft Arvid? >> und Elif? >> bis wann bleiben die beiden da?
+unterkunft|Was kostet Haus Übungsblick? >> und die Pension? >> welche ist billiger?
+unterkunft|Buch für Kira ein Bett in Haus Übungsblick ab Montag >> für eine Woche >> nein, zwei Wochen
+fahrgemeinschaft|Wer fährt morgen mit wem? >> und am Montag? >> wer hat noch Platz im Auto?
+fahrgemeinschaft|Wann holt Enno die Leute am Montag ab? >> das ist zu früh, mach 6 Uhr >> [Ja, ausführen]
+lnb|Welche Nachweise muss ich noch prüfen? >> den ersten davon annehmen >> [Ja, ausführen] >> und den nächsten auch
+lnb|Wer hat für Probeheim noch nichts geschickt? >> für welche Tage? >> erinner ihn
+qm|Welche Maßnahmen sind überfällig? >> wer sollte das machen? >> gib ihm noch eine Woche
+qm|Wie viele Abweichungen gab es dieses Jahr? >> und in Testdorf? >> welche war die schlimmste?
+projektmanager|Welche Projekte laufen gerade? >> welches endet zuerst? >> wer arbeitet da?
+projektmanager|Wie viele Stunden sind für Übung Eins geplant? >> und schon gemacht? >> reicht das noch?
+statistiker|Welche Baustelle hatte im Oktober die meisten Stunden? >> und im November? >> wie viele waren das?
+kraftstoff|Wie viel haben wir diesen Monat getankt? >> und letzten? >> wer am meisten?
+master|Wer hat sich diese Woche angemeldet? >> und wer noch nie? >> schick dem eine Erinnerung
+chefin|Schreib allen: Morgen ist Betriebsversammlung >> um 15 Uhr >> nein, 16 Uhr >> doch nicht

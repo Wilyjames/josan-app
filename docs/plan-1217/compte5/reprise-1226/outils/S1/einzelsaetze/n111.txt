@@ -1,0 +1,106 @@
+chefin|Wo hakt es gerade am meisten?
+chefin|Haben wir für die Feiertage genug Leute?
+chefin|Schmeiß Testdorf am Dienstag aus dem Plan
+chefin|Wer hat sich diese Woche krankgemeldet?
+chefin|Wieviel steht noch an Geld aus?
+chefin|Sag dem Joris er soll mich zurückrufen
+chefin|Kira braucht ab Januar mehr Stunden
+chefin|Lohnt sich Musterstadt noch?
+chefin|Wer hat im Dezember am wenigsten gearbeitet?
+chefin|Bereite die Rechnung für Beispielhausen vor
+chefin|Der Urlaub von Falk geht klar
+chefin|Was hat Wily heute alles gemacht?
+einsatzleiter|Tausch Dario und Enno am Dienstag
+einsatzleiter|Für Testdorf fehlt mir Mittwoch noch einer
+einsatzleiter|Cleo kommt morgen eine Stunde später
+einsatzleiter|Haben alle für Montag zugesagt?
+einsatzleiter|Hol den Falk am Mittwoch aus Beispielhausen raus
+einsatzleiter|Wer hat Samstag noch nichts?
+einsatzleiter|Der Kunde in Musterstadt will Montag zwei Mann mehr
+einsatzleiter|Alba hat sich das Bein gebrochen, die kommt sechs Wochen nicht
+einsatzleiter|Wer darf eigentlich in Testdorf arbeiten?
+einsatzleiter|Lass die Woche so wie die letzte
+einsatzleiter|Wer hat zwischen den Schichten zu wenig Pause?
+einsatzleiter|Montag früh erst um 7 anfangen in Beispielhausen
+teamleiter|Wer kommt morgen alles mit?
+teamleiter|Dario ist heute nicht aufgetaucht
+teamleiter|Wir sind eine Stunde früher fertig geworden
+teamleiter|Wo treffen wir uns morgen?
+teamleiter|Hier liegt Schotter auf dem Weg, da stolpert noch einer
+teamleiter|Schick der Einsatzleitung dass wir fertig sind
+teamleiter|Welches Auto haben wir morgen?
+verwaltung|Welche Führerscheine muss ich noch kontrollieren?
+verwaltung|Hanno hat eine neue Handynummer: 0151 0000000
+verwaltung|Stell für Ida eine Bescheinigung aus dass sie bei uns arbeitet
+verwaltung|Wer ist noch in der Probezeit?
+verwaltung|Kira hat ab 1. Februar einen anderen Nachnamen
+verwaltung|Bei wem läuft der Ausweis ab?
+verwaltung|Der Vertrag von Lasse wird um ein Jahr verlängert
+verwaltung|Von Cleo fehlt mir noch die Krankenkasse
+verwaltung|Wie viele Leute haben wir gerade?
+verwaltung|Wann hat Joris angefangen?
+fuhrpark|Beim Kombi 3 leuchtet die Motorlampe
+fuhrpark|Bring den Kastenwagen 1 am Dienstag in die Werkstatt
+fuhrpark|Wer ist gestern mit dem Kombi 4 gefahren?
+fuhrpark|XX-UE 101 braucht Winterreifen
+fuhrpark|Nimm Enno den Kastenwagen weg
+fuhrpark|Bei welchen Autos ist der TÜV fällig?
+fuhrpark|Gibt es Strafzettel?
+fuhrpark|Der Kleinwagen 8 wird verkauft
+fuhrpark|Wieviele Autos stehen rum?
+kraftstoff|Wer tankt immer zu teuer?
+kraftstoff|Die Quittung von Joris kann man nicht lesen
+kraftstoff|Wieviel Sprit haben wir im Dezember verbraucht?
+kraftstoff|Der Beleg von Enno passt so
+kraftstoff|Wem fehlt noch die Quittung?
+unterkunft|Haben wir in Musterstadt noch was zum Schlafen?
+unterkunft|Piet und Linus sollen nicht zusammen ins Zimmer
+unterkunft|Leg Falk ab Montag ins Haus Übungsblick
+unterkunft|Wohnung Modell brauchen wir bis Ende März
+unterkunft|Wer muss am Wochenende raus?
+unterkunft|Die Pension Probe hat angerufen, der Schlüssel fehlt
+unterkunft|Welche Bude ist die teuerste?
+fahrgemeinschaft|Enno nimmt am Montag Cleo und Piet mit
+fahrgemeinschaft|Wer fährt morgen nach Musterstadt?
+fahrgemeinschaft|Cleo braucht keine Mitfahrt mehr
+fahrgemeinschaft|Sind die Autos für Montag voll?
+fahrgemeinschaft|Mach die Fahrten für nächste Woche
+fahrgemeinschaft|Wann fährt Enno am Montag los?
+material|Wieviel Warnleuchten liegen im Lager?
+material|Dario hat 3 Handlampen zurückgebracht
+material|Was müssen wir nachkaufen?
+material|Bring 10 Absperrbaken nach Musterstadt
+material|Das Megafon ist weg
+material|Wer hat die Rottenwarngeräte?
+lnb|Welche Zettel fehlen mir noch von letzter Woche?
+lnb|Der Kunde hat den Nachweis von Beispielhausen zurückgeschickt
+lnb|Schick Musterstadt an den Kunden
+lnb|Was ist noch zum Prüfen da?
+lnb|Stimmen die Stunden auf dem Zettel von Testdorf?
+lnb|Mahn die alten Nachweise an
+lohn|Wer kriegt Weihnachtsgeld?
+lohn|Mach den Lohn von Enno fertig
+lohn|Hat jemand einen Vorschuss offen?
+lohn|Bei Piet fehlen acht Stunden im Dezember
+lohn|Was hat Cleo letzten Monat netto bekommen?
+lohn|Schick allen ihre Abrechnung
+lohn|Wer hat noch keine Bankverbindung?
+qm|Was ist noch offen aus dem letzten Audit?
+qm|Joris muss die Absperrung bis Dienstag richten
+qm|Gab es diese Woche einen Unfall?
+qm|Wer hat die Unterweisung noch nicht gemacht?
+qm|Der Mangel in Probeheim ist behoben
+qm|Auf welcher Baustelle passiert am meisten?
+statistiker|Wie war der Umsatz im November?
+statistiker|Zeig mir die drei besten Kunden
+statistiker|Wieviel Krankheitstage hatten wir dieses Jahr?
+statistiker|Was verdienen wir pro Stunde?
+statistiker|Mach mir eine Excel von den Stunden
+projektmanager|Bis wann läuft Projekt Übung Zwei?
+projektmanager|Leg ein neues Projekt für Kunde Zwei an
+projektmanager|Reicht das Budget noch bei Übung Drei?
+projektmanager|Pausier das Projekt Übung Zwei
+master|Gib Oda Zugang zum Lohn
+master|Kira hat ihr Passwort vergessen
+master|Wer war heute eingeloggt?
+master|Welche Schalter sind aus?

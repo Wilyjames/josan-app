@@ -1,0 +1,4 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); await p.goto('file://' + process.argv[2]); await p.waitForFunction(() => window.FERTIG === 1, null, { timeout: 90000 });
+const r = await p.evaluate(async () => { const o = {}; for (const f of FALL) { fallSetzen(f.id, null); S.sim = 0; modus(2); let t = 0; while (!RF() && t++ < 200) await new Promise(r => setTimeout(r, 50)); const l = opts(); const k = f.ort + ' | betroffen ' + (f.std == null ? 'null' : typeof f.std) + ' | Wege: ' + l.map(x => (x.std == null ? 'null' : x.std === 0 ? '0' : '+')).join(','); o[k] = (o[k] || 0) + 1; } return { o, felder: Object.keys(FALL[0]).join(' '), weg: opts()[0] ? Object.keys(opts()[0]).join(' ') : '' }; });
+console.log(JSON.stringify(r, null, 1)); await b.close();

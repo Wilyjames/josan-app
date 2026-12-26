@@ -1,0 +1,1 @@
+S=__S__; cd $S/wt5; rm -f $S/b1.md; WILY_REDEWEISEN=an NUR=${1:-MA-3b} BERICHT=$S/b1.md timeout 400 npx vitest run src/__tests__/wily-1224/redeweisen-1225.test.js 2>&1 | grep -E "Error" | head -3; grep "^## " $S/b1.md; grep -E "\| (gefahr|daneben|nichts|weiter|panne) \|" $S/b1.md | cut -d'|' -f2,4,5,6 | cut -c1-200

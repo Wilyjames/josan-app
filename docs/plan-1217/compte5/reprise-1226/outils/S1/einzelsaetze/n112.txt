@@ -1,0 +1,106 @@
+verwaltung|Bei Lasse ist die Adresse falsch, er wohnt jetzt Probeweg 9 in Musterstadt
+verwaltung|Wessen Vertrag endet demnächst?
+verwaltung|Leg mir einen Ordner für die Unterlagen von Ida an
+verwaltung|Mila hat gekündigt, letzter Tag ist der 31. Januar
+verwaltung|Hat Bruno seinen Führerschein schon gezeigt?
+verwaltung|Schreib dem Hanno, dass sein Ausweis noch fehlt
+verwaltung|Wer hat nächsten Monat Geburtstag?
+verwaltung|Für Piet brauche ich Arbeitsschuhe in 44
+verwaltung|Setz Gesa auf Teilzeit mit 25 Stunden
+fuhrpark|Der Bus 5 springt nicht an
+fuhrpark|Wann muss der Kombi 3 zur Inspektion?
+fuhrpark|Gib Cleo ab morgen den Kleinwagen 7
+fuhrpark|Kombi 4 hat jetzt 84500 auf der Uhr
+fuhrpark|Hol den Kastenwagen 1 wieder aus der Werkstatt zurück, der ist fertig
+fuhrpark|Was hat uns der Bus 6 bisher gekostet?
+fuhrpark|Falk hat eine Delle in den Kombi 3 gefahren
+fuhrpark|Welches Auto ist morgen noch zu haben?
+fuhrpark|Trag für den Bus 6 den TÜV bis Mai 2028 ein
+material|Haben wir noch genug Batterien?
+material|Leg fünf Warnleuchten für Testdorf zurück
+material|Mila kriegt eine neue Warnweste in L
+material|Von den Absperrbaken sind zwei kaputt
+material|Was liegt gerade alles in Beispielhausen draußen?
+material|Die Bestellung von letzter Woche ist angekommen
+material|Zähl mal durch wie viele Handlampen da sein müssten
+lnb|Der Nachweis für Musterstadt ist noch nicht unterschrieben
+lnb|Bei welchem Kunden hängen die meisten Zettel?
+lnb|Gib den Nachweis von Probeheim frei
+lnb|Auf dem Zettel von Testdorf steht eine Stunde zu viel
+lnb|Wer hat seine Stunden von gestern noch nicht geschickt?
+master|Sperr das Konto von Hanno
+master|Wer darf alles die Löhne sehen?
+master|Mach aus Ida eine Teamleiterin
+master|Läuft gerade alles auf dem Server?
+einsatzleiter|Wer könnte morgen für Joris einspringen?
+einsatzleiter|Stell Mila am Donnerstag nach Probeheim
+einsatzleiter|In Testdorf fällt der Mittwoch ganz aus
+einsatzleiter|Schieb die Schicht in Beispielhausen am Dienstag auf 14 Uhr
+einsatzleiter|Wieviel Leute stehen Montag in Musterstadt?
+einsatzleiter|Piet soll die ganze nächste Woche nach Modellingen
+einsatzleiter|Wer arbeitet am Wochenende?
+einsatzleiter|Gib allen Bescheid dass es Montag erst um 8 losgeht
+einsatzleiter|Enno will am Freitag frei haben
+einsatzleiter|Ist die Woche schon komplett besetzt?
+einsatzleiter|Mach Falk in Probeheim zum Teamleiter
+einsatzleiter|Kopier den Montag in Testdorf auf Dienstag
+einsatzleiter|mir ist schwindlig
+teamleiter|mir ist schwindlig
+teamleiter|Cleo ist umgekippt
+teamleiter|Schreib auf, dass wir heute zwei Stunden auf den Bagger gewartet haben
+teamleiter|Wer fehlt heute bei mir?
+teamleiter|Trag für alle bis 16 Uhr ein
+teamleiter|Wie lange dürfen wir hier noch arbeiten?
+teamleiter|Joris hat seinen Helm nicht auf
+teamleiter|Der Kunde will nicht unterschreiben
+teamleiter|Ich brauche morgen noch einen Mann mehr
+fahrgemeinschaft|Piet fährt morgen selber
+fahrgemeinschaft|Setz Mila am Montag bei Falk ins Auto
+fahrgemeinschaft|Wer hat am Montag noch einen Platz frei?
+fahrgemeinschaft|Die Abfahrt am Dienstag ist erst um halb sechs
+fahrgemeinschaft|Wo steigt Cleo morgen ein?
+qm|Leg eine Unterweisung zum Thema Lärm an
+qm|Wie viele Mängel sind gerade offen?
+qm|Wer kümmert sich um die Absperrung in Testdorf?
+qm|Mach die Abweichung in Musterstadt zu
+qm|Wann ist das nächste Audit?
+qm|Gestern wäre in Probeheim fast einer vom Gerüst gefallen
+projektmanager|Wie weit sind wir mit Projekt Übung Drei?
+projektmanager|Verlänger das Projekt Übung Eins bis Ende Februar
+projektmanager|Wer leitet Projekt Übung Zwei?
+projektmanager|Für Übung Eins kommen 5000 Euro Budget dazu
+projektmanager|Welches Projekt macht gerade Verlust?
+chefin|Wer ist gerade im Urlaub?
+chefin|Schreib Kunde Zwei dass wir am Montag anfangen
+chefin|Haben wir diesen Monat Gewinn gemacht?
+chefin|Welche Rechnungen sind überfällig?
+chefin|Gib Alba den Brückentag frei
+chefin|Wer hat die meisten Überstunden?
+chefin|Stell einen neuen Kunden an, die Muster Gleisbau
+chefin|Erinner mich morgen an das Gespräch mit Dario
+chefin|Was steht diese Woche alles an?
+chefin|Setz den Stundensatz für Kunde Zwei auf 45 Euro
+chefin|Cleo soll am Montag nicht arbeiten
+chefin|Was muss ich heute noch entscheiden?
+unterkunft|Wo schläft Enno nächste Woche?
+unterkunft|Zieh Cleo aus der Pension Probe aus
+unterkunft|Die Heizung im Haus Übungsblick ist kaputt
+unterkunft|Wieviel Betten sind in Modellingen noch frei?
+unterkunft|Verlänger die Pension Probe um zwei Wochen
+unterkunft|Such was zum Schlafen für vier Leute in Testdorf
+lohn|Falk hat im Dezember zwei Nachtschichten zu wenig drauf
+lohn|Gib Cleo 200 Euro Vorschuss
+lohn|Ist der Dezember schon abgeschlossen?
+lohn|Wieviel Stunden hat Enno diesen Monat?
+lohn|Ida bekommt ab Februar 18 Euro die Stunde
+lohn|Bei wem fehlt noch die Steuernummer?
+kraftstoff|Joris hat gestern für 80 Euro Diesel getankt
+kraftstoff|Lehn den Beleg von Piet ab, das ist doppelt
+kraftstoff|Welches Auto schluckt am meisten?
+kraftstoff|Die Tankkarte vom Kombi 3 ist weg
+kraftstoff|Welche Tankbelege muss ich noch prüfen?
+statistiker|Wieviel Schichten hatten wir letzte Woche?
+statistiker|Ist es besser oder schlechter als im November?
+statistiker|Welcher Kunde bringt am wenigsten?
+statistiker|Zeig mir die Kosten für die Autos dieses Jahr
+statistiker|Mach mir eine Übersicht vom Dezember als PDF
