@@ -76,7 +76,7 @@ it("Nummernfolge : die Lücke zwischen zwei Rechnungen, je Reihe", async () => {
 });
 it.each([
   ["wer is mit zahlen im verzug", "⇢wi-f30 Überfällige Rechnungen"], ["Wer ist mit dem Zahlen überfällig?", "⇢wi-f30 Überfällige Rechnungen"], ["wem müssen wir denn äh ne mahnung schicken gibts da wen", "⇢wi-f30 Mahnung"], ["Hat InfraGo die letzte Rechnung schon bezahlt?", "⇢wi-f30 Letzte Rechnung InfraGo"],
-  ["und was hat uns der sprit im november gekostet für alle autos mein ich", "⇢wi-f35 Kraftstoffkosten November"], ["Mach aus alle geprüfte Nachweise von Kunde Eins ein PDF, Woche einundfünfzig", "Alle Leistungsnachweise für Kunde Eins der KW 51 in eine PDF"],
+  ["und was hat uns der sprit im november gekostet für alle autos mein ich", "⇢fuel-f4 Wie viel haben wir für Kraftstoff ausgegeben im November"], ["Mach aus alle geprüfte Nachweise von Kunde Eins ein PDF, Woche einundfünfzig", "Alle Leistungsnachweise für Kunde Eins der KW 51 in eine PDF"],
 ])("Geldfragen und PDF von Z0 : %s", (s, satz) => expect(sag(s).satz).toBe(satz));
 it("ein Kunde ohne Rechnung bekommt nicht die Rechnungen der anderen ; zur Mahnung steht dabei, was die App nicht führt", () => {
   const q = { rechnungen: [{ nr: "R-1", kunde: "Kunde Eins", baustelle: "", gestellt: "2026-12-01", faellig: "2026-12-10", netto: 100, stufe: "ueberfaellig" }] }, x = (text, kunde) => ({ f: { text, kunde, zeit: { heute: "2026-12-26" } }, q, menu: ["finanzen"], heute: "2026-12-26" });

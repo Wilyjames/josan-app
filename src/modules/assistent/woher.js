@@ -120,6 +120,7 @@ export function woherVon(e, f, { welt = null, kontext = null, zeit = null } = {}
     datum: zeitIso,
     filter: filterVon(e, kontext),
     ansicht: e && e.frage ? ansichtFuerFrage(e.frage) : null,
+    ...(a && a.katalog && a.ziel && a.ziel.view ? { ziel: a.ziel } : {}),   // S2 26.12 : der Schirm der Antwort, mit Reiter und Zeitraum
   };
 }
 

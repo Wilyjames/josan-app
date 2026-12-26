@@ -4,7 +4,7 @@
 //  (vorlesen, kopieren, Quelle, 👍 👎) et l'heure. « Verstanden · Gemeint … », la source et la provenance sont derrière l'icône « Quelle ».
 //  Mêmes données, mêmes gestes, mêmes ancres que la réponse d'hier : seul l'ordre et l'habit changent (ruhig.css). Ce composant n'écrit rien.
 // ============================================================
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react"; import { zielWuenschen } from "../../../lib/navigation/zielWunsch1226.js";
 import { tt } from "../../../i18n.js";
 import { BLOCK_SICHTBAR, gliedern } from "../../../lib/assistent/lesart.js";
 import { URTEIL } from "../../../lib/assistent/rueckmeldung.js";
@@ -92,7 +92,7 @@ export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kann
   const G = { laeuft, tun: (x) => onGeste(eintrag, x) };
   const kopieren = async () => { const ok = await inAblage(alsText(g)); setKopiert(ok); clearTimeout(uhr.current); uhr.current = setTimeout(() => setKopiert(null), 2200); };
   const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
-  const zeileTun = (t) => (t.ziel ? typeof gehZu === "function" && gehZu(t.ziel) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }));
+  const zeileTun = (t) => (t.ziel ? typeof gehZu === "function" && gehZu(zielWuenschen(t.ziel)) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }));
   if (loest && f.uebersicht && f.fertig) return <Vorbereitet f={f} druecken={eintrag.loesenJa || undefined} onVorschlag={(v) => onVorschlag(eintrag, v)} lesen={kannLesen ? { tun: onLesen, an: spricht } : null} />;
   const leseWort = tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen");
   return (
@@ -135,7 +135,7 @@ export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kann
             {verstanden}
             {f.herkunft ? <Herkunft herkunft={f.herkunft} titel="Woher kommt diese Antwort?" gleichOffen /> : null}
             {kennzahl && kennzahl.anteilHilfreich != null ? <p data-anker="assistent.kennzahl">{kennzahl.anteilHilfreich}% {tt("hilfreich")}. {tt("Diese Zahl zählt dieses Gerät.")}</p> : null}
-            {ansicht ? <button type="button" className="jr-klein" data-anker="assistent.woher-quelle" onClick={() => gehZu({ view: ansicht })}>{tt("Zur Quelle")}</button> : null}
+            {ansicht ? <button type="button" className="jr-klein" data-anker="assistent.woher-quelle" onClick={() => gehZu(zielWuenschen(f.herkunft.ziel || { view: ansicht }))}>{tt("Zur Quelle")}</button> : null}
           </div>
         ) : null}
       </div>

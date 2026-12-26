@@ -10,7 +10,7 @@
 import { darfKrankZahl } from "./leser/mehrLohn.js";
 import { istKatalogSatz } from "../../katalogWort1225.js";
 import { aehnlich, aehnlichSicher, zweiNahe } from "../../aehnlich1225.js";
-import { ansichtenVon } from "../../../roles.js";
+import { ansichtenVon } from "../../../roles.js"; import { zieleFein } from "./zielFein1226.js";
 import { BUERO_PROFILE } from "../szenario.js";
 import { readFromKarte } from "../../../schalterKarte.js";
 import { berlinTag } from "../../../dates.js";
@@ -272,7 +272,7 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   if (zwDazu && a && !a.rueckfrage) a = { ...a, grenze: [a.grenze, zwillingZeile(zwDazu, q)].filter(Boolean).join(" ") };
   const jetztKarten = wasJetzt(f.id, a, x.drole);
   const loesung = jetztKarten.length && !a.nachfrage && !a.nochmal ? loesungFuer(f.id, a, { kontext, titel: L.titel, morgen: datum(plusTage(x.heute, 1)), tag: datum((f.zeit && f.zeit.genannt === "tag" && f.zeit.tag) || x.heute) }) : null;   // ZWILLING-SMART-1 24.12 (josan:loesung_knopf_1224) : der Knopf, der es löst
-  return huelle({ ...deutsch(a), ...(jetztKarten.length ? { jetzt: jetztKarten } : {}), ...(loesung ? { nachfrage: loesung } : {}) }, stand || jetzt.toISOString());
+  return huelle({ ...zieleFein(f.id, deutsch(a), f, x.menu), ...(jetztKarten.length ? { jetzt: jetztKarten } : {}), ...(loesung ? { nachfrage: loesung } : {}) }, stand || jetzt.toISOString());
 }
 
 /** Keine Frage des Katalogs, keine von gestern : der Satz selbst wird gelesen (leser/frei.js). null : ein Wort bleibt unbekannt, dann rät hier niemand. */
