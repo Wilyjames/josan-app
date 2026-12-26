@@ -47,7 +47,7 @@ export function gruppenTag(teile, heute) {
 const FAHRZEUG = ["weiteres", "Fahrzeug", "Fahrzeuge"], RECHNUNG = ["weitere", "Rechnung", "Rechnungen"], ARTIKEL = ["weiterer", "Artikel", "Artikel"], PROJEKT = ["weiteres", "Projekt", "Projekte"], AUFGABE = ["weitere", "Aufgabe", "Aufgaben"], PERSON = ["weitere", "Person", "Personen"];
 const DING = Object.freeze({
   [TUEV]: FAHRZEUG, panne: FAHRZEUG, [SCHEIN]: PERSON, rechnung_fehlt: RECHNUNG, rechnung_ueberfaellig: RECHNUNG, [LAGER]: ARTIKEL, material_nicht_bereit: ARTIKEL, material_rueckgabe_ueberfaellig: ARTIKEL,
-  lv_alarm: PROJEKT, lv_waechter: PROJEKT, aufgabe_ueberfaellig: AUFGABE, aufgabe_blockiert: AUFGABE, unterkunft_leerstand: ["weitere", "Unterkunft", "Unterkünfte"], pflicht_vor_einsatz: ["weiterer", "Nachweis", "Nachweise"], nachweis_laeuft_ab: ["weiterer", "Nachweis", "Nachweise"],
+  lv_alarm: PROJEKT, nachtrag_wartet: ["weiterer", "Nachtrag", "Nachträge"], lv_waechter: PROJEKT, aufgabe_ueberfaellig: AUFGABE, aufgabe_blockiert: AUFGABE, unterkunft_leerstand: ["weitere", "Unterkunft", "Unterkünfte"], pflicht_vor_einsatz: ["weiterer", "Nachweis", "Nachweise"], nachweis_laeuft_ab: ["weiterer", "Nachweis", "Nachweise"],
 });
 const wortBei = (e) => (e.woArt === "baustelle" ? ["weitere", "Baustelle", "Baustellen"] : e.woArt === "person" ? PERSON : e.woArt === "objekt" ? DING[e.regel] || null : null);
 /** Un seul mot pour toutes, sinon null : une Baustelle et une personne ne se comptent pas ensemble. */

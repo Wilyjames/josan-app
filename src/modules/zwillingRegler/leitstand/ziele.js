@@ -18,7 +18,7 @@
 //  Pur. Aucune donnée de paie, aucune donnée de santé.
 // ============================================================
 import { profilzielErlaubt } from "../eineSeite/sollZieleRein.js"; import { fristDesKunden } from "../../../lib/fristKunde1222.js";
-import { PROFIL_REGELKREISE, STUNDEN_JE_FALL, zielMitZeitbefund } from "../etape4/profilRegelkreis.js";   /* MANQUE n°282 (14.12) : + zielMitZeitbefund, concept:zeitbefund_ln_1214 (AUS : les règles d'hier) */
+import { eigeneUngelesen, PROFIL_REGELKREISE, STUNDEN_JE_FALL, zielMitZeitbefund } from "../etape4/profilRegelkreis.js";   /* MANQUE n°282 (14.12) : + zielMitZeitbefund, concept:zeitbefund_ln_1214 (AUS : les règles d'hier) */
 import { faktTrifft } from "../stundenKette.js"; import { wahrheitAn } from "../kettePremium/wahrheit.js";   // ligne 44 (HF1)
 import { nurSehenRang } from "../../../lib/nurSehen.js"; import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
 import { schalterAn } from "../../../lib/schalterKarte.js"; import { V2_ORDNUNG_REGEL_SCHALTER, ordnungRegelText } from "./ordnungRegel1220.js";   // lot 9 n°105 (concept:v2_ordnung_regel_1220, AUS : rien)
@@ -284,6 +284,7 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
       // n'aurait pas pu contenir le fait. Sans `ctx.gesamt` : comme avant.
       const G = ctx.gesamt && typeof ctx.gesamt === "object" ? ctx.gesamt : null;
       const fremd = zl.regeln.filter((r) => !gibt(r));
+      if (eigeneUngelesen(zl.regeln, G, aufgaben)) return { ...basis, stand: "nicht_gemessen", grund: "Das ist noch nicht geprüft." };
       if (G && fremd.length) {
         if (fremd.some((r) => !(G[r] && G[r].gemessen === true && Array.isArray(G[r].treffer)))) {
           return { ...basis, stand: "nicht_gemessen", gesamt: true, grund: "Der Fall liegt bei einem anderen Profil und wird dort gezählt." };

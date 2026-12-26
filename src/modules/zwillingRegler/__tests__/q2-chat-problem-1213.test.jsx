@@ -76,7 +76,7 @@ describe("② la règle problem_gemeldet", () => {
     expect(JSON.stringify(f)).not.toMatch(/Rücken|heben/);
   });
   it("la règle porte sa clé, ne compte pas au menu, et se tait sans source", () => {
-    expect(Q2_REGELN.map((r) => [r.regel, r.schalter, r.pastille, r.nurWennGefragt])).toEqual([["problem_gemeldet", Q2_SCHALTER, false, true]]);
+    expect(Q2_REGELN.map((r) => [r.regel, r.schalter, r.pastille, r.nurWennGefragt])).toEqual([["problem_gemeldet", Q2_SCHALTER, false, true], ["nk_massnahme_fehlt", "qm:nk_massnahme_fehlt_1226", undefined, true]]);   // 26.12. RADAR : die zweite Regel, eigener Schalter
     F._readFromFuerBank({ [Q2_SCHALTER]: "an" });
     expect(entscheidungenFuer("einsatzleiter", { jetzt: "2026-12-13T10:00:00.000Z" }).filter((e) => e.regel === "problem_gemeldet")).toEqual([]);
     const mit = zaehlerFuerMenue("einsatzleiter", welt());

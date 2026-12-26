@@ -40,6 +40,7 @@ const schluessel = (szene, t) => `${szene} · ${t.aufruf} → ${t.ziel}`;
 
 // ② cycles connus (membres triés) → propriétaire ; portes attendues (triées). Tout écart = rouge.
 const ZYKLEN_BEKANNT = {
+  // 26.12 (Zug 66) : startLesen1223.js, les lectures d'avance par paquets, entre dans le même anneau ; quatre portes comme avant, « laden » vide.
   // 23.12 (h98, d868b998900) : la lecture groupée du départ entre dans l'anneau data ↔ storage ; aucun appel au chargement (« laden » vide, vérifié ci-dessous).
   // 22.12 (C2-GARDES-RETRAIT-4, q11) : la paie ouverte, le graphe suit lohn/logic, lohn/nachweis, abschluss et ln/management :
   // les trois anciens cycles einsatzsteuerung, abwesenheit/antraege/verwaltung et kraftstoff ne forment plus qu'UN SCC de 12.
@@ -70,6 +71,8 @@ const ZYKLEN_BEKANNT = {
   "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/startLesen1223.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": "compte 4 (démarrage, lectures d'avance)",
   "src/lib/assistent/wissen/fragen/leser/betrieb1224.js|src/lib/assistent/wissen/fragen/leser/dokumente.js|src/lib/assistent/wissen/fragen/leser/koordination.js": "compte 4 (Wily, lecteurs des questions)",
   "src/modules/projekte/components/LvLosePanel.jsx|src/modules/projekte/components/NachtragModellPanel.jsx": "compte 1 (projekte)",
+  // 26.12 (Zug 65) : un lecteur reprend la réponse d'un autre domaine ; à l'exécution, « laden » vide.
+  "src/lib/assistent/wissen/fragen/leser/betrieb1224.js|src/lib/assistent/wissen/fragen/leser/dokumente.js|src/lib/assistent/wissen/fragen/leser/koordination.js": "compte 4 (Wily, lecteurs des questions)",
   // 26.12 (Zug 63) : le chat reconnaît un ordre « für mich », et cette lecture reprend la première phrase ; deux fonctions, appelées à l'exécution (« laden » vide, mesuré ci-dessous).
   "src/modules/wilyChat1225/fuerMich.js|src/modules/wilyChat1225/satz.js": "compte 4 (Wily im Chat)",
 };
@@ -150,5 +153,6 @@ const PORTES = {
   "src/modules/planspielFassung/direkt/hilfe/luecke.js|src/modules/planspielFassung/direkt/hilfe/orte.js|src/modules/planspielFassung/direkt/lauf.js": 2,   // 24.12 : comme en production
   "src/modules/abwesenheit/trittAn1224.js|src/modules/bestaetigung/logic.js": 2,
   "src/modules/wilyChat1225/fuerMich.js|src/modules/wilyChat1225/satz.js": 1,
+  "src/lib/assistent/wissen/fragen/leser/betrieb1224.js|src/lib/assistent/wissen/fragen/leser/dokumente.js|src/lib/assistent/wissen/fragen/leser/koordination.js": 3,
   "src/modules/zwillingZustand/*": 3,
 };
