@@ -104,6 +104,15 @@ function Horizonte({ liste, jetzt, oeffnen }) {
   );
 }
 
+/** SMART-1 26.12 : ein Auftrag, der wartet, öffnet sich hier mit SEINEM Entwurf (dieselbe Tür wie « Ansehen » bei Wily), nie ein zweiter. Ohne Satz oder ohne Wily : nur die Zeile. */
+const weiterMit = (a, onAssistent) => (onAssistent && a.stand === "offen" && typeof a.frage === "string" && a.frage.trim() ? () => { auftragLegen({ satz: a.frage, entwurfId: a.id }); onAssistent(); } : null);
+function AuftragReihe({ a, onAssistent }) {
+  const tun = weiterMit(a, onAssistent), [wort, ton] = AUFTRAG[a.stand] || [a.stand, "ruhig"];
+  return tun
+    ? <li data-auftrag={a.id}><button type="button" className="lgn-reihe" data-ton={ton} onClick={tun}><span><b>{a.titel}</b><small>{tt(wort)}</small></span><i aria-hidden="true">›</i></button></li>
+    : <li className="lgn-auftrag" data-auftrag={a.id}><b>{a.titel}</b><span className="zn-stand" data-ton={ton}>{tt(wort)}</span>{a.grund ? <small>{a.grund}</small> : null}</li>;
+}
+
 function Dimensionen({ dimensionen, oeffnen, onAssistent }) {
   return (
     <ZnAbschnitt titel={tt("So denkt Wily mit")} data-anker="lage.dimensionen">
@@ -113,6 +122,7 @@ function Dimensionen({ dimensionen, oeffnen, onAssistent }) {
             <summary><b>{tt(d.wort)}</b><span>{d.zahl === null ? tt("nicht gelesen") : zahlOderStrich(d.zahl)}</span></summary>
             <p className="zn-satz">{tt(d.satz)}</p>
             {d.eintraege.length ? <Reihen liste={d.eintraege} oeffnen={oeffnen} leer="" /> : null}
+            {d.auftraege && d.auftraege.length ? <ul className="lgn-reihen">{d.auftraege.map((a) => <AuftragReihe key={a.id} a={a} onAssistent={onAssistent} />)}</ul> : null}
             {d.id === "assistent" && onAssistent ? <ZnKnopf onClick={onAssistent}>{tt("Wily fragen")}</ZnKnopf> : null}
           </details></li>))}
       </ul>
@@ -125,8 +135,7 @@ function Auftraege({ auftraege, onAssistent }) {
   return (
     <ZnAbschnitt titel={tt("Deine Aufträge an Wily")} neben={da && offen ? `${offen} ${tt("offen")}` : null} data-anker="lage.auftraege">
       {!da ? <p className="zn-satz">{tt("nicht gelesen")}</p> : !auftraege.length ? <p className="zn-satz">{tt("Du hast Wily noch nichts aufgetragen.")}</p>
-        : <ul className="lgn-reihen">{[...auftraege].sort((a, b) => (b.stand === "offen") - (a.stand === "offen")).slice(0, 3).map((a) => { const [wort, ton] = AUFTRAG[a.stand] || [a.stand, "ruhig"]; return (
-          <li key={a.id} className="lgn-auftrag" data-auftrag={a.id}><b>{a.titel}</b><span className="zn-stand" data-ton={ton}>{tt(wort)}</span>{a.grund ? <small>{a.grund}</small> : null}</li>); })}</ul>}
+        : <ul className="lgn-reihen">{[...auftraege].sort((a, b) => (b.stand === "offen") - (a.stand === "offen")).slice(0, 3).map((a) => <AuftragReihe key={a.id} a={a} onAssistent={onAssistent} />)}</ul>}
       {onAssistent ? <ZnKnopf onClick={onAssistent}>{tt(da && auftraege.length ? "Alle Aufträge" : "Wily etwas auftragen")}</ZnKnopf> : null}
     </ZnAbschnitt>
   );

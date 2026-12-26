@@ -58,9 +58,12 @@ const WEITER = { sicht: ["todos"], satz: (e) => A("Als Aufgabe geben", `Gib die 
 const zwei = (text, sicht = null) => [frag("verwaltung", "Verwaltung fragen", text, sicht), frag("chefin", "Geschäftsführung fragen", text, sicht)];
 const SIMULIEREN = { sicht: ["lohnmonat", "lohnauto"], recht: ["lohn"], satz: () => A("Abschluss simulieren", "Simuliere den Abschluss ohne die offenen Punkte.") };
 
+// SMART-1 26.12 : « Erinnere Max an die Bestätigung … » demande le droit du plan ; Lohn et QM voyaient le bouton et recevaient un refus. Sans ce droit : le même rappel, comme message à la personne.
+const ERINNERN = [{ ...BESTAETIGEN, recht: ["plan"] }, { sicht: ["unbest"], satz: (e) => (einer(e) ? A("Erinnern", `Schick ${einer(e)} eine Nachricht: Bitte bestätige deine Schicht${ort(e) ? ` in ${ort(e)}` : ""}${am(e)} in der App.`) : null) }, BESTAETIGEN];
+
 /** La règle d'une chose → l'ordre ; plusieurs : le premier que ce profil a le droit de donner. */
 export const JE_REGEL = Object.freeze({
-  schicht_unbestaetigt: BESTAETIGEN, anforderung_ueberfaellig_bestaetigung: BESTAETIGEN,
+  schicht_unbestaetigt: ERINNERN, anforderung_ueberfaellig_bestaetigung: ERINNERN,
   ausfall: POSTEN, posten: POSTEN, niemand: POSTEN, abgesagt: AUSFALL, absage_gemeldet: AUSFALL, abwesend: AUSFALL,   // les sortes du Planspiel (planspielFassung/direkt, `sorteId`)
   schicht_problem: [ERSATZ, frag("einsatzleiter", "Einsatzleitung fragen", (e, wo) => `Was ist die Ursache bei der Schicht mit Problem${wo}?`, ["plan"])], abwesenheit_offen: [ERSATZ, GENEHMIGEN],
   // S5 24.12 : ces choses n'avaient qu'un lien

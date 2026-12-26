@@ -113,10 +113,10 @@ export function dimensionenVon(liste, { auftraege, lektionen } = {}) {
     [DIMENSION.RADAR]: [liste.gelesen ? je(DIMENSION.RADAR).length : null, je(DIMENSION.RADAR)],
     [DIMENSION.KETTE]: [ohne("Laufende Abläufe") && !je(DIMENSION.KETTE).length ? null : je(DIMENSION.KETTE).length, je(DIMENSION.KETTE)],
     [DIMENSION.ZWILLING]: [ohne("Berechnete Fälle der Woche") ? null : alle.filter((e) => e.art === "fall").length, alle.filter((e) => e.art === "fall")],
-    [DIMENSION.ASSISTENT]: [Array.isArray(auftraege) ? auftraege.filter((a) => a && s(a.stand) === "offen").length : null, []],
+    [DIMENSION.ASSISTENT]: [Array.isArray(auftraege) ? auftraege.filter((a) => a && s(a.stand) === "offen").length : null, []],   // seine Zeilen stehen in `auftraege` : kein Fall der Liste, sondern ein Entwurf, der auf das Ja wartet
     [DIMENSION.ERFAHRUNG]: [Array.isArray(lektionen) ? lektionen.filter((x) => x && x.stand === "treffen").length : null, []],
   };
-  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, satz: d.satz, zahl: zahl[d.id][0], eintraege: zahl[d.id][1] }));
+  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, satz: d.satz, zahl: zahl[d.id][0], eintraege: zahl[d.id][1], ...(d.id === DIMENSION.ASSISTENT ? { auftraege: L(auftraege).filter((a) => a && s(a.stand) === "offen") } : {}) }));
 }
 
 const SCHWERE = (e) => (e.schwere === "rot" || e.dringend ? "rot" : e.schwere || "info");
