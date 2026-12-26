@@ -37809,7 +37809,7 @@
      ],
      "gesteId": "verwaltung.einsatzFreigabeEntscheiden",
      "geste": "src/modules/verwaltung/repository.js:2345",
-     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:230",
+     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:231",
      "rechtZeile": "src/modules/verwaltung/repository.js:263",
      "ausloeser": {
       "art": "klick"
@@ -37853,7 +37853,7 @@
      ],
      "gesteId": "verwaltung.einsatzFreigabeZurueckziehen",
      "geste": "src/modules/verwaltung/repository.js:2421",
-     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:230",
+     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:231",
      "rechtZeile": "src/modules/verwaltung/repository.js:2400",
      "ausloeser": {
       "art": "klick"
@@ -40691,7 +40691,7 @@
       "master"
      ],
      "gesteId": "chat.alleSenden",
-     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:101",
+     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:105",
      "schirm": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:42",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64",
      "ausloeser": {
@@ -40724,7 +40724,7 @@
       "master"
      ],
      "gesteId": "chat.alleGratulieren",
-     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:128",
+     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
      "schirm": "src/modules/chat/components/GeburtstagKarte.jsx:11",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64",
      "ausloeser": {
@@ -40743,8 +40743,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "chat.alleZurueckziehen",
-     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:141",
-     "schirm": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:159",
+     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:145",
+     "schirm": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:163",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64",
      "ausloeser": {
       "art": "klick"
@@ -46260,7 +46260,7 @@
      ],
      "gesteId": "smart.kiSetzen",
      "geste": "src/modules/smart/components/KiSchalter.jsx:31",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:889",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:891",
      "rechtZeile": "src/lib/rechteKatalog.js:119",
      "ausloeser": {
       "art": "klick"
@@ -46300,7 +46300,7 @@
      ],
      "gesteId": "smart.relaisStellen",
      "geste": "src/modules/smart/relaisRepository.js:42",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:796",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:798",
      "rechtZeile": "supabase/migrations/20261112420300_smart_relais.sql:77",
      "ausloeser": {
       "art": "ereignis"
@@ -46500,7 +46500,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.entwurfVorbereiten",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:590",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:592",
      "schirm": "src/legacy/App.jsx:5969",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46543,8 +46543,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.befehlAblehnen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:660",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:119",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:662",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:124",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46578,8 +46578,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:652",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:116",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:654",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:121",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46621,8 +46621,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragZuruecknehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:665",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:138",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:667",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:144",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46673,7 +46673,7 @@
      ],
      "gesteId": "assistent.szenarioSpeichern",
      "geste": "src/modules/assistent/vollHandelnTueren.js:77",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:809",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:811",
      "rechtZeile": "src/modules/assistent/vollHandelnTueren.js:98",
      "ausloeser": {
       "art": "klick"
@@ -46718,8 +46718,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.relaisSenden",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:796",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:796",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:798",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:798",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46729,7 +46729,7 @@
        "art": "glocke",
        "typ": "meldung du relais (porte sende)",
        "an": [],
-       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:792"
+       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:794"
       },
       {
        "art": "verlauf",
@@ -46778,8 +46778,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.gesteAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:813",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:813",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:815",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:815",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46838,8 +46838,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAnnehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:828",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:828",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:830",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:830",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46873,8 +46873,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragVerwerfen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:842",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:842",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:844",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:844",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46924,8 +46924,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragAnlegen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:697",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:697",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:699",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:699",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46958,8 +46958,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragStand",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:707",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:707",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:709",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:709",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46992,8 +46992,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragGetan",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:644",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:644",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:646",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:646",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "folge",
@@ -47092,8 +47092,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.rueckmeldungGeben",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:856",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:856",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:858",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:858",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
@@ -47127,8 +47127,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.lernenZuruecksetzen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:859",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:859",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:861",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:861",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"

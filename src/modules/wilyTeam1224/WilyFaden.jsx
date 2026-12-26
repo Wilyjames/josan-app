@@ -47,7 +47,7 @@ export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZuru
     <div className="mx-chat mx-team-fil wtm" id="wily-faden" data-wtm={reiter} data-anker="ma-team.wily" ref={wurzel} onClick={auf}>
       {beginn ? <div className="wtm-nacht" aria-hidden="true"><i /></div> : null}
       <WilyKopf onZurueck={onZurueck} onLesen={(beginn || redet) && vorlesenVerfuegbar() === true ? lesen : null} spricht={beginn ? begruesst : spricht} unter={buero ? buero.unter : null}>{buero ? buero.stadtKnopf(redet ? letzte : null) : null}</WilyKopf>
-      {ausChat ? <ChatHerkunft q={ausChat} /> : null}{ausChat && ausChat.wahl && !gewaehlt ? <ChatWahl wahl={ausChat.wahl} onWahl={(w) => { setGewaehlt(w); fragen(w.satz); }} /> : null}
+      {ausChat ? <ChatHerkunft q={ausChat} /> : null}{ausChat && ausChat.wahl && !gewaehlt ? <ChatWahl wahl={ausChat.wahl} titel={ausChat.titel} hinweis={ausChat.hinweis} onWahl={(w) => { setGewaehlt(w); fragen(w.satz); }} /> : null}
       {beginn ? <WilyStart vorname={vorname} onFrage={fragen} wer={wer} fragen={buero ? buero.fragen : undefined}>{buero ? buero.stadt : null}</WilyStart> : null}{(!beginn || alles) && buero && buero.leiste ? <div className="wtb-leiste">{buero.leiste(() => setReiter("start"), reiter, setReiter)}</div> : null}
       <Feld {...rest} tueren={buero ? tueren : tuerenImTeam(tueren, onListe)} ganzerFaden klassen={KLASSEN} ohneKopf ohneReiter ohneKi ohneBriefing mitReitern={alles} beispiele={KEINE_BEISPIELE} reiter={reiter} onReiter={setReiter}
         onAntwort={antwortDa} startFrage={start} diktatAus={abbruch} />

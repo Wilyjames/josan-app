@@ -7,7 +7,7 @@
 //  AUCUN CALCUL À NOUS : les phrases viennent de la coque, le plan de « Smart » (daten/smartStand.js#usePlanHier : déjà là, ou demandé une fois à l'ouverture). Un geste sans porte n'est pas dessiné.
 // ============================================================
 import { useState } from "react";
-import { tt } from "../../i18n.js";
+import VorschlagMarke from "../gemeinsam/VorschlagMarke1226.jsx"; import { tt } from "../../i18n.js";
 import { useLoest } from "../../components/loesen/useLoest.js";
 import { faul } from "../../components/FaulerBildschirm.jsx";
 import { anzeigeTag } from "../../lib/dates.js";
@@ -68,7 +68,7 @@ function Tat({ z, haupt = false, fragen, onGehZu }) {
 const Loest = ({ lage: l, klein = false, heute, onErledigt }) => (l ? <l.Loesungen ursache={l.ursache} dinge={l.dinge} klein={klein} sonst={heute} neben={klein || l.echt ? null : heute} onErledigt={onErledigt} /> : heute);
 
 /** La carte au filet d'or. */
-const Karte = ({ ueber, titel, children, ...p }) => <section className="wpl-lade-karte" aria-label={titel} {...p}><p className="wpl-lade-ueber">{ueber}</p><h3>{titel}</h3>{children}</section>;
+const Karte = ({ ueber, titel, vorn = null, children, ...p }) => <section className="wpl-lade-karte" aria-label={titel} {...p}>{vorn}<p className="wpl-lade-ueber">{ueber}</p><h3>{titel}</h3>{children}</section>;
 
 /** La première chose de cet écran. */
 function Erste({ z, auf, onAuf, lage = null, onErledigt, ...tueren }) {
@@ -114,7 +114,7 @@ function Plan({ bild, wert, onZu, onAnsehen }) {
     setLaeuft(false);
   };
   return (
-    <Karte ueber={bild.ueber} titel={bild.titel} data-anker="wily.lade.plan">
+    <Karte ueber={bild.ueber} titel={bild.titel} vorn={<VorschlagMarke />} data-vorschlag="" data-anker="wily.lade.plan">
       {bild.rest ? <p className="wpl-lade-rest">{bild.rest}</p> : null}
       <Fakten zeilen={bild.fakten} />
       {bild.liste && onAnsehen ? <button type="button" className="wpl-lade-text" onClick={onAnsehen}>{bild.liste}<Zeichen name="chevron" /></button> : null}

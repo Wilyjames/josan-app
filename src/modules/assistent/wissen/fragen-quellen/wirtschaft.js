@@ -7,6 +7,12 @@ async function geldSicht(drole) {
   return s.darf || (menue.includes("rentab") && menue.includes("statkosten")) ? { darf: true, hinweis: "" } : s;
 }
 
+/** S2 26.12 : der Schirm warnt « Mietmaterial nicht gemessen » (mieteNichtGemessen.js), Wily nannte denselben zu kleinen Betrag ohne ein Wort (QM : 18 statt 1.128 €). Nach der Rechnung gefragt : dann steht fest, ob der Server die Mietpreise doch gegeben hat. */
+async function mitMiete(drole, w) {
+  if (!w || w.verborgen || w.unklar) return w;
+  try { const [{ sGetStand }, { mieteNichtGemessen }] = await Promise.all([import("../../../../lib/storage.js"), import("../../../statistik/mieteNichtGemessen.js")]), { wert } = await sGetStand("state:material", null); return mieteNichtGemessen(drole, wert) ? { ...w, mieteFehlt: true } : w; } catch { return w; }
+}
+
 export const QUELLEN = {
   /** Das Bild der Finanzen (wirtschaftModell1222.js): Kosten, Erlös und Ergebnis je Baustelle. Beträge nur für die Profile, die sie heute sehen. */
   async wirtschaftBild(ctx) {
@@ -14,13 +20,13 @@ export const QUELLEN = {
     if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
     const { wirtschaftGemerkt } = await import("../../../planspiel1215/host/wirtschaftLesen1222.js");
     const w = await wirtschaftGemerkt({ heute: berlinTag(new Date()), neu: true });
-    return w && w.bild && Array.isArray(w.bild.baustellen) ? { baustellen: w.bild.baustellen, jahre: w.bild.jahre || [], wochenFehlen: w.bild.wochenFehlen || 0, gesamt: w.bild.gesamt || null, quellen: w.bild.quellen || {} } : null;
+    return mitMiete(ctx && ctx.drole, w && w.bild && Array.isArray(w.bild.baustellen) ? { baustellen: w.bild.baustellen, jahre: w.bild.jahre || [], wochenFehlen: w.bild.wochenFehlen || 0, gesamt: w.bild.gesamt || null, quellen: w.bild.quellen || {} } : null);
   },
   /** Z2 24.12 : Umsatz, Kosten und Gewinn der Wochen oder Monate, die der Satz nennt (wi-f34), gerechnet wie der Schirm « Rentabilität je Baustelle ». */
   async statistikZeit(ctx, f) {
     const s = await geldSicht(ctx && ctx.drole); if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
     const [{ geldZeit, zeitenVon }, { zeitraeumeLesen }, { siehtLohnJePerson }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/geldZeit1224.js"), import("../../../statistik/zeitraumLesen1224.js"), import("../../../../lib/roles.js")]), g = geldZeit(f);
-    const zeiten = await zeitraeumeLesen({ zeiten: zeitenVon(g), jePerson: siehtLohnJePerson(ctx && ctx.drole) }); return zeiten ? { zeiten } : null;
+    const zeiten = await zeitraeumeLesen({ zeiten: zeitenVon(g), jePerson: siehtLohnJePerson(ctx && ctx.drole) }); return mitMiete(ctx && ctx.drole, zeiten ? { zeiten } : null);
   },
   /** Z2 24.12 : was der Satz an Zahlen der Statistik braucht (wi-f35) ; Geld mit dem Recht der Beträge, Stunden mit « Monat & Statistik ». */
   async statistikZahlen(ctx, f) {
@@ -28,7 +34,7 @@ export const QUELLEN = {
     const heute = f.zeit.heute, zeiten = statZeiten(spec, heute), menue = ansichtenVon(drole) || [], geldJa = brauchtGeld(spec), stdJa = brauchtStunden(spec), s = geldJa ? await geldSicht(drole) : { darf: true };
     if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" }; if (stdJa && !menue.includes("monat")) return { verborgen: true, hinweis: "" };
     const [geld, stunden] = await Promise.all([geldJa ? import("../../../statistik/zeitraumLesen1224.js").then((m) => m.zeitraeumeLesen({ zeiten, jePerson: siehtLohnJePerson(drole), positionen: spec.je === "art" })) : {}, stdJa ? import("../../../statistik/stundenZeit1224.js").then((m) => m.stundenLesen({ zeiten, heute })) : {}]);
-    return geld && stunden ? { geld, stunden } : null;
+    return geldJa ? mitMiete(drole, geld && stunden ? { geld, stunden } : null) : geld && stunden ? { geld, stunden } : null;
   },
   /** Z2 25.12 : Krankenstand, Unfälle, Kosten je Fahrzeug, Zahlungsdauer oder Schichtliste (wi-f36) ; die Rechte prüft die Tür der Statistik. */
   async betriebZahlen(ctx, f) {
@@ -48,15 +54,15 @@ export const QUELLEN = {
   async zahlDetail(ctx, f) {
     const drole = ctx && ctx.drole, { betraegeSicht } = await import("../../../planspiel1215/host/wirtschaftGeld1222.js"), s = betraegeSicht(drole);
     if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
-    const M = await import("../../../statistik/zahlLesen1224.js"); return (f && f.zahlOffen && M.offeneZahlWelt(drole)) || M.zahlLesen({ drole });
+    const M = await import("../../../statistik/zahlLesen1224.js"); return mitMiete(drole, (f && f.zahlOffen && M.offeneZahlWelt(drole)) || await M.zahlLesen({ drole }));
   },
   /** Die Kostenpositionen aller Abteilungen, wie die Statistik sie liest, ohne Lohnpositionen. */
-  async wirtschaftKosten() {
+  async wirtschaftKosten(ctx) {
     const { KOSTEN_TUEREN } = await import("../../../statistik/baustellenKosten1222.js");
     const { LOHN_KOSTEN_KATEGORIEN } = await import("../../../../lib/lohn.js");
     const st = await KOSTEN_TUEREN.statistik();
     if (!st || !Array.isArray(st.alleKosten)) return null;
-    return { positionen: st.alleKosten.filter((k) => k && !LOHN_KOSTEN_KATEGORIEN.includes(String(k.kategorie || "").toLowerCase())), zuordnungen: st.zuordnungen || {}, einstellungen: st.einstellungen || null };
+    return mitMiete(ctx && ctx.drole, { positionen: st.alleKosten.filter((k) => k && !LOHN_KOSTEN_KATEGORIEN.includes(String(k.kategorie || "").toLowerCase())), zuordnungen: st.zuordnungen || {}, einstellungen: st.einstellungen || null });
   },
   /** Die Wochenbilder der Bilanz (state:smart-bilanz), mit dem Recht der Bilanz. */
   async wirtschaftBilanz(ctx) {

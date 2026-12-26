@@ -12,7 +12,7 @@ ln-f1|mach mir ne liste mit den offenen nachweisen
 g:aufgabe|absperrband ist leer
 g:aufgabe|schick jemand mit werkzeug nach testdorf
 g:aufgabe|warnwesten xl nachbestellen
-g:aufgabe|der kombi 3 stinkt nach benzin
+?|der kombi 3 stinkt nach benzin
 g:aufgabe|kann ich morgen den kombi 4 haben
 g:uk_buchen|zimmer für zwei mann in testdorf ab montag
 nachricht-senden|treffpunkt morgen in musterstadt um 6 am bahnhof
@@ -29,4 +29,4 @@ g:fg_dazu|linus fährt morgen bei enno mit
 g:unterschrift|unterschrift vom kunden fehlt in testdorf
 plan-f1|wo bleibt linus
 g:aufgabe|tankkarte von kastenwagen 1 ist weg
-g:aufgabe|kabel beim baggern getroffen in musterstadt
+?|kabel beim baggern getroffen in musterstadt

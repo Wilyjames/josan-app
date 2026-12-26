@@ -69,7 +69,7 @@ describe("Lohn: wer es sieht", () => {
   it("zu : eine Zeile ohne Betrag ; offen : was geschah, Vorschlag, Danach, Sonst und ein Knopf", () => {
     const r = voll({ vorschuesse: [{ id: "a", name: "Alba Test", rest: 500, verfuegbar: 320 }] }), p = { profil: "lohn", monate: [r] };
     expect(text(p)).toMatch(/Januar 2030: noch nicht bereit/); expect(text(p)).toMatch(/Vorschuss höher als der Lohn des Monats Alba Test Ansehen/); expect(text(p)).not.toMatch(/€|abziehen/);
-    expect(text({ ...p, startFall: "lohn:2030-01:vorschuss:a" })).toMatch(/Offen sind 500,00 €.*Vorschlag Jetzt 320,00 € abziehen.*Abzüge öffnen.*Danach 180,00 € bleiben offen.*Sonst Der Vorschuss bleibt offen/);
+    expect(text({ ...p, startFall: "lohn:2030-01:vorschuss:a" })).toMatch(/Offen sind 500,00 €.*Vorschlag Es ist noch nichts gemacht\. Jetzt 320,00 € abziehen.*Abzüge öffnen.*Danach 180,00 € bleiben offen.*Sonst Der Vorschuss bleibt offen/);
   });
   it("noch nicht gelesen ist kein « nichts »", () => {
     expect(text({ profil: "lohn", monate: undefined })).toMatch(/Wird gelesen/); expect(text({ profil: "lohn", monate: null })).toMatch(/nicht gelesen : Lohn|nicht gelesen: Lohn/);
