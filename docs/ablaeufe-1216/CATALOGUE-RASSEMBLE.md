@@ -109,7 +109,7 @@ Le scan voit 460 gestes. **376** sont repris par une dissection (une ligne de le
 | `src/lib/ketten/repository.js:773` | freigeben | `src/modules/ketten/components/ErsatzKetteHost.jsx:243` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:836` | starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:279` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:969` | schrittWiederholen | `src/modules/ketten/components/ErsatzKetteHost.jsx:241` | einsatzleiter | D5 |
-| `src/lib/ketten/repository.js:1088` | abbrechen | `src/modules/ketten/components/ErsatzKetteHost.jsx:267` | einsatzleiter | D5 |
+| `src/lib/ketten/repository.js:1088` | abbrechen | `src/modules/smart/components/KettenKlar1226.jsx:38` | einsatzleiter | D5 |
 | `src/modules/tagesbericht/netzVorschlaege.js:423` | verlauf | `src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19` | jedes | D2 |
 | `src/modules/zwillingRegler/verhalten/vorhersageRepository.js:36` | festhalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:32` | master | D5 |
 
