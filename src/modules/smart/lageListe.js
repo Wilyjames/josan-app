@@ -91,32 +91,62 @@ export function lageSatz(gruppen, tag = null) {
   return aus.join(" ");
 }
 
-/** Heute, diese Woche, dieser Monat : chaque chose une fois, dans l'ordre de la liste ; sans date, à part. */
+/**
+ *  CSS-BUERO, 26.12 : LES CHOSES (« Sachen »), une par ligne du Kompass, comme la phrase du haut les compte (« Bei dir liegen 34 Sachen »).
+ *  Avant, les blocs d'en bas comptaient chaque fait : 107 sous 34, et quatre fois la même ligne. Rend [{ id, eintraege, n, dazu }] :
+ *  `n` = lignes du Kompass qu'elle porte ; `dazu` = le Kompass ne la connaît pas (Aufgabe, cas calculé) ; `danach` = seulement pour plus tard. Sans file du Kompass : chaque entrée est une chose.
+ */
+export function sachenVon(liste) {
+  const jetzt = L(liste.eintraege), spaeter = new Set(L(liste.danach)), alle = [...jetzt, ...spaeter], zeilen = L(liste.zeilen).filter((z) => L(z).length), jeFall = new Map(), m = new Map();
+  zeilen.forEach((z, i) => z.forEach((f) => jeFall.set(s(f).toLowerCase(), i)));
+  const kopf = zeilen.map((_, i) => i), wurzel = (i) => { while (kopf[i] !== i) i = kopf[i]; return i; };
+  const ihre = alle.map((e) => [...new Set([e.id, ...L(e.ids)].map((x) => jeFall.get(s(x).toLowerCase())).filter((x) => x !== undefined))]);
+  for (const z of ihre) for (const i of z.slice(1)) kopf[wurzel(i)] = wurzel(z[0]);   // une carte qui réunit quatre lignes : une seule chose, comptée quatre
+  alle.forEach((e, i) => { const w = ihre[i].length ? wurzel(ihre[i][0]) : null, k = w === null ? e.id : `z${w}`, x = m.get(k); if (x) { x.eintraege.push(e); if (!spaeter.has(e)) x.danach = false; } else m.set(k, { id: e.id, eintraege: [e], n: w === null ? 1 : zeilen.filter((_, j) => wurzel(j) === w).length, dazu: w === null && !!L(liste.zeilen).length, danach: spaeter.has(e) }); });
+  return [...m.values()];
+}
+const summe = (l) => l.reduce((n, x) => n + x.n, 0);
+/** Heute, diese Woche, dieser Monat : chaque chose une fois, à son premier jour, dans l'ordre de la liste ; sans date, à part. */
 export function horizonteVon(liste, jetzt) {
-  const aus = { [HORIZONT.HEUTE]: [], [HORIZONT.WOCHE]: [], [HORIZONT.MONAT]: [], [HORIZONT.SPAETER]: [], [HORIZONT.OHNE]: [] };
-  for (const e of [...L(liste.eintraege), ...L(liste.danach)]) aus[horizontVon({ tag: e.tag }, new Date(jetzt).toISOString())].push(e);
+  const aus = { [HORIZONT.HEUTE]: [], [HORIZONT.WOCHE]: [], [HORIZONT.MONAT]: [], [HORIZONT.SPAETER]: [], [HORIZONT.OHNE]: [] }, um = new Date(jetzt).toISOString();
+  for (const x of sachenVon(liste)) aus[horizontVon({ tag: x.eintraege.map((e) => s(e.tag)).filter(Boolean).sort()[0] || null }, um)].push(x);
   return aus;
 }
+/** Le nombre d'une liste de choses, compté comme la phrase du haut. */
+export const sachenZahl = (sachen) => summe(L(sachen));
 
 /** S5, 24.12 : un titre replié dit ce qu'il contient (« Zwilling 3 », « Kette 2 » ne disaient rien au téléphone). La phrase dessous reste. */
 export const DIMENSION_TITEL = Object.freeze({ zwilling: "Berechnete Fälle", vorschau: "Fehlt in den nächsten Tagen", assistent: "Deine offenen Aufträge an Wily", erfahrung: "Aus früheren Fehlern", kompass: "Deine ganze Liste", kette: "Laufende Abläufe", radar: "Für die nächste Prüfung" });
+/** 26.12 : sous « Fehlt in den nächsten Tagen » se trouve aussi ce qui est déjà périmé ; la phrase le dit. */
+const DIMENSION_SATZ = Object.freeze({ vorschau: "Was vor den nächsten Schichten fehlt, abläuft oder schon abgelaufen ist." });
+/** Où un profil travaille avec cette dimension, quand rien n'y est ouvert : [écran, mot du bouton], le premier que son menu contient. */
+export const DIMENSION_TUER = Object.freeze({
+  zwilling: [["plan", "Wochenplan öffnen"], ["projekte", "Projekte öffnen"]],
+  vorschau: [["dokumente", "Nachweise öffnen"], ["plan", "Wochenplan öffnen"]],
+  erfahrung: [["projekte", "Projekte öffnen"], ["plan", "Wochenplan öffnen"]],
+  radar: [["qmcockpit", "Qualität öffnen"], ["abweichungen", "Abweichungen öffnen"], ["dokumente", "Nachweise öffnen"]],
+});
 /**
  *  LES SEPT DIMENSIONS, chacune avec son compte : tiré de la même liste, jamais d'un second calcul.
- *  `zahl` null = nicht gelesen. Le Kompass porte le compte de toute la liste.
+ *  `zahl` null = nicht gelesen. Le Kompass porte le nombre de la phrase du haut (`offen`, kern/bestand.js) ; `dazu` = ce que ce nombre ne compte pas, dit à part.
  */
-export function dimensionenVon(liste, { auftraege, lektionen } = {}) {
-  const alle = [...L(liste.eintraege), ...L(liste.danach)], ohne = (w) => L(liste.nichtGelesen).some((x) => s(x) === w);
-  const je = (id) => alle.filter((e) => dimensionVon(e) === id);
+export function dimensionenVon(liste, { auftraege, lektionen, offen = null } = {}) {
+  const alle = sachenVon(liste), ohne = (w) => L(liste.nichtGelesen).some((x) => s(x) === w);
+  const nur = (f) => alle.map((x) => ({ ...x, eintraege: x.eintraege.filter(f) })).filter((x) => x.eintraege.length).map((x) => ({ ...x, id: x.eintraege[0].id }));
+  const je = (id) => nur((e) => dimensionVon(e) === id), faelle = nur((e) => e.art === "fall"), kette = je(DIMENSION.KETTE), vor = je(DIMENSION.VORSCHAU), radar = je(DIMENSION.RADAR);
+  const auf = Array.isArray(auftraege) ? auftraege.filter((a) => a && s(a.stand) === "offen") : null, lehren = Array.isArray(lektionen) ? lektionen.filter((x) => x && x.stand === "treffen") : null;
+  const eigen = alle.filter((x) => !x.dazu && !x.danach);
   const zahl = {
-    [DIMENSION.KOMPASS]: [liste.gelesen ? alle.length : null, alle],
-    [DIMENSION.VORSCHAU]: [liste.gelesen ? je(DIMENSION.VORSCHAU).length : null, je(DIMENSION.VORSCHAU)],
-    [DIMENSION.RADAR]: [liste.gelesen ? je(DIMENSION.RADAR).length : null, je(DIMENSION.RADAR)],
-    [DIMENSION.KETTE]: [ohne("Laufende Abläufe") && !je(DIMENSION.KETTE).length ? null : je(DIMENSION.KETTE).length, je(DIMENSION.KETTE)],
-    [DIMENSION.ZWILLING]: [ohne("Berechnete Fälle der Woche") ? null : alle.filter((e) => e.art === "fall").length, alle.filter((e) => e.art === "fall")],
-    [DIMENSION.ASSISTENT]: [Array.isArray(auftraege) ? auftraege.filter((a) => a && s(a.stand) === "offen").length : null, []],
-    [DIMENSION.ERFAHRUNG]: [Array.isArray(lektionen) ? lektionen.filter((x) => x && x.stand === "treffen").length : null, []],
+    [DIMENSION.KOMPASS]: [liste.gelesen ? offen ?? zahlenVon(liste).offen : null, alle],
+    [DIMENSION.VORSCHAU]: [liste.gelesen ? vor.length : null, vor],
+    [DIMENSION.RADAR]: [liste.gelesen ? radar.length : null, radar],
+    [DIMENSION.KETTE]: [ohne("Laufende Abläufe") && !kette.length ? null : kette.length, kette],
+    [DIMENSION.ZWILLING]: [ohne("Berechnete Fälle der Woche") ? null : faelle.length, faelle],
+    [DIMENSION.ASSISTENT]: [auf ? auf.length : null, []],
+    [DIMENSION.ERFAHRUNG]: [lehren ? lehren.length : null, []],
   };
-  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, satz: d.satz, zahl: zahl[d.id][0], eintraege: zahl[d.id][1] }));
+  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, satz: DIMENSION_SATZ[d.id] || d.satz, zahl: zahl[d.id][0], sachen: zahl[d.id][1],
+    dazu: d.id === DIMENSION.KOMPASS ? alle.length - eigen.length : 0, auftraege: d.id === DIMENSION.ASSISTENT ? auf || [] : [], lektionen: d.id === DIMENSION.ERFAHRUNG ? lehren || [] : [] }));
 }
 
 const SCHWERE = (e) => (e.schwere === "rot" || e.dringend ? "rot" : e.schwere || "info");
