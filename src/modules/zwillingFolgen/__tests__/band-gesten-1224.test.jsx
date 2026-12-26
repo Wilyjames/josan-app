@@ -81,7 +81,7 @@ describe("T2 · lot 15 · Schicht abgesagt : l'équipe libérée", () => {
     const e = await absage(welt()), s = folgenSicht(e.r);
     expect(e.r.optionen[0].schritte.map((q) => q.personId).sort()).toEqual(["p3", "p4"]);   // les deux personnes de la Schicht annulée
     expect(s.loesung.da).toBe(true);
-    expect(s.satz).toBe("15 Std. fallen aus dem Auftrag. 2 Personen werden frei. Beste Lösung für andere offene Schichten: 2 Personen springen ein. Danach ist alles besetzt.");
+    expect(s.satz).toBe("15 Std. fallen aus dem Auftrag. 2 Personen werden frei. Beste Lösung für andere offene Schichten: 2 Personen könnten einspringen. Danach ist alles besetzt.");
   });
   it("l'option n'emploie personne de l'équipe libérée : pas présentée comme sa suite", async () => {
     const e = await absage(welt()), r = { ...e.r, optionen: e.r.optionen.map((o) => ({ ...o, schritte: o.schritte.map((q) => ({ ...q, personId: "fremd" })) })) };

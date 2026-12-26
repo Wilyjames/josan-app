@@ -23,8 +23,8 @@ export function kriseTitel(krise) {
 }
 /** Le titre comme dans la ville : les véhicules différents comptent, et dans combien de Schichten ils changent (ausfuhr/f/x4.js). */
 export function optionsTitel(o) {
-  const f = liste(o.schritte).filter((x) => x.fahrzeugId), n = new Set(f.map((x) => x.fahrzeugId)).size, muster = /\d+ Fahrzeuge? wechsel[nt](?: \(in \d+ Schichten\))?/
-  return n && muster.test(o.titel) ? o.titel.replace(muster, mehrzahl(n, 'Fahrzeug wechselt', 'Fahrzeuge wechseln') + (f.length > n ? ` (in ${f.length} Schichten)` : '')) : o.titel
+  const f = liste(o.schritte).filter((x) => x.fahrzeugId), n = new Set(f.map((x) => x.fahrzeugId)).size, muster = /\d+ Fahrzeuge? (?:wechsel[nt]|würden? wechseln)(?: \(in \d+ Schichten\))?/
+  return n && muster.test(o.titel) ? o.titel.replace(muster, mehrzahl(n, 'Fahrzeug würde wechseln', 'Fahrzeuge würden wechseln') + (f.length > n ? ` (in ${f.length} Schichten)` : '')) : o.titel
 }
 /** Les deux semaines suivantes : un plan est là ou non ; sans lecture des semaines, on le dit. `zahl` : lundi → nombre de Schichten de toute la semaine, ou null. */
 export function weitereWochen({ montag, wochen, gefallen, index, zahl = {} }) {
@@ -117,7 +117,7 @@ export const teil = {
     for (const v of vg || []) for (const u of v.ursachen) jeArt[u.titel] = (jeArt[u.titel] || 0) + 1
     const vgOrt = await vorgaengeMitOrt(K, { vg, ROH, APPSTAND, projekte: LS.projekte, tagVon, berlinMinuten }), seitVon = seitAus(FAKT)
     const folgen = kopf('folgen', { ereignisse: ROH ? ROH.dossiers.length : null, vorgaenge: vg ? vg.length : null, jeArt,
-      liste: vgOrt.slice(0, 30).map(({ v, ort: o }) => ({ id: v.id, titel: v.titel, wo: o.wo, ort: v.ort, stunden: std(o.minuten), ab: o.ab ? wann(o.ab) : null, ohne: o.grund, seit: de(seitVon(v)), person: o.person ? maName(o.person) : null, team: o.team, schichten: o.ids.map((id) => bauId(id) || id), weitereSchichten: v.folge, frist: v.fristText, profile: v.profile.map((p) => ({ ort: ORT[p.id] || null, name: p.name, rolle: p.rolle })), pruefen: v.pruefen, fertigWenn: v.abschluss })),
+      liste: vgOrt.slice(0, 200).map(({ v, ort: o }) => ({ id: v.id, titel: v.titel, wo: o.wo, ort: v.ort, stunden: std(o.minuten), ab: o.ab ? wann(o.ab) : null, ohne: o.grund, seit: de(seitVon(v)), person: o.person ? maName(o.person) : null, team: o.team, schichten: o.ids.map((id) => bauId(id) || id), weitereSchichten: v.folge, frist: v.fristText, profile: v.profile.map((p) => ({ ort: ORT[p.id] || null, name: p.name, rolle: p.rolle })), pruefen: v.pruefen, fertigWenn: v.abschluss })),
       laufend: Object.entries(jeName).map(([name, zahl]) => ({ name, zahl })), wartetBeiSchritt: punkte.map((p) => ({ name: p.name, schritt: p.schritt.position, von: p.schritt.von, titel: p.schritt.titel, ort: ORT[liste(p.schritt.profile)[0]] || null, frist: de(p.frist && p.frist.tag), text: p.frist && p.frist.text, wo: p.wo || null, stunden: p.stunden ? rund(p.stunden.wert) : null, ohne: p.stunden && p.stunden.wert == null ? p.stunden.grund || null : null, seit: de(p.seit) })),
       faelle: liste(FAELLE).filter((f) => f.folgen && f.folgen.length > 1).map((f) => ({ id: f.id, titel: f.titel, orte: [...new Set(f.folgen.map((x) => x.ort).filter(Boolean))], stunden: f.stunden })), verbindungen: ABL ? liste(ABL.links).length : null, ...ng([vg, 'Folgen der Ereignisse'], [ABL, 'Laufende Abläufe'], [FAELLE, 'Offene Fälle']) })
 
