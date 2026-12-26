@@ -18,7 +18,7 @@
 import { useEffect, useState } from "react";
 import { readFromKarte } from "../../data/backendFlag.js";
 import { rechtOderStandard, serverSagtNein } from "../../lib/rechteSpeicher.js"; import { kontoProfile } from "../../lib/lohnKontoProfile.js"; import { verlaufAkteur } from "../../lib/akteurKarte.js";
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { aufTabellen } from "../../data/tabellenRuf1226.js"; import { schalterAn } from "../../lib/schalterKarte.js"; import { berlinTag } from "../../lib/dates.js";
 
 export const RADAR_SCHALTER = "smart.radar_lage";
 /** Les six profils du plan CH6 : le STANDARD du droit réglable
@@ -87,6 +87,12 @@ export function radarZusammenfassung(liste) {
   };
 }
 
+/** La plus faible Baustelle, pour la carte (smart:radar_1226) : quel dossier s'ouvre, et de quel jour est la mesure. AUS : null, la carte d'hier. */
+export function radarZiel(x) {
+  try { if (!x || schalterAn("smart:radar_1226") !== true) return null; } catch { return null; }
+  return { akteVon: { id: String(x.ziel_id || ""), name: String(x.bezeichnung || "") }, am: berlinTag(x.gemessen_am) || "" };
+}
+
 /** La Lage d'un profil : `undefined` tant que rien n'est à montrer. Le
  *  lecteur est fixé au premier rendu (un banc l'injecte). */
 export function useRadarLage(drole, { laden = radarLageLesen, karte = null } = {}) {
@@ -96,8 +102,10 @@ export function useRadarLage(drole, { laden = radarLageLesen, karte = null } = {
   useEffect(() => {
     if (!zeigen) return undefined;
     let lebt = true;
-    Promise.resolve(lesen()).then((r) => { if (lebt) setListe(Array.isArray(r) ? r : null); }, () => { if (lebt) setListe(null); });
-    return () => { lebt = false; };
+    const neu = (nochmal) => Promise.resolve(lesen()).then((r) => { if (lebt && (!nochmal || Array.isArray(r))) setListe(Array.isArray(r) ? r : null); }, () => { if (lebt && !nochmal) setListe(null); });
+    neu(false);
+    const ab = aufTabellen(/^audit_probe_ablage$/, () => { neu(true); });   // une probe faite ailleurs se voit ici tout de suite (echtzeit:tabellen_1226) ; une relecture manquée garde l'image d'avant
+    return () => { lebt = false; ab(); };
   }, [zeigen, lesen]);
   return zeigen ? radarZusammenfassung(liste === undefined ? null : liste) : undefined;
 }
