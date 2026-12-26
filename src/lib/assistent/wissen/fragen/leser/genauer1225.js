@@ -94,11 +94,17 @@ function laengsteSchicht(x) {
 }
 /** « was kostet uns ein Tag in Musterstadt » : dieselben Kosten wie auf der Seite, geteilt durch die Arbeitstage dort. */
 function kostenJeTag(x, a) {
-  if (!a || !x.f.baustelle || !gesagt(x, / (?:ein|einen|pro|je|jeder|jeden) (?:arbeits)?tag /) || !gesagt(x, / (?:kost\w*|teuer) /)) return a; const m = /(-?[\d.]+,\d\d) €/u.exec(txt(a.kopf)), j = /(\d{4})/u.exec(txt(a.kopf)); if (!m || !j || !x.q.plan) return a;
+  if (!a || !x.f.baustelle || !gesagt(x, / (?:ein|einen|pro|je|jeder|jeden|am) (?:arbeits)?tag /) || !gesagt(x, / (?:kost\w*|teuer) /)) return a; const m = /(-?[\d.]+,\d\d) €/u.exec(txt(a.kopf)), j = /(\d{4})/u.exec(txt(a.kopf)); if (!m || !j || !x.q.plan) return a;
   const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: `${j[1]}-01-01`, bis: x.heute }, T = new Set(schichtenIn(x, { von: z.von, bis: z.bis < x.heute ? z.bis : x.heute }).filter((e) => istOrt(x, e.baustelle) && (!e.wirk || e.wirk.zaehlt)).map((e) => e.iso)).size, k = Number(m[1].replace(/\./gu, "").replace(",", ".")); if (!T || !(k > 0)) return a;
   return { ...a, kopf: `${x.f.baustelle}: im Schnitt ${euro(k / T)} am Tag.`, kern: undefined, zeilen: [{ text: `${txt(a.kopf)}`, ziel: { view: "rentab" } }, { text: `${zahlWort(T, "Arbeitstag", "Arbeitstage")} im Plan`, ziel: PLAN }, ...liste(a.zeilen)], grenze: `Alle bekannten Kosten, geteilt durch die Tage mit Schicht.${a.grenze ? ` ${txt(a.grenze)}` : ""}` };
 }
+/** « wem gehört das Projekt Übung Zwei » : zuerst der Kunde, dann der Rest der Karte. */
+function kundeZuerst(x, a) {
+  if (!a || !gesagt(x, / (?:wem gehört|wem gehort|für wen|fur wen|welcher kunde|welchen kunden|wer ist der kunde|auftraggeber) /)) return a; const k = liste(a.zeilen).map((z) => (/^Kunde: (.+)$/u.exec(txt(z.text)) || [])[1]).find(Boolean), p = (/^(Projekt [^:]+):/u.exec(txt(a.kopf)) || [])[1]; if (!k || !p) return a;
+  return { ...a, kopf: `${p} ist für ${k}.`, kern: undefined, zeilen: [{ text: txt(a.kopf), ziel: { view: "projekte" } }, ...liste(a.zeilen).filter((z) => !/^Kunde: /u.test(txt(z.text)))] };
+}
 const ZUSATZ = {
+  "frei-f5": (x, lies) => kundeZuerst(x, lies(x)),
   "wi-f35": (x, lies) => kostenJeTag(x, lies(x)),
   "wi-f1": (x, lies) => jeBaustelle(x, lies) || lies(x),
   "wi-f2": (x, lies) => jeBaustelle(x, lies) || lies(x),

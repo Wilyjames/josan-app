@@ -11,13 +11,18 @@ export function kurz(text) {
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
   return (h >>> 0).toString(36);
 }
+const fest = (abdruck) => kurz(abdruck).padStart(7, "0");
+/** L'empreinte courte d'un plan. Quand le prix a départagé deux plans égaux : quatorze signes, le plan avec les prix puis le plan sans (pour qui ne voit pas les montants). */
+export const planMarke = (p) => (p.abdruckOhne !== undefined && p.abdruckOhne !== p.abdruck ? fest(p.abdruck) + fest(p.abdruckOhne) : kurz(p.abdruck));
+/** Le plan de maintenant est-il celui de la nuit ? Chacun des deux plans gardés compte : l'un ou l'autre est le bon selon le droit de la personne. */
+export const gleicherPlan = (gemerkt, p) => gemerkt === planMarke(p) || (String(gemerkt || "").length === 14 && [gemerkt.slice(0, 7), gemerkt.slice(7)].includes(fest(p.abdruck)));
 const feld = (wer) => `josan.zwilling.nachtprobe.v1|${kurz(String(wer || ""))}`;
 
 /** Ce qui est gardé d'une PROBE lue : sans nom, sans geste. */
 export function merkAus(probe, gerechnetUm) {
   if (!probe || !probe.gelesen) return null;
   return { v: 1, heute: probe.heute, tag: probe.tag, um: gerechnetUm, zahl: probe.zahl, geprueft: probe.geprueft, satz: probe.satz,
-    plaene: probe.plaene.map((p) => ({ art: p.art, id: kurz(p.id), zustand: p.zustand, plan: kurz(p.abdruck) })) };
+    plaene: probe.plaene.map((p) => ({ art: p.art, id: kurz(p.id), zustand: p.zustand, plan: planMarke(p) })) };
 }
 export function merkSchreiben(wer, merk, w) {
   const l = lager(w); if (!l || !merk) return false;

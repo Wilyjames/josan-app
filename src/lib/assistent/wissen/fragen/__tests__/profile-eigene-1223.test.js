@@ -109,7 +109,7 @@ describe("Verwaltung", () => {
 
 describe("LN-Management", () => {
   it("ln-f7: was zu prüfen ist, was einging, was geprüft wurde", () => {
-    const p = frag("lnb", "Welche muss ich prüfen?"); expect(p.antwort.kopf).toBe("2 Leistungsnachweise warten auf deine Prüfung."); expect(p.antwort.jetzt[1].pastille).toBe("Du bist dran");
+    const p = frag("lnb", "Welche muss ich prüfen?"); expect(p.antwort.kopf).toBe("2 Leistungsnachweise warten auf deine Prüfung, 1 davon aus dieser Woche."); expect(p.antwort.jetzt[1].pastille).toBe("Du bist dran");
     expect(frag("lnb", "Was ist heute reingekommen?").antwort.kopf).toBe("Mittwoch, 16.12.2026: Kein Leistungsnachweis ist eingegangen.");
     const g = frag("lnb", "Wie viele LN haben wir letzte Woche geprüft?"); expect(g.antwort.kopf).toBe("KW 50 (07.12.2026 bis 13.12.2026): 1 Leistungsnachweis wurde geprüft (1 abgelehnt)."); expect(g.antwort.jetzt).toBeUndefined();
   });

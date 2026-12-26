@@ -25424,7 +25424,7 @@
     {
      "geste": "abschluss.monatsbuecherArchivieren",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:259",
      "beleg": null
     }
    ],
@@ -25487,7 +25487,7 @@
     {
      "geste": "abschluss.monatOeffnen",
      "profil": "lohn",
-     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:258",
+     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:259",
      "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:154"
     },
     {
@@ -25521,7 +25521,7 @@
     {
      "art": "eingabe",
      "was": "Bitte de correction d'un mois clos (bouton « Monat wieder öffnen »)",
-     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:446",
+     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:447",
      "von": "D4.abschluss.monatOeffnen"
     }
    ],
@@ -26459,19 +26459,19 @@
    "ereignis": {
     "art": "signal",
     "was": "Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS).",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:214"
    },
    "schritte": [
     {
      "geste": "statistik.lohnkostenBeimAbschluss",
      "profil": "lohn",
-     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
+     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:214",
      "beleg": "src/modules/statistik/lohnkosten.js:488"
     }
    ],
    "endSignal": {
     "was": "Invalidierung LOHNKOSTEN_QK",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:214"
    },
    "weiter": [
     "DL.statistik.lohnkostenAblegen"

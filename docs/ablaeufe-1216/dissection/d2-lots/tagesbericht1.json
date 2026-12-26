@@ -1933,6 +1933,13 @@
  ],
  "techniques": [
   {
+   "id": "tagesbericht.tech.entwurfNachsenden",
+   "appels": [
+    "src/modules/tagesbericht/entwurfSenden.js:8"
+   ],
+   "raison": "Brouillons restés sur l'appareil, envoyés au retour du réseau (netz:nicht_warten_1226) : le même tagSchreiben que l'éditeur, sans geste nouveau de la personne."
+  },
+  {
    "id": "tagesbericht.tech.diktatZustimmung",
    "appels": [],
    "raison": "Accord au diktat par appareil (zustimmungSetzen / onlineZustimmungSetzen en stockage local, DiktatKnopf.jsx:177, :272, :277) : préférence d'appareil, aucune valeur métier."

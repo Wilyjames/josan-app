@@ -130,6 +130,8 @@ export async function standHeute(AS, laden, { imPlan = imWochenplan, uhr = Date.
   const neu = new Map(n.weeks.map((w) => [txt(w.tag), w])), alt = (s.weeks || []).map((w) => { const t = txt(w && w.tag), x = neu.get(t); neu.delete(t); return x || w; });
   return { ...s, ...Object.fromEntries(["sd", "verf", "antraege", "qualis"].filter((k) => n[k]).map((k) => [k, n[k]])), weeks: neu.size ? [...alt, ...neu.values()].sort((a, b) => String(a.monday).localeCompare(String(b.monday))) : alt };
 }
+/** Dieselben Nachweise wie « Bester Plan » (planung:plan_ungeprueft_1226 ; aus : derselbe Stand). */
+const mitNachweisen = async (stand, jetzt = Date.now()) => (await import("../einsatzsteuerung/besterPlan/nachweise1226.js")).nachweiseFuerPlan(stand, { jetzt });
 /** Le geste touche des jours hors des semaines que l'app a chargées (elle garde la semaine passée, la courante et la suivante) : les semaines du plan
  *  qui couvrent ces jours sont LUES (v2Zufuhr.js `v2HorizontLaden`, lecture pure, le chemin de la Lage) et ajoutées à une copie, pour ce calcul seulement.
  *  Sans cela le moteur ne verrait aucune Schicht ces jours-là et la ligne dirait « rien ne s'ouvre » à tort. Une semaine que le serveur n'a pas rendue,
@@ -146,7 +148,9 @@ export async function mitFernenWochen(stand, ereignisse, { laden = null, heute =
   if ((L.ungelesen || []).some((m) => fern.some((t) => deckt(m, t)))) return null;
   const da = new Set(wochen.map((w) => txt(w && w.tag))), a = fern[0], z = fern[fern.length - 1];
   const dazu = L.weeks.filter((w) => { const m = montagIso(w); return w && m && txt(w.tag) && !da.has(txt(w.tag)) && m <= z && isoPlus(m, 6) >= a; });
-  return dazu.length ? { ...stand, weeks: [...wochen, ...dazu].sort((a, b) => String(a.monday).localeCompare(String(b.monday))) } : stand;
+  if (!dazu.length) return stand;
+  const mehr = { ...stand, weeks: [...wochen, ...dazu].sort((a, b) => String(a.monday).localeCompare(String(b.monday))) };
+  return mehr.nachweise ? mitNachweisen(mehr, h.getTime()) : mehr;   // die neuen Tage brauchen auch ihr Ja / Nein
 }
 async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null, wocheLaden = null, fernLaden = null } = {}) {
   const [AS, EI, SK, TL, KG, ZF, MO] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/simkern/eingang.js"),
@@ -154,12 +158,12 @@ async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null, w
     import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js"), import("../planspielFassung/direkt/teile/motoren.js")]);
   if (!standVon && wocheLaden) await wocheHolen(() => { const x = AS.appStand(); return !!(x && Array.isArray(x.weeks)); }, wocheLaden);
   if (!standVon) { try { await nachweiseFragen(); await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
-  const roh = standVon ? standVon() : await standHeute(AS, ZF.v2WocheLaden);
+  const da = standVon ? standVon() : await standHeute(AS, ZF.v2WocheLaden), roh = !standVon && da && Array.isArray(da.weeks) ? await mitNachweisen(da, jetzt) : da;
   if (!roh || !Array.isArray(roh.weeks)) return null;
   const weit = standVon && !fernLaden ? roh : await mitFernenWochen(roh, ereignisse, { laden: fernLaden, heute: new Date(jetzt) });
   if (!weit) return null;
   const { stand, ereignisse: ev0 } = vorherSetzen(weit, ereignisse);
-  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), ev = mitSchichtId(mitPersonId(ev0, stand), stand);
+  const preise = await (await import("../planspielFassung/direkt/kosten/preiseLesen.js")).preiseLesen(stand.weeks), EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt, preise }), ev = mitSchichtId(mitPersonId(ev0, stand), stand);
   let r = await imHintergrund(EIN, ev);                // hors du fil de l'écran : le téléphone ne se fige pas
   if (!r) { await new Promise((ok) => setTimeout(ok, 0)); r = SK.rechnen(EIN, ev); }   // pas de Worker : dans la page, comme le Zwilling
   return { r, stand, titelVon: MO.optionsTitel };
@@ -181,7 +185,7 @@ async function nachherRechnen(roh, { woche, alt, neu, ohne = [] }, offeneIds, je
     import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../planspielFassung/direkt/teile/motoren.js")]);
   // sans événement daté, le moteur s'arrête au dimanche de CETTE semaine : la semaine du geste doit être dans sa fenêtre, sinon « rien ne manque » (vu au banc le 25.12.)
   const { isoDay, dayDate } = await import("../../lib/dates.js"), bis = isoDay(dayDate((neu || alt || {}).monday, 6)), mit = async (w1, umfang = null, ev = []) => { const opt = { ...(ISO.test(bis) ? { bis } : {}), ...umfang };
-    const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke({ ...roh, weeks: roh.weeks.map((w) => (w && txt(w.tag) === woche ? w1 : w)) }, jetzt), katalog: KG.default || KG, jetzt });
+    const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke({ ...roh, weeks: roh.weeks.map((w) => (w && txt(w.tag) === woche ? w1 : w)) }, jetzt), katalog: KG.default || KG, jetzt, preise: await (await import("../planspielFassung/direkt/kosten/preiseLesen.js")).preiseLesen(roh.weeks) });
     const r = await imHintergrund(EIN, ev, { opt }); if (r) return r;
     await new Promise((ok) => setTimeout(ok, 0)); return SK.rechnen(EIN, ev, opt);
   };
@@ -193,13 +197,13 @@ export async function standLesen(standVon) {
   const [AS, ZF] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../../lib/v2Zufuhr.js")]);
   if (!standVon) { try { await nachweiseFragen(); await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
   const roh = standVon ? standVon() : await standHeute(AS, ZF.v2WocheLaden);
-  return roh && Array.isArray(roh.weeks) ? roh : null;
+  return roh && Array.isArray(roh.weeks) ? (standVon ? roh : mitNachweisen(roh)) : null;
 }
 /** « Der Zwilling löst » (ersatzLoesen.js) : la meilleure solution pour CES Schichten (`ids`), telles que le plan est, avec les absences connues (`ereignisse`). Un seul calcul : `r.woche` dit ce qui manque, `r.optionen` les chemins. */
 export async function sucheFuer(roh, { ids, ereignisse = [], anzahl = 3, bis = "" }, jetzt) {
   const [EI, SK, TL, KG, MO] = await Promise.all([import("../planspiel1215/host/plan1222/simkern/eingang.js"), import("../planspiel1215/host/plan1222/simkern/index.js"),
     import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../planspielFassung/direkt/teile/motoren.js")]);
-  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(roh, jetzt), katalog: KG.default || KG, jetzt }), ev = mitPersonId(ereignisse, roh), opt = { umfang: ids, anzahl, ...(bis ? { bis } : {}) };   // `bis` : le dernier jour cherché, sinon la fenêtre s'arrête à cette semaine
+  const preise = await (await import("../planspielFassung/direkt/kosten/preiseLesen.js")).preiseLesen(roh.weeks), EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(roh, jetzt), katalog: KG.default || KG, jetzt, preise }), ev = mitPersonId(ereignisse, roh), opt = { umfang: ids, anzahl, ...(bis ? { bis } : {}) };   // `bis` : le dernier jour cherché, sinon la fenêtre s'arrête à cette semaine
   let r = await imHintergrund(EIN, ev, { opt }); if (!r) { await new Promise((ok) => setTimeout(ok, 0)); r = SK.rechnen(EIN, ev, opt); }
   return { r, stand: roh, titelVon: MO.optionsTitel };
 }
