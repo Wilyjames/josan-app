@@ -1346,7 +1346,8 @@
    "fichier_ligne": "src/modules/bautagebuch/repository.js:152",
    "appels": [
     "src/modules/bautagebuch/repository.js:152",
-    "src/modules/bautagebuch/repository.js:154"
+    "src/modules/bautagebuch/repository.js:154",
+    "src/modules/bautagebuch/repository.js:203"
    ],
    "autres_lieux": [
     "src/modules/bautagebuch/repository.js:128-128 (localStorage : file vidée, refus → bautagebuch:abgelehnt)"
