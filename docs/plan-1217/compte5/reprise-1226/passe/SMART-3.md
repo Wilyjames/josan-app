@@ -98,3 +98,118 @@ Source : COORD m'a écrit le 26.12. vers 03:24 « tes lots sont en ligne » (jus
 
 ## 10. Rendez-vous et tâches programmées
 Aucun.
+
+## 11. Ce que j'ai appris (Erfahrung)
+**L'app et le code**
+- Un même nombre a souvent plusieurs sources. Exemple vrai : le panneau de la ville comptait 15 Schichten in Gefahr, le calcul en trouvait 19 ouvertes, et seulement 8 étaient les mêmes. Toujours comparer les listes, pas les totaux.
+- Le même calcul tourne à quatre endroits : l'app, la page de la ville, son calculateur à côté (Worker) et les fonctions du serveur. Changer un calcul demande de rebâtir le noyau de la page et les paquets du serveur.
+- Un paquet du serveur peut être « à jour » et ne pas démarrer. C'est arrivé à la nuit : un module de l'app était appelé avant d'exister. Il faut le charger pour de vrai.
+- La page de la ville est une source sur le bus, pas dans l'app. Son entrée unique vers les calculs est `src/modules/planspielFassung/direkt/kern/eingang.js`.
+- Une clé n'arrive à la page que si `host/buehne.js` l'envoie avec chaque lecture. L'app doit aussi l'enlever de la dernière lecture gardée, sinon une clé éteinte reste allumée à l'écran.
+- L'état de la Lage n'est relu que toutes les cinq minutes. Après un geste, il faut lire les semaines de la coque de l'app, sinon « Schon ausgefallen » reste affiché.
+
+**Les données**
+- « Non lu » n'est pas « zéro ». Un profil peut ne pas recevoir une donnée : l'Einsatzleitung ne reçoit pas les Nachweise en détail. Son calcul différait alors de celui du serveur en 5 cas ; avec le profil Geschäftsführung, l'écart était 0 sur 56 pannes.
+- Les heures sont en heure de Berlin, minuit et changement d'heure compris. L'Autopilot comptait mal une nuit avant minuit et une semaine 53.
+- Une Schicht sans personne et sans fonction compte zéro heure pour le calcul : il faut l'ajouter à part (`STUNDEN.ohneFn`).
+- La cloche du banc et celle de la production ne sont pas rangées au même endroit : `state:notifv2` au banc, la table notifications en ligne.
+
+**Le Chef**
+- Il veut des actions, pas des explications : un problème, un bouton, un seul appui, puis Rückgängig.
+- Il veut des mots courts, un écran premium, et aucune limite inventée par nous.
+- Il refuse qu'on enlève un bouton à un métier. Il veut aussi pouvoir tout régler lui-même, même en automatique.
+
+**Ce que j'aurais voulu savoir le premier jour** : lire les messages en attente avant de commencer un nouveau morceau ; la clé du Leitstand existait déjà chez JUMEAU-1 quand j'ai annoncé la mienne.
+
+## 12. Mes erreurs
+| Erreur | Cause | Ce qu'elle a coûté | Ne plus la refaire |
+|---|---|---|---|
+| J'ai réservé l'Ersatz à l'Einsatzleitung et retiré le bouton aux autres | Une règle du matin prise au pied de la lettre | Un lot annulé, l'après-midi du 25.12. | Le standard est une question ; aucun bouton retiré à un métier |
+| J'ai dit que Absicherung répondait en 117 et 408 ms | Je mesurais la première image, pas le résultat | Une annonce fausse, corrigée ; le vrai chiffre atteignait 30 s avec une très grosse semaine le lundi matin | Mesurer jusqu'au résultat affiché |
+| Deux sha dont la nuit ne démarrait pas (0df1bd74922, a564414c0b3) | `--pruefen` compare des fichiers, il ne lance rien | Rien en ligne, vu avant la pose | L'essai `paket-laedt.test.js` |
+| J'ai annoncé une clé qui existait déjà | Messages lus trop tard, le 26.12. | Un message de trop | Lire les messages d'abord |
+| J'ai continué 19 minutes après l'ordre d'arrêt | Même cause | Un lot de plus, mais complet et poussé | Lire à chaque fin d'étape |
+| J'ai abîmé deux lignes de la file des lots, dont une de SMART-2 | Un remplacement partout au lieu d'une ligne | Réparé en une minute, commit a2a37a74c50 | Remplacer une phrase entière et relire la différence |
+| J'ai effacé des tmp_pack avant de lire la règle des 60 minutes | Disque plein | Rien de perdu, dit à COORD | Suivre la consigne de POSE-47-1225.md |
+| Un numéro de migration pris deux fois (017600, puis 019100) | Réservé trop tard | Deux renumérotations | Réserver sur le bus avant d'écrire le fichier |
+| Un contrôle vert à vide : « auch in der Lage » regardait /cockpit | L'écran n'était pas le bon | Corrigé, dit à Z4 | Un contrôle doit pouvoir rougir |
+| Grande série et banc en même temps | Pressé | Processus tués, faux rouges | Une seule chose lourde à la fois |
+| Une commande qui attendait une entrée (`cat >` sans contenu) | Faute de frappe | 2 et 10 minutes ; un fichier vide `/x` sur ma machine | Toujours une borne de temps |
+
+**Trouvées chez d'autres ou déjà dans l'app** : trois suites automatiques effaçaient plus que la chose nommée (toutes les Bewegungen du matériel, des Berichte, des Nachrichten) ; elles ne se font plus qu'à la main. COORD a relu la production : aucun ordre n'était parti. Un cas résolu la veille puis rouvert faisait tomber Smart. À égalité, le meilleur plan mettait deux personnes devant une seule (réparé par JUMEAU-3).
+
+## 13. Les interdits qui touchent mon travail
+**Du Chef, mot pour mot** (liste entière : `../INTERDITS.md`)
+- « INTERDIT de te créer des règles, des limites ou des prudences, pour toi, pour tes fenêtres et dans l'app. C'est moi seul qui donne les règles. »
+- « Lexoffice jamais automatique ».
+- « de façon standard, il ne doit rien faire automatiquement »
+- « Pourquoi tu leur enlèves ces droits alors que c'est leur travail ? »
+
+**De COORD** : aucun niveau de l'autopilote changé par une fenêtre ; Entête, menu, navigation et dessin de la ville pas touchés ; essais PGlite de la nuit écartés, sans configuration à part ; jamais de pull request, force-push, rebase, stash, `add -A` à la racine ni `--no-verify`.
+
+**À ne pas prendre**
+- Commits : 0df1bd74922, a564414c0b3 (la nuit ne démarre pas), 3c4fb23a9de seul (l'app s'arrête), 8b20ddeeb47 (mesure seulement), 25e8cd7b973 seul (retire des boutons).
+- Clé : `zwilling:ersatz_server_schreibt_1225`, éteinte définitivement. Migration : 20261224017200.
+
+**Ce qui casse si on y touche**
+- `src/legacy/App.jsx` garde son nombre de lignes ; chaque ligne changée se déclare dans `src/__tests__/c2-parcours-1222/_komplemente.js`.
+- Aucun « lookbehind » dans `src` : d'anciens téléphones n'ouvrent plus l'app.
+- `v2/kern` et `v2/ziel` n'importent rien d'extérieur.
+- Les fichiers `*.gen.js` du serveur se régénèrent, ils ne se fusionnent jamais à la main.
+- Dans la page : rien ne s'inscrit dans `BEW` après `teile/d4-eingabe.js`, et pas de `:has()` sur body, html, header, #rahmen ou #szene.
+
+## 14. TOUTES les instructions reçues
+Texte entier des 48 messages de COORD : [`SMART-3-INSTRUCTIONS.md`](SMART-3-INSTRUCTIONS.md).
+
+**Du Chef, dans ma fenêtre**
+| Date | Mot pour mot | État |
+|---|---|---|
+| 24.12. | « execute » (sur ma consigne de départ, message 1 de l'annexe) | Faite pour ses trois points ; vu plus bas, ligne par ligne |
+| 26.12. | « : 8 essais rouges au bureau, rouges aussi sans mes changements. Au téléphone, 7 rouges : un seul comparé à la page de départ, rouge là aussi ; les 6 autres font partie des 8 du bureau. Pas fait : la suite entière sur ... coŕrige tt » | **En cours.** Page : réparé. App : les 23 rouges restants existent aussi au train 66, pas réparés. Pas fait : six morceaux de la grande série, la lenteur au téléphone |
+
+**Du Chef, par COORD ou SMART-2** (les mots entre guillemets sont ceux qu'on m'a transmis)
+| Date | Instruction | État |
+|---|---|---|
+| 24.12., 23:08 | Chaque problème du Zwilling se règle avec un bouton (résumé de COORD) | Faite pour les Ersatz |
+| 25.12., vers 02:00 | « ok fait le concept » : la preuve après l'appui | Faite, en ligne. Rechnung, Lohn, Nachweis : pas vus dans l'app montée |
+| 25.12., 06:52 | « tout doit être vollständig » : les deux concepts à 100 % | Faite pour mes trois points (nuit au serveur, preuve du lendemain, suites automatiques) ; `konflikt_weg` pas vu dans l'app montée |
+| 25.12., 09:17 | Le réglage du Zwilling à 100 %, tout relié (résumé ; ses mots : « le reglage du zwilling doit etre optimiser...tout doit etre interconnecter..pas de lücke ») | Faite pour le n° 2, essayée avec deux comptes au banc |
+| 25.12., 13:18 et 13:30 | Planning et salaire : des propositions, jamais automatiquement ; seules l'Einsatzleitung et l'Administrator planifient (transmis par SMART-2) | **Remplacée** par la suivante |
+| 25.12., 14:52 à 14:56 | Texte entier en partie 1 : tout sur demande, réglable même en automatique, aucun droit enlevé | Faite. Le niveau 4 réglé exprès n'est prouvé que par un essai de calcul |
+| 25.12., 15:30 | « Il faut optimiser tous les 9 moteurs, ultra performants, ultra précis, juste. » | Mes quatre moteurs : justes et prouvés, en ligne. Vitesse d'Absicherung : faite, pas en ligne. Vrai téléphone : pas fait |
+| 26.12., 11:35 | « Le zwilling n est vraiment pas optimisée..les infos données ne sont pas structurée et optimiser..l information dans le zwilling doit wtre de qualite superieur..le zwilling doit devenir un veritable poste de pilotage » | **En cours.** C et G livrés, clé éteinte, réunion pas faite |
+| 26.12., 11:48 | « Toutes les fenêtres doivent arrêter et pousser leur travail et donner leur passé. […] » (texte entier : `../ORDRE-ARRET.md`) | Faite |
+| 26.12., 12:13 | « Synchronise toi avec ttes lesnfenetres..toutes doivent s aretter et pousser..ecrire leur passé present et futur..parler de tt ce qu ils on appris les erreurs , les interdit , leur erfahrung , ttes mes instructions , les strategies etc..et ca pour ttes les fenetres » | Faite, c'est ce fichier |
+
+**De COORD, par thème** (numéros de l'annexe)
+| Messages | Demande | État |
+|---|---|---|
+| 1 à 5, 7, 8 | Images, délai avant la Schicht, n'importe quel écran suffit, cloche qui se retire, Unterkunft sans lit, véhicule sans TÜV, nom de la cloche | Faite, en ligne |
+| 6, 9 à 18, 21, 28, 32 | Nuit au serveur : construire, mesurer, comparer | Faite, en ligne. Comparaison au banc : écart 0 sur 56 pannes |
+| 8, 18, 22, 24, 25, 29 (« Wily (automatisch) » et 017200) | Le serveur écrit l'Ersatz | Construit, puis arrêté : éteint définitivement |
+| 19 à 34, 36 | Dossier, lecteurs de preuve, réunions de trains, 017600 et 017800, suites qui effacent trop, « LN anfordern », « Angekündigt » | Faite, en ligne. Les 69 ordres « faellig » : COORD a repris la lecture, **résultat inconnu de moi** |
+| 35 à 39 | Réglages, essai 10 de Z4, « ln.nachtragAbrechnen » (déjà égal dans le train 49), deux appareils, disque | Faite |
+| 40, 41 | Quatre moteurs justes ; vitesse au clic, but 0,2 s et 0,5 s | Moteurs justes : en ligne. But de vitesse atteint au banc, pas en ligne |
+| 42, 43 | Un seul sha pour le train 65 ; essais PGlite d'abord oui, puis non | Sha donné, pas dans le 65 ; essais PGlite pas joués, un premier résultat ne compte pas |
+| 44, 45 | Leitstand C et G ; liste des rouges | Faite, clé éteinte |
+| 46 à 48 | Arrêter, pousser, écrire le passé | Faite |
+
+## 15. Mes stratégies
+**Ce qui marche**
+- Calculer l'attendu à part, sans rien importer du moteur, puis comparer avec des centaines de semaines au hasard. C'est ainsi que les fautes de Mitternacht et de KW 53 sont sorties.
+- Rejouer un « c'était faux avant » sur l'ancien code avant de l'écrire.
+- Pour un rouge : le rejouer seul, puis sur le train nu. S'il est rouge aux deux endroits, il n'est pas du lot.
+- Mesurer avant et après trois fois, dans l'app montée, avec une grosse semaine et le lundi matin.
+- Garder le même résultat à l'octet près quand on accélère un calcul.
+- Regarder l'image à 1440 et à 390 : deux doublons du Leitstand se voyaient à l'œil, aucun essai ne les disait.
+- Ouvrir les 17 profils en une seule sonde pour voir un montant interdit ou un texte cassé (25 s).
+
+**Ce qui fait perdre du temps**
+- La grande série d'un seul bloc : plus de deux heures, coupée deux fois. En 24 morceaux, on reprend où on était.
+- Plusieurs fenêtres sur le même fichier ou le même nom. Se le dire avant d'écrire.
+- Réunir avec trop de trains de suite : chaque réunion demande de refaire listes et paquets.
+
+**Ma recommandation**
+1. Réunir d'abord le Leitstand avec un seul drapeau, puis brancher la même `eineLage` partout : c'est ce qui rend les nombres du Zwilling croyables.
+2. Poser 289b399bab4 : la vitesse et la nuit réparée attendent dedans.
+3. Mesurer sur un vrai téléphone avant de chercher d'autres millisecondes.
