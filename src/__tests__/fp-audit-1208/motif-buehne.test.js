@@ -167,12 +167,12 @@ describe("CSS (a) (b) (c) — sous la clé", () => {
     expect(kontrast(an.bg, an.tx), "texte du choix").toBeGreaterThanOrEqual(4.5);
   }, 60000);
 
-  it("clé AUS : rien ne change (le défaut d'avant reste, (a) et (c))", async () => {
+  it("clé AUS : (a) vaut pour toutes les dates du MA depuis le 23.12. (CSS-TELEFON, c9b9b1f8bf4) ; (c) reste comme avant", async () => {
     if (b.grund) return;
     const s = await b.seite("notfall", { an: false });
     const farbe = await s.page.locator(".mx-sheet.on .datum-feld input[type=date]").first().evaluate((el) => getComputedStyle(el).color);
     await s.ctx.close();
-    expect(farbe).not.toBe("rgba(0, 0, 0, 0)");
+    expect(farbe).toBe("rgba(0, 0, 0, 0)");   // un seul texte lisible, avec ou sans la clé
     const t = await b.seite("schaden", { an: false, dunkel: true });
     await t.page.locator("[data-anker='fuhrpark-schaden-melden-ma']").click();
     const kl = await t.page.locator("[role=radiogroup]").getAttribute("class");

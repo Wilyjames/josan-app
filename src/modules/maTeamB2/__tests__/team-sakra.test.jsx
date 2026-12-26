@@ -65,7 +65,7 @@ describe("écran TeamSakra", () => {
     expect(h).toContain('class="mx-ro"');
     expect(h).toContain(`title="${NUR_LESEN_SENDEN}"`);
     expect(h).not.toContain('type="submit"');
-    expect(h).not.toContain("<input");
+    expect(h).not.toContain("<input"); expect(h).not.toContain("<textarea");
   });
 });
 

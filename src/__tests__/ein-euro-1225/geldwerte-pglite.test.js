@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 
-const N = "20261224018400_geldwerte_historie_1225", MIG = fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8"), INV = fs.readFileSync(`supabase/rollback/${N}_inverse.sql`, "utf8");
+const N = "20261224018400_geldwerte_historie_1225", MIG = fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8") + "\n" + fs.readFileSync("supabase/migrations/20261226010400_kein_40001_1226.sql", "utf8") /* 26.12 : « inzwischen geändert » = PT409, jamais 40001 */, INV = fs.readFileSync(`supabase/rollback/${N}_inverse.sql`, "utf8");
 let W;
 const q = async (sql, p) => (await W.query(sql, p)).rows;
 const wer = (k) => q("select set_config('request.jwt.claims', $1, false)", [k ? JSON.stringify({ sub: KONTEN[k].sub, role: "authenticated" }) : ""]);
@@ -54,7 +54,7 @@ describe("20261224018400", () => {
     expect((await als("chefin", LESEN)).find((x) => x.schluessel === "verbrauch_auto").letzte).toBeNull();
     await W.exec(MIG); expect((await stamm()).verbrauch).toBe(8);   // rendu par une personne : la migration rejouée ne le remet pas
     const s = await als("fuhrpark", SETZEN, ["verbrauch_auto", 8.5, "Aus 40 Tankbelegen"]); await als("kraftstoff", SETZEN, ["verbrauch_auto", 9, null]);
-    expect(await nein("chefin", ZURUECK, [s.id])).toBe("40001"); expect((await stamm()).verbrauch).toBe(9); expect((await stamm()).mitarbeiter).toEqual([]);
+    expect(await nein("chefin", ZURUECK, [s.id])).toBe("PT409"); expect((await stamm()).verbrauch).toBe(9); expect((await stamm()).mitarbeiter).toEqual([]);
     await W.exec("rollback");
   });
   it("refus : valeurs absurdes, profils sans ce droit, table fermée", async () => {

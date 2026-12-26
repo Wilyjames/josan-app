@@ -10,7 +10,7 @@
 //  (Baustelle, Unterkunft, Status), regroupement, état gardé par module. Le
 //  calcul est pur (`kwBelegung.js`) ; cet écran ne fait que le montrer.
 // ============================================================
-import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
@@ -93,7 +93,7 @@ export default function UnterkunftWoche({ unterkuenfte = [], zuordnungen = [], w
       <section className="sec" data-anker="unterkunft.woche.bedarf">
         <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span><span className="sec-t">{tt("Bedarf aus dem Plan")} ({bedarf.length})</span></div>
         <div className="sec-b">
-          {bedarf.length ? <div className="table-scroll"><table className="tbl tbl-karten"><thead><tr>
+          {bedarf.length ? <div className="table-scroll"><table className={"tbl" + karten(bedarf.length, 3)}><thead><tr>
             <th>{tt("Baustelle")}</th><th>{tt("Ort")}</th><th className="r">{tt("eingeplant")}</th><th className="r">{tt("mit Bett")}</th><th>{tt("ohne Bett")}</th><th>{tt("Prüfen")}</th>
           </tr></thead><tbody>{bedarf.map((b) => (
             <tr key={b.baustelle}>

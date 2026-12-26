@@ -191,6 +191,7 @@ const FREMD = ["fr", "en", "tr", "pl", "ro"];
 const GANZ = new Map(Object.entries({
   "Ich bin vor Ort": "je suis sur place|je suis arrive|je suis arrivee|je suis sur le chantier|je suis au chantier|i am on site|i'm on site|i have arrived|i've arrived|i arrived|i am here|i'm here|geldim|buradayim|santiyedeyim|is yerindeyim|jestem na miejscu|jestem na budowie|dojechalem|dojechalam|przyjechalem|am ajuns|sunt la santier|sunt pe santier|sunt aici|ich da|bin da",
   "Ich mache Feierabend": "j'ai fini|j'ai termine|j'ai fini ma journee|j'ai fini le travail|fin de journee|i'm done|i am done|i finished|i have finished|i'm finished|finished for today|done for today|isim bitti|paydos|mesaim bitti|skonczylem|skonczylam|koniec pracy|fajrant|am terminat|am terminat lucrul|am terminat munca|gata pe azi|ich schluss|ich fertig fur heute",
+  "Das Auto ist kaputt": "ich habe einen schaden am auto|ich habe einen schaden am bus|schaden am auto|das auto hat einen schaden|der bus hat einen schaden|der wagen hat einen schaden|ich will einen schaden am auto melden|ich mochte einen schaden am auto melden",
   "Mein Team ist da": "mon equipe est la|l'equipe est la|tout le monde est la|my team is here|the team is here|everyone is here|everybody is here|ekibim burada|ekip burada|herkes burada|moj zespol jest|zespol jest na miejscu|wszyscy sa|wszyscy sa na miejscu|echipa mea este aici|echipa este aici|toti sunt aici|team da|alle da",
 }).flatMap(([satz, l]) => l.split("|").map((x) => [x, satz])));
 const JETZT = /(?:^(?:ok|okay|bonjour|hello|hi|merhaba|czesc|salut|buna)\s+)|(?:\s+(?:maintenant|now|simdi|teraz|juz|acum|deja|already|jetzt))$/gu;
@@ -200,7 +201,9 @@ const MELDUNG = /^(?:Ich bin krank|Es gab einen Unfall|Es ist nichts|Das (?:Ger�
 export { meinst };
 const BIS_WANN = /\b(?:bis|till?|until|do|pana|jusqu\S*|kadar)\b/iu;
 /** Z0 24.12 (Prüfung, Durchgang 2) : « bin noch krank bis 30.12. » wurde « Ich bin krank », also nur heute. Ein gesagtes Ende geht immer mit. */
-export function maStimme(roh, wie = {}) { const s = eineStimme(roh, wie); if (!/^Ich bin (?:morgen )?krank$/u.test(s || "") || !BIS_WANN.test(flach(roh))) return s; const v = verstehen(roh); return /^Ich bin krank (?:bis|von)\b/u.test(v || "") ? v : s; }
+//  26.12. (FONCTIONS-2) : « Das Wetter ist heute richtig schlecht » wurde eine Krankmeldung ; « schlecht » ist hier nicht die Person.
+const NICHT_ICH = /^(?!.*\b(?:krank|fieber|kotz\w*|mir|ich|bauch|magen)\b).*\b(?:wetter|empfang|internet|netz|verbindung|essen|strasse|laune|kaffee)\b.*\bschlecht/u;
+export function maStimme(roh, wie = {}) { let s = eineStimme(roh, wie); if (/^Ich bin (?:morgen )?krank$/u.test(s || "") && NICHT_ICH.test(flach(roh))) s = null; if (!/^Ich bin (?:morgen )?krank$/u.test(s || "") || !BIS_WANN.test(flach(roh))) return s; const v = verstehen(roh); return /^Ich bin krank (?:bis|von)\b/u.test(v || "") ? v : s; }
 /** L'app dit « je connais », mais la phrase est cassée ou parle de deux choses (arbeiten oder frei, plus stunden) : ma lecture passe, sinon rien ne change. */
 function trotzdem(roh) {
   const n = flach(roh); if (/^was muss ich (?:heute |jetzt )?noch (?:machen|tun|erledigen)\b/u.test(n)) return "Was ist für mich offen?"; const s0 = verstehen(roh); if (/Krankenschein\b/u.test(s0 || "") && s0 !== roh) return s0;

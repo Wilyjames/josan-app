@@ -24,7 +24,7 @@ vi.mock("react", async (orig) => {
   const useEffect = (fn, deps) => { const i = rt.i++; const alt = rt.hooks[i]; if (alt && deps && gleich(deps, alt.deps)) return; rt.hooks[i] = { deps }; fn(); };
   const useMemo = (fn, deps) => { const i = rt.i++; const alt = rt.hooks[i]; if (alt && gleich(deps, alt.deps)) return alt.v; const v = fn(); rt.hooks[i] = { v, deps }; return v; };
   const merke = useMemo; const useCallback = (fn, deps) => merke(() => fn, deps);
-  return { ...R, default: R, useState, useRef, useEffect, useMemo, useCallback };
+  return { ...R, default: R, useState, useRef, useEffect, useLayoutEffect: useEffect, useMemo, useCallback };
 });
 const WELT = { ich: "konto-erfunden-1", feier: [] };
 vi.mock("../../modules/chat/geburtstagFeier.js", async (orig) => ({ ...(await orig()),
@@ -53,7 +53,7 @@ function elemente(k, aus = []) {
 }
 const ruhe = () => new Promise((r) => setTimeout(r, 5));
 const rendern = () => { rt.i = 0; return elemente(AlleMitarbeiterKanal({ server, tt, anfang: antwort, palette: true })); };
-const feld = (b) => b.find((e) => e.type === "input" && e.props["data-anker"] === "alle-text");
+const feld = (b) => b.find((e) => e.type === "textarea" && e.props["data-anker"] === "alle-text");
 const knopf = (b, anker) => b.filter((e) => e.type === "button" && e.props["data-anker"] === anker);
 async function geoeffnet() { rendern(); await ruhe(); return rendern(); }
 

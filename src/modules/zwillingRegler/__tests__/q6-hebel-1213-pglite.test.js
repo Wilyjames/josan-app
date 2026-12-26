@@ -79,7 +79,7 @@ describe("② clés et droits", () => {
 });
 
 describe("③ « alter » : la durée réelle", () => {
-  it("beleg_48h : 3 faits (10 h, 30 h, 70 h ; 1 encore ouvert depuis 100 h) — 48 h : 2 en retard ; 24 h : 3 ; 120 h : 0 ; monotone", async () => {
+  it("beleg_48h : 3 faits (10 h, 30 h, 70 h ; 1 encore ouvert depuis 100 h) — 96 h (la frist depuis le 25.12, 20261224018300) : 1 en retard ; 24 h : 3 ; 120 h : 0 ; monotone", async () => {
     const H = helfer(W);
     await H.schalter({ [RG]: "an", [Q6]: "an" });
     await H.fakt("banc:k:1", "kraftstoff_offen", 200, 10);
@@ -88,7 +88,7 @@ describe("③ « alter » : la durée réelle", () => {
     await H.fakt("banc:k:4", "kraftstoff_offen", 100, null);
     await H.fakt("banc:k:alt", "kraftstoff_offen", 24 * 40, 70);   // hors fenêtre de 28 jours
     const r = await rejeu(H, "beleg_48h", 24);
-    expect(r).toMatchObject({ gemessen: true, hier: 48, heute: { anzahl: 4, spaet: 2, quote: 50 }, simuliert: { anzahl: 4, spaet: 3, quote: 25 } });
+    expect(r).toMatchObject({ gemessen: true, hier: 96, heute: { anzahl: 4, spaet: 1, quote: 75 }, simuliert: { anzahl: 4, spaet: 3, quote: 25 } });
     expect((await rejeu(H, "beleg_48h", 120)).simuliert).toMatchObject({ spaet: 0, quote: 100 });
     const q = [];
     for (const w of [0, 12, 24, 48, 72, 120, 240]) q.push((await rejeu(H, "beleg_48h", w)).simuliert.spaet);

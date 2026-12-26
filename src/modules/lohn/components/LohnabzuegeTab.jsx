@@ -13,7 +13,7 @@
 //  Refuser est un choix légitime, pas un oubli : la dette reste alors entière
 //  et le Kraftstoff en est averti, avec le motif.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 50,50 » ne devient plus « 5050 »
 import { euroTausend as euro, tsLabel, clean } from "../../../lib/format.js"; import { monthLabel, berlinDatum } from "../../../lib/dates.js"; const anzeigeDatum = (x) => { const s = String(x == null ? "" : x); if (/^\d{4}-\d{2}$/.test(s)) return monthLabel(s); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return berlinDatum(s.slice(0, 10)); return s; };   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers · AUD-D16-G5-007 : « 2026-11-15 », « ✂ abgezogen · 2026-10 » étaient des clés du magasin — un mois s'écrit par son nom, un jour en TT.MM.JJJJ, le reste tel quel
@@ -476,7 +476,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
              sur 360 px. Sous 620 px chaque avance devient une carte dont chaque
              cellule porte son nom ; `.tbl` reste, les sondes lisent le même DOM. */
           <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
-            <table className="tbl tbl-karten lohn-tbl"><thead><tr>
+            <table className={"tbl" + karten(vorschuesse.length) + " lohn-tbl"}><thead><tr>
               <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Betrag")}</th>
               <th>{tt("Beantragt am")}</th><th>{tt("Genehmigt am")}</th>
               <th>{tt("Abzug fällig (15.)")}</th><th>{tt("Grund")}</th>

@@ -25,6 +25,11 @@ describe("S1-FRAGEN · Mitarbeiter", () => {
     const w = welt(); w.jetzt = "2026-12-18T05:00:00+01:00"; w.fragen = {}; expect(frag("Was ist heute meine Schicht?", ich, w).antwort.kopf).toBe("Deine Nachtschicht läuft noch bis 06:00 Uhr: Gleis Beispiel.");
     const leer = { ...welt(), maWochen: wochen().slice(0, 1) }; expect(frag("Was ist heute meine Schicht?", ich, leer).antwort).toMatchObject({ leer: true, kopf: expect.stringContaining("noch keinen Wochenplan") }); expect(frag("Was ist heute meine Schicht?", ich, { ...leer, ungelesen: { fehlt: (n) => n === "plan", teil: () => "" } }).antwort.gemessen).toBe(false);
   });
+  it("ma-f1: « Wann habe ich diese Woche frei? » nennt die freien Tage, nicht die Schichten", async () => {
+    const { schriftlich } = await import("../../../gesprochen.js"), e = (t) => frag(schriftlich(t)).antwort;
+    for (const t of ["Wann habe ich diese Woche frei?", "An welchen Tagen habe ich diese Woche frei?"]) expect([t, e(t).kopf, e(t).zeilen.map((z) => z.text)]).toEqual([t, "KW 51 (14.12.2026 bis 20.12.2026): Frei hast du an 2 Tagen.", ["Frei: Samstag, 19.12.2026", "Frei: Sonntag, 20.12.2026"]]);
+    expect(e("Wann habe ich nächste Woche frei?").kopf).toBe("KW 52 (21.12.2026 bis 27.12.2026): Du hast keine Schicht im Plan."); expect(schriftlich("Wann habe ich frei?")).toMatch(/^⇢ma-f19/);
+  });
   describe("ma-f1: die nächste Schicht, ab jetzt", () => {
     const plan = (montag, tage) => [{ tag: "KW", monday: `${montag}T00:00:00.000Z`, blocks: tage.map(([d, uhrzeit]) => ({ titles: Array.from({ length: 7 }, (_, i) => (i === d ? "Bahnhof Muster" : "")), days: Array.from({ length: 7 }, (_, i) => (i === d ? { uhrzeit, tp: "Tor Nord" } : {})), pers: [{ perDay: Array.from({ length: 7 }, (_, i) => (i === d ? { gemeldet: "Max Muster", maId: "m1", funktion: "SAKRA" } : {})) }] })) }];
     const um = (jetzt, wochen, t = "Wann ist meine nächste Schicht?") => { const w = { jetzt, fragen: {}, maWochen: wochen }, e = frag(t, ich, w); expect(e.frageStand.id).toBe("ma-f1"); return e.antwort.kopf; };
