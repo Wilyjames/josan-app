@@ -31,6 +31,7 @@
 //   · `x || {}` sur un fait : « pas lu », « lu et vide » et « lu » sont trois
 //     états, et une source absente se dit absente (`gemessen: false`).
 // ============================================================
+import { sagtNein } from "./werDaFrei1226.js"; import { wortAm } from "../verfuegbarkeit/wirksam1226.js";
 import { frageKlar } from "./frageKlar1226.js"; import { mitZweiter, ohneFehlstart } from "./zweiFragen1225.js";
 import { auftragEhrlich } from "./auftragOffen1224.js"; import { refusEhrlich } from "./refusRecht1224.js"; import { auftragGebiet } from "./gebiet1225.js"; import { ohneDatei } from "./listeDatei1224.js"; import { antwortStattFrage, ohneVerb } from "./antwortStattFrage1225.js";
 import { clean, slug } from "../format.js"; import { nichtAllesGeladen } from "../planUngelesen.js";
@@ -902,7 +903,7 @@ function kannArbeiten(p, welt, liste, frei, fund) {
   const freiSet = new Set(frei.map((n) => n.toLowerCase()));
   const personen = liste.filter((m) => m && freiSet.has(txt(m.name).toLowerCase())).map((m) => {
     const name = txt(m.name), maId = txt(m.id);
-    const roh = leser ? leser(m, p.datum) : null;
+    const eigen = leser ? leser(m, p.datum) : null, wort = wortAm(m, p.datum, eigen), roh = !wort ? eigen : wort.wort === "nein" ? "nein" : eigen === "nein" ? "" : eigen;
     const meldung = roh === null ? MELDUNG.UNGELESEN : roh === "plus" ? MELDUNG.WILL : roh === "nein" ? MELDUNG.NEIN : MELDUNG.OFFEN;
     const z = zeile.get(name.toLowerCase()) || null;
     const funktionen = z ? z.bestaetigt.slice() : [];
@@ -962,7 +963,8 @@ export function tagesAntwort(p, welt, drole = "") {
   // décidé), et des Anträge non lus ne retirent personne non plus.
   // 23.12.2026 : wer krank gemeldet ist, ist nicht frei, auch bevor jemand die Meldung bestätigt hat.
   const weg = new Set((gilt || []).filter((a) => txt(a.status) === "genehmigt" || txt(a.typ) !== "urlaub").map((a) => txt(a.name).toLowerCase()));
-  const frei = liste === null ? null : liste
+  const nein = new Map((liste || []).filter(Boolean).map((m) => [m, sagtNein(m, p.datum)]).filter(([, w]) => w));   // A1 26.12 : das Wort der Einsatzleitung (« Wer ist da? »)
+  const frei = liste === null ? null : liste.filter((m) => !nein.has(m))
     .filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten && !istBuero(m))   // EXT-15 : Büro-Personal ist nie « frei für die Baustelle »
     .map((m) => txt(m.name)).filter((n) => !drin.has(n.toLowerCase()) && !weg.has(n.toLowerCase()));
   // Wortlaut 323 (« erweitern les question qu on peut poser ») et
@@ -970,7 +972,9 @@ export function tagesAntwort(p, welt, drole = "") {
   // chaque personne ni planifiée ni absente, sa disponibilité DÉCLARÉE et les
   // fonctions que ses Nachweise couvrent ce jour-là. `null` quand la liste
   // des Mitarbeiter n'est pas lue.
-  const kann = liste === null ? null : kannArbeiten(p, welt, liste, frei, fund);
+  // Wer laut Einsatzleitung nicht da ist, steht dort unter « nicht verfügbar » ; wer nicht mehr hier arbeitet, nirgends.
+  const gesagt = [...nein].filter(([m, w]) => w.quelle === "leitung" && m.aktiv !== false && !istBuero(m) && !drin.has(txt(m.name).toLowerCase()) && !weg.has(txt(m.name).toLowerCase())).map(([m]) => txt(m.name));
+  const kann = liste === null ? null : kannArbeiten(p, welt, liste, [...frei, ...gesagt], fund);
   const zeiten = [...new Set(geplant.filter((x) => x.von && x.bis).map((x) => `${x.von}-${x.bis}`))];
   return { ...basis, gemessen: true, weekTag: fund.week.tag, geplant, frei, abwesend, zeiten, kann, gesten: [
     { id: "wochenplan_oeffnen", art: "navigation", label: "Wochenplan öffnen", ziel: { view: "plan", weekTag: fund.week.tag } },

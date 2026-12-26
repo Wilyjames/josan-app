@@ -1,0 +1,6 @@
+/* « Wer ist da? » im Wochenplan : eine ruhige Zeile, breit genug für den Daumen. */
+.wid-zeile:not(#_) { display: flex; align-items: center; gap: .75rem; width: 100%; max-width: 30rem; min-height: 3.5rem; margin: 0 0 .75rem; padding: .5rem .875rem; border: 1px solid #c9a55c; border-radius: 1rem; background: var(--flaeche); color: var(--tinte); font: inherit; text-align: left; text-transform: none; letter-spacing: normal; box-shadow: none; cursor: pointer; touch-action: manipulation; }
+.wid-zeile:not(#_):hover { background: color-mix(in srgb, #c9a55c 10%, var(--flaeche)); } .wid-zeile:not(#_):focus-visible { outline: 3px solid #c9a55c; outline-offset: 2px; }
+.wid-zeile svg:not(#_) { flex: none; width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: #a9823d; }
+.wid-zeile span:not(#_) { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; } .wid-zeile b:not(#_) { font-size: 1rem; font-weight: 700; color: var(--tinte); } .wid-zeile i:not(#_) { font-style: normal; font-size: .875rem; color: var(--tx-muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media screen and (max-width: 720px) { .wid-zeile:not(#_) { max-width: none; } }

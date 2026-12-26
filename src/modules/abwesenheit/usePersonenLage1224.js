@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { verwaltungRepository } from "../verwaltung/repository.js";
+import { useWerIstDaQuelle } from "../verfuegbarkeit1226/useWerIstDa.js";
 import { personenLage, personenLageAbonnieren, personenLageMelden } from "./trittAn1224.js";
 
 export const usePersonenLage = () => useSyncExternalStore(personenLageAbonnieren, personenLage, personenLage);
@@ -16,6 +17,7 @@ function freigabenKarte(liste) {
 
 /** Im Host (Büro) : was er gelesen hat, für die Alarme hinterlegen. */
 export function usePersonenLageMelden({ antraege, mitarbeiter, msgs }) {
+  useWerIstDaQuelle();   // A4 26.12 (plan:verfuegbarkeit_woche_1226) : das Wort der Einsatzleitung, einmal gelesen für alle Rechnungen ; AUS : keine Anfrage
   const liste = useQuery({ queryKey: ["verwaltung", "einsatzfreigaben"], queryFn: () => verwaltungRepository.einsatzFreigaben(), retry: false }).data;
   useEffect(() => {
     personenLageMelden({ antraege: Array.isArray(antraege) ? antraege : null, mitarbeiter: Array.isArray(mitarbeiter) ? mitarbeiter : null, freigaben: freigabenKarte(liste), msgs: Array.isArray(msgs) ? msgs : null });

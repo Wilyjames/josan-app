@@ -39,8 +39,9 @@ async function karteAbwarten(frist) {
 // un réseau muet ne donne pas d'événement `online`. `vorab: false` : une porte qui ne reconnaît pas un id déjà reçu.
 const nichtWarten = () => { try { return schalterWertGemerkt("netz:nicht_warten_1226") === "an"; } catch { return false; } };
 
+/** `sofort` (A4 26.12) : rangée sur l'appareil avant l'envoi, sans attendre netz:nicht_warten_1226 (liste née avec sa propre clé). */
 /** `takt` : tant qu'une ligne attend, un essai de temps en temps, même sans l'événement `online` (25.12 : réseau faible, jamais « coupé »). `vor` : le préfixe de rangement ; `id` : le champ qui porte l'id du geste ; `senden(eintrag)` : la porte ; `karte` : la porte dépend d'un interrupteur. */
-export function warteliste({ vor, id = "id", senden, verzug = 2000, karte = false, takt: taktImmer = false, vorab = true }) {
+export function warteliste({ vor, id = "id", senden, verzug = 2000, karte = false, takt: taktImmer = false, vorab = true, sofort = false }) {
   const takt = () => taktImmer || (vorab && nichtWarten()), unterwegs = new Set();
   let banc = {}; const hoerer = new Set(); let lauf = null;
   const lager = () => banc.lager || browserLager();
@@ -84,7 +85,7 @@ export function warteliste({ vor, id = "id", senden, verzug = 2000, karte = fals
   }
   const w = {
     /** Envoyer ; sans réseau, garder sur l'appareil → { wartet: true }. Si l'appareil ne peut rien garder, l'erreur remonte. */
-    async sendenOderWarten(eintrag, { frist = 0 } = {}) { if (vorab && eintrag[id] && nichtWarten()) { const r = await zuerstLegen(eintrag, frist); if (r) return r.wert; }   // `frist` (ms) : sans réponse d'ici là, la ligne est gardée et l'envoi continue derrière (même id)
+    async sendenOderWarten(eintrag, { frist = 0 } = {}) { if (vorab && eintrag[id] && (sofort || nichtWarten())) { const r = await zuerstLegen(eintrag, frist); if (r) return r.wert; }   // `frist` (ms) : sans réponse d'ici là, la ligne est gardée et l'envoi continue derrière (même id)
       const lauf = porte(eintrag); if (frist) { let u; const spaet = await Promise.race([lauf.then(() => false, () => false), new Promise((ok) => { u = setTimeout(() => ok(true), frist); })]).finally(() => clearTimeout(u));
         if (spaet) { const uid = await uidJetzt(), sauber = Object.fromEntries(Object.entries(eintrag).filter(([, v]) => v != null));
           if (uid && schreiben(uid, [...ohne(uid, eintrag[id]), sauber])) { lauf.then(() => schreiben(uid, ohne(uid, eintrag[id])), () => {}); wiederholen(); return { wartet: true }; } } }

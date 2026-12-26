@@ -8,7 +8,7 @@ import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import { weltBauen, KONTEN } from "../../../scripts/r33/boot-bank/welt.mjs";
 import { wocheBauen } from "../../../scripts/planspiel-abnahme-1222/woche.mjs";
-import { nachtLauf, standLesen, eingangBauen } from "../../../supabase/functions/zwilling-nacht/rechner.gen.js";
+import { nachtLauf, standLesen, eingangBauen, schalterLeserSetzen as serverKarte } from "../../../supabase/functions/zwilling-nacht/rechner.gen.js";
 import { wocheRechnen } from "../../modules/zwillingNacht/woche.js";
 import { geteilteWoche, geteiltLesen } from "../../modules/zwillingNacht/teilen.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
@@ -27,7 +27,7 @@ const karteLesen = () => eins("select value from public.app_config where key = '
 const quelle = { appState: async (k) => { const r = await q("select value from public.app_state where key = $1", [k]); return r.length ? r[0].value : null; }, tuer: async () => null, standardwerte: async () => [],
   praefix: async (p) => Object.fromEntries((await q("select key, value from public.app_state where key like $1", [`${p}%`])).map((z) => [z.key, typeof z.value === "string" ? JSON.parse(z.value) : z.value])),
   planWochen: () => q("select tag, to_char(monday,'YYYY-MM-DD') monday from public.plan_wochen where kopf is not null and deleted_at is null order by monday"),
-  planWochenLesen: async (m) => (await eins("select public.netz_plan_wochen_lesen($1::date[])", [m])) || [] };
+  planWochenLesen: async (m) => (await eins("select public.netz_plan_wochen_lesen($1::date[])", [m])) || [], werDa: async () => ({ zeilen: [], geprueft: [] }) };
 const teile = (o = {}) => ({ karteLesen, standHolen: ({ karte: k, heute: h }) => standLesen({ db: quelle, karte: k, heute: h }), nehmen: () => eins("select public.zwilling_nacht_nehmen()"),
   speichern: (m, p) => eins("select public.zwilling_nacht_speichern($1, $2::jsonb)", [m, JSON.stringify(p)]), scheitern: (m, g) => q("select public.zwilling_nacht_scheitern($1, $2)", [m, g]), ...o });
 const plan = async () => JSON.stringify([await q("select tag, version, struktur_hash from public.plan_wochen order by tag"), await q("select key, md5(value) m from public.app_state order by key")]);
@@ -49,6 +49,15 @@ beforeEach(async () => { await q("delete from public.zwilling_nacht_lauf"); awai
 const allesAn = (k, gefragt) => new Proxy({ ...k }, { get: (o, n) => { if (typeof n !== "string") return o[n]; gefragt.add(n); return n in o || /^(kvs?:|planung$|then$|toJSON$)/.test(n) ? o[n] : "an"; } });
 
 describe("die Nacht am Server : morgen und die Woche", () => {
+  it("« Wer ist da? » (plan:verfuegbarkeit_woche_1226), trois cas : jamais remplie = la liste des Mitarbeiter, comme aujourd'hui ; à moitié = la fiche pour qui a une réponse, la liste pour les autres ; remplie = la fiche", async () => {
+    v2WerkzeugeSetzen({ fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche });
+    const K = "plan:verfuegbarkeit_woche_1226", T = Date.now(), k0 = await karteLesen(), ruf = [], mo = (n) => { const d = new Date(Date.parse(`${heute}T12:00:00Z`) + n * 7 * 864e5); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); }, WO = [mo(0), mo(1), mo(2)];
+    const nacht = async (an, zeilen) => { const k = { ...k0, [K]: an ? "an" : "aus" }; schalterLeserSetzen(() => k); serverKarte(() => k); /* das Paket hat sein eigenes Gedächtnis */ const s = await standLesen({ db: { ...quelle, werDa: async (von, bis) => { ruf.push([von, bis]); return { zeilen, geprueft: [] }; } }, karte: k, heute }); return { leute: s.sd.mitarbeiter.map((m) => m.id), w: wocheRechnen(eingangBauen(s, T)), s }; };
+    const nein = (s, id) => Object.values((s.verf || {})[id] || {}).filter((x) => x === "nein").length, zeile = (id, stand) => WO.map((woche) => ({ ma_id: id, woche, stand, tage: null }));
+    const h = await nacht(false, []); expect(ruf).toEqual([]); const nie = await nacht(true, []); expect(ruf.length).toBe(1); expect(JSON.parse(JSON.stringify(nie.w))).toEqual(JSON.parse(JSON.stringify(h.w)));
+    const X = h.leute[0], Y = h.leute[1], halb = await nacht(true, zeile(X, "nicht")); expect(nein(halb.s, X)).toBeGreaterThanOrEqual(7); expect(nein(halb.s, Y)).toBe(nein(h.s, Y));
+    const voll = await nacht(true, h.leute.flatMap((id) => zeile(id, "nicht"))); expect(voll.leute.every((id) => nein(voll.s, id) >= 7)).toBe(true); expect(voll.w.zahl.bereit).toBe(0); schalterLeserSetzen(null);
+  }, 120000);
   it("ein ganzer Durchgang ohne ein offenes Gerät : sieben Tage, gleich wie der Rechner der App ; zwei Profile lesen es, ohne Wochenplan niemand ; der Plan bleibt, wie er war", async () => {
     const vorher = await plan(), T = Date.now(), k = await karteLesen(), EIN = eingangBauen(await standLesen({ db: quelle, karte: k, heute }), T), ms = [], fragen = { n: 0, ms: 0 }, echt = db.query.bind(db);
     db.query = async (...a) => { const t0 = performance.now(); try { return await echt(...a); } finally { fragen.n += 1; fragen.ms += performance.now() - t0; } };

@@ -4,6 +4,7 @@
 //  Un Worker par calcul : il emporte sa mémoire en partant (la page reste ouverte des heures) ; un passage abandonné l'arrête aussitôt.
 // ============================================================
 import { readFromKarte } from '../../../lib/schalterKarte.js'
+import { werDaPaket } from '../../../lib/verfuegbarkeit/wirksam1226.js'
 import { v2Werkzeuge } from '../../v2/anschluss/werkzeugTor.js'
 
 export const WORKER_MAX_MS = 45000   // au-delà : la page calcule elle-même, dans le délai du Teil (lauf.js#TEIL_MAX_MS) ou au passage suivant
@@ -24,7 +25,7 @@ export function szenenImHintergrund(EIN, { signal = null, maxMs = WORKER_MAX_MS 
       w = fabrik(); w.onmessage = (e) => { const d = e.data || {}; if (d.nr === 1) ja(d.fehler || !d.wert || ausgefallen(d.wert) ? null : d.wert) }; w.onerror = () => ja(null); w.onmessageerror = () => ja(null)
       if (signal) signal.addEventListener('abort', ab = () => nein(signal.reason || new Error('abgebrochen')), { once: true })
       uhr = setTimeout(() => ja(null), maxMs)
-      w.postMessage({ nr: 1, EIN, karte: { ...readFromKarte() }, werkzeuge: Object.keys(v2Werkzeuge()) })
+      w.postMessage({ nr: 1, EIN, karte: { ...readFromKarte() }, ...(werDaPaket() ? { werDa: werDaPaket() } : {}), werkzeuge: Object.keys(v2Werkzeuge()) })
     } catch { if (signal && signal.aborted) nein(signal.reason || new Error('abgebrochen')); else ja(null) }
   })
   return p.finally(() => { clearTimeout(uhr); if (ab) signal.removeEventListener('abort', ab); if (w) try { w.terminate() } catch { /* déjà parti */ } })

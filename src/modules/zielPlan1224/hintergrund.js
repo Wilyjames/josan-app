@@ -5,7 +5,7 @@
 //  Pas de Worker, entrée qui ne se copie pas, panne, silence : `ausfall()` — l'appelant calcule dans la page, comme avant. Même résultat.
 //  Le droit aux montants est jugé ICI, par la page qui connaît le profil ; sans droit, le Worker masque avant de rendre.
 // ============================================================
-import { readFromKarte } from "../../lib/schalterKarte.js";
+import { readFromKarte } from "../../lib/schalterKarte.js"; import { werDaPaket } from "../../lib/verfuegbarkeit/wirksam1226.js";
 import { v2Werkzeuge } from "../v2/anschluss/werkzeugTor.js";
 import { betraegeDarf } from "../v2/ansicht/inverse/reelSchalter.js";
 import { lehreMeine } from "../../lib/erfahrung/lehreMeine1224.js";
@@ -49,7 +49,7 @@ function rechnenHinten(stand, { heute, ziel = {}, rolle = null, anfahrt = null, 
     w = fabrik(); wach();
     w.onmessage = (e) => { if (aus) return; const d = e.data || {}; if (d.fehler || !d.wert) { weg(); return; } if (d.wert.fertig) zu(); else wach(); je(d.wert); };
     w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); weg(); }; w.onmessageerror = weg;
-    w.postMessage({ stand, o: { heute, uhrJetzt: uhrVon(heute), ziel, rolle, ...(nachweise ? { nachweise } : {}), erfahrung, lehren: Array.isArray(lehren) ? lehren.map((l) => (lehreMeine(l) ? { ...l, meine: true } : l)) : null }, betraege: betraegeDarf(rolle) === true, wege: wegeAus(anfahrt, stand), karte: { ...readFromKarte() }, werkzeuge: Object.keys(v2Werkzeuge()) });
+    w.postMessage({ stand, o: { heute, uhrJetzt: uhrVon(heute), ziel, rolle, ...(nachweise ? { nachweise } : {}), erfahrung, lehren: Array.isArray(lehren) ? lehren.map((l) => (lehreMeine(l) ? { ...l, meine: true } : l)) : null }, betraege: betraegeDarf(rolle) === true, wege: wegeAus(anfahrt, stand), karte: { ...readFromKarte() }, ...(werDaPaket() ? { werDa: werDaPaket() } : {}), werkzeuge: Object.keys(v2Werkzeuge()) });
   } catch (e) { console.warn("[ziel] ohne Worker gerechnet", e); clearTimeout(uhr); uhr = setTimeout(weg, 0); }
   return zu;
 }

@@ -18,7 +18,7 @@ import { ersatzKontext } from "../../../src/lib/ketten/kontext.js";
 import { schalterLeserSetzen } from "../../../src/lib/schalterKarte.js";
 
 export const ERSATZ_SERVER_SCHALTER = "zwilling:ersatz_server_1224";
-export const FUNKTION_VERSION = "zwilling-ersatz 2026-12-25.2";
+export const FUNKTION_VERSION = "zwilling-ersatz 2026-12-26.1";
 const karteNorm = (k) => (k && typeof k === "object" && !Array.isArray(k) ? k : {}), objekt = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 
 /** La fenêtre que la coque prête à la main (App.jsx, planTuerDarf et handFensterLeihen), bâtie sur ce que le serveur a lu. null : une source manque. */

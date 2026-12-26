@@ -6,7 +6,7 @@
 //  Chaque nombre ouvre la pièce qui montre ce qu'il compte. Pas lu : `stand: "ungelesen"` et « Nicht gelesen: … ». Rien à dire : pas de carte.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { wannWort } from "./quellen.js";
+import { wannWort } from "./quellen.js"; import { mangelWort } from "./mangel1226.js";
 import { ohneNachweise } from "../../einsatzsteuerung/besterPlan/ungeprueft1226.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), s = (x) => String(x ?? "").trim();
@@ -23,9 +23,9 @@ function ohnePlan(z) {
   return teile.length ? `${teile.map(([n, w], i) => [n, i ? "" : tt(n === 1 ? "Ausfall" : "Ausfälle"), tt(w)].filter(Boolean).join(" ")).join(", ")}.` : "";
 }
 /** La répétition de demain (`probeHolen().probe`) : les plans prêts en chiffre, le reste en une phrase ; aucun plan et rien à régler : la phrase de l'écran. */
-export function nachtKarte(probe) {
+export function nachtKarte(probe, mangel = null) {
   if (!probe || !probe.gelesen) return nichtGelesenKarte("nacht", "Wochenplan");
-  const z = probe.zahl || {}, n = Number(z.bereit) || 0, rest = ohnePlan(z), mit = (t) => [t, tt(ohneNachweise(probe))].filter(Boolean).join(" ");
+  const z = probe.zahl || {}, n = Number(z.bereit) || 0, rest = [ohnePlan(z), mangelWort(mangel)].filter(Boolean).join(" "), mit = (t) => [t, tt(ohneNachweise(probe))].filter(Boolean).join(" ");
   return n ? karte("nacht", NACHT, { zahl: n, wort: tt(n === 1 ? "Ersatzplan" : "Ersatzpläne"), zeile: mit(rest || tt("Für jede Schicht von morgen steht der Ersatz.")) }) : karte("nacht", NACHT, { zeile: mit(rest || tt(s(probe.satz))) });
 }
 

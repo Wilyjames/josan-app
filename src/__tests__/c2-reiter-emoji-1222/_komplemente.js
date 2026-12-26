@@ -161,7 +161,15 @@ export const KETTEN_APP = Object.freeze([Object.freeze(["kettenRepository.listeM
   Object.freeze(["title={(nurLuecken?tt(\"Alle Schichten zeigen\"):tt(\"Nur unvollständige Schichten zeigen\"))+\" — \"+lueckenSatz(wasFehlt,tt)}", "title={nurLuecken?tt(\"Alle Schichten zeigen\"):tt(\"Nur unvollständige Schichten zeigen\")}"]),
   Object.freeze([": {lueckenSatz(wasFehlt,tt,2)}</button>", "</button>"]),
   // JUMEAU-2 (24.12, 4095164429) : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte
-  Object.freeze(["if(v===\"plan\"&&ziel&&ziel.regel===\"rechnung_fehlt\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(ziel.tag||\"\")){const zi=weekIndexForDate(data,new Date(ziel.tag+\"T12:00:00\"));if(zi>=0)setWi(zi);}/* JUMEAU-2 24.12 : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte, pas la semaine en cours */", ""])]);
+  Object.freeze(["if(v===\"plan\"&&ziel&&ziel.regel===\"rechnung_fehlt\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(ziel.tag||\"\")){const zi=weekIndexForDate(data,new Date(ziel.tag+\"T12:00:00\"));if(zi>=0)setWi(zi);}/* JUMEAU-2 24.12 : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte, pas la semaine en cours */", ""]),
+  // JUMEAU-2 (26.12, plan:verfuegbarkeit_woche_1226) : à la main la disponibilité ne bloque plus, elle est dite
+  Object.freeze([" , SPERRE, vonHand } from \"../modules/einsatzsteuerung/logic.js\"", " , SPERRE } from \"../modules/einsatzsteuerung/logic.js\""]),
+  Object.freeze(["=>vonHand(tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d))),", "=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d)),"]),
+  Object.freeze(["let daHinweis=null;", ""]),
+  Object.freeze(["tuer:(ma,funktion,name,zweitfunktion)=>{const u=vonHand(tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d)));if(u&&u.hinweis)daHinweis=`${clean(name)}: ${u.hinweis}`;return u;},   /* plan:verfuegbarkeit_woche_1226 : à la main rien n est bloqué, on le dit */", "tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d)),"]),
+  Object.freeze(["if(daHinweis)toast(daHinweis,\"info\");", ""]),
+  Object.freeze(["sperreVon={(pd,dd)=>{const u=nurSicher(vonHand(tuer(", "sperreVon={(pd,dd)=>{const u=nurSicher(tuer("]),
+  Object.freeze(["clean(pd.zweitfunktion))));return u.erlaubt?null:", "clean(pd.zweitfunktion)));return u.erlaubt?null:"])]);
 const ohneKetten = (t, pfad) => {
   if (!norm(pfad).endsWith("src/legacy/App.jsx")) return String(t);
   if (KETTEN_APP.some(([neu]) => String(t).split(neu).length > 2)) throw new Error(`${pfad} : complément inconnu de fehlalarme-1224`);
