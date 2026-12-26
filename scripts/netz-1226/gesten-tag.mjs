@@ -1,6 +1,6 @@
 // Der Arbeitstag am Telefon : unterwegs, vor Ort, Feierabend, Check-in auf Heute, Bestätigung, Unfall. Braucht einen Werktag : `--tag -3`.
 // Jeder Lauf beginnt ohne Anwesenheit ; die Spur zählt, was der eine Druck in der Basis hinterlässt (nicht das Wort : ein Status hat keins).
-import { auf } from "./gesten-ma.mjs";
+import { auf, foto } from "./gesten-ma.mjs";
 export const drole = "mitarbeiter", person = null;
 const setzen = (b, key, wert) => b.db.query("update public.app_state set value = $2, version = version + 1 where key = $1", [key, wert]);
 const lies = async (b, key) => { const r = (await b.db.query("select value::text w from public.app_state where key=$1", [key])).rows[0]; try { let v = JSON.parse(r.w); if (typeof v === "string") v = JSON.parse(v); return v; } catch { return null; } };
@@ -20,15 +20,19 @@ const karte = async (h) => { await h.geh("/ma/heute"); await h.geh("/ma/plan"); 
   for (let i = 0; i < await k.count(); i++) { await k.nth(i).tap({ timeout: 5000 }).catch(() => {}); await h.warte(700); if (await n.count()) return; await h.p().keyboard.press("Escape"); await h.warte(500); } throw new Error("keine Schicht von heute im Plan"); };
 const druecke = (s) => async (h) => { await karte(h); const k = h.p().locator(`[data-anker="ma-anwesenheit-${s}"]:visible`).first(); await k.scrollIntoViewIfNeeded({ timeout: 6000 }); return () => k.tap({ timeout: 5000 }); };
 const wartetBis = async (h, k, ms = 15000) => { for (const e = Date.now() + ms; Date.now() < e; await h.warte(400)) if ((await status(h))[k]) return; throw new Error("Vorlauf fehlt: " + k); };
+const unfallBlatt = async (h) => { await h.geh("/ma/heute"); await h.tip(/^Team/, "nav"); await h.warte(800); if (process.env.LAUT) console.log("   knöpfe", await h.p().evaluate(() => [...document.querySelectorAll("button")].filter((b) => b.getClientRects().length).map((b) => (b.innerText || b.ariaLabel || "").replace(/\s+/g, " ").slice(0, 40)).join(" | ")));
+      await h.tip(/Einreichen|Antrag|Neu/); await h.warte(500); await h.tip(/Problem/); await h.warte(500); await h.tip(/Arbeitsunfall/); await h.warte(700); const p = h.p();
+      await p.locator("#au-bs").fill("Musterbau"); await p.locator("#au-hg").fill(h.wort); await p.locator("#au-kt").fill("linke Hand"); await p.locator('[data-ja="au-eh"]').tap(); await p.locator('[data-nein="au-au"]').tap(); return p; };
+const SENDEN = '[data-anker="arbeitsunfall.senden"]', unfallId = async (h) => ((await h.b.db.query("select id, foto_datei f from public.arbeitsunfaelle where hergang = $1", [h.wort])).rows[0] || {});
 export const gesten = [
   { name: "unterwegs", ort: "/ma/plan", basis: leer, bereit: druecke("unterwegs"), spur: status },
   { name: "vorort", ort: "/ma/plan", basis: leer, bereit: druecke("vorort"), spur: status },
   { name: "feierabend", ort: "/ma/plan", basis: leer, bereit: async (h) => { const v = await druecke("vorort")(h); await v(); await wartetBis(h, "status:vorort"); await h.warte(1500); return druecke("feierabend")(h); }, spur: status },
   { name: "checkin", ort: "/ma/heute", basis: leer, bereit: async (h) => { await h.geh("/ma/plan"); await h.geh("/ma/heute"); const k = h.p().locator('[data-anker="heute.checkin"]:visible').first(); await k.scrollIntoViewIfNeeded({ timeout: 6000 }); return () => k.tap({ timeout: 5000 }); }, spur: status },
-  { name: "unfall", ort: "/ma/team", bereit: async (h) => { await h.geh("/ma/heute"); await h.tip(/^Team/, "nav"); await h.warte(800); if (process.env.LAUT) console.log("   knöpfe", await h.p().evaluate(() => [...document.querySelectorAll("button")].filter((b) => b.getClientRects().length).map((b) => (b.innerText || b.ariaLabel || "").replace(/\s+/g, " ").slice(0, 40)).join(" | ")));
-      await h.tip(/Einreichen|Antrag|Neu/); await h.warte(500); await h.tip(/Problem/); await h.warte(500); await h.tip(/Arbeitsunfall/); await h.warte(700); const p = h.p();
-      await p.locator("#au-bs").fill("Musterbau"); await p.locator("#au-hg").fill(h.wort); await p.locator("#au-kt").fill("linke Hand"); await p.locator('[data-ja="au-eh"]').tap(); await p.locator('[data-nein="au-au"]').tap();
-      return () => p.locator('[data-anker="arbeitsunfall.senden"]').tap({ timeout: 5000 }); },
+  { name: "unfall", ort: "/ma/team", bereit: async (h) => { const p = await unfallBlatt(h); return () => p.locator(SENDEN).tap({ timeout: 5000 }); },
     // die Meldung, ihre Glocken und ihre Zeile im Verlauf : je einmal
-    spur: async (h) => { const id = ((await h.b.db.query("select id from public.arbeitsunfaelle where hergang = $1", [h.wort])).rows[0] || {}).id; return id ? h.spur(id) : {}; } },
+    spur: async (h) => { const { id } = await unfallId(h); return id ? h.spur(id) : {}; } },
+  { name: "unfallfoto", ort: "/ma/team", bereit: async (h) => { const p = await unfallBlatt(h), bild = await foto(h); await p.locator("#au-foto").setInputFiles({ ...bild, name: h.wort + ".jpg" }); await p.locator('[data-anker="arbeitsunfall.foto-name"]').waitFor({ timeout: 6000 }); return () => p.locator(SENDEN).tap({ timeout: 5000 }); },
+    // dazu das Foto : es liegt da UND die Meldung nennt es ; ein Foto ohne Meldung wäre nicht hinter dem Verbandbuch geschützt
+    spur: async (h) => { const { id, f } = await unfallId(h), l = (await h.b.db.query("select key k from public.app_state where key like 'file:%' and value::text like $1", [`%${h.wort}%`])).rows.map((z) => z.k); return { ...(id ? await h.spur(id) : {}), ...(l.includes("file:" + f) ? { fotoAmUnfall: 1 } : {}), ...(l.some((k) => k !== "file:" + f) ? { fotoAllein: 1 } : {}) }; } },
 ];
