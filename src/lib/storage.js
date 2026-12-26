@@ -842,7 +842,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);val=fiche
     // geste (`ausstandBestaetigen`) et ne s'envoie jamais tout seul par-dessus
     // l'écriture de l'autre onglet.
     const warSchon428=ausstandHat(key);ausstandMerken(key,JSON.stringify(val),"kollision");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchon428);
-    const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
+    const k=new Error("Kollision (veraltet): "+key);k.kollision=true;if(veraltetOhneNetz()){MEM[key]=val;meldeSchreiben(key);return;}throw k;}
   const memGab=Object.prototype.hasOwnProperty.call(MEM,key),memVorher=MEM[key];
   MEM[key]=val;
   if(DEMO)DEMO_GESCHRIEBEN.add(key);   // Wortlaut 68 : la démo s'oublie à sa sortie
@@ -3797,8 +3797,8 @@ const GESTE_FRIST_MS=3000,GESTE_LESE_MS=2500,NETZ_STUMM_MS=15000,STUMM_WARTE_MS=
 const nichtWartenAn=()=>schalterWertGemerkt("netz:nicht_warten_1226")==="an";
 function leseFristMs(key){
   const stumm=Date.now()<netzStummBis;
-  if(!(gesten.has(key)||(gesten.size&&(stumm||key===SPERRE_MONAT())))||!nichtWartenAn()||nachKollision.has(key)||!(key===SPERRE_MONAT()||kopieMitDatum(key)))return SCHREIB_FRIST_MS;   // le mois clos se lit, il ne se réécrit pas ici : sans copie, le doute reste (abschluss/repository.js), mais il ne coûte pas 30 s
-  return stumm?STUMM_WARTE_MS:GESTE_LESE_MS;
+  if(!gesten.size||!nichtWartenAn()||nachKollision.has(key)||!(key===SPERRE_MONAT()||kopieMitDatum(key)))return SCHREIB_FRIST_MS;   // le mois clos se lit, il ne se réécrit pas ici : sans copie, le doute reste (abschluss/repository.js), mais il ne coûte pas 30 s
+  return stumm?STUMM_WARTE_MS:gesten.has(key)||key===SPERRE_MONAT()?GESTE_LESE_MS:2*GESTE_LESE_MS;   // le geste lit aussi ailleurs avant d'écrire (la Schicht d'un Tausch, dans le plan) : « Wird gesendet … » restait figé 30 s
 }
 const SPERRE_MONAT=()=>echteKey("state:monatsabschluss");
 const kopieMitDatum=(key)=>!!spiegelStandLesen(key)&&spiegelLesen(key,undefined)!==undefined;
@@ -3816,7 +3816,7 @@ function gesteNichtWarten(key,json,teil,fn){
   const wartet=()=>{const hier=ausstandLesen()[key];if(!hier||HALTEGRUENDE.has(hier.grund)||!ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key)))return false;vorbei=true;spiegel(key,json);meldeSchreiben(key);return true;};
   return new Promise((ok,nein)=>{let weg=null;const aus=()=>{if(uhr!=null){clearTimeout(uhr);uhr=null;}if(weg){weg();weg=null;}},los=()=>{aus();if(!vorbei&&wartet())ok();};
     if(nichtWartenAn()){weg=beimGehen(los);uhr=setTimeout(los,Date.now()<netzStummBis?STUMM_WARTE_MS:GESTE_FRIST_MS);}
-    lauf.then((w)=>{aus();netzStummBis=0;ok(w);},(e)=>{aus();if(e&&e.frist&&!vorbei&&wartet())return ok();nein(e);});});
+    lauf.then((w)=>{aus();netzStummBis=0;ok(w);},(e)=>{aus();if(e&&e.frist&&!vorbei&&wartet())return ok();if(istKollision(e)&&/^Kollision \(veraltet\)/.test(String(e.message))&&veraltetOhneNetz()&&ausstandHat(key)){MEM[key]=JSON.parse(json);spiegel(key,json);meldeSchreiben(key);return ok();}nein(e);});});
 }
 // ------------------------------------------------------------
 //  LA PERSONNE S'EN VA (même clé). Mesuré : réponse lente, app fermée une seconde après l'appui — la demande arrivait, sa cloche et sa ligne du Verlauf jamais :
@@ -3834,3 +3834,7 @@ function gehenMelden(){
   if(document.visibilityState!=="hidden"){gehtSeit=0;return;}
   gehtSeit=Date.now();for(const f of [...WARTENDE]){WARTENDE.delete(f);try{f();}catch{/* les autres quand même */}}
 }
+/** Mesuré (Sofortmaßnahme sans réseau) : la lecture tombée avait oublié la version, le geste s'entendait dire « Abgelehnt, Daten wurden zwischenzeitlich geändert »
+ *  alors que personne n'avait répondu ; la saisie partait plus tard, sa cloche et sa ligne du Verlauf jamais. Sans réseau, ce doute n'est pas un refus : la saisie est
+ *  dans la file (« kollision » : elle se fusionne avec l'état du serveur au retour, jamais par-dessus), et le geste finit comme toute saisie hors ligne. */
+function veraltetOhneNetz(){return nichtWartenAn()&&(ohneNetzJetzt()||Date.now()<netzStummBis);}

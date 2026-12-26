@@ -96,6 +96,17 @@ describe("netz:nicht_warten_1226", () => {
     beobachten(r.melden({ id: "neu" })); await zeit(1000); expect(folge).toBe(false);
     dok.visibilityState = "hidden"; hoert(); await zeit(50); expect(folge).toBe(true); expect(T.ausstehendeSchreibungen().some((x) => x.key === KEY)).toBe(true);
   });
+  it("④e ohne Netz ist ein Zweifel kein « Abgelehnt » : die Eingabe wartet, der Geste endet, der Kollege bleibt", async () => {
+    await S.sGet(KEY, []); srv.setze([{ id: "alt" }, { id: "kollege" }]); await expect(S.sSet(KEY, [{ id: "alt" }, { id: "erste" }])).rejects.toMatchObject({ kollision: true });
+    vi.stubGlobal("navigator", { onLine: false }); const e = beobachten(repo.melden({ id: "neu" })); await zeit(500);
+    expect(e.wert).toBe("gehalten"); expect(inDerFile()).toBe(true); expect((await S.sGet(KEY, [])).some((x) => x.id === "neu")).toBe(true);
+    vi.stubGlobal("navigator", { onLine: true }); await S.ausstandSenden(); await zeit(3000); expect(srv.lies().map((x) => x.id).sort()).toEqual(["alt", "kollege", "neu"]);
+  });
+  it("④f der Geste liest zuerst woanders (Schicht im Plan) : auch das wartet keine 30 s", async () => {
+    const P = "plan:week:21.12-27.12.26"; srv.tisch.set(P, { value: JSON.stringify({ tag: "x" }), version: 1 }); await S.sGet(P, null); await S.sGet(KEY, []); srv.lesenStumm = true; srv.netzTot = true;
+    const r = S.seriellesRepository(KEY, { async tausch(x) { const w = await S.sGet(P, null); const l = await S.sGet(KEY, []); await S.sSet(KEY, [...l, { ...x, w: w && w.tag }]); } });
+    const e = beobachten(r.tausch({ id: "neu" })); await zeit(6500); expect(e.wert).toBe("gehalten"); expect(inDerFile()).toBe(true);
+  });
   it("⑤ ohne datierte Kopie auf dem Gerät : die Grenze von vorher", async () => {
     srv.lesenStumm = true; beobachten(repo.melden({ id: "neu" })); await zeit(10000); expect(inDerFile()).toBe(false);
   });
