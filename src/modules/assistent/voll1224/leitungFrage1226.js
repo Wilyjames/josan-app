@@ -41,7 +41,7 @@ function lesen(roh0, o) {
   { const f = FUNKTION.find(([, re]) => re.test(k)), nm = txt(o.kontext.person && o.kontext.person.name).toLowerCase(), c = { k, hat, P, O, T, J, roh, kurz: kurz0, heute, m, ich, funktion: f && f[0], zeit: (sonst) => zeitVon(k, T, sonst), monat, fuehrt, eigen: !!nm && maVon(o.welt).some((x) => txt(x && x.name).toLowerCase() === nm) }, l = dritteRunde(c) || vierteRunde(c); if (l) return l; }
   //  ---- Zweite Runde (26.12., 40 Fragen : 14 richtig, 7 halb, 19 falsch) : was die App nicht führt, sagt sie ; was ein Leser weiß, fragt sie ihn
   if (!P.length && !O.length && hat(/(?:^|\s)(?:stimmung|zufrieden\p{L}*|unzufrieden\p{L}*|laune)(?!\p{L})/u) && !hat(/kunde/u)) return fuehrt("zufriedenheit");
-  if (hat(/schulung|lehrgang|fortbildung|weiterbildung/u) && hat(/ausgegeben|gekostet|kosten(?!los)|kostet/u) && !hat(/dieses\s+jahr/u)) return fuehrt("schulungskosten");
+  if (hat(/schulung|lehrgang|fortbildung|weiterbildung/u) && hat(/ausgegeben|gekostet|kosten(?!los)|kostet/u)) return `${fuehrt("schulungskosten")}${hat(/dieses\s+jahr/u) ? " dieses Jahr" : ""}`;
   if (hat(/ohne\s+(?:\p{L}+\s+){0,2}(?:nachweis|schein|ausweis|unterweisung)/u) && hat(/was\s+(?:muss|soll|mach|tu|tun)|wie\s+(?:gehe|geh|verhalte)/u)) return fuehrt("ohnenachweis");
   if (!P.length && hat(/(?:kostet|krieg\p{L}*|bekomm\p{L}*)/u) && hat(/(?:eine|pro|je|die)\s+(?:arbeits)?stunde(?!n)/u) && !O.length && !J.length) return fuehrt("stundenkosten");
   if (!P.length && hat(/(?:zu\s+welchem|welche[rn]?|was\s+für\s+(?:ein|einen|einem))\s+(?:\p{L}+\s+)?(?:satz|stundensatz|preis|zuschlag)/u) && hat(/kunde|auftraggeber|rechnen\s+wir|abrechn|verrechn/u)) return fuehrt("kundenpreis");

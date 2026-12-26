@@ -203,7 +203,7 @@ export const FUEHRT_NICHT = Object.freeze({
   weitesterweg: ["Wer den weitesten Weg zur Baustelle hat, rechnet die App nicht aus.", "Wer wo eingeteilt ist und wer in welcher Unterkunft wohnt, sage ich dir."],
   kundenwunsch: ["Wie viele Leute ein Kunde später haben will, führt die App nicht als eigenes Feld.", "Welche Posten im Plan stehen und ob sie besetzt sind, sage ich dir."],
   kundenbesuch: ["Ob jemand vom Kunden auf der Baustelle war, führt die App nicht als eigenes Feld.", "Notizen, Abweichungen und den Ansprechpartner einer Baustelle sage ich dir."],
-  schulungskosten: ["Was alle Schulungen im Jahr zusammen kosten, rechne ich nicht aus.", "Gebuchte Kosten stehen in der Statistik bei den Kosten unter „Ausbildung“, je Monat."],
+  schulungskosten: ["Was Schulungen zusammen kosten: Die Summe ist nicht berechnet.", "Gebuchte Kosten stehen in der Statistik bei den Kosten unter „Ausbildung“, je Monat."],
   ohnenachweis: ["Eine feste Anweisung für diesen Fall steht nicht in der App.", "Ruf die Einsatzleitung an, bevor die Person arbeitet. Wem ein Nachweis fehlt, sage ich dir. Frag mich: „Welche Nachweise laufen demnächst ab?“"],
   zufriedenheit: ["Zufriedenheit und Stimmung misst die App nicht.", "Reklamationen und offene Anträge sage ich dir."],
 });
@@ -216,6 +216,7 @@ const antwort = (x) => {
   if (k === "pausenlaenge") { const m = (h) => pauseMinFor(h * 60, x.heute); return satz(`Die Pause richtet sich nach der Länge der Schicht: ${m(8)} Minuten bei 8 Stunden, ${m(10)} Minuten bei 10 Stunden, ${m(12)} Minuten bei 12 Stunden.`, [], { grenze: "Gemessen von Beginn bis Ende. Eine feste Uhrzeit dafür steht nicht im Plan." }); }
   const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;
   if (k === "unterkunftfoto" && txt(x.f.haus)) return satz(`${txt(x.f.haus)}: ${e[0]}`, [], { grenze: e[1] });
+  if (k === "schulungskosten") return satz(e[0], [], { grenze: e[1], ziel: { view: "schulungen", wort: "Schulungen öffnen" } });   // COORD 26.12 : erst das Geld, dann der Weg zur Liste
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };
 const KALENDER = /#kalendertag (\S+) (\d{4}-\d{2}-\d{2})/u;
