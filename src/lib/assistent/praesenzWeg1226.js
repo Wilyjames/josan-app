@@ -17,7 +17,7 @@ export const PRAESENZ_WEGE = [
   [qm("#massnahme"), alles(w("was"), w("gegen|wegen"), w("getan|unternommen|gemacht|veranlasst"), w("abweichung\\p{L}*|mangel|mängel|fehlende\\p{L}*|unvollständige\\p{L}*|absperrung\\p{L}*|verstoß")), /krank|rechnung|lohn|auto|wagen/u],
   ["qm-f12", alles(w("wer"), ABW, w("kümmert|zuständig|verantwortlich|bearbeitet|erledigt")), /(?:^|\s)(?:hat|wurde)(?=\s)/u],
   [qm("#neu"), alles(ABW, w("aufgenommen|erfasst|eingetragen"), VORBEI), /wie viele|wieviele|(?:^|\s)wer(?=\s)|plan|leistungsnach/u],
-  [(s, o) => (LEITUNG.includes(o.drole) ? `pers-f40 ${s.trim()}` : ""), alles(w("wer|ist|sind|welche"), w("schulung(?:en)?|lehrgang|fortbildung")), /brauch|fehl|ohne|nicht|kein|gültig|läuft|laufen|kost|abgelaufen|war(?=\s)|waren/u],
+  [(s, o) => (LEITUNG.includes(o.drole) ? `pers-f40 ${s.trim()}` : ""), alles(w("wer|ist|sind|welche"), w("schulung(?:en)?|lehrgang|fortbildung")), /brauch|fehl|ohne|nicht|kein|gültig|läuft|laufen|kost|abgelaufen|war(?=\s)|waren|soll\p{L}* (?:mir|uns)|sag\p{L}*|frag\p{L}* |schreib/u],
   [(s) => { const m = / gültige[nrs]? (.+?)(?= schulung| schein| nachweis| lehrgang| kurs| $)/u.exec(s); return m ? `pers-f12 ${m[1]}` : ""; }, alles(w("wie viele?|wieviele?"), w("leute|personen|mitarbeiter|haben"), w("gültige[nrs]?")), /vertrag|untersuch|fahrzeug|auto|ausweis|führerschein/u],
   ["plan-f8", alles(w("wie viele?|wieviele?"), w("leute|personen|mitarbeiter|mann|kollegen"), w("gefehlt|fehlten"), VORBEI), /schein|nachweis|unterlagen/u],
   // und was die Präsenz-Kontrolle in ihren Zeilen zeigt
