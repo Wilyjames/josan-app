@@ -8,7 +8,9 @@ export const teil = {
   async rechne(K) {
     const [MB, KRI, SZ, PR] = await Promise.all([import('../../../planspiel1215/host/machbarkeit1221.js'), import('../../../planspiel1215/host/plan1222/simkern/krise.js'),
       import('../../../planspiel1215/host/plan1222/simkern/szenarien.js'), import('../../../planspiel1215/host/plan1222/optimum/prognose.js')])
-    const app = {}; MB.machbarkeitAnlegen(app, { an: () => true, echtAn: () => true, jetzt: () => new Date(K.jetzt) })
+    // dieselben Nachweise wie das Teil `eingang` (planung:plan_ungeprueft_1226) ; Schlüssel aus : der Stand der App selbst, wie bisher
+    const da = typeof K.AS.appStand === 'function' ? K.AS.appStand() : null, voll = await (await import('../../../einsatzsteuerung/besterPlan/nachweise1226.js')).nachweiseFuerPlan(da, { jetzt: K.jetzt, montag: K.montag })
+    const app = {}; MB.machbarkeitAnlegen(app, { an: () => true, echtAn: () => true, jetzt: () => new Date(K.jetzt), ...(voll !== da ? { stand: () => voll } : {}) })
     const MACH = app.machbarkeit; for (let i = 0; i < 200 && MACH.fuer(K.montag).stand === 'laedt'; i++) await warte(25)
     const { stand } = MACH.fuer(K.montag)
     if (stand !== 'ok' && stand !== 'keineWoche') throw new Error(stand === 'ng' ? 'Wochenplan nicht gelesen' : 'Machbarkeit nicht gerechnet')   // « keineWoche » est une réponse : la semaine n'a pas de plan

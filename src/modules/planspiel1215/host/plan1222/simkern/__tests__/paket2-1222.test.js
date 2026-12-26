@@ -88,7 +88,11 @@ describe("③ les Abläufe du catalogue d'aujourd'hui", () => {
     for (const a of e) expect([a.ablaufId, R([{ art: "ablauf", ablaufId: a.ablaufId, ...FELD, ...(a.art === "fuehrerschein_ab" ? { personId: "p3" } : {}) }]).abgelehnt]).toEqual([a.ablaufId, []]);
   });
   it("un id d'hier (passage) trouve sa ligne d'aujourd'hui ; sans catalogue, un id inconnu est refusé", () => {
-    const [alt, z] = Object.entries(KATALOG.passage)[0];
+    // 26.12. : la table nomme aussi les ids d'hier qui n'ont PLUS de ligne aujourd'hui (`nach: null`, avec la raison) ; depuis le Zug 64 le premier est de ceux-là (bestaetigung_roh)
+    const paare = Object.entries(KATALOG.passage), mit = paare.filter(([, p]) => p.nach), ohne = paare.filter(([, p]) => !p.nach), [alt, z] = mit[0];
+    expect([mit.length > 400, ohne.length > 0, ohne.every(([, p]) => !!p.grund)]).toEqual([true, true, true]);
+    const nein = R(ohne.map(([id]) => ({ art: "ablauf", ablaufId: id }))); expect([nein.ereignisse.length, nein.summe.minuten]).toEqual([0, 0]); expect(nein.abgelehnt).toHaveLength(ohne.length);
+    expect(nein.abgelehnt.every((x) => /kennt die App nicht/.test(x.grund))).toBe(true);
     const a = R([{ art: "ablauf", ablaufId: alt }]).ereignisse[0], b = R([{ art: "ablauf", ablaufId: z.nach }]).ereignisse[0];
     expect([a.titel, a.satz]).toEqual([b.titel, b.satz]);
     expect(R([{ art: "ablauf", ablaufId: z.nach }], { katalog: null }).abgelehnt[0].grund).toMatch(/kennt die App nicht/);

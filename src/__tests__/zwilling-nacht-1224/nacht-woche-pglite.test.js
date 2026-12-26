@@ -24,7 +24,8 @@ let db, heute;
 const q = async (s, p) => (await db.query(s, p)).rows, eins = async (s, p) => Object.values((await q(s, p))[0])[0];
 const karte = (o) => q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(o)]);
 const karteLesen = () => eins("select value from public.app_config where key = 'read_from'");
-const quelle = { appState: async (k) => { const r = await q("select value from public.app_state where key = $1", [k]); return r.length ? r[0].value : null; }, tuer: async () => null,
+const quelle = { appState: async (k) => { const r = await q("select value from public.app_state where key = $1", [k]); return r.length ? r[0].value : null; }, tuer: async () => null, standardwerte: async () => [],
+  praefix: async (p) => Object.fromEntries((await q("select key, value from public.app_state where key like $1", [`${p}%`])).map((z) => [z.key, typeof z.value === "string" ? JSON.parse(z.value) : z.value])),
   planWochen: () => q("select tag, to_char(monday,'YYYY-MM-DD') monday from public.plan_wochen where kopf is not null and deleted_at is null order by monday"),
   planWochenLesen: async (m) => (await eins("select public.netz_plan_wochen_lesen($1::date[])", [m])) || [] };
 const teile = (o = {}) => ({ karteLesen, standHolen: ({ karte: k, heute: h }) => standLesen({ db: quelle, karte: k, heute: h }), nehmen: () => eins("select public.zwilling_nacht_nehmen()"),

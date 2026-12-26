@@ -157,6 +157,7 @@ export const ALLTAG_ZEILEN = [
   // ---- 25.12., zweite Prüfung von Z0 (187 neue Sätze) ----
   ["koo-f7", ["passwort\\w*|kennwort\\w*|passwd", "neues|neu|vergessen|zurucksetzen|setze|andern|andere|wie|geht nicht|falsch|komme"], `${P}|konto von|konten|wer|welche[rnsm]?`, { satz: "⇢koo-f7 passwortmein", frage: true, vor: true }],
   ["lohn-f4", ["wer|wem|welche", "keine stunden|stunden nicht|stunden noch nicht|noch keine zeiten|zeiten nicht", "hat|haben|eingetragen|gemeldet|eingegeben|fehlen"], `${KU}|geplant|schicht\\w*|frei`, { nur: ["lohn", ...CHEF, "einsatzleiter", "teamleiter"], satz: "⇢lohn-f4 Welche Ist-Zeiten fehlen noch?", vor: true }],
+  ["lohn-f4", ["wo", "fehlt|fehlen", "stunden|zeiten|ist zeiten"], `${KU}|geplant|schicht\\w*|frei`, { nur: ["lohn", ...CHEF, "einsatzleiter", "teamleiter"], statt: [/^.*$/u, (g) => `Welche Ist-Zeiten fehlen noch? ${g}`], vor: true }],   // 26.12. : « Wo fehlen noch Stunden? » bekam die Liste der Baustellen
   ["koo-f7", ["pausen?", "drin|erfasst|eingetragen|fehlt|fehlen", `${P}|wer|bei wem|welche`], "unterschrieben|leistungsnachweis\\w*|nachweis\\w*|ln|lns", { nur: ["lohn", ...CHEF], satz: "⇢koo-f7 lohnpause", vor: true }],
   ["pers-f22", ["krankenschein\\w*|krankschein\\w*|atteste?|bescheinigung|bescheinigungen|au", "fehlt|fehlen|noch nicht da|ausstehend|nicht abgegeben"], `${P}|arbeitsbescheinigung`, { nur: ["lohn", "verwaltung", ...CHEF], satz: "⇢pers-f22 Bei welchen Krankmeldungen fehlt die Bescheinigung?", vor: true }],
   // ---- 25.12., siebte Reihe neuer Sätze (74, davon 19 daneben) ----

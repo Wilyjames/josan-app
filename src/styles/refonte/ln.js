@@ -180,6 +180,9 @@ ${V} ${ANK("lnw.pflicht-offen")} .lnwv-offen>li{margin:0;padding:10px 18px;borde
 ${V} ${ANK("lnw.pflicht-offen")} .lnwv-offen>li:first-child{border-top:0}
 ${V} ${ANK("lnw.pflicht-offen")} .lnwv-offen.pflicht-ok>li{border-left-color:var(--st-ok)}
 ${V} ${ANK("lnw.pflicht-offen")} .lnwv-offen>li .lnwv-quelle{font-size:11.5px;color:var(--tx-muted)}
+/* 26.12. : « Als erledigt quittiert » und « Behobene Angaben » klebten am Rahmen ; der grüne Streifen ragte über die runde Ecke */
+${V} ${ANK("lnw.pflicht-offen")}{overflow:hidden}
+${V} ${ANK("lnw.pflicht-offen")} [data-testid="lnwv-quittiert"]>p,${V} ${ANK("lnw.pflicht-offen")}>p.lnwv-quelle{margin:0;padding:12px 18px 8px}
 ${V} details.lnwv-details>summary{font-size:var(--fs-md);font-weight:600;color:var(--tinte);min-height:var(--tap);display:flex;align-items:center;cursor:pointer}
 /* boutons : prim = or (texte encre), ghost = cadre fort, rayon 10 */
 ${V} .btn-prim,${W}>.lnw-akte-fehlt .btn-prim{min-height:38px;padding:0 16px;border:0;border-radius:10px;background:var(--akzent);color:var(--akzent-tinte);font-size:13.5px;font-weight:650;box-shadow:none;letter-spacing:0;text-transform:none}
@@ -223,6 +226,7 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   ${V} .lnwv-meta>.wchip${ANK("lnwv.vorlage")},${V} .lnwv-fehlt.rf-lnwv-periodizitaet,${V} .lnwv-p-kopf>.wchip{max-width:100%;white-space:normal;height:auto;min-height:24px;padding:4px 10px;line-height:1.3}
   ${V} .btn-prim,${V} .btn-ghost,${W}>.lnw-akte-fehlt .btn-prim{min-height:var(--tap)}
   ${V} ${ANK("lnw.pflicht-offen")}>.lnwv-warn-zeile,${V} ${ANK("lnw.pflicht-offen")} .lnwv-offen>li{padding:10px 14px}
+  ${V} ${ANK("lnw.pflicht-offen")} [data-testid="lnwv-quittiert"]>p,${V} ${ANK("lnw.pflicht-offen")}>p.lnwv-quelle{padding:12px 14px 8px}
 }
 
 /* == ANKER-css-seite-ln-navigation == 08.11.2026, CSS page par page avec le propriétaire (« corrige juste les défauts

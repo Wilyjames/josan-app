@@ -16,7 +16,7 @@ import { useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore } fr
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { hatRecht } from "../../../lib/rechte.js";
-import { besterPlanVorSendenAn } from "../../einsatzsteuerung/besterPlan/schalter.js";
+import { besterPlanVorSendenAn, merkWer } from "../../einsatzsteuerung/besterPlan/schalter.js";
 import { aktuellerLeser } from "../../v2/anschluss/sicht.js";
 import { autopilotBerichtAn } from "../../zwillingBericht/schalter.js";
 import { merkAus, merkSchreiben } from "../../zwillingNacht/merken.js";
@@ -47,7 +47,7 @@ export const TEILE = Object.freeze([
   } },
   { id: "nacht", vomPlan: true, an: () => nachtProbeAn() && siehtPlan(), async holen({ wer, uhr, weeks = null }) {
     const roh = await (await import("../../zwillingNacht/rechnen.js")).probeHolen({ weeks });
-    if (roh && roh.probe && roh.probe.gelesen) merkSchreiben(wer, merkAus(roh.probe, uhr()));   // la même case que la ligne de la Lage : jour, comptes, phrase, aucun nom
+    if (roh && roh.probe && roh.probe.gelesen) merkSchreiben(merkWer(wer), merkAus(roh.probe, uhr()));   // la même case que la ligne de la Lage : jour, comptes, phrase, aucun nom
     return roh;
   } },
 ]);
