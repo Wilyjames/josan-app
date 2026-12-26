@@ -155,3 +155,5 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - `katalog-bauen.mjs` exclut maintenant les mêmes fichiers « lohn* » que son essai.
 - Non joué : profils-1111/verw-c-sondes.rouge (demande SONDES_DIST).
 - Attend une main humaine : Funktionscode 275 de Mühlberg.
+- **98b46a72eb6**, au-dessus d'aadbef041fc : le 403 sur `arbeitsunfaelle_eigene` (prod, 26.12., 01:05). Un compte du bureau qui ouvre l'app du Mitarbeiter y est « mitarbeiter », son compte non ; le serveur juge le compte. L'app le sait maintenant (`kontoRolle`, `kontoOhneAkte`) et ne demande plus ; pareil pour l'état, les sondages et les rendez-vous du chat.
+- Question ouverte (droit, donc pas décidé ici) : une personne du bureau qui a sa fiche ne peut déclarer nulle part son propre Arbeitsunfall. Il faudrait que `arbeitsunfall_ich` accepte un compte du bureau lié à sa fiche.
