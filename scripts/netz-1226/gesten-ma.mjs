@@ -1,11 +1,11 @@
 // Die Gesten der Mitarbeiter-App : `bereit` füllt das Formular und gibt den letzten Druck zurück ; das Wort `h.wort` steht in der Eingabe und ist in der Basis zu finden.
 export const drole = "mitarbeiter", person = null;
 const D = "[role=dialog]", tag = (n) => { const d = new Date(Date.now() + n * 86400000); return d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); };
-const auf = async (h, ort, wort) => { await h.geh("/ma/profil"); await h.geh("/ma/" + ort); await h.tip(wort); await h.warte(500); };
+export const auf = async (h, ort, wort) => { await h.geh("/ma/profil"); await h.geh("/ma/" + ort); await h.tip(wort); await h.warte(500); };
 /** die Auswahl der App (JosanWahl) : Knopf, dann eine Zeile im Blatt */
 const waehle = async (h, wo, welche, n = 1) => { await wo.locator(".jw-knopf:visible").nth(welche).tap({ timeout: 5000 }); await h.warte(400); const z = h.p().locator(".jw-zeile:visible:not([disabled])"); await z.nth(n % (await z.count())).tap({ timeout: 5000 }); await h.warte(400); };
 /** ein neues Bild je Lauf : dieselbe Datei zweimal wäre für die App ein Doppel */
-const foto = async (h) => { const b64 = await h.p().evaluate((n) => { const c = document.createElement("canvas"); c.width = 320; c.height = 240; const x = c.getContext("2d"); x.fillStyle = `hsl(${(n * 47) % 360} 60% 60%)`; x.fillRect(0, 0, 320, 240); x.fillStyle = "#000"; x.font = "40px sans-serif"; x.fillText("Beleg " + n, 40, 120); return c.toDataURL("image/jpeg").split(",")[1]; }, h.i + Date.now() % 1000); return { name: `beleg-${h.i}.jpg`, mimeType: "image/jpeg", buffer: Buffer.from(b64, "base64") }; };
+export const foto = async (h) => { const b64 = await h.p().evaluate((n) => { const c = document.createElement("canvas"); c.width = 320; c.height = 240; const x = c.getContext("2d"); x.fillStyle = `hsl(${(n * 47) % 360} 60% 60%)`; x.fillRect(0, 0, 320, 240); x.fillStyle = "#000"; x.font = "40px sans-serif"; x.fillText("Beleg " + n, 40, 120); return c.toDataURL("image/jpeg").split(",")[1]; }, h.i + Date.now() % 1000); return { name: `beleg-${h.i}.jpg`, mimeType: "image/jpeg", buffer: Buffer.from(b64, "base64") }; };
 const PNG = (n) => ({ name: `foto-${n}.png`, mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64") }); export { PNG, tag };
 export const gesten = [
   { name: "urlaub", ort: "/ma/antr", bereit: async (h) => { await auf(h, "antr", "Urlaub"); const p = h.p(), d = p.locator(D).last(); await d.locator("input[type=date]").nth(0).fill(tag(60 + h.i * 7)); await d.locator("input[type=date]").nth(1).fill(tag(61 + h.i * 7)); await d.locator("textarea").first().fill(h.wort); return () => h.tip("Urlaub beantragen", D); } },
@@ -40,5 +40,5 @@ export const gesten = [
     spur: async (h) => { const n = {}; for (const r of (await h.b.db.query("select key, value::text w from public.app_state where key like 'state:ist%' or key like 'state:zeitbefunde%' or key like 'state:antraege%'")).rows) { const k = r.w.split(uhr(h)).length - 1; if (k) n[r.key] = k; } return n; } },
 ];
 /** eine Schicht dieser Woche im Plan öffnen */
-async function karte(h, n) { await h.geh("/ma/heute"); await h.geh("/ma/plan"); await h.p().locator('[data-anker="ma-plan-karte"]:visible').nth(n).tap({ timeout: 6000 }); await h.warte(900); }
+export async function karte(h, n) { await h.geh("/ma/heute"); await h.geh("/ma/plan"); await h.p().locator('[data-anker="ma-plan-karte"]:visible').nth(n).tap({ timeout: 6000 }); await h.warte(900); }
 function uhr(h) { return `15:${String(11 + h.i).padStart(2, "0")}`; }
