@@ -10807,7 +10807,7 @@
      "cible": "state:antraege (typ nachmeldung)"
     }
    ],
-   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:395)",
+   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:394)",
    "bouton": "Zur Prüfung senden",
    "declencheur": "clic",
    "suivants": [
@@ -10841,7 +10841,7 @@
      "cible": "state:antraege (typ reklamation, pièce jointe)"
     }
    ],
-   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:396)",
+   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:395)",
    "bouton": "Reklamation senden / Zeiten bestreiten",
    "declencheur": "clic",
    "suivants": [
@@ -10983,8 +10983,8 @@
     "src/modules/audit/components/NkRegister.jsx:273",
     "src/modules/audit/components/NkRegister.jsx:878",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:539",
-    "src/lib/audit/nichtkonformitaeten.js:611"
+    "src/lib/audit/nichtkonformitaeten.js:526",
+    "src/lib/audit/nichtkonformitaeten.js:598"
    ],
    "ecrit": [
     {
@@ -11000,7 +11000,7 @@
     "audit.nkSofortmassnahme"
    ],
    "profil": "qm",
-   "droit": "src/lib/roles.js:1661 (nichtkonformitaet_melden = ALLE_PROFILE) ; garde de porte src/lib/audit/nichtkonformitaeten.js:1145 ; bouton NkRegister.jsx:253 (NK_BEREICH.melden)",
+   "droit": "src/lib/roles.js:1661 (nichtkonformitaet_melden = ALLE_PROFILE) ; garde de porte src/lib/audit/nichtkonformitaeten.js:1132 ; bouton NkRegister.jsx:253 (NK_BEREICH.melden)",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -11010,19 +11010,19 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:617",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:604",
      "quoi": "nichtkonformitaet nk:<id>:<rolle> à teamleiter/chefin/qm/einsatzleiter (sauf l'auteur)",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:622",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:609",
      "quoi": "nichtkonformitaet_qm_neu (clé qm:nk_eigene_glocke)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:612",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:599",
      "quoi": "nichtkonformitaet_erfasst",
      "devrait": false
     }
@@ -11037,8 +11037,8 @@
     "src/modules/audit/components/MaAbweichungMelden.jsx:232",
     "src/modules/audit/components/MaAbweichungMelden.jsx:124",
     "src/modules/audit/components/MaAbweichungMelden.jsx:127",
-    "src/lib/audit/nichtkonformitaeten.js:586",
-    "src/lib/audit/nichtkonformitaeten.js:611"
+    "src/lib/audit/nichtkonformitaeten.js:573",
+    "src/lib/audit/nichtkonformitaeten.js:598"
    ],
    "ecrit": [
     {
@@ -11057,18 +11057,18 @@
     "audit.nkBewerten"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/lib/roles.js:1661 (nichtkonformitaet_melden = ALLE_PROFILE) ; drole 'mitarbeiter' passé à la porte MaAbweichungMelden.jsx:137, la torWache se tait devant ce mot (en-tête l.6-8) ; garde src/lib/audit/nichtkonformitaeten.js:1145",
+   "droit": "src/lib/roles.js:1661 (nichtkonformitaet_melden = ALLE_PROFILE) ; drole 'mitarbeiter' passé à la porte MaAbweichungMelden.jsx:137, la torWache se tait devant ce mot (en-tête l.6-8) ; garde src/lib/audit/nichtkonformitaeten.js:1132",
    "peutAussi": [],
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:617",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:604",
      "quoi": "nichtkonformitaet nk:<id> (ou nk-ergaenzt l.578) aux quatre destinataires",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:612",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:599",
      "quoi": "nichtkonformitaet_erfasst / nichtkonformitaet_ergaenzt (l.574)",
      "devrait": false
     }
@@ -11083,8 +11083,8 @@
     "src/modules/audit/components/NkRegister.jsx:457",
     "src/modules/audit/components/NkRegister.jsx:601",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:629",
-    "src/lib/audit/nichtkonformitaeten.js:1107"
+    "src/lib/audit/nichtkonformitaeten.js:616",
+    "src/lib/audit/nichtkonformitaeten.js:1094"
    ],
    "ecrit": [
     {
@@ -11110,13 +11110,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1108",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1095",
      "quoi": "spur de bewerten (aendern)",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:629",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:616",
      "quoi": "keine Glocke an die Einsatzleitung, wenn eine Abweichung als « wesentlich » eingestuft wird: die erwartete Maßnahme wird nicht angekündigt",
      "devrait": true
     }
@@ -11131,8 +11131,8 @@
     "src/modules/audit/components/NkRegister.jsx:463",
     "src/modules/audit/components/NkRegister.jsx:630",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:649",
-    "src/lib/audit/nichtkonformitaeten.js:1107"
+    "src/lib/audit/nichtkonformitaeten.js:636",
+    "src/lib/audit/nichtkonformitaeten.js:1094"
    ],
    "ecrit": [
     {
@@ -11147,7 +11147,7 @@
     "audit.nkMassnahmeHinzufuegen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme : master, chefin, teamleiter, qm, einsatzleiter) ; garde src/lib/audit/nichtkonformitaeten.js:1162",
+   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme : master, chefin, teamleiter, qm, einsatzleiter) ; garde src/lib/audit/nichtkonformitaeten.js:1149",
    "peutAussi": [
     "qm",
     "teamleiter",
@@ -11157,13 +11157,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:663",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:650",
      "quoi": "nichtkonformitaet nk-sofort:<id>",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1108",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1095",
      "quoi": "spur sofortmassnahme",
      "devrait": false
     }
@@ -11178,8 +11178,8 @@
     "src/modules/audit/components/NkRegister.jsx:469",
     "src/modules/audit/components/NkRegister.jsx:643",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:676",
-    "src/lib/audit/nichtkonformitaeten.js:1107"
+    "src/lib/audit/nichtkonformitaeten.js:663",
+    "src/lib/audit/nichtkonformitaeten.js:1094"
    ],
    "ecrit": [
     {
@@ -11203,7 +11203,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:693",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:680",
      "quoi": "nichtkonformitaet nk-ursache:<id>",
      "devrait": false
     }
@@ -11218,8 +11218,8 @@
     "src/modules/audit/components/NkRegister.jsx:481",
     "src/modules/audit/components/NkRegister.jsx:666",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:704",
-    "src/lib/audit/nichtkonformitaeten.js:1107"
+    "src/lib/audit/nichtkonformitaeten.js:691",
+    "src/lib/audit/nichtkonformitaeten.js:1094"
    ],
    "ecrit": [
     {
@@ -11235,7 +11235,7 @@
     "audit.nkMassnahmeZurueckziehen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1163",
+   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1150",
    "peutAussi": [
     "qm",
     "teamleiter",
@@ -11245,7 +11245,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:745",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:732",
      "quoi": "nichtkonformitaet nk-massnahme:<id>:<mid>",
      "devrait": false
     }
@@ -11260,7 +11260,7 @@
     "src/modules/audit/components/NkRegister.jsx:417",
     "src/modules/audit/components/NkRegister.jsx:761",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:778"
+    "src/lib/audit/nichtkonformitaeten.js:765"
    ],
    "ecrit": [
     {
@@ -11275,7 +11275,7 @@
     "audit.nkMassnahmeHinzufuegen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1164",
+   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1151",
    "peutAussi": [
     "qm",
     "teamleiter",
@@ -11285,7 +11285,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1108",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1095",
      "quoi": "spur massnahmeZurueckziehen",
      "devrait": false
     }
@@ -11300,7 +11300,7 @@
     "src/modules/audit/components/NkRegister.jsx:411",
     "src/modules/audit/components/NkRegister.jsx:745",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:812"
+    "src/lib/audit/nichtkonformitaeten.js:799"
    ],
    "ecrit": [
     {
@@ -11315,7 +11315,7 @@
     "audit.nkWirksamkeitPruefen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1165",
+   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1152",
    "peutAussi": [
     "qm",
     "teamleiter",
@@ -11325,7 +11325,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:849",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:836",
      "quoi": "nichtkonformitaet nk-korrektur:<id>:<mid>",
      "devrait": false
     }
@@ -11340,7 +11340,7 @@
     "src/modules/audit/components/NkRegister.jsx:498",
     "src/modules/audit/components/NkRegister.jsx:774",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:862"
+    "src/lib/audit/nichtkonformitaeten.js:849"
    ],
    "ecrit": [
     {
@@ -11365,7 +11365,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:898",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:885",
      "quoi": "nichtkonformitaet nk-wirksam:<id>:<am>",
      "devrait": false
     }
@@ -11380,7 +11380,7 @@
     "src/modules/audit/components/NkRegister.jsx:475",
     "src/modules/audit/components/NkRegister.jsx:710",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:916"
+    "src/lib/audit/nichtkonformitaeten.js:903"
    ],
    "ecrit": [
     {
@@ -11405,7 +11405,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:952",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:939",
      "quoi": "nichtkonformitaet nk-erklaerung:<eid> an ma:<maId>",
      "devrait": false
     }
@@ -11420,7 +11420,7 @@
     "src/modules/audit/components/NkRegister.jsx:445",
     "src/modules/audit/components/NkRegister.jsx:733",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:969"
+    "src/lib/audit/nichtkonformitaeten.js:956"
    ],
    "ecrit": [
     {
@@ -11442,7 +11442,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:985",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:972",
      "quoi": "retrait de la cloche nk-erklaerung:<eid>",
      "devrait": false
     }
@@ -11456,7 +11456,7 @@
    "appels": [
     "src/modules/audit/components/MaNkErklaerungen.jsx:88",
     "src/modules/audit/components/MaNkErklaerungen.jsx:57",
-    "src/lib/audit/nichtkonformitaeten.js:994"
+    "src/lib/audit/nichtkonformitaeten.js:981"
    ],
    "ecrit": [
     {
@@ -11471,18 +11471,18 @@
     "audit.nkUrsacheFesthalten"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/lib/audit/nichtkonformitaeten.js:1149 (erklaerungAbgeben sous nichtkonformitaet_melden) + darfErklaerungAbgeben sur la personne de session src/lib/audit/nichtkonformitaeten.js:1004",
+   "droit": "src/lib/audit/nichtkonformitaeten.js:1136 (erklaerungAbgeben sous nichtkonformitaet_melden) + darfErklaerungAbgeben sur la personne de session src/lib/audit/nichtkonformitaeten.js:991",
    "peutAussi": [],
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1014",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1001",
      "quoi": "nichtkonformitaet nk-erklaerung-antwort:<eid>",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:996",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:983",
      "quoi": "retrait « Deine Erklärung ist gefragt » sous qm:erklaerung_glocke_faellt_1121",
      "devrait": false
     }
@@ -11497,7 +11497,7 @@
     "src/modules/audit/components/NkRegister.jsx:516",
     "src/modules/audit/components/NkRegister.jsx:804",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:1026"
+    "src/lib/audit/nichtkonformitaeten.js:1013"
    ],
    "ecrit": [
     {
@@ -11512,7 +11512,7 @@
     "audit.nkWiedereroeffnen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1683 (nichtkonformitaet_abschluss : master, chefin, teamleiter) ; garde src/lib/audit/nichtkonformitaeten.js:1166",
+   "droit": "src/lib/roles.js:1683 (nichtkonformitaet_abschluss : master, chefin, teamleiter) ; garde src/lib/audit/nichtkonformitaeten.js:1153",
    "peutAussi": [
     "chefin",
     "master"
@@ -11520,13 +11520,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1027",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1014",
      "quoi": "nk-abschluss-ma:<NK> au signaleur (nkAbschlussMaNach, clé audit:nk_abschluss_ma)",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1044",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1031",
      "quoi": "keine Glocke an QM, der geprüft hat: der Abschluss wird ihm nicht gemeldet",
      "devrait": true
     }
@@ -11541,7 +11541,7 @@
     "src/modules/audit/components/NkRegister.jsx:520",
     "src/modules/audit/components/NkRegister.jsx:829",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:1055"
+    "src/lib/audit/nichtkonformitaeten.js:1042"
    ],
    "ecrit": [
     {
@@ -11556,7 +11556,7 @@
     "audit.nkWirksamkeitPruefen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1683 (nichtkonformitaet_abschluss) ; garde src/lib/audit/nichtkonformitaeten.js:1167",
+   "droit": "src/lib/roles.js:1683 (nichtkonformitaet_abschluss) ; garde src/lib/audit/nichtkonformitaeten.js:1154",
    "peutAussi": [
     "chefin",
     "master"
@@ -11564,13 +11564,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1074",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1061",
      "quoi": "nichtkonformitaet_wiedereroeffnet",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1072",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1059",
      "quoi": "keine Glocke an QM oder Einsatzleitung: die wieder geöffnete Akte wartet auf eine neue Prüfung, ohne dass jemand benachrichtigt wird",
      "devrait": true
     }
@@ -11920,13 +11920,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:617",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:604",
      "quoi": "nichtkonformitaet nk:<id> (saisie d'origine audit)",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:745",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:732",
      "quoi": "nk-massnahme:<id>:<mid>",
      "devrait": false
     }
@@ -11940,7 +11940,7 @@
    "appels": [
     "src/modules/audit/components/AuditParcours.jsx:606",
     "src/modules/audit/components/AuditParcours.jsx:231",
-    "src/lib/audit/nichtkonformitaeten.js:812"
+    "src/lib/audit/nichtkonformitaeten.js:799"
    ],
    "ecrit": [
     {
@@ -11963,7 +11963,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:849",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:836",
      "quoi": "nk-korrektur:<id>:<mid>",
      "devrait": false
     }
@@ -11977,7 +11977,7 @@
    "appels": [
     "src/modules/audit/components/AuditParcours.jsx:644",
     "src/modules/audit/components/AuditParcours.jsx:237",
-    "src/lib/audit/nichtkonformitaeten.js:862"
+    "src/lib/audit/nichtkonformitaeten.js:849"
    ],
    "ecrit": [
     {
@@ -11999,7 +11999,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:898",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:885",
      "quoi": "nk-wirksam:<id>:<am>",
      "devrait": false
     }
@@ -12022,7 +12022,7 @@
      "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
     }
    ],
-   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:906)",
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:900)",
    "bouton": "Assistent KI: an / aus",
    "declencheur": "clic",
    "suivants": [],
@@ -12091,7 +12091,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:812) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:806) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -12626,9 +12626,9 @@
    "id": "assistent.entwurfVorbereiten",
    "titre_de": "Auftrag als Entwurf vorbereiten (wartet auf Ja)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:602",
-    "src/modules/assistent/components/AssistentFrage.jsx:602",
-    "src/modules/assistent/components/AssistentFrage.jsx:602",
+    "src/modules/assistent/components/AssistentFrage.jsx:600",
+    "src/modules/assistent/components/AssistentFrage.jsx:600",
+    "src/modules/assistent/components/AssistentFrage.jsx:600",
     "src/modules/assistent/handeln.js:95",
     "src/modules/assistent/handeln.js:197"
    ],
@@ -12668,7 +12668,7 @@
    "id": "assistent.befehlAblehnen",
    "titre_de": "Auftrag ablehnen (Nein)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:676",
+    "src/modules/assistent/components/AssistentFrage.jsx:670",
     "src/modules/assistent/handeln.js:203"
    ],
    "ecrit": [
@@ -12717,8 +12717,8 @@
    "id": "assistent.auftragAusfuehren",
    "titre_de": "Auftrag nach Ja ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:668",
-    "src/modules/assistent/components/AssistentFrage.jsx:670",
+    "src/modules/assistent/components/AssistentFrage.jsx:662",
+    "src/modules/assistent/components/AssistentFrage.jsx:664",
     "src/modules/assistent/handeln.js:281",
     "src/lib/assistent/auftragLauf.js:224"
    ],
@@ -12809,7 +12809,7 @@
    "id": "assistent.auftragZuruecknehmen",
    "titre_de": "Ausgeführten Auftrag rückgängig machen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:681",
+    "src/modules/assistent/components/AssistentFrage.jsx:675",
     "src/modules/assistent/vollHandelnTueren.js:85",
     "src/lib/assistent/auftragLauf.js:328"
    ],
@@ -12838,7 +12838,7 @@
    "appels": [
     "src/modules/assistent/vollHandelnTueren.js:77",
     "src/modules/assistent/vollHandelnTueren.js:94",
-    "src/modules/assistent/components/AssistentFrage.jsx:825"
+    "src/modules/assistent/components/AssistentFrage.jsx:819"
    ],
    "ecrit": [
     {
@@ -12873,7 +12873,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:808",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:802",
      "quoi": "meldung du relais (porte sende)",
      "devrait": false
     },
@@ -12889,8 +12889,8 @@
    "id": "assistent.relaisSenden",
    "titre_de": "Frage an den zuständigen Profil weitergeben (Relais)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:812",
-    "src/modules/assistent/components/AssistentFrage.jsx:812",
+    "src/modules/assistent/components/AssistentFrage.jsx:806",
+    "src/modules/assistent/components/AssistentFrage.jsx:806",
     "src/modules/smart/relaisRepository.js:42"
    ],
    "ecrit": [
@@ -12946,7 +12946,7 @@
    "id": "assistent.gesteAusfuehren",
    "titre_de": "Vorgeschlagene Geste ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:829",
+    "src/modules/assistent/components/AssistentFrage.jsx:823",
     "src/lib/assistent/geste.js:74",
     "src/lib/assistent/geste.js:84"
    ],
@@ -12985,8 +12985,8 @@
    "id": "assistent.auftragAnnehmen",
    "titre_de": "Auftrag aus der Liste annehmen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:844",
-    "src/modules/assistent/components/AssistentFrage.jsx:849"
+    "src/modules/assistent/components/AssistentFrage.jsx:838",
+    "src/modules/assistent/components/AssistentFrage.jsx:843"
    ],
    "ecrit": [
     {
@@ -13027,7 +13027,7 @@
    "id": "assistent.auftragVerwerfen",
    "titre_de": "Auftrag aus der Liste verwerfen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:858"
+    "src/modules/assistent/components/AssistentFrage.jsx:852"
    ],
    "ecrit": [
     {
@@ -13066,8 +13066,8 @@
    "id": "assistent.dauerauftragAnlegen",
    "titre_de": "Dauerauftrag anlegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:713",
-    "src/modules/assistent/components/AssistentFrage.jsx:715"
+    "src/modules/assistent/components/AssistentFrage.jsx:707",
+    "src/modules/assistent/components/AssistentFrage.jsx:709"
    ],
    "ecrit": [
     {
@@ -13103,7 +13103,7 @@
    "id": "assistent.dauerauftragStand",
    "titre_de": "Dauerauftrag pausieren, fortsetzen oder beenden",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:723"
+    "src/modules/assistent/components/AssistentFrage.jsx:717"
    ],
    "ecrit": [
     {
@@ -13139,9 +13139,9 @@
    "id": "assistent.dauerauftragGetan",
    "titre_de": "Dauerauftrag-Termin als erledigt buchen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:660",
-    "src/modules/assistent/components/AssistentFrage.jsx:606",
-    "src/modules/assistent/components/AssistentFrage.jsx:672"
+    "src/modules/assistent/components/AssistentFrage.jsx:654",
+    "src/modules/assistent/components/AssistentFrage.jsx:604",
+    "src/modules/assistent/components/AssistentFrage.jsx:666"
    ],
    "ecrit": [
     {
@@ -13266,8 +13266,8 @@
    "id": "assistent.rueckmeldungGeben",
    "titre_de": "Antwort als hilfreich / nicht hilfreich bewerten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:872",
-    "src/modules/assistent/components/AssistentFrage.jsx:872",
+    "src/modules/assistent/components/AssistentFrage.jsx:866",
+    "src/modules/assistent/components/AssistentFrage.jsx:866",
     "src/modules/assistent/lernenRepository.js:29",
     "src/modules/assistent/lernenRepository.js:68"
    ],
@@ -13310,7 +13310,7 @@
    "id": "assistent.lernenZuruecksetzen",
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:875",
+    "src/modules/assistent/components/AssistentFrage.jsx:869",
     "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
@@ -28708,7 +28708,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA a travaillé un jour absent du plan",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:395"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:394"
    },
    "erkennung": {
     "heute": null,
@@ -28777,7 +28777,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA conteste une ligne de ses heures",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:396"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:395"
    },
    "erkennung": {
     "heute": null,
@@ -29004,17 +29004,17 @@
     {
      "art": "glocke",
      "typ": "nichtkonformitaet nk:<id>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:617",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:604",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "nichtkonformitaet_erfasst",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:612",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:599",
      "soll": false
     }
    ],
-   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:611), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1681)",
+   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1681)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29042,7 +29042,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "plan du jour baustelleDesTages (src/modules/audit/maMeldung.js:21) + dossiers ouverts du même fait (src/lib/audit/nichtkonformitaeten.js:568)",
+      "daten": "plan du jour baustelleDesTages (src/modules/audit/maMeldung.js:21) + dossiers ouverts du même fait (src/lib/audit/nichtkonformitaeten.js:555)",
       "schwelle": "le Mitarbeiter tape le fait ; le jumeau préremplit le chantier et range un doublon en Ergänzung",
       "sichtbar": "toast « Abweichung gemeldet » + liste « Gemeldet » (MaAbweichungMelden.jsx:247)",
       "zurueck": "fehlt (aucun retrait de Meldung)"
@@ -29071,7 +29071,7 @@
    "ereignis": {
     "art": "db",
     "quoi": "state:nichtkonformitaeten insert (erfassen)",
-    "ou": "src/lib/audit/nichtkonformitaeten.js:611"
+    "ou": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "erkennung": {
     "heute": "src/lib/entscheidungen.js:1681 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
@@ -29081,29 +29081,29 @@
     {
      "art": "verlauf",
      "typ": "spur bewerten/ursache",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1108",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1095",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "nk-ursache:<id>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:693",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:680",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "nk-erklaerung:<eid> an ma:<maId>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:952",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:939",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "évaluation faite → Einsatzleitung (aucune cloche dans bewerten)",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:629",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:616",
      "soll": true
     }
    ],
-   "endSignal": "bewertung + ursache écrites (src/lib/audit/nichtkonformitaeten.js:1107) ; fehlendeSchritte passe à massnahmen",
+   "endSignal": "bewertung + ursache écrites (src/lib/audit/nichtkonformitaeten.js:1094) ; fehlendeSchritte passe à massnahmen",
    "domaene": "terrain",
    "regler": {
     "wo": [
@@ -29165,7 +29165,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1188)",
+      "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1175)",
       "schwelle": "proposer schwere/wesentlich ; l'acte reste humain au-delà du niveau 3",
       "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1681) + Verlauf",
       "zurueck": "fehlt (une nouvelle évaluation réécrit, aucun retour daté)"
@@ -29198,7 +29198,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "ursache existante et erklaerungen du dossier (src/lib/audit/nichtkonformitaeten.js:676)",
+      "daten": "ursache existante et erklaerungen du dossier (src/lib/audit/nichtkonformitaeten.js:663)",
       "schwelle": "dossier évalué sans analyse ; une Erklärung répondue complète l'analyse",
       "sichtbar": "cloche nk-ursache (nichtkonformitaeten.js:680)",
       "zurueck": "réécriture : le panneau repart des Warum écrits (NkRegister.jsx:918)"
@@ -29227,7 +29227,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "cloche nk:<id> / nk-massnahme:<id>:<mid> reçue par l'Einsatzleitung",
-    "ou": "src/lib/audit/nichtkonformitaeten.js:617"
+    "ou": "src/lib/audit/nichtkonformitaeten.js:604"
    },
    "erkennung": {
     "heute": "src/lib/entscheidungen.js:829 (règle nk_frist_ueberschritten — mais besitzer qm)",
@@ -29237,23 +29237,23 @@
     {
      "art": "glocke",
      "typ": "nk-sofort:<id>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:663",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:650",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "nk-massnahme:<id>:<mid>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:745",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:732",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "nk-korrektur:<id>:<mid>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:849",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:836",
      "soll": false
     }
    ],
-   "endSignal": "massnahme.gemeldetAm écrit (korrekturMelden src/lib/audit/nichtkonformitaeten.js:812) → règle nk_wirksamkeit_offen (src/lib/entscheidungen.js:821)",
+   "endSignal": "massnahme.gemeldetAm écrit (korrekturMelden src/lib/audit/nichtkonformitaeten.js:799) → règle nk_wirksamkeit_offen (src/lib/entscheidungen.js:821)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29262,7 +29262,7 @@
    "kette": "la vérification QM démarre par la règle nk_wirksamkeit_offen (entscheidungen.js:818), sans niveau",
    "schutz": [
     {
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1162",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1149",
      "plafond": "garde-fou 2",
      "quoi": "les quatre portes de mesure sous nichtkonformitaet_massnahme"
     }
@@ -29318,10 +29318,10 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "ursache, schwere et annuaire (src/lib/audit/nichtkonformitaeten.js:704)",
+      "daten": "ursache, schwere et annuaire (src/lib/audit/nichtkonformitaeten.js:691)",
       "schwelle": "dossier évalué et analysé sans mesure vivante",
       "sichtbar": "cloche nk-massnahme (nichtkonformitaeten.js:732)",
-      "zurueck": "massnahmeZurueckziehen avec grund (src/lib/audit/nichtkonformitaeten.js:778)"
+      "zurueck": "massnahmeZurueckziehen avec grund (src/lib/audit/nichtkonformitaeten.js:765)"
      },
      "stufen": {
       "1": "signaler « Maßnahmen fehlen »",
@@ -29345,7 +29345,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "mesure ouverte et sa Frist (src/lib/audit/nichtkonformitaeten.js:812) ; preuve terrain (Durchführung, Kontrolle)",
+      "daten": "mesure ouverte et sa Frist (src/lib/audit/nichtkonformitaeten.js:799) ; preuve terrain (Durchführung, Kontrolle)",
       "schwelle": "Frist échue sans déclaration → rappel ; preuve terrain trouvée → déclaration proposée",
       "sichtbar": "cloche nk-korrektur (nichtkonformitaeten.js:836)",
       "zurueck": "fehlt (une déclaration ne se retire pas ; la Wirksamkeit « Nein » rouvre le cycle)"
@@ -29374,7 +29374,7 @@
    "ereignis": {
     "art": "db",
     "quoi": "state:nichtkonformitaeten massnahme.gemeldetAm (toutes les mesures déclarées)",
-    "ou": "src/lib/audit/nichtkonformitaeten.js:812"
+    "ou": "src/lib/audit/nichtkonformitaeten.js:799"
    },
    "erkennung": {
     "heute": "src/lib/entscheidungen.js:821 (règle nk_wirksamkeit_offen)",
@@ -29384,11 +29384,11 @@
     {
      "art": "glocke",
      "typ": "nk-wirksam:<id>:<am>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:898",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:885",
      "soll": false
     }
    ],
-   "endSignal": "wirksamkeit écrite (src/lib/audit/nichtkonformitaeten.js:862) ; « Ja » ouvre la clôture, « Nein » relance une mesure",
+   "endSignal": "wirksamkeit écrite (src/lib/audit/nichtkonformitaeten.js:849) ; « Ja » ouvre la clôture, « Nein » relance une mesure",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29397,7 +29397,7 @@
    "kette": "la clôture (teamleiter) n'est démarrée par rien : aucune règle ne la signale",
    "schutz": [
     {
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1032",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1019",
      "plafond": "garde-fou 2",
      "quoi": "pas de clôture sans Wirksamkeit vérifiée et confirmée"
     }
@@ -29449,7 +29449,7 @@
    "ereignis": {
     "art": "db",
     "quoi": "state:nichtkonformitaeten wirksamkeit.wirksam = true",
-    "ou": "src/lib/audit/nichtkonformitaeten.js:862"
+    "ou": "src/lib/audit/nichtkonformitaeten.js:849"
    },
    "erkennung": {
     "heute": null,
@@ -29459,23 +29459,23 @@
     {
      "art": "glocke",
      "typ": "nk-abschluss-ma:<NK> (clé audit:nk_abschluss_ma)",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1027",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1014",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "nichtkonformitaet_wiedereroeffnet",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1074",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1061",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "dossier rouvert → QM",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1072",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1059",
      "soll": true
     }
    ],
-   "endSignal": "abschluss écrit (src/lib/audit/nichtkonformitaeten.js:1045) ; le maillon « abweichungen » de la Mappe passe à vorhanden (src/modules/audit/mappeQuellen.js:173)",
+   "endSignal": "abschluss écrit (src/lib/audit/nichtkonformitaeten.js:1032) ; le maillon « abweichungen » de la Mappe passe à vorhanden (src/modules/audit/mappeQuellen.js:173)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29484,12 +29484,12 @@
    "kette": "fin de chaîne ; une réouverture renvoie au QM sans signal",
    "schutz": [
     {
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1166",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1153",
      "plafond": "garde-fou 2",
      "quoi": "clore/rouvrir : master, chefin, teamleiter — jamais le QM"
     },
     {
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1042",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1029",
      "plafond": "garde-fou 2",
      "quoi": "clôture sans étape R13 seulement avec Ausnahme motivée"
     }
@@ -29515,7 +29515,7 @@
       "daten": "wirksamkeit et nkSchritteVorAbschluss (src/lib/audit/nichtkonformitaeten.js:276)",
       "schwelle": "Wirksamkeit confirmée et aucune étape R13 manquante",
       "sichtbar": "Verlauf nichtkonformitaet_geschlossen + cloche au signaleur (l.1014)",
-      "zurueck": "wiedereroeffnen avec grund (src/lib/audit/nichtkonformitaeten.js:1055)"
+      "zurueck": "wiedereroeffnen avec grund (src/lib/audit/nichtkonformitaeten.js:1042)"
      },
      "stufen": {
       "1": "signaler au Teamleiter le dossier prêt à clore",
@@ -29539,10 +29539,10 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "dossiers clos + nouvelles Meldungen du même fait (src/lib/audit/nichtkonformitaeten.js:568)",
+      "daten": "dossiers clos + nouvelles Meldungen du même fait (src/lib/audit/nichtkonformitaeten.js:555)",
       "schwelle": "récidive : Meldung sur un dossier clos du même titre/chantier",
       "sichtbar": "Verlauf nichtkonformitaet_wiedereroeffnet (l.1061)",
-      "zurueck": "schliessen à nouveau (src/lib/audit/nichtkonformitaeten.js:1026)"
+      "zurueck": "schliessen à nouveau (src/lib/audit/nichtkonformitaeten.js:1013)"
      },
      "stufen": {
       "1": "signaler la récidive",
@@ -29568,7 +29568,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "cloche nk-erklaerung:<eid> an ma:<maId>",
-    "ou": "src/lib/audit/nichtkonformitaeten.js:952"
+    "ou": "src/lib/audit/nichtkonformitaeten.js:939"
    },
    "erkennung": {
     "heute": "src/modules/audit/components/MaNkErklaerungen.jsx:31 (erklaerungenFuer, carte « Deine Erklärung ist gefragt »)",
@@ -29578,11 +29578,11 @@
     {
      "art": "glocke",
      "typ": "nk-erklaerung-antwort:<eid>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1014",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1001",
      "soll": false
     }
    ],
-   "endSignal": "erklaerung.antwortAm écrit (src/lib/audit/nichtkonformitaeten.js:1008)",
+   "endSignal": "erklaerung.antwortAm écrit (src/lib/audit/nichtkonformitaeten.js:995)",
    "domaene": "terrain",
    "regler": {
     "wo": [
@@ -29593,7 +29593,7 @@
    "kette": "la réponse revient au QM par la cloche nk-erklaerung-antwort, sans niveau",
    "schutz": [
     {
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1004",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:991",
      "plafond": "garde-fou 1",
      "quoi": "seule la personne interrogée (session) répond"
     }
@@ -29741,7 +29741,7 @@
     {
      "art": "glocke",
      "typ": "nk:<id> / nk-massnahme (corrections assignées)",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:745",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:732",
      "soll": false
     }
    ],
@@ -29882,7 +29882,7 @@
       "daten": "luecken(ketten) et korrekturFuer (src/modules/audit/parcours.js:203)",
       "schwelle": "lacune « fehlt » sans correction",
       "sichtbar": "cloches nk / nk-massnahme",
-      "zurueck": "massnahmeZurueckziehen au registre (src/lib/audit/nichtkonformitaeten.js:778)"
+      "zurueck": "massnahmeZurueckziehen au registre (src/lib/audit/nichtkonformitaeten.js:765)"
      },
      "stufen": {
       "1": "montrer les lacunes sans correction",
@@ -30402,10 +30402,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:812"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:806"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:812 (écrit avec l'envoi de la cloche)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:806 (écrit avec l'envoi de la cloche)",
     "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
    },
    "signal_aus": [
@@ -30441,7 +30441,7 @@
      "profil": "einsatzleiter",
      "ecran": "AssistentFrage › Relais",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:812",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:806",
      "stufen": {
       "1": "écrire le relais avec la cloche (fait)",
       "2": "proposer le profil cible",
@@ -30450,7 +30450,7 @@
       "5": "apprendre qui répond à quoi"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:812 (automatique avec l'envoi)",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:806 (automatique avec l'envoi)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -30685,7 +30685,7 @@
       ]
      ],
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:602 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:600 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
      "stufen": {
       "1": "Ligne « wartet auf Ja » dans la Lage/Kompass (wartendeEntwuerfe)",
       "2": "Brouillon préparé, l'écran du geste ouvert seulement (niveau de la ligne < requis)",
@@ -30728,7 +30728,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:79",
       "2": "src/lib/assistent/wissen/vollHandeln.js:162",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:668",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:662",
       "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:155)",
       "5": "Regler ohne Wirkung — jaMessen écrit la mesure mais ne règle aucun niveau (vollHandelnTueren.js:16)"
      }
@@ -30755,7 +30755,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftragKarte.jsx:139",
       "2": "src/modules/assistent/components/AuftragKarte.jsx:141",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:681",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:675",
       "4": "Regler ohne Wirkung — aucun retour automatique ; seul l'écran est remis (planBestaetigt.js:144)",
       "5": "Regler ohne Wirkung — la mesure korrigiert n'abaisse aucun niveau"
      }
@@ -30771,10 +30771,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:572"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:570"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:572 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:570 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
     "brancher": "Faire produire l'ordre par le jumeau sur un fait (file zwilling_fakten / Lage) : zustandLesen → auftragAusSatz → entwurfMerken, sans phrase"
    },
    "signal_aus": [
@@ -30932,7 +30932,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/zustaendig.js:95",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:339",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:808",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:802",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucune lecture des réponses pour régler le relais"
      }
@@ -30945,17 +30945,17 @@
    "ereignis": {
     "art": "signal",
     "quoi": "refus de droit dans une réponse de Wily",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:791"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:785"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:789 (relaisFuer au rendu de la réponse)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:783 (relaisFuer au rendu de la réponse)",
     "brancher": null
    },
    "signal_aus": [
     {
      "art": "glocke",
      "typ": "meldung relais (porte sende)",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:808",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:802",
      "soll": false
     },
     {
@@ -31011,7 +31011,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AssistentFrage.jsx:348",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:351",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:829",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:823",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucun apprentissage des gestes"
      }
@@ -31089,7 +31089,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:65",
       "2": "src/modules/assistent/components/AuftraegeListe.jsx:98",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:844",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:838",
       "4": "Regler ohne Wirkung — aucun délai ne déclenche l'exécution",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31154,7 +31154,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:112",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:132",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:715",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:709",
       "4": "Regler ohne Wirkung — aucune création automatique",
       "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
      }
@@ -31164,7 +31164,7 @@
      "profil": "einsatzleiter",
      "ecran": "Wily › Heute → fil",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:660 (dauerGetan appelé après le oui l.532 ou le non l.535)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:654 (dauerGetan appelé après le oui l.532 ou le non l.535)",
      "stufen": {
       "1": "« fällig seit » dans Heute",
       "2": "« Jetzt vorbereiten »",
@@ -31175,7 +31175,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:102",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:105",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:929",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:923",
       "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31341,7 +31341,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/RueckmeldungLeiste.jsx:52",
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:863",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:857",
       "4": "Regler ohne Wirkung — aucun avis implicite",
       "5": "src/modules/assistent/lernenRepository.js:89"
      }
@@ -31366,9 +31366,9 @@
       "5": "Oublier les refus anciens"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:1099",
-      "2": "src/modules/assistent/components/AssistentFrage.jsx:1104",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:875",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:1091",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:1096",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:869",
       "4": "Regler ohne Wirkung — aucune remise automatique",
       "5": "Regler ohne Wirkung — aucun oubli dans le temps"
      }
@@ -31379,10 +31379,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "réponse affichée sous une question",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:1040"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:1032"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:1040 (zeigtRueckmeldung)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:1032 (zeigtRueckmeldung)",
     "brancher": null
    },
    "signal_aus": [
@@ -35753,7 +35753,7 @@
   {
    "id": "assistent.verlaufMerken",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:644"
+    "src/modules/assistent/components/AssistentFrage.jsx:642"
    ],
    "raison": "Historique des questions sur l'appareil (gedaechtnis.js ; sur le compte sous josan.gedaechtnis) : mémoire d'affichage, pas un geste métier.",
    "lot": "assistent"
@@ -35761,7 +35761,7 @@
   {
    "id": "assistent.favoritUmschalten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:880"
+    "src/modules/assistent/components/AssistentFrage.jsx:874"
    ],
    "raison": "Favori d'une question (étoile), préférence de l'appareil.",
    "lot": "assistent"
@@ -35769,7 +35769,7 @@
   {
    "id": "assistent.verlaufLeeren",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:961"
+    "src/modules/assistent/components/AssistentFrage.jsx:955"
    ],
    "raison": "Effacer l'historique de l'appareil : préférence locale.",
    "lot": "assistent"
@@ -35777,7 +35777,7 @@
   {
    "id": "assistent.diktatErlauben",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:781",
+    "src/modules/assistent/components/AssistentFrage.jsx:775",
     "src/modules/assistent/stimme.js:47"
    ],
    "raison": "Accord du micro stocké en localStorage (josan:assistent:stimme) : préférence de l'appareil.",
@@ -35786,7 +35786,7 @@
   {
    "id": "assistent.planSatzAblegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:965"
+    "src/modules/assistent/components/AssistentFrage.jsx:959"
    ],
    "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:28) ; rien n'est écrit au plan.",
    "lot": "assistent"
@@ -50409,7 +50409,7 @@
    "lot": "antraege"
   },
   {
-   "ou": "src/lib/audit/nichtkonformitaeten.js:1166",
+   "ou": "src/lib/audit/nichtkonformitaeten.js:1153",
    "plafond": "garde-fou 2",
    "quoi": "clore/rouvrir une NK : master, chefin, teamleiter ; le QM ne clôt pas",
    "lot": "smartAudit"

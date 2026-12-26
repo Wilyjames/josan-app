@@ -1853,7 +1853,7 @@
      "cible": "state:antraege (typ nachmeldung)"
     }
    ],
-   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:395)",
+   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:394)",
    "bouton": "Zur Prüfung senden",
    "declencheur": "clic",
    "suivants": [
@@ -1886,7 +1886,7 @@
      "cible": "state:antraege (typ reklamation, pièce jointe)"
     }
    ],
-   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:396)",
+   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:395)",
    "bouton": "Reklamation senden / Zeiten bestreiten",
    "declencheur": "clic",
    "suivants": [
@@ -3216,7 +3216,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA a travaillé un jour absent du plan",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:395"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:394"
    },
    "erkennung": {
     "heute": null,
@@ -3284,7 +3284,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA conteste une ligne de ses heures",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:396"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:395"
    },
    "erkennung": {
     "heute": null,

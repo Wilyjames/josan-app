@@ -11196,7 +11196,7 @@
    "id": "dispoteam.checkinKorrekturUebernehmen",
    "titre_de": "Check-in-Korrektur übernehmen (Prüfer)",
    "appels": [
-    "src/modules/dispoteam/komm/PostfachAktionen.jsx:83",
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx:82",
     "src/modules/dispoteam/komm/checkinKorrekturGlocke.js:62",
     "src/modules/dispoteam/komm/postfachAktionen.js:30",
     "src/modules/dispoteam/komm/postfachAktionen.js:89"
@@ -11207,7 +11207,7 @@
      "cible": "team_checkin_pruefung_entscheiden (uebernommen)"
     }
    ],
-   "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:78",
+   "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:77",
    "profil": "verwaltung",
    "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:222 (Prüfer : schreiben.verwaltung ou lohn.write ; jamais l'auteur)",
    "peutAussi": [
@@ -11233,7 +11233,7 @@
    "id": "dispoteam.checkinKorrekturVerwerfen",
    "titre_de": "Check-in-Korrektur verwerfen (Prüfer)",
    "appels": [
-    "src/modules/dispoteam/komm/PostfachAktionen.jsx:82",
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx:81",
     "src/modules/dispoteam/komm/postfachAktionen.js:30",
     "src/modules/dispoteam/komm/postfachAktionen.js:89"
    ],
@@ -11243,7 +11243,7 @@
      "cible": "team_checkin_pruefung_entscheiden (verworfen)"
     }
    ],
-   "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:78",
+   "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:77",
    "profil": "verwaltung",
    "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:222 (Prüfer : schreiben.verwaltung ou lohn.write ; jamais l'auteur)",
    "peutAussi": [
@@ -11280,7 +11280,7 @@
      "cible": "team_schulung_zuweisen"
     }
    ],
-   "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:85",
+   "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:84",
    "profil": "verwaltung",
    "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:658 (schulungen.write ; vue schulungen src/lib/roles.js:339)",
    "peutAussi": [
@@ -11298,7 +11298,7 @@
    "id": "dispoteam.schulungArchivieren",
    "titre_de": "Zugewiesene Schulung archivieren",
    "appels": [
-    "src/modules/dispoteam/komm/PostfachAktionen.jsx:91",
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx:90",
     "src/modules/dispoteam/komm/postfachAktionen.js:30",
     "src/modules/dispoteam/komm/postfachAktionen.js:110"
    ],
@@ -11308,7 +11308,7 @@
      "cible": "team_schulung_archivieren"
     }
    ],
-   "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:85",
+   "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:84",
    "profil": "verwaltung",
    "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:695 (schulungen.write)",
    "peutAussi": [
@@ -17955,7 +17955,7 @@
    "id": "maDesign2.tagNachmelden",
    "titre_de": "Arbeitstag nachmelden",
    "appels": [
-    "src/modules/maDesign2/stunden/Stunden.jsx:395",
+    "src/modules/maDesign2/stunden/Stunden.jsx:394",
     "src/legacy/App.jsx:19658"
    ],
    "ecrit": [
@@ -17964,7 +17964,7 @@
      "cible": "state:antraege (submit NACHMELDUNG)"
     }
    ],
-   "ecran": "Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:392",
+   "ecran": "Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:391",
    "bouton": "Tag nachmelden",
    "declencheur": "clic",
    "suivants": [
@@ -17981,7 +17981,7 @@
    "id": "maDesign2.zeitReklamieren",
    "titre_de": "Zeiten reklamieren / bestreiten",
    "appels": [
-    "src/modules/maDesign2/stunden/Stunden.jsx:396",
+    "src/modules/maDesign2/stunden/Stunden.jsx:395",
     "src/legacy/App.jsx:19658"
    ],
    "ecrit": [
@@ -17990,7 +17990,7 @@
      "cible": "state:antraege (submit Reklamation)"
     }
    ],
-   "ecran": "Stunden · Tag-Blatt → Feuille « Reklamieren » — src/modules/maDesign2/stunden/Stunden.jsx:403",
+   "ecran": "Stunden · Tag-Blatt → Feuille « Reklamieren » — src/modules/maDesign2/stunden/Stunden.jsx:402",
    "bouton": "Reklamieren",
    "declencheur": "clic",
    "suivants": [
@@ -21583,7 +21583,7 @@
     {
      "geste": "dispoteam.checkinKorrekturUebernehmen",
      "profil": "verwaltung",
-     "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:78",
+     "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:77",
      "teile": [
       [
        "dispoteam.checkinKorrekturUebernehmen"
@@ -21596,7 +21596,7 @@
     {
      "geste": "dispoteam.checkinKorrekturVerwerfen",
      "profil": "verwaltung",
-     "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:78"
+     "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:77"
     }
    ],
    "weiter": [],
@@ -21609,12 +21609,12 @@
     {
      "geste": "dispoteam.schulungZuweisen",
      "profil": "verwaltung",
-     "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:85"
+     "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:84"
     },
     {
      "geste": "dispoteam.schulungArchivieren",
      "profil": "verwaltung",
-     "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:85"
+     "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:84"
     }
    ],
    "weiter": [],
@@ -25246,81 +25246,6 @@
    ],
    "raison": "paie — hors dissection (Ist-Zeit nach Monatsabschluss → dispo:lohn, lohn_klaerung) ; ABL garde les titres existants",
    "teil": "abwma"
-  },
-  {
-   "appels": [
-    "src/legacy/App.jsx:8215"
-   ],
-   "raison": "Map en mémoire : la marque « geändert » de « auf alle Tage übernehmen » s'efface quand tous les autres jours l'ont",
-   "teil": "app2"
-  },
-  {
-   "appels": [
-    "src/modules/dispoteam/komm/ohneAntwort.js:36"
-   ],
-   "raison": "Map.delete en mémoire : un fil auquel le bureau a répondu n'attend plus (komm:ohne_antwort_1223)",
-   "teil": "dispoteam"
-  },
-  {
-   "appels": [
-    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:24",
-    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:25"
-   ],
-   "raison": "lectures (projekteRepository.kataloge, projektierungRepository.auflisten) de la carte de la Baustelle, clé baustelle:karte_1223 AUS",
-   "teil": "einsatz"
-  },
-  {
-   "appels": [
-    "src/modules/koordination/wiederkehrMelden1223.js:76"
-   ],
-   "raison": "Set.delete en mémoire : un fait dont la note a échoué se redit au tour suivant (koordination:wiederkehr_melden_1223 AUS)",
-   "teil": "koordination"
-  },
-  {
-   "appels": [
-    "src/modules/abwesenheit/urlaubNachholen1224.js:34"
-   ],
-   "raison": "Note locale de l'appareil (ausstand:urlaub_abzug) : l'identifiant d'un Urlaub dont le décompte attend le retour du serveur ; le décompte lui-même passe par la porte existante (wirkung.js), une seule fois (fix:urlaub_nachholen_1224)",
-   "teil": "abwma"
-  },
-  {
-   "appels": [
-    "src/modules/abwesenheit/trittAn1224.js:26",
-    "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx:174",
-    "src/modules/ma-design/planGeoeffnet1224.js:40",
-    "src/modules/ma-design/planGeoeffnet1224.js:42"
-   ],
-   "raison": "retrait d'un élément d'un Set ou d'une Map en mémoire (abonné, ligne décochée, trace d'envoi) — rien n'est écrit",
-   "teil": "abwma"
-  },
-  {
-   "appels": [
-    "src/modules/abwesenheit/usePersonenLage1224.js:19"
-   ],
-   "raison": "lecture (verwaltungRepository.einsatzFreigaben)",
-   "teil": "abwma"
-  },
-  {
-   "appels": [
-    "src/modules/bestaetigung/components/PlanGeoeffnetZeile.jsx:7"
-   ],
-   "raison": "ma_plan_geoeffnet_lesen : lecture de qui a ouvert son plan",
-   "teil": "bestdurch"
-  },
-  {
-   "appels": [
-    "src/modules/einsatzsteuerung/besterPlan/sicht.js:112"
-   ],
-   "raison": "Map.delete (carte de travail des étapes du meilleur plan : un changement de véhicule d'une semaine à venir devient une tâche au Fuhrpark)",
-   "teil": "einsatz"
-  },
-  {
-   "appels": [
-    "src/modules/bestaetigung/zusageFolgt1226.js:29",
-    "src/modules/durchfuehrung/absageTor1226.js:27"
-   ],
-   "raison": "Map.delete de la valeur forcée d'une clé, pour les bancs : aucune donnée",
-   "teil": "bestdurch"
   }
  ],
  "ecrans": [
@@ -27260,7 +27185,7 @@
   },
   {
    "lot": "mab2",
-   "text": "src/modules/maDesign2/stunden/Stunden.jsx:303 — la tuile Stundenkonto prend la classe verte « g » dès que saldo >= 0, même quand Anträge/Büro n'ont pas été lus (« Nicht gelesen ») : couleur trompeuse alors que le chiffre est masqué."
+   "text": "src/modules/maDesign2/stunden/Stunden.jsx:302 — la tuile Stundenkonto prend la classe verte « g » dès que saldo >= 0, même quand Anträge/Büro n'ont pas été lus (« Nicht gelesen ») : couleur trompeuse alors que le chiffre est masqué."
   },
   {
    "lot": "mab2",

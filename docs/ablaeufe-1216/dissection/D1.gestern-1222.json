@@ -11194,7 +11194,7 @@
    "id": "dispoteam.checkinKorrekturUebernehmen",
    "titre_de": "Check-in-Korrektur übernehmen (Prüfer)",
    "appels": [
-    "src/modules/dispoteam/komm/PostfachAktionen.jsx:83",
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx:82",
     "src/modules/dispoteam/komm/checkinKorrekturGlocke.js:62",
     "src/modules/dispoteam/komm/postfachAktionen.js:30",
     "src/modules/dispoteam/komm/postfachAktionen.js:89"
@@ -11205,7 +11205,7 @@
      "cible": "team_checkin_pruefung_entscheiden (uebernommen)"
     }
    ],
-   "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:78",
+   "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:77",
    "profil": "verwaltung",
    "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:222 (Prüfer : schreiben.verwaltung ou lohn.write ; jamais l'auteur)",
    "peutAussi": [
@@ -11231,7 +11231,7 @@
    "id": "dispoteam.checkinKorrekturVerwerfen",
    "titre_de": "Check-in-Korrektur verwerfen (Prüfer)",
    "appels": [
-    "src/modules/dispoteam/komm/PostfachAktionen.jsx:82",
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx:81",
     "src/modules/dispoteam/komm/postfachAktionen.js:30",
     "src/modules/dispoteam/komm/postfachAktionen.js:89"
    ],
@@ -11241,7 +11241,7 @@
      "cible": "team_checkin_pruefung_entscheiden (verworfen)"
     }
    ],
-   "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:78",
+   "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:77",
    "profil": "verwaltung",
    "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:222 (Prüfer : schreiben.verwaltung ou lohn.write ; jamais l'auteur)",
    "peutAussi": [
@@ -11278,7 +11278,7 @@
      "cible": "team_schulung_zuweisen"
     }
    ],
-   "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:85",
+   "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:84",
    "profil": "verwaltung",
    "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:658 (schulungen.write ; vue schulungen src/lib/roles.js:339)",
    "peutAussi": [
@@ -11296,7 +11296,7 @@
    "id": "dispoteam.schulungArchivieren",
    "titre_de": "Zugewiesene Schulung archivieren",
    "appels": [
-    "src/modules/dispoteam/komm/PostfachAktionen.jsx:91",
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx:90",
     "src/modules/dispoteam/komm/postfachAktionen.js:30",
     "src/modules/dispoteam/komm/postfachAktionen.js:110"
    ],
@@ -11306,7 +11306,7 @@
      "cible": "team_schulung_archivieren"
     }
    ],
-   "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:85",
+   "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:84",
    "profil": "verwaltung",
    "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:695 (schulungen.write)",
    "peutAussi": [
@@ -17947,7 +17947,7 @@
    "id": "maDesign2.tagNachmelden",
    "titre_de": "Arbeitstag nachmelden",
    "appels": [
-    "src/modules/maDesign2/stunden/Stunden.jsx:384",
+    "src/modules/maDesign2/stunden/Stunden.jsx:383",
     "src/legacy/App.jsx:19658"
    ],
    "ecrit": [
@@ -17956,7 +17956,7 @@
      "cible": "state:antraege (submit NACHMELDUNG)"
     }
    ],
-   "ecran": "Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:381",
+   "ecran": "Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:380",
    "bouton": "Tag nachmelden",
    "declencheur": "clic",
    "suivants": [
@@ -17973,7 +17973,7 @@
    "id": "maDesign2.zeitReklamieren",
    "titre_de": "Zeiten reklamieren / bestreiten",
    "appels": [
-    "src/modules/maDesign2/stunden/Stunden.jsx:385",
+    "src/modules/maDesign2/stunden/Stunden.jsx:384",
     "src/legacy/App.jsx:19658"
    ],
    "ecrit": [
@@ -17982,7 +17982,7 @@
      "cible": "state:antraege (submit Reklamation)"
     }
    ],
-   "ecran": "Stunden · Tag-Blatt → Feuille « Reklamieren » — src/modules/maDesign2/stunden/Stunden.jsx:392",
+   "ecran": "Stunden · Tag-Blatt → Feuille « Reklamieren » — src/modules/maDesign2/stunden/Stunden.jsx:391",
    "bouton": "Reklamieren",
    "declencheur": "clic",
    "suivants": [
@@ -21437,7 +21437,7 @@
     {
      "geste": "dispoteam.checkinKorrekturUebernehmen",
      "profil": "verwaltung",
-     "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:78",
+     "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:77",
      "teile": [
       [
        "dispoteam.checkinKorrekturUebernehmen"
@@ -21450,7 +21450,7 @@
     {
      "geste": "dispoteam.checkinKorrekturVerwerfen",
      "profil": "verwaltung",
-     "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:78"
+     "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:77"
     }
    ],
    "weiter": [],
@@ -21463,12 +21463,12 @@
     {
      "geste": "dispoteam.schulungZuweisen",
      "profil": "verwaltung",
-     "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:85"
+     "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:84"
     },
     {
      "geste": "dispoteam.schulungArchivieren",
      "profil": "verwaltung",
-     "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:85"
+     "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:84"
     }
    ],
    "weiter": [],

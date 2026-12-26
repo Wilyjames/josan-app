@@ -544,9 +544,9 @@
     {
       "id": "maDesign2.tagNachmelden",
       "titre_de": "Arbeitstag nachmelden",
-      "appels": ["src/modules/maDesign2/stunden/Stunden.jsx:395", "src/legacy/App.jsx:19658"],
+      "appels": ["src/modules/maDesign2/stunden/Stunden.jsx:394", "src/legacy/App.jsx:19658"],
       "ecrit": [{"art": "kv", "cible": "state:antraege (submit NACHMELDUNG)"}],
-      "ecran": "Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:392",
+      "ecran": "Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:391",
       "bouton": "Tag nachmelden",
       "declencheur": "clic",
       "suivants": ["zeitMeldung.pruefen"],
@@ -559,9 +559,9 @@
     {
       "id": "maDesign2.zeitReklamieren",
       "titre_de": "Zeiten reklamieren / bestreiten",
-      "appels": ["src/modules/maDesign2/stunden/Stunden.jsx:396", "src/legacy/App.jsx:19658"],
+      "appels": ["src/modules/maDesign2/stunden/Stunden.jsx:395", "src/legacy/App.jsx:19658"],
       "ecrit": [{"art": "kv", "cible": "state:antraege (submit Reklamation)"}],
-      "ecran": "Stunden · Tag-Blatt → Feuille « Reklamieren » — src/modules/maDesign2/stunden/Stunden.jsx:403",
+      "ecran": "Stunden · Tag-Blatt → Feuille « Reklamieren » — src/modules/maDesign2/stunden/Stunden.jsx:402",
       "bouton": "Reklamieren",
       "declencheur": "clic",
       "suivants": ["zeitMeldung.pruefen"],
