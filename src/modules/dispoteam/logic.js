@@ -798,8 +798,7 @@ export function verweisOeffnen(ziel) {
  *  (« gruppe:dispo ») ouvre le fil Team, un groupe Team (« g:<id> ») son fil, « alle » le fil Alle,
  *  une adresse la conversation à deux (« dm:<email> »). Avant : tout partait en « dm:… ». */
 export function dtZielFaden(a) {
-  if (/^(?:ma|bs):./i.test(String(a || "").trim())) return String(a).trim();   // SMART-3 26.12 : der Chat einer Person oder einer Baustelle, mit seiner Kennung wie sie ist (Groß und Klein zählt)
-  const z = em(a);
+  if (/^(?:ma|bs):./i.test(String(a || "").trim())) return String(a).trim(); const z = em(a);   // SMART-3 26.12 : der Chat einer Person oder einer Baustelle, mit seiner Kennung wie sie ist (Groß und Klein zählt)
   if (!z) return null;
   if (z === "gruppe:dispo" || z === "team") return "team";
   if (z === "alle" || z === "sakra-kanal") return z;   // HOTFIX 21.11 : « sakra-kanal » = FIX.sakra (kommAnsicht.js) — le lien LN « Im Team öffnen » ouvre le fil Sakra

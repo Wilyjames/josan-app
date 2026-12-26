@@ -5,6 +5,8 @@
 //  Mesuré avant : Josan lisait la phrase de la maison « Wochenplan » (135), sans les cas (157,5). __tests__/gefahr.test.js joue le code de la page servie sur le même monde : même liste, même somme.
 // ============================================================
 import { berlinMinuten, berlinTeile } from '../../v2/kern/zeit.js'
+import { eineLage } from '../leitstand/instrumente1226.js'
+import { arbzgArbeitsMinuten } from '../../../lib/pauseRegel.js'
 
 const L = (x) => (Array.isArray(x) ? x : [])
 const plusTage = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10)
@@ -38,6 +40,9 @@ const RXD = new RegExp(`(^|[^\\d.,])(${Object.keys(FN).join('|')}) (?:SI|SA W|SA
 /** Codes werden Worte, wie in der Stadt : « 1 × 150 SA nicht besetzt » → « 1 × Sakra nicht besetzt ». */
 export const fkt = (t) => String(t == null ? '' : t).replace(RXD, (m, v, c) => v + FN[c])
 
+/** Leitstand (offen1226.js#hausFehlt) : sans la maison « Einsatzleitung », la semaine vient du monde du calculateur ; les heures de l'équipe : ses places, sans la Pause. Aucune maison derrière, donc d = -1. */
+const planAusWelt = (kern) => L(kern.welt && kern.welt.engagements).filter((e) => e.segment && String(e.engagementId).startsWith(kern.wk + '|'))
+  .map((e) => { const n = L(e.posten).reduce((s, p) => s + (Number(p.anzahl) || 0), 0); return { bn: e.baustelle, d: -1, tag: berlinTeile(e.segment.von).tag, von: e.segment.von, bis: e.segment.bis, std: n ? Math.round(n * arbzgArbeitsMinuten(e.segment.bis - e.segment.von) / 6) / 10 : null } })
 /** Le plan de la page et les Schichten d'un cas (à venir ou en cours), avec les heures de l'équipe. */
 function lesen(D1, kern) {
   const O = D1.o, J = kern.jetzt, alle = Object.values(kern.eo)
@@ -52,13 +57,24 @@ export function schichtenVon({ D1, kern }) {
   return (f) => da(f).sort((a, b) => a.von - b.von)
 }
 /** Les Schichten en danger, la prochaine d'abord : [{ bn, tag, von, bis, std, grund, fall, d }]. null : ni le plan ni l'heure n'ont été lus. */
-export function gefahrVon({ D1, D2, kern } = {}) {
+export function gefahrVon({ D1, D2, kern, offen = null, hausFehlt = false } = {}) {
   if (!D1 || !Array.isArray(D1.o) || !kern || !kern.eo || !Number.isFinite(kern.jetzt)) return null
   const O = D1.o, J = kern.jetzt, alle = Object.values(kern.eo); if (alle.length && !alle.some((d) => O[d] && L(O[d].q).length)) return null   // sans les heures des Schichten, la somme serait trop petite
+  if (hausFehlt) return ohneHaus({ D1, D2, kern, offen })
   const { plan, schichten } = lesen(D1, kern)
   const m = new Map(), k = (s) => (s.d >= 0 ? 'd' + s.d : s.bn.toLowerCase() + '|' + s.von)
   for (const s of plan) if (O[s.d].z === 'x' && s.bis > J) m.set(k(s), { ...s, grund: fkt(O[s.d].g || '').replace(/^Niemand/, 'niemand').replace(/[.\s]+$/, '') || 'nicht vollständig', fall: '' })
   for (const f of L(D2 && D2.f)) { const g = GRUND[sorte(f.id)]; if (g) for (const s of schichten(f)) { const x = m.get(k(s)); if (!x) m.set(k(s), { ...s, grund: g, fall: f.id }); else if (!x.fall) x.fall = f.id } }
+  // Leitstand (offen1226.js) : ce que le calculateur trouve ouvert compte aussi, avec les heures de l'équipe ; sans lui, la liste d'avant
+  const rot = [...m.values()], jeD = new Map(plan.map((s) => [s.d, s])), dazu = L(offen).filter((s) => jeD.has(s.d) && s.bis > J).map((s) => ({ ...jeD.get(s.d), grund: s.gr, fall: '' }))
+  return eineLage({ rot, gelb: [], ok: [], n: rot.length }, dazu).rot.sort((a, b) => a.von - b.von || (a.bn < b.bn ? -1 : 1))
+}
+/** La même liste sans la maison « Einsatzleitung » : les cas que ce profil lit, puis ce que le calculateur trouve ouvert ; chaque Schicht une fois (Baustelle et début), avec les heures de toute l'équipe. */
+function ohneHaus({ D1, D2, kern, offen }) {
+  const k = (s) => s.bn.toLowerCase() + '|' + s.von, je = new Map(planAusWelt(kern).map((s) => [k(s), s])), { schichten } = lesen(D1, kern), m = new Map()
+  const dazu = (s, grund, fall) => { const p = je.get(k(s)), x = m.get(k(s)); if (!x) m.set(k(s), { ...s, ...(p || {}), std: (p && p.std) ?? s.std ?? null, d: -1, grund, fall }); else if (!x.fall) x.fall = fall }
+  for (const f of L(D2 && D2.f)) { const g = GRUND[sorte(f.id)]; if (g) for (const s of schichten(f)) dazu(s, g, f.id) }
+  for (const s of L(offen)) if (s.bis > kern.jetzt && s.bn) dazu({ bn: s.bn, von: s.von, bis: s.bis, tag: berlinTeile(s.von).tag, std: s.min ? s.min / 60 : null }, s.gr, '')
   return [...m.values()].sort((a, b) => a.von - b.von || (a.bn < b.bn ? -1 : 1))
 }
 /** La somme, ou null si une seule durée manque : une somme trop petite serait fausse. */
@@ -83,9 +99,9 @@ export function gefahrZahl(b) {
   const alle = gefahrVon(b); if (!alle) return { zahl: null, grund: 'nicht gelesen' }
   const so = sonntagVon(b.kern.heute), l = alle.filter((s) => s.tag <= so), spaeter = alle.filter((s) => s.tag > so), sh = summe(spaeter)   // eine Nacht, die am Sonntag beginnt, gehört noch zu dieser Woche
   const danach = spaeter.length ? ` Nicht mitgezählt, weil erst nächste Woche: ${zahl(spaeter.length, 'Schicht', 'Schichten')}${sh == null ? '' : ` mit ${komma(sh)} Std.`}.` : ''
-  const ohne = !(b.D2 && Array.isArray(b.D2.f)), bis = bisTag(b.kern.heute), h = summe(l), n = zahl(l.length, 'Schicht', 'Schichten')
-  if (ohne && !l.length) return { zahl: null, grund: 'nicht gelesen: die Fälle' }
+  const ohneF = !(b.D2 && Array.isArray(b.D2.f)), ohne = ohneF || b.offenFehlt === true || b.hausFehlt === true, bis = bisTag(b.kern.heute), h = summe(l), n = zahl(l.length, 'Schicht', 'Schichten')
+  if (ohne && !l.length) return { zahl: null, grund: ohneF ? 'nicht gelesen: die Fälle' : b.offenFehlt ? 'nicht gelesen: die Rechnung der Woche' : 'nicht gelesen: der Stand der Einsatzleitung. Im Planspiel steht er' }
   if (!l.length) return { zahl: 0, satz: `Von jetzt bis ${bis} ist keine Stunde in Gefahr.`, dinge: [], ...(danach ? { regel: danach.trim() } : {}) }
   const satz = h == null ? `${n} ${l.length === 1 ? 'ist' : 'sind'} ab jetzt bis ${bis} in Gefahr. Wie viele Stunden das sind, ist nicht gelesen.` : `${ohne ? 'Mindestens in Gefahr' : 'In Gefahr'}, ab jetzt bis ${bis}: ${komma(h)} Std. Arbeit, ${n}.`
-  return { zahl: h == null ? l.length : h, satz, dinge: [], karten: gruppen(l, b.kern.heute), regel: 'Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten. Was schon vorbei ist, zählt nicht mit.' + danach, ...(ohne ? { fehlt: ['die Fälle'] } : {}) }
+  return { zahl: h == null ? l.length : h, satz, dinge: [], karten: gruppen(l, b.kern.heute), regel: 'Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten. Was schon vorbei ist, zählt nicht mit.' + danach, ...(ohne ? { fehlt: [ohneF ? 'die Fälle' : b.offenFehlt ? 'die Rechnung der Woche' : 'der Stand der Einsatzleitung (im Planspiel steht er)'] } : {}) }
 }

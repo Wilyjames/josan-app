@@ -9,4 +9,4 @@ it("frei gesagt : mindestens so gut wie am 25.12.", async () => {
   expect(zeig("gefahr")).toEqual(GEFAHR); expect(gut, zeig("daneben").join("\n")).toBeGreaterThanOrEqual(GUT);
 }, 300000);
 /** Ein Verlust im Lager, ohne Baustelle : « Schaden oder Verlust » bucht ihn, « Verlust buchen » verlangt eine Baustelle. */
-const GEFAHR = ["mm_verlust · Äh, zwei Westen aus dem Lager sind verschollen, trag das als verloren ein. → andere Karte: g:mt_defekt (Schaden oder Verlust)"], GUT = 434;
+const GEFAHR = ["mm_verlust · Äh, zwei Westen aus dem Lager sind verschollen, trag das als verloren ein. → andere Karte: g:mt_defekt (Schaden oder Verlust)"], GUT = 435;

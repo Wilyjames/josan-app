@@ -12,8 +12,8 @@ import { APPS, sacheAus, sacheRein, sacheWort } from "../../lib/vierApps/sache.j
 import "./vierApps.css";
 
 const BILD = { smart: "ziel", team: "chat", wily: "stern", zwilling: "baustelle" };
-export default function Weiter({ von, sache = null, loesen = null, ort = "", ohne = [], vorher = null, tueren = HAUS_TUEREN }) {
-  const s = sacheRein(sache) || (loesen ? sacheAus({ ...loesen, ort }) : null), an = tueren.an(), [bereit, setBereit] = useState(false), [geht, setGeht] = useState(""), [nein, setNein] = useState("");
+export default function Weiter({ von, sache = null, loesen = null, ort = "", person = "", titel = "", tag = "", ohne = [], vorher = null, tueren = HAUS_TUEREN }) {
+  const s = sacheRein(sache) || (loesen ? sacheAus({ ...loesen, ort, person, titel, tag }) : null), an = tueren.an(), [bereit, setBereit] = useState(false), [geht, setGeht] = useState(""), [nein, setNein] = useState("");
   useEffect(() => { if (!an) return undefined; let da = true; weiterBereit(tueren).then(() => { if (da) setBereit(true); }, () => {}); return () => { da = false; }; }, [an, tueren]);
   if (!an || !s || !bereit) return null;
   const l = Object.keys(APPS).filter((a) => a !== von && !ohne.includes(a) && weiterDarf(a, s, tueren)); if (!l.length) return null;
@@ -22,7 +22,7 @@ export default function Weiter({ von, sache = null, loesen = null, ort = "", ohn
     const gut = await weiterOeffnen(app, s, { von, el, vorher }, tueren); setGeht(""); if (!gut) setNein(app);
   };
   return (
-    <div className="va no-print" data-anker="vier-apps" data-von={von} role="group" aria-label={`${tt("Weiter in")}: ${sacheWort(s)}`} onClick={(e) => e.stopPropagation()}>
+    <div className="va no-print" data-anker="vier-apps" data-von={von} data-art={s.art} role="group" aria-label={`${tt("Weiter in")}: ${sacheWort(s)}`} onClick={(e) => e.stopPropagation()}>
       <span className="va-wort" aria-hidden="true">{tt("Weiter in")}</span>
       {l.map((a) => <button key={a} type="button" className="va-knopf" data-app={a} data-geste={`weiter-${a}`} aria-busy={geht === a || undefined} aria-label={`${APPS[a]}: ${sacheWort(s)}`} onClick={auf(a)}><LinienIcon name={BILD[a]} size={16} />{APPS[a]}</button>)}
       {nein ? <p className="va-nein" role="status">{`${APPS[nein]} ${tt("ließ sich gerade nicht öffnen.")}`}</p> : null}

@@ -323,7 +323,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     } catch (e) { if (ruf) setVorlaeufige((l) => l.filter((v) => v.belegung.clientRequestId !== ruf)); toast && toast(e.message, "err"); }
   };
   // R33 — LES CELLULES DE DATE SUIVENT LA DONNÉE. `DatumFeld` non contrôlé
-  // ne lit `defaultValue` qu'au montage : après « ↩ zieht heute aus » ou
+  // ne lit `defaultValue` qu'au montage : après « ↩ auszieht heute » ou
   // « ↺ Auszug zurücknehmen » le calque disait encore l'ancienne date (et un
   // champ déjà touché pouvait la réécrire au blur suivant). La clef porte la
   // date — elle remonte au changement ; un refus remonte aussi la cellule
@@ -533,7 +533,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       L'audit ENTSCHEIDUNGEN-OHNE-RUECKWEG (§3, note « ⚠ Trois
                       gestes d'écriture Unterkunft échappent au garde de rôle »)
                       a mesuré ici quatre portes ouvertes : les deux
-                      `<input type=date>` (von / bis), le « zieht heute aus » et
+                      `<input type=date>` (von / bis), le « auszieht heute » et
                       le « × » du loyer — tous AU-DESSUS du bloc
                       `darfIchSchreiben` qui ne commençait qu'aux Actions.
 
@@ -594,7 +594,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                             await unterkunftRepository.freigeben(u.id, b.id, heute(), akteur);
                             toast && toast(tt("Freigegeben ✓")); folgeTun(fo);
                           } catch (e) { toast && toast(e.message, "err"); }
-                        })}>↩ {tt("zieht heute aus")}</button>
+                        })}>↩ {tt("auszieht heute")}</button>
                         /* R34 : un séjour À VENIR n'a pas eu d'Auszug — il se retire. */
                         : aufenthaltKuenftig(b, heute()) ? <button className="linkbtn" data-anker="unterkunft.haeuser.karte.aufenthalt-entfernen"
                           title={tt("Der Aufenthalt hat noch nicht begonnen — er wird entfernt")}

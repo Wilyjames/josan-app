@@ -145,7 +145,10 @@ export function bandSiebenSaetze(profil, view, welt, opt = {}) {
   }
 
   // KETTE : les chaînes ouvertes dont un pas attend CE profil.
-  if (Array.isArray(q.ketten)) {
+  if (ketteKlarAn()) {   // 26.12 : la même lecture que la carte « Ketten » (qui, quoi, depuis quand), jamais une seconde
+    const mir = (kettenSchritteGewiss(q.ketten) || []).filter((x) => x.fuer.includes(p)), e = [...mir].sort((x, y) => (x.zeit || "~").localeCompare(y.zeit || "~"))[0];
+    if (e) aus.push({ ...satz(DIMENSION.KETTE, { anzahl: mir.length, namen: [SCHRITT_WORT[`kette.schritt.${e.schritt}`] || "", e.name, e.zeit ? `seit ${anzeigeTag(e.zeit)}` : "", mir.length > 1 ? `und ${mir.length - 1} weitere` : ""], aktion: ziel(DIMENSION.KETTE), schwere: "orange" }), anzahl: null, stand: `${e.id}:${e.stand}`, text: KETTE_BAND[e.stand] || BAND_SIEBEN_TEXT[DIMENSION.KETTE].text });
+  } else if (Array.isArray(q.ketten)) {
     const warten = q.ketten.filter((kt) => kt && !KETTE_ZU.has(txt(kt.stand))
       && (Array.isArray(kt.schritte) ? kt.schritte : []).some((s) => s && SCHRITT_WARTET.has(txt(s.stand))
         && traegerVon(kt, txt(s.code)) === p));
@@ -217,3 +220,6 @@ export function bandSiebenMischen(beifahrer, extra, { an } = {}) {
   const weitere = (b.weitere || 0) + reihe.length - saetze.length;
   return { ...b, grund: saetze.length ? null : b.grund, saetze, weitere };
 }
+// SMART · KETTE 26.12 (clé smart:kette_klar_1226)
+import { ketteKlarAn } from "../../lib/ketten/ketteKlar1226.js"; import { kettenSchritteGewiss } from "../../lib/ketten/ketteKompass.js"; import { SCHRITT_WORT } from "../ketten/wortlaut.js"; import { anzeigeTag } from "../../lib/dates.js";
+const KETTE_BAND = Object.freeze({ freigabe: "Eine Kette wartet auf dein Ja", antwort: "Eine Kette wartet auf deine Aufgabe", zusage: "Der Ersatz hat noch nicht zugesagt", steht: "Eine Kette steht: Aufgabe blockiert", aufgabe_fehlt: "Eine Kette steht: ihre Aufgabe fehlt", fehler: "Ein Schritt einer Kette ging nicht", vorbei: "Eine Ersatz-Kette ist nicht geschlossen" });

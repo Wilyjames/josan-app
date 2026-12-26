@@ -17,6 +17,7 @@ describe("die Glocke", () => {
 describe("das Schwarze Brett in Team", () => {
   it("die Rücksetzung und die Knopf-Regeln von Team lassen es in Ruhe", () => {
     expect(TEAM_KOLLISION_CSS).toContain(":where(:not(.anschlaege, .anschlaege *)){all:revert");
+    expect(TEAM_KOLLISION_CSS).toContain(":where(:not(.zeit-feld, .datum-feld))");   // sonst liegt das Zeitfeld beim Antippen über dem ganzen Schirm
     const css = fs.readFileSync("src/styles/team.js", "utf8");
     for (const e of ["button", "input", "textarea", "select", ".inp"]) expect(css).toContain(`.teamapp ${e}:where(:not(.anschlaege *))`);
   });

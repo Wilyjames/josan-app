@@ -127,6 +127,7 @@ export const LESER = {
   "scripts/daten/kunde-infrago-fusion.mjs": "M3 (04.12) : NOMME state:eventlog* pour l'EXCLURE de la fusion (histoire, jamais réécrite) et le compter à l'inventaire (select) ; sa trace passe par verlauf_anhaengen (_daten.mjs)",
   //  24.12 : trois bancs lus un par un. Aucun ne peut atteindre une base réelle.
   "scripts/josan-handeln-1223/bis-zum-ende.mjs": "banc sur base PGlite inventée (planspiel-abnahme-1222/bank.mjs coupe tout hôte hors banc) : `eventlog` n'est qu'un motif de clés ÉCARTÉES de la comparaison ; ses écritures de préparation ne visent jamais le journal",
+  "scripts/wily-fehlt-1225/lesefehler-rundgang.mjs": "K7 26.12 : banc sur base PGlite inventée (planspiel-abnahme-1222/bank.mjs coupe tout hôte hors banc) ; `eventlog` n'est nommé que pour être laissé lisible quand les autres lectures tombent (503) ; n'y écrit jamais",
   "scripts/wily-chat-1225/dreissig.mjs": "banc sur base PGlite inventée (planspiel-abnahme-1222/bank.mjs coupe tout hôte hors banc) : `eventlog` n'est qu'un motif de clés ÉCARTÉES de la comparaison avant / après ; n'y écrit jamais",   // 26.12 : lus un par un
   "scripts/wily-chat-1225/dreissig-app.mjs": "banc sur base PGlite inventée (planspiel-abnahme-1222/bank.mjs coupe tout hôte hors banc) : `eventlog` n'est qu'un motif de clés ÉCARTÉES de la comparaison avant / après ; n'y écrit jamais",
   "scripts/z0-smart-v5/saetze.mjs": "banc sur la même base PGlite inventée : `eventlog` n'est qu'un motif qui écarte des écritures observées du compte rendu ; n'écrit rien lui-même",

@@ -152,6 +152,7 @@ export const ERLAUBTE_PREFIXE = [
   // s'écrivent donc ici en toutes lettres, avec leur adresse. La dérive
   // n'est pas un risque : le banc lit le code, et une clé renommée
   // ressortirait aussitôt hors schéma.
+  "josan:platz:",            // localStorage : la hauteur en pixels d'une carte sur CET appareil, une clé par carte et par largeur (lib/platzHalten1226.js), ni nom ni texte
   "josan:plan-satz",         // lib/planung/satzPost.js (SCHLUESSEL)
   "josan-chunk-neuladung",   /* lib/neuladung.js (MARKE) */ "josan:d6:", "material:rueckgaben:", /* 31.10.2026 r363.6 FEHLER 128, localStorage de CET appareil : D6 base de la geste en attente sur plan:index (lib/umzug/d6Anmelden.js BASIS_LS) ; U4/MAT3 retours envoyés / en attente de réseau, par compte (modules/material/rueckgabeTuer.js kontoSchluessel) */
   "josan:zwillingBlase", "josan.push.handy.spaeter", // train 23 (06.11.2026) : localStorage de CET appareil — la bulle du Zwilling (hotfix-schicht, modules/einsatzsteuerung/zwillingBlase.js) et le « plus tard » de l'invitation push (rappels-push, modules/notifications/pushAbdeckung.js)
@@ -195,6 +196,7 @@ export const ERLAUBTE_PREFIXE = [
   // 23.12.2026 · S2-HANDELN — ce que la PAGE du Leitwerk garde elle-même en localStorage (public/planspiel-fassung ; le banc ne lisait que src/). Aucun nom, aucun montant :
   "josan-planspiel-besuch", "ps-zuletzt",   // l'heure de la dernière visite, et celle de la dernière lecture vue
   "josan-planspiel-rundgang-",           // « 1 » : l'invitation au Rundgang a été montrée, une clé par profil
+  "josan-ps-leitstand-",                 // localStorage : les neuf valeurs du Leitstand d'hier, par profil (leit-instrumente.js), des nombres et des dates, aucun nom
   "josan-ps-kal",                        // « 1 » ou « 0 » : le mois du calendrier est ouvert
   "planspiel:ville_modi_1222:",          // sessionStorage : le mode, les filtres et l'identifiant choisi, repris une fois puis ôtés (ville-modi/zustand.js)
   "planspiel:ville_modi_besuch_1222:",   // localStorage : l'état de chaque service à la dernière visite, une clé par profil (ville-modi/modell.js abdruck : identifiant et couleur)

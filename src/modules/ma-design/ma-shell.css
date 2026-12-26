@@ -330,6 +330,7 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp.maapp .kfs-list>.lbl{padding:var(--sp-3) var(--sp-3) 0}
 /* Nachweis entfernen : le × avait 32 de large */
 .maapp.maapp .mx-mini{min-width:var(--mx-ziel)}
+.maapp.maapp .mx-mini[aria-label]{justify-content:center}
 /* textes longs (23.12.) : la Baustelle entière dans les listes, l'en-tête d'un bloc et le Treffpunkt, à toute largeur */
 .maapp.maapp .mx-trow .mx-l1 b{white-space:normal;overflow-wrap:break-word}
 .maapp.maapp .mx-sec-h small{white-space:normal;overflow-wrap:break-word}

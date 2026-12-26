@@ -26,7 +26,7 @@ import { echteQuellen } from "../v2/ansicht/inverse/kriseReserve1222.js";
 import { funktionsCode, normFunktion } from "../../lib/funktionen.js"; import { kastenZiel } from "./dossierZiel.js"; import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { daSatz, nochGesucht, schonDaJeTag } from "./platz.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehreOrt1224.js"; import { stundenZeile } from "./planStunden1225.js";
 import { anfahrtDesPlans, spritDesPlans } from "./anfahrt.js"; import { uhrVon } from "./uhr.js";
 import { haeufigsteSchicht } from "../v2/ansicht/inverse/neueBaustelleTermin1224.js";
-import { gesamtRechnen } from "../v2/anschluss/gesamtEcht.js"; import { mitNachweisen, nachweisSatz } from "./nachweise1226.js";
+import { gesamtRechnen } from "../v2/anschluss/gesamtEcht.js"; import { mitNachweisen, nachweisSatz, abgelaufenIm } from "./nachweise1226.js";
 import { plusTage, berlinTeile, schichtSegment, isoWoche, istIsoTag, dauer, stundenText } from "../v2/kern/index.js";
 
 export const DREI_PLAENE_SCHALTER = "zwilling:ziel_drei_plaene_1224";
@@ -281,6 +281,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   ];
   // 5. chaque plan, complet
   const rid = new Map(zustand.ressourcen.map((r) => [r.id, r])), gefragt = neu.reduce((s, e) => s + serviceMinuten(e), 0);
+  const altAm = (id, tag) => { const s = NW.erinnern.get(id); return !!s && (s.has(tag) || (sBis <= sVon && sBis !== "00:00" && s.has(plusTage(tag, 1)))); };
   const planBauen = (k, i) => {
     const sicht = betraegeFuer(k.roh, { rolle, darf: darfBetraege }), v = k.v, vSicht = (sicht && sicht[v.key]) || v;
     const ab = new Set(v.abgedeckt), zt = v.zuteilungen.filter((x) => istNeu(x.engagementId)), alle = [...rz.zustand.bestehend, ...zt];
@@ -289,7 +290,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
       const tag = tagVon(e.engagementId), m = je && je.get(e.engagementId);
       const leute = zt.filter((x) => x.engagementId === e.engagementId).map((x) => {
         const ext = txt(x.ressourceId).startsWith("extern:"), ruhe = ext ? { davor: null, danach: null } : ruheUm(x, alle);
-        return { id: ext ? null : x.ressourceId, extern: ext, rolle: x.rolle, nachweis: nachweisVon(rid.get(x.ressourceId), x.rolle, x.segment), ruheDavor: ruhe.davor, ruheDanach: ruhe.danach,
+        return { id: ext ? null : x.ressourceId, extern: ext, rolle: x.rolle, nachweis: nachweisVon(rid.get(x.ressourceId), x.rolle, x.segment), ...(!ext && NW && altAm(x.ressourceId, tag) ? { abgelaufen: true } : {}), ruheDavor: ruhe.davor, ruheDanach: ruhe.danach,
           ruheText: ext ? null : ruhe.davor == null ? "Ruhe davor: keine Schicht in dieser Woche" : `Ruhe davor: ${stundenText(ruhe.davor)}` };
       }).sort((a, b) => (a.rolle < b.rolle ? -1 : a.rolle > b.rolle ? 1 : 0) || (a.extern ? 1 : 0) - (b.extern ? 1 : 0) || (txt(a.id) < txt(b.id) ? -1 : 1));
       return { tag, datum: datumText(tag), name: WOCHENTAG[(new Date(`${tag}T12:00:00Z`).getUTCDay() + 6) % 7], besetzt: ab.has(e.engagementId), personen: leute, ...(m ? { mittel: m } : {}) };
@@ -301,7 +302,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
     const mz = mittelZeilen(je, mittel ? mittel.quellen : null, besetzt);
     const minuten = neu.filter((e) => ab.has(e.engagementId)).reduce((s, e) => s + serviceMinuten(e), 0);
     return { buchstabe: BUCHSTABEN[i], art: k.art, titel: k.titel, bevorzugt: k.bevorzugt, minuten, stunden: stundenText(minuten), schichten: besetzt, schichtenGefragt: neu.length,
-      personen: intern.size, externPosten, nachweisOffen, zustand: v.zustand, widersteht: liste(v.widersteht).length > 0,
+      personen: intern.size, externPosten, nachweisOffen, ...(NW ? abgelaufenIm(tage) : {}), zustand: v.zustand, widersteht: liste(v.widersteht).length > 0,
       anfahrt: ((a) => (sicht && sicht.betraegeVerborgen ? a : { ...a, sprit: spritDesPlans(a, stand.sd) }))(anfahrtDesPlans(tage, anfahrt)),
       kosten: vSicht.kosten && vSicht.kosten.text ? vSicht.kosten.text : null, betraegeVerborgen: !!(sicht && sicht.betraegeVerborgen),
       mittel: mz, tage, abgedeckt: [...v.abgedeckt], zuteilungen: zt.map((x) => ({ ressourceId: x.ressourceId, engagementId: x.engagementId, segment: { ...x.segment }, rolle: x.rolle })),
