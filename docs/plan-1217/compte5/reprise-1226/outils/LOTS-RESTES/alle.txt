@@ -1,0 +1,163 @@
+chefin|po_person_zeit|Dario hört um 12 auf
+chefin|po_person_zeit|elif hört heute um 11 auf
+chefin|po_person_zeit|Arvid hört morgen schon um 13 Uhr auf
+chefin|po_person_zeit|heute hört Dario um 12:30 auf
+chefin|po_person_zeit|Dario höhrt um 12 auf
+chefin|po_person_zeit|Dario macht am Montag um 14 Uhr Feierabend
+chefin|po_person_zeit|elif macht heute um 11 schluss
+chefin|po_person_zeit|Arvid ist morgen um 12 fertig
+chefin|po_person_zeit|der Dario hört am Montag zwei Stunden früher auf
+chefin|po_person_zeit|Elif muss heute um elf aufhören
+chefin|po_person_zeit|Dario will heute um 12 aufhören
+chefin|po_person_zeit|Dario hört heute mittag um zwölf auf
+chefin|po_person_zeit|lass den Dario heute um 12 aufhören
+chefin|po_person_zeit|Dario geht heute um 12
+chefin|po_person_zeit|Dario hört um 12 auf, Arzttermin
+einsatzleiter|po_person_zeit|Dario hört um 12 auf
+disponent|po_person_zeit|elif hört heute um 11 auf
+chefin|person_entfernen|Dario hört Ende Januar auf
+chefin|person_entfernen|Dario hört am 31.01. bei uns auf
+chefin|person_entfernen|Elif hört zum Jahresende auf
+chefin|person_entfernen|Dario hört auf
+chefin|person_entfernen|Arvid hat gekündigt, letzter Tag 15.01.
+chefin|person_entfernen|Dario verlässt die Firma zum 31.12.
+chefin|po_zurueck|die schicht von arvid am freitag wieder rein, war raus
+chefin|po_zurueck|die Schicht von Arvid zurück, nicht löschen
+chefin|po_zurueck|hol die Schicht von Arvid am Freitag wieder rein
+chefin|po_zurueck|Arvid war am Freitag raus, bitte wieder rein
+chefin|po_zurueck|nimm Arvid am Freitag wieder rein, der war raus
+chefin|po_zurueck|Schicht von Dario am Montag wieder herstellen
+chefin|po_zurueck|ich hab Dario am Montag aus Versehen rausgenommen, bitte wieder rein
+chefin|po_zurueck|Arvid am Freitag doch wieder in den Plan, war gelöscht
+chefin|po_zurueck|die gelöschte Schicht von Elif am Montag zurückholen
+chefin|po_zurueck|setz Elif am Montag wieder ein, sie war raus
+einsatzleiter|po_zurueck|die schicht von arvid am freitag wieder rein, war raus
+chefin|pl_raus|Nimm Dario am Montag aus dem Plan
+chefin|pl_raus|Dario am Freitag raus
+chefin|pl_raus|nimm Arvid am Freitag wieder raus
+chefin|pl_raus|die Schicht von Arvid am Freitag löschen
+chefin|bs_monat_zu|Büromonat November bitte abschließen
+chefin|bs_rein|elif saß gestern von 9 bis 12 im büro
+chefin|kn_storno,kn_ausnahme,ab_storno|Dario muss den Vorschuss nicht zurückzahlen
+chefin|vs_meldung|mach die Meldung für die Versicherung, Bus 5 hat eine Beule
+chefin|fz_bussgeld|Arvid ist mit Bus 5 geblitzt worden, 30 Euro
+chefin|fz_ganz|Bus 5 läuft wieder, Sperre aufheben
+chefin|fz_behoben|der Kratzer ist weg am Kombi 3
+chefin|uk_storno|bestell das Zimmer von Arvid ab, er kommt nicht
+chefin|nk-bewerten|mangel testdorf unwesentlich
+chefin|nk-bewerten|der Mangel in Testdorf ist nicht wesentlich
+chefin|nk-mangel|Mangel in Testdorf: Absperrung fehlt
+chefin|qa-befund-zu|Befund Probeheim zumachen
+chefin|nk-schliessen|Testdorf Mangel abschließen
+chefin|fz_arbeit|Ölwechsel Kombi 3 am 20.12. eintragen
+chefin|fz_neu|Leg den Bus 11 an, Kennzeichen XX-UE 211
+chefin|.*|Lehne die geänderten Urlaubstage von Dario ab, der verschobene Urlaub geht nicht
+chefin|.*|Zieh Elif um: Pension Probe
+chefin|.*|allen im Haus Übungsblick frohe Weihnachten wünschen
+chefin|.*|das mit der Fahrt nach Testdorf ist erledigt
+chefin|.*|Dario braucht ein anderes Auto, das alte weg
+chefin|.*|sag der Besatzung von Testdorf, dass sie um 6 da sein sollen
+chefin|.*|schreib allen vorarbeitern dass sie die westen prüfen
+chefin|.*|teil dem Auftraggeber von Testdorf schriftlich mit, dass wir später anfangen
+chefin|.*|starte die Abschlusskette Testdorf
+chefin|.*|der Sanitätsschein von Dario ist falsch, bitte löschen
+chefin|.*|den Fuhrpark nochmal erinnern an Bus 5
+chefin|.*|Im Verlauf steht falsch: Dario war nicht krank
+chefin|.*|zu wenig Leute am Montag, frag mehr an
+mitarbeiter|ma_krank|hexenschuss, komm nicht ausm bett, freitag und samstag fall ich aus
+mitarbeiter|ma_krank|Rücken kaputt, komm heute kaum aus dem Bett
+mitarbeiter|ma_krank|hab mir den Nacken verrissen, lieg im Bett, geht nicht heute
+mitarbeiter|ma_krank|bin total erkältet, komme nicht aus dem Bett
+mitarbeiter|ma_krank,unterwegs|Knie tut weh, ich falle morgen aus
+mitarbeiter|ma_unterkunft|das Bett in der Pension ist kaputt
+mitarbeiter|ma_unterkunft|im Zimmer geht die Heizung nicht
+mitarbeiter|ma_urlaub|mein bruder heiratet am 13. März, da muss ich frei haben und den Tag davor auch
+mitarbeiter|ma_urlaub|beerdigung am zehnten Januar, ich brauche frei
+mitarbeiter|ma_tausch_ja|tausch ist ok für mich
+mitarbeiter|.*|hab ne neue nummer, null eins sieben null, dann null null eins eins zwei zwei
+mitarbeiter|.*|krankschreibung da? hab sie gestern geschickt
+mitarbeiter|.*|krieg ich mein geld weiter wenn ich eine woche im bett liege
+chefin|meldungag|Bereite die Meldung an den Auftraggeber für Testdorf BÜ vor: Wir fangen später an
+chefin|meldungag|Bereite eine Meldung an den Auftraggeber für Testdorf vor: Wir fangen später an
+chefin|meldungag|Bereite die Meldung an den Auftraggeber für Testdorf BÜ vor: Das Gerüst fehlte
+chefin|meldungag|schreib dem Auftraggeber schriftlich, dass das Gerüst in Testdorf fehlte
+qm|meldungag|teil dem Auftraggeber von Testdorf schriftlich mit, dass das Gerüst fehlte
+chefin|meldungag|teil dem Auftraggeber von Testdorf schriftlich mit, dass wir später anfangen
+qm|meldungag|schreib dem Auftraggeber von Testdorf offiziell, dass zwei Leute krank sind
+einsatzleiter|nachricht-senden,unterwegs|wir kommen später nach Testdorf
+mitarbeiter|telefon,.*nummer.*|hab ne neue nummer, null eins sieben null, dann null null eins eins zwei zwei
+mitarbeiter|.*|Meine neue Telefonnummer ist 0170001122
+mitarbeiter|ma_krank|hexenschuss, komm nicht ausm bett, freitag und samstag fall ich aus
+mitarbeiter|zwei|Ich bin am Montag krank und sag dem Büro, dass ich den Schein schicke
+chefin|po_zurueck|Joris war am Montag aus Versehen raus, setz ihn wieder rein
+chefin|po_zurueck|die Schicht von Cleo am Dienstag war weg, hol sie zurück
+disponent|po_zurueck|Enno ist am Dienstag rausgeflogen, bitte wieder einsetzen
+chefin|krank.*|Enno ist am Montag wieder da
+chefin|krank.*|Enno war krank, ist am Montag wieder gesund
+chefin|unterwegs|Enno ist vom Gerüst gefallen
+chefin|zwei|Dario hört heute um 12 auf und schreib Elif, dass sie länger bleibt
+chefin|po_zurueck|Dario wurde am Freitag rausgenommen, bitte wieder einplanen
+chefin|unterwegs,zwei,\?|Dario hört heute um 12 auf und holt dann Material
+chefin|unterwegs,zwei,\?|um 12 hört Dario auf und Elif kommt dazu
+chefin|po_person_zeit|Dario hört um 14:45 auf
+chefin|po_person_zeit|Joris hört am Montag um halb zwei auf
+chefin|po_person_zeit|Cleo macht heute um 10 Feierabend, sie hat einen Termin
+chefin|po_person_zeit|am Dienstag möchte Bruno um 13 Uhr aufhören
+einsatzleiter|po_person_zeit|die Alba muss morgen um elf Schluss machen
+einsatzleiter|po_person_zeit|Enno hört morgen um 9.30 Uhr auf, Kind abholen
+disponent|po_person_zeit|sverre macht am dienstag um eins schluss
+chefin|po_person_zeit|Linus hört heut um 12 Uhr auf weil er zum Zahnarzt muss
+chefin|po_person_zeit|Piet will übermorgen um 14 Uhr Feierabend machen
+disponent|po_person_zeit|Joris hört um 11 auf
+chefin|person_entfernen|Joris hört zum 28.02. bei uns auf
+chefin|person_entfernen|Cleo hört am Monatsende auf
+chefin|person_entfernen|Bruno hat zum 31.03. gekündigt
+chefin|person_entfernen|Enno hört Ende Februar in der Firma auf
+chefin|po_zurueck|Joris war am Montag aus Versehen raus, setz ihn wieder rein
+chefin|po_zurueck|die Schicht von Cleo am Dienstag war weg, hol sie zurück
+einsatzleiter|po_zurueck|Bruno wurde am Montag gelöscht, bitte wieder in den Plan
+einsatzleiter|po_zurueck|mach die Schicht von Alba am Montag wieder rein
+disponent|po_zurueck|Enno ist am Dienstag rausgeflogen, bitte wieder einsetzen
+disponent|po_zurueck|stell die Schicht vom Linus am Montag wieder her
+chefin|po_zurueck|ich wollte Sverre am Montag nicht löschen, bitte zurück
+chefin|pl_raus|Joris am Montag wieder raus aus dem Plan
+chefin|pl_raus|nimm Cleo am Dienstag raus
+einsatzleiter|pl_raus|Bruno bitte am Montag aus dem Plan nehmen
+chefin|uk_.*|Alba ist aus der Pension raus und soll wieder rein
+chefin|krank.*|Enno war krank und ist am Montag wieder da
+chefin|uk_bewohner|schreib allen in der Pension Probe: das Wasser ist morgen aus
+chefin|meldungag|melde dem Auftraggeber von Probeheim schriftlich, dass wir zwei Stunden warten mussten
+chefin|nk-bewerten|die Abweichung in Probeheim ist wesentlich
+mitarbeiter|ma_krank|mir ist total übel, ich komme nicht aus dem Bett
+mitarbeiter|ma_krank|hab Fieber und liege im Bett, falle morgen und übermorgen aus
+mitarbeiter|ma_krank|Schulter kaputt, von Montag bis Mittwoch fall ich aus
+mitarbeiter|ma_unterkunft|mein Bett in der Unterkunft ist durchgelegen, Rücken tut weh
+mitarbeiter|ma_urlaub|meine Schwester heiratet am 6. Februar, da brauche ich frei
+mitarbeiter|ma_schein_da|ist meine Krankschreibung angekommen? hab sie am Montag geschickt
+mitarbeiter|ma_schein|ich schick euch meinen Krankenschein
+mitarbeiter|ma_tausch_ja|Tausch passt für mich
+chefin|po_person_zeit|Alba hört am Mittwoch um viertel vor zwölf auf
+chefin|po_person_zeit|Dario kann heute um 13 Uhr aufhören
+chefin|po_person_zeit|Bruno hört um 12 Uhr mittags auf
+einsatzleiter|po_person_zeit|morgen macht Piet um 12 Schluss wegen Arzt
+einsatzleiter|po_person_zeit|heute um 12 hört Cleo auf
+chefin|po_person_zeit|um 11 hört der Joris auf
+chefin|person_entfernen|Piet hört nächsten Monat auf
+chefin|person_entfernen|Alba verlässt uns zum 30.04.
+chefin|po_zurueck|bring die gelöschte Schicht von Piet am Dienstag wieder rein
+einsatzleiter|po_zurueck|Linus sollte am Montag nicht raus, wieder rein damit
+chefin|po_zurueck|Piet ist am Montag weg aus dem Plan, der muss wieder rein
+chefin|pl_raus|Alba am Dienstag aus dem Plan
+mitarbeiter|ma_krank|Migräne, lieg nur im Bett, heute und morgen geht nix
+mitarbeiter|ma_krank|bin krank, komm nicht aus dem Bett
+mitarbeiter|ma_unterkunft|das Bett ist kaputt im Zimmer
+mitarbeiter|ma_.*|mein Kind ist krank und liegt im Bett
+mitarbeiter|ma_.*|meine Tochter hat Fieber, ich kann heute nicht kommen
+mitarbeiter|ma_.*|meine Frau hat Grippe, liegt im Bett, ich muss auf die Kinder aufpassen
+mitarbeiter|ma_.*|Der Sohn hat Durchfall, ich falle morgen aus
+mitarbeiter|ma_krank|ich hab Fieber und lieg im Bett
+mitarbeiter|ma_krank|Durchfall, ich falle morgen aus
+mitarbeiter|ma_unterkunft|das Bett in der Pension ist kaputt
+mitarbeiter|ma_unterkunft|im Zimmer ist die Heizung kaputt, sonst werde ich noch krank
+mitarbeiter|unterwegs|Enno ist ins Gleis gefallen
+chefin|unterwegs|Dario ist ins Wasser gefallen und kann nicht schwimmen

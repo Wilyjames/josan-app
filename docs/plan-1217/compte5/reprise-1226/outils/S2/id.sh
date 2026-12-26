@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/642908017482/scratchpad; cd $S/neu; rm -f $S/id.txt; SONDE=$S/id.txt SAETZE="$1" NO_COLOR=1 timeout 110 npx vitest run --maxWorkers=1 src/__tests__/tmp-id.test.js > $S/ex/id.log 2>&1; cat $S/id.txt 2>/dev/null || grep -A4 Error $S/ex/id.log | head

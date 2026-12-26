@@ -1,0 +1,8 @@
+const s=S.ei?S.l2:S.l2,p=s.page; const toasts=async(ms)=>{const t=[],t0=Date.now();while(Date.now()-t0<ms){await p.waitForTimeout(150);for(const x of await p.evaluate(()=>[...document.querySelectorAll("[class*=toast],[role=status],[role=alert]")].filter(e=>e.checkVisibility()).map(e=>e.innerText.replace(/\n+/g," ").trim()).filter(Boolean)))if(!t.some(y=>y.x===x)&&x.length<300)t.push({ms:Date.now()-t0,x});}return JSON.stringify(t);};
+const klick=(i)=>p.locator("button").filter({hasText:/📨 (Sakra|Team) anschreiben/}).filter({visible:true}).nth(i).click(); const n=async()=>((await kv("state:msgs"))||[]).filter(m=>m&&/LN fehlt/.test(m.text||"")).length;
+log("avant",await n()); s.stoerung=null; s.schreiben.length=0;
+// réponse lente de 3 s : « gesendet » ne doit pas venir avant
+await p.evaluate(()=>{const of=window.__of2=window.fetch; window.fetch=async(u,o)=>{const m=(o&&o.method)||"GET",url=String(u&&u.url||u); if(m!=="GET"&&/rest\/v1/.test(url)&&!/lesen/.test(url)&&/msgs/.test(String(o.body||"")+url)) await new Promise(r=>setTimeout(r,3000)); return of(u,o);};});
+await klick(0); log("réponse lente 3 s:",await toasts(7000),"base",await n()); await p.evaluate(()=>{window.fetch=window.__of2;});
+s.stoerung=(x,m)=>m!=="GET"&&!/lesen|auth/.test(x); await klick(1); log("503:",await toasts(9000),"base",await n()); s.stoerung=null; await p.waitForTimeout(8000); log("   serveur revenu: base",await n());
+await netz(s,false); await klick(3); log("hors ligne:",await toasts(6000),"base",await n()); await netz(s,true); await p.evaluate(()=>dispatchEvent(new Event("online"))); await p.waitForTimeout(12000); log("   réseau revenu: base",await n(),await toasts(500)); log(s.schreiben.map(x=>x.pfad.split("/").pop()).join(","));
