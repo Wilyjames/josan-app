@@ -66,6 +66,20 @@ APP     = smart | team | wily | zwilling
 
 Règles : rien n'est écrit, aucun message ne part seul. Pas le droit : pas de bouton. Le retour revient à l'écran, à la ligne et à la hauteur d'avant.
 
+**Poussé à 15:35 : `8bcb5a35beb46d40675086fa846ec71d67a63b78`** (sur `50c88efab6d`). Essais des modules verts ; pas encore vu dans l'app montée.
+
+Ce qui s'ajoute au contrat :
+
+| Il faut | Nom |
+|---|---|
+| Un problème au lieu d'une chose | `<Weiter von="wily" loesen={{ ursache, dinge }} ort="…" ohne={["zwilling"]} />` ; `ohne` : un chemin que l'écran montre déjà ; `vorher` : ce qui se ferme d'abord |
+| La phrase exacte de la personne pour Wily | `weiterOeffnen('wily', sache, { von, wort })` |
+| Retour sans la ligne d'arrivée | `heim(app)` dans `oeffnen.js` |
+| La question à Wily par sorte de chose | `frageFuer(sache)` dans `sache.js` (MA-3 tient les mots) |
+| La ville demande où elle peut aller | `{ kanal: 'josan-planspiel', v: 1, art: 'weiter-darf', nr, sache }` → `{ von: 'josan-app', art: 'weiter-darf', nr, apps: ['smart', …] }` ; clé éteinte : liste vide, donc aucun bouton |
+| La ville part | `{ …, art: 'weiter-oeffnen', nr, app, sache, wort? }` → `{ von: 'josan-app', art: 'weiter-antwort', nr, ok }` |
+| La ville reçoit | but `{ sache, haus }` ; une page qui ne lit pas `sache` ouvre `haus`. Un problème arrive comme avant, en `{ dossier }`. « Zurück zu Zwilling » renvoie `{ sache, haus }` |
+
 ## 4. Qui se branche où
 
 - **JUMEAU-2 (Zwilling)** : la ville reçoit `{ sache }` comme nouveau but (`josan-ziel`) et ouvre la chose au bon jour. Pour repartir, la page envoie `{ kanal: 'josan-planspiel', v: 1, art: 'weiter-oeffnen', nr, app, sache }`.
