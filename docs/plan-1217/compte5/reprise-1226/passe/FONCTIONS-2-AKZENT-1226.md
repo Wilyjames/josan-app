@@ -65,7 +65,7 @@ Ce que les boutons (sûreté 0,3) changeraient, seulement là où l'app se tromp
 | Seulement de faux boutons | 8 | 3 |
 | Rien montré | 16 | 8 |
 
-**Lecture** : au bureau, presque aucun gain et plus de faux boutons que de bons : ne pas le construire. Chez le Mitarbeiter, 11 sur 22 rattrapés. Parmi les erreurs du Mitarbeiter, 6 ouvrent une carte « Nachricht » pour une simple question mal entendue (« Von ist meine Nächster Schicht »).
+**Lecture** : au bureau, presque aucun gain et plus de faux boutons que de bons : ne pas le construire. Chez le Mitarbeiter, 11 sur 22 rattrapés. Parmi les erreurs du Mitarbeiter, 7 ouvrent une carte « Nachricht » pour une simple question mal entendue (« Von ist meine Nächster Schicht »).
 La partie C annonçait plus, parce qu'elle comptait aussi les phrases que l'app comprend déjà.
 **Pas vérifié** : des phrases neuves ; un vrai Mitarbeiter.
 Outils : `leser2.mjs`, puis `fragen95.test.js` du dépôt, puis `app-zaehl2.mjs`.
