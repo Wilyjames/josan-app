@@ -6842,7 +6842,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.kastenAusSatzAnlegen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:329",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:330",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -6896,7 +6896,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.vorschlagUebernehmen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:249",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:250",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -6919,7 +6919,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.vorschlagZuruecknehmen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:255",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:256",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -7729,7 +7729,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.strategieWaehlen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:775",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:776",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/legacy/App.jsx:11346",
      "ausloeser": {
@@ -7791,7 +7791,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.relaisSchicken",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65",
      "rechtZeile": "src/legacy/App.jsx:11349",
      "ausloeser": {
@@ -7802,7 +7802,7 @@
        "art": "cloche",
        "typ": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354"
+       "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355"
       }
      ],
      "quelle": "D1"
@@ -44966,13 +44966,13 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk:<id> (ou nk-ergaenzt l.578) aux quatre destinataires",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:604"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:617"
       },
       {
        "art": "verlauf",
        "typ": "nichtkonformitaet_erfasst / nichtkonformitaet_ergaenzt (l.574)",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:599"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:612"
       }
      ],
      "quelle": "D4"
@@ -45013,19 +45013,19 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk:<id>:<rolle> à teamleiter/chefin/qm/einsatzleiter (sauf l'auteur)",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:604"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:617"
       },
       {
        "art": "glocke",
        "typ": "nichtkonformitaet_qm_neu (clé qm:nk_eigene_glocke)",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:609"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:622"
       },
       {
        "art": "verlauf",
        "typ": "nichtkonformitaet_erfasst",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:599"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:612"
       }
      ],
      "quelle": "D4"
@@ -45057,13 +45057,13 @@
        "art": "verlauf",
        "typ": "spur de bewerten (aendern)",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1095"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1108"
       },
       {
        "art": "glocke",
        "typ": "keine Glocke an die Einsatzleitung, wenn eine Abweichung als « wesentlich » eingestuft wird: die erwartete Maßnahme wird nicht angekündigt",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:616",
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:629",
        "soll": true
       }
      ],
@@ -45096,7 +45096,7 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-ursache:<id>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:680"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:693"
       }
      ],
      "quelle": "D4"
@@ -45128,7 +45128,7 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-erklaerung:<eid> an ma:<maId>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:939"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:952"
       }
      ],
      "quelle": "D4"
@@ -45160,7 +45160,7 @@
        "art": "glocke",
        "typ": "retrait de la cloche nk-erklaerung:<eid>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:972"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:985"
       }
      ],
      "quelle": "D4"
@@ -45212,13 +45212,13 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-sofort:<id>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:650"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:663"
       },
       {
        "art": "verlauf",
        "typ": "spur sofortmassnahme",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1095"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1108"
       }
      ],
      "quelle": "D4"
@@ -45252,7 +45252,7 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-massnahme:<id>:<mid>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:732"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:745"
       }
      ],
      "quelle": "D4"
@@ -45285,7 +45285,7 @@
        "art": "verlauf",
        "typ": "spur massnahmeZurueckziehen",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1095"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1108"
       }
      ],
      "quelle": "D4"
@@ -45318,7 +45318,7 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-korrektur:<id>:<mid>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:836"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:849"
       }
      ],
      "quelle": "D4"
@@ -45367,7 +45367,7 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-wirksam:<id>:<am>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:885"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:898"
       }
      ],
      "quelle": "D4"
@@ -45410,13 +45410,13 @@
        "art": "glocke",
        "typ": "nk-abschluss-ma:<NK> au signaleur (nkAbschlussMaNach, clé audit:nk_abschluss_ma)",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1014"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1027"
       },
       {
        "art": "glocke",
        "typ": "keine Glocke an QM, der geprüft hat: der Abschluss wird ihm nicht gemeldet",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1031",
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1044",
        "soll": true
       }
      ],
@@ -45448,13 +45448,13 @@
        "art": "verlauf",
        "typ": "nichtkonformitaet_wiedereroeffnet",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1061"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1074"
       },
       {
        "art": "glocke",
        "typ": "keine Glocke an QM oder Einsatzleitung: die wieder geöffnete Akte wartet auf eine neue Prüfung, ohne dass jemand benachrichtigt wird",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1059",
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1072",
        "soll": true
       }
      ],
@@ -45484,7 +45484,7 @@
      "gesteId": "audit.nkErklaerungAbgeben",
      "geste": "src/modules/audit/components/MaNkErklaerungen.jsx:88",
      "schirm": "src/legacy/App.jsx:20042",
-     "rechtZeile": "src/lib/audit/nichtkonformitaeten.js:1136",
+     "rechtZeile": "src/lib/audit/nichtkonformitaeten.js:1149",
      "ausloeser": {
       "art": "klick"
      },
@@ -45493,13 +45493,13 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk-erklaerung-antwort:<eid>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:1001"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:1014"
       },
       {
        "art": "glocke",
        "typ": "retrait « Deine Erklärung ist gefragt » sous qm:erklaerung_glocke_faellt_1121",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:983"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:996"
       }
      ],
      "quelle": "D4"
@@ -45745,13 +45745,13 @@
        "art": "glocke",
        "typ": "nichtkonformitaet nk:<id> (saisie d'origine audit)",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:604"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:617"
       },
       {
        "art": "glocke",
        "typ": "nk-massnahme:<id>:<mid>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:732"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:745"
       }
      ],
      "quelle": "D4"
@@ -45782,7 +45782,7 @@
        "art": "glocke",
        "typ": "nk-korrektur:<id>:<mid>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:836"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:849"
       }
      ],
      "quelle": "D4"
@@ -45814,7 +45814,7 @@
        "art": "glocke",
        "typ": "nk-wirksam:<id>:<am>",
        "an": [],
-       "beleg": "src/lib/audit/nichtkonformitaeten.js:885"
+       "beleg": "src/lib/audit/nichtkonformitaeten.js:898"
       }
      ],
      "quelle": "D4"

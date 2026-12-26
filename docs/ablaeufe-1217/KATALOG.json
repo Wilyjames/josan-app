@@ -5427,7 +5427,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:776",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:777",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5435,7 +5435,7 @@
      "geste": "einsatzsteuerung.strategieWaehlen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:776"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:777"
     },
     {
      "geste": "einsatzsteuerung.baremSpeichern",
@@ -5447,12 +5447,12 @@
      "geste": "einsatzsteuerung.relaisSchicken",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen › Prüfen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355"
     }
    ],
    "endSignal": {
     "was": "cloche question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5585,7 +5585,7 @@
      "geste": "einsatzsteuerung.kastenAusSatzAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:329"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:330"
     },
     {
      "geste": "einsatzsteuerung.zelleNameWaehlen",
@@ -11891,7 +11891,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "state:nichtkonformitaeten wirksamkeit.wirksam = true",
-    "beleg": "src/lib/audit/nichtkonformitaeten.js:849"
+    "beleg": "src/lib/audit/nichtkonformitaeten.js:862"
    },
    "schritte": [
     {
@@ -11908,8 +11908,8 @@
     }
    ],
    "endSignal": {
-    "was": "abschluss écrit (src/lib/audit/nichtkonformitaeten.js:1032) ; le maillon « abweichungen » de la Mappe passe à vorhanden (src/modules/audit/mappeQuellen.js:173)",
-    "beleg": "src/lib/audit/nichtkonformitaeten.js:1032"
+    "was": "abschluss écrit (src/lib/audit/nichtkonformitaeten.js:1045) ; le maillon « abweichungen » de la Mappe passe à vorhanden (src/modules/audit/mappeQuellen.js:173)",
+    "beleg": "src/lib/audit/nichtkonformitaeten.js:1045"
    },
    "weiter": [
     "D4.audit.nkWirksamkeitQm"
@@ -11935,7 +11935,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "state:nichtkonformitaeten insert (erfassen)",
-    "beleg": "src/lib/audit/nichtkonformitaeten.js:598"
+    "beleg": "src/lib/audit/nichtkonformitaeten.js:611"
    },
    "schritte": [
     {
@@ -11958,8 +11958,8 @@
     }
    ],
    "endSignal": {
-    "was": "bewertung + ursache écrites (src/lib/audit/nichtkonformitaeten.js:1094) ; fehlendeSchritte passe à massnahmen",
-    "beleg": "src/lib/audit/nichtkonformitaeten.js:1094"
+    "was": "bewertung + ursache écrites (src/lib/audit/nichtkonformitaeten.js:1107) ; fehlendeSchritte passe à massnahmen",
+    "beleg": "src/lib/audit/nichtkonformitaeten.js:1107"
    },
    "weiter": [
     "D4.audit.nkMassnahmeEinsatz",
@@ -11985,7 +11985,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche nk-erklaerung:<eid> an ma:<maId>",
-    "beleg": "src/lib/audit/nichtkonformitaeten.js:939"
+    "beleg": "src/lib/audit/nichtkonformitaeten.js:952"
    },
    "schritte": [
     {
@@ -11996,8 +11996,8 @@
     }
    ],
    "endSignal": {
-    "was": "erklaerung.antwortAm écrit (src/lib/audit/nichtkonformitaeten.js:995)",
-    "beleg": "src/lib/audit/nichtkonformitaeten.js:995"
+    "was": "erklaerung.antwortAm écrit (src/lib/audit/nichtkonformitaeten.js:1008)",
+    "beleg": "src/lib/audit/nichtkonformitaeten.js:1008"
    },
    "weiter": [
     "D4.audit.nkBewertungQm"
@@ -12022,7 +12022,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche nk:<id> / nk-massnahme:<id>:<mid> reçue par l'Einsatzleitung",
-    "beleg": "src/lib/audit/nichtkonformitaeten.js:604"
+    "beleg": "src/lib/audit/nichtkonformitaeten.js:617"
    },
    "schritte": [
     {
@@ -12045,8 +12045,8 @@
     }
    ],
    "endSignal": {
-    "was": "massnahme.gemeldetAm écrit (korrekturMelden src/lib/audit/nichtkonformitaeten.js:799) → règle nk_wirksamkeit_offen (src/lib/entscheidungen.js:821)",
-    "beleg": "src/lib/audit/nichtkonformitaeten.js:799"
+    "was": "massnahme.gemeldetAm écrit (korrekturMelden src/lib/audit/nichtkonformitaeten.js:812) → règle nk_wirksamkeit_offen (src/lib/entscheidungen.js:821)",
+    "beleg": "src/lib/audit/nichtkonformitaeten.js:812"
    },
    "weiter": [
     "D4.audit.nkWirksamkeitQm"
@@ -12084,8 +12084,8 @@
     }
    ],
    "endSignal": {
-    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1681)",
-    "beleg": "src/lib/audit/nichtkonformitaeten.js:598"
+    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:611), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1681)",
+    "beleg": "src/lib/audit/nichtkonformitaeten.js:611"
    },
    "weiter": [],
    "suite_hors": [],
@@ -12106,7 +12106,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "state:nichtkonformitaeten massnahme.gemeldetAm (toutes les mesures déclarées)",
-    "beleg": "src/lib/audit/nichtkonformitaeten.js:799"
+    "beleg": "src/lib/audit/nichtkonformitaeten.js:812"
    },
    "schritte": [
     {
@@ -12117,8 +12117,8 @@
     }
    ],
    "endSignal": {
-    "was": "wirksamkeit écrite (src/lib/audit/nichtkonformitaeten.js:849) ; « Ja » ouvre la clôture, « Nein » relance une mesure",
-    "beleg": "src/lib/audit/nichtkonformitaeten.js:849"
+    "was": "wirksamkeit écrite (src/lib/audit/nichtkonformitaeten.js:862) ; « Ja » ouvre la clôture, « Nein » relance une mesure",
+    "beleg": "src/lib/audit/nichtkonformitaeten.js:862"
    },
    "weiter": [
     "D4.audit.nkAbschlussTl",
@@ -22992,19 +22992,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Knopf 'Machbarkeit pruefen' im Projekt.",
-    "beleg": "src/lib/zwilling/machbarkeit.js:333"
+    "beleg": "src/lib/zwilling/machbarkeit.js:334"
    },
    "schritte": [
     {
      "geste": "zwilling.machbarkeit",
      "profil": "projektmanager",
      "ecran": "src/lib/zwilling/anker.js:16",
-     "beleg": "src/lib/zwilling/machbarkeit.js:333"
+     "beleg": "src/lib/zwilling/machbarkeit.js:334"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (schreibt:false) (aucun signal de fin)",
-    "beleg": "src/lib/zwilling/machbarkeit.js:333",
+    "beleg": "src/lib/zwilling/machbarkeit.js:334",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],

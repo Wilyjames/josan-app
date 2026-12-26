@@ -10983,8 +10983,8 @@
     "src/modules/audit/components/NkRegister.jsx:273",
     "src/modules/audit/components/NkRegister.jsx:878",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:526",
-    "src/lib/audit/nichtkonformitaeten.js:598"
+    "src/lib/audit/nichtkonformitaeten.js:539",
+    "src/lib/audit/nichtkonformitaeten.js:611"
    ],
    "ecrit": [
     {
@@ -11000,7 +11000,7 @@
     "audit.nkSofortmassnahme"
    ],
    "profil": "qm",
-   "droit": "src/lib/roles.js:1661 (nichtkonformitaet_melden = ALLE_PROFILE) ; garde de porte src/lib/audit/nichtkonformitaeten.js:1132 ; bouton NkRegister.jsx:253 (NK_BEREICH.melden)",
+   "droit": "src/lib/roles.js:1661 (nichtkonformitaet_melden = ALLE_PROFILE) ; garde de porte src/lib/audit/nichtkonformitaeten.js:1145 ; bouton NkRegister.jsx:253 (NK_BEREICH.melden)",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -11010,19 +11010,19 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:604",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:617",
      "quoi": "nichtkonformitaet nk:<id>:<rolle> à teamleiter/chefin/qm/einsatzleiter (sauf l'auteur)",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:609",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:622",
      "quoi": "nichtkonformitaet_qm_neu (clé qm:nk_eigene_glocke)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:599",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:612",
      "quoi": "nichtkonformitaet_erfasst",
      "devrait": false
     }
@@ -11037,8 +11037,8 @@
     "src/modules/audit/components/MaAbweichungMelden.jsx:232",
     "src/modules/audit/components/MaAbweichungMelden.jsx:124",
     "src/modules/audit/components/MaAbweichungMelden.jsx:127",
-    "src/lib/audit/nichtkonformitaeten.js:573",
-    "src/lib/audit/nichtkonformitaeten.js:598"
+    "src/lib/audit/nichtkonformitaeten.js:586",
+    "src/lib/audit/nichtkonformitaeten.js:611"
    ],
    "ecrit": [
     {
@@ -11057,18 +11057,18 @@
     "audit.nkBewerten"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/lib/roles.js:1661 (nichtkonformitaet_melden = ALLE_PROFILE) ; drole 'mitarbeiter' passé à la porte MaAbweichungMelden.jsx:137, la torWache se tait devant ce mot (en-tête l.6-8) ; garde src/lib/audit/nichtkonformitaeten.js:1132",
+   "droit": "src/lib/roles.js:1661 (nichtkonformitaet_melden = ALLE_PROFILE) ; drole 'mitarbeiter' passé à la porte MaAbweichungMelden.jsx:137, la torWache se tait devant ce mot (en-tête l.6-8) ; garde src/lib/audit/nichtkonformitaeten.js:1145",
    "peutAussi": [],
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:604",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:617",
      "quoi": "nichtkonformitaet nk:<id> (ou nk-ergaenzt l.578) aux quatre destinataires",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:599",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:612",
      "quoi": "nichtkonformitaet_erfasst / nichtkonformitaet_ergaenzt (l.574)",
      "devrait": false
     }
@@ -11083,8 +11083,8 @@
     "src/modules/audit/components/NkRegister.jsx:457",
     "src/modules/audit/components/NkRegister.jsx:601",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:616",
-    "src/lib/audit/nichtkonformitaeten.js:1094"
+    "src/lib/audit/nichtkonformitaeten.js:629",
+    "src/lib/audit/nichtkonformitaeten.js:1107"
    ],
    "ecrit": [
     {
@@ -11110,13 +11110,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1095",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1108",
      "quoi": "spur de bewerten (aendern)",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:616",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:629",
      "quoi": "keine Glocke an die Einsatzleitung, wenn eine Abweichung als « wesentlich » eingestuft wird: die erwartete Maßnahme wird nicht angekündigt",
      "devrait": true
     }
@@ -11131,8 +11131,8 @@
     "src/modules/audit/components/NkRegister.jsx:463",
     "src/modules/audit/components/NkRegister.jsx:630",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:636",
-    "src/lib/audit/nichtkonformitaeten.js:1094"
+    "src/lib/audit/nichtkonformitaeten.js:649",
+    "src/lib/audit/nichtkonformitaeten.js:1107"
    ],
    "ecrit": [
     {
@@ -11147,7 +11147,7 @@
     "audit.nkMassnahmeHinzufuegen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme : master, chefin, teamleiter, qm, einsatzleiter) ; garde src/lib/audit/nichtkonformitaeten.js:1149",
+   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme : master, chefin, teamleiter, qm, einsatzleiter) ; garde src/lib/audit/nichtkonformitaeten.js:1162",
    "peutAussi": [
     "qm",
     "teamleiter",
@@ -11157,13 +11157,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:650",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:663",
      "quoi": "nichtkonformitaet nk-sofort:<id>",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1095",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1108",
      "quoi": "spur sofortmassnahme",
      "devrait": false
     }
@@ -11178,8 +11178,8 @@
     "src/modules/audit/components/NkRegister.jsx:469",
     "src/modules/audit/components/NkRegister.jsx:643",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:663",
-    "src/lib/audit/nichtkonformitaeten.js:1094"
+    "src/lib/audit/nichtkonformitaeten.js:676",
+    "src/lib/audit/nichtkonformitaeten.js:1107"
    ],
    "ecrit": [
     {
@@ -11203,7 +11203,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:680",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:693",
      "quoi": "nichtkonformitaet nk-ursache:<id>",
      "devrait": false
     }
@@ -11218,8 +11218,8 @@
     "src/modules/audit/components/NkRegister.jsx:481",
     "src/modules/audit/components/NkRegister.jsx:666",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:691",
-    "src/lib/audit/nichtkonformitaeten.js:1094"
+    "src/lib/audit/nichtkonformitaeten.js:704",
+    "src/lib/audit/nichtkonformitaeten.js:1107"
    ],
    "ecrit": [
     {
@@ -11235,7 +11235,7 @@
     "audit.nkMassnahmeZurueckziehen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1150",
+   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1163",
    "peutAussi": [
     "qm",
     "teamleiter",
@@ -11245,7 +11245,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:732",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:745",
      "quoi": "nichtkonformitaet nk-massnahme:<id>:<mid>",
      "devrait": false
     }
@@ -11260,7 +11260,7 @@
     "src/modules/audit/components/NkRegister.jsx:417",
     "src/modules/audit/components/NkRegister.jsx:761",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:765"
+    "src/lib/audit/nichtkonformitaeten.js:778"
    ],
    "ecrit": [
     {
@@ -11275,7 +11275,7 @@
     "audit.nkMassnahmeHinzufuegen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1151",
+   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1164",
    "peutAussi": [
     "qm",
     "teamleiter",
@@ -11285,7 +11285,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1095",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1108",
      "quoi": "spur massnahmeZurueckziehen",
      "devrait": false
     }
@@ -11300,7 +11300,7 @@
     "src/modules/audit/components/NkRegister.jsx:411",
     "src/modules/audit/components/NkRegister.jsx:745",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:799"
+    "src/lib/audit/nichtkonformitaeten.js:812"
    ],
    "ecrit": [
     {
@@ -11315,7 +11315,7 @@
     "audit.nkWirksamkeitPruefen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1152",
+   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1165",
    "peutAussi": [
     "qm",
     "teamleiter",
@@ -11325,7 +11325,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:836",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:849",
      "quoi": "nichtkonformitaet nk-korrektur:<id>:<mid>",
      "devrait": false
     }
@@ -11340,7 +11340,7 @@
     "src/modules/audit/components/NkRegister.jsx:498",
     "src/modules/audit/components/NkRegister.jsx:774",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:849"
+    "src/lib/audit/nichtkonformitaeten.js:862"
    ],
    "ecrit": [
     {
@@ -11365,7 +11365,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:885",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:898",
      "quoi": "nichtkonformitaet nk-wirksam:<id>:<am>",
      "devrait": false
     }
@@ -11380,7 +11380,7 @@
     "src/modules/audit/components/NkRegister.jsx:475",
     "src/modules/audit/components/NkRegister.jsx:710",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:903"
+    "src/lib/audit/nichtkonformitaeten.js:916"
    ],
    "ecrit": [
     {
@@ -11405,7 +11405,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:939",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:952",
      "quoi": "nichtkonformitaet nk-erklaerung:<eid> an ma:<maId>",
      "devrait": false
     }
@@ -11420,7 +11420,7 @@
     "src/modules/audit/components/NkRegister.jsx:445",
     "src/modules/audit/components/NkRegister.jsx:733",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:956"
+    "src/lib/audit/nichtkonformitaeten.js:969"
    ],
    "ecrit": [
     {
@@ -11442,7 +11442,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:972",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:985",
      "quoi": "retrait de la cloche nk-erklaerung:<eid>",
      "devrait": false
     }
@@ -11456,7 +11456,7 @@
    "appels": [
     "src/modules/audit/components/MaNkErklaerungen.jsx:88",
     "src/modules/audit/components/MaNkErklaerungen.jsx:57",
-    "src/lib/audit/nichtkonformitaeten.js:981"
+    "src/lib/audit/nichtkonformitaeten.js:994"
    ],
    "ecrit": [
     {
@@ -11471,18 +11471,18 @@
     "audit.nkUrsacheFesthalten"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/lib/audit/nichtkonformitaeten.js:1136 (erklaerungAbgeben sous nichtkonformitaet_melden) + darfErklaerungAbgeben sur la personne de session src/lib/audit/nichtkonformitaeten.js:991",
+   "droit": "src/lib/audit/nichtkonformitaeten.js:1149 (erklaerungAbgeben sous nichtkonformitaet_melden) + darfErklaerungAbgeben sur la personne de session src/lib/audit/nichtkonformitaeten.js:1004",
    "peutAussi": [],
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1001",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1014",
      "quoi": "nichtkonformitaet nk-erklaerung-antwort:<eid>",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:983",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:996",
      "quoi": "retrait « Deine Erklärung ist gefragt » sous qm:erklaerung_glocke_faellt_1121",
      "devrait": false
     }
@@ -11497,7 +11497,7 @@
     "src/modules/audit/components/NkRegister.jsx:516",
     "src/modules/audit/components/NkRegister.jsx:804",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:1013"
+    "src/lib/audit/nichtkonformitaeten.js:1026"
    ],
    "ecrit": [
     {
@@ -11512,7 +11512,7 @@
     "audit.nkWiedereroeffnen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1683 (nichtkonformitaet_abschluss : master, chefin, teamleiter) ; garde src/lib/audit/nichtkonformitaeten.js:1153",
+   "droit": "src/lib/roles.js:1683 (nichtkonformitaet_abschluss : master, chefin, teamleiter) ; garde src/lib/audit/nichtkonformitaeten.js:1166",
    "peutAussi": [
     "chefin",
     "master"
@@ -11520,13 +11520,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1014",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1027",
      "quoi": "nk-abschluss-ma:<NK> au signaleur (nkAbschlussMaNach, clé audit:nk_abschluss_ma)",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1031",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1044",
      "quoi": "keine Glocke an QM, der geprüft hat: der Abschluss wird ihm nicht gemeldet",
      "devrait": true
     }
@@ -11541,7 +11541,7 @@
     "src/modules/audit/components/NkRegister.jsx:520",
     "src/modules/audit/components/NkRegister.jsx:829",
     "src/modules/audit/components/NkRegister.jsx:198",
-    "src/lib/audit/nichtkonformitaeten.js:1042"
+    "src/lib/audit/nichtkonformitaeten.js:1055"
    ],
    "ecrit": [
     {
@@ -11556,7 +11556,7 @@
     "audit.nkWirksamkeitPruefen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1683 (nichtkonformitaet_abschluss) ; garde src/lib/audit/nichtkonformitaeten.js:1154",
+   "droit": "src/lib/roles.js:1683 (nichtkonformitaet_abschluss) ; garde src/lib/audit/nichtkonformitaeten.js:1167",
    "peutAussi": [
     "chefin",
     "master"
@@ -11564,13 +11564,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1061",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1074",
      "quoi": "nichtkonformitaet_wiedereroeffnet",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1059",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1072",
      "quoi": "keine Glocke an QM oder Einsatzleitung: die wieder geöffnete Akte wartet auf eine neue Prüfung, ohne dass jemand benachrichtigt wird",
      "devrait": true
     }
@@ -11920,13 +11920,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:604",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:617",
      "quoi": "nichtkonformitaet nk:<id> (saisie d'origine audit)",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:732",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:745",
      "quoi": "nk-massnahme:<id>:<mid>",
      "devrait": false
     }
@@ -11940,7 +11940,7 @@
    "appels": [
     "src/modules/audit/components/AuditParcours.jsx:606",
     "src/modules/audit/components/AuditParcours.jsx:231",
-    "src/lib/audit/nichtkonformitaeten.js:799"
+    "src/lib/audit/nichtkonformitaeten.js:812"
    ],
    "ecrit": [
     {
@@ -11963,7 +11963,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:836",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:849",
      "quoi": "nk-korrektur:<id>:<mid>",
      "devrait": false
     }
@@ -11977,7 +11977,7 @@
    "appels": [
     "src/modules/audit/components/AuditParcours.jsx:644",
     "src/modules/audit/components/AuditParcours.jsx:237",
-    "src/lib/audit/nichtkonformitaeten.js:849"
+    "src/lib/audit/nichtkonformitaeten.js:862"
    ],
    "ecrit": [
     {
@@ -11999,7 +11999,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:885",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:898",
      "quoi": "nk-wirksam:<id>:<am>",
      "devrait": false
     }
@@ -12091,7 +12091,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:806) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:806) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:333)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -29004,17 +29004,17 @@
     {
      "art": "glocke",
      "typ": "nichtkonformitaet nk:<id>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:604",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:617",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "nichtkonformitaet_erfasst",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:599",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:612",
      "soll": false
     }
    ],
-   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1681)",
+   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:611), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1681)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29042,7 +29042,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "plan du jour baustelleDesTages (src/modules/audit/maMeldung.js:21) + dossiers ouverts du même fait (src/lib/audit/nichtkonformitaeten.js:555)",
+      "daten": "plan du jour baustelleDesTages (src/modules/audit/maMeldung.js:21) + dossiers ouverts du même fait (src/lib/audit/nichtkonformitaeten.js:568)",
       "schwelle": "le Mitarbeiter tape le fait ; le jumeau préremplit le chantier et range un doublon en Ergänzung",
       "sichtbar": "toast « Abweichung gemeldet » + liste « Gemeldet » (MaAbweichungMelden.jsx:247)",
       "zurueck": "fehlt (aucun retrait de Meldung)"
@@ -29071,7 +29071,7 @@
    "ereignis": {
     "art": "db",
     "quoi": "state:nichtkonformitaeten insert (erfassen)",
-    "ou": "src/lib/audit/nichtkonformitaeten.js:598"
+    "ou": "src/lib/audit/nichtkonformitaeten.js:611"
    },
    "erkennung": {
     "heute": "src/lib/entscheidungen.js:1681 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
@@ -29081,29 +29081,29 @@
     {
      "art": "verlauf",
      "typ": "spur bewerten/ursache",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1095",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1108",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "nk-ursache:<id>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:680",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:693",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "nk-erklaerung:<eid> an ma:<maId>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:939",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:952",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "évaluation faite → Einsatzleitung (aucune cloche dans bewerten)",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:616",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:629",
      "soll": true
     }
    ],
-   "endSignal": "bewertung + ursache écrites (src/lib/audit/nichtkonformitaeten.js:1094) ; fehlendeSchritte passe à massnahmen",
+   "endSignal": "bewertung + ursache écrites (src/lib/audit/nichtkonformitaeten.js:1107) ; fehlendeSchritte passe à massnahmen",
    "domaene": "terrain",
    "regler": {
     "wo": [
@@ -29165,7 +29165,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1175)",
+      "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1188)",
       "schwelle": "proposer schwere/wesentlich ; l'acte reste humain au-delà du niveau 3",
       "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1681) + Verlauf",
       "zurueck": "fehlt (une nouvelle évaluation réécrit, aucun retour daté)"
@@ -29198,7 +29198,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "ursache existante et erklaerungen du dossier (src/lib/audit/nichtkonformitaeten.js:663)",
+      "daten": "ursache existante et erklaerungen du dossier (src/lib/audit/nichtkonformitaeten.js:676)",
       "schwelle": "dossier évalué sans analyse ; une Erklärung répondue complète l'analyse",
       "sichtbar": "cloche nk-ursache (nichtkonformitaeten.js:680)",
       "zurueck": "réécriture : le panneau repart des Warum écrits (NkRegister.jsx:918)"
@@ -29227,7 +29227,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "cloche nk:<id> / nk-massnahme:<id>:<mid> reçue par l'Einsatzleitung",
-    "ou": "src/lib/audit/nichtkonformitaeten.js:604"
+    "ou": "src/lib/audit/nichtkonformitaeten.js:617"
    },
    "erkennung": {
     "heute": "src/lib/entscheidungen.js:829 (règle nk_frist_ueberschritten — mais besitzer qm)",
@@ -29237,23 +29237,23 @@
     {
      "art": "glocke",
      "typ": "nk-sofort:<id>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:650",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:663",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "nk-massnahme:<id>:<mid>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:732",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:745",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "nk-korrektur:<id>:<mid>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:836",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:849",
      "soll": false
     }
    ],
-   "endSignal": "massnahme.gemeldetAm écrit (korrekturMelden src/lib/audit/nichtkonformitaeten.js:799) → règle nk_wirksamkeit_offen (src/lib/entscheidungen.js:821)",
+   "endSignal": "massnahme.gemeldetAm écrit (korrekturMelden src/lib/audit/nichtkonformitaeten.js:812) → règle nk_wirksamkeit_offen (src/lib/entscheidungen.js:821)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29262,7 +29262,7 @@
    "kette": "la vérification QM démarre par la règle nk_wirksamkeit_offen (entscheidungen.js:818), sans niveau",
    "schutz": [
     {
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1149",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1162",
      "plafond": "garde-fou 2",
      "quoi": "les quatre portes de mesure sous nichtkonformitaet_massnahme"
     }
@@ -29318,10 +29318,10 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "ursache, schwere et annuaire (src/lib/audit/nichtkonformitaeten.js:691)",
+      "daten": "ursache, schwere et annuaire (src/lib/audit/nichtkonformitaeten.js:704)",
       "schwelle": "dossier évalué et analysé sans mesure vivante",
       "sichtbar": "cloche nk-massnahme (nichtkonformitaeten.js:732)",
-      "zurueck": "massnahmeZurueckziehen avec grund (src/lib/audit/nichtkonformitaeten.js:765)"
+      "zurueck": "massnahmeZurueckziehen avec grund (src/lib/audit/nichtkonformitaeten.js:778)"
      },
      "stufen": {
       "1": "signaler « Maßnahmen fehlen »",
@@ -29345,7 +29345,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "mesure ouverte et sa Frist (src/lib/audit/nichtkonformitaeten.js:799) ; preuve terrain (Durchführung, Kontrolle)",
+      "daten": "mesure ouverte et sa Frist (src/lib/audit/nichtkonformitaeten.js:812) ; preuve terrain (Durchführung, Kontrolle)",
       "schwelle": "Frist échue sans déclaration → rappel ; preuve terrain trouvée → déclaration proposée",
       "sichtbar": "cloche nk-korrektur (nichtkonformitaeten.js:836)",
       "zurueck": "fehlt (une déclaration ne se retire pas ; la Wirksamkeit « Nein » rouvre le cycle)"
@@ -29374,7 +29374,7 @@
    "ereignis": {
     "art": "db",
     "quoi": "state:nichtkonformitaeten massnahme.gemeldetAm (toutes les mesures déclarées)",
-    "ou": "src/lib/audit/nichtkonformitaeten.js:799"
+    "ou": "src/lib/audit/nichtkonformitaeten.js:812"
    },
    "erkennung": {
     "heute": "src/lib/entscheidungen.js:821 (règle nk_wirksamkeit_offen)",
@@ -29384,11 +29384,11 @@
     {
      "art": "glocke",
      "typ": "nk-wirksam:<id>:<am>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:885",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:898",
      "soll": false
     }
    ],
-   "endSignal": "wirksamkeit écrite (src/lib/audit/nichtkonformitaeten.js:849) ; « Ja » ouvre la clôture, « Nein » relance une mesure",
+   "endSignal": "wirksamkeit écrite (src/lib/audit/nichtkonformitaeten.js:862) ; « Ja » ouvre la clôture, « Nein » relance une mesure",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29397,7 +29397,7 @@
    "kette": "la clôture (teamleiter) n'est démarrée par rien : aucune règle ne la signale",
    "schutz": [
     {
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1019",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1032",
      "plafond": "garde-fou 2",
      "quoi": "pas de clôture sans Wirksamkeit vérifiée et confirmée"
     }
@@ -29449,7 +29449,7 @@
    "ereignis": {
     "art": "db",
     "quoi": "state:nichtkonformitaeten wirksamkeit.wirksam = true",
-    "ou": "src/lib/audit/nichtkonformitaeten.js:849"
+    "ou": "src/lib/audit/nichtkonformitaeten.js:862"
    },
    "erkennung": {
     "heute": null,
@@ -29459,23 +29459,23 @@
     {
      "art": "glocke",
      "typ": "nk-abschluss-ma:<NK> (clé audit:nk_abschluss_ma)",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1014",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1027",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "nichtkonformitaet_wiedereroeffnet",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1061",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1074",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "dossier rouvert → QM",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1059",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1072",
      "soll": true
     }
    ],
-   "endSignal": "abschluss écrit (src/lib/audit/nichtkonformitaeten.js:1032) ; le maillon « abweichungen » de la Mappe passe à vorhanden (src/modules/audit/mappeQuellen.js:173)",
+   "endSignal": "abschluss écrit (src/lib/audit/nichtkonformitaeten.js:1045) ; le maillon « abweichungen » de la Mappe passe à vorhanden (src/modules/audit/mappeQuellen.js:173)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29484,12 +29484,12 @@
    "kette": "fin de chaîne ; une réouverture renvoie au QM sans signal",
    "schutz": [
     {
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1153",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1166",
      "plafond": "garde-fou 2",
      "quoi": "clore/rouvrir : master, chefin, teamleiter — jamais le QM"
     },
     {
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1029",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1042",
      "plafond": "garde-fou 2",
      "quoi": "clôture sans étape R13 seulement avec Ausnahme motivée"
     }
@@ -29515,7 +29515,7 @@
       "daten": "wirksamkeit et nkSchritteVorAbschluss (src/lib/audit/nichtkonformitaeten.js:276)",
       "schwelle": "Wirksamkeit confirmée et aucune étape R13 manquante",
       "sichtbar": "Verlauf nichtkonformitaet_geschlossen + cloche au signaleur (l.1014)",
-      "zurueck": "wiedereroeffnen avec grund (src/lib/audit/nichtkonformitaeten.js:1042)"
+      "zurueck": "wiedereroeffnen avec grund (src/lib/audit/nichtkonformitaeten.js:1055)"
      },
      "stufen": {
       "1": "signaler au Teamleiter le dossier prêt à clore",
@@ -29539,10 +29539,10 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "dossiers clos + nouvelles Meldungen du même fait (src/lib/audit/nichtkonformitaeten.js:555)",
+      "daten": "dossiers clos + nouvelles Meldungen du même fait (src/lib/audit/nichtkonformitaeten.js:568)",
       "schwelle": "récidive : Meldung sur un dossier clos du même titre/chantier",
       "sichtbar": "Verlauf nichtkonformitaet_wiedereroeffnet (l.1061)",
-      "zurueck": "schliessen à nouveau (src/lib/audit/nichtkonformitaeten.js:1013)"
+      "zurueck": "schliessen à nouveau (src/lib/audit/nichtkonformitaeten.js:1026)"
      },
      "stufen": {
       "1": "signaler la récidive",
@@ -29568,7 +29568,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "cloche nk-erklaerung:<eid> an ma:<maId>",
-    "ou": "src/lib/audit/nichtkonformitaeten.js:939"
+    "ou": "src/lib/audit/nichtkonformitaeten.js:952"
    },
    "erkennung": {
     "heute": "src/modules/audit/components/MaNkErklaerungen.jsx:31 (erklaerungenFuer, carte « Deine Erklärung ist gefragt »)",
@@ -29578,11 +29578,11 @@
     {
      "art": "glocke",
      "typ": "nk-erklaerung-antwort:<eid>",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:1001",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1014",
      "soll": false
     }
    ],
-   "endSignal": "erklaerung.antwortAm écrit (src/lib/audit/nichtkonformitaeten.js:995)",
+   "endSignal": "erklaerung.antwortAm écrit (src/lib/audit/nichtkonformitaeten.js:1008)",
    "domaene": "terrain",
    "regler": {
     "wo": [
@@ -29593,7 +29593,7 @@
    "kette": "la réponse revient au QM par la cloche nk-erklaerung-antwort, sans niveau",
    "schutz": [
     {
-     "ou": "src/lib/audit/nichtkonformitaeten.js:991",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1004",
      "plafond": "garde-fou 1",
      "quoi": "seule la personne interrogée (session) répond"
     }
@@ -29741,7 +29741,7 @@
     {
      "art": "glocke",
      "typ": "nk:<id> / nk-massnahme (corrections assignées)",
-     "ou": "src/lib/audit/nichtkonformitaeten.js:732",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:745",
      "soll": false
     }
    ],
@@ -29882,7 +29882,7 @@
       "daten": "luecken(ketten) et korrekturFuer (src/modules/audit/parcours.js:203)",
       "schwelle": "lacune « fehlt » sans correction",
       "sichtbar": "cloches nk / nk-massnahme",
-      "zurueck": "massnahmeZurueckziehen au registre (src/lib/audit/nichtkonformitaeten.js:765)"
+      "zurueck": "massnahmeZurueckziehen au registre (src/lib/audit/nichtkonformitaeten.js:778)"
      },
      "stufen": {
       "1": "montrer les lacunes sans correction",
@@ -50409,7 +50409,7 @@
    "lot": "antraege"
   },
   {
-   "ou": "src/lib/audit/nichtkonformitaeten.js:1153",
+   "ou": "src/lib/audit/nichtkonformitaeten.js:1166",
    "plafond": "garde-fou 2",
    "quoi": "clore/rouvrir une NK : master, chefin, teamleiter ; le QM ne clôt pas",
    "lot": "smartAudit"
