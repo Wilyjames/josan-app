@@ -1325,6 +1325,8 @@ const REUNION_1226_APP = Object.freeze([[" import { woerterbuchDarf } from \"../
   [",...(account&&account.role&&account.role!==\"mitarbeiter\"?{kontoRolle:account.role}:account&&account.role&&!account.mitarbeiter_id?{kontoOhneAkte:true}:{})});/* 26.12.2026 : le compte réel sous la session MA (refusVorab1218.js, MA_KONTO).", "});/*"],
   ["!woerterbuchDarf(drole)", "false"]]);
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  // 26.12 (MA-TELEFON) : ohne lesbare Zeit steht keine Zeit, nie « Invalid Date »
+  if (pfad === "src/modules/chat/components/DispoChatFaeden.jsx") quelle = quelle.replace(' import { zeitOderLeer } from "../../../lib/zeitOderLeer.js";', "").replace('return zeitOderLeer(ts, (d) => d.toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" }));', 'return new Date(ts).toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" });');
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of REUNION_1226_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // das jüngste zuerst
   quelle = ohneKopfWoche(pfad, quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt, n] of EIGENE_AKTE_APP) if (quelle.split(neu).length - 1 === n) quelle = quelle.split(neu).join(alt);   // das jüngste zuerst
