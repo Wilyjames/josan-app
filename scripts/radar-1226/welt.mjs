@@ -18,4 +18,5 @@ return Object.assign(w, { NK, nkSetzen, unfall });
 export async function radarOeffnen(s) {
   await s.geh("/lage"); await s.ruhig(20000, 2000); await s.page.waitForSelector("details[data-dimension=radar]", { state: "attached", timeout: 20000 }).catch(() => {});
   for (let i = 0; i < 3; i++) { await s.page.evaluate(() => document.querySelectorAll("details:not([open])").forEach((x) => { x.open = true; })); await pause(300); }
+  await s.page.evaluate(() => document.querySelectorAll("details[data-dimension=radar] h4 button[aria-expanded=false]").forEach((x) => x.click())); await pause(200);   // « Alle zeigen »
 }
