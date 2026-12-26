@@ -7,7 +7,7 @@
 //    heim(app)                                    → true | false              « Zurück zu … » : dieselbe Adresse, Zeile, Höhe ; in die Stadt : dieselbe Sache
 // ============================================================
 import { hostDarf, verbundenHost } from "../../modules/smart/verbundenHost.js";
-import { dossierDarf } from "../zwilling/dossierSpeicher1225.js";
+import { dossierDarf, dossierMerken } from "../zwilling/dossierSpeicher1225.js";
 import { werJetzt } from "../zwilling/loesen/ausfuehren.js";
 import { berlinTag, dayDate } from "../dates.js";
 import { APPS, frageFuer, HAUS, sacheRein, teamZiel } from "./sache.js";
@@ -29,7 +29,7 @@ export const HAUS_TUEREN = {
   async stadt(sache, zurueck, wer) {
     const { stadtOeffnen } = await import("../../modules/planspielFassung/josan/oeffnen.js");
     if (sache.ursache && dossierDarf({ art: sache.ursache, dinge: sache.dinge }, wer)) {
-      const [{ problemDossier }, { dossierMerken }, { dossierVoll }] = await Promise.all([import("../zwilling/problemDossier1225.js"), import("../zwilling/dossierSpeicher1225.js"), import("../../modules/planspielFassung/josan/dossierMitgeben.js")]);
+      const [{ problemDossier }, { dossierVoll }] = await Promise.all([import("../zwilling/problemDossier1225.js"), import("../../modules/planspielFassung/josan/dossierMitgeben.js")]);
       const roh = await problemDossier({ ursache: sache.ursache, dinge: sache.dinge, titel: sache.name, ort: sache.art === "schicht" ? sache.name : "", zurueck }, { wer }), d = roh && await dossierVoll(roh, wer), da = d && dossierMerken(d, wer);
       if (da && stadtOeffnen({ dossier: d.machbar ? { ...da, machbar: d.machbar } : da })) return true;
     }
@@ -73,3 +73,8 @@ export async function weiterOeffnen(app, roh, { von = null, el = null, wort = ""
 export async function fadenWaehlen(reise, faden, T = HAUS_TUEREN) { reiseNachtragen(reise.nr, { faden, wahl: null, satz: "", statt: null }); await T.teamFaden(faden); }
 /** « Zurück zu … ». Die Tür der Stadt wird mit ihrer Regel geholt (weiterBereit) : der Weg zurück wartet nicht. */
 export const heim = (app) => zurueckGehen(app, window, (s) => !!stadtTuer && stadtTuer({ sache: s, haus: HAUS[s.art] }));
+/** Ein Fall (Dossier) reiste mit einer Sache aus Team oder Wily in die Stadt : zurück in denselben Chat, dieselbe Antwort. Aus Smart geht der eigene Rückweg des Dossiers (josan/dossierPost.js). */
+export function fallHeim(d, wer = null, T = HAUS_TUEREN) {
+  const r = T.an() ? reiseFuer("zwilling") : null, id = (l) => ((Array.isArray(l) && l[0]) || {}).id; if (!r || !r.von || r.von.app === "smart" || !d || !id(d.dinge) || id(d.dinge) !== id(r.sache.dinge)) return false;
+  if (wer) dossierMerken(d, wer); return heim("zwilling");
+}
