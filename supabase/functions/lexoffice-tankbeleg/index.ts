@@ -34,7 +34,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { lauf, modus, schluesselAufloesen } from "./kern.js";
-import { mitZuschnitt, versandBereit, zuschnittAn, ZUSCHNITT_SUFFIX } from "./kern.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
+import { anlageOderNull, mitZuschnitt, versandBereit, zuschnittAn } from "./kern.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
 import { abgleichLauf, schonDaAn } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208
 import { strengAn, bearerToken, pruefenAnfrage, vorabLauf, neuerTakt } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208
 import { vorschauAn, mitVorschau, kategorienLauf } from "./kern.js";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214
@@ -272,22 +272,9 @@ Deno.serve(async (req: Request) => {
       });
       return Response.json(r);
     }
-    // la pièce : app_state 'file:<id>' ({ name, type, data }) ; sinon le bucket privé kv-dateien (même nom d'objet).
-    // Pour un Zuschnitt (streng) : une erreur de lecture LÈVE (reprise), seule l'absence rend null.
-    const ladenRoh = async (id: string) => {
-      const streng = id.endsWith(ZUSCHNITT_SUFFIX);
-      const { data, error } = await sb.from("app_state").select("value").eq("key", "file:" + id).maybeSingle();
-      if (streng && error) throw error;
-      let o: { data?: string } | null = null;
-      try { o = data && data.value ? JSON.parse(data.value) : null; } catch { o = null; }
-      if (o && typeof o.data === "string") return o;
-      const { data: blob, error: fehlerBlob } = await sb.storage.from("kv-dateien").download("file:" + id);
-      if (!blob) {
-        if (streng && fehlerBlob && !/not.?found|404|400/i.test(String((fehlerBlob as { message?: unknown }).message || "") + String((fehlerBlob as { statusCode?: unknown }).statusCode || ""))) throw fehlerBlob;
-        return null;
-      }
-      try { const s = JSON.parse(await blob.text()); return s && typeof s.data === "string" ? s : null; } catch { return null; }
-    };
+    // la pièce : _shared/anlage.js (26.12) — base, ou renvoi vers le stockage avec empreinte vérifiée. Base ou stockage
+    // muet, ou autre contenu : LÈVE (« datei:nicht_lesbar », reprise) ; seule l'absence sûre rend null.
+    const ladenRoh = (id: string) => anlageOderNull(sb, id);
     // M3 08.12 streng, 2e ordre « EN AMONT » (AUS : rien, le passage d'hier) : avant l'envoi, les unités en attente jamais
     // vérifiées le sont, au même métronome que le passage (2 req/s, budget partagé) ; jamais un POST.
     const takt = neuerTakt();

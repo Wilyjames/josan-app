@@ -799,7 +799,7 @@
     {
       "id": "maTeamB2.aushangBestaetigen",
       "titre_de": "Aushang: Gelesen & verstanden",
-      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144"],
+      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147"],
       "ecrit": [{"art": "repository", "cible": "anschlaegeRepository.alsGelesen (Lesebestätigung)"}],
       "ecran": "Team · Schwarzes Brett (TeamBrett) — src/modules/maTeamB2/TeamBrett.jsx:38",
       "bouton": "Gelesen & verstanden",
@@ -814,7 +814,7 @@
     {
       "id": "maTeamB2.aushangBestaetigungZuruecknehmen",
       "titre_de": "Lesebestätigung zurücknehmen",
-      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151"],
+      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154"],
       "ecrit": [{"art": "repository", "cible": "anschlaegeRepository.lesungZuruecknehmen"}],
       "ecran": "Team · Schwarzes Brett — src/modules/maTeamB2/TeamBrett.jsx:43",
       "bouton": "Bestätigung zurücknehmen",
@@ -925,7 +925,7 @@
     {"ecran": "Plan (palette)", "ou": "src/modules/maDesign2/plan/Plan.jsx:131", "profils_vue": ["mitarbeiter"]},
     {"ecran": "Stunden (palette)", "ou": "src/modules/maDesign2/stunden/Stunden.jsx:154", "profils_vue": ["mitarbeiter"]},
     {"ecran": "Team (TeamMaB1 : Chats, Für dich, Gesendet, Fil, Disposition)", "ou": "src/modules/maTeamB1/TeamMaB1.jsx:67", "profils_vue": ["mitarbeiter"]},
-    {"ecran": "Team · sous-écrans (Gruppe, Sakra-Kanal, Schwarzes Brett)", "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:157", "profils_vue": ["mitarbeiter", "lnb (Sakra-Kanal via KommTeam)"]},
+    {"ecran": "Team · sous-écrans (Gruppe, Sakra-Kanal, Schwarzes Brett)", "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:160", "profils_vue": ["mitarbeiter", "lnb (Sakra-Kanal via KommTeam)"]},
     {"ecran": "Navigation MA (barre / menu)", "ou": "src/modules/maTabbar/MaNav.jsx:23", "profils_vue": ["mitarbeiter"]}
   ],
   "doutes": [

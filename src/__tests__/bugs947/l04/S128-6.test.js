@@ -13,6 +13,7 @@
 //  source est ABSENTE, la source REPOND « rien ».
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { _adresseEinmalVergessen } from "../../../lib/adresseEinmal1225.js";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { geocodeMitGrund, adressePruefen, geoGrundVonAntwort, GEO } from "../../../lib/geo.js";
 
@@ -22,7 +23,7 @@ const antwort = (status, body) => ({ ok: status >= 200 && status < 300, status, 
 beforeEach(() => {
   setDemo(true);
   for (const k of Object.keys(MEM)) delete MEM[k];
-  for (const k of Object.keys(GEO)) delete GEO[k];
+  for (const k of Object.keys(GEO)) delete GEO[k]; _adresseEinmalVergessen();   // chaque essai = une page neuve
 });
 afterEach(() => { globalThis.fetch = echterFetch; vi.restoreAllMocks(); });
 
@@ -116,11 +117,13 @@ describe("BUGS-947 L04 · S128-6 · la cause de l inconnu se distingue", () => {
     //  CE QUE LA CLAUSE DIT DANS SON TITRE NE BOUGE PAS D UN MOT : un refus
     //  concurrent n efface pas le point qu un AUTRE appel a trouve. On mesure
     //  donc la PAIRE — l un trouve, l autre est refuse — et non lequel des deux.
+    //  25.12.2026 — LA MEME QUESTION EN ROUTE EST PARTAGEE (adresseEinmal1225.js) : le second n interroge plus, il recoit la reponse du
+    //  premier. Plus strict qu avant : les DEUX trouvent, aucun 429, une seule demande.
     const trouve = [a, b].filter((r) => r.punkt);
     const refuse = [a, b].filter((r) => r.grund === "zu_viele_anfragen");
-    expect(trouve.length, "un seul des deux trouve").toBe(1);
+    expect(trouve.length, "les deux trouvent").toBe(2); expect(n, "une seule demande").toBe(1);
     expect(trouve[0].punkt, "et il trouve le bon point").toEqual({ lat: 49.3167, lon: 8.4333 });
-    expect(refuse.length, "l autre prend un 429").toBe(1);
+    expect(trouve[1].punkt).toEqual({ lat: 49.3167, lon: 8.4333 }); expect(refuse.length, "aucun ne prend un 429").toBe(0);
     expect(GEO[Object.keys(GEO)[0]], "LE POINT TROUVE SURVIT AU REFUS CONCURRENT")
       .toEqual({ lat: 49.3167, lon: 8.4333 });
   }, 20000);

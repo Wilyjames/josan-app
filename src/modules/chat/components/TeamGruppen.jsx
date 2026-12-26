@@ -8,7 +8,7 @@
 //  (darf_anlegen, verwalter) et montre le refus du serveur s'il arrive.
 //  nurLesen (Nur-Ansicht) : on lit, on n'écrit, ne confirme ni ne verwaltet rien.
 // ============================================================
-import { useTeamAnhaenge, ohneDateiname } from "../teamAnhang1225.js"; import TeamAnhang from "./TeamAnhang.jsx";
+import { useTeamAnhaenge, ohneDateiname } from "../teamAnhang1225.js"; import { zeitOderLeer } from "../../../lib/zeitOderLeer.js"; import TeamAnhang from "./TeamAnhang.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import BildZuschnitt from "../../gemeinsam/BildZuschnitt.jsx";   // KOMM-12 : recadrer, fond blanc
 import { GRUPPEN_TYPEN, gruppenTypLabel, gruppenName, gruppenText, gruppenKuerzel, neueGruppenNachrichtId,
@@ -17,7 +17,7 @@ import { useWiederLesen, nurNeueste } from "../wiederLesen.js";   // rev-chat K3
 import { brouillonNachSenden } from "../logic.js";   // rev-chat K1 : ce qui est tapé pendant l'envoi reste
 
 const fehlerText = (e, tt) => (e && e.code === "42501" ? tt("Dafür fehlt die Berechtigung.") : tt("Das hat nicht geklappt — bitte erneut versuchen."));
-const zeit = (iso) => { try { return new Date(iso).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
+const zeit = (iso) => zeitOderLeer(iso, (d) => d.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }));
 
 export function GruppenBild({ g, groesse = 40 }) {
   return g && g.bild
