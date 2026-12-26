@@ -1,0 +1,59 @@
+g:aufgabe|hier in testdorf geht nix mehr weiter der bagger hat hydraulik leck
+?|du wily mir fehle zwee mann heit in musterstadt
+nachricht-senden|sag em linus er soll de schlissel mitbringe
+nachricht-senden|schreib alle leut wo morge in testdorf sin mir fange erscht um achte a
+g:aufgabe|de enno is heit frieher heem gange um zwei
+g:ist-aendern|trag ein linus war gestern elf stunden da nicht acht
+fz-f6|kannst du gucken wer morgen den kombi hat
+g:aufgabe|wir brauchen für morgen noch zehn baken und zwei rollen flatterband in testdorf
+g:aufgabe|die lampen von gestern liegen noch in testdorf soll wer abholen
+josan-wache|chef vom kunden will morgen um neun mit mir reden mach ne erinnerung
+?|notier mal gleis drei fertig gleis vier morgen
+g:aufgabe|gleis drei is fertig sag das der einsatzleitung
+?|wir sind heute zwei stunden früher fertig geworden
+g:aufgabe|regen seit zehn uhr wir stehen
+g:aufgabe|der sipo ist nicht gekommen ich kann nicht anfangen
+mat-f12|wo bleibt der material lkw
+g:aufgabe|ln für heute kann ich noch nicht machen kunde ist weg
+g:aufgabe|kunde hat unterschrieben ln ist fertig
+g:aufgabe|kunde will nicht unterschreiben
+g:aufgabe|der kunde sagt es fehlen zwei stunden auf dem zettel
+g:aufgabe|mach mal ne aufgabe für cleo bis freitag soll sie die psa listen fertig machen
+koo-f20|was muss ich heute noch erledigen
+koo-f20|alle aufgaben von linus zeigen
+koo-f20|hat cleo ihre aufgabe schon fertig
+nachricht-senden|erinner cleo nochmal an die liste
+pers-f32|wer war letzte woche am meisten krank
+g:aufgabe|bruno kommt ab januar in mein team
+g:aufgabe|ich will bruno in meinem team haben
+g:aufgabe|kannst du enno morgen woanders hinschicken der kann nicht mit linus
+g:aufgabe|linus und enno haben streit
+g:fragen|bin selber krank wer übernimmt
+g:fragen|ich hab morgen arzt um zehn komm später
+g:fragen|ich brauch urlaub vom vierten bis achten januar
+g:fragen|meine stunden von gestern fehlen
+plan-f1|schick mir den plan von nächster woche
+pro-f13|wann ist die nächste sperrpause in testdorf
+plan-f23|darf bruno als sakra arbeiten
+pers-f12|bei wem läuft der sipo schein bald ab
+g:unterweisung|unterweisung für den neuen heute gemacht der heißt cleo
+g:abweichung|einer hat ohne weste gearbeitet in testdorf schreib das auf
+g:aufgabe|zaun in musterstadt is umgefallen vom wind
+g:nk-erledigt|die maßnahme mit dem zaun ist erledigt
+g:aufgabe|kleiner unfall in testdorf keiner verletzt bagger hat zaun gestreift
+g:aufgabe|bus springt nicht an wir kommen später nach testdorf
+g:aufgabe|tankkarte vom kombi zwei geht nicht
+fg-f1|wer fährt morgen nach testdorf
+g:aufgabe|enno soll linus morgen mitnehmen
+?|zimmer für drei leute in testdorf bis donnerstag
+g:aufgabe|im hotel is keine heizung sagen die jungs
+plan-f1|wochenende arbeiten wer kann
+g:po_runde|frag mal in die runde wer samstag kann
+g:po_zusage|cleo hat samstag zugesagt
+g:aufgabe|linus hat abgesagt für morgen
+g:aufgabe|schreib dem büro dass wir morgen fertig werden in testdorf
+g:bericht|bericht für diese woche alles gut nur zwei tage regen
+kom-f1|lies mir meine nachrichten vor
+kom-f1|was hat die einsatzleitung geschrieben
+nachricht-senden|antworte linus ja passt
+josan-wache|stell den wecker auf halb sechs

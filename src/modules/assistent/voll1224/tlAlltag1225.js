@@ -3,11 +3,12 @@
 //  Wer nicht da war, wann jemand ging, was fehlt, was kaputt ist, was der Kunde will : vorher ging das als roher Satz an die Einsatzleitung.
 //  → null · Text des klaren Satzes · { kopf, mehr, frage, chips } : eine Rückfrage
 // ============================================================
-import { TRENNBAR } from "../ausNebensatz1225.js"; import { umgestellt } from "./tlWorte1225.js";
+import { TRENNBAR, ausNebensatz } from "../ausNebensatz1225.js"; import { umgestellt } from "./tlWorte1225.js"; import { nachfeld } from "./tlSprache1226.js";
 /** « morgen erst um 8 losgeht » → « morgen geht erst um 8 los » ; « der bagger ausgefallen ist » → « der bagger ist ausgefallen ». */
 const ZEITVORN = /^(heute|morgen|übermorgen|(?:am\s+|ab\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|ab\s+(?:heute|morgen|sofort))\s+(?:(.+)\s+)?(\p{L}+(?:t|en|ist|sind|muss|kann|soll))$/iu, HAUPT = /^(?:.*(?:arbeit|zeit|schicht|fahrt|leitung|garten|wagen|westen)|leute|gut|spät|nicht|jetzt|bereit|kaputt|gesperrt)$/iu;
 export const satzAus = (t) => {
-  const x = String(t).trim().replace(/^dass?\s+/iu, ""), z = /,/u.test(x) ? null : ZEITVORN.exec(x); if (!z || HAUPT.test(z[3])) return umgestellt(x);
+  const x = String(t).trim().replace(/^dass?\s+/iu, ""), nf = nachfeld(x); if (nf) { const k = satzAus(nf[0]); const k2 = k !== nf[0] ? k : ausNebensatz(`dass ${nf[0]}`).replace(/^Dass\s+/iu, ""); if (k2.toLowerCase() !== nf[0].toLowerCase()) return /^(?:heute|morgen|übermorgen)$/iu.test(nf[1]) ? k2.replace(/^(\S+(?:\s\S+)?\s(?:ist|sind|kommt|kommen|wird|werden|hat|haben|soll|sollen|muss|müssen|geht|gehen|fangen|fängt|fährt|fahren))(?=\s|$)/iu, `$1 ${nf[1]}`) : `${k2} ${nf[1]}`; }   // « … fertig werden in Testdorf » : erst der Satz, dann der Ort
+  const z = /,/u.test(x) ? null : ZEITVORN.exec(x); if (!z || HAUPT.test(z[3])) return umgestellt(x);
   const g = TRENNBAR.exec(z[3].toLowerCase()); return `${z[1]} ${g ? g[2] : z[3]}${z[2] ? ` ${z[2]}` : ""}${g ? ` ${g[1]}` : ""}`;
 };
 const N = "(\\d{1,2}|einen?|eine[nr]?|zwei|drei|vier|fünf|sechs|sieben|acht|zehn)", ZAHL = { zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, zehn: 10 }, zahl = (w) => (/^ein/iu.test(w) ? 1 : ZAHL[String(w).toLowerCase()] || Number(w)), leute = (n) => `${n} ${n === 1 ? "Person" : "Leute"}`;
@@ -48,7 +49,7 @@ export function tlAlltag(z) {
     if (!wer && am && hat("\\bzu\\s+wenig(?:e)?\\s+(?:leute|mann|personal)\\b|\\bunterbesetzt\\b")) return aufgabe("der Einsatzleitung", `Für ${ort} am ${D(am)} fehlen noch Leute. Bitte einteilen`);
   }
 
-  if (!frage && !wer && ort && nimm(`^(?:ein\\s+)?zimmer\\s+für\\s+${N}\\s+${MENSCH}\\s+.*$`) && nach) return `Buche eine Unterkunft für ${zahl(m[1])} ${zahl(m[1]) === 1 ? "Person" : "Personen"} in ${ort} ab ${D(nach)}`;
+  if (!frage && !wer && ort && nimm(`^(?:ein\\s+)?zimmer\\s+für\\s+${N}\\s+${MENSCH}\\s+.*$`) && nach) { const wieviel = `Buche eine Unterkunft für ${zahl(m[1])} ${zahl(m[1]) === 1 ? "Person" : "Personen"} in ${ort}`; return R(`\\bbis\\s+(?:zum\\s+)?${TAG}(?![\\p{L}\\d])`).test(s) && !hat("\\b(?:ab|vom|von)\\s") ? `${wieviel} vom ${D(heute)} bis ${D(nach)}` : `${wieviel} ab ${D(nach)}`; }
   if (!frage && !wer && ort && nimm(`^(?:schick|send)\\p{L}*\\s+(?:mal\\s+|bitte\\s+)*(jemand(?:en)?|einen|noch\\s+wen)\\s+(?:(mit\\s+.{3,}?)\\s+)?(?:nach|zu[rm]?|auf|in)\\s+${ortRe}$`)) return aufgabe("der Einsatzleitung", `Bitte jemanden ${m[2] ? `${m[2]} ` : ""}nach ${ort} schicken`);
   if (wer && !frage && !nein && vor && vor < heute && nimm(`^(?:${WER}\\s+)+(?:ist|war)\\s+(?:schon\\s+)?seit\\s+${TAG}\\s+(?:schon\\s+)?krank$`)) return aufgabe("der Verwaltung", `${wer} ist seit ${D(vor)} krank, bitte eintragen`);
 
