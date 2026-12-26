@@ -84,9 +84,9 @@ const erstesWort = (x) => klein(x).split(/[\s\-/]+/u)[0] || "";
 /** Z0 et S2, 24.12 — les Baustellen dites dans la phrase : le nom entier ; sinon son premier mot (« Musterstadt » pour « Musterstadt Gbf », dès 4 lettres), s'il ne désigne qu'UNE Baustelle du plan. Deux Baustellen du même premier mot : aucune n'est devinée, on demande. */
 export function orteImSatz(satz, welt) { return [...merk("orteImSatz", [satz, (welt && welt.data && welt.data.weeks) || null], () => orteImSatzLesen(satz, welt))]; }
 function orteImSatzLesen(satz, welt) {
-  const k = klein(satz), alle = orteIm(welt), ganz = alle.filter((x) => k.includes(klein(x))); if (ganz.length) return ganz;
-  const w = new Set([...k.split(/[^\p{L}\p{N}-]+/u), ...k.split(/[^\p{L}\p{N}]+/u)].filter((x) => x.length >= 4)), kurz = alle.filter((x) => { const erst = erstesWort(x); return erst.length >= 4 && w.has(erst); });
-  return kurz.length === 1 ? kurz : [];
+  const k = klein(satz), alle = orteIm(welt), ganz = alle.filter((x) => k.includes(klein(x))), schon = new Set(ganz.flatMap((x) => klein(x).split(/[^\p{L}\p{N}]+/u)));
+  const w = new Set([...k.split(/[^\p{L}\p{N}-]+/u), ...k.split(/[^\p{L}\p{N}]+/u)].filter((x) => x.length >= 4)), kurz = alle.filter((x) => { const erst = erstesWort(x); return erst.length >= 4 && w.has(erst) && !schon.has(erst); });
+  return [...ganz, ...kurz.filter((x) => kurz.filter((y) => erstesWort(y) === erstesWort(x)).length === 1)];   // Z0 26.12 : « dario modellingen, falk beispielhausen » nennt zwei Baustellen ; beide gingen verloren
 }
 /** Une seule Baustelle, ou null. */
 /** S1 26.12 : « Nimm zwei Posten weg in Bahnhof Muster » meint die Baustelle, nicht Max Muster : ein Ort aus mehreren Worten nennt keine Person. */
