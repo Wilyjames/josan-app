@@ -33,6 +33,7 @@ const ganzerSatz = (roh, { drole, jetzt, woerter }) => (drole ? (id) => (kenntAm
 /** Nur für Prüfungen. */
 /** Durch welche Tür : zuerst Nummer und gesagter Satz ; findet Wily darin einen falschen Namen, der saubere Satz. */
 const durch = (x, lies) => { const t = lies(x.ruf || x.satz); if (t || !x.ruf) return { ...x, tuer: t }; const u = lies(x.satz); return u ? { ...x, ruf: undefined, tuer: u } : { ...x, tuer: null }; };
+export const trainiertDa = () => !!leser;
 export const leserSetzen = (m) => { leser = m; laedt = null; };
 
 const klein = (x) => String(x || "").toLowerCase(), zahlenIn = (x) => String(x).match(/\d+/gu) || [];

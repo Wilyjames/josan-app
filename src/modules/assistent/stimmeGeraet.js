@@ -43,6 +43,7 @@ import { CHAT_SAETZE } from "../../lib/stimme/chatSprache.js"; import { derb } f
 import { zahlenSchreiben } from "../../lib/stimme/zahlenSprachen.js";
 import { ideen, maStimme } from "../../lib/assistent/maStimme1224.js";
 import { HIER_ZUERST_MS, OHR_ALLEIN_MS, OHR_MAX_S, fernBereit, fernRichten, ohrBereit, ohrHoeren, pausenHoerer } from "./ohrServer.js";
+import { KERN_SAETZE, kernUrteil } from "../../lib/stimme/kernSatz1226.js";
 import { hausSatz, nameErgaenzen, nameGanz } from "../../lib/stimme/hausSatz.js";
 import * as FLUSS from "../../lib/stimme/gespraech1225.js"; import { bereitAn } from "../../lib/stimme/bereit1225.js"; import { geraetVerfuegbar } from "../../lib/stimme/erlaubnis1225.js"; export { geraetVerfuegbar };
 
@@ -149,7 +150,7 @@ export function textAufbereiten(roh) {
 /** Ein gesagter Befehl : « Plane … ein » wird oft als « Plan … ein » gehört (das e geht unter). Nur am Satzanfang und nur,
  *  wenn der Satz mit « ein » endet : dann war es der Befehl. Gilt für beide Hörer. */
 export function ordreRichten(text) {
-  const t = String(text || "").replace(/\b(einen|den|mein|meinen) vorschlag (von|über) (\d+) euro\b/i, "$1 Vorschuss $2 $3 Euro").replace(/\b(bin|ist|sind|war) kann(?=$|[.!?]| und\b)/i, "$1 krank").replace(/^((?:welche[rsnm]?|wer|was|wie|wo)\s.*\s(?:sind|ist)\s.*\S) sein(?=[?.!]?$)/i, (g, a) => (/\s(?:kann|können|soll|sollen|muss|müssen|will|wird|werden|darf)\s/i.test(a) ? g : a));   // der Atem nach der Frage klingt wie « sein » ; « Vorschuss » klingt wie « Vorschlag » ; einen Vorschlag « von 200 Euro » verlangt niemand
+  const t = String(text || "").replace(/^ich (?:komme|kam|kamm|gern) ((?:heute|morgen|übermorgen|am \S+) )?nicht (kommen|arbeiten)\b/i, "Ich kann $1nicht $2").replace(/\b(einen|den|mein|meinen) vorschlag (von|über) (\d+) euro\b/i, "$1 Vorschuss $2 $3 Euro").replace(/\b(bin|ist|sind|war) kann(?=$|[.!?]| und\b)/i, "$1 krank").replace(/^((?:welche[rsnm]?|wer|was|wie|wo)\s.*\s(?:sind|ist)\s.*\S) sein(?=[?.!]?$)/i, (g, a) => (/\s(?:kann|können|soll|sollen|muss|müssen|will|wird|werden|darf)\s/i.test(a) ? g : a));   // der Atem nach der Frage klingt wie « sein » ; « Vorschuss » klingt wie « Vorschlag » ; einen Vorschlag « von 200 Euro » verlangt niemand
   return /^plan\s+\S.*\sein[.!]?$/i.test(t) ? "Plane" + t.slice(4) : t;
 }
 
@@ -223,6 +224,10 @@ export async function hausHoeren({ geraet, liste, ton, woerter, sprache = "de" }
   if (erst && sicherVerstanden(erst, sprache) === 2) return fertig(erst);   // Wily versteht den Satz schon, Wort für Wort : nichts wird daran geändert, auch nicht vom zweiten Hörer
   if (sprache === "de" && akzentAn() && typeof liste.stelle === "function") {
     ton = angehoben(ton); const streng = await nurSaetze(geraet, liste.saetze, ton), r = streng.length ? (liste.satz ||= hausSatz(liste))(streng, woerter) : null;
+    if (!r || r.frage) {   // die kurzen Sätze der Mitarbeiter, noch einmal für sich (lib/stimme/kernSatz1226.js)
+      const frei = woerter.map((x) => x.word).join(" "), k = ton.length < ZWEIT_TAKT * 8 ? kernUrteil((await nurSaetze(geraet, KERN_SAETZE, ton)).map((x) => x.word).join(" "), frei) : null, sag = (x) => mitKomma(textAufbereiten(befehl(x)));
+      if (k) return k.text ? { text: sag(k.text), vertraut: true, haus: true, gleich: null } : { text: sag(k.meinst[0]), vertraut: true, frei, gleich: { meinst: k.meinst.map(sag), schlecht: true, kern: true } };
+    }
     if (r) { const roh = r.worte.join(" "), sag = (x) => mitKomma(textAufbereiten(befehl(liste.zurueck(x)))), text = sag(roh), gleich = liste.gleich(roh), auch = r.frage && !gleich ? sag(r.anderer || woerter.map((x) => x.word).join(" ")) : "";
       return { text, vertraut: true, haus: true, gleich: auch && auch !== text ? { meinst: [text, auch], gehoert: !r.anderer } : gleich }; }   // nur wahrscheinlich : Wily fragt, statt zu wählen
   }

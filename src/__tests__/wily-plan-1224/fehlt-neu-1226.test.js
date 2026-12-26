@@ -1,0 +1,42 @@
+// A1 · Was in wily-examen/FEHLT-1225.md fehlte : Einsatzleitung, Projekte, Teamleiter, Wochenplan, Abwesenheiten. Heute ist Donnerstag, 24.12.2026. Erfundene Namen.
+import { it, expect } from "vitest"; import { SD, wochen, JETZT, kontext } from "./_welt.js"; import { LISTE_GESTEN } from "../../modules/assistent/voll1224/listeGruppe1226.js"; import { fehltNeu, bleibtGanz } from "../../modules/assistent/voll1224/fehltNeu1225.js";
+const zu = (q, drole = "einsatzleiter") => fehltNeu(q, { welt: { data: { weeks: wochen(), stammdaten: SD } }, kontext: { ...kontext(), drole }, jetzt: JETZT }), chips = (r) => ((r || {}).chips || []).map((c) => c.frage), sagt = (q, re, drole) => { const r = zu(q, drole); expect(r && (r.kopf || r), q).toMatch(re); return r; };
+
+it("ein halber Tag : gefragt, nie die Uhrzeit des Termins als Ende der Schicht", () => {
+  for (const q of ["Enno muss dienstag um 10 zum amt, halber tag weg, vormittag", "enno dienstag nur halber tag, vormittag hat er was vor"]) { const r = sagt(q, /halb|Vormittag|keine Schicht/u); expect(JSON.stringify(r)).not.toMatch(/bis 10:00/u); }
+  const v = zu("enno ist dienstag vormittag weg"); if (chips(v).length > 1) expect(chips(v)[0]).toBe("Enno Sandmark arbeitet am 29.12.2026 erst ab 12:00 Uhr");
+  expect(zu("bruno hat dienstag nachmittag schicht in testdorf")).toBe(null); expect(zu("enno dienstag halber tag urlaub")).toBe(null);
+});
+it("« zum Verantwortlichen vor Ort » : eine Rolle, nie ein neuer Platz im Plan", () => { const r = sagt("Mach den Arvid zum Verantwortlichen vor Ort in Beispielhausen am Dienstag", /verantwortlich/u); expect(chips(r).every((x) => /^Schreib /u.test(x))).toBe(true); expect(zu("Wo ist der Verantwortliche für Testdorf?")).toBe(null); });
+it("ein Auftrag mit Nummer : absagen und verschieben, Tag für Tag, nichts von selbst", () => {
+  const nr = wochen().flatMap((w) => w.blocks).flatMap((b) => (b.days || []).map((d) => d && d.anr)).find(Boolean), q = nr || "A-9006", r = zu(`${q} stornieren, der kunde hat abgesagt, grund mit reinschreiben`, "projektmanager"); expect(r.kopf).toContain(q); expect(chips(r).every((x) => /^(?:Sag die Schicht in .* ab|Leg mir eine Aufgabe an: )/u.test(x))).toBe(true);
+  expect(chips(zu(`${q} verschiebt sich, geht erst am 18. januar los`, "projektmanager")).every((x) => /^(?:Verschieb die Schicht in .* auf den |Leg mir eine Aufgabe an: )/u.test(x))).toBe(true);
+  expect(zu("Wie hoch ist die Rechnung zu A-9006?", "projektmanager")).toBe(null); expect(zu("Storniere die Rechnung zu A-9006", "projektmanager")).toBe(null);
+});
+it("Stunden umbuchen : nie die Arbeitszeit auf die genannte Zahl setzen", () => { for (const q of ["bei Joris die letzten 3 stunden vom Montag auf Testdorf umbuchen", "joris 3 std vom montag nach testdorf umbuchen"]) sagt(q, /nicht auf eine andere Baustelle/u, "lohn"); });
+it("was die App nicht führt, sagt Wily", () => {
+  sagt("wo ist das nächste krankenhaus von probeheim aus", /Krankenhaus steht nicht/u); sagt("Welche Strecke darf man bei Musterstadt befahren, während wir da sichern?", /steht nicht in der App/u); sagt("die drei PDFs von A-9004 zu einem zusammenfassen und mir runterladen", /kann ich nicht/u, "projektmanager");
+  sagt("sperrpause eintragen samstag 9.1. 22 uhr bis sonntag 6 uhr in modellingen und dem kunden bestätigen", /Sperrpause kann ich nicht/u, "projektmanager"); sagt("schmeiß enno aus der gruppe", /niemanden heraus/u, "projektmanager");
+  expect(zu("Bruno ist im Krankenhaus")).toBe(null); expect(zu("Der Zug kommt auf dem Gleis")).toBe(null); expect(zu("Wann ist die Sperrpause in Modellingen?")).toBe(null);
+});
+it("die Frage geht an den Leser, der sie schon beantwortet", () => {
+  expect(zu("wann fängt dem enno sein urlaub an")).toBe("Wann hat Enno Sandmark Urlaub?"); expect(zu("Wie lang ist der weg von Enno Sandmark?")).toBe("Bis wann ist Enno Sandmark abwesend?"); expect(zu("cleo urlaub ist genehmigt ja", "verwaltung")).toBe("Ist der Urlaub von Cleo Musterfeld genehmigt?"); expect(zu("Odas Urlaub ist genehmigt", "verwaltung")).toBe(null);
+  expect(zu("montag büro sind wer da, nicht baustelle, büro", "verwaltung")).toBe("⇢pers-f13 Büro anwesend am 28.12.2026"); expect(zu("Überschneiden sich da irgendwo Urlaube von den Fahrern im Januar", "verwaltung")).toBe("⇢plan-f8 Urlaub überschneidet sich Fahrer im Januar");
+  expect(zu("Welche Baustellen starten in der ersten Januarwoche?", "projektmanager")).toBe("Welche Baustellen starten in KW 1?"); expect(zu("Genehmige den Urlaub von Cleo", "verwaltung")).toBe(null);
+});
+it("die Mitarbeiterliste als Excel und eine Person in die Gruppe : zwei Karten", async () => {
+  expect(zu("Exportier mir die Mitarbeiterliste mit Geburtstagen und schick sie der Chefin.", "verwaltung")).toBe("Erstell die Mitarbeiterliste als Excel mit Geburtstag"); expect(zu("Hol noch den Linus in die Gruppe Projekt Übung Zwei.", "projektmanager")).toBe("Nimm Linus Tannreich in die Gruppe Projekt Übung Zwei auf");
+  const [liste, gruppe] = LISTE_GESTEN, o = (satz, g) => ({ satz, jetzt: JETZT, kontext: kontext(), welt: { data: { weeks: [], stammdaten: { mitarbeiter: [{ id: "m1", name: "Max Muster", funktionen: ["100 SI"], vertrag: "Vollzeit", geburtstag: "1990-03-15" }, { id: "m2", name: "Beispiel Ben" }, { id: "m3", name: "Weg Geganger", deletedAt: "2026-01-01" }] } } }, lesen: { gruppen: async () => g, kandidaten: async () => [{ id: "p1", name: "Max Muster" }] } });
+  const e = await liste.lesen(o("Erstell die Mitarbeiterliste als Excel mit Geburtstag")); expect(e.schritt.porte).toBe("excelLaden"); expect(e.schritt.args.kopf).toEqual(["Name", "Funktionen", "Vertrag", "Geburtstag"]); expect(e.schritt.args.zeilen).toEqual([["Beispiel Ben", "", "", ""], ["Max Muster", "100 SI", "Vollzeit", "15.03."]]); expect(JSON.stringify(e)).not.toContain("1990");
+  expect((await liste.lesen(o("Erstell die Mitarbeiterliste als Excel"))).schritt.args.kopf).not.toContain("Geburtstag");
+  const s = "Nimm Max Muster in die Gruppe Nachtschicht auf", G = [{ id: "g1", name: "Nachtschicht", verwalter: true }, { id: "g2", name: "Fremd", verwalter: false }], j = await gruppe.lesen(o(s, { gruppen: G })); expect(j.schritt.args.gruppen).toEqual([{ gruppe: "g1", profilId: "p1", name: "Nachtschicht" }]);
+  for (const [q, g, re] of [[s, null, /nicht gelesen/u], [s, { gruppen: G.slice(1) }, /verwaltest keine/u], ["Nimm Max Muster in die Gruppe Fremd auf", { gruppen: G }, /finde ich bei dir nicht/u], ["Nimm Beispiel Ben in die Gruppe Nachtschicht auf", { gruppen: G }, /schon in der Gruppe oder hat kein Konto/u]]) { const r = await gruppe.lesen(o(q, g)); expect(r.halt, q).toMatch(re); expect(r.schritt).toBeUndefined(); }
+});
+it("ein Mangel im Haus : das Haus und der Mangel, ohne die Bitte zu melden ; die Karte ist die der Unterkunft", () => {
+  for (const [q, soll] of [["Heizung in Pension kalt, Leute frieren, mach Meldung und sag wer kommt reparieren", "Melde ein Problem in der Pension: Heizung kalt, Leute frieren"], ["heizung kaputt in haus übungsblick, mach mal meldung", "Melde ein Problem im Haus Übungsblick: Heizung kaputt"], ["Kein Warmwasser in der Wohnung Modell, bitte Meldung machen", "Melde ein Problem in der Wohnung Modell: Kein Warmwasser"], ["Meldung machen: toilette in der pension probe verstopft", "Melde ein Problem in der Pension Probe: Toilette verstopft"]]) expect(zu(q, "teamleiter")).toBe(soll);
+  expect(zu("Heizung kaputt, mach Meldung", "teamleiter")).toBe(null);
+});
+it("ohne Büroprofil und bei fremden Sätzen : nichts ; zusammengehörende Fragen bleiben ganz", () => {
+  expect(zu("sperrpause eintragen testdorf", null)).toBe(null); for (const q of ["Trag für Enno am Dienstag Urlaub ein", "Nimm Enno am Dienstag aus dem Plan", "Verschieb die Schicht in Testdorf vom Dienstag auf Mittwoch", "Schick der Gruppe eine Nachricht", "Wer ist morgen in Testdorf da?"]) expect(zu(q), q).toBe(null);
+  expect(bleibtGanz("wer kommt uns ablösen heute abend und wann der ist da")).toBe(true); expect(bleibtGanz("Nimm Falk raus und setz Alba ein")).toBe(false);
+});
