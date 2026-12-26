@@ -77,7 +77,20 @@ const fensterJetzt = () => (typeof window !== "undefined" ? window : null);
 export const LANGSAM_MS = 4000;
 let reihe = null, langsam = false;
 const zweiG = () => { try { return /2g$/.test(navigator.connection?.effectiveType || ""); } catch { return false; } };
+/** 26.12.2026 (A5) : le réseau se mesure sur ce que la page a déjà reçu (octets, divisés par le temps où quelque chose était en route) ; null = trop peu pour le dire. Sous LANGSAM_KBIT, un grand
+ *  fichier (l'assistant, 2 Mo) ne tient pas dans LANGSAM_MS : il partait, était lâché, et ce qui était déjà en route bouchait la ligne devant l'appui suivant. */
+export const LANGSAM_KBIT = 4000;
+export function leitungKbit(liste = null) {
+  try {
+    const l = [...(liste || performance.getEntriesByType("resource"))].filter((e) => e.transferSize > 0 && e.encodedBodySize > 0).sort((a, b) => a.startTime - b.startTime);
+    let bytes = 0, zeit = 0, bis = 0;
+    for (const e of l) { bytes += e.encodedBodySize; if (e.responseEnd > bis) { zeit += e.responseEnd - Math.max(bis, e.startTime); bis = e.responseEnd; } }
+    return bytes > 200000 && zeit > 0 ? (bytes * 8) / zeit : null;
+  } catch { return null; }
+}
+let gemessen = false;
 const eineHolen = async (u) => {
+  if (!gemessen) { gemessen = true; const k = leitungKbit(); if (k !== null && k < LANGSAM_KBIT) langsam = true; }
   if (langsam || zweiG()) return null;
   try { if (globalThis.caches && (await globalThis.caches.match(u))) return null; } catch { /* la demande */ }
   const ab = new AbortController(), uhr = setTimeout(() => { langsam = true; ab.abort(); }, LANGSAM_MS);
@@ -116,4 +129,4 @@ export function faulVorladen({ nach = leerlaufNach, rolle = letzteRolleLesen(), 
   return () => { abbrechen(); if (beiNetz && fenster) fenster.removeEventListener("online", beiNetz); };
 }
 
-export function _faulVorladenVergessen() { gestartet = false; langsam = false; reihe = null; }
+export function _faulVorladenVergessen() { gestartet = false; langsam = gemessen = false; reihe = null; }

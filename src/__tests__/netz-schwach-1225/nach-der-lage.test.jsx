@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup as bild } from "react-dom/server";
 import { nachDerLage, ladenNachDerLage, lageZeigt, lageSteht, NachDerLage, STEHT_MS, HOECHSTENS_MS, _lageVergessen } from "../../lib/nachDerLage.js";
-import { zahlenDa, _tempoVergessen } from "../../lib/appTempo1223.js";
+import { leitungKbit, LANGSAM_KBIT } from "../../lib/faulVorladen.js"; import { zahlenDa, _tempoVergessen } from "../../lib/appTempo1223.js";
 
 beforeEach(() => { vi.useFakeTimers(); _lageVergessen(); _tempoVergessen(); });
 afterEach(() => { _lageVergessen(); _tempoVergessen(); vi.useRealTimers(); });
@@ -26,6 +26,10 @@ describe("nachDerLage", () => {
   it("als Versprechen : das Modul nach der Lage, der Fehler kommt an", async () => {
     const f = vi.fn(async () => 7), a = ladenNachDerLage(f), b = ladenNachDerLage(async () => { throw new Error("weg"); }).catch((e) => e.message);
     await lauf(100); expect(f).not.toHaveBeenCalled(); lageZeigt(); await lauf(10); expect(await a).toBe(7); expect(await b).toBe("weg");
+  });
+  it("la ligne se mesure sur ce qui est déjà arrivé ; une pause ne compte pas ; réserve ou trop peu : inconnu", () => {
+    const e = (startTime, responseEnd, n, transferSize = n) => ({ startTime, responseEnd, encodedBodySize: n, transferSize });
+    expect(leitungKbit([e(0, 10000, 250000), e(0, 10000, 250000), e(60000, 70000, 500000)])).toBe(400); expect(leitungKbit([e(0, 1000, 900000, 0)])).toBe(null); expect(leitungKbit([e(0, 1000, 1000)])).toBe(null); expect(LANGSAM_KBIT).toBe(4000);
   });
   it("abbestellt : läuft nicht", async () => { const f = vi.fn(); nachDerLage(f)(); lageZeigt(); await lauf(10); expect(f).not.toHaveBeenCalled(); });
   it("ein Stück : leer bis zur Lage ; auf einem anderen Schirm sofort", () => {
