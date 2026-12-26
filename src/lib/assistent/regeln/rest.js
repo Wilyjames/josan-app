@@ -62,8 +62,6 @@ export const ZEILEN = [
   ["fz-f14", ["strafzettel|bussgeld\\w*|knollchen|blitzer"], "PERSON|trag|leg|meld\\w*|neu\\w*|lohnabzug|abzug|abziehen|schlag\\w*|vorschlag\\w*", { frage: true, zuerst: true, vor: true }],
   ["koo-f7", ["weihnachts ?geld|weihnachts geld|weihnachtsgeld", "was|wie viel|wieviel|gekostet|kosten"], "", { zuerst: true, vor: true, satz: "⇢koo-f7 #einmalzahlung" }],
   ["wi-f14", ["alteste|langsten offen|altesten", "rechnung|rechnungen", "offen|unbezahlt|noch"], "PERSON", { frage: true, zuerst: true, vor: true, satz: "⇢wi-f14 aelteste Welche Rechnung ist am längsten offen?" }],
-  // S2 26.12 : eine Rechnung mit ihrer Nummer (« zu welcher Baustelle gehört die Rechnung UE-1 » zählte die Wochen ohne Rechnung)
-  ["wi-f30", ["rechnung (?!kw|woche|kunde|vom|von|fur|im|projekt|monat|uber|nr)[a-z]{1,8}[- ]?\\d[a-z0-9/-]*"], "tankbeleg|leistungsnachweis|angebot|leg|buch|trag|storn\\w*|schreib|erstell\\w*|stell", { frage: true, zuerst: true, vor: true }],
   ["pers-f21", ["wie viele|wieviele|wer|welche\\w*", "gekundigt|davongelaufen|ausgeschieden|weggegangen|aufgehort"], "PERSON|HAUS|vertrag|unterkunft|wohnung|miete", { frage: true, zuerst: true, vor: true }],
   ["mat-f9", ["signalhorn\\w*|signal horn\\w*"], "prufung|kaputt|pruf\\w*", { frage: true, zuerst: true, vor: true }],
   ["qm-f15", ["keine kontrolle|nicht kontrolliert|ohne kontrolle|kontrolle mehr"], "PERSON|fuhrerschein\\w*", { frage: true, zuerst: true, vor: true }],
