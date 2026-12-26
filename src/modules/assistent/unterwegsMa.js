@@ -8,7 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte avec le bouton vers l'écran qui fait le travail, ou une phrase que Josan sait
 //  déjà lire (`satz`). Rien sur l'absence d'un collègue : elle ne se montre pas ici. Une question reste une question : null, le chemin d'hier.
 // ============================================================
-import { tagGesagt } from "./voll1224/maFrage1225.js";
+import { unfallErzaehlt } from "./voll1224/unfallErzaehlt1226.js"; import { tagGesagt } from "./voll1224/maFrage1225.js";
 import { notfallJetzt, beinaheUnfall, beinaheKopf } from "./unterwegsUnfall.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, berlinTagPlus, dayDate, isoDay } from "../../lib/dates.js";
@@ -60,7 +60,8 @@ const SPAETER = /\b(?:später|zu\s+spät|verspät\S*|verschlafen|(?:im|in)\s+(?:
 const WAGEN = /\b(?:auto|wagen|fahrzeug|bus|transporter|sprinter|lkw|kombi|reifen|motor|batterie)\b/iu;
 const DEFEKT = /\b(?:springt\s+nicht\s+an|kaputt|defekt|panne|liegen\s*geblieben|platten|platt|plattfuß|streikt|qualmt|leuchtet|leer|schaden|beschädigt|beule|kratzer|delle)\b/iu;
 const TANKEN = /\b(?:tanken|getankt|volltanken|diesel|benzin|sprit|kraftstoff)\b|\btank\s+(?:ist\s+)?(?:fast\s+)?leer\b/iu;
-const UNFALL = /\b(?:arbeitsunfall|unfall|verletzt|verletzung|blutet|gestürzt|ohnmächtig|bewusstlos)\b/iu;
+const UNFALL = /\b(?:arbeitsunfall|autounfall|verkehrsunfall|wegeunfall|fahrradunfall|unfall|verletzt|verletzung|blutet|gestürzt|ohnmächtig|bewusstlos)\b/iu;
+const UNFALL_WAGEN = /\b(?:auto|autounfall|verkehrsunfall|\p{L}*wagen|fahrzeug|\p{L}*bus|\p{L}*transporter|sprinter|lkw|kombi|anhänger|bagger)\b/iu;   // danach bleibt « Fahrzeug melden » mit dem ganzen Satz
 const LEUTE = /\b(?:brauch\S*|fehl\S*|zu\s+wenig\S*)\b.*\b(?:leute|mann|kollegen?|verstärkung|personal|helfer|sipos?|sicherungsposten|jemand\S*)\b|\b(?:leute|kollegen?|personal|sipos?|helfer|einer)\b.*\bfehl(?:t|en)\b|\bzu\s+wenig(?:e)?\s+leute\b/iu;
 const URLAUB = /\bich\b.*\b(?:will|möchte|brauch\S*|hätte|nehm\S*|wünsche)\b.*\b(?:urlaub|frei)\b/iu;
 const WUNSCH_URLAUB = /^(?:ich\s+)?(?:will|möchte|brauche?|hätte|nehme?)\b.*\b(?:urlaub|frei)\b/iu;
@@ -109,7 +110,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
 
   if (/^Problem auf der Baustelle: Beinahe-Unfall\./u.test(q)) return null;
   if (beinaheUnfall(q)) return { f: F(beinaheKopf(q), { mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich es der Einsatzleitung melden?", chips: [{ text: "Ja, melden", frage: `Problem auf der Baustelle: Beinahe-Unfall. ${txt(q).replace(/[\s,]*\bschreib\S*\s+(?:das|es|des|dat)\s+auf\b.*$/iu, "").replace(/^(?:Problem auf der Baustelle: )?Beinahe-Unfall\. /iu, "")}` }], gesten: melden }) };
-  if ((UNFALL.test(q) || notfallJetzt(q)) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: "Arbeitsunfall melden" }], gesten: [TEAM] }) };   /* Z0 24.12 : die Karte « Arbeitsunfall melden » (ma6.js) steht gleich darunter */
+  if ((UNFALL.test(q) || notfallJetzt(q)) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: "Arbeitsunfall melden" }, ...(UNFALL_WAGEN.test(q) && unfallErzaehlt(q) ? [{ text: "Fahrzeug melden", frage: `⇢g:ma_panne ${txt(q)}` }] : [])], gesten: [TEAM] }) };   /* Z0 24.12 : die Karte « Arbeitsunfall melden » (ma6.js) steht gleich darunter */
   const da = warumDa(q, { maId: person.maId, F, heute: zu("heute", "Heute öffnen") }); if (da) return { f: da };
   const kommt = KOMME.exec(q.replace(/[.!]+$/u, "")); if (kommt) return { satz: `Bestätige meine Schicht ${/morgen|heute/iu.test(kommt[1]) ? kommt[1].toLowerCase() : `am ${kommt[1]}`}` };
   const spr = UMSTELLEN.exec(q); if (spr && !/:\s/u.test(q)) { const w = spr[1] ? `${spr[1][0].toUpperCase()}${spr[1].slice(1).toLowerCase()}` : ""; return { f: F("Die App gibt es nur auf Deutsch, auch deinen Plan.", { mehr: ["Umstellen kann man das nicht.", ...(!w || SPRICHT.test(w) ? [`Mit mir kannst du aber ${w ? `auf ${w}` : "in deiner Sprache"} reden. Ich antworte auf Deutsch.`] : [])] }) }; }
