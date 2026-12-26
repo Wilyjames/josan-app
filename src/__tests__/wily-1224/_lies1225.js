@@ -1,6 +1,6 @@
 // S5 · 25.12.2026 — EIN SATZ, WIE `stellen` (AssistentFrage.jsx) IHN LIEST : die Türen in derselben Reihenfolge, mit und ohne den trainierten Leser, Büro und Mitarbeiter. Ohne Schirm, nichts wird geschrieben.
 // Rend { ziel, art, text } : « g:… » eine Karte, « kat:… » ein Schirm des Katalogs, « plan-f1 » eine Frage, « ? » eine Rückfrage, « nichts » nicht verstanden.
-import { alsBefehl } from "../../lib/assistent/hoeflich1224.js"; import { katalogOrdre, katalogSchirm } from "../../lib/assistent/katalogOrdre1224.js"; import { schriftlich } from "../../lib/assistent/gesprochen.js";
+import { lauf } from "../../lib/assistent/lauf1226.js"; import { alsBefehl } from "../../lib/assistent/hoeflich1224.js"; import { katalogOrdre, katalogSchirm } from "../../lib/assistent/katalogOrdre1224.js"; import { schriftlich } from "../../lib/assistent/gesprochen.js";
 import { frageStellen, woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { nurFrage } from "../../lib/assistent/wissen/planbar1224.js"; import { auftragAusSatz } from "../../lib/assistent/auftragAusSatz.js";
 import { vollBefehl, auftragVorWissen } from "../../lib/assistent/wissen/vollHandeln.js"; import { bueroAuftraegeAn, BUERO_ZUSATZ } from "../../lib/assistent/auftragKatalog.js"; import { fragenTuerLaden } from "../../lib/assistent/wissen/fragen/tuer.js";
 import { bueroBefehl, katalogBefehl, bueroLesen, planFrage } from "../../modules/assistent/handelnBuero.js"; import { dauerBefehl, dauerFrage, wacheBefehl } from "../../modules/assistent/handelnKonto.js"; import { empfaengerBefehl, empfaengerLesen, satzDeutsch } from "../../modules/assistent/handelnEmpfaenger.js";
@@ -35,7 +35,8 @@ const lies2 = (s, d, t) => lies(s, d, t, true);
 export const weltJetzt = () => BUERO;
 /** Dieselben Leser über einer anderen Welt des Büros (namen-zeichen-1225.test.js). */
 export const weltSetzen = (w) => { BUERO = w; };
-export function lies(satz, drole, tiefe = 0, vomLeser = false) {
+export const lies = (...a) => lauf(() => liesGanz(...a));   // Z2 26.12 : ein Satz, ein Lauf, wie `stellen`
+function liesGanz(satz, drole, tiefe = 0, vomLeser = false) {
   const ma = drole === "mitarbeiter", w = ma ? MAW : BUERO, kontext = ma ? { drole: null, person: PERSON } : { drole, person: { name: "Muster Büro" } }, iso = jetzt.toISOString(), W = { welt: w, kontext, jetzt }, wo = woerterDerWelt(w); if (ma && !tiefe) offenMerken("m1", [], true);
   const q = String(satz).trim(), qB = alsBefehl(q), qs = qB || q, zusatz = [...(antragArtenAn() ? ["antrag"] : []), ...(bueroAuftraegeAn() ? [BUERO_ZUSATZ] : [])];
   const emp = (s, erkannt, zu = false) => vollBefehl(empfaengerBefehl(auftragAusSatz(satzDeutsch(s, w), { erkannt, tueren: TUEREN, woerter: wo, jetzt: iso, ...(zu && zusatz.length ? { zusatz } : {}) }), satzDeutsch(s, w), W), { welt: w });

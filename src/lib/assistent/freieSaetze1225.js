@@ -4,6 +4,7 @@
 //  Eine Zeile ist eine Frage : jede Gruppe muss im Satz stehen, egal wo ; steht ein Wort aus « nie » darin, gilt die Zeile nicht. Kein ganzer Satz steht hier.
 //  Ein neues Wort für dieselbe Sache kommt in die Gruppe, nicht in eine neue Zeile.
 // ============================================================
+import { merk } from "./lauf1226.js";   // Z2 26.12
 import { normalisieren } from "./lesehilfe.js";
 import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js"; import { ALLTAG_ZEILEN } from "./freieSaetzeAlltag1225.js"; import { LEITUNG_ZEILEN } from "./freieSaetzeLeitung1225.js"; import { MODUL_ZEILEN } from "./regeln/index.js";
 
@@ -264,7 +265,7 @@ function projektKlar(t, woerter) {
   for (const p of w.projekte || []) { const kern = String(p).replace(/^projekt\s+/iu, "").trim(); if (!/\s/u.test(kern) || andere.has(flach(kern).trim())) continue; const re = new RegExp(`(^|[^\\p{L}])(projekt\\s+)?(${kern.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/\s+/gu, "\\s+")})(?![\\p{L}\\p{N}])`, "iu"), m = re.exec(t); if (m && !m[2]) return t.replace(re, (g, v) => `${v}Projekt ${kern}`); }
   return t;
 }
-export const geglaettet = (text, woerter = null) => projektKlar(geglaettetOrt(text, woerter), woerter);
+export const geglaettet = (text, woerter = null) => merk("glatt", [text, woerter], () => projektKlar(geglaettetOrt(text, woerter), woerter));
 const geglaettetOrt = (text, woerter = null) => ortKlar(TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(jahrDazu(text), woerter))))), woerter);
 
 const teile = (l) => new Set((l || []).flatMap((n) => flach(n).trim().split(" ")).filter((w) => w.length > 2 && !/^\d+$/.test(w)));
