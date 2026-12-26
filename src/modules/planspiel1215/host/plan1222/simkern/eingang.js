@@ -2,6 +2,7 @@
 //  PLANSPIEL · PLAN 1222 · SIMKERN — L'ENTRÉE : l'état DÉJÀ chargé par l'app, rien d'autre (aucune lecture réseau, aucune écriture).
 //  `eingangAusApp()` prend appStand() et l'heure de Berlin. Ce que l'app n'a pas lu reste null : le moteur le dit « nicht gelesen ».
 // ============================================================
+import { standWirksam } from "../../../../../lib/verfuegbarkeit/wirksam1226.js";   // « Wer ist da? » : jede Rechnung geht hier durch, auch mit einem frisch gelesenen Stand
 import { appStand } from "../../../../v2/anschluss/appStand.js";
 import { berlinTeile, schichtSegment, ueberlappt } from "../../../../v2/kern/zeit.js";
 import { liste, txt, gleich, weltLesen, montagDes } from "./lesen.js";
@@ -32,6 +33,6 @@ export function lnAusApp(lnState) {
  * wege, fahrten, huellen, ln, katalog (le catalogue des Abläufe), preise (optimum/preise.js, seulement avec le droit aux montants) : ce que l'écran a lu en plus ; absents = non lus.
  */
 export function eingangAusApp({ stand = undefined, jetzt = Date.now(), wege = null, fahrten = null, huellen = null, ln = null, katalog = null, preise = null } = {}) {
-  const s = stand === undefined ? appStand() : stand, minute = Math.floor(jetzt / 60000), heute = berlinTeile(minute).tag;
+  const s = standWirksam(stand === undefined ? appStand() : stand), minute = Math.floor(jetzt / 60000), heute = berlinTeile(minute).tag;
   return { stand: s || null, heute, jetzt: minute, wege, gruppen: gruppenAusFahrten(fahrten, s, { heute }), huellen, ln, katalog, ...(preise ? { preise } : {}) };
 }

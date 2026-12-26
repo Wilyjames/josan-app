@@ -62,12 +62,14 @@ describe("l'Ersatz au serveur, à blanc", () => {
     const id2 = await auftrag(); await ersatzLauf(teile()); expect(await probe(id2)).toMatchObject({ urteil: "nicht", grund: "ohne_abwesenheit" }); await q("delete from public.zwilling_auftraege where id = $1", [id2]); expect(await bild()).toBe(vorher);
     const alles = JSON.stringify(await q("select * from public.zwilling_ersatz_probe")); expect(alles).not.toContain(AB.name); expect(alles).not.toContain(ER.id); expect(await ersatzLauf(teile())).toEqual({ aus: false, auftraege: 0 });
   });
-  it("« Wer ist da? » (plan:verfuegbarkeit_woche_1226) : « Nicht verfügbar » n'est jamais mis au plan ; ligne retirée ou clé éteinte : comme hier ; pas lisible : rien ne se fait", async () => {
+  it("« Wer ist da? » (plan:verfuegbarkeit_woche_1226) : « Nicht verfügbar » n'est jamais mis au plan ; semaine jamais remplie, à moitié remplie, ligne retirée ou clé éteinte : comme hier ; pas lisible : rien ne se fait", async () => {
     const K = "plan:verfuegbarkeit_woche_1226", mo = isoDay(dayDate(W.monday, 0)), ruf = [];
     const lauf = async (zeilen) => { const id = await auftrag(); await ersatzLauf(teile({ standHolen: async ({ karte: k, weekTags }) => krank(await standLesen({ db: { ...quelle, werDa: async (von, bis) => { ruf.push([von, bis]); return zeilen; } }, karte: k, weekTags })) })); return probe(id); };
     const nein = { zeilen: [{ ma_id: ER.id, woche: mo, stand: "nicht", tage: null }], geprueft: [] };
     expect(await lauf(nein)).toMatchObject({ urteil: "eingesetzt" }); expect(ruf).toEqual([]); await karte({ [K]: "an" });
     try { expect(await lauf(nein)).toMatchObject({ urteil: "nicht", grund: "nicht_planbar" }); expect(ruf).toEqual([[mo, mo]]); expect(await lauf({ zeilen: [], geprueft: [] })).toMatchObject({ urteil: "eingesetzt" });
+      // à moitié remplie : une réponse pour d'autres seulement, la liste des Mitarbeiter vaut pour cette personne ; remplie, elle est « da » : la fiche le dit
+      expect(await lauf({ zeilen: [{ ma_id: AB.id, woche: mo, stand: "nicht", tage: null }], geprueft: [] })).toMatchObject({ urteil: "eingesetzt" }); expect(await lauf({ zeilen: [{ ma_id: ER.id, woche: mo, stand: "da", tage: null }], geprueft: [mo] })).toMatchObject({ urteil: "eingesetzt" });
       expect((await lauf(null)) || { urteil: "nicht" }).not.toMatchObject({ urteil: "eingesetzt" }); } finally { await karte({ [K]: "aus" }); }
   }, 60000);
   it("les refus de l'app, un par un, avec ses mots", async () => {

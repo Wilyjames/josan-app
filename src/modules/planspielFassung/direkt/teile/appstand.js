@@ -3,7 +3,7 @@
 // Même chemin que wocheSelbst1221.js, pas à pas, pour qu'un échec se voie : là-bas « false » veut dire aussi bien « rien lu » que « le Wochenplan ouvert fait foi ».
 import { torLaden } from './woche.js'
 import { liestAlles } from '../lesesicht.js'
-import { werDaAn } from '../../../../lib/verfuegbarkeit/wirksam1226.js'
+import { werDaAn, werDaMarke } from '../../../../lib/verfuegbarkeit/wirksam1226.js'
 /** Les clés de la porte « Zusatz » de l'app (véhicules, matériel, logements, trajets proposés, dossiers) et ce qu'elles donnent à son état. */
 export const ZUSATZ = Object.freeze({ 'state:fuhrpark': ['fuhrpark', 'fuehrerscheine'], 'state:material': ['material'], 'state:unterkunft': ['unterkuenfte'], 'state:fahrgemeinschaft_vorschlaege': ['fgVorschlaege'], 'state:verwaltung': ['dokumentTypen', 'maDokumente', 'schulungen'] })
 /** Les jours que le moteur juge : de la semaine passée à la suivante (v2Zufuhr.js, WOCHE_VOR_TAGE et WOCHE_NACH_TAGE), un jour de marge. */
@@ -42,6 +42,7 @@ export const teil = {
     if (plan && typeof plan === 'object') AS.appStandTeilMelden({ vertretungsplan: plan }, { an: () => true })
     const stand = AS.appStand(); if (!stand) throw new Error('Stand der App nicht da')
     // APPSTAND ne donne pas pour frais ce qui n'a pas été lu ; l'état partagé avec les écrans de l'app (AS) n'est pas touché
-    return { AS, APPSTAND: weg.length ? { ...stand, ...Object.fromEntries(weg.map((k) => [k, null])) } : stand }
+    const werDa = werDaMarke()   // undefined : clé éteinte, rien ne change
+    return { AS, APPSTAND: weg.length || werDa !== undefined ? { ...stand, ...Object.fromEntries(weg.map((k) => [k, null])), ...(werDa === undefined ? {} : { werDa }) } : stand }
   },
 }

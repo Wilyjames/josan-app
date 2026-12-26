@@ -75,5 +75,9 @@ export function pruefStand(montag, mitarbeiter, verf = null) {
 }
 /** Was mit einem Auftrag an einen Worker geht (er hat seinen eigenen Speicher) ; dort: werDaSetzen(werDa || null). */
 export const werDaPaket = () => { const S = werDaStand(); return S ? { zeilen: S.zeilen, geprueft: S.geprueft } : null; };
+/** Ein kurzes Zeichen für das, was die Einsatzleitung gesagt hat: "" = nichts ; undefined = Schlüssel aus oder nicht gelesen. Ändert es sich, darf ein Vorschlag nicht stehen bleiben (die Stadt tauscht dann von selbst). */
+export function werDaMarke() {
+  const S = werDaStand(); if (!S) return undefined; if (S.marke === undefined) { let h = 7; const t = S.zeilen.map((z) => [ort(z), z.stand, z.tage || ""].join("|")).sort().join(";"); for (let i = 0; i < t.length; i += 1) h = (h * 31 + t.charCodeAt(i)) >>> 0; S.marke = t ? h.toString(36) : ""; } return S.marke;
+}
 /** Nur Bänke. */
 export function _werDaLeeren() { STAND = null; GELESEN = null; NR += 1; HOERER.clear(); MERK = new WeakMap(); }
