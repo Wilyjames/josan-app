@@ -23,7 +23,8 @@ export function kwVon(tag) {
   return Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400000 + 1) / 7)
 }
 /** Rend la main au navigateur (dessin, doigts) : scheduler.yield s'il existe, sinon un tour de boucle. */
-export const durchatmen = () => (typeof scheduler !== 'undefined' && scheduler && typeof scheduler.yield === 'function' ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)))
+const M0 = globalThis.__atem = globalThis.__atem || { n: 0, ms: 0 }; export const durchatmen = async () => { const a = performance.now(); await durchatmen0(); M0.n++; M0.ms += performance.now() - a }
+const durchatmen0 = () => (typeof scheduler !== 'undefined' && scheduler && typeof scheduler.yield === 'function' ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)))
 /** Un calcul sur une longue liste, par tranches de quelques millisecondes : l'écran ne se fige pas. Même ordre, même résultat que `liste.map(fn)`. */
 export async function inScheiben(liste, fn, { ms = 12, atmen = durchatmen } = {}) {
   const aus = []; let t = Date.now()
