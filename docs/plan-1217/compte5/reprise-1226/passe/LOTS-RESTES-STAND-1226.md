@@ -78,3 +78,8 @@ Construction bonne. Essais touchés et voisins : liste 1, 3 645 verts, un rouge 
 ## Rouges anciens : tous réparés, pour le 69
 c4/restes-rouges-1226 @ 2fb70a3f31b9b7df4061d9ee181b8fb1de190328 (contient 71857c31c37), 258 fichiers, 2 507 verts, registres refaits. En plus de la liste ci-dessus : cycles-scenes-1219, b6bis-wa-leser-garde, stufe-v1, c3-recette60, maPlan (une espace insécable), innen-real-1220 (catalogue des Abläufe : à refaire s'il bouge, après comparaison des pages).
 Limite vue, pas réparée : « Plan verschickt » de Wily ne lit pas la clé « <tag>#<maId> » ; avec deux personnes du même nom, l'envoi pourrait ne pas être vu.
+
+## Lots oubliés, second passage après le 67 (26.12., 16:45, contre 71857c31c37)
+441 branches pas entrées, dont 54 dont le sha n'est nommé nulle part sur le bus ni dans la mesure de 15:20. **Aucune n'est ancienne : les 54 datent d'aujourd'hui.** Aucun lot fini oublié parmi les branches d'avant.
+À surveiller, car dans aucun train en préparation : c4/z2-tempo3-1226 @ e26aceee583 (Z2, dit « pas encore » fini) ; c4/fonctions-2-meintest-1226 @ 73d67499540 (clé éteinte, encore en mesure).
+Les lots encore chez leur fenêtre (A1, A4, A6, MA-3, SMART-3, K7, Z4, CSS-BUERO, SMART-4) sont à redemander à la fermeture du 69.
