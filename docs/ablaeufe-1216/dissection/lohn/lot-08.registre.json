@@ -391,12 +391,17 @@
    ]
   },
   "src/modules/lohn/vertragAbDatum.js": {
-   "lignes": 72,
+   "lignes": 78,
    "tranches": [
     [
      1,
      72,
      "Schalter lohn:vertrag_ab_datum_1223 (AUS): Wechsel der Vertragsart mit gültig ab; Feiertag nach dem Vertrag des Tages, Minijob-Grenze nur wenn am Ersten schon geringfügig. Rein."
+    ],
+    [
+     73,
+     78,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : vertragImMonat rend le contrat du mois comme le Nachweis : celui de la fin du mois, avec le Soll partagé en cas de changement ; un mois mal écrit rend le contrat d'aujourd'hui"
     ]
    ]
   },
