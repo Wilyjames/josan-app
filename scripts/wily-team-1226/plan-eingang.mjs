@@ -3,6 +3,11 @@
 import fs from "node:fs"; import path from "node:path"; const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), { weltFaelle } = await import("../planspiel-abnahme-1222/welt-faelle.mjs");
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, liste = (t) => String(t || "").split(",").filter(Boolean), AUS = arg("aus", "/tmp/plan-eingang"); fs.mkdirSync(AUS, { recursive: true });
 const bank = await bankStarten({ karte: arg("karte"), dist: arg("dist"), bauen: false, welt: weltFaelle({}), an: ["josan:zwilling_eins_1223", "josan:wily_plattform_1224", "team:wily_buero_1225", "team:wily_alles_1226", ...liste(arg("an"))] });
+if (arg("medizin") === "1") {   // eine Welt mit einer medizinischen Bescheinigung, die bei allen Helfern abgelaufen ist
+  const v = JSON.parse((await bank.db.query("select value from public.app_state where key='state:verwaltung'")).rows[0].value), wer = [...new Set(v.maDokumente.map((d) => d.mitarbeiterId))].slice(0, 12);
+  v.dokumentTypen.push({ id: "dt-med", name: "Eignung (Übung)", kategorie: "medizinisch", voraussetzungFuerFunktionen: ["100 SI", "200 HELFER"] }); wer.forEach((m, i) => v.maDokumente.push({ id: `med-${i}`, mitarbeiterId: m, typId: "dt-med", ablaufAm: "2026-12-01", createdAt: "2025-12-01T08:00:00Z" }));
+  await bank.db.exec("set session_replication_role = replica"); await bank.db.query("update public.app_state set value = $1 where key='state:verwaltung'", [JSON.stringify(v)]); await bank.db.exec("set session_replication_role = origin");
+}
 for (const drole of liste(arg("profile", "chefin,einsatzleiter,fuhrpark"))) {
   const s = await bank.sitzung({ drole, breite: Number(arg("breite", "1440")), dunkel: arg("dunkel") === "1", planspiel: false, skala: 2 }), p = s.page;
   try {

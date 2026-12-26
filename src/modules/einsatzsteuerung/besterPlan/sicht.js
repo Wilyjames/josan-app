@@ -163,11 +163,14 @@ export function ohneFunktionSicht(posten, { heute = heuteBerlin(), kommend = fal
     zeilen: l.map((p) => [p.datum ? tag(p.datum) : "", txt(p.uhrzeit), txt(p.baustelle) || "ohne Titel"].filter(Boolean).join(" · ")) };
 }
 /**
- *  26.12.2026 · Ein Profil ohne Recht auf die Mitarbeiter-Dokumente (Fuhrpark) bekam 157,5 Std. offen, wo die Einsatzleitung 225 liest : ohne Dokumente
- *  hält der Rechner eine Schicht für besetzt, der ein Nachweis fehlt. Die Zahl bleibt die des Rechners, der Satz sagt, was sie nicht weiß. → "" | Satz
+ *  26.12.2026 · Was der Rechner nicht prüfen konnte, steht neben der Zahl : ohne Dokumente hält er eine Schicht für besetzt, der ein Nachweis fehlt.
+ *  Die medizinischen allein (nachweise1226.js) : ihr eigener Satz. → "" | Satz
  */
+export const MEDIZIN_QUELLE = "Medizinische Nachweise";
 const NACHWEIS_QUELLEN = ["Qualifikationen", "Mitarbeiter-Dokumente", "Schulungen"];
 export function ohneNachweise(V) {
   if (!planUngeprueftAn() || !V || V.gelesen !== true) return "";
-  return L(V.nichtGelesen).some((q) => NACHWEIS_QUELLEN.includes(txt(q))) ? "Ohne Nachweise gerechnet. Es können mehr Stunden offen sein." : "";
+  const fehlt = L(V.nichtGelesen).map(txt);
+  return fehlt.some((q) => NACHWEIS_QUELLEN.includes(q)) ? "Ohne Nachweise gerechnet. Es können mehr Stunden offen sein."
+    : fehlt.includes(MEDIZIN_QUELLE) ? "Medizinische Nachweise sind nicht geprüft. Es können mehr Stunden offen sein." : "";
 }
