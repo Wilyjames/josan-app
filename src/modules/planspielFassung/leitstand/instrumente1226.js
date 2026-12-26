@@ -139,5 +139,5 @@ export function offeneListe(ziel, kern) {
   if (!ziel || !ziel.gelesen || !Array.isArray(ziel.stunden) || !kern || !kern.welt) return null;
   const eo = kern.eo || {}, liste = (x) => (Array.isArray(x) ? x : []), nr = (id) => (eo[id] == null ? -1 : eo[id]), W = kern.welt, da = new Set(liste((W.personal || {}).zuteilungen).map((q) => q.engagementId));
   const ohneFn = liste(W.engagements).filter((e) => String(e.engagementId).startsWith(kern.wk + "|") && !liste(e.posten).length && !da.has(e.engagementId) && e.segment && e.segment.bis > kern.jetzt).map((e) => ({ d: nr(e.engagementId), bn: e.baustelle, von: e.segment.von, bis: e.segment.bis, gr: "niemand eingeteilt, Funktion fehlt" }));
-  return [...ziel.stunden.filter((x) => x.off > 0).map((x) => ({ d: nr(x.id), bn: x.bn, von: x.von, bis: x.bis, gr: x.art === "fahrzeug" ? "Fahrzeug fehlt" : "Person fehlt" })), ...ohneFn].sort((a, b) => a.von - b.von);
+  return [...ziel.stunden.filter((x) => x.off > 0).map((x) => ({ d: nr(x.id), bn: x.bn, von: x.von, bis: x.bis, min: x.off, gr: x.art === "fahrzeug" ? "Fahrzeug fehlt" : "Person fehlt" })), ...ohneFn].sort((a, b) => a.von - b.von);
 }

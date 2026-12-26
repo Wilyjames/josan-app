@@ -6,7 +6,7 @@ import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 import { berlinMinuten } from '../../../v2/kern/zeit.js'
 import { eineLage, offeneListe } from '../../leitstand/instrumente1226.js'
 import { gefahrVon, gefahrZahl } from '../gefahr.js'
-import { mitOffen, wocheFehlt } from '../offen1226.js'
+import { mitOffen, hausFehlt } from '../offen1226.js'
 import { vorsprung, zuerstDa, VORSPRUNG_MS } from '../lesung.js'
 import { MIT_MS } from '../../host/halten.js'
 import { hatEineRechnung } from '../kopf.js'
@@ -58,13 +58,15 @@ describe('eine Liste « in Gefahr »', () => {
     for (const t of ['Zeig mir den Plan dieser Woche', 'Wie viele Stunden hat Projekt Zwei?', 'Was liegt bei mir?']) expect(hatEineRechnung(t, k), t).toBe(false)
     expect(hatEineRechnung('Was ist der beste Plan für diese Woche?', { drole: null })).toBe(false); an(false); expect(hatEineRechnung('Wie viele Stunden sind in Gefahr?', k)).toBe(false)
   })
-  it('der Wochenplan ist für dieses Profil nicht gelesen : « mindestens » und warum, nie eine halbe Zahl als ganze', async () => {
-    an(true); const w = welt(), b = { ...w, kern: { ...w.kern, wk: 'neu:2026-12-21', eo: {} }, D2: { f: [{ id: 'tuev-x', stt: 'Musterbau, Do 24.12.2026, 07:00–15:00 Uhr', st: 15 }] } }, nie = () => { throw new Error('nie') }
-    expect(wocheFehlt(b)).toBe(true); expect(wocheFehlt(w)).toBe(false); expect(wocheFehlt({ ...b, D1: { o: [O('Fern', '04.01.2027', 'ok')] } })).toBe(false)   // eine Woche ohne Schicht ist kein Fehler
-    const c = await mitOffen(ZAHL, b, nie); expect(gefahrZahl(c).satz).toMatch(/^Mindestens in Gefahr.*15 Std\. Arbeit, 1 Schicht\./); expect(gefahrZahl(c).fehlt[0]).toContain('Wochenplan')
-    expect((await gefahrAntwort(Q, c, null, { heute: HEUTE })).saetze.map((s) => s.text).join(' ')).toMatch(/mindestens in Gefahr.*Im Planspiel steht die ganze Woche/)
-    expect(gefahrZahl({ ...c, D2: { f: [] } })).toEqual({ zahl: null, grund: expect.stringContaining('Wochenplan') })
-    an(false); expect(await mitOffen(ZAHL, b, nie)).toBe(b)
+  it('ohne das Haus « Einsatzleitung » (Fuhrparkleitung) : die Woche kommt aus dem Rechner, jede Schicht einmal, und die Zahl heißt « mindestens »', async () => {
+    an(true); const w = welt(), fall = { id: 'tuev-x', stt: 'Beispielheim, Do 24.12.2026, 07:00–15:00 Uhr', st: 67.5 }, b = { ...w, kern: { ...w.kern, eo: {} }, D2: { f: [fall] } }
+    expect(hausFehlt(b)).toBe(true); expect(hausFehlt(w)).toBe(false); expect(hausFehlt({ ...b, D1: { o: [O('Fern', '04.01.2027', 'ok')] } })).toBe(false)   // eine Woche ohne Schicht ist kein Fehler
+    const c = await mitOffen(ZAHL, b, async () => ZIEL), l = gefahrVon(c)
+    expect(l.map((s) => [s.bn, s.std, s.grund])).toEqual([['Beispielheim', 7.5, 'Auto ohne TÜV'], ['Musterbau', 7.5, 'Person fehlt'], ['Leerhof', null, 'niemand eingeteilt, Funktion fehlt']])   // 7,5 : ein Posten im erfundenen Rechner
+    const d = { ...c, offen: c.offen.filter((s) => s.bn !== 'Leerhof') }; expect(gefahrZahl(d).satz).toMatch(/^Mindestens in Gefahr.*15 Std\. Arbeit, 2 Schichten\./); expect(gefahrZahl(d).fehlt[0]).toContain('Einsatzleitung')
+    expect((await gefahrAntwort(Q, d, null, { heute: HEUTE })).saetze.map((s) => s.text).join(' ')).toMatch(/mindestens in Gefahr.*Im Planspiel steht er/)
+    expect(gefahrZahl({ ...c, D2: { f: [] }, offen: [] })).toEqual({ zahl: null, grund: expect.stringContaining('Einsatzleitung') })
+    an(false); expect(await mitOffen(ZAHL, b, async () => ZIEL)).toBe(b)
   })
   it('wer in der Stadt mehr liest, wartet auf ihren Motor ; ohne Motor liest Wily sofort selbst', async () => {
     const sicht = (p) => (p === 'fuhrpark' ? 'chefin' : p)

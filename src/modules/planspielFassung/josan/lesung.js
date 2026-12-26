@@ -9,7 +9,7 @@ import { stadtBereitAn, josanLiestWaehrend } from './bereit.js'
 import { leitstandAn } from '../direkt/leitstandSchalter.js'
 import { lesesicht } from '../direkt/lesesicht.js'
 import { MIT_MS } from '../host/halten.js'
-import { wocheFehlt } from './offen1226.js'
+import { hausFehlt } from './offen1226.js'
 export const FRISCH_MS = 60000
 /** Une lecture plus vieille que ça ne reviendra sans doute plus : « Noch einmal » en commence une neuve au lieu d'attendre la même. */
 export const HAENGT_MS = 15000
@@ -67,7 +67,7 @@ const PORTEN = {
 }
 /** Une lecture où il manque des sources ne vaut que quelques secondes : le serveur est peut-être revenu. */
 export const HALB_MS = 5000
-const halb = (b) => !b || !b.D1 || (b.nichtGelesen || []).length > 0 || (leitstandAn() && wocheFehlt(b))
+const halb = (b) => !b || !b.D1 || (b.nichtGelesen || []).length > 0 || (leitstandAn() && hausFehlt(b))
 /** @returns { holen(profil, zeig) } ; `zeig(bloecke)` : d'abord la dernière lecture (quelle: 'letzte'), puis la promesse rend la neuve. */
 export function lesungNeu(porten = PORTEN) {
   let letzte = null, laeuft = null
