@@ -26469,7 +26469,7 @@
   },
   {
    "lot": "mab3",
-   "text": "src/modules/maTeamB2/maGruppeAnsicht.js:17 — darfSchreiben exige g.verwalter : un MA simple membre d'un groupe Allgemein/Projekt ne voit jamais la saisie, alors que useMaGruppe.js:46-48 annonce le rétablissement de l'écriture du MA dans ces groupes et que sendenGeste (useMaGruppe.js:53) ne vérifie que l'Unterweisung — UI et geste incohérents."
+   "text": "src/modules/maTeamB2/maGruppeAnsicht.js:18 — darfSchreiben exige g.verwalter : un MA simple membre d'un groupe Allgemein/Projekt ne voit jamais la saisie, alors que useMaGruppe.js:46-48 annonce le rétablissement de l'écriture du MA dans ces groupes et que sendenGeste (useMaGruppe.js:53) ne vérifie que l'Unterweisung — UI et geste incohérents."
   },
   {
    "lot": "mab3",

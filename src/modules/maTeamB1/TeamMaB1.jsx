@@ -39,7 +39,7 @@ import { useTeamFuerDich } from "./useTeamFuerDich.js";
 import { gesendetZahl } from "./gesendetGruppen.js";
 import { mitteilungsZeilen } from "./chatsZeilen.js";
 import { useTeamMaChats, useTeamMaHeld } from "./useTeamMaChats.js";
-import { standardFaden, heldMitFuerDich, sakraHeuteAuf } from "./heldImmer.js";
+import { standardFaden, heldMitFuerDich, sakraHeuteAuf } from "./heldImmer.js"; import { namenIm } from "../wilyChat1225/empfaenger.js";
 import { useTeamPush } from "./teamPush.js";
 import { usePaletteTeam } from "./paletteLaden.js";
 import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
@@ -213,7 +213,7 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
   const neuEl = neuBlatt && !nurLesen ? <NeuNachrichtBlatt zeilen={zeilen} onClose={() => setNeuBlatt(false)} onWahl={(z) => { setNeuBlatt(false); oeffne(z); }} /> : null;
   // FIX-TEAM 09.11 (A 01:32Z, finesse bureau) : au bureau, Für dich / Gesendet gardent le fil ouvert dans le volet droit
   const filOffen = !!aktiv && (ansicht === "fil" || (breit && (ansicht === "todo" || ansicht === "sent")));
-  const zumChat = () => { const z = wilyFrage && wilyFrage.ausChat; setWilyFrage(null); setAnsicht((z && z.ansicht) || "list"); }, onWily = wilyAn && !nurLesen && ausChatMaAn() ? (q) => { const x = satzFuerMich(q); if (x) oeffne({ art: "wily", frage: x.satz, ausChat: { ...q, ich: true, t: Date.now(), um: Date.now(), ansicht, wahl: x.wahl || null } }); } : null;   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : Zurück führt in den Chat, aus dem die Frage kam
+  const zumChat = () => { const z = wilyFrage && wilyFrage.ausChat; setWilyFrage(null); setAnsicht((z && z.ansicht) || "list"); }, onWily = wilyAn && !nurLesen && ausChatMaAn() ? (q) => { const x = satzFuerMich(q); if (x) oeffne({ art: "wily", frage: x.satz, ausChat: { ...q, ...(q.mitarbeiter === "" ? { personen: namenIm(data, name) } : {}), ich: true, t: Date.now(), um: Date.now(), ansicht, wahl: x.wahl || null, titel: x.titel, hinweis: x.hinweis } }); } : null;   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : Zurück führt in den Chat, aus dem die Frage kam
   const fil = filOffen && !voll ? <TeamFil key={aktiv.konvId} onWily={onWily} aktiv={aktiv} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
     onZurueck={zurueck} onVoll={() => setVoll(true)} onDirekt={oeffneDirekt} vb={vb} /> : filOffen ? <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
     onZurueck={zurueck} onDirekt={oeffneDirekt} onEinreichen={(e) => {

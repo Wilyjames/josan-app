@@ -549,7 +549,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
   "lohn/ZuVielAbgezogenTeil", "verwaltung/UrlaubProrataPruefen", "verwaltung/UrlaubZuViel",   // A6 24.12. : clés lohn:abzug_erstattung_1224 et urlaub:prorata_fiche_1224 éteintes, ou personne à voir → null ; peints nourris : verwaltung/__tests__/urlaub-zu-viel-1224, lohn/__tests__/paie-1224-zu-viel-knopf et verwaltung/__tests__/urlaub-prorata-fiche-1224
   "lohn/SatzFehltHier", "verwaltung/KostenOffenHier",   // A6 25.12. : kein fehlender Satz, keine offenen Kosten → nichts ; in der App gedrückt (390 und 1440), Regeln in josan-handeln-1223/zwilling-lohn-kosten-1225
   "verwaltung/ScheineEnde",   // Z3 24.12. : ohne Scheine, die enden, keine Zeile ; gemalt in verwaltung/__tests__
-  "lohn/KonstatMonat", "lohn/IstWarten", "lohn/OhneZusage", "einsatzsteuerung/ZusagenNachziehen",   // JUMEAU-2 26.12. : nichts offen → nichts ; gemalt in jumeau2-konstat-monat-1226 und in der App gedrückt (390 und 1440)
+  "lohn/IstWarten", "lohn/OhneZusage", "einsatzsteuerung/ZusagenNachziehen",   // JUMEAU-2 26.12. : nichts offen → nichts ; gemalt in jumeau2-konstat-monat-1226 und in der App gedrückt (390 und 1440)
   "lohn/LohnSperreBand",   // A5 24.12. : ohne gefallene Lesung kein Band ; gemalt in lohn/__tests__
   "assistent/JaWarten1224", // MA-3 24.12. : kein « Ja » wartet → nichts ; gemalt in den Versuchen ohne Netz (ma:zwei_geraete_1224)
   "statistik/KostenFehlenLage", "statistik/KostenFehlenZeile", "material/VerlustLohnabzug", // 24.12. : Schalter aus, anderes Profil oder nichts offen → nichts ; ihre Ansichten sind in den eigenen Versuchen gemalt
