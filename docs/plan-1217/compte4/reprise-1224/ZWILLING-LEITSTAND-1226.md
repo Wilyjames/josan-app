@@ -63,3 +63,11 @@ Pour que les parties se réunissent vite : chaque partie dans son propre fichier
 - La liste des Vorgänge était coupée à 30 (41 en vrai) : l'app en donne maintenant jusqu'à 200.
 - Essais : 18 du module ; test-95 72/72 à 1440 et à 390 ; clé éteinte test-09, 64, 77 (1440), 76, 77, 93 (390) verts ; 17 profils ouverts, aucun montant là où il est interdit. App : 1 540 verts sur 1 541 ; oeffnen.test rouge sous charge, vert seul (7/7).
 - Pas fait : la liste des Aufträge du Autopilot ne vient pas avec la lecture (seulement leur nombre) : bouton « Aufträge ansehen » à la place. « Seit gestern » n'apparaît qu'au deuxième jour sur un appareil. La page n'a pas de thème clair : images en sombre seulement.
+
+**F, la Zeitleiste (JUMEAU-2, 26.12., 14:10).** App e7810fef2b0, page 42abc514ff5 (déjà réunies avec A, B, C, E, G et l'aspect ; pas D). Images : `bilder-leitstand-1226/zeitleiste-*.jpg`.
+- Une ligne au-dessus du film : maintenant → 24 heures (avec l'heure) → 7 jours (un point par jour). Rouge = Schichten in Gefahr, avec leur nombre ; jaune = Fristen. Un appui va à la chose ; à plusieurs, leur liste exacte. « Letzte 5 Stunden » reste en dessous.
+- Une seule source : les Schichten viennent de `UEBER.lage()` (la même liste que Machbarkeit et la phrase du haut), les Fristen de la Vorschau. Une Frist n'a que son jour, jamais une heure inventée.
+- Pas de répétition : quand la phrase de la partie A est là, la ligne dit « Nächste 7 Tage · 6 Schichten, 8 Fristen in 24 Std. » ; au téléphone elle s'efface et la ville garde sa place.
+- Réparé en passant, sous la clé : en plein écran au téléphone, la barre du bas couvrait la moitié du film.
+- Mitarbeiter et Sakra ne voient pas cette ligne, comme pour le reste du Betrieb.
+- Essais : calcul 47/47 ; test-96-zeitleiste 45/45 à 1440 et 390 ; sur la page réunie test-95 (trois), 93, 15, 61, 62, 64 verts. Pas joué : dans l'app montée, et avec la partie D.
