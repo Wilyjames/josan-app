@@ -1,0 +1,115 @@
+g:fg_weg	a4	Nimm Cleo bitte aus der Fahrt nach Probeheim raus, die kommt mit dem Zug.
+g:fg_weg	a4	arvid fährt heut selber, streich ihn beim bus 6
+g:fg_weg	a4	hau den dario ausm kombi raus morgen
+g:fg_weg	a4	Joris braucht Dienstag keinen Platz im Auto, austragen bitte.
+g:fg_weg	a4	enno ned mitnehma am freitag, der lauft
+g:fg_weg	a4	Bruno sitzt noch in der Fahrt vom Montag, der soll da raus.
+g:fg_weg	a4	lösch mal alba aus der fahrgemeinschaft testdorf
+g:fg_weg	a4	Elif steigt aus, sie nimmt ab jetzt ihr eigenes Auto.
+g:fg_weg	a4	der piet kommt mitm motorrad, also platz frei machen
+g:fg_weg	a4	Mitfahrer Sverre am Donnerstag entfernen
+g:fg_weg	a4	schmeiß bitte die elif raus bei der tour modellingen
+g:fg_weg	a4	Linus aus dem Wagen von Arvid nehmen, er ist krank.
+g:fg_weg	a4	tu den bruno aus der fahrt, der bleibt daheim
+fg-f10	a4	Fahren am Montag zwei Autos zur selben Baustelle?
+fg-f10	a4	lohnt sich das mit drei wagen nach testdorf, geht das nicht in einem
+fg-f10	a4	Welche Fahrten könnte man morgen zusammenlegen?
+fg-f10	a4	sind am freitag autos halb leer unterwegs
+fg-f10	a4	kriegen wir die leute nach probeheim in ein auto statt zwei
+fg-f10	a4	Zwei Busse nach Modellingen am Mittwoch, reicht da einer?
+fg-f10	a4	wo fahren mer doppelt nächste woch
+fg-f10	a4	Kann ein Auto wegbleiben am Dienstag?
+fg-f10	a4	passt die truppe vom kombi 3 noch mit in den bus 6
+fg-f10	a4	fahrten bündeln, was geht am donnerstag
+fz-f4	a4	Hat jeder Fahrer am Montag einen gültigen Führerschein?
+fz-f4	a4	wer darf bei uns grad gar nicht fahren
+fz-f4	a4	bei wem ist der lappen abgelaufen
+fz-f4	a4	Welche Mitarbeiter haben keine Fahrerlaubnis eingetragen?
+fz-f4	a4	wer hot koan führerschein
+fz-f4	a4	Läuft bei einem unserer Fahrer der Führerschein bald ab?
+fz-f4	a4	wer kann nicht ans steuer weil der schein fehlt
+fz-f4	a4	gibts leute ohne führerschein in der truppe testdorf
+plan-f17	a4	Ist Joris am Dienstag da oder hat er Urlaub?
+plan-f17	a4	arbeitet die alba am freitag oder liegt sie noch im bett
+plan-f17	a4	kommt dario morgen oder ist der noch krankgeschrieben
+plan-f17	a4	steht enno mittwoch im plan
+plan-f17	a4	Bruno am Montag, schafft der oder hat er frei?
+plan-f17	a4	is de sverre übermorgen do
+plan-f17	a4	Kann ich am Donnerstag mit Elif rechnen oder ist sie weg?
+plan-f17	a4	fährt der piet samstag oder ist der noch im krankenstand
+g:uk_buchen	a4	Bruno braucht ab dem 11. Januar ein Bett in der Pension Probe, drei Nächte.
+g:uk_buchen	a4	gib der alba ein zimmer im haus übungsblick von montag bis freitag
+g:uk_buchen	a4	Joris bekommt ab Mittwoch das Einzelzimmer in der Wohnung Modell für eine Woche.
+g:uk_buchen	a4	buch dem dario was in da pension probe, zwoa nächt ab morgen
+g:uk_buchen	a4	Für Cleo ab 18. Januar ein Quartier im Haus Übungsblick, bis zum 29.
+g:uk_buchen	a4	enno und piet zusammen in die wohnung modell, ab sonntag, fünf nächte
+g:uk_buchen	a4	Elif kommt neu dazu, die kriegt ab Dienstag ein Zimmer in der Pension Probe.
+g:uk_buchen	a4	reservier dem sverre ein bett in haus übungsblick, kw 3
+g:uk_buchen	a4	Linus soll vom 4. bis 8. Januar in der Pension Probe schlafen.
+g:uk_buchen	a4	trag arvid ab montag bei wohnung modell ein, zehn tage
+g:uk_bett	a4	Joris und Enno zanken sich, leg den Enno in Zimmer 3.
+g:uk_bett	a4	tu die alba in bett zwei
+g:uk_bett	a4	Dario möchte lieber in Zimmer 5 schlafen, trag das um.
+g:uk_bett	a4	piet schnarcht so laut, der sverre soll ins zimmer eins
+g:uk_bett	a4	Bruno bekommt Bett 4 statt Bett 1.
+g:uk_bett	a4	elif zieht vom zimmer zwei ins zimmer sechs, gleiches haus
+g:uk_bett	a4	linus sei bett is am fenster, da ziehts, gib eam bett drei
+g:uk_bett	a4	Leg Cleo in ein anderes Zimmer, Nummer 2 ist frei.
+g:uk_bett	a4	tausch das zimmer vom arvid, der soll in die vier
+g:uk_problem	a4	Im Haus Übungsblick ist der Kühlschrank ausgefallen, der Vermieter muss das wissen.
+g:uk_problem	a4	waschmaschine wohnung modell läuft aus, meld das dem vermieter
+g:uk_problem	a4	Pension Probe: Haustür schließt nicht richtig, bitte weitergeben.
+g:uk_problem	a4	der herd in der wohnung modell geht net, sag dem hausbesitzer bescheid
+g:uk_problem	a4	Schimmel im Bad vom Haus Übungsblick, melden bitte
+g:uk_problem	a4	in da pension probe is koa warms wassa
+g:uk_problem	a4	Das Licht im Flur der Wohnung Modell ist kaputt, Vermieter informieren.
+g:uk_problem	a4	rauchmelder piept dauernd im haus übungsblick, gib das weiter
+g:uk_problem	a4	bettgestell gebrochen pension probe zimmer 2
+unt-f8	a4	Wie lange hat Alba ihr Zimmer noch?
+unt-f8	a4	bis wann ist das bett vom joris gebucht
+unt-f8	a4	Dario ist krank, reicht seine Buchung bis nächste Woche?
+unt-f8	a4	wann muss enno aus der pension raus
+unt-f8	a4	Bleibt Elif über das Wochenende in der Unterkunft?
+unt-f8	a4	läuft dem bruno sein zimmer am freitag aus
+unt-f8	a4	hat piet montag noch ein dach überm kopf
+unt-f8	a4	wer zieht diese woche aus
+frei-f2	a4	Bei welchen Baustellen steht kein Ansprechpartner?
+frei-f2	a4	wo fehlt der bauleiter im plan
+frei-f2	a4	Welche Schichten nächste Woche haben niemanden als Ansprechpartner eingetragen?
+frei-f2	a4	baustellen ohne bauleitung zeigen
+frei-f2	a4	wo weiß keiner wen er vor ort anrufen soll
+frei-f2	a4	Gibt es Aufträge, bei denen der Ansprechpartner leer ist?
+w:meilenstein	a4	Wie viel Prozent von Projekt Drei ist geschafft?
+w:meilenstein	a4	baufortschritt testdorf
+w:meilenstein	a4	Fertigstellungsgrad vom Projekt Eins bitte
+w:meilenstein	a4	sind wir bei projekt zwei schon über der hälfte
+w:meilenstein	a4	wie weit is der tunnel übungstal fertig, so in prozent
+w:meilenstein	a4	Welche Meilensteine stehen bei Projekt Drei noch aus?
+w:meilenstein	a4	zu wieviel prozent ist die baustelle modellingen durch
+x:termin-anlegen	a4	Trag mir am 14. Januar um 9 Uhr ein Gespräch mit Kunde Zwei ein.
+x:termin-anlegen	a4	meeting mit fwd nächsten dienstag halb elf in den kalender
+x:termin-anlegen	a4	Notier dir: Begehung Testdorf am 20. Januar, 13 Uhr.
+x:termin-anlegen	a4	ich hab am freitag um acht telefonat mit der infrago, vormerken
+x:termin-anlegen	a4	Bitte Termin eintragen, Bauanlauf Musterstadt, 11. Januar, 10 Uhr.
+x:termin-anlegen	a4	setz mir ne besprechung am mittwoch um drei mit linus
+x:termin-anlegen	a4	kalender: 22.1. vertragsgespräch kunde drei, 15 uhr
+x:termin-anlegen	a4	mach mir an termin für übermorgn, zehne, mit da fsg
+g:fg_wagen	a4	Die Fahrt nach Testdorf am Montag nimmt den Kombi 4 statt Bus 6.
+g:fg_wagen	a4	bus 6 ist zu klein morgen, nehmt den kastenwagen 2
+g:fg_wagen	a4	tausch das auto bei arvid seiner fahrt, kombi 3 soll es sein
+g:fg_wagen	a4	Fahrt Modellingen Mittwoch: anderes Auto, Kleinwagen 8.
+g:fg_wagen	a4	da kombi drei springt ned o, gebts eana an kombi vier
+g:fg_fahrer	a4	Statt Joris fährt am Dienstag Enno.
+g:fg_fahrer	a4	alba hat ihren lappen vergessen, bruno muss ans steuer
+g:fg_fahrer	a4	Mach Cleo zur Fahrerin für die Tour nach Probeheim.
+g:fg_fahrer	a4	der dario hat nachtschicht gehabt, lass den piet fahren
+g:fg_fahrer	a4	elif übernimmt das lenkrad morgen früh
+g:uk_neu	a4	Leg das Gästehaus Beispiel in Modellingen neu an, acht Betten.
+g:uk_neu	a4	wir haben eine neue wohnung gemietet, testdorf, vier plätze, trag die ein
+g:uk_neu	a4	Neue Unterkunft: Pension Entwurf, Probeheim, 1.100 Euro im Monat.
+g:uk_neu	a4	nimm das monteurzimmer in musterstadt mit auf
+g:uk_neu	a4	neie bude in übungstal, bitte olegn
+g:auftrag_projekt	a4	Der Auftrag aus Musterstadt gehört noch zu keinem Projekt, ordne ihn zu.
+g:auftrag_projekt	a4	häng die arbeit in testdorf an projekt zwei
+g:auftrag_projekt	a4	Welchem Projekt soll der Auftrag Probeheim zugeordnet werden? Nimm Projekt Drei.
+g:auftrag_projekt	a4	a-9004 zum projekt eins dazu
