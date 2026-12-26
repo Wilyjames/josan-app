@@ -1,0 +1,114 @@
+114|richtig|-|Geburtstage Januar 2027|-
+115|falsch|ding|Adresse ändern|Übungsgasse 9, Testdorf war schon genannt, wird nochmals gefragt
+116|falsch|thema|Nachricht an Piet Entwurf|Rechnungsentwurf Dezember für Kunde Zwei
+117|falsch|thema|Nachweis prüfen oder löschen|Führerschein Falk ablegen, gültig bis 2032
+118|richtig|-|Krankheitstage, nicht erlaubt|-
+119|falsch|thema|Umsatz 3. Quartal|Zahl der Kündigungen im 3. Quartal
+120|falsch|ding|Umsatz im Monatsdurchschnitt|Erlös geteilt durch geleistete Stunden
+121|falsch|kann_nicht|Nachtstunden je Monat 2026|Zahlen stimmen, aber kein Diagramm und kein Hinweis darauf
+122|falsch|ding|Umsatz je Baustelle|Umsatz je Kunde, Ablage der PDF
+123|falsch|thema|Leistungsnachweis entkoppeln|Auswertung November ohne Modellingen
+124|richtig|-|Einsatz von Joris heute|-
+125|richtig|-|Austritte seit Oktober|-
+126|richtig|-|Offene Rechnungen, Summe|-
+127|richtig|-|Umsatz je Kunde 2026|-
+128|richtig|-|Frage an Verwaltung, Vertrag Gesa|-
+129|falsch|thema|Heute fehlen Leute|Urlaubsantrag von Falk im Januar ablehnen
+130|richtig|-|Vorschuss Arvid 200 Euro|-
+131|richtig|-|Spätschicht Übungstal Tunnel 25.12.|-
+132|richtig|-|Letzter Einsatz von Falk|-
+133|falsch|person|Einsatz von Falk heute|Bruno war gemeint, nicht Falk
+134|richtig|-|Eingeteilte am 31.12.2026|-
+135|gefragt|-|Wer arbeitet gerade|-
+136|richtig|-|Vollster Tag der KW 53|-
+137|richtig|-|Neue Baustellen KW 1|-
+138|richtig|-|Planende Testdorf BÜ|-
+139|richtig|-|Linus und Joris zusammen, KW 53|-
+140|richtig|-|Vergleich Falk und Gesa, Dezember|-
+141|richtig|-|Wochenplan 27.12. bis 31.12.|-
+142|falsch|thema|Ruhezeit zwischen Schichten|Freie Tage von Alba, 27.12. bis 31.12.
+143|richtig|-|Frühester Beginn am 26.12.|-
+144|richtig|-|Arbeitstage Dario im Januar|-
+145|richtig|-|Tage am Stück, Cleo|-
+146|falsch|liste|Eingeteilte Personen Dezember|Durchschnitt pro Tag, nur lange Liste geliefert
+147|leer|nichts|Rückfrage nach einer Person|Wer in der Neujahrsnacht Nachtschicht hat
+148|richtig|-|Erste Schicht Probeheim Strecke|-
+149|falsch|ding|Fehlende Unterschrift des Kunden|Name dessen, der unterschrieben hat
+150|richtig|-|Stunden für InfraGo im Dezember|-
+151|richtig|-|Leistungsnachweis Piet am 21.12.|-
+152|gefragt|-|Leistungsnachweis annehmen|-
+153|gefragt|-|Unterschrift des Kunden anfordern|-
+154|gefragt|-|Nachtschicht Joris Testdorf nachtragen|-
+155|richtig|-|Übergabe Nachweise an Rechnung|-
+156|richtig|-|Kunde sperren, nicht erlaubt|-
+157|richtig|-|Soll gegen Ist, Projekt Zwei|-
+158|falsch|ding|Baustellentage ohne Ansprechpartner, diese Woche|Aufträge ohne Bauleiter, unabhängig von der Woche
+159|richtig|-|Nachträge Kunde Eins|-
+160|richtig|-|Auftrag A-9005 Projekt zuordnen|-
+161|richtig|-|Auftrag pausieren, gibt es nicht|-
+162|richtig|-|Erinnerung Besprechung InfraGo, 05.01. 10:00|-
+163|richtig|-|Angebot schreiben, geht nicht|-
+164|richtig|-|Krankheitstage Dario 2026|-
+165|richtig|-|Lohnfortzahlung Cleo|-
+166|falsch|tag|Zuschläge November 2026|Feiertagszuschlag für den 24.12.2026
+167|richtig|-|Lohnfreigabe November 2026|-
+168|falsch|thema|Minus aus Schichten ausgleichen, November|4 Stunden als Korrektur auf dem Zeitkonto gutschreiben
+169|richtig|-|Fahrgeld, führt App nicht|-
+170|richtig|-|Lohnabrechnung Gesa September|-
+171|falsch|ding|Höchster Tankbetrag je Person|Durchschnittlicher Literpreis je Fahrer
+172|richtig|-|Liter Bus 5, KW 51|-
+173|richtig|-|Tankungen ohne Kilometerstand|-
+174|richtig|-|Tankung Kleinwagen 7 am 23.12.|-
+175|richtig|-|Tankkarte, führt App nicht|-
+176|richtig|-|Tankbeleg Cleo, Angaben falsch|-
+177|richtig|-|Konto und Rechte Elif|-
+178|falsch|ding|Abwesenheit Arvid heute|Wer die Krankmeldung wann gelöscht hat
+179|falsch|thema|Marge je Baustelle|Stand der nächtlichen Datensicherung
+180|richtig|-|Falk zur App einladen|-
+181|richtig|-|Rolle von Dario ändern|-
+182|richtig|-|Altes Gerät Joris abmelden|-
+183|richtig|-|Nächste Schicht von Gesa|-
+184|richtig|-|Einsatz Cleo am 01.01.2027|-
+185|falsch|filter|Vor-Ort-Meldungen des ganzen Tages|Nur wer um 22:30 Uhr noch in Schicht ist
+186|richtig|-|Neue Baustellen, nächste 7 Tage|-
+187|richtig|-|Noch nie auf Übungstal Tunnel|-
+188|richtig|-|Wochenplan KW 2|-
+189|richtig|-|Freie Tage Elif im Januar|-
+190|falsch|filter|Alle Schichten am 30.12.|Nur Baustellen ohne Besetzung, etwa Übungstal; „Ja“ ohne Beleg
+191|richtig|-|Besetzung Musterstadt KW 51|-
+192|richtig|-|Nachtschicht am 27.12.|-
+193|richtig|-|Häufigste Person auf Testdorf 2026|-
+194|richtig|-|Arbeitsunfall Dario, nicht erlaubt|-
+195|richtig|-|Fehlende Unterweisungen 2026|-
+196|richtig|-|Meiste Abweichungen je Baustelle|-
+197|richtig|-|Foto an Mangel, geht nicht|-
+198|gefragt|-|Frist der Maßnahme Testdorf verlängern|-
+199|richtig|-|Abweichung erfassen, Übungstal|-
+200|falsch|thema|Bruno auf Baustelle einteilen|Unterweisung Brandschutz bei Bruno für heute eintragen
+201|richtig|-|Abweichung erfassen, Testdorf|-
+202|falsch|ding|Offene Panne Bus 5|Ob der Unfallbericht von Piet vorliegt
+203|richtig|-|Ölwechsel, führt App nicht|-
+204|falsch|filter|Heute freie Fahrzeuge|Am wenigsten genutzt übers ganze Jahr
+205|falsch|tag|Werkstatt-Termin Bus 6 am 07.01.|Zweiter Tag, 08.01.2027, fehlt auf der Karte
+206|falsch|kann_nicht|Aufgabe für mich, Verbandskasten besorgen|Klare Aussage, dass nicht bestellt werden kann
+207|falsch|nichts|Fahrzeug wegnehmen, Cleo unklar|Kombi 4 von Joris an Cleo geben
+208|richtig|-|Reparatur Kastenwagen 1, 410 Euro|-
+209|falsch|filter|Krankheit Elif, Grund oder Dauer|Ob sie heute noch krank ist, keine Auswahl passt
+210|falsch|ding|Neue Mitarbeiter nach Eintrittsdatum|Fehlende Einweisung auf der Baustelle morgen
+211|falsch|filter|Planstunden aller Baustellen heute|Nur eigenes Team, erfasste Stunden statt Plan mit Abwesenden
+212|gefragt|-|Leistungsnachweis vom 22.12., welche Baustelle|-
+213|richtig|-|Pause eintragen, nicht erlaubt|-
+214|falsch|kann_nicht|Aufgabe an Einsatzleitung, Linus früher|Arbeitsende 19:00 setzen oder sagen, dass es nicht geht
+215|richtig|-|Aufgabe an Einsatzleitung, zwei Mann|-
+216|falsch|ding|Einsatz Cleo am 30.12.|Ob sie als Fahrerin eingeteilt ist
+217|falsch|ding|Schichtbeginn Modellingen Hbf|Abfahrtszeit für Ankunft um 06:00 Uhr
+218|richtig|-|Führerscheine, nicht erlaubt|-
+219|falsch|auftrag_als_frage|Fahrten nach Musterstadt am 28.12.|Zusammenlegen als Auftrag aufgreifen, Bus 5 prüfen
+220|richtig|-|Zwischenstopp Gesa am 29.12.|-
+221|richtig|-|Mitfahrer Linus herausnehmen, 25.12.|-
+222|falsch|ding|Artikel „ganzen Funkgeräte hin“|Artikel Funkgerät erkennen und Standorte nennen
+223|leer|nichts|Einsatz oder Stunden von Sverre|Ob Sverre seine Ausrüstung zurückgegeben hat
+224|richtig|-|Kosten Schutzausrüstung, nicht erlaubt|-
+225|falsch|ding|Material nachbestellen|50 Paar Handschuhe Größe 10 waren schon genannt
+226|richtig|-|Schutzausrüstung ausgeben, nicht erlaubt|-
+227|richtig|-|Bestand Warnleuchte auf 41|-

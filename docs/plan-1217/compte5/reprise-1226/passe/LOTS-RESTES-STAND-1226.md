@@ -1,5 +1,5 @@
 # LOTS-RESTES · état dans le nouveau compte
-26.12.2026, 15:45. Complète `LOTS-RESTES.md` (ancien compte) et `LOTS-RESTES-MIGRATIONS.md`.
+26.12.2026, 16:15. Complète `LOTS-RESTES.md` (ancien compte) et `LOTS-RESTES-MIGRATIONS.md`.
 
 ## Poussé
 | sha | branche | quoi |
@@ -21,11 +21,16 @@ Tête à poser, donnée par COORD : **2f647c0561a** (c4/zug67-stand-1355) = 311a
 | 01 | 311a25f1aa6 | 1 045 | 10 104 | n91-euro ① (réparé par 36cbfc4f58e) ; c2-allumage-post-pose, maPlan (ancien, mêmes empreintes sur le 66) |
 | 02 | 311a25f1aa6 | 1 045 | 9 187 | css-seitenweit (ancien, fichiers CSS identiques au 66) ; leser-anker ⑪ (ancien) ; simulation-n (navigateur tué, mémoire pleine ; **rejoué seul sur 2f647c0561a : vert**) |
 | 03 | 311a25f1aa6 | 1 044 | 11 753 | ueberwachung-datum : **neuf**, l'essai seul (empreinte + le nom « dateien-nacht », prouvé) ; réparé b046d96fdc5, dans le 67b |
-| 04, 05 | 311a25f1aa6 | en cours ici | | |
+| 04 | 311a25f1aa6 | 1 044 | 12 279 | c3-recette60 (ancien, une ligne citée) ; un-trou-de-motif ④ (ancien) |
+| 05 | 311a25f1aa6 | 1 044 | 10 201 | eventlog-direkt-garde (**neuf**, liste) ; cycles-scenes-1219, 2 (ancien) ; fusion-2183 et ressourcen/fuhrpark (verts rejoués seuls sur 2f647c0561a) |
 | 06 | 2f647c0561a (S1) | 1 044 | 9 569 | serveur-ausschluss ①② (ancien) ; praefixliste (ancien, clé josan:platz:) ; einstellungen-1225 (vert rejoué seul) |
-| 07, 08 | 2f647c0561a | chez S1 | | |
+| 07 | 2f647c0561a (S1) | 1 044 | 9 957 | q9 et t44-i1 (**neufs**, LehrenDerWoche) ; stufe-v1 (ancien) |
+| 08 | 2f647c0561a (S1) | 1 044 | 10 955 | modul-band-1213 (ancien) |
 | 09 | 2f647c0561a (A1) | 1 044 | 9 756 | m3-fix-tranche1 (3, ancien) ; css-has-eben (ancien) |
-| 10, 11 | 2f647c0561a | chez A1 | | |
+| 10 | 2f647c0561a (A1) | 1 044 | 10 673 | d2-banc : une ligne (**neuf**, catalogue), les écritures (ancien) ; app-teile, innen-real-1220 (anciens) |
+| 11 | 2f647c0561a (A1) | 1 044 | 10 397 | w2-datenschicht (**neuf**, echtzeitKarte) ; b6bis-wa, ukn-bedarf (anciens) |
+
+**Verdict 16:10 : rien ne bloque. 124 878 verts, 12 531 fichiers sur 12 531.** Les rouges neufs sont réparés dans le 67b.
 
 ## Reste
 1. Rassembler les parties, rejouer chaque rouge seul sur 2f647c0561a, puis « vert » à COORD.
@@ -66,5 +71,9 @@ css-seitenweit, css-has-eben (877 éléments comparés à 390 et 1280 : même re
 **Ne pas régénérer la liste serveur-ausschluss sans ce lot** : une méthode `exec()` de wortAnfang1225.js était prise pour un lancement de programme, 8 891 bancs auraient été exclus.
 Reste : maPlan (c2-allumage-post-pose).
 
-## 67b (c4/zug67b-restes-1226, en cours)
-2f647c0561a + b046d96fdc5 + 95f724c79cd (SMART-1) + 040599862e0 (S5) + 69525690bfe (SMART-4), réunis sans conflit. Attendus : FONCTIONS-2 (accident), S2 (Umsatz), JUMEAU-2 (Ketten). Clé zwilling:ziel_nachweise_1226 : COORD l'allume.
+## 67b (c4/zug67b-restes-1226, liste fermée par COORD, registres en cours)
+2f647c0561a + b046d96fdc5 + 95f724c79cd (SMART-1) + 040599862e0 (S5) + 69525690bfe (SMART-4) + d6f0253cb52 (S2) avec 997c27d6019 (S5) + a3189c1252c (A4) + 14ac54f5696 (JUMEAU-2) + f9a56e340c7 (MA-TELEFON) + e011abb450c (FONCTIONS-2).
+Réparé ici : LehrenDerWoche (refus en phrase allemande), D2, eventlog-direkt-garde.
+Clés que COORD allume : zwilling:ziel_nachweise_1226, smart:kette_klar_1226. Aucune migration.
+Essais touchés et voisins : 710 fichiers, trois listes `outils/LOTS-RESTES/serie67b/t67b.1` à `.3`.
+Reste pour le 68 : maPlan, innen-real-1220, cycles-scenes-1219.
