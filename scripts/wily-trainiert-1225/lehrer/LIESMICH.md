@@ -13,4 +13,4 @@
 | nach 3 (3,85 MB, ausgeliefert) | 79,6 % | 92,7 % |
 | der Lehrer selbst | 87,2 % | 96,4 % |
 
-Lehrer und Lesarten liegen nicht im Repo (347 MB und 60 MB). `WERK` = Arbeitsordner mit `hf/e5b`, `ml/fremd.json`, `ml/z0-halt.json`, `ml/kontrolle.json`, `e/` (dieser Baum).
+Ganze Anleitung : `../ENTRAINEMENT-RECETTE.md`. Lehrer und Lesarten liegen nicht im Repo (347 MB und 75 MB).

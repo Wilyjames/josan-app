@@ -1,0 +1,169 @@
+# K7, 25.12.2026 : neue Aufträge für Knöpfe, die noch keinen hatten, und die übrigen Dinge im Papierkorb der Verwaltung. Alles erfunden.
+## sch-aendern verwaltung
+Verschieb die Schulung Brandschutz von Cleo auf den 20.01.2027
+Die Schulung Brandschutz von Cleo ist jetzt am 20.01.2027
+Schulung Brandschutz Cleo auf 20.01.2027 verschieben
+Verleg den Kurs Brandschutz von Cleo auf den 20. Januar
+Cleos Schulung Brandschutz wird auf den 20.01.2027 verschoben
+d Schulung Brandschutz von dr Cleo uff 20. Januar verschieba
+Der Lehrgang Brandschutz von Cleo findet erst am 20.01.2027 statt
+Neuer Termin für die Schulung Brandschutz von Cleo: 20.01.2027
+schulung brandschutz cleo verschiebn auf 20.01.2027
+Leg die Schulung Brandschutz von Cleo auf den 20.01.2027 um
+Schieb die Schulung Brandschutz von Cleo auf den 20.01.2027
+Der Termin der Schulung Brandschutz von Cleo ist geändert, neu am 20.01.2027
+Setz bei der Schulung Brandschutz von Cleo den Ort auf Kassel
+Die Schulung Brandschutz von Cleo findet in Kassel statt
+Ort der Schulung Brandschutz von Cleo: Kassel
+Setz bei der Schulung Brandschutz von Cleo die Kosten auf 240 €
+Die Schulung Brandschutz von Cleo kostet 240 Euro
+Kosten der Schulung Brandschutz von Cleo sind 240 €
+? Verschieb die Schulung Brandschutz von Cleo
+? Verschieb eine Schulung
+## typ-aendern verwaltung
+Benenne den Dokumenttyp Kranschein um in Kranführerschein
+Nenn den Dokumenttyp Kranschein in Kranführerschein um
+Der Dokumenttyp Kranschein soll Kranführerschein heißen
+Dokumenttyp Kranschein umbenennen in Kranführerschein
+Dokumenttyp Kranschein heißt jetzt Kranführerschein
+Änder den Namen vom Dokumenttyp Kranschein auf Kranführerschein
+Mach aus dem Dokumenttyp Kranschein Kranführerschein
+Neuer Name für den Dokumenttyp Kranschein: Kranführerschein
+dokumenttyp Kranschein umbenenen in Kranführerschein
+Schreib den Dokumenttyp Kranschein als Kranführerschein
+dr Dokumenttyp Kranschein soll Kranführerschein hoißa
+Setz die Warnung beim Dokumenttyp Kranschein auf 60 und 30 Tage
+Warn beim Dokumenttyp Kranschein 60 Tage vorher
+Dokumenttyp Kranschein: Warnung 60 Tage vorher
+Beim Dokumenttyp Kranschein 60 Tage vor Ablauf warnen
+Die Warnung für den Dokumenttyp Kranschein soll 60 Tage vorher kommen
+Erinner beim Dokumenttyp Kranschein schon 60 Tage vorher
+warnung dokumenttyp kranschein 60 tage
+? Benenne einen Dokumenttyp um
+? Änder die Warnung beim Dokumenttyp Kranschein
+## psa-storno verwaltung
+Storniere die Ausgabe von Schutzausrüstung an Alba: falsch erfasst
+Ausgabe an Alba stornieren: falsch erfasst
+Storniere den Helm von Alba: falsche Person
+Die Ausgabe an Alba war falsch, storniere sie
+Storno Ausgabe Alba Helm: falsche Person
+Ausgabe Helm an Alba stornieren, falsche Person
+Die letzte Ausgabe an Alba stornieren: doppelt
+storniere d Ausgabe an d Alba, war falsch
+Die Schutzausrüstung für Alba habe ich falsch eingetragen, storniere die Ausgabe
+stornier ausgabe alba warnweste: doppelt
+PSA-Ausgabe von Alba stornieren: doppelt
+Nimm die Ausgabe an Alba zurück, die war doppelt erfasst
+Lösch die Ausgabe an Alba: falsch erfasst
+Die Ausgabe an Alba gab es nicht, stornieren
+Ausgabe an Alba löschen: doppelt
+Mach die Ausgabe an Alba rückgängig: falsche Person
+Die Ausgabe der Warnweste an Alba ist doppelt, storniere sie
+Entferne die Ausgabe von Schutzausrüstung an Alba: doppelt
+? Storniere eine Ausgabe von Schutzausrüstung
+? Ausgabe stornieren
+## mappe-neu qm
+Leg eine Audit-Mappe an: Audit Januar 2027
+Neue Audit-Mappe: Audit Januar 2027
+Erstell eine Audit-Mappe für Audit Januar 2027
+Audit-Mappe anlegen: Audit Januar 2027
+Ich brauche eine Audit-Mappe Audit Januar 2027
+Mach eine neue Audit-Mappe, Audit Januar 2027
+Öffne eine neue Audit-Mappe: Audit Januar 2027
+Leg die Auditmappe Januar 2027 an
+Auditmappe Januar 2027 erstellen
+mach mol a neia Audit-Mappe: Januar 2027
+neue audit mappe januar 2027
+Bitte Audit-Mappe anlegen, Titel Audit Januar 2027
+Kannst du eine Audit-Mappe Januar 2027 anlegen
+Für den Auditor eine Audit-Mappe anlegen: Audit Januar 2027
+auditmape januar 2027 anlegn
+Eröffne die Audit-Mappe Januar 2027
+Start eine Audit-Mappe: Audit Januar 2027
+Audit-Mappe Januar 2027 anlegen
+? Leg eine Audit-Mappe an
+? Neue Audit-Mappe
+## mappe-weg qm
+Zieh die Audit-Mappe Januar 2027 zurück: doppelt angelegt
+Audit-Mappe Januar 2027 zurückziehen: doppelt
+Die Audit-Mappe Januar 2027 ist doppelt, zieh sie zurück
+Nimm die Audit-Mappe Januar 2027 zurück: falscher Titel
+Lösch die Audit-Mappe Januar 2027: doppelt
+Die Audit-Mappe Januar 2027 soll weg: doppelt
+Entfern die Audit-Mappe Januar 2027: doppelt
+Audit-Mappe Januar 2027 löschen: falsch angelegt
+Die Audit-Mappe Januar 2027 brauchen wir nicht mehr
+Auditmappe Januar 2027 weg: doppelt
+d Audit-Mappe Januar 2027 ka weg, isch doppelt
+Storniere die Audit-Mappe Januar 2027: doppelt
+audit mappe januar 2027 zurückziehn: doppelt
+Die Audit-Mappe Januar 2027 war ein Versehen, weg damit
+Streich die Audit-Mappe Januar 2027: doppelt
+Audit-Mappe Januar 2027 entfernen: doppelt
+Wirf die Audit-Mappe Januar 2027 weg: doppelt
+Zurückziehen: Audit-Mappe Januar 2027, doppelt
+? Zieh eine Audit-Mappe zurück
+? Audit-Mappe löschen
+## mappe-her qm
+Stell die Audit-Mappe Januar 2027 wieder her
+Audit-Mappe Januar 2027 wiederherstellen
+Hol die Audit-Mappe Januar 2027 zurück
+Bring die Audit-Mappe Januar 2027 zurück
+Die Audit-Mappe Januar 2027 war doch richtig
+Die Audit-Mappe Januar 2027 wieder öffnen
+Audit-Mappe Januar 2027 zurückholen
+hol d Audit-Mappe Januar 2027 wieder zrück
+Die zurückgezogene Audit-Mappe Januar 2027 brauchen wir wieder
+Mach das Zurückziehen der Audit-Mappe Januar 2027 rückgängig
+audit mappe januar 2027 wiederherstelln
+Die Audit-Mappe Januar 2027 soll wieder da sein
+Aktivier die Audit-Mappe Januar 2027 wieder
+Die Auditmappe Januar 2027 bitte wieder herstellen
+Setz die Audit-Mappe Januar 2027 wieder ein
+Ich habe die Audit-Mappe Januar 2027 aus Versehen zurückgezogen, hol sie zurück
+Auditmappe Januar 2027 wieder her
+Audit-Mappe Januar 2027 wieder rein
+? Stell eine Audit-Mappe wieder her
+? Audit-Mappe wiederherstellen
+## verwaltung_loeschen verwaltung
+Lösch den Dokumenttyp Kranschein: doppelt angelegt
+Dokumenttyp Kranschein löschen: brauchen wir nicht
+Der Dokumenttyp Kranschein soll weg: doppelt
+Nimm den Dokumenttyp Kranschein raus: doppelt
+dr Dokumenttyp Kranschein ka weg, isch doppelt
+Entfern den Dokumenttyp Kranschein: doppelt
+Lösch die Bestellung Warnwesten: doppelt
+Bestellung Warnwesten stornieren: doppelt
+Die Bestellung der Warnwesten ist doppelt, lösch sie
+Streich die Bestellung Helme: falsch bestellt
+Die Bestellung Helme soll weg: falsch
+Lösch den PSA-Artikel Regenhose: gibt es nicht mehr
+PSA-Artikel Regenhose löschen: gibt es nicht mehr
+Der Artikel Regenhose aus der Schutzausrüstung soll weg: gibt es nicht mehr
+Lösch die Kosten Hotel: doppelt eingetragen
+Die Kosten Hotel sind doppelt, lösch sie
+Kosten Hotel löschen: doppelt
+Entfern die Kosten Hotel: doppelt
+? Lösch einen Dokumenttyp
+? Lösch eine Bestellung
+## verwaltung_zurueckholen verwaltung
+Hol den Dokumenttyp Kranschein aus dem Papierkorb
+Dokumenttyp Kranschein wiederherstellen
+Den Dokumenttyp Kranschein zurückholen: war ein Versehen
+Stell den Dokumenttyp Kranschein wieder her
+Der gelöschte Dokumenttyp Kranschein soll wieder rein
+Hol die Bestellung Warnwesten zurück
+Bestellung Warnwesten wiederherstellen: war doch richtig
+Die gelöschte Bestellung Helme zurückholen
+Stell die Bestellung Helme wieder her: war doch richtig
+Hol den PSA-Artikel Regenhose zurück
+PSA-Artikel Regenhose wiederherstellen
+Den gelöschten Artikel Regenhose der Schutzausrüstung zurückholen
+Hol die Kosten Hotel zurück: war doch richtig
+Kosten Hotel wiederherstellen: war doch richtig
+Die gelöschten Kosten Hotel wieder rein
+Stell die Kosten Hotel wieder her
+hol d Bestellung Warnwesta wieder zrück
+kosten hotel zurückholn
+? Hol einen Dokumenttyp zurück
+? Hol eine Bestellung zurück
