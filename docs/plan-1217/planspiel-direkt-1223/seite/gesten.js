@@ -58,6 +58,7 @@ const GESTEN = (() => {
   function karte(d) {
     const o = OBJ[d], z = Z(), l = ziele(d), w = grund(d);
     if (o.h.length && l) { const da = l.filter(i => i != null && offenZ(i)), zu = o.h.filter((t, i) => l[i] != null && !offenZ(l[i])), wo = [...new Set(l.filter(i => i != null && !offenZ(i)).map(i => z.z[i][1]))], suche = da.some(i => !z.z[i][2]); return `<h4>Handgriffe</h4>${da.length ? `<div class="dinge ohne">${o.h.map((t, i) => (l[i] == null || !offenZ(l[i]) ? '' : knopf(`geste:${d}:${i}`, t, l[i], C.mint))).join('')}</div>` : ''}${zu.length ? `<p class="kleinp">${da.length ? 'Nicht bei dir' : 'Das macht ein anderes Profil'}: ${zu.join(', ')} (${wo.map(w => '„' + w + '“').join(', ')}).</p>` : ''}${suche ? `<p class="kleinp">Steht das Fenster nicht schon richtig, suchst du dort: ${o.n}.</p>` : ''}`; }
+    if (o.app) return o.app[4] ? '<h4>Handgriffe</h4><p class="kleinp">Dieser Bildschirm ist für dein Profil nicht offen: ' + o.app[1] + '.</p>' : `<h4>Handgriffe</h4><div class="dinge ohne"><button data-do="gteil:${d}" style="--t:${C.mint}">${ico('hand')}<b class="gtext">In der App öffnen<small>${o.app[1]}</small></b></button></div>`;   /* ein Teil, das seit dem Entwurf läuft (echt.js, Werkstatt) */
     if (o.h.length) return null;
     const g = w ? w[0] : eigen(d);
     return `<h4>Handgriffe</h4><p class="kleinp">${g}</p>${w && offenZ(w[1]) ? `<div class="dinge ohne">${knopf('gschau:' + d, 'In der App ansehen', w[1], C.soft)}</div>` : ''}`;
@@ -73,6 +74,7 @@ const GESTEN = (() => {
 BEW.push(() => {
   ACT.lageGriff = () => LAGE.oeffnen(F());   /* der Handgriff, den der Fall selbst nennt (lage.js) */
   ACT.geste = (n, v, w, s) => { const i = GESTEN.ziel(n, +w); if (i != null) return GESTEN.auf(i); if (GESTEN.zu(n, +w)) return toast('Dieses Fenster ist für dein Profil nicht offen.'); const f = ACT.geste; delete ACT.geste; try { return act(s); } finally { ACT.geste = f; } };
+  ACT.gteil = n => { const o = OBJ[n]; if (o && o.app) GESTEN.hin(o.app); };
   ACT.gbogen = n => GESTEN.bogenAuf(n);
   ACT.gschau = n => { const q = GESTEN.grund(n); if (q) GESTEN.auf(q[1]); };
   const warte = () => (window.FERTIG ? GESTEN.zurueck() || VONAPP.nimm() /* von einem Bildschirm der App hierher (von-der-app.js) */ : setTimeout(warte, 60)); setTimeout(warte, 80);
