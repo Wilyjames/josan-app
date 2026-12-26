@@ -28,3 +28,5 @@
 .shell .content .sec[data-ganz]:not(#_)>.sec-b{max-height:none;overflow:visible;-webkit-mask-image:none;mask-image:none}
 .shell .content .co-finanzen:not(#_) .bst-r{border-top-color:var(--linie-weich)}
 .zeichen-punkt[data-farbe=grau]{background:var(--tx-muted)}
+/* Fahrzeugpostfach : ein Knopf je Fahrzeug, also ruhig ; acht volle Knöpfe untereinander sagen, alles sei gleich dringend */
+.shell .content [data-anker="fzpostfach"]:not(#_):not(#_) .kf-item .btn-prim.fp-einst-btn{border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);box-shadow:none}
