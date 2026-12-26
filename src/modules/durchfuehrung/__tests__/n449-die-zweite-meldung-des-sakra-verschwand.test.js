@@ -151,14 +151,14 @@ describe("③ les trois plumes de l'application passent par la file", () => {
     expect(APP, "l'ordre est préparé par le module PUR, jamais ici")
       .toContain("const auftrag=anwesenAuftrag({");
     expect(APP, "et joué par la porte que l'ordre a choisie")
-      .toContain("return zeitbefundRepository[auftrag.befehl](auftrag.args)");
+      .toContain("return zeitbefundZuerstLegen(auftrag.befehl,auftrag.args,()=>zeitbefundRepository[auftrag.befehl](auftrag.args))");   // Z3 26.12 : gelegt, dann dieselbe Tür
     expect(APP, "le repli sur la file NOMME son motif — jamais un silence")
       .toContain('console.info("[zeitbefund] state:anwesen bleibt beim alten Schreiber —",auftrag.fehlt');
   });
 
   it("après dix reprises, l'écran redevient la vérité du serveur — plus de vert qui ment", () => {
     const bloc = APP.slice(APP.indexOf("const mutiereAnwesen=useCallback"),
-      APP.indexOf("const mutiereAnwesen=useCallback") + 1400);
+      APP.indexOf("const mutiereAnwesen=useCallback") + 1500);
     expect(bloc).toMatch(/\.catch\(async\(e\)=>\{/);
     expect(bloc).toContain("setAnwesenS(frisch||{})");
     expect(bloc).toContain('toast(tt(schreibFehlerText(e)),"err")');

@@ -486,7 +486,7 @@ import { durchfuehrungRepository } from "../modules/durchfuehrung/repository.js"
 //  vit dans un module PUR (`einbindung.js`) et y est mesurée : une règle
 //  écrite dans ce fichier-ci n'aurait pas de banc, donc pas de preuve.
 // ============================================================
-import { zeitbefundRepository, abwesenheitMonatsWache } from "../modules/zeitbefund/repository.js";
+import { zeitbefundRepository, abwesenheitMonatsWache } from "../modules/zeitbefund/repository.js"; import { zeitbefundZuerstLegen } from "../modules/zeitbefund/zeitbefundWarten1226.js";
 import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbefund/einbindung.js";import { zeitKanal } from "../lib/bugs947/zeitKanal.js";import { istSetzerWert } from "../modules/zeitbefund/istMaId.js";
 // ============================================================
 //  30.09.2026 · I1 (update 16, Wortlaut 222 / 222 bis) — LE POINT DE LECTURE
@@ -2026,13 +2026,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     const a=anwesenAuftrag({wochen:zbWochen(),id,wert,
       akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session),...(kontext||{})});
     if(a.fehlt){console.info("[zeitbefund] state:anwesen bleibt beim alten Schreiber —",a.fehlt,"·",id);return null;}
-    return zeitbefundRepository[a.befehl](a.args);
+    return zeitbefundZuerstLegen(a.befehl,a.args,()=>zeitbefundRepository[a.befehl](a.args));
   };
   /** L'ordre d'une case d'heures réelles, joué par sa porte. */
   const istDurchZeitbefund=(id,wert,grund)=>{
     const a=istAuftrag({wochen:zbWochen(),id,wert,akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session),grund:grund||""});
     if(a.fehlt){console.info("[zeitbefund] state:ist bleibt beim alten Schreiber —",a.fehlt,"·",id);return null;}
-    return zeitbefundRepository.istSetzen(a.args);
+    return zeitbefundZuerstLegen("istSetzen",a.args,()=>zeitbefundRepository.istSetzen(a.args));
   };
   /** Le refus d'une porte : l'écran reprend ce que le magasin porte VRAIMENT,
    *  et la phrase de la porte est celle qu'on montre — jamais une phrase de
@@ -2147,7 +2147,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       rolle:(session&&session.drole)||null,...(kontext||{})});
     if(!auftrag.fehlt){
       setAnwesenS(a=>({...(a||{}),[k]:wert}));
-      return zeitbefundRepository[auftrag.befehl](auftrag.args)
+      return zeitbefundZuerstLegen(auftrag.befehl,auftrag.args,()=>zeitbefundRepository[auftrag.befehl](auftrag.args))
         .then(async()=>{
           // La porte a reposé UNE case dans le magasin ; l'écran reprend ce
           // qu'il porte VRAIMENT, parce que `melden` peut avoir reconduit un
