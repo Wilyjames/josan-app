@@ -34,8 +34,10 @@
 - Sans réseau, un doute de version ne dit plus « Abgelehnt … zwischenzeitlich geändert » : la saisie attend, sa cloche et sa ligne du Verlauf aussi.
 - Tagesbericht tapé sans réseau, app fermée : il part à la prochaine ouverture de l'app, sans qu'on rouvre ce jour. Si le jour a changé au serveur, rien n'est écrasé : l'éditeur propose la saisie.
 
+- Une photo ou un PDF (Beleg, AU, LN, Chat, Schaden …) est gardé sur l'appareil AVANT de partir. Au bout de 5 s sans réponse, l'écran continue et la pièce part toute seule. Avant : 30 s figées, et l'app fermée pendant ce temps, photo et texte étaient perdus.
+
 ## Ce que la clé ne change pas
 
-Sans copie datée sur le téléphone, ou après un refus pour collision : l'attente d'avant (on n'écrit jamais une liste vide par-dessus). Les photos et documents suivent leur propre file.
+Sans copie datée sur le téléphone, ou après un refus pour collision : l'attente d'avant (on n'écrit jamais une liste vide par-dessus).
 
-Bancs : `src/modules/tagesbericht/__tests__/entwurf-senden-1226.test.js`, `src/lib/__tests__/netz-nicht-warten-1226.test.js`, `src/modules/notifications/__tests__/vorab-depot-1226.test.js`.
+Bancs : `src/lib/__tests__/datei-nicht-warten-1226.test.js`, `src/modules/tagesbericht/__tests__/entwurf-senden-1226.test.js`, `src/lib/__tests__/netz-nicht-warten-1226.test.js`, `src/modules/notifications/__tests__/vorab-depot-1226.test.js`.

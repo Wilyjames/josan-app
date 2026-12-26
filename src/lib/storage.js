@@ -3841,10 +3841,10 @@ function veraltetOhneNetz(){return nichtWartenAn()&&(ohneNetzJetzt()||Date.now()
 /** Une borne posée par un module dans un geste (la porte du plan, bestaetigung/planTor.js) : même règle que les lectures d'ici. Mesuré : « Nicht durchgeführt » dans un
  *  tunnel attendait le plan 4 s AVANT de déposer quoi que ce soit ; l'app fermée pendant ce temps, le constat n'existait nulle part.
  *  → { p, aus } : `p` se résout à la borne, ou dès que la personne s'en va. AUS : la borne d'avant, rien d'autre. */
-export function gesteFrist(ms){
+export function gesteFrist(ms,{kurzMs=GESTE_LESE_MS,stille=true}={}){   // `stille:false` : la borne ne prouve pas un réseau muet (une photo est longue à envoyer)
   const kurz=nichtWartenAn();let uhr=null,weg=null;
-  const p=new Promise((ok)=>{const los=()=>{if(uhr==null)return;aus();if(kurz)netzStummBis=Date.now()+NETZ_STUMM_MS;ok();};
-    uhr=setTimeout(los,kurz?(Date.now()<netzStummBis?STUMM_WARTE_MS:Math.min(ms,GESTE_LESE_MS)):ms);if(kurz)weg=beimGehen(los);});
+  const p=new Promise((ok)=>{const los=()=>{if(uhr==null)return;aus();if(kurz&&stille)netzStummBis=Date.now()+NETZ_STUMM_MS;ok();};
+    uhr=setTimeout(los,kurz?(Date.now()<netzStummBis?STUMM_WARTE_MS:Math.min(ms,kurzMs)):ms);if(kurz)weg=beimGehen(los);});
   function aus(){if(uhr!=null){clearTimeout(uhr);uhr=null;}if(weg){weg();weg=null;}}
   return {p,aus};
 }
