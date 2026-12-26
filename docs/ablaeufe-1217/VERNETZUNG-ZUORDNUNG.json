@@ -31725,7 +31725,7 @@
    "quelle": "D5",
    "id": "D5.lohn_ereignis_start",
    "was": "Server meldet Ereignis-Ketten mit Lohn als 'nie automatisch'",
-   "beleg": "src/modules/zwillingRegler/leitstand/simulator.js:394",
+   "beleg": "src/modules/zwillingRegler/leitstand/simulator.js:396",
    "art": "stufe",
    "standard": 1,
    "paie": false,
