@@ -29,7 +29,7 @@ export const PROFIL_STIL = `
    brut et aucun style en ligne n'est admis dans le JSX du Profil (banc design.px-brut-profil). La marge
    passe donc par l'échelle de la maison. */
 .maapp .mx-prof-meld{margin-top:var(--sp-2)}
-.maapp .mx-prof-fr>*{min-width:0}
+.maapp .mx-prof-fr>*{min-width:0}.maapp .mx-prof-fr>:only-child{grid-column:1 / -1}
 .maapp .mx-prof-row{display:flex;align-items:center;justify-content:space-between;gap:var(--r-s);flex-wrap:wrap;font-size:var(--fs-lg)}
 .maapp .mx-prof-add{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--r-s);border-radius:var(--sp-3);background:var(--linie-weich)}
 /* ex-styles en ligne de ProfilMaquette (08.11) : des classes, aucun style en ligne ne fixe plus de jeton. */
@@ -150,6 +150,8 @@ export const PROFIL_STIL = `
   .maapp .mx-prof-page #pf-pw .mx-pfs-b,.maapp .mx-prof-page #pf-notf .mx-pfs-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
   .maapp .mx-prof-page :is(#pf-pw,#pf-notf) .mx-pfs-b>:not(label.mx-fld){grid-column:1 / -1}
   }
+  /* 26.12 (MA-TELEFON) : bis 480 px bekommt jedes Feld seine ganze Zeile, sonst sind die Adresse und « z. B. Ehepartner, Eltern … » abgeschnitten */
+  @media (max-width:480px){.maapp .mx-prof-page #pf-notf .mx-pfs-b{grid-template-columns:minmax(0,1fr)}.maapp .mx-prof-page .mx-prof-fr:has(#pdA){grid-template-columns:minmax(0,1fr)}}
 }
 /* AUDIT 08.12 (c, clé fuhrpark:audit_fix_1208) — « Schaden / Panne / Unfall » : en sombre, le choix (.mx-btn.pri = --mx-nacht)
    se fondait dans les autres. Même bascule que .mx-pres (ma-app.js) : le choix prend --mx-auf-nacht, son texte --mx-nacht. */

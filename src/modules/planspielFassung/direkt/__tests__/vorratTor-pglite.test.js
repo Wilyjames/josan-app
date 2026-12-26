@@ -20,6 +20,7 @@ describe('was vorab geht, darf nicht an einem ausgeschalteten Schlüssel scheite
     for (const [n, k] of Object.entries(TOR)) { await karte(alle); expect(await ruf(n), n).not.toBe('55000'); for (const x of k) { await karte(alle.filter((y) => y !== x)); expect(await ruf(n), `${n} ohne ${x}`).toBe('55000') } }
   }, 600000)
   it('nur die verschlossenen fallen weg', () => {
-    const an = (k) => k !== 'zwilling:q6_konzept_1213', l = nurOffene(RUFE, an); expect(RUFE.length - l.length).toBe(3); expect(l.some(([, p]) => /ersatz_offene|kette_woche_spanne|vorausblick_fakten/.test(p))).toBe(false); expect(nurOffene(RUFE, () => true)).toEqual(RUFE); expect(RUFE.some(([, p]) => /frist_wirkung|regler_ziel/.test(p))).toBe(false)
+    const start = 'perf:start_lesen_1223', kopf = RUFE.filter(([, p]) => p.endsWith('/dokumente_koepfe_stand_seit')).length;   // 24.12 (Z1) : clé AN, die ganze Liste der Köpfe geht nicht mehr voraus
+    const an = (k) => k !== 'zwilling:q6_konzept_1213' && k !== start, l = nurOffene(RUFE, an); expect(RUFE.length - l.length).toBe(3); expect(kopf).toBe(1); expect(nurOffene(RUFE, (k) => k !== 'zwilling:q6_konzept_1213').length).toBe(l.length - kopf); expect(l.some(([, p]) => /ersatz_offene|kette_woche_spanne|vorausblick_fakten/.test(p))).toBe(false); expect(nurOffene(RUFE, (k) => k !== start)).toEqual(RUFE); expect(RUFE.some(([, p]) => /frist_wirkung|regler_ziel/.test(p))).toBe(false)
   })
 })

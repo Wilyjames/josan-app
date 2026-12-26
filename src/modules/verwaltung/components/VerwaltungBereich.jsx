@@ -11,7 +11,7 @@
 //    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
 // ============================================================
 import { oderLuecke, zahlOderStrich, QUELLE, wochenGelesen } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { hinMelden } from "../../stammdaten/StammFalten.jsx"; import GeleseneZahl, { LeereListeStattZahl } from "../../gemeinsam/GeleseneZahl.jsx"; import { UrlaubVoraus } from "./UrlaubVoraus.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js"; import { FolgenBueroTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js"; import ZwillingHier from "../../../components/loesen/ZwillingHier.jsx"; import KostenOffenHier from "./KostenOffenHier.jsx"; import { loestAn } from "../../../components/loesen/schalter.js"; import ZahlTeile, { Zahl, ZahlTeileZeile } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { kostenTabTeile, schulungTeile } from "../kostenTeile1225.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
@@ -847,7 +847,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
               Mitarbeiter × Dokumenttypen juste au-dessus, elle, garde son
               defilement horizontal — la sonde a9-r07 la mesure ainsi (ses
               colonnes sont nombreuses et variables, une carte n'y peut rien). */}
-          <table className="tbl tbl-karten vw-tbl"><thead><tr>
+          <table className={"tbl" + karten(vw.dokumentTypen.length) + " vw-tbl"}><thead><tr>
             <th>{tt("Dokumenttyp")}</th><th>{tt("Kategorie")}</th>
             <th>{tt("Warnung (Tage vor Ablauf)")}</th>
             <th>{tt("Pflicht (sperrt alles)")}</th><th className="no-print" />
@@ -914,7 +914,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
                 tiennent pas dans 360 px, et une date sans son etiquette n est
                 plus une date. Au poste, le tableau reste un tableau. */}
             <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
-              <table className="tbl tbl-karten vw-tbl"><thead><tr>
+              <table className={"tbl" + karten(korb.length) + " vw-tbl"}><thead><tr>
                 <th>{tt("Dokumenttyp")}</th><th>{tt("Kategorie")}</th>
                 <th>{tt("entfernt")}</th><th>{tt("Grund")}</th><th className="no-print" />
               </tr></thead><tbody>
@@ -1652,7 +1652,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
             Sous 620 px chaque formation devient une carte nommee (`tbl-karten`
             + `data-lbl` par cellule) ; au poste de travail, rien ne bouge. */}
         <div className="table-scroll ts-karten">
-          <table className="tbl tbl-karten vw-tbl">
+          <table className={"tbl" + karten(list.length) + " vw-tbl"}>
             <thead><tr><th>{tt("Thema")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Zeitraum (von – bis)")}</th><th>{tt("Status")}</th><th className="r">{tt("Kosten")}</th><th>{tt("Bezahlt")}</th><th /></tr></thead>
             <tbody>
               {list.map((s) => {
@@ -2038,7 +2038,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
             620 px : sept colonnes de chiffres, chacune nommee par son
             `data-lbl`. Un solde sans son etiquette n est pas un solde. */}
         {urlaubQuelleOffen && <LeseFehlerHinweis fehler className="hint" onErneut={async () => { await quelleNeuLaden(["state:antraege", "state:buero"]); setUrlaubTakt((t) => t + 1); }} text={tt("Anträge oder Bürotage nicht gelesen — Genommen und Rest sind nicht berechnet.")} />}{luAn(LU_SCHALTER.JAHRESWECHSEL) && <UrlaubJahreswechselKnopf vw={vw} mitarbeiter={mitarbeiter} now={now} kontoOpts={kontoOpts} faktenDa={faktenDa} faktenFehler={faktenFehler} wacheFehler={wacheFehler} toast={toast} akteur={akteur} />}<UrlaubZuViel vw={vw} mitarbeiter={mitarbeiter} now={now} kontoOpts={kontoOpts} faktenDa={faktenDa} wacheFehler={wacheFehler} toast={toast} akteur={akteur} /><UrlaubProrataPruefen mitarbeiter={mitarbeiter} urlaubKonto={vw.urlaubKonto} onOeffnen={(m) => { if (!wacheFehler) start(m); const z = document.querySelector(`[data-such-key="urlaub:${m.id}"]`); if (z) z.scrollIntoView({ block: "center" }); }} /><div data-anker="urlaub.konten" className="table-scroll ts-karten" style={{ marginTop: 10 }}>
-          <table className="tbl tbl-karten vw-tbl">
+          <table className={"tbl" + karten(mitarbeiter.length) + " vw-tbl"}>
             <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Anspruch")}</th><th className="r">{tt("Genommen")}</th>
               <th className="r">{tt("Übertrag")}</th><th className="r">{tt("Rest")}</th><th>{tt("Übertrag verfällt")}</th><th /></tr></thead>
             <tbody>
@@ -2380,7 +2380,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
            telephone : chaque cellule porte son etiquette en `data-lbl`, le pied
            « Gesamt » devient la derniere carte de la pile. */
         <div className="table-scroll ts-karten">
-          <table className="tbl tbl-karten vw-tbl">
+          <table className={"tbl" + karten(rows.length) + " vw-tbl"}>
             <thead><tr><th>{tt("Kategorie")}</th><th>{tt("Bezeichnung")}</th><th>{tt("Zuordnung")}</th><th>{tt("Verteilung")}</th><th>{tt("Datum")}</th><th className="r">{tt("Betrag")}</th><th className="no-print" /></tr></thead>
             <tbody>
               {rows.map((p) => (
@@ -2666,7 +2666,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
           <div className="table-scroll ts-karten">
             {/* ronde RESPONSIVE : le protocole DSGVO est une liste de lecture
                 pure — en cartes sous 620 px, un acces = une carte datee. */}
-            <table className="tbl tbl-karten vw-tbl">
+            <table className={"tbl" + karten(vw.medizinischZugriffe.length) + " vw-tbl"}>
               <thead><tr><th>{tt("Zeitpunkt")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Zugriff durch")}</th></tr></thead>
               <tbody>
                 {vw.medizinischZugriffe.map((z) => (
@@ -2818,7 +2818,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
               620 px ; les deux chiffres comparables (Bestand, Mindest) gardent
               leur chasse fixe et leur alignement a droite. */}
           <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
-            <table className="tbl tbl-karten vw-tbl">
+            <table className={"tbl" + karten(artikel.length) + " vw-tbl"}>
               <thead><tr><th>{tt("Artikel")}</th><th>{tt("Größe")}</th><th className="r">{tt("Bestand")}</th><th className="r">{tt("Mindest")}</th><th className="no-print" /></tr></thead>
               <tbody>
                 {[...artikel].sort((a, b) => String(a.name).localeCompare(String(b.name), "de")).map((a) => {
@@ -2898,7 +2898,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
           {/* 05.09.2026, premium — sept colonnes, dont un montant et une date :
               en cartes nommees sous 620 px, le montant garde sa chasse fixe. */}
           <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
-            <table className="tbl tbl-karten vw-tbl">
+            <table className={"tbl" + karten(bestRows.length) + " vw-tbl"}>
               <thead><tr><th>{tt("Artikel")}</th><th className="r">{tt("Menge")}</th><th>{tt("Lieferant")}</th><th>{tt("Datum")}</th><th className="r">{tt("Betrag")}</th><th>{tt("Status")}</th><th className="no-print" /></tr></thead>
               <tbody>
                 {bestRows.map((b) => {

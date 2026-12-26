@@ -40,7 +40,13 @@ const helfer = (db) => {
   return { q, als, schalter, ohne };
 };
 
-beforeAll(async () => { W = await weltAufbauen(); }, 600000);
+// 23.12.2026 (20261223150300) : la base porte des valeurs de départ (« Empfehlung der App »). L'essai part d'une table vide ; qu'elles ne sont que des
+// valeurs de départ (standard, sans personne) est vérifié d'abord.
+let START = [];
+beforeAll(async () => {
+  W = await weltAufbauen(); START = (await W.query("select to_jsonb(s) z from public.zwilling_soll s")).rows.map((r) => r.z);
+  await W.exec("set session_replication_role = replica; delete from public.zwilling_soll; delete from public.zwilling_soll_verlauf; set session_replication_role = origin");
+}, 600000);
 afterAll(async () => { if (W) await W.close(); });
 
 describe("① le fichier", () => {
@@ -55,6 +61,10 @@ describe("① le fichier", () => {
 });
 
 describe("② ③ ④ portes", () => {
+  it("les valeurs de départ de la base : dites « Empfehlung der App », posées par personne", () => {
+    expect(START.length).toBeGreaterThan(0);
+    for (const z of START) expect([z.ziel, z.geaendert_von, z.abgeleitet.standard, z.abgeleitet.quelle]).toEqual([z.ziel, null, true, "Empfehlung der App"]);
+  });
   it("clé AUS : 55000 ; aucun accès direct", async () => {
     const H = helfer(W);
     await H.ohne(CLE);

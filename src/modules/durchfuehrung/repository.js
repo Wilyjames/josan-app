@@ -31,7 +31,7 @@ import { abschlussRepository } from "../abschluss/repository.js"; import { monat
 // on l'APPELLE (doctrine S-072 : la recopier ici la ferait diverger).
 import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js"; import { fgKaskadeRefusMelden } from "../fahrgemeinschaft/kaskadeRefus.js";   // H3 · tour 3 : le refus de la cascade se dit à l'écran
 import { logEreignis } from "../../lib/verlauf.js"; import { glockeFuerMaGesendet } from "../einsatzsteuerung/planSenden.js";   //  hotfix 06.11 c)
-import { korrekturPruefen } from "./abschluss.js"; import { krankZurueckMelden } from "./krankZurueck.js"; import { monatZuVorab } from "../abschluss/monatZuKlartext.js"; import { durchPlanTor, durchPlanTorMasse } from "./planTor.js"; import { krankTagAn, TAG_ANTWORTEN } from "../../lib/krankTagAntwort1224.js"; import { krankTagMelden } from "./krankTag1224.js";   // DURCH-1 (21.11) : la clé du moment, relue au plan du magasin (durchfuehrung:plan_tor_1121, AUS)
+import { korrekturPruefen } from "./abschluss.js"; import { absageTor, absagenDerWoche } from "./absageTor1226.js"; import { krankZurueckMelden } from "./krankZurueck.js"; import { monatZuVorab } from "../abschluss/monatZuKlartext.js"; import { durchPlanTor, durchPlanTorMasse } from "./planTor.js"; import { krankTagAn, TAG_ANTWORTEN } from "../../lib/krankTagAntwort1224.js"; import { krankTagMelden } from "./krankTag1224.js";   // DURCH-1 (21.11) : la clé du moment, relue au plan du magasin (durchfuehrung:plan_tor_1121, AUS)
 // 03.09 (17 h 30) — LA CLOCHE DU CONSTAT NEGATIF PARLE SIX LANGUES. R10/A8
 // avait nomme la dette : le texte etait ASSEMBLE en allemand hors `tt()` — la
 // date et la Baustelle tombaient au MILIEU de la phrase, donc aucune de ses
@@ -240,7 +240,7 @@ const _durchfuehrungRepositoryRoh = {
    *  devait empêcher. Profil autorisé, motif, et la correction entre au
    *  Verlauf sous son nom : « späte Korrektur » ou « Nachtrag nötig ». */
   async setzen({ tag, name, maId, schichtKey, status, grundId, notiz, akteur, rolle,
-    baustelle, datumLabel, schichtDatum, gesehen, planRef, tagAntwort = null, tagOhneGlocke = false }) {   // P051-F4 : `gesehen` = le statut que l’écran affichait (facultatif)
+    baustelle, datumLabel, schichtDatum, gesehen, planRef, tagAntwort = null, tagOhneGlocke = false, trotzAbsage = false }) {   // P051-F4 : `gesehen` = le statut que l’écran affichait (facultatif)
     if (!tag || !name || !schichtKey) throw new Error("Schicht unvollständig");
     if (!DURCH_STATUS.includes(status)) throw new Error("Unbekannter Status");
     // S-072 : le motif se vérifie au point de passage unique, pas seulement à
@@ -293,7 +293,7 @@ const _durchfuehrungRepositoryRoh = {
     const unveraendert = vorherSt === status && (status === "offen"
       || ((vorherEintrag.grundId || "") === (status === "nicht_durchgefuehrt" ? grund : "")
         && (vorherEintrag.notiz || "") === (clean(notiz) || "") && (!antwort || vorherEintrag.tagAntwort === antwort)));
-    if (unveraendert) return vorherEintrag ? { ...vorherEintrag, unveraendert: true } : null; if (cadenasAn() && await cadenasZu(tag, schichtKey)) throw new Error(CADENAS_FEHLER);   // FAUTE-A2-partiels-08 (13.11) : sous EIN, rien ne change sous une Kontrolle close (fin de fichier)
+    if (unveraendert) return vorherEintrag ? { ...vorherEintrag, unveraendert: true } : null; if (status === "durchgefuehrt" && vorherSt !== status && !trotzAbsage) await absageTor({ tag, name, schichtKey }); /* JUMEAU-2 26.12 : absageTor1226.js */ if (cadenasAn() && await cadenasZu(tag, schichtKey)) throw new Error(CADENAS_FEHLER);   // FAUTE-A2-partiels-08 (13.11) : sous EIN, rien ne change sous une Kontrolle close (fin de fichier)
 
     if (status === "offen") {
       delete schichten[schichtKey]; // retour à « rien constaté »
@@ -345,7 +345,7 @@ const _durchfuehrungRepositoryRoh = {
           details: korrektur
             ? { art: korrektur.art, wort: korrektur.wort, ...(korrektur.monatUnlesbar ? { monatUnlesbar: true, stand: MONAT_UNLESBAR } : {}),
               wirktAuf: korrektur.wirktAuf, hinweis: korrektur.hinweis }
-            : { baustelle: baustelle || null, datum: datumLabel || null, ...(antwort ? { tagAntwort: antwort } : {}) },
+            : { baustelle: baustelle || null, datum: datumLabel || null, ...(antwort ? { tagAntwort: antwort } : {}), ...(trotzAbsage && status === "durchgefuehrt" ? { trotzAbsage: true } : {}) },
         });
       } catch (e) { console.warn("[durchfuehrung] Verlauf", e); } if (!tagOhneGlocke && antwort !== alteAntwort && (antwort || status !== "durchgefuehrt")) await krankTagMelden({ antwort, tag, schichtKey, name, schichtDatum, akteur });
     }
@@ -512,7 +512,7 @@ const _durchfuehrungRepositoryRoh = {
   /** Constat en MASSE : « toutes les Schichten encore ouvertes ont bien eu
    *  lieu » — le cas courant, où seules les exceptions se saisissent à la main. */
   /** @rueckweg setzen — ce que le bouton « tout fait » a posé se repose jour par jour. */
-  async alleDurchgefuehrt({ tag, eintraege = [], akteur }) {
+  async alleDurchgefuehrt({ tag, eintraege = [], akteur, trotzAbsage = false }) {
     if (!tag || !eintraege.length) return { anzahl: 0, uebersprungen: [] };
     // §5.2 — un geste de masse ne peut pas porter de motif par Schicht : les
     // Schichten d'un mois CLOS en sortent, et on DIT lesquelles. Les laisser
@@ -559,7 +559,7 @@ const _durchfuehrungRepositoryRoh = {
       return m ? geschlossen.has(m) : irgendeinerZu;
     });
     let zuSetzen = eintraege.filter((e) => !uebersprungen.includes(e));
-    if (!zuSetzen.length) return { anzahl: 0, uebersprungen }; zuSetzen = await durchPlanTorMasse(tag, zuSetzen);   // DURCH-1 (21.11) : même porte pour le geste de masse
+    if (!zuSetzen.length) return { anzahl: 0, uebersprungen }; zuSetzen = await durchPlanTorMasse(tag, zuSetzen); const hatAbgesagt = trotzAbsage ? null : await absagenDerWoche(tag), abgesagt = hatAbgesagt ? zuSetzen.filter((e) => hatAbgesagt(e.name, e.schichtKey)) : []; if (abgesagt.length) zuSetzen = zuSetzen.filter((e) => !abgesagt.includes(e)); /* JUMEAU-2 26.12 : une Absage reste ouverte et se dit */   // DURCH-1 (21.11) : même porte pour le geste de masse
     const S = await sGet(DURCH_KEY, {});
     const neu = { ...S };
     const ts = new Date().toISOString();
@@ -617,7 +617,26 @@ const _durchfuehrungRepositoryRoh = {
       await fahrerWiederDa(maId, tagIso(e.datum), { akteur });
     }
     invalidate();
-    return { anzahl: gebucht.length, uebersprungen, ...(gesehenGilt ? { geaendert } : {}) };   /* FAUTE-A2-partiels-22 : `geaendert` sous EIN seulement */   // REV-DF-1111 R3 : depuis MOD-DF-1111 ⑥, un « durchgeführt » déjà posé n'est plus réécrit — il ne se compte plus
+    return { anzahl: gebucht.length, uebersprungen, ...(gesehenGilt ? { geaendert } : {}), ...(abgesagt.length ? { abgesagt } : {}) };   /* FAUTE-A2-partiels-22 : `geaendert` sous EIN seulement */   // REV-DF-1111 R3 : depuis MOD-DF-1111 ⑥, un « durchgeführt » déjà posé n'est plus réécrit — il ne se compte plus
+  },
+  /** JUMEAU-2 26.12 : « Rückgängig » d'un constat en lot, en une écriture. Ne reprend que ce que CE geste a posé (même statut, même main) ;
+   *  mois clos, Kontrolle abgeschlossen ou constat changé depuis : la ligne reste et revient dans `nicht`. Une trace par Schicht. */
+  async alleZuruecknehmen({ posten = [], akteur, grund }) {
+    const S = await sGet(DURCH_KEY, {}), neu = { ...S }, ts = new Date().toISOString(), weg = [], nicht = [], zu = new Map();
+    for (const z of posten) {
+      const monat = tagIso(z.datum).slice(0, 7), k = dwKey(z.tag, z.name), alt = neu[k] || { schichten: {} }, e = (alt.schichten || {})[z.schichtKey];
+      if (!zu.has(monat)) { let g = true; try { g = !monat || await abschlussRepository.istGeschlossen(monat) || (!monatSicherGelesen() && !laufenderMonatOffline(monat)); } catch { /* illisible = clos */ } zu.set(monat, g); }
+      if (zu.get(monat) || !e || e.st !== "durchgefuehrt" || e.akteur !== (akteur || "Einsatzplanung") || (cadenasAn() && await cadenasZu(z.tag, z.schichtKey))) { nicht.push(z); continue; }
+      const schichten = { ...alt.schichten }; delete schichten[z.schichtKey]; neu[k] = { ...alt, ts, schichten }; weg.push(z);
+    }
+    if (!weg.length) return { anzahl: 0, nicht };
+    await sSet(DURCH_KEY, neu); anwenden(neu);
+    for (const z of weg) try {
+      await logEreignis({ domaene: "durchfuehrung", aktion: "durchfuehrung_offen", akteur: akteur || "Einsatzplanung", vorher: "durchgefuehrt", nachher: "offen", grund: clean(grund) || null,
+        ref: { tag: z.tag, name: z.name, schichtKey: z.schichtKey, schichtDatum: tagIso(z.datum) || null }, details: { baustelle: z.baustelle || null, datum: tagIso(z.datum) || null, sammelruecknahme: true, anzahl: weg.length } });
+    } catch (err) { console.warn("[durchfuehrung] Verlauf (Rücknahme)", err); }
+    invalidate();
+    return { anzahl: weg.length, nicht };
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

@@ -27,6 +27,8 @@ Soll = (Soll A × jours A + Soll B × jours B) / jours du mois, à deux décimal
 
 ## Banc
 `src/modules/lohn/__tests__/a6-vertrag-anteilig-1223.test.js`.
+`src/__tests__/a6-anteilig-1226/januar-2027.test.js` (26.12.) : octobre 2026 à février 2027, huit personnes inventées, toutes les surfaces au même centime, Feiertag, retour. `KARTE=<fichier clé⇥valeur>` le joue avec la carte de production.
+La statistique et la somme du serveur ne bougent pas : elles comptent le travail le mois où il est fait, sans l'argent du compte AZK.
 
 ## Revenir
 Retirer la clé. Aucune donnée n'est écrite par elle.

@@ -20,7 +20,7 @@
 //  der Matrix, Bereich « unterkunft »). Ohne Schreibrecht verschwinden die
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
-import { anfragenJePerson, bedarfGrund, gemeinsamerGrund } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { anfragenJePerson, bedarfGrund, gemeinsamerGrund } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx";
 import { oderLuecke, planZeitraumUngelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js"; import { Kurz } from "../../gemeinsam/Platz1223.jsx"; import { usePlatz } from "../../gemeinsam/platz1223.js";   /* ressourcen:platz_1223 */
 import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute, abHeuteAn, abTag } from "../../../lib/abHeute1223.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { UNTERKUNFT_KEY } from "../repository.js";
@@ -148,7 +148,7 @@ const personenKurz = (e) => { const n = new Set(e.map((p) => p.id || p.name)).si
 function PersonenTabelle({ eintraege, darf, gewaehlt, umschalten }) {
   return (
     <div className="table-scroll">
-      <table className="tbl tbl-karten ukb-tabelle"><thead><tr>
+      <table className={"tbl" + karten(eintraege.length) + " ukb-tabelle"}><thead><tr>
         {darf && <th aria-label={tt("Auswahl")} />}
         <th>{tt("Person")}</th><th>{tt("Baustelle")}</th><th>{tt("Tage")}</th><th>{tt("Schicht")}</th><th>{tt("Zeitraum")}</th><th>{tt("Status")}</th><th>{tt("Unterkunft")}</th>
       </tr></thead><tbody>
@@ -179,7 +179,7 @@ function Adressbuch({ unterkuenfte, onHaus, onNeu, onAdressen }) {
           {onNeu && <button type="button" className="btn-ghost sm" data-anker="unterkunft.bedarf.neu" onClick={onNeu}>＋ {tt("Neue Unterkunft anlegen")}</button>}
           {onAdressen && <button type="button" className="btn-ghost sm" data-anker="unterkunft.bedarf.baustellen-adressen" onClick={onAdressen}>📍 {tt("Baustellen-Adressen pflegen")}</button>}
         </div>
-        <div className="table-scroll"><table className="tbl tbl-karten"><thead><tr>
+        <div className="table-scroll"><table className={"tbl" + karten(unterkuenfte.length)}><thead><tr>
           <th>{tt("Unterkunft")}</th><th>{tt("Adresse")}</th><th>{tt("Vermieter")}</th><th>{tt("Kontakt")}</th><th className="r">{tt("Betten")}</th><th className="r">{tt("Preis/Monat")}</th><th>{tt("Notiz")}</th><th />
         </tr></thead><tbody>{unterkuenfte.map((u) => (
           <tr key={u.id}>

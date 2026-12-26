@@ -49,7 +49,7 @@ describe("nuit 1121 · MESURE — TeamFil : pièce jointe et double appui sur «
     expect(r).toEqual({ dateien: 2, nachrichten: 1, anhaenge: 1 });
   }, 120000);
   it("deux « Entrée » dans la même tâche : 2 fichiers au magasin (un orphelin), mais 1 seul message", async () => {
-    const r = await fall("konv-enter", (p) => p.evaluate(() => { const i = document.querySelector('input[aria-label="Nachricht"]');
+    const r = await fall("konv-enter", (p) => p.evaluate(() => { const i = document.querySelector('textarea[aria-label="Nachricht"]');
       const ev = () => new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }); i.dispatchEvent(ev()); i.dispatchEvent(ev()); }));
     expect(r).toEqual({ dateien: 2, nachrichten: 1, anhaenge: 1 });
   }, 120000);

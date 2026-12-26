@@ -17,7 +17,7 @@ export default function GeldwertVorschlag({ toast = () => {}, onWert = null, sta
       const neu = z.art === "vorschlag"; await (neu ? geldwertUebernehmen(z) : geldwertZurueck(z));
       if (onWert) onWert(geldwertFeld(z.key), neu ? z.wert : z.zurueck);
       toast(tt(neu ? "Übernommen." : "Zurückgenommen."));
-    } catch (e) { toast(tt(e && e.code === "42501" ? "Dafür fehlt dir das Recht." : e && e.code === "40001" ? "Inzwischen hat jemand diesen Wert geändert." : "Nicht gespeichert. Bitte noch einmal versuchen."), "warn"); }
+    } catch (e) { toast(tt(e && e.code === "42501" ? "Dafür fehlt dir das Recht." : e && ["PT409", "40001"].includes(e.code) ? "Inzwischen hat jemand diesen Wert geändert." : "Nicht gespeichert. Bitte noch einmal versuchen."), "warn"); }
     await laden(); if (da.current) setLaeuft(false);
   };
   return (

@@ -1,6 +1,7 @@
 // 25.12.2026 · EIN DOSSIER (JUMEAU-2 ; zwilling:dossier_1225) — « Im Zwilling ansehen » : jedes Problem öffnet die Stadt MIT seinem Dossier (lib/zwilling/problemDossier1225.js), nicht leer.
 //  Schalter aus, oder dieses Profil sieht die Stadt oder diese Sache nicht : kein Knopf. Geschrieben wird hier nichts.
 import { useState } from "react";
+import "./loesungen.css";   // 26.12 : .loes-lang (mot court au téléphone) et .loes-w (le refus) — l'écran qui n'ouvre que ce bouton ne chargeait pas la feuille
 import { tt } from "../../i18n.js";
 import { werJetzt } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { dienstVon } from "../../lib/zwilling/loesen/vertrag.js";

@@ -76,7 +76,7 @@ const fensterJetzt = () => (typeof window !== "undefined" ? window : null);
  *  dit « 2g » : pas de départ du tout. L'écran se charge alors à son ouverture, comme tout autre. */
 export const LANGSAM_MS = 4000;
 let reihe = Promise.resolve(), langsam = false;
-const zweiG = () => { try { return !!navigator.connection && /2g$/.test(navigator.connection.effectiveType || ""); } catch { return false; } };
+const zweiG = () => { try { return /2g$/.test(navigator.connection?.effectiveType || ""); } catch { return false; } };
 const eineHolen = async (u) => {
   if (langsam || zweiG()) return null;
   try { if (globalThis.caches && (await globalThis.caches.match(u))) return null; } catch { /* la demande */ }
