@@ -114,3 +114,12 @@ App `8a920386c0be2b92f0e4040e6544c32ffc78b250` (`c4/smart3-vier-apps-1226`), pag
 - **Profils** : Smart → Team et Smart → Wily pour les 14 profils du bureau qui ont une liste (premier tour) ; 7 rejoués après la correction des noms.
 - **Lignes qui réunissent plusieurs personnes ou lieux** : pas de « Weiter in », exprès. Un nom que le plan ou les Stammdaten ne connaissent pas : pas de chemin non plus.
 - La grande série tourne sur `8a920386c0be2b92f0e4040e6544c32ffc78b250`.
+
+## 7. Dernier état, vers 19:20 (complète §6)
+
+App `3d5d0d6d9fa17b8c27de237433ca51e2da340212`, même page. En plus de §6 : Wily trouve une étape d'Ablauf par son titre (MA-3), et les réparations de LOTS-RESTES. App construite et ouverte sur ce sha, à 390.
+
+- **Lage → Wily sur une étape d'Ablauf** : il dit l'état, la date, « Schritt 3 von 7 » et qui est chargé. On ferme : même ligne, même hauteur (1597 → 1597, et 1493 → 1493 pour Lohn). Image `390-lage-wily-ablauf-zurueck.jpg`.
+- **Team → ville → Team à 390** : le cas de la même Baustelle, puis le même chat. Le retour est la flèche en haut du cas. Le début de message « Zum 21.12.2026: » n'est plus dans le champ au retour. Image `390-team-stadt-team.jpg`.
+- **Smart → Team → Smart à 390** : la hauteur change (jusqu'à 480 px), la ligne de départ est à l'écran chaque fois.
+- **Grande série sur `8a920386c0b`**, morceaux 1 à 10 : 53 219 verts, 13 rouges. Aucun ne reste ouvert : réparés dans ce sha, ou verts rejoués seuls. Morceaux 14 à 17 en cours chez moi, 11 à 13 chez MA-1, 18 à 24 chez MA-TELEFON.

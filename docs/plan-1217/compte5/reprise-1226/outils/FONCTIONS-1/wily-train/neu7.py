@@ -2,7 +2,7 @@
 import re,json,glob,subprocess,os,sys,hashlib
 S=os.getcwd()+'/ml/';R=os.environ['BUS']+'/docs/plan-1217/';E=R+'compte4/reprise-1224/wily-examen/'
 n=lambda s:' '.join(re.findall(r'\w+',s.lower())); H=lambda s:hashlib.sha256(n(s).encode()).hexdigest()[:24]
-W=set().union(*json.load(open(S+'sperre.json')).values())
+W=set().union(*json.load(open(S+'sperre.json')).values())|{l.strip()[:24] for l in open(S+'raus-z0.txt')}   # presque pareilles à une phrase secrète (Z0)
 K={}
 for f in sorted(glob.glob(R+'**/KORREKTUR-*.tsv',recursive=True)):
     for l in open(f):
