@@ -10,7 +10,7 @@ export const VORRANG_SCHALTER = "josan:wily_leser_vorn_1226";
 export const vorrangAn = () => { try { return schalterAn(VORRANG_SCHALTER) === true; } catch { return false; } };
 export const VORRANG = { ab: 0.9, frage: 0.7, abstand: 0.2, ehrlich: 0.95 };
 
-/** Eine Frage ändert nichts : sie darf früher sprechen als eine Karte. Gemessen gegen 0,90 (26.12.) : 941 nie gelernte Sätze 486 → 552 richtig, 1 verloren ; 735 Fragen 341 → 387, 1 verloren ; bei 0,50 waren es 3 und 5 verlorene. */
+/** Eine Frage ändert nichts : sie darf früher sprechen als eine Karte. Gemessen gegen 0,90 (26.12.) : 941 nie gelernte Sätze 486 → 552 richtig, 1 verloren ; 735 Fragen 341 → 387, 1 verloren ; bei 0,50 waren es 3 und 5 verlorene. In der gebauten App, blind von zweien benotet, 122 Antworten, die sich unterscheiden : 90 richtig bei 0,70, 27 bei 0,90 ; 8 verloren. */
 export const istAuskunft = (id) => /-f\d+$/u.test(id || "");
 export const spricht = (id, sicher, vorn) => sicher >= VORRANG.ab || (istAuskunft(id) && sicher >= VORRANG.frage && vorn >= VORRANG.abstand);
 

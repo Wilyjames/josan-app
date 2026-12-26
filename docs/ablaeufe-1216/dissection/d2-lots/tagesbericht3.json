@@ -22,12 +22,17 @@
    ]
   },
   "src/modules/tagesbericht/entwurfAblage.js": {
-   "lignes": 149,
+   "lignes": 178,
    "tranches": [
     [
      1,
      149,
      "Brouillons locaux du Tagesbericht en localStorage, clé tagesbericht:entwurf:<profil>:<datum> (l.28) : entwurfLesen/Schreiben/Loeschen (l.60-77), purge après 14 jours (ENTWURF_TAGE l.22), purge des brouillons d'un autre profil (entwuerfeAufraeumen l.81), purge totale au signOut voulu (alleEntwuerfeLoeschen l.114, appelée par AuthGate), garde onAuthStateChange (entwurfWacheStarten l.129). Écriture d'appareil seulement (technique), aucune donnée serveur, aucun signal. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     150,
+     178,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Ajouts sous netz:nicht_warten_1226 : compteur d'éditeurs ouverts (editorOffen, fermeture une seule fois), zuSendende (les brouillons du profil, non expirés, qui portent date et jour), et nachsendenBald, lancé 5 s après l'ouverture et 2,5 s après le retour du réseau, qui charge entwurfSenden.js seulement si un brouillon existe et qu'aucun éditeur n'est ouvert."
     ]
    ]
   },

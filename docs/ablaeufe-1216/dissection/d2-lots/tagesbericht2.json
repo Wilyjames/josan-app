@@ -287,7 +287,7 @@
    ]
   },
   "src/modules/tagesbericht/components/TagEditor.jsx": {
-   "lignes": 1402,
+   "lignes": 1411,
    "tranches": [
     [
      1,
@@ -323,6 +323,11 @@
      1205,
      1402,
      "Rendu : Arbeitszeit (Von/Bis/Std., « Die Stunden gehen in keine Lohnabrechnung »), ligne de jour sans travail (Urlaub/Krank/Schulung repliés), GeplantBlock + VorschlagPanel (« Seit deinem letzten Bericht »), HerkunftQuelle, une ThemaKarte par tâche (diktat, Schwärzen, Frist, ZielBezugWahl, fil du dialogue), Geplant du jour, FristenListe, JosanAbendKarte (≥ 16 h), alerte statut seul, conflit « Neu laden », SchnellLeiste « Tag fertig » ou bouton Speichern, AnhaengeBlock. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1403,
+     1411,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : paketVon rend ce que speichern enverrait du jour, ou null (rien de changé, conflit, heure incomplète, jour futur sans choix). Sous netz:nicht_warten_1226 le brouillon le garde dans `senden`, pour partir à la réouverture. editorOffen signale l'éditeur ouvert et se referme au démontage, pour que le renvoi ne passe pas en même temps ; en lecture seule, rien."
     ]
    ]
   },
