@@ -117,6 +117,7 @@ const NUR_FUER_SICH = ["src/lib/ketten/repository.js", "src/modules/zwillingRegl
   "src/modules/abwesenheit/components/AbwesenheitWaechter.jsx", "src/modules/notifications/hooks.js", "src/lib/assistent/lesehilfe.js",
   "src/modules/statistik/repository.js", "src/modules/ma-design/MaHeuteTor.jsx",
   "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js", "src/modules/chat/teamRechte.js" /* sa porte : eingangWarten.js va la chercher lui-même */,
+  "src/modules/wilyTeam1224/buero/platz.js" /* 25.12 : merkt sich, ob die Stadt zu « Frag Wily » zurückführt ; gesendet wird das erst aus der offenen Stadt, gelesen nur in Team, das dieselbe Datei importiert */,
   "src/lib/zwilling/loesen/register.js" /* 25.12 : remplit sa propre table des solutions (import.meta.glob), lue par lui seul */,
   // 25.12 (Zug 47) : le premier écran sans la coque ne tire plus Smart ni la ville dans le noyau.
   "src/modules/smart/lageErste.js" /* la première lecture de la Lage part à l'arrivée du morceau du bureau, que l'app attend (⑤) ; seuls speicher.js et lageQuelle.js la prennent, par import */,

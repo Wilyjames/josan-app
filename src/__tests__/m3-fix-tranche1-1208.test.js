@@ -184,7 +184,7 @@ describe("n°10 · le compteur Abwesenheiten ne confond plus deux homonymes", ()
 // ------------------------------------------------------------
 function akteurMaId(quelle, { konto = null, mitarbeiter = [] } = {}) {
   const [SRC, fix] = QUELLEN[quelle];
-  const ausdruck = zwischen(SRC, "maId:account?.mitarbeiter_id||", '});/* R3.3 27.10.2026').slice("maId:".length);
+  const ausdruck = zwischen(SRC, "maId:account?.mitarbeiter_id||", quelle === "alt" ? '});/* R3.3 27.10.2026' : ',...(account&&account.role&&').slice("maId:".length);   // 26.12 : la ligne porte aussi le rôle du compte (MA_KONTO), après la maId
   const deps = { account: konto, data: { stammdaten: { mitarbeiter } }, session: { name: "Max Muster" }, maByName, gleicherName,
     ...(quelle === "alt" ? {} : { tranche1Fix: fix }) };
   return new Function(...Object.keys(deps), `"use strict"; return (${ausdruck});`)(...Object.values(deps));
