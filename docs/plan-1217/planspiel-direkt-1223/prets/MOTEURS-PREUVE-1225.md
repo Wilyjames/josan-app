@@ -174,8 +174,36 @@ Grande semaine d’exemple : 133 Schichten, 106 personnes. Téléphone : process
 
 But : 200 ms au bureau, 500 ms au téléphone. Seule Absicherung dépasse encore, si on clique juste après l’ouverture. Elle est à SMART-3. Machbarkeit est juste au but : de 170 à 235 ms selon la mesure.
 
+**Absicherung, 26.12. (SMART-3), pas en ligne : page 6593fd79071, app e3ad14890d8.** Clic juste après l’ouverture, jusqu’au résultat complet, en ms :
+
+| Mesure | Bureau avant | Bureau après | Téléphone avant | Téléphone après |
+|---|---|---|---|---|
+| Grande semaine d’exemple, 3 tours (médianes) | 418 / 377 / 453 | 86 / 80 / 82 | 569 / 713 / 483 | 344 / 252 / 323 |
+| App montée, monde du banc, 3 ouvertures | 1 559 / 1 287 / 1 120 | 78 / 84 / 125 | 437 / 289 / 461 | 202 / 376 / 265 |
+| App montée, semaine cinq fois plus grande, lundi 6 h | 26 260 / 30 100 / 30 225 | 1 789 / 2 162 / 1 861 | environ 28 000 | voir dessous |
+
+Comment : un deuxième calculateur pour les pannes, la semaine envoyée aux calculateurs dès son arrivée, les lits et trajets lus une seule fois. Pendant le calcul, la page montre ce qui est déjà trouvé, nommé « Zwischenstand ». Même résultat qu’avant : 51 semaines au hasard, 0 écart. Les autres moteurs restent dans la dispersion des mesures ; « Wirkung » a dépassé 500 ms une fois au téléphone (645), avant le dernier réglage.
+
+**Ouvert :** au téléphone freiné, avec la semaine cinq fois plus grande, l’app livre parfois la deuxième partie des données 25 à 40 s après l’ouverture. Jusque-là la page dit « Wird gelesen », même si le calcul est prêt. Pareil sans mes changements. Pas vu avec un monde de taille normale. Pas essayé sur un vrai téléphone.
+
 **Correction du 26.12.** Sur la page réunie, Machbarkeit met de 349 à 452 ms à 1440 selon la mesure, pas 200. La page de LOTS-VILLE sans mes changements met autant (346 à 427). Autres mesures du 26.12. au bureau : Empfehlung 398, Mehrkosten 345, Absicherung 623. Au téléphone, seule Absicherung (783) dépasse 500. Cause de l'écart pas trouvée : **ouvert**.
 
 Ce qui a changé : le moteur calcule quatre fois plus vite, réponse pareille à l’octet près sur toutes les questions de la grande semaine (avant les réparations de calcul ci-dessus). La réponse qu’attend la vue ouverte est calculée avant les autres. Une vue qui attend sa première réponse la montre tout de suite ; avant, elle pouvait attendre 0,4 seconde de plus.
 
 **Machbarkeit, réparé le 26.12.** Le temps partait dans le démarrage du calculateur, qui attendait les données. Il démarre maintenant avant. À 1440, trois mesures : avant 366, 404, 379 ms ; après 172, 181, 192 ms. À 390, pas de gain mesuré : 316 à 404 avant, 318 à 419 après. Page ea07e6600ea, pas encore posée.
+
+**Machbarkeit au téléphone, réparé le 26.12.** Au banc, le processeur de la page est freiné quatre fois, pas celui du calculateur : la réponse était déjà là et tout le temps partait dans le dessin. Un vrai téléphone freine aussi le calculateur ; cela reste à mesurer sur un appareil. Une règle CSS écrite dans 95dcb308db4 faisait refaire le style de toute la page à chaque changement. Trois mesures par moteur à 390, même machine, avant puis après, page 6b4dc30c27b, pas encore posée :
+
+| Moteur | Premier appui, ms | Encore une fois, ms |
+|---|---|---|
+| Ziel | 363 → 294 | 260 → 208 |
+| Machbarkeit | 337 → 276 | 245 → 144 |
+| Wirkung | 412 → 332 | 393 → 198 |
+| Empfehlung | 386 → 314 | 324 → 186 |
+| Absicherung | 733 → 545 | 198 → 155 |
+| Fristen | 231 → 178 | 174 → 150 |
+| Mehrkosten | 357 → 274 | 317 → 216 |
+| Erfahrung | 326 → 273 | 269 → 179 |
+| Autopilot | 317 → 261 | 327 → 216 |
+
+Absicherung dépasse encore 500 ms au premier appui ; la page de SMART-3 (fb186782287) s'en occupe.
