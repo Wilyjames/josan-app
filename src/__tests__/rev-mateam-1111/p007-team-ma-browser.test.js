@@ -46,7 +46,7 @@ async function oeffnen({ breite = 390, hoehe = 844 } = {}) {
 async function dispoFaden(page) {
   await page.getByText("Disposition", { exact: true }).first().click();
   await page.waitForSelector('[data-anker="ma-team-b1.dispo"]', { timeout: 30000 });
-  return page.getByPlaceholder("Nachricht an die Disposition");
+  return page.getByLabel("Nachricht an die Disposition");
 }
 
 describe("PARCOURS 007 · Team Mitarbeiter au téléphone", () => {
@@ -87,7 +87,7 @@ describe("PARCOURS 007 · Team Mitarbeiter au téléphone", () => {
     await page.waitForTimeout(600);
     const m = await page.evaluate(() => {
       const s = document.querySelector(".mx-sendb").getBoundingClientRect();
-      const i = document.querySelector(".mx-team-dispo .mx-comp input").getBoundingClientRect();
+      const i = document.querySelector(".mx-team-dispo .mx-comp textarea").getBoundingClientRect();
       const t = document.querySelector(".mx-tabbar").getBoundingClientRect();
       return { sendUnten: s.bottom, feldUnten: i.bottom, leisteOben: t.top, vh: innerHeight };
     });

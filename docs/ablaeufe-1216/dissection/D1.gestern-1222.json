@@ -3390,7 +3390,7 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:907",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:914",
      "quoi": "Plan-Nachricht par Mitarbeiter (setMsgs)",
      "devrait": false
     },
@@ -6825,13 +6825,13 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:907",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:914",
      "quoi": "Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:963",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:970",
      "quoi": "cloche schicht_zuweisung « N Schichten, bitte bestätigen » (un avis par maId, zuweisungAvise planStille.js:68), en lot",
      "devrait": false
     },
@@ -6878,16 +6878,16 @@
    "id": "einsatzsteuerung.planAnAlleSenden",
    "titre_de": "Plan an alle Eingeplanten senden",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150",
-    "src/modules/einsatzsteuerung/planSenden.js:907",
-    "src/modules/einsatzsteuerung/planSenden.js:909",
-    "src/modules/einsatzsteuerung/planSenden.js:921",
+    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:151",
+    "src/modules/einsatzsteuerung/planSenden.js:914",
+    "src/modules/einsatzsteuerung/planSenden.js:916",
     "src/modules/einsatzsteuerung/planSenden.js:928",
+    "src/modules/einsatzsteuerung/planSenden.js:935",
     "src/modules/einsatzsteuerung/planSenden.js:686",
-    "src/modules/einsatzsteuerung/planSenden.js:937",
-    "src/modules/einsatzsteuerung/planSenden.js:1013",
+    "src/modules/einsatzsteuerung/planSenden.js:944",
+    "src/modules/einsatzsteuerung/planSenden.js:1020",
     "src/modules/einsatzsteuerung/planSenden.js:848",
-    "src/modules/einsatzsteuerung/planSenden.js:963"
+    "src/modules/einsatzsteuerung/planSenden.js:970"
    ],
    "ecrit": [
     {
@@ -8514,7 +8514,7 @@
      "cible": "statistikRepository.zuordnungSetzen"
     }
    ],
-   "ecran": "Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:446 et :499 « Vorschlag annehmen »)",
+   "ecran": "Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:447 et :499 « Vorschlag annehmen »)",
    "bouton": null,
    "declencheur": "clic",
    "profil": "statistiker",
@@ -8585,9 +8585,9 @@
    "id": "dispoteam.direktnachrichtSenden",
    "titre_de": "Direktnachricht an einen Dispo-Kollegen senden (Nachricht, Frage, Empfehlung, Verweis, Erinnerung, Anhang)",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:871",
-    "src/modules/dispoteam/komm/KommTeam.jsx:886",
-    "src/modules/dispoteam/komm/KommTeam.jsx:888",
+    "src/modules/dispoteam/komm/KommTeam.jsx:876",
+    "src/modules/dispoteam/komm/KommTeam.jsx:891",
+    "src/modules/dispoteam/komm/KommTeam.jsx:893",
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:401",
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:404",
     "src/modules/dispoteam/nachrichtenRepository.js:70",
@@ -8664,9 +8664,9 @@
    "id": "dispoteam.aufgabeGeben",
    "titre_de": "Aufgabe per Direktnachricht an einen Kollegen geben",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:871",
-    "src/modules/dispoteam/komm/KommTeam.jsx:880",
-    "src/modules/dispoteam/komm/KommTeam.jsx:888",
+    "src/modules/dispoteam/komm/KommTeam.jsx:876",
+    "src/modules/dispoteam/komm/KommTeam.jsx:885",
+    "src/modules/dispoteam/komm/KommTeam.jsx:893",
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:446",
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:404",
     "src/modules/dispoteam/nachrichtenRepository.js:107",
@@ -8723,7 +8723,7 @@
    "appels": [
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:415",
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:417",
-    "src/modules/dispoteam/komm/KommTeam.jsx:893",
+    "src/modules/dispoteam/komm/KommTeam.jsx:898",
     "src/modules/dispoteam/komm/kommAudio.js:25",
     "src/modules/dispoteam/audio/audioSpeichern.js:69",
     "src/modules/dispoteam/nachrichtenRepository.js:76",
@@ -8769,8 +8769,8 @@
    "titre_de": "Direktnachrichten als gelesen vermerken (Faden öffnen / « Als gelesen markieren »)",
    "appels": [
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:371",
-    "src/modules/dispoteam/komm/KommTeam.jsx:796",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1028",
+    "src/modules/dispoteam/komm/KommTeam.jsx:801",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1033",
     "src/modules/dispoteam/nachrichtenRepository.js:76",
     "src/modules/dispoteam/nachrichtenRepository.js:278"
    ],
@@ -8780,7 +8780,7 @@
      "cible": "dispo_nachricht_vermerken (gelesen, antwort_gesehen)"
     }
    ],
-   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
    "peutAussi": [
@@ -8864,7 +8864,7 @@
    "titre_de": "Eigene Direktnachricht mit Grund zurücknehmen",
    "appels": [
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:472",
-    "src/modules/dispoteam/komm/KommTeam.jsx:893",
+    "src/modules/dispoteam/komm/KommTeam.jsx:898",
     "src/modules/dispoteam/nachrichtenRepository.js:76",
     "src/modules/dispoteam/nachrichtenRepository.js:278"
    ],
@@ -8929,7 +8929,7 @@
    "titre_de": "Auf eine Direktnachricht mit Emoji reagieren",
    "appels": [
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:495",
-    "src/modules/dispoteam/komm/KommTeam.jsx:899",
+    "src/modules/dispoteam/komm/KommTeam.jsx:904",
     "src/modules/dispoteam/nachrichtenRepository.js:76",
     "src/modules/dispoteam/nachrichtenRepository.js:278"
    ],
@@ -8982,7 +8982,7 @@
    "titre_de": "Frage eines Kollegen beantworten",
    "appels": [
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:487",
-    "src/modules/dispoteam/komm/KommTeam.jsx:982",
+    "src/modules/dispoteam/komm/KommTeam.jsx:987",
     "src/modules/dispoteam/nachrichtenRepository.js:76",
     "src/modules/dispoteam/nachrichtenRepository.js:278"
    ],
@@ -9037,9 +9037,9 @@
    "appels": [
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:489",
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:490",
-    "src/modules/dispoteam/komm/KommTeam.jsx:988",
-    "src/modules/dispoteam/komm/KommTeam.jsx:989",
-    "src/modules/dispoteam/komm/KommTeam.jsx:990",
+    "src/modules/dispoteam/komm/KommTeam.jsx:993",
+    "src/modules/dispoteam/komm/KommTeam.jsx:994",
+    "src/modules/dispoteam/komm/KommTeam.jsx:995",
     "src/modules/dispoteam/nachrichtenRepository.js:76",
     "src/modules/dispoteam/nachrichtenRepository.js:278"
    ],
@@ -9147,7 +9147,7 @@
    "appels": [
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:482",
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:483",
-    "src/modules/dispoteam/komm/KommTeam.jsx:893",
+    "src/modules/dispoteam/komm/KommTeam.jsx:898",
     "src/modules/dispoteam/nachrichtenRepository.js:76",
     "src/modules/dispoteam/nachrichtenRepository.js:278"
    ],
@@ -9256,7 +9256,7 @@
    "titre_de": "Nachricht in der Gruppe « Ganzes Team » senden",
    "appels": [
     "src/modules/dispoteam/components/DispoGruppe.jsx:72",
-    "src/modules/dispoteam/komm/KommTeam.jsx:846",
+    "src/modules/dispoteam/komm/KommTeam.jsx:851",
     "src/modules/dispoteam/gruppe.js:196",
     "src/modules/dispoteam/gruppe.js:228",
     "src/modules/dispoteam/gruppe.js:234"
@@ -9309,7 +9309,7 @@
    "appels": [
     "src/modules/dispoteam/components/DispoGruppe.jsx:80",
     "src/modules/dispoteam/components/DispoGruppe.jsx:83",
-    "src/modules/dispoteam/komm/KommTeam.jsx:893",
+    "src/modules/dispoteam/komm/KommTeam.jsx:898",
     "src/modules/dispoteam/komm/kommAudio.js:21",
     "src/modules/dispoteam/audio/audioSpeichern.js:69",
     "src/modules/dispoteam/gruppe.js:228",
@@ -9362,8 +9362,8 @@
    "titre_de": "Ganzes Team als gelesen vermerken",
    "appels": [
     "src/modules/dispoteam/components/DispoGruppe.jsx:57",
-    "src/modules/dispoteam/komm/KommTeam.jsx:803",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1010",
+    "src/modules/dispoteam/komm/KommTeam.jsx:808",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1015",
     "src/modules/dispoteam/gruppe.js:207",
     "src/modules/dispoteam/gruppe.js:228",
     "src/modules/dispoteam/gruppe.js:235"
@@ -9374,7 +9374,7 @@
      "cible": "dispo_gruppe_vermerken (gelesen)"
     }
    ],
-   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078 ; Dispo-Team-Fenster › Gruppe Dispo (DispoGruppe) src/modules/dispoteam/components/DispoGruppe.jsx:29",
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083 ; Dispo-Team-Fenster › Gruppe Dispo (DispoGruppe) src/modules/dispoteam/components/DispoGruppe.jsx:29",
    "profil": "einsatzleiter",
    "droit": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:155 (dispo_gruppe_* : membre du groupe Dispo = compte Dispo actif, auth.uid())",
    "peutAussi": [
@@ -9457,7 +9457,7 @@
    "titre_de": "Auf eine Nachricht im Ganzen Team reagieren",
    "appels": [
     "src/modules/dispoteam/components/DispoGruppe.jsx:93",
-    "src/modules/dispoteam/komm/KommTeam.jsx:895",
+    "src/modules/dispoteam/komm/KommTeam.jsx:900",
     "src/modules/dispoteam/gruppe.js:212",
     "src/modules/dispoteam/gruppe.js:228",
     "src/modules/dispoteam/gruppe.js:236"
@@ -9498,7 +9498,7 @@
    "titre_de": "Ganzes Team stummschalten / Stummschaltung aufheben",
    "appels": [
     "src/modules/dispoteam/components/DispoGruppe.jsx:88",
-    "src/modules/dispoteam/komm/KommTeam.jsx:973",
+    "src/modules/dispoteam/komm/KommTeam.jsx:978",
     "src/modules/dispoteam/gruppe.js:224",
     "src/modules/dispoteam/gruppe.js:228",
     "src/modules/dispoteam/gruppe.js:237"
@@ -9539,7 +9539,7 @@
    "id": "dispoteam.gruppeNachrichtLoeschen",
    "titre_de": "Eigene Nachricht im Ganzen Team für alle löschen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:907",
+    "src/modules/dispoteam/komm/KommTeam.jsx:912",
     "src/modules/dispoteam/gruppe.js:223",
     "src/modules/dispoteam/gruppe.js:228",
     "src/modules/dispoteam/gruppe.js:238"
@@ -9579,7 +9579,7 @@
    "id": "dispoteam.gruppeProfilSetzen",
    "titre_de": "Name, Beschreibung und Bild des Ganzen Teams ändern",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1275",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1280",
     "src/modules/dispoteam/komm/DispoGruppeProfil.jsx:40",
     "src/modules/dispoteam/gruppe.js:183",
     "src/modules/dispoteam/gruppe.js:228",
@@ -9608,7 +9608,7 @@
    "id": "dispoteam.gruppeErinnerungErledigt",
    "titre_de": "Erinnerung im Ganzen Team als erledigt markieren",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:984",
+    "src/modules/dispoteam/komm/KommTeam.jsx:989",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:193",
     "src/modules/dispoteam/gruppe.js:220"
@@ -9661,9 +9661,9 @@
    "id": "dispoteam.alleSenden",
    "titre_de": "Nachricht an « Alle Mitarbeiter » senden (auch Erinnerung, Dringend, Antwort)",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:853",
-    "src/modules/dispoteam/komm/KommTeam.jsx:855",
-    "src/modules/dispoteam/komm/KommTeam.jsx:857",
+    "src/modules/dispoteam/komm/KommTeam.jsx:858",
+    "src/modules/dispoteam/komm/KommTeam.jsx:860",
+    "src/modules/dispoteam/komm/KommTeam.jsx:862",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:146",
     "src/modules/dispoteam/kommServer.js:150",
@@ -9709,8 +9709,8 @@
    "id": "dispoteam.alleGratulieren",
    "titre_de": "Geburtstagsglückwunsch im Fil « Alle Mitarbeiter » senden",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:825",
-    "src/modules/dispoteam/komm/KommTeam.jsx:826",
+    "src/modules/dispoteam/komm/KommTeam.jsx:830",
+    "src/modules/dispoteam/komm/KommTeam.jsx:831",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:150"
    ],
@@ -9750,8 +9750,8 @@
    "id": "dispoteam.alleGelesen",
    "titre_de": "« Alle Mitarbeiter » als gelesen vermerken",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:807",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1007"
+    "src/modules/dispoteam/komm/KommTeam.jsx:812",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1012"
    ],
    "ecrit": [
     {
@@ -9759,7 +9759,7 @@
      "cible": "team_alle_gelesen_setzen (teamServer.alleGelesen)"
     }
    ],
-   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083",
    "profil": "einsatzleiter",
    "droit": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:135 (team_alle_gelesen_setzen, team_alle_mitglied)",
    "peutAussi": [
@@ -9795,7 +9795,7 @@
    "id": "dispoteam.alleReagieren",
    "titre_de": "Auf eine Nachricht in « Alle Mitarbeiter » reagieren",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:898",
+    "src/modules/dispoteam/komm/KommTeam.jsx:903",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:186"
    ],
@@ -9834,7 +9834,7 @@
    "id": "dispoteam.alleErledigt",
    "titre_de": "Erinnerung in « Alle Mitarbeiter » als erledigt markieren (persönlich)",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:983",
+    "src/modules/dispoteam/komm/KommTeam.jsx:988",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:168"
    ],
@@ -9873,7 +9873,7 @@
    "id": "dispoteam.alleNachrichtLoeschen",
    "titre_de": "Eigene Nachricht in « Alle Mitarbeiter » für alle löschen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:908"
+    "src/modules/dispoteam/komm/KommTeam.jsx:913"
    ],
    "ecrit": [
     {
@@ -9923,7 +9923,7 @@
    "id": "dispoteam.alleNachrichtEntfernen",
    "titre_de": "Fremde Nachricht in « Alle Mitarbeiter » als Leitung entfernen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:922"
+    "src/modules/dispoteam/komm/KommTeam.jsx:927"
    ],
    "ecrit": [
     {
@@ -9947,7 +9947,7 @@
    "id": "dispoteam.alleProfilSetzen",
    "titre_de": "Name und Bild von « Alle Mitarbeiter » ändern",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1278"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1283"
    ],
    "ecrit": [
     {
@@ -9982,7 +9982,7 @@
    "id": "dispoteam.teamGruppeSenden",
    "titre_de": "Nachricht in einer Team-Gruppe senden",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:868"
+    "src/modules/dispoteam/komm/KommTeam.jsx:873"
    ],
    "ecrit": [
     {
@@ -10028,8 +10028,8 @@
    "id": "dispoteam.teamGruppeAnlegen",
    "titre_de": "Neue Team-Gruppe anlegen (mit Bild)",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:903",
-    "src/modules/dispoteam/komm/KommTeam.jsx:904",
+    "src/modules/dispoteam/komm/KommTeam.jsx:908",
+    "src/modules/dispoteam/komm/KommTeam.jsx:909",
     "src/modules/dispoteam/komm/NeueGruppe.jsx:29"
    ],
    "ecrit": [
@@ -10060,7 +10060,7 @@
    "id": "dispoteam.teamGruppeVerlassen",
    "titre_de": "Team-Gruppe verlassen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:975"
+    "src/modules/dispoteam/komm/KommTeam.jsx:980"
    ],
    "ecrit": [
     {
@@ -10097,7 +10097,7 @@
    "id": "dispoteam.teamGruppeNachrichtLoeschen",
    "titre_de": "Eigene Nachricht in einer Team-Gruppe für alle löschen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:909"
+    "src/modules/dispoteam/komm/KommTeam.jsx:914"
    ],
    "ecrit": [
     {
@@ -10134,7 +10134,7 @@
    "id": "dispoteam.teamGruppeBestaetigen",
    "titre_de": "Nachricht mit Lesebestätigung bestätigen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:986"
+    "src/modules/dispoteam/komm/KommTeam.jsx:991"
    ],
    "ecrit": [
     {
@@ -10172,7 +10172,7 @@
    "titre_de": "Team-Gruppe als gelesen vermerken",
    "appels": [
     "src/modules/dispoteam/komm/KommTeam.jsx:653",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1012",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1017",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:129"
    ],
@@ -10182,7 +10182,7 @@
      "cible": "team_gruppe_gelesen_setzen"
     }
    ],
-   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083",
    "profil": "einsatzleiter",
    "droit": "supabase/migrations/20261108260950_team_gruppen_liste.sql:44 (team_gruppe_gelesen_setzen)",
    "peutAussi": [
@@ -10211,7 +10211,7 @@
    "id": "dispoteam.nachrichtAnheften",
    "titre_de": "Nachricht im Ganzen Team oder Direktchat anheften / lösen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:977",
+    "src/modules/dispoteam/komm/KommTeam.jsx:982",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:202"
    ],
@@ -10227,7 +10227,7 @@
    ],
    "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
    "profil": "teamleiter",
-   "droit": "src/modules/dispoteam/komm/KommTeam.jsx:977 (rechtOderStandard schreiben.chat_anheften, standard master/chefin/teamleiter) ; supabase/migrations/20261108240000_team_dispo_anheften.sql:226",
+   "droit": "src/modules/dispoteam/komm/KommTeam.jsx:982 (rechtOderStandard schreiben.chat_anheften, standard master/chefin/teamleiter) ; supabase/migrations/20261108240000_team_dispo_anheften.sql:226",
    "peutAussi": [
     "chefin",
     "master"
@@ -10252,7 +10252,7 @@
    "id": "dispoteam.umfrageAnlegen",
    "titre_de": "Umfrage in einem Dispo-Faden erstellen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:980",
+    "src/modules/dispoteam/komm/KommTeam.jsx:985",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:219",
     "src/modules/dispoteam/komm/KommMenue.jsx:51"
@@ -10292,7 +10292,7 @@
    "id": "dispoteam.umfrageAbstimmen",
    "titre_de": "In einer Umfrage abstimmen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:978",
+    "src/modules/dispoteam/komm/KommTeam.jsx:983",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:233"
    ],
@@ -10332,7 +10332,7 @@
    "id": "dispoteam.umfrageBeenden",
    "titre_de": "Eigene Umfrage beenden",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:979",
+    "src/modules/dispoteam/komm/KommTeam.jsx:984",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:239"
    ],
@@ -10371,7 +10371,7 @@
    "id": "dispoteam.terminZusagen",
    "titre_de": "Termin im Faden zusagen / Zusage zurückziehen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:981",
+    "src/modules/dispoteam/komm/KommTeam.jsx:986",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:245"
    ],
@@ -10411,7 +10411,7 @@
    "id": "dispoteam.nachrichtBearbeiten",
    "titre_de": "Eigene Nachricht innerhalb 15 Minuten bearbeiten",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:771",
+    "src/modules/dispoteam/komm/KommTeam.jsx:776",
     "src/modules/dispoteam/komm/nachrichtBearbeiten.js:23",
     "src/modules/dispoteam/komm/nachrichtBearbeiten.js:63"
    ],
@@ -10463,10 +10463,10 @@
    "id": "dispoteam.weiterleiten",
    "titre_de": "Nachricht an bis zu fünf Chats weiterleiten",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:949",
-    "src/modules/dispoteam/komm/KommTeam.jsx:950",
-    "src/modules/dispoteam/komm/KommTeam.jsx:951",
     "src/modules/dispoteam/komm/KommTeam.jsx:954",
+    "src/modules/dispoteam/komm/KommTeam.jsx:955",
+    "src/modules/dispoteam/komm/KommTeam.jsx:956",
+    "src/modules/dispoteam/komm/KommTeam.jsx:959",
     "src/modules/dispoteam/komm/WeiterleitenDialog.jsx:16",
     "src/modules/dispoteam/gruppe.js:228",
     "src/modules/dispoteam/gruppe.js:234",
@@ -10522,7 +10522,7 @@
    "id": "dispoteam.dmStummSchalten",
    "titre_de": "Direktchat stummschalten / aufheben",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:974",
+    "src/modules/dispoteam/komm/KommTeam.jsx:979",
     "src/modules/dispoteam/komm/dmStumm.js:11",
     "src/modules/dispoteam/komm/dmStumm.js:17",
     "src/modules/dispoteam/komm/dmStumm.js:21"
@@ -10566,7 +10566,7 @@
    "id": "dispoteam.chatArchivieren",
    "titre_de": "Chat für mich archivieren / zurückholen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1044",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1049",
     "src/modules/dispoteam/komm/chatArchiv.js:17",
     "src/modules/dispoteam/komm/chatArchiv.js:26",
     "src/modules/dispoteam/komm/chatArchiv.js:32"
@@ -10581,7 +10581,7 @@
      "cible": "demo:team-chat-archiv (DEMO)"
     }
    ],
-   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
+   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083",
    "profil": "einsatzleiter",
    "droit": "supabase/migrations/20261109112000_komm12_chat_archiv.sql:52 (personnel)",
    "peutAussi": [
@@ -10610,7 +10610,7 @@
    "id": "dispoteam.chatMerken",
    "titre_de": "Chat anheften oder zu Favoriten hinzufügen (für mich)",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1049",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1054",
     "src/modules/dispoteam/komm/chatMerker.js:19",
     "src/modules/dispoteam/komm/chatMerker.js:62"
    ],
@@ -10620,7 +10620,7 @@
      "cible": "team_chat_merker_setzen"
     }
    ],
-   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
+   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083",
    "profil": "einsatzleiter",
    "droit": "supabase/migrations/20261109112300_komm12_chat_merker.sql:40 (personnel, 3 au plus)",
    "peutAussi": [
@@ -10743,8 +10743,8 @@
    "titre_de": "Nachrichten eines Mitarbeiters als gelesen vermerken",
    "appels": [
     "src/modules/dispoteam/komm/MaFaden.jsx:32",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1017",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1039"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1022",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1044"
    ],
    "ecrit": [
     {
@@ -10752,7 +10752,7 @@
      "cible": "state:msgs (rd:true, setMsgs)"
     }
    ],
-   "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:24 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1085",
+   "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:24 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1090",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1028 (ROLE_TOPICS) ; setter state:msgs",
    "peutAussi": [
@@ -10781,7 +10781,7 @@
    "id": "dispoteam.baustellenChatGelesen",
    "titre_de": "Baustellen-Chat als gelesen markieren",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1020"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1025"
    ],
    "ecrit": [
     {
@@ -10789,7 +10789,7 @@
      "cible": "chatRepository.alsGelesen"
     }
    ],
-   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
+   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:198 (DISPO_ALLOW showroom = vue Team, tous les profils Dispo ; RPC personnelle auth.uid())",
    "peutAussi": [
@@ -10818,7 +10818,7 @@
    "id": "dispoteam.postfachArchivieren",
    "titre_de": "Unterhaltung des Abteilungs-Postfachs archivieren",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1141"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1146"
    ],
    "ecrit": [
     {
@@ -10865,7 +10865,7 @@
    "id": "dispoteam.anforderungenErinnern",
    "titre_de": "Alle überfälligen Anforderungen erinnern",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1166"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1171"
    ],
    "ecrit": [
     {
@@ -10946,8 +10946,8 @@
    "id": "dispoteam.mitteilungGelesen",
    "titre_de": "Mitteilungen (Glocke) als gelesen markieren",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:810",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1146",
+    "src/modules/dispoteam/komm/KommTeam.jsx:815",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1151",
     "src/modules/dispoteam/komm/KommRubriken.jsx:56"
    ],
    "ecrit": [
@@ -18325,7 +18325,7 @@
    "titre_de": "Unterweisung: Gelesen & verstanden",
    "appels": [
     "src/modules/maTeamB2/useMaGruppe.js:25",
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:68"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:69"
    ],
    "ecrit": [
     {
@@ -18333,7 +18333,7 @@
      "cible": "team_gruppe_bestaetigen (team_gruppen_bestaetigungen)"
     }
    ],
-   "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:56",
+   "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:58",
    "bouton": "Gelesen & verstanden",
    "declencheur": "clic",
    "suivants": [],
@@ -18349,7 +18349,7 @@
    "titre_de": "Nachricht in Gruppe senden",
    "appels": [
     "src/modules/maTeamB2/useMaGruppe.js:60",
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:80"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:81"
    ],
    "ecrit": [
     {
@@ -18357,7 +18357,7 @@
      "cible": "team_gruppe_senden / team_gruppe_zitat_senden"
     }
    ],
-   "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:84",
+   "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:87",
    "bouton": null,
    "declencheur": "clic",
    "suivants": [],
@@ -18380,7 +18380,7 @@
    "titre_de": "Gruppe verlassen",
    "appels": [
     "src/modules/maTeamB2/useMaGruppe.js:40",
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:95"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:96"
    ],
    "ecrit": [
     {
@@ -18388,7 +18388,7 @@
      "cible": "team_gruppe_verlassen"
     }
    ],
-   "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:111",
+   "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:114",
    "bouton": "Gruppe verlassen",
    "declencheur": "clic",
    "suivants": [],
@@ -18403,7 +18403,7 @@
    "id": "maTeamB2.sakraKanalSenden",
    "titre_de": "Nachricht im Sakra-Kanal senden",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:123"
    ],
    "ecrit": [
     {
@@ -18423,7 +18423,7 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121",
+     "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:123",
      "quoi": "message au canal Sakra / LN-Management",
      "devrait": false
     }
@@ -18435,7 +18435,7 @@
    "id": "maTeamB2.aushangBestaetigen",
    "titre_de": "Aushang: Gelesen & verstanden",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:149"
    ],
    "ecrit": [
     {
@@ -18460,7 +18460,7 @@
    "id": "maTeamB2.aushangBestaetigungZuruecknehmen",
    "titre_de": "Lesebestätigung zurücknehmen",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:156"
    ],
    "ecrit": [
     {
@@ -21294,12 +21294,12 @@
     {
      "geste": "dispoteam.chatArchivieren",
      "profil": "einsatzleiter",
-     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078"
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083"
     },
     {
      "geste": "dispoteam.chatMerken",
      "profil": "einsatzleiter",
-     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078"
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083"
     },
     {
      "geste": "dispoteam.dmStummSchalten",
@@ -21314,7 +21314,7 @@
     {
      "geste": "dispoteam.baustellenChatGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078"
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083"
     },
     {
      "geste": "dispoteam.mitteilungGelesen",
@@ -24053,7 +24053,7 @@
   {
    "id": "maTeamB2.sakraKanalGelesen",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:114"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:116"
    ],
    "raison": "quittance de lecture automatique du canal Sakra",
    "teil": "mab"
@@ -24441,8 +24441,8 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/planSenden.js:932",
-    "src/modules/einsatzsteuerung/planSenden.js:971"
+    "src/modules/einsatzsteuerung/planSenden.js:939",
+    "src/modules/einsatzsteuerung/planSenden.js:978"
    ],
    "raison": "Map/Set.delete d'un état mémoire (envoi incomplet, verrou du double clic)",
    "teil": "einsatz"
@@ -24473,7 +24473,7 @@
    "appels": [
     "src/modules/einsatzsteuerung/planSendenGespeichert.js:52",
     "src/modules/einsatzsteuerung/aviseNurOffen.js:54",
-    "src/modules/einsatzsteuerung/planSenden.js:1001"
+    "src/modules/einsatzsteuerung/planSenden.js:1008"
    ],
    "raison": "lectures (readWeek, bestaetigungRepository.list)",
    "teil": "einsatz"
@@ -24500,7 +24500,7 @@
   {
    "appels": [
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:373",
-    "src/modules/dispoteam/komm/KommTeam.jsx:798"
+    "src/modules/dispoteam/komm/KommTeam.jsx:803"
    ],
    "raison": "Set.delete de la ref « markiert » après un échec (mémoire).",
    "teil": "dispoteam"
@@ -25925,7 +25925,7 @@
   },
   {
    "ecran": "Team · sous-écrans (Gruppe, Sakra-Kanal, Schwarzes Brett)",
-   "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:160",
+   "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:162",
    "profils_vue": [
     "mitarbeiter",
     "lnb (Sakra-Kanal via KommTeam)"
@@ -26365,7 +26365,7 @@
   },
   {
    "lot": "einsatz4",
-   "text": "src/modules/einsatzsteuerung/planSenden.js:909 — chemin AUS (mae:client éteint) : setWaState n'est ni attendu ni lu ; un refus de state:wa laisse waOk=true, le toast dit « Plan an N Mitarbeiter gesendet » et la Bestätigung reste verrouillée chez l'homme (le défaut que D2 a corrigé seulement sous mae:client)."
+   "text": "src/modules/einsatzsteuerung/planSenden.js:916 — chemin AUS (mae:client éteint) : setWaState n'est ni attendu ni lu ; un refus de state:wa laisse waOk=true, le toast dit « Plan an N Mitarbeiter gesendet » et la Bestätigung reste verrouillée chez l'homme (le défaut que D2 a corrigé seulement sous mae:client)."
   },
   {
    "lot": "einsatz4",
@@ -26373,7 +26373,7 @@
   },
   {
    "lot": "einsatz4",
-   "text": "src/modules/einsatzsteuerung/planSenden.js:893 — le toast « Kein Plan gesendet … Abwesenheit genehmigt oder Schicht abgelehnt » n'évoque pas l'exclusion par nachweisSperre (l.877-878) : motif faux quand c'est un Nachweis échu qui bloque."
+   "text": "src/modules/einsatzsteuerung/planSenden.js:900 — le toast « Kein Plan gesendet … Abwesenheit genehmigt oder Schicht abgelehnt » n'évoque pas l'exclusion par nachweisSperre (l.877-878) : motif faux quand c'est un Nachweis échu qui bloque."
   },
   {
    "lot": "einsatz4",
@@ -26477,7 +26477,7 @@
   },
   {
    "lot": "mab3",
-   "text": "src/modules/maTeamB1/heldImmer.js:7 — tag0 met minuit dans le fuseau de l'appareil, alors que les dates affichées forcent Europe/Berlin : hors fuseau Berlin, « prochain Einsatz » / « Heute kein Einsatz » peuvent viser le mauvais jour."
+   "text": "src/modules/maTeamB1/heldImmer.js:8 — tag0 met minuit dans le fuseau de l'appareil, alors que les dates affichées forcent Europe/Berlin : hors fuseau Berlin, « prochain Einsatz » / « Heute kein Einsatz » peuvent viser le mauvais jour."
   },
   {
    "lot": "mab3",

@@ -352,6 +352,11 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 @media (max-width: 24rem) {
   html[data-tel-premium] .maapp.maapp .mx-tkst:has(> span:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--tp-s2); }
 }
+/* 26.12 : neben « Antrag stellen » steht der Vorname ganz da (390 : « En… ») ; ein langer Name nimmt eine zweite Zeile */
+@media (max-width: 30rem) {
+  html[data-tel-premium] .maapp.maapp.maapp .mx-top:has(.mx-einr) :is(.ef-ma-gruss-t, .ef-gruss-name) { white-space: normal; overflow: visible; }
+  html[data-tel-premium] .maapp.maapp.maapp .mx-top .mx-einr { padding-inline: var(--tp-s1) var(--tp-s2); }
+}
 @media (max-width: 22rem) {
   html[data-tel-premium] .maapp.maapp.maapp .mx-top:has(.mx-einr) :is(.ef-ma-gruss-t, .ef-gruss-name) { white-space: normal; overflow: visible; }
   html[data-tel-premium] .maapp .mx-lage-h > small { letter-spacing: 0; text-transform: none; }

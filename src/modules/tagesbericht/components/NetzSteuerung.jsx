@@ -10,7 +10,7 @@
 //  Textes en allemand ; JosanWahl, jamais de liste native ; aucun lien ; aucun nom de personne ; classes du module.
 //  Bancs : `start` (verlauf), `startVersionen`, `startOffen` (aucune lecture).
 // ============================================================
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";   // M10 (04.12) lot P : + useRef ; lot P-2 : + useMemo (hier : sans)
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";   // M10 (04.12) lot P : + useRef ; lot P-2 : + useMemo (hier : sans)
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
@@ -62,7 +62,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     }
     setLesefehler(false); setVerlauf(v); setVersionen(h);
     return true;
-  }, [repo]);
+  }, [repo]); useTabellenRuf(/^netz_(steuerung_versionen|motor_einstellungen|motor_stufen)$/, laden, !!verlauf);
   // M9 (02.12) netz-cockpit-1202 r2 (L5) : une demande neuve du Cockpit (compteur) rouvre, sans remontage — état ajusté au rendu (hier : sans)
   const [oeffnenAlt, setOeffnenAlt] = useState(oeffnen);
   // r3c (M3) : le rouge du Cockpit tombe dès qu'un « Übernehmen » / « Zurücksetzen » réussit ici ; un nouveau message le rallume

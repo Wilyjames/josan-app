@@ -74,7 +74,7 @@ describe("hotfix Sakra-Kanal 13.11 — le fil dans le Team du bureau", () => {
           await page.click(ZEILE);
           await page.waitForSelector("[data-anker='team.sakra'] .mx-chat", { timeout: 30000 });
           const text = "Rendu " + kurz + " " + breite + " " + theme;
-          const feld = page.locator("[data-anker='team.sakra'] input[aria-label='Nachricht']");
+          const feld = page.locator("[data-anker='team.sakra'] textarea[aria-label='Nachricht']");
           await feld.fill(text);
           await feld.press("Enter");
           await page.waitForFunction((t) => [...document.querySelectorAll("[data-anker='team.sakra'] .mx-bm.me")].some((e) => e.textContent.includes(t)), text, { timeout: 30000 });

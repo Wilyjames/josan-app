@@ -21,6 +21,15 @@ const klein = (s) => txt(s).toLowerCase();
 const SCHWERE = ["hoch", "mittel", "gering"];
 const rang = (k) => { const i = SCHWERE.indexOf(k.schwere); return i < 0 ? 1.5 : i; };
 
+/** Z0 26.12 (COORD : Wily sagt, was der Schirm der Person zeigt, nicht mehr) : das QM liest das Verbandbuch nicht. Es sieht im Register die Abweichungen, die ein Arbeitsunfall eröffnet hat (arbeitsunfall/nkAuto.js) : Ort und Stand, keine Person, keine Verletzung. */
+const UNFALL_LESER = ["master", "chefin", "verwaltung", "lohn"];
+function unfallImRegister(x) {
+  if (!register(x)) return nichtGelesen("Arbeitsunfälle"); const l = nkSichtbarFuer(liste(x.welt.abweichungen), { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }).filter((k) => k && txt(k.herkunftRef).startsWith("arbeitsunfall:"));
+  if (!l.length) return { gemessen: false, recht: true, nur: UNFALL_LESER, kopf: "In den Abweichungen steht kein Arbeitsunfall. Das Verbandbuch liest dein Profil nicht.", zeilen: [] };
+  const offen = l.filter((k) => k.status !== "geschlossen").length;
+  return satz(`In den Abweichungen ${l.length === 1 ? "steht 1 Arbeitsunfall" : `stehen ${l.length} Arbeitsunfälle`}, ${offen ? `${offen} noch nicht abgeschlossen` : "alle abgeschlossen"}.`, l.map((k) => ({ text: [txt((k.ziel || {}).bezeichnung) || "ohne Baustelle", NK_STATUS_WORT[k.status] || ""].filter(Boolean).join(", "), ziel: ABW })), { ziel: ABW, grenze: "Hier stehen nur Unfälle, aus denen eine Abweichung wurde. Das Verbandbuch lesen Geschäftsführung, Verwaltung und Lohnbuchhaltung." });
+}
+
 // ---------- Abweichungen ----------
 /** Das Register dieses Profils, oder null, wenn es nicht gelesen ist. */
 export function register(x) {
@@ -102,8 +111,9 @@ export const QUALITAET = {
     leser: (x) => satz("Den Termin für das nächste Audit kennt die App nicht.", [], !["qmcockpit", "auditmappe"].every((v) => x.menu.includes(v)) ? {} : { ziel: MAPPE, grenze: "Ob die Nachweise bereit sind, kann ich prüfen. Frag mich: « Sind wir bereit für das Audit? »" }),
   },
   "qm-f10": {   // SANTÉ : le nombre seul (vertrag.js). Ni nom, ni lieu, ni blessure ; qui les lit les trouve au Verbandbuch
-    titel: "Arbeitsunfälle", ansicht: ["medizinisch", "lohnauto"], quelle: "Verbandbuch (gemeldete Arbeitsunfälle)", darf: darfVerbandbuch, braucht: ["unfaelle"],
+    titel: "Arbeitsunfälle", ansicht: ["medizinisch", "lohnauto"], quelle: "Verbandbuch (gemeldete Arbeitsunfälle)", darf: (d) => d === "qm" || darfVerbandbuch(d), ansichtFrei: ["qm"], brauchtFuer: { qm: [] }, quelleFuer: { qm: "Register der Abweichungen" }, braucht: ["unfaelle"],
     leser(x) {
+      if (!darfVerbandbuch(x.drole)) return unfallImRegister(x);
       const jahr = x.heute.slice(0, 4), z = x.f.zeit.genannt ? zeitraum(x.f) : { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` }, l = x.q.unfaelle.filter((u) => inZeit(u.tag, z)), offen = l.filter((u) => u.offen).length, ohne = x.q.unfaelle.filter((u) => !u.tag).length;
       if (/unfallfrei|seit wann|wie lange|tage?n? seit|letzte[rn]? (?:arbeits)?unfall/iu.test(txt(x.f.roh))) {   // S1 25.12 : « unfallfrei seit wie viel Tagen »
         const t = x.q.unfaelle.map((u) => txt(u.tag).slice(0, 10)).filter((d) => d && d <= x.heute).sort().pop(), n = t ? Math.round((Date.parse(x.heute) - Date.parse(t)) / 864e5) : 0;

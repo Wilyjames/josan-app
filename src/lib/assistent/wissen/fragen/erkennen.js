@@ -307,7 +307,7 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
   // « für Muster AG » : eine Firma, die in den Stammdaten nicht steht. Sie wird genannt, nie die Antwort für alle gegeben (S1, 24.12.).
   if (!f.kunde && !f.unbekannt && (woerter.kunden || []).length) { const firma = FIRMA.exec(String(text).replace(/[〔〕]/g, " ")); if (firma && !(f.baustelle && firma[1].includes(f.baustelle))) f.unbekannt = firma[1]; }
   // Un mois sans année, pour ce qui est passé (heures, coûts) : « im März », en décembre, c'est mars de cette année.
-  if (RUECKBLICK.test(idee.id) && !f.suite && zeit.genannt === "monat" && zeit.monat > zeit.heute.slice(0, 7) && !/\b20\d{2}\b/.test(String(text)) && zeit.monate.length) {
+  if (RUECKBLICK.test(idee.id) && !/\b(?:kommt|kommen|reinkommt|reinkommen|fällig)\b/iu.test(String(text)) && !f.suite && zeit.genannt === "monat" && zeit.monat > zeit.heute.slice(0, 7) && !/\b20\d{2}\b/.test(String(text)) && zeit.monate.length) {
     const zurueck = (m) => (m > zeit.heute.slice(0, 7) ? `${+m.slice(0, 4) - 1}${m.slice(4)}` : m); zeit.monat = zurueck(zeit.monat); zeit.monate = zeit.monate.map(zurueck);
   }
   if (idee.id === "wi-f3" || idee.id === "wi-f5") {   // « beim Kraftstoff » : la Kostenart dite est une case

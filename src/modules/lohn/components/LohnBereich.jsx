@@ -18,8 +18,8 @@
 // ============================================================
 import { leerSatz } from "../../../lib/planUngelesen.js"; import { klickZeile } from "../../gemeinsam/barrierefrei.js"; import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { dateiAusgeben } from "../../../lib/dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
-import { NUR_SUIVI_ROLLEN } from "../rechte.js";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { useContext } from "react"; import { geltungFrisch } from "../lohnMonatQuelle.js"; import { nurNachtrag } from "../lohnAusgleich.js"; import { lohnMonatWunsch } from "../monatWunsch1223.js"; import MonatRuhig from "./MonatRuhig1223.jsx"; import { ausgleichPlatz, kategorienPlatz, monatPlatz } from "../lohnGeteilt1223.js"; import { MonatGeteiltKontext, monatGeteiltProps } from "./monatGeteilt.js"; import { lohnSegmentStart, lohnSegmentMerken } from "../lohnSegmentMerken.js";   // P28 (lohn:monat_geteilt) ; P32 (lohn:segment_merken)
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import "../rundeLohn1226.css"; import { NUR_SUIVI_ROLLEN } from "../rechte.js";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { useContext } from "react"; import { geltungFrisch, useDurchfuehrungStand } from "../lohnMonatQuelle.js"; import { nurNachtrag } from "../lohnAusgleich.js"; import { lohnMonatWunsch } from "../monatWunsch1223.js"; import MonatRuhig from "./MonatRuhig1223.jsx"; import { ausgleichPlatz, kategorienPlatz, monatPlatz } from "../lohnGeteilt1223.js"; import { MonatGeteiltKontext, monatGeteiltProps } from "./monatGeteilt.js"; import { lohnSegmentStart, lohnSegmentMerken } from "../lohnSegmentMerken.js";   // P28 (lohn:monat_geteilt) ; P32 (lohn:segment_merken)
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; import { FIX_GROS1, ausgabeGelungen, monatNachbarn, einmal, imFilet } from "../../../lib/fixGros1.js";   /* gros-1 (08.12) : read_from["stamm:fix_gros1_1208"], AUS = comme avant */ // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Proprietaire 09.11.2026)
 import { clean, euroTausend as euro, fmtH, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
@@ -123,7 +123,7 @@ import {
   // a REJOINT la porte qui la consomme : elle doit connaître, comme la paie,
   // celui qui vient de partir. Voir `logic.js#lohnFreigabeId`.
   // lohnFreigabeId : lu par lohnZeileFreigabeId (lohnGruppeMaId.js) depuis M3.w11c
-} from "../logic.js"; import { konstatOffenImMonat, fremdeBestaetigungenJeWoche, bestaetigungsStandImMonat } from "../logic.js"; import { konstatJeZeile, konstatDerZeile, datevPrueflingeZeilen } from "../lohnBereichFiche.js"; import { konstatRueckfrage, konstatZaehlerText } from "../monatsende.js";   // 15-M6 (W2-e)
+} from "../logic.js"; import { konstatOffenImMonat, fremdeBestaetigungenJeWoche, bestaetigungsStandImMonat } from "../logic.js"; import { konstatJeZeile, konstatDerZeile, datevPrueflingeZeilen } from "../lohnBereichFiche.js"; import { konstatRueckfrage, konstatZaehlerText } from "../monatsende.js"; import { konstatOffenListe, konstatWochen, konstatMonatAn, startMonat } from "../konstatMonat1226.js"; import { useKonstatMonate } from "../useKonstatMonate1226.js"; import OhneZusage from "./OhneZusage.jsx"; import IstWarten from "./IstWarten.jsx"; import KonstatMonat from "./KonstatMonat.jsx"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { gleicherName } from "../../../lib/format.js"; import { rechteDienst } from "../../../lib/dienste.js";   // 15-M6 (W2-e)
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js"; import { azkStandVergleich } from "../azkStandVergleich1224.js";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
@@ -389,7 +389,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // sinon le DERNIER mois qui en porte — jamais un écran vide à l'ouverture.
   // BUGS-947 (S165-1) : derive, pas un effet — le POURQUOI juste apres.
   const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [mkGewaehlt, setMk] = useState(gemeinsamerMonat || null); useEffect(() => { if (mkGewaehlt && onMonat) onMonat(mkGewaehlt); }, [mkGewaehlt, onMonat]); /* P28 (16-M1) : le mois commun (contexte de LohnBereich) ; AUS = {} → useState(null) d'avant */ const [zielT, setZielT] = useState(null); if (monatZiel && monatZiel.monat && monatZiel.t !== zielT) { setZielT(monatZiel.t); setMk(monatZiel.monat); }   // 27.10.2026 (liste n°5) : un lien qui nomme le mois l'ouvre (« Monat abschließen », la tuile « Lohnsumme ») — ajusté au rendu, pas dans un effet
-  const mk = mkGewaehlt
+  const konstatMonateListe = useKonstatMonate({ einsaetze, konfig, ist, befund, statusMap, bereit: bestaetigungGelesen }), [startSteht, setStartSteht] = useState(false); if (!startSteht && konstatMonateListe) { setStartSteht(true); const m = startMonat(konstatMonateListe, monatJetzt); if (m && !mkGewaehlt) setMk(m); } const mk = mkGewaehlt
     || (monateMitDaten.includes(monatJetzt)
       ? monatJetzt
       : (monateMitDaten[monateMitDaten.length - 1] || monatJetzt));
@@ -453,7 +453,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const res = useMemo(
     () => monatPlatz([mk, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, sonderfaelle, azkAuszahlungFuer, ausgleichFuer], () => berechneLohnMonat(lohnMonatArgumente({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMaFuer, befund, sonderfaelle, azkAuszahlungFuer, ausgleichFuer }))),   // AUD-D16-G5-012 : les arguments de la sous-vue de l'App, mot pour mot · LN-ABGLEICH : + der Ausgleich des wieder geöffneten Vormonats
     [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMaFuer, befund, sonderfaelle, azkAuszahlungFuer, ausgleichFuer]
-  ); const konstatOffenAnzahl = useMemo(() => konstatOffenImMonat({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); const konstatJeName = useMemo(() => konstatJeZeile({ einsaetze, konfig, ist, befund, monat: mk, statusMap, sd }), [einsaetze, konfig, ist, befund, mk, statusMap, sd]); /* 15-M6 : la même porte, par homme · lohn:gruppe_maid_1122 (M3.w10) : AN, par fiche de la ligne */ const bstStand = useMemo(() => bestaetigungsStandImMonat({ einsaetze, monat: mk, fremdJeWoche, konfig, statusMap }), [einsaetze, mk, fremdJeWoche, konfig, statusMap]);   // 27.10.2026 : D2, ce que la paie retient, dit au Prüfassistent ; Smoke R3 : et pourquoi 0 Einsätze
+  ); const konstatOffenAnzahl = useMemo(() => konstatOffenImMonat({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); const konstatListe = useMemo(() => konstatOffenListe({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); const konstatJeName = useMemo(() => konstatJeZeile({ einsaetze, konfig, ist, befund, monat: mk, statusMap, sd }), [einsaetze, konfig, ist, befund, mk, statusMap, sd]); /* 15-M6 : la même porte, par homme · lohn:gruppe_maid_1122 (M3.w10) : AN, par fiche de la ligne */ const bstStand = useMemo(() => bestaetigungsStandImMonat({ einsaetze, monat: mk, fremdJeWoche, konfig, statusMap }), [einsaetze, mk, fremdJeWoche, konfig, statusMap]);   // 27.10.2026 : D2, ce que la paie retient, dit au Prüfassistent ; Smoke R3 : et pourquoi 0 Einsätze
 
   // P8 : l'état du mois — ce qui reste ouvert avant de pouvoir le fermer.
   // CORRECTION 08.08 : `offeneIstZeiten` n'était alimenté PAR PERSONNE. Le
@@ -1059,7 +1059,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       <PruefassistentPanel res={res} monat={mk} satzWeg={satzWeg} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen} azkStand={azkStand}
         vormonatBrutto={planUnvoll ? null : vormonatBrutto} auszahlungBisher={resA.summe.auszahlung} onZiel={onZiel} drole={drole} vormonate={planUnvoll ? null : vormonate}
-        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} pruefung={pruefung} offenIm={offenIm} belege={belege} gruende={gruende} nachweise={abzugSperre || satzWeg ? null : nachweise} abschluss={abschlussSatz} profil={drole || ""} darf={darfFreigeben} relais={relaisLohn} sperre={abzugSperre || (planFrueher ? { art: "frage", text: planFrueherText(kwFrueher) } : null)} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenMonat} profil={drole} onGehZu={onZiel || null} />
+        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatMonat={konstatMonatAn() ? <><KonstatMonat key={mk} monat={mk} wochen={konstatWochen(konstatListe, abwesenheitsPruefer({ antraege: antraegeQ.data || [] }))} darf={rechteDienst.darf("durchfuehrung", drole, (sd && sd.schreibrechte) || null)} wer={akteurPerson(verlaufAkteur()) || wer || tt("Lohnbuchhaltung")} maIdVon={(n) => (maByName(sd, n) || {}).id || null} toast={toast} onWoche={onZiel ? (weekTag) => onZiel({ view: "durchfuehrung", weekTag }) : null} monate={konstatMonateListe || []} onMonat={setMk} />{bestaetigungGelesen && <OhneZusage key={`oz-${mk}`} monat={mk} einsaetze={einsaetze} statusMap={statusMap} wochenPlan={alleWochen} mitarbeiter={sd && sd.mitarbeiter} drole={drole} darf={rechteDienst.darf("bestaetigung", drole, (sd && sd.schreibrechte) || null)} schreibRechte={(sd && sd.schreibrechte) || null} wer={akteurPerson(verlaufAkteur()) || wer || ""} toast={toast} onWoche={onZiel ? (weekTag) => onZiel({ view: "unbest", weekTag }) : null} />}<IstWarten key={`ist-${mk}`} monat={mk} anzahl={offeneIstZeiten} drole={drole} wer={akteurPerson(verlaufAkteur()) || wer || tt("Lohnbuchhaltung")} toast={toast} /></> : null} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} pruefung={pruefung} offenIm={offenIm} belege={belege} gruende={gruende} nachweise={abzugSperre || satzWeg ? null : nachweise} abschluss={abschlussSatz} profil={drole || ""} darf={darfFreigeben} relais={relaisLohn} sperre={abzugSperre || (planFrueher ? { art: "frage", text: planFrueherText(kwFrueher) } : null)} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenMonat} profil={drole} onGehZu={onZiel || null} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
           <span className="sec-t" data-anker="lohn-monat-ouvrir">{tt("LOHN-MONAT — AUTOMATISCH")}</span><span className="wchip" data-testid="abrechnung-baustelle-chip" style={{ marginLeft: 8 }} title={tt("Abrechnung Baustelle: Grundlohn + Funktionszusatz je Code, Zuschläge ÜZ/NZ/SZ/FZ auf den Grundlohn, VMA, AZK (Aufbau einbehalten, auf dem AZK-Konto). Das Büro rechnet getrennt unter Lohn › Büro.")}>🛠 {tt("Abrechnung Baustelle")}</span>
@@ -1234,7 +1234,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                place — les sondes lisent le même DOM, et le téléphone lit enfin
                les montants entiers au lieu de les faire défiler colonne à colonne. */
             <div className="tbl-wrap ts-karten" ref={personenRef}>
-              <table className="tbl tbl-karten lohn-tbl">
+              <table className={"tbl" + karten(gezeigteZeilen.length) + " lohn-tbl"}>
                 <thead><tr>
                   <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th>
                   <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
@@ -1248,7 +1248,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 <tbody>
                   {gezeigteZeilen.map((A) => (
                     <FragmentRow satzWeg={satzWeg} key={lohnZeileAnzeigeKey(sd, A)} A={A} offen={!!open[lohnZeileAnzeigeKey(sd, A)]} kats={katsJeMa.get(lohnZeileSchluessel(sd, A))}
-                      sd={sd} konstatOffen={konstatDerZeile(konstatJeName, sd, A)} onKonstat={onZiel ? () => onZiel({ view: "durchfuehrung" }) : null}
+                      sd={sd} konstatOffen={konstatDerZeile(konstatJeName, sd, A)} onKonstat={onZiel ? () => onZiel({ view: "durchfuehrung", weekTag: (konstatListe.find((e) => gleicherName(e.name, A.name)) || {}).weekTag }) : null}
                       austritt={lohnZeileAustritt(sd, A)}
                       frei={istFreigegeben(freigaben, mk, maIdVon(A.name, A), A)} schlange={freigabeInSchlange(freigabeSchluessel(mk, maIdVon(A.name, A)))} schonVon={schonFreigegebenVon(freigabeSchluessel(mk, maIdVon(A.name, A)))}
                       dokSperre={sperrGruende(A.name, A)}
@@ -1833,7 +1833,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
           {!verlauf.rows.length && <div className="hint lohn-leer">{tt("Keine Einsätze für diesen Mitarbeiter.")}</div>}
           {!!verlauf.rows.length && (
             <div className="tbl-wrap ts-karten">
-              <table className={"tbl tbl-karten lohn-tbl" + (agVerlauf ? " verlauf-eng" : "")}>
+              <table className={"tbl" + karten(verlauf.rows.length) + " lohn-tbl" + (agVerlauf ? " verlauf-eng" : "")}>
                 <thead><tr>
                   <th>{tt("Zeitraum")}</th><th className="r">{tt("Einsätze")}</th>
                   <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
@@ -1906,7 +1906,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
           {!detail.length && <div className="hint lohn-leer">{tt("In diesem Monat keine Einsätze.")}</div>}
           {!!detail.length && (
             <div className="tbl-wrap ts-karten">
-              <table className="tbl tbl-karten lohn-tbl">
+              <table className={"tbl" + karten(detail.length) + " lohn-tbl"}>
                 <thead><tr>
                   <th>{tt("Datum · Baustelle")}</th><th>{tt("Funktion")}</th>
                   <th className="r">{tt("Uhrzeit · Netto")}</th><th className="r">{tt("Satz")}</th>
@@ -2720,7 +2720,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // 04.11.2026 · AUD-D16-G5-012/-013 : les Einsätze de la paie viennent de
   // `lohnEinsaetzeAus` — la même fonction que la sous-vue de l'App ; elle écarte
   // aussi « Kein Bestellung », remarque de la Dispo écrite comme un nom.
-  const einsaetzeRoh = useMemo(() => lohnEinsaetzeAus(data), [data]);
+  const durchStand = useDurchfuehrungStand(); const einsaetzeRoh = useMemo(() => lohnEinsaetzeAus(data, durchStand), [data, durchStand]);
 
   // ============================================================
   //  05.09.2026 · KONF2 · S06 — LES JOURNÉES DE CHANTIER, PAS LES NOMS.

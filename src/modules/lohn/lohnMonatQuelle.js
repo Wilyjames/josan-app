@@ -26,9 +26,9 @@
 //  de plus quand les deux écrans sont ouverts). LohnBereich ET LohnMonatView
 //  passent par ici — le banc `aud-d16-lohn-monat-eine-quelle.test.js` le lit.
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query"; import { merkPlaetze } from "../../lib/merkPlaetze1223.js"; const statusMapGeteilt = merkPlaetze(2);   // 23.12 : la carte des confirmations, une fois pour tous les écrans
-import { allEinsaetze } from "../../lib/woche.js"; import { mitNamenAusStamm } from "../../lib/namenAusPlan1225.js"; import { einsatzWeltStand } from "../../lib/einsatzWelt.js"; import { istEntwurf } from "../../lib/wocheEntwurf.js"; const LOHN_E_CACHE = new WeakMap(); function allEinsaetzeLohn(data) { const weeks = data && data.weeks; if (!data || typeof data !== "object" || !Array.isArray(weeks) || weeks.some((w) => !w || typeof w !== "object" || istEntwurf(w))) return allEinsaetze(data); const stand = einsatzWeltStand(); const bn = (w) => (Array.isArray(w.blocks) ? w.blocks.length : -1); const c = LOHN_E_CACHE.get(data); if (c && c.stand === stand && c.weeks === weeks && c.w.length === weeks.length && weeks.every((w, i) => c.w[i] === w && c.b[i] === w.blocks && c.n[i] === bn(w))) return c.liste; const liste = allEinsaetze(data); LOHN_E_CACHE.set(data, { stand, weeks, w: weeks.slice(), b: weeks.map((w) => w.blocks), n: weeks.map(bn), liste }); return liste; }   // PR-lohn-l-01 (12.11, verdict A (b) …hd2y) : le chemin Lohn ne redéplie plus le plan à chaque appel (8 par ouverture). Cache par `data` : resservi seulement si les MÊMES semaines (objets), leurs `blocks`, leur nombre et les réglages (einsatzWeltStand) n'ont pas bougé ; une semaine en brouillon → pas de cache. Paie identique : banc profils-1111/lohn-l-01-paie-gleich-mit-cache.test.js.
+import { allEinsaetze } from "../../lib/woche.js"; import { mitNamenAusStamm } from "../../lib/namenAusPlan1225.js"; import { einsatzWeltStand, einsatzWeltAbonnieren, einsatzWeltWert, gleicherInhalt } from "../../lib/einsatzWelt.js"; import { istEntwurf } from "../../lib/wocheEntwurf.js"; const LOHN_E_CACHE = new WeakMap(); function allEinsaetzeLohn(data) { const weeks = data && data.weeks; if (!data || typeof data !== "object" || !Array.isArray(weeks) || weeks.some((w) => !w || typeof w !== "object" || istEntwurf(w))) return allEinsaetze(data); const stand = einsatzWeltStand(); const bn = (w) => (Array.isArray(w.blocks) ? w.blocks.length : -1); const c = LOHN_E_CACHE.get(data); if (c && c.stand === stand && c.weeks === weeks && c.w.length === weeks.length && weeks.every((w, i) => c.w[i] === w && c.b[i] === w.blocks && c.n[i] === bn(w))) return c.liste; const liste = allEinsaetze(data); LOHN_E_CACHE.set(data, { stand, weeks, w: weeks.slice(), b: weeks.map((w) => w.blocks), n: weeks.map(bn), liste }); return liste; }   // PR-lohn-l-01 (12.11, verdict A (b) …hd2y) : le chemin Lohn ne redéplie plus le plan à chaque appel (8 par ouverture). Cache par `data` : resservi seulement si les MÊMES semaines (objets), leurs `blocks`, leur nombre et les réglages (einsatzWeltStand) n'ont pas bougé ; une semaine en brouillon → pas de cache. Paie identique : banc profils-1111/lohn-l-01-paie-gleich-mit-cache.test.js.
 import { dayDate, heuteIso } from "../../lib/dates.js"; import { abwesendSofortAn, statusMapOhneAbwesende } from "./abwesendSofort1224.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { doppelzeilenVon } from "./doppelzeile.js"; import { istGiltAn, statusMapMitIst, abrechnungGiltAn, statusMapMitAbrechnung } from "./istGilt.js";
 import { monatsPersonal, bisAustritt } from "./ausgetretenePersonal.js";
@@ -195,7 +195,7 @@ export function useLohnMonatQuellen({ data, ist = {}, befund = null }) {
   const kf = useLohnKonfig(); const sfall = useLohnSonderfaelle();
   const heute = heuteIso();
   const konfig = useMemo(() => lohnMonatKonfig(kf.konfig, heute), [kf.konfig, heute]);
-  const einsaetzeRoh = useMemo(() => lohnEinsaetzeAus(data), [data]);
+  const durch = useDurchfuehrungStand(); const einsaetzeRoh = useMemo(() => lohnEinsaetzeAus(data, durch), [data, durch]);
   const { statusMap } = useLohnStatusMap(data, konfig); const einsaetze = useMemo(() => (kf.laedt ? einsaetzeRoh : lohnZaehltMarkiert(einsaetzeRoh, konfig, statusMap)), [einsaetzeRoh, kf.laedt, konfig, statusMap]);   // audit 10.11 Lohn M1
   const antraegeQ = useQuery({ queryKey: LOHN_ANTRAEGE_QK, queryFn: () => sGet("state:antraege", []) });
   const vwQ = useQuery({ queryKey: LOHN_VERWALTUNG_QK, queryFn: () => verwaltungRepository.uebersicht() });
@@ -203,4 +203,20 @@ export function useLohnMonatQuellen({ data, ist = {}, befund = null }) {
     [antraegeQ.data, vwQ.data, sd, einsaetze, ist, befund]);
   const { fuer, einstQ, ketteQ } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund }), azkAuszahlungFuer = useMonatVorab(fuer, einsaetze, !kf.laedt && ![antraegeQ, vwQ, einstQ, ketteQ].some((q) => q.isLoading));   // 23.12 (perf:app_tempo_1223) : le mois en étapes, une fois les sources lues
   return { einsaetze, konfig, statusMap, sonderfaelle: sfall.karte ?? undefined, kategorienJeMaFuer, azkAuszahlungFuer, laedt: !!kf.laedt };
+}
+
+/** JUMEAU-2 26.12.2026 — eine Feststellung der Durchführung oder eine Zusage ändert die Einsätze, nicht den Plan : ohne dieses Ohr rechnete der
+ *  offene Lohn-Monat mit dem Stand von vorher weiter, auch nach dem eigenen Griff. Zählt nur weiter, wenn sich der Inhalt geändert hat. */
+const STAND_QUELLEN = ["durchfuehrung", "tor:conf", "tor:conf2"];
+export function useDurchfuehrungStand() {
+  const [stand, setStand] = useState(0);
+  useEffect(() => {
+    let da = true, alt = STAND_QUELLEN.map(einsatzWeltWert), wartet = false;
+    const ab = einsatzWeltAbonnieren(() => {
+      if (wartet) return; wartet = true;
+      Promise.resolve().then(() => { wartet = false; const neu = STAND_QUELLEN.map(einsatzWeltWert); if (!da || neu.every((x, i) => x === alt[i])) return; const gleich = neu.every((x, i) => gleicherInhalt(alt[i], x)); alt = neu; if (!gleich) setStand((n) => n + 1); });
+    });
+    return () => { da = false; ab(); };
+  }, []);
+  return stand;
 }

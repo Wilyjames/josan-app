@@ -7,7 +7,7 @@
 //  AUS (read_from["doku:bautagebuch"] absent) : rien n'est rendu.
 //  Le serveur rejuge : sans baustellen.write, la liste et la case sont refusées (42501).
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 import { bautagebuchRepository } from "../repository.js";
@@ -20,7 +20,7 @@ export default function BautagebuchBuero({ spanne, an = null, nurLesen = false }
   const [busy, setBusy] = useState("");
   const von = spanne && spanne.von, bis = spanne && spanne.bis;
 
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^bautagebuch_eintraege$/); useEffect(() => {
     if (!ein || !von || !bis) return undefined;
     let lebt = true;
     const k = `${von}|${bis}`;
@@ -28,7 +28,7 @@ export default function BautagebuchBuero({ spanne, an = null, nurLesen = false }
       .then((l) => { if (lebt) setStand({ k, liste: l, fehler: "" }); })
       .catch((e) => { if (lebt) setStand({ k, liste: [], fehler: klartextBreit((e && e.message) || tt("Bautagebuch nicht lesbar")), verboten: !!(e && e.code === "42501") }); });   // audit modA 08.12 : sans baustellen.write la porte refuse (42501) — l'écran se tait, comme eintraegeFuerDoku et le Verbandbuch, au lieu d'un « Keine Berechtigung » rouge
     return () => { lebt = false; };
-  }, [ein, von, bis]);
+  }, [ein, von, bis, tabRunde]);
   const aktuell = stand.k === `${von}|${bis}`;
   const liste = aktuell ? stand.liste : null;
   const fehler = fehlerGeste || (aktuell ? stand.fehler : "");

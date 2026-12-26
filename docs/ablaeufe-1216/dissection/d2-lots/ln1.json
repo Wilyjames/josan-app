@@ -2302,7 +2302,7 @@
     "src/modules/ln/anfrageRepository.js:27"
    ],
    "autres_lieux": [
-    "src/modules/ln/hooks.js:749 (lnAnfordern)",
+    "src/modules/ln/hooks.js:750 (lnAnfordern)",
     "src/modules/ln/components/LnManagementView.jsx:728"
    ],
    "ecrit": [
@@ -2363,7 +2363,7 @@
    "stufen": {
     "1": {
      "tut": "lnb clique pour chaque box",
-     "pfad": "src/modules/ln/hooks.js:749"
+     "pfad": "src/modules/ln/hooks.js:750"
     },
     "2": {
      "tut": "proposer",
@@ -2393,8 +2393,8 @@
     "src/modules/ln/anfrageRepository.js:135"
    ],
    "autres_lieux": [
-    "src/modules/ln/hooks.js:831 (Upload durch LN-Management)",
-    "src/modules/ln/hooks.js:790 (aus Datencenter)"
+    "src/modules/ln/hooks.js:832 (Upload durch LN-Management)",
+    "src/modules/ln/hooks.js:791 (aus Datencenter)"
    ],
    "ecrit": [
     {
@@ -2431,18 +2431,18 @@
    "ereignis": {
     "art": "db",
     "was": "LN déposé pour la box (state:ln)",
-    "erkannt": "src/modules/ln/hooks.js:831",
+    "erkannt": "src/modules/ln/hooks.js:832",
     "brancher": "déjà branché"
    },
    "signal_aus": "Verlauf ln_anfrage_erledigt ; cloches retirées",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/ln/hooks.js:831"
+    "beleg": "src/modules/ln/hooks.js:832"
    },
    "stufen": {
     "1": {
      "tut": "fermeture automatique au dépôt",
-     "pfad": "src/modules/ln/hooks.js:831"
+     "pfad": "src/modules/ln/hooks.js:832"
     },
     "ref": "keiner",
     "regler": "aucun : fermeture déjà automatique"
@@ -2975,6 +2975,6 @@
   "Aucun lecteur du niveau « leistung » : autopilotDarf('ln'), autopilot_darf('ln') et autopilot_tx('ln') n'apparaissent nulle part (git grep) ; le curseur est lu par autopilot_stufen_lesen et affiché, sans effet (supabase/migrations/20261214120200_autopilot_autonomie.sql:177).",
   "Leistungszeitraum et Kosten-Zuordnung sont retirés du Geld-Autopilot et marqués RESTE HUMAIN (supabase/migrations/20261214160100_geld_autopilot_lot2.sql:9-10,35-36).",
   "Détections du Zwilling existantes, sans action : ln_postfach_radar (src/modules/ln/components/LnPostfach.jsx:235), ln_pruefscore et lnAbgelehntEreignisse (src/modules/ln/components/LnPruefPanel.jsx:75-76), bandKontextSetzen (src/modules/ln/components/LnPostfach.jsx:516).",
-  "Seules automatisations réelles du lot : fermeture de la demande au dépôt (src/modules/ln/hooks.js:831), cloches abrechenbar (abrechenbarGlocke.js) et fermeture de l'entrée Koordination (abgelehntSchliesst.js:45)."
+  "Seules automatisations réelles du lot : fermeture de la demande au dépôt (src/modules/ln/hooks.js:832), cloches abrechenbar (abrechenbarGlocke.js) et fermeture de l'entrée Koordination (abgelehntSchliesst.js:45)."
  ]
 }

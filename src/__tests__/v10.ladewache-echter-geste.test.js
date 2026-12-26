@@ -562,9 +562,6 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       "modules/planspiel1215/host/versucheAusfall1222.js": ["click"],
       // Celui qu on veut declencher (la fenetre de chargement).
       "lib/sentinelle.js": ["pointerdown"],
-      // 05.11.2026 · hotfix démarrage : le clic du bouton « Abmelden » du bandeau StartWache, posé sur CE bouton
-      // seulement (pas sur window/document) ; il n arrête rien. Fond neutre relu.
-      "lib/startWache.js": ["click"],
       // 05.11.2026 · AUD-E5 : tirer pour actualiser, seulement dans l app installée ; écouteurs { passive: true },
       // aucun preventDefault, aucun stopPropagation : il LIT le toucher et n en arrête aucun. Fond neutre relu.
       "modules/pwa/ziehenZumAktualisieren.js": ["touchend", "touchstart"],
@@ -659,7 +656,23 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // `title` (TIPP_HINWEIS_WAHL, hors bouton/lien/champ) : le tap est pour l information (bancs mobil-b). La souris
       // et tout autre clic passent. Le pointerdown de la sentinelle n est jamais touché — relu ci-dessous.
       "components/HinweisTippHost.jsx": ["click", "pointerdown"],
+      // 26.12.2026 · MA-TELEFON : onze fichiers arrivés entre le 23 et le 25.12, relus un à un. Dix LISENT seulement le geste (l heure du
+      // dernier clic, la cible, un minuteur) et n arrêtent rien — relu ci-dessous. Fond neutre relu.
+      "data/leseBremse.js": ["click"], "lib/boxMehr.js": ["click"], "lib/entwurfTelefon.js": ["click"], "lib/planung/planWirkung.js": ["click"], "lib/reiterOben.js": ["click"],
+      "lib/tastatur1223.js": ["pointerdown"], "lib/zurueckTelefon.js": ["click", "click", "pointerdown"], "modules/maHeute/knoepfe1224.js": ["pointerdown"],
+      "modules/verlauf/frisch.js": ["pointerdown"], "modules/wilyPlattform1224/karteFolgt.js": ["click"],
+      // Le onzième retient le clic sur un ONGLET (NAV_ZIELE) jusqu à l image suivante, puis le rejoue : l onglet se marque tout de suite. Jamais un
+      // pointerdown (la sentinelle le voit toujours), jamais un clic ailleurs : le fond neutre n est pas un onglet — relu ci-dessous.
+      "lib/navSofort1223.js": ["click"],
     });
+    for (const rel of ["data/leseBremse.js", "lib/boxMehr.js", "lib/entwurfTelefon.js", "lib/planung/planWirkung.js", "lib/reiterOben.js", "modules/maHeute/knoepfe1224.js", "modules/verlauf/frisch.js", "modules/wilyPlattform1224/karteFolgt.js"])
+      expect(readFileSync(join(SRC, ...rel.split("/")), "utf8"), rel).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    //  ces deux-là arrêtent une TOUCHE (Tab dans une feuille) ou le retour du téléphone (popstate), jamais un toucher ni un clic
+    const tast = readFileSync(join(SRC, "lib", "tastatur1223.js"), "utf8"), zur = readFileSync(join(SRC, "lib", "zurueckTelefon.js"), "utf8"), ARRET = /preventDefault|stopPropagation|stopImmediatePropagation/;
+    expect(tast.slice(tast.indexOf("const druck = "), tast.indexOf("const taste = "))).toMatch(/zuletzt = b/); expect(tast.replace(tast.slice(tast.indexOf("const taste = "), tast.indexOf("doc.addEventListener(\"focusin\", fokus")), "")).not.toMatch(ARRET);
+    expect(zur.slice(zur.indexOf("win.addEventListener(\"popstate\", zurueck, true)"))).not.toMatch(ARRET); expect(zur.match(/stopImmediatePropagation|preventDefault|stopPropagation/g)).toEqual(["stopImmediatePropagation"]);
+    const nav = readFileSync(join(SRC, "lib", "navSofort1223.js"), "utf8"), navKlick = nav.slice(nav.indexOf("const klick = "), nav.indexOf("win.addEventListener(\"click\", klick, true)"));
+    expect(navKlick.search(ARRET)).toBeGreaterThan(navKlick.indexOf("if (!treffer || treffer[0].disabled")); expect(navKlick.indexOf("if (!treffer || treffer[0].disabled")).toBeGreaterThan(0); expect(nav.replace(navKlick, "")).not.toMatch(ARRET);
     for (const rel of [["modules", "dispoteam", "komm", "BlasenMenue.jsx"], ["modules", "chat", "components", "WaEmoji.jsx"]]) {
       const t = readFileSync(join(SRC, ...rel), "utf8");
       const dehors = t.slice(t.indexOf("const dehors = "), t.indexOf("document.addEventListener(\"pointerdown\", dehors"));   // l écouteur de pointeur seul (la touche Échap a le sien)

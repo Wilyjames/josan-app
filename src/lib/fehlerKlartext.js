@@ -92,7 +92,7 @@ const REGELN = [
   // Kollision (Compare-and-swap) und der Haltegrund « verweigert ».
   // 11.11. (P028-3) : auch « Kollision: <Schlüssel> » (sSet) und « Kollision (veraltet): <Schlüssel> » — kein Schlüsselname auf dem Bildschirm. Ein deutscher Satz nach « Kollision: » bleibt.
   [/^\s*kollision(?:\s*\(veraltet\))?(?::\s*\S+)?\s*$|version (mismatch|conflict)|\bconflict\b/i, () => KOLLISION_MELDUNG],
-  [kode("409"), () => KOLLISION_MELDUNG],
+  [kode("409", "PT409"), () => KOLLISION_MELDUNG],
   [kode("40001", "40P01"), () => BESCHAEFTIGT],
   [/deadlock detected|could not serialize access/i, () => BESCHAEFTIGT],
   [/^\s*verweigert\s*$/i, () => "Der Server hat diese Eingabe abgelehnt — sie wird nicht von allein gesendet."],

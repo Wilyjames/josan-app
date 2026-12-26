@@ -45,14 +45,21 @@ describe("② 08 — personne ne lit wochen_/schicht_bestaetigungen hors du miro
     expect(f).toEqual(ERLAUBT);
   });
   it("src/ (hors bancs) ne les cite que dans le registre des sources", () => {
-    const aus = [];
+    const aus = [], gelesen = [];
+    // 26.12.2026, jugé : le Planspiel direct NOMME ces tables dans ses listes de dépendances (« cette pièce est à refaire si … change ») et demande au
+    // serveur « vide ou fermée ? » (planspiel_lese_sicht_1223 : un nombre, aucune ligne). Il ne lit aucune confirmation : aucune requête sur la table.
+    const LISTEN = "src/modules/planspielFassung/direkt/", ABFRAGE = /(?:from\(\s*["'`]|\/rest\/v1\/)(?:wochen|schicht)_bestaetigungen\b/;
     const lauf = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       if (e.isDirectory()) { if (e.name !== "__tests__") lauf(p); continue; }
-      if (/\.(m?js|jsx|ts|tsx)$/.test(e.name) && /\b(wochen|schicht)_bestaetigungen\b/.test(fs.readFileSync(p, "utf8"))) aus.push(p);
+      if (/\.(m?js|jsx|ts|tsx)$/.test(e.name) && /\b(wochen|schicht)_bestaetigungen\b/.test(fs.readFileSync(p, "utf8"))) { (p.startsWith(LISTEN) ? gelesen : aus).push(p); }
     } };
     lauf("src");
     expect(aus.sort()).toEqual(["src/data/quellenRegister.js"]);
+    for (const p of gelesen) {
+      const t = fs.readFileSync(p, "utf8"); expect(ABFRAGE.test(t), `${p} : lit la table`).toBe(false);
+      for (const m of t.matchAll(/(.)\b(?:wochen|schicht)_bestaetigungen\b\\?(.)/g)) expect(`${m[1]}${m[2]}`, `${p} : autre chose qu'un nom dans une liste`).toMatch(p.endsWith("/rechte.js") ? /^ :$/ : /^(["'])\1$/);   // rechte.js : table → le mot qu'une personne lit
+    }
   });
 });
 // Lu le 13.11.2026 : le miroir (écrivain), sa parité, et une table de noms — aucun lecteur métier.

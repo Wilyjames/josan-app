@@ -10,6 +10,7 @@
 //  Rouge avant : la liste était refaite à chaque rendu.
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import NachrichtFeld from "../../maTeamB1/NachrichtFeld.jsx";   // 26.12 : das Schreibfeld der Fäden
 
 const rt = { hooks: [], i: 0 };
 vi.mock("react", async (orig) => {
@@ -37,7 +38,7 @@ function elemente(k, aus = []) {
 const roh = (palette = true) => { rt.i = 0; return AlleMitarbeiterKanal({ server, tt, anfang: antwort, palette }); };
 const rendern = (palette) => elemente(roh(palette));
 const liste = (baum) => baum.find((e) => e.props.className === "mx-msgs").props.children[0];
-const feld = (baum) => baum.find((e) => e.type === "input" && e.props["data-anker"] === "alle-text");
+const feld = (baum) => baum.find((e) => e.type === NachrichtFeld && e.props["data-anker"] === "alle-text");
 
 beforeEach(() => {
   rt.hooks = []; rt.i = 0; WELT.sprache = "de-DE";

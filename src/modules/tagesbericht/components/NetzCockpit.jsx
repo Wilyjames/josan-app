@@ -17,7 +17,7 @@
 //  Styles : jetons du thème en ligne + classes existantes (tb-knopf, tb-knopf-prim, tb-hinweis, tb-fehler, kf-chip) ;
 //  aucune feuille neuve. Aucun identifiant technique ni nom de personne dans le DOM du Cockpit (bancs).
 // ============================================================
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"; import AutopilotKarte from "./AutopilotKarte.jsx"; import KommAutopilotKarte from "./KommAutopilotKarte.jsx";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js"; import AutopilotKarte from "./AutopilotKarte.jsx"; import KommAutopilotKarte from "./KommAutopilotKarte.jsx";
 import { Zp, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx";   // HF4 : le repli expert (kit commun)
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
@@ -168,12 +168,12 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         .then((m) => setMessung(istFehler(m) ? null : m));
     }
   }, [eindeutig, an.netz, an.leitung, an.echt, an.steuerung, an.einstufung, an.automatik, an.messung, netzRepo, leitungRepo, steuerungRepo, einstufungRepo, automatikRepo, messungRepo]);
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^netz_|^tagesbericht_(netz|absagen|ablaeufe|funktion|personen|zuordnungen)/); useEffect(() => {
     if (start) return undefined;
     let lebt = true;
     Promise.resolve().then(() => (lebt ? laden() : null));
     return () => { lebt = false; };
-  }, [laden, start]);
+  }, [laden, start, tabRunde]);
 
   const [uhr] = useState(() => Date.now());   // l'heure du montage (rendu pur) ; `jetzt` (bancs) prime
   const heute = berlinTag(new Date(jetzt !== null && Number.isFinite(Number(jetzt)) ? Number(jetzt) : uhr));

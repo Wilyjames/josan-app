@@ -5,7 +5,7 @@
 //  Lectures : les deux RPC de lecture EXISTANTES (zwilling_katalog_lesen, zwilling_autonomie_lesen) ; le client serveur est injecté par V2Selbst.jsx.
 //  Aucune écriture, aucun identifiant à l'écran. Lecture ratée → « nicht gelesen », jamais 0. Aucune classe nouvelle.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { useTabellenRunde } from "../../../../lib/useTabellenRunde.js";
 import { tt } from "../../../../i18n.js";
 import { V2Stil } from "../Teile.jsx";
 import { vergleichLesen } from "./katalogVergleich.js";
@@ -47,13 +47,13 @@ export function VergleichAnsicht({ v }) {
 
 function Inhalt({ porten, rpc }) {
   const [P] = useState(() => porten || echtePorten(rpc));
-  const [roh, setRoh] = useState(null);
+  const [roh, setRoh] = useState(null); const tabRunde = useTabellenRunde(/^zwilling_(katalog|autonomie)$/);
   useEffect(() => {
     let lebt = true;
     const lies = (f) => { try { return Promise.resolve(typeof f === "function" ? f() : null).then((r) => r, () => ({ fehler: true })); } catch { return Promise.resolve({ fehler: true }); } };
     Promise.all([lies(P.katalog), lies(P.autonomie)]).then(([k, a]) => { if (lebt) setRoh({ k, a }); });
     return () => { lebt = false; };
-  }, [P]);
+  }, [P, tabRunde]);
   const v = useMemo(() => (roh ? vergleichLesen(roh.k, roh.a) : null), [roh]);
   return <VergleichAnsicht v={v} />;
 }

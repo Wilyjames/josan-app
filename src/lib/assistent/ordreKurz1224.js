@@ -33,7 +33,7 @@ const REGELN = [
   [[`(?:schick\\w*|schreib\\w*|mach\\w*)\\s+(?:eine\\s+)?mahnung\\s+(?:an|für)\\s+(?<x>.+)`, `mahnung\\s+(?:an|für)\\s+(?<x>.+?)(?:\\s+schicken)?`], (g) => `Mach eine Mahnung für ${g.x}`],
   [[`(?:neue\\s+)?aufgabe\\s+(?:für|an)\\s+(?<p>${P})\\s+(?<x>.+)`], (g) => `Lege eine Aufgabe für ${g.p} an: ${g.x[0].toUpperCase()}${g.x.slice(1)}`],
   // le lit
-  [[`(?<p>${P})\\s+(?:schläft|schlafen|schlaf|wohnt|pennt|zieht)\\s+(?<t>ab\\s+${TAG})\\s+(?:in|im)\\s+(?<x>.+)`, `(?<p>${P})\\s+(?:schläft|schlafen|schlaf|wohnt|pennt|zieht)\\s+(?:in|im)\\s+(?<x>.+?)\\s+(?<t>ab\\s+${TAG})`], (g) => `Buche ${g.p} in ${g.x}, ${g.t}, Ende offen`],
+  [[`(?<p>${P})\\s+(?:schläft|schlafen|schlaf|wohnt|pennt|zieht)\\s+(?<t>ab\\s+${TAG})\\s+(?:in|im)\\s+(?<x>[^,]+)(?:,.*)?`, `(?<p>${P})\\s+(?:schläft|schlafen|schlaf|wohnt|pennt|zieht)\\s+(?:in|im)\\s+(?<x>.+?)\\s+(?<t>ab\\s+${TAG})`], (g) => `Buche ${g.p} in ${g.x}, ${g.t}, Ende offen`],
   // rappeler
   [["erinner\\w*\\s+(?:alle[n]?\\s+)?(?:an\\s+)?(?:die\\s+|den\\s+)?tank\\s?(?:belege?|quittung(?:en)?|bons?)", "tank\\s?(?:belege?|quittung(?:en)?|bons?)\\s+(?:alle\\s+)?(?:erinnern|anfordern|einfordern)"], () => "Fordere die fehlenden Tankbelege an."],
   [["erinner\\w*\\s+(?:alle\\s+)?(?:an\\s+)?(?:die\\s+)?bestätigung(?:en)?", "bestätigung(?:en)?\\s+(?:alle\\s+)?erinnern"], () => "Erinnere alle, die noch nicht bestätigt haben."],
@@ -82,7 +82,7 @@ export function ordreKurz(roh, { woerter = null, drole = null, jetzt = new Date(
   if (FRAGE.test(q) || NEIN.test(q)) return null;
   const { text, karte } = pseudonymisieren(zusammen(q, woerter), woerter);
   // le prénom seul devient le nom entier quand une seule personne le porte
-  for (const [j, wort] of Object.entries(karte)) { const l = /^⟦P/u.test(j) ? woerter && woerter.personen : /^⟦B/u.test(j) ? woerter && woerter.baustellen : null, w = wort.toLowerCase(), da = [...new Set((l || []).filter((n) => String(n).toLowerCase() === w || String(n).toLowerCase().split(/[\s,/()]+/u).includes(w)))]; if (da.length === 1) karte[j] = da[0]; }
+  for (const [j, wort] of Object.entries(karte)) { if (new RegExp(`(?:^|\\s)(?:haus|pension|wohnung|hotel|firma|kunde)\\s+${wort.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu").test(q)) continue; /* A4 26.12 : « Haus Muster » wurde « Haus Max Muster » */ const l = /^⟦P/u.test(j) ? woerter && woerter.personen : /^⟦B/u.test(j) ? woerter && woerter.baustellen : null, w = wort.toLowerCase(), da = [...new Set((l || []).filter((n) => String(n).toLowerCase() === w || String(n).toLowerCase().split(/[\s,/()]+/u).includes(w)))]; if (da.length === 1) karte[j] = da[0]; }
   for (const [formen, bau] of GEBAUT) for (const re of formen) { const m = re.exec(text); if (!m) continue; const g = { ...m.groups }; g.t = g.t || g.t2; g.m = g.m || g.m2; const s = bau(g, { q, jetzt }), voll = (t) => zuruecksetzen(t, karte).replace(/(€) €/u, "$1"); if (s) return typeof s === "string" ? voll(s) : { frage: voll(s.frage), wahl: s.wahl.map(([t, x]) => [t, voll(x)]) }; }
   return null;
 }

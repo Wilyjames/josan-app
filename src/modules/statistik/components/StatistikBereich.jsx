@@ -10,6 +10,7 @@
 //    · statkosten  — Kostenmodell : Kosten propres (flexible) + remontées
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
+import { zielWunsch, zielWunschHoeren } from "../../../lib/navigation/zielWunsch1226.js";
 import { useOhneSatzServer } from "../lohnStand1224.js"; import { useFehltInKosten } from "../useFehltInKosten1224.js"; import { FINANZEN_AUSGABE } from "../kostenQuellen1224.js"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
 import { Fragment, useMemo, useState, useEffect, useRef } from "react"; import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js"; import { exportAnker, exportNehmen, exportSteht } from "../exportWunsch1225.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL, datevOhneKontoText, datevOhneKontoSatz } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
@@ -2055,9 +2056,11 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   const ks = useLeitstand();
   // S76, bord (3) : l'ecran s'ouvre sur la periode que cet onglet a choisie
   // la derniere fois — « Jahr » tant que personne n'a choisi.
-  const [periode, setPeriodeRoh] = useState(() => periodeLesen(tabSpeicher()));
+  const [periode, setPeriodeRoh] = useState(() => { const w = zielWunsch(view); return w && w.zeit ? w.zeit.periode : periodeLesen(tabSpeicher()); });
   const setPeriode = (p) => setPeriodeRoh(periodeSchreiben(tabSpeicher(), p));
-  const [anker, setAnker] = useState(() => exportAnker() || new Date());
+  const [anker, setAnker] = useState(() => { const w = zielWunsch(view); return exportAnker() || (w && w.zeit ? new Date(`${w.zeit.anker}T12:00:00`) : new Date()); });
+  // S2 26.12 : « Zur Quelle » von Wily, wenn der Schirm schon offen ist ; die gemerkte Wahl der Person bleibt unberührt
+  useEffect(() => zielWunschHoeren(() => { const w = zielWunsch(["rentab", "statkosten", "statzuord", "monat"]); if (w && w.zeit) { setPeriodeRoh(w.zeit.periode); setAnker(new Date(`${w.zeit.anker}T12:00:00`)); } }), []);
   const [sortBy, setSortBy] = useState("gewinn");
 
   const rentab = useRentabilitaet({

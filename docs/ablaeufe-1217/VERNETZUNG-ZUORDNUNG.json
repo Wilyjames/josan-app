@@ -20118,7 +20118,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/ln/hooks.js:1363",
+   "ref": "src/modules/ln/hooks.js:1364",
    "ablauf": null,
    "gestes": [
     "ln.lnAnfordern",
@@ -32022,7 +32022,7 @@
    "quelle": "D5",
    "id": "D5.S.selbst.lohnStufe1",
    "was": "Selbstständigkeit: Lohn immer Stufe 1 (im Client nur als Text, kein Bereich lohn wählbar).",
-   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:138",
+   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:139",
    "art": "stufe",
    "standard": 1,
    "paie": true,
@@ -41344,6 +41344,7 @@
   {
    "id": "inventur",
    "dateien": [
+    "src/lib/assistent/alltagWeg1226.js",
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",
@@ -41655,6 +41656,7 @@
     "src/lib/assistent/gesprochenMehr.js",
     "src/lib/assistent/gesprochenSieben1224.js",
     "src/lib/assistent/regeln/rest.js",
+    "src/lib/assistent/regeln/sprache.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/woerterbuch1224.js",
