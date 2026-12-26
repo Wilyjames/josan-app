@@ -5,7 +5,7 @@ import { aufteilungJeBaustelle, unterkunftStatus } from "../../../../../modules/
 import { istMedizinisch } from "../../../../../modules/verwaltung/logic.js";
 import { dispoProfile, siehtBueroPersonal } from "../../../../../modules/lohn/bueroPersonal.js";
 import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js";
-import { baustellenAdresse } from "../../../../baustellen-adresse.js";
+import { adresseVon } from "./adresse1226.js";
 import { bestaetigteFunktionen } from "../../../../funktionsliste.js";
 import { ficheLueckenListe } from "../../../../../modules/stammdaten/ficheLuecken.js"; import { vertragVon } from "../../../../vertrag.js";
 import { DROLE_LABEL } from "../../../../roles.js";
@@ -172,8 +172,7 @@ export const ALLTAG = {
       const buch = x.sd.baustellenAdr || {}, wo = x.f.baustelle || imSatz(x, Object.keys(buch));
       if (!wo && x.f.person) return { gemessen: false, recht: true, kopf: "Die private Adresse einer Person nenne ich hier nicht.", zeilen: [], grenze: "Sie steht in den Stammdaten.", ...(x.menu.includes("stamm") ? { ziel: STAMM } : {}) };
       if (!wo) return rueckfrage("Von welcher Baustelle?", einmal(schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 13) }).map((e) => e.baustelle)).sort((a, b) => a.localeCompare(b)));
-      const adr = baustellenAdresse(buch, wo), tp = einmal(schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 13) }).filter((e) => klein(e.baustelle) === klein(wo)).map((e) => e.tp));
-      return satz(adr ? `${wo}: ${adr}.` : `${wo}: Es ist keine Adresse eingetragen.`, tp.map((t) => ({ text: `Treffpunkt im Plan: ${t}`, ziel: PLAN })), { ziel: PLAN });
+      return adresseVon(x, wo);
     },
   },
   "plan-f15": {   // l'Ansprechpartner est écrit au jour de la Baustelle ; le client n'a pas de fiche de contact dans l'app, et la réponse le dit

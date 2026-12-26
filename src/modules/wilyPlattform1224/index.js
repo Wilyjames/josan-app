@@ -19,7 +19,7 @@ import { startAnsicht } from "../../lib/roles.js";
 import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
 import { fragenTuerLaden } from "../../lib/assistent/wissen/fragen/tuer.js";
 import { aufAkteur } from "../../lib/verlauf.js";
-import Warten from "./teile/Warten.jsx";
+import Warten from "./teile/Warten.jsx"; import { sofortLaden } from "./sofortTor1226.js";
 import { lichtRufen } from "./teile/lichtRuf.js";
 import { wilyPlattformAn, wilyStartseiteAn } from "./schalter.js";
 
@@ -30,7 +30,7 @@ const Plattform = faul(() => import("./Plattform.jsx"));
 /** Le cadre et le champ de Wily, ENSEMBLE : l'écran se pose une seule fois, entier (sinon : le cadre, puis le champ, puis un saut).
  *  Un téléchargement tombé ne retient rien : l'écran se monte quand même, et `faul` réessaie et dit ce qui manque. */
 let bereit = false, laeuft = null;
-const bereiten = (Feld) => (lichtRufen(), laeuft) || (laeuft = Promise.all([Plattform.vorladen(), Feld && Feld.vorladen ? Feld.vorladen() : null])
+const bereiten = (Feld) => (lichtRufen(), laeuft) || (laeuft = sofortLaden().then(() => Promise.all([Plattform.vorladen(), Feld && Feld.vorladen ? Feld.vorladen() : null]))
   .then(() => { bereit = true; }, () => { laeuft = null; }));
 
 /** Le champ est là ; pour RÉPONDRE, Wily lit encore son catalogue (0,36 Mo). Il passe devant les autres écrans du bureau (4 Mo) : à 400 kbit/s, il arrivait au milieu d'eux. */
@@ -59,7 +59,7 @@ function WilyAn({ Feld, ...props }) {
     sehen(); return () => clearTimeout(uhr);
   }, [da]);
   if (nurKurz) return null;
-  return da ? createElement(Plattform, { Feld, vorfeld: vorfeld.current, ...props }) : createElement(LadeWache, { kompakt: true }, createElement(Warten, { vorfeld: vorfeld.current }));
+  return da ? createElement(Plattform, { Feld, vorfeld: vorfeld.current, ...props }) : createElement(LadeWache, { kompakt: true }, createElement(Warten, { vorfeld: vorfeld.current, welt: props.welt, kontext: props.kontext, sprache: props.sprache }));
 }
 
 /** Le reste de l'app attend la première page (lib/nachDerLage.js) : elle est là, ou la personne est partie ailleurs → il part. Sans la plateforme, l'écran d'hier compte dès qu'il est monté. */

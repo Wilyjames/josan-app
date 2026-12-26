@@ -8,13 +8,15 @@
 //  26.12.2026 (A5, « l'app n'est pas utilisable ») : LE CHAMP PREND DÉJÀ LA QUESTION. Le cerveau de Wily pèse 2,4 Mo : à 400 kbit/s il arrive plus d'une minute après cette
 //  page. Le champ d'ici s'écrit et s'envoie tout de suite ; ce qu'il tient (`vorfeld`, index.js) passe au vrai champ quand il se pose : le texte, le curseur, l'envoi. Une
 //  question envoyée se corrige encore : elle n'est posée qu'une fois Wily là. Ici rien n'est compris, rien n'est répondu et rien n'est exécuté.
+//  josan:sofort_1226 : une question simple (qui travaille, qui manque, une adresse) a sa réponse ici, sous le champ, à la place des trois cartes (sofortStueck1226.js, chargé avant le
+//  cerveau) ; Wily la repose lui-même quand il arrive. Clé éteinte : rien n'est chargé, rien ne change.
 //  Aucun nombre. Ce fichier voyage avec la coque (index.js) : pas d'image, sa feuille est une petite chaîne, posée avec lui.
 //  Les mots « Wird geladen … » et la limite de dix secondes restent ceux de la maison (LadeWache).
 // ============================================================
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { useWurzelMarke } from "../../gemeinsam/wurzelMarke.js";
-import Marke from "./Marke.jsx";
+import Marke from "./Marke.jsx"; import { sofortLaden } from "../sofortTor1226.js";
 
 const FORM = `
 .wtoast{display:none}
@@ -47,16 +49,17 @@ const FORM = `
 .wpl-warten-blick>i{min-height:10.3125rem;border-radius:1.125rem}
 }`;
 
-/** `vorfeld` : { text, gesendet, fokus }, tenu par la porte — un simple objet, lu une fois quand le vrai champ se pose. */
-function Vorfeld({ vorfeld }) {
+/** `vorfeld` : { text, gesendet, fokus, frage }, tenu par la porte — un simple objet, lu une fois quand le vrai champ se pose. `antworten(satz)` : vrai si le petit morceau a répondu (`frage`), le champ est alors libre pour la suite. */
+function Vorfeld({ vorfeld, antworten }) {
   const [, neu] = useState(0), setze = (x) => { Object.assign(vorfeld, x); neu((n) => n + 1); };
-  const satz = vorfeld.text.trim(), senden = () => { if (satz) setze({ gesendet: true }); };
+  const satz = vorfeld.text.trim(), senden = () => { if (satz) setze(antworten(satz) ? { frage: satz, text: "", gesendet: false } : { gesendet: true }); };
+  useEffect(() => { if (vorfeld.gesendet && satz && antworten(satz)) setze({ frage: satz, text: "", gesendet: false }); });   // gesendet, bevor das kleine Stück da war : jetzt
   return (
     <div className="wpl-warten-feld">
       <input id="wily-vorfeld" data-anker="wily.vorfeld" value={vorfeld.text} placeholder={tt("Frag mich etwas …")} aria-label={tt("Frage an Wily")} autoComplete="off"
         onChange={(ev) => setze({ text: ev.target.value, gesendet: false })} onKeyDown={(ev) => { if (ev.key === "Enter" && !ev.nativeEvent.isComposing) senden(); }}
         onFocus={() => { vorfeld.fokus = true; }} onBlur={() => { vorfeld.fokus = false; }} />
-      <small role="status" data-anker="wily.vorfeld-stand">{tt(vorfeld.gesendet ? "Deine Frage ist notiert. Wily antwortet, sobald er da ist." : "Wird geladen …")}</small>
+      <small role="status" data-anker="wily.vorfeld-stand">{tt(vorfeld.gesendet ? "Deine Frage ist notiert. Wily antwortet, sobald er da ist." : vorfeld.frage ? "Wily wird weiter geladen. Fragen zu Plan, Abwesenheit und Adressen beantwortet er schon." : "Wird geladen …")}</small>
       <button type="button" data-anker="wily.vorfeld-fragen" disabled={!satz || vorfeld.gesendet} aria-label={tt("Fragen")} onClick={senden}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" /></svg>
       </button>
@@ -64,15 +67,17 @@ function Vorfeld({ vorfeld }) {
   );
 }
 
-export default function Warten({ vorfeld = null }) {
-  const wartet = useWurzelMarke("data-wpl-wartet", null, ".content");
+export default function Warten({ vorfeld = null, welt = null, kontext = null, sprache = "de" }) {
+  const wartet = useWurzelMarke("data-wpl-wartet", null, ".content"), [S, setS] = useState(null), [frage, setFrage] = useState(null);
+  useEffect(() => { let lebt = true; if (vorfeld && sprache === "de") sofortLaden().then((m) => { if (lebt && m) setS(() => m); }); return () => { lebt = false; }; }, [vorfeld, sprache]);
+  const lies = (satz) => (S && welt ? S.antwortAus(satz, { welt, kontext }) : null), antworten = (satz) => { const da = !!lies(satz); if (da) setFrage(satz); return da; }, a = frage ? lies(frage) : null;   // bei jedem Bild neu gelesen : ändert sich der Plan, ändert sich die Antwort
   return (
     <div className="wpl-warten" ref={wartet} aria-busy="true" data-anker="wily.warten">
       <style>{FORM}</style>
       <div className="wpl-warten-leiste" aria-hidden="true"><Marke /><span>Wily</span></div>
       <div className="wpl-warten-nacht" aria-hidden="true" />
-      {vorfeld ? <Vorfeld vorfeld={vorfeld} /> : <div className="wpl-warten-feld" role="status">{tt("Wird geladen …")}</div>}
-      <div className="wpl-warten-blick" aria-hidden="true"><i /><i /><i /></div>
+      {vorfeld ? <Vorfeld vorfeld={vorfeld} antworten={antworten} /> : <div className="wpl-warten-feld" role="status">{tt("Wird geladen …")}</div>}
+      {a ? <S.Antwort frage={frage} a={a} /> : <div className="wpl-warten-blick" aria-hidden="true"><i /><i /><i /></div>}
     </div>
   );
 }

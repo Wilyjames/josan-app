@@ -3,7 +3,7 @@
 //  Es zählt der PLAN (dieselbe Regel wie auf dem Schirm : geplanteSchicht) ; ob jemand wirklich da war, sagt die Vor-Ort-Meldung, nicht dieser Leser.
 //  Eine Woche ohne Plan ist nicht « keine Schicht ». Gleichstand wird gesagt, nie einer herausgegriffen. PUR.
 // ============================================================
-import { deutscheFeiertage, netMinutes } from "../../../../lohn.js"; import { funktionsCode, funktionsLabel } from "../../../../funktionen.js"; import { dayDate } from "../../../../dates.js"; import { gleicherName } from "../../../../format.js"; import { istNachtEinsatz, planLesen, planFiltern, planUm, planFahrzeuge } from "../../../../planung/planLeser1225.js"; import { nachtPosten } from "./planung.js"; import { planFrage, planRechnung, nurWerte, kwVon } from "../../../planFrage1225.js";
+import { deutscheFeiertage, netMinutes } from "../../../../lohn.js"; import { funktionsCode, funktionsLabel } from "../../../../funktionen.js"; import { dayDate } from "../../../../dates.js"; import { gleicherName } from "../../../../format.js"; import { istNachtEinsatz, planLesen, planFiltern, planUm, planFahrzeuge } from "../../../../planung/planLeser1225.js"; import { nachtPosten } from "./abwesend1226.js"; import { planFrage, planRechnung, nurWerte, kwVon } from "../../../planFrage1225.js";
 import { satz, zahlWort, zahl, schichtenIn, wochenIn, montagVon, tagWort, datum, uhr, txt, liste, einmal, plusTage, ohnePlan, zeitraum, rueckfrage, nichtGelesen, siehtNicht, offenePostenMit, inZeit, beruehrt, lebt } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, MARKE = /^⇢(plan-f(?:5\d|6\d|7[0-2]))\s+/u, ALLES = { von: "2000-01-01", bis: "2099-12-31" };

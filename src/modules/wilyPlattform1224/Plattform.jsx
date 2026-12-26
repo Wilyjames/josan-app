@@ -29,7 +29,7 @@ const VOR_DEM_FELD = new Set(["smart", "auftraege"]), FREMD = "eigen";
 
 export default function Plattform({ Feld, vorfeld = null, ...props }) {
   /* écrit pendant l'attente (teile/Warten.jsx) : une question envoyée se pose comme un Brief ; une phrase commencée reste dans le champ, le curseur aussi */
-  const [vor] = useState(() => (vorfeld ? { ...vorfeld } : null)), [brief] = useState(() => briefLesen() || (vor && vor.gesendet && vor.text.trim() ? { text: vor.text.trim() } : null)), [z, sag] = useReducer(schritt, props.startText, (text) => anfang(text, zuletzt, brief));
+  const [vor] = useState(() => (vorfeld ? { ...vorfeld } : null)), [brief] = useState(() => briefLesen() || (vor && vor.gesendet && vor.text.trim() ? { text: vor.text.trim() } : vor && vor.frage ? { text: vor.frage } : null)), [z, sag] = useReducer(schritt, props.startText, (text) => anfang(text, zuletzt, brief));
   useLayoutEffect(() => plattformMelden(), []);
   useEffect(() => { briefWeg(); }, []);
   useEffect(() => { zuletzt = z.reiter; }, [z.reiter]);
@@ -49,7 +49,7 @@ export default function Plattform({ Feld, vorfeld = null, ...props }) {
   const ctx = ctxBauen({ props, reiter: z.reiter, letzteAntwort: z.antwort,
     setReiter: (id) => { if (id === "stadt") stadtTuer(ctx); else onReiter(id); },
     stellen: (satz, { entwurfId = null } = {}) => sag({ art: "frage", satz, entwurfId }) });
-  const feld = <Feld key="wily" {...props} startText={brief ? "" : props.startText || (vor ? vor.text : "")} gross ohneKopf ohneReiter ohneKi reiter={z.reiter === "auftraege" ? FREMD : z.reiter} onReiter={onReiter} startFrage={z.frage} onAntwort={onAntwort} />;
+  const feld = <Feld key="wily" {...props} startText={brief ? (vor && vor.frage && !vor.gesendet ? vor.text : "") : props.startText || (vor ? vor.text : "")} gross ohneKopf ohneReiter ohneKi reiter={z.reiter === "auftraege" ? FREMD : z.reiter} onReiter={onReiter} startFrage={z.frage} onAntwort={onAntwort} />;
   const inhalt = <Inhalt key="inhalt" {...ctx} />;
   return (
     <div className="wpl" data-wpl={z.reiter}>
