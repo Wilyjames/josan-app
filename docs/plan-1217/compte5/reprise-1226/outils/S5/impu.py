@@ -13,7 +13,9 @@ def eins(a,b):
         elif x not in out: out.append(x); ix.setdefault(k,len(out)-1)
     return " ".join(out)+"\n"
 p=sys.argv[1];t=open(p).read()
+def rein(s): return not re.sub(r'import\s+.*?;(?:[ \t]*/\*.*?\*/)?','',re.sub(r'(?<!:)//.*','',s)).strip()
 def f(m):
+    if not (rein(m[1]) and rein(m[2])): return m[0]
     a,b=m[1],m[2]; k=[re.findall(r'(?<!:)//.*',x) for x in (a,b)]
     if a.count('\n')==b.count('\n')==1 and k[0] and k[0]==k[1] and len(k[0])==1: return eins(a.replace(k[0][0],''),b.replace(k[0][0],'')).rstrip('\n')+'   '+k[0][0]+'\n'
     if all(re.sub(r'\s*//.*','',l).strip().startswith("import") for l in (a+b).splitlines() if l.strip()) and "//" not in re.sub(r'https?://','',a+b): return eins(a,b)
