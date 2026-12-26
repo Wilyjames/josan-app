@@ -1,0 +1,40 @@
+einsatzleiter|Wer ist am Montag in Musterstadt? >> wer davon ist Fahrer? >> schick ihm die Adresse
+einsatzleiter|Welche Schichten sind noch offen? >> für wann ist die erste? >> besetz die mit Kira
+einsatzleiter|Dario kommt am Mittwoch zurück >> wo kann ich ihn einsetzen? >> pack ihn nach Beispielhausen
+einsatzleiter|Wie viele Stunden hat Alba diese Woche? >> und nächste? >> das ist zu viel, nimm sie Freitag raus
+einsatzleiter|Tausche Bruno und Falk am Mittwoch >> nur für einen Tag >> [Ja, ausführen]
+einsatzleiter|Wer war gestern nicht da? >> hat er sich gemeldet? >> trag ihn krank ein
+einsatzleiter|Zeig mir die Woche von Sverre >> hat er da einen Tag frei? >> gib ihm den Freitag auch
+einsatzleiter|Schreib Alba sie soll ihren Ausweis mitbringen >> und die Warnweste >> [Ja, ausführen]
+chefin|Wie viele Schichten laufen heute? >> und wie viele letzten Samstag? >> warum heute so wenig?
+chefin|Welcher Kunde zahlt am schlechtesten? >> wie viel ist da offen? >> ruf da mal an
+chefin|Was steht diese Woche noch an? >> was davon ist wichtig? >> schieb das auf Montag
+chefin|Hat Enno heute gearbeitet? >> wie lange? >> und was hat das gekostet?
+chefin|Gib mir eine Übersicht über Testdorf >> wer leitet das? >> wann ist da Schluss?
+chefin|Wer darf Urlaub genehmigen? >> darf das Gesa auch? >> gib ihr das Recht
+teamleiter|Wann ist morgen Feierabend? >> und am Montag? >> sag dem Team Bescheid
+teamleiter|Mein Bus springt nicht an >> die Batterie glaube ich >> was soll ich machen?
+teamleiter|Trag für Ida heute 7 Stunden ein >> und für Jaro 8 >> [Ja, ausführen]
+lohn|Wer hat noch keinen Stundensatz? >> trag für alle 15 Euro ein >> außer Hanno
+lohn|Wie viele Nächte hatte Arvid im November? >> stimmt der Zuschlag? >> zeig mir das genau
+lohn|Wann werden die Löhne überwiesen? >> ist alles vorbereitet? >> wer fehlt noch?
+verwaltung|Welche Mitarbeiter haben keinen Vertrag? >> mach einen für Oda >> unbefristet
+verwaltung|Lasse zieht um >> neue Adresse ist Musterweg 12 in Frankfurt >> ab Februar
+verwaltung|Wessen Schein ist abgelaufen? >> wie lange schon? >> plan den nicht mehr ein
+fuhrpark|Welche Autos stehen in der Werkstatt? >> was haben die? >> wann sind die fertig?
+fuhrpark|Bring Kombi 3 am Montag in die Werkstatt >> doch lieber Dienstag >> der Fahrer soll es wissen
+fuhrpark|Wer hatte Kleinwagen 8 zuletzt? >> hat er ihn sauber zurückgegeben? >> gib ihn Oda
+material|Wie viele Absperrgitter haben wir im Lager? >> reicht das für Montag? >> bestell sonst nach
+material|Bruno braucht eine Handlampe >> gib ihm die >> [Ja, ausführen]
+unterkunft|Wer zieht diese Woche aus? >> und wer kommt? >> passt das mit den Betten?
+unterkunft|Buch Kira ab Montag in die Pension Probe >> für zwei Wochen >> [Ja, ausführen] >> doch nicht, mach das weg
+fahrgemeinschaft|Kira hat kein Auto >> wer kann sie mitnehmen? >> frag den
+lnb|Wie viele Nachweise sind schon beim Kunden? >> welcher Kunde? >> wann gingen die raus?
+qm|Wie viele Abweichungen sind offen? >> die in Probeheim, was ist das? >> mach da eine Maßnahme draus
+projektmanager|Leg ein neues Projekt an >> Übung Fünf >> Kunde Zwei >> [Ja, ausführen]
+projektmanager|Welches Projekt läuft am schlechtesten? >> warum? >> wer ist der Kunde?
+statistiker|Wie hoch ist die Krankenquote? >> und letztes Jahr? >> welche Abteilung am meisten?
+kraftstoff|Genehmige die Tankanfrage von Enno >> die von Musterstadt >> [Ja, ausführen]
+master|Wie viele Konten gibt es? >> wie viele davon sind aktiv? >> lösch die alten
+lohn|Bestätige die Stunden von Joris >> alle vom Dezember >> [Ja, ausführen]
+chefin|Plan mal einen Tag ohne Arvid >> am Montag >> wer springt ein?

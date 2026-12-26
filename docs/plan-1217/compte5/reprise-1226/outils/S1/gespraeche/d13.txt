@@ -1,0 +1,40 @@
+einsatzleiter|Wo arbeitet Falk am Montag? >> mit wem? >> tausch ihn gegen Oda
+einsatzleiter|Was ist in Modellingen am Dienstag geplant? >> von wann bis wann? >> mach daraus eine Nachtschicht
+einsatzleiter|Wer hat am Mittwoch frei? >> schick die drei ersten nach Testdorf >> [Ja, ausführen]
+einsatzleiter|Fehlt am Montag noch jemand? >> warum nicht? >> und in der Woche drauf?
+einsatzleiter|Arvid will am Freitag nicht nachts arbeiten >> wer könnte tauschen? >> frag den ersten
+einsatzleiter|Schick den Plan raus >> nur für Musterstadt >> stopp, doch für alle
+einsatzleiter|Lösch die Schicht in Probeheim am Mittwoch >> wer ist davon betroffen? >> sag denen ab
+einsatzleiter|Wie sind die Zusagen? >> wer hat abgesagt? >> ruf den an
+chefin|Lohnt sich Musterstadt? >> warum weißt du das nicht? >> was brauchst du dafür?
+chefin|Wie viele Leute waren letzte Woche draußen? >> wo überall? >> wer war am meisten im Einsatz?
+chefin|Stell zwei neue Leute ein >> ab März >> einer mit SAS
+chefin|Wer ist heute krank? >> seit wann schon? >> wie oft war der dieses Jahr krank?
+chefin|Was haben wir im Dezember noch vor? >> und im Januar? >> schaffen wir das mit den Leuten?
+chefin|Genehmige den Urlaub von Ida >> welchen Zeitraum? >> [Ja, ausführen]
+teamleiter|Melde die Baustelle fertig >> Übungstal >> ohne Mängel
+teamleiter|Ida ist heute nicht gekommen >> sie geht auch nicht ans Telefon >> gib das weiter
+teamleiter|Schick die Stunden von gestern >> acht für alle >> Jaro nur sechs
+lohn|Zeig mir die Abrechnung von Linus >> was ist da abgezogen? >> stimmt das?
+lohn|Wer bekommt keine Zuschläge? >> warum Oda nicht? >> zahl ihr die nach
+lohn|Gib Dario 200 Euro Vorschuss >> zieh das im Februar ab >> [Ja, ausführen]
+verwaltung|Ist Piet noch bei uns? >> seit wann ist er da? >> wann läuft sein Vertrag aus?
+verwaltung|Ändere die Nummer von Lasse auf 0170 5556677 >> ne, am Ende 78 >> [Ja, ausführen]
+verwaltung|Leg Gesa einen neuen Schein ab >> Erste Hilfe >> gültig bis Dezember 2028
+fuhrpark|Wie viele Kilometer hat Kombi 4? >> trag 45000 ein >> [Ja, ausführen]
+fuhrpark|Welche Autos müssen bald zum TÜV? >> welches zuerst? >> mach für das einen Termin am 7. Januar
+fuhrpark|Wer hat den Schlüssel von Bus 6? >> seit wann hat er den? >> er soll ihn heute abgeben
+material|Schick 10 Absperrbaken nach Testdorf >> am Montag >> 5 reichen auch >> [Ja, ausführen]
+material|Linus hat seine Warnweste verloren >> gib ihm eine neue >> Größe L
+unterkunft|Ist in der Wohnung Modell noch was frei? >> wer wohnt da? >> setz Hanno mit rein
+unterkunft|Die Heizung in der Pension Probe geht nicht >> seit gestern >> sag dem Vermieter Bescheid
+fahrgemeinschaft|Wer fährt am Dienstag nach Testdorf? >> wann geht es los? >> eine halbe Stunde früher
+lnb|Ist der Nachweis von Musterstadt vom Montag da? >> ist er unterschrieben? >> dann nimm ihn an
+lnb|Welche Nachweise hat Linus noch nicht abgegeben? >> wie viele sind das? >> gib ihm bis Montag Zeit
+qm|In Testdorf fehlt ein Schild >> mach da eine Abweichung draus >> Frist eine Woche
+projektmanager|Wie viel Budget ist bei Übung Eins noch da? >> reicht das bis zum Ende? >> und bei Übung Drei?
+statistiker|Welcher Monat war am stärksten? >> und der schwächste? >> woran lag das?
+kraftstoff|Hat Enno heute getankt? >> wie viel hat das gekostet? >> gib es frei
+master|Welche Konten sind gesperrt? >> warum? >> entsperr das von Oda
+einsatzleiter|Kann Kira am Montag arbeiten? >> auch nachts? >> dann nimm sie für Probeheim
+chefin|Schreib allen dass am 6. Januar Feiertag ist >> nur den Teamleitern >> [Ja, ausführen]

@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/665446396190/scratchpad; cd $S/wm; cp $S/lz.js src/__tests__/wily-plan-1224/zz.test.js; npx vitest run src/__tests__/wily-plan-1224/zz.test.js 2>&1 | grep -E "Error|failed"; rm src/__tests__/wily-plan-1224/zz.test.js; cat $S/lz.aus

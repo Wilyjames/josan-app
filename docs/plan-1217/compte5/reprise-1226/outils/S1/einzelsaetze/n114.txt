@@ -1,0 +1,107 @@
+einsatzleiter|Tausch Alba und Cleo am Montag
+einsatzleiter|Wer könnte am Sonntag einspringen?
+einsatzleiter|Linus will nächste Woche nur Frühschicht
+einsatzleiter|Für Musterstadt brauch ich ab Montag jeden Tag einen mehr
+einsatzleiter|Hat Beispielhausen am Silvester überhaupt jemanden?
+einsatzleiter|Wer hat die letzten zwei Wochen kein freies Wochenende gehabt?
+einsatzleiter|Mach Testdorf am 30. zu, der Kunde hat abgesagt
+einsatzleiter|Wo ist Gesa am Mittwoch?
+einsatzleiter|Schreib allen von Musterstadt dass wir eine halbe Stunde früher anfangen
+einsatzleiter|Wieviel Mann stehen am Dienstag nachts draußen?
+teamleiter|Falk hat keine Sicherheitsschuhe dabei
+teamleiter|Wir sind fertig, kann ich die Leute heimschicken?
+teamleiter|Der Bagger blockiert unser Gleis
+teamleiter|Trag bei Elif zwei Stunden mehr ein
+teamleiter|Wer kommt morgen alles zu mir?
+teamleiter|Der Kunde will nicht unterschreiben
+teamleiter|Wo krieg ich hier den Schlüssel fürs Tor?
+teamleiter|Schick mir die Adresse von morgen
+teamleiter|Arvid ist einfach gegangen
+chefin|Was haben wir diese Woche verdient?
+chefin|Welche Baustelle macht Ärger?
+chefin|Wer ist gerade alles krank?
+chefin|Schreib Kunde Zwei dass die Rechnung kommt
+chefin|Wieviele Leute hatten wir letztes Jahr?
+chefin|Lohnt sich Übung Drei noch?
+chefin|Sag der Lohnbuchhaltung sie soll auf mich warten
+chefin|Wer hat noch Urlaub vom letzten Jahr?
+chefin|Stell Hanno ab Februar ein
+chefin|Was hat Joris uns dieses Jahr gekostet?
+lohn|Wie viele Stunden hat Gesa im November?
+lohn|Trag Oda zwei Überstunden für Montag ein
+lohn|Wer hat Heiligabend gearbeitet?
+lohn|Bruno sagt sein Lohn ist zu wenig
+lohn|Arvid bekommt ab Januar 17 Euro die Stunde
+lohn|Welche Stunden sind noch nicht freigegeben?
+lohn|Mach die Abrechnung für Falk fertig
+lohn|Wem haben wir zu viel gezahlt?
+lohn|Zahl Cleo 200 Euro Vorschuss
+verwaltung|Welche Verträge laufen dieses Frühjahr aus?
+verwaltung|Kira hat eine neue Handynummer, 0170 5554433
+verwaltung|Leg einen neuen Mitarbeiter an, Tom Probefall
+verwaltung|Bei wem läuft der Führerschein ab?
+verwaltung|Elif war gestern beim Erste-Hilfe-Kurs
+verwaltung|Schick Piet seinen Vertrag nochmal
+verwaltung|Oda hört Ende Januar auf
+verwaltung|Wer hat im Januar Geburtstag?
+verwaltung|Wieviele Tage war Dario dieses Jahr krank?
+fuhrpark|Welches Auto steht nur rum?
+fuhrpark|Nimm Enno den Kastenwagen 1 weg
+fuhrpark|Bus 5 hat hinten eine Beule
+fuhrpark|Wann muss der Kombi 3 zur Inspektion?
+fuhrpark|Wer hatte am Dienstag den Bus 6?
+fuhrpark|Der Kleinwagen 7 bleibt bis Freitag in der Werkstatt
+fuhrpark|Was hat uns der Kastenwagen 2 dieses Jahr gekostet?
+fuhrpark|Gib Romy ein Auto für morgen
+fahrgemeinschaft|Wer fährt am Montag nach Musterstadt?
+fahrgemeinschaft|Silas will bei Enno mitfahren
+fahrgemeinschaft|Die Fahrer sollen am Dienstag eine halbe Stunde früher los
+fahrgemeinschaft|Hat jeder für Montag einen Platz im Auto?
+fahrgemeinschaft|Quinn wohnt bei Falk um die Ecke, können die zusammen fahren?
+fahrgemeinschaft|Wo treffen sich die Leute für Probeheim?
+material|Lampen sind alle
+material|Cleo hat ihre Weste nie zurückgebracht
+material|Bestell 30 Paar Handschuhe
+material|Wieviele Warnleuchten sind in Beispielhausen?
+material|Das Rottenwarngerät von Probeheim ist kaputt
+material|Wer braucht morgen noch was von mir?
+material|Zähl die Absperrgitter neu, es sind 45
+unterkunft|Wo schläft Arvid diese Woche?
+unterkunft|Kira kommt am Sonntag schon an
+unterkunft|Die Heizung in der Pension Probe geht nicht
+unterkunft|Welches Zimmer ist am billigsten?
+unterkunft|Alle aus Probeheim sollen ins Haus Übungsblick
+unterkunft|Wann läuft der Vertrag für die Wohnung Modell aus?
+unterkunft|Hat die Pension Probe schon die Rechnung geschickt?
+lnb|Wieviele Zettel fehlen mir noch von letzter Woche?
+lnb|Beispielhausen vom Montag ist unterschrieben
+lnb|Schick alle Nachweise vom Dezember an Kunde Eins
+lnb|Bei Testdorf steht der falsche Name drauf
+lnb|Welcher Teamleiter schickt seine Zettel immer zu spät?
+lnb|Kann ich die KW 50 abrechnen?
+qm|Wann war ich das letzte Mal in Modellingen kontrollieren?
+qm|Bei Probeheim fehlt die Beschilderung
+qm|Wer muss noch zur Unterweisung?
+qm|Setz die Maßnahme von Ida auf erledigt
+qm|Mach für nächsten Mittwoch eine Kontrolle in Testdorf
+qm|Welche Baustelle ist am schlechtesten?
+projektmanager|Kunde Zwei hat das Angebot angenommen
+projektmanager|Wieviel Budget ist bei Übung Eins noch da?
+projektmanager|Leg ein neues Projekt für Kunde Drei an
+projektmanager|Wann fangen wir bei Übung Zwei an?
+projektmanager|Schreib einen Nachtrag für Übung Eins, 20 Stunden mehr
+projektmanager|Welche Aufträge hängen gerade?
+statistiker|Wer hat dieses Jahr die meisten Stunden?
+statistiker|Zeig mir die Krankheitstage pro Monat
+statistiker|War November besser als Oktober?
+statistiker|Wieviel Prozent der Schichten waren Nachtschichten?
+statistiker|Welcher Kunde ist am größten?
+master|Sperr das Konto von Piet
+master|Läuft das Backup?
+master|Setz das Passwort von Oda zurück
+master|Wer kann alles den Plan ändern?
+master|Warum krieg ich keine Benachrichtigungen?
+kraftstoff|Wer hat gestern getankt?
+kraftstoff|Genehmige Enno die 70 Euro
+kraftstoff|Der Beleg von Falk ist unleserlich
+kraftstoff|Was hat uns der Diesel im November gekostet?

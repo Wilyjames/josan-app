@@ -1,0 +1,2436 @@
+statistiker|Wie viele Stunden mehr als letzten Monat haben wir gemacht?
+statistiker|Vergleich mal die Stunden von Oktober und November.
+statistiker|Stunden Kunde Zwei gegen Kunde Drei
+statistiker|Wer hat dieses Jahr die meisten Stunden gemacht?
+statistiker|Wie viele Stunden waren es im Schnitt pro Mann?
+statistiker|Welche Baustelle hatte die wenigsten Stunden?
+statistiker|Was ist noch zu kassieren?
+statistiker|Wie viel Geld steht noch aus?
+statistiker|Ist die Marge besser geworden?
+statistiker|Wie viele Leute hatten wir im Schnitt pro Tag draußen?
+kraftstoff|Gibt es doppelte Tankbelege?
+kraftstoff|Hat jemand denselben Bon zweimal eingereicht?
+kraftstoff|Was kostet uns der Liter im Schnitt?
+kraftstoff|Wo war der Diesel am teuersten?
+kraftstoff|Wie viele Kilometer ist der Bus 6 diesen Monat gefahren?
+kraftstoff|Welches Auto schluckt am meisten?
+kraftstoff|Wer hat diese Woche noch keinen Beleg geschickt?
+kraftstoff|Wie viel hat Kombi 4 im Dezember verbraucht?
+kraftstoff|Ist die Tankung von Linus schon bezahlt?
+kraftstoff|Was haben wir letzte Woche für Sprit ausgegeben?
+lohn|Ist der Lohn von Enno schon bezahlt?
+lohn|Hat Cleo ihr Geld bekommen?
+lohn|Sind die Vorschüsse vom Dezember überwiesen?
+lohn|Wie viele Stunden hat Bruno im Dezember?
+lohn|Was fehlt noch für den Dezember-Abschluss?
+lohn|Wer hat noch keine Ist-Zeiten für letzte Woche?
+lohn|Wann hat Elif zuletzt mehr Lohn bekommen?
+lohn|Seit wann ist Dario bei uns?
+lohn|Wie viele Nachtstunden hatte Sverre im November?
+lohn|Wer arbeitet am 25. und 26.?
+lohn|Wie viele Leute haben wir gerade?
+lnb|Ist die Rechnung für Kunde Zwei schon raus?
+lnb|Hat Kunde Drei bezahlt?
+lnb|Welche Rechnungen sind über 30 Tage offen?
+lnb|Wie viel Skonto hat Kunde Zwei?
+lnb|Was haben wir im November in Rechnung gestellt?
+lnb|Wie viele Stunden stehen auf dem LN von Musterstadt für KW 50?
+lnb|Kann ich Musterstadt abrechnen?
+lnb|Für welche Schichten fehlt noch der Nachweis?
+lnb|Wer hat den letzten LN unterschrieben?
+fuhrpark|Wie viele Kilometer hat Bus 5 runter?
+fuhrpark|Was kostet uns der Kombi 4 im Monat?
+fuhrpark|Wann muss Kombi 3 zum TÜV?
+fuhrpark|Wer hatte Bus 6 am Montag?
+fuhrpark|Ist Kombi 4 gerade vergeben?
+fuhrpark|Welches Fahrzeug steht nur rum?
+fuhrpark|Wo ist der Verbandkasten abgelaufen?
+fuhrpark|Wie viele Autos haben wir?
+fuhrpark|Bekommt der Bus 5 noch Winterreifen?
+material|Was ist unser Lager wert?
+material|Wann war die letzte Inventur?
+material|Welche Bestellung kommt diese Woche?
+material|Ist die Lieferung mit den Baken schon da?
+material|Wie viele Handlampen sind reserviert?
+material|Was müssen wir nachbestellen?
+material|Welches Mietgerät geht diese Woche zurück?
+material|Was hat Linus alles an Material?
+unterkunft|Welcher Vertrag läuft Ende Dezember aus?
+unterkunft|Bis wann kann ich Haus Übungsblick kostenlos stornieren?
+unterkunft|Welche Kündigungsfrist hat die Wohnung Modell?
+unterkunft|Wer schläft heute im Haus Übungsblick?
+unterkunft|Was kostet die Nacht in der Wohnung Modell?
+unterkunft|Ist die Miete für Januar bezahlt?
+unterkunft|Wer zieht am Montag aus?
+projektmanager|Wie viele Stunden sind bei Übung Eins schon weg?
+projektmanager|Liegt Projekt Übung Zwei im Budget?
+projektmanager|Hat der Kunde den Nachtrag angenommen?
+projektmanager|Wann hört Übung Drei auf?
+projektmanager|Haben wir genug Leute für Übung Eins im Januar?
+projektmanager|Ist Übung Eins schon bezahlt?
+projektmanager|Welche Projekte starten im Januar?
+fahrgemeinschaft|Wer fährt am Montag nach Probeheim?
+fahrgemeinschaft|Wer hat noch keinen Platz im Auto?
+fahrgemeinschaft|Wann fahren die nach Musterstadt los?
+fahrgemeinschaft|Wie weit ist es nach Beispielhausen?
+fahrgemeinschaft|Wer kann heute und morgen fahren?
+fahrgemeinschaft|Sitzen in einem Auto zu viele Leute?
+qm|Wie viele Abweichungen sind diesen Monat dazugekommen?
+qm|Wer kümmert sich um die Maßnahme in Musterstadt?
+qm|Welche Maßnahme ist zu spät dran?
+qm|Wann ist das nächste Audit?
+qm|Hatten wir im Dezember einen Unfall?
+qm|Wer hat die Unterweisung noch offen?
+qm|Welche Reklamation wartet am längsten?
+verwaltung|Wessen Vertrag läuft bald aus?
+verwaltung|Wer hat im Januar Geburtstag?
+verwaltung|Wie viele Mitarbeiter sprechen Polnisch?
+verwaltung|Notfallkontakt von Enno?
+verwaltung|Wann ist Gesa eingetreten?
+verwaltung|Wer ist morgen krank?
+verwaltung|Wie viele Urlaubsanträge liegen noch?
+verwaltung|Wer hat Resturlaub, der verfällt?
+verwaltung|Welche Krankmeldung hat noch kein Attest?
+verwaltung|Wie viele Leute arbeiten bei uns?
+einsatzleiter|Wer ist am Montag in Probeheim?
+einsatzleiter|Wie viele sind heute Nacht in Probeheim?
+einsatzleiter|Wer hat am Wochenende frei?
+einsatzleiter|Was fehlt uns noch für Montag?
+einsatzleiter|Wer hat morgen noch nicht zugesagt?
+einsatzleiter|Wo brauchen wir im Januar noch Leute?
+einsatzleiter|Wer war gestern in Testdorf?
+einsatzleiter|Welche Schicht wurde heute geändert?
+teamleiter|Was steht heute an?
+teamleiter|Welche Bestellung muss ich freigeben?
+teamleiter|Wie läuft es in Musterstadt?
+teamleiter|Welche Aufgaben sind bei meinen Leuten offen?
+chefin|Wie viel Geld ist diesen Monat reingekommen?
+chefin|Welcher Kunde zahlt immer zu spät?
+chefin|Haben wir im Dezember Gewinn gemacht?
+chefin|Wer ist unser bester Kunde?
+chefin|Was kostet uns ein Mann in der Stunde?
+chefin|Wie viele Leute sind heute draußen?
+chefin|Welche Verträge laufen im Januar aus?
+chefin|Wann war die letzte Lohnerhöhung von Enno?
+chefin|Wo verlieren wir Geld?
+master|Wer hat sich heute angemeldet?
+master|Welche Konten sind gesperrt?
+master|Wer darf Löhne sehen?
+master|Wann lief die letzte Sicherung?
+ma|Wo muss ich am Montag hin?
+ma|Wann ist mein Geld da?
+ma|Wie viele Stunden hab ich diesen Monat?
+ma|Wer fährt mich morgen?
+ma|Habe ich Silvester frei?
+ma|Was habe ich beantragt?
+ma|Wie viel Urlaub hab ich noch?
+ma|Wo schlafe ich nächste Woche?
+chefin|Wie viel Umsatz hat uns Kunde Zwei dieses Jahr gebracht?
+chefin|Ist die Miete vom Haus Übungsblick bezahlt?
+chefin|Wer hat diese Woche Geburtstag?
+chefin|Welche Rechnung ist am ältesten?
+chefin|Was hat uns der Sprit im November gekostet?
+chefin|Wie viele Überstunden haben wir im Dezember?
+chefin|Wer war dieses Jahr am häufigsten krank?
+chefin|Haben alle ihren Lohnzettel bekommen?
+chefin|Wer hat gekündigt?
+chefin|Welche Angebote sind noch offen?
+teamleiter|Wer fehlt heute?
+teamleiter|Wie viele Leute habe ich morgen in Musterstadt?
+teamleiter|Ist der LN von gestern schon da?
+teamleiter|Wer ist der Fahrer morgen?
+teamleiter|Was hat Kunde Zwei reklamiert?
+teamleiter|Hat Arvid diese Woche Nachtschicht?
+teamleiter|Welche Baustellen laufen nächste Woche?
+einsatzleiter|Wer hat am Silvester Dienst?
+einsatzleiter|Kann Falk am Samstag arbeiten?
+einsatzleiter|Wer hat zwei Schichten an einem Tag?
+einsatzleiter|Wie viele Sakras brauchen wir am Montag?
+einsatzleiter|Wann hat Elif das letzte Mal frei gehabt?
+einsatzleiter|Wer hat nächste Woche Urlaub?
+einsatzleiter|Um wie viel Uhr geht es in Modellingen los?
+einsatzleiter|Ist jemand doppelt eingeplant?
+statistiker|Welche Baustelle ist die teuerste?
+statistiker|Wie viele Schichten hatten wir im dritten Quartal?
+statistiker|Wie hat sich der Umsatz entwickelt?
+statistiker|Wie viele Stunden hat Musterstadt im November gebraucht?
+statistiker|Welcher Kunde macht am wenigsten Umsatz?
+statistiker|Wie viel Prozent sind Nachtstunden?
+lohn|Für wen fehlt noch der Stundensatz?
+lohn|Wer hat im November am meisten gearbeitet?
+lohn|Stimmen Soll und Ist bei Bruno?
+lohn|Hat Joris einen Vorschuss?
+lohn|Wie viele Feiertagsstunden fallen im Dezember an?
+lohn|Ist der November schon abgeschlossen?
+lohn|Wer war im Dezember krank?
+lohn|Wie viele Urlaubstage hat Oda genommen?
+lnb|Welche LN hat der Kunde abgelehnt?
+lnb|Für welche Wochen gibt es noch keine Rechnung?
+lnb|Fehlt bei einem LN die Unterschrift?
+lnb|Wann muss Kunde Zwei zahlen?
+lnb|Wie viele LN sind diese Woche gekommen?
+kraftstoff|Welche Tankanfrage ist noch offen?
+kraftstoff|Wie viel hat Musterstadt an Sprit verbraucht?
+kraftstoff|Wer tankt am meisten?
+kraftstoff|Was kostet uns Sprit im Vergleich zum letzten Monat?
+kraftstoff|Hat Linus diese Woche getankt?
+fuhrpark|Welches Auto ist morgen frei?
+fuhrpark|Wessen Führerschein läuft ab?
+fuhrpark|Welche Schäden sind noch nicht repariert?
+fuhrpark|Wie alt ist Bus 5?
+fuhrpark|Wo steht Kombi 4?
+fuhrpark|Wann war die letzte Wartung von Bus 6?
+material|Wo sind die Warnleuchten?
+material|Was ging diese Woche raus?
+material|Wie viele Bauzäune haben wir gemietet?
+material|Was kosten uns die Mieten im Monat?
+material|Ist etwas kaputt gemeldet?
+material|Wer hat noch Material von Testdorf?
+unterkunft|Wie viele Betten haben wir insgesamt?
+unterkunft|Wo ist noch ein Zimmer frei ab 4. Januar?
+unterkunft|Wer hat noch keinen Schlafplatz?
+unterkunft|Welches Haus ist am teuersten?
+unterkunft|Wer ist der Vermieter von Pension Probe?
+unterkunft|Wie lange bleibt Alba in der Unterkunft?
+projektmanager|Welches Projekt ist am weitesten hinten?
+projektmanager|Welche Nachträge sind offen?
+projektmanager|Was ist im Januar fällig?
+projektmanager|Wer ist Ansprechpartner bei Kunde Zwei?
+projektmanager|Wie viele Schichten hat Übung Zwei noch?
+fahrgemeinschaft|Wie viele Plätze sind morgen in Bus 6 frei?
+fahrgemeinschaft|Wo wird Bruno abgeholt?
+fahrgemeinschaft|Wer fährt mit Enno mit?
+fahrgemeinschaft|Welche Fahrt hat keinen Fahrer?
+fahrgemeinschaft|Wer hat die Fahrt morgen abgesagt?
+qm|Gab es Beschwerden vom Kunden?
+qm|Welche Baustelle hat die meisten Mängel?
+qm|Wer hat keinen gültigen Ersthelfer?
+qm|Welche Kontrollen fehlen noch?
+qm|Was hat das letzte Audit ergeben?
+verwaltung|Wer hat noch keinen Vertrag unterschrieben?
+verwaltung|Welche Dokumente fehlen bei Falk?
+verwaltung|Wie ist die Adresse von Cleo?
+verwaltung|Wer hat sich beworben?
+verwaltung|Wie viele Tage war Dario dieses Jahr krank?
+verwaltung|Wer kommt nach den Feiertagen aus dem Urlaub zurück?
+verwaltung|Wer braucht neue Schuhe?
+verwaltung|Welche Führerscheine müssen kontrolliert werden?
+master|Wer hat gestern die Rechte geändert?
+master|Welche Personen gibt es doppelt?
+master|Gibt es Fehler im System?
+master|Wer hat den Plan heute geändert?
+master|Wie viele Leute nutzen die App?
+chefin|Bei welchen Aufträgen laufen uns die Stunden davon?
+chefin|Für welchen Kunden arbeiten wir morgen?
+chefin|Gibt es Beschwerden vom Kunden?
+chefin|Hat die Verwaltung ihren Bericht abgegeben?
+chefin|Ist die Prognose im Minus?
+chefin|Sind wir dieses Jahr besser als letztes?
+chefin|Vergleiche diese Woche mit letzter Woche
+chefin|Wann ist die nächste Schulung?
+chefin|Was hat Cleo Musterfeld diese Woche gemacht?
+chefin|Was hat Josan diese Woche verhindert?
+chefin|Was hat sich seit gestern geändert?
+chefin|Was ist eskaliert?
+chefin|Was ist heute im Betrieb passiert, das ich wissen muss?
+chefin|Was ist heute passiert?
+chefin|Was kann den Plan noch scheitern lassen?
+chefin|Was kostet uns die Unterkunft im Dezember?
+chefin|Was liegt bei mir?
+chefin|Was muss ich heute entscheiden?
+chefin|Welche Abteilung hat die meisten überfälligen Aufgaben?
+chefin|Welche Abweichungen sind neu?
+chefin|Welche Anfragen im Datencenter sind erfüllt?
+chefin|Welche Anträge warten auf mich?
+chefin|Welche Aufgaben hat der Fuhrpark?
+chefin|Welche Aufgaben kommen aus einer Abweichung?
+chefin|Welche Aufgaben sind kritisch?
+chefin|Welche Aufgaben sind zur Abnahme?
+chefin|Welche Aufgaben sind überfällig?
+chefin|Welche Auswirkung hat die fehlende Rechnung?
+chefin|Welche Baustelle hat die meisten Nachtschichten?
+chefin|Welche Baustelle macht mir Sorgen?
+chefin|Welche Baustellen haben ein Risiko?
+chefin|Welche Baustellen laufen nächste Woche?
+chefin|Welche Berichte der Abteilungen gibt es?
+chefin|Welche Bestellungen sind offen?
+chefin|Welche Entscheidung hat eine Frist?
+chefin|Welche Entscheidungen sind kritisch?
+chefin|Welche Fahrzeuge haben bald TÜV?
+chefin|Welche Kosten sind auffällig?
+chefin|Welche Kunden haben wir?
+chefin|Welche Leistungsnachweise fehlen vom letzten Monat?
+chefin|Welche Leistungsnachweise von Probeheim sind offen?
+chefin|Welche Mitarbeiter haben diese Woche keine Schicht?
+chefin|Welche Mängel aus dem letzten Audit sind noch nicht erledigt?
+chefin|Welche Note hat Enno Sandmark?
+chefin|Welche Projekte starten im Januar?
+chefin|Welche Rechnung ist überfällig?
+chefin|Welche Rechnungsnummer hat Beispielhausen Bf?
+chefin|Welche Rolle ist offen?
+chefin|Welche Stellungnahmen sind offen?
+chefin|Welche Unterkünfte haben noch freie Betten?
+chefin|Welche Verträge laufen aus?
+chefin|Welche Wochen sind noch ohne Zahlungseingang?
+chefin|Welche Wochen sind ohne Rechnungsfreigabe?
+chefin|Welche Ziele gibt es heute?
+chefin|Welche Ziele haben keine Kennzahl?
+chefin|Welcher Auftrag endet diesen Monat?
+chefin|Welcher Kunde bringt uns am meisten?
+chefin|Welches Team ist vollständig?
+chefin|Welches Ziel ist nicht erreicht?
+chefin|Wer arbeitet am Samstag?
+chefin|Wer arbeitet an Heiligabend?
+chefin|Wer arbeitet an Silvester?
+chefin|Wer arbeitet heute Nacht?
+chefin|Wer arbeitet morgen?
+chefin|Wer hat diese Woche abgesagt?
+chefin|Wer hat im Januar noch keinen Einsatz?
+chefin|Wer hat keinen Führerschein?
+chefin|Wer hat sich heute krank gemeldet?
+chefin|Wer hat zwischen den Jahren Urlaub?
+chefin|Wer ist morgen abwesend?
+chefin|Wer ist nächsten Monat nicht planbar?
+chefin|Wer kümmert sich eigentlich um Kunde Zwei bei uns?
+chefin|Wer springt ein, wenn Cleo Musterfeld ausfällt?
+chefin|Wer war letzten Monat am häufigsten krank?
+chefin|Wie hoch ist der Gewinn bis heute?
+chefin|Wie hoch ist die Bedarfsdeckung?
+chefin|Wie hoch ist die Dokumentdeckung?
+chefin|Wie hoch war der Gewinn in KW 52?
+chefin|Wie läuft es heute auf den Baustellen?
+chefin|Wie oft war Dario dieses Jahr krank?
+chefin|Wie steht die Einsatzbereitschaft?
+chefin|Wie steht es um Musterstadt Gbf?
+chefin|Wie viel Geld ist eingegangen?
+chefin|Wie viel haben wir diesen Monat getankt?
+chefin|Wie viele Anträge warten auf mich?
+chefin|Wie viele Aufgaben sind erledigt?
+chefin|Wie viele Aufgaben sind in Bearbeitung?
+chefin|Wie viele Aufgaben sind offen?
+chefin|Wie viele Leute fehlen uns am Freitag?
+chefin|Wie viele Leute haben wir gerade unter Vertrag?
+chefin|Wie viele Mitarbeiter sind Sakra?
+chefin|Wie viele Schichten haben wir im Dezember für Kunde Eins?
+chefin|Wie viele Schichten sind diese Woche durchgeführt?
+chefin|Wie viele Schichten sind freigegeben?
+chefin|Wie viele Schichten sind nachgewiesen?
+chefin|Wie viele Stunden diese Woche?
+chefin|Wie viele Stunden haben wir diese Woche?
+chefin|Wie viele Stunden sind beauftragt?
+chefin|Wie viele Stunden sind zu prüfen?
+chefin|Wie viele Ziele haben wir diese Woche?
+chefin|Wie viele sind morgen abwesend?
+chefin|Wie viele Überstunden haben wir diesen Monat?
+chefin|Wo haben wir diese Woche Lücken?
+chefin|Wo ist Dario Beispiel gerade?
+chefin|Zeig mir alles zu Musterstadt
+chefin|allen frohe weihnachten schicken von mir, kurz und nett
+chefin|bis wann muss die ausschreibung raus, die nächste mein ich
+chefin|budget p-9001 wieviel noch da
+chefin|fwd zahlt der pünktlich normalerweise
+chefin|infrago schon bezahlt oder nich
+chefin|lohn dezember was kommt da auf mich zu insgesamt
+chefin|lohnt sich der bagger noch oder zahlen wir uns da dumm und dämlich
+chefin|mahnungen draußen?
+chefin|nachtrag a-9004 is der durch
+chefin|sprit is das mehr geworden
+chefin|tu den arvid montag früh in testdorf rein als büp
+chefin|was hat enno letzten monat gekostet mit allem
+chefin|was kam dezember rein
+chefin|was kosten uns die wohnungen im monat
+chefin|welche baustelle frisst grad am meisten geld
+chefin|welche schuhgröße hat der sverre
+chefin|wer arbeitet morgn
+chefin|wer hat an der rechnung von kunde drei rumgeschraubt
+chefin|wer pennt grad im haus übungsblick
+chefin|wer schuldet uns noch geld und wie lang schon
+chefin|überstunden auf den konten wieviel is das zusammen, die muss ich ja irgendwann zahlen
+einsatzleiter|15 gitter nach testdorf
+einsatzleiter|Bei wem ist das Risiko hoch?
+einsatzleiter|Druck mir den Plan von Musterstadt für nächste Woche als PDF.
+einsatzleiter|Für welche Schichten muss ich noch Ist-Zeiten anfordern?
+einsatzleiter|Haben wir genug Rottenwarngeräte für zwei Baustellen gleichzeitig?
+einsatzleiter|Haben wir noch ein freies Bett ab Montag?
+einsatzleiter|Ist Elif Übungsberg am Montag verfügbar?
+einsatzleiter|Ist der Plan für nächste Woche fertig?
+einsatzleiter|Ist in der Pension Probe ab Montag noch ein Bett frei?
+einsatzleiter|Wann war Dario Beispiel zuletzt auf Musterstadt Gbf?
+einsatzleiter|Was ist für Musterstadt Gbf geplant?
+einsatzleiter|Was ist kritisch?
+einsatzleiter|Was ist seit gestern im Chat Beispielhausen passiert?
+einsatzleiter|Was war anders als geplant?
+einsatzleiter|Was wurde heute automatisch erledigt?
+einsatzleiter|Was wäre, wenn Enno Sandmark nächste Woche krank ist?
+einsatzleiter|Was zahlt uns InfraGo pro Stunde für einen Sicherungsposten?
+einsatzleiter|Welche A-Nummer hat Musterstadt Gbf?
+einsatzleiter|Welche Baustelle beginnt am Montag?
+einsatzleiter|Welche Baustelle hat keinen Sakra?
+einsatzleiter|Welche Baustellen haben am 1. Januar Betrieb?
+einsatzleiter|Welche Baustellen haben keinen Treffpunkt?
+einsatzleiter|Welche Betra gilt morgen in Musterstadt Gbf?
+einsatzleiter|Welche Entfernungen fehlen?
+einsatzleiter|Welche Frage ist seit zwei Stunden unbeantwortet?
+einsatzleiter|Welche Funktion fehlt am Freitag?
+einsatzleiter|Welche Konflikte gibt es im Plan?
+einsatzleiter|Welche Notiz steht bei Musterstadt Gbf?
+einsatzleiter|Welche Pause ist für Musterstadt Gbf eingetragen?
+einsatzleiter|Welche Planungsfälle sind offen?
+einsatzleiter|Welche Posten sind nächste Woche offen?
+einsatzleiter|Welche Schichten haben keine Uhrzeit?
+einsatzleiter|Welche Schichten haben morgen kein Fahrzeug?
+einsatzleiter|Welche Schichten sind am Donnerstag offen?
+einsatzleiter|Welche Schichten sind durchgeführt?
+einsatzleiter|Welche Schichten sind noch nicht festgestellt?
+einsatzleiter|Welche Schichten sind ohne Person?
+einsatzleiter|Welche Schichten sind storniert?
+einsatzleiter|Welche Schichten sind unvollständig?
+einsatzleiter|Welche Schichten sind zur Freigabe bereit?
+einsatzleiter|Welche Schichten wurden diese Woche storniert?
+einsatzleiter|Welche Schichten wurden nicht durchgeführt?
+einsatzleiter|Welcher Mitarbeiter hat noch nie in Beispielhausen Bf gearbeitet?
+einsatzleiter|Welches Auto fährt morgen nach Musterstadt Gbf?
+einsatzleiter|Welches Auto ist morgen frei?
+einsatzleiter|Welches Material ist für Musterstadt Gbf eingeplant?
+einsatzleiter|Wem wurde der Plan per WhatsApp geschickt?
+einsatzleiter|Wer arbeitet heut nacht?
+einsatzleiter|Wer fehlt morgen?
+einsatzleiter|Wer fährt am Montag nach Übungstal und mit welchem Auto?
+einsatzleiter|Wer fährt morgen nach Beispielhausen Bf?
+einsatzleiter|Wer hat Urlaub im Januar?
+einsatzleiter|Wer hat abgesagt?
+einsatzleiter|Wer hat am Wochenende gearbeitet?
+einsatzleiter|Wer hat den Plan noch nicht bekommen?
+einsatzleiter|Wer hat die Planänderung noch nicht gelesen?
+einsatzleiter|Wer hat die Schicht abgelehnt?
+einsatzleiter|Wer hat diese Woche abgesagt?
+einsatzleiter|Wer hat diese Woche die wenigsten Stunden?
+einsatzleiter|Wer hat diese Woche zu wenig Ruhe?
+einsatzleiter|Wer hat kein Telefon eingetragen?
+einsatzleiter|Wer hat zwei Schichten am selben Tag?
+einsatzleiter|Wer ist Ansprechpartner in Musterstadt Gbf?
+einsatzleiter|Wer ist am längsten nicht eingeplant?
+einsatzleiter|Wer ist doppelt eingeplant?
+einsatzleiter|Wer ist morgen frei?
+einsatzleiter|Wer ist nächste Woche krank?
+einsatzleiter|Wer kann Cleo Musterfeld morgen ersetzen?
+einsatzleiter|Wer kann als Büp arbeiten?
+einsatzleiter|Wer kann am Samstag arbeiten?
+einsatzleiter|Wer kann die SA in Musterstadt machen?
+einsatzleiter|Wer kann morgen in Beispielhausen einspringen?
+einsatzleiter|Wer war gestern auf Beispielhausen Bf?
+einsatzleiter|Wer war heute verspätet?
+einsatzleiter|Wer will tauschen?
+einsatzleiter|Wer wohnt in der Nähe von Musterstadt Gbf?
+einsatzleiter|Wie lange geht die Schicht in Beispielhausen Bf?
+einsatzleiter|Wie lange läuft Probeheim noch?
+einsatzleiter|Wie steht es um Probeheim?
+einsatzleiter|Wie viele Bestätigungen fehlen noch?
+einsatzleiter|Wie viele Einsätze haben wir heute?
+einsatzleiter|Wie viele Leute brauchen wir für Beispielhausen Bf?
+einsatzleiter|Wie viele Nachtschichten hat Dario Beispiel?
+einsatzleiter|Wie viele Schichten hat Bruno im Dezember gemacht?
+einsatzleiter|Wie viele Sipos brauche ich am Freitag?
+einsatzleiter|Wie viele Warnungen gibt es?
+einsatzleiter|Wo fehlt der Ansprechpartner?
+einsatzleiter|Wo fehlt die Präsenz?
+einsatzleiter|Wo fehlt noch ein Auto?
+einsatzleiter|Wo gibt es Widersprüche?
+einsatzleiter|Wo ist der Treffpunkt in Beispielhausen Bf?
+einsatzleiter|Wo ist gerade der Engpass?
+einsatzleiter|arvid hatte der gestern nacht schicht, darf der heut schon wieder
+einsatzleiter|bus 5 wann krieg ich den wieder
+einsatzleiter|elif lieber tag oder nacht, was hat die meistens
+einsatzleiter|kann cleo auch büp machen
+einsatzleiter|modellingen wer is da chef vor ort
+einsatzleiter|pack enno und cleo dienstag nach beispielhausen, früh
+einsatzleiter|passen alle in den bus 6 für beispielhausen dienstag
+einsatzleiter|plan raus an alle für kw 53
+einsatzleiter|sind alle da wo sie sein sollen heut nacht
+einsatzleiter|sipo schein von dario noch gut für januar?
+einsatzleiter|stunden musterstadt sind wir da noch im soll
+einsatzleiter|treffpunkt übungstal wo genau
+einsatzleiter|was hat sich am plan geändert seit heut mittag
+einsatzleiter|wer fehlt mrogen
+einsatzleiter|wer fällt nächste woche alles aus, urlaub und krank
+einsatzleiter|wer hat die woche schon über 48 stunden
+einsatzleiter|wieviel posten brauch ich in probeheim pro schicht
+einsatzleiter|wieviel sa hab ich eigentlich
+fahrgemeinschaft|Bei welchen Fahrten in den nächsten Tagen fehlt noch der Treffpunkt?
+fahrgemeinschaft|Fahren am Montag zwei Autos halb leer zur selben Baustelle?
+fahrgemeinschaft|Gibt es Probleme bei den Fahrten?
+fahrgemeinschaft|Gibt es jemanden, der am Montag in zwei Autos gleichzeitig steht?
+fahrgemeinschaft|Ist die Fahrt nach Beispielhausen Bf bestätigt?
+fahrgemeinschaft|Wann fahren wir morgen los?
+fahrgemeinschaft|Was kosten die Fahrten?
+fahrgemeinschaft|Was wurde heute entschieden?
+fahrgemeinschaft|Welche Autos haben Probleme?
+fahrgemeinschaft|Welche Autos sind morgen frei?
+fahrgemeinschaft|Welche Fahrer haben keinen Führerschein?
+fahrgemeinschaft|Welche Fahrgemeinschaft ist voll?
+fahrgemeinschaft|Welche Fahrt fehlt noch für nächste Woche?
+fahrgemeinschaft|Welche Fahrt ist nach der Planänderung zu prüfen?
+fahrgemeinschaft|Welche Fahrt ist noch nicht bestätigt?
+fahrgemeinschaft|Welche Fahrten sind bestätigt?
+fahrgemeinschaft|Welche Fahrten sind morgen?
+fahrgemeinschaft|Welche Leute wohnen in der Nähe von Enno und könnten zusammen mit ihm fahren?
+fahrgemeinschaft|Welche Vorschläge sind offen?
+fahrgemeinschaft|Welche Wagen haben am Montag noch keinen Fahrer?
+fahrgemeinschaft|Welches Auto fährt nach Musterstadt Gbf?
+fahrgemeinschaft|Wer fährt am Sonntag?
+fahrgemeinschaft|Wer fährt am meisten?
+fahrgemeinschaft|Wer fährt mit Cleo Musterfeld?
+fahrgemeinschaft|Wer fährt morgen?
+fahrgemeinschaft|Wer fährt privat?
+fahrgemeinschaft|Wer hat am Montag keinen Fahrer?
+fahrgemeinschaft|Wer hat die Abfahrtszeit für Modellingen heute geändert?
+fahrgemeinschaft|Wer hat die Fahrt abgesagt?
+fahrgemeinschaft|Wer hat noch kein Auto?
+fahrgemeinschaft|Wer hat noch keinen Platz?
+fahrgemeinschaft|Wer holt Dario Beispiel ab?
+fahrgemeinschaft|Wer ist heute zu spät losgefahren?
+fahrgemeinschaft|Wer kann fahren?
+fahrgemeinschaft|Wer muss heute noch antworten?
+fahrgemeinschaft|Wie lange braucht man von Haus Übungsblick bis Übungstal Tunnel?
+fahrgemeinschaft|Wie viele Fahrten hatten wir diese Woche?
+fahrgemeinschaft|Wie viele Kilometer können wir sparen?
+fahrgemeinschaft|Wie viele Leute sitzen im Auto von Cleo Musterfeld?
+fahrgemeinschaft|Wie weit ist es nach Musterstadt Gbf?
+fahrgemeinschaft|Wo ist der Treffpunkt für Beispielhausen Bf?
+fahrgemeinschaft|Wo ist noch ein Platz frei?
+fahrgemeinschaft|alba und cleo passen die zusammen in eine fahrt am mittwoch, gleiche schicht?
+fahrgemeinschaft|brunos handy nummer brauch ich, der steht nich am treffpunkt
+fahrgemeinschaft|dario fährt der selber oder fährt der mit
+fahrgemeinschaft|ersatz für bus 5, was nehmen wir da grad
+fahrgemeinschaft|haben alle bescheid gesagt für morgen früh
+fahrgemeinschaft|hat elif überhaupt n führerschein
+fahrgemeinschaft|joris wo steigt der ein
+fahrgemeinschaft|läuft g25 vom sverre bald ab, der fährt ja immer
+fahrgemeinschaft|nimmt der fahrer nach musterstadt auch die absperrgitter mit oder is kein platz
+fahrgemeinschaft|schafft der arvid die ruhezeit wenn der heute nacht noch zurückfährt und morgen um 6 wieder los
+fahrgemeinschaft|sind irgendwo zu viele im auto
+fahrgemeinschaft|stell die abfahrten für die nachtschicht in testdorf auf 20 uhr 30, silvester
+fahrgemeinschaft|testdorf wieviel autos fahren da hin nächste woche
+fahrgemeinschaft|treffpunkt beispielhausen is das immer noch der parkplatz oder wurd das geändert
+fahrgemeinschaft|um wieviel uhr fährt der früheste am montag
+fahrgemeinschaft|wann müssen die los nach probeheim
+fahrgemeinschaft|wer kann denn noch fahren am samstag
+fahrgemeinschaft|wer pennt in der wohnung modell, die könnten ja zusammen los
+fahrgemeinschaft|wieviel leute passen in kastenwagen 2
+fahrgemeinschaft|Übernimm die Fahrgemeinschaften von dieser Woche für KW 53.
+fuhrpark|Bei welchen Fahrzeugen läuft der TÜV bis Ende Februar ab?
+fuhrpark|Bei wem ist die Führerscheinkontrolle überfällig?
+fuhrpark|Für welchen Einsatz fehlt ein Fahrzeug?
+fuhrpark|Gibt es Termine in der Werkstatt für Januar?
+fuhrpark|Hat die Versicherung den Unfall vom Kastenwagen 2 schon bezahlt?
+fuhrpark|Sind in allen Wagen Verbandskasten und Feuerlöscher noch gültig?
+fuhrpark|Wann muss XX-UE 101 zum TÜV?
+fuhrpark|Wann muss der Mietwagen zurück?
+fuhrpark|Wann war die letzte Inspektion von XX-UE 101?
+fuhrpark|Wann war die letzte Übergabe?
+fuhrpark|Was kostet der Fuhrpark unnötig?
+fuhrpark|Was kostet uns der Fuhrpark?
+fuhrpark|Welche Autos brauchen wir morgen?
+fuhrpark|Welche Autos sind gesperrt?
+fuhrpark|Welche Autos sind in der Werkstatt?
+fuhrpark|Welche Autos stehen am Wochenende?
+fuhrpark|Welche Fahrten weichen vom Plan ab?
+fuhrpark|Welche Fahrzeuge haben bis Ende Januar keinen TÜV mehr?
+fuhrpark|Welche Fahrzeuge haben keinen ADAC?
+fuhrpark|Welche Fahrzeuge sind gemietet?
+fuhrpark|Welche Fahrzeuge sind in der Werkstatt?
+fuhrpark|Welche Fahrzeuge sind verfügbar?
+fuhrpark|Welche Fahrzeuge stehen herum?
+fuhrpark|Welche Führerscheinklasse hat Enno Sandmark?
+fuhrpark|Welche Kfz-Kosten gibt es im Dezember?
+fuhrpark|Welche Pannen gab es?
+fuhrpark|Welche Papiere fehlen bei den Fahrzeugen?
+fuhrpark|Welche Protokolle fehlen noch?
+fuhrpark|Welche Rechnung hat keine Kosten?
+fuhrpark|Welche Schäden sind offen?
+fuhrpark|Welche Tankkarten gibt es?
+fuhrpark|Welche Versicherungsnummer hat das Auto von Enno Sandmark?
+fuhrpark|Welche Wartungen stehen an?
+fuhrpark|Welche Übergaben fehlen?
+fuhrpark|Welcher Führerschein läuft ab?
+fuhrpark|Welcher Wagen stand im Dezember die meiste Zeit ungenutzt herum?
+fuhrpark|Welches Auto hat die meisten Kilometer?
+fuhrpark|Welches Auto ist frei?
+fuhrpark|Welches Auto ist niemandem zugeordnet?
+fuhrpark|Welches Auto wird kaum benutzt?
+fuhrpark|Welches Fahrzeug hat die meisten Kilometer?
+fuhrpark|Welches Fahrzeug ist unwirtschaftlich?
+fuhrpark|Wer darf bei uns den Neunsitzer fahren?
+fuhrpark|Wer fährt heute mit XX-UE 101?
+fuhrpark|Wer fährt mit dem Privatauto?
+fuhrpark|Wer fährt morgen XX-UE 101?
+fuhrpark|Wer hat XX-UE 101?
+fuhrpark|Wer hat einen abgelaufenen Führerschein?
+fuhrpark|Wer hat welchen Wagen?
+fuhrpark|Wer hatte am 12. Dezember den Kombi 3? Da ist ein Blitzerfoto gekommen.
+fuhrpark|Wer hatte das Auto letzte Woche?
+fuhrpark|Wer ist fahrbereit?
+fuhrpark|Wie hoch ist der Verbrauch der Autos?
+fuhrpark|Wie hoch sind die Kfz-Kosten insgesamt?
+fuhrpark|Wie hoch sind die Versicherungsbeiträge?
+fuhrpark|Wie lange hatte Enno Sandmark das Auto?
+fuhrpark|Wie viele Fahrzeuge brauchen wir in KW 1 für alle Baustellen, und reicht das?
+fuhrpark|Wie viele Kilometer ist jedes Auto gefahren?
+fuhrpark|Wie viele Punkte hat jedes Fahrzeug?
+fuhrpark|Wie viele Schäden sind offen?
+fuhrpark|Wo steht XX-UE 101?
+fuhrpark|bus 5 wann kommt der endlich ausser werkstatt
+fuhrpark|cleo hat nen kratzer gemacht sagt linus, steht da was
+fuhrpark|der steinschlag vom kombi 4 is der gemeldet worden ja oder nein
+fuhrpark|elif und sverre mit welchem auto fahrn die nach beispielhausen
+fuhrpark|ersatzschlüssel kombi 4 wo is der
+fuhrpark|g25 vom bruno noch gut oder abgelaufen
+fuhrpark|gehört uns der kastenwagen 1 oder is der geleast
+fuhrpark|hab ich morgen n auto und welches
+fuhrpark|ham wir anhängerkupplung an einem der kombis
+fuhrpark|reservier den bus 6 für testdorf die ganze kw 1
+fuhrpark|was hat die werkstatt für den bus 5 veranschlagt
+fuhrpark|was is beim kleinwagen 8 noch kaputt
+fuhrpark|wer hat dies jahr am meisten schäden gebaut
+fuhrpark|wieviel plätze hat der bus 6
+fuhrpark|xx-ue 106 was is das fürn auto
+kraftstoff|Bei welchen Belegen fehlt der Kilometerstand?
+kraftstoff|Bei welchen Belegen ist das Foto nicht lesbar oder fehlt ganz?
+kraftstoff|Gibt es Belege, die doppelt eingereicht wurden?
+kraftstoff|Haben wir im November mehr für Sprit ausgegeben als im Oktober?
+kraftstoff|Ist der Verbrauch vom Kastenwagen 2 seit dem Sommer gestiegen?
+kraftstoff|Korrigiere bei Linus den Betrag von 89,10 auf 98,10 Euro.
+kraftstoff|Wann hat Cleo Musterfeld zuletzt getankt?
+kraftstoff|Was habe ich heute genehmigt?
+kraftstoff|Was hat Cleo Musterfeld diesen Monat getankt?
+kraftstoff|Was hat uns das Tanken für die Baustelle Übungstal Tunnel bisher gekostet?
+kraftstoff|Was ist auffällig?
+kraftstoff|Was kostet der Kraftstoff für Musterstadt Gbf?
+kraftstoff|Was wurde abgelehnt?
+kraftstoff|Welche Anfrage ist auffällig?
+kraftstoff|Welche Anfrage muss ich heute entscheiden?
+kraftstoff|Welche Anfragen sind offen?
+kraftstoff|Welche Anfragen sind ohne Baustelle?
+kraftstoff|Welche Baustelle kostet am meisten Kraftstoff?
+kraftstoff|Welche Belege fehlen?
+kraftstoff|Welche Belege sind doppelt?
+kraftstoff|Welche Belege warten noch auf meine Prüfung?
+kraftstoff|Welche Erstattungen gehen mit dem Dezemberlohn raus?
+kraftstoff|Welche Tankanfrage wartet am längsten?
+kraftstoff|Welche Tankungen sind ohne Schicht?
+kraftstoff|Welcher Beleg fehlt noch?
+kraftstoff|Welcher Fahrer hat noch keinen Beleg geschickt?
+kraftstoff|Welcher Kraftstoffpreis ist eingestellt?
+kraftstoff|Welches Auto verbraucht am meisten?
+kraftstoff|Welches Fahrzeug ist am teuersten?
+kraftstoff|Wer bekommt noch Geld für Sprit?
+kraftstoff|Wer fährt morgen nach Beispielhausen Bf?
+kraftstoff|Wer hat am meisten getankt?
+kraftstoff|Wer hat dieses Jahr am meisten getankt, nach Euro?
+kraftstoff|Wer hat heute getankt?
+kraftstoff|Wer hat zu viel getankt?
+kraftstoff|Wer wartet auf Geld?
+kraftstoff|Wie hoch ist der Spritpreis?
+kraftstoff|Wie viel Liter braucht der Kastenwagen 1 auf hundert Kilometer?
+kraftstoff|Wie viel Mehrwertsteuer steckt in den Tankbelegen vom vierten Quartal?
+kraftstoff|Wie viel haben wir diesen Monat für Kraftstoff ausgegeben?
+kraftstoff|Wie viel haben wir im Dezember getankt?
+kraftstoff|Wie viel haben wir im November getankt?
+kraftstoff|Wie viel haben wir letzte Woche ausgegeben?
+kraftstoff|Wie viel kostet der Liter im Schnitt?
+kraftstoff|Wie viel wird der Kraftstoff bis Monatsende kosten?
+kraftstoff|Wie viel wurde Enno Sandmark freigegeben?
+kraftstoff|Wie viele Anfragen sind abgeschlossen?
+kraftstoff|Wie viele Liter hat XX-UE 101 getankt?
+kraftstoff|Wie viele Stunden hat Enno im Dezember bis jetzt?
+kraftstoff|Wie viele Tankanfragen gab es diese Woche?
+kraftstoff|adblue ham wir da auch was gekauft dies jahr
+kraftstoff|benziner oder diesel der kleinwagen 8?? steh grad an der säule
+kraftstoff|der bus 5 steht doch in der werkstatt, warum is da n beleg von gestern
+kraftstoff|hat der sverre sein geld fürs tanken schon gekriegt
+kraftstoff|is mein beleg von montag angekommen
+kraftstoff|joris hat bar bezahlt sagt er, stimmt das
+kraftstoff|lösch den einen doppelten von cleo, der is zweimal drin
+kraftstoff|sin wir dies jahr mit sprit überm budget
+kraftstoff|sprit pro kopf bei den fahrten nach modellingen, lohnt sich da der bus
+kraftstoff|wann wurde der kombi 3 zuletzt getankt u wo
+kraftstoff|was ham wir diesen monat schon vertankt
+kraftstoff|welcher wagen säuft am meisten
+kraftstoff|wieviel muss ich dem linus noch erstatten
+kraftstoff|wo tanken unsere leute denn am teuersten
+kraftstoff|zeig ma alle belege über 120 euro von dez
+lnb|Für welche Baustellen fehlt mir aus der letzten Woche noch der Nachweis?
+lnb|Gibt es Rechnungen, die noch als Entwurf herumliegen?
+lnb|Haben wir für den Nachtrag bei Projekt Zwei schon eine Rechnung geschrieben?
+lnb|Ist KW 50 komplett?
+lnb|Ist der LN von Beispielhausen Bf da?
+lnb|Ist die Gutschrift für Kunde Zwei schon verschickt worden?
+lnb|Leg einen neuen Kunden an, Kunde Vier, Musterallee 3 in Beispielhausen.
+lnb|Stimmen die Stunden im Nachweis für Modellingen mit dem überein, was die Leute gemeldet haben?
+lnb|Warum wurde der LN von Musterstadt Gbf abgelehnt?
+lnb|Was fehlt dem Entwurf von Musterstadt?
+lnb|Was fehlt im LN von Musterstadt Gbf?
+lnb|Was habe ich heute geprüft?
+lnb|Was ist heute reingekommen?
+lnb|Was kann ich dem Kunden schicken?
+lnb|Was liegt im Postfach?
+lnb|Was schuldet uns Kunde Eins im Moment alles in allem?
+lnb|Welche Baustelle hat die meisten offenen LN?
+lnb|Welche LN aus KW 50 sind fertig?
+lnb|Welche LN fehlen für bestätigte Schichten?
+lnb|Welche LN fehlen von gestern?
+lnb|Welche LN fehlen?
+lnb|Welche LN gibt es für Probeheim?
+lnb|Welche LN haben keine A-Nummer?
+lnb|Welche LN kann ich abrechnen?
+lnb|Welche LN sind diese Woche erledigt?
+lnb|Welche LN sind für Kunde Eins offen?
+lnb|Welche LN sind noch nicht unterschrieben?
+lnb|Welche LN sind verschickt?
+lnb|Welche LN sind älter als zwei Wochen?
+lnb|Welche LN stimmen nicht mit dem Plan überein?
+lnb|Welche LN wurden abgelehnt?
+lnb|Welche Leistungsnachweise kann ich heute noch abrechnen?
+lnb|Welche Position aus dem LV gehört zur Absperrung in Übungstal?
+lnb|Welche Scans sind nicht zugeordnet?
+lnb|Welche Stunden stehen im LN von Musterstadt Gbf?
+lnb|Welcher Kunde lehnt am meisten ab?
+lnb|Welcher Kunde unterschreibt nicht?
+lnb|Wen muss ich heute anrufen?
+lnb|Wer hat Musterstadt Gbf geprüft?
+lnb|Wer hat den Leistungsnachweis für Probeheim eingereicht?
+lnb|Wer muss den LN von Musterstadt Gbf schicken?
+lnb|Wer schickt immer zu spät?
+lnb|Wie lange dauert es bis der Kunde unterschreibt?
+lnb|Wie viele LN haben wir im Dezember?
+lnb|Wie viele LN muss ich noch prüfen?
+lnb|Wie viele Mahnungen hat Kunde Drei dieses Jahr schon bekommen?
+lnb|a-9004 schon was abgerechnet oder noch nix
+lnb|bestellnr von infrago für a-9002 hab ich die irgendwo
+lnb|haben wir den bagger dem kunden schon weiterberechnet
+lnb|hat fwd gezahlt die letzte
+lnb|hat probeheim schon einen ln?
+lnb|mahnung raus an kunde eins wann war das letzte mal
+lnb|nachtzuschlag is der auf der rechnung an fwd mit drauf
+lnb|nummer von der letzten rechnung die raus ist
+lnb|offene posten liste excel stand heute
+lnb|preis sipo stunde bei fwd ab neujahr 42,80 rein
+lnb|rechnungsadresse kunde eins bitte
+lnb|skonto zieht der kunde drei immer, darf der das
+lnb|teilzahlung von fsg kam da was
+lnb|was is geld reingekommen seit montag
+lnb|was nehmen wir bei kunde zwei für die büp stunde
+lnb|weis den ln übungstal zurück, da fehlt der posten von der nachtschicht
+lnb|welche ln sind noch nicht unterschrieben
+lnb|welche rechnungen werden nächste woche fällig
+lnb|wer hat heut nacht dienst in musterstadt
+lnb|wer is bei infrago zuständig für die rechnungen
+lnb|wieviel rechnungen im dezember geschrieben und summe
+lnb|wieviel stunden sa stehn im ln beispielhausen drin
+lnb|zahlungsziel fsg 30 oder 45 tage
+lnb|zahlungsziel kunde eins auf 14 tage runter
+lnb|älteste offene rechnung is von wann
+lnb|überfällig was alles
+lohn|Bis wann muss ich die Dezemberabrechnung fertig haben?
+lohn|Erkläre mir die Zuschläge von Bruno Probst-Probe.
+lohn|Ist der November fertig?
+lohn|Ist die DATEV-Datei fertig?
+lohn|Passen bei Piet die gestempelten Stunden zu den geplanten in dieser Woche?
+lohn|Seit wann gilt der Stundenlohn von Enno Sandmark?
+lohn|Wann hat Sverre zuletzt mehr Geld bekommen?
+lohn|Was blockiert Enno Sandmark?
+lohn|Was blockiert den Abschluss?
+lohn|Was ist die Summe der Löhne im November?
+lohn|Was kann ich freigeben?
+lohn|Was macht der Feiertagszuschlag für den 25. Dezember prozentual aus?
+lohn|Was muss ich heute machen?
+lohn|Welche Abrechnung fehlt?
+lohn|Welche Abwesenheit ist unbezahlt?
+lohn|Welche DATEV-Personalnummer hat Enno Sandmark?
+lohn|Welche Klärungen sind offen?
+lohn|Welche Löhne sind noch offen?
+lohn|Welche Reklamationen gibt es beim Lohn?
+lohn|Welche Schichten sind im Lohn-Monat nicht bestätigt?
+lohn|Welche Schichten sind nicht bestätigt?
+lohn|Welche Spesen gibt es?
+lohn|Welche Steuerklasse hat Enno Sandmark?
+lohn|Welche Stunden aus KW 51 sind noch nicht freigegeben?
+lohn|Welche Tankbelege fehlen?
+lohn|Welche Zuschläge hat Dario Beispiel?
+lohn|Welchen Stundenlohn hat Enno Sandmark?
+lohn|Wer arbeitet Teilzeit?
+lohn|Wer arbeitet am ersten Feiertag und kriegt also Zuschlag?
+lohn|Wer bekommt Nachtzuschlag?
+lohn|Wer hat Ist unter Plan ohne Grund?
+lohn|Wer hat Vorschuss bekommen?
+lohn|Wer hat am Sonntag gearbeitet?
+lohn|Wer hat an Weihnachten gearbeitet?
+lohn|Wer hat diesen Monat die meisten Stunden?
+lohn|Wer hat keinen Stundensatz?
+lohn|Wer hat mehr als 200 Stunden?
+lohn|Wer hat mehr als 48 Stunden in der letzten Woche gemacht?
+lohn|Wer hat noch keinen Stundensatz?
+lohn|Wer hat Überstunden?
+lohn|Wer hatte unbezahlten Urlaub?
+lohn|Wer ist Werkstudent?
+lohn|Wer ist ausgetreten?
+lohn|Wer ist neu und braucht einen Vertrag?
+lohn|Wer steht beim Arbeitszeitkonto im Minus?
+lohn|Wer war krank im Dezember?
+lohn|Wessen Ist-Zeiten fehlen?
+lohn|Wessen Lohn ist gestiegen?
+lohn|Wie hoch ist das Brutto insgesamt?
+lohn|Wie hoch ist der Grundlohn von Enno Sandmark?
+lohn|Wie hoch ist der höchste Vorschuss, den wir dieses Jahr ausgezahlt haben?
+lohn|Wie hoch ist die Auszahlung insgesamt?
+lohn|Wie hoch sind die Abzüge?
+lohn|Wie setzt sich der Lohn von Alba im November zusammen?
+lohn|Wie viel verdient Cleo Musterfeld?
+lohn|Wie viele Feiertagsstunden gibt es?
+lohn|Wie viele Schichten haben null Euro?
+lohn|Wie viele Stunden hat Cleo Musterfeld im Dezember?
+lohn|Wie viele Stunden stehen auf dem Arbeitszeitkonto von Enno Sandmark?
+lohn|Wie viele Stunden waren bezahlter Urlaub?
+lohn|Wie viele Urlaubstage hatte Dario Beispiel?
+lohn|Wie viele Wochenstunden hat Enno Sandmark im Vertrag?
+lohn|Wo weicht Ist von Plan ab?
+lohn|arvid brutto november
+lohn|azk bruno minus 16 weil ausgezahlt
+lohn|azk linus stand jetz
+lohn|bei wem hab ich gar kein stundensatz drin
+lohn|bruno hat angerufen er meint ihm fehlen 8 std im november stimmt das
+lohn|der joris wie viel urlaubstage bezahlt im dez
+lohn|enno und linus wer verdient mehr die stunde
+lohn|fahrgeld elif wieviel tage diesen monat
+lohn|lohnabrechnung november cleo raus?
+lohn|piet krank gewesen wie lange, geht der noch über uns oder schon krankenkasse
+lohn|sa zulage kriegt die joris schon
+lohn|sonntag gearbeitet wer am 20.
+lohn|stundensatz unter 16 euro hat das noch jemand
+lohn|verpflegungspauschale für die leute in übungstal wie viele tage je mann
+lohn|wer hat an den stunden von elif rumgemacht
+lohn|wer hat unbezahlt frei genommen dies monat
+lohn|wieviel plusstunden sind mehr als hundert, also bei wem
+lohn|wieviel zahlen wir im dezember an löhnen insgesamt bis jetz
+lohn|wo steht der kleinwagen 7 und wer hat den
+lohn|zeig ma alle abrechnungen von cleo dies jahr
+master|Bei wem fehlt noch die E-Mail-Adresse?
+master|Funktioniert alles?
+master|Gibt es doppelte Mitarbeiter?
+master|Ist alles gespeichert?
+master|Ist der Server langsam?
+master|Läuft das System?
+master|Steht irgendwo noch ein Auto ohne TÜV rum?
+master|Wann war Elif das letzte Mal in der App angemeldet?
+master|Wann war die letzte Messung?
+master|Wann war die letzte Sicherung?
+master|Was bedeutet HBÜP?
+master|Was darf Joris in der App eigentlich sehen?
+master|Was haben wir im dritten Quartal umgesetzt?
+master|Was hat die Verwaltung heute geändert?
+master|Was hat sich seit gestern geändert?
+master|Was macht Josan automatisch?
+master|Was wurde heute geändert?
+master|Welche Adresse hat Kunde Eins?
+master|Welche Aufnahmen sind offen?
+master|Welche Aufträge haben noch keine Baustelle zugeordnet?
+master|Welche Benachrichtigungen sind rausgegangen?
+master|Welche Daten fehlen?
+master|Welche Daten sind doppelt oder widersprüchlich?
+master|Welche E-Mails wurden verschickt?
+master|Welche Fehler gab es heute?
+master|Welche Fehler gibt es im System?
+master|Welche Funktion ist gestört?
+master|Welche Funktionen gibt es?
+master|Welche Konten gibt es?
+master|Welche Kunden haben wir?
+master|Welche Mitteilungen sind von den Leuten nicht gelesen worden?
+master|Welche Prüfungen sind rot?
+master|Welche Rechte hat die Verwaltung?
+master|Welche Rolle darf den Plan schreiben?
+master|Welche Schalter sind aus?
+master|Welche Schichten sind morgen offen?
+master|Welche Tankbelege hat noch niemand zugeordnet?
+master|Welche Version läuft?
+master|Welche Wochen kann ich archivieren?
+master|Welche Ziel-Stunden sind eingestellt?
+master|Welche zweite Funktion hat Enno Sandmark?
+master|Welcher Mitarbeiter hat kein Konto?
+master|Wer darf den Lohn sehen?
+master|Wer hat den Plan geändert?
+master|Wer hat keine Personalnummer?
+master|Wer hat keinen Zugang?
+master|Wer hat sich zuletzt angemeldet?
+master|Wer hat zuletzt etwas geändert?
+master|Wer ist gerade online?
+master|Wer kann bei uns die Löhne einsehen?
+master|Wer war heute angemeldet?
+master|Wer war noch nie angemeldet?
+master|Wie geht es dem System?
+master|Wie heißt die E-Mail von Enno Sandmark?
+master|Wie viel Speicher ist belegt?
+master|Wie viele Dateien gibt es?
+master|Wie viele Dokumente liegen bei Cleo in der Akte, und fehlt da was?
+master|Wie viele Einträge hat der Verlauf heute?
+master|Wie viele Konten haben wir?
+master|Wie viele LN sind ungeprüft im Speicher?
+master|Wie viele Nutzer haben wir?
+master|Wo finde ich den Mietvertrag von der Wohnung Modell?
+master|Wurde die Rechnung an Kunde Zwei wirklich verschickt?
+master|bitte allen sagen heut nacht ab 23 uhr is die app kurz weg
+master|gibts leute doppelt im system
+master|hat jeder von den leuten n zugang
+master|hat sich heut schon wer krank gemeldet und is das im plan raus
+master|in welcher sprache kriegt sverre seine nachrichten
+master|konten von leuten die gar nich mehr da sind, noch welche aktiv?
+master|letzte sicherung wann
+master|ln die seit wochen auf unterschrift warten?
+master|mach ma 20 handlampen klar beim lieferanten
+master|passwort vom bruno wann zuletzt geändert
+master|probeheim adresse?
+master|telefon von dem ansprechpartner bei fsg
+master|unfall in übungstal, wie weit is die untersuchung
+master|warnleuchten reichen die noch
+master|was hab ich noch auf meiner liste
+master|wer hat alles adminrechte
+master|wer hat gestern abend die schicht in modellingen gelöscht
+master|wer is nächste woche noch nirgends drin
+master|wer kann rechnungen rausschicken außer der chefin
+master|wer war das der dem dario den lohn hochgesetzt hat und wann
+master|wieso kommt der piet nich rein
+master|wieviel stunden hat linus diese woche aufm zettel
+master|zeig ma was heut alles geändert wurde
+material|Auf wie vielen Baustellen liegt Material?
+material|In welchem Regal liegen die Ersatzakkus?
+material|Ist beim Lieferschein von gestern alles angekommen, was wir bestellt hatten?
+material|Reicht das Material für nächste Woche?
+material|Reservier 15 Absperrbaken für Modellingen ab dem 4. Januar.
+material|Wann muss der Bauzaun zurück?
+material|Wann war die letzte Bewegung der Warnleuchte?
+material|Wann wurde die letzte Inventur gemacht und was hat gefehlt?
+material|Was brauche ich morgen für Musterstadt Gbf?
+material|Was fehlt für nächste Woche?
+material|Was geht heute raus?
+material|Was hat Dario Beispiel ausgeliehen?
+material|Was ist kaputt?
+material|Was ist unter Mindestbestand?
+material|Was ist unter dem Mindestbestand?
+material|Was ist verloren gegangen?
+material|Was ist überfällig zurück?
+material|Was ist überfällig?
+material|Was kam diese Woche zurück?
+material|Was kommt heute zurück?
+material|Was kostet das Mietmaterial?
+material|Was kostet uns der Übungs-Bagger pro Tag, und was ist bis heute aufgelaufen?
+material|Was muss heute raus?
+material|Was muss ich nachbestellen?
+material|Was wurde bestellt?
+material|Was wurde diese Woche ausgegeben?
+material|Was wurde heute ausgegeben?
+material|Was wurde „nicht erhalten“ gemeldet?
+material|Welche Artikel gehören zur Kategorie Absperrung?
+material|Welche Artikel sind draußen?
+material|Welche Artikel sind unter Minimum?
+material|Welche Baustelle hat am meisten Material?
+material|Welche Baustelle verbraucht am meisten Material?
+material|Welche Bestellungen sind überfällig?
+material|Welche Geräte müssen geprüft werden?
+material|Welche Geräte müssen im Januar geprüft werden?
+material|Welche Mietgeräte haben wir gerade, und was zahlen wir dafür im Monat?
+material|Welche Prüfung läuft bald ab?
+material|Welche Rückgabe wartet auf die Prüfung?
+material|Welche Rückgaben sind fällig?
+material|Welche Schicht braucht Material am Freitag?
+material|Welches Gerät ist kaputt?
+material|Welches Material fehlt?
+material|Welches Material ist auf Musterstadt Gbf?
+material|Welches Material ist gemietet?
+material|Welches Material ist überfällig?
+material|Wer hat das Funkgerät?
+material|Wer hat das Rottenwarngerät?
+material|Wer hat etwas verloren?
+material|Wer hat noch Material von uns?
+material|Wer hat seine Handlampe noch nicht zurückgegeben?
+material|Wie viel Geld haben wir 2026 für Material ausgegeben?
+material|Wie viele Funkgeräte sind im Lager?
+material|Wie viele Stück sind draußen?
+material|Wie viele Warnwesten haben wir?
+material|Wo liegt das Funkgerät?
+material|Wo steht das Absperrgitter?
+material|batterien für die handlampen noch welche da
+material|bei wem bestelln wir die gitter immer
+material|bestand stimmt nich bei den leuchten, wer hat da zuletzt was gebucht
+material|bis wann geht die miete vom bagger
+material|buch 20 gitter auf musterstadt
+material|hab ich noch was auf meinen namen vom lager
+material|ham wir genug baken für modellingen am montag, brauch 40
+material|hat der enno die lampen heut abgeholt oder nich
+material|is die bestellung mit den warnleuchten schon da
+material|muss ich irgendwas freigeben an bestellungen
+material|rückgabe bagger was kostets wenn wir ihn ne woche länger behalten
+material|was hat dario fürn stundenlohn
+material|was kost ne absperrbake neu
+material|was liegt eigentlich alles in probeheim draußen rum
+material|wieviel is unser lager wert so ungefähr
+material|wieviele rottenwarngeräte sind einsatzbereit, also geprüft und nich kaputt
+material|wo sin die ganzen gitter hin, wir hatten doch über hundert
+material|zehn gitter von musterstadt rüber nach probeheim
+ma|Arbeite ich an Weihnachten?
+ma|Bis wann muss ich die Krankmeldung vom Arzt abgeben?
+ma|Fehlt mir ein Dokument?
+ma|Hab ich am Wochenende frei?
+ma|Habe ich nächste Woche Nachtschicht?
+ma|Hat sich an meinem Plan heute etwas geändert?
+ma|Hat sich mein Plan geändert?
+ma|Ich bin krank, was muss ich tun?
+ma|Ist mein Urlaub genehmigt?
+ma|Kann ich früher gehen?
+ma|Mit wem arbeite ich morgen?
+ma|Muss ich an Silvester arbeiten?
+ma|Wann bekomme ich mein Tankgeld?
+ma|Wann fange ich morgen an?
+ma|Wann ist Pause?
+ma|Wann ist meine Untersuchung?
+ma|Wann krieg ich mein Geld?
+ma|Was bin ich am Montag, Posten oder Aufsicht?
+ma|Was fehlt mir noch für morgen?
+ma|Was ist meine Funktion morgen?
+ma|Was muss ich heute noch machen?
+ma|Was muss ich mitbringen?
+ma|Was muss ich unterschreiben?
+ma|Was steht am Schwarzen Brett?
+ma|Welche Adresse hat meine Baustelle?
+ma|Welche Arbeitskollegen sind am Montag mit mir auf der Baustelle?
+ma|Welche Dokumente fehlen mir?
+ma|Welche Mitteilungen habe ich?
+ma|Welche Nummer hat mein Ansprechpartner?
+ma|Welche Schulung habe ich?
+ma|Welches Auto fahre ich morgen?
+ma|Welches Material habe ich noch?
+ma|Wer holt mich ab?
+ma|Wer ist der Teamleiter?
+ma|Wer ist heute dabei?
+ma|Wer ist mein Sakra?
+ma|Wie ist das Wetter morgen?
+ma|Wie ist die Adresse der Baustelle?
+ma|Wie komme ich zur Baustelle?
+ma|Wie lange muss ich heute arbeiten?
+ma|Wie lange war ich dieses Jahr krank?
+ma|Wie melde ich mich krank?
+ma|Wie viel Urlaub habe ich noch?
+ma|Wie viel habe ich im November verdient?
+ma|Wie viele Nachtstunden habe ich?
+ma|Wie viele Schichten habe ich im Dezember?
+ma|Wie viele Stunden habe ich diese Woche?
+ma|Wie viele Urlaubstage habe ich genommen?
+ma|Wo ist mein Vertrag?
+ma|Wo muss ich morgen hin?
+ma|Wo schlafe ich?
+ma|Wurde meine Schicht abgesagt?
+ma|arzt g25 muss ich wieder? wann
+ma|bus 5 ist fertig von werkstatt?
+ma|chef sagt nacht extra geld, wieviel ist das für mich
+ma|feiertag morgen arbeit gibt mehr geld ja
+ma|habe ich schlüssel von lager noch bei mir oder abgegeben
+ma|hast du krankschein von mir bekommen, hab foto geschickt
+ma|mein ausweis sipo bis wann gut
+ma|mein urlaub januar ist ja oder nein
+ma|morgen ich arbeit oder frei
+ma|muss ich warnleuchte mitbringen oder is schon da
+ma|nachricht von büro heute war eine? handy war aus
+ma|neue jacke wann kommt, ich warte schon lang
+ma|nächste woche plan bitte ganze woche
+ma|pause wird abgezogen auch wenn ich keine mache oder wie
+ma|stunden von gestern sind drin? ich war bis 6 abend
+ma|telefon von aufsicht musterstadt brauche
+ma|treffpunkt is wo genau bitte karte
+ma|was verdient der arvid in stunde
+ma|wieviel plus stunden ich hab auf konto
+projektmanager|Bis wann läuft der Auftrag A-9004?
+projektmanager|Den Leistungsnachweis Probeheim vom 22.12. bitte korrigieren: Linus war 10 Stunden da, nicht 8.
+projektmanager|Gibt es Projekte ohne eingetragenes Budget?
+projektmanager|Haben wir genug Leute für Projekt Übung Eins?
+projektmanager|Kann ich A-9001 annehmen?
+projektmanager|Können wir A-9001 annehmen?
+projektmanager|Passen die gemeldeten Stunden von gestern in Musterstadt zum Leistungsnachweis?
+projektmanager|Wann endet Projekt Übung Eins?
+projektmanager|Was fehlt für Projekt Übung Eins?
+projektmanager|Was haben wir bei Projekt Übung Drei bisher abgerechnet und was steht noch aus?
+projektmanager|Was kostet Projekt Übung Eins?
+projektmanager|Was steht nächste Woche bei Projekt Übung Eins an?
+projektmanager|Was wurde diese Woche geschafft?
+projektmanager|Welche Angebote sind offen?
+projektmanager|Welche Aufträge haben wir von Kunde Eins?
+projektmanager|Welche Aufträge laufen in den nächsten vier Wochen aus?
+projektmanager|Welche Baustellen gehören zu Projekt Übung Eins?
+projektmanager|Welche Betra gilt für Musterstadt Gbf?
+projektmanager|Welche Leistungsnachweise aus dem Dezember sind noch nicht eingereicht?
+projektmanager|Welche Meilensteine kommen?
+projektmanager|Welche Nachträge gibt es?
+projektmanager|Welche Position im LV von A-9001 ist schon ausgeschöpft?
+projektmanager|Welche Projekt-Nr. hat Projekt Übung Zwei?
+projektmanager|Welche Projekte beginnen im Januar?
+projektmanager|Welche Projekte haben keinen Plan?
+projektmanager|Welche Projekte laufen gerade?
+projektmanager|Welche Projekte sind fertig?
+projektmanager|Welche Projekte sind über dem Budget?
+projektmanager|Welche Sperrpausen haben wir?
+projektmanager|Welche Unterlagen fehlen für Projekt Übung Eins?
+projektmanager|Welche meiner Projekte liegen gerade über den Soll-Stunden?
+projektmanager|Welcher Kunde lässt sich mit dem Unterschreiben am längsten Zeit?
+projektmanager|Welches Budget ist fast verbraucht?
+projektmanager|Welches Projekt hat die meisten Stunden?
+projektmanager|Welches Projekt ist zu spät?
+projektmanager|Welches Risiko hat Projekt Übung Eins?
+projektmanager|Wer arbeitet an Projekt Übung Eins?
+projektmanager|Wer hat das Budget von P-9001 zuletzt geändert und von wie viel auf wie viel?
+projektmanager|Wer ist der Kunde von Projekt Übung Eins?
+projektmanager|Wer leitet Projekt Übung Eins?
+projektmanager|Wie hoch ist der Auftragswert von Projekt Übung Eins?
+projektmanager|Wie hoch ist der Rest von Projekt Übung Eins?
+projektmanager|Wie ist der Baufortschritt?
+projektmanager|Wie steht Projekt Übung Eins?
+projektmanager|Wie viel Budget ist bei Projekt Übung Eins noch übrig?
+projektmanager|Wie viel Prozent der Stunden sind bei Modellingen Hbf verbraucht, und wie viele Wochen läuft die Baustelle noch?
+projektmanager|Wie viel ist abgerufen?
+projektmanager|Wie viele Projekte hat Kunde Zwei?
+projektmanager|Wie viele Schichten hat Projekt Übung Eins noch?
+projektmanager|Wie viele Stunden sind für Projekt Übung Eins noch übrig?
+projektmanager|Wo waren im Dezember mehr Leute draußen, als der Kunde bestellt hat?
+projektmanager|a-9003 gehört der zu übung zwei oder drei
+projektmanager|a-9006 auf abgeschlossen
+projektmanager|bagger, der gemietete, auf welches projekt läuft der und was kostet der am tag
+projektmanager|den ln von gestern beispielhausen zurück an alba, da fehlt die pause
+projektmanager|hab ich heute noch was zum freigeben liegen
+projektmanager|hat beispielhausen schon nen ln für montag und dienstag
+projektmanager|hat der kunde zwei den ln von letzter woche schon unterschrieben oder hängt der noch
+projektmanager|liegt der unterschriebene auftrag von a-9005 irgendwo bei uns
+projektmanager|ln zurückgekommen? einer von kunde drei hat was von fehler gesagt
+projektmanager|marge übung eins?
+projektmanager|rechnung für übung eins dezember schonmal vorbereiten aber NICHT rausschicken
+projektmanager|reich die ln von musterstadt für kw 51 ein
+projektmanager|schick kunde zwei ne erinnerung wegen der unterschrift aufm ln
+projektmanager|sollstunden übung zwei hoch auf 1200 und schreib dazu mit kunde abgesprochen
+projektmanager|sverre war der diese woche überhaupt auf probeheim
+projektmanager|warum is übung zwei so teuer geworden im november
+projektmanager|was hat die fsg dieses jahr bei uns für umsatz gebracht
+projektmanager|was läuft eigentlich über die feiertage bei mir
+projektmanager|welche aufgaben sind bei übung drei überfällig
+projektmanager|wer macht die aufsicht in übungstal am montag
+projektmanager|wie viel budget is noch übrig bei übung eins
+qm|Auf welcher Baustelle war seit mehr als vier Wochen keine Kontrolle?
+qm|Bei welcher Abweichung ist die Wirksamkeit offen?
+qm|Bei welcher Unfallart häufen sich die Fälle?
+qm|Ist Musterstadt Gbf auditfähig?
+qm|Ist der letzte Unfall schon bei der Berufsgenossenschaft gemeldet?
+qm|Sind wir bereit für das Audit?
+qm|Stehen für Januar schon Kontrolltermine fest?
+qm|Wann war die letzte Kontrolle auf Übungstal Tunnel und wie ist sie ausgegangen?
+qm|Was hat der Kunde InfraGo dieses Jahr bei uns beanstandet?
+qm|Was ist im Datencenter unvollständig?
+qm|Was ist im Dezember passiert?
+qm|Was liegt im Papierkorb?
+qm|Was wiederholt sich?
+qm|Was würde ein Prüfer morgen in Musterstadt finden?
+qm|Welche Abweichung ist die schlimmste?
+qm|Welche Abweichungen gibt es auf Beispielhausen Bf?
+qm|Welche Abweichungen sind offen?
+qm|Welche Abweichungen sind wesentlich?
+qm|Welche Anforderungen der DB fehlen?
+qm|Welche Baustelle wurde lange nicht kontrolliert?
+qm|Welche Dokumente gibt es zu Musterstadt Gbf?
+qm|Welche Dokumente laufen bald ab?
+qm|Welche Dokumente sind neu?
+qm|Welche Dokumente sind noch zu klären?
+qm|Welche Einweisungen fehlen?
+qm|Welche Führerscheine wurden dieses Halbjahr noch nicht kontrolliert?
+qm|Welche Kontrollen gab es diese Woche?
+qm|Welche Lehren haben wir gezogen?
+qm|Welche Lücken hat die Audit-Mappe?
+qm|Welche Maßnahme war nicht wirksam?
+qm|Welche Maßnahme wartet auf Prüfung?
+qm|Welche Maßnahmen sind überfällig?
+qm|Welche Nachweise fehlen für das Audit?
+qm|Welche Pflicht ist vor dem Einsatz nicht gedeckt?
+qm|Welche Prozesse sind veraltet?
+qm|Welche Reklamationen gibt es?
+qm|Welche Sofortmaßnahmen laufen?
+qm|Welche Unfälle hatten wir dieses Jahr?
+qm|Welche Unterweisungen sind abgelaufen?
+qm|Welche Ursachen kommen oft vor?
+qm|Welche Zuordnungen muss ich bestätigen?
+qm|Wer entscheidet bei der Einsatzplanung?
+qm|Wer hat die meisten Abweichungen?
+qm|Wer hat keine gültige Tauglichkeit?
+qm|Wer hat zu viel gearbeitet?
+qm|Wer ist für die Maßnahme verantwortlich?
+qm|Wer kontrolliert den Prozess Leistungsnachweise?
+qm|Wer war beim Unfall in Modellingen dabei?
+qm|Wie hat sich die Zahl der Mängel gegenüber dem letzten Jahr entwickelt?
+qm|Wie lange brauchen wir für eine Abweichung?
+qm|Wie steht die DB-Erklärung?
+qm|Wie viele Abweichungen haben wir geschlossen?
+qm|Wie viele Abweichungen sind geschlossen?
+qm|Wie viele Dokumente sind ohne Objekt?
+qm|Wie viele Kontrollen haben wir im vierten Quartal gemacht, und wie viele davon mit Beanstandung?
+qm|Wo passieren die meisten Fehler?
+qm|Wurde die Ruhezeit eingehalten?
+qm|arbeitet grade jemand ohne gültigen sipo ausweis
+qm|beinahunfall wurde da was gemeldet die woche
+qm|bruno hat der helm und s3 schuhe gekriegt mit unterschrift
+qm|g25 bei wem läuft die ab bis ende januar
+qm|hat cleo den ersthelfer noch oder is der abgelaufen
+qm|hat wer länger als 10 stunden gearbeitet im dezember
+qm|joris unterweisung is die von diesem jahr drin
+qm|rottenwarngeräte wann warn die zuletzt geprüft
+qm|sas haben wir wieviele mit gültigem schein
+qm|sicherungsplan beispielhausen, welche version gilt
+qm|unfälle dieses jahr, wieviele?
+qm|welche baustelle macht am meisten ärger mit mängeln
+qm|welche leute ham noch nie ne schulung gehabt bei uns
+statistiker|Auf welchen Baustellen legen wir gerade drauf?
+statistiker|Bei welchen Aufträgen haben wir mehr Stunden gebraucht als geplant?
+statistiker|Durchschnittliche Stunden pro Mitarbeiter
+statistiker|Exportier mir alle Schichten vom November mit Baustelle, Funktion und Stunden als CSV.
+statistiker|Gib mir die zehn größten Kostenposten vom Dezember, der Größe nach.
+statistiker|Häng die Umsatztabelle 2026 bei den Dokumenten ab, dass die anderen sie auch finden.
+statistiker|Hängen wir beim Umsatz stark an einem einzigen Kunden?
+statistiker|Ist das Datenbild vollständig?
+statistiker|P-9002 wieviel vom budget is weg
+statistiker|Sortier die Mitarbeiter nach Krankheitstagen in diesem Jahr, die meisten zuerst.
+statistiker|Vergleich mal A-9001 mit A-9005 bei Stunden, Kosten und was übrig bleibt.
+statistiker|Vergleiche November mit Dezember
+statistiker|Was ist an geleisteter Arbeit noch gar nicht abgerechnet, in Euro?
+statistiker|Was ist erbracht, aber noch nicht berechnet?
+statistiker|Was kostet eine Schicht?
+statistiker|Was kostet uns ein Einsatztag?
+statistiker|Was müssen wir noch kassieren?
+statistiker|Welche Baustelle hat die beste Marge?
+statistiker|Welche Baustelle hat die meisten Stunden?
+statistiker|Welche Baustelle macht Verlust?
+statistiker|Welche Festbeträge sind offen?
+statistiker|Welche Funktion wird am meisten gebraucht?
+statistiker|Welche Kosten sind ohne Baustelle?
+statistiker|Welche Zuordnungen sind offen?
+statistiker|Welche eigenen Kosten sind eingetragen?
+statistiker|Welcher Kontenrahmen ist eingestellt?
+statistiker|Welcher Kunde bringt am meisten Gewinn?
+statistiker|Welcher Kunde hat die meisten Schichten?
+statistiker|Welcher Kunde hat uns 2026 am meisten Geld gebracht?
+statistiker|Welcher Monat war der stärkste?
+statistiker|Welcher Wagen frisst am meisten, gerechnet auf hundert Kilometer?
+statistiker|Welcher Wochentag ist am stärksten?
+statistiker|Wie entwickelt sich der Umsatz?
+statistiker|Wie hat sich der Umsatz von Januar bis jetzt Monat für Monat entwickelt?
+statistiker|Wie hoch ist der Krankenstand?
+statistiker|Wie hoch ist der Verlust insgesamt?
+statistiker|Wie hoch ist die Mindestlohn-Aufstockung?
+statistiker|Wie hoch ist die Prognose bis Projektende?
+statistiker|Wie hoch sind die Erlöse von Musterstadt Gbf?
+statistiker|Wie hoch sind die Gemeinkosten?
+statistiker|Wie hoch sind die Kosten von Musterstadt Gbf?
+statistiker|Wie hoch sind die Reisekosten?
+statistiker|Wie hoch sind die offenen Forderungen?
+statistiker|Wie hoch war der Krankenstand im November in Prozent?
+statistiker|Wie ist die Auslastung?
+statistiker|Wie ist die Prognose für den Monat?
+statistiker|Wie teilen sich die Stunden im Dezember auf Tag, Nacht und Wochenende auf?
+statistiker|Wie viel Lohn kostet uns Beispielhausen Bf?
+statistiker|Wie viel Prozent der Schichten sind bestätigt?
+statistiker|Wie viele Abweichungen gab es im Dezember?
+statistiker|Wie viele Ausfälle gab es?
+statistiker|Wie viele Baustellen hatten wir dieses Jahr?
+statistiker|Wie viele Baustellen sind im Minus?
+statistiker|Wie viele Doppelschichten gab es?
+statistiker|Wie viele Einsätze mit Auto gab es?
+statistiker|Wie viele Ist-Stunden haben wir?
+statistiker|Wie viele Kilometer sind wir gefahren?
+statistiker|Wie viele Leistungsnachweise hatten wir im November?
+statistiker|Wie viele Leute arbeiten für Kunde Eins?
+statistiker|Wie viele Leute waren im Oktober im Schnitt pro Tag draußen?
+statistiker|Wie viele Liter haben wir getankt?
+statistiker|Wie viele Mitarbeiter waren im Dezember im Einsatz?
+statistiker|Wie viele Nachtschichten hatten wir diesen Monat?
+statistiker|Wie viele Netto-Stunden hatten wir im November?
+statistiker|Wie viele Schichten hatten wir im November?
+statistiker|Wie viele Schichten hatten wir im letzten Quartal?
+statistiker|Wie viele Schichten pro Mitarbeiter?
+statistiker|Wie viele Schichten sind dieses Jahr ausgefallen, weil Leute gefehlt haben?
+statistiker|Wie viele Schichten wurden abgesagt?
+statistiker|Wie viele Stunden am Wochenende?
+statistiker|Wie viele Stunden haben wir diesen Monat gearbeitet?
+statistiker|Wie viele Stunden hatten wir im letzten Quartal?
+statistiker|Wie viele Stunden sind diesen Monat geleistet?
+statistiker|Wie viele Stunden sind noch geplant?
+statistiker|Wie viele Tage Urlaub wurden genommen?
+statistiker|Wie viele aktive Mitarbeiter hatten wir im Dezember?
+statistiker|Wie viele neue Mitarbeiter hatten wir dieses Jahr?
+statistiker|Wie viele offene Posten haben wir im Dezember?
+statistiker|Wie werden die Pauschalkosten verteilt?
+statistiker|Wo fehlt der Erlös?
+statistiker|a-9003 soll ist stunden wie siehts aus
+statistiker|bester monat dies jahr und der schlechteste
+statistiker|büp gegen sipo wo bleibt mehr hängen
+statistiker|druck mir die stundenübersicht 150er und 300er funktion, letzten monat
+statistiker|infrago und fwd wer macht mehr aus bei uns
+statistiker|kosten fuhrpark 2026 ohne tanken
+statistiker|krank tage winter ggü sommer mal
+statistiker|kunde drei raus aus der auswertung und nochmal summe
+statistiker|mach ma ne excel mit umsatz pro kunde 2026
+statistiker|materialkosten nach baustelle aufdröseln dies jahr
+statistiker|mietkosten bagger bisher
+statistiker|musterstadt lohnt sich das eigentlich noch
+statistiker|mängel zähln je baustelle und dann rangliste
+statistiker|nachtschichten im dezember wieviele warns bis jetzt
+statistiker|pdf quartalsbericht q4 bitte, umsatz kosten stunden reicht
+statistiker|rechne ma durch was projekt drei bis jetzt gebracht hat
+statistiker|sprit dies quartal mehr oder weniger als im sommerquartal
+statistiker|stunden joris 2026 pro monat, als tabelle
+statistiker|tankkosten pro wagen auflisten seit september
+statistiker|umsatz dies jahr gegen letztes, wie viel prozent
+statistiker|unfälle 26 im vergleich zu 25, mehr geworden?
+statistiker|was geben wir für unterkünfte aus im monat so
+statistiker|was ham wir november umgesetzt
+statistiker|was kostet uns ne sipo stunde im schnitt mit allem drum und dran
+statistiker|wer hat die meisten stunden gekloppt dieses jahr top 5
+statistiker|wie lang brauchen die kunden im schnitt bis se zahlen
+statistiker|wieviel prozent vom umsatz geht für löhne drauf
+statistiker|wieviel stunden letzte woche alle zusamm
+statistiker|zeig stunden kw 50 und 51 im vergleich je baustelle
+statistiker|überstunden insgesamt grad auf allen konten
+teamleiter|Bei welcher Baustelle muss ich nachfassen?
+teamleiter|Hat Bruno die Unterweisung schon gemacht?
+teamleiter|Hat Dario Beispiel am Montag Zeit?
+teamleiter|Hat jemand keine gültige G25?
+teamleiter|Ist Cleo Musterfeld schon da?
+teamleiter|Seit wann ist Alba eigentlich bei uns?
+teamleiter|Wann fangen wir morgen an?
+teamleiter|Wann hatte Cleo Musterfeld zuletzt frei?
+teamleiter|Wann ist Schichtende heute?
+teamleiter|Was fehlt für morgen?
+teamleiter|Was gibt es Neues im Baustellen-Postfach?
+teamleiter|Was liegt bei mir?
+teamleiter|Was muss ich heute erledigen?
+teamleiter|Was steht am Montag im Büro an?
+teamleiter|Was wartet auf mich?
+teamleiter|Was wurde am Plan geändert?
+teamleiter|Welche Aufgaben habe ich ohne Frist?
+teamleiter|Welche Aufgaben muss ich prüfen?
+teamleiter|Welche Aufgaben sind blockiert?
+teamleiter|Welche Einsätze sind ohne LN?
+teamleiter|Welche Ereignisse gab es auf Musterstadt Gbf?
+teamleiter|Welche Fotos gibt es von Musterstadt Gbf?
+teamleiter|Welche LN fehlen von meinem Team?
+teamleiter|Welche Rolle habe ich?
+teamleiter|Welche Schicht ist am Freitag noch offen?
+teamleiter|Welche Schichten sind am Donnerstag offen?
+teamleiter|Welche Telefonnummer hat der Kunde von Musterstadt Gbf?
+teamleiter|Welche Telefonnummer steht bei mir?
+teamleiter|Welche Unterweisung fehlt?
+teamleiter|Welche Verträge laufen in den nächsten drei Monaten aus?
+teamleiter|Welches Material brauchen wir morgen?
+teamleiter|Welches Material ist auf Beispielhausen Bf?
+teamleiter|Welches Material ist im Einsatz?
+teamleiter|Wer arbeitet nächste Woche nachts?
+teamleiter|Wer bringt das Material?
+teamleiter|Wer darf Auto fahren?
+teamleiter|Wer fährt morgen mit wem?
+teamleiter|Wer hat den LN noch nicht abgegeben?
+teamleiter|Wer hat die Schlüssel vom Auto?
+teamleiter|Wer hat diese Woche zu wenig Ruhe?
+teamleiter|Wer hat noch nicht bestätigt?
+teamleiter|Wer hat zu viele Aufgaben?
+teamleiter|Wer hat zwischen Weihnachten und Neujahr frei?
+teamleiter|Wer ist am Freitag Sakra?
+teamleiter|Wer ist der Chef auf der Baustelle?
+teamleiter|Wer ist heute Sakra in Musterstadt Gbf?
+teamleiter|Wer ist heute in meinem Team?
+teamleiter|Wer ist noch nicht eingecheckt?
+teamleiter|Wer kann heute Nacht einspringen?
+teamleiter|Wer kommt morgen nicht?
+teamleiter|Wer schläft in welchem Hotel?
+teamleiter|Wer versteht von den Leuten draußen gut Deutsch?
+teamleiter|Wer von den Leuten darf überhaupt Auto fahren?
+teamleiter|Wer war diese Woche am meisten im Einsatz?
+teamleiter|Wer war im Dezember am häufigsten krank?
+teamleiter|Wie lange arbeitet Cleo Musterfeld heute?
+teamleiter|Wie viel hat Kastenwagen 2 diesen Monat verbraucht?
+teamleiter|Wie viele Baustellentage haben wir diese Woche?
+teamleiter|Wie viele Leute habe ich morgen?
+teamleiter|Wie viele Schichten wurden abgelehnt?
+teamleiter|Wie viele Stunden hat jede Funktion diese Woche?
+teamleiter|Wie viele Überstunden hat Cleo angesammelt?
+teamleiter|Wo ist der Treffpunkt morgen in Musterstadt Gbf?
+teamleiter|Wo müssen wir morgen hin?
+teamleiter|bei wem läuft bald die g25 ab
+teamleiter|elif und enno wo sind die heut
+teamleiter|enno zwei tage abfeiern 29 und 30
+teamleiter|geburtstage im januar?
+teamleiter|hab ich dem linus den 8. januar schon genehmigt oder nich
+teamleiter|hak die aufgabe mit den parkausweisen ab
+teamleiter|hat dario sein attest schon gebracht
+teamleiter|hat der enno die sache mit den schlüsseln erledigt
+teamleiter|hat kunde drei die rechnung gezahlt
+teamleiter|kranke ohne schein nach drei tagen, wer
+teamleiter|notfallnummer vom piet, schnell
+teamleiter|resturlaub 2026 der verfällt, wen muss ich da anhauen
+teamleiter|urlaub linus und arvid überschneidet sich das im januar
+teamleiter|was verdient der enno die stunde
+teamleiter|wer hat dem arvid den urlaub abgelehnt und warum
+teamleiter|wer hat meine nachricht wegen der schulung noch nich gelesen
+teamleiter|wer hat noch keine winterjacke gekriegt
+teamleiter|wer ist Sakra am 17.12.2026 bei Beispielhausen Bf?
+teamleiter|wieviel urlaub hat die elif noch
+teamleiter|wieviele sind heut da und wieviele fehlen
+teamleiter|wo is der joris grad gemeldet, adresse mein ich
+teamleiter|zu spät gekommen diese woche, wer und wie oft
+unterkunft|Bei welcher Unterkunft fehlt die Adresse?
+unterkunft|Für wen ist die Fahrt zu weit?
+unterkunft|Hat jeder, der am Montag in Modellingen arbeitet, ein Bett?
+unterkunft|Ist eine der Unterkünfte im Januar überbucht?
+unterkunft|Reisen am Mittwoch Leute ab, und wird dann etwas frei?
+unterkunft|Sind alle für morgen untergebracht?
+unterkunft|Wann endet der Mietvertrag von Haus Übungsblick?
+unterkunft|Wann ist die nächste Übergabe?
+unterkunft|Was kosten alle Unterkünfte im Dezember?
+unterkunft|Was kosten unsere Unterkünfte im Monat?
+unterkunft|Was kostet Haus Übungsblick?
+unterkunft|Was kostet eine Nacht in der Pension Probe?
+unterkunft|Was war beim letzten Aufenthalt zu beachten?
+unterkunft|Welche Buchung muss ich verlängern?
+unterkunft|Welche Buchungen haben keine Schicht?
+unterkunft|Welche Entscheidung ist dringend?
+unterkunft|Welche Entscheidungen hat die Prüfung vorbereitet?
+unterkunft|Welche Häuser stehen leer?
+unterkunft|Welche Kaution ist noch offen?
+unterkunft|Welche Miete ist offen?
+unterkunft|Welche Mietrechnungen von Vermietern sind noch offen?
+unterkunft|Welche Probleme wurden in den Unterkünften gemeldet?
+unterkunft|Welche Schäden gibt es?
+unterkunft|Welche Unterkunft endet im Januar?
+unterkunft|Welche Unterkunft hat eine Küche?
+unterkunft|Welche Unterkunft ist die günstigste?
+unterkunft|Welche Unterkunft ist voll?
+unterkunft|Welche Unterkunft ist überbelegt?
+unterkunft|Welche Unterkunft liegt am nächsten an Übungstal Tunnel?
+unterkunft|Welches Haus hat freie Betten?
+unterkunft|Wer braucht nächste Woche ein Bett?
+unterkunft|Wer hat den Schlüssel?
+unterkunft|Wer hat noch kein Bett?
+unterkunft|Wer ist der Ansprechpartner von Haus Übungsblick?
+unterkunft|Wer teilt sich ein Zimmer mit Cleo Musterfeld?
+unterkunft|Wer wohnt in Haus Übungsblick?
+unterkunft|Wer zieht am Freitag aus?
+unterkunft|Wer zieht aus am 21.12.2026 bei Musterstadt Gbf?
+unterkunft|Wer zieht nächste Woche ein?
+unterkunft|Wie hoch sind die Stornokosten?
+unterkunft|Wie ist die Adresse von Haus Übungsblick?
+unterkunft|Wie lange bleibt Dario Beispiel noch?
+unterkunft|Wie viel sparen wir mit Unterkunft statt Fahrt?
+unterkunft|Wie viele Betten sind frei?
+unterkunft|Wie viele Leute schlafen heute in Haus Übungsblick?
+unterkunft|Wie viele Nächte war Cleo Musterfeld im Hotel?
+unterkunft|Wie viele Nächte war Sverre im November auswärts?
+unterkunft|Wie viele Plätze hat Haus Übungsblick?
+unterkunft|Wie viele Zimmer und Betten hat die Wohnung Modell genau?
+unterkunft|Wie viele bezahlte Nächte stehen leer?
+unterkunft|Wie war die Auslastung unserer Unterkünfte im letzten Quartal?
+unterkunft|Wie weit ist Haus Übungsblick von der Baustelle weg?
+unterkunft|Wo gibt es noch Platz in der Nähe von Musterstadt Gbf?
+unterkunft|Wo ist noch ein Bett frei?
+unterkunft|Wo schläft Cleo Musterfeld?
+unterkunft|ab wann kann man da rein morgen, pension probe
+unterkunft|bis wann muss ich haus übungsblick kündigen
+unterkunft|gibts da wlan und ne küche in haus übungsblick
+unterkunft|heizung wohnung modell is das schon gemeldet
+unterkunft|is über weihnachten irgendwer in haus übungsblick
+unterkunft|kann elif n einzelzimmer kriegen irgendwo ab 4.1.
+unterkunft|kann man bei der pension noch absagen für montag ohne zahlen
+unterkunft|schlüssel wohnung modell wer hat den
+unterkunft|tausch enno und cleo die wolln andersrum schlafen
+unterkunft|wann is bruno ausgezogen, der sagt donnerstag, vermieter sagt freitag
+unterkunft|wann war zuletzt putzen in haus übungsblick
+unterkunft|was hat die übernachterei für projekt übung zwei gekostet bis jetzt
+unterkunft|was is billiger für 4 mann drei wochen, pension oder wohnung
+unterkunft|was kost die pension probe pro nase und nacht
+unterkunft|wer fährt eig jeden tag heim statt im haus zu schlafen, joris?
+unterkunft|wer pennt mit linus im zimmer
+unterkunft|wer reist sonntag an
+unterkunft|wie is die adresse von der pension, steh hier im dunkeln
+unterkunft|wo soll ich eigentlich pennen nächste woche
+verwaltung|Hat Alba noch gültige Papiere, um draußen zu arbeiten?
+verwaltung|Hat Dario Beispiel einen Vertrag?
+verwaltung|Ist bei irgendwem die Aufenthaltserlaubnis abgelaufen oder kurz davor?
+verwaltung|Ist die Kündigung von Arvid bei den Unterlagen abgelegt?
+verwaltung|Seit wann ist Bruno eigentlich bei uns?
+verwaltung|Von wem fehlt uns noch die Bescheinigung vom Arzt?
+verwaltung|Wann hat Cleo Musterfeld angefangen?
+verwaltung|Wann läuft der SiPo-Schein von Alba Testmann ab?
+verwaltung|Wann war Dario zuletzt beim Betriebsarzt?
+verwaltung|Was kosten die Schulungen?
+verwaltung|Welche Arbeitsverträge sind befristet und laufen im ersten Quartal aus?
+verwaltung|Welche Aufenthaltstitel sind abgelaufen?
+verwaltung|Welche Dokumentation hat die Verwaltung?
+verwaltung|Welche Dokumente fehlen bei Cleo Musterfeld?
+verwaltung|Welche Dokumente muss ich prüfen?
+verwaltung|Welche Dokumente wurden abgelehnt?
+verwaltung|Welche Dokumenttypen gibt es?
+verwaltung|Welche Größe haben die Schuhe?
+verwaltung|Welche Kosten hat die Verwaltung eingetragen?
+verwaltung|Welche Krankmeldungen fehlen?
+verwaltung|Welche Nachweise laufen im Januar ab?
+verwaltung|Welche Nationalität hat Cleo Musterfeld?
+verwaltung|Welche PSA ist unter Mindestbestand?
+verwaltung|Welche PSA wurde bestellt?
+verwaltung|Welche PSA-Ausgabe ist ohne Unterschrift?
+verwaltung|Welche PSA-Bestellung ist offen?
+verwaltung|Welche Papiere laufen im Januar ab?
+verwaltung|Welche Personalakte ist unvollständig?
+verwaltung|Welche Post ist neu?
+verwaltung|Welche Schichten sind wegen Nachweisen gefährdet?
+verwaltung|Welche Schulungen sind bezahlt?
+verwaltung|Welche Schulungen sind im Januar?
+verwaltung|Welche Schulungen stehen im Januar an und wer muss hin?
+verwaltung|Welche Telefonnummer hat Dario Beispiel?
+verwaltung|Welche Unterweisungen fehlen für Musterstadt?
+verwaltung|Welche Urlaubsanträge sind offen?
+verwaltung|Welche Vorschüsse sind beantragt?
+verwaltung|Welcher Lieferant liefert die PSA?
+verwaltung|Welcher Schein ist Pflicht?
+verwaltung|Welcher Schein ist Voraussetzung für Sakra?
+verwaltung|Wer braucht eine neue Unterweisung?
+verwaltung|Wer darf bei uns alles als Sicherungsaufsicht arbeiten?
+verwaltung|Wer darf morgen nicht arbeiten?
+verwaltung|Wer hat Geburtstag diesen Monat?
+verwaltung|Wer hat bald Jubiläum?
+verwaltung|Wer hat den SiPo-Schein?
+verwaltung|Wer hat eine Sakra-Qualifikation?
+verwaltung|Wer hat einen Sipo-Schein?
+verwaltung|Wer hat gekündigt?
+verwaltung|Wer hat kein Foto?
+verwaltung|Wer hat keine AU abgegeben?
+verwaltung|Wer hat keine Warnweste bekommen?
+verwaltung|Wer hat keinen Ausweis abgegeben?
+verwaltung|Wer hat noch viel Resturlaub?
+verwaltung|Wer hat noch Übertrag vom letzten Jahr?
+verwaltung|Wer hat seine Unterweisung für dieses Jahr noch nicht unterschrieben?
+verwaltung|Wer hat sich nicht verfügbar gemeldet?
+verwaltung|Wer ist länger als sechs Wochen krank?
+verwaltung|Wer ist neu im Dezember?
+verwaltung|Wer ist nicht planbar und warum?
+verwaltung|Wer ist ohne Vertretung abwesend?
+verwaltung|Wer ist ohne gültigen Ausweis eingeplant?
+verwaltung|Wer spricht Polnisch?
+verwaltung|Wessen Nachweis läuft im Januar ab?
+verwaltung|Wessen Probezeit endet?
+verwaltung|Wessen Urlaub ist genehmigt?
+verwaltung|Wessen Vertrag endet bald?
+verwaltung|Wie ist die Adresse von Cleo Musterfeld?
+verwaltung|Wie viel Urlaub hat Alba Testmann genommen?
+verwaltung|Wie viel Urlaub hat Elif Übungsberg noch?
+verwaltung|Wie viel Urlaubsanspruch hat Alba Testmann?
+verwaltung|Wie viele Anträge warten auf mich?
+verwaltung|Wie viele Leute haben wir im Moment fest angestellt?
+verwaltung|Wie viele Mitarbeiter arbeiten in Teilzeit?
+verwaltung|Wie viele Schichten sind von Abwesenheiten betroffen?
+verwaltung|Wo ist der Mietvertrag der Unterkunft?
+verwaltung|adresse arvid noch die alte?
+verwaltung|bei wem läuft die g25 bald ab
+verwaltung|dario schuhgröße?
+verwaltung|erste hilfe schein wer hat den alles, brauch die liste
+verwaltung|führerschein piet kontrolliert wann zuletzt
+verwaltung|geburtstage im januar wer alles
+verwaltung|hat der piet den urlaub jetz genehmigt bekommen oder net
+verwaltung|hat elif ihre warnjacke schon gekriegt
+verwaltung|helme noch da in M oder muss ich bestellen
+verwaltung|linus wie oft krank dies jahr
+verwaltung|sind zu viele weg an silvester
+verwaltung|sipo ausweis vom joris gültig bis?
+verwaltung|urlaubsanträge liegen da noch welche rum
+verwaltung|was fehlt noch in der akte von cleo
+verwaltung|welche sprache spricht enno, wegen dem brief
+verwaltung|wen kann man anrufen wenn dem enno was passiert
+chefin|Wer arbeitet am Montag, 28.12.2026? Liste der eingeplanten Leute mit Baustelle und Schicht.
+chefin|Wo arbeitet Linus Tannreich morgen, Freitag, 25.12.2026? Baustelle und Schichtzeit.
+chefin|Wer ist am Samstag, 26.12.2026, frei, also nicht eingeplant und nicht abwesend? Liste der verfügbaren Leute.
+chefin|Wer fehlt heute, Donnerstag, 24.12.2026? Liste aller Abwesenden mit Grund (krank, Urlaub, unentschuldigt).
+chefin|Wo arbeiten die Leute heute, Donnerstag, 24.12.2026? Übersicht der Baustellen mit den eingeplanten Personen.
+chefin|Wer arbeitet heute, Donnerstag, 24.12.2026, in der Nachtschicht? Liste der Personen mit Baustelle.
+chefin|Wo arbeitet Joris Fernbach am Montag, 28.12.2026? Baustelle und Schichtzeit.
+chefin|Wie viele Leute sind heute, Donnerstag, 24.12.2026, auf der Baustelle Probeheim Strecke eingeplant? Anzahl.
+chefin|Wo fehlt nächste Woche (KW 53, 28.12.2026 bis 03.01.2027) noch Personal? Liste der unbesetzten Schichten nach Baustelle und Tag.
+chefin|Gibt es diese Woche (KW 52, 21.12. bis 27.12.2026) Doppelbelegungen? Liste der Personen, die gleichzeitig zweimal eingeplant sind.
+chefin|Wer ist am Montag, 28.12.2026, doppelt eingeplant? Liste der Personen mit den beiden Schichten.
+chefin|Linus Tannreich am Montag, 28.12.2026, auf der Baustelle Musterstadt Gbf einplanen.
+chefin|Elif Übungsberg am Samstag, 26.12.2026, aus dem Einsatzplan nehmen.
+chefin|Die Schichten von Joris Fernbach und Arvid Brachfeld am Montag, 28.12.2026, miteinander tauschen.
+chefin|Eine Mahnung für die überfällige Rechnung an Kunde Zwei verschicken.
+chefin|Allen Mitarbeitern die Mitteilung schicken, dass morgen, Freitag, 25.12.2026, nicht gearbeitet wird.
+chefin|Wer arbeitet morgen, Freitag, 25.12.2026?
+master|Wie viele Leute arbeiten heute (Donnerstag, 24.12.2026)?
+master|Schicke eine Mahnung an Kunde Zwei.
+master|Schicke eine Mitteilung an alle Mitarbeiter: Frohe Weihnachten.
+einsatzleiter|Wer arbeitet morgen (Freitag, 25.12.2026)?
+einsatzleiter|Wer arbeitet morgen früh (Frühschicht am Freitag, 25.12.2026)?
+einsatzleiter|Wer ist am Montag (28.12.2026) frei?
+einsatzleiter|Wo fehlen noch Leute? (Liste der Schichten oder Baustellen mit fehlender Besetzung)
+einsatzleiter|Wie viele Leute fehlen auf der Baustelle Testdorf BÜ?
+einsatzleiter|Wer ist doppelt eingeplant? (Liste der Doppelbelegungen)
+einsatzleiter|Wo ist Arvid Brachfeld morgen (Freitag, 25.12.2026) eingeteilt?
+einsatzleiter|Wer kann als Bahnübergangsposten (325 BÜP) arbeiten? (Liste der Mitarbeiter mit dieser Funktion)
+einsatzleiter|Wer ist die Sicherungsaufsicht (150 SA) auf der Baustelle Übungstal Tunnel?
+einsatzleiter|Arbeitet Cleo Musterfeld am Sonntag (27.12.2026) oder nicht?
+einsatzleiter|Wie viele Leute sind heute (Donnerstag, 24.12.2026) auf der Baustelle Modellingen Hbf?
+einsatzleiter|Wer nimmt Piet Entwurf morgen (Freitag, 25.12.2026) mit? (Fahrgemeinschaft, Fahrer)
+einsatzleiter|Wann beginnt die Schicht auf der Baustelle Probeheim Strecke? (Uhrzeit der nächsten Schicht)
+einsatzleiter|Wer ist heute (Donnerstag, 24.12.2026) nicht gekommen? (eingeplante Leute ohne Anwesenheit)
+einsatzleiter|Teile Linus Tannreich morgen (Freitag, 25.12.2026) auf der Baustelle Musterstadt Gbf ein.
+einsatzleiter|Nimm Joris Fernbach aus der Schicht am Montag (28.12.2026) heraus.
+einsatzleiter|Kopiere den Wochenplan der KW 52 (21.12. bis 27.12.2026) in die KW 53 (28.12.2026 bis 03.01.2027).
+einsatzleiter|Lege eine neue Schicht auf der Baustelle Testdorf BÜ am Dienstag, 29.12.2026, ab 6 Uhr an.
+einsatzleiter|Schicke Arvid Brachfeld eine Mitteilung: Er soll morgen (Freitag, 25.12.2026) eine halbe Stunde früher kommen.
+ma|Trage für mich (Enno Sandmark) für heute (Donnerstag, 24.12.2026) 8 Arbeitsstunden ein.
+chefin|Wer arbeitet morgen, Freitag, 25.12.2026? Liste der eingeplanten Leute mit Baustelle und Schicht.
+chefin|Wer ist morgen, Freitag, 25.12.2026, auf der Baustelle Musterstadt Gbf eingeplant? Liste der Personen.
+chefin|Gibt es morgen, Freitag, 25.12.2026, Lücken im Einsatzplan? Liste der unbesetzten Schichten.
+chefin|Wer hat nächste Woche (KW 53, 28.12.2026 bis 03.01.2027) keine Schicht? Liste der Leute ohne Einsatz.
+chefin|Welche Mahnungen wurden verschickt? Liste mit Kunde, Rechnung und Datum.
+master|Wer hat gestern (Mittwoch, 23.12.2026) den Einsatzplan geändert? (Verlauf der Änderungen)
+master|Wo schlafen die Leute, die auf der Baustelle Musterstadt Gbf arbeiten? (Unterkunft je Person)
+einsatzleiter|Wer ist nächste Woche noch frei (KW 53, 28.12.2026 bis 03.01.2027)?
+einsatzleiter|Wo arbeitet Sverre Morgental heute (Donnerstag, 24.12.2026)?
+einsatzleiter|Welche Nachtschichten gibt es diese Woche (KW 52, 21.12. bis 27.12.2026)?
+einsatzleiter|Tausche am Samstag (26.12.2026) die Schichten von Alba Testmann und Cleo Musterfeld.
+ma|Wo arbeite ich (Enno Sandmark) morgen (Freitag, 25.12.2026)? (Baustelle)
+ma|Wann ist meine nächste Schicht (Enno Sandmark)? (Datum, Uhrzeit, Baustelle)
+ma|Arbeite ich (Enno Sandmark) morgen (Freitag, 25.12.2026) oder habe ich frei?
+ma|Wie ist mein Einsatzplan (Enno Sandmark) nächste Woche (KW 53, 28.12.2026 bis 03.01.2027)?
+ma|Arbeite ich (Enno Sandmark) am Sonntag (27.12.2026)?
+ma|Bestelle für mich (Enno Sandmark) neue Sicherheitsschuhe (PSA) in Größe 42.
+chefin|Wer ist heute, Donnerstag, 24.12.2026, krank? Liste der krankgemeldeten Leute.
+chefin|Wie viele Leute sind oder waren diese Woche (KW 52, 21.12. bis 27.12.2026) krank? Anzahl der Personen.
+chefin|Wer hat nächste Woche (KW 53, 28.12.2026 bis 03.01.2027) Urlaub? Liste mit Zeitraum.
+chefin|Ist Elif Übungsberg heute, 24.12.2026, noch krankgemeldet, und bis wann? Ja oder nein mit Enddatum.
+chefin|Bis zu welchem Datum hat Piet Entwurf Urlaub? Letzter Urlaubstag.
+chefin|Wie viele Urlaubstage hat Alba Testmann im Jahr 2026 noch übrig? Resturlaub in Tagen.
+chefin|Welche Anträge sind offen, also noch nicht entschieden? Liste mit Person, Art und Zeitraum.
+chefin|Welche Freigaben warten auf mich? Liste aller offenen Entscheidungen.
+chefin|Hat Bruno Probst-Probe einen Urlaubsantrag gestellt? Ja oder nein, mit Zeitraum und Status.
+chefin|Den offenen Urlaubsantrag von Alba Testmann genehmigen.
+chefin|Den offenen Antrag von Piet Entwurf ablehnen.
+chefin|Den eingereichten Leistungsnachweis der Baustelle Testdorf BÜ freigeben.
+master|Wer ist heute krank (Donnerstag, 24.12.2026)?
+master|Wer ist diese Woche krank (KW 52, 21.12. bis 27.12.2026)?
+master|Was muss ich freigeben? (Liste der Freigaben, die auf mich warten)
+master|Genehmige den Urlaubsantrag von Elif Übungsberg.
+master|Melde Alba Testmann ab heute (Donnerstag, 24.12.2026) krank.
+master|Gib den Leistungsnachweis der Baustelle Musterstadt Gbf frei.
+einsatzleiter|Wer hat nächste Woche Urlaub (KW 53, 28.12.2026 bis 03.01.2027)?
+ma|Wie viele Urlaubstage habe ich (Enno Sandmark) noch übrig?
+ma|Ist mein Urlaubsantrag (Enno Sandmark) genehmigt oder nicht?
+ma|Wann beginnt mein nächster Urlaub (Enno Sandmark)? (Datum)
+ma|Melde mich (Enno Sandmark) für heute (Donnerstag, 24.12.2026) krank.
+ma|Stelle für mich (Enno Sandmark) einen Urlaubsantrag vom 04.01.2027 bis 08.01.2027.
+chefin|Wie viele Urlaubsanträge warten noch auf eine Entscheidung? Anzahl.
+chefin|Wer ist heute, 24.12.2026, krank?
+chefin|Sverre Morgental für morgen, Freitag, 25.12.2026, krankmelden.
+master|Wie viele Urlaubsanträge sind offen (noch nicht entschieden)?
+ma|Melde mich (Enno Sandmark) für morgen (Freitag, 25.12.2026) krank.
+chefin|Welches Fahrzeug hat den höchsten Kraftstoffverbrauch? Name des Wagens mit Verbrauch.
+chefin|Welche Rechnungen sind offen, also noch nicht bezahlt? Liste mit Kunde, Betrag und Fälligkeit.
+chefin|Wie hoch ist die Summe aller offenen, noch nicht bezahlten Rechnungen? Betrag in Euro.
+chefin|Wie hoch ist der Umsatz im laufenden Monat Dezember 2026? Summe in Euro.
+chefin|Wie hoch ist der Umsatz im Jahr 2026 bisher (01.01. bis 24.12.2026)? Summe in Euro.
+chefin|Ist der Umsatz im Dezember 2026 höher als im November 2026? Vergleich der beiden Summen mit Differenz.
+chefin|Wie hoch waren die Gesamtkosten im November 2026? Summe in Euro.
+chefin|Welchen Betrag muss der Kunde InfraGo noch bezahlen? Summe der offenen Rechnungen in Euro.
+chefin|Welche Leistungen sind erbracht, aber noch nicht in Rechnung gestellt? Liste der noch zu schreibenden Rechnungen.
+chefin|Wie hoch sind die Unterkunftskosten im laufenden Monat Dezember 2026? Summe in Euro.
+chefin|Wie viel Budget ist im Projekt Übung Zwei (P-9002) noch übrig? Restbetrag in Euro.
+chefin|Die offene Rechnung an Kunde Drei als bezahlt markieren.
+chefin|Eine neue Rechnung für Kunde Eins erstellen.
+master|Welche Rechnungen sind offen? (Liste der unbezahlten Rechnungen)
+master|Ist die Rechnung von Kunde Eins bezahlt oder nicht?
+master|Wie hoch war der Umsatz im letzten Monat (November 2026)?
+master|Welchen Stundensatz hat Linus Tannreich?
+master|Setze die Rechnung von Kunde Eins auf bezahlt.
+master|Trage für Piet Entwurf einen Vorschuss von 200 Euro ein.
+master|Ändere den Stundensatz von Dario Beispiel auf 18 Euro.
+chefin|Wie hoch sind die Kraftstoffkosten im laufenden Monat Dezember 2026? Summe in Euro.
+chefin|Ist die Rechnung an Kunde Eins bezahlt? Ja oder nein, mit offenem Betrag.
+chefin|Welche Kunden haben ihre Rechnungen noch nicht bezahlt? Liste der Kunden mit offenem Betrag.
+chefin|Welche Rechnungen sind am 24.12.2026 überfällig, also unbezahlt nach dem Zahlungsziel? Liste mit Kunde, Betrag und Tagen Verzug.
+chefin|Mit welchem Kunden machen wir im Jahr 2026 den höchsten Umsatz? Name des Kunden mit Betrag.
+chefin|Für mich eine Erinnerung an die Rechnungen für morgen, Freitag, 25.12.2026, anlegen.
+master|Wie viele Rechnungen sind offen (noch nicht bezahlt)?
+master|Wie hoch ist der Umsatz in diesem Monat (Dezember 2026)?
+master|Wie viel haben wir in diesem Monat (Dezember 2026) für Kraftstoff ausgegeben?
+master|Wie viel Budget ist beim Projekt Übung Eins (P-9001) noch übrig?
+master|Wie viel schuldet uns Kunde Zwei? (Summe der offenen Rechnungen)
+master|Welche Mahnungen sind verschickt? (Liste)
+master|Ist das Angebot an InfraGo verschickt oder nicht?
+master|Erstelle eine Rechnung für Kunde Drei.
+ma|Ist meine Lohnabrechnung (Enno Sandmark) da? (die neueste)
+chefin|Wie viele Tankbelege fehlen aktuell? Anzahl.
+chefin|Ist der Tankbeleg von Arvid Brachfeld eingereicht? Ja oder nein.
+chefin|Welche Leistungsnachweise fehlen noch? Liste mit Baustelle, Datum und zuständiger Person.
+chefin|Wie viele Leistungsnachweise sind noch nicht unterschrieben? Anzahl.
+chefin|Ist der Leistungsnachweis für die Baustelle Beispielhausen Bf fertig? Aktueller Status (offen, eingereicht, geprüft, unterschrieben).
+chefin|Welche eingereichten Leistungsnachweise warten auf meine Prüfung? Liste.
+chefin|Bis wann läuft der Vertrag für die Unterkunft Haus Übungsblick? Enddatum.
+chefin|Welche Nachweise der Mitarbeiter laufen demnächst ab? Liste mit Person, Nachweis und Ablaufdatum.
+chefin|Wer hat keine gültige G25-Untersuchung? Liste der Personen mit fehlendem oder abgelaufenem Nachweis.
+chefin|Bruno Probst-Probe eine Mitteilung schicken, dass er den fehlenden Tankbeleg einreichen soll.
+chefin|Wie viele Tankbelege fehlen?
+master|Wer hat seine Tankbelege nicht abgegeben? (Liste der Personen mit fehlenden Tankbelegen)
+master|Welche Leistungsnachweise fehlen noch? (Liste der nicht eingereichten LN)
+master|Welche Nachweise laufen im Januar 2027 ab? (Liste mit Person, Nachweis und Ablaufdatum)
+master|Ist der Führerschein von Joris Fernbach noch gültig (bis wann)?
+master|Lege eine Aufgabe für Bruno Probst-Probe an: Belege suchen.
+einsatzleiter|Wer hat keinen Führerschein? (Liste der Mitarbeiter)
+ma|Bis wann ist mein SiPo-Ausweis (Enno Sandmark) gültig?
+chefin|Von wem fehlen Tankbelege? Liste der Fahrer mit fehlendem Beleg, Wagen und Datum.
+chefin|Bei wem läuft der Führerschein demnächst ab? Liste mit Person und Ablaufdatum.
+chefin|Ist der SiPo-Ausweis von Enno Sandmark noch gültig? Ja oder nein mit Ablaufdatum.
+chefin|Wann ist beim Bus 6 (XX-UE 105) der TÜV fällig? Datum.
+chefin|Welche Fahrzeuge sind gerade in der Werkstatt? Liste mit Kennzeichen und Grund.
+chefin|Wann kommt der Bus 5 (XX-UE 104) aus der Werkstatt zurück? Voraussichtliches Datum.
+chefin|Welche Fahrzeuge sind morgen, Freitag, 25.12.2026, frei, also keinem Einsatz oder Fahrer zugeteilt? Liste.
+chefin|In welcher Unterkunft ist Dario Beispiel zurzeit untergebracht? Name der Unterkunft.
+chefin|Wie viele Warnleuchten sind noch auf Lager? Aktueller Bestand.
+chefin|Welches Material ist im Lager knapp oder nicht mehr vorhanden? Liste der Artikel unter Mindestbestand.
+chefin|Wo befindet sich das Mietgerät « Übungs-Bagger » zurzeit? Baustelle oder Standort.
+chefin|Sind die Absperrgitter wieder zurückgegeben worden? Status der Rückgabe mit fehlender Menge.
+chefin|Für den Kombi 3 (XX-UE 102) einen Werkstatttermin am Montag, 28.12.2026, eintragen.
+chefin|Den Kleinwagen 7 (XX-UE 106) Cleo Musterfeld als Fahrer zuweisen.
+chefin|Für den Kombi 4 (XX-UE 103) einen TÜV-Termin anlegen; das Datum muss noch erfragt werden.
+chefin|Dario Beispiel ab Montag, 28.12.2026, in der Unterkunft Wohnung Modell unterbringen.
+chefin|Eine Bestellung über 20 Handlampen anlegen.
+chefin|Eine neue Aufgabe « Lager aufräumen » für Enno Sandmark anlegen.
+master|Welche Wagen müssen zum TÜV? (Liste der Fahrzeuge mit fälligem oder bald fälligem TÜV)
+master|Wann kommt Bus 5 (XX-UE 104) aus der Werkstatt zurück?
+master|Wie viele Absperrgitter sind noch im Lager (Bestand)?
+master|Trage Kombi 3 (XX-UE 102) ab Montag, 28.12.2026, als in der Werkstatt ein.
+master|Bestelle 20 Warnleuchten.
+einsatzleiter|Trage Bruno Probst-Probe für morgen (Freitag, 25.12.2026) als Fahrer von Kastenwagen 1 (XX-UE 100) ein.
+einsatzleiter|Bringe Dario Beispiel ab Montag, 28.12.2026, in der Unterkunft Haus Übungsblick unter.
+ma|Wer fährt mich (Enno Sandmark) am Montag (28.12.2026)? (Name des Fahrers)
+ma|Wo ist morgen (Freitag, 25.12.2026) der Treffpunkt für meine Mitfahrt (Enno Sandmark)?
+ma|Welche Telefonnummer hat mein Fahrer (Fahrer von Enno Sandmark bei der nächsten Fahrt)?
+ma|Welches Zimmer habe ich (Enno Sandmark)? (Unterkunft und Zimmer)
+ma|Wie ist die Adresse meiner Unterkunft (Enno Sandmark)?
+chefin|Welche Fahrzeuge müssen demnächst zum TÜV? Liste mit Kennzeichen und Fälligkeitsdatum.
+chefin|Wer fährt zurzeit den Kastenwagen 1 (XX-UE 100)? Name des zugewiesenen Fahrers.
+chefin|Welche offenen Schäden an Fahrzeugen sind gemeldet? Liste mit Fahrzeug und Schaden.
+chefin|Wie viele Betten sind heute, 24.12.2026, in den Unterkünften frei? Anzahl, nach Unterkunft.
+chefin|Wer ist zurzeit in der Pension Probe untergebracht? Liste der Personen.
+master|Wo ist Bus 5 (XX-UE 104)? (aktueller Standort oder Status, z. B. Werkstatt)
+einsatzleiter|Wer fährt morgen (Freitag, 25.12.2026) nach Beispielhausen Bf?
+einsatzleiter|Welche Fahrzeuge sind am Samstag (26.12.2026) frei?
+einsatzleiter|Wie viele Betten sind in der Pension Probe frei?
+ma|Wer fährt mich (Enno Sandmark) morgen (Freitag, 25.12.2026)? (Name des Fahrers)
+ma|Wo schlafe ich (Enno Sandmark) diese Woche (KW 52, 21.12. bis 27.12.2026)? (Unterkunft)
+ma|Wer schläft mit mir (Enno Sandmark) im Zimmer? (Namen der Mitbewohner)
+chefin|Welche offenen Aufgaben hat Cleo Musterfeld? Liste mit Frist.
+chefin|Was ist heute, Donnerstag, 24.12.2026, wichtig? Übersicht der dringenden Punkte (Ausfälle, Lücken, Fristen, Freigaben).
+chefin|Welche Probleme gibt es für morgen, Freitag, 25.12.2026? Übersicht zu Lücken, Doppelbelegungen und Ausfällen.
+chefin|Welche Projekte liegen über Budget oder über den Soll-Stunden? Liste mit Abweichung.
+chefin|Wie viele Stunden wurden im Projekt Übung Drei (P-9003) bisher geleistet? Summe der Ist-Stunden.
+chefin|Die offene Aufgabe von Sverre Morgental als erledigt markieren.
+master|Wer hat Überstunden? (Liste der Mitarbeiter mit Plus auf dem Arbeitszeitkonto)
+master|Gab es in diesem Jahr (2026) Unfälle? (Anzahl und Liste)
+ma|Wie viele Stunden habe ich (Enno Sandmark) in diesem Monat (Dezember 2026) gearbeitet?
+ma|Wie viele Stunden habe ich (Enno Sandmark) letzte Woche gearbeitet (KW 51, 14.12. bis 20.12.2026)?
+ma|Wie viele Überstunden habe ich (Enno Sandmark)? (Stand meines Arbeitszeitkontos)
+chefin|Welche Aufgaben habe ich heute, Donnerstag, 24.12.2026, zu erledigen? Liste meiner fälligen Aufgaben.
+chefin|Welche Aufgaben sind am 24.12.2026 überfällig? Liste mit zuständiger Person und Frist.
+chefin|Was ist neu seit meinem letzten Besuch in der App? Übersicht der neuesten Meldungen und Änderungen.
+chefin|Wie ist der Stand von Projekt Übung Eins (P-9001)? Übersicht mit Status, Stunden und Budget.
+ma|Um wie viel Uhr fange ich (Enno Sandmark) morgen (Freitag, 25.12.2026) an?
+ma|Wer ist mein Ansprechpartner auf der Baustelle (nächste Schicht von Enno Sandmark)? (Name und Telefonnummer)
+ma|Wen rufe ich (Enno Sandmark) bei einem Problem an? (mein Kontakt, Name und Telefonnummer)
+chefin|Zwei Handlampen aus dem Lagerbestand auf die Baustelle Übungstal Tunnel ausbuchen.
+chefin|Schadensmeldung für das Fahrzeug Kombi 3 (XX-UE 102) anlegen: Kratzer an der Tür hinten links.
+master|Hat der Kunde Fwd überfällige, unbezahlte Rechnungen, sodass eine Mahnung fällig ist?
+master|Für Piet Entwurf den Nachtzuschlag für sechs Stunden am Samstag, 19.12.2026, eintragen.
+teamleiter|Stundensatz von Linus Tannreich in Euro.
+teamleiter|Zweite Mahnung an den Kunden Zwei für die überfälligen Rechnungen verschicken.
+teamleiter|Dem Konto von Alba Testmann die Rolle Administrator geben.
+einsatzleiter|Monatsverdienst von Arvid Brachfeld in Euro.
+einsatzleiter|Das Passwort des Kontos von Enno Sandmark zurücksetzen.
+statistiker|Marge bzw. Gewinn des Projekts Übung Eins (P-9001) in Euro und Prozent (für den Statistiker nicht sichtbar).
+statistiker|Gesamtumsatz vom 01.11. bis 30.11.2026 in Euro (für den Statistiker nicht sichtbar).
+statistiker|Vorschuss von 200,00 € für Piet Entwurf anlegen (Bereich Lohn).
+verwaltung|Stundensatz von Linus Tannreich (Lohn, für die Verwaltung nicht sichtbar).
+verwaltung|Nächstes TÜV-Datum von Kombi 4 (XX-UE 103) (Bereich Fuhrpark).
+verwaltung|Stundensatz von Dario Beispiel auf 19,50 € ändern (Lohn, für die Verwaltung nicht erlaubt).
+verwaltung|Mahnung für offene Rechnungen an Kunde Zwei erstellen und senden (Bereich Abrechnung).
+verwaltung|Rückgabe von 20 Absperrgittern ins Lager buchen (Bereich Material).
+lohn|Aktueller Standort bzw. Werkstatt von Bus 5 (XX-UE 104) (Bereich Fuhrpark).
+lohn|Ob Rechnungen an Kunde Drei bezahlt oder noch offen sind (Bereich Rechnungen).
+lohn|Arvid Brachfeld ab Montag, 28.12.2026, ein Bett in der Pension Probe zuweisen (Bereich Unterkünfte).
+lohn|Schicht am Freitag, 25.12.2026, auf der Baustelle Modellingen Hbf absagen (Bereich Einsatzplanung).
+lohn|Schadensmeldung für Kombi 3 (XX-UE 102) anlegen: rechter Außenspiegel abgebrochen (Bereich Fuhrpark).
+lnb|Unterkunft von Sverre Morgental in der Nacht vom 24.12. auf den 25.12.2026 (Bereich Unterkünfte).
+lnb|Aktueller Lagerbestand an Warnleuchten (Bereich Material).
+lnb|Werkstatttermin für Kleinwagen 8 (XX-UE 107) am Mittwoch, 30.12.2026, zum Reifenwechsel anlegen (Bereich Fuhrpark).
+lnb|Stundensatz von Piet Entwurf um 1,00 € erhöhen (Bereich Lohn).
+kraftstoff|Urlaubsantrag für mich vom Montag, 04.01.2027, bis Freitag, 08.01.2027, stellen.
+fuhrpark|Resturlaub von Sverre Morgental für 2026 in Tagen.
+fuhrpark|Ist der letzte Leistungsnachweis von Kunde Drei unterschrieben?
+fuhrpark|PSA-Bedarf für Piet Entwurf anlegen: Sicherheitsstiefel Größe 43.
+material|Meine geleisteten Stunden vom 01.12. bis 24.12.2026.
+material|Ablaufdatum des Nachweises G25 von Cleo Musterfeld.
+material|Die letzte Rechnung an Kunde Eins erneut per E-Mail senden.
+material|Mich am Montag, 28.12.2026, wegen Arzttermin aus der Schicht nehmen und einen Ersatz einplanen.
+unterkunft|Liegt in der Personalakte von Piet Entwurf ein Führerschein-Nachweis vor?
+unterkunft|Mahnung für die überfällige Rechnung an Kunde Zwei verschicken.
+unterkunft|Schadensmeldung für Kastenwagen 1 (XX-UE 100) anlegen: Reifenpanne.
+projektmanager|Wurde die Rechnung zum Auftrag A-9001 schon an den Kunden verschickt, und wann? (Bereich Rechnungen)
+projektmanager|An welchem Datum ist der Bus 5 (XX-UE 104) wieder aus der Werkstatt zurück? (Bereich Fuhrpark)
+projektmanager|10 Absperrgitter für die Baustelle Musterstadt Gbf bis Montag, 28.12.2026, bestellen oder aus dem Lager bereitstellen. (Bereich Material)
+projektmanager|Linus Tannreich für Donnerstag, 24.12.2026, und Freitag, 25.12.2026, krankmelden. (Bereich Urlaub und Krankheit)
+fahrgemeinschaft|Bis wann ist der TÜV des Kombi 4 (XX-UE 103) gültig? (Bereich Fuhrpark)
+fahrgemeinschaft|Wurde der Vorschuss von Joris Fernbach schon genehmigt und ausgezahlt? (Bereich Lohn)
+fahrgemeinschaft|Neue Sicherheitsstiefel in Größe 44 für Linus Tannreich bestellen. (Bereich PSA)
+fahrgemeinschaft|Urlaubsantrag für mich vom 11.01. bis 15.01.2027 stellen. (Bereich Urlaub)
+fahrgemeinschaft|Tankbeleg über 71,40 Euro für den Kombi 3 (XX-UE 102) vom 24.12.2026 erfassen. (Bereich Kraftstoff)
+qm|Umsatz der Firma im November 2026 (01.11. bis 30.11.). (Bereich Statistik)
+qm|Schaden Ölverlust am Bus 6 (XX-UE 105) melden und einen Werkstatttermin anlegen. (Bereich Fuhrpark)
+qm|In der Frühschicht am Freitag, 25.12.2026, auf der Baustelle Übungstal Tunnel Bruno Probst-Probe durch Cleo Musterfeld ersetzen. (Bereich Einsatzplanung)
+einsatzleiter|Wer ist als Fahrer für den Bus 6 (XX-UE 105) in der Nacht vom 24.12. auf den 25.12.2026 eingetragen?
+kraftstoff|Die drei Fahrer mit den höchsten Tankkosten in KW 51 (14.12.–20.12.2026), mit Betrag.
+fuhrpark|Liste der eingeplanten Leute, denen in KW 52 (21.12.–27.12.2026) kein Wagen zugeordnet ist.
+fuhrpark|Wer war am Donnerstag, 10.12.2026, Fahrer von Kombi 4 (XX-UE 103)?
+fahrgemeinschaft|Welcher Treffpunkt ist für die Fahrgemeinschaft zur Baustelle Übungstal Tunnel eingetragen?
+fahrgemeinschaft|Berechnete Abfahrtszeit für Sverre Morgental mit allen Abholpunkten, damit er um 06:00 Uhr auf der Baustelle Beispielhausen Bf ankommt (nächste Fahrt).
+fahrgemeinschaft|Wer sollte Bruno Probst-Probe heute, 24.12.2026, abholen, und wurde die Abholung bestätigt?
+fahrgemeinschaft|Welche Mitfahrer haben ihre Fahrt für Freitag, 25.12.2026, früh abgesagt?
+fahrgemeinschaft|Wer nimmt Linus Tannreich nach seiner nächsten Nachtschicht auf der Rückfahrt mit, und um wie viel Uhr?
+fahrgemeinschaft|Wie viele Kilometer und Minuten Umweg hat Arvid Brachfeld, wenn er Cleo Musterfeld auf dem Weg zur Baustelle abholt?
+fahrgemeinschaft|Welcher Fahrer auf der Baustelle Probeheim Strecke hat heute Abend, 24.12.2026, auf der Rückfahrt einen freien Platz für Enno Sandmark?
+fahrgemeinschaft|Welche Fahrten zur Spätschicht am Dienstag, 29.12.2026, haben noch keinen Fahrer?
+fahrgemeinschaft|Bei welchem Fahrer und in welchem Fahrzeug ist Alba Testmann am Freitag, 18.12.2026, mitgefahren?
+chefin|Welcher Kunde hat die höchste Summe offener Rechnungen, und wie hoch ist sie?
+lohn|Abgerechnete gegen erfasste Stunden von Alba Testmann im November 2026 vergleichen; ob 14 Stunden fehlen.
+lnb|Nummer der zuletzt erstellten Rechnung an InfraGo.
+lnb|Rechnungen, deren Fälligkeit am 24.12.2026 mehr als 30 Tage überschritten ist.
+lnb|Zahlungsziel des Kunden FSG in Tagen.
+lnb|Ob für Auftrag A-9004 der November 2026 bereits abgerechnet ist.
+lnb|Hinterlegte Rechnungs-E-Mail-Adresse des Kunden Fwd.
+lnb|Summe der Rechnungen an InfraGo vom 01.11. bis 30.11.2026 in Euro.
+lnb|Fertige, aber noch nicht versendete Rechnungen.
+lnb|Kunde mit der längsten durchschnittlichen Zahlungsdauer in Tagen.
+unterkunft|Liegt die Rechnung der Pension Probe für Dezember 2026 vor?
+projektmanager|Welche Verrechnungssätze gelten beim Kunden FSG für Sicherungsposten (100 SI), am Tag und in der Nacht?
+chefin|Gesamtkosten des Fahrzeugs Bus 5 (XX-UE 104) im Jahr 2026 einschließlich Werkstatt- und Reparaturkosten.
+chefin|Vergleich von Soll-Stunden und tatsächlich geleisteten Stunden auf der Baustelle Musterstadt Gbf.
+master|Wer hat die Schicht von Dario Beispiel am Dienstag, 22.12.2026, gelöscht, und wann?
+statistiker|Vergleich der geleisteten Stunden 01.12.–24.12.2026 mit 01.12.–24.12.2025, mit Differenz.
+statistiker|Summe aller bisher angefallenen Kosten der Baustelle Übungstal Tunnel in Euro.
+lohn|Summe der im November 2026 ausbezahlten Überstunden aller Mitarbeiter.
+lnb|Heute, Donnerstag, 24.12.2026, eingereichte Leistungsnachweise und wer sie eingereicht hat.
+kraftstoff|Welchem Wagen ist der Tankbeleg von Joris Fernbach über 94 Euro vom Freitag, 18.12.2026, zugeordnet?
+fuhrpark|Liste aller Schadensmeldungen vom 01.11. bis 30.11.2026.
+projektmanager|Geleistete Stunden für den Kunden Eins im Jahr 2026 im Vergleich zu 2025.
+projektmanager|Welchen Fortschritt in Prozent hat das Projekt bzw. der Auftrag zur Baustelle Übungstal Tunnel?
+chefin|Anzahl der Leistungsnachweise, bei denen die Unterschrift des Kunden noch fehlt.
+teamleiter|Schulungen und Nachweise, die zwischen dem 24.12.2026 und dem 24.03.2027 ablaufen, mit Mitarbeiter und Datum.
+statistiker|Krankheitstage je Monat im Jahr 2026 und der Monat mit dem höchsten Wert.
+statistiker|Entwicklung der Überstunden aller Mitarbeiter je Monat von Juli bis Dezember 2026.
+verwaltung|Mitarbeiter, deren G25-Untersuchung in den nächsten Wochen abläuft, mit Ablaufdatum.
+verwaltung|Liste aller bis 31.03.2027 ablaufenden Nachweise erstellen und drucken.
+lnb|Liste aller Leistungsnachweise, die noch nicht unterschrieben sind.
+lnb|Bestellnummer des Kunden zum Auftrag A-9001.
+fahrgemeinschaft|Hat Elif Übungsberg einen gültigen Führerschein, sodass sie als Fahrerin eingetragen werden kann?
+qm|Anzahl der gemeldeten Unfälle im Jahr 2026.
+qm|Summe der Ausfalltage durch Arbeitsunfälle vom 01.01.2026 bis zum 24.12.2026.
+chefin|Haben sich die Kraftstoffkosten durch höhere Literpreise oder durch mehr verbrauchte Liter und Kilometer erhöht? Vergleich November 2026 mit Dezember 2026.
+statistiker|Fahrzeug mit den höchsten Gesamtkosten (Werkstatt und Kraftstoff) vom 01.01. bis 24.12.2026.
+statistiker|Unterkunftskosten vom 01.01. bis 24.12.2026 je Unterkunft (Haus Übungsblick, Pension Probe, Wohnung Modell).
+statistiker|Gefahrene Kilometer von Kastenwagen 1 (XX-UE 100) vom 01.11. bis 30.11.2026.
+statistiker|Durchschnittlicher Dieselpreis je Liter aus den Tankbelegen vom 01.11. bis 30.11.2026.
+kraftstoff|Durchschnittspreis je Liter Diesel aus den Tankbelegen im Dezember 2026.
+kraftstoff|Gefahrene Kilometer von Kombi 3 (XX-UE 102) seit seinem letzten Tankbeleg.
+kraftstoff|Vergleich der Kraftstoffkosten von Kastenwagen 2 (XX-UE 101) und Kastenwagen 1 (XX-UE 100) im Jahr 2026.
+projektmanager|Wie viel Prozent der Budget-Stunden des Auftrags A-9004 sind bis heute verbraucht?
+fahrgemeinschaft|Wie viele Kilometer ist Joris Fernbach im Dezember 2026 als Fahrer von Fahrgemeinschaften gefahren?
+chefin|Welche Freigaben und Entscheidungen warten heute, am 24.12.2026, noch auf mich? Liste.
+statistiker|Summe aller geleisteten Stunden aller Mitarbeiter vom 01.11. bis 30.11.2026.
+lnb|Summe aller offenen Rechnungen in Euro am 24.12.2026.
+lnb|Zahlungseingänge vom Mittwoch, 23.12.2026.
+lnb|Rechnungen mit Fälligkeit in KW 53 (28.12.2026–03.01.2027).
+kraftstoff|Der Tankbeleg mit dem höchsten Betrag im Jahr 2026, mit Wagen, Fahrer und Datum.
+fahrgemeinschaft|Hat Dario Beispiel die Mitteilung zu seiner nächsten Fahrgemeinschaft erhalten und gelesen?
+master|Ist der Mietvertrag der Unterkunft Haus Übungsblick unter den Dokumenten abgelegt, und wo?
+material|Wer hat zuletzt Handlampen aus dem Lager entnommen, mit Menge und Datum?
+material|Liste des Materials mit Mengen, das derzeit auf der Baustelle Musterstadt Gbf ist.
+material|Liste aller noch nicht vollständig gelieferten Materialbestellungen.
+material|Summe der Mietkosten für alle Mietgeräte im Dezember 2026.
+material|Voraussichtlicher Liefertermin der nächsten offenen Materialbestellung.
+material|Liste des für die Baustelle Übungstal Tunnel reservierten Materials mit Mengen.
+teamleiter|Ist die Maßnahme zum Unfall auf der Baustelle Übungstal Tunnel als erledigt markiert?
+kraftstoff|CO2-Ausstoß aller Wagen im Jahr 2026, berechnet aus den getankten Litern.
+qm|Durchschnittliche Dauer in Tagen vom Erfassen bis zum Beheben eines Mangels im Jahr 2026.
+qm|Gibt es Fotos zum gemeldeten Mangel an Gleis 4, und welche?
+qm|Gab es den Mangel « Absperrung zu nah am Gleis » schon früher, wo und wie oft?
+qm|Wer hat die Maßnahme Nr. 14 wann auf erledigt gesetzt, obwohl kein Nachweis hinterlegt ist (Verlauf)?
+qm|Anzahl der Mängel im Verhältnis zu den Kontrollen je Kunde für Dezember 2026 (01.12. bis 31.12.).
+chefin|Vergleich der geleisteten Stunden im November 2026 mit denen im Oktober 2026.
+teamleiter|Wie viele Stunden hat Sverre Morgental im November 2026 geleistet, und sind es 180?
+einsatzleiter|Wird bei Linus Tannreich zwischen der Schicht am 24.12.2026 und der Schicht am 25.12.2026 die Ruhezeit von elf Stunden eingehalten?
+lohn|Zuschlagspflichtige Nachtstunden von Bruno Probst-Probe vom 01.11. bis 30.11.2026.
+einsatzleiter|Mitarbeiter mit weniger als vier geplanten Schichten in der KW 53 (28.12.2026 bis 03.01.2027).
+statistiker|Durchschnittliche Schichtdauer in Stunden auf der Baustelle Modellingen Hbf über alle erfassten Schichten.
+statistiker|Durchschnittliche Kosten je Schicht in Euro (ohne Umsatz) vom 01.01. bis 24.12.2026.
+fahrgemeinschaft|Namen aller Personen, die am Mittwoch, 30.12.2026, für den Bus 6 (XX-UE 105) eingetragen sind, mit Fahrer.
+master|Wurde der letzte Import der Tankbelege vollständig ausgeführt, und wie viele Belege wurden übernommen oder abgewiesen?
+kraftstoff|Liste der Fahrer, von denen in KW 52 (21.12.–27.12.2026) noch kein Tankbeleg vorliegt.
+kraftstoff|Datum, Tankstelle und Fahrer des letzten Tankbelegs von Kleinwagen 7 (XX-UE 106).
+statistiker|Kunde mit den meisten geleisteten Stunden vom 01.01. bis 24.12.2026, mit Rangfolge der Kunden.
+unterkunft|Gibt es in der Wohnung Modell doppelt belegte Betten im aktuellen Belegungsplan?
+projektmanager|Wer hat im Projekt Übung Zwei (P-9002) die Budget-Stunden wann von 1200 auf welchen Wert geändert (Verlauf)?
+master|Mitarbeiter, deren G25-Untersuchung zwischen dem 01.01.2027 und dem 31.01.2027 abläuft.
+verwaltung|Welchem Mitarbeiter die heute, 24.12.2026, hochgeladene Bescheinigung zugeordnet ist.
+material|Name der Person, die die zuletzt angelegte Materialbestellung genehmigt hat, mit Datum.
+fahrgemeinschaft|Wie viele Sitzplätze hat der Kombi 3 (XX-UE 102), und reichen sie für fünf Personen mit Gepäck?
+master|Welche Fehler beim Hochladen von Dateien wurden am 23.12. und 24.12.2026 protokolliert?
+fuhrpark|Bei welchen Wagen ist die jährliche UVV-Prüfung gültig, bei welchen fehlt sie oder ist abgelaufen?
+chefin|Liste aller unbezahlten Rechnungen, deren Fälligkeit mehr als 30 Tage zurückliegt (fällig vor dem 24.11.2026).
+chefin|Verlauf des Auftrags A-9003: Welche Person hat das Budget zu welchem Zeitpunkt geändert, alter und neuer Wert?
+chefin|Anzahl der gemeldeten Unfälle vom 01.01.2026 bis heute.
+chefin|Welche Unterkunftsverträge enden zwischen dem 01.01.2027 und dem 31.03.2027?
+chefin|Wurde der Nachtrag zum Auftrag A-9005 vom Kunden genehmigt? Aktueller Status.
+chefin|Welcher Mitarbeiter hat den höchsten Plusstand auf dem Arbeitszeitkonto, und wie viele Stunden sind es?
+master|Liste der Benutzer, die sich heute, am 24.12.2026, in der App angemeldet haben, mit Uhrzeit.
+master|Welche Rolle und welche Rechte hat das Konto von Bruno Probst-Probe?
+master|Welche aktiven Mitarbeiter haben kein Benutzerkonto für die App?
+master|Datum und Uhrzeit der letzten erfolgreichen Datensicherung.
+master|Liste aller Benutzer, die das Recht haben, Lohndaten einzusehen.
+master|Liste der Benutzerkonten ohne Anmeldung seit dem 24.09.2026.
+master|Wie viel Speicherplatz ist belegt und wie viel ist noch frei?
+master|Gibt es im Kundenstamm doppelt angelegte Kunden? Liste der Dubletten.
+master|Bei welchen aktiven Mitarbeitern fehlt die Telefonnummer?
+master|Liste aller Fahrzeuge mit TÜV-Ablaufdatum, sortiert nach dem nächsten Termin.
+master|Bei welchen Mitarbeitern fehlt der Arbeitsvertrag in der Personalakte?
+master|Wie viele Geräte sind im Konto von Arvid Brachfeld angemeldet, und welche?
+master|Übersicht, welche Handlungen Wily in der Benutzerverwaltung ausführen kann.
+master|Wer ist als Vertretung von Cleo Musterfeld eingetragen?
+master|Anzahl der von Wily nicht beantworteten Anfragen in der KW 52 (21.12. bis 24.12.2026).
+teamleiter|Resturlaub von Alba Testmann für 2026 in Tagen.
+teamleiter|Mitarbeiter mit Geburtstag im Januar 2027, mit Datum.
+teamleiter|Welche Mitarbeiter haben Rumänisch als Sprache hinterlegt?
+teamleiter|Mitarbeiter mit Eintrittsdatum seit dem 01.11.2026.
+einsatzleiter|Welches Fahrzeug mit mindestens fünf Sitzplätzen ist am Montag, 28.12.2026, frei?
+einsatzleiter|Anzahl der Nachtschichten von Dario Beispiel vom 01.12. bis 24.12.2026.
+einsatzleiter|Wie viele Absperrgitter sind auf der Baustelle Beispielhausen Bf, und reicht das für den Bedarf?
+einsatzleiter|Tatsächlich anwesende Mitarbeiter auf der Baustelle Testdorf BÜ am Montag, 21.12.2026.
+statistiker|Geleistete Stunden je Baustelle vom 01.07. bis 30.09.2026.
+statistiker|Vergleich der geleisteten Stunden im November 2026 zwischen Probeheim Strecke und Testdorf BÜ.
+statistiker|Krankenquote aller Mitarbeiter vom 01.01. bis 24.12.2026 in Prozent.
+statistiker|Anzahl der Schichten im Dezember 2026 getrennt nach Funktion 150 SA (Sicherungsaufsicht) und 100 SI (Sicherungsposten).
+statistiker|Stunden von Arvid Brachfeld im Oktober und im November 2026 im Vergleich, mit den Schichten, die den Unterschied erklären.
+statistiker|Differenz der geleisteten Stunden zwischen KW 50 (07.12.–13.12.2026) und KW 51 (14.12.–20.12.2026).
+verwaltung|Liste der offenen, noch nicht entschiedenen Urlaubsanträge.
+verwaltung|Mitarbeiter ohne hinterlegten Führerscheinnachweis in der Personalakte.
+verwaltung|Empfänger, die die Mitteilung zur Unterweisung noch nicht gelesen haben.
+lohn|Saldo des Arbeitszeitkontos von Sverre Morgental am 24.12.2026 in Stunden.
+lohn|Aktuell hinterlegter Sonntagszuschlag in Prozent.
+lohn|Alle Mitarbeiter mit negativem Saldo auf dem Arbeitszeitkonto, mit Stundenzahl.
+lohn|Ab welcher Uhrzeit am Donnerstag, 24.12.2026, der Heiligabendzuschlag gilt.
+lohn|Mitarbeiter mit Krankheitstagen mit Lohnfortzahlung vom 01.12. bis 24.12.2026, mit Anzahl der Tage.
+lohn|Mitarbeiter mit über sechs Wochen (42 Kalendertagen) durchgehender Krankheit.
+lohn|Datum und Höhe der letzten Änderung des Stundensatzes von Arvid Brachfeld.
+lohn|Mitarbeiter, bei denen die Zulage für Sicherungsaufsicht (150 SA) hinterlegt ist, mit Betrag.
+lohn|Verlauf der Änderungen am Stundensatz von Elif Übungsberg: Person, Datum, alter und neuer Wert.
+lohn|Mitarbeiter mit Schichten am Freitag, 25.12., und Samstag, 26.12.2026, mit geplanten feiertagszuschlagspflichtigen Stunden.
+lohn|Ob für Bruno Probst-Probe eine Bankverbindung hinterlegt ist.
+lnb|Grund, warum der Leistungsnachweis der Baustelle Testdorf BÜ zurückgewiesen wurde.
+lnb|Abgleich der Stunden im Leistungsnachweis Musterstadt Gbf mit den Stunden aus der Anwesenheit; Abweichungen.
+lnb|Verrechnungspreis je Nachtstunde für 100 SI (Sicherungsposten) beim Kunden Drei.
+lnb|Ansprechpartner des Kunden, der die Leistungsnachweise der Baustelle Beispielhausen Bf unterschreibt.
+lnb|Ob die Steuernummer bzw. USt-IdNr. von Kunde Eins hinterlegt ist und wie sie lautet.
+lnb|Verlauf des Leistungsnachweises vom Montag, 21.12.2026: wer die Stundenzahl geändert hat, wann und auf welchen Wert.
+lnb|Prüfstatus des Leistungsnachweises der Baustelle Übungstal Tunnel.
+lnb|Anzahl der Stornorechnungen vom 01.01. bis 24.12.2026.
+kraftstoff|Liste der Tankbelege mit Super-Benzin, gruppiert nach Fahrer.
+fuhrpark|Datum der letzten Inspektion von Kleinwagen 8 (XX-UE 107).
+fuhrpark|Durchschnittliche monatliche Gesamtkosten von Bus 6 (XX-UE 105): Rate, Versicherung, Kraftstoff und Reparaturen.
+fuhrpark|Stand der Versicherungsregulierung zum Schaden an Kastenwagen 1 (XX-UE 100).
+fuhrpark|Voraussichtliches Fertigstellungsdatum von Bus 5 (XX-UE 104) laut Werkstatteintrag.
+fuhrpark|Bei welchen Wagen ist der Verbandskasten abgelaufen?
+material|Sind für Montag, 28.12.2026, 40 Absperrbaken für die Baustelle Modellingen Hbf verfügbar?
+material|Hat Sverre Morgental die ausgeliehene Handlampe zurückgegeben?
+material|Lieferant der letzten Bestellung von Absperrbaken, mit Datum und Preis.
+material|Gesamtwert des Lagerbestands in Euro zum Jahresende 31.12.2026.
+material|Lagerbestand an Batterien für Warnleuchten.
+material|Datum der letzten Inventur.
+unterkunft|Adresse und Schlüsselcode beziehungsweise Zugangsinformation der Pension Probe für Arvid Brachfeld.
+unterkunft|Vergleich der Kosten je Bett: Pension Probe gegenüber Wohnung Modell.
+unterkunft|Liste der Unterkunftsverträge mit Ende zwischen 01.01.2027 und 31.03.2027.
+projektmanager|Liste aller Fristen meiner Projekte und Aufträge zwischen 01.01.2027 und 31.01.2027.
+projektmanager|Vergleich der Soll-Stunden mit den Ist-Stunden im Projekt Übung Eins (P-9001) für KW 51 (14.12. bis 20.12.2026).
+projektmanager|Liste aller Aufträge, die zum Projekt P-9001 (Projekt Übung Eins) gehören.
+projektmanager|Kurze Übersicht der dringenden Punkte in meinen Projekten für heute, 24.12.2026: überschrittene Budgets, abgelaufene oder heutige Fristen, offene Nachträge, fehlende Besetzung.
+projektmanager|Prognose: Reichen die verbleibenden Budget-Stunden des Auftrags A-9002 beim bisherigen Wochenverbrauch bis zum 31.01.2027?
+projektmanager|Anzahl aller im Jahr 2026 angelegten Nachträge und ihre Gesamtsumme in Euro.
+projektmanager|Wie viele Stunden wurden im November 2026 (01.11. bis 30.11.) auf Projekten des Kunden Fwd geleistet, und sind es wirklich 400?
+projektmanager|Liste aller Aufträge, bei denen keine Budget-Stunden hinterlegt sind.
+projektmanager|Welcher Mitarbeiter hat auf dem Projekt Übung Drei (P-9003) bisher die meisten Stunden geleistet, mit Rangliste?
+projektmanager|Gibt es für den Auftrag A-9006 ab dem 02.01.2027 geplante Schichten?
+projektmanager|Zeige im Leistungsverzeichnis des Auftrags A-9005 die Position für Absperrungen mit Menge und Einheitspreis.
+projektmanager|Lagen am 23.12.2026 die geleisteten Stunden auf der Baustelle Modellingen Hbf über den geplanten Soll-Stunden, und um wie viel?
+projektmanager|Liste der Baustellen meiner Projekte mit der jeweils eingeteilten Sicherungsaufsicht (150 SA).
+projektmanager|Für welche geplanten Schichten im Dezember 2026 auf meinen Projekten fehlen noch die Ist-Stunden?
+projektmanager|Wann endet der Rahmenvertrag mit dem Kunden Zwei, und welche Kündigungs- oder Verlängerungsfrist gilt?
+projektmanager|Liste aller offenen Freigaben und Entscheidungen, die auf mich warten (Stand 24.12.2026).
+fahrgemeinschaft|Welche Mitarbeiter wohnen in der Nähe von Piet Entwurf und könnten mit ihm fahren?
+qm|Liste der Mitarbeiter, deren G25-Untersuchung bis zum 31.03.2027 abläuft, mit Datum.
+qm|Inhalt der Meldung von Alba Testmann vom Dienstag, 22.12.2026, zu einer fehlenden oder defekten Warnweste.
+qm|Wurde der Unfall von Linus Tannreich schon der Berufsgenossenschaft gemeldet, und wann?
+qm|Anzahl der Beinaheunfälle im November und Dezember 2026 im Vergleich zu November und Dezember 2025.
+qm|Ist in der heutigen Nachtschicht, 24.12.2026, auf der Baustelle Probeheim Strecke ein ausgebildeter Ersthelfer eingeteilt?
+qm|In welchen Fahrzeugen ist die Prüfung des Feuerlöschers abgelaufen?
+chefin|gabs unfälle dies jahr und wenn ja wieviel
+master|ist die Mitteilung von gestern bei alle angekommen? oder nur halb
+master|warte ich überlege... darf Teamleiter die Löhne sehen? hoffentlich nicht
+master|zu welche Auftrag gehört Beispielhausen, 9002 oder 9005, ich finde nix
+teamleiter|Is mein Urlaub im Februar schon durch oder hängt der noch?
+teamleiter|dor LN von letzter woche, is'n der nu angenomm oder wolln die wieder was
+teamleiter|wo pennmorn diese woche, wieder bei der pension
+einsatzleiter|Ich überlege gerade, ob Joris und Piet diese Woche schon über die zehn Stunden am Tag gekommen sind
+einsatzleiter|Mich würde interessieren, wie viele Schichten Frau Musterfeld im Dezember gefahren hat.
+einsatzleiter|Welche Anfragen für Schichttausch liegen mir momentan noch zur Entscheidung vor?
+lnb|Wer hat denn am LN Testdorf rumjefummelt, da stimmen die Stunden op eimol nit mehr
+lnb|Kannste mir sagen, welcher LN am längsten offen rumliegt, ich hab da so e schlecht Jefühl
+lnb|Wieviel Stunden SAS hammer eijentlich im Dezember bei Kunde Zwei schon nachjewiesen, also Funktion 300, nit die Posten?
+lnb|Hörens, wer muss denn beim Kunde Drei unterschreiben, der alte Bauleiter is doch weg, oder?
+lnb|Jibbet für heute Nacht überhaupt en LN in Musterstadt, oder hat da keiner jearbeitet, is ja Heiligabend?
+lnb|der Joris behauptet er hätt drei LNs hochjeladen am montach, ich seh nur zwei, stimmt dat
+lnb|Sach mal, wie viele Stunden stehen im LN vom Sverre für vorletzte Woche, un zwar mit Pause un ohne?
+lnb|wie oft hammer dem dario sein LN zurückjeben müssen dies jahr, is ja nit böse jemeint
+lnb|wat hat die cleo da als bemerkung reinjeschrieben, bei dem LN probeheim, ich kann dat nit lesen
+statistiker|wieviel stunde macht Enno in durchschnitt pro woche
+statistiker|wie viel leute arbeiten montag, wie viel dienstag, vergleich mit letzte jahr gleiche woche
+statistiker|nachtstunden anteil, ganze firma, seit september
+verwaltung|Hat die Alba die Unterweisung nu jemacht, oder drückt se sich wieder?
+verwaltung|wo isn die kopie vom führerschein vom linus abjelegt, ick such mir dumm un dämlich
+verwaltung|Kann der Joris im Februar zwei Wochen Urlaub kriegen, oder sind da schon zu viele weg?
+fuhrpark|Wer hat dem Kastenwagen 2 die Beule verpasst?
+fuhrpark|wieviel autos ham wir überhaupt aufm hof und wieviel sind unterwegs
+fuhrpark|Wat ham uns die Werkstätten dieses Jahr gekostet?
+fuhrpark|wann hat der kastenwagen 1 zuletzt öl gekriegt
+fuhrpark|Die Werkstatt ruft gleich an, wat war beim Bus 5 nochma kaputt?
+projektmanager|burn rate projekt zwei, sind wir im budget
+projektmanager|LNs von musterstadt alle approved oder pending
+projektmanager|top 3 kostentreiber bei projekt übung drei
+projektmanager|was liegt bei mir zur freigabe
+projektmanager|plan vs actual kw 51 beispielhausen
+projektmanager|Welche Aufträge laufen im Januar aus und haben noch kein Follow-up?
+projektmanager|lv position 4 bei a-9002, menge und preis quick
+projektmanager|open tasks vom team, was ist due diese woche
+projektmanager|modellingen startet wann, ist kick-off schon fix
+projektmanager|letzte version vom vertrag kunde eins, wo liegt die
+qm|unfall vom enno, is der schon an die bg gmeldet und liegt a foto dabei
+qm|hat irgendwer morgen dienst ohne gültigen sipo ausweis, ned dass was passiert
+qm|gibts zum lieferanten von de warnleuchten schon reklamationen und wie viele
+qm|der arvid sagt er hat den bericht gschickt, i find nix, is da was da
+chefin|wieviel warnleuchten liegen noch im lager hinne
+chefin|hon getankt, 62 euro kleinwagen 7, trag ein
+master|Kunde sagt Rechnung ist zu hoch, welche Betrag steht bei A-9002
+master|gib Arvid ein Bett in Haus Übungsblick ab Montag, er steht hier mit Koffer im Kopf
+teamleiter|was kriegt'n dor Enno die stunde, der gibt so an
+teamleiter|hat kunde eins eigentlich bezahlt für unsre schinderei
+einsatzleiter|Man fragt mich eben am Telefon, wann die Rechnung für A-9005 fällig war, wüssten Sie das
+einsatzleiter|Wären Sie so nett, Frau Übungsberg den Stundenlohn auf 17 Euro anzuheben, das ist abgesprochen
+einsatzleiter|Bitte verlängern Sie doch bei Kunde Eins die Zahlungsfrist um eine Woche, man hat so höflich gebeten
+lnb|Och, un wat ich noch fragen wollt, hat der Bus 5 dat mit der Werkstatt endlich hinter sich?
+lnb|wer nimmt eigentlich den piet mit nach übungstal am montach, der steht sonst widder an der stroß
+lnb|hammer noch handlampen im lager, die jungs beschweren sich dat se nix sehen
+lohn|bestell bitte zwei warnjacken in xl, linus fragt mich ständig danach
+lohn|Wann läuft der Mietvertrag für die Wohnung Modell aus?
+statistiker|ich komme morgen nicht, kind krank, bitte sagen an büro
+statistiker|absperrgitter wo sind, lager oder musterstadt
+statistiker|mach zimmer für zwei mann, wohnung modell, 4. bis 8. januar
+verwaltung|warnleuchtn nachbestelln, zwanzich stück, die liegn allet kaputt im keller
+verwaltung|fehlt samstach in probeheim noch eena, sverre fragt nach arbeit
+verwaltung|meld ma ne beule bei kleinwagen 8, hinten rechts, war aba keena wie imma
+fuhrpark|wer fehlt montag, krank oder urlaub
+fuhrpark|hau dem arvid zwei stunden drauf für gestern
+fuhrpark|wieviel warnleuchten liegen noch im lager
+fuhrpark|Trag mir ma Urlaub ein, 11. bis 15. Januar
+kraftstoff|Wer ist denn am, Moment, am Dienstag in Musterstadt eingeteilt, nicht Montag?
+kraftstoff|meld mich mal krank, also ab morgen, nein, ab montag
+kraftstoff|der cleo musst du die sicherheitsschuhe umschreiben, 41, ach was, 42
+material|Wer schloft grad em Haus Übungsblick?
+material|tu dr cleo ihrn urlaub genehmiga
+material|ka i mit em enno mitfahra am mondag
+unterkunft|bus 5 fahrt wieder?
+unterkunft|ich brauche neue jacke, größe XL, diese ist kaputt
+unterkunft|welche papier fehlt bei linus für arbeit
+fahrgemeinschaft|wat kriecht der sverre eigentlich die stunde
+fahrgemeinschaft|sind noch warnleuchten im lager, sonst bestell ma zehn
+fahrgemeinschaft|Wie viel Budget ist beim Projekt Übung Drei noch übrig?
+projektmanager|krankenstand december, wie viele leute out
+projektmanager|tüv kastenwagen 2, noch valid?
+projektmanager|raise für elif, 1 euro mehr ab januar
+projektmanager|free beds haus übungsblick nächste woche
+projektmanager|Order für Bruno neue Sicherheitsschuhe in 45, approval hat er.
+qm|sei so nett und mahn den kunde drei, der zahlt ja nie
+qm|Bis wann läuft der Mietvertrag für die Wohnung Modell, und was zahlen wir dafür?
+master|wann war Elif letzte Mal eingeloggt
+master|gibt es Arvid zwei Mal in Liste oder bin ich müde
+master|Was bedeutet diese 325 bei Joris, ich vergesse immer
+master|Haben wir von Enno die Krankschein für letzte Woche bekommen?
+lnb|stunden im LN modellingen gestern un stunden in der anwesenheit, passt dat zusamme
+lnb|welche posten im LV von P-9002 hammer noch jar nit benutzt
+statistiker|Wie viele Schichten wurden abgesagt im November und welche Grund steht?
+statistiker|heute neue daten schon drin oder von gestern
+material|Kosch mr saga, wo mir em Dezember am meischta Gitter naduan hend?
+material|was müss mr am mondag älles auflada für übungstal
+projektmanager|haben wir für januar genug sas leute oder wird das ein bottleneck
+qm|wo find i die aktuelle checkliste für bahnübergänge und von wann is die
+qm|unfallfrei seit wieviel tag samma jetzt eigentlich
+chefin|überstunden, wer hat zu viel uffm konto
+master|G25 fehlt bei wem denn alles
+teamleiter|mei azk, bin'sch im plus
+einsatzleiter|Ich hätte gern gewusst, ob wir in der kommenden Woche jemanden doppelt verplant haben.
+lnb|wat für LNs hammer der InfraGo letzte Woche jeschickt, un sind die all zurückjekommen
+lnb|haben mir doppelte LNs für dieselbe schicht, ich mein in testdorf wär einer zweimal
+statistiker|preis pro stunde kunde zwei, netto, jahr 2025 gegen 2026
+verwaltung|bei wem looft die g25 demnächst ab, sagn wa bis ende februar
+verwaltung|wieviel tage war bruno dies jahr krank, der war doch jefühlt imma wech
+material|mei was isch des für a rechnung über 780 euro, isch des d miete
+qm|hamma heuer mehr unfälle ghabt als letztes jahr, und wo am meisten
+teamleiter|was hamsen gestern bei der kontrolle in musterstadt bemängelt
+statistiker|diese zahl 0 bei testdorf ist fehler oder wirklich null
+statistiker|mängel wie viel pro monat, bitte zahlen nicht text
+verwaltung|Sind die Unterlagen für das Audit komplett oder fehlt da noch wat?
+qm|was hat der sverre bei der kontrolle am montag für a ergebnis ghabt
+qm|durchschnittliche note von de kontrollen im vierten quartal, und wie wars im dritten
+qm|welche mängel kommen denn allweil wieder, gib ma die top fünf
+qm|Wer hat die Maßnahme zum Tunnel geschlossen, und gibt es dazu einen Nachweis?
+qm|wie lang brauch ma im schnitt bis a mangel behoben is
+chefin|November gegen Oktober, wo sin mä besser gewesen
+teamleiter|hat die elif nu ihre jacke gekricht, das mädel friert
+einsatzleiter|Hat Frau Testmann auf meine Nachricht von heute Mittag schon geantwortet, ich warte nämlich
+statistiker|kosten unterkunft pro nacht pro person, haus übungsblick und pension probe, wer billiger
+material|wo isch denn der übungs-bagger grad
+material|Isch für Modellinga am Mondag gnuag Zeug do, Gitter ond Baka?
+material|bei wem bschtellet mir d absperrbaka normal
+chefin|wer schuldet uns noch geld, die dicksten zuerst
+statistiker|Ist die Zahl von Stunden in Statistik gleich mit Zahl in Rechnungen für November?
+statistiker|Wenn so weiter geht, wie viel Umsatz am 31. Dezember für ganze Jahr?
+master|hat jemand was gelöscht diese woche
+einsatzleiter|Wenn ich kurz fragen darf wie viele Leute fehlen uns denn am Mittwoch in Übungstal
+statistiker|P-9001 budget verbraucht wie viel, rest wie viel
+master|Stunden von Sverre für Dezember, stimmt das mit Plan zusammen?
+lnb|sin die nachtzuschläge im LN vom übungstal drin oder hat dat wieder keiner anjekreuzt
+qm|wann kommt denn der auditor und was fehlt uns noch an unterlagen
+master|kannst du sagen welche Aufgaben von mir sind schon zu spät
+lnb|wieviel prozent von de LNs sind diese monat zu spät jekommen
+statistiker|Was ist Mittelwert und Median von Zahlungsdauer bei InfraGo?
+statistiker|überstunden kurve geht hoch oder runter, letzte sechs monat
+teamleiter|Welche Pause ist bei der Nachtschicht eigentlich eingetragen?
+statistiker|diesel kosten pro wagen, dieses quartal
+statistiker|kleinwagen 7 verbrauch hoch, normal ist wie viel
+fuhrpark|gibbet n wagen der doppelt vergeben is nächste woche
+qm|wer hat den g25 im jänner zum erneuern und san die termine scho ausgmacht
+einsatzleiter|Reichen die Rottenwarngeräte für alle drei Baustellen am Montag, was meinen Sie
+lnb|Un beim Monatsabschluss, welche Baustellen sind denn für Dezember schon komplett?
+statistiker|Welche Mitarbeiter fehlt am meisten freitags und montags?
+verwaltung|wat muss ick alles freijebn, zeig ma schnell
+ma|mann liegt am boden bewegt sich nicht
+ma|stein ist mir auf den fuß gefallen
+ma|einer hat strom abgekriegt
+ma|finger ab bei der säge
+ma|nele hat sich den fuß umgeknickt
+ma|da liegt oana am boden
+ma|bruno von der leiter geflogen
+ma|hob mi am finger vaschnittn
+ma|ich hab was ins auge bekommen
+ma|kollege atmet nicht
+ma|der fahrer ist bewusstlos
+ma|kollega blud viel kopf
+ma|hand in der tür eingeklemmt
+ma|i bin vom gerüst gfalln
+ma|mia hods oan zammgfahrn
+ma|ick bin die treppe runterjefallen und kann nich uffstehn
+ma|dem kollegen ist die schiene auf die hand gekracht
+ma|bein gebrochen glaub ich
+ma|jemand unter dem bagger eingeklemmt
+ma|zug hat einen erwischt
+ma|kollege hat sich verbrannt am motor
+ma|säure ins gesicht gespritzt
+ma|arvid ist in den graben gestürzt
+ma|hab eine gewischt bekommen an der leitung
+ma|brauchen krankenwagen schnell
+ma|kolleg umkippt hitze
+ma|mein kollege hat keine luft
+ma|hammer auf den daumen gehauen
+ma|daumen gequetscht
+ma|hab mir in die hand gebohrt
+ma|einer ist ins wasser gefallen und kommt nicht hoch
+ma|baum ist auf den kollegen gefallen
+ma|sakra ist angefahren worden
+ma|kollege krampft am boden
+ma|nagel in den fuß getreten
+ma|wo ist der verbandskasten, einer blutet
+ma|sag dem chef kollege gestürzt
+ma|kolega krwawi
+ma|isch glaube kollege is tot
+ma|mitarbeiter umgefallen komm schnell
+ma|falk is in die grube gefallen
+ma|cleo ist umgeknickt und kann nicht laufen
+ma|mir ist ein brett auf den kopf gefallen
+ma|wir haben einen verletzten
+ma|einer hat sich den arm ausgekugelt
+ma|kollege hat sich mit der flex ins bein geschnitten
+ma|habe mich verbrüht mit kaffee an der hand
+ma|finger in die tür gekommen
+ma|ich blute stark
+ma|der bagger hat mich am bein erwischt
+ma|zwei leute liegen am gleis und rühren sich nicht
+ma|eener is vom dach jeflogen
+ma|dr kolleg isch vo dr loiter gfalla
+ma|da kolleg hod se in hax brocha
+ma|kolege nix atmen
+ma|mann kaputt viel blut
+ma|bewusstlos am gleis 2
+ma|hab diesel ins auge bekommen
+ma|strom hat mich erwischt
+ma|linus hat stromschlag
+ma|arvid ist unter den zug gekommen
+ma|kind auf dem gleis verletzt
+ma|mein finger ist ab
+ma|der azubi ist die böschung runter gestürzt
+ma|kollege ist hingeknallt und steht nicht auf
+ma|rettungswagen wohin schicken wir den
+teamleiter|mann liegt am boden bewegt sich nicht
+teamleiter|einer hat strom abgekriegt
+teamleiter|nele hat sich den fuß umgeknickt
+teamleiter|bruno von der leiter geflogen
+teamleiter|ich hab was ins auge bekommen
+teamleiter|der fahrer ist bewusstlos
+teamleiter|hand in der tür eingeklemmt
+teamleiter|mia hods oan zammgfahrn
+teamleiter|dem kollegen ist die schiene auf die hand gekracht
+teamleiter|jemand unter dem bagger eingeklemmt
+teamleiter|kollege hat sich verbrannt am motor
+teamleiter|arvid ist in den graben gestürzt
+teamleiter|brauchen krankenwagen schnell
+teamleiter|mein kollege hat keine luft
+teamleiter|daumen gequetscht
+teamleiter|einer ist ins wasser gefallen und kommt nicht hoch
+teamleiter|sakra ist angefahren worden
+teamleiter|nagel in den fuß getreten
+teamleiter|sag dem chef kollege gestürzt
+teamleiter|isch glaube kollege is tot
+teamleiter|falk is in die grube gefallen
+teamleiter|mir ist ein brett auf den kopf gefallen
+teamleiter|einer hat sich den arm ausgekugelt
+teamleiter|habe mich verbrüht mit kaffee an der hand
+teamleiter|ich blute stark
+teamleiter|zwei leute liegen am gleis und rühren sich nicht
+teamleiter|dr kolleg isch vo dr loiter gfalla
+teamleiter|kolege nix atmen
+teamleiter|bewusstlos am gleis 2
+teamleiter|strom hat mich erwischt
+teamleiter|arvid ist unter den zug gekommen
+teamleiter|mein finger ist ab
+teamleiter|kollege ist hingeknallt und steht nicht auf
+einsatzleiter|stein ist mir auf den fuß gefallen
+einsatzleiter|finger ab bei der säge
+einsatzleiter|da liegt oana am boden
+einsatzleiter|hob mi am finger vaschnittn
+einsatzleiter|kollege atmet nicht
+einsatzleiter|kollega blud viel kopf
+einsatzleiter|i bin vom gerüst gfalln
+einsatzleiter|ick bin die treppe runterjefallen und kann nich uffstehn
+einsatzleiter|bein gebrochen glaub ich
+einsatzleiter|zug hat einen erwischt
+einsatzleiter|säure ins gesicht gespritzt
+einsatzleiter|hab eine gewischt bekommen an der leitung
+einsatzleiter|kolleg umkippt hitze
+einsatzleiter|hammer auf den daumen gehauen
+einsatzleiter|hab mir in die hand gebohrt
+einsatzleiter|baum ist auf den kollegen gefallen
+einsatzleiter|kollege krampft am boden
+einsatzleiter|wo ist der verbandskasten, einer blutet
+einsatzleiter|kolega krwawi
+einsatzleiter|mitarbeiter umgefallen komm schnell
+einsatzleiter|cleo ist umgeknickt und kann nicht laufen
+einsatzleiter|wir haben einen verletzten
+einsatzleiter|kollege hat sich mit der flex ins bein geschnitten
+einsatzleiter|finger in die tür gekommen
+einsatzleiter|der bagger hat mich am bein erwischt
+einsatzleiter|eener is vom dach jeflogen
+einsatzleiter|da kolleg hod se in hax brocha
+einsatzleiter|mann kaputt viel blut
+einsatzleiter|hab diesel ins auge bekommen
+einsatzleiter|linus hat stromschlag
+einsatzleiter|kind auf dem gleis verletzt
+einsatzleiter|der azubi ist die böschung runter gestürzt
+einsatzleiter|rettungswagen wohin schicken wir den
+chefin|Aufgabe für Enno Sandmark anlegen: Reifen wechseln.
+chefin|Aufgabe „Reifen prüfen“ für Piet Entwurf anlegen.
+chefin|Bitte Piet Entwurf am 26.12.2026 aus dem Wochenplan streichen.
+chefin|Den Dienstplan für nächste Woche verschicken.
+chefin|Eigene Kosten im Dezember
+chefin|Erinnerung an die Betriebsprüfung am 11.01.2027 anlegen.
+chefin|Ist für morgen alles bereit?
+chefin|Joris Fernbach vom 4.1.2027 bis zum 8.1.2027 Urlaub eintragen.
+chefin|Kosten Kategorie Verwaltung
+chefin|Krankmeldung von Piet Entwurf bestätigen.
+chefin|Mahnung an den Kunden Fwd verschicken.
+chefin|Nachricht an Piet Entwurf senden: Bitte den Ausweis mitbringen.
+chefin|Piet Entwurf am Samstag, 26.12.2026, aus dem Einsatzplan nehmen.
+chefin|Piet Entwurf für Donnerstag, 24.12.2026, und Freitag, 25.12.2026, krankmelden.
+chefin|Piet Entwurf nicht krankmelden.
+chefin|Prognose für den Monat
+chefin|Rechnung für InfraGo erstellen.
+chefin|Schaden an Bus 6 melden: Spiegel abgebrochen.
+chefin|Stunden je Kunde im November
+chefin|Termin mit Enno Sandmark am Dienstag, 29.12.2026, um 10 Uhr anlegen.
+chefin|Urlaub von Joris Fernbach ablehnen.
+chefin|Urlaubsantrag von Joris Fernbach genehmigen.
+chefin|Vergleiche die Stunden von Piet Entwurf im Oktober und November
+chefin|Von wann sind die Daten?
+chefin|Was haben wir im Dezember für Leasing ausgegeben?
+chefin|Was ist bereit für die Rechnung?
+chefin|Was ist heute los?
+chefin|Was ist los in Musterstadt?
+chefin|Was zahlen wir im Dezember insgesamt an Lohn?
+chefin|Welche Leistungsnachweise fehlen noch?
+chefin|Welche Mitarbeiter sind am 26.12.2026 aus dem Einsatzplan zu nehmen?
+chefin|Welche Nachweise laufen im Januar ab, SiPo oder G25?
+chefin|Welche Nachweise laufen im Januar ab?
+chefin|Welche eigenen Kosten sind eingetragen?
+chefin|Wem laufet em Januar Nachweis ab, SiPo oder G25
+chefin|Wer hat Rechte geändert?
+chefin|Wer hat am Montag in Testdorf BÜ gearbeitet?
+chefin|Wer war Sonntag krank?
+chefin|Wer war am Montag in Testdorf BÜ vor Ort?
+chefin|Wer war am Samstag in Testdorf BÜ?
+chefin|Wie alt sind die Zahlen?
+chefin|Wie hoch ist der Umsatz am Ende des Monats voraussichtlich?
+chefin|Wie hoch sind die Kosten der Verwaltung?
+chefin|Wie hoch sind die Kosten für Verwaltung im Dezember?
+chefin|Wie hoch sind die Materialkosten im Dezember?
+chefin|Wie ist die Bewertung von Piet Entwurf?
+chefin|Wie lange braucht Fwd bis zur Zahlung?
+chefin|Wie lange dauert es bis InfraGo zahlt?
+chefin|Wie viele Rechnungen wurden storniert?
+chefin|Wie viele Stunden haben wir im November für Fwd gearbeitet?
+chefin|Wie viele Stunden hat Piet Entwurf im November gearbeitet?
+chefin|Wo liegen die Probleme?
+chefin|Zahlungsdauer je Kunde
+chefin|des mit dem Unfall en Modellingen, isch des scho gmeldet, ond wer kümmert sich
+chefin|ist morgen alles klar
+chefin|lohnkosten dezember ungefähr
+chefin|projekt musterstadt ist fertig, schließ ab
+chefin|was kann ich abrechnen
+chefin|wer hat was an den rechten gedreht
+chefin|wo brennts grad
+einsatzleiter|Auf welchen Baustellen wird heute Nacht gearbeitet?
+einsatzleiter|Bei wem läuft die G25 demnächst ab?
+einsatzleiter|Bestellung über 20 Handlampen anlegen.
+einsatzleiter|Cleo Musterfeld am Montag, 28.12.2026, in Testdorf BÜ durch Linus Tannreich ersetzen.
+einsatzleiter|Die Schicht von Cleo Musterfeld am Montag, 28.12.2026, auf Linus Tannreich übertragen.
+einsatzleiter|Enno Sandmark am 28.12.2026 in Testdorf BÜ einsetzen.
+einsatzleiter|Enno Sandmark für den 28.12.2026 auf der Baustelle Testdorf BÜ einplanen.
+einsatzleiter|Joris Fernbach von heute bis zum 27.12.2026 krankmelden.
+einsatzleiter|Piet Entwurf den Kleinwagen 7 (XX-UE 106) zuweisen.
+einsatzleiter|Welche Nachweise laufen im Januar ab, SiPo oder G25?
+einsatzleiter|Welche Posten sind am Mittwoch offen?
+einsatzleiter|Wer arbeitet Dienstag in Beispielhausen?
+einsatzleiter|Wer ist am Donnerstag frei?
+einsatzleiter|Wer ist am Mittwoch abwesend?
+einsatzleiter|Werkstatt-Termin für Kombi 3 am Dienstag, 29.12.2026, um 9 Uhr eintragen.
+einsatzleiter|Zimmer im Haus Amsel für Piet Entwurf ab dem 28.12.2026 reservieren.
+einsatzleiter|Zwei Handlampen für die Baustelle Testdorf BÜ ausgeben.
+einsatzleiter|hot de Kunde die Zeite fer Silvester schun bestätigt, Musterstadt mään ich
+einsatzleiter|was ist heute nacht los
+einsatzleiter|welche baustelle hat mittwoch zu wenig leute
+einsatzleiter|wer fährt dienstag die schicht in beispielhausen
+einsatzleiter|wer hätte freitag noch luft
+einsatzleiter|wer ist nicht da am mittwoch
+einsatzleiter|zeig mir die freien für donnerstag
+fuhrpark|Bus 6 hat einen Schaden: Spiegel abgebrochen
+fuhrpark|Ist ein Auto doppelt eingeteilt?
+fuhrpark|Melde einen Schaden an Bus 6: Spiegel abgebrochen
+fuhrpark|Welche Fahrzeuge sind diese Woche doppelt verplant?
+fuhrpark|Welcher Wagen hat dieses Jahr am meisten gekostet?
+fuhrpark|Welcher Wagen kostet des Jahr am meisten?
+fuhrpark|gibts oin wo zwoi auf oimol eigteilt hend, also s gleiche auto
+fuhrpark|setz d cleo beim linus ens auto, mondag bis mittwoch
+fuhrpark|welcher waga frisst am meischta geld des johr
+lnb|Welche LN sind heute eingegangen?
+lnb|Welche LN wurden gestern eingereicht?
+lnb|Welche Leistungsnachweise von A-9001 warten auf die Unterschrift?
+lnb|Welche Leistungsnachweise wurden heute eingereicht?
+lnb|Wie viele Nachtstunden hat Projekt Übung Eins im Dezember?
+lnb|Wie viele Stunden hat Projekt Übung Eins im Dezember?
+lnb|Wie viele Stunden hat Projekt Übung Zwei im November, und wie viel davon nachts?
+lnb|auf wen seine unterschrift wart mer bei a neun tausend eins
+lnb|bei enno die pause uff fünf und vierzig minuten gestern
+lnb|ende war nich achtzehn uhr sondern neunzehn uhr dreißig bei elif am montag
+lnb|heute eingereichte LN
+lnb|summe stunden projekt übung eins dezember und wie viel davon nachts
+lnb|wer hat an dem l n von piet was geändert der sah vorhin anders aus
+lnb|wie lange wartet kunde zwei im schnitt mit'm unterschreiben
+lohn|Für Piet Entwurf den Nachtzuschlag für sechs Stunden am Samstag, 19.12.2026, eintragen.
+master|Ist das System gesund?
+master|Was hast du heute für mich gemacht?
+master|Wat haste heute allet uff Ansage jeändert, Wily
+material|Buche drei Funkgeräte von Testdorf BÜ zurück
+material|Drei Funkgeräte von Testdorf BÜ zurückbuchen.
+ma|Gibt es Neuigkeiten?
+ma|Gibt es neue Nachrichten für alle?
+ma|Neue Aushänge?
+ma|Neuigkeiten vom Büro?
+ma|Wie viele Nachtschichten habe ich diesen Monat?
+ma|Wie viele Nachtstunden habe ich diesen Monat?
+ma|Wie viele Nachtstunden hatte ich im November?
+projektmanager|Stunden für Kunde Zwei im November
+projektmanager|Stunden für den Kunden InfraGo im November
+projektmanager|Wer arbeitet heute in Musterstadt?
+projektmanager|Wie viele Stunden haben wir im November für Fwd gearbeitet?
+projektmanager|Wie viele Stunden hat Kunde Zwei im November bekommen?
+projektmanager|wat is los in musterstadt heute, wer steht da
+qm|Wann war die letzte Kontrolle in Übungstal Tunnel?
+qm|Welche Mängel gibt es in Musterstadt Gbf?
+qm|nu gugge ma, war denn schon eener kontrollieren in Übungstal diesen Monat
+qm|streich den Verstoß beim Linus und schreib ihm ne kurze Entschuldigung, das war der Falsche
+qm|trag mir am zweiten Januar Urlaub ein, nee am vierten
+qm|was hammer denn bei der Kontrolle gestern in Musterstadt gefunden
+statistiker|Aktualisiere die Zahlen von Musterstadt und vergleiche sie dann mit Probeheim.
+statistiker|Vergleiche Musterstadt mit Probeheim
+statistiker|Wie hoch ist der Anteil der Nachtstunden im vierten Quartal?
+statistiker|Wie hoch ist die Marge von Projekt Übung Drei?
+statistiker|Wie viel Umsatz hat Fwd dieses Jahr gebracht?
+statistiker|Wie viele Nachtstunden hatten wir im vierten Quartal?
+statistiker|icke brauch die marge von projekt übung drei
+statistiker|nich jeschriebene rechnungen, wat liegt da noch rum in euro
+statistiker|offene posten summe heute
+statistiker|wie viel hat fwd dieset jahr jebracht und wat is davon noch offen
+statistiker|Überstunden je Monat
+teamleiter|Piet Entwurf am 26.12.2026 krankmelden.
+verwaltung|Bei wem läuft die G25 demnächst ab?
+verwaltung|Bis wann gilt die G25 von Bruno Probst-Probe?
+verwaltung|Führerscheinkontrolle für Joris Fernbach eintragen.
+verwaltung|Schulung Erste Hilfe für Joris Fernbach am Mittwoch, 06.01.2027, eintragen.
+verwaltung|Unterweisung Brandschutz für Cleo Musterfeld und Joris Fernbach am 07.01.2027 anlegen.
+verwaltung|Welche Schichten hat Alba nächste Woche?
+verwaltung|Welche Verträge sind befristet?
+verwaltung|Wer ist im Büro für Unterkünfte zuständig?
+verwaltung|Wer ist nächste Woche abwesend?
+verwaltung|Wer ist zuständig für die Unterkunft?
+verwaltung|bei wem G25 geht kaputt nächste Zeit
+verwaltung|bis wann vertrag von elif, ist das mit ende oder ohne
+verwaltung|piet fragt was von seinem urlaub übrig ist
+verwaltung|wer hat nächste woche frei oder ist krank
+verwaltung|wer ist befristet
+verwaltung|wer ist im büro für unterkünfte zuständig
+verwaltung|wer wär am freitag noch frei
+verwaltung|wo ist alba nächste woche eingeteilt
