@@ -26,7 +26,7 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
   const da = new Set(E.map((e) => e.engagementId)), zut = liste(welt.personal && welt.personal.zuteilungen).filter((z) => z && da.has(z.engagementId));
   const P = { ...rest, jetzt, nebenwirkungen: false };
   // ce qui ne tient déjà pas, avant toute panne
-  const heute = E.length ? besteKombination(welt, {}, { ...P, umfang: E.map((e) => e.engagementId), anzahl: 1 }) : null;
+  const heute = E.length ? besteKombination(welt, {}, { ...P, umfang: E.map((e) => e.engagementId), nurBetroffen: true }) : null;
   const schonOffen = new Set(heute ? heute.betroffen.map((b) => b.engagementId) : []);
   const team = new Set(zut.map((z) => z.ressourceId));
   // la règle de la maison, à la minute : une Schicht qui tourne déjà finit normalement (les heures faites ne se perdent pas) ;
@@ -43,7 +43,7 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
   const punkte = [], jeOrt = [], nichtGelesen = new Set(); let vollstaendig = proben.length <= max, fertig = 0;
   const von = Math.min(max, proben.length);
   for (const x of proben.slice(0, max)) {
-    const K = besteKombination(welt, x.stoerung, { ...P, umfang: "betroffen", anzahl: 1 });
+    const K = besteKombination(welt, x.stoerung, { ...P, umfang: "betroffen", anzahl: 1, kurz: true });
     fertig += 1;
     if (!K.suche.vollstaendig) vollstaendig = false;
     for (const q of K.nichtGelesen) nichtGelesen.add(q);

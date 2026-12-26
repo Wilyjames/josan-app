@@ -105,6 +105,8 @@ function gleichzeitigVon(ruhe) {
   };
 }
 const stoeren = zuNah;
+const WOCHEN = new Map();                                         // « 2026-12-21 » → sa semaine : un calendrier ne change pas
+const wocheVonTag = (t) => { let k = WOCHEN.get(t); if (!k) { const w = isoWoche(t); k = typeof w === "object" ? `${w.jahr}-${w.kw ?? w.woche}` : String(w); if (WOCHEN.size > 2000) WOCHEN.clear(); WOCHEN.set(t, k); } return k; };
 
 export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   const regeln = { ...REGELN, ...(opt.regeln || {}) };
@@ -162,6 +164,8 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     if (!f && !v && !s) continue;
     for (const id of liste(g.engagementIds)) { gruppeWeg.set(id, g); ursache(id, f ? "FAHRER_WEG" : v ? "FAHRZEUG_WEG" : "FAHRER_OHNE_SCHEIN"); }
   }
+  const wagenVon = new Map();                                    // personne → ses véhicules qui tombent
+  if (S.fahrzeuge.size) for (const z of liste(welt.fahrzeug && welt.fahrzeug.belegt)) if (z && z.personId && S.fahrzeuge.has(z.ressourceId) && istSegment(z.segment)) wagenVon.set(z.personId, [...(wagenVon.get(z.personId) || []), z]);
   // la règle de la maison, à la minute : une Schicht déjà commencée finit normalement. Son véhicule ne la rouvre donc pas (l'équipe est sur place) ;
   // un véhicule qui ne sert plus compte pour les Schichten qui n'ont pas commencé.
   const rollt = (e) => jetzt != null && e.segment.von < jetzt;
@@ -169,7 +173,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     const id = e.engagementId, vor = ids(planVor, id);
     if (vor.some((x) => faelltAus(S.personen, x, e.segment))) ursache(id, "AUSFALL");
     if (ohneFahrer.has(id)) ursache(id, "FAHRER_OHNE_SCHEIN");
-    if (!rollt(e) && S.fahrzeuge.size && liste(welt.fahrzeug && welt.fahrzeug.belegt).some((z) => z && z.personId && vor.includes(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, e.segment) && faelltAus(S.fahrzeuge, z.ressourceId, e.segment))) ursache(id, "FAHRZEUG_WEG");
+    if (!rollt(e) && wagenVon.size && vor.some((p) => (wagenVon.get(p) || []).some((z) => ueberlappt(z.segment, e.segment) && faelltAus(S.fahrzeuge, z.ressourceId, e.segment)))) ursache(id, "FAHRZEUG_WEG");
     if (S.haeuser.size && e.bett && liste(e.bett.naechte).length && liste(welt.betten && welt.betten.unterkuenfte).some((u) => u && S.haeuser.has(txt(u.id))
       && ((txt(u.baustelle) && gleich(u.baustelle, e.baustelle)) || liste(u.belegungen).some((b) => b && b.maId && vor.includes(b.maId))))) ursache(id, "BETT_WEG");
   }
@@ -185,6 +189,9 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
 
   // ---- ③ Schichten non confirmées, seulement si l'une de leurs personnes peut aider ------------
   const urteil0 = personalUrteil(nach, umfang);
+  // qui demande seulement « qu'est-ce qui ne tient pas ? » n'a pas besoin de la recherche (schwach.js : elle coûtait deux secondes par lundi matin)
+  if (opt.nurBetroffen === true) return { schreibt: false, kopie: true, betroffen: umfang.map((e) => ({ engagementId: e.engagementId, baustelle: e.baustelle || "", segment: { ...e.segment }, minuten: plaetzeVon(e) * netto(e.segment), geschuetzt: e.geschuetzt === true,
+    ursachen: ursachen.get(e.engagementId).map((code) => ({ code, text: TEXT[code] })), offen: (urteil0.get(e.engagementId) || []).filter((x) => !x.personId).map((x) => ({ platz: x.platz, funktion: x.funktion })) })) };
   const offeneFn = new Set([...urteil0.values()].flat().filter((x) => !x.personId).map((x) => x.funktion));
   const moeglichIds = new Set();
   const fnVon = new Map(liste(p1.ressourcen).map((r) => [r.id, r]));
@@ -206,7 +213,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
 
   // ---- ⑤ les minutes déjà travaillées par semaine ------------------------------------------------
   const wochenKey = new Map();
-  const woche = (e) => { if (!wochenKey.has(e)) { const w = isoWoche(tagVon(e.segment.von)); wochenKey.set(e, typeof w === "object" ? `${w.jahr}-${w.kw ?? w.woche}` : String(w)); } return wochenKey.get(e); };
+  const woche = (e) => { if (!wochenKey.has(e)) { wochenKey.set(e, wocheVonTag(tagVon(e.segment.von))); } return wochenKey.get(e); };
   const last = new Map();                                         // personId → Map(semaine → minutes), hors des équipes rouvertes
   const tagLast = new Map();                                      // `personId|jour` → minutes de chaque service déjà tenu
   const gezaehlt = new Set();
@@ -347,6 +354,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   // ---- ⑧ les véhicules -----------------------------------------------------------------------------
   const fzGelesen = !!(nach.fahrzeug && Array.isArray(nach.fahrzeug.fahrzeuge));
   const belegtVor = liste(welt.fahrzeug && welt.fahrzeug.belegt), belegtNach = liste(nach.fahrzeug && nach.fahrzeug.belegt);
+  const jeFz = (l) => { const m = new Map(); for (const z of l) if (z) { const x = m.get(z.ressourceId); if (x) x.push(z); else m.set(z.ressourceId, [z]); } return (id) => m.get(id) || []; }, vorVon = jeFz(belegtVor), nachVon = jeFz(belegtNach);   // chaque véhicule ne regarde que ses propres affectations
   let gesperrteFz = new Set();                                    // options suivantes sans poste ouvert : un autre véhicule
   const fzGemerkt = new Map();
   /** Les véhicules possibles pour cette Schicht avec cette équipe, du plus simple au plus lourd. */
@@ -358,12 +366,12 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     if (fahrer.stand !== "fehlt") {
       const g = gruppeWeg.get(u.id);
       const bedarf = { engagementId: u.id, baustelle: u.e.baustelle, segment: u.segment, personen: u.plaetze, personIds: team };
-      const uebergabeVon = (f) => belegtVor.some((z) => z && z.ressourceId === f.id && z.personId && (S.personen.has(z.personId) || S.scheine.has(z.personId)) && istSegment(z.segment) && ueberlappt(z.segment, u.segment)) || !!(g && g.fahrzeugId === f.id);
+      const uebergabeVon = (f) => vorVon(f.id).some((z) => z.personId && (S.personen.has(z.personId) || S.scheine.has(z.personId)) && istSegment(z.segment) && ueberlappt(z.segment, u.segment)) || !!(g && g.fahrzeugId === f.id);
       bedarf.eigeneFz = new Set(nach.fahrzeug.fahrzeuge.filter((f) => f && f.eigenschaften && f.eigenschaften.ohneTuevDatum === true && uebergabeVon(f)).map((f) => f.id));   // fix:fahrzeug_ohne_tuev_datum_1224 : le véhicule que cette équipe conduit déjà lui reste
       l = nach.fahrzeug.fahrzeuge.filter((f) => f && !gesperrteFz.has(f.id)).map((f) => {
-        const x = fahrzeugEignung(f, bedarf, { belegt: belegtNach });
+        const x = fahrzeugEignung(f, bedarf, { belegt: nachVon(f.id) });
         if (!x.ok) return { f, ok: false, gruende: x.gruende };
-        const eigen = belegtNach.some((z) => z && z.ressourceId === f.id && z.personId && team.includes(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, u.segment));
+        const eigen = nachVon(f.id).some((z) => z.personId && team.includes(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, u.segment));
         const uebergabe = !eigen && uebergabeVon(f);
         return { f, ok: true, art: eigen ? "bleibt" : uebergabe ? "uebergabe" : "neu", sicher: x.sicher && fahrer.stand === "ok", wechsel: !eigen, fahrerId: fahrer.personId || null, gruende: x.gruende };
       });
@@ -445,7 +453,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   const eigenKlasse = (u, id) => {
     const l = (eigeneFz.get(id) || []).filter((z) => ueberlappt(z.segment, u.segment)); if (!l.length) return "";
     const bedarf = { engagementId: u.id, baustelle: u.e.baustelle, segment: u.segment, personen: u.plaetze, personIds: teamGanz(u, [id]) };
-    return [...new Set(l.map((z) => { const f = fzJe.get(z.ressourceId), x = f && fahrzeugEignung(f, bedarf, { belegt: belegtNach }); return `${x && x.ok ? (x.sicher ? "ja" : "offen") : "nein"}${f && f.eigenschaften && f.eigenschaften.ohneTuevDatum === true ? "~" : ""}${halterZahl.get(z.ressourceId).size > 1 ? z.ressourceId : ""}`; }))].sort().join();
+    return [...new Set(l.map((z) => { const f = fzJe.get(z.ressourceId), x = f && fahrzeugEignung(f, bedarf, { belegt: nachVon(f.id) }); return `${x && x.ok ? (x.sicher ? "ja" : "offen") : "nein"}${f && f.eigenschaften && f.eigenschaften.ohneTuevDatum === true ? "~" : ""}${halterZahl.get(z.ressourceId).size > 1 ? z.ressourceId : ""}`; }))].sort().join();
   };
   const kosten = (c, e) => { const v = [...NULL_V]; v[V.VERLOREN] = c.spaet; v[V.UMPLAN] = c.umplan; v[V.BEDINGT] = c.sicher ? 0 : 1; v[V.BETT_FREI] = c.bett === "braucht" ? 1 : 0; v[V.WEG_UNGELESEN] = c.wegUngelesen ? 1 : 0; v[V.WEG] = c.weg; v[V.VORLIEBE] = vorlieben.length ? lieb("buero", c.id, e) : 0; return v; };
   for (const u of offeneEinheiten) {
@@ -576,7 +584,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     schreibt: false, kopie: true, vertrag: 1, vorher,
     betroffen: gefordert.map((u) => ({ engagementId: u.id, baustelle: u.e.baustelle || "", segment: { ...u.segment }, minuten: u.minuten, geschuetzt: u.gesch,
       ursachen: (ursachen.get(u.id) || []).map((code) => ({ code, text: TEXT[code] })), offen: u.offen.map((x) => ({ platz: x.platz, funktion: x.funktion })) })),
-    optionen, kandidaten: kandidatenAus, fahrzeuge: fahrzeugeErklaeren(optionen, kontext, fahrzeugeFuer, teamGanz),
+    optionen, kandidaten: kandidatenAus, fahrzeuge: opt.kurz === true ? [] : fahrzeugeErklaeren(optionen, kontext, fahrzeugeFuer, teamGanz),
     offen: gefordert.filter((u) => !gerettet.has(u.id)).map((u) => ({ engagementId: u.id, baustelle: u.e.baustelle || "", minuten: ungetan(u),
       gruende: offenGruende.get(u.id) || [u.fzBedarf && fzGelesen && !u.offen.length ? { code: "KEIN_FAHRZEUG", text: TEXT.KEIN_FAHRZEUG } : { code: "KNAPP", text: u.fzBedarf ? `${TEXT.KNAPP}, oder: ${TEXT.KEIN_FAHRZEUG}` : TEXT.KNAPP }] })),
     nichtGelesen, suche: { vollstaendig: r.vollstaendig, knoten: r.knoten, gruppen: gruppe.length },
@@ -761,6 +769,7 @@ function kandidatenErklaeren(alleK, optionen, K) {
   for (const k of alleK) {
     const c = (je.get(`${k.engagementId}|${k.platz}`) || new Map()).get(k.personId);
     if (!c) continue;
+    if (K.opt.kurz === true) { k.stand = "moeglich"; continue; }   // kurz : l'appelant ne lit ni les raisons des candidats ni les véhicules (schwach.js, une réponse par panne)
     k.optionen = optionen.filter((o) => o.wahl.some((x) => x.engagementId === k.engagementId && x.besetzung.some((b) => b.funktion === k.funktion && b.personId === k.personId))).map((o) => o.rang);
     k.stand = k.optionen.length ? "gewaehlt" : "moeglich";
     const x = erste && erste.wahl.find((y) => y.engagementId === k.engagementId);
