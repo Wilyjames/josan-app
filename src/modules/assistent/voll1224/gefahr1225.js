@@ -123,6 +123,8 @@ export function maOhneGefahr(roh, { jetzt = new Date() } = {}) {
   const s = txt(roh).replace(/[\s.!]+$/u, ""); if (!s || s.length > 260 || s.startsWith("⇢")) return null; const frage = /\?$/u.test(s) || /^(?:krieg|bekomm|zahl|wird|werd|kann|gibt)/iu.test(s); let m;
   if (frage && hat(s, "lohn|geld|gehalt|bezahlt") && hat(s, "wenn|falls|bei|obwohl") && (hat(s, "krank\\p{L}*") || (hat(s, "bett") && hat(s, "lieg\\p{L}*"))) && hat(s, "krieg\\p{L}*|bekomm\\p{L}*|weiter\\p{L}*|zahl\\p{L}*|werd\\p{L}*|wird") && !hat(s, "krankengeld|krankenkasse|wann|wie\\s?viel|abgezogen")) return { lohn: true };
   if (/\?$/u.test(s)) return null;
+  //  « die Heizung ist kaputt, sonst werde ich noch krank » : krank ist noch niemand
+  if ((m = /^(\S.{8,}?),?\s+(?:sonst|da|davon|so)\s+werd\p{L}*\s+(?:ich|wir|man)\s+(?:noch\s+|bald\s+|alle\s+|nur\s+)*krank$/iu.exec(s)) && !hat(m[1], KRANK)) return gross(m[1]);
   //  « komm nicht aus dem Bett » ist eine Krankmeldung ; ein Unfall, ein Kollege und ein kaputtes Bett sind es nicht
   if (((hat(s, KOERPER) && hat(s, WEH)) || hat(s, KRANK)) && (hat(s, "fall\\p{L}*\\s(?:.*\\s)?aus|ausfall\\p{L}*") || (hat(s, "bett") && hat(s, "kaum|nicht|net|ned|nimmer|lieg\\p{L}*"))) && !hat(s, ANDERE) && !hat(s, "matratze|pension|unterkunft|zimmer|kolleg\\p{L}*|unfall|arbeitsunfall|gestürzt|gestolpert|(?:bei|auf)\\s+der\\s+(?:arbeit|baustelle)|nicht\\s+(?:mehr\\s+)?krank|bin\\s+wieder\\s+(?:gesund|fit)")) { const h = berlinTag(jetzt), t = krankTage(s, h); return t ? (t[1] === h ? "Ich bin heute krank" : t[0] === t[1] ? `Ich bin am ${de(t[0])} krank` : `Ich bin vom ${de(t[0])} bis ${de(t[1])} krank`) : "Ich bin krank"; }
   //  « Wegen der Schicht am 30. kann ich noch nicht sagen, ob es klappt » : unsicher ist nicht abgesagt
