@@ -48,3 +48,20 @@
 1|bauzaun ist ins gleis gefallen
 1|bauzaun ist auf einen kollegen gefallen
 1|zaun umgefallen, zug kommt gleich
+0|schienenzange fehlt
+0|die zange ist weg
+0|hammer fehlt
+0|der generator springt nicht an
+0|hier ist strom ausgefallen
+0|bei uns ist der strom weg
+0|kein strom auf der baustelle
+0|baustelle steht unter wasser
+0|bei uns ist die warnanlage ausgefallen
+0|warnanlage geht nicht
+0|er hat die ruhezeit verletzt
+0|die pausenzeit wurde verletzt
+0|max hat die pause verletzt
+0|die arbeitszeit ist überschritten
+1|warnanlage ausgefallen und wir arbeiten im gleis
+1|einer steht im wasser und das kabel liegt drin
+1|er hat sich mit der zange verletzt

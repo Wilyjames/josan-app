@@ -113,7 +113,7 @@ g:ma_anliegen|brauch bescheinigung für jobcenter
 g:ma_anliegen|mein führerschein ist weg
 g:ma_nachricht|aufenthaltstitel verlängert soll ich schicken
 g:ma_problem|werkzeug wurde geklaut
-g:ma_nachricht|bohrmaschine geht nicht mehr
+g:ma_problem|bohrmaschine geht nicht mehr
 g:ma_nachricht|enno hat sein helm bei mir vergessen
 g:ma_anliegen|kollege redet schlecht mit mir
 g:ma_anliegen|app zeigt falsche schicht

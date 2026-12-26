@@ -10,6 +10,7 @@ const TAGE = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freita
 const TRUPPE = "(?:truppe|trupp|kolonne|mannschaft|team|gruppe|partie|leute[n]?|jungs|schicht)", FUELL = "(?:(?:mal|bitte|doch|noch|schnell|kurz|halt|eben|ruhig|auch)\\s+)";
 /** Zwei Aufträge in einem Satz : die teilt der Schirm (zusammen1224.js), hier bleibt alles, wie es ist. */
 const ZWEITER = /[\s,](?:und|dann)\s+(?:dann\s+|bitte\s+)?(?:schreib|meld|trag|sag|schick|informier|mach|gib|stell|frag)(?:e|en)?\s/iu;
+const WERKZEUG = "\\p{L}*(?:hammer|zangen?|bohrer|bohrmaschinen?|säge|schraubenschlüssel|schraubenzieher|schrauber|schaufeln?|schippe|besen|leiter|generator|aggregat|kompressor|pumpe|stopfer|flex|winkelschleifer|schienenheber|wagenheber|megafon|werkzeug|messgerät|spurmaß|gabel|kelle|eimer|schubkarre)";
 const ZAHLWORT = { ein: 1, eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, dreizehn: 13, vierzehn: 14, fünfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20, einundzwanzig: 21, zweiundzwanzig: 22 }, STD = `(\\d{1,2}(?:[:.]\\d{2})?|${Object.keys(ZAHLWORT).join("|")})`;
 const uhr = (w) => (/^\d/u.test(w) ? w.replace(".", ":") : String(ZAHLWORT[KLEIN(w)]));
 /** Der Tag nach dem Wort : « bis Freitag » ist der nächste Freitag. */
@@ -45,6 +46,8 @@ function meins(s0, namen, jetzt) {
   const s = s0.replace(/^(\p{L}+\s+(?:(?:mal|bitte|dem|der|den|an)\s+){0,3})(\p{Ll}{3,})(?=\s)/u, (g, a, n) => (wer(n, namen) ? `${a}${gross(n)}` : g));
   let m; if ((m = new RegExp(`^(?:bitte\\s+)?(?:schreib|sag|schick)\\p{L}*\\s+${FUELL}*(?:(?:dem|der|den|an)\\s+)*(\\p{Lu}\\p{Ll}+(?:\\s+(?!Bescheid)\\p{Lu}[\\p{L}-]+)?)(?:\\s+[Bb]escheid)?\\s*,?\\s+${FUELL}*(dass\\s+(?:ich|wir|es|der|die|das)\\s+.{3,})$`, "u").exec(s.replace(/^\p{Lu}/u, KLEIN))) && !ABT.test(m[1]) && wer(m[1], namen) && !/\sund\s/iu.test(m[2])) return `Schreib ${m[1]}: ${hauptsatz(/^dass\s+(?:ich|wir)\s/u.test(m[2]) ? m[2].replace(/\bsein(e[nmrs]?)\b/gu, "dein$1") : m[2])}`;
   const BUCH = "(?:bau)?tagebuch";
+  //  « Hammer fehlt », « Bohrmaschine geht nicht » : ein Problem auf der Baustelle, kein Kollege und kein Brief
+  if (new RegExp(`^(?:(?:der|das)\\s+)?${WERKZEUG}\\s+(?:fehlt|fehlen|weg|(?:ist|is|sind)\\s+(?:weg|nicht\\s+da|verschwunden))(?:\\s+(?:hier|uns|mir|heute))?$|^(?:(?:der|die|das|unser\\p{L}*)\\s+)?${WERKZEUG}\\s+(?:geht|gehen|funktioniert|läuft|springt|will)\\s+(?:heute\\s+)?nicht(?:\\s+(?:mehr|richtig|an))*$`, "iu").test(s)) return `Problem auf der Baustelle: ${gross(s)}`;
   //  Einen Eintrag streichen oder ändern : das geht nur im Bautagebuch selbst
   if (new RegExp(`\\b${BUCH}`, "iu").test(s) && /(?:\b|\B(?=[äöüÄÖÜ]))(?:streich|lösch|loesch|änder|korrigier|berichtig)\p{L}*\b.*\b(?:eintrag|falsch\p{L}*|raus|weg)\b|\b(?:nimm|mach)\p{L}*\b.*\b(?:raus|weg)\b|\beintrag\b.*(?:\b|\B(?=[äöüÄÖÜ]))(?:streichen|löschen|ändern|korrigieren|falsch|raus|weg)\b/iu.test(s)) return { kopf: "Einen Eintrag im Bautagebuch ändere ich nicht.", mehr: ["Du änderst ihn selbst im Bautagebuch. Geht das nicht mehr, hilft das Büro."], frage: "Was soll ich tun?", chips: [chip("Bautagebuch öffnen", "Öffne das Bautagebuch"), chip("Büro Bescheid geben", `Mein Anliegen: ${gross(s)}`)] };
   //  « schreib ins Tagebuch dass wir … » : der Text kommt mit
@@ -93,6 +96,6 @@ function leiter(s, { namen, jetzt }) {
   return null;
 }
 export function ganzeSache(roh, { drole = null, namen = [], jetzt = new Date() } = {}) {
-  const s = String(roh || "").replace(/\s+/gu, " ").trim().replace(/[.!]+$/u, ""); if (s.length < 12 || s.length > 260 || ZWEITER.test(s)) return null;
+  const s = String(roh || "").replace(/\s+/gu, " ").trim().replace(/[.!]+$/u, ""); if (s.length < 8 || s.length > 260 || ZWEITER.test(s)) return null;
   return drole ? beide(s, { drole }) || (drole === "teamleiter" ? leiter(s, { namen, jetzt }) : null) : meins(s, namen, jetzt) || beide(s, { drole });
 }

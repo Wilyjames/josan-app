@@ -3,6 +3,8 @@
 "mir is ned guat", null], ["mir gehts net gut", "Mir ist nicht gut"], ["bus ist schon weg"
 %s antwortet nicht auf « %s »
 %s nicht
+11.1. den 15.1. e kadar izin istiyorum
+11.1. ile 15.1. arası izin istiyorum
 2 kabel zu wenig
 2 tage frei am 4 und 5 januar
 200 euro vorschuss geht das
@@ -3109,16 +3111,22 @@ abweichung melden: später angefangen
 abweichung, bahnhof muster, licht zu schwach
 abweichung: kabel lag im gang
 acht Leute und einhalb
+adres budowy
 adresa baustelle bitte schicken
+adresa șantierului
+adresi ver navigasyona yazacağım
 adresse bitte
 adresse geändert neue straße ist musterweg 9
 adresse nochmal schicken
 adresse stimmt nicht
+adresse von baustelle
+ajung mai tarziu sunt blocat in trafic
 akku ist bei kälte immer gleich leer brauch zwei ersatz
 akku ist leer
 akku von der warnanlage leer
 akkus sind alle bitte neue
 akkus vom horn liegen am ladegerät, nich anfassen
+akşamları bana ertesi günün şantiyesini yaz
 alba bleibt noch bis freitag krank
 alba geht auf teilzeit 20 stunden
 alba hat den helm zurückgegeben
@@ -3128,6 +3136,8 @@ alba liegt mit fieber im bett, kommt heute nicht
 alba macht doch keinen urlaub, stornieren
 alba und enno ziehen um
 alba will ihren urlaub um einen tag verschieben, passt
+ali il commence à quelle heure demain
+ali yarın kaçta başlıyor
 alla, bis morje
 alle aufgaben von linus zeigen
 alle benachrichtigungen als gelesen markieren
@@ -3154,9 +3164,19 @@ am 2. januar hab ich zeit
 am 28. geht bei mir nix
 am 3. januar frei bitte
 am auto leuchtet die motorlampe
+am ceva nerezolvat aici
 am freitag kommt muster ag, bereite das vor
 am freitag mach ich früher schluss mein sohn hat eine auf führung
 am freitag trifft uns der kunde in gleis beispiel, bereite alles vor
+am i on tomorrow
+am i working next week
+am i working saturday
+am i working tomorrow
+am nevoie de bani de benzină
+am nevoie de bani de motorina
+am nevoie de un avans
+am primit bocancii si casca
+am primit echipamentul de protecție
 am samstag kann ich nicht
 am sonntag hat der sturm zuhause mein garten haus zerlegt
 am wochenende hätte ich zeit, samstag
@@ -3184,22 +3204,31 @@ anna nimmt am 30.12. urlaub
 anna soll den krankenschein endlich abgeben
 anna soll heute noch die fotos hochladen
 anna war gestern genau nach plan da
+annule mes congés
 antworte eva ja
 antworte linus ja passt
 antwortet gerade nicht
 antwortet mir hier ein Sprachmodell
+anulează-mi concediul
+any word on that advance i asked for
 app geht nicht
 app zeigt falsche schicht
 araba kaputt Auto kaputt ich zu Hause wer holt mich ab
+arabami satmak istiyorum
+arabamı satmak istiyorum
 arbeit fertig, alles sauber
 arbeit gestoppt wegen zug
 arbeiten eingestellt wegen gewitter
+arbeitsvertrag zeigen bitte
 arbeitszeit gestern 6 30 bis 15 15 pause 30
 arvid hat gestern bis 17 uhr gearbeitet
 arvid kommt heute nicht
 arvid steht im stau, 30 min später
 arzt sagt noch bis 3. januar krank
 arzt sagt noch eine woche krank
+as vrea sa imi iau niste zile de concediu
+ask the office about my contract
+ask the office for my contract
 attest foto anbei
 attest hab ich verloren
 attest liegt im briefkasten vom büro
@@ -3236,6 +3265,18 @@ auto verliert öl
 auto vom kollegen is liegengeblieben aufm hof, abschlepper bestellt
 auto war problem batterie aber jetzt fahren gut, nix machen
 autobahn panne stehe auf dem standstreifen
+avans istemiyorum
+avans istiyorum
+avans lazım
+avans lazım bana
+avans onaylandı mı
+avansa ihtiyacım var
+avansul cerut de mine e acceptat
+avansul meu este aprobat
+avansım onaylandı mı
+avec qui je roule demain
+avec qui je travaille demain
+aș vrea concediu din 11.1. până în 15.1.
 bagger tank is voll, schlüssel liegt im büro
 bagger öl wechsel gemacht, rechnung liegt im büro
 bahn hat gesperrt wir warten
@@ -3247,10 +3288,16 @@ bahnübergang bei uns im dorf wird neu gemacht, gibts da aufträge für uns?
 bahnübergang zu 10 min drauf
 bahnübergang zu wir kommen später
 baken von testdorf zurück ins lager
+bana hangi araba verildi
+bana hangi aracı verdiler
+bana izin lazım
+banii de motorină sunt aprobați
 bankverbindung hat sich geändert
+baret ve ayakkabı bana verildi mi
 baufirma hört nicht auf mich
 bauleiter sagt wir sollen nochmal kommen
 baum is weg, holz liegt am parkplatz
+baustelle adresse bitte
 baustelle fertig
 baustelle steht unter wasser
 bautagebuch 3 mann 2 bagger
@@ -3289,6 +3336,7 @@ beim frühstück ist mir der toaster fast abge brannt jetzt hat die wirtin einen
 beim mangel im tunnel stimmt die priorität ned, tu die rauf auf hoch
 beispielhausen direkt abgesichrt mit baken
 beispielhausen ist fertig, abschluss vorbereiten
+bekleyen bir şeyim var mı
 bekomm ich den feiertag bezahlt
 beleg weg
 belehrung gemacht alle fünf haben unterschrieben
@@ -3318,7 +3366,13 @@ ben sein urlaub geht nicht, lehn ab
 ben soll seinen gelben schein schicken, sag ihm das
 ben soll sich um die absperrung kümmern, bis morgen
 benachrichtigungen wieder einschalten
+bende hangi aletler var
+bende ne malzeme var
+benim şefim kim
 bens urlaub ist ok für mich
+benzin almam lazım
+benzin param onaylandı mı
+benzin parası talebim kabul edildi mi
 bereite den termin mit muster ag am freitag vor
 bereite ln für bahnhof muster vor
 bericht der woche schicken
@@ -3329,6 +3383,7 @@ bericht schreiben: gleis 3 fertig, regen ab 10
 bertil ist noch nicht da
 bertil macht meine schicht am montag
 bestätige dass max gestern gearbeitet hat
+bestätige meine schicht
 bestätige montag und dienstag
 bestätigt für dienstag
 beton kommt nicht
@@ -3359,7 +3414,9 @@ bin heute eher gegangen um 14 uhr
 bin im zug, netz schlecht, meld mich nachher
 bin jetzt am bahnhof
 bin jetzt verheiratet
+bin krank chef
 bin krank geschrieben
+bin krank heute
 bin krank komme heute nicht
 bin krank, mgen darm, sorry
 bin mit der aufgabe durch
@@ -3374,6 +3431,7 @@ bin seit 5 uhr hier
 bin seit gestern krank
 bin seit gestern krank geschrieben bis 2. januar
 bin selber krank wer übernimmt
+bin spät dran heute
 bin um halb sieben angefangen
 bin um vier fertig geworden
 bin umgezogen
@@ -3383,8 +3441,15 @@ bin wieder da ab montag
 bin wieder fit ab morgen
 bin wieder gesund, komm morgen
 bin wieder zuhause vom krankenhaus
+bir daha ne zaman boşum
+bir dahaki izin günüm hangi gün
+bir sonraki eğitimim ne zaman
+bir sonraki vardiyam ne zaman
 bis morgen bitte keine nachrichten
 bis neegste Week
+bis wann ich arbeite morgen
+bis wann ich morgen arbeiten
+bis wieviel uhr morgen arbeit
 bitte 2 zimmer mehr in testdorf
 bitte Parkschein fürs Büro verlängern
 bitte abweichung notieren in gleis beispiel: keine absperrung
@@ -3398,6 +3463,9 @@ bitte vorschuss
 bleibt offen, bis jemand entscheidet
 bock auf kegeln am do?
 bohrmaschine geht nicht mehr
+bordrom nerede
+bordromu nereden görüyorum
+brakuje karty pracy
 brandschutzordnung neu ausdrucken für den flur
 brandschutzübung um 10, alle zum sammelplatz, nur übung
 brauch 20 neue schilder
@@ -3433,6 +3501,7 @@ brauche einen größeren wagen am montag
 brauche einen neuen vertrag
 brauche ersatz für udo
 brauche gehörschutz
+brauche kein vorschuss mehr
 brauche montag einen wagen
 brauche morgen einen transporter
 brauche nachweis für die krankenkasse
@@ -3452,6 +3521,14 @@ bruno hat ne au bis 8.1.
 bruno ist heute nicht aufgetaucht
 bruno ist seit gestern krank
 bruno kommt ab januar in mein team
+bu ay kac saat calistim
+bu ay kaç saat çalıştım
+bu ay kaç saatim var
+bu ayki saatlerim ne kadar oldu
+bu gece nerede kalıyorum
+bugün hastayım
+buluşma noktası nerede
+buluşma yeri neresi
 buongiorno Betonmischer sauber alles steht in Halle
 bus fährt ohne mich los
 bus hat tüv im januar
@@ -3465,22 +3542,152 @@ bus steht am bahnhof musterstadt, schlüssel im handschuhfach
 bus steht im halteverbot
 bus voll, kein platz für mich
 bußgled kastenwagn 2 einragen 80eur zu schnel
+büro fragen was ist mit lohnzettel
+büro fragen wegen vertrag
 büro soll mich anrufen
 büro soll mir sagen wann die schulung ist
+büroya iznimi sorar mısın
+büroya sözleşmemi sor
+będę później
+będę później stoję w korku
+c'est bon pour mon service tu peux valider
+c'est laquelle ma voiture de service
+c'est où le chantier demain pour moi
+c'est où le point de rendez-vous
+c'est où le rendez-vous
+c'est quand la formation
+c'est quand ma formation
+c'est quand ma prochaine vacation
+c'est quand mon prochain jour de repos
+c'est quand mon prochain poste
+c'est quand mon prochain service
+c'est quel hôtel pour moi
+c'est qui mon chef
+c'est quoi l'adresse du chantier
+c'est quoi l'adresse pour le gps
+c'est quoi les outils à mon nom
+c'est quoi mon planning la semaine prochaine
+can i get an advance
+can i get some of my wages early
+can i put in for some time off
+can you ask the office about my payslip
+can you check with the office about my payslip
+cand imi iau banii
 cand intra banii luna asta
+cand intru iar in tura
+cand pornim maine la drum
+care e adresa șantierului
+care e locul de intalnire
+care e urmatoarea mea zi libera
+care este adresa șantierului
+care mașină am
+cat am strans la ore peste program
+cat concediu mi-a ramas
+cat timp e inchis drumul
+cate ore am facut in luna asta
 cate ore am strans luna asta
+cate ore suplimentare am
+ce duba mi-au dat
+ce echipament am
+ce echipamente sunt pe numele meu
+ce lucrez săptămâna viitoare
+ce mai am de facut
+ce mai am de făcut
+ce mai am de făcut în aplicație
+ce materiale am
+ce mașină am
+ce program am săptămâna viitoare
+ce scule am
+ce scule am pe numele meu
+ce trebuie să fac
+cererea mea de combustibil e aprobata
+chaque soir envoie-moi le chantier du lendemain
+chcę urlop od 11.1. do 15.1.
+chcę wziąć urlop
+chcę zaliczkę
 check-in von alba stimmt nicht, sie kam um halb sieben
 chef hat fast nen herzinfarkt gekriegt wegen der rechnung, haha
 chef ich komm heut net mei kind is krank
 chef soll mich anrufen
 chef vom kunden will morgen um neun mit mir reden mach ne erinnerung
 chef wann Schulung Sicherung für neue Leute
+cine e șeful meu
+cine este șeful meu
+cine mai e in echipa cu mine maine
+cine mă ia mâine dimineață
 cleo hat am 5.1. nen arzttermin
 cleo hat samstag zugesagt
 cleo und piet tauschen, cleo fährt, piet sitzt daneben
 co mam dziś zabrać ze sobą
+co mam jeszcze do zrobienia
+co mam jeszcze do zrobienia w aplikacji
+co mam w grafiku na następny tydzień
+co muszę zrobić
+co robię w przyszłym tygodniu
+co wieczór mów mi gdzie jutro robię
+co wieczór powiedz mi gdzie jutro pracuję
+codziennie wieczorem mów mi gdzie jutro pracuję
 colegul a căzut de pe vagon
+combien d'heures j'ai ce mois-ci
+combien d'heures supplémentaires j'ai
+combien de congés il me reste
+comment on fait cuire du riz
+concediul meu e aprobat sau nu
+concediul meu este aprobat
+confirm my shift
+confirm tura
+confirme mon service
+confirmă tura mea
+confirmă-mi tura
+contractul meu
+cu cine lucrez mâine
+cu cine merg maine cu masina
+cu cine merg mâine
+cu cine merg mâine cu mașina
+cu cine muncesc mâine
+cu cine plec mâine
+cuma günü çalışıyor muyum
+cumartesi iş var mı
+cumartesi çalışıyor muyum
+czy brakuje mi ln
+czy coś mi tu wisi do załatwienia
+czy dostałem już ubranie robocze
+czy dostałem odzież ochronną
+czy dostałem zgodę na zaliczkę
+czy ja jutro pracuję
+czy ja jutro robię
+czy jutro pracuję
+czy kasa na paliwo jest zatwierdzona
+czy moja zaliczka jest zatwierdzona
+czy moje pieniądze na paliwo są zatwierdzone
+czy mój urlop jest zatwierdzony
+czy szef jest chory
+czy są już moje ciuchy robocze
+czy w sobotę pracuję
+czy zaliczka przeszła
+czy zatwierdzili mi pieniadze za paliwo
+când am cursul
+când am liber
+când am tura următoare
+când am următoarea tură
+când am următorul curs
+când e tura mea următoare
+când este instruirea
+când este următoarea mea tură
+când expiră permisul meu
+când intră salariul
+când plecăm mâine
+când primesc salariul
+când sunt liber
+când vin banii
+când îmi expiră permisul
+când încep mâine
+cât concediu mai am
 câte ore am făcut luna asta
+câte ore am luna aceasta
+câte ore am luna asta
+câte ore suplimentare am
+câte zile de concediu mai am
 da Bagger braucht an Ölwechsl
 da Bruch vo da Schiena is scho lang gricht
 da Bus is scho weg gwen, bevor i do war
@@ -3488,7 +3695,9 @@ da Mast is gsetzt und da Beton is hart
 da is Polen offen mit dem Papierkram
 da ist er
 da rennt einer ohne helm auf der baustelle
+da się dostać trochę kasy przed wypłatą
 dachdecker war da, loch im hallendach is dicht
+daha ne kadar izin hakkım var
 danke ans team in testdorf für heute
 dankschee für d freie tog
 darf Romy den Wagen fahren
@@ -3558,19 +3767,28 @@ de bauleiter will die namensliste
 de enno is heit frieher heem gange um zwei
 de janze Kolonn es do, keiner fählt
 de karre springt net an, batterie wahrscheinlich
+de la cât lucrez mâine dimineață
 de lohn is noch net do, kannsch emol gucke
 de plan stimmt hinne un vorne net
 de sperrung geht vun tein bet twee, seggt de Buerleiter
 de stopfmaschin duad nimma, hydraulik lafft aus
+de unde pot să-mi cumpăr bocanci
 dem Bus sei reife sin glatt, der muss in die werkstatt
 dem Sverre sei Zugang zumacha, sofort
 dem max muster seine frau liegt flach, er selber kommt aber
+demain matin j'embauche à quelle heure
+demain on bosse jusqu'à quelle heure
+demain on m'envoie où
+demande au bureau pour mes congés
+demande au bureau pour mon contrat
+demande mon contrat au bureau
 den antrag von ben bitte ablehnen, zu wenig leute
 den antrag von dario ablehnen
 den dritten Mann
 den g25 von dario hab ich gesehen, passt
 den jungs in Probeheim Strecke dass morgen um 8 losgeht
 den urlaub von ben kannst du genehmigen
+depo boş yakıt parası lazım
 der Akku vom Handy ist gleich tot
 der Anfang steht nur einmal
 der Ausleger vom neuen Bagger wie lang ist der
@@ -3654,6 +3872,11 @@ des Signalhorn hab i gestern scho zrückbracht
 des funkgerät isch hi
 des isch ja dr Hammer
 det is jetz dit dritte mal dass der bus leer getankt dasteht
+did i get my safety clothes
+did my advance go through
+did my holiday get approved
+did my petrol request go through
+did they approve my advance
 die 10 baken gehen zurück ins lager
 die Anna gehört noch in die Gruppe Brückensanierung
 die Antwort sagt, was der Satz wollte
@@ -3767,13 +3990,31 @@ dienstplan jan is da, guckt mal
 diese aufgabe nehme ich nicht an
 diese woche wollen wir 80 schwellen schaffen, setz das als ziel
 diesel für den generator ist leer
+dis-moi chaque soir où je travaille demain
+dis-moi tous les soirs où je bosse le lendemain
 do es keiner am Container, ich waat
+do i have to work this friday
+do i work on saturday
+do i work tomorrow
+do kiedy mam prawo jazdy
+do kiedy mam ważne prawo jazdy
+do kogo dzwonić
+do kogo mam dzwonić
+do kogo mam dzwonić jak coś
+do kogo mogę zadzwonić
+do której jutro pracuję
+do której jutro robię
 doku für dezember fertig machen
 dokumentation für november erstellen
+don't confirm my shift
+don't confirm that shift
+donne l'adresse du chantier
 donnerstag bin ich dabei
 dor Anhänger steht wieder am Lager
 dor Bus is mir vor dor Nase fortgefahrn
 dor Vermieter gibt uns keen Schlüssel
+dostałem już buty i kask
+dostałem zgodę na urlop
 dr Feierlescher im Bus is abgeloofn wer dauscht den
 dr Verbandskaschte ghört mol wieder uffgfüllt
 dr Zug isch abgfahre für die Beförderung sagt mei Chef
@@ -3786,8 +4027,17 @@ dä Bagger muss am Dinsdach noh de Inspektion
 dä Neue es nett, dä kann blieve
 dä Pitter räumt dat Lager op, ich fahr zum Kunde
 dä Schlüssel för et Zimmer passt nit
+dün hastaydım
+dün işe geç kaldım
 dürfen wir ins gleis
+dă-mi adresa să o pun în gps
+e ok tura confirm ca vin
 eben mit dem lokführer vom museumszug geplaudert, netter typ
+echipamentul meu de protecție
+ehliyetim ne zaman bitiyor
+ehliyetim ne zaman doluyor
+ehliyetimin suresi ne zaman bitiyor
+ehliyetin süresi ne zamana kadar
 ei wann gibts dann endlich die neue Pläne
 ein Auftrag endet nie als still geöffnete Seite, und nie ohne Weg weiter
 ein Mann weg, nicht kommen Arbeit
@@ -3804,8 +4054,11 @@ einer von der baufirma läuft ohne weste rum
 einer von uns fehlt
 einer zu viel hier
 einsatzleitung bescheid geben: musterstadt fertig
+eksik ln var mı
+elle est où ma fiche de paie
 email geändert
 en eins weiter führen wurde frei ge geben
+en yakın ne zaman işe geliyorum
 enno hat morgen geburtstag, schreib ihm was
 enno hat sein helm bei mir vergessen
 enno hat seinen ausweis verloren
@@ -3842,6 +4095,15 @@ es gab eine abweichung in bahnhof muster, der sipo stand falsch
 es ist sau kalt gibt es warme unterwäsche von der firma
 es schifft wie sau do drauß
 es wollen noch zwei zu Sverre, aber da sitzt schon auf jedem Platz einer, sperr den Wagen
+est-ce qu'il manque un rapport de travail
+est-ce qu'on m'a donné mes chaussures de sécurité
+est-ce que j'ai reçu mes vêtements de protection
+est-ce que je bosse demain
+est-ce que je travaille demain
+est-ce que je travaille samedi
+est-ce que mon acompte est accepté
+est-ce que mon argent pour l'essence est accepté
+est-ce que mon congé est accepté
 et rähnt wie verröck
 eva fährt mich
 eva hat mich beleidigt
@@ -3850,6 +4112,9 @@ eva kann meine schicht nehmen
 eva und ich haben getauscht montag
 eva will mit mir tauschen ich sag ja
 eva übernimmt meine schicht morgen
+every evening tell me where i work tomorrow
+eğitim ne zaman
+eğitimim ne zaman
 fahr morgen alleine
 fahrdienstleiter geht net ans telefon
 fahrer bescheid geben: tanken nicht vergessen
@@ -3862,17 +4127,22 @@ falsches material geliefert
 fass bei cleos antrga nach
 fast hätte ich den Bericht vergessen
 fast vergessen: stundenzettel kommt heute abend
+faut que je fasse le plein
+fazla mesaim ne kadar
 fdl meldet sich nicht
 februar urlaub doch lieber eine woche später
+feeling rough mate can't come in i'm ill
 fehlen 3 helme in testdorf
 fehlt material für montag
 fehlt material in testdorf
+fehlt noch ein leistungsnachweis von mir
 feierabend war um 16 uhr nicht um 15
 feierabend, gleis übergeben, alles i.O.
 finde die baustelle nicht
 finde keinen parkplatz komm gleich
 finger ab bei der säge
 flex kaputt, kann nicht arbeiten
+fluturașul de salariu
 foto vom leistungsnachweis
 foto vom ln schicken
 frag arvid ob er mich mitnimmt
@@ -3880,6 +4150,7 @@ frag bei der verwaltung nach ob mein antrag da ist
 frag ben warum er den urlaub braucht
 frag dario nochmal zu seinem antrag
 frag dario warum das gitter gefehlt hat, für die abweichung
+frag das büro nach meinem vertrag
 frag das büro ob ich am freitag frei hab
 frag das büro ob ich den 2. januar frei kriege
 frag das büro wann ich geld kriege
@@ -3891,6 +4162,8 @@ frag die verwaltung ob der ausweis von max noch gilt
 frag elif ob sie mich mitnimmt
 frag eva wann sie losfährt
 frag mal beim büro nach ob mein vertrag verlängert wird
+frag mal büro wegen mein vertrag
+frag mal büro wegen meine vertrag
 frag mal den fuhrpark ob kombi 3 morgen frei ist
 frag mal den fuhrpark wann der sprinter wieder da ist
 frag mal im lager nach ob noch handschuhe da sind
@@ -3900,6 +4173,8 @@ frag materialwirtschaft ob lampen da sind
 frag max nach der krankmeldung vom arzt
 frage an die lohnabteilung: wann kommt das geld
 frage an die lohnabteilung: wann kommt die abrechnung
+fragen büro mein vertrag
+fratele meu lucreaza maine
 frau kriegt baby bin im krankenhaus
 frei am 24.1
 frei vom 5. bis 9. april bitte
@@ -3910,6 +4185,7 @@ frig mare am nevoie de jacheta groasa
 frist für die maßnahme um 10 tage verlängern
 frohe weihnachten an alle
 früher hab ich mir mal den Finger geschnitten da war ich beim alten Betrieb
+fuel money approved
 fundsache: ein handschuh und ne mütze im bauwagen
 funk ist tot
 funkgerät akku hält nicht mehr
@@ -3919,6 +4195,8 @@ funkgerät rauscht nur
 funkgerät weg
 fährt selbst
 fühle mich krank
+führerschein von mir wie lange gültig
+führerschein wann ablaufen
 für die aufgabe hab ich keine leute, lehne ab
 für gleis beispiel brauch ich am freitag 2 sipo mehr, bitte als bedarf
 für montag brauch ich in gleis beispiel noch 4 helfer
@@ -3929,6 +4207,25 @@ fürs nächste mal merken: früher am tor sein
 gbf 4.1 leern büp posten weg
 gdzie dzisiaj nocuję
 gdzie dzisiaj śpię
+gdzie dziś śpię
+gdzie jest miejsce spotkania
+gdzie jest moj pasek z wyplaty
+gdzie jest moja lista płac
+gdzie jest moja umowa
+gdzie jest mój pasek wypłaty
+gdzie jest mój pasek z wypłaty
+gdzie jest zbiórka
+gdzie jutro pracuję
+gdzie jutro robi ali
+gdzie jutro robię
+gdzie kupie buty robocze
+gdzie mam nocleg
+gdzie mam swoją umowę
+gdzie pracuję jutro
+gdzie pracuję w przyszłym tygodniu
+gdzie się spotykamy
+gdzie znajdę rozliczenie wypłaty
+gdzie śpię
 gebrochene Schiene von letzter Woche ist repariert
 geh heute früher, 13 uhr
 geht klar für morgen
@@ -3936,6 +4233,7 @@ geht montag nicht aber dienstag
 gehörschutz ist kaputt brauch neuen
 geld für hotel ausgelegt 80 euro
 geld is noch nicht da
+gelecek hafta nerede çalışıyorum
 gelernt: nie ohne ersatzakku losfahren, als lektion
 genehmige bens urlaubsantrag
 genehmige den urlaub von ben
@@ -3946,6 +4244,8 @@ gestern 7 bis 16 eingetragen war aber 17
 gestern fiel die schicht in gleis beispiel aus wegen regen
 gestern gearbeitet von sieben bis halb vier
 gestern grillen bei olli, legendär
+gestern ich war krank
+gestern ich war zu spät
 gestern in bahnhof muster wurde normal gearbeitet
 gestern in gleis beispiel lief alles, schicht durchgeführt
 gestern keine schicht in bahnhof muster, war abgesagt
@@ -3960,6 +4260,10 @@ getankt 50 liter
 getankt 72,50 beleg hab ich
 getrennt oder ausgeschrieben
 gewitter kommt wir unterbrechen
+geç kalacağım
+geç kalmayacağım
+geç kalıyorum
+geçen hafta fulda'da çalıştım
 gib alle zeiten von gestern frei
 gib an alle in gleis beispiel weiter: warnweste ist pflicht
 gib anna auf bis freitag die listen zu prüfen
@@ -3974,9 +4278,11 @@ gib der mannschaft bescheid wir fangen erst um 8 an
 gib der maßnahme in gleis beispiel eine woche mehr zeit
 gib die aufgabe zaun an linus weiter
 gib die stunden von max frei
+gib mir adresse baustelle für navi
 gib mir für die aufgabe bis montag zeit
 gib mir für die aufgabe noch zwei tage
 gib mir mal das rezept für den eintopf von gestern
+gibt noch was offen bei mir
 gibts die lohnsteuerbescheinigung schon
 gibts für dienstag ein auto für mich
 gitter kaputt 3 stück
@@ -3992,6 +4298,7 @@ gleis noch nicht gesperrt
 gleis wieder frei gemeldet
 gleis zwei ist gesperrt
 gleisbauhandbuch liegt im bus, nich wegschmeisen
+gonna be about twenty minutes late
 grad angekommen, stell jetzt die sachen hin
 grad noch den Bus erwischt bin in zehn Minuten da
 greift nicht in fremde Sätze
@@ -4024,6 +4331,7 @@ hab grippe
 hab grippe, fall ab heute aus
 hab heut von 6 bis 14 uhr gschafft
 hab heute pause durchgearbeitet
+hab ich schon bekommen helm und schuhe
 hab ka Handschuh mehr bittschee zwoa Boar
 hab kein auto ab montag
 hab kein lohn bekommen
@@ -4052,6 +4360,8 @@ habe das auto beschädigt
 habe die leiter zurückgebracht
 habe einen strafzettel im auto gefunden
 habe für 70 euro getankt karte ging nicht
+habe ich meine schutzkleidung bekommen
+habe ich schon schutzkleidung bekommen
 habe keinen helm dabei
 habe mich verfahren
 habe neuen führerschein
@@ -4062,6 +4372,9 @@ haben die maßnahme umgesetzt
 haben die neuen schienen die richtige länge geliefert bekommen
 haben heute 200 meter kabel gezogen
 habt ihr noch Dampf für ne Überstunde am Samstag
+haftaya iş durumum ne
+haftaya iş nasıl
+haftaya çalışıyor muyum
 hak die stunden von anna ab
 halber tag urlaub am freitag
 hallo, ich bin jetz do, et is nur noch keiner he
@@ -4074,13 +4387,30 @@ handy akku gleich alle
 handy leer melde mich später
 handy still nachts
 handy stumm bis freitag
+hangi araba bende
+hangi arabam var
+hangi malzeme bende
+hangi otelde yatacağım
+has my fuel money been approved
+has my holiday been approved
+has my leave gone through yet
+has my safety gear come in
 hast du die telefon nummer vom vermieter in roden bach
+hasta değilim
+hasta oldum işe gelemiyorum
+hastayım
+hastayım bugün
+hastayım bugün gelemem
+hat büro mein tankgeld schon ok gemacht
+hat chef ja gesagt zu mein urlaub
 hat cleo ihre aufgabe schon fertig
 hat die maßnahme in beispielhausen was gebracht, prüf das mal
 hat jemand die betra
 hat jemand einen schweißer schein
 hat jemand meinen unfall vom märz an die bg weiter gegeben
 hatte einen kleinen unfall mit dem auto keiner verletzt
+have i been given my hi vis and boots
+have i been given my ppe yet
 heit kumm isch später, mei klääni is krank
 heit war da Deifi los im Büro
 heizkörper entlüften könnte mal einer
@@ -4099,6 +4429,9 @@ helm ist alt der riemen ist gerissen brauch neuen
 helm liegt noch bei dir im kofferaum
 helm passt nicht
 helm von max wieder da
+her akşam bana yarın nerede çalışacağımı söyle
+her akşam yarın nerede çalışacağımı söyle
+her akşam yarın nerede çalıştığımı söyle
 heute 1 stunde länger wegen zugverspätung
 heute 7 bis 15, ne, 16 uhr gearbeitet
 heute eine stunde länger gemacht
@@ -4124,9 +4457,12 @@ hier in testdorf geht nix mehr weiter der bagger hat hydraulik leck
 hier is allet unter Wasser, wir kommen nich ans Gleis
 hier ist niemand
 hier ist was schief gelaufen
+hier j'étais malade
+hier je suis arrivé en retard
 hier keine toilette seit zwei tage geht nicht so
 hier mein bericht für die woche: alles gut gelaufen
 hilfe wie geht das
+hizmet belgem eksik mi
 ho lavorato otto ore schreiben bitte acht Stunden
 hol die unterschrift vom kunden
 hol mich morgen um 5 ab
@@ -4140,6 +4476,20 @@ hose loch chef neue hose
 hot sich ebber wega meinra beschwerde grührt
 hotel in testdorf für 2 bis freitag verlängern
 hotel sagt keine buchung
+how do i sell my car
+how late am i working tomorrow
+how long do i work tomorrow
+how long is my licence still good for
+how long is the road closed for
+how many days off can i still take this year
+how many hours do i have this month
+how many hours have i done this month
+how many overtime hours do i have
+how many vacation days do i have left
+how much holiday do i have left
+how much holiday have i got left
+how much overtime do i have
+how much overtime have i got
 hä, es koiner do, wo seid ihr alle
 hän die uns die Betonplatte schun gliwwert
 häng an die Betriebsanweisung das Schlagwort Tunnel dran
@@ -4155,8 +4505,15 @@ hör auf mir jeden abend zu schreiben
 hör auf mir jeden morgen das wetter zu schicken
 hört die Antwort, nicht die Eröffnung und nicht das Warten
 hüüt is dat bannig koolt
+i am late
+i am sick
+i bin krank
 i bin scho do
 i brauch a neie hosn de oide is am knia hi
+i can't find my payslip for last month
+i confirm my shift
+i don't need an advance
+i don't want any holiday this year
 i hab s tagebuch vergessa, mach i heit obend
 i han mi in dr Kantine fascht verschluckt vor Lache über den Witz
 i hob Kopfweh i geh heit a bissl eher hoam
@@ -4166,13 +4523,34 @@ i hob heit acht Stund gschweißt trag des ei
 i hol di morga om halb sechse ab
 i kann am samstag schaffe
 i mach vesper
+i need an advance
+i need an advance payment
+i need fuel money
+i need holiday from 11.1. to 15.1.
+i need to fill up the van
+i need to refuel
+i want to book some holiday
+i want vacation from 11.1. to 15.1.
+i was late yesterday
+i was off sick yesterday
+i will be late
+i won't be late don't worry
+i'm not sick anymore
+i'm off sick today
 i'm running a bit late
+i'm running late
+i'm sick today
 i'm skipping my break today
 ich ben om Wäsch noh Huus
+ich bestätige meine schicht
+ich bestätigen schicht
 ich bin angekommen chef
 ich bin die ganze woche krank geschrieben wegen der bandscheibe
 ich bin fast fertig
+ich bin krank
 ich bin krank bis freitag, attest kommt
+ich bin krank kann nicht kommen
+ich bin nicht krank
 ich bin nächste woche nicht verfügbar
 ich bin total platt und will nur ins Bett
 ich brauch den monatsbericht für november
@@ -4182,8 +4560,13 @@ ich brauch urlaub vom vierten bis achten januar
 ich brauche das nachweispaket für bahnhof muster
 ich brauche eine arbeitsbescheinigung fürs jobcenter
 ich brauche eine bescheinigung für das amt dass ich bei euch arbeite
+ich brauche einen vorschuss
 ich brauche in bahnhof muster 2 sipo mehr ab montag, bedarf melden
 ich brauche morgen frei
+ich brauche urlaub
+ich brauche vorschuss
+ich brauchen tankgeld
+ich brauchen vorschuss
 ich brenn auf den urlaub, nur noch 3 tage
 ich brenne für den Job
 ich bräucht an vorschuss bis zum fuffzehnten
@@ -4225,20 +4608,36 @@ ich hätte gern jeden abend eine nachricht wo ich morgen hin muss
 ich hätte gern neue arbeitshandschuhe
 ich kann samstag, nein sonntag arbeiten
 ich kann sonntag arbeiten wenn ihr wen braucht
+ich komme bisschen später stau
+ich komme heute nicht zu spät
 ich komme morgen mit dem fahr rad weil mein auto in der werkstatt ist
 ich komme nicht bin krank
+ich komme spater heute stau
+ich komme später
+ich kommen später
 ich kommen später bischen, zug nix fahren
+ich krank
+ich krank heute nix kommen
 ich krank, Kopf und Bauch weh
 ich kumme jet später, die Bahn hät widder Verspätung
 ich lach mich tot
 ich lach mich tot, der uwe hat sein vesper im zug liegen lasen
 ich mach die aufgabe nicht, lehn sie ab
 ich mach morgen nicht sakra bin nicht fit
+ich morgen arbeiten
+ich morgen arbeiten oder nicht
+ich morgen arbeiten oder nix
+ich muss diesel tanken
 ich muss noh Huus, die Pänz sin krank
+ich muss tanken
 ich möcht am 31. dezember frei
 ich möcht vom 22.12. bis 24.12. freihaben
+ich möchte urlaub nehmen
+ich möchte urlaub vom 11.1. bis 15.1.
 ich nehm eva mit morgen
 ich nehme die schicht am montag
+ich nicht bekommen schutzkleidung
+ich nächste woche wo arbeiten
 ich rufe nach der schicht wegen der versicherung zurück
 ich schaffs erst um neun
 ich schick dir nachher den entwurf fürs angebot
@@ -4257,9 +4656,13 @@ ich will den wochenbericht abgeben: gleis 2 fertig
 ich will eine abweichung melden, leiter ohne prüfsiegel
 ich will keine nachtschicht mehr
 ich will mehr stunden arbeiten
+ich will mein auto verkaufen
+ich will meine auto verkaufen
 ich will meine stunden schwarz auf weiß
+ich wollen urlaub von 11.1. bis 15.1.
 ich wollte nur sagen dass alles ruhig war in der nacht schicht
 ich wurde unterbrochen und weiß nicht mehr weiter, worüber hatten wir eben geredet
+ich zu spät heute
 ick brauch hier noch nen Posten, aber dalli
 ick brauch neue Handschuhe die alten sind durch
 ick brauch neue batterien fürs signalhorn, lager is leer
@@ -4275,6 +4678,8 @@ ick kann morgen einspringen wenn keener will
 ick mach ma kurz pause, keene sorge
 ick meld mir nachher nochma
 ick steh im stau uff der a10, dauert noch
+ieri am fost bolnav
+ieri am întârziat la muncă
 ik bruuk morgen free, mien Jung hett Geburtsdag
 ik bün krank, ik bliev to Huus
 ik fohr nu los, bet glieks
@@ -4282,6 +4687,25 @@ ik heff Rüggenpien, swoor böörn geiht nich
 ik heff de Schicht nich in 'n Plan sehn
 ik kaam en beten later, de Brügg is dicht
 ik mutt na 'n Dokter hen
+il est où mon contrat
+il manque un ln
+il me faut un acompte
+il me reste combien de congés
+il me reste combien de jours de congé
+il me reste quoi à faire dans l'appli
+ile dni urlopu jeszcze mam
+ile dni urlopu mi zostało
+ile godzin mam w tym miesiącu
+ile godzin wyrobiłem w tym miesiacu
+ile mam godzin w tym miesiącu
+ile mam jeszcze urlopu
+ile mam nadgodzin
+ile mi się uzbierało nadgodzin
+ile mi zostało urlopu
+ile nadgodzin mam
+ils ont accepté ma demande de carburant
+ils ont dit oui pour mon avance
+ils ont validé mes vacances
 im Film gestern ist ein Auto im Gleis gelandet voll unrealistisch
 im Film gestern ist ein Zug entgleist voll gut
 im bad ist schimmel
@@ -4294,9 +4718,11 @@ im zimmer sind wanzen
 im zimmer stinkts nach schimmel
 impftermin mi früh, komm um 10
 in bahnhof muster fehlt die beschilderung, als mangel aufnehmen
+in ce zi e instruirea mea
 in der pension gibt es kein inter net kann man da was machen
 in der Übung gestern haben wir den Sturz nur gespielt
 in dor Unterkunft gommd keen warmes Wasser
+in fiecare seara trimite-mi santierul de a doua zi
 in meiner jugend bin ich mal vom baum gefallen seit dem mag ich keine leitern
 in probeheim fehlt die beschilderung, bitte als abweichung
 in testdorf hat einer ohne weste gearbeitet
@@ -4305,17 +4731,31 @@ info an die truppe: helme nicht vergessen
 info an die vorarbeiter: morgen besprechung um 7
 info an einsatzleitung bagger kommt nicht
 ins bautagebuch: um 9 kam der kunde vorbei
+intreaba biroul ce e cu fluturasul meu
+intreaba la birou de fluturasul meu
+ion are concediu săptămâna asta
+ion est en vacances jusqu'à lundi
 irgendein Depp hat mir auf dem Parkplatz in den Kastenwagen 2 reingedrückt
 irgendwas mit mir
 irgendwo zwischen Kilometer drei und vier liegt jetzt meine Lampe, keine Chance im Dunkeln
+is a work record missing
 is am 17. irgendwas passiert auf arbeit
+is an ln missing
 is dat Hotel in Testdorf al bucht
 is dat en sauwetter hück
 is der sipo schon da?
 is die sperrung schon da
 is mein unfall schon bei die bg
+is my advance approved
+is my advance payment approved
+is my fuel money approved
+is my holiday approved
+is my vacation approved
+is the boss sick
 is there a toilet around here
 is there a toilet round here
+is there anything i still need to do
+is there anything open for me
 isch bin do, awwer de schlissel fehlt
 isch bin krank alter komm nich
 isch bin krankgeschriwwe bis Freidach
@@ -4329,13 +4769,103 @@ isch hon mei Stunne noch net eigetraache
 ist das gleis frei
 ist der bagger vollgetankt
 ist die kantine in auen stadt am freitag offen
+ist mein tankgeld genehmigt
+ist mein urlaub genehmigt
+ist mein vorschuss genehmigt
 ist zeiten heute ok
+istediğim avans çıktı mı
+izin almak istiyorum
+izin işim ne oldu kabul ettiler mi
+izin onaylandı mı
+iznim onaylandi mi
+iznim onaylandı mı
+iznimi iptal et
+iş ayakkabısı nereden alabilirim
+iş kıyafetim geldi mi
+iş kıyafetlerim geldi mi
+iş kıyafetlerim verildi mi
+iş sözleşmem
+iş sözleşmemi göster
+j'ai besoin d'argent pour l'essence
+j'ai besoin d'argent pour le gasoil
+j'ai besoin d'un acompte
+j'ai besoin de vacances
+j'ai combien d'heures ce mois
+j'ai combien d'heures sup
+j'ai de la fièvre je peux pas venir
+j'ai deja recu mes epi
+j'ai encore combien de jours de vacances
+j'ai fait combien d'heures ce mois-ci
+j'ai plus besoin d'acompte
+j'ai quel camion
+j'ai quel matériel
+j'ai quelle voiture
+j'ai quoi comme matériel
+j'appelle qui
+j'appelle qui si y a un souci
+j'arrive en retard
+j'arrive plus tard je suis coincé dans les bouchons
+j'aurais besoin d'un acompte
 ja-marke ja-marke-gross
 jacke am ärmel gerissen brauch ersatz
 jacke größe L brauch ich
 jacke zu klein brauch XL
+jak robię w przyszłym tygodniu
+jak ugotować bigos
+jaki adres mam wpisać w nawigację
+jaki jest adres budowy
+jaki mam nocleg
+jaki mam plan na przyszły tydzień
+jaki mam samochód
+jaki mam sprzęt
+jaki mam sprzęt na siebie
+jaki materiał mam
+jakie mam auto
+jakie narzędzia są na mnie zapisane
+je commence à quelle heure demain
+je confirme ma vacation
+je confirme mon poste
+je dois aller en formation quel jour
+je dois faire le plein
+je dors où
+je fais quoi la semaine prochaine au boulot
+je finis à quelle heure demain
+je monte avec qui demain
+je pars avec qui demain
+je peux avoir une avance sur salaire
+je reprends quand le boulot
+je serai en retard
+je serai pas en retard
+je suis avec qui demain dans l'equipe
+je suis avec qui demain dans l'équipe
+je suis malade
+je suis malade aujourd'hui
+je suis pas malade
+je suis sur quel chantier demain
+je touche mon salaire quel jour
+je travaille avec qui demain
+je travaille demain
+je travaille jeudi ou pas
+je travaille jusqu'à quelle heure demain
+je travaille où demain
+je travaille où la semaine prochaine
+je travaille samedi
+je trouve où mon contrat
+je trouve pas mon bulletin de salaire
+je vais être en retard
+je veux un congé du 11.1. au 15.1.
+je veux voir mon contrat de travail
+je voudrais des congés du 11.1. au 15.1.
+je voudrais poser des congés
+je voudrais une avance
+jeden abend du mir sagen wo ich morgen arbeite
+jeden abend du sagen wo arbeiten
+jeden abend sagen wo ich arbeiten morgen
+jeden abend sagen wo ich morgen arbeite
 jeder selbst
 jemand reagiert auf mich oder nein
+jestem chory
+jestem dziś chory
 jo moin, ik bün nu dor
 joris tauscht mit mir am 28.
 joris war gestern gar nicht da
@@ -4359,6 +4889,7 @@ kann ich 200 euro bekommen vorab
 kann ich Falk für die Nachtschicht als Posten einplanen
 kann ich abschlag haben
 kann ich am freitag statt samstag arbeiten
+kann ich bisschen geld vorher haben
 kann ich brückentag nehmen am 15. mai
 kann ich die thermojacke behalten oder zurück
 kann ich heute eine stunde länger arbeiten
@@ -4403,6 +4934,8 @@ kannst du die einsatzleitung fragen wer morgen kommt
 kannst du enno morgen woanders hinschicken der kann nicht mit linus
 kannst du fünf neue warn westen bestellen in größe x l
 kannst du gucken wer morgen den kombi hat
+kannst du immer abends schreiben welche baustelle morgen
+kannst du mein schicht mit ben tauschen
 kannst du meine stunden von gestern ändern
 kannst du mi de Adress schicken
 kannst du mir den treff punkt für die nacht schicht noch mal durch geben
@@ -4412,9 +4945,14 @@ kannst du mir sagen wo das formular für die fahrt kosten ist
 kannst du winterjacken bestellen fünf stück größe L
 kannste max sagen er soll bis morgen das material zählen, als aufgabe
 kanst du mich um 15 uhr an den anruf erinern
+karim hastanede
 karre springt nich an stehn hier aufm rasthof
 kast den wagen eins hat ne delle hinten links
 kastenwagen 1 ist beim ausparken gegen den poller gekommen
+kaç gün iznim kaldı
+kaç saat fazla mesaim var
+kaç saat mesaim birikti
+kaç saat mesaim var
 keen hett den Slötel vun 't Lager
 kein Problem offen
 kein bock auf montag
@@ -4436,6 +4974,22 @@ keine zweite
 keiner da auf der baustelle
 keiner hat mir was gesagt
 keiner sagt mir wo der Wagen hält und jetzt ist er vorbeigerauscht
+kiedy będzie wypłata
+kiedy dostanę wypłatę
+kiedy kończy mi się prawko
+kiedy kończy się moje prawo jazdy
+kiedy mam dzień wolny
+kiedy mam nastepna zmiane
+kiedy mam następne szkolenie
+kiedy mam następną zmianę
+kiedy mam szkolenie
+kiedy mam wolne
+kiedy przyjdą mi pieniądze
+kiedy szkolenie
+kiedy wypłata
+kiedy znowu idę do roboty
+kimi arayabilirim
+kimi arayayım
 kind geboren
 kind im krankenhaus komme nicht
 kind muss zum arzt komme erst um 10
@@ -4458,6 +5012,7 @@ kombi zieht nach links
 komm a bissle schpäter, mei auto springt net o
 komm am donnerstag nur bis mittag
 komm erst um 9
+komm später
 komm später, mein zug fällt aus
 komme 20 min später
 komme ab dienstag wieder
@@ -4472,6 +5027,7 @@ kommt noch gewitter oder kann ich grillen
 koniec na dzisiaj schodzę z roboty
 konto gewechselt
 kontrolleur von der bahn steht hier
+koruyucu kıyafetim var mı
 kran foto von letzter woche schick ich dir später
 kran kommt donnerstag um 9 nach testdorf, bitte weitergeben
 krank
@@ -4485,10 +5041,21 @@ krankmeldung schick ich morgen
 krankmeldung von max verlängern bis 22.12.
 kranschein läuft aus, neuer termin?
 kratzer an der tür vom bus gemacht
+krieg ich jetzt mein vorschuss oder nicht
 kriegen wir für die aufgabe noch bis zum 23.12. zeit
 kto dzisiaj kieruje
 kto dzisiaj robi ze mną
 kto jedzie ze mna busem
+kto jest jutro w mojej ekipie
+kto jest moim kierownikiem
+kto jest moim szefem
+kto jutro ze mną robi
+kto mnie jutro zabiera
+które auto mam
+którego busa mam wziąć
+którego jest to moje szkolenie
+który dzień mam teraz wolny
+którym autem jadę
 którym busem jadę
 kunde hat ln unterschrieben
 kunde hat unterschrieben
@@ -4506,9 +5073,22 @@ kunde will zwei leute mehr in musterstadt ab montag
 kunde wünscht andere arbeitszeit
 kundentermin für gleis beispiel vorbereiten
 kundenunterschrift einholen gleis beispiel
+kursa hangi gün gidiyorum
 kurze info bin morgen erst ab 7 erreichbar
 könnt ihr mir 300 euro vom lohn vorher geben
 könnt ihr mir den dienst plan für die kommende woche schicken
+l'adresse du chantier
+la cat termin maine
+la ce hotel sunt cazat
+la ce ora incep maine
+la ce oră plecăm mâine
+la ce oră termin mâine
+la ce oră încep mâine
+la ce oră începe ali mâine
+la cât plecăm mâine
+la paie tombe quand
+la route est fermee jusqu'a quand
+la semaine dernière j'ai bossé à fulda
 lade meinen führerschein hoch
 ladegerät fehlt
 lag schon vor
@@ -4518,6 +5098,7 @@ lass den kunden in bahnhof muster unterschreiben
 lass den kunden unterschreiben
 laufende Abläufe
 lautlos aus
+le départ c'est quelle heure demain matin
 leg das aufn 5.1.
 leg den Einzug von Enno zwei Tage nach hinten
 leg den scan zu bahnhof muster
@@ -4526,6 +5107,7 @@ leg für ben eine aufgabe an, werkzeug sortieren bis donnerstag
 leg mal ne aufgabe an für anna, protokoll schreiben bis donnerstag
 leg mal ne aufgabe an für den fuhrpark: reifen wechseln bis mittwoch
 lehn den vorschlag ab weil der umweg zu groß ist
+leistungsnachweis fehlen
 leistungsnachweis für gestern fehlt noch von team 3
 leistungsnachweis ist unterschrieben
 leistungsnachweise dieser woche bitte schon mal vorbereiten
@@ -4538,7 +5120,9 @@ leiterprüfung fällig, plakette läuft aus
 lektion festhalten: absperrung immer am vorabend prüfen
 lektion: baken früher bestellen
 lektion: immer zwei lampen mitnehmen
+let me know every evening where i'm working the next day
 letzte schicht fertig ab morgen zwei wochen frei
+letzte woche ich habe in fulda gearbeitet
 letzten freitag bis 18 uhr gearbeitet
 letztes Jahr ist bei uns mal ein Reh vor den Zug gelaufen
 letztes jahr hat bei uns mal der blitz in den bau wagen eingeschlagen weißt du noch
@@ -4557,6 +5141,7 @@ linus hat abgesagt für morgen
 linus morgen spätschicht statt früh
 linus termin um 10 fällt aus sag ihm das
 linus und enno haben streit
+lipsește un ln
 ln foto ist unscharf neu machen
 ln für heute kann ich noch nicht machen kunde ist weg
 ln für heute schicht vorbei kunde hat unterschrieben
@@ -4571,17 +5156,28 @@ lohn is falsch
 lohn ist zu wenig
 lohn kam zu spät
 lohn nicht da
+lohnabrechnung von letzte monat wo ist
 lohnt sich ne pension in probeheim oder fahren wir
 lohnzettel dezember fehlt
 loss mer morje jet fröher aanfange
+lucrez mâine
+lucrez mâine sau nu
+lucrez sâmbătă
 lädt gerade nicht
 lärmbeschwerde anwohner testdorf
 läuft bald ab
 läuft die k i gerade
 läuft noch
 lösch mal die aufgabe mit den lampen
+m-am imbolnavit nu pot sa vin
+ma fiche de paie
 ma hamm jetz pause
 ma visite medicale elle est encore bonne jusqua quand
+maaş bordrom nerede
+maaş ne zaman yatıyor
+maaştan önce biraz para alabilir miyim
+maaşım ne zaman yatıyor
+mach bestätigen meine schicht
 mach das nachweispaket für gleis beispiel fertig
 mach die abweichung beispielhausen nochmal auf
 mach die doku fertig
@@ -4606,8 +5202,15 @@ mahn die leistungsnachweise an die noch fehlen
 mahn mal die fehlenden leistungsnachweise an
 mahnung für fehlende leistungsnachweise raus
 mal gehört, trotzdem erkannt
+mam w piątek robotę
 mangel in bahnhof muster: absperrung fehlt
 mannschaft musterstadt: bitte alle psa komplett mitbringen
+marek bugün hasta
+marek e bolnav
+marek est malade
+marek hasta
+marek ist krank
+marek ist krank heute
 markier anna als anwesend
 maschine kaputt nix arbeiten
 masina gut jetzt repariert danke
@@ -4618,6 +5221,7 @@ material ist da
 material reicht nicht
 material soll bis freitag 20 baken liefern
 material stamm kabel brücke raus löschen punkt
+material von mir
 matratze kaputt
 max bleibt bis montag krank
 max bleibt noch bis freitag krank
@@ -4664,6 +5268,7 @@ max und erika tauschen, erika fährt, max sitzt daneben
 max war eine stunde länger da, notier das
 max will freitag frei, trag urlaub ein
 max, bitte morgen die gasflaschen tauschen, als aufgabe
+mazot almam lazım
 maßnahme abgeschlossen in bahnhof muster
 maßnahme anlegen für bahnhof muster: beleuchtung aufstellen
 maßnahme bahnhof muster eine woche länger
@@ -4688,6 +5293,7 @@ mein bruder kommt mich am wochen ende in der pension besuchen
 mein bus ist weg komme später
 mein fahrrad hat platten komme zu fuß
 mein finger ist ab
+mein führerschein bis wann
 mein führerschein is verlängert, endlich
 mein führerschein ist weg
 mein geburtstag ist falsch
@@ -4697,13 +5303,19 @@ mein kind ist krank ich muss zuhause bleiben
 mein name ist falsch geschrieben
 mein rücken bringt mich um, brauch ne neue matratze
 mein sohn will lokführer werden, hat schon ne kelle gebastelt
+mein tankgeld genehmigt
+mein tankgeld ist schon genehmigt
 mein unfall schon erfasst?
+mein urlaub ist genehmigt oder nicht
 mein urlaub vom märz kann weg
+mein vertrag wo
+mein vorschuss ist ok
 mein wochenbericht: alles erledigt, material fehlt
 mein zug hat 40 minuten verspätung
 mein zug hatte eine stunde verspätung ich bin jetzt erst im hotel
 meine Schuh sin durch brauch neue
 meine adresse ist jetzt musterweg 3, 12345 musterstadt
+meine frau hat urlaub nächste woche
 meine frau is notfallkontakt 0151 0000000
 meine frau ist jetzt mein notfallkontakt 0151 0000001
 meine frau kommt am wochen ende kann ich ein doppel zimmer haben
@@ -4713,14 +5325,18 @@ meine lampe leuchtet nicht mehr
 meine nummer ist nicht mehr aktuell
 meine pause heute war eine stunde
 meine sakra prüfung läuft ab
+meine schicht bestätigen bitte
 meine schuhe sind durch, 43 bitte
+meine schutzkleidung ist da
 meine stiefel sind nass und die sohle ist lose
 meine stunden heute 6 bis 14 uhr
 meine stunden vom 23. bitte ändern auf 6 bis 14
 meine stunden vom november stimmen net
 meine stunden von gestern fehlen
+meine stunden zusammen monat bitte
 meine tochter ist geboren
 meine uhr arbeit läuft jetzt
+meine urlaub ist genehmigt oder nicht
 meine warnjacke ist dreckig und zu dünn für den winter
 meine weste ist verdreckt brauche neue
 meine zeit von gestern stimmt net war länger
@@ -4735,7 +5351,21 @@ merci das du das so schnell geklärt hast
 merhaba Wily wie geht
 merk dir als lektion: funkgeräte immer abends laden
 merk dir dass enno nur frühschicht kann
+mes congés sont acceptés ou pas
+mes congés sont validés ou pas
+mes epi sont arrivés
+mes heures du mois ça donne combien
+mes heures supplémentaires ça fait combien
+mes vêtements de sécurité
+message me each night with tomorrow's site
 messgerät vergessen
+mi s-a aprobat avansul
+mi s-a aprobat concediul
+mi s-au aprobat banii de benzină
+mi s-au aprobat banii de motorină
+mi-a venit echipamentul de protecție
+mi-au aprobat avansul
+mi-au aprobat banii de motorină
 mia schaugn moi dann seng mas scho
 mich nicht einplanen am 6. januar
 mien Auto springt nich an, haalt mi een af
@@ -4774,14 +5404,35 @@ mir sin fertich für heit
 mir wurde schwindlig
 mit dem bus 6 zu schnell gefahren 70 euro strafe eintragen
 mit dem kalle gibts immer stress wegen der musik im auto
+mit wem fahre ich morgen
+mit wem ich arbeiten morgen
+mit wem ich fahre morgen
+mit wem ich fahren morgen
 mitbewohner ist zu laut
 moin
 moin bin vor ort
+moja odzież ochronna
+moja umowa
+moja zona jest chora
+mon acompte est validé
+mon acompte il est accepte
+mon argent pour l'essence c'est validé
+mon avance est validée
+mon carburant est validé
 mon collègue est tombé malade
+mon congé est validé
+mon contrat
+mon frere cherche du travail
+mon permis est valable jusqu'à quand
+mon permis expire quand
+mon permis il expire quand
+mon remboursement d'essence est validé
 montag früh kann ich erst um neun
 montag war ich 9 stunden da
+montre mon planning de la semaine prochaine
 morgen fällt die pause kürzer aus sag das allen in gleis beispiel
 morgen geht nich bei mir, hab arzttermin
+morgen ich arbeit
 morgen ich komme nicht bin krank
 morgen kein parkplatz am tor, bitte an alle in gleis beispiel weitergeben
 morgen komme ich nicht, bin krank
@@ -4792,24 +5443,45 @@ morgen sperrpause 23-4 uhr, treff 22.15
 morgen treffpunkt 5 uhr klappt nicht
 morgen um sieben unterweisung im aufenthaltswagen
 morgen wird im gesperrten gleis die schiene getauscht alle um sechs am lager
+morgen wo ich muss hin
 motor macht komische geräusche
+muncesc mâine
+muncesc sâmbătă
 muss dienstag zum amt
 muss heim, notfall zuhause
 muss heute tanken 50 euro reichen
 muss heute um 14 uhr weg
+muss i am freitag schaffen
+muss i morgn arbeiten
+muss ich am samstag arbeiten
+muss ich morgen arbeiten
+muss ich noch ln schicken
 muss ins krankenhaus
 muss mal kurz weg wer übernimmt
 muss morgen absagen
 muss sofort weg, familie
+muss tanken brauch geld
 muss um zwei zum zahnarzt geh früher
 muss zum amt am montag
 muss zum zahnarzt morgen früh
 musterstadt gestern ausgefallen wegen sturm
 musterstadt neue adresse gartenweg 5, 12345 musterstadt
+musze zatankowac
+muszę zatankować
 my colleague is off sick
+my contract
+my hours this month
+my protective clothing
+my wife's ill
+mâine lucrez sau nu
+mâine nu lucrez
 mängel strecke
 mój kolega się rozchorował
+mów mi co wieczór gdzie jutro pracuję
 möchte silvester frei haben
+na jaką budowę mam jutro jechać
+na którą mam jutro
+na którą mam jutro do pracy
 nach richt am abend aus schalten punkt
 nach und nach
 nachbar in der wohnung ist laut
@@ -4820,16 +5492,26 @@ nachtzuschlag fehlt
 nachweise paket für bahnhof muster
 nachweispaket bahnhof muster fertig machen
 nachweispaket gleis beispiel erstellen
+następna zmiana kiedy
 navi führt falsch
+ne confirme pas ma vacation
+ne confirme pas mon poste
+ne kadar iznim kaldı
+ne yapmam lazım
+ne zaman boşum
+ne zaman izinliyim
 nebel
 nebel man sieht nix mehr
 nebenan ist jede nacht party
 nee das war kein Unfall, das war bloß beinahe, änder das beim Enno
 nee mach ich nicht den tausch
 nee montag kann ich nich
+need some money for diesel
 nehm die schicht am 30.
 nehm nur 2 von den 3 lampen
 nein den tausch will ich nicht
+nerede buluşuyoruz
+nerede kalıyorum
 neue abweichung: zaun offen
 neue adresse beispielweg 4 12345 musterstadt
 neue aufgabe für ben: funkgeräte laden
@@ -4852,12 +5534,20 @@ neuer kunde, beispielbau gmbh
 neuer nachweis bei anna: g25 gültig bis 30.11.2027
 neuer nachweis für ben sipo bis 2028
 neujahr frei oder bereitschaft?
+next shift
+nicht bestätigen die schicht bitte
 nicht dass ich plötzlich nicht mehr ans Gleis darf, welcher Schein von mir ist bald fällig
 nicht direkt erst alba holen bescheid an alle
 nicht eingeschaltet
 nicht offen
 nicht unter dem Soll
 nicht zu einer Person
+nie chcę urlopu
+nie jestem chory
+nie potrzebuję już zaliczki
+nie potwierdzaj tej zmiany
+nie potwierdzaj zmiany
+nie spóźnię się
 niemand da außer der hausmeister
 niemand holt mich ab
 nimm Falk da raus und setz Alba ein
@@ -4875,24 +5565,57 @@ notfallnummer ist jetzt von meinem bruder 0151 0000004
 notier bei anna gestern 20 minuten später angefangen
 notier mal gleis drei fertig gleis vier morgen
 notiz: tor in testdorf klemmt
+nu confirma tura
+nu gasesc fluturasul de salariu
+nu mai am nevoie de avans
 nu mei Kalender zeischt zwee Schichdn am selbn Daach
+nu sunt bolnav
+nu întârzii ajung la timp
 nummer vom fahrdienstleiter
 nummer vom teamleiter
 nur erfasst
 nur sofort
+nächste freie tag wann kommt
+nächste mal arbeiten wann
+nächste schicht wann
 nächste woche dienstag kann ich nicht, arzttermin
 nächste woche hab ich keine zeit
 nächste woche nachtschicht oder tag
+nächste woche was für arbeit ich habe
 nächsten samstag kann ich einspringen
+o ktorej wyjazd jutro
+o której ali jutro zaczyna
+o której jutro jedziemy
+o której jutro kończę
+o której jutro wyjeżdżamy
+o której jutro zaczynam
+o której zaczynam jutro
+o să întârzii
 ob es Erste Hilfe gab
 ob es im januar wohl wieder kurz arbeit gibt
 offene Posten KW51
+ofise sor sözleşmem ne oldu
+ofise sorar mısın iznim ne oldu
+ofise sözleşmemi sor
 ohne einen dritten mann geht das nicht
 ohrstöpsel sind alle
 ok für montag
 ol geerdet 22:14 alles gut
 oma gestorben beerdigung donnerstag
+on est payés quand
+on part à quelle heure demain
+on se retrouve où
 opa gestorben, brauch 2 tage frei
+ore suplimentare câte am
+où est le point de rendez-vous
+où est ma fiche de paie
+où est mon contrat
+où est-ce que je dors ce soir
+où est-ce que je peux acheter des chaussures de sécurité
+où est-ce que je travaille demain
+pana cand e valabil carnetul meu de sofer
+param ne zaman geliyor
+paramı ne zaman alacağım
 parken geht nicht alles zu
 parkgebühr 12 euro für bus 3 eintragen
 parkplatz ist zu
@@ -4908,16 +5631,57 @@ pause vergessen einzutragen
 pause von 12 bis 12.30
 pause von 9 bis halb 10
 pause war nur 15 minuten
+pe ce santier sunt maine
+pe cine pot sa sun
+pe cine pot să sun
+pe cine sun
+pe cine sun daca am o problema
+pieniądze na paliwo zatwierdzone
 piet meldet sich krank bis mittwoch
+podaj adres budowy
+podaj mi adres budowy
+pokaż mi moją umowę o pracę
 polizei ist da
+pot sa iau niste bani inainte de salariu
+potrzebuję kasy na paliwo
+potrzebuję na paliwo
+potrzebuję trochę urlopu
+potrzebuję zaliczki
+potrzebuję zaliczkę
+potwierdzam zmianę
+potwierdź moją zmianę
+pracuję jutro
+pracuję w sobotę
 probe fürs rottenwarnsystem war gestern ok
 probezeit rum, wollt nur danke sagen
 problem auf der bau stelle glas scherben über all
 problem mit der fahrt
 proszę Rechnung von Zimmer wohin schicken
+proszę o urlop od 11.1. do 15.1.
+przeszedł mój wniosek o paliwo
+przypominaj mi każdego wieczora na jaką budowę jadę rano
 push kommt nicht an
 putzfrau war nicht da
+până la ce oră lucrez mâine
+qu'est-ce qu'il me reste à faire
+qu'est-ce que j'ai à faire
+qu'est-ce que je dois encore faire
+qu'est-ce que je fais la semaine prochaine
+quand arrive mon salaire
+quand est ma prochaine formation
+quand est mon prochain poste
+quand est-ce que j'ai congé
+quand est-ce que je suis libre
+quand est-ce que je suis off
+quand est-ce que je suis payé
+quand expire mon permis
+quel matériel j'ai
+quelle est l'adresse du chantier
+quelle voiture j'ai
 quels vêtements de sécurité il me faut
+qui est mon chef
+qui je peux appeler
+qui m'emmène au chantier demain
 quittung kommt später
 quittung verlegt
 quittung verloren
@@ -4936,6 +5700,7 @@ reifen platt auf der a3
 resturlaub vom team als excel
 rottenwarnanlage piept dauernd
 route nach testdorf
+rozchorowałem się nie przyjdę
 ruf bitte den disponenten an
 ruf mich an
 ruf mich mal zurück
@@ -4945,7 +5710,9 @@ rücken kaputt kann nicht heben
 rückgabe funkgerät
 rückspiegel abgefahren
 s-a stricat flexul
+sabah iş saat kaçta başlıyor yarın
 sabah kim alıyor beni
+sabah saat kaçta hareket ediyoruz
 sag allen im team dass der strom weg ist
 sag allen treffpunkt ist verschoben auf 6
 sag allen wir treffen uns um 6
@@ -4975,15 +5742,19 @@ sag linus dass der strom weg ist
 sag max auf rumänisch: morgen frei
 sag meinen leuten in bahnhof muster wir treffen uns morgen eine halbe stunde früher
 sag meinen leuten morgen eine stunde früher
+sag mir jeden abend wo ich morgen arbeite
 sag mir um viere bscheid wegen dem material
 sag udo danke
 sag udo er hat seine jacke vergessen
 sagt nichts, was die App nicht weiß
 sakra fehlt
 sakra kommt eine stunde später
+samstag arbeit ja oder nein
 samstag geht bei mir
+samstag ich arbeiten
 samstag kann ich arbeiten
 samstag kann ich schaffen
+saptamana care vine lucrez
 saukalt heit, bringt an tee mit
 scan bahnhof muster zuordnen
 scan gehört zu bahnhof muster
@@ -5002,6 +5773,7 @@ schicht gestern in bahnhof muster fiel aus wegen sturm
 schicht gestern in bahnhof muster ist gelaufen
 schicht gestern in musterstadt ist gelaufen
 schicht im schacht wir packen zusamen
+schicht ist ok ich komme
 schicht passt
 schicht von max gestern durchgeführt
 schicht von max gestern ist gelaufen
@@ -5095,11 +5867,13 @@ schutzhelm gebrochen
 schweissgerät muss zum service, plakette abgelaufen
 seghe kaputt neue Säge bestellen bitte
 seit Tagen kommt nichts aufs Handy weil ich stumm gestellt hatte, das soll aufhören
+send me the address for the job site
 servus was konnst du ois
 setz als ziel für die woche null unfälle
 setz bei anna gestern plan gleich ist
 setz die aufgabe auf fertig
 setz für die aufgabe einen termin am freitag um 10
+show me my work contract
 sicherheitsschuhe brauch ich größe 44
 sicherheitsschuhe größe 43 bitte
 sicherheitsweste zerrissen
@@ -5111,6 +5885,7 @@ signalhörner wieviel sin grad draussn
 sind angekommen
 sipo hat keinen ausweis dabei
 sipo ist nicht gekommen
+site address
 sitze im zug bin in 15 minuten da
 sitzt schon in diesem Auto
 skaleczyłem się w rękę krew leci
@@ -5121,6 +5896,8 @@ sofortmaßnahme: stelle abgesperrt und beschildert
 soll bei A-1001 von 320 auf 280 runter, die haben gekürzt
 sonntag hab ich zeit falls ihr wen braucht
 sonntag lieber nicht arbeiten
+sonraki vardiyam ne zaman
+sorun olursa kimi arayayım
 soğuk çok jacke dünn neue jacke bitte
 sperr ma den achter, die bremse is hin
 sperrpause ist kürzer bis vier statt fünf
@@ -5135,6 +5912,10 @@ sprinter macht komische geräusche und die motorlampe leuchtet
 sprit gleis beispiel
 sprit is das mehr geworden
 sprit reicht nicht bis nach hause
+spune-mi în fiecare seară unde lucrez a doua zi
+spune-mi în fiecare seară unde lucrez mâine
+spytaj biuro co z moim urlopem
+spóźnię się
 starker sturm hier
 stau auf der a5, dauert noch 20 minuten
 steck im Stau komm viertel Stund später
@@ -5160,6 +5941,7 @@ steuer id vergessen abzugeben
 steuerklasse geändert
 stirnlampe ist hin brauch neue es ist ja früh dunkel
 strafzettel bekommen
+straße von baustelle bitte
 strecke eine stunde später gesperrt
 streit mit dem kollegen
 strom im container geht nicht, sicherung vielleicht
@@ -5182,15 +5964,24 @@ stundenfreigabe für max
 sturmwarnung für fr, arbeit abgesagt laut dispo
 such tausch für den 29. dezember
 suche jemand der sa tauscht
+sunt bolnav
+sunt bolnav azi
+sunt bolnav nu pot sa vin
 sverre hat gestern gefehlt ohne was zu sagen
+swap my shift with ben
+sözleşmem nerede
+săptămâna trecută am lucrat la fulda
 tank is halb voll reicht locker
 tank ist fast leer
+tank ist leer ich brauche tankgeld
 tank leer karte geht nicht
 tank voll gemacht mit eigener karte
 tank vom aggregat leer, morgen diesel holen
 tankantrag brauch ich nicht mehr
 tankbeleg foto kommt gleich 62,30
 tankbeleg ist verloren gegangen
+tankgeld ist da
+tankgeld ist genehmigt
 tankkarte geht nicht
 tankkarte verloren
 tankkarte vom kombi zwei geht nicht
@@ -5209,9 +6000,13 @@ tauscht jemand mit mir am sonntag
 team komplett
 teamleiter schreit mich an
 teile dem team mit dass wir am samstag nicht arbeiten
+tell me every evening where i work tomorrow
+tell me every evening where i'm working the next day
 termin beim kunden in bahnhof muster vorbereiten
 termin mit muster ag vorbereiten
 tor geht nicht auf code falsch
+tous les soirs dis-moi où je travaille demain
+trafikteyim biraz gecikeceğim
 trag ein dass max da ist
 trag ein linus war gestern elf stunden da nicht acht
 trag ein, max bekam einen neuen helm
@@ -5223,18 +6018,34 @@ trag max krank ein für morgen
 trag max urlaub ein vom 4. bis 8. januar
 trag mir für montag sieben bis halb vier ein
 transporter schwer ich kann fahren legal
+trebuie să alimentez
 treffpunkt beispielhausen ist jetzt der parkplatz, team informieren
 treffpunkt falsch, stehe am falschen ort
 treffpunkt is falsch da is keiner
 treffpunkt morgen in musterstadt um 6 am bahnhof
 treffpunkt morgen testdorf 6:30 am tor 2, allen sagen
+treffpunkt wo ist
+tu peux voir avec le bureau pour mes congés
 ubersetzen an piet gleis gesperrt
 udo is net da
 udo kommt später
 um ein Haar hätte ich die Frühschicht verschlafen
 umgezogen neue adresse folgt
+unde dorm
+unde dorm în seara asta
+unde e contractul meu
+unde e fluturașul meu de salariu
+unde este contractul meu
+unde este fluturașul meu de salariu
+unde este punctul de întâlnire
+unde gasesc contractul meu
+unde lucrez mâine
+unde lucrez săptămâna viitoare
+unde muncesc mâine
+unde ne intalnim
 unde ne strângem
 unde ne vedem înainte de tură
+unde ne întâlnim
 uns fehlt am montag einer in testdorf
 uns fehlt material in testdorf
 unser bub spuckt seit heut nacht kann net schaffe
@@ -5256,6 +6067,7 @@ unterschrift vom kunden fehlt in testdorf
 unterweisung für anna zuweisen
 unterweisung für den neuen heute gemacht der heißt cleo
 urlaub 1 woche ab 11. januar
+urlaub 11.1. bis 15.1. bitte
 urlaub 2. februar bis 13. februar bitte eintragen
 urlaub 27 bis 30 januar geht das
 urlaub 3. bis 7. märz, ne warte, 4. bis 8.
@@ -5271,23 +6083,35 @@ urlaub für max eintragen 28.12. bis 30.12.
 urlaub gestrichen bitte
 urlaub im august ginge das
 urlaub im märz 2 wochen
+urlaub ist genehmigt oder nicht
 urlaub letzte februarwoche
+urlaub ok
 urlaub vom 2.3 bis 6.3
 urlaub vom 4. januar bis zum 8.
 urlaub vom 4. ne 5. bis 8. januar bitte
 urlaub von ben geht klar
 urlaub von linus geht nicht, zu wenig leute
+urlaub wie viel noch
 urlaubsantrag ben ok
 urlaubsantrag zurück
 urlaubsgeld nicht bekommen
+urlop zatwierdzony
 ursache war die fehlende einweisung
 usta morgen ich Urlaub ok
+uygulamada yapmam gereken ne kaldı
+vardiya tamam geliyorum onaylıyorum
+vardiyami onayla
+vardiyamı onayla
+vardiyamı onaylama
+vardiyamı onaylıyorum
+vardiyayı onaylama
 vergleiche fahren oder hotel 3 leute 150 km 4 tage 60 euro
 verleg die aufgabe auf den 22.12.
 verlängere meinen urlaub um 2 tage
 verlängerung krankschreibung bis 8. januar
 vermerk bei max gestern eine halbe stunde länger
 verschlafen, bin in ner halben stunde da
+vineri am de muncă
 vollzählig hier in testdorf
 vom Tunnel hab ich nix
 von achte bis um sechse gearbeitet
@@ -5302,9 +6126,36 @@ vorschuss 250
 vorschuss 300 euro bitte bis freitag
 vorschuss bitte
 vorschuss doch nicht
+vorschuss genehmigt
+vorschuss ist genehmigt oder nicht
+vorschuss ist ok von büro
 vorschuss von 100 euro für reparatur
+vreau concediu
+vreau concediu de la 11.1. până la 15.1.
+vreau să văd contractul de muncă
+vreau să-mi iau concediu
+vreau să-mi vând mașina
+vreau un avans
+w zeszłym tygodniu robiłem w fuldzie
+wann abfahrt morgen
+wann anfangen morgen
 wann dräffn mir uns morschn frieh
+wann fahren wir los morgen
+wann fahren wir morgen los
+wann fange ich morgen an
+wann fängt ali morgen an
+wann geht los morgen früh arbeit
+wann geld kommen
 wann gifft dat Geld
+wann hab ich mal wieder frei
+wann habe ich wieder frei
+wann ich bekommen lohn
+wann ich frei
+wann ich habe frei
+wann ich habe nächste schicht
+wann ich habe schulung
+wann ich morgen anfangen
+wann ich muss morgen anfangen
 wann is morgen treffpunkt
 wann is nochmal die sperrung nächste woche
 wann isch dui Schulung zur Oberleitung
@@ -5312,15 +6163,29 @@ wann ist der nächste Erste Hilfe Kurs
 wann ist die nächste sperrpause in testdorf
 wann ist die prüfung der hebebänder
 wann ist die sperr pause am samstag genau von wann bis wann
+wann ist feierabend morgen
+wann ist lohn auf konto
+wann ist mein kurs
+wann ist meine nächste schicht
+wann ist meine nächste schulung
 wann kommt die spesen abrechnng?
+wann kommt geld
 wann kommt mein Zug nach Testdorf
+wann kommt mein geld
 wann kommt meine ablösung
 wann kriege ich Antwort wegen meinem Urlaub
+wann kriege ich mein geld
 wann kütt dann die Kohle
 wann kütt dä Krahn noh Testdorf
+wann läuft mein führerschein ab
+wann meine nächste schicht
 wann muss ich wieder zur Tauglichkeitsuntersuchung
+wann muss ich zu schulung
 wann muss ich zur fortbildung
+wann schulung
 wann werd ich abgelöst
+wann wir fahren los morgen
+wann wir fahren morgen
 wann wird der feuerlöscher geprüft
 wann wird die nächste warn kleidung aus gegeben
 war beim arzt bin bis mittwoch krank geschrieben
@@ -5337,11 +6202,22 @@ warnweste vergessen
 warnwesten xl nachbestellen
 warte seit 20 minuten auf den fahrer
 wartet seit
+was arbeite ich nächste woche
 was darf die rolle mit arbeiter
 was die App nicht weiß, sagt sie, und nennt, wer es weiß
+was für auto ich
+was für bus hab ich kennzeichen
+was für material ich habe
+was für werkzeug ist auf mich geschrieben
 was hat arvid diese woche noch vor sich
 was hat die einsatzleitung geschrieben
+was ich arbeite nächste woche
+was ich muss machen noch
+was ich muss noch machen in app
+was ich noch machen
 was ist der unterschied zwischen sipo und sakra
+was ist für mich offen
+was ist nächste woche arbeit
 was kriegt enno als sipo die stunde
 was kriegt max
 was liegt im papierkorb
@@ -5350,8 +6226,10 @@ was läuft grad
 was mach ich eigentlich wenn mal ein Unfall passiert
 was meint man mit dem signal ro zwei
 was muss ich heute noch erledigen
+was muss ich noch machen in app
 was muss ich tun wenn die Warnanlage ausfallen sollte nur für die Prüfung
 was noch offen für ich
+was steht bei mir auf überstundenkonto
 was steht heute an
 was steht im Handbuch zu Beinaheunfall
 was tut der zwilling gerade von allein
@@ -5361,6 +6239,8 @@ was wird knapp
 wasser in der unterkunft ist kalt
 wasser ist alle
 wat kost so'n Notstromaggregat
+wczoraj byłem chory
+wczoraj się spóźniłem
 weeßte noch wat ick vorhin wissen wollte
 wegen nebel komm ich später
 weiche klemmt
@@ -5368,8 +6248,25 @@ weil er doch kommt.
 weise ben die sicherheitsunterweisung zu
 welche Lok zieht morgen den Bauzug
 welche abläufe hängen gerade
+welche auto ich habe
+welche auto ich nehmen
+welche baustelle bin ich morgen
+welche geräte ich habe
+welche hotel ich bin
+welche kollege kommt morgen mit
+welche maschine ich hab
 welche nachweise fehlen von meinem team
+welche nummer ich anrufen
+welches auto habe ich
+welches material habe ich
+wen ich anrufen
+wen kann ich anrufen
+wen kann ich anrufen wenn problem
+wen kann ich anrufen wer ist mein chef
+wer arbeiten mit mir morgen
+wer arbeitet morgen mit mir
 wer bringt denn am Freidig dr Müll naus vom Bauwaga
+wer fahren mit mir morgen
 wer fährt den Bagger am Montag
 wer fährt eigentlich morgen früh, ich hab nix getrunken aber auch kein bock
 wer fährt mich morgen, mein auto ist in der werkstatt
@@ -5382,14 +6279,21 @@ wer holt mich morgen ab
 wer hot de Schlissel vom Bus
 wer hängt an über tunnel dran
 wer is heut mein sipo
+wer is mein chef hier
 wer is morgen sakra
 wer isch morga Sipo
+wer ist chef von mir
 wer ist der sipo heute
+wer ist mein teamleiter
 wer ist morgen in musterstadt
+wer ist morgen mit mir auf arbeit
+wer ist morgen mit mir im team
 wer kann am freitag mit mir tauschen
 wer kann mich morgen mitnehmen
 wer macht den Lehrgang für Sicherungsposten mit
+wer mein chef
 wer nimmt die leeren gasflaschen mit
+wer nimmt mich mit morgen früh
 wer nimmt mich mit nach Testdorf
 wer seinen leistungsnachweis noch nicht hat soll ihn schicken
 wer sitzt grad im sprinter
@@ -5403,8 +6307,92 @@ wessen vertrag läuft aus
 weste von anna zurück
 weste zu klein geht nicht zu
 wetter morgen testdorf
+what are my hours looking like this month
+what car do i have
+what day is that course i'm booked on
+what do i still have to do
+what do i still need to do in the app
+what do i work next week
+what equipment do i have
+what gear have i got signed out
+what have i got on next week
+what is open for me
+what is the address of the site
+what kit have i got
+what material do i have
+what time are we heading off tomorrow
+what time are we leaving tomorrow
+what time do i finish tomorrow
+what time do i start tomorrow
+what time do we leave tomorrow
+what time does ali start tomorrow
+what vehicle am i down for
+what's my overtime at now
+what's the site address
+when am i next on shift
+when am i off
+when do i finish tomorrow
+when do i get a day off again
+when do i get paid
+when do i have a day off
+when do i start tomorrow
+when do we get paid
+when do we leave tomorrow
+when do we set off in the morning
+when does my driving licence expire
+when does my driving licence run out
+when does my license expire
+when is my next shift
+when is my next training
+when is payday
+when is the training
+when's my money coming in
+when's my next day off
+when's my next shift
+when's my shift kick off tomorrow
+when's my training
+where am i staying
+where am i staying tonight
+where am i working tomorrow
+where are we meeting
+where are we meeting up
+where can i buy work boots
+where can i find my contract
+where can i find my payslip
+where do i sleep
+where do i sleep tonight
+where do i work next week
+where do i work tomorrow
+where do we meet
+where does ali work tomorrow
+where is my contract
+where is my pay slip
+where is my payslip
+where is the meeting point
+where's my contract
+where's my payslip
+where's the meeting point
+which car do i have
+which hotel have you put me in
+which site am i on tomorrow
+which tools are signed out to me
+which van have i got
+who am i riding with tomorrow
+who am i working with tomorrow
+who can i call
+who do i call
+who do i call if there's a problem
+who do i drive with tomorrow
 who do i ring if there's a problem
+who do i work with tomorrow
+who is my boss
+who is my team leader
+who is on my team tomorrow
 who's in charge there got his number
+who's my foreman
+who's on my crew tomorrow
+who's on with me tomorrow
+who's picking me up tomorrow
 wi bruukt nee Batterien
 wi hebbt Fieravend
 wi hebbt den Bauwagen schoonmaakt un dat Finster is heel
@@ -5412,24 +6400,45 @@ wie erdet man richtig ich lerne für die Prüfung
 wie füllt man so ein Formular für Beinahe Unfall aus
 wie heißt das hotel
 wie heißt der ansprechpartner von der bahn
+wie ist adresse von baustelle
+wie ist die adresse der baustelle
 wie lang geht die schicht morgen
 wie lang gilt eigentlich die Sperrung in Testdorf
 wie lang zieht sich meine serie schon
+wie lange ich arbeiten morgen
+wie lange ist mein führerschein gültig
+wie lange muss ich morgen arbeiten
 wie laufen unsere pro jekte
 wie viel Meter Kabel haben wir noch
+wie viel stunde ich habe diese monat
+wie viel stunden ich habe diese monat
 wie viel urlaub hab ich noch
+wie viel urlaub habe ich noch
+wie viel urlaub ich habe noch
+wie viel überstunden habe ich
+wie viel überstunden ich habe
 wie viele Meter Abstand gelten zur Oberleitung frag für den Test
+wie viele stunden habe ich diesen monat
 wie viele urlaubs tage hab ich eigentlich noch
 wie viele warnungen haben wir
+wie viele überstunden habe ich
 wie wird des Wetter morga
 wieviel kostet der stapler schein
+wieviel stunden hab i den monat
+wieviel stunden hab ich diese monat
+wieviel tage urlaub hab i no übrig
+wieviel uhr abfahrt morgen
+wieviel uhr anfangen morgen
+wieviel urlaub noch da
 wieviel überstunden hab ich eigentlich
+wieviel überstunden ich habe
 will keine nachtschicht mehr
 will kündigen
 will meinen urlaub eine woche später
 will mit dem teamleiter reden
 will mit enno tauschen am montag
 will unbezahlten urlaub im februar
+will urlaub machen bitte
 will urlaub vom 2. bis 13. februar
 windschutzscheibe riss
 wir alle da 5 mann ok
@@ -5465,22 +6474,42 @@ wir stehen im stau alle zusammen
 wir ziehn um nach Mittelbrück, neie adress schick i dir
 wirksamkeit der maßnahme testdorf ok
 wlan im zimmer geht nicht
+wo arbeite ich morgen
+wo arbeitet ali morgen
+wo bin i nägschte woch eingeteilt
 wo bleibt der material lkw
 wo bleibt linus
 wo das Auto steht, weiß die App nicht, und sie sagt es
 wo find ich den Sicherungsplan
 wo find ich die betra
 wo finde ich das Formular für den Unfallbericht vom letzten Monat
+wo ich arbeiten morgen
+wo ich finde lohnzettel
+wo ich morgen arbeit
+wo ich muss morgen arbeiten
+wo ich schlafen
+wo ich schlafen diese woche
+wo ich schlafen heute
 wo is mein Lohn Chef
 wo is meine lohnabrechnung
 wo is'n hier ne Steckdose
+wo ist der treffpunkt
+wo ist lohnabrechnung von mir
 wo ist mein hotel heut nacht
+wo ist mein vertrag
+wo ist meine lohnabrechnung
+wo ist treffpunkt
+wo kann ich schuhe kaufen
 wo kann ma do oane raucha
 wo kriag i a neie Warnweste her
 wo liegt der schlüssel fürn unimog
+wo mein vertrag
+wo meine lohnzettel
+wo meine schutzkleidung
 wo muss ich morgen hin
 wo mööt wi morgen hen
 wo schlaf ich heute
+wo schlafe ich heute
 wo solle mer morn hin
 wo solln mir parken
 wo steckt der max grad
@@ -5489,6 +6518,9 @@ wo steht wie man eine Weiche schmiert
 wo tankt man mit der firmen karte in der nähe vom lager
 wo treff ma uns in der früh, am hof oder glei draußn
 wo treff mor uns frieh, am hof oder glei draußn
+wo treffen wir uns
+wo treffpunkt
+wo wir treffen morgen
 wochenbericht abgeben
 wochenbericht abschicken
 wochenbericht gleis 3 ist fertig, 2 mann krank
@@ -5506,7 +6538,50 @@ wos bedeit denn Gleissperrung genau
 wv mitarbeiter ham wir grad aktiv
 wörter buch tröte gleich rotten warn gerät
 wünsch dem team schöne feiertage
+y a des trucs en attente pour moi
+y a qui avec moi demain sur le chantier
+yakıt almam lazım
+yakıt param onaylandı mı
+yapmam gereken bir şey kaldı mı
+yapmam gereken ne var
+yarin kaca kadar calisiyorum
+yarin kacta yola cikiyoruz
+yarin nerede calisiyorum
+yarin nereye gidiyorum ise
 yarın Baustelle zu oder offen
+yarın beni kim alacak
+yarın benimle kim çalışıyor
+yarın ekipte kim var
+yarın hangi şantiyedeyim
+yarın iş var mı bana
+yarın işim var mı
+yarın kaça kadar çalışıyorum
+yarın kaçta başlıyorum
+yarın kaçta bitiyor
+yarın kaçta yola çıkıyoruz
+yarın kaçta çıkıyoruz
+yarın kiminle gidiyorum
+yarın kiminle gidiyorum arabayla
+yarın kiminle çalışıyorum
+yarın kimle gidiyorum
+yarın kimlerle çalışıyorum
+yarın nerdeyim
+yarın nerede çalışıyorum
+yarın paydos kaçta
+yarın saat kaçta başlıyorum
+yarın çalışıyor muyum
+yeah shift's fine put me down as confirmed
+z kim jadę jutro
+z kim jutro jadę
+z kim jutro pracuję
+z kim jutro robię
+z kim pracuję jutro
+zaliczka zatwierdzona
+zamień mi zmianę z benem
+zapytaj biuro o moją umowę
+zapytaj w biurze o moją umowę
+zapytaj w biurze o umowę
+zatwierdzili mi tę zaliczkę
 zaun in bahnhof muster kaputt, abweichung anlegen
 zaun in musterstadt is umgefallen vom wind
 zaun is umgefallen
@@ -5529,6 +6604,7 @@ zimmer ohne strom
 zimmer schlüssel wo bekommen
 zimmerschlüssel abgebrochen
 zimno potrzebuje kurtka gruba
+zmiana pasuje potwierdzam
 zu glatt draußen
 zug fällt aus, schaffe es nicht bis 7
 zug fällt aus, schlaf noch ne nacht bei meiner schwester
@@ -5556,10 +6632,18 @@ zwei westen fehlen
 Übergabeprotokoll vom Fahrzeug fehlt noch.
 Übung Evakuierung ist nächsten Mittwoch um zehn
 Übung stabile Seitenlage, der Jupp hat sich als Opfer gemeldet
+à quelle heure je commence demain
+à quelle heure on part demain
 ähm nimm den dritten vor schlag und setz die leute ein
 ähm, gib an die Fahrer raus, Schneeketten gehören ins Auto
+îmi lipsește un raport de lucru
+în fiecare seară spune-mi unde lucrez mâine
+întreabă biroul despre contractul meu
+întreabă la birou de contractul meu
+întârzii
 öl lampe leuchtet
 ölstand niedrig
+önümüzdeki hafta çalışıyor muyum
 über der Toleranz
 übermorgen erst ab 10 möglich
 übernehm gern noch eine schicht diese woche
@@ -5567,7 +6651,13 @@ zwei westen fehlen
 übernimm für max gestern die geplanten zeiten
 übersetz für max: morgen 6 uhr treffpunkt tor
 übersetze ins türkische für max: komm um 7
+überstunde wie viel
 übertrag ben die schlüsselausgabe als aufgabe
+üzerimde hangi malzemeler var
+üzerime kayıtlı malzeme ne
+şantiye adresi
+şantiyenin adresi ne
+şefim kim
 Šefe, godišnji odmor u srpnju, je li moguće?
 Вчера всё закончили, инструмент в машине, спокойной ночи.
 Добрый вечер, можно поменять комнату, сосед храпит.
