@@ -10,6 +10,7 @@ import { unpackWeek } from "../../../src/lib/woche.js";
 import { normSd } from "../../../src/lib/lohn.js";
 import { tagEnde } from "../../../src/lib/ladeplan.js";
 import { zusatzLesen } from "../../../src/modules/v2/anschluss/zusatz.js";
+import { WER_DA_SCHALTER, standWirksam, tageDer, werDaSetzen } from "../../../src/lib/verfuegbarkeit/wirksam1226.js";
 
 const TAG = 86400000, objekt = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 export const PAIE_FELDER = Object.freeze(["loehne", "social", "zuschlaege", "funktionsZusaetze", "vma", "preis", "chefTel", "fuelBudget"]);
@@ -36,6 +37,13 @@ export async function planLesen({ db, karte, waehlen }) {
   }
   return aus.filter(Boolean).sort((a, b) => String(a.monday).localeCompare(String(b.monday)));
 }
+/** « Wer ist da? » (plan:verfuegbarkeit_woche_1226) : les lignes des semaines lues, pour la règle unique. Clé éteinte : rien n'est lu. Illisible : lève, comme les autres sources. */
+export async function werDaLesen({ db, karte, weeks }) {
+  werDaSetzen(null); if (karte[WER_DA_SCHALTER] !== "an") return false;
+  const m = weeks.map((w) => tageDer([w])[0]).filter(Boolean).sort(); if (!m.length) return false;
+  const r = await db.werDa(m[0], m[m.length - 1]); if (!objekt(r) || !Array.isArray(r.zeilen)) throw new Error("Verfügbarkeit der Woche nicht lesbar");
+  return werDaSetzen(r);
+}
 /** L'état, dans la forme de appStand(). null = « nicht gelesen », jamais une liste vide inventée. */
 export async function standLesen({ db, karte, heute }) {
   const l = (k) => kvLesen(db, k, karte, null), weeks = await planLesen({ db, karte, waehlen: (idx) => nachtWochen(idx, heute) });
@@ -45,5 +53,6 @@ export async function standLesen({ db, karte, heute }) {
   if (gefallen) throw new Error("Quelle nicht lesbar", { cause: gefallen });
   if (!objekt(sdRoh) || !Array.isArray(sdRoh.mitarbeiter)) throw new Error("Stammdaten nicht lesbar");
   const sd = { ...normSd(sdRoh) }; for (const k of PAIE_FELDER) delete sd[k];
-  return { weeks, sd, verf: objekt(verf) ? verf : null, antraege: Array.isArray(antraege) ? antraege : null, qualis: Array.isArray(qualis) ? qualis : null, ...teil };
+  await werDaLesen({ db, karte, weeks });
+  return standWirksam({ weeks, sd, verf: objekt(verf) ? verf : null, antraege: Array.isArray(antraege) ? antraege : null, qualis: Array.isArray(qualis) ? qualis : null, ...teil });
 }

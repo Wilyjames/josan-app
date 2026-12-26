@@ -79,7 +79,7 @@ export function mzLibell({ eigene = null, gemeinsam = null, vollstaendig = true 
  */
 export function deckungAusAbdeckung(abdeckung) {
   if (!abdeckung || abdeckung.rechnet === true) return null;
-  const wochen = Array.isArray(abdeckung.wochen) ? abdeckung.wochen.filter((w) => w && Number.isFinite(Number(w.defizit))) : [];
+  const wochen = (Array.isArray(abdeckung.wochen) ? abdeckung.wochen.filter((w) => w && Number.isFinite(Number(w.defizit))) : []).map((w) => (w.mangel && w.mangel.gesagt ? { ...w, defizit: w.mangel.fehlen, unsicher: 0 } : w));   // plan:verfuegbarkeit_woche_1226 : la même réponse que la carte
   if (!wochen.length) return { libell: nichtLesbar(abdeckung) ? { ...deckungLibell({}), zahl: nichtLesbar(abdeckung).kurz } : deckungLibell({}), woche: null };
   const w = wochen.find((x) => Number(x.defizit) > 0) || wochen[0];
   const unsicher = Number.isFinite(Number(w.unsicher)) ? Math.round(Number(w.unsicher)) : null;

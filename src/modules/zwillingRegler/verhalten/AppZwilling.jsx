@@ -25,6 +25,7 @@ import { maPlanbar, funktionenWirksam } from "../../verwaltung/logic.js";
 import { abdeckung4Wochen, kwVon } from "../etape6/vorausblick.js"; import { hfAbdeckungAn } from "../../../lib/hotfixAbdeckung1214.js"; import { medizinAbonnieren, medizinStand } from "../../verwaltung/medizinUrteil.js"; const keinAbo = () => () => {}; const nullTakt = () => 0;
 import { wochenMessen } from "../stundenKette.js"; import { uhrzeitLesenAn } from "../../../lib/hotfixUhrzeitLesen1215.js"; import UhrzeitOffen from "./UhrzeitOffen1215.jsx";
 import { modulVerhaltenAn } from "./schalter.js";
+import { mitMangel } from "./mangelSicht1226.js"; import { werDaAbo, werDaNr } from "../../../lib/verfuegbarkeit/wirksam1226.js";
 import { abdeckungBefund, antrBefund, verhindertBefund, ausfallZellen, ausfallBefund } from "./appZwilling.js";
 import { abwesenheitAm } from "../../einsatzsteuerung/logic.js";
 import ErsatzNachWirkung from "./ErsatzNachWirkung.jsx";
@@ -46,19 +47,21 @@ const FinanzenWirtschaft = faul(() => import("./FinanzenWirtschaft.jsx"), { stil
 // ------------------------------------------------------------------------------------------------
 //  plan — « Abdeckung der nächsten Wochen »
 // ------------------------------------------------------------------------------------------------
+const mitM = (f) => (d) => mitMangel(f(d), d), KURZ_M = mitM((d) => abdeckungKurz(d)), VOLL_M = mitM((d) => abdeckungVoll(d)), BEFUND_M = mitM(abdeckungBefund);   // plan:verfuegbarkeit_woche_1226 : le manque vrai par-dessus
 function PlanInnen({ weeks, sd, verf, antraege, qualis, vw, waehlen, abdeckung }) { const hfAb = hfAbdeckungAn(); const medTakt = useSyncExternalStore(hfAb ? medizinAbonnieren : keinAbo, hfAb ? medizinStand : nullTakt, hfAb ? medizinStand : nullTakt); const vwOk = !hfAb || !(vw && (vw.laedt || vw.lesefehler));   // hotfix:abdeckung_1214 : la réponse du serveur médical refait la prévision ; un dossier non lu n'est pas « lu et vide »
-  const quelle = useMemo(() => (void medTakt, abdeckung !== undefined ? null : () => abdeckung4Wochen(bedarfsprognose({
+  const daTakt = useSyncExternalStore(werDaAbo, werDaNr, werDaNr);   // « Wer ist da? » : une ligne change, la carte recompte
+  const quelle = useMemo(() => (void medTakt, void daTakt, abdeckung !== undefined ? null : () => abdeckung4Wochen(bedarfsprognose({
     weeks: Array.isArray(weeks) ? weeks : null, sd: sd || null, verf: verf || null, antraege: Array.isArray(antraege) ? antraege : null,
     schulungen: vwOk && vw && Array.isArray(vw.schulungen) ? vw.schulungen : null, maDokumente: vwOk && vw && Array.isArray(vw.maDokumente) ? vw.maDokumente : null,
     dokumentTypen: vwOk && vw && Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : null, qualis: Array.isArray(qualis) ? qualis : null, projekte: null, jetzt: new Date(), maFunktionen: (vw && vw.maFunktionen) || null,
-  }))), [abdeckung, weeks, sd, verf, antraege, qualis, vw, medTakt, vwOk]);
+  }))), [abdeckung, weeks, sd, verf, antraege, qualis, vw, medTakt, daTakt, vwOk]);
   const spaeter = useNachDemZeichnen(quelle);   // après le premier dessin du Wochenplan (R3.4 : la prévision ne retarde pas la grille)
   const wert = abdeckung !== undefined ? abdeckung : spaeter;
   const daten = useMemo(() => ({
     abdeckung: wert === NOCH_IN_RECHNUNG ? null : wert,
     oeffnen: typeof waehlen === "function" ? (w) => { const i = (weeks || []).findIndex((x) => { const m = montagIso(x); return kwVon(m) === w.kw && (!w.isoJahr || isoJahrVon(m) === Number(w.isoJahr)); }); if (i >= 0) waehlen(i); } : null,
   }), [wert, waehlen, weeks]);
-  return <ZwillingBefund an rechne={einsatzRuhigAn() ? abdeckungKurz : chiffresEinsatzAn() ? abdeckungVoll : abdeckungBefund} daten={daten} bereit={wert !== NOCH_IN_RECHNUNG} ueber="Zwilling · Abdeckung der nächsten Wochen" anker="zwilling.plan-abdeckung" />;
+  return <ZwillingBefund an rechne={einsatzRuhigAn() ? KURZ_M : chiffresEinsatzAn() ? VOLL_M : BEFUND_M} daten={daten} bereit={wert !== NOCH_IN_RECHNUNG} ueber="Zwilling · Abdeckung der nächsten Wochen" anker="zwilling.plan-abdeckung" />;
 }
 // ------------------------------------------------------------------------------------------------
 //  plan et cockpit — « Ersatz nach Wirkung gereiht » : le panneau du serveur (HF3, ErsatzNachWirkung.jsx, identique)
