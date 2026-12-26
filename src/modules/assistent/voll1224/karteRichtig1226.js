@@ -7,6 +7,9 @@ const DATUM = "(\\d{1,2}\\.\\s?(?:\\d{1,2}\\.(?:\\d{2,4})?|(?:januar|februar|mä
 const R = (s) => new RegExp(s.replace(/ /gu, "\\s+"), "iu");
 const gross = (s) => { const t = txt(s); return t ? t[0].toUpperCase() + t.slice(1) : t; };
 const ohnePunkt = (s) => txt(s).replace(/[\s.!]+$/u, "");
+/** Das Büro fordert Material : die Aufgabe geht an die Materialwirtschaft (das Formular des Antrags lebt in der App der Mitarbeiter). */
+const MATERIAL = (was, ort = "") => `Weise der Materialwirtschaft eine Aufgabe zu: ${gross(was)} ${ort ? `für ${ort} ` : ""}bereitstellen, bis heute`;
+const ortWort = (s) => (/(?:^|\s)in\s+(\p{Lu}\p{L}{3,})/u.exec(s) || [])[1] || "";
 const FUNKTION = { bup: "BÜP", "büp": "BÜP", sas: "SAS", sa: "SA", si: "SI", sipo: "SiPo", hiba: "HiBa" };
 const ABT = [[/^fuhrpa/iu, "den Fuhrpark"], [/^(?:material|lager|einkauf)/iu, "das Material"], [/^verwaltung/iu, "die Verwaltung"], [/^lohn/iu, "die Lohnbuchhaltung"], [/^qm/iu, "das QM"], [/^einsatzleitung/iu, "die Einsatzleitung"]];
 const abt = (w) => (ABT.find(([re]) => re.test(w)) || [])[1];
@@ -15,7 +18,7 @@ const abt = (w) => (ABT.find(([re]) => re.test(w)) || [])[1];
 const BUERO = [
   // « Modellingen Montag: Kommando zurück, alle sollen antreten »
   (s) => { const m = R("^([^:]{3,60}): kommando zurück").exec(s); return m ? `${m[1]} findet doch statt` : null; },
-  (s) => (R("(?:strg|ctrl|steuerung) ?\\+? ?z(?!\\p{L})").test(s) && /plan/iu.test(s) ? "Mach den letzten Planeintrag rückgängig" : null),
+  (s) => (R("(?:strg|ctrl|steuerung)\\s*\\+?\\s*z(?!\\p{L})").test(s) && /plan/iu.test(s) ? "Mach die letzte Änderung rückgängig" : null),
   // « ob es Silvester am Gbf stürmt » ist das Wetter
   (s) => { const m = R("(?:^|\\s)ob es (.{3,60}?) (?:stürmt|regnet|schneit|friert|gewittert|glatt (?:ist|wird)|stürmisch (?:ist|wird))").exec(s); return m ? `Wetter ${m[1]}?` : null; },
   // Fahrt ganz weg
@@ -31,10 +34,13 @@ const BUERO = [
   // Funktion dazu
   (s, w) => { const m = w.P && !w.O && !R(`(?:^|\\s)(?:am )?${TAG}`).test(s) && R("(?:zusätzlich|zusatzlich|auch noch) (sas|sa|si|büp|bup|sipo|hiba)(?!\\p{L})").exec(s); return m ? `Gib ${w.P} zusätzlich die Funktion ${FUNKTION[m[1].toLowerCase()]}` : null; },
   // unlesbares Bild : noch einmal schicken
-  (s, w) => { const m = w.P && R("(?:foto|scan|bild|kopie)(?!\\p{L}).*(?:abgeschnitten|unscharf|verwackelt|unleserlich|halb drauf|zu dunkel)").test(s) && /(bescheinigung|attest|krankenschein|ausweis|führerschein|(?:sipo|stapler|erste-hilfe)-?\s?schein|zeugnis|vertrag)/iu.exec(s); return m ? `Fordere ${gross(m[1])} von ${w.P} neu an, das Bild ist nicht lesbar` : null; },
+  (s, w) => { const m = w.P && !R("neu anfordern|neu schicken|noch einmal an").test(s) && R("(?:foto|scan|bild|kopie)(?!\\p{L}).*(?:abgeschnitten|unscharf|verwackelt|unleserlich|halb drauf|zu dunkel)").test(s) && /(bescheinigung|attest|krankenschein|ausweis|führerschein|(?:sipo|stapler|erste-hilfe)-?\s?schein|zeugnis|vertrag)/iu.exec(s); return m ? `Fordere ${gross(m[1])} von ${w.P} neu an, das Bild ist nicht lesbar` : null; },
   (s, w) => (w.P && R("(?:neu\\p{L}*|neich\\p{L}*|anderes|frisches) (?:kennwort|passwort)").test(s) && !/\?/u.test(s) ? `Neues Passwort für ${w.P}` : null),
   // die Maßnahme hilft nicht
   (s) => { const m = R("^(?:die )?maßnahme (?:in |am |an )?(.{3,40}?) (?:nicht helfen|hilft nicht|hat nicht geholfen|bringt nichts)").exec(s); return m ? `Maßnahme ${m[1]} hat nichts gebracht` : null; },
+  // Tausch noch einmal prüfen, Variante merken
+  (s, w) => (w.P && R("(?:tausch|urlaub|antrag) (?:noch\\s*(?:ein)?mal |neu )(?:prüfen|anschauen|ansehen|aufmachen)").test(s) ? `Nimm die Entscheidung zum ${gross(/tausch|urlaub|antrag/iu.exec(s)[0])} von ${w.P} zurück` : null),
+  (s) => { const m = R("^das (?:hier )?(?:speichern|merken|sichern) für projekt ((?:übung )?\\p{L}+)").exec(s); return m ? `Speichere die Variante für Projekt ${m[1]}` : null; },
   // eine Abteilung erinnern
   (s) => { const m = R("^(fuhrpa\\p{L}*|verwaltung|lohn\\p{L}*|material\\p{L}*|lager|qm|einsatzleitung) erinnern:? (.{4,})$").exec(s); return m ? `Erinnere ${abt(m[1])}: ${ohnePunkt(m[2])}` : null; },
   (s) => { const m = R("(einkauf|lager|material\\p{L}*|fuhrpark|verwaltung|qm|lohnbuchhaltung)(?!\\p{L}), (.{3,60}?), (?:ping|stups|stoß)\\p{L}* .*an[.!]*$").exec(s); return m ? `Erinnere ${abt(m[1])}: ${ohnePunkt(m[2])}` : null; },
@@ -43,16 +49,17 @@ const BUERO = [
   (s) => { const m = R(`^(.{4,60}?) ziehen wir vor,? .*?(${TAG}) fällig`).exec(s); return m ? `Verschieb die Aufgabe ${m[1]} auf ${m[2]}` : null; },
   (s) => { const m = R("schwarz auf weiß").test(s) && /liefer/iu.test(s) && /(Kunde\s+\p{L}+)/u.exec(s); return m || (R("schwarz auf weiß").test(s) && R("was wir .*liefern").test(s)) ? `Druck den Lieferschein${m ? ` für ${m[1]}` : ""}` : null; },
   // Material für die Baustelle
-  (s) => { const m = R("^wir brauchen (?:dringend |unbedingt )?(.{3,40}?),? (?:bitte )?frag (?:die|das|den|sie) an[.!]*$").exec(s); return m && !/leute|personal|mann|kräfte|helfer|sipo|büp/iu.test(m[1]) ? `Fordere ${m[1]} an` : null; },
-  (s, w) => { const m = R("^sag (?:im|dem|bitte im) lager,? .*?(?:braucht|brauchen) (?:noch )?(.{3,60})$").exec(s); return m ? `Fordere ${ohnePunkt(m[1])}${w.O ? ` für ${w.O}` : ""} an` : null; },
+  (s) => { const m = R("^wir brauchen (?:dringend |unbedingt )?(.{3,40}?),? (?:bitte )?frag (?:die|das|den|sie) an[.!]*$").exec(s); return m && !/leute|personal|mann|kräfte|helfer|sipo|büp/iu.test(m[1]) ? MATERIAL(m[1]) : null; },
+  (s, w) => { const m = R("^sag (?:im|dem|bitte im) lager,? .*?(?:braucht|brauchen) (?:noch )?(.{3,60})$").exec(s); return m ? MATERIAL(ohnePunkt(m[1]), w.O || ortWort(s)) : null; },
+  (s, w) => { const m = R("^uns (?:fehlen|fehlt) (?:hier )?(?:(?:in|am|im|auf) (?:der |dem )?\\p{L}+ )?(.{3,40}?),? (?:bitte )?frag (?:die|das|den|sie|welche) an[.!]*$").exec(s); return m && !/leute|personal|mann|kräfte|helfer|sipo|büp/iu.test(m[1]) ? MATERIAL(m[1], w.O || ortWort(s)) : null; },
   // mehr Leute
   (s) => { const m = R(`^frag (?:bitte )?(?:für |am )?(${TAG}) (?:zusätzliche|mehr|noch) (?:leute|personal|kräfte) an`).exec(s); return m ? `Mehr Personal anfragen, ${m[1]}` : null; },
   // raus aus dem Plan
   (s, w) => { const m = w.P && R("(?:abgemeldet|abgesagt)").test(s) && R("(?:trag|nimm) .*(?:aus|raus)(?!\\p{L})").test(s) && R(`(?:für|am) (${TAG})`).exec(s); return m ? `Nimm ${w.P} am ${m[1]} aus dem Plan` : null; },
   // Baustelle zum Projekt
-  (s, w) => { const m = w.O && (R("beim projekt ((?:übung )?\\p{L}+) dabei").exec(s) || R("^projekt ((?:übung )?\\p{L}+?) neue?r? (?:ort|baustelle)").exec(s)); return m ? `Projekt ${m[1]}: Baustelle ${w.O}` : null; },
+  (s, w) => { const m = w.O && (R("beim projekt ((?:übung )?\\p{L}+) dabei").exec(s) || R("^projekt ((?:übung )?\\p{L}+?) neue?r? (?:ort|baustelle)").exec(s)); return m ? `Ordne die Baustelle ${w.O} dem Projekt ${m[1]} zu` : null; },
   // die Leute im Haus
-  (s) => { const m = !/notiz|vermerk|notier/iu.test(s) && R("^(?:schreib|sag)\\p{L}* (?:de |den |an )?(?:burschn |leuten |bewohnern |männern |jungs )?(?:(?:vo|von|in) )?(?:da |der |dem )?((?:wohnung|pension) \\p{L}+)[:,]? (?:dass? )?(.{4,})$").exec(s); return m ? `Schreib den Bewohnern von ${gross(m[1])}: ${gross(ohnePunkt(m[2]))}` : null; },
+  (s) => { const m = !/notiz|vermerk|notier|\sab[.!]*$/iu.test(s) && R("^(?:schreib|sag)\\p{L}* (?:de |den |an )?(?:burschn |leuten |bewohnern |männern |jungs )?(?:(?:vo|von|in) )?(?:da |der |dem )?((?:wohnung|pension) \\p{L}+)[:,]? (?:dass? )?(.{4,})$").exec(s); return m ? `Schreib den Bewohnern von ${gross(m[1])}: ${gross(ohnePunkt(m[2]))}` : null; },
 ];
 const SACHE = "funkgerät|(?:absperr)?gitter|handlampe|lampe|rottenwarngerät|warnwesten?|helm|bake|zange|schlüssel|zaun|signalhorn";
 /** Die Zeilen der App des Mitarbeiters. */
@@ -61,6 +68,16 @@ const LEUTE = [
   (s) => (R("(?:schicht )?(?:wechseln|tauschen|tausch) (?:ist |is )?(?:okay|ok|passt|geht klar) (?:für |bei )?mi(?:ch|r)").test(s) ? "Ja, ich nehme den Tausch an" : null),
   (s) => { const m = R("nicht wieder ?gefunden|nicht mehr gefunden|fehlt (?:beim|nach dem|seit dem) abbau|spurlos weg").test(s) && new RegExp(`(?:^|\\s)(${SACHE})(?!\\p{L})`, "iu").exec(s); return m ? `${gross(m[1])} verloren gegangen` : null; },
 ];
+
+const PSA = "helme?|(?:warn|schutz)?westen?|(?:winter|warn|regen|softshell)?jacken?|(?:sicherheits|arbeits)?schuhe?|stiefel|(?:schutz|arbeits)?handschuhe?|schutzbrillen?|brillen?|gehörschutz(?:stöpsel)?|kinnriemen|(?:fleece|winter)?mützen?|warnhosen?|arbeitshosen?";
+/** « Bestand Helm: 12 » bei der Chefin (Verwaltung und Material haben je ihren eigenen Bestand) : Lager und Schutzausrüstung werden getrennt geführt, der Satz sagt nicht welche. → { kopf, … } mit zwei Knöpfen, oder null. */
+export function lagerOderSchutz(roh) {
+  const s = txt(roh).replace(/\s+/gu, " "); if (s.length < 8 || s.length > 90 || /\?|schutzausrüstung|\bpsa\b|⇢|verteil|ausgeb|gib|bekam|bekommt/iu.test(s)) return null; const x = new RegExp(`(?:^|[^\\p{L}])(${PSA})(?!\\p{L})`, "iu").exec(s); if (!x) return null; const n = [...s.matchAll(/(?:^|\s)(\d{1,4})(?=$|[\s.!])/gu)], was = gross(x[1]);
+  const zwei = (a, b, kopf) => ({ kopf, mehr: ["Beide werden getrennt geführt."], chips: [{ text: "Schutzausrüstung", frage: b }, { text: "Lager", frage: a }] });
+  if (/lager/iu.test(s)) return n.length === 1 && /bestand/iu.test(s) ? { satz: `Bestand von ${was} auf ${n[0][1]}` } : null;
+  if (n.length === 1 && R("(?:bestand|setz\\p{L}* (?:den bestand|die|den)? ?.*auf)(?!\\p{L})").test(s)) return zwei(`⇢g:mm_bestand Bestand von ${was} auf ${n[0][1]}`, `⇢g:psa_bestand Setz den Bestand von ${was} auf ${n[0][1]}`, `${was}: ${n[0][1]} Stück. Welcher Bestand, Schutzausrüstung oder Lager?`);
+  return null;
+}
 
 /** Der Auftrag in der Form seiner Karte, oder `null`. */
 export function karteRichtig(roh, { welt = null, drole = null } = {}) {
