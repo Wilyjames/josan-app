@@ -15,7 +15,7 @@ describe("« Was ist am Freitag? »", () => {
   });
   it("die Antwort zählt die Schichten des Tages, nennt die Baustellen, die Löcher und die Abwesenden ; kein Grund", () => {
     const w = welt(), a = fragenStellen(schriftlich("Was ist morgen?", null, "einsatzleiter"), K("einsatzleiter"), w).antwort, t = JSON.stringify(a);
-    expect(a.gemessen).not.toBe(false); expect(a.kopf).toMatch(/^Donnerstag, 17\.12\.2026: (\d+ Schicht(en)? auf \d+ Baustellen?|Keine Schicht ist geplant)\. (\d+|Kein) Posten (ist|sind) ohne Person/); expect(t).not.toMatch(/krank|urlaub/i);
+    expect(a.gemessen).not.toBe(false); expect(a.kopf).toMatch(/^Donnerstag, 17\.12\.2026: (\d+ Schicht(en)? auf \d+ Baustellen?|Keine Schicht ist geplant)\. (?:.+ Uhr\. )?(\d+|Kein) Posten (ist|sind) ohne Person/); expect(t).not.toMatch(/krank|urlaub/i);
     expect(a.grenze).toMatch(/alles bereit/);
   });
   it("ohne Wochenplan für den Tag : das wird gesagt, keine Null", () => {

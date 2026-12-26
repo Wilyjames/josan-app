@@ -2,7 +2,7 @@
 // Eine Zeile je Auftrag : seine Karte, was getan wird, womit, und welche Werte sie braucht. {wer} muss gesagt sein ; [, {wann}] kommt dazu, wenn es gesagt ist.
 // Der Füller liest die Werte aus jeder Wendung (werteImSatz1225.js) und sagt den Auftrag so, wie die Karte ihn liest. Was fehlt, fragt die Karte. Neu ist ein Auftrag mit EINER Zeile, nie mit einer Liste von Sätzen. PUR : hier wird nichts geschrieben.
 import { gebrochen } from "../fest1225.js"; import { frageMitten } from "../../../lib/assistent/frageMitten1225.js";
-import { txt, klein, orteIm, alsMuster } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { MA_TAFEL, TEAMLEITER_TAFEL, dazuMa } from "./auftragTafelMa1225.js"; import { mundart } from "./maMundart1225.js"; import { hausTafel, dazuHaus, hausProfil, kurzGefragt } from "./auftragTafelHaus1225.js"; import { hausDeutsch } from "./hausDeutsch1225.js"; import { stammBitte } from "./auftragTafelStamm1225.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js";
+import { txt, klein, orteIm, alsMuster } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { MA_TAFEL, TEAMLEITER_TAFEL, dazuMa } from "./auftragTafelMa1225.js"; import { mundart } from "./maMundart1225.js"; import { hausTafel, dazuHaus, hausProfil, kurzGefragt } from "./auftragTafelHaus1225.js"; import { hausDeutsch } from "./hausDeutsch1225.js"; import { hausFrei } from "./hausFrei1226.js"; import { nichtsVerloren } from "./nichtsVerloren1226.js"; import { stammBitte } from "./auftragTafelStamm1225.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js";
 
 const W = (l) => new RegExp(`(?:^|[^\\p{L}])(?:${l})(?!\\p{L})`, "iu");
 /** Was getan wird. */
@@ -50,7 +50,7 @@ export const TAFEL = Object.freeze([
   ["fz_termin_weg", W("absag\\p{L}*|sag\\p{L}*\\s+.*ab|streich\\p{L}*|stornier\\p{L}*|lösch\\p{L}*"), W("werkstatt-?\\p{L}*|termin\\p{L}*|ölwechsel|inspektion|tüv"), {}, "Sag den Werkstatt-Termin von {wagen} ab"],
   ["fm_termin", T.SCHIEB, W("werkstatt-?\\p{L}*|termin\\p{L}*|ölwechsel|inspektion|tüv"), { wenn: (w) => w.zuTag }, "Verschieb den Werkstatt-Termin von {wagen} auf {zuTag}[ um {uhr} Uhr]"],
   ["fz_tuev", T.EIN, W("tüv|hauptuntersuchung"), { nie: W("termin|kosten") }, "Trag den TÜV für {wagen} ein, gültig bis {bisTag}"],
-  ["termin", W("termin|werkstatt|bring\\p{L}*|muss\\s+in\\s+die"), W("werkstatt|ölwechsel|inspektion|reifen\\p{L}*|bremse\\p{L}*"), { nie: W("fertig|zurück|kaputt|aus\\s+der|immer\\s+noch|noch\\s+in|oder|bis|seit|wie\\s+lange") }, "Lege einen Werkstatt-Termin für {wagen} an {am}[ um {uhr} Uhr]", "Lege einen Werkstatt-Termin für {wagen} an"],
+  ["termin", W("termin|werkstatt|bring\\p{L}*|muss\\s+in\\s+die"), W("werkstatt|ölwechsel|inspektion|reifen\\p{L}*|bremse\\p{L}*"), { nie: W("fertig|zurück|kaputt|aus\\s+der|immer\\s+noch|noch\\s+in|bleibt|bleiben|oder|bis|seit|wie\\s+lange") }, "Lege einen Werkstatt-Termin für {wagen} an {am}[ um {uhr} Uhr]", "Lege einen Werkstatt-Termin für {wagen} an"],
   ["ke_km", T.EIN, W("kilometer(?:stand)?|km(?:-?stand)?|tacho\\p{L}*"), { wenn: (w) => /^\d{2,3}\.?\d{3}$/u.test(w.zahl) }, "Trag beim {wagen} den Kilometerstand {zahl} vom {tag} ein", "Trag beim {wagen} den Kilometerstand {zahl} von heute ein"],
   ["fg_dazu", W("setz\\p{L}*|pack\\p{L}*|trag\\p{L}*|nimm|mit(?:fahr\\p{L}*|nehm\\p{L}*)?|fährt|steck\\p{L}*"), W(`(?:beim?|zu|zum|mit)\\s+(?:de[mnr]\\s+)?\\p{L}+(?:\\s+\\p{L}+)?\\s+(?:ins?|im|mit)(?:\\s+(?:das|sein|ihr))?(?:\\s+(?:${AUTO}))?|ins?\\s+(?:das\\s+)?(?:${AUTO})\\s+(?:von|vom|zu)`), { wenn: (w) => w.wer2 && !w.wagen, nie: W("raus|weg|tausch\\p{L}*|nicht") }, "Setz {wer}[ {wann}] in das Auto von {wer2}"],
   ["fz_weg", T.WEG, W(AUTO), { nie: W("fahrgeld|spesen|karte|tankkarte"), wenn: (w) => !w.wer2 && !w.wagen2 && !/\bmitfahr|\bfahrgemeinschaft|\bfahrt\b|\btausch|\bnotiz/u.test(w.k) }, "Nimm {wer} den {wagen} weg", "Nimm {wer} das Auto weg"],
@@ -87,7 +87,7 @@ export const TAFEL = Object.freeze([
   ["urlaub_entscheiden", T.NEIN, W("urlaub\\p{L}*|frei|freie\\s+tage|antrag"), { nie: W("vorschuss|tank\\p{L}*|beleg\\p{L}*|fahrzeug\\p{L}*|wagen|auto|lohn\\p{L}*|freigabe") }, "Lehn den Urlaub von {wer}[ {wann}] ab[: {grund}]"],
   ["urlaub_entscheiden", T.JA, W("urlaub\\p{L}*|antrag"), { nie: W("vorschuss|nicht|kein\\p{L}*|tank\\p{L}*|vorbereit\\p{L}*") }, "Genehmige den Urlaub von {wer}[ {wann}]"],
   ["urlaub_eintragen", T.EIN, W("urlaub"), { nie: W("nicht|genehmig\\p{L}*"), wenn: (w) => !EIGENER.test(w.k) && /\b(?:bis|am)\b/u.test(w.wann) }, "Trag für {wer} Urlaub ein {wann}"],
-  ["person_entfernen", W("austritt|kündigt|gekündigt|hört\\s+.*auf|scheidet\\s+.*aus|letzter\\s+(?:arbeits)?tag|verlässt"), W("austritt|firma|auf|aus|gekündigt|kündigt|arbeitstag|letzter|uns"), { nie: W("wohnung|pension|haus|vertrag\\s+(?:mit|von)") }, "Entferne den Mitarbeiter {wer} zum {tag}", "Entferne den Mitarbeiter {wer}"],
+  ["person_entfernen", W("austritt|kündigt|gekündigt|hört\\s+.*auf|scheidet\\s+.*aus|letzter\\s+(?:arbeits)?tag|verlässt"), W("austritt|firma|auf|aus|gekündigt|kündigt|arbeitstag|letzter|uns"), { nie: W("um\\s+(?:halb\\s+)?(?:\\d|ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)\\p{L}*.*auf|wohnung|pension|haus|vertrag\\s+(?:mit|von)") }, "Entferne den Mitarbeiter {wer} zum {tag}", "Entferne den Mitarbeiter {wer}"],
   ["person_feld", T.ANDERS, W("(?:telefon|handy|mobil)(?:nummer)?|nummer"), {}, "Ändere die Telefonnummer von {wer} auf {tel}"],
   ["person_feld", T.ANDERS, W("e?-?mail\\p{L}*"), { nie: W("kunde\\p{L}*") }, "Ändere die E-Mail von {wer} auf {mail}"],
   ["funktion_aendern", T.WEG, W("funktion|schein"), { wenn: (w) => w.funktion }, "Nimm {wer} die Funktion {funktion} weg[: {grund}]"],
@@ -160,7 +160,20 @@ const KANN_ICH = /^(?:kann|könnte|darf)\s+(?:ich|einer|jemand|das|mich)\b|^(?:h
 /** Der Auftrag dieses Satzes, so gesagt, wie seine Karte ihn liest : { id, satz, w } ; `null` : keine Zeile passt ganz. */
 /** « … ist ja oder nein », « arbeit oder frei », « … oder wie », « auch wenn ich … » : gefragt, nicht aufgetragen (S1 25.12, Mitarbeiter). */
 const NUR_GEFRAGT = /(?:^|\s)(?:ja oder nein|oder frei|oder nicht|oder wie|oder was)\s*[?.!]*$|(?:^|\s)(?:wird|werden|zählt|zählen)\s.*\sauch wenn\s/iu;
-export function tafelSatz(roh, { welt = null, jetzt = new Date(), kontext = null, vorher = null } = {}) {
+/** A4 26.12 : « der Mietvertrag, bis wann können wir da noch kündigen », « wer hat den letzten Mangel aufgeschrieben » : das fragt, auch ohne Fragezeichen und mitten im Satz. */
+const FRAGT_NACH = /^(?:hammer|hamma|ham\s+wir|haben\s+wir|ist|is|sind|wurden?)\s.*\s(?:schon|bereits|scho|eigentlich)\s+(?:überwiesen|bezahlt|gezahlt|raus|abgegangen)\s*[?.!]*$|^(?:können|könnten|kann|könnt)\s+(?:wir|ich|man|mer)\s.*(?:loswerden|los\s+werden|abstoßen)\s*[?.!]*$|(?:bis\s+wann|ab\s+wann|wie\s+lange)\s+(?:könn|kann|müss|muss|darf|dürf)\p{L}*\s+(?:wir|ich|man|der|die|das|da)(?!\p{L})|(?:^|\s)wer\s+hat\s(?:.*\s)?(?:letzte[nrs]?|zuletzt)\s.*(?:aufgeschrieben|gemeldet|eingetragen|erfasst|gemacht)\s*[?.!]*$/iu;
+/** A4 26.12 : die Karte stimmt, und der Satz nennt auch alles, was gesagt wurde (nichtsVerloren1226.js). */
+export function tafelSatz(roh, o = {}) {
+  const r = tafelRoh(roh, o), drole = o.kontext && o.kontext.drole; if (!r || o.vorher || !(hausProfil(drole) || (["chefin", "master"].includes(drole) && /^(?:uk|fg)_/u.test(r.id)))) return r;
+  const satz = nichtsVerloren(r.id, r.satz, roh, { welt: o.welt, jetzt: o.jetzt || new Date() }); return satz === r.satz ? r : { ...r, satz };
+}
+function tafelRoh(roh, o = {}) {
+  if (FRAGT_NACH.test(String(roh || ""))) return null;
+  const alt = tafelZeile(roh, o), drole = o.kontext && o.kontext.drole; if (o.vorher || !(hausProfil(drole) || (!alt && ["chefin", "master"].includes(drole)))) return alt;
+  const f = hausFrei(roh, { welt: o.welt, jetzt: o.jetzt || new Date(), drole }); return !f || (alt && alt.id.split("|").some((id) => gleicheKarte(id, f.id))) ? alt : { id: f.id, satz: f.satz, w: werteImSatz(f.satz, { welt: o.welt, jetzt: o.jetzt || new Date() }) };   // A4 26.12 : frei gesagt, als Frage, mit « mo » oder nur dem Nachnamen (hausFrei1226.js) ; hat die Tafel dieselbe Karte, gilt ihr Satz
+}
+const VERWANDT = [["fg_spaet", "fg_verspaetung"], ["pj_daten", "pj_feld", "po_laufzeit"], ["uk_buchen", "uk_einzug"], ["auftrag_projekt", "pj_baustelle"]], gleicheKarte = (a, b) => a === b || VERWANDT.some((l) => l.includes(a) && l.includes(b));
+function tafelZeile(roh, { welt = null, jetzt = new Date(), kontext = null, vorher = null } = {}) {
   if (NUR_GEFRAGT.test(String(roh || ""))) return null;
   const drole = kontext && kontext.drole, M = !drole && kontext && welt && welt.ma; if (!drole && !M) return null;
   if (M) welt = { ...welt, data: { ...(welt.data || {}), weeks: (welt.data && welt.data.weeks) || M.weeks || [], stammdaten: { ...((welt.data && welt.data.stammdaten) || {}), mitarbeiter: Array.isArray(M.stamm) ? M.stamm : [] } } };

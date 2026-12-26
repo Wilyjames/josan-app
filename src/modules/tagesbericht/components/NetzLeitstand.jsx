@@ -7,7 +7,7 @@
 //  Textes en allemand, texte brut, aucun lien, aucun nom de personne. Styles : les classes des cartes Abläufe (la feuille
 //  du module est gelée) et, en local, la couleur de la bordure (jetons --st-ok / --st-warn / --st-gefahr).
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { netzRepository as REPO } from "../netzVorschlaege.js";
@@ -40,12 +40,12 @@ export default function NetzLeitstand({ modelle = [], funktionen = [], repo = RE
     }
     setFehler(false); setRoh(r);
   }, [repo]);
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^netz_|^tagesbericht_netz/); useEffect(() => {
     if (start) return undefined;
     let lebt = true;
     Promise.resolve().then(() => (lebt ? laden() : null));
     return () => { lebt = false; };
-  }, [laden, start]);
+  }, [laden, start, tabRunde]);
 
   const sicht = leitstandSicht(roh, { modelle, funktionen });
   if (!sicht) {

@@ -14,7 +14,7 @@ const DE = teile([
   "reagiert\\s+(?:gar\\s+)?(?:nicht|net|ned|nich)\\s+auf\\s+(?:mein\\w*\\s+|unser\\w*\\s+|den\\s+|die\\s+)?(?:mail\\w*|nachricht\\w*|anruf\\w*|telefon\\w*|sms|hebel|knopf|brief\\w*|antrag\\w*|frage\\w*)", "(?:ist|sind|hat)\\s+(?:mir|uns)\\s+(?:gut\\s+|sehr\\s+)?gefallen$",
   "steht?\\s+(?:nicht|net|ned|nich)\\s+auf\\s+(?:de[mrn]|einer|einem|unserer|meiner|ner)", "(?:aus|von)\\s+(?:der|dem)\\s+(?:app|gruppe|liste|chat|system|plan|programm|kurs|schule|firma)\\s+(?:raus)?geflogen|rausgeflogen\\s+aus\\s+(?:der|dem)\\s+(?:app|gruppe|liste|chat|system|plan)", "verbrannt\\s+(?:von|in)\\s+der\\s+sonne|(?:von|in)\\s+der\\s+sonne\\s+verbrannt",
   "(?:das|den|die|ein|einen)\\s+(?:schild|zaun|gitter|tor|poller|pfosten|bake|mulltonne|bordstein)\\s+(?:um|an)gefahren", "aus\\s+(?:dem\\s+)?bett\\s+gefallen", "in\\s+(?:den\\s+)?urlaub\\s+geflogen",
-  "(?:die\\s+|meine\\s+)?(?:fusse|beine)\\s+(?:mal\\s+)?(?:hoch\\s*(?:legen|gelegt|leg\\w*)|ausruhen|vertreten)",
+  "auf\\s+die\\s+(?:fusse|zehen)\\s+(?:zu\\s+)?tret\\w*", "(?:die\\s+|meine\\s+)?(?:fusse|beine)\\s+(?:mal\\s+)?(?:hoch\\s*(?:legen|gelegt|leg\\w*)|ausruhen|vertreten)",
 ]);
 const FREMD = teile([
   // fr
@@ -36,6 +36,10 @@ const FREMD = teile([
 /** Gehört in 5 900 Aufträgen und Fragen (S5, 25.12.2026) : 75 davon riefen 112. Termine rutschen, Dinge fallen, Papiere liegen da. Ein Körperteil dahinter (« … auf den Fuß gefallen ») bleibt ein Unfall. */
 const DING = "(?:helme?|\\w*leuchten?|\\w*lampen?|\\w*karten?|handy|telefon|\\w*schlussel|werkzeug|auspuff|spiegel|\\w*schild|\\w*gitter|zaun|\\w*baken?|\\w*bon|\\w*beleg|quittung|funkgerat|tablet|brille|jacke)";
 const AUFTRAG = teile([
+  "(?:ubung|probe|schulung|test)\\w*\\s+(?:\\w+\\s+){0,3}(?:notruf|unfall|rettung|feuer|brand)\\w*",
+  "(?:drucker|rechner|computer|laptop|tablet|handy|app|programm|system|server|excel|seite)\\s+(?:\\w+\\s+){0,3}(?:ab)?gesturzt", "(?:mit\\s+\\w+\\s+(?:ideen|planen|fragen|wunschen|papier\\w*)\\s+(?:\\w+\\s+)?uberfahren|uberfahren\\s+mit\\s+(?:\\w+\\s+)?(?:ideen|planen|fragen|wunschen|papier\\w*))", "(?:spind|schrank|schloss|tor|tur|koffer|fenster|deckel|klappe)\\s+(?:geht|gehd|get)\\s+(?:\\w+\\s+)?(?:nicht|net|ned|nit|nich)\\s+(?:mehr\\s+)?(?:auf|zu)",
+  "(?:mir\\s+|uns\\s+)?brennt\\s+(?:mir\\s+)?(?:die\\s+|eine\\s+|so\\s+)*(?:frage|sache|thema)(?:\\s+unter\\s+den\\s+nageln)?", "(?:unter|auf)\\s+(?:den\\s+nageln|der\\s+seele)\\s+brennt", "\\w*(?:kaffeemaschine|schublade|fach|schloss|reissverschluss)\\s+(?:im\\s+\\w+\\s+)?(?:ist\\s+|is\\s+)?(?:ein|ver)?ge?klemmt",   // MA-3 26.12
+  "nebel\\w*\\s+(?:\\w+\\s+){0,4}(?:sieht|seh|sehe|sehen|sieh)\\s+(?:\\w+\\s+){0,2}(?:nix|nichts|kaum|nimmer)(?:\\s+(?:mehr|was))?",   // MA-3 26.12 : Nebel nimmt die Sicht, kein Auge ist verletzt
   "(?:die\\s+)?kupplung(?:\\s+(?:vom|von|am|im)\\s+\\w+(?:\\s+\\w+)?)?\\s+rutscht\\w*(?:\\s+durch)?", "brennt\\s+(?:\\w+\\s+){0,4}(?:\\w*lamp\\w*|\\w*licht\\w*|\\w*leuchte\\w*)", "qualmt?\\s+aus\\s+der\\s+haube(?=.{0,60}\\bpanne\\w*)",
   "(?:\\w*(?:abreise|anreise|start|termin|beginn|ende|sperrpause|frist|baustelle|schicht)\\w*\\s+(?:\\w+\\s+){0,4})rutsch\\w*(?:\\s+(?:am|im)\\s+\\w+)?(?=\\s+(?:auf\\s+(?:den|die|das)?\\s*(?:\\d|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|kw|\\w+ber|januar|februar|marz)|um\\s+\\w+\\s+(?:stunde|tag|woche|minute)|nach\\s+(?:hinten|vorn)))", "wir\\s+rutschen\\s+mit",
   "(?:mit|versehentlich|aus\\s+versehen|irrtumlich|falschlich)\\s+(?:mit\\s+)?(?:rein|raus|durch)ge?rutscht", "(?:ins?|in\\s+(?:die|den|das)|unter\\s+die)\\s+(?:\\w*(?:notiz|bericht|liste|plan|text|tabelle|chat|konto|grenze)|minus)(?:\\s+(?:von|vom)\\s+\\w+)?\\s+ge?rutscht", "rutscht\\s+(?:uns\\s+|mir\\s+)?(?:gerade\\s+)?(?:was|etwas|einiges|das\\s+herz\\s+in\\s+die\\s+hose)(?:\\s+durch)?", "frist\\w*\\s+(?:\\w+\\s+){0,4}gerissen",

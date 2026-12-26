@@ -22,7 +22,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 // MA-13 · 09.11.2026 : le MÊME rendu de message que les autres fils de Team MA (*gras*, liens courts, pli des longs)
 import NachrichtText from "../../maTeamB1/NachrichtText.jsx";
 import { teamZitatVon, zitateEinmischen } from "../teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message précis
-import { zuZitat } from "../msgZitat.js"; import { lesbar } from "../../wilyChat1225/post.js";
+import { zuZitat } from "../msgZitat.js"; import { lesbar } from "../../wilyChat1225/post.js"; import { andereImZaehler } from "../../wilyChat1225/empfaenger.js";
 import { alleProfilRepository } from "../alleProfil.js";   // HOTFIX 10.11 : le nom et la photo du groupe dans l'en-tête du fil, comme dans la liste
 import { teamNamen, nameFuer } from "../../dispoteam/komm/teamNamen.js";
 import NachrichtFeld from "../../maTeamB1/NachrichtFeld.jsx"; import WaEmoji from "./WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
@@ -87,6 +87,10 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   }, [server, uebernehmen, zitateLaden, stehen]);
 
   const wartend = useWartende(kanalWarten, laden).filter((e) => e.art === "alle");
+  // 26.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : même porte que la saisie, avec l'attente ; un id par texte (deux « Ja » = une ligne). Avant le Ja, la personne lit à combien cela part ; aucun nom d'autrui (`mitarbeiter: ""`)
+  const wilyRuf = useRef(null); useEffect(() => { wilyRuf.current = (n) => { let entw = null; onWily({ text: n.text, von: n.wer || "", am: n.am || n.ts || null, vorher: [], chat: titel, mitarbeiter: "", an: andereImZaehler(z.zaehler), senden: !z.darfSchreiben ? null : async (t) => {
+    entw = entwurfFuer(entw, alleKanalText(t)); const tuer = server === teamServer ? { ...server, alleSenden: (id, tx) => kanalWarten.sendenOderWarten({ id, art: "alle", text: tx, zitat: null, am: new Date().toISOString() }) } : server;
+    const r = await alleSendenSchritt({ server: tuer, zustand: z, text: t, id: entw.id }); if (r.gesendet) await laden().catch(() => {}); return r.gesendet === true; } }); }; });
   const senden = async () => {
     if (!z.darfSchreiben) { if (nurLesen && toast) toast(tt(MA_ANSICHT_SPERRWORT), "warn"); return; }
     const t = alleKanalText(txt);
@@ -148,7 +152,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   const blasen = useMemo(() => (!palette || !z.mitglied ? null : (
         nachrichten.length ? zitateEinmischen(nachrichten, karte).map((n, i, liste) => {
           const erste = i === 0 || liste[i - 1].wer !== n.wer || !!liste[i - 1].mein !== !!n.mein;
-          const zv = kannZitieren ? teamZitatVon(n) : null, wz = !!onWily && !nurLesen && lesbar(n, n.mein);   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : Wily fragen, nur für sich ; nichts wird für alle vorgeschlagen (senden : null)
+          const zv = kannZitieren ? teamZitatVon(n) : null, wz = !!onWily && !nurLesen && lesbar(n, n.mein);
           return (
             <div key={n.id} className={"mx-bm" + (n.mein ? " me" : "")} data-anker="alle-nachricht" data-id={n.id} data-m={n.id}>
               {!n.mein && erste && <span className="mx-who">{n.wer}{n.seite === "dispo" ? " · " + tt("Dispo") : ""}</span>}
@@ -162,7 +166,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
                 {zv && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === n.id ? "ja" : undefined} data-anker="alle-antworten"
                   onClick={(e) => { e.stopPropagation(); setZitat(zv); setGewaehlt(null); if (eingabe.current) eingabe.current.focus(); }}>{"↩ "}{tt("Antworten")}</button>}
                 {wz && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === n.id ? "ja" : undefined} data-anker="ma-team.wily-beauftragen"
-                  onClick={(e) => { e.stopPropagation(); setGewaehlt(null); onWily({ text: n.text, von: n.wer || "", am: n.am || n.ts || null, vorher: [], chat: titel, senden: null }); }}>{tt("Wily damit beauftragen")}</button>}
+                  onClick={(e) => { e.stopPropagation(); setGewaehlt(null); if (wilyRuf.current) wilyRuf.current(n); }}>{tt("Wily damit beauftragen")}</button>}
               </div>
             </div>);
         }) : <div className="mx-tempty" data-anker="alle-leer"><Ik d={P_ALLE} /><b>{tt("Noch keine Nachrichten")}</b>

@@ -10438,7 +10438,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.1",
    "gruppe": "D4.chat.alleKanal"
@@ -10450,7 +10450,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.1",
    "gruppe": "D4.chat.alleKanal"
@@ -10462,7 +10462,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.1",
    "gruppe": "D4.chat.alleKanal"
@@ -10474,7 +10474,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.alleKanal"
@@ -32022,7 +32022,7 @@
    "quelle": "D5",
    "id": "D5.S.selbst.lohnStufe1",
    "was": "Selbstständigkeit: Lohn immer Stufe 1 (im Client nur als Text, kein Bereich lohn wählbar).",
-   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:138",
+   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:139",
    "art": "stufe",
    "standard": 1,
    "paie": true,
@@ -41344,6 +41344,7 @@
   {
    "id": "inventur",
    "dateien": [
+    "src/lib/assistent/alltagWeg1226.js",
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",
@@ -41654,7 +41655,9 @@
     "src/lib/assistent/diktatWorte1225.js",
     "src/lib/assistent/gesprochenMehr.js",
     "src/lib/assistent/gesprochenSieben1224.js",
+    "src/lib/assistent/maFrageNeu1226.js",
     "src/lib/assistent/regeln/rest.js",
+    "src/lib/assistent/regeln/sprache.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/woerterbuch1224.js",
@@ -41669,6 +41672,7 @@
     "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/freiFuhr1225.js",
     "src/modules/assistent/voll1224/fuhrWort1225.js",
+    "src/modules/assistent/voll1224/gefahr1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",

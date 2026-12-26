@@ -12,3 +12,4 @@
 - **Mitarbeiter** : rien ne change dans son chat.
 
 **Essais** : `src/modules/wilyTeam1224/__tests__/wily-alles-1226.test.jsx` ; dans l'app construite, 434 ordres depuis Team : `scripts/wily-team-1226/`.
+- **26.12., au téléphone** : tant que la carte « Ersatzplan für … » est là, le fil remonte plus haut : « Ja, rückgängig machen » restait caché dessous. Essai : `scripts/wily-team-1226/ersatzplan-frei.mjs` ; clé éteinte : `scripts/wily-team-1226/aus.mjs`.

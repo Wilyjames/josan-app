@@ -4,7 +4,7 @@
 //  Lecture seule (RLS : sonder.ln_mail_senden). Posé dans DokumentAnsicht (accord M9 04.12), LN seuls (istVersandLn) :
 //    <LnVersandBadge dok={dok} freigegeben={istFreigegeben(dok)} />
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { lnMailAn } from "./lnVersandDaten.js";
 import { lnVersandStatus, istVersandLn } from "./lnVersandStatus.js";
@@ -16,7 +16,7 @@ export default function LnVersandBadge({ dok, freigegeben = false }) {
   const an = lnMailAn() && istVersandLn(dok);
   const [zeilen, setZeilen] = useState(null);
   const id = dok && dok.id;
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^ln_mail_eingang$|^leistungsnachweise$/); useEffect(() => {
     if (!an || !id) return undefined;
     let lebt = true;
     (async () => {
@@ -30,7 +30,7 @@ export default function LnVersandBadge({ dok, freigegeben = false }) {
       } catch { if (lebt) setZeilen({ versand: [], eingang: [] }); }
     })();
     return () => { lebt = false; };
-  }, [an, id]);
+  }, [an, id, tabRunde]);
   if (!an || !id || !zeilen) return null;
   const s = lnVersandStatus({ version: Number(dok.version) || 1, freigegeben, ...zeilen });
   return <span className={`lnv-chip ${KLASSE[s.art] || ""}`} style={STIL} data-anker="ln.versand-badge" title={tt(s.text)}>{tt(s.text)}</span>;

@@ -656,7 +656,7 @@
    "titel_de": "Einplanung über Wily",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:116",
+    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:121",
     "beleg": "src/legacy/App.jsx:5989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -2667,12 +2667,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -2761,12 +2761,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -3077,12 +3077,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -3247,7 +3247,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
@@ -3351,12 +3351,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanSendenZeile — src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:73",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3492,12 +3492,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -4210,8 +4210,8 @@
    "titel_de": "Fil « Alle Mitarbeiter »",
    "ereignis": {
     "art": "system",
-    "was": "chargement · « Als gelesen markieren » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:807",
+    "was": "chargement · « Als gelesen markieren » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:812",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -4219,42 +4219,42 @@
      "geste": "dispoteam.alleGelesen",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:807"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:812"
     },
     {
      "geste": "dispoteam.alleSenden",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Alle Mitarbeiter)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:853"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:858"
     },
     {
      "geste": "dispoteam.alleGratulieren",
      "profil": "einsatzleiter",
      "ecran": "Team › Alle Mitarbeiter › GeburtstagKarte (src/modules/chat/components/GeburtstagKarte.jsx:11)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:825"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:830"
     },
     {
      "geste": "dispoteam.alleReagieren",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:898"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:903"
     },
     {
      "geste": "dispoteam.alleErledigt",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:983"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:988"
     },
     {
      "geste": "dispoteam.alleNachrichtLoeschen",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:908"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:913"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : rpc:team_alle_zurueckziehen (teamServer.alleZurueckziehen) (aucun signal hors écran)",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:908",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:913",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -4275,7 +4275,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Archivieren » — Team › Anfragen › Detail (AnfrageDetail) src/modules/dispoteam/komm/AnfragenTeam.jsx:49",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1141",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1146",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -4283,13 +4283,13 @@
      "geste": "dispoteam.postfachArchivieren",
      "profil": "einsatzleiter",
      "ecran": "Team › Anfragen › Detail (AnfrageDetail) src/modules/dispoteam/komm/AnfragenTeam.jsx:49",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1141"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1146"
     },
     {
      "geste": "dispoteam.anforderungenErinnern",
      "profil": "einsatzleiter",
      "ecran": "Team › Anforderungen (AnforderungenPanel) src/modules/dispoteam/komm/KommRubriken.jsx:321",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1166"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1171"
     },
     {
      "geste": "dispoteam.aufgabeUebernehmen",
@@ -4321,7 +4321,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Anheften » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:977",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:982",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -4329,12 +4329,12 @@
      "geste": "dispoteam.nachrichtAnheften",
      "profil": "teamleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:977"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:982"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : rpc:dispo_gruppe_anheften (aucun signal hors écran)",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:977",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:982",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -4354,7 +4354,7 @@
    "titel_de": "Erhaltene Aufgabe erledigen",
    "ereignis": {
     "art": "system",
-    "was": "chargement · « Als gelesen markieren » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+    "was": "chargement · « Als gelesen markieren » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
     "beleg": "src/modules/dispoteam/components/DispoTeamPanel.jsx:371",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -4397,7 +4397,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Senden » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:871",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:876",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -4405,7 +4405,7 @@
      "geste": "dispoteam.aufgabeGeben",
      "profil": "teamleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:871"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:876"
     }
    ],
    "endSignal": {
@@ -4430,28 +4430,28 @@
    "titel_de": "Chats ordnen (persönlich)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Chat archivieren » — Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1044",
+    "was": "clic · « Chat archivieren » — Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1049",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "dispoteam.chatArchivieren",
      "profil": "einsatzleiter",
-     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1044"
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1049"
     },
     {
      "geste": "dispoteam.chatMerken",
      "profil": "einsatzleiter",
-     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1049"
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1054"
     },
     {
      "geste": "dispoteam.dmStummSchalten",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Kopfmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:974"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:979"
     },
     {
      "geste": "dispoteam.nachrichtMarkieren",
@@ -4462,20 +4462,20 @@
     {
      "geste": "dispoteam.baustellenChatGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1020"
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1083",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1025"
     },
     {
      "geste": "dispoteam.mitteilungGelesen",
      "profil": "einsatzleiter",
      "ecran": "Team › Benachrichtigungen (MitteilungenPanel) src/modules/dispoteam/komm/KommRubriken.jsx:49",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:810"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:815"
     },
     {
      "geste": "dispoteam.weiterleiten",
      "profil": "einsatzleiter",
      "ecran": "Team › Weiterleiten an … (WeiterleitenDialog) src/modules/dispoteam/komm/WeiterleitenDialog.jsx:9",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:947"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:952"
     }
    ],
    "endSignal": {
@@ -4577,7 +4577,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Senden » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:871",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:876",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -4585,7 +4585,7 @@
      "geste": "dispoteam.direktnachrichtSenden",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:871"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:876"
     },
     {
      "geste": "dispoteam.sprachnachrichtDirekt",
@@ -4684,7 +4684,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Senden » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:871",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:876",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -4692,7 +4692,7 @@
      "geste": "dispoteam.direktnachrichtSenden",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:871"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:876"
     },
     {
      "geste": "dispoteam.erinnerungAbsagen",
@@ -4762,19 +4762,19 @@
      "geste": "dispoteam.nachrichtBearbeiten",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:771"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:776"
     },
     {
      "geste": "dispoteam.gruppeNachrichtLoeschen",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:907"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:912"
     },
     {
      "geste": "dispoteam.gruppeErinnerungErledigt",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:984"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:989"
     },
     {
      "geste": "dispoteam.gruppeStumm",
@@ -4805,7 +4805,7 @@
    "titel_de": "Mitarbeiter anschreiben",
    "ereignis": {
     "art": "system",
-    "was": "chargement · « Alle als gelesen markieren » — Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:24 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1085",
+    "was": "chargement · « Alle als gelesen markieren » — Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:24 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1090",
     "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:32",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -5011,7 +5011,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Erstellen » — Team › Neue Gruppe (NeueGruppe) src/modules/dispoteam/komm/NeueGruppe.jsx:14",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:903",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:908",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5019,13 +5019,13 @@
      "geste": "dispoteam.teamGruppeAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Team › Neue Gruppe (NeueGruppe) src/modules/dispoteam/komm/NeueGruppe.jsx:14",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:903"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:908"
     },
     {
      "geste": "dispoteam.teamGruppeSenden",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Team-Gruppe)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:868"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:873"
     },
     {
      "geste": "dispoteam.teamGruppeGelesen",
@@ -5037,24 +5037,24 @@
      "geste": "dispoteam.teamGruppeBestaetigen",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Team-Gruppe)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:986"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:991"
     },
     {
      "geste": "dispoteam.teamGruppeNachrichtLoeschen",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:909"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:914"
     },
     {
      "geste": "dispoteam.teamGruppeVerlassen",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Kopfmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:975"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:980"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:gruppenServer.verlassen (aucun signal hors écran)",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:975",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:980",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -5075,7 +5075,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Senden » — Team › Umfrage erstellen (KommMenue.UmfrageNeu) src/modules/dispoteam/komm/KommMenue.jsx:43",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:980",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:985",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5083,30 +5083,30 @@
      "geste": "dispoteam.umfrageAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Team › Umfrage erstellen (KommMenue.UmfrageNeu) src/modules/dispoteam/komm/KommMenue.jsx:43",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:980"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:985"
     },
     {
      "geste": "dispoteam.umfrageAbstimmen",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:978"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:983"
     },
     {
      "geste": "dispoteam.umfrageBeenden",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:979"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:984"
     },
     {
      "geste": "dispoteam.terminZusagen",
      "profil": "einsatzleiter",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:981"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:986"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : rpc:dispo_chat_termin_zusagen (aucun signal hors écran)",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:981",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:986",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -5505,12 +5505,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan › Plan senden",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -5597,12 +5597,12 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan › Plan senden",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:136"
     }
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:914",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -7314,7 +7314,7 @@
    "titel_de": "In der Gruppe lesen, bestätigen, schreiben",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Gelesen & verstanden » — Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:56",
+    "was": "clic · « Gelesen & verstanden » — Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:58",
     "beleg": "src/modules/maTeamB2/useMaGruppe.js:25",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -7355,7 +7355,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic — Team · Sakra-Kanal (TeamSakra) — src/modules/maTeamB2/TeamSakra.jsx:21",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:123",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7363,12 +7363,12 @@
      "geste": "maTeamB2.sakraKanalSenden",
      "profil": "mitarbeiter",
      "ecran": "Team · Sakra-Kanal",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:123"
     }
    ],
    "endSignal": {
     "was": "nachricht message au canal Sakra / LN-Management",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:123",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -7391,7 +7391,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Gelesen & verstanden » — Team · Schwarzes Brett (TeamBrett) — src/modules/maTeamB2/TeamBrett.jsx:38",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:148",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:149",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7399,18 +7399,18 @@
      "geste": "maTeamB2.aushangBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:148"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:149"
     },
     {
      "geste": "maTeamB2.aushangBestaetigungZuruecknehmen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:155"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:156"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:anschlaegeRepository.lesungZuruecknehmen (aucun signal hors écran)",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:155",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:156",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -7431,7 +7431,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "evenement:plan_gesendet · « Plan an alle senden » — Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:139",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7439,12 +7439,12 @@
      "geste": "projekte.planLvGlockeSenden",
      "profil": "einsatzleiter",
      "ecran": "Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:139"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:notificationsRepository.sendeAlle (planGesendetMelden → planLvMelden, src/modules/zwillingRegler/q5t7/planLv.js:119, sous zwilling:q5_t7_1213) (aucun signal hors écran)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:139",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:560"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:562"
    },
    "schritte": [
     {
@@ -11668,7 +11668,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse de Wily portant un geste",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:346"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:347"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1021"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1023"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:775"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:777"
    },
    "schritte": [
     {
@@ -12267,7 +12267,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "La direction juge un message abusif dans KommTeam › Alle",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:922"
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:927"
    },
    "schritte": [
     {
@@ -12280,7 +12280,7 @@
      "geste": "dispoteam.alleNachrichtEntfernen",
      "profil": "chefin",
      "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:922"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:927"
     }
    ],
    "endSignal": {
@@ -12302,7 +12302,7 @@
     {
      "art": "eingabe",
      "was": "clic · « Entfernen » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:922",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:927",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.dispoteam.alleModeration"
     }
@@ -12326,7 +12326,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Réglage du nom/photo du groupe Alle",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1278"
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1283"
    },
    "schritte": [
     {
@@ -12339,13 +12339,13 @@
      "geste": "dispoteam.gruppeProfilSetzen",
      "profil": "teamleiter",
      "ecran": "Team › Gruppe verwalten (DispoGruppeProfil) src/modules/dispoteam/komm/DispoGruppeProfil.jsx:21",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1275"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1280"
     },
     {
      "geste": "dispoteam.alleProfilSetzen",
      "profil": "teamleiter",
      "ecran": "Team › Gruppe verwalten (DispoGruppeProfil) src/modules/dispoteam/komm/DispoGruppeProfil.jsx:21",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1278"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1283"
     }
    ],
    "endSignal": {
@@ -12366,7 +12366,7 @@
     {
      "art": "eingabe",
      "was": "clic · « Speichern » — Team › Gruppe verwalten (DispoGruppeProfil) src/modules/dispoteam/komm/DispoGruppeProfil.jsx:21",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1275",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1280",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.dispoteam.gruppeVerwalten"
     }
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:796"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:798"
    },
    "schritte": [
     {
@@ -15978,7 +15978,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1226"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1227"
    },
    "schritte": [
     {
@@ -16017,7 +16017,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "un coût hors des Abteilungen est saisi par le statistiker (écran statkosten)",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1513"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1514"
    },
    "schritte": [
     {
@@ -16209,7 +16209,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "nouvelle position de coût (state:statistik.eigeneKosten, state:verwaltung, state:fuhrpark, Kraftstoff, Material, Unterkunft) qui reçoit un Vorschlag de Baustelle",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:417"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:418"
    },
    "schritte": [
     {
@@ -16264,7 +16264,7 @@
    "weitere_ereignisse": [
     {
      "art": "eingabe",
-     "was": "clic — Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:446 et :499 « Vorschlag annehmen »)",
+     "was": "clic — Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:447 et :499 « Vorschlag annehmen »)",
      "beleg": "src/lib/befehle.metier.js:273",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.befehle.kosten"
@@ -16288,7 +16288,7 @@
    "ereignis": {
     "art": "signal",
     "was": "une facture sortante apparaît au registre (rechnreg) avec un Leistungszeitraum lu automatiquement (Vorschlag)",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:764"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:765"
    },
    "schritte": [
     {
@@ -16306,7 +16306,7 @@
     {
      "geste": "statistik.rechnungZeitraumSetzen",
      "profil": "statistiker",
-     "ecran": "RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:741",
+     "ecran": "RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:742",
      "beleg": null
     }
    ],
@@ -16388,13 +16388,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Statistiker constate des imputations fausses (modèle changé, Baustelle mal choisie) — écran Kosten-Zuordnung",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:636"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:637"
    },
    "schritte": [
     {
      "geste": "statistik.zuordnungenZuruecksetzen",
      "profil": "statistiker",
-     "ecran": "ZuordnungTab src/modules/statistik/components/StatistikBereich.jsx:396",
+     "ecran": "ZuordnungTab src/modules/statistik/components/StatistikBereich.jsx:397",
      "beleg": null
     }
    ],
@@ -23447,7 +23447,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Erfolgreiches „Plan an alle senden“ im Wochenplan (PlanSendenKnopf ruft sendungMelden und planGesendetMelden nach ok === true).",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153"
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154"
    },
    "schritte": [
     {
@@ -26424,13 +26424,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Ein Profil mit Lohnsätzen öffnet die Rentabilität; der Dépôt läuft ohne Geste nach dem Ladefenster.",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:371"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:372"
    },
    "schritte": [
     {
      "geste": "statistik.lohnkostenHinterlegen",
      "profil": "lohn",
-     "ecran": "src/modules/statistik/components/StatistikBereich.jsx:371",
+     "ecran": "src/modules/statistik/components/StatistikBereich.jsx:372",
      "beleg": "src/modules/statistik/lohnkosten.js:188"
     }
    ],
@@ -27903,7 +27903,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Mit Lexoffice abgleichen » — src/modules/kraftstoff/components/LexofficeAbgleich.jsx:58",
-    "beleg": "src/modules/kraftstoff/lexofficeStatus.js:548",
+    "beleg": "src/modules/kraftstoff/lexofficeStatus.js:550",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -27911,24 +27911,24 @@
      "geste": "kraftstoff.lexofficeAbgleichen",
      "profil": "kraftstoff",
      "ecran": "LexofficeAbgleich",
-     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:548"
+     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:550"
     },
     {
      "geste": "kraftstoff.lexofficeFreigeben",
      "profil": "kraftstoff",
      "ecran": "LexofficeStatus",
-     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:193"
+     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:194"
     },
     {
      "geste": "kraftstoff.lexofficeErneutFreigeben",
      "profil": "kraftstoff",
      "ecran": "LexofficeStatus",
-     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:209"
+     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:210"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : rpc:kraftstoff_lexoffice_erneut_freigeben (table kraftstoff_lexoffice_belege) (aucun signal hors écran)",
-    "beleg": "src/modules/kraftstoff/lexofficeStatus.js:211",
+    "beleg": "src/modules/kraftstoff/lexofficeStatus.js:212",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -31764,6 +31764,7 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/assistent/alltagWeg1226.js",
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",
@@ -32706,7 +32707,9 @@
     "src/lib/assistent/diktatWorte1225.js",
     "src/lib/assistent/gesprochenMehr.js",
     "src/lib/assistent/gesprochenSieben1224.js",
+    "src/lib/assistent/maFrageNeu1226.js",
     "src/lib/assistent/regeln/rest.js",
+    "src/lib/assistent/regeln/sprache.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/woerterbuch1224.js",
@@ -32721,6 +32724,7 @@
     "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/freiFuhr1225.js",
     "src/modules/assistent/voll1224/fuhrWort1225.js",
+    "src/modules/assistent/voll1224/gefahr1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",
@@ -33380,6 +33384,7 @@
   {
    "id": "inventur",
    "dateien": [
+    "src/lib/assistent/alltagWeg1226.js",
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",
@@ -33682,7 +33687,9 @@
     "src/lib/assistent/diktatWorte1225.js",
     "src/lib/assistent/gesprochenMehr.js",
     "src/lib/assistent/gesprochenSieben1224.js",
+    "src/lib/assistent/maFrageNeu1226.js",
     "src/lib/assistent/regeln/rest.js",
+    "src/lib/assistent/regeln/sprache.js",
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/woerterbuch1224.js",
@@ -33697,6 +33704,7 @@
     "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/freiFuhr1225.js",
     "src/modules/assistent/voll1224/fuhrWort1225.js",
+    "src/modules/assistent/voll1224/gefahr1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",

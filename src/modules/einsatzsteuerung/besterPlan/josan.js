@@ -4,10 +4,10 @@
 //  Rien n'est écrit : le geste « Übernehmen » ouvre la feuille de l'app, qui demande « Ja ». Clé planung:bester_plan_vor_senden_1224.
 //  Branché par la porte du Zwilling dans Josan (planspielFassung/josan/kopf.js) : chargé à la première question, jamais avant.
 // ============================================================
-import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, montagHeute, heuteBerlin } from "./sicht.js";
+import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, ohneNachweise, montagHeute, heuteBerlin } from "./sicht.js";
 import { schichtenOhneFunktion } from "../../../lib/planung/wochenVorschlag.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
-import { berlinTagPlus, isoWeek } from "../../../lib/dates.js";
+import { alsVorschlag } from "../../../lib/zwilling/alsVorschlag1226.js"; import { berlinTagPlus, isoWeek } from "../../../lib/dates.js";
 import { besterPlanWocheAn } from "./schalter.js";
 
 const flach = (t) => String(t || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim();
@@ -44,14 +44,14 @@ export function besterPlanAntwortAus(R, { text = "", ruf = `josan-bester-plan-${
   if (woche && !w) return fertig([kopf(`Für die KW ${woche.kw} gibt es noch keinen Wochenplan.`)], [ZUM_PLAN]);
   const sicht = besterPlanSicht(R.V, { name: namenAus(R.stand), fahrzeug: fahrzeugeAus(R.stand), titelVon: R.titelVon, ...(w ? { wochenTag: w.tag, kommend: true } : {}) });
   const ohne = ohneFunktionAus(R.stand, jetzt, woche && woche.montag), ohneSaetze = ohne ? [{ text: ohne.satz, block: "bester_plan_funktion" }, ...ohne.zeilen.map((z) => ({ text: z, block: "bester_plan_funktion" }))] : [];
-  const nur = !woche && andereWoche(text) ? [{ text: "Ich rechne den besten Plan nur für diese Woche.", grenze: true }] : [];
+  const ungeprueft = ohneNachweise(R.V), nur = [...(ungeprueft ? [{ text: ungeprueft, grenze: true }] : []), ...(!woche && andereWoche(text) ? [{ text: "Ich rechne den besten Plan nur für diese Woche.", grenze: true }] : [])];
   if (ohne && (!sicht || sicht.art === "bester")) return fertig([kopf(`Funktion fehlt: ${ohne.zahl === 1 ? "1 Schicht" : `${ohne.zahl} Schichten`} ohne Person und ohne Funktion.`), ...ohneSaetze, ...nur], [FUNKTION]);   // jamais « der beste » à côté d'un trou que le moteur ne voit pas
   if (!sicht) return fertig([kopf(`Für ${fuer} habe ich keinen besseren Plan gefunden.`), ...nur], [ZUM]);
   if (sicht.art === "bester") return fertig([kopf(`Der Plan ${der} ist schon der beste, den ich finde.`), ...nur], [ZUM]);
   const geste = gesteAus(R.V, sicht, { ruf });
   return fertig([
-    kopf(`Ein besserer Plan für ${fuer}: ${String(sicht.zahl).replace(/^\+/, "")} mehr besetzt, ${sicht.titel}.`),   // « Titel: chiffre + ce qu'il compte, … » : la réponse premium en fait ses tuiles (antwortPremium/zahlen.js)
-    ...sicht.zeilen.map((z) => zeile([[z.tag, z.zeit].filter(Boolean).join(" · "), z.ort, `${z.wer} ${z.tut.join(" · ")}`.trim()].filter(Boolean).join(" · "))),
+    kopf(`Vorschlag, ein besserer Plan für ${fuer}: ${String(sicht.zahl).replace(/^\+/, "")} mehr möglich, ${alsVorschlag(sicht.titel)}.`),   // « Titel: chiffre + ce qu'il compte, … » : la réponse premium en fait ses tuiles (antwortPremium/zahlen.js)
+    ...sicht.zeilen.map((z) => zeile([[z.tag, z.zeit].filter(Boolean).join(" · "), z.ort, `${z.wer} ${z.tut.map(alsVorschlag).join(" · ")}`.trim()].filter(Boolean).join(" · "))),
     ...(sicht.hinweis ? [zeile(sicht.hinweis)] : []),
     ...sicht.klaeren.map((k) => ({ text: k.text, block: "bester_plan_klaeren" })),
     ...ohneSaetze,

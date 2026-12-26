@@ -922,7 +922,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 56260 lignes.
 
 ### `DL.statistik.lohnkostenAblegen` — Lohnkosten je Baustelle beim Öffnen der Rentabilität ablegen (Transport für Leser ohne Sätze)
 
-- Ereignis (app_eingabe): Ein Profil mit Lohnsätzen öffnet die Rentabilität; der Dépôt läuft ohne Geste nach dem Ladefenster. — `src/modules/statistik/components/StatistikBereich.jsx:371`
+- Ereignis (app_eingabe): Ein Profil mit Lohnsätzen öffnet die Rentabilität; der Dépôt läuft ohne Geste nach dem Ladefenster. — `src/modules/statistik/components/StatistikBereich.jsx:372`
 - Erkennung heute: src/modules/statistik/lohnkosten.js:263 (Hash-/Rechte-/Sperr-Prüfung)
 - Signal: keins (`—`) · Endsignal: Verlauf lohnkosten_hinterlegt (`src/modules/statistik/lohnkosten.js:197`)
 - weiter: — · von: DL.statistik.lohnkostenBeimAbschluss

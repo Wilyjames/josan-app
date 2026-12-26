@@ -8,12 +8,12 @@ import { klartextBreit } from "../../lib/klartextBreit.js"; import { useEffect, 
 // HOTFIX 13.11 : team-b2.css (palette MA + ce qu'elle ne dit pas) est importée par les CONTENEURS (TeamMaB1, harnais __vorschau__) — le Team bureau (KommTeam) monte ce sous-écran sans créer de feuille partagée de plus (MAX_ASSETS 140)
 import TeamGruppe from "./TeamGruppe.jsx"; import { chatFensterDa, chatFrageStellen } from "../wilyChat1225/post.js";
 import { TeamB2Icon } from "./teamB2Icons.jsx";
-import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";
+import { useGruppenUmfragen } from "./gruppeUmfragen1226.js"; import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";
 import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFIX 10.11 (Proprietaire : « chez les Mitarbeiter, ça prend toujours l'e-mail ») : noms complets (112400/112500)
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
 import { maSakraAnsicht } from "./maSakraAnsicht.js";
 import { useSakraKanal } from "../ln/hooks.js"; import { FADEN_SAKRA, anhangFehlerText, fadenAnhangAblegen, textFuerDatei } from "../chat/teamAnhang1225.js";
-import TeamBrett from "./TeamBrett.jsx"; import { NUR_MITLESEN, rufMerker } from "../ln/sakraTuer1226.js";
+import TeamBrett from "./TeamBrett.jsx"; import { NUR_MITLESEN, rufMerker, sakraZahl } from "../ln/sakraTuer1226.js";
 import { maBrettAnsicht } from "./maBrettAnsicht.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { frage } from "../../lib/frage.js";
@@ -38,9 +38,10 @@ export function NichtInAnsicht({ onZurueck, titel = "Gruppe" }) {
 function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck, onWily = null }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
   const { ansicht: ansicht0, fehler, bestaetigen, verlassen: verlassenGeste, senden, wartend } = useMaGruppe(id, { server, nurLesen, jetzt: uhr });
-  const [volle, setVolle] = useState(null);
+  const [volle, setVolle] = useState(null); const [umFehler, setUmFehler] = useState(null);
   const zahl = ansicht0 && Array.isArray(ansicht0.nachrichten) ? ansicht0.nachrichten.length : 0;
   useEffect(() => { if (nurLesen || !id || !zahl) return undefined; let aus = false; teamNamen.lesen("gruppe", id).then((r) => { if (!aus && r) setVolle(r.nachrichten); }); return () => { aus = true; }; }, [id, zahl, nurLesen]);
+  const umfragen = useGruppenUmfragen(id, { nurLesen, stand: zahl, onFehler: () => setUmFehler("Stimme nicht gespeichert. Bitte erneut versuchen.") });   // 26.12 (echtzeit:tabellen_1226) : les sondages du groupe
   const ansicht = useMemo(() => (ansicht0 && volle ? { ...ansicht0, nachrichten: ansicht0.nachrichten.map((n) => (n.wer === "Du" || !volle[n.id] ? n : { ...n, wer: nameFuer(volle, n.id, n.wer), name: nameFuer(volle, n.id, n.name) })) } : ansicht0), [ansicht0, volle]);
   // FIX-TEAM 09.11 (audit B2) : la saisie du groupe — un brouillon, un id d'envoi gardé jusqu'au succès (pas de doublon au réessai)
   const [txt, setTxt] = useTeamEntwurf(nurLesen || !id ? null : "gruppe:" + id); const [zitat, setZitat] = useState(null);   // t-mateam PR-ma-c-06   // 09.11 KOMM-12 · lot ② : la réponse en cours
@@ -82,9 +83,9 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck, onWily = null })
     } catch { setGrund("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setSendet(false); }
   };
   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : das Ergebnis geht als Antwort auf diese Nachricht in dieselbe Gruppe ; ein Entwurf, der dasteht, bleibt
-  const wily = !onWily || nurLesen ? null : (n) => { const l = ansicht.nachrichten, i = l.indexOf(n), kennung = neueGruppenNachrichtId(); onWily({ text: n.text, von: n.name || n.wer, am: n.am || null, vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).map((x) => ({ text: x.text, von: x.name || "", am: x.am || null })), chat: ansicht.name, senden: ansicht.schreiben ? async (t) => (await senden(kennung, t, n.id)).ok === true : null }); };
+  const wily = !onWily || nurLesen ? null : (n) => { const l = ansicht.nachrichten, i = l.indexOf(n), kennung = neueGruppenNachrichtId(); onWily({ text: n.text, von: n.name || n.wer, am: n.am || null, vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).map((x) => ({ text: x.text, von: x.name || "", am: x.am || null })), chat: ansicht.name, mitarbeiter: "", an: ansicht.an, warumNicht: ansicht.schreiben ? null : "Nur lesen. In dieser Gruppe schreibt die Gruppenverwaltung.", senden: ansicht.schreiben ? async (t) => (await senden(kennung, t, n.id)).ok === true : null }); };
   return (
-    <TeamGruppe ansicht={ansicht} wartend={wartend} nurLesen={nurLesen} infoOffen={info} laeuft={laeuft} hinweis={grund}
+    <TeamGruppe ansicht={ansicht} wartend={wartend} nurLesen={nurLesen} infoOffen={info} laeuft={laeuft} hinweis={grund || umFehler} umfragen={umfragen.karte} onWaehlen={(uid, i) => { setUmFehler(null); return umfragen.waehlen(uid, i); }}
       text={txt} onText={setTxt} onSenden={onSenden} sendet={sendet} onWily={wily} zitat={zitat} onZitat={nurLesen ? null : setZitat}
       onZurueck={onZurueck} onInfo={() => setInfo(true)} onInfoZu={() => { setInfo(false); setVerlassen(null); }} onBestaetigen={onBestaetigen}
       verlassenHinweis={verlassen} onVerlassen={async () => {
@@ -111,7 +112,7 @@ function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck, 
   const ungelesen = k.bilanz ? k.bilanz.ungelesen : 0;
   const { alsGelesen } = k;
   // Ouvrir le canal le marque lu — c'est une écriture : jamais en viewAs.
-  const gefragt = useRef(false), [ruf] = useState(rufMerker), nurMitlesen = !!k.nurMitlesen;   // 26.12 (ln:sakra_schreibt_1226) : un appel à l'ouverture dit aussi si ce compte peut écrire ; la clé de l'envoi survit à une panne
+  const gefragt = useRef(false), [ruf] = useState(rufMerker), [fuerWily] = useState(rufMerker), nurMitlesen = !!k.nurMitlesen;   // 26.12 (ln:sakra_schreibt_1226) : un appel à l'ouverture dit aussi si ce compte peut écrire ; la clé de l'envoi survit à une panne
   useEffect(() => { if (!nurLesen && (ungelesen > 0 || (k.tuer && !gefragt.current))) { gefragt.current = true; alsGelesen().catch(() => {}); } }, [nurLesen, ungelesen, alsGelesen, k.tuer]);
   const sendetRef = useRef(false);   // t-mateam revue : verrou synchrone — deux Entrée rapides n'envoient qu'une fois (pas de clé d'idempotence côté canal)
   const onSenden = async (t) => {
@@ -124,9 +125,9 @@ function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck, 
       });
     } catch (e) { setHinweis((datei && anhangFehlerText(e)) || "Senden fehlgeschlagen. Bitte erneut versuchen."); }
   };
-  // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : im Büro das Fenster « Wily », ohne Namen anderer (Sakras lesen mit) ; in der App fragt die Person nur für sich, für alle wird nichts vorgeschlagen
+  // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : im Büro das Fenster « Wily », in der App « Frag Wily » ; Sakras lesen mit, also ohne Namen anderer. 26.12 : vor dem Ja steht da, an wie viele es geht
   const fragen = drole ? (chatFensterDa() ? chatFrageStellen : null) : onWily;
-  const wily = !fragen || nurLesen ? null : (n) => { const l = ansicht.nachrichten, i = l.indexOf(n); fragen({ text: n.text, von: n.wer || "", am: n.am, vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).filter((x) => x.text).map((x) => ({ text: x.text, von: x.wer || "", am: x.am })), chat: ansicht.name, ...(drole ? { mitarbeiter: "" } : {}), senden: drole ? async (t) => { await k.senden(t); return true; } : null }); };
+  const wily = !fragen || nurLesen ? null : (n) => { const l = ansicht.nachrichten, i = l.indexOf(n); fragen({ text: n.text, von: n.wer || "", am: n.am, vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).filter((x) => x.text).map((x) => ({ text: x.text, von: x.wer || "", am: x.am })), chat: ansicht.name, mitarbeiter: "", an: { laden: sakraZahl }, warumNicht: drole || (k.tuer && !nurMitlesen) ? null : NUR_MITLESEN, senden: drole || (k.tuer && !nurMitlesen) ? async (t) => { await k.senden(t, k.tuer ? { clientRequestId: fuerWily.fuer(`${n.id}|${t}`) } : {}); fuerWily.fertig(); return true; } : null }); };
   return <TeamSakra onWily={wily} datei={datei} onDatei={setDatei} ansicht={ansicht} text={text} laeuft={laeuft} hinweis={nurMitlesen ? null : hinweis} nurLesen={nurLesen} nurMitlesen={nurMitlesen ? NUR_MITLESEN : null}
     onText={setText} onSenden={onSenden} onZurueck={onZurueck} />;
 }

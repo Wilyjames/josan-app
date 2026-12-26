@@ -12,11 +12,12 @@ async function laufzeitFrage(o) {
   return { zeilen: [], antwort: antwortBauen(`Bis wann läuft ${ort}?`, { mehr: [alt ? `Bisher bis ${anzeigeTag(alt)}` : "Im Projekt steht noch kein Ende"], chips: l.map((x) => ({ text: `Bis ${x}`, frage: `Verlängere die Baustelle ${ort} bis ${x}` })) }) };
 }
 /** « Ordne einen Auftrag … zu » ohne Nummer : die Aufträge aus den Projekten stehen als Knöpfe da, zuerst die der genannten Baustelle. */
-const RE_AUF = /^ordne\s+einen\s+auftrag(?:\s+dem\s+projekt\s+(.+?))?\s+zu\s*$/iu;
+const RE_AUF = /^ordne\s+einen\s+auftrag(?:\s+aus\s+(\p{Lu}.*?))?(?:\s+dem\s+projekt\s+(.+?))?\s+zu\s*$/iu;
+const vonOrt = (p, ort) => !!ort && (p.baustellen || []).some((b) => txt(b).toLowerCase().startsWith(txt(ort).toLowerCase()));
 async function auftragFrage(o) {
-  const alle = await o.lesen.pjProjekte(); if (!alle) return { halt: "Die Projekte sind nicht gelesen. Es wird nichts geändert." }; const lebt = alle.filter((p) => p && !p.archiviert && !p.geloescht), wohin = txt((RE_AUF.exec(o.satz) || [])[1]), z = wohin ? projektFinden(wohin, lebt).projekt : null;
-  const l = lebt.filter((p) => !z || p.id !== z.id).flatMap((p) => p.anrs || []).map(txt).filter(Boolean).slice(0, 4), nach = z ? z.pnr || projektName(z) : wohin;
-  return { zeilen: [], antwort: antwortBauen("Welcher Auftrag?", { mehr: z ? [`Er kommt zu ${projektName(z)}`] : ["Nenn die Nummer des Auftrags und das Projekt"], chips: nach ? l.map((x) => ({ text: x, frage: `Ordne den Auftrag ${x} dem Projekt ${nach} zu` })) : [] }) };
+  const alle = await o.lesen.pjProjekte(); if (!alle) return { halt: "Die Projekte sind nicht gelesen. Es wird nichts geändert." }; const lebt = alle.filter((p) => p && !p.archiviert && !p.geloescht), aus = txt((RE_AUF.exec(o.satz) || [])[1]), wohin = txt((RE_AUF.exec(o.satz) || [])[2]), z = wohin ? projektFinden(wohin, lebt).projekt : null;
+  const l = lebt.filter((p) => !z || p.id !== z.id).sort((a, b) => vonOrt(b, aus) - vonOrt(a, aus)).flatMap((p) => p.anrs || []).map(txt).filter(Boolean).slice(0, 4), nach = z ? z.pnr || projektName(z) : wohin;
+  return { zeilen: [], antwort: antwortBauen(aus ? `Welcher Auftrag aus ${aus}?` : "Welcher Auftrag?", { mehr: z ? [`Er kommt zu ${projektName(z)}`] : ["Nenn die Nummer des Auftrags und das Projekt"], chips: nach ? l.map((x) => ({ text: x, frage: `Ordne den Auftrag ${x} dem Projekt ${nach} zu` })) : [] }) };
 }
 const PJ = { auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["projekte"] };
 export const A4_HAUS_GESTEN = Object.freeze([{ id: "fg_spaet", titel: "Verspätung melden", auftrag: "nachricht-senden", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: RE, passt: () => true, lesen: async (o) => minutenFrage(o.satz) },

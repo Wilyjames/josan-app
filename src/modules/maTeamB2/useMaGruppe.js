@@ -5,7 +5,7 @@
 //  En viewAs / lecture seule (`nurLesen`) : rien n'est écrit, le geste le dit.
 //  `server` est injectable pour le banc ; par défaut gruppenServer (démo ou RPC).
 // ============================================================
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { useTabellenRuf } from "../../lib/useTabellenRunde.js";
 import { gruppenServer, gruppenText } from "../chat/gruppen.js";
 import { kanalWarten } from "../chat/kanalWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js"; import { gruppeZeigen } from "../chat/letzterFaden1225.js"; import { useNachlesen } from "../../lib/letzterStandHook1225.js";   // MA-TELEFON 23.12
 import { zitateEinmischen } from "../chat/teamZitate.js";
@@ -87,7 +87,7 @@ export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false
     return () => { lebt = false; };
   }, [gruppeId, server, nurLesen]);
   // MA-TELEFON 23.12 : ce qui attend le réseau dans CE groupe ; une ligne arrivée → le fil se relit
-  const neuLesen = () => { const l = ladeGruppe({ server, gruppeId, nurLesen }); if (l) l.then((g) => { if (g) setStand(gruppeGelesen(gruppeId, g)); }, () => {}); }; useNachlesen((arten) => { if (arten.has("g:" + gruppeId)) neuLesen(); });
+  const zitateRef = useRef(() => {}); const neuLesen = () => { const l = ladeGruppe({ server, gruppeId, nurLesen }); if (l) l.then((g) => { if (g) setStand(gruppeGelesen(gruppeId, g)); }, () => {}); }; useNachlesen((arten) => { if (arten.has("g:" + gruppeId)) neuLesen(); }); useTabellenRuf(/^team_gruppen/, () => { neuLesen(); zitateRef.current(); });
   const wartend = useWartende(kanalWarten, neuLesen)
     .filter((e) => e.art === "gruppe" && e.gruppe === gruppeId);
   // 09.11 KOMM-12 · lot ② : les citations du groupe { id : citation }, lues à côté (jamais en Nur-Ansicht ni en monde palette)
@@ -96,7 +96,7 @@ export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false
     if (nurLesen || !gruppeId || paletteAktiv() || typeof server.zitate !== "function") return;
     Promise.resolve(server.zitate(gruppeId)).then((k) => setKarte({ id: gruppeId, k: k || null }), () => {});
   }, [server, gruppeId, nurLesen]);
-  useEffect(() => { zitateLaden(); }, [zitateLaden]);
+  useEffect(() => { zitateRef.current = zitateLaden; zitateLaden(); }, [zitateLaden]);
   const roh0 = stand.id === gruppeId ? stand.gruppe : null;
   const roh = useMemo(() => (roh0 && karte.id === gruppeId && karte.k ? { ...roh0, nachrichten: zitateEinmischen(roh0.nachrichten, karte.k) } : roh0), [roh0, karte, gruppeId]);
   const bestaetigen = useCallback(async (nachrichtId) => {

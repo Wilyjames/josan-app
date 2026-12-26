@@ -11,6 +11,8 @@ export const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim()
 export const klein = (v) => txt(v).toLowerCase();
 export const nurZeichen = (v) => klein(v).replace(/[^a-z0-9äöü]+/g, "");
 /** Une carte, un geste : le double envoi de la même carte est reconnu par la porte. */
+/** Die Nummer des Vorgangs (« josan-1798…-9rq2 ») ist gewürfelt : ihre Ziffern sagen nichts über die Karte (MA-1 26.12). */
+export const RUF = /^josan-\d{10,}-[a-z\d]+$/u;
 export const rufNeu = () => `josan-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 export const VERLAUF = "Den Vorgang im Verlauf eintragen";
 export const homonym = (l) => `Mehrere Personen heißen so: ${l.join(", ")}. Bitte Vor- und Nachnamen nennen.`;
@@ -85,6 +87,8 @@ export function orteImSatz(satz, welt) {
   return kurz.length === 1 ? kurz : [];
 }
 /** Une seule Baustelle, ou null. */
+/** S1 26.12 : « Nimm zwei Posten weg in Bahnhof Muster » meint die Baustelle, nicht Max Muster : ein Ort aus mehreren Worten nennt keine Person. */
+export const ohneOrte = (satz, welt) => orteImSatz(satz, welt).filter((o) => /\S\s+\S/u.test(o)).reduce((t, o) => { const i = klein(t).indexOf(klein(o)); return i < 0 ? t : `${t.slice(0, i)}§${t.slice(i + o.length)}`; }, txt(satz));
 export const ortGenannt = (satz, welt) => orteImSatz(satz, welt)[0] || null;
 export const KEIN_NAME = /^(?:kombi|bus|(?:klein|kasten)wagen|transporter|kw|woche|diese\w*|letzte\w*|heute|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|mitarbeiter\w*|person\w*|leuten?|team|kolleg\w*|baustellen?|alle\w*|fahrer\w*|ist|zeiten|kunden?)$/iu;
 /** Un nom dit après « von / bei / für » que l'app ne connaît pas. Sans ce mot, la demande partait à tout le monde. */
