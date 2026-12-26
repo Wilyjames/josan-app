@@ -117,3 +117,19 @@ Lu à 390 : chefin et lohn.
 
 Pas mesuré : projektmanager, unterkunft, fahrgemeinschaft dans l'app (aucun compte lu au banc ; couverts par l'essai de rendu seulement) ; la même affaire ouverte dans Zwilling, Team et Wily (point 6) ; l'app en ligne.
 Rejoué sur la tête réunie 01766ce050d : chefin 31 lignes, qm 26, toutes complètes, 0 erreur ; les autres profils ont été mesurés avant la réunion avec le train 67.
+
+### Vorschau (K7) — c4/k7-halb-1226 @ f4b31c890f9
+Joué dans l'app construite (monde inventé, clés de la production + `smart:vorschau_1226`), les 15 profils du bureau à 1440.
+
+| Mesure | Avant (ancien bloc) | Après (nouveau bloc) |
+|---|---|---|
+| Cas montrés : chefin / master / qm | 107 / 107 / 88 | 107 / 108 / 89 |
+| Cas montrés : teamleiter / einsatzleiter / verwaltung | 85 / 72 / 65 | 86 / 73 / 68 |
+| Cas montrés : lnb / statistiker / material | 31 / 21 / 11 | 35 / 21 / 12 |
+| Cas de l'ancien bloc absents du nouveau, 15 profils | – | 0 |
+| Changer de période à 390 ÷4, première version du nouveau bloc → maintenant | 155 à 340 ms | 10 à 112 ms sur les derniers passages (avant réunion : deux passages à 195 et 969 ms) |
+
+« Später » retire la ligne sans recharger ; « Dossier öffnen » ouvre le dossier (Einsatzleitung). Wily dit les mêmes nombres que la Lage (Verwaltung, Chefin : semaine et mois).
+L'ancien bloc reste affiché jusqu'à la comparaison de CSS-BUERO à l'écran.
+Les nombres de cas viennent d'un passage où les profils se suivent : la mémoire partagée fait varier le total (Einsatzleitung seule : 18 cas).
+Après la dernière réunion, rejoué seulement : chefin, verwaltung, unterkunft à 1440 ; chefin, einsatzleiter à 390. Pas mesuré : l'app en ligne, un vrai téléphone ; à 390, les autres profils que chefin, verwaltung, einsatzleiter.
