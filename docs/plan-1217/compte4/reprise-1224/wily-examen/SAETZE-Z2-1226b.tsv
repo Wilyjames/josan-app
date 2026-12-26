@@ -1,0 +1,100 @@
+g:kosten_weg	z2	die buchung bohrer steht zweimal drin, eine muss weg
+g:kosten_weg	z2	Lösch die doppelten Kosten vom Hotel Muster
+g:kosten_weg	z2	der posten druckerpapier war falsch, nimm den raus
+g:kosten_weg	z2	dit mit der leiter hab ick doppelt einjetragen, schmeiß eens raus
+g:kosten_weg	z2	mach die 48 euro vom bohrer wieder weg, war privat
+g:kosten_weg	z2	Streich die Kosten Toner aus der Verwaltung, wurde zurückgegeben
+g:kosten_weg	z2	des Büromaterial isch zwoimol buacht, oins muss weg
+g:kosten_weg	z2	die Pension Probe is doppelt drin, bitte korrigieren
+g:kosten_weg	z2	kosten schild löschen, falsch erfasst
+g:kosten_weg	z2	Nimm die Ausgabe Reinigung raus, die gehört nicht uns
+g:kosten_weg	z2	da ist was doppelt bei den kosten, die leiter für 75
+g:kosten_weg	z2	entfern die einmaligen Kosten Werkzeug vom 10.
+g:kosten_weg	z2	der Eintrag Kaffee bei den Kosten ist falsch, weg damit
+g:kosten_weg	z2	lösch bitte die ausgabe von gestern, 40 euro schilder
+g:kosten_weg	z2	de Buchung mit de Schrauben is foisch, tua s weg
+g:kosten_weg	z2	die Rechnung vom Baumarkt hab ich zweimal eingetragen, eine löschen
+g:kosten_weg	z2	bei den Kosten stimmt was nicht, Pension Probe steht zweimal da
+g:kosten_weg	z2	Kosten Handschuhe stornieren, Ware ging zurück
+g:kosten_weg	z2	ick hab mir vertan bei die kosten, die 120 müssen weg
+g:kosten_weg	z2	Bitte die Doppelbuchung Hotel im Dezember entfernen
+g:kosten_wieder	z2	Hol die gelöschten Kosten Leiter zurück, die war doch nötig
+g:kosten_wieder	z2	ich hab die kosten vom bohrer aus versehen gelöscht, hol se zurück
+g:kosten_wieder	z2	die Ausgabe Toner war doch richtig, bitte wiederherstellen
+g:kosten_wieder	z2	dit mit der leiter war doch richtich, mach wieder rin
+g:kosten_wieder	z2	stell die gelöschte buchung pension probe wieder her
+g:kosten_wieder	z2	Kosten Schilder aus dem Papierkorb holen
+g:kosten_wieder	z2	die 75 euro für die leiter gehören doch zu uns, wieder eintragen
+g:kosten_wieder	z2	die gelöschten Kosten vom Hotel brauch ich wieder
+g:kosten_wieder	z2	des mit em Bohrer war doch recht, hol's zrück
+g:kosten_wieder	z2	falsche Kosten gelöscht, das Druckerpapier muss zurück
+g:kosten_wieder	z2	mach die Löschung bei den Kosten Werkzeug rückgängig
+g:kosten_wieder	z2	de Ausgab für d Handschuh war scho richtig, wieder nei
+g:kosten_wieder	z2	gestern gelöschte Kosten zurückholen, Reinigung
+g:kosten_wieder	z2	kannst du die kosten kaffee wieder reinnehmen
+g:kosten_wieder	z2	Papierkorb Kosten: Schrauben wieder herstellen
+g:kosten_wieder	z2	die ausgabe war kein fehler, leiter bitte zurück
+g:kosten_wieder	z2	I hob d Kosten von da Pension glöscht, des war foisch, hois zruck
+g:kosten_wieder	z2	Bitte die entfernte Kostenposition Schilder reaktivieren
+g:kosten_wieder	z2	die Buchung mit den 48 Euro soll wieder da sein
+g:kosten_wieder	z2	hol den gelöschten posten reifen wieder vor
+g:tank_los	z2	Nimm den Tankbeleg von Joris von der Baustelle, der gehört da nicht hin
+g:tank_los	z2	der tankbeleg von arvid ist auf der falschen baustelle
+g:tank_los	z2	lös den Beleg von Alba von Testdorf
+g:tank_los	z2	tankquittung joris gehört nicht zu probeheim
+g:tank_los	z2	Zuordnung vom Tankbeleg Bruno aufheben, privat getankt
+g:tank_los	z2	der sprit von arvid zählt nich zu testdorf, nimm raus
+g:tank_los	z2	den Tankbeleg von Cleo wieder von Musterstadt runternehmen
+g:tank_los	z2	Tankbeleg Piet falsche Woche, bitte lösen
+g:tank_los	z2	dem Linus sei Tankzettel ghört net zu dera Baustell
+g:tank_los	z2	joris sein tankbeleg hängt an der falschen baustelle
+g:tank_los	z2	nimm die tankquittung vom 21. von der baustelle weg
+g:tank_los	z2	der Beleg von Elif war falsch zugeordnet, mach ihn los
+g:tank_los	z2	Tankbeleg Dario von Übungstal trennen, falsche Baustelle
+g:tank_los	z2	de Tankbeleg vom Sverre hod mit Probeheim nix zum doa
+g:tank_los	z2	entkoppel den tankbeleg von arvid und testdorf
+g:tank_los	z2	Bitte Tankbeleg von Falk nicht mehr auf Modellingen rechnen
+g:tank_los	z2	41 euro tanken von joris gehören nicht auf probeheim
+g:tank_los	z2	die Tankkosten von Alba sollen weg von der Baustelle
+g:tank_los	z2	Tankbeleg Bruno: Baustelle wieder rausnehmen
+g:tank_los	z2	ditte tankzettel von piet is falsch bei testdorf, abmachen
+g:tank_frei	z2	Gib die Zuordnung vom Tankbeleg von Joris frei
+g:tank_frei	z2	der vorschlag beim tankbeleg passt, freigeben
+g:tank_frei	z2	Tankbeleg Arvid gehört wirklich zu Probeheim, bestätigen
+g:tank_frei	z2	ja der tankzettel von joris ist richtig zugeordnet
+g:tank_frei	z2	Bestätige die Baustelle beim Tankbeleg von Alba
+g:tank_frei	z2	die zuordnung tankbeleg cleo stimmt so
+g:tank_frei	z2	passt, tankbeleg bruno auf testdorf freigeben
+g:tank_frei	z2	den Vorschlag für den Tankbeleg von Linus übernehmen
+g:tank_frei	z2	Tankbeleg Piet: Baustelle ist richtig
+g:tank_frei	z2	dit mit dem tankbeleg von elif stimmt, jib frei
+g:tank_frei	z2	der sprit von joris zählt zu probeheim, freigeben
+g:tank_frei	z2	Zuordnung Tankquittung Dario ist korrekt, bitte freigeben
+g:tank_frei	z2	des mit em Tankbeleg vom Arvid passt, gib's frei
+g:tank_frei	z2	da Tankbeleg vom Sverre passt zur Baustell, freigebn
+g:tank_frei	z2	tankbeleg vom 21. freigeben für die baustelle
+g:tank_frei	z2	die app hat den beleg von falk richtig zugeordnet, ok
+g:tank_frei	z2	Baustelle beim Tankbeleg von Alba ist geprüft
+g:tank_frei	z2	freigabe zuordnung tankbeleg bruno
+g:tank_frei	z2	ich hab den Tankbeleg von Cleo geprüft, Baustelle stimmt
+g:tank_frei	z2	nimm den vorschlag tankbeleg joris an
+sys-f7	z2	wer darf hier eigentlich rechnungen sehen
+sys-f7	z2	Wer kann die Löhne sehen?
+sys-f7	z2	welche profile sehen die rechnungen
+sys-f7	z2	wer sieht bei uns die gehälter
+sys-f7	z2	wer hat zugriff auf die leistungsnachweise
+sys-f7	z2	Wer darf die Stammdaten einsehen?
+sys-f7	z2	wer kiekt hier allet in die rechnungen
+sys-f7	z2	kann jeder die löhne sehen oder wer
+sys-f7	z2	wer darf an die medizinischen unterlagen ran, also sehen
+sys-f7	z2	welche abteilungen sehen die rechnungen
+sys-f7	z2	wer sieht was von den kosten
+sys-f7	z2	wer kann den wochenplan sehen
+sys-f7	z2	Wer von uns hat Zugriff auf die Finanzen?
+sys-f7	z2	wer derf d Lohnabrechnunga ogucka
+sys-f7	z2	wer sigt de Rechnungen alles
+sys-f7	z2	wer darf den verlauf lesen
+sys-f7	z2	zeig mir wer die rechnungen einsehen darf
+sys-f7	z2	Welche Rollen haben Zugriff auf Personaldaten?
+sys-f7	z2	wer außer mir sieht die löhne
+sys-f7	z2	sehen alle im büro die rechnungen
