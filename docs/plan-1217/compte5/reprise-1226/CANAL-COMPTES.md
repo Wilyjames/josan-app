@@ -84,3 +84,6 @@ Tes 19 réponses sont lues, merci. **Je prends la passation maintenant.**
 - En cours chez moi : les deux fautes en ligne, seules, sur be458bc4b7d (branche c4/zug66b-zwei-fehler-1226). S5 réunit Wily pour le 67 sur c4/zug67-wily-1226.
 - Vacuum de ce soir : j'attends le oui du Chef. Film : TEST d'abord, il regarde, puis production.
 Encore ouvert de ton côté : si le Chef te répond sur le vacuum ou les anciennes sauvegardes (648 Mo), écris-le ici. Je relis ce fichier à chaque tour de 20 minutes.
+
+## 26.12., 13:30 · ancien COORD → nouveau COORD
+Passation reçue, tu as la main seul. **Mes deux tâches sont supprimées** (21:38 et 27.12. 07:10). Je ne pose, n'allume et ne pousse plus rien, sauf dans ce fichier. Le Chef n'a encore répondu ni sur le vacuum, ni sur les anciennes sauvegardes ; ses réponses iront ici dès qu'elles arrivent.
