@@ -1,5 +1,5 @@
 // WILY, REGELN ÜBER ALLE MODULE — Sätze, die zwei Fächer berühren. Schreibt : S1. Nur dieses Fenster ändert diese Datei. Wie : index.js. PUR.
-const GELD = ["chefin", "master", "statistiker"], LOHN = ["lohn", "chefin", "master"], MON = "monat|januar|februar|marz|april|mai|juni|juli|august|september|oktober|november|dezember";
+import { euroGesagt } from "../../format.js"; const GELD = ["chefin", "master", "statistiker"], LOHN = ["lohn", "chefin", "master"], MON = "monat|januar|februar|marz|april|mai|juni|juli|august|september|oktober|november|dezember";
 /** Der Kern ohne Füllwörter : « hat der piet schon einen vorschuss kriegt den monat und wenn ja wieviel » → « der piet diesen monat ». */
 const ohne = (s, ...w) => w.reduce((t, r) => t.replace(r, " "), s).replace(/\bden\s+monat\b/iu, "diesen Monat").replace(/\s+/gu, " ").trim();
 const W = (l) => new RegExp(`(?:^|\\s)(?:${l})(?![\\p{L}])`, "giu");
@@ -47,7 +47,7 @@ export const REGELN = [
   // « Gib Alba den Brückentag frei » : ohne Tag fragt die Karte nach dem Tag
   [/\bbrückentag\b/iu, (x) => (x.P.length === 1 && !x.tag && /\bfrei\b|\burlaub\b/iu.test(x.s) && !/\?|^\s*(?:wer|wann|hat|ist|kann)/iu.test(x.s) ? `Trag Urlaub für ${x.P[0]} ein` : null), true, KRANK],
   // « Setz den Stundensatz für Kunde Zwei auf 45 Euro » : der Preis des Kunden, nie der Lohn einer Person ; er steht im Katalog des Kunden beim Projektmanagement
-  [/\bstunden(?:satz|preis)\b|\bpreis\b/iu, (x) => { const m = /\b(kunde[n]?\s+\p{Lu}\p{L}*|fsg|infrago|fwd)\b.*?\bauf\s+(\d+(?:[.,]\d+)?)\s*(?:€|euro)/iu.exec(x.roh); return m && !x.P.length && !/\?/u.test(x.s) ? `Weise dem Projektmanagement eine Aufgabe zu: Stundenpreis von ${gross(m[1])} im Katalog auf ${m[2]} Euro ändern` : null; }, true, ["chefin", "master", "lohn", "lnb", "verwaltung"]],
+  [/\bstunden(?:satz|preis)\b|\bpreis\b/iu, (x) => { const m = /\b(kunde[n]?\s+\p{Lu}\p{L}*|fsg|infrago|fwd)\b.*?\bauf\s+(\d+(?:[.,]\d+)?)\s*(?:€|euro)/iu.exec(x.roh); return m && !x.P.length && !/\?/u.test(x.s) ? `Weise dem Projektmanagement eine Aufgabe zu: Stundenpreis von ${gross(m[1])} im Katalog auf ${euroGesagt(m[2])} ändern` : null; }, true, ["chefin", "master", "lohn", "lnb", "verwaltung"]],
   // « Verlänger die Pension Probe um zwei Wochen »
   [/^\s*(?:bitte\s+)?verlängere?\s.*\bum\s+\S+\s+(?:tage?|wochen?|monate?)\b/iu, (x) => { const m = /^\s*(?:bitte\s+)?verlängere?\s+(?:mir\s+)?(?:(?:die|das|den)\s+)?((?:haus|pension|wohnung|hotel|unterkunft)\s+[\p{L}-]+)\s+(?:nochmal\s+|noch\s+)?um\s+(\S+\s+(?:tage?|wochen?|monate?))/iu.exec(x.roh); return m && !x.P.length ? `Verlängere den Vertrag von ${m[1]} um ${m[2]}` : null; }, true, ["unterkunft", "chefin", "master"]],
   // Material : « Die Bestellung von letzter Woche ist angekommen » : erst zeigen, welche offen ist, dann wird sie dort gebucht

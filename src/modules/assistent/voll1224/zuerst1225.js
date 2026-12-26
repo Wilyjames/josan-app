@@ -1,5 +1,5 @@
 // WILY · WAS SONST IN DER FALSCHEN KARTE LANDET (Z1, 25.12.2026 ; Prüfung von Z0, Durchgang 1 und 2) : Fuhrpark, Kraftstoff, Material. Vor den anderen Lesern, jede Regel eng. Fehlt eine Angabe, fragt Wily. PUR.
-const fehlt = (kopf, frage, weiter) => ({ kopf, frage, weiter, fest: true });
+import { euroGesagt } from "../../../lib/format.js"; const fehlt = (kopf, frage, weiter) => ({ kopf, frage, weiter, fest: true });
 const zahl = (s) => String(s || "").replace(/\.(?=\d{1,2}$)/u, ",");
 const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
 export const FUHR_ZUERST = [
@@ -33,9 +33,9 @@ export const KRAFT_ZUERST = [
     return { kopf: "Tankbeleg", frage: `Die Liter auf einem eingereichten Beleg ändert die App nicht. ${p} reicht ihn richtig neu ein. Was soll ich tun?`, fest: true, chips: [{ text: "Beleg ablehnen", frage: `Lehn den Beleg von ${p}${tag} ab, Literzahl falsch` }, { text: "Neuen Beleg anfordern", frage: `Fordere den Tankbeleg von ${p}${tag} an` }] }; },
   // getankt, aber welches Fahrzeug
   (d) => { const l = /(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:l|liter)(?!\p{L})/u.exec(d.t); if (!l || d.auto || d.p || !/diesel|benzin|super|adblue|getankt|tank/u.test(d.t) || !/(?:^|\s)(?:trag|buch|erfass|notier|schreib|eintragen)/u.test(d.t) || /beleg|auf\s+(?:100|hundert)|verbrauch/u.test(d.t) || !d.alle.length) return null; const am = d.tag ? `, am ${d.tag.de}` : "";
-    return { kopf: "Getankt", frage: `Welches Fahrzeug hat ${zahl(l[1])} Liter getankt?`, fest: true, chips: d.alle.slice(0, 12).map((f) => d.name(f)).map((n) => ({ text: n, frage: `Neuer Tankbeleg: ${zahl(l[1])} Liter, ${n}${d.euro ? `, ${zahl(d.euro)} Euro` : ""}${am}` })) }; },
+    return { kopf: "Getankt", frage: `Welches Fahrzeug hat ${zahl(l[1])} Liter getankt?`, fest: true, chips: d.alle.slice(0, 12).map((f) => d.name(f)).map((n) => ({ text: n, frage: `Neuer Tankbeleg: ${zahl(l[1])} Liter, ${n}${d.euro ? `, ${euroGesagt(zahl(d.euro))}` : ""}${am}` })) }; },
   // bar gezahlt, das Geld zurück an die Person
-  (d) => (d.p && d.euro && /(?:^|\s)bar(?!\p{L})|selbst\s+(?:be)?zahlt|ausgelegt|vorgestreckt|eigene\p{L}*\s+(?:tasche|geld)/u.test(d.t) && /wieder\s?(?:bekomm|krieg|hab)|zurück/u.test(d.t) && !/schuld|zurückgezahlt|lohn|abzieh/u.test(d.t) ? `${d.p} ${zahl(d.euro)} Euro erstatten` : null),
+  (d) => (d.p && d.euro && /(?:^|\s)bar(?!\p{L})|selbst\s+(?:be)?zahlt|ausgelegt|vorgestreckt|eigene\p{L}*\s+(?:tasche|geld)/u.test(d.t) && /wieder\s?(?:bekomm|krieg|hab)|zurück/u.test(d.t) && !/schuld|zurückgezahlt|lohn|abzieh/u.test(d.t) ? `${d.p} ${euroGesagt(zahl(d.euro))} erstatten` : null),
 ];
 /** « Handlampe 12 » : die Nummer eines Geräts oder zwölf Stück ? Nur mit Artikel in der Einzahl direkt vor der Zahl. */
 const nummer = (d) => { if (!d.a) return 0; const w = d.a.toLowerCase().replace(/\s*\(.*$/u, ""), i = d.t.indexOf(w); if (i < 0 || /(?:\d|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)\s+$/u.test(d.t.slice(0, i))) return 0; const m = /^(?:\s+(?:nr\.?|nummer))?\s+(\d{1,4})(?=\s|,|$)(?!\s*(?:stück|stk|euro|mal))/u.exec(d.t.slice(i + w.length)); return m ? +m[1] : 0; };

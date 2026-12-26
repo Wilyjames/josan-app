@@ -1,5 +1,5 @@
 // JOSAN · Zwanzig weitere Fragen für den FUHRPARK (S1-FRAGEN, 24.12.2026) : Übergaben, Versicherung, Reparaturen, Bußgelder, Sitze, Verbrauch. Die Regeln sind die der Fuhrpark-Bildschirme.
-import { sitzplaetze } from "../../../../../modules/fahrgemeinschaft/sitze.js";
+import { euroGesagt } from "../../../../format.js"; import { sitzplaetze } from "../../../../../modules/fahrgemeinschaft/sitze.js";
 import { fahrtenbuch } from "../../../../../modules/fuhrpark/fahrzeugAkte.js"; import { preisJeLiter } from "./mehrKraftstoff.js";
 import { wagen, fzName } from "./fuhrpark.js";
 import { leerImFeld, satz, zahlWort, zahl, zeitraum, inZeit, istPerson, nameVon, datum, tagVon, zeitpunkt, txt, liste, lebt, euro, rueckfrage } from "../werkzeug.js";
@@ -67,7 +67,7 @@ export const MEHR_FUHRPARK = {
         const da = alle.filter((f) => +f.verbrauch > 0), p = preisJeLiter(x), mittel = da.reduce((s, f) => s + +f.verbrauch, 0) / (da.length || 1), je = (f) => `${euro(+f.verbrauch / 100 * p.preis)} je Kilometer`;
         const nie = "Gefahrene Kilometer misst die App nicht.", fehlt = !da.length ? "Bei keinem Fahrzeug ist ein Verbrauch eingetragen." : p.offen ? "Die Tankbelege sind gerade nicht lesbar." : !p.preis ? "Auf keinem Tankbeleg stehen Liter und Betrag zusammen, deshalb fehlt der Preis je Liter." : "";
         if (fehlt) return satz(`Was ein Kilometer an Sprit kostet, kann ich nicht rechnen. ${fehlt}`, [], { ziel, grenze: nie });
-        const grenze = `Geschätzt aus dem eingetragenen Verbrauch und ${zahl(p.preis, 2)} € je Liter von ${zahlWort(p.n, "Tankbeleg", "Tankbelegen")}. ${nie}${da.length < alle.length ? ` Bei ${zahlWort(alle.length - da.length, "Fahrzeug", "Fahrzeugen")} fehlt der Verbrauch.` : ""}`;
+        const grenze = `Geschätzt aus dem eingetragenen Verbrauch und ${euroGesagt(zahl(p.preis, 2), true)} je Liter von ${zahlWort(p.n, "Tankbeleg", "Tankbelegen")}. ${nie}${da.length < alle.length ? ` Bei ${zahlWort(alle.length - da.length, "Fahrzeug", "Fahrzeugen")} fehlt der Verbrauch.` : ""}`;
         if (v) return satz(`${fzName(v)}: etwa ${je(v)}.`, [], { ziel, grenze });
         return satz(`Etwa ${euro(mittel / 100 * p.preis)} je Kilometer, im Schnitt über ${zahlWort(da.length, "Fahrzeug", "Fahrzeuge")}.`, [...da].sort((a, b) => b.verbrauch - a.verbrauch).map((f) => ({ text: `${fzName(f)}: ${je(f)}`, ziel })), { ziel, max: 20, grenze });
       }

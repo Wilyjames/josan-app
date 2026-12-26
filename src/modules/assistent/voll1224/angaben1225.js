@@ -1,7 +1,7 @@
 // WILY · KEINE ANGABE GEHT VERLOREN (MA-1, 25.12.2026) — was ein Tag mit seiner Woche meint, steht als Datum da, bevor eine Karte liest. PUR.
 //  « freitag nächste woche », « übernächste woche dienstag », « freitag in einer woche », « montag bis mittwoch nächster woche », « letzte woche montag », « kw 2 dienstag » : jede Karte las das bisher anders, oft als ganze Woche.
 //  Nur wo Tag und Woche zusammen gesagt sind. « nächsten Freitag », « nächste Woche » allein, « auf nächste Woche » (kopieren, verlegen) bleiben, wie sie sind.
-import { alsMuster } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js";
+import { euroGesagt } from "../../../lib/format.js"; import { alsMuster } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js";
 
 const TAGE = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], KURZ = { mo: 0, di: 1, mi: 2, do: 3, fr: 4, sa: 5, so: 6 };
 const T = "(?:montags?|dienstags?|mittwochs?|donnerstags?|freitags?|samstags?|sonnabends?|sonntags?)", KU = "(?:mo|di|mi|do|fr|sa|so)", BIND = "(?:\\s*(?:,|und|\\+|bis(?:\\s+(?:zum\\s+|einschließlich\\s+)?)?|-|–)\\s*(?:am\\s+)?)", ENDE = "(?![\\p{L}\\d])";
@@ -68,7 +68,7 @@ const PLAN = /^((?:Plane|Setz|Versetze|Verschieb)\s+(\p{Lu}[\p{L}-]+(?:\s\p{Lu}[
  */
 export function angabenTreu(roh, neu, { leute = [] } = {}) {
   const r = String(roh || "").split(/:\s/u)[0], n = grundKommtMit(roh, neu).replace(/(\s(?:von|bis|ab|für))\s(Morgen|Heute|Übermorgen)(?=\s|$)/gu, (_, a, b) => `${a} ${b.toLowerCase()}`); let m;
-  if ((m = /Stundensatz\s+(\d+(?:[,.]\d+)?)\s*€/u.exec(n)) && /(?:^|\s)(?:mehr|weniger|erhöh\p{L}*|drauf|zusätzlich|obendrauf)(?!\p{L})/iu.test(r) && !/(?:^|\s)(?:auf|statt|jetzt)\s+\d/iu.test(r)) return { frage: "Wie hoch ist der neue Stundensatz im Ganzen?", mehr: [`${m[1]} € ${/weniger/iu.test(r) ? "weniger" : "mehr"} habe ich verstanden. Eingetragen wird immer der ganze Satz, zum Beispiel 16,20 €. Es ist nichts geändert.`] };
+  if ((m = /Stundensatz\s+(\d+(?:[,.]\d+)?)\s*€/u.exec(n)) && /(?:^|\s)(?:mehr|weniger|erhöh\p{L}*|drauf|zusätzlich|obendrauf)(?!\p{L})/iu.test(r) && !/(?:^|\s)(?:auf|statt|jetzt)\s+\d/iu.test(r)) return { frage: "Wie hoch ist der neue Stundensatz im Ganzen?", mehr: [`${euroGesagt(m[1], true)} ${/weniger/iu.test(r) ? "weniger" : "mehr"} habe ich verstanden. Eingetragen wird immer der ganze Satz, zum Beispiel 16,20 €. Es ist nichts geändert.`] };
   if ((m = PLAN.exec(n)) && !/\d:\d{2}|uhr/iu.test(n)) {
     const x = r.replace(/\d{1,2}\.\d{1,2}\.(?:\d{4})?/gu, " # "), sp = SPANNE.exec(x), a = sp && uhrZeit(sp[1]), b = sp && uhrZeit(sp[2]); if (a && b && a !== b && (sp[3] || /schicht|nacht|:/iu.test(x) || Number(b.slice(0, 2)) !== Number(a.slice(0, 2)) + 1)) return `${m[1]} von ${a} bis ${b} Uhr${m[4] || ""}`;
     const e = EIN_UHR.exec(x), u = e && uhrZeit(e[2]); if (u && /(?:^|\s)(?:erst|nur|schon|früher|später)(?!\p{L})/iu.test(x)) return `${m[2]} arbeitet am ${m[3]} ${/^bis/iu.test(e[1]) ? "nur bis" : "erst ab"} ${u} Uhr`;
