@@ -153,7 +153,7 @@ const VERB = "^(?:bitte\\s+)?(?:änder|aender|setz|stell|trag|korrigier|aktualis
 export const AKTE_GESTEN = Object.freeze([
   g("vertragsart", "Vertrag ändern", new RegExp(`${VERB}.*(?:vollzeit|teilzeit|werkstudent|minijob|geringfügig)`, "iu"), vertragLesen, { schirme: ["loehne"] }),
   g("wochenstunden", "Wochenstunden ändern", new RegExp(`${VERB}.*\\b(?:wochenstunden|vertragsstunden|stunden\\s+(?:pro|je|in\\s+der)\\s+woche)`, "iu"), stundenLesen, { schirme: ["loehne"] }),
-  g("urlaubskonto", "Urlaubskonto ändern", new RegExp(`${VERB}.*(?:\\burlaubsanspruch|(?:\\burlaubs|\\s)übertrag)`, "iu"), kontoLesen, { schirme: ["urlaubverw"] }),
+  g("urlaubskonto", "Urlaubskonto ändern", new RegExp(`^(?!.*(?:zeitkonto|azk|arbeitszeitkonto))(?:${VERB}.*(?:\\burlaubsanspruch|(?:\\burlaubs|\\s)übertrag))`, "iu"), kontoLesen, { schirme: ["urlaubverw"] }),
   g("person_entfernen", "Person entfernen", /^(?:bitte\s+)?(?:entfern|lösch|nimm)\S*\s+(?:(?:den|die|herrn?|frau)\s+)?(?:mitarbeiter(?:in)?|person)\s/iu, entfernenLesen, { stufe: STUFE.ZEIGEN, auftrag: "oeffnen" }),
   g("person_feld", "Angabe ändern", new RegExp(`(?:${VERB}|^(?:die|der|das)\\s(?=.*\\s(?:ist|lautet)\\s+(?:jetzt|nun|ab\\s+jetzt)\\s)).*(?:telefon|handy|mobil|rufnummer|e-?mail|\\bmail|geburtstag|geburtsdatum|eintritt|startpunkt|wohnort|anschrift|adresse)`, "iu"), feldLesen, { passt: (s, welt) => !KEIN.test(s) && !!Object.keys(FELD).find((k) => FELD[k].re.test(wertIm(s).kopf)) && maVon(welt).length > 0 }),
 ]);

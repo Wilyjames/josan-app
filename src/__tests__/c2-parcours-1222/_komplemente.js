@@ -912,6 +912,8 @@ export const NEXT_APP = Object.freeze([
 export const SPERRE_1223 = Object.freeze({
   // A6 lot 15 (23.12) : l'onglet ouvert reste visible
   "src/modules/unterkunft/components/UnterkunftBereich.jsx": Object.freeze([
+    Object.freeze(['import { zielWunsch } from "../../../lib/navigation/zielWunsch1226.js"; import { useMemo', "import { useMemo"]),   // 26.12 (A1) : « Zur Quelle » ouvre le bon onglet ; sans vœu, l'onglet d'hier
+    Object.freeze(['useState(() => (zielWunsch("unterkunft") || {}).reiter || "entscheidung")', 'useState("entscheidung")']),
     // 25.12 (Ordre du Chef) : die gewählte Woche ändert jeden Reiter mit Datum ; bewiesen von gemeinsam/__tests__/woche-oben-module-1225
     Object.freeze(["import { kopfWocheVon } from \"../../kraftstoff/kopfWoche1225.js\"; ", ""]),
     Object.freeze(["const MIT_WOCHE = new Set([\"entscheidung\", \"zuordnungen\", \"vertraege\"]); ", ""]),

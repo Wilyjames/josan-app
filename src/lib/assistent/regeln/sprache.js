@@ -62,7 +62,7 @@ export const REGELN = [
   [/\bwohnt\s+nicht\s+mehr\b|\bist\s+umgezogen\b/iu, (x) => (x.P.length === 1 && !/\?|\d/u.test(x.s) ? `Ändere die Adresse von ${x.P[0]}` : null), true, ["verwaltung", "chefin", "master"]],
   [/\b(?:verheiratet|geheiratet|geschieden)\b/iu, (x) => (x.P.length === 1 && !/\?|\bheißt\b/iu.test(x.s) ? `Weise der Verwaltung eine Aufgabe zu: ${x.P[0]} fragen, ob sich Name oder Steuerklasse geändert haben (${/geschieden/iu.test(x.s) ? "geschieden" : "verheiratet"})` : null), true, ["verwaltung", "chefin", "master", "lohn"]],
   // Fuhrpark : « Beim Kombi 4 sind die Reifen abgefahren »
-  [/\b(?:reifen|bremsen|bremsbeläge|wischer)\b.*\b(?:abgefahren|runter|verschlissen|abgenutzt|durch)\b/iu, (x) => (x.w && !/\?/u.test(x.s) ? `Weise dem Fuhrpark eine Aufgabe zu: ${x.w} braucht neue ${gross(/reifen|bremsbeläge|bremsen|wischer/iu.exec(x.s)[0])}` : null), true, ["fuhrpark", "einsatzleiter", "teamleiter", "chefin", "master", "fahrgemeinschaft"]],
+  [/\b(?:reifen|bremsen|bremsbeläge|wischer)\b.*\b(?:abgefahren|runter|verschlissen|abgenutzt|durch)\b/iu, (x) => (x.w && !/\?|(?:^|\s)(?:ge)?sperr|keiner\s+mehr/iu.test(x.s) ? `Weise dem Fuhrpark eine Aufgabe zu: ${x.w} braucht neue ${gross(/reifen|bremsbeläge|bremsen|wischer/iu.exec(x.s)[0])}` : null), true, ["fuhrpark", "einsatzleiter", "teamleiter", "chefin", "master", "fahrgemeinschaft"]],
   // Fahrten : « Falk nimmt morgen keinen mit »
   [/\bnimmt\b.*\b(?:keinen|niemand(?:en)?|keine)\b.*\bmit\b/iu, (x) => (x.P.length === 1 && !/\?/u.test(x.s) ? `Lös die Fahrt von ${x.P[0]}${x.tag ? ` am ${x.tag}` : ""} auf` : null), true, ["fahrgemeinschaft", "einsatzleiter", "chefin", "master"]],
   // Material : « Schick das Megafon nach Probeheim »
