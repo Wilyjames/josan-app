@@ -1,6 +1,6 @@
 // Z2, 26.12.2026 (FEHLT-1225) — DREI FRAGEN ZUM LEISTUNGSNACHWEIS, die niemand kannte : was für eine Person draufsteht (Funktion, Zeiten, Pause, Stunden), wo die Pause fehlt, die letzte LN-Nummer.
 // Der Nachweis entsteht aus dem Plan, darum stehen hier die Werte des Plans ; was jemand von Hand auf das Blatt schreibt, liest die App nicht. genau1225.js legt sie vor den Leser ; Recht und Quellen bleiben seine. PUR.
-import { satz, zahlWort, zeitraum, schichtenIn, datum, tagWort, txt, liste, stunden, istOrt, uhr } from "../werkzeug.js"; import { gleicherName, parseHM } from "../../../../format.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, schichtenIn, datum, tagWort, txt, liste, stunden, istOrt, uhr } from "../werkzeug.js"; import { gleicherName, parseHM } from "../../../../format.js"; import { isoWeek } from "../../../../dates.js"; import { tage } from "./ln.js";
 
 const LNZ = { view: "ln" }, PLAN = { view: "plan" }, HAND = "Das sind die Werte aus dem Plan, daraus entsteht der Leistungsnachweis. Was jemand von Hand auf das Blatt schreibt, liest die App nicht.";
 const spanneMin = (e) => { const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); return a == null || b == null ? null : b - a + (b <= a ? 1440 : 0); }, pauseMin = (e) => { const s = spanneMin(e); return s == null || !(+e.net > 0) ? null : Math.max(0, s - +e.net); };
@@ -23,4 +23,16 @@ function nummer(x) {
   const zeile = (d) => `${txt(d.lnNummer)}${txt(d.baustelle) ? `, ${txt(d.baustelle)}` : ""}${datum((d.zeitraum || {}).von) ? `, ab ${datum(d.zeitraum.von)}` : ""}`; if (!l.length) return satz(`${wo ? `${wo}: ` : ""}Noch kein Leistungsnachweis hat eine Nummer.`, [], { ziel: LNZ, grenze: "Eine Nummer bekommt der Nachweis, wenn das Büro ihn vorbereitet." });
   return satz(`${wo ? `${wo}: ` : ""}Der letzte Leistungsnachweis hat die Nummer ${zeile(l[0])}.`, l.slice(1).map((d) => ({ text: zeile(d), ziel: LNZ })), { ziel: LNZ, max: 6 });
 }
-export const LN_FEHLT = [["ln-f4", { drauf, pausen, nummer }]];
+/** « Welche Wochen sind bei den Nachweisen noch offen », « Welche fehlen im Dezember » : Woche für Woche, nur was fehlt oder abgelehnt ist (nicht, was noch kommt). */
+function wochen(x) {
+  const z = x.f.zeit.genannt ? zeitraum(x.f) : null, l = tage(x, z ? wochenIn(x, z) : x.weeks).filter((e) => e.needsLn && e.lnStand === "fehlt" && (!z || inZeit(e.iso, z)) && (!x.f.baustelle || istOrt(x, txt(e.title)))), wo = `${z ? z.wort : "Im geladenen Plan"}${x.f.baustelle ? `, ${x.f.baustelle}` : ""}`, je = new Map();
+  for (const e of [...l].sort((a, b) => a.iso.localeCompare(b.iso))) { const k = isoWeek(new Date(`${e.iso}T12:00:00`)); je.set(k, [...(je.get(k) || []), e]); } if (!l.length) return satz(`${wo}: Es fehlt kein Leistungsnachweis.`, [], { ziel: LNZ });
+  return satz(`${wo}: ${zahlWort(l.length, "Leistungsnachweis fehlt", "Leistungsnachweise fehlen")}, in ${zahlWort(je.size, "Woche", "Wochen")}.`, [...je].map(([k, a]) => ({ text: `KW ${k}: ${a.length}, ${[...new Set(a.map((e) => txt(e.title)))].join(", ")}`, ziel: LNZ })), { ziel: LNZ, max: 12, grenze: "Gezählt ist je Tag, bis heute. Abgelehnte ohne Ersatz zählen mit." });
+}
+/** « Von welcher Baustelle fehlen die meisten Nachweise » : je Baustelle gezählt, die meisten zuerst. */
+function orte(x) {
+  const z = x.f.zeit.genannt ? zeitraum(x.f) : null, wo = z ? z.wort : "Im geladenen Plan", je = new Map(); for (const e of tage(x, z ? wochenIn(x, z) : x.weeks)) if (e.needsLn && e.lnStand === "fehlt" && (!z || inZeit(e.iso, z))) je.set(txt(e.title), (je.get(txt(e.title)) || 0) + 1);
+  const l = [...je].sort((a, b) => b[1] - a[1]), n = (k) => zahlWort(k, "Leistungsnachweis", "Leistungsnachweise"); if (!l.length) return satz(`${wo}: Es fehlt kein Leistungsnachweis.`, [], { ziel: LNZ }); const G = l.filter(([, k]) => k === l[0][1]).map(([t]) => t);
+  return satz(`${wo}: Am meisten fehlt bei ${G.slice(0, 3).join(" und ")}, ${G.length > 1 ? "je " : ""}${n(l[0][1])}.`, l.map(([t, k]) => ({ text: `${t}: ${k}`, ziel: LNZ })), { ziel: LNZ, max: 12, grenze: "Gezählt ist je Tag, bis heute." });
+}
+export const LN_FEHLT = [["ln-f4", { drauf, pausen, nummer }], ["ln-f1", { wochen, orte }]];

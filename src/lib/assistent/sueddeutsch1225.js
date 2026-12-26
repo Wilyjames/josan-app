@@ -3,6 +3,7 @@
 const TAGE = "mon|diens|donners|frei|sams|sonn";
 /** Diese Wörter allein sagen schon : so spricht man im Süden. */
 const DEUTLICH = {
+  koa: "kein", koan: "keinen", koane: "keine", wieda: "wieder", abgem: "abgegeben", hoid: "halt", amoi: "einmal", zwoa: "zwei",   // bairisch (Z2 26.12)
   isch: "ist", hot: "hat", hots: "hat es", ond: "und", koi: "kein", koin: "keinen", koine: "keine", koiner: "keiner", oiner: "einer", oine: "eine", oim: "einem", oin: "einen", oimol: "einmal", noi: "nein", zwoi: "zwei", net: "nicht", ned: "nicht", nimme: "nicht mehr", nimmer: "nicht mehr", ebbes: "etwas",
   hend: "haben", hen: "haben", hemmer: "haben wir", hosch: "hast du", hoscht: "hast du", kosch: "kannst du", kannsch: "kannst du", kannscht: "kannst du", bisch: "bist du", send: "sind", dät: "würde", dätsch: "würdest du", däts: "würde es", hoißt: "heißt", woisch: "weißt du", woiß: "weiß", goht: "geht", gheet: "gehört", ghört: "gehört", ghett: "gehabt", ghet: "gehabt", gwä: "gewesen", gwesa: "gewesen", gwese: "gewesen", muas: "muss", mus: "muss",
   zom: "zum", zor: "zur", om: "um", onser: "unser", onsere: "unsere", vum: "vom", vun: "von", fer: "für", fir: "für", uff: "auf", uffm: "auf dem", ufm: "auf dem", ausm: "aus dem", naus: "raus", nuff: "rauf", nauf: "rauf", nunner: "runter", riwwer: "rüber", nüber: "rüber", ens: "ins", ibber: "über", iwwer: "über", iber: "über", gega: "gegen", gegga: "gegen", wega: "wegen", wegga: "wegen", onderwegs: "unterwegs", übrhaupt: "überhaupt",

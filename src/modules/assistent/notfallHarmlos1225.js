@@ -14,7 +14,7 @@ const DE = teile([
   "reagiert\\s+(?:gar\\s+)?(?:nicht|net|ned|nich)\\s+auf\\s+(?:mein\\w*\\s+|unser\\w*\\s+|den\\s+|die\\s+)?(?:mail\\w*|nachricht\\w*|anruf\\w*|telefon\\w*|sms|hebel|knopf|brief\\w*|antrag\\w*|frage\\w*)", "(?:ist|sind|hat)\\s+(?:mir|uns)\\s+(?:gut\\s+|sehr\\s+)?gefallen$",
   "steht?\\s+(?:nicht|net|ned|nich)\\s+auf\\s+(?:de[mrn]|einer|einem|unserer|meiner|ner)", "(?:aus|von)\\s+(?:der|dem)\\s+(?:app|gruppe|liste|chat|system|plan|programm|kurs|schule|firma)\\s+(?:raus)?geflogen|rausgeflogen\\s+aus\\s+(?:der|dem)\\s+(?:app|gruppe|liste|chat|system|plan)", "verbrannt\\s+(?:von|in)\\s+der\\s+sonne|(?:von|in)\\s+der\\s+sonne\\s+verbrannt",
   "(?:das|den|die|ein|einen)\\s+(?:schild|zaun|gitter|tor|poller|pfosten|bake|mulltonne|bordstein)\\s+(?:um|an)gefahren", "aus\\s+(?:dem\\s+)?bett\\s+gefallen", "in\\s+(?:den\\s+)?urlaub\\s+geflogen",
-  "(?:die\\s+|meine\\s+)?(?:fusse|beine)\\s+(?:mal\\s+)?(?:hoch\\s*(?:legen|gelegt|leg\\w*)|ausruhen|vertreten)",
+  "auf\\s+die\\s+(?:fusse|zehen)\\s+(?:zu\\s+)?tret\\w*", "(?:die\\s+|meine\\s+)?(?:fusse|beine)\\s+(?:mal\\s+)?(?:hoch\\s*(?:legen|gelegt|leg\\w*)|ausruhen|vertreten)",
 ]);
 const FREMD = teile([
   // fr
