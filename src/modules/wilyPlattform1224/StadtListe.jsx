@@ -3,7 +3,7 @@
 //  Rien ne part tant que la page ne l'a pas demandée. Lecture seule : l'appui passe par planspielFassung/loesen/empfang.js.
 //  D'abord les étapes avec les boutons déjà connus ; ce qui demande un calcul (« Hanno einsetzen », jusqu'à quand) arrive ensuite, un cas après l'autre, dans l'ordre de la liste.
 // ============================================================
-import { useEffect, useMemo, useReducer, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useReducer, useState } from "react";
 import { tt } from "../../i18n.js";
 import { erledigtAbonnieren } from "../../components/loesen/erledigt.js";
 import { werJetzt } from "../../lib/zwilling/loesen/ausfuehren.js";
@@ -39,7 +39,9 @@ export function Liste({ sag }) {
   const profil = werJetzt().drole, ctx = useMemo(() => ({ kontext: { drole: profil } }), [profil]), [n, neu] = useReducer((x) => x + 1, 0), [minute, setMinute] = useState(() => Math.floor(Date.now() / 6e4));
   useEffect(() => { const t = setInterval(() => setMinute(Math.floor(Date.now() / 6e4)), 20000); return () => clearInterval(t); }, []);
   useEffect(() => erledigtAbonnieren(neu), []);   // un appui dans la ville, son Rückgängig, sa preuve
-  const liste = useGemeinsameListe(ctx), entscheidungen = useEntscheid(profil), lohn = useLohnSchritte(profil, !!liste), haus = useHausSchritte(profil, liste), wieder = useWiederDa(liste), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen, profil, lohn, haus, wieder }), [liste, minute, entscheidungen, profil, lohn, haus, wieder]);
+  const liste = useGemeinsameListe(ctx), entscheidungen = useEntscheid(profil), lohn = useLohnSchritte(profil, !!liste), haus = useHausSchritte(profil, liste), wieder = useWiederDa(liste);
+  /* Die Woche rechnet in einem eigenen Zug, nicht mitten im Zeichnen der ganzen App : zusammen stand der Film der Stadt am langsamen Telefon 0,19 s. */
+  const q = useDeferredValue(useMemo(() => ({ liste, jetzt: minute * 6e4, entscheidungen, profil, lohn, haus, wieder }), [liste, minute, entscheidungen, profil, lohn, haus, wieder])), woche = useMemo(() => { const { liste: l, ...rest } = q; return wocheFertig(l, { ...rest, loesen: loesenVon }); }, [q]);
   const reihe = useMemo(() => { let t = null; return dossierReihe({ melden: () => { t ||= setTimeout(() => { t = null; neu(); }, SAMMELN_MS); } }); }, []); useEffect(() => () => reihe.halt(), [reihe]);
   useEffect(() => { const fertig = woche ? getanNachziehen(alleSchritte(woche)) : []; reihe.setzen(woche ? wegSicht(woche, { fertig }).zeig : []); sag(stadtListe(woche, { fertig, geprueft: new Set(fertig.filter(geprueft).flatMap(dingeVon)), ergebnis, dossierVon: reihe.von, tt })); }, [woche, n, reihe, sag]);
   return null;

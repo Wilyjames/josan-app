@@ -17,7 +17,7 @@ describe("getauschte Tage", () => {
   });
   it("ein Tag nur mit neuem Fahrzeug : es steht da, dass niemand Neues kommt", () => {
     const w = fall([weg(1, [s(DO, "a"), { ...FR, text: "Fahrzeug für „Übung“", person: "Person F", personId: "f", fahrzeug: "Bus 5", fahrzeugId: "b5", zuBestaetigen: [] }])]).wege[0];
-    expect(w.fahrzeug).toMatch(/^Bus 5, fährt Person F · Fr 25\.12\.2026: nur das Fahrzeug wechselt, keine neue Person$/);
+    expect(w.fahrzeug).toMatch(/^Bus 5, fährt Person F · Fr 25\.12\.2026: nur das Fahrzeug würde wechseln, keine neue Person$/);
   });
   it("eine Person für alle Tage : kein Tag bei der Person", () => { expect(fall([weg(1, [s(DO, "a"), s(FR, "a")])]).wege[0].personen[0].wann).toBe(undefined); });
 });

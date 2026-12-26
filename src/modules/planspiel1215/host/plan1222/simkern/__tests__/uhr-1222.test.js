@@ -68,7 +68,7 @@ describe("rien ne commence avant maintenant", () => {
 describe("le titre compte les véhicules, pas les Schichten", () => {
   const x = (id, fz, wer) => ({ engagementId: id, zustand: "bereit", besetzung: wer ? [{ neu: true, personId: wer }] : [], fahrzeug: { fahrzeugId: fz, art: "neu" } });
   it("2 véhicules sur 3 Schichten ; 1 sur 1 comme avant", () => {
-    expect(optionTitel({ wahl: [x("A", "V1", "p"), x("B", "V1", "p"), x("C", "V2")] })).toBe("1 Person springt ein, 2 Fahrzeuge wechseln (in 3 Schichten)");
-    expect(optionTitel({ wahl: [x("A", "V1")] })).toBe("1 Fahrzeug wechselt"); expect(optionTitel({ wahl: [x("A", "V1"), x("B", "V1")] })).toBe("1 Fahrzeug wechselt (in 2 Schichten)");
+    expect(optionTitel({ wahl: [x("A", "V1", "p"), x("B", "V1", "p"), x("C", "V2")] })).toBe("1 Person könnte einspringen, 2 Fahrzeuge würden wechseln (in 3 Schichten)");
+    expect(optionTitel({ wahl: [x("A", "V1")] })).toBe("1 Fahrzeug würde wechseln"); expect(optionTitel({ wahl: [x("A", "V1"), x("B", "V1")] })).toBe("1 Fahrzeug würde wechseln (in 2 Schichten)");
   });
 });

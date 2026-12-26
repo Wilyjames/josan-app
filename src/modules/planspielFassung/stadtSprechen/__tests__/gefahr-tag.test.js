@@ -33,7 +33,7 @@ const f = (id, fo, mehr = {}) => ({ id, n: id, ti: id, x: '', st: null, stt: '',
 const FAELLE = [
   f('pflicht-a', [['el', 'Beispielheim, Mi 23.12.2026, 22:00–06:00 Uhr: fällt aus', 22.5, 'x', 'einsatzleitung', 3]]),
   f('posten-b', [['el', 'Der Plan verlangt 2 × 150 SA, belegt ist 1.', 7.5, 'x', 'wochenplan', -1], ['el', 'Musterbau, Do 24.12.2026, 07:00–15:00 Uhr: Team nicht vollständig', 15, 'w', 'einsatzleitung', 2], ['ln', 'Der Leistungsnachweis zeigt nur eine Person.', 7.5, 'w', 'berichte', -1], ['kr', 'Die Tankanfrage der entfernten Person bleibt zu prüfen.', null, 'w', 'kraftstoff', -1]],
-    { ti: 'Musterbau: eine 150 SA fehlt', bis: '24.12.2026, 07:00 Uhr', bed: [['Person einsatzbereit', 'niemand abwesend', 'ok'], ['Material', '2 von 2 ohne Lagerartikel', 'w'], ['Fahrt', 'niemand eingeteilt', 'x']], opt: [{ n: '1 Person springt ein', std: 7.5 }] }),
+    { ti: 'Musterbau: eine 150 SA fehlt', bis: '24.12.2026, 07:00 Uhr', bed: [['Person einsatzbereit', 'niemand abwesend', 'ok'], ['Material', '2 von 2 ohne Lagerartikel', 'w'], ['Fahrt', 'niemand eingeteilt', 'x']], opt: [{ n: '1 Person könnte einspringen', std: 7.5 }] }),
   f('fahrzeug-c', [['fp', 'Kein Fahrzeug im Team ist nutzbar oder kein Fahrer darf es fahren.', null, 'x', 'fuhrpark', -1], ['el', 'Nordhalle, Do 24.12.2026, 06:00–14:00 Uhr', 16, 'w', 'einsatzleitung', 5], ['fg', 'Prüft Fahrer und Mitfahrer.', null, 'w', 'fahrgemeinschaft', -1]], { ti: 'Nordhalle: kein nutzbares Fahrzeug im Team', wer: 'fp', p: ['fp', 'el'], oo: ['Kein freies Fahrzeug gefunden.'] }),
 ]
 const welt = (mehr = {}) => ({ D1: { o, ma: [], h: {} }, D2: { f: FAELLE }, kern: { heute: HEUTE, jetzt: berlinMinuten(HEUTE, '10:00'), eo: Object.fromEntries(o.map((_, i) => ['w|0|' + i, i])), welt: { engagements: [] } }, k: 'gf', ...mehr })
@@ -76,7 +76,7 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
     expect(r.saetze[0]).toEqual({ kopf: true, text: 'Morgen, Donnerstag, 24.12.2026: 31 Std. Arbeit in Gefahr, 2 Schichten. Zuerst: Nordhalle, 06:00 Uhr.' })
     const k = r.saetze.filter((s) => s.karte).map((s) => s.karte)
     expect(k[0]).toEqual({ name: 'Nordhalle · 06:00–14:00 Uhr', pastille: '16 Std.', zeile: 'Fahrzeug oder Fahrer fehlt.\nKein freies Fahrzeug gefunden.\nDaran hängt: Fuhrpark, Fahrgemeinschaft.\nDran: Fuhrpark.' })
-    expect(k[1]).toEqual({ name: 'Musterbau · 07:00–15:00 Uhr', pastille: '15 Std.', zeile: '1 × Sakra nicht besetzt.\nBester Weg: 1 Person springt ein (7,5 Std.).\nDaran hängt: Einsatzleitung, LN-Management, Kraftstoff.\nEs fehlt: Material, Fahrt.\nDran: Einsatzleitung · Frist 24.12.2026, 07:00 Uhr.' })
+    expect(k[1]).toEqual({ name: 'Musterbau · 07:00–15:00 Uhr', pastille: '15 Std.', zeile: '1 × Sakra nicht besetzt.\nBester Weg: 1 Person könnte einspringen (7,5 Std.).\nDaran hängt: Einsatzleitung, LN-Management, Kraftstoff.\nEs fehlt: Material, Fahrt.\nDran: Einsatzleitung · Frist 24.12.2026, 07:00 Uhr.' })
     for (const c of k) expect(c.zeile.split('\n').length).toBeLessThanOrEqual(5)   // calme : cinq lignes courtes au plus
     expect(t).toMatch(/Gerechnet, nicht ausgeführt/); expect(t).not.toMatch(/Beispielheim|23\.12\./)
     expect(r.gesten.map((g) => g.ziel)).toEqual([{ fall: 'fahrzeug-c' }, { fall: 'posten-b' }]); expect(r.gesten[0].text).toBe('Im Digitalen Zwilling öffnen: Nordhalle: kein nutzbares Fahrzeug im Team')
@@ -104,7 +104,7 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
   it('le moteur de la ville donne le meilleur Weg quand il sait jouer le cas ; il se tait : dit', async () => {
     const b = welt(); b.kern.faelle = { 'posten-b': { ids: ['w|0|2'] } }
     const ja = await frag('Was ist morgen gefährlich?', b, async (q) => (q.art === 'fall' && q.id === 'posten-b' ? { gelesen: true, opt: [{ titel: 'x', p: [1], f: [], wahl: [], ger: 450 }] } : { gelesen: false, grund: 'Probe' }))
-    expect(text(ja)).toMatch(/Bester Weg: 1 Person springt ein \(7,5 Std\. gerettet\)\./)
+    expect(text(ja)).toMatch(/Bester Weg: 1 Person könnte einspringen \(7,5 Std\. gerettet\)\./)
     const nein = await frag('Was ist morgen gefährlich?', b, async () => ({ gelesen: false, grund: 'Probe' })); expect(text(nein)).toMatch(/Der Weg ist gerade nicht gerechnet: Probe\./)
   })
   it('« Mach das » : le meilleur Weg devient une phrase d’ordre que Josan sait exécuter, et la première proposition commence par « Ja »', async () => {

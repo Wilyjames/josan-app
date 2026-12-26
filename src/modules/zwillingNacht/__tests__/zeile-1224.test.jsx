@@ -45,7 +45,7 @@ describe("was die Zeile sagt", () => {
       ["Person p4", "15 Std. offen", "Ersatzplan bereit"],
       ["Fahrzeug XX-1", "15 Std. offen", "Ersatzplan bereit"],
     ]);
-    expect(s.zeilen[1].weg).toBe("1 Person springt ein, 1 Fahrzeug wechselt, 1 Bett nötig, Bestätigung offen");
+    expect(s.zeilen[1].weg).toBe("1 Person könnte einspringen, 1 Fahrzeug würde wechseln, 1 Bett nötig, Bestätigung offen");
     expect(s.fuss).toBe("Durchgespielt: 2 Personen, 1 Fahrzeug, 1 Unterkunft. Nicht gelesen: Fahrzeiten.");   // le banc ne donne pas de trajets : dit, jamais 0
   });
   it("ohne gelesenen Namen: das neutrale Wort, nie die Nummer", () => {

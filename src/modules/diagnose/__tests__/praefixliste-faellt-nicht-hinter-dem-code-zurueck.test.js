@@ -223,6 +223,8 @@ const DYNAMISCHE_STELLEN = [
   "lib/platzAufGeraet1225.js  STAND + k.slice(P.length",
   "lib/platzAufGeraet1225.js  STAND + kurz",
   "lib/platzAufGeraet1225.js  k",
+  // 26.12.2026 (A5) : « josan:platz:<carte>:<breit|schmal> », une hauteur en pixels ; préfixe admis « josan:platz: » — lu, sain.
+  "lib/platzHalten1226.js  key(name",
   // 25.12.2026 : la session telle que l'appareil la garde, avec le nom et le magasin que le client auth donne lui-même ; lecture seule — lu, sain.
   "lib/sitzungGeraet1225.js  auth.storageKey",
   "lib/sitzungsmagazin.js  k",
