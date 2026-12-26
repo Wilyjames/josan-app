@@ -51,8 +51,8 @@ const UEBER = (() => {
     if (g === 1 && s && s.von <= J() && KLAR.sorte(f) === 'material') return `seit ${KLAR.uhr(s.von)} Uhr, Schicht bis ${KLAR.uhr(s.bis)} Uhr`;
     if (fr.ue) return gross(fr.t); return q ? `${sT ? sT + ', ' : ''}${fr.t}` : sT ? `${sT}, keine Frist eingetragen` : 'keine Frist eingetragen';
   }
-  /** Ohne Sperre kein Blockieren (Regel vom 23.12.2026): Nur mit Sperre ist die Person nicht einsetzbar, sonst ist der Nachweis eine Erinnerung. `sp` kommt aus der App: [gilt, Funktionen]. */
-  const sperreT = f => { const p = f.f.sp; return p && p[0] || !p && f.z === 'x' ? `die Person ist damit nicht einsetzbar${p && L(p[1]).length ? ' als ' + p[1].join(', ') : ''}` : p ? 'Erinnerung, Person bleibt einsetzbar' : /nicht gelesen/.test(f.f.x || '') ? 'ob eine Sperre gilt, ist nicht gelesen' : 'Erinnerung, keine Schicht wird aufgehalten'; };
+  /** Ohne Sperre kein Blockieren (Regel vom 23.12.2026): Nur mit Sperre ist die Person nicht einsetzbar, sonst ist der Nachweis eine Erinnerung. `sp` kommt aus der App: [gilt (1 ja, 0 nein, 2 nicht gelesen), Funktionen]. */
+  const sperreT = f => { const p = f.f.sp; if (p && p[0] === 2) return 'ob eine Sperre gilt, ist nicht gelesen'; return p && p[0] || !p && f.z === 'x' ? `die Person ist damit nicht einsetzbar${p && L(p[1]).length ? ' als ' + p[1].join(', ') : ''}` : p ? 'Erinnerung, Person bleibt einsetzbar' : /nicht gelesen/.test(f.f.x || '') ? 'ob eine Sperre gilt, ist nicht gelesen' : 'Erinnerung, keine Schicht wird aufgehalten'; };
   /** Was passiert, wenn niemand etwas tut: ein kurzer Halbsatz. Zahlen nur aus dem Fall. */
   function folgeVon(f) {
     const h = haelt(f).length; if (h) return `${zahl(h, 'Schicht darf', 'Schichten dürfen')} so nicht starten`;
