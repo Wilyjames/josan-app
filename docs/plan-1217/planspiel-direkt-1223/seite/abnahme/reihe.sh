@@ -16,14 +16,14 @@ W=$1 n=$2 g=$3 o=$1/log/$2-$3.log; cd "$W/bau/seite"; export PS_NUR=$g PS_BILDER
 case $n in test-54*|test-55-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/seite/abnahme/daten-naechste.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
 test-06|test-33-nur-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/seite/abnahme/daten-naechste.json timeout 600 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
 # diese rechnen die Vergangenheit nach: dieselbe Lesung mit einer Geschichte (daten-verlauf.mjs)
-test-12-*|test-13-*|test-21-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten-verlauf.json timeout 600 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
+test-12-*|test-13-*|test-21-*|test-50-neun-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten-verlauf.json timeout 600 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
 test-10-einst) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
 test-32-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung timeout 400 node abnahme/$n.mjs $W/bau/bloecke > "$o" 2>&1; r=$?;; *)
 if [ $n = direkt ]; then timeout 600 node pruefen-direkt.mjs ../oeffentlich/planspiel-fassung ../muster > "$o" 2>&1; r=$?
 else timeout 400 node abnahme/$n.mjs muster.html > "$o" 2>&1; r=$?
   # was die direkte Seite braucht, läuft an der direkten Seite: Die Probe sagt es selbst, oder sie prüft dort mehr (direktDa)
-  if grep -qE 'PS_DIREKT|ERR_INVALID_ARG_TYPE|direkten Seite' "$o" || grep -q 'process.env.PS_DIREKT ||' abnahme/$n.mjs; then PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?; fi; fi;; esac
-z=$(grep -oE '[0-9]+/[0-9]+ (in Ordnung|erfüllt)|[0-9]+ von [0-9]+ erfüllt|^GRÜN.*' "$o" | tail -1); [ $r = 124 ] && z="$z ZEIT ABGELAUFEN"; echo "$n@$g ${z:-ohne Zahl, Ausgang $r}"
+  if grep -qE 'PS_DIREKT|ERR_INVALID_ARG_TYPE|direkten Seite' "$o" || grep -qE 'process.env.PS_DIREKT \|\||mitD3' abnahme/$n.mjs; then PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?; fi; fi;; esac
+z=$(grep -oE '[0-9]+/[0-9]+ (in Ordnung|erfüllt|FEHLER)|[0-9]+ von [0-9]+ erfüllt|^GRÜN.*' "$o" | tail -1); [ $r = 124 ] && z="$z ZEIT ABGELAUFEN"; echo "$n@$g ${z:-ohne Zahl, Ausgang $r}"
 X
 chmod +x "$W/eine.sh"; cd "$W/bau/seite"; node abnahme/daten-verlauf.mjs abnahme/daten-naechste.json "$W/bau/daten-verlauf.json" >> "$W/bau.txt"; mkdir -p "$W/bau/bloecke" abnahme/bilder
 node -e 'const f=require("fs"),z=require("zlib"),P=JSON.parse(f.readFileSync("../daten.json","utf8"));for(const k of ["d1","d2","d3"]){const s=String(P[k]).trim();f.writeFileSync("../bloecke/"+k+".json",s[0]==="{"?s:z.inflateRawSync(Buffer.from(s,"base64")))}'
