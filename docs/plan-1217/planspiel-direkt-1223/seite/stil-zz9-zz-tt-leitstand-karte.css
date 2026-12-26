@@ -59,4 +59,5 @@ html.leit #rahmen #schilder .s.smartn:not(.lk){height:23px;min-height:0;padding-
 html.leit.ruhe #rahmen#rahmen[data-lsu]:not(.voll) #zband.direkt :is(.dwas,.dda){margin-top:5px}}
 html.leit #schilder .lkr>i{font-style:normal}
 /* Über der hellen Stadt am Tag bleibt der kleine Name lesbar */
-@media(max-width:950px){html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible){background:#06131e8f;border-radius:4px;color:#dde7ef}}
+html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible){background:#06131e8f;border-radius:4px;color:#dde7ef}
+@media(min-width:951px){html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible){background:#06131e9c;border-radius:5px;padding:0 5px 0 4px}}
