@@ -7,7 +7,7 @@
 // ============================================================
 import GrussPlatz from "./GrussPlatz.jsx";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js"; import DimensionFuss from "./DimensionFuss.jsx";
+import { tt } from "../../../i18n.js"; import DimensionFuss from "./DimensionFuss.jsx"; import KompassAngaben from "./KompassAngaben.jsx";
 import LageGruss from "./LageGruss.jsx";
 import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZWILLING-SMART-4 24.12 : « 12 Sachen gelernt » sous « Bei dir » (clé zwilling:ein_gedaechtnis_1224)
 import { HORIZONT } from "../../../lib/smart/lage.js";
@@ -75,20 +75,21 @@ const inDerLage = (l, onAssistent) => ({ ...l, ...Object.fromEntries(["eintraege
 // « Fehlende Tankbelege: 2 » dit déjà son nombre : pas « 2 (2) »
 const ZAHL_DRIN = (e) => new RegExp(`(^|\\D)${e.anzahl}(\\D|$)`).test(e.was);
 /** Une chose en une ligne : toute la ligne est le bouton. */
-function Reihe({ e, oeffnen }) {
+function Reihe({ e, oeffnen, profil = null }) {
   const ort = [e.wo, e.wann].filter(Boolean).join(" · ");
   return (
     <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}>
-      <span><b>{tt(e.was)}{e.anzahl > 1 && !ZAHL_DRIN(e) ? ` (${e.anzahl})` : ""}</b>{ort ? <small>{ort}</small> : null}</span><i aria-hidden="true">›</i>
+      <span><b>{tt(e.was)}{e.anzahl > 1 && !ZAHL_DRIN(e) ? ` (${e.anzahl})` : ""}</b>{ort ? <small>{ort}</small> : null}{profil ? <KompassAngaben e={e} profil={profil} /> : null}</span><i aria-hidden="true">›</i>
     </button></li>
   );
 }
-function Reihen({ liste, oeffnen, leer }) {
+/** `profil` : seulement dans le Kompass ; chaque ligne dit alors qui, jusqu'à quand et quand elle est finie. */
+function Reihen({ liste, oeffnen, leer, profil = null }) {
   const [alle, setAlle] = useState(false);
   if (!liste.length) return <p className="zn-satz">{tt(leer)}</p>;
   const sicht = alle ? liste : liste.slice(0, REIHEN);
   return (<>
-    <ul className="lgn-reihen">{sicht.map((e) => <Reihe key={e.id} e={e} oeffnen={oeffnen} />)}</ul>
+    <ul className="lgn-reihen">{sicht.map((e) => <Reihe key={e.id} e={e} oeffnen={oeffnen} profil={profil} />)}</ul>
     {liste.length > sicht.length ? <ZnKnopf onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({liste.length})</ZnKnopf> : null}
   </>);
 }
@@ -106,14 +107,14 @@ function Horizonte({ liste, jetzt, oeffnen }) {
   );
 }
 
-function Dimensionen({ dimensionen, lage, gelesen, oeffnen, onAssistent }) {
+function Dimensionen({ dimensionen, profil, lage, gelesen, oeffnen, onAssistent }) {
   return (
     <ZnAbschnitt titel={tt("So denkt Wily mit")} data-anker="lage.dimensionen">
       <ul className="lgn-dims">
         {dimensionen.map((d) => (
           <li key={d.id}><details data-dimension={d.id} data-gelesen={d.zahl === null ? "nein" : "ja"}>
             <summary><i aria-hidden="true">{d.ic}</i><b>{tt(d.wort)}<small>{tt(d.name)} · {tt(d.satz)}</small></b><span>{d.zahl === null ? tt("nicht gelesen") : zahlOderStrich(d.zahl)}</span></summary>
-            {d.reihen.length ? <Reihen liste={d.reihen} oeffnen={oeffnen} leer="" /> : null}
+            {d.reihen.length ? <Reihen liste={d.reihen} oeffnen={oeffnen} leer="" profil={d.id === "kompass" ? profil : null} /> : null}
             {d.ungelesen.map((u) => <p key={u.regel} className="zn-satz" data-ungelesen={u.regel}>{tt(u.thema)}: {tt("noch nicht geprüft")}</p>)}
             {d.ungelesen.map((u) => <ZnKnopf key={u.regel} onClick={() => oeffnen(u.ziel)}>{tt(u.geste)}</ZnKnopf>)}
             {d.zahl === 0 ? <p className="zn-satz" data-leer="">{tt(leerSatz("Dafür ist nichts offen."))}</p> : null}
@@ -219,7 +220,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
       {/* 24.12. : « Josan denkt mit » se lit sans clic, tout en bas de la page (jamais en haut, ordre 556) ; posé avec le reste, après le premier dessin. */}
       {zahlen || mehr ? <div className="lgn-raster lgn-denkt" data-anker="lage.denkt">
         {l ? <Horizonte liste={l} jetzt={jetzt} oeffnen={oeffnen} /> : null}
-        {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen })} lage={lage} gelesen={!!l.gelesen} oeffnen={oeffnen} onAssistent={onAssistent} /> : null}
+        {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen })} profil={l.profil} lage={lage} gelesen={!!l.gelesen} oeffnen={oeffnen} onAssistent={onAssistent} /> : null}
         <div className="lgn-spalte"><Auftraege auftraege={auftraege} onAssistent={onAssistent} />{messung}</div>
       </div> : null}
     </Zn>

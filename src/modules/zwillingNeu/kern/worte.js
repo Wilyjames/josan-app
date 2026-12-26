@@ -104,6 +104,9 @@ export const ablaufWort = (regel, frist, heute, zustand = null) => (ABLAUF[regel
 export const wortVon = (regel) => (Object.prototype.hasOwnProperty.call(WORTE, regel) ? WORTE[regel] : LEER);
 /** Une cause pour tous les Kästen (ln/rechnungWochen1223.js) : ses propres mots. */
 const REGISTER = w("Rechnungsregister", "Rechnungsregister ist leer", "Die App sieht nicht, was schon abgerechnet ist.", "Rechnungen öffnen");
+/** A6 26.12 : « wartet auf deine Entscheidung » stand auch bei sechs Profilen, die nichts entscheiden. Wer nur mitliest, liest, was offen ist. */
+const FREMD = Object.freeze({ tausch_offen: "Ein Schichttausch ist noch nicht entschieden", ln_ruecklauf_zu_pruefen: "Ein Leistungsnachweis ist zurück und noch nicht geprüft", kraftstoff_offen: "Eine Tankanfrage ist noch nicht beantwortet" });
+export const fremdWort = (regel, was) => (FREMD[regel] && was === WORTE[regel].was ? FREMD[regel] : was);
 /** Une règle, deux mesures (lib/entscheidungen.js, `quellen`) : le compte de la semaine (« …:gesamt ») d'abord, puis, une fois le Postfach-Radar lu, les Schichten confirmées sans LN, par Baustelle. 16 puis 4 : ce ne sont pas les mêmes choses, les mots le disent. */
 const RADAR = Object.freeze({ ln_fehlt: w("Bestätigte Schichten ohne Leistungsnachweis", "Für eine bestätigte Schicht fehlt der Leistungsnachweis", WORTE.ln_fehlt.folge, WORTE.ln_fehlt.geste) });
 export const wortZu = (f, regel = f.regel) => (regel === "rechnung_fehlt" && istRegisterLeer(f) ? REGISTER : RADAR[regel] && (f.baustelle || f.wo || /:baustelle:/.test(String(f.id))) ? RADAR[regel] : wortVon(regel));

@@ -46,6 +46,7 @@
 .lgn-reihe[data-ton=rot]{--t:var(--zn-rot)}.lgn-reihe[data-ton=rot]::before{border-radius:.125rem}.lgn-reihe[data-ton=gelb]{--t:var(--zn-gelb)}.lgn-reihe[data-ton=gelb]::before{border-radius:.125rem;transform:rotate(45deg)}
 .lgn-reihe b,.lgn-auftrag b{display:block;font-size:var(--fs-lg);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 .lgn-reihe small,.lgn-auftrag small{display:block;font-size:var(--fs-md);color:var(--zn-leise);overflow-wrap:anywhere}
+.lgn-reihe small.lgn-ang{margin-top:.125rem;line-height:1.35}.lgn-reihe small.lgn-ang b{display:inline;font-size:inherit;font-weight:600;color:var(--zn-tinte)}.lgn-reihe small.lgn-ang b[data-spaet]{color:var(--zn-rot)}
 .lgn-reihe i{font-style:normal;color:var(--zn-leise)}
 .lgn-reihe:hover{background:var(--zn-kasten)}
 .lgn-reiter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;padding:.25rem;border-radius:.75rem;background:var(--zn-kasten)}
