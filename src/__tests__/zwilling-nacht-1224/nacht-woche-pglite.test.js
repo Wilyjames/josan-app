@@ -26,7 +26,7 @@ const karte = (o) => q("update public.app_config set value = value || $1::jsonb 
 const karteLesen = () => eins("select value from public.app_config where key = 'read_from'");
 const quelle = { appState: async (k) => { const r = await q("select value from public.app_state where key = $1", [k]); return r.length ? r[0].value : null; }, tuer: async () => null,
   planWochen: () => q("select tag, to_char(monday,'YYYY-MM-DD') monday from public.plan_wochen where kopf is not null and deleted_at is null order by monday"),
-  planWochenLesen: async (m) => (await eins("select public.netz_plan_wochen_lesen($1::date[])", [m])) || [] };
+  planWochenLesen: async (m) => (await eins("select public.netz_plan_wochen_lesen($1::date[])", [m])) || [], werDa: async () => ({ zeilen: [], geprueft: [] }) };
 const teile = (o = {}) => ({ karteLesen, standHolen: ({ karte: k, heute: h }) => standLesen({ db: quelle, karte: k, heute: h }), nehmen: () => eins("select public.zwilling_nacht_nehmen()"),
   speichern: (m, p) => eins("select public.zwilling_nacht_speichern($1, $2::jsonb)", [m, JSON.stringify(p)]), scheitern: (m, g) => q("select public.zwilling_nacht_scheitern($1, $2)", [m, g]), ...o });
 const plan = async () => JSON.stringify([await q("select tag, version, struktur_hash from public.plan_wochen order by tag"), await q("select key, md5(value) m from public.app_state order by key")]);

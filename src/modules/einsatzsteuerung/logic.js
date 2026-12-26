@@ -49,7 +49,7 @@ import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/f
 // laisse SANS PROMESSE. `weekEinsaetze` est le seul endroit qui pose
 // `unbestaetigt` ; on le LIT, on ne le recalcule pas (loi du n°97).
 import { weekEinsaetze } from "../../lib/woche.js";
-import { schalterAn } from "../../lib/schalterKarte.js"; import { fuehrerscheineSicht } from "../../lib/befaehigungen.js"; import { isX } from "../../lib/format.js"; import { fahrzeugDesFahrersAm, tuevAbgelaufenAm } from "./fahrzeugTuevHinweis.js";   // audit L6 v2 (30.11) : le permis du Fahrer, couche B   // vague 3 F2 (30.11) : le TÜV du véhicule du Fahrer, couche B   // P026-1 : interrupteur AUS de la porte (T40 B : lecteur pur, posé par backendFlag)
+import { werDaAn, wortAm } from "../../lib/verfuegbarkeit/wirksam1226.js"; import { schalterAn } from "../../lib/schalterKarte.js"; import { fuehrerscheineSicht } from "../../lib/befaehigungen.js"; import { isX } from "../../lib/format.js"; import { fahrzeugDesFahrersAm, tuevAbgelaufenAm } from "./fahrzeugTuevHinweis.js";   // audit L6 v2 (30.11) : le permis du Fahrer, couche B   // vague 3 F2 (30.11) : le TÜV du véhicule du Fahrer, couche B   // P026-1 : interrupteur AUS de la porte (T40 B : lecteur pur, posé par backendFlag)
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
@@ -522,8 +522,8 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
     });
   }
 
-  const verf = ((k.verfuegbarkeit || {})[ma.id] || {})[iso] || "";
-  if (verf === "nein") gruende.push({ code: SPERRE.NICHT_VERFUEGBAR, text: "nicht verfügbar" });
+  const selbst = ((k.verfuegbarkeit || {})[ma.id] || {})[iso] || "", da = wortAm(ma, iso, selbst), verf = da ? da.wort : selbst;   // plan:verfuegbarkeit_woche_1226 : le mot de l'Einsatzleitung passe devant ; rien de dit : comme hier
+  if (verf === "nein") gruende.push({ code: SPERRE.NICHT_VERFUEGBAR, text: (da && da.text) || "nicht verfügbar" });
 
   // Les documents : la règle vit dans verwaltung/logic.js et y reste. La
   // porte l'APPELLE — la dupliquer ici recréerait exactement le problème
@@ -561,6 +561,14 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   if (unbekannt) return { erlaubt: false, gruende, unbekannt: true };
   return { erlaubt: gruende.length === 0, gruende };
 }
+
+/** plan:verfuegbarkeit_woche_1226 (ordre du Chef, 26.12.2026) : à la main rien n'est bloqué par la disponibilité, l'écran le DIT seulement (`hinweis`).
+ *  Les propositions, elles, demandent la porte directement et n'offrent jamais quelqu'un qui n'est pas là. Clé éteinte : le verdict passe tel quel. */
+export const vonHand = (u) => {
+  if (!werDaAn() || !u || u.erlaubt !== false || u.unbekannt) return u;
+  const weg = (u.gruende || []).filter((g) => g && g.code === SPERRE.NICHT_VERFUEGBAR); if (!weg.length) return u;
+  const rest = u.gruende.filter((g) => !weg.includes(g)); return { ...u, erlaubt: !rest.length, gruende: rest, hinweis: weg[0].text };
+};
 
 /** La porte, figée sur un contexte — c'est CE qu'on passe aux deux côtés.
  *  L'écran et l'écriture reçoivent la même fonction : il devient

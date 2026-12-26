@@ -9,13 +9,14 @@ import { artikelStand, materialVerlauf } from "../material/logic.js";
 import { suchLinks, suchFiche } from "../unterkunft/entscheidung.js";
 import { v2WerkzeugeSetzen } from "../v2/anschluss/werkzeugTor.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+import { werDaSetzen } from "../../lib/verfuegbarkeit/wirksam1226.js";
 import { dreiPlaeneSchritte } from "./dreiPlaene.js";
 
 const WERKZEUGE = { fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche };
 self.onmessage = (e) => {
-  const { stand, o, betraege, wege, karte, werkzeuge } = e.data || {};
+  const { stand, o, betraege, wege, karte, werDa, werkzeuge } = e.data || {};
   try {
-    schalterLeserSetzen(() => karte || {});
+    schalterLeserSetzen(() => karte || {}); werDaSetzen(werDa || null);
     v2WerkzeugeSetzen(Object.fromEntries(Object.entries(WERKZEUGE).filter(([n]) => (werkzeuge || []).includes(n))));
     const weg = wege ? new Map(wege) : null;
     for (const wert of dreiPlaeneSchritte(stand, { ...o, darfBetraege: () => betraege === true, anfahrt: weg ? (id) => weg.get(String(id)) || null : null })) self.postMessage({ wert });

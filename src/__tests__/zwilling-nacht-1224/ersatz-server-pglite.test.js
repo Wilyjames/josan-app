@@ -10,7 +10,7 @@ import { weltBauen, KONTEN } from "../../../scripts/r33/boot-bank/welt.mjs";
 import { wocheBauen } from "../../../scripts/planspiel-abnahme-1222/woche.mjs";
 import { buendel, ZIEL } from "../../../scripts/zwilling-ersatz-buendel-1224.mjs";
 import { ersatzLauf, ersatzMessen, ersatzUrteil, standLesen } from "../../../supabase/functions/zwilling-ersatz/rechner.gen.js";
-import { schichtBeginn } from "../../modules/zwillingNacht/frist.js";
+import { schichtBeginn } from "../../modules/zwillingNacht/frist.js"; import { dayDate, isoDay } from "../../lib/dates.js";
 import { NICHT_GESCHRIEBEN } from "../../modules/zwillingNacht/ersatzTun.js";
 
 const lies = (f) => __anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase", f), "utf8"));
@@ -62,6 +62,14 @@ describe("l'Ersatz au serveur, à blanc", () => {
     const id2 = await auftrag(); await ersatzLauf(teile()); expect(await probe(id2)).toMatchObject({ urteil: "nicht", grund: "ohne_abwesenheit" }); await q("delete from public.zwilling_auftraege where id = $1", [id2]); expect(await bild()).toBe(vorher);
     const alles = JSON.stringify(await q("select * from public.zwilling_ersatz_probe")); expect(alles).not.toContain(AB.name); expect(alles).not.toContain(ER.id); expect(await ersatzLauf(teile())).toEqual({ aus: false, auftraege: 0 });
   });
+  it("« Wer ist da? » (plan:verfuegbarkeit_woche_1226) : « Nicht verfügbar » n'est jamais mis au plan ; ligne retirée ou clé éteinte : comme hier ; pas lisible : rien ne se fait", async () => {
+    const K = "plan:verfuegbarkeit_woche_1226", mo = isoDay(dayDate(W.monday, 0)), ruf = [];
+    const lauf = async (zeilen) => { const id = await auftrag(); await ersatzLauf(teile({ standHolen: async ({ karte: k, weekTags }) => krank(await standLesen({ db: { ...quelle, werDa: async (von, bis) => { ruf.push([von, bis]); return zeilen; } }, karte: k, weekTags })) })); return probe(id); };
+    const nein = { zeilen: [{ ma_id: ER.id, woche: mo, stand: "nicht", tage: null }], geprueft: [] };
+    expect(await lauf(nein)).toMatchObject({ urteil: "eingesetzt" }); expect(ruf).toEqual([]); await karte({ [K]: "an" });
+    try { expect(await lauf(nein)).toMatchObject({ urteil: "nicht", grund: "nicht_planbar" }); expect(ruf).toEqual([[mo, mo]]); expect(await lauf({ zeilen: [], geprueft: [] })).toMatchObject({ urteil: "eingesetzt" });
+      expect((await lauf(null)) || { urteil: "nicht" }).not.toMatchObject({ urteil: "eingesetzt" }); } finally { await karte({ [K]: "aus" }); }
+  }, 60000);
   it("les refus de l'app, un par un, avec ses mots", async () => {
     const s = krank(await standHolen({ karte: await karteLesen(), weekTags: [W.tag] })), T = Date.parse(`${W.monday}T00:00:00Z`) - 86400000, u = (e = {}, st = s, jetzt = T, a = {}) => ersatzUrteil({ entwurf: { weekTag: W.tag, ...ZELLE, ersatzMaId: ER.id, abwesenderMaId: AB.id, ...e }, ...a }, st, jetzt).grund;
     expect(u()).toBe(null); expect(u({ ersatzMaId: "weg" })).toBe("person"); expect(u({ abwesenderMaId: ER.id, ersatzMaId: AB.id })).toBe("veraltet"); expect(u({ block: 99 })).toBe("angabe_fehlt"); expect(u({ tag: -1 })).toBe("angabe_fehlt"); expect(u({}, s, schichtBeginn(W, ZELLE).ms)).toBe("begonnen"); expect(u({ weekTag: "KW0-0" })).toBe("nicht_gelesen");
