@@ -13,6 +13,7 @@ const simulation = (lage, oeffnen) => { const z = zwillingWocheAn() && lage.dime
 
 /** @param d eine Dimension aus `dimensionenVon` · @param lage `lageFuer` dieses Profils ; ohne sie bleibt nur « Öffnen » · @param gelesen die Liste ist gelesen */
 export default function DimensionFuss({ d, lage = null, gelesen = true, oeffnen }) {
+  if (!d) return null;
   const alt = lage && Array.isArray(lage.dimensionen) ? lage.dimensionen.find((x) => x && x.id === d.id) : null;
   const zweite = zweiteZahl(d, alt), grund = grundVon(d, alt, gelesen), ziel = alt ? alt.ziel : d.schirm;
   const art = alt ? herkunftVon("lage-dimension", { dimension: d.id, lage: herkunftLage(d, lage, gelesen) }) : null;
