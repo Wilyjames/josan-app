@@ -95,7 +95,7 @@ export function ausstehendeSenden({ senden = (a) => rueckgabeTuerSenden(a) } = {
       else break;   // Netz weg oder Tür fehlt : beim nächsten Online-Gang
     }
     aus.offen = lsLesen(AUSSTAND_BASIS).filter((x) => x && x.rueckgabe && !x.abgelehnt).length;
-    if (aus.gesendet) { try { (await import("../../data/queryClient.js")).queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ } }
+    if (aus.gesendet) { schirmNeu(); try { (await import("../../data/queryClient.js")).queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ } }
     return aus;
   })().finally(() => { senden_laeuft = null; });
   return senden_laeuft;
@@ -295,7 +295,11 @@ import { schalterWertGemerkt } from "../../lib/schalterKarte.js";
 const FLIEGT = new Set();   // was diese Seite gerade selbst sendet : das Nachholen fasst es nicht an
 const streichen = (id) => lsSchreiben(lsLesen(AUSSTAND_BASIS).filter((y) => !(y && y.rueckgabe && y.rueckgabe.id === id)), AUSSTAND_BASIS);
 /** die Antwort kam, als der Schirm schon « wartet auf Netz » sagte : er liest neu, sonst bleibt der Satz falsch stehen (gemessen) */
-const schirmNeu = () => { import("../../data/queryClient.js").then((q) => q.queryClient.invalidateQueries({ queryKey: ["material"] })).catch(() => {}); };
+let ausstandNr = 0; const ausstandHoerer = new Set();
+export const ausstandStand = () => ausstandNr;
+export function ausstandBeobachten(f) { ausstandHoerer.add(f); return () => ausstandHoerer.delete(f); }
+const schirmNeu = () => { ausstandNr++; for (const f of ausstandHoerer) { try { f(); } catch { /* ein Schirm hält die anderen nicht auf */ } }
+  import("../../data/queryClient.js").then((q) => q.queryClient.invalidateQueries({ queryKey: ["material"] })).catch(() => {}); };
 const vorabAn = () => { try { return schalterWertGemerkt("netz:nicht_warten_1226") === "an"; } catch { return false; } };
 export async function rueckgabeZuerstGelegt({ rueckgabe, audit = null, meldung = null, client = null }) {
   const senden = () => rueckgabeTuerSenden({ rueckgabe, audit, client }), id = rueckgabe && rueckgabe.id;

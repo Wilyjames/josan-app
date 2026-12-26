@@ -18,7 +18,8 @@ describe("Rückgabe · zuerst auf dem Gerät", () => {
   });
   it("schnelle Antwort : nichts bleibt liegen, der Schirm meldet selbst ; späte Antwort : die Meldung geht einmal nach", async () => {
     antwort = ja; expect(await los()).toMatchObject({ gesendet: true }); expect(T.ausstehendeRueckgaben()).toEqual([]); expect(gemeldet).toEqual([]);
-    let ok; antwort = () => new Promise((x) => { ok = x; }); const p = los(); await vi.advanceTimersByTimeAsync(2600); await p; ok(await ja()); await vi.advanceTimersByTimeAsync(1); expect(T.ausstehendeRueckgaben()).toEqual([]); expect(gemeldet).toHaveLength(1);
+    let ok; antwort = () => new Promise((x) => { ok = x; }); const gesagt = vi.fn(); T.ausstandBeobachten(gesagt); const p = los(); await vi.advanceTimersByTimeAsync(2600); await p; ok(await ja()); await vi.advanceTimersByTimeAsync(1); expect(T.ausstehendeRueckgaben()).toEqual([]); expect(gemeldet).toHaveLength(1); expect(gesagt).toHaveBeenCalled();   // der Schirm sagt nicht mehr « wartet auf Netz »
+   
     await vi.advanceTimersByTimeAsync(31000); expect(rufe).toBe(2);
   });
   it("Absage : schnell kommt sie zurück wie bisher ; spät steht sie mit Grund auf dem Gerät", async () => {
