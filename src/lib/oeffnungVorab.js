@@ -52,6 +52,28 @@ export async function oeffnungVorab(profil, { karte = () => import("../data/back
   } catch { return false; }
 }
 /** Einmal, und nur solange sie frisch ist ; null : keine unterwegs. */
-export function vorabNehmen(jetzt = Date.now()) { const l = LAUF; LAUF = null; return l && l.wege && jetzt - l.seit <= VORAB_MS ? l : null; }
+/** A5 26.12.2026, Schlüssel josan:oeffnung_spaet_1226 (aus). An schwacher Leitung (400 kbit/s) braucht der Code der App 45 s : das Bündel vom Tor war da, galt nach 10 s als alt, ging noch einmal hinaus und kam
+ *  dann oft zu spät ; dieselben 86 KB dreimal. Mit dem Schlüssel bleibt es bis SPAET_MS brauchbar. Was sich seitdem geändert hat, fragt spaetNachlesen, sobald die App steht : nur die Schlüssel, nur die neuen. */
+export const SPAET_SCHALTER = "josan:oeffnung_spaet_1226", SPAET_MS = 180000, SPAET_MARGE_MS = 600000;   // Rand : die Uhr eines anderen Geräts geht vielleicht nach (wie ABGLEICH_MARGE_MS)
+export const spaetAn = () => { try { return schalterAn(SPAET_SCHALTER) === true; } catch { return false; } };
+let ALT = null;   // seit wann zu fragen ist, wenn ein altes Bündel genommen wurde
+export function vorabNehmen(jetzt = Date.now(), an = spaetAn) {
+  const l = LAUF; LAUF = null; if (!l || !l.wege) return null; const alter = jetzt - l.seit;
+  if (alter <= VORAB_MS) return l; if (alter > SPAET_MS || !an()) return null;
+  ALT = l.seit; return { ...l, spaet: true };
+}
+/** Nach dem ersten Bild : was seit einem alten Bündel anders wurde, wird neu gelesen. `relesen({ key })` ist der Weg der Echtzeit-Meldungen (App.jsx, planifie) ; eine gescheiterte Frage kommt wieder. Rückgabe : abmelden. */
+export function spaetNachlesen(relesen, { speicher = () => window.storage, kanalDa = () => true, takt = 1000, geduld = 20, gleich = () => false, uhr = setTimeout } = {}) {
+  let zu = false, n = 0;
+  const schau = async () => {
+    if (zu) return; const seit = ALT;
+    if (seit !== null && (kanalDa() || n >= geduld)) {   // erst hört das Gerät zu, dann wird gefragt : dazwischen fehlt nichts
+      try { const s = speicher(), z = await s.aenderungenSeit(new Date(seit - SPAET_MARGE_MS).toISOString()); if (zu) return; if (z.length >= 1000) relesen({}); else for (const x of z) if (x && x.key && !gleich(x)) relesen({ key: x.key }); if (ALT === seit) ALT = null; return; }
+      catch { n = 0; }
+    }
+    if (++n < 240) uhr(schau, takt);
+  };
+  uhr(schau, takt); return () => { zu = true; };
+}
 /** Hat das Tor sie losgeschickt ? (nie für ein Mitarbeiter-Konto, nie bei ausgeschaltetem Schlüssel) */
 export const vorabUnterwegs = () => !!(LAUF && LAUF.wege);
