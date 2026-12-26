@@ -5,7 +5,7 @@
      E  die Tafel eines Falls hat eine Form: Was ist los · Warum · Ohne Entscheidung · Wer ist dran · Möglichkeiten · Ja. Alles andere steht vollständig unter „Mehr dazu“
    Gerechnet wird hier nichts: Die Sätze und die Reihenfolge kommen aus src/modules/planspielFassung/leitstand/leitstand1226.js (KERN), die Zahlen aus KLAR, ANFAHRT, KOSTEN und dem Rechenkern, dieselben wie überall.
    Ohne den Schlüssel (LEIT.an, ruhe-grund.js) bleibt die Seite genau, wie sie war.
-   S.lsa = 1: die ganze Liste statt der drei · S.lsw = [Fall, Weg]: welche Möglichkeit gewählt ist */
+   S.lsa = 1: die ganze Liste statt der drei · S.lsk: welche der drei Karten am Telefon offen ist · S.lsw = [Fall, Weg]: welche Möglichkeit gewählt ist */
 const LEITL = (() => {
   const an = LEIT.an && typeof KERN.lageSatz === 'function', L = x => (Array.isArray(x) ? x : []), J = () => ZUSATZ.kern.jetzt, gross = t => t.charAt(0).toUpperCase() + t.slice(1);
   const leitet = () => KLAR.leitung(S.profil) || S.profil === 'el', ohneF = () => UNGELESEN.has('faelle'), schicht = s => ({ von: s.von, bis: s.bis, min: Math.round((s.std || 0) * 60) });
@@ -60,7 +60,8 @@ const LEITL = (() => {
   }
   function karte(x, i) {
     const f = x.f, w = wirk(x), t = x.stufe === 0 || f.z === 'x' ? C.rot : C.gelb;
-    return `<article class="ls-k${i ? ' kurz' : ''}" data-id="${f.id}" style="--t:${t}"><button class="ls-was" data-do="fallId:${f.id}"><i class="pkt"></i><strong>${was(f)}</strong>${ico('next')}</button><dl>${zl('Wo', wo(f))}${zl('Bis wann', x.F.wort, x.F.eilt ? 'eilt' : '')}${zl('Wirkung', wirkT(w, i ? 1 : 2))}${zl('Wer', wer(f) === 'du' ? '<b>du</b>' : wer(f))}</dl>${knopf(x, i)}</article>`;
+    const auf = i === Math.min(S.lsk || 0, liste().jetzt.length - 1);
+    return `<article class="ls-k${auf ? '' : ' zu'}" data-id="${f.id}" style="--t:${t}"><button class="ls-was" data-do="lsKarte:${i}"><i class="pkt"></i><strong>${was(f)}<small class="ls-kz"><span${x.F.eilt ? ' class="ls-rot"' : ''}>${gross(x.F.wort)}</span> · ${wo(f)}</small></strong>${ico('next')}</button><dl>${zl('Wo', wo(f))}${zl('Bis wann', x.F.wort, x.F.eilt ? 'eilt' : '')}${zl('Wirkung', wirkT(w, i ? 1 : 2))}${zl('Wer', wer(f) === 'du' ? '<b>du</b>' : wer(f))}</dl>${knopf(x, i)}</article>`;
   }
   /* Was nicht unter den dreien steht, ist einen Tipp entfernt. Ist davon noch etwas heute fällig, steht das am Knopf: Eine Gefahr liegt nie still im Rest */
   const wege = e => { const n = UNGELESEN.has('verlauf') ? 0 : UEBER.neues().l.length; return `<div class="tun t-tun ls-fuss">${e.davonHeute ? `<button class="ls-noch" data-do="lsAlle">${e.davonHeute === 1 ? '1 weitere Sache ist' : e.davonHeute + ' weitere Sachen sind'} heute fällig${ico('next')}</button>` : ''}<div class="ls-nav">${[['lsAlle', `Alle <b>${e.alle.length.toLocaleString('de-DE')}</b>`], ['lsHin:b', 'Betrieb'], ['lsHin:w', 'Woche'], ['lsHin:n', `Neu${n ? ` <b>${n.toLocaleString('de-DE')}</b>` : ''}`]].map(([k, w]) => `<button data-do="${k}"${k === 'lsAlle' ? ` aria-label="Alle ${e.alle.length} ansehen"` : ''}>${w}</button>`).join('')}</div></div>`; };
@@ -74,6 +75,9 @@ const LEITL = (() => {
   /* Die ganze Liste, wie sie war: darüber der Weg zurück und die drei Zahlen, die vorher auf der Karte standen */
   UEBER.tafel = () => { if (!an || S.profil === 'lo') return tafel0(); if (zeigt()) return start(); const h = tafel0(), z = S.lsa ? `<div class="uebzur"><button class="mini" data-do="lsZurueck">${ico('prev')}Jetzt entscheiden</button></div>` : ''; return h.replace(/^(<div class="uebers[^>]*>)/, (m, a) => a + z + (ALTW ? `<div class="ls-zahlen">${ALTW}</div>` : '')); };
   const oben = () => { UEBER.oeffne(); tafelR(true); const b = document.querySelector('#tafelR .ls-was, #tafelR .uebzur button'); if (b) b.focus({ preventScroll: true }); };
+  /* Am Telefon stehen alle drei Überschriften ohne Rollen da: Eine Karte ist offen, ein Tipp öffnet die andere ; ein Tipp auf die offene führt in den Fall. Am Schreibtisch sind alle drei offen */
+  const EINE = matchMedia('(max-width:950px)');
+  ACT.lsKarte = n => { const x = liste().jetzt[n]; if (!x) return; if (!EINE.matches || n === (S.lsk || 0)) return act('fallId:' + x.id); S.lsk = n; tafelR(); const b = document.querySelector(`#tafelR [data-do="lsKarte:${n}"]`); if (b) b.focus({ preventScroll: true }); };
   Object.assign(ACT, { lsAlle: () => { zuF(); S.lsa = 1; S.ueb = 1; oben(); }, lsZurueck: () => { S.lsa = 0; oben(); }, lsHin: (n, v) => { S.lsa = 1; UEBER.oeffne(); tafelR(true); return UEBER.hin(v); }, lsGriff: (n, v, w, s) => { const f = FALL.find(q => q.id === s.slice(8)); return f && LAGE.oeffnen(f); },
     /* „Ersatz prüfen“: der Fall geht auf und darüber das Fenster „Das passiert nach deinem Ja“, mit allen Prüfungen. Zwei Tipps bis zum Ja */
     lsPruef: (n, v, w, s) => { act('fallId:' + s.slice(8)); return act('lsJa'); },
