@@ -20,7 +20,7 @@
 //  porte SQL refusait bien un non-Administrator, mais un refus qui ne vient
 //  que du serveur arrive après le geste, sans trace et sans mot pour l'écran.
 //  La règle des droits, tranchée avec la migration : SEUL L'ADMINISTRATOR
-//  ÉCRIT (`istAdmin`, roles.js), proposer compris, parce que proposer est une
+//  ÉCRIT (`woerterbuchDarf`, plus bas), proposer compris, parce que proposer est une
 //  écriture dans la même clé et que la porte SQL n'en admet pas d'autre.
 //  L'en-tête d'avant disait « tous peuvent proposer » : c'était faux, et
 //  l'écran le disait aussi ; les deux sont alignés sur la base.
@@ -36,7 +36,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { logEreignis, zugriffVerweigert } from "../../lib/verlauf.js";
-import { istAdmin } from "../../lib/roles.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { clean } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { vorschlagen, annehmen, ablehnen, WB_REFUS } from "../../lib/smart/woerterbuch.js";
@@ -50,10 +50,14 @@ export const WB_RECHT_TEXT = "Nur die Administration schreibt im Wörterbuch.";
 
 const nurListe = (v) => (Array.isArray(v) ? v : null);
 
+/** Qui écrit dans le Wörterbuch : le droit `woerterbuch.write` de la base, sinon l'Administrator seul (réponse écrite du Chef, 07.10.2026).
+ *  26.12 : `istAdmin` laissait aussi la Geschäftsführung, l'écran lui montrait deux boutons que la base refusait. */
+export const woerterbuchDarf = (rolle) => rechtOderStandard("woerterbuch.write", rolle, ["master"]);
+
 /** Le droit, jugé AVANT d'écrire : un rôle absent ou non-Administrator est
  *  refusé, et le refus laisse sa trace. Rend le texte du refus, ou null. */
 const rolleFehler = async (rolle, porte) => {
-  if (istAdmin(rolle)) return null;
+  if (woerterbuchDarf(rolle)) return null;
   await zugriffVerweigert({ domaene: WOERTERBUCH_DOMAENE, porte, rolle: rolle || null, grund: WB_RECHT_TEXT });
   return WB_RECHT_TEXT;
 };

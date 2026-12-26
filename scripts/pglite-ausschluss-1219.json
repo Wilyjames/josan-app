@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1984,
+ "anzahl": 1985,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -1768,6 +1768,7 @@
   "src/modules/projekte/__tests__/r34-checkliste-abzeichnen-vor-ort-pglite.test.js",
   "src/modules/projekte/__tests__/r35-akte-anlegen-server-pglite.test.js",
   "src/modules/projekte/lnVersand/__tests__/c2-ln-ersatz-1223-pglite.test.js",
+  "src/modules/projekte/lnVersand/__tests__/ln-mail-ablage-1226-pglite.test.js",
   "src/modules/projekte/lnVersand/__tests__/ln-mail-einzeln-1223-pglite.test.js",
   "src/modules/projekte/lnVersand/__tests__/ln-offenbach-signal-1208-pglite.test.js",
   "src/modules/projekte/lnVersand/__tests__/ln-versand-vorschau-voll-1212-pglite.test.js",

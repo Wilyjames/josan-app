@@ -99,7 +99,9 @@ function stundenSchritt(liste, profil, loesen) {
   return [{ id: "lohn-stunden", titel: e.was, ort: "", eintrag: e, eintraege: [e], loesen: loesen([e]) }];
 }
 /** Les lignes choisies → { sachen, schritte } ; une sorte réglée par un seul bouton ne fait qu'une étape. */
-function schritteAus(liste, nur, loesen) {
+function schritteAus(liste, nur, rechnen) {
+  // la même ligne est demandée jusqu'à quatre fois ici : un seul calcul (au téléphone lent, 0,1 s d'arrêt à chaque nouvelle donnée, ville ouverte)
+  const da = new Map(), loesen = (l) => { const k = da.get(l[0]) || da.set(l[0], []).get(l[0]), x = k.find((y) => y.l.length === l.length && y.l.every((e, i) => e === l[i])); if (x) return x.r; const r = rechnen(l); k.push({ l, r }); return r; };
   const je = new Map(), art = new Map(), alle = liste.eintraege.filter(nur), mitKnopf = new Set(alle.filter((e) => e.art !== "fall" && loesen([e])).map((e) => e.regel));
   // der berechnete Fall sagt dasselbe noch einmal, ohne Namen, Ort und Knopf (« Stunden ohne LV-Position » unter « Stunden ohne LV-Position: 4 ») : keine zweite Aufgabe
   const doppelt = (e) => e.art === "fall" && !s(e.wer) && !s(e.wo) && mitKnopf.has(e.regel) && !loesen([e]);

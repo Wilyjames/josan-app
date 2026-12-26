@@ -12,6 +12,7 @@ import { NUR_FRAGEN, NUR_FRAGEN_TEXT } from "./nurFragen.js";
 import { MachbarKopf, ZuBestaetigen } from "./Machbar.jsx";
 import { IstLuecken } from "./Luecken.jsx"; import { Gemerkt, VariantenKosten } from "./VergleichSmart.jsx"; import { useGemerkt } from "./useGemerkt.js";
 import { LehreAntwort } from "./LehreAntwort.jsx"; import { UnterkunftAntwort } from "./UnterkunftAntwort.jsx";
+import { useZusagenDa } from "./zusagenDa.js"; import { frageOffen } from "../../../lib/frage.js";
 import "./planungSmart.css";
 
 const FEHLT = { baustelle: "die Baustelle", tag: "der Tag", tag_ausserhalb: "ein Tag dieser Woche", tag_widerspruch: "ein Datum, das zum Wochentag passt", uhrzeit: "die Uhrzeit (von … bis …)", posten: "mindestens eine Funktion" };
@@ -113,14 +114,15 @@ const Laeuft = ({ e }) => <p className="ps-satz">{tt(e.fehler ? "Das ließ sich 
 function Ersatz({ befehl, week, ctxFuer, gewichte, rechnen, onUebernehmen, tagText, auto, onErgebnis, nurFragen = false }) {
   const [stellen] = useState(() => stellenVon(week, befehl.person.name, befehl.tage)); const wocheJetzt = useRef(week); useEffect(() => { wocheJetzt.current = week; });
   const e = useLauf(rechnen, function* (richter) { const l = []; for (const s of stellen) l.push(yield* ersatzLauf({ week, ctxFuer, gewichte, punkt: { ...s, name: befehl.person.name, art: "tuer" }, richter })); return l; });
-  useAuto(auto, !stellen.length || !!e.r || !!e.fehler, () => {   // le premier nom proposé de chaque poste, par `setP` comme le bouton « Ersetzen »
-    if (!stellen.length) return { offen: true, text: `${befehl.person.name} ist in dieser Woche dort nicht eingeplant.` }; if (!e.r) return { offen: true, text: "Der Ersatz ließ sich nicht berechnen." }; if (!onUebernehmen) return null;
+  const zusagen = useZusagenDa(auto && stellen.length > 0, week && week.tag);   // 25.12 (ZWILLING-SMART-4) : sans les confirmations de cette semaine, le plan ne sait pas qui a déjà dit oui : il ne demandait rien et ne prévenait personne
+  useAuto(auto, !stellen.length || ((!!e.r || !!e.fehler) && zusagen !== "laedt"), () => {   // le premier nom proposé de chaque poste, par `setP` comme le bouton « Ersetzen »
+    if (!stellen.length) return { offen: true, text: `${befehl.person.name} ist in dieser Woche dort nicht eingeplant.` }; if (zusagen === "fehlt") return { offen: true, text: "Die Bestätigungen dieser Woche sind noch nicht gelesen. Es ist nichts eingetragen, versuch es gleich noch einmal." }; if (!e.r) return { offen: true, text: "Der Ersatz ließ sich nicht berechnen." }; if (!onUebernehmen) return null;
     const gesetzt = [], offen = []; stellen.forEach((s, i) => { const x = e.r[i], z = x && x.gemessen ? x.zeile : null; if (z && z.vorschlag) { onUebernehmen({ ...s, art: "tuer" }, z.vorschlag); gesetzt.push({ s, name: z.vorschlag }); } else offen.push(tagText(s.d)); });
     if (!gesetzt.length) return { offen: true, text: `Für ${befehl.person.name} hat der Plan niemanden gefunden, der passt.` };
     // Le plan lui-même dit si le nom est posé : une question de l'écran (« Bestätigte Schicht ändern? ») ou un refus de la porte ne se dit jamais « fait ».
-    return new Promise((fertig) => setTimeout(() => { const da = gesetzt.filter((g) => steht(wocheJetzt.current, g.s, g.name)), wort = (l) => l.map((g) => `${tagText(g.s.d)} ${g.name}`).join(", ");
+    return new Promise((fertig) => { let gefragt = false, n = 0; const schauen = () => { if (frageOffen() && n < 300) { gefragt = true; n += 1; setTimeout(schauen, 400); return; } if (gefragt) { gefragt = false; setTimeout(schauen, 900); return; } const da = gesetzt.filter((g) => steht(wocheJetzt.current, g.s, g.name)), wort = (l) => l.map((g) => `${tagText(g.s.d)} ${g.name}`).join(", ");
       fertig(da.length === gesetzt.length ? { getan: true, text: `Ersatz für ${befehl.person.name}: ${wort(da)}.${offen.length ? ` Ohne Ersatz: ${offen.join(", ")}.` : ""}` }
-        : { offen: true, text: `${da.length ? `Eingetragen: ${wort(da)}. ` : ""}Der Plan fragt dort noch, bevor er ${wort(gesetzt.filter((g) => !da.includes(g)))} einträgt.` }); }, 900));
+        : { offen: true, text: `${da.length ? `Eingetragen: ${wort(da)}. ` : ""}Der Plan fragt dort noch, bevor er ${wort(gesetzt.filter((g) => !da.includes(g)))} ${frageOffen() || !n ? "einträgt" : "einträgt; dort hast du nicht zugestimmt"}.` }); }; setTimeout(schauen, 900); });
   }, onErgebnis);
   if (!stellen.length) return <p className="ps-satz ps-klar">{befehl.person.name} {tt("ist in dieser Woche dort nicht eingeplant.")}</p>;
   if (!e.r) return <Laeuft e={e} />;

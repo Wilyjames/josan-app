@@ -1868,10 +1868,10 @@
    "id": "dispoteam.weiterleiten",
    "titre_de": "Nachricht an bis zu fünf Chats weiterleiten",
    "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:947",
+    "src/modules/dispoteam/komm/KommTeam.jsx:948",
     "src/modules/dispoteam/komm/KommTeam.jsx:949",
-    "src/modules/dispoteam/komm/KommTeam.jsx:950",
-    "src/modules/dispoteam/komm/KommTeam.jsx:951",
-    "src/modules/dispoteam/komm/KommTeam.jsx:954",
+    "src/modules/dispoteam/komm/KommTeam.jsx:952",
     "src/modules/dispoteam/komm/WeiterleitenDialog.jsx:16",
     "src/modules/dispoteam/gruppe.js:228",
     "src/modules/dispoteam/gruppe.js:234",
