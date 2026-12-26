@@ -117,6 +117,25 @@ describe("netz:nicht_warten_1226", () => {
     const r = S.seriellesRepository(KEY, { async tun(x) { const l = await S.sGet(KEY, []); const t0 = Date.now(); await S.sGet("state:elkontrolle", {}); wann.push(Date.now() - t0); await S.sSet(KEY, [...l, x]); } });
     beobachten(r.tun({ id: "neu" })); await zeit(3900); expect(wann[0]).toBeLessThan(1000); expect(inDerFile()).toBe(true);
   });
+  it("④j das Schweigen steht fest, das Gerät antwortet langsam (40 ms) aus seinem Puffer : das ist keine Antwort des Netzes, die Kontrolle hält den Geste nicht wieder 30 s auf", async () => {
+    const N = await import("../netzAntwort1226.js"); N._netzAntwortSetzen(1); await S.sGet(KEY, []); srv.netzTot = true; const echt = srv.speicher.get, wann = [];
+    srv.speicher.get = (k) => (k === KEY ? new Promise((ok) => setTimeout(() => ok(echt(k)), 40)) : new Promise(() => {}));
+    const r = S.seriellesRepository(KEY, { async tun(x) { const f = S.gesteFrist(4000); await f.p; const l = await S.sGet(KEY, []); const t0 = Date.now(); await S.sGet("state:elkontrolle", {}); wann.push(Date.now() - t0); await S.sSet(KEY, [...l, x]); } });
+    beobachten(r.tun({ id: "neu" })); await zeit(3500); expect(wann[0]).toBeLessThan(1000); expect(inDerFile()).toBe(true); N._netzAntwortSetzen(null);
+  });
+  it("④k eine echte Antwort hebt das Schweigen auf", async () => {
+    const N = await import("../netzAntwort1226.js"); N._netzAntwortSetzen(1); beobachten(S.gesteFrist(4000).p); await zeit(2600); expect(S.netzStummJetzt()).toBe(true);
+    const echt = srv.speicher.get; srv.speicher.get = async (k) => { await N.mitNetzAntwort(async () => ({ status: 200 }))("x"); return echt(k); };
+    await S.sGet(KEY, []); expect(S.netzStummJetzt()).toBe(false); N._netzAntwortSetzen(null);
+  });
+  it("④l die Person geht, bevor ein Schweigen feststeht : auch eine Lesung ohne Kopie (die Kontrolle) gibt die Hand zurück", async () => {
+    let hoert = null; const dok = { visibilityState: "visible", addEventListener: (n, f) => { if (n === "visibilitychange") hoert = f; }, removeEventListener() {} };
+    vi.stubGlobal("document", dok); vi.resetModules(); const T = await import("../storage.js"); (await import("../schalterKarte.js")).schalterLeserSetzen(() => karte);
+    await T.sGet(KEY, []); srv.netzTot = true; const echt = srv.speicher.get; srv.speicher.get = (k) => (k === KEY ? echt(k) : new Promise(() => {}));
+    const r = T.seriellesRepository(KEY, { async tun(x) { const l = await T.sGet(KEY, []); await T.sGet("state:elkontrolle", {}); await T.sSet(KEY, [...l, x]); } });
+    beobachten(r.tun({ id: "neu" })); await zeit(1000); expect(T.ausstehendeSchreibungen().some((x) => x.key === KEY)).toBe(false);
+    dok.visibilityState = "hidden"; hoert(); await zeit(50); expect(T.ausstehendeSchreibungen().some((x) => x.key === KEY)).toBe(true);
+  });
   it("④i eine Prüfung VOR dem Ablegen (Adressen der Tankanfrage) hält höchstens 2,5 s auf ; AUS : wie bisher ; eine Antwort zählt", async () => {
     const e = beobachten(S.gesteHoechstens(new Promise(() => {}), "still").then((x) => { e2 = x; })); let e2 = null; await zeit(2600); expect(e.wert).toBe("gehalten"); expect(e2).toBe("still");
     expect(await S.gesteHoechstens(Promise.resolve("da"), "still")).toBe("da");

@@ -1,6 +1,6 @@
 // WILY · ZWEI SACHEN IN EINEM SATZ (Z1, 26.12.2026) — Fuhrpark, Kraftstoff, Material. Das Zweite ging still verloren : « KW 49 ins Archiv, und KW 50 gleich hinterher » legte nur KW 49 ab,
 // « Sverres Beleg auf Testdorf, den von Bruno auf Musterstadt » nur einen Beleg. Jede Sache bekommt ihre Karte. Vor den allgemeinen Schnitten von zweiAuftraege1225.js. PUR.
-import { txt } from "../handelnBueroHilfe.js"; import { sachen } from "./fuhrWort1225.js";
+import { euroGesagt } from "../../../lib/format.js"; import { txt } from "../handelnBueroHilfe.js"; import { sachen } from "./fuhrWort1225.js";
 const UND = "\\s*(?:,\\s*(?:und\\s+)?|\\s+und\\s+)", WAGEN = "(?:kastenwagen|kleinwagen|kombi|bus|transporter|sprinter|caddy|vito|crafter)\\s+\\d{1,3}", AUCH = "(?:(?:auch|ebenfalls|genauso|gleich|mit|dazu|hinterher|noch|bitte)\\s*)+";
 const ZAHL = { ein: 1, eine: 1, einen: 1, eins: 1, einer: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, zwölf: 12 }, zahl = (w) => ZAHL[String(w).toLowerCase()] || Number(w) || 0, gross = (s) => s.replace(/^\p{L}/u, (c) => c.toUpperCase()), re = (s) => new RegExp(`^${s}$`, "iu");
 const STUECK = "\\d{1,6}\\s*(?:stück|stk)", T = {
@@ -31,7 +31,7 @@ export function zweiSachen(q, o = {}) {
   if ((m = T.belege.exec(s))) { const a = D(m[1]), b = D(`${m[3]} auf ${m[4]}`); return ein(a.personen) && a.ort && ein(b.personen) && b.ort && a.p !== b.p ? zwei(m[1], `Buch den Beleg von ${b.p} auf ${b.ort}`, `Beleg von ${m[3]}`) : null; }
   if ((m = T.karte.exec(s))) return zwei(m[1], `Tankkarte ${m[3]} ${m[4]} ${m[2]}`, `Tankkarte ${m[3]} ${m[4]}`);
   if ((m = T.bedarf.exec(s))) return zahl(m[3]) ? zwei(m[1], `Bestell ${zahl(m[3])} ${m[2]} nach`, `${zahl(m[3])} ${m[2]} nachbestellen`) : null;
-  if ((m = T.betrag.exec(s))) { const p = ein(D(m[1]).personen); return p ? zwei(m[1], `Der Beleg von ${p} ist falsch, es waren ${m[2]} Euro`, `Betrag ${m[2]} Euro`) : null; }
+  if ((m = T.betrag.exec(s))) { const p = ein(D(m[1]).personen); return p ? zwei(m[1], `Der Beleg von ${p} ist falsch, es waren ${euroGesagt(m[2])}`, `Betrag ${euroGesagt(m[2])}`) : null; }
   if ((m = T.zurueck.exec(s))) { const p = ein(D(m[1]).personen); return p ? zwei(m[1], `Schick ${p} eine Nachricht: Bitte denk an die Rückgabe`, `${p} erinnern`) : null; }
   return null;
 }

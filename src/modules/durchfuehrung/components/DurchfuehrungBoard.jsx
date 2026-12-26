@@ -43,7 +43,7 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 // §14.1/§14.2 — le droit vient de la matrice des profils, et l acte passe
 // par la commande qui porte ses sept etapes.
 import { rechteDienst } from "../../../lib/dienste.js";
-import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js"; import { KRANK_DF_GLOCKE_NICHT_GESENDET } from "../../abwesenheit/krankDfTexte.js";   // N4 (13.12)
+import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js"; import { befundZuerstLegen } from "../befundWarten1226.js"; import BefundWartetHinweis from "./BefundWartetHinweis.jsx"; import { KRANK_DF_GLOCKE_NICHT_GESENDET } from "../../abwesenheit/krankDfTexte.js";   // N4 (13.12)
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx"; import AblehnungKorrigieren from "../../bestaetigung/components/AblehnungKorrigieren.jsx"; import { useBestaetigung } from "../../bestaetigung/hooks.js";   // HOTFIX 10.11.2026 (Proprietaire) : une Schicht refusée puis travaillée — la ligne où on clique « Durchgeführt » porte aussi le geste qui corrige le refus (même ligne : les numéros de ce fichier sont cités par LAUF-4)
 import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { DURCH_KEY } from "../logic.js"; import { nochOhneLohn, abwesendeNamen, MASSE_ABWESEND_SCHALTER } from "../bestaetigenPruefung.js"; import { befundKarte } from "../../zeitbefund/leser.js"; import { absageBleibtAn, abgesagtSatz, mitAbsageFrage } from "../absageTor1226.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { sGet } from "../../../lib/storage.js"; import LageZuerst from "./LageZuerst.jsx"; import { lageZuerstAn, durchfuehrungLage, heuteLaufend } from "../lageZuerst.js"; import { praesenzVergleich } from "../../ln/klaerung.js"; import { dayDate } from "../../../lib/dates.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // T28 (12.11) : la panne n'est pas « rien »
 
@@ -231,7 +231,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
   const setze = async (z, status, extra = {}) => { const lk = zeilenId(z); if (laeuft.current.has(lk)) return false; laeuft.current.add(lk);   // MOD-DF-1111 ④ : le second tap n'est pas un second geste · ③ : rend `true` quand c'est écrit, `false` quand c'est refusé
     try {
-      const erg = await mitAbsageFrage(zeileText(z), (mit) => durchfuehrungAbschliessen({
+      const erg = await mitAbsageFrage(zeileText(z), (mit) => befundZuerstLegen({
         tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey, planRef: planRefVon(z),
         status, akteur, drole, baustelle: z.baustelle, overrides: schreibRechte || (sd && sd.schreibrechte) || null,   // FAUTE-A2-partiels-26 : les mêmes surcharges que `darf` (lues par la commande sous EIN)
         datumLabel: z.datum ? dateLabel(z.datum) : "",
@@ -239,7 +239,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         // pas si le mois est clos, sans le PROFIL elle ne sait pas qui écrit.
         schichtDatum: z.datum ? isoDay(z.datum) : "",
         ...extra, ...mit,
-      }), undefined, status === "durchgefuehrt" && z.status !== status && hatAbgesagt(z)); if (erg && erg.nein) return false;
+      }, z.status, durchfuehrungAbschliessen), undefined, status === "durchgefuehrt" && z.status !== status && hatAbgesagt(z)); if (erg && erg.nein) return false;
       toast && toast("✓ " + tt(durchMeta(status).label)); const km = erg && erg.ergebnis && erg.ergebnis.krankmeldung; if (km && km.benachrichtigt === false) toast && toast(tt(KRANK_DF_GLOCKE_NICHT_GESENDET), "warn"); return true;   // N4 (13.12, app-A MOYEN) : la Verwaltung non sonnée (cloche tombée) — l'écran le DIT
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); return false; } finally { laeuft.current.delete(lk); }
   };
@@ -320,7 +320,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   };
 
   return (
-    <div className="kf-lt rf-komm rf-komm-df" aria-busy={df.laedt || undefined}>{suchKopf}{nichtGelesen && <LeseFehlerHinweis quelle={DURCH_KEY} fehler className="hint" text={tt("Die Feststellungen konnten nicht gelesen werden. Solange das so ist, zeigt und bestätigt diese Seite keine Schicht.")} />}
+    <div className="kf-lt rf-komm rf-komm-df" aria-busy={df.laedt || undefined}>{suchKopf}<BefundWartetHinweis />{nichtGelesen && <LeseFehlerHinweis quelle={DURCH_KEY} fehler className="hint" text={tt("Die Feststellungen konnten nicht gelesen werden. Solange das so ist, zeigt und bestätigt diese Seite keine Schicht.")} />}
       {/* §5.2 — LE MOIS EST-IL ENCORE OUVERT ? La règle doit se lire AVANT
           de buter dessus : sur un mois clos, un constat n'est plus un
           constat, c'est une correction — profil autorisé, motif obligatoire,

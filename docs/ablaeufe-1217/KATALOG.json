@@ -7077,7 +7077,7 @@
      "geste": "maHeute.ichBinVorOrt",
      "profil": "mitarbeiter",
      "ecran": "Heute",
-     "beleg": "src/modules/maHeute/checkin.js:25"
+     "beleg": "src/modules/maHeute/checkin.js:26"
     },
     {
      "geste": "maDesign2.praesenzMelden",
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:570"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:571"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1032"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1033"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:785"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:786"
    },
    "schritte": [
     {
@@ -12792,8 +12792,8 @@
     }
    ],
    "endSignal": {
-    "was": "src/modules/maHeute/checkin.js:25 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (réponse envoyée)",
-    "beleg": "src/modules/maHeute/checkin.js:25"
+    "was": "src/modules/maHeute/checkin.js:26 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (réponse envoyée)",
+    "beleg": "src/modules/maHeute/checkin.js:26"
    },
    "weiter": [],
    "suite_hors": [
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:806"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:807"
    },
    "schritte": [
     {
@@ -25424,7 +25424,7 @@
     {
      "geste": "abschluss.monatsbuecherArchivieren",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:259",
      "beleg": null
     }
    ],
@@ -25487,7 +25487,7 @@
     {
      "geste": "abschluss.monatOeffnen",
      "profil": "lohn",
-     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:258",
+     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:259",
      "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:154"
     },
     {
@@ -25521,7 +25521,7 @@
     {
      "art": "eingabe",
      "was": "Bitte de correction d'un mois clos (bouton « Monat wieder öffnen »)",
-     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:446",
+     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:447",
      "von": "D4.abschluss.monatOeffnen"
     }
    ],
@@ -26459,19 +26459,19 @@
    "ereignis": {
     "art": "signal",
     "was": "Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS).",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:214"
    },
    "schritte": [
     {
      "geste": "statistik.lohnkostenBeimAbschluss",
      "profil": "lohn",
-     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
+     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:214",
      "beleg": "src/modules/statistik/lohnkosten.js:488"
     }
    ],
    "endSignal": {
     "was": "Invalidierung LOHNKOSTEN_QK",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:214"
    },
    "weiter": [
     "DL.statistik.lohnkostenAblegen"
