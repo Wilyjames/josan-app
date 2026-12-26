@@ -1,6 +1,7 @@
 // WILY · WOCHENPLAN, EINSATZ UND BESTÄTIGUNG, WIE MAN SIE SAGT (A1, 25.12.2026 ; Auftrag « Wily macht jeden Auftrag ») — clé `josan:zwilling_eins_1223`, gerufen von unterwegs.js. PUR.
 // Person, Ort, Tag, Woche, Uhrzeit und Funktion werden zuerst herausgelesen und durch Zeichen ersetzt (§p §o §t §w §u §f) ; die Regel liest nur noch, was dazwischen steht.
 // Heraus kommt der Satz, den eine Karte schon liest, oder eine Rückfrage mit Knöpfen. Karte, Recht, Prüfung und « Ja » bleiben beim Auftrag. Im Zweifel null : der Satz bleibt, wie er war.
+import { merk } from "../../../lib/assistent/lauf1226.js";
 import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek } from "../../../lib/dates.js"; import { tag as tagVon } from "./planWorte.js"; import { planWochen, schichtenDer, namenDort } from "./planOrdres.js"; import { zugehoert } from "./redeWorte1225.js"; import { mitKuerzel } from "./funktionsWorte.js"; import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL } from "../../../lib/funktionen.js";
 
 const PLAN = /^(?:einsatzleiter|disponent|disposition|chefin|master|verwaltung|projektmanager)$/u;
@@ -16,7 +17,8 @@ const wt = (d) => (new Date(`${d}T12:00:00Z`).getUTCDay() + 6) % 7;
 const kwVon = (d) => isoWeek(new Date(`${d}T12:00:00Z`));
 
 /** Satz → { t, P, O, T, W, U, F } : t trägt an jeder Stelle ein Zeichen, die Listen stehen in der Reihenfolge des Satzes. */
-export function zerlegen(roh, { welt, jetzt }) {
+export function zerlegen(...a) { return merk("zerlegen", a, () => zerlegenEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function zerlegenEinmal(roh, { welt, jetzt }) {
   const heute = berlinTag(jetzt), montag = berlinTagPlus(heute, -((new Date(`${heute}T12:00:00Z`).getUTCDay() + 6) % 7)), funde = [];
   let s = ` ${mitKuerzel(zugehoert(String(roh == null ? "" : roh).replace(/(^|\s)lässt(?=[\s,.?!]|$)/giu, "$1§lt§"), welt).replace(/§lt§/gu, "lässt")).toLowerCase().replace(/[„“"»«]/gu, " ")} `.replace(/\s+/gu, " ");
   const nimm = (re, art, wert) => { s = s.replace(re, (...a) => { const x = wert(a); if (x == null || x === false) return a[0]; const l = x.vor != null ? x.l : Array.isArray(x) ? x : [x]; return `${x.vor != null ? x.vor : /^\s/u.test(a[0]) ? " " : ""}${l.map((y) => { funde.push([art, y]); return `§${art}${funde.length - 1}§`; }).join(" bis ")}${/\s$/u.test(a[0]) ? " " : ""}`; }); };

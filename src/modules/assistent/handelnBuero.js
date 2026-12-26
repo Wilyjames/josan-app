@@ -6,6 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
+import { merk } from "../../lib/assistent/lauf1226.js";
 import { bleibtSatz } from "../../lib/assistent/widerruf1224/ma.js"; import { fest } from "./fest1225.js"; import { angabeFehlt, angabeText } from "./voll1224/fehltAngabe1225.js"; import { zweiteChance } from "./voll1224/zweiteChance1225.js"; import { glattDann } from "./voll1224/ganzesWort1225.js";
 import { FESTE_KARTEN, festeFormen } from "./voll1224/fuhrWortKarten1225.js"; import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
 import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
@@ -306,7 +307,8 @@ function direktBefehl(id0, gesagt, { welt, kontext, jetzt }) {
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 /** S5 25.12 : der Satz des Katalogs an der Stelle des gesagten (« Einbehaltung für Alba vorschlagen » → « Schlag eine Einbehaltung vor »), mit der Person und dem Tag, die gesagt sind. */
 export function katalogBefehl(satz, roh, o = {}) { const id = (s) => ((bueroBefehl(s, o) || {}).buero || {}).id || null; return bueroBefehl(werteKommenMit(werteKlar(roh, o), satz, { ...o, karte: id }), o); }
-export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
+export function bueroBefehl(...a) { return merk("bueroBefehl", a, () => bueroBefehlEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function bueroBefehlEinmal(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   const direkt = kontoHandelnAn() && kontext ? DIREKT.exec(String(roh || "")) : null; if (direkt) return direktBefehl(direkt[1], direkt[2], { welt, kontext, jetzt });
   if (!kontoHandelnAn() || !kontext || /^\s*⇢/u.test(String(roh || ""))) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
   const d = satzAufDeutsch(roh, { namen: maVon(welt).map((m) => m && m.name), orte: orteIm(welt) });   // fr, en, tr, pl, ro : la même phrase en allemand, puis les mêmes règles
