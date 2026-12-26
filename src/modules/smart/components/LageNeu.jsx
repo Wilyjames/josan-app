@@ -5,7 +5,7 @@
 //   3. un seul bloc fermé « Mehr zur Lage » : la situation en une phrase et une ligne par cause (INFO-STANDARD), chez les autres, le jour, les sujets, ce qui vient, les dimensions, les ordres à Josan, ce qui n'est pas lu, et le reste de l'ancienne Lage.
 //  RENDU PUR : rien n'est lu ni écrit ici. Josan n'est pas en haut (ordre 556). « nicht gelesen », jamais un faux 0.
 // ============================================================
-import GrussPlatz from "./GrussPlatz.jsx";
+import GrussPlatz from "./GrussPlatz.jsx"; import LageKasten from "./LageKasten1226.jsx";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import DimensionFuss from "./DimensionFuss.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { ZEICHEN, zweiteZahl } from "../dimensionAlt1226.js"; import KompassAngaben from "./KompassAngaben.jsx";
 import LageGruss from "./LageGruss.jsx";
@@ -242,7 +242,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
       <LageAngekuendigt profil={(liste && liste.profil) || ""} /><Geloest />
       <GelerntHost profil={liste && liste.profil} drole={liste && liste.profil} wo="lage" />
       {nochNicht ? null : <ErsatzplaeneZeile />}{nochNicht ? null : <BerichtZeile geh={(view) => oeffnen({ view })} />}{nochNicht ? null : <KostenFehlenLage profil={(liste && liste.profil) || ""} geh={(view) => oeffnen({ view })} />}{liste && liste.profil === "master" ? <AdminMorgen Block={Block} bereit={zahlen} profil="master" plan={plan} geh={(view, anker = null) => oeffnen({ view, anker })} /> : null}
-      {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? <LageBestand.Provider value={bestand}><LageFremd.Provider value={fremd}><LageNeuDa.Provider value={!!(l && lage)}><LageAblaeufe.Provider value={ablaeufe}>{alt("rest")}</LageAblaeufe.Provider></LageNeuDa.Provider></LageFremd.Provider></LageBestand.Provider> : null}</div> : null}
+      {alt ? <LageKasten>{zahlen ? <LageBestand.Provider value={bestand}><LageFremd.Provider value={fremd}><LageNeuDa.Provider value={!!(l && lage)}><LageAblaeufe.Provider value={ablaeufe}>{alt("rest")}</LageAblaeufe.Provider></LageNeuDa.Provider></LageFremd.Provider></LageBestand.Provider> : null}</LageKasten> : null}
       <Block anker="lage.mehr" titel={<b>{tt("Mehr zur Lage")}</b>} auf={mehr} setAuf={setMehr}>
         <div className="lgn-spalte">
             {satz || start.length ? <ZnAbschnitt titel={tt("Nach Dringlichkeit")} data-anker="lage.ursachen">
