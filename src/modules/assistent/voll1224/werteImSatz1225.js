@@ -48,7 +48,9 @@ const EINHEIT = "stück|€|euro|uhr|stunden?|std|minuten?|min|tage?n?|wochen?|m
 
 const FRIST = /(?:^|[^\p{L}])(?:frist\p{L}*|\p{L}*frist|verlänger\p{L}*|aufschub|aufschieb\p{L}*|verschieb\p{L}*|länger|mehr\s+zeit)(?!\p{L})/iu;
 /** Alle Werte dieses Satzes. Leere Werte sind "" ; `s` ist der Satz in Schriftdeutsch. */
+const NAME_MONAT = new RegExp(`((?:^|\\s)(?:übung|kunde[n]?|projekt)\\s+(?:eins|zwei|drei|vier|fünf))\\s+(?=(?:${MON})(?!\\p{L}))`, "giu");
 export function werteImSatz(roh, { welt = null, jetzt = new Date(), zurueck = false } = {}) {
+  roh = String(roh ?? "").replace(NAME_MONAT, "$1 im ");   // A1 26.12 : « Projekt Übung eins Dezember » wurde der 01.12. und « Übung 0 »
   const klar = gesprochenKlar(roh), s = schriftdeutsch(gesprochenKlar(schriftdeutsch(selbstKorrektur(klar, welt) || klar, jetzt, zurueck)), jetzt, zurueck).replace(/(\d{1,3})(?:e|er)\s+(?=\p{L})/gu, "$1 ");
   const G = genannte(s, maVon(welt)), P = G.filter((l) => l.length === 1).map((l) => l[0]), O = orteImSatz(s, welt), T = tage(s, jetzt, zurueck), U = uhren(s), heute = berlinTag(jetzt);
   const reihe = (l) => l.sort((a, b) => klein(s).indexOf(klein(a).split(" ")[0]) - klein(s).indexOf(klein(b).split(" ")[0])); reihe(P); reihe(O);
