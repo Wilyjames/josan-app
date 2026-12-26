@@ -2,7 +2,7 @@
 //  « Ich bin krank und kann am Montag nicht kommen » (Enno) → « Enno Sandmark ist am 28.12.2026 krank ». Gehört in der App mit dreißig Sätzen (scripts/wily-chat-1225/dreissig-direkt.json).
 //  Nur ganze, eindeutige Sätze ; alles andere : null, dann gilt der allgemeine Weg (satz.js). Es bleibt ein Entwurf : nichts geschieht ohne das Ja des Büros.
 import { anzeigeTag, berlinTag, berlinTagPlus, dayDate, isoDay } from "../../lib/dates.js"; import { niemandVorOrt, weekEinsaetze } from "../../lib/woche.js";
-import { tagVon } from "./fuerMich.js"; import { ihrSatz } from "./gesagt.js";
+import { ihrSatz } from "./gesagt.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/gu, " ").trim(), L = (x) => (Array.isArray(x) ? x : []), klein = (x) => txt(x).toLowerCase(), wort = (s) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"), R = (s) => new RegExp(s, "iu");
 const DATUM = "\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4}|\\d{2}(?!\\d))?", WT = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag", TAG = `(?:heute|übermorgen|morgen|(?:am\\s+)?(?:${WT}|${DATUM}))`, FUELL = "(?:(?:bitte|leider|gern|gerne|auch|noch|mal|schon|vielleicht|eventuell|spontan|kurz|eigentlich|da|dann)\\s+)*";
@@ -14,7 +14,7 @@ export function orteVon(welt, name, iso) {
   return [...new Set(weekEinsaetze(w).filter((e) => e && isoDay(dayDate(w.monday, e.tag)) === iso && klein(e.name) === klein(name) && !niemandVorOrt(e.status)).map((e) => txt(e.baustelle)).filter(Boolean))];
 }
 /** @returns { satz } | { wahl, titel, hinweis } | null */
-export function vomMitarbeiter(nachricht, { name = "", woerter = null, orte = () => null, jetzt = new Date() } = {}) {
+export function vomMitarbeiter(nachricht, { name = "", woerter = null, orte = () => null, tagVon = () => null, jetzt = new Date() } = {}) {   // tagVon : fuerMich.js, von satz.js gereicht (hier eingeführt, entstünde ein Kreis der Module)
   const n = txt(name), W = woerter || {}, t = txt(nachricht).replace(/\s*[?!]+$/u, "").replace(/(\D)\s*\.+$/u, "$1"); if (!n || !t || t.length > 220) return null; let m;
   const am = (x) => { const d = x ? tagVon(x, jetzt) : null; return d ? anzeigeTag(d) : null; }, tage = [...t.matchAll(new RegExp(`(?:^|[\\s,])(${TAG})(?=$|[\\s,.;:])`, "giu"))].map((x) => x[1]), einTag = tage.length === 1 && !R(`(?:^|\\s)(?:bis|ab|seit|vom?|nach|vor)\\s+(?:zum\\s+)?${wort(tage[0])}`).test(t) ? am(tage[0]) : null;
   const zeit = (m = R(`(?:^|\\s)vo[mn]\\s+(${DATUM}|${WT})\\s*(?:bis|-|–)\\s*(?:zum\\s+|einschließlich\\s+)?(${DATUM}|${WT})(?=$|[\\s,.;:])`).exec(t)) && tage.length === 2 ? { von: am(m[1]), bis: am(m[2]) } : einTag ? { von: einTag, bis: einTag } : null, frist = zeit && zeit.von && zeit.bis ? zeit : null;
