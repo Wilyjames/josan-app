@@ -21,7 +21,7 @@
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
 import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { anfragenJePerson, bedarfGrund, gemeinsamerGrund } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx";
-import { oderLuecke, planZeitraumUngelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
+import { oderLuecke, planZeitraumUngelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js"; import { Kurz } from "../../gemeinsam/Platz1223.jsx"; import { usePlatz } from "../../gemeinsam/platz1223.js";   /* ressourcen:platz_1223 */
 import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute, abHeuteAn, abTag } from "../../../lib/abHeute1223.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { UNTERKUNFT_KEY } from "../repository.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
@@ -119,9 +119,9 @@ const personenKurz = (e) => { const n = new Set(e.map((p) => p.id || p.name)).si
   return (
     <div className="ukb-naehe" data-anker="unterkunft.bedarf.naehe">
       <div className="ukb-naehe-kopf">
-        <span className="ukb-naehe-titel">🏠 {tt("Unterkünfte in der Nähe")}</span>
+        <span className="ukb-naehe-titel">{zeichen("🏠")} {tt("Unterkünfte in der Nähe")}</span>
         <span className="ukb-unter">{tt("freie Betten")} {datumDe(von)}–{datumDe(bis)}</span>
-        <Link href={naeheSuchLink(adresse)} titel="Öffnet eine Kartensuche rund um die Baustelle (nur ein Link, nichts wird gesendet)">🔎 {tt("Unterkünfte in der Nähe suchen")}</Link>
+        <Link href={naeheSuchLink(adresse)} titel="Öffnet eine Kartensuche rund um die Baustelle (nur ein Link, nichts wird gesendet)">{zeichen("🔎")} {tt("Unterkünfte in der Nähe suchen")}</Link>
       </div>
       {waehlbar && darf && <label className="ukb-naehe-kopf"><span>{tt("Einzug am")}</span>
         <DatumFeld className="inp" style={{ maxWidth: "12rem" }} value={von} min={vonPlan} max={bis} aria-label={tt("Einzug am")} onChange={(e) => setTag(e.target.value)} /></label>}
@@ -133,10 +133,10 @@ const personenKurz = (e) => { const n = new Set(e.map((p) => p.id || p.name)).si
             <span className={"wchip " + (h.freiMin > 0 ? "green" : "red")} data-frei={h.freiMin}>{h.freiMin > 0 ? "✓" : "✕"} {zahlDe(h.freiMin)} {tt("frei")}</span>
             <span className="wchip slate">{tt(h.naeheText)}</span>
           </div>
-          <div className="ukb-unter">{h.adresse || tt("Adresse fehlt")}{h.eigentuemer ? ` · ${tt("Vermieter")}: ${h.eigentuemer}` : ""}{h.telefon ? <> · {anrufHref(h.telefon) ? <a href={anrufHref(h.telefon)}>☎ {h.telefon}</a> : `☎ ${h.telefon}`}</> : ""}{h.kostenMonat ? ` · ${zahlDe(h.kostenMonat)} €/${tt("Monat")}` : ""}</div>
+          <div className="ukb-unter">{h.adresse || tt("Adresse fehlt")}{h.eigentuemer ? ` · ${tt("Vermieter")}: ${h.eigentuemer}` : ""}{h.telefon ? <> · {anrufHref(h.telefon) ? <a href={anrufHref(h.telefon)}>{zeichen("☎")} {h.telefon}</a> : `☎ ${h.telefon}`}</> : ""}{h.kostenMonat ? ` · ${zahlDe(h.kostenMonat)} €/${tt("Monat")}` : ""}</div>
           <div className="ukb-aktionen">
-            <Link href={kartenLink(h.adresse)}>🗺 {tt("In Karte öffnen")}</Link>
-            <Link href={routenLink(adresse, h.adresse)}>🚗 {tt("Route Baustelle → Unterkunft")}</Link>
+            <Link href={kartenLink(h.adresse)}>{zeichen("🗺")} {tt("In Karte öffnen")}</Link>
+            <Link href={routenLink(adresse, h.adresse)}>{zeichen("🚗")} {tt("Route Baustelle → Unterkunft")}</Link>
             {darf && <button type="button" className="btn-prim sm" data-anker="unterkunft.bedarf.zuweisen" disabled={!wahl.length || laeuft}
               title={wahl.length ? undefined : tt("Erst Personen ankreuzen")}
               onClick={() => zuweisen(h, wahl)}>{wahl.length ? `${zahlDe(wahl.length)} ${tt("zuweisen")}` : tt("Zuweisen")}</button>}
@@ -177,7 +177,7 @@ function Adressbuch({ unterkuenfte, onHaus, onNeu, onAdressen }) {
       <div className="sec-b">
         <div className="ukb-aktionen">
           {onNeu && <button type="button" className="btn-ghost sm" data-anker="unterkunft.bedarf.neu" onClick={onNeu}>＋ {tt("Neue Unterkunft anlegen")}</button>}
-          {onAdressen && <button type="button" className="btn-ghost sm" data-anker="unterkunft.bedarf.baustellen-adressen" onClick={onAdressen}>📍 {tt("Baustellen-Adressen pflegen")}</button>}
+          {onAdressen && <button type="button" className="btn-ghost sm" data-anker="unterkunft.bedarf.baustellen-adressen" onClick={onAdressen}>{zeichen("📍")} {tt("Baustellen-Adressen pflegen")}</button>}
         </div>
         <div className="table-scroll"><table className={"tbl" + karten(unterkuenfte.length)}><thead><tr>
           <th>{tt("Unterkunft")}</th><th>{tt("Adresse")}</th><th>{tt("Vermieter")}</th><th>{tt("Kontakt")}</th><th className="r">{tt("Betten")}</th><th className="r">{tt("Preis/Monat")}</th><th>{tt("Notiz")}</th><th />
@@ -187,7 +187,7 @@ function Adressbuch({ unterkuenfte, onHaus, onNeu, onAdressen }) {
             <td data-label={tt("Adresse")}>{u.adresse || "—"} <Link href={kartenLink(u.adresse)}>🗺</Link></td>
             <td data-label={tt("Vermieter")}>{u.eigentuemer || "—"}</td>
             <td data-label={tt("Kontakt")}>{/* 06.11.2026 · lot « anrufen » : le numéro est un lien d'appel */}{(u.kontakt || u.telefon || u.email)
-              ? [u.kontakt, u.telefon && (anrufHref(u.telefon) ? <a key="tel" href={anrufHref(u.telefon)}>☎ {u.telefon}</a> : `☎ ${u.telefon}`), u.email].filter(Boolean).flatMap((x, i) => (i ? [" · ", x] : [x]))
+              ? [u.kontakt, u.telefon && (anrufHref(u.telefon) ? <a key="tel" href={anrufHref(u.telefon)}>{zeichen("☎")} {u.telefon}</a> : `☎ ${u.telefon}`), u.email].filter(Boolean).flatMap((x, i) => (i ? [" · ", x] : [x]))
               : "—"}</td>
             <td className="r tnum" data-label={tt("Betten")}>{zahlDe(+u.plaetze || 0)}</td>
             <td className="r tnum" data-label={tt("Preis/Monat")}>{u.kostenMonat ? `${zahlDe(u.kostenMonat)} €` : "—"}</td>
@@ -261,7 +261,7 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
       <div className="ukb-summe" data-anker="unterkunft.bedarf.summe">
         <b data-anker="unterkunft.bedarf.kw">{lage.label}</b>
         <span>{zahlDe(S.personen)} {tt("eingeplant")}</span>
-        <span className={S.offen ? "ukb-s-offen" : "ukb-s-null"}>⚠ {zahlDe(S.offen)} {tt("offen")}</span>
+        <span className={S.offen ? "ukb-s-offen" : "ukb-s-null"}>{zeichen("⚠")} {zahlDe(S.offen)} {tt("offen")}</span>
         <span className={S.pruefen ? "ukb-s-pruefen" : "ukb-s-null"}>? {zahlDe(S.pruefen)} {tt("Adresse fehlt")}</span>
         <span className="ukb-s-versorgt">✓ {zahlDe(S.versorgt)} {tt("versorgt")}</span>
         <span>{zahlDe(S.baustellen)} {tt("Baustellen")}</span>
@@ -274,11 +274,11 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
           <ModulGruppe key={g.schluessel || "ohne"} schluessel={g.schluessel} titel={g.label} anzahl={g.anzahl} einheit={["Person", "Personen"]}>
             <div className="ukb-gruppe" data-gruppe-art={gruppe}>
               {b && <div className="ukb-bau">
-                <span className="ukb-bau-adr">📍 {b.adresse || <span className="ukb-fehlt">{tt("Adresse fehlt")}</span>}</span>
+                <span className="ukb-bau-adr">{zeichen("📍")} {b.adresse || <span className="ukb-fehlt">{tt("Adresse fehlt")}</span>}</span>
                 <span className="ukb-unter">{datumDe(b.von)}–{datumDe(b.bis)} · {zahlDe(b.personen)} {tt(einheitFuer(b.personen, ["Person", "Personen"]))} · ⚠ {zahlDe(b.offen)} {tt("offen")} · ? {zahlDe(b.pruefen)} {tt("prüfen")} · ✓ {zahlDe(b.versorgt)} {tt("versorgt")}</span>
                 <span className="ukb-aktionen">
-                  <Link href={kartenLink(b.adresse)}>🗺 {tt("In Karte öffnen")}</Link>
-                  {!b.adresse && onAdressen && <button type="button" className="btn-ghost sm" onClick={onAdressen}>📍 {tt("Adresse eintragen")}</button>}
+                  <Link href={kartenLink(b.adresse)}>{zeichen("🗺")} {tt("In Karte öffnen")}</Link>
+                  {!b.adresse && onAdressen && <button type="button" className="btn-ghost sm" onClick={onAdressen}>{zeichen("📍")} {tt("Adresse eintragen")}</button>}
                 </span>
               </div>}
               {b && (b.offen + b.pruefen > 0 || hier.includes(b.baustelle)) && <HierWennNah ursache="bett" dinge={[{ id: `bedarf-ort:${b.baustelle}`, name: b.baustelle }]} titel="Unterkunft fehlt" ort={b.baustelle}

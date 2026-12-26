@@ -20,7 +20,7 @@
 //  Regel selbst ist `baustellenFiltern` (baustellenSicht.js); ein Prop
 //  `filter` ersetzt den Zustand der Leiste (Bänke).
 // ============================================================
-import { oderLuecke, leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { oderLuecke, leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { useBerlinJetzt } from "../hooks.js";
@@ -241,7 +241,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
   };
   const scanKnopf = () => (
     <button className="btn-ghost sm no-print" data-anker="material-baustelle-artikel-scannen" onClick={() => setScan(true)}>
-      📷 {tt("Artikel-QR scannen")}</button>);
+      {zeichen("📷")} {tt("Artikel-QR scannen")}</button>);
 
   const ausgabeFormular = (bs) => {
     const geplant = geplanteAuf(bs) || [];
@@ -251,7 +251,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     const k = normName(bs);
     return (
       <div className="kf-item blau" data-anker="material-sammel-ausgabe-formular" style={{ marginTop: 8 }}>
-        <div className="kf-item-h" style={{ flexWrap: "wrap", gap: 6 }}><b className="kf-item-t">↗ {tt("Ausgabe auf")} {bs}</b>
+        <div className="kf-item-h" style={{ flexWrap: "wrap", gap: 6 }}><b className="kf-item-t">{zeichen("↗")} {tt("Ausgabe auf")} {bs}</b>
           {st.artikel > 0 && <span className={"kf-chip " + (st.fehlen ? "orange" : "gruen")} data-anker="material-ausgabe-stand">
             {st.fehlen ? `${st.fehlen} ${tt("von")} ${st.artikel} ${tt("Artikeln fehlen noch")}` : `✓ ${tt("alle geplanten Artikel draußen")}`}</span>}
           <span className="grow" />{scanKnopf()}</div>
@@ -276,7 +276,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
             {liste.map((z) => (
               <tr key={z.artikelId || "n:" + z.name} data-artikel-zeile={z.artikelId || undefined}
                 className={fokus && fokus === z.artikelId ? "zeile-fokus" : undefined} style={fokus && fokus === z.artikelId ? { outline: "2px solid var(--jf-gold, currentColor)" } : undefined}>
-                <td className="b" data-l={tt("Material")}>📦 {z.name}{!z.geplantJa && <span className="kf-chip grau" style={{ marginLeft: 6 }}>{tt("nicht geplant")}</span>}
+                <td className="b" data-l={tt("Material")}>{zeichen("📦")} {z.name}{!z.geplantJa && <span className="kf-chip grau" style={{ marginLeft: 6 }}>{tt("nicht geplant")}</span>}
                   {!z.imBestand && <div className="fns">{tt("nicht im Lagerbestand — erst im Lager anlegen")}</div>}</td>
                 <td className="r tnum" data-l={tt("geplant")}>{zahlDe(z.geplant)} {z.einheit}</td>
                 <td className="r tnum" data-l={tt("draußen")}>{zahlDe(z.draussen)}</td>
@@ -314,8 +314,8 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
         <span className="sec-t">{tt("Material je Baustelle")} ({gruppen.length}{(() => { const mit = gruppen.filter((g) => (g.mengeOffen || 0) > 0).length; return mit !== gruppen.length ? ` · ${mit} ${tt("mit Material draußen")}` : ""; })()})</span>{/* AUD-D09-303 (04.11.2026) : « 12 Baustellen mit Material » en tête, « (20) » ici — les 20 comptent aussi les Baustellen seulement planifiées ou soldées ; le titre dit désormais les deux */}
         <span className="grow" />
         <span className={"kf-chip " + (zaehler.positionenOffen ? "orange" : "gruen")} data-anker="material-offene-rueckgaben-zaehler">
-          ↩ {zaehler.positionenOffen} {tt("offen")}</span>
-        {zaehler.ueberfaellig > 0 && <span className="kf-chip rot" style={{ marginLeft: 6 }}>⚠ {zaehler.ueberfaellig} {tt("überfällig")}</span>}
+          {zeichen("↩")} {zaehler.positionenOffen} {tt("offen")}</span>
+        {zaehler.ueberfaellig > 0 && <span className="kf-chip rot" style={{ marginLeft: 6 }}>{zeichen("⚠")} {zaehler.ueberfaellig} {tt("überfällig")}</span>}
         {zaehler.aeltesteTage != null && <span className="kf-chip grau" style={{ marginLeft: 6 }}>{tt("älteste")}: {tageText(zaehler.aeltesteTage)}</span>}
       </div>
       <div className="sec-b">
@@ -344,18 +344,18 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                 <div key={k} className={"kf-item " + (g.ueberfaellig ? "rot" : g.positionenOffen ? "orange" : "gruen")} data-anker="material-baustelle-gruppe" data-baustelle={g.baustelle}>
                   <div className="kf-item-h" style={{ flexWrap: "wrap", gap: 6 }}>
                     <button className="linkbtn" aria-expanded={istAuf} onClick={() => setAuf(istAuf ? null : k)}>
-                      {istAuf ? "▾" : "▸"} <b className="kf-item-t">🏗 {g.baustelle}</b></button>
+                      {istAuf ? "▾" : "▸"} <b className="kf-item-t">{zeichen("🏗")} {g.baustelle}</b></button>
                     {g.nurPlan
                       ? <span className="kf-chip grau" data-anker="material-baustelle-nur-plan">{planListeFuer(planListe, g.baustelle).length} {tt("Artikel geplant · noch nichts draußen")}</span>
                       : <span className={"kf-chip " + (g.positionenOffen ? "orange" : "gruen")} data-anker="material-baustelle-offen-mengen"
                         title={((g.mengenJeEinheit || []).length > 1) ? tt("Mehrere Einheiten — jede für sich; eine Summe wäre erfunden") : undefined}>
                         {g.positionenOffen} {tt(g.positionenOffen === 1 ? "Position offen" : "Positionen offen")}{mengenWort(g) ? ` · ${mengenWort(g)}` : ""}</span>}
-                    {g.ueberfaellig > 0 && <span className="kf-chip rot">⚠ {g.ueberfaellig} {tt("überfällig")}</span>}
+                    {g.ueberfaellig > 0 && <span className="kf-chip rot">{zeichen("⚠")} {g.ueberfaellig} {tt("überfällig")}</span>}
                     <span data-anker="material-baustelle-bilanz-chips" style={{ display: "contents" }}>
-                      {bil.zaehler.zuGeben > 0 && <span className="kf-chip blau">↗ {bil.zaehler.zuGeben} {tt("zu geben")}</span>}
+                      {bil.zaehler.zuGeben > 0 && <span className="kf-chip blau">{zeichen("↗")} {bil.zaehler.zuGeben} {tt("zu geben")}</span>}
                       {bil.zaehler.fehlt > 0 && <span className="kf-chip rot">✖ {bil.zaehler.fehlt} {tt("fehlt")}</span>}
-                      {bil.zaehler.defekt > 0 && <span className="kf-chip orange">🔧 {bil.zaehler.defekt} {tt("defekt")}</span>}
-                      {bil.zaehler.probleme > 0 && <span className="kf-chip orange">❗ {bil.zaehler.probleme} {tt(bil.zaehler.probleme === 1 ? "Problem" : "Probleme")}</span>}
+                      {bil.zaehler.defekt > 0 && <span className="kf-chip orange">{zeichen("🔧")} {bil.zaehler.defekt} {tt("defekt")}</span>}
+                      {bil.zaehler.probleme > 0 && <span className="kf-chip orange">{zeichen("❗")} {bil.zaehler.probleme} {tt(bil.zaehler.probleme === 1 ? "Problem" : "Probleme")}</span>}
                     </span>
                     {g.aeltesteTage != null && <span className="kf-chip grau">{tt("seit")} {seitTageText(g.aeltesteTage)}</span>}
                     {g.personen.length > 0 && <span className="fns">👷 {g.personen.join(", ")}</span>}
@@ -389,7 +389,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                           return (
                             <tr key={p.artikelId} data-artikel-zeile={p.artikelId}
                               style={rueck && fokus === p.artikelId ? { outline: "2px solid var(--jf-gold, currentColor)" } : undefined}>
-                              <td className="b" data-l={tt("Material")}>📦 {p.name}{p.code ? <span className="fns"> · {p.code}</span> : null}</td>
+                              <td className="b" data-l={tt("Material")}>{zeichen("📦")} {p.name}{p.code ? <span className="fns"> · {p.code}</span> : null}</td>
                               <td className="r tnum" data-l={tt("Menge")}>{zahlDe(p.menge)} {p.einheit}{p.inPruefung > 0 ? <div className="fns">{zahlDe(p.inPruefung)} {tt("in Prüfung")}</div> : null}</td>
                               <td data-l={tt("bei")}>{p.traeger.map((t) => `${t.name} (${zahlDe(t.menge)})`).join(", ") || "—"}</td>
                               <td className="fns" data-l={tt("QR-Einheiten")}>{p.einheiten.length ? p.einheiten.map((n) => "#" + n).join(" ") : "—"}</td>
@@ -421,7 +421,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                   {ausg && ausgabeFormular(g.baustelle)}
                   {istAuf && g.zurueck.length > 0 && (
                     <div className="fns" style={{ marginTop: 6 }}>
-                      ↩ {tt("Zurückgebucht")} ({g.zurueck.length}): {g.zurueck.slice(0, 8).map((z) =>
+                      {zeichen("↩")} {tt("Zurückgebucht")} ({g.zurueck.length}): {g.zurueck.slice(0, 8).map((z) =>
                         `${z.name} ${zahlDe(z.menge)}${z.einheitNr != null ? " #" + z.einheitNr : ""}${z.zustand === "defekt" ? " (" + tt("defekt") + ")" : ""}${z.ts ? " · " + berlinDatum(z.ts) : ""}`).join(" · ")}
                     </div>)}
                 </div>);

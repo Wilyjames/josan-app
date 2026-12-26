@@ -6,7 +6,7 @@
 //    · Zurücknehmen : Baustelle → Lager (retour)
 //  Chaque mouvement est tracé (qui/quand). Objectif : que tout revienne au Lager.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { zeichen } from "../../gemeinsam/SecIkone.jsx"; import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -240,7 +240,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose(); }}>
       <div className="modal mat-aktion-sheet" {...dialogA11y(artikel.name)} onClick={(e) => e.stopPropagation()}>
         <div className="modal-h">
-          <b>📦 {artikel.name}{einheitNr ? ` · ${tt("Einheit")} ${einheitNr}` : ""}</b>
+          <b>{zeichen("📦")} {artikel.name}{einheitNr ? ` · ${tt("Einheit")} ${einheitNr}` : ""}</b>
           <button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button>
         </div>
         <div className="modal-b">
@@ -276,7 +276,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                       modal a `overflow-x:hidden` — un nom de chantier en un
                       seul mot y était coupé SANS un signe. `.drow > .grow`
                       porte désormais le repli (04.09, ronde responsive). */}
-                  <span className="grow">🚧 {b}</span><b className="tnum">{m}</b>{einheitZusatz(artikel) && <span className="fns">{einheitZusatz(artikel)}</span>}
+                  <span className="grow">{zeichen("🚧")} {b}</span><b className="tnum">{m}</b>{einheitZusatz(artikel) && <span className="fns">{einheitZusatz(artikel)}</span>}
                 </div>
               ))}
             </div>
@@ -287,7 +287,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
             <div className="hint" style={{ marginTop: 10 }}>{tt("Ausgeben = aus dem Lager RAUS auf eine Baustelle. Zurücknehmen = zurück INS Lager.")}</div>
             {/* n°288 : un refus exige son motif (décision du 09.08) — le
                 bouton grisé ne suffit pas, l'écran NOMME l'état de l'unité. */}
-            {einheitSperre && <div className="warnrow" style={{ marginTop: 8 }}>🚫 <b>{tt(einheitSperre)}</b></div>}
+            {einheitSperre && <div className="warnrow" style={{ marginTop: 8 }}>{zeichen("🚫")} <b>{tt(einheitSperre)}</b></div>}
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
               {/* S38 (11.09.2026) — SOURCE UNIQUE : `einheitSperre` est déjà la
                   phrase affichée au-dessus ; chaque bouton reprend CELLE qui
@@ -312,7 +312,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
 
           {modus === "ausgabe" && (
             <div className="fp-form" style={{ marginTop: 10 }}>
-              {vorgabe && <div className="okrow" style={{gridColumn:"1 / -1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge} {artikelEinheit(artikel)}</span></div>}
+              {vorgabe && <div className="okrow" style={{gridColumn:"1 / -1"}}>{zeichen("📅")} <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge} {artikelEinheit(artikel)}</span></div>}
               <label className="lbl">{tt("Baustelle (aus der Einsatzplanung)")} *
                 <JosanWahl className="inp" data-anker="material.ausgabe.baustelle" value={baustelleGueltig ? baustelle : ""} onChange={(e) => setBaustelle(e.target.value)}>
                   <option value="">{tt("Baustelle wählen")}</option>
@@ -382,7 +382,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                 <input className="inp" type="file" accept="image/*" capture="environment" onChange={(e)=>setFoto(e.target.files && e.target.files[0])}/></label>}
               {uebergabeArt === "depot" && <div className="hint" style={{gridColumn:"1 / -1"}}>{tt("Das Material verlässt das Lager sofort. Der ausgewählte Mitarbeiter bestätigt den Empfang am Einsatzort.")}</div>}
               {/* S41 : le motif de la serrure — les six causes, plus seulement une. */}
-              {ausgabeSperrgrund && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{ausgabeSperrgrund}</b></div>}{baustelleGueltig && mengeNum > 0 && <FolgenTor geste="haus" folge={folgeFuer("mat_ausgabe", { artikelId: artikel.id, menge: mengeNum, baustelle, person: empfaenger }, "Ausgeben")} onTun={(fo) => (busy || !!stueckFehler || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt === "depot" && !foto) ? false : (buchen("ausgabe", fo), true))} />}
+              {ausgabeSperrgrund && <div className="warnrow" style={{gridColumn:"1 / -1"}}>{zeichen("⚠")} <b>{ausgabeSperrgrund}</b></div>}{baustelleGueltig && mengeNum > 0 && <FolgenTor geste="haus" folge={folgeFuer("mat_ausgabe", { artikelId: artikel.id, menge: mengeNum, baustelle, person: empfaenger }, "Ausgeben")} onTun={(fo) => (busy || !!stueckFehler || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt === "depot" && !foto) ? false : (buchen("ausgabe", fo), true))} />}
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
                 <button className="btn-prim" disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!stueckFehler || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt==="depot"&&!foto)} title={ausgabeSperrgrund || ""} data-anker="material.ausgabe-buchen" onClick={() => buchen("ausgabe")}>✓ {tt("Ausgabe verbindlich buchen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
@@ -410,7 +410,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               {/* n°288 : `startModus` peut ouvrir CE formulaire sans passer par
                   les boutons d'entrée (Vorschlag). Le refus doit donc vivre ici
                   aussi — sinon la porte contournée rouvre le défaut. */}
-              {rueckgabeWarnung && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{rueckgabeWarnung}</b></div>}
+              {rueckgabeWarnung && <div className="warnrow" style={{gridColumn:"1 / -1"}}>{zeichen("⚠")} <b>{rueckgabeWarnung}</b></div>}
               {!rueckgabeWarnung && baustelle && mengeNum > 0 && <FolgenTor geste="haus" folge={folgeFuer("mat_rueckgabe", { artikelId: artikel.id, menge: mengeNum, baustelle, zustand }, "Zurücknehmen")} onTun={(fo) => { if (busy) return false; buchen("rueckgabe", fo); return true; }} />}
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
                 {/* S38 — SOURCE UNIQUE pour l'état de l'unité (`rueckgabeWarnung`,

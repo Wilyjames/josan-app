@@ -17,7 +17,7 @@
 // ============================================================
 import { useMemo, useState } from "react"; import { leerSatz, QUELLE, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { useProjekteFuerEnde } from "../useProjekteFuerEnde.js";   // 14.11 · train 42 : la clôture du projet termine la Baustelle (interrupteur AUS)
-import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -127,7 +127,7 @@ export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, 
             {tt(offen ? "Wochenrückblick ausblenden" : "Wochenrückblick anzeigen")}</button>
         )}
         {!offen ? null : <>
-        {!geld && <div className="hint" data-anker="material-woche-ohne-betraege">🔒 {tt(GELD_HINWEIS)}</div>}
+        {!geld && <div className="hint" data-anker="material-woche-ohne-betraege">{zeichen("🔒")} {tt(GELD_HINWEIS)}</div>}
 
         <div className="no-print">
           <label className="lbl">{tt("Woche (Montag)")}

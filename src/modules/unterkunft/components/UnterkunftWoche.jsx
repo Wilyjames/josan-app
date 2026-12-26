@@ -10,7 +10,7 @@
 //  (Baustelle, Unterkunft, Status), regroupement, état gardé par module. Le
 //  calcul est pur (`kwBelegung.js`) ; cet écran ne fait que le montrer.
 // ============================================================
-import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useMemo } from "react"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
@@ -25,7 +25,7 @@ function HausKarte({ h, tage }) {
   return (
     <div className="table-scroll uk-wochen-haus" data-haus={h.id}>
       <div className="uk-kopf">
-        <span className="uk-name">🏠 {h.name}</span>
+        <span className="uk-name">{zeichen("🏠")} {h.name}</span>
         {h.ort && <span className="fns"> · {h.ort}</span>}
         {h.baustellen.length > 0 && <span className="fns"> · 🏗 {h.baustellen.join(", ")}</span>}
         {" "}<span className={"wchip " + (STATUS_CHIP[h.status] || "slate")}>{tt(KW_HAUS_STATUS[h.status] || h.status)}</span>
@@ -101,7 +101,7 @@ export default function UnterkunftWoche({ unterkuenfte = [], zuordnungen = [], w
               <td data-label={tt("Ort")}>{b.ort || "—"}</td>
               <td className="r tnum" data-label={tt("eingeplant")}>{b.eingeplant.length}</td>
               <td className="r tnum" data-label={tt("mit Bett")}>{b.mitBett.length}</td>
-              <td data-label={tt("ohne Bett")}>{b.ohneBett.length ? <span className="wchip red">⚠ {b.ohneBett.join(", ")}</span> : "—"}</td>
+              <td data-label={tt("ohne Bett")}>{b.ohneBett.length ? <span className="wchip red">{zeichen("⚠")} {b.ohneBett.join(", ")}</span> : "—"}</td>
               <td data-label={tt("Prüfen")}>{b.pruefen.length ? <span className="wchip amber" title={tt("Start- oder Baustellenadresse fehlt")}>{b.pruefen.join(", ")}</span> : "—"}</td>
             </tr>))}</tbody></table></div>
             : <div className="hint">{tt("In dieser Woche ist niemand eingeplant.")}</div>}

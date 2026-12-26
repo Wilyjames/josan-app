@@ -4,7 +4,7 @@
 //  réponde ; la réponse part au MA (« meine Meldungen ») et au Verlauf. Modèle : FgProbleme.jsx.
 //  Sous l'interrupteur read_from["unterkunft:meldung_status"] = "an" (le parent ne monte pas ce bloc sinon).
 // ============================================================
-import { useState } from "react";
+import { zeichen } from "../../gemeinsam/SecIkone.jsx"; import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js"; import { Erklaerung } from "../../gemeinsam/Platz1223.jsx";   /* ressourcen:platz_1223 */
@@ -59,8 +59,8 @@ export default function UkProbleme({ toast, akteur, drole = "verwaltung", schrei
           <div key={p.id} className="drow" data-anker="unterkunft.problem-offen" data-id={p.id}>
             <span className="w150 dchip">{p.status === "in_bearbeitung" ? <span className="wchip amber" data-status="in_bearbeitung">{tt("In Bearbeitung")}</span> : <span className="wchip red">{tt("Offen")}</span>}</span>
             <span className="grow">{p.text}
-              <span className="fns drow-sub">🏠 {p.haus || tt("ohne Unterkunft")} · {tagDe(p.ts)}{p.von ? ` · ${p.von}` : ""}{p.kommentar ? ` · ↳ ${p.kommentar}` : ""}</span></span>
-            {p.fotoId && <button className="linkbtn no-print" data-anker="unterkunft.problem-foto" data-id={p.id} onClick={() => fotoOeffnen(p)}>📷 {tt("Foto")}</button>}
+              <span className="fns drow-sub">{zeichen("🏠")} {p.haus || tt("ohne Unterkunft")} · {tagDe(p.ts)}{p.von ? ` · ${p.von}` : ""}{p.kommentar ? ` · ↳ ${p.kommentar}` : ""}</span></span>
+            {p.fotoId && <button className="linkbtn no-print" data-anker="unterkunft.problem-foto" data-id={p.id} onClick={() => fotoOeffnen(p)}>{zeichen("📷")} {tt("Foto")}</button>}
             {darf && p.status === "offen" && <button className="linkbtn no-print" data-anker="unterkunft.problem-uebernehmen" data-id={p.id} onClick={() => uebernehmen(p)}>▶ {tt("Übernehmen")}</button>}
             {darf && <button className="linkbtn no-print" data-anker="unterkunft.problem-erledigen" data-id={p.id} onClick={() => erledigen(p)}>✓ {tt("Erledigt")}</button>}
           </div>))}

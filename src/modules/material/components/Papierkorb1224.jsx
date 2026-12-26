@@ -1,4 +1,4 @@
-import { tt } from "../../../i18n.js";
+import { zeichen } from "../../gemeinsam/SecIkone.jsx"; import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import { WARTET_TEXT, wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js";
@@ -29,7 +29,7 @@ export default function Papierkorb1224({ art, mat, akteur = "", rolle = null, sc
         <div key={w.id + w.geloeschtAm} className="drow">
           <span className="grow">{name(w)}
             <span className="fns drow-sub">{tt("gelöscht am")} {berlinDatum(w.geloeschtAm)} {tt("von")} {w.geloeschtVon || "—"}{w.geloeschtGrund ? ` · ${w.geloeschtGrund}` : ""}</span></span>
-          {!nurLesen && <button className="linkbtn no-print" data-anker="material-papierkorb-wiederherstellen" data-id={w.id} onClick={() => zurueck(w)}>↩ {tt("Wiederherstellen")}</button>}
+          {!nurLesen && <button className="linkbtn no-print" data-anker="material-papierkorb-wiederherstellen" data-id={w.id} onClick={() => zurueck(w)}>{zeichen("↩")} {tt("Wiederherstellen")}</button>}
         </div>))}
     </details>
   );

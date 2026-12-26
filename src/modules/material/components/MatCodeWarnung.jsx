@@ -4,7 +4,7 @@
 //  fusionne pas, on n'efface rien. La collision vient de `matCodeKollisionen`
 //  (n°287) — une seule autorité.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { zeichen } from "../../gemeinsam/SecIkone.jsx"; import { tt } from "../../../i18n.js";
 import { matCodeKollisionen } from "../logic.js";
 
 export default function MatCodeWarnung({ inventar = [] }) {
@@ -12,7 +12,7 @@ export default function MatCodeWarnung({ inventar = [] }) {
   if (!doppelt.length) return null;
   return (
     <div className="warnrow" data-anker="mat.inventar.code-doppelt">
-      ⚠ {tt("Artikelcode nicht eindeutig — Etikett und Scan treffen mehrere Artikel")}:{" "}
+      {zeichen("⚠")} {tt("Artikelcode nicht eindeutig — Etikett und Scan treffen mehrere Artikel")}:{" "}
       {doppelt.map(([code, arr]) => `${code} (${arr.map((a) => a.name || a.id).join(" / ")})`).join(" · ")}
     </div>
   );

@@ -9,7 +9,7 @@
 import { zahlOderStrich, nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
-import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { useKoordination } from "../hooks.js";
 import { useGfZahlen } from "./GfCockpit.jsx";
@@ -20,7 +20,7 @@ import { gfSteuerungUntenAn } from "../gfSteuerungUnten.js";
 import { navSofortAn } from "../../../lib/navSofort1223.js"; import { hauptWort1225 } from "../kachelFuhrparkGanz1225.js";
 import { gfSteuerungZiel, gfAbteilungWerkzeuge, gfAbteilungSteuerungAn, GF_STEUERUNG_NK_GRUPPE, GF_STEUERUNG_OHNE_JAHR } from "../gfAbteilungSteuerung.js";
 
-const AMPEL_IC = { rot: "🔴", gelb: "🟡", gruen: "🟢", "": "⚪" };
+const AMPEL_PUNKT = { rot: "rot", gelb: "orange", gruen: "gruen" };
 const AMPEL_KLASSE = { rot: "rot", gelb: "orange", gruen: "gruen", "": "" };
 const zahl = (x) => (x == null ? tt(NICHT_GEMESSEN) : x);
 
@@ -63,7 +63,7 @@ export function GfAbteilungLeisteSicht({ w: wRoh, gruppe = "", oeffne = () => {}
     <section className={"sec kf-item " + AMPEL_KLASSE[w.ampel]} data-anker="t45-5.gf-abteilung-steuerung"
       data-rolle={w.rolle} data-gruppe={gruppe} data-ampel={w.ampel || "ungemessen"}>
       <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
-        <span className="sec-t">{tt("STEUERUNG")} — {w.ic} {tt(w.titel)} · {AMPEL_IC[w.ampel]} {tt(w.ampelText)}</span></div>
+        <span className="sec-t">{tt("STEUERUNG")} — {zeichen(w.ic)} {tt(w.titel)} · <span className="zeichen-punkt" data-farbe={AMPEL_PUNKT[w.ampel] || "grau"} aria-hidden="true" />{tt(w.ampelText)}</span></div>
       <div className="sec-b">
         <div className="gf-kachel-haupt">{zahlOderStrich(w.haupt)}</div>{w.hauptWort ? <div className="kf-item-z">{tt(w.hauptWort)}</div> : null}
         <div className="kf-item-z gf-kachel-metriken">

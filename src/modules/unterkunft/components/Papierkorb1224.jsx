@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { zeichen } from "../../gemeinsam/SecIkone.jsx"; import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { berlinDatum } from "../../../lib/dates.js";
@@ -16,7 +16,7 @@ export function PapierkorbListe({ liste = [], darf = false, zurueck = null }) {
         <div key={w.id} className="drow" style={{ flexWrap: "wrap" }}>
           <span className="grow" style={{ flex: "1 1 220px" }}>{name(w)}
             <span className="fns drow-sub">{tt("gelöscht am")} {berlinDatum(w.geloeschtAm)} {tt("von")} {w.geloeschtVon || "—"}{w.geloeschtGrund ? ` · ${w.geloeschtGrund}` : ""}</span></span>
-          {darf && <button className="linkbtn no-print" data-anker="unterkunft-papierkorb-wiederherstellen" data-id={w.id} onClick={() => zurueck(w)}>↩ {tt("Wiederherstellen")}</button>}
+          {darf && <button className="linkbtn no-print" data-anker="unterkunft-papierkorb-wiederherstellen" data-id={w.id} onClick={() => zurueck(w)}>{zeichen("↩")} {tt("Wiederherstellen")}</button>}
         </div>))}
     </details>
   );

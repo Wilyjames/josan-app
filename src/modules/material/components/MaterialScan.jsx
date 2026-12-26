@@ -5,7 +5,7 @@
 //    · Scanner intégré PARTOUT : BarcodeDetector, sinon jsQR (iPhone) — qrLeser.js, 11-M5.
 //    · Partout : saisie MANUELLE du code court (M-XXXXXX) — fallback iPhone.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { zeichen } from "../../gemeinsam/SecIkone.jsx"; import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { scanArtikel, MAT_QR_ERSETZT } from "../logic.js";
@@ -115,7 +115,7 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast,
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) { stopKamera(); onClose(); } }}>
       <div className="modal schmal" {...dialogA11y(tt("Material scannen"))} onClick={(e) => e.stopPropagation()}>
-        <div className="modal-h"><b>📷 {tt("Material scannen")}</b>
+        <div className="modal-h"><b>{zeichen("📷")} {tt("Material scannen")}</b>
           <button className="m-x" aria-label="Schließen" onClick={() => { stopKamera(); onClose(); }}>{tt("×")}</button></div>
         <div className="modal-b">
           <div className="hint">
@@ -125,7 +125,7 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast,
           {hatDetector && (
             <div style={{ marginTop: 10 }}>
               {!kamera
-                ? <button className="btn-prim" onClick={() => { setKameraFehler(null); setKamera(true); }}>📸 {tt("Kamera-Scanner öffnen")}</button>
+                ? <button className="btn-prim" onClick={() => { setKameraFehler(null); setKamera(true); }}>{zeichen("📸")} {tt("Kamera-Scanner öffnen")}</button>
                 : <div style={{ position: "relative" }}>
                     <video ref={videoRef} playsInline muted style={{ width: "100%", borderRadius: 10, background: "#000" }} />
                     <button className="btn-ghost sm" style={{ marginTop: 6 }} onClick={() => { stopKamera(); setKamera(false); }}>{tt("Kamera stoppen")}</button>

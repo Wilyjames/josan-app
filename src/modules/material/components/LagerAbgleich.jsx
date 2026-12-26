@@ -21,7 +21,7 @@
 //     clôturé n'est pas réécrit ; une ligne qui a bougé depuis la lecture non
 //     plus. Les mouvements et le stock ne sont jamais touchés.
 // ============================================================
-import { useMemo, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
@@ -161,7 +161,7 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
                 <div key={i} className="kf-item orange">
                   <div className="kf-item-h"><b className="kf-item-t">{p.planNamen.join(" / ")}</b><span className="grow" />
                     <span className="kf-chip grau">{mengeMitEinheit(p.benoetigt, p.einheit)}</span></div>
-                  {((fns) => (zuAn ? <ZuordnenKnopf p={p} inventar={inventar} kannSchreiben={kannSchreiben} toast={toast}>{fns}</ZuordnenKnopf> : fns))(<div className="fns">🚧 {p.baustelle}{p.kandidaten.length > 1 ? ` · ${tt("Welcher Artikel?")} ${p.kandidaten.join(" / ")}` : ""}</div>)}
+                  {((fns) => (zuAn ? <ZuordnenKnopf p={p} inventar={inventar} kannSchreiben={kannSchreiben} toast={toast}>{fns}</ZuordnenKnopf> : fns))(<div className="fns">{zeichen("🚧")} {p.baustelle}{p.kandidaten.length > 1 ? ` · ${tt("Welcher Artikel?")} ${p.kandidaten.join(" / ")}` : ""}</div>)}
                 </div>
               ))}
             </div>{zuAn && <ZuordnungenListe inventar={inventar} zeilen={sicht.zeilen} kannSchreiben={kannSchreiben} toast={toast} />}

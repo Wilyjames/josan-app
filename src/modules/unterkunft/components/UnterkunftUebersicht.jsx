@@ -8,7 +8,7 @@
 //  Les rappels d'écran partent en notifications à id DÉTERMINISTE :
 //  ils se remplacent, ne s'empilent jamais (règle 19).
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useUkFehlt } from "../ungelesen.js";   // S2 24.12
+import { useEffect, useMemo, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx"; import { useUkFehlt } from "../ungelesen.js";   // S2 24.12
 import { tt } from "../../../i18n.js"; import { nachfassKnopfZeigen, nachfassWer } from "../nachfassRecht1223.js"; import { SucheAufgabenTafel } from "./UnterkunftSucheAufgaben.jsx";
 // 04.09.2026 (formatage) — `prozent` existait et cet écran ne l'appelait pas :
 // il écrivait « 7.14 % genutzt », un point là où toute la maison met une
@@ -809,7 +809,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                     {nachfassKnopfZeigen(drole, schreibRechte) && <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
                       disabled={nachfassLaeuft === z.belegungId}
                       onClick={() => nachfassen(u.id, z)}>
-                      ⏰ {tt("Noch aktuell")}</button>}
+                      {zeichen("⏰")} {tt("Noch aktuell")}</button>}
                   </div>))}
                 {lage.stumm.length > 0 &&
                   <div className="drow nachfass">

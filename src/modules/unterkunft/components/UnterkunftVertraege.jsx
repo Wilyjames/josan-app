@@ -8,7 +8,7 @@
 //  · Regeln : les seuils du module, réglés ICI, jamais codés en dur (§17).
 // ============================================================
 import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js";   // JUMEAU-2 25.12 : was die Geste auslöst, und die Lösung
-import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useRef, useState } from "react"; import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { spanneInWoche } from "../wocheOben1225.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useRef, useState } from "react"; import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { spanneInWoche } from "../wocheOben1225.js"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import KautionSchluessel from "./KautionSchluessel.jsx"; import { ukKautionSchluesselAn } from "../kautionSchluessel.js";   // M1.ba-01 12.11 · T10
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -273,7 +273,7 @@ export default function UnterkunftVertraege({ kopf = null, unterkuenfte = [], ve
           <KopfWocheZeile filter={wf} n={vertraegeW.length} von={vertraege.length} /><div className="lange-liste">{ausHausdaten.map(({ unterkunft: u, vorschlag: x }) => (
             <div key={"hausdaten-" + u.id} className="uk-karte uk-karte-dim" data-anker="verwaltung-unterkunft-vertrag-aus-hausdaten" data-id={u.id}>
               <div className="uk-kopf">
-                <b className="uk-name">🏠 {u.name || u.id}</b>
+                <b className="uk-name">{zeichen("🏠")} {u.name || u.id}</b>
                 <span className="wchip amber">{tt("aus Hausdaten (kein Vertrag angelegt)")}</span>
               </div>
               <div className="uk-fakten">{euro(x.betrag)} / {tt("Monat")} · {datumDe(x.von)}{x.bis ? " – " + datumDe(x.bis) : ""}{x.partner ? " · " + x.partner : ""}</div>
@@ -297,7 +297,7 @@ export default function UnterkunftVertraege({ kopf = null, unterkuenfte = [], ve
                   {/* n°328 : la carte et la boîte lisent la MÊME autorité —
                       deux façons de nommer la même chose finissent par
                       diverger, et c'est alors la porte qui ment. */}
-                  <b className="uk-name">📄 {vertragBezeichnung(v, haus)}</b>
+                  <b className="uk-name">{zeichen("📄")} {vertragBezeichnung(v, haus)}</b>
                   <span className={"wchip " + (beendet ? "slate" : vertragStatusAm(v, heute()) === "Abgelaufen" ? "amber" : "green")}>{tt(vertragStatusAm(v, heute()))}</span>
                   <span className="wchip blue">{euro((+v.betrag || 0) + (+v.nebenkosten || 0))}/{tt("Monat")}</span>
                   {deadline && !beendet && <span className={"wchip " + (deadline <= heute() ? "red" : "amber")}
@@ -305,11 +305,11 @@ export default function UnterkunftVertraege({ kopf = null, unterkuenfte = [], ve
                     ✂ {tt("kündbar bis")} {datumDe(deadline)}</span>}
                 </div>
                 <div className="uk-fakten">
-                  <span>📆 {datumDe(v.von)} → {v.bis ? datumDe(v.bis) : tt("offen")}</span>
-                  {+v.nebenkosten > 0 && <span>💡 {tt("Nebenkosten")}: {euro(+v.nebenkosten)}</span>}
-                  {+v.kaution > 0 && !ukKautionSchluesselAn() && <span>🔒 {tt("Kaution")}: {euro(+v.kaution)}</span>}
+                  <span>{zeichen("📆")} {datumDe(v.von)} → {v.bis ? datumDe(v.bis) : tt("offen")}</span>
+                  {+v.nebenkosten > 0 && <span>{zeichen("💡")} {tt("Nebenkosten")}: {euro(+v.nebenkosten)}</span>}
+                  {+v.kaution > 0 && !ukKautionSchluesselAn() && <span>{zeichen("🔒")} {tt("Kaution")}: {euro(+v.kaution)}</span>}
                   {v.zyklus && v.zyklus !== "monatlich" && <span>🔁 {tt(ZYKLUS_WORT[v.zyklus] || v.zyklus)}</span>}
-                  {v.notiz && <span>📝 {v.notiz}</span>}
+                  {v.notiz && <span>{zeichen("📝")} {v.notiz}</span>}
                 </div>{ukKautionSchluesselAn() && <KautionSchluessel vertrag={v} akteur={akteur} drole={drole} schreibRechte={schreibRechte} toast={toast} mitarbeiter={mitarbeiter} />}
 
                 {/* ---- §5D : l'échéancier de CE contrat ---- */}
@@ -352,10 +352,10 @@ export default function UnterkunftVertraege({ kopf = null, unterkuenfte = [], ve
                                   les seuils du module sont des gestes d'argent : une
                                   moitié d'écran gardée est un écran qui ment sur ce
                                   qu'il offre. */}
-                              {darfIchSchreiben && status !== "Bezahlt" && zahlungVorgabe(z) > 0 && <button className="linkbtn" onClick={() => erfassen(z)}>💶 {tt("erfassen")}</button>}
+                              {darfIchSchreiben && status !== "Bezahlt" && zahlungVorgabe(z) > 0 && <button className="linkbtn" onClick={() => erfassen(z)}>{zeichen("💶")} {tt("erfassen")}</button>}
                               {darfIchSchreiben && (status === "In Klärung"
                                 ? <button className="linkbtn" onClick={() => klaerung(z, false)}>✓ {tt("geklärt")}</button>
-                                : <button className="linkbtn" onClick={() => klaerung(z, true)}>❓ {tt("klären")}</button>)}
+                                : <button className="linkbtn" onClick={() => klaerung(z, true)}>{zeichen("❓")} {tt("klären")}</button>)}
                               {/* R7 ① — le montant VERSÉ se corrige : `erfassen` ajoute,
                                   il ne reprend pas. Visible dès qu'un euro est entré. */}
                               {darfIchSchreiben && +z.betragIst > 0 &&
@@ -375,7 +375,7 @@ export default function UnterkunftVertraege({ kopf = null, unterkuenfte = [], ve
                 <div className="uk-akt no-print">
                   {darfIchSchreiben && !beendet && <button className="btn-ghost sm" onClick={() => planErzeugen(v)}
                     title={tt("Fällige Monate als Zahlungsplan anlegen — bereits vorhandene bleiben unangetastet")}>
-                    📅 {tt("Zahlungsplan bis heute")}</button>}
+                    {zeichen("📅")} {tt("Zahlungsplan bis heute")}</button>}
                   {darfIchSchreiben && !beendet && !vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft-vertrag-beenden" data-id={v.id} onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}
                   {darfIchSchreiben && vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft.vertrag.stornieren"
                     title={tt("Der Vertrag hat noch nicht begonnen — stornieren statt beenden")}
@@ -441,8 +441,8 @@ export default function UnterkunftVertraege({ kopf = null, unterkuenfte = [], ve
           {!regelForm
             ? <div className="uk-fakten" style={{ marginTop: 6 }}>
                 <span>📏 {tt("Bedarf ab Entfernung")}: <b>{regeln.bedarfAbStufe === "mittel" ? tt("mittel (schon Nachbarort)") : tt("fern (andere Region)")}</b></span>
-                <span>📉 {tt("Warnung unterbelegt unter")}: <b>{Math.round((regeln.warnAuslastung || 0.5) * 100)} %</b></span>
-                <span>⏰ {tt("Vertragswarnung Tage vorher")}: <b>{regeln.vertragWarnTage || 60}</b></span>
+                <span>{zeichen("📉")} {tt("Warnung unterbelegt unter")}: <b>{Math.round((regeln.warnAuslastung || 0.5) * 100)} %</b></span>
+                <span>{zeichen("⏰")} {tt("Vertragswarnung Tage vorher")}: <b>{regeln.vertragWarnTage || 60}</b></span>
                 {/* Les seuils du module décident quand la maison est dite
                     sous-occupée et quand le contrat alerte : les changer
                     change ce que toute la maison lit. Même matrice. */}

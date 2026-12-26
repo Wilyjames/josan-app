@@ -7,7 +7,7 @@
 //  Dépasser la capacité ALERTE, ne bloque pas (règle 15) — le repository
 //  s'en charge.
 // ============================================================
-import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useMemo, useRef, useState } from "react"; import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { spanneInWoche } from "../wocheOben1225.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useUkFehlt } from "../ungelesen.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { rufFuerInhalt } from "../schirmRegeln.js"; import { datumDe } from "../logic.js";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useMemo, useRef, useState } from "react"; import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { spanneInWoche } from "../wocheOben1225.js"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx"; import { useUkFehlt } from "../ungelesen.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { rufFuerInhalt } from "../schirmRegeln.js"; import { datumDe } from "../logic.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { unterkunftZuordnungRepository } from "../repository.js";
@@ -229,7 +229,7 @@ export default function UnterkunftZuordnungen({ kopf = null, planWoche = null, u
             return (
               <div key={u.id} className="uk-karte">
                 <div className="uk-kopf">
-                  <b className="uk-name">🏠 {u.name}</b>
+                  <b className="uk-name">{zeichen("🏠")} {u.name}</b>
                   <span className={"wchip " + (b.ueberplant || b.ueberbelegt ? "red" : "green")}>
                     {b.geplant} {tt("geplant")} · {b.tatsaechlich} {tt("untergebracht")} · {b.frei}/{b.kapazitaet} {tt("frei")}</span>
                   {b.nichtGenutzt > 0 && <span className="wchip amber">{b.nichtGenutzt} {tt("reserviert, ungenutzt")}</span>}
@@ -308,7 +308,7 @@ export default function UnterkunftZuordnungen({ kopf = null, planWoche = null, u
                     const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
                     return (
                       <tr key={z.id} data-such-key={"zuordnung:" + z.id}>
-                        <td className="b" data-label={tt("Unterkunft")}>🏠 {(haus && haus.name) || "—"}</td>
+                        <td className="b" data-label={tt("Unterkunft")}>{zeichen("🏠")} {(haus && haus.name) || "—"}</td>
                         <td data-label={tt("Baustelle")}>{z.baustelle}</td>
                         <td className="tnum" data-label={tt("von")}>{datumDe(z.von)}</td>
                         <td className="tnum" data-label={tt("beendet zum")}>{z.bis ? datumDe(z.bis) : "—"}</td>

@@ -13529,7 +13529,7 @@ function Antraege({antraege:antraegeRoh,setAntraege,toast,drole,msgs,setMsgs,dat
       </div>}
     </Sec>}
     {groups.map(([st,label])=>{const list=krankZuerst(antraege.filter(a=>a.status===st&&sees(a)),{einsaetze:gemerkt(data,"antraege.ersatz",(d=data)=>allEinsaetze(d)),wochen:data&&data.weeks});
-      return(<SecZu key={st} falte={false} ganz={st==="eingereicht"||st==="in_pruefung"} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
+      return(<SecZu key={st} falte={false} ganz={(st==="eingereicht"||st==="in_pruefung")&&list.length<=10} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
         {list.length?list.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;const locked=a.fileId&&!seenAU.has(a.id);
           return(<div key={a.id} className="antrag-row" data-anker="teamleiter-antrag-urlaub" data-id={a.id} data-typ={a.typ}>
             <span className="antrag-ic" style={{background:M.c}}>{secIkone(M.ic)}</span>
@@ -15627,7 +15627,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
         {/* Konzept Optimierung 08.08 §6 : l'état RÉEL, la réutilisation et
             ce que le matériel coûte pour rien. */}
         <button className={seg==="lage"?"on":""} data-gruppe="analyse" onClick={()=>setSeg("lage")}>{reiterEmoji("📉 ")}{tt("Lage & Analyse")}</button><button className={seg==="abgleich"?"on":""} data-gruppe="lager" data-anker="mat-volet-abgleich" onClick={()=>setSeg("abgleich")}>{reiterEmoji("⚖️ ")}{tt("Lager-Abgleich")}</button><button className={seg==="miete"?"on":""} data-gruppe="miete" data-anker="mat-volet-miete" onClick={()=>setSeg("miete")}>{reiterEmoji("📄 ")}{tt("Mietmaterial")}</button></div>
-      {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}{/* K1-AUSGABE-RUECKGABE 31.10 : NEUE Ansicht neben den Reitern (die sieben Reiter bleiben unverändert), Standard bleibt « Woche » */}
+      {seg==="woche"&&week&&<div className="conf-pill">{zeichen("📦")} {total} {tt("Positionen ·")} {weekLabel(week)}</div>}{/* K1-AUSGABE-RUECKGABE 31.10 : NEUE Ansicht neben den Reitern (die sieben Reiter bleiben unverändert), Standard bleibt « Woche » */}
     </div>
     {/* §6.5 — la cascade se voit AUSSI là où l'on planifie : c'est en
         annulant qu'on doit apprendre ce que ça déclenche, pas en allant
@@ -15699,7 +15699,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           {/* §6.1 — ce que les fois précédentes sur CETTE Baustelle disent
               du besoin d'aujourd'hui. Proposition, jamais imposition. */}
           <button className="btn-ghost sm" data-anker="material-bedarf-historie" data-wert="vorschlag" data-id={bi} onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
-            📋 {tt("Bedarf aus der Historie")}</button>
+            {zeichen("📋")} {tt("Bedarf aus der Historie")}</button>
         </div>
         {bedarfBi===bi&&(()=>{const vs=mitBestand(bedarfVorschlag(b,title),inventar);/* EXT-02b M2 : le stock du Lager, ligne par ligne */
           const schon=new Set((b.mat||[]).map(m=>normName(m.name)).filter(Boolean));
@@ -15902,7 +15902,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
     <Sec anker="mat.nachbestellen" n="🛒" t={`Nachbestell-Radar (${invNach.length})`}
       sub="Artikel, deren verfügbarer Lagerbestand unter den Mindestbestand gefallen ist — nachbestellen oder von der Baustelle zurückholen.">
       {invNach.length?invNach.map(a=>(<div key={a.id} className="warnrow" style={{borderLeftColor:C.amber}}>
-        📦 {a.name} · {tt("Verfügbar")} {a.verfuegbar} &lt; {tt("Mindest")} {a.mindest} — {tt("fehlen")} <b>{a.fehlt}</b> {a.einheit}{a.draussen?` · ${a.draussen} ${tt("draußen")}`:""}</div>))
+        {zeichen("📦")} {a.name} · {tt("Verfügbar")} {a.verfuegbar} &lt; {tt("Mindest")} {a.mindest} — {tt("fehlen")} <b>{a.fehlt}</b> {a.einheit}{a.draussen?` · ${a.draussen} ${tt("draußen")}`:""}</div>))
         :<div className="okrow">{I.check}<span>{tt("Alle Artikel über dem Mindestbestand.")}</span></div>}
     </Sec>
     {/* Wortlaut 160 (21.08) — le radar montre l'UNION des deux retards, et

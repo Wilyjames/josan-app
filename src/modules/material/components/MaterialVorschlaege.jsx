@@ -11,7 +11,7 @@
 //  · ausgeben_geplant : le plan prévoit du matériel non sorti → accepter = Ausgabe.
 //  Refuser mémorise le Vorschlag (ne réapparaît plus). Mobile-responsive.
 // ============================================================
-import { useMemo, useState } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import "../wieder1225.css";
+import { useMemo, useState } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx"; import "../wieder1225.css";
 import { folgeFuer } from "../../zwillingFolgen/folge.js"; import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
@@ -160,9 +160,9 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                       `positionsTraeger` rend) ; le rang suit, et il est unique
                       par construction. */}
                   {(v.traeger || []).map((t, i) => (
-                    <div key={`t-${t.empfaengerId ?? t.name}|${i}`} className="mv-fakt"><dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}{einheitZusatz((mat.inventar || []).find((x) => x.id === v.artikelId))}</dd></div>))}
+                    <div key={`t-${t.empfaengerId ?? t.name}|${i}`} className="mv-fakt"><dt>{zeichen("👤")} {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}{einheitZusatz((mat.inventar || []).find((x) => x.id === v.artikelId))}</dd></div>))}
                 </dl>
-                {v.detail && <div className="mv-detail">{v.detail}</div>}{"wirkung" in v && <div className="mv-wirkung" data-anker="material-radar-wirkung" data-stunden={v.wirkung ? v.wirkung.stunden : ""} style={{ marginTop: "var(--sp-2, 8px)", fontSize: "var(--fs-md)", fontWeight: 600, color: v.wirkung && v.wirkung.schichten ? "var(--tinte)" : "var(--tx-muted)" }}>⏱ {tt(wirkungText(v.wirkung))}</div>}{materialWarumAn() && <WarumKette v={v} bewegungen={mat.bewegungen} />}
+                {v.detail && <div className="mv-detail">{v.detail}</div>}{"wirkung" in v && <div className="mv-wirkung" data-anker="material-radar-wirkung" data-stunden={v.wirkung ? v.wirkung.stunden : ""} style={{ marginTop: "var(--sp-2, 8px)", fontSize: "var(--fs-md)", fontWeight: 600, color: v.wirkung && v.wirkung.schichten ? "var(--tinte)" : "var(--tx-muted)" }}>{zeichen("⏱")} {tt(wirkungText(v.wirkung))}</div>}{materialWarumAn() && <WarumKette v={v} bewegungen={mat.bewegungen} />}
                 {/* r3638 · K1-BAU-MATUX (Inhaber 01.11.) — was der Plan für DIESE
                     Baustelle vorsieht : Artikel, Menge, Einheit, Regel,
                     ausgegeben / zurück. Nur vorhandene Daten (radarPlan.js). */}
@@ -226,7 +226,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                   {v.typ === "rueckgabe_faellig" && traegerMitMa.map((t, i) => (t.ma && (t.ma.tel || t.ma.email)
                     ? <ContactActions key={`k-${t.empfaengerId ?? t.name}|${i}`} name={t.ma.name} tel={t.ma.tel} mail={t.ma.email} size="sm" showLabel={false}
                       waMsg={tt("Hallo") + " " + (t.ma.name || "").split(" ")[0] + ", bitte bring das Material „" + v.artikelName + "“ von der Baustelle „" + v.baustelle + "“ zurück ins Lager. Danke!"} />
-                    : <span key={`k-${t.empfaengerId ?? t.name}|${i}`} className="fns">💬 {tt("Kontakt zu")} {t.name} {tt("nicht hinterlegt")}</span>))}
+                    : <span key={`k-${t.empfaengerId ?? t.name}|${i}`} className="fns">{zeichen("💬")} {tt("Kontakt zu")} {t.name} {tt("nicht hinterlegt")}</span>))}
                   {!darfSchreiben ? null : ablehnenId === v.key
                     ? <span className="mat-vorschlag-reject">
                         {/* 04.09.2026, audit des champs (l.110) : le motif d'un

@@ -60,7 +60,7 @@
 //    .fall.rueckblick, .fall.rueckblick.<wieder|nicht-wieder>, .fall.rueckblick.speichern,
 //    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
-import { fahrtMitStandard } from "../../standardwerte/katalog.js"; import { useStandardwerte } from "../../standardwerte/repository.js";   // C2-EINSTELLEN W8
+import { zeichen } from "../../gemeinsam/SecIkone.jsx"; import { fahrtMitStandard } from "../../standardwerte/katalog.js"; import { useStandardwerte } from "../../standardwerte/repository.js";   // C2-EINSTELLEN W8
 import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { inWoche } from "../wocheOben1225.js"; import { zahlOderStrich, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { anreiseAbreise, dossierMitVorabend, angebotAnlegbar, unterkunftAusAngebot } from "../angebotZurUnterkunft.js"; import { unterkunftRepository } from "../repository.js"; import { frage } from "../../../lib/frage.js";   // M1.ba-01 12.11 · T42
 import { FALL_SEITE, FALL_GESTEN, fallGleich } from "../fallListe.js";   // perf 03.11 : la liste des cas
@@ -311,7 +311,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                 )}
               </header>
               {d.teilBett && (
-                <div className="hint">🛏 {d.teilBett.name}: {tt("Bett für")} {d.teilBett.tageMitBett} {tt("von")} {d.teilBett.tage} {tt("geplanten Tagen")}, {tt("ohne Bett ab")} {datumDe(d.teilBett.ohneAb)}</div>)}
+                <div className="hint">{zeichen("🛏")} {d.teilBett.name}: {tt("Bett für")} {d.teilBett.tageMitBett} {tt("von")} {d.teilBett.tage} {tt("geplanten Tagen")}, {tt("ohne Bett ab")} {datumDe(d.teilBett.ohneAb)}</div>)}
               {d.motiv && d.motiv.length > 0 && (
                 <ul className="uke-motiv" data-anker="unterkunft-entscheidung.fall.motiv">
                   {d.motiv.map((m) => <li key={m}>{ttSatz(m)}</li>)}
@@ -757,7 +757,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                     <span>{tt("Geprüft am")}</span>
                     <DatumFeld className="inp" value={ang.geprueftAm || ""}
                       onChange={(ev) => setzeAngebot(k, "geprueftAm", ev.target.value)} />
-                  </label><label className="uke-feld" data-anker="unterkunft-entscheidung.fall.anreise-vorabend"><span>{tt("Anreise am Vorabend")}</span><input type="checkbox" className="uke-chk" checked={!!ang.anreiseVorabend} disabled={!darfIchSchreiben} onChange={(ev) => setzeAngebot(k, "anreiseVorabend", ev.target.checked)} /></label><label className="uke-feld" data-anker="unterkunft-entscheidung.fall.abreise-folgetag"><span>{tt("Abreise am Folgetag")}</span><input type="checkbox" className="uke-chk" checked={!!ang.abreiseFolgetag} disabled={!darfIchSchreiben} onChange={(ev) => setzeAngebot(k, "abreiseFolgetag", ev.target.checked)} /></label>{darfIchSchreiben && angebotAnlegbar(ang) && <button type="button" className="linkbtn" data-anker="unterkunft-entscheidung.fall.als-unterkunft" onClick={() => api.current.alsUnterkunftAnlegen(k, d, ang)}>🏠 {tt("Als Unterkunft anlegen")}</button>}
+                  </label><label className="uke-feld" data-anker="unterkunft-entscheidung.fall.anreise-vorabend"><span>{tt("Anreise am Vorabend")}</span><input type="checkbox" className="uke-chk" checked={!!ang.anreiseVorabend} disabled={!darfIchSchreiben} onChange={(ev) => setzeAngebot(k, "anreiseVorabend", ev.target.checked)} /></label><label className="uke-feld" data-anker="unterkunft-entscheidung.fall.abreise-folgetag"><span>{tt("Abreise am Folgetag")}</span><input type="checkbox" className="uke-chk" checked={!!ang.abreiseFolgetag} disabled={!darfIchSchreiben} onChange={(ev) => setzeAngebot(k, "abreiseFolgetag", ev.target.checked)} /></label>{darfIchSchreiben && angebotAnlegbar(ang) && <button type="button" className="linkbtn" data-anker="unterkunft-entscheidung.fall.als-unterkunft" onClick={() => api.current.alsUnterkunftAnlegen(k, d, ang)}>{zeichen("🏠")} {tt("Als Unterkunft anlegen")}</button>}
                   {/* Le motif du choix (concept §3 et §5) : obligatoire si
                       la route est gardée malgré un signal fort ; utile aussi
                       pour une Unterkunft retenue pour le repos. */}

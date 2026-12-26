@@ -7,7 +7,7 @@
 //  La règle (sortie ouverte → verlustBuchen ; sinon écriture nachträglich)
 //  est celle de verlustNachtraeglich.js ; la porte la rejuge.
 // ============================================================
-import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx";   // A4 25.12 : die Folge vor jeder Geste
+import { zeichen } from "../../gemeinsam/SecIkone.jsx"; import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx";   // A4 25.12 : die Folge vor jeder Geste
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";   import "./verlustHint.css";   // le complément « auch abgeschlossene und vergangene » du libellé Baustelle, sans pastille (règle propre à Material, mat-lbl-zusatz)
@@ -37,7 +37,7 @@ export default function VerlustMelden({ weeks = [], toast, an, maAn, akteur, sch
   const [offen, setOffen] = useState(false);
   if (!verlustNachtraeglichAn({ an }) || !darf) return null;
   return (<>
-    <button type="button" className="btn-ghost sm" data-anker="material-verlust-melden" onClick={() => setOffen(true)}>⚠ {tt(VERLUST_TEXTE.knopf)}</button>
+    <button type="button" className="btn-ghost sm" data-anker="material-verlust-melden" onClick={() => setOffen(true)}>{zeichen("⚠")} {tt(VERLUST_TEXTE.knopf)}</button>
     {offen && <VerlustBlatt weeks={weeks} toast={toast} akteur={ak} onClose={() => setOffen(false)} />}{verlustMaAn({ an: maAn }) && <VerlustMaBuero weeks={weeks} toast={toast} akteur={ak} />}
   </>);
 }
@@ -104,7 +104,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
   return (
     <div className="modal-bg" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="modal mat-aktion-sheet" data-anker="material-verlust-blatt" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-h"><b>⚠ {tt(VERLUST_TEXTE.titel)}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
+        <div className="modal-h"><b>{zeichen("⚠")} {tt(VERLUST_TEXTE.titel)}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">
           <label className="lbl">{tt("Baustelle")} * <span className="hint mat-lbl-zusatz">{tt("auch abgeschlossene und vergangene")}</span>
             <input className="inp" list="material-verlust-bs" value={bs} onChange={(e) => { setBs(e.target.value); setEmpf(null); }} placeholder={tt("Baustelle suchen …")} data-anker="material-verlust-baustelle" />
@@ -157,10 +157,10 @@ export function VerlustMaBuero({ weeks = [], toast, akteur, daten: datenVorgabe 
     await materialRepository.verlustMaEntscheiden(m.id, { ...opt, entscheid: "uebernommen", verlustId: r && r.eintrag && r.eintrag.id });
   };
   return (<>
-    <button type="button" className="btn-ghost sm" data-anker="material-verlust-ma-liste-knopf" onClick={() => setListe(true)}>⚠ {tt(VERLUST_MA_TEXTE.buero)} ({offene.length})</button>
+    <button type="button" className="btn-ghost sm" data-anker="material-verlust-ma-liste-knopf" onClick={() => setListe(true)}>{zeichen("⚠")} {tt(VERLUST_MA_TEXTE.buero)} ({offene.length})</button>
     {liste && !blatt && <div className="modal-bg" role="dialog" aria-modal="true" onClick={() => setListe(false)}>
       <div className="modal mat-aktion-sheet" data-anker="material-verlust-ma-liste" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-h"><b>⚠ {tt(VERLUST_MA_TEXTE.buero)}</b><button className="m-x" aria-label="Schließen" onClick={() => setListe(false)}>{tt("×")}</button></div>
+        <div className="modal-h"><b>{zeichen("⚠")} {tt(VERLUST_MA_TEXTE.buero)}</b><button className="m-x" aria-label="Schließen" onClick={() => setListe(false)}>{tt("×")}</button></div>
         <div className="modal-b">
           {offene.map((m) => <div key={m.id} className="drow" data-anker="material-verlust-ma-meldung">
             <div><b>{m.artikel}</b> · {m.baustelle} · {m.menge} — {m.gemeldetVon} · {berlinTag(new Date(m.gemeldetAm || Date.now()))}<div className="hint">{m.grund}</div></div>

@@ -8,7 +8,7 @@
 //    · Artikel     — grille QR, Ausgeben / Zurücknehmen, étiquettes.
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
-import "../../gemeinsam/reiterAlle1225.css"; import Papierkorb1224 from "./Papierkorb1224.jsx"; import { KORB_SATZ, papierkorbAn } from "../papierkorb1224.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { stammFehlt } from "../../../lib/quellenGelesen1223.js"; import { nichtAllesGeladen, oderLuecke, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import "../../gemeinsam/reiterAlle1225.css"; import Papierkorb1224 from "./Papierkorb1224.jsx"; import { KORB_SATZ, papierkorbAn } from "../papierkorb1224.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { stammFehlt } from "../../../lib/quellenGelesen1223.js"; import { nichtAllesGeladen, oderLuecke, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";   // §17.20 : la barre de recherche de la maison (décision « a » de A, 09.11)
 import { tt } from "../../../i18n.js"; import MaterialZwillingPanel from "../../zwillingRegler/verhalten/MaterialZwilling.jsx"; /* Z1 F5b (13.12) : Rückgaben am Baustellenende, clé zwilling:modul_verhalten_1213 (AUS : rien) */ import { uebergabeWort } from "../ausgabeArtWort.js"; import { keinFalscherNullAn } from "../../../lib/keinFalscherNull.js"; import NichtGelesenZustand from "../../../components/NichtGelesenZustand.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // HOTFIX ausgabe-art (Inhaber 13.11.) : Persönlich / Abgelegt + Ort im Verlauf
 import { frage } from "../../../lib/frage.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
@@ -84,7 +84,7 @@ function PruefFoto({ fileId, name, onLoaded, onOpen }) {
   // squelette : le rectangle dit « une photo arrive ici », l'oeil sait déjà
   // où regarder. Le mot ne change pas, il reste sous la forme.
   if (datei === undefined) return <div className="hint mat-laedt">{tt("Foto wird geladen …")}</div>;
-  if (datei === null || fehler) return <div className="warnrow">⚠ <span>{tt("Foto nicht verfügbar — Entscheidung trotzdem möglich.")}</span></div>;
+  if (datei === null || fehler) return <div className="warnrow">{zeichen("⚠")} <span>{tt("Foto nicht verfügbar — Entscheidung trotzdem möglich.")}</span></div>;
   return <button type="button" className="mat-foto-btn" title={tt("Foto groß öffnen")}
     onClick={() => onOpen && onOpen({ ...datei, name: datei.name || name })}>
     <img src={datei.data} alt={name || tt("Rückgabe-Foto")} className="mat-pruef-foto"
@@ -850,8 +850,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   useModulBandMelden("matverfolgung", modell ? { bereiche: MATQR_BEREICHE, aktiv: bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick"), onWahl: setTab, zahlReiter: { pruefen: [{ seg: "pruefung", n: alleP.length }, { seg: "vorschlaege", n: vorschlaege.length }], ueberblick: [{ seg: "uebersicht", n: kz.ueberfaellig || 0 }] } } : null);
   return (
     <div data-anker="matverfolgung" className="ln-mgmt mat-verf" data-qr-zentrale={eingebettet ? undefined : "ja"} data-qr-gruppe={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")}>{!eingebettet && <MaterialZwillingPanel mat={mat} weeks={weeks} nurRueckgaben />}<VerlustMelden weeks={weeks} toast={toast} /> {!eingebettet && !modell && <><ModulKopf anker="material-qr" ueber={tt("Material-QR")} titel="QR-Zentrale" satz={`${kz.artikelDraussen || 0} ${tt("Artikelarten draußen")} · ${mengeWortVon(kz)} · ${kz.baustellenMitMaterial || 0} ${tt("Baustellen")}${kz.ueberfaellig ? ` · ${kz.ueberfaellig} ${tt("überfällig")}` : ""}`} kennzahl={mengeRingVon(kz)} aktionen={[offenePruefungen.length > 0 && { text: `${offenePruefungen.length} ${tt(offenePruefungen.length === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setTab("pruefung"), anker: "material-qr.kopf-pruefung" }, vorschlaege.length > 0 && { text: `🤖 ${vorschlaege.length} ${vorschlagZahlWort(vorschlaege.length)}`, onClick: () => setTab("vorschlaege"), art: "ghost", anker: "material-qr.kopf-vorschlaege" }]} {...(mqLeer ? { satz: tt(mqFehler ? "Inventar nicht gelesen" : "Wird geladen …"), kennzahl: { wert: "—", label: "draußen" } } : {})} /><ModulBereiche anker="material-qr" bereiche={MATQR_BEREICHE} aktiv={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")} onWahl={setTab} reiterLabel={MATQR_REITER_LABEL} zahlen={{ pruefen: alleP.length + vorschlaege.length, ueberblick: kz.ueberfaellig || 0 }} /* G4 (P100) : la somme des n, et le clic ouvre le premier seg qui a n > 0 — « prüfen » additionne deux onglets. Sous la clé AUS, `zahlReiter` n'est pas lue. */ zahlReiter={{ pruefen: [{ seg: "pruefung", n: alleP.length }, { seg: "vorschlaege", n: vorschlaege.length }], ueberblick: [{ seg: "uebersicht", n: kz.ueberfaellig || 0 }] }} /></>}{mqLeer ? <NichtGelesenZustand fehler={mqFehler} ikone="📦" anker="material-qr.nicht-gelesen" titel={tt("Material-Inventar nicht gelesen")} grund={tt("Die Daten konnten nicht gelesen werden — was draußen, offen oder überfällig ist, wird darum nicht gezählt.")} ladeGrund={tt("Inventar, Ausgaben und Rückgaben werden gelesen.")} onErneut={eingebettet ? null : mat.refresh} /> : <>
-      {/* AUD-D09-302 (04.11.2026) : plus de retours que de sorties sur un couple article/Baustelle — une anomalie à corriger, jamais un zéro silencieux (même ligne : le fichier est cité par numéro) */}{(kz.ohneAusgabe || []).length > 0 && <div className="hint rot" role="alert" data-anker="material-rueckgabe-ohne-ausgabe">⚠ <b>{tt("Rückgabe ohne Ausgabe")}</b>: {kz.ohneAusgabe.map((x) => `${x.name} · ${x.baustelle}: ${String(x.menge).replace(".", ",")} ${tt("Stück")}`).join(" · ")} — {tt("mehr zurückgebucht als ausgegeben; bitte die Buchungen prüfen.")}</div>}{(kz.verbrauchOhneAusgabe || []).length > 0 && <div className="hint" data-anker="material-verbrauch-ohne-ausgabe">ⓘ <b>{tt("Verbrauch ohne Ausgabe")}</b>: {kz.verbrauchOhneAusgabe.map((x) => `${x.name} · ${x.baustelle}: ${String(x.menge).replace(".", ",")} ${tt("Stück")}`).join(" · ")}</div>}<div className="plan-toolbar no-print" style={{ flexWrap: "wrap", gap: 8 }}>
-        <button className="btn-prim" data-anker="material-qr-scannen" onClick={() => setScan(true)}>📷 {tt("Scannen")}</button>
+      {/* AUD-D09-302 (04.11.2026) : plus de retours que de sorties sur un couple article/Baustelle — une anomalie à corriger, jamais un zéro silencieux (même ligne : le fichier est cité par numéro) */}{(kz.ohneAusgabe || []).length > 0 && <div className="hint rot" role="alert" data-anker="material-rueckgabe-ohne-ausgabe">{zeichen("⚠")} <b>{tt("Rückgabe ohne Ausgabe")}</b>: {kz.ohneAusgabe.map((x) => `${x.name} · ${x.baustelle}: ${String(x.menge).replace(".", ",")} ${tt("Stück")}`).join(" · ")} — {tt("mehr zurückgebucht als ausgegeben; bitte die Buchungen prüfen.")}</div>}{(kz.verbrauchOhneAusgabe || []).length > 0 && <div className="hint" data-anker="material-verbrauch-ohne-ausgabe">ⓘ <b>{tt("Verbrauch ohne Ausgabe")}</b>: {kz.verbrauchOhneAusgabe.map((x) => `${x.name} · ${x.baustelle}: ${String(x.menge).replace(".", ",")} ${tt("Stück")}`).join(" · ")}</div>}<div className="plan-toolbar no-print" style={{ flexWrap: "wrap", gap: 8 }}>
+        <button className="btn-prim" data-anker="material-qr-scannen" onClick={() => setScan(true)}>{zeichen("📷")} {tt("Scannen")}</button>
         <div className="seg2 wrap">{TABS.map(([k, l]) => (
           <button key={k} className={tab === k ? "on" : ""} data-anker={"material.verfolgung-tab-" + k} data-gruppe={bereichVonSeg(MATQR_BEREICHE, k)} onClick={() => setTab(k)}>{l}</button>))}</div>
       </div>
@@ -895,7 +895,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               </tr></thead><tbody>
                 {echtzeitZeilen.slice(0, echtzeitBis).map((r, i) => ( /* BA-05 · RETEST l.218 : l'histoire annulée, à part */
                   <tr key={i}>
-                    <td className="b" data-l={tt("Material")}>📦 {r.material}</td><td className="r tnum" data-l={tt("Menge")}>{r.menge}</td>
+                    <td className="b" data-l={tt("Material")}>{zeichen("📦")} {r.material}</td><td className="r tnum" data-l={tt("Menge")}>{r.menge}</td>
                     <td data-l={tt("Standort")}>{r.standort}</td><td data-l={tt("Baustelle")}>{r.baustelle}</td><td data-l={tt("Empfänger")}>{r.empfaenger}</td>
                     <td className="fns" data-l={tt("Letzte Bewegung")}>{tt(r.letzteBewegung)}</td>
                     <td className="fns" data-l={tt("Datum")}>{r.datum ? zeit(r.datum) : "—"}</td>
@@ -942,7 +942,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             {sammelOrt && (
               <div className="kf-item blau" style={{ marginTop: 8 }}>
                 <div className="kf-item-h">
-                  <b className="kf-item-t">↩ {tt("Alles zurück von")} {sammelOrt}</b>
+                  <b className="kf-item-t">{zeichen("↩")} {tt("Alles zurück von")} {sammelOrt}</b>
                   <span className="grow" />
                   <span className="kf-chip grau">{tt(sammelErgebnis.text)}</span>
                 </div>
@@ -1018,7 +1018,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                 })}
                 {transferUnvollstaendig.length > 0 && (
                   <div className="hint" style={{ color: lesbar(C.red) }}>
-                    ⚠ {tt(transferUnvollstaendig[0].fehlt)}
+                    {zeichen("⚠")} {tt(transferUnvollstaendig[0].fehlt)}
                   </div>
                 )}
                 {sammelFo ? <FolgenTor geste="haus" folge={sammelFo} onTun={(fo) => { if (sammelBusy || transferUnvollstaendig.length) return false; sammelBuchen(fo); return true; }} /> : null}
@@ -1052,11 +1052,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                     return (
                       <div key={o.artikelId + "|" + o.baustelle} className={"kf-item " + (o.ueberfaellig ? "rot" : "orange")}>
                         <div className="kf-item-h">
-                          <b className="kf-item-t">📦 {o.name}</b>
+                          <b className="kf-item-t">{zeichen("📦")} {o.name}</b>
                           <span className="grow" />
-                          <span className="kf-chip blau">🚧 {o.baustelle}</span>
-                          {o.ueberfaellig && <Hinweis className="kf-chip rot" title={tt(ueberfaelligGrundLabel(o.grund))}>⏰ {tt("überfällig")}</Hinweis>}
-                          {(o.inPruefung || 0) > 0 && <span className="kf-chip orange">⏳ {o.inPruefung} {tt("in Prüfung")}</span>}
+                          <span className="kf-chip blau">{zeichen("🚧")} {o.baustelle}</span>
+                          {o.ueberfaellig && <Hinweis className="kf-chip rot" title={tt(ueberfaelligGrundLabel(o.grund))}>{zeichen("⏰")} {tt("überfällig")}</Hinweis>}
+                          {(o.inPruefung || 0) > 0 && <span className="kf-chip orange">{zeichen("⏳")} {o.inPruefung} {tt("in Prüfung")}</span>}
                           {/* 05.09.2026, S33 — « rien ne se rend tout seul ». Le
                               porteur a quitté la maison ; le matériel, lui, est
                               resté dehors. Rien n'a été rebooké : la position
@@ -1071,7 +1071,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               marque annulée depuis (storniert / fehlgeschlagen). */}
                           {empfaengerEntferntAuf(bewegungen, { artikelId: o.artikelId, baustelle: o.baustelle })
                             && <Hinweis className="kf-chip rot" title={tt("Der Empfänger wurde aus dem Datencenter entfernt. Nichts wurde automatisch zurückgebucht.")}>
-                              🚪 {tt("Empfänger entfernt")}</Hinweis>}
+                              {zeichen("🚪")} {tt("Empfänger entfernt")}</Hinweis>}
                           {/* 05.09.2026, S77 — LE CHANTIER A DISPARU, LE MATÉRIEL
                               EST RESTÉ. Même famille que la marque du S33 juste
                               au-dessus : rien n'a été rebooké, la position attend
@@ -1085,16 +1085,16 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               les cinq langues : aucune clef neuve n'entre ici. */}
                           {o.baustelleEntfallen && !o.ueberfaellig && o.entfallenFrist
                             && <span className="kf-chip orange">
-                              🚪 {tt("Baustelle gelöscht")} · {tt("Frist")}: {zeit(o.entfallenFrist)}</span>}
+                              {zeichen("🚪")} {tt("Baustelle gelöscht")} · {tt("Frist")}: {zeit(o.entfallenFrist)}</span>}
                         </div>
                         <div className="kf-item-z" style={{ flexWrap: "wrap" }}>
                           <span><b>{o.menge}</b>{einheitZusatz(artById.get(o.artikelId))} {tt("draußen")} · {tt("seit")} {zeit(o.seit)}</span>
                           {traegerMitMa.map((t) => (
-                            <span key={t.name}>👤 {tt("noch bei")} <b>{t.name}</b> · {t.menge}{einheitZusatz(artById.get(o.artikelId))}</span>
+                            <span key={t.name}>{zeichen("👤")} {tt("noch bei")} <b>{t.name}</b> · {t.menge}{einheitZusatz(artById.get(o.artikelId))}</span>
                           ))}
                         </div>
                         <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
-                          {a && <button className="btn-ghost sm" onClick={() => { setAktiv(a); }}>↩ {tt(darfIchSchreiben ? "Zurücknehmen / Details" : "Details")}</button>}
+                          {a && <button className="btn-ghost sm" onClick={() => { setAktiv(a); }}>{zeichen("↩")} {tt(darfIchSchreiben ? "Zurücknehmen / Details" : "Details")}</button>}
                           {/* 23.07 : le Manager peut STORNIEREN une Ausgabe déjà freigegeben
                               (chantier storniert, matériel jamais récupéré) — retour direct
                               au Lager, motif obligatoire, tracé dans le Journal. */}
@@ -1167,11 +1167,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               : <div className="mat-pruef-grid" style={{ marginTop: 10 }}>{offenePruefungen.map((r) => {
                 const a = artById.get(r.artikelId);
                 return <article className="kf-item orange" key={r.id}>
-                  <div className="mat-pruef-label">📸 {tt("Vom Mitarbeiter übermittelt — vor der Entscheidung prüfen")}</div>
+                  <div className="mat-pruef-label">{zeichen("📸")} {tt("Vom Mitarbeiter übermittelt — vor der Entscheidung prüfen")}</div>
                   <PruefFoto fileId={r.fotoId} name={r.fotoName} onOpen={setVorschau}
                     onLoaded={()=>setGepruefteUploads((s)=>{if(s.has(r.id))return s;const n=new Set(s);n.add(r.id);return n;})} />
-                  <div className="kf-item-h"><b className="kf-item-t">📦 {artikelNameOder(a, r.artikelId)}</b><span className="grow"/><span className="kf-chip orange">{tt("Prüfung")}</span></div>
-                  <div className="kf-item-z"><span><b>{r.menge}</b> {(a && a.einheit) || tt("Stück")}</span><span>👤 {r.maName}</span><span>🚧 {r.baustelle}</span><span>🕒 {zeitLang(r.createdAt)}</span></div>
+                  <div className="kf-item-h"><b className="kf-item-t">{zeichen("📦")} {artikelNameOder(a, r.artikelId)}</b><span className="grow"/><span className="kf-chip orange">{tt("Prüfung")}</span></div>
+                  <div className="kf-item-z"><span><b>{r.menge}</b> {(a && a.einheit) || tt("Stück")}</span><span>{zeichen("👤")} {r.maName}</span><span>{zeichen("🚧")} {r.baustelle}</span><span>{zeichen("🕒")} {zeitLang(r.createdAt)}</span></div>
                   <div className="mat-pruef-details">
                     <span>{tt("Zustand bei Rückgabe")}: <b>{tt(zustandWort(r.zustand || "einsatzbereit"))}</b></span>
                     <span>{tt("Nachricht des Mitarbeiters")}: <b>{r.notiz || tt("Keine Nachricht")}</b></span>
@@ -1225,20 +1225,20 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                 ============================================================ */}
             {entschiedeneRueckgaben.length > 0 &&
               <div style={{ marginTop: 16 }}>
-                <div className="mat-pruef-label">🕓 {tt("Zuletzt entschieden — Entscheidung änderbar")}</div>
+                <div className="mat-pruef-label">{zeichen("🕓")} {tt("Zuletzt entschieden — Entscheidung änderbar")}</div>
                 <div className="kf-liste" style={{ marginTop: 6 }}>{entschiedeneRueckgaben.map((r) => {
                   const a = artById.get(r.artikelId);
                   const frei = r.status === "akzeptiert";
                   return <div className={"kf-item " + (frei ? "gruen" : "rot")} key={"e-" + r.id}>
-                    <div className="kf-item-h"><b className="kf-item-t">📦 {artikelNameOder(a, r.artikelId)}</b>
+                    <div className="kf-item-h"><b className="kf-item-t">{zeichen("📦")} {artikelNameOder(a, r.artikelId)}</b>
                       <span className="grow" />
                       <span className={"kf-chip " + (frei ? "gruen" : "rot")}>
                         {frei ? tt("freigegeben") : tt("abgelehnt")}</span><WartetAufNetz schluessel="state:material" liste="rueckgaben" id={r.id} klasse="kf-chip orange" wort="noch nicht beim Server" /></div>
                     <div className="kf-item-z"><span><b>{r.menge}</b> {(a && a.einheit) || tt("Stück")}</span>
-                      <span>👤 {r.maName}</span><span>🚧 {r.baustelle}</span>
-                      <span>✅ {r.pruefer || tt("—")}</span>
-                      {r.pruefNotiz && <span>📝 {r.pruefNotiz}</span>}
-                      {r.ersteEntscheidung && <span className="fns">↩ {tt("zuvor")}: {tt(r.ersteEntscheidung)}</span>}</div>
+                      <span>{zeichen("👤")} {r.maName}</span><span>{zeichen("🚧")} {r.baustelle}</span>
+                      <span>{zeichen("✅")} {r.pruefer || tt("—")}</span>
+                      {r.pruefNotiz && <span>{zeichen("📝")} {r.pruefNotiz}</span>}
+                      {r.ersteEntscheidung && <span className="fns">{zeichen("↩")} {tt("zuvor")}: {tt(r.ersteEntscheidung)}</span>}</div>
                     {darfIchSchreiben &&
                       <div className="kf-lt-akt no-print">
                         <button className="btn-ghost sm" disabled={busyId === r.id}
@@ -1246,7 +1246,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             ? tt("Die Freigabe war ein Irrtum — das Material bleibt dem Mitarbeiter zugeordnet")
                             : tt("Die Ablehnung war ein Irrtum — der Mitarbeiter wird entlastet")}
                           onClick={() => neuEntscheiden(r, frei ? "abgelehnt" : "akzeptiert")} data-anker="material.material.rueckgabe-neu-entscheiden" data-material-key={r.id}>
-                          ↩ {tt("Entscheidung ändern")}</button>
+                          {zeichen("↩")} {tt("Entscheidung ändern")}</button>
                       </div>}
                   </div>;
                 })}</div>
@@ -1265,10 +1265,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               : <div className="kf-liste" style={{ marginTop: 10 }}>
                   {bericht.map((g) => (
                     <div key={g.baustelle} className={"kf-item " + (g.offen > 0 ? "orange" : "gruen")}>
-                      <div className="kf-item-h"><b className="kf-item-t">🚧 {g.baustelle}</b>
+                      <div className="kf-item-h"><b className="kf-item-t">{zeichen("🚧")} {g.baustelle}</b>
                         <span className="grow" />
                         <span className="kf-chip grau" title={tt("ausgegeben")}>➡ {einheitenWort(g.einheiten && g.einheiten.ausgegeben)}</span>
-                        <span className="kf-chip grau" title={tt("zurückgegeben")}>↩ {einheitenWort(g.einheiten && g.einheiten.zurueck)}</span>
+                        <span className="kf-chip grau" title={tt("zurückgegeben")}>{zeichen("↩")} {einheitenWort(g.einheiten && g.einheiten.zurueck)}</span>
                         <span className={"kf-chip " + (g.offen > 0 ? "rot" : "gruen")}>{tt("offen")} {einheitenWort(g.einheiten && g.einheiten.offen)}</span>
                       </div>
                       <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
@@ -1302,9 +1302,9 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                 un filtre qui ne filtre rien est un bouton mort. */}
             {geplanteAnzahl > 0 && <button className={"btn-mini no-print" + (nurGeplant ? " on" : "")}
               onClick={() => setNurGeplant((v) => !v)}>
-              📅 {tt("Nur geplante Ausgaben")} ({geplanteAnzahl})</button>}</div>
+              {zeichen("📅")} {tt("Nur geplante Ausgaben")} ({geplanteAnzahl})</button>}</div>
           <div className="sec-b">
-            {admin && <div className="mat-admin-danger no-print" style={{marginBottom:10}}><div className="mat-audit-row"><b>🔐 {tt("Administrator-Werkzeuge")}</b><span className="grow"/>
+            {admin && <div className="mat-admin-danger no-print" style={{marginBottom:10}}><div className="mat-audit-row"><b>{zeichen("🔐")} {tt("Administrator-Werkzeuge")}</b><span className="grow"/>
               <button className="btn-mini red" data-anker="chefin-material-admin" onClick={journalLeeren}>{tt("Material-Dashboard zurücksetzen")}</button></div>
               <div className="fns">{tt("Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.")}</div><Papierkorb1224 art="journal" mat={mat} akteur={wer} toast={toast} /></div>}
             {!journal.length
@@ -1376,8 +1376,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         {b.stornoAufgehobenTs && <span className="wchip blue" style={{marginLeft:4}}
                           title={(b.stornoAufgehobenGrund||"")+(b.stornoAufgehobenVon?` · ${b.stornoAufgehobenVon}`:"")}>
                           ↺ {tt("Storno aufgehoben")}</span>}
-                        {b.geplantFuer && <span className="wchip blue" style={{marginLeft:4}}>📅 {tt("geplant für")} {b.geplantFuer}</span>}{uebergabeWort(b) && <span className="wchip blue" style={{marginLeft:4}} data-anker="material-verlauf-uebergabe">{tt(uebergabeWort(b))}</span>}
-                        {b.fotoId && <button className="linkbtn no-print" onClick={()=>dokumentOeffnen(b.fotoId, b.fotoName)}>📎 {tt("Foto öffnen")}</button>}
+                        {b.geplantFuer && <span className="wchip blue" style={{marginLeft:4}}>{zeichen("📅")} {tt("geplant für")} {b.geplantFuer}</span>}{uebergabeWort(b) && <span className="wchip blue" style={{marginLeft:4}} data-anker="material-verlauf-uebergabe">{tt(uebergabeWort(b))}</span>}
+                        {b.fotoId && <button className="linkbtn no-print" onClick={()=>dokumentOeffnen(b.fotoId, b.fotoName)}>{zeichen("📎")} {tt("Foto öffnen")}</button>}
                       </div></td>
                       {/* n°148 : cette colonne n'est plus réservée aux outils
                           🔐. Déclarer qu'une livraison n'est jamais arrivée est
@@ -1649,7 +1649,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           {/* n°289 : la porte se ferme ET dit pourquoi — quatre articles ATWS
               sélectionnés ouvraient une planche à zéro étiquette, sans un mot. */}
           {!druckGesperrt && !druckEtiketten
-            && <span className="kf-chip rot">🚫 {tt("Keine Etiketten für diese Auswahl — nichts zu drucken")}</span>}
+            && <span className="kf-chip rot">{zeichen("🚫")} {tt("Keine Etiketten für diese Auswahl — nichts zu drucken")}</span>}
         </div>
         {/* HOTFIX material-artikelweise (Inhaber 02.11.) : « le QR code c'est seulement pour les articles » — die Ausgabe-QR-Tafel je Baustelle wird nicht mehr gezeigt ; Daten und Türen bleiben. */}<QrDoppelte inventar={inventar} darf={darfIchSchreiben} NeuKnopf={QrNeuKnopf} knopfProps={{ mat, drole, toast }} />{admin && <div className="mat-qr-settings no-print"><b>◈ {tt("Individuelle QR-Codes je Kategorie")}</b>
           <div className="fns">{tt("Nur aktivierte Kategorien erhalten einen eigenen QR-Code pro physischem Stück, zum Beispiel GMSR 1 bis GMSR 6.")}</div>
@@ -1675,7 +1675,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             l'étiquette se fabrique, on DIT qu'elle est ambiguë —
                             sinon personne ne peut le corriger à la source. */}
                         {(() => { const zw = matCodeMehrdeutig(a, inventar);
-                          return zw.length ? <div className="kf-chip rot">⚠ {tt("Code nicht eindeutig")} · {tt("auch")}: {zw.join(" / ")}</div> : null; })()}{darfIchSchreiben && <div className="mat-qr-werkzeug"><QrNeuKnopf artikel={a} mat={mat} drole={drole} toast={toast} mehrdeutig={matCodeMehrdeutig(a, inventar).length > 0} /><QrCodeAendern artikel={a} inventar={inventar} mat={mat} drole={drole} toast={toast} /></div>}<QrVerlauf artikel={a} />
+                          return zw.length ? <div className="kf-chip rot">{zeichen("⚠")} {tt("Code nicht eindeutig")} · {tt("auch")}: {zw.join(" / ")}</div> : null; })()}{darfIchSchreiben && <div className="mat-qr-werkzeug"><QrNeuKnopf artikel={a} mat={mat} drole={drole} toast={toast} mehrdeutig={matCodeMehrdeutig(a, inventar).length > 0} /><QrCodeAendern artikel={a} inventar={inventar} mat={mat} drole={drole} toast={toast} /></div>}<QrVerlauf artikel={a} />
                         <div className="fns">{tt("Gruppe")}: <b>{a.gruppe || tt("Sonstiges")}</b></div>
                         <div className="fns"><b>{st.imLager}</b>{einheitZusatz(a)} {tt("im Lager")}{st.draussen ? ` · ${st.draussen}${einheitZusatz(a)} ${tt("draußen")}` : ""}</div>
                         {!!mat.qrEinzelKategorien?.[a.kategorie]&&<div className="kf-chip orange">{tt("Einzel-QR aktiv")} · {etikettenAnzahl(a,mat.qrEinzelKategorien)} {tt("Etiketten")}</div>}
@@ -1687,7 +1687,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             il se ferme et nomme son motif (loi du 09.08). */}
                         {(()=>{const n=etikettenAnzahl(a,mat.qrEinzelKategorien);
                           return <>
-                            {!n && <div className="kf-chip rot">🚫 {tt("Kein Bestand — keine Einzel-Etiketten")}</div>}
+                            {!n && <div className="kf-chip rot">{zeichen("🚫")} {tt("Kein Bestand — keine Einzel-Etiketten")}</div>}
                             {/* S38 — SOURCE UNIQUE : la pastille 🚫 juste
                                 au-dessus porte déjà cette phrase. */}
                             <button className="linkbtn" style={{ marginTop: 4 }} disabled={!n}

@@ -9,7 +9,7 @@
 //     articles du Lager, une quantité par ligne, puis UNE Ausgabe par ligne
 //     sur la Baustelle du QR (`bewegungBuchen`, inchangée).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { darfSchreiben } from "../../../lib/roles.js";
@@ -134,7 +134,7 @@ export function BaustellenAusgabeSheet({ baustelle, inventar = [], bewegungen = 
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }}
       onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose && onClose(); }}>
       <div className="modal ma-mat-sheet" role="dialog" aria-modal="true" data-anker="material.baustellen-ausgabe" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-h"><b>🏗 {baustelle}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
+        <div className="modal-h"><b>{zeichen("🏗")} {baustelle}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">
           <div className="hint">{tt("Materialien und Mengen wählen — die Ausgabe wird auf diese Baustelle gebucht.")}</div>
           <label className="lbl">{tt("Material suchen")}

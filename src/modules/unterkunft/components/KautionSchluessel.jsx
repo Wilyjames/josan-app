@@ -3,7 +3,7 @@
 //  clés (qui, depuis quand, retour, historique), protocole Einzug/Auszug avec photos.
 //  Monté par UnterkunftVertraege.jsx seulement sous read_from["unterkunft:kaution_schluessel"] = "an".
 // ============================================================
-import { useRef, useState } from "react";
+import { zeichen } from "../../gemeinsam/SecIkone.jsx"; import { useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -65,13 +65,13 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
   return (
     <div data-anker="unterkunft.kaution-schluessel" data-vertrag={v.id} style={{ marginTop: 8 }}>
       <div className="uk-fakten" data-anker="unterkunft.kaution-saldo">
-        <span>🔒 {tt("Kaution")}: {euro(saldo.soll)}</span>
+        <span>{zeichen("🔒")} {tt("Kaution")}: {euro(saldo.soll)}</span>
         <span className={"wchip " + (saldo.gezahlt >= saldo.soll && saldo.soll > 0 ? "green" : "amber")}>{tt("eingezahlt")} {euro(saldo.gezahlt)}</span>
         {saldo.zurueck > 0 && <span className="wchip blue">{tt("zurück")} {euro(saldo.zurueck)}</span>}
         {saldo.einbehalten > 0 && <span className="wchip red">{tt("einbehalten")} {euro(saldo.einbehalten)}</span>}
         <span>{tt("beim Vermieter")}: {euro(saldo.offen)}</span>
-        <span>🔑 {draussen.length} {tt("Schlüssel ausgegeben")}</span>
-        <span>📋 {protokolle.length} {tt("Protokolle")}</span>
+        <span>{zeichen("🔑")} {draussen.length} {tt("Schlüssel ausgegeben")}</span>
+        <span>{zeichen("📋")} {protokolle.length} {tt("Protokolle")}</span>
       </div>
       {buchungen.map((b) => (
         <div key={b.id} className="drow dim" data-anker="unterkunft.kaution-buchung" data-art={b.art}>
@@ -80,22 +80,22 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
         </div>))}
       {draussen.map((x) => (
         <div key={x.id} className="drow" data-anker="unterkunft.schluessel-draussen" data-id={x.id}>
-          <span className="grow">🔑 {x.bezeichnung} — {x.inhaber} <span className="fns drow-sub">{tt("seit")} {tagDe(x.seit)}</span></span>
-          {darf && <button className="linkbtn no-print" data-anker="unterkunft.schluessel-zurueck" onClick={() => tun(() => schluesselZurueck(v.id, x.id, { datum: heuteIso() }, akteur, rechte), "Schlüssel zurück ✓")}>↩ {tt("zurück")}</button>}
+          <span className="grow">{zeichen("🔑")} {x.bezeichnung} — {x.inhaber} <span className="fns drow-sub">{tt("seit")} {tagDe(x.seit)}</span></span>
+          {darf && <button className="linkbtn no-print" data-anker="unterkunft.schluessel-zurueck" onClick={() => tun(() => schluesselZurueck(v.id, x.id, { datum: heuteIso() }, akteur, rechte), "Schlüssel zurück ✓")}>{zeichen("↩")} {tt("zurück")}</button>}
         </div>))}
       {alleSchluessel.length > draussen.length && <button className="linkbtn" data-anker="unterkunft.schluessel-historie" onClick={() => setHistorie((h) => !h)}>{historie ? tt("Verlauf ausblenden") : tt("Schlüssel-Verlauf")}</button>}
       {historie && alleSchluessel.map((x) => (
-        <div key={x.id} className="drow dim" data-anker="unterkunft.schluessel-zeile"><span className="grow">🔑 {x.bezeichnung} — {x.inhaber} · {tagDe(x.seit)} → {x.zurueckAm ? tagDe(x.zurueckAm) : tt("noch ausgegeben")}</span></div>))}
+        <div key={x.id} className="drow dim" data-anker="unterkunft.schluessel-zeile"><span className="grow">{zeichen("🔑")} {x.bezeichnung} — {x.inhaber} · {tagDe(x.seit)} → {x.zurueckAm ? tagDe(x.zurueckAm) : tt("noch ausgegeben")}</span></div>))}
       {protokolle.map((x) => (
         <div key={x.id} className="drow dim" data-anker="unterkunft.protokoll" data-art={x.art}>
-          <span className="grow">📋 {tt(x.art === "einzug" ? "Einzug" : "Auszug")} · {tagDe(x.datum)} · {x.zustand}
+          <span className="grow">{zeichen("📋")} {tt(x.art === "einzug" ? "Einzug" : "Auszug")} · {tagDe(x.datum)} · {x.zustand}
             {(x.maengel || x.zaehler) && <span className="fns drow-sub">{x.maengel ? `${tt("Mängel")}: ${x.maengel}` : ""}{x.maengel && x.zaehler ? " · " : ""}{x.zaehler ? `${tt("Zähler")}: ${x.zaehler}` : ""}</span>}</span>
-          {(x.fotoIds || []).map((id, i) => <button key={id} className="linkbtn no-print" onClick={() => fotoOeffnen(id)}>📷 {i + 1}</button>)}
+          {(x.fotoIds || []).map((id, i) => <button key={id} className="linkbtn no-print" onClick={() => fotoOeffnen(id)}>{zeichen("📷")} {i + 1}</button>)}
         </div>))}
       {darf && <div className="fakt no-print">
-        <button className="linkbtn" data-anker="unterkunft.kaution-buchen" onClick={() => setOffen(offen === "kaution" ? null : "kaution")}>🔒 {tt("Kaution buchen")}</button>
-        <button className="linkbtn" data-anker="unterkunft.schluessel-ausgeben" onClick={() => setOffen(offen === "schluessel" ? null : "schluessel")}>🔑 {tt("Schlüssel ausgeben")}</button>
-        <button className="linkbtn" data-anker="unterkunft.protokoll-anlegen" onClick={() => setOffen(offen === "protokoll" ? null : "protokoll")}>📋 {tt("Protokoll")}</button>
+        <button className="linkbtn" data-anker="unterkunft.kaution-buchen" onClick={() => setOffen(offen === "kaution" ? null : "kaution")}>{zeichen("🔒")} {tt("Kaution buchen")}</button>
+        <button className="linkbtn" data-anker="unterkunft.schluessel-ausgeben" onClick={() => setOffen(offen === "schluessel" ? null : "schluessel")}>{zeichen("🔑")} {tt("Schlüssel ausgeben")}</button>
+        <button className="linkbtn" data-anker="unterkunft.protokoll-anlegen" onClick={() => setOffen(offen === "protokoll" ? null : "protokoll")}>{zeichen("📋")} {tt("Protokoll")}</button>
       </div>}
       {offen === "kaution" && <div className="fakt" data-anker="unterkunft.kaution-form">
         <JosanWahl className="inp" value={k.art} onChange={(e) => setK({ ...k, art: e.target.value })}>{KAUTION_ARTEN.map((a) => <option key={a} value={a}>{tt(ART_WORT[a])}</option>)}</JosanWahl>
@@ -123,7 +123,7 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
         <input className="inp" placeholder={tt("Mängel")} value={p.maengel} onChange={(e) => setP({ ...p, maengel: e.target.value })} />
         <input className="inp" placeholder={tt("Zählerstände")} value={p.zaehler} onChange={(e) => setP({ ...p, zaehler: e.target.value })} />
         <input type="file" accept="image/*" multiple onChange={async (e) => { const l = [...(e.target.files || [])]; e.target.value = ""; try { const out = []; for (const f of l) out.push(await prepFile(f)); setFotos((x) => [...x, ...out]); } catch (x) { toast && toast(tt(x.message), "err"); } }} />
-        {fotos.length > 0 && <span className="fns">📷 {fotos.length}</span>}
+        {fotos.length > 0 && <span className="fns">{zeichen("📷")} {fotos.length}</span>}
         <button className="btn-prim" onClick={protokollSenden}>{tt("Speichern")}</button>
       </div>}
     </div>

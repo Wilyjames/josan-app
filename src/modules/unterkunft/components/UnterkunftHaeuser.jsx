@@ -6,7 +6,7 @@
 //  Statistiker lisent ce qui s'écrit ici.
 // ============================================================
 import { folgeFuer, folgeTun, folgeWennSchwer } from "../../zwillingFolgen/folge.js";   // JUMEAU-2 25.12 : was die Geste auslöst, und die Lösung
-import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useState, useRef, useEffect } from "react"; import { gleichzeitigAn, istGleichzeitig } from "../../fuhrpark/gleichzeitig.js"; import GleichzeitigFrage from "../../fuhrpark/components/GleichzeitigFrage.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useState, useRef, useEffect } from "react"; import { gleichzeitigAn, istGleichzeitig } from "../../fuhrpark/gleichzeitig.js"; import GleichzeitigFrage from "../../fuhrpark/components/GleichzeitigFrage.jsx"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import HausFotos1225 from "./HausFotos1225.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // 24.12 : « Verbunden » sur la carte (josan:zwilling_eins_1223)
 import { tt } from "../../../i18n.js"; import MonatFeld from "../../../components/MonatFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="month" natif
 import { euro, gleicherName } from "../../../lib/format.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
@@ -137,8 +137,8 @@ export function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id, ve
       <label>{tt("bis")}
         <DatumFeld className="inp" value={werte.vertragsEnde} onChange={f("vertragsEnde")} {...gesperrt} /></label>
       {vertragGesperrt && <div className="hint f2" data-anker="unterkunft.haeuser.aendern.vertrag-gesperrt">
-        🔒 {tt("Miete ändern → Verträge & Zahlungen (neuer Vertrag ab Datum)")}
-        {zuVertraegen && <> · <button className="btn-ghost sm" onClick={zuVertraegen}>📄 {tt("Verträge & Zahlungen")}</button></>}
+        {zeichen("🔒")} {tt("Miete ändern → Verträge & Zahlungen (neuer Vertrag ab Datum)")}
+        {zuVertraegen && <> · <button className="btn-ghost sm" onClick={zuVertraegen}>{zeichen("📄")} {tt("Verträge & Zahlungen")}</button></>}
       </div>}
       <label>{tt("Kontakt (Tel./E-Mail)")}
         <input className="inp" value={werte.kontakt} onChange={f("kontakt")} /></label>
@@ -431,7 +431,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
         {!!fokusTreffer.length &&
           <div className="drow no-print" data-testid="uk-fokus" data-anker="unterkunft.haeuser.fokus">
             <span className="wchip blue">{tt("Aus der Übersicht geöffnet")}</span>
-            <span className="grow">🏠 {fokusTreffer[0].name}</span>
+            <span className="grow">{zeichen("🏠")} {fokusTreffer[0].name}</span>
             {fokusLoeschen && <button className="linkbtn" onClick={fokusLoeschen}>{tt("alle Unterkünfte zeigen")}</button>}
           </div>}
         <div className="lange-liste" data-ganz="">{gezeigt.map((u) => {
@@ -453,7 +453,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           return (
             <div key={u.id} className="uk-karte" data-anker="unterkunft.haeuser.karte" data-such-key={fokusHaus === u.id ? "haus:fokus" : undefined}>
               <div className="uk-kopf">
-                <b className="uk-name" style={{ minWidth: 0, overflowWrap: "anywhere" }}>🏠 {u.name}</b>{/* UK-06 : plus de « · Typ » sur la carte */}
+                <b className="uk-name" style={{ minWidth: 0, overflowWrap: "anywhere" }}>{zeichen("🏠")} {u.name}</b>{/* UK-06 : plus de « · Typ » sur la carte */}
                 {/* Konzept §5A : le statut — dérivé, ou DÉCIDÉ via le select. */}
                 <span className={"wchip " + (STATUS_FARBE[status] || "slate")}>{tt(status)}</span>
                 {/* n°99 : le QUATRIÈME lecteur du même fait. La pastille disait
@@ -495,14 +495,14 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
               </div>
               {/* Les faits — chacun sa puce, plus jamais une ligne-serpent. */}
               <div className="uk-fakten">
-                {u.adresse && <span>📍 {u.adresse}</span>}
-                {u.baustelle && <span>🏗 {u.baustelle}</span>}
+                {u.adresse && <span>{zeichen("📍")} {u.adresse}</span>}
+                {u.baustelle && <span>{zeichen("🏗")} {u.baustelle}</span>}
                 {u.entfernungKm ? <span>🌍 {zahlDe(u.entfernungKm)} km</span> : null}
-                {(zeitraum.von || zeitraum.bis) && <span>📄 {tt("Vertrag")} {zeitraum.von ? datumDe(zeitraum.von) : "…"} → {zeitraum.bis ? datumDe(zeitraum.bis) : tt("offen")}</span>}
-                {u.plaetze > 0 ? <span>🛏 {bilanz.frei} {tt("Plätze frei")}</span> : null}
-                {u.kontakt && <span>☎ {u.kontakt}</span>}
-                {u.eigentuemer && <span>👤 {u.eigentuemer}</span>}
-                {u.notiz && <span>📝 {u.notiz}</span>}
+                {(zeitraum.von || zeitraum.bis) && <span>{zeichen("📄")} {tt("Vertrag")} {zeitraum.von ? datumDe(zeitraum.von) : "…"} → {zeitraum.bis ? datumDe(zeitraum.bis) : tt("offen")}</span>}
+                {u.plaetze > 0 ? <span>{zeichen("🛏")} {bilanz.frei} {tt("Plätze frei")}</span> : null}
+                {u.kontakt && <span>{zeichen("☎")} {u.kontakt}</span>}
+                {u.eigentuemer && <span>{zeichen("👤")} {u.eigentuemer}</span>}
+                {u.notiz && <span>{zeichen("📝")} {u.notiz}</span>}
               </div>{(u.dateien || []).length > 0 && <HausFotos1225 dateien={u.dateien} />}<VerbundenKnopf objekt={{ art: "haus", id: u.id }} />
 
               {/* ---- Occupations : périodes RÉGLABLES, noms libres ---- */}
@@ -561,7 +561,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                           return hk.length
                             ? <span className="wchip red" style={{ marginLeft: 6 }}
                               title={hausKonfliktSatz(hk)}>
-                              ⚠ {tt("auch")} {hk.map((x) => x.haus).join(" · ")}</span>
+                              {zeichen("⚠")} {tt("auch")} {hk.map((x) => x.haus).join(" · ")}</span>
                             : null;
                         })()}</td>
                       {/* S98 : le lit, et la puce rouge quand quelqu'un
@@ -574,8 +574,8 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                           const kf = bettKonflikte(u, b, { ausser: b.id });
                           return kf.length
                             ? <span className="wchip red" title={bettKonfliktSatz(b.bett, kf)}>
-                              🛏 {b.bett} · ⚠ {kf.length} {tt("doppelt")}</span>
-                            : <span className="tnum">🛏 {b.bett}</span>;
+                              {zeichen("🛏")} {b.bett} · ⚠ {kf.length} {tt("doppelt")}</span>
+                            : <span className="tnum">{zeichen("🛏")} {b.bett}</span>;
                         })()
                         : <span className="dim">—</span>}</td>
                       <td data-label={tt("von")}>{darfIchSchreiben
@@ -587,7 +587,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                           title={b.bis ? "" : tt("offen — Ende setzen = Auszug")}
                           onBlur={(e) => (e.target.value || "") !== (b.bis || "") && periodeSetzen(u, b, "bis", e.target.value)} />
                         : <span className="tnum">{datumDe(b.bis) || tt("offen")}</span>}</td>
-                      <td className="no-print">{b.vorlaeufig ? <span className="dim" data-anker="unterkunft.haeuser.karte.belegung-vorlaeufig">⏳ {tt("Wird gespeichert …")}</span> : darfIchSchreiben && (!b.bis && !aufenthaltKuenftig(b, heute())
+                      <td className="no-print">{b.vorlaeufig ? <span className="dim" data-anker="unterkunft.haeuser.karte.belegung-vorlaeufig">{zeichen("⏳")} {tt("Wird gespeichert …")}</span> : darfIchSchreiben && (!b.bis && !aufenthaltKuenftig(b, heute())
                         ? <button className="linkbtn" onClick={() => einmal(aendernLaeuftRef, "freigeben:" + b.id, async () => {   // PR-dispo-c-11 : un geste, une fois
                           const fo = folgeFuer("uk_auszug", { id: u.id, belegungId: b.id }, "Auszug eintragen"); if (fo && !await frage({ folgen: fo, gefahr: false, titel: tt("Zieht heute aus?"), text: `${b.name || ""} · ${u.name || ""}`, okLabel: tt("Auszug eintragen") })) return;
                           try {
@@ -693,7 +693,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     zahlungRufRef.current = "";
                     setZahlung({ unterkunftId: u.id, monat: m,
                       betrag: String(restMieteFuerMonat(u, m, zahlungen, vertraege)) }); }}>
-                  💶 {tt("Zahlung erfassen")}</button>
+                  {zeichen("💶")} {tt("Zahlung erfassen")}</button>
                 <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.km"
                   title={tt("Entfernung zur Baustelle automatisch berechnen")}
                   onClick={async () => {

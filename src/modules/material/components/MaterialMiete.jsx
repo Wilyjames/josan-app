@@ -24,7 +24,7 @@ import { csvDownload } from "../../../lib/export/datev.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx";
 import { leererEntwurf, entwurfAus, rueckgabeBestaetigenGeste, mitGrundGeste, mieteSpeichernGeste, heuteWaechter, deTag } from "../mieteGesten.js";
 import {
   MIETE_STATUS, MIETE_STATUS_WORT, MIETE_PREIS_ARTEN, MIETE_PREIS_WORT, MIETE_NEBEN_ARTEN, MIETE_NEBEN_WORT,
@@ -166,7 +166,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
           <span className="grow" />
           <span className={"kf-chip " + (STATUS_FARBE[st] || "")}>{tt(MIETE_STATUS_WORT[st])}</span>
         </div>
-        {hinweise.map((h) => <div key={h.art} className="warnrow mat-miete-hinweis" data-art={h.art}>⚠ <span>{tt(h.text)}</span></div>)}
+        {hinweise.map((h) => <div key={h.art} className="warnrow mat-miete-hinweis" data-art={h.art}>{zeichen("⚠")} <span>{tt(h.text)}</span></div>)}
         <dl className="mat-miete-daten">
           <div><dt>{tt("Vermieter")}</dt><dd>{(m.vermieter && m.vermieter.name) || "—"}{m.vermieter && m.vermieter.kontakt ? <small> · {m.vermieter.kontakt}</small> : null}</dd></div>
           <div><dt>{tt("Baustelle")}</dt><dd>{m.baustelle || "—"}</dd></div>
@@ -228,7 +228,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
             {ks && ks.status === "erstattet" && <button type="button" className="btn-ghost sm" disabled={!kannSchreiben} title={ohneRecht} data-anker="material-miete-kaution-offen"
               onClick={() => kautionWiederOffen(m)}>{tt("Kaution wieder offen")}</button>}
             {/* relecture C2 : le contrat porte les prix — seuls les profils qui lisent les montants l'ouvrent */}
-            {geld && m.anhangId && <button type="button" className="btn-ghost sm" onClick={() => anhangOeffnen(m)}>📎 {tt("Mietschein ansehen")}</button>}
+            {geld && m.anhangId && <button type="button" className="btn-ghost sm" onClick={() => anhangOeffnen(m)}>{zeichen("📎")} {tt("Mietschein ansehen")}</button>}
           </div>
         )}
       </article>
@@ -342,7 +342,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
       {ansicht === "uebersicht" && <>
         {alarme.length > 0 && (
           <div className="warn-gross mat-miete-alarm" role="alert" data-anker="material-miete-alarm">
-            <b>⚠ {tt("RÜCKGABE AN DEN VERMIETER")} ({alarme.length})</b>
+            <b>{zeichen("⚠")} {tt("RÜCKGABE AN DEN VERMIETER")} ({alarme.length})</b>
             <ul>{alarme.map(({ m, h }) => <li key={m.id}><b>{m.bezeichnung}</b> · {(m.vermieter && m.vermieter.name) || "—"} · {m.baustelle || "—"} — {h.map((x) => tt(x.text)).join(" · ")}</li>)}</ul>
           </div>
         )}
@@ -389,7 +389,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
             <span className="sec-t">{tt("BUCHHALTUNG MIETMATERIAL")}</span>
             <span className="sec-act fns" title={geld ? undefined : tt(GELD_HINWEIS)}>{zahlOderStrich(buch.length, QUELLE.material)} {tt(buch.length === 1 ? "Vorgang" : "Vorgänge")} · {zahlOderStrich(betrag(buchSumme), QUELLE.material)}</span></div>
           <div className="sec-b">
-            {!geld && <div className="hint" data-anker="material-miete-ohne-betraege">🔒 {tt(GELD_HINWEIS)}</div>}
+            {!geld && <div className="hint" data-anker="material-miete-ohne-betraege">{zeichen("🔒")} {tt(GELD_HINWEIS)}</div>}
             <div className="mat-miete-filter no-print">
               <label className="lbl">{tt("Monat")}
                 <JosanWahl lesen className="inp" value={filter.monat} onChange={(e) => setFilter((f) => ({ ...f, monat: e.target.value }))}>

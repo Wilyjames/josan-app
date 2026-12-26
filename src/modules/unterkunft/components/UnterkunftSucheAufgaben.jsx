@@ -34,7 +34,7 @@
 //  que la lecture n'a pas abouti, on ne dit rien du tout, on ne dit pas
 //  « aucune recherche en cours » (la règle de l'écran voisin, l.236-238).
 // ============================================================
-import { anzeigeTag } from "../../../lib/dates.js"; import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { anzeigeTag } from "../../../lib/dates.js"; import { useRef, useState } from "react"; import { secIkone, zeichen } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -77,7 +77,7 @@ function HausZuordnen({ suche, haeuser, akteur, drole, schreibRechte = null, toa
         title={hausKonfliktSatz(schon)}>⚠ {schonUntergebrachtText(schon)}</span>}
       <button type="button" className="btn-prim sm" disabled={!haus} title={!haus ? tt("Erst ein Haus wählen.") : ""}
         data-anker="unterkunft.uebersicht.suche.haus-zuordnen" onClick={zuordnen}>
-        🏠 {schon.length && haus ? tt("trotzdem zuordnen") : tt("Haus zuordnen")}</button>
+        {zeichen("🏠")} {schon.length && haus ? tt("trotzdem zuordnen") : tt("Haus zuordnen")}</button>
     </span>
   );
 }
