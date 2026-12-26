@@ -57,6 +57,8 @@ export const FUEHRT_NICHT = Object.freeze({
   auditdatum: ["Wann das letzte Audit war, führt die App nicht.", "Was bei einem Audit aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“"],
   stundenkosten: ["Was eine Stunde kostet, sage ich nicht.", "Sätze je Stunde nenne ich nie. Kosten und Marge einer Baustelle sage ich dir, wenn du sie sehen darfst."],
   kundenpreis: ["Preise je Funktion sage ich nicht.", "Sätze je Stunde nenne ich nie. Sie stehen im Projekt und im Katalog des Kunden."],
+  einkauf: ["Was eingekauft wurde, führt die App nicht.", "Offene Bestellungen und was unter dem Mindestbestand liegt, sage ich dir. Frag mich: „Was muss ich nachbestellen?“"],
+  psazustand: ["Ob ausgegebene Schutzausrüstung noch in Ordnung ist, führt die App nicht.", "Was wer bekommen hat und wo die Unterschrift fehlt, sage ich dir. Frag mich: „Welche Schutzausrüstung ist ausgegeben?“"],
   umsatzperson: ["Umsatz je Mitarbeiter rechnet die App nicht.", "Umsatz gibt es je Baustelle und je Kunde. Frag mich: „Welcher Kunde bringt am meisten Umsatz?“"],
   probezeit: ["Das Ende einer Probezeit führt die App nicht.", "Ich kenne den Tag des Eintritts. Frag mich: „Wer ist neu bei uns?“"],
   vertretung: ["Eine Vertretung für die Zeit einer Abwesenheit führt die App nicht.", "Wer eine Funktion im Büro vertritt, zeigt der Geschäftsführung das Leitwerk. Ersatz für eine Schicht suche ich dir. Frag mich zum Beispiel: „Wer kann morgen für Max Muster einspringen?“"],
