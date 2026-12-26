@@ -131,6 +131,8 @@ export const BAUSTELLEN_CHAT_CSS = `
 .cst-vorschlaege,.cst-emojis{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .cst-chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche-tief);color:var(--tinte);font:inherit;font-size:var(--fs-xs);cursor:pointer}
 .cst-emoji{min-width:40px;min-height:40px;padding:0;border-radius:999px;border:1px solid transparent;background:transparent;font-size:var(--fs-lg);line-height:1;cursor:pointer}
+.maapp .cst-karte .cst-chip.cst-chip,.maapp .cst-karte .cst-emoji.cst-emoji{min-height:44px}
+.maapp .cst-karte .cst-emoji{min-width:44px}
 .cst-emoji.an{border-color:var(--st-ok);background:color-mix(in srgb,var(--st-ok) 14%,transparent)}
 .cst-label{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-xs);color:var(--tx-body);min-width:0}
 .cst-label .inp{width:100%;box-sizing:border-box;min-width:0}
