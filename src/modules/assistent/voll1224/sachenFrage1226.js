@@ -12,6 +12,6 @@ const ZAHL = ["ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht",
 const KEIN_DING = /(?:beleg|quittung|protokoll|unterschrift|nachweis|schein|unterlage|dokument|papier|rechnung|krankmeldung|bescheinigung|vertrag|ausweis|zeugnis|rückgabe|zahlung|geld|euro|angebot|mitarbeiter|person|helfer|leute|mann|kollege|sicherungsposten|sipo|aufsicht|vertretung|ersatz|fahrer|fahrzeug|wagen|auto|kombi|bus|stunden|tag|woche|foto|bericht|antwort|freigabe|genehmigung|sperrpause|zugang|schulung|termin|zimmer|bett)(?:e|en|er|n|s|es)?$/iu;
 export function fordertAn(q, { welt, kontext } = {}) {
   if (!["material", "einsatzleiter", "chefin", "master"].includes((kontext || {}).drole)) return null; const m = FORDERT.exec(String(q || "").trim()); if (!m || KEIN_DING.test(m[2])) return null; const o = orteImSatz(q, welt), alle = [...new Set(orteIm(welt))]; if ((m[3] || m[4]) && o.length !== 1) return null;
-  const n = /^\d/u.test(m[1]) ? Number(m[1]) : /^ein/iu.test(m[1]) ? 1 : ZAHL.indexOf(m[1].toLowerCase()) + 1; if (!n || (!o.length && !alle.length)) return null; const satz = (ort) => `Trag Bedarf ein: ${n} ${m[2]} für ${ort}`;
+  const n = /^\d/u.test(m[1]) ? Number(m[1]) : /^ein/iu.test(m[1]) ? 1 : ZAHL.indexOf(m[1].toLowerCase()) + 1; if (!n || (!o.length && !alle.length)) return null; const satz = (ort) => `Lege den Bedarf für ${ort} an: ${n} ${m[2]}`;
   return o.length === 1 ? { satz: satz(o[0]) } : { kopf: "Bedarf anlegen", frage: "Für welche Baustelle?", chips: alle.slice(0, 6).map((ort) => ({ text: ort, frage: satz(ort) })) };
 }
