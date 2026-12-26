@@ -6,7 +6,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { sonstigeAntraegeRepository } from "./repository.js"; import { sonstigeAktionen } from "./aktionen.js";   // EXT-09
+import { sonstigeAntraegeRepository } from "./repository.js"; import { sonstigeAktionen } from "./aktionen.js"; import { checkinZuerstLegen } from "./checkinWarten1226.js";   // EXT-09
 
 const LEER = { antraege: [], checkins: [] };
 
@@ -43,7 +43,7 @@ export function useSonstigeAntraege() {
       // EXT-09 : antragStellen / antragBearbeiten — optimistisch mit Rücknahme (aktionen.js)
       ...sonstigeAktionen({ refresh }),
       antragLoeschen: aktion((a, grund) => sonstigeAntraegeRepository.antragLoeschen(a, grund)),
-      checkinBuchen: aktion((a) => sonstigeAntraegeRepository.checkinBuchen(a)),
+      checkinBuchen: aktion((a) => checkinZuerstLegen(a, (x) => sonstigeAntraegeRepository.checkinBuchen(x))),
       // 04.09.2026 — LA CORRECTION D'UN POINTAGE. L'heure du clic n'est pas
       // toujours l'heure d'arrivée, et le retard descendait dans la NOTE du
       // Mitarbeiter sans aucun chemin de retour. Motif obligatoire, rôle et

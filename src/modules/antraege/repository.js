@@ -1563,7 +1563,7 @@ const kv = {
   // ---------- Check-ins ----------
   /** MA « ich bin vor Ort » : am = maintenant (jamais antidaté, comme le
    *  serveur) ; l'écart au début planifié alimente la note (Pünktlichkeit). */
-  async checkinBuchen({ zuweisungRef, mitarbeiterId, startIso, baustelle, mitarbeiterName = "" }) {
+  async checkinBuchen({ zuweisungRef, mitarbeiterId, startIso, baustelle, mitarbeiterName = "", am: gedrueckt = null }) {
     // n°245 — un check-in écrit une PRÉSENCE, et la présence est « die
     // Grundlage der LN-Prüfung » (n°95) : elle entre dans la chaîne qui finit
     // en euros. Sa seule serrure ne peut pas être une condition d'affichage.
@@ -1593,7 +1593,7 @@ const kv = {
     const schon = zuweisungRef
       ? S.checkins.find((c) => c.zuweisungRef === zuweisungRef) : null;
     if (schon) return schon;
-    const am = jetzt();                                    // horodaté serveur-like
+    const spaeter = Date.now() - new Date(gedrueckt || NaN).getTime(), am = spaeter > 0 && spaeter < 3 * 86400000 ? gedrueckt : jetzt();   // horodaté serveur-like ; Z3 26.12 : gardé sur le téléphone, il garde l'heure de l'appui (checkinWarten1226.js)
     const p = startIso ? puenktlichkeit(am, startIso) : { minuten: 0, stufe: "unbekannt" };   // H1 (11.11.2026) : sans heure de début planifiée, rien n'est mesuré — ni « pünktlich », ni proposition de note
     const neu = {
       id: uid(), zuweisungRef: zuweisungRef || null, mitarbeiterId: mitarbeiterId || null,
