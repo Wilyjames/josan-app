@@ -26,7 +26,7 @@ const DIREKTKERN = (() => {
     if (d.art !== 'stand') return { art: 'andere', d };
     if (ms(d.gelesen) == null) return null;                     // ohne Uhrzeit der Lesung wird nichts gezeigt
     const b = {}; for (const k of BLOECKE) { const t = text(d[k]); if (t) b[k] = t; }
-    return { art: 'stand', gelesen: d.gelesen, quelle: d.quelle === 'letzte' ? 'letzte' : 'direkt', b, ng: liste(d.nichtGelesen) || OHNELISTE() };
+    return { art: 'stand', gelesen: d.gelesen, quelle: d.quelle === 'letzte' ? 'letzte' : 'direkt', b, ng: liste(d.nichtGelesen) || OHNELISTE(), ...(typeof d.da === 'string' ? { da: d.da } : {}) };
   }
   /* Zwei Lesungen, in denen nur die Uhr weiterlief, sind dieselbe: Dann wechselt nur die Uhrzeit im Band. */
   const ohneUhr = t => (t || '').replace(/"(stand|jetzt|um|gelesen|ms|sUhr|hUhr)":("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)/g, '"$1":0')

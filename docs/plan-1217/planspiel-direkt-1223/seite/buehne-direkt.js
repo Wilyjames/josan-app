@@ -41,7 +41,7 @@
     const holen = () => { try { sicht = a.api.sicht(); war = a.api.abdruck(); } catch (e) { fehl(e); } }, hin = () => { try { rest = n.api.zeig(sicht2, war2, 1); l.unshift(...((rest && rest.teile) || []).map(f => () => { try { f(); } catch (e) { fehl(e); } })); } catch (e) { fehl(e); } }, neues = () => { try { const d = rest && rest(); if (Array.isArray(d)) l.unshift(...d.map(f => () => { try { f(); } catch (e) { fehl(e); } })); } catch (e) { fehl(e); } };
     const l = [holen, () => { try { sicht2 = drueben(sicht); war2 = drueben(war); } catch (e) { fehl(e); } }, hin, neues, () => um(a, n, sicht)];
     if (!a) { l.length = 0; hin(); l.splice(0).forEach(f => f()); neues(); l.splice(0).forEach(f => f()); return um(a, n, sicht); }
-    const marke = window.PSBUEHNE.beruehrt, gilt = () => neu === n && jetzt === a && window.PSBUEHNE.beruehrt === marke && (zwang || !a.api.frei());
+    const marke = window.PSBUEHNE.beruehrt, gilt = () => neu === n && jetzt === a && window.PSBUEHNE.beruehrt === marke && (zwang || !a.api.frei(neuDa(n.p)));
     const geh = () => { if (!gilt()) { tauscht = 0; return schau(); } const f = l.shift(); if (!l.length) tauscht = 0; f(); if (l.length) nachBild(geh); };
     tauscht = 1; geh();
   }
@@ -58,7 +58,7 @@
      Kommt währenddessen eine neuere Lesung, gilt nur noch sie ; tauscht die Bühne die Stadt, beginnt der Vergleich mit der neuen von vorn. ohne: der Text eines Blocks ohne Uhr, je Lesung einmal gerechnet. */
   let prueft = null; const ohne = (p, k) => { const n = p.n || (p.n = {}); return n[k] === undefined ? (n[k] = K.ohneUhr(p.b[k])) : n[k]; };
   function anders(p) { prueft = null; offen = p; melde(); schau(); }
-  function nurUhr(p) { prueft = null; offen = null; vorab = null; jetzt.p.b = p.b; jetzt.p.n = p.n; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', fragt: 1, gelesen: p.meta.gelesen, ms: 0 }); schau(); }
+  function nurUhr(p) { prueft = null; offen = null; vorab = null; jetzt.p.b = p.b; jetzt.p.n = p.n; jetzt.p.da = p.da; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', fragt: 1, gelesen: p.meta.gelesen, ms: 0 }); schau(); }
   function vergleiche(p) {
     const a = jetzt, alt = a.p, von = K.BLOECKE.filter(k => alt.b[k] !== p.b[k]), marke = prueft = { p }; if (!von.length) return nurUhr(p); if (Date.now() - zuletzt >= UHRALT) return anders(p);
     let satz = false, ok = true, r = null; const l = []; for (const k of von) l.push(() => { ohne(alt, k); }, () => { ohne(p, k); }, () => { if (ohne(alt, k) === ohne(p, k)) return; satz = true; ok = k !== 'd1' && K.satzOhne(ohne(alt, k)) === K.satzOhne(ohne(p, k)); });
@@ -66,12 +66,14 @@
     const geh = () => { if (prueft !== marke) return; if (jetzt !== a || a.p !== alt) return vergleiche(p); try { l.shift()(); } catch (e) { console.warn('Planspiel: Sätze nicht umgeschrieben', e); ok = false; } if (!ok) return anders(p); if (l.length) return nachBild(geh); nurUhr(p); };
     nachBild(geh);
   }
+  /* « Wer ist da? » : Hat die Einsatzleitung seit dem gezeigten Stand jemanden an- oder abgemeldet? (App: werDaMarke ; ohne das Zeichen nie) */
+  const neuDa = p => !!(p && jetzt && p.da !== undefined && p.da !== (jetzt.p.da || ''));
   /* Eine Runde: Was ist zu tun? */
   function schau() {
     clearTimeout(uhr); if (tauscht) { uhr = setTimeout(schau, 250); return; } if (!offen && !neu) return;
     if (!jetzt) { if (!neu) lade(offen); return; }                               // der erste Aufbau läuft immer zu Ende
     if (neu && neu.p !== offen && !(vorab && vorab.p === neu.p)) { const r = neu; neu = null; weg(r); }   // unterwegs ist Neueres gekommen ; was gerade zur Entscheidung vorliegt, bleibt
-    const f = zwang ? '' : jetzt.api.frei();
+    const f = zwang ? '' : jetzt.api.frei(neuDa(offen || neu && neu.p));
     if (neu && neu.api) { if (!f) return tausche(); }
     else if (!neu && offen && ((vorab && vorab.p === offen) || (!f && (zwang || Date.now() - zuletzt >= PAUSE)))) lade(offen);
     uhr = setTimeout(schau, 250);
@@ -87,7 +89,7 @@
     if (m.art === 'andere') { if (m.d.art === 'dran') { if (!m.d.dran) return; dran = m.d; } if (m.d.art === 'rechte') recht = m.d; if (m.d.art === 'autopilot') { auto = m.d; if (offen || prueft) return; }   /* die Zeit einer Lesung gilt erst, wenn sie zu sehen ist */ if (jetzt) { jetzt.api.nachricht(m.d); jetzt.el.contentWindow.postMessage(m.d, herkunft); } return; }
     const vor = prueft && prueft.p || offen || jetzt && jetzt.p; if (vor && K.ms(m.gelesen) < K.ms(vor.meta.gelesen)) return;       // eine ältere Lesung überholt nie eine neuere
     const b = { ...(bl || {}), ...m.b }; if (!K.BLOECKE.every(k => b[k])) { if (!jetzt) sag('Es fehlt noch ein Teil der Daten …'); return; }
-    bl = b; meta.verbunden = true; meta.laeuft = false; const p = { nr: ++nr, b, meta: { gelesen: m.gelesen, quelle: m.quelle, ng: m.ng } };
+    bl = b; meta.verbunden = true; meta.laeuft = false; const p = { nr: ++nr, b, meta: { gelesen: m.gelesen, quelle: m.quelle, ng: m.ng }, da: m.da === undefined ? jetzt && jetzt.p.da : m.da };
     /* nur die Uhr lief weiter: kein zweiter Rahmen ; nach einer Viertelstunde doch, damit auch „die nächste Stunde“ wieder stimmt */
     if (jetzt) return vergleiche(p);
     offen = p; melde(); schau();
