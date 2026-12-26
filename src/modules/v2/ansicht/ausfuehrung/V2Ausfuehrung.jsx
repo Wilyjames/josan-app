@@ -12,7 +12,7 @@
 //  · Lien signal → dossier : « ?v2dossier=ent-… » ouvre ce dossier en tête (stand.js dossierAdresse).
 //  Textes allemands, aucun nom, aucun montant, aucun motif d'absence.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRuf } from "../../../../lib/useTabellenRunde.js";
 import { tt } from "../../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus } from "../../../zwillingRegler/premium/Teile.jsx";
 import { gesteVon } from "../../../../lib/vernetzung/gesten.js";
@@ -94,6 +94,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
   };
   const feld = (k, v) => setFormular((f) => (f ? { ...f, werte: { ...f.werte, [k]: v } } : f));
   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useTabellenRuf(/^zwilling_(entscheidung|auftraege$)/, () => { if (!laeuft) lesen(); });   // 26.12 (echtzeit:tabellen_1226)
   const tun = async (f, gut) => {
     setLaeuft(true);
     try { const r = await f(); setMeldung(r && r.lief ? { fehler: false, text: gut } : { fehler: !(r && r.grund === "abgebrochen"), text: r && r.grund === "vergeben" ? INZWISCHEN_GEAENDERT : r && r.grund === "kein_recht" ? NUR_BUERO : r && r.text ? r.text : "Nicht ausgeführt — bitte erneut versuchen." }); setFrage(null); await lesen(); }   // RACCORD C1 §2 : « vergeben » n'existe que clé fix:vernetzung_rueckgaengig_1218 AN

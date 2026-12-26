@@ -3,7 +3,7 @@
 //  Sans QueryClient (les bancs des fils rendent sans fournisseur) : un état lié
 //  à SON fil, une lecture au montage puis chaque minute. Le serveur juge.
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react"; import { useTabellenRuf } from "../../lib/useTabellenRunde.js";
 import { STATUS_TAKT_MS, statusKarte, statusRepository } from "./status.js";
 
 /** Les statuts des auteurs d'un fil : Map maId → statut. */
@@ -22,7 +22,7 @@ export function useFadenStatus(konvId, { aus = false, stand = 0, repo = statusRe
     const t0 = setTimeout(holen, 0);
     const t = setInterval(holen, STATUS_TAKT_MS);
     return () => { clearTimeout(t0); clearInterval(t); };
-  }, [konvId, aus, stand, holen]);
+  }, [konvId, aus, stand, holen]); useTabellenRuf(/^ma_chat_status$/, holen, !!konvId && !aus);
   const karte = st.konvId === konvId ? st.karte : null;
   return useCallback((maId) => (karte && maId ? karte.get(String(maId)) || null : null), [karte]);
 }
