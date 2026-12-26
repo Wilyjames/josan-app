@@ -124,8 +124,19 @@ Rouge sous jaune : un Einsatz qui commence dans les 72 heures passe exprès avan
 Trouvé en route et réparé : le champ disait « Grund, wenn du willst » pour un Schichttausch, puis refusait sans Grund ; il dit maintenant « Grund ».
 Lu à 390 : chefin et lohn.
 
-Pas mesuré : projektmanager, unterkunft, fahrgemeinschaft dans l'app (aucun compte lu au banc ; couverts par l'essai de rendu seulement) ; la même affaire ouverte dans Zwilling, Team et Wily (point 6) ; l'app en ligne.
+Pas mesuré : la même affaire ouverte dans Zwilling, Team et Wily (point 6) ; l’app en ligne.
 Rejoué sur la tête réunie 01766ce050d : chefin 31 lignes, qm 26, toutes complètes, 0 erreur ; les autres profils ont été mesurés avant la réunion avec le train 67.
+
+#### Kompass, lot 2 — 081d578321d (c4/a6-monat-lesen-1226)
+| Mesure | Avant | Après |
+|---|---|---|
+| projektmanager / unterkunft / fahrgemeinschaft dans l’app : lignes, complètes, identiques | pas mesuré | 7, 7, 0 / 1, 1, 0 / 1, 1, 0 ; 0 erreur |
+| Lohn, à partir du 25, sans ouvrir l’écran Lohn | « nicht gelesen » | « Der Monat lässt sich noch nicht abschließen », lu vraiment en 4 s environ au bureau |
+| Tankanfrage réglée, le serveur n’envoie pas son signal | encore là après 80 s | partie après 8,1 s (clé `echtzeit:eigenes_echo_1226`) |
+| Tankanfrage réglée, canal coupé | partie après 39,5 s | partie après 10,3 s (même clé) |
+
+Correction : les 80 s plus haut étaient un canal ouvert mais muet, pas un canal coupé.
+Défaut restant : à 390, processeur ÷4, l’arrivée de la réponse du mois arrête l’écran deux fois, 300 à 450 ms ; au bureau, rien au-dessus de 200 ms.
 
 ### Vorschau (K7) — c4/k7-halb-1226 @ f4b31c890f9
 Joué dans l'app construite (monde inventé, clés de la production + `smart:vorschau_1226`), les 15 profils du bureau à 1440.
