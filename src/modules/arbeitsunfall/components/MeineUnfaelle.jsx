@@ -22,7 +22,7 @@ export default function MeineUnfaelle({ lesen = arbeitsunfallRepository.eigene, 
     Promise.resolve().then(lesen).then((l) => { if (!weg) setListe(Array.isArray(l) ? l : []); }, (e) => { if (!weg) setFehler(e && e.vorab ? "konto" : true); });
     return () => { weg = true; };
   }, [lesen, start]);
-  // 26.12.2026 : ein Büro-Konto in der App des Mitarbeiters. Der Server nimmt von ihm keine Meldung an ; das steht hier, bevor jemand das Blatt ausfüllt.
+  // 26.12.2026 : ein Büro-Konto in der App des Mitarbeiters. Sagt der Server « nein » (keine eigene Akte, oder die Tür 20261226010000 fehlt noch), steht das hier, bevor jemand das Blatt ausfüllt ; sagt er « ja », steht nichts.
   if (fehler === "konto") return <p className="mx-sd-warn sm" data-anker="arbeitsunfall.konto-ohne-meldung">{tt(KONTO_TEXT)}</p>;
   if (fehler) return <p className="mx-info" data-anker="arbeitsunfall.eigene-fehler"><span>{tt("Deine früheren Unfallmeldungen sind gerade nicht lesbar.")}</span></p>;
   if (!liste || !liste.length) return null;
