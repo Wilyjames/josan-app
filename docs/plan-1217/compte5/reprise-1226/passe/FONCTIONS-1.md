@@ -255,3 +255,22 @@ Le Chef m'a écrit directement une seule fois. Le reste est passé par COORD. Qu
 
 **Ma recommandation pour la suite**
 Mettre `c6319528838` en ligne et regarder les leçons dans la vraie app. Suivre ensuite la nuit des Lohnkosten et l'envoi du lundi 28.12. Après cela, refaire un tour des modules avec un compte par profil, du geste à la personne qui reçoit.
+
+## 16. Nouveau compte, 26.12., 15:00 : état
+
+**Fait et poussé**
+- `d7c850dceb04c0dfff5480c18bb96b19e2a66421` (`c4/zug67-lage-1226`) : ma Erfahrung + SMART-1, repris par COORD dans `c4/zug67-stand-1355`. smart + einsatzsteuerung + erfahrung : 4 968 verts, 0 rouge.
+- Abläufe « es fehlt noch etwas » : 12 → 0, `ABLAEUFE-FEHLT-NOCH-1226.md`.
+- `c4/fonctions-1-eleve-e-1226` : phrases l5 et titres pour l'élève de E. Pas encore de poids.
+
+**En cours**
+- Série de Wily (664 fichiers) sur d7c850dceb0. Deux rouges, `auftrag-amt-1225` (« Warnwesten ») et `ressourcen/material` : déjà rouges sur la base 7e0a3c55edb, verts sur `c4/zug67-stand-1355` (368ca7d80a1). Reste un groupe à rejouer : un seul essai y prend 11 Go et fait tuer la série. Je le cherche en petits groupes, 2 à la fois.
+- Entraînement de Wily, ordre de COORD : élève de E, puis l6, lehrerF, élève de F.
+
+**Outils neufs** : `outils/FONCTIONS-1/wily-train/`. `sperre.py` compte les phrases d'examen dans un fichier d'entraînement sans les montrer ; `viel3.py` est viel2 avec l5 et ces phrases écartées ; `mess-lehrer.py` et `messen.mjs` mesurent maître et élève ; `eleve-E.sh` enchaîne tout.
+
+**À battre** (élève en ligne sur pruef.json, premier / trois premiers) : série 1 85,3 / 95,5 · série 2 82,7 / 94,7 · questions 65,9 / 82,6 ; sûr à tort dès 0,90 : 3,0 % en tout, 9,1 % sur les questions.
+
+**Pièges**
+- lehrerE avait vu, mot pour mot : S5-GEHEIM 15, Z0-208 1, suites gardées 42, juge Z0 14.
+- `vitest list` n'écoute pas `--shard`. Ne pas lancer un entraînement pendant une série : la mémoire déborde.
