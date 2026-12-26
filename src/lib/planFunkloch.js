@@ -19,7 +19,7 @@
 //  de 24 h → le bandeau nomme les valeurs, et seulement alors l'appareil les oublie.
 // ============================================================
 import { konfigAusstehend, schalterAn } from "../data/backendFlag.js"; import { schalterWertGemerkt } from "./schalterKarte.js";
-import { istNetzAusfall, istServerPanne } from "./netzAusfall.js"; import { konfliktOrt, planZusammenfuehren } from "./planMerge.js";
+import { istNetzAusfall, istServerPanne } from "./netzAusfall.js"; import { kastenSchluessel, konfliktOrt, materialAnker, planZusammenfuehren, zeilenAnker } from "./planMerge.js";
 
 export const PLAN_FUNKLOCH_SCHALTER = "fix:plan_funkloch_1223";
 export function planFunklochAn() { try { return schalterAn(PLAN_FUNKLOCH_SCHALTER) === true; } catch { return false; } }
@@ -167,4 +167,24 @@ export function funklochStellen(gespeichert, meins) {
 /** A1 23.12 : un conflit resté sans choix quand la page s'est fermée, ou dont la place n'existe plus. */
 export function konfliktOhneWahlText(woche, konflikte) {
   return `Noch jemand hat dieselbe Stelle geändert, und die Auswahl blieb offen. ${liste(konflikte.map((k) => `${k.anker && k.anker.name ? [k.anker.name, TAGE[konfliktOrt(k.pfad).d], FELD[konfliktOrt(k.pfad).feld]].filter(Boolean).join(", ") : stelle(woche, k.pfad)}: deine Eingabe ${wertAn(k.pfad, k.meins)} wurde nicht übernommen, gespeichert ist ${wertAn(k.pfad, k.server)}`))}. Bitte im Wochenplan prüfen.`;
+}
+
+/** Z3 26.12.2026 (netz:nicht_warten_1226) — MA PROPRE ÉCRITURE ÉTAIT DÉJÀ ARRIVÉE. Mesuré : une position de matériel tapée, l'app fermée pendant une réponse lente ; l'envoi était passé au serveur,
+ *  la réouverture rejoue la saisie gardée, et la fusion voit deux ajouts au même endroit : la ligne y était deux fois. Ici, avant la fusion : une ligne (matériel, personne) que je viens d'ajouter
+ *  et que le serveur porte déjà à l'identique ne s'ajoute plus. Une ligne différente d'un collègue reste, comme avant. */
+export function ohneSchonAngekommene(basis, meins, server) {
+  let an = false; try { an = schalterWertGemerkt("netz:nicht_warten_1226") === "an"; } catch { /* éteint */ }
+  if (!an || !meins || !Array.isArray(meins.blocks) || !server || !Array.isArray(server.blocks)) return meins;
+  const bild = (e) => JSON.stringify(e, (k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().filter((f) => v[f] != null && v[f] !== "").map((f) => [f, v[f]])) : v));
+  const sids = (w) => new Map((w && Array.isArray(w.blocks) ? w.blocks : []).map((b) => [kastenSchluessel(b), b]).filter(([k]) => k)), B = sids(basis), S = sids(server);
+  return { ...meins, blocks: meins.blocks.map((m) => {
+    const k = kastenSchluessel(m), s = k && S.get(k), b = (k && B.get(k)) || {}; if (!s) return m;
+    const raus = { ...m };
+    for (const [feld, anker] of [["mat", materialAnker], ["pers", zeilenAnker]]) {
+      if (!Array.isArray(m[feld]) || !Array.isArray(s[feld])) continue;
+      const alt = new Set((b[feld] || []).map(anker)), da = new Set(s[feld].map(bild));
+      raus[feld] = m[feld].filter((e) => { const a = anker(e); return !a || alt.has(a) || !da.has(bild(e)); });   // seulement ce qui est NEUF chez moi : une ligne changée passe par la fusion
+    }
+    return raus;
+  }) };
 }

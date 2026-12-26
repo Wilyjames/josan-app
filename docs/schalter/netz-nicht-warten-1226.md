@@ -45,10 +45,11 @@
 - Bautagebuch : la journée écrite est sur l'appareil AVANT l'envoi ; sans réponse au bout de 2,5 s, la feuille dit « wartet » et un essai repart toutes les 30 s. Avant : 30 s « Wird gespeichert … », et l'app fermée pendant ce temps, tout était perdu.
 - Matériel dans le Wochenplan : le Material-Manager qui ferme l'app dans un tunnel garde sa case (avant : la garde des droits refusait le dépôt sur son propre appareil). Le serveur contrôle l'envoi comme avant, aucun droit ne change.
 - Retour de matériel (« Zurückbringen ») : gardé sur l'appareil avec sa ligne de Verlauf et sa cloche AVANT l'envoi ; au bout de 2,5 s, l'écran dit « Nicht gesendet — liegt nur auf diesem Gerät » et l'envoi continue. Avant : 30 s figées, puis tout perdu si l'app était fermée, ou un retour arrivé sans trace au Verlauf.
+- Wochenplan : la saisie gardée ne se pose pas une deuxième fois quand l'envoi était en fait arrivé (mesuré : la position de matériel y était deux fois).
 - Le réseau revient : la cloche gardée part tout de suite (avant : une pause de 30 à 60 s la retenait).
 
 ## Ce que la clé ne change pas
 
 Sans copie datée sur le téléphone, ou après un refus pour collision : l'attente d'avant (on n'écrit jamais une liste vide par-dessus).
 
-Bancs : `src/modules/material/__tests__/rueckgabe-zuerst-gelegt-1226.test.js`, `src/modules/bautagebuch/__tests__/zuerst-gelegt-1226.test.js`, `src/data/__tests__/letzter-atem-material-1226.test.js`, `src/modules/notifications/__tests__/vorab-ohne-pause-1226.test.js`, `src/lib/__tests__/warteliste-nicht-warten-1226.test.js`, `src/lib/__tests__/plan-letzter-atem-1226.test.js`, `src/lib/__tests__/datei-nicht-warten-1226.test.js`, `src/modules/tagesbericht/__tests__/entwurf-senden-1226.test.js`, `src/lib/__tests__/netz-nicht-warten-1226.test.js`, `src/modules/notifications/__tests__/vorab-depot-1226.test.js`.
+Bancs : `src/lib/__tests__/schon-angekommen-1226.test.js`, `src/modules/material/__tests__/rueckgabe-zuerst-gelegt-1226.test.js`, `src/modules/bautagebuch/__tests__/zuerst-gelegt-1226.test.js`, `src/data/__tests__/letzter-atem-material-1226.test.js`, `src/modules/notifications/__tests__/vorab-ohne-pause-1226.test.js`, `src/lib/__tests__/warteliste-nicht-warten-1226.test.js`, `src/lib/__tests__/plan-letzter-atem-1226.test.js`, `src/lib/__tests__/datei-nicht-warten-1226.test.js`, `src/modules/tagesbericht/__tests__/entwurf-senden-1226.test.js`, `src/lib/__tests__/netz-nicht-warten-1226.test.js`, `src/modules/notifications/__tests__/vorab-depot-1226.test.js`.

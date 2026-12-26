@@ -2285,7 +2285,7 @@ import { wochenplanGleichzeitigAn } from "../../lib/wochenplanGleichzeitig.js"; 
 const _r7Rejeu = new Set();
 aufRejeu((key) => { const k = String(key || ""); if (k.startsWith("plan:week:") && wochenplanGleichzeitigAn()) _r7Rejeu.add(k.slice("plan:week:".length)); });
 planGeschriebenAbonnieren((tag) => { if (!_r7Rejeu.delete(tag)) return; setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); });
-import { funklochAblegen, funklochLetzterAtem, funklochAlleNachholen, funklochBleibtText, funklochNachholen, funklochStreitText, gehalteneBasis, konfliktOhneWahlText, planFunklochAn, planFunklochAnschliessen } from "../../lib/planFunkloch.js"; import { vormerkungErledigt } from "../../lib/storage.js";
+import { funklochAblegen, ohneSchonAngekommene, funklochLetzterAtem, funklochAlleNachholen, funklochBleibtText, funklochNachholen, funklochStreitText, gehalteneBasis, konfliktOhneWahlText, planFunklochAn, planFunklochAnschliessen } from "../../lib/planFunkloch.js"; import { vormerkungErledigt } from "../../lib/storage.js";
 // K11 23.12.2026 · fix:plan_funkloch_1223 (src/lib/planFunkloch.js) : ce que la règle emprunte au dépôt.
 const FUNKLOCH_NEIN = new Set(["regel_arbzg", "regel_kontingent", "nicht_planbar", "recht", "monat_geschlossen", "spalten_recht", "kv_aermer", "woche_ohne_montag"]);
 /** `wurf` ne garde que la phrase du serveur (ni code ni statut) : le droit et le mois clos se reconnaissent donc aussi au texte. */
@@ -2315,7 +2315,7 @@ planFunklochAnschliessen({
     const fenster = planBasis(tag); let streit = [], woche = null;
     // ce qui ne se contredit pas part ; pour le reste la valeur enregistrée reste, et la mienne est DITE au bandeau (jamais tranchée en silence).
     // La base de l'écran reste la sienne : il n'a pas encore vu ce qui part ici, sa prochaine saisie ne doit pas le défaire.
-    try { await planungRepository.writeWeekZusammengefuehrt(tag, null, { ausServer: (jetzt) => { if (!jetzt) return null; const g = planZusammenfuehren(unpackWeek(pBasis), unpackWeek(pMeins), ohneStand(jetzt)); streit = g.konflikte; woche = g.ergebnis; return g.ergebnis; } }); }
+    try { await planungRepository.writeWeekZusammengefuehrt(tag, null, { ausServer: (jetzt) => { if (!jetzt) return null; const g = planZusammenfuehren(unpackWeek(pBasis), ohneSchonAngekommene(unpackWeek(pBasis), unpackWeek(pMeins), ohneStand(jetzt)), ohneStand(jetzt)); streit = g.konflikte; woche = g.ergebnis; return g.ergebnis; } }); }
     finally { if (fenster) basisZurueck(tag, fenster); }
     if (!woche) return null;
     vormerkungErledigt("plan:week:" + tag, pMeins); if (rejeuMeine().some((x) => x.tag === tag && (x.e.grund === "funkloch_wartet" || dieselbeSaisie(x.e, pMeins)))) rejeuOffenErledigt(tag);

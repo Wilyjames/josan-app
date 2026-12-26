@@ -294,6 +294,8 @@ import { gesteHoechstens } from "../../lib/storage.js";
 import { schalterWertGemerkt } from "../../lib/schalterKarte.js";
 const FLIEGT = new Set();   // was diese Seite gerade selbst sendet : das Nachholen fasst es nicht an
 const streichen = (id) => lsSchreiben(lsLesen(AUSSTAND_BASIS).filter((y) => !(y && y.rueckgabe && y.rueckgabe.id === id)), AUSSTAND_BASIS);
+/** die Antwort kam, als der Schirm schon « wartet auf Netz » sagte : er liest neu, sonst bleibt der Satz falsch stehen (gemessen) */
+const schirmNeu = () => { import("../../data/queryClient.js").then((q) => q.queryClient.invalidateQueries({ queryKey: ["material"] })).catch(() => {}); };
 const vorabAn = () => { try { return schalterWertGemerkt("netz:nicht_warten_1226") === "an"; } catch { return false; } };
 export async function rueckgabeZuerstGelegt({ rueckgabe, audit = null, meldung = null, client = null }) {
   const senden = () => rueckgabeTuerSenden({ rueckgabe, audit, client }), id = rueckgabe && rueckgabe.id;
@@ -303,11 +305,12 @@ export async function rueckgabeZuerstGelegt({ rueckgabe, audit = null, meldung =
     if (r.netz) return r;                       // sie liegt schon da
     streichen(id);
     if (zuSpaet && r.gesendet && nachSenden && meldung) { try { await nachSenden(meldung, rueckgabe); } catch { /* wie beim Nachholen */ } }
+    if (zuSpaet) schirmNeu();
     return r;
   }, (e) => {
     if (!zuSpaet) { streichen(id); throw e; }   // die Person sieht die Absage, wie bisher
     if (ENDGUELTIG.includes(String(e && e.code))) lsSchreiben(lsLesen(AUSSTAND_BASIS).map((y) => (y && y.rueckgabe && y.rueckgabe.id === id ? { ...y, abgelehnt: String((e && e.message) || e), code: String(e.code) } : y)), AUSSTAND_BASIS);
-    return { netz: true, fehler: e };
+    schirmNeu(); return { netz: true, fehler: e };
   }).finally(() => FLIEGT.delete(id));
   const r = await gesteHoechstens(flug, null); if (r && !r.netz) return r;
   zuSpaet = true; nochmal(); return r || { netz: true };
