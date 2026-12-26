@@ -1,17 +1,9 @@
 // DAS RADAR AM SCHIRM (Z4, 26.12.2026, Ordre des Chefs « die sieben Dimensionen ») — eine erfundene Welt mit echten Prüfungs-Risiken ; je Profil : was steht im Radar der Lage, mit Frist, Folge und Geste ?
 // Danach wird jedes Risiko von einem zweiten Gerät geregelt : verschwindet es, ohne neu zu laden ?   KARTE=… DIST=… BANK_TMP=… [BREITE=390] node scripts/radar-1226/radar.mjs <bericht.json> [profil,profil]
-import fs from "node:fs"; import { weltMitEchtzeit } from "../echtzeit-1226/geraete.mjs";
+import fs from "node:fs"; import { radarWelt } from "./welt.mjs";
 const [aus = "radar.json", wer = "qm,chefin,master,teamleiter,einsatzleiter,verwaltung,lnb,projektmanager"] = process.argv.slice(2), B = Number(process.env.BREITE) || 1440;
-const w = await weltMitEchtzeit({ mehr: (process.env.MEHR || "").split(",").filter(Boolean) }), vor = (n) => new Date(Date.now() - n * 864e5).toISOString(), tag = (n) => vor(n).slice(0, 10), pause = (ms) => new Promise((r) => setTimeout(r, ms));
-const enno = (await w.q("select id from public.profiles where mitarbeiter_id = 'enno-sandmark'"))[0].id, KEY = "state:nichtkonformitaeten";
-const nk = (id, titel, x) => ({ id, titel, herkunft: "kontrolle", schwere: "mittel", erfasstAm: vor(9), erfasstVon: "Bank", massnahmen: [], ...x }), bew = { bewertung: { text: "Bank", am: vor(8), von: "Bank" } }, m = (x) => ({ id: "m1", art: "korrektur", text: "Zaun setzen", verantwortlich: "Enno Sandmark", ...x });
-const NK = [nk("nk-neu", "Neu ohne Bewertung", {}), nk("nk-ohne", "Bewertet ohne Massnahme", bew), nk("nk-frist", "Massnahme zu spaet", { ...bew, massnahmen: [m({ frist: tag(3) })] }), nk("nk-ohnefrist", "Massnahme ohne Frist", { ...bew, massnahmen: [m({})] }),
-  nk("nk-wirkt", "Wirkung nicht geprueft", { ...bew, massnahmen: [m({ frist: tag(3), gemeldetAm: vor(2) })] }), nk("nk-fehl", "Korrektur hat nicht gewirkt", { ...bew, massnahmen: [m({ frist: tag(5), gemeldetAm: vor(4) })], wirksamkeit: { wirksam: false, am: vor(1), von: "Bank" } }),
-  nk("nk-zukunft", "Massnahme laeuft noch", { ...bew, massnahmen: [m({ frist: tag(-6) })] }), nk("nk-zu", "Geschlossen", { ...bew, abschluss: { am: vor(1), von: "Bank" } })];
-const nkSetzen = async (l) => { const r = await w.q("update public.app_state set value = $2, version = version + 1, updated_at = now() where key = $1 returning version", [KEY, JSON.stringify(l)]); if (!r.length) await w.q("insert into public.app_state (key, value, version) values ($1, $2, 1)", [KEY, JSON.stringify(l)]); await w.q("insert into public.app_state_signal (key, version) values ($1, 1) on conflict (key) do update set version = app_state_signal.version + 1", [KEY]).catch((e) => console.error("[signal]", e.message)); };
-await nkSetzen(NK);
-const unfall = (await w.q("insert into public.arbeitsunfaelle (id, profil, ma_id, ma_name, unfall_am, baustelle, hergang, koerperteil, erste_hilfe, arbeitsunfaehig) values (gen_random_uuid(), $1, 'enno-sandmark', 'Enno Sandmark', $2, 'Musterstadt Gbf', 'Probe', 'Hand', true, true) returning id", [enno, vor(5)]))[0].id;
-await w.q("insert into public.zwilling_fakten (id, quelle, herkunft, regel, objekt_art, objekt_ref, titel, schwere, inhaber, geschuetzt) values ('ereignis:sicherheitsrisiko:baustelle:musterstadt', 'ereignis', 'sicherheitsrisiko', 'sicherheitsrisiko', 'baustelle', 'musterstadt', 'Sicherheitsrisiko gemeldet — sofort prüfen', 'rot', array['chefin'], false)").catch((e) => console.error("[risiko]", e.message));
+const w = await radarWelt(), pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const { NK, nkSetzen, unfall } = w;
 const lesen = (s) => s.page.evaluate(() => { const alle = [...document.querySelectorAll(".lgn-dims details[data-dimension]")]; return alle.map((d) => ({ id: d.dataset.dimension, gelesen: d.dataset.gelesen, kopf: d.querySelector("summary").innerText.replace(/\s+/g, " "), zeilen: [...d.querySelectorAll("li")].map((x) => x.innerText.replace(/\s+/g, " ").trim()) })); });
 const L = {}, SCHAUER = {};
 for (const d of wer.split(",")) {
@@ -25,6 +17,6 @@ if (SCHAUER.qm && !process.env.OHNE_LIVE) {
   const text = async (s) => ((await lesen(s)).find((y) => y.id === "radar") || { zeilen: [] }).zeilen.join(" ## "), weg = async (name, wen, wort, tun) => { const s = SCHAUER[wen]; if (!s) return; const da = (await text(s)).includes(wort); await tun(); const ms = da ? await w.warte(async () => !(await text(s)).includes(wort), 12000) : null; console.log(da && ms !== null && ms <= 3000 ? "ok   " : "FEHLT", "geregelt :", name, "→", wen, da ? ms : "stand nicht da"); };
   const ohne = async (id) => { const i = NK.findIndex((x) => x.id === id); NK.splice(i, 1); await nkSetzen(NK); };
   await weg("Abweichung bewertet und zu", "qm", "Neu ohne Bewertung", () => ohne("nk-neu")); await weg("Maßnahme erledigt", "qm", "Massnahme zu spaet", () => ohne("nk-frist")); await weg("Wirkung geprüft", "qm", "Wirkung nicht geprueft", () => ohne("nk-wirkt"));
-  await weg("Unfallanzeige erstattet", "chefin", "nfallanzeige", () => w.q("update public.arbeitsunfaelle set bg_anzeige = jsonb_build_object('am', now()) where id = $1", [unfall]).catch(async (e) => { console.error(e.message); await w.q("update public.arbeitsunfaelle set archiviert_am = now() where id = $1", [unfall]); }));
+  await weg("Unfallanzeige erstattet", "chefin", "nfallanzeige", () => w.q("update public.arbeitsunfaelle set bg_anzeige = 'erstattet', bg_anzeige_am = now() where id = $1", [unfall]));
 }
 await w.zu(); process.exit(0);

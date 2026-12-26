@@ -101,6 +101,9 @@ export function lvSatz(titel) {
 /** Une échéance dépassée n'est plus « bientôt » ni « fällig » : « ist abgelaufen », comme l'écran Entscheidungen. Avant : « läuft bald ab ». */
 const ABLAUF = Object.freeze({ fahrzeug_tuev_laeuft_ab: "Der TÜV eines Fahrzeugs" });
 export const ablaufWort = (regel, frist, heute, zustand = null) => (ABLAUF[regel] && zustand === "ohne" ? "Das TÜV-Datum eines Fahrzeugs fehlt" : ABLAUF[regel] && frist ? `${ABLAUF[regel]} ${frist < heute ? "ist abgelaufen" : "läuft bald ab"}` : null);
+/** La suite d'un délai passé : « läuft ab » serait faux à côté de « Überfällig seit ». (RADAR 26.12) */
+const FOLGE_VORBEI = Object.freeze({ bg_anzeige_frist: "Die gesetzliche Frist von drei Tagen ist vorbei.", arbeitsunfall: "Die gesetzliche Frist von drei Tagen ist vorbei." });
+export const folgeVon = (regel, frist, heute, sonst) => (frist && frist < heute && FOLGE_VORBEI[regel]) || sonst;
 export const wortVon = (regel) => (Object.prototype.hasOwnProperty.call(WORTE, regel) ? WORTE[regel] : LEER);
 /** Une cause pour tous les Kästen (ln/rechnungWochen1223.js) : ses propres mots. */
 const REGISTER = w("Rechnungsregister", "Rechnungsregister ist leer", "Die App sieht nicht, was schon abgerechnet ist.", "Rechnungen öffnen");

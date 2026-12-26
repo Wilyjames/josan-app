@@ -1,0 +1,16 @@
+// JEDER KNOPF DES RADARS, GEDRÜCKT (Z4, 26.12.2026) — je Profil, je Zeile, je Knopf : frische Lage, ein Druck ; was ändert sich (Adresse, Fenster, Text) ? Nichts geändert = « TOT ».   KARTE=… DIST=… BANK_TMP=… [BREITE=390] node scripts/radar-1226/knoepfe.mjs [profil,profil]
+import { radarWelt, radarOeffnen } from "./welt.mjs";
+const [wer = "qm,chefin"] = process.argv.slice(2), B = Number(process.env.BREITE) || 1440, w = await radarWelt(), pause = (ms) => new Promise((r) => setTimeout(r, ms)); let tot = 0, ok = 0;
+const bild = (s) => s.page.evaluate(() => ({ ort: location.pathname + location.search + location.hash, kopf: ([...document.querySelectorAll("[role=dialog],dialog[open]")].at(-1) || document.querySelector("main h1,main h2,h1") || { innerText: "" }).innerText.replace(/\s+/g, " ").slice(0, 110), n: document.querySelectorAll("[role=dialog],dialog[open]").length, text: document.body.innerText.length }));
+for (const d of wer.split(",")) {
+  const s = await w.auf({ drole: d, breite: B }), knoepfe = async () => { await radarOeffnen(s); return s.page.evaluate(() => [...document.querySelectorAll("details[data-dimension=radar] li.lgn-ursache")].flatMap((li) => [...li.querySelectorAll("button,a[href]")].map((b, i) => [li.dataset.eintrag, i, li.querySelector("strong").innerText, b.innerText.replace(/\s+/g, " ").trim(), b.disabled === true]))); };
+  const liste = await knoepfe(); console.log(`== ${d} ${B} : ${liste.length} Knöpfe`);
+  for (const [id, i, was, name, aus] of liste) {
+    if (aus) { console.log("aus  ", was, "→", name); continue; }
+    await radarOeffnen(s); const el = s.page.locator(`details[data-dimension=radar] li.lgn-ursache[data-eintrag="${id}"]`).first().locator("button,a[href]").nth(i); if (!(await el.count())) { console.log("weg  ", was, "→", name); continue; }
+    const vor = await bild(s); await el.click({ timeout: 5000 }).catch((e) => console.log("KLICK", e.message.split("\n")[0])); await pause(2500); const nach = await bild(s), anders = vor.ort !== nach.ort || vor.n !== nach.n || Math.abs(vor.text - nach.text) > 3;
+    if (anders) ok += 1; else tot += 1; console.log(anders ? "ok   " : "TOT  ", was, "→", name, "→", nach.ort, "|", nach.n ? "Fenster:" : "", nach.kopf);
+  }
+  await s.ab();
+}
+console.log(`Knöpfe : ${ok} ok, ${tot} tot`); await w.zu(); process.exit(tot ? 1 : 0);
