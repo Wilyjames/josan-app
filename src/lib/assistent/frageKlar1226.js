@@ -8,10 +8,12 @@ const BEFEHL = /^(?:bitte\s+)?(?:trag|buch|setz|leg|gib(?!\s+mir\s+(?:mal\s+)?(?
 const AUFTRAG_DANACH = /[,.;]\s*(?:(?:und|bitte|dann|also)\s+)*(?:hau|mahn|erinner|schreib|schick|sag|ruf|trag|setz|sperr|hak|mach|gib|leg)\p{L}*\s+(?:den|die|das|ihn|sie|ihm|ihr|ihnen|denen|dem|der)(?!\p{L})/iu;
 const REGELN = [
   // der Anteil am Umsatz ; ein Betrag, der noch nicht berechnet ist
-  [(s) => W("umsatz\\p{L}*").test(s) && W("anteil\\p{L}*|(?:wie\\s*viel\\s+)?prozent").test(s) && !W("marge|gewinn|lohn\\p{L}*|personal\\p{L}*|material\\p{L}*|mehr|weniger|gestiegen|gesunken|kosten").test(s) && !zeit(s), (s) => `⇢wi-f8 anteil ${s}`],
+  [(s) => W("umsatz\\p{L}*").test(s) && W("anteil\\p{L}*|(?:wie\\s*viel\\s+)?prozent").test(s) && !W("marge|gewinn|lohn\\p{L}*|personal\\p{L}*|material\\p{L}*|mehr|weniger|gestiegen|gesunken|kosten").test(s), (s) => (W("kunden?|auftraggeber").test(s) ? `Umsatz je Kunde${zeit(s) || " dieses Jahr"}` : zeit(s) ? `⇢wi-f35 Umsatz je Baustelle${zeit(s)}` : `⇢wi-f8 anteil ${s}`)],
   [(s) => W("geld|summe|betrag|euro").test(s) && W(NICHT).test(s) && W("in\\s+rechnung\\s+gestellt|abgerechnet|berechnet").test(s) && !W("lohn\\p{L}*|löhne|stunden").test(s), (s) => `⇢wi-f11 betrag${zeit(s)}`],
   // was gearbeitet und noch nicht berechnet ist
   [(s) => W("gemacht|gearbeitet|geleistet|erledigt|fertig").test(s) && W(NICHT).test(s) && W("berechnet|abgerechnet|verrechnet|in\\s+rechnung\\s+gestellt|geschrieben").test(s) && !BLATT.test(s) && !W("lohn\\p{L}*|löhne|stunden").test(s), () => "Was haben wir gearbeitet und noch nicht in Rechnung gestellt?"],
+  // « Umsatz je Baustelle im November » nannte die Summe der Firma statt der Liste
+  [(s) => /(?:umsatz|gewinn|ergebnis)\s+(?:je|pro|nach)\s+(?:baustelle|projekt)n?(?!\p{L})/iu.test(s) && zeit(s) && !/jahr/iu.test(zeit(s)) && !W("gegen|vergl\\p{L}*|statt|vorjahr").test(s), (s) => `⇢wi-f35 ${/gewinn|ergebnis/iu.test(s) ? "Gewinn" : "Umsatz"} je Baustelle${zeit(s)}`],
   // ein Monat gegen den anderen
   [(s) => new RegExp(`(?:^|\\s)(?:${MON})\\s.*(?:besser|schlechter|stärker|schwächer)(?!\\p{L}).*(?:als|wie)\\s.*(?:${MON})`, "iu").test(s) && !W("wetter|stimmung|urlaub|krank\\p{L}*|auslastung").test(s), (s) => { const m = [...s.matchAll(new RegExp(MON, "giu"))].map((x) => gross(x[0])); return `Gewinn im ${m[0]} gegen ${m[1]}`; }],
   // Geld, das hereinkam

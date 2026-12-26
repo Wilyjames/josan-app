@@ -31,4 +31,6 @@ it("der Anteil am Umsatz ist gerechnet ; ein Betrag ohne Rechnung wird nicht erf
   const A = (q, d = "chefin") => frageStellen(q, { drole: d, person: { name: "Muster Büro" } }, welt());
   expect(A("Wie viel Prozent vom Umsatz macht Bahnhof Muster aus?").antwort.kopf).toMatch(/^Bahnhof Muster: 55,6 % vom Umsatz/u); expect(A("Welche Baustelle hat den größten Anteil am Umsatz?").antwort.kopf).toMatch(/^Bahnhof Muster hat den größten Anteil/u);
   expect(A("Wie viel Prozent vom Umsatz macht Bahnhof Muster aus?", "lnb").refus.code).toBe("kein_recht"); expect(JSON.stringify(A("Wie viel Geld liegt da noch rum, das wir noch nicht in Rechnung gestellt haben?").antwort)).toMatch(/Den Betrag kennt die App erst/u);
+  for (const q of ["Umsatz je Baustelle im November", "Zeig mir mal den Umsatz pro Baustelle im November", "Welchen Anteil am Umsatz hatte Gleis Beispiel im November?"]) expect(A(q, "statistiker").antwort.kopf, q).toMatch(/^November 2026: Am meisten Umsatz hat Bahnhof Muster/u); expect(A("Gewinn je Baustelle im November").antwort.kopf).toMatch(/^November 2026: Am meisten Gewinn/u);
+  expect(A("Wie viel Prozent vom Umsatz kommen eigentlich von Kunde Eins?", "statistiker").antwort.kopf).toMatch(/Umsatz hat Muster AG/u); expect(JSON.stringify(A("Umsatz je Baustelle im November", "lnb"))).not.toMatch(/€/u);
 });
