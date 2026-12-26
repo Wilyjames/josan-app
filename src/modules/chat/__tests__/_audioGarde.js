@@ -12,17 +12,8 @@ export function audioNurStoppFehler(patch) {
 
 // rev-chat (11.11) : la même règle pour DispoChatFaeden.jsx — seule passe la correction « le brouillon tapé
 // pendant l'envoi n'est plus effacé » (brouillonNachSenden, comme côté Mitarbeiter depuis le 13.09).
-// 26.12.2026 (MA-1, zwilling:vier_apps_1226) : « Weiter in » unter einer Nachricht des Baustellen-Chats und die Sache als Entwurf. Geschlossene Liste, Wort für Wort ; Schalter aus : nichts davon ist zu sehen.
-const VIER_APPS = [
-  'import { WeiterNachricht } from "../../dispoteam/komm/WeiterTeam.jsx"; import { useSacheEntwurf, zeileFuer } from "../../dispoteam/komm/weiterTeamHaken.js"; ',
-  ' useSacheEntwurf("bs:" + faden.id, txt, setTxt);',
-  ' const [gewaehlt, setGewaehlt] = useState(null);   // zwilling:vier_apps_1226 : die angetippte Nachricht zeigt « Weiter in »',
-  ' data-eintrag={zeileFuer("bs:" + faden.id, m.id)}', ' onClick={() => setGewaehlt((x) => (x === m.id ? null : m.id))}',
-  '+                    {gewaehlt === m.id && <WeiterNachricht m={m} data={data} />}\n',
-];
-const vorVierApps = (patch) => VIER_APPS.reduce((t, x) => t.replace(x, () => ""), patch);
 export function dispoNurEntwurf(patch) {
-  const zeilen = (patch ? vorDiktat("src/modules/chat/components/DispoChatFaeden.jsx", vorVierApps(String(patch))) : "").split("\n").filter((z) => /^[+-]/.test(z) && !/^(\+\+\+|---) /.test(z));
+  const zeilen = (patch ? vorDiktat("src/modules/chat/components/DispoChatFaeden.jsx", String(patch)) : "").split("\n").filter((z) => /^[+-]/.test(z) && !/^(\+\+\+|---) /.test(z));
   const weg = zeilen.filter((z) => z[0] === "-").map((z) => z.slice(1).trim()).sort();
   const neu = zeilen.filter((z) => z[0] === "+").map((z) => z.slice(1).trim()
     .replace("todayMitternacht, brouillonNachSenden,", "todayMitternacht,")
