@@ -280,7 +280,7 @@ import { useKoordination } from "../modules/koordination/hooks.js"; import { akt
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
 import { warnungenBuendeln, doppelOrte } from "../lib/cockpitWarnungen1224.js"; import { absageKommt, istTeilen } from "../lib/cockpitIst1224.js"; import IstWiePlan from "../modules/smart/IstWiePlan.jsx"; import { zweiOrteWarnung } from "../lib/planung/zweiOrte1224.js"; import { planenSmartAn } from "../modules/planenSmart/schalter.js"; import { wochenHinweiseMelden } from "../modules/planenSmart/planung/planHinweise.js"; import { UnklarGruppen, IstLuecken } from "../modules/planenSmart/planung/Luecken.jsx"; /* S6-PLANEN */ import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js"; import { assistentCtx, assistentCtxFuer } from "../lib/assistent/assistCtx.js"; import { lohnabrechnungenGruppen } from "../modules/lohn/lohnabrechnungen.js"; import { abrechnungenGruppenAn } from "../modules/lohn/abrechnungenGruppenSchalter.js"; import { lohnAbrechnungGlockeAus } from "../modules/lohn/abrechnungGlocke.js";   // P12 (train 41) : le groupement des Lohnabrechnungen, derriere lohn:abrechnungen_gruppen (AUS)
 import { zustandWort } from "../modules/material/baustelleArtikelweise.js"; import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from "../modules/material/radarWert.js"; import { bilanzBrauchtKraftstoff, bilanz04OhneBerechtigung, BILANZ04_HINWEIS } from "../lib/bilanzKraftstoff.js";   // K3-MATERIAL 11-M1/11-K3 + QCM LOS-R1 C6 (Vereinigung, K3-TRAIN-2)
-import { faul } from "../components/FaulerBildschirm.jsx"; import { SecZu } from "../modules/gemeinsam/SecFalte.jsx"; import { menueZentrale, zentraleZiel, gruppeSichtbareAnsichten } from "../modules/gemeinsam/zentralen.js"; import { zentraleVon } from "../modules/gemeinsam/zentralen.js"; import { darfPapierkorbLesen } from "../modules/papierkorb/logic.js"; import { secIkone } from "../modules/gemeinsam/SecIkone.jsx"; import LinienIcon from "../modules/gemeinsam/LinienIcon.jsx"; import { statusWort } from "../modules/gemeinsam/statusWort.js";   /* T27 : LA table statut → mot allemand ; collé ici, App.jsx reste zeilenneutral */
+import { faul } from "../components/FaulerBildschirm.jsx"; import { SecZu } from "../modules/gemeinsam/SecFalte.jsx"; import { menueZentrale, zentraleZiel, gruppeSichtbareAnsichten } from "../modules/gemeinsam/zentralen.js"; import { zentraleVon } from "../modules/gemeinsam/zentralen.js"; import { darfPapierkorbLesen } from "../modules/papierkorb/logic.js"; import { secIkone, zeichen } from "../modules/gemeinsam/SecIkone.jsx"; import LinienIcon from "../modules/gemeinsam/LinienIcon.jsx"; import { statusWort } from "../modules/gemeinsam/statusWort.js";   /* T27 : LA table statut → mot allemand ; collé ici, App.jsx reste zeilenneutral */
 import NachErstemBild from "../lib/nachErstemBild1225.jsx"; import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl, dateiEntfernen, dateiDataUrlMax, DATEI_DATA_URL_MAX } from "../lib/files.js"; import { rueckmeldung, wartetInSchlange, WARTET_TEXT } from "../lib/ehrlicheRueckmeldung.js"; import { CONF2_KEY } from "../modules/bestaetigung/repository.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — autorite unique du format */ import { PDF_ACCEPT, nurPdfPruefen } from "../lib/dokument/nurPdf.js"; import { anhangOderOhneNetz, KRANK_AU_OHNE_NETZ_TEXT, KRANK_AU_OHNE_NETZ_GLOCKE } from "../lib/files.js";   /* K1-OFFLINE 02-H3 : la Krankmeldung avec photo part aussi sans réseau */ /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
@@ -13503,7 +13503,7 @@ function Antraege({antraege:antraegeRoh,setAntraege,toast,drole,msgs,setMsgs,dat
     {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
     {darfSchreiben("abwesenheit",drole,schreibRechteAktuell())&&<Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
       sub={tt("Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis.")+" "+tt(darfEntscheiden("krank")?"Krankmeldungen gelten sofort (auch Einsatzleitung);":"Eine Krankmeldung wartet auf die Einsatzleitung oder Geschäftsführung;")+" "+tt("Urlaub gilt sofort bei Geschäftsführung, Verwaltung oder Lohnbuchhaltung — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert.")}>{/* P055-F6 : le texte dit ce qui arrive à CE profil */}
-      {!teOffen?<button className="btn-ghost" onClick={()=>setTeOffen(true)}>☎ {tt("Abwesenheit erfassen")}</button>
+      {!teOffen?<button className="btn-ghost" onClick={()=>setTeOffen(true)}>{zeichen("☎")} {tt("Abwesenheit erfassen")}</button>
       :<div className="tel-form">
         <label>{tt("Mitarbeiter")}
           <JosanWahl className="inp" value={teName} onChange={e=>setTeName(e.target.value)}>
@@ -13524,7 +13524,7 @@ function Antraege({antraege:antraegeRoh,setAntraege,toast,drole,msgs,setMsgs,dat
             value={teNotiz} onChange={e=>setTeNotiz(e.target.value)}/></label>
         <div className="tel-akt">
           <button className="btn-ghost sm" onClick={()=>setTeOffen(false)}>{tt("Abbrechen")}</button>
-          <button className="btn-dark" onClick={telErfassen}>☎ {tt("Erfassen")}</button>
+          <button className="btn-dark" onClick={telErfassen}>{zeichen("☎")} {tt("Erfassen")}</button>
         </div>
       </div>}
     </Sec>}
@@ -13554,7 +13554,7 @@ function Antraege({antraege:antraegeRoh,setAntraege,toast,drole,msgs,setMsgs,dat
                 });
                 if(!imp.anzahl)return null;
                 return(<div className="ln-panel" style={{marginTop:6}} data-anker="einsatzleiter-antr-krank-decider" data-id={a.id} data-anzahl={imp.anzahl}>
-                  <div className="fns"><b>⚠ {tt("Auswirkungen")}:</b> {imp.betroffen.map(b=>tt(b.text)).join(" · ")}</div>
+                  <div className="fns"><b>{zeichen("⚠")} {tt("Auswirkungen")}:</b> {imp.betroffen.map(b=>tt(b.text)).join(" · ")}</div>
                   {imp.vorschlaege.filter(v=>!(oeffneZiel&&v.text==="Ersatz suchen oder Team umstellen")).map((v,vi)=>(
                     <div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}
                 </div>);})()}{(a.typ==="urlaub"||a.typ==="krank")&&st!=="abgelehnt"&&st!=="storniert"&&oeffneZiel&&(a.bis||a.von||"")>=ft3Heute(ft3())&&<ErsatzSuchenLinks antrag={a} einsaetze={gemerkt(data,"antraege.ersatz",(d=data)=>allEinsaetze(d))} wochen={data&&data.weeks} oeffneZiel={oeffneZiel}/>/* A1 23.12 : la ligne mène à la Schicht, et reste après la confirmation */}
@@ -17398,7 +17398,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         </div>}
           </>);})()}
         {fuelMissing.length>0&&<div className="hint" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 12px"}}>
-          <span style={{flex:1}}>{tt("⛽ Kraftstoff für")} {fuelMissing.length} {tt("Woche(n) im Zeitraum noch nicht berechnet — bis dahin bleibt die Kraftstoff-Spalte leer und die Marge zu hoch.")}</span>
+          <span style={{flex:1}}>{zeichen("⛽")} {tt("⛽ Kraftstoff für").replace(/^⛽\s*/,"")} {fuelMissing.length} {tt("Woche(n) im Zeitraum noch nicht berechnet — bis dahin bleibt die Kraftstoff-Spalte leer und die Marge zu hoch.")}</span>
           <button className="btn-ghost sm" disabled={busyFuel} onClick={computeFuel} style={{flex:"0 0 auto"}}>{busyFuel?tt("berechne …"):tt("Jetzt berechnen")}</button></div>}
         {rowsB.length>0&&<FilterSuche label={tt("Baustelle suchen")} platzhalter={tt("Baustelle, Kunde, A-Nr. …")} wert={bstSuche} setzen={setBstSuche}/>}<div className="fin-bst-liste">{rowsB.filter(bstTrifft).map(r=>{const kastenNr=clean((data.weeks[r.wi].blocks[r.bi]||{}).rechnr||"");
           const reg=kastenNr?regByNr[kastenNr]:null;

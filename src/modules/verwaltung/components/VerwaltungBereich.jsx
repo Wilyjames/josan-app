@@ -458,7 +458,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                         <div className="kf-item-z">
                           <span>{zeichen("👤")} {d.person.name}</span>
                           <span>{zeichen("📅")} {d.stueck.gueltigBis ? `${tt("bis")} ${tag(d.stueck.gueltigBis)}` : tt("zu ergänzen")}</span>
-                          <span>🗓 {d.anzahl} · {tt("Betroffene Schichten")}</span>
+                          <span>{zeichen("🗓")} {d.anzahl} · {tt("Betroffene Schichten")}</span>
                         </div>
                         <div className="kf-item-g">
                           {tt(erneuerungText(d))} · {tt("Verantwortlich: Verwaltung")}
@@ -2016,7 +2016,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
               {meine.map((a) => (
                 <div key={a.id} className="kf-item" style={{ marginTop: 6 }}>
                   <div className="kf-item-h">
-                    <b className="kf-item-t">🏖 {tag(a.von)} – {tag(a.bis || a.von)}</b>
+                    <b className="kf-item-t">{zeichen("🏖")} {tag(a.von)} – {tag(a.bis || a.von)}</b>
                     <span className={"kf-chip " + chip(a.status)}>{statusWort(a.status)}</span>{/* T27 : `tt()` est l'identité — c'est LA table qui nomme l'état, sinon l'homme lit « in_pruefung » sur sa demande */}
                     {a.fileId
                       ? <button className="linkbtn" onClick={() => formularOeffnen(a)}>📎 {tt("Formular")}</button>
@@ -2084,7 +2084,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 const inEdit = edit === m.id; const restDanach = !inEdit || urlaubQuelleOffen || String(entwurf.jahr) !== String(k.jahr || now.getFullYear()) ? null : (() => { const a = anspruchZumSpeichern(entwurf.anspruch, entwurf.std), r = urlaubRestAnzeige({ ...k, anspruch: a == null ? "" : a, genommen: zahl(entwurf.genommen) ?? 0, uebertrag: zahl(entwurf.uebertrag) ?? 0 }, now, std, belegt); return r && !r.unbekannt ? r : null; })();   // 25.12 (A6) : der Rest, bevor man speichert
                 return (
                   <tr key={m.id} data-such-key={"urlaub:" + m.id}>
-                    <td className="b" data-lbl={tt("Mitarbeiter")}>🏖 {m.name} <BearbeitetGerade art="urlaubskonto" id={m.id} ich={inEdit} /></td>
+                    <td className="b" data-lbl={tt("Mitarbeiter")}>{zeichen("🏖")} {m.name} <BearbeitetGerade art="urlaubskonto" id={m.id} ich={inEdit} /></td>
                     {inEdit ? <>
                       {/* 04.09.2026, audit des champs (R8) — quatre largeurs
                           en px réinventées ici (60, 60, 60, 76) pour le même

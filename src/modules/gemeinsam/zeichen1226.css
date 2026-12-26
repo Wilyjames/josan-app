@@ -1,15 +1,24 @@
 /* 26.12.2026 · CSS-BUERO : ein Zeichen in der Zeile, gezeichnet statt bunt, so groß wie sein Text */
 .zeichen{display:inline-flex;align-items:center;vertical-align:-.15em;color:var(--tx-muted)}
 .kf-chip>.zeichen,.btn-ghost>.zeichen,.linkbtn>.zeichen{color:inherit}
-.antrag-ic>.sec-ic{display:inline-flex;color:#fff}
-/* Kosten & Erlöse : die Tage einer Baustelle stehen nebeneinander, nicht jeder auf einer eigenen Zeile über die ganze Breite ; die Teile einer Zahl bleiben eine volle Zeile */
+.antrag-ic:not(#_)>.sec-ic{display:inline-flex;width:auto;height:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#fff}
+/* Kosten & Erlöse, am Rechner : die Tage einer Baustelle stehen nebeneinander, nicht jeder auf einer eigenen Zeile über die ganze Breite ; die Teile einer Zahl bleiben eine volle Zeile. Am Telefon bleibt die Tabelle. */
+@media (min-width:641px){
 .shell .content .tbl.bst-days:not(#_){display:block;width:100%}
-.shell .content .tbl.bst-days:not(#_)>thead,.shell .content .tbl.bst-days:not(#_)>tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(11rem,100%),1fr))}
-.shell .content .tbl.bst-days:not(#_)>thead{grid-template-columns:1fr}
+.shell .content .tbl.bst-days:not(#_)>:is(thead,tbody){display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));column-gap:1.5rem}
 .shell .content .tbl.bst-days:not(#_) tr{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0;background:none}
-.shell .content .tbl.bst-days:not(#_) :is(th,td){display:block;width:auto;padding:.5rem .625rem}
-.shell .content .tbl.bst-days:not(#_)>tbody>tr{border:0;border-bottom:1px solid var(--linie-weich)}
-.shell .content .tbl.bst-days:not(#_)>tbody>tr>td{border:0;box-shadow:none}
+.shell .content .tbl.bst-days:not(#_) :is(th,td){display:block;width:auto;padding:.5rem 0;background:none;border:0;border-radius:0;box-shadow:none}
+.shell .content .tbl.bst-days:not(#_) tr{border:0;border-bottom:1px solid var(--linie-weich)}
+.shell .content .tbl.bst-days:not(#_):not(#_)>thead>tr>th{background:none}
 .shell .content .tbl.bst-days:not(#_)>tbody>.zt-zeile{grid-column:1/-1}.shell .content .tbl.bst-days:not(#_)>tbody>.zt-zeile>td{flex:1 1 auto;min-width:0}
+}
 .zeichen-punkt{display:inline-block;width:.5rem;height:.5rem;margin-inline-end:.25rem;border-radius:50%;vertical-align:.08em;background:var(--st-ok,#2E7D4F)}
 .zeichen-punkt[data-farbe=rot]{background:var(--st-gefahr)}.zeichen-punkt[data-farbe=orange]{background:var(--st-warn)}
+/* Dokumente : „Dokument anfordern“ schreibt etwas, also sieht es aus wie ein Knopf ; zwischen den Schichten und ihren Knöpfen steht nur noch die eine Linie der Liste */
+.shell .content .rf-personal-dok:not(#_) .kf-item .linkbtn[data-anker="verwaltung.dokument-anfordern"]{display:inline-flex;align-items:center;gap:.375rem;min-height:2.25rem;margin-top:.25rem;padding:0 .75rem;border:1px solid var(--linie);border-radius:.5rem;background:var(--flaeche);color:var(--tinte);font-size:.875rem;font-weight:600;text-decoration:none}
+@media (max-width:640px){.shell .content .rf-personal-dok:not(#_) .kf-item .linkbtn[data-anker="verwaltung.dokument-anfordern"]{min-height:2.75rem}}
+.shell .content .rf-personal-dok:not(#_) [data-anker="vorschau.verwaltung"] .kf-item>.aktionen-unten{border-top:0;padding-top:0}
+/* Kosten & Erlöse : Luft zwischen den Zahlen und der Suche, die Zahlen auf einer Höhe */
+.shell .content .co-finanzen:not(#_) .sec-b>.kpis{margin-bottom:.75rem}
+@media (min-width:641px){.shell .content .co-finanzen:not(#_) .sec-b>.kpis>.kpi{display:flex;flex-direction:column}.shell .content .co-finanzen:not(#_) .sec-b>.kpis>.kpi>.kpi-row{margin-top:auto}}
+@media (min-width:641px){.shell .content .rf-personal-dok:not(#_) [data-anker^="vorschau.verwaltung.schichten."]{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:0 1.5rem}}
