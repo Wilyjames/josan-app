@@ -1,7 +1,7 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 119 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 120 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
-  Object.freeze(["import { gebrochen } from \"../fest1225.js\"; import { ganzerAmtSatz } from \"../voll1224/auftragAmt1225.js\";   // K7 25.12 : ein ganzer neuer Auftrag erbt nicht die Person von davor\nimport { nummerKlar } from \"../voll1224/selbstKorrektur.js\";   // Z1 26.12 : « Kombi 3, nee 4 » meint Kombi 4, vor allen Lesern\n",
+  Object.freeze(["import { gebrochen } from \"../fest1225.js\"; import { zielWuenschen } from \"../../../lib/navigation/zielWunsch1226.js\"; import { ganzerAmtSatz } from \"../voll1224/auftragAmt1225.js\";   // K7 25.12 : ein ganzer neuer Auftrag erbt nicht die Person von davor\nimport { nummerKlar } from \"../voll1224/selbstKorrektur.js\";   // Z1 26.12 : « Kombi 3, nee 4 » meint Kombi 4, vor allen Lesern\n",
     ""]),
   Object.freeze(["gelerntFragt, gelerntAntwort, GELERNT_WARTET } from \"../../gedaechtnisEins1224/wily.js\"; import { GelerntHost } from \"../../gedaechtnisEins1224/GelerntHost.jsx\"; import { useWilyLernt } from \"../lernt1224/useWilyLernt.js\"; import { lerntSatz, lerntFaden, trainierenAn } from \"../lernt1224/speicher.js\"; import LerntFrage from \"../lernt1224/LerntFrage.jsx\"; import Falsch from \"../lernt1224/Falsch1225.jsx\"; import { mitGesagt, schirmMerken, schirmHolen } from \"../lernt1224/lernWorte1225.js\";   // ZWILLING-SMART-4 24.12 : « Das habe ich gelernt » sous les réponses (clé zwilling:ein_gedaechtnis_1224)\nimport { bueroBefehl, katalogBefehl, bueroLesen, mitBueroTueren, planFrage, quellenEinmal } from \"../handelnBuero.js\"; import { ressourcenWort } from \"../voll1224/ressourcenWort1225.js\"; import { fehltKnoepfe, istAngabe, istWert, neueBitteMa, wertAufKarte } from \"../fehltKnopf1225.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, dauerFrage, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
@@ -49,8 +49,10 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "J\")}</span>\n        <span className=\"ja-wer\">Josan"]),
   Object.freeze(["&& !f.nachfrage ",
     ""]),
-  Object.freeze(["onTun={(t) => (t.ziel ? typeof gehZu === \"function\" && gehZu(t.ziel) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }))} ",
+  Object.freeze(["onTun={(t) => (t.ziel ? typeof gehZu === \"function\" && gehZu(zielWuenschen(t.ziel)) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }))} ",
     ""]),
+  Object.freeze(["zielWuenschen(f.herkunft.ziel || { view: f.herkunft.ansicht })",
+    "{ view: f.herkunft.ansicht }"]),
   Object.freeze(["se.length || rest ",
     "se.length "]),
   Object.freeze(["          {rest ? <p className=\"ja-hinweis\" data-anker=\"assistent.grenze\">{rest}</p> : null}\n",

@@ -20,6 +20,7 @@
 const txt = (v) => String(v == null ? "" : v).trim();
 
 /** Les refus du geste — une phrase allemande chacun, traduite à l'écran. */
+import { zielWuenschen } from "../navigation/zielWunsch1226.js";
 export const GESTE_REFUS = Object.freeze({
   kein_geste: { code: "kein_geste", text: "Kein Schritt ausgewählt." },
   ohne_akteur: { code: "ohne_akteur", text: "Wer handelt, braucht einen Namen: ein Profil allein ist keine Person." },
@@ -56,7 +57,7 @@ export async function gesteAusfuehren(geste, { akteur = null, tueren = null, fra
 
   if (geste.art === "navigation") {
     if (!t || typeof t.gehZu !== "function") return nein(GESTE_REFUS.ohne_tuer);
-    t.gehZu(geste.ziel);
+    t.gehZu(zielWuenschen(geste.ziel));
     return { ok: true, art: "navigation", ziel: geste.ziel };
   }
 
