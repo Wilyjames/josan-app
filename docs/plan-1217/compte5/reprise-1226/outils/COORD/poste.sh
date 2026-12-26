@@ -8,10 +8,13 @@ APP=${APP:-/home/user/josan-app}; ALT=/tmp/claude-0/s/982755148180/scratchpad
 PROD=${PROD:-c2/zug66-1226}; ZUG=${ZUG:-c4/zug67-halb-1148}
 cd $APP
 git fetch -q origin "+refs/heads/reprise/plan-1217:refs/remotes/origin/reprise/plan-1217" "+refs/heads/$PROD:refs/remotes/origin/$PROD" "+refs/heads/$ZUG:refs/remotes/origin/$ZUG"
-[ -d $S/bus ]     || git worktree add -q --detach $S/bus origin/reprise/plan-1217
-[ -d $S/wt-h94 ]  || git worktree add -q --detach $S/wt-h94 origin/$PROD
-[ -d $S/wt-hotma ]|| git worktree add -q --detach $S/wt-hotma origin/$PROD
-[ -d $S/wt-zug2 ] || git worktree add -q --detach $S/wt-zug2 origin/$ZUG
+# arbre <nom> <branche> [dossiers…] : avec dossiers = arbre partiel. Le bus est toujours partiel (docs/plan-1217, 1,4 Go).
+arbre() { local n=$1 b=$2; shift 2; [ -e $S/$n/.git ] && return 0; git worktree add -q --no-checkout --detach $S/$n origin/$b
+  [ $# -gt 0 ] && git -C $S/$n sparse-checkout set "$@"; git -C $S/$n checkout -q --detach origin/$b; }
+arbre bus reprise/plan-1217 docs/plan-1217
+# PROBE=1 : arbres d'app partiels, pour vérifier le poste ; sans PROBE : complets, environ 5 Go chacun (compter 30 Go en tout)
+T=${PROBE:+scripts src supabase public}
+arbre wt-h94 $PROD $T; arbre wt-hotma $PROD $T; arbre wt-zug2 $ZUG $T
 Q=$S/bus/docs/plan-1217/compte5/reprise-1226/outils/COORD
 mkdir -p $S/prod/lots $S/nm26 $S/sbcli $S/migq $S/train/ml
 cp -n $Q/*.sh $Q/*.cjs $Q/*.mjs $Q/*.py $Q/*.tsv $S/; cp -n $Q/ketten/* $S/; cp -n $Q/prod/* $S/prod/; cp -n $Q/lots/* $S/prod/lots/; cp -n $Q/train/*.py $Q/train/*.sh $S/train/
