@@ -1,0 +1,100 @@
+g:ln_sammel	z2	Du, ich bräuchte mal alle Leistungsnachweise von Musterstadt Gbf aus der letzten Woche, aber bitte in einer einzigen PDF zum Runterladen
+g:ln_frei_weg	z2	Freigabe Nachweis Testdorf BÜ vom 21.12. zurücknehmen
+g:buero_kondition	z2	bei elif übungsberg bitte festlegen dass sie ab jetzt zwanzig bürostunden im monat hat
+g:buero_kondition_weg	z2	Beim Joris Fernbach konnsch die Regelung mit dene Bürostunde wieder rausstreiche, des gilt nemme
+g:lnmail_adresse	z2	neue mailadrese für Kunde Zwei für die nachweisse: nachweise@kunde-zwei.example
+g:lnmail_senden	z2	Mail an Kunde Eins mit den fertigen Nachweisen KW 51, Probeheim Strecke
+g:lnmail_senden	z2	Schick amoi dem Kunde Drei de fertigen Leistungsnachweise vo Übungstal Tunnel per E-Mail nüber, de vo da letzten Woch
+g:lnmail_senden	z2	Kunde Zwei wartet auf die unterschriebenen Stundenzettel von Modellingen Hbf, die vom Montag, kannst du ihm die ins Postfach legen?
+g:ln_erhalten	z2	Ach übrigens, der Dario Beispiel hat mir den Nachweis von gestern für Beispielhausen Bf grad über WhatsApp geschickt, der ist also da
+g:dk_senden	z2	Nachweis Modellingen Hbf von gestern zur Sakra, Unterschrift holen
+g:dk_senden	z2	Bitte schicken Papier von Testdorf BÜ Dienstag an Sakra, sie muss machen Unterschrift
+g:dk_senden	z2	die sakra soll noch zwei sachen unterschreiben, leg ihr den nachweis musterstadt gbf vom 21.12. vor und den von übungstal tunnel vom 22.12. auch
+g:dk_fassung	z2	Vom Leistungsnachweis Probeheim Strecke, dem vom 18. Dezember, brauchen wir eine neue Fassung, die alte soll aber stehen bleiben
+g:dk_abgelehnt	z2	Die Sakra will den Zettel von Beispielhausen Bf vom Montag so nicht unterschreiben, die Pause stimmt ihrer Meinung nach nicht
+g:dk_abgelehnt	z2	Kunde Eins lehnt Nachweis Musterstadt Gbf 17.12. ab, falsche Uhrzeit
+g:dk_abgelehnt	z2	Nu heern Se ma, dor Kunde Drei hat'n Nachweis von Testdorf BÜ vom Middwoch abgelehnt, da fehlt een Mann droff
+g:dk_archiv	z2	nachweis Übungstal Tunel vom 11.12. kan ins archiv
+g:dk_feld	z2	Trag im Nachweis Modellingen Hbf von vorgestern bei der Pause bitte 45 Minuten ein, nee halt, 30 Minuten
+g:dk_feld	z2	im leistungsnachweis testdorf bü vom achtzehnten zwölften muss das ende auf sechzehn uhr dreißig geändert werden
+g:dk_korrektur	z2	Sag dem Arvid Brachfeld, er soll seinen Nachweis von Probeheim Strecke von gestern nochmal korrigieren, da ist der Beginn verkehrt
+g:dk_korrektur	z2	Korrektur anfordern: Enno Sandmark, Nachweis Beispielhausen Bf 22.12., Pause fehlt
+g:dk_korrektur	z2	Dat Cleo Musterfeld muss dä Nachweis vun Übungstal Tunnel vum Mondach noch ens verbessere, dat Datum es nit richtig, jevv em dat ens wigger
+g:ln_phase	z2	Den Nachweis Musterstadt Gbf vom 16.12. haben wir heute auf Papier unterschrieben zurückbekommen, setz den Stand mal entsprechend
+g:ln_phase	z2	Nachweis Probeheim Strecke 15.12. Status auf versendet
+g:gr_massnahme	z2	Wer seine Maßnahme schon längst hätte erledigen sollen, kriegt jetzt bitte einen kleinen Schubs von dir, und zwar alle
+g:kosten_neu	z2	86,40 Euro Material für Testdorf BÜ eintragen
+g:kosten_neu	z2	Wir haben für die Pension Probe 312 Euro Übernachtung bezahlt, das war für die Leute in Modellingen Hbf, schreib das mal auf
+g:kosten_neu	z2	I han geschtern für dr Kaschtawaga 2 neie Scheibawischer kauft, 38 Euro 90, dätsch des bei de Ausgaba nei?
+g:kosten_neu	z2	Der Bus 6 war gestern in der Waschanlage, nimm das bitte als Ausgabe auf
+g:ln	z2	fehlende Nachweise KW 51 anmahnen
+g:ln	z2	Vom Joris Fernbach fehlt immer noch der Leistungsnachweis für Beispielhausen Bf vom Dienstag, kannst du ihn da mal dran erinnern
+g:ln	z2	Leute von Musterstadt Gbf noch nix geben Leistungsnachweis letzte Woche, du schreiben bitte sie sollen schicken
+g:ln	z2	Ey, mach ma Druck bei allen, die ihre Nachweise für Übungstal Tunnel noch nich abjejeben ham, wa
+g:ln_foto	z2	Ich hab hier ein Foto vom unterschriebenen Nachweis Testdorf BÜ vom 17.12., leg das bitte dort ab
+g:kunde_sperre	z2	Kunde Zwei sperren, keine neuen Aufträge
+g:kunde_sperre	z2	Solange Kunde Drei nicht zahlt, nehmen wir von dem nichts mehr an, stell das so ein
+g:kunde_sperre	z2	So, Kunde Eins hat alles beglichen, die Sperre kann also wieder raus und wir dürfen für den wieder arbeiten
+g:kunde_regel	z2	für kunde zwei gilt ab sofort dass mindestens acht stunden pro schicht abgerechnet werden bitte als abrechnungsregel hinterlegen
+g:kunde_neu	z2	bite neuen kunden anlgen, heist Kunde Drei
+g:ln-erwartung	z2	Ja, in Probeheim Strecke wurde am 19.12. wirklich gearbeitet, die Leistung ist erbracht, das kannst du so bestätigen
+g:ln-prio	z2	Nachweis Modellingen Hbf 21.12. ist dringend, markier den
+g:ln-zeit	z2	Übernimm für den Nachweis Musterstadt Gbf von gestern einfach die Arbeitszeiten, die im Plan stehen
+g:ln-los	z2	der nachweis vom vierzehnten zwölften hängt am projekt testdorf bü da gehört er nicht hin mach ihn vom projekt los eine andere baustelle weiß ich noch nicht
+g:ln-datei	z2	Beim Nachweis Beispielhausen Bf vom 18.12. hängt aus Versehen ein Bild vom Mittagessen dran, das muss da weg
+g:ln-um	z2	Der Nachweis vom Dario Beispiel vom Dienstag steht unter Probeheim Strecke, gehört aber eigentlich zu Übungstal Tunnel, häng den bitte um
+g:re_bezahlt	z2	2026-104 ist bezahlt, Geld kam gestern
+g:re_bezahlt	z2	Auf dem Konto sind heute 4.250 Euro von Kunde Eins eingegangen, das ist für die 2026-117
+g:re_bezahlt	z2	Horch emol, de Kunde Zwei hot die Rechnung 2026-098 am Montag iwwerwiese, 1.980 Euro, trag des mol als bezahlt oi
+g:re_bezahlt	z2	Kunde Drei hat endlich eine Rechnung gezahlt, 760 Euro sind heute gekommen, bitte verbuchen
+g:ln_woche_zu	z2	Mit den Nachweisen für die Kalenderwoche 51 sind wir durch, die Woche kannst du zumachen
+g:ln_woche_auf	z2	mach KW 50 bei den nachweisen nohcmal auf, da komt noch was nach
+g:ln_ausnahme	z2	Am 20.12. war in Modellingen Hbf niemand draußen, da brauchen wir auch keinen Leistungsnachweis zu erwarten
+g:ln_nein	z2	Elif Übungsberg, Nachweis Testdorf BÜ 23.12. zurückgeben: Unterschrift fehlt
+g:ln_nein	z2	Also das, was der Enno Sandmark da für Musterstadt Gbf am Dienstag eingereicht hat, nehm ich so nicht an, die Stunden sind viel zu hoch, gib ihm das zurück
+g:ln_nein	z2	Nachweis von Cleo Musterfeld für Probeheim Strecke Montag nicht gut, Foto kann man nix lesen, bitte zurück geben
+g:ln_nein	z2	Den eingereichten Nachweis vom Arvid Brachfeld für Übungstal Tunnel von gestern weise ich zurück
+g:ln_ja	z2	Passt, Nachweis Beispielhausen Bf 21.12. angenommen
+g:ln_ja	z2	Ich hab mir alle eingereichten Nachweise aus der KW 51 angeschaut, die sind in Ordnung, die kannst du auf einen Schlag annehmen
+g:ln_ja	z2	nimm vom Dario Beispiel den nachweis für Modellingen Hbf an und den vom Joris Fernbach für Testdorf BÜ gleich mit, beide von gestern
+g:ln_ja	z2	Dem Enno sei Nachweis vo Probeheim Strecke vom Mittwoch basst scho, den kannst o'nehma
+g:lnbereit	z2	bereite schon mal die leistungsnachweise für musterstadt gbf für nächste woche vor
+g:meldungag	z2	Wir müssen Kunde Eins offiziell Bescheid geben, dass wir heute in Testdorf BÜ zwei Stunden später anfangen, weil der Bus 5 liegen geblieben ist
+g:meldungag	z2	Behinderungsanzeige an Auftraggeber: Übungstal Tunnel, Zufahrt seit gestern versperrt
+g:meldungag	z2	In Beispielhausen Bf können unsere Leute heute nicht loslegen, weil das Gleis nicht gesperrt wurde, das soll der Auftraggeber schwarz auf weiß von uns kriegen
+g:meldungag	z2	Schreib dem Auftraggeber eine offizielle Meldung, dass wir heute wegen Glatteis eine Stunde zu spät auf der Baustelle sind
+g:monatsbericht	z2	Könntest du bitte den Monatsbericht für November fertig machen und dann auch gleich rausschicken?
+g:abschlusssim	z2	Monatsabschluss Dezember nur zur Probe rechnen
+g:abschlusssim	z2	Tu mal so, als würden wir den November zumachen, ich will bloß sehen, was rauskäme, festgeschrieben wird noch nix
+g:abschlusssim	z2	probelauf monatsabschlus oktober bite, nihct echt abschliessen
+g:kosten-zuordnen	z2	Da liegen noch lauter Kosten rum, die zu keiner Baustelle gehören, verteil die mal alle auf die richtigen
+wi-f34	z2	Was haben wir im November eigentlich umgesetzt?
+wi-f34	z2	sag mal bleibt diesen monat überhaupt was hängen
+wi-f30	z2	Wer schuldet uns gerade am meisten Geld?
+wi-f14	z2	Hat die Muster AG alles bezahlt oder steht da noch was aus?
+wi-f1	z2	Lohnt sich die Baustelle Halle Probe für uns oder zahlen wir da drauf?
+wi-f11	z2	Wie viel Arbeit haben wir schon gemacht, aber noch keine Rechnung dafür geschrieben?
+wi-f34	z2	War der November besser wie der Oktober?
+wi-f10	z2	welche rechnungen sind drüber über die frist
+wi-f30	z2	Is de Woch scho a Geld reikemma?
+unt-f10	z2	Was kosten uns die Unterkünfte im Dezember bisher?
+wi-f35	z2	Gewinn je Baustelle im November, absteigend sortiert
+wi-f35	z2	Um wie viel Prozent sind die Spritkosten von Oktober auf November gestiegen oder gefallen?
+wi-f30	z2	Wie lange braucht die Probe GmbH im Schnitt, bis sie zahlt?
+wi-f35	z2	Umsatz letzte Woche, aufgeteilt nach Kunden bitte
+wi-f35	z2	materialkosten gleis beispiel gesamt bisher
+wi-f8	z2	Welchen Anteil am Gesamtumsatz 2026 hat eigentlich die Muster AG?
+wi-f35	z2	Ich hätte gern gewusst, wofür wir im November am meisten ausgegeben haben, also Sprit, Unterkunft oder Material
+wi-f30	z2	Welcher Kunde zahlt schneller, Muster AG oder Probe GmbH?
+wi-f30	z2	Wieviel is im Oktober uffm Konto einjejangen?
+wi-f34	z2	Was ist in KW 49 nach Abzug aller Kosten übrig geblieben?
+ln-f1	z2	Welche Nachweise fehlen mir noch für letzte Woche?
+ln-f10	z2	hat max muster schon alles abgegeben
+ln-f2	z2	Gibt es Leistungsnachweise, die der Kunde nicht akzeptiert hat, und warum?
+ln-f9	z2	Auf welche Unterschriften warten wir bei Bahnhof Muster noch?
+ln-f1	z2	Welche Wochen sind bei den Nachweisen noch nicht abgeschlossen?
+ln-f1	z2	Wer schuldet mir noch Zettel?
+ln-f1	z2	Kann ich die KW 50 zumachen oder klemmt da noch was?
+ln-f4	z2	Isch für Halle Probe vom Montag dr Nachweis scho do?
+ln-f9	z2	wieviele nachweise sind noch ohne unterschrift insgesamt
+ln-f1	z2	Können wir der Probe GmbH den November schon berechnen, oder fehlen dafür noch Leistungsnachweise?
