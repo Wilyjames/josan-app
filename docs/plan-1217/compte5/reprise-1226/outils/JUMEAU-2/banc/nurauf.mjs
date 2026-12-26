@@ -1,0 +1,2 @@
+import fs from "node:fs"; const A=JSON.parse(fs.readFileSync(process.argv[2]));
+for(const p of ["chefin","master"]) for(const x of A[p].aus){const l=x.knoepfe.filter(k=>/^loesung:/.test(k.d)&&!k.zu); if(l.length&&l.every(k=>/^aufgabe-/.test(k.d.split(":")[2]||""))) console.log(p,x.wo,x.u,x.kl||"",x.haus||"",x.n,"|",x.titel,"|",x.knoepfe.filter(k=>!k.inZeile).map(k=>k.d+"="+k.t).join(" ; ").slice(0,330));}

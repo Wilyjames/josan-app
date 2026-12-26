@@ -1,0 +1,23 @@
+import fs from "node:fs";
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs";
+import { weltFaelle } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/welt-faelle.mjs";
+const S = "/tmp/claude-0/s/419036702540/scratchpad", E = process.env;
+const BES = "/home/user/josan-app/docs/plan-1217/compte3/besoins/";
+const wieProd = async (db) => { for (const f of ["concept_v2_praeferenzen_1220.sql", "concept-v2-sicht-audit-1220.sql", "concept-v2-dossier-statistik-1220.sql", "concept-v2-dossier-phasen-1220.sql", "concept-v2-dossier-mehrere-auftraege-1220.sql", "fix-v2-ja-veraltet-1220.sql", "concept-v2-pilot-passage-1220.sql"]) { try { await db.exec(fs.readFileSync(BES + f, "utf8")); } catch (e) {} } };
+const b = await bankStarten({ weltFertig: wieProd, karte: S + "/karte-prod.tsv", dist: E.DIST, bauen: false, welt: weltFaelle({}) });
+const s = await b.sitzung({ drole: "lnb", breite: 1440, planspiel: false, skala: 1 }); const p = s.page;
+const w = (ms) => p.waitForTimeout(ms).then(() => s.ruhig());
+const kl = async (sel) => { const ok = await p.evaluate((sel) => { const e = [...document.querySelectorAll(sel)].find((x) => x.getBoundingClientRect().width > 0 && !x.disabled); if (!e) return false; e.scrollIntoView({ block: "center" }); e.click(); return true; }, sel); if (ok) await w(2000); return ok; };
+const ALT = "LN anmahnen und Unterschrift", NEU = "Eingegangenen LN verarbeiten";
+const lage = async (wann) => { const r = await p.evaluate(([a, n]) => { const t = (document.querySelector('[data-anker="mein-zwilling-neu"]') || document.body).innerText; const neu = document.querySelector('[data-geste="zn-neue"], [data-anker="zn-neue"]'); return { alt: t.includes(a), neu: t.includes(n), knopf: neu && neu.getBoundingClientRect().width > 0 ? neu.innerText.trim() : null, kopf: t.split("\n").filter(Boolean).slice(1, 3).join(" ") }; }, [ALT, NEU]);
+  const db = (await b.db.query("select id, offen, inhaber from public.zwilling_fakten where id like 'netz:funktion_folge:ln_anforderung:%' order by id")).rows.map((x) => x.id.slice(-2) + (x.offen ? " ouvert" : " fermé")).join(", ");
+  console.log(`${wann} : pas fait encore affiché=${r.alt} · pas suivant affiché=${r.neu} · bouton=${r.knopf} · ${r.kopf} · base : ${db}`); };
+await s.geh("/plan"); await s.geh("/mein_zwilling"); await w(3500); await lage("avant le geste");
+await p.evaluate((t) => { const z = [...document.querySelectorAll("li")].filter((x) => x.getBoundingClientRect().width > 0 && x.innerText.includes(t)).sort((a, b) => a.innerText.length - b.innerText.length)[0]; (z.querySelector("button") || z).click(); }, ALT); await w(2500);
+await p.evaluate(() => { const k = [...document.querySelectorAll("button")].filter((x) => x.getBoundingClientRect().width > 0).find((x) => x.innerText.trim() === "Schritt öffnen"); if (k) k.click(); }); await w(2500);
+console.log("geste :", (await kl('[data-geste="abn-erledigt-weiter"]')) ? "Erledigt und weitergeben" : "ABSENT");
+const zur = await kl('[data-anker="zn.ablauf"] [data-geste="abn-zurueck"]'); console.log("« Zurück » :", zur); await lage("juste après, retour à la liste");
+for (const sek of [20, 40, 60, 120]) { await p.waitForTimeout(sek * 1000 - (sek > 20 ? [0, 20, 40, 60][[20, 40, 60, 120].indexOf(sek)] * 1000 : 0)); await lage(`à ${sek} s sans rien toucher`); }
+await s.geh("/plan"); await s.geh("/mein_zwilling"); await w(3500); await lage("après être allé ailleurs et revenu");
+await p.reload(); await w(6000); await lage("après avoir rechargé la page");
+await s.zu(); await b.zu(); process.exit(0);

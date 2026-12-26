@@ -1,0 +1,23 @@
+ok    Team · Nachricht an alle {"mitarbeiter":560}
+ok    Team · neue Gruppe {"einsatzleiter":529,"mitarbeiter":536}
+ok    Team · Nachricht in der Gruppe {"einsatzleiter":530,"mitarbeiter":531}
+ok    Team · Umfrage in der Gruppe {"einsatzleiter":520,"mitarbeiter":8}
+ok    Team · Stimme vom Telefon {"einsatzleiter":483,"mitarbeiter":1}
+ok    Team · Gruppe umbenannt {"einsatzleiter":446,"mitarbeiter":507}
+ok    Team · Nachricht zurückgezogen {"einsatzleiter":594,"mitarbeiter":594}
+ok    Team · Nachricht im Büro-Chat {"einsatzleiter":519}
+ok    Team · Anfrage an die Person {"mitarbeiter":572}
+ok    Team · Antwort der Person {"einsatzleiter":482,"mitarbeiter":502}
+ok    Zwilling · Stufe gestellt (Steuerung) {"einsatzleiter":608,"chefin":609}
+ok    Relais · Frage an eine Abteilung {"einsatzleiter":542}
+ok    Relais · Antwort zurück {"chefin":416}
+ok    Durchführung · Status der Person {"chefin":317,"einsatzleiter":636}
+ok    Personal · PSA ausgegeben {"chefin":465,"verwaltung":584}
+ok    Lohn · Arbeitsunfall im Verbandbuch {"lohn":278,"chefin":738}
+ok    Protokoll · Bautagebuch der Baustelle {"chefin":318,"einsatzleiter":700}
+ok    Tagesbericht · ein Tag geschrieben {"master":983}
+ok    Lohn · Auszahlung bestätigt (Entscheidungen) {"master":187}
+ok    Lohn · Auszahlung bestätigt (Mein Zwilling) {"lohn":952}
+ok    Kraftstoff · Beleg wechselt den Stand {"chefin":240,"kraftstoff":604}
+FEHLT Tagesbericht · Ablauf geändert {"chefin":null}
+1 FEHLEN

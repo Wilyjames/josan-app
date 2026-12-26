@@ -1,0 +1,1 @@
+import c from "./vite.config.js"; const b = typeof c === "function" ? c({ command: "serve", mode: "test" }) : c; const t = { ...b.test, exclude: ["**/node_modules/**"] }; delete t.projects; export default { ...b, test: t };

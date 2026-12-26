@@ -1,0 +1,9 @@
+import { bankStarten } from "/home/user/josan-app/scripts/planspiel-abnahme-1222/bank.mjs";
+const S="/tmp/claude-0/s/419036702540/scratchpad"; const bank=await bankStarten({karte:S+"/karte-prod.tsv",dist:process.env.DIST,bauen:false}); const q=(s)=>bank.db.query(s).then(r=>r.rows,e=>"ERR "+e.message);
+for (const B of (process.env.B||"1440,390").split(",").map(Number)) for (const rolle of (process.env.R||"einsatzleiter").split(",")) { const s=await bank.sitzung({drole:rolle,breite:B,planspiel:false}), p=s.page; p.on("pageerror",e=>console.log("FEHLER",e.message.slice(0,200)));
+ await s.geh("/"); await s.ruhig(6000); console.log(B,rolle,"start",p.url().replace(/^https?:..[^/]+/,""));
+ const oeffne=async()=>{ for (const t of ["Menü","Mehr","Alle Bereiche","Alles"]) { const l=await p.$$("button,a"); for (const e of l) { const x=((await e.innerText().catch(()=>""))||(await e.getAttribute("aria-label"))||"").trim(); if (x===t&&await e.isVisible()) { await e.click().catch(()=>{}); await p.waitForTimeout(900); return t; } } } return ""; };
+ const da=()=>p.evaluate(()=>[...document.querySelectorAll("button,a,[role=menuitem]")].filter(e=>/Durchführung/.test(e.textContent)).map(e=>[e.textContent.trim().slice(0,60),!!e.getClientRects().length,e.getAttribute("href")]));
+ console.log("sichtbar",JSON.stringify((await da()).slice(0,6))); if(!(await da()).some(x=>x[1])) { console.log("menü",await oeffne(),JSON.stringify((await da()).slice(0,6))); } await p.screenshot({path:`${S}/df-menue-${rolle}-${B}.png`});
+ await s.geh("/durchfuehrung"); await s.ruhig(8000); console.log("url",p.url().replace(/^https?:..[^/]+/,""),(await p.evaluate(()=>document.querySelector("main,#root").innerText)).slice(0,900).replace(/\n+/g," | ")); await p.screenshot({path:`${S}/df-${rolle}-${B}.png`}); await p.close().catch(()=>{}); }
+await bank.zu(); process.exit(0);

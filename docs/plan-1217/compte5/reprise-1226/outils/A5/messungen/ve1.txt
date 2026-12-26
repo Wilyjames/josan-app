@@ -1,0 +1,3 @@
+e1 · chefin · 400 kbit/s, 400 ms : Anmeldung 10.5 s · nutzbar 63.1 s (52.5 s nach dem Anmelden, 2976 KB) · in 60 s 2829 KB, in den 60 s nach « nutzbar » 2927 KB · danach verlangt 40 Dateien, 3996 KB
+  Tipps : Fahrgemeinschaft bewegt 13 ms, da 0.2 s · Unterkunft bewegt 12 ms, da 25.2 s · Projekte bewegt 4 ms, da 0.2 s
+  Neu laden : Antwort 3664 ms, nutzbar 14.9 s, 698 KB · Fehler 0
