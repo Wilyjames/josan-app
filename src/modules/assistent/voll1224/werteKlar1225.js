@@ -5,7 +5,7 @@
 //   · tagKommtMit : ein Leser hat den Satz neu geschrieben und den einen gesagten Tag vergessen oder « heute » daraus gemacht : der Tag kommt wieder hinein.
 //  Nie wird ein Tag erfunden : ohne Tag im Satz, mit zwei Tagen oder mit einem Zeitraum bleibt alles, wie es ist.
 // ============================================================
-import { nummerKlar } from "./selbstKorrektur.js";   // Z1 26.12 : « Kombi 3, nee 4 » bekam die Karte für Kombi 3
+import { waehlt } from "./waehlt1226.js"; import { nummerKlar } from "./selbstKorrektur.js";   // Z1 26.12 : « Kombi 3, nee 4 » bekam die Karte für Kombi 3
 import { euroGesagt } from "../../../lib/format.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { tagAusgesprochen } from "../../../lib/assistent/tagesFrage1225.js"; import { txt, alsMuster, namensWorte, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz, orteIm } from "../handelnBueroHilfe.js"; import { zahlwort } from "./klartextWorte.js"; import { tag as planTag } from "./planWorte.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { genannte } from "./kartenWache.js"; import { tageAusschreiben } from "./angaben1225.js";
 
 const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
@@ -76,8 +76,6 @@ const ORDNUNG = new RegExp(`(^|\\s)((?:am|ab|bis\\s+zum|zum|vom|seit\\s+dem|für
 /** Zwei Wörter, die zusammen das erste Wort einer Baustelle sind : « probe heim », « muster stadt ». */
 function ortGanz(s, welt) { const erste = new Map(orteIm(welt).map((o) => o.split(/[\s\-/]+/u)[0]).filter((x) => x && x.length >= 7).map((x) => [FLACH(x), x])); if (!erste.size) return s; let t = s; for (const m of s.matchAll(/(?=(?:^|[^\p{L}\d-])(\p{L}{3,})\s+(\p{L}{3,})(?![\p{L}\d]))/gu)) { const o = erste.get(FLACH(m[1] + m[2])); if (o) t = t.replace(`${m[1]} ${m[2]}`, o); } return t; }
 /** A4 26.12 : « von deinen drei Plänen nehmen wir den ersten » wählt einen Vorschlag, keinen Tag ; er wurde der 1. Januar. « für den dritten », « am dritten » bleiben Tage. */
-const WAEHLT = /(?:^|\s)(?:nehm\p{L}*|nimm|übernehm\p{L}*|übernimm|mach\p{L}*|setz\p{L}*|wähl\p{L}*|buch\p{L}*|gefällt|passt)(?!\p{L})/iu, VORSCHLAG = /(?:^|\s)(?:plan|pläne[n]?|vorschl[aä]g\p{L}*|varianten?|entw[uü]rf\p{L}*|lösung(?:en)?|möglichkeit(?:en)?)(?!\p{L})/iu, WAEHLT_KURZ = /^(?:ja[, ]+)?(?:nimm|wir\s+nehmen|ich\s+nehme)\s+den\s+\p{L}+[.! ]*$|(?:^|\s)den\s+(?:(?:über)?nehmen\s+wir|(?:über)?nehme\s+ich)(?!\p{L})|(?:^|\s)den\s+(?:ers|zwei|drit|letz)ten\s+(?:über)?nehmen(?!\p{L})/iu;
-const waehlt = (s) => (WAEHLT.test(s) && VORSCHLAG.test(s)) || (WAEHLT_KURZ.test(s) && !/(?:^|\s)(?:urlaub|frei|krank|termin)(?!\p{L})/iu.test(s));
 /** Die getrennten Wörter zusammen, die ausgeschriebene Ordnungszahl als Ziffer. */
 export function ganzeWoerter(s, welt = null) {
   let t = s; for (const [z, re] of GETRENNT) t = t.replace(re, (m, v) => v + z);

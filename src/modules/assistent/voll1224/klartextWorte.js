@@ -1,6 +1,6 @@
 // S2, 25.12.2026 (Prüfung von Z0 : 318 Sätze, in Berlin, in Schwaben, in Bayern, am Telefon gesagt) — DAS WORT, WIE ES GESAGT WIRD → DAS WORT, WIE ES GESCHRIEBEN WIRD.
 // Mundart, Zahlwörter (« achtaneinzgtausndzwoahundat »), Tage (« bis achten januar », « ende november 2029 ») und Wagen (« kasten zwoa », « bus sechse »). Nur für klartext1225.js : der Satz der Person bleibt auf dem Schirm, wie sie ihn sagte. PUR.
-import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { MUND_DREI } from "./klartextDrei1225.js";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { MUND_DREI } from "./klartextDrei1225.js"; import { waehlt } from "./waehlt1226.js";
 
 const MUND = [
   ["(bestell|schreib|gib|mach|hol|trag|setz|leg|kosch|kannst du)\\s+mr", "$2 mir"], ["(mit|von|bei|zu)\\s+dr", "$2 der"],
@@ -56,7 +56,7 @@ export function tageKlar(roh, jetzt, zurueck = false) {
   s = s.replace(/(vor\s*:?\s+)(\d{1,2}\.)(?=\s\p{L})/giu, "$1am $2");   // « merk vor: 28. sozialversicherung melden »
   // « vom elften bis fünfzehnten », « ab dreißigsten », « am 17. », « fängt am vierten an » : der Monat steht im anderen Datum, sonst der nächste (oder der letzte) solche Tag.
   const nenntMon = new RegExp(`(?:^|\\s)(${MONAT})(?![\\p{L}])`, "iu").exec(s), da = /(\d{2})\.(\d{2})\.(\d{4})/u.exec(s);
-  s = s.replace(/(^|[\s,(])((?:vom|von|am|ab|bis|zum|den|der)\s+(?:zum\s+)?|)(\d{1,2}\.(?!\d)|\d{1,2}t[aern]{0,2}|\p{L}{3,}(?:en|er|es|e|a|n))(?=$|[\s,.;!])/giu, (alle, v, w, t) => { const zahl = /^\d{1,2}\.$/u.test(t); if (!w && !/^\d/u.test(t)) return alle; if (zahl && !w && !/\s(?:bis|-)\s/u.test(s)) return alle; const n = ordnung(t); if (!n || n > 31) return alle; let iso;
+  s = s.replace(/(^|[\s,(])((?:vom|von|am|ab|bis|zum|den|der)\s+(?:zum\s+)?|)(\d{1,2}\.(?!\d)|\d{1,2}t[aern]{0,2}|\p{L}{3,}(?:en|er|es|e|a|n))(?=$|[\s,.;!])/giu, (alle, v, w, t) => { const zahl = /^\d{1,2}\.$/u.test(t); if (!w && !/^\d/u.test(t)) return alle; if (/^den\s/iu.test(w) && !zahl && waehlt(s)) return alle; if (zahl && !w && !/\s(?:bis|-)\s/u.test(s)) return alle; const n = ordnung(t); if (!n || n > 31) return alle; let iso;
     if (nenntMon) iso = naechst(n, monNr(nenntMon[1]), heute, zurueck); else if (da) iso = `${da[3]}-${da[2]}-${zwei(n)}`; else iso = naher(n, heute); return iso ? `${v}${w}${de(iso)}` : alle; });
   return s;
 }
