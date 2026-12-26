@@ -275,6 +275,9 @@ function pflichtenZusammen(roh) {
   return aus;
 }
 
+/** A6 26.12 — « Stunden ohne LV-Position » : le Planspiel réunit en un cas ce que la règle nomme fonction par fonction ; l'écran montrait les quatre lignes, puis une cinquième
+ *  sans projet. Le cas nomme ses positions : si la file les a toutes (ouvertes ou remises à plus tard), il n'apprend rien. Une seule lui manque : il reste. */
+const schonBenannt = (x, regel, fakten) => { const l = L(x.positionen).map(s).filter(Boolean); if (!regel || !l.length) return false; const da = new Set(fakten.filter((f) => f.regel === regel).flatMap((f) => L(f.objekte).map(s))); return l.every((n) => da.has(n)); };
 const MA = "mitarbeiter";
 export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const p = s(profil), T = teile && typeof teile === "object" ? teile : {}, ms = jetzt instanceof Date ? jetzt.getTime() : Number.isFinite(jetzt) ? jetzt : Date.parse(jetzt);
@@ -320,7 +323,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
       x = { ...x, gesten: x.auchBei[r] }; q = { profil: p, fuer: r === p ? null : r };
     }
     const e = ausFall(x, p, q, heute, zeit), [regel, ganz] = SORTE[x.sorte] || [null, false];
-    if (istLohn(regel) || x.zustaendig === "lohn") continue;   // le nombre de la paie est dans `zahlen.lohn`, jamais une ligne
+    if (istLohn(regel) || x.zustaendig === "lohn" || schonBenannt(x, regel, gezaehlt)) continue;   // le nombre de la paie est dans `zahlen.lohn`, jamais une ligne ; A6 26.12 : un résumé dont chaque position a déjà sa ligne ne fait pas une ligne de plus
     const leer = ausfaelleVon(x);
     const passt = (l) => { const von = regel ? l.filter((f) => f.regel === regel && !weg.has(f)) : []; return [...(ganz ? von : (istNachweis(regel) ? papierVorn(von, x) : von).filter((f) => gleich(f, x)).slice(0, 1)), ...(leer.size ? l.filter((f) => f.regel === "ausfall" && !weg.has(f) && leer.has(f.ids[0].toLowerCase())) : [])]; }, deckt = passt(jede);
     // remis lui-même, ou tous ses faits remis ailleurs : le cas attend avec eux ; un fait neuf garde sa ligne
@@ -344,7 +347,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   }
   const andere = istLeitung(p) && D && F && Array.isArray(F.faelle) ? L(F.faelle).filter((x) => x && x.id && x.zustand !== "geschlossen" && x.zustaendig !== "lohn" && !istLohn((SORTE[x.sorte] || [""])[0])).map((x) => ({ x, q: dranFuerFall(x, D) }))
     // chez un autre, pas pris (aucun Ablauf ni aucune Aufgabe en cours), et pas déjà dans ma liste par un de ses faits
-    .filter(({ x, q }) => q && q.profil && q.profil !== p && !q.gemessen && !jede.some((f) => { if (f.regel === "ausfall" && ausfaelleVon(x).has(f.ids[0].toLowerCase())) return true; const [r, ganz] = SORTE[x.sorte] || [null]; return r && f.regel === r && (ganz || gleich(f, x)); }))
+    .filter(({ x, q }) => q && q.profil && q.profil !== p && !q.gemessen && !schonBenannt(x, (SORTE[x.sorte] || [])[0], gezaehlt) && !jede.some((f) => { if (f.regel === "ausfall" && ausfaelleVon(x).has(f.ids[0].toLowerCase())) return true; const [r, ganz] = SORTE[x.sorte] || [null]; return r && f.regel === r && (ganz || gleich(f, x)); }))
     .map(({ x, q }) => ({ ...ausFall(x, p, q, heute, zeit), warumDu: `Zuständig ist ${nameVon(q.fuer || q.profil)}${q.fuer ? `, heute vertreten durch ${nameVon(q.profil)}` : ""}. Noch niemand hat es übernommen.`, bei: q.profil, dran: q.fuer || q.profil, ...(q.fuer ? { vertreten: q.profil } : {}) }))/* R36 : tous lisent le même profil ; la Vertretung, que seule la direction voit, s'ajoute */.filter((e) => e.dringend && !vertagtBis(e.spaeter[0])).sort(nachRang) : null;
   const da = new Set([...jede, ...vertagt].flatMap((e) => e.ids).map((i) => i.toLowerCase()));
   const gedeckt = (v) => { const id = s(v.id).toLowerCase(); return [...da].some((i) => i.startsWith(`netz:${id}#`) || i === `aufgabe_ueberfaellig:${id}` || i === `aufgabe_blockiert:${id}`); };

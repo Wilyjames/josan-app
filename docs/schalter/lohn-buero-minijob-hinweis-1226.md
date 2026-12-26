@@ -1,4 +1,4 @@
-# lohn:buero_minijob_hinweis_1226 — Minijob im Büro über der Grenze (A6, 26.12.2026)
+# `lohn:buero_minijob_hinweis_1226` — Minijob im Büro über der Grenze (A6, 26.12.2026)
 
 **Constat.** Sur le chantier, le brut d'un Minijob est plafonné et le reste va au compte d'heures. Au bureau, la somme entière est payée, sans aucun signe. Exemple : 40 h à 16 € = 640 €, au-dessus de la limite.
 

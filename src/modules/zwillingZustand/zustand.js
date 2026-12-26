@@ -266,7 +266,7 @@ export const abgleichStand = () => ABGLEICH;
  *  Il n'y est pas (droit, autre source) → elle reste. */
 export function ohneDoppelteWarnung(liste) {
   const da = new Set(liste.map((e) => String(e.id).toLowerCase()));
-  return ohneZweitenArtikel(liste.filter((e) => !e.quelleFakt || !(da.has(e.quelleFakt.toLowerCase()) || da.has(e.quelleFakt.replace(/^kompass:/, "").toLowerCase()))));
+  return ohneZweitesLos(ohneZweitenArtikel(liste.filter((e) => !e.quelleFakt || !(da.has(e.quelleFakt.toLowerCase()) || da.has(e.quelleFakt.replace(/^kompass:/, "").toLowerCase())))));
 }
 /** Z0, 24.12.2026 (JUMEAU-2 : « Artikel fast aufgebraucht » trois fois sans nom, et « Lager fast leer: 6 » pour trois articles). Le Nachbestell-Radar (assistenten.js,
  *  materialKonstate) et la règle `bestand_niedrig` disent le même article : la règle le nomme, le radar ne porte que son empreinte. La règle est dans la file → la ligne du
@@ -310,4 +310,14 @@ export function zustandErledigt(id, { offen = false } = {}) {
   ERLEDIGT.set(k, Date.now() + ERLEDIGT_MS); if (!STAND) return;
   STAND = Object.freeze({ ...STAND, fakten: ohneErledigte(STAND).fakten, roh: ohneErledigte({ fakten: STAND.roh }).fakten }); VERSION += 1;
   HOERER.forEach((f) => { try { f(); } catch { /* rien */ } });
+}
+/** A6 26.12 — LE MÊME LOS DEUX FOIS. La règle `lv_alarm` et le sens « LV-Wächter » (lvWaechterSinn1214.js) lisent les mêmes alarmes ; la Lage disait « Das bestellte Budget ist
+ *  fast verbraucht » (zuständig : Projektmanager) et, plus bas, « Fast alles ist abgerufen » (zuständig : du) pour le même Los. La règle est dans la file → la ligne du sens
+ *  s'efface, et la règle reprend ce qu'elle seule savait : les Schichten prévues qui sont touchées. Elle n'y est pas (clé éteinte, droit) → le sens reste. */
+const SINN_LOS = /^assistent:lv_waechter:los:([0-9a-f]{16}):/i, REGEL_LOS = /^lv_alarm:lv-(?:ursache|alarm|verbrauch):([^:]+:[^:]+)/i, REICHT = /(?:^| · )(betrifft \d[^·]*?)(?= · |$)/;
+export function ohneZweitesLos(liste) {
+  if (!liste.some((e) => SINN_LOS.test(String(e.id)))) return liste;
+  const los = new Map(); for (const e of liste) { const m = REGEL_LOS.exec(String(e.id)); if (m) for (const k of [m[1], m[1].toLowerCase()]) los.set(kurzHash(k), e); }
+  const satz = new Map(), rest = liste.filter((e) => { const m = SINN_LOS.exec(String(e.id)), z = m && los.get(m[1].toLowerCase()); if (!z) return true; const r = REICHT.exec(String(e.ursache || "")); if (r) satz.set(z, r[1]); return false; });
+  return satz.size ? rest.map((e) => (satz.has(e) ? { ...e, ursache: `${String(e.ursache || "").trim()} Das ${satz.get(e)}.`.trim() } : e)) : rest;
 }

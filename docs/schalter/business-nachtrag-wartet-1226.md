@@ -1,4 +1,4 @@
-# business:nachtrag_wartet_1226 — « Nachtrag ohne Antwort — beim Kunden nachfassen » (A6, 26.12.2026)
+# `business:nachtrag_wartet_1226` — « Nachtrag ohne Antwort — beim Kunden nachfassen » (A6, 26.12.2026)
 
 **Constat.** Le délai de relance d'un Nachtrag (14 jours, réglable par projet ou au Regler) ne se lisait que dans le tableau d'un projet ouvert. Ni la Geschäftsführung ni le Projektmanager n'étaient prévenus.
 
