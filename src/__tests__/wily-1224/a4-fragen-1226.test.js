@@ -24,7 +24,7 @@ it.each([
   ["chefin", "der mietvertrag von der wohnung modell bis wann können wir da eigentlich noch kündigen", "unt-f15", /./u],
   ["einsatzleiter", "mo wer hat noch kein mitfahrplatz", "fg-f2", /Montag, 21\.12\.2026/u],
   ["chefin", "was machen wir grad alles für infrago", "pro-f7", /Für InfraGo ist keine Schicht geplant/u],
-  ["chefin", "Wurde das Ende von Testdorf noch mal nach hinten geschoben?", "pro-f6", /endet am 31\.12\.2026.*Verlauf/u],
+  ["chefin", "Wurde das Ende von Testdorf noch mal nach hinten geschoben?", "koo-f7", /Ob ein Ende verschoben wurde/u],
   ["einsatzleiter", "äh wann müssen denn die autos am montag früh los also wann ist da abfahrt", "fg-f1", /Montag, 21\.12\.2026/u],
   ["chefin", "in der pension probe wer zieht denn da zum jahres ende aus oder bleiben die alle drin", "unt-f8", /Bis 31\.12\.2026/u],
   ["einsatzleiter", "der linus tann reich mit wem liegt der denn auf dem zimmer", "unt-f23", /Linus Tannreich/u],

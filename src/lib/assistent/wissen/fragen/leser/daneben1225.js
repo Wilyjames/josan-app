@@ -48,8 +48,6 @@ function vonUns(x, a) {
   const zeilen = namen.map((n) => { const s = E.filter((e) => txt(e.name) === n); return { text: `${n}, ${funktionsLabel(funktionsCode(s[0].funktion))}: ${kommt.length ? "nächste" : "letzte"} Schicht am ${datum(s[0].iso)}`, ziel: { view: "plan" } }; }), kunde = a && a.gemessen !== false && !a.rueckfrage && a.kopf ? [{ text: /kein Ansprechpartner/u.test(a.kopf) ? "Ansprechpartner des Kunden: keiner eingetragen" : `Ansprechpartner des Kunden: ${txt(a.kopf).replace(`${o}: `, "").replace(/\.$/u, "")}`, ziel: { view: "plan" } }] : [];
   return satz(namen.length ? `${o}: Von uns ${namen.length === 1 ? "ist" : "sind"} ${namen.slice(0, 3).join(", ")} als Aufsicht ${kommt.length ? "eingeteilt" : "zuletzt eingeteilt gewesen"}.` : `${o}: Von uns ist im Plan keine Aufsicht eingeteilt.${alle.length ? ` Dort eingeteilt: ${einmal(alle.slice().sort((p, q) => txt(funktionsCode(q.funktion)).localeCompare(txt(funktionsCode(p.funktion)))).map((e) => `${txt(e.name)} (${funktionsLabel(funktionsCode(e.funktion)) || "ohne Funktion"})`)).slice(0, 4).join(", ")}.` : ""}`, [...zeilen, ...kunde], { ziel: { view: "plan" }, grenze: "Verantwortlich ist hier, wer im Plan als Aufsicht steht (150, 175 oder 300). Ein eigenes Feld dafür führt die App nicht." });
 }
-/** « wurde das Ende von X nach hinten geschoben » : das Ende von heute ; ein früheres steht nur im Verlauf. */
-const verschoben = (x, a) => (a && a.gemessen !== false ? { ...a, grenze: "Ein früheres Ende führt das Projekt nicht. Wer es wann geändert hat, steht im Verlauf." } : a);
 /** « welche Baustellen enden im Januar » : hinter jedem Projekt stehen seine Baustellen, aus dem Projekt und aus dem Plan. */
 function mitBaustellen(x, a) {
   const L = x.q.projekteListe; if (!a || !L) return a; const P = liste(L.projekte).filter(lebt), S = x.weeks ? schichtenIn(x, { von: plusTage(x.heute, -91), bis: plusTage(x.heute, 60) }) : [];
@@ -134,7 +132,7 @@ const ZUSATZ = {
   "qm-f20": (x, lies) => (marke(x, "#person") && mitName(x)) || lies(x),
   "unt-f8": (x, lies) => ((marke(x, "#nachfolge") && nachfolge(x)) || (/\bEinzug\b/u.test(roh(x)) && !/ausz(u|ü)g|zieht\s+.*\baus\b/iu.test(roh(x)) ? lies({ ...x, f: { ...x.f, text: `einzug ${txt(x.f.text).replace(/auszug/giu, " ")}` } }) : lies(x))),
   "pro-f21": (x, lies) => { const a = lies(x); if (!marke(x, "#imroten") || !a || !a.kopf) return a; const B = "welche projekte sind über dem budget", b = lies({ ...x, f: { ...x.f, text: ` ${B} `, roh: B } }); return b && b.kopf && b.kopf !== a.kopf ? { ...a, zeilen: [{ text: b.kopf, ziel: { view: "projekte" } }, ...liste(a.zeilen)] } : a; },
-  "pro-f6": (x, lies) => (marke(x, "#baustellen") && /baustelle/iu.test(roh(x)) ? mitBaustellen(x, lies(x)) : marke(x, "#verschoben") ? verschoben(x, lies(x)) : lies(x)),
+  "pro-f6": (x, lies) => (marke(x, "#baustellen") && /baustelle/iu.test(roh(x)) ? mitBaustellen(x, lies(x)) : lies(x)),
   "plan-f15": (x, lies) => { const a = lies(x); if (marke(x, "#vonuns")) return vonUns(x, a); return /aufsicht|sakra/iu.test(roh(x)) ? aufsicht(x, a) : a; },
   "unt-f13": (x, lies) => { const a = lies(x); return a && a.kopf && /telefon|handy|nummer|anrufen/iu.test(roh(x)) && !/\d[\d\s/-]{5,}/u.test(`${a.kopf} ${liste(a.zeilen).map((z) => txt(z.text)).join(" ")}`) ? { ...a, kopf: `${a.kopf} Eine Telefonnummer ist nicht eingetragen.` } : a; },
   "pro-f20": (x, lies) => lvWort(x, lies(x)),
