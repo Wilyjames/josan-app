@@ -41,7 +41,7 @@ button:not(#_):where(.wid *) { font: inherit; color: inherit; box-shadow: none; 
 .wid-k:not(#_) { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--flaeche-tief); color: var(--tx-muted); font-size: .8125rem; font-weight: 700; }
 .wid-p[data-stand="da"] .wid-k:not(#_), .wid-p[data-stand="teils"] .wid-k:not(#_) { background: var(--st-ok-fl); color: var(--st-ok); }
 .wid-p[data-stand="nicht"] .wid-k:not(#_) { background: var(--st-gefahr-fl); color: var(--st-gefahr); }
-.wid-n:not(#_) { min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.wid-n:not(#_) { min-width: 0; line-height: 1.35; } .wid-n b:not(#_) { display: block; } .wid-n .wid-vor:not(#_)::before { content: " · "; } .wid-vor i:not(#_) { display: none; }
 .wid-n b:not(#_) { font-size: 1rem; font-weight: 650; color: var(--tinte); overflow-wrap: anywhere; }
 .wid-w:not(#_) { font-size: .875rem; color: var(--tx-muted); overflow-wrap: anywhere; }
 .wid-w.ist-frage:not(#_) { color: var(--st-warn); font-weight: 600; }
@@ -67,6 +67,8 @@ button:not(#_):where(.wid *) { font: inherit; color: inherit; box-shadow: none; 
 .wid-worte button:not(#_) { min-height: 2.75rem; padding: 0 .875rem; border: 1px solid var(--linie-stark); border-radius: 99px; background: transparent; font-size: .875rem; }
 .wid-worte button[aria-pressed="true"]:not(#_) { background: #1b2740; border-color: #1b2740; color: var(--nacht-elfenbein); }
 .wid-bis:not(#_) { display: flex; flex-direction: column; gap: .375rem; margin: 0 0 1rem; font-size: .875rem; font-weight: 650; color: var(--tx-body); }
+.wid-bis-ok:not(#_) { min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: .875rem; background: #1b2740; color: var(--nacht-elfenbein); font-weight: 700; font-size: .9375rem; }
+.wid-tage button[data-fort]:not(#_) { background: color-mix(in srgb, #8fa9cc 24%, var(--flaeche)); border-color: #8fa9cc; cursor: default; opacity: 1; } .wid-tage button[data-fort] span:not(#_) { font-size: .75rem; color: var(--tx-body); }
 .wid-bis .datum-feld:not(#_) { width: 100%; min-height: 2.75rem; border-radius: .875rem; font-weight: 500; }
 .wid-weg:not(#_) { width: 100%; min-height: 2.75rem; border: 1px solid var(--st-gefahr); border-radius: .875rem; background: transparent; color: var(--st-gefahr); font-weight: 650; font-size: .9375rem; }
 .wid-weg.ist-kurz:not(#_) { grid-column: 1 / -1; border-color: var(--linie-stark); }
@@ -78,11 +80,15 @@ button:not(#_):where(.wid *) { font: inherit; color: inherit; box-shadow: none; 
 .wid-u:not(#_) { flex: none; display: flex; align-items: center; gap: .75rem; margin: 0 .75rem .5rem; padding: .375rem .375rem .375rem 1rem; min-height: 3.25rem; border-radius: 1rem; background: #1b2740; color: var(--nacht-elfenbein); font-size: .9375rem; line-height: 1.35; }
 .wid-u span:not(#_) { flex: 1 1 0; min-width: 0; } .wid-u button:not(#_) { flex: none; min-height: 2.75rem; padding: 0 .875rem; border: 0; border-radius: .75rem; background: rgba(201, 165, 92, .16); color: #ecd391; font-weight: 700; }
 .wid-u[data-schlecht]:not(#_) { background: #7c2620; }
-.wid-fu:not(#_) { flex: none; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem max(.75rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--linie); background: var(--flaeche); }
+.wid-fu:not(#_) { flex: none; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem max(.75rem, env(safe-area-inset-bottom), calc(var(--unten-frei, 0px) + .5rem)); border-top: 1px solid var(--linie); background: var(--flaeche); }
 .wid-fu > span:not(#_) { min-width: 0; font-size: .875rem; line-height: 1.35; color: var(--tx-muted); }
 .wid-fu .wid-gut:not(#_) { color: var(--st-ok); font-weight: 600; }
 .wid-ok:not(#_) { min-height: 3rem; } .wid-ok:not(#_):disabled { background: var(--flaeche-tief); color: var(--tx-muted); cursor: default; }
+/* Tastatur offen (das Haus misst sie, --tastatur) : die Feuille endet über ihr, und nur der Name der Woche bleibt oben */
+:root[data-tastatur] .wid:not(#_) { bottom: var(--tastatur, 0px); }
+:root[data-tastatur] :is(.wid-fu, .wid-z, .wid-bal, .wid-m):not(#_) { display: none; }
 @media screen and (min-width: 721px) {
+  .wid-vor i:not(#_) { display: inline; font-style: normal; } .wid-bis-ok:not(#_) { align-self: flex-start; }
   .wid:not(#_) { align-items: center; padding: 1.5rem; }
   .wid-b:not(#_) { max-width: 58rem; height: min(56rem, 100%); border-radius: 1.5rem; box-shadow: 0 30px 80px rgba(8, 14, 24, .45); }
   .wid-h:not(#_) { padding: 1.125rem 1.5rem 1.25rem; } .wid-l:not(#_) { padding: 1.125rem 1.5rem 5.5rem; } .wid-fu:not(#_) { padding: .875rem 1.5rem; } .wid-u:not(#_) { margin: 0 1.5rem .75rem; }

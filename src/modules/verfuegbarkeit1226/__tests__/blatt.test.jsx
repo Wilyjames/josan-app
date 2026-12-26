@@ -4,7 +4,7 @@ import Blatt from "../Blatt.jsx";
 const W = "2026-12-28", P = [{ id: "a", name: "Alba Probe", letzte: "2026-12-22" }, { id: "b", name: "Bruno Lang", letzte: "2026-10-01" }, { id: "c", name: "Cleo Teil", letzte: "2026-12-22" }];
 const bild = (x = {}) => renderToStaticMarkup(<Blatt woche={W} setWoche={() => {}} heute="2026-12-26" personen={P} zeilen={[]} darf schreiben={vi.fn()} pruefen={vi.fn()} zu={() => {}} imDokument={false} {...x} />);
 describe("Wer ist da? : die Feuille", () => {
-  it("nicht geprüft : das Wort steht da, laut Mitarbeiterliste", () => { expect(bild().match(/nicht geprüft · laut Mitarbeiterliste/g)).toHaveLength(3); });
+  it("nicht geprüft : das Wort steht da, laut Mitarbeiterliste", () => { expect(bild().match(/nicht geprüft<i> · laut Mitarbeiterliste/g)).toHaveLength(3); });
   it("« Arbeitet nicht mehr hier » liegt offen bei wem man sich fragt, sonst hinter dem zweiten Druck", () => { const h = bild(); expect(h.match(/Arbeitet nicht mehr hier/g)).toHaveLength(1); expect(h.indexOf("Bruno Lang")).toBeLessThan(h.indexOf("Alba Probe")); });
   it("einzelne Tage zählen als « teilweise », nicht als verfügbar", () => { const h = bild({ zeilen: [{ ma_id: "c", woche: W, stand: "nicht", tage: [4, 5], grund: null }] }); expect(h).toContain("<b>0</b>verfügbar"); expect(h).toContain("<b>1</b>teilweise"); });
   it("der Mangel : die Zahl, die Funktionen ; null fehlt : ein guter Satz ; nicht gerechnet : nichts", () => {

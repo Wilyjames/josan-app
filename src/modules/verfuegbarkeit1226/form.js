@@ -32,6 +32,18 @@ export function gesteZeilen({ maId, woche, stand, tage = null, grund = null, bis
   for (let w = woche; w <= ende && aus.length < 53; w = plusTage(w, 7)) aus.push(rein({ ma_id: maId, woche: w, stand, grund, tage: w === ende ? tageDer(w).filter((t) => t <= bis).map(wochentag) : w === woche ? tage : null }));
   return aus;
 }
+/** La suite de semaines « nicht » qui part de `woche` : ce que « bis » a écrit. */
+function reihe(zeilen, maId, woche) { const r = []; for (let w = woche, z; (z = zeileVon(zeilen, maId, w)) && z.stand === "nicht" && r.length < 54; w = plusTage(w, 7)) { r.push(z); if (L(z.tage).length && w !== woche) break; } return r; }
+/** Jusqu'à quel jour la personne n'est pas là, d'après les lignes ; null : là, ou des jours isolés seulement. */
+export function bisVon(zeilen, maId, woche) {
+  const r = reihe(zeilen, maId, woche), z = r[r.length - 1]; if (!z) return null; const t = L(z.tage).map(Number).sort((a, b) => a - b);
+  if (!t.length) return plusTage(z.woche, 6); return t.every((n, i) => n === i + 1) ? plusTage(z.woche, t.length - 1) : r.length > 1 ? plusTage(z.woche, -1) : null;
+}
+/** Une nouvelle date « bis » remplace l'ancienne : les semaines que l'ancienne avait écrites plus loin s'en vont. */
+export function bisZeilen(zeilen, { maId, woche, grund = null, bis }) {
+  const neu = gesteZeilen({ maId, woche, stand: "nicht", grund, bis }), ende = neu[neu.length - 1].woche;
+  return [...neu, ...reihe(zeilen, maId, woche).filter((z) => z.woche > ende).map(leer)];
+}
 /** « Arbeitet nicht mehr hier » enlève aussi ce qui était dit pour plus tard : une ligne plus récente y mettrait fin, et la Verwaltung n'aurait pas sa tâche. */
 export const wegZeilen = (zeilen, maId, woche) => [rein({ ma_id: maId, woche, stand: "weg" }), ...L(zeilen).filter((z) => z && z.ma_id === maId && z.woche > woche).map(leer)];
 /** Les lignes posées dans la liste ; `vorher` = ce qui était là, à renvoyer tel quel pour « Rückgängig ». */
@@ -51,7 +63,7 @@ export function personLage(p, { zeilen, woche, heute }) {
   const stand = weg ? "weg" : z ? (z.stand === "nicht" && L(z.tage).length ? "teils" : z.stand) : null, start = stand || ganzFort ? null : wieLetzteWoche(zeilen, p.id, woche);
   const seit = p.letzte ? Math.floor((mitte(heute) - mitte(p.letzte)) / (7 * TAG)) : null, lange = !p.imPlan && (seit == null || seit >= WOCHEN_OHNE);
   const fragen = weg || ganzFort ? [] : [nein.length ? "selbst" : null, lange && !z ? "lange" : null].filter(Boolean);
-  return { ...p, z, stand, start, fort, ganzFort, nein, seit, lange, fragen, art: fort.length ? (L(p.krank).some((t) => fort.includes(t)) ? "krank" : "urlaub") : null, tageNicht: z && z.stand === "nicht" ? L(z.tage) : [] };
+  return { ...p, z, bis: stand === "nicht" || stand === "teils" ? bisVon(zeilen, p.id, woche) : null, stand, start, fort, ganzFort, nein, seit, lange, fragen, art: fort.length ? (L(p.krank).some((t) => fort.includes(t)) ? "krank" : "urlaub") : null, tageNicht: z && z.stand === "nicht" ? L(z.tage) : [] };
 }
 export function zaehlen(lagen) {
   const a = { da: 0, teils: 0, nicht: 0, offen: 0, fort: 0 };
