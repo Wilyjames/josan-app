@@ -1,0 +1,120 @@
+material	mat-f2	Was ist überfällig?	Drei Funkgeräte von Testdorf BÜ zurückbuchen.	nichts		Drei Funkgeräte von Testdorf BÜ zurückbuchen.
+master	sys-f4	Wer hat sich diese Woche angemeldet?	Wie viele Nutzer haben wir?	nichts		Wie viele Nutzer haben wir?
+fahrgemeinschaft	fg-f1	Wer fährt am Montag mit wem?	wieviel leute passen in kastenwagen 2	nichts		wieviel leute passen in kastenwagen 2
+chefin	wi-f34	Wie steht es um das Geld?	Eine neue Rechnung für Kunde Eins erstellen.	nichts		Eine neue Rechnung für Kunde Eins erstellen.
+master	w:schalter	Welche Schalter sind aus?	Wie viele Rechnungen sind offen (noch nicht bezahlt)?	nichts		Wie viele Rechnungen sind offen (noch nicht bezahlt)?
+lnb	ln-f1	Wie viele Nachweise fehlen diesen Monat noch?	Wen muss ich heute anrufen?	nichts		Wen muss ich heute anrufen?
+fahrgemeinschaft	fg-f1	Wann ist am Sonntag die Abfahrt nach Übungstal?	Wer hat noch kein Auto?	nichts		Wer hat noch kein Auto?
+chefin	plan-f40	Wie viele Stunden haben wir im Dezember im Vergleich zum November gearbeitet?	Welcher Kunde zahlt immer zu spät?	nichts		Welcher Kunde zahlt immer zu spät?
+teamleiter	plan-f16	Wer genau arbeitet morgen mit mir?	Welche LN fehlen von meinem Team?	nichts		Welche LN fehlen von meinem Team?
+verwaltung	pers-f5	Wie viel Urlaub hat Kira noch?	Hat Alba noch gültige Papiere, um draußen zu arbeiten?	nichts		Hat Alba noch gültige Papiere, um draußen zu arbeiten?
+kraftstoff	fuel-f20	Wie viel haben wir diesen Monat getankt?	Wer hat dieses Jahr am meisten getankt, nach Euro?	nichts		Wer hat dieses Jahr am meisten getankt, nach Euro?
+einsatzleiter	g:po_ein	Plan Oda am Mittwoch in Musterstadt ein	Wie viele Sipos brauche ich am Freitag?	nichts		Wie viele Sipos brauche ich am Freitag?
+projektmanager	g:projektneu	Leg für Kunde Zwei das Projekt Gleisbau Nord an	welche aufgaben sind bei übung drei überfällig	nichts		welche aufgaben sind bei übung drei überfällig
+chefin	plan-f40	Wie viele Stunden haben wir im Dezember im Vergleich zum November gearbeitet?	Was ist los in Musterstadt?	nichts		Was ist los in Musterstadt?
+projektmanager	pro-f3	Wie viele Stunden sind für Übung Eins schon gemacht?	Wer ist Ansprechpartner bei Kunde Zwei?	nichts		Wer ist Ansprechpartner bei Kunde Zwei?
+projektmanager	pro-f3	Wie viele Stunden sind für Übung Eins schon gemacht?	modellingen startet wann, ist kick-off schon fix	nichts		modellingen startet wann, ist kick-off schon fix
+teamleiter	plan-f16	Wer genau arbeitet morgen mit mir?	Wer schläft in welchem Hotel?	nichts		Wer schläft in welchem Hotel?
+master	sys-f4	Wer war heute angemeldet?	Wie viel Budget ist beim Projekt Übung Eins (P-9001) noch übrig?	nichts		Wie viel Budget ist beim Projekt Übung Eins (P-9001) noch übrig?
+material	mat-f9	Wie viele Absperrgitter sind da?	Welche Artikel sind unter Minimum?	nichts		Welche Artikel sind unter Minimum?
+fahrgemeinschaft	fg-f1	Wer fährt am Sonntag nach Übungstal?	Sitzen in einem Auto zu viele Leute?	nichts		Sitzen in einem Auto zu viele Leute?
+verwaltung	fz-f24	Wer hat keinen Führerschein hinterlegt?	wer wär am freitag noch frei	nichts		wer wär am freitag noch frei
+teamleiter	g:krank_eintragen	Cleo ist heute krank und nicht gekommen	Welche Bestellung muss ich freigeben?	nichts		Welche Bestellung muss ich freigeben?
+teamleiter	plan-f16	Wer genau arbeitet morgen mit mir?	Welche Aufgaben sind bei meinen Leuten offen?	nichts		Welche Aufgaben sind bei meinen Leuten offen?
+verwaltung	fz-f24	Wer hat keinen Führerschein hinterlegt?	bei wem G25 geht kaputt nächste Zeit	nichts		bei wem G25 geht kaputt nächste Zeit
+fuhrpark	fz-f1	Welche Autos sind frei?	Ist Kombi 4 gerade vergeben?	nichts		Ist Kombi 4 gerade vergeben?
+projektmanager	pro-f11	Welche Projekte laufen gerade?	Wie steht Projekt Übung Eins?	nichts		Wie steht Projekt Übung Eins?
+chefin	g:aufgabe	Leg eine Aufgabe an für Ida bis Freitag: Angebot prüfen	Termin mit Enno Sandmark am Dienstag, 29.12.2026, um 10 Uhr anlegen.	nichts		Termin mit Enno Sandmark am Dienstag, 29.12.2026, um 10 Uhr anlegen.
+lohn	plan-f40	Wie viele Nachtstunden hat Falk im November gemacht?	Schadensmeldung für Kombi 3 (XX-UE 102) anlegen: rechter Außenspiegel abgebrochen (Bereich Fuhrpark).	nichts		Schadensmeldung für Kombi 3 (XX-UE 102) anlegen: rechter Außenspiegel abgebrochen (Bereich Fuhrpark).
+statistiker	plan-f25	Welche Baustelle hatte im Oktober die meisten Stunden?	rechne ma durch was projekt drei bis jetzt gebracht hat	nichts		rechne ma durch was projekt drei bis jetzt gebracht hat
+teamleiter	plan-f51	Wann beginnt morgen meine Schicht?	Wer ist noch nicht eingecheckt?	nichts		Wer ist noch nicht eingecheckt?
+fahrgemeinschaft	fg-f1	Wer fährt am Sonntag nach Übungstal?	Wie viel Budget ist beim Projekt Übung Drei noch übrig?	nichts		Wie viel Budget ist beim Projekt Übung Drei noch übrig?
+fuhrpark	fz-f6	Wer fährt Kombi 3?	wieviel warnleuchten liegen noch im lager	nichts		wieviel warnleuchten liegen noch im lager
+lnb	ln-f1	Für welche Tage fehlen die Nachweise von {p} für Probeheim?	Bestellnummer des Kunden zum Auftrag A-9001.	nichts		Bestellnummer des Kunden zum Auftrag A-9001.
+einsatzleiter	plan-f54	Wo arbeitet Bruno übermorgen?	eener is vom dach jeflogen	nichts		eener is vom dach jeflogen
+material	mat-f11	Wer hat noch Material von uns?	Was hat Linus alles an Material?	nichts		Was hat Linus alles an Material?
+fahrgemeinschaft	fg-f1	Wer fährt am Montag mit wem?	haben alle bescheid gesagt für morgen früh	nichts		haben alle bescheid gesagt für morgen früh
+statistiker	wi-f36	Wie viele Leute waren im November krank?	Was kostet uns ein Einsatztag?	nichts		Was kostet uns ein Einsatztag?
+teamleiter	plan-f51	Wann beginnt morgen meine Schicht?	Wie viele Leute habe ich morgen?	nichts		Wie viele Leute habe ich morgen?
+lnb	ln-f1	Welche Nachweise fehlen letzte Woche für Testdorf?	Wann muss Kunde Zwei zahlen?	nichts		Wann muss Kunde Zwei zahlen?
+master	sys-f4	Wer hat sich noch nie angemeldet?	Welche Adresse hat Kunde Eins?	nichts		Welche Adresse hat Kunde Eins?
+kraftstoff	fuel-f1	Zeig mir die offene Tankanfrage von Joris	Wer bekommt noch Geld für Sprit?	nichts		Wer bekommt noch Geld für Sprit?
+lnb	ln-f7	Welche Nachweise muss ich noch prüfen?	Verrechnungspreis je Nachtstunde für 100 SI (Sicherungsposten) beim Kunden Drei.	nichts		Verrechnungspreis je Nachtstunde für 100 SI (Sicherungsposten) beim Kunden Drei.
+einsatzleiter	plan-f8	Wer ist übernächste Woche im Urlaub?	Was war anders als geplant?	nichts		Was war anders als geplant?
+unterkunft	g:uk_buchen	Bring Oda in {h} unter	Was kosten unsere Unterkünfte im Monat?	nichts		Was kosten unsere Unterkünfte im Monat?
+lohn	lohn-f17	und wer hat noch keinen Stundensatz?	Ob Rechnungen an Kunde Drei bezahlt oder noch offen sind (Bereich Rechnungen).	nichts		Ob Rechnungen an Kunde Drei bezahlt oder noch offen sind (Bereich Rechnungen).
+fuhrpark	fz-f11	Seit wann fährt {p} Bus 5?	Ist ein Auto doppelt eingeteilt?	nichts		Ist ein Auto doppelt eingeteilt?
+projektmanager	pro-f3	Wie viele Stunden sind für Übung Eins schon gemacht?	Welches Risiko hat Projekt Übung Eins?	nichts		Welches Risiko hat Projekt Übung Eins?
+chefin	plan-f40	Wie viele Stunden haben wir im Dezember gearbeitet?	Wem laufet em Januar Nachweis ab, SiPo oder G25	nichts		Wem laufet em Januar Nachweis ab, SiPo oder G25
+fahrgemeinschaft	fg-f1	Wer fährt am Sonntag nach Übungstal?	Wer fährt mit Cleo Musterfeld?	nichts		Wer fährt mit Cleo Musterfeld?
+qm	qm-f12	Wer ist für die älteste offene Abweichung zuständig?	Wer hat keine gültige Tauglichkeit?	nichts		Wer hat keine gültige Tauglichkeit?
+chefin	g:aufgabe	Leg eine Aufgabe an für Ida: Angebot prüfen	Welche Wochen sind ohne Rechnungsfreigabe?	nichts		Welche Wochen sind ohne Rechnungsfreigabe?
+lohn	lohn-f17	und wer hat noch keinen Stundensatz?	Wie viele Feiertagsstunden fallen im Dezember an?	nichts		Wie viele Feiertagsstunden fallen im Dezember an?
+master	w:schalter	Wie viele Schalter sind an?	Kunde sagt Rechnung ist zu hoch, welche Betrag steht bei A-9002	nichts		Kunde sagt Rechnung ist zu hoch, welche Betrag steht bei A-9002
+lnb	ln-f1	Welche Nachweise fehlen letzte Woche?	was is geld reingekommen seit montag	nichts		was is geld reingekommen seit montag
+fuhrpark	g:termin	Bring Kombi 4 am Montag in die Werkstatt	Welche Fahrten weichen vom Plan ab?	nichts		Welche Fahrten weichen vom Plan ab?
+chefin	pers-f32	Wie oft war {p} diesen Monat krank?	Welche Fahrzeuge haben bald TÜV?	nichts		Welche Fahrzeuge haben bald TÜV?
+kraftstoff	fuel-f20	Wie viel haben wir diesen Monat getankt?	Was haben wir letzte Woche für Sprit ausgegeben?	nichts		Was haben wir letzte Woche für Sprit ausgegeben?
+fahrgemeinschaft	fg-f1	Wann ist am Sonntag die Abfahrt nach Übungstal?	Welche Autos sind morgen frei?	nichts		Welche Autos sind morgen frei?
+material	mat-f9	Wie viele Warnleuchten sind da?	Wie viele Warnwesten haben wir?	nichts		Wie viele Warnwesten haben wir?
+lnb	ln-f11	Wie viele Nachweise sind diesen Monat schon da?	welche ln sind noch nicht unterschrieben	nichts		welche ln sind noch nicht unterschrieben
+statistiker	wi-f36	Wie viele Leute waren im November krank?	Krankenquote aller Mitarbeiter vom 01.01. bis 24.12.2026 in Prozent.	nichts		Krankenquote aller Mitarbeiter vom 01.01. bis 24.12.2026 in Prozent.
+projektmanager	g:projektneu	Leg ein Projekt für Kunde Zwei an	Welche Projekte starten im Januar?	nichts		Welche Projekte starten im Januar?
+teamleiter	g:praesenz	Cleo ist nicht gekommen	Wann fangen wir morgen an?	nichts		Wann fangen wir morgen an?
+qm	qm-f2	Welche Maßnahmen sind überfällig?	Wie viele Abweichungen sind geschlossen?	nichts		Wie viele Abweichungen sind geschlossen?
+chefin	-	Welche Verträge laufen aus?	Wie viele Schichten haben wir im Dezember für Kunde Eins?	nichts		Wie viele Schichten haben wir im Dezember für Kunde Eins?
+unterkunft	unt-f2	Wo ist noch was frei?	Welche Unterkunft endet im Januar?	nichts		Welche Unterkunft endet im Januar?
+kraftstoff	fuel-f20	Wie viel wurde im Dezember zusammen getankt?	Welche Tankanfrage ist noch offen?	nichts		Welche Tankanfrage ist noch offen?
+fahrgemeinschaft	fg-f1	Wann ist am Sonntag die Abfahrt nach Übungstal?	Wer muss heute noch antworten?	nichts		Wer muss heute noch antworten?
+projektmanager	pro-f6	Welches laufende Projekt endet zuerst?	Welches Budget ist fast verbraucht?	nichts		Welches Budget ist fast verbraucht?
+einsatzleiter	g:krank_eintragen	Trag Bruno für Dienstag krank ein	Arbeitet Cleo Musterfeld am Sonntag (27.12.2026) oder nicht?	nichts		Arbeitet Cleo Musterfeld am Sonntag (27.12.2026) oder nicht?
+projektmanager	pro-f11	Welche Projekte laufen gerade?	Was ist im Januar fällig?	nichts		Was ist im Januar fällig?
+lohn	lohn-f2	Was fehlt noch für den Dezember?	Welche Schichten sind nicht bestätigt?	nichts		Welche Schichten sind nicht bestätigt?
+projektmanager	pro-f3	Wie viele Stunden sind für Übung Eins schon gemacht?	Welche Betra gilt für Musterstadt Gbf?	nichts		Welche Betra gilt für Musterstadt Gbf?
+material	mat-f4	Wer hat das Rottenwarngerät?	Welche Prüfung läuft bald ab?	nichts		Welche Prüfung läuft bald ab?
+qm	qm-f3	Auf welcher Baustelle war die offene Abweichung?	sicherungsplan beispielhausen, welche version gilt	nichts		sicherungsplan beispielhausen, welche version gilt
+qm	qm-f3	Auf welcher Baustelle war die offene Abweichung?	Wer hat keinen gültigen Ersthelfer?	nichts		Wer hat keinen gültigen Ersthelfer?
+material	mat-f12	Wo sind alle Absperrgitter?	Wie viele Funkgeräte sind im Lager?	nichts		Wie viele Funkgeräte sind im Lager?
+verwaltung	pers-f1	Bei wem läuft zuerst ein Schein ab?	Welche Dokumente fehlen bei Cleo Musterfeld?	nichts		Welche Dokumente fehlen bei Cleo Musterfeld?
+statistiker	plan-f25	Welche Baustelle hatte im November die meisten Stunden?	Wie viele Schichten hatten wir im dritten Quartal?	nichts		Wie viele Schichten hatten wir im dritten Quartal?
+einsatzleiter	plan-f70	Wer hat am Dienstag Nachtschicht?	Was fehlt uns noch für Montag?	nichts		Was fehlt uns noch für Montag?
+qm	qm-f1	Welche offene Abweichung ist die älteste?	Welche Dokumente laufen bald ab?	nichts		Welche Dokumente laufen bald ab?
+kraftstoff	fuel-f20	Wie viel wurde im Dezember zusammen getankt?	Welche Belege warten noch auf meine Prüfung?	nichts		Welche Belege warten noch auf meine Prüfung?
+chefin	pers-f32	Wer war diesen Monat am häufigsten krank?	Haben wir im Dezember Gewinn gemacht?	nichts		Haben wir im Dezember Gewinn gemacht?
+kraftstoff	fuel-f20	Wer hat im Dezember getankt?	Welches Auto verbraucht am meisten?	nichts		Welches Auto verbraucht am meisten?
+fahrgemeinschaft	fg-f1	Wer fährt am Sonntag nach Übungstal?	Wer hat am Montag keinen Fahrer?	nichts		Wer hat am Montag keinen Fahrer?
+chefin	pers-f32	Wie oft war {p} diesen Monat krank?	Haben alle ihren Lohnzettel bekommen?	nichts		Haben alle ihren Lohnzettel bekommen?
+verwaltung	pers-f35	Welche Unterlagen fehlen bei Gesa?	Wer darf bei uns alles als Sicherungsaufsicht arbeiten?	nichts		Wer darf bei uns alles als Sicherungsaufsicht arbeiten?
+projektmanager	pro-f3	Wie viele Stunden sind für Übung Eins schon gemacht?	Wie viele Stunden sind bei Übung Eins schon weg?	nichts		Wie viele Stunden sind bei Übung Eins schon weg?
+teamleiter	material-anfragen	Ich brauche ein neues Rottenwarngerät	Welche Telefonnummer steht bei mir?	nichts		Welche Telefonnummer steht bei mir?
+material	mat-f14	Seit wann hat {p} das Rottenwarngerät?	tu dr cleo ihrn urlaub genehmiga	nichts		tu dr cleo ihrn urlaub genehmiga
+lohn	lohn-f31	Wer bekommt am wenigsten die Stunde?	Wer hat noch keine Ist-Zeiten für letzte Woche?	nichts		Wer hat noch keine Ist-Zeiten für letzte Woche?
+master	sys-f4	Wer hat sich diese Woche angemeldet?	mach ma 20 handlampen klar beim lieferanten	nichts		mach ma 20 handlampen klar beim lieferanten
+teamleiter	plan-f16	Wer ist heute bei mir?	hat kunde eins eigentlich bezahlt für unsre schinderei	nichts		hat kunde eins eigentlich bezahlt für unsre schinderei
+fahrgemeinschaft	fg-f1	Wer fährt morgen mit wem?	Wer fährt am Montag nach Probeheim?	nichts		Wer fährt am Montag nach Probeheim?
+kraftstoff	fuel-f1	Welche Tankanfragen sind offen?	Wie viel haben wir letzte Woche ausgegeben?	nichts		Wie viel haben wir letzte Woche ausgegeben?
+lohn	lohn-f31	Was verdient Joris die Stunde?	Wie viele Wochenstunden hat Enno Sandmark im Vertrag?	nichts		Wie viele Wochenstunden hat Enno Sandmark im Vertrag?
+kraftstoff	fuel-f1	Welche Tankanfragen sind offen?	Welche Tankanfrage wartet am längsten?	nichts		Welche Tankanfrage wartet am längsten?
+lnb	ln-f2	Warum wurden die Leistungsnachweise abgelehnt?	Welche Scans sind nicht zugeordnet?	nichts		Welche Scans sind nicht zugeordnet?
+unterkunft	unt-f2	Sind in Haus Übungsblick noch Betten frei?	Welche Buchungen haben keine Schicht?	nichts		Welche Buchungen haben keine Schicht?
+master	sys-f3	welche Rechte hat der Fuhrpark?	Steht irgendwo noch ein Auto ohne TÜV rum?	nichts		Steht irgendwo noch ein Auto ohne TÜV rum?
+fahrgemeinschaft	fg-f1	Wer fährt morgen mit wem?	Welche Fahrer haben keinen Führerschein?	nichts		Welche Fahrer haben keinen Führerschein?
+projektmanager	pro-f6	Welches laufende Projekt endet zuerst?	Haben wir genug Leute für Projekt Übung Eins?	nichts		Haben wir genug Leute für Projekt Übung Eins?
+verwaltung	pers-f5	Wie viel Urlaub hat Kira noch?	Seit wann ist Bruno eigentlich bei uns?	nichts		Seit wann ist Bruno eigentlich bei uns?
+fuhrpark	fz-f3	Welches Auto braucht als nächstes TÜV?	Trag mir ma Urlaub ein, 11. bis 15. Januar	nichts		Trag mir ma Urlaub ein, 11. bis 15. Januar
+projektmanager	pro-f3	Wie viele Stunden sind für Übung Eins schon gemacht?	Wie viele Stunden sind für Projekt Übung Eins noch übrig?	nichts		Wie viele Stunden sind für Projekt Übung Eins noch übrig?
+qm	qm-f15	Was wurde letzte Woche geprüft?	Durchschnittliche Dauer in Tagen vom Erfassen bis zum Beheben eines Mangels im Jahr 2026.	nichts		Durchschnittliche Dauer in Tagen vom Erfassen bis zum Beheben eines Mangels im Jahr 2026.
+kraftstoff	fuel-f20	Wie viel wurde im Dezember zusammen getankt?	Gefahrene Kilometer von Kombi 3 (XX-UE 102) seit seinem letzten Tankbeleg.	nichts		Gefahrene Kilometer von Kombi 3 (XX-UE 102) seit seinem letzten Tankbeleg.
+statistiker	plan-f25	Welche Baustelle hatte im November die meisten Stunden?	pdf quartalsbericht q4 bitte, umsatz kosten stunden reicht	nichts		pdf quartalsbericht q4 bitte, umsatz kosten stunden reicht
+fahrgemeinschaft	fg-f2	Wer hat am Dienstag keine Mitfahrt?	sind noch warnleuchten im lager, sonst bestell ma zehn	nichts		sind noch warnleuchten im lager, sonst bestell ma zehn
+lohn	g:vorschuss-neu	Gib Enno 100 Euro Vorschuss	Mitarbeiter mit über sechs Wochen (42 Kalendertagen) durchgehender Krankheit.	nichts		Mitarbeiter mit über sechs Wochen (42 Kalendertagen) durchgehender Krankheit.
+lnb	ln-f1	Welche Nachweise fehlen diese Woche?	Wer hat Musterstadt Gbf geprüft?	nichts		Wer hat Musterstadt Gbf geprüft?
+lnb	ln-f4	Ist der Nachweis von Musterstadt vom Dienstag da?	Wie viele LN muss ich noch prüfen?	nichts		Wie viele LN muss ich noch prüfen?
+master	w:schalter	Wie viele Schalter sind an?	Was haben wir im dritten Quartal umgesetzt?	nichts		Was haben wir im dritten Quartal umgesetzt?
+material	mat-f2	Was ist überfällig?	Wer hat seine Handlampe noch nicht zurückgegeben?	nichts		Wer hat seine Handlampe noch nicht zurückgegeben?
+projektmanager	g:projektneu	Leg ein Projekt für Kunde Zwei an	Wer arbeitet an Projekt Übung Eins?	nichts		Wer arbeitet an Projekt Übung Eins?
+master	sys-f4	Wer hat sich noch nie angemeldet?	Wie viel haben wir in diesem Monat (Dezember 2026) für Kraftstoff ausgegeben?	nichts		Wie viel haben wir in diesem Monat (Dezember 2026) für Kraftstoff ausgegeben?
+projektmanager	g:projektneu	Leg ein Projekt für Kunde Zwei an	Wie viele Stunden haben wir im November für Fwd gearbeitet?	nichts		Wie viele Stunden haben wir im November für Fwd gearbeitet?
+lnb	ln-f4	Ist der Nachweis von Musterstadt vom Montag da?	Leg einen neuen Kunden an, Kunde Vier, Musterallee 3 in Beispielhausen.	nichts		Leg einen neuen Kunden an, Kunde Vier, Musterallee 3 in Beispielhausen.
+verwaltung	g:urlaub_eintragen	Trag Linus Urlaub ein vom 11. bis 15. Januar	linus wie oft krank dies jahr	nichts		linus wie oft krank dies jahr
+fahrgemeinschaft	fg-f1	Wer fährt morgen mit wem?	Welche Fahrt hat keinen Fahrer?	nichts		Welche Fahrt hat keinen Fahrer?
