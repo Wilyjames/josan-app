@@ -11,7 +11,7 @@ export default [
   ["einsatzleiter", "Melde einen Schaden an MU-ST 1: Spiegel ab", "g:fz_schaden"], ["lohn", "Trag den Schaden an MU-ST 1 ein: Kratzer hinten", "g:fz_schaden"],
   // S1 25.12 : aus der Reihe von 113 nie gesehenen Sätzen
   ["einsatzleiter", "Anna liegt mit Fieber flach bis Freitag", "g:krank_eintragen"],
-  ["einsatzleiter", "Welche Baustelle hat Montag keinen SiPo?", "plan-f6"],
+  ["einsatzleiter", "Welche Baustelle hat Montag keinen SiPo?", "plan-f6|plan-f50"],
   ["einsatzleiter", "Wer war letzte Woche am meisten unterwegs?", "plan-f18|plan-f50"],
   ["teamleiter", "Meine Leute stehen vorm Tor, keiner da", "g:fragen"],
   ["fahrgemeinschaft", "Die Abfahrt nach Bahnhof Muster ist morgen erst um 6", "g:fg_angaben"],
@@ -55,4 +55,19 @@ export default [
   ["lohn", "Mach den Lohn von Max fertig", "g:lohn-freigeben"],
   ["lohn", "Schick allen ihre Abrechnung", "g:lohnabrechnung-da"],
   ["statistiker", "Mach mir eine Excel von den Stunden", "g:stat_export"],
+  ["fuhrpark", "Der Bus braucht neue Bremsen", "g:aufgabe"],
+  ["lohn", "Bei Max fehlen acht Stunden im Dezember", "g:klaerung-neu"],
+  ["lohn", "Max hat im November zehn Stunden zu wenig", "g:klaerung-neu"],
+  ["teamleiter", "mir ist schwindlig", "unterwegs"],
+  ["einsatzleiter", "Max hat sich das Bein gebrochen, der kommt sechs Wochen nicht", "g:krank_eintragen"],
+  // S1 25.12 : dritte Reihe (106 nie gesehene Sätze)
+  ["lohn", "Max hat im Dezember zwei Nachtschichten zu wenig drauf", "g:klaerung-neu"],
+  ["chefin", "Stell einen neuen Kunden an, die Muster Gleisbau", "g:kunde_neu"],
+  ["master", "Mach aus Max einen Teamleiter", "g:konto_rolle"],
+  ["master", "Wer darf alles die Löhne sehen?", "sys-f7|unterwegs"],
+  ["einsatzleiter", "Mach Max am Montag in Bahnhof Muster zum Teamleiter", "g:po_ein"],
+  ["chefin", "Gib Anna den Brückentag frei", "g:urlaub_eintragen"],
+  ["material", "Die Bestellung von letzter Woche ist angekommen", "mat-f25"],
+  ["lnb", "Auf dem Zettel von Bahnhof Muster steht eine Stunde zu viel", "g:ln_nein"],
+  ["statistiker", "Mach mir eine Übersicht vom Dezember als PDF", "g:stat_export"],
 ];

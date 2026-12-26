@@ -185,7 +185,7 @@ describe("concept 6.7 · heures distinctes sans effacer le travail de chaque ser
 // ============================================================
 describe("clé concept:v2_chiffres_1219 AUS : app identique à l'octet, moteurs purs", () => {
   const NEU = ["achsen62.js", "tafel64.js", "distinkt67.js", "chiffresSchalter.js"];
-  const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? alle(p) : [p]; });
+  const alle = (d) => readdirSync(d).filter((n) => !n.startsWith(".")).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? alle(p) : [p]; });   // 25.12. : un fichier provisoire d’un autre essai (.basis_…) peut disparaître entre la liste et la lecture
   it("la clé est AUS par défaut (aucune carte) et sa fiche existe avec « Profil » et « Empfehlung: an »", () => {
     expect(V2_CHIFFRES).toBe("concept:v2_chiffres_1219");
     expect(v2ChiffresAn()).toBe(false);

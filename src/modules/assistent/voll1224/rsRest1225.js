@@ -50,7 +50,7 @@ async function archivLesen(o) {
 const TANK = /tankbeleg|tankquittung|beleg/iu;
 export const restGesten = (H, KF, MT) => { const alles = /./u, G = (id, titel, basis, passt, lesen) => ({ id, titel, ...basis, re: alles, passt: (s, w, k) => s.length < 300 && !FRAGE.test(s) && passt(s, w, k), lesen }); return Object.freeze([
   G("rr_vorschlag", "Vorschlag des Materials", { ...MT, ansichten: ["material"] }, (s, w, k) => /vorschl[aä]g/iu.test(s) && (NEIN.test(s) || JA.test(rein(s))) && ((!!k && k.drole === "material") || /material|nachbestell|zurückhol/iu.test(s) || H.artikel(s, w).length > 0), (o) => vorschlagLesen(o, H)),
-  G("rr_beleg_weg", "Tankbeleg löschen", { ...KF, auftrag: "aufgabe-zuweisen" }, (s, w, k) => /^(?:bitte\s+)?(?:lösch|entfern)\p{L}*\s/iu.test(s) && TANK.test(s) && !/gelöscht/iu.test(s) && (/tank/iu.test(s) || (!!k && k.drole === "kraftstoff")), belegWegLesen),
+  G("rr_beleg_weg", "Tankbeleg löschen", { ...KF, auftrag: "aufgabe-zuweisen" }, (s, w, k) => /^(?:bitte\s+)?(?:lösch|entfern)\p{L}*\s/iu.test(s) && TANK.test(s) && !/(?:^|\s)aufgaben?(?!\p{L})/iu.test(s) && !/gelöscht/iu.test(s) && (/tank/iu.test(s) || (!!k && k.drole === "kraftstoff")), belegWegLesen),
   G("rr_archiv", "Woche archivieren", { ...KF, auftrag: "aufgabe-zuweisen" }, (s, w, k) => /archivier/iu.test(s) && /(?:^|\s)(?:kw|wochen?)(?!\p{L})/iu.test(s) && (/kraftstoff|tank|sprit/iu.test(s) || (!!k && k.drole === "kraftstoff")), archivLesen),
 ]); };
 

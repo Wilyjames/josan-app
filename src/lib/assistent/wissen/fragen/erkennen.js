@@ -122,6 +122,14 @@ export function nameFinden(worte, liste, { teil = true, sicher = null } = {}) {
   return null;
 }
 
+/** Z1 25.12 : « Kombi 9 » gibt es nicht, und die Antwort nannte still Kombi 3, den einzigen mit demselben Wort. Hier kommt der gesagte Name zurück, den kein Fahrzeug trägt. Eine Zahl mit einer Einheit (« Kombi 4 Tage ») ist keine Nummer. */
+const FZ_ART = "kastenwagen|kleinwagen|kombi|bus|transporter|sprinter|pritsche|bulli|caddy|lkw|pkw", FZ_NR = new RegExp(`(?:^|[^\\p{L}])(${FZ_ART})\\s*(\\d{1,3})(?![\\d.,:/%])(?!\\s*(?:tage?n?|wochen?|monate?n?|stunden|std|uhr|km|kilometer|liter|l|euro|€|leute|personen|mann|mal|sitze|plätze|fahrten|übergaben)(?!\\p{L}))`, "giu");
+export function fremdeNummer(text, fahrzeuge) {
+  const namen = (fahrzeuge || []).map((n) => flach(n)), l = [...String(text || "").matchAll(FZ_NR)]; if (!namen.length || !l.length) return "";
+  const kennt = (m) => namen.some((n) => new RegExp(`(?:^|[^a-z0-9])${m[1].toLowerCase()} ?0*${+m[2]}(?![0-9])`).test(n) || new RegExp(`[a-z]{1,2} ?${m[2]}[eh]?$`).test(n));
+  return l.some(kennt) ? "" : `${l.at(-1)[1].replace(/^./u, (c) => c.toUpperCase())} ${l.at(-1)[2]}`;
+}
+
 // ------------------------------------------------------------ le temps
 const RE = {
   naechste: /\b(nachste[nrs]? woche|kommende[nr]? woche|semaine prochaine|next week|gelecek hafta|onumuzdeki hafta|przyszl\w+ tygodni\w*|nastepn\w+ tygodni\w*|saptamana viitoare)\b/,
@@ -209,7 +217,7 @@ export function zeitLesen(text, jetzt) {
   else if (RE.gestern.test(n)) setzeTag(berlinTagPlus(heute, -1));
   else if (relativesDatum(text, jetzt)) setzeTag(relativesDatum(text, jetzt));
   else if (/\bquartal|\bhalbjahr/.test(n)) {   // « im letzten Quartal » wurde diese Woche, ohne ein Wort (24.12.)
-    const M = +heute.slice(5, 7), halb = /\bhalbjahr/.test(n), genannt = +(/\b(20[2-3]\d)\b/.exec(n) || [])[1] || 0, spaeter = !genannt && /\b(?:1|erste[ns]?|zweite[ns]?|2) (?:quartal|halbjahr)/.test(n) && /\b(?:lauft|laufen|auslauf\w*|ablauf\w*|endet|enden|gekundigt|kundig\w*|fallig\w*|ansteh\w*|steht an|stehen an|geplant\w*|kommt|kommen|beginnt|beginnen|brauchen|frei|ende (?:im|in))\b/.test(n) && !/\b(?:war|waren|hatten|wurde|wurden|gelaufen|lief|liefen)\b/.test(n), J = genannt || +heute.slice(0, 4) + (spaeter && (/\b(?:1|erste[ns]?) /.test(n) ? 1 : 2) * (halb ? 6 : 3) < M ? 1 : 0), l = halb ? 6 : 3, wort = (/(\w+) (?:quartal|halbjahr)/.exec(n) || [])[1] || "", nr = { ersten: 1, erstes: 1, zweiten: 2, zweites: 2, dritten: 3, drittes: 3, vierten: 4, viertes: 4 }[wort] || (/^[1-4]$/.test(wort) ? +wort : 0) || Math.ceil(M / l) + (/letzt|vorig|vergangen/.test(wort) ? -1 : /nachst|kommend/.test(wort) ? 1 : 0), tag1 = (q) => new Date(Date.UTC(J, (q - 1) * l, 1, 12)), von = tag1(nr), bis = new Date(tag1(nr + 1) - 864e5);
+    const M = +heute.slice(5, 7), halb = /\bhalbjahr/.test(n), genannt = +(/\b(20[2-3]\d)\b/.exec(n) || [])[1] || 0, spaeter = !genannt && /\b(?:1|erste[ns]?|zweite[ns]?|2) (?:quartal|halbjahr)/.test(n) && /\b(?:lauft|laufen|auslauf\w*|ablauf\w*|endet|enden|gekundigt|kundig\w*|fallig\w*|ansteh\w*|steht an|stehen an|geplant\w*|kommt|kommen|beginnt|beginnen|brauchen|frei|ende (?:im|in))\b/.test(n) && !/\b(?:war|waren|hatten|wurde|wurden|gelaufen|lief|liefen)\b/.test(n), J = genannt || +heute.slice(0, 4) + (spaeter && (/\b(?:1|erste[ns]?) /.test(n) ? 1 : 2) * (halb ? 6 : 3) < M ? 1 : 0), l = halb ? 6 : 3, wort = (/(\w+)\.? ?(?:quartal|halbjahr)/.exec(n) || [])[1] || "", nr = { ersten: 1, erstes: 1, zweiten: 2, zweites: 2, dritten: 3, drittes: 3, vierten: 4, viertes: 4 }[wort] || (/^[1-4]$/.test(wort) ? +wort : 0) || Math.ceil(M / l) + (/letzt|vorig|vergangen/.test(wort) ? -1 : /nachst|kommend/.test(wort) ? 1 : 0), tag1 = (q) => new Date(Date.UTC(J, (q - 1) * l, 1, 12)), von = tag1(nr), bis = new Date(tag1(nr + 1) - 864e5);
     setzeSpanne(von.toISOString().slice(0, 10), Math.round((bis - von) / 864e5) + 1, `${(nr - 1 + 12 / l) % (12 / l) + 1}. ${halb ? "Halbjahr" : "Quartal"} ${von.getUTCFullYear()}`);
   }
   else if (Number.isInteger(g.wochentag)) {

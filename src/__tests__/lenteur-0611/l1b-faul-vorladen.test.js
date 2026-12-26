@@ -8,10 +8,10 @@
 //  écrites au build (scripts/lib/faul-karte.mjs).
 //  Navigateur : scripts/lenteur/faul-offline.mjs, scripts/lenteur/sonde-coupure.mjs.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { FAUL_ZIELE, faulUrls, faulVorladen, _faulVorladenVergessen, VERZOEGERUNG_MS } from "../../lib/faulVorladen.js";
+import { FAUL_ZIELE, faulUrls, faulVorladen, _faulVorladenVergessen, VERZOEGERUNG_MS, LANGSAM_MS } from "../../lib/faulVorladen.js";
 import { zieleAus, faulUrlsAus, faulKarte, MARQUEUR } from "../../../scripts/lib/faul-karte.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../../..");
@@ -95,6 +95,31 @@ describe("lenteur B-1 / B-1bis · préchargement des écrans faul", () => {
     expect(() => b.fn()).not.toThrow();
     await Promise.resolve();
     expect(ok).toEqual(["/3"]);
+  });
+  it("25.12 : une seule demande à la fois, chaque réponse lue jusqu'au bout, une panne n'arrête pas la suite (sinon les liaisons restent prises et l'app ne se recharge plus)", async () => {
+    const b = sofort(), alt = globalThis.fetch, antworten = []; let offen = 0, meist = 0;
+    globalThis.fetch = async (u, o) => {
+      expect(o.priority).toBe("low"); if (u === "/2") throw new TypeError("Failed to fetch");
+      offen += 1; meist = Math.max(meist, offen); const r = new Response("x".repeat(1000)), lesen = r.arrayBuffer.bind(r);
+      r.arrayBuffer = async () => { const x = await lesen(); offen -= 1; return x; }; antworten.push([u, r]); return r;
+    };
+    try {
+      faulVorladen({ nach: b.nach, urls: ["/1", "/2", "/3", "/4"], nav: { onLine: true } }); b.fn();
+      for (let i = 0; i < 50 && antworten.length < 3; i++) await new Promise((r) => setTimeout(r, 5));
+      await new Promise((r) => setTimeout(r, 20));
+      expect(antworten.map((x) => x[0])).toEqual(["/1", "/3", "/4"]); expect(antworten.every((x) => x[1].bodyUsed)).toBe(true); expect(meist).toBe(1); expect(offen).toBe(0);
+    } finally { globalThis.fetch = alt; }
+  });
+  it("26.12 : réseau lent : le fichier qui dépasse LANGSAM_MS est lâché et plus rien ne part ; « 2g » : pas de départ", async () => {
+    const alt = globalThis.fetch, rufe = []; vi.useFakeTimers();
+    globalThis.fetch = (u, o) => { rufe.push(u); return new Promise((ok, nein) => { if (u === "/1") ok(new Response("x")); else o.signal.addEventListener("abort", () => nein(new DOMException("weg", "AbortError"))); }); };
+    try {
+      let b = sofort(); faulVorladen({ nach: b.nach, urls: ["/1", "/gross", "/3"], nav: { onLine: true } }); b.fn();
+      await vi.advanceTimersByTimeAsync(LANGSAM_MS - 10); expect(rufe).toEqual(["/1", "/gross"]);
+      await vi.advanceTimersByTimeAsync(60000); expect(rufe).toEqual(["/1", "/gross"]);
+      _faulVorladenVergessen(); rufe.length = 0; vi.stubGlobal("navigator", { connection: { effectiveType: "2g" } });
+      b = sofort(); faulVorladen({ nach: b.nach, urls: ["/1"], nav: { onLine: true } }); b.fn(); await vi.advanceTimersByTimeAsync(100); expect(rufe).toEqual([]);
+    } finally { globalThis.fetch = alt; vi.unstubAllGlobals(); vi.useRealTimers(); }
   });
   it("faulUrls : le marqueur (dev) ne donne aucune URL ; un JSON de build donne la liste", () => {
     expect(faulUrls()).toEqual([]);

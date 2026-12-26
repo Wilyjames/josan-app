@@ -16,6 +16,12 @@ const pfaendungSatz = (x) => (schalterAn("lohn:pfaendung_1224") !== true ? null 
 /** Schlüssel → [der Satz, was es stattdessen gibt]. */
 export const FUEHRT_NICHT = Object.freeze({
   pfaendung: ["Pfändungen einer Person führt die App nicht.", "In den Lohn-Einstellungen steht nur die Pfändungsfreigrenze."],
+  eingangsrechnung: ["Rechnungen, die wir selbst bezahlen müssen, führt die App nicht.", "Sie stehen in Lexoffice. Hier siehst du nur die Rechnungen an unsere Kunden."],
+  zahlungsziel: ["Ein eigenes Zahlungsziel je Kunde führt die App nicht.", "Bei jeder Rechnung steht, wann sie fällig ist. Frag mich: „Welche Rechnungen sind noch offen?“"],
+  arbeitserlaubnis: ["Eine Arbeitserlaubnis oder einen Aufenthaltstitel führt die App nicht als eigenes Feld.", "Ist ein Dokument dazu abgelegt, steht es in der Personalakte unter Dokumente."],
+  appnutzung: ["Wer die App noch nie geöffnet hat, führe ich nicht als Liste.", "Wer eine Schicht noch nicht bestätigt hat, sage ich dir."],
+  fahrzeugkauf: ["Wann ein Fahrzeug gekauft wurde, führt die App nicht.", "Kennzeichen, TÜV, Versicherung und Kilometer sage ich dir."],
+  versicherungsbeitrag: ["Was eine Versicherung für ein Fahrzeug kostet, führt die App nicht als eigenes Feld.", "Welche Fahrzeuge versichert sind und bis wann, sage ich dir."],
   bank: ["Bankverbindungen führt die App nicht.", "Sie stehen beim Steuerbüro oder bei der Bank."],
   abgabe: ["Einen Abgabetermin für den Lohn führt die App nicht.", "Was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"],
   lohnlauf: ["Einen festen Termin für den Lohnlauf oder für den Abschluss führt die App nicht.", "Ab wann ein Monat geschlossen werden kann und was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"],
@@ -102,7 +108,8 @@ export const FUEHRT_NICHT = Object.freeze({
   verbrauchverlauf: ["Wie sich der Verbrauch entwickelt, misst die App nicht.", "Am Fahrzeug steht ein fester Wert in Litern auf 100 km. Beträge je Monat sage ich dir."],
   eigentum: ["Ob ein Fahrzeug gekauft, geleast oder gemietet ist, führt die App nicht.", "Im Fuhrpark stehen nur gebuchte Leasingkosten."],
   bewerbung: ["Bewerbungen führt die App nicht.", "Neue Personen stehen in den Stammdaten, sobald sie angelegt sind."],
-  autoausstattung: ["Verbandskasten, Feuerlöscher, Anhängerkupplung und Winterreifen führt die App nicht als Feld.", "Eine Notiz am Fahrzeug hilft. Schäden und Termine in der Werkstatt kenne ich."],
+  autoausstattung: ["Verbandskasten, Feuerlöscher, Anhängerkupplung, Winterreifen und Schneeketten führt die App nicht als Feld.", "Eine Notiz am Fahrzeug hilft. Schäden und Termine in der Werkstatt kenne ich."],
+  autokauf: ["Wann ein Fahrzeug gekauft wurde, führt die App nicht.", "Welches zuletzt gekauft wurde, kann ich deshalb nicht nennen. Alle Fahrzeuge mit Kennzeichen, TÜV und Fahrer sage ich dir."],
   inventur: ["Eine Inventur führt die App nicht.", "Bestand, Mindestbestand und jede Buchung im Lager sage ich dir."],
   ausschreibung: ["Ausschreibungen mit Abgabefrist führt die App nicht.", "Offene Angebote und neue Projektanfragen sage ich dir."],
   siplaversion: ["Welche Version eines Sicherungsplans gilt, führt die App nicht.", "Die Nummern von Betra und SiPla stehen am Tag der Baustelle im Wochenplan, die Dateien im Datencenter."],

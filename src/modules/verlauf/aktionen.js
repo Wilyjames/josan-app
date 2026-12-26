@@ -1573,6 +1573,8 @@ export const AKTION_LABEL = {
 /** S2 · Texte (23.12.2026) : codes écrits par le SERVEUR (migrations) ou par une constante, que le balayage des littéraux (K-1676) ne voit pas.
  *  Ils se lisaient bruts au journal. */
 const AKTION_ANDERSWO = {
+  // JUMEAU-1 (25.12.2026) : écrits par le repository des confirmations et du plan ; ils se lisaient « Schicht: bestaetigt » au Verlauf et dans la bande « Live ». Les mots de la ville (direkt/teile/verlauf.js, ERSATZ)
+  schicht_bestaetigt: "Schicht bestätigt", schicht_abgelehnt: "Schicht abgelehnt", schicht_pendeln: "Schicht beantwortet: pendelt", schaden_gemeldet: "Schaden gemeldet", plan_woche_ersetzt: "Woche im Plan ersetzt", plan_material_zugeordnet: "Material im Plan zugeordnet",
   // Z1 (25.12.2026, 20261224021100) : was der Server von selbst tut, mit der Anzahl
   server_hinweise: "Hinweise vom Server verschickt", server_auftraege: "Aufträge des Zwillings vom Server bewegt", server_papierkorb: "Papierkorb nach der Frist geleert", server_sicherung: "Sicherung erstellt",
   baustelle_archiviert: "Baustelle ins Archiv gelegt", baustelle_zurueckgeholt: "Baustelle aus dem Archiv geholt",

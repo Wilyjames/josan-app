@@ -1,7 +1,7 @@
 // WILY UND DIE KETTEN (Z3, 25.12.2026 ; ordre du Chef : tout bouton de l'app peut être dit). Clé `josan:zwilling_eins_1223`, appelé par projekt.js (QM_VOR).
 // Abschluss einer Baustelle, neue Baustelle aus dem Auftrag, Aufnahme einer Person, Audit-Probe als Kette : vorbereiten, den nächsten oder einen genannten Schritt machen, zurückziehen, abbrechen.
 // Un « Ja » = UN pas, comme sur l'écran (ErsatzKetteHost `einSchritt`) ; la chaîne relit elle-même le droit et l'état avant d'agir. Ein Schritt gibt einer Abteilung eine Aufgabe ; er macht die Sache nicht selbst.
-import { txt, klein, nein, RUECKNAHME, maVon, homonym } from "../handelnBueroHilfe.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
+import { txt, klein, nein, RUECKNAHME, maVon, homonym } from "../handelnBueroHilfe.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { ablaufName } from "../../planspielFassung/direkt/ablaufNamen.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
 import { teilen, ohneEnde, enthaelt, lies, eineBaustelle, einProjekt, bundVon, nummern, projektName, PLAN_FEHLT, planWochen } from "./projektHilfe.js";
 
 export const KT_TUER = Object.freeze({ START: "ketteVorbereiten", SCHRITT: "ketteSchrittMachen", FEST: "ketteSchrittFest", ZURUECK: "ketteSchrittZurueck", AB: "ketteAbbrechen" });
@@ -20,7 +20,8 @@ const ARTEN = [
 ];
 const artIm = (s) => ARTEN.find((a) => a.re.test(s)) || null;
 const NAME = Object.freeze({ erneuerung_nachweis: "Erneuerung eines Nachweises", erneuerung_tuev: "TÜV-Erneuerung", erneuerung_fuehrerschein: "Führerschein-Erneuerung", erneuerung_material: "Material zurück oder Ersatz", ersatz_schichten: "Ersatz für die betroffenen Schichten", funktion_folge: "Ablauf" });
-const nameVon = (k) => (ARTEN.find((a) => a.kette === k.kette) || {}).name || NAME[k.kette] || "Kette";
+const ablauf = (k) => txt((((k.kontext || {}).folge || {}).modell || {}).name);
+const nameVon = (k) => (k.kette === "funktion_folge" && ablauf(k) ? ablaufName(ablauf(k)) : null) || (ARTEN.find((a) => a.kette === k.kette) || {}).name || NAME[k.kette] || "Kette";
 const zielVon = (k) => { const x = k.kontext || {}; return k.kette === "aufnahme" ? txt(x.name) : k.kette === "abwesenheit" ? [txt(x.abwesender), txt(x.baustelle)].filter(Boolean).join(", ") : [txt(x.baustelle) || txt(x.name) || txt(x.objekt) || txt(((x.folge || {}).modell || {}).name), txt(x.anr) || txt(x.akte)].filter((w) => w && !/\|/u.test(w)).join(", "); };
 const LEER = /^(?:die|der|das|den|dem|des|ein|eine|einen|einer|für|zum|zur|von|vom|mit|bei|beim|auf|aus|und|ist|bitte|kette|ketten|schritt|schritte|nächst\p{L}*|baustelle|person|neue\p{L}*|mach\p{L}*|start\p{L}*|bereite|vor|brich|stopp\p{L}*|beend\p{L}*|zieh\p{L}*|nimm|zurück|weiter|jetzt|herr\p{L}*|frau|in|im|an|ab|als)$/u;
 const worte = (s) => klein(s).split(/[^\p{L}\p{N}-]+/u).filter((w) => w.length >= 2 && !LEER.test(w));
@@ -31,7 +32,7 @@ function eineKette(ziel, liste, bsp, leer) {
   const art = artIm(ziel), l = art ? liste.filter((k) => k.kette === art.kette) : liste; if (!l.length) return { halt: leer };
   const w = worte(art ? ziel.replace(art.re, " ") : ziel), wort = (k) => `${nameVon(k)}: ${zielVon(k)}`, t = w.length ? l.filter((k) => w.some((y) => enthaelt(wort(k), y))) : l;
   if (t.length === 1) return { k: t[0] }; const zeig = (t.length ? t : l).filter((k) => zielVon(k));
-  return { halt: `${t.length ? "Mehrere Ketten passen." : "Diese Kette ist nicht offen."} ${bsp}`, zeilen: zeig.slice(0, 5).map((k) => [nameVon(k), zielVon(k) || "ohne Namen"]) };
+  return { halt: `${t.length ? "Mehrere Ketten passen." : "Diese Kette ist nicht offen."} ${bsp}`, zeilen: zeig.slice(0, 5).map((k) => [nameVon(k), zielVon(k) || "offen"]) };
 }
 async function schritte(k, drole) { const [m, w] = await Promise.all([repoM(), worteM()]), def = m.definitionVon(k.kette, k.kontext), darf = m.darfBereichFuer(drole); return L(def && def.schritte).map((d) => ({ d, code: d.code, name: w.SCHRITT_WORT[d.label] || d.label, darf: darf(d.bereich), s: L(k.schritte).find((x) => x && x.code === d.code) || { stand: "offen" } })); }
 const wer = (d) => [d.traeger, ...L(d.mitTraeger)].map((r) => DROLE_LABEL[r]).filter(Boolean).join(" und ");

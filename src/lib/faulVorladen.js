@@ -69,7 +69,22 @@ const navJetzt = () => (typeof navigator !== "undefined" ? navigator : null);
 const fensterJetzt = () => (typeof window !== "undefined" ? window : null);
 /** 25.12.2026 (Z1) : ce que l'appareil garde déjà (cache du Service Worker) ne repasse pas par la page. À chaque ouverture du bureau, la page redemandait
  *  49 fichiers (29 Mo de code) 38 s après le départ, presque tous déjà là. Cache absent ou illisible : la demande, comme avant. */
-const holenStandard = async (u) => { try { if (globalThis.caches && (await globalThis.caches.match(u))) return null; } catch { /* la demande */ } return fetch(u, { credentials: "same-origin" }); };
+/** 25.12.2026 (A5) : une demande à la fois, lue JUSQU'AU BOUT, et RIEN sur un réseau lent. Avant, 53 demandes partaient ensemble et aucune réponse n'était lue : sans
+ *  Service Worker elles gardaient toutes les liaisons, et plus rien ne passait, même pas un rechargement. Mesuré à 400 kbit/s, première visite du bureau
+ *  (scripts/netz-schwach-1225) : 266 s jusqu'à l'écran utile, 181 s ensuite ; un appui juste après attendait encore 9,9 s derrière un fichier d'avance.
+ *  D'où LANGSAM_MS : un fichier qui ne tient pas dans ce temps est lâché et la suite ne part plus (iPhone ne dit rien de son réseau, on ne peut que le mesurer). Le réseau
+ *  dit « 2g » : pas de départ du tout. L'écran se charge alors à son ouverture, comme tout autre. */
+export const LANGSAM_MS = 4000;
+let reihe = Promise.resolve(), langsam = false;
+const zweiG = () => { try { return /2g$/.test((navigator.connection || {}).effectiveType || ""); } catch { return false; } };
+const eineHolen = async (u) => {
+  if (langsam || zweiG()) return null;
+  try { if (globalThis.caches && (await globalThis.caches.match(u))) return null; } catch { /* la demande */ }
+  const ab = new AbortController(), uhr = setTimeout(() => { langsam = true; ab.abort(); }, LANGSAM_MS);
+  try { const r = await fetch(u, { credentials: "same-origin", priority: "low", signal: ab.signal }); await r.arrayBuffer(); } finally { clearTimeout(uhr); }
+  return null;
+};
+const holenStandard = (u) => (reihe = reihe.then(() => eineHolen(u)).catch(() => null));
 
 let gestartet = false;
 
@@ -99,4 +114,4 @@ export function faulVorladen({ nach = leerlaufNach, rolle = letzteRolleLesen(), 
   return () => { abbrechen(); if (beiNetz && fenster) fenster.removeEventListener("online", beiNetz); };
 }
 
-export function _faulVorladenVergessen() { gestartet = false; }
+export function _faulVorladenVergessen() { gestartet = false; langsam = false; reihe = Promise.resolve(); }

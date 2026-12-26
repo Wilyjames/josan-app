@@ -43,7 +43,7 @@ export default [
   ["chefin", "KI ausschalten", "g:ki-schalten"],
   ["chefin", "KI wieder an", "g:ki-schalten"],
   ["chefin", "Schalt die KI ab", "g:ki-schalten"],
-  ["chefin", "RWG heißt Rottenwarngerät", "g:wort-merken"],
+  ["master", "RWG heißt Rottenwarngerät", "g:wort-merken"],
   ["chefin", "Zwilling heute Nacht aus", "g:zwilling-nacht-stoppen"],
   ["chefin", "Dr Zwilling soll heit Nacht nix mache.", "g:zwilling-nacht-stoppen"],
   ["chefin", "mir Aufgabe: Angebot prüfen", "g:aufgabe-mir"],
@@ -106,4 +106,9 @@ export default [
   ["chefin", "Übersetz für Linus »Zaun fehlt« und schick es Linus gleich.", "g:uebersetzen"],
   ["chefin", "Übersetz Cleo die Ansage zur Glätte, und Bruno auch.", "g:uebersetzen"],
   ["chefin", "schik linus: bus steht vor der tür", "nachricht-senden"],
+  ["chefin", "schreib in die gruppe tanken dass die karte gesperrt ist", "g:chatgruppe_schreiben"],
+  ["projektmanager", "Hol noch den Linus in die Gruppe Projekt Übung Zwei.", "g:chatgruppe_leute"],
+  ["chefin", "schmeiß linus aus der gruppe lager", "g:chatgruppe_leute"],
+  ["chefin", "Stell das Dispo-Team stumm", "g:chat_stumm"],
+  ["kraftstoff", "aufgabe belege november kann weg, hat sich erledicht, war doppelt", "g:aufgabe_weg"],
 ];

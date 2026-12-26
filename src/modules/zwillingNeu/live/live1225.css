@@ -30,7 +30,7 @@
 .zlv-mehr ul{margin:0 0 .75rem;padding:0;list-style:none}.zlv-mehr li{display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.75rem;padding:.1875rem 0;overflow-wrap:anywhere}.zlv-mehr li time{color:var(--zn-leise);font-variant-numeric:tabular-nums}
 .zlv-mehr p{margin:0 0 .5rem}.zlv-mehr dl{margin:0;display:grid;gap:.25rem}
 .zlv-mehr dl>div{display:grid;grid-template-columns:minmax(6rem,10rem) minmax(0,1fr);gap:.75rem}
-.zlv-mehr dt{color:var(--zn-leise);overflow-wrap:anywhere}.zlv-mehr dd{margin:0;overflow-wrap:anywhere}
+.zlv-mehr dt{color:var(--zn-leise);overflow-wrap:anywhere}.zlv-mehr dd{margin:0;overflow-wrap:anywhere}.zlv-mehr dl>div:last-child dd{color:var(--zn-leise)}
 .zlv-mehr .zlv-knopf{margin-top:.75rem}
 .zlv-nein{font-size:var(--fs-sm);color:var(--zn-rot)}
 .zlv-steuer{display:grid;gap:.75rem;min-width:0}

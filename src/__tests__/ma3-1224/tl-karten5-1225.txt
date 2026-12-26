@@ -53,3 +53,8 @@ josan-wache|neue leute morgen in testdorf einweisen
 g:aufgabe|bitte 2 zimmer mehr in testdorf
 unterwegs|lärmbeschwerde anwohner testdorf
 g:team|danke ans team in testdorf für heute
+mat-f3|fehlt material für montag
+mat-f3|fehlt material in testdorf
+pers-f18|wessen vertrag läuft aus
+g:aufgabe|uns fehlt material in testdorf
+g:aufgabe|fehlen 3 helme in testdorf

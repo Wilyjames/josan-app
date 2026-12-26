@@ -7,7 +7,7 @@
 //  et chaque coéquipier peut être écrit en PRIVÉ (« Nachricht »). Un Schicht
 //  clôturé (passé) est archivé → lecture seule.
 // ============================================================
-import { useState, useCallback, useEffect, useRef, useMemo } from "react";
+import { useState, useCallback, useEffect, useRef, useMemo } from "react"; import { zeitOderLeer } from "../../../lib/zeitOderLeer.js";
 import { useMaBaustellen, useMaSchichten, useKonversation, useSchichtUnread, useMeineAbteilungsFaeden } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 // 03.09.2026 — R16, vague de rejeu : la clé d'envoi (garde morte de Q31) et
@@ -850,9 +850,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
 }
 
 function fmtZeit(ts) {
-  try {
-    return new Date(ts).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" });
-  } catch { return ""; }
+  return zeitOderLeer(ts, (d) => d.toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }));
 }
 
 // ma-v22-k4 k4-2 — le segment « Für dich » de Team MA. App.jsx (MaChat) ne gagne ni import ni ligne :

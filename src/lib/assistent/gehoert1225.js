@@ -68,8 +68,16 @@ export function gehoertRichten(text, { bezug = false, namen = [] } = {}) {
     const s = l.map((t) => t.w).join(""), w = s.length > 5 ? WORT.get(klang(s)) || WORT.get(klang(s, true)) : null; if (!w || l.some((t) => WORT.get(klang(t.w)) === w)) continue;
     T.splice(i, n, { vor: l[0].vor, w, hin: l[n - 1].hin, nach: l[n - 1].nach, f: platt(w), meins: true }); neu = true;
   }
+  // 2b · Ein Name in zwei Stücken : « alba test mann » → « alba Testmann », nur wenn der andere Teil desselben Namens daneben steht (Z0 25.12).
+  const teile = namen.map((n) => String(n).split(/\s+/).filter((w) => /^\p{L}{3,}/u.test(w))).filter((l) => l.length > 1);
+  if (teile.length) for (let i = 0; i + 1 < T.length; i++) {
+    if (T[i].hin || T[i + 1].vor || !f(i) || !f(i + 1)) continue; const s = f(i) + f(i + 1);
+    const l = teile.find((n) => n.some((w, j) => platt(w) === s && n.some((v, k) => k !== j && ((platt(v) === f(i - 1) && !T[i - 1].hin) || (platt(v) === f(i + 2) && !T[i + 1].hin)))));
+    if (l) { T.splice(i, 2, { vor: T[i].vor, w: l.find((w) => platt(w) === s), hin: T[i + 1].hin, nach: T[i + 1].nach, f: s, meins: true }); neu = true; }
+  }
   // 3 · « wie fiel », « wie och », und die Zahl nach dem Wagen (« Kastenwagen ein », « kleine wagen sieben »).
   T.forEach((t, i) => {
+    if (t.f === "wo" && i && !T[i - 1].hin && !t.hin.includes("?") && /^(?:(?:ue|u)?ber)?(?:naechste|nachste|nechste|naxte|kommende|diese|letzte|vorige)[rn]?$/.test(f(i - 1)) && !/^(?:ist|sind|war|waren|ich|wir|er|sie|es|man|der|die|das|gibt|hat|haben|kann|muss|liegt|steht|wohnt|noch)$/.test(f(i + 1))) setz(i, "Woche");   // Z0 25.12 : « wer hat nächste wo urlaub »
     if (t.f === "wie" && /^(?:fiel|fil|vil|fill|viehl|fiele)$/.test(f(i + 1))) setz(i + 1, "viel"); if (t.f === "wie" && /^(?:och|oh|ohch)$/.test(f(i + 1))) setz(i + 1, "hoch");
     if (/^kleine?$/.test(t.f) && f(i + 1) === "wagen" && ZAHL[f(i + 2)]) { T.splice(i, 2, { ...T[i + 1], vor: t.vor, w: "Kleinwagen", f: "kleinwagen" }); neu = true; }
   });

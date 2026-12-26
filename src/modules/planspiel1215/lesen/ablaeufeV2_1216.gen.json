@@ -22481,7 +22481,7 @@
       "lnb"
      ],
      "gesteId": "projekte.lvVerbrauchGlocke",
-     "geste": "src/modules/projekte/lvVerbrauchLauf1213.js:19",
+     "geste": "src/modules/projekte/lvVerbrauchLauf1213.js:23",
      "schirm": "src/modules/projekte/components/LvWaechter.jsx:45",
      "rechtZeile": "src/modules/projekte/components/LvWaechter.jsx:28",
      "ausloeser": {
@@ -22492,7 +22492,7 @@
        "art": "cloche",
        "typ": "« LV fast verbraucht — Nachtrag prüfen » (wichtig) / « Leistung über dem LV — Nachtrag beantragen » (kritisch)",
        "an": [],
-       "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:19"
+       "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:23"
       }
      ],
      "quelle": "D2"

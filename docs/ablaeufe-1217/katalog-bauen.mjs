@@ -133,7 +133,7 @@ for (const [id, v] of Object.entries(ALTB3.ersetzt)) sag(id, "B3", "ersetzt", v.
 for (const [id, g] of Object.entries(ALTB3.veraltet)) sag(id, "B3", "veraltet", [], g);
 const DEKL = /__tests__|\.test\.|\/tests?\//;
 function spuren(id) {
-  let out = ""; try { out = execFileSync("git", ["grep", "-l", "-w", id, "--", "src", "supabase"], { cwd: WURZEL, encoding: "utf8" }); } catch { out = ""; }
+  let out = ""; try { out = execFileSync("git", ["grep", "-l", "-w", id, "--", "src", "supabase", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js"], { cwd: WURZEL, encoding: "utf8" }); } catch { out = ""; }
   const nicht = new Set((ALTB3.nicht_loeschen || {})[id] || []);
   return out.split("\n").filter(Boolean).filter((f) => !DEKL.test(f) && !nicht.has(f)).sort();
 }
