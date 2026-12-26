@@ -35,6 +35,16 @@ export function verlangtWort(k, typ, S) {
 /** La Sperre ferme-t-elle CETTE Schicht pour ce type ? `undefined` : les cases ne sont pas connues ici (la règle d'avant). */
 const sperrt = (k, typ, s) => (k.sperreAus ? false : typ.pflicht ? true : typ.verlangtFuer ? !liste(s.funktionen).length || liste(s.funktionen).some((f) => typ.verlangtFuer.map(code).includes(code(f))) : typ.hinweisFuer ? false : undefined);
 
+/** 26.12. (ohne Sperre kein Blockieren) : ce que la Sperre fait à la PERSONNE pour ce papier échu ou refusé, aussi sans Schicht cette semaine. `d.sperrt` : la porte de l'app la ferme aujourd'hui
+ *  à cause de lui. { ja, fuer } : `fuer` = les fonctions fermées, vide = toutes. ja: null = pas lu. */
+export function sperreVon(k, d, typ, { haelt = false, frei = false } = {}) {
+  const fuer = typ.pflicht ? [] : [...new Set(liste(typ.verlangtFuer).map(code))].map((c) => funktionsName(c) || c);
+  if (k.sperreAus) return { ja: false, fuer: [] };
+  if (haelt || d.sperrt === true) return { ja: true, fuer };
+  if (!typ.pflicht && !fuer.length) return { ja: liste(typ.hinweisFuer).length || frei || Array.isArray(k.gesperrt) ? false : null, fuer: [] };
+  return frei ? { ja: false, fuer: [] } : { ja: true, fuer };
+}
+
 function dokument(k, d, typ) {
   const ablauf = isoTag(d.ablaufAm) || null, n = tageBis(k.tag, ablauf), wer = k.wer(d.mitarbeiterId);
   const ungueltig = d.status === "ungueltig", unklar = d.status !== "geprueft";
@@ -47,8 +57,8 @@ function dokument(k, d, typ) {
   const G = Array.isArray(k.gesperrt) ? new Set(k.gesperrt.filter((x) => txt(x.dok) === txt(d.id)).map((x) => `${txt(x.ma)}|${isoTag(x.datum)}|${x.kasten}`)) : null;
   const alle = betroffen, betr = alle && k.sperreAus ? [] : alle && G ? alle.filter((s) => G.has(`${txt(d.mitarbeiterId)}|${s.datum}|${s.kasten}`)) : alle && alle.filter((s) => sperrt(k, typ, s) === true), ungelesen = !G && !k.sperreAus && !!alle && alle.some((s) => sperrt(k, typ, s) === undefined), unnoetig = !!((G || k.sperreAus) && alle && alle.length && !betr.length);
   const im = betr && betr.length ? betr.length : 0, erste = im ? betr.map((s) => s.datum).sort()[0] : null;
-  const g = (id, name) => k.geste(id, name, "dokumente", { bereich: "verwaltung" });
-  return objekt({
+  const g = (id, name) => k.geste(id, name, "dokumente", { bereich: "verwaltung" }), sperre = aus || ungueltig ? { sperre: sperreVon(k, d, typ, { haelt: im > 0, frei: unnoetig }) } : {};
+  return { ...objekt({
     id: `dokument:${txt(d.id)}`, art: "dokument", name: [txt(typ.name) || "Dokument", wer].filter(Boolean).join(" – "), stufe,
     zustand: stufe === "gueltig" ? "ok" : (aus || ungueltig) && im ? "blockiert" : "offen",
     grund: stufe === "gueltig" ? (ablauf ? `Gültig bis ${deDatum(ablauf)}` : "Geprüft, ohne Ablaufdatum")
@@ -62,7 +72,7 @@ function dokument(k, d, typ) {
     fuenf: { geplant: verlangtWort(k, typ, schichtenVon(k, d.mitarbeiterId, { ab: k.tag })), getan: deDatum(d.ausgestelltAm) ? `Ausgestellt am ${deDatum(d.ausgestelltAm)}` : "Ausstellungsdatum nicht eingetragen",
       beweise: d.status === "geprueft" ? "Dokument geprüft" : "Dokument liegt vor", fehlt: stufe === "gueltig" ? "Nichts" : aus || ungueltig || ablauf ? "Neuer Nachweis" : "Prüfung" },
     gesten: stufe === "gueltig" ? [] : [(aus || ungueltig || woche || stufe === "bald") && g("erneuern", "Neuen Nachweis hinterlegen"), unklar && !ungueltig && g("pruefen", "Dokument prüfen")],
-  });
+  }), ...sperre };
 }
 
 function person(k, p, feld, wort) {

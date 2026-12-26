@@ -19,7 +19,7 @@ const REST = Object.freeze({ teil: 0, name: "Noch nicht eingeordnet", leer: "" }
 
 /** Règle → [partie, nom court, ce qui arrive sinon, qui agit (null = le responsable de la règle), le geste]. */
 const R = Object.freeze({
-  pflicht_vor_einsatz: [1, "Nachweis fehlt vor der Schicht", "Die Schicht darf so nicht starten.", null, "Nachweis klären"],
+  pflicht_vor_einsatz: [1, "Nachweis fehlt vor der Schicht", "Mit Sperre darf die Person diese Schicht nicht arbeiten, ohne Sperre ist es eine Erinnerung.", null, "Nachweis klären"],
   ma_nicht_planbar: [1, "Person nicht einsetzbar", "Die Person darf so nicht eingeteilt werden.", null, "Nachweis klären"],
   einweisung_fehlt: [1, "Einweisung fehlt", "Die Schicht darf so nicht starten.", null, "Einweisung nachholen"],
   fahrzeug_tuev_laeuft_ab: [1, "TÜV läuft ab", "Das Fahrzeug darf ohne TÜV nicht fahren.", null, "TÜV-Termin klären"],
@@ -63,7 +63,7 @@ const R = Object.freeze({
   ln_korrektur_angefordert: [5, "Korrektur angefordert", "Die Rechnung wartet auf die Korrektur.", null, "Korrektur nachfassen"],
   ln_abgelehnt: [5, "Leistungsnachweis abgelehnt", "Ohne Nachweis gibt es keine Rechnung.", null, "Ablehnung klären"],
   ln_zeitbefund_offen: [5, "Zeiten passen nicht zusammen", "Welche Stunden gelten, ist offen.", "lnb", "Zeiten prüfen"],
-  nachweis_laeuft_ab: [5, "Nachweis läuft ab", "Danach ist die Person nicht einsetzbar.", null, "Nachweis anfordern"],
+  nachweis_laeuft_ab: [5, "Nachweis läuft ab", "Mit Sperre ist die Person danach nicht einsetzbar, ohne Sperre ist es eine Erinnerung.", null, "Nachweis anfordern"],
   dokument_auffaelligkeit: [5, "Auffälliges Dokument", "Falsche oder doppelte Unterlagen bleiben in Gebrauch.", null, "Dokument prüfen"],
   kontrolle_offen: [5, "Kontrolle nicht fertig", "Das Ergebnis der Kontrolle fehlt.", null, "Kontrolle ergänzen"],
 });
