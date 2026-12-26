@@ -41,10 +41,15 @@ for f in sorted(set(F)):
     je[os.path.basename(f)]=a
 # passages entre Wily, Smart, Team et Zwilling (MA-3) : classes « va:… », pour le maître ; l'élève ne les prend que si l'app sait y répondre. « - » = seulement « pas de passage », sans classe : pas appris
 ok.update({'va:'+x:True for x in ()}); v=0
-for l in open(R+'compte5/reprise-1226/saetze-vier-apps/lernen.txt'):
+for l in [l for f in sorted(glob.glob(R+'compte5/reprise-1226/saetze-vier-apps/lernen*.txt')) for l in open(f)]:
     m=re.match(r'(zwilling|smart|team):(oeffnen|schreiben):(das|name|nichts)\|(.+)',l.strip())
     if m: k='va:'+'-'.join(m.group(1,2,3)); ok[k]=True; v+=rein([k,'ma3',m.group(4)])
 je['vier-apps']=v
+g=0
+for l in open(R+'compte5/reprise-1226/saetze-vier-apps/gegenbeispiele-mit-klasse.txt'):
+    m=re.match(r'([\w:äöüß-]+)[|\t](.+)',l.strip())
+    if m and m.group(1) in kl: g+=rein([m.group(1),'ma3',m.group(2)])
+je['gegenbeispiele']=g
 z['neu']=len(out)-alt
 open(sys.argv[1],'w').write('\n'.join('\t'.join(t) for t in out)+'\n')
 print(z,'lignes',len(out),'classes',len({t[0] for t in out})); print('par fichier',{k:v for k,v in je.items() if v}); print('inconnues',unb); print('classes neuves',sorted({t[0] for t in out}-kl))

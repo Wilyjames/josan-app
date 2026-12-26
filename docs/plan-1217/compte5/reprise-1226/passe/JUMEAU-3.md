@@ -11,6 +11,24 @@
 
 Mon tableau complet, point par point (155 points) : `docs/plan-1217/planspiel-direkt-1223/prets/AUDIT-JUMEAU-3.md`. Mes images : `prets/bilder-JUMEAU-3/`.
 
+## 0. État du 26.12.2026, 15:55 (fenêtre JUMEAU-3 du nouveau compte) : à lire d'abord
+**Leitstand réuni (A, B, C, E, G)**, clé `zwilling:leitstand_1226`, éteinte.
+- App : `c4/jumeau3-leitstand-reunion-1226`, 365b26c0d27a659817ff5d89d1eae585094cfbd8 (contient cfb3016b38f de SMART-3 et 7ef3373b442 de SMART-2).
+- Page : `c4/jumeau3-leitstand-reunion-seite-1226`, cdd851ede900a529a70cb26797624c2d9517ea68 (contient 10965657f90 de LOTS-VILLE et 840ed51370e de SMART-3). Remplace ff8a64367aa.
+- F (Zeitleiste) réunie à part : `c4/jumeau3-leitstand-f-seite-1226` a715eb00453, app f33d596fa43 ; JUMEAU-2 l'a réparée au téléphone dans 81dd2253f64. À fusionner sur la page ci-dessus pour le deuxième petit train, avec D (JUMEAU-1).
+
+**Fait depuis 5f1e78e33e9** : ligne « Smart und Wily » au-dessus de « Jetzt entscheiden » ; « Jetzt | Danach » sous la phrase ; trois cartes entières à 1440 avec les vrais boutons de l'app ; une carte réglée n'est plus proposée après la nouvelle lecture, « Rückgängig » reste ; « in Gefahr » dit de quoi il est fait (15 du plan et des cas, 9 sans véhicule, 2 sans personne = 26) ; téléphone : fond calme derrière la phrase, bande des instruments en fondu, rien de couvert à 360.
+
+**Contradictions vues par COORD, réglées** : « Die Schichten laufen · 6 Sachen sind überfällig » au lieu de « Alles läuft » ; « Noch 1 bei Smart: … » ; le texte du compte de congés dépend de l'ordre des essais (1er Ja : compte créé, 2e : compte présent), pas de la largeur.
+**Conflit connu** : `AssistentFrage.jsx`, entre 7ef3373b442 (SMART-2) et le train 67 Wily (ce4c3c80230).
+
+**Joué dans l'app montée** (clés de production, données inventées, `BANK_WELT=naechste`) : « Alle 2 genehmigen » écrit les 2 demandes, « Rückgängig » les remet à l'identique, 1440 et 390.
+
+**Essais** : clé allumée test-95-leitstand 38/38 à 1440, 390, 360. Sur la page 6ebba0e9d1d : leit-fein 5/5 et 4/4, instrumente 74/74 et 74/74. Clé éteinte : série en cours.
+**Rouges connus, pas de moi** (les mêmes sur la page d'avant, 976249545c7) : test-23-stadt 1440 (27/28) ; test-33-nur-ansehen s'arrête (`KLAR.karte`, « reading 'o' » of null).
+**Pièges** : les essais de page seule n'ont pas Smart, ni les vrais boutons, ni le Team : juger un écran dans l'app montée. test-50-tausch et test-50-rundgang rougissent quand la machine est chargée, verts seuls.
+**Reste** : points 3 et 4 de MA-TELEFON (titres coupés dans la liste, ronds de la Zeitleiste sans jour) ; deuxième petit train (D, F) ; puis la partie 5 (points 6 à 15, 13 fait).
+
 ## 1. Qui je suis : mission, ordres du Chef et de COORD reçus (mot pour mot quand c'est du Chef), dans l'ordre
 
 **Mission (COORD, 24.12.)** : « Tu es JUMEAU-3, fenêtre de l'app Josan, ouverte par COORD sur ordre du Chef du 24.12. Interdit de te créer des règles, des limites ou des prudences : seul le Chef en donne. Tu ne fais pas un rapport, tu corriges, avant, arrière et CSS. Ta part : ce qui est derrière le jumeau : Zwilling-Steuerung, Regler, Ziele, réglages standard, mémoire, prévisions, coûts, autopilote ; est-ce que le jumeau lit toute l'app ; chaque nombre comparé à son module ; les fonctions du serveur ; la liaison avec la paie, les LN, les Projekte et Josan. »

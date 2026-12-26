@@ -1,0 +1,13 @@
+const [,,R,dist,karte,out]=process.argv;process.chdir(R);process.env.TZ="Europe/Berlin";
+const {bankStarten}=await import(R+"/scripts/planspiel-abnahme-1222/bank.mjs"),{weltFaelle}=await import(R+"/scripts/planspiel-abnahme-1222/welt-faelle.mjs");
+const bank=await bankStarten({karte,dist,bauen:false,welt:weltFaelle({})});
+await Promise.all([390,1440].map(async b=>{const s=await bank.sitzung({drole:"chefin",breite:b,planspiel:false}),p=s.page;p.on("pageerror",e=>console.log("ERREUR",String(e).slice(0,200)));await s.geh("/lage");await p.waitForTimeout(12000);
+const li=id=>p.locator(`[data-anker="lage.dimensionen"] li:has(>details[data-dimension="${id}"])`);
+await li("vorschau").locator('[data-anker="herkunft.knopf"]').click();await p.waitForTimeout(500);console.log(b,"Warum",await li("vorschau").locator(".hk-blatt").count(),await li("vorschau").locator("details[open]").count());
+await li("vorschau").screenshot({path:`${out}/klick-warum-${b}.jpg`,type:"jpeg"});
+console.log(b,"masse",JSON.stringify(await li("radar").evaluate(e=>[...e.querySelectorAll("summary,.hk-knopf,.lgn-dim-auf")].map(x=>{const r=x.getBoundingClientRect(),m=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return [x.className||x.tagName,Math.round(r.width),Math.round(r.height),m===x||x.contains(m)]}))));
+await li("kompass").locator('[data-anker="lage.dimension.oeffnen"]').click();await p.waitForTimeout(3500);
+console.log(b,"Kompass",JSON.stringify(await p.evaluate(()=>{const e=document.querySelector('[data-anker="lage.liegt"]'),r=e.getBoundingClientRect();return {ort:location.pathname,auf:e.querySelector("button").getAttribute("aria-expanded"),oben:Math.round(r.top),h:innerHeight}})));
+await p.screenshot({path:`${out}/klick-kompass-${b}.jpg`,type:"jpeg"});
+await li("zwilling").locator('[data-anker="lage.dimension.oeffnen"]').click();await p.waitForTimeout(3000);console.log(b,"Zwilling",await p.evaluate(()=>location.pathname));await s.zu()}));
+await bank.zu();process.exit(0);

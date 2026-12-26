@@ -1,0 +1,500 @@
+zwilling:oeffnen:das|Und wo in der Stadt ist das jetzt? Lauf im Zwilling mal hin.
+zwilling:oeffnen:das|das gleiche nochmal im zwilling angucken bitte
+zwilling:oeffnen:das|Nimm das mit in den Zwilling, ich will es räumlich sehen.
+zwilling:oeffnen:das|zwilling, an die stelle von der wir grad reden
+zwilling:oeffnen:das|Moment, bevor wir weitermachen: Kann ich dazu kurz die Ansicht im Zwilling haben?
+zwilling:oeffnen:das|Schwenk im Zwilling auf das, was du gerade vorgelesen hast.
+zwilling:oeffnen:das|ja ne is klar aber zeigs mir im zwilling sonst glaub ich das nicht
+zwilling:oeffnen:das|Hierzu bitte den Zwilling einblenden.
+zwilling:oeffnen:das|Des mog i im Zwilling seng, host mi?
+zwilling:oeffnen:das|Kosch mr des gschwend em Zwilling zeiga?
+zwilling:oeffnen:das|Nu gugge ma, das will'ch im Zwilling sähn
+zwilling:oeffnen:das|Wo is dat denn in'n Zwilling to finnen? Föhr mi dor hen.
+zwilling:oeffnen:das|Jeh ens domet en dä Zwilling
+zwilling:oeffnen:das|chef sagt ich soll gucken in zwilling diese sache, bitte aufmachen
+zwilling:oeffnen:das|Ich nicht verstehen so, besser du zeigen im Zwilling
+zwilling:oeffnen:das|Für die Besprechung gleich brauche ich genau diesen Punkt auf dem Bildschirm, und zwar im Zwilling.
+zwilling:oeffnen:das|zoom im zwilling da ran wo das passiert ist
+zwilling:oeffnen:das|Zwillingsansicht dazu, danke.
+zwilling:oeffnen:das|also wily das was du eben gesagt hast mit den drei leuten das zeig mir mal im zwilling
+zwilling:oeffnen:das|Wären Sie so freundlich, die eben genannte Angelegenheit im digitalen Zwilling aufzurufen?
+zwilling:oeffnen:das|Lieber im Zwilling. Selbes Thema, nur mit Bild.
+zwilling:oeffnen:das|im zwillig das hier öffnen
+zwilling:oeffnen:das|Kann man das im Zwilling auch anklicken? Dann mach's mir dort auf.
+zwilling:oeffnen:das|geh da mal im zwilling hin
+zwilling:oeffnen:das|Das interessiert mich. Führ mich im Zwilling direkt davor.
+zwilling:oeffnen:das|Schick das rüber auf den Zwilling, ich schau es mir am großen Monitor an.
+zwilling:oeffnen:das|mit handschuhen kann ich nicht tippen, zeig mir das einfach im zwilling
+zwilling:oeffnen:das|Welches Gebäude ist das im Zwilling? Stell mich davor.
+zwilling:oeffnen:das|Okay, verstanden. Dann jetzt bitte im Zwilling an dieselbe Stelle.
+zwilling:oeffnen:das|genau den meine ich, mach den im zwilling groß
+zwilling:oeffnen:das|Lass mich das im Zwilling von oben betrachten.
+zwilling:oeffnen:das|Dös schaugn mir uns jetz im Zwilling gnauer o
+zwilling:oeffnen:das|von hier aus in den zwilling springen ohne dass ich nochmal suchen muss
+zwilling:oeffnen:das|Kannst du die Sache, die du mir gerade erklärt hast, im Zwilling markieren und mich hinbringen?
+zwilling:oeffnen:das|den fall jetzt im zwilling weiterverfolgen
+zwilling:oeffnen:das|Zeig's im Zwilling!
+zwilling:oeffnen:das|dreh den zwilling so hin dass ich das sehe
+zwilling:oeffnen:das|Darüber würde ich gern im Zwilling weiterreden, öffnest du ihn an der passenden Stelle?
+zwilling:oeffnen:das|hier versteh ich nur bahnhof, im zwilling kapier ich das besser, mach auf da
+zwilling:oeffnen:das|Bitte das eben Gefundene im Zwilling öffnen.
+zwilling:oeffnen:das|den kollegen von grad eben im zwilling anzeigen
+zwilling:oeffnen:das|Ja, die Schicht. Genau die, jetzt im Zwilling.
+zwilling:oeffnen:das|Und wie schaut das vor Ort aus? Zwilling bitte, gleiche Baustelle.
+zwilling:oeffnen:das|zwilling auf das ding von vorhin
+zwilling:oeffnen:das|Mach dasselbe Thema mal in der Stadtansicht vom Zwilling weiter
+zwilling:oeffnen:das|sitz jetzt am pc, hol mir das von eben in den zwilling
+zwilling:oeffnen:das|Tu mir das doch bitte im Zwilling zeigen tun
+zwilling:oeffnen:das|Ich hab's gelesen, danke. Jetzt will ich's im Zwilling mit eigenen Augen sehen.
+zwilling:oeffnen:das|wily das da im zwilling ja
+zwilling:oeffnen:das|Zu diesem Vorgang die entsprechende Stelle im Zwilling anfahren, bitte.
+smart:oeffnen:das|Das hake ich gleich ab, führ mich in Smart hin.
+smart:oeffnen:das|ok dann lass uns das in smart fertig machen
+smart:oeffnen:das|Hab ich das in Smart auf dem Tisch? Dann öffne es dort.
+smart:oeffnen:das|smart, gleiche sache, bitte
+smart:oeffnen:das|Wo steht das in Smart? Mach mir die Stelle auf.
+smart:oeffnen:das|Des dua i glei im Smart erledigen, mach's mir auf
+smart:oeffnen:das|Mach des em Smart uff, no gugg i drnoch
+smart:oeffnen:das|Nu mach mir das ma in Smart hin, da gomm'ch besser glar
+smart:oeffnen:das|Dor will ik in Smart bi wieder arbeiden, maak dat apen
+smart:oeffnen:das|Loss mer dat en Smart wigger maache
+smart:oeffnen:das|ich muss machen das in Smart, bitte zeigen
+smart:oeffnen:das|diese arbeit in smart wo? du öffnen für mich
+smart:oeffnen:das|Überführe mich mit dem aktuellen Vorgang bitte nach Smart.
+smart:oeffnen:das|Ich würde den Punkt gern in Smart weiterbearbeiten, sofern das möglich ist.
+smart:oeffnen:das|zack rüber nach smart mit dem ganzen
+smart:oeffnen:das|Das ist mir hier zu klein, zeig es in Smart an.
+smart:oeffnen:das|den beleg von eben in smart aufrufen damit ich ihn prüfen kann
+smart:oeffnen:das|Moment, das muss ich noch ausfüllen. In Smart, oder? Geh hin.
+smart:oeffnen:das|genau die schicht mein ich, in smart aufmachen
+smart:oeffnen:das|Kannst du mir das in Smart nach vorne holen?
+smart:oeffnen:das|Darum kümmere ich mich selbst, mach Smart an der Stelle auf.
+smart:oeffnen:das|smart dazu
+smart:oeffnen:das|und jetzt dasselbe in smart, da kann ich nämlich unterschreiben
+smart:oeffnen:das|Bitte einmal den Datensatz, um den es gerade geht, in Smart laden.
+smart:oeffnen:das|häng nicht hier rum, zeig mir das drüben in smart
+smart:oeffnen:das|Wenn das eine offene Aufgabe ist, will ich sie in Smart sehen, sofort.
+smart:oeffnen:das|Zu dem, was du gerade erzählt hast, Smart öffnen.
+smart:oeffnen:das|smat auf damit ich das eintragen kan
+smart:oeffnen:das|das mit den stunden da eben, tu mir das mal in smart aufschlagen
+smart:oeffnen:das|In Smart weitermachen, nicht von vorn, sondern hier, wo wir stehen.
+smart:oeffnen:das|ach so das ist das ja dann öffne mir das kurz in smart
+smart:oeffnen:das|Leite mich dafür nach Smart weiter.
+smart:oeffnen:das|Die Aufgabe klingt dringend. Bring sie mir in Smart auf den Schirm.
+smart:oeffnen:das|I mecht des im Smart oschaung, geht des?
+smart:oeffnen:das|das fahrzeug worüber wir sprechen, in smart die seite davon
+smart:oeffnen:das|Gut, dann erledigen wir das. Smart bitte, direkt am Vorgang.
+smart:oeffnen:das|hier kann ich nix ändern oder, dann halt in smart öffnen das ding
+smart:oeffnen:das|Spring mit mir zu Smart und nimm das Thema mit.
+smart:oeffnen:das|von da nach smart, selber kunde
+smart:oeffnen:das|Kannst du's in Smart auch direkt anzeigen, was wir gerade durchgegangen sind?
+smart:oeffnen:das|steh aufm gleis hab nur kurz zeit, das da schnell in smart auf
+smart:oeffnen:das|Ich nehme das mit in Smart.
+smart:oeffnen:das|den antrag von dem du redest mal eben in smart zeigen
+smart:oeffnen:das|Wily, geh dafür bitte zu Smart, ich mache dort weiter.
+smart:oeffnen:das|Das eben Besprochene möchte ich in Smart bearbeiten.
+smart:oeffnen:das|na dann ab nach smart mit der sache
+smart:oeffnen:das|Und die Einzelheiten dazu? Die will ich in Smart nachlesen, öffne das.
+smart:oeffnen:das|bei smart die gleiche person nochmal hochholen
+smart:oeffnen:das|Schlag das in Smart nach und lass es offen.
+smart:oeffnen:das|ja mach, aber in smart, da hab ich alles beisammen zu der sache
+team:oeffnen:das|Wer hat dazu schon was gesagt? Öffne mir das in Team.
+team:oeffnen:das|da frag ich lieber die kollegen, mach mir in team den chat davon auf
+team:oeffnen:das|Bring das Thema mit nach Team, ich lese dort weiter.
+team:oeffnen:das|team bitte gleiche baustelle
+team:oeffnen:das|Ich würde gern sehen, was im Team-Chat zu diesem Punkt steht.
+team:oeffnen:das|Do schaug i nei, wos de andern im Team dazua sogn, mach auf
+team:oeffnen:das|Mach mr em Team den Chat uff, wo se drieber schwätzet
+team:oeffnen:das|Zeisch mir ma in Team, was die andern dadrzu meenen
+team:oeffnen:das|Ik will in Team nakieken, wat se dorto schreven hebbt
+team:oeffnen:das|Wat sagen de Kollege dozo? Maach et Team op
+team:oeffnen:das|bitte Team aufmachen für diese problem hier
+team:oeffnen:das|ich will lesen in Team von diese Schicht, du zeigen
+team:oeffnen:das|Öffnen Sie mir bitte den zugehörigen Gesprächsverlauf in Team.
+team:oeffnen:das|den chat mit dem von dem wir grad reden, in team
+team:oeffnen:das|Mit ihm muss ich selbst reden. Geh in Team zu seinem Chat.
+team:oeffnen:das|spring rüber nach team genau in die gruppe dafür
+team:oeffnen:das|Die Diskussion darüber läuft doch in Team, oder? Zeig sie mir mal.
+team:oeffnen:das|hol den chatverlauf hierzu aus team auf den bildschirm
+team:oeffnen:das|Okay, und wo in Team wird das besprochen? Da will ich hin.
+team:oeffnen:das|team dazu öffnen aber nix schreiben bitte
+team:oeffnen:das|Bleib beim Thema, aber wechsle zu Team.
+team:oeffnen:das|haben die in team schon drüber geredet, dann mach mir das auf
+team:oeffnen:das|Führ mich in Team an die Stelle, wo es um diesen Vorgang geht.
+team:oeffnen:das|von hier direkt in den passenden chat bei team
+team:oeffnen:das|Das klär ich mit den Leuten direkt, mach Team an der richtigen Stelle auf.
+team:oeffnen:das|temchat zu der sache öffnen
+team:oeffnen:das|also die sache mit der sperrung von eben, da gibts doch ne gruppe in team, geh da rein
+team:oeffnen:das|Zum selben Fall bitte Team anzeigen.
+team:oeffnen:das|lass mal in team weitergucken was dabei rauskam
+team:oeffnen:das|Und die Nachrichten dazu? Team, bitte.
+team:oeffnen:das|Kann ich das in Team sehen? Mach mal.
+team:oeffnen:das|Ich möchte in die Unterhaltung einsteigen, die in Team zu diesem Auftrag läuft.
+team:oeffnen:das|nich hier, in team drüben, selbe geschichte
+team:oeffnen:das|Zeig mir die Teamnachrichten zu genau dieser Aufgabe.
+team:oeffnen:das|wily mach team auf da wo die darüber schreiben
+team:oeffnen:das|Schau, ob es in Team einen Kanal dafür gibt, und öffne ihn gleich.
+team:oeffnen:das|in team bei der sache weiter
+team:oeffnen:das|Bitte mit dem aktuellen Thema in die Team-App wechseln.
+team:oeffnen:das|Geh weida, zoag ma den Chat dazua im Team
+team:oeffnen:das|die kundin von eben, da den chat in team hochholen
+team:oeffnen:das|Ich hab dazu was in Team gelesen, bring mich da nochmal hin.
+team:oeffnen:das|ja und was sagt die gruppe, team aufmachen dazu
+team:oeffnen:das|Reden wir in Team darüber weiter, ich komme mit.
+team:oeffnen:das|mit der sache jetzt in die teamapp und zwar in den richtigen raum
+team:oeffnen:das|Dieses Thema, geöffnet in Team, das wäre jetzt hilfreich.
+team:oeffnen:das|muss kurz nachlesen was da ausgemacht war, zeig mir das in team
+team:oeffnen:das|Nimm mich dafür mit rüber in den Teamchat.
+team:oeffnen:das|sprung nach team, kontext behalten
+team:oeffnen:das|Bevor ich entscheide, will ich die Meinungen dazu in Team lesen. Öffnest du mir das?
+team:oeffnen:das|team auf für den kerl von eben, ich ruf den sonst an
+zwilling:oeffnen:name|Steht Falk schon am Gleis? Zeig ihn mir im Zwilling.
+zwilling:oeffnen:name|zwilling linus
+zwilling:oeffnen:name|Im Zwilling bitte zur Brücke in Übungstal.
+zwilling:oeffnen:name|Wo ist die Baustelle Übungstal in der Zwillingsstadt? Flieg hin.
+zwilling:oeffnen:name|ich such den weißen transporter mit der 7, zeig den im zwilling
+zwilling:oeffnen:name|Führ mich im Zwilling zur Weiche 12 in Testdorf.
+zwilling:oeffnen:name|Zoag ma im Zwilling, wo da Falk heid is
+zwilling:oeffnen:name|I dät gern d'Baustell Übungstal em Zwilling sea
+zwilling:oeffnen:name|Zeich ma im Zwilling, wo dr Linus rumgrebst
+zwilling:oeffnen:name|Wo stickt Enno? Kiek mol in'n Zwilling un wies mi dat
+zwilling:oeffnen:name|Wo es dat Alba dann? Zeich ens em Zwilling
+zwilling:oeffnen:name|du machen Zwilling und suchen Falk Auto
+zwilling:oeffnen:name|bitte zwilling Baustelle in Probeheim ich will gucken weg
+zwilling:oeffnen:name|Könnten Sie im digitalen Zwilling den Kunden Übungstal Netz aufrufen?
+zwilling:oeffnen:name|Ich hätte gern die Spätschicht am Mittwoch in Musterstadt im Zwilling vor Augen.
+zwilling:oeffnen:name|geh im zwilling mal in das büro von cleo
+zwilling:oeffnen:name|Die Übernachtungsrechnung von Linus, wo liegt die im Zwilling? Öffnen bitte.
+zwilling:oeffnen:name|mach den bagger in testdorf im zwilling auf
+zwilling:oeffnen:name|Zwilling: Sicherungsposten Bruno, Standort anzeigen.
+zwilling:oeffnen:name|Stell mich im Zwilling vor das Lager in Musterstadt.
+zwilling:oeffnen:name|zeig im zwiling wer in übungstal nachtschicht hat, also die schicht mein ich
+zwilling:oeffnen:name|Alba ist krank, zeig mir ihre Schicht von morgen im Zwilling.
+zwilling:oeffnen:name|ruf im zwilling die firma probeheim schienenbau auf
+zwilling:oeffnen:name|Kannst du die Aufgabe „Absperrband nachliefern“ im Zwilling öffnen?
+zwilling:oeffnen:name|im zwilling zoom auf falk
+zwilling:oeffnen:name|Ich will wissen, wie es am Bahnübergang Testdorf aussieht. Zwilling auf, da hin.
+zwilling:oeffnen:name|äh der bus vom enno der silberne wo steht der im zwilling
+zwilling:oeffnen:name|Fahr die Zwillingsansicht auf Gleis 3 in Probeheim.
+zwilling:oeffnen:name|zeig mir linus seine wohnung äh unterkunft im zwilling
+zwilling:oeffnen:name|Die Parkquittung von Bruno bitte im Zwilling heraussuchen.
+zwilling:oeffnen:name|zwilling zur sperrpause sonntag übungstal
+zwilling:oeffnen:name|Nimm mich im Zwilling mit zu Cleos Baustelle.
+zwilling:oeffnen:name|Lass uns im Zwilling beim Kunden Testdorf Bahnbau vorbeischauen.
+zwilling:oeffnen:name|hab den schlüssel für den sprinter verlegt, zeig mal im zwilling wo der sprinter steht
+zwilling:oeffnen:name|Den Tunnel bei Übungstal hätte ich gern im Zwilling.
+zwilling:oeffnen:name|im zwilling die aufgabe funkgeräte laden anzeigen
+zwilling:oeffnen:name|Bevor der Kunde anruft: Musterstadt Nord im Zwilling öffnen, schnell.
+zwilling:oeffnen:name|welche leute stehen in testdorf rum, mach mir die baustelle im zwilling auf
+zwilling:oeffnen:name|Bruno anzeigen, Zwilling.
+zwilling:oeffnen:name|kannste im zwilling mal zur cleo hüpfen
+zwilling:oeffnen:name|Für den neuen Kollegen Falk bitte die Karte im Zwilling öffnen.
+zwilling:oeffnen:name|Im Zwilling möchte ich zur Tagschicht von Linus in Probeheim.
+zwilling:oeffnen:name|den anhänger mit den schildern, den großen, im zwilling finden und draufgehen
+zwilling:oeffnen:name|Zwillingsstadt, Haus von Musterstadt Verkehr, los geht's
+zwilling:oeffnen:name|Öffne im Zwilling das Lager für die Warnkleidung.
+zwilling:oeffnen:name|Zum Stellwerk Übungstal möchte ich im Zwilling, nicht nach Testdorf.
+zwilling:oeffnen:name|wily wo is enno heut eingeteilt, zeigs im zwilling
+zwilling:oeffnen:name|Bitte im Zwilling Cleos Bahnticket vom 3. März anzeigen.
+zwilling:oeffnen:name|geh amoi im Zwilling auf d'Baustej Probeheim
+zwilling:oeffnen:name|Ich sitze mit dem Kunden zusammen und möchte ihm im Zwilling die Baustelle Musterstadt Süd zeigen.
+smart:oeffnen:name|Falks Stundenzettel bitte in Smart öffnen.
+smart:oeffnen:name|smart linus
+smart:oeffnen:name|Ich muss Linus umplanen, geh in Smart auf seine Schicht am Dienstag.
+smart:oeffnen:name|mach mal in smart den sprinter mit der 7 auf der muss zum tüv
+smart:oeffnen:name|Wo finde ich in Smart die Sperrpause Übungstal? Öffnen, bitte.
+smart:oeffnen:name|Zoag ma im Smart d'Rechnung vom Kunden Testdorf
+smart:oeffnen:name|Gang em Smart zom Linus, i muss äbbes nochgugga
+smart:oeffnen:name|Mach ma in Smart dem Falk seine Schicht uff, nu glar
+smart:oeffnen:name|Wies mi in Smart de Opgaav mit de Warnwesten
+smart:oeffnen:name|Donn ens en Smart de Baustell Übungstal opmaache
+smart:oeffnen:name|Smart bitte zeigen Schicht von Linus morgen früh
+smart:oeffnen:name|ich brauche Smart mit Hotel Zettel von Enno
+smart:oeffnen:name|Rufen Sie in Smart bitte die Kundenakte Übungstal Netz auf.
+smart:oeffnen:name|Bitte in Smart zur Aufgabe „Sicherheitsplan Testdorf prüfen“ wechseln.
+smart:oeffnen:name|in smart nach falk gucken
+smart:oeffnen:name|Öffne die Krankmeldung von Alba in Smart, damit ich sie bestätigen kann.
+smart:oeffnen:name|smart auf, bruno, urlaub im august
+smart:oeffnen:name|Die Tankquittung über 84 Euro von Falk, bitte in Smart.
+smart:oeffnen:name|geh in smart auf die aufgabe reifen wechseln beim silbernen bus
+smart:oeffnen:name|Für Musterstadt Nord fehlt noch jemand. Zeig mir den Einsatz in Smart.
+smart:oeffnen:name|Kannst du in Smart das Profil von Cleo aufrufen?
+smart:oeffnen:name|ich muss in smart die baustelle in übungstal bearbeiten bring mich hin
+smart:oeffnen:name|Smart, Fahrzeug 22, Schadensmeldung.
+smart:oeffnen:name|hol mir in smart den auftrag von probeheim schienenbau hoch
+smart:oeffnen:name|Ennos Lohnabrechnung liegt doch in Smart, mach sie mir auf.
+smart:oeffnen:name|äh in smart da diese frühschicht am samstag in musterstadt die mein ich, öffnen
+smart:oeffnen:name|Zum Angebot für Testdorf Bahnbau in Smart, bitte.
+smart:oeffnen:name|die unterweisung von linus läuft ab, spring in smart da hin
+smart:oeffnen:name|Hat Alba ihre Stunden eingetragen? Öffne ihren Eintrag in Smart.
+smart:oeffnen:name|smart aufmachen bei cleo ihrer schicht
+smart:oeffnen:name|Lass mich in Smart an die Aufgabe Funkgeräte zurückgeben ran.
+smart:oeffnen:name|In Smart hätte ich gern den Einsatzplan für Probeheim KW 32 geöffnet.
+smart:oeffnen:name|geh doch mal in smart auf den kunden musterstadt verkehr da stimmt was mit der adresse nicht
+smart:oeffnen:name|Brunos Führerscheinkontrolle, in Smart, jetzt gleich.
+smart:oeffnen:name|schmart öffnen baustelle übungstal
+smart:oeffnen:name|Zeig mir mal, was in Smart bei Enno alles offen ist, geh direkt zu ihm.
+smart:oeffnen:name|den bahnbeleg von linus den vom montag in smart zeigen
+smart:oeffnen:name|Ich will die Nachtschicht Testdorf absagen, bring mich in Smart zu ihr.
+smart:oeffnen:name|I miassat an Falk seine Papiere im Smart seng
+smart:oeffnen:name|wechsel in smart zum transporter von bruno
+smart:oeffnen:name|Bitte einmal Smart für die Bestellung der Helmlampen öffnen.
+smart:oeffnen:name|smart, aufgabe rückruf musterstadt gleisbau
+smart:oeffnen:name|Stell mir in Smart die Schicht am Bahnübergang Testdorf ein, ich möchte sie ansehen.
+smart:oeffnen:name|du zeig in smart mal die rechnung nummer 118
+smart:oeffnen:name|Bei Cleo fehlt ein Nachweis, öffne sie bitte in Smart.
+smart:oeffnen:name|Direkt in Smart zu Baustelle Probeheim West, ohne Umweg.
+smart:oeffnen:name|kannste in smart falk seine arbeitsschuhe bestellung aufmachen
+smart:oeffnen:name|Schau in Smart unter Übungstal nach und lass die Seite für mich offen.
+smart:oeffnen:name|will nur kurz meine schicht in probeheim sehen, mach die in smart auf
+smart:oeffnen:name|Die Aufgabe, die Alba mir gegeben hat, also Schilder zählen, bitte in Smart anzeigen.
+team:oeffnen:name|Ist Falk online? Öffne seinen Chat in Team.
+team:oeffnen:name|team linus
+team:oeffnen:name|Ich brauche in Team die Gruppe Übungstal.
+team:oeffnen:name|mach mal den chat mit falk auf, in team mein ich
+team:oeffnen:name|Bring mich in Team zum Kanal der Sperrpause Musterstadt.
+team:oeffnen:name|Zoag ma im Team, wos da Linus gschriem hod
+team:oeffnen:name|Mach em Team d'Grupp Übungstal uff, sei so guad
+team:oeffnen:name|Gomm, mach ma in Team den Schätt mit'm Falk off
+team:oeffnen:name|Ik mutt in Team in de Grupp Testdorp, bring mi dor hen
+team:oeffnen:name|Zeich mer ens em Team, wat et Alba jeschrivve hät
+team:oeffnen:name|ich muss reden mit Linus, bitte Team öffnen Chat
+team:oeffnen:name|du machen Gruppe Probeheim auf in Team ja
+team:oeffnen:name|Öffnen Sie bitte in Team den Gesprächsverlauf mit dem Kunden Übungstal Netz.
+team:oeffnen:name|Den Kanal „Fuhrpark Sprinter 7“ in Team aufrufen, bitte.
+team:oeffnen:name|geh in team in die gruppe der frühschicht montag
+team:oeffnen:name|Hat Cleo geantwortet? Bring mich in Team zu ihr.
+team:oeffnen:name|team auf bei bruno, der hat mir ein foto geschickt
+team:oeffnen:name|Ich möchte in Team lesen, was zur Aufgabe Helmlampen besprochen wurde.
+team:oeffnen:name|wo is in team der chat von der baustelle musterstadt süd
+team:oeffnen:name|Enno wollte mir was sagen, mach sein Fenster in Team auf.
+team:oeffnen:name|in team auf die unterhaltung zu ennos hotelrechnung gehen
+team:oeffnen:name|Teamchat Nachtschicht Übungstal, danke!
+team:oeffnen:name|Kannst du die Gruppe mit Alba und Linus in Team öffnen?
+team:oeffnen:name|spring mal eben in team rüber zu falk ich muss den was fragen
+team:oeffnen:name|Zeig mir im Team den Verlauf zum Auftrag Testdorf Bahnbau.
+team:oeffnen:name|äh team äh die gruppe mit den sicherungsposten aus probeheim da rein
+team:oeffnen:name|Mit Cleo muss ich in Team was klären, bitte öffnen.
+team:oeffnen:name|team, bürorunde musterstadt
+team:oeffnen:name|Lass mich in Team in den Raum für die Schicht am Bahnübergang Testdorf.
+team:oeffnen:name|mach in tem den chat vom linus auf
+team:oeffnen:name|Wechsle bitte in Team zur Unterhaltung über den defekten Anhänger.
+team:oeffnen:name|der bruno schreibt mir dauernd, zeig den mal in team
+team:oeffnen:name|In Team gab es Fragen zu Albas Urlaub. Bring mich dahin.
+team:oeffnen:name|hol mal in team das gespräch mit musterstadt verkehr her
+team:oeffnen:name|Zu Falk in Team, und zwar in den Einzelchat, nicht in die Gruppe.
+team:oeffnen:name|bei team die gruppe fahrdienst aufklappen
+team:oeffnen:name|Such in Team die Gruppe Lager Übungstal und geh rein.
+team:oeffnen:name|ich will gucken was enno in team wegen testdorf geschrieben hat, öffne seinen chat
+team:oeffnen:name|Team bitte, Schichtgruppe Samstag Probeheim.
+team:oeffnen:name|I mog an Chat mit da Alba, im Team, pack ma's
+team:oeffnen:name|kannst du mal den kanal für neue mitarbeiter in team zeigen
+team:oeffnen:name|Es geht um Brunos Führerschein, die Kollegen haben in Team darüber geschrieben. Öffne das Gespräch.
+team:oeffnen:name|team musterstadt nord chat zeigen
+team:oeffnen:name|Ich würde gern in Team mit Linus sprechen, machst du mir den Chat auf?
+team:oeffnen:name|Die Runde zur Rechnung 118, wo ist die in Team? Hin da.
+team:oeffnen:name|geh bitte auf cleo ihre nachrichten in team
+team:oeffnen:name|Für die Aufgabe Reifenwechsel gibt es in Team einen Chat, den bitte.
+team:oeffnen:name|ab in team zur truppe von falk
+team:oeffnen:name|Die Kollegen in Übungstal warten, öffne in Team ihren Gruppenchat.
+team:oeffnen:name|will in team zum kunden probeheim schienenbau schauen ob der sich gemeldet hat
+zwilling:oeffnen:nichts|Zwilling starten.
+zwilling:oeffnen:nichts|ich hätt gern mal den zwilling
+zwilling:oeffnen:nichts|Lass uns einen Blick in die Zwillingsstadt werfen.
+zwilling:oeffnen:nichts|auf zum zwilling
+zwilling:oeffnen:nichts|Können wir kurz in den Zwilling wechseln?
+zwilling:oeffnen:nichts|I wui in Zwilling nei
+zwilling:oeffnen:nichts|Mach mr dr Zwilling uff, bittschee
+zwilling:oeffnen:nichts|Nu los, ab in dn Zwilling
+zwilling:oeffnen:nichts|Ik will na'n Zwilling röver
+zwilling:oeffnen:nichts|Loss mer ens en dä Zwilling jonn
+zwilling:oeffnen:nichts|bitte öffnen Zwilling ich nicht finden
+zwilling:oeffnen:nichts|wo Zwilling? du aufmachen
+zwilling:oeffnen:nichts|Bitte rufen Sie den digitalen Zwilling auf.
+zwilling:oeffnen:nichts|Hättest du die Güte, mir den Zwilling hochzufahren?
+zwilling:oeffnen:nichts|zwillings app
+zwilling:oeffnen:nichts|zeig mal zwilling
+zwilling:oeffnen:nichts|Ich war heute noch gar nicht im Zwilling, mach ihn mal auf.
+zwilling:oeffnen:nichts|ähm ja mach doch einfach mal den zwilling an
+zwilling:oeffnen:nichts|Den Zwilling, bitte!
+zwilling:oeffnen:nichts|spring rüber zum zwilling
+zwilling:oeffnen:nichts|Schalt um auf Zwilling.
+zwilling:oeffnen:nichts|Wie sieht unsere Firma im Zwilling aus? Öffne ihn mal.
+zwilling:oeffnen:nichts|zwillng öffnen
+zwilling:oeffnen:nichts|Guten Morgen Wily, als Erstes den Zwilling bitte.
+zwilling:oeffnen:nichts|kannste ma zwilling aufmachen
+zwilling:oeffnen:nichts|Ich möchte ein bisschen durch den Zwilling spazieren.
+zwilling:oeffnen:nichts|zwilling laden
+zwilling:oeffnen:nichts|Leg mir den Zwilling auf den Bildschirm.
+zwilling:oeffnen:nichts|Der Chef will den Zwilling sehen, öffne den schon mal.
+zwilling:oeffnen:nichts|weg hier und rein in den zwilling
+zwilling:oeffnen:nichts|Einmal den Zwilling für mich, sei so nett.
+zwilling:oeffnen:nichts|gib mir den zwilling
+zwilling:oeffnen:nichts|Öffne unsere digitale Stadt, den Zwilling.
+zwilling:oeffnen:nichts|geh jetzt mal bitte auf die zwilling seite
+zwilling:oeffnen:nichts|Mir ist nach Zwilling, starte den mal.
+zwilling:oeffnen:nichts|zum zwilling wechseln danke
+zwilling:oeffnen:nichts|Kannst du mich in den Zwilling lassen?
+zwilling:oeffnen:nichts|digitaler zwilling öffnen bitte schnell
+zwilling:oeffnen:nichts|Wo geht's denn hier zum Zwilling?
+zwilling:oeffnen:nichts|Hol den Zwilling nach vorn.
+zwilling:oeffnen:nichts|ich brauch kurz den zwilling
+zwilling:oeffnen:nichts|So, Feierabend mit Papierkram, jetzt Zwilling.
+zwilling:oeffnen:nichts|zeig dem neuen mal wie der zwilling aussieht, mach ihn auf
+zwilling:oeffnen:nichts|Ich bitte darum, den Zwilling zu öffnen.
+zwilling:oeffnen:nichts|Führ mich mal zum Zwilling hinüber
+zwilling:oeffnen:nichts|jo zwilling
+zwilling:oeffnen:nichts|Schmeiß den Zwilling an!
+zwilling:oeffnen:nichts|Als Nächstes möchte ich mit dem Zwilling arbeiten.
+zwilling:oeffnen:nichts|Zoag ma hoid an Zwilling
+zwilling:oeffnen:nichts|wily zwilling auf aber zackig
+smart:oeffnen:nichts|Smart starten bitte.
+smart:oeffnen:nichts|was steht heute an, mach smart auf
+smart:oeffnen:nichts|Ich möchte meinen Arbeitstag planen, öffne Smart.
+smart:oeffnen:nichts|ab zu smart
+smart:oeffnen:nichts|Kannst du Smart kurz aufrufen?
+smart:oeffnen:nichts|I brauch as Smart, geh zua
+smart:oeffnen:nichts|Mach gschwend s'Smart uff
+smart:oeffnen:nichts|Ei horsche, mach ma's Smart an
+smart:oeffnen:nichts|Smart apen maken, wees so goot
+smart:oeffnen:nichts|Isch muss ens en et Smart erin
+smart:oeffnen:nichts|du bitte Smart öffnen jetzt
+smart:oeffnen:nichts|ich wollen gehen in Smart
+smart:oeffnen:nichts|Bitte leiten Sie mich zu Smart weiter.
+smart:oeffnen:nichts|Rufen Sie mir freundlicherweise die Anwendung Smart auf.
+smart:oeffnen:nichts|smart
+smart:oeffnen:nichts|smart app starten
+smart:oeffnen:nichts|Einmal rüber ins Smart, bitte schön.
+smart:oeffnen:nichts|hab feierabend muss noch schnell in smart
+smart:oeffnen:nichts|Moin Wily, wirf mal Smart an.
+smart:oeffnen:nichts|smatr aufmachn
+smart:oeffnen:nichts|Ich brauche Smart auf dem Handy, öffne es mal.
+smart:oeffnen:nichts|zeig smart
+smart:oeffnen:nichts|Schalte jetzt auf Smart um.
+smart:oeffnen:nichts|Gib mir bitte mal die Übersicht in Smart.
+smart:oeffnen:nichts|kannste smart anmachen ich hab die hände voll
+smart:oeffnen:nichts|Wo ist Smart? Hin da.
+smart:oeffnen:nichts|Lass uns zu Smart gehen.
+smart:oeffnen:nichts|so und jetzt smart
+smart:oeffnen:nichts|Meine Aufgaben für heute, in Smart.
+smart:oeffnen:nichts|Ich würde jetzt gern mit Smart arbeiten.
+smart:oeffnen:nichts|hol smart mal auf den schirm
+smart:oeffnen:nichts|Erst Kaffee, dann Smart. Kaffee hab ich, also los.
+smart:oeffnen:nichts|spring zu smart
+smart:oeffnen:nichts|Smart, aber flott!
+smart:oeffnen:nichts|ähm wie hieß das smart glaub ich, mach das mal auf
+smart:oeffnen:nichts|Bring mich auf die Startseite von Smart.
+smart:oeffnen:nichts|ich find smart nicht mehr kannst du das öffnen
+smart:oeffnen:nichts|Öffne doch mal eben Smart für mich.
+smart:oeffnen:nichts|smart laden
+smart:oeffnen:nichts|Den Tagesplan in Smart bitte anzeigen.
+smart:oeffnen:nichts|Ich will nachsehen, was noch offen ist, also Smart auf.
+smart:oeffnen:nichts|nach smart wechseln
+smart:oeffnen:nichts|Guten Morgen, ich fange an. Smart bitte.
+smart:oeffnen:nichts|mach das smart programm an
+smart:oeffnen:nichts|Verlass das hier und geh zu Smart.
+smart:oeffnen:nichts|Lass mich mal ins Smart gucken
+smart:oeffnen:nichts|Wärst du so lieb und öffnest Smart?
+smart:oeffnen:nichts|tu smart auf
+smart:oeffnen:nichts|Smart wäre jetzt gut.
+smart:oeffnen:nichts|bin aufm weg zur arbeit, öffne schon mal smart
+team:oeffnen:nichts|Team starten, bitte.
+team:oeffnen:nichts|gibts was neues in team, mach mal auf
+team:oeffnen:nichts|Ich möchte meine Chats sehen, öffne Team.
+team:oeffnen:nichts|auf nach team
+team:oeffnen:nichts|Kannst du mal eben die Team-App aufrufen?
+team:oeffnen:nichts|Geh, mach as Team auf, i wui schaung ob wer gschriem hod
+team:oeffnen:nichts|Mach s'Team uff, i will gugga
+team:oeffnen:nichts|Mach ma Team off, vielleicht hat eener geschriem
+team:oeffnen:nichts|Bring mi na Team hen
+team:oeffnen:nichts|Jangk ens op Team
+team:oeffnen:nichts|ich möchte Team gucken, bitte aufmachen
+team:oeffnen:nichts|du öffnen Team für Nachrichten
+team:oeffnen:nichts|Würden Sie mich bitte zu Team weiterleiten?
+team:oeffnen:nichts|Bitte die Anwendung Team aufrufen.
+team:oeffnen:nichts|team
+team:oeffnen:nichts|team app auf
+team:oeffnen:nichts|Hab ich ungelesene Nachrichten? Zeig mir Team.
+team:oeffnen:nichts|mein handy hat gebimmelt, mach team auf
+team:oeffnen:nichts|Einmal Team auf den Bildschirm.
+team:oeffnen:nichts|taem öffnen
+team:oeffnen:nichts|Schalte rüber auf Team.
+team:oeffnen:nichts|ich muss in team rein
+team:oeffnen:nichts|Lass mal sehen, was in Team los ist.
+team:oeffnen:nichts|zeig mir alle chats in team
+team:oeffnen:nichts|Hey Wily, Team bitte aufmachen, danke.
+team:oeffnen:nichts|die nachrichten app team, starte die
+team:oeffnen:nichts|Jetzt brauche ich Team.
+team:oeffnen:nichts|spring zu team
+team:oeffnen:nichts|Ich würde gern mal wieder in Team reinschauen.
+team:oeffnen:nichts|wechsel in die team ansicht
+team:oeffnen:nichts|Nur kurz Team, dann komm ich zurück.
+team:oeffnen:nichts|wo sind die chats, ach in team, dann da hin
+team:oeffnen:nichts|Öffne mir bitte die Startseite von Team.
+team:oeffnen:nichts|kannste team anschmeißen
+team:oeffnen:nichts|Wärst du so nett, mir Team aufzumachen?
+team:oeffnen:nichts|team auf und zwar pronto
+team:oeffnen:nichts|Bevor ich losfahre, noch schnell in Team schauen.
+team:oeffnen:nichts|ähm team also das mit den nachrichten bitte
+team:oeffnen:nichts|Zum Teamchat, bitte.
+team:oeffnen:nichts|hol team nach vorne
+team:oeffnen:nichts|Ich gehe jetzt zu Team, komm mit.
+team:oeffnen:nichts|tu ma team auf
+team:oeffnen:nichts|Die Chatübersicht von Team hätte ich gern.
+team:oeffnen:nichts|raus hier, team rein
+team:oeffnen:nichts|Pause vorbei. Team auf!
+team:oeffnen:nichts|bin wieder da, was hab ich in team verpasst, öffnen
+team:oeffnen:nichts|Ruf Team auf, ich will Nachrichten lesen.
+team:oeffnen:nichts|wechsel mal zu team rüber
+team:oeffnen:nichts|Als Erstes heute: Team.
+team:oeffnen:nichts|I dät gern ens Team nei
+team:schreiben:das|Gib das bitte an alle in Team weiter.
+team:schreiben:das|setz das mal in den team chat
+team:schreiben:das|Die Kollegen sollten das wissen, poste es in Team.
+team:schreiben:das|schick das in team rum damit keiner fragt
+team:schreiben:das|Leite deine letzte Antwort in Team weiter.
+team:schreiben:das|Schreib des ins Team nei, dass olle wissn
+team:schreiben:das|Dua des en da Teamchat nei schreiba
+team:schreiben:das|Schreib das ma in Team nein, sonst weeß das wieder geener
+team:schreiben:das|Schriev dat man in Team rin, dat all Bescheed weet
+team:schreiben:das|Schriev dat ens en et Team, dat et jeder lese kann
+team:schreiben:das|du schreiben das in Team für alle bitte
+team:schreiben:das|bitte schicken diese Info nach Team Gruppe
+team:schreiben:das|Bitte veröffentlichen Sie die eben genannte Auskunft in Team.
+team:schreiben:das|Könnten Sie das Ergebnis unserer Unterhaltung in Team mitteilen?
+team:schreiben:das|hau das in team rein
+team:schreiben:das|Stell die Zusammenfassung von eben in Team ein.
+team:schreiben:das|sag das den anderen in team
+team:schreiben:das|Teil das in Team, aber freundlich formuliert.
+team:schreiben:das|ja so passts, ab damit in den teamchat als nachricht
+team:schreiben:das|Genau diesen Text bitte als Nachricht in Team absenden.
+team:schreiben:das|kannste das kurz in team reinschreiben, ich hab dreckige finger
+team:schreiben:das|Informier die Gruppe in Team darüber.
+team:schreiben:das|in team melden dass das so ist wie du grad gesagt hast
+team:schreiben:das|Das gehört in Team, schreib es da rein.
+team:schreiben:das|posten in team
+team:schreiben:das|Kopier das doch mal rüber in den Team-Chat und schick es ab.
+team:schreiben:das|mach da ne nachricht draus und raus damit in team
+team:schreiben:das|Damit alle Bescheid wissen: bitte in Team bekannt geben.
+team:schreiben:das|shcreib das bei team rein
+team:schreiben:das|Kannst du den Kollegen in Team ausrichten, was wir gerade festgelegt haben?
+team:schreiben:das|das mit der verspätung von eben bitte in team durchgeben
+team:schreiben:das|Diese Liste möchte ich in Team stehen haben, sende sie hin.
+team:schreiben:das|wily schreib das team
+team:schreiben:das|Halte das bitte schriftlich in Team fest, als Beitrag für alle.
+team:schreiben:das|ich will dass das jeder liest also ins team damit als nachricht
+team:schreiben:das|Verfass dazu eine kurze Mitteilung in Team.
+team:schreiben:das|gib in team bescheid dazu
+team:schreiben:das|Super, danke. Das Gleiche noch für die anderen in Team schreiben.
+team:schreiben:das|Lass die Leute in Team wissen, was du mir gerade gesagt hast.
+team:schreiben:das|pack das als nachricht in unsere team gruppe
+team:schreiben:das|Die neue Uhrzeit, die du eben genannt hast, bitte in Team posten.
+team:schreiben:das|Sog des dene andern im Team aa no
+team:schreiben:das|tu das ma in team verkünden
+team:schreiben:das|Schick's in Team!
+team:schreiben:das|Übermittle den besprochenen Stand bitte an die Kollegen über Team.
+team:schreiben:das|äh ja das kannst du so in team schreiben denk ich
+team:schreiben:das|Nicht nur mir sagen, sondern auch in Team schreiben, bitte.
+team:schreiben:das|ist wichtig, bitte sofort in team an alle raus
+team:schreiben:das|Fass das in zwei Sätzen zusammen und schreib es in Team.
+team:schreiben:das|den hinweis von grade hätte ich gern in team drin, für die ganze mannschaft
