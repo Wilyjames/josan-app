@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { zeitleiste, zlPlatz, zlMarken, zlWann } from "../zeitleiste1226.js";
+import { zeitleiste, zlPlatz, zlMarken, zlTage, zlWann } from "../zeitleiste1226.js";
 import { berlinMinuten, berlinTeile } from "../../../v2/kern/zeit.js";
 const J = berlinMinuten("2026-12-22", "14:03"), um = (t, z) => berlinMinuten(t, z), s = (t, a, b, x = {}) => ({ von: um(t, a), bis: um(t, b), was: "Baustelle A", ...x });
 describe("Zeitleiste jetzt → 24 Std. → 7 Tage", () => {
@@ -45,4 +45,12 @@ describe("Zeitleiste jetzt → 24 Std. → 7 Tage", () => {
     expect(zlMarken(J).filter((q) => q.art === "tag").map((q) => q.t)).toEqual(["Do", "Fr", "Sa", "So", "Mo", "Di"]);
   });
   it("wann : morgen, Wochentag", () => { expect(zlWann({ art: "schicht", von: um("2026-12-23", "06:00") }, J)).toBe("morgen, 06:00 Uhr"); expect(zlWann({ art: "schicht", von: um("2026-12-26", "06:00") }, J)).toBe("Sa 26.12., 06:00 Uhr"); });
+  it("Telefon : ein Zeichen je Tag, genau über seinem Tag ; keine Sache geht verloren", () => {
+    for (const j of [J, um("2026-03-28", "20:00"), um("2026-10-24", "23:50"), um("2026-12-31", "00:00")]) {
+      const h = [-3, 0, 5, 20, 26, 50, 100, 150, 166].map((n) => ({ von: j + n * 60, bis: j + n * 60 + 480, was: "x" })), z = zeitleiste({ jetzt: j, gefahr: h, fristen: [{ tag: "2020-01-01", was: "alt" }], jeTag: true });
+      expect(z.punkte.reduce((n, p) => n + p.n, 0)).toBe(z.schichten + z.fristen); expect(z.schichten).toBe(9); expect(z.punkte[0].fristen).toBe(1);
+      const m = zlTage(j); expect(m.map((q) => q.x)).toEqual([0, 1, 2, 3, 4, 5, 6, 7].map((d) => d / 7)); expect(new Set(m.map((q) => q.tag)).size).toBe(8); expect(m[0].t).toBe("Heute");
+      for (const p of z.punkte) expect(m.find((q) => q.x === p.x).tag).toBe(p.t); expect(z.marken).toEqual(m);
+    }
+  });
 });
