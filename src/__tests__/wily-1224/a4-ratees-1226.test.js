@@ -15,8 +15,8 @@ describe("der Auftrag oder die Frage kommt an", () => {
     [U, "Elif soll ab dem 4. Januar ein Zimmer in Haus Muster bekommen, zwei Wochen lang", /^Buche eine Unterkunft für Elif Fantasius in Haus Muster ab 04\.01\.2027 bis 18\.01\.2027/u],
     [U, "max und arvid streiten dauernd, steck den arvid in zimmer zwei", /^Leg Arvid Brachfeld in Zimmer 2/u], [U, "arvid schnarcht, leg den cleo in zimmer drei", /^Leg Cleo Musterfeld in Zimmer 3/u],
     [U, "in der wohnung modell tropft der hahn, der vermieter soll das wissen", /^Melde ein Problem in der Wohnung Modell: Hahn tropft$/u], [U, "cleo ist krank und liegt im zimmer, reicht die buchung über das wochenende", /^⇢unt-f8 .*Cleo Musterfeld/u],
-    [P, "bei welchen aufträgen fehlt uns der bauleiter", /^⇢frei-f2 .*Ansprechpartner/u], [P, "wie viel prozent ist projekt eins fertig", /^⇢pro-f3 .*Projekt Eins/u],
-    [P, "trag mir für den 12. januar 14 uhr eine besprechung mit infrago ein", /^Erinner mich am 12\.01\.2027 um 14:00 Uhr an: Besprechung mit Infrago/u], [P, "meeting mit kunde eins am 7. januar um neun, schreib mir das in den kalender", /^Erinner mich am 07\.01\.2027 um 9:00 Uhr an: Meeting mit Kunde Eins/u],
+    [P, "bei welchen aufträgen fehlt uns der bauleiter", /^⇢frei-f2 .*Ansprechpartner/u], [P, "wie viel prozent ist projekt eins fertig", /^⇢pro-f3 .*Projekt Eins/u], [P, "wie weit ist projekt übung eins, in prozent", /^⇢pro-f3 .*Projekt Übung Eins/u],
+    [P, "trag mir für den 12. januar 14 uhr eine besprechung mit infrago ein", /^Erinner mich am 12\.01\.2027 um 14:00 Uhr an: Besprechung mit InfraGo/u], [P, "meeting mit kunde eins am 7. januar um neun, schreib mir das in den kalender", /^Erinner mich am 07\.01\.2027 um 9:00 Uhr an: Meeting mit Kunde Eins/u],
     [P, "Bereite den Kundentermin mit Kunde Eins am 7. Januar vor", /^Bereite den Kundentermin/u],
   ])("%s : %s", (d, q, re) => expect(A.satzVon(q, d, { bueroBefehl, unterwegs })).toMatch(re));
 });
@@ -25,4 +25,13 @@ it("was anders gemeint ist, bleibt, was es war", () => {
   for (const [d, q] of [[F, "nimm den schlüssel von cleo aus dem auto"], [F, "wer ist aus der fahrt raus"], [F, "cleo ist krank"], [U, "elif soll in ein anderes zimmer"], [U, "leg arvid und cleo in zimmer drei"], [P, "wann ist der termin mit kunde eins"], [P, "setz das budget von projekt eins um 10 prozent hoch"], [P, "bei auftrag A-9002 fehlt der bauleiter"], [U, "zahlt der vermieter die heizung"]]) { const s = hausFrage(q, o(d)); expect(s, q).toBe(null); }
   for (const [d, q] of [[F, "nimm den schlüssel von cleo aus dem auto"], [F, "wer ist aus der fahrt raus"], [U, "elif soll in ein anderes zimmer"]]) expect((hausFrei(q, o(d)) || {}).id || "", q).not.toMatch(/fg_weg|uk_buchen/u);
   for (const q of ["Welche Angebote sind offen?", "Schick das Angebot an InfraGo raus"]) expect((mundAmt(q, o(P)) || {}).kopf || "").not.toMatch(/schreibe ich nicht selbst/u);
+});
+it("ein Ort, den der Plan nicht kennt, steht im Satz ; ein Name, ein Tag oder « früh » ist kein Ort", () => {
+  const s = (q) => A.satzVon(q, F, { bueroBefehl, unterwegs });
+  expect(s("neue fahrt mo fulda, ida fährt, bus 5, cleo und enno mit")).toMatch(/nach Fulda .*Fahrer Ida .*Mitfahrer Cleo Musterfeld und Enno Sandmark/u);
+  for (const q of ["neue fahrt mo früh, ida fährt, bus 5", "neue fahrt montag, ida fährt, cleo mit"]) expect(s(q), q).not.toMatch(/nach (?:Früh|Montag|Ida)/u);
+});
+it("die Erinnerung heißt, wie sie gesagt wurde, ohne « An: »", async () => {
+  const { wacheAusSatz } = await import("../../lib/assistent/wacheSatz.js");
+  expect(wacheAusSatz("Erinner mich am 12.01.2027 um 14:00 Uhr an: Besprechung mit InfraGo", { baustellen: [], jetzt: A.JETZT }).text).toBe("Besprechung mit InfraGo"); expect(wacheAusSatz("Erinner mich morgen um 9 Uhr an den Anruf", { baustellen: [], jetzt: A.JETZT }).text).toBe("Denk an den Anruf");
 });

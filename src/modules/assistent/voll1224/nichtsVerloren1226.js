@@ -15,10 +15,12 @@ const amSteuer = (w, l) => l.find((n) => new RegExp(`(?:^|[^\\p{L}])${fest(vorna
 const HAUS = /(?:die|der|eine[rnm]?)\s+Unterkunft(?=\s|:|$)(?!\s+\p{Lu})/u;
 
 /** Die Fahrt : Tag, Fahrer, Mitfahrer, Auto, Abfahrt. */
+/** « neue fahrt mo hanau, … », « fahrt nach hanau » : ein Ort, den der Plan nicht kennt, steht trotzdem im Satz ; die Karte sagt, dass er fehlt. */
+const fremderOrt = (w) => { const m = /(?:^|\s)fahrt\s+(?:(?:am|für|ab)\s+)?(?:(?:\p{L}+tag|mittwoch|mo|di|mi|do|fr|sa|so|morgen|heute|übermorgen|\d\d?\.\S*)\s+)?(nach\s+)?(\p{L}{4,})(?=\s*(?:,|$))/iu.exec(txt(w.gesagt)), x = m && m[2]; return x && !(w.personen || []).some((n) => klein(n).split(/\s+/u).includes(klein(x))) && !/^(?:\p{L}+tag|mittwoch|morgen|heute|übermorgen|anlegen|erstellen|eintragen|planen|machen|bitte|früh|abends?|hause|kombi|kastenwagen|kleinwagen|fahrer|fahrerin|mitfahrer|treffpunkt|abfahrt)$/iu.test(x) ? `${x[0].toUpperCase()}${x.slice(1)}` : ""; };
 function fahrtNeu(s, w) {
   const erst = (/:\s*(?:de[rmn]\s+|die\s+)?(\p{L}+)\s+(?:mit|fährt|holt|nimmt)(?!\p{L})/iu.exec(w.s) || [])[1]; if (erst && !(w.personen || []).some((n) => klein(n).split(/\s+/u).includes(klein(erst)))) return s;   // « max mit arvid », und die App kennt keinen Max : der Fahrer bleibt offen, nie rückt Arvid nach
   const l = gesagte(w), fahrer = (/Fahrer(?:in)?\s+(\p{Lu}[\p{L}-]+(?:\s+\p{Lu}[\p{L}-]+)?)/u.exec(s) || /\bfür\s+(\p{Lu}[\p{L}-]+\s+\p{Lu}[\p{L}-]+)/u.exec(s) || [])[1] || "", vorn = l.find((n) => klein(n) === klein(fahrer)) || amSteuer(w, l), mit = l.filter((n) => n !== vorn && !da(s, n));
-  let t = s; if (vorn && !da(t, vorn)) t += `, Fahrer ${vorn}`; if (mit.length) t += `, Mitfahrer ${reihe(mit)}`;
+  const fremd = !w.ort && !/\snach\s/u.test(s) ? fremderOrt(w) : ""; let t = fremd ? s.replace(/^(Leg (?:eine|die) (?:neue )?Fahrt)/u, `$1 nach ${fremd}`) : s; if (vorn && !da(t, vorn)) t += `, Fahrer ${vorn}`; if (mit.length) t += `, Mitfahrer ${reihe(mit)}`;
   if (w.wagen && !w.wagen2 && !da(t, w.wagen)) t += `, Auto ${w.wagen}`; if (w.uhr && !/\d{1,2}:\d{2}/u.test(t)) t += `, Abfahrt ${w.uhr} Uhr`; return t;
 }
 const an = (s, wort) => `${s.replace(/[\s.!]+$/u, "")} ${wort}`;
