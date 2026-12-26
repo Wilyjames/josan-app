@@ -15,7 +15,7 @@
 // ============================================================
 import { dauerWort } from "./logic.js"; import { DEMO } from "../../lib/storage.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { verlaufAkteur } from "../../lib/verlauf.js"; import { REGEL, vorabRpc } from "../../lib/refusVorab1218.js";   // P015-F5 · F-080-8
 import { NOTATION_REGELN_STANDARD } from "../notation/logic.js";
-import { statusParken, statusNachsenden, statusWartende, netzFehlt, statusHierMerken, statusHierWartend, statusAngekommen } from "./statusWarteschlange.js"; import { netzStummAn } from "../../lib/netzStumm1223.js";   // MA-TELEFON 23.12 : sans réseau, le geste attend avec son heure
+import { statusParken, statusNachsenden, statusWartende, netzFehlt, statusHierMerken, statusHierWartend, statusAngekommen, statusNeu, statusNichtMehrNeu } from "./statusWarteschlange.js"; import { gesteFrist } from "../../lib/storage.js"; import { kontoSchnell, nichtWarten } from "./statusVorlegen1226.js"; import { netzStummAn } from "../../lib/netzStumm1223.js";   // MA-TELEFON 23.12 : sans réseau, le geste attend avec son heure
 
 export const CHECKIN_STATUS = [
   { key: "unterwegs", api: "unterwegs", label: "🚗 Unterwegs", toast: "🚗 Unterwegs gemeldet" },
@@ -99,7 +99,8 @@ async function jetztMelden({ ref, status, startIso = null, baustelle = null, vor
  *  garde le premier geste, un envoi répété ne change rien). AUS : la réponse seule, comme avant. */
 export const STATUS_STILL_MS = 4000, STATUS_NOCHMAL_MS = 15000;
 export async function statusMelden(a, { ms = STATUS_STILL_MS } = {}) {
-  if (DEMO || !netzStummAn()) return jetztMelden(a);
+  if (DEMO) return jetztMelden(a); if (nichtWarten()) return zuerstGelegt(a, ms);   // Z3 26.12 : fin du fichier
+  if (!netzStummAn()) return jetztMelden(a);
   const am = new Date().toISOString(), lauf = jetztMelden({ ...a, am }); let uhr = null, hier = [], da = false;
   const still = new Promise((ok) => { uhr = setTimeout(async () => { try {
     const { supabase } = await import("../../supabase.js"), konto = await kontoVon(supabase);
@@ -142,4 +143,27 @@ export async function eigeneStatusLesen(refs = []) {
 /** P015-F5 (11.11.2026) — `ma_status_lesen` exige schreiben.plan : sans ce droit l'appel ne part pas (plus de 403 ni d'erreur console à chaque ouverture d'Anträge). */
 export async function statusLesenFuer(drole, seit = null) {
   return drole && darfSchreiben("plan", drole, schreibRechteAktuell()) ? statusLesen(seit) : null;
+}
+
+// ============================================================
+//  Z3 · 26.12.2026 (netz:nicht_warten_1226) — LE STATUT EST SUR LE TÉLÉPHONE AVANT L'ENVOI. Il n'y entrait qu'après l'échec, ou après 4 s de silence : l'app fermée
+//  avant, « Unterwegs », « Vor Ort » ou « Feierabend » n'étaient nulle part au serveur, alors que l'écran les montrait. Ici : rangé d'abord, avec son heure ; retiré à la
+//  réponse, oui ou non ; après `ms` sans réponse, ou si la personne s'en va, il attend comme un geste sans réseau. Le serveur garde le premier geste : jamais deux.
+// ============================================================
+async function zuerstGelegt(a, ms) {
+  const am = new Date().toISOString(), konto = await kontoSchnell();
+  const hier = [...(a.status === "feierabend" && a.vorOrtAm ? [{ konto, ref: a.ref, status: "vorort", am: a.vorOrtAm }] : []), { konto, ref: a.ref, status: a.status, am }];
+  const schonDa = hier.map((x) => statusWartende().some((y) => y.konto === x.konto && y.ref === x.ref && y.status === x.status));   // attend depuis un geste d'avant : il reste visible et part le premier
+  const neu = hier.filter((x, i) => !schonDa[i]); neu.forEach(statusNeu);
+  if (!hier.every(statusParken)) { neu.forEach(statusAngekommen); return jetztMelden({ ...a, am }); }   // l'appareil ne garde rien : le chemin d'avant
+  let still = false; const warten = () => { still = true; neu.forEach(statusNichtMehrNeu); hier.forEach(statusHierMerken); nochmal(); };
+  const lauf = jetztMelden({ ...a, am }).then((r) => {
+    if (r && r.wartet) { if (!still) warten(); } else if (r && r.ok) hier.forEach(statusAngekommen);
+    else if (r && r.bleibt) neu.forEach(statusNichtMehrNeu); else if (!still) neu.forEach(statusAngekommen);   // un non à l'écran : rien ne reste ; un non tardif : le prochain essai l'écrit sur la ligne
+    return r;
+  });
+  const frist = gesteFrist(ms, { kurzMs: ms, stille: false }), x = await Promise.race([lauf, frist.p.then(() => null)]); frist.aus();
+  if (x) return x;
+  if (!still) warten();
+  return { ok: true, wartet: true, stumm: true };
 }

@@ -25,7 +25,7 @@ import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
   schichtStartIso, puenktlichkeitInfo, dauerWort, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
 } from "../logic.js";
-import { tagesStand, anwesenDerSchicht } from "../../maHeute/tagesStand.js"; import { useAnwesen } from "../../maHeute/useAnwesen.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, wartetText, eigeneStatusLesen } from "../checkinStatus.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
+import { tagesStand, anwesenDerSchicht } from "../../maHeute/tagesStand.js"; import { useAnwesen } from "../../maHeute/useAnwesen.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, wartetText, eigeneStatusLesen } from "../checkinStatus.js"; import { statusVorlegen } from "../statusVorlegen1226.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
@@ -72,11 +72,11 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     unterwegs.current.add(s.ref);
     try { return await checkRoh(s); } finally { unterwegs.current.delete(s.ref); }
   };
-  const checkRoh = async (s) => {
+  const checkRoh = async (s) => { const zurueck = await statusVorlegen({ ref: s.ref, status: "vorort" });   // Z3 26.12 : wie maHeute/checkin.js
     try {
       await sa.checkinBuchen({ zuweisungRef: s.ref, mitarbeiterId: me.id, startIso: s.startIso, baustelle: s.baustelle, mitarbeiterName: me.name });
       toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
-    } catch (e) { toast && toast(tt(e.message), "err"); return false; }
+    } catch (e) { zurueck(); toast && toast(tt(e.message), "err"); return false; }
     await melden(s, "vorort");
     return true;
   };

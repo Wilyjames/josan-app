@@ -10,11 +10,19 @@
 export const STATUS_WARTET_KEY = "josan:ma:status_wartet";
 const MAX = 40;
 const speicher = () => (typeof localStorage !== "undefined" ? localStorage : null);
-export function statusWartende() { try { const l = JSON.parse(speicher().getItem(STATUS_WARTET_KEY) || "[]"); return Array.isArray(l) ? l : []; } catch { return []; } }
+function alle() { try { const l = JSON.parse(speicher().getItem(STATUS_WARTET_KEY) || "[]"); return Array.isArray(l) ? l : []; } catch { return []; } }
+/** Z3 26.12 (netz:nicht_warten_1226) — les gestes rangés AVANT leur envoi, dont cette page attend encore la réponse : sur le téléphone, mais ni « wartet auf Netz » à l'écran,
+ *  ni envoyés une seconde fois. L'app fermée, la page suivante ne connaît plus cette liste : ils y attendent comme les autres et partent. */
+const NEU = new Set(), neuesWort = (x) => `${x.konto}|${x.ref}|${x.status}`;
+export function statusWartende() { const l = alle(); return NEU.size ? l.filter((x) => !NEU.has(neuesWort(x))) : l; }
 const horcher = new Set();
 export const aufStatusWartende = (f) => { horcher.add(f); return () => horcher.delete(f); };
-export const statusWartendeRoh = () => { try { return speicher().getItem(STATUS_WARTET_KEY) || ""; } catch { return ""; } };
-const schreiben = (l) => { try { speicher().setItem(STATUS_WARTET_KEY, JSON.stringify(l)); } catch { return false; } horcher.forEach((f) => { try { f(); } catch { /* un écran en moins, le geste est gardé */ } }); return true; };
+export const statusWartendeRoh = () => { try { return NEU.size ? JSON.stringify(statusWartende()) : speicher().getItem(STATUS_WARTET_KEY) || ""; } catch { return ""; } };
+const sagen = () => horcher.forEach((f) => { try { f(); } catch { /* un écran en moins, le geste est gardé */ } });
+export const statusNeu = (x) => { NEU.add(neuesWort(x)); };
+/** La page n'attend plus la réponse : le geste est « en attente » comme les autres. */
+export const statusNichtMehrNeu = (x) => { if (NEU.delete(neuesWort(x))) sagen(); };
+const schreiben = (l) => { try { speicher().setItem(STATUS_WARTET_KEY, JSON.stringify(l)); } catch { return false; } sagen(); return true; };
 const TAG = 86400000, NACHMELDEN_TAGE = 3, SICHTBAR_TAGE = 14;   // 3 jours : la limite de ma_status_nachmelden
 const alter = (x) => (Date.now() - new Date(x.am).getTime()) / TAG;
 const gleich = (x) => (y) => y.konto === x.konto && y.ref === x.ref && y.status === x.status;
@@ -28,7 +36,8 @@ export function netzFehlt(e, nav = typeof navigator !== "undefined" ? navigator 
 /** Garde le geste. VRAI = il est sur le disque du téléphone. */
 export function statusParken({ konto, ref, status, am = new Date().toISOString(), abgelehnt = null }) {
   if (!konto || !ref || !status) return false;
-  const l = statusWartende();
+  const l = alle();
+  if (abgelehnt && NEU.has(neuesWort({ konto, ref, status }))) return schreiben(l.map((x) => (gleich({ konto, ref, status })(x) ? { ...x, abgelehnt } : x)));
   if (l.some((x) => x.konto === konto && x.ref === ref && x.status === status)) return true;   // le premier geste garde son heure
   return schreiben([...l, { konto, ref, status, am, ...(abgelehnt ? { abgelehnt } : {}) }].slice(-MAX));
 }
@@ -37,7 +46,7 @@ const HIER = new Set(), schluessel = (x) => `${x.konto}|${x.ref}|${x.status}`;
 export const statusHierMerken = (x) => { HIER.add(schluessel(x)); };
 export const statusHierWartend = () => (HIER.size ? statusWartende().filter((x) => !x.abgelehnt && HIER.has(schluessel(x))) : []);
 /** Le serveur a répondu « oui » après coup : le geste n'attend plus. */
-export function statusAngekommen(x) { HIER.delete(schluessel(x)); if (statusWartende().some(gleich(x))) schreiben(statusWartende().filter((y) => !gleich(x)(y))); }
+export function statusAngekommen(x) { HIER.delete(schluessel(x)); NEU.delete(neuesWort(x)); if (alle().some(gleich(x))) schreiben(alle().filter((y) => !gleich(x)(y))); }
 let lauf = null;
 /** Envoie ce qui attend pour CE compte, dans l'ordre. `rufen(eintrag)` → { error }. Rend le nombre parti. */
 export function statusNachsenden({ konto, rufen }) {
@@ -45,7 +54,7 @@ export function statusNachsenden({ konto, rufen }) {
   lauf = (async () => {
     let n = 0;
     for (const x of statusWartende().filter((y) => y.konto === konto)) {
-      const raus = () => schreiben(statusWartende().filter((y) => !gleich(x)(y)));
+      const raus = () => schreiben(alle().filter((y) => !gleich(x)(y)));
       if (x.abgelehnt && alter(x) > NACHMELDEN_TAGE) { if (alter(x) > SICHTBAR_TAGE) raus(); continue; }   // le serveur n'en veut plus : on le dit encore, on ne redemande pas
       let r; try { r = await rufen(x); } catch (e) { r = { error: e }; }
       const e = r && r.error;
@@ -53,7 +62,7 @@ export function statusNachsenden({ konto, rufen }) {
       if (!e) { n += 1; raus(); continue; }
       console.warn("[status] vom Server abgelehnt:", x.status, e.message);
       if (x.status === "unterwegs") raus();
-      else schreiben(statusWartende().map((y) => (gleich(x)(y) ? { ...y, abgelehnt: String(e.message || "abgelehnt") } : y)));
+      else schreiben(alle().map((y) => (gleich(x)(y) ? { ...y, abgelehnt: String(e.message || "abgelehnt") } : y)));
     }
     return n;
   })().finally(() => { lauf = null; });
