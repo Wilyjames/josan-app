@@ -29,7 +29,7 @@ function zeile(G, r, w) {
     herkunft: h.herkunft ? h.herkunft.text : null, seit: h.seit ? tagText(h.seit) : null,
     empfohlen: r.empfohlen ? { wert: r.empfohlen.wert, text: r.empfohlen.text, warum: r.empfohlen.warum } : null,
     darf: r.darf.ja, warumNicht: r.darf.ja ? null : r.darf.warum, zurueck: r.zurueck.text,
-    wirkung: da.map((x) => ({ wert: x.wert, text: wertText(G, r, x.wert), satz: sauber(x.satz), saetze: (x.saetze || []).map(sauber), stunden: x.stunden ? { vorher: x.stunden.vorher, nachher: x.stunden.nachher, differenz: x.stunden.differenz, art: x.stunden.art } : null, faelle: x.faelle || null })),
+    wirkung: da.map((x) => ({ wert: x.wert, text: wertText(G, r, x.wert), satz: sauber(x.satz), saetze: [...(x.saetze || []), ...G.querSaetze(x.quer)].map(sauber), stunden: x.stunden ? { vorher: x.stunden.vorher, nachher: x.stunden.nachher, differenz: x.stunden.differenz, art: x.stunden.art } : null, faelle: x.faelle || null })),
     wirkungHinweis: da.length ? null : (w[0] && w[0].grund) || 'Wirkung nicht berechenbar',
   }
 }

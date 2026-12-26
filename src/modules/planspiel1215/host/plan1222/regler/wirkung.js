@@ -23,6 +23,7 @@ import { globalSetzen, leererEntwurf } from "../../../../tagesbericht/netzSteuer
 import { werteVon } from "../../../../../lib/zwilling/reglerSimulation.js";
 import { schalterAn } from "../../../../../lib/schalterKarte.js";
 import { profilzielWirktAn } from "../../../../zwillingRegler/eineSeite/sollZieleRein.js";
+import { querAn, querRechnen, querAusZielen } from "./quer1226.js";
 import { vorabRpc, REGEL } from "../../../../../lib/refusVorab1218.js";
 
 export const FRIST_WIRKUNG_SCHALTER = "planspiel:plan_konzept_1222";   // la même que dans 20261222170000
@@ -96,6 +97,7 @@ function soll(r, wert, { quellen, stand }) {
   return gut({ satz: d === 0 ? "Diese Woche ändert sich am Ziel nichts." : `Das Ziel ${d > 0 ? "steigt" : "sinkt"} um ${std(d)}: von ${std(haupt.vorher)} auf ${std(haupt.nachher)}.`,
     saetze: [haupt.fehltNachher > 0 ? `Dann fehlen diese Woche ${std(haupt.fehltNachher)} bis zum Ziel. Heute fehlen ${std(haupt.fehltVorher)}.` : "Diese Woche ist das Ziel dann schon erreicht.", ERST],
     stunden: { vorher: haupt.vorher, nachher: haupt.nachher, differenz: d, einheit: "h", art: "gerechnet", sinn: "ziel", quelle: "Ziel und Wochenplan dieser Woche" },
+    je: ziel === "gesamt" ? je.filter((x) => x !== haupt) : null,
     andere: je.filter((x) => x !== haupt && x.differenz !== 0).map((x) => ({ ort: `g${x.nr}`, art: "gerechnet", stunden: x.differenz, text: `${GLIED[x.nr].name}: ${x.differenz > 0 ? "+" : "−"}${std(x.differenz)}` })) });
 }
 function profilziel(r, wert, { stand }) {
@@ -181,6 +183,14 @@ function netzWirkung(r, wert, { quellen }) {
 const JE = { soll, profilziel, frist, vertretung, selbst, autonomie, netz: netzWirkung };
 const OHNE = { traeger: "Wer eine Aufgabe bekommt, ändert keine gemessene Stunde.", verteilung: "Wer eine Aufgabe bekommt, ändert keine gemessene Stunde.", ablauf: "Für einen einzelnen Ablauf gibt es noch keine Nachrechnung.", schwelle: "Diese Schwelle passt der Zwilling erst nach neuen Fällen an." };
 
+/** zwilling:quer_wirkung_1226 : { quer } = les autres Bahnhöfe, en heures ; AUS ou effet déjà « nicht berechenbar » : rien (l'aperçu d'hier). */
+function quer(r, w, je, quellen) {
+  if (!w.berechenbar || !querAn()) return {};
+  if (je) return { quer: querAusZielen(je) };
+  const s = sollQuellen(quellen), n = r.art === "frist" ? fristName(r.frist.art, r.frist.element) : null, m = /^soll\.glied\.([2-7])$/.exec(r.id), nr = m ? Number(m[1]) : n && n.glieder.length ? n.glieder[0] : null;
+  return { quer: querRechnen({ nr, differenz: w.stunden ? w.stunden.differenz : null, sinn: w.stunden ? w.stunden.sinn : null, historie: s.historie, montagHeute: s.montagHeute, nurOrt: !!(r.frist && r.frist.portee === "projekt") }) };
+}
+
 /** L'effet de `wert` sur ce réglage. Ne lève jamais ; ce qui ne se calcule pas : berechenbar false, sans aucun chiffre. */
 export async function reglerWirkung(regler, wert, { quellen = {}, stand = null, porten = {}, jetzt = () => new Date() } = {}) {
   const am = jetzt().toISOString();
@@ -190,6 +200,6 @@ export async function reglerWirkung(regler, wert, { quellen = {}, stand = null, 
   if (falsch) return { ...nichts(falsch), gerechnetAm: am };
   if (regler.art === "betriebswert") return { ...nichts(""), berechenbar: true, grund: "", satz: `Gilt ab dem Speichern: ${wert} ${regler.grenzen.einheitText} statt ${regler.heute.text}.`, saetze: ["Andere geöffnete Geräte übernehmen es in höchstens fünf Minuten."], gerechnetAm: am };   // dieselben Sätze wie in « Einstellungen » der App
   if (!JE[regler.art]) return { ...nichts(regler.id.startsWith("schwelle.zahl.") ? "Wie viele Aufgaben danach mehr allein laufen, rechnet die App noch nicht." : OHNE[regler.art] || "Dafür gibt es noch keine Nachrechnung."), gerechnetAm: am };
-  try { return { ...(await JE[regler.art](regler, wert, { quellen, stand, P: { ...WIRKUNG_PORTEN, ...porten } })), gerechnetAm: am }; }
+  try { const { je, ...w } = await JE[regler.art](regler, wert, { quellen, stand, P: { ...WIRKUNG_PORTEN, ...porten } }); return { ...w, ...quer(regler, w, je, quellen), gerechnetAm: am }; }
   catch (e) { console.error(e); return { ...nichts("Die Nachrechnung hat nicht geklappt."), gerechnetAm: am }; }
 }
