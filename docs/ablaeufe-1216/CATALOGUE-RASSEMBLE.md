@@ -8,10 +8,10 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 
 |  | nombre |
 |---|---|
-| gestes des dissections (ids uniques) | 1805 |
+| gestes des dissections (ids uniques) | 1806 |
 | Schritte du catalogue (un geste = un Schritt) | 1380 |
-| … dont tirés d'une dissection | 1334 |
-| … dont tirés du scan | 46 |
+| … dont tirés d'une dissection | 1335 |
+| … dont tirés du scan | 45 |
 | Schritte de paie (titre seul, gris) | 16 |
 | Abläufe (un profil chacun) | 536 |
 | gestes du système (pas un Schritt) | 196 |
@@ -50,12 +50,12 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 | D3 | 212 |
 | D4 | 380 |
 | D5 | 57 |
-| D6 | 1 |
-| scanner | 46 |
+| D6 | 2 |
+| scanner | 45 |
 
 ## Écarts scanner ↔ dissections (tranchés)
 
-Le scan voit 459 gestes. **375** sont repris par une dissection (une ligne de leur fonction est citée).
+Le scan voit 459 gestes. **376** sont repris par une dissection (une ligne de leur fonction est citée).
 
 ### Du scan, classés techniques ou lectures par une dissection : 38 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
 
@@ -100,7 +100,7 @@ Le scan voit 459 gestes. **375** sont repris par une dissection (une ligne de le
 | `src/modules/tagesbericht/repository.js:327` | meinZwillingProfilLesen | D2 | zwilling_mein_zwilling_spiegeln (supabase/migrations/20261213731000_q2_mein_zwilling_profil.sql:267) : miroir des faits (zwilling_fakten) juste avant la lecture de Mein Zwilling — projection techniqu… |
 | `src/modules/tagesbericht/repository.js:337` | auftragUebernehmen | D2 | Porte partagée des Aufträge (tagesbericht_auftrag_anlegen / _uebernehmen) : les gestes sont chez les appelants du lot tagesbericht1 — tagesbericht.auftragSenden (auftragDienst.js:64-65), tagesbericht… |
 
-### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 9 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
+### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 8 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
 
 | geste du scan | fonction | écran | profil (scan) | dissection |
 |---|---|---|---|---|
@@ -110,7 +110,6 @@ Le scan voit 459 gestes. **375** sont repris par une dissection (une ligne de le
 | `src/lib/ketten/repository.js:836` | starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:279` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:969` | schrittWiederholen | `src/modules/ketten/components/ErsatzKetteHost.jsx:241` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:1088` | abbrechen | `src/modules/ketten/components/ErsatzKetteHost.jsx:267` | einsatzleiter | D5 |
-| `src/modules/bestaetigung/zusagenUmzug1226.js:40` | zusagenFolgen | `src/modules/einsatzsteuerung/components/ZusagenNachziehen.jsx:38` | einsatzleiter | D1 |
 | `src/modules/tagesbericht/netzVorschlaege.js:423` | verlauf | `src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19` | jedes | D2 |
 | `src/modules/zwillingRegler/verhalten/vorhersageRepository.js:36` | festhalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:32` | master | D5 |
 

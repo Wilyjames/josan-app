@@ -51890,31 +51890,33 @@
    ]
   },
   {
-   "id": "bestaetigung_roh",
-   "name": "Roh",
+   "id": "d6_bestaetigung_zusagen_nachziehen",
+   "name": "Zusagen nach einem Platzwechsel im Plan übernehmen",
    "profil": "einsatzleiter",
-   "ausloeser": "Ein Geste im Schirm ZusagenNachziehen.jsx",
+   "ausloeser": "Klick auf „Übernehmen / Rückgängig“ im Schirm ZusagenNachziehen",
    "schritte": [
     {
      "nr": 1,
-     "titel": "Roh: Zusagen Folgen",
+     "titel": "Zusagen auf den neuen Platz übernehmen",
      "kennung": [
       {
        "funktion_id": null,
-       "titel": "Roh: Zusagen Folgen"
+       "titel": "Zusagen auf den neuen Platz übernehmen"
       }
      ],
      "profil": "einsatzleiter",
-     "gesteId": "scan.src/modules/bestaetigung/zusagenUmzug1226.js:40",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "gesteId": "bestaetigung.zusagen.nachziehen",
      "geste": "src/modules/bestaetigung/zusagenUmzug1226.js:40",
-     "schirm": "src/modules/einsatzsteuerung/components/ZusagenNachziehen.jsx:38",
-     "bereich": "bestaetigung",
-     "recht": "module",
+     "schirm": "src/modules/einsatzsteuerung/components/ZusagenNachziehen.jsx:44",
      "rechtZeile": "src/lib/roles.js:1101",
      "ausloeser": {
       "art": "klick"
      },
-     "quelle": "scanner"
+     "quelle": "D6"
     }
    ]
   },
