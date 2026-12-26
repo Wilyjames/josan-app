@@ -1,6 +1,7 @@
 // 25.12.2026 (K7) — le téléphone du salarié ne charge plus, ni ne garde, les écrans tardifs du bureau.
 // Mesuré avant : `funktionenRepository.js`, rangé avec eux, faisait descendre geteilt-app-spaet et geteilt-beginn (4,5 Mo) à chaque accueil.
 // Jugé sur la règle elle-même (bootPlan) avec un petit graphe : la construction de vitest se fait sans perf:ma_leicht_1223.
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bootPlan, chunkPlan, BUERO_TEILE, BUERO_SPAET, BLAETTER_BEIDE, FAUL_KLEIN, FRAGE_WURZEL, LAGE_DATEN, APP_MA } from "../../../scripts/lib/chunk-plan.mjs";
 import { BUERO_VORRAT, MA_LEICHT_VORRAT } from "../../../scripts/lib/ma-leicht.mjs";
@@ -56,5 +57,19 @@ describe("le téléphone du salarié sans les écrans tardifs du bureau", () => 
   it("les deux réserves n'ont rien en commun, et une partie du bureau disparue se voit à la construction", () => {
     expect(BUERO_VORRAT.filter((x) => MA_LEICHT_VORRAT.includes(x))).toEqual([]);
     expect(maVorratListe([{ fileName: "assets/a.js", moduleIds: ["/r/src/x.js"], imports: [] }], BUERO_VORRAT).ohne).toEqual(BUERO_VORRAT);
+  });
+});
+
+describe("la Lage n'attend pas les grands écrans tardifs pour deux petits calculs", () => {
+  // Mesuré le 25.12.2026 (Chefin, /lage) : « Scheine enden am … » tirait geteilt-spaet, geteilt-mz et faul-ville (2,1 Mo gz), et les alarmes des LV geteilt-app-spaet (0,7 Mo gz).
+  it.each(["/src/modules/verwaltung/scheineEnde1224.js", "/src/modules/projekte/alarmZentrale.js"])("%s : lu par l'assistant et par un écran tardif, il reste dans geteilt-daten", (m) => {
+    const g = { ...G, [s("main.jsx")]: { isEntry: true, d: [...G[s("main.jsx")].d, R + FRAGE_WURZEL] }, [s("karteDerLage.jsx")]: { i: [R + m] }, [R + m]: { i: [s("rechnung.js")] }, [s("rechnung.js")]: {},
+      [R + FRAGE_WURZEL]: { i: [R + m] }, [R + BUERO_SPAET[0]]: { i: [R + m, s("spaetSeite.js")] } };
+    const p = plan(g);
+    for (const x of [R + m, s("rechnung.js")]) { expect(p.daten.has(x), x).toBe(true); expect(p.frage.has(x) || p.bueroSpaet.has(x) || p.beginn.has(x), x).toBe(false); }
+  });
+  it("les deux cartes de la Lage lisent bien ces fichiers-là", () => {
+    const lies = (f) => fs.readFileSync(f, "utf8");
+    expect(lies("src/modules/verwaltung/components/ScheineEnde.jsx")).toContain('"../scheineEnde1224.js"'); expect(lies("src/modules/zwillingRegler/leitstand/schnell.js")).toContain('import("../../projekte/alarmZentrale.js")');
   });
 });
