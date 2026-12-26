@@ -36,10 +36,10 @@ export function enger(liste, recht, { ich = "", gesundheit = false } = {}) {
 
 export const VERLAUF = Object.freeze({
   da: () => verlaufModus() === "tables",
-  /** → { eintraege, abgeschnitten } ; wirft, wenn nichts ankam. */
+  /** → { eintraege, abgeschnitten, abAm } ; abAm : abgeschnitten, und davor ist nichts gelesen (ms) ; wirft, wenn nichts ankam. */
   async lesen({ von, bis = null, profil }) {
     const recht = rechtVon(profil); if (!recht) return { eintraege: [], abgeschnitten: false }; const r = await tabelleLesen({ von, ...(bis ? { bis } : {}), max: MEHR });
-    const l = recht === "alles" ? r.eintraege : enger(r.eintraege, recht, { ich: (verlaufAkteur() || {}).name || "", gesundheit: hatRecht("personal.gesundheit_lesen", profil) }); return { eintraege: l.map((e) => gehaltMaskieren(e, profil)), abgeschnitten: !!r.abgeschnitten };
+    const l = recht === "alles" ? r.eintraege : enger(r.eintraege, recht, { ich: (verlaufAkteur() || {}).name || "", gesundheit: hatRecht("personal.gesundheit_lesen", profil) }); return { eintraege: l.map((e) => gehaltMaskieren(e, profil)), abgeschnitten: !!r.abgeschnitten, abAm: r.abgeschnitten ? Math.min(...r.eintraege.map((e) => Date.parse(e.ts)).filter(Number.isFinite)) : null };
   },
   horchen: (ruf) => klingel(ruf),
 });

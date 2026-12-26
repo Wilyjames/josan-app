@@ -1,0 +1,50 @@
+?|ich hab den unterschriebenen LN abfotografiert, leg den ab
+?|unterschriebener leistungsnachweis als foto, wo soll der hin
+g:aufgabe_wort|schreib zur aufgabe dazu: material kommt erst dienstag
+g:aufgabe_wort|kommentar zur aufgabe absperrung: bin dran
+g:aufgabe_termin|setz für die aufgabe einen termin am freitag um 10
+g:aufgabe_weg|die aufgabe kann weg
+g:aufgabe_weg|lösch mal die aufgabe mit den lampen
+g:nk-sofort|sofortmaßnahme: stelle abgesperrt und beschildert
+g:nk-sofort|haben den bereich gleich gesperrt, schreib das als sofortmaßnahme rein
+g:nk-bewerten|die abweichung in beispielhausen ist schwer
+g:nk-schliessen|abweichung beispielhausen kann zu
+g:nk-oeffnen|mach die abweichung beispielhausen nochmal auf
+g:nk-wirksam|hat die maßnahme in beispielhausen was gebracht, prüf das mal
+g:nk-ursache|ursache war die fehlende einweisung
+g:nk-fragen|frag dario warum das gitter gefehlt hat, für die abweichung
+nachricht-senden|schreib allen die morgen in musterstadt arbeiten: helm nicht vergessen
+?|an alle von der nachtschicht: treffpunkt tor 3
+g:gr_vorarbeiter|info an die vorarbeiter: morgen besprechung um 7
+g:gr_vorarbeiter|allen vorarbeitern bescheid geben dass die sperrung verschoben ist
+g:dokumonat|doku für dezember fertig machen
+g:dokumonat|erstell mir die dokumentation vom november
+g:auditprobe|mach mal eine probe fürs audit in beispielhausen
+g:urlaub_stornieren|alba macht doch keinen urlaub, stornieren
+g:fragen|alba will ihren urlaub um einen tag verschieben, passt
+g:antrag_nachfragen|frag dario nochmal zu seinem antrag
+g:baustelle_adresse|die adresse von musterstadt stimmt nicht, richtig ist bahnhofstraße 3 in 12345 musterstadt
+g:baustelle_adresse|musterstadt neue adresse gartenweg 5, 12345 musterstadt
+g:person_notfall|notfallkontakt von dario: seine frau 0170 1234567
+g:person_feld|dario hat ne neue nummer, 0170 1234567
+g:aufgabe|dario hat heute neue schuhe größe 44 gekriegt
+g:aufgabe|alba hat den helm zurückgegeben
+g:zeit-notiz|dario hat vergessen sich einzuchecken, war aber um 7 da
+g:checkin_korrigieren|check-in von alba stimmt nicht, sie kam um halb sieben
+g:aufgabe|parkgebühr 12 euro für bus 3 eintragen
+g:kt-start|beispielhausen ist fertig, abschluss vorbereiten
+g:machbar|schaffen wir das mit 3 leuten, beispielhausen nächste woche
+g:fragen|dario macht heute sipo statt sakra
+?|kunde muss wissen dass der zaun kaputt ist, mach mal eine meldung
+g:kunde_neu|neuer kunde, beispielbau gmbh
+?|den g25 von dario hab ich gesehen, passt
+g:aufgabe|dario hat jetzt den ersthelfer bis 12.2028
+?|die erinnerung morgen brauch ich nicht mehr
+g:dauer-beenden|hör auf mir jeden morgen das wetter zu schicken
+g:krank_lang|alba bleibt noch bis freitag krank
+g:resturlaub_excel|resturlaub vom team als excel
+g:gr_vorarbeiter|die sperrung ist ab morgen gültig, sag das den vorarbeitern
+g:dokumonat|mach die doku fertig
+g:fragen|dario hat den helm nicht bekommen
+?|erinnerung für morgen kann weg
+g:ln_foto|unterschriebener leistungsnachweis musterstadt als foto, wo soll der hin

@@ -6,7 +6,8 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { angabeFehlt, angabeText } from "./voll1224/fehltAngabe1225.js"; import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
+import { angabeFehlt, angabeText } from "./voll1224/fehltAngabe1225.js"; import { fest } from "./fest1225.js"; import { zweiteChance } from "./voll1224/zweiteChance1225.js"; import { glattDann } from "./voll1224/ganzesWort1225.js";
+import { FESTE_KARTEN, festeFormen } from "./voll1224/fuhrWortKarten1225.js"; import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
 import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
@@ -128,9 +129,9 @@ const FRIST = new RegExp(`^(?:bitte\\s+)?versch(?:ieb|ieben)\\S*\\s+(?:die\\s+)?
 const FRIST_DAS = new RegExp(`^(?:bitte\\s+)?(?:versch(?:ieb|ieben)|verleg|vertag)\\S*\\s+(?:das|es|sie|die|diese\\s+aufgabe|die\\s+aufgabe)\\s+(?:bitte\\s+)?auf\\s+(?:den\\s+)?(${TAGWORT})\\s*[.!]*$`, "iu");
 /** « Verschieb eine Aufgabe » : erst welche, dann auf welchen Tag (A5 25.12, voll1224/aufgabeWahl1225.js). */
 async function fristWahl(o) {
-  const n = /^(?:bitte\s+)?versch(?:ieb|ieben)\S*\s+(?:die\s+|eine\s+)?aufgabe(?:\s+(\S.*?))?[\s.!]*$/iu.exec(o.satz); if (!n) return null; const todos = await o.lesen.todos(o.kontext.drole); if (!todos) return null; const ich = o.kontext.drole, { istEndzustand } = await import("../koordination/logic.js"), { aufgabeWahl, aufgabeTag, aufgabeFremd } = await import("./voll1224/aufgabeWahl1225.js");
-  const wort = klein(txt(n[1]).replace(/["„“”»«]/gu, "")), l = todos.filter((t) => t && !istEndzustand(t) && (t.zugewiesenVon ? t.zugewiesenVon === ich : t.besitzerRolle === ich)), da = wort ? l.filter((t) => klein(t.titel).includes(wort)) : l, genau = da.filter((t) => klein(t.titel) === wort), eins = genau.length === 1 ? genau : da;
-  const weiter = wort && eins.length === 1 ? aufgabeTag(eins[0].titel, eins[0].deadline ? berlinTag(new Date(eins[0].deadline)) : null, o.jetzt) : wort && !eins.length ? null : l.length ? aufgabeWahl(eins.map((t) => t.titel), "verschieben") : aufgabeFremd(); return weiter ? { halt: "Welche Aufgabe, und auf welchen Tag?", zeilen: [], weiter } : null;
+  const n = /^(?:bitte\s+)?versch(?:ieb|ieben)\S*\s+(?:die\s+|eine\s+)?aufgabe(?:\s+(\S.*?))?[\s.!]*$/iu.exec(o.satz); if (!n) return null; const nurTag = new RegExp(`^auf\\s+(?:den\\s+)?(${TAGWORT})$`, "iu").exec(txt(n[1])), aufTag = nurTag ? tagLesen(nurTag[1], o.jetzt) : null; if (nurTag && !aufTag) return null; const todos = await o.lesen.todos(o.kontext.drole); if (!todos) return null; const ich = o.kontext.drole, { istEndzustand } = await import("../koordination/logic.js"), { aufgabeWahl, aufgabeTag, aufgabeFremd } = await import("./voll1224/aufgabeWahl1225.js");
+  const wort = nurTag ? "" : klein(txt(n[1]).replace(/["„“”»«]/gu, "")), l = todos.filter((t) => t && !istEndzustand(t) && (t.zugewiesenVon ? t.zugewiesenVon === ich : t.besitzerRolle === ich)), da = wort ? l.filter((t) => klein(t.titel).includes(wort)) : l, genau = da.filter((t) => klein(t.titel) === wort), eins = genau.length === 1 ? genau : da;
+  const weiter = wort && eins.length === 1 ? aufgabeTag(eins[0].titel, eins[0].deadline ? berlinTag(new Date(eins[0].deadline)) : null, o.jetzt) : wort && !eins.length ? null : l.length ? aufgabeWahl(eins.map((t) => t.titel), "verschieben", aufTag ? anzeigeTag(aufTag) : "") : aufgabeFremd(); return weiter ? { halt: "Welche Aufgabe, und auf welchen Tag?", zeilen: [], weiter } : null;
 }
 async function fristLesen(o) {
   const m = FRIST.exec(o.satz); if (!m) { const w = await fristWahl(o); if (w) return w; } if (!m) return { halt: "Zum Beispiel: Verschieb die Aufgabe „Vertrag prüfen“ auf Freitag." };
@@ -242,7 +243,7 @@ export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!
 
 /** `auftrag` : la ligne du catalogue d'autonomie (vollHandeln.js) ; `ansichten` : l'un de ces écrans doit être dans le menu du profil ; `recht` : et l'un de ces droits d'écriture. */
 const GESTEN = Object.freeze([
-  ...PERSONAL_VOR,   // A6 25.12 : für den Urlaub freigeben, eine Funktion eintragen (voll1224/personalMehr1224.js)
+  ...FESTE_KARTEN, ...festeFormen(GESTEN_MEHR), ...PERSONAL_VOR,   // A6 25.12 : für den Urlaub freigeben, eine Funktion eintragen (voll1224/personalMehr1224.js)
   ...PO_GESTEN,   // A1 24.12 : die Plan-Aufträge, wie man sie sagt (voll1224/planOrdres.js)
   ...VORNE1225_GESTEN, ...GRUPPEN1225_GESTEN, ...PERSONAL_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen, Vertrag (voll1224/personal.js)
   { id: "ist", titel: "Ist-Zeiten anfordern", auftrag: "erinnern", ansichten: ["plan", "lohnauto"], recht: ["plan", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne|erinnere)\b.*(?:\bist-?zeit|\barbeitszeit|\bstundenzettel)/iu, lesen: istLesen },
@@ -320,7 +321,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
     return { titel, fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(orteImSatz(satz, welt).length ? [["Baustelle", orteImSatz(satz, welt).join(", ")]] : []), ...(was === "Tag kopieren" && (satz.match(/\d{2}\.\d{2}\.\d{4}/gu) || []).length > 1 ? [["Von", satz.match(/\d{2}\.\d{2}\.\d{4}/gu)[0]], ["Auf", satz.match(/\d{2}\.\d{2}\.\d{4}/gu).slice(1).join(", ")]] : []), ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
       auftrag: { id: "oeffnen", titel, stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz: planSatzFuer(satz, w), weekTag: w ? w.tag : null, ...(ja ? { ja: true } : {}) }, text: t }], vorschau: [t, VERLAUF] } };
   }
-  const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt, kontext)) && gehoertIhm(x.id, satz)); if (!g) return null;
+  const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || fest(`karte:${x.id}`, x.passt, false)(satz, welt, kontext)) && gehoertIhm(x.id, satz)); if (!g) return null;
   return gestenKarte(g, { satz, unklar: d && d.unklar[0], roh, welt, kontext, menue });
 }
 /** Die Karte einer Geste : wer darf, was fehlt, noch nichts gelesen. */
@@ -343,11 +344,13 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   const nurVorbereitet = !befehl.auftrag || /:vorbereitet$/.test(txt(befehl.auftrag.id));
   let r;
   if (b.fremd) r = { halt: "Das gehört nicht zu deinem Bereich.", weiter: weitergeben(g, { satz: b.satz, kontext, jetzt }) };
-  else if (b.unklar || b.zu) r = { halt: b.zu || unbekanntText(b.unklar) };
-  else {
-    const lies = async () => { try { return await g.lesen({ satz: b.satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); } catch (err) { return { halt: angabeFehlt(err) ? angabeText(b.id) : NICHT_GELESEN }; } }; r = await lies();
+  else if (b.unklar || b.zu) { r = { halt: b.zu || unbekanntText(b.unklar) };
+    if (b.unklar) for (const satz of glattDann(b.satz, { welt, kontext, jetzt })) { if (unbekannt(satz, welt)) continue; try { const x = await g.lesen({ satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); if (x) { r = x; break; } } catch { /* die erste Frage bleibt */ } }   // S5 25.12 : « Tunnel » ist Übungstal Tunnel, « Testdorfer » Testdorf
+  } else {
+    const lies = async (satz = b.satz) => { try { return await g.lesen({ satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); } catch (err) { return { halt: angabeFehlt(err) ? angabeText(b.id) : NICHT_GELESEN }; } }; r = await lies();
     // S2 24.12 : une lecture tombée se refait UNE fois avant d'arrêter l'ordre (rien n'est écrit ici) ; les sources de mitQuelle l'ont déjà fait (« ausfall »).
     if (r.halt && !r.ausfall && /\bnicht (?:vollständig )?gelesen\b(?!: Der Server hat zweimal)/u.test(r.halt)) { const p = lesen ? lesen.rsPause || 0 : 900; if (p) await new Promise((f) => setTimeout(f, p)); r = await lies(); }
+    if (r.halt) r = (await zweiteChance(b.id, r, { satz: b.satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }, lies)) || r;   // S5 25.12 : was im Satz schon steht, fragt die Karte nicht noch einmal
   }
   // Un profil qui propose sans attribuer (QM) : tout geste qui finirait par donner une tâche le dit AVANT le « Ja », pas après un envoi à moitié fait.
   if (!r.halt && [...(r.schritte || []), ...(r.schritt ? [r.schritt] : [])].some((x) => x && x.porte === "aufgabeAnlegen")) { const { darfAufgabeZuweisen } = await import("../koordination/logic.js"); if (!darfAufgabeZuweisen(kontext && kontext.drole)) { const x = [...(r.schritte || []), ...(r.schritt ? [r.schritt] : [])].find((y) => y && y.porte === "aufgabeAnlegen"), a = (x && x.args) || {}; r = { halt: "Dein Profil schlägt Aufgaben vor, es weist keine zu.", zeilen: r.zeilen, weiter: fragenStatt(a.an, txt(a.titel), a.bis) }; } }

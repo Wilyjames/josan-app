@@ -21,7 +21,7 @@ const ARTEN = [
 const artIm = (s) => ARTEN.find((a) => a.re.test(s)) || null;
 const NAME = Object.freeze({ erneuerung_nachweis: "Erneuerung eines Nachweises", erneuerung_tuev: "TÜV-Erneuerung", erneuerung_fuehrerschein: "Führerschein-Erneuerung", erneuerung_material: "Material zurück oder Ersatz", ersatz_schichten: "Ersatz für die betroffenen Schichten", funktion_folge: "Ablauf" });
 const nameVon = (k) => (ARTEN.find((a) => a.kette === k.kette) || {}).name || NAME[k.kette] || "Kette";
-const zielVon = (k) => { const x = k.kontext || {}; return k.kette === "aufnahme" ? txt(x.name) : k.kette === "abwesenheit" ? [txt(x.abwesender), txt(x.baustelle)].filter(Boolean).join(", ") : [txt(x.baustelle) || txt(x.name) || txt(x.objekt), txt(x.anr) || txt(x.akte)].filter((w) => w && !/\|/u.test(w)).join(", "); };
+const zielVon = (k) => { const x = k.kontext || {}; return k.kette === "aufnahme" ? txt(x.name) : k.kette === "abwesenheit" ? [txt(x.abwesender), txt(x.baustelle)].filter(Boolean).join(", ") : [txt(x.baustelle) || txt(x.name) || txt(x.objekt) || txt(((x.folge || {}).modell || {}).name), txt(x.anr) || txt(x.akte)].filter((w) => w && !/\|/u.test(w)).join(", "); };
 const LEER = /^(?:die|der|das|den|dem|des|ein|eine|einen|einer|für|zum|zur|von|vom|mit|bei|beim|auf|aus|und|ist|bitte|kette|ketten|schritt|schritte|nächst\p{L}*|baustelle|person|neue\p{L}*|mach\p{L}*|start\p{L}*|bereite|vor|brich|stopp\p{L}*|beend\p{L}*|zieh\p{L}*|nimm|zurück|weiter|jetzt|herr\p{L}*|frau|in|im|an|ab|als)$/u;
 const worte = (s) => klein(s).split(/[^\p{L}\p{N}-]+/u).filter((w) => w.length >= 2 && !LEER.test(w));
 const offen = (k) => k && !k.abgebrochen && L(k.schritte).some((s) => s && s.stand !== "erledigt");
@@ -30,7 +30,7 @@ const offen = (k) => k && !k.abgebrochen && L(k.schritte).some((s) => s && s.sta
 function eineKette(ziel, liste, bsp, leer) {
   const art = artIm(ziel), l = art ? liste.filter((k) => k.kette === art.kette) : liste; if (!l.length) return { halt: leer };
   const w = worte(art ? ziel.replace(art.re, " ") : ziel), wort = (k) => `${nameVon(k)}: ${zielVon(k)}`, t = w.length ? l.filter((k) => w.some((y) => enthaelt(wort(k), y))) : l;
-  if (t.length === 1) return { k: t[0] }; const zeig = t.length ? t : l;
+  if (t.length === 1) return { k: t[0] }; const zeig = (t.length ? t : l).filter((k) => zielVon(k));
   return { halt: `${t.length ? "Mehrere Ketten passen." : "Diese Kette ist nicht offen."} ${bsp}`, zeilen: zeig.slice(0, 5).map((k) => [nameVon(k), zielVon(k) || "ohne Namen"]) };
 }
 async function schritte(k, drole) { const [m, w] = await Promise.all([repoM(), worteM()]), def = m.definitionVon(k.kette, k.kontext), darf = m.darfBereichFuer(drole); return L(def && def.schritte).map((d) => ({ d, code: d.code, name: w.SCHRITT_WORT[d.label] || d.label, darf: darf(d.bereich), s: L(k.schritte).find((x) => x && x.code === d.code) || { stand: "offen" } })); }

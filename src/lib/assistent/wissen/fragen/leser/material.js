@@ -70,9 +70,10 @@ export const MATERIAL = {
   "mat-f3": {
     titel: "Fehlendes Material", quelle: "Wochenplan (Material je Schicht) und Lager (Bestand)", braucht: ["plan", "material"],
     leser(x) {
+      if (!x.f.artikel && /(?:^|\s)(?:reich\p{L}*|genug|genügend|ausreichend|langt|langen)(?:\s|$)/iu.test(txt(x.f.roh))) { const a = artikelDer(x); if (a) x = { ...x, f: { ...x.f, artikel: artName(a) } }; else { const w = /(?:^|\s)(\p{L}*(?:westen?|helme?|handschuhe?|lampen?|leuchten?|gitter|baken?|geräte?|zäune?|schilder|hörner|horn|bagger))(?!\p{L})/iu.exec(txt(x.f.roh)); if (w) return satz(`${w[1].replace(/^\p{L}/u, (c) => c.toUpperCase())}: steht nicht als Artikel im Lager. Ob es reicht, lässt sich so nicht sagen.`, [], { ziel: MAT, grenze: /west|helm|schuh/iu.test(w[1]) ? "Schutzkleidung steht im Bereich Personal, nicht im Lager." : `Zum Anlegen sag: Leg den Artikel ${w[1]} an.` }); } }   // Z1 25.12 : « reichen die Warnwesten für morgen » fragt nur nach den Warnwesten
       const z = x.f.zeit.genannt ? zeitraum(x.f) : null, wo = `${z ? z.wort : "Ab heute"}${ORT(x)}`;
       const plan = planZeilen(x, z ? wochenIn(x, z) : x.weeks).filter((r) => (z ? inZeit(r.dateIso, z) : r.dateIso >= x.heute) && istOrt(x, r.baustelle) && istArtikel(x, r.name));
-      if (!plan.length) return satz(`${wo}: Im Plan steht kein Material. Ob etwas fehlt, lässt sich so nicht sagen.`, [], { ziel: MAT });
+      if (!plan.length) { const nah = x.f.artikel ? inventar(x).filter((a) => artName(a) === x.f.artikel) : [artikelDer(x)].filter(Boolean); return satz(`${wo}: Im Plan steht kein Material. Ob etwas fehlt, lässt sich so nicht sagen.`, nah.slice(0, 3).map((a) => ({ text: `${artName(a)}: ${stueck(artikelStand(a, x.q.material.bewegungen).imLager, a.einheit)} im Lager`, ziel: MAT })), { ziel: MAT }); }
       const im = (p) => plan.some((r) => gleich(r.baustelle, p.baustelle) && ((p.artikelId && r.artikelId === p.artikelId) || gleich(r.name, p.name) || liste(p.planNamen).some((n) => gleich(n, r.name))));
       const l = materialEngpass(x.q.material.inventar, x.q.material.bewegungen, x.weeks, { now: x.jetzt }).filter(im);
       return satz(l.length ? `${wo}: ${zahlWort(l.length, "Artikel fehlt", "Artikel fehlen")}.` : `${wo}: Das geplante Material ist da (${zahlWort(plan.length, "Position", "Positionen")}).`,

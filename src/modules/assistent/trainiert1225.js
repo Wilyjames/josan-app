@@ -8,9 +8,9 @@
 //   ③ Die sichere Lesart ist für das Profil verboten : Wily sagt das, keine zweite antwortet an ihrer Stelle.
 //   ④ Sicher : sie gilt, und « Verstanden als » steht darüber. Weniger sicher : « Meinst du … oder … ? » mit Knöpfen.
 // ============================================================
-import { maSinn } from "./voll1224/sinnTreu1225.js";
+import { amtZu, kenntAmt, weltAus } from "./voll1224/amtZu1225.js"; import { maSinn } from "./voll1224/sinnTreu1225.js";
 import { schalterAn, readFromKarte } from "../../data/backendFlag.js";
-import { schriftdeutsch } from "./voll1224/klartextWorte.js"; import { passt, istFrage, verliertFilter, zweiFragen, verlangt } from "./trainiertWache1225.js";
+import { schriftdeutsch } from "./voll1224/klartextWorte.js"; import { passt, istFrage, sichererAuftrag, verliertFilter, zweiFragen, verlangt } from "./trainiertWache1225.js";
 
 export const TRAINIERT_SCHALTER = "josan:wily_trainiert_1225";
 /** « an » : Büro und App der Mitarbeiter ; « buero » : nur das Büro (COORD, 25.12). `ma` : true die App der Mitarbeiter. */
@@ -28,6 +28,8 @@ export function trainiertLaden() {
 const SAGBAR = new Map(); const merke = (x) => { if (x && x.ruf && x.ruf !== x.satz) { if (SAGBAR.size > 300) SAGBAR.clear(); SAGBAR.set(x.ruf, x.satz); } return x; };
 /** Was der Mensch sieht : nie die Nummer « ⇢g:… », auch wenn der saubere Satz nicht mehr bekannt ist. */
 export const sagbar = (satz) => SAGBAR.get(satz) || String(satz == null ? "" : satz).replace(/^⇢\S+\s+/u, "");
+/** K7 25.12 : für die Aufträge aus Personal, Verwaltung, Dokumenten, Schulung, QM und Audit schreibt amtZu1225.js den ganzen Satz (Person, Ort, Tag, Ding, Grund) ; sonst gilt der kurze Satz des Lesers. */
+const ganzerSatz = (roh, { drole, jetzt, woerter }) => (drole ? (id) => (kenntAmt(id) ? amtZu(id, roh, { welt: weltAus(woerter), jetzt, drole }) : null) : null);
 /** Nur für Prüfungen. */
 /** Durch welche Tür : zuerst Nummer und gesagter Satz ; findet Wily darin einen falschen Namen, der saubere Satz. */
 const durch = (x, lies) => { const t = lies(x.ruf || x.satz); if (t || !x.ruf) return { ...x, tuer: t }; const u = lies(x.satz); return u ? { ...x, ruf: undefined, tuer: u } : { ...x, tuer: null }; };
@@ -52,7 +54,7 @@ const HEIKEL = /^ma_(?:krank|unfall|beinahe|kuend|kündig)/u, fragtErst = (x, dr
 /** Die Lesarten für einen Satz, den niemand las : `{ satz }`, `{ auswahl: [ … ] }` oder `null`. `lies(satz)` → "ja" | "recht" | null (die Türen des Schirms). */
 export function trainiertLesen(roh, { drole = null, jetzt = new Date(), woerter = null, lies }) {
   if (!trainiertAn(!drole) || typeof lies !== "function") return null; if (!leser) { trainiertLaden(); return null; }   // noch nicht da : beim nächsten Satz
-  let l; try { l = leser.trainiert(String(roh), { drole, jetzt, woerter, klar: schriftdeutsch(roh, jetzt) }); } catch { return null; }
+  let l; try { l = leser.trainiert(String(roh), { drole, jetzt, woerter, klar: schriftdeutsch(roh, jetzt), zu: ganzerSatz(roh, { drole, jetzt, woerter }) }); } catch { return null; }
   const S = { ...SCHWELLEN, ...(leser.SCHWELLEN || {}) }, gesehen = new Set([klein(roh)]);
   const gut = (Array.isArray(l) ? l : []).slice(0, 3).filter((x) => x && x.satz && x.sicher >= S.knopf && (x.ruf || nichtsErfunden(x.satz, roh, { woerter, jetzt }))).filter((x) => !gesehen.has(klein(x.satz)) && gesehen.add(klein(x.satz))).map((x) => ({ ...x, passt: passt(x, roh) })).filter((x) => x.passt !== "nein" && !(x.id === "ma_urlaub" && !FREI.test(roh)) && verlangt(x, roh)).map((x) => durch(x, lies)).filter((x) => x.tuer);
   if (!gut.length || !hatInhalt(roh)) return null; const [a, b] = gut, R = (x) => x.ruf || x.satz; if (a.sicher < (a.ruf && a.art === "auftrag" ? LATTE.knopf : a.ruf ? FRAGEN.frag : S.frag)) return null; gut.forEach(merke);
@@ -98,19 +100,24 @@ export function liestNeu(q, { drole = null, woerter = null, offen = null } = {})
 }
 /** Wily hat den Satz schon geputzt (Mundart, « nein, Mittwoch ») : gelesen wird der geputzte, solange es derselbe Satz ist ; hat eine Regel ihn umgeschrieben, der gesagte. */
 export function geputztLesen(neu, roh) { const a = inhalt(schriftdeutsch(roh, new Date())), b = new Set(inhalt(neu)); return !roh || (a.length && a.filter((w) => b.has(w)).length / a.length >= 0.6) ? neu : roh; }
+/** S5 25.12 : sagt eine Regel « das ist klar » (unterwegs1224.js), galt bisher nur sie. An 489 solchen Sätzen, die das Modell nicht kannte : ab 0,85 las es 253 von 262 richtig, die Regel 195 ; von 0,7 bis 0,85 55 zu 40 ; darunter war die Regel so gut wie das Modell. */
+export const REGEL_SICHER = [0.7, 0.35], regelKlar = (uw) => !!(uw && uw.klar && !(uw.f && uw.f.art === "praezisierung"));
+/** Klar, und ohne Satz : Wily sagt etwas selbst (« Gut, das mache ich nicht », Gefahr am Gleis). Da redet das Modell nicht hinein. */
+export const regelSpricht = (uw) => regelKlar(uw) && !uw.satz;
 /** `heute()` → die Klasse, die Wily ohne das Modell läse (« g:po_ein », « plan-f1 », …), oder null, wenn er nichts versteht. */
-export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = null, heute, lies, zeichen = null, umgeschrieben = false }) {
-  const t = String(roh || "").trim(); if (!(drole || zeichen) || !trainiertAn(!drole) || t.startsWith("⇢") || t.split(/\s+/u).length < (drole ? 3 : 2) || NOTFALL.test(t)) return null; if (!leser || typeof leser.klassen !== "function") { trainiertLaden(); return null; }
-  const bittet = !istFrage(t); if (!drole && maSinn(t, { namen: (woerter && woerter.personen) || [], nurRegel: true })) return null;   // eine Wendung, die ihre Karte schon hat (sinnTreu1225.js)
-  let l, k; try { k = leser.klassen(t, { drole, woerter }); if (!k.length || k[0].id === "nix" || k[0].sicher < LATTE.knopf) return null; const h0 = zeichen ? zeichen(t) : heute(), ohneRecht = /^recht:/u.test(h0 || ""), h = ohneRecht ? h0.slice(6) : h0; if (umgeschrieben && /^(?:g:|auftrag$)/u.test(h || "")) return null;   // eine Regel hat den Satz schon in einen Auftrag geschrieben
-    if ((h0 && leser.gleich(h, k[0].id)) || (EHRLICH.test(k[0].id) && EHRLICH_HEUTE.test(h))) return null; l = leser.trainiert(t, { drole, jetzt, woerter, klar: schriftdeutsch(t, jetzt), dazu: zeichen ? null : h || null });
+export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = null, heute, lies, zeichen = null, umgeschrieben = false, regelSicher = false }) {
+  const t = String(roh || "").trim(); if (!(drole || zeichen) || !trainiertAn(!drole) || t.startsWith("⇢") || t.split(/\s+/u).length < 2 || NOTFALL.test(t)) return null; if (!leser || typeof leser.klassen !== "function") { trainiertLaden(); return null; }
+  let bittet = !istFrage(t); const kurz = !!drole && t.split(/\s+/u).length < 3; if (!drole && maSinn(t, { namen: (woerter && woerter.personen) || [], nurRegel: true })) return null;   // eine Wendung, die ihre Karte schon hat (sinnTreu1225.js)
+  let l, k; try { k = leser.klassen(t, { drole, woerter }); if (!k.length || k[0].id === "nix" || k[0].sicher < LATTE.knopf) return null; const erste = k[0].sicher, vorn = erste - (k[1] ? k[1].sicher : 0); if ((kurz && erste < 0.8) || (regelSicher && !(erste >= REGEL_SICHER[0] && vorn >= REGEL_SICHER[1]))) return null;
+    if (!bittet && !/-f\d+$|^(?:(?:ma_)?[wx]|st):/u.test(k[0].id) && sichererAuftrag(erste, t)) bittet = true; const h0 = zeichen ? zeichen(t) : heute(), ohneRecht = /^recht:/u.test(h0 || ""), h = ohneRecht ? h0.slice(6) : h0; if (umgeschrieben && /^(?:g:|auftrag$)/u.test(h || "")) return null;   // eine Regel hat den Satz schon in einen Auftrag geschrieben
+    if ((h0 && leser.gleich(h, k[0].id)) || (EHRLICH.test(k[0].id) && EHRLICH_HEUTE.test(h))) return null; l = leser.trainiert(t, { drole, jetzt, woerter, klar: schriftdeutsch(t, jetzt), dazu: zeichen ? null : h || null, zu: ganzerSatz(t, { drole, jetzt, woerter }) });
     if (!hatInhalt(t) && !(!drole && k[0].sicher >= 0.9)) return null; const gut = l.filter((x) => x.ruf || nichtsErfunden(x.satz, t, { woerter, jetzt })).map((x) => ({ ...x, passt: passt(x, t) })).filter((x) => x.passt !== "nein" && !(x.id === "ma_urlaub" && !FREI.test(t)) && verlangt(x, t)).map((x) => durch(x, lies)).filter((x) => x.tuer), a = gut[0]; if (!a || a.tuer !== "ja" || a.id !== k[0].id || (zeichen && zeichen(a.ruf || a.satz) === h)) return null;
     const R = (x) => x.ruf || x.satz, regel = h ? gut.find((x) => x !== a && leser.gleich(x.id, h)) : null; merke(a); merke(regel);
     const nurBrief = !!zeichen && /^g:Nachricht an (?:das Büro|die Disposition)$/u.test(h) && !/schreib|sag|nachricht|büro|dispo|bescheid|richt|leitung/iu.test(t);   // App des Mitarbeiters : aus einem Satz, den keine Regel kannte, wurde nur ein Brief ans Büro
     const karteDa = /^(?:g:|auftrag$|ohne:)/u.test(h || "") || (h && !/^(?:offen$|unterwegs$|wissen:|\p{L}+-f\d+$|recht:)/u.test(h));
     const nurAuskunft = a.art === "frage" && karteDa && h !== "auftrag" && !nurBrief && bittet;   // Z0 25.12 : eine Auskunft nimmt der Karte einer Regel nie den Platz ; wer etwas zu tun gibt, behält sie
     //  Was Wily fand, bleibt stehen. In der App des Mitarbeiters gilt das für jede Karte, auch den Brief ans Büro ; nur eine Antwort weicht einer Karte, die der Leser sicher liest (COORD, 25.12, 19:15 und 19:47).
-    const sicherMa = !!zeichen && !/^g:/u.test(h || "") && a.art === "auftrag" && a.sicher >= 0.8, erst = fragtErst(a, drole), steht = erst || (NUR_LEER.an && !!h && h !== "offen" && !sicherMa);
+    const sicherMa = !!zeichen && !/^g:/u.test(h || "") && a.art === "auftrag" && a.sicher >= 0.8, erst = fragtErst(a, drole), steht = regelSicher || erst || (NUR_LEER.an && !!h && h !== "offen" && !sicherMa);
     const vor = a.sicher - (k[1] ? k[1].sicher : 0); if (!steht && (ohneRecht && a.art === "frage" ? a.sicher >= 0.6 && vor >= 0.4 : a.sicher >= (nurBrief ? 0.55 : SICHER(a)) && vor >= 0.2) && !nurAuskunft && !a.verliert && a.passt === "ja" && a.id !== "ma-f10" && !verliertFilter(a.satz, t) && !(a.art === "frage" && zweiFragen(t)) && !(EHRLICH.test(a.id) && a.sicher < 0.95)) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
     const [ab, abst] = karteDa ? LATTE.stattKarte : LATTE.stattAntwort;
     if (!steht && a.art === "auftrag" && a.ruf && bittet && a.passt === "ja" && a.sicher >= ab && vor >= abst) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };

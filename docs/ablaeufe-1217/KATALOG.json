@@ -4724,7 +4724,7 @@
    "ereignis": {
     "art": "system",
     "was": "chargement — Kopfleiste (DispoTeamKopf → gruppeLaden) src/modules/dispoteam/components/DispoTeamKopf.jsx:73",
-    "beleg": "src/modules/dispoteam/gruppeSpeicher.js:40",
+    "beleg": "src/modules/dispoteam/gruppeSpeicher.js:42",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -4732,7 +4732,7 @@
      "geste": "dispoteam.gruppeZustellen",
      "profil": "einsatzleiter",
      "ecran": "Kopfleiste (DispoTeamKopf → gruppeLaden) src/modules/dispoteam/components/DispoTeamKopf.jsx:73",
-     "beleg": "src/modules/dispoteam/gruppeSpeicher.js:40"
+     "beleg": "src/modules/dispoteam/gruppeSpeicher.js:42"
     },
     {
      "geste": "dispoteam.gruppeGelesen",
@@ -4805,27 +4805,27 @@
    "titel_de": "Mitarbeiter anschreiben",
    "ereignis": {
     "art": "system",
-    "was": "chargement · « Alle als gelesen markieren » — Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:23 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1085",
-    "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:31",
+    "was": "chargement · « Alle als gelesen markieren » — Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:24 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1085",
+    "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:32",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "dispoteam.maFadenGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:23",
-     "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:31"
+     "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:24",
+     "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:32"
     },
     {
      "geste": "dispoteam.maNachrichtSenden",
      "profil": "einsatzleiter",
-     "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:23",
-     "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:43"
+     "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:24",
+     "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:45"
     }
    ],
    "endSignal": {
     "was": "cloche mitteilungNotif an ma:<id> (notificationsRepository.sendeAlle, best-effort)",
-    "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:46",
+    "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:48",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -7163,8 +7163,8 @@
    "titel_de": "Mit der Disposition schreiben",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Senden » — Team · Fil Disposition (DispoFaden) — src/modules/maTeamB1/DispoFaden.jsx:32",
-    "beleg": "src/modules/maTeamB1/DispoFaden.jsx:60",
+    "was": "clic · « Senden » — Team · Fil Disposition (DispoFaden) — src/modules/maTeamB1/DispoFaden.jsx:33",
+    "beleg": "src/modules/maTeamB1/DispoFaden.jsx:61",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7172,18 +7172,18 @@
      "geste": "maTeamB1.dispoNachrichtSenden",
      "profil": "mitarbeiter",
      "ecran": "Team · Disposition",
-     "beleg": "src/modules/maTeamB1/DispoFaden.jsx:60"
+     "beleg": "src/modules/maTeamB1/DispoFaden.jsx:61"
     },
     {
      "geste": "maTeamB1.dispoNachrichtBearbeiten",
      "profil": "mitarbeiter",
      "ecran": "Team · Disposition",
-     "beleg": "src/modules/maTeamB1/DispoFaden.jsx:71"
+     "beleg": "src/modules/maTeamB1/DispoFaden.jsx:73"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:msgs (aucun signal hors écran)",
-    "beleg": "src/modules/maTeamB1/DispoFaden.jsx:71",
+    "beleg": "src/modules/maTeamB1/DispoFaden.jsx:73",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -7274,7 +7274,7 @@
    "titel_de": "Im Team-Chat schreiben",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Privat schreiben » — Team · Fil Baustelle (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:152",
+    "was": "clic · « Privat schreiben » — Team · Fil Baustelle (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:158",
     "beleg": "src/modules/maTeamB1/TeamMaB1.jsx:136",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -7289,12 +7289,12 @@
      "geste": "maTeamB1.nachrichtSenden",
      "profil": "mitarbeiter",
      "ecran": "Team · Fil",
-     "beleg": "src/modules/maTeamB1/TeamFil.jsx:115"
+     "beleg": "src/modules/maTeamB1/TeamFil.jsx:116"
     }
    ],
    "endSignal": {
     "was": "nachricht message dans le fil (Baustelle / Abteilung / Privat)",
-    "beleg": "src/modules/maTeamB1/TeamFil.jsx:120",
+    "beleg": "src/modules/maTeamB1/TeamFil.jsx:121",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -7354,8 +7354,8 @@
    "titel_de": "Im Sakra-Kanal schreiben",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic — Team · Sakra-Kanal (TeamSakra) — src/modules/maTeamB2/TeamSakra.jsx:20",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:119",
+    "was": "clic — Team · Sakra-Kanal (TeamSakra) — src/modules/maTeamB2/TeamSakra.jsx:21",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7363,12 +7363,12 @@
      "geste": "maTeamB2.sakraKanalSenden",
      "profil": "mitarbeiter",
      "ecran": "Team · Sakra-Kanal",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:119"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121"
     }
    ],
    "endSignal": {
     "was": "nachricht message au canal Sakra / LN-Management",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:119",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -7391,7 +7391,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Gelesen & verstanden » — Team · Schwarzes Brett (TeamBrett) — src/modules/maTeamB2/TeamBrett.jsx:38",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:142",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7399,18 +7399,18 @@
      "geste": "maTeamB2.aushangBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:142"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144"
     },
     {
      "geste": "maTeamB2.aushangBestaetigungZuruecknehmen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:149"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:anschlaegeRepository.lesungZuruecknehmen (aucun signal hors écran)",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:149",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:551"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:557"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1012"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1018"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:766"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:772"
    },
    "schritte": [
     {
@@ -12226,7 +12226,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Ouverture du fil Alle / anniversaire du jour (team_alle_geburtstage_heute)",
-    "beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:84"
+    "beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:85"
    },
    "schritte": [
     {
@@ -14155,7 +14155,7 @@
     {
      "geste": "notifications.absageGlockeZurueckziehen",
      "profil": "mitarbeiter",
-     "ecran": "src/modules/maTeamB1/DispoFaden.jsx:83",
+     "ecran": "src/modules/maTeamB1/DispoFaden.jsx:85",
      "beleg": null
     },
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:787"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:793"
    },
    "schritte": [
     {
@@ -31770,6 +31770,7 @@
     "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
     "src/modules/assistent/kurzBuero1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
+    "src/modules/assistent/voll1224/materialWort1225.js",
     "src/modules/assistent/voll1224/projektAkte.js",
     "src/modules/assistent/voll1224/rsMaterialMehr.js",
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json"
@@ -32707,9 +32708,13 @@
     "src/modules/assistent/voll1224/antwortTraegt1225.js",
     "src/modules/assistent/voll1224/auftragTafelMa1225.js",
     "src/modules/assistent/voll1224/bussgeld1225.js",
+    "src/modules/assistent/voll1224/fuhrWort1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
+    "src/modules/assistent/voll1224/lohnSaetze1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",
+    "src/modules/assistent/voll1224/mehrWort1225.js",
+    "src/modules/assistent/voll1224/wortNah1225.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
@@ -33370,6 +33375,7 @@
     "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
     "src/modules/assistent/kurzBuero1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
+    "src/modules/assistent/voll1224/materialWort1225.js",
     "src/modules/assistent/voll1224/projektAkte.js",
     "src/modules/assistent/voll1224/rsMaterialMehr.js",
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json"
@@ -33667,9 +33673,13 @@
     "src/modules/assistent/voll1224/antwortTraegt1225.js",
     "src/modules/assistent/voll1224/auftragTafelMa1225.js",
     "src/modules/assistent/voll1224/bussgeld1225.js",
+    "src/modules/assistent/voll1224/fuhrWort1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
+    "src/modules/assistent/voll1224/lohnSaetze1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",
+    "src/modules/assistent/voll1224/mehrWort1225.js",
+    "src/modules/assistent/voll1224/wortNah1225.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",

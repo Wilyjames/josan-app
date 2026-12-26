@@ -15,8 +15,22 @@ function arten(welt) {
 }
 const ORDNUNG = "(?:(?:\\p{L}*(?:zigst|zehnt|elft|zwölft)|erst|zweit|dritt|viert|fünft|sechst|siebt|siebent|acht|neunt)(?:en|er|e))";   // « am zweiundzwanzigsten, ne halt, am neunundzwanzigsten »
 const REST = (r) => r.replace(/^[\s,;.–-]+/u, (z) => (z.includes(",") || z.trim() === "" ? " " : z));
+/** A4 25.12 : « N-006, nein 007 » → N-007 ; « die Heizung, nein die Dusche » → die Dusche ; « um sechs nein um halb sechs » → um halb sechs. Nur Gleiches gegen Gleiches. */
+const NEIN = "[\\s,]+(?:äh+m?,?\\s+)?(?:nein|nee),?\\s+(?:doch\\s+|lieber\\s+)?", ART = "(?:die|der|das|dem|den|beim|bei\\s+(?:der|dem)|am|zum|zur)";
+const PAAR = [
+  [new RegExp(`(^|\\s)([NAP]-?)\\d{1,5}${NEIN}(?:[NAP]-?)?(\\d{1,5})(?![\\d.:]|\\s*(?:euro|€|uhr))`, "giu"), "$1$2$3"],
+  [new RegExp(`(^|\\s)um\\s+[^\\s,]+(?:\\s+[^\\s,]+)?${NEIN}um\\s+(?=halb|viertel|dreiviertel)`, "giu"), "$1um "],
+  [new RegExp(`(^|\\s)${ART}\\s+(\\p{L}+)${NEIN}(${ART}\\s+(?!nicht)\\p{L}+)(?!\\p{L})`, "giu"), "$1$3"],
+];
+/** « fährt bei, äh, Cleo mit » : nach « bei », « nach », « den » fehlt noch das Wort. Das « äh » verbessert nichts. */
+const LAUT = /((?:^|\s)(?:beim?|nach|vom?|von|am|an|den|dem|der|die|das|zum|zur|im|in|ab|bis|für|mit))[\s,]+äh+m?[\s,]+(?=\S)/giu;
 export function selbstKorrektur(roh, welt = null) {
-  const q = txt(roh); if (!q || q.length > 400 || /\?\s*$/u.test(q)) return null; const m = WENDE.exec(q); if (!m || m.index < 3) return null; const links = q.slice(0, m.index), rechts = q.slice(m.index + m[0].length); if (!rechts) return null;
+  const q0 = txt(roh).replace(LAUT, "$1 "); if (!q0 || q0.length > 400 || /\?\s*$/u.test(q0)) return null; const paar = PAAR.reduce((s, [re, z]) => s.replace(re, z), q0), l = paar !== q0 ? eine(paar, welt) || paar.replace(/[\s,]+äh+m?[\s,]+/giu, " ").replace(/(\bN-\d+),\s+(?=ist\s)/u, "$1 ") : eine(q0, welt); if (l) return l;
+  // « das Budget vom Projekt, äh, Übungstal auf 50000, nein 55000 » : ein « äh » ohne Verbesserung ist nur ein Laut
+  const ohne = q0.replace(/^äh+m?[\s,]+/iu, "").replace(/[\s,]+äh+m?[\s,]+/giu, " "); return ohne === txt(roh) ? null : eine(ohne, welt) || ohne;
+}
+function eine(q, welt) {
+  const m = WENDE.exec(q); if (!m || m.index < 3) return null; const links = q.slice(0, m.index), rechts = q.slice(m.index + m[0].length); if (!rechts) return null;
   const D = `\\d{1,2}(?:\\.\\s*(?:(?:${MONAT})(?!\\p{L})|\\d{1,2}(?:\\.(?:\\d{4})?|(?=$)))|\\.)?`, SP = `(${D})(\\s*(?:bis|-|–)\\s*(?:zum\\s+)?)(${D})`, neu = new RegExp(`^(?:vom\\s+)?${SP}(?=$|[\\s,])(?!\\s*(?:\\d|uhr))`, "iu").exec(rechts), alt = neu && [...links.matchAll(new RegExp(`(^|\\s)${SP}(?=$|[\\s,])(?!\\s*uhr)`, "giu"))].at(-1);   // « 3. bis 7. März, ne warte, 4. bis 8. » : beide Tage sind neu ; ein nicht genannter Monat bleibt
   if (alt) { const tag = (n, a) => (/^\d{1,2}\.?$/u.test(n) ? n.replace(/\.$/u, "") + a.replace(/^\d+/u, "") : n); return `${links.slice(0, alt.index)}${alt[1]}${tag(neu[1], alt[2])}${alt[3]}${tag(neu[3], alt[4])}${links.slice(alt.index + alt[0].length)}${REST(rechts.slice(neu[0].length))}`.trim(); }
   const nurTag = /^(?:am\s+|den\s+|der\s+)?(\d{1,2})\.(?=$|[\s,])\s*(.*)$/iu.exec(rechts), datum = nurTag && +nurTag[1] < 32 && !new RegExp(`^(?:\\d|${MONAT})`, "iu").test(nurTag[2]) ? [...links.matchAll(new RegExp(`(^|\\s)\\d{1,2}(\\.\\s*(?:(?:${MONAT})(?!\\p{L})|\\d{1,2}\\.))`, "giu"))].at(-1) : null;   // S5 25.12 : « am 12. Januar, ne wart, am 13. » : der Monat bleibt
@@ -29,4 +43,14 @@ export function selbstKorrektur(roh, welt = null) {
     return klein(satz) === klein(q) ? null : satz;
   }
   return null;
+}
+
+const WAGEN = "(?:bus|kombi|kasten(?:wagen)?|kleinwagen|transporter|sprinter)\\s*\\d{1,3}(?!\\d)", WTAG = "(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?!\\p{L})", ARTIKEL = "(?:(?:mit|vom|von|am|des|dem|den|der|die|das)\\s+){0,2}";
+const WEG = [WAGEN, WTAG].map((w) => [new RegExp(`(?:^|[\\s,])(?:(?:an)?statt|anstelle|nicht(?:\\s+mehr)?)\\s+${ARTIKEL}${w}(?:\\s+ende)?`, "giu"), new RegExp(w, "iu")]);
+/** A4 25.12 : was die Person selbst verwirft, muss nicht auf der Karte stehen. « statt Kombi 3 den Bus 6 » : nur der Bus 6 ; « nicht Freitag, erst der 16. » : nur der 16., und der ist, am 25. gesagt, der des nächsten Monats.
+ *  Weg fällt nur, wofür im selben Satz etwas Gleiches (oder ein Datum) bleibt. */
+export function ohneVerworfenes(roh, heute = "") {
+  let s = txt(roh); for (const [re, art] of WEG) { const r = s.replace(re, " "); if (r !== s && (art.test(r) || /(?:^|\s)\d{1,2}\.(?!\d{3})/u.test(r))) s = r.replace(/\s{2,}/gu, " ").trim(); }
+  const [j, m, t] = txt(heute).split("-").map(Number); if (t && /weiter|verlänger|länger|ende|endet|fertig|läuft|dauert/iu.test(s)) s = s.replace(/(erst\s+(?:der|am)\s+|bis\s+(?:zum\s+)?)(\d{1,2})\.(?=\s*(?:$|[.,;!]))(?!\d)/giu, (g, v, n) => (Number(n) < t ? `${v}${String(n).padStart(2, "0")}.${String((m % 12) + 1).padStart(2, "0")}.${m === 12 ? j + 1 : j}` : g));
+  return s;
 }

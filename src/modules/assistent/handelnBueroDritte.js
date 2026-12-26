@@ -139,9 +139,14 @@ async function ausgabeLesen(roh) {
 }
 
 // ---- 7. un besoin de matériel : une tâche pour le Material (le plan ne change pas) ----------------
+const AM_TAG = new RegExp(`(?:^|\\s)(?:am|ab|für)\\s+(?:den\\s+|dem\\s+)?(${TAGWORT})(?=$|[\\s,.;:])`, "iu"), LEUTE = /(?:^|\s)(?:\d{1,2}|eine?n?|zwei|drei|vier|fünf|sechs)\s+(?:weitere\s+|mehr\s+)?(?:leute|mann|helfer\p{L}*|person(?:en)?|mitarbeiter\p{L}*|kollegen|sipos?|sakras?|sas?|büps?|be|bediener|posten|sicherungsposten|sicherungsaufsicht\p{L}*|bahnübergangsposten)(?![\p{L}])/iu;
 async function bedarfLesen(o) {
-  const { kopf, text } = teilen(o.satz); const m = FRIST.exec(text) || FRIST.exec(kopf); const bis = m ? tagLesen(m[1], o.jetzt) : null; const was = txt(text.replace(FRIST, "")).replace(/[.,;\s]+$/u, ""); const ort = orteImSatz(kopf, o.welt)[0] || null;
-  const zeilen = [["Auftrag", ort || "fehlt"], ["Gebraucht", was || "fehlt"], ["Bis", bis ? anzeigeTag(bis) : "fehlt"]]; if (!ort || !was || !bis) return { halt: "Wily braucht die Baustelle, das Material und einen Tag. Zum Beispiel: Lege den Bedarf für den Auftrag Hanau an: 10 Helme, bis 12.01.2027", zeilen };
+  const { kopf, text } = teilen(o.satz); const m = FRIST.exec(text) || FRIST.exec(kopf) || AM_TAG.exec(text) || AM_TAG.exec(kopf); const bis = m ? tagLesen(m[1], o.jetzt) : null; const was = txt(text.replace(FRIST, "").replace(AM_TAG, "")).replace(/[.,;\s]+$/u, ""); const ort = orteImSatz(kopf, o.welt)[0] || null;
+  const zeilen = [["Auftrag", ort || "fehlt"], ["Gebraucht", was || "fehlt"], ["Bis", bis ? anzeigeTag(bis) : "fehlt"]]; if (!ort || !was || !bis) return { halt: "Wily braucht die Baustelle, was fehlt (Material oder Leute) und einen Tag. Zum Beispiel: Lege den Bedarf für den Auftrag Hanau an: 10 Helme, bis 12.01.2027", zeilen };
+  if (LEUTE.test(was)) {   // MA-3 25.12 : « 2 SIPO » sind Menschen, kein Material ; die Aufgabe ging an die Materialwirtschaft
+    if (o.kontext.drole === "einsatzleiter") return { halt: `Leute planst du im Wochenplan ein. Zum Beispiel: Wer ist am ${anzeigeTag(bis)} noch frei?`, zeilen };
+    return { zeilen: [...zeilen.slice(0, 2), ["Am", anzeigeTag(bis)], ["Geht an", DROLE_LABEL.einsatzleiter || "Einsatzleitung"]], offen: ["Der Bedarf geht als Aufgabe an die Einsatzleitung. Sie plant die Leute ein."], schritt: { porte: "aufgabeAnlegen", args: { an: "einsatzleiter", titel: `Leute gebraucht in ${ort} am ${anzeigeTag(bis)}: ${was}`, bis, profil: o.kontext.drole, ruf: rufNeu() }, text: "Die Aufgabe an die Einsatzleitung geben" } };
+  }
   return { zeilen: [...zeilen, ["Geht an", DROLE_LABEL.material || "Material"]], offen: ["Der Bedarf geht als Aufgabe an das Material. Im Plan ändert sich nichts."], schritt: { porte: "aufgabeAnlegen", args: { an: "material", titel: `Bedarf für ${ort}: ${was}`, bis, profil: o.kontext.drole, ruf: rufNeu() }, text: "Die Aufgabe an das Material geben" } };
 }
 
@@ -171,7 +176,7 @@ async function einladungLesen(o) {
 export const GESTEN_DRITTE = Object.freeze([
   { id: "fahrt", titel: "Fahrt bestätigen", auftrag: "fahrgemeinschaft-zusammenstellen", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], alle: true, re: /^(?:bitte\s+)?bestätig\S*\b.*\b(?:fahrt|fahrgemeinschaft)\b/iu, lesen: fahrtLesen },
   { id: "ziel", titel: "Wochenziel setzen", auftrag: "aufgabe-zuweisen", ansichten: ["ziele"], recht: ["ziele"], re: /^(?:bitte\s+)?(?:(?:setz|leg)\S*\b.*\bwochenziel|(?:setz|leg|erstell|mach)\S*\s+(?:für\s+.+?\s+)?(?:ein|das|als)\s+(?:neues\s+)?ziel\b[^:]*:)/iu, lesen: zielLesen },
-  { id: "massnahme", titel: "Maßnahme anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], re: /^(?:bitte\s+)?(?:leg|trag|erfass)\S*\b(?:.*[^\p{L}\n\r])?ma(?:ß|ss)nahme/iu, lesen: massnahmeLesen },
+  { id: "massnahme", titel: "Maßnahme anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], re: /^(?!.*ma(?:ß|ss)nahme[^:]*:.*(?:kosten|marge|gewinn|teuer))(?:bitte\s+)?(?:leg|trag|erfass)\S*\b(?:.*[^\p{L}\n\r])?ma(?:ß|ss)nahme/iu, lesen: massnahmeLesen },
   { id: "schulung", titel: "Schulung anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["schulungen"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:leg|trag|plan)\S*\b.*(?:\bschulung|\p{L}(?:schulung|unterweisung)(?![\p{L}]))/iu, lesen: async (o) => { const x = await mitQuelle("r_verwaltung", schulungLesen)(o); return x.ausfall ? schulungLesen(o) : x; } },
   { id: "unterweisung", titel: "Unterweisung zuweisen", auftrag: "aufgabe-zuweisen", ansichten: null, re: /^(?:bitte\s+)?weis\S*\b.*unterweisung/iu, lesen: unterweisungLesen },
   { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: mitQuelle("r_material", mehrereAusgeben(ausgabeLesen)) },

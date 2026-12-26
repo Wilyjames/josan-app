@@ -39,7 +39,7 @@ describe("Wily: der Teamleiter spricht von der Baustelle", () => {
   it("fini, heures, matériel, carburant, congé", () => {
     expect(texte(u("Wir sind fertig um vier"))).toEqual(["Verstanden, ihr seid fertig.", "Feierabend meldet jeder selbst in seiner App.", "Welches Team soll ich an den Feierabend erinnern?"]); expect(nach("Wir sind fertig um vier", "Musterstadt").satz).toMatch(/^Schick dem Team von Musterstadt Gbf am 24\.12\.2026 eine Nachricht: Bitte meldet/);
     expect(texte(u("Trag für alle acht Stunden ein"))[0]).toBe("Die Stunden trägt jeder selbst in seiner App ein."); expect(texte(u("Die Schienenzange fehlt"))[0]).toBe("Verstanden: Schienenzange fehlt."); expect(nach("Die Schienenzange fehlt", "ja").satz).toBe("Weise der Materialwirtschaft eine Aufgabe zu: Schienenzange fehlt, bitte Ersatz bereitstellen, bis 24.12.2026");
-    expect(u("Das Funkgerät ist kaputt")).toBeNull();   // le lot Ressourcen (A4) le prépare
+    expect(u("Das Funkgerät ist kaputt").satz).toMatch(/^Weise der Materialwirtschaft eine Aufgabe zu: Das Funkgerät ist kaputt/);   // MA-3 25.12 : beim Teamleiter wird daraus gleich die Aufgabe
      expect(nach("Wir brauchen Diesel", "ja").satz).toMatch(/^Weise der Kraftstoffabteilung/); expect(u("Ich will nächste Woche Urlaub").satz).toBe("Melde Urlaub");
   });
   it("une question ouverte n'avale pas une nouvelle Meldung ; ce qui répond à la question reste une réponse", () => {

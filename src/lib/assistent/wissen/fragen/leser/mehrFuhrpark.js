@@ -56,10 +56,12 @@ export const MEHR_FUHRPARK = {
     leser(x) {
       const ziel = { view: "fzliste" }, alle = wagen(x).filter((v) => x.f.fahrzeug || v.status !== "stillgelegt"), v = eins(x, alle); if (!alle.length) return kein(ziel);
       if (/^(?:⇢\S+\s+)?antrieb/i.test(x.f.text)) return satz("Ob ein Fahrzeug Benzin oder Diesel tankt, steht nicht in der App.", [], { ziel, grenze: "Du kannst es am Fahrzeug als Notiz eintragen lassen." });
-      if (/verbrauch/i.test(x.f.text)) {
+      if (/verbrauch|braucht|brauchen|schluck|frisst|zieht/i.test(x.f.text)) {
         const l = (f) => `${zahl(+f.verbrauch, 1)} Liter auf 100 Kilometer`, da = alle.filter((f) => +f.verbrauch > 0).sort((a, b) => (x.f.wenig ? a.verbrauch - b.verbrauch : b.verbrauch - a.verbrauch)), ohne = alle.length - da.length, grenze = `Das ist der eingetragene Verbrauch, nicht gemessen.${ohne && !v ? ` Bei ${zahlWort(ohne, "Fahrzeug", "Fahrzeugen")} fehlt er.` : ""}`;
         if (v) return satz(da.length ? `${fzName(v)}: ${l(v)}.` : `${fzName(v)}: Es ist kein Verbrauch eingetragen.`, [], { ziel, ...(da.length ? { grenze } : {}) });
         if (!da.length) return leerImFeld("Der Verbrauch ist bei keinem Fahrzeug eingetragen.", ziel);
+        const G = /(über|mehr als|ab|unter|weniger als)\s+(\d+(?:[.,]\d+)?)\s*(?:l\b|liter|auf)/iu.exec(txt(x.f.roh) || txt(x.f.text));   // Z1 25.12 : « mehr als 12 Liter auf 100 » : nur die über der Grenze
+        if (G) { const n = Number(G[2].replace(",", ".")), drunter = /unter|weniger/iu.test(G[1]), hier = da.filter((f) => (drunter ? +f.verbrauch < n : /^ab$/iu.test(G[1]) ? +f.verbrauch >= n : +f.verbrauch > n)), wort = `${drunter ? "weniger als" : /^ab$/iu.test(G[1]) ? "mindestens" : "mehr als"} ${zahl(n, 1)} Liter auf 100 Kilometer`; return satz(hier.length ? `${zahlWort(hier.length, "Fahrzeug braucht", "Fahrzeuge brauchen")} ${wort}.` : `Kein Fahrzeug braucht ${wort}. Am meisten braucht ${fzName(da[0])}, ${l(da[0])}.`, hier.map((f) => ({ text: `${fzName(f)}: ${l(f)}`, ziel })), { ziel, max: 20, grenze }); }
         return satz(`Am ${x.f.wenig ? "wenigsten" : "meisten"} braucht ${fzName(da[0])}, ${l(da[0])}.`, da.slice(1).map((f) => ({ text: `${fzName(f)}: ${l(f)}`, ziel })), { ziel, max: 20, grenze });
       }
       const s = (f) => (+f.sitze > 0 ? `${zahlWort(Math.floor(+f.sitze), "Platz", "Plätze")} für Mitfahrer` : `keine Sitze eingetragen, gerechnet wird mit ${sitzplaetze(f)} Plätzen für Mitfahrer`);

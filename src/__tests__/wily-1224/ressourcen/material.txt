@@ -1,0 +1,525 @@
+@Lieferschein drucken
+Druck einen Lieferschein für Musterstadt
+Lieferschein Musterstadt drucken
+Mach mir einen Lieferschein für Musterstadt
+Ich brauch einen Lieferschein für Musterstadt Gbf
+lieferschein musterstadt
+Erstell den Lieferschein für die Baustelle Musterstadt
+Druck mir das Material für Musterstadt als Lieferschein
+Lieferschein für Musterstadt als PDF
+druck an lieferschein für musterstadt
+Bitte einen Lieferschein für Musterstadt
+Lieferschein nach Musterstadt ausdrucken
+Lieferpapier für Musterstadt drucken
+Schreib einen Lieferschein für Musterstadt
+Für Musterstadt brauchen wir einen Lieferschein
+Leg einen Lieferschein für Musterstadt an
+lieferschien musterstadt drucken
+Lieferschein drucken
+Den Lieferschein für Musterstadt bitte drucken
+Gib mir den Lieferschein für Musterstadt
+Mach das Lieferscheinblatt für Musterstadt fertig
+@Rückgabe anmahnen
+Mahne die Rückgabe von Linus Tannreich an
+Linus soll sein Material zurückbringen
+Linus hat das Material noch nicht zurückgegeben, erinner ihn
+Erinner Linus an die Rückgabe
+Rückgabe Linus anmahnen
+Mahn die offenen Rückgaben an
+linus soi des material zruckbringa
+Alle, die noch Material haben, an die Rückgabe erinnern
+Von Linus fehlt noch die Rückgabe
+Linus muss die Gitter noch zurückgeben
+Fordere das Material von Linus zurück
+Bitte Linus, das Material zurückzugeben
+Schick Linus eine Erinnerung wegen der Rückgabe
+rückgabe linus fehlt mahnen
+Mahn Linus wegen dem Material
+Erinnere Linus Tannreich, dass er das Material zurückbringt
+Fordere die Rückgabe von Linus an
+rükgabe von linus anmahnen
+Linus schuldet uns noch Material, mahnen
+Hol dir das Material von Linus zurück, er soll es bringen
+@Aus dem Papierkorb holen
+Hol den Artikel Handlampe aus dem Papierkorb zurück
+Artikel Handlampe wiederherstellen
+Den gelöschten Artikel Handlampe zurückholen
+Handlampe war doch richtig, hol sie aus dem Papierkorb
+Stell den Artikel Handlampe wieder her
+Ich hab die Handlampe aus Versehen gelöscht, hol sie zurück
+Hol die Handlampe aus dem Papierkorb
+handlampe aus papierkorb zurück
+Artikel Handlampe aus dem Papierkorb wiederherstellen
+Gelöschte Handlampe wieder ins Material
+Mach das Löschen vom Artikel Handlampe rückgängig
+hol de handlampe ausm papierkorb zruck
+Bring den gelöschten Artikel Handlampe zurück
+Den Artikel Handlampe brauch ich wieder, hol ihn aus dem Papierkorb
+Handlampe aus Versehen gelöscht, bitte wiederherstellen
+Papierkorb Material: Handlampe zurückholen
+Handlampe aus dem Papierkorb holen
+artikel handlampe widerherstellen
+Der Artikel Handlampe soll wieder da sein, er ist im Papierkorb
+Gelöschten Artikel wiederherstellen
+@Vorschlag des Materials|Welcher Vorschlag
+Übernimm den Vorschlag für die Absperrbake
+Vorschlag Absperrbake übernehmen
+Nimm den Vorschlag für die Absperrbaken an
+Der Vorschlag für die Absperrbake passt
+Lehn den Vorschlag für die Absperrbake ab
+Vorschlag Absperrbake ablehnen, zu teuer
+Den Vorschlag zu den Absperrbaken annehmen
+vorschlag absperrbake ok
+Mach, was der Vorschlag für die Absperrbake sagt
+Vorschlag für Absperrbake freigeben
+da vorschlag für de absperrbake passt
+Den Materialvorschlag Absperrbake übernehmen
+Vorschlag Absperrbake: ja
+Verwirf den Vorschlag für die Absperrbake
+Vorschlag Nachbestellen Absperrbake übernehmen
+Den Vorschlag für die Absperrbake brauchen wir nicht
+Vorschlag übernehmen
+vorschlg absperrbake übernehmen
+Setz den Vorschlag für die Absperrbake um
+Bestätig den Vorschlag für die Absperrbake
+@Mietmaterial
+Verlängere die Miete vom Bauzaun bis 15.01.2027
+Der Bauzaun wird bis 15.01.2027 gebraucht
+Bauzaun länger mieten bis 15.01.2027
+Bauzaun Miete verlängern bis 15.01.2027
+Wir brauchen den Bauzaun noch eine Woche
+Der Bauzaun ist abgeholt
+Mietrückgabe Bauzaun heute
+Der Lichtmast ist zurück beim Verleih
+Storniere die Miete vom Lichtmast: wird nicht gebraucht
+Miete einen Bagger bei Firma Muster für Testdorf ab morgen bis 15.01.2027 für 90 Euro pro Tag
+bauzaun bleibt bis 15.01.2027
+da bauzaun werd no a woch braucht
+Miete Lichtmast um eine Woche verlängern
+Lichtmast wurde heute abgeholt
+Neue Miete eintragen: Bagger, Firma Muster, Testdorf, bis 15.01.2027, 90 Euro pro Tag
+Wir mieten einen Stromerzeuger bei Firma Muster für Testdorf bis 15.01.2027, 40 Euro am Tag
+Den Bauzaun geben wir am 15.01.2027 zurück
+bauzaun miete verlängen bis 15.01.2027
+Mietmaterial eintragen
+Der Bauzaun ist wieder beim Vermieter
+@Artikel anlegen|Neuer Artikel
+Leg den Artikel Kabelbrücke an, Bestand 10
+Neuer Artikel Kabelbrücke, 10 Stück
+Artikel Kabelbrücke anlegen
+Wir haben jetzt Kabelbrücken, leg den Artikel an
+Leg Kabelbrücke als neuen Artikel an
+Neues Material Kabelbrücke anlegen, 10 Stück
+kabelbrücke neu anlegen 10 stück
+Nimm Kabelbrücken neu ins Material auf
+Trag einen neuen Artikel ein: Kabelbrücke, 10 Stück
+Artikel hinzufügen: Kabelbrücke
+Füg den Artikel Kabelbrücke hinzu
+leg an neien artikel an: kabelbrücke
+Ein neuer Artikel: Kabelbrücke, Bestand 10
+Erstell den Artikel Kabelbrücke mit 10 Stück
+Neuer Artikel im Lager: Kabelbrücke
+Kabelbrücke ins Inventar aufnehmen, 10 Stück
+Artikel anlegen
+neuen artikl kabelbrücke anlegen
+Mach einen neuen Artikel Kabelbrücke
+Erfass Kabelbrücke als Artikel, 10 Stück
+@Verlustmeldung
+Lehn die Verlustmeldung von Linus Tannreich ab: liegt im Lager
+Verlustmeldung Linus ablehnen, liegt im Lager
+Die Verlustmeldung von Linus stimmt nicht, ablehnen
+Übernimm die Verlustmeldung von Linus
+Verlustmeldung von Linus übernehmen
+Verlustmeldung Linus passt, übernehmen
+linus verlustmeldung ablehnen liegt im lager
+Die Verlustmeldung von Linus ist falsch, das liegt im Lager
+Bearbeite die Verlustmeldung von Linus
+Nimm die Verlustmeldung von Linus an
+Weis die Verlustmeldung von Linus zurück, ist wieder da
+de verlustmeldung vom linus passt ned, ablehna
+Bestätig die Verlustmeldung von Linus
+Die gemeldete Verlustmeldung von Linus prüfen
+Verlustmeldung ablehnen
+verlustmeldug linus ablehnen
+Linus hat einen Verlust gemeldet, das stimmt nicht, ablehnen
+Lehn ab, was Linus als Verlust gemeldet hat: liegt im Lager
+Die Meldung über den Verlust von Linus übernehmen
+Verlustmeldung Linus Tannreich: abgelehnt, liegt im Lager
+@Verlust stornieren
+Storniere den Verlust vom Absperrgitter: wieder da
+Verlust Absperrgitter stornieren, wieder da
+Das verlorene Absperrgitter ist wieder aufgetaucht, Verlust stornieren
+Der Verlust vom Absperrgitter war falsch, zurücknehmen
+Nimm den Verlust vom Absperrgitter zurück, wieder da
+verlust absperrgitter zurücknehmen
+Lösch den Verlust vom Absperrgitter, wieder da
+Mach den Verlust vom Absperrgitter rückgängig
+Das Absperrgitter ist doch nicht weg, Verlust stornieren
+Verlustbuchung Absperrgitter stornieren: wieder da
+da verlust vom absperrgitter war falsch, stornier des
+Absperrgitter wiedergefunden, Verlust zurücknehmen
+Storniere den gebuchten Verlust von den Absperrgittern: wieder gefunden
+Den Verlust vom Absperrgitter bitte stornieren
+Verlust stornieren
+storniere verlusst absperrgitter wieder da
+Buch den Verlust vom Absperrgitter zurück
+Verlust Absperrgitter war ein Fehler, stornieren
+Das Absperrgitter wurde gefunden, storniere den Verlust
+Nimm die Verlustbuchung vom Absperrgitter raus: wieder da
+@Bestand ändern
+Setz den Bestand von Warnleuchte auf 14
+Warnleuchten Bestand 14
+Wir haben 14 Warnleuchten im Lager
+Gezählt: 14 Warnleuchten
+Inventur Warnleuchte 14
+Bestand Warnleuchte ist 14
+Der Bestand von den Warnleuchten stimmt nicht, es sind 14
+warnleuchte bestand auf 14 ändern
+Korrigier den Bestand der Warnleuchte auf 14
+Im Lager liegen 14 Warnleuchten
+mia ham 14 warnleuchten im lager
+Setz den Mindestbestand von Warnleuchte auf 20
+Mindestbestand Warnleuchte 20
+Trag bei den Warnleuchten 14 Stück ein
+Änder den Lagerbestand Warnleuchte auf 14
+Ich hab nachgezählt, 14 Warnleuchten
+Bestand ändern
+bestant warnleuchte 14
+Warnleuchte: es sind jetzt 14 da
+Es müssen immer mindestens 20 Warnleuchten da sein
+@Lieferung buchen
+Buch die Lieferung: 12 Absperrbaken
+Die Absperrbaken sind da
+12 Absperrbaken sind gekommen
+Lieferung Absperrbake ist da, 12 Stück
+Wareneingang 12 Absperrbaken
+Die Bestellung Absperrbaken ist angekommen
+12 absperrbaken geliefert
+Die Lieferung mit den Absperrbaken ist da
+Heute kamen 12 Absperrbaken
+Buch den Wareneingang: 12 Absperrbaken
+de absperrbaken san kemma, 12 stück
+Lieferung eingetroffen: 12 Absperrbaken
+Bucht die Absperrbaken ein, 12 sind gekommen
+Nimm 12 Absperrbaken ins Lager auf, Lieferung ist da
+12 neue Absperrbaken sind im Lager angekommen
+Lieferung buchen
+liferung 12 absperrbaken
+Die 12 bestellten Absperrbaken sind eingetroffen
+Lieferant hat 12 Absperrbaken gebracht
+Absperrbaken 12 Stück angeliefert
+@Repariert oder weggeworfen
+Die Handlampe ist repariert: neue Birne
+Handlampe repariert
+Die Handlampe geht wieder
+Die kaputte Handlampe ist wieder ganz
+Handlampe wegschmeißen, Reparatur zu teuer
+Die Handlampe kann weg, nicht mehr zu reparieren
+Wirf die defekte Handlampe weg
+Handlampe verschrotten
+handlampe is wieder heil, neue birne
+Entsorg die kaputte Handlampe
+de handlampn geht wieda
+Handlampe wieder in Ordnung, neue Birne
+Die defekte Handlampe ist repariert worden
+Repariert: Handlampe, neue Birne
+Schmeiß die Handlampe weg, Reparatur zu teuer
+Die Handlampe ist hinüber, entsorgen
+handlampe reparirt neue birne
+Die Handlampe funktioniert wieder
+Buch die Handlampe als repariert
+Die Handlampe wurde entsorgt
+@Artikel löschen
+Lösch den Artikel Warnleuchte: doppelt angelegt
+Artikel Warnleuchte löschen, doppelt angelegt
+Die Warnleuchte ist doppelt angelegt, Artikel löschen
+Entfern den Artikel Warnleuchte aus dem Material
+Warnleuchte aus dem Inventar löschen
+Nimm die Warnleuchte aus dem Material raus, brauchen wir nicht mehr
+artikel warnleuchte weg
+Den Artikel Warnleuchte brauchen wir nicht mehr, löschen
+Schmeiß den Artikel Warnleuchte aus dem Inventar
+Lösch Warnleuchte aus dem Material
+Der Artikel Warnleuchte kann gelöscht werden
+Warnleuchte als Artikel löschen
+lösch an artikel warnleuchte
+Artikel Warnleuchte entfernen: doppelt angelegt
+Streich den Artikel Warnleuchte
+Material Warnleuchte löschen
+Artikel löschen
+artikel warnleuchte löschn
+Leg den Artikel Warnleuchte in den Papierkorb
+Bitte den Artikel Warnleuchte aus der Liste löschen
+@Material umlagern|Warum wird es umgelagert
+Lager 2 Absperrgitter von Musterstadt nach Testdorf um an Joris Fernbach: wird dort gebraucht
+Bring 2 Absperrgitter von Musterstadt nach Testdorf
+2 Absperrgitter von Musterstadt nach Testdorf umlagern
+Schick 2 Absperrgitter von Musterstadt nach Testdorf
+2 Gitter sollen von Musterstadt nach Testdorf
+In Testdorf fehlen 2 Absperrgitter, hol sie aus Musterstadt
+Verleg 2 Absperrgitter von Musterstadt nach Testdorf an Joris
+absperrgitter 2 stück musterstadt nach testdorf
+Nimm 2 Absperrgitter aus Musterstadt mit nach Testdorf
+Transferier 2 Absperrgitter von Musterstadt nach Testdorf
+bring 2 gitter vo musterstadt nach testdorf
+Joris nimmt 2 Absperrgitter von Musterstadt mit nach Testdorf
+Umlagerung: 2 Absperrgitter, Musterstadt nach Testdorf, Joris
+Verschieb 2 Absperrgitter von Musterstadt nach Testdorf
+2 Absperrgitter gehen von Musterstadt nach Testdorf
+Material umlagern
+umlageren 2 absperrgitter von musterstadt nach testdorf
+Fahr 2 Absperrgitter von Musterstadt nach Testdorf rüber
+Die Absperrgitter aus Musterstadt kommen nach Testdorf, 2 Stück
+Lager 2 Absperrgitter um, von Musterstadt nach Testdorf
+@Verbrauch buchen
+Buch 1 Absperrgitter in Musterstadt als verbraucht
+In Musterstadt wurde 1 Absperrgitter verbraucht
+1 Absperrgitter in Musterstadt verbraucht
+Verbrauch: 1 Absperrgitter Musterstadt
+Musterstadt hat 1 Absperrgitter verbraucht
+Trag den Verbrauch ein: 1 Absperrgitter in Musterstadt
+absperrgitter 1 stück verbraucht musterstadt
+Wir haben in Musterstadt 1 Absperrgitter aufgebraucht
+Ein Absperrgitter ist in Musterstadt verbraucht worden
+Buch den Verbrauch von 1 Absperrgitter auf Musterstadt
+in musterstadt ham ma 1 gitter verbraucht
+Verbrauch buchen: Absperrgitter, 1 Stück, Musterstadt
+Verbraucht in Musterstadt: 1 Absperrgitter
+1 Gitter in Musterstadt aufgebraucht, buchen
+Materialverbrauch Musterstadt: 1 Absperrgitter
+Verbrauch buchen
+verbrauht 1 absperrgitter musterstadt
+Auf der Baustelle Musterstadt ist 1 Absperrgitter verbraucht
+Musterstadt: 1 Absperrgitter verbraucht, trag das ein
+Zieh 1 Absperrgitter als Verbrauch in Musterstadt ab
+@Verbrauchsmaterial
+Mach Absperrbake zum Verbrauchsmaterial
+Absperrbake ist Verbrauchsmaterial
+Absperrbaken als Verbrauchsmaterial führen
+Setz Absperrbake auf Verbrauchsmaterial
+Die Absperrbake kommt nicht zurück, das ist Verbrauchsmaterial
+Trag Absperrbake als dauerhaft ein
+Absperrbake ist kein Verbrauchsmaterial, die kommt zurück
+absperrbake verbrauchsmaterial
+Führ die Absperrbake als Verbrauchsmaterial
+Absperrbake als dauerhaft markieren
+de absperrbake is verbrauchsmaterial
+Stell Absperrbake auf dauerhaft
+Kennzeichne Absperrbake als Verbrauchsmaterial
+Absperrbaken gelten als Verbrauchsmaterial
+Absperrbake dauerhaft, kommt zurück
+Verbrauchsmaterial: Absperrbake
+absperrbake is verbrauchsmatrial
+Änder die Absperrbake in Verbrauchsmaterial
+Die Absperrbake soll Verbrauchsmaterial sein
+Absperrbake umstellen auf Verbrauchsmaterial
+@Verlust buchen
+Buch 1 Absperrgitter in Musterstadt als Verlust
+In Musterstadt wurde 1 Absperrgitter geklaut
+1 Absperrgitter in Musterstadt gestohlen
+In Musterstadt fehlt 1 Absperrgitter
+1 Absperrgitter ist in Musterstadt weg
+Uns wurde in Musterstadt ein Gitter geklaut
+absperrgitter musterstadt geklaut 1 stück
+Verlust Musterstadt: 1 Absperrgitter
+Trag einen Verlust ein: 1 Absperrgitter in Musterstadt
+In Musterstadt ist 1 Absperrgitter verschwunden
+in musterstadt ham s uns a gitter gstohln
+Diebstahl in Musterstadt, 1 Absperrgitter
+1 Absperrgitter in Musterstadt verloren gegangen
+Verlust buchen: 1 Absperrgitter Musterstadt, gestohlen
+Auf der Baustelle Musterstadt fehlt ein Absperrgitter
+Verlust buchen
+geklautt 1 absperrgitter musterstadt
+Musterstadt meldet 1 Absperrgitter weg
+1 Absperrgitter Musterstadt als gestohlen buchen
+Wir haben in Musterstadt 1 Absperrgitter verloren
+@Ausgabe korrigieren|Warum wird die Menge
+Korrigier die Ausgabe an Enno Sandmark: 8 Absperrgitter statt 10: verzählt
+Enno hat nur 8 Absperrgitter bekommen, nicht 10
+Enno hat 8 statt 10 Absperrgitter bekommen
+Ausgabe Enno falsch, es waren 8 Absperrgitter
+Änder die Ausgabe an Enno auf 8 Absperrgitter
+Bei Enno sind 8 Absperrgitter richtig, nicht 10
+enno 8 absperrgitter statt 10
+Die Ausgabe an Enno war falsch, 8 statt 10 Gitter
+Ausgabe Enno korrigieren: 8 Absperrgitter
+Korrigier bei Enno die Absperrgitter auf 8
+da enno hod bloß 8 gitter kriagt, ned 10
+Die Menge bei Enno stimmt nicht, 8 Absperrgitter statt 10
+Enno hat nur 8 Absperrgitter gekriegt statt 10
+Verzählt: Enno hat 8 Absperrgitter statt 10
+Setz die Ausgabe an Enno auf 8 Absperrgitter
+Ausgabe korrigieren
+koriegier ausgabe enno 8 absperrgitter statt 10
+Berichtige die Ausgabe an Enno: 8 Absperrgitter
+Bei der Ausgabe an Enno waren es 8 Absperrgitter
+Ausgabe an Enno: 8 Absperrgitter und nicht 10
+@Preis eintragen
+Setz den Preis von Warnleuchte auf 9 Euro
+Warnleuchte kostet 9 Euro
+Preis Warnleuchte 9 Euro
+Eine Warnleuchte kostet jetzt 9 Euro
+Der Preis für die Warnleuchte ist 9 Euro
+warnleuchte 9 euro das stück
+Trag bei Warnleuchte 9 Euro ein
+Änder den Preis der Warnleuchte auf 9 €
+Warnleuchten kosten 9 Euro pro Stück
+Stückpreis Warnleuchte 9 Euro
+a warnleuchtn kost jetz 9 euro
+Neuer Preis für Warnleuchte: 9 Euro
+Warnleuchte Preis auf 9 Euro setzen
+Preis eintragen: Warnleuchte 9 Euro
+Die Warnleuchte ist teurer geworden, 9 Euro
+Preis eintragen
+preiss warnleuchte 9 euro
+Setz Warnleuchte auf 9 Euro
+Wir zahlen für eine Warnleuchte 9 Euro
+Einkaufspreis Warnleuchte 9 Euro
+@Rückgabe buchen
+Buch die Rückgabe von Linus Tannreich ein
+Linus hat das Material zurückgebracht
+Linus hat 4 Warnleuchten zurückgegeben
+Rückgabe Linus buchen
+Rückgabe von Linus annehmen
+Linus bringt die Warnleuchten zurück
+linus hat die warnleuchten zurück gebracht
+Die Warnleuchten von Linus sind wieder da
+Nimm die Rückgabe von Linus an
+Linus hat alles zurückgegeben
+da linus hod de warnleuchten zruckbracht
+Bestätig die Rückgabe von Linus
+4 Warnleuchten von Linus zurück
+Linus Tannreich gibt 4 Warnleuchten zurück
+Rückgabe prüfen und buchen: Linus
+Rückgabe buchen
+rükgabe linus buchen
+Das Material von Linus ist wieder im Lager
+Buch die Warnleuchten von Linus wieder ins Lager
+Hol die Warnleuchten von Linus zurück
+@Schaden oder Verlust|Verlust buchen|Wo ist das passiert
+Trag 1 Rottenwarngerät von Arvid Brachfeld als defekt ein
+Bei Arvid ist ein Rottenwarngerät kaputt
+Das Rottenwarngerät von Arvid ist defekt
+Arvid hat ein Rottenwarngerät verloren
+Arvid sein Rottenwarngerät geht nicht mehr
+rottenwarngerät arvid kaputt
+1 Rottenwarngerät von Arvid verloren
+Das Rottenwarngerät von Arvid ist weg
+Arvid meldet ein kaputtes Rottenwarngerät
+Defekt: Rottenwarngerät Arvid
+am arvid sei rottenwarngerät is hi
+Rottenwarngerät von Arvid als verloren eintragen
+Buch das Rottenwarngerät von Arvid als defekt
+Arvid hat das Rottenwarngerät kaputt gemacht
+Ein Rottenwarngerät ist kaputt
+Ein Rottenwarngerät ist weg
+rottenwarngerat arvid defekt
+Das Rottenwarngerät von Arvid ist hinüber
+Trag bei Arvid ein defektes Rottenwarngerät ein
+Rottenwarngerät von Arvid wurde geklaut
+@Material nachbestellen
+Bestell 10 Absperrbaken nach
+Wir brauchen 10 neue Absperrbaken
+10 Absperrbaken bestellen
+Absperrbaken nachbestellen, 10 Stück
+Bestell noch 10 Absperrbaken
+Uns gehen die Absperrbaken aus, bestell 10
+absperrbake 10 stück bestellen
+Kauf 10 Absperrbaken
+Ordere 10 Absperrbaken
+Es fehlen 10 Absperrbaken, nachbestellen
+bstell 10 absperrbaken
+Nachbestellung: 10 Absperrbaken
+Bitte 10 Absperrbaken nachbestellen
+Mach eine Bestellung über 10 Absperrbaken
+Besorg 10 Absperrbaken
+Absperrbaken sind leer, bestell nach
+Material nachbestellen
+bestel 10 absperbaken nach
+Leg eine Bestellung an: 10 Absperrbaken
+Schreib 10 Absperrbaken auf die Bestellliste
+@Meldung zum Material erledigen
+Erledige die Meldung: Material nicht erhalten
+Arvid hat sein Material doch bekommen, Meldung erledigen
+Meldung Material nicht erhalten von Arvid erledigen
+Die Meldung von Arvid zum Material ist erledigt
+Arvid hat die Gitter bekommen, Meldung schließen
+Schließ die Meldung von Arvid: Material nicht erhalten
+arvid meldung material nicht erhalten erledigt
+Hak die Meldung ab, dass Arvid kein Material bekommen hat
+Material nicht erhalten Arvid erledigen
+Nicht erhalten von Arvid ist geklärt
+da arvid hod sei material jetz, meldung erledigen
+Meldung nicht erhalten abschließen, Arvid
+Arvid hat gemeldet, dass Material fehlt, das ist geklärt
+Die Meldung nicht erhalten von Arvid Brachfeld erledigen
+Setz die Meldung von Arvid zum Material auf erledigt
+Meldung zum Material erledigen
+meldung nicht erhaltn arvid erledigen
+Das fehlende Material von Arvid ist da, Meldung erledigt
+Material nicht erhalten: erledigt
+Kümmer dich um die Meldung von Arvid, Material nicht erhalten, ist erledigt
+@Material ausgeben
+Bereite die Ausgabe für Musterstadt vor: 3 Warnleuchten für Enno Sandmark
+Enno bekommt 3 Warnleuchten für Musterstadt
+Gib Enno 3 Warnleuchten für Musterstadt
+3 Warnleuchten an Enno ausgeben
+Enno nimmt 3 Warnleuchten mit nach Musterstadt
+Ausgabe an Enno: 3 Warnleuchten
+enno 3 warnleuchten musterstadt
+Händige Enno 3 Warnleuchten aus
+Schreib Enno 3 Warnleuchten auf
+Enno hat 3 Warnleuchten geholt
+gib am enno 3 warnleuchten
+Enno braucht 3 Warnleuchten für Musterstadt
+Buch 3 Warnleuchten auf Enno
+Materialausgabe: 3 Warnleuchten für Enno, Musterstadt
+Gib 3 Warnleuchten für Musterstadt an Enno raus
+Material ausgeben
+gib enno 3 warnleuchen für musterstadt
+Enno Sandmark kriegt 3 Warnleuchten
+Gib Enno die 3 Warnleuchten mit
+Trag die Ausgabe ein: 3 Warnleuchten an Enno
+@Alles Material zurück ins Lager
+Hol alles Material aus Musterstadt zurück ins Lager
+Alles aus Musterstadt zurück ins Lager
+Musterstadt ist fertig, alles zurück ins Lager
+Räum Musterstadt leer, alles ins Lager
+Das ganze Material von Musterstadt ins Lager zurück
+Bring alles von Musterstadt ins Lager
+alles material musterstadt zurück lager
+Die Baustelle Musterstadt ist zu Ende, das komplette Material ins Lager
+Sämtliches Material aus Musterstadt zurückbuchen ins Lager
+Buch alles aus Musterstadt ins Lager zurück
+hol ois aus musterstadt zruck ins lager
+Musterstadt abräumen, alles zurück ins Lager
+Das gesamte Material aus Musterstadt soll ins Lager
+Musterstadt komplett zurück ins Lager
+Alles zurück ins Lager von Musterstadt
+Alles Material zurück ins Lager
+alles matrial aus musterstadt zurück ins lager
+Von Musterstadt kommt alles zurück ins Lager
+Ganze Baustelle Musterstadt zurück ins Lager buchen
+Leer Musterstadt, alles Material zurück ins Lager
+@Mietmaterial
+Die Kaution vom Bauzaun ist zurück
+Kaution Bauzaun zurück
+Kaution Bauzaun erstattet
+Die Kaution für den Bauzaun haben wir wieder bekommen
+Wir haben die Kaution vom Bauzaun zurückbekommen
+Der Verleiher hat die Kaution für den Bauzaun überwiesen
+Die Kaution vom Lichtmast ist wieder da
+Kaution für den Lichtmast ist eingegangen
+Kaution Lichtmast gutgeschrieben
+kaution bauzaun zurück
+de kaution vom bauzaun is wieder do
+Die Kaution vom Bauzaun ist am 22.12. zurückgekommen
+Trag ein, dass die Kaution vom Bauzaun zurück ist
+Kaution vom Lichtmast gestern zurück
+Kaution vom Bauzaun als erstattet eintragen
+kaution lichtmast erstatet
+Die Kaution für den Lichtmast wurde zurückgezahlt
+Bauzaun Kaution ist zurück
+Buch die Kaution vom Bauzaun als erstattet
+Kaution zurück

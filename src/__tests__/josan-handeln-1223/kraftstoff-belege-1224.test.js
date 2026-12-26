@@ -36,7 +36,7 @@ const SAETZE = [["den beleg von piet ablehnen", "kb_entscheiden"], ["den beleg v
   ["Ordne die Tankanfrage von Sverre als punktuell ein", "kg_klasse"], ["Begründe KW 52 beim Kraftstoff: Umleitung wegen Sperrung", "kg_woche"], ["karte vom enno sperren der hat die verloren", "kb_karte"], ["Gib Elif Übungsberg die freie Tankkarte ab dem 4. Januar.", "kb_karte"], ["tanklimit bus 6 auf 150 pro tankung", "kb_karte"]];
 it("chaque ordre trouve sa décision, jamais une nouvelle à quelqu'un", () => {
   expect(SAETZE.map(([s]) => [s, id(s)])).toEqual(SAETZE);
-  for (const [s] of SAETZE) { expect([s, ressourcenOrdre(s, APP(), K())]).toEqual([s, true]); expect([s, unterwegs(s, { welt: APP(), kontext: K(), jetzt: JETZT })]).toEqual([s, null]); }
+  for (const [s] of SAETZE) { expect([s, ressourcenOrdre(s, APP(), K())]).toEqual([s, true]); const u = unterwegs(s, { welt: APP(), kontext: K(), jetzt: JETZT }); expect([s, u && u.satz && id(u.satz) === id(s) ? null : u]).toEqual([s, null]); }   // Z1 25.12 : der volle Name darf in den Satz, die Karte bleibt dieselbe
 });
 it("ce qui n'est pas une décision d'ici ne l'est pas : questions, nouvelles, Lexoffice, autres papiers", () => {
   for (const s of ["Welche Belege warten?", "Ist der Beleg von Piet da?", "Schreib Piet: Dein Beleg ist verloren", "Schick die Belege an Lexoffice", "Lehn den Urlaubsantrag von Piet ab", "Gib die Lohnabrechnung von Piet frei", "Lehn die Krankmeldung ab", "Wer hat seinen Beleg verloren?"]) expect([s, (id(s) || "").slice(0, 2)]).not.toEqual([s, "kb"]);

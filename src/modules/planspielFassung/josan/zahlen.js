@@ -15,11 +15,13 @@ const zaehlt = (o) => !(o && o.a === 'schicht' && /^(storniert|Ausfall)$/.test((
 
 const nicht = (grund) => ({ zahl: null, grund })
 /** Une ou plusieurs pièces d'une maison, par leur nom à l'écran (D1.def : le nom de la ville, sinon D1.h[…].r[…].n : celui de l'app). */
+/** Dieselbe Person zweimal im selben Raum und zwei wortgleiche Einträge sind in der Stadt EINE Zeile : hier zählen sie auch einmal. */
+const einmal = (d, D1) => { const da = new Set(); return d.filter((i) => { const o = L(D1.o)[i]; if (!o) return true; const k = o.a === 'mensch' || o.a === 'helm' ? 'm|' + o.n : JSON.stringify(o); if (da.has(k)) return false; da.add(k); return true }) }
 const raum = (haus, namen, satz, mehr = {}) => ({ haus, raum: namen[0], satzVon: satz, ...mehr, lies: ({ D1 }) => {
   const h = D1 && D1.h && D1.h[haus]; if (!h || !Array.isArray(h.r)) return nicht('nicht gelesen')
   const def = L(((D1.def || {})[haus] || {}).r), je = namen.map((n) => h.r.find((r, i) => r && (r.n === n || (def[i] || [])[0] === n))); if (je.some((r) => !r)) return nicht('nicht gelesen')
   // la page montre la longueur de la liste ; une maison à qui il manque une source garde ses nombres et le dit, une pièce vide y est « nicht gelesen »
-  const d = je.flatMap((r) => L(r.d)), ng = L(h.ng), zu = je.map((r) => /nicht gelesen|nicht sichtbar/i.exec(r.l || '')).find(Boolean)
+  const d = je.flatMap((r) => einmal(L(r.d), D1)), ng = L(h.ng), zu = je.map((r) => /nicht gelesen|nicht sichtbar/i.exec(r.l || '')).find(Boolean)
   if (!d.length && (zu || ng.length)) return nicht(zu && /sichtbar/i.test(zu[0]) ? 'für dein Profil nicht sichtbar' : ng.length ? 'nicht gelesen: ' + ng.join(' und ') : 'nicht gelesen')
   const i0 = h.r.indexOf(je[0])
   return { zahl: d.length, satz: satz(d.length), dinge: d, zimmer: (def[i0] || [])[0] || je[0].n, ...(ng.length ? { fehlt: ng } : {}) }

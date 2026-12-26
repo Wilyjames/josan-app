@@ -12,7 +12,7 @@ const SPERRE = {
   wochenstunden: /\b(?:bericht|auswertung|liste)\b/iu,
   fg_aufloesen: /\bschaden\S*|\bpanne\S*|\bunfall\S*|\bmeldung\b/iu,
   fg_neu: /\b(?:km|kilometer)\b/iu,
-  pl_raus: /\b(?:vorschuss|beleg|abzug|antrag|buchung|zulage)\b/iu, po_frei: /\b(?:vorschuss|beleg|abzug|antrag|buchung|zulage)\b/iu,
+  pl_raus: /\b(?:ausgabe|vorschuss|beleg|abzug|antrag|buchung|zulage)\b/iu, po_frei: /\b(?:vorschuss|beleg|abzug|antrag|buchung|zulage)\b/iu,
   uk_storno: /\b(?:absperr\S*|\S*bake\S*|\S*gitter\S*|\S*leuchte\S*|\S*lampe\S*|material|bagger|\S*wagen|bus|kombi|helme?)\b/iu,
   uk_buchen: /\b(?:\S*wagen|bus|kombi|fahrzeug|auto|bagger|material|absperr\S*)\b/iu,
   uk_vertrag_bis: /\b(?:\S*bagger|gerät|kran|fahrzeug|\S*wagen|bus|kombi|maschine|leasing)\b/iu, uk_vertrag_ende: /\b(?:\S*bagger|gerät|kran|fahrzeug|\S*wagen|bus|kombi|maschine|leasing)\b/iu,
@@ -21,7 +21,7 @@ const SPERRE = {
   "lohnabrechnung-da": /\b(?:erstattung\S*|tank\S*|beleg\S*)\b/iu,
   pj_feld: /\b(?:neue[nrs]?|einen)\s+(?:auftrag|projekt)\b/iu,
   kundentermin: /\berinner\S*\b/iu,
-  "nk-schliessen": /\bdoppelt\S*\b/iu,
+  "nk-schliessen": /\bdoppelt\S*\b|^(?:bitte\s+)?mach\S*\s.*\bbericht\b/iu,
   fz_ganz: /\b(?:schaden|spiegel|kratzer)\b.*\b(?:kann|noch|offen)\b/iu,
 };
 /** Darf dieser Geste den Satz nehmen ? */

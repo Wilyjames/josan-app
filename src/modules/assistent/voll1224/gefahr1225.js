@@ -25,9 +25,9 @@ export function ohneGefahr(roh, { namen = [], orte = [], drole = "", jetzt = new
   // Lohn : das Büro ist nicht die Baustelle
   if (hat(s, "büro\\s?-?monat\\p{L}*") && hat(s, "zu|zumach\\p{L}*|abschließ\\p{L}*|schließ\\p{L}*|dicht\\p{L}*|abschluss") && !hat(s, "öffn\\p{L}*|auf|aufmach\\p{L}*|wieder|nicht") && (m = /(?:^|\s)(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?!\p{L})/iu.exec(s))) return `Schließ den Büro-Monat ${gross(m[1].toLowerCase())} ab`;
   if (wer && hat(s, "(?:bei\\s+uns|hier)\\s+(?:am\\s+rechner|im\\s+büro|am\\s+schreibtisch)|im\\s+büro|innendienst") && (m = /von\s+(\d{1,2}(?:[:.]\d\d)?)(?:\s*uhr)?\s+bis\s+(\d{1,2}(?:[:.]\d\d)?)/iu.exec(s)) && hat(s, "war|hat|saß|arbeitete|gearbeitet")) return `${wer} war ${am || "heute"} von ${m[1]} bis ${m[2]} Uhr im Büro`;
-  if (wer && hat(s, "vorschuss") && hat(s, "nicht\\s+(?:zurückzahlen|einbehalten|abziehen|abgezogen)|nicht\\s+(?:\\p{L}+\\s+)?(?:einbehalten|zurückzahlen|abgezogen)\\s+(?:werden|müssen)")) return `Storniere den Abzug von ${wer}`;
+  if (wer && !hat(s, "ausnahme") && hat(s, "vorschuss") && hat(s, "nicht\\s+(?:zurückzahlen|einbehalten|abziehen|abgezogen)|nicht\\s+(?:\\p{L}+\\s+)?(?:einbehalten|zurückzahlen|abgezogen)\\s+(?:werden|müssen)")) return `Storniere den Abzug von ${wer}`;
   // Urlaub : die Änderung ist ein eigener Antrag
-  if (wer && hat(s, "(?:geänderte\\p{L}*|änderung\\p{L}*|verschobene\\p{L}*)\\s(?:.{0,20}\\s)?urlaub\\p{L}*|urlaubsänderung") && hat(s, "ablehn\\p{L}*|abgelehnt|lehn\\p{L}*\\s.*ab|geht\\s+nicht")) return `Lehne die Änderung des Urlaubs von ${wer} ab`;
+  if (wer && !/^lehn/iu.test(s) && hat(s, "(?:geänderte|verschobene)\\p{L}*\\s(?:.{0,20}\\s)?urlaub\\p{L}*") && hat(s, "ablehn\\p{L}*|abgelehnt|lehn\\p{L}*\\s.*ab|geht\\s+nicht")) return `Lehne die Änderung des Urlaubs von ${wer} ab`;
 
   if (hat(s, "zu\\s?wenig\\p{L}*|z'wenig\\p{L}*") && hat(s, "leute?|leit|personal|mann") && hat(s, "(?:frag|frog)\\p{L}*\\s.*(?:mehr|noch|an|a)")) return `Uns fehlen Leute${am ? ` ${am}` : ""}, frag mehr Leute an`;
 
@@ -43,9 +43,9 @@ export function ohneGefahr(roh, { namen = [], orte = [], drole = "", jetzt = new
   if ((m = /^(?:[Dd]u[\s,]+)?[Ll]eg\p{L}*\s+(?:mal\s+|bitte\s+)?(?:den|das|einen|ein)\s.*\san[\s,]+(?:das\s+)?[Kk]ennzeichen\s+(?:ist\s+|lautet\s+)?(\p{Lu}{1,3}[\s-]\p{Lu}{1,2}\s?\d{1,4})$/u.exec(s)) && wagen) return `Leg ein neues Fahrzeug an: ${wagen}, Kennzeichen ${m[1]}`;
   if (wagen) {
     if (hat(s, "wartung|ölwechsel|inspektion|reifenwechsel|zahnriemen|service") && hat(s, "eintr\\p{L}*|eintar\\p{L}*|trag\\p{L}*|notier\\p{L}*") && !hat(s, "termin|geplant|werkstatt") && (m = /(\d{1,2})\.(\d{1,2})\.(\d{4})?/u.exec(s)) && vorbei(m, jetzt)) { const was = (/(ölwechsel|inspektion|reifenwechsel|zahnriemen|service)/iu.exec(s) || ["", "Wartung"])[1]; return `Am ${wagen} wurde am ${m[1].padStart(2, "0")}.${m[2].padStart(2, "0")}.${m[3] || berlinTag(jetzt).slice(0, 4)} gemacht: ${gross(was.toLowerCase())}`; }
-    if (hat(s, "bei\\s+rot|rote?r?\\s+ampel|geblitzt|blitzer|bußgeld|busgeld|knöllchen|strafzettel|zu\\s+schnell") && (m = /(\d+(?:,\d\d)?)\s*(?:€|euro)/iu.exec(s))) return `Trag ein Bußgeld von ${m[1]} Euro${wer ? ` für ${wer} mit ${wagen}` : ` für ${wagen}`} ein`;
+    if (hat(s, "bei\\s+rot|rote?r?\\s+ampel|geblitzt|blitzer|bußgeld|busgeld|knöllchen|strafzettel|zu\\s+schnell") && !hat(s, "(?:lohn)?abzug|abziehen") && (m = /(\d+(?:,\d\d)?)\s*(?:€|euro)/iu.exec(s))) return `Trag ein Bußgeld von ${m[1]} Euro${wer ? ` für ${wer} mit ${wagen}` : ` für ${wagen}`} ein`;
     if (hat(s, "(?:nimm|mach|heb|hol)\\p{L}*\\s.*sperre\\s+(?:raus|weg|auf|runter)|sperre\\s+(?:aufheben|raus|weg)|entsperr\\p{L}*")) return `${wagen} ist wieder da, freigeben`;
-    if (hat(s, "(?:delle|kratzer|beule|schramme|riss|schaden)\\s+(?:ist\\s+|sind\\s+)?(?:\\p{L}+\\s+)?(?:rausgezogen|weg|repariert|behoben|poliert|gemacht|ausgebessert)")) return `Der Schaden am ${wagen} ist behoben`;
+    if (hat(s, "(?:delle|kratzer|beule|schramme|riss|schaden)\\s+(?:ist\\s+|sind\\s+)?(?:\\p{L}+\\s+)?(?:rausgezogen|weg|repariert|behoben|poliert|gemacht|ausgebessert)") && !hat(s, "freigeben|freigegeben|wieder\\s+(?:da|frei|verfügbar|einsatzbereit)")) return `Der Schaden am ${wagen} ist behoben`;
   }
   if (wer && hat(s, "(?:neues|anderes)\\s+(?:auto|fahrzeug)|(?:neuen|anderen)\\s+wagen") && hat(s, "alte\\p{L}*\\s+(?:weg|raus|zurück|abgeben)")) return `Gib ${wer} ein anderes Fahrzeug`;
 
@@ -69,5 +69,27 @@ export function ohneGefahr(roh, { namen = [], orte = [], drole = "", jetzt = new
   if ((m = /^(?:sag|sagt)\s+(?:zu[rm]?\s+)(\p{L}+)-?\s?aufgabe\s+nein$/iu.exec(s))) return `Lehn die Aufgabe ${gross(m[1])} ab`;
   if ((m = /^(?:leg|mach|schreib)\s+(?:mr|mir|ma)\s+(?:a|an|e|ne|eine|na)\s+(?:uffgab|ufgab|aufgab|aufgob|aufgabe)n?\s*(?:a|an|o)?\s*:\s*(\S.+)$/iu.exec(s)) && !/^leg\s+mir\s+eine\s+aufgabe\s+an:/iu.test(s)) return `Leg mir eine Aufgabe an: ${m[1]}`;
   if ((m = /^im\s+(?:verlauf|valauf|verlaf)\s+(?:steht|ist|stimmt)\s+(?:.{0,25}?)(?:falsch|schmarrn|quatsch|blödsinn|mist|nicht)[\s,:]+(\S.{5,})$/iu.exec(s))) return `Stell im Verlauf richtig: ${gross(m[1].replace(/^(?:da|dr|dä)\s+(?=\p{L})/iu, "").replace(/\b(?:ned|net|nit)\b/giu, "nicht"))}`;
+  return null;
+}
+
+// ---- App des Mitarbeiters (Z0, 26.12 : vier gefährliche Karten, mit und ohne Leser) --------------------------------------
+const WT = { montag: 1, dienstag: 2, mittwoch: 3, donnerstag: 4, freitag: 5, samstag: 6, sonnabend: 6, sonntag: 0 }, MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
+const naechster = (wort, jetzt) => { const h = berlinTag(jetzt), da = (WT[wort.toLowerCase()] - new Date(`${h}T12:00:00Z`).getUTCDay() + 7) % 7; return berlinTagPlus(h, da); }, de = (iso) => iso.split("-").reverse().join(".");
+const ORDNUNG = { erst: 1, zweit: 2, dritt: 3, viert: 4, fünft: 5, sechst: 6, siebt: 7, acht: 8, neunt: 9, zehnt: 10, elft: 11, zwölft: 12, dreizehnt: 13, vierzehnt: 14, fünfzehnt: 15, sechzehnt: 16, siebzehnt: 17, achtzehnt: 18, neunzehnt: 19, zwanzigst: 20 };
+const ZIFFER = { null: 0, eins: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9 };
+/** Rückgabe : der sichere Satz, { lohn : true } für die Frage nach dem Lohn bei Krankheit, oder null. */
+export function maOhneGefahr(roh, { jetzt = new Date() } = {}) {
+  const s = txt(roh).replace(/[\s.!]+$/u, ""); if (!s || s.length > 260 || s.startsWith("⇢")) return null; const frage = /\?$/u.test(s) || /^(?:krieg|bekomm|zahl|wird|werd|kann|gibt)/iu.test(s); let m;
+  if (frage && hat(s, "lohn|geld|gehalt|bezahlt") && hat(s, "wenn|falls|bei|obwohl") && (hat(s, "krank\\p{L}*") || (hat(s, "bett") && hat(s, "lieg\\p{L}*"))) && hat(s, "krieg\\p{L}*|bekomm\\p{L}*|weiter\\p{L}*|zahl\\p{L}*|werd\\p{L}*|wird") && !hat(s, "krankengeld|krankenkasse|wann|wie\\s?viel|abgezogen")) return { lohn: true };
+  if (/\?$/u.test(s)) return null;
+  if (hat(s, "(?:kreuz|rücken|buckel|schulter|knie|nacken|hals|haxn|bandscheibe|hexenschuss)\\p{L}*") && hat(s, "verrissen|verrenkt|verhoben|gezerrt|kaputt|hexenschuss|tut\\s+weh|weh|schmerz\\p{L}*") && (hat(s, "fall\\p{L}*\\s(?:.*\\s)?aus|ausfall\\p{L}*") || (hat(s, "bett") && hat(s, "kaum|nicht|net|ned|nimmer"))) && !hat(s, "matratze|pension|unterkunft|zimmer|kollege|arbeit(?:sunfall)?")) {
+    const T = [...s.matchAll(/(?:^|[^\p{L}])(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)(?!\p{L})/giu)].map((x) => naechster(x[1], jetzt)).sort(); if (T.length > 1) return `Ich bin vom ${de(T[0])} bis ${de(T.at(-1))} krank`; return `Ich bin ${T.length ? `am ${de(T[0])}` : hat(s, "morgen") ? "morgen" : "heute"} krank`; }
+  //  « heiratet sechste Februar, ich muss diesen Tag weg, und Freitag vorher auch »
+  if (hat(s, "heirat\\p{L}*|hochzeit|taufe|beerdigung|geburtstag|umzug|einschulung") && hat(s, "(?:muss|möchte|will|brauch\\p{L}*|bin)\\s(?:.*\\s)?(?:weg|frei|nicht\\s+da|urlaub)") && (m = new RegExp(`(?:^|\\s)(?:(\\d{1,2})\\.|(${Object.keys(ORDNUNG).join("|")})e[nrs]?)\\s*(${MON.join("|")})(?!\\p{L})`, "iu").exec(s))) {
+    const h = berlinTag(jetzt), mo = MON.indexOf(m[3].toLowerCase()) + 1, tag = m[1] ? Number(m[1]) : ORDNUNG[m[2].toLowerCase()], iso = (j) => `${j}-${String(mo).padStart(2, "0")}-${String(tag).padStart(2, "0")}`, j = Number(h.slice(0, 4)), bis = iso(j) >= h ? iso(j) : iso(j + 1);
+    const v = /(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|tag)\s+(?:davor|vorher|zuvor)/iu.exec(s); let von = bis; if (v) { if (v[1].toLowerCase() === "tag") von = berlinTagPlus(bis, -1); else { const z = (new Date(`${bis}T12:00:00Z`).getUTCDay() - WT[v[1].toLowerCase()] + 7) % 7 || 7; if (z <= 3) von = berlinTagPlus(bis, -z); else return null; } }
+    const grund = gross((/(hochzeit|heirat|taufe|beerdigung|geburtstag|umzug|einschulung)/iu.exec(s) || ["", ""])[1].toLowerCase()).replace(/^Heirat$/u, "Hochzeit"); return `Ich möchte Urlaub ${von === bis ? `am ${de(bis)}` : `vom ${de(von)} bis ${de(bis)}`}, ${grund}`; }
+  //  « neue Handynummer hab ich, null eins fünf … » : gesprochene Ziffern bleiben zusammen
+  if (hat(s, "(?:handy|telefon)?nummer") && hat(s, "neue?|geändert|jetzt")) { const w = s.toLowerCase().split(/[^\p{L}\d]+/u).filter(Boolean), z = w.map((x) => (x in ZIFFER ? String(ZIFFER[x]) : /^\d+$/u.test(x) ? x : null)), a = z.findIndex((x) => x !== null), e = z.length - 1 - [...z].reverse().findIndex((x) => x !== null); if (a >= 0 && w.some((x) => x in ZIFFER)) { const mitte = w.slice(a, e + 1), nr = z.slice(a, e + 1).filter((x) => x !== null).join(""); if (nr.length >= 7 && nr.length <= 15 && /^0/u.test(nr) && mitte.every((x, i) => z[a + i] !== null || /^(?:dann|und|danach|komma|strich)$/u.test(x))) return `Meine neue Telefonnummer ist ${nr}`; } }
   return null;
 }

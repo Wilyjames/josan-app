@@ -1,0 +1,55 @@
+g:team|sag den leuten in musterstadt dass wir morgen um 7 ofange
+g:aufgabe|aufgabe an lager 10 helme bis mitwoch
+g:aufgabe|enno hat verschlafen kommt später
+nachricht-senden|linus termin um 10 fällt aus sag ihm das
+josan-wache|kanst du mich um 15 uhr an den anruf erinern
+josan-wache|erinnerung 16 uhr material prüfen
+unterwegs|notiz: tor in testdorf klemmt
+g:massnahme|maßnahme testdorf neue lampen bis 5.1. linus verantwortlich
+g:ziel|ziel der woche: alle nachweise bis freitag
+g:ist-nach-plan|alle planzeiten von gestern übernehmen
+g:krank_eintragen|linus gestern abwesend, krank
+g:fragen|anfrage an verwaltung: wann kommen die neuen ausweise
+g:aufgabe|einsatzleitung bescheid geben: musterstadt fertig
+g:aufgabe|info an einsatzleitung bagger kommt nicht
+nachricht-senden|schreib in die gruppe musterstadt: morgen 7 uhr
+g:team|alle in testdorf: helmpflicht
+g:fahrtunterkunft|vergleiche fahren oder hotel 3 leute 150 km 4 tage 60 euro
+g:aufgabe|enno verschlafen, kommt um 9
+g:aufgabe|arvid steht im stau, 30 min später
+unterwegs|kunde testdorf unzufrieden wegen lärm
+g:team|lob vom kunden in musterstadt weitergeben ans team
+g:aufgabe|linus morgen spätschicht statt früh
+unterwegs|schichtbeginn testdorf morgen 6 statt 7
+g:aufgabe|alle in testdorf unterwiesen
+unterwegs|pause testdorf heute 45 statt 30 minuten
+g:aufgabe|stunden von enno falsch, bitte prüfen
+g:aufgabe|kleinwagen 3 muss getankt werden
+g:aufgabe|schlüssel von kombi 2 bei arvid
+g:aufgabe|hotel in testdorf für 2 bis freitag verlängern
+g:team|kannst du allen in musterstadt schreiben das wir erst um 8 anfangen
+nachricht-senden|bitte linus anschreiben: ausweis mitbringen
+g:aufgabe_stand|aufgabe baken erledigt
+g:frist|aufgabe baken auf freitag verschieben
+unterwegs|wetter morgen testdorf
+pro-f13|sperrzeiten testdorf
+unterwegs|route nach testdorf
+g:nk-wirksam|wirksamkeit der maßnahme testdorf ok
+unterwegs|lektion: baken früher bestellen
+g:aufgabe|material für testdorf: 5 baken 2 lampen
+g:aufgabe|baken von testdorf zurück ins lager
+g:uk_buchen|unterkunft für 3 in testdorf ab montag
+g:bericht|bericht der woche schicken
+g:urlaub_entscheiden|urlaub von linus geht nicht, zu wenig leute
+g:lnbereit|ln für testdorf fertig machen
+g:lektion|Schreib eine Lektion für Testdorf BÜ: Baken früher bestellen
+g:team|Gib dem Team in Testdorf BÜ Bescheid: Bitte Helme bestellen
+g:ziel|Setz das Wochenziel: Baken bestellen
+nachricht-senden|Schick Linus eine Nachricht: Bitte 5 Helme bestellen
+nachricht-senden|treffpunkt morgen testdorf 6:30 am tor 2, allen sagen
+nachricht-senden|kran kommt donnerstag um 9 nach testdorf, bitte weitergeben
+g:aufgabe|brauchen dringend diesel für den bagger
+josan-wache|neue leute morgen in testdorf einweisen
+g:aufgabe|bitte 2 zimmer mehr in testdorf
+unterwegs|lärmbeschwerde anwohner testdorf
+g:team|danke ans team in testdorf für heute

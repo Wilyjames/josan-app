@@ -5,7 +5,8 @@ const KARTE = {};
 vi.mock("../../../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
 vi.mock("../../../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
 const { MEM, setDemo } = await import("../../../storage.js");
-const { LOESUNGEN: NACHWEIS_LOESUNGEN, NACHWEIS_TUER, dingLesen } = await import("../u-nachweise.js");
+const { weekEinsaetze } = await import("../../../woche.js"), { AUSFALL_GRUENDE } = await import("../../../../modules/durchfuehrung/logic.js");
+const { LOESUNGEN: NACHWEIS_LOESUNGEN, NACHWEIS_TUER, dingLesen, AUSFALL_GRUND, nachweisWissenSetzen } = await import("../u-nachweise.js");
 const { NACHWEIS_HAUS, nachweisTueren, projektWahl } = await import("../u-nachweise-tueren.js");
 const { projekteRepository } = await import("../../../../modules/projekte/repository.js");
 const { durchfuehrungRepository } = await import("../../../../modules/durchfuehrung/repository.js");
@@ -37,6 +38,15 @@ it("durch : hat stattgefunden für genau diese Schicht ; wer abwesend ist bleibt
   const t = T({ antraege: async () => [{ id: "u1", typ: "urlaub", art: "urlaub", maId: "m2", name: "Erika Beispiel", mitarbeiter: "Erika Beispiel", von: "2026-12-14", bis: "2026-12-14", status: "genehmigt" }] }), d = `schicht:${MO}:0-0`, r = await t[NACHWEIS_TUER.DURCH]({ dinge: [d] }, CH);
   expect(r.nicht).toEqual([]); expect(r.text).toContain("1 Arbeitstag eingetragen, 1 abwesende Person bleibt offen"); const S = () => durchfuehrungRepository.list().then((s) => Object.values(s).flatMap((x) => Object.values(x.schichten)).map((x) => x.st)); expect(await S()).toEqual(["durchgefuehrt"]);
   expect((await los(t, r)).getan).toEqual([d]); expect(await S()).toEqual([]); expect((await t[NACHWEIS_TUER.DURCH]({ dinge: [`schicht:${MO}:0-5`] }, CH)).nicht[0][1]).toContain("noch nicht vorbei");
+});
+it("durch : wer abgesagt hat, gilt nicht als da ; danach fragen zwei Knöpfe nach genau dieser Person, und beide gehen zurück (JUMEAU-2, 25.12.)", async () => {
+  const nein = async (w) => new Map(weekEinsaetze(w).filter((e) => e.name === "Erika Beispiel").map((e) => [e.id, { st: "abgelehnt" }])), t = T({ zusagen: nein }), id = `schicht:${MO}:0-0`, wer = { ...CH, jetzt: JETZT }, S = () => durchfuehrungRepository.list().then((s) => Object.values(s).flatMap((x) => Object.values(x.schichten)).map((x) => [x.st, x.grundId || ""])), K = () => KNOEPFE("durch", [{ id }], wer).knoepfe.map((k) => k.id).filter((x) => /^durch-/.test(x));
+  await t[NACHWEIS_TUER.WISSEN]({ ursache: "durch", dinge: [id] }, wer); expect(K()).toEqual(expect.arrayContaining(["durch-ja", "durch-nein"])); expect(K()).not.toContain("durch-nicht-da");
+  const r = await t[NACHWEIS_TUER.DURCH]({ dinge: [id] }, CH); expect(r.text).toContain("1 Arbeitstag eingetragen, abgesagt und noch offen: Erika Beispiel"); expect(await S()).toHaveLength(1); expect((await t[NACHWEIS_TUER.DURCH]({ dinge: [id] }, CH)).nicht[0][1]).toContain("abgesagt haben");
+  await t[NACHWEIS_TUER.WISSEN]({ ursache: "durch", dinge: [id] }, wer); expect(K().sort()).toEqual(["durch-doch-da", "durch-nicht-da"]); expect(KNOEPFE("durch", [{ id }], wer).knoepfe.find((k) => k.haupt).knopf).toBe("Erika Beispiel war am 14.12. nicht da");
+  const n = await t[NACHWEIS_TUER.NICHT]({ dinge: [id], grund: "ersetzt", nurWeg: true }, CH); expect(n.text).toContain("Nicht da: Erika Beispiel."); expect(await S()).toEqual(expect.arrayContaining([["nicht_durchgefuehrt", "ersetzt"]])); expect((await los(t, n)).getan).toEqual([id]); expect(await S()).toHaveLength(1);
+  const d = await t[NACHWEIS_TUER.DURCH]({ dinge: [id], doch: true }, CH); expect(d.getan).toEqual([id]); expect((await S()).map((x) => x[0])).toEqual(["durchgefuehrt", "durchgefuehrt"]); expect((await los(t, d)).getan).toEqual([id]); nachweisWissenSetzen(null);
+  expect(Object.fromEntries(AUSFALL_GRUND)).toEqual(Object.fromEntries(AUSFALL_GRUENDE.map((g) => [g.id, g.label])));
 });
 it("durch : hat nicht stattgefunden verlangt den Grund", async () => {
   const t = T(), d = `schicht:${MO}:1-0`; expect((await t[NACHWEIS_TUER.NICHT]({ dinge: [d], grund: "" }, CH)).text).toBe("Bitte einen Grund wählen."); const r = await t[NACHWEIS_TUER.NICHT]({ dinge: [d], grund: "storniert" }, CH); expect(r.nicht).toEqual([]); expect(Object.values(await durchfuehrungRepository.list()).flatMap((x) => Object.values(x.schichten)).map((x) => [x.st, x.grundId])).toEqual([["nicht_durchgefuehrt", "storniert"]]); expect((await los(t, r)).getan).toEqual([d]);

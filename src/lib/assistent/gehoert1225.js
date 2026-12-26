@@ -93,7 +93,7 @@ export function gehoertRichten(text, { bezug = false, namen = [] } = {}) {
     const v = f(i - 1), d = f(i + 1);
     if (/^schickt(?:en)?$/.test(t.f) && (/^(?:nacht|fruh|spat|tag|keine?|meine?|deine?|eine|neue|nachste|welche|die|der|von|an)$/.test(v) || TAG.test(v))) { const w = t.f === "schickt" ? "Schicht" : "Schichten"; if (/^(?:nacht|fruh|spat|tag)$/.test(v)) { setz(i - 1, `${v === "fruh" ? "Früh" : v === "spat" ? "Spät" : v === "tag" ? "Tag" : "Nacht"}${w.toLowerCase()}`); T[i].weg = true; neu = true; } else setz(i, w); }
     if (t.f === "hoffen" && !hat(/^wir$/)) setz(i, "offen");
-    if (t.f === "kran" && !/^(?:der|den|dem|des|ein|einen|einem|eines|mit|beim|am|zum|fur|auto|mobiler?|welcher|grosser?|ohne|pro)$/.test(v) && !hat(/^(?:lager|miet\w*|bestell\w*|tonnen|liefer\w*|aufgaben?|termin)$/) && !/^(?:pruf\w*|pruef\w*|abhol\w*|abbau\w*|aufbau\w*|wart\w*|bestell\w*|repar\w*|reinig\w*)$/.test(d)) setz(i, "krank");
+    if (t.f === "kran" && !/^(?:der|den|dem|des|ein|einen|einem|eines|mit|beim|am|zum|fur|auto|mobiler?|welcher|grosser?|ohne|pro)$/.test(v) && !hat(/^(?:lager|miet\w*|bestell\w*|tonnen|liefer\w*|aufgaben?|termin)$/) && !/^(?:pruf\w*|pruef\w*|abhol\w*|abbau\w*|aufbau\w*|wart\w*|bestell\w*|repar\w*|reinig\w*)$/.test(d) && !/^(?:brauch\w*|kein|keinen|neuer?|neuen)$/.test(v) && !(!v && /^(?:komm\w*|kaputt|defekt|steht|fahrt|fahr\w*|geht|ist|fehlt|fallt|dreht|weg|in|auf|nach|fur)$/.test(d))) setz(i, "krank");   // MA-3 25.12 : « Kran kommt Donnerstag », « Kran kaputt » : vorn im Satz ist es der Kran
     if (t.f === "unterschreibe" && v === "nicht") setz(i, "unterschrieben");
     if (t.f === "bezahl" && !hat(ICH)) setz(i, "bezahlt");
   });

@@ -13,7 +13,7 @@ describe("les phrases du catalogue", () => {
   it("chaque question donnée à l'IA est une question que Wily lit", () => {
     const W = welt(), schlecht = vorratFuer(ktx("master")).liste.filter((x) => !x.ordre && /\?$/.test(x.satz) && !UNTERWEGS.has(x.satz)).filter((x) => kiOffen(frageStellen(mitNamen(x.satz), ktx("master"), W))).map((x) => x.satz);
     expect(schlecht).toEqual([]);
-  });
+  }, 120000);   // 25.12 : le catalogue a grandi, 22 s sur une machine chargée ; le délai, pas la mesure
   it("seulement les questions du profil ; le Mitarbeiter n'a que les siennes ; aucun nom, que des jetons", () => {
     for (const d of ["fuhrpark", "lohn", "teamleiter"]) { const da = new Set(vorratFuer(ktx(d)).liste.map((x) => x.satz)), frei = new Set(ALLE_FRAGEN.filter((e) => darfFrage(e.id, ktx(d))).map((e) => gefuellt(e.satz)).concat(domaenenFuer(ktx(d)).map((x) => x.beispiel))); for (const e of ALLE_FRAGEN) if (!frei.has(gefuellt(e.satz)) && !e.id.startsWith("ma-") && da.has(gefuellt(e.satz))) expect.fail(`${d}: ${e.satz}`); }
     expect(vorratFuer(null).liste.map((x) => x.satz)).toContain("Wo schlafe ich?"); expect(vorratFuer(null).liste.map((x) => x.satz)).not.toContain("Wie hoch ist der Umsatz?");

@@ -1,6 +1,6 @@
 // Z0 · 25.12.2026 — Die Frage an den Plan, aus ihren Teilen gelesen : was, worauf, wann. Ein fremdes Wort : nicht diese Frage. Erfundene Namen.
 import { it, describe, expect } from "vitest";
-import { planFrage } from "../../lib/assistent/planFrage1225.js"; import { fragenStellen } from "../../lib/assistent/wissen/fragen/index.js";
+import { planFrage, nurWerte } from "../../lib/assistent/planFrage1225.js"; import { werteKlar } from "../../modules/assistent/voll1224/werteKlar1225.js"; import { fragenStellen } from "../../lib/assistent/wissen/fragen/index.js";
 const NAMEN = ["Enno Sandmark", "Arvid Brachfeld", "Elif Übungsberg", "Cleo Musterfeld", "Falk Demowski"], MA = NAMEN.map((name, i) => ({ id: `m${i}`, name })), jetzt = new Date("2026-12-24T21:30:00Z");
 // Woche → [Baustelle, Uhrzeit, Funktion, { Tag : [Personen] }]
 const kasten = (ort, u, fn, je) => ({ titles: Array.from({ length: 7 }, (_, d) => (je[d] ? ort : "")), days: Array.from({ length: 7 }, (_, d) => (je[d] ? { uhrzeit: u } : {})), pers: Array.from({ length: 3 }, (_, i) => ({ perDay: Array.from({ length: 7 }, (_, d) => { const n = (je[d] || [])[i]; return n === "?" ? { funktion: fn } : n ? { gemeldet: n, maId: `m${NAMEN.indexOf(n)}`, funktion: fn } : {}; }) })) });
@@ -16,13 +16,13 @@ const lies = (q) => planFrage(q, { orte: ORTE, personen: NAMEN, jetzt }), sag = 
 describe("jede Frage : was sie will, und die gerechnete Antwort", () => {
   it.each([
     ["an welchem Tag waren letzte Woche die meisten Leute draußen", "tagMax", "KW 51 (14.12.2026 bis 20.12.2026): am meisten an 2 Tagen gleich, je 4 Personen: Montag, 14.12.2026 und Dienstag, 15.12.2026."],
-    ["an welchem Tag war diese Woche am wenigsten los", "tagMax", "KW 52 (21.12.2026 bis 27.12.2026): am wenigsten an 2 Tagen gleich, je 2 Personen: Montag, 21.12.2026 und Donnerstag, 24.12.2026. An 3 Tagen ist niemand eingeteilt."],
+    ["an welchem Tag war diese Woche am wenigsten los", "tagMax", "KW 52 bis heute, 24.12.2026: am wenigsten an 2 Tagen gleich, je 2 Personen: Montag, 21.12.2026 und Donnerstag, 24.12.2026."],
     ["wann haben wir das letzte mal an einem sonntag gearbeitet", "letzt", "Zuletzt am Sonntag, 20.12.2026: 1 Person, Musterstadt Gbf."],
     ["wann muss Arvid wieder raus", "naechst", "Arvid Brachfeld hat keine Schicht mehr im Plan. Der Plan reicht bis 03.01.2027."],
     ["wann sind wir wieder in musterstadt", "naechst", "Auf Musterstadt Gbf geht es weiter am Montag, 28.12.2026, 07:00–15:00, 1 Person."],
     ["wann war gestern der letzte fertig", "uhr", "Mittwoch, 23.12.2026: Die Letzten haben Feierabend um 06:00 Uhr am Donnerstag, 24.12.2026, Probeheim Strecke (Arvid Brachfeld, Elif Übungsberg und Falk Demowski). Die Tagschichten enden bis 15:00 Uhr."],
     ["wann ist die nächste nachtschicht", "naechst", "Es ist keine Nachtschicht mehr geplant. Der Plan reicht bis 03.01.2027."],
-    ["wer hat heute nachtschicht", "wer", "Donnerstag, 24.12.2026 in der Nachtschicht: 1 Person, Arvid Brachfeld."],
+    ["wer hat heute nachtschicht", "wer", "Donnerstag, 24.12.2026 in der Nachtschicht: 1 Person, Arvid Brachfeld, Probeheim Strecke."],
     ["elif war wo eingesetzt vorige woche", "wo", "KW 51 (14.12.2026 bis 20.12.2026): Elif Übungsberg war auf 1 Baustelle: Probeheim Strecke."],
     ["wie viele leute sind am montag und wie viele am dienstag draußen", "vergleich", "Montag, 28.12.2026: 2 Personen. Dienstag, 29.12.2026: 1 Person."],
     ["sind diesen montag mehr leute draußen als letzten montag", "vergleich", "Es sind gleich viele. Montag, 28.12.2026: 2 Personen. Montag, 21.12.2026: 2 Personen."],
@@ -31,7 +31,7 @@ describe("jede Frage : was sie will, und die gerechnete Antwort", () => {
     ["probeheim nur nachts oder auch tagsüber", "nachtTag", "Probeheim Strecke: nur nachts, 22:00–06:00."],
     ["musterstadt wie viele leute im schnitt am tag", "schnitt", "01.12.2026 bis heute auf Musterstadt Gbf: im Schnitt 1,4 Personen am Tag, an 10 Tagen mit Schichten."],
     ["auf welcher baustelle ist nächste woche keiner", "ortKeiner", "KW 53 (28.12.2026 bis 03.01.2027): 1 Baustelle ohne Schicht: Probeheim Strecke."],
-    ["wer war im dezember am öftesten in probeheim", "werMax", "Dezember 2026 auf Probeheim Strecke: am meisten Arvid Brachfeld, 7 Schichten."],
+    ["wer war im dezember am öftesten in probeheim", "werMax", "Dezember 2026 bis heute, 24.12.2026 auf Probeheim Strecke: am meisten Arvid Brachfeld, 7 Schichten."],
     ["wann ist der nächste tag wo keiner arbeitet", "tagKeiner", "Als Nächstes ist am Freitag, 25.12.2026 niemand eingeteilt."],
     ["welcher feiertag kommt nach weihnachten als nächstes wo wir arbeiten müssen", "naechst", "Der nächste Feiertag mit Schichten ist Freitag, 01.01.2027, Musterstadt Gbf, 07:00–15:00, 2 Personen."],
     ["an welchen tagen nächste woche haben wir in musterstadt keine sicherungsaufsicht", "tageOhne", "KW 53 (28.12.2026 bis 03.01.2027) auf Musterstadt Gbf: an 4 Tagen kein 150 SA: Mittwoch, 30.12.2026, Donnerstag, 31.12.2026, Samstag, 02.01.2027 und Sonntag, 03.01.2027."],
@@ -39,7 +39,7 @@ describe("jede Frage : was sie will, und die gerechnete Antwort", () => {
     ["cleo nächste woche irgendwo eingeplant", "obPerson", "Ja, Cleo Musterfeld ist eingeteilt. KW 53 (28.12.2026 bis 03.01.2027): 3 Tage, 28.12.2026 bis 01.01.2027, Beispielhausen Bf und Musterstadt Gbf."],
     ["ist an silvester irgendwo schicht", "obTag", "Ja. Donnerstag, 31.12.2026: 1 Schicht mit 1 Person, Beispielhausen Bf."],
     ["wie viele stunden haben wir am montag gemacht und wie viele am mittwoch", "vergleich", "Montag, 21.12.2026: 15 Stunden. Mittwoch, 23.12.2026: 37,5 Stunden."],
-    ["wer hat am 16.12. am längsten gearbeitet", "werMax", "Mittwoch, 16.12.2026: Alle 3 gleich, je 7,5 Stunden."],
+    ["wer hat am 16.12. am längsten gearbeitet", "werMax", "Mittwoch, 16.12.2026: am meisten Arvid Brachfeld, Elif Übungsberg und Enno Sandmark, je 7,5 Stunden."],
     ["wo waren wir letztes wochenende überall", "wo", "Wochenende 19.12.2026 und 20.12.2026: 1 Baustelle: Musterstadt Gbf."],
     ["welcher tag letzte woche hatte die meisten nachtstunden", "tagMax", "KW 51 (14.12.2026 bis 20.12.2026): am meisten an 4 Tagen gleich, je 15 Stunden in Nachtschichten: Montag, 14.12.2026, Dienstag, 15.12.2026, Mittwoch, 16.12.2026 und Donnerstag, 17.12.2026."],
     ["wann fängt am dienstag die nachtschicht an und wann ist schluss", "uhr", "Dienstag, 29.12.2026: Es ist keine Nachtschicht geplant."],
@@ -65,3 +65,50 @@ it("ein Bericht ist keine Frage : der Teamleiter bestätigt die Stunden", () => 
   for (const s of ["enno hat gestern gearbeitet", "die schicht gestern in musterstadt haben wir gemacht", "enno gestern gearbeitet"]) expect(planFrage(s, w), s).toBeNull();
   for (const s of ["hat enno gestern gearbeitet", "Enno hat gestern gearbeitet?"]) expect(planFrage(s, w), s).toMatchObject({ was: "obPerson" });
 });
+describe("die lockere Lesung : ein fremdes Wort ist erlaubt, ein anderes Fach, ein Auftrag und eine Meldung nicht", () => {
+  it.each([
+    ["wann hat der enno seinen nächsten freien tag", "naechstFrei", "Enno Sandmark hat das nächste Mal frei am Freitag, 25.12.2026."],
+    ["wer ist sowohl am 28.12. als auch am 31.12. eingeteilt", "beide", "Montag, 28.12.2026 und Donnerstag, 31.12.2026: 1 Person arbeitet an beiden Tagen, Cleo Musterfeld."],
+    ["enno mo u di beide eingeteilt?", "beide", "Ja, Enno Sandmark ist an beiden Tagen eingeteilt: Montag, 28.12.2026 und Dienstag, 29.12.2026."],
+    ["steht nächste woche einer doppelt drin", "doppelt", "Nein. KW 53 (28.12.2026 bis 03.01.2027): Niemand hat zwei Schichten am selben Tag."],
+    ["hat arvid genug ruhe zwischen dienstag und mittwoch", "ruhe", null],
+    ["wer war noch nie nachts dran", "werNie", "2 Personen waren noch nie in der Nachtschicht eingeteilt: Enno Sandmark und Cleo Musterfeld."],
+    ["ist am montag überall eine sakra dabei", "jedeSchicht", "Nein. Montag, 28.12.2026: 1 von 2 Schichten ohne 150 SA, Beispielhausen Bf."],
+    ["musterstadt oder probeheim wo sind am 22.12. mehr leute", "vergleichOrt", "Dienstag, 22.12.2026: Mehr sind es auf Probeheim Strecke. Musterstadt Gbf 1 Person, Probeheim Strecke 2 Personen."],
+    ["wer fängt am montag als erstes an", "werUhr", "Montag, 28.12.2026: Als Erste beginnen Cleo Musterfeld, um 06:00 Uhr, Beispielhausen Bf."],
+    ["wer fängt am montag früher an enno oder cleo", "werVor", "Cleo Musterfeld, 06:00 Uhr. Enno Sandmark: 07:00 Uhr."],
+    ["wer hatte im dezember mehr als drei nächte hintereinander", "stueckAb", null],
+    ["wer arbeitet nur in probeheim", "nurOrt", null],
+    ["auf wie vielen verschiedenen baustellen war cleo im dezember", "anzahlOrte", null],
+    ["bei welcher schicht nächste woche ist nur ein mann drauf", "schwelle", null],
+    ["wann haben enno und cleo beide frei", "beideFrei", null],
+    ["wie hoch ist der anteil der nachtschichten im dezember", "anteil", null],
+    ["wia vui stund hod d'cleo no bis silvester", "anzahl", "Bis 31.12.2026: Cleo Musterfeld 15 Stunden."],
+    ["welche woche im dezember war die stärkste von den stunden her", "wocheMax", null],
+    ["wer ist nächste woche an mehr als zwei tagen eingeteilt", "tageAb", "KW 53 (28.12.2026 bis 03.01.2027): 2 Personen an mehr als 2 Tagen, Cleo Musterfeld und Enno Sandmark."],
+    ["hat enno diesen monat mal mehr als zehn stunden an einem tag gearbeitet", "stundenAb", null],
+    ["haben wir im dezember mehr nachtschichten oder mehr tagschichten", "anteil", null],
+    ["bis wohin ist der plan überhaupt gemacht", "planEnde", null],
+    ["kennt der enno sich in probeheim aus war der da schon mal", "letzt", "Enno Sandmark hatte auf Probeheim Strecke noch keine Schicht. Der Plan beginnt am 14.12.2026."],
+    ["an wie viel sonntagen waren wir im dezember draußen", "anzahl", "Dezember 2026 bis heute, 24.12.2026 an Sonntagen: 1 Tag."],
+    ["letztes jahr am 1. feiertag wieviel leut ham da gschafft", "anzahl", "Donnerstag, 25.12.2025: Dafür gibt es noch keinen Wochenplan."],
+    ["wer muss nexte woche zwischen mehreren baustelln wechseln", "mehrereOrte", "KW 53 (28.12.2026 bis 03.01.2027): 1 Person ist auf mehr als einer Baustelle, Cleo Musterfeld."],
+    ["wer war im dezember auf verschiedenen baustellen", "mehrereOrte", null],
+    ["wer war an allen vier adventsonntagen draußen", "jedenTag", "29.11.2026 bis 20.12.2026: 1 Person arbeitet am Sonntag, 20.12.2026, Cleo Musterfeld."],
+    ["wer arbeitet jeden montag im dezember", "jedenTag", null],
+    ["welche baustelle läuft schon am längsten", "ortLaengst", "Am längsten laufen Musterstadt Gbf und Probeheim Strecke, seit Montag, 14.12.2026."],
+    ["die zweite kalender woche im januar wie viel stunden sind da schon eingeplant", "anzahl", "KW 2 (11.01.2027 bis 17.01.2027): Dafür gibt es noch keinen Wochenplan."],
+    ["wie viele leute haben zwischen montag und mittwoch gar keine schicht", "freiWer", "28.12.2026 bis 30.12.2026: 3 Personen haben keine Schicht, Arvid Brachfeld, Elif Übungsberg und Falk Demowski."],
+    ["wie viele arbeitstage hat der januar ohne wochenenden und feiertage", "arbeitstage", "Januar 2027: 20 Arbeitstage von Montag bis Freitag, 1 Feiertag ist schon abgezogen."],
+    ["wer von denen am montag in beispielhausen war noch nie da", "werNie", "Montag, 28.12.2026 auf Beispielhausen Bf: Cleo Musterfeld war vorher noch nie dort."],
+    ["hat enno heuer mehr stunden gearbeitet als letztes jahr", "vergleich", "2026 bis heute, 24.12.2026: Enno Sandmark 67,5 Stunden. Für 2025 steht kein Plan in der App, vergleichen geht also nicht."],
+    ["auf welcher baustelle war cleo dieses jahr am meisten eingesetzt", "ortMax", "2026 bis heute, 24.12.2026: am meisten Musterstadt Gbf, 5 Schichten."],
+    ["wie viele schichten kommen in musterstadt noch", "anzahl", "Ab morgen, soweit geplant auf Musterstadt Gbf: 4 Schichten."],
+    ["gibt es nächste woche schichten die länger als zehn stunden gehen", "stundenAb", null],
+    ["wer arbeitet von montag bis dienstag jeden tag", "jedenTag", "28.12.2026 bis 29.12.2026: 1 Person arbeitet an jedem der 2 Tage, Enno Sandmark."],
+  ])("%s", (q, was, kopf) => { expect((lies(q) || {}).was).toBe(was); if (kopf) expect(sag(q)).toBe(kopf); else expect(sag(q)).toMatch(/^\p{L}.*\.$/u); });
+  it("bleibt still", () => { for (const q of ["Linus BÜP Mittwoch", "enno raus morgen", "cleo macht am montag sakra", "enno und cleo tauschen am montag", "enno kommt am montag nicht, wer springt ein", "alle in musterstadt am mittwoch erst um 7", "wie viel Vorschuss hat Enno im Dezember bekommen", "wer hat heute den Bus 6", "was hat Musterstadt im Oktober gekostet", "wer hat im Dezember Urlaub", "zeig mir den Vertrag von Enno", "wo wohnt Enno", "ist enno am montag krank", "hat enno am montag bestätigt", "warum war enno gestern nicht da", "Setz Enno am Montag in Musterstadt ein", "Dieser Monat", "gib mir für mittwoch einen büp in musterstadt"]) expect(lies(q), q).toBeNull(); });
+});
+it("ein langes Wort aus einem anderen Fach : nicht diese Frage", () => { for (const q of ["mit enno wann hab ich da das letzte mal gespräch gehabt", "hat cleo für januar wunschfrei eingetragen", "hat gestern irgendwo eine schicht länger gedauert als geplant", "hat heute jemand früher feierabend gemacht als geplant", "hat cleo heute mal pause gemacht", "was nehmen wir pro arbeitsstunde ein im november", "wann war die letzte brandschutzübung in musterstadt", "wie viele mitarbeiter sind bei uns beschäftigt"]) expect(lies(q), q).toBeNull(); });
+it("eine Fortsetzung hat nur Zeit, Person oder Baustelle ; ein fremdes Wort ist eine neue Frage", () => { const o = { orte: ORTE, personen: NAMEN, jetzt }; for (const q of ["und am samstag?", "und elif?", "elif", "und in probeheim nachts?"]) expect(nurWerte(q, o), q).toBe(true); for (const q of ["elif jackengröse?", "und der bus 6?", "enno telefon"]) expect(nurWerte(q, o), q).toBe(false); });
+it("wer sich verbessert, meint das Zweite, auch bei Kunde, Auto und Datum", () => { const k = (q) => werteKlar(q, { jetzt, welt: null }); expect(k("mit kunde zwei äh nein kunde drei was haben wir")).toMatch(/^mit kunde drei was/iu); expect(k("wer kommt am dritten nein am vierten januar zurück")).not.toMatch(/dritten|3\./u); expect(k("Kunde zwei und Kunde drei")).toMatch(/zwei und Kunde drei/iu); });
