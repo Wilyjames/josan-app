@@ -307,12 +307,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatSchliessen",
-  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:213 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
+  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:212 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatsbuecherArchivieren",
-  "text": "id=abschluss.monatsbuecherArchivieren | titre_de=Monatsbücher aller Abteilungen archivieren | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:259 (en fond, après la clôture) | declencheur=geste:abschluss.monatSchliessen | profil=lohn | droit=src/modules/abschluss/repository.js:420 (drole = rolle de la clôture, défaut master) ; src/li"
+  "text": "id=abschluss.monatsbuecherArchivieren | titre_de=Monatsbücher aller Abteilungen archivieren | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 (en fond, après la clôture) | declencheur=geste:abschluss.monatSchliessen | profil=lohn | droit=src/modules/abschluss/repository.js:420 (drole = rolle de la clôture, défaut master) ; src/li"
  },
  {
   "quelle": "D4",
@@ -577,17 +577,17 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "geste=abschluss.monatSchliessen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:259 | auto=Lohn — à disséquer après décision de la Chefin"
+  "text": "geste=abschluss.monatSchliessen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 | auto=Lohn — à disséquer après décision de la Chefin"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "geste=abschluss.monatsbuecherArchivieren | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:259 | auto=automatisch | auto_beleg=src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)"
+  "text": "geste=abschluss.monatsbuecherArchivieren | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 | auto=automatisch | auto_beleg=src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:332)"
+  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:331)"
  },
  {
   "quelle": "D4",
@@ -602,7 +602,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatOeffnen",
-  "text": "geste=abschluss.monatOeffnen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:259 | auto=Lohn — à disséquer après décision de la Chefin"
+  "text": "geste=abschluss.monatOeffnen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 | auto=Lohn — à disséquer après décision de la Chefin"
  },
  {
   "quelle": "D4",
@@ -672,7 +672,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": null,
-  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:214 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
+  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:213 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
  },
  {
   "quelle": "D4",

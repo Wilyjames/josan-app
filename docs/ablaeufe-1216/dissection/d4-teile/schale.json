@@ -677,9 +677,9 @@
    "id": "abschluss.monatSchliessen",
    "titre_de": "Lohnmonat schließen (Schnappschuss)",
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:205",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:340",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:342",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:204",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:339",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:341",
     "src/modules/abschluss/repository.js:197",
     "src/modules/abschluss/repository.js:237"
    ],
@@ -693,7 +693,7 @@
      "cible": "state:monatsabschluss[<monat>] (status geschlossen, schnappschuss, verlauf)"
     }
    ],
-   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:259",
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
    "bouton": "🔒 Monat schließen / 🔒 Trotzdem schließen",
    "declencheur": "clic",
    "suivants": [
@@ -701,7 +701,7 @@
     "abschluss.monatOeffnen"
    ],
    "profil": "lohn",
-   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:126 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:407",
+   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:125 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:407",
    "peutAussi": [
     "chefin",
     "master"
@@ -721,7 +721,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:212",
      "quoi": "lohn/lohn_ausgleich_vorgemerkt (si ausgleich)",
      "devrait": false
     }
@@ -741,7 +741,7 @@
      "cible": "dokumentationRepository.monatArchivieren (state:dokumentationen)"
     }
    ],
-   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:259 (en fond, après la clôture)",
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 (en fond, après la clôture)",
    "bouton": null,
    "declencheur": "geste:abschluss.monatSchliessen",
    "suivants": [],
@@ -754,7 +754,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:572",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:571",
      "quoi": "toast d'échec seulement (archivMeldung), aucune cloche",
      "devrait": false
     }
@@ -765,9 +765,9 @@
    "id": "abschluss.monatOeffnen",
    "titre_de": "Lohnmonat wieder öffnen",
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:248",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:447",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:459",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:247",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:446",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:458",
     "src/modules/abschluss/repository.js:302",
     "src/modules/abschluss/repository.js:333",
     "src/modules/abschluss/repository.js:362"
@@ -786,14 +786,14 @@
      "cible": "monatOeffnenSicherung (point de restauration lib/backup.js)"
     }
    ],
-   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:259",
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
    "bouton": "Monat wieder öffnen → Öffnen",
    "declencheur": "clic",
    "suivants": [
     "abschluss.monatSchliessen"
    ],
    "profil": "lohn",
-   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:126 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:407",
+   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:125 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:407",
    "peutAussi": [
     "chefin",
     "master"
@@ -1654,13 +1654,13 @@
     {
      "geste": "abschluss.monatSchliessen",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:259",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
      "auto": "Lohn — à disséquer après décision de la Chefin"
     },
     {
      "geste": "abschluss.monatsbuecherArchivieren",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:259",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
      "auto": "automatisch",
      "auto_beleg": "src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)",
      "stufen": {
@@ -1693,7 +1693,7 @@
    },
    "erkennung": {
     "heute": null,
-    "brancher": "un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:332)"
+    "brancher": "un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:331)"
    },
    "signal_aus": [
     {
@@ -1733,7 +1733,7 @@
      "quoi": "rolleFehler : rôle obligatoire et darfSchreiben('abschluss')"
     },
     {
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:187",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:186",
      "plafond": "garde-fou 1",
      "quoi": "frage() avec mot SCHLIESSEN, motif si erzwungen"
     }
@@ -1753,7 +1753,7 @@
     {
      "geste": "abschluss.monatOeffnen",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:259",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
      "auto": "Lohn — à disséquer après décision de la Chefin"
     }
    ],
@@ -1766,7 +1766,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Bitte de correction d'un mois clos (bouton « Monat wieder öffnen »)",
-    "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:447"
+    "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:446"
    },
    "erkennung": {
     "heute": null,
@@ -2845,7 +2845,7 @@
  "nonEcritures": [
   {
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:132"
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:131"
    ],
    "raison": "lecture abschlussRepository.fuerMonat (queryFn)"
   },
@@ -2857,7 +2857,7 @@
   },
   {
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:214"
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    ],
    "raison": "paie — hors dissection (lohnkostenBeimAbschluss, statistik/lohnkosten.js non lu : dépôt de la photo du coût salarial sous abschluss:lohnkosten_beim_abschluss)"
   },
@@ -2915,7 +2915,7 @@
  ],
  "bugs": [
   {
-   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:215",
+   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:214",
    "quoi": "archivFolgen est appelé même si schliessen rend sans archivLaeuft ; sans effet. Pas de bug réel ; noter que l'échec du Verlauf n'empêche pas la cloche (voulu)."
   },
   {
@@ -2925,7 +2925,7 @@
  ],
  "manques": [
   {
-   "ort": "src/modules/abschluss/components/MonatsAbschluss.jsx:214",
+   "ort": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
    "raison": "lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu)"
   },
   {
