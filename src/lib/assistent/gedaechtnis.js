@@ -52,6 +52,12 @@ export function verlaufEintrag({ text, sprache = "de", art = "antwort", saetze =
   };
 }
 
+/** Qui montre la dernière réponse ailleurs (la ligne « Frag Wily » de Team) l'apprend : sans cela elle gardait une réponse, donc un nombre, d'avant (26.12.2026). */
+const hoerer = new Set(); let stand = 0;
+export const verlaufAbo = (f) => { hoerer.add(f); return () => { hoerer.delete(f); }; };
+export const verlaufStand = () => stand;
+const melden = (l) => { stand++; for (const f of [...hoerer]) f(); return l; };
+
 /** Ajoute en tête, retire le doublon exact (même texte), coupe à VERLAUF_MAX.
  *  Rend la liste neuve, ou `null` si l'historique n'a pas pu être lu : on
  *  n'écrase pas ce qu'on n'a pas lu. */
@@ -59,11 +65,11 @@ export function verlaufMerken(speicher, eintrag) {
   const alt = verlaufLesen(speicher);
   if (alt === null || !eintrag) return null;
   const neu = [eintrag, ...alt.filter((e) => e && txt(e.text) !== eintrag.text)].slice(0, VERLAUF_MAX);
-  return listeSchreiben(speicher, VERLAUF_KEY, neu) ? neu : null;
+  return listeSchreiben(speicher, VERLAUF_KEY, neu) ? melden(neu) : null;
 }
 
 export function verlaufLeeren(speicher) {
-  return listeSchreiben(speicher, VERLAUF_KEY, []) ? [] : null;
+  return listeSchreiben(speicher, VERLAUF_KEY, []) ? melden([]) : null;
 }
 
 /** Les favoris : une liste de textes de question, sans doublon. */

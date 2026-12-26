@@ -4,6 +4,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { tt } from "../../../i18n.js";
 import { wilyBueroAn } from "../schalter.js";
 import { letzteAntwort } from "../vorschau.js";
+import { verlaufAbo, verlaufStand } from "../../../lib/assistent/gedaechtnis.js";
 import { heimNehmen, platzAbo, platzGeben, wilyDa } from "./platz.js";
 import rund from "../bilder/wily-rund.webp";
 import "./zeile.css";
@@ -16,6 +17,7 @@ const WORTE = "frag wily assistent cockpit digitaler zwilling";
 export const wilyPasst = (suche) => { const q = String(suche || "").trim().toLowerCase(); return !q || WORTE.includes(q); };
 
 export function WilyZeile({ offen = false, onOeffnen }) {
+  useSyncExternalStore(verlaufAbo, verlaufStand, verlaufStand);
   const l = letzteAntwort();
   return (
     <button type="button" className="row km-wily" aria-current={offen ? "true" : "false"} data-anker="team.zeile.wily" onClick={onOeffnen}>
