@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ARTEN, frageFuer, platzVon, sacheAus, sacheRein, sacheWort, teamZiel, verbundenObjekt } from "../sache.js";
 import { reiseFuer, reiseLegen, reiseWeg, REISE_MS, stelleJetzt, zurueckGehen } from "../reise.js";
-import { fadenWaehlen, heim, weiterBereit, weiterDarf, weiterOeffnen, wocheMit } from "../oeffnen.js";
+import { fadenWaehlen, fallHeim, heim, weiterBereit, weiterDarf, weiterOeffnen, wocheMit } from "../oeffnen.js";
 import { kundeOrte, sacheEcht } from "../kunde.js";
 import { zielRein } from "../../../modules/planspielFassung/josan/post.js";
 import { dtAusstehendNehmen, dtZielFaden, dispoTeamOeffnen } from "../../../modules/dispoteam/logic.js";
@@ -72,6 +72,10 @@ describe("die Wege", () => {
   it("die Stadt bekommt die Sache ; zurück in die Stadt : dieselbe Sache", async () => {
     await weiterOeffnen("zwilling", BAU, { von: "smart" }, T); expect(weg[0]).toEqual({ stadt: BAU });
     await weiterBereit(T); weg = []; await weiterOeffnen("smart", BAU, { von: "zwilling" }, T); expect(weg).toEqual([{ view: "lage" }]); expect(reiseFuer("smart").sache).toEqual(BAU);
+  });
+  it("ein Fall aus Team kommt in denselben Chat zurück ; ein fremder Fall und einer aus Smart nicht", () => {
+    const dinge = [{ id: "schicht:2026-12-21:0-0", name: "Schicht" }], sache = { ...BAU, ursache: "niemand", dinge }, leg = (app) => reiseLegen({ app: "zwilling", sache, von: { app, pfad: "/showroom", hoehe: 0, eintrag: null } });
+    leg("team"); expect(fallHeim({ dinge: [{ id: "x" }] }, null, T)).toBe(false); expect(fallHeim({ dinge }, null, T)).toBe(true); expect(window.location.pathname).toBe("/showroom"); expect(fallHeim({ dinge }, null, T)).toBe(false); leg("smart"); expect(fallHeim({ dinge }, null, T)).toBe(false);
   });
   it("kein Recht oder Schalter aus : kein Weg, nichts bleibt liegen", async () => {
     allow = ["lage"]; expect(weiterDarf("team", BAU, T)).toBe(false); expect(await weiterOeffnen("team", BAU, {}, T)).toBe(false); allow = ["lage", "showroom"]; T.an = () => false; expect(await weiterOeffnen("team", BAU, {}, T)).toBe(false);
