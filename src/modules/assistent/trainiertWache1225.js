@@ -58,6 +58,7 @@ export const verliertFilter = (lesart, roh) => FILTER.some(([da, dort]) => da.te
 const DANEBEN = [
   [/^ma-f19$/u, (s) => /urlaub/iu.test(s)], [/^ma-f1$/u, (s) => /(?:steht|liegt)\s(?:.*\s)?an(?![\p{L}])/iu.test(s)],
   [/^sys-f7$/u, (s) => !/lohn|löhne|gehalt|gehälter|geld|verdien|stundens/iu.test(s)],
+  [/^wi-f35$/u, (s) => /überstund|ueberstund/iu.test(s) && !/umsatz|umsätz|einnahm|erlös/iu.test(s)],   // S1 26.12 : « Entwicklung der Überstunden je Monat » bekam den Umsatz
 ];
 /** S5 25.12, gemessen an 4031 Aufträgen und 759 Fragen, die das Modell nicht kannte : ein Auftrag, der wie eine Frage beginnt (« Ob i am Samschtig ka, woiß i no net », « Was Cleo da hochgeladen hat, war ein Irrtum, nimm's raus »),
  *  war ab 0,6 in 52 von 55 Fällen die richtige Karte ; von den 759 Fragen verlieren 3 ihre Antwort. Fehlt ein erwartetes Wort (« Lösch », « schreib ») : ab 0,6 trotzdem 56 von 61 richtig, die Regeln 5. */
@@ -67,6 +68,7 @@ export function passt(x, roh) {
   const s = String(roh || ""), auftrag = x.art === "auftrag"; if (!auftrag) return DANEBEN.some(([k, f]) => k.test(x.id || "") && f(s)) ? "nein" : "ja";
   const p = Number(x.sicher) || 0, sehr = p >= SICHER_GENUG.gegenteil;
   if (x.id === "ma_tausch" && /(?:nehm\p{L}*|nimm)\s(?:.*\s)?an(?![\p{L}])|annehm|angenomm|ablehn|abgelehnt|lehn\p{L}*\s.*ab(?![\p{L}])/iu.test(s)) return "nein";
+  if (x.id === "g:stundensatz" && /(?:^|\s)preis\p{L}*/iu.test(s) && !/lohn|löhne|gehalt|stundens|verdien/iu.test(s)) return "nein";   // S1 26.12 : « preis sipo stunde bei … 42,80 » ist der Preis eines Kunden, kein Lohn
   if (istFrage(s) && !sichererAuftrag(p, s)) return "nein"; if (GEGENTEIL[0][0].test(x.satz) && GEGENTEIL[0][1](s)) return "nein";
   if (!sehr && ((x.id === "g:uk_neu" && !/(?:^|\s)neu|anleg|hinzu|aufnehm|angemietet|gemietet/iu.test(s)) || GEGENTEIL.some(([l, g]) => l.test(x.satz) && g(s)) || (/^g:uebersetzen/u.test(x.id || "") && !UEBERSETZT.test(s)))) return "nein";
   if (zweiBitten(s) || x.verliert || (p < SICHER_GENUG.wort && BRAUCHT.some(([k, w]) => k.test(x.id || "") && !w.test(s)))) return "knopf";

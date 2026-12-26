@@ -30,6 +30,8 @@ describe("die Wache", () => {
     expect(A("g:po_ersatz", "Such einen Ersatz für Alba", "alba krank eintragen heute und suche wer kann für sie")).toBe("knopf"); expect(A("g:antrag_entscheiden", "Genehmige den Urlaub", "genehmig em Piet da Urlaub ond schreib em glei an Gruß")).toBe("knopf");
     const F = (id, roh) => passt({ id, satz: "x?", art: "frage" }, roh);
     expect(F("ma-f19", "wann hab ich das nächste mal urlaub")).toBe("nein"); expect(F("ma-f19", "wann hab ich das nächste mal frei")).toBe("ja"); expect(F("ma-f1", "was steht heute an")).toBe("nein"); expect(F("sys-f7", "wer is allet admin bei uns")).toBe("nein"); expect(F("sys-f7", "wer sieht die löhne")).toBe("ja");
+    expect(F("wi-f35", "Entwicklung der Überstunden aller Mitarbeiter je Monat")).toBe("nein"); expect(F("wi-f35", "Entwicklung vom Umsatz je Monat")).toBe("ja");
+    expect(A("g:stundensatz", "Setz den Stundensatz auf 42,80", "preis sipo stunde bei fwd ab neujahr 42,80 rein", { sicher: 0.9 })).toBe("nein"); expect(A("g:stundensatz", "Setz den Stundensatz auf 18", "arvid kriegt ab neujahr 18 die stunde", { sicher: 0.9 })).toBe("ja");
     expect(zweiFragen("umsatz november und was hat er gekostet")).toBe(true); expect(zweiFragen("und was hat er gekostet")).toBe(false);
   });
 });

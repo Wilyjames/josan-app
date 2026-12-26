@@ -26,6 +26,9 @@ const vormonat = (mk) => { const [j, m] = mk.split("-").map(Number); return m ==
 const imMonat = (iso, mk) => txt(iso).slice(0, 7) === mk;
 const zu = (P, mk) => txt((P.abschluss[mk] || {}).status) === "geschlossen";
 const ende = (mk) => plusTage(`${plusTage(`${mk}-01`, 31).slice(0, 7)}-01`, -1);
+/** « Entwicklung der Überstunden », « je Monat » : die genannten Monate ; ohne Angabe die letzten sechs. */
+const VERLAUF = /entwick|verlauf|(?:je|pro|jeden|nach)\s+monat|monat\s+(?:für|fur|fuer)\s+monat|monatlich/iu;
+const monateVon = (x) => { const s = x.f.zeit.spanne || x.f.zeit.jahrSpanne, m = x.f.zeit.monate || [], h = x.heute.slice(0, 7), bis = s ? txt(s.bis).slice(0, 7) : m.length ? [...m].sort()[m.length - 1] : h, von = s ? txt(s.von).slice(0, 7) : m.length ? [...m].sort()[0] : null, l = []; for (let k = bis; l.length < (von ? 24 : 6) && (!von || k >= von); k = vormonat(k)) l.unshift(k); return l; };
 /** Les semaines d'un mois, une de plus de chaque côté ; sans mois dit : du mois passé à celui qui court. */
 const wochenDes = (x, von, bis = von) => wochenUm(x, `${von}-01`, ende(bis));
 const einsaetzeRoh = (x) => lohnEinsaetzeAus({ weeks: x.f.zeit.genannt ? wochenDes(x, x.f.zeit.monat) : wochenDes(x, vormonat(x.heute.slice(0, 7)), x.heute.slice(0, 7)), stammdaten: x.sd });
@@ -179,6 +182,11 @@ export const LOHN = {
         if (ab) { const n = /^\d/.test(ab[1]) ? +ab[1] : /^h/i.test(ab[1]) ? 100 : 50, drueber = l.filter((e) => e.nach > n); return satz(drueber.length ? `${wort}: ${zahlWort(drueber.length, "Person hat", "Personen haben")} mehr als ${n} Stunden auf dem Arbeitszeitkonto.` : `${wort}: Niemand hat mehr als ${n} Stunden auf dem Arbeitszeitkonto.`, drueber.map((e) => ({ text: `${e.name}: ${hh(e.nach)}`, ziel: MONAT })), { ...opt, max: 20 }); }
         return satz(l.length ? `${wort}: ${zahlWort(l.length, "Person hat", "Personen haben")} Stunden auf dem Arbeitszeitkonto.` : `${wort}: Auf keinem Arbeitszeitkonto stehen Stunden.`, l.map((e) => ({ text: `${e.name}: ${hh(e.nach)}`, ziel: MONAT })), { ...opt, max: 20 }); }
       if (/minus/i.test(x.f.text)) return satz("Minusstunden stehen auf dem Stundenkonto jeder Person, im Lohn-Monat. Ich rechne sie hier nicht zusammen.", [], { ziel: MONAT });
+      if (!x.f.person && VERLAUF.test(x.f.text)) { const M = monateVon(x), je = M.map((mk) => ({ mk, l: schichtenIn(x, { von: `${mk}-01`, bis: ende(mk) }).filter((e) => istOrt(x, e.baustelle)) })), da = je.filter((e) => e.l.length).map((e) => ({ ...e, min: e.l.reduce((s, y) => s + Math.max(0, (y.net || 0) - UEZ_REFERENZ_STANDARD * 60), 0) })), leer1 = je.filter((e) => !e.l.length).map((e) => monatWort(e.mk));   // S1 26.12 : « Entwicklung der Überstunden je Monat »
+        if (!da.length) return satz("In dieser Zeit steht keine Schicht im geladenen Plan.", [], { ziel: MONAT });
+        const a = da[0], b = da[da.length - 1], d = b.min - a.min, wo = x.f.baustelle ? `Team ${x.f.baustelle}` : "Alle Teams";
+        return satz(da.length === 1 ? `${wo}: Nur im ${monatWort(a.mk)} stehen Schichten im Plan, mit ${stunden(a.min)} über ${UEZ_REFERENZ_STANDARD} Stunden je Schicht.` : `${wo}: Die Überstunden sind von ${monatWort(a.mk)} bis ${monatWort(b.mk)} ${d ? `um ${stunden(Math.abs(d))} ${d > 0 ? "gestiegen" : "gesunken"}` : "gleich geblieben"}.`,
+          da.map((e) => ({ text: `${monatWort(e.mk)}: ${stunden(e.min)}${e.mk === x.heute.slice(0, 7) ? ", der Monat läuft noch" : ""}`, ziel: MONAT })), { ziel: MONAT, max: 24, grenze: `Gerechnet aus dem Plan: Stunden über ${UEZ_REFERENZ_STANDARD} je Schicht, ohne Pause. Die abgerechneten Überstunden stehen im Lohn-Monat.${leer1.length ? ` Ohne Schicht im geladenen Plan: ${liste(leer1)}.` : ""}` }); }
       const z = zeitraum(x.f, "monat"), grenze = `Gerechnet aus dem Plan: Stunden über ${UEZ_REFERENZ_STANDARD} je Schicht, ohne Pause. Die abgerechneten Überstunden stehen im Lohn-Monat.`;
       if (x.f.person) return satz(`Überstunden und Stundenkonto einer Person zeige ich hier nicht. Für ${x.f.person} stehen sie im Lohn-Monat.`, [], { ziel: MONAT, grenze: "Ich rechne nur ein ganzes Team, also eine Baustelle." });
       const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), je = new Map(), ohne = l.filter((e) => !(e.net > 0)).length;

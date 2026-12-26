@@ -23,3 +23,8 @@ it("was der Satz meint", () => {
 it("die Antwort kommt aus den echten Zahlen, ohne Zeichen für die Maschine", () => {
   for (const [s, re] of [["Welches Haus ist am vollsten?", /Am vollsten (?:ist|sind) .*Prozent belegt\./u], ["Welches Haus ist am leersten?", /Am leersten (?:ist|sind) /u], ["Wem haben wir zu viel gezahlt?", /zu viel gezahlt/u], ["Wer hat jedes Wochenende gearbeitet?", /Wochenende/u]]) { const r = lies(s, "chefin"); expect(`${r.voll || r.text}`, s).toMatch(re); expect(`${r.voll || r.text}`, s).not.toMatch(/⇢|wird gelesen/u); }
 });
+it("wie sich die Überstunden entwickeln : Monat für Monat, nie der Umsatz", () => {
+  const T = (s) => { const r = lies(s, "chefin"); return `${r.voll || r.text}`; };
+  for (const s of ["Entwicklung der Überstunden aller Mitarbeiter je Monat", "Wie haben sich die Überstunden entwickelt?", "Überstunden je Monat"]) { expect(T(s), s).toMatch(/Überstunden|über \d+ Stunden je Schicht/u); expect(T(s), s).not.toMatch(/Umsatz|€|⇢/u); expect(T(s), s).toMatch(/Dezember 2026: .*Monat läuft noch|Nur im |keine Schicht im geladenen Plan/u); }
+  expect(T("Wie viele Überstunden hatten wir im November?")).not.toMatch(/gestiegen|gesunken/u);
+});
