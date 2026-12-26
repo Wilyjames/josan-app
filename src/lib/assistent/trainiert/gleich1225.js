@@ -5,6 +5,7 @@ g:po_dazu,g:po_ein,g:po_posten,ohne:Im Plan schreiben,plan-a1
 g:po_runde,ohne:Nach der Verfügbarkeit fragen,plan-a7
 g:fz_kosten,g:kosten_neu
 fahrzeug-zuweisen,fz-a1,g:fahrzeug,g:fz_ab,g:fz_frei,g:fz_statt,g:fz_tausch
+g:fg_wagen,g:fz_fahrt
 g:uk_bett,g:uk_umzug
 g:uk_absagen,g:uk_storno_haus
 fz-a3,g:fz_werkstatt,g:termin

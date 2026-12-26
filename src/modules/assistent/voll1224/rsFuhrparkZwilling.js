@@ -46,7 +46,14 @@ async function freiLesen(o, h) {
   if (!gut.length) return { halt: (zeilen[0] || [])[1], zeilen }; return { zeilen, offen: ["Zur Wahl standen nur Fahrzeuge, die an diesen Tagen frei sind, fahren dürfen und genug Plätze haben."], schritt: schritt(o, "fahrzeug", "fahrzeug-bedarf-frei", gut.map((b) => b.schluessel), "", gut.length === 1 ? `${gut[0].name} dieses Fahrzeug zuteilen` : `${gut.length} Personen ein freies Fahrzeug zuteilen`) };
 }
 const x1 = (r, b) => r.map((x) => txt(x.wer).replace(`${b.name}: `, "")).join(", ");
+/** A4 26.12 : ist das neue Auto gesagt (« die Tour nach Hanau fährt mit Bus 2 »), gilt genau dieses, auch ohne gemeldetes Problem : dieselbe Karte wie « Auto tauschen ». Das kaputte Auto davor ist nicht das neue. */
+const KAPUTT = /^[^,]*(?:^|\s)(?:kaputt|defekt|platt|werkstatt|tüv|zu\s+klein|springt\s+nicht[^,]*|ausgefallen|gesperrt)(?!\p{L})[^,]*,\s*/iu;
+async function gesagtesAuto(o) {
+  const W = o.lesen && o.lesen.fahrtWelt ? await o.lesen.fahrtWelt() : null, { wagenIm, A5C_HAUS_GESTEN } = await import("./haus-a5c.js"), autos = W && W.fuhr ? W.fuhr.fahrzeuge : [], rest = o.satz.replace(KAPUTT, ""), satz = wagenIm(rest, autos).length ? rest : o.satz;
+  return wagenIm(satz.replace(/(?:^|\s)(?:an)?statt(?!\p{L}).*$/iu, ""), autos).length && !(satz === o.satz && KAPUTT.test(o.satz)) ? A5C_HAUS_GESTEN.find((g) => g.id === "fg_wagen").lesen({ ...o, satz }) : null;
+}
 async function fahrtLesen(o) {
+  const g = await gesagtesAuto(o); if (g) return g;
   const { HAUS, FF } = await teile(), s = klein(o.satz), alle = await FF.offeneFahrten(HAUS, wer(o)); if (!alle.length) return { halt: "Bei keiner Fahrgemeinschaft ist gerade ein Fahrzeug-Problem offen." };
   const ort = alle.filter((x) => klein(x.fg.baustelle).split(/[\s,]+/u).some((w) => w.length > 3 && s.includes(w))), l = ort.length ? ort : /nach\s|\bin\s/iu.test(o.satz) ? [] : alle, zl = (x) => [anzeigeTag(x.fg.datum), `${txt(x.fg.baustelle)}, ${txt(x.fg.fahrer && x.fg.fahrer.name) || "Fahrer offen"}`];
   if (l.length !== 1) return { halt: l.length ? "Welche Fahrt? Nenn bitte die Baustelle." : "Dort ist kein Fahrzeug-Problem offen.", zeilen: alle.slice(0, 8).map(zl) }; const [x] = l; let f = null;
