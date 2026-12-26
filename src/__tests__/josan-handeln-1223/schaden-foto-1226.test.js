@@ -48,3 +48,9 @@ it("Kilometerstand : eingetragen, wieder gelesen, zurückgenommen ; weniger als 
   const w = await karte("Trag bei Kombi 4 den Kilometerstand 44000 ein", F); expect(w.blockiert).toBe(true); expect(grund(w)).toContain("kleiner als der letzte"); await weg(lauf); expect(kmStandAus(fuhr(), "f4")).toBe(null);
   const k = await karte(S, K("kraftstoff")); expect(k.auftrag.schritte[0].porte).toBe("gehZu"); WELT.wissen = {};
 });
+it("zweimal gelesen ist es dieselbe Karte : sonst fragt der Bildschirm nach « Ja » noch einmal, ohne Ende", async () => {
+  const { vorJaNeuLesen } = await import("../../modules/assistent/handelnFrisch.js"); WELT.wissen = { r_fuhrpark: { fahrzeuge: fuhr().fahrzeuge } }; const o = { welt: WELT, kontext: F, jetzt: JETZT, lesen: { rsPause: 0 } };
+  for (const s of [SATZ, "Trag bei Kombi 4 den Kilometerstand 45200 ein"]) { const b = await karte(s, F); expect(await vorJaNeuLesen(b, o), s).toBe(null); }
+  WELT.data.weeks[0].blocks.forEach((x) => { x.days = sieben(() => ({ uhrzeit: "06:00-14:00", anr: "A-1" })); x.pers = [{ name: "Dario Beispiel", days: sieben(() => "x"), cells: sieben(() => "x") }]; });
+  const k = K("kraftstoff"), t = await karte("Tankbeleg mit Foto ablegen, Musterstadt Gbf: 65,00 Euro, Kombi 4", k); expect(t.blockiert, grund(t)).toBe(false); expect(await vorJaNeuLesen(t, { ...o, kontext: k })).toBe(null); WELT.wissen = {};
+});

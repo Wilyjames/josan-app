@@ -8,7 +8,8 @@ const FOTO = [
   `[,.;]?\\s*(?:und\\s+)?mit\\s+(?:${ART}\\s+)*${BILD}[\\s.!]*$`,
   `^(?:bitte\\s+)?(?:(?:mach|nimm|häng|leg|trag)\\p{L}*\\s+)?(?:mal\\s+|bitte\\s+)?(?:${ART}\\s+)*${BILD}\\s+(?:vom|von\\s+dem|zum|zu\\s+dem|für\\s+den|des)\\s+(?=(?:\\p{L}+\\s+)?schaden)`,
 ].map((x) => new RegExp(x, "iu"));
-const FRAGE = /\?\s*$|^(?:bitte\s+)?(?:wer|wie\p{L}*|was|wann|wo|warum|welche\p{L}*|ist|gibt|zeig\p{L}*|such\p{L}*|lösch\p{L}*)(?!\p{L})/iu, SCHADEN = /schaden|schadn|kratz|beule|delle|dalle|schramm|steinschlag|spiegel|scheibe|stoßstange|blinker|licht|scheinwerfer|felge|kotflügel|kaputt|gebrochen|gerissen|eingedrückt|angefahren|verkratzt|verbeult|(?:^|\s)ab(?=[\s,.!]|$)/iu;
+const FRAGE = /\?\s*$|^(?:bitte\s+)?(?:wer|wie\p{L}*|was|wann|wo|warum|welche\p{L}*|ist|gibt|zeig\p{L}*|such\p{L}*|lösch\p{L}*)(?!\p{L})/iu;
+export const SCHADEN = /schaden|schadn|kratz|beule|delle|dalle|schramm|steinschlag|spiegel|scheibe|stoßstange|blinker|licht|scheinwerfer|felge|kotflügel|kaputt|gebrochen|gerissen|eingedrückt|angefahren|verkratzt|verbeult|(?:^|\s)ab(?=[\s,.!]|$)/iu;
 /** Der Text eines Schadens in der festen Form : « Kratzer an der Tür, mit Foto » → { text, foto }. */
 export const fotoAmEnde = (t) => { const s = txt(t), ohne = s.replace(/,\s*mit Foto[.!]*$/u, ""); return { text: ohne, foto: ohne !== s }; };
 /** → { satz } | { frage … } | null. `lesen` : der übliche Leser, für den Satz ohne das Foto. */
