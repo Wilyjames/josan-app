@@ -88,6 +88,7 @@ const WEGE = [
   ["unt-f7", alles(w("mietverträge?|mietvertrag|unterkünfte|wohnungen|häuser|pensionen"), w("welche[rs]?|was"), w("(?:laufen|läuft|enden|endet).*(?:aus|ab)?")), /kost|bett|wohnt|auto|gerät/u],
   ["fz-f21", alles(w("schäden|schaden|beulen?|kratzer"), w("autos?|fahrzeuge?n?|wagen|bus(?:sen)?|kombis?"), w("welche|gibt|gemeldet|offen\\p{L}*|was")), /kost|euro|wer |bezahl|einbehalt|unterschr|(?:bus|kombi|wagen) \d/u],
   ["fuel-f20", (s, o) => !PERSON(s, o) && !ORT(s, o) && w("sprit|kraftstoff|diesel|benzin|tanken|getankt|tankkosten").test(s) && w("was|wie viel|wie hoch|wieviel").test(s) && w("ausgegeben|kost\\p{L}*|gekostet|gezahlt|getankt|verfahren|verbraucht").test(s), /wer |beleg|vorschuss|liter|warum|einbehalt|karte|doppelt|darf|jedes|will eine|kunde|(?:^|\s)in kassel/u],
+  ["fz-f1", alles(w("autos?|fahrzeuge?|wagen"), w("übrig|frei|verfügbar|keiner braucht|zu haben|nicht verplant"), w("was für|welche[rs]?|haben wir|hab ich|sind|ist|steht")), /wochenende privat|tüv|kost|fahrer|platz|plätze/u],
   ["pers-f15", (s, o) => PERSON(s, o) && w("seit wann|wie lange schon|wann .*angefangen").test(s) && w("bei uns|in der firma|im betrieb|dabei|angestellt").test(s), /krank|baustell|unterkunft/u],
   ["mat-f9", alles(w("wie viele?|wieviele?"), w("im lager|auf lager|im bestand|am lager|da liegen")), /artikel|verschiedene|material|zeug|dinger|sachen|frag|person|leute|warn ?westen?|helm|schuh|handschuh|psa|jacke|hose|wert|größe|kost/u],
   ["lohn-f30", (s, o) => !PERSON(s, o) && !ORT(s, o) && w("löhne|lohnkosten|lohnsumme|gehälter|personalkosten").test(s) && w("wie hoch|wie viel|was|summe").test(s) && w("waren|sind|gezahlt|gekostet|insgesamt|zusammen|kosten|zahlen|betragen").test(s), /freigegeb|raus|höher|niedriger|als im|vergleich|offen|warum|baustell|projekt|zuschl/u],
@@ -100,18 +101,31 @@ const WEGE = [
   ["wi-f31", (s, o) => !PERSON(s, o) && !ORT(s, o) && w("umsatz").test(s) && w("wie viel|wie hoch|was|wieviel").test(s) && w("januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|dieses jahr|dies jahr|letztes jahr|heuer|diesen monat|letzten monat|quartal|\\d{4}").test(s), /kunde|hat uns|kost|vergleich|gegen|mehr|besser|baustell|projekt|kosten|gewinn|je monat|pro monat|monat für monat/u],
   ["wi-f32", alles(w("welche\\p{L}*|auf welchen|wo"), w("baustellen?"), w("verlust\\p{L}*|im minus|legen .*drauf|drauf ?legen|drauf ?zahlen|rote zahlen|unrentabel|lohnt sich nicht")), /stunden|personal/u],
   ["lohn-f31", (s, o) => PERSON(s, o) && w("stundenlohn|stundensatz|stundenlöhne").test(s) && w("welche[nr]?|wie hoch|was|wie viel").test(s), /fehlt|ohne|ändern|erhöh|kunde/u],
+  // Vierter Teil : 108 Fragen aus zwölf Fächern
+  [(s, o) => (ORT(s, o) ? "unt-f22" : ""), alles(w("hat|haben"), w("jeder|alle"), w("bett|unterkunft|schlafplatz")), null],
+  ["mat-f9", alles(w("haben wir|ham wir|ham mer|sind|gibts|gibt es"), w("noch"), w("im lager|auf lager|am lager")), /wie ?viele?|warn ?west|helm|schuh|handschuh|psa|jacke|hose|kaputt|was /u],
+  [(s, o) => (ORT(s, o) ? "pers-f4" : ""), alles(w("wer|wem|welche\\p{L}*"), w("ein ?weisung\\p{L}*")), /unterschrift|gemacht hat/u],
+  ["plan-f32", alles(w("wer|wen"), w("spring\\p{L}* .*ein")), /(?:^|\s)(?:nicht|nur)(?=\s)/u],
+  [(s, o) => (PERSON(s, o) ? "pers-f35" : ""), alles(w("akte|personalakte"), w("fehl\\p{L}*|vollständig|komplett")), null],
+  [(s, o) => (["master", "chefin", "verwaltung", "qm"].includes(o.drole) ? "pers-f38" : "mat-f9"), alles(w("wie viele?|wieviele?|haben wir"), w("helme?|schutzhelme?|warn ?westen?|westen|handschuhe|sicherheitsschuhe|schutzbrillen"), w("noch|im lager|auf lager|da|bestand|übrig")), /ausgegeben|bekommen|größe/u],
+  ["lohn-f16", alles(w("lohn|löhne|gehalt|gehälter"), w("wem|wer|wessen|welche"), w("frei ?geb\\p{L}*|frei ?gegeben")), null],
+  ["lohn-f17", alles(w("wem|wer|welche\\p{L}*"), w("stundensatz|stundenlohn"), w("fehl\\p{L}*|kein\\p{L}*|ohne")), /kunde/u],
+  [(s, o) => (PERSON(s, o) ? "lohn-f14" : ""), alles(w("abrechnung|lohnabrechnung"), w("wie hoch|was steht|wie viel")), null],
+  [(s, o) => (o.drole === "lohn" ? "lohn-f22" : ""), alles(w("wer"), w("sonntags?|feiertags?|an feiertagen"), w("gearbeitet|geschafft|arbeitet")), null],
+  ["fz-f13", alles(w("reparatur\\p{L}*|repariert|werkstatt"), w("was|wie viel|wie hoch"), w("gekostet|kostet|kosten|bezahlt")), null],
+  ["qm-f10", alles(w("(?:arbeits)?unfall|(?:arbeits)?unfälle"), w("hatten|gab|gabs|wie viele?|welche|letzte\\p{L}*")), /auto|wagen|bus|kombi|fahrzeug|krankenhaus|verletzt|gerade|jetzt/u],
 ];
 
 /** Die Frage als « ⇢Nummer Satz », oder leer. */
 export function alltagWeg(satz, o = {}) {
   const roh = String(satz || ""); if (!roh.trim() || roh.length > 220 || roh.includes("⇢")) return "";
   const kor = roh.replace(/(?:^|\s)(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch)\s+(?:(?:äh|ähm|ach|quatsch|also)\s+)*(?:nein|nee|ne)\s+(?=(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch|\d{1,2}\.)(?=[\s,.]))/iu, " ").trim(); if (kor !== roh.trim()) return alltagWeg(kor, o);   // « morgen äh nee am Montag » : der zweite Tag gilt
-  const s = normal(` ${roh.toLowerCase().replace(/[.,;:!?"„“]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `).replace(/ (?:äh|ähm|ähem|also|denn|mal|halt|eigentlich|jetzt|jetz|eben|grad|gerade|so) /gu, " ").replace(/ (?:äh|ähm|denn|mal|noch|no) /gu, (x) => (/no/u.test(x) ? " noch " : " "));
+  const s = normal(` ${roh.toLowerCase().replace(/(\p{L})-(?=\p{L})/gu, "$1 ").replace(/[.,;:!?"„“]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `).replace(/ (?:äh|ähm|ähem|also|denn|mal|halt|eigentlich|jetzt|jetz|eben|grad|gerade|so) /gu, " ").replace(/ (?:äh|ähm|denn|mal|noch|no) /gu, (x) => (/no/u.test(x) ? " noch " : " "));
   if (NICHT.test(s)) return ""; if (!istFrageForm(roh) && !/ (?:bis wann|ab wann|wann|wie lange?|was|wer|wem|wen|wo|welche[rnms]?|wie viele?) /u.test(s)) return "";
   for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; const n = typeof id === "function" ? id(s, o) : id; if (n) return n.includes("#") ? `⇢${n}` : `⇢${n} ${roh.trim()}`; }
   return "";
 }
 
-const SAG_MAL = /^\s*(?:(?:äh|ähm|du|also|wily)[,\s]+)*sa[gch]+e?\s+(?:mir\s+)?(?:mal|ma|amal|amol|emol|einmal)[,\s]+(?=\S)/iu, FRAGT_DANN = /(?:^|\s)(?:wer|wie|was|wann|wo|wohin|wen|wem|welche[rnms]?|wieviele?)\s+(?:\S+\s+){0,2}?(?:hat|hatte|war|waren|ist|is|isch|sind|haben|ham|muss|kann|geht|kommt|macht|arbeitet|wird|steht|kriegt|läuft|fährt|wohnt|fehlt|gibt)(?=\s)/iu;
+const SAG_MAL = /^\s*(?:(?:äh|ähm|du|also|wily)[,\s]+)*sa[gch]+e?\s+(?:mir\s+)?(?:mal|ma|amal|amol|emol|einmal)[,\s]+(?=\S)/iu, FRAGT_DANN = /(?:^|\s)(?:wer|wie|was|wann|wo|wohin|wen|wem|welche[rnms]?|wieviele?)\s+(?:\S+\s+){0,2}?(?:hat|hatte|war|waren|ist|is|isch|sind|haben|ham|muss|kann|geht|kommt|macht|arbeitet|wird|steht|kriegt|läuft|fährt|wohnt|fehlt|gibt)(?=\s)|\s(?:hat|kommt|ist|is|sind|haben|kann|muss|geht|gibts?|wohnt|schafft|passt)\s+(?:der|die|das|er|sie|es|wir|da|denn)(?=\s)/iu;
 /** « Sag mal, der Arvid, wann hat der frei » fragt Wily ; « sag mal der Cleo, wann sie kommen soll » ist eine Nachricht (das Verb steht am Ende). Der Satz ohne den Anfang, oder leer. */
 export function sagMal(satz) { const x = String(satz || ""), r = x.replace(SAG_MAL, ""); return r !== x && FRAGT_DANN.test(` ${r} `) && !/(?:^|\s)(?:dass|soll|sollen|bescheid)(?=\s|$)/iu.test(r) ? r : ""; }
