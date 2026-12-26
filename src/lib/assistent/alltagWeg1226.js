@@ -4,7 +4,7 @@
 //  Nur Fragen, nie ein Auftrag, nie eine Meldung. Was hier nicht steht, geht den Weg von gestern. Rechte prüft der Katalog selbst. PUR.
 // ============================================================
 import { fragtMitten } from "./fragtMitten1226.js";
-import { istFrageForm, normal } from "./planFrage1225.js";
+import { istFrageForm, normal } from "./planFrage1225.js"; import { PRAESENZ_WEGE } from "./praesenzWeg1226.js";
 
 const HAUS = "(?:unterkunft|unterkünfte|wohnung|pension|hotel|ferienhaus|haus|häuser|zimmer|apartment)", AUTO = /(?:^|\s)(?:autos?|wagen|bus(?:se)?|kombis?|transporter|sprinter|fahrzeuge?|karren?|kleinwagen|kastenwagen)(?=\s)/u;
 const BISWANN = "(?:bis wann|wie lang\\p{L}*|bis zu welche[mrn]|wann (?:endet|läuft|ist .* (?:zu ende|aus|vorbei)))";
@@ -22,6 +22,7 @@ const KEINE_QK = /führerschein|fahrzeug|(?:^|\s)(?:autos?|bus|zoll|polizei|bahn
 const WEGE = [
   ["fz-f20", alles(w("kenn ?zeichen|nummern ?schild"), w("\\d{2,}|(?:ein)?hundert.*"), w("welche\\p{L}*|wer|was für")), /schicht|baustell|strafe|blitz/u],   // « das Kennzeichen mit der hundert eins hinten »
   [(s) => `plan-f50 Wer arbeitet ${(/ (heute|morgen|übermorgen|am \p{L}+tag|am mittwoch)(?= )/u.exec(s) || ["", "heute"])[1]} ${(/ (um \S+(?: uhr)?(?: (?:früh|morgens|vormittags|mittags|nachmittags|abends|nachts))?)(?= )/u.exec(s) || ["", ""])[1]}`.trim(), alles(w("wo"), w("treffe?|find|finde|erwisch\\p{L}*"), w("wen|jemanden?|leute|einen von uns")), /treff ?punkt|kunde|ansprech|arzt/u],   // « wo treff ich um zwei wen an »
+  ...PRAESENZ_WEGE,   // K7 26.12 : was die Präsenz-Kontrolle zeigt, vor den Fragen, die nur ähnlich klingen
   // Was die App nicht führt : der wahre Satz dazu (FUEHRT_NICHT), nie eine Antwort zu etwas anderem
   ["koo-f7 #groessen", (s, o) => PERSON(s, o) && w("(?:schuh|jacken?|hosen?|kleider|konfektions|helm|handschuh)\\s?grö(?:ß|ss|s)en?").test(s), null],
   ["koo-f7 #probezeit", alles(w("probe ?zeit")), /eintragen|verlänger/u],
@@ -83,7 +84,7 @@ const WEGE = [
   ["qm-f13", alles(w("audit\\p{L}*|prüfer|auditor"), w("bemängelt|beanstandet|ergeben|festgestellt|gefunden|rausgekommen|gesagt"), w("was|welche")), /würde|baustell/u],
   [(s) => `qm-f20 #beinahe ${s.trim()}`, alles(w("beina ?h?e? ?unf[aä]ll\\p{L}*|beinahe? (?:\\p{L}+ ){0,2}(?:unfall|passiert|geschehen|schief ?gegangen)|fast (?:\\p{L}+ ){0,2}(?:unfall|passiert|schief ?gegangen)")), /auto|wagen|bus|kombi|fahrzeug/u],   // K7 26.12
   [(s) => `qm-f20 #kontrolle ${s.trim()}`, alles(w("\\p{L}*kontroll\\p{L}*|begehung\\p{L}*|geprüft"), w("schlecht\\p{L}*|durchgefallen|durch ?gefallen|bemängelt|beanstandet"), w("baustellen?|wo|auf welche[rn]")), KEINE_QK],   // K7 26.12 : keine Note in der App, also die Abweichungen je Baustelle
-  [(s) => `qm-f15 #gemacht ${s.trim()}`, alles(w("\\p{L}*kontrollen?|begehungen"), w("wie viele?|wieviele?|anzahl|wie oft"), w("gemacht|durch ?geführt|gelaufen|durch ?gefallen|bestanden|hatten|gab|gabs|erledigt|geschafft")), KEINE_QK],
+  [(s) => `qm-f15 #gemacht ${s.trim()}`, alles(w("\\p{L}*kontrollen?|begehungen"), w("wie viele?|wieviele?|anzahl|wie oft"), w("gemacht|durch ?geführt|gelaufen|durch ?gefallen|bestanden|hatten|gab|gabs|erledigt|geschafft|gearbeitet")), KEINE_QK],
   ["qm-f15", alles(w("wo|welche\\p{L}*|auf welche[rn]"), w("kein\\p{L}*|nicht|nie"), w("kontrolle|kontrolliert|kontrollen|qualitätskontrolle")), /fahr|auto|zoll|bahn|quittung|beleg|führerschein/u],
   [(s, o) => (ORT(s, o) ? "dok-f1" : ""), alles(w("papiere?|unterlagen|dokumente?"), w("fehl\\p{L}*")), /leistungsnach|(?:^|\s)ln(?=\s)|person|akte/u],
   ["pro-f8", alles(w("angebote?n?"), w("offen\\p{L}*|warten|antwort\\p{L}*|rückmeldung|entschieden|zugesagt")), /ausschreib|erstell|schreib/u],
