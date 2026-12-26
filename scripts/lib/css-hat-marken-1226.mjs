@@ -13,7 +13,17 @@ import { glatt } from "./css-has-eben.mjs";
 export const hatMarkenAn = (env = process.env) => env?.VITE_PERF_HAT_MARKEN_1226 === "an";
 /** Les cadres : toujours là, et tout l'écran dessous. */
 export const RAHMEN = Object.freeze(["html", "body", ".app-bg", ".shell", ".main", ".content", ".maapp", ".macontent"]);
-export const ELTERN = Object.freeze([">.pz[data-unten]"]);   // `:has(>.x)` sans rien d'autre : le bloc qui contient .x
+/** Paquet 2 (26.12.) : les questions qui faisaient refaire une carte, un tableau ou une page entière, relevées écran par écran dans Chrome. L'élément marqué est celui
+ *  qui les contient, quel qu'il soit : `>.x` le parent, `~.x` ceux d'avant. Seulement les coupables : chaque attribut a un prix dans l'app. */
+export const ELTERN = Object.freeze([">.pz[data-unten]", ">.sec-h [data-anker^=lohn-abschluss-zustand]", ">tbody>.lm-row>[data-lbl]", '>tbody>[data-anker="mat.position"]', ">tbody>tr:nth-child(5)",
+  ">tbody>tr>td:not([colspan]) :is(input,select,textarea)", ">[data-anker=statistiker-wirtschaftsregeln-aendern]", ">.wm", ">.k2-uk-vorhanden", ">.btn-ghost", ">.ja-hoert[data-laedt]", ">:nth-child(31)",
+  "~.drow", "~.mainbar+.nav-faden", "~.ma-week", '>[data-anker="auditmappe.laedt"]']);
+/** Une question sur tout ce qu'un bloc contient : le bloc est nommé. */
+export const BLOECKE = Object.freeze([[".sec", "[data-anker=bk]"], [".sec-b", ".zp-impakt[open]"], [".sec-b", ".kf-item:nth-child(31)"], [".feed-scroll", ".ub-erf"], [".wm-scroll", ".wm-linien"],
+  [':is([data-anker="lage.schirm"],[data-anker="lage.rest"])', '[data-anker="zwilling.leitstand.kette"]'], [".tb-tag", ".tb-d3-gespeichert"], [".tb-tag", ".tb-d3-gespeichert[data-ton]"], [".tb-tag", ".tb-d3-gespeichert[data-ton=ok]"],
+  [".mx-avs", ".mx-av[data-buchst]"], [".mwk-aktion", ".mwk-zeichen:is(.bestaetigen,.geaendert)"]]);
+/** Le bloc que nomme ce maillon, hors de ses parenthèses. */
+const blockVon = (v, arg) => { const b = BLOECKE.filter(([, a]) => a === arg).map(([r]) => r).find((r) => r[0] === "." ? (v.replace(/\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, "").match(/\.[\w-]+/g) || []).includes(r) : v.startsWith(r)); return b || null; };
 const name = (r, arg) => "data-hat-" + crypto.createHash("sha256").update(r + arg).digest("hex").slice(0, 8);
 const ENDE = /[\s>+~,"'`]/;
 /** Le début du maillon qui finit en i. */
@@ -41,7 +51,8 @@ export function hatStellen(s) {
     let t = 1, j = i + 5; for (; j < s.length && t; j++) t += s[j] === "(" ? 1 : s[j] === ")" ? -1 : 0; if (t) break;
     const arg = s.slice(i + 5, j - 1); if (arg.includes(":has(") || arg.includes("\uE000") || arg.includes("${")) continue;
     if (ELTERN.includes(arg)) { aus.push({ von: i, bis: j, rahmen: ["*"], arg, name: name("*", arg) }); continue; }
-    const v = verbund(s, i), r = v ? rahmenVon(v) : null; if (r && lesbar(arg)) aus.push({ von: i, bis: j, rahmen: r, arg, name: name("", arg) });
+    const v = verbund(s, i), k = v ? blockVon(v, arg) : null; if (k) { aus.push({ von: i, bis: j, rahmen: ["*" + k], arg, name: name("*" + k, arg) }); continue; }
+    const r = v ? rahmenVon(v) : null; if (r && lesbar(arg)) aus.push({ von: i, bis: j, rahmen: r, arg, name: name("", arg) });
   }
   return aus;
 }

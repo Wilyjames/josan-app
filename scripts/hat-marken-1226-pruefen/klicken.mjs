@@ -8,7 +8,7 @@ for (const drole of arg("profile", "chefin,mitarbeiter").split(",")) for (const 
   const s = await bank.sitzung({ drole, breite, planspiel: false }), p = s.page; await s.ruhig(60000, 1500);
   await p.evaluate((M) => {
     window.__pr = { n: 0, falsch: [], gesehen: new Set() };
-    window.__hatPruefen = () => { for (const [name, r, arg] of M) { const l = r === "*" ? document.querySelectorAll(`[${name}],:has(${arg})`) : document.querySelectorAll(r); for (const e of l) { const ist = e.hasAttribute(name), soll = e.matches(`:has(${arg})`); window.__pr.n++; if (soll) window.__pr.gesehen.add(name); if (ist !== soll) window.__pr.falsch.push(`${e.tagName}.${String(e.className).slice(0, 40)} ${arg} ist ${ist}`); } } };
+    window.__hatPruefen = () => { for (const [name, r, arg] of M) { const f = r[0] === "*" ? r.slice(1) + `:has(${arg})` : `:has(${arg})`, l = r[0] === "*" ? document.querySelectorAll(`[${name}],${f}`) : document.querySelectorAll(r); for (const e of l) { const ist = e.hasAttribute(name), soll = e.matches(f); window.__pr.n++; if (soll) window.__pr.gesehen.add(name); if (ist !== soll) window.__pr.falsch.push(`${e.tagName}.${String(e.className).slice(0, 40)} ${arg} ist ${ist}`); } } };
     let voll = false; const f = () => { if (!voll) { voll = true; setTimeout(() => { voll = false; }, 60); window.__hatPruefen(); } requestAnimationFrame(f); }; requestAnimationFrame(f);
   }, HAT_MARKEN);
   const ziele = arg("seiten") ? arg("seiten").split(",") : await p.evaluate(() => [...new Set([...document.querySelectorAll('[data-anker^="menue-eintrag-"]')].map((e) => e.getAttribute("data-anker").slice(14)))]); let z = 7; const zufall = () => (z = (z * 48271) % 2147483647) / 2147483647;
