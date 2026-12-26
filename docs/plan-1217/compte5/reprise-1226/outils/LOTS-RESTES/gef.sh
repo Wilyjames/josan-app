@@ -1,0 +1,1 @@
+cd /home/user/vor0; S=/tmp/claude-0/s/241824184706/scratchpad; EIN=$1 AUS=$2 TZ=Europe/Berlin timeout 590 npx vitest run --project baenke --maxWorkers=1 --testTimeout=400000 src/__tests__/wily-1224/_tmpgefahr.test.js 2>&1 | grep -E "Error|Tests"; grep -c "^OK" $2; grep -v "^OK" $2; grep "soll \.\*" $2
