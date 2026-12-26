@@ -1,6 +1,6 @@
 // WILY · WAS NOCH FEHLTE (A1, 26.12.2026) — clé `josan:zwilling_eins_1223`, gerufen von unterwegs.js. PUR. Aus wily-examen/FEHLT-1225.md : Einsatzleitung, Projekte, Teamleiter, Wochenplan, Anträge, Abwesenheiten.
 // Heraus kommt der Satz, den ein vorhandener Leser oder eine vorhandene Karte liest, oder { kopf, mehr, frage, chips }. Was die App nicht führt, sagt Wily und bietet an, was geht. Im Zweifel null.
-import { txt } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, berlinTagPlus, isoDay, dayDate, isoWeek } from "../../../lib/dates.js"; import { zerlegen } from "./planReden1225.js"; import { planWochen, schichtenDer } from "./planOrdres.js";
+import { txt } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, berlinTagPlus, isoDay, dayDate, isoWeek } from "../../../lib/dates.js"; import { zerlegen } from "./planReden1225.js"; import { planWochen, schichtenDer } from "./planOrdres.js"; import { hatRecht } from "../../../lib/rechte.js";
 
 const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"], chip = (text, frage) => ({ text, frage }), vorname = (n) => n.split(" ")[0], gross = (x) => x.replace(/^\p{L}/u, (c) => c.toUpperCase());
 const aufgabe = (t) => chip("Als Aufgabe für mich", `Leg mir eine Aufgabe an: ${t}`), roh1 = (q) => gross(q.replace(/[.!?\s]+$/u, ""));
@@ -60,8 +60,10 @@ function gibtEsNicht({ P, O, t }, q) {
     return { kopf: P.length > 1 ? "Das geht nur für eine Person auf einmal" : "Aus einer Gruppe nehme ich niemanden heraus", mehr: ["Das geht im Team unter „Gruppe“."], frage: "Soll ich es öffnen?", chips: [chip("Gruppen öffnen", "Öffne die Gruppen")] }; }
   return null;
 }
+/** Wer Krankmeldungen mit ihrer Art liest (wie leser/mehrLohn.js, darfKrankZahl) ; für die anderen bleibt die Antwort von bisher. */
+const krankLesen = (drole) => hatRecht("personal.gesundheit_lesen", drole, ["master", "chefin", "verwaltung"]) || hatRecht("lohn.betraege_lesen", drole, ["master", "chefin", "lohn"]);
 /** Fragen : der Satz, den ein Leser schon beantwortet. */
-function fragen({ P, O, T, t }, o, drole) {
+function fragen({ P, O, T, t }, o, drole, roh) {
   const kurz = t.trim().replace(/[.!?]+$/u, ""), am = T.length === 1 ? ` am ${anzeigeTag(T[0])}` : "";
   //  « Welche Urlaubsanträge warten auf meine Entscheidung » : die Anträge der anderen, nicht der eigene Urlaub (Z0 26.12)
   if (!P.length && !O.length && /(?:urlaubs|urlaub\s?)antr[aä]g/u.test(kurz) && /(?:auf\s+(?:meine\s+entscheidung|mich|mein\s+(?:ja|okay|ok))|bei\s+mir|(?:muss|soll)\s+ich\s.*(?:genehmigen|entscheiden|freigeben|prüfen))/u.test(kurz) && !/mein(?:e[nm]?)?\s+(?:eigen\S*\s+)?urlaub/u.test(kurz)) return "Welche Urlaubsanträge sind noch offen?";
@@ -73,6 +75,10 @@ function fragen({ P, O, T, t }, o, drole) {
     if (/^(?:ab\s+)?wann\s+hat\s+(?:denn\s+)?(?:der\s+|die\s+)?§p1\s+(?:denn\s+)?(?:wieder\s+|das\s+nächste\s+mal\s+)?urlaub$/u.test(kurz) && /denn|^ab/u.test(kurz)) return `Wann hat ${n} Urlaub?`;
     if (/urlaub/u.test(kurz) && /(?:ist|sind|wurde|war)\s+(?:schon\s+)?genehmigt(?:\s*,)?\s+(?:ja|oder|ne|gell|richtig|oder\s+nicht)$/u.test(kurz) && !/^(?:ja|ok)/u.test(kurz)) return `Ist der Urlaub von ${n} genehmigt?`;
     const f = /(?:^|\s)(?:kann|darf)\s.*§p1.*?§f1(?:.*?(?:oder|nur).*?§f2)?/u.exec(kurz); if (f && /oder|nur|überhaupt/u.test(kurz) && !T.length && !O.length) return `Welche Funktionen hat ${n}?`; }
+  //  « Wer ist heute nicht gekommen, obwohl er im Plan stand » : wer Schicht hat und keine Meldung, nicht alle Abwesenden (Z0 26.12)
+  if (!P.length && /^(?:wer|welche\s+leute|wen)\s/u.test(kurz) && /(?:nicht|nich|net|ned)\s+(?:gekommen|erschienen|aufgetaucht|angetreten|aufgekreuzt)/u.test(kurz) && /(?:im|am|auf\s+dem)\s+(?:wochen)?plan|(?:ein)?geplant|eingeteilt|schicht/u.test(kurz)) return `⇢plan-f22 Wer hat sich nicht vor Ort gemeldet${O.length === 1 ? ` in ${O[0]}` : ""}${(am && ` am ${anzeigeTag(T[0] > berlinTag(o.jetzt || new Date()) ? `${Number(T[0].slice(0, 4)) - 1}${T[0].slice(4)}` : T[0])}`) || ` ${(/(?:^|\s)((?:vor)?gestern|letzte\s+nacht|(?:diese|letzte)\s+woche)(?=\s|$)/u.exec(txt(roh || "").toLowerCase()) || [])[1] || "heute"}`}`;
+  //  « Hat sich noch einer krank gemeldet, von dem ich nichts weiß » : die neuen Meldungen von heute zuerst (Z0 26.12)
+  if (krankLesen(drole) && !P.length && !O.length && (!T.length || (T.length === 1 && T[0] === berlinTag(o.jetzt || new Date()))) && /krank/u.test(kurz) && (/(?:^|\s)neue[nrs]?\s+(?:krank(?:meldung|schreibung|e)\S*|au(?=\s|$))/u.test(kurz) || /^(?:hat|haben|ham|wer|gibt|is|ist|sind)\s.*(?:^|\s)(?:noch|neu)(?=\s).*krank\s?(?:gemeldet|geschrieben)/u.test(kurz) && /(?:^|\s)(?:einer|eine|jemand|wer|welche|neu)(?=\s)/u.test(kurz)) && !/gestern|woche|monat|(?:noch|immer)\s+krank(?=\s|$)/u.test(`${kurz} ${txt(roh || "").toLowerCase()}`)) return "⇢pers-f6 Neue Krankmeldungen heute";
   if (!P.length && !O.length && /büro/u.test(kurz) && /(?:^|\s)(?:wer|welche\s+leute)(?=\s)/u.test(kurz) && /(?:^|\s)(?:da|anwesend)(?=\s|[,.]|$)/u.test(kurz) && !/zuständig|aufgabe|kunde/u.test(kurz)) return `⇢pers-f13 Büro anwesend${am || " heute"}`;
   if (P.length < 1 && /überschneid\S*|überlapp\S*|gleichzeitig|zur\s+(?:gleichen|selben)\s+zeit/u.test(kurz) && /urlaub|ferien/u.test(kurz)) { const m = new RegExp(`(?:im\\s+)?(${MON.join("|")})`, "u").exec(kurz); return `⇢plan-f8 Urlaub überschneidet sich${/fahrer/u.test(kurz) ? " Fahrer" : ""}${m ? ` im ${gross(m[1])}` : am}`; }
   if (O.length === 1 && !P.length && !T.length && drole === "projektmanager" && /^wann\s+(?:ist|is)\s+(?:schluss|ende|fertig|feierabend)\s+(?:in|auf|mit)\s/u.test(kurz)) return { kopf: `${O[0]}: Was meinst du?`, mehr: [], frage: "Die Schicht oder die ganze Baustelle?", chips: [chip("Die Schicht heute", `Wann endet die Schicht in ${O[0]} heute?`), chip("Die ganze Baustelle", `Bis wann läuft die Baustelle ${O[0]}?`)] };
@@ -91,5 +97,5 @@ export const bleibtGanz = (roh) => /^wer\s.*(?:ablös\S*|löst\s+uns)\s.*und\s+w
 
 export function fehltNeu(roh, o = {}) {
   const drole = o.kontext && o.kontext.drole, q = txt(roh).replace(/\s+/gu, " "); if (!drole || q.length < 8 || q.length > 200 || q.startsWith("⇢") || /["„“]/u.test(q) || (/:\s/u.test(q) && !/^(?:umbuchen|eintragen|(?:bitte\s+)?meldung(?:\s+machen)?):/iu.test(q))) return null; const kw = monatsWoche(q, o); if (kw) return kw; const z = zerlegen(q.replace(/(^|\s)morgens(?=\s|[,.]|$)/iu, "$1vormittags"), { jetzt: new Date(), ...o });
-  return (PLANT.test(drole) ? halberTag(z, q, o) || verantwortlich(z, q) || auftragNummer(z, q, o) : null) || stundenUmbuchen(z, q, drole) || hausMangel(z, q) || gibtEsNicht(z, q) || fragen(z, o, drole);
+  return (PLANT.test(drole) ? halberTag(z, q, o) || verantwortlich(z, q) || auftragNummer(z, q, o) : null) || stundenUmbuchen(z, q, drole) || hausMangel(z, q) || gibtEsNicht(z, q) || fragen(z, o, drole, q);
 }
