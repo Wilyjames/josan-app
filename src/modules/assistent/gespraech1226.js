@@ -226,6 +226,18 @@ const erbt = (l) => { l.forEach((y, i) => { const v = l[i - 1]; if (!v || y.befe
 const TU_INF = { genehmigen: "genehmige den", genehmigt: "genehmige den", ablehnen: "lehn den ab", abgelehnt: "lehn den ab", annehmen: "nimm den an", angenommen: "nimm den an", freigeben: "genehmige den", bestätigen: "genehmige den", bestätigt: "genehmige den", anmahnen: "mahn die an", anfordern: "fordere die an", erinnern: "erinnere ihn" };
 function kurzesTun(k) { const m = /^(?:(?:okay|ok|passt|gut|ja|stimmt|stimmt so|das passt|in ordnung|alles klar|bitte)[\s,.!]+)*(?:(?:ist|sind|das|den|die|ihn|es|alles)\s+)*(?:bitte\s+)?(\p{L}+)(?:\s+bitte)?$/iu.exec(k); return (m && TU_INF[klein(m[1])]) || (/^(?:den|die|das|ihn)\s+nehme?\s+(?:ich|wir)[\s,]+(?:und\s+)?(\S+\s.+)$/iu.exec(k) || [])[1] || null; }
 
+/**
+ *  Sonst nichts verstanden : dann dieselben Worte mit dem, wovon gerade die Rede ist (Person, Fahrzeug, Haus, Baustelle, Projekt, Tag). Gilt nur, wenn der Satz allein
+ *  weder eine Frage noch ein Auftrag ist, und nur, was die Leser dann wirklich kennen. Ein Auftrag wird eine Karte mit ihrem « Ja » ; dort steht, was ergänzt ist.
+ */
+function ergaenzt(k, l, z, { fragt, ordre }) {
+  const w = k.split(/\s+/u).length, g = l.at(-1); if (!g || !z.kennt || !ordre || w < 2 || w > 9 || /:/u.test(k)) return null; const tut = !fragt && TUN.test(k); if (ordre(k) || z.kennt(`${k}?`)) return null; if (!tut && !FRAGEWORT.test(k)) return null;
+  const mit = (f) => l.slice(-3).reverse().find(f), P = mit((y) => y.person || y.personen.length === 1), p = P && (P.person || P.personen[0]), wann = wannVon(g, z.heute, z.jetzt), tag = wann && wann !== "heute" && !HAT_TAG.test(k) ? ` ${wann}` : "", hat = (n) => teile(k).some((t) => t.length > 3 && teile(n).includes(t));
+  const dinge = [p && !drin(z.woerter.personen, k).length && !hat(p) && [`von ${p}`, `für ${p}`, p], g.wagen.length === 1 && !hat(g.wagen[0]) && [`für ${g.wagen[0]}`, g.wagen[0]], g.haeuser.length === 1 && !hat(g.haeuser[0]) && [`in ${g.haeuser[0]}`], g.artikel.length === 1 && [g.artikel[0]], g.projekt && !hat(g.projekt) && [`für Projekt ${g.projekt}`], g.ort && !hat(g.ort) && [`in ${g.ort}`]].filter(Boolean);
+  const kand = [...dinge.flatMap((d) => (tag ? [`${k} ${d[0]}${tag}`, ...d.map((x) => `${k} ${x}`)] : d.map((x) => `${k} ${x}`))), ...(tag ? [`${k}${tag}`] : [])].slice(0, 9); for (const s of kand) if (tut ? ordre(s) : z.kennt(`${s}?`)) return { satz: tut ? s : `${s}?` }; return null;
+}
+const FRAGEWORT = /^(?:und\s+)?(?:wer|wen|wem|wessen|was|wie|wo|wohin|woher|wann|welche[rsnm]?|warum|ist|sind|hat|haben|kann|muss|darf|gibt|reicht|fehlt|braucht)(?=\s)/iu;
+
 // ---- der Eingang -----------------------------------------------------------------------------------------
 const ZURUECK = /^(?:(?:nein|ach|oh|ups|halt|stopp|quatsch)[\s,.!]+)*(?:(?:doch\s+)?(?:wieder\s+)?(?:zurück(?:\s+damit)?|rückgängig|raus damit|weg damit)|(?:mach|nimm|setz)\p{L}*\s+(?:(?:das|es|doch|wieder|bitte)\s+)*zurück|(?:doch\s+wieder|doch|wieder)\s+(?:rein|raus|zurück|weg|nicht|lieber nicht)(?:\s+(?:damit|bitte))?|(?:mach|nimm|hol|setz)\p{L}*\s+(?:das|es|ihn|sie|den|die)\s+(?:doch\s+|bitte\s+)*(?:wieder\s+)(?:rein|raus|zurück|weg|rückgängig)|(?:mach|nimm)\p{L}*\s+(?:das|es)\s+(?:bitte\s+|wieder\s+|doch\s+)*(?:rückgängig|zurück)(?:\s+bitte)?|(?:das\s+)?war\s+(?:doch\s+|wohl\s+)?(?:falsch|ein\s+fehler|ein\s+versehen|quatsch)(?:[\s,.]+(?:mach|nimm|setz)\p{L}*\s+(?:(?:das|es|bitte|wieder)\s+)*(?:zurück|rückgängig|weg))?|wie\s+vorher(?:\s+bitte)?|alles\s+zurück|lieber\s+(?:doch\s+)?nicht)$/iu;
 const AUCH_TAG = new RegExp(`^(?:und\\s+|dann\\s+)*(?:auch\\s+|noch\\s+|das\\s+gleiche\\s+|dasselbe\\s+|genauso\\s+)*(?:auch\\s+)?(?:am\\s+|den\\s+|für\\s+(?:den\\s+)?)?(${TAGWORT})(?:\\s+(?:auch|genauso|ebenso|noch|bitte))*$`, "iu"), AUCH_WORT = /(?:^|\s)(?:auch|noch|gleiche|dasselbe|genauso|ebenso)(?=\s|$)/iu;
@@ -306,11 +318,11 @@ export function gespraech(roh, { faden = [], welt = null, kontext = null, jetzt 
   if (drole === "teamleiter" && !x.befehl) { const wt = (/(?:^|\s)(heute|morgen|übermorgen|(?:am\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))(?=$|[\s?.!])/iu.exec(satzVon(x)) || [])[1], t = wt ? (/^(?:heute|morgen|übermorgen|am)/iu.test(wt) ? klein(wt).replace(/^am (\p{L})/u, (_, c) => `am ${c.toUpperCase()}`) : `am ${wt}`) : ""; if (t && /^(?:und\s+)?wer\s+(?:kommt\s+(?:alles\s+|noch\s+)?mit|ist\s+(?:alles\s+|noch\s+)?(?:dabei|bei mir))$/iu.test(k)) return { satz: `Wer arbeitet ${t}?` }; if (t && /^(?:und\s+)?wann (?:treffen wir uns|ist treffpunkt|muss ich (?:da|dort) sein|soll ich da sein|geht es los|geht's los|fangen wir an)$/iu.test(k)) return { satz: `Wann geht es ${t} los?` }; }
   const l = alle.filter((y) => !y.leer); if (!l.length) return null; const fragen = l.filter((y) => !y.befehl);
   // ④ der Auftrag über das, was dasteht
-  const kurzTun = fragt ? null : kurzesTun(k), a = fragt ? null : auftrag(kurzTun || k, l, z); if (a) return a.satz && klein(a.satz) === klein(q) ? null : a; if (TUN.test(k) && !fragt) return null;
+  const kurzTun = fragt ? null : kurzesTun(k), a = fragt ? null : auftrag(kurzTun || k, l, z); if (a) return a.satz && klein(a.satz) === klein(q) ? null : a; if (TUN.test(k) && !fragt) return ergaenzt(k, l, z, { fragt, ordre });
   if (!fragt && getan === null && V1(k, l)) return { satz: `Bring ${V1(k, l)} ${k}` };
   { const m = /^(er|sie)\s+((?:soll|ist|hat|kommt|fehlt|war|bleibt|kann|will)\s.+)$/iu.exec(k), P = [...l].reverse().find((y) => y.personen.length); if (m && !fragt && P && /^soll\s.*zurück/iu.test(m[2]) && l.at(-1).artikel.length) return P.personen.length === 1 ? { satz: `Erinnere ${P.personen[0]} an die Rückgabe` } : welche("Wen meinst du?", P.personen, (n) => `Erinnere ${n} an die Rückgabe`); if (m && !fragt && P && P === l.at(-1) && P.personen.length === 1) return { satz: `${P.personen[0]} ${m[2]}` }; }
   // ⑤ die kurze Frage
-  if (!fragen.length || l.at(-1).befehl) return null; return naechsteZeile(k, fragen) || ausDerAntwort(k, fragen, z) || kurzeFrage(k, fragen, z);
+  if (!fragen.length || l.at(-1).befehl) return null; return naechsteZeile(k, fragen) || ausDerAntwort(k, fragen, z) || kurzeFrage(k, fragen, z) || ergaenzt(k, fragen, z, { fragt: true, ordre });
 }
 /** « bis Mittwoch in die Werkstatt » nach einem Satz über ein Auto. */
 const V1 = (k, l) => (/^(?:(?:ab|bis|am|für)\s+.+\s+)?(?:in|zur|zum)\s+(?:die\s+)?(?:werkstatt|tüv)(?:\s+(?:ab|bis|am|für)\s+.+)?(?:\s+damit)?$/iu.test(k) && l.at(-1).wagen.length === 1 ? l.at(-1).wagen[0] : null);
