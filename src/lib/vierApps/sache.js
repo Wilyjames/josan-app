@@ -41,7 +41,7 @@ export const sacheWort = (s) => [s && s.name, s && s.tag ? anzeigeTag(s.tag) : "
 /** Was Wily gefragt wird, wenn eine Sache zu ihm kommt : eine Frage, nie ein Auftrag. MA-3 pflegt die Wörter. */
 export function frageFuer(s) {
   const am = s.tag ? ` am ${anzeigeTag(s.tag)}` : "", n = s.name;
-  if (!n || (s.art === "aufgabe" && /^ablauf:/u.test(s.id))) return "";   // ein Schritt eines Ablaufs : Wily findet ihn noch nicht unter seinem Namen, also kein Weg zu einer leeren Antwort (MA-3)
+  if (!n) return "";
   return { person: s.tag ? `Wo arbeitet ${n}${am}?` : `Wo arbeitet ${n} diese Woche?`, schicht: s.tag ? `Wer arbeitet${am} in ${n}?` : `Wer arbeitet diese Woche in ${n}?`, baustelle: s.tag ? `Wer arbeitet${am} in ${n}?` : `Wer arbeitet diese Woche in ${n}?`,
     kunde: `Was ist bei ${n} offen?`, fahrzeug: `Wer fährt ${n}${am || " heute"}?`, nachweis: vonPerson(s) ? `Welche Nachweise von ${n} laufen ab?` : `Fehlt für ${n} der Leistungsnachweis${am}?`, beleg: `Fehlt der Tankbeleg von ${n}?`, aufgabe: `Was ist mit der Aufgabe „${n}“?` }[s.art];
 }

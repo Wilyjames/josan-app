@@ -27,7 +27,7 @@ describe("die Sache", () => {
   });
   it("jede Art hat eine Frage mit ihrem Tag, nie einen Auftrag, und einen Weg in Team", () => {
     for (const art of ARTEN) { const s = sacheRein({ art, id: "x:1", name: "Muster", tag: TAG }); expect(frageFuer(s), art).toMatch(/\?$/u); expect(frageFuer(s)).toContain("Muster"); expect(teamZiel(s).art, art).toBeTruthy(); }
-    expect(frageFuer(BAU)).toContain("21.12.2026"); expect(frageFuer({ art: "aufgabe", id: "ablauf:1", name: "Schritt", tag: "" })).toBe("");
+    expect(frageFuer(BAU)).toContain("21.12.2026"); expect(frageFuer({ art: "aufgabe", id: "ablauf:1", name: "Schritt", tag: "" })).toBe("Was ist mit der Aufgabe „Schritt“?");
   });
   it("aus einem Problem wird die Sache mit Ursache und Dingen", () => {
     const s = sacheAus({ ursache: "niemand", dinge: [{ id: "schicht:2026-12-21:0-0", name: "Schicht", tag: TAG }], ort: ORT });

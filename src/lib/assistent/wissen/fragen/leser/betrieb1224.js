@@ -10,7 +10,7 @@ import { register, ungelesen } from "./qualitaet.js";
 import { istAenderung, verlaufZeile } from "./planung.js";
 import { DOKUMENTE } from "./dokumente.js"; import { meldungen } from "./einsatz.js";
 import { fzName } from "./fuhrpark.js";
-import { flachWorte } from "../../../themaWahl1224.js";
+import { flachWorte } from "../../../themaWahl1224.js"; import { ohneZusatz } from "../../../../ablaufZusatz.js";
 
 const STAMM = { view: "stamm" }, PLAN = { view: "plan" }, FG = { view: "fahrgemeinschaft" };
 // ------------------------------------------------------------ les comptes
@@ -45,18 +45,33 @@ function verlauf(x) {
 }
 // ------------------------------------------------------------ les tâches
 /** MA-3 26.12 (Vier Apps) : « Was ist mit der Aufgabe „Probleme in der Unterkunft bearbeiten“? » : der Titel wird gesucht, wie er da steht ; ein langer Titel darf abgeschnitten sein. */
-function eineAufgabe(name, A, { alleSicht, ziel, trager, frist, zeile, jetzt }) {
-  const n = flachWorte(name).trim(), t = (a) => flachWorte(txt(a.titel)).trim(), offenZuerst = (l) => l.sort((a, b) => istOffeneAufgabe(b) - istOffeneAufgabe(a)), l = offenZuerst([(a) => t(a) === n, (a) => t(a).startsWith(n), (a) => ` ${t(a)} `.includes(` ${n} `)].map((f) => A.filter(f)).find((r) => r.length) || []), a = l[0];
-  if (!a) return satz(`Eine Aufgabe „${txt(name)}“ finde ich nicht.`, [], { ziel, grenze: alleSicht ? "Gelöschte Aufgaben zeige ich hier nicht." : "Du siehst hier nur deine eigenen Aufgaben." });
+/** Der Titel zwischen den Zeichen in « … Aufgabe „…“ … ». */
+const genannterTitel = (f) => (/aufgabe\s*[„“"»«]([^„“”"»«]{3,})/iu.exec(txt(f && (f.roh || f.text))) || [])[1] || "";
+const nachTitel = (name, L) => { const n = flachWorte(name).trim(), t = (a) => flachWorte(txt(a.titel)).trim(); return [(a) => t(a) === n, (a) => t(a).startsWith(n), (a) => ` ${t(a)} `.includes(` ${n} `)].map((f) => L.filter(f)); };
+/** « Neuer Auftrag · 3/7 » in der Beschreibung eines Ablauf-Schritts, der schon eine Aufgabe ist. */
+const schrittWort = (a) => { const m = txt(a.refTabelle) === "ketten" ? /^(.+?) · (\d+)\/(\d+)(?= ·|$|\n)\s*·?\s*([\s\S]*)$/u.exec(ohneZusatz(txt(a.beschreibung))) : null; return m && { ablauf: m[1], nr: +m[2], von: +m[3], rest: m[4].trim() }; };
+/** Die Lage zeigt einen Schritt auch dem, der ihn nicht trägt : genau mit seinem Titel gefragt, sagt Wily, bei wem er liegt. Lohn nie. */
+const schritteAnderer = (T, A) => T.filter((a) => lebt(a) && !A.includes(a) && istOffeneAufgabe(a) && txt(a.besitzerRolle) && txt(a.besitzerRolle) !== "lohn" && schrittWort(a)).map((a) => ({ titel: txt(a.titel), ...schrittWort(a), stand: a.status === "blockiert" ? "hakt" : "offen", frist: tagVon(massgeblicheFrist(a)) || "", profil: txt(a.besitzerRolle), genau: true }));
+/** Vier Apps, Zug 70 : ein Schritt eines laufenden Ablaufs, der noch keine Aufgabe hat (er wartet auf die Weitergabe oder kommt später). */
+const schrittSatz = (s) => `Schritt ${s.nr} von ${s.von} im Ablauf „${s.ablauf}“`;
+function einSchritt(l, { ziel, heute }) {
+  const bei = (s) => DROLE_LABEL[s.profil] || "", wo = schrittSatz, stand = (s) => { const b = bei(s), f = s.frist ? `, ${s.frist < heute ? "überfällig, " : ""}Frist ${datum(s.frist)}` : ""; return `${{ wartet: `ist jetzt dran${b ? `, bei ${b}` : ""}`, spaeter: "kommt erst nach den Schritten davor", hakt: "blockiert" }[s.stand] || "offen"}${f}`; };
+  if (l.length > 1) return satz(`„${txt(l[0].titel)}“ gibt es in ${l.length} laufenden Abläufen.`, l.map((s) => ({ text: `${wo(s)}: ${stand(s)}`, ziel })), { ziel, max: 20 });
+  const s = l[0]; return satz(`${txt(s.titel)}: ${stand(s)}.`, [{ text: wo(s), ziel }, { text: `Zuständig: ${bei(s) || "ohne Zuständige"}`, ziel }, ...(txt(s.grund) ? [{ text: `Grund: ${txt(s.grund)}` }] : [])], { ziel });
+}
+function eineAufgabe(name, A, { alleSicht, ziel, trager, frist, zeile, jetzt, schritte, heute, lage }) {
+  const T = nachTitel(name, A), S = nachTitel(name, liste(schritte)).map((l, k) => (k ? l.filter((s) => !s.genau) : l)), i = [0, 1, 2].find((k) => T[k].length || S[k].length); if (i !== undefined && !T[i].length) return einSchritt(S[i], { ziel: lage ? { view: "lage" } : ziel, heute });
+  const l = (i === undefined ? [] : T[i]).sort((a, b) => istOffeneAufgabe(b) - istOffeneAufgabe(a)), a = l[0];
+  if (!a) return satz(`Eine Aufgabe „${txt(name)}“ finde ich nicht.`, [], { ziel, grenze: schritte === null ? "Die laufenden Abläufe konnte ich gerade nicht lesen. Dort kann sie noch stehen." : alleSicht ? "Gelöschte Aufgaben zeige ich hier nicht." : "Du siehst hier nur deine eigenen Aufgaben." });
   if (l.length > 1) return satz(`„${txt(name)}“ gibt es ${l.length}-mal, ${zahlWort(l.filter(istOffeneAufgabe).length, "ist", "sind")} noch offen.`, l.map(zeile), { ziel, max: 20 });
   const offen = istOffeneAufgabe(a), ab = datum(tagVon(a.erledigtAm)), art = { in_arbeit: "in Arbeit", blockiert: "blockiert" }[txt(a.status)] || "offen";
-  return satz(`${txt(a.titel)}: ${offen ? `${art}, ${istUeberfaellig(a, jetzt) ? "überfällig, " : ""}${frist(a)}` : `erledigt${ab ? ` am ${ab}` : ""}`}.`, [{ text: `Zuständig: ${trager(a)}`, ziel, aufgabe: txt(a.titel) }, ...(txt(a.beschreibung) ? [{ text: txt(a.beschreibung) }] : []), ...(a.createdAt ? [{ text: `Angelegt am ${datum(tagVon(a.createdAt))}` }] : [])], { ziel });
+  return satz(`${txt(a.titel)}: ${offen ? `${art}, ${istUeberfaellig(a, jetzt) ? "überfällig, " : ""}${frist(a)}` : `erledigt${ab ? ` am ${ab}` : ""}`}.`, [{ text: `Zuständig: ${trager(a)}`, ziel, aufgabe: txt(a.titel) }, ...(schrittWort(a) ? [{ text: schrittSatz(schrittWort(a)) }, ...(schrittWort(a).rest ? [{ text: schrittWort(a).rest }] : [])] : txt(a.beschreibung) ? [{ text: txt(a.beschreibung) }] : []), ...(a.createdAt ? [{ text: `Angelegt am ${datum(tagVon(a.createdAt))}` }] : [])], { ziel });
 }
 function aufgaben(x) {
   const t = ` ${wortlaut(x)} `, wer = leuteDer(x), alleSicht = x.menu.includes("todosall"), ziel = { view: alleSicht ? "todosall" : "todos" }, meins = (a) => txt(a.besitzerRolle) === x.drole || (x.kontext && txt(a.besitzerId) && txt(a.besitzerId) === txt(x.kontext.kontoId)), A = liste(x.q.kooListe.todos).filter((a) => lebt(a) && (alleSicht || meins(a))), wort = new Set(["aufgabe", "aufgaben", "zeigen", "zeig", "zeige", "anzeigen", "erledigt", "uberfallig", "offen", "sache", "schon", "welche", "termine", "liste", "steht", "habe", "noch", "alles", "projekt", "hat", "mit", "bei", "der", "die", "das", "den", "seine", "seinen", "seiner", "ihre", "ihren", "ihrer", "letzte", "letzter", "letzten", "woche", "diese", "dieser", "fertig", "geschafft", "abgehakt", "eigentlich", "heute", "gestern", "monat"]), such = wer.length || x.f.auftrag ? wortlaut(x).split(" ").filter((k) => k.length > 4 && !wort.has(k) && !wer.some((m) => flachWorte(m.name).includes(k))).map((k) => k.replace(/(?:en|n|e|s)$/, "")) : [];
   const trager = (a) => [txt(a.besitzerName), DROLE_LABEL[txt(a.besitzerRolle)] || ""].filter(Boolean).join(", ") || "ohne Zuständige", frist = (a) => { const f = massgeblicheFrist(a); return f ? `Frist ${datum(tagVon(f))}` : "ohne Frist"; }, zeile = (a) => ({ text: `${txt(a.titel)}: ${istOffeneAufgabe(a) ? `${istUeberfaellig(a, x.jetzt) ? "überfällig, " : ""}${frist(a)}` : `erledigt${datum(tagVon(a.erledigtAm)) ? ` am ${datum(tagVon(a.erledigtAm))}` : ""}`}, ${trager(a)}`, ziel, aufgabe: txt(a.titel) });
   const hier = wer.length ? A.filter((a) => wer.some((m) => gleicherName(txt(a.besitzerName), m.name) || (txt(a.besitzerId) && txt(a.besitzerId) === txt(m.id)))) : A;
-  const genannt = /aufgabe\s*[„“"»«]([^„“”"»«]{3,})/iu.exec(txt(x.f.roh || x.f.text)); if (genannt) return eineAufgabe(genannt[1], A, { alleSicht, ziel, trager, frist, zeile, jetzt: x.jetzt });
+  const genannt = genannterTitel(x.f), AND = genannt ? schritteAnderer(liste(x.q.kooListe.todos), A) : []; if (genannt) return eineAufgabe(genannt, A, { alleSicht, ziel, trager, frist, zeile, jetzt: x.jetzt, schritte: x.q.ablaufSchritte === null ? (AND.length ? AND : null) : [...liste(x.q.ablaufSchritte).filter((s) => !AND.some((a) => a.titel === s.titel && a.ablauf === s.ablauf && a.nr === s.nr)), ...AND], heute: x.heute, lage: x.menu.includes("lage") });
   if (such.length && wer.length) { const l = A.filter((a) => such.some((k) => flachWorte(`${a.titel} ${a.beschreibung}`).includes(k))); return satz(l.length ? `${zahlWort(l.length, "Aufgabe passt", "Aufgaben passen")} dazu: ${txt(l[0].titel)}, ${istOffeneAufgabe(l[0]) ? "noch offen" : "erledigt"}.` : `Eine Aufgabe mit „${such[0]}“ finde ich nicht.`, (l.length ? l : hier).slice(0, 10).map(zeile), { ziel, ...(!l.length ? { grenze: hier.length && wer.length ? `Das hier sind die Aufgaben von ${txt(wer[0].name)}.` : "" } : {}) }); }
   // SMART-1 26.12 : « die ich verteilt habe », « seit mehr als einer Woche offen »
   const vonMir = / (?:ich|von mir) .*?(?:verteilt|vergeben|gegeben|zugewiesen|aufgetragen)/.test(t), seit = / (?:seit|langer als|alter als) (?:mehr als |uber |langer als )?(einer|einem|zwei|drei|vier|\d{1,2}) (woche|wochen|tag|tagen|tage|monat|monaten) /.exec(t);
@@ -152,7 +167,7 @@ export const BETRIEB = {
   "sys-f20": { ...N, titel: "Konten und Anmeldung", quelle: "Konten (Administration) und Stammdaten", ansicht: "diagnose", braucht: ["sysKonten", "stammdaten"], leser: konten },
   "sys-f21": { ...N, ohnePerson: true, titel: "Doppelte Personen", quelle: "Stammdaten", ansicht: "stamm", braucht: ["stammdaten"], leser: doppelt },
   "dok-f20": { ...N, titel: "Wer was geändert hat", quelle: "Verlauf", ansicht: "verlauf", ansichtFrei: ["verwaltung"], braucht: ["verlauf", "stammdaten"], leser: (x) => (x.drole === "verwaltung" ? DOKUMENTE["dok-f3"].leser(x) : verlauf(x)) /* Recht 6 : die Verwaltung bekommt immer die Antwort ihres Bereichs */ },
-  "koo-f20": { ...N, titel: "Aufgaben", quelle: "Koordination (Aufgaben)", ansicht: ["todosall", "todos"], braucht: ["kooListe", "stammdaten"], leser: aufgaben },
+  "koo-f20": { ...N, titel: "Aufgaben", quelle: "Koordination (Aufgaben)", ansicht: ["todosall", "todos"], braucht: ["kooListe", "stammdaten"], gern: ["ablaufSchritte"], gernNicht: (n, f) => n === "ablaufSchritte" && !genannterTitel(f), leser: aufgaben },
   "koo-f21": { ...N, ohnePerson: true, titel: "Was passiert ist", quelle: "Plan, Anträge, Fuhrpark, Abweichungen, Aufgaben, Verlauf", ansicht: "plan", braucht: ["plan"], gern: ["antraege", "fuhrpark", "kooListe", "verlauf"], gernNur: { antraege: ["chefin", "master", "teamleiter", "einsatzleiter", "verwaltung", "lohn"], fuhrpark: ["chefin", "master", "einsatzleiter", "fuhrpark", "kraftstoff"], kooListe: ["chefin", "master", "teamleiter", "einsatzleiter"], verlauf: ["chefin", "master", "teamleiter"] }, leser: heute },
   "qm-f20": { ...N, ohnePerson: true, titel: "Abweichungen gezählt", quelle: "Register der Abweichungen", ansicht: "abweichungen", braucht: [], leser: abweichungen },
   "fg-f20": { ...N, ohnePerson: true, titel: "Fahrten mit fehlenden Angaben", quelle: "Fahrgemeinschaft", ansicht: "fahrgemeinschaft", braucht: ["fahrtListe"], leser: fahrtLuecke },

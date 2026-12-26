@@ -44,6 +44,15 @@ export const QUELLEN = {
     return { laufen: l.ketten.map(laufKarte).filter(Boolean), wartet: problemKarten({ laufend: l.ketten, heute: berlinTag(new Date()) }).filter((p) => p.art === "weitergeben").map((p) => p.satz), selbst: ap ? ap.automatisch : auto ? automatikErledigt(auto) : null,
       komm: komm ? Number(komm.automatisch_heute) || 0 : null, kommWartet: komm && komm.wartet ? Number(komm.wartet.weitergaben) || 0 : 0 };
   },
+  /** MA-3 26.12 (Vier Apps) : jeder offene Schritt der laufenden Abläufe, mit der Rechnung von « Wer ist dran? » (ville-passation/ergebnisse.js) : ein Schritt, der erst auf die Weitergabe wartet, hat noch keine Aufgabe.
+   *  Was der Lohnbuchhaltung gehört, bleibt draußen, wie dort. Lesung gefallen : null. */
+  async ablaufSchritte(ctx) {
+    if (!ctx || !ctx.drole || ctx.drole === "mitarbeiter") return [];
+    const [{ ablaufGesten, istFehler }, { ergebnisseVon }, { ohneZusatz }, { berlinTag }] = await Promise.all([import("../../../tagesbericht/ablaufRepository.js"), import("../../../planspiel1215/host/plan1222/ville-passation/ergebnisse.js"), import("../../../../lib/ablaufZusatz.js"), import("../../../../lib/dates.js")]);
+    const l = await ablaufGesten.liste(), heute = berlinTag(new Date()); if (!l || istFehler(l) || !Array.isArray(l.ketten)) return null;
+    return l.ketten.filter((e) => e && e.kette && !e.kette.abgebrochen).flatMap((e) => { const E = ergebnisseVon(e, heute), von = new Set(E.map((x) => x.nr)).size, name = ohneZusatz(String((e.kette.kontext.folge.modell || {}).name || "")) || "Ablauf";
+      return E.filter((x) => x.stand !== "erledigt" && !["storniert", "verworfen"].includes(x.status) && x.profil !== "lohn").map((x) => ({ titel: x.titel, ablauf: name, nr: x.nr, von, stand: x.stand, frist: x.frist || "", profil: x.profil || "", grund: x.grund || "" })); });
+  },
   /** RECHT 8 (Chef, 24.12.2026, 18:44) — was auf die Geschäftsführung wartet : je Titel die Zahl, vom SERVER (zwilling_wartet_auf_gf_1224, Migration 20261224010600 : nie Lohn, nie Gesundheit, kein Inhalt).
    *  Gelesen für die vier Profile, die der Server erlaubt : dieselbe Zahl für alle. Lesung gefallen, Funktion nicht da, nicht erlaubt : null. */
   async gfWartet(ctx) {
