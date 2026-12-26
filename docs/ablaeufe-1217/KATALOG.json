@@ -5991,7 +5991,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Übernehmen » — GfCockpit › Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:482, monté src/modules/koordination/components/GfCockpit.jsx:1235)",
-    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
+    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:591",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5999,12 +5999,12 @@
      "geste": "koordination.entscheidungUebernehmen",
      "profil": "chefin",
      "ecran": "Entscheidungen",
-     "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:590"
+     "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:591"
     }
    ],
    "endSignal": {
     "was": "verlauf entscheidung_uebernommen (logEreignis à l'écran)",
-    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
+    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:610",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -12467,7 +12467,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Délégation d'un fait depuis Entscheidungsfeld (koordination)",
-    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:622"
+    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:623"
    },
    "schritte": [
     {

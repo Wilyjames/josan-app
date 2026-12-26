@@ -12252,7 +12252,7 @@
       "qm"
      ],
      "gesteId": "koordination.entscheidungUebernehmen",
-     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
+     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:591",
      "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:482",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -12263,7 +12263,7 @@
        "art": "verlauf",
        "typ": "entscheidung_uebernommen (logEreignis à l'écran)",
        "an": [],
-       "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:609"
+       "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:610"
       },
       {
        "art": "verlauf",
@@ -12288,7 +12288,7 @@
       "master"
      ],
      "gesteId": "koordination.entscheidungDelegieren",
-     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
+     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:591",
      "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:482",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -12311,7 +12311,7 @@
        "art": "verlauf",
        "typ": "entscheidung_delegiert",
        "an": [],
-       "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:609"
+       "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:610"
       }
      ],
      "quelle": "D1"
@@ -12331,7 +12331,7 @@
       "qm"
      ],
      "gesteId": "koordination.entscheidungSchliessen",
-     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:655",
+     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:656",
      "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:482",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -41074,8 +41074,8 @@
       "master"
      ],
      "gesteId": "chat.faktFadenSenden",
-     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:622",
-     "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:622",
+     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:623",
+     "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:623",
      "rechtZeile": "src/modules/chat/faktFaden.js:89",
      "ausloeser": {
       "art": "klick"
@@ -52912,64 +52912,6 @@
      "gesteId": "scan.src/lib/files.js:196",
      "geste": "src/lib/files.js:196",
      "schirm": "src/legacy/App.jsx:13860",
-     "bereich": "dateien",
-     "recht": "chemin du fichier",
-     "rechtZeile": "src/lib/roles.js:1338",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    },
-    {
-     "nr": 3,
-     "titel": "Files: Lauf",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Files: Lauf"
-      }
-     ],
-     "profil": "verwaltung",
-     "auch": [
-      "teamleiter",
-      "einsatzleiter",
-      "lnb",
-      "kraftstoff",
-      "fuhrpark",
-      "lohn"
-     ],
-     "gesteId": "scan.src/lib/files.js:442",
-     "geste": "src/lib/files.js:442",
-     "schirm": "src/modules/dispoteam/components/DispoTeamPanel.jsx:463",
-     "bereich": "dateien",
-     "recht": "chemin du fichier",
-     "rechtZeile": "src/lib/roles.js:1338",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    },
-    {
-     "nr": 4,
-     "titel": "Files: Lauf",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Files: Lauf"
-      }
-     ],
-     "profil": "verwaltung",
-     "auch": [
-      "teamleiter",
-      "einsatzleiter",
-      "lnb",
-      "kraftstoff",
-      "fuhrpark",
-      "lohn"
-     ],
-     "gesteId": "scan.src/lib/files.js:532",
-     "geste": "src/lib/files.js:532",
-     "schirm": "src/modules/dispoteam/components/DispoTeamPanel.jsx:463",
      "bereich": "dateien",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1338",
