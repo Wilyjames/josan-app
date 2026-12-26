@@ -193,7 +193,7 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "const vorschlag = (eintrag, v) => stellen(`${lesartSatz(eintrag)}${v.einsetzen}`"]),
   Object.freeze(["beispielSatz(phId, weltBasis)",
     "FRAGEN[phId].beispiel"]),
-  Object.freeze(["  const planKnopf = (x) => (!x.briefing && tueren && typeof tueren.gehZu === \"function\" && kontext && kontext.drole && planSatz(x.text).erkannt ? <button type=\"button\" className={ruhig && !(x.befehl && !x.f) ? \"jr-knopf ja\" : \"ja-btn ja-btn-stark\"} data-anker=\"assistent.plan-satz-oeffnen\"\n    onClick={() => { if (satzAblegen(x.text)) tueren.gehZu({ view: \"plan\" }); }}>{tt(\"Im Planungsassistenten als Entwurf öffnen\")}</button> : null);\n",
+  Object.freeze(["  const planKnopf = (x) => (!x.briefing && !(x.f && x.f.quittung) && tueren && typeof tueren.gehZu === \"function\" && kontext && kontext.drole && planSatz(x.text).erkannt ? <button type=\"button\" className={ruhig && !(x.befehl && !x.f) ? \"jr-knopf ja\" : \"ja-btn ja-btn-stark\"} data-anker=\"assistent.plan-satz-oeffnen\"\n    onClick={() => { if (satzAblegen(x.text)) tueren.gehZu({ view: \"plan\" }); }}>{tt(\"Im Planungsassistenten als Entwurf öffnen\")}</button> : null);\n",
     ""]),
   Object.freeze([" + (ruhig ? \" ja-ruhig\" : \"\")} data-anker=\"assistent.feld\">\n      {gross ? ohneKopf ? null :",
     "} data-anker=\"assistent.feld\">\n      {gross ?"]),

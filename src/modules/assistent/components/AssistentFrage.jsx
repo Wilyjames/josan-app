@@ -887,7 +887,7 @@ export default function AssistentFrage({
   const wenigerHier = lernenWeniger(lernStand).filter((id) => liste.includes(id) && FRAGEN[id]);
   const phId = platzhalterFrageId(liste, kontext && kontext.drole); const platzhalter = phId ? tt(beispielSatz(phId, weltBasis)) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
   const name = vorname(kontext && kontext.person && kontext.person.name);
-  const planKnopf = (x) => (!x.briefing && tueren && typeof tueren.gehZu === "function" && kontext && kontext.drole && planSatz(x.text).erkannt ? <button type="button" className={ruhig && !(x.befehl && !x.f) ? "jr-knopf ja" : "ja-btn ja-btn-stark"} data-anker="assistent.plan-satz-oeffnen"
+  const planKnopf = (x) => (!x.briefing && !(x.f && x.f.quittung) && tueren && typeof tueren.gehZu === "function" && kontext && kontext.drole && planSatz(x.text).erkannt ? <button type="button" className={ruhig && !(x.befehl && !x.f) ? "jr-knopf ja" : "ja-btn ja-btn-stark"} data-anker="assistent.plan-satz-oeffnen"
     onClick={() => { if (satzAblegen(x.text)) tueren.gehZu({ view: "plan" }); }}>{tt("Im Planungsassistenten als Entwurf öffnen")}</button> : null);
 
   return (
