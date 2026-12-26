@@ -1,12 +1,16 @@
 // WILY · WAS IN DER LISTE FEHLT-1225 NOCH FEHLTE (A1, 26.12.2026) — 222 Sätze neu gespielt auf Zug 67. Clé `josan:zwilling_eins_1223`, gerufen nur von unterwegs.js, vor den anderen Lesern. PUR, schreibt nichts.
 // Zwei Arten : ein Satz, dessen Karte oder Leser es schon gibt, bekommt die Form, die sie lesen ; was die App nicht kann, wird gesagt, mit dem nächsten Schritt als Knopf. Nie eine Karte, die etwas anderes tut.
 // → null · Text (der Satz, den Karte oder Leser kennt) · { kopf, mehr, frage, chips }
-import { txt, maVon, orteIm } from "../handelnBueroHilfe.js";
+import { txt, maVon, orteIm } from "../handelnBueroHilfe.js"; import { RUECK_FORM, zerlegen } from "./materialKorr1226.js";
 
 const chip = (text, frage) => ({ text, frage }), gross = (s) => { const t = txt(s); return t ? t[0].toUpperCase() + t.slice(1) : t; }, NICHTS = "Es ist nichts geändert.";
 const aufgabe = (t) => chip("Als Aufgabe merken", `Leg mir eine Aufgabe an: ${gross(t)}`);
 const FRAGE = /\?\s*$|^\s*(?:und\s+)?(?:wer|wen|wem|was|wat|wann|wo|wie|warum|wieso|welche\p{L}*|hat|haben|ham|ist|is|sind|gibt|gibts|kann|darf)\s/iu;
 const G25 = /(?:^|\s)g\s?-?(?:25|fünf\s?und\s?zwanzig)(?!\d)/iu;
+
+const EINER = { ein: 1, eine: 1, einen: 1, eins: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, sechzehn: 16, siebzehn: 17 }, ZEHNER = { zwanzig: 20, dreißig: 30, vierzig: 40, fünfzig: 50, sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90, hundert: 100 };
+/** « vierzehn », « fünfundzwanzig », « 14 » → Zahl als Text ; sonst null. */
+export const zahlWort = (x) => { const t = txt(x).toLowerCase(); if (/^\d{1,5}$/u.test(t)) return String(Number(t)); if (EINER[t] || ZEHNER[t]) return String(EINER[t] || ZEHNER[t]); if (t.endsWith("zehn") && EINER[t.slice(0, -4)]) return String(10 + EINER[t.slice(0, -4)]); const m = /^(\p{L}+?)und(\p{L}+)$/u.exec(t); return m && EINER[m[1]] && ZEHNER[m[2]] ? String(EINER[m[1]] + ZEHNER[m[2]]) : null; };
 
 /** Die App der Mitarbeiter. */
 function leute(s) {
@@ -31,10 +35,10 @@ const BUERO = [
   (s) => (/(?:nummer|nr\.?)(?!\p{L})/iu.test(s) && /nächste[nr]?\s+(?:ausgangs)?rechnung(?!\p{L})/iu.test(s) && FRAGE.test(s) ? "Welche Rechnungsnummer kommt als nächstes" : null),
   // Aufkleber ab : die Karte für die QR-Etiketten
   (s, w) => { const m = ["material", "master", "chefin"].includes(w.drole) && !FRAGE.test(s) && /(?:aufkleber|etikett|qr-?\s?code|label)s?\s+(?:von|vom|für|auf|an|bei)\s+(?:(?:der|die|das|dem|den)\s+)?(\p{L}{4,}(?:\s+(?:nr\.?\s*|nummer\s+)?\d+)?)(?=[\s,.!]|$)/iu.exec(s); return m && /(?:^|\s)(?:ab|neu\p{L}*|kaputt|abgerissen|unleserlich|weg)(?!\p{L})/iu.test(s) ? `QR-Etiketten drucken: ${gross(m[1])}` : null; },
-  // eine falsche Rückgabe : nie noch einmal annehmen (vorher : « Nimm die Rückgabe an »)
-  (s, w) => (!FRAGE.test(s) && /rück[gj]abe(?!\p{L}*(?:frist|termin|datum))/iu.test(s) && /falsch|rückgängig|stornier|(?:^|\s)stimmt\s+n/iu.test(s) && !/miet|fahrzeug|wagen|(?:^|\s)(?:kombi|bus|auto|transporter|sprinter)(?!\p{L})|schlüssel/iu.test(s) ? { kopf: "Eine gebuchte Rückgabe kann ich nicht zurücknehmen.", mehr: [NICHTS], frage: "Was soll ich tun?", chips: [chip("Letzte Buchungen zeigen", "⇢mat-f23 Zeig die letzten Buchungen"), aufgabe(`Rückgabe${w.P ? ` von ${w.P}` : ""} berichtigen`)] } : null),
+  // eine falsche Rückgabe : sie wird zurückgenommen, nie noch einmal angenommen
+  (s, w) => (!FRAGE.test(s) && /rück[gj]abe(?!\p{L}*(?:frist|termin|datum))/iu.test(s) && /falsch|rückgängig|stornier|(?:^|\s)stimmt\s+n/iu.test(s) && !/miet|fahrzeug|wagen|(?:^|\s)(?:kombi|bus|auto|transporter|sprinter)(?!\p{L})|schlüssel/iu.test(s) ? (RUECK_FORM.test(zerlegen(s)[0]) ? `⇢g:mk_rueck ${s}` : `⇢g:mk_rueck Die Rückgabe${w.P ? ` durch ${w.P}` : ""} war falsch`) : null),
   // « buch vier Baken statt vierzehn » berichtigt eine Buchung, es ist kein Verbrauch
-  (s) => { const m = /^(?:bitte\s+)?buch\p{L}*\s+(?:(?:mal|bitte|nur)\s+)*(\S+)\s+(\p{L}{3,})\s+(?:statt|anstatt|nicht)\s+(\S+?)[\s.!]*$/iu.exec(s); return m ? { kopf: `${gross(m[2])}: ${m[1]} statt ${m[3]}. Welche Buchung meinst du?`, mehr: ["Eine Buchung, die schon steht, ändere ich nicht. Es ist nichts gebucht."], chips: [chip("Letzte Buchungen zeigen", "⇢mat-f23 Zeig die letzten Buchungen"), aufgabe(`Buchung berichtigen: ${m[1]} ${m[2]} statt ${m[3]}`)] } : null; },
+  (s) => { const m = /^(?:bitte\s+)?buch\p{L}*\s+(?:(?:mal|bitte|nur)\s+)*(\S+)\s+(\p{L}{3,})\s+(?:statt|anstatt|nicht)\s+(\S+?)[\s.!]*$/iu.exec(s); const n = m && zahlWort(m[1]), alt = m && zahlWort(m[3]); return n && alt ? `⇢g:mk_menge Berichtige die Buchung von ${alt} ${gross(m[2])} auf ${n}` : null; },
   // die drei schlimmsten Stellen
   (s) => (/(?:^|\s)wo\s+(?:klemmt|hakt|brennt|drückt)(?:'?s|\s+es)?(?!\p{L})/iu.test(s) && /schlimmste|dringendste|wichtigste|größte|(?:^|\s)drei(?!\p{L})/iu.test(s) ? "⇢plan-f31 Welche Baustellen haben die meisten Probleme" : null),
   (s) => (/abweichung(?:en)?(?!\p{L})/iu.test(s) && /(?:zwei|2|mehrere)\s+jahre?\s+(?:hintereinander|nacheinander|in\s+folge)|(?:beiden|zwei)\s+jahren/iu.test(s) ? { kopf: "Zwei Jahre vergleiche ich bei Abweichungen nicht von selbst.", mehr: ["Jedes Jahr einzeln sage ich dir."], chips: [chip("Dieses Jahr", "⇢qm-f20 Welche Abweichungen gab es dieses Jahr"), chip("Letztes Jahr", "⇢qm-f20 Welche Abweichungen gab es letztes Jahr"), chip("Was sich wiederholt", "⇢qm-f6 Welche Abweichungen wiederholen sich")] } : null),
