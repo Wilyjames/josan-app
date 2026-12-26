@@ -1,0 +1,2216 @@
+[
+ {
+  "id": "a000",
+  "datei": "a000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mit wem voll i o",
+  "bulle": "Mit wem voll i o",
+  "antwort": "W Wily 10:59 Verstanden Zeit: 26.12.2026 Heute bist du in keiner bestätigten Fahrgemeinschaft. Quelle: Meine Fahrgemeinschaft, gelesen 26.12.2026, 10:59 Uhr War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 0,
+  "ms": 5726,
+  "nachSprechen": 2719
+ },
+ {
+  "id": "k000",
+  "datei": "k000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mit wem vor der ich schröter",
+  "bulle": "Mit wem vor der ich schröter",
+  "antwort": "W Wily 10:59 Verstanden Zeit: 26.12.2026 Heute bist du in keiner bestätigten Fahrgemeinschaft. Quelle: Meine Fahrgemeinschaft, gelesen 26.12.2026, 10:59 Uhr War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "w000",
+  "datei": "w000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mit viel pfade ich hoyer",
+  "bulle": "Mit viel pfade ich hoyer",
+  "antwort": "Nachricht an die Disposition Entwurf — wartet auf dein Ja An Disposition Text Mit viel pfade ich hoyer. Eine gesendete Nachricht lässt sich nicht zurückholen. Das passiert nach deinem Ja: Die Nachricht im Chat an die Disposition senden Ja, ausführen Nein",
+  "rufe": 0,
+  "ms": 6127,
+  "nachSprechen": 3596
+ },
+ {
+  "id": "b000",
+  "datei": "b000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mit wem v e ute",
+  "bulle": "Mit wem v e ute",
+  "antwort": "W Wily 11:00 Verstanden Zeit: 26.12.2026 Heute bist du in keiner bestätigten Fahrgemeinschaft. Quelle: Meine Fahrgemeinschaft, gelesen 26.12.2026, 10:59 Uhr War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 0,
+  "ms": 5047,
+  "nachSprechen": 2040
+ },
+ {
+  "id": "p000",
+  "datei": "p000.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Mit wem fahre ich morgen?",
+   "Mit wem arbeite ich heute?"
+  ],
+  "text": "Miete wohnt der ich heute reuter",
+  "bulle": "Miete wohnt der ich heute reuter",
+  "antwort": "W Wily 11:00 Ich habe dich nicht gut verstanden. Meinst du …? Mit wem fahre ich morgen? Mit wem arbeite ich heute?",
+  "rufe": 0,
+  "ms": 6613,
+  "nachSprechen": 3629
+ },
+ {
+  "id": "q000",
+  "datei": "q000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mit wem fahrer die karte",
+  "bulle": "Mit wem fahrer die karte",
+  "antwort": "W Wily 11:00 Verstanden Zeit: 26.12.2026 Heute bist du in keiner bestätigten Fahrgemeinschaft. Quelle: Meine Fahrgemeinschaft, gelesen 26.12.2026, 10:59 Uhr War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 0,
+  "ms": 4600,
+  "nachSprechen": 1872
+ },
+ {
+  "id": "r000",
+  "datei": "r000.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mit femen falsche heute",
+  "bulle": "Mit femen falsche heute",
+  "antwort": "W Wily 11:00 Verstanden Zeit: 26.12.2026 Heute bist du in keiner bestätigten Fahrgemeinschaft. Quelle: Meine Fahrgemeinschaft, gelesen 26.12.2026, 10:59 Uhr War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "a001",
+  "datei": "a001.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich brauche eine neue Hose",
+   "Nein, wie gehört: „Ich brauche eine neue Veste.“"
+  ],
+  "text": "I bauch erinnernde weste",
+  "bulle": "I bauch erinnernde weste",
+  "antwort": "W Wily 11:00 Ich habe dich nicht gut verstanden. Meinst du …? Ich brauche eine neue Hose Nein, wie gehört: „Ich brauche eine neue Veste.“",
+  "rufe": 0,
+  "ms": 6038,
+  "nachSprechen": 3495
+ },
+ {
+  "id": "k001",
+  "datei": "k001.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich brauche eine neue weste",
+  "bulle": "Ich brauche eine neue weste",
+  "antwort": "Anliegen senden Noch nicht gesendet. Drück auf „Ja“. Antrag Sonstiges Dein Anliegen Ich brauche eine neue Warnweste. Kommt an das Büro Nach deinem „Ja“: Dein Anliegen senden; die Antwort steht unter Anträge Ja Nein",
+  "rufe": 0,
+  "ms": 5455,
+  "nachSprechen": 2320
+ },
+ {
+  "id": "w001",
+  "datei": "w001.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich parodie nun fest sie",
+  "bulle": "Ich parodie nun fest sie",
+  "antwort": "W Wily 11:00 Soll ich das dem Büro schreiben? Es ist noch nichts gemeldet. Verfeinern Dem Büro schreiben",
+  "rufe": 0,
+  "ms": 6565,
+  "nachSprechen": 3662
+ },
+ {
+  "id": "b001",
+  "datei": "b001.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ja, stimmt",
+   "Nein, noch einmal"
+  ],
+  "text": "Ich brauche eine neue Veste.",
+  "bulle": "Ich brauche eine neue Veste.",
+  "antwort": "W Wily 11:01 Ich habe gehört: „Ich brauche eine neue Veste“ Stimmt das? Ja, stimmt Nein, noch einmal",
+  "rufe": 0,
+  "ms": 7060,
+  "nachSprechen": 4216
+ },
+ {
+  "id": "p001",
+  "datei": "p001.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich brauche eine neue Hose",
+   "Ich brauche eine neue Jacke"
+  ],
+  "text": "Ich brauche eine neue western",
+  "bulle": "Ich brauche eine neue western",
+  "antwort": "W Wily 11:01 Ich habe dich nicht gut verstanden. Meinst du …? Ich brauche eine neue Hose Ich brauche eine neue Jacke",
+  "rufe": 0,
+  "ms": 6223,
+  "nachSprechen": 3088
+ },
+ {
+  "id": "q001",
+  "datei": "q001.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich brauche um eine neue um weste",
+  "bulle": "Ich brauche um eine neue um weste",
+  "antwort": "Anliegen senden Noch nicht gesendet. Drück auf „Ja“. Antrag Sonstiges Dein Anliegen Ich brauche eine neue Warnweste. Kommt an das Büro Nach deinem „Ja“: Dein Anliegen senden; die Antwort steht unter Anträge Ja Nein",
+  "rufe": 0,
+  "ms": 6321,
+  "nachSprechen": 3279
+ },
+ {
+  "id": "r001",
+  "datei": "r001.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich brauche eine neue Hose",
+   "Ich brauche eine neue Jacke"
+  ],
+  "text": "Ich brauche ihn in naiv ist die",
+  "bulle": "Ich brauche ihn in naiv ist die",
+  "antwort": "W Wily 11:01 Ich habe dich nicht gut verstanden. Meinst du …? Ich brauche eine neue Hose Ich brauche eine neue Jacke",
+  "rufe": 0,
+  "ms": 7955,
+  "nachSprechen": 5111
+ },
+ {
+  "id": "a002",
+  "datei": "a002.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich kann am Samstag arbeiten",
+   "Ich kann am Sonntag nicht arbeiten"
+  ],
+  "text": "Muss sie am samstag arbeit in",
+  "bulle": "Muss sie am samstag arbeit in",
+  "antwort": "W Wily 11:01 Ich habe dich nicht gut verstanden. Meinst du …? Ich kann am Samstag arbeiten Ich kann am Sonntag nicht arbeiten",
+  "rufe": 0,
+  "ms": 8256,
+  "nachSprechen": 4843
+ },
+ {
+  "id": "k002",
+  "datei": "k002.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Muss ich am samstag arbeiten",
+  "bulle": "Muss ich am samstag arbeiten",
+  "antwort": "W Wily 11:01 Heute hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Musterstadt Gbf, Sakra Anderer Tag Nächsten Samstag, 02.01.",
+  "rufe": 0,
+  "ms": 5248,
+  "nachSprechen": 2055
+ },
+ {
+  "id": "w002",
+  "datei": "w002.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer fährt mit mir?",
+   "Schreib der Disposition: Muss ich im samstagabend gehen"
+  ],
+  "text": "Muss ich im samstagabend gehen",
+  "bulle": "Muss ich im samstagabend gehen",
+  "antwort": "W Wily 11:01 Meinst du „Wer fährt mit mir?“ oder „Schreib der Disposition: Muss ich im samstagabend gehen“? Tippe an, was du meinst. Wer fährt mit mir? Schreib der Disposition: Muss ich im samstagabend gehen",
+  "rufe": 0,
+  "ms": 6512,
+  "nachSprechen": 3621
+ },
+ {
+  "id": "b002",
+  "datei": "b002.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich kann am Samstag arbeiten",
+   "Ich kann am Sonntag nicht arbeiten"
+  ],
+  "text": "Muß ida samstag arbeiten",
+  "bulle": "Muß ida samstag arbeiten",
+  "antwort": "W Wily 11:02 Ich habe dich nicht gut verstanden. Meinst du …? Ich kann am Samstag arbeiten Ich kann am Sonntag nicht arbeiten",
+  "rufe": 0,
+  "ms": 6778,
+  "nachSprechen": 3202
+ },
+ {
+  "id": "p002",
+  "datei": "p002.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Muss ich habe samstag arbeiten",
+  "bulle": "Muss ich habe samstag arbeiten",
+  "antwort": "W Wily 11:02 Heute hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Musterstadt Gbf, Sakra Anderer Tag Nächsten Samstag, 02.01.",
+  "rufe": 0,
+  "ms": 5145,
+  "nachSprechen": 1813
+ },
+ {
+  "id": "q002",
+  "datei": "q002.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Muss ich am samstag arbeiten",
+  "bulle": "Muss ich am samstag arbeiten",
+  "antwort": "W Wily 11:02 Heute hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Musterstadt Gbf, Sakra Anderer Tag Nächsten Samstag, 02.01.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "r002",
+  "datei": "r002.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Muss sich am samstag gerne bei den",
+  "bulle": "Muss sich am samstag gerne bei den",
+  "antwort": "W Wily 11:02 Heute hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Musterstadt Gbf, Sakra Anderer Tag Nächsten Samstag, 02.01.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "a003",
+  "datei": "a003.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Sein läuft mein führerschein habe",
+  "bulle": "Sein läuft mein führerschein habe",
+  "antwort": "W Wily 11:02 Führerschein: gültig bis 13.06.2029.",
+  "rufe": 0,
+  "ms": 4963,
+  "nachSprechen": 2026
+ },
+ {
+  "id": "k003",
+  "datei": "k003.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wann lust mein führerschein ab",
+  "bulle": "Wann lust mein führerschein ab",
+  "antwort": "W Wily 11:02 Führerschein: gültig bis 13.06.2029.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "w003",
+  "datei": "w003.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Verlust dämmen viel geschehene",
+  "bulle": "Verlust dämmen viel geschehene",
+  "antwort": "W Wily 11:02 In deinem Bereich ist gerade nichts offen, soweit gelesen.",
+  "rufe": 0,
+  "ms": 6275,
+  "nachSprechen": 3349
+ },
+ {
+  "id": "b003",
+  "datei": "b003.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wann läuft mein führerschein ab",
+  "bulle": "Wann läuft mein führerschein ab",
+  "antwort": "W Wily 11:03 Führerschein: gültig bis 13.06.2029.",
+  "rufe": 0,
+  "ms": 6289,
+  "nachSprechen": 3514
+ },
+ {
+  "id": "p003",
+  "datei": "p003.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wanne läuft mein vor der schein ab",
+  "bulle": "Wanne läuft mein vor der schein ab",
+  "antwort": "W Wily 11:03 Führerschein: gültig bis 13.06.2029.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "q003",
+  "datei": "q003.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wann läuft mein wurde scheint ab",
+  "bulle": "Wann läuft mein wurde scheint ab",
+  "antwort": "W Wily 11:03 Führerschein: gültig bis 13.06.2029.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "r003",
+  "datei": "r003.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wann läuft mein Führerschein ab?",
+   "Vom 11. vierten"
+  ],
+  "text": "Vernunft männer faire schöner",
+  "bulle": "Vernunft männer faire schöner",
+  "antwort": "W Wily 11:03 Ich habe dich nicht gut verstanden. Meinst du …? Wann läuft mein Führerschein ab? Vom 11. vierten",
+  "rufe": 0,
+  "ms": 6541,
+  "nachSprechen": 3546
+ },
+ {
+  "id": "a004",
+  "datei": "a004.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich möchte Urlaub im November.",
+  "bulle": "Ich möchte Urlaub im November.",
+  "antwort": "Urlaub beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Urlaub Zeitraum fehlt Von wann bis wann? 01.11. bis 05.11. 08.11. bis 12.11. 15.11. bis 19.11. 22.11. bis 26.11. Nein",
+  "rufe": 0,
+  "ms": 8460,
+  "nachSprechen": 5140
+ },
+ {
+  "id": "k004",
+  "datei": "k004.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich möchte Urlaub im November.",
+  "bulle": "Ich möchte Urlaub im November.",
+  "antwort": "Urlaub beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Urlaub Zeitraum fehlt Von wann bis wann? 01.11. bis 05.11. 08.11. bis 12.11. 15.11. bis 19.11. 22.11. bis 26.11. Nein",
+  "rufe": 0,
+  "ms": 7817,
+  "nachSprechen": 4705
+ },
+ {
+  "id": "w004",
+  "datei": "w004.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich mich die volumen nur im",
+  "bulle": "Ich mich die volumen nur im",
+  "antwort": "Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Ich mich die volumen nur im. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein",
+  "rufe": 0,
+  "ms": 7874,
+  "nachSprechen": 4832
+ },
+ {
+  "id": "b004",
+  "datei": "b004.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich möchte Urlaub im November.",
+  "bulle": "Ich möchte Urlaub im November.",
+  "antwort": "Urlaub beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Urlaub Zeitraum fehlt Von wann bis wann? 01.11. bis 05.11. 08.11. bis 12.11. 15.11. bis 19.11. 22.11. bis 26.11. Nein",
+  "rufe": 0,
+  "ms": 8254,
+  "nachSprechen": 4678
+ },
+ {
+  "id": "p004",
+  "datei": "p004.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": null,
+  "text": "Ich möchte urlaub ihm in der beim bei",
+  "bulle": "Ich möchte urlaub ihm in der beim bei",
+  "antwort": "Urlaub beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Urlaub Zeitraum fehlt Von wann bis wann? 01.11. bis 05.11. 08.11. bis 12.11. 15.11. bis 19.11. 22.11. bis 26.11. Nein",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "q004",
+  "datei": "q004.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich möchte Urlaub im November.",
+  "bulle": "Ich möchte Urlaub im November.",
+  "antwort": "Urlaub beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Urlaub Zeitraum fehlt Von wann bis wann? 01.11. bis 05.11. 08.11. bis 12.11. 15.11. bis 19.11. 22.11. bis 26.11. Nein",
+  "rufe": 0,
+  "ms": 8068,
+  "nachSprechen": 4643
+ },
+ {
+  "id": "r004",
+  "datei": "r004.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": null,
+  "text": "Ich mich die urlaub im nu finden wird",
+  "bulle": "Ich mich die urlaub im nu finden wird",
+  "antwort": "Urlaub beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Urlaub Zeitraum fehlt Von wann bis wann? 01.11. bis 05.11. 08.11. bis 12.11. 15.11. bis 19.11. 22.11. bis 26.11. Nein",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "a005",
+  "datei": "a005.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer ist am Dienstag in meinem Team?",
+   "Wer ist am Dienstag im Urlaub?"
+  ],
+  "text": "Wer ist am dienstag mit mir ihm thieme",
+  "bulle": "Wer ist am dienstag mit mir ihm thieme",
+  "antwort": "W Wily 11:05 Ich bin nicht sicher. Meinst du …? Wer ist am Dienstag in meinem Team? Wer ist am Dienstag im Urlaub?",
+  "rufe": 0,
+  "ms": 7283,
+  "nachSprechen": 3347
+ },
+ {
+  "id": "k005",
+  "datei": "k005.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer ist am Dienstag in meinem Team?",
+   "Wer ist am Dienstag eingeplant?"
+  ],
+  "text": "Wer ist am dienstag mit mit ihm tim",
+  "bulle": "Wer ist am dienstag mit mit ihm tim",
+  "antwort": "W Wily 11:05 Ich bin nicht sicher. Meinst du …? Wer ist am Dienstag in meinem Team? Wer ist am Dienstag eingeplant?",
+  "rufe": 0,
+  "ms": 6584,
+  "nachSprechen": 3205
+ },
+ {
+  "id": "w005",
+  "datei": "w005.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": [
+   "Wer ist am Dienstag in meinem Team?",
+   "Wer ist am Dienstag eingeplant?"
+  ],
+  "text": "Hier ist der die stadt mit dem mir die themen",
+  "bulle": "Hier ist der die stadt mit dem mir die themen",
+  "antwort": "W Wily 11:05 Ich bin nicht sicher. Meinst du …? Wer ist am Dienstag in meinem Team? Wer ist am Dienstag eingeplant?",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "b005",
+  "datei": "b005.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer ist am Dienstag in meinem Team?",
+   "Wer ist am Dienstag im Urlaub?"
+  ],
+  "text": "Wer ist beim dienstag mit mir im zimmer",
+  "bulle": "Wer ist beim dienstag mit mir im zimmer",
+  "antwort": "W Wily 11:05 Ich bin nicht sicher. Meinst du …? Wer ist am Dienstag in meinem Team? Wer ist am Dienstag im Urlaub?",
+  "rufe": 0,
+  "ms": 7848,
+  "nachSprechen": 3134
+ },
+ {
+  "id": "p005",
+  "datei": "p005.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer ist am Dienstag in meinem Team?",
+   "Wer fährt am Dienstag mit mir?"
+  ],
+  "text": "Wurde ist am dienstag mit mir team",
+  "bulle": "Wurde ist am dienstag mit mir team",
+  "antwort": "W Wily 11:05 Ich bin nicht sicher. Meinst du …? Wer ist am Dienstag in meinem Team? Wer fährt am Dienstag mit mir?",
+  "rufe": 0,
+  "ms": 6707,
+  "nachSprechen": 3096
+ },
+ {
+  "id": "q005",
+  "datei": "q005.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer ist am Dienstag in meinem Team?",
+   "Wer ist am Dienstag eingeplant?"
+  ],
+  "text": "Wer ist am dienstag mit medien kim",
+  "bulle": "Wer ist am dienstag mit medien kim",
+  "antwort": "W Wily 11:05 Ich bin nicht sicher. Meinst du …? Wer ist am Dienstag in meinem Team? Wer ist am Dienstag eingeplant?",
+  "rufe": 0,
+  "ms": 6494,
+  "nachSprechen": 3104
+ },
+ {
+  "id": "r005",
+  "datei": "r005.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer ist am Dienstag in meinem Team?",
+   "Was ist am Dienstag zu tun?"
+  ],
+  "text": "Philistern dienstag mit in den",
+  "bulle": "Philistern dienstag mit in den",
+  "antwort": "W Wily 11:06 Ich bin nicht sicher. Meinst du …? Wer ist am Dienstag in meinem Team? Was ist am Dienstag zu tun?",
+  "rufe": 0,
+  "ms": 8651,
+  "nachSprechen": 4831
+ },
+ {
+  "id": "a006",
+  "datei": "a006.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich bin gleich da",
+   "Ich bin erkältet"
+  ],
+  "text": "Id biene gern gebiss montage",
+  "bulle": "Id biene gern gebiss montage",
+  "antwort": "W Wily 11:06 Ich habe dich nicht gut verstanden. Meinst du …? Ich bin gleich da Ich bin erkältet",
+  "rufe": 0,
+  "ms": 5856,
+  "nachSprechen": 2872
+ },
+ {
+  "id": "k006",
+  "datei": "k006.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin kann bis montag",
+  "bulle": "Ich bin kann bis montag",
+  "antwort": "Krank melden Noch nicht gesendet. Drück auf „Ja“. Antrag Krankmeldung Zeitraum 26.12.2026 bis 01.01.2027 Deine Schichten in dieser Zeit 28.12.2026 · 07:00–15:00 · Musterstadt Gbf / 29.12.2026 · 07:00–15:00 · Musterstadt Gbf / 30.12.2026 · 07:00–15:00 · Musterstadt Gbf / 31.12.2026 · 07:00–15:00 · Musterstadt Gbf Die Krankmeldung vom Arzt reichst du unter Anträge nach. Nach deinem „Ja“: Die Krankmeldung senden; das Büro bekommt sofort Bescheid Ja Nein",
+  "rufe": 0,
+  "ms": 6351,
+  "nachSprechen": 3553
+ },
+ {
+  "id": "w006",
+  "datei": "w006.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": null,
+  "text": "Ich bin garantie bis montag",
+  "bulle": "Ich bin garantie bis montag",
+  "antwort": "Krank melden Noch nicht gesendet. Drück auf „Ja“. Antrag Krankmeldung Zeitraum 26.12.2026 bis 01.01.2027 Deine Schichten in dieser Zeit 28.12.2026 · 07:00–15:00 · Musterstadt Gbf / 29.12.2026 · 07:00–15:00 · Musterstadt Gbf / 30.12.2026 · 07:00–15:00 · Musterstadt Gbf / 31.12.2026 · 07:00–15:00 · Musterstadt Gbf Die Krankmeldung vom Arzt reichst du unter Anträge nach. Nach deinem „Ja“: Die Krankmeldung senden; das Büro bekommt sofort Bescheid Ja Nein",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "b006",
+  "datei": "b006.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin krank. Bis Montag.",
+  "bulle": "Ich bin krank. Bis Montag.",
+  "antwort": "Krank melden Noch nicht gesendet. Drück auf „Ja“. Antrag Krankmeldung Zeitraum 26.12.2026 bis 28.12.2026 Deine Schichten in dieser Zeit 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Die Krankmeldung vom Arzt reichst du unter Anträge nach. Nach deinem „Ja“: Die Krankmeldung senden; das Büro bekommt sofort Bescheid Ja Nein",
+  "rufe": 0,
+  "ms": 7788,
+  "nachSprechen": 4862
+ },
+ {
+  "id": "p006",
+  "datei": "p006.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin krank bis montag",
+  "bulle": "Ich bin krank bis montag",
+  "antwort": "Krankenschein senden Noch nicht gesendet. Es fehlt noch etwas. Krankenschein bis fehlt Bis wann gilt der Schein? Zum Beispiel: Mein Krankenschein gilt bis 30.12. Nein",
+  "rufe": 0,
+  "ms": 5829,
+  "nachSprechen": 2985
+ },
+ {
+  "id": "q006",
+  "datei": "q006.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin krank. Bis Montag.",
+  "bulle": "Ich bin krank. Bis Montag.",
+  "antwort": "Krank melden Noch nicht gesendet. Drück auf „Ja“. Antrag Krankmeldung Zeitraum 26.12.2026 bis 28.12.2026 Deine Schichten in dieser Zeit 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Die Krankmeldung vom Arzt reichst du unter Anträge nach. Nach deinem „Ja“: Die Krankmeldung senden; das Büro bekommt sofort Bescheid Ja Nein",
+  "rufe": 0,
+  "ms": 7541,
+  "nachSprechen": 4580
+ },
+ {
+  "id": "r006",
+  "datei": "r006.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin gern bis montag",
+  "bulle": "Ich bin gern bis montag",
+  "antwort": "Krank melden Noch nicht gesendet. Drück auf „Ja“. Antrag Krankmeldung Zeitraum 26.12.2026 bis 01.01.2027 Deine Schichten in dieser Zeit 28.12.2026 · 07:00–15:00 · Musterstadt Gbf / 29.12.2026 · 07:00–15:00 · Musterstadt Gbf / 30.12.2026 · 07:00–15:00 · Musterstadt Gbf / 31.12.2026 · 07:00–15:00 · Musterstadt Gbf Die Krankmeldung vom Arzt reichst du unter Anträge nach. Nach deinem „Ja“: Die Krankmeldung senden; das Büro bekommt sofort Bescheid Ja Nein",
+  "rufe": 0,
+  "ms": 6286,
+  "nachSprechen": 3383
+ },
+ {
+  "id": "a007",
+  "datei": "a007.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wann ist meine nächste Schicht?",
+   "Nein, wie gehört: „War nächste meine nächste schiebt“"
+  ],
+  "text": "War nächste meine nächste schiebt",
+  "bulle": "War nächste meine nächste schiebt",
+  "antwort": "W Wily 11:07 Ich bin nicht sicher. Meinst du …? Wann ist meine nächste Schicht? Nein, wie gehört: „War nächste meine nächste schiebt“",
+  "rufe": 0,
+  "ms": 5813,
+  "nachSprechen": 3166
+ },
+ {
+  "id": "k007",
+  "datei": "k007.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wann ist meine nächste schicht",
+  "bulle": "Wann ist meine nächste schicht",
+  "antwort": "W Wily 11:07 Deine nächste Schicht ist am Montag, 28.12.2026, 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Dienstag, 29.12.2026: 07:00–15:00, Musterstadt Gbf, Sakra Mittwoch, 30.12.2026: 07:00–15:00, Musterstadt Gbf, Sakra",
+  "rufe": 0,
+  "ms": 4865,
+  "nachSprechen": 1707
+ },
+ {
+  "id": "w007",
+  "datei": "w007.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wann ist der menü nische die schicken",
+  "bulle": "Wann ist der menü nische die schicken",
+  "antwort": "W Wily 11:07 Dazu habe ich in der App nichts gefunden. Sag es mir mit anderen Worten, oder nenn den Namen und den Tag dazu. Verfeinern Was muss ich heute tun? Was kannst du alles? Im Internet suchen",
+  "rufe": 0,
+  "ms": 6046,
+  "nachSprechen": 3364
+ },
+ {
+  "id": "b007",
+  "datei": "b007.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wann liste menge nestor schiebt",
+  "bulle": "Wann liste menge nestor schiebt",
+  "antwort": "W Wily 11:07 Deine nächste Schicht ist am Montag, 28.12.2026, 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Dienstag, 29.12.2026: 07:00–15:00, Musterstadt Gbf, Sakra Mittwoch, 30.12.2026: 07:00–15:00, Musterstadt Gbf, Sakra",
+  "rufe": 0,
+  "ms": 4593,
+  "nachSprechen": 1772
+ },
+ {
+  "id": "p007",
+  "datei": "p007.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wann ist meiner dass der schickt",
+  "bulle": "Wann ist meiner dass der schickt",
+  "antwort": "W Wily 11:07 Deine nächste Schicht ist am Montag, 28.12.2026, 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Dienstag, 29.12.2026: 07:00–15:00, Musterstadt Gbf, Sakra Mittwoch, 30.12.2026: 07:00–15:00, Musterstadt Gbf, Sakra",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "q007",
+  "datei": "q007.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Waren ist meiner nächster schicht",
+  "bulle": "Waren ist meiner nächster schicht",
+  "antwort": "W Wily 11:07 Deine nächste Schicht ist am Montag, 28.12.2026, 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Dienstag, 29.12.2026: 07:00–15:00, Musterstadt Gbf, Sakra Mittwoch, 30.12.2026: 07:00–15:00, Musterstadt Gbf, Sakra",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "r007",
+  "datei": "r007.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ferner ist nicht die schlecht",
+  "bulle": "Ferner ist nicht die schlecht",
+  "antwort": "Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Ferner ist nicht die schlecht. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein",
+  "rufe": 0,
+  "ms": 6247,
+  "nachSprechen": 3635
+ },
+ {
+  "id": "a008",
+  "datei": "a008.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wo ist der der bunte",
+  "bulle": "Wo ist der der bunte",
+  "antwort": "W Wily 11:08 Am Montag, 28.12.2026 ist der Treffpunkt auf der Baustelle: Musterstadt Gbf. 07:00–15:00, Musterstadt Gbf, Sakra",
+  "rufe": 0,
+  "ms": 6142,
+  "nachSprechen": 3228
+ },
+ {
+  "id": "k008",
+  "datei": "k008.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wo ist der Treffpunkt?",
+   "Wann ist Treffpunkt?"
+  ],
+  "text": "Wo ist heute der treffpunkt",
+  "bulle": "Wo ist heute der treffpunkt",
+  "antwort": "W Wily 11:08 Ich habe dich nicht gut verstanden. Meinst du …? Wo ist der Treffpunkt? Wann ist Treffpunkt?",
+  "rufe": 0,
+  "ms": 6108,
+  "nachSprechen": 3043
+ },
+ {
+  "id": "w008",
+  "datei": "w008.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wo ist der Treffpunkt?",
+   "Wann ist Treffpunkt?"
+  ],
+  "text": "Wo ist der hohe die der treffpunkt",
+  "bulle": "Wo ist der hohe die der treffpunkt",
+  "antwort": "W Wily 11:08 Ich habe dich nicht gut verstanden. Meinst du …? Wo ist der Treffpunkt? Wann ist Treffpunkt?",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "b008",
+  "datei": "b008.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wo ist der Treffpunkt?",
+   "Nein, wie gehört: „Wo ist heute der Teufpunkt?“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 11:08 Ich habe dich nicht gut verstanden. Meinst du …? Wo ist der Treffpunkt? Nein, wie gehört: „Wo ist heute der Teufpunkt?“",
+  "rufe": 0,
+  "ms": 1464,
+  "nachSprechen": -1380
+ },
+ {
+  "id": "p008",
+  "datei": "p008.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wo ist der Treffpunkt?",
+   "Wo ist morgen der Treffpunkt?"
+  ],
+  "text": "Was ist heute 100 treffpunkt",
+  "bulle": "Was ist heute 100 treffpunkt",
+  "antwort": "W Wily 11:08 Ich habe dich nicht gut verstanden. Meinst du …? Wo ist der Treffpunkt? Wo ist morgen der Treffpunkt?",
+  "rufe": 0,
+  "ms": 6848,
+  "nachSprechen": 3539
+ },
+ {
+  "id": "q008",
+  "datei": "q008.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wo ist der Treffpunkt?",
+   "Wann ist Treffpunkt?"
+  ],
+  "text": "Wo ist heute der treffpunkt",
+  "bulle": "Wo ist heute der treffpunkt",
+  "antwort": "W Wily 11:08 Ich habe dich nicht gut verstanden. Meinst du …? Wo ist der Treffpunkt? Wann ist Treffpunkt?",
+  "rufe": 0,
+  "ms": 6480,
+  "nachSprechen": 3264
+ },
+ {
+  "id": "r008",
+  "datei": "r008.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wo ist der Treffpunkt?",
+   "Wann ist Treffpunkt?"
+  ],
+  "text": "Vor ist heute der trifft bunt",
+  "bulle": "Vor ist heute der trifft bunt",
+  "antwort": "W Wily 11:08 Ich habe dich nicht gut verstanden. Meinst du …? Wo ist der Treffpunkt? Wann ist Treffpunkt?",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "a009",
+  "datei": "a009.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wir machen jetzt bause",
+  "bulle": "Wir machen jetzt bause",
+  "antwort": "W Wily 11:09 Die Pause musst du nicht melden. Sie wird nach der Pausenregel abgezogen. Welche gilt, steht bei „Stunden“. Stunden öffnen",
+  "rufe": 0,
+  "ms": 2682,
+  "nachSprechen": 81
+ },
+ {
+  "id": "k009",
+  "datei": "k009.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich mache jetzt Pause",
+   "Wir sind auf der Baustelle"
+  ],
+  "text": "Wedemark",
+  "bulle": "Wedemark",
+  "antwort": "W Wily 11:09 Ich habe dich nicht gut verstanden. Meinst du …? Ich mache jetzt Pause Wir sind auf der Baustelle",
+  "rufe": 0,
+  "ms": 1575,
+  "nachSprechen": -1037
+ },
+ {
+  "id": "w009",
+  "datei": "w009.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mehr hingehst hallo sie",
+  "bulle": "Mehr hingehst hallo sie",
+  "antwort": "W Wily 11:09 Geht sofort aus der Gefahr, alle weg von dort. Sag es sofort der Sicherungsaufsicht vor Ort. Ist jemand in Gefahr oder verletzt: 112 anrufen. Wenn alle sicher sind: Problem melden Jemand ist verletzt",
+  "rufe": 0,
+  "ms": 5956,
+  "nachSprechen": 3622
+ },
+ {
+  "id": "b009",
+  "datei": "b009.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wir machen jetzt Pause.",
+  "bulle": "Wir machen jetzt Pause.",
+  "antwort": "W Wily 11:09 Die Pause musst du nicht melden. Sie wird nach der Pausenregel abgezogen. Welche gilt, steht bei „Stunden“. Stunden öffnen",
+  "rufe": 0,
+  "ms": 7061,
+  "nachSprechen": 4112
+ },
+ {
+  "id": "p009",
+  "datei": "p009.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich mache jetzt Pause",
+   "Ich fange jetzt an"
+  ],
+  "text": "Wir machen jetzt browser",
+  "bulle": "Wir machen jetzt browser",
+  "antwort": "W Wily 11:09 Ich habe dich nicht gut verstanden. Meinst du …? Ich mache jetzt Pause Ich fange jetzt an",
+  "rufe": 0,
+  "ms": 5922,
+  "nachSprechen": 3159
+ },
+ {
+  "id": "q009",
+  "datei": "q009.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wir machen jetzt Pause.",
+  "bulle": "Wir machen jetzt Pause.",
+  "antwort": "W Wily 11:09 Die Pause musst du nicht melden. Sie wird nach der Pausenregel abgezogen. Welche gilt, steht bei „Stunden“. Stunden öffnen",
+  "rufe": 0,
+  "ms": 7097,
+  "nachSprechen": 4345
+ },
+ {
+  "id": "r009",
+  "datei": "r009.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": null,
+  "text": "Firma hey nächste bau sie",
+  "bulle": "Firma hey nächste bau sie",
+  "antwort": "W Wily 11:09 Die Pause musst du nicht melden. Sie wird nach der Pausenregel abgezogen. Welche gilt, steht bei „Stunden“. Stunden öffnen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "a010",
+  "datei": "a010.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Seiner be e bause",
+  "bulle": "Seiner be e bause",
+  "antwort": "W Wily 11:09 Eine feste Uhrzeit für die Pause steht nicht im Plan. Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle.",
+  "rufe": 0,
+  "ms": 4390,
+  "nachSprechen": 1882
+ },
+ {
+  "id": "k010",
+  "datei": "k010.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Waren habe ich browser",
+  "bulle": "Waren habe ich browser",
+  "antwort": "W Wily 11:09 Eine feste Uhrzeit für die Pause steht nicht im Plan. Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "w010",
+  "datei": "w010.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wenn herr beach wo sie",
+  "bulle": "Wenn herr beach wo sie",
+  "antwort": "W Wily 11:10 Das habe ich nicht verstanden. Sag es bitte mit anderen Worten, oder tippe auf eine Frage. Wo arbeite ich morgen? Wie viele Stunden habe ich? Wann habe ich wieder frei?",
+  "rufe": 0,
+  "ms": 6132,
+  "nachSprechen": 3810
+ },
+ {
+  "id": "b010",
+  "datei": "b010.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wanna be a börse",
+  "bulle": "Wanna be a börse",
+  "antwort": "W Wily 11:10 Eine feste Uhrzeit für die Pause steht nicht im Plan. Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle.",
+  "rufe": 0,
+  "ms": 4392,
+  "nachSprechen": 1803
+ },
+ {
+  "id": "p010",
+  "datei": "p010.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wann hoppe ich pause",
+  "bulle": "Wann hoppe ich pause",
+  "antwort": "W Wily 11:10 Eine feste Uhrzeit für die Pause steht nicht im Plan. Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "q010",
+  "datei": "q010.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Was haben wir eingenommen?",
+   "Wir haben eine Panne"
+  ],
+  "text": "Waren rhabarber ich browser",
+  "bulle": "Waren rhabarber ich browser",
+  "antwort": "W Wily 11:10 Ich habe dich nicht gut verstanden. Meinst du …? Was haben wir eingenommen? Wir haben eine Panne",
+  "rufe": 0,
+  "ms": 6063,
+  "nachSprechen": 3393
+ },
+ {
+  "id": "r010",
+  "datei": "r010.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Für ein habe ich bau sie",
+  "bulle": "Für ein habe ich bau sie",
+  "antwort": "W Wily 11:10 Eine feste Uhrzeit für die Pause steht nicht im Plan. Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle.",
+  "rufe": 0,
+  "ms": 4418,
+  "nachSprechen": 1980
+ },
+ {
+  "id": "a011",
+  "datei": "a011.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": null,
+  "text": "Ob e v a bände",
+  "bulle": "Ob e v a bände",
+  "antwort": "W Wily 11:10 Eine feste Uhrzeit für die Pause steht nicht im Plan. Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "k011",
+  "datei": "k011.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Waren habe ich Feierabend",
+   "Wann habe ich heute Feierabend?"
+  ],
+  "text": "Waren habe ich feierabend",
+  "bulle": "Waren habe ich feierabend",
+  "antwort": "W Wily 11:10 Ich bin nicht sicher. Meinst du …? Waren habe ich Feierabend Wann habe ich heute Feierabend?",
+  "rufe": 0,
+  "ms": 5947,
+  "nachSprechen": 3242
+ },
+ {
+  "id": "w011",
+  "datei": "w011.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wenn herr b schwerer bin",
+  "bulle": "Wenn herr b schwerer bin",
+  "antwort": "Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Wenn herr b schwerer bin. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein",
+  "rufe": 0,
+  "ms": 6128,
+  "nachSprechen": 3864
+ },
+ {
+  "id": "b011",
+  "datei": "b011.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich habe Feierabend",
+   "Wann ist Treffpunkt?"
+  ],
+  "text": "Werden ob idee feierabend",
+  "bulle": "Werden ob idee feierabend",
+  "antwort": "W Wily 11:11 Ich habe dich nicht gut verstanden. Meinst du …? Ich habe Feierabend Wann ist Treffpunkt?",
+  "rufe": 0,
+  "ms": 5865,
+  "nachSprechen": 3299
+ },
+ {
+  "id": "p011",
+  "datei": "p011.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wann hab ich Feierabend?",
+   "Wann habe ich heute Feierabend?"
+  ],
+  "text": "Wann hab ich feierabend",
+  "bulle": "Wann hab ich feierabend",
+  "antwort": "W Wily 11:11 Ich bin nicht sicher. Meinst du …? Wann hab ich Feierabend? Wann habe ich heute Feierabend?",
+  "rufe": 0,
+  "ms": 5791,
+  "nachSprechen": 2993
+ },
+ {
+  "id": "q011",
+  "datei": "q011.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wann habe ich heute Feierabend?",
+   "Wann ist heute Feierabend?"
+  ],
+  "text": "Wann rapid feierabend",
+  "bulle": "Wann rapid feierabend",
+  "antwort": "W Wily 11:11 Ich bin nicht sicher. Meinst du …? Wann habe ich heute Feierabend? Wann ist heute Feierabend?",
+  "rufe": 0,
+  "ms": 5915,
+  "nachSprechen": 3129
+ },
+ {
+  "id": "r011",
+  "datei": "r011.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": [
+   "Wann habe ich heute Feierabend?",
+   "Wann ist heute Feierabend?"
+  ],
+  "text": "Für ein habe ich für ihrer bin",
+  "bulle": "Für ein habe ich für ihrer bin",
+  "antwort": "W Wily 11:11 Ich bin nicht sicher. Meinst du …? Wann habe ich heute Feierabend? Wann ist heute Feierabend?",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "a012",
+  "datei": "a012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer ist mein Chef heute?",
+   "Wer hat keinen vertrag?"
+  ],
+  "text": "Wo ist mein feiertage",
+  "bulle": "Wo ist mein feiertage",
+  "antwort": "W Wily 11:11 Ich habe dich nicht gut verstanden. Meinst du …? Wer ist mein Chef heute? Wer hat keinen vertrag?",
+  "rufe": 0,
+  "ms": 6245,
+  "nachSprechen": 3424
+ },
+ {
+  "id": "k012",
+  "datei": "k012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wo arbeite ich morgen?",
+   "Wann fange ich morgen an?"
+  ],
+  "text": "Wo ist mein Feldtag?",
+  "bulle": "Wo ist mein Feldtag?",
+  "antwort": "W Wily 11:11 Meinst du „Wo arbeite ich morgen?“ oder „Wann fange ich morgen an?“? Tippe an, was du meinst. Wo arbeite ich morgen? Wann fange ich morgen an?",
+  "rufe": 0,
+  "ms": 7439,
+  "nachSprechen": 4734
+ },
+ {
+  "id": "w012",
+  "datei": "w012.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": [
+   "Wo arbeite ich morgen?",
+   "Wann fange ich morgen an?"
+  ],
+  "text": "Wo ist der vertrag",
+  "bulle": "Wo ist der vertrag",
+  "antwort": "W Wily 11:11 Meinst du „Wo arbeite ich morgen?“ oder „Wann fange ich morgen an?“? Tippe an, was du meinst. Wo arbeite ich morgen? Wann fange ich morgen an?",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "b012",
+  "datei": "b012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer ist mein Chef heute?",
+   "Nein, wie gehört: „Wohl ist meine Fertorte.“"
+  ],
+  "text": "Würdest menge fährt dort",
+  "bulle": "Würdest menge fährt dort",
+  "antwort": "W Wily 11:12 Ich habe dich nicht gut verstanden. Meinst du …? Wer ist mein Chef heute? Nein, wie gehört: „Wohl ist meine Fertorte.“",
+  "rufe": 0,
+  "ms": 6282,
+  "nachSprechen": 3635
+ },
+ {
+  "id": "p012",
+  "datei": "p012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer hat keinen vertrag?",
+   "Was ist ein sakra?"
+  ],
+  "text": "Was ist mein vertrag",
+  "bulle": "Was ist mein vertrag",
+  "antwort": "W Wily 11:12 Ich habe dich nicht gut verstanden. Meinst du …? Wer hat keinen vertrag? Was ist ein sakra?",
+  "rufe": 0,
+  "ms": 6037,
+  "nachSprechen": 3460
+ },
+ {
+  "id": "q012",
+  "datei": "q012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer hat keinen vertrag?",
+   "Wo ist mein Lohn?"
+  ],
+  "text": "Wo ist mein völker",
+  "bulle": "Wo ist mein völker",
+  "antwort": "W Wily 11:12 Ich habe dich nicht gut verstanden. Meinst du …? Wer hat keinen vertrag? Wo ist mein Lohn?",
+  "rufe": 0,
+  "ms": 6062,
+  "nachSprechen": 3461
+ },
+ {
+  "id": "r012",
+  "datei": "r012.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer ist mein Chef heute?",
+   "Nein, wie gehört: „Wo ist mein Füttr?“"
+  ],
+  "text": "Vor ist mein vierter",
+  "bulle": "Vor ist mein vierter",
+  "antwort": "W Wily 11:12 Ich habe dich nicht gut verstanden. Meinst du …? Wer ist mein Chef heute? Nein, wie gehört: „Wo ist mein Füttr?“",
+  "rufe": 0,
+  "ms": 6025,
+  "nachSprechen": 3598
+ },
+ {
+  "id": "a013",
+  "datei": "a013.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Vielen Dank.",
+  "bulle": "Vielen Dank.",
+  "antwort": "W Wily 11:12 Gern.",
+  "rufe": 0,
+  "ms": 7705,
+  "nachSprechen": 4802
+ },
+ {
+  "id": "k013",
+  "datei": "k013.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wie lange muss ich heute arbeiten?",
+  "bulle": "Wie lange muss ich heute arbeiten?",
+  "antwort": "W Wily 11:12 Heute hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Musterstadt Gbf, Sakra",
+  "rufe": 0,
+  "ms": 8173,
+  "nachSprechen": 4771
+ },
+ {
+  "id": "w013",
+  "datei": "w013.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Viele nie muss sie studienbeginn",
+  "bulle": "Viele nie muss sie studienbeginn",
+  "antwort": "W Wily 11:13 Dazu habe ich in der App nichts gefunden. Sag es mir mit anderen Worten, oder nenn den Namen und den Tag dazu. Verfeinern Was muss ich heute tun? Was kannst du alles? Im Internet suchen",
+  "rufe": 0,
+  "ms": 6494,
+  "nachSprechen": 3533
+ },
+ {
+  "id": "b013",
+  "datei": "b013.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wie lange muss ich ute arbeiten",
+  "bulle": "Wie lange muss ich ute arbeiten",
+  "antwort": "W Wily 11:13 Heute hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Musterstadt Gbf, Sakra",
+  "rufe": 0,
+  "ms": 7082,
+  "nachSprechen": 3471
+ },
+ {
+  "id": "p013",
+  "datei": "p013.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Welche ln muss ich heute prüfen?",
+   "Was muss ich heute machen?"
+  ],
+  "text": "Wie lange muss ich heute arbeiten",
+  "bulle": "Wie lange muss ich heute arbeiten",
+  "antwort": "W Wily 11:13 Ich habe dich nicht gut verstanden. Meinst du …? Welche ln muss ich heute prüfen? Was muss ich heute machen?",
+  "rufe": 0,
+  "ms": 7366,
+  "nachSprechen": 3686
+ },
+ {
+  "id": "q013",
+  "datei": "q013.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Und muss ich im Mai arbeiten",
+   "Was muss ich heute machen?"
+  ],
+  "text": "Wie lange muss ich heute arbeiten",
+  "bulle": "Wie lange muss ich heute arbeiten",
+  "antwort": "W Wily 11:13 Ich habe dich nicht gut verstanden. Meinst du …? Und muss ich im Mai arbeiten Was muss ich heute machen?",
+  "rufe": 0,
+  "ms": 7054,
+  "nachSprechen": 3559
+ },
+ {
+  "id": "r013",
+  "datei": "r013.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Viele nemos ich heute erbeten",
+   "Wann muss ich heute abend hin?"
+  ],
+  "text": "Viele nemos ich heute erbeten",
+  "bulle": "Viele nemos ich heute erbeten",
+  "antwort": "W Wily 11:13 Ich bin nicht sicher. Meinst du …? Viele nemos ich heute erbeten Wann muss ich heute abend hin?",
+  "rufe": 0,
+  "ms": 5648,
+  "nachSprechen": 2571
+ },
+ {
+  "id": "a014",
+  "datei": "a014.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wann kommt mein Geld?",
+   "Nein, wie gehört: „Wann kige immer in Geld?“"
+  ],
+  "text": "Sein kriege immerhin gelte",
+  "bulle": "Sein kriege immerhin gelte",
+  "antwort": "W Wily 11:13 Ich habe dich nicht gut verstanden. Meinst du …? Wann kommt mein Geld? Nein, wie gehört: „Wann kige immer in Geld?“",
+  "rufe": 0,
+  "ms": 6186,
+  "nachSprechen": 3330
+ },
+ {
+  "id": "k014",
+  "datei": "k014.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wann kriege ich mein Geld?",
+   "Schreib der Disposition: Bank, die ich mein Geld"
+  ],
+  "text": "Bank, die ich mein Geld.",
+  "bulle": "Bank, die ich mein Geld.",
+  "antwort": "W Wily 11:13 Meinst du „Wann kriege ich mein Geld?“ oder „Schreib der Disposition: Bank, die ich mein Geld“? Tippe an, was du meinst. Wann kriege ich mein Geld? Schreib der Disposition: Bank, die ich mein Geld",
+  "rufe": 0,
+  "ms": 7140,
+  "nachSprechen": 4504
+ },
+ {
+  "id": "w014",
+  "datei": "w014.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Fand geh geh ich bin gilt",
+  "bulle": "Fand geh geh ich bin gilt",
+  "antwort": "W Wily 11:14 Wann dein Geld kommt, steht nicht in der App. Deine Lohnabrechnung ist noch nicht da. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen",
+  "rufe": 0,
+  "ms": 6273,
+  "nachSprechen": 3684
+ },
+ {
+  "id": "b014",
+  "datei": "b014.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wenn kinder ihn mein geld",
+  "bulle": "Wenn kinder ihn mein geld",
+  "antwort": "W Wily 11:14 Wann dein Geld kommt, steht nicht in der App. Deine Lohnabrechnung ist noch nicht da. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "p014",
+  "datei": "p014.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wann bekomme ich mein Geld?",
+   "Wann kommt mein Geld?"
+  ],
+  "text": "Wann pike ich meine welt",
+  "bulle": "Wann pike ich meine welt",
+  "antwort": "W Wily 11:14 Ich habe dich nicht gut verstanden. Meinst du …? Wann bekomme ich mein Geld? Wann kommt mein Geld?",
+  "rufe": 0,
+  "ms": 5801,
+  "nachSprechen": 2933
+ },
+ {
+  "id": "q014",
+  "datei": "q014.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wann kriege ich mein Geld?",
+  "bulle": "Wann kriege ich mein Geld?",
+  "antwort": "W Wily 11:14 Wann dein Geld kommt, steht nicht in der App. Deine Lohnabrechnung ist noch nicht da. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen",
+  "rufe": 0,
+  "ms": 7467,
+  "nachSprechen": 4541
+ },
+ {
+  "id": "r014",
+  "datei": "r014.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wann kommt mein Geld?",
+   "Nein, wie gehört: „von Krieg ist mein Kild.“"
+  ],
+  "text": "Von geregelt men gilt",
+  "bulle": "Von geregelt men gilt",
+  "antwort": "W Wily 11:14 Ich habe dich nicht gut verstanden. Meinst du …? Wann kommt mein Geld? Nein, wie gehört: „von Krieg ist mein Kild.“",
+  "rufe": 0,
+  "ms": 6232,
+  "nachSprechen": 3562
+ },
+ {
+  "id": "a015",
+  "datei": "a015.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mit wem arbeite i am dienstag",
+  "bulle": "Mit wem arbeite i am dienstag",
+  "antwort": "W Wily 11:14 Am Dienstag, 29.12.2026 arbeitest du mit Alba Testmann, Bruno Probst-Probe. 07:00–15:00, Musterstadt Gbf, Sakra Alba Testmann: Sicherungsposten Bruno Probst-Probe: Sicherungsposten",
+  "rufe": 0,
+  "ms": 5708,
+  "nachSprechen": 1830
+ },
+ {
+  "id": "k015",
+  "datei": "k015.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mit wem arbeite ich am dienstag",
+  "bulle": "Mit wem arbeite ich am dienstag",
+  "antwort": "W Wily 11:14 Am Dienstag, 29.12.2026 arbeitest du mit Alba Testmann, Bruno Probst-Probe. 07:00–15:00, Musterstadt Gbf, Sakra Alba Testmann: Sicherungsposten Bruno Probst-Probe: Sicherungsposten",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "w015",
+  "datei": "w015.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mit der vielmehr belgischem dies der",
+  "bulle": "Mit der vielmehr belgischem dies der",
+  "antwort": "Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Mit der vielmehr belgischem dies der. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein",
+  "rufe": 0,
+  "ms": 7542,
+  "nachSprechen": 4872
+ },
+ {
+  "id": "b015",
+  "datei": "b015.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mit wem arbeite ihn am Dienstag.",
+  "bulle": "Mit wem arbeite ihn am Dienstag.",
+  "antwort": "W Wily 11:15 Am Dienstag, 29.12.2026 arbeitest du mit Alba Testmann, Bruno Probst-Probe. 07:00–15:00, Musterstadt Gbf, Sakra Alba Testmann: Sicherungsposten Bruno Probst-Probe: Sicherungsposten",
+  "rufe": 0,
+  "ms": 8324,
+  "nachSprechen": 4400
+ },
+ {
+  "id": "p015",
+  "datei": "p015.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Mit wem arbeite ich Dienstag?",
+   "Miete beim arbeiter ich habe Dienstag"
+  ],
+  "text": "Miete beim arbeiter ich habe dienstag",
+  "bulle": "Miete beim arbeiter ich habe dienstag",
+  "antwort": "W Wily 11:15 Ich bin nicht sicher. Meinst du …? Mit wem arbeite ich Dienstag? Miete beim arbeiter ich habe Dienstag",
+  "rufe": 0,
+  "ms": 6943,
+  "nachSprechen": 3634
+ },
+ {
+  "id": "q015",
+  "datei": "q015.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Mit wem arbeit der ich am dienstag",
+  "bulle": "Mit wem arbeit der ich am dienstag",
+  "antwort": "W Wily 11:15 Am Dienstag, 29.12.2026 arbeitest du mit Alba Testmann, Bruno Probst-Probe. 07:00–15:00, Musterstadt Gbf, Sakra Alba Testmann: Sicherungsposten Bruno Probst-Probe: Sicherungsposten",
+  "rufe": 0,
+  "ms": 5172,
+  "nachSprechen": 1875
+ },
+ {
+  "id": "r015",
+  "datei": "r015.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Mit wem arbeite ich am Dienstag?",
+   "Nein, wie gehört: „Mit fee mörder bei den dienste?“"
+  ],
+  "text": "Mit fee mörder bei den dienste",
+  "bulle": "Mit fee mörder bei den dienste",
+  "antwort": "W Wily 11:15 Ich bin nicht sicher. Meinst du …? Mit wem arbeite ich am Dienstag? Nein, wie gehört: „Mit fee mörder bei den dienste?“",
+  "rufe": 0,
+  "ms": 6798,
+  "nachSprechen": 3373
+ },
+ {
+  "id": "a016",
+  "datei": "a016.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Werden fahren wir morgen los",
+  "bulle": "Werden fahren wir morgen los",
+  "antwort": "W Wily 11:15 Morgen hast du keine Schicht im Plan.",
+  "rufe": 0,
+  "ms": 4651,
+  "nachSprechen": 1841
+ },
+ {
+  "id": "k016",
+  "datei": "k016.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wir fordern wir maulbeeren los",
+  "bulle": "Wir fordern wir maulbeeren los",
+  "antwort": "W Wily 11:15 Morgen hast du keine Schicht im Plan.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "w016",
+  "datei": "w016.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Dann fahren wir morgen los",
+  "bulle": "Dann fahren wir morgen los",
+  "antwort": "W Wily 11:15 Morgen hast du keine Schicht im Plan.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "b016",
+  "datei": "b016.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wann von viren morgen los",
+  "bulle": "Wann von viren morgen los",
+  "antwort": "W Wily 11:16 Morgen hast du keine Schicht im Plan.",
+  "rufe": 0,
+  "ms": 4859,
+  "nachSprechen": 1864
+ },
+ {
+  "id": "p016",
+  "datei": "p016.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wann fordern wir morgen leis",
+  "bulle": "Wann fordern wir morgen leis",
+  "antwort": "W Wily 11:16 Morgen hast du keine Schicht im Plan.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "q016",
+  "datei": "q016.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Waren fördern wir morgen los",
+  "bulle": "Waren fördern wir morgen los",
+  "antwort": "W Wily 11:16 Morgen hast du keine Schicht im Plan.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "r016",
+  "datei": "r016.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Fanfaren pheromone ging los",
+  "bulle": "Fanfaren pheromone ging los",
+  "antwort": "W Wily 11:16 Morgen hast du keine Schicht im Plan.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "a017",
+  "datei": "a017.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wer fehlte",
+  "bulle": "Wer fehlte",
+  "antwort": "W Wily 11:16 Wer fehlt, sieht nur das Büro. Wer mit dir eingeteilt ist, kann ich dir sagen. Verfeinern Wer ist mit mir eingeteilt?",
+  "rufe": 0,
+  "ms": 5801,
+  "nachSprechen": 3607
+ },
+ {
+  "id": "k017",
+  "datei": "k017.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer fehlt heute?",
+   "Wer fährt heute?"
+  ],
+  "text": "Will feld tote",
+  "bulle": "Will feld tote",
+  "antwort": "W Wily 11:16 Ich bin nicht sicher. Meinst du …? Wer fehlt heute? Wer fährt heute?",
+  "rufe": 0,
+  "ms": 5303,
+  "nachSprechen": 3004
+ },
+ {
+  "id": "w017",
+  "datei": "w017.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": [
+   "Wer fehlt heute?",
+   "Wer fährt heute?"
+  ],
+  "text": "4 viel der hohe hoyer",
+  "bulle": "4 viel der hohe hoyer",
+  "antwort": "W Wily 11:16 Ich bin nicht sicher. Meinst du …? Wer fehlt heute? Wer fährt heute?",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "b017",
+  "datei": "b017.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wer fehlt ute",
+  "bulle": "Wer fehlt ute",
+  "antwort": "W Wily 11:17 Wer fehlt, sieht nur das Büro. Wer mit dir eingeteilt ist, kann ich dir sagen. Verfeinern Wer ist mit mir eingeteilt?",
+  "rufe": 0,
+  "ms": 4130,
+  "nachSprechen": 1680
+ },
+ {
+  "id": "p017",
+  "datei": "p017.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer arbeitet heute?",
+   "Nein, wie gehört: „Vorfurt heute.“"
+  ],
+  "text": "Ware fordert heute u",
+  "bulle": "Ware fordert heute u",
+  "antwort": "W Wily 11:17 Ich habe dich nicht gut verstanden. Meinst du …? Wer arbeitet heute? Nein, wie gehört: „Vorfurt heute.“",
+  "rufe": 0,
+  "ms": 5737,
+  "nachSprechen": 3218
+ },
+ {
+  "id": "q017",
+  "datei": "q017.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wer fehlt heute?",
+   "Wer fährt heute?"
+  ],
+  "text": "Würde fell torte",
+  "bulle": "Würde fell torte",
+  "antwort": "W Wily 11:17 Ich bin nicht sicher. Meinst du …? Wer fehlt heute? Wer fährt heute?",
+  "rufe": 0,
+  "ms": 5356,
+  "nachSprechen": 2976
+ },
+ {
+  "id": "r017",
+  "datei": "r017.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Faire fehlte holt die",
+  "bulle": "Faire fehlte holt die",
+  "antwort": "W Wily 11:17 Heute ist keine Schicht für dich geplant.",
+  "rufe": 0,
+  "ms": 7122,
+  "nachSprechen": 4835
+ },
+ {
+  "id": "a018",
+  "datei": "a018.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Läuft ein Nachweis von mir ab?",
+   "Schreib der Disposition: Wo gebe ich den dein billig ab"
+  ],
+  "text": "Wo gebe ich den dein billig ab",
+  "bulle": "Wo gebe ich den dein billig ab",
+  "antwort": "W Wily 11:17 Meinst du „Läuft ein Nachweis von mir ab?“ oder „Schreib der Disposition: Wo gebe ich den dein billig ab“? Tippe an, was du meinst. Läuft ein Nachweis von mir ab? Schreib der Disposition: Wo gebe ich den dein billig ab",
+  "rufe": 0,
+  "ms": 8060,
+  "nachSprechen": 4914
+ },
+ {
+  "id": "k018",
+  "datei": "k018.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wo gebe ich den Tankbeleg hoch?",
+  "bulle": "Wo gebe ich den Tankbeleg hoch?",
+  "antwort": "W Wily 11:17 So geht es: Urlaub, Krankmeldung und Tankbeleg gehen von hier direkt an das Büro. 1. „Anträge & Belege“ findest du im Bereich Team. Ein Tipp öffnet die Auswahl. 2. Hier wählst du Urlaub, Krankmeldung oder Tankbeleg. Der Tankbeleg braucht ein Foto. Merke: Ein Antrag gilt erst, wenn er genehmigt ist. Die Antwort kommt im Chat.",
+  "rufe": 0,
+  "ms": 7822,
+  "nachSprechen": 4803
+ },
+ {
+  "id": "w018",
+  "datei": "w018.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Gucci b c din denn willi gibt",
+  "bulle": "Gucci b c din denn willi gibt",
+  "antwort": "W Wily 11:17 Dazu habe ich in der App nichts gefunden. Sag es mir mit anderen Worten, oder nenn den Namen und den Tag dazu. Verfeinern Was muss ich heute tun? Was kannst du alles? Im Internet suchen",
+  "rufe": 0,
+  "ms": 6788,
+  "nachSprechen": 3676
+ },
+ {
+  "id": "b018",
+  "datei": "b018.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Würde diebe ideen dann billig ab",
+  "bulle": "Würde diebe ideen dann billig ab",
+  "antwort": "Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Würde diebe ideen dann billig ab. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein",
+  "rufe": 0,
+  "ms": 7789,
+  "nachSprechen": 4701
+ },
+ {
+  "id": "p018",
+  "datei": "p018.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Weil gebärde ich denn dann ballack ab",
+  "bulle": "Weil gebärde ich denn dann ballack ab",
+  "antwort": "Tankbeleg senden Noch nicht gesendet. So geht es nicht. Bei dir ist kein Tankbeleg offen. Hast du ohne Anfrage getankt, geht das im Bereich Tank, mit Foto vom Beleg. Nein",
+  "rufe": 0,
+  "ms": 8193,
+  "nachSprechen": 4965
+ },
+ {
+  "id": "q018",
+  "datei": "q018.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wo b bei den dankbar lecker",
+  "bulle": "Wo b bei den dankbar lecker",
+  "antwort": "W Wily 11:18 Dazu habe ich in der App nichts gefunden. Sag es mir mit anderen Worten, oder nenn den Namen und den Tag dazu. Verfeinern Was muss ich heute tun? Was kannst du alles? Im Internet suchen",
+  "rufe": 0,
+  "ms": 6505,
+  "nachSprechen": 3463
+ },
+ {
+  "id": "r018",
+  "datei": "r018.wav",
+  "fehlt": "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.",
+  "knoepfe": null,
+  "text": "Vorgebliche den tinte billiger",
+  "bulle": "Vorgebliche den tinte billiger",
+  "antwort": "W Wily 11:18 Dazu habe ich in der App nichts gefunden. Sag es mir mit anderen Worten, oder nenn den Namen und den Tag dazu. Verfeinern Was muss ich heute tun? Was kannst du alles? Im Internet suchen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "a019",
+  "datei": "a019.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich habe Feierabend",
+   "Ich habe mich verletzt"
+  ],
+  "text": "Email verjubeln der",
+  "bulle": "Email verjubeln der",
+  "antwort": "W Wily 11:18 Ich habe dich nicht gut verstanden. Meinst du …? Ich habe Feierabend Ich habe mich verletzt",
+  "rufe": 0,
+  "ms": 7260,
+  "nachSprechen": 4717
+ },
+ {
+  "id": "k019",
+  "datei": "k019.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich habe Feierabend",
+   "Nein, wie gehört: „Ich mache fahirabend.“"
+  ],
+  "text": "Die schmor hervor jeder band",
+  "bulle": "Die schmor hervor jeder band",
+  "antwort": "W Wily 11:18 Ich habe dich nicht gut verstanden. Meinst du …? Ich habe Feierabend Nein, wie gehört: „Ich mache fahirabend.“",
+  "rufe": 0,
+  "ms": 6229,
+  "nachSprechen": 3524
+ },
+ {
+  "id": "w019",
+  "datei": "w019.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich habe Feierabend",
+   "Ich habe mich verletzt"
+  ],
+  "text": "Ich mache verlierer wind",
+  "bulle": "Ich mache verlierer wind",
+  "antwort": "W Wily 11:19 Ich habe dich nicht gut verstanden. Meinst du …? Ich habe Feierabend Ich habe mich verletzt",
+  "rufe": 0,
+  "ms": 5682,
+  "nachSprechen": 3232
+ },
+ {
+  "id": "b019",
+  "datei": "b019.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich habe Feierabend",
+   "Ich habe mich verletzt"
+  ],
+  "text": "Email feierabend",
+  "bulle": "Email feierabend",
+  "antwort": "W Wily 11:19 Ich habe dich nicht gut verstanden. Meinst du …? Ich habe Feierabend Ich habe mich verletzt",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "p019",
+  "datei": "p019.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich habe Feierabend",
+   "Ich habe mich verletzt"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 11:19 Ich habe dich nicht gut verstanden. Meinst du …? Ich habe Feierabend Ich habe mich verletzt",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "q019",
+  "datei": "q019.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich habe Feierabend",
+   "Ich habe mich verletzt"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 11:19 Ich habe dich nicht gut verstanden. Meinst du …? Ich habe Feierabend Ich habe mich verletzt",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "r019",
+  "datei": "r019.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich habe Feierabend",
+   "Ich möchte morgen frei haben"
+  ],
+  "text": "Ich mal hefe ihrer bin",
+  "bulle": "Ich mal hefe ihrer bin",
+  "antwort": "W Wily 11:19 Ich habe dich nicht gut verstanden. Meinst du …? Ich habe Feierabend Ich möchte morgen frei haben",
+  "rufe": 0,
+  "ms": 9338,
+  "nachSprechen": 6761
+ },
+ {
+  "id": "a020",
+  "datei": "a020.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ja, stimmt",
+   "Nein, noch einmal"
+  ],
+  "text": "Ich komme an Bernit Morgan.",
+  "bulle": "Ich komme an Bernit Morgan.",
+  "antwort": "W Wily 11:19 Ich habe gehört: „Ich komme an Bernit Morgan“ Stimmt das? Ja, stimmt Nein, noch einmal",
+  "rufe": 0,
+  "ms": 7912,
+  "nachSprechen": 4905
+ },
+ {
+  "id": "k020",
+  "datei": "k020.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich komme aber nicht morgen.",
+  "bulle": "Ich komme aber nicht morgen.",
+  "antwort": "W Wily 11:20 Verstanden, du kommst nicht. Bist du krank? Ja, krank melden Nein, nicht krank Team öffnen",
+  "rufe": 0,
+  "ms": 7821,
+  "nachSprechen": 4779
+ },
+ {
+  "id": "w020",
+  "datei": "w020.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich gummi er wäre nicht der morgen",
+  "bulle": "Ich gummi er wäre nicht der morgen",
+  "antwort": "Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Ich gummi er wäre nicht der morgen. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein",
+  "rufe": 0,
+  "ms": 6766,
+  "nachSprechen": 3573
+ },
+ {
+  "id": "b020",
+  "datei": "b020.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich komme, aber nicht morgen.",
+  "bulle": "Ich komme, aber nicht morgen.",
+  "antwort": "W Wily 11:20 Verstanden, du kommst nicht. Bist du krank? Ja, krank melden Nein, nicht krank Team öffnen",
+  "rufe": 0,
+  "ms": 8143,
+  "nachSprechen": 4660
+ },
+ {
+  "id": "p020",
+  "datei": "p020.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich komme aber nicht morgen.",
+  "bulle": "Ich komme aber nicht morgen.",
+  "antwort": "W Wily 11:20 Verstanden, du kommst nicht. Bist du krank? Ja, krank melden Nein, nicht krank Team öffnen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "q020",
+  "datei": "q020.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich komme aber nicht",
+  "bulle": "Ich komme aber nicht",
+  "antwort": "W Wily 11:20 Verstanden, du kommst nicht. Bist du krank? Ja, krank melden Nein, nicht krank Team öffnen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "r020",
+  "datei": "r020.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wie schon gummi herberge nicht morphin",
+  "bulle": "Wie schon gummi herberge nicht morphin",
+  "antwort": "W Wily 11:21 Verstanden, du kommst heute nicht. Bist du krank? Ja, krank melden Nein, nicht krank Team öffnen",
+  "rufe": 0,
+  "ms": 5563,
+  "nachSprechen": 2428
+ },
+ {
+  "id": "a021",
+  "datei": "a021.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wein ist meine nächste schule",
+  "bulle": "Wein ist meine nächste schule",
+  "antwort": "W Wily 11:21 Für dich ist keine kommende Schulung eingetragen. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen",
+  "rufe": 0,
+  "ms": 5122,
+  "nachSprechen": 1790
+ },
+ {
+  "id": "k021",
+  "datei": "k021.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Vorn ist meine nächste schülern",
+  "bulle": "Vorn ist meine nächste schülern",
+  "antwort": "W Wily 11:21 Für dich ist keine kommende Schulung eingetragen. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "w021",
+  "datei": "w021.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wann ist meine nächste schulung?",
+   "Wann ist meine nächste Schicht?"
+  ],
+  "text": "Wann ist der meine nicht die schule",
+  "bulle": "Wann ist der meine nicht die schule",
+  "antwort": "W Wily 11:21 Ich bin nicht sicher. Meinst du …? Wann ist meine nächste schulung? Wann ist meine nächste Schicht?",
+  "rufe": 0,
+  "ms": 6525,
+  "nachSprechen": 3367
+ },
+ {
+  "id": "b021",
+  "datei": "b021.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Wann ist meine nächste Schicht?",
+   "Wann ist meine nächste schulung?"
+  ],
+  "text": "Wann dies der mängelliste schule",
+  "bulle": "Wann dies der mängelliste schule",
+  "antwort": "W Wily 11:21 Ich bin nicht sicher. Meinst du …? Wann ist meine nächste Schicht? Wann ist meine nächste schulung?",
+  "rufe": 0,
+  "ms": 6223,
+  "nachSprechen": 3077
+ },
+ {
+  "id": "p021",
+  "datei": "p021.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Wann ist meine nester schulung",
+  "bulle": "Wann ist meine nester schulung",
+  "antwort": "W Wily 11:21 Für dich ist keine kommende Schulung eingetragen. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen",
+  "rufe": 0,
+  "ms": 4876,
+  "nachSprechen": 1741
+ },
+ {
+  "id": "q021",
+  "datei": "q021.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Waren ist meiner nester schulung",
+  "bulle": "Waren ist meiner nester schulung",
+  "antwort": "W Wily 11:21 Für dich ist keine kommende Schulung eingetragen. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "r021",
+  "datei": "r021.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ferner ist medizinisch die schulen",
+  "bulle": "Ferner ist medizinisch die schulen",
+  "antwort": "Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Ferner ist medizinisch die schulen. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein",
+  "rufe": 0,
+  "ms": 6251,
+  "nachSprechen": 3360
+ },
+ {
+  "id": "a022",
+  "datei": "a022.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich komme niete",
+  "bulle": "Ich komme niete",
+  "antwort": "Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Ferner ist medizinisch die schulen. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "k022",
+  "datei": "k022.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 11:22 Verstanden, du kommst heute nicht. Bist du krank? Ja, krank melden Nein, nicht krank Team öffnen",
+  "rufe": 0,
+  "ms": 1008,
+  "nachSprechen": -1163
+ },
+ {
+  "id": "w022",
+  "datei": "w022.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich komme heute nicht",
+   "Nein, wie gehört: „Ich komme nicht.“"
+  ],
+  "text": "Wie gummis",
+  "bulle": "Wie gummis",
+  "antwort": "W Wily 11:22 Ich habe dich nicht gut verstanden. Meinst du …? Ich komme heute nicht Nein, wie gehört: „Ich komme nicht.“",
+  "rufe": 0,
+  "ms": 7080,
+  "nachSprechen": 4932
+ },
+ {
+  "id": "b022",
+  "datei": "b022.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich komme heute nicht",
+   "Ich komme zur Schicht"
+  ],
+  "text": "Ich komme nicht",
+  "bulle": "Ich komme nicht",
+  "antwort": "W Wily 11:22 Ich habe dich nicht gut verstanden. Meinst du …? Ich komme heute nicht Ich komme zur Schicht",
+  "rufe": 0,
+  "ms": 5334,
+  "nachSprechen": 3221
+ },
+ {
+  "id": "p022",
+  "datei": "p022.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich komme nicht.",
+  "bulle": "Ich komme nicht.",
+  "antwort": "W Wily 11:22 Verstanden, du kommst heute nicht. Bist du krank? Ja, krank melden Nein, nicht krank Team öffnen",
+  "rufe": 0,
+  "ms": 6396,
+  "nachSprechen": 4295
+ },
+ {
+  "id": "q022",
+  "datei": "q022.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich komme nicht.",
+  "bulle": "Ich komme nicht.",
+  "antwort": "W Wily 11:22 Verstanden, du kommst heute nicht. Bist du krank? Ja, krank melden Nein, nicht krank Team öffnen",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "r022",
+  "datei": "r022.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich komme heute nicht",
+   "Ich komme zur Schicht"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 11:22 Ich habe dich nicht gut verstanden. Meinst du …? Ich komme heute nicht Ich komme zur Schicht",
+  "rufe": 0,
+  "ms": 1439,
+  "nachSprechen": -453
+ },
+ {
+  "id": "a023",
+  "datei": "a023.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin vor Ort.",
+  "bulle": "Ich bin vor Ort.",
+  "antwort": "Vor Ort melden Noch nicht gesendet. So geht es nicht. Heute hast du keine Schicht. Es gibt nichts zu melden. Nein",
+  "rufe": 0,
+  "ms": 7279,
+  "nachSprechen": 4852
+ },
+ {
+  "id": "k023",
+  "datei": "k023.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin vor Ort.",
+  "bulle": "Ich bin vor Ort.",
+  "antwort": "Vor Ort melden Noch nicht gesendet. So geht es nicht. Heute hast du keine Schicht. Es gibt nichts zu melden. Nein",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "w023",
+  "datei": "w023.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin foto",
+  "bulle": "Ich bin foto",
+  "antwort": "Feierabend melden Noch nicht gesendet. So geht es nicht. Heute hast du keine Schicht. Es gibt nichts zu melden. Nein",
+  "rufe": 0,
+  "ms": 5887,
+  "nachSprechen": 3635
+ },
+ {
+  "id": "b023",
+  "datei": "b023.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin vor Ort.",
+  "bulle": "Ich bin vor Ort.",
+  "antwort": "Vor Ort melden Noch nicht gesendet. So geht es nicht. Heute hast du keine Schicht. Es gibt nichts zu melden. Nein",
+  "rufe": 0,
+  "ms": 7277,
+  "nachSprechen": 4804
+ },
+ {
+  "id": "p023",
+  "datei": "p023.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin vor Ort.",
+  "bulle": "Ich bin vor Ort.",
+  "antwort": "Vor Ort melden Noch nicht gesendet. So geht es nicht. Heute hast du keine Schicht. Es gibt nichts zu melden. Nein",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "q023",
+  "datei": "q023.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin vor Ort.",
+  "bulle": "Ich bin vor Ort.",
+  "antwort": "Vor Ort melden Noch nicht gesendet. So geht es nicht. Heute hast du keine Schicht. Es gibt nichts zu melden. Nein",
+  "rufe": 0,
+  "ms": 6964,
+  "nachSprechen": 4642
+ },
+ {
+  "id": "r023",
+  "datei": "r023.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "Ich bin vor ort",
+  "bulle": "Ich bin vor ort",
+  "antwort": "Feierabend melden Noch nicht gesendet. So geht es nicht. Heute hast du keine Schicht. Es gibt nichts zu melden. Nein",
+  "rufe": 0,
+  "ms": 5859,
+  "nachSprechen": 3758
+ }
+]

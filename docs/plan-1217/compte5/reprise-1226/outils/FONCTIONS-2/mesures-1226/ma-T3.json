@@ -1,0 +1,122 @@
+[
+ {
+  "id": "00",
+  "text": "Mit wem fahre ich heute",
+  "antwort": "W Wily 10:20 Verstanden Zeit: 26.12.2026 Heute bist du in keiner bestätigten Fahrgemeinschaft. Quelle: Meine Fahrgemeinschaft, gelesen 26.12.2026, 10:20 Uhr War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät."
+ },
+ {
+  "id": "01",
+  "text": "Ich brauche eine neue Weste",
+  "antwort": "Anliegen senden Entwurf — wartet auf dein Ja Antrag Sonstiges Dein Anliegen Ich brauche eine neue Weste. Kommt an Verwaltung, Geschäftsführung & Einsatzleitung Das passiert nach deinem Ja: Dein Anliegen senden; die Antwort steht unter Anträge Ja, ausführen Nein"
+ },
+ {
+  "id": "02",
+  "text": "Muss ich am Samstag arbeiten",
+  "antwort": "W Wily 10:20 Verstanden Zeit: 26.12.2026 Heute hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. Fakten 07:00–15:00, Musterstadt Gbf, Sakra Quelle: Mein Wochenplan, gelesen 26.12.2026, 10:20 Uhr Warum? Anderer Tag Nächsten Samstag, 02.01. War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät."
+ },
+ {
+  "id": "03",
+  "text": "Wann läuft mein Führerschein ab",
+  "antwort": "W Wily 10:20 Führerschein: gültig bis 13.06.2029."
+ },
+ {
+  "id": "04",
+  "text": "Ich möchte Urlaub im November",
+  "antwort": "Urlaub beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Urlaub Zeitraum fehlt Von wann bis wann? 01.11. bis 05.11. 08.11. bis 12.11. 15.11. bis 19.11. 22.11. bis 26.11. Nein"
+ },
+ {
+  "id": "05",
+  "text": "Wer ist am Dienstag mit mir im Team",
+  "antwort": "W Wily 10:20 Am Dienstag, 29.12.2026 arbeitest du mit Alba Testmann, Bruno Probst-Probe. 07:00–15:00, Musterstadt Gbf, Sakra Alba Testmann: Sicherungsposten Bruno Probst-Probe: Sicherungsposten"
+ },
+ {
+  "id": "06",
+  "text": "Ich bin krank bis Montag",
+  "antwort": "Krank melden Noch nicht gesendet. Drück auf „Ja“. Antrag Krankmeldung Zeitraum 26.12.2026 bis 28.12.2026 Deine Schichten in dieser Zeit 28.12.2026 · 07:00–15:00 · Musterstadt Gbf Die Krankmeldung vom Arzt reichst du unter Anträge nach. Nach deinem „Ja“: Die Krankmeldung senden; das Büro bekommt sofort Bescheid Ja Nein"
+ },
+ {
+  "id": "07",
+  "text": "Wann ist meine nächste Schicht",
+  "antwort": "W Wily 10:20 Deine nächste Schicht ist am Montag, 28.12.2026, 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Dienstag, 29.12.2026: 07:00–15:00, Musterstadt Gbf, Sakra Mittwoch, 30.12.2026: 07:00–15:00, Musterstadt Gbf, Sakra"
+ },
+ {
+  "id": "08",
+  "text": "Wo ist heute der Treffpunkt",
+  "antwort": "W Wily 10:20 Heute hast du keine Schicht, also auch keinen Treffpunkt."
+ },
+ {
+  "id": "09",
+  "text": "Wir machen jetzt Pause",
+  "antwort": "W Wily 10:20 Die Pause musst du nicht melden. Sie wird nach der Pausenregel abgezogen. Welche gilt, steht bei „Stunden“. Stunden öffnen"
+ },
+ {
+  "id": "10",
+  "text": "Wann habe ich Pause",
+  "antwort": "W Wily 10:20 Eine feste Uhrzeit für die Pause steht nicht im Plan. Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle."
+ },
+ {
+  "id": "11",
+  "text": "Wann hab ich Feierabend",
+  "antwort": "W Wily 10:20 Heute hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Musterstadt Gbf, Sakra"
+ },
+ {
+  "id": "12",
+  "text": "Wo ist mein Vertrag",
+  "antwort": "W Wily 10:20 Deinen Vertrag hat das Büro. In der App steht er nicht. Soll ich das Büro fragen? Ja, Büro fragen"
+ },
+ {
+  "id": "13",
+  "text": "Wie lange muss ich heute arbeiten",
+  "antwort": "W Wily 10:20 Heute hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Musterstadt Gbf, Sakra"
+ },
+ {
+  "id": "14",
+  "text": "Wann kriege ich mein Geld",
+  "antwort": "W Wily 10:20 Wann dein Geld kommt, steht nicht in der App. Deine Lohnabrechnung ist noch nicht da. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen"
+ },
+ {
+  "id": "15",
+  "text": "Mit wem arbeite ich am Dienstag",
+  "antwort": "W Wily 10:20 Am Dienstag, 29.12.2026 arbeitest du mit Alba Testmann, Bruno Probst-Probe. 07:00–15:00, Musterstadt Gbf, Sakra Alba Testmann: Sicherungsposten Bruno Probst-Probe: Sicherungsposten"
+ },
+ {
+  "id": "16",
+  "text": "Wann fahren wir morgen los",
+  "antwort": "W Wily 10:20 Morgen hast du keine Schicht im Plan."
+ },
+ {
+  "id": "17",
+  "text": "Wer fehlt heute",
+  "antwort": "W Wily 10:20 Wer fehlt, sieht nur das Büro. Wer mit dir eingeteilt ist, kann ich dir sagen. Verfeinern Wer ist mit mir eingeteilt?"
+ },
+ {
+  "id": "18",
+  "text": "Wo gebe ich den Tankbeleg ab",
+  "antwort": "W Wily 10:20 So geht es: Urlaub, Krankmeldung und Tankbeleg gehen von hier direkt an das Büro. 1. „Anträge & Belege“ findest du im Bereich Team. Ein Tipp öffnet die Auswahl. 2. Hier wählst du Urlaub, Krankmeldung oder Tankbeleg. Der Tankbeleg braucht ein Foto. Merke: Ein Antrag gilt erst, wenn er genehmigt ist. Die Antwort kommt im Chat."
+ },
+ {
+  "id": "19",
+  "text": "Ich mache Feierabend",
+  "antwort": "Feierabend melden Noch nicht gesendet. So geht es nicht. Heute hast du keine Schicht. Es gibt nichts zu melden. Nein"
+ },
+ {
+  "id": "20",
+  "text": "Ich komme, aber nicht morgen",
+  "antwort": "Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Ich komme, aber nicht morgen. Eine gesendete Nachricht lässt sich nicht zurückholen. Nach deinem „Ja“: Die Nachricht im Chat an das Büro senden Ja Nein"
+ },
+ {
+  "id": "21",
+  "text": "Wann ist meine nächste Schulung",
+  "antwort": "W Wily 10:21 Für dich ist keine kommende Schulung eingetragen. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen"
+ },
+ {
+  "id": "22",
+  "text": "Ich komme nicht",
+  "antwort": "W Wily 10:21 Verstanden, du kommst heute nicht. Bist du krank? Ja, krank melden Nein, nicht krank Team öffnen"
+ },
+ {
+  "id": "23",
+  "text": "Ich bin vor Ort",
+  "antwort": "Vor Ort melden Noch nicht gesendet. So geht es nicht. Heute hast du keine Schicht. Es gibt nichts zu melden. Nein"
+ }
+]
