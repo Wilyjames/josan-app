@@ -5,6 +5,7 @@
 // ============================================================
 import { funktionKlar } from "./abdeckungBefund1214.js";
 import { ohneFunktionSatz, pruefSatz } from "../../../lib/verfuegbarkeit/mangel1226.js";
+export { ohneFunktionSatz as ohneFunktionText } from "../../../lib/verfuegbarkeit/mangel1226.js";   // so heißt es im Blatt « Wer ist da? » (A4)
 
 const L = (x) => (Array.isArray(x) ? x : []), TAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], kw = (w) => `KW ${String(w.kw).padStart(2, "0")}`;
 const tagText = (iso) => `${TAG[new Date(`${iso}T12:00:00Z`).getUTCDay()]} ${iso.slice(8)}.${iso.slice(5, 7)}.`;
@@ -24,7 +25,7 @@ export function mitMangel(befund, { abdeckung = null, oeffnen = null } = {}) {
   const zeilen = L(befund.zeilen).map((z) => {
     const w = je.get(z.key); if (!w) return z; const m = w.mangel, p = pruefSatz(m);
     if (!m.gesagt) return p ? { ...z, ...(z.knoepfe ? { knoepfe: { ...z.knoepfe, nach: [z.knoepfe.nach, `· ${p}`].filter(Boolean).join(" ") } } : { grund: [z.grund, p].filter(Boolean).join(" · ") }) } : z;
-    const title = los(w) ? `Öffnet ${kw(w)} im Plan` : "Auf diesem Schirm nicht verfügbar.", { knoepfe: _k, ...rest } = z;
+    const title = los(w) ? `Öffnet ${kw(w)} im Plan` : "Auf diesem Schirm nicht verfügbar.", rest = { ...z }; delete rest.knoepfe;
     return { ...rest, wer: `Bedarf ${m.bedarf}`, was: `verfügbar ${m.verfuegbar}`, ton: m.fehlen ? "rot" : p ? "orange" : "ok", grund: m.fehlen ? "" : ["niemand fehlt", p].filter(Boolean).join(" · "),
       ...(m.fehlen ? { knoepfe: { vor: `${m.fehlen === 1 ? "Es fehlt" : "Es fehlen"} ${m.fehlen}:`, nach: [ohneFunktionSatz(m), p].filter(Boolean).map((t) => `· ${t}`).join(" "), liste: m.funktionen.filter((f) => f.fehlen > 0).map((f) => ({ text: `${f.fehlen} × ${funktionKlar({ code: f.code, funktion: f.kurz })}`, title, los: los(w), anker: "zwilling.plan-abdeckung-funktion" })) } } : {}),
       warum: [...(m.fehlen ? [zuerstText(m), nochText(m)] : []), "Gezählt wird je Tag und Funktion, jede Person einmal am Tag. Wer nicht da ist, zählt nicht, auch wenn er im Plan steht.",
