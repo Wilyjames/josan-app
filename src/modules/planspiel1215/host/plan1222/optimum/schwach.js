@@ -4,7 +4,7 @@
 //  des heures sont perdues. Ce que le plan ne tient déjà pas aujourd'hui n'est pas compté : ce n'est pas la faute de ce point.
 //
 //  schwachstellen(welt, { jetzt, bis, max = 400, …opt de P1 }) → ERGEBNIS
-//  schwachstellenLauf(welt, opt)  → générateur : rend { fertig, von } après chaque point (l'écran peut respirer), puis ERGEBNIS
+//  schwachstellenLauf(welt, opt)  → générateur : rend { fertig, von, punkte (jusqu’ici) } après chaque point (l'écran peut respirer), puis ERGEBNIS
 //  ERGEBNIS = { schreibt: false, geprueft, vollstaendig (false : `max` atteint ou une recherche interrompue), nichtGelesen,
 //    punkte: [{ art: "person"|"fahrzeug"|"haus", id, schichten, minutenBetroffen, minutenVerloren, minutenBedingt, einzelpunkt, knapp,
 //               baustellen: [nom], engagementIds, funktionen, grund, text }],     les fragiles seulement, la perte la plus lourde d'abord
@@ -66,7 +66,7 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
           grund: g[0] || null, text: `${WORT[x.art]}, ${verloren ? `gehen ${stundenText(verloren)} in ${n} ${n === 1 ? "Schicht" : "Schichten"} verloren` : `${n === 1 ? "ist 1 Schicht" : `sind ${n} Schichten`} nur mit offener Bestätigung zu halten`}.` });
       }
     }
-    yield { fertig, von };
+    yield { fertig, von, punkte };
   }
   // chaque chantier : ses heures à lui (la pire panne), pas la perte entière d'une personne qui manque aussi ailleurs
   const ortVon = new Map(punkte.map((p, i) => [p, jeOrt[i]]));
