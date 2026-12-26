@@ -87,3 +87,22 @@ MANQUE : la pose et la relecture en production ; rien d'autre. « bett » est r�
 ### Wily, « Réponses justes contre l'écran du module » · part de Z1, 25.12.
 **FINI au code, MANQUE la pose** (ea111f6e7df est dans le 51 ; suite ee7179c4464). 63 questions posées à la Geschäftsführung dans l'app montée, 1440, données inventées : QM, Audit, Arbeitsunfall, Leitwerk, Stammdaten, Dokumente, Schulungen, Fuhrpark, Material, Projekte, Bestätigungen, Rechnungen (A5 a fait Fahrt, Unterkunft, Kraftstoff, Lohn, Plan, LN). Douze réponses fausses corrigées et couvertes par des essais. Nombres comparés à l'écran : Tagesberichte 216, LN 5, jours non couverts, Dokumente abgelaufen 2.
 **Corrigé ensuite (527084868aa)** : Stammdaten qui manquent, Schreibrechte pour un domaine, Verbandbuch, Fehler in der App, Maßnahmen. 66 questions rejouées sur la tête du 51, à 1440. Puis ee7179c4464 : Vollzeitvertrag, Aufträge envoyés, Kundenlogo. **De ces 66 questions, plus aucune à côté.** Téléphone vu en partie. Pas regardé : les autres profils.
+
+## RELECTURE CONTRE LE 67 · SMART-1, 26.12., 14:15
+Base lue : `c4/zug67-stand-1355` @ 368ca7d80a1. Preuve « dans le 67 » = `git merge-base --is-ancestor`. **Je n'ai pas accès à la production : « en ligne » et « clé allumée » viennent d'INVENTAIRE-DEMANDES-CHEF.md quand il le dit, sinon : non vérifié.**
+
+| Point | Dans le code du 67 | État |
+|---|---|---|
+| 1 n° 1 écran × geste | oui : 574df339cc4, a4be27544a9, 32e50189a2c, cb734d7f795 | code là ; relecture en production non vérifiée ; « la phrase avant le geste dans la ville » pas encore relue |
+| 1 n° 2 nuit sur le serveur | oui | en ligne (inventaire) |
+| 1 n° 3 solution et deux alternatives | oui : f757fad3c4d, 52c321c3376 | code là ; production non vérifiée |
+| 1 n° 4 un « Ja », un « Rückgängig » | oui : 721feaa2d67 | code là. MANQUE : à 390, une fois sur dix, la ville se relit et ferme la fenêtre avec « Rückgängig » ; pas rejoué |
+| 1 n° 5 un but, trois plans | oui : 721feaa2d67 | « Bester Plan » en ligne (inventaire) ; la voix non vérifiée |
+| 1 n° 6 Abläufe seuls | oui : 42b537e5aee, 37fd960212e, d76b6ece2cf | code là ; 17 à construire selon la liste du 25.12., pas recomptés |
+| 1 n° 7 prévu / réel | oui : 1f256121d65 | code là ; production non vérifiée |
+| 2 n° 1-6 et 8, dossier dans la ville | oui : fc620e482df et le contrat | code là ; la page de la ville est chez LOTS-VILLE, pas rejouée par moi |
+| 2 n° 9 choix retenu | oui | code là ; production non vérifiée |
+| 2 n° 10 preuve gardée | en partie | **MANQUAIT chez Wily, FAIT dans f3041c06c1e** : après un appui, « ist das erledigt? » répondait « Nein, das ist noch offen » ; il dit maintenant ce qui a été relu, la partie qui manque, et le reste avec son jour. Essais verts ; pas encore joué dans l'app construite, pas dans un train |
+| Wily : ordres et réponses | oui : e952f6bb1d7, ea111f6e7df, ee7179c4464, 527084868aa | code là ; la suite est chez A1 (`FEHLT-1225.md`) |
+
+Reste à faire par moi : rejouer dans l'app construite n° 4 (fenêtre qui se ferme), la phrase avant le geste dans la ville, le dossier aller et retour.
