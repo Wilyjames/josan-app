@@ -64,7 +64,7 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
   const oeffnen = (e, modus) => { setOffen(offen && offen.id === e.id && offen.modus === modus ? null : { id: e.id, modus }); setForm({ wert: "", gueltigAb: ersterOffen ? monat : "", grund: "", bestaetigt: false }); setVorschau(null); };   // A5 (23.12, COORD4) : le mois en cours est proposé ; reculer jusqu'au premier mois ouvert reste un choix
 
   const vorschauRechnen = (e) => {
-    const p = versionPruefen({ schluessel: e.schluessel, wert: form.wert, gueltigAb: form.gueltigAb, grund: form.grund || "—", bestaetigt: e.bestaetigen ? form.bestaetigt : false }, { versionen, abschluesse, ersterOffen });
+    const p = versionPruefen({ schluessel: e.schluessel, wert: form.wert, gueltigAb: form.gueltigAb, grund: form.grund || "—", bestaetigt: true /* Z4 26.12 : la Vorschau se calcule avant la case ; enregistrer demande toujours la case */ }, { versionen, abschluesse, ersterOffen });
     if (p.fehler) { setVorschau({ fuer: eingabeSchluessel(e), fehler: p.fehler }); return; }
     const kandidat = { ...p.version, id: "vorschau", ts: "￿" };
     const args = (lohnEinstellungen) => lohnMonatArgumente({ einsaetze, sd: { ...(sd || {}), lohnEinstellungen }, konfig, ist, monat: form.gueltigAb, statusMap });
