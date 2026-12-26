@@ -12,8 +12,8 @@ import { APPS, sacheAus, sacheRein, sacheWort } from "../../lib/vierApps/sache.j
 import "./vierApps.css";
 
 const BILD = { smart: "ziel", team: "chat", wily: "stern", zwilling: "baustelle" };
-export default function Weiter({ von, sache = null, loesen = null, ort = "", ohne = [], vorher = null, tueren = HAUS_TUEREN }) {
-  const s = sacheRein(sache) || (loesen ? sacheAus({ ...loesen, ort }) : null), an = tueren.an(), [bereit, setBereit] = useState(false), [geht, setGeht] = useState(""), [nein, setNein] = useState("");
+export default function Weiter({ von, sache = null, loesen = null, ort = "", person = "", titel = "", tag = "", ohne = [], vorher = null, tueren = HAUS_TUEREN }) {
+  const s = sacheRein(sache) || (loesen ? sacheAus({ ...loesen, ort, person, titel, tag }) : null), an = tueren.an(), [bereit, setBereit] = useState(false), [geht, setGeht] = useState(""), [nein, setNein] = useState("");
   useEffect(() => { if (!an) return undefined; let da = true; weiterBereit(tueren).then(() => { if (da) setBereit(true); }, () => {}); return () => { da = false; }; }, [an, tueren]);
   if (!an || !s || !bereit) return null;
   const l = Object.keys(APPS).filter((a) => a !== von && !ohne.includes(a) && weiterDarf(a, s, tueren)); if (!l.length) return null;

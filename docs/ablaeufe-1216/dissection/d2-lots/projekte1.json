@@ -1012,12 +1012,17 @@
    ]
   },
   "src/modules/projekte/components/ProjekteLage.jsx": {
-   "lignes": 41,
+   "lignes": 42,
    "tranches": [
     [
      1,
      41,
      "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     42,
+     42,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : useNichtGelesen sur state:projekte : si la lecture est tombée ET qu'aucun projet n'est là, la carte dit LUECKE_TEXT au lieu de « Hier ist gerade nichts zu tun. ». Des projets déjà là gardent leur phrase. Lecture seule."
     ]
    ]
   },
@@ -4616,12 +4621,6 @@
     "src/modules/projekte/components/AkteAnsicht.jsx:206"
    ],
    "raison": "projekteRepository.liste : lecture des projets pour le rapprochement de l'Akte"
-  },
-  {
-   "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:221"
-   ],
-   "raison": "nichtkonformitaetenRepository.liste : lecture du registre NK pour l'Audit-Probe"
   },
   {
    "appels": [

@@ -33,6 +33,12 @@ describe("die Sache", () => {
     const s = sacheAus({ ursache: "niemand", dinge: [{ id: "schicht:2026-12-21:0-0", name: "Schicht", tag: TAG }], ort: ORT });
     expect(s).toMatchObject({ art: "schicht", name: ORT, tag: TAG, ursache: "niemand" }); expect(s.dinge).toHaveLength(1);
   });
+  it("das Ding nennt seine Sorte nicht : die Ursache nennt sie, die Zeile den Namen und den Tag", () => {
+    const n = sacheAus({ ursache: "nachweis", dinge: [{ id: "kompass:nachweis_laeuft_ab:x" }], person: "Falk Muster", ort: ORT, tag: TAG }); expect(n).toMatchObject({ art: "nachweis", name: "Falk Muster", tag: TAG });
+    expect(teamZiel(n)).toEqual({ art: "person", id: "", name: "Falk Muster" }); expect(frageFuer(n)).toBe("Welche Nachweise von Falk Muster laufen ab?"); expect(verbundenObjekt(n)).toEqual({ art: "person", name: "Falk Muster" });
+    expect(sacheAus({ ursache: "niemand", dinge: [{ id: "schicht:2026-12-21:4-1" }], ort: ORT }).tag).toBe("2026-12-22");
+    expect(sacheAus({ ursache: "ln", dinge: [{ id: "ln:2026-12-21:0-0", name: ORT }], person: "Falk Muster" })).toMatchObject({ name: ORT, tag: TAG }); expect(sacheAus({ ursache: "recht", dinge: [{ id: "kompass:x:y" }], ort: ORT })).toBeNull(); expect(sacheAus({ ursache: "abwesend", dinge: [{ id: "antrag:1" }] })).toBeNull();
+  });
   it("Verbunden : die Schicht über ihre Kennung, der Nachweis mit seiner Woche, ein Beleg gar nicht", () => {
     const w = (m) => (m === TAG ? WOCHE : null); expect(platzVon("schicht:2026-12-21:0-1")).toEqual({ montag: TAG, kasten: 0, tag: 1 });
     expect(verbundenObjekt({ art: "schicht", id: "schicht:2026-12-21:0-0", name: ORT }, w)).toEqual({ art: "schicht", sid: "s-1" });

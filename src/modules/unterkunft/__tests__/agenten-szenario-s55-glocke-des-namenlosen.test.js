@@ -109,7 +109,7 @@ describe("S55 · la cloche du namenlos atteint les TROIS profils du tableau d'im
 });
 
 describe("S55 · WORTLAUT 168 — seule la disparition de l'occupation tait la cloche", () => {
-  it("④ fin de sejour (`freigeben`, le bouton « zieht heute aus ») : elle sonne ENCORE, chez les trois", async () => {
+  it("④ fin de sejour (`freigeben`, le bouton « auszieht heute ») : elle sonne ENCORE, chez les trois", async () => {
     const u = await haus("P-KETTE-S55-LINDEN");
     const b = await unterkunftRepository.belegen(u.id,
       { name: "P-KETTE-S55-ZWEITER", von: "2026-09-15", bis: "" }, AKTEUR); await _ukGlockenRuhe();

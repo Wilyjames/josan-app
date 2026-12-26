@@ -11,7 +11,7 @@ import { dossierDarf } from "../zwilling/dossierSpeicher1225.js";
 import { werJetzt } from "../zwilling/loesen/ausfuehren.js";
 import { berlinTag, dayDate } from "../dates.js";
 import { APPS, frageFuer, HAUS, sacheRein, teamZiel } from "./sache.js";
-import { reiseLegen, reiseNachtragen, reiseWeg, stelleJetzt, zurueckGehen } from "./reise.js";
+import { reiseFuer, reiseLegen, reiseNachtragen, reiseWeg, stelleJetzt, zurueckGehen } from "./reise.js";
 import { vierAppsAn } from "./schalter.js";
 
 export const SICHT = Object.freeze({ smart: "lage", team: "showroom", wily: "assistent", zwilling: "mein_zwilling" });
@@ -33,7 +33,8 @@ export const HAUS_TUEREN = {
       const roh = await problemDossier({ ursache: sache.ursache, dinge: sache.dinge, titel: sache.name, ort: sache.art === "schicht" ? sache.name : "", zurueck }, { wer }), d = roh && await dossierVoll(roh, wer), da = d && dossierMerken(d, wer);
       if (da && stadtOeffnen({ dossier: d.machbar ? { ...da, machbar: d.machbar } : da })) return true;
     }
-    return stadtOeffnen({ sache, haus: HAUS[sache.art] });
+    const r = reiseFuer("zwilling"), von = r && r.von && r.von.app;   // die Seite sagt damit « Zurück zu … »
+    return stadtOeffnen({ sache, haus: HAUS[sache.art], ...(von ? { von } : {}) });
   },
   async faden(sache, h) {
     const [{ zielZuFaden, kollegen }, { wochenFaeden }] = await Promise.all([import("../../modules/planspielFassung/team/ziel.js"), import("../../modules/chat/logic.js")]), ziel = teamZiel(sache), wer = this.wer(), woche = wocheMit(h.weeks, sache.tag || berlinTag(this.jetzt()));

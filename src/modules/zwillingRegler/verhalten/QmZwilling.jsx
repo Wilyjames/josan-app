@@ -5,7 +5,7 @@
 // ============================================================
 import { useMemo, useState, useSyncExternalStore } from "react"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { darfKontrolle, kontrolleOeffnen } from "../../audit/kontrollSchicht1225.js";
 import { useQuery } from "@tanstack/react-query";
-import { NK_QK, nichtkonformitaetenRepository } from "../../../lib/audit/nichtkonformitaeten.js";
+import { NK_QK } from "../../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../../lib/audit/nkGelesen1226.js";
 import { entscheidungenFuer, entscheidungAbgleich } from "../../../lib/entscheidungen.js";
 import { modulVerhaltenAn } from "./schalter.js"; import { zustandAbonnieren, zustandVersionMenue } from "../../zwillingZustand/zustand.js";
 import { wirksamkeitBefund, mappeUrsacheBefund, kontrollRisikoBefund, koordAufgabenBefund, aufgabenReiheBefund } from "./qmZwilling.js";
@@ -42,7 +42,7 @@ function faelleAus(profil, welt) {
 }
 
 function QmRisikoInnen({ welt, profil, oeffnen }) {
-  const q = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const q = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });
   const nks = q.data !== undefined && !q.isError && Array.isArray(q.data) ? q.data : null;
   const kontrolle = useKontrolle(profil), stand = useStand(), daten = useMemo(() => { void stand; return { faelle: faelleAus(profil, welt), nks, oeffnen, kontrolle }; }, [profil, welt, nks, oeffnen, stand, kontrolle]);
   return <ZwillingBefund an rechne={kontrollRisikoBefund} daten={daten} ueber="Zwilling · Kontrollen nach Risiko" anker="zwilling.qm-risiko" />;

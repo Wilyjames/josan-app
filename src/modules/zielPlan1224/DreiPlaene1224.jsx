@@ -35,7 +35,7 @@ function Plan({ p, anders, namen, gewaehlt, onWahl }) {
       {anders ? <p className="zp-anders" data-unterschied="">{tt(anders)}</p> : null}
       <dl className="zp-zeilen">
         <div><dt>{tt("Personen")}</dt><dd>{p.personen} {tt("eigene")}{p.externPosten ? ` · ${p.externPosten} ${tt("Posten extern")}` : ""}</dd></div>
-        <div><dt>{tt("Nachweise")}</dt><dd data-zustand={p.nachweisOffen ? "zu_bestaetigen" : "bereit"}>{nachweisText(p, tt)}</dd></div>
+        <div><dt>{tt("Nachweise")}</dt><dd data-zustand={p.nachweisOffen ? "zu_bestaetigen" : "bereit"}>{nachweisText(p, tt)}{p.nachweisAbgelaufen ? <small data-abgelaufen="">{tt(p.nachweisAbgelaufen.text)}</small> : null}</dd></div>
         {p.mittel.every((m) => !m.gelesen) ? <div data-mittel="alle"><dt>{p.mittel.map((m) => tt(m.name)).join(", ")}</dt><dd>{tt("nicht gelesen")}</dd></div>
           : p.mittel.map((m) => <div key={m.art} data-mittel={m.art}><dt>{tt(m.name)}</dt><dd data-zustand={m.zustand || undefined}>{tt(m.text.slice(m.name.length + 2))}</dd></div>)}
         <div data-anfahrt=""><dt>{tt("Anfahrt")}</dt><dd>{((l) => <>{tt(l[0])}{l.slice(1).map((x) => <small key={x}>{tt(x)}</small>)}</>)((p.anfahrt ? p.anfahrt.text : "nicht gelesen").split(" · "))}{!p.betraegeVerborgen && p.anfahrt && p.anfahrt.sprit ? <small data-sprit="">{tt(p.anfahrt.sprit.text)}</small> : null}</dd></div>
@@ -49,7 +49,7 @@ function Plan({ p, anders, namen, gewaehlt, onWahl }) {
             <span className="zp-leute">{t.besetzt ? t.personen.map((x, i) => (
               <span key={`${x.id || "x"}${i}`} data-extern={x.extern ? "" : undefined}>
                 <span>{x.extern ? tt("Externe Verstärkung") : namen.get(x.id) || tt("eine Person")} <small>{x.rolle}</small></span>
-                <small>{x.ruheDavor != null ? `${tt("Ruhe")} ${x.ruheText.split(": ")[1]}` : ""}{!x.extern && !alleOffen && x.nachweis !== "gueltig" ? <span data-offen="">{x.ruheDavor != null ? " · " : ""}{tt("Nachweis offen")}</span> : null}</small>
+                <small>{x.ruheDavor != null ? `${tt("Ruhe")} ${x.ruheText.split(": ")[1]}` : ""}{!x.extern && (x.abgelaufen || (!alleOffen && x.nachweis !== "gueltig")) ? <>{" "}<span data-offen="" title={x.abgelaufen ? tt("Erinnerung, kein Sperrgrund: bitte erneuern") : undefined}>{tt(x.abgelaufen ? "Nachweis abgelaufen" : "Nachweis offen")}</span></> : null}</small>
               </span>
             )) : <span data-offen="">{tt("kein ganzes Team")}</span>}</span>
           </div>
@@ -216,12 +216,12 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
     let lebt = true, uhr = null; const o = { heute, ziel, rolle, anfahrt: anfahrtVon ? anfahrtVon(ziel) : null, lehren, erfahrung };
     const zeigen = (x) => setErg((e) => (e.frage === frage && e.r && e.r.fertig && x.gelesen && !x.fertig ? e : { marke, frage, r: x, k: x.ziel || e.k }));
     //  dans un Worker : l'écran reste vivant ; sans Worker, le même calcul ici, un plan par tour
-    const aufDerSeite = () => {
-      const g = dreiPlaeneSchritte(stand, o);
+    const aufDerSeite = (st, op) => {
+      const g = dreiPlaeneSchritte(st, op);
       const schritt = () => { if (!lebt) return; let x; try { x = g.next(); } catch { x = { done: true }; } if (x.done) return; zeigen(x.value); if (!x.value.fertig) uhr = setTimeout(schritt, 0); };
       uhr = setTimeout(schritt, 0);
     };
-    const halt = schritteImHintergrund(stand, o, (x) => { if (lebt) zeigen(x); }, () => { if (lebt) aufDerSeite(); });
+    const halt = schritteImHintergrund(stand, o, (x) => { if (lebt) zeigen(x); }, (st, op) => { if (lebt) aufDerSeite(st, op); });
     return () => { lebt = false; halt(); if (uhr) clearTimeout(uhr); };
   }, [stand, heute, ziel, rolle, marke, frage, eingetragen, anfahrtVon, lehren, erfahrung]);
 
@@ -294,6 +294,7 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
         </div>
         {getan && getan.status === "eingetragen" ? offenWahlTeil : null}
         {erg.k && !getan ? <details data-ziel-aendern=""><summary>{tt("Ziel ändern")}</summary><ZielWahl k={erg.k} hand={ziel.hand} setZiel={zielSetzen} heute={heute} adresse={anfahrtVon ? txt(ziel.adresse) : null} /></details> : null}
+        {r && r.nachweis && !getan ? <p className="v2e-leise" data-ziel-nachweis="">{tt(r.nachweis)}</p> : null}
         {r && r.gelesen && !getan && (r.nacht || (r.hinweise && r.hinweise.length) || r.grenzen) ? (
           <details data-ziel-mehr=""><summary>{tt("Wie gerechnet wurde")}</summary>
             {r.nacht ? <p className="v2e-leise">{tt(r.nacht.text)}</p> : null}

@@ -219,7 +219,7 @@ const KETTE_ZU = new Set(["erledigt", "abgebrochen"]);
 
 export function lageQuellenAus({ ketten = undefined, projekte = undefined } = {}) {
   const offeneKetten = Array.isArray(ketten)
-    ? ketten.filter((k) => k && !KETTE_ZU.has(txt(k.stand)))
+    ? ketten.filter((k) => k && (!KETTE_ZU.has(txt(k.stand)) || k.nochOffen === true))
     : ketten;
   const offeneVarianten = Array.isArray(projekte)
     ? projekte.flatMap((p) => (p && Array.isArray(p.varianten) ? p.varianten : [])

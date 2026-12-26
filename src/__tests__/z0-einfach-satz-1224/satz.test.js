@@ -12,6 +12,10 @@ describe("einfachSatz", () => {
   });
   it("nichts offen : das sagt sie ; nicht gelesen, oder nur weitere Punkte : sie schweigt ; nie mehr dringende als Zeilen", () => {
     expect(einfachSatz({ offen: 0, rot: 0 })).toBe("Bei dir liegt gerade nichts."); expect(einfachSatz(null)).toBe(""); expect(einfachSatz(undefined)).toBe(""); expect(einfachSatz({ offen: 0, rot: 0, weitere: 2 })).toBe("");
+    // Unterkunft, 26.12. : eine Zeile im Kompass, eine Karte daneben, und nur die Karte ist dringend
+    expect(einfachSatz({ offen: 1, rot: 1, weitere: 1, weitereRot: 1 })).toBe("Bei dir liegt 1 Sache. Sie ist nicht dringend. Dazu 1 weiterer Punkt, dringend.");
+    expect(einfachSatz({ offen: 2, rot: 2, weitere: 3, weitereRot: 1 })).toBe("Bei dir liegen 2 Sachen. Eine davon ist dringend: Fang dort an. Dazu 3 weitere Punkte, 1 dringend.");
+    expect(einfachSatz({ offen: 35, rot: 10, weitere: 3, weitereRot: 1 })).toBe("Bei dir liegen 35 Sachen. 10 davon sind dringend: Fang dort an.");
     expect(einfachSatz({ offen: 2, rot: 9 })).toBe("Bei dir liegen 2 Sachen. Alle sind dringend.");
   });
   it("solange noch etwas lädt und bisher nichts der Person gehört : nur, was gelesen ist ; nie erst « Bei dir liegen » und dann « Dir selbst ist nichts zugeteilt » (25.12.)", () => {

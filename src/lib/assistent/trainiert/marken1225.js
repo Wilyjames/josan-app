@@ -59,4 +59,8 @@ export function frageZeigen(satz, M) {
   return dazu.length ? `${s.replace(/\?$/u, "")} (${dazu.join(", ")})?` : s;
 }
 /** Klassen ohne Tür : « w: » und « x: » = wonach oft gefragt wird und was die App nicht führt oder nicht tut ; « st: » = die neun Werkzeuge der Stadt. Ihr Satz ist fest ; Wily antwortet darauf mit seinem eigenen ehrlichen Satz. */
-export const EHRLICH = /^(?:(?:ma_)?[wx]|st):/u;
+export const EHRLICH = /^(?:(?:ma_)?[wx]|st|va):/u;
+/** A4 26.12 : diese « x: » haben ihre eigene Antwort (voll1224/xKlassen1226.js) ; gerufen wird sie mit dem gesagten Satz, damit Person, Monat und Ort nicht verloren gehen. */
+/** MA-3 26.12 : « va:<Anwendung>-<oeffnen|schreiben>-<das|name|nichts> » führt weiter in Smart, Team oder Zwilling (voll1224/vierWeiter1226.js). */
+export const X_RUF = /^\s*⇢(x:(?:angebot-schreiben|diagramm-stunden|geraet-abmelden)|va:(?:smart|team|zwilling)-(?:oeffnen|schreiben)-(?:das|name|nichts))\s+(\S[\s\S]*)$/u;
+export const xRuf = (id, roh) => { const r = `⇢${id} ${String(roh == null ? "" : roh).trim()}`; return X_RUF.test(r) ? r : ""; };

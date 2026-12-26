@@ -4,8 +4,9 @@
 //  Eine Zeile ist eine Frage : jede Gruppe muss im Satz stehen, egal wo ; steht ein Wort aus « nie » darin, gilt die Zeile nicht. Kein ganzer Satz steht hier.
 //  Ein neues Wort für dieselbe Sache kommt in die Gruppe, nicht in eine neue Zeile.
 // ============================================================
+import { merk } from "./lauf1226.js";   // Z2 26.12
 import { normalisieren } from "./lesehilfe.js";
-import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js"; import { ALLTAG_ZEILEN } from "./freieSaetzeAlltag1225.js"; import { LEITUNG_ZEILEN } from "./freieSaetzeLeitung1225.js"; import { MODUL_ZEILEN } from "./regeln/index.js";
+import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js"; import { ALLTAG_ZEILEN, BUERO } from "./freieSaetzeAlltag1225.js"; import { LEITUNG_ZEILEN } from "./freieSaetzeLeitung1225.js"; import { MODUL_ZEILEN } from "./regeln/index.js";
 
 const flach = (t) => ` ${normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss")).replace(/[^a-z0-9]+/g, " ").trim()} `;
 const TAG = "heute|morgen|ubermorgen|gestern|vorgestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende|woche", WER = "wer|jemand|einer|irgendwer|irgendjemand|leute|welche", AUTO = "(?:bus|kombi|kasten|kastenwagen|kleinwagen|transporter|sprinter|wagen|auto|fahrzeug) \\d+";
@@ -31,8 +32,8 @@ const ZEILEN = [
   ["wi-f30", ["offene posten|offenen posten", "summe|euro|betrag|geld|rechnung\\w*"], "schicht\\w*|leute", { nur: ["statistiker", "chefin", "master", "lohn", "projektmanager"], vor: true }],
   // S1 25.12 (die Sätze aus dem Lauf durch die App) : Vergangenes, Stunden eines Kunden, Zahlung, Eingang, Kosten
   ["plan-f1", ["wer", "war|waren", "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag", `vor ort|da|dabei|draussen|dort|${ORT}`], "krank\\w*|urlaub|chef|nicht|noch nie|fahrer|gefahren|unterschrieben|zu spat|vorher|sonst", { statt: [/^(.*?)\bwar(?:en)?\b(.*?)[?.\s]*$/iu, "$1hat$2 gearbeitet"], vor: true }],
-  ["wi-f6", ["stunden|arbeitsstunden", "kunden?|auftraggeber", `${KUNDE}|infrago|fwd|fsg`], `${PERSON}|umsatz|rechnung\\w*|euro|kosten|geplant|mindest\\w*`, { nur: ["chefin", "master", "projektmanager", "statistiker"], vor: true }],
-  ["wi-f6", ["stunden|arbeitsstunden", `${KUNDE}|infrago|fwd|fsg`, "fur|bei", "gearbeitet|geleistet|gemacht|hatten|haben wir"], `${PERSON}|umsatz|rechnung\\w*|euro|kosten|geplant`, { nur: ["chefin", "master", "projektmanager", "statistiker"], vor: true }],
+  ["wi-f6", ["stunden|arbeitsstunden", "kunden?|auftraggeber", `${KUNDE}|infrago|fwd|fsg`], `${PERSON}|umsatz|rechnung\\w*|euro|kosten|geplant|mindest\\w*`, { nur: BUERO, vor: true }],
+  ["wi-f6", ["stunden|arbeitsstunden", `${KUNDE}|infrago|fwd|fsg`, "fur|bei", "gearbeitet|geleistet|gemacht|hatten|haben wir"], `${PERSON}|umsatz|rechnung\\w*|euro|kosten|geplant`, { nur: BUERO, vor: true }],
   ["wi-f36", ["wie lange|wie viele tage|wieviele tage", "zahlt|bezahlt|zahlen|bezahlen|zahlung", "infrago|fwd|fsg"], `lohn|gehalt|vorschuss|miete|krank\\w*|offen|${KUNDE}`, { satz: "⇢wi-f36 Zahlungsdauer je Kunde", nur: ["chefin", "master", "statistiker"], vor: true }],
   ["wi-f30", ["rechnung|rechnungen", "storniert\\w*|storno\\w*|gutschriften?"], "stornier|material", { satz: "⇢koo-f7 stornorechnung", nur: ["lnb", "chefin", "master", "statistiker", "lohn"], vor: true }],
   ["ln-f7", ["lns?|leistungsnachweise?n?", "eingereichte?n?r?|reingekommen\\w*|abgegebene?n?", "heute|gestern|neue?|diese woche"], "nicht|fehl\\w*|noch|verschickt|geschickt|gesendet", { statt: [/^.*?(gestern|diese woche|heute|$).*$/iu, "Welche Leistungsnachweise sind $1 eingegangen"], nur: ["lnb", "chefin", "master"], vor: true }],
@@ -239,7 +240,8 @@ const ZEILEN = [
   ...ALLTAG_ZEILEN, ...MODUL_ZEILEN.filter((z) => !(z[3] && z[3].zuerst)),
 ].map(zeile), EIGENE = [...HAUS_ZEILEN, ...LEITUNG_ZEILEN].map(zeile);
 function zeile([id, muss, nie, o = {}]) { return { id, muss: muss.map(re), nie: nie ? re(nie) : null, ...o }; }
-function re(q) { return /^\^|\\b/.test(q) ? new RegExp(q) : new RegExp(` (?:${q}) `); }
+/** Der Satz wird ohne Umlaute gelesen : ein Wort der Zeile auch (S1 26.12 : « aufgehört », « gekündigt », « für » trafen nie). */
+function re(q0) { const q = q0.replace(/[äöüß]/gu, (c) => ({ ä: "a", ö: "o", ü: "u" })[c] || "ss"); return /^\^|\\b/.test(q) ? new RegExp(q) : new RegExp(` (?:${q}) `); }
 
 /** Das Büro mischt englische Wörter hinein (« staffing gaps », « overdue invoices kunde drei »). Nur in einem Satz, der sonst deutsch ist ; ein ganzer englischer Satz geht seinen eigenen Weg. */
 const DENGLISCH = Object.entries({ "staffing gaps?": "offene Posten", "open positions?": "offene Posten", "double[- ]booked": "doppelt eingeplant", "overdue": "überfällige", "invoices": "Rechnungen", "invoice": "Rechnung", "billed|invoiced": "abgerechnet", "orders": "Aufträge", "changed": "geändert", "booked": "eingeplant", "incidents?": "Unfall", "reports?": "Bericht", "rental": "Miete", "deadline": "Frist", "shifts": "Schichten", "shift": "Schicht", "schedule": "Plan", "staff": "Leute", "pending": "offen", "approved": "genehmigt", "missing": "fehlt", "expenses": "Spesen", "revenue": "Umsatz", "overtime": "Überstunden", "quotes?": "Angebot", "supplier": "Lieferant", "delivered": "geliefert", "headcount": "Zahl der Mitarbeiter", "sick": "krank", "available": "frei", "clients?": "Kunde", "gaps?": "Lücken" }).map(([w, d]) => [new RegExp(`\\b(?:${w})\\b`, "giu"), d]);
@@ -263,7 +265,7 @@ function projektKlar(t, woerter) {
   for (const p of w.projekte || []) { const kern = String(p).replace(/^projekt\s+/iu, "").trim(); if (!/\s/u.test(kern) || andere.has(flach(kern).trim())) continue; const re = new RegExp(`(^|[^\\p{L}])(projekt\\s+)?(${kern.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/\s+/gu, "\\s+")})(?![\\p{L}\\p{N}])`, "iu"), m = re.exec(t); if (m && !m[2]) return t.replace(re, (g, v) => `${v}Projekt ${kern}`); }
   return t;
 }
-export const geglaettet = (text, woerter = null) => projektKlar(geglaettetOrt(text, woerter), woerter);
+export const geglaettet = (text, woerter = null) => merk("glatt", [text, woerter], () => projektKlar(geglaettetOrt(text, woerter), woerter));
 const geglaettetOrt = (text, woerter = null) => ortKlar(TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(jahrDazu(text), woerter))))), woerter);
 
 const teile = (l) => new Set((l || []).flatMap((n) => flach(n).trim().split(" ")).filter((w) => w.length > 2 && !/^\d+$/.test(w)));

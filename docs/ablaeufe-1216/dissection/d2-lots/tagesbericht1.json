@@ -800,6 +800,16 @@
      "Neuf, lu en entier le 2026-12-25 : Leitwerk, « Entscheidungen & Abläufe » : l'écran des Abläufe est de nouveau ouvert, la page neuve vient après ; seule une Auszahlung demandée met la feuille du Lohn-Monat en tête. Ordonne, n'écrit rien."
     ]
    ]
+  },
+  "src/modules/tagesbericht/entwurfSenden.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 2026-12-26 : entwuerfeNachsenden : un seul passage à la fois, seulement pour le profil de la session (sinon une fois à la connexion). Chaque brouillon part par tagesberichtRepository.tagSchreiben avec la version lue ; il s'efface seulement quand le serveur a écrit et gardé « geplant ». Refus avec code : `senden` part, la saisie reste. Sans réseau, ou brouillon changé entre-temps : rien n'est effacé. S'arrête si un éditeur s'ouvre."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1922,6 +1932,13 @@
   }
  ],
  "techniques": [
+  {
+   "id": "tagesbericht.tech.entwurfNachsenden",
+   "appels": [
+    "src/modules/tagesbericht/entwurfSenden.js:8"
+   ],
+   "raison": "Brouillons restés sur l'appareil, envoyés au retour du réseau (netz:nicht_warten_1226) : le même tagSchreiben que l'éditeur, sans geste nouveau de la personne."
+  },
   {
    "id": "tagesbericht.tech.diktatZustimmung",
    "appels": [],

@@ -182,7 +182,7 @@
    ]
   },
   "src/modules/bautagebuch/repository.js": {
-   "lignes": 170,
+   "lignes": 204,
    "tranches": [
     [
      1,
@@ -193,6 +193,11 @@
      100,
      170,
      "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Sous ma:zwei_geraete_1224, l'entrée est relue (l.72, bautagebuch_schicht_lesen) et réunie avant le même bautagebuch_schreiben. Aucune écriture neuve."
+    ],
+    [
+     171,
+     204,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Sous netz:nicht_warten_1226, speichern range la feuille sur l'appareil avant l'envoi (zuerstGelegt), attend au plus gesteHoechstens puis dit « wartet » ; l'envoi continue. `fliegt` évite un double envoi ; un refus rend l'erreur, ou va parmi les refus avec son motif s'il arrive trop tard ; une feuille plus récente n'est pas touchée. Un essai toutes les 30 s tant qu'une feuille attend. Clé éteinte : le chemin d'hier."
     ]
    ]
   },
@@ -1341,7 +1346,8 @@
    "fichier_ligne": "src/modules/bautagebuch/repository.js:152",
    "appels": [
     "src/modules/bautagebuch/repository.js:152",
-    "src/modules/bautagebuch/repository.js:154"
+    "src/modules/bautagebuch/repository.js:154",
+    "src/modules/bautagebuch/repository.js:203"
    ],
    "autres_lieux": [
     "src/modules/bautagebuch/repository.js:128-128 (localStorage : file vidée, refus → bautagebuch:abgelehnt)"
