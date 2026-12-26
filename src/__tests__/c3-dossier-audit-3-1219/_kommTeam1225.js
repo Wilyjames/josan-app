@@ -80,7 +80,7 @@ export const KOMM_1225 = Object.freeze([
   Object.freeze(["zitat && zitat.id, ...(datei ? [dateiZeichen(datei)] : [])], neueAlleId)", "zitat && zitat.id], neueAlleId)"]),
   Object.freeze(["gruppenText(text || (datei ? textFuerDatei(datei) : \"\"))", "gruppenText(text)"]),
   // « Wily damit beauftragen » (team:wily_aus_chat_1225, éteinte : rien)
-  Object.freeze([" import { chatFrageStellen, kannWily, nurBuero } from \"../../wilyChat1225/post.js\";", ""]),
+  Object.freeze([" import { chatFrageStellen, kannWily, nurBuero } from \"../../wilyChat1225/post.js\"; import { andere, andereImZaehler } from \"../../wilyChat1225/empfaenger.js\";", ""]),
   Object.freeze(["onInfo = null, onWily = null }) {", "onInfo = null }) {"]),
   Object.freeze(["fotoVon = null, onWily = null }) {", "fotoVon = null }) {"]),
   Object.freeze([" onWily={onWily ? (m) => onWily(m, eintraege, kannSchreiben && !sperre) : null}", ""]),
