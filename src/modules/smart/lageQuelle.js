@@ -11,8 +11,9 @@ import { lageListe } from "./lageListe.js";
 import { zustandAbonnieren } from "../zwillingZustand/zustand.js";
 import { berechnetGeteilt, ALT_MS } from "../zwillingNeu/kern/faelle.js";
 import { LAGE_ERSTE } from "./lageErste.js";
+import { ladenNachWily } from "../../lib/nachDerLage.js";
 
-const ausDerApp = (profil) => import("../zwillingNeu/kern/anschluss.js").then((m) => m.berechnetPorten(profil));
+const ausDerApp = (profil) => ladenNachWily(() => import("../zwillingNeu/kern/anschluss.js")).then((m) => m.berechnetPorten(profil));
 const WARTET = Object.freeze({ FAELLE: null, DRAN: null, gelesen: null, frisch: false, rechnet: true });
 /** Ce qui se voit d'une liste : deux listes de même `merkmal` donnent le même écran. */
 export const merkmal = (l) => JSON.stringify(l && [l.gelesen, l.zahlen, l.stand, l.hinweis, l.nichtGelesen, l.laedt, l.vertagt.map((e) => e.id), (l.andere || []).map((e) => e.id),
