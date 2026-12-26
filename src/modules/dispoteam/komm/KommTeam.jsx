@@ -42,7 +42,7 @@ import { getPushStatus, subscribeToPush, unsubscribeFromPush, pushProbeSenden } 
 import { useNotifications } from "../../notifications/hooks.js";
 import { useAbteilungPosteingang, useSchichtUnread } from "../../chat/hooks.js"; import { postfachUngelesen as postfachZahl } from "./postfachZahl.js";
 import { useQueries } from "@tanstack/react-query";
-import { wochenFaeden, vonNameAnzeige, CHAT_ABTEILUNGEN, dispoKanal } from "../../chat/logic.js";
+import { vonNameAnzeige, CHAT_ABTEILUNGEN, dispoKanal } from "../../chat/logic.js"; import { bsFaedenVon, bsZeilen } from "./bsWochen1226.js";
 import { chatRepository, chatQK } from "../../chat/repository.js"; import { queryClient } from "../../../data/queryClient.js"; import { alleProfilRepository } from "../../chat/alleProfil.js";
 import { kommWelt, kommTodos, kommGruppen } from "../../../lib/demo/kommWelt.js";
 import { fristTag, dienstIkone } from "./kommRubriken.js";
@@ -504,18 +504,18 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const postFaeden = useAbteilungPosteingang(ich.drole, lesId); const postfachUngelesen = (f) => postfachZahl(f, ich.drole);   // 17.11 komm:alle_sehen : la même règle que usePostfachUngelesen (drole), un fil seulement lu ne compte pas
   // 08.11 KOMM-DESIGN-4 · les fils de chantier de la semaine affichée (le même fil que DispoChatFaeden et l'app MA) :
   // dernier message lu dans le cache du fil (chatQK), non-lus du même compteur ; ouverture = l'écran de prod (Nachrichten, konvId).
-  const bsFaeden = useMemo(() => wochenFaeden(week).filter((f) => f && !f.archiviert), [week]);
+  const bsWochen = data && data.weeks, bsFaeden = useMemo(() => bsFaedenVon({ week, weeks: bsWochen, offen: [fokusKonvId, cur] }), [week, bsWochen, fokusKonvId, cur]);   // 26.12 : aussi cette semaine et la suivante, clé komm:baustellen_wochen_1226 (bsWochen1226.js)
   const bsUnread = useSchichtUnread(useMemo(() => bsFaeden.map((f) => f.id), [bsFaeden]), lesId);
   const bsLetzte = useQueries({ queries: bsFaeden.map((f) => ({ queryKey: chatQK(f.id), queryFn: () => chatRepository.nachrichten(f.id) })) });
   const bsStand = bsLetzte.map((q) => q.dataUpdatedAt).join(","); const [fokusFertig, setFokusFertig] = useState(null); if (!fokusKonvId && fokusFertig) setFokusFertig(null); else if (fokusKonvId && fokusKonvId !== fokusFertig) { const ziel = String(fokusKonvId), pf = (postFaeden || []).find((x) => x && x.konvId === ziel), bf = bsFaeden.find((x) => x && (x.id === ziel || "bs:" + x.id === ziel)); const br = ziel === FIX.brett && !!brettProps, mf = !!maIdAus(ziel) && Array.isArray(msgs); if (pf || bf || br || mf || (postFaeden || []).length > 0) { setFokusFertig(fokusKonvId); if (br) { setPostFaden(null); setRechts(""); setCur(FIX.brett); setAnsicht("thread"); setPanel("chats"); } else if (mf) { setPostFaden(null); setRechts(""); setCur(ziel); setAnsicht("thread"); setPanel("chats"); } else if (pf) { setRechts(""); setCur(""); setPanel("post"); setPostFaden(pf); setAnsicht("thread"); } else if (bf) { setPostFaden(null); setRechts(""); setCur("bs:" + bf.id); setAnsicht("thread"); setPanel("chats"); } } }   // rev P067-2 (prod) + P067-2 t-dispoteam (train 33) : la cloche « Neue Nachricht » ouvre le fil (Postfach ou Baustellen-Chat) ; un id inconnu, Postfach chargé, est consommé sans rien ouvrir
   useEffect(() => { if (fokusKonvId && fokusFertig === fokusKonvId && typeof onFokusVerbraucht === "function") onFokusVerbraucht(); }, [fokusKonvId, fokusFertig, onFokusVerbraucht]);
   useEffect(() => { if (!fokusKonvId || fokusFertig === fokusKonvId || typeof onFokusVerbraucht !== "function") return undefined; const uhr = setTimeout(() => onFokusVerbraucht(), 6000); return () => clearTimeout(uhr); }, [fokusKonvId, fokusFertig, onFokusVerbraucht]);   // rev P067-2 (prod) : Postfach jamais chargé → la consigne se rend à l'hôte après 6 s
   const bsKomm = kommWelt();   // monde « komm » (DEV seulement, kommWelt.js) : le fil des images à la place de ceux du plan de démo
-  const baustellen = useMemo(() => (bsKomm ? bsKomm.baustellen : bsFaeden.map((f, i) => {
+  const baustellen = useMemo(() => (bsKomm ? bsKomm.baustellen : bsZeilen(bsFaeden.map((f, i) => {
     const l = (bsLetzte[i] && Array.isArray(bsLetzte[i].data) ? bsLetzte[i].data : []).slice(-1)[0] || null;
     return { faden: f, u: bsUnread[f.id] || 0, letzte: l ? { ...l, wer: vonNameAnzeige(l.vonName, dispoProfiles) } : null };
-  })), [bsKomm, bsFaeden, bsStand, bsUnread, dispoProfiles]);   // eslint-disable-line react-hooks/exhaustive-deps -- useQueries rend un tableau neuf à chaque rendu : bsStand (instants de lecture) dit s'il a changé
-  const todosEcht = useMeineTodos(useMemo(() => ({ rolle: ich.drole || "", id: (aufgabenIch && aufgabenIch.kontoId) || "" }), [ich.drole, aufgabenIch])); const bsStunden = useMemo(() => (bsKomm ? null : bsStundenFn(week, baustellen)), [bsKomm, week, baustellen]);
+  }))), [bsKomm, bsFaeden, bsStand, bsUnread, dispoProfiles]);   // eslint-disable-line react-hooks/exhaustive-deps -- useQueries rend un tableau neuf à chaque rendu : bsStand (instants de lecture) dit s'il a changé
+  const todosEcht = useMeineTodos(useMemo(() => ({ rolle: ich.drole || "", id: (aufgabenIch && aufgabenIch.kontoId) || "" }), [ich.drole, aufgabenIch])); const bsStunden = useMemo(() => (bsKomm ? null : bsStundenFn(week, baustellen.filter((b) => !b.faden.kw))), [bsKomm, week, baustellen]);
   // 08.11 KOMM-DESIGN-6 : dans le monde komm (DEV, ?welt=komm), les Aufgaben des images, en mémoire (kommWelt.js kommTodos) ; ailleurs, le module.
   const [kommAufg, setKommAufg] = useState(null);
   const todos = useMemo(() => kommTodos(todosEcht, bsKomm, kommAufg, setKommAufg), [todosEcht, bsKomm, kommAufg]);

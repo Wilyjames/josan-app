@@ -32,7 +32,10 @@ function fremde(q) {
 /** Wily hat etwas nicht lesen können (wissen/vertrag.js nichtGemessen) : das ist keine Antwort für einen Kollegen. */
 const UNGELESEN = /: noch nicht gelesen\.|noch nicht geladen|nicht gemessen|auf diesem Gerät noch nicht|frage gleich noch einmal|^Das habe ich nicht (?:sicher )?verstanden|^Da bin ich nicht sicher|: nicht freigegeben\.|für dein Profil nicht freigegeben|gibt es in deiner App nicht[,.]|steht nicht in deiner App|^Diese Antwort sagt nichts zu|kann ich das nicht sagen|steht nicht in der App|Schwarze Brett steht|^Das habe ich als Auftrag verstanden|ist nicht eingetragen\.$/iu;
 /** Was Wily nur dir sagt : seine Rückfrage, und was er nicht nennt. Kein Kollege braucht das. */
-const NUR_WILY = /\?$|nenne ich nicht\.?$|^Tippe an|^Fragen zur Unterkunft|^Die Unterkunft teilt/u;
+const NUR_WILY = /\?$|nenne ich nicht\.?$|^Tippe an|^Fragen zur Unterkunft|^Die Unterkunft teilt|^Gerechnet aus dem Wochenplan\b|^Gezählt sind |^Gelesen: |^Telefonnummern von Kunden |^Wenn niemand etwas tut|^Nächster Schritt|^Dran: /u, WO_STEHT = /\s*Urlaub und Krankmeldung stehen unter Abwesenheiten\./u;   // ein Wegweiser im Büro, keine Gesundheit
+/** Eine Zeile, die nur die Wörter und Zahlen des ersten Satzes wiederholt (« Absperrgitter: 10 Stück »), sagt nichts Neues. */
+const woerterVon = (t) => String(t).toLowerCase().match(/[\p{L}\d][\p{L}\d.:]*[\p{L}\d]|[\p{L}\d]/gu) || [];
+const schonGesagt = (x, kopf) => { if (kopf.includes(x)) return true; const da = new Set(woerterVon(kopf)); return woerterVon(x.replace(/,? zuletzt für [\d.]+$/u, "")).every((w) => da.has(w)); };
 /**
  * Was in den Chat gehen könnte. Ein ausgeführter Auftrag : dass er erledigt ist, und zu welcher Nachricht, mehr nicht ; was die Karte noch weiß, bleibt bei dir. Eine Frage : Wilys Antwort, der erste Satz und die ersten Zeilen darunter ; was fehlt, wird gezählt.
  * null : noch nichts zu sagen. { geheim: true } : Lohn, Gesundheit und Personalsachen schreibt Wily nie in einen Chat. { fremd: true } : es geht um andere, und ein Mitarbeiter liest mit.
@@ -42,9 +45,10 @@ export function ergebnisText(q, letzte, planZurueck = 0) {
   if (letzte.befehl) { if (letzte.stand !== "getan" || letzte.nurAuf || (planZurueck > (q.um || 0) && /^Im Plan/u.test(letzte.titel || ""))) return null;   // im Plan wieder zurückgenommen : nichts ist erledigt
     return GEHEIM.test(`${letzte.titel || ""} ${kurz}`) ? { geheim: true } : { text: q.sagt || `Erledigt: „${zitat}“` }; }   // `sagt` : was die Person gewählt hat, in ihren Worten
   if (letzte.art !== "antwort" || !letzte.text || /\?$/u.test(letzte.text)) return null; 
-  const alle = (Array.isArray(letzte.weitere) ? letzte.weitere : []).filter((x) => !NUR_WILY.test(x)); if ([letzte.text, ...alle].some((x) => UNGELESEN.test(x))) return null; if (GEHEIM.test([letzte.text, ...alle, kurz].join(" "))) return { geheim: true };
-  const fremd = fremde(q), kopf = q.mitarbeiter ? ohneFahrer(letzte.text, q.mitarbeiter, q.personen) : letzte.text; if (fremd(kopf)) return { fremd: true };
-  const w = alle.filter((x) => !fremd(x)); if (alle.length && !w.length) return { fremd: true };
+  const alle = (Array.isArray(letzte.weitere) ? letzte.weitere : []).map((x) => String(x).replace(WO_STEHT, "")).filter((x) => x && !NUR_WILY.test(x) && !schonGesagt(x, letzte.text) && !(/, [^,]+$/u.test(x) && /\d{2}:\d{2}/u.test(x) && letzte.text.includes(x.replace(/, [^,]+$/u, "")))); if ([letzte.text, ...alle].some((x) => UNGELESEN.test(x))) return null; if (GEHEIM.test([letzte.text, ...alle, kurz].join(" "))) return { geheim: true };
+  // « Ende um 15:00 Uhr (Enno, Alba) » : die Uhrzeit geht hinaus, die Namen nicht
+  const fremd = fremde(q), kopf = (q.mitarbeiter ? ohneFahrer(letzte.text, q.mitarbeiter, q.personen) : letzte.text).replace(/ \(([^()]*)\)/gu, (g, in_) => (fremd(in_) && !/\d/u.test(in_) ? "" : g)); if (fremd(kopf)) return { fremd: true };
+  const w = alle.filter((x) => !fremd(x)); if (alle.length && !w.length && !/^(?:Ja|Nein)\b/u.test(kopf)) return { fremd: true };   // « Ja. 3 Schichten » ist die Antwort ; auf « Wer kommt? » wäre die Zahl allein keine
   const zeigt = w.slice(0, w.length === ZEILEN + 1 ? w.length : ZEILEN), rest = w.length - zeigt.length;
   const text = [kopf, ...zeigt].map((x) => (q.mitarbeiter ? duStattName(x, q.mitarbeiter) : x)).concat( rest ? [`… und ${rest} weitere Zeilen`] : []).join("\n"), mein = q.ich ? ichStattDu(text) : text; return mein ? { text: mein } : null;   // `ich` : unter dem eigenen Namen, also « ich », nicht Wilys « du »
 }

@@ -6275,8 +6275,8 @@
    "id": "chat.dispoSenden",
    "titre_de": "Disposition schreibt in den Baustellenfaden",
    "appels": [
-    "src/modules/chat/components/DispoChatFaeden.jsx:363",
-    "src/modules/chat/components/DispoChatFaeden.jsx:458",
+    "src/modules/chat/components/DispoChatFaeden.jsx:364",
+    "src/modules/chat/components/DispoChatFaeden.jsx:476",
     "src/modules/chat/repository.js:1163",
     "src/modules/chat/repository.js:1242",
     "src/modules/chat/repository.js:1256"
@@ -6291,10 +6291,10 @@
      "cible": "nachrichten (mode tables)"
     }
    ],
-   "ecran": "DispoChatFaeden › DispoFaden (src/modules/chat/components/DispoChatFaeden.jsx:279)",
+   "ecran": "DispoChatFaeden › DispoFaden (src/modules/chat/components/DispoChatFaeden.jsx:280)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/modules/chat/logic.js:421 (darfDispoChatSchreiben = plan ∪ material de SCHREIB_BEREICHE, src/lib/roles.js:1095) ; porte src/modules/chat/repository.js:1241 ; écran src/modules/chat/components/DispoChatFaeden.jsx:315",
+   "droit": "src/modules/chat/logic.js:421 (darfDispoChatSchreiben = plan ∪ material de SCHREIB_BEREICHE, src/lib/roles.js:1095) ; porte src/modules/chat/repository.js:1241 ; écran src/modules/chat/components/DispoChatFaeden.jsx:316",
    "lot": "chat"
   },
   {
@@ -6319,7 +6319,7 @@
    "id": "chat.dispoAlsGelesen",
    "titre_de": "Baustellenfaden im Büro als gelesen quittieren",
    "appels": [
-    "src/modules/chat/components/DispoChatFaeden.jsx:353",
+    "src/modules/chat/components/DispoChatFaeden.jsx:354",
     "src/modules/chat/repository.js:1277",
     "src/modules/chat/repository.js:1278"
    ],
@@ -6333,10 +6333,10 @@
      "cible": "konversation_teilnehmer.letzte_lesung_am"
     }
    ],
-   "ecran": "DispoChatFaeden › DispoFaden (src/modules/chat/components/DispoChatFaeden.jsx:351)",
+   "ecran": "DispoChatFaeden › DispoFaden (src/modules/chat/components/DispoChatFaeden.jsx:352)",
    "declencheur": "ouverture d'écran",
    "profil": "einsatzleiter",
-   "droit": "src/modules/chat/logic.js:421 (darfDispoChatSchreiben = plan ∪ material de SCHREIB_BEREICHE, src/lib/roles.js:1095) ; porte src/modules/chat/repository.js:1241 ; écran src/modules/chat/components/DispoChatFaeden.jsx:315 ; jamais en nurLesen (DispoChatFaeden.jsx:352)",
+   "droit": "src/modules/chat/logic.js:421 (darfDispoChatSchreiben = plan ∪ material de SCHREIB_BEREICHE, src/lib/roles.js:1095) ; porte src/modules/chat/repository.js:1241 ; écran src/modules/chat/components/DispoChatFaeden.jsx:316 ; jamais en nurLesen (DispoChatFaeden.jsx:352)",
    "lot": "chat"
   },
   {
@@ -6369,7 +6369,7 @@
    "id": "chat.abteilungAntworten",
    "titre_de": "Abteilung antwortet dem Mitarbeiter im Postfach",
    "appels": [
-    "src/modules/chat/components/DispoChatFaeden.jsx:363",
+    "src/modules/chat/components/DispoChatFaeden.jsx:364",
     "src/modules/chat/pultAntwort.js:97",
     "src/modules/mitteilungen/MsgsView.jsx:78",
     "src/modules/chat/repository.js:1207",
@@ -6385,7 +6385,7 @@
    "ecran": "DispoPosteingang › DispoFaden (src/modules/chat/components/DispoPosteingang.jsx:80) ; MsgsView (src/modules/mitteilungen/MsgsView.jsx:78)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/modules/chat/logic.js:724 (darfAbteilungChat : rôles de CHAT_ABTEILUNGEN l.556-567, master/chefin par sonder.chat_alle_abteilungen l.666) ; porte src/modules/chat/repository.js:1209 ; écran src/modules/chat/components/DispoChatFaeden.jsx:314",
+   "droit": "src/modules/chat/logic.js:724 (darfAbteilungChat : rôles de CHAT_ABTEILUNGEN l.556-567, master/chefin par sonder.chat_alle_abteilungen l.666) ; porte src/modules/chat/repository.js:1209 ; écran src/modules/chat/components/DispoChatFaeden.jsx:315",
    "lot": "chat"
   },
   {
@@ -23008,7 +23008,7 @@
     "ou": "src/modules/chat/repository.js:1122"
    },
    "erkennung": {
-    "heute": "src/modules/chat/repository.js:1003 (cloche) ; src/modules/chat/components/DispoChatFaeden.jsx:113 (fokusKonvId ouvre le fil)",
+    "heute": "src/modules/chat/repository.js:1003 (cloche) ; src/modules/chat/components/DispoChatFaeden.jsx:114 (fokusKonvId ouvre le fil)",
     "brancher": "événement Netz « chat.frage_offen » quand un fil de chantier reste sans réponse du bureau au-delà d'un délai"
    },
    "signal_aus": [
@@ -23033,7 +23033,7 @@
      "profil": "einsatzleiter",
      "ecran": "DispoFaden",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/chat/components/DispoChatFaeden.jsx:353 (effet à l'ouverture et à chaque message)",
+     "auto_beleg": "src/modules/chat/components/DispoChatFaeden.jsx:354 (effet à l'ouverture et à chaque message)",
      "stufen": {
       "1": "compter le non-lu",
       "2": "aucun",
@@ -23045,7 +23045,7 @@
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "4": "src/modules/chat/components/DispoChatFaeden.jsx:353 (effet à l'ouverture et à chaque message)",
+      "4": "src/modules/chat/components/DispoChatFaeden.jsx:354 (effet à l'ouverture et à chaque message)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     },
@@ -23071,7 +23071,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/DispoChatFaeden.jsx:363 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/DispoChatFaeden.jsx:364 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
@@ -23149,7 +23149,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/DispoChatFaeden.jsx:363 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/DispoChatFaeden.jsx:364 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
@@ -43735,7 +43735,7 @@
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43743,7 +43743,7 @@
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43751,7 +43751,7 @@
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43759,7 +43759,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43767,7 +43767,7 @@
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43775,7 +43775,7 @@
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43783,7 +43783,7 @@
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43791,7 +43791,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/DispoChatFaeden.jsx:364 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {

@@ -981,6 +981,16 @@
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : 26.12 (Z3) : ausfuehren ruft vor der ersten Schreibung statusVorlegen({ ref, status: vorort }), der Status liegt damit zuerst auf dem Telefon ; scheitert der Check-in, nimmt zurueck() ihn wieder weg."
     ]
    ]
+  },
+  "src/modules/dispoteam/komm/bsWochen1226.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Neuf, lu en entier le 2026-12-26 : Lu en entier (30 lignes). Clé komm:baustellen_wochen_1226 éteinte : seulement les fils de la semaine ouverte, comme avant. Allumée : en plus les fils non archivés des semaines qui touchent aujourd'hui à aujourd'hui + 7 jours, et ceux que la cloche nomme dans toute semaine chargée, avec leur KW ; bsZeilen ne montre un fil d'une autre semaine que s'il a un message ou des non-lus. Fonctions pures, aucun droit neuf, rien d'écrit."
+    ]
+   ]
   }
  }
 }
