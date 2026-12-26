@@ -1,0 +1,3 @@
+### unfallfoto · gutes Netz : {"notifications":5,"event_idempotenz":1,"event_log":1,"event_log_2026_12":1,"arbeitsunfaelle":1,"fotoAmUnfall":1}
+ROT  zuhart   fotoAmUnfall 1 → 0 ; fotoAllein 0 → 1
+ROT : 1 von 2

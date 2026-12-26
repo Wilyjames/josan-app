@@ -180,3 +180,25 @@ Aucun. Je n'ai rien programmé et plus aucun de mes programmes ne tourne.
 - **Aller vite :** `hilfe.py` juge un texte d'aide en 10 secondes par phrase, sans construire l'app. Construire et jouer seulement les bonnes idées.
 - **Ce qui fait perdre du temps :** la grande série à chaque petit pas ; plusieurs mesures à la fois ; allonger des listes de phrases.
 - **Ma recommandation :** poser le lot de la partie 3, puis faire parler le Chef dix minutes à Wily et lire le journal. Dix vraies phrases vaudront plus que mille phrases fabriquées. Ensuite seulement, continuer le réglage.
+
+## 16. État le 26.12., 15:00
+**Poussé**
+| Branche | sha | État |
+|---|---|---|
+| `c4/fonctions-2-echt-1226` | 2a09f5a25a2d7553c3021d6b1fc5259ca6730d3a | contient 5066799f4a2 ; app construite et jouée (2 questions à 1440, serveur plein à 390, serveur simulé) ; suite entière en cours, pas encore verte ; après le 67 |
+| `c4/fonctions-2-ville-voix-1226` | 06a3ba1655863bcfbb05bcf2dc4e5cf1a639f616 | page de la ville, chez LOTS-VILLE ; jouée sur une page corrigée à la main, pas sur une page construite depuis les sources |
+| `c4/fonctions-2-meintest-1226` | 823fc0085458b39a323f89c3c6182b6c081e40be | outil de compte seulement (`VORN=1`), rien pour l'app |
+
+**Fait** : micro avec le vrai serveur (40 demandes, `FONCTIONS-2-MIKRO-1226.md`) ; accent, pistes A à D (`FONCTIONS-2-AKZENT-1226.md`) ; dix phrases pour le Chef (`CHEF-PARLE-A-WILY-1226.md`).
+
+**En cours** : suite entière par paquets de 120 fichiers ; 20 phrases neuves du Mitarbeiter en 6 voix, hors serveur.
+
+**Reste**
+1. Comparer les rouges de la suite à la base, puis sha à S5 et COORD.
+2. « Meintest du … ? » : rien au bureau ; chez le Mitarbeiter, décider après les phrases neuves, avec et sans `josan:wily_leser_vorn_1226`.
+3. Régler sur les vraies phrases du Chef. Aucune demande de ma part au serveur TEST aujourd'hui : elles sont pour lui.
+
+**Pièges**
+- La suite fait 14 903 fichiers. Avec un `--shard=i/16`, on ne voit rien avancer ; jouer par listes.
+- La mémoire de la machine a manqué une fois avec la suite et un autre essai en même temps.
+- La mesure de la partie C comptait aussi les phrases que l'app comprend déjà. Toujours comparer à ce que l'app répond.

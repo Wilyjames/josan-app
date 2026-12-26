@@ -229,3 +229,14 @@ Je n'ai reçu que trois messages directs du Chef ; ils portent « à moi ». Les
 1. Mettre en ligne `3c10fe54dac`, puis `47f8d2eb0d4d` après sa passe large.
 2. Finir la dimension Assistent (partie 5).
 3. Pour la compréhension, arrêter d'empiler les règles. Mesurer d'abord Wily avec la vraie KI sur 50 phrases neuves. Ensuite décider entre un meilleur lecteur entraîné et la KI, avec les règles comme garde-fou contre les cartes dangereuses. C'est mon avis, il n'est pas prouvé.
+
+---
+## Fenêtre neuve · état du 26.12.2026, 15:05
+**Tête poussée** : `850d81a8878a090a8ef8fee4a180b3c1fd39b069` sur `c4/zwilling-smart-1-1224` (contient le 67 final `311a25f1aa6`). **PAS ENCORE VERT.**
+**Fait** : gestes quand plusieurs personnes sont nommées (`141696cd46f`) ; un ordre en attente visible dans Lage (`80a48280ab9`) ; « ist das erledigt? » après un appui (`f3041c06c1e`) ; mot de passe d'une autre personne (`7ec2a643df9`) ; lignes déclarées d'App.jsx et AssistentFrage.jsx (`67e5d76eae3`) ; gardes du train 67 (`c73f74be8ef`, `850d81a8878`).
+**Essais** : passe large sur `1708d793a19` : 15 441 passés, 38 ignorés, 0 rouge. Gardes (1 091 fichiers) sur `67e5d76eae3` : 1 079 verts, 9 rouges, 1 ignoré, 2 coupés par la mémoire. Sur les 9 : 6 corrigés, les 2 « p057 » bâtissent l'app et passent seuls (le premier 4/4, le second en cours), 1 reste.
+**Rouge connu, pas à moi** : `lauf4/leser-anker-uebertragen` ⑪, le nom « lohn » sans décision (`lohn:konstat_monat_1226`).
+**En cours** : la liste des gardes rejouée sur `850d81a8878`.
+**Vu à l'écran** (app bâtie de `1708d793a19`, 1440, Fuhrpark) : Wily → « Heute », chaque ligne affichée a son bouton. Pas encore joué : l'appui jusqu'au bout, 390, « ist das erledigt? », la phrase du mot de passe.
+**Reste, dans l'ordre** : ces essais à l'écran ; images des réponses k1, k3, k4, k6, k7, n09 à refaire avec `outils/COORD/karte-66.tsv`, et 360 en plus (MA-TELEFON) ; un fondu au bord droit de la rangée au-dessus du champ ; vitesse (100 ms au bureau, 300 ms à 390 processeur ÷4) ; 50 phrases à l'aveugle ; trois manques (facture bloquée vue par l'Einsatzleitung, Monatsbericht par client, phrase v40) ; `CONCEPTS-100-1225.md` à tenir à jour.
+**Pièges** : les 1 107 essais qui lisent App.jsx ne sont pas dans la passe large, les jouer avant de dire « vert » ; les deux p057 se jouent un par un ; aucun banc pendant une passe (la mémoire lâche) ; après AssistentFrage.jsx, relancer `scripts/smart-assistent-1223/komplemente.mjs`.

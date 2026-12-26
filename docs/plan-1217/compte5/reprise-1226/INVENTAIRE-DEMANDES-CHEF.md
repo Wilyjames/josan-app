@@ -120,7 +120,7 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 | 🟡 | Smart et Wily dans le Zwilling, concepts à 100 % | SMART-1 (`CONCEPTS-100-1225.md`) | dès que vert |
 | 🟡 | « Vorschlag » visible dans la ville | LOTS-VILLE | 68 |
 | 🟡 | « Nicht gelesen » : lire vraiment | K7 (`fehler:lese_tuer_1226`) ; SMART-2 | 67 |
-| 🟡 | Wily : tous les Aufträge, toutes les questions | A1 (`FEHLT-1225.md`) ; A4 ses modules | 67, puis dès que vert |
+| 🟡 | Wily : tous les Aufträge, toutes les questions | A1 (`FEHLT-1225.md`, lot 1 : 8c75149d723, passage large pas encore fait) ; A4 ses modules | 67, puis dès que vert |
 | 🟡 | Micro, conversation fluide | FONCTIONS-2, vrai serveur au TEST | 67 |
 | 🟡 | CSS premium partout | CSS-BUERO | écran par écran |
 | 🟡 | Audit du serveur | Z1 ; K7 et COORD nettoyage 23:30 | ce soir |
