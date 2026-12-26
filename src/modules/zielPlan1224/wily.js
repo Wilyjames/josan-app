@@ -72,12 +72,26 @@ const letztes = (wer, jetzt) => { const x = LETZTE.get(klein(wer)); return x && 
 const antwortBauen = (kopf, { karten = [], mehr = [], chips = [] } = {}) => ({ sprache: "de", art: "antwort", kurz: true, saetze: [{ text: punkt(kopf), kopf: true }, ...karten, ...mehr.filter(Boolean).map((t) => ({ text: punkt(t) }))], gesten: [], ...(chips.length ? { vorschlaege: chips.map((t) => ({ text: t, frage: t })) } : {}) });
 const heuteVon = (jetzt) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(jetzt);
 
-/** Le plan que l'app tient : l'état entier (15 sources) s'il est là, sinon les semaines et les noms que Wily a déjà. */
-async function standVon(o, mit) {
+const WARTEN_MS = 20000, TEILE = [["antraege", "Abwesenheiten"], ["qualis", "Qualifikationen"]], fehltIm = (s) => TEILE.filter(([k]) => !(s && Array.isArray(s[k]))).map(([, n]) => n);
+const ganz = (s) => (s && Array.isArray(s.weeks) && s.weeks.length && !fehltIm(s).length ? s : null), KNAPP = (l) => `Ich rechne noch keinen Plan: ${l.join(" und ")} sind noch nicht gelesen. Versuch es gleich noch einmal.`;
+/** Le plan que l'app tient : l'état entier (15 sources). S5 26.12 : pas encore entier (l'app vient de s'ouvrir sur Wily), il est lu maintenant, par le même chemin que « Der beste Plan », et
+ *  attendu (20 s au plus). Jamais un plan sur des données à moitié : sans les Anträge, une personne en congé était proposée. Toujours pas là → { knapp: ce qui manque }, Wily le dit. */
+export async function standVon(o, mit, { dazu = null, frist = WARTEN_MS } = {}) {
   if (mit && mit.stand) return mit.stand;
-  try { const s = (await import("../v2/anschluss/appStand.js")).appStand(); if (s && Array.isArray(s.weeks) && s.weeks.length) return s; } catch { /* la lecture de Wily suit */ }
-  const d = (o.welt && o.welt.data) || {};
-  return Array.isArray(d.weeks) ? { weeks: d.weeks, sd: d.stammdaten || null, verf: null } : null;
+  let s = null;
+  try {
+    const { appStand, appStandAbonnieren } = await import("../v2/anschluss/appStand.js"); s = appStand();
+    if (!ganz(s)) {
+      const lesen = dazu || (async () => { const [WS, ZF] = await Promise.all([import("../v2/anschluss/wocheSelbst1221.js"), import("../../lib/v2Zufuhr.js")]); await Promise.all([WS.standMitWoche(), Promise.resolve(ZF.v2ZusatzLaden({ an: () => true, sofort: true })).catch(() => null)]); });
+      await new Promise((ok) => {
+        let gelesen = false, ab = null; const uhr = setTimeout(() => fertig(), frist), fertig = () => { clearTimeout(uhr); if (ab) ab(); ok(); }, schau = () => { if (gelesen && ganz(appStand())) fertig(); };
+        ab = appStandAbonnieren(schau); Promise.resolve().then(lesen).then(() => { gelesen = true; if (appStand()) schau(); else fertig(); }, () => fertig());
+      });
+      s = appStand();
+    }
+    if (ganz(s)) return s;
+  } catch (e) { console.warn("[ziel] der ganze Stand ist nicht gelesen", e); }
+  return ((s && Array.isArray(s.weeks)) || (o.welt && o.welt.data && Array.isArray(o.welt.data.weeks))) && fehltIm(s).length ? { knapp: fehltIm(s) } : null;
 }
 
 /** Une ligne par plan, telle que Wily la dit : le même chiffre que sur la page. */
@@ -112,6 +126,7 @@ async function zielLesen(o, mit = null) {
   if (z.fehlt.length) return { halt: `Es fehlt noch: ${z.fehlt.join(", ")}. Zum Beispiel: Baustelle Nord, 12 Leute, KW 2` };
   let stand = await standVon(o, mit);
   if (!stand) return { halt: "Der Plan ist nicht gelesen. Öffne den Wochenplan, dann rechne ich die drei Pläne." };
+  if (stand.knapp) return { halt: KNAPP(stand.knapp) };
   const { dreiPlaene, betragRolleFuer: betragRolle } = await import("./dreiPlaene.js");
   const jetzt = o.jetzt || new Date(), drole = o.kontext && o.kontext.drole;
   const lehren = await (await import("../erfahrung/lehrenVorschlag1224.js")).lehrenHolen(), heute = heuteVon(jetzt), { montagAb } = await import("./montag.js");
