@@ -58,5 +58,5 @@ export function geldUmleiten(f) {
   if (f.id === "wi-f31") return zeit && !f.baustelle && /\b(umsatz\w*|erlos\w*|gewinn\w*|verdien\w*|umgesetzt|kam|kommt|rein)\b/.test(t) && !/\b(jahr\w*|vorjahr\w*|quartal\w*)\b/.test(t);   // S1 24.12 : der Umsatz eines Monats steht in der Statistik
   if (JAHR.has(f.id) && !f.baustelle && (PROGNOSE.test(t) || zweiMonate(t, z.heute))) return true;
   if (JAHR.has(f.id)) return zeit || (!f.baustelle && ((vergleich && (GEGEN.test(t) || WARUM.test(t))) || MACHEN.test(t)));
-  return f.id === "wi-f9" && zeit && !f.baustelle && (z.genannt === "woche" || !z.genannt || /\b(uns|firma|alles|insgesamt)\b/.test(t)) && !/\b(ohne lohn\w*|fahrt|reise|grosst\w*|am meisten)\b/.test(t);
+  return f.id === "wi-f9" && zeit && !f.baustelle && (z.genannt === "woche" || !z.genannt || /\b(uns|firma|alles|insgesamt|zusammen|gesamtkosten)\b|\bwie hoch (?:waren|sind|war|ist) die (?:gesamten )?kosten (?:im|vom|fur)\b/.test(t)) && !/\b(ohne lohn\w*|fahrt|reise|grosst\w*|am meisten)\b/.test(t);
 }

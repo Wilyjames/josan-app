@@ -1,7 +1,7 @@
 // « Wily damit beauftragen » (team:wily_aus_chat_1225) : aus der Nachricht eines Kollegen der Satz, den man selbst sagen würde ; was in den Chat zurückgeht. Erfundene Welt.
 import { describe, it, expect } from "vitest";
-import { satzAusNachricht, andereSicht, mitTag, ichStattDu, satzFuerMich, fuerWen, duStattName, ohneFahrer } from "../../modules/wilyChat1225/satz.js";
-import { weitereZeilen } from "../../modules/assistent/wirt1224.js";
+import { satzAusNachricht, andereSicht, mitTag, ichStattDu, satzFuerMich, fuerWen, duStattName, ohneFahrer, alsAuftrag } from "../../modules/wilyChat1225/satz.js";
+import { weitereZeilen, antwortFuer } from "../../modules/assistent/wirt1224.js";
 import { ergebnisText, nurBuero } from "../../modules/wilyChat1225/post.js";
 const W = { personen: ["Linus Tannreich", "Bruno Probst-Probe", "Dario Beispiel"], baustellen: ["Testdorf BÜ", "Musterstadt Gbf"], kunden: [] }, JETZT = new Date("2026-12-25T10:00:00Z"), HEUTE = "2026-12-25T08:00:00Z";
 const s = (text, mehr = {}) => (satzAusNachricht({ text, von: "Linus Tannreich", am: HEUTE, woerter: W, jetzt: JETZT, ...mehr }) || {}).satz;
@@ -78,4 +78,14 @@ describe("die Antwort an den Mitarbeiter : « du », und wer fährt, bleibt unge
     expect(a("Bruno Probst-Probe fährt mit Dario Beispiel nach Testdorf BÜ.", ["Treffpunkt: Lager"])).toEqual({ fremd: true }); expect(ohneFahrer("Bruno Probst-Probe fährt mit Dario Beispiel nach X.", N, W.personen)).toContain("Dario");
   });
   it("« Alle Mitarbeiter » und das Büro : kein « du », kein Fahrer", () => { const t = `${N} fährt um 06:00 Uhr mit Bruno Probst-Probe nach Testdorf BÜ.`; expect(a(t, [], { mitarbeiter: "" })).toEqual({ fremd: true }); expect(a(t, [], { mitarbeiter: undefined })).toEqual({ text: t }); });
+});
+
+describe("wie man im Büro bittet : daraus wird Wilys Auftrag", () => {
+  const f = (t) => alsAuftrag(t, W);
+  it("die gehörten Fassungen", () => { for (const [t, s] of [["Kann jemand den Urlaub von Dario Beispiel genehmigen?", "Bitte den Urlaub von Dario Beispiel genehmigen"], ["Kann bitte jemand dem Team in Musterstadt Gbf schreiben: Treffpunkt ist Tor Nord", "Bitte dem Team in Musterstadt Gbf schreiben: Treffpunkt ist Tor Nord"], ["Wir müssen Testdorf BÜ vom 28.12. bis 30.12. planen, 7 bis 15 Uhr, eine SA und zwei SI", "Bitte Testdorf BÜ vom 28.12. bis 30.12. planen, 7 bis 15 Uhr, eine SA und zwei SI"],
+    ["XX-UE 103 muss am 12.01.2027 um 8 Uhr zur Inspektion in die Werkstatt, trägt das bitte jemand ein?", "Lege einen Werkstatt-Termin für XX-UE 103 am 12.01.2027 um 8 Uhr an: Inspektion"], ["Testdorf BÜ braucht bis 30.12. noch 5 Absperrgitter", "Lege den Bedarf für Testdorf BÜ an: 5 Absperrgitter bis 30.12."], ["In Musterstadt Gbf fehlte die Absperrung am Zugang, das müssen wir als Abweichung erfassen", "Erfass eine Abweichung zu Musterstadt Gbf: Die Absperrung am Zugang fehlte"],
+    ["Die Verwaltung soll bitte bis Montag die Schlüssel prüfen", "Weise der Verwaltung eine Aufgabe zu: die Schlüssel prüfen, bis Montag"], ["Dario Beispiel zieht am 26.12. aus der Unterkunft aus", "Beende die Unterkunft von Dario Beispiel am 26.12."], ["Dario Beispiel braucht noch eine Schulung Erste Hilfe, 12.01.2027 bis 13.01.2027", "Lege eine Schulung für Dario Beispiel an: Erste Hilfe, von 12.01.2027 bis 13.01.2027"],
+    ["Kunde Eins kommt am 12.01.2027 um 10 Uhr nach Musterstadt Gbf, bereitet das bitte vor", "Bereite den Kundentermin für Musterstadt Gbf am 12.01.2027 um 10 Uhr vor"], ["Hat noch jemand Platz im Auto nach Testdorf BÜ am Dienstag?", "Gibt es am Dienstag noch einen freien Platz im Auto nach Testdorf BÜ?"]]) expect(f(t), t).toBe(s); });
+  it("eine Frage an die Leute, ein Bericht, ein Nein : bleibt stehen", () => { for (const t of ["Kann jemand am Montag arbeiten?", "Kann jemand für Dario Beispiel einspringen?", "Kann mir jemand sagen, wo der Schlüssel ist?", "Wir müssen das nicht planen", "Testdorf BÜ braucht noch 2 Leute", "Die Verwaltung soll das nicht wissen", "Testdorf BÜ braucht noch Zeit", "Dario Beispiel zieht um", "Wir müssen reden", "Welche Fahrzeuge sind frei?"]) expect(f(t), t).toBe(t); expect(alsAuftrag("Kann jemand den Urlaub eintragen?", null)).toBe("Kann jemand den Urlaub eintragen?"); });
+  it("ein Ja, das nur einen Schirm öffnet, ist nicht « erledigt »", () => { const x = (id, schritte) => antwortFuer([{ id: 1, text: "t", lauf: { ok: true }, befehl: { titel: "Autos", auftrag: { id, schritte } } }]), q = { text: "Bitte stellt die Autos zusammen" }; expect(ergebnisText(q, x("fahrten:vorbereitet", [{ porte: "gehZu" }]))).toBe(null); expect(ergebnisText(q, x("oeffnen", [{ porte: "planSatz", args: {} }]))).toBe(null); expect(ergebnisText(q, x("oeffnen", [{ porte: "planSatz", args: { ja: true } }]))).toEqual({ text: "Erledigt: „Bitte stellt die Autos zusammen“" }); expect(ergebnisText(q, x("aufgabe-zuweisen", [{ porte: "aufgabeAnlegen" }]))).toEqual({ text: "Erledigt: „Bitte stellt die Autos zusammen“" }); });
 });

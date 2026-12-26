@@ -849,7 +849,7 @@ function wochentagDatum(text, jetzt) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(heute || ""));
   if (!m) return null;
   const wt = (new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay() + 6) % 7;   // 0 = lundi, comme la grammaire
-  const plus = z.naechsteWoche ? (7 - wt) + z.wochentag : ((z.wochentag - wt + 7) % 7) || 7;   // le même jour qu'aujourd'hui = dans sept jours (« heute » dit aujourd'hui ; tranché le 22.11)
+  const plus = z.naechsteWoche ? (7 - wt) + z.wochentag : ((z.wochentag - wt + 7) % 7) || (/(?:^|\s)(?:nächste|kommende)[nrsm]?\s/iu.test(String(text)) ? 7 : 0);   // une question posée un vendredi sur « Freitag » parle d'aujourd'hui ; « nächsten Freitag » : dans sept jours (COORD, 25.12 ; avant : toujours sept jours, 22.11)
   return berlinTagPlus(heute, plus) || null;
 }
 

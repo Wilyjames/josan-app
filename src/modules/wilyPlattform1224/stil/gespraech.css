@@ -61,7 +61,7 @@
 .wpl[data-wpl="gespraech"]:not(#_) .ja-karte>.ja-karte-kopf{display:contents}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-karte .ja-name{grid-column:1;min-width:0;color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);font-weight:600;line-height:1.35;letter-spacing:-.018em;overflow-wrap:break-word}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-karte .ja-pille{grid-column:2;grid-row:1/span 2;align-self:center;max-width:16rem;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--tx-body);font-size:calc(var(--fs-lg)*.9667);font-weight:550;line-height:1.35;letter-spacing:-.012em;text-align:end;text-transform:none;white-space:normal}
-.wpl[data-wpl="gespraech"]:not(#_) .ja-karte>.ja-karte-z{grid-column:1;min-width:0;margin:0;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:400;line-height:1.4;overflow-wrap:break-word}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-karte>.ja-karte-z{grid-column:1;min-width:0;white-space:pre-line;margin:0;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:400;line-height:1.4;overflow-wrap:break-word}
 /* des noms sans détail : une phrase, pas des pastilles */
 .wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-namen{display:block;margin:0;padding:.875rem 0;border:0;border-block:1px solid var(--linie);background:none;list-style:none;color:var(--tinte);font-size:var(--fs-lg);line-height:1.65}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-karten+.ja-namen{border-top:0}

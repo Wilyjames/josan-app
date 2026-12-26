@@ -2,6 +2,7 @@
 //  Der Server schreibt nach dem Klang und kennt weder die Namen noch die Sätze dieses Hauses (« Wo ist er nur heute » für « Wo ist Enno heute ») ; das kleine Ohr des Geräts kennt sie, irrt aber bei freien Sätzen.
 //  Die Namen verlassen das Gerät nicht : gerichtet wird hier, NACH dem Text. Ist es nicht entschieden, stehen beide Lesarten zum Antippen. Rein, ohne Netz, ohne Speicher.
 import { klangVon, klangWeit } from "./ohrSuche1225.js";
+import { istKern, KERN_GANZ, kernNah } from "./kernSatz1226.js";
 import { zahlGesagt } from "./ohrHaus1225.js";
 
 export const GRENZE = Object.freeze({ geraet: 0.42, nahe: 0.3, fern: 0.45, weit: 0.62, gleich: 0.15, haus: 0.2, vor: 0.05, frage: 0.36, name: 0.3 });
@@ -25,7 +26,7 @@ export function fernBauen(haus, namen = {}, kennt = null) {
   /** Wörter → Stellen : { art, w } ; ein ganzer Name ist eine Stelle. */
   const stellen = (w) => { const aus = []; for (let i = 0; i < w.length;) { const r = lang.find((x) => x.w.every((y, k) => w[i + k] === y)); if (r) { aus.push({ art: r.art, w: r.w }); i += r.w.length; } else { aus.push({ art: art.get(w[i]) || w[i], w: [w[i]] }); i++; } } return aus; };
   const muster = new Map(), drei = new Set(), eigen = new Set();
-  for (const s of haus.saetze) { const t = stellen(s.split(" ")); muster.set(t.map((x) => x.art).join(" "), t); const a = ["<", "<", ...t.map((x) => x.art), ">"]; for (let i = 2; i < a.length; i++) { drei.add(a[i - 2] + " " + a[i - 1] + " " + a[i]); eigen.add(a[i]); } }
+  for (const s of [...haus.saetze, ...KERN_GANZ]) { const t = stellen(s.split(" ")); muster.set(t.map((x) => x.art).join(" "), t); const a = ["<", "<", ...t.map((x) => x.art), ">"]; for (let i = 2; i < a.length; i++) { drei.add(a[i - 2] + " " + a[i - 1] + " " + a[i]); eigen.add(a[i]); } }
   const fest = [...muster.values()].filter((t) => t.length > 1).map((t) => ({ t, frei: t.some((x) => x.art[0] === "{"), k: klang(t.flatMap((x) => x.w)) }));
   /** So sagt man es hier : 2 ein Satz der Liste, 1 jede Folge von drei Wörtern kommt vor, 0 fremd. */
   const hier = (w) => { const t = stellen(w), k = t.map((x) => x.art); if (muster.has(k.join(" "))) return 2; const a = ["<", "<", ...k, ">"]; for (let i = 2; i < a.length; i++) if (!drei.has(a[i - 2] + " " + a[i - 1] + " " + a[i])) return 0; return k.length > 2 ? 1 : 0; };
@@ -39,7 +40,7 @@ export function fernBauen(haus, namen = {}, kennt = null) {
   function naechste(k, namenHier, grenze) {
     const aus = []; for (const m of fest) { if (!m.frei) { if (Math.abs(m.k.length - k.length) > grenze * 1.6 * k.length) continue; const d = weit(k, m.k, grenze); if (d <= grenze) aus.push({ d, w: m.t.flatMap((x) => x.w) }); continue; }
       const f = m.t.filter((x) => x.art[0] === "{"); if (f.length > 1) continue; for (const r of namenHier) { if (r.art !== f[0].art) continue; const w = m.t.flatMap((x) => (x.art[0] === "{" ? r.w : x.w)), kw = klang(w); if (Math.abs(kw.length - k.length) > grenze * 1.6 * k.length) continue; const d = weit(k, kw, grenze); if (d <= grenze) aus.push({ d, w }); } }
-    return aus.sort((a, b) => a.d - b.d).slice(0, 6);
+    for (const x of aus) x.r = x.d - (istKern(x.w.join(" ")) ? 0.06 : 0); return aus.sort((a, b) => a.r - b.r).slice(0, 6);   // klingen zwei fast gleich, zuerst der häufige Satz (« heute krank » vor « am Mittwoch krank »)
   }
   /** Wie gut kennt dieses Haus den Satz ? 2, 1 (hier) ; 0 : lauter echte Wörter ; -1 : Wörter, die es nicht gibt. */
   const wert = (w) => { const h = hier(w); return h || (w.every(gibtEs) ? 0 : -1); };
@@ -48,6 +49,10 @@ export function fernBauen(haus, namen = {}, kennt = null) {
     const t = (haengt(T) ? "" : klein(T)).split(" ").filter(Boolean), zwei = V && V.gleich && V.gleich.meinst ? V.gleich.meinst : null, v = V && V.text ? klein(V.text).split(" ").filter(Boolean) : [], kt = klang(t), kv = klang(v), seins = () => ({ art: "gut", text: T, server: true }), meins = () => ({ art: "gut", text: V.text, vomGeraet: true });
     if (!t.length) return zwei ? { art: "frage", meinst: zwei } : v.length && wert(v) >= 0 && (V.haus || hier(v)) ? meins() : { art: T ? "schlecht" : v.length ? "schlecht" : "leer" }; if (t.join("") === v.join("")) return seins();
     const wT = wert(t), wV = v.length ? (V.haus && !zwei ? 2 : wert(v)) : -2, d = v.length ? weit(klang(ohneZahl(t)), klang(ohneZahl(v))) : 0, nT = stellen(t).filter((x) => x.art[0] === "{"), nV = stellen(v).filter((x) => x.art[0] === "{");
+    if (zwei && V.gleich.kern) {   // ein kurzer Satz, halb verstanden (kernSatz1226.js) : der Server darf wählen ; einen anderen Satz nur, wenn beide Ohren ihn frei so hörten
+      const f = klang(klein(V.frei).split(" ")), z = zwei.map((x) => ({ x, d: weit(kt, klang(klein(x).split(" "))) })).sort((a, b) => a.d - b.d); if (z[0].d <= 0.12 && z[1].d - z[0].d >= G.vor) return { art: "gut", text: klein(z[0].x) };
+      const kurz = kernNah(T); if (kurz) return { art: "gut", text: kurz }; return wT >= 0 && weit(kt, f) <= 0.2 ? seins() : { art: "frage", meinst: zwei, schlecht: true };
+    }
     if (zwei) {   // das Gerät schwankt zwischen zwei Sätzen : der Server entscheidet, wenn er deutlich näher an einem liegt
       const z = zwei.map((x) => ({ x, w: klein(x).split(" ") })).map((x) => ({ ...x, d: weit(kt, klang(x.w)), h: hier(x.w) })).sort((a, b) => a.d - b.d);
       if (wT === 2) return seins(); if (z[0].d <= G.geraet && z[1].d - z[0].d >= G.vor && z[0].h) return { art: "gut", text: z[0].w.join(" ") }; if (z[0].d <= G.weit) return { art: "frage", meinst: z.map((x) => x.w.join(" ")) };
@@ -57,7 +62,7 @@ export function fernBauen(haus, namen = {}, kennt = null) {
     }
     if (wT < 0 && wV === 0 && d <= 0.05 && t.length < 9) return meins();   // gleicher Klang, aber nur das Gerät schreibt echte Wörter (« Frey », « frei »)
     //  Das Gerät hat keinen Satz des Hauses : der Server führt ; nur Namen, und was hier sicher so gesagt wird, wird gerichtet.
-    if (wT === 2) return seins(); const w = t.slice(); let neu = false;
+    if (wT === 2) return seins(); const kurz = kernNah(T); if (kurz) return { art: "gut", text: kurz }; const w = t.slice(); let neu = false;
     for (const x of namenIn(t)) { const alt = w.slice(x.i, x.i + x.n); if (alt.includes(null) || alt.every((y) => art.has(y)) || (x.d > 0.12 && t.slice(x.i, x.i + x.n).every(gibtEs) && !v.some((y) => art.has(y)))) continue; for (let i = x.i; i < x.i + x.n; i++) w[i] = null; w[x.i] = x.r.w.join(" "); neu = true; }
     const rein = neu ? w.filter((x) => x != null).join(" ") : null, mit = () => (rein ? { art: "gut", text: rein } : seins()); if (wT === 1 || (rein && hier(rein.split(" ")))) return mit();
     const rufen = [...nV.map((x) => ({ art: x.art, w: x.w })), ...namenIn(t).slice(0, 4).map((x) => x.r)], nah = naechste(kt, rufen, G.frage), erst = nah[0], zweit = nah.find((x) => x !== erst && x.w.join(" ") !== erst.w.join(" "));

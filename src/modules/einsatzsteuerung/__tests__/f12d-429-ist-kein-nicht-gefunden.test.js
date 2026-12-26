@@ -10,10 +10,11 @@
 // ============================================================
 import { it, expect, vi, beforeEach, afterEach } from "vitest";
 import { setDemo, MEM } from "../../../lib/storage.js";
+import { _adresseEinmalVergessen } from "../../../lib/adresseEinmal1225.js";
 import { holenMitQuelle } from "../strecke-holen.js";
 
 const STRECKE = { von: "Teststrasse 1, 99999 Testort", nach: "Testweg 2, 99998 Testdorf" };
-beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; });
+beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; _adresseEinmalVergessen(); });   // chaque essai = une page neuve
 afterEach(() => { vi.unstubAllGlobals(); });
 
 it("un 429 des sources n'est pas « Startadresse nicht gefunden »", async () => {
