@@ -8,7 +8,7 @@ it("das Büro : die Redensart wird der Auftrag ihrer Karte", () => {
   expect(k("Einmal Strg+Z für die Planung, bitte.")).toBe("Mach die letzte Änderung rückgängig");
   expect(k("Kannste mir sagen, ob es Silvester am Gbf stürmt?")).toBe("Wetter Silvester am Gbf?");
   expect(k("Ennos Fahrt streichen komplett")).toBe("Lös die Fahrt von Enno auf");
-  expect(k("Wir brauchen dringend Absperrgitter, frag die an.")).toBe("Weise der Materialwirtschaft eine Aufgabe zu: Absperrgitter bereitstellen, bis heute");
+  expect(k("Wir brauchen dringend Absperrgitter, frag die an.")).toBe(null);   // COORD 26.12 : Wily fragt, wie viele, und setzt keinen Tag (sachenFrage1226.js)
   expect(k("Das speichern für Projekt Eins, später gucken")).toBe("Speichere die Variante für Projekt Eins");
 });
 it("die App des Mitarbeiters", () => {
@@ -45,7 +45,7 @@ it("Zug 69 : was nach dem Zug 65 verloren ging, und jedes Mal das Gegenteil", ()
   expect(m("Ich lass meine Schicht, wie sie ist, lehn die Anfrage von Elif ab")).toBe("Ich lehne den Tausch mit Elif ab"); expect(m("Sitzplatz wieder freigeben")).toBe("Ich fahre nicht mit");
   for (const s of ["Ich sage die Schicht am 30.12. ab", "Ich nehme die Anfrage von Elif an", "Sitzplatz im Bus behalten"]) expect(m(s), s).toBe(null);
 });
-it("« Fordere vier Helme an » geht an die Materialwirtschaft ; Leute und Nachweise nicht", () => {
-  expect(k("Fordere vier Helme an", "einsatzleiter")).toBe("Weise der Materialwirtschaft eine Aufgabe zu: Vier Helme bereitstellen, bis heute");
+it("« Fordere vier Helme an » : Wily fragt ; Leute und Nachweise nicht", () => {
+  expect(k("Fordere vier Helme an", "einsatzleiter")).toBe(null);   // COORD 26.12 : kein erfundener Tag ; Wily fragt nach der Baustelle (sachenFrage1226.js)
   for (const s of ["Fordere vier Helfer an", "Fordere drei Nachweise an"]) expect(k(s, "einsatzleiter"), s).toBe(null); expect(k("Fordere vier Helme an", "material")).toBe(null);
 });
