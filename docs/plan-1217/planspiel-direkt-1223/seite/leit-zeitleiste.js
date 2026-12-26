@@ -27,10 +27,12 @@ const LEITZL = window.LEITZL = (() => {
     frei(); if (h === war) return; war = h; const f = document.activeElement, i = f && el.contains(f) ? f.dataset.do : ''; el.innerHTML = h; if (i) { const n = el.querySelector(`[data-do="${i}"]`); if (n) n.focus({ preventScroll: true }); }
     if (!br) { br = el.querySelector('.zl-gleis').clientWidth; if (br) zeigen(); }
   }
-  const zeile = q => ({ t: `<span class="zl-l">${rein(q.was)}</span>`, u: rein([q.wann[0].toUpperCase() + q.wann.slice(1), q.folge].filter(Boolean).join(' · ')), z: q.art === 'schicht' ? 'x' : 'w', i: q.art === 'schicht' ? 'site' : 'clock', r: q.std ? KLAR.hs(q.std) : '', ...(q.art === 'schicht' && q.d >= 0 && OBJ[q.d] ? { d: q.d } : { d: -1, do: q.hin }) });
-  const liste = (l, titel, satz) => ZAHLEN.zeigen({ titel, satz, l: l.map(zeile), fest: 1, knopf: '', zusatz: kn('zu', 'Schließen', 'check') });
+  /* Liegen alle am selben Tag, sagt ihn der Titel ; in der Zeile steht dann nur noch die Uhrzeit */
+  const TAGWORT = /^(heute|morgen|[A-Z][a-z] \d\d\.\d\d\.)(, |$)/, einTag = l => l.length > 1 && new Set(l.map(q => (TAGWORT.exec(q.wann) || [])[1] || (/^läuft|^seit/.test(q.wann) ? 'heute' : q.wann))).size === 1, gr = t => (t ? t[0].toUpperCase() + t.slice(1) : '');
+  const zeile = (q, knapp) => ({ t: `<span class="zl-l">${rein(q.was)}</span>`, u: rein(gr([knapp ? q.wann.replace(TAGWORT, '') : q.wann, q.folge].filter(Boolean).join(' · '))), z: q.art === 'schicht' ? 'x' : 'w', i: q.art === 'schicht' ? 'site' : 'clock', r: q.std ? KLAR.hs(q.std) : '', ...(q.art === 'schicht' && q.d >= 0 && OBJ[q.d] ? { d: q.d } : { d: -1, do: q.hin }) });
+  const liste = (l, titel, satz, eins) => ZAHLEN.zeigen({ titel, satz, l: l.map(q => zeile(q, eins && einTag(l))), fest: 1, knopf: '', zusatz: kn('zu', 'Schließen', 'check') });
   Object.assign(ACT, {
-    zlP: n => { const p = Z && Z.punkte[n]; if (!p) return; if (p.n === 1 && p.l[0].hin) return act(p.l[0].hin); liste([...p.l].sort((a, b) => !!b.mein - !!a.mein), p.titel, 'Tippe eine Zeile an, um zur Sache zu gehen.'); },
+    zlP: n => { const p = Z && Z.punkte[n]; if (!p) return; if (p.n === 1 && p.l[0].hin) return act(p.l[0].hin); liste([...p.l].sort((a, b) => (TEL.matches ? 0 : !!b.mein - !!a.mein)), p.titel, 'Tippe eine Zeile an, um zur Sache zu gehen.', 1); },
     zlAlle: () => { if (!Z) return; if (!Z.alle.length) return modus(3); liste(Z.alle, `${Z.satz}${Z.fristen ? `, ${zahl(Z.fristen, 'Frist', 'Fristen')}` : ''}`, 'Bis zu 7 Tage voraus, das Früheste zuerst.'); },
   });
   { const alt = zeitleiste; zeitleiste = (...a) => { const o = alt(...a); try { zeigen(); } catch (e) { console.warn('[leit-zeitleiste]', e); } return o; }; }
