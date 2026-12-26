@@ -6,7 +6,7 @@
 //  `quittiert` (maAnsichtLesequittung(viewAs) : faux en vue empruntée). Nur-Ansicht : rien ne part.
 //  Composants de chat de la palette : .mx-chat, .mx-ch-h, .mx-msgs, .mx-bm, .mx-bb, .mx-comp, .mx-sendb.
 // ============================================================
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react"; import { zeitOderLeer } from "../../lib/zeitOderLeer.js";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from "./dispoFaden.js"; import { erledigtSiebenAn, problemGlockeWeg } from "../notifications/erledigtSieben1223.js"; import { maNachrichtLaeuten, maNachrichtWeg } from "../notifications/maNachrichtGlocke.js";
 import { frage } from "../../lib/frage.js"; import { dossierAuditGefallen } from "../../lib/dossierAudit1219.js";
@@ -113,7 +113,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
                   <button type="button" className="mx-mini" data-a="w-dispo-ed-zu" aria-label={tt("Abbrechen")} onClick={() => setEd(null)}>{"✕"}</button>
                 </span>
               ) : <span className="mx-txt">{fadenAnhangVon(m.anhang) && <TeamAnhang ort={fadenOrt(maId)} id={m.anhang.id} a={m.anhang} toast={toast} />}<NachrichtText text={ohneDateiname(m.text, fadenAnhangVon(m.anhang))} tt={tt} />{m.edit && <i>{` (${tt("bearbeitet")})`}</i>}</span>}
-              <span className="mx-tm2">{m.from === "ma" && <WartetAufNetz schluessel="state:msgs" id={m.id} klasse="" />}{tt(TOPICS[msgTopic(m)])} · {new Date(m.ts).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span>
+              <span className="mx-tm2">{m.from === "ma" && <WartetAufNetz schluessel="state:msgs" id={m.id} klasse="" />}{[tt(TOPICS[msgTopic(m)]), zeitOderLeer(m.ts, (d) => d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }))].filter(Boolean).join(" · ")}</span>
               {!nurLesen && setMsgs && !(ed && ed.id === m.id) && msgZitat(m, name) && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === m.id ? "ja" : undefined} data-a="w-dispo-antw" data-v={m.id}
                 onClick={(e) => { e.stopPropagation(); antworten(m); }} data-anker="ma-team-b1.dispo-antworten">{"↩ "}{tt("Antworten")}</button>}
               {onWily && !nurLesen && lesbar(m, m.from === "ma") && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === m.id ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); wily(m, i); }} data-anker="ma-team.wily-beauftragen">{tt("Wily damit beauftragen")}</button>}

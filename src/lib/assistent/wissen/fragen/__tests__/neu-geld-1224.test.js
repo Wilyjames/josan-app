@@ -19,7 +19,7 @@ describe("Rechnungen eines Kunden, der nicht in den Stammdaten steht", () => {
   });
   it("bezahlt oder nicht", () => {
     expect(g("Hat Kunde Drei schon bezahlt?")).toContain("Ja, Kunde Drei hat alles bezahlt."); expect(g("Hat Kunde Zwei schon bezahlt?")).toContain("Nicht alles: Bei Kunde Zwei ist 1 Rechnung offen, 1 bezahlt."); expect(g("Hat Kunde Eins schon bezahlt?")).toContain("Nein, bei Kunde Eins sind 2 Rechnungen noch offen, 1 davon überfällig.");
-    expect(g("Hat Kunde Fünf schon bezahlt?")).toContain("Zu Kunde Fünf steht keine Rechnung im Rechnungsausgang.");
+    expect(g("Hat Kunde Fünf schon bezahlt?")).toContain("Für Kunde Fünf ist keine Rechnung eingetragen.");
   });
   it("wann das Geld kam : das Datum, oder der Satz, dass es fehlt ; nie eine Null", () => {
     expect(g("Wann hat Kunde Zwei das letzte Mal bezahlt?")).toContain("Kunde Zwei: Die letzte Zahlung kam am 09.12.2026."); expect(g("Wann hat Kunde Drei zuletzt bezahlt?")).toContain("Kunde Drei: 1 Rechnung ist bezahlt. Wann, ist nicht eingetragen.");
