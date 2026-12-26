@@ -21,17 +21,24 @@
 //  MA-TELEFON 25.12.2026 : une ouverture courte (regarder, fermer) ne retenait rien — la liste attendait 1,5 s de silence. Elle se range maintenant au fil de l'eau et à la fermeture ;
 //  tant que le démarrage n'est pas fini, ce qui a été lancé d'avance et pas encore demandé y reste : une ouverture courte ne raccourcit pas la liste.
 //  Et elle part dès que la session est là, si CET appareil a lu la clé « an » la dernière fois (data/vorLesenKarte1223.js#vorLesenVorKarte), sans attendre la carte (84 Ko).
+//  A5 · 26.12.2026 : AU BUREAU AUSSI, sous sa propre clé `perf:buero_vorlesen_1226` (AUS par défaut ; fiche docs/schalter/perf-buero-vorlesen-1226.md). Le code vient de l'appareil, mais à 400 kbit/s
+//  les lectures de la Lage se suivaient pendant 14 s. Mêmes règles, mêmes gardes ; en plus les lectures et les écritures du Zwilling que perf:start_lesen_1223 connaît déjà (prouvées sur la base du banc).
+//  Le premier démarrage d'un appareil sur une ligne lente : le code met 45 s, la fenêtre était déjà fermée et rien n'était retenu. Sans liste, le temps compte maintenant depuis la première lecture de l'app.
 // ============================================================
 import { leseFensterAuf, leseSchluessel } from "../modules/planspielFassung/direkt/leseFenster.js";
 import { aufKanalVerbunden, kanalZustand } from "./kanalstatus.js";
-import { letzteRolleLesen } from "./letzteRolle.js";
+import { letzteRolleLesen } from "./letzteRolle.js"; import { START_LESER, START_NUR_ZWILLING } from "./startLesen1223.js";
 
 export const MA_VORLESEN_SCHALTER = "perf:ma_vorlesen_1223";
+export const BUERO_VORLESEN_SCHALTER = "perf:buero_vorlesen_1226";
+/** La clé qui vaut pour cet appareil : celle du dernier profil. */
+export const vorLesenSchalter = (rolle = letzteRolleLesen()) => (rolle && rolle !== "mitarbeiter" ? BUERO_VORLESEN_SCHALTER : MA_VORLESEN_SCHALTER);
 export const VORLESEN_ABLAGE = "josan:vorlesen1223";
 export const FENSTER_ZU_MS = 15_000;   // au-delà, l'app lit comme hier
 export const MERKEN_MS = 12_000;       // ce que l'app demande dans ce temps est « le démarrage »
 export const KANAL = "app_state_rt", KANAL_GEDULD_MS = 2500, ABLEGEN_NACH_MS = 1500;
 export const HOECHSTENS = 48, ZEICHEN_HOECHSTENS = 36_000, NIE_HOECHSTENS = 60;
+export const BUERO_HOECHSTENS = 96, BUERO_ZEICHEN = 72_000, OHNE_LISTE_MS = 180_000;   // le bureau fait 70 à 80 lectures avant sa Lage
 /** Des lectures dont le nom ne suit pas la règle « _lesen ». Chacune est STABLE en base (banc). */
 export const MA_LESER = Object.freeze(["chat_faden_bilanz"]);
 // Jamais retenu sur l'appareil : la photo d'une personne (sa clé porte un nom).
@@ -53,33 +60,34 @@ let schon = false;
  */
 export function vorLesenStarten(client, konto, { rolle = letzteRolleLesen(), hoeren = null, kanal = () => kanalZustand(KANAL), speicher = typeof localStorage === "undefined" ? null : localStorage, uhr = setTimeout } = {}) {
   const rest = client && client.rest;
-  if (schon || !konto || !speicher || rolle !== "mitarbeiter" || !rest || typeof rest.fetch !== "function") return null;
-  schon = true;
+  if (schon || !konto || !speicher || !rolle || !rest || typeof rest.fetch !== "function") return null;
+  schon = true; const buero = rolle !== "mitarbeiter", LESER = buero ? [...MA_LESER, ...START_LESER] : MA_LESER, hoechstens = buero ? BUERO_HOECHSTENS : HOECHSTENS, zeichen = buero ? BUERO_ZEICHEN : ZEICHEN_HOECHSTENS;
   const wurzel = String(rest.url || "").replace(/\/$/, ""), alt = lies(speicher), mein = alt && alt.konto === konto ? alt : { liste: [], nie: [] };
   const nie = new Set(Array.isArray(mein.nie) ? mein.nie : []), gespielt = new Map(), gesehen = new Map(); let offen = true, merkt = true;
-  const f = leseFensterAuf(client, { leser: MA_LESER }), lesen = rest.fetch;
+  const f = leseFensterAuf(client, { leser: LESER, ...(buero ? { nurZwilling: START_NUR_ZWILLING } : {}) }), lesen = rest.fetch;
   // ce que l'app demande passe ici d'abord : on note, on ne change rien
   const notieren = (u, o) => {
     if (merkt) try {
-      const k = leseSchluessel(u, o, MA_LESER), url = String(u || "");
-      if (k && url.startsWith(wurzel + "/") && !gesehen.has(k) && gesehen.size < HOECHSTENS && !NICHT.test(url + (o && o.body || "")) && !PORTE.test(url.slice(wurzel.length)))
-        gesehen.set(k, { m: String((o && o.method) || "GET").toUpperCase(), u: url.slice(wurzel.length), ...(o && o.body ? { b: o.body } : {}), h: kopfListe(o && o.headers) }), spaeterAblegen();
+      const k = leseSchluessel(u, o, LESER), url = String(u || "");
+      if (k && url.startsWith(wurzel + "/") && !gesehen.has(k) && gesehen.size < hoechstens && !NICHT.test(url + (o && o.body || "")) && !PORTE.test(url.slice(wurzel.length)))
+        gesehen.set(k, { m: String((o && o.method) || "GET").toUpperCase(), u: url.slice(wurzel.length), ...(o && o.body ? { b: o.body } : {}), h: kopfListe(o && o.headers) }), spaeterAblegen(), SOFORT.test(url) || uhren();
     } catch { /* noter ne casse jamais une lecture */ }
     return lesen(u, o);
   };
+  let gestellt = false; const uhren = () => { if (gestellt) return; gestellt = true; uhr(() => fertig(), MERKEN_MS); uhr(() => zu(), FENSTER_ZU_MS); };   // sans liste : dès la première lecture de l'app
   const alteListe = [];   // celle de la dernière fois, relue plus bas
   const ablegen = () => {
     const liste = []; let n = 0;
-    for (const e of [...gesehen.values(), ...(merkt ? alteListe.filter((x) => !gesehen.has(x.k)).map((x) => x.e) : [])].slice(0, HOECHSTENS)) { n += e.u.length + (e.b || "").length; if (n > ZEICHEN_HOECHSTENS) break; liste.push(e); }
+    for (const e of [...gesehen.values(), ...(merkt ? alteListe.filter((x) => !gesehen.has(x.k)).map((x) => x.e) : [])].slice(0, hoechstens)) { n += e.u.length + (e.b || "").length; if (n > zeichen) break; liste.push(e); }
     try { if (liste.length) speicher.setItem(VORLESEN_ABLAGE, JSON.stringify({ v: 1, konto, liste, nie: [...nie].slice(-NIE_HOECHSTENS) })); } catch { /* mémoire pleine : comme hier */ }
   };
   let ablage = null; const jetztAblegen = () => { if (merkt && gesehen.size) ablegen(); }, spaeterAblegen = () => { if (ablage == null) ablage = uhr(() => { ablage = null; jetztAblegen(); }, ABLEGEN_NACH_MS); };   // l'app peut être fermée avant la fin du démarrage
   const beimGehen = () => { if (document.visibilityState !== "visible") jetztAblegen(); }; if (typeof document !== "undefined") document.addEventListener("visibilitychange", beimGehen); if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("pagehide", jetztAblegen);
   rest.fetch = notieren;
   const liste = alteListe;
-  for (const e of mein.liste.slice(0, HOECHSTENS)) try {
+  for (const e of mein.liste.slice(0, hoechstens)) try {
     if (!e || typeof e.u !== "string" || !e.u.startsWith("/") || PORTE.test(e.u) || !/^(GET|POST)$/.test(e.m)) continue;
-    const u = wurzel + e.u, o = { method: e.m, headers: Object.fromEntries(e.h || []), ...(e.b ? { body: e.b } : {}) }, k = leseSchluessel(u, o, MA_LESER);
+    const u = wurzel + e.u, o = { method: e.m, headers: Object.fromEntries(e.h || []), ...(e.b ? { body: e.b } : {}) }, k = leseSchluessel(u, o, LESER);
     if (k && !nie.has(kurz(k))) liste.push({ e, k, u, o, sofort: SOFORT.test(e.u) });   // null : plus une lecture reconnue → jamais lancée d'ici
   } catch { /* une entrée illisible ne retient pas les autres */ }
   const spielen = (l) => { if (offen) for (const e of l) if (!gesehen.has(e.k)) { gespielt.set(e.k, 1); Promise.resolve(lesen(e.u, e.o)).catch(() => {}); } };
@@ -95,7 +103,7 @@ export function vorLesenStarten(client, konto, { rolle = letzteRolleLesen(), hoe
   // une autre personne sur le même téléphone : rien de la première ne reste, et sa liste n'est pas mêlée à la mienne
   let abo = null;
   try { abo = client.auth.onAuthStateChange((_e, s) => { if (!s || !s.user || s.user.id !== konto) { merkt = false; f.vergessen(); setTimeout(zu, 0); } }).data.subscription; } catch { /* sans auth (banc) */ }
-  uhr(fertig, MERKEN_MS); uhr(zu, FENSTER_ZU_MS);
+  if (mein.liste.length) uhren(); else uhr(uhren, OHNE_LISTE_MS);
   return { gespielt: () => gespielt.size, fertig, zu, aus: () => { merkt = false; clearTimeout(ablage); zu(); }, stand: f.stand };   // aus : la clé vient d'être lue éteinte, rien n'est rangé
 }
 /** La liste quitte l'appareil (clé éteinte). */

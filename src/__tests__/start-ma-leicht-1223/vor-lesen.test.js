@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { vorLesenStarten, vorLesenVergessen, _vorLesenNeu, VORLESEN_ABLAGE as ABLAGE, KANAL, MA_LESER, HOECHSTENS, KANAL_GEDULD_MS, FENSTER_ZU_MS, ABLEGEN_NACH_MS } from "../../lib/vorLesen1223.js";
+import { vorLesenStarten, vorLesenVergessen, _vorLesenNeu, VORLESEN_ABLAGE as ABLAGE, KANAL, MA_LESER, HOECHSTENS, KANAL_GEDULD_MS, FENSTER_ZU_MS, ABLEGEN_NACH_MS, MERKEN_MS, OHNE_LISTE_MS, BUERO_HOECHSTENS, BUERO_VORLESEN_SCHALTER, MA_VORLESEN_SCHALTER, vorLesenSchalter } from "../../lib/vorLesen1223.js";
 import { vorLesenNachKarte, vorLesenVorKarte, _vorKarteNeu } from "../../data/vorLesenKarte1223.js";
 import { kanalStatusLeser, kanalRegisterLeeren } from "../../lib/kanalstatus.js";
 
@@ -64,8 +64,8 @@ describe("relancer", () => {
 });
 
 describe("qui, et quand ça s'arrête", () => {
-  it("le bureau : rien ; un autre compte : la liste du premier n'est pas jouée ; une fois par page", async () => {
-    const sp = await gelernt(["/app_state?key=eq.a"]); expect(vorLesenStarten(klient(), "k1", { rolle: "dispo", speicher: sp })).toBeNull();
+  it("profil inconnu : rien ; un autre compte : la liste du premier n'est pas jouée ; une fois par page", async () => {
+    const sp = await gelernt(["/app_state?key=eq.a"]); expect(vorLesenStarten(klient(), "k1", { rolle: null, speicher: sp })).toBeNull();
     const c = klient(); expect(vorLesenStarten(c, "k2", { rolle: "mitarbeiter", speicher: sp, kanal: () => ({ status: "SUBSCRIBED" }), uhr: uhr() })).not.toBeNull(); await warte(); expect(c.netz).toEqual([]);
     expect(start(klient(), sp)).toBeNull();
   });
@@ -93,6 +93,22 @@ describe("qui, et quand ça s'arrête", () => {
         else { expect(nach).toBeNull(); expect(sp.getItem(ABLAGE)).toBeNull(); expect(c.rest.fetch).toBe(echt); verbinde(); await warte(); expect(c.netz).toHaveLength(1); expect(sp.getItem(ABLAGE)).toBeNull(); }
       } finally { vi.unstubAllGlobals(); }
     }
+  });
+  it("A5 26.12 : le bureau a sa clé ; celle du téléphone ne l'allume pas, et l'inverse non plus", async () => {
+    expect([vorLesenSchalter("mitarbeiter"), vorLesenSchalter(null), vorLesenSchalter("disposition")]).toEqual([MA_VORLESEN_SCHALTER, MA_VORLESEN_SCHALTER, BUERO_VORLESEN_SCHALTER]);
+    for (const [rolle, karte, an] of [["disposition", { [MA_VORLESEN_SCHALTER]: "an" }, false], ["disposition", { [BUERO_VORLESEN_SCHALTER]: "an" }, true], ["mitarbeiter", { [BUERO_VORLESEN_SCHALTER]: "an" }, false]]) {
+      _vorLesenNeu(); _vorKarteNeu(); const sp = speicher(); sp.setItem("josan:letzteRolle", rolle); vi.stubGlobal("localStorage", sp); vi.stubGlobal("window", { storage: { subscribe: () => () => {} } });
+      try { const v = await vorLesenNachKarte(klient(), karte); expect(!!v, rolle).toBe(an); if (v) v.zu(); } finally { vi.unstubAllGlobals(); }
+    }
+  });
+  it("A5 26.12 : au bureau, une écriture du Zwilling laisse le plan lu d'avance ; toute autre écriture l'oublie ; la liste tient tout son démarrage", async () => {
+    const B = { rolle: "disposition" }, sp = speicher(); let c = klient(), v = start(c, sp, B); for (let i = 0; i < 80; i++) await lese(c, `/app_state?key=eq.${i}`); v.fertig(); v.zu(); expect(JSON.parse(sp.getItem(ABLAGE)).liste).toHaveLength(80); expect(BUERO_HOECHSTENS).toBeGreaterThan(80);
+    _vorLesenNeu(); kanalRegisterLeeren(); c = klient(); start(c, sp, B); verbinde(); await warte(); const n = c.netz.length; expect(n).toBe(80);
+    await lese(c, "/rpc/zwilling_fakten_melden", { method: "POST", body: "{}" }); await lese(c, "/app_state?key=eq.3"); expect(c.netz).toHaveLength(n + 1); await lese(c, "/rpc/etwas_speichern", { method: "POST", body: "{}" }); await lese(c, "/app_state?key=eq.3"); expect(c.netz).toHaveLength(n + 3);
+  });
+  it("A5 26.12 : ligne lente, rien de retenu encore : le temps compte depuis la première lecture de l'app, pas depuis l'ouverture ; les droits seuls ne comptent pas", async () => {
+    const sp = speicher(), c = klient(), echt = c.rest.fetch, l = [], t = (fn, ms) => { l.push(ms); return l.length; }; start(c, sp, { uhr: t }); expect(l).toEqual([OHNE_LISTE_MS]); await lese(c, "/rechte_katalog?select=recht"); expect(l).not.toContain(MERKEN_MS); expect(c.rest.fetch).not.toBe(echt);
+    await lese(c, "/app_state?key=eq.a"); expect(l.filter((x) => x === MERKEN_MS || x === FENSTER_ZU_MS).sort()).toEqual([MERKEN_MS, FENSTER_ZU_MS].sort()); await lese(c, "/app_state?key=eq.b"); expect(l.filter((x) => x === FENSTER_ZU_MS)).toHaveLength(1);
   });
   it("les lectures ajoutées à la règle « _lesen » sont STABLE en base", () => {
     const d = path.resolve(import.meta.dirname, "../../../supabase/migrations"), alle = fs.readdirSync(d).filter((f) => f.endsWith(".sql")).sort();
