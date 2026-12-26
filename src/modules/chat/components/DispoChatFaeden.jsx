@@ -55,7 +55,7 @@
 //  style en ligne (largeurs en pixels, couleurs hexadécimales en dur), ce que
 //  la loi de la maison interdit — et c'est ce « P » que Wilfrid a lu à l'écran.
 // ============================================================
-import { useState, useMemo, useCallback, useEffect, useRef, Fragment } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState, useMemo, useCallback, useEffect, useRef, Fragment } from "react"; import { zeitOderLeer } from "../../../lib/zeitOderLeer.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useKonversation, useSchichtUnread, eigeneZeigen } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 import { fadenGlockenEmpfaenger } from "../pultAntwort.js";
@@ -499,6 +499,6 @@ function fmtTag(d) {
 
 function fmtZeit(ts) {
   try {
-    return new Date(ts).toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" });
+    return zeitOderLeer(ts, (d) => d.toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" }));
   } catch { return ""; }
 }

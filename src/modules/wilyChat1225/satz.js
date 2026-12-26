@@ -37,6 +37,26 @@ export function fuerWen(satz, name, W = {}) {
   const art = SEINS.find(([re]) => re.test(t)), z = [...t.matchAll(ZEIT)].map((m) => m[2]); if (!art || z.length > 1) return satz;
   return `${art[1]} ${name}${z[0] ? ` ${/^(?:\d|\p{L}+tag$|mittwoch$)/iu.test(z[0]) ? `am ${z[0]}` : z[0]}` : ""}?`;
 }
+/** So bittet man im Büro : « Kann jemand den Urlaub von … genehmigen? », « Testdorf BÜ braucht noch 5 Absperrgitter ». Daraus wird der Satz, den Wily als Auftrag kennt (jede Fassung in der App gehört, 25.12.2026). Es bleibt sein Entwurf, nichts geschieht ohne Ja.
+ *  Nur ganze, eindeutige Sätze ; ein Verb, das auch eine Frage an die Leute sein kann (« Kann jemand am Montag arbeiten? »), steht nicht in der Liste. */
+const TUN = "genehmigen|ablehnen|eintragen|austragen|anlegen|erfassen|geben|zuweisen|zuteilen|planen|einplanen|verplanen|erinnern|schreiben|schicken|informieren|buchen|tauschen|anmahnen|mahnen|vorbereiten|zuordnen|bestellen|anfordern|verschieben|erstellen|einladen|suchen|besetzen|kopieren|zusammenstellen|unterbringen|ersetzen";
+const DATUM = "\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4})?", ABT = { verwaltung: "der Verwaltung", lohnbuchhaltung: "der Lohnbuchhaltung", einsatzleitung: "der Einsatzleitung", materialwirtschaft: "der Materialwirtschaft", geschäftsführung: "der Geschäftsführung", fuhrpark: "dem Fuhrpark" };
+const einer = (t, namen) => { const l = genannt(t, namen); return l.length === 1 ? l[0] : null; };
+export function alsAuftrag(satz, W) {
+  const t = txt(satz).replace(/\s*[.!]$/u, ""); if (!W || !t) return satz; let m;
+  if ((m = new RegExp(`^(?:kann|könnte|könnt|könntet|mag|würde)\\s+(?:(?:bitte|mal|eventuell|vielleicht)\\s+)*(?:jemand|einer|wer|ihr)\\s+(?:(?:bitte|mal|noch|schnell|kurz|eben)\\s+)*(.+?\\s(?:${TUN}))(?=[,:?]|$)([,:][^?]*)?\\??$`, "iu").exec(t))
+    || (m = new RegExp(`^(?:wir\\s+(?:müssen|müssten|sollten)|(?:es\\s+)?(?:muss|sollte)\\s+(?:bitte\\s+)?jemand|jemand\\s+(?:muss|müsste|sollte)|man\\s+(?:muss|müsste|sollte))\\s+(?:(?:bitte|mal|noch|unbedingt)\\s+)*(.+?\\s(?:${TUN}))(?=[,:]|$)([,:].*)?$`, "iu").exec(t))) return /(^|\s)(?:nicht|kein\p{L}*|wir|uns)(?=\s)/iu.test(m[1]) ? satz : `Bitte ${m[1]}${m[2] || ""}`;
+  if ((m = new RegExp(`^(?:(?:der|das)\\s+)?(\\p{Lu}{1,3}-\\p{Lu}{1,2}\\s?\\d{1,4})\\s+muss\\s+(?:am\\s+)?(${DATUM})(\\s+um\\s+\\d{1,2}(?::\\d{2})?\\s+Uhr)?\\s+(?:zu[rm]\\s+(\\p{Lu}[\\p{L}-]*)(?:\\s+in\\s+die\\s+Werkstatt)?|in\\s+die\\s+Werkstatt)(?:,.*\\b(?:ein|bitte|jemand)\\b.*)?\\??$`, "u").exec(t))) return `Lege einen Werkstatt-Termin für ${m[1]} am ${m[2]}${m[3] || ""} an${m[4] ? `: ${m[4]}` : ""}`;
+  const ort = einer(t, W.baustellen), person = einer(t, W.personen);
+  if (ort && !person && (m = new RegExp(`^(?:(?:in|auf|für)\\s+)?${wort(ort)}\\s+(?:braucht|benötigt)\\s+(?:bis\\s+(?:zum\\s+)?(${DATUM})\\s+)?(?:noch\\s+|bitte\\s+)*(\\d{1,4}\\s+\\p{Lu}[\\p{L}-]*)(?:\\s+bis\\s+(?:zum\\s+)?(${DATUM}))?$`, "iu").exec(t)) && !/\s(?:leute|mann|personen|mitarbeiter|sakras?|büps?|s[ai]|sipos?|stunden|tage|autos?|fahrzeuge?|betten)$/iu.test(m[2])) return `Lege den Bedarf für ${ort} an: ${m[2]}${m[1] || m[3] ? ` bis ${m[1] || m[3]}` : ""}`;
+  if (ort && (m = new RegExp(`^(?:in|auf|bei)\\s+${wort(ort)}\\s+(.{6,}?),?\\s+(?:das\\s+|und\\s+)?(?:müssen\\s+wir|sollten\\s+wir|muss|bitte)\\s+(?:bitte\\s+)?als\\s+Abweichung\\s+(?:erfassen|aufnehmen|erfasst\\s+werden|eintragen)$`, "iu").exec(t))) { const was = m[1].replace(/^(fehlte|fehlt|fehlten|fehlen)\s+(.+)$/iu, (_, v, r) => `${r} ${v.toLowerCase()}`); return `Erfass eine Abweichung zu ${ort}: ${was[0].toUpperCase()}${was.slice(1)}`; }
+  if ((m = new RegExp(`^(?:die|der)\\s+(${Object.keys(ABT).join("|")})\\s+(?:soll|sollte|müsste|muss)\\s+(?:bitte\\s+)?(?:(bis\\s+(?:zum\\s+)?(?:\\p{Lu}\\p{Ll}+tag|Mittwoch|${DATUM}))\\s+)?(?:bitte\\s+)?(.+\\s\\p{Ll}+(?:en|ern|eln))$`, "iu").exec(t)) && !/(^|\s)(?:nicht|wissen|sein|haben|bleiben)(?=\s|$)/iu.test(m[3])) return `Weise ${ABT[m[1].toLowerCase()]} eine Aufgabe zu: ${m[3]}${m[2] ? `, ${m[2]}` : ""}`;
+  if (person && (m = new RegExp(`^${wort(person)}\\s+zieht\\s+(?:am\\s+)?(${DATUM})\\s+aus\\s+(?:der|dem|seiner|ihrer|seinem|ihrem)\\s+(?:Unterkunft|Hotel|Haus|Pension|Zimmer|Wohnung)(?:\\s+aus)?$`, "iu").exec(t))) return `Beende die Unterkunft von ${person} am ${m[1]}`;
+  if (person && (m = new RegExp(`^${wort(person)}\\s+(?:braucht|macht|bekommt)\\s+(?:bitte\\s+|noch\\s+)*(?:eine|die)\\s+Schulung\\s+(?:in\\s+|für\\s+)?([^,:]{3,60}?),?\\s+(?:(?:am|vom|von)\\s+)?(${DATUM})(?:\\s*(?:bis|-|–)\\s*(?:zum\\s+)?(${DATUM}))?$`, "iu").exec(t))) return `Lege eine Schulung für ${person} an: ${m[1]}, von ${m[2]} bis ${m[3] || m[2]}`;
+  if (ort && (m = new RegExp(`^.*\\bkunde\\b.*\\bkommt\\s+(?:am\\s+)?(${DATUM})(\\s+um\\s+\\d{1,2}(?::\\d{2})?\\s+Uhr)?\\s+(?:nach|zu|auf|in)\\s+${wort(ort)},?\\s+(?:bitte\\s+)?(?:bereite\\p{L}*\\s+das\\s+(?:bitte\\s+)?vor|das\\s+(?:bitte\\s+)?vorbereiten|bitte\\s+vorbereiten)$`, "iu").exec(t))) return `Bereite den Kundentermin für ${ort} am ${m[1]}${m[2] || ""} vor`;
+  if (ort && !person && /^(?:hat|ist|gibt\s+es)\s.*\bplatz\b.*\b(?:auto|wagen|bus)\b/iu.test(t)) { const z = [...t.matchAll(ZEIT)].map((x) => x[2]); if (z.length < 2) return `Gibt es ${z[0] ? `${/tag$|mittwoch$|^\d/iu.test(z[0]) && !/^am\s/iu.test(z[0]) ? "am " : ""}${z[0]} ` : ""}noch einen freien Platz im Auto nach ${ort}?`; }
+  return satz;
+}
 /**
  * @param q { text, von, am, mein, vorher: [{ text, von, am }], woerter, jetzt } — `vorher` : die Nachrichten davor, die älteste zuerst
  * @returns { satz, dazu: [Wort] } | null (nichts zu lesen) ; `dazu` : was aus dem Verlauf kam, damit man es sieht
@@ -46,7 +66,7 @@ export function satzAusNachricht({ text, von = "", am = null, mein = false, vorh
   s = mitTag(s, am, jetzt); if (!mein) s = andereSicht(s, txt(von)); const W = woerter || {}, dazu = [], davor = L(vorher).slice(-10);
   if (/(^|[^\p{L}])(?:er|ihn|ihm)(?=$|[^\p{L}])/iu.test(s) && !genannt(s, W.personen).length) { const n = zuletzt(davor, W.personen); if (n) { s = s.replace(/(^|[^\p{L}])(?:er|ihn|ihm)(?=$|[^\p{L}])/iu, `$1${n}`); dazu.push(n); } }
   if (/(^|[^\p{L}])(?:dort|dorthin|dahin)(?=$|[^\p{L}])/iu.test(s) && !genannt(s, W.baustellen).length) { const n = zuletzt(davor, W.baustellen); if (n) { s = s.replace(/(^|[^\p{L}])(dort|dorthin|dahin)(?=$|[^\p{L}])/iu, (_, v, d) => `${v}${/hin$/iu.test(d) ? "nach" : "in"} ${n}`); dazu.push(n); } }
-  s = fuerWen(s, mein ? "" : txt(mitarbeiter), W);
+  s = alsAuftrag(fuerWen(s, mein ? "" : txt(mitarbeiter), W), woerter);
   return { satz: s.length > 400 ? s.slice(0, 400).replace(/\s+\S*$/u, "") : s, dazu };
 }
 

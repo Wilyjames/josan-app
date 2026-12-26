@@ -19,5 +19,5 @@ describe("dieselbe Frage in jedem Profil", () => {
     const u = (s) => (unterwegs(s, { kontext: { drole: d, person: { name: "Muster" } }, faden: [], jetzt: new Date("2026-12-25T18:00:00+01:00") }) || {}).satz;
     expect(u("was kommt morgen auf uns zu")).toBe("Wer arbeitet morgen?"); expect(u("wer muss übermorgen raus")).toBe("Wer arbeitet übermorgen?"); expect(u("was steht heute an") || "").not.toMatch(/^Wer arbeitet/u);
   });
-  it("die Leitung : wer am meisten gearbeitet hat ; wer der Beste ist, bewertet Wily nicht", () => { for (const s of ["wer hat am meisten in Musterstadt gearbeitet", "wer ist unser bester mann"]) expect(["plan-f40", "plan-f50"], s).toContain(ziel(s, "chefin")); });
+  it("die Leitung : wer am meisten gearbeitet hat ; wer der Beste ist, bewertet Wily nicht", () => { for (const s of ["wer hat am meisten in Musterstadt gearbeitet", "wer ist unser bester mann"]) eins(s, "chefin", ["plan-f40", "plan-f50"]); });
 });

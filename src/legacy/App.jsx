@@ -256,7 +256,7 @@ import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSet
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
 import { planSchreibenTuer } from "../lib/assistent/planTuer.js"; import { mitArbzgTor, antragTuer, ANTRAG_TUER_ARTEN } from "../modules/assistent/handelnTueren.js"; import { vorgabeFuer } from "../modules/assistent/antragVorgabe.js";   // SMART JA5 v2 (12.11) : aperçu ArbZG avant le oui, juge de T37 (josan.arbzg_tor ET planung:arbzg_streng) ; formulaire Urlaub à oui (josan.handeln) ; AUS = rien ne change
-import { useWoerterbuch, useBilanzWochen, useDossiers } from "../modules/smart/hooks.js";
+import { useWoerterbuch, useBilanzWochen, useDossiers } from "../modules/smart/hooks.js"; import { woerterbuchDarf } from "../modules/smart/woerterbuchRepository.js";
 // 08.10.2026 · Wortlaut 455, lot C — « Was hat Josan verhindert ? » dans la Lage
 // (avec sa photo hebdomadaire), les chaînes et les variantes de la Lage, le
 // tiroir de Josan sur l'écran courant, et le retour d'un ordre de plan
@@ -1346,7 +1346,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     if(!session){setVerlaufAkteur(null);return;}
     // 10.09.2026 · VT10F-G1-003/004 : `drole` est le CODE que les portes jugent
     // (planung.writeWeek, bestaetigung.antwort) ; `rolle` reste l'étiquette du journal.
-    if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter",drole:"mitarbeiter",maId:account?.mitarbeiter_id||(tranche1Fix()?(()=>{const t=((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).filter(m=>m&&gleicherName(m.name,session.name));return t.length===1?t[0].id:"";})():(maByName(data?.stammdaten,session.name)||{}).id)||""});/* R3.3 27.10.2026 Inhaber : la maId de la SESSION (erklaerungAbgeben), jamais celle d un appelant */
+    if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter",drole:"mitarbeiter",maId:account?.mitarbeiter_id||(tranche1Fix()?(()=>{const t=((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).filter(m=>m&&gleicherName(m.name,session.name));return t.length===1?t[0].id:"";})():(maByName(data?.stammdaten,session.name)||{}).id)||"",...(account&&account.role&&account.role!=="mitarbeiter"?{kontoRolle:account.role}:account&&account.role&&!account.mitarbeiter_id?{kontoOhneAkte:true}:{})});/* 26.12.2026 : le compte réel sous la session MA (refusVorab1218.js, MA_KONTO). R3.3 27.10.2026 Inhaber : la maId de la SESSION (erklaerungAbgeben), jamais celle d un appelant */
     else setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||dispoName(account?.email,dispoProfiles,null),
       rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||"",...(akteurMaIdAn()?{maId:account?.mitarbeiter_id||""}:{})});void dossierPutzen(verlaufAkteur());   /* T44 C8 (verdict CTRL 21nn) : le compte de bureau porte sa fiche — même source que la session MA — DERRIÈRE `verlauf:akteur_ma_id`, AUS = l'acteur d'avant */
   },[session,account,dispoProfiles,data?.stammdaten]);
@@ -6005,7 +6005,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
             l'Administrator accepte ou refuse, tous lisent. */}
         {view==="assistent"&&<div data-anker="katalog.tor"><KatalogSchirm profil={drole} onOeffnen={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)} onFrage={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}{view==="assistent"&&(istAdmin(drole)||drole==="chefin")&&(()=>{try{return schalterAn("josan:wily_lernt_1224")===true;}catch{return false;}})()&&<div data-anker="wily-lernt.tor"><WilyLerntSchirm drole={drole} welt={{data}}/></div>}
         {view==="assistent"&&istAdmin(drole)&&<div data-anker="woerterbuch.tor"><WoerterbuchSchirm liste={smartWb.liste}
-          nurLesen={false}
+          nurLesen={!woerterbuchDarf(drole)}
           onAnnehmen={async(id)=>{const r=await smartWb.annehmen({id,rolle:drole,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht angenommen"),"err");}}
           onAblehnen={async(id,grund)=>{const r=await smartWb.ablehnen({id,rolle:drole,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole,grund});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht abgelehnt"),"err");}}/></div>}
         {view==="abweichungen"&&<div data-anker="abweichungen.tor"><NkRegister drole={drole}

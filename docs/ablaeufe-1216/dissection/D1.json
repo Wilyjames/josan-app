@@ -10483,10 +10483,10 @@
    "id": "dispoteam.weiterleiten",
    "titre_de": "Nachricht an bis zu fünf Chats weiterleiten",
    "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:947",
+    "src/modules/dispoteam/komm/KommTeam.jsx:948",
     "src/modules/dispoteam/komm/KommTeam.jsx:949",
-    "src/modules/dispoteam/komm/KommTeam.jsx:950",
-    "src/modules/dispoteam/komm/KommTeam.jsx:951",
-    "src/modules/dispoteam/komm/KommTeam.jsx:954",
+    "src/modules/dispoteam/komm/KommTeam.jsx:952",
     "src/modules/dispoteam/komm/WeiterleitenDialog.jsx:16",
     "src/modules/dispoteam/gruppe.js:228",
     "src/modules/dispoteam/gruppe.js:234",
@@ -25256,6 +25256,13 @@
    ],
    "raison": "ma_plan_geoeffnet_lesen : lecture de qui a ouvert son plan",
    "teil": "bestdurch"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/besterPlan/sicht.js:112"
+   ],
+   "raison": "Map.delete (carte de travail des étapes du meilleur plan : un changement de véhicule d'une semaine à venir devient une tâche au Fuhrpark)",
+   "teil": "einsatz"
   }
  ],
  "ecrans": [
@@ -26847,7 +26854,7 @@
   },
   {
    "lot": "dispoteam2",
-   "text": "src/modules/dispoteam/komm/KommTeam.jsx:950 — weiterSenden passe alleKanalText(t) (null au-delà de 2000 signes) et l.938 gruppenText(t) (« » au-delà de la borne) sans contrôle : le transfert d'un texte long échoue au serveur et n'est compté que comme « Nicht an alle Chats weitergeleitet (n/m) », sans raison."
+   "text": "src/modules/dispoteam/komm/KommTeam.jsx:948 — weiterSenden (anZiel) passe alleKanalText(t) (null au-delà de 2000 signes) et l.949 gruppenText(t) (« » au-delà de la borne) sans contrôle : le transfert d'un texte long échoue au serveur et n'est compté que comme « Nicht an alle Chats weitergeleitet (n/m) », sans raison."
   },
   {
    "lot": "dispoteam2",
