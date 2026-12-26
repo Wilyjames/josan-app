@@ -196,8 +196,9 @@ export const PROJEKTE = {
       const wortVon = (p) => (am(p) ? `${projektName(p)} ${start ? (am(p) < x.heute ? "läuft seit" : "beginnt am") : am(p) < x.heute ? "war bis" : "endet am"} ${datum(am(p))}${rest(am(p))}` : `${projektName(p)}: ${start ? "Beginn" : "Ende"} nicht eingetragen`);
       if (wasGefragt(x) && !P.length) return satz(`${wasGefragt(x)} gehört zu keinem Projekt.`, [], { ziel: PROJEKTE_ZIEL });
       if (wasGefragt(x) && P.length === 1) return satz(`${wortVon(P[0])}.`, [], { ziel: PROJEKTE_ZIEL });
-      if (x.f.zeit.genannt) {   // « Was muss diese Woche fertig werden? » : nur dieser Zeitraum
-        const z = zeitraum(x.f), D = P.filter((p) => am(p) && am(p) >= z.von && am(p) <= z.bis).sort((a, b) => am(a).localeCompare(am(b))), offen = P.filter((p) => !am(p)).length;
+      const jahr = !x.f.zeit.genannt && /dieses\s+jahr|heuer|jahresende/iu.test(`${x.f.roh || ""} ${x.f.text}`) ? x.heute.slice(0, 4) : "";
+      if (x.f.zeit.genannt || jahr) {   // « Was muss diese Woche fertig werden? », « wie viele enden dieses Jahr noch » : nur dieser Zeitraum
+        const z = jahr ? { von: /noch|jahresende/iu.test(x.f.roh || x.f.text) ? x.heute : `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: jahr } : zeitraum(x.f), D = P.filter((p) => am(p) && am(p) >= z.von && am(p) <= z.bis).sort((a, b) => am(a).localeCompare(am(b))), offen = P.filter((p) => !am(p)).length;
         return satz(`${z.wort}: ${D.length ? zahlWort(D.length, `Projekt ${start ? "beginnt" : "endet"}`, `Projekte ${start ? "beginnen" : "enden"}`) : `Kein Projekt ${start ? "beginnt" : "endet"}`}.`, D.map((p) => ({ text: wortVon(p), ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, ...(offen ? { grenze: `Bei ${zahlWort(offen, "Projekt", "Projekten")} ist kein ${start ? "Beginn" : "Ende"} eingetragen.` } : {}) });
       }
       const l = P.filter((p) => am(p) && am(p) >= x.heute).sort((a, b) => am(a).localeCompare(am(b))), ohne = P.filter((p) => !am(p)).length;
