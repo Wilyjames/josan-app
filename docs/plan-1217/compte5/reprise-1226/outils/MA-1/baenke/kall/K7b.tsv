@@ -1,0 +1,192 @@
+sch-bezahlt	tipp	linus brandschutz schulugn ist bezalt	wer=Linus Tannreich; text=Brandschutz
+sch-bezahlt	wenigdeutsch	Kurs Elif Geld schon geben, Erste Hilfe, schreiben	wer=Elif Übungsberg; text=Erste Hilfe
+sch-bezahlt	wenigdeutsch	Schulung Bruno Höhe Rechnung fertig bezahlt	wer=Bruno Probst-Probe; text=Höhenarbeit
+bw-vorschlag	kurz	Notenvorschlag Arvid annehmen	wer=Arvid Brachfeld; text=annehmen
+bw-vorschlag	rede	also beim Dario schlägt das System eine schlechtere Note vor, das lehn ich ab, er konnte nix dafür	wer=Dario Beispiel; text=ablehnen: konnte nichts dafür
+bw-vorschlag	mundart	Bei die Alba jeht der Vorschlag klar, hau den durch	wer=Alba Testmann; text=annehmen
+bw-vorschlag	tipp	cleo vorshclag ubernehmen	wer=Cleo Musterfeld; text=annehmen
+bw-vorschlag	fehlt	Nimm den Notenvorschlag an	fragt=wer
+bw-vorschlag	fehlt	Entscheide den Vorschlag bei Arvid	fragt=text
+bw-schuld	kurz	Vorfall Joris: selbst verschuldet	wer=Joris Fernbach; text=schuld
+bw-schuld	tipp	arvid schuld ja bim vorfall	wer=Arvid Brachfeld; text=schuld
+bw-schuld	tipp	linus nciht schuld entscheiden	wer=Linus Tannreich; text=nicht schuld
+bw-schuld	ohnewort	Sverre ist in dem Fall aus dem Schneider, der Fehler lag bei der Disposition	wer=Sverre Morgental; text=nicht schuld: Fehler der Disposition
+bw-schuld	wenigdeutsch	Bruno selber Fehler, ja, eintragen Schuld	wer=Bruno Probst-Probe; text=schuld
+bw-schuld	fehlt	Entscheide die Schuldfrage beim Vorfall von Arvid	fragt=text
+bw-antwort	rede	du, ich hab den Sverre wegen dem Vorfall gefragt, er sagt, er hatte den falschen Treffpunkt, schreib das als Antwort rein	wer=Sverre Morgental; text=falscher Treffpunkt
+bw-antwort	rede	ähm, Elif meint zu der Sache, niemand hätte ihr die Uhrzeit gesagt, halt das als Stellungnahme fest	wer=Elif Übungsberg; text=niemand hat die Uhrzeit gesagt
+bw-antwort	rede	Bruno hat angerufen wegen seinem Vorfall, Reifen platt auf der A8, das ist seine Antwort	wer=Bruno Probst-Probe; text=Reifen platt auf der A8
+bw-erledigt	tipp	vorfall arvid erledgit	wer=Arvid Brachfeld
+bw-erledigt	tipp	linus vorfal als erldigt makieren	wer=Linus Tannreich
+bw-erledigt	ohnewort	Sverres Fall soll nicht länger bei den offenen Vorfällen auftauchen, er bleibt aber in der Akte	wer=Sverre Morgental
+bw-erledigt	wenigdeutsch	Dario Problem fertig, alles gut, zu machen	wer=Dario Beispiel
+bw-erledigt	wenigdeutsch	Elif Vorfall Ende, du Haken	wer=Elif Übungsberg
+bw-loeschen	mundart	Der Vorfall vo dr Elif ghert glöscht, mach en weg	wer=Elif Übungsberg
+bw-loeschen	tipp	vorfall enno losche	wer=Enno Sandmark
+bw-loeschen	tipp	alba vorfal entfrenen war falsch	wer=Alba Testmann
+bw-loeschen	fehlt	Lösch den Vorfall	fragt=wer
+bw-neu	kurz	Cleo unentschuldigt gefehlt, erfassen	wer=Cleo Musterfeld; text=unentschuldigt gefehlt
+bw-neu	kurz	Vorfall Testdorf: Funkgerät liegengelassen	ort=Testdorf BÜ; text=Funkgerät liegengelassen
+bw-neu	wenigdeutsch	Dario kommen spät heute, du Vorfall machen	wer=Dario Beispiel; wann=24.12.2026; text=zu spät
+bw-punkt-weg	rede	also ich hab dem Dario zu Unrecht was in die Bewertung geschrieben, mach das rückgängig	wer=Dario Beispiel
+bw-punkt-weg	rede	den letzten Punkt in Brunos Bewertung streich wieder, das war zu hart	wer=Bruno Probst-Probe; text=zu hart
+bw-punkt-weg	tipp	linus eintarg in bewertung wieder raus	wer=Linus Tannreich
+bw-punkt-weg	tipp	nim cleos minus zurck	wer=Cleo Musterfeld
+bw-punkt	kurz	Cleo Pluspunkt, Überstunden gemacht	wer=Cleo Musterfeld; text=Überstunden gemacht
+bw-punkt	rede	du, schreib dem Sverre mal was Gutes in die Bewertung, der hat spontan die Nachtschicht übernommen	wer=Sverre Morgental; text=spontan Nachtschicht übernommen
+bw-punkt	ohnewort	Sverre bekommt ein Minus, das Werkzeug lag über Nacht draußen	wer=Sverre Morgental; text=Werkzeug über Nacht draußen
+bw-punkt	zwei	Gib Piet einen Pluspunkt für den sauberen Wagen und sag es ihm	wer=Piet Entwurf; text=sauberer Wagen
+qa-freigabe-weg	tipp	qm freigabe kontrolbogen beispielhausen zuruckziehen	text=Kontrollbogen Beispielhausen
+qa-freigabe-weg	tipp	frigabe fur vorlage einweisung wieder raus	text=Vorlage Einweisung
+qa-freigabe-weg	ohnewort	Die Vorlage Abnahme soll wieder als ungeprüft dastehen, das QM hat sich vertan	text=Vorlage Abnahme
+qa-freigabe	kurz	Baustellen-Check freigeben, QM	text=Vorlage Baustellen-Check
+qa-freigabe	kurz	QM-Okay für Übergabeprotokoll	text=Übergabeprotokoll
+qa-freigabe	rede	du, ich hab die Checkliste Absperrung durchgelesen, die ist sauber, gib die vom QM her frei	text=Checkliste Absperrung
+qa-freigabe	zwei	Gib die Vorlage Stundenzettel QM-mäßig frei und schick sie an die Vorarbeiter	text=Vorlage Stundenzettel
+qa-befund-aufgabe	kurz	Befund Modellingen, Aufgabe Material	ort=Modellingen Hbf; text=Aufgabe an Material
+qa-befund-aufgabe	kurz	Übungstal-Befund: To-do anlegen	ort=Übungstal Tunnel
+qa-befund-aufgabe	wenigdeutsch	Befund Musterstadt, Alba Arbeit geben, sie reparieren	ort=Musterstadt Gbf; wer=Alba Testmann; text=reparieren
+qa-befund-aufgabe	fehlt	Leg eine Aufgabe zum Befund an	fragt=ort
+qa-befund-zu	kurz	Befund Testdorf abschließen	ort=Testdorf BÜ
+qa-befund-zu	kurz	Befund Modellingen schließen	ort=Modellingen Hbf
+qa-befund-zu	kurz	Übungstal Befund erledigt	ort=Übungstal Tunnel
+qa-befund-zu	rede	den Befund vom Tunnel können wir abhaken, der Weg ist markiert	ort=Übungstal Tunnel; text=Weg markiert
+qa-befund-zu	mundart	Dr Befund z'Probeheim isch rum, mach dr Deckel druff	ort=Probeheim Strecke
+qa-dossier-loesung	kurz	Dossier Testdorf: Lösung passt	ort=Testdorf BÜ
+qa-dossier-loesung	rede	ähm, beim Dossier Testdorf, so wie die Werkstatt das gelöst hat, ist es gut, sag ja dazu	ort=Testdorf BÜ
+qa-dossier-loesung	mundart	Beim Dossier Probeheim isch d'Lösung guat, bstätig se	ort=Probeheim Strecke
+qa-dossier-loesung	tipp	losung im dossier musterstadt bestatigen	ort=Musterstadt Gbf
+qa-dossier-weiter	kurz	Probeheim-Dossier zur Verwaltung	ort=Probeheim Strecke; text=Verwaltung
+qa-dossier-weiter	wenigdeutsch	Beispielhausen Dossier jetzt Büro, bitte geben	ort=Beispielhausen Bf; text=Büro
+qa-dossier-weiter	fehlt	Das Dossier muss an den Fuhrpark	fragt=ort
+qa-dossier-spaeter	mundart	Verschieb des Dossier Probeheim uff nächscht Woch Montag	ort=Probeheim Strecke; wann=28.12.2026
+qa-dossier-spaeter	ohnewort	Mit dem Problemvorgang Probeheim will ich erst am 6. Januar wieder behelligt werden	ort=Probeheim Strecke; wann=06.01.2027
+qa-dossier-spaeter	wenigdeutsch	Dossier Musterstadt nicht jetzt, Montag bitte	ort=Musterstadt Gbf; wann=28.12.2026
+kt-zurueck	kurz	letzten Kettenschritt Testdorf rückgängig	ort=Testdorf BÜ
+kt-zurueck	tipp	kette musterstadt letzen schritt zuruk	ort=Musterstadt Gbf
+kt-zurueck	wenigdeutsch	Kette Musterstadt letzte falsch, zurück einmal	ort=Musterstadt Gbf
+kt-abbrechen	kurz	Kette Testdorf abbrechen	ort=Testdorf BÜ
+kt-abbrechen	kurz	Abschlusskette Probeheim stoppen	ort=Probeheim Strecke
+kt-abbrechen	rede	ähm, die Kette Testdorf hab ich aus Versehen gestartet, stopp das Ganze	ort=Testdorf BÜ; text=versehentlich gestartet
+kt-abbrechen	rede	beim Tunnel brauchen wir den Abschluss nicht mehr, lass die ganze Kette fallen	ort=Übungstal Tunnel
+kt-abbrechen	tipp	brich die kete musterstadt ab	ort=Musterstadt Gbf
+kt-abbrechen	zwei	Brich die Kette Übungstal ab und sag den Vorarbeitern, dass es weitergeht	ort=Übungstal Tunnel
+kt-schritt	kurz	Kette Probeheim weiter	ort=Probeheim Strecke
+kt-schritt	tipp	kette beispielhausen wieter machen	ort=Beispielhausen Bf
+kt-schritt	tipp	ubungstal ketet nächsten schrit ausführen	ort=Übungstal Tunnel
+kt-schritt	ohnewort	In der Abschlussfolge Probeheim ist jetzt das dran, was nach dem letzten Haken kommt, los damit	ort=Probeheim Strecke
+kt-schritt	ohnewort	Für Testdorf liegt alles vor, damit es im Ablauf eine Station vorwärtsgeht	ort=Testdorf BÜ
+kt-schritt	wenigdeutsch	Beispielhausen nächste Sache von Kette bitte	ort=Beispielhausen Bf
+kt-schritt	zwei	Mach den nächsten Schritt der Kette Übungstal und sag mir, was danach noch fehlt	ort=Übungstal Tunnel
+kt-start	kurz	Abschluss Testdorf vorbereiten	ort=Testdorf BÜ
+kt-start	kurz	Modellingen abschlussfertig machen	ort=Modellingen Hbf
+kt-start	mundart	Testdorf machen wa dicht, bereit ma die Abschlusskette vor	ort=Testdorf BÜ
+kt-start	tipp	abschlus baustelle musterstadt vorbreiten	ort=Musterstadt Gbf
+kt-start	zwei	Kette für Probeheim vorbereiten, und für Testdorf auch	ort=Probeheim Strecke, Testdorf BÜ
+befund-neu	kurz	Befund anlegen: Modellingen, Feuerlöscher	ort=Modellingen Hbf; text=Feuerlöscher
+befund-neu	kurz	Befund Übungstal, Licht schwach	ort=Übungstal Tunnel; text=Licht zu schwach
+befund-neu	rede	du, beim Rundgang in Beispielhausen war der Verbandskasten leer, leg einen Befund an, geht ans Material	ort=Beispielhausen Bf; text=Verbandskasten leer, Material
+befund-neu	ohnewort	Bei der Begehung in Probeheim hat der Prüfer bemängelt, dass die Unterweisungsliste fehlt, nimm das ins QM auf, zuständig Verwaltung	ort=Probeheim Strecke; text=Unterweisungsliste fehlt, Verwaltung
+befund-neu	wenigdeutsch	Musterstadt Kontrolle nicht gut, Feuer Löscher alt, neu Befund	ort=Musterstadt Gbf; text=Feuerlöscher alt
+befund-neu	zwei	Befund in Probeheim wegen Müll, und einen in Testdorf wegen Ölfleck	ort=Probeheim Strecke, Testdorf BÜ; text=Müll, Ölfleck
+befund-neu	fehlt	Leg einen Befund an: Lampen fehlen	fragt=ort
+korb_zeigen	rede	also zeig mir, was beim Fuhrpark alles im Papierkorb liegt	text=Fuhrpark
+korb_zeigen	rede	lass mich mal reinschauen, was diese Woche in der Tonne gelandet ist	text=diese Woche
+korb_zeigen	mundart	Lass ma kieken, wat allet im Papierkorb rumliecht	-
+korb_zeigen	tipp	was ligt im papierkorb anzeigne	-
+korb_zeigen	ohnewort	Führ mir vor Augen, was wir beim Material weggeworfen haben	text=Material
+korb_zeigen	wenigdeutsch	Ich gucken gelöscht Sachen, du zeigen	-
+korb_zeigen	zwei	Zeig mir den Papierkorb und sag, wer da zuletzt was reingetan hat	-
+korb_holen	rede	also die Pension Probe ist aus Versehen weg, die muss aus dem Papierkorb zurück	haus=Pension Probe
+korb_holen	tipp	hol artkel absperrbake aus dem papirkorb	text=Artikel Absperrbake
+korb_holen	tipp	kombi 4 zuruckholen war falsch geloscht	wagen=Kombi 4 (XX-UE 103)
+korb_holen	zwei	Hol den Auftrag A-9005 aus dem Papierkorb und gib ihn an Enno	text=A-9005; wer=Enno Sandmark
+korb_holen	fehlt	Der gelöschte Artikel muss wieder her	fragt=text
+dokument	rede	also der Dario hat die Arbeitserlaubnis nie abgegeben, schick ihm eine Anforderung	wer=Dario Beispiel; text=Arbeitserlaubnis
+dokument	rede	ähm, Elif soll uns mal ihre G25 hochladen, frag das offiziell an	wer=Elif Übungsberg; text=G25
+dokument	tipp	forder von arvid den aufenthaltsitel an	wer=Arvid Brachfeld; text=Aufenthaltstitel
+dokument	tipp	cleo attset anfordern	wer=Cleo Musterfeld; text=Attest
+dokument	ohnewort	Bei Joris liegt kein Impfnachweis vor, Joris soll ihn uns zukommen lassen	wer=Joris Fernbach; text=Impfnachweis
+dokument	wenigdeutsch	Elif Papier SAS fehlt, sie schicken bitte	wer=Elif Übungsberg; text=SAS-Schein
+dokument	zwei	Fordere von Piet den SiPo-Schein an und erinnere ihn nächste Woche nochmal	wer=Piet Entwurf; text=SiPo-Schein
+abweichung	kurz	neue Abweichung Modellingen: Sturzgefahr	ort=Modellingen Hbf; text=Sturzgefahr
+abweichung	rede	also in Musterstadt ist der Fluchtweg zugestellt, erfass das bitte als Abweichung	ort=Musterstadt Gbf; text=Fluchtweg zugestellt
+abweichung	rede	im Tunnel standen Leute im Gleis, obwohl nicht gesperrt war, leg eine Abweichung an	ort=Übungstal Tunnel; text=Leute im nicht gesperrten Gleis
+abweichung	mundart	Testdorf, Abweichung: die hamm de Baken vajessen uffzustelln	ort=Testdorf BÜ; text=Baken nicht aufgestellt
+abweichung	tipp	abweichugn musterstadt leuchte aus	ort=Musterstadt Gbf; text=Leuchte aus
+abweichung	ohnewort	In Testdorf lief beinahe einer vor den Zug, weil das Signal zu spät kam, das muss ins System	ort=Testdorf BÜ; text=Signal zu spät, Beinaheunfall
+abweichung	wenigdeutsch	Musterstadt Problem: Loch im Boden, gefährlich, bitte melden	ort=Musterstadt Gbf; text=Loch im Boden
+abweichung	zwei	Abweichung Probeheim wegen fehlender Weste, und Testdorf wegen Handy	ort=Probeheim Strecke, Testdorf BÜ; text=fehlende Weste, Handy
+massnahme	kurz	Maßnahme Testdorf: Zaun nachsehen	ort=Testdorf BÜ; text=Zaun nachsehen
+massnahme	wenigdeutsch	Musterstadt Problem, Cleo muss Loch zu machen, neu Aufgabe bei Abweichung	ort=Musterstadt Gbf; wer=Cleo Musterfeld; text=Loch schließen
+schulung	kurz	Linus zum Staplerkurs anmelden	wer=Linus Tannreich; text=Staplerkurs
+schulung	rede	also Dario braucht die Ladungssicherung, Termin ist der 3. Februar, meld den an	wer=Dario Beispiel; text=Ladungssicherung; wann=03.02.2027
+schulung	rede	der Bruno war letzten Freitag bei der Motorsägenschulung, die steht noch nirgends, leg die an	wer=Bruno Probst-Probe; text=Motorsäge; wann=18.12.2026
+schulung	mundart	Da Enno geht am 9. Feber in Gleisbaukurs, leg den o	wer=Enno Sandmark; text=Gleisbau; wann=09.02.2027
+einladung	kurz	App-Einladung an Linus schicken	wer=Linus Tannreich
+einladung	kurz	Joris einladen, App	wer=Joris Fernbach
+einladung	mundart	Lad dr Piet en d'App ei	wer=Piet Entwurf
+einladung	mundart	Die Alba soll ooch in die App, lad se ma ein	wer=Alba Testmann
+einladung	tipp	arvid zur ap einladen	wer=Arvid Brachfeld
+einladung	ohnewort	Dario braucht zum ersten Mal einen Weg, sich bei Wily anzumelden	wer=Dario Beispiel
+person_notfall	kurz	Notfallkontakt Arvid: Bruder 0151 0000101	wer=Arvid Brachfeld; text=Bruder, 0151 0000101
+person_notfall	kurz	Cleo Notfall: Vater 0151 0000103	wer=Cleo Musterfeld; text=Vater, 0151 0000103
+person_notfall	rede	ähm, Elif hat mir ihren Mann genannt für Notfälle, 0170 0000107	wer=Elif Übungsberg; text=Ehemann, 0170 0000107
+person_notfall	mundart	Wenn am Enno wos passiert, ruafst sei Oide o, 0171 0000110, schreib des nei	wer=Enno Sandmark; text=Ehefrau, 0171 0000110
+person_notfall	tipp	cleo bei notfal schwester 0175 0000114	wer=Cleo Musterfeld; text=Schwester, 0175 0000114
+person_notfall	ohnewort	Sverres Partnerin ist diejenige, die wir bei einem Unfall informieren, 0176 0000116	wer=Sverre Morgental; text=Partnerin, 0176 0000116
+konto_loeschen	kurz	Linus Account weg	wer=Linus Tannreich
+konto_loeschen	kurz	Zugangskonto Cleo entfernen, endgültig	wer=Cleo Musterfeld
+konto_loeschen	rede	du, der Sverre ist seit Monaten weg, sein App-Konto kann komplett gelöscht werden	wer=Sverre Morgental
+konto_loeschen	rede	ähm, die Elif will, dass ihr Account bei uns ganz verschwindet	wer=Elif Übungsberg
+konto_loeschen	mundart	Die Alba ihr Konto kann in die Tonne, für immer	wer=Alba Testmann
+konto_loeschen	tipp	konto arvid brachfled loschen	wer=Arvid Brachfeld
+konto_passwort	kurz	Joris neues Kennwort schicken	wer=Joris Fernbach
+konto_passwort	fehlt	Schick ein neues Passwort	fragt=wer
+konto_sperren	kurz	Cleo Login blockieren	wer=Cleo Musterfeld; text=sperren
+konto_sperren	rede	ähm, Elif soll bis zur Klärung nicht in die App, sperr sie	wer=Elif Übungsberg; text=sperren bis zur Klärung
+konto_sperren	mundart	Mach an Enno wieda auf, der deaf wieda nei	wer=Enno Sandmark; text=öffnen
+konto_sperren	tipp	zugagn arvid sperren	wer=Arvid Brachfeld; text=sperren
+konto_sperren	ohnewort	Sverre steht vor verschlossener Tür in der App, soll aber wieder reindürfen	wer=Sverre Morgental; text=öffnen
+konto_rolle	rede	du, der Sverre übernimmt ab Januar das Material, stell seine Rolle um	wer=Sverre Morgental; text=Material; wann=01.01.2027
+konto_rolle	ohnewort	Joris führt ab Montag eine eigene Kolonne und soll in Wily dieselben Möglichkeiten wie die anderen Teamleiter haben	wer=Joris Fernbach; text=Teamleiter; wann=28.12.2026
+qm-nachfassen	rede	du, der Urlaubsantrag vom Sverre liegt seit zwei Wochen, fass da mal nach	wer=Sverre Morgental; text=Urlaubsantrag
+qm-nachfassen	rede	also die Krankmeldung von Dario hängt irgendwo, hak da nach	wer=Dario Beispiel; text=Krankmeldung
+qm-nachfassen	rede	der Bruno fragt schon wieder wegen seiner Lohnrückfrage, stups das an	wer=Bruno Probst-Probe; text=Lohnrückfrage
+qm-nachfassen	mundart	Beim Enno seim Antrag muasst nochhakn, da rührt si nix	wer=Enno Sandmark; text=Antrag
+qm-nachfassen	mundart	Hak ma bei die Alba ihre Spesen nach, det dauert ja ewig	wer=Alba Testmann; text=Spesen
+qm-nachfassen	zwei	Fass bei Piets Urlaubsantrag nach und schreib Piet, dass wir dran sind	wer=Piet Entwurf; text=Urlaubsantrag
+qm-nachfassen	fehlt	Bei Arvid muss man nochmal nachhaken	fragt=text
+nachweispaket	kurz	Nachweis-Paket Testdorf bitte	ort=Testdorf BÜ
+nachweispaket	rede	für den Tunnel brauch ich das komplette Paket, was wir an Nachweisen haben	ort=Übungstal Tunnel
+nachweispaket	mundart	Richt mr des Nachweispaket für Probeheim na	ort=Probeheim Strecke
+nachweispaket	ohnewort	Der Auftraggeber in Modellingen will schwarz auf weiß sehen, dass alle dort qualifiziert sind, bündle das	ort=Modellingen Hbf
+nachweispaket	zwei	Nachweis-Paket für Probeheim, und eins für Testdorf	ort=Probeheim Strecke, Testdorf BÜ
+dokumonat	tipp	monatsdokumentaion fuhrpakr oktober	text=Fuhrpark; wann=10.2026
+dokumonat	ohnewort	Fass zusammen, was im November alles im Lager und beim Material passiert ist, als Abteilungsunterlage zum Ablegen	text=Material; wann=11.2026
+dokumonat	wenigdeutsch	Büro Verwaltung Bericht Monat letzte, bitte machen	text=Verwaltung; wann=11.2026
+dokumonat	zwei	Erstell die Dokumentation der Einsatzleitung für November und schick sie der Chefin	text=Einsatzleitung; wann=11.2026
+dokumonat	fehlt	Ich brauch die Monatsdoku vom Fuhrpark	fragt=wann
+kontrollbogen	kurz	Kontrollbogen Testdorf vorbereiten	ort=Testdorf BÜ
+kontrollbogen	rede	ähm, nächste Woche Mittwoch ist Baustellenkontrolle in Testdorf, bereite das Formular vor	ort=Testdorf BÜ; wann=30.12.2026
+kontrollbogen	wenigdeutsch	Ich gehen prüfen Beispielhausen, Bogen bitte	ort=Beispielhausen Bf
+kontrollbogen	zwei	Kontrollbogen für Probeheim am Montag, und für Testdorf auch	ort=Probeheim Strecke, Testdorf BÜ; wann=28.12.2026
+kontrollbogen	fehlt	Bereite einen Kontrollbogen vor	fragt=ort
+kontrollbogen	fehlt	Morgen ist Baustellenkontrolle, mach mir den Bogen	fragt=ort
+auditprobe	kurz	Modellingen Audit mal durchspielen	ort=Modellingen Hbf
+auditprobe	rede	im Januar ist Auditierung im Tunnel, starte jetzt schon die Generalprobe	ort=Übungstal Tunnel
+auditprobe	mundart	Mach amol a Audit-Prob für Probeheim	ort=Probeheim Strecke
+auditprobe	tipp	starte auditrpobe beispielhausen	ort=Beispielhausen Bf
+auditprobe	fehlt	Die Baustelle soll vor dem Prüfer einmal durchgespielt werden, starte das	fragt=ort
+aufnahme	wenigdeutsch	Neu Mann Bruno Probst-Probe, du rein machen Firma	wer=Bruno Probst-Probe
+aufnahme	zwei	Leg Enno Sandmark neu an, und Alba Testmann auch	wer=Enno Sandmark; wer2=Alba Testmann
+aufnahme	fehlt	Nimm eine neue Person auf	fragt=wer
+recht-setzen	kurz	Verwaltung Schreibrecht Fahrzeuge geben	text=Verwaltung, Fahrzeuge, schreiben
+recht-setzen	kurz	QM darf Schulungen sehen	text=QM, Schulungen, lesen
+import-namen	rede	du, beim letzten Import sind wieder Leute nicht erkannt worden, lass uns die zuordnen	-
+import-namen	rede	ich hab grad importiert und da steht was von nicht gefunden bei mehreren Namen, kümmer dich	-
+import-namen	mundart	Sortier ma die unbekannten Typen ausm Import den richtigen Leuten zu	-
+import-namen	ohnewort	Nach dem Einlesen schwirren Einträge herum, die zu keinem Mitarbeiter gehören, verbinde sie mit den richtigen	-
+sicherung	rede	also wir müssen zurück auf den Stand von Montag, hol das Backup rein	wann=21.12.2026
+sicherung	rede	nach dem Importchaos hilft nur noch die Datensicherung von heute früh, leg die auf	wann=24.12.2026
+sicherung	mundart	Haust ma as Backup wieda drauf, da is ois durchananda	-
